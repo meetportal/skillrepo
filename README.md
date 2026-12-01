@@ -23,6 +23,8 @@ Stage numbers match the stage table of `reel-director`.
 | 10 | [`reel-export`](skills/reel-export/SKILL.md) | Delivery encode (H.264 High 4.2, AAC 256k, BT.709 tv, faststart), never `-shortest`, ffprobe spec gate, cover image, SRT, versioning |
 | 11 | [`reel-qa`](skills/reel-qa/SKILL.md) | `qa.py`: spec, loudness, drift and voice sync, rhythm, every-frame checks, cover windows, splice clicks, ASR diff, caption safe zone, levels, contact and side-by-side sheets; scored critic prompt |
 | - | [`craft-research`](skills/craft-research/SKILL.md) | yt-dlp and gh research recipes, reference reels measured in numbers (`measure_reference.py`), turning tutorials and owner notes into tested rules, untrusted-content handling, vetted sources |
+| - | [`motion-kinetic-type`](skills/motion-kinetic-type/SKILL.md) | Voiced 3D motion graphics reel with no footage: lit clay world, camera whips with motion blur, headlines on the voice, frame QA and a blind review loop |
+| - | [`motion-ui-cards`](skills/motion-ui-cards/SKILL.md) | Voiced product UI reel with no footage: one morphing card through every idea, headlines on the voice; code in [`motion-studio`](skills/motion-studio/README.md) |
 
 ## Research
 
