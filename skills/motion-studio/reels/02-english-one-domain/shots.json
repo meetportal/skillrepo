@@ -1,0 +1,56 @@
+[
+ {
+  "id": "1_send",
+  "from": 0,
+  "to": 90,
+  "what": "1_send"
+ },
+ {
+  "id": "2_risk",
+  "from": 90,
+  "to": 165,
+  "what": "2_risk"
+ },
+ {
+  "id": "3_fallout",
+  "from": 165,
+  "to": 279,
+  "what": "3_fallout"
+ },
+ {
+  "id": "4_spread",
+  "from": 279,
+  "to": 409,
+  "what": "4_spread"
+ },
+ {
+  "id": "5_auth",
+  "from": 409,
+  "to": 510,
+  "what": "5_auth"
+ },
+ {
+  "id": "6_limits",
+  "from": 510,
+  "to": 573,
+  "what": "6_limits"
+ },
+ {
+  "id": "7_setup",
+  "from": 573,
+  "to": 653,
+  "what": "7_setup"
+ },
+ {
+  "id": "8_result",
+  "from": 653,
+  "to": 773,
+  "what": "8_result"
+ },
+ {
+  "id": "end",
+  "from": 773,
+  "to": 885,
+  "what": "end"
+ }
+]

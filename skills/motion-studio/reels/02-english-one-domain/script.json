@@ -1,0 +1,15 @@
+{
+  "title": "One domain (English)",
+  "language": "english",
+  "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+  "voice_name": "Liam (ElevenLabs premade)",
+  "model_id": "eleven_v4",
+  "language_code": "en",
+  "voice_settings": {
+    "stability": 0.45,
+    "similarity_boost": 0.8,
+    "style": 0.3,
+    "speed": 0.94
+  },
+  "script": "Scaling cold email on one domain? Every send stacks risk on it. Reputation drops. Replies vanish. Spread the load instead: separate domains, warmed inboxes, SPF, DKIM and DMARC set, safe limits per inbox. That's the setup Mail Infra builds for you. Safe domains. Scalable sending. mailinfra.co=mailinfra_dot_co."
+}
