@@ -1,0 +1,1 @@
+Scaling cold email on one domain? Every send stacks risk on it. Reputation drops. Replies vanish. Spread the load instead: separate domains, warmed inboxes, SPF, DKIM and DMARC set, safe limits per inbox. That's the setup Mail Infra builds for you. Safe domains. Scalable sending. mailinfra.co

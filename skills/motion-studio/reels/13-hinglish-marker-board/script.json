@@ -1,0 +1,15 @@
+{
+  "title": "Marker board (Hinglish)",
+  "language": "hinglish",
+  "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+  "voice_name": "Bella (ElevenLabs premade)",
+  "model_id": "eleven_v4",
+  "language_code": "hi",
+  "voice_settings": {
+    "stability": 0.45,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "speed": 1.0
+  },
+  "script": "Chalo,=चलो, board=बोर्ड pe=पे samjhaati=समझाती hoon.=हूँ। Ek=एक domain,=डोमेन, saare=सारे emails:=ईमेल्स: seedha=सीधा spam.=स्पैम। Sahi=सही tareeka?=तरीका? Alag=अलग alag=अलग domains, har=हर inbox pehle=पहले warm, SPF, DKIM, DMARC set, aur=और har=हर inbox ki=की safe limit. Ye=ये poora=पूरा setup Mail Infra karta=करता hai.=है। Safe domains. Scalable sending. mailinfra.co=mailinfra_dot_co."
+}

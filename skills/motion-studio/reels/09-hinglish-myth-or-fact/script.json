@@ -1,0 +1,10 @@
+{
+  "title": "Myth or fact (Hinglish)",
+  "language": "hinglish",
+  "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+  "voice_name": "Bella (ElevenLabs premade)",
+  "model_id": "eleven_v4",
+  "language_code": "hi",
+  "voice_settings": {"stability": 0.4, "similarity_boost": 0.8, "style": 0.45, "speed": 1.05},
+  "script": "Myth=मिथ ya=या fact?=फ़ैक्ट? Ek=एक domain se=से sab=सब bhej=भेज do?=दो? Myth!=मिथ! Domain burn ho=हो jaata=जाता hai.=है। Naya=नया inbox, turant=तुरंत full speed?=स्पीड? Myth.=मिथ। Pehle=पहले warm-up.=warm_up। SPF, DKIM, DMARC optional?=ऑप्शनल? Myth.=मिथ। Fact:=फ़ैक्ट: Mail Infra ye=ये sab=सब set karta=करता hai,=है, safe limits ke=के saath.=साथ। mailinfra.co=mailinfra_dot_co."
+}

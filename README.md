@@ -23,6 +23,21 @@ Stage numbers match the stage table of `reel-director`.
 | 10 | [`reel-export`](skills/reel-export/SKILL.md) | Delivery encode (H.264 High 4.2, AAC 256k, BT.709 tv, faststart), never `-shortest`, ffprobe spec gate, cover image, SRT, versioning |
 | 11 | [`reel-qa`](skills/reel-qa/SKILL.md) | `qa.py`: spec, loudness, drift and voice sync, rhythm, every-frame checks, cover windows, splice clicks, ASR diff, caption safe zone, levels, contact and side-by-side sheets; scored critic prompt |
 | - | [`craft-research`](skills/craft-research/SKILL.md) | yt-dlp and gh research recipes, reference reels measured in numbers (`measure_reference.py`), turning tutorials and owner notes into tested rules, untrusted-content handling, vetted sources |
+| - | [`motion-kinetic-type`](skills/motion-kinetic-type/SKILL.md) | Voiced 3D motion graphics reel with no footage: lit clay world, camera whips with motion blur, headlines on the voice, frame QA and a blind review loop |
+| - | [`motion-ui-cards`](skills/motion-ui-cards/SKILL.md) | Voiced product UI reel with no footage: one morphing card through every idea, headlines on the voice; code in [`motion-studio`](skills/motion-studio/README.md) |
+| - | [`motion-glass-words`](skills/motion-glass-words/SKILL.md) | Voiced motion graphics reel with no footage: dark glass 3D objects under huge refracted words; code in [`motion-studio`](skills/motion-studio/README.md) |
+| - | [`motion-glass-ui`](skills/motion-glass-ui/SKILL.md) | Voiced motion graphics reel with no footage: light frosted product film with a cursor and glossy 3D icons; code in [`motion-studio`](skills/motion-studio/README.md) |
+| - | [`motion-chat-story`](skills/motion-chat-story/SKILL.md) | Voiced motion graphics reel with no footage: a phone in a dark bokeh room where a text thread plays out over the voice; code in [`motion-studio`](skills/motion-studio/README.md) |
+| - | [`motion-blueprint`](skills/motion-blueprint/SKILL.md) | Voiced motion graphics reel with no footage: an engineering drawing drafted line by line on a blue sheet; code in [`motion-studio`](skills/motion-studio/README.md) |
+| - | [`motion-paper-zine`](skills/motion-paper-zine/SKILL.md) | Voiced motion graphics reel with no footage: cut-paper zine with torn scraps, ransom letters, halftone cutouts, no 3D; code in [`motion-studio`](skills/motion-studio/README.md) |
+| - | [`motion-globe-arcs`](skills/motion-globe-arcs/SKILL.md) | Voiced motion graphics reel with no footage: a dot-matrix night globe with glowing great-circle arcs; code in [`motion-studio`](skills/motion-studio/README.md) |
+| - | [`motion-myth-or-fact`](skills/motion-myth-or-fact/SKILL.md) | Voiced motion graphics reel with no footage: flat-colour quiz show where myths are asked, timed and stamped busted; code in [`motion-studio`](skills/motion-studio/README.md) |
+| - | [`motion-terminal`](skills/motion-terminal/SKILL.md) | Voiced motion graphics reel with no footage: a dark terminal with typed commands, streamed output and DNS records; code in [`motion-studio`](skills/motion-studio/README.md) |
+| - | [`motion-clay-diorama`](skills/motion-clay-diorama/SKILL.md) | Voiced motion graphics reel with no footage: a tilt-shifted clay island built with `@remotion/three`; code in [`motion-studio`](skills/motion-studio/README.md) |
+| - | [`motion-swiss-grid`](skills/motion-swiss-grid/SKILL.md) | Voiced motion graphics reel with no footage: International Typographic Style on a visible twelve column grid; code in [`motion-studio`](skills/motion-studio/README.md) |
+| - | [`motion-marker-board`](skills/motion-marker-board/SKILL.md) | Voiced motion graphics reel with no footage: whiteboard explainer drawn in wobbly marker strokes; code in [`motion-studio`](skills/motion-studio/README.md) |
+| - | [`motion-versus-split`](skills/motion-versus-split/SKILL.md) | Voiced motion graphics reel with no footage: split screen, hard way against right way, with a VS badge; code in [`motion-studio`](skills/motion-studio/README.md) |
+| - | [`motion-exploded-view`](skills/motion-exploded-view/SKILL.md) | Voiced motion graphics reel with no footage: a 3D sending unit that comes apart into its labelled parts; code in [`motion-studio`](skills/motion-studio/README.md) |
 
 ## Research
 

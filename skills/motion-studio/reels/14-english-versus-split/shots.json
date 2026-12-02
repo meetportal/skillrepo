@@ -1,0 +1,32 @@
+[
+ {
+  "id": "1_split",
+  "from": 0,
+  "to": 114,
+  "what": "split intro"
+ },
+ {
+  "id": "2_hard",
+  "from": 114,
+  "to": 378,
+  "what": "hard way rows and spam"
+ },
+ {
+  "id": "3_good",
+  "from": 378,
+  "to": 694,
+  "what": "mail infra way rows"
+ },
+ {
+  "id": "4_inbox",
+  "from": 694,
+  "to": 781,
+  "what": "full sweep and inbox"
+ },
+ {
+  "id": "end",
+  "from": 781,
+  "to": 881,
+  "what": "end card"
+ }
+]

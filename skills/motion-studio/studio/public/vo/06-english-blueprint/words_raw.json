@@ -1,0 +1,202 @@
+[
+ {
+  "text": "Cold",
+  "start": 0.0,
+  "end": 0.32
+ },
+ {
+  "text": "email",
+  "start": 0.4,
+  "end": 0.8
+ },
+ {
+  "text": "is",
+  "start": 0.88,
+  "end": 1.12
+ },
+ {
+  "text": "infrastructure.",
+  "start": 1.24,
+  "end": 2.16
+ },
+ {
+  "text": "Build",
+  "start": 2.4,
+  "end": 2.64
+ },
+ {
+  "text": "it",
+  "start": 2.68,
+  "end": 2.72
+ },
+ {
+  "text": "like",
+  "start": 2.8,
+  "end": 2.96
+ },
+ {
+  "text": "one.",
+  "start": 3.04,
+  "end": 3.28
+ },
+ {
+  "text": "One",
+  "start": 3.84,
+  "end": 4.0
+ },
+ {
+  "text": "domain",
+  "start": 4.2,
+  "end": 4.4
+ },
+ {
+  "text": "carrying",
+  "start": 4.48,
+  "end": 4.88
+ },
+ {
+  "text": "everything?",
+  "start": 4.96,
+  "end": 5.52
+ },
+ {
+  "text": "It",
+  "start": 5.92,
+  "end": 6.0
+ },
+ {
+  "text": "cracks.",
+  "start": 6.08,
+  "end": 6.88
+ },
+ {
+  "text": "Mail",
+  "start": 7.12,
+  "end": 7.44
+ },
+ {
+  "text": "Infra",
+  "start": 7.52,
+  "end": 7.84
+ },
+ {
+  "text": "redraws",
+  "start": 8.0,
+  "end": 8.48
+ },
+ {
+  "text": "it.",
+  "start": 8.56,
+  "end": 8.72
+ },
+ {
+  "text": "Separate",
+  "start": 9.2,
+  "end": 9.6
+ },
+ {
+  "text": "domains,",
+  "start": 9.68,
+  "end": 10.48
+ },
+ {
+  "text": "warmed",
+  "start": 10.56,
+  "end": 10.8
+ },
+ {
+  "text": "inboxes,",
+  "start": 10.88,
+  "end": 11.76
+ },
+ {
+  "text": "SPF,",
+  "start": 11.84,
+  "end": 12.64
+ },
+ {
+  "text": "DKIM",
+  "start": 12.8,
+  "end": 13.6
+ },
+ {
+  "text": "and",
+  "start": 13.68,
+  "end": 13.84
+ },
+ {
+  "text": "DMARC",
+  "start": 13.92,
+  "end": 14.72
+ },
+ {
+  "text": "fitted,",
+  "start": 14.88,
+  "end": 15.6
+ },
+ {
+  "text": "and",
+  "start": 15.64,
+  "end": 15.68
+ },
+ {
+  "text": "a",
+  "start": 15.76,
+  "end": 15.84
+ },
+ {
+  "text": "safe",
+  "start": 16.0,
+  "end": 16.24
+ },
+ {
+  "text": "limit",
+  "start": 16.32,
+  "end": 16.56
+ },
+ {
+  "text": "on",
+  "start": 16.64,
+  "end": 16.72
+ },
+ {
+  "text": "every",
+  "start": 16.88,
+  "end": 17.12
+ },
+ {
+  "text": "inbox.",
+  "start": 17.36,
+  "end": 17.68
+ },
+ {
+  "text": "Approved.",
+  "start": 18.08,
+  "end": 18.72
+ },
+ {
+  "text": "Safe",
+  "start": 19.12,
+  "end": 19.36
+ },
+ {
+  "text": "domains.",
+  "start": 19.44,
+  "end": 20.2
+ },
+ {
+  "text": "Scalable",
+  "start": 20.4,
+  "end": 20.8
+ },
+ {
+  "text": "sending.",
+  "start": 20.88,
+  "end": 21.76
+ },
+ {
+  "text": "mailinfra.co",
+  "start": 21.92,
+  "end": 23.36
+ }
+]

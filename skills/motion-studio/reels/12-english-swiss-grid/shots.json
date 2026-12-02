@@ -1,0 +1,50 @@
+[
+ {
+  "id": "1_system",
+  "from": 0,
+  "to": 91,
+  "what": "1_system"
+ },
+ {
+  "id": "2_domains",
+  "from": 91,
+  "to": 239,
+  "what": "2_domains"
+ },
+ {
+  "id": "3_inboxes",
+  "from": 239,
+  "to": 325,
+  "what": "3_inboxes"
+ },
+ {
+  "id": "4_auth",
+  "from": 325,
+  "to": 489,
+  "what": "4_auth"
+ },
+ {
+  "id": "5_limits",
+  "from": 489,
+  "to": 579,
+  "what": "5_limits"
+ },
+ {
+  "id": "6_brand",
+  "from": 579,
+  "to": 683,
+  "what": "6_brand"
+ },
+ {
+  "id": "7_result",
+  "from": 683,
+  "to": 788,
+  "what": "7_result"
+ },
+ {
+  "id": "end",
+  "from": 788,
+  "to": 884,
+  "what": "end"
+ }
+]

@@ -1,0 +1,22 @@
+MUSIC
+- "Hear What They Say" by Kevin MacLeod (freepd.com), CC0 1.0 (reel 01)
+- "Arpent" by Kevin MacLeod (freepd.com), CC0 1.0 (reel 02)
+
+SOUND EFFECTS (all CC0 1.0)
+- "quick woosh" by florianreichelt, https://freesound.org/people/florianreichelt/sounds/683101/
+- "swoosh v2" by migoreng1, https://freesound.org/people/migoreng1/sounds/786514/
+- "Soft UI Button Click" by Jummit, https://freesound.org/people/Jummit/sounds/528561/
+- "Pop sound" by deraj, https://freesound.org/people/deraj/sounds/202230/
+- "impact impactpunch heavy 000", Kenney, https://kenney.nl/assets/impact-sounds
+- "interface click 001" and "interface confirmation 002", Kenney, https://kenney.nl/assets/interface-sounds
+- "sci computernoise 000", Kenney, https://kenney.nl/assets/sci-fi-sounds
+
+VOICE
+- ElevenLabs text to speech, premade voices Laura (reel 01) and Liam (reel 02), model eleven_v4
+
+FONTS AND ICONS
+- Poppins and Lora, SIL Open Font License 1.1 (studio/public/fonts)
+- Lucide mail and other icons, ISC (studio/public/logos/ISC-Lucide.txt)
+
+ATTRIBUTION REQUIRED IN THE POST DESCRIPTION
+- none

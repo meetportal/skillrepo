@@ -1,0 +1,10 @@
+{
+  "title": "Clay diorama (Hinglish)",
+  "language": "hinglish",
+  "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+  "voice_name": "Bella (ElevenLabs premade)",
+  "model_id": "eleven_v4",
+  "language_code": "hi",
+  "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.35, "speed": 1.0},
+  "script": "Aapke=आपके cold emails ka=का ghar=घर kaisa=कैसा hai?=है? Ek=एक hi=ही kamra,=कमरा, ek=एक hi=ही domain, aur=और sab=सब wahin=वहीं se?=से? Woh=वो toot=टूट jaata=जाता hai.=है। Mail Infra alag=अलग domains deta=देता hai,=है, har=हर inbox warm karta=करता hai,=है, SPF, DKIM, DMARC lagata=लगाता hai,=है, aur=और safe limit pe=पे bhejta=भेजता hai.=है। Safe domains. Scalable sending. mailinfra.co=mailinfra_dot_co."
+}

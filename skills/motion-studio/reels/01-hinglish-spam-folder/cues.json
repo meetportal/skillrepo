@@ -1,0 +1,20 @@
+[
+  {"word": 6, "frames": -9, "name": "whoosh", "db": -15},
+  {"word": 7, "frames": 1, "name": "impact", "db": -9},
+  {"word": 12, "frames": -9, "name": "whoosh", "db": -16},
+  {"word": 17, "frames": 0, "name": "tick", "db": -14},
+  {"word": 18, "frames": 0, "name": "tick", "db": -14},
+  {"word": 19, "frames": 0, "name": "tick", "db": -14},
+  {"word": 20, "frames": -9, "name": "whoosh", "db": -16},
+  {"word": 23, "frames": 0, "name": "glitch", "db": -24, "len": 0.35},
+  {"word": 26, "frames": -10, "name": "swoosh", "db": -15},
+  {"word": 26, "frames": 14, "name": "ding", "db": -19},
+  {"word": 36, "frames": 0, "name": "pop", "db": -18},
+  {"word": 36, "frames": 4, "name": "pop", "db": -18},
+  {"word": 36, "frames": 8, "name": "pop", "db": -17},
+  {"word": 38, "frames": -9, "name": "whoosh", "db": -16},
+  {"word": 41, "frames": 0, "name": "impact", "db": -17},
+  {"word": 43, "frames": -9, "name": "whoosh", "db": -16},
+  {"word": 45, "frames": -6, "name": "riser", "db": -16},
+  {"word": 46, "frames": 34, "name": "ding", "db": -18}
+]

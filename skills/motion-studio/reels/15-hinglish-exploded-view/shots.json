@@ -1,0 +1,50 @@
+[
+ {
+  "id": "1_closed",
+  "from": 0,
+  "to": 36,
+  "what": "closed unit"
+ },
+ {
+  "id": "2_domains",
+  "from": 36,
+  "to": 174,
+  "what": "domains"
+ },
+ {
+  "id": "3_inboxes",
+  "from": 174,
+  "to": 254,
+  "what": "inboxes"
+ },
+ {
+  "id": "4_auth",
+  "from": 254,
+  "to": 388,
+  "what": "auth rings"
+ },
+ {
+  "id": "5_limit",
+  "from": 388,
+  "to": 513,
+  "what": "limiter"
+ },
+ {
+  "id": "6_brand",
+  "from": 513,
+  "to": 601,
+  "what": "whole stack"
+ },
+ {
+  "id": "7_close",
+  "from": 601,
+  "to": 675,
+  "what": "reassembly"
+ },
+ {
+  "id": "end",
+  "from": 675,
+  "to": 771,
+  "what": "end card"
+ }
+]

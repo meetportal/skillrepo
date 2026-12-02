@@ -1,0 +1,260 @@
+[
+ {
+  "word": 3,
+  "frames": -6,
+  "name": "08-launch",
+  "db": -17
+ },
+ {
+  "word": 7,
+  "frames": 3,
+  "name": "08-fail",
+  "db": -15
+ },
+ {
+  "word": 9,
+  "frames": -4,
+  "name": "08-launch",
+  "db": -20
+ },
+ {
+  "word": 12,
+  "frames": 0,
+  "name": "riser",
+  "db": -21
+ },
+ {
+  "word": 19,
+  "frames": -6,
+  "name": "08-fail",
+  "db": -12
+ },
+ {
+  "word": 19,
+  "frames": -4,
+  "name": "impact",
+  "db": -17
+ },
+ {
+  "word": 20,
+  "frames": 0,
+  "name": "impact",
+  "db": -11
+ },
+ {
+  "word": 22,
+  "frames": 0,
+  "name": "08-land",
+  "db": -23
+ },
+ {
+  "word": 25,
+  "frames": 2,
+  "name": "08-land",
+  "db": -23
+ },
+ {
+  "word": 27,
+  "frames": 2,
+  "name": "08-land",
+  "db": -23
+ },
+ {
+  "word": 28,
+  "frames": -8,
+  "name": "swoosh",
+  "db": -19
+ },
+ {
+  "word": 28,
+  "frames": 0,
+  "name": "impact",
+  "db": -19
+ },
+ {
+  "word": 29,
+  "frames": 10,
+  "name": "08-land",
+  "db": -24
+ },
+ {
+  "word": 30,
+  "frames": 4,
+  "name": "08-land",
+  "db": -24
+ },
+ {
+  "word": 31,
+  "frames": 0,
+  "name": "impact",
+  "db": -12
+ },
+ {
+  "word": 32,
+  "frames": 8,
+  "name": "08-lock",
+  "db": -17
+ },
+ {
+  "word": 33,
+  "frames": 8,
+  "name": "08-lock",
+  "db": -17
+ },
+ {
+  "word": 35,
+  "frames": 8,
+  "name": "08-lock",
+  "db": -17
+ },
+ {
+  "word": 36,
+  "frames": -2,
+  "name": "08-whip",
+  "db": -19
+ },
+ {
+  "word": 36,
+  "frames": 6,
+  "name": "impact",
+  "db": -18
+ },
+ {
+  "word": 36,
+  "frames": 4,
+  "name": "08-tick",
+  "db": -22
+ },
+ {
+  "word": 36,
+  "frames": 12,
+  "name": "08-tick",
+  "db": -22
+ },
+ {
+  "word": 36,
+  "frames": 21,
+  "name": "08-tick",
+  "db": -22
+ },
+ {
+  "word": 36,
+  "frames": 30,
+  "name": "08-tick",
+  "db": -22
+ },
+ {
+  "word": 36,
+  "frames": 38,
+  "name": "08-tick",
+  "db": -22
+ },
+ {
+  "word": 36,
+  "frames": 46,
+  "name": "08-tick",
+  "db": -22
+ },
+ {
+  "word": 36,
+  "frames": 55,
+  "name": "08-tick",
+  "db": -22
+ },
+ {
+  "word": 36,
+  "frames": 64,
+  "name": "08-tick",
+  "db": -22
+ },
+ {
+  "word": 36,
+  "frames": 72,
+  "name": "08-tick",
+  "db": -22
+ },
+ {
+  "word": 44,
+  "frames": -8,
+  "name": "whoosh",
+  "db": -20
+ },
+ {
+  "word": 44,
+  "frames": 0,
+  "name": "impact",
+  "db": -16
+ },
+ {
+  "word": 45,
+  "frames": 0,
+  "name": "08-land",
+  "db": -19
+ },
+ {
+  "word": 46,
+  "frames": 0,
+  "name": "08-land",
+  "db": -21
+ },
+ {
+  "word": 46,
+  "frames": 4,
+  "name": "riser",
+  "db": -24
+ },
+ {
+  "word": 46,
+  "frames": 16,
+  "name": "swoosh",
+  "db": -18
+ },
+ {
+  "word": 47,
+  "frames": 0,
+  "name": "ding",
+  "db": -16
+ },
+ {
+  "word": 47,
+  "frames": 40,
+  "name": "pop",
+  "db": -14
+ },
+ {
+  "word": 47,
+  "frames": 40,
+  "name": "impact",
+  "db": -16
+ },
+ {
+  "word": 0,
+  "frames": -6,
+  "name": "08-launch",
+  "db": -20
+ },
+ {
+  "word": 19,
+  "frames": 0,
+  "name": "08-sub",
+  "db": -8
+ },
+ {
+  "word": 44,
+  "frames": 0,
+  "name": "impact",
+  "db": -15
+ },
+ {
+  "word": 46,
+  "frames": 0,
+  "name": "08-sub",
+  "db": -9
+ },
+ {
+  "word": 6,
+  "frames": 14,
+  "name": "08-fail",
+  "db": -14
+ }
+]
