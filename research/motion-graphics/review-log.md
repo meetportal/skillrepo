@@ -50,3 +50,39 @@ Round 5 (reel 01) and round 6 (reel 02) both caught a regression: letting headli
 Final round: both reviewers flagged a grey disc at the end card wipe, introduced by the dark-start layer added the round before; it was removed (crisp cream circle from the chart dot or envelope, 20 eased frames) and verified on stills after the final review, together with the burn shot pills clear of the headline, the hook badge fade, rolling status labels and a slower gauge swing. These last fixes were checked by frame QA and stills but not by another blind round.
 
 Where it stands: the blind scores moved from 5 to 6 on reel 02 once and otherwise held at 5 overall across rounds, while sub-scores rose (typography 5 to 7, pacing 5 to 6, audio 7 to 8, animation 5 to 6). Each fresh reviewer is harsher in new places, and the recurring ceilings are the same: one transition family reused, a light end card that departs from the dark body (a brand rule), the "Mail Infra" spelling (a brand rule) and 3D that reads as clean clay rather than premium product rendering. The next real step up is a different film structure (one continuous camera move and a hero object morphing through every beat), not more polish passes.
+
+## Reel 04 (Hinglish, glass UI, light product film)
+
+| Round | Composition | Typography | Animation | Transitions | 3D craft | Colour | Pacing | Audio | Ending | Overall |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 5 | 6 | 5 | 4 | 3 | 5 | 7 | 6 | 5 | 5 |
+| 2 | 5 | 6 | 6 | 4.5 | 5 | 6.5 | 5.5 | 6.5 | 4.5 | 5.5 |
+| 3 | 5 | 6 | 6 | 4 | 4 | 6 | 6 | 7 | 5 | 5.5 |
+| 4 | 5 | 7 | 6 | 4 | 4 | 6 | 6 | 6 | 5 | 5 |
+
+Round 1 findings: payoff (envelope into the Inbox folder) wiped by the end card after 4 frames; washed, translucent 3D icons with no highlights; shield over the headline and in the right rail; card morphs and headline swaps cross-dissolve so text doubles; bottom 35 % empty and no camera moves; CTA frozen for 2.4 s; six accent colours with no meaning. Strengths: word-accurate sync, clean toggle, slider and check micro-interactions, loudness on spec.
+Round 1 fixes: success state held 20 frames with a sting, end card dissolves in (scale and blur) and the cursor taps the URL pill; ACES tone mapping, saturated gloss with face and rim softboxes; shield moved under the card into the empty band; card content leaves before the next arrives (clipped card, kicker out then in), headline exits in 5 frames before the next block; camera pushes in on the rows, toggles, slider and Send; accents cut to red problem, green fix, blue brand.
+
+## Reel 03 (English, glass words, dark 3D)
+
+| Round | Composition | Typography | Animation | Transitions | 3D craft | Colour | Pacing | Audio | Ending | Overall |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 5 | 5 | 5 | 4 | 5 | 6 | 6 | 4 | 3 | 5 |
+| 2 | 5 | 5 | 5 | 4 | 4 | 5 | 6 | 6 | 5 | 5 |
+| 3 | 5 | 5 | 5 | 4 | 4 | 5 | 6 | 6 | 4 | 5 |
+
+Round 1 findings: 2.4 s of dead air on a static end card and a blank white hold before it; the same push, blur and streak transition six times, half of them silent; music bed inaudible between phrases; headlines run to the frame edges and the slam ghost is twice the size; lock scene collisions (shackle over SPF, DMARC chip on the frame edge, ring through chip text); the brand line has no hero beat; dark mini envelopes and a translucent arrow. Strengths: colour carries the story (blue, burning red, amber, green), clear serif kicker over heavy sans word, loudness on spec.
+Round 1 fixes: four transition types (push, match cut on the domain tile with no camera jump, tilt up, pull back, side whip) with streaks only on two of them and a whoosh on every move; MAIL INFRA hero word; headline width 85 % and slam from 1.3x; orbit radius 0.88 with chips in front of a faint ring; lit mini envelopes and an opaque emissive arrow; bloom dissolves straight into the end card, end hold cut to 3.2 s with a CTA press and sting; music raised 4 dB.
+
+Reel 04 round 2 findings: envelope floats in front of the folders instead of landing in them; headline swaps still overlap for a frame; one layout for every beat with push-ins too subtle to register; 3 s dead end card with a wandering cursor; shield touching the card and the bottom UI zone; '@' chips overlapping; no air between voice phrases; sub-heavy music bed. Strengths: pastel palette and frosted surfaces with no banding, the sans plus italic serif type idea with red problem and green fix, the setup card that turns crosses into checks.
+Reel 04 round 2 fixes: envelope flies behind the opening lid and sits inside the folder before it shuts; headlines exit together in 5 frames before the next block; push-ins of 12 to 20 % on the rows, toggles, slider and Send; end hold cut to 2.8 s with one cursor tap on the URL and no wandering; shield at 72 % above y 1500; chips spaced; 0.3 s pauses at sentence ends (`tools/space_vo.py`); music high-passed at 60 Hz.
+
+Reel 04 round 3 findings: the stronger push-ins cropped the card off the frame edges; every card change still the same dissolve; setup rows left with red crosses; near-static first half second; headlines off-centre while words reveal; card labels too small; cursor parked on the end card. Fixes: push-ins centred and capped at 10 %, card content slides up out and in from below, rows not yet handled turn into dashed pending rings when Mail Infra arrives, hook clicks Send on frame 5 and the folder lands at frame 26, each headline line appears whole, card labels 36 px, no cursor on the end card.
+
+Reel 03 round 2 findings: bloom fell to a dark ghost frame before the end card; banding in the glows; glass lock showing back faces and chips running into it; slam letters overlapping into junk words; empty bottom third; snapped envelope spin and tile split; falling envelopes crossing the type; muddled kicker order; no hit on the bloom. Fixes: end card background solid from its first frame with only the content dissolving in, riser and impact on the bloom; grain at 17 %; frosted lock and a wider orbit; whole-word slams and 9 frame gaps between swaps; camera target raised so the scene sits lower and kickers at y 560; eased spin and split; envelopes stream in from the sides below the type; EMAILS on frame 0, kicker order fixed.
+
+Reel 03 round 3 findings: banding and blocks in the glows, stream cards passing through the tile, chips cutting into the lock, letters overlapping in slams and cascading out, end card off-style and static, flat mix. Fixes after it (not re-reviewed): whole-word slams scale as one unit, exits leave as one word with 12 frame gaps, wider orbit, intermediate render at crf 6 and the delivery encode tuned for grain.
+
+Reel 04 round 4 findings: the end card cut in on one frame (a regression from the reel 03 end card change), opening order of folder and envelope, folder model edges, dead air in three pauses, idle cursor, header announcing the fix while rows still showed red, every transition the same. Fixes after it (not re-reviewed): fade reveal for the end card, all rows go pending when Mail Infra arrives, cursor only on screen while it acts, shield clears before the limits card.
+
+Where both reels stopped: scores flat at 5 to 5.5 after 3 and 4 rounds. The ceilings named every round are the same as v2: one card layout or one shot grammar repeated, clean but simple 3D, a light brand end card, the "Mail Infra" caption next to the "Mailinfra" wordmark (both brand rules), and a TTS voice band-limited at 15 kHz.

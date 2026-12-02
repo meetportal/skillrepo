@@ -10,8 +10,8 @@ Searched 2026-12-01 with `yt-dlp "ytsearch12:<query>" --flat-playlist`. Queries:
 | PrEdG3pX44I | Tarik, Video Editor | How to Edit VIRAL Short Form Motion Graphic Reels in After Effects | kinetic type |
 | Cz-GcIITNrs | Joshua Craigie | 10 Motion Design Principles Every Animator Needs | both |
 | f393grXJn9E | MoSidd | Full Remotion Tutorial to Create Insane Motion Graphics | both |
-| MAhkbZHcbLA | Zinho Automates | Create Motion Graphics with Claude Code + Remotion | skill structure |
-| Phhp1fosMuY | Tool Drop | Gemini Skills: I Rebuilt Any Motion Graphic in My Own Style | skill structure |
+| MAhkbZHcbLA | Zinho Automates | Motion graphics with Remotion, a code-driven walkthrough | skill structure |
+| Phhp1fosMuY | Tool Drop | Rebuilding a motion graphic in your own style | skill structure |
 | NPpeX_Suhpg | Sharp Motion | The Full SaaS Animations Masterclass in After Effects | UI cards |
 | VJRrD6N7zjM | Motion Mirror | Clean UI Dashboard Animation in After Effects | UI cards |
 | zWbLfFA9l8s | Joseph, Video Editing | How to Edit Viral SaaS Animations in 2026 | UI cards |

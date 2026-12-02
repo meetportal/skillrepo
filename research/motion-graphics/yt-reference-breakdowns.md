@@ -337,11 +337,11 @@ Frames are at 30 fps. "Source" is what the tutorial states or shows; "Remotion" 
 
 ## 7. The six most instructive images
 
-Contact sheets made for local study only, kept out of the repo (`research/untrusted/yt2/sheets/` in the working folder):
+All in `research/untrusted/yt2/sheets/`:
 
-1. `Mi173xGb0ZA_morph_tile-to-pill_16.8-20.4s_10fps.jpg` (Raycast: tile shrinks to a dot and stretches into a voice pill; macro UI on a glossy dark set)
-2. `naaIkPjDth4_morph_text-to-pill_8.6-11.0s_15fps.jpg` (NeuralSeek: a phrase becomes an input pill, typing, echo outlines)
-3. `naaIkPjDth4_burst_card-to-grid_11.4-13.8s_15fps.jpg` (tilted card recedes, motion-blurred cards stream into a 3D grid)
-4. `q3rqPOUJZoU_text-splits-into-editbox_12.6s_15fps.jpg` (email piece: selection box grows into an editor, red strike-through rewrite)
-5. `aSte18D2_YE_morph_cylinder-star-logo_15.6-18.0s_15fps.jpg` (navy NeuraFlow: tile cylinder, star iris mask, star becomes the logo)
-6. `house_v17_strip_10.3s.jpg` (house reel card swap for contrast: 2 f fade out, empty gap, 5 f fade up, no movement)
+1. `research/untrusted/yt2/sheets/Mi173xGb0ZA_morph_tile-to-pill_16.8-20.4s_10fps.jpg` (Raycast: tile shrinks to a dot and stretches into a voice pill; macro UI on a glossy dark set)
+2. `research/untrusted/yt2/sheets/naaIkPjDth4_morph_text-to-pill_8.6-11.0s_15fps.jpg` (NeuralSeek: a phrase becomes an input pill, typing, echo outlines)
+3. `research/untrusted/yt2/sheets/naaIkPjDth4_burst_card-to-grid_11.4-13.8s_15fps.jpg` (tilted card recedes, motion-blurred cards stream into a 3D grid)
+4. `research/untrusted/yt2/sheets/q3rqPOUJZoU_text-splits-into-editbox_12.6s_15fps.jpg` (email piece: selection box grows into an editor, red strike-through rewrite)
+5. `research/untrusted/yt2/sheets/aSte18D2_YE_morph_cylinder-star-logo_15.6-18.0s_15fps.jpg` (navy NeuraFlow: tile cylinder, star iris mask, star becomes the logo)
+6. `research/untrusted/yt2/sheets/house_v17_strip_10.3s.jpg` (house reel card swap for contrast: 2 f fade out, empty gap, 5 f fade up, no movement)
