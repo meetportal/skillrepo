@@ -5,9 +5,7 @@ description: Build a voiced 2.5D product UI reel (1080x1920, 30 fps) in Remotion
 
 # motion-ui-cards (v2)
 
-Code, tools and reel data live in [`skills/motion-studio`](../motion-studio/README.md); every path below without a `research/` or `skills/` prefix is relative to it, and every command runs from it. Research is in [`research/motion-graphics`](../../research/motion-graphics).
-
-Reference build: `reels/02-english-one-domain` (composition `OneDomainV2`, code in `studio/src/v2/reel02/`). Read `research/motion-graphics/motion-bible.md` first. The pipeline (script, voice, shot list, render, `tools/qa.py`, `tools/mix.py`, `tools/export.py`, blind review loop) is the same as `skills/motion-kinetic-type/SKILL.md`; only the picture system differs.
+Reference build: `reels/02-english-one-domain` (composition `OneDomainV2`, code in `studio/src/v2/reel02/`). Read `research/motion-bible.md` first. The pipeline (script, voice, shot list, render, `tools/qa.py`, `tools/mix.py`, `tools/export.py`, blind review loop) is the same as `skills/motion-kinetic-type/SKILL.md`; only the picture system differs.
 
 v1 (one card swapped for the next inside a static frame, small widgets, empty space) was the wrong approach: nothing carried the eye from idea to idea. v2 puts every idea in one space and moves the camera.
 

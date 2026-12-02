@@ -5,15 +5,13 @@ description: Build a voiced 3D kinetic-type reel (1080x1920, 30 fps) in Remotion
 
 # motion-kinetic-type (v2)
 
-Code, tools and reel data live in [`skills/motion-studio`](../motion-studio/README.md); every path below without a `research/` or `skills/` prefix is relative to it, and every command runs from it. Research is in [`research/motion-graphics`](../../research/motion-graphics).
+Reference build: `reels/01-hinglish-spam-folder` (composition `SpamFolderV2`, code in `studio/src/v2/reel01/`). Read `research/motion-bible.md` first: every number below comes from it, and it cites the research (`research/web-premium-motion.md`, `research/yt-reference-breakdowns.md`, the tutorial notes) and the reviews (`research/review-log.md`).
 
-Reference build: `reels/01-hinglish-spam-folder` (composition `SpamFolderV2`, code in `studio/src/v2/reel01/`). Read `research/motion-graphics/motion-bible.md` first: every number below comes from it, and it cites the research (`research/motion-graphics/web-premium-motion.md`, `research/motion-graphics/yt-reference-breakdowns.md`, the tutorial notes) and the reviews (`research/motion-graphics/review-log.md`).
-
-v1 of this skill (flat words on a gradient) was judged "really bad" and scored 5/10 by a blind reviewer once rebuilt as 3D. Why it failed and what fixed it is in `research/motion-graphics/v1-critique.md` and the review log; do not go back to text-only frames.
+v1 of this skill (flat words on a gradient) was judged "really bad" and scored 5/10 by a blind reviewer once rebuilt as 3D. Why it failed and what fixed it is in `research/v1-critique.md` and the review log; do not go back to text-only frames.
 
 ## Pipeline
 
-All commands from `skills/motion-studio`.
+All commands from the repo root.
 
 1. **Script** `reels/<id>/script.json`, at most 50 words, tokens `shown=said` (Hinglish: Roman on screen, Devanagari to the voice; `_` is a space). No numbers or claims outside `approvedClaims`.
 2. **Voice**: `python3 -I tools/tts.py reels/<id>/script.json --out studio/public/vo/<id>` (ElevenLabs, key in `.env`; the free tier allows premade voices only, `eleven_v4` with `language_code` `hi` or `en`). Transcribe `vo.mp3` with ElevenLabs `scribe_v1` and compare before animating.
@@ -23,7 +21,7 @@ All commands from `skills/motion-studio`.
 6. **Frame QA**: `.venv/bin/python -I tools/qa.py out/v2/<id>_raw.mp4 --shots reels/<id>/shots.json --out out/v2/qa<id>`. It writes per shot coverage, content height, motion and still frames, flags pops outside planned cuts, holds over 40 frames, empty frames, edge clipping, and writes a 30 fps strip per shot (first 10, thirds, last 10 frames) plus a 2 fps sheet. Look at every strip, then render full resolution stills (`bunx remotion still ... --frame=N --gl=angle`) wherever a strip looks off: the sheet hid a z-fighting label and half transparent text that only full stills showed.
 7. **Mix**: `python3 -I tools/mix.py --vo ... --music studio/public/music/arpent.mp3 --music-start 2.3 --cues reels/<id>/cues.json --words studio/public/vo/<id>/words.json --lift-at <voice end + 0.25> --sfx-dir studio/public/sfx --duration <s> --out out/v2/<id>_mix.wav`. Voice chain: high-pass 80 Hz, FFT denoise, -2.5 dB at 250 Hz, +2 dB at 3.2 kHz, air shelf, de-esser, 3:1 compressor, limiter. Music is sidechain ducked under the voice and lifted 7 dB once the voice ends.
 8. **Export**: `python3 -I tools/export.py out/v2/<id>_raw.mp4 --audio out/v2/<id>_mix.wav --words ... --out out/v2/final/<name>.mp4` (two pass loudnorm to -14 LUFS, true peak at most -1.5 dBTP, H.264 High, AAC 48 kHz, cover, SRT). Transcribe the delivered file and confirm every word.
-9. **Blind review loop**: copy the MP4 alone into an empty folder and give a fresh agent only the file and one aim (judge frame by frame, score composition, typography, animation, transitions, 3D craft, colour, pacing, audio, ending, overall, list the 10 worst problems with frames and fixes). Fix, re-render, QA, review again with a new agent and the same brief. Log every round in `research/motion-graphics/review-log.md`. Stop when the scores stop rising, not before two rounds.
+9. **Blind review loop**: copy the MP4 alone into an empty folder and give a fresh agent only the file and one aim (judge frame by frame, score composition, typography, animation, transitions, 3D craft, colour, pacing, audio, ending, overall, list the 10 worst problems with frames and fixes). Fix, re-render, QA, review again with a new agent and the same brief. Log every round in `research/review-log.md`. Stop when the scores stop rising, not before two rounds.
 
 ## Kit
 
