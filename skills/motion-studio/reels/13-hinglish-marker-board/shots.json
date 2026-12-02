@@ -1,0 +1,44 @@
+[
+ {
+  "id": "1_hook",
+  "from": 0,
+  "to": 86,
+  "what": "1_hook"
+ },
+ {
+  "id": "2_wrong_way",
+  "from": 86,
+  "to": 208,
+  "what": "2_wrong_way"
+ },
+ {
+  "id": "3_right_way",
+  "from": 208,
+  "to": 366,
+  "what": "3_right_way"
+ },
+ {
+  "id": "4_rules",
+  "from": 366,
+  "to": 538,
+  "what": "4_rules"
+ },
+ {
+  "id": "5_brand",
+  "from": 538,
+  "to": 644,
+  "what": "5_brand"
+ },
+ {
+  "id": "6_payoff",
+  "from": 644,
+  "to": 743,
+  "what": "6_payoff"
+ },
+ {
+  "id": "end",
+  "from": 743,
+  "to": 853,
+  "what": "end"
+ }
+]

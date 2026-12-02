@@ -48,7 +48,7 @@ const Headline: React.FC<{ lines: string[]; at: number }> = ({ lines, at }) => {
   );
 };
 
-export const EndCard: React.FC<{ headline: string[]; proof?: string[]; origin?: [number, number]; secondary?: string }> = ({ headline, proof = [], origin = [50, 60], secondary = brand.cta.secondary }) => {
+export const EndCard: React.FC<{ headline: string[]; proof?: string[]; origin?: [number, number]; secondary?: string; reveal?: "circle" | "dissolve" | "fade"; pulseAt?: number }> = ({ headline, proof = [], origin = [50, 60], secondary = brand.cta.secondary, reveal = "circle", pulseAt }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const wipe = ramp(frame, 0, 20, EASE_IN_OUT);
@@ -61,13 +61,13 @@ export const EndCard: React.FC<{ headline: string[]; proof?: string[]; origin?: 
   });
   const drift = frame * 0.35;
   return (
-    <AbsoluteFill style={{ clipPath: `circle(${wipe * 125}% at ${origin[0]}% ${origin[1]}%)`, background: C.cream }}>
+    <AbsoluteFill style={reveal === "circle" ? { clipPath: `circle(${wipe * 125}% at ${origin[0]}% ${origin[1]}%)`, background: C.cream } : { background: C.cream, opacity: reveal === "fade" ? wipe : 1 }}>
       <AbsoluteFill
         style={{
           background: `radial-gradient(circle at ${82 - drift * 0.05}% ${12 + drift * 0.03}%, ${C.creamGlowBlue} 0%, rgba(200,212,236,0) 42%), radial-gradient(circle at ${12 + drift * 0.04}% ${90 - drift * 0.03}%, ${C.creamGlowPeach} 0%, rgba(244,216,188,0) 45%)`,
         }}
       />
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 250, gap: 0, transform: `scale(${1 + frame * 0.00022})` }}>
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 250, gap: 0, transform: `scale(${(reveal !== "circle" ? 1.05 - 0.05 * wipe : 1) * (1 + frame * 0.00022)})`, opacity: reveal !== "circle" ? wipe : 1, filter: reveal !== "circle" && wipe < 1 ? `blur(${(1 - wipe) * 14}px)` : undefined }}>
         <div style={{ opacity: logo, transform: `scale(${0.96 + logoIn * 0.04})` }}>
           <Logo variant="color" width={620} />
         </div>
@@ -120,7 +120,7 @@ export const EndCard: React.FC<{ headline: string[]; proof?: string[]; origin?: 
           style={{
             position: "relative",
             overflow: "hidden",
-            transform: `scale(${(0.92 + 0.08 * pill) * (1 - 0.05 * Math.sin(Math.PI * Math.min(1, Math.max(0, (frame - 48) / 10))))})`,
+            transform: `scale(${(0.92 + 0.08 * pill) * (1 - 0.05 * Math.sin(Math.PI * Math.min(1, Math.max(0, (frame - 48) / 10)))) * (pulseAt === undefined ? 1 : 1 - 0.06 * Math.sin(Math.PI * Math.min(1, Math.max(0, (frame - pulseAt) / 10))))})`,
             opacity: pill,
             background: C.ctaGold,
             color: C.ctaInk,
@@ -143,7 +143,7 @@ export const EndCard: React.FC<{ headline: string[]; proof?: string[]; origin?: 
           />
         </div>
         <div style={{ height: 26 }} />
-        <div style={{ opacity: pill, fontFamily: SANS, fontWeight: 600, fontSize: 42, color: C.ink }}>
+        <div style={{ opacity: pill, fontFamily: SANS, fontWeight: 600, fontSize: 50, color: C.ink }}>
           {secondary}
         </div>
       </AbsoluteFill>

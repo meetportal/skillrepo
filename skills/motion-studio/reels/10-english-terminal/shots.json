@@ -1,0 +1,50 @@
+[
+ {
+  "id": "1_prompt",
+  "from": 0,
+  "to": 112,
+  "what": "1_prompt"
+ },
+ {
+  "id": "2_check",
+  "from": 112,
+  "to": 392,
+  "what": "2_check"
+ },
+ {
+  "id": "3_setup",
+  "from": 392,
+  "to": 481,
+  "what": "3_setup"
+ },
+ {
+  "id": "4_warm_split",
+  "from": 481,
+  "to": 532,
+  "what": "4_warm_split"
+ },
+ {
+  "id": "5_dns",
+  "from": 532,
+  "to": 582,
+  "what": "5_dns"
+ },
+ {
+  "id": "6_limits",
+  "from": 582,
+  "to": 661,
+  "what": "6_limits"
+ },
+ {
+  "id": "7_all_green",
+  "from": 661,
+  "to": 719,
+  "what": "7_all_green"
+ },
+ {
+  "id": "end",
+  "from": 719,
+  "to": 839,
+  "what": "end"
+ }
+]

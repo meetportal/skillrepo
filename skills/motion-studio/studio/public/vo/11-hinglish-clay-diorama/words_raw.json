@@ -1,0 +1,242 @@
+[
+ {
+  "text": "Aapke",
+  "start": 0.0,
+  "end": 0.32
+ },
+ {
+  "text": "cold",
+  "start": 0.48,
+  "end": 0.72
+ },
+ {
+  "text": "emails",
+  "start": 0.8,
+  "end": 1.12
+ },
+ {
+  "text": "ka",
+  "start": 1.16,
+  "end": 1.28
+ },
+ {
+  "text": "ghar",
+  "start": 1.36,
+  "end": 1.52
+ },
+ {
+  "text": "kaisa",
+  "start": 1.6,
+  "end": 1.84
+ },
+ {
+  "text": "hai?",
+  "start": 1.92,
+  "end": 2.32
+ },
+ {
+  "text": "Ek",
+  "start": 2.56,
+  "end": 2.8
+ },
+ {
+  "text": "hi",
+  "start": 2.827,
+  "end": 2.88
+ },
+ {
+  "text": "kamra,",
+  "start": 2.96,
+  "end": 3.6
+ },
+ {
+  "text": "ek",
+  "start": 3.68,
+  "end": 3.787
+ },
+ {
+  "text": "hi",
+  "start": 3.813,
+  "end": 3.92
+ },
+ {
+  "text": "domain,",
+  "start": 4.12,
+  "end": 4.56
+ },
+ {
+  "text": "aur",
+  "start": 4.6,
+  "end": 4.68
+ },
+ {
+  "text": "sab",
+  "start": 4.72,
+  "end": 4.88
+ },
+ {
+  "text": "wahin",
+  "start": 4.92,
+  "end": 5.16
+ },
+ {
+  "text": "se?",
+  "start": 5.2,
+  "end": 5.44
+ },
+ {
+  "text": "Woh",
+  "start": 5.84,
+  "end": 6.0
+ },
+ {
+  "text": "toot",
+  "start": 6.08,
+  "end": 6.32
+ },
+ {
+  "text": "jaata",
+  "start": 6.4,
+  "end": 6.68
+ },
+ {
+  "text": "hai.",
+  "start": 6.72,
+  "end": 6.88
+ },
+ {
+  "text": "Mail",
+  "start": 7.36,
+  "end": 7.6
+ },
+ {
+  "text": "Infra",
+  "start": 7.72,
+  "end": 8.08
+ },
+ {
+  "text": "alag",
+  "start": 8.16,
+  "end": 8.4
+ },
+ {
+  "text": "domains",
+  "start": 8.6,
+  "end": 8.8
+ },
+ {
+  "text": "deta",
+  "start": 8.84,
+  "end": 9.12
+ },
+ {
+  "text": "hai,",
+  "start": 9.16,
+  "end": 9.68
+ },
+ {
+  "text": "har",
+  "start": 9.72,
+  "end": 9.92
+ },
+ {
+  "text": "inbox",
+  "start": 10.16,
+  "end": 10.4
+ },
+ {
+  "text": "warm",
+  "start": 10.48,
+  "end": 10.72
+ },
+ {
+  "text": "karta",
+  "start": 10.8,
+  "end": 11.08
+ },
+ {
+  "text": "hai,",
+  "start": 11.12,
+  "end": 11.6
+ },
+ {
+  "text": "SPF,",
+  "start": 11.68,
+  "end": 12.44
+ },
+ {
+  "text": "DKIM,",
+  "start": 12.56,
+  "end": 13.52
+ },
+ {
+  "text": "DMARC",
+  "start": 13.64,
+  "end": 14.0
+ },
+ {
+  "text": "lagata",
+  "start": 14.04,
+  "end": 14.4
+ },
+ {
+  "text": "hai,",
+  "start": 14.44,
+  "end": 14.88
+ },
+ {
+  "text": "aur",
+  "start": 14.92,
+  "end": 15.04
+ },
+ {
+  "text": "safe",
+  "start": 15.12,
+  "end": 15.36
+ },
+ {
+  "text": "limit",
+  "start": 15.44,
+  "end": 15.68
+ },
+ {
+  "text": "pe",
+  "start": 15.707,
+  "end": 15.76
+ },
+ {
+  "text": "bhejta",
+  "start": 15.84,
+  "end": 16.2
+ },
+ {
+  "text": "hai.",
+  "start": 16.24,
+  "end": 16.68
+ },
+ {
+  "text": "Safe",
+  "start": 16.96,
+  "end": 17.2
+ },
+ {
+  "text": "domains.",
+  "start": 17.28,
+  "end": 17.92
+ },
+ {
+  "text": "Scalable",
+  "start": 18.24,
+  "end": 18.72
+ },
+ {
+  "text": "sending.",
+  "start": 18.8,
+  "end": 19.68
+ },
+ {
+  "text": "mailinfra.co",
+  "start": 19.84,
+  "end": 21.36
+ }
+]

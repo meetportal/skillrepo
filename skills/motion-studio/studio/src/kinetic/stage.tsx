@@ -11,11 +11,11 @@ export const kickScale = (frame: number, kicks: Kick[]) =>
     return acc + amount * Math.exp(-t / 4) * (t < 2 ? t / 2 : 1);
   }, 0);
 
-export const Grain: React.FC = () => {
+export const Grain: React.FC<{ opacity?: number }> = ({ opacity = 0.09 }) => {
   const frame = useCurrentFrame();
   const seed = Math.floor(frame / 2);
   return (
-    <AbsoluteFill style={{ opacity: 0.09, mixBlendMode: "overlay", pointerEvents: "none" }}>
+    <AbsoluteFill style={{ opacity, mixBlendMode: "overlay", pointerEvents: "none" }}>
       <svg width="100%" height="100%">
         <filter id={`grain-${seed}`}>
           <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed={Math.floor(random(seed) * 1000)} />

@@ -30,7 +30,7 @@ def encode(src: pathlib.Path, audio: pathlib.Path, dst: pathlib.Path, m: dict) -
     )
     run([
         "ffmpeg", "-y", "-hide_banner", "-i", str(src), "-i", str(audio), "-map", "0:v:0", "-map", "1:a:0", "-af", norm,
-        "-c:v", "libx264", "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p", "-crf", "10", "-preset", "slow", "-x264-params", "aq-mode=3:aq-strength=0.9:deblock=-1,-1",
+        "-c:v", "libx264", "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p", "-crf", "10", "-preset", "slow", "-tune", "grain", "-x264-params", "aq-mode=3:aq-strength=0.9:deblock=-1,-1",
         "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
         "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-shortest", "-movflags", "+faststart", str(dst),
     ])

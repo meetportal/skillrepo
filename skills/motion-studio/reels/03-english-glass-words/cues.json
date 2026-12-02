@@ -1,0 +1,135 @@
+[
+ {
+  "word": 4,
+  "frames": -2,
+  "name": "impact",
+  "db": -17
+ },
+ {
+  "word": 6,
+  "frames": -4,
+  "name": "swoosh",
+  "db": -18
+ },
+ {
+  "word": 8,
+  "frames": -14,
+  "name": "whoosh",
+  "db": -14
+ },
+ {
+  "word": 15,
+  "frames": -1,
+  "name": "impact",
+  "db": -11
+ },
+ {
+  "word": 16,
+  "frames": -2,
+  "name": "impact",
+  "db": -17
+ },
+ {
+  "word": 18,
+  "frames": 0,
+  "name": "pop",
+  "db": -18
+ },
+ {
+  "word": 23,
+  "frames": -1,
+  "name": "impact",
+  "db": -19
+ },
+ {
+  "word": 24,
+  "frames": -13,
+  "name": "swoosh",
+  "db": -14
+ },
+ {
+  "word": 26,
+  "frames": 0,
+  "name": "pop",
+  "db": -19
+ },
+ {
+  "word": 27,
+  "frames": -13,
+  "name": "whoosh",
+  "db": -14
+ },
+ {
+  "word": 29,
+  "frames": 0,
+  "name": "click",
+  "db": -17
+ },
+ {
+  "word": 30,
+  "frames": 0,
+  "name": "click",
+  "db": -17
+ },
+ {
+  "word": 32,
+  "frames": 0,
+  "name": "click",
+  "db": -17
+ },
+ {
+  "word": 32,
+  "frames": 10,
+  "name": "ding",
+  "db": -18
+ },
+ {
+  "word": 33,
+  "frames": -13,
+  "name": "swoosh",
+  "db": -14
+ },
+ {
+  "word": 33,
+  "frames": 4,
+  "name": "tick",
+  "db": -17
+ },
+ {
+  "word": 37,
+  "frames": -13,
+  "name": "whoosh",
+  "db": -15
+ },
+ {
+  "word": 39,
+  "frames": -1,
+  "name": "impact",
+  "db": -15
+ },
+ {
+  "word": 41,
+  "frames": 44,
+  "name": "ding",
+  "db": -15
+ },
+ {
+  "word": 39,
+  "frames": 12,
+  "name": "riser",
+  "db": -19,
+  "len": 1.2
+ },
+ {
+  "word": 41,
+  "frames": -12,
+  "name": "impact",
+  "db": -15
+ },
+ {
+  "word": 4,
+  "frames": -30,
+  "name": "swoosh",
+  "db": -22
+ }
+]

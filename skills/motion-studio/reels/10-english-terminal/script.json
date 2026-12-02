@@ -1,0 +1,10 @@
+{
+  "title": "Terminal (English)",
+  "language": "english",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "voice_name": "Brian (ElevenLabs premade)",
+  "model_id": "eleven_v4",
+  "language_code": "en",
+  "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.3, "speed": 1.0},
+  "script": "Your cold email setup, in one command. Right now: one domain, no warm-up, no SPF, DKIM or DMARC. That's why you land in spam. Mail Infra provisions separate domains, warms every inbox, writes your DNS records, and sets safe limits per inbox. All green. mailinfra.co=mailinfra_dot_co."
+}

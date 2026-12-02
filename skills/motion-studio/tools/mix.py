@@ -29,7 +29,7 @@ def build(args) -> list[str]:
     vo_delay = int(round(args.vo_at * 1000))
     parts = [
         f"[0:a]aresample=48000,aformat=channel_layouts=stereo,{VOICE_CHAIN},adelay={vo_delay}|{vo_delay},apad,atrim=0:{duration},asplit=2[vo][key]",
-        f"[1:a]aresample=48000,aformat=channel_layouts=stereo,volume={args.music_db}dB,atrim=0:{duration},asetpts=N/SR/TB,"
+        f"[1:a]aresample=48000,aformat=channel_layouts=stereo,highpass=f=60,volume={args.music_db}dB,atrim=0:{duration},asetpts=N/SR/TB,"
         f"volume='1+{10 ** (args.music_lift / 20) - 1:.3f}*min(1,max(0,(t-{args.lift_at})/0.6))':eval=frame,"
         f"afade=t=in:d=0.25,afade=t=out:st={duration - args.music_fade}:d={args.music_fade},asetpts=N/SR/TB[bed]",
         "[bed][key]sidechaincompress=threshold=0.02:ratio=5:attack=25:release=350:knee=3:makeup=1[ducked]",

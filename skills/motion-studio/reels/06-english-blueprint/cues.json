@@ -1,0 +1,296 @@
+[
+ {
+  "word": 0,
+  "frames": -4,
+  "name": "06-pen",
+  "db": -28
+ },
+ {
+  "word": 3,
+  "frames": 0,
+  "name": "06-pen",
+  "db": -27
+ },
+ {
+  "word": 3,
+  "frames": 10,
+  "name": "06-pen-short",
+  "db": -29
+ },
+ {
+  "word": 4,
+  "frames": 10,
+  "name": "06-ruler",
+  "db": -28
+ },
+ {
+  "word": 8,
+  "frames": -24,
+  "name": "06-slide",
+  "db": -22
+ },
+ {
+  "word": 8,
+  "frames": 0,
+  "name": "06-pen",
+  "db": -28
+ },
+ {
+  "word": 8,
+  "frames": 8,
+  "name": "06-ruler",
+  "db": -28
+ },
+ {
+  "word": 8,
+  "frames": 24,
+  "name": "06-ruler",
+  "db": -29
+ },
+ {
+  "word": 10,
+  "frames": 0,
+  "name": "06-tick",
+  "db": -24
+ },
+ {
+  "word": 10,
+  "frames": 6,
+  "name": "06-tick",
+  "db": -24
+ },
+ {
+  "word": 10,
+  "frames": 12,
+  "name": "06-tick",
+  "db": -24
+ },
+ {
+  "word": 13,
+  "frames": 2,
+  "name": "06-crack",
+  "db": -11
+ },
+ {
+  "word": 14,
+  "frames": -12,
+  "name": "06-pen-short",
+  "db": -25
+ },
+ {
+  "word": 14,
+  "frames": -6,
+  "name": "06-pen-short",
+  "db": -25
+ },
+ {
+  "word": 14,
+  "frames": 0,
+  "name": "06-sheet",
+  "db": -17
+ },
+ {
+  "word": 14,
+  "frames": 12,
+  "name": "06-pen",
+  "db": -28
+ },
+ {
+  "word": 16,
+  "frames": 8,
+  "name": "06-ruler",
+  "db": -28
+ },
+ {
+  "word": 18,
+  "frames": 0,
+  "name": "06-tick",
+  "db": -22
+ },
+ {
+  "word": 18,
+  "frames": 5,
+  "name": "06-tick",
+  "db": -22
+ },
+ {
+  "word": 18,
+  "frames": 10,
+  "name": "06-tick",
+  "db": -22
+ },
+ {
+  "word": 21,
+  "frames": 0,
+  "name": "06-tick",
+  "db": -23
+ },
+ {
+  "word": 21,
+  "frames": 14,
+  "name": "06-pen",
+  "db": -28
+ },
+ {
+  "word": 22,
+  "frames": -8,
+  "name": "06-slide",
+  "db": -23
+ },
+ {
+  "word": 22,
+  "frames": -4,
+  "name": "06-pen-short",
+  "db": -27
+ },
+ {
+  "word": 23,
+  "frames": -4,
+  "name": "06-pen-short",
+  "db": -27
+ },
+ {
+  "word": 25,
+  "frames": -4,
+  "name": "06-pen-short",
+  "db": -27
+ },
+ {
+  "word": 26,
+  "frames": 0,
+  "name": "click",
+  "db": -20
+ },
+ {
+  "word": 26,
+  "frames": 4,
+  "name": "click",
+  "db": -20
+ },
+ {
+  "word": 26,
+  "frames": 8,
+  "name": "click",
+  "db": -20
+ },
+ {
+  "word": 29,
+  "frames": -12,
+  "name": "06-slide",
+  "db": -21
+ },
+ {
+  "word": 29,
+  "frames": -8,
+  "name": "06-pen",
+  "db": -28
+ },
+ {
+  "word": 29,
+  "frames": 2,
+  "name": "whoosh",
+  "db": -24
+ },
+ {
+  "word": 30,
+  "frames": 4,
+  "name": "06-tick",
+  "db": -19
+ },
+ {
+  "word": 32,
+  "frames": 10,
+  "name": "06-tick",
+  "db": -24
+ },
+ {
+  "word": 32,
+  "frames": 14,
+  "name": "06-tick",
+  "db": -24
+ },
+ {
+  "word": 32,
+  "frames": 18,
+  "name": "06-tick",
+  "db": -24
+ },
+ {
+  "word": 32,
+  "frames": 22,
+  "name": "06-tick",
+  "db": -24
+ },
+ {
+  "word": 33,
+  "frames": -4,
+  "name": "06-ruler",
+  "db": -27
+ },
+ {
+  "word": 33,
+  "frames": 4,
+  "name": "06-slide",
+  "db": -22
+ },
+ {
+  "word": 34,
+  "frames": 10,
+  "name": "06-stamp",
+  "db": -6
+ },
+ {
+  "word": 35,
+  "frames": -6,
+  "name": "06-sheet",
+  "db": -18
+ },
+ {
+  "word": 39,
+  "frames": -22,
+  "name": "06-flip",
+  "db": -15
+ },
+ {
+  "word": 39,
+  "frames": -6,
+  "name": "06-hit",
+  "db": -15
+ },
+ {
+  "word": 39,
+  "frames": 8,
+  "name": "06-sting",
+  "db": -15
+ },
+ {
+  "word": 39,
+  "frames": 30,
+  "name": "06-hit",
+  "db": -15
+ },
+ {
+  "word": 39,
+  "frames": 30,
+  "name": "06-tick",
+  "db": -17
+ },
+ {
+  "word": 13,
+  "frames": 2,
+  "name": "06-hit",
+  "db": -18
+ },
+ {
+  "word": 34,
+  "frames": 10,
+  "name": "06-hit",
+  "db": -17
+ },
+ {
+  "word": 34,
+  "frames": 10,
+  "name": "impact",
+  "db": -12
+ }
+]

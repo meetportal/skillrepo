@@ -1,0 +1,227 @@
+[
+ {
+  "text": "Your",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "text": "cold",
+  "start": 0.24,
+  "end": 0.48
+ },
+ {
+  "text": "email",
+  "start": 0.64,
+  "end": 0.88
+ },
+ {
+  "text": "setup,",
+  "start": 1.04,
+  "end": 1.68
+ },
+ {
+  "text": "in",
+  "start": 1.76,
+  "end": 1.84
+ },
+ {
+  "text": "one",
+  "start": 2.0,
+  "end": 2.16
+ },
+ {
+  "text": "command.",
+  "start": 2.24,
+  "end": 2.96
+ },
+ {
+  "text": "Right",
+  "start": 3.2,
+  "end": 3.36
+ },
+ {
+  "text": "now:",
+  "start": 3.44,
+  "end": 4.16
+ },
+ {
+  "text": "one",
+  "start": 4.24,
+  "end": 4.32
+ },
+ {
+  "text": "domain,",
+  "start": 4.4,
+  "end": 5.12
+ },
+ {
+  "text": "no",
+  "start": 5.2,
+  "end": 5.36
+ },
+ {
+  "text": "warm-up,",
+  "start": 5.44,
+  "end": 6.08
+ },
+ {
+  "text": "no",
+  "start": 6.16,
+  "end": 6.32
+ },
+ {
+  "text": "SPF,",
+  "start": 6.4,
+  "end": 7.2
+ },
+ {
+  "text": "DKIM",
+  "start": 7.28,
+  "end": 8.08
+ },
+ {
+  "text": "or",
+  "start": 8.24,
+  "end": 8.32
+ },
+ {
+  "text": "DMARC.",
+  "start": 8.48,
+  "end": 9.6
+ },
+ {
+  "text": "That's",
+  "start": 9.84,
+  "end": 10.08
+ },
+ {
+  "text": "why",
+  "start": 10.16,
+  "end": 10.24
+ },
+ {
+  "text": "you",
+  "start": 10.28,
+  "end": 10.32
+ },
+ {
+  "text": "land",
+  "start": 10.4,
+  "end": 10.56
+ },
+ {
+  "text": "in",
+  "start": 10.6,
+  "end": 10.64
+ },
+ {
+  "text": "spam.",
+  "start": 10.72,
+  "end": 11.44
+ },
+ {
+  "text": "Mail",
+  "start": 11.68,
+  "end": 11.92
+ },
+ {
+  "text": "Infra",
+  "start": 12.0,
+  "end": 12.32
+ },
+ {
+  "text": "provisions",
+  "start": 12.4,
+  "end": 12.88
+ },
+ {
+  "text": "separate",
+  "start": 12.96,
+  "end": 13.28
+ },
+ {
+  "text": "domains,",
+  "start": 13.56,
+  "end": 14.16
+ },
+ {
+  "text": "warms",
+  "start": 14.24,
+  "end": 14.64
+ },
+ {
+  "text": "every",
+  "start": 14.72,
+  "end": 14.96
+ },
+ {
+  "text": "inbox,",
+  "start": 15.04,
+  "end": 15.84
+ },
+ {
+  "text": "writes",
+  "start": 15.92,
+  "end": 16.16
+ },
+ {
+  "text": "your",
+  "start": 16.2,
+  "end": 16.24
+ },
+ {
+  "text": "DNS",
+  "start": 16.4,
+  "end": 16.72
+ },
+ {
+  "text": "records,",
+  "start": 16.8,
+  "end": 17.44
+ },
+ {
+  "text": "and",
+  "start": 17.52,
+  "end": 17.6
+ },
+ {
+  "text": "sets",
+  "start": 17.76,
+  "end": 18.0
+ },
+ {
+  "text": "safe",
+  "start": 18.08,
+  "end": 18.32
+ },
+ {
+  "text": "limits",
+  "start": 18.4,
+  "end": 18.64
+ },
+ {
+  "text": "per",
+  "start": 18.72,
+  "end": 18.88
+ },
+ {
+  "text": "inbox.",
+  "start": 19.12,
+  "end": 19.76
+ },
+ {
+  "text": "All",
+  "start": 19.84,
+  "end": 20.08
+ },
+ {
+  "text": "green.",
+  "start": 20.28,
+  "end": 20.96
+ },
+ {
+  "text": "mailinfra.co",
+  "start": 21.12,
+  "end": 22.64
+ }
+]

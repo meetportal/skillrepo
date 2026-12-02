@@ -1,0 +1,50 @@
+[
+ {
+  "id": "1_hook",
+  "from": 0,
+  "to": 101,
+  "what": "1_hook"
+ },
+ {
+  "id": "2_burn",
+  "from": 101,
+  "to": 204,
+  "what": "2_burn"
+ },
+ {
+  "id": "3_spread",
+  "from": 204,
+  "to": 295,
+  "what": "3_spread"
+ },
+ {
+  "id": "4_warm",
+  "from": 295,
+  "to": 343,
+  "what": "4_warm"
+ },
+ {
+  "id": "5_auth",
+  "from": 343,
+  "to": 470,
+  "what": "5_auth"
+ },
+ {
+  "id": "6_limits",
+  "from": 470,
+  "to": 518,
+  "what": "6_limits"
+ },
+ {
+  "id": "7_payoff",
+  "from": 518,
+  "to": 596,
+  "what": "7_payoff"
+ },
+ {
+  "id": "end",
+  "from": 596,
+  "to": 692,
+  "what": "end card"
+ }
+]

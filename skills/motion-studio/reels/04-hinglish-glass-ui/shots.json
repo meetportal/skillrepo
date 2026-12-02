@@ -1,0 +1,50 @@
+[
+ {
+  "id": "1_spam",
+  "from": 0,
+  "to": 72,
+  "what": "1_spam"
+ },
+ {
+  "id": "2_copy",
+  "from": 72,
+  "to": 128,
+  "what": "2_copy"
+ },
+ {
+  "id": "3_setup",
+  "from": 128,
+  "to": 174,
+  "what": "3_setup"
+ },
+ {
+  "id": "4_fix",
+  "from": 174,
+  "to": 312,
+  "what": "4_fix"
+ },
+ {
+  "id": "5_auth",
+  "from": 312,
+  "to": 422,
+  "what": "5_auth"
+ },
+ {
+  "id": "6_limits",
+  "from": 422,
+  "to": 512,
+  "what": "6_limits"
+ },
+ {
+  "id": "7_send",
+  "from": 512,
+  "to": 586,
+  "what": "7_send"
+ },
+ {
+  "id": "end",
+  "from": 586,
+  "to": 670,
+  "what": "end"
+ }
+]

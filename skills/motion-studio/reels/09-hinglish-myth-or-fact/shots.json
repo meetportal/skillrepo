@@ -1,0 +1,38 @@
+[
+ {
+  "id": "1_title",
+  "from": 0,
+  "to": 53,
+  "what": "1_title"
+ },
+ {
+  "id": "2_q1_card",
+  "from": 53,
+  "to": 215,
+  "what": "2_q1_card"
+ },
+ {
+  "id": "3_q2_split",
+  "from": 215,
+  "to": 359,
+  "what": "3_q2_split"
+ },
+ {
+  "id": "4_q3_fullbleed",
+  "from": 359,
+  "to": 528,
+  "what": "4_q3_fullbleed"
+ },
+ {
+  "id": "5_fact",
+  "from": 528,
+  "to": 671,
+  "what": "5_fact"
+ },
+ {
+  "id": "end",
+  "from": 671,
+  "to": 803,
+  "what": "end"
+ }
+]

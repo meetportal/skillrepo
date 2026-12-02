@@ -1,0 +1,242 @@
+[
+ {
+  "text": "Every",
+  "start": 0.0,
+  "end": 0.32
+ },
+ {
+  "text": "cold",
+  "start": 0.4,
+  "end": 0.64
+ },
+ {
+  "text": "email",
+  "start": 0.8,
+  "end": 1.2
+ },
+ {
+  "text": "takes",
+  "start": 1.28,
+  "end": 1.44
+ },
+ {
+  "text": "a",
+  "start": 1.52,
+  "end": 1.56
+ },
+ {
+  "text": "trip.",
+  "start": 1.6,
+  "end": 2.24
+ },
+ {
+  "text": "Most",
+  "start": 2.62,
+  "end": 2.94
+ },
+ {
+  "text": "never",
+  "start": 3.1,
+  "end": 3.34
+ },
+ {
+  "text": "land.",
+  "start": 3.54,
+  "end": 3.98
+ },
+ {
+  "text": "Send",
+  "start": 4.36,
+  "end": 4.6
+ },
+ {
+  "text": "it",
+  "start": 4.68,
+  "end": 4.76
+ },
+ {
+  "text": "all",
+  "start": 4.84,
+  "end": 4.92
+ },
+ {
+  "text": "from",
+  "start": 5.04,
+  "end": 5.16
+ },
+ {
+  "text": "one",
+  "start": 5.24,
+  "end": 5.32
+ },
+ {
+  "text": "domain,",
+  "start": 5.4,
+  "end": 6.12
+ },
+ {
+  "text": "and",
+  "start": 6.16,
+  "end": 6.2
+ },
+ {
+  "text": "it",
+  "start": 6.28,
+  "end": 6.36
+ },
+ {
+  "text": "ends",
+  "start": 6.44,
+  "end": 6.6
+ },
+ {
+  "text": "in",
+  "start": 6.68,
+  "end": 6.76
+ },
+ {
+  "text": "spam.",
+  "start": 7.14,
+  "end": 8.18
+ },
+ {
+  "text": "Mail",
+  "start": 8.48,
+  "end": 8.64
+ },
+ {
+  "text": "Infra",
+  "start": 8.76,
+  "end": 9.04
+ },
+ {
+  "text": "spreads",
+  "start": 9.12,
+  "end": 9.36
+ },
+ {
+  "text": "your",
+  "start": 9.44,
+  "end": 9.6
+ },
+ {
+  "text": "sending",
+  "start": 9.76,
+  "end": 9.92
+ },
+ {
+  "text": "across",
+  "start": 10.0,
+  "end": 10.32
+ },
+ {
+  "text": "separate",
+  "start": 10.4,
+  "end": 10.72
+ },
+ {
+  "text": "domains,",
+  "start": 11.0,
+  "end": 11.68
+ },
+ {
+  "text": "warms",
+  "start": 11.76,
+  "end": 12.24
+ },
+ {
+  "text": "every",
+  "start": 12.32,
+  "end": 12.56
+ },
+ {
+  "text": "inbox,",
+  "start": 12.84,
+  "end": 13.44
+ },
+ {
+  "text": "sets",
+  "start": 13.52,
+  "end": 13.84
+ },
+ {
+  "text": "SPF,",
+  "start": 13.92,
+  "end": 14.853
+ },
+ {
+  "text": "DKIM",
+  "start": 14.907,
+  "end": 15.68
+ },
+ {
+  "text": "and",
+  "start": 15.84,
+  "end": 16.0
+ },
+ {
+  "text": "DMARC,",
+  "start": 16.08,
+  "end": 17.36
+ },
+ {
+  "text": "and",
+  "start": 17.44,
+  "end": 17.6
+ },
+ {
+  "text": "keeps",
+  "start": 17.64,
+  "end": 17.92
+ },
+ {
+  "text": "each",
+  "start": 18.0,
+  "end": 18.24
+ },
+ {
+  "text": "inbox",
+  "start": 18.48,
+  "end": 18.72
+ },
+ {
+  "text": "under",
+  "start": 18.88,
+  "end": 19.04
+ },
+ {
+  "text": "a",
+  "start": 19.12,
+  "end": 19.2
+ },
+ {
+  "text": "safe",
+  "start": 19.32,
+  "end": 19.44
+ },
+ {
+  "text": "limit.",
+  "start": 19.52,
+  "end": 20.24
+ },
+ {
+  "text": "Built",
+  "start": 20.67,
+  "end": 20.91
+ },
+ {
+  "text": "to",
+  "start": 20.99,
+  "end": 21.07
+ },
+ {
+  "text": "land.",
+  "start": 21.27,
+  "end": 21.87
+ },
+ {
+  "text": "mailinfra.co",
+  "start": 22.17,
+  "end": 23.77
+ }
+]

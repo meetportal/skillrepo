@@ -1,0 +1,15 @@
+{
+  "title": "Exploded view (Hinglish)",
+  "language": "hinglish",
+  "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+  "voice_name": "Bella (ElevenLabs premade)",
+  "model_id": "eleven_v4",
+  "language_code": "hi",
+  "voice_settings": {
+    "stability": 0.45,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "speed": 1.0
+  },
+  "script": "Aapke=आपके cold email setup ke=के andar=अंदर kya=क्या hota=होता hai?=है? Dekho.=देखो। Neeche=नीचे alag=अलग alag=अलग domains. Uske=उसके upar=ऊपर warm inboxes. Phir=फिर SPF, DKIM, DMARC. Aur=और sabse=सबसे upar=ऊपर har=हर inbox ki=की safe limit. Mail Infra ye=ये poora=पूरा stack banata=बनाता hai.=है। Safe domains. Scalable sending. mailinfra.co=mailinfra_dot_co."
+}

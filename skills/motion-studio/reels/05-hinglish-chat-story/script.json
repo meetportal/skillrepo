@@ -1,0 +1,10 @@
+{
+  "title": "Chat story (Hinglish)",
+  "language": "hinglish",
+  "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+  "voice_name": "Bella (ElevenLabs premade)",
+  "model_id": "eleven_v4",
+  "language_code": "hi",
+  "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.35, "speed": 1.0},
+  "script": "Arre,=अरे, spam mein=में ja=जा rahe=रहे hain?=हैं? Kyunki=क्योंकि sab=सब kuch=कुछ ek=एक hi=ही domain se=से ja=जा raha=रहा hai.=है। Na=ना warm-up,=warm_up, na=ना SPF, DKIM, DMARC. Mail Infra alag=अलग domains deta=देता hai,=है, inboxes warm karta=करता hai,=है, records set karta=करता hai,=है, aur=और har=हर inbox pe=पे safe limit rakhta=रखता hai.=है। Tum=तुम bas=बस likho.=लिखो। mailinfra.co=mailinfra_dot_co."
+}

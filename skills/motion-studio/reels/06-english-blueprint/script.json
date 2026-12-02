@@ -1,0 +1,10 @@
+{
+  "title": "Blueprint (English)",
+  "language": "english",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "voice_name": "Brian (ElevenLabs premade)",
+  "model_id": "eleven_v4",
+  "language_code": "en",
+  "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.3, "speed": 1.0},
+  "script": "Cold email is infrastructure. Build it like one. One domain carrying everything? It cracks. Mail Infra redraws it. Separate domains, warmed inboxes, SPF, DKIM and DMARC fitted, and a safe limit on every inbox. Approved. Safe domains. Scalable sending. mailinfra.co=mailinfra_dot_co."
+}

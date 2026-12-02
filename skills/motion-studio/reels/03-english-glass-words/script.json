@@ -1,0 +1,10 @@
+{
+  "title": "Glass words (English)",
+  "language": "english",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "voice_name": "Brian (ElevenLabs premade)",
+  "model_id": "eleven_v4",
+  "language_code": "en",
+  "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.3, "speed": 1.0},
+  "script": "Your emails aren't the problem. Your setup is. Send everything from one domain, and it burns. Mail Infra spreads the load across separate domains, warms every inbox, and sets SPF, DKIM and DMARC. Safe limits per inbox. Safe domains. Scalable sending. mailinfra.co=mailinfra_dot_co."
+}

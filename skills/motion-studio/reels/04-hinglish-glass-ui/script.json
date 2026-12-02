@@ -1,0 +1,10 @@
+{
+  "title": "Glass UI (Hinglish)",
+  "language": "hinglish",
+  "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+  "voice_name": "Bella (ElevenLabs premade)",
+  "model_id": "eleven_v4",
+  "language_code": "hi",
+  "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.3, "speed": 1.0},
+  "script": "Cold email spam mein=में ja=जा rahi=रही hai?=है? Problem=प्रॉब्लम aapki=आपकी copy=कॉपी nahi,=नहीं, setup=सेटअप hai.=है। Mail Infra aapke=आपके liye=लिए alag=अलग domains leta=लेता hai,=है, inboxes warm karta=करता hai,=है, SPF, DKIM, DMARC set karta=करता hai,=है, aur=और har=हर inbox pe=पे safe limit rakhta=रखता hai.=है। Aap=आप bas=बस likho=लिखो aur=और bhejo.=भेजो। mailinfra.co=mailinfra_dot_co."
+}

@@ -1,0 +1,242 @@
+[
+ {
+  "text": "Arre,",
+  "start": 0.25,
+  "end": 0.699
+ },
+ {
+  "text": "spam",
+  "start": 0.848,
+  "end": 1.147
+ },
+ {
+  "text": "mein",
+  "start": 1.172,
+  "end": 1.259
+ },
+ {
+  "text": "ja",
+  "start": 1.297,
+  "end": 1.409
+ },
+ {
+  "text": "rahe",
+  "start": 1.446,
+  "end": 1.596
+ },
+ {
+  "text": "hain?",
+  "start": 1.671,
+  "end": 1.895
+ },
+ {
+  "text": "Kyunki",
+  "start": 2.269,
+  "end": 2.568
+ },
+ {
+  "text": "sab",
+  "start": 2.643,
+  "end": 2.792
+ },
+ {
+  "text": "kuch",
+  "start": 2.867,
+  "end": 3.166
+ },
+ {
+  "text": "ek",
+  "start": 3.241,
+  "end": 3.39
+ },
+ {
+  "text": "hi",
+  "start": 3.428,
+  "end": 3.502
+ },
+ {
+  "text": "domain",
+  "start": 3.54,
+  "end": 3.839
+ },
+ {
+  "text": "se",
+  "start": 3.914,
+  "end": 3.988
+ },
+ {
+  "text": "ja",
+  "start": 4.063,
+  "end": 4.138
+ },
+ {
+  "text": "raha",
+  "start": 4.175,
+  "end": 4.362
+ },
+ {
+  "text": "hai.",
+  "start": 4.4,
+  "end": 4.886
+ },
+ {
+  "text": "Na",
+  "start": 5.31,
+  "end": 5.385
+ },
+ {
+  "text": "warm-up,",
+  "start": 5.46,
+  "end": 6.133
+ },
+ {
+  "text": "na",
+  "start": 6.17,
+  "end": 6.282
+ },
+ {
+  "text": "SPF,",
+  "start": 6.357,
+  "end": 7.179
+ },
+ {
+  "text": "DKIM,",
+  "start": 7.254,
+  "end": 8.114
+ },
+ {
+  "text": "DMARC.",
+  "start": 8.226,
+  "end": 9.572
+ },
+ {
+  "text": "Mail",
+  "start": 9.984,
+  "end": 10.096
+ },
+ {
+  "text": "Infra",
+  "start": 10.171,
+  "end": 10.545
+ },
+ {
+  "text": "alag",
+  "start": 10.694,
+  "end": 10.919
+ },
+ {
+  "text": "domains",
+  "start": 10.993,
+  "end": 11.367
+ },
+ {
+  "text": "deta",
+  "start": 11.442,
+  "end": 11.666
+ },
+ {
+  "text": "hai,",
+  "start": 11.704,
+  "end": 12.19
+ },
+ {
+  "text": "inboxes",
+  "start": 12.264,
+  "end": 12.788
+ },
+ {
+  "text": "warm",
+  "start": 12.863,
+  "end": 13.087
+ },
+ {
+  "text": "karta",
+  "start": 13.162,
+  "end": 13.423
+ },
+ {
+  "text": "hai,",
+  "start": 13.461,
+  "end": 13.909
+ },
+ {
+  "text": "records",
+  "start": 13.984,
+  "end": 14.433
+ },
+ {
+  "text": "set",
+  "start": 14.545,
+  "end": 14.657
+ },
+ {
+  "text": "karta",
+  "start": 14.732,
+  "end": 14.993
+ },
+ {
+  "text": "hai,",
+  "start": 15.031,
+  "end": 15.479
+ },
+ {
+  "text": "aur",
+  "start": 15.554,
+  "end": 15.704
+ },
+ {
+  "text": "har",
+  "start": 15.779,
+  "end": 15.928
+ },
+ {
+  "text": "inbox",
+  "start": 16.003,
+  "end": 16.451
+ },
+ {
+  "text": "pe",
+  "start": 16.489,
+  "end": 16.75
+ },
+ {
+  "text": "safe",
+  "start": 16.9,
+  "end": 17.05
+ },
+ {
+  "text": "limit",
+  "start": 17.162,
+  "end": 17.274
+ },
+ {
+  "text": "rakhta",
+  "start": 17.349,
+  "end": 17.61
+ },
+ {
+  "text": "hai.",
+  "start": 17.648,
+  "end": 18.171
+ },
+ {
+  "text": "Tum",
+  "start": 18.496,
+  "end": 18.608
+ },
+ {
+  "text": "bas",
+  "start": 18.645,
+  "end": 18.795
+ },
+ {
+  "text": "likho.",
+  "start": 18.832,
+  "end": 19.543
+ },
+ {
+  "text": "mailinfra.co",
+  "start": 19.692,
+  "end": 21.187
+ }
+]

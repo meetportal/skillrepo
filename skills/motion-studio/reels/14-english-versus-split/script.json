@@ -1,0 +1,15 @@
+{
+  "title": "Versus split (English)",
+  "language": "english",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "voice_name": "Brian (ElevenLabs premade)",
+  "model_id": "eleven_v4",
+  "language_code": "en",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.3,
+    "speed": 1.0
+  },
+  "script": "There's a hard way and a right way to set up cold email. The hard way: one domain, cold inboxes, missing records, no limits. Straight to spam. The Mail Infra way: separate domains, warmed inboxes, SPF, DKIM and DMARC set, safe limits per inbox. Straight to the inbox. mailinfra.co=mailinfra_dot_co."
+}

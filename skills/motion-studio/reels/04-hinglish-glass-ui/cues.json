@@ -1,0 +1,152 @@
+[
+ {
+  "word": 0,
+  "frames": -2,
+  "name": "click",
+  "db": -20
+ },
+ {
+  "word": 1,
+  "frames": -8,
+  "name": "swoosh",
+  "db": -21
+ },
+ {
+  "word": 2,
+  "frames": 2,
+  "name": "impact",
+  "db": -19
+ },
+ {
+  "word": 7,
+  "frames": -10,
+  "name": "swoosh",
+  "db": -22
+ },
+ {
+  "word": 10,
+  "frames": 0,
+  "name": "pop",
+  "db": -20
+ },
+ {
+  "word": 11,
+  "frames": 0,
+  "name": "tick",
+  "db": -20
+ },
+ {
+  "word": 11,
+  "frames": 4,
+  "name": "tick",
+  "db": -21
+ },
+ {
+  "word": 11,
+  "frames": 8,
+  "name": "tick",
+  "db": -22
+ },
+ {
+  "word": 13,
+  "frames": 0,
+  "name": "pop",
+  "db": -19
+ },
+ {
+  "word": 17,
+  "frames": -4,
+  "name": "click",
+  "db": -20
+ },
+ {
+  "word": 18,
+  "frames": 0,
+  "name": "pop",
+  "db": -20
+ },
+ {
+  "word": 21,
+  "frames": -4,
+  "name": "click",
+  "db": -20
+ },
+ {
+  "word": 24,
+  "frames": 2,
+  "name": "ding",
+  "db": -22
+ },
+ {
+  "word": 25,
+  "frames": -3,
+  "name": "click",
+  "db": -18
+ },
+ {
+  "word": 26,
+  "frames": -3,
+  "name": "click",
+  "db": -18
+ },
+ {
+  "word": 27,
+  "frames": -3,
+  "name": "click",
+  "db": -18
+ },
+ {
+  "word": 28,
+  "frames": -2,
+  "name": "ding",
+  "db": -20
+ },
+ {
+  "word": 35,
+  "frames": -7,
+  "name": "click",
+  "db": -20
+ },
+ {
+  "word": 35,
+  "frames": -4,
+  "name": "swoosh",
+  "db": -24
+ },
+ {
+  "word": 36,
+  "frames": 6,
+  "name": "pop",
+  "db": -21
+ },
+ {
+  "word": 43,
+  "frames": 0,
+  "name": "click",
+  "db": -18
+ },
+ {
+  "word": 43,
+  "frames": 4,
+  "name": "whoosh",
+  "db": -20
+ },
+ {
+  "word": 44,
+  "frames": -12,
+  "name": "swoosh",
+  "db": -21
+ },
+ {
+  "word": 43,
+  "frames": 15,
+  "name": "ding",
+  "db": -16
+ },
+ {
+  "word": 44,
+  "frames": 75,
+  "name": "click",
+  "db": -17
+ }
+]
