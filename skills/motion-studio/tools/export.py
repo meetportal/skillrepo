@@ -1,11 +1,12 @@
 import argparse
 import json
+import os
 import pathlib
 import re
 import subprocess
 
 TARGET_I = -14.0
-TARGET_TP = -1.5
+TARGET_TP = float(os.environ.get("EXPORT_TP", "-1.5"))
 TARGET_LRA = 11.0
 
 

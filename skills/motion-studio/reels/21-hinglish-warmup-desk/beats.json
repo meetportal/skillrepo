@@ -1,0 +1,36 @@
+{
+ "end_len": 132,
+ "shots": [
+  {"id": "1_new_inbox", "word": 0, "offset": -6},
+  {"id": "2_no_bulk", "word": 3, "offset": -6},
+  {"id": "3_warm_up", "word": 8, "offset": -6},
+  {"id": "4_mail_infra", "word": 15, "offset": -8},
+  {"id": "5_write", "word": 25, "offset": -8},
+  {"id": "end", "word": 28, "offset": -6}
+ ],
+ "cues": [
+  {"frame": 0, "name": "10-keys", "db": -28},
+  {"frame": 4, "name": "pop", "db": -22},
+  {"word": 3, "offset": -6, "name": "11-click", "db": -24},
+  {"word": 3, "offset": 0, "name": "10-keys", "db": -28},
+  {"word": 5, "offset": 0, "name": "11-plop", "db": -24},
+  {"word": 6, "offset": -8, "name": "14-whoosh", "db": -22},
+  {"word": 6, "offset": -1, "name": "10-error", "db": -21},
+  {"word": 8, "offset": -6, "name": "11-click", "db": -24},
+  {"word": 9, "offset": 0, "name": "10-tick-hi", "db": -26},
+  {"word": 10, "offset": 0, "name": "10-tick-hi", "db": -26},
+  {"word": 11, "offset": 0, "name": "10-tick-hi", "db": -26},
+  {"word": 12, "offset": 0, "name": "10-tick-hi", "db": -26},
+  {"word": 14, "offset": 0, "name": "10-tick-hi", "db": -26},
+  {"word": 15, "offset": -8, "name": "11-click", "db": -24},
+  {"word": 16, "offset": 0, "name": "10-chime", "db": -22},
+  {"word": 18, "offset": -2, "name": "12-click", "db": -24},
+  {"word": 18, "offset": 4, "name": "07-rustle", "db": -24},
+  {"word": 21, "offset": 0, "name": "10-green", "db": -24},
+  {"word": 25, "offset": -8, "name": "11-click", "db": -24},
+  {"word": 25, "offset": 0, "name": "10-keys", "db": -28},
+  {"word": 27, "offset": 8, "name": "05-send", "db": -20},
+  {"word": 28, "offset": -20, "name": "14-whoosh", "db": -24},
+  {"word": 28, "offset": 40, "name": "05-sting", "db": -19}
+ ]
+}

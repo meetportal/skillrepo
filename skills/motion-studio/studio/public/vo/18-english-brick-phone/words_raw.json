@@ -1,0 +1,202 @@
+[
+ {
+  "text": "New",
+  "start": 0.0,
+  "end": 0.24
+ },
+ {
+  "text": "message.",
+  "start": 0.52,
+  "end": 1.0
+ },
+ {
+  "text": "Your",
+  "start": 1.2,
+  "end": 1.36
+ },
+ {
+  "text": "cold",
+  "start": 1.44,
+  "end": 1.68
+ },
+ {
+  "text": "emails",
+  "start": 1.76,
+  "end": 2.24
+ },
+ {
+  "text": "never",
+  "start": 2.48,
+  "end": 2.72
+ },
+ {
+  "text": "arrive.",
+  "start": 2.8,
+  "end": 3.56
+ },
+ {
+  "text": "One",
+  "start": 3.84,
+  "end": 4.0
+ },
+ {
+  "text": "domain",
+  "start": 4.2,
+  "end": 4.4
+ },
+ {
+  "text": "sends",
+  "start": 4.48,
+  "end": 4.8
+ },
+ {
+  "text": "everything,",
+  "start": 4.96,
+  "end": 5.76
+ },
+ {
+  "text": "and",
+  "start": 5.84,
+  "end": 5.92
+ },
+ {
+  "text": "it",
+  "start": 6.0,
+  "end": 6.08
+ },
+ {
+  "text": "burns.",
+  "start": 6.16,
+  "end": 6.96
+ },
+ {
+  "text": "Mail",
+  "start": 7.2,
+  "end": 7.44
+ },
+ {
+  "text": "Infra",
+  "start": 7.56,
+  "end": 7.84
+ },
+ {
+  "text": "spreads",
+  "start": 7.92,
+  "end": 8.16
+ },
+ {
+  "text": "your",
+  "start": 8.24,
+  "end": 8.4
+ },
+ {
+  "text": "sending",
+  "start": 8.56,
+  "end": 8.72
+ },
+ {
+  "text": "across",
+  "start": 8.8,
+  "end": 9.12
+ },
+ {
+  "text": "separate",
+  "start": 9.2,
+  "end": 9.44
+ },
+ {
+  "text": "domains,",
+  "start": 9.72,
+  "end": 10.32
+ },
+ {
+  "text": "warms",
+  "start": 10.4,
+  "end": 10.8
+ },
+ {
+  "text": "every",
+  "start": 10.88,
+  "end": 11.12
+ },
+ {
+  "text": "inbox,",
+  "start": 11.2,
+  "end": 12.0
+ },
+ {
+  "text": "sets",
+  "start": 12.08,
+  "end": 12.4
+ },
+ {
+  "text": "SPF,",
+  "start": 12.48,
+  "end": 13.28
+ },
+ {
+  "text": "DKIM",
+  "start": 13.44,
+  "end": 14.24
+ },
+ {
+  "text": "and",
+  "start": 14.48,
+  "end": 14.64
+ },
+ {
+  "text": "DMARC,",
+  "start": 14.8,
+  "end": 16.08
+ },
+ {
+  "text": "and",
+  "start": 16.16,
+  "end": 16.24
+ },
+ {
+  "text": "keeps",
+  "start": 16.32,
+  "end": 16.64
+ },
+ {
+  "text": "each",
+  "start": 16.72,
+  "end": 16.88
+ },
+ {
+  "text": "one",
+  "start": 16.96,
+  "end": 17.2
+ },
+ {
+  "text": "under",
+  "start": 17.36,
+  "end": 17.52
+ },
+ {
+  "text": "safe",
+  "start": 17.64,
+  "end": 17.76
+ },
+ {
+  "text": "limits.",
+  "start": 17.96,
+  "end": 18.44
+ },
+ {
+  "text": "Message",
+  "start": 18.72,
+  "end": 19.12
+ },
+ {
+  "text": "delivered.",
+  "start": 19.2,
+  "end": 20.0
+ },
+ {
+  "text": "mailinfra.co",
+  "start": 20.16,
+  "end": 21.68
+ }
+]

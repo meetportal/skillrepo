@@ -1,0 +1,38 @@
+[
+ {
+  "id": "1_desktop",
+  "from": 0,
+  "to": 102,
+  "what": "1_desktop"
+ },
+ {
+  "id": "2_settings_errors",
+  "from": 102,
+  "to": 230,
+  "what": "2_settings_errors"
+ },
+ {
+  "id": "3_flood",
+  "from": 230,
+  "to": 340,
+  "what": "3_flood"
+ },
+ {
+  "id": "4_chrome_wizard",
+  "from": 340,
+  "to": 608,
+  "what": "4_chrome_wizard"
+ },
+ {
+  "id": "5_sorted",
+  "from": 608,
+  "to": 655,
+  "what": "5_sorted"
+ },
+ {
+  "id": "end",
+  "from": 655,
+  "to": 787,
+  "what": "end"
+ }
+]

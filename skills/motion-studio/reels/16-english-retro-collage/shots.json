@@ -1,0 +1,44 @@
+[
+ {
+  "id": "1_countdown",
+  "from": 0,
+  "to": 134,
+  "what": "1_countdown"
+ },
+ {
+  "id": "2_tv_spam",
+  "from": 134,
+  "to": 218,
+  "what": "2_tv_spam"
+ },
+ {
+  "id": "3_copy",
+  "from": 218,
+  "to": 270,
+  "what": "3_copy"
+ },
+ {
+  "id": "4_setup",
+  "from": 270,
+  "to": 324,
+  "what": "4_setup"
+ },
+ {
+  "id": "5_phone",
+  "from": 324,
+  "to": 493,
+  "what": "5_phone"
+ },
+ {
+  "id": "6_fix",
+  "from": 493,
+  "to": 662,
+  "what": "6_fix"
+ },
+ {
+  "id": "end",
+  "from": 662,
+  "to": 794,
+  "what": "end"
+ }
+]

@@ -1,0 +1,15 @@
+{
+ "title": "WarmupDesk (hinglish)",
+ "language": "hinglish",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura (ElevenLabs premade)",
+ "model_id": "eleven_v4",
+ "language_code": "hi",
+ "voice_settings": {
+  "stability": 0.45,
+  "similarity_boost": 0.8,
+  "style": 0.35,
+  "speed": 1.0
+ },
+ "script": "Naya=नया inbox liya?=लिया? Seedha=सीधा bulk emails mat=मत bhejo.=भेजो। Pehle=पहले warm-up:=warm_up: thoda=थोड़ा roz,=रोज़, dheere=धीरे dheere=धीरे zyada.=ज़्यादा। Mail Infra ye=ये khud=ख़ुद karta=करता hai,=है, safe limits ke=के saath.=साथ। Aap=आप bas=बस likhiye.=लिखिए। mailinfra.co=mailinfra_dot_co."
+}

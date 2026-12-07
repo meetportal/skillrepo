@@ -1,0 +1,192 @@
+[
+ {
+  "text": "Aapka",
+  "start": 0.0,
+  "end": 0.32
+ },
+ {
+  "text": "cold",
+  "start": 0.48,
+  "end": 0.72
+ },
+ {
+  "text": "email",
+  "start": 0.8,
+  "end": 1.04
+ },
+ {
+  "text": "setup",
+  "start": 1.12,
+  "end": 1.44
+ },
+ {
+  "text": "kuch",
+  "start": 1.52,
+  "end": 1.84
+ },
+ {
+  "text": "aisa",
+  "start": 1.92,
+  "end": 2.08
+ },
+ {
+  "text": "dikhta",
+  "start": 2.16,
+  "end": 2.44
+ },
+ {
+  "text": "hai?",
+  "start": 2.48,
+  "end": 2.64
+ },
+ {
+  "text": "Ek",
+  "start": 3.12,
+  "end": 3.28
+ },
+ {
+  "text": "domain,",
+  "start": 3.52,
+  "end": 4.08
+ },
+ {
+  "text": "koi",
+  "start": 4.12,
+  "end": 4.32
+ },
+ {
+  "text": "warm-up",
+  "start": 4.4,
+  "end": 4.72
+ },
+ {
+  "text": "nahi,",
+  "start": 4.76,
+  "end": 5.28
+ },
+ {
+  "text": "aur",
+  "start": 5.36,
+  "end": 5.52
+ },
+ {
+  "text": "errors",
+  "start": 5.6,
+  "end": 6.0
+ },
+ {
+  "text": "hi",
+  "start": 6.04,
+  "end": 6.16
+ },
+ {
+  "text": "errors.",
+  "start": 6.24,
+  "end": 6.88
+ },
+ {
+  "text": "Spam.",
+  "start": 7.12,
+  "end": 7.8
+ },
+ {
+  "text": "Blocked.",
+  "start": 8.0,
+  "end": 8.64
+ },
+ {
+  "text": "Bounced.",
+  "start": 8.8,
+  "end": 9.64
+ },
+ {
+  "text": "Mail",
+  "start": 9.92,
+  "end": 10.16
+ },
+ {
+  "text": "Infra",
+  "start": 10.24,
+  "end": 10.64
+ },
+ {
+  "text": "sab",
+  "start": 10.72,
+  "end": 10.88
+ },
+ {
+  "text": "theek",
+  "start": 10.96,
+  "end": 11.12
+ },
+ {
+  "text": "karta",
+  "start": 11.2,
+  "end": 11.48
+ },
+ {
+  "text": "hai:",
+  "start": 11.52,
+  "end": 12.08
+ },
+ {
+  "text": "alag",
+  "start": 12.12,
+  "end": 12.32
+ },
+ {
+  "text": "domains,",
+  "start": 12.4,
+  "end": 13.2
+ },
+ {
+  "text": "warm",
+  "start": 13.32,
+  "end": 13.44
+ },
+ {
+  "text": "inboxes,",
+  "start": 13.52,
+  "end": 14.4
+ },
+ {
+  "text": "SPF,",
+  "start": 14.48,
+  "end": 15.28
+ },
+ {
+  "text": "DKIM,",
+  "start": 15.36,
+  "end": 16.4
+ },
+ {
+  "text": "DMARC,",
+  "start": 16.52,
+  "end": 17.12
+ },
+ {
+  "text": "safe",
+  "start": 17.2,
+  "end": 17.44
+ },
+ {
+  "text": "limits.",
+  "start": 17.52,
+  "end": 18.12
+ },
+ {
+  "text": "Setup",
+  "start": 18.32,
+  "end": 18.64
+ },
+ {
+  "text": "sorted.",
+  "start": 18.84,
+  "end": 19.44
+ },
+ {
+  "text": "mailinfra.co",
+  "start": 19.6,
+  "end": 21.12
+ }
+]

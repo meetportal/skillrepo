@@ -48,10 +48,10 @@ const Headline: React.FC<{ lines: string[]; at: number }> = ({ lines, at }) => {
   );
 };
 
-export const EndCard: React.FC<{ headline: string[]; proof?: string[]; origin?: [number, number]; secondary?: string; reveal?: "circle" | "dissolve" | "fade"; pulseAt?: number }> = ({ headline, proof = [], origin = [50, 60], secondary = brand.cta.secondary, reveal = "circle", pulseAt }) => {
+export const EndCard: React.FC<{ headline: string[]; proof?: string[]; origin?: [number, number]; secondary?: string; reveal?: "circle" | "dissolve" | "fade"; pulseAt?: number; top?: number; wipeFrames?: number }> = ({ headline, proof = [], origin = [50, 60], secondary = brand.cta.secondary, reveal = "circle", pulseAt, top = 250, wipeFrames = 8 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const wipe = ramp(frame, 0, 8, EASE_IN_OUT);
+  const wipe = ramp(frame, 0, wipeFrames, EASE_IN_OUT);
   const logo = 1;
   const logoIn = spr(frame, fps, 0, SMOOTH);
   const pill = spr(frame, fps, 12, SMOOTH);
@@ -67,7 +67,7 @@ export const EndCard: React.FC<{ headline: string[]; proof?: string[]; origin?: 
           background: `radial-gradient(circle at ${82 - drift * 0.05}% ${12 + drift * 0.03}%, ${C.creamGlowBlue} 0%, rgba(200,212,236,0) 42%), radial-gradient(circle at ${12 + drift * 0.04}% ${90 - drift * 0.03}%, ${C.creamGlowPeach} 0%, rgba(244,216,188,0) 45%)`,
         }}
       />
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 250, gap: 0, transform: `scale(${(reveal !== "circle" ? 1.05 - 0.05 * wipe : 1) * (1 + frame * 0.00022)})`, opacity: reveal !== "circle" ? 0.6 + 0.4 * wipe : 1 }}>
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: top, gap: 0, transform: `scale(${(reveal !== "circle" ? 1.05 - 0.05 * wipe : 1) * (1 + frame * 0.00022)})`, opacity: reveal !== "circle" ? 0.6 + 0.4 * wipe : 1 }}>
         <div style={{ opacity: logo, transform: `scale(${0.96 + logoIn * 0.04})` }}>
           <Logo variant="color" width={620} />
         </div>

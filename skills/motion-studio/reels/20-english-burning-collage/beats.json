@@ -1,0 +1,42 @@
+{
+ "end_len": 132,
+ "shots": [
+  {"id": "1_hook", "word": 0, "offset": -6},
+  {"id": "2_signs", "word": 4, "offset": -6},
+  {"id": "3_offer", "word": 12, "offset": -6},
+  {"id": "4_one_domain", "word": 17, "offset": -6},
+  {"id": "5_fix", "word": 25, "offset": -6},
+  {"id": "end", "word": 39, "offset": -6}
+ ],
+ "cues": [
+  {"frame": 0, "name": "07-slap", "db": -20},
+  {"word": 3, "offset": -1, "name": "06-stamp", "db": -19},
+  {"word": 4, "offset": -9, "name": "07-tear", "db": -19},
+  {"word": 4, "offset": -2, "name": "07-slap", "db": -19},
+  {"word": 4, "offset": 6, "name": "pop", "db": -24},
+  {"word": 7, "offset": -2, "name": "07-slap", "db": -19},
+  {"word": 7, "offset": 6, "name": "pop", "db": -24},
+  {"word": 9, "offset": -2, "name": "07-slap", "db": -19},
+  {"word": 9, "offset": 6, "name": "pop", "db": -24},
+  {"word": 12, "offset": -9, "name": "07-tear", "db": -19},
+  {"word": 12, "offset": 4, "name": "07-sheet", "db": -22},
+  {"word": 16, "offset": 0, "name": "06-stamp", "db": -19},
+  {"word": 17, "offset": -9, "name": "07-tear", "db": -19},
+  {"word": 18, "offset": 0, "name": "11-plop", "db": -24},
+  {"word": 20, "offset": 0, "name": "11-plop", "db": -24},
+  {"word": 22, "offset": 0, "name": "11-plop", "db": -24},
+  {"word": 24, "offset": 0, "name": "11-thud", "db": -21},
+  {"word": 25, "offset": -9, "name": "07-tear", "db": -19},
+  {"word": 25, "offset": 0, "name": "07-slap", "db": -19},
+  {"word": 27, "offset": -4, "name": "14-whoosh", "db": -22},
+  {"word": 27, "offset": 6, "name": "pop", "db": -24},
+  {"word": 32, "offset": -6, "name": "07-slap", "db": -20},
+  {"word": 32, "offset": -3, "name": "05-type", "db": -24},
+  {"word": 32, "offset": 14, "name": "pop", "db": -24},
+  {"word": 36, "offset": -6, "name": "07-slap", "db": -20},
+  {"word": 36, "offset": -3, "name": "05-type", "db": -24},
+  {"word": 36, "offset": 14, "name": "pop", "db": -24},
+  {"word": 39, "offset": -8, "name": "07-tear", "db": -19},
+  {"word": 39, "offset": 42, "name": "05-sting", "db": -19}
+ ]
+}

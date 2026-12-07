@@ -1,0 +1,15 @@
+{
+ "title": "Retro desktop (Hinglish)",
+ "language": "hinglish",
+ "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+ "voice_name": "Bella (ElevenLabs premade)",
+ "model_id": "eleven_v4",
+ "language_code": "hi",
+ "voice_settings": {
+  "stability": 0.45,
+  "similarity_boost": 0.8,
+  "style": 0.35,
+  "speed": 1.0
+ },
+ "script": "Aapka=आपका cold email setup kuch=कुछ aisa=ऐसा dikhta=दिखता hai?=है? Ek=एक domain, koi=कोई warm-up nahi,=नहीं, aur=और errors hi=ही errors. Spam. Blocked. Bounced. Mail Infra sab=सब theek=ठीक karta=करता hai:=है: alag=अलग domains, warm inboxes, SPF, DKIM, DMARC, safe limits. Setup sorted. mailinfra.co=mailinfra_dot_co."
+}
