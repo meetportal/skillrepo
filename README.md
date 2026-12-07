@@ -38,6 +38,12 @@ Stage numbers match the stage table of `reel-director`.
 | - | [`motion-marker-board`](skills/motion-marker-board/SKILL.md) | Voiced motion graphics reel with no footage: whiteboard explainer drawn in wobbly marker strokes; code in [`motion-studio`](skills/motion-studio/README.md) |
 | - | [`motion-versus-split`](skills/motion-versus-split/SKILL.md) | Voiced motion graphics reel with no footage: split screen, hard way against right way, with a VS badge; code in [`motion-studio`](skills/motion-studio/README.md) |
 | - | [`motion-exploded-view`](skills/motion-exploded-view/SKILL.md) | Voiced motion graphics reel with no footage: a 3D sending unit that comes apart into its labelled parts; code in [`motion-studio`](skills/motion-studio/README.md) |
+| - | [`motion-retro-collage`](skills/motion-retro-collage/SKILL.md) | Voiced motion graphics reel with no footage: retro paper collage with cut-out figures, a TV head and tearing pages; code in [`motion-studio`](skills/motion-studio/README.md) |
+| - | [`motion-paper-desk`](skills/motion-paper-desk/SKILL.md) | Voiced motion graphics reel with no footage: top-down paper-craft desk with a typing laptop and props that react; code in [`motion-studio`](skills/motion-studio/README.md) |
+| - | [`motion-brick-phone`](skills/motion-brick-phone/SKILL.md) | Voiced motion graphics reel with no footage: a retro brick phone typing SMS lines over grungy backgrounds; code in [`motion-studio`](skills/motion-studio/README.md) |
+| - | [`motion-retro-desktop`](skills/motion-retro-desktop/SKILL.md) | Voiced motion graphics reel with no footage: a 3D CRT computer, 90s error popups and a chrome emblem; code in [`motion-studio`](skills/motion-studio/README.md) |
+| - | [`motion-split-flap`](skills/motion-split-flap/SKILL.md) | Voiced motion graphics reel with no footage: an airport split-flap departures board with statuses, lamps and a boarding pass; code in [`motion-studio`](skills/motion-studio/README.md) |
+| - | [`motion-comic-page`](skills/motion-comic-page/SKILL.md) | Voiced motion graphics reel with no footage: a comic book page whose panels fill in as the camera flies between them; code in [`motion-studio`](skills/motion-studio/README.md) |
 
 ## Research
 

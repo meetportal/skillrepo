@@ -1,0 +1,15 @@
+{
+ "title": "Retro collage (English)",
+ "language": "english",
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "voice_name": "Liam (ElevenLabs premade)",
+ "model_id": "eleven_v4",
+ "language_code": "en",
+ "voice_settings": {
+  "stability": 0.45,
+  "similarity_boost": 0.8,
+  "style": 0.35,
+  "speed": 1.0
+ },
+ "script": "Three. Two. One. Go. Your cold emails are landing in spam. Not because of your copy. Because of your setup. One domain, no warm-up, no SPF, DKIM or DMARC. Mail Infra builds it right: separate domains, warm inboxes, safe limits. mailinfra.co=mailinfra_dot_co."
+}

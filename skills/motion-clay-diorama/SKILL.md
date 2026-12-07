@@ -60,3 +60,15 @@ GL=swangle ENTRY=src/v4/reel11/entry.ts OUT=out/v4 MUSIC=studio/public/music/hea
 ## Sound
 
 `studio/public/sfx/11-*.wav`: plop (envelopes landing), crack, squish (house sinking, splat wipe), pop (rooms), bell (warm-up), click (locks), whoosh (camera moves), sting (end card pill).
+
+## Make a new reel in this style
+
+Start: `python3 tools/new_reel.py --from 11 --id <NN>-<language>-<slug> --comp ClayDioramaNew`, then follow "Make a new reel in any style" in the README (script, voice, word indexes, stills, beats, render).
+
+- Keep: a tilt-shifted isometric clay island, matte clay props acting on twos, orbiting camera, push-ins, crane up to the end card.
+- Change for the new idea: the houses and props per beat, the characters, what breaks and what gets fixed.
+- Scene grammar: island hook; the problem acted by props; push-in on the cause; props rebuilt for each fix; crane up; end card. Key every scene start to the first word of its sentence (`t(i) - 6`) and every hit to its own word.
+- Script shape: 6 to 8 sentences that can be acted by small objects; at most 50 words.
+- Variations: clay palette, island shape, props (houses, shops, post offices).
+- Fits: stories with places and movement, before and after towns.
+- Check before rendering: stills of every scene and transition, meaning text at least 44 px, safe area x 60 to 1020 and y 250 to 1650, no numbers or claims, end card from the reference reel.

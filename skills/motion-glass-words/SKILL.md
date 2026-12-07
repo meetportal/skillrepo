@@ -27,3 +27,15 @@ Reference build: `reels/03-english-glass-words` (composition `GlassWords`, code 
 - Keep the scene low: camera target raised so objects sit around y 1000 to 1300 and kickers at y 560.
 - Into the cream end card: bloom to cream, the card background is solid from its first frame and only its content dissolves in; a riser and an impact on the bloom, a CTA press with a sting.
 - Render the intermediate at crf 6 and encode with `-tune grain`, with grain at about 17 %, or the glows band.
+
+## Make a new reel in this style
+
+Start: `python3 tools/new_reel.py --from 03 --id <NN>-<language>-<slug> --comp GlassWordsNew`, then follow "Make a new reel in any style" in the README (script, voice, word indexes, stills, beats, render).
+
+- Keep: one glass hero object per shot under one huge word it refracts, Lora italic kicker, a different camera move per cut, bloom into the end card.
+- Change for the new idea: the word per shot, the glass object per shot, the kicker lines.
+- Scene grammar: one shot per sentence: object plus word; a turn shot with the brand; the fix shots; bloom to end card. Key every scene start to the first word of its sentence (`t(i) - 6`) and every hit to its own word.
+- Script shape: 6 to 8 short sentences, each with one hero word of 4 to 8 letters; at most 50 words.
+- Variations: object library (envelope, shield, key, globe), colour of the light, cut order.
+- Fits: bold one-word statements, manifestos, product values.
+- Check before rendering: stills of every scene and transition, meaning text at least 44 px, safe area x 60 to 1020 and y 250 to 1650, no numbers or claims, end card from the reference reel.

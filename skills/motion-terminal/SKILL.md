@@ -45,3 +45,15 @@ Reference build: `reels/10-english-terminal` (composition `Terminal`, code in `s
 - Text stays at 36 px or more everywhere, including tabs and the status bar; mono only for terminal text, Poppins and Lora for overlays.
 - Placeholder domains only (`yourbrand.co` variants, `example.com`) and no numbers on bars, meters or sparklines.
 - Typing sounds come from the same schedule as the picture (one rendered track cued at 0), so they never drift.
+
+## Make a new reel in this style
+
+Start: `python3 tools/new_reel.py --from 10 --id <NN>-<language>-<slug> --comp TerminalNew`, then follow "Make a new reel in any style" in the README (script, voice, word indexes, stills, beats, render).
+
+- Keep: a modern dark terminal of our own design, typed commands and streamed output in sync with the voice, split panes and DNS records, a virtual camera with macro and rack focus.
+- Change for the new idea: the commands, their output lines, the panes, the final success state.
+- Scene grammar: command hook; output showing the problem; a pane for each cause; the fix commands; green success; end card. Key every scene start to the first word of its sentence (`t(i) - 6`) and every hit to its own word.
+- Script shape: 5 to 7 sentences that can be commands or output lines; at most 50 words.
+- Variations: theme colours, prompt style, pane layout.
+- Fits: technical setups, checks, automation stories.
+- Check before rendering: stills of every scene and transition, meaning text at least 44 px, safe area x 60 to 1020 and y 250 to 1650, no numbers or claims, end card from the reference reel.

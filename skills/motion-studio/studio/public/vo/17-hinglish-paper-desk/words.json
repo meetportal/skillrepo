@@ -1,0 +1,187 @@
+[
+ {
+  "text": "Monday",
+  "start": 0.0,
+  "end": 0.4
+ },
+ {
+  "text": "hai,",
+  "start": 0.48,
+  "end": 1.04
+ },
+ {
+  "text": "cold",
+  "start": 1.12,
+  "end": 1.36
+ },
+ {
+  "text": "emails",
+  "start": 1.52,
+  "end": 1.68
+ },
+ {
+  "text": "bhejne",
+  "start": 1.76,
+  "end": 2.08
+ },
+ {
+  "text": "hain.",
+  "start": 2.12,
+  "end": 2.72
+ },
+ {
+  "text": "Par",
+  "start": 3.04,
+  "end": 3.24
+ },
+ {
+  "text": "ek",
+  "start": 3.32,
+  "end": 3.56
+ },
+ {
+  "text": "hi",
+  "start": 3.587,
+  "end": 3.64
+ },
+ {
+  "text": "domain",
+  "start": 3.8,
+  "end": 3.96
+ },
+ {
+  "text": "se",
+  "start": 4.04,
+  "end": 4.2
+ },
+ {
+  "text": "sab",
+  "start": 4.28,
+  "end": 4.44
+ },
+ {
+  "text": "bheja,",
+  "start": 4.48,
+  "end": 5.08
+ },
+ {
+  "text": "toh",
+  "start": 5.12,
+  "end": 5.24
+ },
+ {
+  "text": "seedha",
+  "start": 5.32,
+  "end": 5.64
+ },
+ {
+  "text": "spam.",
+  "start": 5.72,
+  "end": 6.6
+ },
+ {
+  "text": "Mail",
+  "start": 7.0,
+  "end": 7.12
+ },
+ {
+  "text": "Infra",
+  "start": 7.2,
+  "end": 7.44
+ },
+ {
+  "text": "pehle",
+  "start": 7.52,
+  "end": 7.8
+ },
+ {
+  "text": "setup",
+  "start": 7.84,
+  "end": 8.08
+ },
+ {
+  "text": "karta",
+  "start": 8.16,
+  "end": 8.4
+ },
+ {
+  "text": "hai:",
+  "start": 8.48,
+  "end": 8.96
+ },
+ {
+  "text": "alag",
+  "start": 9.32,
+  "end": 9.48
+ },
+ {
+  "text": "domains,",
+  "start": 9.56,
+  "end": 10.36
+ },
+ {
+  "text": "warm",
+  "start": 10.48,
+  "end": 10.6
+ },
+ {
+  "text": "inboxes,",
+  "start": 10.68,
+  "end": 11.56
+ },
+ {
+  "text": "SPF,",
+  "start": 11.64,
+  "end": 12.44
+ },
+ {
+  "text": "DKIM,",
+  "start": 12.52,
+  "end": 13.48
+ },
+ {
+  "text": "DMARC,",
+  "start": 13.56,
+  "end": 14.2
+ },
+ {
+  "text": "aur",
+  "start": 14.24,
+  "end": 14.36
+ },
+ {
+  "text": "safe",
+  "start": 14.44,
+  "end": 14.68
+ },
+ {
+  "text": "limits.",
+  "start": 14.92,
+  "end": 15.48
+ },
+ {
+  "text": "Phir",
+  "start": 15.84,
+  "end": 16.08
+ },
+ {
+  "text": "aap",
+  "start": 16.32,
+  "end": 16.48
+ },
+ {
+  "text": "bas",
+  "start": 16.52,
+  "end": 16.72
+ },
+ {
+  "text": "likhiye.",
+  "start": 16.76,
+  "end": 17.52
+ },
+ {
+  "text": "mailinfra.co",
+  "start": 17.92,
+  "end": 19.48
+ }
+]

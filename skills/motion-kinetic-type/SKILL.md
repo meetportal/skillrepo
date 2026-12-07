@@ -54,3 +54,15 @@ All commands from the repo root.
 - The lighting tells the story: amber open, red problem, blue brand, green fix; accent words use the same code.
 - The fix shot mirrors the problem shot (same layout, red becomes green) so the turn reads without sound.
 - Few SFX, each on a visible event, 9 to 25 dB under the voice.
+
+## Make a new reel in this style
+
+Start: `python3 tools/new_reel.py --from 01 --id <NN>-<language>-<slug> --comp SpamFolderNew`, then follow "Make a new reel in any style" in the README (script, voice, word indexes, stills, beats, render).
+
+- Keep: the lit clay world, one hero object carried across cuts, masked headlines on the voice, motion-blurred whips between sets.
+- Change for the new idea: the hero object (envelope, folder, slab), the set pieces per beat, the headline words and their accent word.
+- Scene grammar: hook headline over the hero; one set per problem (the hero visits it); a turn set; the fix sets; the hero lands home; end card. Key every scene start to the first word of its sentence (`t(i) - 6`) and every hit to its own word.
+- Script shape: 6 to 8 sentences, one concrete object per sentence that the hero can visit; at most 50 words.
+- Variations: swap the clay palette, the hero object (a package, a key, a ticket), and the sets (gates, trays, bridges).
+- Fits: delivery journeys, before and after, anything with a physical metaphor.
+- Check before rendering: stills of every scene and transition, meaning text at least 44 px, safe area x 60 to 1020 and y 250 to 1650, no numbers or claims, end card from the reference reel.

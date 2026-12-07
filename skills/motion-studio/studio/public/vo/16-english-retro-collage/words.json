@@ -1,0 +1,207 @@
+[
+ {
+  "text": "Three.",
+  "start": 0.0,
+  "end": 0.48
+ },
+ {
+  "text": "Two.",
+  "start": 1.0,
+  "end": 1.8
+ },
+ {
+  "text": "One.",
+  "start": 2.32,
+  "end": 2.88
+ },
+ {
+  "text": "Go.",
+  "start": 3.4,
+  "end": 3.92
+ },
+ {
+  "text": "Your",
+  "start": 4.48,
+  "end": 4.64
+ },
+ {
+  "text": "cold",
+  "start": 4.76,
+  "end": 4.88
+ },
+ {
+  "text": "emails",
+  "start": 4.96,
+  "end": 5.28
+ },
+ {
+  "text": "are",
+  "start": 5.36,
+  "end": 5.44
+ },
+ {
+  "text": "landing",
+  "start": 5.52,
+  "end": 5.84
+ },
+ {
+  "text": "in",
+  "start": 5.88,
+  "end": 5.92
+ },
+ {
+  "text": "spam.",
+  "start": 6.08,
+  "end": 6.76
+ },
+ {
+  "text": "Not",
+  "start": 7.24,
+  "end": 7.4
+ },
+ {
+  "text": "because",
+  "start": 7.48,
+  "end": 7.64
+ },
+ {
+  "text": "of",
+  "start": 7.68,
+  "end": 7.72
+ },
+ {
+  "text": "your",
+  "start": 7.8,
+  "end": 7.88
+ },
+ {
+  "text": "copy.",
+  "start": 7.96,
+  "end": 8.52
+ },
+ {
+  "text": "Because",
+  "start": 8.96,
+  "end": 9.2
+ },
+ {
+  "text": "of",
+  "start": 9.24,
+  "end": 9.28
+ },
+ {
+  "text": "your",
+  "start": 9.36,
+  "end": 9.44
+ },
+ {
+  "text": "setup.",
+  "start": 9.6,
+  "end": 10.24
+ },
+ {
+  "text": "One",
+  "start": 10.76,
+  "end": 10.84
+ },
+ {
+  "text": "domain,",
+  "start": 10.92,
+  "end": 11.56
+ },
+ {
+  "text": "no",
+  "start": 11.72,
+  "end": 11.8
+ },
+ {
+  "text": "warm-up,",
+  "start": 11.88,
+  "end": 12.48
+ },
+ {
+  "text": "no",
+  "start": 12.6,
+  "end": 12.76
+ },
+ {
+  "text": "SPF,",
+  "start": 12.84,
+  "end": 13.52
+ },
+ {
+  "text": "DKIM",
+  "start": 13.64,
+  "end": 14.36
+ },
+ {
+  "text": "or",
+  "start": 14.52,
+  "end": 14.68
+ },
+ {
+  "text": "DMARC.",
+  "start": 14.84,
+  "end": 15.92
+ },
+ {
+  "text": "Mail",
+  "start": 16.48,
+  "end": 16.64
+ },
+ {
+  "text": "Infra",
+  "start": 16.72,
+  "end": 17.04
+ },
+ {
+  "text": "builds",
+  "start": 17.12,
+  "end": 17.32
+ },
+ {
+  "text": "it",
+  "start": 17.36,
+  "end": 17.52
+ },
+ {
+  "text": "right:",
+  "start": 17.68,
+  "end": 18.16
+ },
+ {
+  "text": "separate",
+  "start": 18.52,
+  "end": 18.84
+ },
+ {
+  "text": "domains,",
+  "start": 19.12,
+  "end": 19.52
+ },
+ {
+  "text": "warm",
+  "start": 19.64,
+  "end": 19.88
+ },
+ {
+  "text": "inboxes,",
+  "start": 19.96,
+  "end": 20.64
+ },
+ {
+  "text": "safe",
+  "start": 20.76,
+  "end": 21.0
+ },
+ {
+  "text": "limits.",
+  "start": 21.08,
+  "end": 21.64
+ },
+ {
+  "text": "mailinfra.co",
+  "start": 22.08,
+  "end": 23.44
+ }
+]

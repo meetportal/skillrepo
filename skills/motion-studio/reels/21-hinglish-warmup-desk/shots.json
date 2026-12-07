@@ -1,0 +1,38 @@
+[
+ {
+  "id": "1_new_inbox",
+  "from": 0,
+  "to": 54,
+  "what": "1_new_inbox"
+ },
+ {
+  "id": "2_no_bulk",
+  "from": 54,
+  "to": 128,
+  "what": "2_no_bulk"
+ },
+ {
+  "id": "3_warm_up",
+  "from": 128,
+  "to": 267,
+  "what": "3_warm_up"
+ },
+ {
+  "id": "4_mail_infra",
+  "from": 267,
+  "to": 376,
+  "what": "4_mail_infra"
+ },
+ {
+  "id": "5_write",
+  "from": 376,
+  "to": 431,
+  "what": "5_write"
+ },
+ {
+  "id": "end",
+  "from": 431,
+  "to": 563,
+  "what": "end"
+ }
+]

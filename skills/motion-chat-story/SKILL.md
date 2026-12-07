@@ -50,3 +50,15 @@ Build: `GL=swangle CONC=3 ENTRY=src/v4/reel05/entry.ts OUT=out/v4 MUSIC=studio/p
 | Word frames, durations | `studio/src/v4/reel05/timing.ts` |
 | Script, shots, cues, review notes | `reels/05-hinglish-chat-story/` |
 - Round 2 lessons: keep the whole phone in frame at about 0.92 scale and centred (it then fills the frame top to bottom); clip the message list between a solid header and composer; never let a bubble's spring overshoot (big cards grow over the bubble above); pop chips off before un-dimming; exit by expanding the reply bubble into the card and start the card under the bloom so no frame is blank cream.
+
+## Make a new reel in this style
+
+Start: `python3 tools/new_reel.py --from 05 --id <NN>-<language>-<slug> --comp ChatStoryNew`, then follow "Make a new reel in any style" in the README (script, voice, word indexes, stills, beats, render).
+
+- Keep: a floating phone in a dark bokeh room, a two-person thread, the voice note whose transcript lights word by word, rich bubbles for the beats, iris into the end card.
+- Change for the new idea: the two people, the opening question, the rich bubbles (diagram, checklist), the chips that fly out.
+- Scene grammar: seeded thread plus hook question; voice note; diagram bubble for the problem; chips fly out; checklist bubble for the fix; reply and iris. Key every scene start to the first word of its sentence (`t(i) - 6`) and every hit to its own word.
+- Script shape: a friend explaining over text: a question, a diagnosis, a fix list, a reply; at most 50 words.
+- Variations: room colour, bubble colours, a group chat, an inbox app instead of chat.
+- Fits: peer advice, customer questions, quick diagnoses.
+- Check before rendering: stills of every scene and transition, meaning text at least 44 px, safe area x 60 to 1020 and y 250 to 1650, no numbers or claims, end card from the reference reel.

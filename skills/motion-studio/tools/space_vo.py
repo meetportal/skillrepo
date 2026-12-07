@@ -14,6 +14,18 @@ def decode(path: pathlib.Path) -> np.ndarray:
     return np.frombuffer(raw, np.float32).copy()
 
 
+
+def quietest(audio: np.ndarray, end: float, start: float) -> int:
+    a = int(min(end, start) * SR)
+    b = int(max(end, start, end + 0.02) * SR)
+    hop = int(0.005 * SR)
+    best, best_rms = (a + b) // 2, float("inf")
+    for i in range(a, max(a + 1, b - hop), hop):
+        rms = float(np.sqrt(np.mean(audio[i:i + hop] ** 2))) if i + hop <= len(audio) else float("inf")
+        if rms < best_rms:
+            best, best_rms = i + hop // 2, rms
+    return best
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Insert pauses at sentence ends of a voice-over, cutting only between words, and shift the word timings")
     parser.add_argument("vo", type=pathlib.Path)
@@ -29,7 +41,7 @@ def main() -> None:
         shifted.append({"text": w["text"], "start": round(w["start"] + shift, 3), "end": round(w["end"] + shift, 3)})
         nxt = words[i + 1] if i + 1 < len(words) else None
         if nxt and w["text"].endswith(ENDS):
-            cut = int(((w["end"] + nxt["start"]) / 2) * SR)
+            cut = quietest(audio, w["end"], nxt["start"])
             piece = audio[last:cut].copy()
             fade = min(len(piece), int(0.005 * SR))
             piece[-fade:] *= np.linspace(1, 0, fade, dtype=np.float32)

@@ -1,10 +1,10 @@
 # Motion graphics research
 
-The research behind the 15 `motion-*` skills, from [`motion-kinetic-type`](../../skills/motion-kinetic-type/SKILL.md) to [`motion-exploded-view`](../../skills/motion-exploded-view/SKILL.md): voiced motion graphics reels with no footage, built in [`skills/motion-studio`](../../skills/motion-studio/README.md).
+The research behind the 21 `motion-*` skills, from [`motion-kinetic-type`](../../skills/motion-kinetic-type/SKILL.md) to [`motion-comic-page`](../../skills/motion-comic-page/SKILL.md): voiced motion graphics reels with no footage, built in [`skills/motion-studio`](../../skills/motion-studio/README.md).
 
 | File | What |
 |---|---|
-| [`references.md`](references.md) | every outside source used across the 15 reels and skills, grouped by topic, with what was taken from each |
+| [`references.md`](references.md) | every outside source used across the 21 reels and skills, grouped by topic, with what was taken from each |
 | [`motion-bible.md`](motion-bible.md) | the rules every shot follows, distilled from everything below; read first |
 | [`web-premium-motion.md`](web-premium-motion.md) | web research, 119 sources: easing, durations, transitions, typography, structure, sound, Remotion specifics, a frame checklist |
 | [`yt-reference-breakdowns.md`](yt-reference-breakdowns.md) | 8 reference pieces measured shot by shot, tutorial rules, techniques to steal |

@@ -1,0 +1,38 @@
+[
+ {
+  "id": "1_hook",
+  "from": 0,
+  "to": 64,
+  "what": "1_hook"
+ },
+ {
+  "id": "2_signs",
+  "from": 64,
+  "to": 227,
+  "what": "2_signs"
+ },
+ {
+  "id": "3_offer",
+  "from": 227,
+  "to": 281,
+  "what": "3_offer"
+ },
+ {
+  "id": "4_one_domain",
+  "from": 281,
+  "to": 371,
+  "what": "4_one_domain"
+ },
+ {
+  "id": "5_fix",
+  "from": 371,
+  "to": 558,
+  "what": "5_fix"
+ },
+ {
+  "id": "end",
+  "from": 558,
+  "to": 690,
+  "what": "end"
+ }
+]

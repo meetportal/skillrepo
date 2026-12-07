@@ -53,3 +53,15 @@ Reference build: `reels/08-english-globe-arcs` (composition `GlobeArcs`, entry `
 
 Synthesized in `reels/08-english-globe-arcs/make_sfx.py`: launch (band-pass noise sweep up plus a glide), land (two soft bells), fail (falling glide into a thud), whip, lock (two-note chime with a click), tick (pacing). Cue the launch on the word, the fail on "never land" and "spam", locks 8 frames after each of SPF, DKIM, DMARC, and ticks on every paced launch.
 - Round 2 lessons: headlines need about 128 px with two words per line; a headline swap must never put two headlines in the same mask (exit in 4 frames ending exactly on the next entry); projected labels must be de-overlapped against each other and kept below the headline band; HUD panels enter only after the previous panel has left; use neutral yourbrand placeholder domains, never stock demo names.
+
+## Make a new reel in this style
+
+Start: `python3 tools/new_reel.py --from 08 --id <NN>-<language>-<slug> --comp GlobeArcsNew`, then follow "Make a new reel in any style" in the README (script, voice, word indexes, stills, beats, render).
+
+- Keep: dot-matrix night globe from real coastlines, glowing arcs that launch, fall short in red or land with a pulse, one continuous camera, HUD pills on leader lines.
+- Change for the new idea: the origins and destinations of arcs, which fail and which land, the HUD texts.
+- Scene grammar: orbit hook; arcs failing for the problem; dive to the horizon for the cause; arcs landing for the fix; pull out; end card. Key every scene start to the first word of its sentence (`t(i) - 6`) and every hit to its own word.
+- Script shape: 6 to 8 sentences about reach, sending, travel or spread; at most 50 words.
+- Variations: arc colours, globe tint, which regions the camera visits.
+- Fits: global sending, reach, delivery paths.
+- Check before rendering: stills of every scene and transition, meaning text at least 44 px, safe area x 60 to 1020 and y 250 to 1650, no numbers or claims, end card from the reference reel.

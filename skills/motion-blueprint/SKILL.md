@@ -69,3 +69,15 @@ Synthesized with numpy (script pattern in the review notes): pen scratch (band-p
 - Labels drawn near a section edge get cropped when the camera moves on; keep them for the final recap instead.
 - Callouts sit on the side of the drawing with room inside the 60 px margin.
 - In the recap tilt, put the headline band at full opacity before the headline lands, and frame the last shot below it.
+
+## Make a new reel in this style
+
+Start: `python3 tools/new_reel.py --from 06 --id <NN>-<language>-<slug> --comp BlueprintNew`, then follow "Make a new reel in any style" in the README (script, voice, word indexes, stills, beats, render).
+
+- Keep: one giant blueprint sheet, pencil construction then ink, dimension lines and Lora callouts, a pen that drafts, sections framed one at a time, APPROVED stamp and a tilted overview.
+- Change for the new idea: the drawings per section (what is built), the callouts, the failing design and its revision.
+- Scene grammar: title block hook; one region per idea drafted in voice order; the failing design in red; revision B with the fix; stamp; overview. Key every scene start to the first word of its sentence (`t(i) - 6`) and every hit to its own word.
+- Script shape: 5 to 7 sentences about building or structure, one drawable thing each; at most 50 words.
+- Variations: sheet colour (blue, white, black), drawing subjects (pipes, rooms, circuits).
+- Fits: infrastructure, architecture, process design.
+- Check before rendering: stills of every scene and transition, meaning text at least 44 px, safe area x 60 to 1020 and y 250 to 1650, no numbers or claims, end card from the reference reel.

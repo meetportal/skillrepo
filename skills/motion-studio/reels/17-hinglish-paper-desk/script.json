@@ -1,0 +1,15 @@
+{
+ "title": "Paper desk (Hinglish)",
+ "language": "hinglish",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura (ElevenLabs premade)",
+ "model_id": "eleven_v4",
+ "language_code": "hi",
+ "voice_settings": {
+  "stability": 0.45,
+  "similarity_boost": 0.8,
+  "style": 0.35,
+  "speed": 1.0
+ },
+ "script": "Monday=मंडे hai,=है, cold emails bhejne=भेजने hain.=हैं। Par=पर ek=एक hi=ही domain se=से sab=सब bheja,=भेजा, toh=तो seedha=सीधा spam.=स्पैम। Mail Infra pehle=पहले setup karta=करता hai:=है: alag=अलग domains, warm inboxes, SPF, DKIM, DMARC, aur=और safe limits. Phir=फिर aap=आप bas=बस likhiye.=लिखिए। mailinfra.co=mailinfra_dot_co."
+}
