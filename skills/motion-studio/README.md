@@ -19,6 +19,12 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-marker-board/SKILL.md` | skill 13: whiteboard explainer drawn in marker strokes |
 | `skills/motion-versus-split/SKILL.md` | skill 14: split screen, hard way against right way |
 | `skills/motion-exploded-view/SKILL.md` | skill 15: a 3D sending unit that comes apart into its parts |
+| `skills/motion-retro-collage/SKILL.md` | skill 16: retro paper collage with cut-out figures, a TV head and tearing pages |
+| `skills/motion-paper-desk/SKILL.md` | skill 17: top-down paper-craft desk with a typing laptop |
+| `skills/motion-brick-phone/SKILL.md` | skill 18: a retro brick phone typing SMS lines over grungy backgrounds |
+| `skills/motion-retro-desktop/SKILL.md` | skill 19: a CSS 3D CRT, 90s error popups and a chrome emblem |
+| `skills/motion-split-flap/SKILL.md` | skill 20: an airport split-flap departures board, statuses, lamps and a boarding pass |
+| `skills/motion-comic-page/SKILL.md` | skill 21: a comic book page whose panels fill in as the camera flies between them, with an envelope hero |
 | `reels/<id>/script.json` | the script (at most 50 words), voice, model and settings |
 | `studio/` | Remotion project: `src/kinetic`, `src/cards`, `src/lib` (brand, fonts, logo, end card, icons, sound), `src/reels` |
 | `tools/tts.py` | ElevenLabs voice-over plus per-word timings |
@@ -27,6 +33,12 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `tools/space_vo.py` | sentence-end pauses in the voice-over, cut only between words, word timings shifted |
 | `tools/qa.py` | frame by frame QA against the shot list: coverage, pops, holds, empty frames, edge clipping, 30 fps strips |
 | `tools/build.sh` | render, QA, mix, export in one command |
+| `tools/new_reel.py` | start a new reel by copying any style's reference reel or starter under a new id and composition |
+| `tools/sample_words.py` | placeholder word timings for a script, to preview a starter or a new reel before it is voiced |
+| `studio/src/v4/starter-*` | starters for styles that have no delivered reel yet (`split-flap`, `comic-page`), each with a sample script |
+| `tools/vo_bars.py` | voice-note waveform bars (`bars.json`) for styles that show the voice as a waveform, such as chat story |
+| `tools/beats.py` | turn `reels/<id>/beats.json` (shots and SFX keyed to word indexes) into `shots.json` and `cues.json` |
+| `studio/stills.mjs` | bundle once and render any number of stills, for checks |
 | `research/` | tutorial notes (`notes-kinetic-type.md`, `notes-ui-cards.md`), `sources.md` |
 
 ## Reels
@@ -48,6 +60,12 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `13-hinglish-marker-board` | Hinglish | motion-marker-board | the setup explained on a whiteboard |
 | `14-english-versus-split` | English | motion-versus-split | the hard way and the right way |
 | `15-hinglish-exploded-view` | Hinglish | motion-exploded-view | what sits inside a cold email setup |
+| `16-english-retro-collage` | English | motion-retro-collage | not your copy, your setup |
+| `17-hinglish-paper-desk` | Hinglish | motion-paper-desk | Monday at the desk: one domain goes to spam, Mail Infra sets it up |
+| `18-english-brick-phone` | English | motion-brick-phone | your cold emails never arrive, until the setup is right |
+| `19-hinglish-retro-desktop` | Hinglish | motion-retro-desktop | errors everywhere, then setup sorted |
+| `20-english-burning-collage` | English | motion-retro-collage | is your domain burning: the warning signs, then the spread |
+| `21-hinglish-warmup-desk` | Hinglish | motion-paper-desk | naya inbox: no bulk blasts, warm up slowly, safe limits |
 
 ## v2 (current)
 
@@ -67,9 +85,9 @@ OUT=out/v3 CONC=4 MUSIC_DB=-9 MUSIC=studio/public/music/hear-what-they-say.mp3 M
 OUT=out/v3 CONC=4 MUSIC_DB=-11 MUSIC=studio/public/music/arpent.mp3 MUSIC_START=2.3 tools/build.sh 04-hinglish-glass-ui GlassUI mailinfra_reel04_glass-ui_hinglish 4.0
 ```
 
-## v4 (reels 05 to 15)
+## v4 (reels 05 to 19)
 
-One composition per reel under `studio/src/v4/reelNN`, each with its own skill. Delivered files in `deliverables/v4/`. Reels 07 and 08 use music beds cut from the library tracks; those beds live in the gitignored `out/v4/`.
+One composition per reel under `studio/src/v4/reelNN`, each with its own skill. Reels 16 to 19 share the paper kit in `studio/src/v4/craft.tsx`; `EXPORT_TP` lowers the export ceiling when sharp SFX overshoot after AAC. Delivered files in `deliverables/v4/`. Reels 07 and 08 use music beds cut from the library tracks; those beds live in the gitignored `out/v4/`.
 
 ```bash
 OUT=out/v4 CONC=5 ENTRY=src/v4/reel05/entry.ts MUSIC=studio/public/music/hear-what-they-say.mp3 MUSIC_START=66 MUSIC_DB=-10 tools/build.sh 05-hinglish-chat-story ChatStory mailinfra_reel05_chat-story_hinglish 5.0
@@ -83,7 +101,38 @@ OUT=out/v4 CONC=5 ENTRY=src/v4/reel12/entry.ts MUSIC=studio/public/music/arpent.
 OUT=out/v4 CONC=5 ENTRY=src/v4/reel13/entry.ts MUSIC=studio/public/music/hear-what-they-say.mp3 MUSIC_START=92 MUSIC_DB=-12 tools/build.sh 13-hinglish-marker-board MarkerBoard mailinfra_reel13_marker-board_hinglish 6.4
 OUT=out/v4 CONC=5 ENTRY=src/v4/reel14/entry.ts MUSIC=studio/public/music/arpent.mp3 MUSIC_START=80 MUSIC_DB=-10 tools/build.sh 14-english-versus-split VersusSplit mailinfra_reel14_versus-split_english 10.8
 OUT=out/v4 CONC=5 ENTRY=src/v4/reel15/entry.ts MUSIC=studio/public/music/hear-what-they-say.mp3 MUSIC_START=108 MUSIC_DB=-9 tools/build.sh 15-hinglish-exploded-view ExplodedView mailinfra_reel15_exploded-view_hinglish 16.1
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel16/entry.ts MUSIC=studio/public/music/hear-what-they-say.mp3 MUSIC_START=40 MUSIC_DB=-12 tools/build.sh 16-english-retro-collage RetroCollage mailinfra_reel16_retro-collage_english 9.0
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel17/entry.ts MUSIC=studio/public/music/arpent.mp3 MUSIC_START=20 MUSIC_DB=-12 tools/build.sh 17-hinglish-paper-desk PaperDesk mailinfra_reel17_paper-desk_hinglish 6.4
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel18/entry.ts MUSIC=studio/public/music/hear-what-they-say.mp3 MUSIC_START=75 MUSIC_DB=-12 tools/build.sh 18-english-brick-phone BrickPhone mailinfra_reel18_brick-phone_english 11.3
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel19/entry.ts MUSIC=studio/public/music/arpent.mp3 MUSIC_START=100 MUSIC_DB=-12 tools/build.sh 19-hinglish-retro-desktop RetroDesktop mailinfra_reel19_retro-desktop_hinglish 7.9
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel20/entry.ts MUSIC=studio/public/music/hear-what-they-say.mp3 MUSIC_START=12 MUSIC_DB=-12 tools/build.sh 20-english-burning-collage BurningCollage mailinfra_reel20_burning-collage_english 1.3
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel21/entry.ts MUSIC=studio/public/music/arpent.mp3 MUSIC_START=48 MUSIC_DB=-12 tools/build.sh 21-hinglish-warmup-desk WarmupDesk mailinfra_reel21_warmup-desk_hinglish 4.6
 ```
+
+## Make a new reel in any style
+
+Every `motion-*` skill can make new reels with a different idea. The steps are the same for all of them; the skill tells you which scenes and components to use.
+
+1. Start from the style's reference reel (any of 05 to 21) or its starter (`split-flap`, `comic-page`). This copies its code and gives the new reel its own id and composition:
+   ```bash
+   python3 tools/new_reel.py --from 16 --id 22-english-warmup-collage --comp WarmupCollage
+   python3 tools/new_reel.py --from split-flap --id 22-english-delivery-board --comp DeliveryBoard
+   ```
+2. Write `reels/<id>/script.json`: at most 50 words, one idea per sentence, problem first, then the fix, then `mailinfra.co`. Hinglish words carry a Devanagari pronunciation after `=` (see any Hinglish reel).
+3. Voice it and add sentence pauses:
+   ```bash
+   .venv/bin/python tools/tts.py reels/<id>/script.json --out studio/public/vo/<id>
+   cp studio/public/vo/<id>/words.json studio/public/vo/<id>/words_raw.json
+   .venv/bin/python tools/space_vo.py studio/public/vo/<id>/vo.mp3 --words studio/public/vo/<id>/words_raw.json --gap 0.28 --out-vo studio/public/vo/<id>/vo.wav --out-words studio/public/vo/<id>/words.json
+   ```
+   If `new_reel.py` said the style reads `bars.json`, run `.venv/bin/python tools/vo_bars.py <id>` now.
+   Print the word list with its index (`python3 -c "import json;[print(i,w['text']) for i,w in enumerate(json.load(open('studio/public/vo/<id>/words.json')))]"`). Every visual event is keyed to a word index: `t(i)` is the frame where word `i` starts (plus a 6 frame lead).
+4. Rewrite the beats: in `timing.ts` set one scene start per sentence (`S_X = t(i) - 6`), in `index.tsx` change the scene contents to the new idea using the style's kit components. Keep the style's look rules from its skill.
+5. Check with stills, not full renders: `cd studio && node stills.mjs src/v4/reel<NN>/entry.ts <Comp> <out-dir> 30 120 240 ...`, one frame inside every scene and one on every transition.
+6. Fill `reels/<id>/beats.json` (shot starts and sound cues by word index, see `tools/beats.py`), then `python3 tools/beats.py <id>` writes `shots.json` and `cues.json`.
+7. Render: `EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel<NN>/entry.ts MUSIC=studio/public/music/arpent.mp3 MUSIC_START=<s> MUSIC_DB=-12 tools/build.sh <id> <Comp> mailinfra_reel<NN>_<slug>_<language> <cover s>`. The last line must show about -14 LUFS and a true peak at or under -1 dBTP.
+
+Checks before calling it done: text that carries meaning is at least 44 px on screen (36 px for mono lines), nothing important outside x 60 to 1020 and y 250 to 1650, no unapproved numbers or claims, captions say "Mail Infra", the gold CTA pill only on the cream end card, no blank or half-built frame at any transition.
 
 ## Setup
 

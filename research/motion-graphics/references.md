@@ -1,6 +1,6 @@
 # References
 
-Every outside source used to research, design and build the 15 Mail Infra motion graphics reels and their skills: tutorials and reference films, style libraries, documentation, craft and audience research, and the assets credited in the reels. Each entry says what was taken from it.
+Every outside source used to research, design and build the 21 Mail Infra motion graphics reels and the 21 skills: tutorials and reference films, style libraries, documentation, craft and audience research, and the assets credited in the reels. Each entry says what was taken from it.
 
 ## 1. Video tutorials read
 
@@ -351,9 +351,22 @@ Sound effects (CC0 1.0):
 
 Voice: ElevenLabs text to speech with premade voices, through `tools/tts.py`.
 
-Fonts and icons: [Poppins](https://fonts.google.com/specimen/Poppins) and [Lora](https://fonts.google.com/specimen/Lora) under the SIL Open Font License 1.1; [Lucide](https://lucide.dev/) icons under ISC.
+Fonts and icons: [Poppins](https://fonts.google.com/specimen/Poppins), [Lora](https://fonts.google.com/specimen/Lora) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/) (terminal and split-flap styles) under the SIL Open Font License 1.1; [Lucide](https://lucide.dev/) icons under ISC.
 
 ## 13. Tools
 
 - [Remotion](https://www.remotion.dev/) 4.0.542 with `@remotion/three`, `@remotion/paths`, `@remotion/noise` and `@remotion/motion-blur`, rendered with [Bun](https://bun.sh/).
 - [FFmpeg](https://ffmpeg.org/) for mixing, loudness and delivery encodes; [yt-dlp](https://github.com/yt-dlp/yt-dlp) for reference downloads and transcripts; OpenCV, NumPy, SciPy and soundfile in the QA and mix tools.
+
+## 14. Style templates for reels 16 to 21 and the newer skills
+
+Four short Pinterest videos, given by the owner as style templates. Each was downloaded at low resolution for local study and broken down into contact sheets; the look and pacing were rebuilt in code with our own drawings, text and voice. No frames, footage or assets were reused.
+
+- [Retro paper collage](https://www.pinterest.com/pin/704109723004961870/): kraft paper, a TV-headed figure with scrolling text, torn page wipes. Used for skill 16 `motion-retro-collage` (reels 16 and 20).
+- [Paper-craft desk](https://www.pinterest.com/pin/521502831853223889/): top-down cut-paper laptop on a red desk with typing paper hands, a mug and a notebook. Used for skill 17 `motion-paper-desk` (reels 17 and 21).
+- [Brick phone on a graffiti wall](https://www.pinterest.com/pin/917678861597708244/): a retro brick phone typing SMS lines over grungy backgrounds. Used for skill 18 `motion-brick-phone` (reel 18).
+- [Retro desktop computer](https://www.pinterest.com/pin/1147784655048169458/): a beige CRT computer in a dark room with a purple 90s desktop. Used for skill 19 `motion-retro-desktop` (reel 19).
+
+Reels 20 and 21 are new ideas made with the skills 16 and 17 kits; they used no new outside sources.
+
+Skills 20 `motion-split-flap` (an airport split-flap departures board) and 21 `motion-comic-page` (a comic book page with a panel-to-panel camera) were designed from the general conventions of those formats, with no outside reference copied. They come with starters (`studio/src/v4/starter-split-flap`, `studio/src/v4/starter-comic-page`) instead of delivered reels.

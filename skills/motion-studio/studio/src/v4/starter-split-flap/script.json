@@ -1,0 +1,15 @@
+{
+ "title": "SplitFlap (english)",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian (ElevenLabs premade)",
+ "model_id": "eleven_v4",
+ "language_code": "en",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.3,
+  "speed": 1.0
+ },
+ "script": "Is your mail landing? Every cold email is a flight. Sent from one tired domain, they get delayed. Then cancelled. Spam. Mail Infra gives every send its own runway: separate domains, warmed inboxes, safe limits. Your emails board on time. mailinfra.co=mailinfra_dot_co."
+}
