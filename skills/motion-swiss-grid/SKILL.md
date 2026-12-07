@@ -60,3 +60,15 @@ Every wipe is the system's own move: the next shot grows out of the orange heade
 - Boxes in a grid scale from their own centre with no overshoot, so neighbours never touch.
 - Tile labels in bold sans, split onto lines when long; nothing under 44 px.
 - End card: circle reveal with the logo sharp from frame one, no dissolve blur.
+
+## Make a new reel in this style
+
+Start: `python3 tools/new_reel.py --from 12 --id <NN>-<language>-<slug> --comp SwissGridNew`, then follow "Make a new reel in any style" in the README (script, voice, word indexes, stills, beats, render).
+
+- Keep: a visible twelve column grid, huge flush-left Poppins Black, flat blocks snapping into cells on the beat, thin rules, small Lora italic notes, simple geometric diagrams.
+- Change for the new idea: the headline words, the diagrams, the block colours per beat.
+- Scene grammar: grid hook; one grid layout per sentence; a diagram for the cause; blocks for the fixes; end card. Key every scene start to the first word of its sentence (`t(i) - 6`) and every hit to its own word.
+- Script shape: 5 to 7 declarative sentences, one strong word each; at most 50 words.
+- Variations: colour pair, grid column count, diagram shapes.
+- Fits: principles, systems, clear statements.
+- Check before rendering: stills of every scene and transition, meaning text at least 44 px, safe area x 60 to 1020 and y 250 to 1650, no numbers or claims, end card from the reference reel.

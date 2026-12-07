@@ -22,3 +22,15 @@ Reference build: `reels/04-hinglish-glass-ui` (composition `GlassUI`, code in `s
 - Rows that the voice has not reached yet turn into pending rings when the fix is announced; never show "set up for you" over red crosses.
 - The cursor is on screen only while it is about to act; it never parks on the end card.
 - The end card fades in whole (`reveal="fade"`), one CTA press.
+
+## Make a new reel in this style
+
+Start: `python3 tools/new_reel.py --from 04 --id <NN>-<language>-<slug> --comp GlassUINew`, then follow "Make a new reel in any style" in the README (script, voice, word indexes, stills, beats, render).
+
+- Keep: pastel off-white world, one frosted card that changes state per idea, a cursor on curved paths that clicks, toggles and drags, glossy pastel 3D icons.
+- Change for the new idea: the card states, what the cursor does on each word, the icons.
+- Scene grammar: hook card; cursor actions per problem; the brand state; actions per fix; done state; end card. Key every scene start to the first word of its sentence (`t(i) - 6`) and every hit to its own word.
+- Script shape: 5 to 7 sentences with a verb the cursor can perform (click, switch, drag, check); at most 50 words.
+- Variations: pastel palette, icon set, card layout (list, settings, form).
+- Fits: setup walkthroughs, onboarding, toggle-style feature lists.
+- Check before rendering: stills of every scene and transition, meaning text at least 44 px, safe area x 60 to 1020 and y 250 to 1650, no numbers or claims, end card from the reference reel.

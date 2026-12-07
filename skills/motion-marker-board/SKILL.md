@@ -58,3 +58,15 @@ GL=swangle CONC=2 ENTRY=src/v4/reel13/entry.ts OUT=out/v4 MUSIC=studio/public/mu
 ## Sound
 
 `studio/public/sfx/13-*.wav`: marker strokes in three lengths (band-passed hiss with a flutter and a faint squeak), cap click, eraser swipe (felt noise in three strokes, stereo offset), sticky-note slap (noise crack plus a low body). Shared `impact` under the SPAM cross and the end, `whoosh` on camera moves, `ding` on the CTA pulse.
+
+## Make a new reel in this style
+
+Start: `python3 tools/new_reel.py --from 13 --id <NN>-<language>-<slug> --comp MarkerBoardNew`, then follow "Make a new reel in any style" in the README (script, voice, word indexes, stills, beats, render).
+
+- Keep: a whiteboard with wobbly marker strokes drawing on, hand-lettered words letter by letter, sticky notes, red crosses and green ticks, an eraser wipe between sections.
+- Change for the new idea: the drawings per section, the notes, what gets crossed and ticked.
+- Scene grammar: title hook; the wrong way drawn and crossed; eraser; the right way drawn and ticked; summary; end card. Key every scene start to the first word of its sentence (`t(i) - 6`) and every hit to its own word.
+- Script shape: a teacher explaining: problem, why, fix, summary; at most 50 words.
+- Variations: marker colours, board colour (white, glass, chalk), drawing subjects.
+- Fits: how-to explainers, comparisons, step lists.
+- Check before rendering: stills of every scene and transition, meaning text at least 44 px, safe area x 60 to 1020 and y 250 to 1650, no numbers or claims, end card from the reference reel.

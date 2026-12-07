@@ -41,3 +41,15 @@ Widgets live in `cards/widgets.tsx` (kept from v1, they animate on absolute fram
 - Colour meanings are fixed: red problem, yellow pending, green fixed, orange emphasis, blue Mail Infra. The backdrop tint follows the story beat.
 - Frame 0 is moving: the first panel is already building and the first word is on screen.
 - The end card wipes in from the result panel with an eased 16 frame circle.
+
+## Make a new reel in this style
+
+Start: `python3 tools/new_reel.py --from 02 --id <NN>-<language>-<slug> --comp OneDomainNew`, then follow "Make a new reel in any style" in the README (script, voice, word indexes, stills, beats, render).
+
+- Keep: one persistent card that morphs through every idea, headlines on the voice, soft shadows, camera that follows the card.
+- Change for the new idea: the card states (tiles, bars, gauges, checks, charts) and the headline per state.
+- Scene grammar: hook state; one state per problem; the turn; one state per fix; a summary state; end card. Key every scene start to the first word of its sentence (`t(i) - 6`) and every hit to its own word.
+- Script shape: 5 to 7 sentences, each naming one thing that can be shown as UI; at most 50 words.
+- Variations: card colour theme, widget set (toggles, sliders, lists), background world.
+- Fits: product features, settings explainers, metrics stories without numbers.
+- Check before rendering: stills of every scene and transition, meaning text at least 44 px, safe area x 60 to 1020 and y 250 to 1650, no numbers or claims, end card from the reference reel.

@@ -54,3 +54,15 @@ Reference build: `reels/09-hinglish-myth-or-fact` (composition `MythOrFact`, cod
 ## Sound
 
 Synthesized in `reels/09-hinglish-myth-or-fact/sfx.py` into `studio/public/sfx/09-*.wav`: buzzer (detuned square through a one-pole low-pass), two-note bell ding, stamp thud (pitch-dropping sine plus filtered noise crack), card flip (band-passed noise with flutter), countdown tick.
+
+## Make a new reel in this style
+
+Start: `python3 tools/new_reel.py --from 09 --id <NN>-<language>-<slug> --comp MythOrFactNew`, then follow "Make a new reel in any style" in the README (script, voice, word indexes, stills, beats, render).
+
+- Keep: flat-colour quiz show, title slam, each myth asked with a countdown and busted by a stamp with ink splats, a FACT card with a ticking checklist.
+- Change for the new idea: the three myths, their busting answers, the fact checklist.
+- Scene grammar: title slam; myth 1, 2, 3 each with countdown and stamp; fact card; end card. Key every scene start to the first word of its sentence (`t(i) - 6`) and every hit to its own word.
+- Script shape: three myth lines, each answered in one or two words, then a fact list of three or four; at most 50 words.
+- Variations: colour per round, stamp words (MYTH, FACT, NOPE), layout of the choice row.
+- Fits: myth-busting on any topic.
+- Check before rendering: stills of every scene and transition, meaning text at least 44 px, safe area x 60 to 1020 and y 250 to 1650, no numbers or claims, end card from the reference reel.

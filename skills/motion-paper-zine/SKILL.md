@@ -60,3 +60,15 @@ Shots in `shots.tsx`; transitions in `index.tsx`, six kinds so no type repeats m
 - Keep effects (flames, smoke, falling scraps) below the caption strip.
 - Travelling props start and end inside the frame (a waiting pile, a landing stack), never half off the edge.
 - Strike-throughs: two or three bold rough strokes with gaps, not a dense scribble.
+
+## Make a new reel in this style
+
+Start: `python3 tools/new_reel.py --from 07 --id <NN>-<language>-<slug> --comp PaperZineNew`, then follow "Make a new reel in any style" in the README (script, voice, word indexes, stills, beats, render).
+
+- Keep: kraft and coloured paper scraps with torn fibre edges, halftone cutouts, tape, ransom letters, marker scribbles, stamps, everything on twos.
+- Change for the new idea: the scraps per beat, the ransom words, what gets stamped or burned.
+- Scene grammar: ransom hook; a burn or tear for the problem; scraps that build the fix; stamp; end card. Key every scene start to the first word of its sentence (`t(i) - 6`) and every hit to its own word.
+- Script shape: 5 to 7 punchy sentences, Hinglish or English, with one stampable word each; at most 50 words.
+- Variations: paper colours, cutout subjects, marker colour.
+- Fits: myths, warnings, punchy tips.
+- Check before rendering: stills of every scene and transition, meaning text at least 44 px, safe area x 60 to 1020 and y 250 to 1650, no numbers or claims, end card from the reference reel.

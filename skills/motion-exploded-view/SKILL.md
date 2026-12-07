@@ -51,3 +51,15 @@ Build: `GL=swangle ENTRY=src/v4/reel15/entry.ts OUT=out/v4 MUSIC=studio/public/m
 - One camera angle for the whole build reads as static: orbit 15 to 25 degrees and push in on each named layer.
 - Keep a section title on screen throughout and only the active label at full strength; a growing column of labels crowds the frame.
 - Leaders under 4 px vanish at phone size.
+
+## Make a new reel in this style
+
+Start: `python3 tools/new_reel.py --from 15 --id <NN>-<language>-<slug> --comp ExplodedViewNew`, then follow "Make a new reel in any style" in the README (script, voice, word indexes, stills, beats, render).
+
+- Keep: a sleek closed unit on a cream studio floor, the lid lifts, layers rise out bottom up as the voice names them, chips label each layer, then reassemble.
+- Change for the new idea: the unit, the layer names and order, the chip labels.
+- Scene grammar: closed unit hook; lid lifts; one layer per spoken part; a full exploded view; reassemble; end card. Key every scene start to the first word of its sentence (`t(i) - 6`) and every hit to its own word.
+- Script shape: a question about what is inside, then four to six named parts; at most 50 words.
+- Variations: unit shape and colour, number of layers, chip style.
+- Fits: what is inside a product, stack explainers, feature anatomies.
+- Check before rendering: stills of every scene and transition, meaning text at least 44 px, safe area x 60 to 1020 and y 250 to 1650, no numbers or claims, end card from the reference reel.

@@ -50,3 +50,15 @@ Synthesized: a band-swept whoosh with a sub tail for every divider move, a low h
 - The payoff word is the biggest type in the section: about 60 % of the frame width, one container, a hit frame and a sub hit, with the list dimmed behind it and 0.4 s of silence before the word.
 - Keep the end card's iris-colour glow to the first few frames, or it reads as a stain while the logo lands.
 - Round 2 lessons: whip the divider in the first half second (to the side being named), give the talking side almost the whole frame, and make the envelope a courier that visits each row and is delivered into the front of the payoff box. Grow the box through the pause so the word lands on its last scale frame, clear the rows completely first, hold the payoff 0.8 s before any bloom, and never reveal heavy caps with a clip wipe.
+
+## Make a new reel in this style
+
+Start: `python3 tools/new_reel.py --from 14 --id <NN>-<language>-<slug> --comp VersusSplitNew`, then follow "Make a new reel in any style" in the README (script, voice, word indexes, stills, beats, render).
+
+- Keep: a vertical divider with a VS badge, a desaturated jittery red world against a calm navy and green world, mirrored rows building on each side, the divider sliding to the winner.
+- Change for the new idea: the two sides' labels and the four mirrored actions.
+- Scene grammar: split hook; mirrored rows one per action pair; the divider slides; winner side fills; end card. Key every scene start to the first word of its sentence (`t(i) - 6`) and every hit to its own word.
+- Script shape: a hard way and a right way with three or four mirrored actions; at most 50 words.
+- Variations: side colours, row icons, the badge word.
+- Fits: comparisons, old vs new, manual vs automatic.
+- Check before rendering: stills of every scene and transition, meaning text at least 44 px, safe area x 60 to 1020 and y 250 to 1650, no numbers or claims, end card from the reference reel.
