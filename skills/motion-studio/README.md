@@ -25,20 +25,34 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-retro-desktop/SKILL.md` | skill 19: a CSS 3D CRT, 90s error popups and a chrome emblem |
 | `skills/motion-split-flap/SKILL.md` | skill 20: an airport split-flap departures board, statuses, lamps and a boarding pass |
 | `skills/motion-comic-page/SKILL.md` | skill 21: a comic book page whose panels fill in as the camera flies between them, with an envelope hero |
+| `skills/motion-metro-map/SKILL.md` | skill 22: a transit map where lines draw on, stations pop, an envelope train rides, and new lines open into INBOX |
+| `skills/motion-newsprint/SKILL.md` | skill 23: a vintage front page that spins in, stamped headlines, red pen marks and a late edition with the fix |
+| `skills/motion-weather-map/SKILL.md` | skill 24: a TV weather forecast with storm clouds, radar, lightning, a sweeping front and day cards that flip to sunshine |
+| `skills/motion-pixel-quest/SKILL.md` | skill 25: an original 8-bit side-scroller with an envelope hero, a heart bar, GAME OVER, power-ups and LEVEL CLEAR |
+| `skills/motion-sorting-line/SKILL.md` | skill 26: a flat factory conveyor, a red filter gate over a SPAM bin, then three lanes through a warm-up oven and a limits gate |
+| `skills/motion-replicate/SKILL.md` | skill 27: recreate a reference video frame by frame as a Mail Infra reel, measured and compared beside the original |
+| `skills/motion-launch-film/SKILL.md` | skill 28: a light product launch film, word-by-word headlines on an accent pill, cards that rise, a progress line lighting each step, tags that wipe from SPAM to INBOX |
+| `skills/motion-review/SKILL.md` | shared by every style: notes from a viewer mapped to exact fixes, and the first-draft checklist |
 | `reels/<id>/script.json` | the script (at most 50 words), voice, model and settings |
 | `studio/` | Remotion project: `src/kinetic`, `src/cards`, `src/lib` (brand, fonts, logo, end card, icons, sound), `src/reels` |
 | `tools/tts.py` | ElevenLabs voice-over plus per-word timings |
 | `tools/export.py` | loudness, delivery encode, cover, SRT, report |
 | `tools/mix.py` | voice chain (high-pass, denoise, EQ, de-ess, compression), sidechain ducked music, word keyed SFX |
 | `tools/space_vo.py` | sentence-end pauses in the voice-over, cut only between words, word timings shifted |
-| `tools/qa.py` | frame by frame QA against the shot list: coverage, pops, holds, empty frames, edge clipping, 30 fps strips |
-| `tools/build.sh` | render, QA, mix, export in one command |
+| `tools/qa.py` | frame by frame QA against the shot list: size and frame rate, coverage, pops, holds, quiet seconds, empty frames, edge clipping, 30 fps strips |
+| `tools/build.sh` | render, QA, mix, export in one command; renders every frame at 2x and shrinks it back so slow moves glide (`SS=4` for very slow drifts, `SS=1` for a fast draft) |
 | `tools/new_reel.py` | start a new reel by copying any style's reference reel or starter under a new id and composition |
 | `tools/sample_words.py` | placeholder word timings for a script, to preview a starter or a new reel before it is voiced |
-| `studio/src/v4/starter-*` | starters for styles that have no delivered reel yet (`split-flap`, `comic-page`), each with a sample script |
+| `studio/src/v4/starter-*` | starters for styles that have no delivered reel yet (`split-flap`, `comic-page`, `metro-map`, `newsprint`, `weather-map`, `pixel-quest`, `sorting-line`, `launch-film`), each with a sample script |
+| `tools/study.py` | study a reference video: a steady 30 fps 1080x1920 copy, labelled sheets of every frame, cuts, jumps, holds, sound hits, a breakdown to fill in (`refs/studies/<id>`) |
+| `tools/look.py` | frames of a study or a render, with a crop and a pixel grid |
+| `tools/measure.py` | an element's box, centre, size, colour and amount over frames, and the easing curve that fits its move |
+| `tools/compare.py` | our reel beside the reference: REF, OURS, MIX, DIFF and a score per frame |
+| `tools/replica_scaffold.py` | start a replica reel from a study, one placeholder per scene and the end card |
+| `studio/src/v4/kits/replica.tsx` | frame-exact helpers for replicas: `ramp`, `keys`, `settle`, `track`, `Span`, `DirBlur`, the same curves `measure.py` fits |
 | `tools/vo_bars.py` | voice-note waveform bars (`bars.json`) for styles that show the voice as a waveform, such as chat story |
 | `tools/beats.py` | turn `reels/<id>/beats.json` (shots and SFX keyed to word indexes) into `shots.json` and `cues.json` |
-| `studio/stills.mjs` | bundle once and render any number of stills, for checks |
+| `studio/stills.mjs` | bundle once and render any number of stills, for checks (`SCALE=1` for full size, default 0.4; `FORMAT=png` for lossless stills) |
 | `research/` | tutorial notes (`notes-kinetic-type.md`, `notes-ui-cards.md`), `sources.md` |
 
 ## Reels
@@ -113,7 +127,7 @@ EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel21/entry.ts MUSIC=studio/publi
 
 Every `motion-*` skill can make new reels with a different idea. The steps are the same for all of them; the skill tells you which scenes and components to use.
 
-1. Start from the style's reference reel (any of 05 to 21) or its starter (`split-flap`, `comic-page`). This copies its code and gives the new reel its own id and composition:
+1. Start from the style's reference reel (any of 05 to 21) or its starter (`split-flap`, `comic-page`, `metro-map`, `newsprint`, `weather-map`, `pixel-quest`, `sorting-line`, `launch-film`). This copies its code and gives the new reel its own id and composition (to copy a video someone likes instead, follow `skills/motion-replicate/SKILL.md`):
    ```bash
    python3 tools/new_reel.py --from 16 --id 22-english-warmup-collage --comp WarmupCollage
    python3 tools/new_reel.py --from split-flap --id 22-english-delivery-board --comp DeliveryBoard
@@ -132,7 +146,7 @@ Every `motion-*` skill can make new reels with a different idea. The steps are t
 6. Fill `reels/<id>/beats.json` (shot starts and sound cues by word index, see `tools/beats.py`), then `python3 tools/beats.py <id>` writes `shots.json` and `cues.json`.
 7. Render: `EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel<NN>/entry.ts MUSIC=studio/public/music/arpent.mp3 MUSIC_START=<s> MUSIC_DB=-12 tools/build.sh <id> <Comp> mailinfra_reel<NN>_<slug>_<language> <cover s>`. The last line must show about -14 LUFS and a true peak at or under -1 dBTP.
 
-Checks before calling it done: text that carries meaning is at least 44 px on screen (36 px for mono lines), nothing important outside x 60 to 1020 and y 250 to 1650, no unapproved numbers or claims, captions say "Mail Infra", the gold CTA pill only on the cream end card, no blank or half-built frame at any transition.
+Notes on a delivered reel: follow `skills/motion-review/SKILL.md`. Checks before calling it done: text that carries meaning is at least 44 px on screen (36 px for mono lines), nothing important outside x 60 to 1020 and y 250 to 1650, no unapproved numbers or claims, captions say "Mail Infra", the gold CTA pill only on the cream end card, no blank or half-built frame at any transition.
 
 ## Setup
 

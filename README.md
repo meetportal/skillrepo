@@ -44,6 +44,14 @@ Stage numbers match the stage table of `reel-director`.
 | - | [`motion-retro-desktop`](skills/motion-retro-desktop/SKILL.md) | Voiced motion graphics reel with no footage: a 3D CRT computer, 90s error popups and a chrome emblem; code in [`motion-studio`](skills/motion-studio/README.md) |
 | - | [`motion-split-flap`](skills/motion-split-flap/SKILL.md) | Voiced motion graphics reel with no footage: an airport split-flap departures board with statuses, lamps and a boarding pass; code in [`motion-studio`](skills/motion-studio/README.md) |
 | - | [`motion-comic-page`](skills/motion-comic-page/SKILL.md) | Voiced motion graphics reel with no footage: a comic book page whose panels fill in as the camera flies between them; code in [`motion-studio`](skills/motion-studio/README.md) |
+| - | [`motion-metro-map`](skills/motion-metro-map/SKILL.md) | Voiced motion graphics reel with no footage: a transit map where lines draw on, stations pop, an envelope train rides and new lines open into INBOX; code in [`motion-studio`](skills/motion-studio/README.md) |
+| - | [`motion-newsprint`](skills/motion-newsprint/SKILL.md) | Voiced motion graphics reel with no footage: a vintage front page that spins in, stamped headlines, red pen marks and a late edition with the fix; code in [`motion-studio`](skills/motion-studio/README.md) |
+| - | [`motion-weather-map`](skills/motion-weather-map/SKILL.md) | Voiced motion graphics reel with no footage: a TV weather forecast with storm clouds, radar, lightning, a sweeping front and day cards that flip to sunshine; code in [`motion-studio`](skills/motion-studio/README.md) |
+| - | [`motion-pixel-quest`](skills/motion-pixel-quest/SKILL.md) | Voiced motion graphics reel with no footage: an original 8-bit side-scroller with an envelope hero, hearts, GAME OVER, power-ups and LEVEL CLEAR; code in [`motion-studio`](skills/motion-studio/README.md) |
+| - | [`motion-sorting-line`](skills/motion-sorting-line/SKILL.md) | Voiced motion graphics reel with no footage: a flat factory conveyor, a red filter gate over a SPAM bin, then three lanes into INBOX; code in [`motion-studio`](skills/motion-studio/README.md) |
+| - | [`motion-replicate`](skills/motion-replicate/SKILL.md) | Recreate a reference video frame by frame as a voiced reel: study, measure, fit easing curves and compare beside the original; code in [`motion-studio`](skills/motion-studio/README.md) |
+| - | [`motion-launch-film`](skills/motion-launch-film/SKILL.md) | Voiced motion graphics reel with no footage: a light product launch film, word-by-word headlines on an accent pill, cards, a progress line lighting each step; code in [`motion-studio`](skills/motion-studio/README.md) |
+| - | [`motion-review`](skills/motion-review/SKILL.md) | Shared by every motion skill: viewer notes mapped to exact fixes, and the first-draft checklist; code in [`motion-studio`](skills/motion-studio/README.md) |
 
 ## Research
 
