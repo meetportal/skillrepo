@@ -76,6 +76,31 @@ def holds(rows, min_len, ignore_from):
     return out
 
 
+def quiet_seconds(rows, ignore_from, threshold=0.35):
+    out = []
+    for a in range(0, min(len(rows), ignore_from) - 29, 30):
+        mean = float(np.mean([r["diff"] for r in rows[a:a + 30]]))
+        if mean < threshold:
+            out.append({"second": a // 30, "from": a, "motion": round(mean, 2)})
+    return out
+
+
+def spec(path: pathlib.Path):
+    probe = json.loads(subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+         "stream=width,height,r_frame_rate,color_space,color_primaries,color_transfer", "-of", "json", str(path)],
+        capture_output=True, text=True, check=True).stdout)["streams"][0]
+    num, den = probe["r_frame_rate"].split("/")
+    fps = float(num) / float(den)
+    problems = []
+    if (probe["width"], probe["height"]) != (1080, 1920):
+        problems.append(f"size {probe['width']}x{probe['height']}, expected 1080x1920")
+    if abs(fps - 30) > 0.01:
+        problems.append(f"{fps:.3f} fps, expected 30")
+    tagged = all(probe.get(k) == "bt709" for k in ["color_space", "color_primaries", "color_transfer"])
+    return {"width": probe["width"], "height": probe["height"], "fps": round(fps, 3), "bt709_tags": tagged, "problems": problems}
+
+
 def strip(thumbs, picks, path: pathlib.Path):
     tiles = []
     for p in picks:
@@ -117,7 +142,8 @@ def main() -> None:
     n = len(rows)
     cuts = [s["from"] for s in shots]
     end_card = next((s["from"] for s in shots if s["id"].startswith("end")), n)
-    report = {"frames": n, "shots": [], "pops": pops(rows, cuts), "holds": holds(rows, 40, end_card), "audio": audio(args.video)}
+    report = {"frames": n, "spec": spec(args.video), "shots": [], "pops": pops(rows, cuts), "holds": holds(rows, 40, end_card),
+              "quiet_seconds": quiet_seconds(rows, end_card), "audio": audio(args.video)}
     report["empty_frames"] = [r["f"] for r in rows if r["cov"] < 0.004 and r["f"] < end_card]
     report["edge_clipping"] = [r["f"] for r in rows if r["edge"] > 0.02]
     report["unsafe_frames"] = [
@@ -142,12 +168,12 @@ def main() -> None:
 
     strip(thumbs, list(range(0, n, 15)), args.out / "sheet_2fps.jpg")
     (args.out / "report.json").write_text(json.dumps(report, indent=1))
-    lines = [f"# QA {args.video.name}", "", f"frames {n}, audio {report['audio']['lufs']} LUFS, TP {report['audio']['true_peak']} dBTP, LRA {report['audio']['lra']}", ""]
+    lines = [f"# QA {args.video.name}", "", f"spec {report['spec']['width']}x{report['spec']['height']} {report['spec']['fps']} fps, bt709 tags {report['spec']['bt709_tags']} (export.py adds them), problems: {report['spec']['problems'] or 'none'}", "", f"frames {n}, audio {report['audio']['lufs']} LUFS, TP {report['audio']['true_peak']} dBTP, LRA {report['audio']['lra']}", ""]
     lines.append("| shot | s | what | coverage | min cov | content h | motion | still |")
     lines.append("|---|---|---|---|---|---|---|---|")
     for s in report["shots"]:
         lines.append(f"| {s['id']} | {s['seconds']} | {s['what']} | {s['coverage_mean']} | {s['coverage_min']} | {s['content_height_mean']} | {s['motion_mean']} | {s['still_frames']} |")
-    for key in ["pops", "holds", "empty_frames", "edge_clipping", "unsafe_frames"]:
+    for key in ["pops", "holds", "quiet_seconds", "empty_frames", "edge_clipping", "unsafe_frames"]:
         lines += ["", f"{key}: {report[key] if len(str(report[key])) < 600 else str(report[key])[:600] + ' ...'}"]
     lines += ["", f"silences: {report['audio']['silences']}"]
     (args.out / "report.md").write_text("\n".join(lines) + "\n")

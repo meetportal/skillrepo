@@ -51,6 +51,24 @@ Overshoot: 0 to 2 % on brand objects and type. One success beat per reel may ove
 - Type interacts with objects: a word may sit behind the hero (depth), fall into the folder, or land on a row.
 - Word reveals are masked rises; exits are masked rises out (up), never blur fades.
 
+## Hand-offs and things that have landed
+
+- Something moves at all times. No stretch of 30 f or more before the end card where nothing changes; `tools/qa.py` lists these as quiet seconds and holds.
+- Overlap beats: the next entrance starts while the last one is still settling. A burst of moves and then a long hold reads as "fast, then stuck".
+- No ghosted text at a hand-off. Two text layouts cross-fading over each other look like a mistake: the outgoing text leaves first (a 10 to 14 f lift and fade) while the new text arrives somewhere else, or one wipe covers the old scene at full strength until it is fully covered.
+- No stop inside a move. A move that passes through a point keeps its speed through it; easing to rest and starting again reads as a stutter.
+- A highlight arrives with its word. Never highlight a word after its line has landed, and never shift neighbouring words afterwards.
+- Rings ring out. A pulse ring grows and fades in 24 to 30 f and is gone; a ring left standing looks like a bug. Rings are centred on what they mark.
+- Numbers that change keep their width (tabular figures, reserved width), so nothing beside them moves.
+- Colour changes are wipes, not cross-fades: a fade from grey to the accent shows a muddy middle for several frames.
+- Dim what is done: when attention moves on, finished elements ease to about 60 % opacity and stay. No blur.
+- A fill or progress line gets a small story: steps light up as the line reaches them (compute the frame where the eased line passes each step, never guess it).
+- Reading time: text holds at least 0.3 s per word plus 1 s before it moves or leaves.
+
+## Smooth slow moves
+
+Browsers put text and edges on whole pixels, so a slow drift or a gentle zoom steps one pixel at a time and looks choppy. `tools/build.sh` renders every frame at 2x and shrinks it back with an area filter (`SS=4` for shots that are mostly slow drift, `SS=1` for a fast draft), which turns the steps into fractions of a pixel.
+
 ## Sound
 
 - Music at 120 BPM so a beat is 15 f; big cuts land on beats where the voice allows.

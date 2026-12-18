@@ -10,8 +10,15 @@ music_start="${MUSIC_START:-2.3}"
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root/studio"
 start=$(date +%s)
-nice -n 5 bunx remotion render "${ENTRY:-src/index.ts}" "$comp" "../${out}/${reel}_raw.mp4" --gl=${GL:-angle} --concurrency=${CONC:-6} --muted --log=error --timeout=240000 --crf=6
-echo "render $(( $(date +%s) - start ))s"
+ss="${SS:-2}"
+if [ "$ss" = "1" ]; then
+  nice -n 5 bunx remotion render "${ENTRY:-src/index.ts}" "$comp" "../${out}/${reel}_raw.mp4" --gl=${GL:-angle} --concurrency=${CONC:-6} --muted --log=error --timeout=240000 --crf=6
+else
+  nice -n 5 bunx remotion render "${ENTRY:-src/index.ts}" "$comp" "../${out}/${reel}_ss.mp4" --scale="$ss" --gl=${GL:-angle} --concurrency=${CONC:-6} --muted --log=error --timeout=240000 --crf=6
+  ffmpeg -v error -y -i "../${out}/${reel}_ss.mp4" -vf "scale=1080:1920:flags=area" -c:v libx264 -preset slow -crf 6 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv "../${out}/${reel}_raw.mp4"
+  rm -f "../${out}/${reel}_ss.mp4"
+fi
+echo "render ${ss}x $(( $(date +%s) - start ))s"
 cd "$root"
 .venv/bin/python -I tools/qa.py "${out}/${reel}_raw.mp4" --shots "reels/${reel}/shots.json" --out "${out}/qa_${reel}" | sed -n '4,20p' | cut -c1-220
 dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "${out}/${reel}_raw.mp4")
