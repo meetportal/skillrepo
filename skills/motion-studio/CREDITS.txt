@@ -16,6 +16,7 @@ VOICE
 
 FONTS AND ICONS
 - Poppins and Lora, SIL Open Font License 1.1 (studio/public/fonts)
+- Playfair Display and UnifrakturMaguntia, SIL Open Font License 1.1 (studio/public/fonts/news-*, newsprint skill)
 - Lucide mail and other icons, ISC (studio/public/logos/ISC-Lucide.txt)
 
 ATTRIBUTION REQUIRED IN THE POST DESCRIPTION

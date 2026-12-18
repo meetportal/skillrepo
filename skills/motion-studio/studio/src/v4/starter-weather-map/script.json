@@ -1,0 +1,15 @@
+{
+ "title": "WeatherMap (hinglish)",
+ "language": "hinglish",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura (ElevenLabs premade)",
+ "model_id": "eleven_v4",
+ "language_code": "hi",
+ "voice_settings": {
+  "stability": 0.45,
+  "similarity_boost": 0.8,
+  "style": 0.35,
+  "speed": 1.0
+ },
+ "script": "Aaj=आज ka=का cold email forecast: aapke=आपके domain par=पर toofan.=तूफ़ान। Ek=एक hi=ही domain se=से sab=सब bheja,=भेजा, toh=तो seedha=सीधा spam ki=की baarish.=बारिश। Mail Infra laata=लाता hai=है alag=अलग domains, warm-up=warm_up aur=और safe limits. Ab=अब har=हर inbox mein=में dhoop.=धूप। mailinfra.co=mailinfra_dot_co."
+}
