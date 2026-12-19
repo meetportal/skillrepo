@@ -1,6 +1,6 @@
 # References
 
-Every outside source used to research, design and build the 21 Mail Infra motion graphics reels and the 28 skills: tutorials and reference films, style libraries, documentation, craft and audience research, and the assets credited in the reels. Each entry says what was taken from it.
+Every outside source used to research, design and build the 35 Mail Infra motion graphics reels and the 33 skills: tutorials and reference films, style libraries, documentation, craft and audience research, and the assets credited in the reels. Each entry says what was taken from it.
 
 ## 1. Video tutorials read
 
@@ -389,3 +389,13 @@ Skills 22 to 26 come with starters instead of delivered reels. Each was designed
 - Smooth slow moves: rendering every frame larger and shrinking it back with an area filter, so slow drifts move by fractions of a pixel. Rebuilt as the `SS` option in `tools/build.sh` (2x by default; 4x measured at about seven times the render time of 1x on this machine).
 - Motion rules learned from review rounds: something always moves, overlap beats, no ghosted text at hand-offs, no stop inside a move, highlights arrive with their word, rings ring out, colour changes are wipes, dim what is done, reading time of 0.3 s per word plus 1 s, and a table of viewer notes mapped to fixes. Added to `research/motion-bible.md` and the `motion-review` skill.
 - Launch film patterns (skill 28 `motion-launch-film`): a word-by-word headline with an accent pill that arrives with its word, cards rising in turn, a progress line that lights each step when it reaches it, a word that swaps for another, a calm living backdrop.
+
+## 17. Formats for skills 29 to 33
+
+Each style below borrows a familiar visual format and rebuilds it with shapes, CSS and SVG in this repo's own kits. No footage, templates or artwork were copied.
+
+- Evidence board (skill 29 `motion-evidence-board`): the "conspiracy board" with photos, notes and red string between them, from [the evidence board entry on Wikipedia](https://en.wikipedia.org/wiki/Evidence_board) and an [After Effects crime board walkthrough](https://recapio.com/digest/create-a-professional-crime-board-animation-in-after-effect-beginner-editing-tutorial-by-editbuz): items placed as layers, strings drawn on as paths, a moving camera.
+- Neon sign (skill 30 `motion-neon-sign`): stacked glows (a tight inner halo, a medium glow and a wide outer glow) and a tube that switches off and on for character, from [Adobe's neon glow tutorial](https://www.adobe.com/learn/after-effects/web/neon-glow-effect); a turn-on flicker that settles instead of a constant random wiggle, from an [After Effects community thread on realistic neon flicker](https://community.adobe.com/t5/after-effects-discussions/realistic-neon-flicker-noob-request/m-p/10418419).
+- Vital signs (skill 31 `motion-vital-signs`): a heartbeat line drawn on with a trim and a glow, from [AEJuice's heartbeat line guide](https://aejuice.com/blog/how-to-create-a-heartbeat-line-in-adobe-after-effects); the line keeps a constant horizontal speed, so the spikes have to move much faster, from [ProVideo Coalition's heartbeat animation](https://www.provideocoalition.com/creating-a-heartbeat-animation/); a bright dot at the leading edge over a grid, from [Ripple Training's heartbeat effect in Motion](https://www.rippletraining.com/blog/motion/creating-heart-beat-effect-motion-5); the waveform's P, QRS and T parts, from the [MSD Manuals ECG animation](https://www.msdmanuals.com/home/multimedia/video/ecg-reading-the-waves-animation).
+- Bento grid (skill 32 `motion-bento-grid`): show the whole grid first, keep tile sizes and titles fixed, and put the motion inside each tile instead of rearranging the layout, from the [open-design animated bento grid guide](https://open-design.ai/prompts/animated-feature-bento-grid-video-prompt/); cells that reveal in sequence, from the [Jitter bento grid template](https://jitter.video/template/bento-grid/).
+- Recipe (skill 33 `motion-recipe`): the top-down recipe video where ingredients drop into a bowl in a flat style, from the [Six-Second Recipe Video](https://vimeo.com/371075113) and flat-design bowl clips on [Envato Elements](https://elements.envato.com/bake-3C6CSRH).

@@ -1,10 +1,10 @@
 # Motion graphics research
 
-The research behind the 28 `motion-*` skills, from [`motion-kinetic-type`](../../skills/motion-kinetic-type/SKILL.md) to [`motion-launch-film`](../../skills/motion-launch-film/SKILL.md), plus [`motion-review`](../../skills/motion-review/SKILL.md): voiced motion graphics reels with no footage, built in [`skills/motion-studio`](../../skills/motion-studio/README.md).
+The research behind the 33 `motion-*` style skills, from [`motion-kinetic-type`](../skills/motion-kinetic-type/SKILL.md) to [`motion-recipe`](../skills/motion-recipe/SKILL.md), plus [`motion-replicate`](../skills/motion-replicate/SKILL.md) and the shared [`motion-review`](../skills/motion-review/SKILL.md): voiced motion graphics reels with no footage, built with the code in this folder's parent ([`README`](../README.md)).
 
 | File | What |
 |---|---|
-| [`references.md`](references.md) | every outside source used across the 21 reels and 28 skills, grouped by topic, with what was taken from each |
+| [`references.md`](references.md) | every outside source used across the 35 reels and 33 skills, grouped by topic, with what was taken from each |
 | [`motion-bible.md`](motion-bible.md) | the rules every shot follows, distilled from everything below; read first |
 | [`web-premium-motion.md`](web-premium-motion.md) | web research, 119 sources: easing, durations, transitions, typography, structure, sound, Remotion specifics, a frame checklist |
 | [`yt-reference-breakdowns.md`](yt-reference-breakdowns.md) | 8 reference pieces measured shot by shot, tutorial rules, techniques to steal |

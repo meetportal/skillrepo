@@ -119,6 +119,15 @@ EXPORT_TP=-2.4 OUT=out/v4 ENTRY=src/v4/reel<NN>/entry.ts tools/build.sh <id> <Co
 
 `build.sh` renders at 2x and shrinks it back so slow moves glide, then `qa.py` checks size, frame rate, pops, holds and quiet seconds. Then the first-draft checklist in `skills/motion-review/SKILL.md`. Deliver the reel with one compare sheet of 4 key moments and a line per change from the reference, including anything that is not exact and why (a substitute font, a dropped footage beat).
 
+## Worked example: reel 29
+
+`reels/29-english-replicate/` (code in `studio/src/v4/reel29`) rebuilds the graphics of one of the team's own talking-head reels as a pure motion reel.
+- Study: `tools/study.py refs/<team reel>.mp4 --id v25` found 7 scenes; the graphics are a navy caption bar (x 60 to 1020, y 1185 to 1365) over a navy card (y 1395 to 1700) with an orange small-caps label, one card idea per sentence, a blue and orange diagonal wipe, then a cream logo outro.
+- Measured: the card panel fades in over 7 frames (`easyEase`), its inner items 5 frames later; caption words arrive one by one, fading in from 14 px right while a blue underline grows under the active word; accent words are orange Lora italic with their own underline.
+- Footage: the speaker cannot be redrawn, so a large scene icon in a glowing disc takes the speaker's place above the panels, and a slow warm bokeh backdrop stands in for the room.
+- Changed on purpose: both panels moved up about 100 px into the safe area and every text grew to 44 px or more; the reference's stats, page counters ("01 / 09") and old logo lockup were dropped for words, nothing and our logo. `compare.py --box` therefore scores about 69 on the panels: high because of the deliberate move, not a timing slip. Judge the overlay (MIX) for the same structure instead.
+- Timing: a talking-head reference gets its rhythm from speech, so scenes follow our voice (`t(i)`) rather than the reference's frame numbers.
+
 ## Pitfalls
 
 - A box that catches two elements fits neither: a small marker or a rule inside the box shifts `y0` and the centre. Make the box smaller, or pick the element by colour.

@@ -9,6 +9,8 @@ The map is the story: every step the voice names is a station, every path is a l
 
 Starter: `studio/src/v4/starter-metro-map/` (composition `MetroMap`, sample English script in its `script.json`, placeholder word timings in `studio/public/vo/starter-metro-map/words.json`). Start a reel with `python3 tools/new_reel.py --from metro-map --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README. To preview a script before voicing it, run `python3 tools/sample_words.py reels/<id>/script.json --out studio/public/vo/<id>/words.json`.
 
+Example reel: `reels/24-english-metro-map/` (code in `studio/src/v4/reel24`, final `mailinfra_reel24_metro-map_english.mp4`), voiced from the starter's sample script.
+
 ## Design system
 
 | Token | Value | Use |

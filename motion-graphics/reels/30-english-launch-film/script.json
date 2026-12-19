@@ -1,0 +1,15 @@
+{
+ "title": "LaunchFilm (english)",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian (ElevenLabs premade)",
+ "model_id": "eleven_v4",
+ "language_code": "en",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.3,
+  "speed": 1.0
+ },
+ "script": "Introducing cold email that actually lands. Most setups send everything from one domain, and that domain burns. Mail Infra sets it up for you: separate domains, warm-up, safe limits. From the spam folder, to the inbox. Cold email, set up right. mailinfra.co=mailinfra_dot_co."
+}

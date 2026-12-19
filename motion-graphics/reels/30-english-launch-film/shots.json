@@ -1,0 +1,38 @@
+[
+ {
+  "id": "1_hook",
+  "from": 0,
+  "to": 112,
+  "what": "1_hook"
+ },
+ {
+  "id": "2_problem",
+  "from": 112,
+  "to": 263,
+  "what": "2_problem"
+ },
+ {
+  "id": "3_mail_infra",
+  "from": 263,
+  "to": 430,
+  "what": "3_mail_infra"
+ },
+ {
+  "id": "4_swap",
+  "from": 430,
+  "to": 510,
+  "what": "4_swap"
+ },
+ {
+  "id": "5_payoff",
+  "from": 510,
+  "to": 583,
+  "what": "5_payoff"
+ },
+ {
+  "id": "end",
+  "from": 583,
+  "to": 715,
+  "what": "end"
+ }
+]

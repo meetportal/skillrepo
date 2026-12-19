@@ -1,0 +1,15 @@
+{
+ "title": "SortingLine (hinglish)",
+ "language": "hinglish",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura (ElevenLabs premade)",
+ "model_id": "eleven_v4",
+ "language_code": "hi",
+ "voice_settings": {
+  "stability": 0.45,
+  "similarity_boost": 0.8,
+  "style": 0.35,
+  "speed": 1.0
+ },
+ "script": "Aapke=आपके cold emails ek=एक line par=पर chalte=चलते hain.=हैं। Sab=सब ek=एक hi=ही domain se,=से, ek=एक saath.=साथ। Filter laal,=लाल, aur=और sab=सब spam mein.=में। Mail Infra line ko=को baantta=बाँटता hai:=है: alag=अलग domains, warm-up=warm_up aur=और safe limits. Ab=अब har=हर email inbox mein.=में। mailinfra.co=mailinfra_dot_co."
+}

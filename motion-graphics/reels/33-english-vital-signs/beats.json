@@ -1,0 +1,35 @@
+{
+ "end_len": 132,
+ "shots": [
+  {"id": "1_hook", "word": 0, "offset": -6},
+  {"id": "2_stress", "word": 5, "offset": -6},
+  {"id": "3_flatline", "word": 19, "offset": -6},
+  {"id": "4_mail_infra", "word": 25, "offset": -6},
+  {"id": "5_healthy", "word": 35, "offset": -6},
+  {"id": "end", "word": 39, "offset": -6}
+ ],
+ "cues": [
+  {"frame": 24, "name": "14-tick", "db": -24},
+  {"frame": 48, "name": "14-tick", "db": -24},
+  {"frame": 72, "name": "14-tick", "db": -24},
+  {"word": 11, "offset": 0, "name": "10-error", "db": -22},
+  {"frame": 168, "name": "14-tick", "db": -24},
+  {"frame": 192, "name": "14-tick", "db": -24},
+  {"word": 18, "offset": 0, "name": "09-buzzer", "db": -28},
+  {"word": 19, "offset": 0, "name": "09-buzzer", "db": -28},
+  {"word": 21, "offset": -4, "name": "14-buzz", "db": -28},
+  {"word": 21, "offset": 6, "name": "14-buzz", "db": -28},
+  {"word": 26, "offset": 3, "name": "10-swell", "db": -24},
+  {"word": 29, "offset": 0, "name": "05-thud", "db": -21},
+  {"word": 29, "offset": 5, "name": "14-hit", "db": -23},
+  {"frame": 429, "name": "14-tick", "db": -26},
+  {"word": 30, "offset": 0, "name": "12-snap", "db": -24},
+  {"word": 32, "offset": 0, "name": "12-snap", "db": -24},
+  {"word": 33, "offset": 0, "name": "12-snap", "db": -24},
+  {"frame": 533, "name": "14-tick", "db": -26},
+  {"word": 36, "offset": 0, "name": "10-chime", "db": -22},
+  {"frame": 582, "name": "14-tick", "db": -26},
+  {"word": 39, "offset": -20, "name": "14-whoosh", "db": -24},
+  {"word": 39, "offset": 40, "name": "05-sting", "db": -19}
+ ]
+}

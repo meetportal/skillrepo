@@ -9,6 +9,8 @@ The look of a product launch film: restrained, light and smooth. Nothing bounces
 
 Starter: `studio/src/v4/starter-launch-film/` (composition `LaunchFilm`, sample English script in its `script.json`, placeholder word timings in `studio/public/vo/starter-launch-film/words.json`). Start a reel with `python3 tools/new_reel.py --from launch-film --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README. To preview a script before voicing it, run `python3 tools/sample_words.py reels/<id>/script.json --out studio/public/vo/<id>/words.json`.
 
+Example reel: `reels/30-english-launch-film/` (code in `studio/src/v4/reel30`, final `mailinfra_reel30_launch-film_english.mp4`), voiced from the starter's sample script.
+
 ## Design system
 
 | Token | Value | Use |

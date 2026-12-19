@@ -1,0 +1,15 @@
+{
+ "title": "Recipe (hinglish)",
+ "language": "hinglish",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura (ElevenLabs premade)",
+ "model_id": "eleven_v4",
+ "language_code": "hi",
+ "voice_settings": {
+  "stability": 0.45,
+  "similarity_boost": 0.8,
+  "style": 0.35,
+  "speed": 1.0
+ },
+ "script": "Aaj=आज ki=की recipe:=रेसिपी: perfect cold email. Galti:=ग़लती: sab=सब kuch=कुछ ek=एक hi=ही domain ke=के bartan=बर्तन mein.=में। Sab=सब jal=जल gaya,=गया, seedha=सीधा spam. Sahi=सही tarika:=तरीका: alag=अलग domains, thoda=थोड़ा warm-up=warm_up aur=और safe limits. Lijiye,=लीजिए, inbox tak=तक garam=गरम garam.=गरम। mailinfra.co=mailinfra_dot_co."
+}

@@ -1,0 +1,31 @@
+{
+ "end_len": 132,
+ "shots": [
+  {"id": "1_hook", "word": 0, "offset": -6},
+  {"id": "2_storm", "word": 5, "offset": -6},
+  {"id": "3_rain", "word": 9, "offset": -6},
+  {"id": "4_mail_infra", "word": 20, "offset": -6},
+  {"id": "5_sun", "word": 30, "offset": -6},
+  {"id": "end", "word": 35, "offset": -6}
+ ],
+ "cues": [
+  {"frame": 2, "name": "14-whoosh", "db": -26},
+  {"word": 3, "offset": 0, "name": "11-pop", "db": -28},
+  {"word": 5, "offset": -6, "name": "09-sub", "db": -24},
+  {"word": 6, "offset": 0, "name": "11-pop", "db": -28},
+  {"word": 8, "offset": 0, "name": "06-crack", "db": -20},
+  {"word": 15, "offset": 0, "name": "07-rustle", "db": -28},
+  {"word": 17, "offset": 0, "name": "11-pop", "db": -28},
+  {"word": 17, "offset": 14, "name": "11-plop", "db": -26},
+  {"word": 17, "offset": 22, "name": "11-plop", "db": -26},
+  {"word": 17, "offset": 30, "name": "11-plop", "db": -26},
+  {"word": 20, "offset": -4, "name": "15-sweep", "db": -24},
+  {"word": 24, "offset": 0, "name": "09-ding", "db": -24},
+  {"word": 26, "offset": 0, "name": "09-ding", "db": -24},
+  {"word": 28, "offset": 0, "name": "09-ding", "db": -24},
+  {"word": 32, "offset": 0, "name": "10-chime", "db": -24},
+  {"word": 33, "offset": 0, "name": "10-chime", "db": -26},
+  {"word": 35, "offset": -20, "name": "14-whoosh", "db": -24},
+  {"word": 35, "offset": 40, "name": "05-sting", "db": -19}
+ ]
+}

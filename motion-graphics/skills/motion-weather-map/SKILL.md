@@ -9,6 +9,8 @@ The forecast is the metaphor: problems are weather over places on the map, the f
 
 Starter: `studio/src/v4/starter-weather-map/` (composition `WeatherMap`, sample Hinglish script with Devanagari pronunciations in its `script.json`, placeholder word timings in `studio/public/vo/starter-weather-map/words.json`). Start a reel with `python3 tools/new_reel.py --from weather-map --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README. Preview a script before voicing with `python3 tools/sample_words.py reels/<id>/script.json --out studio/public/vo/<id>/words.json`.
 
+Example reel: `reels/26-hinglish-weather-map/` (code in `studio/src/v4/reel26`, final `mailinfra_reel26_weather-map_hinglish.mp4`), voiced from the starter's sample script.
+
 ## Design system
 
 | Token | Value | Use |

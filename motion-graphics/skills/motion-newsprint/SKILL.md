@@ -9,6 +9,8 @@ The page is the caption: the headline says the hook, the pen marks say the probl
 
 Starter: `studio/src/v4/starter-newsprint/` (composition `Newsprint`, sample English script in its `script.json`, placeholder word timings in `studio/public/vo/starter-newsprint/words.json`). Start a reel with `python3 tools/new_reel.py --from newsprint --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README. Preview a script before voicing with `python3 tools/sample_words.py reels/<id>/script.json --out studio/public/vo/<id>/words.json`.
 
+Example reel: `reels/25-english-newsprint/` (code in `studio/src/v4/reel25`, final `mailinfra_reel25_newsprint_english.mp4`), voiced from the starter's sample script.
+
 ## Design system
 
 | Token | Value | Use |

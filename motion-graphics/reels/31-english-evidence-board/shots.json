@@ -1,0 +1,38 @@
+[
+ {
+  "id": "1_hook",
+  "from": 0,
+  "to": 83,
+  "what": "1_hook"
+ },
+ {
+  "id": "2_case",
+  "from": 83,
+  "to": 146,
+  "what": "2_case"
+ },
+ {
+  "id": "3_clues",
+  "from": 146,
+  "to": 422,
+  "what": "3_clues"
+ },
+ {
+  "id": "4_suspect",
+  "from": 422,
+  "to": 511,
+  "what": "4_suspect"
+ },
+ {
+  "id": "5_mail_infra",
+  "from": 511,
+  "to": 682,
+  "what": "5_mail_infra"
+ },
+ {
+  "id": "end",
+  "from": 682,
+  "to": 814,
+  "what": "end"
+ }
+]

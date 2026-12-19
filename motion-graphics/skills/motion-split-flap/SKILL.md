@@ -9,6 +9,8 @@ The board is the whole frame: every word on screen is a flap line, so the board 
 
 Starter: `studio/src/v4/starter-split-flap/` (composition `SplitFlap`, sample English script in its `script.json`, placeholder word timings in `studio/public/vo/starter-split-flap/words.json`). Start a reel with `python3 tools/new_reel.py --from split-flap --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README. To preview a script before voicing it, run `python3 tools/sample_words.py reels/<id>/script.json --out studio/public/vo/<id>/words.json`, then voice it for real before the render.
 
+Example reel: `reels/22-english-split-flap/` (code in `studio/src/v4/reel22`, final `mailinfra_reel22_split-flap_english.mp4`), voiced from the starter's sample script.
+
 ## Design system
 
 | Token | Value | Use |

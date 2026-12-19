@@ -1,0 +1,56 @@
+[
+ {
+  "id": "1_old_way",
+  "from": 0,
+  "to": 97,
+  "what": "1_old_way"
+ },
+ {
+  "id": "2_most_teams",
+  "from": 97,
+  "to": 230,
+  "what": "2_most_teams"
+ },
+ {
+  "id": "3_another_way",
+  "from": 230,
+  "to": 294,
+  "what": "3_another_way"
+ },
+ {
+  "id": "4_right_provider",
+  "from": 294,
+  "to": 368,
+  "what": "4_right_provider"
+ },
+ {
+  "id": "5_warm_up",
+  "from": 368,
+  "to": 409,
+  "what": "5_warm_up"
+ },
+ {
+  "id": "6_spread",
+  "from": 409,
+  "to": 464,
+  "what": "6_spread"
+ },
+ {
+  "id": "7_safe",
+  "from": 464,
+  "to": 538,
+  "what": "7_safe"
+ },
+ {
+  "id": "8_smarter",
+  "from": 538,
+  "to": 606,
+  "what": "8_smarter"
+ },
+ {
+  "id": "end",
+  "from": 606,
+  "to": 738,
+  "what": "end"
+ }
+]

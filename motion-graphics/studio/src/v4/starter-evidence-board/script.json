@@ -1,0 +1,15 @@
+{
+ "title": "EvidenceBoard (english)",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian (ElevenLabs premade)",
+ "model_id": "eleven_v4",
+ "language_code": "en",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.3,
+  "speed": 1.0
+ },
+ "script": "Your cold emails keep vanishing. So we opened a case. First clue: everything goes out from one domain. Next: no warm-up. Then: no sending limits. The suspect? Your setup. Mail Infra closes the case: separate domains, warm-up, safe limits. mailinfra.co=mailinfra_dot_co."
+}

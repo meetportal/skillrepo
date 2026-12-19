@@ -1,0 +1,44 @@
+[
+ {
+  "id": "1_hook",
+  "from": 0,
+  "to": 114,
+  "what": "1_hook"
+ },
+ {
+  "id": "2_domains",
+  "from": 114,
+  "to": 238,
+  "what": "2_domains"
+ },
+ {
+  "id": "3_warmup",
+  "from": 238,
+  "to": 350,
+  "what": "3_warmup"
+ },
+ {
+  "id": "4_limits",
+  "from": 350,
+  "to": 437,
+  "what": "4_limits"
+ },
+ {
+  "id": "5_inbox",
+  "from": 437,
+  "to": 511,
+  "what": "5_inbox"
+ },
+ {
+  "id": "6_all",
+  "from": 511,
+  "to": 562,
+  "what": "6_all"
+ },
+ {
+  "id": "end",
+  "from": 562,
+  "to": 694,
+  "what": "end"
+ }
+]

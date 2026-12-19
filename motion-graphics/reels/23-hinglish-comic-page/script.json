@@ -1,0 +1,15 @@
+{
+ "title": "ComicPage (hinglish)",
+ "language": "hinglish",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura (ElevenLabs premade)",
+ "model_id": "eleven_v4",
+ "language_code": "hi",
+ "voice_settings": {
+  "stability": 0.45,
+  "similarity_boost": 0.8,
+  "style": 0.35,
+  "speed": 1.0
+ },
+ "script": "Ye=ये hai=है aapka=आपका email. Hero type.=टाइप। Par=पर roz=रोज़ ek=एक hi=ही domain se=से bheja,=भेजा, toh=तो thak=थक gaya.=गया। Phir=फिर seedha=सीधा spam. Mail Infra ne=ने diye=दिए alag=अलग domains, warm-up=warm_up aur=और safe limits. Ab=अब hero har=हर inbox tak=तक pahunchta=पहुँचता hai.=है। mailinfra.co=mailinfra_dot_co."
+}

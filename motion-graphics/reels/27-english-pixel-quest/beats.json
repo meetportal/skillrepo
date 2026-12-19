@@ -1,0 +1,39 @@
+{
+ "end_len": 132,
+ "shots": [
+  {"id": "1_hook", "word": 0, "offset": -6},
+  {"id": "2_one_domain", "word": 10, "offset": -6},
+  {"id": "3_drops", "word": 17, "offset": -6},
+  {"id": "4_game_over", "word": 19, "offset": -6},
+  {"id": "5_mail_infra", "word": 22, "offset": -6},
+  {"id": "6_level_two", "word": 26, "offset": -6},
+  {"id": "7_clear", "word": 32, "offset": -6},
+  {"id": "end", "word": 39, "offset": -6}
+ ],
+ "cues": [
+  {"word": 0, "offset": 0, "name": "05-chip", "db": -24},
+  {"word": 11, "offset": 0, "name": "05-chip", "db": -24},
+  {"word": 17, "offset": 0, "name": "09-buzzer", "db": -24},
+  {"word": 17, "offset": 5, "name": "09-buzzer", "db": -27},
+  {"word": 18, "offset": 0, "name": "09-buzzer", "db": -24},
+  {"word": 18, "offset": 5, "name": "09-buzzer", "db": -27},
+  {"word": 19, "offset": 0, "name": "14-fail", "db": -21},
+  {"word": 20, "offset": 0, "name": "05-chip", "db": -24},
+  {"word": 21, "offset": 0, "name": "09-buzzer", "db": -22},
+  {"word": 22, "offset": 0, "name": "05-chip", "db": -22},
+  {"word": 25, "offset": 0, "name": "11-click", "db": -24},
+  {"word": 27, "offset": -9, "name": "11-pop", "db": -26},
+  {"word": 27, "offset": 0, "name": "05-pop", "db": -24},
+  {"word": 27, "offset": 4, "name": "09-ding", "db": -24},
+  {"word": 29, "offset": -9, "name": "11-pop", "db": -26},
+  {"word": 29, "offset": 0, "name": "05-pop", "db": -24},
+  {"word": 29, "offset": 4, "name": "09-ding", "db": -24},
+  {"word": 30, "offset": -9, "name": "11-pop", "db": -26},
+  {"word": 30, "offset": 0, "name": "05-pop", "db": -24},
+  {"word": 30, "offset": 4, "name": "09-ding", "db": -24},
+  {"word": 33, "offset": 0, "name": "05-chip", "db": -24},
+  {"word": 34, "offset": 0, "name": "10-chime", "db": -22},
+  {"word": 39, "offset": -20, "name": "14-whoosh", "db": -24},
+  {"word": 39, "offset": 40, "name": "05-sting", "db": -19}
+ ]
+}

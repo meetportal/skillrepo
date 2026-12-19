@@ -9,6 +9,8 @@ The factory is the system: sources are hoppers, the work is envelopes on belts, 
 
 Starter: `studio/src/v4/starter-sorting-line/` (composition `SortingLine`, sample Hinglish script with Devanagari pronunciations in its `script.json`, placeholder word timings in `studio/public/vo/starter-sorting-line/words.json`). Start a reel with `python3 tools/new_reel.py --from sorting-line --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README. Preview a script before voicing with `python3 tools/sample_words.py reels/<id>/script.json --out studio/public/vo/<id>/words.json`.
 
+Example reel: `reels/28-hinglish-sorting-line/` (code in `studio/src/v4/reel28`, final `mailinfra_reel28_sorting-line_hinglish.mp4`), voiced from the starter's sample script.
+
 ## Design system
 
 | Token | Value | Use |

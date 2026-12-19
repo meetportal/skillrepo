@@ -1,0 +1,15 @@
+{
+ "title": "NeonSign (hinglish)",
+ "language": "hinglish",
+ "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+ "voice_name": "Laura (ElevenLabs premade)",
+ "model_id": "eleven_v4",
+ "language_code": "hi",
+ "voice_settings": {
+  "stability": 0.45,
+  "similarity_boost": 0.8,
+  "style": 0.35,
+  "speed": 1.0
+ },
+ "script": "Raat=रात ko=को bhi=भी aapka=आपका cold email chamakna=चमकना chahiye.=चाहिए। Par=पर ek=एक hi=ही domain se=से sab=सब bheja,=भेजा, toh=तो sign toot=टूट gaya:=गया: spam. Mail Infra lagata=लगाता hai=है alag=अलग domains, warm-up=warm_up aur=और safe limits. Ab=अब sign kehta=कहता hai:=है: inbox. mailinfra.co=mailinfra_dot_co."
+}

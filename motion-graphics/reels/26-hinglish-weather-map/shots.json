@@ -1,0 +1,38 @@
+[
+ {
+  "id": "1_hook",
+  "from": 0,
+  "to": 78,
+  "what": "1_hook"
+ },
+ {
+  "id": "2_storm",
+  "from": 78,
+  "to": 158,
+  "what": "2_storm"
+ },
+ {
+  "id": "3_rain",
+  "from": 158,
+  "to": 287,
+  "what": "3_rain"
+ },
+ {
+  "id": "4_mail_infra",
+  "from": 287,
+  "to": 416,
+  "what": "4_mail_infra"
+ },
+ {
+  "id": "5_sun",
+  "from": 416,
+  "to": 487,
+  "what": "5_sun"
+ },
+ {
+  "id": "end",
+  "from": 487,
+  "to": 619,
+  "what": "end"
+ }
+]

@@ -1,0 +1,15 @@
+{
+ "title": "Newsprint (english)",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian (ElevenLabs premade)",
+ "model_id": "eleven_v4",
+ "language_code": "en",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.3,
+  "speed": 1.0
+ },
+ "script": "Breaking news. Cold emails vanish into spam. The cause? One domain doing all the sending. No warm-up. No limits. Today's update: Mail Infra sets up separate domains, warmed inboxes and safe limits. Replies are back. mailinfra.co=mailinfra_dot_co."
+}

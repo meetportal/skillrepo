@@ -1,0 +1,50 @@
+[
+ {
+  "id": "1_hook",
+  "from": 0,
+  "to": 139,
+  "what": "1_hook"
+ },
+ {
+  "id": "2_one_domain",
+  "from": 139,
+  "to": 222,
+  "what": "2_one_domain"
+ },
+ {
+  "id": "3_drops",
+  "from": 222,
+  "to": 281,
+  "what": "3_drops"
+ },
+ {
+  "id": "4_game_over",
+  "from": 281,
+  "to": 362,
+  "what": "4_game_over"
+ },
+ {
+  "id": "5_mail_infra",
+  "from": 362,
+  "to": 394,
+  "what": "5_mail_infra"
+ },
+ {
+  "id": "6_level_two",
+  "from": 394,
+  "to": 533,
+  "what": "6_level_two"
+ },
+ {
+  "id": "7_clear",
+  "from": 533,
+  "to": 618,
+  "what": "7_clear"
+ },
+ {
+  "id": "end",
+  "from": 618,
+  "to": 750,
+  "what": "end"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "id": "1_hook",
+  "from": 0,
+  "to": 104,
+  "what": "1_hook"
+ },
+ {
+  "id": "2_break",
+  "from": 104,
+  "to": 256,
+  "what": "2_break"
+ },
+ {
+  "id": "3_mail_infra",
+  "from": 256,
+  "to": 391,
+  "what": "3_mail_infra"
+ },
+ {
+  "id": "4_inbox",
+  "from": 391,
+  "to": 482,
+  "what": "4_inbox"
+ },
+ {
+  "id": "end",
+  "from": 482,
+  "to": 614,
+  "what": "end"
+ }
+]

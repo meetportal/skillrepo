@@ -1,0 +1,15 @@
+{
+ "title": "Replicate (english)",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian (ElevenLabs premade)",
+ "model_id": "eleven_v4",
+ "language_code": "en",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.3,
+  "speed": 1.0
+ },
+ "script": "Still sending every email from one domain? Most teams do, and the domain burns before replies start. But that's not the only option. With the right provider, like Mail Infra, you warm up first, spread sending across domains and stay inside safe limits. Switch to a smarter setup. mailinfra.co=mailinfra_dot_co."
+}

@@ -1,0 +1,44 @@
+[
+ {
+  "id": "1_hook",
+  "from": 0,
+  "to": 97,
+  "what": "1_hook"
+ },
+ {
+  "id": "2_rush",
+  "from": 97,
+  "to": 188,
+  "what": "2_rush"
+ },
+ {
+  "id": "3_filter",
+  "from": 188,
+  "to": 274,
+  "what": "3_filter"
+ },
+ {
+  "id": "4_mail_infra",
+  "from": 274,
+  "to": 307,
+  "what": "4_mail_infra"
+ },
+ {
+  "id": "5_split",
+  "from": 307,
+  "to": 445,
+  "what": "5_split"
+ },
+ {
+  "id": "6_inbox",
+  "from": 445,
+  "to": 516,
+  "what": "6_inbox"
+ },
+ {
+  "id": "end",
+  "from": 516,
+  "to": 648,
+  "what": "end"
+ }
+]

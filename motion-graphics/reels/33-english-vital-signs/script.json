@@ -1,0 +1,15 @@
+{
+ "title": "VitalSigns (english)",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian (ElevenLabs premade)",
+ "model_id": "eleven_v4",
+ "language_code": "en",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.3,
+  "speed": 1.0
+ },
+ "script": "Your domain has a pulse. Every cold email from that one domain pushes it harder. No warm-up. No limits. Then it flatlines, straight to spam. Mail Infra brings it back: separate domains, warm-up, safe limits. A steady, healthy pulse. mailinfra.co=mailinfra_dot_co."
+}

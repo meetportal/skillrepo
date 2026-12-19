@@ -1,0 +1,30 @@
+{
+ "end_len": 132,
+ "shots": [
+  {"id": "1_hook", "word": 0, "offset": -6},
+  {"id": "2_problem", "word": 6, "offset": -6},
+  {"id": "3_mail_infra", "word": 17, "offset": -6},
+  {"id": "4_swap", "word": 29, "offset": -6},
+  {"id": "5_payoff", "word": 36, "offset": -6},
+  {"id": "end", "word": 41, "offset": -6}
+ ],
+ "cues": [
+  {"word": 0, "offset": -4, "name": "08-launch", "db": -28},
+  {"word": 9, "offset": -4, "name": "08-launch", "db": -28},
+  {"word": 8, "offset": 12, "name": "05-tick", "db": -24},
+  {"word": 16, "offset": 0, "name": "10-error", "db": -22},
+  {"word": 17, "offset": -4, "name": "08-launch", "db": -28},
+  {"word": 24, "offset": 0, "name": "05-tick", "db": -26},
+  {"word": 24, "offset": 8, "name": "09-ding", "db": -24},
+  {"word": 26, "offset": 0, "name": "05-tick", "db": -26},
+  {"word": 26, "offset": 8, "name": "09-ding", "db": -24},
+  {"word": 27, "offset": 0, "name": "05-tick", "db": -26},
+  {"word": 27, "offset": 8, "name": "09-ding", "db": -24},
+  {"word": 29, "offset": -4, "name": "08-launch", "db": -28},
+  {"word": 33, "offset": -18, "name": "10-swell", "db": -24},
+  {"word": 35, "offset": 0, "name": "09-ding", "db": -24},
+  {"word": 36, "offset": -4, "name": "08-launch", "db": -28},
+  {"word": 41, "offset": -20, "name": "14-whoosh", "db": -24},
+  {"word": 41, "offset": 40, "name": "05-sting", "db": -19}
+ ]
+}

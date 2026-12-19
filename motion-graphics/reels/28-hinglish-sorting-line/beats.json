@@ -1,0 +1,37 @@
+{
+ "end_len": 132,
+ "shots": [
+  {"id": "1_hook", "word": 0, "offset": -6},
+  {"id": "2_rush", "word": 8, "offset": -6},
+  {"id": "3_filter", "word": 15, "offset": -6},
+  {"id": "4_mail_infra", "word": 21, "offset": -6},
+  {"id": "5_split", "word": 25, "offset": -6},
+  {"id": "6_inbox", "word": 33, "offset": -6},
+  {"id": "end", "word": 38, "offset": -6}
+ ],
+ "cues": [
+  {"frame": 0, "name": "15-whir", "db": -30},
+  {"frame": 16, "name": "15-clunk", "db": -28},
+  {"frame": 40, "name": "15-clunk", "db": -28},
+  {"frame": 64, "name": "15-clunk", "db": -28},
+  {"word": 8, "offset": -6, "name": "15-tick", "db": -28},
+  {"word": 11, "offset": 0, "name": "15-tick", "db": -28},
+  {"word": 13, "offset": 0, "name": "15-tick", "db": -28},
+  {"word": 16, "offset": 0, "name": "14-buzz", "db": -22},
+  {"word": 16, "offset": 8, "name": "12-snap", "db": -24},
+  {"word": 17, "offset": 0, "name": "11-plop", "db": -26},
+  {"word": 18, "offset": 0, "name": "11-plop", "db": -26},
+  {"word": 19, "offset": 0, "name": "11-plop", "db": -22},
+  {"word": 21, "offset": -6, "name": "15-click", "db": -24},
+  {"word": 25, "offset": -6, "name": "15-whoosh", "db": -26},
+  {"word": 25, "offset": 4, "name": "12-snap", "db": -24},
+  {"word": 27, "offset": 0, "name": "15-clunk", "db": -24},
+  {"word": 29, "offset": 0, "name": "15-thunk", "db": -22},
+  {"word": 31, "offset": 0, "name": "15-thunk", "db": -22},
+  {"word": 33, "offset": -6, "name": "15-whir", "db": -30},
+  {"word": 36, "offset": 0, "name": "10-green", "db": -24},
+  {"word": 36, "offset": 4, "name": "14-chime", "db": -24},
+  {"word": 38, "offset": -20, "name": "14-whoosh", "db": -24},
+  {"word": 38, "offset": 40, "name": "05-sting", "db": -19}
+ ]
+}

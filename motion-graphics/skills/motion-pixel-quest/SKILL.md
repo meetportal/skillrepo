@@ -9,6 +9,8 @@ The game is the metaphor: the hero is the email, hearts are reputation, hazards 
 
 Starter: `studio/src/v4/starter-pixel-quest/` (composition `PixelQuest`, sample English script in its `script.json`, placeholder word timings in `studio/public/vo/starter-pixel-quest/words.json`). Start a reel with `python3 tools/new_reel.py --from pixel-quest --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README. Preview a script before voicing with `python3 tools/sample_words.py reels/<id>/script.json --out studio/public/vo/<id>/words.json`.
 
+Example reel: `reels/27-english-pixel-quest/` (code in `studio/src/v4/reel27`, final `mailinfra_reel27_pixel-quest_english.mp4`), voiced from the starter's sample script.
+
 ## Design system
 
 | Token | Value | Use |

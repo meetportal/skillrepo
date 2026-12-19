@@ -1,0 +1,33 @@
+{
+ "end_len": 132,
+ "shots": [
+  {"id": "1_hook", "word": 0, "offset": -6},
+  {"id": "2_mistake", "word": 6, "offset": -6},
+  {"id": "3_burn", "word": 15, "offset": -6},
+  {"id": "4_mail_infra", "word": 20, "offset": -6},
+  {"id": "5_served", "word": 29, "offset": -6},
+  {"id": "end", "word": 34, "offset": -6}
+ ],
+ "cues": [
+  {"word": 3, "offset": 4, "name": "11-plop", "db": -26},
+  {"word": 4, "offset": 4, "name": "11-plop", "db": -26},
+  {"word": 5, "offset": 4, "name": "11-plop", "db": -26},
+  {"word": 5, "offset": 14, "name": "11-plop", "db": -28},
+  {"word": 6, "offset": -2, "name": "09-thud", "db": -22},
+  {"word": 7, "offset": 4, "name": "11-plop", "db": -28},
+  {"word": 9, "offset": 6, "name": "11-plop", "db": -28},
+  {"word": 11, "offset": 0, "name": "13-slap", "db": -24},
+  {"word": 15, "offset": 0, "name": "07-fire", "db": -26},
+  {"word": 16, "offset": 0, "name": "14-whoosh", "db": -22},
+  {"word": 19, "offset": 0, "name": "10-spam", "db": -22},
+  {"word": 20, "offset": -6, "name": "06-slide", "db": -24},
+  {"word": 22, "offset": 4, "name": "11-thud", "db": -24},
+  {"word": 23, "offset": 0, "name": "12-snap", "db": -24},
+  {"word": 25, "offset": 0, "name": "12-snap", "db": -24},
+  {"word": 28, "offset": 0, "name": "12-snap", "db": -24},
+  {"word": 29, "offset": 4, "name": "08-land", "db": -22},
+  {"word": 30, "offset": 0, "name": "10-chime", "db": -22},
+  {"word": 34, "offset": -20, "name": "14-whoosh", "db": -24},
+  {"word": 34, "offset": 40, "name": "05-sting", "db": -19}
+ ]
+}
