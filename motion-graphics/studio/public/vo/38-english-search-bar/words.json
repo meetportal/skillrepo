@@ -1,0 +1,222 @@
+[
+ {
+  "text": "Why",
+  "start": 0.0,
+  "end": 0.24
+ },
+ {
+  "text": "do",
+  "start": 0.28,
+  "end": 0.32
+ },
+ {
+  "text": "my",
+  "start": 0.44,
+  "end": 0.56
+ },
+ {
+  "text": "cold",
+  "start": 0.72,
+  "end": 0.88
+ },
+ {
+  "text": "emails",
+  "start": 0.96,
+  "end": 1.36
+ },
+ {
+  "text": "go",
+  "start": 1.44,
+  "end": 1.52
+ },
+ {
+  "text": "to",
+  "start": 1.56,
+  "end": 1.6
+ },
+ {
+  "text": "spam?",
+  "start": 1.68,
+  "end": 2.56
+ },
+ {
+  "text": "Everyone",
+  "start": 3.12,
+  "end": 3.4
+ },
+ {
+  "text": "searches",
+  "start": 3.52,
+  "end": 3.8
+ },
+ {
+  "text": "it.",
+  "start": 3.88,
+  "end": 4.36
+ },
+ {
+  "text": "The",
+  "start": 4.72,
+  "end": 4.8
+ },
+ {
+  "text": "answer",
+  "start": 4.88,
+  "end": 5.12
+ },
+ {
+  "text": "is",
+  "start": 5.2,
+  "end": 5.44
+ },
+ {
+  "text": "rarely",
+  "start": 5.48,
+  "end": 5.84
+ },
+ {
+  "text": "your",
+  "start": 5.92,
+  "end": 6.0
+ },
+ {
+  "text": "copy.",
+  "start": 6.2,
+  "end": 6.72
+ },
+ {
+  "text": "It's",
+  "start": 7.08,
+  "end": 7.2
+ },
+ {
+  "text": "your",
+  "start": 7.24,
+  "end": 7.4
+ },
+ {
+  "text": "setup:",
+  "start": 7.6,
+  "end": 8.2
+ },
+ {
+  "text": "one",
+  "start": 8.56,
+  "end": 8.64
+ },
+ {
+  "text": "domain,",
+  "start": 8.72,
+  "end": 9.52
+ },
+ {
+  "text": "no",
+  "start": 9.6,
+  "end": 9.68
+ },
+ {
+  "text": "warm-up,",
+  "start": 9.76,
+  "end": 10.48
+ },
+ {
+  "text": "no",
+  "start": 10.56,
+  "end": 10.64
+ },
+ {
+  "text": "limits.",
+  "start": 10.72,
+  "end": 11.52
+ },
+ {
+  "text": "Search",
+  "start": 11.96,
+  "end": 12.2
+ },
+ {
+  "text": "the",
+  "start": 12.24,
+  "end": 12.28
+ },
+ {
+  "text": "fix",
+  "start": 12.36,
+  "end": 12.6
+ },
+ {
+  "text": "instead:",
+  "start": 12.84,
+  "end": 13.56
+ },
+ {
+  "text": "separate",
+  "start": 13.92,
+  "end": 14.24
+ },
+ {
+  "text": "domains,",
+  "start": 14.52,
+  "end": 15.04
+ },
+ {
+  "text": "warmed-up",
+  "start": 15.12,
+  "end": 15.52
+ },
+ {
+  "text": "inboxes,",
+  "start": 15.6,
+  "end": 16.48
+ },
+ {
+  "text": "safe",
+  "start": 16.56,
+  "end": 16.8
+ },
+ {
+  "text": "sending",
+  "start": 16.88,
+  "end": 17.2
+ },
+ {
+  "text": "limits.",
+  "start": 17.36,
+  "end": 18.0
+ },
+ {
+  "text": "Mail",
+  "start": 18.36,
+  "end": 18.6
+ },
+ {
+  "text": "Infra",
+  "start": 18.68,
+  "end": 19.08
+ },
+ {
+  "text": "sets",
+  "start": 19.2,
+  "end": 19.32
+ },
+ {
+  "text": "it",
+  "start": 19.4,
+  "end": 19.48
+ },
+ {
+  "text": "all",
+  "start": 19.56,
+  "end": 19.72
+ },
+ {
+  "text": "up.",
+  "start": 19.8,
+  "end": 20.36
+ },
+ {
+  "text": "mailinfra.co",
+  "start": 20.8,
+  "end": 22.24
+ }
+]
