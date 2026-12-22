@@ -5,6 +5,8 @@ description: Make voiced TV weather forecast reels (1080x1920, 30 fps) in Remoti
 
 # motion-weather-map
 
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+
 The forecast is the metaphor: problems are weather over places on the map, the fix is a front that clears it, and the forecast strip and advisory panel carry the words. New ideas need new pins, a new order of weather and new card words; the studio, map, clouds, radar, front, markers and strip stay.
 
 Starter: `studio/src/v4/starter-weather-map/` (composition `WeatherMap`, sample Hinglish script with Devanagari pronunciations in its `script.json`, placeholder word timings in `studio/public/vo/starter-weather-map/words.json`). Start a reel with `python3 tools/new_reel.py --from weather-map --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README. Preview a script before voicing with `python3 tools/sample_words.py reels/<id>/script.json --out studio/public/vo/<id>/words.json`.

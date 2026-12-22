@@ -1,0 +1,133 @@
+[
+ {
+  "name": "r6-tap",
+  "prompt": "Soft premium UI tap on a glass phone screen, subtle, high-end app interface, dry one-shot, no reverb",
+  "seconds": 0.5,
+  "variants": 3,
+  "influence": 0.7
+ },
+ {
+  "name": "r6-click",
+  "prompt": "Quiet modern trackpad click, crisp and soft, close mic, dry one-shot",
+  "seconds": 0.5,
+  "variants": 2,
+  "influence": 0.7
+ },
+ {
+  "name": "r6-key",
+  "prompt": "Single soft keystroke on a modern low-profile laptop keyboard, close mic, dry one-shot",
+  "seconds": 0.5,
+  "variants": 4,
+  "influence": 0.7
+ },
+ {
+  "name": "r6-send",
+  "prompt": "Short airy swoosh of an email being sent, light paper flutter, clean modern interface sound, dry",
+  "seconds": 0.8,
+  "variants": 2,
+  "influence": 0.6
+ },
+ {
+  "name": "r6-whoosh",
+  "prompt": "Short airy whoosh, fast pass, clean and modern, motion graphics transition, dry, no reverb tail",
+  "seconds": 0.7,
+  "variants": 3,
+  "influence": 0.6
+ },
+ {
+  "name": "r6-notify",
+  "prompt": "Soft warm notification chime, two gentle glassy notes, premium app, not a phone ringtone, dry",
+  "seconds": 0.9,
+  "variants": 2,
+  "influence": 0.65
+ },
+ {
+  "name": "r6-spam",
+  "prompt": "Muted low digital error thud with a short dull buzz, an email rejected, subtle, modern interface",
+  "seconds": 0.7,
+  "variants": 2,
+  "influence": 0.6
+ },
+ {
+  "name": "r6-thud",
+  "prompt": "Deep clean soft impact with a felt thud, modern tech brand reveal, tight, no rumble tail",
+  "seconds": 0.9,
+  "variants": 2,
+  "influence": 0.55
+ },
+ {
+  "name": "r6-riser",
+  "prompt": "Filtered airy noise riser building tension, ends abruptly, no hit at the end",
+  "seconds": 2.0,
+  "variants": 1,
+  "influence": 0.5
+ },
+ {
+  "name": "r6-pop",
+  "prompt": "Small soft bubble pop of a chat message appearing, round and gentle, premium messaging app, dry",
+  "seconds": 0.5,
+  "variants": 3,
+  "influence": 0.65,
+  "trim": false
+ },
+ {
+  "name": "r6-msg-sent",
+  "prompt": "Tiny quick upward swoosh of a chat message being sent, soft and clean, dry",
+  "seconds": 0.5,
+  "variants": 2,
+  "influence": 0.65
+ },
+ {
+  "name": "r6-vn-play",
+  "prompt": "Very soft tap and tiny click of a voice message starting to play, subtle interface, dry",
+  "seconds": 0.5,
+  "variants": 1,
+  "influence": 0.7,
+  "trim": false
+ },
+ {
+  "name": "r6-marker",
+  "prompt": "Whiteboard marker writing quickly on a whiteboard, felt tip squeaking and scratching, close mic, continuous",
+  "seconds": 1.6,
+  "variants": 3,
+  "influence": 0.55,
+  "trim": false
+ },
+ {
+  "name": "r6-marker-short",
+  "prompt": "One quick whiteboard marker stroke, short felt tip squeak, close mic",
+  "seconds": 0.5,
+  "variants": 3,
+  "influence": 0.6
+ },
+ {
+  "name": "r6-cap",
+  "prompt": "Plastic marker cap clicking off, single sharp click, close mic, dry",
+  "seconds": 0.5,
+  "variants": 1,
+  "influence": 0.7
+ },
+ {
+  "name": "r6-check",
+  "prompt": "Soft satisfying confirmation tick, a single bright clean UI success sound, dry",
+  "seconds": 0.5,
+  "variants": 2,
+  "influence": 0.65
+ },
+ {
+  "name": "r6-toggle",
+  "prompt": "Small physical toggle switch flicked on, soft click, premium, dry",
+  "seconds": 0.5,
+  "variants": 1,
+  "influence": 0.7
+ },
+ {
+  "name": "r6-room",
+  "prompt": "Quiet modern office room tone, very soft distant air conditioning hum, no voices, no clicks, steady",
+  "seconds": 10,
+  "variants": 1,
+  "influence": 0.4,
+  "trim": false,
+  "peak": -24.0
+ }
+]

@@ -5,6 +5,8 @@ description: Build a voiced chat-story reel (1080x1920, 30 fps) in Remotion with
 
 # motion-chat-story
 
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+
 Reference build: `reels/05-hinglish-chat-story` (composition `ChatStory`, code in `studio/src/v4/reel05/`, entry `studio/src/v4/reel05/entry.ts`). Same voice pipeline as `skills/motion-kinetic-type/SKILL.md`.
 
 Build: `GL=swangle CONC=3 ENTRY=src/v4/reel05/entry.ts OUT=out/v4 MUSIC=studio/public/music/hear-what-they-say.mp3 MUSIC_START=66 MUSIC_DB=-10 tools/build.sh 05-hinglish-chat-story ChatStory mailinfra_reel05_chat-story_hinglish 5.0`. Voice pauses from `reels/05-hinglish-chat-story/pauses.py` (base take in `vo_base.wav`), cues from `cues.py`. DOM only, but the 3D-transformed phone is rasterised again every frame: on a shared 8-core box without a GPU it takes about 6 to 8 s per frame, so check with stills from one browser (`renderStill` in a loop) instead of preview renders.

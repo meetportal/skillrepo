@@ -5,6 +5,8 @@ description: Build a voiced whiteboard explainer reel (1080x1920, 30 fps) in Rem
 
 # motion-marker-board
 
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+
 Reference build: `reels/13-hinglish-marker-board` (composition `MarkerBoard`, code in `studio/src/v4/reel13/`, entry `entry.ts`). Voice: Bella (Hinglish) with `tools/space_vo.py --gap 0.3` (8 sentence pauses, 25.2 s). Cues and shots from `reels/13-hinglish-marker-board/cues.py`, sfx from `sfx.py`. Build (machine rules: lock, CONC 2):
 
 ```bash

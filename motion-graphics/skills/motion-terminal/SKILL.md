@@ -5,6 +5,8 @@ description: Build a voiced terminal-style reel (1080x1920, 30 fps) in Remotion 
 
 # motion-terminal
 
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+
 Reference build: `reels/10-english-terminal` (composition `Terminal`, code in `studio/src/v4/reel10/`, entry `entry.ts`). Same voice pipeline as the other skills: `tools/tts.py` (Brian for English), scribe check, then `tools/space_vo.py --gap 0.45`. Render with `GL=swangle CONC=2 ENTRY=src/v4/reel10/entry.ts OUT=out/v4 MUSIC=studio/public/music/hear-what-they-say.mp3 MUSIC_START=31 MUSIC_DB=-11 tools/build.sh 10-english-terminal Terminal <name> <cover s>`.
 
 ## Story shape

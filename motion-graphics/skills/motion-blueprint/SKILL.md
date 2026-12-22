@@ -5,6 +5,8 @@ description: Build a voiced engineering-drawing reel (1080x1920, 30 fps) in Remo
 
 # motion-blueprint
 
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+
 Reference build: `reels/06-english-blueprint` (composition `Blueprint`, entry `studio/src/v4/reel06/entry.ts`, code in `studio/src/v4/reel06/`). Render with `GL=swangle CONC=2 ENTRY=src/v4/reel06/entry.ts OUT=out/v4 MUSIC=studio/public/music/arpent.mp3 MUSIC_START=30 MUSIC_DB=-9 tools/build.sh 06-english-blueprint Blueprint mailinfra_reel06_blueprint_english 7.0`. The voice is spaced by `reels/06-english-blueprint/pauses.py` (0.22 s at sentence ends, 0.45 s before "Mail Infra" and "Approved."; raw timings in `words_raw.json`).
 
 ## The look

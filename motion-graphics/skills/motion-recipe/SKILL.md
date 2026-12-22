@@ -5,6 +5,8 @@ description: Make voiced top-down cooking show reels (1080x1920, 30 fps) in Remo
 
 # motion-recipe
 
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+
 The recipe is the method: the ingredients are the emails, the pan is the setup, heat is volume, and the recipe card is the caption. The wrong way burns; the right way is plated. New ideas need new ingredients, cookware and steps; the counter, top-down drops, recipe card, flames, smoke, steam and tags stay.
 
 Starter: `studio/src/v4/starter-recipe/` (composition `Recipe`, sample Hinglish script in its `script.json`, placeholder word timings in `studio/public/vo/starter-recipe/words.json`). Start a reel with `python3 tools/new_reel.py --from recipe --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README. Preview a script before voicing it with `python3 tools/sample_words.py reels/<id>/script.json --out studio/public/vo/<id>/words.json`.

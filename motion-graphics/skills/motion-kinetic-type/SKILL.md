@@ -5,6 +5,8 @@ description: Build a voiced 3D kinetic-type reel (1080x1920, 30 fps) in Remotion
 
 # motion-kinetic-type (v2)
 
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+
 Reference build: `reels/01-hinglish-spam-folder` (composition `SpamFolderV2`, code in `studio/src/v2/reel01/`). Read `research/motion-bible.md` first: every number below comes from it, and it cites the research (`research/web-premium-motion.md`, `research/yt-reference-breakdowns.md`, the tutorial notes) and the reviews (`research/review-log.md`).
 
 v1 of this skill (flat words on a gradient) was judged "really bad" and scored 5/10 by a blind reviewer once rebuilt as 3D. Why it failed and what fixed it is in `research/v1-critique.md` and the review log; do not go back to text-only frames.

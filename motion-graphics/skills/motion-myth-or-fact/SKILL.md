@@ -5,6 +5,8 @@ description: Build a fast, flat-colour quiz-show reel (1080x1920, 30 fps) in Rem
 
 # motion-myth-or-fact
 
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+
 Reference build: `reels/09-hinglish-myth-or-fact` (composition `MythOrFact`, code in `studio/src/v4/reel09/`, entry `entry.ts`). Same voice pipeline as `skills/motion-kinetic-type/SKILL.md`, except pauses are per word: `reels/09-hinglish-myth-or-fact/space.py` holds a `GAPS` map (word index to seconds) so every question gets a suspense beat of about 0.4 s and the answers stay tight. Build with `ENTRY=src/v4/reel09/entry.ts OUT=out/v4 CONC=3 MUSIC=studio/public/music/arpent.mp3 MUSIC_START=58 MUSIC_DB=-12 GL=swangle tools/build.sh 09-hinglish-myth-or-fact MythOrFact <name> <cover s>`.
 
 ## Format

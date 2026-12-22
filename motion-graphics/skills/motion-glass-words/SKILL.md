@@ -5,6 +5,8 @@ description: Build a dark, voiced 3D "glass words" reel (1080x1920, 30 fps) in R
 
 # motion-glass-words
 
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+
 Reference build: `reels/03-english-glass-words` (composition `GlassWords`, code in `studio/src/v3/reel03/`). Research: `research/r3-references.md`; review history in `research/review-log.md`. The pipeline (script, voice, shot list, render, QA, mix, export, blind review loop) is the one in `skills/motion-kinetic-type/SKILL.md`; build with `OUT=out/v3 CONC=4 MUSIC_DB=-9 MUSIC=... tools/build.sh <reel> GlassWords <name> <cover s>`.
 
 ## Kit (`studio/src/v3/`)

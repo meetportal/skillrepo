@@ -5,6 +5,8 @@ description: Make voiced airport departures board reels (1080x1920, 30 fps) in R
 
 # motion-split-flap
 
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+
 The board is the whole frame: every word on screen is a flap line, so the board doubles as the caption. New ideas only need new rows; the board, flaps, lamps and boarding pass stay.
 
 Starter: `studio/src/v4/starter-split-flap/` (composition `SplitFlap`, sample English script in its `script.json`, placeholder word timings in `studio/public/vo/starter-split-flap/words.json`). Start a reel with `python3 tools/new_reel.py --from split-flap --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README. To preview a script before voicing it, run `python3 tools/sample_words.py reels/<id>/script.json --out studio/public/vo/<id>/words.json`, then voice it for real before the render.

@@ -5,6 +5,8 @@ description: Make voiced flat factory conveyor reels (1080x1920, 30 fps) in Remo
 
 # motion-sorting-line
 
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+
 The factory is the system: sources are hoppers, the work is envelopes on belts, checks are gates and machines, outcomes are bins and doors. Labels on the machines carry the words, so there is no caption track. New ideas need new hoppers, machines and outcomes; the wall, belts, envelopes, gates, bins and doors stay.
 
 Starter: `studio/src/v4/starter-sorting-line/` (composition `SortingLine`, sample Hinglish script with Devanagari pronunciations in its `script.json`, placeholder word timings in `studio/public/vo/starter-sorting-line/words.json`). Start a reel with `python3 tools/new_reel.py --from sorting-line --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README. Preview a script before voicing with `python3 tools/sample_words.py reels/<id>/script.json --out studio/public/vo/<id>/words.json`.

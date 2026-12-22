@@ -10,19 +10,19 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-glass-ui/SKILL.md` | skill 4: light frosted product film with a cursor and glossy 3D icons |
 | `skills/motion-chat-story/SKILL.md` | skill 5: a phone in a dark bokeh room where a text thread plays out |
 | `skills/motion-blueprint/SKILL.md` | skill 6: an engineering drawing drafted line by line on a blue sheet |
-| `skills/motion-paper-zine/SKILL.md` | skill 7: cut-paper zine with torn scraps, ransom letters and halftone cutouts |
+| `skills/motion-paper-zine/SKILL.md` | skill 7: one tall cut-paper zine spread the camera travels down in stepped moves, torn scraps and ransom headlines |
 | `skills/motion-globe-arcs/SKILL.md` | skill 8: a dot-matrix night globe with glowing great-circle arcs |
 | `skills/motion-myth-or-fact/SKILL.md` | skill 9: flat-colour quiz show where myths get stamped |
 | `skills/motion-terminal/SKILL.md` | skill 10: a dark terminal with typed commands, streamed output and DNS records |
-| `skills/motion-clay-diorama/SKILL.md` | skill 11: a tilt-shifted clay island in 3D |
+| `skills/motion-clay-diorama/SKILL.md` | skill 11: real claymation on one plasticine island: a crowded house collapses, separate domain houses rise |
 | `skills/motion-swiss-grid/SKILL.md` | skill 12: International Typographic Style on a visible twelve column grid |
 | `skills/motion-marker-board/SKILL.md` | skill 13: whiteboard explainer drawn in marker strokes |
 | `skills/motion-versus-split/SKILL.md` | skill 14: split screen, hard way against right way |
-| `skills/motion-exploded-view/SKILL.md` | skill 15: a 3D sending unit that comes apart into its parts |
-| `skills/motion-retro-collage/SKILL.md` | skill 16: retro paper collage with cut-out figures, a TV head and tearing pages |
+| `skills/motion-exploded-view/SKILL.md` | skill 15: a big modular 3D stack that explodes vertically from a fixed base, one big label per layer, then slams shut |
+| `skills/motion-retro-collage/SKILL.md` | skill 16: one fictional retro magazine with a recurring halftone host, one cut-out object per cause, pages torn to reveal the fix |
 | `skills/motion-paper-desk/SKILL.md` | skill 17: top-down paper-craft desk with a typing laptop |
 | `skills/motion-brick-phone/SKILL.md` | skill 18: a retro brick phone typing SMS lines over grungy backgrounds |
-| `skills/motion-retro-desktop/SKILL.md` | skill 19: a CSS 3D CRT, 90s error popups and a chrome emblem |
+| `skills/motion-retro-desktop/SKILL.md` | skill 19: one beige CRT fully in frame, 90s error dialogs dragged to the trash and a setup wizard |
 | `skills/motion-split-flap/SKILL.md` | skill 20: an airport split-flap departures board, statuses, lamps and a boarding pass |
 | `skills/motion-comic-page/SKILL.md` | skill 21: a comic book page whose panels fill in as the camera flies between them, with an envelope hero |
 | `skills/motion-metro-map/SKILL.md` | skill 22: a transit map where lines draw on, stations pop, an envelope train rides, and new lines open into INBOX |
@@ -37,7 +37,36 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-vital-signs/SKILL.md` | skill 31: a patient monitor where the ECG speeds up, alarms pop, it flatlines, then a defibrillator shock brings back a steady green pulse |
 | `skills/motion-bento-grid/SKILL.md` | skill 32: a product bento grid of rounded tiles, the camera focusing each tile while the rest dim, a small animation inside every tile |
 | `skills/motion-recipe/SKILL.md` | skill 33: a top-down cooking show, everything burnt in one pan with a SPAM tag, then separate bowls on low heat and a dish served to INBOX |
-| `skills/motion-review/SKILL.md` | shared by every style: notes from a viewer mapped to exact fixes, and the first-draft checklist |
+| `skills/motion-lock-screen/SKILL.md` | skill 34: a phone lock screen where one sending day piles up notifications, turns red, then replays with only replies |
+| `skills/motion-receipt-printer/SKILL.md` | skill 35: a thermal printer that prints the bad order line by line, gets crumpled, then prints the Mail Infra order |
+| `skills/motion-search-bar/SKILL.md` | skill 36: an unbranded search page: the question types itself, autocomplete fills with spam, the results turn into the fix |
+| `skills/motion-red-pen/SKILL.md` | skill 37: one typed plan on cream paper that a red pen strikes, corrects in the margin and stamps approved |
+| `skills/motion-tier-list/SKILL.md` | skill 38: a tier board where each option wobbles and drops into its row, the Mail Infra setup lands in S |
+| `skills/motion-slot-machine/SKILL.md` | skill 39: an arcade slot machine that lands SPAM, BLOCKED and BOUNCE, then a rebuilt machine hits an INBOX jackpot |
+| `skills/motion-shell-game/SKILL.md` | skill 40: a shell game on green felt: the ball under one cup comes up burnt, then every cup lifts on a green ball |
+| `skills/motion-tower-stack/SKILL.md` | skill 41: toy blocks stacked on one tower until a giant block topples it, then short steady towers rise |
+| `skills/motion-pocket-pet/SKILL.md` | skill 42: an egg-shaped pixel pet toy that gets sick from overfeeding, then a care routine brings it back happy |
+| `skills/motion-word-guess/SKILL.md` | skill 43: a five letter guessing game: SPAM is the wrong answer, INBOX flips all green |
+| `skills/motion-sports-broadcast/SKILL.md` | skill 44: a live match broadcast with a telestrator drawing the Mail Infra play into the INBOX goal |
+| `skills/motion-xray-scanner/SKILL.md` | skill 45: an airport x-ray scanner that flags the risky parts of a setup, then passes a clean one |
+| `skills/motion-instruction-manual/SKILL.md` | skill 46: a flat assembly booklet, one step per page, with a do-not page and a finished build |
+| `skills/motion-gps-reroute/SKILL.md` | skill 47: a night-mode navigation screen that hits spam ahead, recalculates and arrives at the inbox |
+| `skills/motion-warmup-calendar/SKILL.md` | skill 48: a month calendar on a desk: a day one spike gets stamped, then small days fill in like a habit tracker |
+| `skills/motion-stock-ticker/SKILL.md` | skill 49: a trading terminal where one stock crashes to spam, then a portfolio of domains grows steadily |
+| `skills/motion-one-shape/SKILL.md` | skill 50: one glossy shape that never cuts: a send button that burns, splits, warms, gauges and comes back |
+| `skills/motion-infinite-zoom/SKILL.md` | skill 51: one continuous zoom through nested flat illustrations, out to the burning domain and back into the inbox |
+| `skills/motion-type-tunnel/SKILL.md` | skill 52: heavy type on warm paper rushing past the lens in one forward dolly |
+| `skills/motion-time-freeze/SKILL.md` | skill 53: an email frozen mid-flight toward spam, the camera moves round the causes, rewinds, then plays into the inbox |
+| `skills/motion-marble-jar/SKILL.md` | skill 54: marbles pour into one jar until it cracks, then fill several jars slowly to a safe line |
+| `skills/motion-stained-glass/SKILL.md` | skill 55: a stone room where grey blocks darken a stained-glass window, then fall away and let the light in |
+| `skills/motion-fable-book/SKILL.md` | skill 56: an open picture book with a page turn from the hasty hare to the patient tortoise |
+| `skills/motion-shadow-puppets/SKILL.md` | skill 57: a shadow puppet play in a carved theatre: the gate slams on the flood, then opens for small messengers |
+| `skills/motion-clay-stopmotion/SKILL.md` | skill 58: claymation on twos: Pip the clay envelope falls into a spam bin each day, then hops into the inbox |
+| `skills/motion-brief/SKILL.md` | process: the idea, structure, hook and script |
+| `skills/motion-voice/SKILL.md` | process: approved voices, takes, timing |
+| `skills/motion-sound/SKILL.md` | process: a bed cut to the reel, sound cues, the mix |
+| `skills/motion-build/SKILL.md` | process: the design, type, light, motion and layout rules every reel follows |
+| `skills/motion-review/SKILL.md` | process: notes from a viewer mapped to exact fixes, the rubric and the slop checklist |
 | `reels/<id>/script.json` | the script (at most 50 words), voice, model and settings |
 | `studio/` | Remotion project: `src/kinetic`, `src/cards`, `src/lib` (brand, fonts, logo, end card, icons, sound), `src/reels` |
 | `tools/tts.py` | ElevenLabs voice-over plus per-word timings |
@@ -48,7 +77,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `tools/build.sh` | render, QA, mix, export in one command; renders every frame at 2x and shrinks it back so slow moves glide (`SS=4` for very slow drifts, `SS=1` for a fast draft) |
 | `tools/new_reel.py` | start a new reel by copying any style's reference reel or starter under a new id and composition |
 | `tools/sample_words.py` | placeholder word timings for a script, to preview a starter or a new reel before it is voiced |
-| `studio/src/v4/starter-*` | starters with placeholder timings, the quickest way into a style (`split-flap`, `comic-page`, `metro-map`, `newsprint`, `weather-map`, `pixel-quest`, `sorting-line`, `launch-film`, `evidence-board`, `neon-sign`, `vital-signs`, `bento-grid`, `recipe`), each with a sample script |
+| `studio/src/v4/starter-*` | starters with placeholder timings, the quickest way into a style (`bento-grid`, `clay-stopmotion`, `comic-page`, `evidence-board`, `fable-book`, `gps-reroute`, `infinite-zoom`, `instruction-manual`, `launch-film`, `lock-screen`, `marble-jar`, `metro-map`, `neon-sign`, `newsprint`, `one-shape`, `pixel-quest`, `pocket-pet`, `receipt-printer`, `recipe`, `red-pen`, `search-bar`, `shadow-puppets`, `shell-game`, `slot-machine`, `sorting-line`, `split-flap`, `sports-broadcast`, `stained-glass`, `stock-ticker`, `tier-list`, `time-freeze`, `tower-stack`, `type-tunnel`, `vital-signs`, `warmup-calendar`, `weather-map`, `word-guess`, `xray-scanner`), each with a sample script |
 | `tools/study.py` | study a reference video: a steady 30 fps 1080x1920 copy, labelled sheets of every frame, cuts, jumps, holds, sound hits, a breakdown to fill in (`refs/studies/<id>`) |
 | `tools/look.py` | frames of a study or a render, with a crop and a pixel grid |
 | `tools/measure.py` | an element's box, centre, size, colour and amount over frames, and the easing curve that fits its move |
@@ -60,6 +89,29 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `tools/beats.py` | turn `reels/<id>/beats.json` (shots and SFX keyed to word indexes) into `shots.json` and `cues.json` |
 | `studio/stills.mjs` | bundle once and render any number of stills, for checks (`SCALE=1` for full size, default 0.4; `FORMAT=png` for lossless stills) |
 | `research/` | tutorial notes (`notes-kinetic-type.md`, `notes-ui-cards.md`), `sources.md` |
+
+## Round 6: premium (current standard)
+
+Every new reel follows `motion-brief`, `motion-voice`, `motion-sound`, `motion-build`, `motion-review`, in that order. Older reels and the older parts of the style skills predate this standard.
+
+In the public repo the music beds and the `r6-*` effects are left out, because their licence allows them only inside a finished reel. Make them once before rendering:
+
+```bash
+python3 -I tools/sfx_gen.py tools/sfx_r6.json
+python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> --variants 1
+```
+
+| Reel | Idea | Voice |
+|---|---|---|
+| `66-english-same-email` | the same email from two domains, two outcomes | Jade |
+| `67-hinglish-voice-notes` | a friend explains in voice notes, then a reply lands | Raju |
+| `68-english-bucket-board` | one overflowing bucket against several, drawn live | Brian |
+| `69-english-lock-screen` | one lock screen lives the same day twice | Brian |
+| `70-english-red-pen` | an editor finds nothing wrong except the From line | Jade |
+| `71-english-gps-reroute` | a deadpan navigation voice judges the route | Brian |
+| `72-hinglish-xray-scanner` | a doctor X-rays a sick cold email | Pari |
+| `73-hinglish-warmup-calendar` | a new inbox's first day at the gym | Sanket |
+| `74-hinglish-sorting-line` | the spam filter explains itself | Guddu |
 
 ## Reels
 
@@ -100,6 +152,36 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `33-english-vital-signs` | English | motion-vital-signs | the domain flatlines, then a steady, healthy pulse |
 | `34-english-bento-grid` | English | motion-bento-grid | everything cold email needs, tile by tile |
 | `35-hinglish-recipe` | Hinglish | motion-recipe | one burnt pan of spam, then a dish served to the inbox |
+| `36-english-lock-screen` | English | motion-lock-screen | one sending day on the lock screen, then the same day on Mail Infra |
+| `37-english-receipt-printer` | English | motion-receipt-printer | the bulk blast receipt, crumpled, then the Mail Infra order |
+| `38-english-search-bar` | English | motion-search-bar | why do my cold emails go to spam, and how to fix my setup |
+| `39-english-red-pen` | English | motion-red-pen | a cold email plan corrected line by line |
+| `40-english-tier-list` | English | motion-tier-list | ranking cold email setups from F to S |
+| `41-hinglish-slot-machine` | Hinglish | motion-slot-machine | one domain is a gamble, Mail Infra hits the inbox every time |
+| `42-english-shell-game` | English | motion-shell-game | all your reputation under one cup |
+| `43-english-tower-stack` | English | motion-tower-stack | one tall tower falls, short steady towers stand |
+| `44-hinglish-pocket-pet` | Hinglish | motion-pocket-pet | your domain is a pet: overfed it gets sick, cared for it is happy |
+| `45-english-word-guess` | English | motion-word-guess | where do your cold emails land: SPAM is wrong, INBOX is right |
+| `46-english-sports-broadcast` | English | motion-sports-broadcast | the one domain player trips into spam, the Mail Infra play scores |
+| `47-hinglish-xray-scanner` | Hinglish | motion-xray-scanner | the setup scanned: alert on the risky parts, clear on Mail Infra |
+| `48-english-instruction-manual` | English | motion-instruction-manual | assembly steps for cold email, and what happens if you skip one |
+| `49-english-gps-reroute` | English | motion-gps-reroute | spam ahead, recalculating, you have arrived at the inbox |
+| `50-hinglish-warmup-calendar` | Hinglish | motion-warmup-calendar | a new domain warmed day by day instead of all at once |
+| `51-english-stock-ticker` | English | motion-stock-ticker | all in on one domain crashes, a spread portfolio grows |
+| `52-english-one-shape` | English | motion-one-shape | your send button, pushed too hard, then one clean setup |
+| `53-english-infinite-zoom` | English | motion-infinite-zoom | zoom out from one spam email to the burning domain, zoom back in on Mail Infra |
+| `54-hinglish-type-tunnel` | Hinglish | motion-type-tunnel | copy nahi, setup: the biggest truth of cold email |
+| `55-english-time-freeze` | English | motion-time-freeze | a split second from spam, look closer, rewind, then play |
+| `56-english-marble-jar` | English | motion-marble-jar | one jar overflows and cracks, separate jars fill slowly |
+| `57-english-stained-glass` | English | motion-stained-glass | blocks keep the light out, clear them and the light returns |
+| `58-english-fable-book` | English | motion-fable-book | the hasty hare and the patient tortoise of cold email |
+| `59-hinglish-shadow-puppets` | Hinglish | motion-shadow-puppets | the gate slams on a flood of letters, then opens for patient messengers |
+| `60-english-clay-stopmotion` | English | motion-clay-stopmotion | Pip the envelope lands in spam every day, until Mail Infra builds new homes |
+| `61-hinglish-zine-spread` | Hinglish | motion-paper-zine | rework of 07 on its voice-over: one domain for all sending is the mistake |
+| `62-hinglish-clay-house` | Hinglish | motion-clay-diorama | rework of 11 on its voice-over: what your cold email house looks like |
+| `63-hinglish-exploded-stack` | Hinglish | motion-exploded-view | rework of 15 on its voice-over: what sits inside a cold email setup |
+| `64-english-collage-show` | English | motion-retro-collage | rework of 16 on its voice-over: not your copy, your setup |
+| `65-hinglish-desktop-fix` | Hinglish | motion-retro-desktop | rework of 19 on its voice-over: errors everywhere, then setup sorted |
 
 ## v2 (current)
 
@@ -157,11 +239,48 @@ EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel34/entry.ts MUSIC=studio/publi
 EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel35/entry.ts MUSIC=studio/public/music/hear-what-they-say.mp3 MUSIC_START=90 MUSIC_DB=-12 tools/build.sh 35-hinglish-recipe Recipe mailinfra_reel35_recipe_hinglish 15.7
 ```
 
+## Round 5 (reels 36 to 65)
+
+Reels 36 to 60 are the 25 round 5 styles (skills 34 to 58), each with its own kit in `studio/src/v4/kits/` and a starter. Reels 61 to 65 rework five earlier styles (07, 11, 15, 16, 19) on the original voice-overs, so old and new can be compared; the old reels keep their old code. The research is in `research/r5-repos.md` and `research/r5-web-formats.md`.
+
+```bash
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel36/entry.ts MUSIC=studio/public/music/hear-what-they-say.mp3 MUSIC_START=75 MUSIC_DB=-12 tools/build.sh 36-english-lock-screen LockScreen mailinfra_reel36_lock-screen_english 10.8
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel37/entry.ts MUSIC=studio/public/music/hear-what-they-say.mp3 MUSIC_START=30 MUSIC_DB=-12 tools/build.sh 37-english-receipt-printer ReceiptPrinter mailinfra_reel37_receipt-printer_english 15.2
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel38/entry.ts MUSIC=studio/public/music/hear-what-they-say.mp3 MUSIC_START=25 MUSIC_DB=-12 tools/build.sh 38-english-search-bar SearchBar mailinfra_reel38_search-bar_english 9.0
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel39/entry.ts MUSIC=studio/public/music/arpent.mp3 MUSIC_START=60 MUSIC_DB=-12 tools/build.sh 39-english-red-pen RedPen mailinfra_reel39_red-pen_english 9.7
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel40/entry.ts MUSIC=studio/public/music/hear-what-they-say.mp3 MUSIC_START=5 MUSIC_DB=-12 tools/build.sh 40-english-tier-list TierList mailinfra_reel40_tier-list_english 15.3
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel41/entry.ts MUSIC=studio/public/music/arpent.mp3 MUSIC_START=40 MUSIC_DB=-12 tools/build.sh 41-hinglish-slot-machine SlotMachine mailinfra_reel41_slot-machine_hinglish 19.9
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel42/entry.ts MUSIC=studio/public/music/hear-what-they-say.mp3 MUSIC_START=20 MUSIC_DB=-12 tools/build.sh 42-english-shell-game ShellGame mailinfra_reel42_shell-game_english 8.3
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel43/entry.ts MUSIC=studio/public/music/arpent.mp3 MUSIC_START=70 MUSIC_DB=-12 tools/build.sh 43-english-tower-stack TowerStack mailinfra_reel43_tower-stack_english 8.4
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel44/entry.ts MUSIC=studio/public/music/arpent.mp3 MUSIC_START=15 MUSIC_DB=-12 tools/build.sh 44-hinglish-pocket-pet PocketPet mailinfra_reel44_pocket-pet_hinglish 7.2
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel45/entry.ts MUSIC=studio/public/music/hear-what-they-say.mp3 MUSIC_START=95 MUSIC_DB=-12 tools/build.sh 45-english-word-guess WordGuess mailinfra_reel45_word-guess_english 20.0
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel46/entry.ts MUSIC=studio/public/music/hear-what-they-say.mp3 MUSIC_START=45 MUSIC_DB=-12 tools/build.sh 46-english-sports-broadcast SportsBroadcast mailinfra_reel46_sports-broadcast_english 13.3
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel47/entry.ts MUSIC=studio/public/music/arpent.mp3 MUSIC_START=55 MUSIC_DB=-12 tools/build.sh 47-hinglish-xray-scanner XrayScanner mailinfra_reel47_xray-scanner_hinglish 9.4
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel48/entry.ts MUSIC=studio/public/music/hear-what-they-say.mp3 MUSIC_START=80 MUSIC_DB=-12 tools/build.sh 48-english-instruction-manual InstructionManual mailinfra_reel48_instruction-manual_english 19.8
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel49/entry.ts MUSIC=studio/public/music/arpent.mp3 MUSIC_START=40 MUSIC_DB=-12 tools/build.sh 49-english-gps-reroute GpsReroute mailinfra_reel49_gps-reroute_english 9.5
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel50/entry.ts MUSIC=studio/public/music/arpent.mp3 MUSIC_START=95 MUSIC_DB=-12 tools/build.sh 50-hinglish-warmup-calendar WarmupCalendar mailinfra_reel50_warmup-calendar_hinglish 17.9
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel51/entry.ts MUSIC=studio/public/music/hear-what-they-say.mp3 MUSIC_START=70 MUSIC_DB=-12 tools/build.sh 51-english-stock-ticker StockTicker mailinfra_reel51_stock-ticker_english 8.0
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel52/entry.ts MUSIC=studio/public/music/arpent.mp3 MUSIC_START=50 MUSIC_DB=-12 tools/build.sh 52-english-one-shape OneShape mailinfra_reel52_one-shape_english 7.7
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel53/entry.ts MUSIC=studio/public/music/hear-what-they-say.mp3 MUSIC_START=10 MUSIC_DB=-12 tools/build.sh 53-english-infinite-zoom InfiniteZoom mailinfra_reel53_infinite-zoom_english 9.6
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel54/entry.ts MUSIC=studio/public/music/arpent.mp3 MUSIC_START=120 MUSIC_DB=-12 tools/build.sh 54-hinglish-type-tunnel TypeTunnel mailinfra_reel54_type-tunnel_hinglish 11.4
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel55/entry.ts MUSIC=studio/public/music/hear-what-they-say.mp3 MUSIC_START=50 MUSIC_DB=-12 tools/build.sh 55-english-time-freeze TimeFreeze mailinfra_reel55_time-freeze_english 8.5
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel56/entry.ts MUSIC=studio/public/music/hear-what-they-say.mp3 MUSIC_START=60 MUSIC_DB=-12 tools/build.sh 56-english-marble-jar MarbleJar mailinfra_reel56_marble-jar_english 7.9
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel57/entry.ts MUSIC=studio/public/music/arpent.mp3 MUSIC_START=85 MUSIC_DB=-12 tools/build.sh 57-english-stained-glass StainedGlass mailinfra_reel57_stained-glass_english 13.0
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel58/entry.ts MUSIC=studio/public/music/hear-what-they-say.mp3 MUSIC_START=65 MUSIC_DB=-12 tools/build.sh 58-english-fable-book FableBook mailinfra_reel58_fable-book_english 11.0
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel59/entry.ts MUSIC=studio/public/music/arpent.mp3 MUSIC_START=110 MUSIC_DB=-12 tools/build.sh 59-hinglish-shadow-puppets ShadowPuppets mailinfra_reel59_shadow-puppets_hinglish 8.1
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel60/entry.ts MUSIC=studio/public/music/arpent.mp3 MUSIC_START=10 MUSIC_DB=-12 tools/build.sh 60-english-clay-stopmotion ClayStopmotion mailinfra_reel60_clay-stopmotion_english 8.1
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel61/entry.ts MUSIC=studio/public/music/arpent.mp3 MUSIC_START=30 MUSIC_DB=-12 tools/build.sh 61-hinglish-zine-spread ZineSpread mailinfra_reel61_zine-spread_hinglish 6.7
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel62/entry.ts MUSIC=studio/public/music/arpent.mp3 MUSIC_START=20 MUSIC_DB=-12 tools/build.sh 62-hinglish-clay-house ClayHouse mailinfra_reel62_clay-house_hinglish 7.3
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel63/entry.ts MUSIC=studio/public/music/hear-what-they-say.mp3 MUSIC_START=108 MUSIC_DB=-12 tools/build.sh 63-hinglish-exploded-stack ExplodedStack mailinfra_reel63_exploded-stack_hinglish 10.0
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel64/entry.ts MUSIC=studio/public/music/hear-what-they-say.mp3 MUSIC_START=40 MUSIC_DB=-12 tools/build.sh 64-english-collage-show CollageShow mailinfra_reel64_collage-show_english 16.7
+EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel65/entry.ts MUSIC=studio/public/music/arpent.mp3 MUSIC_START=100 MUSIC_DB=-12 tools/build.sh 65-hinglish-desktop-fix DesktopFix mailinfra_reel65_desktop-fix_hinglish 12.7
+```
+
 ## Make a new reel in any style
 
 Every `motion-*` skill can make new reels with a different idea. The steps are the same for all of them; the skill tells you which scenes and components to use.
 
-1. Start from the style's reference reel (any of 05 to 21) or its starter (`split-flap`, `comic-page`, `metro-map`, `newsprint`, `weather-map`, `pixel-quest`, `sorting-line`, `launch-film`, `evidence-board`, `neon-sign`, `vital-signs`, `bento-grid`, `recipe`). This copies its code and gives the new reel its own id and composition (to copy a video someone likes instead, follow `skills/motion-replicate/SKILL.md`):
+1. Start from the style's reference reel (any of 05 to 65) or its starter (`bento-grid`, `clay-stopmotion`, `comic-page`, `evidence-board`, `fable-book`, `gps-reroute`, `infinite-zoom`, `instruction-manual`, `launch-film`, `lock-screen`, `marble-jar`, `metro-map`, `neon-sign`, `newsprint`, `one-shape`, `pixel-quest`, `pocket-pet`, `receipt-printer`, `recipe`, `red-pen`, `search-bar`, `shadow-puppets`, `shell-game`, `slot-machine`, `sorting-line`, `split-flap`, `sports-broadcast`, `stained-glass`, `stock-ticker`, `tier-list`, `time-freeze`, `tower-stack`, `type-tunnel`, `vital-signs`, `warmup-calendar`, `weather-map`, `word-guess`, `xray-scanner`). This copies its code and gives the new reel its own id and composition (to copy a video someone likes instead, follow `skills/motion-replicate/SKILL.md`):
    ```bash
    python3 tools/new_reel.py --from 16 --id 22-english-warmup-collage --comp WarmupCollage
    python3 tools/new_reel.py --from split-flap --id 22-english-delivery-board --comp DeliveryBoard
@@ -180,7 +299,7 @@ Every `motion-*` skill can make new reels with a different idea. The steps are t
 6. Fill `reels/<id>/beats.json` (shot starts and sound cues by word index, see `tools/beats.py`), then `python3 tools/beats.py <id>` writes `shots.json` and `cues.json`.
 7. Render: `EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel<NN>/entry.ts MUSIC=studio/public/music/arpent.mp3 MUSIC_START=<s> MUSIC_DB=-12 tools/build.sh <id> <Comp> mailinfra_reel<NN>_<slug>_<language> <cover s>`. The last line must show about -14 LUFS and a true peak at or under -1 dBTP.
 
-Notes on a delivered reel: follow `skills/motion-review/SKILL.md`. Checks before calling it done: text that carries meaning is at least 44 px on screen (36 px for mono lines), nothing important outside x 60 to 1020 and y 250 to 1650, no unapproved numbers or claims, captions say "Mail Infra", the gold CTA pill only on the cream end card, no blank or half-built frame at any transition.
+Notes on a delivered reel: follow `skills/motion-review/SKILL.md`. Sizes, safe zones, the ending and brand spelling: `skills/motion-build/SKILL.md`.
 
 ## Setup
 
@@ -190,4 +309,4 @@ cd studio && bun install
 printf 'ELEVENLABS_API_KEY=...\n' > ../.env
 ```
 
-Then follow the pipeline in either skill. Assets: Poppins and Lora (SIL OFL), the Mail Infra logo files and Lucide icons (ISC) from the `mailinfra-brand` kit, CC0 music and SFX listed in `CREDITS.txt`.
+Then follow the pipeline in either skill. Assets: Poppins and Lora (SIL OFL), the Mail Infra logo files and Lucide icons (ISC) from the `mailinfra-brand` kit, and the music and sound effects listed in `CREDITS.txt` with their licences.

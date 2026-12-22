@@ -5,6 +5,8 @@ description: Build a voiced split-screen "hard way vs right way" reel (1080x1920
 
 # motion-versus-split
 
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+
 Reference build: `reels/14-english-versus-split` (composition `VersusSplit`, code in `studio/src/v4/reel14/`, entry `studio/src/v4/reel14/entry.ts`).
 
 Build: `GL=swangle CONC=2 ENTRY=src/v4/reel14/entry.ts OUT=out/v4 MUSIC=studio/public/music/arpent.mp3 MUSIC_START=80 MUSIC_DB=-9 tools/build.sh 14-english-versus-split VersusSplit mailinfra_reel14_versus-split_english 11.6`. Voice spaced by `reels/14-english-versus-split/pauses.py` (0.3 s at sentence ends, 0.5 s before each payoff word, 0.6 s before the URL; raw timings in `words_raw.json`); sound effects from `reels/14-english-versus-split/sfx.py`, cues and shots from `cues.py`.

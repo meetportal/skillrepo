@@ -5,6 +5,8 @@ description: Make voiced product launch film reels (1080x1920, 30 fps) in Remoti
 
 # motion-launch-film
 
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+
 The look of a product launch film: restrained, light and smooth. Nothing bounces or slams; everything arrives with a long soft settle, something is always moving, and one idea is on screen at a time. The cards and headlines carry the story; the camera only breathes.
 
 Starter: `studio/src/v4/starter-launch-film/` (composition `LaunchFilm`, sample English script in its `script.json`, placeholder word timings in `studio/public/vo/starter-launch-film/words.json`). Start a reel with `python3 tools/new_reel.py --from launch-film --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README. To preview a script before voicing it, run `python3 tools/sample_words.py reels/<id>/script.json --out studio/public/vo/<id>/words.json`.

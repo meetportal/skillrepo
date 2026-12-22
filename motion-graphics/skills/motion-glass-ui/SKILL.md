@@ -5,6 +5,8 @@ description: Build a light, voiced product-film reel (1080x1920, 30 fps) in Remo
 
 # motion-glass-ui
 
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+
 Reference build: `reels/04-hinglish-glass-ui` (composition `GlassUI`, code in `studio/src/v3/reel04/`). Research: `research/r3-references.md`; review history in `research/review-log.md`. Same pipeline as `skills/motion-kinetic-type/SKILL.md`; add sentence pauses with `tools/space_vo.py --gap 0.3`, then `OUT=out/v3 CONC=4 MUSIC_DB=-11 MUSIC=... tools/build.sh <reel> GlassUI <name> <cover s>` (renders in about 45 s).
 
 ## Kit (`studio/src/v3/reel04/`)

@@ -5,6 +5,8 @@ description: Make voiced bento grid reels (1080x1920, 30 fps) in Remotion with n
 
 # motion-bento-grid
 
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+
 The grid is the product: one tile per feature, always in the same place, so the viewer sees the whole offer first and then each part up close. Motion lives inside the tiles; the layout never rearranges. New ideas need new tiles and new tile animations; the cream ground, tile style, focus camera and dimming stay.
 
 Starter: `studio/src/v4/starter-bento-grid/` (composition `BentoGrid`, sample English script in its `script.json`, placeholder word timings in `studio/public/vo/starter-bento-grid/words.json`). Start a reel with `python3 tools/new_reel.py --from bento-grid --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README. Preview a script before voicing it with `python3 tools/sample_words.py reels/<id>/script.json --out studio/public/vo/<id>/words.json`.

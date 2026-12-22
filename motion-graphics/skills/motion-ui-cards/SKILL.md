@@ -5,6 +5,8 @@ description: Build a voiced 2.5D product UI reel (1080x1920, 30 fps) in Remotion
 
 # motion-ui-cards (v2)
 
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+
 Reference build: `reels/02-english-one-domain` (composition `OneDomainV2`, code in `studio/src/v2/reel02/`). Read `research/motion-bible.md` first. The pipeline (script, voice, shot list, render, `tools/qa.py`, `tools/mix.py`, `tools/export.py`, blind review loop) is the same as `skills/motion-kinetic-type/SKILL.md`; only the picture system differs.
 
 v1 (one card swapped for the next inside a static frame, small widgets, empty space) was the wrong approach: nothing carried the eye from idea to idea. v2 puts every idea in one space and moves the camera.

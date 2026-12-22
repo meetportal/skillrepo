@@ -1,74 +1,97 @@
 ---
 name: motion-paper-zine
-description: Build a voiced cut-paper zine reel (1080x1920, 30 fps) in Remotion with no footage and no 3D. Kraft and coloured paper scraps with torn white fibre edges, halftone envelope cutouts, masking tape, ransom-note letters in mixed Poppins and Lora italic, marker scribbles, rubber stamps, paper flames, all animated on twos with per-hold boil, and page transitions made of sliding sheets, a torn page and a slapped cover. Use for Mail Infra explainer reels (Hinglish or English) or any brand that wants a handmade, stop-motion feel.
+description: Make voiced cut-paper zine reels (1080x1920, 30 fps) in Remotion with no footage. One tall zine spread lies on a cutting mat and the camera travels down it in stepped moves, one section per sentence: ransom-note headlines that span the width, torn paper with a white core, two shadows per piece, tape, stickers, halftone envelopes, paper flames and two-ink misregistration that settles, all animated on twos. Ends with a pull-back that shows the finished zine. Use for problem then fix explainers, myth busting and step lists, in Hinglish or English.
 ---
 
 # motion-paper-zine
 
-Reference build: `reels/07-hinglish-paper-zine` (composition `PaperZine`, code in `studio/src/v4/reel07/`, entry `studio/src/v4/reel07/entry.ts`). Style reference: Nafay 3D "Zine Collage" and "Paper Craft" (`research/untrusted/r3/sheets/zine-collage.jpg`, `paper-craft.jpg`).
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
 
-Pipeline: `tools/tts.py` (Bella, Devanagari say-tokens), `tools/space_vo.py --gap 0.28`, then
+The zine is the story: every sentence gets its own section of one long spread, and the viewer reads it top to bottom as the camera steps down the page. Nothing cuts to another background; the torn edge of the last section is always visible at the top of the next. New ideas need new sections and new pieces; the spread, paper, ransom type, tape, stickers and stepped camera stay.
 
-```
-bash reels/07-hinglish-paper-zine/music.sh
-GL=swangle ENTRY=src/v4/reel07/entry.ts OUT=out/v4 CONC=3 MUSIC=out/v4/07-music-wide.wav MUSIC_START=0 MUSIC_DB=-10 \
-  bash tools/build.sh 07-hinglish-paper-zine PaperZine mailinfra_reel07_paper-zine_hinglish 3.4
-```
+Starter: none. Start a reel from the example reel with `python3 tools/new_reel.py --from 61 --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README. Preview a script before voicing it with `python3 tools/sample_words.py reels/<id>/script.json --out studio/public/vo/<id>/words.json`.
 
-`music.sh` cuts a steady 40 s section of the track (from 96 s) and widens it. DOM only: about two minutes at concurrency 3 on a GPU machine, about 14 minutes on the shared CPU box. Sound effects are synthesized by `reels/07-hinglish-paper-zine/sfx.py` (slap, tear, rustle, stamp, scribble, sheet, fire) and cued from frames by `cues.py`.
+Example reel: `reels/61-hinglish-zine-spread/` (code in `studio/src/v4/reel61`, composition `ZineSpread`), voiced with the voice-over of reel 07.
 
-## Kit (`studio/src/v4/reel07/paper.tsx`)
+## Design system
 
-| Piece | What it does |
-|---|---|
-| `paperFill(color)` | colour plus two SVG `feTurbulence` layers as data URIs: grain noise and long white fibres. No image files. |
-| `torn(w, h, seed, rough, edges)` | clip-path polygon with jagged edges only on the sides you mark as torn; cut sides stay straight. |
-| `Scrap` | a paper piece: white rim layer clipped with a gentle tear under a coloured layer clipped with a rougher tear, so the white fibre edge shows only on torn sides; drop shadow on a wrapper so the clip does not eat it. |
-| `slap(f, at)` | four-hold pose table (scale 1.3, 0.95, 1.02, 1 with a rotation kick and lift). Pieces are slapped down, never eased in. |
-| `boil(f, seed)` | per-hold jitter (about 1 px and 0.35 degrees) so everything breathes like paper under a rostrum camera. |
-| `Ransom` | one torn scrap per letter, face, colour, size and tilt picked from a seed; auto-fits to 940 px. |
-| `Strip`, `Tape`, `Halftone`, `Envelope` | torn caption strip with Lora italic accent, translucent tape with torn ends, code-drawn halftone dots, halftone envelope. |
+| Token | Value | Use |
+|---|---|---|
+| Section papers | `Z.news` `#E4DED0`, `Z.black` `#1E1D22`, `Z.sky` `#A9C8EC`, `Z.peach` `#F6BE9A`, `Z.mint` `#9FD9B6`, `Z.yellow` `#F5CF3D`, `Z.tomato` `#E0483A` | one big torn sheet per section, each a different paper |
+| Card | `Z.white` `#FBF8F0`, `Z.cream` `#F3EBDA` | tickets, tags, inbox cards, the white core of every torn edge |
+| Ink | `Z.ink` `#17161B` with `Z.riso` `#F0507A` as the second ink | all printed text; light text uses `Z.yellow` as the second ink |
+| Accent | `Z.tomato` for the mistake (marker X, flames, SPAM), `Z.green` `#2E9B63` for the fix (SET and check stickers) | one meaning each |
+| Desk | `Z.mat` `#2F5446` cutting mat with a white grid | only seen in the final pull-back |
 
-Shots in `shots.tsx`; transitions in `index.tsx`, six kinds so no type repeats more than twice: `Fold` (the page folds away on its left edge), `Tear` (current page rips along a jagged slanted line, both halves fly apart over the next page), `Punch` (the next page punches through a rough hole that grows from the centre), `Sheet` (next page slides in from a side with a torn leading edge, used for the limit page and the end card), `Slapped` (the next page is slapped down whole like a cover), plus one hard cut on the burn. End card in `end.tsx` keeps the brand (cream, colour logo, gold `mailinfra.co` pill) but builds from taped scraps.
+- Type: ransom letters mix Poppins Black, Playfair Display Black (`DISPLAY`), Lora Bold Italic and JetBrains Mono ExtraBold (`MONO`), each on its own torn chip; `Ransom` fits a line to 920 px, so a headline always spans the width (120 to 280 px). Tickets and tags use Poppins 800 to 900 at 64 to 122 px; strips 70 px with a Lora italic accent.
+- Motion: everything moves on twos (`onTwos`). A piece slaps in over four poses (scale 1.10, 1.03, 0.99, 1.00 with a small rotation) while its soft shadow shrinks from lifted to resting. Every piece boils on its own seed (1 to 2 px, under half a degree), grain swaps every pose, and the misregistered second ink starts about 7 px off and settles to 1 px over eight frames, then keeps breathing.
+- Camera: `zineCam` moves on twos over 16 frames between stops, with a small hand-placed tilt (half a degree) at each stop and a faint jitter.
 
-## Recipe
+## Layout
 
-1. Step time globally: `f = frame - frame % 2`. Every key time is rounded to even frames (`ev`) so slaps land on a hold.
-2. One paper colour per page and change it every shot (kraft, black, cream, sky, kraft, cream, pink, cream). This replaces camera moves as the cut grammar.
-3. One hero idea per page, built by slapping pieces in on the spoken word: a ransom word, a prop, and at most one caption strip.
-4. Physical verbs carry the story: scribble over the mistake, burn and tear the single domain, envelopes fall into a SPAM bin, cards taped in a fan, suns rise behind inboxes, tickets stamped SET, a taped knob slides into the safe zone, envelopes leave at an even pace.
-5. Score the gestures, not the letters: one rustle per ransom word, slaps for pieces, a stamp for the big word, tear and sheet sounds on the transitions.
+The spread is 1220 px wide (it overhangs the frame by 70 px each side so jitter and tilt never show the desk) and is split into sections of `SEC` = 1640 px; section `i` has its centre at `mid(i)`, and `y(i, dy)` places a piece `dy` px below the top of section `i`. At camera scale 1 on `mid(i)`, the safe band `y` 250 to 1650 on screen is `dy` 110 to 1510; the 140 px of the sections above and below that stay in view are the layered paper that fills the edges. Put the headline ransom at `dy` 180 to 300, the hero pieces between 450 and 1150, and a second ransom or a row of small pieces at 1150 to 1300. A section that starts empty gets a closer camera stop (scale 1.1 to 1.2) on the first piece, or a `Sunburst` behind it, until the rest arrives. Tape strips cover every join between sections.
 
-## Pitfalls found
+## Components (`studio/src/v4/kits/zine.tsx`)
 
-- Ransom words overflow fast because every letter carries padding; always auto-fit to the safe width.
-- A pink scribble disappears on pink paper; keep the mistake colour off the page colour.
-- Stamps need to sit off the label (over the ticket edge) or they cover the word they approve.
-- Keep the first frame full: the background scraps are on screen at frame 0 and the first letter slaps at frame 0.
-- A full-frame `Sheet` needs its own drop shadow on an unclipped wrapper; the clip-path goes on an inner layer.
-- Frame times must include the mix offset: `tools/mix.py` starts the voice at 0.2 s, so `t(i)` is the word start plus 6 frames. Without it every slap lands 6 frames before its word.
-- Bring the page's props in with the transition and land only the words on the voice (ticket blanks slide in first, each label wipes in on its word); a page that waits for its first word shows 15 frames of bare paper.
-- A stamp beside a label needs a gap of at least 40 px after the label's last letter at the stamp's rotated corner, and the scaled group must keep it inside x 880.
-- Tape goes on scrap corners, never across letters; check the final page's tapes after any rescale.
-- Pages with one ransom block should sit around y 900; move the whole block down rather than leaving the lower 40 % to bare paper.
+| Component | Props | For |
+|---|---|---|
+| `Spread` | `f`, `sheets` (`{y0, y1, color, seed, kind, rot, pattern}`) | the torn section sheets, top to bottom |
+| `DeskMat` | | cutting mat under the spread |
+| `zineCam`, `inView` | `f`, `stops` (`{at, y, x, s, r}`), `len` | stepped camera transform; skip sections outside the view |
+| `Piece` | `f`, `at`, `out`, `x`, `y` (centre), `w`, `h`, `color`, `rot`, `seed`, `rough`, `edges`, `core`, `kind`, `lift`, children | any torn paper piece with white core, two shadows, slap-in, boil and grain swap; `out` lifts it off |
+| `Ransom` | `f`, `at`, `text`, `x`, `y`, `size`, `seed`, `palette`, `maxWidth`, `stagger` | ransom-note headline, letters land one pose apart |
+| `Strip` | `f`, `at`, `x`, `y`, `w`, `text`, `accent`, `size`, `color` | a torn strip with a typed line and an italic accent |
+| `Ink` | `f`, `at`, `seed`, `color`, `second` | two-ink misregistered text inside any piece |
+| `Tape`, `Sticker`, `LogoSticker` | `x`, `y`, `rot`, `seed`, `at`; `Sticker` takes `size`, `color`, `shape` (`round`, `star`, `burst`) and children | joins, ticks, stars, the Mail Infra label |
+| `Envelope` | `f`, `at`, `x`, `y`, `w`, `rot`, `seed`, `color`, `lift` | halftone envelope cutout |
+| `Flames` | `f`, `at`, `x`, `y` (base), `w`, `h`, `seed` | three-layer cut-paper flames that swap shape on twos |
+| `Marker` | `f`, `at`, `d`, `len`, `color`, `width` | red marker stroke drawn in three poses |
+| `Sunburst` | `f`, `at`, `x`, `y`, `size`, `colors`, `seed`, `spin` | flat paper rays behind a hero |
+| `Halftone`, `PrintBars`, `Grid`, `Dots` | | printed textures for sheets and pieces |
+| `Photocopy` | `f` | toner speckle and vignette over the whole frame |
 
-## Rules from blind review round 2
+## Scene grammar
 
-- Ransom words drop whole: each letter lands 0 to 4 frames late (jitter), never one letter per 2 frames, or the word sits half built.
-- Never cut to a near-empty page: tear the old page away over the new one, and land the new caption before it is revealed.
-- Fill each container on its landing frame (ticket labels, warm bars, domain cards).
-- Keep effects (flames, smoke, falling scraps) below the caption strip.
-- Travelling props start and end inside the frame (a waiting pile, a landing stack), never half off the edge.
-- Strike-throughs: two or three bold rough strokes with gaps, not a dense scribble.
+| Section | Job | Pieces | Timing |
+|---|---|---|---|
+| Hook | the question | width-spanning ransom on frame 0, the domain ticket, envelopes piling onto it | ransom letters from frame 0, one pose apart |
+| Mistake | name it | marker X over the pile, a small and a huge ransom word | camera settles a step lower on the first mistake word |
+| Damage | what it costs | camera steps to a dark sheet, the ticket chars from below while paper flames fill the frame, envelopes fall into a SPAM panel | flames on the burn word, panel on "spam" |
+| Fix sections | one per fix | logo sticker on a sunburst, ransom, then tags, inbox cards or tickets with green stickers | each piece on its word, stickers on the confirming word |
+| Final | the promise | two ransom lines per phrase over a fan of envelopes | one line per word |
+| Payoff | the zine is done | the camera pulls back to scale 0.6 with a tilt, showing the finished spread on the mat, then the Mail Infra sticker slaps on | about 8 frames after the last word |
+| End card | CTA | `EndCard reveal="dissolve" top={420}` with a headline in the reel's language | `END_AT = t(<url word>) - 6` |
 
-## Make a new reel in this style
+## Writing a script for this style
 
-Start: `python3 tools/new_reel.py --from 07 --id <NN>-<language>-<slug> --comp PaperZineNew`, then follow "Make a new reel in any style" in the README (script, voice, word indexes, stills, beats, render).
+- 35 to 50 words, one idea per sentence, problem first, then the fix, then `mailinfra.co`; each sentence becomes one section.
+- Ransom lines at most 10 characters (EK DOMAIN, SAFE LIMIT); longer ideas go on a `Strip` (at most 24 characters).
+- Name things the paper can show: a domain ticket, envelopes, inboxes, DNS tickets, a gauge.
+- No numbers, prices or stats on any piece.
 
-- Keep: kraft and coloured paper scraps with torn fibre edges, halftone cutouts, tape, ransom letters, marker scribbles, stamps, everything on twos.
-- Change for the new idea: the scraps per beat, the ransom words, what gets stamped or burned.
-- Scene grammar: ransom hook; a burn or tear for the problem; scraps that build the fix; stamp; end card. Key every scene start to the first word of its sentence (`t(i) - 6`) and every hit to its own word.
-- Script shape: 5 to 7 punchy sentences, Hinglish or English, with one stampable word each; at most 50 words.
-- Variations: paper colours, cutout subjects, marker colour.
-- Fits: myths, warnings, punchy tips.
-- Check before rendering: stills of every scene and transition, meaning text at least 44 px, safe area x 60 to 1020 and y 250 to 1650, no numbers or claims, end card from the reference reel.
+## Variations
+
+- A recipe zine: each section is a step, the payoff shows the finished page.
+- A myth zine: myth sections on black paper are torn off (`out`) to show the fact on the sheet beneath.
+- A two-column spread for longer lists, the camera zig-zagging.
+- A night print: black sheets with yellow and pink ink only.
+- Topics that fit: setup checklists, "what went wrong" stories, before and after.
+
+## Sound
+
+`07-rustle` at the start, `07-slap` or `13-slap` when ransom and stickers land, `06-flip` for each envelope, `07-scribble` with the marker, `07-stamp` for the mistake word, `07-sheet` on every camera step, `07-fire` with the flames, `09-thud` for SPAM, `06-stamp` for tickets, `11-pop` for stickers, `05-send` for paced envelopes, `14-whoosh` on the pull-back, `05-sting` on the end card.
+
+## Checks
+
+- Every frame: paper from edge to edge, no section showing a large empty sheet for more than half a second.
+- Ransom lines never wider than 920 px, so a 1.08 camera stop still keeps them inside `x` 60 to 1020.
+- Text on pieces at least 56 px; the second ink never makes light text unreadable on dark chips.
+- Each camera stop keeps its content inside `y` 250 to 1650 on screen.
+- Stills on every stop and every camera move, and one on the pull-back.
+
+## Pitfalls
+
+- Pieces render in source order: a `Strip` written before `Flames` is hidden by them, so put text pieces after the effects they sit on.
+- `Ink` blends with multiply for dark ink; light ink must stay in the `LIGHT` set or it vanishes on dark chips.
+- Two camera stops closer than 16 frames never finish their move.
+- A burn or overlay that covers the domain name in under a second hides the very thing the voice names; keep it readable for at least 40 frames.

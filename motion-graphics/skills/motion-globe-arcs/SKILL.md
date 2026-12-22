@@ -5,6 +5,8 @@ description: Build a dark, voiced "globe arcs" reel (1080x1920, 30 fps) in Remot
 
 # motion-globe-arcs
 
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+
 Reference build: `reels/08-english-globe-arcs` (composition `GlobeArcs`, entry `studio/src/v4/reel08/entry.ts`). Same voice and mix pipeline as `skills/motion-kinetic-type/SKILL.md`. Render with
 `bash reels/08-english-globe-arcs/make_bed.sh`, then `GL=swangle CONC=2 ENTRY=src/v4/reel08/entry.ts OUT=out/v4 MUSIC=out/v4/08-english-globe-arcs_bed.wav MUSIC_START=60 MUSIC_DB=-9 tools/build.sh 08-english-globe-arcs GlobeArcs mailinfra_reel08_globe-arcs_english 7.3`. Stills for checks need `--gl=swangle` (WebGL fails under plain swiftshader).
 

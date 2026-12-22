@@ -1,99 +1,97 @@
 ---
 name: motion-retro-collage
-description: Make voiced retro paper-collage reels (1080x1920, 30 fps) in Remotion with no footage and no stock photos, for any topic. Cut-out figures with white outlines on kraft paper, a TV for a head, repeated-word patterns that tear away, a phone over a crowd stacking one word, ransom-letter titles, torn graph-paper notes, pointing hands, leaves and a megaphone, all moving in stop-motion steps. Use when a script has a clear problem then fix, or a list of points, and should feel playful, editorial and handmade, in English or Hinglish.
+description: Make voiced retro magazine collage reels (1080x1920, 30 fps) in Remotion with no footage. One fictional retro magazine, one recurring host character (a halftone cut-out presenter in a teal suit) on every page, a fixed four-colour palette (cream, tomato red, teal, ink black), halftone cut-out props with white outlines and two shadows, stop-motion on twos, and pages that tear in half to reveal the next page of the same magazine. Every cause or fix is one cut-out object with a torn label. Use for countdown hooks, "it's not X, it's Y" reveals, cause lists and fix lists, in English or Hinglish.
 ---
 
 # motion-retro-collage
 
-A vintage magazine collage brought to life in stop motion. Everything is drawn in code, so any idea can be told with the same pieces: change the words, the colours and which props appear.
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
 
-Reference build: reel 16, `reels/16-english-retro-collage`, composition `RetroCollage`, code `studio/src/v4/reel16/`. Start a new one with `python3 tools/new_reel.py --from 16 --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README.
+The magazine is the world and the host is the guide: every page is a new page of the same issue, the host reacts and points at what the voice names, and each idea is one cut-out object. New ideas need new pages and new props; the masthead, palette, host, cut-out look and page tear stay.
+
+Starter: none. Start a reel from the example reel with `python3 tools/new_reel.py --from 64 --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README. Preview a script before voicing it with `python3 tools/sample_words.py reels/<id>/script.json --out studio/public/vo/<id>/words.json`.
+
+Example reel: `reels/64-english-collage-show/` (code in `studio/src/v4/reel64`, composition `CollageShow`), voiced with the voice-over of reel 16.
 
 ## Design system
 
 | Token | Value | Use |
 |---|---|---|
-| Kraft ground | `#C9A47A` (`Kraft` default) | most scenes; any warm or muted tone works (`#B9C9A6` sage, `#CDA97E` sand) |
-| White page | `#FBFAF6` | the "turn" scenes, so a cut to white reads as a new chapter |
-| Ink | `INK` `#151515` | headlines, outlines on display type |
-| Pop colours | `PINK` `#E8337A`, `SKY` `#7FB2D9`, `TANGERINE` `#F2622E`, `RED` `#D8283C` | TV screens, patterns, labels; one pop colour per scene |
-| Fix colours | brand blue `C.brandBlue`, `C.success` | the Mail Infra name and checks, so the fix looks like the brand |
+| Cream | `P.cream` `#F2E8D5` with paper grain and a faint dot screen | every page |
+| Tomato | `P.tomato` `#E04A3A` | the problem: sunburst behind the host, cause labels, the spam bin, the open padlock |
+| Teal | `P.teal` `#1F8A87` | the host's suit and the fix: sunburst, fix labels, stamps, mailboxes |
+| Ink | `P.ink` `#1B1A1F` | type, outlines, halftone dots |
+| Skin, white | `P.skin` `#EFC3A0`, `P.white` `#FFFDF7` | the host's face and hands, the white cut-out outline |
 
-- Type: Poppins 900 for headlines (84 to 230 px), Poppins 800 for labels (60 to 70 px), Lora italic 700 for the spoken aside (70 to 80 px). Display words get a 4 px ink stroke and an offset ink shadow.
-- Material: every object is a cut-out: `filter: CUTOUT` (4 px white outline plus soft shadow). Paper notes use `SHADOW`. Halftone (`halftone()`) only on large photo-like areas.
-- Motion: stop motion. Positions step every 2 frames (`step(f, 2)`), objects wobble with `jit(f, seed, amount)` held 3 frames (0.5 to 3 px, 0.5 to 1.5 degrees). Entrances are fast `expoOut` slides of 10 to 14 frames from off-screen; hits overshoot with `backOut` over 5 to 6 frames.
+No other colours. Halftone dots (`Shade`, patterns from `HalftoneDefs`) shade every prop and the host from the right.
 
-## Components
+- Type: Playfair Display Black (`SERIF_DISPLAY`) for the masthead and serif headlines, Poppins Black for sans headlines and labels. Headlines 120 to 160 px (`Headline` fits a line to 940 px) with a misregistered second-colour copy that settles; labels 58 to 62 px in two lines.
+- Material: every prop and the host is a cut-out: `cutout(lift)` draws a 5 px white outline, a tight dark shadow and a soft one that grows while a piece lifts.
+- Motion: everything moves on twos and jitters on its own seed. Props slap in over four poses; the host holds poses and snaps between them with a small overshoot, his head bobs on fours and he blinks now and then. Pages change only by `TearAway`: the page rips along a jagged diagonal with a white paper core and the halves fly off over 14 frames, showing the next page beneath.
 
-Paper kit `studio/src/v4/craft.tsx`:
+## Layout
 
-| Component | Props | For |
-|---|---|---|
-| `Kraft` | `color`, `seed` | textured paper ground |
-| `tearClip(progress, seed)` | 0 to 1 | `clipPath` that tears a whole scene away along a jagged diagonal; render the next scene underneath |
-| `PaperHand` | `x`, `y` (fingertip), `rot`, `scale`, `point`, `nails` | hands sliding things in or pointing; rot 80 points right, -80 points left, 160 reaches down from the top |
-| `Leaf` | `x`, `y`, `rot`, `s`, `color` | framing foliage at the bottom edge |
-| `Tape` | `x`, `y`, `w`, `rot` | taped corners on notes and photos |
-| `GraphNote` | `w`, `h`, `rot`, children | torn graph-paper strip for list items |
-| `typed(text, f, at, perChar)` | | typewriter text inside notes |
+The masthead sits at `y` 232 to 340. The headline band is `y` 430 to 640. The host stands bottom left (`x` 250 to 290, feet at `y` 1980, scale 1 to 1.08) on a 980 px sunburst disc centred at (250, 1240), so his head sits at about `y` 1100 to 1500. Props live in the right column (`x` 600 to 1040) in up to three rows at `y` 750, 1100 and 1450, each prop about 70 px above its row with its label 140 px below; the host's pointing arm reaches each row with arm angles of about 112, 92 and 70.
 
-Collage kit `studio/src/v4/kits/collage.tsx`:
+## Components (`studio/src/v4/kits/collage-show.tsx`)
 
 | Component | Props | For |
 |---|---|---|
-| `Suit` | `w`, `cloth` (two colours) | the faceless figure; put a `TV` on its collar |
-| `TV` + `TVText` | `w`, `glitch`; `TVText` `text`, `bg` (auto-sizes) | the head that counts, reacts ("?!", "NO", "SLOW") or shows a pattern |
-| `Pattern` | `word`, `size`, `color`, `outline` | rows of one repeated word, scrolling in opposite directions; fills a TV or the whole frame |
-| `Crowd` | | rows of silhouettes in 3D glasses, the "everyone is watching" ground |
-| `WordStackPhone` | `words` (`{at, word, color}`), `rows`, `enter` | phone over the crowd that stacks one repeated word and swaps it on each spoken item |
-| `RansomWord` | `text`, `size`, `colors` | cut-out letter title (brand name, a key word) |
-| `Megaphone` | `x`, `y` | announcement prop for the payoff |
+| `Page`, `Masthead` | `f`, `seed`; `title`, `kicker` | the cream page and the magazine masthead |
+| `HalftoneDefs`, `Shade` | `d`, `tone`, `opacity` | halftone patterns (render `HalftoneDefs` once) and shading paths |
+| `Host` | `f`, `x`, `y` (feet), `scale`, `poses` (`{at, arm, arm2, hand, face}`) | the recurring presenter; `hand` is `open`, `point` or `thumb`, `face` is `smile`, `grin`, `frown` or `shock` |
+| `SunDisc`, `Burst` | `x`, `y`, `size`, `colors` | the sunburst behind the host or a prop |
+| `Cutout` | `f`, `at`, `x`, `y` (centre), `w`, `h`, `rot`, `seed`, `lift`, children | any prop as a cut-out |
+| `Headline` | `f`, `at`, `y`, `size`, `font`, `color`, `seed` | headline with a settling misprint |
+| `Label` | `f`, `at`, `x`, `y`, `lines`, `color`, `size` | the torn label under a prop |
+| `Stamp` | `f`, `at`, `x`, `y`, `text`, `color` | FINE, BUILT RIGHT |
+| `TearAway` | `f`, `at`, `dur`, `seed`, children | wraps a page and tears it at `at` |
+| `LogoPlate` | `f`, `at`, `x`, `y`, `w` | the Mail Infra logo on a white plate |
+| Props | `EnvelopeArt`, `MailboxArt` (`stuffed`, `flagUp`), `ThermoArt` (`level`, `hot`), `IceBlock`, `PadlockArt` (`open`), `GaugeArt` (`angle`), `SpamBinArt`, `LetterArt`, `MachineArt` (`broken`), `Pinned` | one object per idea |
+
+The kit reuses `arrive`, `jitter`, `onTwos`, `paper`, `rnd` and `tornClip` from `kits/zine.tsx`.
 
 ## Scene grammar
 
-Map every sentence of the script to one scene. Pick from these; each lists its job, its pieces and its timing.
-
-| Scene | Job | Pieces | Timing |
+| Page | Job | Contents | Timing |
 |---|---|---|---|
-| Countdown or hook head | stop the scroll | `Suit` + `TV` with `TVText` changing on each word | one change per word at `t(i)`, 2 frame glitch |
-| Pattern dive | name the problem | `TV` with `Pattern`, hands slide it in, camera scales into the screen until the pattern fills the frame, red label slams the key word | slide 14 f, dive 16 f centred on the problem word |
-| Tear to white | the turn ("not this, but that") | `tearClip` over 12 frames, white page with a headline and one paper object, a stamp | tear starts 5 f before the sentence |
-| Two-weight headline | name the real cause | small grey line plus one huge red word, the figure returns with a reacting TV head, two hands point | big word lands on its own word |
-| Phone over crowd | list the problems fast | `Crowd` + `WordStackPhone`, one item per spoken word | swap exactly at `t(i)` |
-| Fix board | the solution as a list | `RansomWord` title, one `GraphNote` per fix typing in, tape, a check after each, `Megaphone` | note enters 6 f before its word, check 18 f after |
-| Tear to end card | CTA | `tearClip` reversed, shared `EndCard` | at the URL word minus 6 f |
-
-Order for a typical 20 to 26 s reel: hook head, pattern dive, tear to white, two-weight headline, phone over crowd, fix board, end card. Shorter scripts drop the tear or the crowd; list-heavy scripts use two fix boards.
+| Hook | grab attention | the host points at a sunburst sign whose word changes on each count, thumbs up on the last | sign on each count word |
+| Problem | name the pain | sans headline, serif headline in tomato, one big prop (spam bin) with envelopes falling in, the host shocked | headline on its words, host reacts on the pain word |
+| Reveal | it's not X, it's Y | X with a FINE stamp, then Y slapped over it, the host points at Y | stamp on X, Y on its word |
+| Causes | the list | one prop and one tomato label per cause, the host points at each | prop on the cause word, label a few frames later |
+| Fix | the decisive event | the causes page tears away to the same layout in teal: logo plate, BUILT RIGHT stamp, one fix prop and label per row, the host ends with a thumbs up | tear 8 frames before the brand word, each fix on its word |
+| End card | CTA | `EndCard reveal="dissolve" top={420}` | `END_AT = t(<url word>) - 6` |
 
 ## Writing a script for this style
 
-- 35 to 50 words, 6 to 8 sentences. The first two to four words should be countable or punchy ("Three. Two. One. Go.", "Stop.", "Look closer.").
-- One problem word per sentence that can become a pattern, a stack or a stamp (SPAM, BURNED, COLD, ONE DOMAIN).
-- A "not X, but Y" turn suits the tear. Lists of three suit the fix board.
+- 35 to 50 words; a hook line, the problem, one reveal, at most three causes and three fixes, then `mailinfra.co`.
+- Each cause and fix must be a thing a prop can show (one mailbox, a frozen thermometer, an open lock, several mailboxes, a warm thermometer, a gauge).
+- Labels at most two lines of 11 characters; headlines at most 16 characters.
+- No numbers on screen: write counts as words.
 
 ## Variations
 
-- Ground: kraft, sage green, newsprint grey, or white with a single pop colour.
-- The head: TV, a framed portrait, an envelope, a speech bubble; keep it a cut-out with an outline.
-- The crowd scene: swap `Crowd` for a wall of envelopes or a grid of inboxes; keep the stacked word.
-- Fix board: notes on a cork board (change `Kraft` colour to `#B07A4A`), polaroids taped in a row, or a receipt strip.
-- Topics that fit: warm-up schedules, deliverability myths, before and after setups, "three things your domain needs", launch countdowns.
+- A quiz page: the host holds up two cut-outs and one gets the FINE stamp.
+- A letters page: viewer questions on torn letters, the host answers with a prop.
+- A night issue: ink pages with cream type, the host under a spotlight disc.
+- A two-host issue: a second presenter in tomato argues the wrong side.
+- Topics that fit: myths, checklists, "three reasons" lists, before and after setups.
 
 ## Sound
 
-`11-click` (TV channel change, -24 dB), `07-slap` (cut-out lands, -19), `07-tear` (scene tears, -19), `07-rustle` (paper), `06-stamp` (label slams, -19), `14-whoosh` (dive), `12-click` (stack swaps, -24), `05-type` (notes typing), `pop` (checks), `09-ding` (the "right" moment), `05-sting` (end card). Keep sharp clicks at -24 dB or quieter and export with `EXPORT_TP=-2.4`.
+`13-slap` for each count and prop, `07-stamp` on the last count, `07-tear` on every page tear (loudest on the fix page), `14-whoosh` under falling envelopes, `09-thud` for the problem and for Y in the reveal, `06-stamp` for stamps, `11-pop` for fix props, `06-ruler` for the gauge needle, `10-chime` on the final thumbs up, `05-sting` on the end card.
 
 ## Checks
 
-- Every display word at least 84 px, labels at least 60 px, notes at least 56 px.
-- TV text through `TVText` so it never overflows the screen.
-- Hands point with the fingertip at the target; the wrist never covers the figure.
-- Nothing important in the top 250 px or below 1650 px except framing props (leaves, megaphone).
-- One frame from every scene and every tear checked as a still before the full render.
+- Every page: the host and his sunburst visible, the right column filled, no large bare cream.
+- Only the four palette colours plus skin and white.
+- Headlines inside `x` 60 to 1020; labels never cover the prop entirely.
+- Each tear finishes before the first word of the next page lands.
+- The end card dissolve shows no page pieces on top (pages are isolated).
 
 ## Pitfalls
 
-- A full-size SVG pattern rect inside a cut-out shows as a pale box behind the figure; clip it to the shape.
-- A suit drawn as a dome reads as a blob; keep square shoulders, a tie, buttons and a pocket square, and seat the TV on the collar.
-- When a scene tears away, render the next scene first in the DOM and the tearing scene above it with `tearClip`.
-- Sharp click sounds on top of a consonant overshoot the true peak after AAC encoding; see Sound.
+- `HalftoneDefs` must be rendered once in the composition or every shade and cheek disappears.
+- The host's `arm` turns his screen-right arm up from hanging (90 points right, 168 is a thumbs up); `arm2` raises the other arm.
+- `Label` and `Stamp` carry a `zIndex`; `Page` isolates them, so keep every page inside `Page`.
+- Two poses closer than 6 frames never finish their snap.

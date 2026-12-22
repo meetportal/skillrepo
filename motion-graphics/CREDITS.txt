@@ -11,8 +11,14 @@ SOUND EFFECTS (all CC0 1.0)
 - "interface click 001" and "interface confirmation 002", Kenney, https://kenney.nl/assets/interface-sounds
 - "sci computernoise 000", Kenney, https://kenney.nl/assets/sci-fi-sounds
 
+GENERATED AUDIO (reels 66 onward, not CC0)
+- Music beds in studio/public/music/<reel id>/ and effects studio/public/sfx/r6-*.wav are made with ElevenLabs for this project
+- The ElevenLabs terms allow them inside a finished reel but not as separate files, so they are not part of the public repo
+- Make your own: tools/music.py with each reel's music.json, and tools/sfx_gen.py for the effects
+
 VOICE
 - ElevenLabs text to speech, premade voices Laura (reel 01) and Liam (reel 02), model eleven_v4
+- ElevenLabs voices Jade, Brian, Raju, Guddu, Pari, Sanket (reels 66 onward), model eleven_v4; the voice of each reel is in its script.json
 
 FONTS AND ICONS
 - Poppins and Lora, SIL Open Font License 1.1 (studio/public/fonts)

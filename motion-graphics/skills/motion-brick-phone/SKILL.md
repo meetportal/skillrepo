@@ -5,6 +5,8 @@ description: Make voiced retro brick-phone SMS reels (1080x1920, 30 fps) in Remo
 
 # motion-brick-phone
 
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+
 One object, one screen, many worlds. The phone stays in the centre and the message types on its LCD; the energy comes from the background cutting to a new texture on every sentence. A new idea needs new LCD screens and a new order of backgrounds.
 
 Reference build: reel 18, `reels/18-english-brick-phone`, composition `BrickPhone`, code `studio/src/v4/reel18/`. Start a new one with `python3 tools/new_reel.py --from 18 --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README.

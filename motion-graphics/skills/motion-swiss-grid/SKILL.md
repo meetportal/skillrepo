@@ -5,6 +5,8 @@ description: Build a voiced International Typographic Style reel (1080x1920, 30 
 
 # motion-swiss-grid
 
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+
 Reference build: `reels/12-english-swiss-grid` (composition `SwissGrid`, code in `studio/src/v4/reel12/`, entry `entry.ts`). Voice: Brian (English) with `tools/space_vo.py --gap 0.45` (8 sentence pauses, 27.0 s). Cues and shots from `reels/12-english-swiss-grid/cues.py`, sfx from `sfx.py`. Build (machine rules: lock, CONC 2):
 
 ```bash

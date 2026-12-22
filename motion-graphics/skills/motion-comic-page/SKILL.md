@@ -5,6 +5,8 @@ description: Make voiced comic book page reels (1080x1920, 30 fps) in Remotion w
 
 # motion-comic-page
 
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+
 One comic page tells the whole story: each sentence gets a panel, the camera visits the panels in reading order, and the last beat pulls back so the viewer sees the full page at once. New ideas only need new panel contents; the page, camera, hero and lettering stay.
 
 Starter: `studio/src/v4/starter-comic-page/` (composition `ComicPage`, sample Hinglish script in its `script.json`, placeholder word timings in `studio/public/vo/starter-comic-page/words.json`). Start a reel with `python3 tools/new_reel.py --from comic-page --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README. To preview a script before voicing it, run `python3 tools/sample_words.py reels/<id>/script.json --out studio/public/vo/<id>/words.json`, then voice it for real before the render.

@@ -5,6 +5,8 @@ description: Make voiced neon sign reels (1080x1920, 30 fps) in Remotion with no
 
 # motion-neon-sign
 
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+
 The signs are the captions: every line the voice says lights as a tube, the colour of the light tells the mood (pink hook, red problem, blue brand, green result), and breaking tubes are the failure. New ideas need new sign words and shapes; the wall, backplate, flicker, glow, sparks and wall tint stay.
 
 Starter: `studio/src/v4/starter-neon-sign/` (composition `NeonSign`, sample Hinglish script in its `script.json`, placeholder word timings in `studio/public/vo/starter-neon-sign/words.json`). Start a reel with `python3 tools/new_reel.py --from neon-sign --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README. Preview a script before voicing it with `python3 tools/sample_words.py reels/<id>/script.json --out studio/public/vo/<id>/words.json`.

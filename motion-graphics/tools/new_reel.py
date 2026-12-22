@@ -27,7 +27,7 @@ def source_reel(number: str) -> tuple[pathlib.Path, str]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Start a new reel in the style of an existing one")
-    parser.add_argument("--from", dest="src", required=True, help="reference reel number, for example 16, or a starter name: split-flap, comic-page, metro-map, newsprint, weather-map, pixel-quest, sorting-line, launch-film, evidence-board, neon-sign, vital-signs, bento-grid or recipe")
+    parser.add_argument("--from", dest="src", required=True, help="reference reel number, for example 16, or a starter name: bento-grid, clay-stopmotion, comic-page, evidence-board, fable-book, gps-reroute, infinite-zoom, instruction-manual, launch-film, lock-screen, marble-jar, metro-map, neon-sign, newsprint, one-shape, pixel-quest, pocket-pet, receipt-printer, recipe, red-pen, search-bar, shadow-puppets, shell-game, slot-machine, sorting-line, split-flap, sports-broadcast, stained-glass, stock-ticker, tier-list, time-freeze, tower-stack, type-tunnel, vital-signs, warmup-calendar, weather-map, word-guess, xray-scanner")
     parser.add_argument("--id", required=True, help="new reel id, for example 20-english-warmup-collage")
     parser.add_argument("--comp", required=True, help="Remotion composition id, for example WarmupCollage")
     args = parser.parse_args()

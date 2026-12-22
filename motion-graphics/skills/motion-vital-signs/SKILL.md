@@ -5,6 +5,8 @@ description: Make voiced patient monitor reels (1080x1920, 30 fps) in Remotion w
 
 # motion-vital-signs
 
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+
 The heartbeat is the metaphor: the patient is the domain, its pulse is its reputation, the alarms are the mistakes, the flatline is spam, and the shock is the fix. New ideas need a new patient label, new alarms and new fixes; the monitor, trace, heart, status word, alarm rows, charge bar and shock stay.
 
 Starter: `studio/src/v4/starter-vital-signs/` (composition `VitalSigns`, sample English script in its `script.json`, placeholder word timings in `studio/public/vo/starter-vital-signs/words.json`). Start a reel with `python3 tools/new_reel.py --from vital-signs --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README. Preview a script before voicing it with `python3 tools/sample_words.py reels/<id>/script.json --out studio/public/vo/<id>/words.json`.

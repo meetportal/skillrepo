@@ -5,6 +5,8 @@ description: Make voiced top-down paper-craft desk reels (1080x1920, 30 fps) in 
 
 # motion-paper-desk
 
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+
 A desk seen from above, made of paper, where the laptop screen carries the words and the props carry the feeling. New ideas only need new screen content and different props.
 
 Reference build: reel 17, `reels/17-hinglish-paper-desk`, composition `PaperDesk`, code `studio/src/v4/reel17/`. Start a new one with `python3 tools/new_reel.py --from 17 --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README.

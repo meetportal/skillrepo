@@ -5,6 +5,8 @@ description: Make voiced vintage newspaper reels (1080x1920, 30 fps) in Remotion
 
 # motion-newsprint
 
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+
 The page is the caption: the headline says the hook, the pen marks say the problem, and the second edition says the fix. New ideas need new headlines, pictures and lists; the desk, pages, spin, masthead, pen and stamp stay.
 
 Starter: `studio/src/v4/starter-newsprint/` (composition `Newsprint`, sample English script in its `script.json`, placeholder word timings in `studio/public/vo/starter-newsprint/words.json`). Start a reel with `python3 tools/new_reel.py --from newsprint --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README. Preview a script before voicing with `python3 tools/sample_words.py reels/<id>/script.json --out studio/public/vo/<id>/words.json`.

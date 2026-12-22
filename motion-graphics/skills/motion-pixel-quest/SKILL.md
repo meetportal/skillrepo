@@ -5,6 +5,8 @@ description: Make voiced 8-bit side-scroller reels (1080x1920, 30 fps) in Remoti
 
 # motion-pixel-quest
 
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+
 The game is the metaphor: the hero is the email, hearts are reputation, hazards are mistakes, item boxes are fixes and the goal is the inbox. The dialog box carries every caption. The look is an original game: no characters, tiles, sounds or layouts from any real game, and no "?" blocks, pipes, mushrooms or coins.
 
 Starter: `studio/src/v4/starter-pixel-quest/` (composition `PixelQuest`, sample English script in its `script.json`, placeholder word timings in `studio/public/vo/starter-pixel-quest/words.json`). Start a reel with `python3 tools/new_reel.py --from pixel-quest --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README. Preview a script before voicing with `python3 tools/sample_words.py reels/<id>/script.json --out studio/public/vo/<id>/words.json`.

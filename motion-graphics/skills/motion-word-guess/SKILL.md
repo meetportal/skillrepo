@@ -1,0 +1,99 @@
+---
+name: motion-word-guess
+description: Make voiced five letter guessing game reels (1080x1920, 30 fps) in Remotion with no footage, for any topic. A generic, unbranded daily word puzzle in a dark navy theme: a title bar, a clue card that asks the question, a grid of five column tiles and an on-screen keyboard. The wrong guess types itself letter by letter on the voice (SPAM), flips grey with a red X tile, shakes and shows "Wrong answer"; the clue card turns into lit hint cards for each fix while the matching keys glow; the right guess (INBOX) types, flips green tile by tile, jumps and bursts into confetti, and the card reads "Solved by Mail Infra". Use for play-along hooks, "guess the answer" myths, wrong word versus right word stories, in English or Hinglish.
+---
+
+# motion-word-guess
+
+> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+
+The puzzle makes the viewer play along: the clue is the question they already have, the first guess is the answer they fear, the hints are the fix, and the all-green row is the payoff they can see coming a beat before it lands. New ideas need a new clue, a new wrong word, new hints and a new five letter answer; the bar, clue card, tiles, keyboard, toast and confetti stay.
+
+Starter: `studio/src/v4/starter-word-guess/` (composition `WordGuess`, sample English script in its `script.json`, placeholder word timings in `studio/public/vo/starter-word-guess/words.json`). Start a reel with `python3 tools/new_reel.py --from word-guess --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README. Preview a script before voicing it with `python3 tools/sample_words.py reels/<id>/script.json --out studio/public/vo/<id>/words.json`.
+
+Example reel: `reels/45-english-word-guess/` (code in `studio/src/v4/reel45`), voiced from the starter's sample script. The decisive event, the INBOX row flipping green, runs from frame 563 to 599, then the row jumps and the confetti starts at 599.
+
+## Design system
+
+| Token | Value | Use |
+|---|---|---|
+| Board | `BG` `#0E1322` under a navy gradient, a slow blue glow and a faint dot grid | background; `glowAmt` adds a green bloom on the win |
+| Empty tile | `EMPTY` `#2B3245` 5 px border, radius 14 | unplayed tiles; the next tile to type blinks amber |
+| Typed tile | `TYPED` `#5B6680` border | a letter typed but not checked |
+| Grey | `GREY` `#3A4050` | letters not in the answer |
+| Yellow | `YELLOW` `#E2B33C` | hints: the hint card border, bulbs and glowing keys |
+| Green | `GREEN` `#2FB36F` | letters in the right place, the Solved toast |
+| Red | `RED` `#E5434F` | the X tile and the Wrong answer toast |
+| Keys | `KEY` `#5A6378` | keyboard keys, recoloured after each flip |
+
+- The palette is deliberately not the well known game's colours: navy instead of black and its own green and amber. No game name, logo or share grid.
+- Type: Poppins. Title 58 px ExtraBold, clue 62 px ExtraBold on two lines (use `\n`), hint cards 60 px, tile letters 100 px (0.58 of the 172 px tile), keys 46 px, toasts 60 px ExtraBold.
+- Motion: a typed tile pops 12 percent over 7 frames with a key press bubble; tiles flip on X over 12 frames, 5 to 6 frames apart, the colour switching at the halfway point; a wrong row shakes for 16 frames; a winning row jumps 46 px tile by tile 4 frames apart; the clue card flips on X in 12 frames when it changes; bulbs and hint keys pop with a back-out; confetti falls with gravity for about 80 frames; the camera (`gameCam`) pushes to 1.05 on each guess.
+
+## Layout
+
+Screen coordinates. Title bar `y` 236 to 326, clue card `y` 348 to 524 (`x` 60 to 1020), grid from `y` 548 with three rows of 172 px tiles and 14 px gaps (916 px wide, ending near 1092), toasts at `y` 1112 between the grid and the keyboard, keyboard from `y` 1236 (three rows of 120 px keys, ending near 1620). The camera pushes toward the active row (focus `y` 820 for the first, 900 for the second) and never past 1.05, so the keyboard stays inside the frame.
+
+## Components (`studio/src/v4/kits/word-guess.tsx`)
+
+| Component | Props | For |
+|---|---|---|
+| `Board` | `f`, `glow`, `glowAmt` | background |
+| `TopBar` | `title`, `y` | the title with menu, help and stats glyphs (decoration) |
+| `ClueCard` | `f`, `items` (`{at, text, hint, brand}`), `bulbs` (frames), `y`, `h` | the question, then hint cards with a bulb, then the brand line |
+| `Grid` | `y`, `rows` (nodes), `total`, `size`, `gap` | the board; missing rows render empty |
+| `GuessRow` | `f`, `letters` (`{at, ch}`), `colors`, `marks`, `flipAt`, `step`, `flipDur`, `shakeAt`, `winAt`, `cursorAt`, `cursorUntil`, `size` | one guess: types, flips, shakes or jumps; `marks` puts an X on a tile with no letter |
+| `Tile` | `ch`, `fill`, `border`, `size`, `pop`, `rot`, `lift`, `mark` | a single tile for custom layouts |
+| `Keyboard` | `f`, `y`, `presses` (`{at, ch}`), `marks` (`{at, ch, color}`), `glow` (`{at, ch}`) | key presses, recoloured keys, glowing hint keys |
+| `Toast` | `f`, `items` (`{at, text, tone, outAt}`), `y` | Wrong answer, Solved |
+| `Confetti` | `f`, `at`, `count`, `colors` | the win burst |
+| `gameCam` | `f`, `shots` (`{at, s, x, y}`) | camera transform (origin `0 0`) |
+
+## Scene grammar
+
+| Scene | Job | Screen | Timing |
+|---|---|---|---|
+| Hook | the question | the empty board, clue card already showing the question, the first tile blinking | first word |
+| Wrong guess | the fear | each letter typed on its spoken letter with a key press | one letter per word |
+| Wrong | rejection | flips to grey, the spare tile flips red with an X, row shakes, Wrong answer toast, keys go grey | on "wrong" |
+| Try again | the turn | clue card flips to "Try again" with three unlit bulbs, cursor moves to the next row | on "try again" |
+| Hints | the fix | one hint card per fix word, a bulb lights, the answer's keys glow amber | each hint on its word |
+| Right guess | the answer | letters typed on their spoken letters, using the glowing keys | one letter per word |
+| Solved | decisive event | the row flips green tile by tile, jumps, confetti, Solved toast, green bloom | flips start on the answer word |
+| Brand | sign-off | clue card flips to "Solved by Mail Infra" | on "Mail Infra" |
+| End card | CTA | `EndCard reveal="dissolve" top={420}` | at the URL word |
+
+## Writing a script for this style
+
+- 30 to 40 words in puzzle words: today's puzzle, guess, wrong answer, try again, hint, solved.
+- Spell both words letter by letter in the voice ("S. P. A. M.") so each tile lands on its letter.
+- The answer has exactly five letters; the wrong word can be four or five (a four letter word leaves the fifth tile for the red X).
+- Clue text at most two lines of 16 characters; hint cards at most 18 characters.
+- No numbers, no streaks, no "guess 2 of 6" counters.
+
+## Variations
+
+- Three guesses: SPAM, then BOUNCE trimmed to five letters, then INBOX, with one yellow letter on the middle guess.
+- A light theme: cream board, white tiles, the same green and amber.
+- A Hinglish clue card with the five letter answer kept in English.
+- A versus board: two grids side by side for "one domain" and "Mail Infra" guesses.
+- Topics that fit: deliverability, myths with a one word answer, product names, onboarding quizzes.
+
+## Sound
+
+`05-pop` as the board appears, `12-click` for each typed letter, `09-flip` for each tile flip, `09-buzzer` and `10-error` for the wrong row, `06-flip` for each clue card turn, `09-ding` for each hint, `10-chime` plus `11-pop` on the win, `05-pop` for the brand card, `14-whoosh` and `05-sting` on the end card.
+
+## Checks
+
+- Each tile appears on its spoken letter, never before; the keyboard press matches the tile.
+- No game name, logo or share-result grid; the colours stay navy, `GREEN` and `YELLOW` from the kit.
+- Every hint card text matches the voice at that moment.
+- Text on the clue card never wraps to a third line.
+- The win row has landed and jumped before the end card dissolves (at least 30 frames of hold).
+
+## Pitfalls
+
+- `GuessRow` flips tile `i` at `flipAt + i * step`; keyboard `marks` must use the same `step` or keys recolour before their tile turns.
+- A tile without a letter needs both a colour and a `marks` entry, or it flips to an empty coloured square.
+- `ClueCard` hides its face at the flip midpoint, so a still taken six frames after a change shows the card edge-on; pick stills a few frames later.
+- Hint `glow` keys keep their amber ring after they turn green; that is intended, but remove it if a variation recolours keys yellow on a flip.
