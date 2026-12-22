@@ -1,0 +1,182 @@
+[
+ {
+  "text": "Your",
+  "start": 0.0,
+  "end": 0.16
+ },
+ {
+  "text": "inbox",
+  "start": 0.32,
+  "end": 0.8
+ },
+ {
+  "text": "should",
+  "start": 0.96,
+  "end": 1.2
+ },
+ {
+  "text": "let",
+  "start": 1.28,
+  "end": 1.36
+ },
+ {
+  "text": "the",
+  "start": 1.44,
+  "end": 1.52
+ },
+ {
+  "text": "light",
+  "start": 1.6,
+  "end": 1.76
+ },
+ {
+  "text": "in.",
+  "start": 1.84,
+  "end": 2.28
+ },
+ {
+  "text": "But",
+  "start": 2.76,
+  "end": 2.84
+ },
+ {
+  "text": "one",
+  "start": 3.0,
+  "end": 3.08
+ },
+ {
+  "text": "domain,",
+  "start": 3.16,
+  "end": 3.96
+ },
+ {
+  "text": "no",
+  "start": 4.04,
+  "end": 4.2
+ },
+ {
+  "text": "warm-up",
+  "start": 4.28,
+  "end": 4.68
+ },
+ {
+  "text": "and",
+  "start": 4.76,
+  "end": 4.92
+ },
+ {
+  "text": "no",
+  "start": 5.08,
+  "end": 5.24
+ },
+ {
+  "text": "limits",
+  "start": 5.32,
+  "end": 5.64
+ },
+ {
+  "text": "block",
+  "start": 5.72,
+  "end": 5.96
+ },
+ {
+  "text": "it",
+  "start": 6.0,
+  "end": 6.04
+ },
+ {
+  "text": "out.",
+  "start": 6.12,
+  "end": 6.44
+ },
+ {
+  "text": "Spam.",
+  "start": 7.12,
+  "end": 7.68
+ },
+ {
+  "text": "Bounced.",
+  "start": 8.36,
+  "end": 9.0
+ },
+ {
+  "text": "Blocked.",
+  "start": 9.44,
+  "end": 10.12
+ },
+ {
+  "text": "Clear",
+  "start": 10.6,
+  "end": 10.84
+ },
+ {
+  "text": "the",
+  "start": 10.88,
+  "end": 10.92
+ },
+ {
+  "text": "blocks,",
+  "start": 11.0,
+  "end": 11.48
+ },
+ {
+  "text": "and",
+  "start": 11.56,
+  "end": 11.64
+ },
+ {
+  "text": "the",
+  "start": 11.68,
+  "end": 11.72
+ },
+ {
+  "text": "light",
+  "start": 11.8,
+  "end": 11.96
+ },
+ {
+  "text": "returns:",
+  "start": 12.04,
+  "end": 13.0
+ },
+ {
+  "text": "separate",
+  "start": 13.44,
+  "end": 13.76
+ },
+ {
+  "text": "domains,",
+  "start": 14.08,
+  "end": 14.64
+ },
+ {
+  "text": "warm-up,",
+  "start": 14.76,
+  "end": 15.36
+ },
+ {
+  "text": "safe",
+  "start": 15.44,
+  "end": 15.68
+ },
+ {
+  "text": "limits.",
+  "start": 15.88,
+  "end": 16.32
+ },
+ {
+  "text": "Mail",
+  "start": 16.84,
+  "end": 17.08
+ },
+ {
+  "text": "Infra.",
+  "start": 17.16,
+  "end": 17.96
+ },
+ {
+  "text": "mailinfra.co",
+  "start": 18.36,
+  "end": 19.76
+ }
+]
