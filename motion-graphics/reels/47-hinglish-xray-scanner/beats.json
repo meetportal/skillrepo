@@ -1,0 +1,35 @@
+{
+ "end_len": 132,
+ "shots": [
+  {"id": "1_case_on_belt", "word": 0, "offset": -6},
+  {"id": "2_scan_reveal", "word": 6, "offset": -6},
+  {"id": "3_items_flagged", "word": 12, "offset": -6},
+  {"id": "4_alert", "word": 21, "offset": -6},
+  {"id": "5_mail_infra_case", "word": 22, "offset": -6},
+  {"id": "6_items_cleared", "word": 29, "offset": -6},
+  {"id": "7_clear", "word": 35, "offset": -6},
+  {"id": "8_inbox_ready", "word": 36, "offset": -6},
+  {"id": "end", "word": 40, "offset": -6}
+ ],
+ "cues": [
+  {"word": 0, "offset": 0, "name": "15-whir-short", "db": -26},
+  {"word": 6, "offset": 0, "name": "15-whir", "db": -26},
+  {"word": 9, "offset": 0, "name": "15-sweep", "db": -26},
+  {"word": 12, "offset": 0, "name": "14-buzz", "db": -24},
+  {"word": 16, "offset": 0, "name": "14-buzz", "db": -24},
+  {"word": 19, "offset": 0, "name": "14-buzz", "db": -24},
+  {"word": 21, "offset": 0, "name": "09-buzzer", "db": -19},
+  {"word": 21, "offset": 2, "name": "14-hit", "db": -22},
+  {"word": 22, "offset": -4, "name": "15-whir-short", "db": -26},
+  {"word": 27, "offset": 0, "name": "15-sweep", "db": -26},
+  {"word": 29, "offset": 0, "name": "10-green", "db": -24},
+  {"word": 31, "offset": 0, "name": "10-green", "db": -24},
+  {"word": 33, "offset": 0, "name": "10-green", "db": -24},
+  {"word": 35, "offset": 0, "name": "07-stamp", "db": -21},
+  {"word": 35, "offset": 3, "name": "10-chime", "db": -23},
+  {"word": 36, "offset": 0, "name": "15-whir-short", "db": -26},
+  {"word": 36, "offset": 6, "name": "11-bell", "db": -23},
+  {"word": 40, "offset": -20, "name": "14-whoosh", "db": -24},
+  {"word": 40, "offset": 40, "name": "05-sting", "db": -19}
+ ]
+}

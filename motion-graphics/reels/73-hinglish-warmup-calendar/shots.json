@@ -1,0 +1,80 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 119,
+  "what": "Dark gym, one lamp, Pehla din painted on the brick: a small New inbox machine strains under a bar packed with envelope plates while three more slam on."
+ },
+ {
+  "id": "no",
+  "from": 120,
+  "to": 194,
+  "what": "Close on the New inbox panel shaking its head, then a push in as the voice names it."
+ },
+ {
+  "id": "day-one",
+  "from": 195,
+  "to": 224,
+  "what": "Low angle back on Pehla din: the machine tries the lift again and sinks."
+ },
+ {
+  "id": "whole-list",
+  "from": 225,
+  "to": 299,
+  "what": "Close on the end of the bar: plates tagged Poori list slam on with each word and the bar sags."
+ },
+ {
+  "id": "crash",
+  "from": 300,
+  "to": 353,
+  "what": "The bar drops, hits the platform, envelopes scatter, the panel goes red and SPAM stamps the floor."
+ },
+ {
+  "id": "warm-up",
+  "from": 354,
+  "to": 539,
+  "what": "Wall chart of empty tick boxes: every tick slides one envelope plate on each side and raises the bar a step."
+ },
+ {
+  "id": "domains",
+  "from": 540,
+  "to": 638,
+  "what": "A dumbbell rack fills row by row, one row for each sending domain."
+ },
+ {
+  "id": "main-domain",
+  "from": 639,
+  "to": 704,
+  "what": "The willowrig.co plate hangs alone on the wall and a red Haath mat lagao sign swings down under it."
+ },
+ {
+  "id": "weeks",
+  "from": 705,
+  "to": 758,
+  "what": "The chart fills completely above a full, level bar."
+ },
+ {
+  "id": "same-email",
+  "from": 759,
+  "to": 794,
+  "what": "The same close-up as the overload, now steady: the Poori list plate slides on in green."
+ },
+ {
+  "id": "lift",
+  "from": 795,
+  "to": 857,
+  "what": "A clean lift to lockout, the panel turns to a green Inbox and three replies land on the wall."
+ },
+ {
+  "id": "fix",
+  "from": 858,
+  "to": 944,
+  "what": "The gym wall screen is Mailinfra: three sending domains Healthy, Warm-up switches on and the machine starts doing reps by itself."
+ },
+ {
+  "id": "offer",
+  "from": 945,
+  "to": 1140,
+  "what": "The same screen becomes Free mein start karo, mailinfra.co, Paise tab, jab kaam kare, while the reps continue below."
+ }
+]

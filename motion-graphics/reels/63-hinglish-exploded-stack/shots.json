@@ -1,0 +1,62 @@
+[
+ {
+  "id": "1_hook_closed_unit",
+  "from": 0,
+  "to": 91,
+  "what": "1_hook_closed_unit"
+ },
+ {
+  "id": "2_explode_inside_out",
+  "from": 91,
+  "to": 121,
+  "what": "2_explode_inside_out"
+ },
+ {
+  "id": "3_label_domains",
+  "from": 121,
+  "to": 176,
+  "what": "3_label_domains"
+ },
+ {
+  "id": "4_label_inboxes",
+  "from": 176,
+  "to": 256,
+  "what": "4_label_inboxes"
+ },
+ {
+  "id": "5_label_auth",
+  "from": 256,
+  "to": 390,
+  "what": "5_label_auth"
+ },
+ {
+  "id": "6_label_limit",
+  "from": 390,
+  "to": 513,
+  "what": "6_label_limit"
+ },
+ {
+  "id": "7_label_mail_infra",
+  "from": 513,
+  "to": 559,
+  "what": "7_label_mail_infra"
+ },
+ {
+  "id": "8_reassemble",
+  "from": 559,
+  "to": 607,
+  "what": "8_reassemble"
+ },
+ {
+  "id": "9_safe_domains",
+  "from": 607,
+  "to": 685,
+  "what": "9_safe_domains"
+ },
+ {
+  "id": "end",
+  "from": 685,
+  "to": 817,
+  "what": "end"
+ }
+]

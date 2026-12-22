@@ -1,0 +1,15 @@
+{
+ "title": "ClayStopmotion (english)",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian (ElevenLabs premade)",
+ "language_code": "en",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.3,
+  "speed": 1.0
+ },
+ "model_id": "eleven_v4",
+ "script": "Meet Pip, a little clay email. Every morning, Pip leaves the same crowded domain, and every day: spam. So Mail Infra built Pip new homes: separate domains, a gentle warm-up, safe limits. Now Pip lands in the inbox. mailinfra.co=mailinfra_dot_co."
+}

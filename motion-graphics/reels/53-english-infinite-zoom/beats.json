@@ -1,0 +1,38 @@
+{
+ "end_len": 132,
+ "shots": [
+  {"id": "1_email", "word": 0, "offset": -6},
+  {"id": "2_spam_folder", "word": 5, "offset": -6},
+  {"id": "3_domain", "word": 11, "offset": -6},
+  {"id": "4_shared_server", "word": 15, "offset": -6},
+  {"id": "5_zoom_out_burning", "word": 20, "offset": -4},
+  {"id": "6_back_in_mail_infra", "word": 27, "offset": -6},
+  {"id": "7_separate_warmup_limits", "word": 34, "offset": -6},
+  {"id": "8_dive_to_inbox", "word": 38, "offset": 0},
+  {"id": "end", "word": 40, "offset": -6}
+ ],
+ "cues": [
+  {"word": 0, "offset": -4, "name": "15-whir-short", "db": -26},
+  {"word": 5, "offset": -6, "name": "14-whoosh", "db": -26},
+  {"word": 9, "offset": 0, "name": "10-spam", "db": -24},
+  {"word": 11, "offset": -6, "name": "14-whoosh", "db": -26},
+  {"word": 15, "offset": -6, "name": "15-whoosh", "db": -25},
+  {"word": 17, "offset": 0, "name": "10-rack", "db": -26},
+  {"word": 20, "offset": -4, "name": "14-suck", "db": -22},
+  {"word": 20, "offset": 8, "name": "07-fire", "db": -19},
+  {"word": 20, "offset": 12, "name": "14-hit", "db": -20},
+  {"word": 24, "offset": 0, "name": "05-pop", "db": -26},
+  {"word": 27, "offset": 0, "name": "13-eraser", "db": -26},
+  {"word": 28, "offset": 0, "name": "06-slide", "db": -25},
+  {"word": 28, "offset": 6, "name": "15-whoosh", "db": -26},
+  {"word": 31, "offset": 0, "name": "05-chip", "db": -24},
+  {"word": 33, "offset": 0, "name": "08-lock", "db": -24},
+  {"word": 34, "offset": 4, "name": "06-slide", "db": -24},
+  {"word": 36, "offset": 0, "name": "10-swell", "db": -26},
+  {"word": 37, "offset": 0, "name": "15-click", "db": -24},
+  {"word": 38, "offset": 0, "name": "11-whoosh", "db": -22},
+  {"word": 39, "offset": 0, "name": "10-green", "db": -21},
+  {"word": 40, "offset": -20, "name": "14-whoosh", "db": -24},
+  {"word": 40, "offset": 40, "name": "05-sting", "db": -19}
+ ]
+}

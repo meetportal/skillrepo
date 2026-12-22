@@ -1,0 +1,41 @@
+{
+ "end_len": 132,
+ "shots": [
+  {"id": "1_hook_ball", "word": 0, "offset": -6},
+  {"id": "2_one_cup", "word": 6, "offset": -6},
+  {"id": "3_shuffle", "word": 13, "offset": -6},
+  {"id": "4_burned_lift", "word": 17, "offset": -6},
+  {"id": "5_more_cups", "word": 19, "offset": -6},
+  {"id": "6_lose_one", "word": 27, "offset": -6},
+  {"id": "7_others_deliver", "word": 29, "offset": -6},
+  {"id": "8_warm_limits", "word": 33, "offset": -6},
+  {"id": "9_mail_infra_plays", "word": 38, "offset": -6},
+  {"id": "end", "word": 43, "offset": -6}
+ ],
+ "cues": [
+  {"word": 0, "offset": 0, "name": "11-plop", "db": -26},
+  {"word": 8, "offset": 2, "name": "15-thunk", "db": -24},
+  {"word": 11, "offset": 0, "name": "13-slap", "db": -26},
+  {"word": 13, "offset": 2, "name": "06-slide", "db": -24},
+  {"word": 13, "offset": 13, "name": "06-slide", "db": -26},
+  {"word": 14, "offset": 2, "name": "06-slide", "db": -24},
+  {"word": 14, "offset": 12, "name": "06-slide", "db": -26},
+  {"word": 17, "offset": 0, "name": "07-fire", "db": -22},
+  {"word": 17, "offset": 2, "name": "09-thud", "db": -24},
+  {"word": 18, "offset": 0, "name": "07-stamp", "db": -20},
+  {"word": 19, "offset": -4, "name": "14-whoosh", "db": -26},
+  {"word": 19, "offset": 4, "name": "11-plop", "db": -26},
+  {"word": 24, "offset": 0, "name": "15-thunk", "db": -24},
+  {"word": 26, "offset": 4, "name": "06-slide", "db": -26},
+  {"word": 27, "offset": 4, "name": "07-fire", "db": -24},
+  {"word": 30, "offset": 0, "name": "11-pop", "db": -24},
+  {"word": 31, "offset": 0, "name": "11-pop", "db": -24},
+  {"word": 32, "offset": 0, "name": "11-pop", "db": -24},
+  {"word": 33, "offset": 0, "name": "10-swell", "db": -26},
+  {"word": 36, "offset": 0, "name": "13-marker", "db": -26},
+  {"word": 38, "offset": 0, "name": "10-chime", "db": -22},
+  {"word": 40, "offset": 0, "name": "11-plop", "db": -26},
+  {"word": 43, "offset": -20, "name": "14-whoosh", "db": -24},
+  {"word": 43, "offset": 40, "name": "05-sting", "db": -19}
+ ]
+}

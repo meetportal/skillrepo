@@ -1,0 +1,70 @@
+{
+ "title": "Red pen, nothing wrong with the copy",
+ "language": "english",
+ "voice_id": "g7LVvkPWALzPxOQbF6OE",
+ "voice_name": "Jade",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 2,
+ "lines": [
+  {
+   "text": "Okay. Somebody asked me to fix their cold email.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "Subject line... that's good, actually.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "First sentence? Short. Personal. Fine.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "The ask? One question. Perfect.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "So why is nobody replying?",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Oh. There it is.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "The From line.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "You sent this from your main domain. The one your invoices go out from.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "Cross that out.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Give cold email its own domain. Warm it up first. Keep the pace safe.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Now the same email, word for word, actually gets read.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Mailinfra=Mail_Infra handles the setup.",
+   "gap_after": 0.25
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0
+  }
+ ]
+}

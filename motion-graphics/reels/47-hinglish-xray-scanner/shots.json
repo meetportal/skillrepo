@@ -1,0 +1,56 @@
+[
+ {
+  "id": "1_case_on_belt",
+  "from": 0,
+  "to": 70,
+  "what": "1_case_on_belt"
+ },
+ {
+  "id": "2_scan_reveal",
+  "from": 70,
+  "to": 161,
+  "what": "2_scan_reveal"
+ },
+ {
+  "id": "3_items_flagged",
+  "from": 161,
+  "to": 277,
+  "what": "3_items_flagged"
+ },
+ {
+  "id": "4_alert",
+  "from": 277,
+  "to": 317,
+  "what": "4_alert"
+ },
+ {
+  "id": "5_mail_infra_case",
+  "from": 317,
+  "to": 398,
+  "what": "5_mail_infra_case"
+ },
+ {
+  "id": "6_items_cleared",
+  "from": 398,
+  "to": 499,
+  "what": "6_items_cleared"
+ },
+ {
+  "id": "7_clear",
+  "from": 499,
+  "to": 532,
+  "what": "7_clear"
+ },
+ {
+  "id": "8_inbox_ready",
+  "from": 532,
+  "to": 593,
+  "what": "8_inbox_ready"
+ },
+ {
+  "id": "end",
+  "from": 593,
+  "to": 725,
+  "what": "end"
+ }
+]

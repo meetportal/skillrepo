@@ -1,0 +1,56 @@
+[
+ {
+  "id": "1_action_freeze",
+  "from": 0,
+  "to": 40,
+  "what": "1_action_freeze"
+ },
+ {
+  "id": "2_split_second",
+  "from": 40,
+  "to": 144,
+  "what": "2_split_second"
+ },
+ {
+  "id": "3_look_closer_orbit",
+  "from": 144,
+  "to": 186,
+  "what": "3_look_closer_orbit"
+ },
+ {
+  "id": "4_causes_labelled",
+  "from": 186,
+  "to": 288,
+  "what": "4_causes_labelled"
+ },
+ {
+  "id": "5_thats_why",
+  "from": 288,
+  "to": 334,
+  "what": "5_thats_why"
+ },
+ {
+  "id": "6_rewind",
+  "from": 334,
+  "to": 368,
+  "what": "6_rewind"
+ },
+ {
+  "id": "7_mail_infra_setup",
+  "from": 368,
+  "to": 536,
+  "what": "7_mail_infra_setup"
+ },
+ {
+  "id": "8_play_into_inbox",
+  "from": 536,
+  "to": 623,
+  "what": "8_play_into_inbox"
+ },
+ {
+  "id": "end",
+  "from": 623,
+  "to": 755,
+  "what": "end"
+ }
+]

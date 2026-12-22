@@ -1,0 +1,80 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 33,
+  "what": "Dusk lock screen at Five: solid red Marked as spam and two Delivery failed cards; on the first word the clock snaps to Nine and the light and cards rewind."
+ },
+ {
+  "id": "send",
+  "from": 34,
+  "to": 116,
+  "what": "Tuesday morning: the campaign card from sam@willowrig.co, Send pressed, Sent."
+ },
+ {
+  "id": "one-reply",
+  "from": 117,
+  "to": 231,
+  "what": "The campaign folds up, Priya Nair replies, the clock reaches Ten, then Noon."
+ },
+ {
+  "id": "failures",
+  "from": 232,
+  "to": 365,
+  "what": "Red cards land on each phrase with a haptic buzz and bury the reply while the light turns to ember dusk."
+ },
+ {
+  "id": "sleep",
+  "from": 366,
+  "to": 446,
+  "what": "The screen goes to sleep; the warning line is set word by word on the dark screen."
+ },
+ {
+  "id": "invoice",
+  "from": 447,
+  "to": 536,
+  "what": "The screen wakes on one message from a client, then a red In spam strip unfolds under it."
+ },
+ {
+  "id": "source",
+  "from": 537,
+  "to": 665,
+  "what": "Campaign, invoice and team email collapse into one red card, willowrig.co; a thumb swipes it away."
+ },
+ {
+  "id": "rewind",
+  "from": 666,
+  "to": 707,
+  "what": "The clock runs backward to Nine at hero size while the sun and shadows rewind to morning."
+ },
+ {
+  "id": "fix",
+  "from": 708,
+  "to": 884,
+  "what": "The Mailinfra panel: three sending domains Healthy, warm-up switched on, pace Safe."
+ },
+ {
+  "id": "send-again",
+  "from": 885,
+  "to": 945,
+  "what": "Hard cut to the same campaign card, now from trywillowrig.com, Send pressed."
+ },
+ {
+  "id": "replies",
+  "from": 946,
+  "to": 1064,
+  "what": "Daniel, Arjun and Maya, the three who failed before, reply one after another."
+ },
+ {
+  "id": "paid",
+  "from": 1065,
+  "to": 1136,
+  "what": "The same client message in golden light, with a green Paid strip where the red one was."
+ },
+ {
+  "id": "offer",
+  "from": 1137,
+  "to": 1408,
+  "what": "A Mailinfra notification lands and expands to Start free, mailinfra.co, Only pay when it works."
+ }
+]

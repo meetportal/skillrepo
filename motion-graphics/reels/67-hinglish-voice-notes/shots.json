@@ -1,0 +1,80 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 41,
+  "what": "Riya's two no-reply messages, Kabir recording"
+ },
+ {
+  "id": "note-1",
+  "from": 42,
+  "to": 182,
+  "what": "note 1: emails going to spam"
+ },
+ {
+  "id": "reply-1",
+  "from": 183,
+  "to": 280,
+  "what": "keyboard up, Riya sends 'spam?? copy toh solid thi', keyboard down"
+ },
+ {
+  "id": "note-2-3",
+  "from": 281,
+  "to": 556,
+  "what": "notes 2 and 3: the main domain and its reputation"
+ },
+ {
+  "id": "reply-2",
+  "from": 557,
+  "to": 641,
+  "what": "Riya sends 'toh ab kya karun'"
+ },
+ {
+  "id": "note-4",
+  "from": 642,
+  "to": 674,
+  "what": "note 4 starts, Kabir sends 'mera setup'"
+ },
+ {
+  "id": "setup",
+  "from": 675,
+  "to": 891,
+  "what": "Mailinfra screenshot, domains, warm-up and Healthy circled as he names them"
+ },
+ {
+  "id": "note-5",
+  "from": 892,
+  "to": 1027,
+  "what": "note 5: Mailinfra sets it up, checks underlined"
+ },
+ {
+  "id": "thursday",
+  "from": 1028,
+  "to": 1100,
+  "what": "Thursday: Riya's reply screenshot and 'BHAI REPLY AAYA'"
+ },
+ {
+  "id": "note-6",
+  "from": 1101,
+  "to": 1164,
+  "what": "note 6: 'Haha, bola tha na!'"
+ },
+ {
+  "id": "cta",
+  "from": 1165,
+  "to": 1220,
+  "what": "link card lands on 'Free mein start kar', heart on the note"
+ },
+ {
+  "id": "thanks",
+  "from": 1221,
+  "to": 1280,
+  "what": "Riya types and sends 'thank you!!', keyboard down"
+ },
+ {
+  "id": "payoff",
+  "from": 1281,
+  "to": 1349,
+  "what": "chat settled, link card large and central, hold"
+ }
+]

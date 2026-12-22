@@ -1,0 +1,10 @@
+{
+  "title": "Paper zine (Hinglish)",
+  "language": "hinglish",
+  "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+  "voice_name": "Bella (ElevenLabs premade)",
+  "model_id": "eleven_v4",
+  "language_code": "hi",
+  "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.35, "speed": 1.0},
+  "script": "Ek=एक domain=डोमेन se=से saari=सारी sending?=सेंडिंग? Yahi=यही galti=गलती hai.=है। Domain=डोमेन jal=जल jaata=जाता hai,=है, emails=ईमेल्स spam=स्पैम mein.=में। Mail Infra alag=अलग alag=अलग domains leta=लेता hai,=है, har=हर inbox warm karta=करता hai,=है, SPF, DKIM, DMARC set karta=करता hai,=है, aur=और safe limit pe=पे bhejta=भेजता hai.=है। Safe domains. Scalable sending. mailinfra.co=mailinfra_dot_co."
+}

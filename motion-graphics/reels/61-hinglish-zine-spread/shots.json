@@ -1,0 +1,62 @@
+[
+ {
+  "id": "1_hook_ek_domain",
+  "from": 0,
+  "to": 71,
+  "what": "1_hook_ek_domain"
+ },
+ {
+  "id": "2_yahi_galti",
+  "from": 71,
+  "to": 124,
+  "what": "2_yahi_galti"
+ },
+ {
+  "id": "3_burn_spam",
+  "from": 124,
+  "to": 239,
+  "what": "3_burn_spam"
+ },
+ {
+  "id": "4_mail_infra_domains",
+  "from": 239,
+  "to": 317,
+  "what": "4_mail_infra_domains"
+ },
+ {
+  "id": "5_warm_inboxes",
+  "from": 317,
+  "to": 377,
+  "what": "5_warm_inboxes"
+ },
+ {
+  "id": "6_spf_dkim_dmarc",
+  "from": 377,
+  "to": 482,
+  "what": "6_spf_dkim_dmarc"
+ },
+ {
+  "id": "7_safe_limit",
+  "from": 482,
+  "to": 553,
+  "what": "7_safe_limit"
+ },
+ {
+  "id": "8_final_spread",
+  "from": 553,
+  "to": 633,
+  "what": "8_final_spread"
+ },
+ {
+  "id": "9_zine_reveal",
+  "from": 633,
+  "to": 658,
+  "what": "9_zine_reveal"
+ },
+ {
+  "id": "end",
+  "from": 658,
+  "to": 790,
+  "what": "end"
+ }
+]

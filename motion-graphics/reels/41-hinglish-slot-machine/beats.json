@@ -1,0 +1,38 @@
+{
+ "end_len": 132,
+ "shots": [
+  {"id": "1_hook_feed", "word": 0, "offset": -6},
+  {"id": "2_gamble", "word": 5, "offset": -6},
+  {"id": "3_three_pulls", "word": 9, "offset": -6},
+  {"id": "4_rebuild", "word": 18, "offset": -6},
+  {"id": "5_fix_reels", "word": 25, "offset": -6},
+  {"id": "6_jackpot", "word": 31, "offset": -6},
+  {"id": "end", "word": 34, "offset": -6}
+ ],
+ "cues": [
+  {"word": 2, "offset": 0, "name": "05-chip", "db": -26},
+  {"word": 3, "offset": 0, "name": "05-chip", "db": -26},
+  {"word": 7, "offset": 0, "name": "11-bell", "db": -24},
+  {"word": 10, "offset": 0, "name": "15-clunk", "db": -22},
+  {"word": 10, "offset": 4, "name": "15-whir-short", "db": -24},
+  {"word": 11, "offset": 0, "name": "09-buzzer", "db": -21},
+  {"word": 12, "offset": 0, "name": "15-clunk", "db": -22},
+  {"word": 12, "offset": 4, "name": "15-whir-short", "db": -24},
+  {"word": 14, "offset": 0, "name": "09-buzzer", "db": -21},
+  {"word": 15, "offset": 0, "name": "15-clunk", "db": -22},
+  {"word": 15, "offset": 4, "name": "15-whir-short", "db": -24},
+  {"word": 17, "offset": 0, "name": "09-buzzer", "db": -20},
+  {"word": 18, "offset": 0, "name": "15-sweep", "db": -24},
+  {"word": 23, "offset": 0, "name": "11-lock1", "db": -24},
+  {"word": 26, "offset": 0, "name": "11-lock1", "db": -22},
+  {"word": 27, "offset": 0, "name": "11-lock2", "db": -22},
+  {"word": 30, "offset": 0, "name": "11-lock3", "db": -22},
+  {"word": 31, "offset": 0, "name": "15-clunk", "db": -22},
+  {"word": 31, "offset": 4, "name": "15-whir", "db": -24},
+  {"word": 33, "offset": 0, "name": "10-chime", "db": -20},
+  {"word": 33, "offset": 3, "name": "11-bell", "db": -22},
+  {"word": 33, "offset": 6, "name": "10-rack", "db": -24},
+  {"word": 34, "offset": -20, "name": "14-whoosh", "db": -24},
+  {"word": 34, "offset": 40, "name": "05-sting", "db": -19}
+ ]
+}

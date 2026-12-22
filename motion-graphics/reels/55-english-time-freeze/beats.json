@@ -1,0 +1,36 @@
+{
+ "end_len": 132,
+ "shots": [
+  {"id": "1_action_freeze", "word": 0, "offset": -6},
+  {"id": "2_split_second", "word": 1, "offset": -6},
+  {"id": "3_look_closer_orbit", "word": 11, "offset": -6},
+  {"id": "4_causes_labelled", "word": 13, "offset": -6},
+  {"id": "5_thats_why", "word": 19, "offset": -6},
+  {"id": "6_rewind", "word": 21, "offset": -4},
+  {"id": "7_mail_infra_setup", "word": 23, "offset": -6},
+  {"id": "8_play_into_inbox", "word": 32, "offset": -2},
+  {"id": "end", "word": 37, "offset": -6}
+ ],
+ "cues": [
+  {"word": 0, "offset": -6, "name": "11-whoosh", "db": -24},
+  {"word": 0, "offset": 4, "name": "14-hit", "db": -19},
+  {"word": 0, "offset": 5, "name": "15-clunk", "db": -23},
+  {"word": 9, "offset": 0, "name": "10-spam", "db": -26},
+  {"word": 11, "offset": -6, "name": "15-sweep", "db": -26},
+  {"word": 13, "offset": 0, "name": "05-pop", "db": -24},
+  {"word": 15, "offset": 0, "name": "05-pop", "db": -24},
+  {"word": 17, "offset": 0, "name": "05-pop", "db": -24},
+  {"word": 19, "offset": 0, "name": "10-error", "db": -24},
+  {"word": 21, "offset": -4, "name": "15-whir", "db": -22},
+  {"word": 23, "offset": 0, "name": "05-chip", "db": -24},
+  {"word": 23, "offset": 6, "name": "06-ruler", "db": -27},
+  {"word": 25, "offset": 0, "name": "06-slide", "db": -24},
+  {"word": 29, "offset": 0, "name": "10-swell", "db": -26},
+  {"word": 30, "offset": 0, "name": "15-click", "db": -24},
+  {"word": 32, "offset": -2, "name": "08-launch", "db": -21},
+  {"word": 36, "offset": -12, "name": "08-land", "db": -22},
+  {"word": 36, "offset": -10, "name": "10-green", "db": -21},
+  {"word": 37, "offset": -20, "name": "14-whoosh", "db": -24},
+  {"word": 37, "offset": 40, "name": "05-sting", "db": -19}
+ ]
+}

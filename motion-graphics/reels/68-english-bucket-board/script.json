@@ -1,0 +1,73 @@
+{
+ "title": "Bucket board (english)",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Everyone thinks spam is a copy problem.",
+   "gap_after": 0.405,
+   "take": 2
+  },
+  {
+   "text": "Usually? It's not.",
+   "gap_after": 0.11,
+   "take": 2
+  },
+  {
+   "text": "Think of your domain as one bucket.",
+   "gap_after": 0.429,
+   "take": 2
+  },
+  {
+   "text": "Every cold email pours in.",
+   "gap_after": 0.222,
+   "take": 3
+  },
+  {
+   "text": "Too much, too fast... and it overflows.",
+   "gap_after": 0.161,
+   "take": 3
+  },
+  {
+   "text": "Straight into spam. And it takes your normal emails with it.",
+   "gap_after": 0.825,
+   "take": 1
+  },
+  {
+   "text": "So. More buckets.",
+   "gap_after": 0.35,
+   "take": 1
+  },
+  {
+   "text": "Separate sending domains. Each one filled slowly, and never past the line.",
+   "gap_after": 0.39,
+   "take": 2
+  },
+  {
+   "text": "And your main domain? Stays dry.",
+   "gap_after": 0.477,
+   "take": 2
+  },
+  {
+   "text": "That's what Mailinfra=Mail_Infra sets up for you.",
+   "gap_after": 0.197,
+   "take": 1
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.09,
+   "take": 3
+  },
+  {
+   "text": "Only pay when it works.",
+   "gap_after": 0
+  }
+ ]
+}

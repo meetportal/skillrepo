@@ -1,0 +1,86 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 86,
+  "what": "Red pen already circling \"no replies?\" across the top margin of a printed cold email; underline, then an arrow into the page"
+ },
+ {
+  "id": "subject",
+  "from": 87,
+  "to": 182,
+  "what": "Subject line underlined, ticked, \"nice.\" in the margin"
+ },
+ {
+  "id": "first",
+  "from": 183,
+  "to": 294,
+  "what": "First sentence: Kestrel underlined, \"short. personal. fine.\" written on each spoken word"
+ },
+ {
+  "id": "ask",
+  "from": 295,
+  "to": 408,
+  "what": "The question mark circled, \"perfect!\" written big and underlined"
+ },
+ {
+  "id": "all-good",
+  "from": 409,
+  "to": 503,
+  "what": "Pull back on the approved page on the dark desk; the pen taps, puzzled"
+ },
+ {
+  "id": "from-line",
+  "from": 504,
+  "to": 661,
+  "what": "Whip up to the From line; hard red circle around sam@willowrig.co, domain underlined"
+ },
+ {
+  "id": "invoice",
+  "from": 662,
+  "to": 717,
+  "what": "A Willowrig invoice slides in, willowrig.co circled again, \"same domain!\""
+ },
+ {
+  "id": "strike",
+  "from": 718,
+  "to": 771,
+  "what": "Invoice leaves; the address is struck out twice"
+ },
+ {
+  "id": "new-address",
+  "from": 772,
+  "to": 823,
+  "what": "sam@trywillowrig.com handwritten above the struck address"
+ },
+ {
+  "id": "setup",
+  "from": 824,
+  "to": 929,
+  "what": "Printed Mailinfra setup clipped to the page: three Healthy domains, warm-up and safe pace ticked by the pen"
+ },
+ {
+  "id": "same-email",
+  "from": 930,
+  "to": 1004,
+  "what": "Cut to a clean reprint, new From line highlighted, the same copy ticked line by line"
+ },
+ {
+  "id": "replies",
+  "from": 1005,
+  "to": 1049,
+  "what": "Three reply slips drop, green \"Replied\" stamp slams where \"no replies?\" was"
+ },
+ {
+  "id": "mailinfra",
+  "from": 1050,
+  "to": 1104,
+  "what": "Mailinfra \"Setup done\" slip clipped on top of the page"
+ },
+ {
+  "id": "cta",
+  "from": 1105,
+  "to": 1335,
+  "what": "Mailinfra notepad sheet: \"Start free\", \"mailinfra.co\", \"Pay once it works\" in red pen; Start free circled like the hook; hold with the pen hovering"
+ }
+]

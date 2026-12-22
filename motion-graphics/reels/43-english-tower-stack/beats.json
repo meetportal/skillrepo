@@ -1,0 +1,43 @@
+{
+ "end_len": 132,
+ "shots": [
+  {"id": "1_first_block", "word": 0, "offset": -6},
+  {"id": "2_stack_slowly", "word": 9, "offset": -6},
+  {"id": "3_giant_blast", "word": 15, "offset": -6},
+  {"id": "4_topple", "word": 19, "offset": -6},
+  {"id": "5_spam", "word": 24, "offset": -6},
+  {"id": "6_smaller_towers", "word": 25, "offset": -6},
+  {"id": "7_steady", "word": 37, "offset": -6},
+  {"id": "end", "word": 41, "offset": -6}
+ ],
+ "cues": [
+  {"word": 1, "offset": 0, "name": "12-thump", "db": -24},
+  {"word": 4, "offset": 0, "name": "12-thump", "db": -25},
+  {"word": 7, "offset": 0, "name": "12-thump", "db": -25},
+  {"word": 8, "offset": 6, "name": "12-thump", "db": -26},
+  {"word": 9, "offset": 0, "name": "11-click", "db": -26},
+  {"word": 9, "offset": 11, "name": "11-click", "db": -26},
+  {"word": 9, "offset": 22, "name": "11-click", "db": -26},
+  {"word": 9, "offset": 33, "name": "11-click", "db": -26},
+  {"word": 14, "offset": 0, "name": "12-thump", "db": -25},
+  {"word": 15, "offset": 0, "name": "14-suck", "db": -26},
+  {"word": 18, "offset": 0, "name": "11-thud", "db": -20},
+  {"word": 19, "offset": 0, "name": "11-crack", "db": -22},
+  {"word": 19, "offset": 14, "name": "09-thud", "db": -21},
+  {"word": 19, "offset": 22, "name": "12-thump", "db": -24},
+  {"word": 24, "offset": 0, "name": "07-stamp", "db": -20},
+  {"word": 25, "offset": -6, "name": "14-whoosh", "db": -26},
+  {"word": 25, "offset": 0, "name": "06-ruler", "db": -26},
+  {"word": 27, "offset": 2, "name": "11-click", "db": -24},
+  {"word": 28, "offset": 2, "name": "11-click", "db": -24},
+  {"word": 29, "offset": 2, "name": "11-click", "db": -24},
+  {"word": 30, "offset": 0, "name": "11-click", "db": -25},
+  {"word": 32, "offset": 0, "name": "10-swell", "db": -26},
+  {"word": 35, "offset": 0, "name": "13-marker", "db": -26},
+  {"word": 37, "offset": 0, "name": "11-click", "db": -25},
+  {"word": 38, "offset": 0, "name": "11-pop", "db": -23},
+  {"word": 38, "offset": 12, "name": "10-chime", "db": -22},
+  {"word": 41, "offset": -20, "name": "14-whoosh", "db": -24},
+  {"word": 41, "offset": 40, "name": "05-sting", "db": -19}
+ ]
+}

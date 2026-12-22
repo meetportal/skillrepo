@@ -1,0 +1,38 @@
+[
+ {
+  "id": "1_countdown_page",
+  "from": 0,
+  "to": 132,
+  "what": "1_countdown_page"
+ },
+ {
+  "id": "2_spam_page",
+  "from": 132,
+  "to": 215,
+  "what": "2_spam_page"
+ },
+ {
+  "id": "3_copy_vs_setup_page",
+  "from": 215,
+  "to": 321,
+  "what": "3_copy_vs_setup_page"
+ },
+ {
+  "id": "4_causes_page",
+  "from": 321,
+  "to": 492,
+  "what": "4_causes_page"
+ },
+ {
+  "id": "5_fix_page",
+  "from": 492,
+  "to": 662,
+  "what": "5_fix_page"
+ },
+ {
+  "id": "end",
+  "from": 662,
+  "to": 794,
+  "what": "end"
+ }
+]

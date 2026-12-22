@@ -1,0 +1,62 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 119,
+  "what": "ink band: Same email, Same list, Same minute; big names Priya and Daniel for two seconds; the identical row lands in both on frame 4, already tagged: solid red Spam for Priya, solid green Replied for Daniel"
+ },
+ {
+  "id": "spam",
+  "from": 120,
+  "to": 178,
+  "what": "band becomes caption pill; top row slides out, Spam tab turns red, row lands in Spam; its Spam tag pulses with the warning strip at 156; top view cools"
+ },
+ {
+  "id": "reply",
+  "from": 179,
+  "to": 269,
+  "what": "Daniel's reply Sure, Thursday works? lands above Sam's row; the Replied tag pulses at 236"
+ },
+ {
+  "id": "copy",
+  "from": 270,
+  "to": 311,
+  "what": "hard cut to both messages open on the body; green diff gutter through the seam; No changes tag"
+ },
+ {
+  "id": "from",
+  "from": 312,
+  "to": 376,
+  "what": "both views move up to the From line; try highlighted in sam@trywillowrig.com (styleframe 2 at 372)"
+ },
+ {
+  "id": "team",
+  "from": 377,
+  "to": 504,
+  "what": "willowrig.co underlined; team card rises; Billing, Hiring, Support go amber then red row by row"
+ },
+ {
+  "id": "health",
+  "from": 505,
+  "to": 700,
+  "what": "top view slides up and bottom view slides down out of frame; full-width Mailinfra health card rises alone: SPF, DKIM, DMARC tick on beats, warm-up on, curve draws, pace Safe, Healthy"
+ },
+ {
+  "id": "calm",
+  "from": 701,
+  "to": 839,
+  "what": "health card drops out, full-width willowrig.co team card drops in alone; Cold email shows Moved first, then Billing, Hiring, Support turn Delivering on the beat; shield on willowrig.co"
+ },
+ {
+  "id": "brand",
+  "from": 840,
+  "to": 914,
+  "what": "team card lifts away, wordmark lands, health card rises again; Set up for you lands on sets"
+ },
+ {
+  "id": "payoff",
+  "from": 915,
+  "to": 1154,
+  "what": "hard cut to Sam's trywillowrig.com inbox; replies land a beat apart from 924; Start free, then Pay once it works, mailinfra.co; hold"
+ }
+]

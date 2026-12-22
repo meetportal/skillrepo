@@ -1,0 +1,39 @@
+{
+ "end_len": 132,
+ "shots": [
+  {"id": "1_button", "word": 0, "offset": -6},
+  {"id": "2_push", "word": 5, "offset": -6},
+  {"id": "3_burn", "word": 14, "offset": -6},
+  {"id": "4_split", "word": 16, "offset": -6},
+  {"id": "5_warmup", "word": 18, "offset": -6},
+  {"id": "6_limit", "word": 21, "offset": -6},
+  {"id": "7_check", "word": 25, "offset": -6},
+  {"id": "8_back_to_button", "word": 30, "offset": -6},
+  {"id": "end", "word": 36, "offset": -6}
+ ],
+ "cues": [
+  {"word": 0, "offset": -4, "name": "05-pop", "db": -26},
+  {"word": 5, "offset": 0, "name": "12-click", "db": -22},
+  {"word": 7, "offset": 0, "name": "12-click", "db": -22},
+  {"word": 8, "offset": 0, "name": "12-click", "db": -22},
+  {"word": 9, "offset": 0, "name": "12-click", "db": -21},
+  {"word": 10, "offset": 0, "name": "12-click", "db": -21},
+  {"word": 11, "offset": 0, "name": "12-click", "db": -20},
+  {"word": 13, "offset": 0, "name": "12-click", "db": -20},
+  {"word": 14, "offset": 0, "name": "07-fire", "db": -20},
+  {"word": 14, "offset": 2, "name": "09-thud", "db": -22},
+  {"word": 15, "offset": 0, "name": "14-suck", "db": -26},
+  {"word": 16, "offset": 0, "name": "14-hit", "db": -19},
+  {"word": 16, "offset": 3, "name": "11-pop", "db": -22},
+  {"word": 19, "offset": 0, "name": "10-swell", "db": -26},
+  {"word": 22, "offset": 0, "name": "15-whir-short", "db": -26},
+  {"word": 22, "offset": 24, "name": "08-lock", "db": -24},
+  {"word": 27, "offset": 0, "name": "11-plop", "db": -24},
+  {"word": 28, "offset": 0, "name": "10-green", "db": -22},
+  {"word": 29, "offset": 0, "name": "09-ding", "db": -22},
+  {"word": 30, "offset": -6, "name": "15-whoosh", "db": -26},
+  {"word": 34, "offset": 0, "name": "05-chip", "db": -24},
+  {"word": 36, "offset": -20, "name": "14-whoosh", "db": -24},
+  {"word": 36, "offset": 40, "name": "05-sting", "db": -19}
+ ]
+}

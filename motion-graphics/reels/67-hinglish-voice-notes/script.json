@@ -1,0 +1,74 @@
+{
+ "title": "Voice notes (hinglish)",
+ "language": "hinglish",
+ "voice_id": "3gsg3cxXyFLcGIfNbM6C",
+ "voice_name": "Raju, Authentic and Relatable (voice library)",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Arre, reply kaise aayega?",
+   "gap_after": 0.2,
+   "note": 1
+  },
+  {
+   "text": "Tere emails seedha spam mein jaa rahe hain.",
+   "gap_after": 3.3,
+   "note": 1
+  },
+  {
+   "text": "Copy ka issue nahi hai yaar.",
+   "gap_after": 0.25,
+   "note": 2
+  },
+  {
+   "text": "Tu apne main domain se bhej rahi hai na?",
+   "gap_after": 0.9,
+   "note": 2
+  },
+  {
+   "text": "Har cold email... uski reputation thodi thodi kha jaata hai.",
+   "gap_after": 3.0,
+   "note": 3
+  },
+  {
+   "text": "Simple hai.",
+   "gap_after": 0.2,
+   "note": 4
+  },
+  {
+   "text": "Alag sending domains le.",
+   "gap_after": 0.15,
+   "note": 4
+  },
+  {
+   "text": "Inboxes ko dheere dheere warm up kar.",
+   "gap_after": 0.15,
+   "note": 4
+  },
+  {
+   "text": "Aur roz safe limit mein hi bhej.",
+   "gap_after": 0.9,
+   "note": 4
+  },
+  {
+   "text": "Main toh Mailinfra=Mail_Infra use karta hoon. Setup sab wahi kar dete hain.",
+   "gap_after": 2.8,
+   "note": 5
+  },
+  {
+   "text": "Haha, bola tha na!",
+   "gap_after": 0.2,
+   "note": 6
+  },
+  {
+   "text": "Free mein start kar. Paisa tab dena jab kaam kare.",
+   "gap_after": 0,
+   "note": 6
+  }
+ ]
+}

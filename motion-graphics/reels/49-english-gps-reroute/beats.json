@@ -1,0 +1,33 @@
+{
+ "end_len": 132,
+ "shots": [
+  {"id": "1_route_one_domain", "word": 0, "offset": -6},
+  {"id": "2_spam_ahead", "word": 9, "offset": -6},
+  {"id": "3_recalculating", "word": 12, "offset": -6},
+  {"id": "4_new_route", "word": 13, "offset": -6},
+  {"id": "5_road_clear", "word": 22, "offset": -6},
+  {"id": "6_arrived", "word": 26, "offset": -6},
+  {"id": "7_mail_infra", "word": 32, "offset": -6},
+  {"id": "end", "word": 36, "offset": -6}
+ ],
+ "cues": [
+  {"word": 0, "offset": -2, "name": "11-click", "db": -24},
+  {"word": 7, "offset": 0, "name": "15-whir", "db": -24},
+  {"word": 7, "offset": 4, "name": "14-whoosh", "db": -24},
+  {"word": 9, "offset": 0, "name": "14-buzz", "db": -22},
+  {"word": 10, "offset": 0, "name": "10-error", "db": -24},
+  {"word": 12, "offset": 0, "name": "15-whir-short", "db": -22},
+  {"word": 12, "offset": 6, "name": "10-swell", "db": -24},
+  {"word": 13, "offset": 0, "name": "15-sweep", "db": -22},
+  {"word": 13, "offset": 10, "name": "10-green", "db": -24},
+  {"word": 15, "offset": 0, "name": "15-click", "db": -24},
+  {"word": 18, "offset": 0, "name": "15-tick", "db": -25},
+  {"word": 20, "offset": 0, "name": "15-tick", "db": -25},
+  {"word": 22, "offset": 0, "name": "11-whoosh", "db": -25},
+  {"word": 28, "offset": 4, "name": "10-chime", "db": -21},
+  {"word": 28, "offset": 8, "name": "11-bell", "db": -25},
+  {"word": 32, "offset": 0, "name": "05-pop", "db": -24},
+  {"word": 36, "offset": -20, "name": "14-whoosh", "db": -24},
+  {"word": 36, "offset": 40, "name": "05-sting", "db": -19}
+ ]
+}

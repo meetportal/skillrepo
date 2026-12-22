@@ -1,0 +1,15 @@
+{
+ "title": "StockTicker (english)",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian (ElevenLabs premade)",
+ "language_code": "en",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.3,
+  "speed": 1.0
+ },
+ "model_id": "eleven_v4",
+ "script": "Sending everything from one domain is like putting all your money in one stock. One bad day, and it crashes. Spam. Spread it out: separate domains, warmed up, inside safe limits. Steady growth, straight to the inbox. Mail Infra. mailinfra.co=mailinfra_dot_co."
+}

@@ -1,0 +1,56 @@
+[
+ {
+  "id": "1_email",
+  "from": 0,
+  "to": 76,
+  "what": "1_email"
+ },
+ {
+  "id": "2_spam_folder",
+  "from": 76,
+  "to": 126,
+  "what": "2_spam_folder"
+ },
+ {
+  "id": "3_domain",
+  "from": 126,
+  "to": 172,
+  "what": "3_domain"
+ },
+ {
+  "id": "4_shared_server",
+  "from": 172,
+  "to": 249,
+  "what": "4_shared_server"
+ },
+ {
+  "id": "5_zoom_out_burning",
+  "from": 249,
+  "to": 365,
+  "what": "5_zoom_out_burning"
+ },
+ {
+  "id": "6_back_in_mail_infra",
+  "from": 365,
+  "to": 452,
+  "what": "6_back_in_mail_infra"
+ },
+ {
+  "id": "7_separate_warmup_limits",
+  "from": 452,
+  "to": 526,
+  "what": "7_separate_warmup_limits"
+ },
+ {
+  "id": "8_dive_to_inbox",
+  "from": 526,
+  "to": 592,
+  "what": "8_dive_to_inbox"
+ },
+ {
+  "id": "end",
+  "from": 592,
+  "to": 724,
+  "what": "end"
+ }
+]

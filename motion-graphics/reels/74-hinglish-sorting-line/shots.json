@@ -1,0 +1,104 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 44,
+  "what": "The filter's huge glass eye looks straight at the viewer while a red SPAM stamp hits a cold email."
+ },
+ {
+  "id": "office",
+  "from": 45,
+  "to": 89,
+  "what": "Wide on the sorting office: the envelope drops into the red SPAM chute beside the closed INBOX gate."
+ },
+ {
+  "id": "reading",
+  "from": 90,
+  "to": 204,
+  "what": "The eye scans the body of an email, then the camera pushes in as it checks nobody is listening."
+ },
+ {
+  "id": "lens",
+  "from": 205,
+  "to": 284,
+  "what": "Through the lens: the body falls out of focus and the sender, willowrig.co, is marked in amber."
+ },
+ {
+  "id": "fresh",
+  "from": 285,
+  "to": 389,
+  "what": "One envelope from a new domain arrives, then dozens at once bury the belt."
+ },
+ {
+  "id": "spam",
+  "from": 390,
+  "to": 434,
+  "what": "The whole pile pours into the red chute under a full-width SPAM sign."
+ },
+ {
+  "id": "main-domain",
+  "from": 435,
+  "to": 533,
+  "what": "Cold email from willowrig.co is stamped, then the invoice from the same domain is stamped too."
+ },
+ {
+  "id": "invoice-falls",
+  "from": 534,
+  "to": 545,
+  "what": "The stamped invoice follows the others down the red chute."
+ },
+ {
+  "id": "sorry",
+  "from": 546,
+  "to": 584,
+  "what": "The eye fills the frame, droops and apologises."
+ },
+ {
+  "id": "look",
+  "from": 585,
+  "to": 624,
+  "what": "The eye opens wide and looks up as a clean envelope arrives."
+ },
+ {
+  "id": "domains",
+  "from": 625,
+  "to": 728,
+  "what": "Three sending domains arrive evenly spaced, warm-up bars fill as the light warms."
+ },
+ {
+  "id": "papers",
+  "from": 729,
+  "to": 774,
+  "what": "SPF, DKIM and DMARC papers turn green one by one under the eye."
+ },
+ {
+  "id": "cleared",
+  "from": 775,
+  "to": 839,
+  "what": "A Mailinfra seal lands on the envelope and the eye nods it through."
+ },
+ {
+  "id": "inbox",
+  "from": 840,
+  "to": 861,
+  "what": "The striped gate opens and the three envelopes slide into the green INBOX."
+ },
+ {
+  "id": "replies",
+  "from": 862,
+  "to": 905,
+  "what": "Three replies come back up the belt."
+ },
+ {
+  "id": "mailinfra",
+  "from": 906,
+  "to": 951,
+  "what": "The Mailinfra panel: three healthy sending domains, warm-up switched on."
+ },
+ {
+  "id": "cta",
+  "from": 952,
+  "to": 1122,
+  "what": "A parcel lands and its label prints Free mein start karo, mailinfra.co, Paise tab, jab kaam kare, while the eye peeks over it."
+ }
+]

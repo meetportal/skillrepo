@@ -1,0 +1,44 @@
+[
+ {
+  "id": "1_puzzle",
+  "from": 0,
+  "to": 127,
+  "what": "1_puzzle"
+ },
+ {
+  "id": "2_guess_spam",
+  "from": 127,
+  "to": 218,
+  "what": "2_guess_spam"
+ },
+ {
+  "id": "3_wrong",
+  "from": 218,
+  "to": 260,
+  "what": "3_wrong"
+ },
+ {
+  "id": "4_hints",
+  "from": 260,
+  "to": 452,
+  "what": "4_hints"
+ },
+ {
+  "id": "5_guess_inbox",
+  "from": 452,
+  "to": 557,
+  "what": "5_guess_inbox"
+ },
+ {
+  "id": "6_solved",
+  "from": 557,
+  "to": 658,
+  "what": "6_solved"
+ },
+ {
+  "id": "end",
+  "from": 658,
+  "to": 790,
+  "what": "end"
+ }
+]

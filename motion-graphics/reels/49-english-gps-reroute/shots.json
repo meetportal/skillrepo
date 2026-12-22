@@ -1,0 +1,50 @@
+[
+ {
+  "id": "1_route_one_domain",
+  "from": 0,
+  "to": 142,
+  "what": "1_route_one_domain"
+ },
+ {
+  "id": "2_spam_ahead",
+  "from": 142,
+  "to": 218,
+  "what": "2_spam_ahead"
+ },
+ {
+  "id": "3_recalculating",
+  "from": 218,
+  "to": 268,
+  "what": "3_recalculating"
+ },
+ {
+  "id": "4_new_route",
+  "from": 268,
+  "to": 433,
+  "what": "4_new_route"
+ },
+ {
+  "id": "5_road_clear",
+  "from": 433,
+  "to": 482,
+  "what": "5_road_clear"
+ },
+ {
+  "id": "6_arrived",
+  "from": 482,
+  "to": 551,
+  "what": "6_arrived"
+ },
+ {
+  "id": "7_mail_infra",
+  "from": 551,
+  "to": 626,
+  "what": "7_mail_infra"
+ },
+ {
+  "id": "end",
+  "from": 626,
+  "to": 758,
+  "what": "end"
+ }
+]

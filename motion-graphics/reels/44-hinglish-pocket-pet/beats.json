@@ -1,0 +1,40 @@
+{
+ "end_len": 132,
+ "shots": [
+  {"id": "1_egg_pet", "word": 0, "offset": -6},
+  {"id": "2_overfeed", "word": 7, "offset": -6},
+  {"id": "3_sick", "word": 13, "offset": -6},
+  {"id": "4_spam", "word": 17, "offset": -6},
+  {"id": "5_mail_infra_care", "word": 18, "offset": -6},
+  {"id": "6_routine", "word": 23, "offset": -6},
+  {"id": "7_happy", "word": 31, "offset": -6},
+  {"id": "end", "word": 35, "offset": -6}
+ ],
+ "cues": [
+  {"word": 0, "offset": 0, "name": "15-tick", "db": -26},
+  {"word": 3, "offset": 0, "name": "05-pop", "db": -22},
+  {"word": 10, "offset": 0, "name": "12-click", "db": -26},
+  {"word": 10, "offset": 7, "name": "12-click", "db": -26},
+  {"word": 11, "offset": 0, "name": "12-click", "db": -26},
+  {"word": 11, "offset": 7, "name": "12-click", "db": -26},
+  {"word": 12, "offset": 0, "name": "12-click", "db": -26},
+  {"word": 12, "offset": 7, "name": "12-click", "db": -26},
+  {"word": 14, "offset": 0, "name": "14-fail", "db": -20},
+  {"word": 14, "offset": 2, "name": "11-squish", "db": -24},
+  {"word": 17, "offset": 0, "name": "10-spam", "db": -20},
+  {"word": 17, "offset": 2, "name": "14-buzz", "db": -24},
+  {"word": 18, "offset": 0, "name": "13-slap", "db": -22},
+  {"word": 20, "offset": 0, "name": "10-tick-hi", "db": -26},
+  {"word": 23, "offset": 0, "name": "12-click", "db": -23},
+  {"word": 23, "offset": 3, "name": "05-pop", "db": -24},
+  {"word": 25, "offset": 0, "name": "12-click", "db": -23},
+  {"word": 25, "offset": 8, "name": "05-chip", "db": -26},
+  {"word": 27, "offset": 0, "name": "10-swell", "db": -26},
+  {"word": 29, "offset": 0, "name": "12-click", "db": -23},
+  {"word": 29, "offset": 4, "name": "06-ruler", "db": -26},
+  {"word": 31, "offset": 0, "name": "10-green", "db": -23},
+  {"word": 33, "offset": -4, "name": "10-chime", "db": -21},
+  {"word": 35, "offset": -20, "name": "14-whoosh", "db": -24},
+  {"word": 35, "offset": 40, "name": "05-sting", "db": -19}
+ ]
+}

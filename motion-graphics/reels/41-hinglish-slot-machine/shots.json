@@ -1,0 +1,44 @@
+[
+ {
+  "id": "1_hook_feed",
+  "from": 0,
+  "to": 68,
+  "what": "1_hook_feed"
+ },
+ {
+  "id": "2_gamble",
+  "from": 68,
+  "to": 125,
+  "what": "2_gamble"
+ },
+ {
+  "id": "3_three_pulls",
+  "from": 125,
+  "to": 350,
+  "what": "3_three_pulls"
+ },
+ {
+  "id": "4_rebuild",
+  "from": 350,
+  "to": 444,
+  "what": "4_rebuild"
+ },
+ {
+  "id": "5_fix_reels",
+  "from": 444,
+  "to": 548,
+  "what": "5_fix_reels"
+ },
+ {
+  "id": "6_jackpot",
+  "from": 548,
+  "to": 626,
+  "what": "6_jackpot"
+ },
+ {
+  "id": "end",
+  "from": 626,
+  "to": 758,
+  "what": "end"
+ }
+]

@@ -1,0 +1,15 @@
+{
+ "title": "InstructionManual (english)",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian (ElevenLabs premade)",
+ "language_code": "en",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.3,
+  "speed": 1.0
+ },
+ "model_id": "eleven_v4",
+ "script": "Cold email setup, the manual. Step one: separate domains, never your main one. Step two: warm up every inbox. Step three: set safe daily limits. Step four: send. Skip a step? Spam. Or let Mail Infra assemble it for you. mailinfra.co=mailinfra_dot_co."
+}

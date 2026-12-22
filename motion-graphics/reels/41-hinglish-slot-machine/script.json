@@ -1,0 +1,15 @@
+{
+ "title": "SlotMachine (hinglish)",
+ "language": "hinglish",
+ "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+ "voice_name": "Bella (ElevenLabs premade)",
+ "language_code": "hi",
+ "voice_settings": {
+  "stability": 0.45,
+  "similarity_boost": 0.8,
+  "style": 0.35,
+  "speed": 1.0
+ },
+ "model_id": "eleven_v4",
+ "script": "Ek=एक domain se=से sab=सब bhejna?=भेजना? Yeh=यह toh=तो jua=जुआ hai.=है। Lever kheencho:=खींचो: spam. Phir=फिर se:=से: blocked. Phir=फिर se:=से: bounce. Mail Infra mein=में kismat=किस्मत nahi,=नहीं, setup hai:=है: alag=अलग domains, warm-up=warm_up aur=और safe limits. Har=हर baar:=बार: inbox. mailinfra.co=mailinfra_dot_co."
+}

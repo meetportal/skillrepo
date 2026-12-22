@@ -1,0 +1,70 @@
+{
+ "title": "Navigation that judges you",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 2,
+ "lines": [
+  {
+   "text": "Starting route... to the inbox.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "You have chosen: one domain, full speed.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "That's... a choice.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "You have arrived. At spam.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Your invoices are here too.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Recalculating.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Take the side road. Separate sending domains.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "Start slow. Let them warm up.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "Hold a safe speed. No... slower.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Your main domain is parked at home. Not a scratch.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "You have arrived. Inbox.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Route by Mailinfra=Mail_Infra.",
+   "gap_after": 0.25
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Only pay when it works.",
+   "gap_after": 0
+  }
+ ]
+}

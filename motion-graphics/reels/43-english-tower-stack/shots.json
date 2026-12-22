@@ -1,0 +1,50 @@
+[
+ {
+  "id": "1_first_block",
+  "from": 0,
+  "to": 102,
+  "what": "1_first_block"
+ },
+ {
+  "id": "2_stack_slowly",
+  "from": 102,
+  "to": 180,
+  "what": "2_stack_slowly"
+ },
+ {
+  "id": "3_giant_blast",
+  "from": 180,
+  "to": 232,
+  "what": "3_giant_blast"
+ },
+ {
+  "id": "4_topple",
+  "from": 232,
+  "to": 289,
+  "what": "4_topple"
+ },
+ {
+  "id": "5_spam",
+  "from": 289,
+  "to": 331,
+  "what": "5_spam"
+ },
+ {
+  "id": "6_smaller_towers",
+  "from": 331,
+  "to": 530,
+  "what": "6_smaller_towers"
+ },
+ {
+  "id": "7_steady",
+  "from": 530,
+  "to": 613,
+  "what": "7_steady"
+ },
+ {
+  "id": "end",
+  "from": 613,
+  "to": 745,
+  "what": "end"
+ }
+]

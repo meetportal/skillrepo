@@ -1,0 +1,44 @@
+[
+ {
+  "id": "1_hook_plan",
+  "from": 0,
+  "to": 80,
+  "what": "1_hook_plan"
+ },
+ {
+  "id": "2_first_mistake",
+  "from": 80,
+  "to": 196,
+  "what": "2_first_mistake"
+ },
+ {
+  "id": "3_second_mistake_double_strike",
+  "from": 196,
+  "to": 323,
+  "what": "3_second_mistake_double_strike"
+ },
+ {
+  "id": "4_write_fix",
+  "from": 323,
+  "to": 520,
+  "what": "4_write_fix"
+ },
+ {
+  "id": "5_approved",
+  "from": 520,
+  "to": 542,
+  "what": "5_approved"
+ },
+ {
+  "id": "6_fold_inbox",
+  "from": 542,
+  "to": 634,
+  "what": "6_fold_inbox"
+ },
+ {
+  "id": "end",
+  "from": 634,
+  "to": 766,
+  "what": "end"
+ }
+]

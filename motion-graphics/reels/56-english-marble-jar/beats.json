@@ -1,0 +1,40 @@
+{
+ "end_len": 132,
+ "shots": [
+  {"id": "1_first_marble", "word": 0, "offset": -6},
+  {"id": "2_pour_one_jar", "word": 6, "offset": -6},
+  {"id": "3_overflow", "word": 14, "offset": -6},
+  {"id": "4_crack", "word": 17, "offset": -6},
+  {"id": "5_spam", "word": 18, "offset": -6},
+  {"id": "6_share_jars", "word": 19, "offset": -6},
+  {"id": "7_safe_line", "word": 28, "offset": -6},
+  {"id": "8_inbox_labels", "word": 33, "offset": -6},
+  {"id": "9_mail_infra", "word": 39, "offset": -6},
+  {"id": "end", "word": 41, "offset": -6}
+ ],
+ "cues": [
+  {"word": 1, "offset": 0, "name": "11-plop", "db": -24},
+  {"word": 4, "offset": 0, "name": "11-plop", "db": -25},
+  {"word": 5, "offset": 0, "name": "11-plop", "db": -25},
+  {"word": 6, "offset": 0, "name": "10-rack", "db": -24},
+  {"word": 10, "offset": 0, "name": "10-rack", "db": -24},
+  {"word": 14, "offset": 0, "name": "10-rack", "db": -23},
+  {"word": 16, "offset": 0, "name": "07-rustle", "db": -24},
+  {"word": 17, "offset": 0, "name": "11-crack", "db": -19},
+  {"word": 17, "offset": 2, "name": "06-crack", "db": -22},
+  {"word": 18, "offset": 0, "name": "13-slap", "db": -21},
+  {"word": 19, "offset": -4, "name": "14-whoosh", "db": -26},
+  {"word": 22, "offset": 0, "name": "06-slide", "db": -26},
+  {"word": 24, "offset": 0, "name": "11-plop", "db": -27},
+  {"word": 26, "offset": 0, "name": "11-plop", "db": -27},
+  {"word": 28, "offset": 0, "name": "13-marker", "db": -26},
+  {"word": 31, "offset": 0, "name": "10-green", "db": -24},
+  {"word": 33, "offset": 0, "name": "09-flip", "db": -24},
+  {"word": 34, "offset": 0, "name": "09-flip", "db": -24},
+  {"word": 35, "offset": 0, "name": "09-flip", "db": -24},
+  {"word": 38, "offset": 0, "name": "10-chime", "db": -21},
+  {"word": 39, "offset": 0, "name": "11-pop", "db": -24},
+  {"word": 41, "offset": -20, "name": "14-whoosh", "db": -24},
+  {"word": 41, "offset": 40, "name": "05-sting", "db": -19}
+ ]
+}

@@ -1,0 +1,44 @@
+[
+ {
+  "id": "1_hook_spike",
+  "from": 0,
+  "to": 121,
+  "what": "1_hook_spike"
+ },
+ {
+  "id": "2_spam_stamp",
+  "from": 121,
+  "to": 222,
+  "what": "2_spam_stamp"
+ },
+ {
+  "id": "3_rewind",
+  "from": 222,
+  "to": 266,
+  "what": "3_rewind"
+ },
+ {
+  "id": "4_days_tick",
+  "from": 266,
+  "to": 389,
+  "what": "4_days_tick"
+ },
+ {
+  "id": "5_fix_chips",
+  "from": 389,
+  "to": 496,
+  "what": "5_fix_chips"
+ },
+ {
+  "id": "6_cascade_ready",
+  "from": 496,
+  "to": 576,
+  "what": "6_cascade_ready"
+ },
+ {
+  "id": "end",
+  "from": 576,
+  "to": 708,
+  "what": "end"
+ }
+]

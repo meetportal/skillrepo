@@ -1,0 +1,40 @@
+{
+ "end_len": 132,
+ "shots": [
+  {"id": "1_countdown_page", "word": 0, "offset": -6},
+  {"id": "2_spam_page", "word": 4, "offset": -8},
+  {"id": "3_copy_vs_setup_page", "word": 11, "offset": -8},
+  {"id": "4_causes_page", "word": 20, "offset": -8},
+  {"id": "5_fix_page", "word": 29, "offset": -8},
+  {"id": "end", "word": 40, "offset": -6}
+ ],
+ "cues": [
+  {"word": 0, "offset": -4, "name": "13-slap", "db": -24},
+  {"word": 1, "offset": -2, "name": "13-slap", "db": -24},
+  {"word": 2, "offset": -2, "name": "13-slap", "db": -24},
+  {"word": 3, "offset": -2, "name": "07-stamp", "db": -21},
+  {"word": 4, "offset": -8, "name": "07-tear", "db": -22},
+  {"word": 4, "offset": 0, "name": "07-slap", "db": -26},
+  {"word": 6, "offset": 0, "name": "14-whoosh", "db": -28},
+  {"word": 8, "offset": 0, "name": "07-slap", "db": -25},
+  {"word": 10, "offset": 0, "name": "09-thud", "db": -22},
+  {"word": 11, "offset": -8, "name": "07-tear", "db": -22},
+  {"word": 11, "offset": 0, "name": "06-flip", "db": -25},
+  {"word": 15, "offset": 2, "name": "06-stamp", "db": -22},
+  {"word": 16, "offset": 0, "name": "09-thud", "db": -24},
+  {"word": 18, "offset": 0, "name": "07-slap", "db": -24},
+  {"word": 20, "offset": -8, "name": "07-tear", "db": -22},
+  {"word": 20, "offset": 0, "name": "13-slap", "db": -25},
+  {"word": 22, "offset": 0, "name": "13-slap", "db": -25},
+  {"word": 24, "offset": 0, "name": "13-slap", "db": -25},
+  {"word": 28, "offset": 0, "name": "10-error", "db": -28},
+  {"word": 29, "offset": -8, "name": "07-tear", "db": -20},
+  {"word": 29, "offset": 0, "name": "13-slap", "db": -23},
+  {"word": 33, "offset": 0, "name": "06-stamp", "db": -21},
+  {"word": 34, "offset": 0, "name": "11-pop", "db": -24},
+  {"word": 36, "offset": 0, "name": "11-pop", "db": -24},
+  {"word": 38, "offset": -4, "name": "06-ruler", "db": -25},
+  {"word": 39, "offset": 8, "name": "10-chime", "db": -24},
+  {"word": 40, "offset": 40, "name": "05-sting", "db": -19}
+ ]
+}

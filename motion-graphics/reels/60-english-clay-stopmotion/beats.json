@@ -1,0 +1,43 @@
+{
+ "end_len": 132,
+ "shots": [
+  {"id": "1_meet_pip", "word": 0, "offset": -6},
+  {"id": "2_morning", "word": 6, "offset": -6},
+  {"id": "3_leaves_crowded_house", "word": 8, "offset": -6},
+  {"id": "4_falls_into_spam_bin", "word": 14, "offset": -6},
+  {"id": "5_new_homes", "word": 18, "offset": -6},
+  {"id": "6_separate_domains", "word": 25, "offset": -6},
+  {"id": "7_warm_up", "word": 27, "offset": -6},
+  {"id": "8_safe_limits", "word": 30, "offset": -6},
+  {"id": "9_inbox", "word": 32, "offset": -6},
+  {"id": "end", "word": 38, "offset": -6}
+ ],
+ "cues": [
+  {"word": 0, "offset": 0, "name": "11-pop", "db": -24},
+  {"word": 6, "offset": 0, "name": "10-chime", "db": -30},
+  {"word": 9, "offset": 0, "name": "11-squish", "db": -26},
+  {"word": 12, "offset": 0, "name": "11-squish", "db": -26},
+  {"word": 17, "offset": -14, "name": "14-whoosh", "db": -26},
+  {"word": 17, "offset": 0, "name": "11-plop", "db": -22},
+  {"word": 17, "offset": 2, "name": "11-thud", "db": -19},
+  {"word": 18, "offset": 2, "name": "11-squish", "db": -24},
+  {"word": 19, "offset": 6, "name": "11-plop", "db": -24},
+  {"word": 21, "offset": 0, "name": "11-plop", "db": -24},
+  {"word": 22, "offset": -4, "name": "11-pop", "db": -24},
+  {"word": 23, "offset": 0, "name": "11-plop", "db": -24},
+  {"word": 25, "offset": 6, "name": "12-snap", "db": -27},
+  {"word": 28, "offset": 0, "name": "11-squish", "db": -26},
+  {"word": 29, "offset": 2, "name": "11-squish", "db": -28},
+  {"word": 29, "offset": 16, "name": "11-squish", "db": -28},
+  {"word": 30, "offset": 2, "name": "15-click", "db": -24},
+  {"word": 30, "offset": 14, "name": "15-tick", "db": -26},
+  {"word": 32, "offset": -4, "name": "11-squish", "db": -26},
+  {"word": 32, "offset": 6, "name": "11-pop", "db": -24},
+  {"word": 33, "offset": 0, "name": "14-whoosh", "db": -26},
+  {"word": 33, "offset": 18, "name": "11-plop", "db": -22},
+  {"word": 37, "offset": 0, "name": "11-bell", "db": -22},
+  {"word": 37, "offset": 4, "name": "10-chime", "db": -26},
+  {"word": 38, "offset": -20, "name": "14-whoosh", "db": -24},
+  {"word": 38, "offset": 40, "name": "05-sting", "db": -19}
+ ]
+}

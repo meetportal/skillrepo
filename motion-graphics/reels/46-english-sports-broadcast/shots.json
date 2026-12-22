@@ -1,0 +1,62 @@
+[
+ {
+  "id": "1_kickoff_campaign",
+  "from": 0,
+  "to": 116,
+  "what": "1_kickoff_campaign"
+ },
+ {
+  "id": "2_too_fast",
+  "from": 116,
+  "to": 178,
+  "what": "2_too_fast"
+ },
+ {
+  "id": "3_down_into_spam",
+  "from": 178,
+  "to": 256,
+  "what": "3_down_into_spam"
+ },
+ {
+  "id": "4_replay_wipe",
+  "from": 256,
+  "to": 317,
+  "what": "4_replay_wipe"
+ },
+ {
+  "id": "5_telestrator_domains",
+  "from": 317,
+  "to": 358,
+  "what": "5_telestrator_domains"
+ },
+ {
+  "id": "6_telestrator_warmup",
+  "from": 358,
+  "to": 391,
+  "what": "6_telestrator_warmup"
+ },
+ {
+  "id": "7_telestrator_limits",
+  "from": 391,
+  "to": 419,
+  "what": "7_telestrator_limits"
+ },
+ {
+  "id": "8_play_into_inbox",
+  "from": 419,
+  "to": 492,
+  "what": "8_play_into_inbox"
+ },
+ {
+  "id": "9_what_a_setup",
+  "from": 492,
+  "to": 565,
+  "what": "9_what_a_setup"
+ },
+ {
+  "id": "end",
+  "from": 565,
+  "to": 697,
+  "what": "end"
+ }
+]

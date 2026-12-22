@@ -1,0 +1,44 @@
+[
+ {
+  "id": "1_typing",
+  "from": 0,
+  "to": 43,
+  "what": "1_typing"
+ },
+ {
+  "id": "2_autocomplete",
+  "from": 43,
+  "to": 142,
+  "what": "2_autocomplete"
+ },
+ {
+  "id": "3_results_copy",
+  "from": 142,
+  "to": 212,
+  "what": "3_results_copy"
+ },
+ {
+  "id": "4_setup_answer",
+  "from": 212,
+  "to": 359,
+  "what": "4_setup_answer"
+ },
+ {
+  "id": "5_fix_search",
+  "from": 359,
+  "to": 551,
+  "what": "5_fix_search"
+ },
+ {
+  "id": "6_mail_infra",
+  "from": 551,
+  "to": 624,
+  "what": "6_mail_infra"
+ },
+ {
+  "id": "end",
+  "from": 624,
+  "to": 756,
+  "what": "end"
+ }
+]

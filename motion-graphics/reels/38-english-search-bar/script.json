@@ -1,0 +1,15 @@
+{
+ "title": "SearchBar (english)",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian (ElevenLabs premade)",
+ "language_code": "en",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.3,
+  "speed": 1.0
+ },
+ "model_id": "eleven_v4",
+ "script": "Why do my cold emails go to spam? Everyone searches it. The answer is rarely your copy. It's your setup: one domain, no warm-up, no limits. Search the fix instead: separate domains, warmed-up inboxes, safe sending limits. Mail Infra sets it all up. mailinfra.co=mailinfra_dot_co."
+}

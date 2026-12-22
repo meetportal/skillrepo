@@ -1,0 +1,15 @@
+{
+ "title": "OneShape (english)",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian (ElevenLabs premade)",
+ "language_code": "en",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.3,
+  "speed": 1.0
+ },
+ "model_id": "eleven_v4",
+ "script": "This is your send button. Push it too hard on one domain, and it burns. Instead: separate domains. A slow warm-up. A safe daily limit. Then one green check: inbox. One clean setup, by Mail Infra. mailinfra.co=mailinfra_dot_co."
+}

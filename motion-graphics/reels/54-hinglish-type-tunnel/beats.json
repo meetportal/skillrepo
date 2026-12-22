@@ -1,0 +1,36 @@
+{
+ "end_len": 132,
+ "shots": [
+  {"id": "1_cold_email_ka", "word": 0, "offset": -6},
+  {"id": "2_sabse_bada_sach", "word": 3, "offset": -6},
+  {"id": "3_copy_nahi_setup", "word": 6, "offset": -6},
+  {"id": "4_causes", "word": 9, "offset": -6},
+  {"id": "5_seedha_spam", "word": 17, "offset": -6},
+  {"id": "6_mail_infra_fix", "word": 19, "offset": -6},
+  {"id": "7_sach_mein_inbox_logo", "word": 27, "offset": -6},
+  {"id": "end", "word": 30, "offset": -6}
+ ],
+ "cues": [
+  {"word": 0, "offset": -6, "name": "15-whoosh", "db": -26},
+  {"word": 3, "offset": -8, "name": "14-whoosh", "db": -26},
+  {"word": 5, "offset": 0, "name": "12-thump", "db": -23},
+  {"word": 6, "offset": -8, "name": "14-whoosh", "db": -26},
+  {"word": 7, "offset": 0, "name": "06-pen", "db": -24},
+  {"word": 8, "offset": -6, "name": "15-whoosh", "db": -25},
+  {"word": 8, "offset": 0, "name": "12-thump", "db": -22},
+  {"word": 9, "offset": -6, "name": "14-whoosh", "db": -27},
+  {"word": 11, "offset": -6, "name": "14-whoosh", "db": -27},
+  {"word": 14, "offset": -6, "name": "14-whoosh", "db": -27},
+  {"word": 17, "offset": -8, "name": "15-whoosh", "db": -25},
+  {"word": 18, "offset": 0, "name": "14-hit", "db": -19},
+  {"word": 18, "offset": 2, "name": "10-spam", "db": -23},
+  {"word": 19, "offset": -26, "name": "11-whoosh", "db": -21},
+  {"word": 19, "offset": 0, "name": "05-chip", "db": -24},
+  {"word": 21, "offset": -8, "name": "14-whoosh", "db": -27},
+  {"word": 23, "offset": -8, "name": "14-whoosh", "db": -27},
+  {"word": 27, "offset": -10, "name": "15-whoosh", "db": -25},
+  {"word": 29, "offset": 0, "name": "10-green", "db": -21},
+  {"word": 30, "offset": -20, "name": "14-whoosh", "db": -26},
+  {"word": 30, "offset": 40, "name": "05-sting", "db": -19}
+ ]
+}

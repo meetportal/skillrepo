@@ -1,0 +1,50 @@
+[
+ {
+  "id": "1_window_glows",
+  "from": 0,
+  "to": 83,
+  "what": "1_window_glows"
+ },
+ {
+  "id": "2_blocks_drop",
+  "from": 83,
+  "to": 214,
+  "what": "2_blocks_drop"
+ },
+ {
+  "id": "3_stamps",
+  "from": 214,
+  "to": 318,
+  "what": "3_stamps"
+ },
+ {
+  "id": "4_blocks_fall",
+  "from": 318,
+  "to": 354,
+  "what": "4_blocks_fall"
+ },
+ {
+  "id": "5_light_returns",
+  "from": 354,
+  "to": 403,
+  "what": "5_light_returns"
+ },
+ {
+  "id": "6_panes_flare",
+  "from": 403,
+  "to": 505,
+  "what": "6_panes_flare"
+ },
+ {
+  "id": "7_logo",
+  "from": 505,
+  "to": 551,
+  "what": "7_logo"
+ },
+ {
+  "id": "end",
+  "from": 551,
+  "to": 683,
+  "what": "end"
+ }
+]

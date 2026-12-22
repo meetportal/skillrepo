@@ -1,0 +1,15 @@
+{
+ "title": "WordGuess (english)",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian (ElevenLabs premade)",
+ "language_code": "en",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.3,
+  "speed": 1.0
+ },
+ "model_id": "eleven_v4",
+ "script": "Today's puzzle: where do your cold emails land? S. P. A. M. Wrong answer. Try again, with the right setup: separate domains, warm-up, safe limits. I. N. B. O. X. Inbox. Solved by Mail Infra. mailinfra.co=mailinfra_dot_co."
+}

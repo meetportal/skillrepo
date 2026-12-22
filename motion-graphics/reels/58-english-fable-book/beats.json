@@ -1,0 +1,40 @@
+{
+ "end_len": 132,
+ "shots": [
+  {"id": "1_once_upon_a_time", "word": 0, "offset": -6},
+  {"id": "2_hare_sends", "word": 7, "offset": -6},
+  {"id": "3_all_at_once", "word": 13, "offset": -6},
+  {"id": "4_gate_slams", "word": 16, "offset": -6},
+  {"id": "5_page_turn", "word": 21, "offset": -24},
+  {"id": "6_tortoise_domains", "word": 21, "offset": 12},
+  {"id": "7_warm_and_limits", "word": 27, "offset": -6},
+  {"id": "8_reached_inbox", "word": 35, "offset": -6},
+  {"id": "9_moral", "word": 39, "offset": -6},
+  {"id": "end", "word": 43, "offset": -6}
+ ],
+ "cues": [
+  {"word": 0, "offset": -2, "name": "07-sheet", "db": -26},
+  {"word": 0, "offset": 0, "name": "10-swell", "db": -28},
+  {"word": 5, "offset": 0, "name": "07-rustle", "db": -26},
+  {"word": 13, "offset": 0, "name": "11-whoosh", "db": -23},
+  {"word": 13, "offset": 4, "name": "07-rustle", "db": -24},
+  {"word": 18, "offset": -1, "name": "09-thud", "db": -19},
+  {"word": 18, "offset": 0, "name": "15-clunk", "db": -22},
+  {"word": 20, "offset": 0, "name": "07-stamp", "db": -21},
+  {"word": 21, "offset": -24, "name": "09-flip", "db": -20},
+  {"word": 21, "offset": -16, "name": "06-sheet", "db": -24},
+  {"word": 25, "offset": 0, "name": "11-pop", "db": -25},
+  {"word": 25, "offset": 7, "name": "11-pop", "db": -25},
+  {"word": 25, "offset": 14, "name": "11-pop", "db": -25},
+  {"word": 27, "offset": 0, "name": "10-swell", "db": -26},
+  {"word": 31, "offset": 0, "name": "08-tick", "db": -25},
+  {"word": 33, "offset": 0, "name": "08-tick", "db": -25},
+  {"word": 34, "offset": 0, "name": "08-tick", "db": -25},
+  {"word": 36, "offset": 0, "name": "11-click", "db": -24},
+  {"word": 38, "offset": 0, "name": "14-chime", "db": -21},
+  {"word": 39, "offset": 0, "name": "06-slide", "db": -24},
+  {"word": 41, "offset": 0, "name": "09-ding", "db": -22},
+  {"word": 43, "offset": -20, "name": "14-whoosh", "db": -24},
+  {"word": 43, "offset": 40, "name": "05-sting", "db": -19}
+ ]
+}

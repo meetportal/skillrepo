@@ -1,0 +1,38 @@
+[
+ {
+  "id": "1_hook_board",
+  "from": 0,
+  "to": 80,
+  "what": "1_hook_board"
+ },
+ {
+  "id": "2_one_domain_to_f",
+  "from": 80,
+  "to": 186,
+  "what": "2_one_domain_to_f"
+ },
+ {
+  "id": "3_blast_to_d",
+  "from": 186,
+  "to": 320,
+  "what": "3_blast_to_d"
+ },
+ {
+  "id": "4_setup_to_s",
+  "from": 320,
+  "to": 481,
+  "what": "4_setup_to_s"
+ },
+ {
+  "id": "5_mail_infra_tile",
+  "from": 481,
+  "to": 566,
+  "what": "5_mail_infra_tile"
+ },
+ {
+  "id": "end",
+  "from": 566,
+  "to": 698,
+  "what": "end"
+ }
+]

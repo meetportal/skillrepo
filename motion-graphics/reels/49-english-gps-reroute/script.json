@@ -1,0 +1,15 @@
+{
+ "title": "GpsReroute (english)",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian (ElevenLabs premade)",
+ "language_code": "en",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.3,
+  "speed": 1.0
+ },
+ "model_id": "eleven_v4",
+ "script": "Your route to the inbox: one domain, full speed. Warning: spam ahead. Recalculating. New route: separate domains, a slow warm-up, safe limits. The road is clear. You have arrived at the inbox. Navigation by Mail Infra. mailinfra.co=mailinfra_dot_co."
+}

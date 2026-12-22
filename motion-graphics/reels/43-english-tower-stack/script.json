@@ -1,0 +1,15 @@
+{
+ "title": "TowerStack (english)",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian (ElevenLabs premade)",
+ "language_code": "en",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.3,
+  "speed": 1.0
+ },
+ "model_id": "eleven_v4",
+ "script": "Every send is a block on your domain's tower. Stack them slowly and it holds. Drop one giant blast, and it all comes down. Spam. Mail Infra builds smaller towers: separate domains, warmed up, inside safe limits. Steady, every single day. mailinfra.co=mailinfra_dot_co."
+}

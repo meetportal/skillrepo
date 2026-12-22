@@ -1,0 +1,50 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 149,
+  "what": "Close on the board: the myth \"spam = bad copy?\" in black marker; red strikes and \"nope\" land on \"It's not\"."
+ },
+ {
+  "id": "bucket",
+  "from": 150,
+  "to": 345,
+  "what": "Camera glides to a big bucket framed low: rim, body and label willowrig.co drawn on \"one bucket\"; envelopes pour in; blue hatching with a light wash fills past the rim on \"too much, too fast\"."
+ },
+ {
+  "id": "overflow",
+  "from": 346,
+  "to": 454,
+  "what": "Camera eases down as the red SPAM box and its label are drawn in one move on \"and it overflows\"; red drips fall outside the walls into the box on \"straight into spam\"."
+ },
+ {
+  "id": "normals",
+  "from": 455,
+  "to": 554,
+  "what": "Camera settles on the box: invoice, hiring and support envelopes are drawn inside it."
+ },
+ {
+  "id": "trio",
+  "from": 555,
+  "to": 809,
+  "what": "Cut to three small buckets with domain labels, a green dashed safe line, slow blue fills that stop under the line and green ticks."
+ },
+ {
+  "id": "dry",
+  "from": 810,
+  "to": 919,
+  "what": "Cut wide on \"main domain\": the eraser scrubs the overflow, the SPAM box and the myth, then rests on the board; an umbrella goes over the main bucket, envelope arrows hit it and three drawn arrows redirect the mail into the three sending buckets."
+ },
+ {
+  "id": "mailinfra",
+  "from": 920,
+  "to": 961,
+  "what": "Green brace labelled Mailinfra over the trio; a printed Mailinfra panel (three domains Healthy with Warm-up on, SPF DKIM DMARC ticks) slides in and is taped below the diagram; camera settles on the full board."
+ },
+ {
+  "id": "cta",
+  "from": 962,
+  "to": 1169,
+  "what": "Call to action written live at the top: start free, mailinfra.co underlined twice in green, \"pay once it works\" beside it; the marker comes to rest. Captions hidden while the board says the same words."
+ }
+]

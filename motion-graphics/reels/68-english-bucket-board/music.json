@@ -1,0 +1,181 @@
+{
+ "model_id": "music_v2_5",
+ "composition_plan": {
+  "chunks": [
+   {
+    "text": "[Hook] {playful plucked pizzicato synth and finger snaps, curious}",
+    "duration_ms": 5000,
+    "positive_styles": [
+     "playful minimal",
+     "plucked synth",
+     "finger snaps",
+     "120 BPM",
+     "C major",
+     "light percussion",
+     "catchy hook",
+     "sparse"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[Problem] {groove builds slowly, a little tension creeping in}",
+    "duration_ms": 13000,
+    "positive_styles": [
+     "playful groove",
+     "marimba plucks",
+     "tension building",
+     "under voiceover"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody",
+     "big drums"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[Turn] {everything stops except one sustained soft note}",
+    "duration_ms": 3000,
+    "positive_styles": [
+     "breakdown",
+     "sustained note",
+     "pause"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody",
+     "drums"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[Fix] {bright bouncy groove, light and clever}",
+    "duration_ms": 8400,
+    "positive_styles": [
+     "bright groove",
+     "bouncy",
+     "claps",
+     "warm bass",
+     "under voiceover"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[Drop] {just a filtered pad, no drums}",
+    "duration_ms": 3000,
+    "positive_styles": [
+     "breakdown",
+     "filtered pad"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody",
+     "drums"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[Outro] {full groove returns on the downbeat and keeps going}",
+    "duration_ms": 3800,
+    "positive_styles": [
+     "full groove",
+     "clean ending",
+     "final stab"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody",
+     "fade out",
+     "silence",
+     "ending",
+     "stop"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[Outro continues] {the full groove keeps playing at the same energy right to the last second, no ending, no stop}",
+    "duration_ms": 3000,
+    "positive_styles": [
+     "full groove",
+     "clean ending",
+     "final stab"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody",
+     "fade out",
+     "silence",
+     "ending",
+     "stop",
+     "fade out",
+     "final stab"
+    ],
+    "context_adherence": "high"
+   }
+  ]
+ }
+}

@@ -1,0 +1,47 @@
+import { T } from "./timing";
+
+type Cue = { t: number; name: string; db: number; pitch?: number };
+
+export const buildCues = () => {
+  const cues: Cue[] = [];
+  const add = (frame: number, name: string, db: number, pitch?: number) => cues.push({ t: Math.round((Math.max(0, frame) / 30) * 1000) / 1000, name, db, ...(pitch ? { pitch } : {}) });
+  add(T.hit, "r6-thud-1", -16, -0.6);
+  add(T.hit + 16, "r6-whoosh-1", -28, 0.6);
+  add(T.wide + 14, "r6-spam-1", -19);
+  add(T.letter + 2, "r6-whoosh-2", -25);
+  add(T.confide + 4, "r6-whoosh-3", -26, -0.8);
+  add(T.confide + 6, "r6-tap-1", -31, -1);
+  add(T.sender + 2, "r6-toggle-1", -27, -0.6);
+  add(T.mark + 4, "r6-marker-short-1", -25);
+  add(T.fresh + 3, "r6-send-1", -25);
+  [0, 5, 10, 16, 22, 28, 34, 40, 46].forEach((d, i) => add(T.flood + 6 + d, `r6-tap-${(i % 3) + 1}`, -29 + Math.floor(i / 3), (i % 4) * 0.3 - 0.4));
+  add(T.flood + 8, "r6-riser-1", -25);
+  add(T.spam, "r6-spam-2", -16);
+  add(T.spam + 10, "r6-thud-2", -22, 0.4);
+  add(T.cold + 3, "r6-send-2", -26, -0.3);
+  add(T.coldHit, "r6-thud-2", -17, -0.3);
+  add(T.coldHit + 15, "r6-whoosh-1", -27, 0.3);
+  add(T.invoice, "r6-send-1", -26, 0.4);
+  add(T.invoiceHit, "r6-thud-1", -16, -0.9);
+  add(T.follow + 9, "r6-spam-1", -19, -0.7);
+  add(T.sorry + 4, "r6-whoosh-3", -29, -1);
+  add(T.dekho + 2, "r6-pop-1", -26, 0.4);
+  [0, 1, 2].forEach((i) => add(T.list + 3 + i * 11, `r6-pop-${i + 1}`, -26, i * 0.3));
+  [0, 1, 2, 3, 4, 5].forEach((i) => add(T.warm + 4 + Math.round((i * (T.warmEnd - T.warm)) / 6), `r6-tap-${(i % 3) + 1}`, -30, -0.6 + i * 0.3));
+  T.stamps.forEach((at, i) => add(at + 2, `r6-check-${(i % 2) + 1}`, -23, i * 0.4));
+  add(T.nose + 2, "r6-send-2", -27, 0.2);
+  add(T.nose + 13, "r6-cap-1", -25);
+  add(T.gate, "r6-whoosh-2", -22, 0.5);
+  add(T.gate + 9, "r6-notify-1", -21);
+  [0, 1, 2].forEach((i) => add(T.replies + 1 + i * 5, `r6-msg-sent-${(i % 2) + 1}`, -24, i * 0.4));
+  add(T.replies + 20, "r6-notify-2", -23);
+  add(T.panel + 2, "r6-whoosh-1", -26, 0.2);
+  [0, 1, 2].forEach((i) => add(T.panel + 9 + i * 5, `r6-check-${(i % 2) + 1}`, -26, i * 0.3));
+  add(T.panel + 25, "r6-toggle-1", -24);
+  add(T.cta + 5, "r6-thud-2", -19, -0.8);
+  add(T.start, "r6-marker-short-2", -29, 0.5);
+  add(T.url + 2, "r6-pop-2", -24, -0.3);
+  add(T.pay + 2, "r6-marker-short-3", -29, 0.5);
+  add(T.payEnd + 6, "r6-notify-1", -22, 0.3);
+  return cues.sort((a, b) => a.t - b.t);
+};

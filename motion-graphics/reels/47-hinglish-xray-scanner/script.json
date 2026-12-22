@@ -1,0 +1,15 @@
+{
+ "title": "XrayScanner (hinglish)",
+ "language": "hinglish",
+ "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+ "voice_name": "Bella (ElevenLabs premade)",
+ "language_code": "hi",
+ "voice_settings": {
+  "stability": 0.45,
+  "similarity_boost": 0.8,
+  "style": 0.35,
+  "speed": 1.0
+ },
+ "model_id": "eleven_v4",
+ "script": "Chaliye,=चलिए, aapke=आपके cold email setup ko=को scan karte=करते hain.=हैं। Andar=अंदर kya=क्या hai?=है? Ek=एक hi=ही domain, koi=कोई warm-up=warm_up nahi,=नहीं, koi=कोई limit nahi.=नहीं। Alert! Ab=अब Mail Infra ka=का setup scan karo:=करो: alag=अलग domains, warm-up=warm_up aur=और safe limits. Clear. Inbox ke=के liye=लिए ready. mailinfra.co=mailinfra_dot_co."
+}

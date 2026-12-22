@@ -1,0 +1,44 @@
+[
+ {
+  "id": "1_hook_receipt",
+  "from": 0,
+  "to": 104,
+  "what": "1_hook_receipt"
+ },
+ {
+  "id": "2_line_items",
+  "from": 104,
+  "to": 319,
+  "what": "2_line_items"
+ },
+ {
+  "id": "3_total_burned",
+  "from": 319,
+  "to": 436,
+  "what": "3_total_burned"
+ },
+ {
+  "id": "4_tear_crumple",
+  "from": 436,
+  "to": 448,
+  "what": "4_tear_crumple"
+ },
+ {
+  "id": "5_mail_infra_receipt",
+  "from": 448,
+  "to": 612,
+  "what": "5_mail_infra_receipt"
+ },
+ {
+  "id": "6_total_inbox",
+  "from": 612,
+  "to": 683,
+  "what": "6_total_inbox"
+ },
+ {
+  "id": "end",
+  "from": 683,
+  "to": 815,
+  "what": "end"
+ }
+]

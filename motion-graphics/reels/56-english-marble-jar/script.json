@@ -1,0 +1,15 @@
+{
+ "title": "MarbleJar (english)",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian (ElevenLabs premade)",
+ "language_code": "en",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.3,
+  "speed": 1.0
+ },
+ "model_id": "eleven_v4",
+ "script": "Every marble is a cold email. Pour them all into one jar, one domain, and it overflows. Cracked. Spam. Now share them across jars: separate domains, filled slowly, never past the safe line. Every jar lands in the inbox. Mail Infra. mailinfra.co=mailinfra_dot_co."
+}

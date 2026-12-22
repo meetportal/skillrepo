@@ -1,0 +1,44 @@
+[
+ {
+  "id": "1_morning",
+  "from": 0,
+  "to": 148,
+  "what": "1_morning"
+ },
+ {
+  "id": "2_bounces_spam",
+  "from": 148,
+  "to": 274,
+  "what": "2_bounces_spam"
+ },
+ {
+  "id": "3_evening_blocked",
+  "from": 274,
+  "to": 368,
+  "what": "3_evening_blocked"
+ },
+ {
+  "id": "4_replay",
+  "from": 368,
+  "to": 446,
+  "what": "4_replay"
+ },
+ {
+  "id": "5_fix",
+  "from": 446,
+  "to": 572,
+  "what": "5_fix"
+ },
+ {
+  "id": "6_replies",
+  "from": 572,
+  "to": 662,
+  "what": "6_replies"
+ },
+ {
+  "id": "end",
+  "from": 662,
+  "to": 794,
+  "what": "end"
+ }
+]

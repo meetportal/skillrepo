@@ -1,0 +1,62 @@
+[
+ {
+  "id": "1_hook_ball",
+  "from": 0,
+  "to": 71,
+  "what": "1_hook_ball"
+ },
+ {
+  "id": "2_one_cup",
+  "from": 71,
+  "to": 176,
+  "what": "2_one_cup"
+ },
+ {
+  "id": "3_shuffle",
+  "from": 176,
+  "to": 229,
+  "what": "3_shuffle"
+ },
+ {
+  "id": "4_burned_lift",
+  "from": 229,
+  "to": 304,
+  "what": "4_burned_lift"
+ },
+ {
+  "id": "5_more_cups",
+  "from": 304,
+  "to": 419,
+  "what": "5_more_cups"
+ },
+ {
+  "id": "6_lose_one",
+  "from": 419,
+  "to": 448,
+  "what": "6_lose_one"
+ },
+ {
+  "id": "7_others_deliver",
+  "from": 448,
+  "to": 504,
+  "what": "7_others_deliver"
+ },
+ {
+  "id": "8_warm_limits",
+  "from": 504,
+  "to": 589,
+  "what": "8_warm_limits"
+ },
+ {
+  "id": "9_mail_infra_plays",
+  "from": 589,
+  "to": 653,
+  "what": "9_mail_infra_plays"
+ },
+ {
+  "id": "end",
+  "from": 653,
+  "to": 785,
+  "what": "end"
+ }
+]

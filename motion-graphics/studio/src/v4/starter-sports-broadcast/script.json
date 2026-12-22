@@ -1,0 +1,15 @@
+{
+ "title": "SportsBroadcast (english)",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian (ElevenLabs premade)",
+ "language_code": "en",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.3,
+  "speed": 1.0
+ },
+ "model_id": "eleven_v4",
+ "script": "And here comes the campaign, all from one domain! He's going too fast, and he's down. Straight into spam. But watch this play: separate domains, a proper warm-up, safe limits. And it's in the inbox! What a setup by Mail Infra. mailinfra.co=mailinfra_dot_co."
+}

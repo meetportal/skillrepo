@@ -1,0 +1,186 @@
+{
+ "model_id": "music_v2_5",
+ "composition_plan": {
+  "chunks": [
+   {
+    "text": "[Hook] {sparse plucked synth motif and a ticking hi-hat, tension, leaves space}",
+    "duration_ms": 4000,
+    "positive_styles": [
+     "minimal electronic",
+     "modern software brand ad",
+     "120 BPM",
+     "F minor",
+     "dry punchy kick",
+     "muted plucked synth",
+     "clean sub bass",
+     "catchy hook",
+     "sparse"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[Problem] {light groove under a voiceover, slightly uneasy}",
+    "duration_ms": 4800,
+    "positive_styles": [
+     "background music",
+     "under voiceover",
+     "sparse",
+     "light hi-hats",
+     "soft kick"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody",
+     "big drums"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[Turn] {drums stop, just a filtered pad holding one chord}",
+    "duration_ms": 3600,
+    "positive_styles": [
+     "breakdown",
+     "low-pass filtered pad",
+     "suspense"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody",
+     "drums"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[Groove] {steady confident groove, bright plucks, leaves room for a voiceover}",
+    "duration_ms": 15000,
+    "positive_styles": [
+     "groove",
+     "confident",
+     "bright plucks",
+     "sidechained pad",
+     "warm sub bass",
+     "under voiceover"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody",
+     "big builds"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[Drop] {just a filtered pad and a short rising noise, no drums}",
+    "duration_ms": 3000,
+    "positive_styles": [
+     "breakdown",
+     "filtered",
+     "riser"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody",
+     "drums"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[Outro] {full groove returns on the downbeat and keeps going}",
+    "duration_ms": 5000,
+    "positive_styles": [
+     "full groove",
+     "confident",
+     "clean ending",
+     "final stab"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody",
+     "fade out",
+     "reverb wash ending",
+     "silence",
+     "ending",
+     "stop"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[Tag] {the same groove continues without a break, then one clean stab on the final beat}",
+    "duration_ms": 3000,
+    "positive_styles": [
+     "full groove",
+     "confident",
+     "clean ending",
+     "final stab"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody",
+     "fade out",
+     "reverb wash ending",
+     "silence"
+    ],
+    "context_adherence": "high"
+   }
+  ]
+ }
+}

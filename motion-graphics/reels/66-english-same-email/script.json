@@ -1,0 +1,69 @@
+{
+ "title": "Same email (english)",
+ "language": "english",
+ "voice_id": "g7LVvkPWALzPxOQbF6OE",
+ "voice_name": "Jade, Upbeat and Natural (voice library)",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Same email.",
+   "gap_after": 0.1,
+   "direction": "flat, matter of fact"
+  },
+  {
+   "text": "Same list.",
+   "gap_after": 0.1
+  },
+  {
+   "text": "Same minute.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "This one lands in spam.",
+   "gap_after": 0.3,
+   "direction": "drop on spam"
+  },
+  {
+   "text": "And this one... gets a reply.",
+   "gap_after": 0.5,
+   "direction": "small lift, almost a smile"
+  },
+  {
+   "text": "Nothing in the copy changed.",
+   "gap_after": 0.12
+  },
+  {
+   "text": "Only where it was sent from.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "The top one? Your company domain. The one your whole team uses.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "The bottom one? Its own sending domain. Warmed up slowly, sent at a safe pace.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "So when something goes wrong... your real domain never feels it.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Mailinfra=Mail_Infra sets all of that up for you.",
+   "gap_after": 0.18
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.12
+  },
+  {
+   "text": "You only pay once it's working.",
+   "gap_after": 0
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+[
+ {
+  "id": "1_one_house_crowded",
+  "from": 0,
+  "to": 90,
+  "what": "1_one_house_crowded"
+ },
+ {
+  "id": "2_ek_hi_kamra_push_in",
+  "from": 90,
+  "to": 152,
+  "what": "2_ek_hi_kamra_push_in"
+ },
+ {
+  "id": "3_sab_wahin_se_strain",
+  "from": 152,
+  "to": 202,
+  "what": "3_sab_wahin_se_strain"
+ },
+ {
+  "id": "4_toot_house_collapses",
+  "from": 202,
+  "to": 261,
+  "what": "4_toot_house_collapses"
+ },
+ {
+  "id": "5_alag_domains_houses_pop",
+  "from": 261,
+  "to": 332,
+  "what": "5_alag_domains_houses_pop"
+ },
+ {
+  "id": "6_har_inbox_warm",
+  "from": 332,
+  "to": 387,
+  "what": "6_har_inbox_warm"
+ },
+ {
+  "id": "7_spf_dkim_dmarc_locks",
+  "from": 387,
+  "to": 488,
+  "what": "7_spf_dkim_dmarc_locks"
+ },
+ {
+  "id": "8_safe_limit_sending",
+  "from": 488,
+  "to": 563,
+  "what": "8_safe_limit_sending"
+ },
+ {
+  "id": "9_safe_scalable_payoff",
+  "from": 563,
+  "to": 676,
+  "what": "9_safe_scalable_payoff"
+ },
+ {
+  "id": "end",
+  "from": 676,
+  "to": 808,
+  "what": "end"
+ }
+]

@@ -1,0 +1,15 @@
+{
+ "title": "PocketPet (hinglish)",
+ "language": "hinglish",
+ "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+ "voice_name": "Bella (ElevenLabs premade)",
+ "language_code": "hi",
+ "voice_settings": {
+  "stability": 0.45,
+  "similarity_boost": 0.8,
+  "style": 0.35,
+  "speed": 1.0
+ },
+ "model_id": "eleven_v4",
+ "script": "Aapka=आपका domain ek=एक pet ki=की tarah=तरह hai.=है। Ek=एक din=दिन mein=में hazaaron=हज़ारों emails khilaoge,=खिलाओगे, toh=तो bimaar=बीमार ho=हो jaayega.=जाएगा। Spam. Mail Infra dhyan=ध्यान rakhta=रखता hai:=है: alag=अलग domains, roz=रोज़ thoda=थोड़ा warm-up=warm_up aur=और safe limits. Khush=ख़ुश domain, khush=ख़ुश inbox. mailinfra.co=mailinfra_dot_co."
+}

@@ -1,0 +1,15 @@
+{
+ "title": "LockScreen (english)",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian (ElevenLabs premade)",
+ "language_code": "en",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.3,
+  "speed": 1.0
+ },
+ "model_id": "eleven_v4",
+ "script": "Nine A.M. Your campaign goes out. A few replies. Then bounces. Then: marked as spam. By evening, your domain is blocked. Same day, the Mail Infra way: separate domains, warmed-up inboxes, safe limits. Now your lock screen fills with replies. mailinfra.co=mailinfra_dot_co."
+}

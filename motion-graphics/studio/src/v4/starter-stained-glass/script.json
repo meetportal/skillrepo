@@ -1,0 +1,15 @@
+{
+ "title": "StainedGlass (english)",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian (ElevenLabs premade)",
+ "language_code": "en",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.3,
+  "speed": 1.0
+ },
+ "model_id": "eleven_v4",
+ "script": "Your inbox should let the light in. But one domain, no warm-up and no limits block it out. Spam. Bounced. Blocked. Clear the blocks, and the light returns: separate domains, warm-up, safe limits. Mail Infra. mailinfra.co=mailinfra_dot_co."
+}

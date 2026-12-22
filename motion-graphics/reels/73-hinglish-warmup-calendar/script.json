@@ -1,0 +1,58 @@
+{
+ "title": "First day at the gym",
+ "language": "hinglish",
+ "voice_id": "hg1icMxI2KADq9a81ecq",
+ "voice_name": "Sanket",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 2,
+ "lines": [
+  {
+   "text": "Gym ke pehle din... sabse bhaari weight uthaoge?",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Nahi na.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Toh naye inbox se, pehle hi din, poori list ko email kyun?",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Seedha spam.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Warm-up matlab, thoda aaj. Thoda zyada kal.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "Roz ek tick.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Aur cold email ke domains alag rakho.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Main=मेन domain ko haath mat lagao.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Kuch hafte baad... wahi email. Seedha inbox mein.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra yeh warm-up khud chalata hai.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Free mein start karo. Paise tab, jab kaam kare.",
+   "gap_after": 0
+  }
+ ]
+}

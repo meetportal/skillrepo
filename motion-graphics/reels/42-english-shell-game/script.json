@@ -1,0 +1,15 @@
+{
+ "title": "ShellGame (english)",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian (ElevenLabs premade)",
+ "language_code": "en",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.3,
+  "speed": 1.0
+ },
+ "model_id": "eleven_v4",
+ "script": "Keep your eye on the reputation. It's all under one cup: one domain. Shuffle, shuffle, and it's burned. Spam. Now play it with more cups: separate domains. Lose one, the others still deliver. Warmed up, inside safe limits. That's how Mail Infra plays. mailinfra.co=mailinfra_dot_co."
+}

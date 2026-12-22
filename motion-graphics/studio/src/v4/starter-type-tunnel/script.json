@@ -1,0 +1,15 @@
+{
+ "title": "TypeTunnel (hinglish)",
+ "language": "hinglish",
+ "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+ "voice_name": "Bella (ElevenLabs premade)",
+ "language_code": "hi",
+ "voice_settings": {
+  "stability": 0.45,
+  "similarity_boost": 0.8,
+  "style": 0.35,
+  "speed": 1.0
+ },
+ "model_id": "eleven_v4",
+ "script": "Cold email ka=का sabse=सबसे bada=बड़ा sach:=सच: copy nahi,=नहीं, setup. Ek=एक domain. Koi=कोई warm-up=warm_up nahi.=नहीं। Koi=कोई limit nahi.=नहीं। Seedha=सीधा spam. Mail Infra: alag=अलग domains, warm-up=warm_up aur=और safe limits. Sach=सच mein=में inbox. mailinfra.co=mailinfra_dot_co."
+}

@@ -1,0 +1,161 @@
+{
+ "model_id": "music_v2_5",
+ "composition_plan": {
+  "chunks": [
+   {
+    "text": "[Intro] {mellow lo-fi keys, vinyl texture, intimate late night}",
+    "duration_ms": 3600,
+    "positive_styles": [
+     "lo-fi house",
+     "warm Rhodes keys",
+     "120 BPM",
+     "D minor",
+     "soft vinyl crackle",
+     "mellow",
+     "intimate",
+     "catchy hook"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[Talk] {laid back lo-fi groove under spoken voice notes}",
+    "duration_ms": 17600,
+    "positive_styles": [
+     "lo-fi house",
+     "laid back",
+     "soft kick",
+     "brushy hats",
+     "under voiceover",
+     "sparse"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody",
+     "big drums"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[Plan] {groove gains a warm bassline and a little more motion, hopeful}",
+    "duration_ms": 12400,
+    "positive_styles": [
+     "lo-fi house",
+     "warm bassline",
+     "hopeful",
+     "soft claps",
+     "under voiceover"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[Payoff] {quick filtered build into a bright downbeat}",
+    "duration_ms": 3000,
+    "positive_styles": [
+     "build",
+     "filter sweep",
+     "excited"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody",
+     "vocals"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[Outro] {full warm groove, happy, keeps going}",
+    "duration_ms": 5400,
+    "positive_styles": [
+     "lo-fi house",
+     "full groove",
+     "happy",
+     "clean ending",
+     "final stab"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody",
+     "fade out",
+     "silence",
+     "ending",
+     "stop"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[Tag] {the same groove continues without a break, then one clean stab on the final beat}",
+    "duration_ms": 3000,
+    "positive_styles": [
+     "lo-fi house",
+     "full groove",
+     "happy",
+     "clean ending",
+     "final stab"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody",
+     "fade out",
+     "silence"
+    ],
+    "context_adherence": "high"
+   }
+  ]
+ }
+}

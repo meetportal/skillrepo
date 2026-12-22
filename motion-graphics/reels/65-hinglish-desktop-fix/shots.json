@@ -1,0 +1,44 @@
+[
+ {
+  "id": "1_open_setup_window",
+  "from": 0,
+  "to": 102,
+  "what": "1_open_setup_window"
+ },
+ {
+  "id": "2_values_and_errors",
+  "from": 102,
+  "to": 230,
+  "what": "2_values_and_errors"
+ },
+ {
+  "id": "3_spam_blocked_bounced",
+  "from": 230,
+  "to": 340,
+  "what": "3_spam_blocked_bounced"
+ },
+ {
+  "id": "4_drag_to_trash",
+  "from": 340,
+  "to": 394,
+  "what": "4_drag_to_trash"
+ },
+ {
+  "id": "5_setup_wizard",
+  "from": 394,
+  "to": 614,
+  "what": "5_setup_wizard"
+ },
+ {
+  "id": "6_setup_sorted",
+  "from": 614,
+  "to": 655,
+  "what": "6_setup_sorted"
+ },
+ {
+  "id": "end",
+  "from": 655,
+  "to": 787,
+  "what": "end"
+ }
+]

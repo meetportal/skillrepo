@@ -1,0 +1,70 @@
+{
+ "title": "Clinic for a sick email",
+ "language": "hinglish",
+ "voice_id": "06llJPvI62CjqSWOX9Gp",
+ "voice_name": "Pari",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 2,
+ "lines": [
+  {
+   "text": "Haan, boliye. Reply nahi aa rahe?",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Chalo, scan karte hain.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Subject line... healthy.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "Copy? Bilkul fit.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Toh problem kya hai... ruko.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Yeh dekho. Domain.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Cold emails aur invoices, sab ek hi domain se jaa rahe hain.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "Isiliye sab spam mein.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Ilaaj simple hai. Cold email ke liye alag domains.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "Dheere dheere warm-up. Aur roz safe limit.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "Main domain ko aaram do.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Ab scan karo. Dekha? Inbox.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra yeh sab set kar deta hai.",
+   "gap_after": 0.25
+  },
+  {
+   "text": "Free mein start karo. Paise tab, jab kaam kare.",
+   "gap_after": 0
+  }
+ ]
+}

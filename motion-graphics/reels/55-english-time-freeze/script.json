@@ -1,0 +1,15 @@
+{
+ "title": "TimeFreeze (english)",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian (ElevenLabs premade)",
+ "language_code": "en",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.3,
+  "speed": 1.0
+ },
+ "model_id": "eleven_v4",
+ "script": "Freeze. This email is a split second from the spam folder. Look closer: one domain, no warm-up, no limits. That's why. Rewind, with Mail Infra: separate domains, a proper warm-up, safe limits. Play. Straight into the inbox. mailinfra.co=mailinfra_dot_co."
+}

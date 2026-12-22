@@ -1,0 +1,80 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 98,
+  "what": "Chest X-ray on the lightbox with a red envelope where the heart sits, a solid tag \"Reply: none\", and the scan bar moving over it."
+ },
+ {
+  "id": "subject",
+  "from": 99,
+  "to": 241,
+  "what": "The bar wipes down to the subject line and a clean bone; it turns green as \"Subject: healthy\" lands."
+ },
+ {
+  "id": "copy",
+  "from": 242,
+  "to": 318,
+  "what": "Camera tilts to the ribcage while the bar uncovers the email body; \"Copy: fit\" lands."
+ },
+ {
+  "id": "search",
+  "from": 319,
+  "to": 400,
+  "what": "The bar runs back up the film, uncovers an underexposed arm, and stops on \"ruko\" with a failing lamp."
+ },
+ {
+  "id": "domain",
+  "from": 401,
+  "to": 463,
+  "what": "The bar lights the arm and the From line; willowrig.co snaps red and the bone breaks on \"Domain\"."
+ },
+ {
+  "id": "spread",
+  "from": 464,
+  "to": 595,
+  "what": "Camera pulls out; red and the fracture run down into Cold email and Invoices together."
+ },
+ {
+  "id": "spam",
+  "from": 596,
+  "to": 664,
+  "what": "Push down to both limbs; a full-width SPAM tag slams over them."
+ },
+ {
+  "id": "split",
+  "from": 665,
+  "to": 794,
+  "what": "Red drains, the Cold email bone swings away and becomes three bones, one per sending domain."
+ },
+ {
+  "id": "warmup",
+  "from": 795,
+  "to": 904,
+  "what": "Green rises slowly through the three bones and stops at a dashed safe line; ticks land."
+ },
+ {
+  "id": "rest",
+  "from": 905,
+  "to": 985,
+  "what": "Back to the main domain: healed, green, wrapped in a cast with \"aaram\" written on it, carrying only Invoices."
+ },
+ {
+  "id": "rescan",
+  "from": 986,
+  "to": 1090,
+  "what": "Second scan passes clean in green; three replies slide in and \"Inbox\" lands."
+ },
+ {
+  "id": "setup",
+  "from": 1091,
+  "to": 1176,
+  "what": "A prescription slip is clipped on with the Mailinfra panel: domains Healthy, warm-up and safe limit on."
+ },
+ {
+  "id": "cta",
+  "from": 1177,
+  "to": 1378,
+  "what": "The panel slides off and the pen writes \"Free mein start karo\", mailinfra.co and \"Paise tab, jab kaam kare\", then underlines the address and comes to rest."
+ }
+]

@@ -1,0 +1,104 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 90,
+  "what": "Chase view of the envelope van from willowrig.co speeding down a night avenue toward a lit SPAM gate; the red banner already reads Spam ahead."
+ },
+ {
+  "id": "one-domain",
+  "from": 91,
+  "to": 169,
+  "what": "Camera pushes in on the van and its willowrig.co plate; the banner turns ink: You have chosen one domain."
+ },
+ {
+  "id": "full-speed",
+  "from": 170,
+  "to": 224,
+  "what": "Lens widens, streaks stretch and a dial wraps the van, its pointer slamming to Too fast; red banner full speed."
+ },
+ {
+  "id": "hm",
+  "from": 225,
+  "to": 292,
+  "what": "Cut to the front of the van frozen in the road, headlights blinking twice, the banner only says Hm."
+ },
+ {
+  "id": "arrived",
+  "from": 293,
+  "to": 350,
+  "what": "The van skids to a barrier in a dark dead-end lot of parked envelopes; the unlit sign waits behind it."
+ },
+ {
+  "id": "spam",
+  "from": 351,
+  "to": 374,
+  "what": "The SPAM sign flickers on, the lot floods red and the banner slams to Spam."
+ },
+ {
+  "id": "invoices",
+  "from": 375,
+  "to": 444,
+  "what": "Close on three parked envelopes, Invoice in front, Hiring and Support behind, their lamps waking one by one."
+ },
+ {
+  "id": "recalculating",
+  "from": 445,
+  "to": 494,
+  "what": "Overhead map swings round while the van reverses and its red route is swallowed."
+ },
+ {
+  "id": "side-road",
+  "from": 495,
+  "to": 544,
+  "what": "A green route peels off the main road and the first sending van takes it."
+ },
+ {
+  "id": "domains",
+  "from": 545,
+  "to": 619,
+  "what": "Three green side roads, each with its own van and road sign: trywillowrig.com, getwillowrig.io, willowrig.email; the main van backs away home."
+ },
+ {
+  "id": "warm-up",
+  "from": 620,
+  "to": 704,
+  "what": "Three vans crawl toward camera under the Mailinfra panel; warm-up switches on and each domain turns from Warming to Healthy."
+ },
+ {
+  "id": "slower",
+  "from": 705,
+  "to": 824,
+  "what": "Same dial as before, now easing into the green; a snail overtakes the van while the banner says No, slower."
+ },
+ {
+  "id": "parked-home",
+  "from": 825,
+  "to": 949,
+  "what": "The garage door rolls up on the main domain van, asleep in warm light; a glint sweeps across it on Not a scratch."
+ },
+ {
+  "id": "arrived-inbox",
+  "from": 950,
+  "to": 993,
+  "what": "The three vans pull up at the brick inbox building; the banner reads arrived."
+ },
+ {
+  "id": "replies",
+  "from": 994,
+  "to": 1043,
+  "what": "The Inbox sign lights up and three replies land one after another."
+ },
+ {
+  "id": "route-by",
+  "from": 1044,
+  "to": 1079,
+  "what": "The arrival card slides up: Route by Mailinfra, three domains Healthy."
+ },
+ {
+  "id": "offer",
+  "from": 1080,
+  "to": 1305,
+  "what": "The card becomes the call to action: Start free button, mailinfra.co, Only pay when it works; one press on the button, then a calm hold."
+ }
+]

@@ -1,15 +1,22 @@
 import { bundle } from "@remotion/bundler";
-import { renderStill, selectComposition } from "@remotion/renderer";
+import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
 import path from "node:path";
 const [entry, comp, outDir, ...frames] = process.argv.slice(2);
-if (!entry || !comp || !outDir || frames.length === 0) {
+const queue = frames.flatMap((f) => f.split(",")).map(Number);
+if (!entry || !comp || !outDir || queue.length === 0 || queue.some((f) => !Number.isInteger(f))) {
   console.error("usage: node stills.mjs <entry.ts> <CompositionId> <out-dir> <frame> [frame ...]");
   process.exit(1);
 }
-const serveUrl = await bundle({ entryPoint: path.resolve(entry), publicDir: path.resolve("public") });
-const composition = await selectComposition({ serveUrl, id: comp, chromiumOptions: { gl: "angle" } });
-for (const f of frames.map(Number)) {
-  const format = process.env.FORMAT === "png" ? "png" : "jpeg";
-  await renderStill({ serveUrl, composition, frame: f, output: `${outDir}/f${String(f).padStart(4, "0")}.${format === "png" ? "png" : "jpg"}`, imageFormat: format, scale: Number(process.env.SCALE ?? 0.4), chromiumOptions: { gl: "angle" } });
-  console.log("still", f);
-}
+const chromiumOptions = { gl: "angle" };
+const [serveUrl, puppeteerInstance] = await Promise.all([bundle({ entryPoint: path.resolve(entry), publicDir: path.resolve("public") }), openBrowser("chrome", { chromiumOptions })]);
+const composition = await selectComposition({ serveUrl, id: comp, chromiumOptions, puppeteerInstance });
+const png = process.env.FORMAT === "png";
+const scale = Number(process.env.SCALE ?? 0.4);
+const worker = async () => {
+  for (let f = queue.shift(); f !== undefined; f = queue.shift()) {
+    await renderStill({ serveUrl, composition, frame: f, output: `${outDir}/f${String(f).padStart(4, "0")}.${png ? "png" : "jpg"}`, imageFormat: png ? "png" : "jpeg", scale, chromiumOptions, puppeteerInstance });
+    console.log("still", f);
+  }
+};
+await Promise.all(Array.from({ length: Number(process.env.JOBS ?? 4) }, worker));
+await puppeteerInstance.close({ silent: true });

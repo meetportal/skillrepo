@@ -1,0 +1,15 @@
+{
+ "title": "FableBook (english)",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian (ElevenLabs premade)",
+ "language_code": "en",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.3,
+  "speed": 1.0
+ },
+ "model_id": "eleven_v4",
+ "script": "Once upon a time, a hasty hare sent every letter from one domain, all at once. The gate slammed shut: spam. The patient tortoise used separate domains, warmed up slowly and kept to safe limits. He reached the inbox. The moral: Mail Infra. mailinfra.co=mailinfra_dot_co."
+}

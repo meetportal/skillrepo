@@ -1,0 +1,38 @@
+{
+ "end_len": 132,
+ "shots": [
+  {"id": "1_typing", "word": 0, "offset": -6},
+  {"id": "2_autocomplete", "word": 5, "offset": -6},
+  {"id": "3_results_copy", "word": 11, "offset": -6},
+  {"id": "4_setup_answer", "word": 17, "offset": -6},
+  {"id": "5_fix_search", "word": 26, "offset": -6},
+  {"id": "6_mail_infra", "word": 37, "offset": -6},
+  {"id": "end", "word": 43, "offset": -6}
+ ],
+ "cues": [
+  {"word": 0, "offset": 0, "name": "10-keys", "db": -27},
+  {"word": 3, "offset": 0, "name": "10-keys", "db": -27},
+  {"word": 5, "offset": 0, "name": "05-pop", "db": -25},
+  {"word": 5, "offset": 8, "name": "05-tick", "db": -26},
+  {"word": 5, "offset": 16, "name": "05-tick", "db": -26},
+  {"word": 5, "offset": 24, "name": "05-tick", "db": -26},
+  {"word": 8, "offset": 0, "name": "05-tick", "db": -26},
+  {"word": 9, "offset": -2, "name": "10-spam", "db": -22},
+  {"word": 10, "offset": 10, "name": "12-click", "db": -23},
+  {"word": 11, "offset": 0, "name": "06-slide", "db": -26},
+  {"word": 14, "offset": 0, "name": "06-pen", "db": -24},
+  {"word": 14, "offset": 2, "name": "06-stamp", "db": -24},
+  {"word": 17, "offset": 0, "name": "14-hit", "db": -22},
+  {"word": 20, "offset": 0, "name": "10-error", "db": -25},
+  {"word": 22, "offset": 0, "name": "10-error", "db": -25},
+  {"word": 24, "offset": 0, "name": "10-error", "db": -25},
+  {"word": 26, "offset": 0, "name": "10-keys", "db": -26},
+  {"word": 29, "offset": 0, "name": "06-slide", "db": -26},
+  {"word": 30, "offset": 0, "name": "10-green", "db": -24},
+  {"word": 32, "offset": 0, "name": "10-green", "db": -24},
+  {"word": 34, "offset": 0, "name": "10-green", "db": -24},
+  {"word": 37, "offset": 0, "name": "10-chime", "db": -23},
+  {"word": 43, "offset": -20, "name": "14-whoosh", "db": -24},
+  {"word": 43, "offset": 40, "name": "05-sting", "db": -19}
+ ]
+}

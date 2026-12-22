@@ -1,0 +1,50 @@
+[
+ {
+  "id": "1_cover",
+  "from": 0,
+  "to": 95,
+  "what": "1_cover"
+ },
+ {
+  "id": "2_step_one_domains",
+  "from": 95,
+  "to": 234,
+  "what": "2_step_one_domains"
+ },
+ {
+  "id": "3_step_two_warmup",
+  "from": 234,
+  "to": 342,
+  "what": "3_step_two_warmup"
+ },
+ {
+  "id": "4_step_three_limits",
+  "from": 342,
+  "to": 456,
+  "what": "4_step_three_limits"
+ },
+ {
+  "id": "5_step_four_send",
+  "from": 456,
+  "to": 534,
+  "what": "5_step_four_send"
+ },
+ {
+  "id": "6_do_not_page",
+  "from": 534,
+  "to": 613,
+  "what": "6_do_not_page"
+ },
+ {
+  "id": "7_assembled",
+  "from": 613,
+  "to": 696,
+  "what": "7_assembled"
+ },
+ {
+  "id": "end",
+  "from": 696,
+  "to": 828,
+  "what": "end"
+ }
+]

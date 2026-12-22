@@ -1,0 +1,15 @@
+{
+ "title": "ShadowPuppets (hinglish)",
+ "language": "hinglish",
+ "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+ "voice_name": "Bella (ElevenLabs premade)",
+ "language_code": "hi",
+ "voice_settings": {
+  "stability": 0.45,
+  "similarity_boost": 0.8,
+  "style": 0.35,
+  "speed": 1.0
+ },
+ "model_id": "eleven_v4",
+ "script": "Ek=एक kahaani.=कहानी। Ek=एक jaldbaaz=जल्दबाज़ sender, ek=एक hi=ही domain, aur=और hazaaron=हज़ारों chitthiyan.=चिट्ठियाँ। Darbaan=दरबान ne=ने darwaza=दरवाज़ा band=बंद kar=कर diya:=दिया: spam. Phir=फिर sender laut=लौट aaya,=आया, alag=अलग domains ke=के saath,=साथ, dheere=धीरे dheere,=धीरे, safe limits mein.=में। Darwaza=दरवाज़ा khul=खुल gaya:=गया: inbox. mailinfra.co=mailinfra_dot_co."
+}

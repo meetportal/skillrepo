@@ -1,0 +1,50 @@
+[
+ {
+  "id": "1_egg_pet",
+  "from": 0,
+  "to": 85,
+  "what": "1_egg_pet"
+ },
+ {
+  "id": "2_overfeed",
+  "from": 85,
+  "to": 151,
+  "what": "2_overfeed"
+ },
+ {
+  "id": "3_sick",
+  "from": 151,
+  "to": 209,
+  "what": "3_sick"
+ },
+ {
+  "id": "4_spam",
+  "from": 209,
+  "to": 251,
+  "what": "4_spam"
+ },
+ {
+  "id": "5_mail_infra_care",
+  "from": 251,
+  "to": 314,
+  "what": "5_mail_infra_care"
+ },
+ {
+  "id": "6_routine",
+  "from": 314,
+  "to": 437,
+  "what": "6_routine"
+ },
+ {
+  "id": "7_happy",
+  "from": 437,
+  "to": 516,
+  "what": "7_happy"
+ },
+ {
+  "id": "end",
+  "from": 516,
+  "to": 648,
+  "what": "end"
+ }
+]
