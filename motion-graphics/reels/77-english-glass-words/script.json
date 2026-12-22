@@ -1,0 +1,78 @@
+{
+ "title": "Same words, different address",
+ "language": "english",
+ "voice_id": "g7LVvkPWALzPxOQbF6OE",
+ "voice_name": "Jade",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "You know that feeling... when you hit send, and then nothing?",
+   "gap_after": 0.5
+  },
+  {
+   "text": "So you rewrite it.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "Shorter. Warmer. A better subject.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Still nothing.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Here's what nobody tells you.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "It might not be the words.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "It might be the address they came from.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Your main domain was never meant for this.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "So let it rest. Give cold email its own domains, and warm them up gently.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Same words.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "Different address.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "And then...",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Hey, this is great timing.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra sets it all up.",
+   "gap_after": 0.25
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "You only pay once it's working.",
+   "gap_after": 0.0
+  }
+ ]
+}

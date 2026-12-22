@@ -1,0 +1,86 @@
+[
+ {
+  "id": "sent",
+  "from": 0,
+  "to": 180,
+  "what": "Hello. cast in glass stands fogged on a wet stone ledge before dawn, a label under it reads Sent. No reply. A pulse of light runs through it on send, then the fog closes."
+ },
+ {
+  "id": "recast",
+  "from": 181,
+  "to": 307,
+  "what": "The glass heats until it is molten and is recast on the beat, each cut a new camera: Hi. low and close, Hey there. pushing in from the left, Quick question. from above. Each one cools and fogs over again."
+ },
+ {
+  "id": "still-nothing",
+  "from": 308,
+  "to": 359,
+  "what": "The camera pulls back, the light goes colder and the last word sits small in the fog, unanswered."
+ },
+ {
+  "id": "nobody-tells",
+  "from": 360,
+  "to": 419,
+  "what": "Low angle at the water line, the glass word against the empty sky."
+ },
+ {
+  "id": "not-the-words",
+  "from": 420,
+  "to": 470,
+  "what": "The glass turns back into Hello. and clears for a moment: nothing was wrong with the word."
+ },
+ {
+  "id": "the-address",
+  "from": 471,
+  "to": 659,
+  "what": "The camera drops to the stone, where willowrig.co burns red and the fog pours out of the letters."
+ },
+ {
+  "id": "let-it-rest",
+  "from": 660,
+  "to": 677,
+  "what": "The red goes out, the engraving fades, the No reply label drops into the sea and the word starts to lift."
+ },
+ {
+  "id": "own-domains",
+  "from": 678,
+  "to": 824,
+  "what": "It glides over the water to a clean stone engraved with three sending domains, which light up one by one as the sun rises."
+ },
+ {
+  "id": "same-words",
+  "from": 825,
+  "to": 864,
+  "what": "The same Hello., clear, with the sun and its caustics coming through it."
+ },
+ {
+  "id": "different-address",
+  "from": 865,
+  "to": 916,
+  "what": "Cut to the stone below it: trywillowrig.com, lit."
+ },
+ {
+  "id": "and-then",
+  "from": 917,
+  "to": 959,
+  "what": "The camera pulls back and leaves room beside the word."
+ },
+ {
+  "id": "reply",
+  "from": 960,
+  "to": 1026,
+  "what": "Hey, this is great timing. rises out of the wet stone as a second glass word, labelled Priya Nair replied."
+ },
+ {
+  "id": "mailinfra",
+  "from": 1027,
+  "to": 1094,
+  "what": "An engraved Mailinfra plate under the word: sending domains, warm-up and safe pace tick on."
+ },
+ {
+  "id": "offer",
+  "from": 1095,
+  "to": 1320,
+  "what": "Start free in glass at hero size, mailinfra.co and You only pay once it's working. lit in the stone."
+ }
+]

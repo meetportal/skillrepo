@@ -1,0 +1,80 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 50,
+  "what": "Night, one swinging lamp on a cork wall: a printed photo of an empty inbox stamped No replies, red string leaving its pin."
+ },
+ {
+  "id": "stopped",
+  "from": 51,
+  "to": 155,
+  "what": "The camera slides down the string to three reply slips; the third, from Priya Nair, says nothing."
+ },
+ {
+  "id": "copy",
+  "from": 156,
+  "to": 314,
+  "what": "First suspect card, a mugshot of the email. A stamp block slams Cleared on it and a sticky note says Nice email."
+ },
+ {
+  "id": "list",
+  "from": 315,
+  "to": 493,
+  "what": "Second suspect card, a mugshot of the list. Cleared, and every name gets a tick."
+ },
+ {
+  "id": "race",
+  "from": 494,
+  "to": 571,
+  "what": "The camera drops to the cork and races along the red string from pin to pin."
+ },
+ {
+  "id": "one-domain",
+  "from": 572,
+  "to": 609,
+  "what": "The string ends at the card Sent from willowrig.co, alone in frame."
+ },
+ {
+  "id": "web",
+  "from": 610,
+  "to": 719,
+  "what": "One pull back: Cold email, Invoices and Hiring land around the domain, every string snaps tight and turns red, Spam flags drop."
+ },
+ {
+  "id": "overload",
+  "from": 720,
+  "to": 835,
+  "what": "Push in while the strings strain, then Overloaded is stamped on the domain card."
+ },
+ {
+  "id": "snip",
+  "from": 836,
+  "to": 881,
+  "what": "Scissors cut the cold email string and its Spam flag falls away."
+ },
+ {
+  "id": "split",
+  "from": 882,
+  "to": 994,
+  "what": "The cold email card is carried to clean cork and re-pinned to three sending domain tags; bulbs warm up one by one and the string turns green."
+ },
+ {
+  "id": "morning",
+  "from": 995,
+  "to": 1070,
+  "what": "Morning light through blinds on the same inbox photo; a reply from Priya Nair is pinned over No replies."
+ },
+ {
+  "id": "file",
+  "from": 1071,
+  "to": 1116,
+  "what": "The case file on the desk: a Mailinfra report, three domains Healthy, Warm-up switched on."
+ },
+ {
+  "id": "offer",
+  "from": 1117,
+  "to": 1351,
+  "what": "The folder closes, Solved is stamped, the red string ties it shut and Start free, mailinfra.co, Pay once it works. are typed at hero size."
+ }
+]

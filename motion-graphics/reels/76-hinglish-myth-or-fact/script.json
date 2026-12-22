@@ -1,0 +1,66 @@
+{
+ "title": "Myth ya fact",
+ "language": "hinglish",
+ "voice_id": "N0QA9HCeaKXxBMW50uql",
+ "voice_name": "Yashraj",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Myth ya fact? Cold email spam mein jaata hai... kyunki copy kharab hai.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Myth.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Spam filter sabse pehle dekhta hai... email bheja kisne.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Agla. Naya inbox liya, aaj hi poori list ko bhej do.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Myth. Pehle warm-up. Thoda thoda, roz.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Main=मेन domain se bhejo, trust zyada milega?",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Yeh sabse mehenga myth hai.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Ek baar spam laga, toh invoices bhi wahin jaa sakte hain.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Toh fact kya hai?",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Cold email ke liye alag domains. Dheere dheere warm-up. Aur koi jaldi nahi.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Phir aata hai... reply.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra yeh sab set kar deta hai.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Free mein start karo. Paise tab, jab kaam kare.",
+   "gap_after": 0.0
+  }
+ ]
+}

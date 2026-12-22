@@ -1,0 +1,92 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 173,
+  "what": "Quiz stage: the first claim card stands over two huge buzzers and a mallet hovers over the red Myth dome, its shadow across the word."
+ },
+ {
+  "id": "slam-one",
+  "from": 174,
+  "to": 209,
+  "what": "Close on the red dome: the mallet slams it, it squashes and lights up, the whole set turns red."
+ },
+ {
+  "id": "sender",
+  "from": 210,
+  "to": 350,
+  "what": "The card rises on two rods and flips to the email header, then sam@willowrig.co is marked in solid red."
+ },
+ {
+  "id": "next-claim",
+  "from": 351,
+  "to": 489,
+  "what": "The card drops through the hatch, the light wall says Agla, the second claim lands and envelopes shoot out from both sides."
+ },
+ {
+  "id": "slam-two",
+  "from": 490,
+  "to": 514,
+  "what": "Second slam in the wide view: red flash, envelopes raining through it."
+ },
+ {
+  "id": "warm-up",
+  "from": 515,
+  "to": 605,
+  "what": "The card flips to Warm-up and seven steps fill one at a time with the voice."
+ },
+ {
+  "id": "main-domain",
+  "from": 606,
+  "to": 721,
+  "what": "The third claim lands: Main domain se bhejo, trust zyada milega?"
+ },
+ {
+  "id": "costly",
+  "from": 722,
+  "to": 795,
+  "what": "Tilted close view, the lights sink while the mallet rises, then the heaviest slam."
+ },
+ {
+  "id": "trapdoor",
+  "from": 796,
+  "to": 914,
+  "what": "The hatch marked SPAM swallows the claim, an invoice from willowrig.co lands on it, teeters and falls through too."
+ },
+ {
+  "id": "dark",
+  "from": 915,
+  "to": 974,
+  "what": "Lights out, one spot on the green Fact dome that nobody has pressed."
+ },
+ {
+  "id": "fact",
+  "from": 975,
+  "to": 991,
+  "what": "The green dome is pressed for the first time and a green wave runs through the set."
+ },
+ {
+  "id": "panel",
+  "from": 992,
+  "to": 1146,
+  "what": "The Mailinfra panel rises out of the same hatch: three sending domains turn Healthy, Warm-up switches on and fills slowly."
+ },
+ {
+  "id": "reply",
+  "from": 1147,
+  "to": 1229,
+  "what": "A sealed envelope is lowered in and flips to a reply from Priya Nair."
+ },
+ {
+  "id": "mailinfra",
+  "from": 1230,
+  "to": 1314,
+  "what": "The light wall behind the stage lights up with Mailinfra and ticks Domains, Warm-up and Replies."
+ },
+ {
+  "id": "offer",
+  "from": 1315,
+  "to": 1499,
+  "what": "The light wall carries Free mein start karo, mailinfra.co, Paise tab, jab kaam kare over the glowing green dome."
+ }
+]

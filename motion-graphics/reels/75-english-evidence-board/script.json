@@ -1,0 +1,70 @@
+{
+ "title": "The case of the missing replies",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Nobody heard a thing.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "One day, the replies just... stopped.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "First suspect. The copy.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Alibi checks out. People liked it.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Second suspect. The list.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Clean. Every name on it was real.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Then we traced where it was sent from.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "One domain. Cold email, invoices, hiring... all of it.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "It never looked dangerous. It was just doing too much.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "So we split it up. Cold email gets its own domains, warmed up slowly.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "And this morning? A reply.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra sets it all up.",
+   "gap_after": 0.25
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}
