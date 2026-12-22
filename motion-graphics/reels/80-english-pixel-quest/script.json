@@ -1,0 +1,78 @@
+{
+ "title": "Reach the inbox",
+ "language": "english",
+ "voice_id": "g7LVvkPWALzPxOQbF6OE",
+ "voice_name": "Jade",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Okay. New game. Reach the inbox.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "I'll just send everything from my main domain. What could go wrong?",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Oh.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Oh no.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Spam.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "And it took my invoices. That's so unfair.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Fine. Try again.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Wait... you can pick different domains?",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Ones just for cold email. And you have to warm them up first.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Slow... slow... okay, this is actually working.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "And my main domain's just up there. Watching. Totally safe.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "And...",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Reply!",
+   "gap_after": 0.5
+  },
+  {
+   "text": "So that's what Mailinfra=Mail_Infra does.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}

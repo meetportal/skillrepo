@@ -1,0 +1,86 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 119,
+  "what": "A yellow handheld toy fills the frame: the pet is swollen and green among envelopes under Pet kharab, then it rewinds to a small happy pet named willowrig.co that jumps with hearts."
+ },
+ {
+  "id": "little-food",
+  "from": 120,
+  "to": 249,
+  "what": "A thumb taps the feed button once per envelope, the pet eats and the belly gauge fills three green boxes."
+ },
+ {
+  "id": "mash",
+  "from": 250,
+  "to": 329,
+  "what": "Close on the feed button: the thumb hovers, then mashes while envelopes drop past the pet's wide eyes."
+ },
+ {
+  "id": "pour",
+  "from": 330,
+  "to": 374,
+  "what": "Envelopes rain over the whole LCD, the pet balloons and the gauge runs into red."
+ },
+ {
+  "id": "bloated",
+  "from": 375,
+  "to": 407,
+  "what": "Slow push in on the bloated pet's face as it realises."
+ },
+ {
+  "id": "sick",
+  "from": 408,
+  "to": 454,
+  "what": "Cut out: the pet goes green and dizzy under a red Pet kharab banner and the toy shakes."
+ },
+ {
+  "id": "spam",
+  "from": 455,
+  "to": 509,
+  "what": "Sirens flash, SPAM slams across the LCD and the room turns red."
+ },
+ {
+  "id": "invoices",
+  "from": 510,
+  "to": 606,
+  "what": "A worried stack of invoices slides in, gets stamped SPAM and falls away."
+ },
+ {
+  "id": "comfort",
+  "from": 607,
+  "to": 697,
+  "what": "Wide on the bedside table: the thumb presses the heart button, the crying pet shrinks back to healthy and the evening light warms up."
+ },
+ {
+  "id": "sending-domains",
+  "from": 698,
+  "to": 839,
+  "what": "Three eggs named after the sending domains hatch and grow a little with every ticked day."
+ },
+ {
+  "id": "rest",
+  "from": 840,
+  "to": 908,
+  "what": "Night on the LCD: willowrig.co sleeps under a blanket and the room dims."
+ },
+ {
+  "id": "first-reply",
+  "from": 909,
+  "to": 989,
+  "what": "A chick walks in with a letter that opens into Priya Nair's reply."
+ },
+ {
+  "id": "care",
+  "from": 990,
+  "to": 1079,
+  "what": "A Mailinfra cartridge clunks into the toy and the care screen shows three healthy sending domains."
+ },
+ {
+  "id": "offer",
+  "from": 1080,
+  "to": 1275,
+  "what": "The LCD carries Free mein start karo, mailinfra.co, Paise tab, jab kaam kare, with the thumb on the button and the pets dancing below."
+ }
+]

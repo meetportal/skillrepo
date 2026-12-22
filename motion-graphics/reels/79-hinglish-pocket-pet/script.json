@@ -1,0 +1,62 @@
+{
+ "title": "Domain ek pet hai",
+ "language": "hinglish",
+ "voice_id": "3gsg3cxXyFLcGIfNbM6C",
+ "voice_name": "Raju",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Yeh hai tumhara domain. Dekho kitna khush hai.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Ise roz thode se emails pasand hain. Bas thode se.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Par tumne kya kiya? Poori list ek saath khila di.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Ab dekho. Pet kharab.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Seedha spam mein.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Aur jo invoices iske saath the? Woh bhi.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Arre, ro mat. Theek ho jaayega.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Cold email ke liye alag domains paalo. Dheere dheere bada karo.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Main=मेन wale ko aaram karne do.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Dekho... pehla reply aaya.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Khayal rakhne ka kaam? Mailinfra=Mail_Infra ka.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Free mein start karo. Paise tab, jab kaam kare.",
+   "gap_after": 0.0
+  }
+ ]
+}

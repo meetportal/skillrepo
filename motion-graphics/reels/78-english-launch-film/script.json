@@ -1,0 +1,62 @@
+{
+ "title": "The part it checks",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "This is an inbox.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "On the other side of it is someone you'd love to work with.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Between you and them... a filter.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Before anyone reads your pitch, it checks who sent it.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "So we built the part it checks.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Sending domains, kept separate from yours.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Inboxes that warm up before they speak.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "And a pace that never looks like a blast.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "You write the email. We look after the road it takes.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra.=Mail_Infra.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "You only pay once it's working.",
+   "gap_after": 0.0
+  }
+ ]
+}

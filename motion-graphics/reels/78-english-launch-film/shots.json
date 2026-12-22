@@ -1,0 +1,86 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 63,
+  "what": "The white envelope hangs an inch from a wall of light, its leading edge glowing red, with This is an inbox standing above it."
+ },
+ {
+  "id": "other-side",
+  "from": 64,
+  "to": 179,
+  "what": "The camera flies through the wall of light into a warm lamplit office and settles on the brass plate Priya Nair, Head of Sales."
+ },
+ {
+  "id": "between",
+  "from": 180,
+  "to": 227,
+  "what": "From behind the envelope: the road runs under the dim wall to the lit desk."
+ },
+ {
+  "id": "filter",
+  "from": 228,
+  "to": 260,
+  "what": "The wall slams on and hides the room, with A filter cut out of the light."
+ },
+ {
+  "id": "check",
+  "from": 261,
+  "to": 384,
+  "what": "The envelope is turned over, a beam reads sam@willowrig.co, the address and the whole wall go red and it is held."
+ },
+ {
+  "id": "built",
+  "from": 385,
+  "to": 468,
+  "what": "Hard cut to black: a machined block catches the light while So we built the part it checks lands word by word."
+ },
+ {
+  "id": "slots",
+  "from": 469,
+  "to": 514,
+  "what": "Three lit trays slide out one by one with the sending domains."
+ },
+ {
+  "id": "yours",
+  "from": 515,
+  "to": 563,
+  "what": "willowrig.co stands alone on its own slab in front, the block far behind it."
+ },
+ {
+  "id": "warm-up",
+  "from": 564,
+  "to": 648,
+  "what": "In the dark, each tray's light goes from ember to white."
+ },
+ {
+  "id": "pace",
+  "from": 649,
+  "to": 741,
+  "what": "Envelopes leave the slots one per beat and travel down the lit road, evenly spaced."
+ },
+ {
+  "id": "pass",
+  "from": 742,
+  "to": 806,
+  "what": "The same envelope, now from trywillowrig.com, is read in green, the wall opens to clear light and it reaches the desk."
+ },
+ {
+  "id": "reply",
+  "from": 807,
+  "to": 869,
+  "what": "Priya Nair's reply flies back through the opening: Sure, Thursday works?"
+ },
+ {
+  "id": "name",
+  "from": 870,
+  "to": 901,
+  "what": "Close on the Mailinfra logo milled into the block as it lights up."
+ },
+ {
+  "id": "offer",
+  "from": 902,
+  "to": 1140,
+  "what": "The block at rest with Start free, mailinfra.co and You only pay once it's working lit above it."
+ }
+]

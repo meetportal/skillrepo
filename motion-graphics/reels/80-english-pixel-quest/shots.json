@@ -1,0 +1,146 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 26,
+  "what": "Slow-motion fall: the envelope hero hangs over a pit of red slime, giant SPAM letters rising under its boots and a Game over sign half lit above."
+ },
+ {
+  "id": "new-game",
+  "from": 27,
+  "to": 52,
+  "what": "Snap to the start screen at dusk; the New game button is pressed and the hero jumps."
+ },
+ {
+  "id": "title",
+  "from": 53,
+  "to": 97,
+  "what": "The title slams in word by word, Reach the inbox, while the hero looks up at the far inbox tower."
+ },
+ {
+  "id": "sack",
+  "from": 98,
+  "to": 177,
+  "what": "The hero heaves a sack several times its size, labelled willowrig.co, with Invoices and Cold email sticking out, toward a rope bridge."
+ },
+ {
+  "id": "bridge",
+  "from": 178,
+  "to": 225,
+  "what": "They are out on the bridge, which sags under the sack above the slime."
+ },
+ {
+  "id": "crack",
+  "from": 226,
+  "to": 258,
+  "what": "A plank drops; the hero freezes and looks back at the sack."
+ },
+ {
+  "id": "oh-no",
+  "from": 259,
+  "to": 299,
+  "what": "The hero looks straight at us, then the bridge snaps, the sack falls, and the rope yanks the hero after it."
+ },
+ {
+  "id": "spam",
+  "from": 300,
+  "to": 344,
+  "what": "Splash, and SPAM bursts out of the slime at full width; the hero surfaces under it wearing slime. One heart is lost."
+ },
+ {
+  "id": "invoices",
+  "from": 345,
+  "to": 404,
+  "what": "A big invoice sheet drifts off through the slime while the hero reaches for it."
+ },
+ {
+  "id": "unfair",
+  "from": 405,
+  "to": 477,
+  "what": "Close on a deadpan hero under a fully lit Game over sign as the invoice sinks."
+ },
+ {
+  "id": "fine",
+  "from": 478,
+  "to": 500,
+  "what": "A long sigh and one flat blink."
+ },
+ {
+  "id": "try-again",
+  "from": 501,
+  "to": 536,
+  "what": "The sign becomes a green Try again button; the hero sets its jaw, the button is pressed and an iris closes on its face."
+ },
+ {
+  "id": "pick",
+  "from": 537,
+  "to": 630,
+  "what": "Character select in a stone wall: three sleeping envelope heroes, each named after a sending domain, wake and light up one by one."
+ },
+ {
+  "id": "cold-only",
+  "from": 631,
+  "to": 689,
+  "what": "The header turns green, Cold email only, and the three heroes hop in turn while the main hero cheers."
+ },
+ {
+  "id": "warm-up",
+  "from": 690,
+  "to": 759,
+  "what": "Campfire checkpoint: the Mailinfra panel fills its warm-up bar slowly from ember to green and reads Healthy."
+ },
+ {
+  "id": "slow",
+  "from": 760,
+  "to": 831,
+  "what": "The three heroes hop in step across small stones above the slime, very carefully; lanterns turn green behind them."
+ },
+ {
+  "id": "working",
+  "from": 832,
+  "to": 899,
+  "what": "The hops speed up and the worry turns into grins."
+ },
+ {
+  "id": "up-there",
+  "from": 900,
+  "to": 966,
+  "what": "The camera reaches a tower and climbs to a balcony where the main domain hero stands behind a willowrig.co banner."
+ },
+ {
+  "id": "watching",
+  "from": 967,
+  "to": 993,
+  "what": "It raises binoculars and stares."
+ },
+ {
+  "id": "safe",
+  "from": 994,
+  "to": 1039,
+  "what": "The banner turns green with a tick, the invoices sit beside it and a bird lands on its head."
+ },
+ {
+  "id": "and",
+  "from": 1040,
+  "to": 1079,
+  "what": "The three heroes knock on a giant mailbox; nothing, then the door shakes and light leaks out."
+ },
+ {
+  "id": "reply",
+  "from": 1080,
+  "to": 1139,
+  "what": "The door bursts open, light and letters pour out, and three replies land under a big Reply!"
+ },
+ {
+  "id": "mailinfra",
+  "from": 1140,
+  "to": 1180,
+  "what": "Win screen: the Mailinfra logo drops in above all four heroes dancing at the open mailbox."
+ },
+ {
+  "id": "offer",
+  "from": 1181,
+  "to": 1395,
+  "what": "Start free in giant pixel lettering, the mailinfra.co button, then Pay once it works. One press, fireworks and dancing hold to the end."
+ }
+]
