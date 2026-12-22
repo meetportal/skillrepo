@@ -112,6 +112,12 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `72-hinglish-xray-scanner` | a doctor X-rays a sick cold email | Pari |
 | `73-hinglish-warmup-calendar` | a new inbox's first day at the gym | Sanket |
 | `74-hinglish-sorting-line` | the spam filter explains itself | Guddu |
+| `75-english-evidence-board` | a detective follows the string to the main domain | Brian |
+| `76-hinglish-myth-or-fact` | a quiz show slams the buzzer on bad cold email advice | Yashraj |
+| `77-english-glass-words` | the same glass word fogs on one address and clears on another | Jade |
+| `78-english-launch-film` | one envelope against the filter, shot like a keynote film | Brian |
+| `79-hinglish-pocket-pet` | your domain is a toy pet that gets overfed | Raju |
+| `80-english-pixel-quest` | an envelope hero falls into spam, then tries again the right way | Jade |
 
 ## Reels
 
