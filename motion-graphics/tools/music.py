@@ -37,6 +37,19 @@ def fill_tail(path: pathlib.Path, bar: float = 2.0) -> None:
     print(f"filled the last {span:.0f} s of {path.name}, the bed went quiet {gap:.1f} s early")
 
 
+def report_levels(path: pathlib.Path, body: dict) -> None:
+    at, levels = 0.0, []
+    for chunk in body.get("composition_plan", {}).get("chunks", []):
+        length = chunk["duration_ms"] / 1000
+        log = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-ss", str(at), "-t", str(length), "-i", str(path), "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr
+        levels.append((chunk["text"].split("]")[0].strip("["), float(log.split("mean_volume: ")[1].split()[0])))
+        at += length
+    print(path.name, " ".join(f"{name} {level}" for name, level in levels))
+    level = dict(levels)
+    if {"Fix", "Payoff"} <= level.keys() and level["Payoff"] < max(level.values()) - 4:
+        print(f"weak payoff in {path.name}: generate another variant")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate instrumental beds from a reel's music.json (a composition plan or a prompt), several variants")
     parser.add_argument("plan", type=pathlib.Path, help="reels/<id>/music.json")
@@ -59,7 +72,7 @@ def main() -> None:
         except urllib.error.HTTPError as error:
             raise SystemExit(f"{error.code} {error.read().decode()[:400]}") from error
         fill_tail(dst)
-        print(dst)
+        report_levels(dst, body)
 
 
 if __name__ == "__main__":

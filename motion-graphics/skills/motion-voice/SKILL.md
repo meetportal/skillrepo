@@ -64,6 +64,8 @@ python3 tools/voice.py all reels/<id>/script.json --out studio/public/vo/<id>
 ## Check
 
 - Transcribe the assembled track and compare it with the script: `curl -s -X POST https://api.elevenlabs.io/v1/speech-to-text -H "xi-api-key: $KEY" -F model_id=scribe_v1 -F file=@studio/public/vo/<id>/vo.wav`. Any wrong word means a new take for that line.
+- A line that follows a one-word line can come back as the sentence before it, in every take, because the model reads the context instead of the line. The transcript shows it as a repeated sentence. Reword the line, delete its takes and generate again.
+- The account allows five requests at once and the tool uses all five, so voice one reel at a time.
 - Listen once at phone volume. A line that sounds flat, too fast or oddly stressed gets a pinned different take or a rewritten line, not a settings change.
 - Brand words: "Mail Infra" as two words, the URL as "mailinfra dot co".
 

@@ -10,7 +10,7 @@ import time
 import urllib.error
 import urllib.request
 
-WORKERS = 3
+WORKERS = 5
 API = "https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps?output_format=mp3_44100_128"
 RATE = 48000
 
