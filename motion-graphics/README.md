@@ -86,6 +86,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `studio/src/v4/kits/board.tsx`, `neon.tsx`, `vitals.tsx`, `bento.tsx`, `recipe.tsx` | the kits for skills 29 to 33: corkboard and string, neon tubes and flicker, the ECG monitor, bento tiles and the focus camera, top-down cookware and heat |
 | `studio/src/v4/kits/replica.tsx` | frame-exact helpers for replicas: `ramp`, `keys`, `settle`, `track`, `Span`, `DirBlur`, the same curves `measure.py` fits |
 | `tools/vo_bars.py` | voice-note waveform bars (`bars.json`) for styles that show the voice as a waveform, such as chat story |
+| `tools/marble_sim.mjs` | marble and jar physics worked out once and saved as data, for `kits/marble-pro.tsx` |
 | `tools/beats.py` | turn `reels/<id>/beats.json` (shots and SFX keyed to word indexes) into `shots.json` and `cues.json` |
 | `studio/stills.mjs` | bundle once and render any number of stills, for checks (`SCALE=1` for full size, default 0.4; `FORMAT=png` for lossless stills) |
 | `research/` | tutorial notes (`notes-kinetic-type.md`, `notes-ui-cards.md`), `sources.md` |
@@ -118,6 +119,11 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `78-english-launch-film` | one envelope against the filter, shot like a keynote film | Brian |
 | `79-hinglish-pocket-pet` | your domain is a toy pet that gets overfed | Raju |
 | `80-english-pixel-quest` | an envelope hero falls into spam, then tries again the right way | Jade |
+| `82-hinglish-retro-desktop` | an old computer hides the real error under Details | Pari |
+| `83-english-marble-jar` | the good jar breaks and takes every marble with it | Jade |
+| `114-english-fable-book` | a pop-up storybook gatekeeper decides whose letters pass | Brian |
+| `124-hinglish-marble-jar` | a courtyard game of kanche: one jar breaks, many hold | Guddu |
+| `125-english-marble-jar` | two jars, same marbles, and a filter that watches how fast they land | Brian |
 
 ## Reels
 
