@@ -1,0 +1,98 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 24,
+  "what": "Inside a pop-up storybook by candlelight: a huge paper gatekeeper leans over his gate, one eye on us, the iron spikes biting the letter from willowrig.co."
+ },
+ {
+  "id": "letter",
+  "from": 25,
+  "to": 167,
+  "what": "The page turns, the gatekeeper folds flat and a castle rises. The letter pops up in its gate in front of a gold sunburst, opens, and shows one kind, short note."
+ },
+ {
+  "id": "castle",
+  "from": 168,
+  "to": 233,
+  "what": "The camera pulls out of the gate until the castle fills the frame and the banner willowrig.co drops."
+ },
+ {
+  "id": "flood",
+  "from": 234,
+  "to": 343,
+  "what": "Letters burst out of the castle gate and fly past the camera, faster and faster."
+ },
+ {
+  "id": "suspicious",
+  "from": 344,
+  "to": 420,
+  "what": "Page turn to the gatekeeper's face filling the frame; his gold eye narrows."
+ },
+ {
+  "id": "warning",
+  "from": 421,
+  "to": 500,
+  "what": "Back to the gate, the letter waiting under the half-open portcullis."
+ },
+ {
+  "id": "slam",
+  "from": 501,
+  "to": 540,
+  "what": "The portcullis slams, the whole book shakes, dust rises, the candle gutters and a red Spam board drops."
+ },
+ {
+  "id": "refused",
+  "from": 541,
+  "to": 583,
+  "what": "The letter leans against the wall and its gold light goes out."
+ },
+ {
+  "id": "invoices",
+  "from": 584,
+  "to": 662,
+  "what": "The king's own cart, marked Invoices, rolls up and bumps to a stop at the shut gate."
+ },
+ {
+  "id": "houses",
+  "from": 663,
+  "to": 776,
+  "what": "Page turn: three houses pop up along the hills with the three sending domains on their signs."
+ },
+ {
+  "id": "few-letters",
+  "from": 777,
+  "to": 892,
+  "what": "Windows light one house at a time, a few letters leave each, then the sky wheel turns through night and day as a few more go out."
+ },
+ {
+  "id": "names",
+  "from": 893,
+  "to": 959,
+  "what": "Dawn at the gate: a scroll of the three names, ticked one by one."
+ },
+ {
+  "id": "open",
+  "from": 960,
+  "to": 986,
+  "what": "The scroll rolls up, the gatekeeper bows with a smile and lifts the gate."
+ },
+ {
+  "id": "reply",
+  "from": 987,
+  "to": 1064,
+  "what": "A letter comes back through the open gate and unfolds: Come and see us. Maya Chen."
+ },
+ {
+  "id": "maker",
+  "from": 1065,
+  "to": 1129,
+  "what": "Morning over the three houses; the builder's plate pops up: Built by, stamped with the Mailinfra logo, all three domains ticked."
+ },
+ {
+  "id": "offer",
+  "from": 1130,
+  "to": 1349,
+  "what": "Last page: the castle glows behind a printed page with a gold initial. Start free, mailinfra.co, Pay once it works."
+ }
+]

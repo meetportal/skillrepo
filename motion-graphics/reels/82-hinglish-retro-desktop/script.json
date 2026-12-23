@@ -1,0 +1,74 @@
+{
+ "title": "Details kholo",
+ "language": "hinglish",
+ "voice_id": "06llJPvI62CjqSWOX9Gp",
+ "voice_name": "Pari",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Cold email bheji. Computer bola... error.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Message spam folder mein gaya.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "OK dabaya. Phir se error.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Is baar, sender blocked.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Phir OK. Phir error.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Ab toh invoice bhi nahi gaya.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Ruko. OK mat dabao. Details kholo.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Dekha? Sab kuch ek hi domain se jaa raha hai.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Computer theek hai. Setup kharab hai.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Toh naya setup chalao. Cold email ke liye alag domains, dheere dheere warm-up.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Aur main=मेन domain? Usko haath mat lagao.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Ab dekho... ek naya popup.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Reply aaya hai!",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Yeh poora setup Mailinfra=Mail_Infra karta hai.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Free mein start karo. Paise tab, jab kaam kare.",
+   "gap_after": 0.0
+  }
+ ]
+}

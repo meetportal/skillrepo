@@ -1,0 +1,58 @@
+{
+ "title": "The gatekeeper",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Once, there was a very good letter.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "It was kind. It was short. And it left through the castle's front gate, with all the others.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "So many, so fast, that the gatekeeper grew suspicious.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Nothing from that castle, he said, shall pass.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Not the letter. Not even the king's own invoices.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "So the king built small houses, down the road. From each, a few letters. Every day, a few more.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "And the gatekeeper learned their names.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "One morning... a letter came back.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "The houses were built by Mailinfra.=Mail_Infra.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}

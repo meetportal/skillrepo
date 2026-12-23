@@ -1,0 +1,104 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 13,
+  "what": "An old beige computer fills the frame at night: a hero Error dialog says Spam folder and the pixel pointer clicks OK on it."
+ },
+ {
+  "id": "send-again",
+  "from": 14,
+  "to": 104,
+  "what": "Behind it a New email to Nora Lind from sam@willowrig.co is sent; the envelope travels and stalls halfway."
+ },
+ {
+  "id": "spam-folder",
+  "from": 105,
+  "to": 209,
+  "what": "The Spam folder error thumps in, the envelope slides into a red folder."
+ },
+ {
+  "id": "first-ok",
+  "from": 210,
+  "to": 243,
+  "what": "Lights out except the OK button: close on the pointer pressing it."
+ },
+ {
+  "id": "sender-blocked",
+  "from": 244,
+  "to": 374,
+  "what": "A bigger error lands: Sender blocked, a red barrier drops over willowrig.co."
+ },
+ {
+  "id": "second-ok",
+  "from": 375,
+  "to": 399,
+  "what": "The same close press from the other side."
+ },
+ {
+  "id": "invoice-failed",
+  "from": 400,
+  "to": 529,
+  "what": "The biggest error, solid red: Invoice failed, the invoice bounces off a wall and the room turns red."
+ },
+ {
+  "id": "stop",
+  "from": 530,
+  "to": 628,
+  "what": "The pointer freezes a hair from OK, then slides across to Details and clicks it."
+ },
+ {
+  "id": "one-domain",
+  "from": 629,
+  "to": 749,
+  "what": "The window unfolds into a tree: Cold email, Invoices and Hiring hang from one line that runs red up to willowrig.co."
+ },
+ {
+  "id": "computer-fine",
+  "from": 750,
+  "to": 849,
+  "what": "Wide on the whole computer with a system check: Computer theek hai in green, then a push in as Setup kharab hai is typed in red."
+ },
+ {
+  "id": "run-setup",
+  "from": 850,
+  "to": 879,
+  "what": "The pointer double clicks the Mailinfra setup icon."
+ },
+ {
+  "id": "install",
+  "from": 880,
+  "to": 1034,
+  "what": "Three sending domains install one after another with chunky bars that warm from amber to green."
+ },
+ {
+  "id": "locked",
+  "from": 1035,
+  "to": 1139,
+  "what": "The main domain folder holds Invoices and Hiring; a padlock snaps shut and the pointer backs off."
+ },
+ {
+  "id": "brace",
+  "from": 1140,
+  "to": 1231,
+  "what": "An hourglass turns, a Naya popup tab blinks, the pointer trembles, the screen dips and a sealed popup slams in."
+ },
+ {
+  "id": "reply",
+  "from": 1232,
+  "to": 1282,
+  "what": "It turns green: Reply from Nora Lind, Loved this. Call me tomorrow? The sticky note falls off the monitor."
+ },
+ {
+  "id": "mailinfra",
+  "from": 1283,
+  "to": 1363,
+  "what": "The Mailinfra page: the pointer ticks Alag domains, Warm-up on, Main domain safe."
+ },
+ {
+  "id": "offer",
+  "from": 1364,
+  "to": 1560,
+  "what": "The last wizard page at hero size: Free mein start karo, mailinfra.co, Paise tab, jab kaam kare, and the pointer presses Finish."
+ }
+]
