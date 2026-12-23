@@ -1,0 +1,62 @@
+[
+ {
+  "id": "1_burning",
+  "from": 0,
+  "to": 68,
+  "what": "1_burning"
+ },
+ {
+  "id": "2_replies",
+  "from": 68,
+  "to": 122,
+  "what": "2_replies"
+ },
+ {
+  "id": "3_opens",
+  "from": 122,
+  "to": 172,
+  "what": "3_opens"
+ },
+ {
+  "id": "4_bounces",
+  "from": 172,
+  "to": 231,
+  "what": "4_bounces"
+ },
+ {
+  "id": "5_offer",
+  "from": 231,
+  "to": 285,
+  "what": "5_offer"
+ },
+ {
+  "id": "6_one_domain",
+  "from": 285,
+  "to": 375,
+  "what": "6_one_domain"
+ },
+ {
+  "id": "7_spread",
+  "from": 375,
+  "to": 462,
+  "what": "7_spread"
+ },
+ {
+  "id": "8_warm",
+  "from": 462,
+  "to": 518,
+  "what": "8_warm"
+ },
+ {
+  "id": "9_limits",
+  "from": 518,
+  "to": 562,
+  "what": "9_limits"
+ },
+ {
+  "id": "end",
+  "from": 562,
+  "to": 664,
+  "what": "end"
+ }
+]

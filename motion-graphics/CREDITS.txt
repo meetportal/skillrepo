@@ -20,6 +20,9 @@ VOICE
 - ElevenLabs text to speech, premade voices Laura (reel 01) and Liam (reel 02), model eleven_v4
 - ElevenLabs voices Jade, Brian, Raju, Guddu, Pari, Sanket (reels 66 onward), model eleven_v4; the voice of each reel is in its script.json
 
+PHOTO SCANS (reel 127, all CC0 1.0, fetched by tools/desk_assets.py, not in the repo)
+- wood_table_worn, hotel_room, vintage_stapler, medical_tape, Poly Haven, https://polyhaven.com
+
 FONTS AND ICONS
 - Poppins and Lora, SIL Open Font License 1.1 (studio/public/fonts)
 - Playfair Display and UnifrakturMaguntia, SIL Open Font License 1.1 (studio/public/fonts/news-*, newsprint skill)

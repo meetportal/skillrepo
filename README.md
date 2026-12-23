@@ -5,7 +5,7 @@ Agent skills, scripts and research for short vertical reels (1080x1920, Instagra
 | Folder | What it makes | Start here |
 |---|---|---|
 | [`reels/`](reels/README.md) | Talking-head reels edited from raw camera clips: transcript-driven cuts, grade, cleaned voice, camera moves, graphics and captions, music and SFX, a gated MP4. One skill per stage of the edit. | [`reels/skills/reel-director/SKILL.md`](reels/skills/reel-director/SKILL.md) |
-| [`motion-graphics/`](motion-graphics/README.md) | Voiced motion graphics reels with no footage, built in Remotion. 58 style skills, each with an example reel, and five process skills (brief, voice, sound, build, review) that every new reel follows. Nine premium reels set the current standard. | [`motion-graphics/README.md`](motion-graphics/README.md) |
+| [`motion-graphics/`](motion-graphics/README.md) | Voiced motion graphics reels with no footage, built in Remotion. 59 style skills, each with an example reel, and five process skills (brief, voice, sound, build, review) that every new reel follows. Nine premium reels set the current standard. | [`motion-graphics/README.md`](motion-graphics/README.md) |
 
 The example brand in both sets is Mail Infra (mailinfra.co). To use your own brand, follow the brand notes in each set's README.
 

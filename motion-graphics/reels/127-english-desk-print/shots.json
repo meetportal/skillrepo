@@ -1,0 +1,38 @@
+[
+ {
+  "id": "1_pages",
+  "from": 0,
+  "to": 165,
+  "what": "1_pages"
+ },
+ {
+  "id": "2_bounces",
+  "from": 165,
+  "to": 224,
+  "what": "2_bounces"
+ },
+ {
+  "id": "3_offer",
+  "from": 224,
+  "to": 278,
+  "what": "3_offer"
+ },
+ {
+  "id": "4_one",
+  "from": 278,
+  "to": 368,
+  "what": "4_one"
+ },
+ {
+  "id": "5_domains",
+  "from": 368,
+  "to": 555,
+  "what": "5_domains"
+ },
+ {
+  "id": "end",
+  "from": 555,
+  "to": 664,
+  "what": "end"
+ }
+]
