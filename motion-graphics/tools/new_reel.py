@@ -32,7 +32,7 @@ def main() -> None:
     parser.add_argument("--comp", required=True, help="Remotion composition id, for example WarmupCollage")
     args = parser.parse_args()
 
-    match = re.fullmatch(r"(\d\d)-(english|hinglish)-[a-z0-9-]+", args.id)
+    match = re.fullmatch(r"(\d{2,3})-(english|hinglish)-[a-z0-9-]+", args.id)
     if not match:
         raise SystemExit("id must look like 20-english-some-slug or 20-hinglish-some-slug")
     number, language = match.group(1), match.group(2)

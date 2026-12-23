@@ -13,7 +13,7 @@ def main() -> None:
     parser.add_argument("--comp", required=True, help="Remotion composition id, for example LaunchReplica")
     parser.add_argument("--keep-ending", action="store_true", help="keep the reference's last scene and add the end card after it")
     args = parser.parse_args()
-    match = re.fullmatch(r"(\d\d)-(english|hinglish)-[a-z0-9-]+", args.id)
+    match = re.fullmatch(r"(\d{2,3})-(english|hinglish)-[a-z0-9-]+", args.id)
     if not match:
         raise SystemExit("id must look like 27-english-some-slug or 27-hinglish-some-slug")
     number, language = match.groups()

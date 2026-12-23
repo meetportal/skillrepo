@@ -1,5 +1,6 @@
 import { bundle } from "@remotion/bundler";
 import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
+import { rm } from "node:fs/promises";
 import path from "node:path";
 const [entry, comp, outDir, ...frames] = process.argv.slice(2);
 const queue = frames.flatMap((f) => f.split(",")).map(Number);
@@ -9,14 +10,18 @@ if (!entry || !comp || !outDir || queue.length === 0 || queue.some((f) => !Numbe
 }
 const chromiumOptions = { gl: "angle" };
 const [serveUrl, puppeteerInstance] = await Promise.all([bundle({ entryPoint: path.resolve(entry), publicDir: path.resolve("public") }), openBrowser("chrome", { chromiumOptions })]);
-const composition = await selectComposition({ serveUrl, id: comp, chromiumOptions, puppeteerInstance });
-const png = process.env.FORMAT === "png";
-const scale = Number(process.env.SCALE ?? 0.4);
-const worker = async () => {
-  for (let f = queue.shift(); f !== undefined; f = queue.shift()) {
-    await renderStill({ serveUrl, composition, frame: f, output: `${outDir}/f${String(f).padStart(4, "0")}.${png ? "png" : "jpg"}`, imageFormat: png ? "png" : "jpeg", scale, chromiumOptions, puppeteerInstance });
-    console.log("still", f);
-  }
-};
-await Promise.all(Array.from({ length: Number(process.env.JOBS ?? 4) }, worker));
-await puppeteerInstance.close({ silent: true });
+try {
+  const composition = await selectComposition({ serveUrl, id: comp, chromiumOptions, puppeteerInstance });
+  const png = process.env.FORMAT === "png";
+  const scale = Number(process.env.SCALE ?? 0.4);
+  const worker = async () => {
+    for (let f = queue.shift(); f !== undefined; f = queue.shift()) {
+      await renderStill({ serveUrl, composition, frame: f, output: `${outDir}/f${String(f).padStart(4, "0")}.${png ? "png" : "jpg"}`, imageFormat: png ? "png" : "jpeg", scale, chromiumOptions, puppeteerInstance });
+      console.log("still", f);
+    }
+  };
+  await Promise.all(Array.from({ length: Number(process.env.JOBS ?? 4) }, worker));
+} finally {
+  await puppeteerInstance.close({ silent: true });
+  await rm(serveUrl, { recursive: true, force: true });
+}
