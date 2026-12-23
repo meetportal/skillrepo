@@ -1,0 +1,116 @@
+[
+ {
+  "id": "the-jar",
+  "from": 0,
+  "to": 89,
+  "what": "The big glass jar labelled willowrig.co in late sun, a hairline crack glinting from the rim. It fades on the first word."
+ },
+ {
+  "id": "invoices",
+  "from": 90,
+  "to": 119,
+  "what": "Macro through the glass: a blue marble turns until it reads Invoices."
+ },
+ {
+  "id": "contracts",
+  "from": 120,
+  "to": 149,
+  "what": "Cut to the next marble, turning to Contracts."
+ },
+ {
+  "id": "hiring",
+  "from": 150,
+  "to": 178,
+  "what": "Cut to the third marble, turning to Hiring."
+ },
+ {
+  "id": "cant-lose",
+  "from": 179,
+  "to": 250,
+  "what": "Pull back: the three named marbles side by side under the label."
+ },
+ {
+  "id": "cold-email",
+  "from": 251,
+  "to": 319,
+  "what": "Red marbles start pouring into the same jar."
+ },
+ {
+  "id": "same-jar",
+  "from": 320,
+  "to": 359,
+  "what": "Round the side of the jar: red crashes in on top of the blues."
+ },
+ {
+  "id": "looks-fine",
+  "from": 360,
+  "to": 500,
+  "what": "Slow climb up the shoulder as red creeps past the neck and heaps above the rim."
+ },
+ {
+  "id": "until",
+  "from": 501,
+  "to": 555,
+  "what": "Macro of the last marble trembling on the rim."
+ },
+ {
+  "id": "tick",
+  "from": 556,
+  "to": 569,
+  "what": "One tick of glass, a star on the shoulder, then the crack runs."
+ },
+ {
+  "id": "burst",
+  "from": 570,
+  "to": 616,
+  "what": "The jar bursts in slow motion and the label tears in two."
+ },
+ {
+  "id": "not-just-new",
+  "from": 617,
+  "to": 685,
+  "what": "Closer: Invoices, Contracts and Hiring tumble through the shards with the red ones."
+ },
+ {
+  "id": "lose-all",
+  "from": 686,
+  "to": 747,
+  "what": "Invoices rolls along the shelf, drops off the end into red light and lands in a crate marked SPAM."
+ },
+ {
+  "id": "own-jars",
+  "from": 748,
+  "to": 835,
+  "what": "Three small jars land one by one, each labelled with its own sending domain."
+ },
+ {
+  "id": "bit-at-a-time",
+  "from": 836,
+  "to": 923,
+  "what": "Three days pass in sunlight, one marble a day into each little jar."
+ },
+ {
+  "id": "good-jar",
+  "from": 924,
+  "to": 1002,
+  "what": "The camera rises to the upper shelf, where the good jar stands whole."
+ },
+ {
+  "id": "reply",
+  "from": 1003,
+  "to": 1102,
+  "what": "A clear marble rolls in with a note sealed inside: Yes, let's talk."
+ },
+ {
+  "id": "mailinfra",
+  "from": 1103,
+  "to": 1182,
+  "what": "A brass Mailinfra plate under the three little jars, each one gets a green tick."
+ },
+ {
+  "id": "offer",
+  "from": 1183,
+  "to": 1409,
+  "what": "The good jar with a big paper label, written by hand: Start free, mailinfra.co, You only pay once it's working."
+ }
+]

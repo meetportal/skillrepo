@@ -1,0 +1,70 @@
+{
+ "title": "Kanche",
+ "language": "hinglish",
+ "voice_id": "EYuRJHRGEiUhUtCLc33A",
+ "voice_name": "Guddu",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Bachpan mein kanche=कंचे khele hain?",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Toh ek baat yaad hogi. Saare kanche=कंचे ek hi jar=जार mein bharoge... toh jar=जार tootega.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Cold email mein log wahi galti karte hain.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Invoice bhi, client bhi, cold email bhi. Sab ek hi domain se.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Aur phir... gaya.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Sab kuch spam mein.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Ab samajhdaar khiladi kya karta hai?",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Alag alag jar=जार rakhta hai. Har jar=जार ka apna domain.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Roz thode kanche.=कंचे. Koi jaldi nahi.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Aur apna sabse accha kancha?=कंचा? Woh ghar pe, safe.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Phir lagta hai nishana.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Dekho, reply aa gaya!",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Jar=जार lagane ka kaam Mailinfra=Mail_Infra ka.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Free mein start karo. Paise tab, jab kaam kare.",
+   "gap_after": 0.0
+  }
+ ]
+}

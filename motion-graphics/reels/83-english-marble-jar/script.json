@@ -1,0 +1,74 @@
+{
+ "title": "The good jar",
+ "language": "english",
+ "voice_id": "g7LVvkPWALzPxOQbF6OE",
+ "voice_name": "Jade",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "This jar is my company domain.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Invoices. Contracts. Hiring. Marbles I really can't lose.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Then I started doing cold email. Same jar.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "And honestly? It looked fine.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "It always looks fine.",
+   "gap_after": 0.7
+  },
+  {
+   "text": "Right up until it doesn't.",
+   "gap_after": 0.8
+  },
+  {
+   "text": "And when a jar breaks, you don't just lose the new marbles.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "You lose all of them.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "So now cold email gets its own jars. Little ones. Filled a bit at a time.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "And the good jar stays up on the shelf.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Oh, and look.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Somebody wrote back.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra sets up the little jars for you.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "You only pay once it's working.",
+   "gap_after": 0.0
+  }
+ ]
+}

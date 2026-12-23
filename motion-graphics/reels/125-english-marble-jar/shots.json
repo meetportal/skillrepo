@@ -1,0 +1,98 @@
+[
+ {
+  "id": "two-jars",
+  "from": 0,
+  "to": 85,
+  "what": "Two identical glass jars on a dark steel bench under one hard light. The left is under an avalanche of yellow marbles stamped with envelopes, the right holds one."
+ },
+ {
+  "id": "all-today",
+  "from": 86,
+  "to": 162,
+  "what": "The left jar, tagged All today, keeps filling fast."
+ },
+ {
+  "id": "a-few",
+  "from": 163,
+  "to": 269,
+  "what": "The right jar, tagged A few a day, takes three marbles. The light clicks off and on: next day, three more."
+ },
+ {
+  "id": "spam-filter",
+  "from": 270,
+  "to": 400,
+  "what": "The machine above wakes up as the Spam filter and a red laser sheet scans across both jars and back."
+ },
+ {
+  "id": "how-fast",
+  "from": 401,
+  "to": 482,
+  "what": "The beam turns flat across both mouths. The screen traces the falls: a steep red climb for the left, a gentle green rise for the right."
+ },
+ {
+  "id": "too-fast",
+  "from": 483,
+  "to": 520,
+  "what": "The left half of the screen goes solid red: Too fast."
+ },
+ {
+  "id": "stops-trusting",
+  "from": 521,
+  "to": 555,
+  "what": "The left jar's light turns red and its lid slams shut by itself."
+ },
+ {
+  "id": "bounce",
+  "from": 556,
+  "to": 649,
+  "what": "Every new marble bounces off the lid and drops into the tray on the bench front."
+ },
+ {
+  "id": "spam",
+  "from": 650,
+  "to": 685,
+  "what": "The tray sign flares: SPAM."
+ },
+ {
+  "id": "boring",
+  "from": 686,
+  "to": 786,
+  "what": "A flat, quiet hold on both jars. One marble falls into the right one. Clink."
+ },
+ {
+  "id": "trusted",
+  "from": 787,
+  "to": 821,
+  "what": "A small green light comes on under the right jar."
+ },
+ {
+  "id": "warm-up",
+  "from": 822,
+  "to": 956,
+  "what": "The Mailinfra panel: Warm-up on, three sending domains, bars stepping up day by day while the light blinks and a few marbles fall."
+ },
+ {
+  "id": "dawn",
+  "from": 957,
+  "to": 998,
+  "what": "The first sunrise spreads through blinds over both jars, and a clear marble rolls in from the right."
+ },
+ {
+  "id": "reply",
+  "from": 999,
+  "to": 1053,
+  "what": "Close on the right jar: the marble rolls to rest, a note sealed inside: Got time this week?"
+ },
+ {
+  "id": "patient-part",
+  "from": 1054,
+  "to": 1145,
+  "what": "Wide view in the morning: the three domains turn to Trusted, one by one."
+ },
+ {
+  "id": "offer",
+  "from": 1146,
+  "to": 1349,
+  "what": "A laser cuts the steel bench front beneath the right jar: Start free, mailinfra.co, Pay once it works."
+ }
+]

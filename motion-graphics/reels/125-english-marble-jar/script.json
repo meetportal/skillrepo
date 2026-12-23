@@ -1,0 +1,70 @@
+{
+ "title": "Two jars",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Two jars. Same marbles.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "This one gets all of them today.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "This one gets a few. And a few more tomorrow.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Now, a spam filter doesn't really care how many marbles you have.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "It watches how fast they land.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Too fast... and it stops trusting the jar.",
+   "gap_after": 0.7
+  },
+  {
+   "text": "Everything you send after that? Spam.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Meanwhile, the boring jar just sits there. Being trusted.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "That's all a warm-up is.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Patience, with a schedule.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "And then one morning, a marble comes back.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Mailinfra=Mail_Infra does the patient part for you.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}
