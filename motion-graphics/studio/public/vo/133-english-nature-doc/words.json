@@ -1,0 +1,602 @@
+[
+ {
+  "text": "Dawn",
+  "start": 0.0,
+  "end": 0.48,
+  "line": 0
+ },
+ {
+  "text": "on",
+  "start": 0.56,
+  "end": 0.64,
+  "line": 0
+ },
+ {
+  "text": "the",
+  "start": 0.72,
+  "end": 0.8,
+  "line": 0
+ },
+ {
+  "text": "open",
+  "start": 0.96,
+  "end": 1.2,
+  "line": 0
+ },
+ {
+  "text": "inbox.",
+  "start": 1.28,
+  "end": 2.08,
+  "line": 0
+ },
+ {
+  "text": "A",
+  "start": 2.632,
+  "end": 2.712,
+  "line": 1
+ },
+ {
+  "text": "young",
+  "start": 2.792,
+  "end": 2.952,
+  "line": 1
+ },
+ {
+  "text": "domain,",
+  "start": 3.032,
+  "end": 3.912,
+  "line": 1
+ },
+ {
+  "text": "eager",
+  "start": 3.992,
+  "end": 4.232,
+  "line": 1
+ },
+ {
+  "text": "to",
+  "start": 4.312,
+  "end": 4.392,
+  "line": 1
+ },
+ {
+  "text": "be",
+  "start": 4.472,
+  "end": 4.552,
+  "line": 1
+ },
+ {
+  "text": "seen.",
+  "start": 4.632,
+  "end": 5.432,
+  "line": 1
+ },
+ {
+  "text": "He",
+  "start": 5.615,
+  "end": 5.775,
+  "line": 2
+ },
+ {
+  "text": "sends",
+  "start": 5.855,
+  "end": 6.095,
+  "line": 2
+ },
+ {
+  "text": "to",
+  "start": 6.175,
+  "end": 6.255,
+  "line": 2
+ },
+ {
+  "text": "the",
+  "start": 6.335,
+  "end": 6.415,
+  "line": 2
+ },
+ {
+  "text": "whole",
+  "start": 6.495,
+  "end": 6.735,
+  "line": 2
+ },
+ {
+  "text": "list.",
+  "start": 7.135,
+  "end": 7.615,
+  "line": 2
+ },
+ {
+  "text": "All",
+  "start": 7.695,
+  "end": 7.775,
+  "line": 2
+ },
+ {
+  "text": "at",
+  "start": 7.855,
+  "end": 7.935,
+  "line": 2
+ },
+ {
+  "text": "once.",
+  "start": 8.095,
+  "end": 8.895,
+  "line": 2
+ },
+ {
+  "text": "It's",
+  "start": 9.065,
+  "end": 9.265,
+  "line": 3
+ },
+ {
+  "text": "a",
+  "start": 9.305,
+  "end": 9.345,
+  "line": 3
+ },
+ {
+  "text": "mistake.",
+  "start": 9.385,
+  "end": 10.505,
+  "line": 3
+ },
+ {
+  "text": "Out",
+  "start": 10.686,
+  "end": 11.006,
+  "line": 4
+ },
+ {
+  "text": "here,",
+  "start": 11.086,
+  "end": 11.606,
+  "line": 4
+ },
+ {
+  "text": "the",
+  "start": 11.646,
+  "end": 11.726,
+  "line": 4
+ },
+ {
+  "text": "spam",
+  "start": 11.806,
+  "end": 12.126,
+  "line": 4
+ },
+ {
+  "text": "filter",
+  "start": 12.206,
+  "end": 12.446,
+  "line": 4
+ },
+ {
+  "text": "is",
+  "start": 12.526,
+  "end": 12.766,
+  "line": 4
+ },
+ {
+  "text": "always",
+  "start": 12.926,
+  "end": 13.246,
+  "line": 4
+ },
+ {
+  "text": "watching",
+  "start": 13.406,
+  "end": 13.726,
+  "line": 4
+ },
+ {
+  "text": "for",
+  "start": 13.766,
+  "end": 13.806,
+  "line": 4
+ },
+ {
+  "text": "the",
+  "start": 13.886,
+  "end": 13.966,
+  "line": 4
+ },
+ {
+  "text": "one",
+  "start": 14.046,
+  "end": 14.126,
+  "line": 4
+ },
+ {
+  "text": "that",
+  "start": 14.206,
+  "end": 14.286,
+  "line": 4
+ },
+ {
+  "text": "rushes.",
+  "start": 14.366,
+  "end": 15.326,
+  "line": 4
+ },
+ {
+  "text": "And",
+  "start": 15.541,
+  "end": 15.701,
+  "line": 5
+ },
+ {
+  "text": "there",
+  "start": 15.821,
+  "end": 15.941,
+  "line": 5
+ },
+ {
+  "text": "it",
+  "start": 15.981,
+  "end": 16.021,
+  "line": 5
+ },
+ {
+  "text": "is.",
+  "start": 16.181,
+  "end": 16.901,
+  "line": 5
+ },
+ {
+  "text": "When",
+  "start": 17.465,
+  "end": 17.625,
+  "line": 6
+ },
+ {
+  "text": "it",
+  "start": 17.705,
+  "end": 17.785,
+  "line": 6
+ },
+ {
+  "text": "falls,",
+  "start": 17.865,
+  "end": 18.585,
+  "line": 6
+ },
+ {
+  "text": "everything",
+  "start": 18.665,
+  "end": 19.065,
+  "line": 6
+ },
+ {
+  "text": "it",
+  "start": 19.145,
+  "end": 19.225,
+  "line": 6
+ },
+ {
+  "text": "carried",
+  "start": 19.345,
+  "end": 19.705,
+  "line": 6
+ },
+ {
+  "text": "falls",
+  "start": 19.865,
+  "end": 20.025,
+  "line": 6
+ },
+ {
+  "text": "with",
+  "start": 20.105,
+  "end": 20.185,
+  "line": 6
+ },
+ {
+  "text": "it.",
+  "start": 20.265,
+  "end": 20.865,
+  "line": 6
+ },
+ {
+  "text": "Even",
+  "start": 20.905,
+  "end": 21.145,
+  "line": 6
+ },
+ {
+  "text": "the",
+  "start": 21.185,
+  "end": 21.225,
+  "line": 6
+ },
+ {
+  "text": "invoices.",
+  "start": 21.305,
+  "end": 22.425,
+  "line": 6
+ },
+ {
+  "text": "The",
+  "start": 22.652,
+  "end": 22.732,
+  "line": 7
+ },
+ {
+  "text": "older",
+  "start": 22.892,
+  "end": 23.132,
+  "line": 7
+ },
+ {
+  "text": "ones",
+  "start": 23.292,
+  "end": 23.452,
+  "line": 7
+ },
+ {
+  "text": "know",
+  "start": 23.572,
+  "end": 23.692,
+  "line": 7
+ },
+ {
+  "text": "better.",
+  "start": 23.852,
+  "end": 24.492,
+  "line": 7
+ },
+ {
+  "text": "They",
+  "start": 24.651,
+  "end": 24.811,
+  "line": 8
+ },
+ {
+  "text": "travel",
+  "start": 24.891,
+  "end": 25.211,
+  "line": 8
+ },
+ {
+  "text": "as",
+  "start": 25.331,
+  "end": 25.451,
+  "line": 8
+ },
+ {
+  "text": "separate",
+  "start": 25.531,
+  "end": 25.771,
+  "line": 8
+ },
+ {
+  "text": "domains.",
+  "start": 25.851,
+  "end": 26.971,
+  "line": 8
+ },
+ {
+  "text": "Slowly.",
+  "start": 27.171,
+  "end": 28.091,
+  "line": 8
+ },
+ {
+  "text": "A",
+  "start": 28.171,
+  "end": 28.251,
+  "line": 8
+ },
+ {
+  "text": "little",
+  "start": 28.331,
+  "end": 28.571,
+  "line": 8
+ },
+ {
+  "text": "further",
+  "start": 28.651,
+  "end": 29.051,
+  "line": 8
+ },
+ {
+  "text": "each",
+  "start": 29.171,
+  "end": 29.291,
+  "line": 8
+ },
+ {
+  "text": "day.",
+  "start": 29.371,
+  "end": 30.171,
+  "line": 8
+ },
+ {
+  "text": "The",
+  "start": 30.28,
+  "end": 30.36,
+  "line": 9
+ },
+ {
+  "text": "main",
+  "start": 30.44,
+  "end": 30.68,
+  "line": 9
+ },
+ {
+  "text": "domain",
+  "start": 30.76,
+  "end": 31.16,
+  "line": 9
+ },
+ {
+  "text": "stays",
+  "start": 31.24,
+  "end": 31.56,
+  "line": 9
+ },
+ {
+  "text": "back,",
+  "start": 31.64,
+  "end": 32.28,
+  "line": 9
+ },
+ {
+  "text": "protected",
+  "start": 32.56,
+  "end": 32.84,
+  "line": 9
+ },
+ {
+  "text": "by",
+  "start": 32.92,
+  "end": 33.0,
+  "line": 9
+ },
+ {
+  "text": "the",
+  "start": 33.04,
+  "end": 33.08,
+  "line": 9
+ },
+ {
+  "text": "herd.",
+  "start": 33.16,
+  "end": 33.96,
+  "line": 9
+ },
+ {
+  "text": "And",
+  "start": 34.225,
+  "end": 34.385,
+  "line": 10
+ },
+ {
+  "text": "at",
+  "start": 34.465,
+  "end": 34.545,
+  "line": 10
+ },
+ {
+  "text": "last...",
+  "start": 34.625,
+  "end": 35.665,
+  "line": 10
+ },
+ {
+  "text": "the",
+  "start": 35.745,
+  "end": 35.825,
+  "line": 10
+ },
+ {
+  "text": "water",
+  "start": 35.905,
+  "end": 36.225,
+  "line": 10
+ },
+ {
+  "text": "hole.",
+  "start": 36.385,
+  "end": 37.025,
+  "line": 10
+ },
+ {
+  "text": "A",
+  "start": 37.254,
+  "end": 37.334,
+  "line": 11
+ },
+ {
+  "text": "reply.",
+  "start": 37.414,
+  "end": 38.534,
+  "line": 11
+ },
+ {
+  "text": "Remarkable.",
+  "start": 38.814,
+  "end": 39.814,
+  "line": 11
+ },
+ {
+  "text": "Mailinfra",
+  "start": 40.038,
+  "end": 40.838,
+  "line": 12
+ },
+ {
+  "text": "keeps",
+  "start": 40.918,
+  "end": 41.158,
+  "line": 12
+ },
+ {
+  "text": "the",
+  "start": 41.238,
+  "end": 41.318,
+  "line": 12
+ },
+ {
+  "text": "herd",
+  "start": 41.398,
+  "end": 41.638,
+  "line": 12
+ },
+ {
+  "text": "together.",
+  "start": 41.758,
+  "end": 42.678,
+  "line": 12
+ },
+ {
+  "text": "Start",
+  "start": 42.712,
+  "end": 43.032,
+  "line": 13
+ },
+ {
+  "text": "free",
+  "start": 43.192,
+  "end": 43.592,
+  "line": 13
+ },
+ {
+  "text": "at",
+  "start": 43.672,
+  "end": 43.912,
+  "line": 13
+ },
+ {
+  "text": "mailinfra.co",
+  "start": 44.072,
+  "end": 45.752,
+  "line": 13
+ },
+ {
+  "text": "Pay",
+  "start": 45.633,
+  "end": 45.873,
+  "line": 14
+ },
+ {
+  "text": "once",
+  "start": 46.033,
+  "end": 46.433,
+  "line": 14
+ },
+ {
+  "text": "it",
+  "start": 46.593,
+  "end": 46.673,
+  "line": 14
+ },
+ {
+  "text": "works.",
+  "start": 46.753,
+  "end": 47.473,
+  "line": 14
+ }
+]

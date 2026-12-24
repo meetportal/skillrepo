@@ -1,0 +1,92 @@
+[
+ {
+  "id": "the-letter",
+  "from": 0,
+  "to": 56,
+  "what": "Close on the cold email printed on parchment on a purple velvet tarot table, stamped NO REPLIES in red; the reader's silhouette hand holds the deck above it while candles flicker."
+ },
+ {
+  "id": "three-cards",
+  "from": 57,
+  "to": 104,
+  "what": "The camera pulls back to the whole table as three oversized cards are dealt face down from the hand in a row above the letter."
+ },
+ {
+  "id": "the-tower",
+  "from": 105,
+  "to": 180,
+  "what": "Glide to the left card; the hand turns it over: THE TOWER, a gold-foil tower wrapped in a willowrig.co ribbon under a night sky."
+ },
+ {
+  "id": "everything-in",
+  "from": 181,
+  "to": 271,
+  "what": "Push into the art: letters stream in from both sides into the tower's windows."
+ },
+ {
+  "id": "lightning",
+  "from": 272,
+  "to": 310,
+  "what": "Lightning strikes the crown, the frame flashes and shakes, the crown breaks off and every letter falls into a red pit marked SPAM."
+ },
+ {
+  "id": "invoice",
+  "from": 311,
+  "to": 366,
+  "what": "An invoice flutters out of the burning tower and lands in the SPAM pit with a red glow."
+ },
+ {
+  "id": "the-hermit",
+  "from": 367,
+  "to": 509,
+  "what": "Glide to the middle card; the hand turns it: THE HERMIT, a lone envelope in a hooded robe with a lantern inside a folder labelled SPAM, tag willowrig.co."
+ },
+ {
+  "id": "the-future",
+  "from": 510,
+  "to": 597,
+  "what": "Hard cut to the right card still face down; the hand taps it and hovers, the eye on the card back starts to glow and the crystal ball lights."
+ },
+ {
+  "id": "new-domains",
+  "from": 598,
+  "to": 726,
+  "what": "Pan down the cloth; three brass lanterns are set down, each with a parchment tag for a sending domain and the words cold email only."
+ },
+ {
+  "id": "warm-up",
+  "from": 727,
+  "to": 824,
+  "what": "The lanterns light slowly one by one; small letters drift up from each and three envelope pips fill on every tag, a few a day."
+ },
+ {
+  "id": "kept-safe",
+  "from": 825,
+  "to": 965,
+  "what": "Cut to the Tower card; its willowrig.co ribbon glows, the hand lowers a carved wooden case lid over it, the lock drops and a green wax seal says safe."
+ },
+ {
+  "id": "the-star",
+  "from": 966,
+  "to": 1010,
+  "what": "Cut to the right card; the hand turns it: THE STAR, a great gold star over water and three lit lanterns named for the sending domains, a letter rising toward us."
+ },
+ {
+  "id": "reply",
+  "from": 1011,
+  "to": 1079,
+  "what": "The letter flies out of the card and lands as a parchment reply from Nora Lind, Perfect timing. Let's talk., sealed with a green wax tick."
+ },
+ {
+  "id": "mailinfra",
+  "from": 1080,
+  "to": 1163,
+  "what": "Pan right: a Mailinfra reading slip slides onto the velvet with three sending domains Healthy, warm-up on and a daily limit set."
+ },
+ {
+  "id": "offer",
+  "from": 1164,
+  "to": 1396,
+  "what": "Back on the Star card, its banner unfurls at hero size: Start free, mailinfra.co underlined in gold, You only pay once it's working."
+ }
+]

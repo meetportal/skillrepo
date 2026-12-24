@@ -1,0 +1,70 @@
+{
+ "title": "Three cards",
+ "language": "english",
+ "voice_id": "g7LVvkPWALzPxOQbF6OE",
+ "voice_name": "Jade",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Let's see your cold email. Three cards.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "The past. The Tower.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "You sent everything from one domain. And it all came down.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Even your invoices.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "The present. The Hermit. You're alone in the spam folder.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Now, the future.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Hm. I see... new domains. Just for cold email.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Warmed up slowly. A few emails a day.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "And your main domain, safe. Out of the reading entirely.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "The Star.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Oh. Someone writes back.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra makes this future happen.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "You only pay once it's working.",
+   "gap_after": 0.0
+  }
+ ]
+}

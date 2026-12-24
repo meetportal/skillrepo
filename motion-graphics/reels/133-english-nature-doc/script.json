@@ -1,0 +1,74 @@
+{
+ "title": "The herd",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Dawn on the open inbox.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "A young domain, eager to be seen.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "He sends to the whole list. All at once.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "It's a mistake.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Out here, the spam filter is always watching for the one that rushes.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "And there it is.",
+   "gap_after": 0.8
+  },
+  {
+   "text": "When it falls, everything it carried falls with it. Even the invoices.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "The older ones know better.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "They travel as separate domains. Slowly. A little further each day.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "The main domain stays back, protected by the herd.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "And at last... the water hole.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "A reply. Remarkable.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra keeps the herd together.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}

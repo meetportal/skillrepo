@@ -69,6 +69,8 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-swipe-match/SKILL.md` | skill 63: a dating app held in hand where the domain is swiped left, then a fixed profile gets the match |
 | `skills/motion-courtroom/SKILL.md` | skill 64: a wood-panelled courtroom with exhibits, a guilty gavel, an appeal and a not guilty verdict |
 | `skills/motion-heist-plan/SKILL.md` | skill 65: a heist blueprint under a lamp: plan A trips every alarm, plan B walks a new crew in one at a time |
+| `skills/motion-nature-doc/SKILL.md` | skill 66: a painted wildlife documentary where the spam filter stalks the herd and the elders travel slowly |
+| `skills/motion-tarot-reading/SKILL.md` | skill 67: a candlelit tarot reading from the Tower and the Hermit to the Star |
 | `skills/motion-brief/SKILL.md` | process: the idea, structure, hook and script |
 | `skills/motion-voice/SKILL.md` | process: approved voices, takes, timing |
 | `skills/motion-sound/SKILL.md` | process: a bed cut to the reel, sound cues, the mix |
@@ -138,6 +140,8 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `130-english-swipe-match` | it's a match: the inbox swipes left on one domain, right on a warmed-up new profile | Jade |
 | `131-english-courtroom` | a court finds one cold email guilty, then acquits it on appeal | Brian |
 | `132-english-heist-plan` | the plan: rushing the front door trips the alarms, a new crew gets into the vault | Jade |
+| `133-english-nature-doc` | the herd: a young domain rushes and the filter pounces, the elders move slowly | Brian |
+| `134-english-tarot-reading` | three cards: the Tower, the Hermit and the Star read a cold email's fate | Jade |
 
 ## Reels
 
