@@ -1,0 +1,86 @@
+[
+ {
+  "id": "one-push",
+  "from": 0,
+  "to": 51,
+  "what": "Close on a red Send all domino at the head of a long row of navy envelope dominoes on a sunny workshop table; a pencil pushes it over."
+ },
+ {
+  "id": "the-whole-list",
+  "from": 52,
+  "to": 147,
+  "what": "The camera tracks the falling row of envelope dominoes along the table, pegboard and tools behind."
+ },
+ {
+  "id": "main-domain",
+  "from": 148,
+  "to": 204,
+  "what": "The last domino hits a tall paper card on a walnut foot: From willowrig.co, Main domain, with Sales, Invoices and Support chips; it rocks, then tips over."
+ },
+ {
+  "id": "filter",
+  "from": 205,
+  "to": 275,
+  "what": "The card lands on a seesaw that flicks a marble into the funnel on the Spam filter card; its eye snaps open and a red Flagged flag springs up."
+ },
+ {
+  "id": "into-spam",
+  "from": 276,
+  "to": 348,
+  "what": "The envelopes slide out of the funnel down a red chute into a red SPAM crate that stands on a parcel scale."
+ },
+ {
+  "id": "reputation",
+  "from": 349,
+  "to": 434,
+  "what": "Push into the scale dial, Reputation, Good to Poor: the needle swings into the red as the crate sinks."
+ },
+ {
+  "id": "invoice",
+  "from": 435,
+  "to": 539,
+  "what": "Tilt up: the sinking scale pulls a rope over a pulley, three small dominoes fall on a wall shelf and push the Invoice off the edge into the SPAM crate."
+ },
+ {
+  "id": "new-machine",
+  "from": 540,
+  "to": 608,
+  "what": "Hard cut to an empty walnut stand on a clean part of the bench; three painted marble tracks drop into it one by one."
+ },
+ {
+  "id": "separate-tracks",
+  "from": 609,
+  "to": 750,
+  "what": "A hopper of marbles pops onto each track, paper labels trywillowrig.com, getwillowrig.io and willowrig.email slap onto the track fronts, a Cold email only sign drops from the beam."
+ },
+ {
+  "id": "slow-roll",
+  "from": 751,
+  "to": 854,
+  "what": "Close on the three thick tracks: marbles roll slowly along each, three a day; the large Today block on the table turns from Mon to Tue beside a big jar of marbles."
+ },
+ {
+  "id": "kept-safe",
+  "from": 855,
+  "to": 959,
+  "what": "Pan left: the willowrig.co card stands on its own pedestal, a glass dome lowers over it and a green Kept safe tag swings from the knob."
+ },
+ {
+  "id": "reply",
+  "from": 960,
+  "to": 1042,
+  "what": "Cut close on the end of the line: a big marble waits on the green ramp above a large brass bell, an Inbox card reading Nothing yet hangs under it; the marble rolls, rings the bell and the card flips into Priya Nair's reply: Yes! Let's talk Monday."
+ },
+ {
+  "id": "mailinfra",
+  "from": 1043,
+  "to": 1111,
+  "what": "Tilt up to a Mailinfra plan clipped to the pegboard: three sending domains Healthy, warm-up on, willowrig.co kept safe."
+ },
+ {
+  "id": "offer",
+  "from": 1112,
+  "to": 1335,
+  "what": "Cut to the finish line banner between two posts: Start free, mailinfra.co underlined, You only pay once it's working; marbles roll along the track below."
+ }
+]

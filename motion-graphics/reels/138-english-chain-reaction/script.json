@@ -1,0 +1,74 @@
+{
+ "title": "One push",
+ "language": "english",
+ "voice_id": "g7LVvkPWALzPxOQbF6OE",
+ "voice_name": "Jade",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "One push.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "That's all it takes. You hit send on the whole list.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "From your main domain.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "The filter notices.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Your emails land in spam.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Then your domain's reputation drops.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Then your invoices land in spam too.",
+   "gap_after": 0.7
+  },
+  {
+   "text": "So let's build a different machine.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Separate tracks. Separate domains, just for cold email.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "A slow, steady roll. A few each day.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "The main domain sits safely off to the side.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "And at the end of the line... a reply.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra builds the machine.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "You only pay once it's working.",
+   "gap_after": 0.0
+  }
+ ]
+}

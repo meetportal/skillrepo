@@ -1,0 +1,74 @@
+[
+ {
+  "id": "cover",
+  "from": 0,
+  "to": 75,
+  "what": "A laminated airline safety card tucked in a seat pocket under a tray table: navy Safety card header, In case of spam in big red type, a calm envelope passenger looking up at a dangling yellow oxygen mask."
+ },
+ {
+  "id": "your-email",
+  "from": 76,
+  "to": 134,
+  "what": "Pan along the card to panel A, Your cold email: the envelope passenger large in a blue seat, a luggage tag swings in, From willowrig.co."
+ },
+ {
+  "id": "all-at-once",
+  "from": 135,
+  "to": 255,
+  "what": "Panel B, All at once: envelope passengers pour into the cabin one after another, filling seats and aisle."
+ },
+ {
+  "id": "masks-drop",
+  "from": 256,
+  "to": 298,
+  "what": "The hatches snap open, oxygen masks drop and bounce, the cabin wall floods red from the top and the header turns red, In spam.; every passenger reaches up."
+ },
+ {
+  "id": "invoices-too",
+  "from": 299,
+  "to": 449,
+  "what": "Panel C, Invoices too: an invoice passenger slides down the yellow evacuation slide from the door marked willowrig.co into a red SPAM raft; its tag and the door sign are ringed in red, joined by a dashed line."
+ },
+ {
+  "id": "brace",
+  "from": 450,
+  "to": 494,
+  "what": "Hard cut to panel D, red: Brace. The envelope passenger snaps into the brace position against the seat ahead, a white motion arrow."
+ },
+ {
+  "id": "exits",
+  "from": 495,
+  "to": 700,
+  "what": "Pan to panel E, green, Note the exits: a top view floor plan; three exits light up, arrows run out to EXIT signs naming trywillowrig.com, getwillowrig.io and willowrig.email; small envelopes walk out; a red NO EXIT sign strikes willowrig.co."
+ },
+ {
+  "id": "warm-up",
+  "from": 701,
+  "to": 805,
+  "what": "Panel F, Slow warm-up: a warm-up meter fills slowly; Mon, Tue, Wed each get a sun and a doorway, with one, two, then three passengers walking through."
+ },
+ {
+  "id": "main-first",
+  "from": 806,
+  "to": 946,
+  "what": "Panel G, Main domain first: masks drop, the willowrig.co passenger puts its own mask on, a green check, then helps the invoice passenger beside it."
+ },
+ {
+  "id": "reply",
+  "from": 947,
+  "to": 1019,
+  "what": "Panel H, Enjoy your reply: the passenger leans back as a reply card from Priya Nair lands, Happy to chat. Tuesday?, and gets a green tick."
+ },
+ {
+  "id": "mailinfra",
+  "from": 1020,
+  "to": 1103,
+  "what": "Panel I in brand blue with the Mailinfra logo: Safety checks, three sending domains Healthy, warm-up on, willowrig.co Secured; three relaxed passengers below."
+ },
+ {
+  "id": "back-of-card",
+  "from": 1104,
+  "to": 1335,
+  "what": "The card flips to its navy back: Start free, mailinfra.co underlined, Pay once it works., a little plane flying a dashed route to an envelope, Please return this card to the seat pocket."
+ }
+]

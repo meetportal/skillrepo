@@ -74,6 +74,8 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-vending-machine/SKILL.md` | skill 68: an office vending machine that jams on one domain, then a new machine with one row per sending domain |
 | `skills/motion-trading-cards/SKILL.md` | skill 69: a rare foil trading card played until it burns into spam, then a deck of common cards that level up |
 | `skills/motion-choose-path/SKILL.md` | skill 70: a choose-your-path game book: the rushed choice reaches a bad ending, the setup reaches a good one |
+| `skills/motion-chain-reaction/SKILL.md` | skill 71: a pegboard chain reaction where one push tips everything into spam, then three slow tracks ring the bell |
+| `skills/motion-safety-card/SKILL.md` | skill 73: an airline safety card where envelope passengers brace for spam and note the exits |
 | `skills/motion-brief/SKILL.md` | process: the idea, structure, hook and script |
 | `skills/motion-voice/SKILL.md` | process: approved voices, takes, timing |
 | `skills/motion-sound/SKILL.md` | process: a bed cut to the reel, sound cues, the mix |
@@ -148,6 +150,8 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `135-hinglish-vending-machine` | vending machine: the whole list jams the coil, a new machine takes a few a day | Sanket |
 | `136-english-trading-cards` | the deck: the rarest card is played until it burns, common cards level up slowly | Jade |
 | `137-english-choose-path` | choose your path: send it all today for a bad ending, or set it up for a good one | Brian |
+| `138-english-chain-reaction` | one push: a domino run from the main domain ends in the spam crate, three tracks ring the bell | Jade |
+| `140-english-safety-card` | in case of spam: a safety card shows the brace position, the exits and the main domain's mask first | Brian |
 
 ## Reels
 

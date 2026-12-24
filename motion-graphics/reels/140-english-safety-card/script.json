@@ -1,0 +1,70 @@
+{
+ "title": "In case of spam",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Please take a moment to review this card.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "This is your cold email.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "In the event of sending the whole list in one day...",
+   "gap_after": 0.5
+  },
+  {
+   "text": "you will land in spam.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Your invoices may also land in spam, as they share the same domain.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Brace.",
+   "gap_after": 0.7
+  },
+  {
+   "text": "To avoid this, please note the exits.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Separate sending domains, just for cold email.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "A slow warm-up. A few emails each day.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "And please secure your main domain first, before assisting others.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Thank you. Enjoy your reply.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra handles the safety for you.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}
