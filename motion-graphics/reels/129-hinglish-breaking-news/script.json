@@ -1,0 +1,66 @@
+{
+ "title": "Breaking",
+ "language": "hinglish",
+ "voice_id": "06llJPvI62CjqSWOX9Gp",
+ "voice_name": "Pari",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Breaking news!",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Ek company ki saari emails... spam mein!",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Cold email bhi. Invoice bhi. Client ke replies bhi.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Kya copy kharab thi? Nahi.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Kya list kharab thi? Nahi.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Sach yeh hai: sab kuch ek hi domain se jaa raha tha.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Aur ek hi din mein, poori list.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Ab dekhiye, samajhdaar companies kya karti hain.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Cold email ke liye alag domains. Roz thoda warm-up.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Aur main=मेन domain sirf apne kaam ke liye.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Taaza khabar: reply aaya hai!",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Yeh setup Mailinfra=Mail_Infra karta hai.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Free mein start karo. Paise tab, jab kaam kare.",
+   "gap_after": 0.0
+  }
+ ]
+}

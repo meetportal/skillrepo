@@ -1,0 +1,74 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 59,
+  "what": "Breaking open: the gold edged BREAKING slab spins and lands in the red studio window, NEWS bar stamps, envelopes scatter, chip asks where the emails went."
+ },
+ {
+  "id": "wall",
+  "from": 60,
+  "to": 173,
+  "what": "Six monitors show willowrig.co mails in Inbox; the BREAKING slab slams down and the wall flips screen by screen to the same red Spam folder, the whole studio wall follows."
+ },
+ {
+  "id": "split",
+  "from": 174,
+  "to": 314,
+  "what": "Three live boxes, Sales, Accounts, Clients: a cold email, an invoice and a client reply each slide into a red SPAM folder on their word."
+ },
+ {
+  "id": "jaanch",
+  "from": 315,
+  "to": 474,
+  "what": "Fact check desk: the email copy ticks green line by line and a green NAHI stamp lands; then the list of prospects ticks green, NAHI again."
+ },
+ {
+  "id": "khulasa",
+  "from": 475,
+  "to": 606,
+  "what": "Expos\u00e9: three pipes from Cold email, Invoice and Client replies merge into one willowrig.co plate that turns red, KHATRA stamp."
+ },
+ {
+  "id": "ek-din",
+  "from": 607,
+  "to": 698,
+  "what": "AAJ calendar card, the speed gauge swings into red while the whole list pours down as envelopes, BAHUT TEZ stamp."
+ },
+ {
+  "id": "sahi-tareeka",
+  "from": 699,
+  "to": 801,
+  "what": "Stinger wipe to the navy special report: Sahi tareeka title, a calm stream of envelopes."
+ },
+ {
+  "id": "fix",
+  "from": 802,
+  "to": 944,
+  "what": "Three rows, one per sending domain, a cold email at a time travels into a green INBOX folder; warm-up dots fill day by day."
+ },
+ {
+  "id": "main-domain",
+  "from": 945,
+  "to": 1034,
+  "what": "willowrig.co plate with a shield: invoices and client replies go to Inbox, cold email is struck out, SURAKSHIT stamp."
+ },
+ {
+  "id": "taaza",
+  "from": 1035,
+  "to": 1124,
+  "what": "TAAZA KHABAR slab spins in green, the studio wall flips to REPLY and Priya Nair's reply card lands in Inbox."
+ },
+ {
+  "id": "mailinfra",
+  "from": 1125,
+  "to": 1194,
+  "what": "The Mailinfra panel: three sending domains Healthy, warm-up toggles on, daily limit set, replies popping in."
+ },
+ {
+  "id": "offer",
+  "from": 1195,
+  "to": 1380,
+  "what": "Final full-screen news plate: Free mein start karo, mailinfra.co, Paise tab, jab kaam kare; the ticker repeats the offer."
+ }
+]

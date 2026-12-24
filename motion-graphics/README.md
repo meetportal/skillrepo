@@ -65,6 +65,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-snakes-ladders/SKILL.md` | skill 59: a painted snakes and ladders board where the domain lands on the spam snake, then climbs three ladders to the inbox |
 | `skills/motion-fight-game/SKILL.md` | skill 60: an arcade fighting game where the domain is knocked into spam, then three small fighters win round two |
 | `skills/motion-cricket-commentary/SKILL.md` | skill 61: a live cricket broadcast where the domain is caught out by the spam filter, then three openers bat safely |
+| `skills/motion-breaking-news/SKILL.md` | skill 62: a loud Hindi TV news bulletin where every screen in the wall turns to spam, then the fix is reported live |
 | `skills/motion-courtroom/SKILL.md` | skill 64: a wood-panelled courtroom with exhibits, a guilty gavel, an appeal and a not guilty verdict |
 | `skills/motion-brief/SKILL.md` | process: the idea, structure, hook and script |
 | `skills/motion-voice/SKILL.md` | process: approved voices, takes, timing |
@@ -131,6 +132,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `126-hinglish-snakes-ladders` | saanp seedhi: sending everything at once is the snake, the ladders are the slow way up | Raju |
 | `127-english-fight-game` | an arcade fight between the domain and the spam filter, won in round two | Brian |
 | `128-hinglish-cricket-commentary` | pehli ball par sixer: the domain is caught out, three new openers take it run by run | Guddu |
+| `129-hinglish-breaking-news` | taaza khabar: a news channel reports one company's emails vanishing into spam, then the fix | Pari |
 | `131-english-courtroom` | a court finds one cold email guilty, then acquits it on appeal | Brian |
 
 ## Reels
