@@ -62,7 +62,9 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-fable-book/SKILL.md` | skill 56: an open picture book with a page turn from the hasty hare to the patient tortoise |
 | `skills/motion-shadow-puppets/SKILL.md` | skill 57: a shadow puppet play in a carved theatre: the gate slams on the flood, then opens for small messengers |
 | `skills/motion-clay-stopmotion/SKILL.md` | skill 58: claymation on twos: Pip the clay envelope falls into a spam bin each day, then hops into the inbox |
+| `skills/motion-snakes-ladders/SKILL.md` | skill 59: a painted snakes and ladders board where the domain lands on the spam snake, then climbs three ladders to the inbox |
 | `skills/motion-fight-game/SKILL.md` | skill 60: an arcade fighting game where the domain is knocked into spam, then three small fighters win round two |
+| `skills/motion-cricket-commentary/SKILL.md` | skill 61: a live cricket broadcast where the domain is caught out by the spam filter, then three openers bat safely |
 | `skills/motion-courtroom/SKILL.md` | skill 64: a wood-panelled courtroom with exhibits, a guilty gavel, an appeal and a not guilty verdict |
 | `skills/motion-brief/SKILL.md` | process: the idea, structure, hook and script |
 | `skills/motion-voice/SKILL.md` | process: approved voices, takes, timing |
@@ -126,7 +128,9 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `114-english-fable-book` | a pop-up storybook gatekeeper decides whose letters pass | Brian |
 | `124-hinglish-marble-jar` | a courtyard game of kanche: one jar breaks, many hold | Guddu |
 | `125-english-marble-jar` | two jars, same marbles, and a filter that watches how fast they land | Brian |
+| `126-hinglish-snakes-ladders` | saanp seedhi: sending everything at once is the snake, the ladders are the slow way up | Raju |
 | `127-english-fight-game` | an arcade fight between the domain and the spam filter, won in round two | Brian |
+| `128-hinglish-cricket-commentary` | pehli ball par sixer: the domain is caught out, three new openers take it run by run | Guddu |
 | `131-english-courtroom` | a court finds one cold email guilty, then acquits it on appeal | Brian |
 
 ## Reels

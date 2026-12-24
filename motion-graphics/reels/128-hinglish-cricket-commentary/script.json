@@ -1,0 +1,70 @@
+{
+ "title": "Pehli ball",
+ "language": "hinglish",
+ "voice_id": "EYuRJHRGEiUhUtCLc33A",
+ "voice_name": "Guddu",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Pehli ball, aur sixer maarne chale!",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Poori list, ek hi din mein.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Aur yeh... catch!",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Fielder ka naam? Spam filter.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Third umpire bhi dekh raha hai. Domain? Wahi ek. Invoice bhi usi se.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Out.",
+   "gap_after": 0.7
+  },
+  {
+   "text": "Ab naya batting order.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Teen naye openers. Har ek ka apna sending domain.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Ek ek run. Roz thoda. Koi risk nahi.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Main=मेन domain? Pavilion mein, safe.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Aur ab... dekho yeh shot!",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Seedha inbox mein. Reply aa gaya!",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Yeh team Mailinfra=Mail_Infra banata hai.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Free mein start karo. Paise tab, jab kaam kare.",
+   "gap_after": 0.0
+  }
+ ]
+}

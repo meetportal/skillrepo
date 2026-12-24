@@ -1,0 +1,80 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 94,
+  "what": "Batter cam: the willowrig.co batter in full backlift, ball incoming, score strip and name plate; he slogs on sixer."
+ },
+ {
+  "id": "whole-list",
+  "from": 95,
+  "to": 164,
+  "what": "High camera: the same batter slogs ball after ball toward the SPAM stand, the over strip overflows with dots."
+ },
+ {
+  "id": "catch",
+  "from": 165,
+  "to": 239,
+  "what": "At the rope in front of SPAM boards the Spam Filter fielder leaps and takes the catch; CATCH slab."
+ },
+ {
+  "id": "fielder-name",
+  "from": 240,
+  "to": 319,
+  "what": "Close on the fielder over a heap of caught balls and an invoice; lower third SPAM FILTER."
+ },
+ {
+  "id": "third-umpire",
+  "from": 320,
+  "to": 488,
+  "what": "Replay stinger to the third umpire screen: slow-mo catch, loupe on the bat reading willowrig.co, Domain and Invoice rows both willowrig.co, decision pending."
+ },
+ {
+  "id": "out",
+  "from": 489,
+  "to": 524,
+  "what": "Giant red OUT; the screen shows the batter walking off with the invoice in hand."
+ },
+ {
+  "id": "batting-order",
+  "from": 525,
+  "to": 695,
+  "what": "Stinger to the new batting order: three openers with the sending domains, each tagged apna domain, willowrig.co tagged pavilion."
+ },
+ {
+  "id": "singles",
+  "from": 696,
+  "to": 809,
+  "what": "High camera: two openers run singles, green run dots, day chips with a few dots each, safe pace tag."
+ },
+ {
+  "id": "pavilion",
+  "from": 810,
+  "to": 905,
+  "what": "Pavilion balcony: the willowrig.co batter sits with chai, bat resting, SAFE tag."
+ },
+ {
+  "id": "shot",
+  "from": 906,
+  "to": 969,
+  "what": "Batter cam: the trywillowrig.com opener lofts the ball."
+ },
+ {
+  "id": "inbox-six",
+  "from": 970,
+  "to": 1073,
+  "what": "High camera: the ball sails over the rope into the INBOX stand, the crowd erupts, a reply from Priya Nair lands."
+ },
+ {
+  "id": "mailinfra",
+  "from": 1074,
+  "to": 1146,
+  "what": "The Mailinfra team sheet: three domains Healthy, warm-up on, daily limit set."
+ },
+ {
+  "id": "offer",
+  "from": 1147,
+  "to": 1320,
+  "what": "Stadium screen under floodlights: Free mein start karo, mailinfra.co, Paise tab, jab kaam kare."
+ }
+]

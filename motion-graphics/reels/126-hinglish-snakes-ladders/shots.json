@@ -1,0 +1,116 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 59,
+  "what": "Low over a worn wooden snakes and ladders board in window light: the brass willowrig.co token stands one square from the big snake's head on the red SPAM square, tongue flicking."
+ },
+ {
+  "id": "board",
+  "from": 60,
+  "to": 130,
+  "what": "Hard cut to the whole board, Inbox painted in gold at the top; the camera drops to the token on Shuru."
+ },
+ {
+  "id": "look-up",
+  "from": 131,
+  "to": 182,
+  "what": "Low behind the token, the board runs away to the Inbox at the far end."
+ },
+ {
+  "id": "dice",
+  "from": 183,
+  "to": 235,
+  "what": "A whole fistful of dice is thrown at once and every one lands on six."
+ },
+ {
+  "id": "race",
+  "from": 236,
+  "to": 284,
+  "what": "The token taps square after square up the board at speed."
+ },
+ {
+  "id": "snake",
+  "from": 285,
+  "to": 322,
+  "what": "It lands beside the snake's head; the snake's eye opens, the jaws open wide."
+ },
+ {
+  "id": "snap",
+  "from": 323,
+  "to": 359,
+  "what": "The jaws snap shut, the SPAM square flares red, the board shakes."
+ },
+ {
+  "id": "slide",
+  "from": 360,
+  "to": 419,
+  "what": "The token slides down the painted snake's whole body back to Shuru."
+ },
+ {
+  "id": "invoice",
+  "from": 420,
+  "to": 469,
+  "what": "An invoice card from willowrig.co drops into the mouth, slides down the same snake and is stamped SPAM."
+ },
+ {
+  "id": "same-domain",
+  "from": 470,
+  "to": 554,
+  "what": "Close on Shuru: willowrig.co underlined in red on the token and on the invoice."
+ },
+ {
+  "id": "ladders",
+  "from": 555,
+  "to": 609,
+  "what": "Wide: three plain painted ladders, a gold shimmer runs up each one."
+ },
+ {
+  "id": "ladder-one",
+  "from": 610,
+  "to": 734,
+  "what": "The first ladder turns gold, three enamel tokens drop in with their domain tags, planks read alag and domains, they climb."
+ },
+ {
+  "id": "ladder-two",
+  "from": 735,
+  "to": 839,
+  "what": "The second ladder lights, days pass in the window light and the tokens move a little each day: roz thoda, warm-up."
+ },
+ {
+  "id": "ladder-three",
+  "from": 840,
+  "to": 949,
+  "what": "The third ladder lights beside the snake's head: limit, se zyada, nahi; the tokens stop under the limit for the day."
+ },
+ {
+  "id": "main-safe",
+  "from": 950,
+  "to": 1080,
+  "what": "The willowrig.co token is lifted off the board into a felt tray on the table marked Safe."
+ },
+ {
+  "id": "climb",
+  "from": 1081,
+  "to": 1184,
+  "what": "The three tokens climb the last ladder and step into the Inbox at the top."
+ },
+ {
+  "id": "reply",
+  "from": 1185,
+  "to": 1239,
+  "what": "A reply card from Priya Nair pops up out of the Inbox: Haan, kal baat karein?"
+ },
+ {
+  "id": "mailinfra",
+  "from": 1240,
+  "to": 1319,
+  "what": "The Mailinfra card stands on the board: three domains Healthy, warm-up on, daily limit set."
+ },
+ {
+  "id": "offer",
+  "from": 1320,
+  "to": 1500,
+  "what": "The top row of the board is painted with Free mein start karo, mailinfra.co, Paise tab, jab kaam kare among the gold stars."
+ }
+]

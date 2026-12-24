@@ -1,0 +1,182 @@
+{
+ "model_id": "music_v2_5",
+ "composition_plan": {
+  "chunks": [
+   {
+    "text": "[Hook] {sparse catchy motif, tension, leaves space}",
+    "duration_ms": 3000,
+    "positive_styles": [
+     "120 BPM",
+     "stadium broadcast groove",
+     "G major",
+     "dhol",
+     "brass stabs",
+     "claps",
+     "catchy hook",
+     "sparse"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic trailer",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[Problem] {light groove under a voiceover, slightly uneasy}",
+    "duration_ms": 7500,
+    "positive_styles": [
+     "120 BPM",
+     "stadium broadcast groove",
+     "G major",
+     "dhol",
+     "brass stabs",
+     "claps",
+     "under voiceover",
+     "sparse",
+     "soft kick"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic trailer",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody",
+     "big drums"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[Turn] {drums stop, just a filtered pad holding one chord}",
+    "duration_ms": 7000,
+    "positive_styles": [
+     "120 BPM",
+     "stadium broadcast groove",
+     "G major",
+     "dhol",
+     "brass stabs",
+     "claps",
+     "ambient",
+     "filtered pad",
+     "suspended"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic trailer",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody",
+     "drums",
+     "kick"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[Fix] {confident steady groove enters, warm, moving forward}",
+    "duration_ms": 12500,
+    "positive_styles": [
+     "120 BPM",
+     "stadium broadcast groove",
+     "G major",
+     "dhol",
+     "brass stabs",
+     "claps",
+     "under voiceover",
+     "steady groove",
+     "warm bass"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic trailer",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody",
+     "big drums"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[Payoff] {full groove returns on the downbeat, bright, satisfied, keeps going}",
+    "duration_ms": 11000,
+    "positive_styles": [
+     "120 BPM",
+     "stadium broadcast groove",
+     "G major",
+     "dhol",
+     "brass stabs",
+     "claps",
+     "full groove",
+     "uplifting"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic trailer",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody",
+     "silence",
+     "ending",
+     "stop",
+     "fade out"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[Tag] {the same groove continues without a break, then one clean stab on the final beat}",
+    "duration_ms": 3000,
+    "positive_styles": [
+     "120 BPM",
+     "stadium broadcast groove",
+     "G major",
+     "dhol",
+     "brass stabs",
+     "claps",
+     "full groove",
+     "uplifting"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic trailer",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody",
+     "silence",
+     "fade out"
+    ],
+    "context_adherence": "high"
+   }
+  ]
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "title": "Saanp seedhi",
+ "language": "hinglish",
+ "voice_id": "3gsg3cxXyFLcGIfNbM6C",
+ "voice_name": "Raju",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Saanp seedhi yaad hai?",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Cold email bhi wahi game hai.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Jaldi jeetne ke liye, log poori list ek hi din mein bhej dete hain.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Aur seedha... saanp.",
+   "gap_after": 0.7
+  },
+  {
+   "text": "Wapas shuru se. Aur invoice bhi saath gaye, kyunki sab ek hi domain se jaa raha tha.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Toh seedhiyan kahan hain?",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Pehli seedhi: cold email ke liye alag domains.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Doosri: roz thoda thoda warm-up.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Teesri: ek din mein limit se zyada nahi.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Aur main=मेन domain? Woh board se bahar, safe.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Dheere dheere... aur upar pahunch gaye.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Reply aa gaya!",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Seedhiyan lagane ka kaam Mailinfra=Mail_Infra ka.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Free mein start karo. Paise tab, jab kaam kare.",
+   "gap_after": 0.0
+  }
+ ]
+}
