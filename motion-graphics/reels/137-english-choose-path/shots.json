@@ -1,0 +1,92 @@
+[
+ {
+  "id": "the-choice",
+  "from": 0,
+  "to": 101,
+  "what": "Close on the open game book on a walnut desk under a lamp: chapter one, The Campaign, a crossroads illustration with a storm road and a sunny road and a sack of willowrig.co envelopes; a pencil hovers over the choice Send it all today."
+ },
+ {
+  "id": "two-paths",
+  "from": 102,
+  "to": 263,
+  "what": "The camera slides down to the two choice buttons; Send it all today from willowrig.co lights red as it is read, then Set it up properly lights green."
+ },
+ {
+  "id": "chose-today",
+  "from": 264,
+  "to": 311,
+  "what": "The pencil ticks Send it all today, the button floods red and the page turns."
+ },
+ {
+  "id": "storm-road",
+  "from": 312,
+  "to": 407,
+  "what": "All of it, today: the envelopes fly off the cliff from the sack into a pit and a red SPAM sign slams down with a shake."
+ },
+ {
+  "id": "invoices",
+  "from": 408,
+  "to": 489,
+  "what": "Page turn: The invoices too. An invoice flutters down into the spam pit and gets stamped SPAM."
+ },
+ {
+  "id": "the-end",
+  "from": 490,
+  "to": 564,
+  "what": "The pages race in red to the last page: THE END in red, the invoice pinned to it stamped SPAM, Bad ending."
+ },
+ {
+  "id": "go-back",
+  "from": 565,
+  "to": 635,
+  "what": "The red bookmark ribbon tugs and the pages riffle back to the choice; the pencil strikes through the red choice."
+ },
+ {
+  "id": "chose-setup",
+  "from": 636,
+  "to": 671,
+  "what": "The pencil ticks Set it up properly, the button floods green and the page turns to the sunny road."
+ },
+ {
+  "id": "domains",
+  "from": 672,
+  "to": 739,
+  "what": "Separate domains: a signpost gets three boards, trywillowrig.com, getwillowrig.io and willowrig.email, each tagged cold email."
+ },
+ {
+  "id": "warm-up",
+  "from": 740,
+  "to": 790,
+  "what": "A slow warm-up: an envelope hops up stepping stones past flags slow, steady, ready as the sun rises."
+ },
+ {
+  "id": "daily-limit",
+  "from": 791,
+  "to": 855,
+  "what": "A daily limit: a gate with a sign a few a day lets three envelopes through, fills three dots and shuts while the rest wait."
+ },
+ {
+  "id": "kept-out",
+  "from": 856,
+  "to": 917,
+  "what": "Kept out of it: the willowrig.co cottage gets its invoices in its own mailbox, a padlock on the gate and a green shield."
+ },
+ {
+  "id": "good-ending",
+  "from": 918,
+  "to": 1046,
+  "what": "A little later: a letter crosses a sunny meadow, a reply from Daniel Okafor is pinned to the page, Sounds good. Send me a time., then a green GOOD ENDING stamp."
+ },
+ {
+  "id": "mailinfra",
+  "from": 1047,
+  "to": 1124,
+  "what": "A Mailinfra card slides up over the page: three sending domains Healthy, warm-up on, daily limit set."
+ },
+ {
+  "id": "back-cover",
+  "from": 1125,
+  "to": 1350,
+  "what": "Cut to the book's green cloth back cover: Start free in gold foil, mailinfra.co underlined, Pay once it works., a gold crossroads emblem pointing to GOOD."
+ }
+]

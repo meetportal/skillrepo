@@ -1,0 +1,86 @@
+[
+ {
+  "id": "the-rare-card",
+  "from": 0,
+  "to": 35,
+  "what": "Close on a gold-foil rare card, willowrig.co, lying on a navy play mat; holo shine sweeps it and its corner already smoulders."
+ },
+ {
+  "id": "one-card",
+  "from": 36,
+  "to": 185,
+  "what": "Pull back to the mat: the deck box sits closed with the rest of the deck; the rare card lifts and is slammed into the play zone, its Main domain line lighting up."
+ },
+ {
+  "id": "rarest",
+  "from": 186,
+  "to": 321,
+  "what": "Push into the art: the rarity gem flashes, then the Invoice and Contract sheets behind the gold envelope light up as they are named."
+ },
+ {
+  "id": "over-and-over",
+  "from": 322,
+  "to": 447,
+  "what": "Pull back: the card is played again and again, faster each time; every play throws envelopes across the mat while scratches pile up and the holo fades."
+ },
+ {
+  "id": "burned",
+  "from": 448,
+  "to": 514,
+  "what": "The card burns in from the edges with a glowing rim, embers and smoke, and turns grey; char holes eat the invoice art."
+ },
+ {
+  "id": "spam",
+  "from": 515,
+  "to": 614,
+  "what": "A solid red SPAM stamp slams across the grey card, the frame shakes and every envelope on the mat turns red in turn."
+ },
+ {
+  "id": "build-a-deck",
+  "from": 615,
+  "to": 678,
+  "what": "Hard cut to a clean part of the mat: the deck box opens and three cards are dealt face down into a column."
+ },
+ {
+  "id": "commons",
+  "from": 679,
+  "to": 845,
+  "what": "The cards turn over: trywillowrig.com, getwillowrig.io, willowrig.email, each a common card; their cold email meters light up, the grey gems glint and spare copies slide out behind them."
+ },
+ {
+  "id": "level-up",
+  "from": 846,
+  "to": 965,
+  "what": "Stars fill one by one on each card and three envelope pips per meter fill: a few a day."
+ },
+ {
+  "id": "binder",
+  "from": 966,
+  "to": 1049,
+  "what": "Cut to an open binder of sleeved cards: the pristine rare card slides into an empty sleeve and a green Kept safe tab snaps on."
+ },
+ {
+  "id": "draw",
+  "from": 1050,
+  "to": 1099,
+  "what": "Cut to the deck pile; the top card is drawn and lifted toward us."
+ },
+ {
+  "id": "reply",
+  "from": 1100,
+  "to": 1139,
+  "what": "It turns over into a full holo Reply card from Daniel Okafor: This is great. Call Friday?"
+ },
+ {
+  "id": "mailinfra",
+  "from": 1140,
+  "to": 1202,
+  "what": "Pan right: a Mailinfra deck list slides onto the mat with three sending domains Healthy, warm-up on, a daily limit set and willowrig.co in the binder."
+ },
+ {
+  "id": "offer",
+  "from": 1203,
+  "to": 1425,
+  "what": "Cut to the deck box at hero size, the reply and two commons fanned in front: Start free, mailinfra.co underlined in gold, You only pay once it's working."
+ }
+]

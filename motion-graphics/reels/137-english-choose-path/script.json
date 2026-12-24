@@ -1,0 +1,74 @@
+{
+ "title": "Choose",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "You're about to send your first cold email campaign.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Do you send it all today, from your company domain? Or set it up properly?",
+   "gap_after": 0.5
+  },
+  {
+   "text": "You chose... today.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Every email lands in spam.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Then your invoices start landing there too.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "The end.",
+   "gap_after": 0.8
+  },
+  {
+   "text": "Let's go back.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "This time, you choose the setup.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Separate domains for cold email. A slow warm-up. A daily limit.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Your company domain stays out of it.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "A little later... a reply.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Good ending.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra makes the right choice easy.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}

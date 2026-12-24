@@ -72,6 +72,8 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-nature-doc/SKILL.md` | skill 66: a painted wildlife documentary where the spam filter stalks the herd and the elders travel slowly |
 | `skills/motion-tarot-reading/SKILL.md` | skill 67: a candlelit tarot reading from the Tower and the Hermit to the Star |
 | `skills/motion-vending-machine/SKILL.md` | skill 68: an office vending machine that jams on one domain, then a new machine with one row per sending domain |
+| `skills/motion-trading-cards/SKILL.md` | skill 69: a rare foil trading card played until it burns into spam, then a deck of common cards that level up |
+| `skills/motion-choose-path/SKILL.md` | skill 70: a choose-your-path game book: the rushed choice reaches a bad ending, the setup reaches a good one |
 | `skills/motion-brief/SKILL.md` | process: the idea, structure, hook and script |
 | `skills/motion-voice/SKILL.md` | process: approved voices, takes, timing |
 | `skills/motion-sound/SKILL.md` | process: a bed cut to the reel, sound cues, the mix |
@@ -144,6 +146,8 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `133-english-nature-doc` | the herd: a young domain rushes and the filter pounces, the elders move slowly | Brian |
 | `134-english-tarot-reading` | three cards: the Tower, the Hermit and the Star read a cold email's fate | Jade |
 | `135-hinglish-vending-machine` | vending machine: the whole list jams the coil, a new machine takes a few a day | Sanket |
+| `136-english-trading-cards` | the deck: the rarest card is played until it burns, common cards level up slowly | Jade |
+| `137-english-choose-path` | choose your path: send it all today for a bad ending, or set it up for a good one | Brian |
 
 ## Reels
 

@@ -1,0 +1,74 @@
+{
+ "title": "The deck",
+ "language": "english",
+ "voice_id": "g7LVvkPWALzPxOQbF6OE",
+ "voice_name": "Jade",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Every sender has a deck.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Most people play just one card. Their main domain.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Their rarest card. The one with the invoices and the contracts on it.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "And they play it for cold email. Over and over.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Until it's burned.",
+   "gap_after": 0.7
+  },
+  {
+   "text": "Spam. Every email it touches.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Smart players build a deck.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Sending domains, just for cold email. Common cards. Easy to replace.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Each one levels up slowly. A few emails a day.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "The rare card stays in the binder.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Then you draw this one.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "A reply.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra builds your deck for you.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "You only pay once it's working.",
+   "gap_after": 0.0
+  }
+ ]
+}
