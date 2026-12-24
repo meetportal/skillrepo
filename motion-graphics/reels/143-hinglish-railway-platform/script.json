@@ -1,0 +1,66 @@
+{
+ "title": "Platform",
+ "language": "hinglish",
+ "voice_id": "3gsg3cxXyFLcGIfNbM6C",
+ "voice_name": "Raju",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Yatri kripya dhyan dein.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Cold email express, ek hi domain se, poori list le kar nikal rahi hai.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Saath mein invoice ke dibbe bhi jode gaye hain.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Train bahut bhaari hai.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Aur yeh... spam yard ki taraf mod di gayi hai.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Saare dibbe. Invoice bhi.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Nayi vyavastha.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Teen chhoti trainein. Har ek ka apna sending domain.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Roz thode dibbe. Time pe.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Main=मेन domain ki train? Apne platform pe, safe.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Inbox junction pe pahunch gayi hai. Reply aaya hai!",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Yeh time table Mailinfra=Mail_Infra banata hai.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Free mein start karo. Paise tab, jab kaam kare.",
+   "gap_after": 0.0
+  }
+ ]
+}
