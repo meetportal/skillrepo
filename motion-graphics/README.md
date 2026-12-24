@@ -80,6 +80,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-nutrition-label/SKILL.md` | skill 74: a cereal box on a supermarket shelf whose nutrition label reads like a sending setup |
 | `skills/motion-wrapped-stories/SKILL.md` | skill 75: a year in review story deck where this year ends in spam and next year ends in the inbox |
 | `skills/motion-railway-platform/SKILL.md` | skill 76: an Indian railway platform at dusk where the overloaded Cold Email Express is shunted into the spam yard |
+| `skills/motion-loading-screen/SKILL.md` | skill 77: a game loading screen where the campaign bar fills, snaps back to spam, then restarts on three domains |
 | `skills/motion-brief/SKILL.md` | process: the idea, structure, hook and script |
 | `skills/motion-voice/SKILL.md` | process: approved voices, takes, timing |
 | `skills/motion-sound/SKILL.md` | process: a bed cut to the reel, sound cues, the mix |
@@ -160,6 +161,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `141-english-nutrition-label` | read the label: a cold email cereal box warns it may cause spam, the better recipe ships with three domains | Brian |
 | `142-english-wrapped-stories` | your year: a year in review story shows spam as the top destination, then next year with three domains and the inbox | Jade |
 | `143-hinglish-railway-platform` | platform: the overloaded cold email train is switched into the spam yard, three short trains leave on time | Hinglish |
+| `144-english-loading-screen` | still loading: the sending bar snaps back to spam, a restart loads three warmed domains and a reply | Jade |
 
 ## Reels
 

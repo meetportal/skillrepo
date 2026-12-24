@@ -1,0 +1,98 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 46,
+  "what": "Game loading screen over night key art: a castle marked willowrig.co pours envelopes into the sky. Huge Sending... title with a spinning envelope emblem, a tip card with an hourglass (Replies may take a while to load.), the gold progress bar most of the way full, From willowrig.co, Almost there."
+ },
+ {
+  "id": "still-sending",
+  "from": 47,
+  "to": 89,
+  "what": "The title rolls to Still sending..., the bar crawls."
+ },
+ {
+  "id": "waiting",
+  "from": 90,
+  "to": 216,
+  "what": "The tip card flips: an empty Replies tray with a cobweb, You've been here, right? Waiting for replies that never load."
+ },
+ {
+  "id": "pro-tip",
+  "from": 217,
+  "to": 284,
+  "what": "The card flips gold, PRO TIP: a treasure chest opens with light, Here's the tip nobody shows you."
+ },
+ {
+  "id": "all-at-once",
+  "from": 285,
+  "to": 399,
+  "what": "Title Sending everything...: the castle blasts envelopes out, a dense river of mail crosses the art, the bar rushes to full, chip From willowrig.co, Finishing."
+ },
+ {
+  "id": "filter",
+  "from": 400,
+  "to": 441,
+  "what": "The card flips red, WARNING: a funnel with envelopes, a red SPAM vortex and signpost open in the art and the mail stream bends into it."
+ },
+ {
+  "id": "snap",
+  "from": 442,
+  "to": 471,
+  "what": "Decisive: the full bar snaps backwards to empty with a red trail, the title slams Spam., the spinner stalls red, the funnel gets a SPAM stamp, the sky reddens."
+ },
+ {
+  "id": "invoices",
+  "from": 472,
+  "to": 569,
+  "what": "The card flips to Now loading in spam: an invoice stamped SPAM; the bar refills in red, Invoices, Loading in spam; amber invoice papers fall into the vortex."
+ },
+ {
+  "id": "restart",
+  "from": 570,
+  "to": 614,
+  "what": "Pause menu over the dimmed screen: Paused, Resume, Restart, Quit; the gold selector slides to Restart and presses while the art turns from night to dawn."
+ },
+ {
+  "id": "domains",
+  "from": 615,
+  "to": 704,
+  "what": "New loading screen at dawn, Loading...: three towers in mint, sky and violet stand beside the castle sending a slow trickle of mail; the bar is three segments labelled trywillowrig.com, getwillowrig.io, willowrig.email, each lights up."
+ },
+ {
+  "id": "warm-up",
+  "from": 705,
+  "to": 794,
+  "what": "Title Warming up..., the card shows a sun and weekday bars; the three segments fill one small step at a time, A little each day."
+ },
+ {
+  "id": "main-safe",
+  "from": 795,
+  "to": 867,
+  "what": "The castle gets a glowing shield dome, the card shows the castle under a shield, Your main domain stays out of it, chip willowrig.co stays safe."
+ },
+ {
+  "id": "complete",
+  "from": 868,
+  "to": 904,
+  "what": "Loading complete. in green: the segments fill and turn green with a glow, the spinner becomes a check mark."
+ },
+ {
+  "id": "reply",
+  "from": 905,
+  "to": 950,
+  "what": "The card flips to YOU HAVE A REPLY: Daniel Okafor, Re: quick question about onboarding, a bubble Perfect timing. Friday?; gold reply envelopes fly back to the castle."
+ },
+ {
+  "id": "mailinfra",
+  "from": 951,
+  "to": 1019,
+  "what": "Title Mailinfra does the loading for you., the card flips to the Mailinfra panel: three sending domains Healthy, willowrig.co Protected; the logo sits top left."
+ },
+ {
+  "id": "press-start",
+  "from": 1020,
+  "to": 1245,
+  "what": "Title screen: Start free, mailinfra.co underlined in gold, You only pay once it's working. in serif, a breathing Press to start button and the full green bar, Ready."
+ }
+]
