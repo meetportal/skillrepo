@@ -1,0 +1,70 @@
+{
+ "title": "Close your rings",
+ "language": "english",
+ "voice_id": "g7LVvkPWALzPxOQbF6OE",
+ "voice_name": "Jade",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Your watch has a goal for today.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "But you went all in. The whole list. Day one.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Slow down, it says. Too fast.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Then the spam filter steps in.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "And your main domain is injured. Invoices too.",
+   "gap_after": 0.65
+  },
+  {
+   "text": "Let's try a training plan.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Separate sending domains. Each one with its own small goal.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "A few emails today. A few more tomorrow.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Your main domain rests.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Ring closed. Ring closed. Ring closed.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "New achievement: first reply.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra is your coach.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "You only pay once it's working.",
+   "gap_after": 0.0
+  }
+ ]
+}

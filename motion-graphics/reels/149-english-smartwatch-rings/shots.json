@@ -1,0 +1,74 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 74,
+  "what": "Close up on a rugged invented smartwatch on a wrist, strap and knit sleeve cropped at the edges. The face shows one big ember ring for willowrig.co a little filled, an envelope in the middle, Goal: a few, and the coach line Your watch has a goal for today."
+ },
+ {
+  "id": "all-in",
+  "from": 75,
+  "to": 216,
+  "what": "All in: the ring races past the goal and laps itself twice, turning from ember to red with a glow, envelopes pile up in the middle, Day one pill, coach line But you went all in. The whole list. Day one."
+ },
+ {
+  "id": "alert",
+  "from": 217,
+  "to": 321,
+  "what": "Coach alert: deep red face, huge Slow down, then Too fast. in red, a pace dial needle pinned in the red zone, one soft red pulse and one haptic ripple on each phrase."
+ },
+ {
+  "id": "filter",
+  "from": 322,
+  "to": 389,
+  "what": "The overlapped red ring; a spam filter shield drops in and the ring snaps empty while a SPAM stamp lands on the shield."
+ },
+ {
+  "id": "injured",
+  "from": 390,
+  "to": 509,
+  "what": "Decisive: an injury badge with crossed bandages, Injured, pops inside the empty red ring for willowrig.co; an invoice slides out stamped SPAM. Coach line And your main domain is injured. Invoices too."
+ },
+ {
+  "id": "plan",
+  "from": 510,
+  "to": 704,
+  "what": "Training plan: three concentric rings in mint, sky and violet light one by one with the sending domains in the legend, Small goal each."
+ },
+ {
+  "id": "days",
+  "from": 705,
+  "to": 794,
+  "what": "Today, then Tomorrow: each ring fills a small step per few emails, Warming up."
+ },
+ {
+  "id": "rest",
+  "from": 795,
+  "to": 861,
+  "what": "Rest day: a calm indigo face, an empty resting ring with a sleeping moon, willowrig.co Resting."
+ },
+ {
+  "id": "closed",
+  "from": 862,
+  "to": 989,
+  "what": "The three rings close one by one with sparks, a soft ripple and a Closed check in the legend; Ring closed. in each ring's colour."
+ },
+ {
+  "id": "achievement",
+  "from": 990,
+  "to": 1094,
+  "what": "Gold achievement face: an octagon medal with a reply envelope flips in, New achievement, First reply, and a reply from Daniel Okafor: Love this. Call Friday? The Mailinfra logo arrives in the corner."
+ },
+ {
+  "id": "coach",
+  "from": 1095,
+  "to": 1131,
+  "what": "Your coach: the Mailinfra logo and a panel with the three sending domains Healthy and willowrig.co Resting; Mailinfra is your coach."
+ },
+ {
+  "id": "cta",
+  "from": 1132,
+  "to": 1365,
+  "what": "Call to action on the watch face: Start free, mailinfra.co underlined in ember, You only pay once it's working. in serif, a breathing Tap to start button."
+ }
+]

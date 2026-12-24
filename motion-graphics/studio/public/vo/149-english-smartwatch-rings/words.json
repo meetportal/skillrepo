@@ -1,0 +1,530 @@
+[
+ {
+  "text": "Your",
+  "start": -0.004,
+  "end": 0.236,
+  "line": 0
+ },
+ {
+  "text": "watch",
+  "start": 0.316,
+  "end": 0.556,
+  "line": 0
+ },
+ {
+  "text": "has",
+  "start": 0.636,
+  "end": 0.716,
+  "line": 0
+ },
+ {
+  "text": "a",
+  "start": 0.796,
+  "end": 0.876,
+  "line": 0
+ },
+ {
+  "text": "goal",
+  "start": 0.956,
+  "end": 1.196,
+  "line": 0
+ },
+ {
+  "text": "for",
+  "start": 1.276,
+  "end": 1.356,
+  "line": 0
+ },
+ {
+  "text": "today.",
+  "start": 1.436,
+  "end": 1.996,
+  "line": 0
+ },
+ {
+  "text": "But",
+  "start": 2.423,
+  "end": 2.583,
+  "line": 1
+ },
+ {
+  "text": "you",
+  "start": 2.663,
+  "end": 2.743,
+  "line": 1
+ },
+ {
+  "text": "went",
+  "start": 2.823,
+  "end": 3.063,
+  "line": 1
+ },
+ {
+  "text": "all",
+  "start": 3.143,
+  "end": 3.383,
+  "line": 1
+ },
+ {
+  "text": "in.",
+  "start": 3.543,
+  "end": 4.103,
+  "line": 1
+ },
+ {
+  "text": "The",
+  "start": 4.183,
+  "end": 4.263,
+  "line": 1
+ },
+ {
+  "text": "whole",
+  "start": 4.343,
+  "end": 4.583,
+  "line": 1
+ },
+ {
+  "text": "list.",
+  "start": 4.663,
+  "end": 5.543,
+  "line": 1
+ },
+ {
+  "text": "Day",
+  "start": 5.623,
+  "end": 5.783,
+  "line": 1
+ },
+ {
+  "text": "one.",
+  "start": 5.863,
+  "end": 6.663,
+  "line": 1
+ },
+ {
+  "text": "Slow",
+  "start": 7.163,
+  "end": 7.403,
+  "line": 2
+ },
+ {
+  "text": "down,",
+  "start": 7.563,
+  "end": 8.043,
+  "line": 2
+ },
+ {
+  "text": "it",
+  "start": 8.123,
+  "end": 8.203,
+  "line": 2
+ },
+ {
+  "text": "says.",
+  "start": 8.283,
+  "end": 8.763,
+  "line": 2
+ },
+ {
+  "text": "Too",
+  "start": 9.163,
+  "end": 9.323,
+  "line": 2
+ },
+ {
+  "text": "fast.",
+  "start": 9.403,
+  "end": 10.123,
+  "line": 2
+ },
+ {
+  "text": "Then",
+  "start": 10.673,
+  "end": 10.833,
+  "line": 3
+ },
+ {
+  "text": "the",
+  "start": 10.913,
+  "end": 10.953,
+  "line": 3
+ },
+ {
+  "text": "spam",
+  "start": 10.993,
+  "end": 11.313,
+  "line": 3
+ },
+ {
+  "text": "filter",
+  "start": 11.393,
+  "end": 11.713,
+  "line": 3
+ },
+ {
+  "text": "steps",
+  "start": 11.793,
+  "end": 12.033,
+  "line": 3
+ },
+ {
+  "text": "in.",
+  "start": 12.113,
+  "end": 12.593,
+  "line": 3
+ },
+ {
+  "text": "And",
+  "start": 13.029,
+  "end": 13.109,
+  "line": 4
+ },
+ {
+  "text": "your",
+  "start": 13.189,
+  "end": 13.349,
+  "line": 4
+ },
+ {
+  "text": "main",
+  "start": 13.469,
+  "end": 13.589,
+  "line": 4
+ },
+ {
+  "text": "domain",
+  "start": 13.829,
+  "end": 14.069,
+  "line": 4
+ },
+ {
+  "text": "is",
+  "start": 14.149,
+  "end": 14.309,
+  "line": 4
+ },
+ {
+  "text": "injured.",
+  "start": 14.389,
+  "end": 15.149,
+  "line": 4
+ },
+ {
+  "text": "Invoices",
+  "start": 15.189,
+  "end": 15.669,
+  "line": 4
+ },
+ {
+  "text": "too.",
+  "start": 15.749,
+  "end": 16.469,
+  "line": 4
+ },
+ {
+  "text": "Let's",
+  "start": 16.897,
+  "end": 17.137,
+  "line": 5
+ },
+ {
+  "text": "try",
+  "start": 17.217,
+  "end": 17.297,
+  "line": 5
+ },
+ {
+  "text": "a",
+  "start": 17.377,
+  "end": 17.457,
+  "line": 5
+ },
+ {
+  "text": "training",
+  "start": 17.657,
+  "end": 17.857,
+  "line": 5
+ },
+ {
+  "text": "plan.",
+  "start": 18.217,
+  "end": 18.657,
+  "line": 5
+ },
+ {
+  "text": "Separate",
+  "start": 18.834,
+  "end": 19.314,
+  "line": 6
+ },
+ {
+  "text": "sending",
+  "start": 19.394,
+  "end": 19.714,
+  "line": 6
+ },
+ {
+  "text": "domains.",
+  "start": 19.794,
+  "end": 20.754,
+  "line": 6
+ },
+ {
+  "text": "Each",
+  "start": 20.874,
+  "end": 20.994,
+  "line": 6
+ },
+ {
+  "text": "one",
+  "start": 21.074,
+  "end": 21.234,
+  "line": 6
+ },
+ {
+  "text": "with",
+  "start": 21.314,
+  "end": 21.394,
+  "line": 6
+ },
+ {
+  "text": "its",
+  "start": 21.514,
+  "end": 21.634,
+  "line": 6
+ },
+ {
+  "text": "own",
+  "start": 21.714,
+  "end": 21.954,
+  "line": 6
+ },
+ {
+  "text": "small",
+  "start": 22.034,
+  "end": 22.274,
+  "line": 6
+ },
+ {
+  "text": "goal.",
+  "start": 22.354,
+  "end": 23.074,
+  "line": 6
+ },
+ {
+  "text": "A",
+  "start": 23.295,
+  "end": 23.375,
+  "line": 7
+ },
+ {
+  "text": "few",
+  "start": 23.455,
+  "end": 23.615,
+  "line": 7
+ },
+ {
+  "text": "emails",
+  "start": 23.695,
+  "end": 24.015,
+  "line": 7
+ },
+ {
+  "text": "today.",
+  "start": 24.095,
+  "end": 24.842,
+  "line": 7
+ },
+ {
+  "text": "A",
+  "start": 24.868,
+  "end": 24.895,
+  "line": 7
+ },
+ {
+  "text": "few",
+  "start": 24.975,
+  "end": 25.055,
+  "line": 7
+ },
+ {
+  "text": "more",
+  "start": 25.135,
+  "end": 25.295,
+  "line": 7
+ },
+ {
+  "text": "tomorrow.",
+  "start": 25.415,
+  "end": 26.175,
+  "line": 7
+ },
+ {
+  "text": "Your",
+  "start": 26.469,
+  "end": 26.549,
+  "line": 8
+ },
+ {
+  "text": "main",
+  "start": 26.709,
+  "end": 26.869,
+  "line": 8
+ },
+ {
+  "text": "domain",
+  "start": 26.949,
+  "end": 27.349,
+  "line": 8
+ },
+ {
+  "text": "rests.",
+  "start": 27.429,
+  "end": 28.229,
+  "line": 8
+ },
+ {
+  "text": "Ring",
+  "start": 28.652,
+  "end": 28.972,
+  "line": 9
+ },
+ {
+  "text": "closed.",
+  "start": 29.052,
+  "end": 30.012,
+  "line": 9
+ },
+ {
+  "text": "Ring",
+  "start": 30.132,
+  "end": 30.252,
+  "line": 9
+ },
+ {
+  "text": "closed.",
+  "start": 30.332,
+  "end": 31.292,
+  "line": 9
+ },
+ {
+  "text": "Ring",
+  "start": 31.412,
+  "end": 31.532,
+  "line": 9
+ },
+ {
+  "text": "closed.",
+  "start": 31.612,
+  "end": 32.652,
+  "line": 9
+ },
+ {
+  "text": "New",
+  "start": 32.882,
+  "end": 32.962,
+  "line": 10
+ },
+ {
+  "text": "achievement:",
+  "start": 33.042,
+  "end": 34.002,
+  "line": 10
+ },
+ {
+  "text": "first",
+  "start": 34.082,
+  "end": 34.322,
+  "line": 10
+ },
+ {
+  "text": "reply.",
+  "start": 34.602,
+  "end": 35.282,
+  "line": 10
+ },
+ {
+  "text": "Mailinfra",
+  "start": 35.534,
+  "end": 36.254,
+  "line": 11
+ },
+ {
+  "text": "is",
+  "start": 36.334,
+  "end": 36.494,
+  "line": 11
+ },
+ {
+  "text": "your",
+  "start": 36.614,
+  "end": 36.734,
+  "line": 11
+ },
+ {
+  "text": "coach.",
+  "start": 36.974,
+  "end": 37.534,
+  "line": 11
+ },
+ {
+  "text": "Start",
+  "start": 37.681,
+  "end": 37.921,
+  "line": 12
+ },
+ {
+  "text": "free",
+  "start": 38.081,
+  "end": 38.401,
+  "line": 12
+ },
+ {
+  "text": "at",
+  "start": 38.481,
+  "end": 38.641,
+  "line": 12
+ },
+ {
+  "text": "mailinfra.co",
+  "start": 38.721,
+  "end": 40.481,
+  "line": 12
+ },
+ {
+  "text": "You",
+  "start": 40.45,
+  "end": 40.61,
+  "line": 13
+ },
+ {
+  "text": "only",
+  "start": 40.69,
+  "end": 40.93,
+  "line": 13
+ },
+ {
+  "text": "pay",
+  "start": 41.01,
+  "end": 41.33,
+  "line": 13
+ },
+ {
+  "text": "once",
+  "start": 41.41,
+  "end": 41.57,
+  "line": 13
+ },
+ {
+  "text": "it's",
+  "start": 41.61,
+  "end": 41.73,
+  "line": 13
+ },
+ {
+  "text": "working.",
+  "start": 41.81,
+  "end": 42.61,
+  "line": 13
+ }
+]

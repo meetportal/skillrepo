@@ -1,0 +1,188 @@
+{
+ "model_id": "music_v2_5",
+ "composition_plan": {
+  "chunks": [
+   {
+    "text": "[Hook] {catchy motif that starts on the very first beat, full presence, tension}",
+    "duration_ms": 3000,
+    "positive_styles": [
+     "120 BPM",
+     "motivating workout electronic",
+     "G minor",
+     "tight drums",
+     "pulsing bass",
+     "bright synth stabs",
+     "catchy hook",
+     "starts immediately",
+     "present from the first beat"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic trailer",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody",
+     "silence",
+     "slow fade in",
+     "quiet intro"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[Problem] {light groove under a voiceover, slightly uneasy}",
+    "duration_ms": 8000,
+    "positive_styles": [
+     "120 BPM",
+     "motivating workout electronic",
+     "G minor",
+     "tight drums",
+     "pulsing bass",
+     "bright synth stabs",
+     "under voiceover",
+     "sparse",
+     "soft kick"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic trailer",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody",
+     "big drums"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[Turn] {drums stop, just a filtered pad holding one chord}",
+    "duration_ms": 6000,
+    "positive_styles": [
+     "120 BPM",
+     "motivating workout electronic",
+     "G minor",
+     "tight drums",
+     "pulsing bass",
+     "bright synth stabs",
+     "ambient",
+     "filtered pad",
+     "suspended"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic trailer",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody",
+     "drums",
+     "kick"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[Fix] {confident steady groove enters, warm, moving forward}",
+    "duration_ms": 12000,
+    "positive_styles": [
+     "120 BPM",
+     "motivating workout electronic",
+     "G minor",
+     "tight drums",
+     "pulsing bass",
+     "bright synth stabs",
+     "under voiceover",
+     "steady groove",
+     "warm bass"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic trailer",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody",
+     "big drums"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[Payoff] {full groove returns on the downbeat, bright, satisfied, keeps going}",
+    "duration_ms": 13500,
+    "positive_styles": [
+     "120 BPM",
+     "motivating workout electronic",
+     "G minor",
+     "tight drums",
+     "pulsing bass",
+     "bright synth stabs",
+     "full groove",
+     "uplifting"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic trailer",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody",
+     "silence",
+     "ending",
+     "stop",
+     "fade out"
+    ],
+    "context_adherence": "high"
+   },
+   {
+    "text": "[Tag] {the same groove continues without a break, then one clean stab on the final beat}",
+    "duration_ms": 3000,
+    "positive_styles": [
+     "120 BPM",
+     "motivating workout electronic",
+     "G minor",
+     "tight drums",
+     "pulsing bass",
+     "bright synth stabs",
+     "full groove",
+     "uplifting"
+    ],
+    "negative_styles": [
+     "vocals",
+     "lyrics",
+     "choir",
+     "epic",
+     "cinematic trailer",
+     "orchestral",
+     "ukulele",
+     "whistling",
+     "corporate piano",
+     "busy lead melody",
+     "silence",
+     "fade out",
+     "quiet ending",
+     "decrescendo"
+    ],
+    "context_adherence": "high"
+   }
+  ]
+ }
+}
