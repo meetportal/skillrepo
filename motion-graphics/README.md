@@ -75,6 +75,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-trading-cards/SKILL.md` | skill 69: a rare foil trading card played until it burns into spam, then a deck of common cards that level up |
 | `skills/motion-choose-path/SKILL.md` | skill 70: a choose-your-path game book: the rushed choice reaches a bad ending, the setup reaches a good one |
 | `skills/motion-chain-reaction/SKILL.md` | skill 71: a pegboard chain reaction where one push tips everything into spam, then three slow tracks ring the bell |
+| `skills/motion-isometric-city/SKILL.md` | skill 72: a tilt-shift miniature city where one post office jams, then small new offices each run their own domain |
 | `skills/motion-safety-card/SKILL.md` | skill 73: an airline safety card where envelope passengers brace for spam and note the exits |
 | `skills/motion-brief/SKILL.md` | process: the idea, structure, hook and script |
 | `skills/motion-voice/SKILL.md` | process: approved voices, takes, timing |
@@ -151,6 +152,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `136-english-trading-cards` | the deck: the rarest card is played until it burns, common cards level up slowly | Jade |
 | `137-english-choose-path` | choose your path: send it all today for a bad ending, or set it up for a good one | Brian |
 | `138-english-chain-reaction` | one push: a domino run from the main domain ends in the spam crate, three tracks ring the bell | Jade |
+| `139-hinglish-isometric-city` | shehar: the city's one post office jams on cold email, new small offices open with their own domains | Hinglish |
 | `140-english-safety-card` | in case of spam: a safety card shows the brace position, the exits and the main domain's mask first | Brian |
 
 ## Reels

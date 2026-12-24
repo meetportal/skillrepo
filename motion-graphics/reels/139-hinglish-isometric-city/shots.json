@@ -1,0 +1,86 @@
+[
+ {
+  "id": "jammed",
+  "from": 0,
+  "to": 44,
+  "what": "Close on the big old post office willowrig.co at evening: its red shutter is down with SPAM stencilled on it, a red and white SPAM barrier across the exit, a queue of cold email vans with the yellow Invoice van stuck behind the barrier, red beacon glowing."
+ },
+ {
+  "id": "the-city",
+  "from": 45,
+  "to": 131,
+  "what": "Hard cut to the calm miniature city at golden hour, the post office large in the middle, autos on the roads; push in to the sign POST OFFICE willowrig.co, which glows once."
+ },
+ {
+  "id": "sab-yahin-se",
+  "from": 132,
+  "to": 291,
+  "what": "Tilt down to the gate: an Invoice van, a Client van and a Hiring van roll out one by one on their words and drive off."
+ },
+ {
+  "id": "cold-email",
+  "from": 292,
+  "to": 410,
+  "what": "Ease out as white cold email vans start rolling out of the same gate, the sign glowing once on isi post office se."
+ },
+ {
+  "id": "poori-list",
+  "from": 411,
+  "to": 494,
+  "what": "Pull back high over the district: vans pour out of the gate and fill the roads in every direction, autos piling up."
+ },
+ {
+  "id": "jam",
+  "from": 495,
+  "to": 530,
+  "what": "Hard cut on Jam: every road around the post office is stuck bumper to bumper, brake lights on, horns popping."
+ },
+ {
+  "id": "band",
+  "from": 531,
+  "to": 644,
+  "what": "Cut to the facade: a red beacon starts to glow, then the shutter crashes down with SPAM on it, the barrier drops with a SPAM plate, dust puffs, the camera shakes."
+ },
+ {
+  "id": "invoice",
+  "from": 645,
+  "to": 719,
+  "what": "Push in to the yellow Invoice van stuck in the queue behind the barrier, hazards softly blinking."
+ },
+ {
+  "id": "naye-post-office",
+  "from": 720,
+  "to": 819,
+  "what": "Hard cut at dusk to another part of the city: close on the empty plots as three small post offices pop up one by one in orange, violet and teal, each large in frame."
+ },
+ {
+  "id": "sending-domains",
+  "from": 820,
+  "to": 939,
+  "what": "Big rooftop signs light with trywillowrig.com, getwillowrig.io and willowrig.email as the camera glides down from one office to the next; street lamps and windows come on; one van at a time leaves each office, a pip fills on each sign per van."
+ },
+ {
+  "id": "purana-post-office",
+  "from": 940,
+  "to": 1054,
+  "what": "Back at the old post office in the blue hour: shutter up, barrier up, green lamp over the gate, roads calm; only the Invoice van rolls out."
+ },
+ {
+  "id": "reply",
+  "from": 1055,
+  "to": 1139,
+  "what": "At the trywillowrig.com office a green Reply van drives in and stops at the gate; a reply card pops: Priya Nair, Bilkul! Demo kab?, green tick."
+ },
+ {
+  "id": "mailinfra",
+  "from": 1140,
+  "to": 1205,
+  "what": "Tilt up to the rooftop billboard above the office: its lamps come on and a Mailinfra panel is pasted on, three sending domains Healthy, warm-up on, daily limit."
+ },
+ {
+  "id": "offer",
+  "from": 1206,
+  "to": 1396,
+  "what": "A new poster is pasted over the billboard: Free mein start karo., mailinfra.co, Paise tab, jab kaam kare.; vans keep moving below. Hold."
+ }
+]

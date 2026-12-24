@@ -1,0 +1,66 @@
+{
+ "title": "Shehar",
+ "language": "hinglish",
+ "voice_id": "N0QA9HCeaKXxBMW50uql",
+ "voice_name": "Yashraj",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Yeh hai aapka shehar. Aur yeh, aapka ek hi post office.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Invoices, client ke mails, hiring. Sab yahin se.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Phir aapne cold email shuru kiya. Isi post office se.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Poori list, ek hi din mein.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Jam.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Spam filter ne poora post office band kar diya.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Ab invoices bhi nahi nikal rahe.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Toh shehar mein naye chhote post office bane.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Har ek ka apna sending domain. Roz thodi gaadiyan.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Aur purana post office? Sirf zaroori kaam.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Shaam tak... reply aa gaya!",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Yeh shehar Mailinfra=Mail_Infra basata hai.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Free mein start karo. Paise tab, jab kaam kare.",
+   "gap_after": 0.0
+  }
+ ]
+}
