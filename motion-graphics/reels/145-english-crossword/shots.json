@@ -1,0 +1,68 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 90,
+  "what": "A newspaper crossword on a café table in morning window light, seen close: Today's puzzle, Cold Email, difficulty Hard, the empty black and white grid below; a green fountain pen underlines the title."
+ },
+ {
+  "id": "first-across",
+  "from": 91,
+  "to": 221,
+  "what": "The camera glides to the clue column: ACROSS, six, Where emails go when they're all sent from one domain, underlined in blue ink as it is read."
+ },
+ {
+  "id": "spam",
+  "from": 222,
+  "to": 301,
+  "what": "Back on the whole grid under the title: the pen inks SPAM across in red, one letter per square."
+ },
+ {
+  "id": "first-down",
+  "from": 302,
+  "to": 379,
+  "what": "DOWN, two, What else goes there with them, underlined."
+ },
+ {
+  "id": "invoices",
+  "from": 380,
+  "to": 487,
+  "what": "The pen inks INVOICES down in red from the top row, ending on the S of SPAM, and rings the shared S; the red corner holds."
+ },
+ {
+  "id": "the-fix",
+  "from": 488,
+  "to": 683,
+  "what": "ACROSS, four, The fix, underlined; DOMAINS goes in across in blue ink, then WARMUP and LIMITS down through it on the wide grid."
+ },
+ {
+  "id": "main-domain",
+  "from": 684,
+  "to": 861,
+  "what": "DOWN, one, What you never use for cold email; MAINDOMAIN is inked down the left edge and struck through with one red line."
+ },
+ {
+  "id": "inbox",
+  "from": 862,
+  "to": 1019,
+  "what": "ACROSS, two, Where the next email lands; INBOX goes in across the top in green and the pen circles it, the grid complete."
+ },
+ {
+  "id": "reply",
+  "from": 1020,
+  "to": 1055,
+  "what": "A phone lying on the paper lights up: Priya Nair, Re: quick question about onboarding, Love this. Coffee next week?, then Daniel Okafor, Yes, send me a few times."
+ },
+ {
+  "id": "mailinfra",
+  "from": 1056,
+  "to": 1109,
+  "what": "The coffee cup and its napkin slide off the bottom of the clue column, revealing a printed Mailinfra panel, fills in the hard ones.; the pen ticks Sending domains set up, Warm-up on, Main domain kept safe."
+ },
+ {
+  "id": "offer",
+  "from": 1110,
+  "to": 1320,
+  "what": "The camera sweeps up across the grid to the top margin, where the pen writes Start free, mailinfra.co underlined in green, Pay once it works.; the camera settles on the note, the title and the circled INBOX. Hold."
+ }
+]

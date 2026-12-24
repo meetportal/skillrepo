@@ -1,0 +1,74 @@
+{
+ "title": "Crossword",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Today's puzzle. Cold email.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "First across: where emails go when they're all sent from one domain.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Spam.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "First down: what else goes there with them.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Invoices.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Next across: the fix.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Separate sending domains. Warm-up. Daily limits.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Next down: what you never use for cold email.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Your main domain.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "And the last one.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Where the next email lands.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Inbox. Solved.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra fills in the hard ones.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}
