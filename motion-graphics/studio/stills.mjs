@@ -9,9 +9,9 @@ if (!entry || !comp || !outDir || queue.length === 0 || queue.some((f) => !Numbe
   process.exit(1);
 }
 const chromiumOptions = { gl: "angle" };
-const [serveUrl, puppeteerInstance] = await Promise.all([bundle({ entryPoint: path.resolve(entry), publicDir: path.resolve("public") }), openBrowser("chrome", { chromiumOptions })]);
+const [serveUrl, puppeteerInstance] = await Promise.all([bundle({ entryPoint: path.resolve(entry), publicDir: path.resolve("public") }), openBrowser("chrome", process.env.REMOTION_BROWSER ? { chromiumOptions, browserExecutable: process.env.REMOTION_BROWSER, chromeMode: "chrome-for-testing" } : { chromiumOptions })]);
 try {
-  const composition = await selectComposition({ serveUrl, id: comp, chromiumOptions, puppeteerInstance });
+  const composition = await selectComposition({ serveUrl, id: comp, chromiumOptions, puppeteerInstance, ...(process.env.REMOTION_BROWSER ? { browserExecutable: process.env.REMOTION_BROWSER, chromeMode: "chrome-for-testing" } : {}) });
   const png = process.env.FORMAT === "png";
   const scale = Number(process.env.SCALE ?? 0.4);
   const worker = async () => {

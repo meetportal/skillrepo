@@ -1,0 +1,68 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 179,
+  "what": "A dark museum gallery: The museum of Cold Email lettered on the wall, a large glass case fills the frame with a frozen blast of crushed envelopes hanging on threads above a red SPAM folder, a velvet rope in front. A spotlight clunks on at The Blast."
+ },
+ {
+  "id": "plaque",
+  "from": 180,
+  "to": 340,
+  "what": "The camera pushes into the museum label on the plinth: The Blast, Cold email, all at once. Sent to everyone, When in one day, From willowrig.co are lit as they are read, a red main domain tag lands."
+ },
+ {
+  "id": "spam-folder",
+  "from": 341,
+  "to": 464,
+  "what": "Up into the case: the light narrows onto the overflowing SPAM folder while the hanging envelopes dim."
+ },
+ {
+  "id": "invoices",
+  "from": 465,
+  "to": 597,
+  "what": "A pan right to a second case on red velvet: a spotlight clunks on, A rare find, three Willowrig invoices pinned inside, each stamped SPAM in turn; the label reads The invoices that followed."
+ },
+ {
+  "id": "modern-wing",
+  "from": 598,
+  "to": 666,
+  "what": "A long pan through a doorway into a bright white room: The Modern Wing on the wall, three white plinths under acrylic hoods."
+ },
+ {
+  "id": "sending-domains",
+  "from": 667,
+  "to": 776,
+  "what": "Each plinth lights in turn: trywillowrig.com, getwillowrig.io, willowrig.email, a clean envelope under each hood."
+ },
+ {
+  "id": "warm-up",
+  "from": 777,
+  "to": 880,
+  "what": "The camera tilts to the plinth fronts: Warm-up ledgers from Mon to Fri light three small envelopes a day while the envelopes in the hoods warm up."
+ },
+ {
+  "id": "main-domain",
+  "from": 881,
+  "to": 995,
+  "what": "A brass seal engraved willowrig.co on a velvet cushion; a glass dome drops over it and lands with a thud; the label tag Not for cold email."
+ },
+ {
+  "id": "final-piece",
+  "from": 996,
+  "to": 1130,
+  "what": "The final plinth: a velvet drape is pulled off a gilt frame holding a reply from Priya Nair, Yes! Send me a time. A Please do not touch sign swings on the rope."
+ },
+ {
+  "id": "donor-wall",
+  "from": 1131,
+  "to": 1227,
+  "what": "The donor wall: The Modern Wing, built by Mailinfra with the logo; Sending domains Healthy, Warm-up On, Main domain Safe."
+ },
+ {
+  "id": "gift-shop",
+  "from": 1228,
+  "to": 1470,
+  "what": "The gift shop: its lightbox sign lights Start free, mailinfra.co underlined in red, then prints You only pay once it's working. Totes and mugs fill the shelves below. Hold."
+ }
+]

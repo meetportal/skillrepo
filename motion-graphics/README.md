@@ -83,6 +83,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-loading-screen/SKILL.md` | skill 77: a game loading screen where the campaign bar fills, snaps back to spam, then restarts on three domains |
 | `skills/motion-crossword/SKILL.md` | skill 78: a newspaper crossword on a cafe table where SPAM and INVOICES cross and the fix gets inked in |
 | `skills/motion-kirana-ledger/SKILL.md` | skill 79: a neighbourhood kirana shop's credit ledger where Lala ji refuses the whole list on credit, like a spam filter |
+| `skills/motion-museum-exhibit/SKILL.md` | skill 80: a museum walk-through with glass cases, plinths, brass labels and an audio-guide caption pill |
 | `skills/motion-brief/SKILL.md` | process: the idea, structure, hook and script |
 | `skills/motion-voice/SKILL.md` | process: approved voices, takes, timing |
 | `skills/motion-sound/SKILL.md` | process: a bed cut to the reel, sound cues, the mix |
@@ -166,6 +167,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `144-english-loading-screen` | still loading: the sending bar snaps back to spam, a restart loads three warmed domains and a reply | Jade |
 | `145-english-crossword` | inbox solved: a fountain pen inks spam and invoices crossing, then domains, warm-up and limits, and circles inbox | Brian |
 | `146-hinglish-kirana-ledger` | udhaar: Lala ji crosses out a new customer's full credit list, the smart customer opens separate accounts and builds trust | Hinglish |
+| `147-english-museum-exhibit` | the museum: the old wing keeps the spam blast and its stamped invoices under glass, the modern wing shows separate warmed domains and a reply on loan | English |
 
 ## Reels
 

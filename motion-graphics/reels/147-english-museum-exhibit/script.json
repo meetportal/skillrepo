@@ -1,0 +1,70 @@
+{
+ "title": "The museum",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Welcome to the museum of cold email.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "This first piece is called The Blast.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Everything sent to everyone. In one day. From the main domain.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Note the spam folder, where all of it ended up.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Beside it, a rare find: the invoices that followed.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "This next room is more modern.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Separate sending domains, made just for cold email.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Warmed up slowly, a few emails each day.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "The main domain, kept safely behind glass.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "And our final piece.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "A reply. Please, no touching.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra builds the modern wing.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "You only pay once it's working.",
+   "gap_after": 0.0
+  }
+ ]
+}

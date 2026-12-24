@@ -11,10 +11,11 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root/studio"
 start=$(date +%s)
 ss="${SS:-2}"
+BX=(); [ -n "${REMOTION_BROWSER:-}" ] && BX=(--browser-executable "$REMOTION_BROWSER" --chrome-mode chrome-for-testing)
 if [ "$ss" = "1" ]; then
-  nice -n "${NICE:-5}" bunx remotion render "${ENTRY:-src/index.ts}" "$comp" "../${out}/${reel}_raw.mp4" --gl=${GL:-angle} --concurrency=${CONC:-6} --muted --log=error --timeout=240000 --crf=6
+  nice -n "${NICE:-5}" bunx remotion render "${ENTRY:-src/index.ts}" "$comp" "../${out}/${reel}_raw.mp4" --gl=${GL:-angle} --concurrency=${CONC:-6} --muted --log=error --timeout=240000 --crf=6 ${BX[@]+"${BX[@]}"}
 else
-  nice -n "${NICE:-5}" bunx remotion render "${ENTRY:-src/index.ts}" "$comp" "../${out}/${reel}_ss.mp4" --scale="$ss" --gl=${GL:-angle} --concurrency=${CONC:-6} --muted --log=error --timeout=240000 --crf=6
+  nice -n "${NICE:-5}" bunx remotion render "${ENTRY:-src/index.ts}" "$comp" "../${out}/${reel}_ss.mp4" --scale="$ss" --gl=${GL:-angle} --concurrency=${CONC:-6} --muted --log=error --timeout=240000 --crf=6 ${BX[@]+"${BX[@]}"}
   ffmpeg -v error -y -threads "${FFMPEG_THREADS:-0}" -i "../${out}/${reel}_ss.mp4" -vf "scale=1080:1920:flags=area" -c:v libx264 -preset slow -crf 6 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -threads "${FFMPEG_THREADS:-0}" -filter_threads "${FFMPEG_THREADS:-0}" "../${out}/${reel}_raw.mp4"
   rm -f "../${out}/${reel}_ss.mp4"
 fi
