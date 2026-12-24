@@ -1,0 +1,70 @@
+{
+ "title": "Machine",
+ "language": "hinglish",
+ "voice_id": "hg1icMxI2KADq9a81ecq",
+ "voice_name": "Sanket",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Office ki vending machine. Order kiya: replies.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Poori list daal di. Ek saath.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Aur... atak gaya.",
+   "gap_after": 0.7
+  },
+  {
+   "text": "Hilaya. Maara. Kuch nahi.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Upar se, invoice bhi andar phas gaye. Kyunki sab ek hi domain se gaya tha.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Machine ne bharosa karna band kar diya.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Ab nayi machine.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Har slot ka apna sending domain.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Roz thoda daalo. Machine ko aadat padne do.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Main=मेन domain? Machine ke paas bhi nahi.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Aur ab... khat!",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Reply nikla!",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Yeh machine Mailinfra=Mail_Infra lagata hai.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Free mein start karo. Paise tab, jab kaam kare.",
+   "gap_after": 0.0
+  }
+ ]
+}

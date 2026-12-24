@@ -1,0 +1,104 @@
+[
+ {
+  "id": "jammed",
+  "from": 0,
+  "to": 34,
+  "what": "Close on a red office vending machine at night: an email packet marked willowrig.co hangs stuck on its coil, the invoice packet stuck beside it, the panel blinks SPAM in red."
+ },
+ {
+  "id": "the-machine",
+  "from": 35,
+  "to": 127,
+  "what": "Hard cut to the whole machine, calm and lit, header REPLIES; push to the panel, a letter key and the big Replies button are pressed and the display types REPLIES."
+ },
+ {
+  "id": "whole-list",
+  "from": 128,
+  "to": 179,
+  "what": "Close on the emails-in slot: a fat bundle of envelopes banded willowrig.co, tagged poori list, is crammed into the slot, which glows red."
+ },
+ {
+  "id": "all-at-once",
+  "from": 180,
+  "to": 220,
+  "what": "Cut to the glass: every coil spins at once and every packet lurches forward."
+ },
+ {
+  "id": "stuck",
+  "from": 221,
+  "to": 289,
+  "what": "Push into one coil: the packet creeps to the edge, tips and catches, hanging on the coil; the light buzzes and the display blinks Stuck."
+ },
+ {
+  "id": "shake-hit",
+  "from": 290,
+  "to": 387,
+  "what": "The whole machine rocks, then a thump lands on the glass with impact rings; the packet only sways."
+ },
+ {
+  "id": "invoice",
+  "from": 388,
+  "to": 475,
+  "what": "The neighbouring coil turns and the invoice packet tips and gets stuck beside the email."
+ },
+ {
+  "id": "one-domain",
+  "from": 476,
+  "to": 555,
+  "what": "Pull back to the glass: every shelf label lights red with the same willowrig.co, then pulses together."
+ },
+ {
+  "id": "spam",
+  "from": 556,
+  "to": 644,
+  "what": "Pull back to the whole machine: the display reads SPAM in red, the REPLIES header flickers out letter by letter, the glass goes red."
+ },
+ {
+  "id": "new-machine",
+  "from": 645,
+  "to": 701,
+  "what": "Hard cut to a new teal machine in the dark; its tubes flicker on and the header lights REPLIES."
+ },
+ {
+  "id": "one-coil-each",
+  "from": 702,
+  "to": 788,
+  "what": "Push to the glass: three rows, each shelf strip lights with its own sending domain, a few packets per coil."
+ },
+ {
+  "id": "a-few-a-day",
+  "from": 789,
+  "to": 900,
+  "what": "Close on the slot: three envelopes banded roz thoda slide in; pull back as the display steps Mon, Tue, Wed, one pip a day, one packet dropping per day."
+ },
+ {
+  "id": "main-domain",
+  "from": 901,
+  "to": 1004,
+  "what": "Pan right off the machine to a locked wall cabinet holding the willowrig.co packet, main domain, invoices and team mail; the padlock shuts and a green safe tag swings."
+ },
+ {
+  "id": "khat",
+  "from": 1005,
+  "to": 1039,
+  "what": "Back on the new machine: the trywillowrig.com coil turns slowly, the packet tips and drops with a clunk."
+ },
+ {
+  "id": "reply",
+  "from": 1040,
+  "to": 1107,
+  "what": "Follow it down to the tray: the flap swings open and a reply rises out, Priya Nair, Haan, kal call karein?, with a green tick."
+ },
+ {
+  "id": "mailinfra",
+  "from": 1108,
+  "to": 1177,
+  "what": "Pull back: a Mailinfra machine check tag swings onto the glass with three sending domains Healthy, warm-up on and a daily limit."
+ },
+ {
+  "id": "offer",
+  "from": 1178,
+  "to": 1363,
+  "what": "Tilt up to the lit header, which now reads Free mein start karo, mailinfra.co underlined, Paise tab, jab kaam kare."
+ }
+]

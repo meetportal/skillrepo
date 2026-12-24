@@ -71,6 +71,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-heist-plan/SKILL.md` | skill 65: a heist blueprint under a lamp: plan A trips every alarm, plan B walks a new crew in one at a time |
 | `skills/motion-nature-doc/SKILL.md` | skill 66: a painted wildlife documentary where the spam filter stalks the herd and the elders travel slowly |
 | `skills/motion-tarot-reading/SKILL.md` | skill 67: a candlelit tarot reading from the Tower and the Hermit to the Star |
+| `skills/motion-vending-machine/SKILL.md` | skill 68: an office vending machine that jams on one domain, then a new machine with one row per sending domain |
 | `skills/motion-brief/SKILL.md` | process: the idea, structure, hook and script |
 | `skills/motion-voice/SKILL.md` | process: approved voices, takes, timing |
 | `skills/motion-sound/SKILL.md` | process: a bed cut to the reel, sound cues, the mix |
@@ -142,6 +143,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `132-english-heist-plan` | the plan: rushing the front door trips the alarms, a new crew gets into the vault | Jade |
 | `133-english-nature-doc` | the herd: a young domain rushes and the filter pounces, the elders move slowly | Brian |
 | `134-english-tarot-reading` | three cards: the Tower, the Hermit and the Star read a cold email's fate | Jade |
+| `135-hinglish-vending-machine` | vending machine: the whole list jams the coil, a new machine takes a few a day | Sanket |
 
 ## Reels
 
