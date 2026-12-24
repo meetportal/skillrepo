@@ -1,0 +1,86 @@
+[
+ {
+  "id": "overloaded",
+  "from": 0,
+  "to": 59,
+  "what": "Close on a purple arcade claw machine: the big claw dangles over a red SPAM chute stuffed with dizzy email plushies, two slip out and drop in, the green INBOX chute just out of reach."
+ },
+ {
+  "id": "the-machine",
+  "from": 60,
+  "to": 109,
+  "what": "Hard cut to the machine front: neon marquee INBOX ka inaam, the glass full of plushies, the LED strip lights PAKDO! as the grab button is pressed."
+ },
+ {
+  "id": "whole-list",
+  "from": 110,
+  "to": 226,
+  "what": "Glass close: every plush reads willowrig.co; the heavy claw slides over the heap, drops wide open and clamps the whole tower at once, the invoice plush among them."
+ },
+ {
+  "id": "pakda",
+  "from": 227,
+  "to": 304,
+  "what": "The overloaded claw strains up, the cable trembles, then it swings toward the chutes with the plushies bulging out."
+ },
+ {
+  "id": "spam",
+  "from": 305,
+  "to": 382,
+  "what": "Over the SPAM chute the prongs give way and every plush tumbles in; the SPAM chute glows red."
+ },
+ {
+  "id": "invoice",
+  "from": 383,
+  "to": 469,
+  "what": "Push in: the yellow invoice plush hangs alone from one prong, swings, and drops into SPAM last."
+ },
+ {
+  "id": "rule",
+  "from": 470,
+  "to": 599,
+  "what": "A machine rule card slaps onto the glass: Jaldi with three red arrows goes to SPAM, Aaram se with one green arrow goes to INBOX."
+ },
+ {
+  "id": "three-claws",
+  "from": 600,
+  "to": 745,
+  "what": "Hard cut: three small claws on three rails, each plate lighting its sending domain; one by one each dips and lifts a single plush."
+ },
+ {
+  "id": "roz-thoda",
+  "from": 746,
+  "to": 825,
+  "what": "One claw a day carries its plush over the SPAM chute and drops it into INBOX; the LED strip steps Mon, Tue, Wed with pips."
+ },
+ {
+  "id": "main-domain",
+  "from": 826,
+  "to": 914,
+  "what": "Pan to a spotlit display case beside the machine: the crowned willowrig.co plush on a cushion, a Haath mat lagao sign lands and the padlock shuts."
+ },
+ {
+  "id": "pakda-reply",
+  "from": 915,
+  "to": 982,
+  "what": "Back in the glass: the trywillowrig.com claw lowers onto the green Reply plush, grips it firmly and carries it to INBOX."
+ },
+ {
+  "id": "reply",
+  "from": 983,
+  "to": 1031,
+  "what": "Follow it down to the prize door: the flap opens, the Reply plush pops out and a reply card rises, Arjun Mehta, Bilkul! Demo kab dikhaoge?"
+ },
+ {
+  "id": "mailinfra",
+  "from": 1032,
+  "to": 1102,
+  "what": "A Mailinfra claw settings tag swings onto the glass: three sending domains Healthy, warm-up on, daily limit."
+ },
+ {
+  "id": "offer",
+  "from": 1103,
+  "to": 1306,
+  "what": "Tilt up to the neon marquee: Free mein start karo, mailinfra.co underlined, Paise tab, jab kaam kare."
+ }
+]

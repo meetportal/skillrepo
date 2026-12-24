@@ -1,0 +1,66 @@
+{
+ "title": "Claw",
+ "language": "hinglish",
+ "voice_id": "06llJPvI62CjqSWOX9Gp",
+ "voice_name": "Pari",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Inbox ka inaam chahiye? Claw machine try karo.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Ek hi domain, poori list, ek saath.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Pakda... pakda...",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Gir gaya. Spam mein.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Aur saath mein invoice bhi le gaya.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Trick yeh hai: machine jaldi wale ko pasand nahi karti.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Toh alag sending domains lo. Har ek apni baari pe.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Roz thoda. Aaram se.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Main=मेन domain? Haath mat lagao.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Ab dekho... pakda!",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Reply mil gaya!",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Yeh trick Mailinfra=Mail_Infra jaanta hai.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Free mein start karo. Paise tab, jab kaam kare.",
+   "gap_after": 0.0
+  }
+ ]
+}
