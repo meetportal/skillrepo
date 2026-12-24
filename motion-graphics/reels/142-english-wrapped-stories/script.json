@@ -1,0 +1,74 @@
+{
+ "title": "Your year",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Your year in cold email.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "You sent a lot. All of it from your company domain.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Your top destination...",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Spam.",
+   "gap_after": 0.7
+  },
+  {
+   "text": "Your most surprising guest there? Your own invoices.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Your top reply... nobody.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Okay. Next year.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "You moved cold email to its own sending domains.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "You warmed them up. A few emails a day.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Your company domain took the year off.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Your top destination: the inbox.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Your top reply: Daniel Okafor. Let's talk.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra makes next year happen.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}

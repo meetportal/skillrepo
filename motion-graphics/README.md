@@ -78,6 +78,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-isometric-city/SKILL.md` | skill 72: a tilt-shift miniature city where one post office jams, then small new offices each run their own domain |
 | `skills/motion-safety-card/SKILL.md` | skill 73: an airline safety card where envelope passengers brace for spam and note the exits |
 | `skills/motion-nutrition-label/SKILL.md` | skill 74: a cereal box on a supermarket shelf whose nutrition label reads like a sending setup |
+| `skills/motion-wrapped-stories/SKILL.md` | skill 75: a year in review story deck where this year ends in spam and next year ends in the inbox |
 | `skills/motion-brief/SKILL.md` | process: the idea, structure, hook and script |
 | `skills/motion-voice/SKILL.md` | process: approved voices, takes, timing |
 | `skills/motion-sound/SKILL.md` | process: a bed cut to the reel, sound cues, the mix |
@@ -156,6 +157,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `139-hinglish-isometric-city` | shehar: the city's one post office jams on cold email, new small offices open with their own domains | Hinglish |
 | `140-english-safety-card` | in case of spam: a safety card shows the brace position, the exits and the main domain's mask first | Brian |
 | `141-english-nutrition-label` | read the label: a cold email cereal box warns it may cause spam, the better recipe ships with three domains | Brian |
+| `142-english-wrapped-stories` | your year: a year in review story shows spam as the top destination, then next year with three domains and the inbox | Jade |
 
 ## Reels
 

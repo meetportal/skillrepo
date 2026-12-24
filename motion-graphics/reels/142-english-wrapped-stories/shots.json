@@ -1,0 +1,98 @@
+[
+ {
+  "id": "cover",
+  "from": 0,
+  "to": 74,
+  "what": "Story deck on a phone, tangerine cover slide with a segmented progress bar: Your year in cold email in huge type over a teetering tower of envelopes stamped From willowrig.co, envelopes sliding off the top."
+ },
+ {
+  "id": "sent-a-lot",
+  "from": 75,
+  "to": 127,
+  "what": "Thumb taps the right edge: magenta slide, You sent a lot., cream envelopes pop into a grid that overflows and scrolls up."
+ },
+ {
+  "id": "all-from",
+  "from": 128,
+  "to": 194,
+  "what": "Violet slide: a donut chart sweeps into one solid ring, willowrig.co in the middle, legend All of it and Anything else: None."
+ },
+ {
+  "id": "top-destination",
+  "from": 195,
+  "to": 275,
+  "what": "Burgundy slide, Your top destination...: a face-down mystery card shakes harder and harder."
+ },
+ {
+  "id": "spam",
+  "from": 276,
+  "to": 314,
+  "what": "The card flips and blows up to fill the frame: giant SPAM letters slam in on red, envelopes rain into a Spam tray."
+ },
+ {
+  "id": "surprising-guest",
+  "from": 315,
+  "to": 442,
+  "what": "Red slide, Your most surprising guest there?: a Spam folder full of Sam's emails; an invoice to Priya Nair drops on top, sticker Your own invoices., a SPAM stamp, From willowrig.co ringed red."
+ },
+ {
+  "id": "nobody",
+  "from": 443,
+  "to": 539,
+  "what": "Night slide, Your top reply...: an empty podium under a spotlight, a tumbleweed rolls across the steps, nobody. in pink serif."
+ },
+ {
+  "id": "next-year",
+  "from": 540,
+  "to": 599,
+  "what": "Thumb tap, the progress bar rebuilds as a new deck: Okay. Next year. on teal with a sun rising over the horizon."
+ },
+ {
+  "id": "sending-domains",
+  "from": 600,
+  "to": 704,
+  "what": "Cobalt slide: the same donut, still willowrig.co, cracks into three segments; trywillowrig.com, getwillowrig.io and willowrig.email take mint, yellow and pink, centre Cold email."
+ },
+ {
+  "id": "warm-up",
+  "from": 705,
+  "to": 799,
+  "what": "Orange slide, You warmed them up. A few emails a day.: Mon to Fri bars stack one more envelope each day, always under a dashed Daily limit line."
+ },
+ {
+  "id": "year-off",
+  "from": 800,
+  "to": 884,
+  "what": "Sky slide, Your company domain took the year off.: the willowrig.co envelope in sunglasses on a striped deckchair under a beach umbrella, an Out of office sign hammered into the sand."
+ },
+ {
+  "id": "top-destination-2",
+  "from": 885,
+  "to": 945,
+  "what": "Forest slide, Your top destination:, the mystery card shakes again."
+ },
+ {
+  "id": "inbox",
+  "from": 946,
+  "to": 979,
+  "what": "The card blows up to green: giant INBOX, envelopes land neatly in an Inbox tray."
+ },
+ {
+  "id": "top-reply",
+  "from": 980,
+  "to": 1104,
+  "what": "Coral slide: the same podium now full, Priya Nair and Maya Chen on the sides, Daniel Okafor lands on top with soft confetti; his reply bubble: Let's talk. Lunch next week?"
+ },
+ {
+  "id": "mailinfra",
+  "from": 1105,
+  "to": 1184,
+  "what": "Brand blue slide, Mailinfra makes next year happen.: the Mailinfra panel, three sending domains Healthy, Warm-up on, willowrig.co Protected."
+ },
+ {
+  "id": "share",
+  "from": 1185,
+  "to": 1410,
+  "what": "The share slide: a cream summary card rises with Start free, mailinfra.co underlined, Pay once it works., and three summary rows; a Share your year button, the thumb presses it and rests."
+ }
+]
