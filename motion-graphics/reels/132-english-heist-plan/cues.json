@@ -1,0 +1,555 @@
+[
+ {
+  "t": 0,
+  "name": "r6-room-1",
+  "db": -28
+ },
+ {
+  "t": 0.133,
+  "name": "r6-marker-1",
+  "db": -28
+ },
+ {
+  "t": 1.333,
+  "name": "r6-marker-short-1",
+  "db": -29
+ },
+ {
+  "t": 3.2,
+  "name": "r6-marker-short-2",
+  "db": -29,
+  "pitch": 0.3
+ },
+ {
+  "t": 4.033,
+  "name": "r6-whoosh-3",
+  "db": -26,
+  "pitch": 0.4
+ },
+ {
+  "t": 4.3,
+  "name": "r6-tap-1",
+  "db": -24
+ },
+ {
+  "t": 5.033,
+  "name": "r6-marker-short-3",
+  "db": -29
+ },
+ {
+  "t": 6.4,
+  "name": "r6-whoosh-1",
+  "db": -23
+ },
+ {
+  "t": 6.5,
+  "name": "r6-thud-1",
+  "db": -22,
+  "pitch": 0.6
+ },
+ {
+  "t": 6.6,
+  "name": "r6-marker-short-1",
+  "db": -30
+ },
+ {
+  "t": 6.8,
+  "name": "r6-marker-short-2",
+  "db": -30,
+  "pitch": 0.2
+ },
+ {
+  "t": 7,
+  "name": "r6-marker-short-3",
+  "db": -30,
+  "pitch": 0.4
+ },
+ {
+  "t": 7.7,
+  "name": "r6-marker-short-1",
+  "db": -31,
+  "pitch": -0.3
+ },
+ {
+  "t": 7.933,
+  "name": "r6-marker-short-2",
+  "db": -31,
+  "pitch": -0.15
+ },
+ {
+  "t": 8.167,
+  "name": "r6-marker-short-3",
+  "db": -31
+ },
+ {
+  "t": 8.4,
+  "name": "r6-marker-short-1",
+  "db": -31,
+  "pitch": 0.14999999999999997
+ },
+ {
+  "t": 8.633,
+  "name": "r6-marker-short-2",
+  "db": -31,
+  "pitch": 0.3
+ },
+ {
+  "t": 9.5,
+  "name": "r6-whoosh-2",
+  "db": -21
+ },
+ {
+  "t": 10.233,
+  "name": "r6-tap-1",
+  "db": -30,
+  "pitch": -0.5
+ },
+ {
+  "t": 10.367,
+  "name": "r6-tap-2",
+  "db": -30,
+  "pitch": -0.2
+ },
+ {
+  "t": 10.5,
+  "name": "r6-tap-3",
+  "db": -30,
+  "pitch": 0.09999999999999998
+ },
+ {
+  "t": 10.633,
+  "name": "r6-tap-1",
+  "db": -30,
+  "pitch": 0.3999999999999999
+ },
+ {
+  "t": 10.767,
+  "name": "r6-tap-2",
+  "db": -30,
+  "pitch": -0.5
+ },
+ {
+  "t": 10.767,
+  "name": "r6-pop-1",
+  "db": -26
+ },
+ {
+  "t": 10.9,
+  "name": "r6-tap-3",
+  "db": -30,
+  "pitch": -0.2
+ },
+ {
+  "t": 12.233,
+  "name": "r6-spam-1",
+  "db": -16
+ },
+ {
+  "t": 12.233,
+  "name": "r6-thud-2",
+  "db": -17,
+  "pitch": -1
+ },
+ {
+  "t": 12.533,
+  "name": "r6-spam-2",
+  "db": -22,
+  "pitch": 0.5
+ },
+ {
+  "t": 12.767,
+  "name": "r6-whoosh-1",
+  "db": -26,
+  "pitch": -0.5
+ },
+ {
+  "t": 13.633,
+  "name": "r6-whoosh-3",
+  "db": -24
+ },
+ {
+  "t": 13.833,
+  "name": "r6-tap-2",
+  "db": -25
+ },
+ {
+  "t": 14.667,
+  "name": "r6-marker-1",
+  "db": -27,
+  "pitch": 0.3
+ },
+ {
+  "t": 15.067,
+  "name": "r6-thud-1",
+  "db": -19
+ },
+ {
+  "t": 15.867,
+  "name": "r6-whoosh-2",
+  "db": -26,
+  "pitch": 0.6
+ },
+ {
+  "t": 16.833,
+  "name": "r6-spam-2",
+  "db": -18
+ },
+ {
+  "t": 16.9,
+  "name": "r6-thud-2",
+  "db": -22,
+  "pitch": 0.6
+ },
+ {
+  "t": 17.233,
+  "name": "r6-thud-1",
+  "db": -19,
+  "pitch": -0.4
+ },
+ {
+  "t": 17.467,
+  "name": "r6-marker-short-1",
+  "db": -28
+ },
+ {
+  "t": 18.1,
+  "name": "r6-whoosh-1",
+  "db": -23,
+  "pitch": 0.4
+ },
+ {
+  "t": 18.2,
+  "name": "r6-thud-1",
+  "db": -22,
+  "pitch": 0.9
+ },
+ {
+  "t": 18.267,
+  "name": "r6-marker-short-1",
+  "db": -30,
+  "pitch": 0.2
+ },
+ {
+  "t": 18.433,
+  "name": "r6-marker-short-2",
+  "db": -30,
+  "pitch": 0.35
+ },
+ {
+  "t": 18.6,
+  "name": "r6-marker-short-3",
+  "db": -30,
+  "pitch": 0.5
+ },
+ {
+  "t": 18.767,
+  "name": "r6-marker-short-1",
+  "db": -30,
+  "pitch": 0.6499999999999999
+ },
+ {
+  "t": 18.933,
+  "name": "r6-marker-short-2",
+  "db": -30,
+  "pitch": 0.8
+ },
+ {
+  "t": 19.2,
+  "name": "r6-whoosh-1",
+  "db": -27
+ },
+ {
+  "t": 19.433,
+  "name": "r6-tap-1",
+  "db": -25
+ },
+ {
+  "t": 19.533,
+  "name": "r6-whoosh-2",
+  "db": -27,
+  "pitch": 0.3
+ },
+ {
+  "t": 19.767,
+  "name": "r6-tap-2",
+  "db": -25,
+  "pitch": 0.3
+ },
+ {
+  "t": 19.867,
+  "name": "r6-whoosh-3",
+  "db": -27,
+  "pitch": 0.6
+ },
+ {
+  "t": 20.1,
+  "name": "r6-tap-3",
+  "db": -25,
+  "pitch": 0.6
+ },
+ {
+  "t": 21.067,
+  "name": "r6-marker-short-1",
+  "db": -29
+ },
+ {
+  "t": 21.3,
+  "name": "r6-marker-short-2",
+  "db": -29,
+  "pitch": 0.25
+ },
+ {
+  "t": 21.333,
+  "name": "r6-pop-1",
+  "db": -27
+ },
+ {
+  "t": 21.567,
+  "name": "r6-pop-2",
+  "db": -27,
+  "pitch": 0.3
+ },
+ {
+  "t": 21.7,
+  "name": "r6-marker-short-3",
+  "db": -29,
+  "pitch": 0.5
+ },
+ {
+  "t": 21.967,
+  "name": "r6-pop-3",
+  "db": -27,
+  "pitch": 0.6
+ },
+ {
+  "t": 23.067,
+  "name": "r6-marker-3",
+  "db": -27
+ },
+ {
+  "t": 23.233,
+  "name": "r6-tap-1",
+  "db": -29
+ },
+ {
+  "t": 23.833,
+  "name": "r6-tap-2",
+  "db": -29,
+  "pitch": 0.3
+ },
+ {
+  "t": 24.433,
+  "name": "r6-tap-3",
+  "db": -29,
+  "pitch": 0.6
+ },
+ {
+  "t": 24.833,
+  "name": "r6-click-1",
+  "db": -27
+ },
+ {
+  "t": 24.9,
+  "name": "r6-marker-short-3",
+  "db": -29
+ },
+ {
+  "t": 25.033,
+  "name": "r6-pop-1",
+  "db": -28,
+  "pitch": 0.2
+ },
+ {
+  "t": 25.433,
+  "name": "r6-click-2",
+  "db": -27,
+  "pitch": 0.3
+ },
+ {
+  "t": 25.467,
+  "name": "r6-pop-2",
+  "db": -28,
+  "pitch": 0.4
+ },
+ {
+  "t": 26.033,
+  "name": "r6-click-1",
+  "db": -27,
+  "pitch": 0.6
+ },
+ {
+  "t": 26.233,
+  "name": "r6-pop-3",
+  "db": -28,
+  "pitch": 0.6000000000000001
+ },
+ {
+  "t": 26.467,
+  "name": "r6-pop-1",
+  "db": -28,
+  "pitch": 0.8
+ },
+ {
+  "t": 27.433,
+  "name": "r6-whoosh-2",
+  "db": -26
+ },
+ {
+  "t": 28.133,
+  "name": "r6-check-1",
+  "db": -23
+ },
+ {
+  "t": 28.267,
+  "name": "r6-toggle-1",
+  "db": -25
+ },
+ {
+  "t": 28.467,
+  "name": "r6-marker-short-1",
+  "db": -28,
+  "pitch": 0.5
+ },
+ {
+  "t": 29.233,
+  "name": "r6-whoosh-3",
+  "db": -26,
+  "pitch": -0.3
+ },
+ {
+  "t": 29.367,
+  "name": "r6-tap-3",
+  "db": -27
+ },
+ {
+  "t": 29.533,
+  "name": "r6-marker-short-1",
+  "db": -31
+ },
+ {
+  "t": 30.233,
+  "name": "r6-marker-short-2",
+  "db": -31,
+  "pitch": 0.2
+ },
+ {
+  "t": 30.567,
+  "name": "r6-marker-short-3",
+  "db": -31,
+  "pitch": 0.4
+ },
+ {
+  "t": 30.833,
+  "name": "r6-check-2",
+  "db": -23
+ },
+ {
+  "t": 31.2,
+  "name": "r6-riser-1",
+  "db": -24
+ },
+ {
+  "t": 32.1,
+  "name": "r6-thud-2",
+  "db": -19,
+  "pitch": -2
+ },
+ {
+  "t": 32.367,
+  "name": "r6-whoosh-2",
+  "db": -26,
+  "pitch": 0.5
+ },
+ {
+  "t": 32.433,
+  "name": "r6-whoosh-1",
+  "db": -25,
+  "pitch": -0.6
+ },
+ {
+  "t": 33.3,
+  "name": "r6-notify-1",
+  "db": -20
+ },
+ {
+  "t": 33.767,
+  "name": "r6-thud-1",
+  "db": -21,
+  "pitch": 0.8
+ },
+ {
+  "t": 33.8,
+  "name": "r6-check-1",
+  "db": -23
+ },
+ {
+  "t": 34.933,
+  "name": "r6-whoosh-3",
+  "db": -24,
+  "pitch": 0.4
+ },
+ {
+  "t": 35.667,
+  "name": "r6-check-1",
+  "db": -25
+ },
+ {
+  "t": 36.4,
+  "name": "r6-check-2",
+  "db": -25,
+  "pitch": 0.4
+ },
+ {
+  "t": 36.6,
+  "name": "r6-toggle-1",
+  "db": -24
+ },
+ {
+  "t": 36.933,
+  "name": "r6-check-1",
+  "db": -25,
+  "pitch": 0.8
+ },
+ {
+  "t": 37.067,
+  "name": "r6-click-1",
+  "db": -25
+ },
+ {
+  "t": 37.267,
+  "name": "r6-whoosh-1",
+  "db": -23,
+  "pitch": 0.6
+ },
+ {
+  "t": 37.4,
+  "name": "r6-pop-1",
+  "db": -24
+ },
+ {
+  "t": 37.567,
+  "name": "r6-thud-1",
+  "db": -21,
+  "pitch": 0.4
+ },
+ {
+  "t": 38.5,
+  "name": "r6-pop-3",
+  "db": -22
+ },
+ {
+  "t": 39.1,
+  "name": "r6-marker-short-2",
+  "db": -28
+ },
+ {
+  "t": 40.133,
+  "name": "r6-marker-2",
+  "db": -29
+ },
+ {
+  "t": 44.033,
+  "name": "r6-click-2",
+  "db": -28
+ }
+]

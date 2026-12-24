@@ -1,0 +1,80 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 79,
+  "what": "A phone held in hand: the dating app card stack. The inbox thumbs a Mass mailer card left with NOPE, then Nora Lind right with LIKE."
+ },
+ {
+  "id": "rules",
+  "from": 80,
+  "to": 172,
+  "what": "Left for spam, right for trusted: an unknown sender flies left past a red Spam tag, Daniel Okafor flies right past a green Inbox tag."
+ },
+ {
+  "id": "profile",
+  "from": 173,
+  "to": 357,
+  "what": "The willowrig.co profile tops the stack, badge Your profile, envelopes pouring out of every window; red flags pop: One domain for everything, Sends to everyone, All on day one."
+ },
+ {
+  "id": "nope",
+  "from": 358,
+  "to": 389,
+  "what": "The thumb drags the profile left, a solid red NOPE stamp slams, the phone shakes and the card flies into Spam."
+ },
+ {
+  "id": "invoice",
+  "from": 390,
+  "to": 532,
+  "what": "The next card is the Invoice to Priya Nair from willowrig.co, flagged Same sender as before; it is swiped left on its own, then a client update and a proposal follow."
+ },
+ {
+  "id": "edit",
+  "from": 533,
+  "to": 681,
+  "what": "Hard cut to Edit profile: three new sending domain tiles fill in beside willowrig.co, each tagged Cold email."
+ },
+ {
+  "id": "pace",
+  "from": 682,
+  "to": 780,
+  "what": "Scroll to Pace: Warm-up toggles on, envelope slots fill a few per day, Mon to Fri, a few more each day."
+ },
+ {
+  "id": "main",
+  "from": 781,
+  "to": 874,
+  "what": "Scroll to Main domain: Show on the app switches off, Not on the app lands on the willowrig.co photo, Safe: invoices stay in the inbox."
+ },
+ {
+  "id": "like",
+  "from": 875,
+  "to": 913,
+  "what": "Back on Discover: the trywillowrig.com profile with green ticks is thumbed right, LIKE stamp."
+ },
+ {
+  "id": "match",
+  "from": 914,
+  "to": 957,
+  "what": "Full-screen green match burst: It's a match, the inbox and trywillowrig.com avatars meet, hearts fly."
+ },
+ {
+  "id": "reply",
+  "from": 958,
+  "to": 1004,
+  "what": "Chat with Maya Chen: Sam's opener is Seen, typing dots, then her reply lands: Okay, you've got my attention. Call Friday?"
+ },
+ {
+  "id": "mailinfra",
+  "from": 1005,
+  "to": 1079,
+  "what": "The Mailinfra thread: a profile card with the logo, three sending domains Healthy, Warm-up on, willowrig.co Not on the app."
+ },
+ {
+  "id": "offer",
+  "from": 1080,
+  "to": 1306,
+  "what": "The panel scrolls away and Mailinfra messages the call to action: Start free, a mailinfra.co link button, You only pay once it's working; a heart reaction lands."
+ }
+]

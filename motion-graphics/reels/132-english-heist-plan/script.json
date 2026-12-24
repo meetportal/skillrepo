@@ -1,0 +1,74 @@
+{
+ "title": "The plan",
+ "language": "english",
+ "voice_id": "g7LVvkPWALzPxOQbF6OE",
+ "voice_name": "Jade",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Okay. Here's the job.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "The vault is the inbox. The guard is the spam filter.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Plan A: everyone walks in the front door. At once. From our main domain.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Alarms.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "And now the guard knows our face. Even the invoices can't get in.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Plan B.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Three new faces. Three sending domains.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "They go in one at a time. A few a day. Every day.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "The guard gets used to them.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Our main domain stays in the car.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "And we're in.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Reply secured.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra plans the whole job.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "You only pay once it's working.",
+   "gap_after": 0.0
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "title": "It's a match",
+ "language": "english",
+ "voice_id": "g7LVvkPWALzPxOQbF6OE",
+ "voice_name": "Jade",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Every inbox is swiping.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Left for spam. Right for the ones it trusts.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "This was my profile. One domain. Sends to everyone on day one.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Swipe left.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "And it remembers. Even my invoices got swiped left.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "So I fixed my profile.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "New sending domains, just for cold email.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "A few emails a day. Then a few more.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "My main domain? Not on the app.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Then this happened.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "It's a match. She wrote back.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra sets up the profile for you.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "You only pay once it's working.",
+   "gap_after": 0.0
+  }
+ ]
+}

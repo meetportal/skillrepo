@@ -1,0 +1,92 @@
+[
+ {
+  "id": "the-job",
+  "from": 0,
+  "to": 194,
+  "what": "Close on the blueprint under the hanging lamp: the INBOX vault circled in red marker, the job written above it, red lasers in the corridor; the camera widens and the guard polaroid, spam filter, slaps down at the guard post."
+ },
+ {
+  "id": "plan-a-card",
+  "from": 195,
+  "to": 224,
+  "what": "Hard cut close on the Plan A index card, the plan written in red and ink as it lands."
+ },
+ {
+  "id": "plan-a-rush",
+  "from": 225,
+  "to": 366,
+  "what": "Wide on the plan: a crowd of gold willowrig.co chips on the street, red arrows to the front door, then all of them rush in at once; a tag reads all willowrig.co."
+ },
+ {
+  "id": "alarms",
+  "from": 367,
+  "to": 410,
+  "what": "The lasers flare, every alarm lamp on the plan turns red, the table shakes and the chips are knocked back out to the street."
+ },
+ {
+  "id": "known-face",
+  "from": 411,
+  "to": 473,
+  "what": "Close on the guard polaroid; the willowrig.co mugshot slides in, is circled in red and stamped BLOCKED."
+ },
+ {
+  "id": "invoice",
+  "from": 474,
+  "to": 545,
+  "what": "An invoice slip slides through the front door into the lasers, is zapped back, stamped SPAM and crossed out."
+ },
+ {
+  "id": "plan-b-card",
+  "from": 546,
+  "to": 575,
+  "what": "Hard cut to a large Plan B card in green: new faces, one at a time, a few a day, every day, main in the car."
+ },
+ {
+  "id": "new-faces",
+  "from": 576,
+  "to": 689,
+  "what": "Three large crew polaroids are dealt in a fan across the table; a tape label with a coloured chip and each sending domain lands under them."
+ },
+ {
+  "id": "one-at-a-time",
+  "from": 690,
+  "to": 824,
+  "what": "Wide on the plan: a green dashed route from the street to the vault; the three chips go in one by one and wait at the vault door; a tally marks a few a day, every day."
+ },
+ {
+  "id": "guard-used",
+  "from": 825,
+  "to": 878,
+  "what": "The lasers turn green and the guard's visor goes green, with a green tick on his polaroid."
+ },
+ {
+  "id": "getaway-car",
+  "from": 879,
+  "to": 959,
+  "what": "The getaway car on the street with the gold willowrig.co chip in the back seat; a sticky note says main domain stays in the car."
+ },
+ {
+  "id": "vault-open",
+  "from": 960,
+  "to": 998,
+  "what": "The vault door swings open in a gold glow and the three chips slip inside."
+ },
+ {
+  "id": "reply",
+  "from": 999,
+  "to": 1049,
+  "what": "A reply card from Priya Nair slides out of the vault, Count me in. Call tomorrow?, stamped SECURED."
+ },
+ {
+  "id": "mailinfra",
+  "from": 1050,
+  "to": 1117,
+  "what": "The Mailinfra job sheet slides onto the table: three sending domains Healthy, warm-up on, daily limit set."
+ },
+ {
+  "id": "offer",
+  "from": 1118,
+  "to": 1350,
+  "what": "The final plan card slaps down: Start free, mailinfra.co underlined in red, You only pay once it's working."
+ }
+]

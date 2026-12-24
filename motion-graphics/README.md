@@ -66,7 +66,9 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-fight-game/SKILL.md` | skill 60: an arcade fighting game where the domain is knocked into spam, then three small fighters win round two |
 | `skills/motion-cricket-commentary/SKILL.md` | skill 61: a live cricket broadcast where the domain is caught out by the spam filter, then three openers bat safely |
 | `skills/motion-breaking-news/SKILL.md` | skill 62: a loud Hindi TV news bulletin where every screen in the wall turns to spam, then the fix is reported live |
+| `skills/motion-swipe-match/SKILL.md` | skill 63: a dating app held in hand where the domain is swiped left, then a fixed profile gets the match |
 | `skills/motion-courtroom/SKILL.md` | skill 64: a wood-panelled courtroom with exhibits, a guilty gavel, an appeal and a not guilty verdict |
+| `skills/motion-heist-plan/SKILL.md` | skill 65: a heist blueprint under a lamp: plan A trips every alarm, plan B walks a new crew in one at a time |
 | `skills/motion-brief/SKILL.md` | process: the idea, structure, hook and script |
 | `skills/motion-voice/SKILL.md` | process: approved voices, takes, timing |
 | `skills/motion-sound/SKILL.md` | process: a bed cut to the reel, sound cues, the mix |
@@ -133,7 +135,9 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `127-english-fight-game` | an arcade fight between the domain and the spam filter, won in round two | Brian |
 | `128-hinglish-cricket-commentary` | pehli ball par sixer: the domain is caught out, three new openers take it run by run | Guddu |
 | `129-hinglish-breaking-news` | taaza khabar: a news channel reports one company's emails vanishing into spam, then the fix | Pari |
+| `130-english-swipe-match` | it's a match: the inbox swipes left on one domain, right on a warmed-up new profile | Jade |
 | `131-english-courtroom` | a court finds one cold email guilty, then acquits it on appeal | Brian |
+| `132-english-heist-plan` | the plan: rushing the front door trips the alarms, a new crew gets into the vault | Jade |
 
 ## Reels
 
