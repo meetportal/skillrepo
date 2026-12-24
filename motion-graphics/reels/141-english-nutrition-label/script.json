@@ -1,0 +1,70 @@
+{
+ "title": "Read the label",
+ "language": "english",
+ "voice_id": "g7LVvkPWALzPxOQbF6OE",
+ "voice_name": "Jade",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Always read the label.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "This cold email looks healthy. Good subject. Short copy.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "But look at the ingredients.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Sent from: your main domain.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Sent to: the whole list. Today.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Warning: may cause spam.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Also affects: your invoices. Your contracts. Your hiring emails.",
+   "gap_after": 0.65
+  },
+  {
+   "text": "Here's the better recipe.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Separate sending domains. Warmed up slowly.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "A few emails a day. Main domain not included.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Side effects: replies.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra makes the good stuff.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "You only pay once it's working.",
+   "gap_after": 0.0
+  }
+ ]
+}
