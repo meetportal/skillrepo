@@ -1,0 +1,152 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 44,
+  "what": "Face-off on a night rooftop: the envelope brawler willowrig.co squares up to the towering Spam Filter robot under ROUND ONE."
+ },
+ {
+  "id": "domain",
+  "from": 45,
+  "to": 84,
+  "what": "Push in on the envelope as its name plate flashes."
+ },
+ {
+  "id": "filter",
+  "from": 85,
+  "to": 119,
+  "what": "Whip to the robot; it slams its funnel shield."
+ },
+ {
+  "id": "fight",
+  "from": 120,
+  "to": 129,
+  "what": "FIGHT! slams in over the wide shot."
+ },
+ {
+  "id": "big-move",
+  "from": 130,
+  "to": 284,
+  "what": "The envelope charges a swirling ball of letters; move card THE WHOLE LIST, plate ALL IN ONE DAY."
+ },
+ {
+  "id": "blocked",
+  "from": 285,
+  "to": 323,
+  "what": "The ball smashes on the shield, letters scatter, BLOCKED, the health bar drops."
+ },
+ {
+  "id": "again",
+  "from": 324,
+  "to": 404,
+  "what": "A bigger red ball with speed lines, AGAIN THE WHOLE LIST."
+ },
+ {
+  "id": "blocked-two",
+  "from": 405,
+  "to": 434,
+  "what": "Blocked again, harder; the bar falls into the red."
+ },
+ {
+  "id": "watching",
+  "from": 435,
+  "to": 464,
+  "what": "Close on the robot visor narrowing in red light."
+ },
+ {
+  "id": "flagged",
+  "from": 465,
+  "to": 494,
+  "what": "A red reticle locks on the worried envelope, FLAGGED."
+ },
+ {
+  "id": "counter",
+  "from": 495,
+  "to": 539,
+  "what": "COUNTER: the shield bash lands with a hit stop and the envelope flies."
+ },
+ {
+  "id": "spam-wall",
+  "from": 540,
+  "to": 554,
+  "what": "It splats into the brick wall under a blazing SPAM neon sign and slides onto the spam pile."
+ },
+ {
+  "id": "ko",
+  "from": 555,
+  "to": 586,
+  "what": "K.O. slams across the sign."
+ },
+ {
+  "id": "invoices",
+  "from": 587,
+  "to": 659,
+  "what": "The flap opens, three invoices fan out, drop onto the pile and get stamped SPAM."
+ },
+ {
+  "id": "round-two",
+  "from": 660,
+  "to": 702,
+  "what": "Hard cut to dawn: ROUND TWO."
+ },
+ {
+  "id": "new-fighters",
+  "from": 703,
+  "to": 741,
+  "what": "Three small envelope fighters drop in one after another."
+ },
+ {
+  "id": "names",
+  "from": 742,
+  "to": 790,
+  "what": "Their bars light up with the sending domain names as each one cheers."
+ },
+ {
+  "id": "bench",
+  "from": 791,
+  "to": 869,
+  "what": "Pan to the corner: willowrig.co rests on the bench, SAFE ON THE BENCH, thumbs up."
+ },
+ {
+  "id": "small-moves",
+  "from": 870,
+  "to": 960,
+  "what": "Monday, Tuesday, Wednesday: one small jab each day, a gentle tap on the shield."
+ },
+ {
+  "id": "limit",
+  "from": 961,
+  "to": 989,
+  "what": "DAILY LIMIT REACHED, the fighters bow."
+ },
+ {
+  "id": "no-block",
+  "from": 990,
+  "to": 1064,
+  "what": "The robot lowers its shield, the visor turns green, a clean jumping jab lands: NO BLOCK."
+ },
+ {
+  "id": "reply",
+  "from": 1065,
+  "to": 1109,
+  "what": "The robot's chest slot glows and a reply from Priya Nair flies out: Sure, Thursday works?"
+ },
+ {
+  "id": "perfect",
+  "from": 1110,
+  "to": 1154,
+  "what": "PERFECT, the fighters celebrate and the crowd cheers."
+ },
+ {
+  "id": "trainer",
+  "from": 1155,
+  "to": 1229,
+  "what": "The Mailinfra trainer card: three sending domains Healthy, warm-up on."
+ },
+ {
+  "id": "continue",
+  "from": 1230,
+  "to": 1454,
+  "what": "Continue screen: START FREE, mailinfra.co, You only pay once it's working, the ring timer draining over the cheering fighters."
+ }
+]

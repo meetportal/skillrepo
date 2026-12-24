@@ -10,6 +10,9 @@ TARGET_TP = float(os.environ.get("EXPORT_TP", "-1.5"))
 TARGET_LRA = 11.0
 
 
+THREADS = os.environ.get("FFMPEG_THREADS", "0")
+
+
 def run(cmd: list[str]) -> str:
     return subprocess.run(cmd, check=True, capture_output=True, text=True).stderr
 
@@ -30,10 +33,10 @@ def encode(src: pathlib.Path, audio: pathlib.Path, dst: pathlib.Path, m: dict) -
         f"alimiter=limit={10 ** ((TARGET_TP - 0.3) / 20):.4f}:level=false,aresample=48000"
     )
     run([
-        "ffmpeg", "-y", "-hide_banner", "-i", str(src), "-i", str(audio), "-map", "0:v:0", "-map", "1:a:0", "-af", norm,
+        "ffmpeg", "-y", "-hide_banner", "-threads", THREADS, "-i", str(src), "-i", str(audio), "-map", "0:v:0", "-map", "1:a:0", "-af", norm,
         "-c:v", "libx264", "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p", "-crf", "10", "-preset", "slow", "-tune", "grain", "-x264-params", "aq-mode=3:aq-strength=0.9:deblock=-1,-1",
         "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
-        "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-shortest", "-movflags", "+faststart", str(dst),
+        "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-shortest", "-movflags", "+faststart", "-threads", THREADS, "-filter_threads", THREADS, str(dst),
     ])
 
 

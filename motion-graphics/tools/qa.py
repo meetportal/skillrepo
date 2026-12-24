@@ -1,3 +1,4 @@
+import os
 import argparse
 import json
 import pathlib
@@ -14,7 +15,7 @@ SAFE = {"x0": 60 / 1080, "x1": 1020 / 1080, "y0": 220 / 1920, "y1": 1500 / 1920}
 
 def frames(path: pathlib.Path):
     proc = subprocess.Popen(
-        ["ffmpeg", "-v", "error", "-i", str(path), "-vf", f"scale={QW}:{QH}", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
+        ["ffmpeg", "-v", "error", "-threads", os.environ.get("FFMPEG_THREADS", "0"), "-i", str(path), "-vf", f"scale={QW}:{QH}", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
         stdout=subprocess.PIPE,
     )
     size = QW * QH * 3

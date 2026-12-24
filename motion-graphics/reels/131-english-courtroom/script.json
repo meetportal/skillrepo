@@ -1,0 +1,74 @@
+{
+ "title": "The verdict",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Order in the court.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "The defendant: one cold email. Charged with being spam.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Exhibit A. Sent from the company's main domain.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Exhibit B. Sent to the whole list. In one day.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Guilty.",
+   "gap_after": 0.7
+  },
+  {
+   "text": "And the sentence covers every email from that domain. Invoices included.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "The defence would like to appeal.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "New evidence. Separate domains, just for cold email.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Warmed up, a little every day. Never over the limit.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "The main domain was never involved.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Not guilty. Deliver to inbox.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Oh, and the prospect replied.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra builds your defence.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}

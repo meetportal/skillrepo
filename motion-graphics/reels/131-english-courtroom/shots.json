@@ -1,0 +1,92 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 59,
+  "what": "Low angle on the judge's bench in hard window light: the backlit judge raps the gavel, brass nameplate The Spam Filter."
+ },
+ {
+  "id": "dock",
+  "from": 60,
+  "to": 207,
+  "what": "The defendant in the dock is a cold email addressed to Priya Nair; a Cold email tag drops, the charge card slides up and Spam is stamped on it."
+ },
+ {
+  "id": "exhibit-a",
+  "from": 208,
+  "to": 329,
+  "what": "Exhibit A on an easel: the From line sam@willowrig.co, circled in red marker, main domain written above it."
+ },
+ {
+  "id": "exhibit-b",
+  "from": 330,
+  "to": 465,
+  "what": "Exhibit B: the whole list, names and redacted rows bracketed in red, a Mon calendar card stamped All at once."
+ },
+ {
+  "id": "guilty",
+  "from": 466,
+  "to": 519,
+  "what": "On the bench top the gavel slams on the block and Guilty is stamped on the verdict sheet; the room shakes and flashes red."
+ },
+ {
+  "id": "sentence",
+  "from": 520,
+  "to": 674,
+  "what": "Exhibit A flips to show every email from willowrig.co; Spam lands on each card in turn and the invoices pop forward."
+ },
+ {
+  "id": "appeal",
+  "from": 675,
+  "to": 742,
+  "what": "The defence signs a Notice of Appeal; a court sketch hand writes Sam."
+ },
+ {
+  "id": "exhibit-c",
+  "from": 743,
+  "to": 869,
+  "what": "Exhibit C, new evidence: three sending domain cards slide onto the board, cold email only written in green."
+ },
+ {
+  "id": "exhibit-d",
+  "from": 870,
+  "to": 999,
+  "what": "Exhibit D, a Mailinfra warm-up log: each day's row of envelopes grows a little, the red limit line is never reached, Under the limit is stamped."
+ },
+ {
+  "id": "main-domain",
+  "from": 1000,
+  "to": 1084,
+  "what": "The main domain sits in the public gallery as a placard, willowrig.co, stamped Not involved."
+ },
+ {
+  "id": "not-guilty",
+  "from": 1085,
+  "to": 1130,
+  "what": "Same bench top: the gavel slams again and Not guilty is stamped in green."
+ },
+ {
+  "id": "release",
+  "from": 1131,
+  "to": 1184,
+  "what": "Back in the dock the rail swings open, Inbox is stamped on the envelope and it leaves."
+ },
+ {
+  "id": "reply",
+  "from": 1185,
+  "to": 1259,
+  "what": "A bailiff's sketched arm delivers a reply card from Priya Nair: Sure, Thursday works?"
+ },
+ {
+  "id": "brief",
+  "from": 1260,
+  "to": 1328,
+  "what": "The defence brief by Mailinfra: three sending domains turn Healthy and Warm-up switches on."
+ },
+ {
+  "id": "record",
+  "from": 1329,
+  "to": 1544,
+  "what": "The court record is typed: Start free, mailinfra.co, Pay once it works. Hold with dust in the light."
+ }
+]

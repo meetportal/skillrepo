@@ -1,0 +1,74 @@
+{
+ "title": "Round two",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Round one. Your domain versus the spam filter.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "You open with the big move. The whole list. In one day.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Blocked.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "You try it again. Harder.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Blocked. And now it's watching you.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Counter. Straight into spam.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "And your invoices went down with it.",
+   "gap_after": 0.7
+  },
+  {
+   "text": "Round two. New fighters.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Three sending domains, so your main one stays out of the ring.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Small moves. Every day. Never too many.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "The filter doesn't even block.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "A reply. Perfect round.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra trains your fighters for you.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "You only pay once it's working.",
+   "gap_after": 0.0
+  }
+ ]
+}
