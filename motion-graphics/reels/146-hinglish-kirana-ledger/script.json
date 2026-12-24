@@ -1,0 +1,70 @@
+{
+ "title": "Udhaar",
+ "language": "hinglish",
+ "voice_id": "EYuRJHRGEiUhUtCLc33A",
+ "voice_name": "Guddu",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Mohalle ki dukaan. Lala ji ka khaata.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Naya grahak aaya, aur pehle hi din bola: poora saamaan udhaar do.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Lala ji ne kya kiya?",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mana kar diya.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Spam filter bhi Lala ji jaisa hai.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Naya domain, aur pehle hi din poori list? Mana.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Aur agar company ke domain se kiya, toh invoice bhi atak jaate hain.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Samajhdaar grahak kya karta hai?",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Alag khaata. Alag sending domains.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Roz thoda leta hai, time pe deta hai.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Dheere dheere bharosa ban jaata hai.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Aur phir... reply aa gaya!",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Yeh khaata Mailinfra=Mail_Infra sambhalta hai.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Free mein start karo. Paise tab, jab kaam kare.",
+   "gap_after": 0.0
+  }
+ ]
+}
