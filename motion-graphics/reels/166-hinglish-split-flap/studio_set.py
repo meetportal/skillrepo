@@ -7,9 +7,8 @@ import numpy as np
 
 import flap_core as fc
 import flap_places as fp
+from camera import DROP, K
 
-K = 1 / 6
-DROP = 3.25
 rad = math.radians
 
 
@@ -296,7 +295,7 @@ def build_set():
         pos.append((W - 2 * W * i / (nx - 1), -H))
     for i in range(1, nz - 1):
         pos.append((-W, -H + 2 * H * i / (nz - 1)))
-    bulb = [S.emit(f"bulb{k}", (1.0, 0.50, 0.17), 26.0, f"bulb{k}") for k in range(3)]
+    bulb = [S.emit(f"bulb{k}", (1.0, 0.50, 0.17), 13.0, f"bulb{k}") for k in range(3)]
     for i, (x, z) in enumerate(pos):
         S.tube((x, -0.262, zb + z), (x, -0.285, zb + z), 0.052, brass, 20)
         S.ball((x, -0.312, zb + z), 0.040, bulb[i % 3], 16)
@@ -343,16 +342,16 @@ def build_set():
 
     # ---- two desks, MYTH and FACT, each with a dome that lights
     for s, word, col, grp in ((-1, "MYTH", (1.0, 0.02, 0.010), "dome_r"), (1, "FACT", (0.10, 1.0, 0.14), "dome_g")):
-        cx, cy = s * 0.93, -1.75
+        cx, cy = s * 0.80, -1.75
         z0 = STAGE
-        S.round_box((cx, cy, z0 + 0.46), (1.10, 0.62, 0.92), 0.02, walnut, "x")
-        for i in range(14):
-            S.box((cx - 0.52 + 0.08 * i, cy - 0.33, z0 + 0.45), (0.036, 0.045, 0.80), walnut)
-        S.round_box((cx, cy - 0.02, z0 + 0.955), (1.22, 0.80, 0.07), 0.10, cream, "z")
-        S.round_box((cx, cy - 0.375, z0 + 0.52), (0.90, 0.05, 0.38), 0.08, brown)
-        S.text(word, "league-gothic-400", 0.38, (cx, cy - 0.405, z0 + 0.515), cream, 0.012, 1.10)
+        S.round_box((cx, cy, z0 + 0.46), (0.95, 0.62, 0.92), 0.02, walnut, "x")
+        for i in range(12):
+            S.box((cx - 0.44 + 0.08 * i, cy - 0.33, z0 + 0.45), (0.036, 0.045, 0.80), walnut)
+        S.round_box((cx, cy - 0.02, z0 + 0.955), (1.06, 0.80, 0.07), 0.10, cream, "z")
+        S.round_box((cx, cy - 0.375, z0 + 0.52), (0.82, 0.05, 0.38), 0.08, brown)
+        S.text(word, "league-gothic-400", 0.36, (cx, cy - 0.405, z0 + 0.515), cream, 0.012, 1.10)
         S.tube((cx, cy, z0 + 0.99), (cx, cy, z0 + 1.05), 0.17, brass, 40, 0.155)
-        dome = S.glass("dome" + grp, col, 9.0, grp, [0.30 * c for c in col], 0.12, 1.0)
+        dome = S.glass("dome" + grp, col, 3.6, grp, [0.30 * c for c in col], 0.12, 1.0)
         v, fc_ = [], []
         for i in range(11):
             a = rad(90 * i / 10)
@@ -362,7 +361,7 @@ def build_set():
         fc_ = [(i * 36 + j, i * 36 + (j + 1) % 36, (i + 1) * 36 + (j + 1) % 36, (i + 1) * 36 + j) for i in range(10) for j in range(36)]
         S.add(dome, v, fc_, True)
         # a goose neck microphone and a glass of water
-        gx = cx + s * 0.42
+        gx = cx + s * 0.36
         pts = [(gx, cy, z0 + 0.99), (gx, cy, z0 + 1.20), (gx, cy + 0.05, z0 + 1.34), (gx, cy + 0.14, z0 + 1.42)]
         S.tube(pts[0], (gx, cy, z0 + 1.02), 0.05, black, 20)
         for a, b in zip(pts, pts[1:]):
@@ -511,6 +510,7 @@ def build_set():
     m = S.join()
     m.parent = S.moving["boom"]
     m.location = tuple(b - a)
+    S.boom = (np.array(piv), np.array(tip))
 
     # ---- empty velvet seats, three rows, seen from behind
     def seat(x, y, z):
@@ -529,7 +529,7 @@ def build_set():
     S.quad([(-9, -15.3, 0.004), (9, -15.3, 0.004), (9, -7.0, 0.004), (-9, -7.0, 0.004)], S.scan("dirty_carpet", 1.4, (0.16, 0.05, 0.03), 1.0))
 
     # ---- a card on a stick that somebody pushes up from below
-    kx, ky = 0.0, -4.35
+    kx, ky = 0.0, -4.02
     S.split("card", (kx, ky, 0))
     paper = S.mat("cardpaper", (0.80, 0.74, 0.62), 0.6)
     S.round_box((kx, ky, 1.30), (2.16, 0.035, 0.92), 0.05, paper)
@@ -537,8 +537,8 @@ def build_set():
     e = S.join()
     ink = S.mat("marker", (0.012, 0.010, 0.014), 0.5)
     redink = S.mat("markerred", (0.62, 0.020, 0.012), 0.5)
-    S.text("PAISE TAB,", "kalam-700", 0.42, (0, -0.022, 1.50), redink, 0.001, 1.0, parent=e)
-    S.text("JAB KAAM KARE", "kalam-700", 0.30, (0, -0.022, 1.09), ink, 0.001, 1.0, parent=e)
+    S.text("PAISE TAB,", "kalam-700", 0.47, (0, -0.022, 1.50), redink, 0.001, 1.0, parent=e)
+    S.text("JAB KAAM KARE", "kalam-700", 0.365, (0, -0.022, 1.09), ink, 0.001, 1.0, parent=e)
 
     # ---- letters that fall from the grid
     env = S.mat("envelope", (0.80, 0.72, 0.58), 0.6)

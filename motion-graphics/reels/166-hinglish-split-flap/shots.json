@@ -1,0 +1,110 @@
+[
+ {
+  "id": "a_hook",
+  "from": 0,
+  "to": 46,
+  "what": "the game: SPAM? over the two desks, the domes light on their words"
+ },
+ {
+  "id": "b_push",
+  "from": 46,
+  "to": 108,
+  "what": "real move: over the empty seats, down to the board"
+ },
+ {
+  "id": "c_copy",
+  "from": 108,
+  "to": 168,
+  "what": "COPY? runs in, seen from the wings"
+ },
+ {
+  "id": "d_hang",
+  "from": 168,
+  "to": 188,
+  "what": "signature: one flap hangs, the microphone comes to listen"
+ },
+ {
+  "id": "e_myth",
+  "from": 188,
+  "to": 236,
+  "what": "it falls: MYTH, red slam, the microphone jumps"
+ },
+ {
+  "id": "f_seats",
+  "from": 236,
+  "to": 256,
+  "what": "reverse: nobody claps; the light comes back"
+ },
+ {
+  "id": "g_inbox",
+  "from": 256,
+  "to": 304,
+  "what": "INBOX from the left"
+ },
+ {
+  "id": "h_list",
+  "from": 304,
+  "to": 354,
+  "what": "LIST? from the lighting grid"
+ },
+ {
+  "id": "i_myth",
+  "from": 354,
+  "to": 407,
+  "what": "MYTH letter by letter over the studio camera, which jumps"
+ },
+ {
+  "id": "j_fact",
+  "from": 407,
+  "to": 458,
+  "what": "FACT: the lights open green and gold"
+ },
+ {
+  "id": "k_alag",
+  "from": 458,
+  "to": 520,
+  "what": "ALAG over the green dome"
+ },
+ {
+  "id": "l_warm",
+  "from": 520,
+  "to": 579,
+  "what": "real move along the row: one slow flap for every word"
+ },
+ {
+  "id": "m_wait",
+  "from": 579,
+  "to": 612,
+  "what": "the hall goes dim, the drum slows, the microphone comes back"
+ },
+ {
+  "id": "n_reply",
+  "from": 612,
+  "to": 654,
+  "what": "REPLY: the last flap falls, light, applause sign, letters rain"
+ },
+ {
+  "id": "o_name",
+  "from": 654,
+  "to": 704,
+  "what": "the name lights letter by letter"
+ },
+ {
+  "id": "p_run",
+  "from": 704,
+  "to": 727,
+  "what": "the board runs to the offer"
+ },
+ {
+  "id": "q_free",
+  "from": 727,
+  "to": 763,
+  "what": "FREE!"
+ },
+ {
+  "id": "r_end",
+  "from": 763,
+  "to": 867,
+  "what": "real move: the crane pulls back, the pay card pops up, letters keep falling"
+ }
+]
