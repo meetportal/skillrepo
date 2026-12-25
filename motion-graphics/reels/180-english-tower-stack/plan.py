@@ -40,7 +40,7 @@ def main():
     build = {"stacks": three["stacks"], "blocks": three["blocks"]}
     # take two: the same tower, the giant block, the fall
     fall = {"secs": 5, "stacks": build["stacks"], "blocks": build["blocks"] + [{"id": "BIG", "shape": "cube", "size": 3.2, "over": "tower", "off": [0.8, 0.5], "colour": "red", "turn": 9}],
-            "events": [{"t": 0.4, "do": "drop", "block": "BIG", "height": 6, "spin": [0.3, 0.15, 0.2]}], "seeds": 80, "wish": {"down": 1.0, "within": 14}}
+            "events": [{"t": 0.4, "do": "drop", "block": "BIG", "height": 6, "spin": [0.3, 0.15, 0.2]}], "seed": 91, "wish": {"down": 1.0, "within": 14}}
     # take three: three small towers, each on its own foundation
     small = ["cube . cube", "plank", "pillar . pillar", "plank", "brick", "roof"]
     ev3 = []
@@ -65,7 +65,7 @@ def main():
     offer = {"secs": 5, "blocks": [step(0, 0.3, 1.6), step(1, 2.7, 3.75), url] + a + b, "seeds": 4, "wish": {"falls": []}, "events": []}
     r = lambda f: 0.5 + (f - 700) * SPEED / FPS  # noqa: E731
     offer["events"] = [lower(o["id"], r(705 + 2.5 * i), 0.3, 7) for i, o in enumerate(a)] + [lower(o["id"], r(718 + 3 * i), 0.3, 7) for i, o in enumerate(b)] + [lower("URL", r(741), 0.3, 8)]
-    c, d, e = row("P", "PAY", 2.1, 2.3, 5.1, 5.1), row("O", "ONCE", 2.1, 2.3, 2.7, 2.9), row("I", "IT WORKS", 1.15, 1.24, 0.3, 1.6)
+    c, d, e = row("P", "PAY", 2.1, 2.3, 5.1, 5.1), row("O", "ONCE", 2.1, 2.3, 2.7, 2.9), row("I", "IT WORKS", 1.14, 1.2, 0.3, 1.6)
     for o in c:
         o["at"][0] = round(o["at"][0] - 1.15, 3)
     tick = {"id": "TICK", "shape": "cube", "size": 2.1, "at": [3.45, 5.1, 5.1], "colour": "green", "turn": -5}
@@ -80,7 +80,8 @@ def main():
         film["clock"] += [{"at": sec(f0), "take": name, "show": 0.6, "speed": SPEED}, {"at": sec(f1 - 1), "show": round(0.6 + (f1 - 1 - f0) * SPEED / FPS, 4)}]
     film["clock"] += [
         {"at": sec(188), "take": "fall", "show": 0}, {"at": sec(214), "take": "fall", "show": 0.402, "speed": 0.03}, {"at": sec(232), "show": 0.44, "speed": 0.12}, {"at": sec(250), "show": "BIG.hit"},
-        {"at": sec(262), "show": {"moment": "BIG.hit", "plus": 0.05}, "speed": 0.12}, {"at": sec(334), "show": "first-floor", "speed": 0.16}, {"at": sec(372), "show": "rest"},
+        {"at": sec(284), "show": {"moment": "BIG.hit", "plus": 0.17}}, {"at": sec(322), "show": "first-floor"}, {"at": sec(336), "show": {"moment": "first-floor", "plus": 0.24}},
+        {"at": sec(380), "show": "rest"},
         {"at": sec(428), "take": "fix", "show": 0.6, "speed": SPEED}, {"at": sec(699), "show": round(q(699), 4)},
         {"at": sec(700), "take": "offer", "show": 0.5, "speed": SPEED}, {"at": sec(787), "show": round(r(787), 4)},
         {"at": sec(788), "take": "pay", "show": 0.5, "speed": SPEED}, {"at": sec(LEN - 1), "show": round(s_(LEN - 1), 4)}]
@@ -98,30 +99,31 @@ def main():
         {"text": "mailinfra.co", "take": "pay", "block": "URL", "face": "front", "ink": "cream"}, {"print": "tick", "take": "pay", "block": "TICK", "face": "front", "ink": "cream"}]
     film["views"] = {
         "first": {"at": [0, 0, 1.9], "across": 6.8, "az": -24, "el": 3, "lens": 35, "f": 4, "px": [540, 900]},
-        "down": {"at": [0, 0, 7], "across": 11, "az": 24, "el": 72, "lens": 28, "f": 5.6, "px": [540, 800]},
+        "down": {"at": [0, 0, 7.5], "across": 7.2, "az": 28, "el": 66, "lens": 45, "f": 5, "px": [540, 760]},
         "climb": {"path": [{"at": [0, 0, 7], "across": 8, "az": -34, "el": 2}, {"at": [0, 0, 15.5], "across": 9.5, "az": 14, "el": 7}], "lens": 32, "f": 3.5, "px": [540, 900], "ease": "soft"},
         "shadow": {"at": [-3, 33, 13], "across": 18, "az": -34, "el": 2, "lens": 40, "f": 8},
         "under": {"at": [0, 0, 22], "across": 9, "az": -14, "el": -42, "lens": 24, "f": 5.6, "px": [540, 800]},
-        "hit": {"at": [0, 0, 18], "across": 11, "az": 38, "el": 6, "lens": 40, "f": 4},
-        "rain": {"at": [0, 0, 6], "across": 17, "az": -18, "el": 1, "lens": 20, "f": 5.6},
-        "rubble": {"at": "word:SPAM", "wide": 840, "el": 56, "az": 6, "lens": 45, "f": 8, "px": [540, 780]},
-        "careful": {"at": [-6.2, 0, 3], "across": 6.6, "az": -48, "el": 4, "lens": 40, "f": 2.8, "px": [540, 860]},
+        "hit": {"at": [0, 0, 18], "across": 11.5, "az": 38, "el": 6, "lens": 40, "f": 4},
+        "rain": {"at": [-1, 0, 9], "across": 19, "az": -18, "el": -8, "lens": 24, "f": 5.6},
+        "crash": {"at": [-1.5, -1, 3], "across": 13, "az": -52, "el": 3, "lens": 22, "f": 4},
+        "rubble": {"at": "word:SPAM", "wide": 880, "el": 56, "az": 6, "lens": 45, "f": 8, "px": [540, 780]},
+        "careful": {"at": [-6.2, 0, 3], "across": 6.8, "az": -64, "el": 4, "lens": 40, "f": 2.8, "px": [540, 860]},
         "apart": {"at": [0, 0, 2.4], "across": 19, "az": 26, "el": 30, "lens": 40, "f": 6.3},
-        "warm": {"at": [0, 0, 5.4], "across": 5, "az": 30, "el": 5, "lens": 65, "f": 2.8},
+        "warm": {"at": [0, 0, 3.9], "across": 6.0, "az": 28, "el": 7, "lens": 65, "f": 3.5, "px": [540, 800]},
         "limit": {"at": [0, 0, 8], "across": 23, "az": -3, "el": 2, "lens": 40, "f": 6.3},
-        "steady": {"at": [-1, 0, 2.6], "across": 10, "az": -30, "el": 1.5, "lens": 28, "f": 4},
-        "day": {"at": [0, 4, 4], "across": 27, "az": 34, "el": 14, "lens": 30, "f": 8},
+        "steady": {"at": [0, 0, 3.4], "across": 15.5, "az": -46, "el": 2, "lens": 24, "f": 5, "px": [540, 860]},
+        "day": {"at": [0, 1.5, 3.8], "across": 19, "az": 40, "el": 10, "lens": 32, "f": 8, "px": [540, 850]},
         "offer": {"at": [0, 0, 2.8], "across": 11.6, "az": -10, "el": 10, "lens": 45, "f": 8, "px": [540, 780]},
-        "pay": {"at": [0, 2, 3.7], "across": 12.2, "az": 7, "el": 8, "lens": 45, "f": 8, "px": [540, 780]}}
+        "pay": {"at": [0, 2, 3.7], "across": 13.4, "az": 7, "el": 8, "lens": 45, "f": 8, "px": [540, 780]}}
     film["shots"] = [
         {"from": 0, "view": "first", "what": "every send is a block", "push": 0.05}, {"from": sec(58), "view": "down", "what": "on your domain's tower"}, {"from": sec(106), "view": "climb", "what": "stack them slowly"},
         {"from": sec(188), "view": "shadow", "what": "its shadow first"}, {"from": sec(214), "view": "under", "what": "drop one giant", "hand": 0.3}, {"from": sec(247), "view": "hit", "what": "blast", "shake": 1},
-        {"from": sec(296), "view": "rain", "what": "it all comes down", "shake": 1}, {"from": sec(338), "view": "rubble", "what": "spam", "push": 0.05},
+        {"from": sec(286), "view": "rain", "what": "it all comes down", "shake": 1}, {"from": sec(320), "view": "crash", "what": "down", "shake": 1}, {"from": sec(352), "view": "rubble", "what": "spam", "push": 0.05},
         {"from": sec(428), "view": "careful", "what": "builds smaller towers", "push": 0.05}, {"from": sec(494), "view": "apart", "what": "separate domains"}, {"from": sec(537), "view": "warm", "what": "warmed up"},
         {"from": sec(568), "view": "limit", "what": "inside safe limits"}, {"from": sec(621), "view": "steady", "what": "steady", "shake": 1}, {"from": sec(650), "view": "day", "what": "every single day"},
         {"from": sec(700), "view": "offer", "what": "start free"}, {"from": sec(788), "view": "pay", "what": "pay once it works"}]
     sun = lambda f, az, el, power=1.0, sky=1.0, **k: {"at": sec(f), "set": {"sun": {"az": az, "el": el, "power": power}, "sky": sky}, **k}  # noqa: E731
-    film["light"] = [sun(0, -70, 17), sun(188, 4, 6, 1.1, 0.6), sun(214, -56, 24), sun(247, -70, 20), sun(338, -66, 26, 0.8), sun(346, -66, 26, 0.10, 1.25, secs=0.9), sun(428, -98, 15, 1.15), sun(494, -66, 22, 1.15),
+    film["light"] = [sun(0, -70, 17), sun(188, 4, 6, 1.1, 0.6), sun(214, -56, 24), sun(247, -70, 20), sun(352, -52, 38, 1.0), sun(356, -52, 38, 0.26, 1.7, secs=0.9), sun(428, -98, 15, 1.15), sun(494, -66, 22, 1.15),
                      sun(537, -52, 20, 0.05, 0.9), sun(540, -52, 20, 1.5, 1.0, secs=0.6), sun(568, -30, 20, 1.1), sun(621, -72, 14, 1.15), sun(650, -88, 9, 1.1), sun(652, -40, 34, 1.2, secs=1.5), sun(700, -28, 20), sun(788, -34, 24),
                      sun(800, -24, 27, 1.1, secs=2)]
     film["sound"] = {"hush": [{"at": sec(214), "secs": 0.5}], "clear_db": 8}
