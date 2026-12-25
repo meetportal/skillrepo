@@ -1,0 +1,62 @@
+{
+ "title": "Kismat ka khel",
+ "language": "hinglish",
+ "voice_id": "EYuRJHRGEiUhUtCLc33A",
+ "voice_name": "Guddu",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Cold email ko jua samajhte ho?",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Ek domain, poori list, aur lever kheench diya.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Spam.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Phir se. Blocked.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Phir se... invoice bhi gaya.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Asli khiladi kismat pe nahi chalta.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Woh machine hi badal deta hai.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Teen alag domains. Roz thoda warm-up. Safe limits.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Ab har spin... inbox.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Aur yeh dekho. Jackpot! Reply aa gaya.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Machine Mailinfra=Mail_Infra ki.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Free mein start karo. Paise tab, jab kaam kare.",
+   "gap_after": 0.0
+  }
+ ]
+}
