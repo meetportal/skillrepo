@@ -33,7 +33,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-replicate/SKILL.md` | skill 27: recreate a reference video frame by frame as a Mail Infra reel, measured and compared beside the original |
 | `skills/motion-launch-film/SKILL.md` | skill 28: a light product launch film, word-by-word headlines on an accent pill, cards that rise, a progress line lighting each step, tags that wipe from SPAM to INBOX |
 | `skills/motion-evidence-board/SKILL.md` | skill 29: a detective corkboard, typed clue cards, red string to a suspect stamped GUILTY, then green sticky notes and CASE CLOSED |
-| `skills/motion-neon-sign/SKILL.md` | skill 30: neon tubes on a brick wall at night that flicker on, a sign that sparks and dies, a buzzing SPAM sign, then a lit INBOX sign |
+| `skills/motion-neon-sign/SKILL.md` | skill 30: a real neon sign on wet brick at night, path-traced with one light layer per tube: SPRING CAMPAIGN loses letters until it says SPAM, then warms back up (reel 156; reel 32 is the earlier drawn version) |
 | `skills/motion-vital-signs/SKILL.md` | skill 31: a patient monitor where the ECG speeds up, alarms pop, it flatlines, then a defibrillator shock brings back a steady green pulse |
 | `skills/motion-bento-grid/SKILL.md` | skill 32: a product bento grid of rounded tiles, the camera focusing each tile while the rest dim, a small animation inside every tile |
 | `skills/motion-recipe/SKILL.md` | skill 33: a top-down cooking show, everything burnt in one pan with a SPAM tag, then separate bowls on low heat and a dish served to INBOX |
@@ -107,6 +107,8 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `tools/build.sh` | render, QA, mix, export in one command; renders every frame at 2x and shrinks it back so slow moves glide (`SS=4` for very slow drifts, `SS=1` for a fast draft) |
 | `tools/new_reel.py` | start a new reel by copying any style's reference reel or starter under a new id and composition |
 | `tools/sample_words.py` | placeholder word timings for a script, to preview a starter or a new reel before it is voiced |
+| `tools/neon.sh` | shoots a neon sign for `motion-neon-sign`: `setup`, `new`, `check`, `plates`, `film`, `finish` (engine in `neon_type.py`, `neon_scene.py`, `neon_comp.py`, `neon_sound.py`; scans in `studio/public/neon`) |
+| `tools/vo_recut.py` | a shorter cut of an existing voice-over, by word numbers, with its word timings |
 | `studio/src/v4/starter-*` | starters with placeholder timings, the quickest way into a style (`bento-grid`, `clay-stopmotion`, `comic-page`, `evidence-board`, `fable-book`, `gps-reroute`, `infinite-zoom`, `instruction-manual`, `launch-film`, `lock-screen`, `marble-jar`, `metro-map`, `neon-sign`, `newsprint`, `one-shape`, `pixel-quest`, `pocket-pet`, `receipt-printer`, `recipe`, `red-pen`, `search-bar`, `shadow-puppets`, `shell-game`, `slot-machine`, `sorting-line`, `split-flap`, `sports-broadcast`, `stained-glass`, `stock-ticker`, `tier-list`, `time-freeze`, `tower-stack`, `type-tunnel`, `vital-signs`, `warmup-calendar`, `weather-map`, `word-guess`, `xray-scanner`), each with a sample script |
 | `tools/study.py` | study a reference video: a steady 30 fps 1080x1920 copy, labelled sheets of every frame, cuts, jumps, holds, sound hits, a breakdown to fill in (`refs/studies/<id>`) |
 | `tools/look.py` | frames of a study or a render, with a crop and a pixel grid |
@@ -188,6 +190,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `153-english-radio-show` | late night: a caller's cold emails get no replies, every fader slams up from one domain into spam, then warmed domain channels bring a reply | English |
 | `154-english-movie-trailer` | coming soon: in a world where every inbox has a filter, one company sends everything from one domain, then separate domains star in the sequel and one reply changes everything | English |
 | `155-hinglish-kite-fight` | patang: one brother flies every email off one domain kite until the spam filter's manjha cuts it, then three domain kites rise slowly and a reply comes home | Hinglish |
+| `156-english-neon-sign` | a sign that says SPRING CAMPAIGN loses letters until it says SPAM; the transformer under it is your real domain | Brian, recut from reel 69 |
 
 ## Reels
 
