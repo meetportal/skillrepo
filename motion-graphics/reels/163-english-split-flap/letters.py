@@ -12,14 +12,14 @@ def srgb(c):
     return tuple(int(round(255 * (12.92 * x if x < .0031308 else 1.055 * x ** (1 / 2.4) - .055))) for x in c)
 
 
-def word(name, text, cols, rows, cap, ink, wide=0.90):
+def word(name, text, cols, rows, cap, ink, wide=0.90, margin=0.10):
     f = ImageFont.truetype(str(FONT), 1000)
     h = f.getbbox("H", anchor="ls")
     f = ImageFont.truetype(str(FONT), int(1000 * cap * PX / (h[3] - h[1])))
     W, H = cols * PX, rows * PX
     box = [f.getbbox(c, anchor="ls") if c != " " else (0, 0, int(0.22 * cap * PX), 0) for c in text]
     w = np.array([b[2] - b[0] for b in box], float)
-    margin = 0.10 * PX
+    margin = margin * PX
     squeeze = min(1.0, (W - 2 * margin) * wide / w.sum())
     w *= squeeze
     gap = (W - 2 * margin - w.sum()) / (len(text) - 1)
@@ -66,7 +66,11 @@ def word(name, text, cols, rows, cap, ink, wide=0.90):
 
 WHITE, CREAM, DARK, AMBER, GREEN = (.78, .77, .72), (.78, .74, .64), (.012, .011, .010), (.66, .29, .012), None
 word("domain-red", "DOMAIN", 8, 6, 2.75, CREAM)
-word("domain-own", "DOMAIN", 8, 3, 2.55, DARK)
+word("domains", "DOMAINS", 8, 3, 2.55, DARK)
+word("main", "MAIN", 4, 2, 1.40, WHITE, 0.86, 0.34)
+word("cold", "COLD", 4, 2, 1.40, DARK, 0.86, 0.34)
+word("pay", "PAY", 8, 2, 1.70, WHITE)
+word("once", "ONCE IT WORKS", 8, 2, 1.70, WHITE, 0.90)
 word("suspect", "SUSPECT", 8, 3, 2.55, WHITE)
 word("address", "MAILINFRA.CO", 8, 2, 1.70, AMBER, 0.88)
 word("list", "LIST", 8, 3, 2.55, WHITE)

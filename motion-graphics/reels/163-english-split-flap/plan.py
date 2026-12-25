@@ -8,20 +8,21 @@ def big(at, word, area, sz=0.86, **k): return {"at": at, "big": word, "area": ar
 def pic(at, name, area, paper=None, **k):
     """a word printed by letters.py"""
     return {"at": at, "picture": name, "area": area, **({"paper": paper} if paper else {}), **k}
-AMB, GRN, RED = "amber", "green", "red"
+AMB, GRN, RED = "amber", [0.014, 0.205, 0.056], "red"
 TEAL = [0.02, 0.115, 0.125]
 top, low, full = [0, 0, 8, 3], [0, 3, 8, 3], [0, 0, 8, 6]
 show = [
     big(0, "NO", [0, 0, 4, 3], how="set"), {"at": 0, "picture": "envelope", "area": [4, 0, 4, 3], "how": "set", "colours": {"line": "grey", "shade": "grey"}}, pic(0, "reply-night", low, how="set"),
     {"at": T(4), "fill": "black", "area": low, "how": "set"}, pic(T(4), "replies", top, how="set"),
+    {"at": W(3, .12), "fill": "black", "area": [4, 0, 4, 3], "wave": "random", "spread": 0.55, "flips": 1},
     big(T(9, -.50), "STOPPE", [0, 3, 6, 3], wave="left", spread=0.75, flips=4, size=0.80),
     big(W(9, -.05), "D", [6, 3, 1, 3], size=0.80, flips=3, spread=0.05, wave="bottom", stick={"col": 6, "row": 4, "secs": 0.62}),
     pic(W(11, -.05), "suspect", top, wave="left", spread=0.35, flips=2),
     {"at": W(11), "fill": "black", "area": low, "flips": 1, "wave": "left", "spread": 0.3},
     pic(W(13), "copy", top, wave="left", spread=0.28, flips=2),
     pic(W(16), "cleared", low, paper=GRN, wave="left", spread=0.42, flips=2),
-    {"at": T(20, -.15), "fill": "black", "area": low, "flips": 1, "wave": "right", "spread": 0.4},
-    pic(W(20), "list", top, wave="left", spread=0.35, flips=4),
+    {"at": W(18, .30), "fill": "black", "area": full, "flips": 1, "wave": "left", "spread": 0.36},
+    pic(W(20), "list", top, wave="left", spread=0.28, flips=2),
     pic(W(21), "clean", low, paper=GRN, wave="left", spread=0.25, flips=2),
     {"at": T(29, -.12), "fill": "black", "area": full, "flips": 1, "wave": "right", "spread": 0.8},
     pic(W(31), "domain-red", full, paper=RED, wave="centre", spread=0.14, flips=1),
@@ -33,12 +34,12 @@ for i, k in enumerate(order):
     c, r = cells[k]
     show.append({"at": round(T(32, .0) + 1.22 * (i / 15) ** 0.72, 3), "picture": "envelope", "area": [c, r, 1, 1], "flips": 2, "colours": {"back": RED, "main": "white", "shade": [0.62, 0.55, 0.42], "line": RED}})
 show += [
-    big(W(40, .1), "MAIN", [0, 0, 4, 2], sz=0.70, ink="white", paper=TEAL, wave="right", spread=0.30, flips=2),
-    big(W(40, .1), "COLD", [4, 0, 4, 2], sz=0.70, ink=[.012, .011, .010], paper=AMB, wave="left", spread=0.30, flips=2),
+    pic(W(40, .1), "main", [0, 0, 4, 2], paper=TEAL, wave="right", spread=0.30, flips=2),
+    pic(W(40, .1), "cold", [4, 0, 4, 2], paper=AMB, wave="left", spread=0.30, flips=2),
     {"at": W(40, .1), "picture": "envelope", "area": [0, 2, 4, 4], "wave": "right", "spread": 0.30, "flips": 2, "colours": {"line": TEAL, "shade": [0.40, 0.46, 0.42], "back": TEAL}},
     {"at": W(40, .1), "picture": "envelope", "area": [4, 2, 4, 4], "wave": "left", "spread": 0.30, "flips": 2, "colours": {"line": AMB, "shade": [0.62, 0.42, 0.16], "back": AMB}},
     pic(W(47), "own", top, paper=AMB, wave="left", spread=0.25, flips=2),
-    pic(W(48), "domain-own", low, paper=AMB, wave="left", spread=0.35, flips=3),
+    pic(W(48), "domains", low, paper=AMB, wave="left", spread=0.35, flips=3),
     {"at": W(52, -.14), "picture": "sun", "colours": {"back": [0.012, 0.075, 0.082]}, "area": full, "wave": "bottom", "spread": 0.62, "flips": 2},
     {"at": T(53, .0), "fill": "black", "area": full, "how": "set"},
     {"at": T(55, -.44), "picture": "envelope-open", "area": [5, 2, 1, 1], "flips": 1, "colours": {"back": GRN}, "stick": {"col": 5, "row": 2, "secs": 0.28}},
@@ -49,25 +50,25 @@ show += [
 show[-2:] = [pic(W(58), "start", [0, 0, 8, 4], paper=GRN, wave="left", spread=0.42, flips=1),
              {"at": W(58), "fill": "black", "area": [0, 4, 8, 2], "wave": "left", "spread": 0.42, "flips": 1},
              pic(W(60, .55), "address", [0, 4, 8, 2], wave="left", spread=0.5, flips=3),
-             big(W(62, .05), "PAY ONCE", [0, 0, 8, 2], wave="left", spread=0.32, flips=2),
-             {"at": W(62, .05), "fill": "black", "area": [0, 2, 8, 2], "spread": 0.32, "wave": "left", "flips": 1},
-             big(W(64), "IT WORKS", [0, 2, 8, 2], wave="left", spread=0.28, flips=1)]
+             pic(W(61, .03), "pay", [0, 0, 8, 2], paper=GRN, wave="left", spread=0.22, flips=1),
+             pic(W(64), "once", [0, 2, 8, 2], paper=GRN, wave="left", spread=0.55, flips=2)]
 light = [
     {"at": 0, "set": {"house": 0.02, "fill": [0.28, 0.72, 0.78], "tube": 1, "warm": 0.12, "alarm": 0, "dawn": 0, "morning": 0, "sky": 1, "desk": 1}},
     {"at": W(3, -.1), "lamp": "tube", "to": 0.30, "how": "fail", "secs": 0.75},
     {"at": T(4), "set": {"warm": 0.22, "tube": 0.80}, "secs": 0.6},
     {"at": W(9, .02), "lamp": "tube", "to": 0.10, "how": "fail", "secs": 0.7},
-    {"at": T(10, -.35), "set": {"warm": 0.05, "tube": 0.32}, "secs": 0.4},
-    {"at": T(12, -.35), "set": {"warm": 1.0}, "secs": 0.5},
+    {"at": T(10, -.35), "set": {"warm": 0.05, "tube": 0.75, "sky": 1.25}, "secs": 0.4},
+    {"at": T(12, -.35), "set": {"warm": 1.0, "sky": 1.0}, "secs": 0.5},
     {"at": T(22, .15), "set": {"warm": 0.0}, "secs": 1.2},
-    {"at": T(24), "set": {"desk": 0.0, "house": 0.0, "fill": [0.03, 0.08, 0.09]}, "secs": 0.9},
+    {"at": T(24), "set": {"desk": 0.0, "house": 0.0, "fill": [0.09, 0.24, 0.27]}, "secs": 0.9},
     {"at": T(29, -.2), "lamp": "tube", "to": 0.0, "how": "fail", "secs": 0.75},
-    {"at": T(29, -.15), "set": {"sky": 0.35}, "secs": 0.8},
-    {"at": W(31, -.12), "set": {"alarm": 1, "tube": 0.14}, "secs": 0.27},
+    {"at": T(29, -.15), "set": {"sky": 0.6}, "secs": 0.8},
+    {"at": W(31, -.12), "set": {"alarm": 0.85, "tube": 0.14, "sky": 0.35}, "secs": 0.27},
     {"at": W(40, -.25), "set": {"alarm": 0, "warm": 0.9, "fill": [0.28, 0.58, 0.58], "sky": 0.8, "desk": 0.8, "tube": 0.35}, "secs": 0.6},
-    {"at": T(49, .1), "set": {"dawn": 0.75, "morning": 0.55, "fill": [0.55, 0.42, 0.32], "sky": 0.25, "warm": 0.45}, "secs": 2.0},
+    {"at": T(48, .45), "set": {"sky": 0.05}, "secs": 0.7},
+    {"at": T(48, .45), "set": {"dawn": 1.0, "morning": 0.55, "fill": [0.85, 0.60, 0.40], "warm": 0.45}, "secs": 1.7},
     {"at": T(54, .1), "set": {"dawn": 1.3, "morning": 0.9, "warm": 0.25}, "secs": 1.0},
-    {"at": W(56, -.25), "set": {"house": 1.3, "fill": [3.0, 2.5, 1.9], "tube": 1.3, "dawn": 1.8, "sky": 0.15}, "secs": 0.5},
+    {"at": W(56, -.25), "set": {"house": 1.3, "fill": [3.0, 2.5, 1.9], "tube": 1.3, "dawn": 1.8, "morning": 0.55, "sky": 0.03}, "secs": 0.5},
 ]
 C = [3.5, 2.5]
 views = {
@@ -90,7 +91,7 @@ views = {
 }
 mv = lambda a, b, **k: {"move": {"from": a, "to": b, **k}}
 shots = [
-    {"view": "hook", "from": 0, "what": "NO REPLY; the tube dies", **mv({}, {"in": 0.06})},
+    {"view": "hook", "from": 0, "what": "NO REPLY; the tube dies", **mv({}, {"in": 0.09}, ease="soft")},
     {"view": "rake", "from": T(4), "what": "replies stopped, one flap hangs", "kick": 4, **mv({}, {"in": 0.05, "az": 2})},
     {"view": "hall", "from": T(10, -.45), "what": "somebody walks past", **mv({}, {"in": 0.05})},
     {"view": "right", "from": T(12, -.22), "what": "the copy is questioned", "kick": 3, **mv({}, {"in": 0.05})},
@@ -119,7 +120,7 @@ film = {
               "room": {"hum": 0.55, "air": 1.1, "echo": 1.9, "echo_db": -17}},
     "duration": 28.0, "vo_at": 0.3, "board": {"cols": 8, "rows": 6, "title": "", "cell": "tight"},
     "show": show, "light": light, "views": views, "shots": shots,
-    "people": [{"at": T(10, -.5), "secs": 1.7, "way": "left", "near": 3.5, "who": "coat", "head": 0.44, "soft": 6}, {"at": T(62, .1), "secs": 2.6, "way": "right", "near": 3.5, "who": "bag", "head": 0.70, "soft": 6}],
+    "people": [{"at": T(10, -.5), "secs": 1.7, "way": "left", "near": 3.5, "who": "coat", "head": 0.44, "soft": 6}, {"at": T(62, .1), "secs": 2.6, "way": "right", "near": 0.9, "who": "bag", "head": 0.66, "soft": 5}],
     "dust": {"amount": 0.35}, "rain": {"amount": 0.8, "pane": [-1.40, 1.40, 5.15, -0.42, 2.45], "until": T(49)},
     "hits": [{"at": W(9, -.05), "kind": "low"}, {"at": T(29, -.15), "kind": "lamp"}, {"at": W(31), "kind": "low"}, {"at": W(56, -.2), "kind": "lift"}, {"at": W(56), "kind": "low"}],
     "hush": [{"at": W(31, -.24), "secs": 0.4}],
