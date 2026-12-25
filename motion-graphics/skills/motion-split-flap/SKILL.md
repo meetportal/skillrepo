@@ -91,3 +91,44 @@ Each row is a list of steps keyed to word frames, for example `[{ text: "TO: INB
 - A step with the same text as the step before does not flip; to restart the wave, clear the line with `""` for a few frames first.
 - Using the same `seed` for two lines makes them flip identically; give every line its own seed.
 - Overlays such as stamps placed over a filled row hide the status word; put them on an empty row.
+
+## Premium kit
+
+`studio/src/v4/kits/departure-board-pro.tsx` builds the board as a real mechanism in a real place, and replaces `kits/flap.tsx` for new reels. It is built on `kits/premium.tsx` and follows `motion-build`.
+
+Example reel: `reels/90-english-split-flap/` (composition `NowBoarding`, code in `studio/src/v4/reel90`). Start a new reel by copying that folder, renaming the composition and rewriting `TITLE`, `ROW_DATA`, the gate signs and the camera keys against the new `words.json`.
+
+What makes it premium:
+
+- **Physical flaps.** Each module has a static top half, a static bottom half and a falling leaf that folds on its hinge (a 2D projection of the rotation: the leaf scales to the cosine of its angle from the hinge line and swells slightly as it nears the viewer), accelerates as it falls, lands with a small rebound, darkens as it turns away from the light and casts a shadow on the half below. Fast flips draw two sub-frame ghost leaves, which reads as motion blur.
+- **Drum order.** Character modules flip through the letters between the old and the new character (capped at a few), so a big change clatters longer and an unchanged cell stays still. The drum holds letters and punctuation only, so no digit ever flashes past.
+- **Word modules.** Status cards are wide single flaps with printed cards and solid fills (DELAYED amber, DIVERTED red, NOW BOARDING green). A step with `land` spins the drum until that frame, for a suspense beat on a pause in the voice.
+- **A world, not a panel.** A terminal at dawn: parallax sky with the sun on the horizon, window mullions, ceiling light strips and a polished floor that mirrors the board and the colour of its cards. The camera travels along the concourse to a second device, a cluster of hanging gate signs, and comes back to the board for the call to action.
+
+| Component | Props | For |
+|---|---|---|
+| `Layer` | `cam` (`{x, y, s}`, the world point at the screen centre), `k` | a world layer under the camera; `k` below 1 gives parallax |
+| `FlapModule` | `x`, `y`, `w`, `h`, `flips`, `initial`, `face`, `r` | one flap module with any face |
+| `FlapLine` | `steps` (`{text, at, color}`, `color` may be a function of the column), `cols`, `cw`, `ch`, `gap`, `seed`, `stagger` | a line of character modules |
+| `WordFlap` | `steps` (`{key, at, land?, cap?}`), `drum`, `cards`, `fontScale` | a status card module |
+| `drumFlips`, `flapAt` | | the timing model: `FLIP_P` 2.5 frames per flip, `FLIP_LAST` 4.5 frames for the last flip, `FLIP_BOUNCE` 9 frames of rebound |
+| `Board` | `title`, `rows` (`{chars, card, seed}`), `cards`, `drum`, `lamp`, `glow`, `jolt` | the departures board: amber plane plate, title line, DESTINATION and GATE labels, three rows of twelve modules with a status card under each |
+| `GateHeader`, `GateSign` | header `steps`; sign `letter`, `label`, `card`, `lit`, `door`, `progress`, `barColor` | hanging gate signs: letter module, domain label, status card, a lane with a door and a boarding bar; `lit` below 1 is a dark sign, a quick flicker lights it |
+| `Agents`, `Envelope` | `{x, y, rot, kind, o, size, stand}` | passengers as envelope icons: cold email amber, invoice cream, support teal; `stand` grounds one on the floor with a shadow |
+| `QueuePost` | `x`, `x0`, `y`, `size`, `letter`, `lit` | a belt barrier queue lane on the floor ending at a post with a lit gate letter |
+| `Sky`, `SkyReflection`, `Wall`, `Floor` | `Floor` takes `glows` | the terminal and its floor reflections |
+| `ArrivalsCard` | `name`, `subject`, `body`, `tag` | the reply payoff |
+| `Preload` | `srcs` | hidden `Img` mounts for textures used as CSS backgrounds, such as the grain tiles |
+
+Layout: board x 40 to 1040, y 280 to 1190, modules 72 x 112 with 6 px gaps (twelve to a line, so `MAILINFRA.CO` fits exactly), cards 930 x 86; gate cluster x 1440 to 2440, y 260 to 1192 (signs 1000 wide, domain labels 46 px, status cards 44 px); floor line y 1290; captions at y 1205 on a dark pill. The floor below is never empty: queue lanes in depth rows (smaller and higher at the back) carry the passengers, jammed at one post in the problem, measured groups of three with clear gaps at each new gate in the fix.
+
+Scene grammar of the example: the board already full on frame 0 with every row at GATE A and the cards clattering to BOARDING; the title flips to ONE GATE; COLD EMAIL climbs the board by re-flipping row after row while the board jolts; DELAYED, DELAYED, then DIVERTED: SPAM in red with a red spill on the floor; a pan to the gate signs, one lit red and OVERBOOKED with a crowd of envelopes jammed under it, the others dark; three new gates flicker on with the sending domains and the cold envelopes hop over; doors open slowly and groups of three walk the lanes; the main gate flips to INVOICES and drains; NOW BOARDING, NOW LANDED, a drum spin to NOW REPLYING; the arrivals card rises with the reply; the header flips to the logo; the camera returns to the board for START FREE, the address and the offer line.
+
+Rules for this kit:
+
+- Keep the flaps 2D. A first version with `rotateX`, per-module perspective and hidden backfaces looked right in stills, but a real video render of a busy flip section came out with whole frames of corrupted, tiled board on about one frame in twenty-five; sixty-odd modules each promoting their own 3D layer is too much for the compositor. The 2D fold renders clean. If you add any 3D face, give it `backfaceVisibility: hidden`, keep it off shared planes, and always check a real video render of the busiest section frame by frame, never only stills.
+- Mount every CSS background texture once through `Preload`.
+- Gates are letters. Lines hold at most twelve characters; a card holds one short phrase.
+- A card flips through every card in its drum between the old and the new one. Give the fixed gates a drum of neutral and positive words only, so a spin never flashes OVERBOOKED or SPAM in the fix.
+- The offer line on its card is at least 60 px (card size multiplier 1.32 on an 86 px card).
+- Reflections and glows use radial gradients, not blur filters on large layers.

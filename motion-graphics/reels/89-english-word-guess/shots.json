@@ -1,0 +1,56 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 173,
+  "what": "A chunky wooden letter-tile board on a walnut table under a warm brass lamp. The paper clue card already asks what the spam filter checks first, stamped SPAM; five empty slots glint on 'Five letters'; WORDS waits on the tile rack and a brass bell sits beside it."
+ },
+ {
+  "id": "words",
+  "from": 174,
+  "to": 271,
+  "what": "W O R D S hop from the rack into the first row with weight and dust, then flip one by one on 'Nope': slate grey with R and S in yellow, nothing green."
+ },
+ {
+  "id": "links",
+  "from": 272,
+  "to": 372,
+  "what": "The rack refills with L I N K S, the tiles hop into row two and flip on 'Closer': four grey, S yellow."
+ },
+ {
+  "id": "last-guess",
+  "from": 373,
+  "to": 435,
+  "what": "One guess left: the third row glints, the rack slides in T R U S T and the camera eases in. The tiles hop into place on 'Trust'."
+ },
+ {
+  "id": "solve",
+  "from": 436,
+  "to": 485,
+  "what": "Decisive event: T R U S T flips green one tile at a time in a heavy cascade, the brass bell rings and the board kicks."
+ },
+ {
+  "id": "explain",
+  "from": 486,
+  "to": 579,
+  "what": "The clue card flips to 'The filter checks': where it comes from, then how fast it sends, above the green TRUST row."
+ },
+ {
+  "id": "stands",
+  "from": 580,
+  "to": 794,
+  "what": "The camera travels down the table to a Mailinfra tray with three tile stands for trywillowrig.com, getwillowrig.io and willowrig.email. Each stand lights up; the sand timer flips for the slow warm-up and the stand tiles turn green column by column on the beat, a human pace, spelling TRUST on every domain."
+ },
+ {
+  "id": "reply",
+  "from": 795,
+  "to": 884,
+  "what": "Hard cut to the board: the clue card reads Tomorrow's word, R E P L Y drops into the new row and flips green, and a reply card from Maya Chen slides out from under the board while the bell rings."
+ },
+ {
+  "id": "lid",
+  "from": 885,
+  "to": 1184,
+  "what": "The board's green lacquered lid slides in and lands: the Mailinfra logo and 'solves it for you.', then START and FREE tiles drop and flip green, mailinfra.co in gold and 'Pay once it works.' The reply card stays in view under the lid."
+ }
+]
