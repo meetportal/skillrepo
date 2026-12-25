@@ -1,0 +1,70 @@
+{
+ "title": "Five letters",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Today's word. Five letters.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "What does the spam filter check first?",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Words? Nope. Not your words.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Links? Closer. Still no.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "One guess left.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Trust.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Where the email comes from, and how fast it's been sending.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "So build the trust first.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "Separate domains. A slow warm-up. A human pace.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Tomorrow's word?",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Reply.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Mailinfra=Mail_Infra solves it for you.",
+   "gap_after": 0.25
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}
