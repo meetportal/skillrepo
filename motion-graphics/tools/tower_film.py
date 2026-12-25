@@ -348,7 +348,7 @@ def main():
     todo = [f for f in want if a.again or not (out / f"{f:05}.exr").exists()]
     if not todo:
         return print("nothing to do")
-    samples = a.samples or film.spec.get("samples", 8)
+    samples = a.samples or film.spec.get("samples", 6)
     sc, P = build(film, todo, a.size, samples, a.threads)
     import bpy
     if a.save:

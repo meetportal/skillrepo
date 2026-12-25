@@ -497,6 +497,9 @@ def blocks_of(film, name, seed=0, before=None):
     for b in out:
         if b["shape"] == "arch":
             b["hole"] = b["size"][0] * 0.5
+        for k in ("bounce", "friction"):
+            if k in T:
+                b.setdefault(k, T[k])
     ids = [b["id"] for b in out]
     if len(set(ids)) != len(ids):
         raise PlanError(f"take {name}: two blocks share a name: {sorted({i for i in ids if ids.count(i) > 1})}")
@@ -575,6 +578,8 @@ def events_of(film, name, blocks, seed, painted, shown={}):
         if e["do"] == "knock":
             j = 0.05 if seed else 0
             e["push"] = [p * (1 + rng.gauss(0, j)) for p in e["push"]]
+        if e["do"] == "lower":
+            e.setdefault("planned", "." in e["block"])           # into its own place in the stack, also while what carries it is still on its way
         if e["do"] in ("set", "lower", "pull"):
             e.setdefault("secs", 0.5 if e["do"] == "lower" else 0.8)
         if e["do"] == "set":
@@ -803,7 +808,7 @@ def solve_words(film, name, blocks, pose_at, taken):
         free = w.get("az_free", 0 if given or not str(v.get("at", "")).startswith("word:") else 24)
         best = (99.0, [], v.get("az", 0), v.get("el", 40))
         lift = [0] if not free else [0, w.get("el_free", 12), -w.get("el_free", 12)]
-        for d, up in [(d, e) for e in lift for d in ([0] if not free else np.linspace(-free, free, 7))]:
+        for d, up in [(d, e) for e in lift for d in ([0] if not free else np.linspace(-free, free, 2 * max(3, round(free / 9)) + 1))]:
             cam = word_view(film, w, pos, v.get("az", 0) + d, min(80, v.get("el", 40) + up))
             if given:
                 L = []
@@ -817,7 +822,7 @@ def solve_words(film, name, blocks, pose_at, taken):
                 c = 0.0
             else:
                 c, L = find_word(text, cam, pos, q, size, shapes, taken, known=known)
-                c += 0.1 * abs(d) / max(free, 1) + 0.1 * (up != 0)
+                c += 0.1 * abs(d) / 24 + 0.1 * (up != 0)
             if c < best[0]:
                 best = (c, L, v.get("az", 0) + float(d), float(min(80, v.get("el", 40) + up)))
         c, L, az, el = best
@@ -947,7 +952,7 @@ def solve(film, only=None, cores=4, say=print):
         for s in lot:
             b = blocks_of(film, name, s, before)
             jobs.append({"seed": s, "secs": T.get("secs", 4), "blocks": b, "events": events_of(film, name, b, s, painted, shown), "settled": bool(before), "solids": solids(film) + T.get("solids", []),
-                         "floor_friction": film.place.get("friction", 0.5), "floor_bounce": film.place.get("bounce", 0.3)})
+                         "floor_friction": T.get("floor_friction", film.place.get("friction", 0.5)), "floor_bounce": T.get("floor_bounce", film.place.get("bounce", 0.3))})
         ids = [b["id"] for b in jobs[0]["blocks"]]
         taken0 = [(ids.index(b), f) for b, fs in painted.items() for f in fs] + fixed_faces(film, name, jobs[0]["blocks"])
         best = lot[0]
@@ -971,7 +976,7 @@ def solve(film, only=None, cores=4, say=print):
         for p in mine:
             if len(p["letters"]) < len(p["text"].replace(" ", "")):
                 say(f"  {name}: no place found for {p['text']}; more cubes, more seeds or another view")
-            elif p["cost"] > 1.3:
+            elif p["cost"] > 1.5:
                 say(f"  {name}: {p['text']} reads badly (cost {p['cost']}); more seeds, or look at it")
         paint += mine
         last = tk.pose(tk.secs)[0]
