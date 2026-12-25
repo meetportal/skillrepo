@@ -77,7 +77,7 @@ def satin(pts, width, thread=0.075, rgb=(.8, .1, .1), lane=0, seed=0, slant=0.0,
         pts = np.array([c - (0, 1e-3), c + (0, 1e-3)])
     if not closed and cap == "round":
         t0, t1 = pts[0] - pts[1], pts[-1] - pts[-2]
-        pts = np.vstack([pts[0] + t0 / np.hypot(*t0) * h * .97, pts, pts[-1] + t1 / np.hypot(*t1) * h * .97])
+        pts = np.vstack([pts[0] + t0 / np.hypot(*t0) * h * .93, pts, pts[-1] + t1 / np.hypot(*t1) * h * .93])
     p, q = resample(pts, thread)
     t = np.gradient(p, axis=0)
     k = max(1, int(h * .55 / thread))                                # turn slowly through bends, as a digitiser does
@@ -136,7 +136,7 @@ def back(pts, stitch=.45, thread=.12, rgb=(.1, .1, .1), lane=0, seed=0, gap=.0):
     """back stitch, a line of short stitches end to end; gap > 0 makes it a running stitch"""
     p, _ = resample(pts, stitch)
     d = p[1:] - p[:-1]
-    return _make(p[:-1] + d * gap / 2, p[1:] - d * gap / 2, thread * .75, .01, thread * .55, rgb, lane, seed)
+    return _make(p[:-1] + d * gap / 2, p[1:] - d * gap / 2, thread * .45, .0, thread * .55, rgb, lane, seed)
 
 
 def rope(pts, width=.24, thread=.085, rgb=(.1, .1, .1), lane=0, seed=0):

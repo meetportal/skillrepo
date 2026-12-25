@@ -29,12 +29,12 @@ Examples: `reels/170-english-embroidery` (linen, daylight, two equal envelopes, 
 ## Make a reel
 
 1. Voice first: `studio/public/vo/<reel>/vo.wav` (48 kHz) and `words.json`. To reuse a track that is too long: `tools/stitch.sh tighten <old id> <new id> <seconds>` shortens silences only.
-2. `tools/stitch.sh setup` once, then `tools/stitch.sh new <reel> <voice id>`. It copies `starter-film.json`, a five second film that uses most features and renders as it is. Set `voice`, `duration`, colours, sets, shots.
+2. `tools/stitch.sh setup` once, then `tools/stitch.sh new <reel> <voice id>`. It copies `skills/motion-embroidery/starter-film.json`, a five second film that uses most features and renders as it is. Set `voice`, `duration`, colours, sets, shots. The line `CUEW initialization failed` in the log is harmless.
 3. Write the table first: words, picture, what the thread does, which side the light is on. At least 8 shots, 6 framings, no set above a quarter of the film, one signature moment (a tear, a turned hoop, a flight along a thread).
-4. `check` until it prints "no problems" or you can say why not. `look <reel>` for one small frame per shot (under two minutes); `look <reel> .1,.5,.95 3,4` for places in single shots.
+4. `check` until it prints "no problems" or you can say why not. `look <reel>` for one small frame per shot (under two minutes; `out/stitch/<reel>/look.jpg`, in film order, frame numbers in the corner; an error leaves the old sheet in place); `look <reel> .1,.5,.95 3,4` for places in single shots.
 5. `animatic`, look at it as a sheet, fix story and timing here.
-6. `stills <reel> 45,300` full size: hook, verdict, turn, payoff. Give them to someone who has not seen the plan.
-7. `film <reel>`, detached, about 15 s a frame on four cores. Look at every shot; change the storyboard, `again <reel> 4,7` renders only those shots.
+6. `stills <reel> 45,300` full size, into `out/stitch/<reel>/stills/`: hook, verdict, turn, payoff. Give them to someone who has not seen the plan.
+7. `film <reel>`, detached, about 15 s a frame on four cores (two processes share them, so the log shows about 30 s for each). Look at every shot; change the storyboard, `again <reel> 4,7` renders only those shots.
 8. `finish <reel> <name>`: `out/stitch/final/<name>.mp4` (master, under 100 MB) and `out/stitch/drive/<name>.mp4` (small).
 
 A storyboard never needs an engine change. If it seems to, add the new picture to `plan.py` or the new thing to `Stage.prop` in `film.py`.
@@ -62,7 +62,7 @@ A set is one cloth with its `pieces`, `props`, optional `cloth`, `look` (both ov
 
 ### pieces
 
-Common keys: `make at rot scale thread colour` or `colours`, `id`, `seed`.
+Common keys: `make at rot scale thread colour` or `colours`, `id`, `seed`. `size` is the width, but the height of a `paper`, and the length of a `sprig` or leaf, which grows upwards from `at` before `rot` turns it.
 
 | make | keys |
 |---|---|
@@ -72,26 +72,41 @@ Common keys: `make at rot scale thread colour` or `colours`, `id`, `seed`.
 | `house person bubble eye` | `size`, colours `main line` and `roof door` / `skin` / none / `iris dark` |
 | `tick cross` | `size colour` |
 | `flower sprig leaf_pair sunrise` | `size`, colours `petal heart` / `stem leaf petal heart` / `leaf stem` / `disc ray`; sprig: `bend leaves bloom` |
-| `line` | `points`, `stitch gap` (running stitch) or `style: "satin", width` |
+| `line` (sewn, not the loose thread below) | `points`, `stitch gap` (running stitch) or `style: "satin", width` |
 | `ring` | `size tall width colour` |
 
 | key | does |
 |---|---|
-| `sew: [from, to]` | sewn in this time; without it the piece is there from the start. For a key word let `to` be its word plus 0.05 |
+| `sew: [from, to]` | sewn in this time (may begin before the cut, so that the shot does not open on empty cloth); without it the piece is there from the start. For a key word let `to` be its word plus 0.05 |
 | `needle` | how many needles show (`true` one per lane), `needle_size`, `leaps` per second: 1.8 calm, 2.4 normal, 4 busy |
 | `stagger` | 0 all letters together, 0.6 one after the other |
 | `pull: [from, to]`, `pull_to` | the thread is torn out towards this point, last letter first; `pull_how: "together"`; `loose` its colour |
 | `messy` | 0.4 careless, 0.8 bad |
 | `on` | height when sewn over another piece: 0.3 on an envelope |
 | `side: "back"` | on the back, placed as seen from behind |
-| `shots: [3, 4]` | only in these shots of the film |
+| `shots: [3, 4]` | only in these shots of the film, counted from 0 as in `check`. Works on props too; a line to something absent is left out |
 | `fuzz` | loose fibres per stitch, 3; 1 for crowds of small pieces |
 
 ### props
 
-`spool` `id colour at r h spin [from, to] turns` · `line` `from to` ([x,y,z], `"spool:id"`, `"spool:id:x"` winding off, `"piece:id"`, `"piece:id:start"`), `via sag r pluck [times] cut cut_at show [from, to]` · `shears` `size keys` of `t at rot open tilt` (blades point up at rot 0; open 3 closed, 30 open; keep `at` z 1.2 to 2.6 while moving, 0.6 lying) · `tangle` `w h turns lift colour side grow` · `pin button tape mirror flame` · `needle` · `model` `name height` (Poly Haven: `setup.py model:<name>` first).
+| kind | keys |
+|---|---|
+| `spool` | `id colour at r h` (1.15, 3), `spin: [from, to]`, `turns` |
+| `line` (a loose thread) | `colour from to`, `sag`, `via` [points], `r`, `pluck` [times], `cut` time and `cut_at` 0 to 1, `show: [from, to]`. Ends: [x, y, z], `"spool:id"`, `"spool:id:x"` (winding off), `"piece:id"` (follows the last stitch sewn), `"piece:id:lane2"` (the third letter), `"piece:id:start"` (stays at the first). `bow` cm it hangs to the side |
+| `shears` | `size`, `keys` of `t at rot open tilt`. Blades point up at rot 0; `open` 3 closed, 30 open; z of `at` 1.2 to 2.6 while moving, 0.6 lying |
+| `tangle` | `colour at w h` in cm, `turns` 10 loose to 40 dense, `lift` cm, `side`, `grow: [from, to]`, `held: false` off the hoop |
+| `pin` | `colour at tilt rot size`: point in the cloth, tilt about 60 |
+| `button`, `mirror` | `colour at r` |
+| `tape` | `colour points` |
+| `flame` | `at` (z 1.4 above the table), `power` 2600: a clay oil lamp |
+| `needle` | `at rot tilt size keys` |
+| `model` | `name at rot height`; Poly Haven, first `.venv/bin/python tools/stitch/setup.py model:<name>` |
 
-`at` with two numbers stands on the table; give z 0.05 to stand on a cloth without a hoop. Any `keys` list moves a spool, needle, pin or the shears.
+- `at` with two numbers stands on whatever is there, cloth or table. Give z only for something in the air.
+- Seen at `across` 17 to 18 from above: x from -8.5 to 8.5, so a reel beside an upright hoop (x 12) shows only at a slant or `across` 20. Good places: behind the hoop (y 11 to 14) at el under 50, in front at (6, -13.5).
+- From straight above a reel is a wooden disc: show it at el under 60.
+- If a word is pulled out and a line leads to it, end that line with `show`.
+- `keys` moves a spool, needle, pin or the shears.
 
 ### shots and camera
 
@@ -138,7 +153,8 @@ Two proven looks: daylight on linen (reel 170) and lamplight on indigo (reel 171
 | letters like sausages | `cap` over 5 or `weight` over .22 | smaller, or a wider view |
 | washed-out orange and pink | AgX softens bright colour | `view: "Khronos PBR Neutral"`, exposure near 0 |
 | an empty lower third | the hoop sits high for the safe zone | woven `stripes`, a reel or the shears in front, out of focus |
-| a prop hovers or sinks | `at` height | leave z out for the table, 0.05 on a flat cloth |
+| fat beads in a running stitch, holes in the sun | `thread` too thick for a line, too thin for a fill | line .08 to .10, fill .09 |
+| a prop hovers or sinks | `at` height | leave z out |
 | a word is unreadable over pictures | same height, same colour | `on: 0.3`, or cut to a set where the word is alone |
 | frames take twice as long | `fine`, many pieces with `fuzz` 3, a second lamp | `fuzz: 1` in crowds, one lamp |
 

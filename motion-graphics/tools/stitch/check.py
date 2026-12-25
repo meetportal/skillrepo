@@ -44,16 +44,20 @@ def main():
             if abs(p["el"] - c0["el"]) < 10 and abs(p["az"] - c0["az"]) < 12 and .8 < p["across"] / c0["across"] < 1.25 and np.hypot(*(p["at"] - c0["at"])[:2]) < 2.5:
                 bad.append(f"shot {i} looks like the end of the shot before it: change distance, angle or place")
         seen.append(c1)
-        for p in d["sets"][s["set"]].get("pieces", []):
+        S = d["sets"][s["set"]]
+        end = min([s["t1"] - .04] + ([film.t(S["turn"][0]["t"])] if S.get("turn") else []))
+        for p in S.get("pieces", []):
             if p["make"] != "word" or i not in p.get("shots", [i]):
                 continue
             land = film.t(p["sew"][1]) if "sew" in p else -1
             gone = film.t(p["pull"][0]) if "pull" in p else 1e9
             t = max(s["t0"] + .04, land) if land < s["t1"] else None
+            if S.get("turn") and t is not None and t > film.t(S["turn"][0]["t"]):       # the hoop is turning or turned: look at it
+                continue
             if t is None or gone < s["t0"]:
                 continue
             notes = []
-            for tt in (t, min(s["t1"] - .04, gone)):
+            for tt in (t, min(end, gone)):
                 q = core.project(core.camera(film, i, tt), box(p))
                 x0, y0, x1, y1 = *q.min(0), *q.max(0)
                 if x1 < 0 or x0 > 1080 or y1 < 0 or y0 > 1920:
@@ -75,6 +79,13 @@ def main():
                     bad.append(f"shot {i}: {p['text']} {k}")
             if high < 110 and "out of the picture" not in notes:
                 bad.append(f"shot {i}: {p['text']} is only {high:.0f} px high")
+    for name, s in d["sets"].items():                                  # names that lead nowhere
+        ids = {p.get("id") for p in s.get("pieces", []) + s.get("props", [])}
+        for p in s.get("props", []):
+            for k in ("from", "to"):
+                e = str(p.get(k, "")).split(":")
+                if p["kind"] == "line" and e[0] in ("piece", "spool") and e[1] not in ids:
+                    bad.append(f"set {name}: a line points at {e[1]!r}, which is not there")
     print("\nshare of each set:", ", ".join(f"{k} {v:.0%}" for k, v in share.items()))
     print("\n" + ("\n".join("!! " + b for b in bad) if bad else "no problems"))
     json.dump(bad, open(film.dir / "check.json", "w")) if "--save" in sys.argv else None

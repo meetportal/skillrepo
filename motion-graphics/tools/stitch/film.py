@@ -61,7 +61,7 @@ def make(film, p):
         pts = np.asarray(p["points"], float)
         if len(pts) > 2:
             pts = S.spline(np.c_[pts, np.zeros(len(pts))], 200)[:, :2]
-        st = P.back(pts, p.get("stitch", .5), th * 1.6, one, gap=p.get("gap", 0)) if p.get("style", "back") == "back" else P.satin(pts, p.get("width", .4), th, one)
+        st = P.back(pts, p.get("stitch", .5), th * 1.4, one, gap=p.get("gap", 0)) if p.get("style", "back") == "back" else P.satin(pts, p.get("width", .4), th, one)
         st = st.one_lane()
     elif k == "ring":
         st = P.rope(P.ring(sz / 2, 90, p.get("tall", sz) / 2), p.get("width", .3), th, one).one_lane()
@@ -107,7 +107,7 @@ class Stage:
             sc.view_settings.look, sc.view_settings.view_transform = "None", L["view"]
         if L.get("contrast"):
             sc.view_settings.look = L["contrast"]
-        sc.render.use_motion_blur, sc.render.motion_blur_shutter = True, L.get("shutter", .3)
+        sc.render.use_motion_blur, sc.render.motion_blur_shutter = True, L.get("shutter", .22)
         bpy.context.preferences.edit.keyframe_new_interpolation_type = "LINEAR"
         self.sc = sc
         w = L["world"]
@@ -120,12 +120,14 @@ class Stage:
         self.table = tz = C.get("table", -1.25)
         t = L["table"]
         q = 90
-        S.mesh("table", [(-q, -q, tz), (q, -q, tz), (q, q, tz), (-q, q, tz)], [(0, 1, 2, 3)], S.scan("table", t["tex"], t.get("scale", 60), t.get("rot", 90), tuple(t.get("tint", (1, 1, 1))), t.get("sat", 1)))
+        S.mesh("table", [(-q, -q, tz), (q, -q, tz), (q, q, tz), (-q, q, tz)], [(0, 1, 2, 3)], S.scan("table", t["tex"], t.get("scale", 60), t.get("rot", 90), tuple(t.get("tint", (1, 1, 1))), t.get("sat", 1), rough=t.get("rough")))
         self.cloth = cl = S.Cloth(S.linen("cloth", film.colour(lc["rgb"]), lc.get("pitch", .07), lc.get("bump", .8), lc.get("gloss", 0), [(x, a, b, film.colour(q)) for x, a, b, q in lc.get("stripes", [])]), lc.get("rx", 8.7), lc.get("ry", 12.6), tuple(lc.get("size", (29, 40))), tz if "trim" not in lc else -1.0,
                                   lc.get("hoop", True), lc.get("seed", 2), folds=lc.get("folds", .7), waves=lc.get("waves", .05), trim=lc.get("trim"))
+        self.spread = (0, 0) if "trim" in lc else tuple(lc.get("size", (29, 40)))
         self.cotton = S.thread_mat("cotton", silk=L.get("silk", 0))
         self.wood = S.hoop_wood("wood", L.get("wood", "oak_veneer_01"), tuple(L.get("wood_tint", (1, .84, .64))))
         self.brass, self.steel = S.plain("brass", (.80, .56, .24), .26, 1, noise=.2), S.plain("steel", (.72, .73, .75), .2, 1, noise=.15)
+        self.gilt = S.plain("gilt", tuple(L.get("needle_rgb", (.86, .50, .13))), .22, 1)
         self.hole = S.plain("hole", tuple(.12 * c for c in film.colour(lc["rgb"])), .9)
         self.root = bpy.data.objects.new("work", None)
         bpy.context.collection.objects.link(self.root)
@@ -151,6 +153,11 @@ class Stage:
         for o in held:
             o.parent = self.root
         for p in st.get("props", []):
+            if "shots" in p and self.i not in p["shots"]:
+                continue
+            ends = [str(p.get(k, "")).split(":") for k in ("from", "to")] if p["kind"] == "line" else []
+            if any(e[0] in ("piece", "spool") and e[1] not in self.feeds for e in ends):   # its reel or word is not in this shot
+                continue
             self.prop(p)
         self.cam = S.Camera()
         self.light = [{**k, "t": film.t(k["t"])} for k in film.d.get("light", [])]
@@ -162,7 +169,7 @@ class Stage:
         back = p.get("side") == "back"
         near = self.shot.get("fine", False)
         name = p.get("id", f"piece{n}")
-        w = S.Sewn(name, st, self.cotton, self.cloth.z, m=13 if near else 9, k=9 if near else 6, back=back, fuzz=p.get("fuzz", self.look.get("fuzz", 3)), holes=self.hole if ("sew" in p or "pull" in p) else None)
+        w = S.Sewn(name, st, self.cotton, self.cloth.z, m=13 if near else 9, k=9 if near else 6, back=back, fuzz=p.get("fuzz", self.look.get("fuzz", 3)), holes=self.hole if ("sew" in p or "pull" in p) else None, dive=.7 if self.spread == (0, 0) else 2.4)
         order = [np.flatnonzero(st.lane == k) for k in range(int(st.lane.max()) + 1)]
         count = [len(o) for o in order]
         rank = np.zeros(len(st))
@@ -185,7 +192,7 @@ class Stage:
         lanes = np.linspace(0, len(order) - 1, want).round().astype(int) if want else []
         kit = {}
         for ln in dict.fromkeys(int(x) for x in lanes):
-            nd = S.needle(f"{name} needle{ln}", self.steel, p.get("needle_size", 4.2), .085 * p.get("needle_size", 4.2) / 4.2)
+            nd = S.needle(f"{name} needle{ln}", self.gilt, p.get("needle_size", 4.2), .085 * p.get("needle_size", 4.2) / 4.2)
             kit[ln] = (nd, S.Strand(f"{name} thread{ln}", self.cotton, rgb[ln], float(st.r.mean()) * .95, 60, 7))
             out += [nd, kit[ln][1].o]
         loose = {}
@@ -233,7 +240,8 @@ class Stage:
             if pulling.any() or ("pull" in p and t > film.t(p["pull"][0])):
                 hit = pulling[st.lane]
                 lift += hit * (3.4 * np.exp(-np.maximum(fr - rank, 0) / 5) + .5 * np.exp(-np.maximum(fr - rank, 0) / 22) * (1 + np.sin(rank * 1.7 + t * 40)))
-            w.draw(np.round(grow, 3), np.round(lift, 3))
+            was = core.sew_front(film, {k: v for k, v in p.items() if k != "pull"}, t, count)[0] if "pull" in p else q
+            w.draw(np.round(grow, 3), np.round(lift, 3), rank < (np.array(was) * count)[st.lane])
             for ln, (nd, strand) in kit.items():
                 on = t_on <= t <= t_off + .12 and q[ln] < 1 or (t_on <= t <= t_off + .12 and q[ln] >= 1 and t < t_off)
                 on = on and not (q[ln] >= 1)
@@ -247,6 +255,7 @@ class Stage:
                     if e[2] * sign < -.15:
                         e = np.array([*((a + e) / 2)[:2], -.15 * sign])
                     mid = (a + e) / 2 + np.array([.25, .15, (.55 if e[2] * sign > 0 else .7) * sign])
+                    strand.tint(st.rgb[order[ln][min(int(f[ln]), count[ln] - 1)]])
                     strand.draw(S.spline([a, a * .8 + mid * .2 + np.array([0, 0, .5 * sign]), mid, e], 60))
                 else:
                     strand.hide()
@@ -254,6 +263,7 @@ class Stage:
                 pt = np.asarray(p.get("pull_to", (9, 14, 12)), float)
                 t0, t1 = (film.t(x) for x in p["pull"])
                 if pulling[ln]:
+                    s.tint(rgb[ln] if "loose" in p else st.rgb[order[ln][min(int(f[ln]), count[ln] - 1)]])
                     s.draw(whip(spot(ln, f[ln]), pt, t, ln, 1.0, sign))
                 elif q[ln] <= 0 and t > t0 and core.sew_front(film, p, t - .2, count)[0][ln] > 0:   # the end flies away
                     ago = next(k for k in range(1, 9) if core.sew_front(film, p, t - k * .034, count)[0][ln] > 0 or k == 8)
@@ -275,7 +285,8 @@ class Stage:
         if k == "piece":
             spot, count, p = self.feeds[n]
             q = core.sew_front(self.f, p, t, count)[0]
-            return spot(0, 0 if r else q[0] * count[0])
+            k = int(r[0][4:]) if r and r[0].startswith("lane") else 0
+            return spot(k, 0 if r and r[0] == "start" else q[k] * count[k])
         m, top, wind = self.feeds[n]
         a = t * 14 if r else 2.2
         return np.array(m(t) @ Vector((wind * math.cos(a), wind * math.sin(a), top * .5)))
@@ -284,6 +295,8 @@ class Stage:
         k, film = p["kind"], self.f
         at = list(p.get("at", (0, 0)))
         z = at[2] if len(at) > 2 else self.table + .02
+        if len(at) == 2 and abs(at[0]) < self.spread[0] / 2 and abs(at[1]) < self.spread[1] / 2:   # it stands on the cloth, folds and all
+            z = float(self.cloth.z(at[0], at[1]).max()) + .03
         at = (at[0], at[1], z)
         keys = [{**q, "t": film.t(q["t"])} for q in p.get("keys", [])]
         base = {"at": at, "rot": p.get("rot", 0), "tilt": p.get("tilt", 0), "roll": p.get("roll", 0), "open": p.get("open", 0)}
@@ -329,11 +342,16 @@ class Stage:
             d = bpy.data.lights.new("flame", "POINT")
             d.energy, d.color, d.shadow_soft_size = p.get("power", 900), tuple(p.get("rgb", (1, .55, .2))), p.get("size", .8)
             o = bpy.data.objects.new("flame", d)
-            o.location = at
+            o.location = (at[0], at[1], at[2] + 1.6)
             bpy.context.collection.objects.link(o)
             a = np.linspace(0, 1, 14)
             fl = S.lathe("flame body", list(zip((.34 * np.sin(np.pi * a ** .62) * (1 - a * .35)).clip(.001), a * 1.7 - .6)), None, 18)
-            e = S.Nodes("flame").set(Base_Color=(0, 0, 0), Emission_Color=(1, .48, .12), Emission_Strength=p.get("glow", 14))
+            e = S.Nodes("flame").set(Base_Color=(0, 0, 0), Emission_Strength=p.get("glow", 3.2))
+            c, z = e.add("ShaderNodeTexCoord"), e.add("ShaderNodeSeparateXYZ")
+            e.t.links.new(c.outputs["Object"], z.inputs[0])
+            e.put(e.b, "Emission Color", e.mix((1, .16, .01), (1, .62, .16), e.math("MULTIPLY", e.math("ADD", z.outputs[2], .55), .75)))
+            wick = S.lathe("wick", [(.05, -.95), (.05, -.35), (0, -.33)], S.plain("wick", (.02, .015, .01), .9), 8)
+            wick.location = at
             fl.data.materials.append(e.m)
             fl.visible_shadow = fl.visible_diffuse = False
             if p.get("lamp", True):                                    # an oil lamp of clay under the flame
@@ -347,7 +365,7 @@ class Stage:
             side = -1 if p.get("side") == "back" else 1
             path = path * (side, 1, side) + (at[0] * side, at[1], 0)
             path[:, 2] += self.cloth.z(path[:, 0], path[:, 1])
-            s = S.Strand("tangle", self.cotton, film.colour(p["colour"]), p.get("r", .055), len(path), 7)
+            s = S.Strand("tangle", self.cotton, film.colour(p["colour"]), p.get("r", .055), len(path), 7, float(np.linalg.norm(np.diff(path, axis=0), axis=1).sum()))
             if p.get("held", True):
                 s.o.parent = self.root
             grow = [film.t(x) for x in p["grow"]] if "grow" in p else None
@@ -383,6 +401,7 @@ class Stage:
                 u = np.linspace(0, 1, n)
                 d = q[-1] - q[0]
                 side = np.array([-d[1], d[0], 0]) / (np.hypot(d[0], d[1]) + 1e-6)
+                q = q + (p.get("bow", .5 * sag) * np.sin(np.pi * u ** 1.3))[:, None] * side
                 for x in pluck:
                     if t > x:
                         q = q + (p.get("swing", .35) * math.exp(-5 * (t - x)) * math.sin(2 * math.pi * 9 * (t - x)) * np.sin(np.pi * u))[:, None] * side

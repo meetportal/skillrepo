@@ -103,7 +103,7 @@ def plain(name, rgb, rough=.5, metal=0.0, coat=0.0, noise=0.0):
     return n.m
 
 
-def scan(name, tex, scale=1.0, rot=0.0, tint=(1, 1, 1), sat=1.0, coat=0.0, bump=1.0):
+def scan(name, tex, scale=1.0, rot=0.0, tint=(1, 1, 1), sat=1.0, coat=0.0, bump=1.0, rough=None):
     """a scanned surface laid out by object position, `scale` cm per repeat"""
     n = Nodes(name)
     c = n.add("ShaderNodeTexCoord")
@@ -116,7 +116,7 @@ def scan(name, tex, scale=1.0, rot=0.0, tint=(1, 1, 1), sat=1.0, coat=0.0, bump=
         return x.outputs[0]
     h = n.add("ShaderNodeHueSaturation", None, Saturation=sat)
     n.put(h, "Color", t("diff", False))
-    n.set(Base_Color=n.mix(h.outputs[0], tint, 1.0, "MULTIPLY"), Roughness=t("rough", True), Coat_Weight=coat, Coat_Roughness=.25)
+    n.set(Base_Color=n.mix(h.outputs[0], tint, 1.0, "MULTIPLY"), Roughness=t("rough", True) if rough is None else rough, Coat_Weight=coat, Coat_Roughness=.25)
     nm = n.add("ShaderNodeNormalMap", None, Strength=bump)
     n.put(nm, "Color", t("nor", True))
     n.put(n.b, "Normal", nm.outputs[0])
@@ -251,7 +251,7 @@ class Cloth:
         self.dents = []
         nx, ny = int(size[0] / step) + 1, int(size[1] / step) + 1
         X, Y = np.meshgrid(np.linspace(-size[0] / 2, size[0] / 2, nx), np.linspace(-size[1] / 2, size[1] / 2, ny))
-        X = X + .25 * np.sin(Y * .31 + 1) * (np.abs(X) > size[0] / 2 - 1)
+        X = X + .30 * np.sin(Y * .31 + 1) * smooth((np.abs(X) - size[0] / 2 + 5) / 5)
         self.X, self.Y = X.ravel(), Y.ravel()
         i = np.arange(nx * ny).reshape(ny, nx)
         q = np.stack([i[:-1, :-1], i[:-1, 1:], i[1:, 1:], i[1:, :-1]], -1).reshape(-1, 4)
@@ -294,7 +294,8 @@ def lathe(name, prof, mat, n=64, link=True):
     a = np.linspace(0, 2 * np.pi, n, endpoint=False)
     v = np.array([(r * math.cos(t), r * math.sin(t), z) for r, z in prof for t in a])
     q = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(len(prof) - 1) for j in range(n)]
-    return mesh(name, v, q, mat, link=link)
+    uv = v[np.array(q).ravel()]                                      # grain runs across the top and down the sides
+    return mesh(name, v, q, mat, np.c_[uv[:, 1] * 6 + uv[:, 2] * 2, uv[:, 0] * 1.3 + uv[:, 2] * .2], link=link)
 
 
 def tube_mesh(pts, r, k=8):
@@ -384,7 +385,8 @@ def thread_mat(name, rough=.55, pitch=.30, attr=True, rgb=None, relief=.035, sil
 class Sewn:
     """all stitches of one piece as a single mesh, with pin holes and loose fibres. `draw(grow, lift)`: grown share and height factor per stitch"""
 
-    def __init__(self, name, st, mat, cloth_z, m=11, k=7, back=False, fuzz=3, holes=None):
+    def __init__(self, name, st, mat, cloth_z, m=11, k=7, back=False, fuzz=3, holes=None, dive=2.4):
+        self.dive = dive
         self.st, self.m, self.k, self.cz = st, m, k, cloth_z
         n = len(st)
         self.rng = np.random.default_rng(n)
@@ -414,7 +416,7 @@ class Sewn:
         if fuzz:
             c.append(np.repeat(np.c_[np.clip(st.rgb[self.fi] * 1.25 + .03, 0, 1), np.ones(self.nf)], 6, 0))
         col.data.foreach_set("color", np.vstack(c).astype(np.float32).ravel())
-        self.last, self.used = None, np.zeros(n, bool)
+        self.last = None
         self.h = None
         if holes:
             p = np.vstack([st.a, st.b])
@@ -431,7 +433,7 @@ class Sewn:
         side = np.c_[-d[:, 1], d[:, 0]] / ln
         xy = st.a[:, None] + d[:, None] * u[..., None] + side[:, None] * (self.bow[:, None] * (.014 + .05 * (np.maximum(lift, 1) - 1)[:, None]) * np.sin(np.pi * u) * np.minimum(ln, 1))[..., None]
         arch = 1 - np.abs(2 * u - 1) ** 3.0
-        z = arch * (st.h * lift)[:, None] + st.base[:, None] * smooth(arch * 2.2) - (1 - smooth(arch * 3.2)) * (st.r[:, None] * 2.4) + st.r[:, None] * .25
+        z = arch * (st.h * lift)[:, None] + st.base[:, None] * smooth(arch * 2.2) - (1 - smooth(arch * 3.2)) * (st.r[:, None] * self.dive) + st.r[:, None] * .25
         return np.dstack([xy, self.sign * z + self.cz(xy[..., 0], xy[..., 1])])
 
     def verts(self, grow, lift):
@@ -460,16 +462,17 @@ class Sewn:
             out.append(f.reshape(-1, 3))
         return np.vstack(out).astype(np.float32)
 
-    def draw(self, grow, lift):
-        key = (grow.tobytes(), lift.tobytes())
+    def draw(self, grow, lift, used=None):
+        """used: stitches that have been through the cloth by now, they leave pin holes. Never remembered from earlier frames, which another process may have rendered"""
+        key = (grow.tobytes(), lift.tobytes(), None if used is None else used.tobytes())
         if key == self.last:
             return
         self.last = key
         self.o.data.vertices.foreach_set("co", self.verts(grow, lift).ravel())
         self.o.data.update()
         if self.h:
-            self.used |= grow > .01
-            on = np.r_[self.used, self.used]
+            u = grow > .01 if used is None else used
+            on = np.r_[u, u]
             v = self.hc[:, None] + self.hd
             v[~on] = (0, 0, -.7 * self.sign)
             self.h.data.vertices.foreach_set("co", v.astype(np.float32).ravel())
@@ -479,11 +482,14 @@ class Sewn:
 class Strand:
     """one loose thread whose path changes every frame"""
 
-    def __init__(self, name, mat, rgb, r=.05, n=90, k=8):
+    def __init__(self, name, mat, rgb, r=.05, n=90, k=8, length=22):
         self.n, self.k, self.r = n, k, r
-        self.o = mesh(name, np.zeros((n * k, 3)), tube_quads(n, k), mat, tube_uv(n, k, 30))
+        self.o = mesh(name, np.zeros((n * k, 3)), tube_quads(n, k), mat, tube_uv(n, k, length))
         col = self.o.data.attributes.new("rgb", "FLOAT_COLOR", "POINT")
         col.data.foreach_set("color", np.tile((*rgb, 1), n * k).astype(np.float32))
+
+    def tint(self, rgb):
+        self.o.data.attributes["rgb"].data.foreach_set("color", np.tile((*rgb, 1), self.n * self.k).astype(np.float32))
 
     def draw(self, pts, r=None):
         p = np.asarray(pts, float)
@@ -511,9 +517,16 @@ def spool(name, rgb, mat_thread, wood, r=1.15, h=3.0, thread=.06, full=1.0, seed
     root = bpy.data.objects.new(name, None)
     bpy.context.collection.objects.link(root)
     f, c, t = r * 1.28, r * .34, .32
-    prof = [(c * .45, 0), (f * .94, 0), (f, .06), (f, t - .08), (f * .92, t), (r * .55, t + .14), (r * .55, t + h - .14), (f * .92, t + h), (f, t + h + .08), (f, 2 * t + h - .06), (f * .94, 2 * t + h), (c * .45, 2 * t + h), (c * .45, 0)]
+    def flange(z0, z1):                                               # doubled points keep the edges crisp
+        return [(f * .90, z0), (f * .95, z0 + .01), (f, z0 + .07), (f, z0 + .10), (f, z1 - .10), (f, z1 - .07), (f * .95, z1 - .01), (f * .90, z1)]
+    top = 2 * t + h
+    prof = [(c, 0)] + flange(0, t) + [(r * .56, t), (r * .55, t + .02), (r * .55, t + h - .02), (r * .56, t + h)] + flange(t + h, top) + [(c * 1.15, top), (c * 1.05, top - .02), (c, top - .10), (c, .1), (c, 0)]
     body = lathe(name + " reel", prof, wood)
     body.parent = root
+    paper, ink = plain("reel paper", (.72, .64, .48), .8), plain(f"reel ink {tuple(rgb)}", tuple(rgb), .7)
+    for k, (r0, r1, dz, m) in enumerate(((c * 1.5, f * .74, .012, paper), (f * .60, f * .68, .016, ink))):   # a paper label, no words on it
+        lb = lathe(name + f" label{k}", [(r0, top + dz), (r1, top + dz)], m, 48)
+        lb.parent = root
     rng = np.random.default_rng(seed)
     turns, rad = int((h - .1) / (thread * 1.7)), r * (.62 + .38 * full)
     for layer, (rr, tilt) in enumerate(((rad - thread, 0), (rad, .05))):
@@ -529,7 +542,7 @@ def spool(name, rgb, mat_thread, wood, r=1.15, h=3.0, thread=.06, full=1.0, seed
         a = w.data.attributes.new("rgb", "FLOAT_COLOR", "POINT")
         a.data.foreach_set("color", np.tile((*rgb, 1), n * 7).astype(np.float32))
         w.parent = root
-    root["top"] = 2 * t + h
+    root["top"] = top
     root["wind"] = rad
     return root
 

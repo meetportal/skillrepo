@@ -133,6 +133,7 @@ def sew_front(film, p, t, lanes):
             w = np.asarray(lanes, float) / sum(lanes)
             done = np.r_[0, np.cumsum(w[::-1])]                       # the last letter goes first, as one thread would
             r = np.clip((u - done[:-1]) / w[::-1], 0, 1)[::-1] if p.get("pull_how", "chain") == "chain" else np.full(n, u)
+            r = np.where(r > .9995, 1, r)
             pulling = (r > 0) & (r < 1)
             q = q * (1 - r)
     return q, pulling

@@ -20,9 +20,9 @@
   "sky": [0.16, 0.36, 0.55]
  },
  "look": {
-  "world": {"hdri": "artist_workshop", "strength": 0.42, "turn": 40, "sat": 0.6},
+  "world": {"hdri": "artist_workshop", "strength": 0.5, "turn": 40, "sat": 0.6},
   "lamps": [{"name": "window", "az": 152, "el": 33, "power": 5.0, "rgb": [1, 0.88, 0.72], "soft": 2.2, "panes": [17, 19, 2.4], "shift": [3, 4]}],
-  "table": {"tex": "american_walnut_veneer", "scale": 60, "rot": 90, "tint": [0.8, 0.62, 0.48]},
+  "table": {"tex": "oak_veneer_01", "scale": 52, "rot": 90, "tint": [0.92, 0.74, 0.56], "rough": 0.55},
   "cloth": {"rgb": "linen", "pitch": 0.07, "stripes": [["y", -15.6, 1.5, "navy"], ["y", -17.2, 0.35, "navy"], ["y", 15.9, 0.9, "navy"]]},
   "wood": "oak_veneer_01",
   "wood_tint": [1, 0.93, 0.8],
@@ -41,9 +41,9 @@
  "sets": {
   "pair": {
    "pieces": [
-    {"id": "top", "make": "envelope", "size": 10.6, "at": [0, 5.5], "colours": {"main": "cream", "flap": "ivory", "line": "navy", "seal": "mustard"}, "sew": [-1.6, 3.3], "needle": 1, "leaps": 2.4},
-    {"id": "bottom", "make": "envelope", "size": 10.6, "at": [0, -5.5], "colours": {"main": "cream", "flap": "ivory", "line": "navy", "seal": "mustard"}, "sew": [-1.6, 3.3], "needle": 1, "leaps": 2.4},
-    {"id": "same", "make": "word", "text": "SAME", "cap": 2.9, "at": [0, -1.45], "colour": "navy", "sew": [-0.5, 0.2], "stagger": 0.5, "shots": [0]}
+    {"id": "top", "make": "envelope", "size": 10.6, "at": [0, 5.5], "colours": {"main": "cream", "flap": "ivory", "line": "navy", "seal": "mustard"}, "sew": [-4.6, 3.2], "needle": 1, "leaps": 1.7, "needle_size": 5.2},
+    {"id": "bottom", "make": "envelope", "size": 10.6, "at": [0, -5.5], "colours": {"main": "cream", "flap": "ivory", "line": "navy", "seal": "mustard"}, "sew": [-4.6, 3.2], "needle": 1, "leaps": 1.7, "needle_size": 5.2},
+    {"id": "same", "make": "word", "text": "SAME", "cap": 2.9, "at": [0, -1.45], "colour": "navy", "sew": [-1.4, -0.1], "stagger": 0.5, "shots": [0]}
    ],
    "props": [{"kind": "spool", "id": "s1", "colour": "navy", "at": [-12.2, 9]}, {"kind": "spool", "id": "s2", "colour": "mustard", "at": [12.3, -10.5], "seed": 4}, {"kind": "pin", "colour": "coral", "at": [9.9, 11.8, -0.4], "tilt": 62, "rot": 30}, {"kind": "button", "colour": "mustard", "at": [-11.6, -12.6]}]
   },
@@ -51,10 +51,11 @@
    "pieces": [
     {"make": "envelope", "size": 10.6, "at": [0, 5.5], "colours": {"main": "cream", "flap": "ivory", "line": "navy", "seal": "mustard"}},
     {"make": "envelope", "size": 10.6, "at": [0, -5.5], "colours": {"main": "cream", "flap": "ivory", "line": "navy", "seal": "mustard"}},
-    {"id": "spam", "make": "word", "text": "SPAM", "cap": 3.75, "at": [0.1, 2.9], "rot": 6, "colour": "red", "messy": 0.7, "on": 0.35, "sew": ["w10-0.42", "w10+0.05"], "stagger": 0.6},
-    {"id": "reply", "make": "word", "text": "REPLY", "cap": 3.4, "at": [0, -7.3], "colour": "teal", "on": 0.35, "sew": ["w16-0.85", "w16+0.05"], "stagger": 0.7, "needle": 5, "needle_size": 3.4, "leaps": 4.5, "tall": 1.15},
-    {"make": "sprig", "size": 6.4, "at": [-6.0, -10.4], "rot": 14, "bend": -0.2, "colours": {"stem": "stem", "leaf": "leaf", "petal": "coral", "heart": "mustard"}, "sew": ["w14-0.3", "w16+0.45"]},
-    {"make": "sprig", "size": 6.4, "at": [6.0, -10.4], "rot": -14, "bend": 0.2, "seed": 5, "colours": {"stem": "stem", "leaf": "leaf", "petal": "coral", "heart": "mustard"}, "sew": ["w14-0.1", "w16+0.5"]}
+    {"id": "spam", "make": "word", "text": "SPAM", "cap": 3.6, "at": [0, 2.8], "rot": 6, "colour": "red", "messy": 0.7, "on": 0.22, "sew": ["w10-0.42", "w10+0.05"], "stagger": 0.6},
+    {"id": "reply", "make": "word", "text": "REPLY", "cap": 3.4, "at": [0, -7.3], "colour": "teal", "on": 0.22, "sew": ["w16-0.85", "w16+0.05"], "stagger": 0.7, "needle": 5, "needle_size": 3.4, "leaps": 4.5, "tall": 1.15},
+    {"make": "flower", "size": 2.4, "at": [-2.9, -10.75], "petals": 6, "seed": 0, "colours": {"petal": "coral", "heart": "mustard"}, "sew": ["w14", "w16+0.2"]},
+    {"make": "flower", "size": 2.4, "at": [0, -11.1], "petals": 6, "seed": 1, "colours": {"petal": "mustard", "heart": "coral"}, "sew": ["w14+0.15", "w16+0.35"]},
+    {"make": "flower", "size": 2.4, "at": [2.9, -10.75], "petals": 6, "seed": 2, "colours": {"petal": "coral", "heart": "mustard"}, "sew": ["w14+0.3", "w16+0.5"]}
    ],
    "props": [{"kind": "spool", "id": "s1", "colour": "red", "at": [-12.2, 9]}, {"kind": "spool", "id": "s2", "colour": "teal", "at": [12.3, -10.5], "seed": 4}, {"kind": "line", "colour": "red", "from": "spool:s1:x", "to": "piece:spam", "sag": 0.5, "show": ["w10-0.32", 99], "pluck": ["w10-0.3", "w10+0.12"]}]
   },
@@ -66,112 +67,173 @@
     {"make": "envelope", "size": 10.6, "at": [0, -5.5], "colours": {"main": "cream", "flap": "ivory", "line": "navy", "seal": "mustard"}, "fuzz": 1},
     {"make": "envelope", "size": 10.6, "at": [0, 5.5], "side": "back", "messy": 1.4, "colours": {"main": "cream", "line": "navy"}},
     {"make": "envelope", "size": 10.6, "at": [0, -5.5], "side": "back", "colours": {"main": "cream", "line": "navy", "seal": "teal"}},
-    {"make": "line", "side": "back", "colour": "teal", "points": [[-6.4, -10.3], [-3, -10.9], [0, -11.1], [3, -10.9], [6.4, -10.3]], "gap": 0.3, "stitch": 0.62}
+    {"id": "spam", "make": "word", "text": "SPAM", "cap": 3.6, "at": [0, 2.8], "rot": 6, "colour": "red", "messy": 0.7, "on": 0.22, "stagger": 0.6},
+    {"id": "reply", "make": "word", "text": "REPLY", "cap": 3.4, "at": [0, -7.3], "colour": "teal", "on": 0.22, "stagger": 0.7, "needle_size": 3.4, "leaps": 4.5, "tall": 1.15},
+    {"make": "line", "side": "back", "colour": "teal", "points": [[4.3, -9.9], [2.4, -10.7], [0, -10.9], [-2.4, -10.7], [-4.3, -9.9]], "gap": 0.3, "stitch": 0.62}
    ],
    "props": [
     {"kind": "tangle", "colour": "red", "side": "back", "at": [0, 5.4], "w": 11.5, "h": 7.0, "turns": 40, "lift": 1.7, "seed": 3, "r": 0.06},
     {"kind": "tangle", "colour": "darkred", "side": "back", "at": [1.2, 5.0], "w": 6.5, "h": 4.6, "turns": 24, "lift": 2.0, "seed": 9, "r": 0.06},
-    {"kind": "spool", "id": "a", "colour": "red", "at": [-10.5, 13]},
-    {"kind": "spool", "id": "b", "colour": "teal", "at": [11, -13], "seed": 3},
-    {"kind": "tape", "colour": "mustard", "points": [[-16, -20], [-9, -14], [-12, -6], [-17, 0]]}
+    {"kind": "tape", "colour": "mustard", "points": [[-16, -20], [-9, -14], [-12, -6], [-17, 0]]},
+    {"kind": "spool", "id": "a", "colour": "red", "at": [-8.6, 12.4], "r": 1.5, "h": 3.6},
+    {"kind": "spool", "id": "b", "colour": "teal", "at": [9.4, -9.4], "r": 1.5, "h": 3.6, "seed": 3},
+    {"kind": "line", "colour": "red", "from": "spool:a:x", "to": [-3.4, 6.8, -0.4], "sag": 0.2, "r": 0.07, "over": false, "show": ["w25", 99], "pluck": ["w26", "w29"]},
+    {"kind": "line", "colour": "teal", "from": "spool:b:x", "to": [4.3, -9.9, -0.7], "sag": 0.2, "r": 0.07, "over": false, "show": ["w25", 99], "pluck": ["w26+0.1"]}
    ]
   },
   "company": {
    "pieces": [
-    {"make": "house", "size": 7.4, "at": [0, 8.3], "colours": {"main": "cream", "roof": "sky", "door": "navy", "line": "navy"}},
-    {"make": "word", "text": "COMPANY", "cap": 2.2, "weight": 0.21, "at": [0, 0.7], "colour": "navy", "sew": ["w32-0.65", "w32+0.05"], "stagger": 0.6, "tall": 1.45},
+    {"make": "house", "size": 6.6, "at": [0, 8.7], "colours": {"main": "cream", "roof": "sky", "door": "navy", "line": "navy"}},
+    {"make": "word", "text": "COMPANY", "cap": 2.2, "weight": 0.21, "at": [0, 0.9], "colour": "navy", "sew": ["w32-0.65", "w32+0.05"], "stagger": 0.6, "tall": 1.45},
     {"make": "word", "text": "DOMAIN", "cap": 2.75, "weight": 0.21, "at": [0, -3.2], "colour": "navy", "sew": ["w33-0.5", "w33+0.05"], "stagger": 0.6, "tall": 1.2},
-    {"make": "person", "size": 3.9, "at": [-4.5, -7.0], "colours": {"main": "coral", "skin": "skin", "line": "navy"}, "sew": ["w34+0.05", "w37+0.1"]},
-    {"make": "person", "size": 3.9, "at": [0, -7.8], "colours": {"main": "mustard", "skin": "skin", "line": "navy"}, "sew": ["w36", "w38"]},
-    {"make": "person", "size": 3.9, "at": [4.5, -7.0], "colours": {"main": "sky", "skin": "skin", "line": "navy"}, "sew": ["w37", "w39-0.05"]},
-    {"id": "one", "make": "line", "colour": "red", "thread": 0.1, "stitch": 0.55, "gap": 0.12, "points": [[-1.2, 12.0], [-5.2, 9.4], [-6.4, 5.0], [-7.6, 0], [-7.0, -4.2], [-4.6, -9.6], [0, -10.6], [4.6, -9.6], [7.0, -4.2], [7.6, 0], [6.4, 5.0], [5.2, 9.4], [1.2, 12.0]], "sew": ["w33+0.1", "w39+0.2"], "needle": 1, "leaps": 4}
+    {"make": "person", "size": 3.3, "at": [-3.9, -6.7], "colours": {"main": "coral", "skin": "skin", "line": "navy"}, "sew": ["w34+0.05", "w37+0.1"]},
+    {"make": "person", "size": 3.3, "at": [0, -7.4], "colours": {"main": "mustard", "skin": "skin", "line": "navy"}, "sew": ["w36", "w38"]},
+    {"make": "person", "size": 3.3, "at": [3.9, -6.7], "colours": {"main": "sky", "skin": "skin", "line": "navy"}, "sew": ["w37", "w39-0.05"]},
+    {
+     "id": "one",
+     "make": "line",
+     "colour": "red",
+     "thread": 0.1,
+     "stitch": 0.55,
+     "gap": 0.12,
+     "points": [
+      [-1.92, 11.45],
+      [-3.73, 10.42],
+      [-5.32, 8.77],
+      [-6.59, 6.6],
+      [-7.47, 4.04],
+      [-7.91, 1.23],
+      [-7.87, -1.64],
+      [-7.37, -4.42],
+      [-6.43, -6.94],
+      [-5.11, -9.04],
+      [-3.49, -10.61],
+      [-1.65, -11.54],
+      [0.28, -11.79],
+      [2.19, -11.34],
+      [3.98, -10.22],
+      [5.52, -8.49],
+      [6.74, -6.25],
+      [7.56, -3.65],
+      [7.93, -0.82],
+      [7.83, 2.05],
+      [7.26, 4.8],
+      [6.26, 7.26],
+      [4.89, 9.3],
+      [3.23, 10.78]
+     ],
+     "sew": ["w33+0.1", "w39+0.2"],
+     "needle": 1,
+     "leaps": 4
+    }
    ],
    "props": [{"kind": "spool", "id": "r", "colour": "red", "at": [-11.8, 10.5]}, {"kind": "spool", "id": "n", "colour": "navy", "at": [12, 3], "seed": 8}, {"kind": "button", "colour": "navy", "at": [11.4, -11]}]
   },
   "own": {
    "cloth": {"rx": 9.6, "ry": 9.0, "size": [31, 30], "stripes": [["y", -11.2, 1.4, "navy"], ["y", -12.7, 0.35, "navy"]]},
    "pieces": [
-    {"id": "own", "make": "word", "text": "OWN", "cap": 5.0, "at": [0, -2.0], "colour": "teal", "thread": 0.09, "sew": ["w42-0.1", "w44+0.05"], "stagger": 0.55, "needle": 3, "leaps": 3.6},
+    {"id": "own", "make": "word", "text": "OWN", "cap": 5.0, "at": [0, -2.0], "colour": "teal", "thread": 0.09, "sew": ["w40-0.2", "w44+0.05"], "stagger": 0.55, "needle": 3, "leaps": 3.6},
     {"make": "line", "colour": "deepteal", "points": [[-6.8, -3.9], [0, -4.4], [6.8, -3.9]], "gap": 0.3, "stitch": 0.6, "sew": ["w45", "w46+0.4"], "needle": 1}
    ],
    "props": [{"kind": "spool", "id": "t", "colour": "teal", "at": [4.6, -11.6, 0.0], "r": 1.7, "h": 4.0, "spin": ["w40", "w46+0.5"], "turns": 5}, {"kind": "line", "colour": "teal", "from": "spool:t:x", "to": "piece:own", "sag": 0.35, "pluck": ["w42", "w44"]}, {"kind": "spool", "id": "far", "colour": "red", "at": [-9, 17.5]}]
   },
   "slow": {
    "cloth": {"rx": 9.6, "ry": 9.0, "size": [31, 30], "stripes": [["y", -11.2, 1.4, "navy"], ["y", -12.7, 0.35, "navy"]]},
-   "pieces": [{"id": "slow", "make": "word", "text": "SLOW", "cap": 3.1, "at": [0, -1.9], "colour": "teal", "thread": 0.075, "lanes": "one", "sew": ["w46+0.1", "w49+0.75"], "needle": 1, "needle_size": 3.8, "leaps": 1.8, "stagger": 0, "tall": 1.25}],
+   "pieces": [{"id": "slow", "make": "word", "text": "SLOW", "cap": 3.1, "at": [0, -1.9], "colour": "teal", "thread": 0.075, "lanes": "one", "sew": ["w46+0.1", "w49+0.45"], "needle": 1, "needle_size": 3.8, "leaps": 1.8, "stagger": 0, "tall": 1.25}],
    "props": [{"kind": "spool", "id": "t", "colour": "teal", "at": [7.6, 13]}, {"kind": "spool", "id": "u", "colour": "mustard", "at": [2.5, 15], "seed": 3}]
   },
   "pace": {
    "cloth": {"rx": 8.7, "ry": 12.6},
    "pieces": [
-    {"make": "line", "colour": "teal", "thread": 0.1, "points": [[0, -14], [0, 13]], "gap": 0.35, "stitch": 0.7, "sew": ["w50-0.4", "w54+0.5"]},
     {"make": "envelope", "size": 5.6, "at": [0, -8.0], "colours": {"main": "cream", "flap": "ivory", "line": "deepteal", "seal": "teal"}, "sew": ["w49", "w50+0.1"], "needle": 1},
     {"make": "envelope", "size": 5.6, "at": [0, -2.2], "colours": {"main": "cream", "flap": "ivory", "line": "deepteal", "seal": "teal"}, "sew": ["w50+0.05", "w52"], "needle": 1},
     {"make": "envelope", "size": 5.6, "at": [0, 3.6], "colours": {"main": "cream", "flap": "ivory", "line": "deepteal", "seal": "teal"}, "sew": ["w52-0.05", "w54-0.1"], "needle": 1},
-    {"make": "envelope", "size": 5.6, "at": [0, 9.4], "colours": {"main": "cream", "flap": "ivory", "line": "deepteal", "seal": "teal"}, "sew": ["w53+0.15", "w54+0.55"], "needle": 1}
+    {"make": "envelope", "size": 5.6, "at": [0, 9.4], "colours": {"main": "cream", "flap": "ivory", "line": "deepteal", "seal": "teal"}, "sew": ["w53+0.15", "w54+0.55"], "needle": 1},
+    {"make": "line", "colour": "teal", "thread": 0.09, "points": [[0, -13.6], [0, -10.1]], "gap": 0.35, "stitch": 0.7, "sew": [1, 2]},
+    {"make": "line", "colour": "teal", "thread": 0.09, "points": [[0, -5.9], [0, -4.3]], "gap": 0.35, "stitch": 0.7, "sew": ["w50-0.1", "w50+0.2"]},
+    {"make": "line", "colour": "teal", "thread": 0.09, "points": [[0, -0.1], [0, 1.5]], "gap": 0.35, "stitch": 0.7, "sew": ["w51", "w52"]},
+    {"make": "line", "colour": "teal", "thread": 0.09, "points": [[0, 5.7], [0, 7.3]], "gap": 0.35, "stitch": 0.7, "sew": ["w53-0.1", "w53+0.25"]}
    ],
    "props": [{"kind": "spool", "id": "t", "colour": "teal", "at": [-12, 4]}, {"kind": "tape", "colour": "mustard", "points": [[10.6, -18], [11.4, -6], [10.8, 5], [12, 18]]}]
   },
   "snag": {
    "pieces": [
     {"make": "house", "size": 8.6, "at": [0, 6.9], "colours": {"main": "cream", "roof": "sky", "door": "navy", "line": "navy"}},
-    {"id": "sending", "make": "word", "text": "SENDING", "cap": 2.55, "at": [0, -5.0], "colour": "teal", "lanes": "letters", "pull": ["w57+0.05", "w59+0.55"], "pull_to": [10, -22, 13], "tall": 1.5},
+    {"id": "sending", "make": "word", "text": "SENDING", "cap": 2.45, "at": [0, -5.0], "colour": "teal", "lanes": "letters", "pull": ["w58", "w59+0.5"], "pull_to": [10, -22, 13], "tall": 1.5, "shots": [11], "track": 0.17},
     {"id": "safe", "make": "word", "text": "SAFE", "cap": 4.1, "at": [0, -5.0], "colour": "navy", "sew": ["w62-0.3", "w63+0.05"], "stagger": 0.5, "needle": 4, "leaps": 4.2},
     {"make": "line", "colour": "mustard", "thread": 0.1, "points": [[-6.0, 0.6], [-6.4, 6], [-4.4, 10.8], [0, 12.0], [4.4, 10.8], [6.4, 6], [6.0, 0.6]], "gap": 0.2, "stitch": 0.5, "sew": ["w61", "w64+0.1"], "needle": 1}
    ],
-   "props": [{"kind": "spool", "id": "n", "colour": "navy", "at": [-12, 8]}, {"kind": "spool", "id": "t", "colour": "teal", "at": [11.8, -9.6]}, {"kind": "pin", "colour": "navy", "at": [-9.6, -12, -0.4], "tilt": 60, "rot": -40}]
+   "props": [
+    {"kind": "spool", "id": "n", "colour": "navy", "at": [-12, 8]},
+    {"kind": "spool", "id": "t", "colour": "teal", "at": [11.8, -9.6]},
+    {"kind": "pin", "colour": "navy", "at": [-9.6, -12, -0.4], "tilt": 60, "rot": -40},
+    {"kind": "tangle", "colour": "red", "at": [4.6, -3.4], "w": 6.5, "h": 5.0, "turns": 26, "lift": 1.5, "seed": 6, "r": 0.06, "grow": ["w56", "w58"], "shots": [11]},
+    {"kind": "line", "colour": "red", "from": [13, 1, 6], "to": [6.0, -2.6, 0.8], "sag": 0.6, "r": 0.06, "show": ["w56-0.1", "w60"], "pluck": ["w57", "w58"], "shots": [11]}
+   ]
   },
   "brand": {
    "cloth": {"rx": 9.4, "ry": 8.0, "size": [31, 28], "stripes": [["y", -11.2, 1.4, "navy"], ["y", -12.7, 0.35, "navy"]]},
    "pieces": [
-    {"id": "brand", "make": "word", "text": "MAILINFRA", "cap": 2.2, "at": [0, -1.7], "colour": "teal", "thread": 0.08, "sew": ["w65-0.1", "w66+0.5"], "stagger": 0.25, "needle": true, "needle_size": 3.4, "leaps": 4.4, "tall": 1.55},
-    {"make": "sprig", "size": 5.4, "at": [-0.4, -4.4], "rot": 78, "bend": 0.25, "colours": {"stem": "stem", "leaf": "leaf", "petal": "coral", "heart": "mustard"}, "sew": ["w67", "w72"]},
-    {"make": "sprig", "size": 5.4, "at": [0.4, -4.4], "rot": -78, "bend": -0.25, "seed": 4, "colours": {"stem": "stem", "leaf": "leaf", "petal": "coral", "heart": "mustard"}, "sew": ["w67", "w72"]}
+    {"id": "brand", "make": "word", "text": "MAILINFRA", "cap": 2.1, "at": [0, -1.1], "colour": "teal", "thread": 0.08, "sew": ["w65-0.1", "w66+0.5"], "stagger": 0.25, "needle": true, "needle_size": 3.4, "leaps": 4.4, "tall": 1.55, "track": 0.14},
+    {"make": "sprig", "size": 4.6, "at": [-0.4, -5.2], "rot": 82, "bend": 0.12, "colours": {"stem": "stem", "leaf": "leaf", "petal": "coral", "heart": "mustard"}, "sew": ["w67", "w72"]},
+    {"make": "sprig", "size": 4.6, "at": [0.4, -5.2], "rot": -82, "bend": -0.12, "seed": 4, "colours": {"stem": "stem", "leaf": "leaf", "petal": "coral", "heart": "mustard"}, "sew": ["w67", "w72"]}
    ],
    "props": [
-    {"kind": "spool", "id": "a", "colour": "teal", "at": [-8.2, 11.6], "spin": ["w65", "w68"]},
-    {"kind": "spool", "id": "b", "colour": "mustard", "at": [-4.1, 12.2], "spin": ["w65", "w68"], "seed": 2},
-    {"kind": "spool", "id": "c", "colour": "sky", "at": [0, 12.4], "spin": ["w65", "w68"], "seed": 3},
-    {"kind": "spool", "id": "d", "colour": "coral", "at": [4.1, 12.2], "spin": ["w65", "w68"], "seed": 4},
-    {"kind": "spool", "id": "e", "colour": "deepteal", "at": [8.2, 11.6], "spin": ["w65", "w68"], "seed": 5}
+    {"kind": "spool", "id": "a", "colour": "teal", "at": [-8.0, 11.4], "spin": ["w65", "w68"], "r": 1.2, "h": 3.0, "full": 1},
+    {"kind": "spool", "id": "b", "colour": "mustard", "at": [-4.4, 12.6], "spin": ["w65", "w68"], "seed": 2, "r": 1.0, "h": 2.5, "full": 0.7},
+    {"kind": "spool", "id": "c", "colour": "sky", "at": [-0.3, 11.9], "spin": ["w65", "w68"], "seed": 3, "r": 1.35, "h": 3.4, "full": 1},
+    {"kind": "spool", "id": "d", "colour": "coral", "at": [4.0, 12.8], "spin": ["w65", "w68"], "seed": 4, "r": 1.05, "h": 3.0, "full": 0.85},
+    {"kind": "spool", "id": "e", "colour": "deepteal", "at": [7.9, 11.5], "spin": ["w65", "w68"], "seed": 5, "r": 1.3, "h": 2.6, "full": 0.95},
+    {"kind": "line", "colour": "teal", "from": "spool:a:x", "to": [-6.2, 2.35, 0.12], "sag": 0.5, "r": 0.045, "pluck": ["w66", "w67"]},
+    {"kind": "line", "colour": "mustard", "from": "spool:b:x", "to": [-3.2, 2.35, 0.12], "sag": 0.5, "r": 0.045, "pluck": ["w66", "w67"]},
+    {"kind": "line", "colour": "sky", "from": "spool:c:x", "to": [0, 2.35, 0.12], "sag": 0.5, "r": 0.045, "pluck": ["w66", "w67"]},
+    {"kind": "line", "colour": "coral", "from": "spool:d:x", "to": [3.2, 2.35, 0.12], "sag": 0.5, "r": 0.045, "pluck": ["w66", "w67"]},
+    {"kind": "line", "colour": "deepteal", "from": "spool:e:x", "to": [6.2, 2.35, 0.12], "sag": 0.5, "r": 0.045, "pluck": ["w66", "w67"]}
    ]
   },
   "offer": {
    "pieces": [
     {"make": "word", "text": "START", "cap": 3.1, "at": [0, 4.7], "colour": "navy", "sew": ["w74-0.5", "w74+0.05"], "stagger": 0.5},
     {"make": "word", "text": "FREE", "cap": 4.2, "at": [0, -0.4], "colour": "coral", "thread": 0.09, "sew": ["w75-0.4", "w75+0.05"], "stagger": 0.5},
-    {"make": "word", "text": "mailinfra.co", "cap": 2.05, "weight": 0.18, "at": [0, -4.9], "colour": "teal", "thread": 0.07, "sew": ["w77-0.2", "w77+0.7"], "stagger": 0.7, "needle": 4, "needle_size": 3.0, "leaps": 4.5, "tall": 1.3},
+    {"make": "word", "text": "mailinfra.co", "cap": 1.95, "weight": 0.18, "at": [0, -4.9], "colour": "teal", "thread": 0.07, "sew": ["w77-0.2", "w77+0.7"], "stagger": 0.7, "needle": 4, "needle_size": 3.0, "leaps": 4.5, "tall": 1.35, "track": 0.15},
     {"id": "under", "make": "line", "style": "satin", "width": 0.34, "colour": "mustard", "points": [[-6.6, -6.0], [-3, -6.3], [0, -6.15], [3, -6.3], [6.6, -6.0]], "sew": ["w78", "w83-0.1"], "needle": 1, "leaps": 2.6},
     {"make": "tick", "size": 3.6, "at": [0, -8.7], "colour": "teal", "sew": ["w82", "w83+0.12"]},
-    {"make": "sprig", "size": 7.0, "at": [-3.0, -10.0], "rot": 62, "bend": -0.3, "colours": {"stem": "stem", "leaf": "leaf", "petal": "coral", "heart": "mustard"}, "sew": ["w79", 34.9], "needle": 1},
-    {"make": "sprig", "size": 7.0, "at": [3.0, -10.0], "rot": -62, "bend": 0.3, "seed": 7, "colours": {"stem": "stem", "leaf": "leaf", "petal": "coral", "heart": "mustard"}, "sew": ["w79+0.2", 35.1], "needle": 1},
     {"make": "flower", "size": 3.0, "at": [0, 10.0], "colours": {"petal": "coral", "heart": "mustard"}, "sew": ["w80", "w83"]},
     {"make": "leaf_pair", "size": 3.2, "at": [0, 10.0], "colours": {"leaf": "leaf", "stem": "stem"}, "sew": ["w79", "w81"]}
    ],
-   "props": [{"kind": "spool", "id": "t", "colour": "teal", "at": [-11.8, 6.5], "spin": ["w77", "w83"], "turns": 3}, {"kind": "spool", "id": "c", "colour": "coral", "at": [12, -4], "seed": 6}, {"kind": "button", "colour": "teal", "at": [11.4, 10]}, {"kind": "button", "colour": "mustard", "at": [-11.6, -9.5]}]
+   "props": [
+    {"kind": "spool", "id": "t", "colour": "teal", "at": [-11.8, 6.5], "spin": ["w77", "w83"], "turns": 3},
+    {"kind": "button", "colour": "teal", "at": [11.4, 10]},
+    {"kind": "button", "colour": "mustard", "at": [-11.6, -9.5]},
+    {"kind": "spool", "id": "m", "colour": "mustard", "at": [7.4, -14.6], "r": 1.4, "h": 3.2, "seed": 7, "spin": ["w78", "w83"]},
+    {"kind": "line", "colour": "mustard", "from": "spool:m:x", "to": [6.5, -6.0, 0.15], "sag": 0.1, "r": 0.055, "show": ["w83-0.1", 99], "cut": 34.05, "cut_at": 0.6, "pluck": ["w83"]},
+    {"kind": "shears", "size": 0.75, "shots": [15], "keys": [{"t": "w81", "at": [18, -18, 2.4], "rot": 52, "open": 30}, {"t": 33.72, "at": [11.9, -13.1, 1.4], "rot": 52, "open": 31}, {"t": 33.96, "open": 31}, {"t": 34.05, "at": [11.6, -12.9, 1.4], "rot": 52, "open": 3}, {"t": 34.7, "at": [12.5, -13.6, 1.6], "rot": 50, "open": 12}]},
+    {"kind": "spool", "id": "c", "colour": "coral", "at": [3.4, -7.4], "r": 1.6, "h": 3.6, "seed": 6, "spin": ["w74", "w76"], "turns": 3, "shots": [14]},
+    {"kind": "line", "colour": "coral", "from": "spool:c:x", "to": [4.6, -0.2, 0.2], "sag": 0.2, "r": 0.06, "pluck": ["w75"], "shots": [14]}
+   ]
   }
  },
  "shots": [
-  {"set": "pair", "from": 0, "what": "hook: two equal envelopes sewn at the same time", "cam": [{"at": [0, -1.2], "across": 19.5, "el": 82, "fstop": 6}, {"at": [0, -0.9], "across": 17.2, "el": 78, "fstop": 6}]},
+  {"set": "pair", "from": 0, "what": "hook: two equal envelopes sewn at the same time", "cam": [{"at": [0, -2.0], "across": 20.2, "az": -7, "el": 70, "fstop": 5}, {"at": [0, -1.6], "across": 17.6, "az": -2, "el": 76, "fstop": 5.5}]},
   {"set": "pair", "from": "w2-0.08", "what": "same list, close on the first", "fine": true, "cam": [{"at": [0.6, 4.6, 0.3], "across": 9.8, "az": -30, "el": 36, "fstop": 2.8, "lens": 85}, {"at": [0.2, 5.0, 0.3], "across": 9.0, "az": -20, "el": 40, "fstop": 2.8, "lens": 85}]},
   {"set": "pair", "from": "w4-0.08", "what": "same minute, the twin of the shot before", "fine": true, "cam": [{"at": [-0.6, -6.4, 0.3], "across": 9.8, "az": 30, "el": 36, "fstop": 2.8, "lens": 85}, {"at": [-0.2, -6.0, 0.3], "across": 9.0, "az": 20, "el": 40, "fstop": 2.8, "lens": 85}]},
   {"set": "verdict", "from": "w6-0.05", "what": "SPAM hammered across", "kick": ["w10+0.12"], "cam": [{"at": [0.1, 3.2], "across": 18, "az": -8, "el": 62, "fstop": 5}, {"at": [0.1, 2.9], "across": 16.2, "az": -4, "el": 66, "fstop": 5}]},
   {"set": "verdict", "from": "w11-0.03", "what": "REPLY in teal, flowers open", "cam": [{"at": [0, -6.4], "across": 17.4, "az": 9, "el": 50, "fstop": 4.5}, {"at": [0, -7.0], "across": 17.0, "az": 3, "el": 64, "fstop": 5}]},
-  {"set": "flip", "from": "w17-0.12", "what": "signature: the hoop turns over and shows the back", "ease": "soft", "cam": [{"at": [0, -1.6], "across": 21.5, "az": 0, "el": 74}, {"at": [0, -1.2], "across": 20.0, "az": 0, "el": 78}]},
+  {"set": "flip", "from": "w17-0.12", "what": "signature: the hoop turns over and shows the back", "cam": [{"at": [0, -1.6], "across": 18.2, "az": -12, "el": 62, "fstop": 5}, {"at": [0, -1.5], "across": 20.8, "az": -2, "el": 75, "fstop": 6, "t": "w22"}, {"at": [0, -1.2], "across": 19.6, "az": 2, "el": 79, "fstop": 6}]},
   {"set": "flip", "from": "w28-0.1", "what": "the knot behind the top one", "fine": true, "cam": [{"at": [-1.2, 4.0, -0.4], "across": 11.5, "az": -34, "el": 40, "fstop": 3.2, "lens": 85}, {"at": [0.6, 4.4, -0.4], "across": 9.5, "az": -22, "el": 44, "fstop": 3.2, "lens": 85}]},
-  {"set": "company", "from": "w31-0.12", "what": "one thread holds the whole company", "cam": [{"at": [0, -0.4], "across": 17.4, "az": 8, "el": 54, "fstop": 4.5}, {"at": [0, -1.6], "across": 17.4, "az": 4, "el": 62, "fstop": 5, "t": "w34"}, {"at": [0, -2.2], "across": 20, "az": 0, "el": 76, "fstop": 5}]},
+  {"set": "company", "from": "w31-0.12", "what": "one thread holds the whole company", "cam": [{"at": [0, -0.4], "across": 17.2, "az": 12, "el": 50, "fstop": 4}, {"at": [0, -1.4], "across": 17.6, "az": 2, "el": 60, "fstop": 5, "t": "w34"}, {"at": [0, -2.4], "across": 19.4, "az": -10, "el": 66, "fstop": 5}]},
   {"set": "own", "from": "w40-0.08", "what": "its own spool, its own thread", "cam": [{"at": [0.6, -2.4, 0], "across": 18.0, "az": 22, "el": 34, "fstop": 4}, {"at": [0.2, -2.0, 0], "across": 16.6, "az": 8, "el": 42, "fstop": 4.5}]},
   {"set": "slow", "from": "w47-0.1", "what": "one needle, slowly", "fine": true, "cam": [{"at": [0, -1.4, 0.4], "across": 13.8, "az": -20, "el": 32, "fstop": 3, "lens": 85}, {"at": [0, -1.4, 0.4], "across": 12.8, "az": -10, "el": 38, "fstop": 3.2, "lens": 85}]},
   {"set": "pace", "from": "w50-0.06", "what": "an even pace, the camera rides along", "cam": [{"at": [0, -7.0], "across": 11.5, "az": 24, "el": 46, "fstop": 4}, {"at": [0, 4.6], "across": 12.5, "az": 24, "el": 50, "fstop": 4}]},
-  {"set": "snag", "from": "w55-0.1", "what": "the sending thread is torn out", "fine": true, "kick": ["w57+0.06"], "cam": [{"at": [0, -4.0, 0.3], "across": 17.4, "az": -13, "el": 42, "fstop": 4, "lens": 60}, {"at": [0, -3.8, 0.3], "across": 16.6, "az": -6, "el": 48, "fstop": 4, "lens": 60}]},
-  {"set": "snag", "from": "w60-0.1", "what": "the real domain never felt it", "cam": [{"at": [0, 0.8], "across": 16.6, "az": 12, "el": 58, "fstop": 5}, {"at": [0, -0.8], "across": 18.6, "az": 0, "el": 80, "fstop": 6}]},
+  {"set": "snag", "from": "w55-0.1", "what": "the sending thread is torn out", "fine": true, "kick": ["w57", "w58+0.05"], "cam": [{"at": [0, -4.0, 0.3], "across": 17.4, "az": -13, "el": 42, "fstop": 4, "lens": 60}, {"at": [0, -3.8, 0.3], "across": 16.6, "az": -6, "el": 48, "fstop": 4, "lens": 60}]},
+  {"set": "snag", "from": "w60-0.1", "what": "the real domain never felt it", "cam": [{"at": [0, 1.0], "across": 16.4, "az": 14, "el": 52, "fstop": 4.5}, {"at": [0, -0.8], "across": 17.8, "az": 5, "el": 66, "fstop": 5}]},
   {"set": "brand", "from": "w66-0.1", "what": "nine needles at once", "cam": [{"at": [0, -0.8], "across": 18.6, "az": -9, "el": 42, "fstop": 4.5}, {"at": [0, -1.0], "across": 17.4, "az": 2, "el": 56, "fstop": 5}]},
-  {"set": "offer", "from": "w74-0.1", "what": "START FREE", "cam": [{"at": [0, 1.6], "across": 16.4, "az": 9, "el": 48, "fstop": 4}, {"at": [0, 1.4], "across": 15.8, "az": 5, "el": 54, "fstop": 4}]},
+  {"set": "offer", "from": "w74-0.1", "what": "START FREE", "cam": [{"at": [0, 0.2], "across": 16.6, "az": 12, "el": 40, "fstop": 3.6}, {"at": [0, 0.0], "across": 15.8, "az": 7, "el": 45, "fstop": 3.6}]},
   {
    "set": "offer",
    "from": "w76+0.05",
    "what": "the address, then the whole hoop in flower",
-   "cam": [{"at": [0, -5.0], "across": 15.8, "az": -12, "el": 56, "fstop": 5}, {"t": "w78+0.2", "at": [0, -4.4], "across": 16.6, "az": -5, "el": 68, "fstop": 5}, {"t": "w83", "at": [0, -1.6], "across": 19.6, "az": 0, "el": 80, "fstop": 6}, {"at": [0, -1.5], "across": 19.2, "az": 1, "el": 80, "fstop": 6}]
+   "cam": [{"at": [-0.4, -3.4], "across": 16.8, "az": -12, "el": 54, "fstop": 4.5}, {"at": [0, -3.0], "across": 17.4, "az": -7, "el": 62, "fstop": 5, "t": "w79"}, {"at": [0, -2.9], "across": 19.2, "az": 5, "el": 70, "fstop": 5, "t": "w83"}, {"at": [0.2, -2.9], "across": 18.6, "az": 8, "el": 68, "fstop": 5}]
   }
  ],
  "music": {"bpm": 100, "root": 146.83, "light": "major", "dark": "minor", "kit": "hoop", "db": -7, "seed": 5, "mood": [{"t": 0, "to": "warm"}, {"t": "w9", "to": "still"}, {"t": "w11", "to": "warm"}, {"t": "w17", "to": "tense"}, {"t": "w39e", "to": "warm"}, {"t": "w57", "to": "still"}, {"t": "w60", "to": "warm"}], "end": "w83"}
