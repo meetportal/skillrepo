@@ -1,0 +1,11 @@
+[
+ {"id": "freeze", "from": 0, "to": 166, "what": "A paper-plane email in airmail livery dives over a dusk city toward a glowing red SPAM drain on a rooftop; on the first word time stops with a white flash and a punch, the HUD reads PAUSED, frozen motion streaks, floating dust motes and a chromatic fringe hang around the plane."},
+ {"id": "orbit", "from": 167, "to": 347, "what": "The camera walks around the frozen plane in a faked parallax orbit, rooftops and skyline sliding at different speeds; three annotation cards pin to the plane: Subject, Kind words, Typos none found."},
+ {"id": "behind", "from": 348, "to": 624, "what": "The camera slides back to reveal a frozen convoy of smaller planes in the same livery, tagged Invoices, Offer letters and Support replies, each stamped willowrig.co; dashed tethers draw from each to the lead plane and the same-domain tag lands on the lead."},
+ {"id": "hurt", "from": 625, "to": 689, "what": "Tethers and tags turn red, the drain pulses and red rim light catches every plane as the camera pushes toward the drain."},
+ {"id": "rewind", "from": 690, "to": 748, "what": "REWIND: clean reverse streaks, every plane slides backward along its path, the tethers snap one by one and the convoy peels away."},
+ {"id": "fix", "from": 749, "to": 926, "what": "Hard cut to the lead plane on its own rooftop runway: a paint wipe repaints the stamp to trywillowrig.com, the Mailinfra panel shows the domain and a warm-up gauge filling as the runway lights come on, then the plane lifts off alone in slow motion; the convoy waits on its own willowrig.co rooftop."},
+ {"id": "play", "from": 927, "to": 1003, "what": "PLAY: time resumes with a warm flash, the plane sweeps across the city and lands in a bright INBOX tray with a green burst."},
+ {"id": "behind-calm", "from": 1004, "to": 1088, "what": "The camera pulls back: the convoy glides calmly into its own INBOX tray on the willowrig.co side, green tags on each plane."},
+ {"id": "cta", "from": 1089, "to": 1364, "what": "The plane climbs out of the tray towing a hero banner over the dusk city: Start free, mailinfra.co, Pay once it works. The Mailinfra wordmark sits in the corner and the banner ripples to the end."}
+]
