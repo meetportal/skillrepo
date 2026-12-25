@@ -77,6 +77,7 @@ def build():
     w = Wall(px.envelope())
     # an inbox: a ring runs out from the seal
     w.turn(px.envelope(), from_point(0, 5.55, -.22, 1.30), via=(O,), every=True, name="ring", mask=np.hypot(GX, GH - 5.55) > 1.2)
+    w.turn(px.envelope(), from_point(0, 5.55, .72, 2.25), via=(O,), every=True, name="ring 2", mask=np.hypot(GX, GH - 5.55) > 1.2)
     # someone: left to right, seen from close by
     T = at("someone")
     w.turn(px.person(), ramp(GX + .10 * GH, 2.35, T + .25), via=(I, O, B), every=True, name="person")
