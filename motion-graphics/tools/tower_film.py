@@ -56,7 +56,7 @@ def cast(film):
                 order = sorted(names, key=lambda n: (near.count(n), tc.h01(film.id, root, b["id"], n)))
                 c = order[0]
             B[root, b["id"]] = {**b, "key": f"{film.id}|{root}|{b['id']}", "colour": "wood" if c == "bare" else c, "style": style, "wear": b.get("wear", P["wear"]), "font": P["font"], "marks": {},
-                                "ink": c if c in tb.INK else ["red", "blue", "green"][int(tc.h01(b["id"]) * 3)], "framed": P.get("frames", True)}
+                                "ink": c if isinstance(c, str) and c in tb.INK else ["red", "blue", "green"][int(tc.h01(b["id"]) * 3)], "framed": P.get("frames", True)}
     for p in film.paint:
         if p["take"] not in roots:
             continue

@@ -17,9 +17,9 @@ CUT = [
     (20.32, 0.00, 1.04),   # One push. (the same recording, on purpose)
     (22.70, 33.40, 34.25), # a reply.
     (23.84, 36.94, 39.49), # Start free at mailinfra.co
-    (26.52, 39.62, 41.58), # You only pay once it's working.
+    (26.47, 39.62, 41.58), # You only pay once it's working.
 ]
-LEN = 28.9
+LEN = 28.95
 a, sr = sf.read(SRC / "vo.wav")
 words = json.load(open(SRC / "words.json"))
 out = np.zeros((int(LEN * sr),) + a.shape[1:])
