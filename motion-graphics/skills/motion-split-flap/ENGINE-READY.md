@@ -36,7 +36,7 @@ tools/flap.sh finish <id> <name>
 | plates of a still view, draft / good | 1.5 / 3; a wall of 1900 modules 7 |
 | plates of a path of 3 s, draft / good | 5 / 10 |
 | moving hall (`movers`), per second of film, draft / good | 3.5 / 6 |
-| film | about 2 s of one core per frame: 28 s in 8 to 10 minutes |
+| film | about 2 s of one core per frame: 28 s in 10 to 15 minutes, close-ups with many flaps take longest |
 
 A path that was stopped goes on where it was when started again.
 
@@ -53,3 +53,4 @@ A path that was stopped goes on where it was when started again.
 - 20:37 UTC: no stripes on fast flaps any more; `dust` can be seen; `stick`, `fail`, `beams` and `rain` seen and good. Only the film step changed, no new plates needed.
 - 20:42 UTC: orbit seen, good.
 - 21:02 UTC: times measured again at good quality with the machine free. Classic cells cut giant words into stripes; `square` or `tight` cells with more rows look better for them.
+- 21:17 UTC: close-ups develop about a third faster; the picture is the same.
