@@ -1,0 +1,70 @@
+{
+ "title": "Return that",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Let's see what that shortcut cost you.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "One domain for everything. Convenient.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Warm-up. Skipped.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "A huge send on day one. Bold choice.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "And at the bottom of the receipt...",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Your best lead. Who never saw it.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Okay. Let's return that.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "New order. Domains just for cold email.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "A slow warm-up.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "A pace that looks like a person, not a blast.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Total? Replies.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Mailinfra=Mail_Infra rings it all up for you.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "And you don't pay until it works.",
+   "gap_after": 0.0
+  }
+ ]
+}
