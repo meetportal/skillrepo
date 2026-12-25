@@ -56,7 +56,7 @@ tools/flap.sh finish 200-english-my-board my-name    # sound, copies, loudness, 
 
 Voice first (`motion-voice`): `studio/public/vo/<id>/vo.wav` and `words.json`. In a remote session run long steps detached and wait in the same turn. Order: plan and `check`; `look` at every view; draft plates and stills of hook, verdict, turn, payoff; good plates; film.
 
-Times on four cores, good quality: still view 3, path of 3 s 10, moving hall 6 per second of film, a film of 28 s 8 to 10 minutes to develop. Draft plates take a third.
+Times on four cores, good quality: still view 3, path of 3 s 10, moving hall 6 per second of film, a film of 28 s 10 to 15 minutes to develop. Draft plates take a third.
 
 ## film.json
 

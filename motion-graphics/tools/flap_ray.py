@@ -87,7 +87,7 @@ def classify(ta, tb, at, t0, t1, kind, a, b, out, busy):
 
 
 @njit(cache=True, fastmath=True)
-def tex(T, off, w, h, u, v, lev, out):
+def tex(T, off, w, h, fc_, va, u, v, lev, out):
     """bilinear in the picture of a flap, blended between two sizes; u across, v from the hinge"""
     L = off.shape[0]
     l0 = min(max(int(lev), 0), L - 1)
@@ -100,27 +100,27 @@ def tex(T, off, w, h, u, v, lev, out):
         if g <= 0.001:
             continue
         l = l0 + k
-        ww, hh = w[l], h[l]
+        ww, hh = w[l, fc_], h[l, fc_]
         x, y = u * ww - 0.5, v * hh - 0.5
         x0, y0 = math.floor(x), math.floor(y)
         fx, fy = x - x0, y - y0
         xa, xb = min(max(int(x0), 0), ww - 1), min(max(int(x0) + 1, 0), ww - 1)
         ya, yb = min(max(int(y0), 0), hh - 1), min(max(int(y0) + 1, 0), hh - 1)
-        o = off[l]
+        o = off[l, fc_, va]
         for c in range(3):
             out[c] += g * ((T[o + ya * ww + xa, c] * (1 - fx) + T[o + ya * ww + xb, c] * fx) * (1 - fy) + (T[o + yb * ww + xa, c] * (1 - fx) + T[o + yb * ww + xb, c] * fx) * fy)
 
 
 @njit(cache=True, fastmath=True)
-def grid(a, u, v, out):
-    """bilinear in a small light map [v, u, 3]"""
-    hh, ww = a.shape[0], a.shape[1]
+def grid(a, q, m, s, u, v, out):
+    """bilinear in the light map of one flap face, a[angle q, module m, side s] -> [v, u, 3]"""
+    hh, ww = a.shape[3], a.shape[4]
     x, y = min(max(u * ww - 0.5, 0.0), ww - 1.001), min(max(v * hh - 0.5, 0.0), hh - 1.001)
     i, j = int(x), int(y)
     fx, fy = x - i, y - j
     i2, j2 = min(i + 1, ww - 1), min(j + 1, hh - 1)
     for c in range(3):
-        out[c] = (a[j, i, c] * (1 - fx) + a[j, i2, c] * fx) * (1 - fy) + (a[j2, i, c] * (1 - fx) + a[j2, i2, c] * fx) * fy
+        out[c] = (a[q, m, s, j, i, c] * (1 - fx) + a[q, m, s, j, i2, c] * fx) * (1 - fy) + (a[q, m, s, j2, i, c] * (1 - fx) + a[q, m, s, j2, i2, c] * fx) * fy
 
 
 # G: numbers of the geometry in one array, so the functions stay short
@@ -155,7 +155,7 @@ def rest_colour(X, Z, i, top, bot, G, rest, T, off, tw, th, lev, alb0, out):
     if u < 0 or u > 1 or v < 0 or v > 1:
         return False
     f = (bot if low else top) * 2 + (1 if low else 0)
-    tex(T, off[:, f, i % off.shape[2]], tw[:, f], th[:, f], u, v, lev, out)
+    tex(T, off, tw, th, f, i % off.shape[2], u, v, lev, out)
     for q in range(3):
         out[q] -= alb0[q]
     return True
@@ -211,7 +211,7 @@ def draw_busy(im, al, C, D, M, todo, boxes, t, shutter, cam, G, rest, ev, t0, t1
         x0, y0, x1, y1 = boxes[i]
         r, c = i // cols, i % cols
         cx, cz = (c - (cols - 1) / 2) * G[0], ((rows - 1) / 2 - r) * G[1]
-        P = Pall[counts[i]]
+        P = Pall[counts[i]].copy()
         n = 0
         while n < P.shape[0] and P[n, 0] < 9:
             n += 1
@@ -225,15 +225,34 @@ def draw_busy(im, al, C, D, M, todo, boxes, t, shutter, cam, G, rest, ev, t0, t1
                 w = angle(ts, t0[e], t1[e], hold[e], rest[i, 1])
                 ang[k, q] = w
                 Ls[k, q], Lc[k, q] = math.sin(w * 0.017453293), math.cos(w * 0.017453293)
+        # the part of the patch where a flap can be met at all; elsewhere only its shadow moves and a third of the rays will do
+        fx0, fy0, fx1, fy1 = 1e9, 1e9, -1e9, -1e9
+        for k in range(0, 64, 3):
+            for q in range(num[k]):
+                for e in range(4):
+                    v = G[4] if e < 2 else G[4] + G[3]
+                    X, Y, Z = cx + (G[2] / 2 if e % 2 else -G[2] / 2), -Ls[k, q] * v, cz + Lc[k, q] * v
+                    X, Y, Z = X - cam[0], Y - cam[1], Z - cam[2]
+                    zz = cam[9] * X + cam[10] * Y + cam[11] * Z
+                    u = cam[13] + cam[12] * (cam[3] * X + cam[4] * Y + cam[5] * Z) / zz
+                    v = cam[14] + cam[12] * (cam[6] * X + cam[7] * Y + cam[8] * Z) / zz
+                    g = 6 + cam[12] * cam[16] * abs(1 / cam[15] - 1 / zz)
+                    fx0, fy0, fx1, fy1 = min(fx0, u - g), min(fy0, v - g), max(fx1, u + g), max(fy1, v + g)
+        g = 0.03 * max(fx1 - fx0, fy1 - fy0)
+        fx0, fy0, fx1, fy1 = fx0 - g, fy0 - g, fx1 + g, fy1 + g
+        full = n
         for y in range(y0, y1):
             for x in range(x0, x1):
+                stride = 1 if full < 12 or (fx0 < x < fx1 and fy0 < y < fy1) else 3
+                n = (full + stride - 1) // stride
                 acc[0] = acc[1] = acc[2] = 0.0
                 aa = 0.0
                 hit_any = False
                 b0, b1, b2, ba = im[y, x, 0], im[y, x, 1], im[y, x, 2], al[y, x]
                 dith = (52.9829189 * ((0.06711056 * x + 0.00583715 * y) % 1.0)) % 1.0
                 for kk in range(n):
-                    ray(x + 0.5 + P[kk, 2], y + 0.5 + P[kk, 3], P[kk, 0], P[kk, 1], cam, o, d)
+                    j = kk * stride
+                    ray(x + 0.5 + P[j, 2], y + 0.5 + P[j, 3], P[j, 0], P[j, 1], cam, o, d)
                     k = int(64 * ((kk * 0.6180339887 + 0.31 + dith / n * 1.6) % 1.0))
                     # nearest flap in the air
                     best, bq, bf, bu, bv = 1e18, -1, 0, 0.0, 0.0
@@ -283,10 +302,10 @@ def draw_busy(im, al, C, D, M, todo, boxes, t, shutter, cam, G, rest, ev, t0, t1
                         while q0 < nA - 2 and LA[q0 + 1] < w:
                             q0 += 1
                         fr = min(max((w - LA[q0]) / (LA[q0 + 1] - LA[q0]), 0.0), 1.0)
-                        grid(Lm[q0, i, side], bu, bv, li)
-                        grid(Lm[q0 + 1, i, side], bu, bv, lj)
-                        grid(Gm[q0, i, side], bu, bv, gl)
-                        grid(Gm[q0 + 1, i, side], bu, bv, gm)
+                        grid(Lm, q0, i, side, bu, bv, li)
+                        grid(Lm, q0 + 1, i, side, bu, bv, lj)
+                        grid(Gm, q0, i, side, bu, bv, gl)
+                        grid(Gm, q0 + 1, i, side, bu, bv, gm)
                         mt, mb = min(max((32 - w) / 28, 0.0), 1.0), min(max((w - 146) / 28, 0.0), 1.0)
                         dim = 1.0
                         for q in range(num[k]):     # another flap close in front of it takes light away
@@ -294,7 +313,7 @@ def draw_busy(im, al, C, D, M, todo, boxes, t, shutter, cam, G, rest, ev, t0, t1
                                 dim = min(dim, 0.62 + 0.38 * min(1.0, (ang[k, q] - w) / 60))
                         if bf >= 4:
                             f = (fb[e] if back else fa[e]) * 2 + side
-                            tex(T, off[:, f, i % off.shape[2]], tw[:, f], th[:, f], bu, bv, levs[i], col)
+                            tex(T, off, tw, th, f, i % off.shape[2], bu, bv, levs[i], col)
                         else:
                             col[0] = col[1] = col[2] = edge
                         for q in range(3):
@@ -321,16 +340,15 @@ def draw_busy(im, al, C, D, M, todo, boxes, t, shutter, cam, G, rest, ev, t0, t1
                         while q0 < nS - 2 and SA[q0 + 1] < w:
                             q0 += 1
                         fr = min(max((w - SA[q0]) / (SA[q0 + 1] - SA[q0]), 0.0), 1.0)
-                        S = Sm[:, i]
-                        hh, ww = S.shape[1], S.shape[2]
+                        hh, ww = Sm.shape[2], Sm.shape[3]
                         fx, fy = ((X - cx) / G[0] + 0.5) * ww - 0.5, (0.5 - (Z - cz) / G[1]) * hh - 0.5
                         fx, fy = min(max(fx, 0.0), ww - 1.001), min(max(fy, 0.0), hh - 1.001)
                         ii, jj = int(fx), int(fy)
                         fx -= ii
                         fy -= jj
                         i2, j2 = min(ii + 1, ww - 1), min(jj + 1, hh - 1)
-                        s0 = (S[q0, jj, ii] * (1 - fx) + S[q0, jj, i2] * fx) * (1 - fy) + (S[q0, j2, ii] * (1 - fx) + S[q0, j2, i2] * fx) * fy
-                        s1 = (S[q0 + 1, jj, ii] * (1 - fx) + S[q0 + 1, jj, i2] * fx) * (1 - fy) + (S[q0 + 1, j2, ii] * (1 - fx) + S[q0 + 1, j2, i2] * fx) * fy
+                        s0 = (Sm[q0, i, jj, ii] * (1 - fx) + Sm[q0, i, jj, i2] * fx) * (1 - fy) + (Sm[q0, i, j2, ii] * (1 - fx) + Sm[q0, i, j2, i2] * fx) * fy
+                        s1 = (Sm[q0 + 1, i, jj, ii] * (1 - fx) + Sm[q0 + 1, i, jj, i2] * fx) * (1 - fy) + (Sm[q0 + 1, i, j2, ii] * (1 - fx) + Sm[q0 + 1, i, j2, i2] * fx) * fy
                         sh *= s0 * (1 - fr) + s1 * fr
                     # a shadow fades out before the border of the module, so no seam can show
                     eg = min(G[0] / 2 - abs(X - cx), G[1] / 2 - abs(Z - cz)) / (0.055 * G[0])

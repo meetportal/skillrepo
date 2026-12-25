@@ -380,7 +380,7 @@ class View:
         px, coc, _ = self.sizes(cam)
         _, z = cam.project(np.stack([self.sizes(cam)[2][:, 0], np.zeros(self.n), self.sizes(cam)[2][:, 1]], -1))
         todo = todo[np.argsort(-z[todo])]
-        k = np.searchsorted(COUNTS, np.clip(10 + 0.075 * px.max(1) + 1.1 * coc, 8, COUNTS[-1])).astype(np.int64)
+        k = np.searchsorted(COUNTS, np.clip(9 + 0.02 * px.max(1) + 0.9 * coc, 8, COUNTS[-1])).astype(np.int64)
         lev = self.detail(cam, lambda p, c: k)
         e, a = self.ev, self.atlas
         fr.draw_busy(im, al, C0, D, M, todo, box, t, SHUTTER, cam_array(cam), self.G, self.rest, e["at"], e["t0"], e["t1"], e["hold"], e["kind"], e["a"], e["b"],
