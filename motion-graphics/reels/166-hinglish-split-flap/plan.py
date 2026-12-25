@@ -9,7 +9,7 @@ NAMES = {f"name{i}": 1 for i in range(12)}
 BULBS = {f"bulb{i}": 1 for i in range(3)}
 BASE = {"always": 1, "key": .85, "house": .50, "lens": .8, "strip_w": .8, **BULBS, "dome_r": 0.03, "dome_g": 0.03}
 BAD = {"always": 1, "key": 0.16, "bulb0": .12, "bulb1": .12, "bulb2": .12, "dome_r": 1, "red": .8}
-GOOD = {"always": 1, "key": .55, "house": 0.18, "lens": 1, **BULBS, "clap": 1, "dome_g": 1, "green": .80, "gold": .40, **NAMES}
+GOOD = {"always": 1, "key": .55, "house": 0.18, "lens": 1, **BULBS, "clap": 1, "dome_g": 1, "green": .50, "gold": .45, **NAMES}
 HUSH = {"always": 1, "key": .46, "house": 0.05, "lens": .25, "strip_w": .16, "bulb0": .22, "bulb1": .22, "bulb2": .22, "dome_r": 0.03, "dome_g": 0.03}
 LIGHTS = {"base": BASE, "bad": BAD, "good": GOOD, "hush": HUSH}
 B = (0, -0.05, 3.25)
@@ -19,20 +19,20 @@ VIEWS = {
     "hall": {"pos": (-2.9, -13.6, 3.3), "to": (0, -1, 3.0), "fov": 40, "px": [540, 760]},
     "push": {"pos": (0.45, -6.9, 1.9), "to": B, "fov": 48.5, "px": [532, 700]},
     "rake_r": {"pos": (4.7, -4.1, 2.35), "to": (-0.05, 0, 3.2), "fov": 42, "px": [505, 760], "focus": (0.2, 0, 3.25), "ap": 40},
-    "macro": {"pos": (2.0, -2.0, 2.80), "to": (0.60, -0.1, 3.28), "fov": 42, "px": [540, 860], "focus": (0.6, -0.15, 3.25), "ap": 45},
+    "macro": {"pos": (2.0, -2.0, 2.80), "to": (0.55, -0.1, 3.28), "fov": 46, "px": [540, 860], "focus": (0.6, -0.15, 3.25), "ap": 45},
     "slam": {"pos": (-0.32, -6.5, 1.55), "to": B, "fov": 50.5, "px": [548, 760]},
-    "seats": {"pos": (-1.15, -4.7, 2.15), "to": (0.25, -8.6, 1.25), "fov": 58, "px": [540, 980], "focus": (0.2, -7.6, 1), "exposure": 0.9},
+    "seats": {"pos": (-1.15, -4.7, 2.15), "to": (0.25, -8.6, 1.25), "fov": 58, "px": [540, 940], "focus": (0.2, -7.6, 1), "exposure": 0.9},
     "rake_l": {"pos": (-4.4, -4.6, 3.6), "to": (0.0, 0, 3.2), "fov": 42, "px": [598, 800], "focus": (-0.4, 0, 3.25), "ap": 40},
-    "crane": {"pos": (1.4, -7.4, 7.0), "to": (0, 0, 3.1), "fov": 40, "px": [520, 640]},
-    "over_cam": {"pos": (4.25, -10.6, 2.25), "to": B, "fov": 31, "px": [508, 640]},
+    "crane": {"pos": (1.4, -7.8, 6.2), "to": (0, 0, 3.1), "fov": 40, "px": [520, 640]},
+    "over_cam": {"pos": (4.25, -10.6, 2.85), "to": B, "fov": 31, "px": [508, 640]},
     "fact": {"pos": (0.15, -7.3, 0.85), "to": B, "fov": 45.5, "px": [540, 760]},
     "dome": {"pos": (2.15, -5.0, 1.72), "to": (0.0, -0.1, 3.2), "fov": 55, "px": [540, 640]},
     "track_a": {"pos": (-2.6, -2.6, 2.75), "to": (-1.05, 0, 3.25), "fov": 44, "px": [540, 780], "focus": (-1.1, 0, 3.25), "ap": 40},
     "track_b": {"pos": (0.9, -4.6, 2.75), "to": (0.0, 0, 3.25), "fov": 63, "px": [540, 780], "focus": (0, 0, 3.25), "ap": 40},
     "under": {"pos": (-2.7, -3.9, 5.7), "to": (0.0, 0, 3.15), "fov": 47, "px": [560, 700], "focus": (0, -0.1, 3.2)},
     "sign": {"pos": (1.9, -5.0, 1.15), "to": (0, -0.1, 2.75), "fov": 57, "px": [515, 760], "focus": (0, -0.1, 2.3)},
-    "end": {"pos": (0.6, -8.3, 2.2), "to": (0, -0.1, 3.0), "fov": 42, "px": [540, 700]},
-    "end_b": {"pos": (-0.5, -11.8, 2.9), "to": (0, -0.1, 2.75), "fov": 38, "px": [540, 760]},
+    "end": {"pos": (0.6, -8.3, 2.2), "to": B, "fov": 42, "px": [540, 640]},
+    "end_b": {"pos": (-0.35, -11.8, 2.2), "to": B, "fov": 40, "px": [540, 610]},
 }
 
 
@@ -60,24 +60,24 @@ S0 = {}
 
 
 SHOTS = [
-    {"id": "a_hook", "f0": 0, "view": "hook", "what": "the game: SPAM? over the two desks, the domes light on their words", "zoom": (0.955, 0.995), "movers": ["boom"]},
-    {"id": "b_push", "f0": 46, "path": ["hall", "push"], "what": "real move: over the empty seats, down to the board", "ease": "inout"},
-    {"id": "c_copy", "f0": F["copy"] - 24, "view": "rake_r", "what": "COPY? runs in, seen from the wings", "zoom": (1.0, 1.05), "kick": 2, "movers": []},
-    {"id": "d_hang", "f0": F["copy"] + 36, "view": "macro", "what": "signature: one flap hangs, the microphone comes to listen", "zoom": (1.0, 1.06), "movers": ["boom"]},
-    {"id": "e_myth", "f0": F["myth1"] - 8, "view": "slam", "what": "it falls: MYTH, red slam, the microphone jumps", "zoom": (1.09, 1.0), "zoom_f": (0, 16), "kick": 7, "movers": ["boom"]},
-    {"id": "f_seats", "f0": F["myth1"] + 40, "view": "seats", "what": "reverse: nobody claps; the light comes back", "zoom": (1.0, 1.05), "movers": ["cushion"], "noboard": True},
-    {"id": "g_inbox", "f0": F["inbox"] - 10, "view": "rake_l", "what": "INBOX from the left", "zoom": (1.0, 1.05), "kick": 2, "movers": ["boom"]},
-    {"id": "h_list", "f0": F["list"] - 13, "view": "crane", "what": "LIST? from the lighting grid", "zoom": (1.0, 1.05), "kick": 2, "movers": ["boom"]},
-    {"id": "i_myth", "f0": F["list"] + 37, "view": "over_cam", "what": "MYTH letter by letter over the studio camera, which jumps", "zoom": (1.0, 1.05), "kick": 5, "movers": ["boom", "tvcam"]},
-    {"id": "j_fact", "f0": F["myth2"] + 37, "view": "fact", "what": "FACT: the lights open green and gold", "zoom": (1.0, 1.05), "kick": 4, "movers": ["boom"]},
-    {"id": "k_alag", "f0": F["fact"] + 43, "view": "dome", "what": "ALAG over the green dome", "zoom": (1.0, 1.05), "kick": 2, "movers": ["boom"]},
-    {"id": "l_warm", "f0": F["alag"] + 37, "path": ["track_a", "track_b"], "what": "real move along the row: one slow flap for every word", "ease": "inout", "secs": (0, 32)},
-    {"id": "m_wait", "f0": F["warm"] + 37, "view": "hall", "what": "the hall goes dim, the drum slows, the microphone comes back", "zoom": (1.0, 1.12), "kick": 1, "movers": ["boom"]},
-    {"id": "n_reply", "f0": F["reply"] - 8, "view": "slam", "what": "REPLY: the last flap falls, light, applause sign, letters rain", "zoom": (1.0, 1.05), "kick": 5, "movers": ["boom", "env"]},
-    {"id": "o_name", "f0": F["brand"] - 3, "view": "sign", "what": "the name lights letter by letter", "zoom": (1.0, 1.07), "movers": ["boom", "env"]},
-    {"id": "p_run", "f0": F["free"] - 32, "view": "under", "what": "the board runs to the offer", "zoom": (1.05, 1.0), "movers": ["env"]},
-    {"id": "q_free", "f0": F["free"] - 9, "view": "end", "what": "FREE!", "zoom": (1.0, 1.0), "kick": 4, "movers": ["boom", "env", "card"], "hand": 0.4},
-    {"id": "r_end", "f0": F["free"] + 27, "path": ["end", "end_b"], "what": "real move: the crane pulls back, the pay card pops up, letters keep falling", "ease": "inout"},
+    {"id": "a_hook", "strip": 'MYTH YA FACT?', "f0": 0, "view": "hook", "what": "the game: SPAM? over the two desks, the domes light on their words", "zoom": (0.95, 0.98), "movers": ["boom"]},
+    {"id": "b_push", "strip": 'COLD EMAIL SPAM MEIN JAATA HAI', "f0": 46, "path": ["hall", "push"], "what": "real move: over the empty seats, down to the board", "ease": "inout"},
+    {"id": "c_copy", "strip": 'KYUNKI COPY KHARAB HAI', "f0": F["copy"] - 24, "view": "rake_r", "what": "COPY? runs in, seen from the wings", "zoom": (1.0, 1.05), "kick": 2, "movers": []},
+    {"id": "d_hang", "strip": '', "f0": F["copy"] + 36, "view": "macro", "what": "signature: one flap hangs, the microphone comes to listen", "zoom": (1.0, 1.06), "movers": ["boom"]},
+    {"id": "e_myth", "strip": 'KYUNKI COPY KHARAB HAI', "f0": F["myth1"] - 8, "view": "slam", "what": "it falls: MYTH, red slam, the microphone jumps", "zoom": (1.09, 1.0), "zoom_f": (0, 16), "kick": 7, "movers": ["boom"]},
+    {"id": "f_seats", "strip": '', "f0": F["myth1"] + 40, "view": "seats", "what": "reverse: nobody claps; the light comes back", "zoom": (1.0, 1.05), "movers": ["cushion"], "noboard": True},
+    {"id": "g_inbox", "strip": 'NAYA INBOX LIYA', "f0": F["inbox"] - 10, "view": "rake_l", "what": "INBOX from the left", "zoom": (1.0, 1.05), "kick": 2, "movers": ["boom"]},
+    {"id": "h_list", "strip": 'AAJ HI POORI LIST KO BHEJ DO', "f0": F["list"] - 13, "view": "crane", "what": "LIST? from the lighting grid", "zoom": (1.0, 1.05), "kick": 2, "movers": ["boom"]},
+    {"id": "i_myth", "strip": 'AAJ HI POORI LIST KO BHEJ DO', "f0": F["list"] + 37, "view": "over_cam", "what": "MYTH letter by letter over the studio camera, which jumps", "zoom": (1.0, 1.05), "kick": 5, "movers": ["boom", "tvcam"]},
+    {"id": "j_fact", "strip": 'TOH FACT KYA HAI?', "f0": F["myth2"] + 37, "view": "fact", "what": "FACT: the lights open green and gold", "zoom": (1.0, 1.05), "kick": 4, "movers": ["boom"]},
+    {"id": "k_alag", "strip": 'COLD EMAIL KE LIYE ALAG DOMAINS', "f0": F["fact"] + 43, "view": "dome", "what": "ALAG over the green dome", "zoom": (1.0, 1.05), "kick": 2, "movers": ["boom"]},
+    {"id": "l_warm", "strip": 'DHEERE DHEERE WARM-UP', "f0": F["alag"] + 37, "path": ["track_a", "track_b"], "what": "real move along the row: one slow flap for every word", "ease": "inout", "secs": (0, 32)},
+    {"id": "m_wait", "strip": 'PHIR AATA HAI...', "f0": F["warm"] + 37, "view": "hall", "what": "the hall goes dim, the drum slows, the microphone comes back", "zoom": (1.0, 1.12), "kick": 1, "movers": ["boom"]},
+    {"id": "n_reply", "strip": 'PHIR AATA HAI...', "f0": F["reply"] - 8, "view": "slam", "what": "REPLY: the last flap falls, light, applause sign, letters rain", "zoom": (1.0, 1.05), "kick": 5, "movers": ["boom", "env"]},
+    {"id": "o_name", "strip": None, "f0": F["brand"] - 3, "view": "sign", "what": "the name lights letter by letter", "zoom": (1.0, 1.07), "movers": ["boom", "env"]},
+    {"id": "p_run", "strip": None, "f0": F["free"] - 32, "view": "under", "what": "the board runs to the offer", "zoom": (1.05, 1.0), "movers": ["env"]},
+    {"id": "q_free", "strip": None, "f0": F["free"] - 9, "view": "end", "what": "FREE!", "zoom": (1.0, 1.0), "kick": 4, "movers": ["boom", "env", "card"], "hand": 0.4, "exposure": -0.25},
+    {"id": "r_end", "strip": None, "f0": F["free"] + 27, "path": ["end", "end_b"], "what": "real move: the crane pulls back, the pay card pops up, letters keep falling", "ease": "inout", "exposure": -0.25},
 ]
 for _a, _b in zip(SHOTS, SHOTS[1:] + [{"f0": N}]):
     _a["f1"] = _b["f0"]
@@ -221,6 +221,7 @@ def weights(t):
     for k in range(12):
         on = smooth((f - F["brand"] - 1.9 * k) / 6) if f >= F["fact"] else 0
         W[f"name{k}"] = 1.15 * on
+    W["card"] = smooth((f - F["paise"]) / 12)
     return {k: v for k, v in W.items() if v > 1e-4}
 
 
@@ -281,7 +282,7 @@ def card(f):
     d = (f - a) / FPS
     if d < 0:
         return -3.0
-    return -2.3 * math.exp(-d * 8.5) * math.cos(d * 13) + 0.010 * math.sin(f * 0.23)
+    return -2.6 * math.exp(-d * 6.0) * math.cos(d * 9.5) + 0.010 * math.sin(f * 0.23)
 
 
 def envelopes(f):

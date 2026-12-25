@@ -196,7 +196,7 @@ SC = (0.0, 1.0)       # centre of the round stage
 STAGE = 0.44
 
 
-def build_set():
+def build_set(strips=()):
     S = Studio()
     walnut = S.coat(S.scan("american_walnut_veneer", 1.5, (0.50, 0.255, 0.135), 0.7), 0.40, 0.14)
     parquet = S.coat(S.scan("rectangular_parquet", 1.9, (0.80, 0.50, 0.30), 0.62, 0.4), 0.45, 0.10)
@@ -304,9 +304,9 @@ def build_set():
 
     # ---- the lit name under the board: letters of milk glass in brass
     bx, bz = 3.25, 2.21
-    S.round_box((0, 0.02, bz), (bx, 0.16, 0.50), 0.10, brown)
-    S.round_box((0, -0.045, bz), (bx - 0.07, 0.06, 0.43), 0.08, brass)
-    S.round_box((0, -0.06, bz), (bx - 0.11, 0.06, 0.39), 0.07, black)
+    S.round_box((0, -0.12, bz), (bx, 0.22, 0.50), 0.10, brown)
+    S.round_box((0, -0.215, bz), (bx - 0.07, 0.06, 0.43), 0.08, brass)
+    S.round_box((0, -0.23, bz), (bx - 0.11, 0.06, 0.39), 0.07, black)
     for x in (-1.2, 1.2):
         S.tube((x, 0.02, bz + 0.25), (x, 0.02, zb - hh - m1), 0.02, brass, 12)
     from PIL import ImageFont
@@ -329,14 +329,23 @@ def build_set():
     for i, c in enumerate(word):
         a = adv[i] * size * k
         g = S.glass(f"name{i}", (1.0, 0.70, 0.34), 7.0, f"name{i}", (0.105, 0.085, 0.06))
-        S.text(c, fnt, size * k, (x + a / 2, -0.115, bz - 0.005), g, 0.022, bevel=0.003)
+        S.name.append(S.text(c, fnt, size * k, (x + a / 2, -0.278, bz - 0.005), g, 0.014, bevel=0.003))
         x += a + gap * k
 
+    # the same strip carries the claim of the moment, in milk glass that is always lit
+    S.strips = {}
+    fg = ImageFont.truetype(str(fc.CACHE / "fonts/league-gothic-400.ttf"), 1000)
+    lit = S.glass("claim", (1.0, 0.80, 0.52), 4.6, "always", (0.10, 0.08, 0.06))
+    for s in {q for q in strips if q}:
+        size = min(0.44, 2.92 / (fg.getlength(s) / 1000 * 1.06))
+        S.strips[s] = S.text(s, "league-gothic-400", size, (0, -0.264, bz - 0.005), lit, 0.001, 1.05)
+
     # ---- the applause sign over the board
-    tz = 4.72
+    tz = 4.56
     S.round_box((0, 0.25, tz), (1.72, 0.26, 0.50), 0.07, grey)
     S.round_box((0, 0.13, tz), (1.60, 0.03, 0.38), 0.05, black)
-    S.text("TAALIYAN!", "league-gothic-400", 0.40, (0, 0.108, tz - 0.012), S.glass("sign", (1.0, 0.62, 0.20), 8.0, "clap", (0.10, 0.070, 0.045)), 0.008, 1.07)
+    tl = S.glass("sign", (1.0, 0.62, 0.20), 8.0, "clap", (0.022, 0.016, 0.012))
+    S.clap = [S.text(q, "league-gothic-400", 0.40, (0, 0.108, tz - 0.012), tl, 0.008, 1.07) for q in ("TAALIYAN!", "START KARO")]
     for x in (-0.7, 0.7):
         S.tube((x, 0.25, tz + 0.25), (x, 0.25, 7.4), 0.014, steel, 10)
 
@@ -470,7 +479,10 @@ def build_set():
     S.tube((ox, oy + 0.94, 1.72), (ox, oy + 1.14, 1.72), 0.13, black, 36, 0.165)
     S.round_box((ox, oy - 0.42, 2.10), (0.30, 0.34, 0.25), 0.04, black, "y")          # view finder with its hood
     S.round_box((ox, oy - 0.66, 2.10), (0.34, 0.18, 0.29), 0.04, black, "y")
-    S.quad([(ox - 0.12, oy - 0.752, 2.02), (ox + 0.12, oy - 0.752, 2.02), (ox + 0.12, oy - 0.752, 2.18), (ox - 0.12, oy - 0.752, 2.18)], S.emit("finder", (0.55, 0.75, 0.85), 0.9, "always"))
+    S.quad([(ox - 0.12, oy - 0.752, 2.02), (ox + 0.12, oy - 0.752, 2.02), (ox + 0.12, oy - 0.752, 2.18), (ox - 0.12, oy - 0.752, 2.18)], S.emit("finder", (0.45, 0.62, 0.70), 0.30, "always"))
+    fw = S.emit("finderw", (0.8, 0.9, 1.0), 1.5, "always")
+    for a, b, u, v in ((0, 0.035, 0.150, 0.045), (0, -0.045, 0.10, 0.006), (-0.095, 0.06, 0.004, 0.02), (0.095, 0.06, 0.004, 0.02), (-0.095, -0.06, 0.004, 0.02), (0.095, -0.06, 0.004, 0.02)):
+        S.box((ox + a, oy - 0.754, 2.10 + b), (u, 0.002, v), fw)
     tally = S.emit("tally", (1.0, 0.03, 0.015), 26, "always")
     S.tube((ox, oy - 0.10, 1.97), (ox, oy - 0.10, 2.04), 0.045, tally, 18)
     S.ball((ox, oy - 0.10, 2.04), 0.045, tally, 14)
@@ -498,15 +510,15 @@ def build_set():
     S.tube(tuple(a + (b - a) * 0.55), tip, 0.023, steel, 18)
     S.join()
     S.split("mic", tip)
-    foam = S.mat("foam", (0.045, 0.045, 0.050), 0.95)
+    foam = S.velvet("foam", (0.80, 0.20, 0.015), 0.5)
     S.tube((tip[0], tip[1], tip[2]), (tip[0], tip[1], tip[2] - 0.10), 0.012, steel, 10)
     S.box((tip[0], tip[1], tip[2] - 0.10), (0.05, 0.16, 0.02), black)
     ax = np.array([0.42, 0.55, -0.42]); ax /= np.linalg.norm(ax)
     c = np.array(tip) + [0.02, 0.02, -0.17]
-    S.tube(tuple(c - ax * 0.20), tuple(c + ax * 0.22), 0.062, foam, 24)
-    S.ball(tuple(c + ax * 0.22), 0.062, foam, 20)
-    S.ball(tuple(c - ax * 0.20), 0.062, foam, 20)
-    S.tube(tuple(c - ax * 0.24), tuple(c - ax * 0.36), 0.016, black, 12)
+    S.tube(tuple(c - ax * 0.20), tuple(c + ax * 0.22), 0.098, foam, 28)
+    S.ball(tuple(c + ax * 0.22), 0.098, foam, 24)
+    S.ball(tuple(c - ax * 0.20), 0.098, foam, 24)
+    S.tube(tuple(c - ax * 0.28), tuple(c - ax * 0.42), 0.022, black, 12)
     m = S.join()
     m.parent = S.moving["boom"]
     m.location = tuple(b - a)
@@ -538,13 +550,13 @@ def build_set():
     kx, ky = 0.0, -4.02
     S.split("card", (kx, ky, 0))
     paper = S.mat("cardpaper", (0.80, 0.74, 0.62), 0.6)
-    S.round_box((kx, ky, 1.30), (2.16, 0.035, 0.92), 0.05, paper)
-    S.tube((kx, ky + 0.045, -1.6), (kx, ky + 0.045, 1.6), 0.028, S.scan("teak_veneer", 1.0, (0.8, 0.7, 0.6)), 14)
+    S.round_box((kx, ky, 1.42), (2.16, 0.035, 0.92), 0.05, paper)
+    S.tube((kx, ky + 0.045, -1.6), (kx, ky + 0.045, 1.7), 0.028, S.scan("teak_veneer", 1.0, (0.8, 0.7, 0.6)), 14)
     e = S.join()
     ink = S.mat("marker", (0.012, 0.010, 0.014), 0.5)
     redink = S.mat("markerred", (0.62, 0.020, 0.012), 0.5)
-    S.text("PAISE TAB,", "kalam-700", 0.47, (0, -0.022, 1.50), redink, 0.001, 1.0, parent=e)
-    S.text("JAB KAAM KARE", "kalam-700", 0.365, (0, -0.022, 1.09), ink, 0.001, 1.0, parent=e)
+    S.text("PAISE TAB,", "kalam-700", 0.47, (0, -0.022, 1.62), redink, 0.001, 1.0, parent=e)
+    S.text("JAB KAAM KARE", "kalam-700", 0.365, (0, -0.022, 1.21), ink, 0.001, 1.0, parent=e)
 
     # ---- letters that fall from the grid
     env = S.mat("envelope", (0.80, 0.72, 0.58), 0.6)
@@ -579,13 +591,11 @@ def build_set():
     S.box((0, -15.4, 3.4), (22, 0.2, 6.8), panel)
     for x in np.arange(-10.5, 10.6, 0.5):
         S.box((x, -15.27, 3.4), (0.10, 0.08, 6.8), panel)
-    S.round_box((0.4, -15.2, 4.05), (4.6, 0.20, 1.55), 0.16, black)
-    S.round_box((0.4, -15.08, 4.05), (4.3, 0.02, 1.28), 0.10, S.emit("booth", (1.0, 0.52, 0.20), 0.8, "always"))
-    for x, w, h in ((-0.9, 0.30, 0.62), (0.3, 0.24, 0.50), (1.5, 0.34, 0.70)):       # lamps and monitors on the desk behind the glass
-        S.round_box((x, -15.05, 3.42 + h / 2), (w * 1.6, 0.02, h), 0.05, black)
-    for x in (-3.6, 4.4):
-        S.tube((x, -15.05, 4.1), (x, -14.95, 4.1), 0.10, brass, 20)
-        S.ball((x, -14.90, 4.1), 0.09, S.emit("sconce" + str(x), (1.0, 0.55, 0.22), 14, "always"), 14)
+    for x in np.arange(-6.9, 7.0, 2.3):             # wall lamps, each with its own pool of light
+        S.tube((x, -15.18, 3.0), (x, -15.02, 3.0), 0.05, brass, 16)
+        S.tube((x, -14.98, 2.86), (x, -14.98, 3.16), 0.085, S.emit(f"sconce{x:.1f}", (1.0, 0.55, 0.22), 9, "always"), 20, 0.13)
+        S.lamp(f"pool{x:.1f}", (x, -14.80, 3.05), (x, -15.3, 4.4), (0.2, 0.2), 26, (1.0, 0.52, 0.22), "always")
+        S.lamp(f"poold{x:.1f}", (x, -14.80, 2.95), (x, -15.3, 1.6), (0.2, 0.2), 16, (1.0, 0.52, 0.22), "always")
     # the dark behind everything
     dark = S.mat("dark", (0.012, 0.010, 0.010), 0.9)
     S.box((0, 9.6, 4.5), (34, 0.2, 9), dark)
@@ -600,6 +610,7 @@ def build_set():
     S.lamp("side_l", (-4.6, -1.0, 6.8), (-2.4, 1.6, 2.5), (0.6, 0.6), 700, (1.0, 0.66, 0.38), "house", 90)
     S.lamp("side_r", (4.6, -1.0, 6.8), (2.4, 1.6, 2.5), (0.6, 0.6), 700, (1.0, 0.66, 0.38), "house", 90)
     S.lamp("seats", (0, -5.0, 7.0), (0, -8.9, 0.8), (4.0, 0.5), 620, (1.0, 0.60, 0.34), "house", 120)
+    S.lamp("cardlight", (1.2, -8.8, 5.2), (0, -4.0, 1.4), (0.5, 0.5), 420, (1.0, 0.86, 0.66), "card", spread=40)
     S.lamp("red_f", (-3.2, -4.4, 6.6), (0, 0, 2.6), (1.0, 1.0), 2300, (1.0, 0.015, 0.008), "red", 130)
     S.lamp("red_t", (2.6, -2.0, 7.0), (0, 0.5, 0.5), (2.0, 0.8), 2400, (1.0, 0.02, 0.010), "red", 130)
     S.lamp("red_s", (0, -5.2, 7.0), (0, -9.4, 0.8), (4.0, 0.5), 900, (1.0, 0.015, 0.008), "red", 130)

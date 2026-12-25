@@ -128,7 +128,7 @@ for l in SOL["lands"][1:]:
 # ---- light and verdicts
 T = lambda f: f / FPS  # noqa: E731
 for a in (F["myth1"], F["myth2"]):
-    put(thump(), T(a) + 0.005, -9, 0, -16)
+    put(thump(), T(a) + 0.005, -12, 0, -16)
     for k in range(3):
         put(relay(1.15), T(a) + 0.02 + 0.045 * k, -17 - 2 * k, (-0.5, 0.5, 0)[k], -10)
 put(buzzer(0.44), T(F["myth1"]) + 0.52, -21, 0, -12)

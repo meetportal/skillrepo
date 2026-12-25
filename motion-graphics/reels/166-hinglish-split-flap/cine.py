@@ -221,7 +221,7 @@ class Scene:
     def __init__(self, plan, threads=4):
         self.plan = plan
         self.sc = setup(threads)
-        self.S = studio_set.build_set()
+        self.S = studio_set.build_set([s["strip"] for s in plan.SHOTS])
         self.S.done()
         for o in self.S.objs:                 # every emitter and lamp goes to its own light group
             for m in o.data.materials:
@@ -239,6 +239,7 @@ class Scene:
 
     def camera_blur(self, cams):
         """camera places at the ends of the shutter"""
+        self.camera(*cams[0])
         o = self.sc.camera
         o.animation_data_clear()
         for j, (v, m, s) in enumerate(cams):

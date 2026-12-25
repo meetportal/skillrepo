@@ -15,9 +15,9 @@ import flap_core as fc
 import pyoidn
 
 # scale, samples of a plate, of a resting crop, of a falling crop, of the moving things, of a whole frame; scale of path shots
-Q = {"draft": (0.4, 10, 10, 5, 4, 4, 0.4), "still": (0.6, 16, 16, 10, 8, 8, 0.6), "good": (1.0, 40, 40, 14, 10, 10, 0.86)}
+Q = {"draft": (0.4, 10, 10, 5, 4, 4, 0.4), "still": (0.6, 16, 16, 10, 8, 8, 0.6), "good": (1.0, 28, 28, 12, 8, 8, 0.8)}
 OVER = 1.07
-GROUPS = ["always", "key", "house", "lens", "strip_w", "red", "green", "gold", "bulb0", "bulb1", "bulb2", "clap", "dome_r", "dome_g"] + [f"name{i}" for i in range(12)]
+GROUPS = ["always", "key", "house", "lens", "strip_w", "red", "green", "gold", "bulb0", "bulb1", "bulb2", "clap", "dome_r", "dome_g", "card"] + [f"name{i}" for i in range(12)]
 
 
 class Maker(cine.Scene):
@@ -27,6 +27,9 @@ class Maker(cine.Scene):
         self.out = cine.OUT / (tag or f"cine_{quality}")
         self.boxes = {}
         s = self.S
+        for o in s.objs:
+            if o.name.startswith("beam_"):
+                o.hide_render = True
         self.mv = {"boom": [o for o in s.objs if o.name.startswith(("boom", "mic"))], "tvcam": [o for o in s.objs if o.name.startswith("tvcam")],
                    "card": [o for o in s.objs if o.name.startswith("card")] + [o for o in s.objs if o.parent == s.moving["card"]], "env": list(s.env), "cushion": [o for o in s.objs if o.name.startswith("cushion")]}
         self.vl = bpy.context.scene.view_layers[0]
@@ -85,7 +88,7 @@ class Maker(cine.Scene):
                 o.hide_render = not on
         for o in self.all:
             if o.name.startswith("beam_"):
-                o.hide_render = hold
+                o.hide_render = True              # the beams in the air cost a third of the time and are hardly seen
 
     def still_movers(self, s):
         """things that never move in this shot belong to its plate"""
@@ -114,13 +117,13 @@ class Maker(cine.Scene):
         return max(0, int(x0)), max(0, int(y0)), min(cam.w, int(math.ceil(x1))), min(cam.h, int(math.ceil(y1)))
 
     # ---- pictures
-    def groups(self, spp, crop=None):
+    def groups(self, spp, used, crop=None):
         """one render, a layer for every lamp group at full power"""
         self.S.light({g: 1.0 for g in GROUPS})
         ch = cine.shoot_raw(spp, crop, adaptive=False)
         get = lambda p, n="RGB": np.ascontiguousarray(np.stack([ch[next(k for k in ch if k.endswith(f"{p}.{x}"))] for x in n], -1))  # noqa: E731
         alb, nrm = np.clip(get("Denoising Albedo"), 0, 1), get("Denoising Normal", "XYZ")
-        return {g: pyoidn.denoise(get(f"Combined_{g}"), albedo=alb, normal=nrm, hdr=True).astype(np.float16) for g in GROUPS}
+        return {g: pyoidn.denoise(get(f"Combined_{g}"), albedo=alb, normal=nrm, hdr=True).astype(np.float16) for g in GROUPS if g in used}
 
     def run(self, shots, only, every, at=None):
         self.at = at
@@ -130,6 +133,12 @@ class Maker(cine.Scene):
             d = self.out / s["id"]
             d.mkdir(parents=True, exist_ok=True)
             t0 = time.time()
+            for k, o in self.S.strips.items():
+                o.hide_render = k != s["strip"]
+            for o in self.S.name:
+                o.hide_render = s["strip"] is not None
+            for i, o in enumerate(self.S.clap):
+                o.hide_render = i != (s["f0"] >= plan.S0["q_free"])
             (self.path_shot if "path" in s else self.still_shot)(s, d, only, every)
             print(f"SHOT {s['id']} {time.time() - t0:.0f}s", flush=True)
 
@@ -168,21 +177,21 @@ class Maker(cine.Scene):
             if k and k not in rest:
                 rest[k] = f
         self.show(self.still_movers(s))
+        used = {k for f in range(s["f0"], s["f1"]) for k in plan.weights((f + 0.25) / fc.FPS)}
         if not only or only == "plates":
             if not (d / "plate.npz").exists():
                 self.board(s["f1"] - 1)
                 for l in self.rig.air:
                     for o in l:
                         o.hide_render = True
-                g = self.groups(self.q[1])
-                used = {k for f in range(s["f0"], s["f1"]) for k in plan.weights(f / fc.FPS)}
-                np.savez(d / "plate.npz", rbox=np.array(box), **{k: x for k, x in g.items() if k in used})
+                g = self.groups(self.q[1], used)
+                np.savez(d / "plate.npz", rbox=np.array(box), **g)
             for i, (k, f) in enumerate(rest.items()):
                 p = d / f"rest_{f:04d}.npz"
                 if not p.exists():
                     self.board(f)
                     bpy.context.scene.frame_set(100)
-                    np.savez(p, rk="|".join(k), **self.groups(self.q[2], box))
+                    np.savez(p, rk="|".join(k), **self.groups(self.q[2], used, box))
         if not only or only == "crops":
             for f in () if bare else fs:
                 p = d / f"c{f:04d}.npy"
