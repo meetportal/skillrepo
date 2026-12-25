@@ -233,7 +233,7 @@ class Place:
         self.coll = bpy.data.collections.new("place")
         bpy.context.scene.collection.children.link(self.coll)
         self.solids, self.gobos, self.lights, self.objs = [], [], {}, []       # lights: group -> [(datablock, property, base value)]
-        self.sun_ob, self.state0, self.look, self.changed = None, {}, {"view": "AgX", "contrast": "AgX - Medium High Contrast", "exposure": 0.0, "white": None}, set()
+        self.sun_ob, self.state0, self.look, self.changed = None, {}, {"exposure": 0.0, "contrast": 1.0, "saturation": 1.0, "white": [1.0, 1.0, 1.0]}, set()
         self.world = None
 
     # ---- materials
@@ -896,14 +896,18 @@ def look(name, out, az=0.0, el=6.0, across=0.42, lens=40.0, f=2.8, **o):
     r, cy = sc.render, sc.cycles
     r.engine, r.resolution_x, r.resolution_y, r.filepath = "CYCLES", W, H, out
     r.threads_mode, r.threads = "FIXED", int(o.get("threads", 2))
-    r.image_settings.file_format = "PNG"
+    r.image_settings.file_format, r.image_settings.color_mode, r.filepath = "OPEN_EXR", "RGB", out + ".exr"
     cy.device, cy.samples, cy.use_adaptive_sampling, cy.adaptive_threshold = "CPU", int(o.get("samples", 24)), True, 0.03
     cy.use_denoising, cy.denoiser, cy.denoising_input_passes, cy.denoising_prefilter = True, "OPENIMAGEDENOISE", "RGB_ALBEDO_NORMAL", "FAST"
     cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.transmission_bounces, cy.caustics_reflective, cy.caustics_refractive, cy.sample_clamp_indirect = 4, 3, 2, 0, False, False, 4
-    v = sc.view_settings
-    v.view_transform, v.look, v.exposure = P.look["view"], P.look["contrast"], P.look["exposure"] + float(o.get("ev", 0))
     t1 = time.time()
     bpy.ops.render.render(write_still=True)
+    from PIL import Image
+    import tower_grade as tg
+    L = {**tg.LOOK, **P.look}
+    L["exposure"] += float(o.get("ev", 0))
+    Image.fromarray((tg.grade(tg.read(out + ".exr"), L, 0) * 255).astype("uint8")).save(out)
+    ts.pathlib.Path(out + ".exr").unlink()
     print(f"built {t1 - t0:.1f} s, rendered {time.time() - t1:.1f} s, {sum(len(q.data.polygons) for q in P.objs)} faces, solids {len(P.solids)}")
 
 

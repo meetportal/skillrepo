@@ -49,6 +49,9 @@ function colliders(b) {
   return [D.roundCuboid(x - r, y - r, z - r, r)];
 }
 
+// round things do not roll for ever: cloth, dust and grain of a floor stop them
+const round = (b) => b.shape === "ball" ? 3 : b.shape === "pillar" || b.shape === "disc" ? 0.9 : 0.25;
+
 function run(T, full, file) {
   const w = new R.World({x: 0, y: 0, z: -G}), q = new R.EventQueue(true);
   w.timestep = DT; w.numSolverIterations = 8;
@@ -60,7 +63,7 @@ function run(T, full, file) {
   if (!T.no_floor) mark(w.createCollider(R.ColliderDesc.cuboid(400, 400, 5).setTranslation(0, 0, -5).setFriction(T.floor_friction ?? 0.55).setRestitution(T.floor_bounce ?? 0.3), ground), -1);
   (T.solids ?? []).forEach((s, i) => mark(w.createCollider(R.ColliderDesc.cuboid(...s.half).setTranslation(...s.at).setRotation(Q(s.quat ?? [1,0,0,0])).setFriction(0.5).setRestitution(0.3), ground), -2 - i));
   for (const [i, b] of T.blocks.entries()) {
-    const d = (b.wait ? R.RigidBodyDesc.kinematicPositionBased() : R.RigidBodyDesc.dynamic()).setTranslation(...b.pos).setRotation(Q(b.quat)).setCcdEnabled(true).setLinearDamping(0.05).setAngularDamping(0.25);
+    const d = (b.wait ? R.RigidBodyDesc.kinematicPositionBased() : R.RigidBodyDesc.dynamic()).setTranslation(...b.pos).setRotation(Q(b.quat)).setCcdEnabled(true).setLinearDamping(0.05).setAngularDamping(round(b));
     const o = w.createRigidBody(d); B.push(o);
     for (const c of colliders(b)) mark(w.createCollider(c.setDensity(b.density ?? 1).setFriction(b.friction ?? 0.42).setRestitution(b.bounce ?? 0.28).setActiveEvents(R.ActiveEvents.CONTACT_FORCE_EVENTS).setContactForceEventThreshold(0).setEnabled(!b.wait), o), i);
   }
@@ -70,7 +73,7 @@ function run(T, full, file) {
   if (!T.settled) {
     for (const o of B) { o.setLinearDamping(6); o.setAngularDamping(6); }
     for (let k = 0; k < 1440 * 0.8; k++) w.step(q);
-    for (const o of B) { o.setLinearDamping(0.05); o.setAngularDamping(0.25); if (o.isDynamic()) { o.setLinvel(V([0,0,0]), false); o.setAngvel(V([0,0,0]), false); o.sleep(); } }
+    for (const o of B) { o.setLinearDamping(0.05); o.setAngularDamping(round(T.blocks[B.indexOf(o)])); if (o.isDynamic()) { o.setLinvel(V([0,0,0]), false); o.setAngvel(V([0,0,0]), false); o.sleep(); } }
     q.clear();
   } else for (const o of B) if (o.isDynamic()) o.sleep();
   const pose = (o) => { const p = o.translation(), r = o.rotation(); return [p.x, p.y, p.z, r.w, r.x, r.y, r.z]; };
@@ -116,6 +119,7 @@ function run(T, full, file) {
             if ((e.avoid ?? []).includes(f([0, -1, 0]))) c += 50;
             if ((e.avoid ?? []).includes(f([0, 0, 1]))) c += 6;
             if ((e.avoid ?? []).includes(f([1, 0, 0])) || (e.avoid ?? []).includes(f([-1, 0, 0]))) c += 1;
+            c += 2.5 * (e.shown ?? []).filter((x) => x === f([0, -1, 0])).length;     // a side the camera already knows has no letter on it
             if (!best || c < best.c) best = {c, g, h, u};
           }
           enable(o, false); o.setBodyType(R.RigidBodyType.KinematicPositionBased, true);
@@ -132,7 +136,7 @@ function run(T, full, file) {
           continue;
         }
         if (e.do === "lower") {
-          if (e.z1 === undefined) e.z1 = (e.planned ? e.p0[2] : surface(e.p0[0], e.p0[1], [e.half * 0.5, e.half * 0.5], o) + e.half) + (e.height ?? 0.2);   // planned: its own place in the plan, also when what carries it is still on its way
+          if (e.z1 === undefined) e.z1 = (e.planned ? e.p0[2] : surface(e.p0[0], e.p0[1], [e.half * 0.5, e.half * 0.5], o) + e.half) + (e.height ?? 0.06);   // planned: its own place in the plan, also when what carries it is still on its way
           const k = 1 - (1 - Math.min(1, u)) ** 2.2;                       // quick at first, gentle at the end
           o.setNextKinematicTranslation({x: e.p0[0], y: e.p0[1], z: e.z1 + (e.from ?? 9) * (1 - k)});
           if (u >= 1) { enable(o, true); o.setBodyType(R.RigidBodyType.Dynamic, true); o.setLinvel(V([0, 0, -1]), true); o.setAngvel(V([0, 0, 0]), true); live.splice(j, 1); }
@@ -165,8 +169,8 @@ function run(T, full, file) {
       });
     }
     // still?
-    let fast = 0; for (const o of B) if (o.isDynamic() && !o.isSleeping()) { const v = o.linvel(), a = o.angvel(); fast = Math.max(fast, Math.hypot(v.x, v.y, v.z), Math.hypot(a.x, a.y, a.z) * 0.5); }
-    if (moved < 0 && s > 0) B.forEach((o, i) => { const p = o.translation(); if (moved < 0 && !T.blocks[i].wait && Math.hypot(p.x - start[i][0], p.y - start[i][1], p.z - start[i][2]) > 0.45) moved = s / HZ; });
+    let fast = 0; for (const o of B) if (o.isDynamic() && !o.isSleeping()) { const c = o.translation(); if (T.blocks[B.indexOf(o)].shape === "ball" || Math.hypot(c.x, c.y) > 16) continue; const v = o.linvel(), a = o.angvel(); fast = Math.max(fast, Math.hypot(v.x, v.y, v.z), Math.hypot(a.x, a.y, a.z) * 0.5); }
+    if (moved < 0 && s > 0) B.forEach((o, i) => { const p = o.translation(); if (moved < 0 && !T.blocks[i].wait && !T.blocks[i].cause && Math.hypot(p.x - start[i][0], p.y - start[i][1], p.z - start[i][2]) > 0.45) moved = s / HZ; });
     if (fast > 0.35 || live.length || ev.length) { still = s; rest = -1; asleep = 0; }
     else if (rest < 0 && s - still > HZ * 0.12) rest = (still + 1) / HZ;
     if (!full && rest >= 0 && !ev.length) break;                            // a seed is only judged by where it ends

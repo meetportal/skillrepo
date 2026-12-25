@@ -13,7 +13,7 @@ import OpenEXR
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import tower_core as tc  # noqa: E402
 
-LOOK = {"exposure": 0.0, "contrast": 1.0, "saturation": 1.0, "white": [1.0, 1.0, 1.0], "bloom": 0.05, "vignette": 0.22, "grain": 0.016, "black": 0.012}
+LOOK = {"exposure": 0.0, "contrast": 1.0, "saturation": 1.06, "white": [1.0, 1.0, 1.0], "bloom": 0.05, "vignette": 0.22, "grain": 0.012, "black": 0.012}
 
 
 def read(p):
@@ -22,15 +22,11 @@ def read(p):
 
 def curve(x, contrast=1.0):
     """a filmic shoulder and a soft toe, middle grey stays middle grey"""
-    a = 1.45 * contrast
-    b, c = 0.18, 0.30                                  # 0.18 in, linear 0.30**... out below in display values
-    g = 0.45
+    a = 1.2 * contrast
+    b, g = 0.18, 0.46                                  # middle grey, and where it lands on the screen
     x = np.maximum(x, 0)
     k = (x / b) ** a
-    top = 1.0
-    mid = g                                            # display value of middle grey
-    s = (top / mid - 1)
-    return top * k / (k + s)
+    return k / (k + 1 / g - 1)
 
 
 def grade(rgb, L, f, small=False):
