@@ -132,6 +132,7 @@ Groups: every lamp of `theme.lights` by its `name`, `house` (lamps in the set), 
 - `people` `{"at","secs","way","near","who","head"}`: dark soft figure between camera and board; `who` `walk bag coat pair`; `near` 1.2 to 2 real metres in front of the board; `head` height of the head in the frame (0 top). Let them cross where nothing must be read, or low in the frame. Always out of focus: with a small `ap` they look cut out.
 - `movers` `{"name","at","secs"}`: drives a part of the set (railway: `train`). Every frame of the hall is then rendered.
 - `dust` `{"amount": 0.5, "gain": 1}` only where a strong lamp is seen.
+- `rain` `{"amount","from","until","pane": [x0, x1, y, z0, z1]}` falls behind the board; `pane`, in board metres, keeps it behind one window. Indoors always give a pane.
 
 ### Sound
 
