@@ -149,6 +149,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `78-english-launch-film` | one envelope against the filter, shot like a keynote film | Brian |
 | `79-hinglish-pocket-pet` | your domain is a toy pet that gets overfed | Raju |
 | `80-english-pixel-quest` | an envelope hero falls into spam, then tries again the right way | Jade |
+| `81-english-terminal` | why is nobody replying: alone in a night office, a terminal checks the copy and the list, then traces the silence to one domain carrying cold email, invoices and password resets | Brian |
 | `82-hinglish-retro-desktop` | an old computer hides the real error under Details | Pari |
 | `83-english-marble-jar` | the good jar breaks and takes every marble with it | Jade |
 | `96-english-instruction-manual` | some assembly required: a flat-pack manual for cold email, with the warning page everyone skips, the records as small parts and a warm-up that should feel boring | Brian |

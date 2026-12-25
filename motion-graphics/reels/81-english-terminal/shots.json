@@ -1,0 +1,86 @@
+[
+ {
+  "id": "empty-office",
+  "from": 0,
+  "to": 33,
+  "what": "Night, an empty office: one laptop on a desk under a single desk lamp, city lights through the window behind, empty desks in silhouette. Close on the laptop's terminal: replies, and under it none in a big glowing red block, after send --all, sent to the whole list; a blinking cursor."
+ },
+ {
+  "id": "reveal",
+  "from": 34,
+  "to": 95,
+  "what": "The camera pulls back from the screen to show the whole empty office around the one lit laptop."
+ },
+ {
+  "id": "push-in",
+  "from": 96,
+  "to": 158,
+  "what": "The camera pushes into the laptop until the terminal window fills the frame; the keyboard stays visible below."
+ },
+ {
+  "id": "ask",
+  "from": 159,
+  "to": 230,
+  "what": "The question is typed at the prompt in huge monospace with a real typing rhythm while the keys light up: why is nobody replying?"
+ },
+ {
+  "id": "checks",
+  "from": 231,
+  "to": 462,
+  "what": "Checks stream out: copy, fine in green; list, fine in green; domain spins, then stalls and goes quiet."
+ },
+ {
+  "id": "tree",
+  "from": 463,
+  "to": 717,
+  "what": "The output scrolls and a dependency tree draws out: cold email, invoices and password resets, then the trunk joins them to willowrig.co."
+ },
+ {
+  "id": "flagged",
+  "from": 718,
+  "to": 826,
+  "what": "Decisive: a red flag lands on cold email and the red climbs the trunk to willowrig.co, which flips red with a jolt, then runs down to invoices and password resets, both at risk."
+ },
+ {
+  "id": "fix",
+  "from": 827,
+  "to": 919,
+  "what": "A new prompt: fix it. A Mailinfra panel opens and provisions three sending domains with block progress bars."
+ },
+ {
+  "id": "records",
+  "from": 920,
+  "to": 967,
+  "what": "Each bar turns into its records row: spf, dkim and dmarc tick green, and each domain gets a green tick."
+ },
+ {
+  "id": "warm-up",
+  "from": 968,
+  "to": 1030,
+  "what": "Warming up, slowly: an amber block bar crawls along."
+ },
+ {
+  "id": "close",
+  "from": 1031,
+  "to": 1094,
+  "what": "The camera pulls back to the whole desk and the lid closes; the screen light leaves the room."
+ },
+ {
+  "id": "morning",
+  "from": 1095,
+  "to": 1124,
+  "what": "The lamp clicks off and morning light rises over the city and the desk."
+ },
+ {
+  "id": "reply",
+  "from": 1125,
+  "to": 1234,
+  "what": "Hard cut, top-down on the desk in sunlight: the phone sits on its dim lock screen, brightens and a notification from Nora Lind lands: Funny timing, we need this. Call Monday?"
+ },
+ {
+  "id": "cta",
+  "from": 1235,
+  "to": 1514,
+  "what": "Back at the laptop in morning light: the lid opens, the terminal reads replies Nora Lind in green, and as it opens the terminal is already printing the Mailinfra logo, start free, mailinfra.co, pay once it works, at hero size; each line pulses as it is spoken and mailinfra.co gets underlined with a blinking block cursor. Hold."
+ }
+]

@@ -1,0 +1,70 @@
+{
+ "title": "Why is nobody replying",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "It's late. Everyone's gone home. You ask the terminal one question.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Why is nobody replying?",
+   "gap_after": 0.5
+  },
+  {
+   "text": "It checks the copy. Fine.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "It checks the list. Fine.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "It checks the domain... and goes quiet.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Cold email. Invoices. Password resets. All from the same place.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "So when the cold email gets flagged, everything behind it can too.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Okay. Fix it.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "New sending domains. Records in place. Warming up, slowly.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Then you close the laptop.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "And one morning, there's something new on the screen. A reply.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "That's Mailinfra.=Mail_Infra.",
+   "gap_after": 0.25
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}
