@@ -63,7 +63,7 @@ light = [
     {"at": T(24), "set": {"desk": 0.0, "house": 0.0, "fill": [0.03, 0.08, 0.09]}, "secs": 0.9},
     {"at": T(29, -.2), "lamp": "tube", "to": 0.0, "how": "fail", "secs": 0.75},
     {"at": T(29, -.15), "set": {"sky": 0.35}, "secs": 0.8},
-    {"at": W(31, -.12), "set": {"alarm": 1}, "secs": 0.27},
+    {"at": W(31, -.12), "set": {"alarm": 1, "tube": 0.14}, "secs": 0.27},
     {"at": W(40, -.25), "set": {"alarm": 0, "warm": 0.9, "fill": [0.28, 0.58, 0.58], "sky": 0.8, "desk": 0.8, "tube": 0.35}, "secs": 0.6},
     {"at": T(49, .1), "set": {"dawn": 0.75, "morning": 0.55, "fill": [0.55, 0.42, 0.32], "sky": 0.25, "warm": 0.45}, "secs": 2.0},
     {"at": T(54, .1), "set": {"dawn": 1.3, "morning": 0.9, "warm": 0.25}, "secs": 1.0},
