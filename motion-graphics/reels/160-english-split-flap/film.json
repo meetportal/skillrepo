@@ -140,7 +140,7 @@
       "word": 44
      },
      "how": "sweep",
-     "spread": 0.48,
+     "spread": 0.86,
      "max": 1.6
     }
    ]
@@ -178,7 +178,8 @@
     {
      "text": "SENT FROM",
      "at": {
-      "word": 26
+      "word": 26,
+      "plus": 0.11
      },
      "max": 1.6
     },
@@ -193,7 +194,7 @@
       "word": 49
      },
      "how": "sweep",
-     "spread": 0.48
+     "spread": 0.62
     }
    ]
   },
