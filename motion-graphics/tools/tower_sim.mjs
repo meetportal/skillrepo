@@ -169,7 +169,7 @@ function run(T, full, file) {
       });
     }
     // still?
-    let fast = 0; for (const o of B) if (o.isDynamic() && !o.isSleeping()) { const c = o.translation(); if (T.blocks[B.indexOf(o)].shape === "ball" || Math.hypot(c.x, c.y) > 16) continue; const v = o.linvel(), a = o.angvel(); fast = Math.max(fast, Math.hypot(v.x, v.y, v.z), Math.hypot(a.x, a.y, a.z) * 0.5); }
+    let fast = 0; for (const o of B) if (o.isDynamic() && !o.isSleeping()) { const c = o.translation(); if (T.blocks[B.indexOf(o)].shape === "ball" && moved >= 0 || Math.hypot(c.x, c.y) > 16) continue; const v = o.linvel(), a = o.angvel(); fast = Math.max(fast, Math.hypot(v.x, v.y, v.z), Math.hypot(a.x, a.y, a.z) * 0.5); }
     if (moved < 0 && s > 0) B.forEach((o, i) => { const p = o.translation(); if (moved < 0 && !T.blocks[i].wait && !T.blocks[i].cause && Math.hypot(p.x - start[i][0], p.y - start[i][1], p.z - start[i][2]) > 0.45) moved = s / HZ; });
     if (fast > 0.35 || live.length || ev.length) { still = s; rest = -1; asleep = 0; }
     else if (rest < 0 && s - still > HZ * 0.12) rest = (still + 1) / HZ;

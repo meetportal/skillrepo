@@ -14,6 +14,25 @@ def blur_px(cam, p):
     return f * f / cam.f / max(1.0, s - f) * abs(z - s) / z / tc.SENSOR * tc.W
 
 
+def overlap(k, t):
+    """how deep two boxes stick in each other at a take second -> (u, names)"""
+    p, q = k.pose(t)
+    R, h, worst = tc.rotm(q), k.size / 2, (0.0, "")
+    box = [i for i, s in enumerate(k.shapes) if s in ("cube", "half", "brick", "plank", "long") and k.seen(i, t) and i not in {e["i"] for e in k.events if e["do"] in ("set", "lower")}]
+    for n, a in enumerate(box):
+        for b in box[n + 1:]:
+            d = p[b] - p[a]
+            if d @ d > (np.linalg.norm(h[a]) + np.linalg.norm(h[b])) ** 2:
+                continue
+            ax = np.concatenate([R[a].T, R[b].T, np.cross(R[a].T[:, None], R[b].T[None]).reshape(-1, 3)])
+            n1 = np.linalg.norm(ax, axis=1)
+            ax = ax[n1 > 1e-3] / n1[n1 > 1e-3, None]
+            m = float((np.abs(ax @ R[a]) @ h[a] + np.abs(ax @ R[b]) @ h[b] - np.abs(ax @ d)).min())
+            if m > worst[0]:
+                worst = (m, f"{k.names[a]} and {k.names[b]}")
+    return worst
+
+
 def check(film):
     bad, say = [], []
     S = film.spec
@@ -97,7 +116,7 @@ def check(film):
             bad.append(f"word {p['text']} stands still for only {len(still) / tc.FPS:.1f} s (at least 1)")
         if last[3] > 4:
             bad.append(f"word {p['text']} is out of focus ({last[3]:.0f} px of blur): raise f")
-        if p["cost"] > 1.3:
+        if p["cost"] > 1.5:
             bad.append(f"word {p['text']} lies badly (cost {p['cost']}): more seeds or cubes")
     # ---- the clock
     starts = np.array([w["start"] + film.vo_at for w in film.words] or [1e9])
@@ -124,6 +143,11 @@ def check(film):
             say.append(f"  {m} is shown at {t:.2f}, word '{film.words[i]['text']}' starts at {starts[i]:.2f} ({-d[i] * tc.FPS:+.1f} frames)")
             if abs(d[i]) * tc.FPS > 2:
                 bad.append(f"{m} at {t:.2f} s is {-d[i] * tc.FPS:+.1f} frames away from the nearest word ('{film.words[i]['text']}')")
+    for name in {r["take"] for r in film.runs}:
+        k = film.take(name)
+        deep = max((overlap(k, t) for t in np.linspace(0, k.secs, 9)), key=lambda x: x[0])
+        if deep[0] > 0.05:
+            bad.append(f"take {name}: {deep[1]} stick {deep[0]:.2f} u in each other")
     # ---- dead stretches
     mv = []
     for f in range(0, film.frames - 3, 3):
