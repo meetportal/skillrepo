@@ -120,7 +120,8 @@ def solve(tiles):
         F.to(f"d{i}", ROZ - .10 + .06 * i, "sun0")
         for k in range(1, 8):
             F.to(f"d{i}", ROZ - .10 + .06 * i + .172 * k, f"sun{k}")
-    F.word("m", "", 15.62, flips=1, spread=.12, rest=lambda c: "c:coral")
+    F.word("m", "", 15.42, flips=1, spread=.10, rest=lambda c: "c:coral")
+    F.word("b", "", 15.42, flips=1, spread=.10, rest=AWN2)
     F.word("b", "ROZ THODA#", w(34) + .06, "teal", "cream", 3, "left", .26, gap=.07)
     F.word("m", "WARM-UP", WARMUP + .05, "gold", "ink", 3, "left", .26, rest=lambda c: "c:coral")
     # ab har spin... inbox

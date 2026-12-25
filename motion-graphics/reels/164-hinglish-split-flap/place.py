@@ -496,7 +496,7 @@ def light(M, name, at, to, size, color, spread=180):
     o = new_obj(name, d, None, at)
     o.rotation_euler = (Vector(to) - Vector(at)).to_track_quat("-Z", "Y").to_euler()
     o.visible_camera = False
-    o.visible_glossy = name not in ("tray", "gold")
+    o.visible_glossy = name not in ("tray", "gold", "key")
     M["lights"][name] = o
 
 
