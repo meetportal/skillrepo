@@ -1,0 +1,70 @@
+{
+ "title": "One name",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Every domain has a reputation.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "You never see it. You just feel it.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Good mail, and it climbs a little.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "One big cold blast...",
+   "gap_after": 0.6
+  },
+  {
+   "text": "That.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "And everything you own was riding on that one name.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Invoices, down. Hiring, down. Support, down with them.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "So don't bet the company domain on cold email.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Spread it across sending domains. Let each one warm up. Slow is the strategy.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Some days are quiet. Then a reply comes in.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "And another.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra manages it for you.",
+   "gap_after": 0.25
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}

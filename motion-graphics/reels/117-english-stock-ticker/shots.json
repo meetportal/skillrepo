@@ -1,0 +1,80 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 175,
+  "what": "Close on a big curved monitor on a late-night trading desk: glossy dark terminal, header WLLW · willowrig.co REPUTATION with a green price and change pill, a glowing green line over candlesticks, an LED ticker strip along the bottom, keyboard and mug on the desk below."
+ },
+ {
+  "id": "climb",
+  "from": 176,
+  "to": 250,
+  "what": "Good mail: three small green steps on the line, each with a +0.4% tick floating up from the leading point and a flash on the header price."
+ },
+ {
+  "id": "blast",
+  "from": 251,
+  "to": 333,
+  "what": "Volume bars swell, an amber COLD BLAST news flag pins to the line, the camera eases closer and the tape reads COLD BLAST."
+ },
+ {
+  "id": "crash",
+  "from": 334,
+  "to": 371,
+  "what": "That: one wide red candle punches through the floor, the axis zooms out to catch it, the header price turns red and counts to minus thirty-eight percent, a short shake and a red edge glow (no strobe), then a solid red HALTED banner slams in and the leading point blinks."
+ },
+ {
+  "id": "linked",
+  "from": 372,
+  "to": 480,
+  "what": "The camera tilts down the terminal to three linked sub-charts, INVOICES, HIRING and SUPPORT, each tied to willowrig.co, all starting to slide together."
+ },
+ {
+  "id": "down",
+  "from": 481,
+  "to": 672,
+  "what": "On each name the panel lights up and its line plunges; on each down it turns solid red with a big down arrow and DOWN."
+ },
+ {
+  "id": "ticket",
+  "from": 673,
+  "to": 773,
+  "what": "Back up: an order ticket slides over the halted chart, ORDER bet it all, ACCOUNT willowrig.co, STRATEGY cold email, and the button turns red: DON'T BET IT."
+ },
+ {
+  "id": "spread",
+  "from": 774,
+  "to": 898,
+  "what": "Hard cut to a portfolio view: three sending-domain charts, trywillowrig.com, getwillowrig.io and willowrig.email, flat with amber WARMING tags; willowrig.co below marked NO COLD EMAIL, its dependants green again."
+ },
+ {
+  "id": "slow",
+  "from": 899,
+  "to": 969,
+  "what": "Slow is the strategy: the camera pulls back to show the whole monitor and desk while the three lines climb at a steady, careful slope."
+ },
+ {
+  "id": "quiet",
+  "from": 970,
+  "to": 1030,
+  "what": "Quiet days: the lines flatten under a dim quiet band."
+ },
+ {
+  "id": "reply",
+  "from": 1031,
+  "to": 1104,
+  "what": "A green REPLY marker pops on the first line, then a second on the next, with a reply card from Hannah Kim: Funny timing, we're rebuilding onboarding now. Call next week?"
+ },
+ {
+  "id": "brand",
+  "from": 1105,
+  "to": 1176,
+  "what": "The Mailinfra logo and a MANAGED pill take the portfolio header; the three tags flip to HEALTHY one by one."
+ },
+ {
+  "id": "cta",
+  "from": 1177,
+  "to": 1407,
+  "what": "A hero ticker banner fills the terminal: MAILINFRA · NOW LIVE, Start free, mailinfra.co in glowing green, Pay once it works., with the logo and a rising sparkline; the LED tape scrolls the same offer."
+ }
+]
