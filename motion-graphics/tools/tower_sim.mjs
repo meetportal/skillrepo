@@ -55,7 +55,8 @@ const round = (b) => b.shape === "ball" ? 3 : b.shape === "pillar" || b.shape ==
 function run(T, full, file) {
   const w = new R.World({x: 0, y: 0, z: -G}), q = new R.EventQueue(true);
   w.timestep = DT; w.numSolverIterations = 8;
-  const P = w.integrationParameters; P.lengthUnit = 1; 
+  const P = w.integrationParameters; P.lengthUnit = 1; P.contact_natural_frequency = +(process.env.TOWER_CNF ?? 150);   // stiff contacts: at 218 u/s2 the default 30 lets a tall tower sink into itself
+
   const own = new Map(), B = [], N = T.blocks.length;
   const mark = (c, i) => own.set(c.handle, i);
   const ground = w.createRigidBody(R.RigidBodyDesc.kinematicPositionBased());
@@ -135,7 +136,7 @@ function run(T, full, file) {
           continue;
         }
         if (e.do === "lower") {
-          if (e.z1 === undefined) e.z1 = surface(e.p0[0], e.p0[1], [e.half * 0.5, e.half * 0.5], o) + e.half + (e.height ?? 0.06);
+          if (e.z1 === undefined) e.z1 = (e.planned ? e.p0[2] : surface(e.p0[0], e.p0[1], [e.half * 0.5, e.half * 0.5], o) + e.half) + (e.height ?? 0.06);   // planned: its own place in the plan, also when what carries it is still on its way
           const k = 1 - (1 - Math.min(1, u)) ** 2.2;                       // quick at first, gentle at the end
           o.setNextKinematicTranslation({x: e.p0[0], y: e.p0[1], z: e.z1 + (e.from ?? 9) * (1 - k)});
           if (u >= 1) { enable(o, true); o.setBodyType(R.RigidBodyType.Dynamic, true); o.setLinvel(V([0, 0, -1]), true); o.setAngvel(V([0, 0, 0]), true); live.splice(j, 1); }
@@ -168,7 +169,7 @@ function run(T, full, file) {
       });
     }
     // still?
-    let fast = 0; for (const o of B) if (o.isDynamic() && !o.isSleeping()) { const c = o.translation(); if (T.blocks[B.indexOf(o)].shape === "ball" || Math.hypot(c.x, c.y) > 16) continue; const v = o.linvel(), a = o.angvel(); fast = Math.max(fast, Math.hypot(v.x, v.y, v.z), Math.hypot(a.x, a.y, a.z) * 0.5); }
+    let fast = 0; for (const o of B) if (o.isDynamic() && !o.isSleeping()) { const c = o.translation(); if (T.blocks[B.indexOf(o)].shape === "ball" && moved >= 0 || Math.hypot(c.x, c.y) > 16) continue; const v = o.linvel(), a = o.angvel(); fast = Math.max(fast, Math.hypot(v.x, v.y, v.z), Math.hypot(a.x, a.y, a.z) * 0.5); }
     if (moved < 0 && s > 0) B.forEach((o, i) => { const p = o.translation(); if (moved < 0 && !T.blocks[i].wait && !T.blocks[i].cause && Math.hypot(p.x - start[i][0], p.y - start[i][1], p.z - start[i][2]) > 0.45) moved = s / HZ; });
     if (fast > 0.35 || live.length || ev.length) { still = s; rest = -1; asleep = 0; }
     else if (rest < 0 && s - still > HZ * 0.12) rest = (still + 1) / HZ;

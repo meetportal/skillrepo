@@ -25,5 +25,12 @@ FONTS AND ICONS
 - Playfair Display and UnifrakturMaguntia, SIL Open Font License 1.1 (studio/public/fonts/news-*, newsprint skill)
 - Lucide mail and other icons, ISC (studio/public/logos/ISC-Lucide.txt)
 
+FILMED BLOCKS (motion-tower-stack, fetched by tools/tower_setup.py, not in the repo)
+- Poly Haven, https://polyhaven.com, all CC0 1.0. Textures: oak_wood_planks (Dimitrios Savva), walnut_veneer_02 and oak_veneer_02 (Jenelle van Heerden), plastered_wall_04 (Rob Tuytel), painted_plaster_wall (Amal Kumar)
+- Poly Haven models, CC0 1.0: wicker_basket_01, painted_wooden_chair_01, wooden_stool_02 (Kuutti Siitonen), painted_wooden_shelves (Kirill Sannikov), carved_wooden_elephant (Greg Zaal), rubber_duck_toy (Plat251), brass_pot_01, potted_plant_02 (Rico Cilliers)
+- Alfa Slab One, Holtwood One SC, Rozha One, Bevan (SIL Open Font License 1.1), Ultra (Apache License 2.0), from @fontsource
+- Rapier physics (@dimforge/rapier3d-deterministic-compat), Apache License 2.0; Blender (bpy), GPL, used as a program
+- Cement tile, rug, tumbler, lamp, wood grain, prints and all knocks are made by the tools themselves
+
 ATTRIBUTION REQUIRED IN THE POST DESCRIPTION
 - none

@@ -1,100 +1,215 @@
 ---
 name: motion-tower-stack
-description: Make voiced toy block tower reels (1080x1920, 30 fps) in Remotion with no footage, for any topic. Chunky matte toy blocks with an envelope pressed into each one drop onto one tower in a soft pastel nursery with blurred toys behind it; the tower sways more with every block, a giant red BLAST block slams on top and the whole tower topples in a precomputed physics collapse, SPAM is stamped on the rubble, then brand blue blocks build three short steady towers on DOMAIN plates under a MAIL INFRA bunting, warm up with a glow, stop under a dashed SAFE LINE and get INBOX signs. Use for "too much at once breaks it" stories, pacing, load and capacity explainers, in Hinglish or English.
+description: Film real-looking wooden toy blocks (1080x1920, 30 fps) with no footage. Towers stand still, are hit, and collapse in a true rigid body simulation; the rubble comes to rest as a word (SPAM) because the letters are painted on after the fall; the same blocks are then set down to spell the fix (INBOX, REPLY). A real lens with dolly, orbit, crane and focus pulls, places with low sun, courtyard tiles or a lamp at night, and one wooden knock per real contact. Use for "too much at once breaks it" stories, load, pacing, sending volume, weak foundations and any reel that should look like blocks filmed by a good videographer, in English or Hinglish.
 ---
 
 # motion-tower-stack
 
-> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+> **Build to `motion-build`.** Safe zones, words and the ending come from there: no digits, no end card, the brand is Mailinfra, no Poppins or Lora. No music: the blocks make the sound.
 
-The tower is the argument: every block is one send, height is volume on one domain, sway is risk, and the blast is the one big send that brings it all down. Small steady towers show the fix. New ideas need new block labels and new card words; the nursery, blocks, physics, plates, safe line and signs stay.
+You are filming a heavy, small, real event. Something is built with care, one thing too many is put on it, it falls, and what lies there says what happened. Decide first which moment is worth slow motion, what the rubble says, and what the same blocks become.
 
-Starter: `studio/src/v4/starter-tower-stack/` (composition `TowerStack`, sample English script in its `script.json`, placeholder word timings in `studio/public/vo/starter-tower-stack/words.json`). Start a reel with `python3 tools/new_reel.py --from tower-stack --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README. Preview a script before voicing it with `python3 tools/sample_words.py reels/<id>/script.json --out studio/public/vo/<id>/words.json`.
+## What went wrong in the first film, so do not repeat it
 
-Example reel: `reels/43-english-tower-stack/` (code in `studio/src/v4/reel43`), voiced from the starter's sample script.
+- Blocks fell through one another: only the floor was solid. Now every block hits every other.
+- Everything was seen square from the front at one distance. Now there is a lens, and `check` counts your framings.
+- A card repeated the voice line by line, and SPAM was a stamp over the picture. Now the blocks say it.
+- The rubble was wiped away and new blocks popped in. Now the fix is made from the blocks that fell.
+- Dashed outlines, plates, bunting and an end card turned a story into a slide. Leave them out.
 
-## Design system
+## The story in pictures
 
-| Token | Value | Use |
+A shape that works for 25 s:
+
+| Beat | Picture | Seconds |
 |---|---|---|
-| Wall and floor | `WALL` `#F5E6D6`, `FLOOR` `#E9CDB4`, grain, a soft light pool | the nursery, one continuous set |
-| Toy blocks | `TOY`: yellow, coral, sky, mint, orange, lilac | the overloaded tower |
-| Brand blocks | `BRAND`: `#2870BC`, `#4A8EDB`, `#1F57A8` | the Mail Infra towers and plates |
-| Danger | `RED` `#E8434B` | the BLAST block, SPAM stamp, red card words |
-| Good | `GREEN` `#2EB884` | SAFE LINE, INBOX signs, green card words |
-| Ink | `INK` `#2A2230` | card text |
+| Hook | low camera, a tower that is already too tall; the next block hangs over it | 2 to 3 |
+| Pressure | close: blocks land, the tower shivers but holds | 3 |
+| Hit | very close on the block that is too much; silence just before | 1 |
+| Fall | wide, slow, one unbroken shot from the first tilt to the floor | 2 to 3 |
+| Verdict | from above, still: the rubble reads SPAM | 2 to 3 |
+| Turn | a hand's height over the floor: one block out of the rubble is set down | 2 |
+| Fix | small towers or a word grow from the same blocks, light warmer or higher | 5 |
+| Offer | the largest words of the film on blocks, the camera still moving | 4 |
 
-- Type: Poppins Black everywhere: the caption card 56 to 70 px (auto sized), BLAST on the block about 120 px, the stamp 170 px, plate labels 48 px, bunting letters 53 px, signs 50 px (all at least 56 px on screen at the act two zoom).
-- Blocks: front face with a lighter top band, bevel insets, a contact shadow and a grain texture so they read as matte toys, not glossy UI.
-- Motion: a block falls with gravity (quadratic) in 10 frames, squashes for 8 frames and kicks a damped sway into the tower; sway amplitude grows with the block count; the topple is a precomputed simulation (`simulateTopple`) of every block with gravity, floor bounce, friction and a snap to the nearest flat side, so every frame is a pure lookup.
+- One idea per picture. The word at rest is held for at least a second and a half; nothing else in that picture has letters.
+- Say with blocks what the voice says with words: heavy, narrow, leaning, wide base, one at a time.
+- Cause before effect: the thing that breaks the tower is seen, named and heard. Never let a tower fall by itself.
+- A small tower that stays standing beside the one that falls says more than a sentence.
 
-## Layout
+## How it works
 
-World coordinates equal screen coordinates at camera scale 1; the floor is at `FLOOR_Y` 1450. Act one: one tower at `x` 540 of 380 by 120 px blocks with up to 26 px of hand-stacked jitter; nine blocks reach `y` 370; the BLAST block is 560 by 270. Act two: plates 240 by 64 at `x` 270, 540, 810, blocks 210 by 120, five per tower with the fifth a green INBOX block, dashed `GhostSlot` outlines marking the empty slots until each block lands, the safe line 22 px above the fifth block, bunting at `y` 545 (sag 24). The SPAM beat fills the top of the frame with a `DustCloud` rising from the wreck. The caption card is fixed on screen at `y` 1530. Camera: hook close up at scale 1.65 on the floor, whole tower at 0.98, blast and topple at 0.84 to 0.86, SPAM at 1.4 centred at `y` 1250, act two starting at 1.35 near `y` 1170 and easing out to 1.22 near `y` 1056 as the towers grow, so the towers and safe line fill the frame.
+1. **Solve.** Rapier (deterministic build), one unit = one cube of 4.5 cm with gravity to match, 1440 steps a second, 480 poses a second kept in `out/tower/<id>/takes/`. Every frame is a lookup, on any machine the same.
+2. **Choose.** Dozens of slightly different stackings are solved; the one that falls well and lies readably wins.
+3. **Paint.** Only then letters go onto the faces that ended up towards the camera, turned upright, on sides the camera has not shown before.
+4. **Film.** Cycles, eight samples and a denoiser, true motion blur and depth of field. `grade` steadies the frames along their motion, then film curve, bloom, vignette, grain.
+5. **Sound** from the list of contacts.
 
-## Components (`studio/src/v4/kits/tower.tsx`)
+| File | Does |
+|---|---|
+| `tools/tower.sh` | every step |
+| `tools/tower_sim.mjs`, `tower_core.py` | solver; plan, clock, camera, seeds, letters |
+| `tools/tower_blocks.py` | shapes, wood, paint, prints |
+| `tools/tower_places.py`, `tower_setup.py` | sets and light; scans, models, fonts |
+| `tools/tower_film.py`, `tower_grade.py` | Blender step; picture finish |
+| `tools/tower_sound.py`, `tower_check.py`, `tower_finish.py` | sound, judge of the plan, delivery |
 
-| Component | Props | For |
+Heavy files live in `out/tower/` (ignored by git). The film is `reels/<id>/film.json`, optionally `place.py`, `shapes.py`, `prints/*.png`.
+
+## Steps
+
+```bash
+tools/tower.sh setup                        # once per machine
+tools/tower.sh new 200-english-blocks nursery-morning   # or veranda-tiles, table-night
+tools/tower.sh sim 200-english-blocks       # solve, choose seeds, paint; prints the moments. `sim <id> fix` solves one take again
+tools/tower.sh check 200-english-blocks     # until "no problems"
+tools/tower.sh look 200-english-blocks 0,2.3,5   # small stills at film seconds, 5 to 10 s each
+tools/tower.sh draft 200-english-blocks     # small moving film with sound: judge timing here, not in stills
+tools/tower.sh stills 200-english-blocks 0,5     # final quality
+tools/tower.sh film 200-english-blocks      # all frames; stopped, it goes on where it was
+tools/tower.sh finish 200-english-blocks my-name # grade, sound, two copies, reports
+```
+
+Voice first (`motion-voice`): `studio/public/vo/<id>/vo.wav` and `words.json`. In a remote session run `draft` and `film` detached (`setsid nohup ... &`) and wait in the same turn. Order: `sim` and `check`, `look` at every shot, `draft`, final stills of hook, hit, verdict and offer, `film`.
+
+`film` does not notice a changed plan: frames that exist are kept. After a change delete the frames it touches in `out/tower/<id>/frames/`, or the whole folder after a new `sim`.
+
+## film.json
+
+Copy `starter-film.json` in this folder; it uses nearly everything once. Lengths in **u** (one cube): x right, y away from the camera, z up, floor 0. Film times are seconds or `{"word": i}`, `{"word": i, "end": true}`, `{"line": n}`, each with `"plus"`. Words and lines count from zero.
+
+### takes: what falls
+
+```json
+"takes": {"fall": {"secs": 3.5, "seeds": 60,
+  "stacks": [{"name": "tower", "at": [0,0], "turn": 8, "mess": 0.6, "layers": ["cube . cube", "cube cube", "plank", "cube cube*3"]}],
+  "blocks": [{"id": "BIG", "shape": "cube", "size": 2.1, "over": "tower", "colour": "red"}],
+  "events": [{"t": 0.3, "do": "drop", "block": "BIG", "height": 8}]}}
+```
+
+- **Shapes** `cube` 1x1x1, `half` 1x1x0.5, `brick` 2x1x1, `plank` 3x1x0.5, `long` 4x1x0.5, `pillar`, `disc`, `roof`, `arch` 3x1x1.5, `ball`. `size` a factor or `[x,y,z]`. `mesh` with `"mesh": "name"`: `shapes.py` has `def name(): return verts, faces, parts` in u (`parts` = point lists, one convex piece each), optional `def material(name, block)`.
+- **Stack** `layers` from the bottom: shapes side by side, `.` a gap of half a u, `/` next row in depth, `*3` that layer three times, `cube:blue` a colour. `mess` 0 to 1. `on` a single block as foundation, or `z`. `size` scales all. Blocks are called `<stack>.<layer>.<index>` from zero; `cube cube*3` makes three layers.
+- **Single block** `at` `[x,y]` on what is below, or `[x,y,z]`; or `over` a stack with `off` `[x,y]`; `turn`, `colour`, `style`, `density` (3 for something heavy), `bounce`, `friction`.
+- **Events** in take seconds:
+
+| `do` | what |
+|---|---|
+| `drop` | falls from `height` u above its place |
+| `knock` | gets the speed `push` `[x,y,z]` in u/s; use it on a `ball` (60 to 90) or a `pillar`, not on a tower block without a cause |
+| `pull` | drawn out `by` `[x,y,z]` in `secs` |
+| `set` | carried by an unseen hand from where it lies (or `from`) `to` `[x,y]` in `secs`, let go just above. `turn`, `face`, `stand`, `on: true` when it shall stand on others |
+| `lower` | comes straight down into its place in the stack from `from` u above, in `secs`; let go `height` (0.06) above it |
+| `bump` | the floor jumps for an instant, `push` `[0.3,0,3]` |
+
+Blocks that wait for `drop`, `lower` or `set` with `from` are not there before their time.
+- **To make it really fall.** The solver is honest: a sound tower takes a block on its middle and stays up. Give it a weak foot (one or two cubes under a plank), let the heavy block land off its centre (`off` 0.5 to 0.8 u, `density` 1.5 to 3) and read `down` in the output of `sim` (1 = every block fell). Two cubes deep and ten high makes a dense heap; a single column throws its blocks far apart.
+- `bounce` 0.15, `friction` 0.55, `floor_bounce`, `floor_friction` in a take keep the rubble together; the defaults (0.28, 0.42, 0.3, 0.5) are livelier.
+- `"from": "fall"`: the take begins with the rubble in which that take ended, same blocks, same paint.
+- `seeds`: about 1 s of one core each. 24 to try, 60 to 160 for a word. `"seed": 27` fixes the choice; write it in when you like a fall. `wish`: `{"falls": ["tall"], "stands": ["small"], "within": 9, "down": 0.8, "up": {"BIG": "front"}}`.
+
+### clock: which moment is seen when
+
+```json
+"clock": [{"at": 0, "take": "fall", "show": 0.2},
+          {"at": {"word": 9}, "show": "BIG.hit", "speed": 0.22},
+          {"at": {"word": 12}, "show": "first-floor", "speed": 0.3},
+          {"at": {"word": 15}, "show": "rest"},
+          {"at": {"line": 3}, "take": "fix", "show": 0, "speed": 0.8}]
+```
+
+`show`: take seconds, or `X.hit`, `X.floor`, `first-floor`, `break`, `rest`, `end`, or `{"moment": "X.hit", "plus": -0.1}`. Between entries the speed changes softly. `speed` fixes it at that entry. `take` starts a new run: do that on a cut. A smaller `show` later runs time backwards, which builds a structure out of its own rubble.
+
+A real tower is on the floor in a third of a second. Show falls at 0.2 to 0.4 of life, hands at 0.7 to 1. Put the hit exactly on its word and the first quarter second after it slowest: that is where weight is seen. Do not cut inside the first half second after the hit unless the next shot shows the same moment larger.
+
+### words and prints
+
+- `{"text": "SPAM", "take": "fall", "when": "rest", "view": "rubble", "ink": "red"}`: painted after the fall, needs a view with `"at": "word:SPAM"`. Three to five letters, 14 cubes or more, 24 is comfortable. `sim` prints the cost; under 1.5 reads well. The engine may turn that view by up to 24 degrees and tilt it by 12 (`az_free`, `el_free`).
+- With `"blocks": [...]` in reading order: the face each of them turns to the view gets the letter. Spaces in the text are skipped.
+- `{"text": "BLAST", "take": "fall", "block": "BIG", "face": "all"}`: a word on one block; `front back left right top bottom`, `quarter` turns it. `"field": true` puts a cream panel under it.
+- `{"print": "envelope", "share": 0.2}` scattered on cubes, kept off every face that is in view while a word reads. Prints: `envelope invoice domain plane warning clock sun moon star heart tick cross bell shield key arrow`, own black shapes in `prints/<name>.png` at 1000 px.
+- Inks `red blue green yellow orange cream black white` or `[r,g,b]`.
+- `paint`: `style` `natural` (bare wood, coloured line and print), `painted` (matte, worn to the wood), `lacquer` (glossy courtyard toys); `wear` 0 to 1; `font` `alfa ultra holtwood rozha bevan`; `colours` list. On painted blocks letters stand on a cream panel, so they read on any colour.
+
+One cube per letter in the safe width gives about 135 px letters for four, 110 px for five. A word on one block (`brick`, `plank`, `[6,1,1.4]`) can be larger.
+
+### Camera
+
+View: `at` a point, a block, `stack:tower`, `word:SPAM`; `across` u that fill the width there, or `wide` pixels the word fills; `az` to the right plus, `el` above plus; `lens` mm for a picture 24 mm wide; `f`; `px` where the target sits; `focus`; `roll`; `path` list of places flown through, `ease` `soft inout linear in out whip`; `follow` a block with `lag`, `keep` `[1,0,1]` (axes), `off`.
+Shot: `from`, `view`, `push` (0.05), `orbit`, `rise` (degrees over the shot), `hand` (0.25), `shake` (0.6, only from real hits), `focus` `[{"at","on","secs"}]`.
+
+| Shot | Numbers to start from |
+|---|---|
+| hook, toy height | across 15 to 12, az -26 to -16, el 4 to 2.5, lens 32, f 3.2 |
+| the hit | across 7, el -10 (looking up at the top), lens 40, f 4 |
+| the fall | across 16, el 5 to 10, lens 30, f 4, hand 0.5, shake 1 |
+| the word in the rubble | wide 920, el 52, lens 50, f 8, push 0.05 |
+| hands, a row of letters | across 8.5 to 7, el 14 to 9, lens 45, f 5.6 |
+| macro on an edge | across 3, el 8, lens 70, f 5.6 |
+
+- No view over a quarter of the film. Neighbours differ by 1.6 times in size or by 25 degrees.
+- Low cameras make blocks big. Above `el` 20 they are toys on a floor again; keep that for words.
+- The eye may not go into the floor: height = `at` z + distance times sin(el). `check` tells.
+
+### Light
+
+`light`: `[{"at": 0, "set": {"sun": {"az": 60, "el": 14}}}, {"at": 9, "set": {"sun": {"az": 95, "el": 40}, "sky": 0.6}, "secs": 4}]`. Without `secs` it is a step: put it on a cut. A number is strength against the balance of the set. `az` 0 is the camera side, plus is right, 180 behind the blocks.
+
+- Low sun (12 to 20) for standing towers. For a word seen from above raise it to 30 or more or letters that lie on top go dark.
+- One key from the side, the other colour in the shadow. Let a shadow edge cross the floor, not the key word.
+- `grade` `{"exposure","contrast","saturation","white","grain","vignette","bloom"}`, or a list with `at`, `set`, `secs`.
+
+## Places
+
+| Base | What | Groups |
 |---|---|---|
-| `Nursery`, `BackToys`, `Vignette` | `floorY`, `tint` | the set: wall, floor, light, blurred toys at the sides |
-| `toyCam` | `f`, `shots` (`{at, x, y, s, r}`) | transform for the world layer (origin `0 0`) |
-| `towerPose` | `f`, `{x, floorY, w, h, drops, fall, height, sway, jitter, kicks}` | pose of every block in a tower on any frame: falling, landed, swaying |
-| `Block` | `x`, `y`, `w`, `h`, `rot`, `color`, `label`, `icon`, `glow`, `squash`, `seed` | one toy block, centre anchored |
-| `simulateTopple` | `start` bodies (`{x, y, w, h, rot, vx, vy, va, snap}`), `frames` | cached collapse; index it with `frame - topple` |
-| `Dust` | `f`, `at`, `x`, `y`, `spread` | puffs on landings and the crash |
-| `DustCloud` | `f`, `at`, `x`, `y`, `width`, `count`, `life`, `rise` | a big lingering cloud rising after a crash |
-| `GhostSlot` | `f`, `at`, `until`, `x`, `y`, `w`, `h`, `color` | dashed outline of a block still to come |
-| `ContactShadow` | `x`, `w`, `opacity` | the tower's shadow on the floor |
-| `Plate` | `f`, `at`, `x`, `w`, `label`, `h` | DOMAIN base plates |
-| `SafeLine` | `f`, `at`, `y`, `x0`, `x1`, `labelOut` | the dashed limit with its tag |
-| `Flag` | `f`, `at`, `x`, `y`, `text` | INBOX sign on top of a tower |
-| `Bunting` | `f`, `at`, `y`, `text`, `size` | letter pennants that drop in |
-| `Stamp`, `ToyCard`, `Shake` | | SPAM, the caption card, hits |
+| `nursery-morning` | old oak boards, barred window sun, blue-green wall, shelf, basket | `sun sky` |
+| `veranda-tiles` | patterned cement tiles, lime wall, red step, steel tumbler, brass, plants | `sun sky` |
+| `table-night` | walnut table, one lamp, window lights far away | `lamp sky town dawn` |
 
-## Scene grammar
+Own set in `reels/<id>/place.py`, metres, `U = 0.045`:
 
-| Scene | Job | Set | Timing |
-|---|---|---|---|
-| Hook | the rule of the world | close on the floor, the first block lands with dust | block on "send" |
-| Stack | growth | blocks drop one by one, camera pulls back, sway grows, card says it holds | one block per beat |
-| Blast | the threat | camera pulls back, the giant red block descends and slams on top, violent sway | slam on "blast" |
-| Topple | the decisive event | the tower collapses, rubble bounces, a big dust cloud and shake | on "and it all comes down" |
-| Spam | consequence | SPAM stamped over the rubble | on "spam" |
-| Rebuild | the fix | rubble slides away, bunting drops, plates pop, blue blocks build three short towers | blocks on the fix words |
-| Details | method | glow for warm-up, the safe line draws, one more block per tower stays under it | on each fix word |
-| Payoff | steady | INBOX signs pop on each tower | on "every single day" |
-| End card | CTA | `EndCard reveal="dissolve" top={420}` | at the URL word |
+```python
+import tower_places as tp
+def build(spec):
+    P = tp.base("nursery-morning", spec)                 # or tp.Place()
+    P.floor("oak", wear=0.4)                             # "oak", "tiles", a Poly Haven name, a material
+    P.model("wicker_basket_01", at=(0.4, 0.6, 0), turn=20, solid=True)   # fetched when missing
+    P.box("shelf", (0, 1.2, 0.3), (0.8, 0.2, 0.02), P.wood())
+    P.lamp("bulb", at=(0.4, -0.2, 0.6), to=(0, 0, 0), size=0.05, watts=8, colour=(1, .7, .4))
+    return P
+def update(P, frame, seconds, pose): ...                 # optional, before every frame; pose("BIG") = 4x4 in metres or None
+```
 
-## Writing a script for this style
-
-- 35 to 45 words. Building words carry it: block, stack, tower, drop, holds, comes down, builds.
-- The big failure is one physical word you can print on a block (BLAST, BULK, RUSH), at most 6 characters.
-- Card texts at most 22 characters.
-- Leave about a second between the slam word and "comes down" so the tower can wobble before it falls.
-- No numbers on blocks, plates or cards.
-
-## Variations
-
-- Pull-out tower: blocks are pulled out instead of added; the last pull topples it.
-- Sand castles on a beach, a wave instead of the blast.
-- Stacking cups or plates on a waiter's tray.
-- Topics that fit: sending volume, team workload, tech debt, scaling too fast.
+Look at it alone: `/opt/towerenv/bin/python tools/tower_places.py nursery-morning out.png az=.. el=..`. Plain `bpy` is allowed; film frame n is scene frame n. Keep x -0.55 to 0.55 and y -1 to 0.6 free for blocks. Everything stands on something. No signs, no clocks with numerals, no real names on scans.
 
 ## Sound
 
-`12-thump` for each early block, `11-click` for quick stacked blocks, `14-suck` as the blast appears, `11-thud` on the slam, `11-crack` plus `09-thud` plus `12-thump` for the topple, `07-stamp` for SPAM, `06-ruler` for the bunting, `11-click` for each brand block, `10-swell` for warm-up, `13-marker` for the safe line, `11-pop` plus `10-chime` for the INBOX signs, `05-sting` on the end card.
+One synthesised wooden knock per contact: size sets the pitch, force the level, the floor its body; slow motion lowers and lengthens it; backwards it swells and stops. `sound`: `hush` `[{"at","secs"}]` empties the room (0.4 s before the hit), `room` level, `clear_db` how far effects stay under the voice (8), `gain`, `hits` `[{"at","kind":"low"}]`. Put the hit in a gap of the voice of a quarter second; under a word it is held down. You cannot hear: read the report, and say that sound was only measured.
 
 ## Checks
 
-- The tower top and the BLAST block stay inside the frame at the blast zoom.
-- Rubble that matters (the BLAST block) rests flat with its label upright (`snap: 180`).
-- Plate labels, bunting letters and signs are at least 56 px after the act two zoom.
-- The safe line tag fades before the signs rise past it.
-- No frame between the rubble sweep and the first brand block is empty: the bunting and plates arrive first.
+- [ ] `check` prints no problem, or you can say why you keep one
+- [ ] `sim` reported no block in the way of a `set`, and no word cost over 1.5
+- [ ] hook, hit, verdict and offer side by side at thumb size: four different pictures
+- [ ] the standing tower does not give the word away
+- [ ] draft with the sound off: a stranger can say what was too much and what helped
+- [ ] in every frame around the hit: no block inside another, no block that stops in the air
+- [ ] 20 final frames in a row at full size: shadows and wood stand still, no patches crawl
+- [ ] `finish` reports about -14 LUFS and peaks at or under -1 dB; look at each frame `flashes.py` names
+- [ ] the last two seconds still move
 
-## Pitfalls
+## Limits and traps
 
-- `simulateTopple` caches by its inputs; start bodies built from `random()` keyed by index stay identical between frames, which keeps the cache hit and the result deterministic. Never seed them with the frame.
-- `towerPose` anchors the tower at its floor point; give act two towers the plate top (`FLOOR_Y` minus the plate height) as `floorY`.
-- Block glow uses `screen` blending; above about 0.4 it washes out blue blocks.
-- Debris flies outside the frame; the sweep moves pieces away from the centre, so pieces at exactly `x` 540 need a fallback direction (already handled with `|| 1`).
+- **Time:** see `ENGINE-READY.md` for measured numbers. Eight samples are enough; more samples cost time and are hardly seen.
+- Changing blocks, events, seeds count or the solver changes the fall. Fix `seed` once the film is approved.
+- At 218 u/s2 the solver's default contacts are too soft: blocks sank a quarter of a cube into each other. `contact_natural_frequency` 150 in `tower_sim.mjs` cures it; `check` measures it (over 0.05 u).
+- Luck needs cubes: with fewer than 14 on the floor a word of four is rare. Raise cubes first, then `seeds`.
+- Blender's persistent data keeps the shading of the first frame on objects that turn, unless their mesh is used twice. The engine gives every block a hidden twin; do the same for things you turn yourself in `place.py`.
+- No hand, no string, no soft things, no liquid. Blocks do not break.
+- Letters are only painted on cubes automatically. Long words go on one long block.
+- `set` passes through other blocks on its way; send it over them (it lifts by itself) and look.
+- Sound is measured, never heard.
+
+## Quick storyboard
+
+The old drawn version can still sketch a script in a minute: `python3 tools/new_reel.py --from tower-stack`. Flat, front view, blocks fall through each other. **Never deliver it.**
