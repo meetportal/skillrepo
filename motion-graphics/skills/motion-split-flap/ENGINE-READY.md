@@ -7,7 +7,7 @@ Start signal for reels 163 to 166. Merge this branch (`claude/split-flap-next`) 
 | Feature | State |
 |---|---|
 | Colour flaps, pictures, giant words, waves, `short` drum | works, from 4 x 1 giant modules to 36 x 52 small ones |
-| Path views | push-in and pass along the flaps looked at frame by frame: no seams, no doubled edges. Orbit and crane use the same code; result noted below as soon as I have seen it |
+| Path views | push-in and pass along the flaps looked at frame by frame: no seams, no doubled edges. Orbit past the edge of the case also seen and good; crane uses the same code |
 | Lamps as layers, `light`, a lamp group called like one of your own emitters | works on board, flaps and hall |
 | `people` | works; soft walker, case on wheels, coat |
 | `movers` (railway `train`, or your own from `S.mover`) | works, throws its shadow and reflects; no motion blur of its own, so keep it behind the board |
@@ -51,3 +51,4 @@ A path that was stopped goes on where it was when started again.
 ## Fixes after this file
 
 - 20:37 UTC: no stripes on fast flaps any more; `dust` can be seen; `stick`, `fail`, `beams` and `rain` seen and good. Only the film step changed, no new plates needed.
+- 20:42 UTC: orbit seen, good.
