@@ -14,20 +14,20 @@
  {
   "id": "2-read",
   "from": 82,
-  "to": 118,
+  "to": 119,
   "what": "company domain"
  },
  {
   "id": "3-close",
-  "from": 118,
-  "to": 169,
-  "what": "home becomes roam"
+  "from": 119,
+  "to": 194,
+  "what": "deals becomes goal, silence"
  },
  {
   "id": "4-verdict",
-  "from": 169,
+  "from": 194,
   "to": 236,
-  "what": "silence, one clack, spam"
+  "what": "one clack: spam"
  },
  {
   "id": "5-read",
@@ -90,19 +90,25 @@
   "what": "the same row: inbox"
  },
  {
-  "id": "15-read",
+  "id": "15-hall",
   "from": 672,
-  "to": 742,
-  "what": "start free, the address"
+  "to": 703,
+  "what": "start free, the board makes room"
  },
  {
-  "id": "16-rake",
+  "id": "16-read",
+  "from": 703,
+  "to": 742,
+  "what": "the address"
+ },
+ {
+  "id": "17-rake",
   "from": 742,
   "to": 760,
   "what": "the pay line runs"
  },
  {
-  "id": "17-read",
+  "id": "18-read",
   "from": 760,
   "to": 837,
   "what": "the offer"

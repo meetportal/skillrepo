@@ -42,22 +42,42 @@ def two_pass(raw, wav, out, kbps, audio):
         f.unlink()
 
 
+def hold_peak(out, wav, audio):
+    """AAC can lift a peak by two decibels: when a finished copy is over -1.1, limit lower and swap only its sound"""
+    lim = 0.74
+    for _ in range(5):
+        i, tp = export.loudness(out)
+        if tp <= -1.1:
+            break
+        lim *= 10 ** (-(tp + 1.35) / 20)
+        t, f = out.with_suffix(".limited.wav"), out.with_suffix(".swap.mp4")
+        run(["ffmpeg", "-y", "-v", "error", "-i", wav, "-af", f"aresample=192000,alimiter=limit={lim:.4f}:attack=2:release=60:level=false,aresample=48000", "-c:a", "pcm_s24le", t])
+        run(["ffmpeg", "-y", "-v", "error", "-i", out, "-i", t, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", audio, "-ar", "48000", "-shortest", "-movflags", "+faststart", f])
+        f.replace(out)
+        t.unlink()
+
+
 def main():
     ap = argparse.ArgumentParser(description="Finish a split-flap film")
     ap.add_argument("id")
     ap.add_argument("name")
+    ap.add_argument("--peaks", action="store_true", help="only check and repair the peaks of the two finished copies")
     ap.add_argument("--drive-mb", type=float, default=6.4)
     a = ap.parse_args()
     spec = fc.load_spec(a.id)
     base = fc.ROOT / "out/flap" / a.id
-    print(run_py("flap_sound.py", a.id))
-    print("mix", loud(base / "mix.wav", base / "loud.wav"))
+    if not a.peaks:
+        print(run_py("flap_sound.py", a.id))
+        print("mix", loud(base / "mix.wav", base / "loud.wav"))
     fin, small = fc.ROOT / "out/flap/final", fc.ROOT / "out/flap/drive"
     fin.mkdir(exist_ok=True, parents=True)
     small.mkdir(exist_ok=True, parents=True)
     d = float(spec["duration"])
-    two_pass(base / "raw.mp4", base / "loud.wav", fin / f"{a.name}.mp4", 6000, "192k")
-    two_pass(base / "raw.mp4", base / "loud.wav", small / f"{a.name}.mp4", min(6000, int(a.drive_mb * 8000 / d - 104)), "96k")
+    if not a.peaks:
+        two_pass(base / "raw.mp4", base / "loud.wav", fin / f"{a.name}.mp4", 6000, "192k")
+        two_pass(base / "raw.mp4", base / "loud.wav", small / f"{a.name}.mp4", min(6000, int(a.drive_mb * 8000 / d - 104)), "96k")
+    hold_peak(fin / f"{a.name}.mp4", base / "loud.wav", "192k")
+    hold_peak(small / f"{a.name}.mp4", base / "loud.wav", "96k")
     for p in (fin / f"{a.name}.mp4", small / f"{a.name}.mp4"):
         i, tp = export.loudness(p)
         pr = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_name,width,height,r_frame_rate,pix_fmt,nb_frames:format=duration,size", "-of", "json", str(p)], capture_output=True, text=True).stdout

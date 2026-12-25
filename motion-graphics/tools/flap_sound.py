@@ -172,7 +172,13 @@ def main():
     v = voice(vo, n, spec["vo_at"]) if vo.exists() else np.zeros((n, 2))
     env = signal.sosfiltfilt(signal.butter(1, 5, fs=SR, output="sos"), np.abs(v).mean(1))
     duck = db(spec.get("duck_db", -5) * np.clip(env / 0.035, 0, 1))[:, None]
-    out = v + board * duck * g
+    # the voice comes first: while someone speaks, even a full clatter stays `clear_db` below the words
+    soft = lambda x, f: signal.sosfiltfilt(signal.butter(1, f, fs=SR, output="sos"), (x ** 2).mean(1)).clip(1e-12) ** 0.5  # noqa: E731
+    vl, bl = soft(v, 2.5), soft(board * duck * g, 6)
+    room = np.clip(vl * db(-spec.get("clear_db", 7)) / bl, 0.08, 1)
+    speaking = np.clip((vl - 0.006) / 0.010, 0, 1)
+    keep = signal.sosfiltfilt(signal.butter(1, 6, fs=SR, output="sos"), 1 - speaking * (1 - room)).clip(0.05, 1)[:, None]
+    out = v + board * duck * g * keep
     fade = int(0.35 * SR)
     out[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 1.5
     d = fc.ROOT / "out/flap" / a.id
@@ -184,7 +190,12 @@ def main():
     sf.write(d / "board.wav", board / max(1, np.abs(board).max()), SR, subtype="PCM_24")
     (d / "landings.json").write_text(json.dumps(log))
     lufs = lambda x: 20 * math.log10(np.sqrt((x ** 2).mean()) + 1e-9)  # noqa: E731
-    print(json.dumps({"clicks": len(log), "voice_rms_db": round(lufs(v), 1), "board_rms_db": round(lufs(board), 1), "board_peak_db": round(20 * math.log10(np.abs(board).max()), 1), "hush": spans}))
+    gaps = []
+    for l in sorted({w["line"] for w in spec["words"]}):
+        ws = [w for w in spec["words"] if w["line"] == l]
+        i, j = int((ws[0]["start"] + spec["vo_at"]) * SR), int((ws[-1]["end"] + spec["vo_at"]) * SR)
+        gaps.append(round(lufs(v[i:j]) - lufs((board * duck * g * keep)[i:j]), 1))
+    print(json.dumps({"voice_over_board_db_per_line": gaps, "clicks": len(log), "voice_rms_db": round(lufs(v), 1), "board_rms_db": round(lufs(board), 1), "board_peak_db": round(20 * math.log10(np.abs(board).max()), 1), "hush": spans}))
 
 
 if __name__ == "__main__":

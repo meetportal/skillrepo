@@ -24,7 +24,7 @@ You are filming a machine in a place, not animating letters. Decide where the bo
 
 ## How it works
 
-Rendering every frame would take days here. Instead, per camera view Blender makes: the blank board at full quality, the place behind it, and all flaps together at 13 hinge angles (light on the flap) and 9 (shadow behind it), small. `flap_film.py` then prints letters with the measured light, lays falling flaps in exact perspective, moves the camera by reprojecting board and place separately, exposes and adds light grain. On four cores: about 7 minutes of machine per view and 10 to 15 minutes for a film of 27 s.
+Rendering every frame would take days here. Instead, per camera view Blender makes: the blank board at full quality, the place behind it, and all flaps together at 13 hinge angles (light on the flap) and 9 (shadow behind it), small. `flap_film.py` then prints letters with the measured light, lays falling flaps in exact perspective, moves the camera by reprojecting board and place separately, exposes and adds light grain. On four cores: 5 to 8 minutes of machine per view (the railway set up to 12) and about 13 minutes for a film of 28 s.
 
 | File | Does |
 |---|---|
@@ -115,7 +115,7 @@ Fonts in the cache are OFL: Barlow Semi Condensed, Jost, Overpass, Archivo Narro
 
 ## Sound
 
-One synthesised click per flap at its landing time: a tick, short plastic tones, a little case, with its own pitch per module, its place left to right from the picture, louder and drier in close views, wetter in the hall. The last flap of a module is heavier and bounces; a settling row adds a thud. Behind it a room tone and the echo of the place from `room`. The voice gets the same chain as other reels and the board steps back under it. `hush` empties the room before a key word; no flap may land inside it, and `check` says so. `board_db` lifts or lowers the machine, `duck_db` how far it steps back.
+One synthesised click per flap at its landing time: a tick, short plastic tones, a little case, with its own pitch per module, its place left to right from the picture, louder and drier in close views, wetter in the hall. The last flap of a module is heavier and bounces; a settling row adds a thud. Behind it a room tone and the echo of the place from `room`. The voice gets the same chain as other reels and the board steps back under it. `hush` empties the room before a key word; no flap may land inside it, and `check` says so. `board_db` lifts or lowers the machine, `duck_db` how far it steps back, and `clear_db` (7) is the distance it always keeps below a spoken word, even in a full clatter; the tool prints that distance per line.
 
 You cannot hear: compare `landings.json` with the peaks in `board.wav`, read the loudness report, and say that the sound was only measured.
 
@@ -147,6 +147,10 @@ You cannot hear: compare `landings.json` with the peaks in `board.wav`, read the
 - Aim the macro at modules that turn for longest, not at the first ones; `check` counts the landings in the middle of close shots.
 - Two rows running in the hall view at once are 100 flaps: fine to look at, too much under a sentence.
 - Black flaps under a lamp mirror nothing but still shine at a flat angle: check rakes early with `look`.
+- A rake from the side of the key meets the mirror angle: the whole board burns white. Rake from the other side, or give those views their own key (`lights` per view, the other lamp at 0).
+- Hold back the last letter for the verdict: write `SP M`, keep a `hush`, then `SPAM` with its A on the word. One flap says more than a roar.
+- To empty a full board as one wave, send every row through a line of `&` (the last flap of the drum) with `sweep`, a little later per row, then to an empty text; show it in the hall view.
+- When a row goes to a far word in a close shot, `set` it a few flaps before the word exactly on the cut; nobody can have seen that row jump.
 - Do not add glow, vignettes that show, or lens dirt. The light in the plates is enough.
 
 ## Quick drafts

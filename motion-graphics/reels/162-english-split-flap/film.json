@@ -113,6 +113,8 @@
   }
  },
  "duration": 27.9,
+ "duck_db": -12,
+ "board_db": 1,
  "vo_at": 0.3,
  "board": {
   "cols": 12,
@@ -144,7 +146,7 @@
     },
     {
      "text": "",
-     "at": 22.75,
+     "at": 24.0,
      "max": 1.7
     }
    ]
@@ -221,7 +223,7 @@
     },
     {
      "text": "",
-     "at": 23.0,
+     "at": 23.85,
      "max": 1.75
     }
    ]
@@ -294,7 +296,7 @@
     },
     {
      "text": "",
-     "at": 24.2,
+     "at": 24.35,
      "max": 1.75
     }
    ]
@@ -303,18 +305,22 @@
    "row": 5,
    "steps": [
     {
-     "text": "DEALS",
-     "at": 0.1
+     "text": "HOME",
+     "at": 0.0
     },
     {
-     "text": "HOME",
+     "text": "DEALS",
      "at": 2.76,
      "rate": 19
     },
     {
-     "text": "ROAM",
-     "at": 5.25,
-     "rate": 17
+     "text": "GOAL",
+     "at": 5.15
+    },
+    {
+     "text": "ROAL",
+     "at": 6.46,
+     "how": "set"
     },
     {
      "text": "SPAM",
@@ -424,7 +430,7 @@
     },
     {
      "text": "",
-     "at": 23.4,
+     "at": 24.15,
      "max": 1.75
     }
    ]
@@ -456,7 +462,8 @@
    "px": [
     532,
     775
-   ]
+   ],
+   "exposure": 0.12
   },
   "macro": {
    "at": [
@@ -498,7 +505,7 @@
     "key": 0.45,
     "city": 2.4
    },
-   "exposure": 0.3,
+   "exposure": 0.12,
    "px": [
     540,
     790
@@ -603,8 +610,8 @@
   },
   {
    "view": "close",
-   "from": 3.95,
-   "what": "home becomes roam",
+   "from": 3.9667,
+   "what": "deals becomes goal, silence",
    "kick": 3,
    "move": {
     "to": {
@@ -614,8 +621,8 @@
   },
   {
    "view": "verdict",
-   "from": 5.62,
-   "what": "silence, one clack, spam",
+   "from": 6.467,
+   "what": "one clack: spam",
    "kick": 5,
    "move": {
     "to": {
@@ -753,9 +760,23 @@
    }
   },
   {
-   "view": "read",
+   "view": "hall",
    "from": 22.4,
-   "what": "start free, the address",
+   "what": "start free, the board makes room",
+   "kick": 1,
+   "move": {
+    "from": {
+     "in": 0.05
+    },
+    "to": {
+     "in": 0.07
+    }
+   }
+  },
+  {
+   "view": "read",
+   "from": 23.42,
+   "what": "the address",
    "kick": 1.5,
    "move": {
     "to": {
