@@ -182,7 +182,7 @@ ROWS = [  # words, height, colour, from the top terrace down
 WID = {'FREE': 2.75, 'MEIN': 2.95, 'START': 3.05, 'KARO': 2.65, 'PAISE': 3.35, 'TAB': 2.35, 'JAB': 1.7, 'KAAM': 2.05, 'KARE': 1.95}
 def offer(times, seed=1):
     """times: real seconds at which each word touches its terrace"""
-    R = random.Random(seed); T = Take(max(times)+2.6, rest=.14, fric=.6); z = [0]; base = .8
+    R = random.Random(seed); T = Take(max(times)+2.6, rest=.14, fric=.6); z = [0]; base = .95
     T.add('site', (5.75, .95, base), (0, -2.0, base/2), quat(.3), 'pnk', text='mailinfra.co'); lev = base; n = 0; tops = []
     for r in range(len(ROWS)-1, -1, -1): tops.append((r, lev)); lev += ROWS[r][1]
     T.add('foot', (6.0, 7, .2), (0, 2.05, -3), col='wood')                       # unused, keeps the list readable

@@ -171,6 +171,8 @@ def build(spec=None):
     R = lime('wall_right', 'blue_plaster_weathered', (.20, .40, .46), .6, (.45, (.60, .50, .36))); box('right', (2.0, 0, 1.2), (.2, 4.6, 2.5), R, 0)
     door(-.42, back+.78)
     pillar((-.78, back+.05)); pillar((.60, back+.05)); pillar((1.6, back+.05))
+    bm = wood('beam', (.17, .07, .03), .5, (3, 40, 40)); b_ = box('beam', (0, back+.05, 2.66), (4.2, .15, .16), bm, .006); b_.visible_shadow = False
+    for i_ in range(15): r_ = box('rafter', (-1.95+i_*.28, back+.40, 2.79), (.06, 1.1, .09), bm, .004); r_.visible_shadow = False
     # niche shelf with brass, day bed, plants, tumbler
     model('vintage_day_bed', (1.25, back+.50, .12), 0, .8); model('brass_pot_02', (.17, back+.52, .12), 30, 1.)
     model('potted_plant_01', (.86, .72, 0), 40, 1.); model('potted_plant_04', (-1.05, .62, 0), 10, 1.4); model('planter_pot_clay', (-1.28, .30, 0), 0, .55)

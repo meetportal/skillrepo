@@ -88,7 +88,7 @@ if A.dump:                                                  # what sounds: every
 bpy.ops.wm.read_factory_settings(use_empty=True); place.build(); S = bpy.context.scene; S.render.engine = 'CYCLES'; c = S.cycles; c.samples = A.spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .015; c.adaptive_min_samples = 12
 c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.denoising_prefilter = 'ACCURATE'; c.max_bounces = 4; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.use_light_tree = False; c.transmission_bounces = 2; c.sample_clamp_indirect = 6; c.sample_clamp_direct = 0; c.caustics_reflective = c.caustics_refractive = False; c.blur_glossy = .5
 S.render.resolution_x, S.render.resolution_y, S.render.resolution_percentage = 1080, 1920, A.pct; S.render.threads_mode = 'FIXED'; S.render.threads = A.threads; S.render.use_persistent_data = True
-S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'; S.render.use_motion_blur = not A.noblur; S.render.motion_blur_shutter = .5; S.render.motion_blur_position = 'CENTER'
+S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'; S.render.use_motion_blur = not A.noblur; S.render.motion_blur_shutter = .32; S.render.motion_blur_position = 'CENTER'
 S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_depth = '16' if A.pct == 100 else '8'; S.render.image_settings.compression = 15; S.render.fps = 30
 OBJ = {}
 for tn, tk in T.items():
@@ -129,18 +129,18 @@ def shade(s):
     p = s.get('shade'); card.hide_render = not p
     if p: card.location = Vector(p)*U+sun.rotation_euler.to_quaternion()@Vector((0, 0, .75)); card.rotation_euler = sun.rotation_euler
 def render(f):
-    t = f/FPS; s = shot(t+.0005); lo, hi = max(s['a'], t-.25/FPS), min(s['b']-1e-4, t+.25/FPS); pa, pb = pose_all(s, lo), pose_all(s, hi)
+    t = f/FPS; s = shot(t+.0005); lo, hi = max(s['a'], t-.16/FPS), min(s['b']-1e-4, t+.16/FPS); pa, pb = pose_all(s, lo), pose_all(s, hi)
     for (tn, i), o in OBJ.items():
         id_ = T[tn].meta[i]['id']; ii = i
         if s.get('over') and id_ == 'BIG' and tn == 'hold': ii = T['fall'].i['BIG']; on = True             # hanging: the bell whose print faces us
         else: on = tn == s['take'] and id_ not in s.get('hide', ()) and pa[i, 2] < 60 and not (s.get('over') and id_ == 'BIG')
         o.hide_render = not on
-        if on: key(o, f-.25, f+.25, *[(Vector(p[ii, :3].tolist())*U, Quaternion((p[ii, 6], *p[ii, 3:6].tolist()))) for p in (pa, pb)])
+        if on: key(o, f-.16, f+.16, *[(Vector(p[ii, :3].tolist())*U, Quaternion((p[ii, 6], *p[ii, 3:6].tolist()))) for p in (pa, pb)])
     main.hide_render = not s.get('main'); 
     for k, o in enumerate(mails):
         o.hide_render = 'mail' not in s
-        if 'mail' in s: key(o, f-.25, f+.25, *[(Vector(p)*U, q) for p, q in (self_stack(lo, k), self_stack(hi, k))])
-    v, l0, q0, d0 = cam_pose(s, lo); _, l1, q1, d1 = cam_pose(s, hi); key(cam, f-.25, f+.25, (l0, q0), (l1, q1))
+        if 'mail' in s: key(o, f-.16, f+.16, *[(Vector(p)*U, q) for p, q in (self_stack(lo, k), self_stack(hi, k))])
+    v, l0, q0, d0 = cam_pose(s, lo); _, l1, q1, d1 = cam_pose(s, hi); key(cam, f-.16, f+.16, (l0, q0), (l1, q1))
     cd.lens = v['lens']; cd.shift_x = -(v['px'][0]-540)/1080; cd.shift_y = (v['px'][1]-960)/1080; cd.dof.focus_distance = (d0+d1)/2; cd.dof.aperture_fstop = v['f']; light(s, t); shade(s)
     rp = s.get('rope'); rope.hide_render = not rp
     if rp:

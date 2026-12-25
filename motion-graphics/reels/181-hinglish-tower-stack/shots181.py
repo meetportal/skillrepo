@@ -19,6 +19,9 @@ def PRINTS(tn, i, m):
     if m.get('text'):
         ink = B.COL['blu'] if m['col'] == 'crm' else B.CREAM if m['col'] in ('grn', 'blu', 'pnk', 'tur') else B.INK
         return [(B.print_text(m['text'], s[0], s[2]), 1, -1, 0, s[0]*.97, s[2]*.97, ink)]
+    DAY = {'t0.0.0': 'AAJ', 't1.0.0': 'KAL', 't2.0.0': 'PARSO'}.get(m['id'])
+    if DAY: return [(B.print_text(DAY, 2, 1), 1, -1, 0, 1.94, .97, B.INK if m['col'] == 'yel' else B.CREAM)]
+    if m['id'] == 'deck0': return [(B.print_text('WARM-UP', 3.6, .5), 1, -1, 0, 3.5, .5, B.INK)]
     if m['id'][0] == 't' and m['id'].endswith('.0') and tn in ('days', 'hold') and int(m['id'][3])*2+int(m['id'][1]) in (0, 3, 4, 6, 7, 10): return [(B.print_mark('mail'), 1, -1, 0, .95, .95, B.INK if m['col'] == 'yel' else B.CREAM)]
     if tn == 'fall' and i % 2: return [(B.print_mark('mail'), 1, -1, 0, .92, .92, B.CREAM if m['col'] in ('grn', 'blu', 'pnk', 'tur') else B.INK)]
     return out
@@ -41,8 +44,8 @@ def rope_on(slack=None):
     return f
 # ---------------------------------------------------------------- light
 SKY = (.50, .67, 1.)
-NOON = dict(az=-128, el=54, p=11, c=(1, .92, .80), sky=SKY, skyp=1.15, at=(0, 0, 4), ev=0.)
-MORN = dict(az=112, el=30, p=9, c=(1, .70, .42), sky=(.55, .68, 1.), skyp=1.35, at=(0, 0, 1), ev=.25)
+NOON = dict(az=-128, el=54, p=12.5, c=(.98, .97, .95), sky=(.44, .63, 1.), skyp=1.0, at=(0, 0, 4), ev=0.)
+MORN = dict(az=112, el=30, p=9, c=(1, .70, .42), sky=(.55, .68, 1.), skyp=1.5, at=(0, 0, 1), ev=.5)
 GOLD = dict(az=-122, el=33, p=11.5, c=(1, .74, .45), sky=(.60, .70, 1.), skyp=1.6, at=(0, 0, 5), ev=.30)
 L = lambda b, **k: {**b, **k}
 HIT = FJ['hit']; V = lambda **k: {**dict(f=5.6, lens=40, px=(540, 860), focus=k['at']), **k}
@@ -50,29 +53,31 @@ bend = HIT+.30; crash = [h for h in T['fall'].hits if (h[1] == -1 or h[2] == -1)
 FLOOR = next((h[0] for h in T['fall'].hits if h[1] < 0 and h[2] == T['fall'].i['BIG'] or h[2] < 0 and h[1] == T['fall'].i['BIG']), HIT+.5)
 wx = T['fall'].x[-1][WORD][:, :3].mean(0); WC = (float(wx[0]), float(wx[1]), .5)
 AR = T['days'].j['arrive']; order = sorted(AR.values())
+def turned(v, t, tk):
+    i = tk.i['BIG']; v[i, 3:] = (Ro.from_quat(v[i, 3:])*Ro.from_euler('z', -76, degrees=True)).as_quat()       # before it falls, the print looks at us
 def self_stack(t, k):
     """khud, chalata, hai: three letters of one's own accord, each comes down and sits on what is there"""
-    t1 = (w(48), w(49), w(50))[k]; x, z, turn = ((-1.02, 2.0, 5), (0.98, 2.0, -6), (-.02, 3.0, 3))[k]; r = (t1-t)/.34
+    t1 = (w(48), w(49), w(50))[k]; x, z, turn = ((-.78, 2.0, 5), (0.74, 2.0, -6), (-.02, 3.0, 3))[k]; r = (t1-t)/.34
     dz = 60 if r > 1.6 else 9*max(0, r)**1.8 if r > 0 else .10*math.sin(min(1, (t-t1)/.11)*math.pi) if t-t1 < .11 else 0
     return (x, -.02, z+.5+dz), Quaternion((0, 0, 1), math.radians(turn+max(0, r)*25))
 INB = tuple(f'in{n}' for n in range(5))
 SHOTS = [
- dict(n='1 looming', a=0, take='fall', clock=[(0, 0), (9, 0)], over=hang(lambda t: 2.6-.9*sm(t/1.6), 3.4, .4, 24), rope=rope_on(), light=[L(NOON, at=(-1, -1, 6)), L(NOON, at=(.5, -1, 6))],
-      cam=[(0, V(at=(0, 0, 12.2), across=15.5, az=34, el=33, lens=20, f=8, px=(540, 960), focus=(0, 0, 15))), (1, V(at=(0, 0, 12.4), across=13.6, az=24, el=31, lens=20, f=8, px=(540, 960), focus=(0, 0, 15)))]),
+ dict(n='1 looming', a=0, take='fall', clock=[(0, 0), (9, 0)], over=hang(lambda t: 2.0-.9*sm(t/1.6), 2.0, .4, 48), rope=rope_on(), light=[L(NOON, at=(-1, -1, 6)), L(NOON, at=(.5, -1, 6))],
+      cam=[(0, V(at=(0, 0, 10.2), across=15.2, az=60, el=19, lens=22, f=8, px=(540, 990), focus=(0, 0, 15))), (1, V(at=(0, 0, 10.0), across=14.2, az=50, el=16, lens=22, f=8, px=(540, 990), focus=(0, 0, 15)))]),
  dict(n='2 belly', a=1.52, take='fall', clock=[(0, 0), (9, 0)], over=hang(1.2, 1.1, .4, 8), rope=rope_on(), light=[L(NOON, az=-150, el=42, at=(-1.5, -1, 16)), L(NOON, az=-150, el=42, at=(.6, -1, 16))],
       cam=[(0, V(at=(0, -1.7, 17.4), across=6.3, az=16, el=4, lens=75, f=8, px=(540, 800))), (1, V(at=(0, -1.7, 17.4), across=5.5, az=7, el=2, lens=75, f=8, px=(540, 800)))]),
  dict(n='3 under', a=3.22, take='fall', clock=[(0, 0), (9, 0)], over=hang(lambda t: 1.7-1.5*sm((t-3.2)/.95), 1.6), rope=rope_on(), light=[L(NOON, at=(1, 0, 3)), L(NOON, at=(0, 0, 5))],
       cam=[(0, V(at=(0, 0, 9.0), across=8.6, az=14, el=-47, lens=20, f=8, px=(540, 820))), (1, V(at=(0, 0, 9.2), across=8.0, az=6, el=-48, lens=20, f=8, px=(540, 820)))]),
  dict(n='4 naya inbox', a=4.18, take='fall', clock=[(0, 0), (9, 0)], over=hang(.0, .8), light=[L(NOON, at=(0, -.6, .6))],
       cam=[(0, V(at=(0, -.65, .75), across=4.6, az=66, el=8, lens=50, f=7, px=(540, 1010))), (1, V(at=(0, -.65, 1.0), across=5.0, az=52, el=6, lens=50, f=7, px=(540, 1010)))]),
- dict(n='5 hit', a=6.28, take='fall', clock=[(6.28, .045), (6.40, .055), (w(17)-.01, HIT-.004), (w(17)+.10, HIT+.018), (7.1, .46), (7.75, .76)], shake=1., light=[L(NOON, at=(0, -1, 8))],
+ dict(n='5 hit', a=6.28, take='fall', clock=[(6.28, .045), (6.40, .055), (w(17)-.01, HIT-.004), (w(17)+.10, HIT+.018), (7.1, .46), (7.75, .76)], shake=1., over=turned, light=[L(NOON, at=(0, -1, 8))],
       cam=[(0, V(at=(.1, 0, 14.2), across=7.6, az=13, el=-13, lens=32, f=6.3, px=(540, 940))), (1, V(at=(.1, 0, 13.4), across=6.9, az=8, el=-10, lens=32, f=6.3, px=(540, 940)))]),
  dict(n='6 burst', a=7.72, take='fall', clock=[(7.72, .745), (8.27, .905), (w(23), 1.0778), (9.3, 1.29), (9.75, 1.62), (10.6, 2.6)], shake=.9, light=[L(NOON, at=(WC[0], WC[1], .5))],
-      cam=[(0, V(at=(0, 0, 6.5), across=11, az=48, el=3, lens=30, f=8)), (.42, V(at=(WC[0]*.5, WC[1]*.5, 3.0), across=12.5, az=24, el=30, lens=32, f=8)), (.74, V(at=WC, across=6.6, az=4, el=54, lens=38, f=8, px=(540, 760))), (1, V(at=WC, across=5.5, az=WAZ, el=56, lens=40, f=8, px=(540, 760)))]),
+      cam=[(0, V(at=(0, 0, 6.5), across=11, az=48, el=3, lens=30, f=8)), (.42, V(at=(WC[0]*.5, WC[1]*.5, 3.0), across=12.5, az=24, el=30, lens=32, f=8)), (.74, V(at=WC, across=6.6, az=4, el=54, lens=38, f=8, px=(540, 760))), (1, V(at=(WC[0]+.35, WC[1], .5), across=6.3, az=WAZ, el=56, lens=40, f=8, px=(540, 760)))]),
  dict(n='7 aaj', a=10.62, take='days', clock=[(10.62, order[0]-.24), (w(27)-.02, order[0]+.02), (12.82, order[0]+.09)], light=[L(MORN, at=(-6.5, -3.5, 0)), L(MORN, at=(-3.2, -1.6, .5))], hide=tuple(m['id'] for m in T['days'].meta if m['id'] != 't0.0.0'),
       cam=[(0, V(at=(-3.05, -1.9, .75), across=5.4, az=-34, el=5, lens=45, f=5.6, px=(540, 930))), (1, V(at=(-3.05, -1.9, .75), across=4.1, az=-22, el=7, lens=45, f=5.6, px=(540, 930)))]),
  dict(n='8 days', a=12.82, take='days', clock=[(12.82, .42), (w(30), 3.0), (14.4, 4.0)], light=[L(MORN, az=95, el=44, at=(-16, -4, 0)), L(MORN, az=75, el=52, at=(12, 2, 0))], light_linear=True,
-      cam=[(0, V(at=(0, -.6, 1.2), across=11.6, az=20, el=33, lens=34, f=8, px=(540, 880))), (1, V(at=(0, -.6, 1.9), across=11.2, az=8, el=27, lens=34, f=8, px=(540, 880)))]),
+      cam=[(0, V(at=(0, -.9, 1.1), across=10.4, az=20, el=33, lens=34, f=8, px=(540, 880))), (1, V(at=(0, -.9, 1.7), across=9.8, az=8, el=27, lens=34, f=8, px=(540, 880)))]),
  dict(n='9 main', a=14.42, take='days', clock=[(14.42, 4.2), (16.0, 6.4), (16.9, 7.6)], main=True, shade=(-1.6, -10.5, 1), light=[L(MORN, at=(.5, 0, 2)), L(MORN, at=(1.2, .6, 2))],
       cam=[(0, V(at=(-.9, -10.4, 1.7), across=5.6, az=-7, el=9, lens=48, f=2.8, px=(540, 1010), focus=(-1.5, -11.2, 1))), (.45, V(at=(-.7, -10.4, 1.7), across=5.8, az=-6, el=9, lens=48, f=2.8, px=(540, 1010), focus=(-1.5, -11.2, 1))), (1, V(at=(-.4, -10.4, 1.9), across=6.2, az=-3, el=10, lens=48, f=2.8, px=(540, 1010), focus=(-1.5, -11.2, 1)))]),
  dict(n='10 again', a=16.95, take='hold', clock=[(16.95, .35), (w(40), 1.60), (19.5, 2.2)], rope=rope_on(), light=[L(GOLD, at=(1.5, -1, 6)), L(GOLD, at=(.5, -1, 6))], hide=INB,
@@ -80,9 +85,9 @@ SHOTS = [
  dict(n='11 holds', a=w(40)-.10, take='hold', clock=[(w(40)-.10, 1.50), (w(40), 1.60), (19.8, 2.6)], shake=.5, rope=rope_on(lambda t: sm((t-w(40)-.05)/.8)), light=[L(GOLD, at=(0, -1.4, 6))], hide=INB,
       cam=[(0, V(at=(.1, -.6, 6.4), across=5.6, az=-31, el=8, lens=60, f=6.3, px=(540, 900))), (1, V(at=(.1, -.6, 6.4), across=6.3, az=-23, el=7, lens=60, f=6.3, px=(540, 900)))]),
  dict(n='12 inbox', a=19.78, take='hold', clock=[(19.78, 2.98), (w(43), 3.24), (21.4, 4.6)], shake=.5, light=[L(GOLD, az=-140, at=(-.6, -1.9, 6)), L(GOLD, az=-140, at=(.3, -1.9, 6))],
-      cam=[(0, V(at=(0, -1.9, 6.4), across=7.2, az=20, el=13, lens=55, f=9, px=(540, 860))), (1, V(at=(0, -1.9, 6.3), across=6.3, az=8, el=9, lens=55, f=9, px=(540, 860)))]),
+      cam=[(0, V(at=(0, -1.9, 6.4), across=7.2, az=20, el=18, lens=55, f=9, px=(540, 860))), (1, V(at=(0, -1.9, 6.3), across=6.3, az=8, el=15, lens=55, f=9, px=(540, 860)))]),
  dict(n='13 khud', a=21.36, take='build', clock=[(21.36, .95), (21.55, .80), (22.40, .055), (22.55, .04), (24.2, 0.)], mail=True, light=[L(GOLD, az=-135, at=(-2.2, -.5, 1)), L(GOLD, az=-135, at=(.6, -.5, 1))],
       cam=[(0, V(at=(-.8, -.3, 1.5), across=9.2, az=-52, el=3.5, lens=24, f=8, px=(540, 900))), (.36, V(at=(0, -.4, 1.6), across=6.9, az=-31, el=2.5, lens=25, f=8, px=(540, 860))), (1, V(at=(0, -.5, 1.75), across=5.9, az=-9, el=4, lens=28, f=8, px=(540, 840)))]),
  dict(n='14 offer', a=24.12, take='offer', clock=[(24.12, 0), (28.7, 4.58)], shake=.35, light=[L(GOLD, az=-146, el=36, at=(-3.6, -1, 4)), L(GOLD, az=-136, el=30, at=(3.0, -1, 4))], light_linear=True,
-      cam=[(0, V(at=(0, .5, 7.6), across=7.9, az=-17, el=5, lens=40, f=11, px=(540, 760), focus=(0, 0, 6))), (.64, V(at=(0, -.6, 3.0), across=6.95, az=-5, el=7, lens=40, f=11, px=(540, 742), focus=(0, -1.2, 4))), (1, V(at=(0, -.6, 2.75), across=6.6, az=2.5, el=8, lens=40, f=11, px=(540, 742), focus=(0, -1.2, 4)))]),
+      cam=[(0, V(at=(0, .5, 7.6), across=7.9, az=-17, el=5, lens=40, f=11, px=(540, 760), focus=(0, 0, 6))), (.64, V(at=(0, -.6, 3.1), across=7.0, az=-5, el=7, lens=40, f=11, px=(540, 742), focus=(0, -1.2, 4))), (1, V(at=(0, -.6, 2.85), across=6.7, az=2.5, el=8, lens=40, f=11, px=(540, 742), focus=(0, -1.2, 4)))]),
 ]

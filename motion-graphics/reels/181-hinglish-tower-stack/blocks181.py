@@ -77,12 +77,12 @@ def enamel(name, col, dims, prints=(), gloss=.24, wear=1., seed=0):
 def block(meta, prints=(), wear=1., seed=0, col=None):
     d = meta['size']; name = 'B_'+meta['id']; col = col or meta['col']
     if meta['shape'] == 'bell':
-        k = d*U; v, f, p_, g = shapes.kettlebell(); o = place.mesh(name, [tuple(q*k for q in w) for w in v], f, enamel(name, col, (d*4.7, d*2.0, d*shapes.HT), prints, .30, .0), True)
+        k = d*U; v, f, p_, g = shapes.kettlebell(True); o = place.mesh(name, [tuple(q*k for q in w) for w in v], f, enamel(name, col, (d*4.7, d*2.0, d*shapes.HT), prints, .30, .0), True)
         o.data.materials.append(place.wood('grip', (.46, .25, .10), .34, (60, 60, 60))); o.data.materials.append(place.M('band', .25, colour=COL['red']).m)
         for i in g['handle']: o.data.polygons[i].material_index = 1
         for q in o.data.polygons:
             z = q.center.z/k+shapes.HT/2
-            if q.index in g['body'] and (.62 < z < .86 or 3.55 < z < 3.75): q.material_index = 2
+            if q.index in g['body'] and (.50 < z < .74 or 3.55 < z < 3.75): q.material_index = 2
         return o
     if meta['shape'] == 'disc':
         r, h = d[0]/2*U, d[2]*U; b = .0025; o = place.lathe(name, [(0, -h/2), (r-b, -h/2), (r, -h/2+b), (r, h/2-b), (r-b, h/2), (0, h/2)], (0, 0, 0), enamel(name, col, d, prints, .3, .4, seed)); return o
