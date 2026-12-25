@@ -77,6 +77,10 @@ World coordinates equal screen coordinates at camera scale 1. The slot is at `SL
 
 `15-whir-short` for every row that feeds (-26 dB), `15-whir` for the totals, `05-tick` when a neutral value develops, `10-error` softly on red values, `09-thud` on the bad total, `07-stamp` for the stamp, `07-tear` for the tear, `07-rustle` and `07-sheet` for the crumple, `11-whoosh` for the toss, `10-green` for each check, `10-chime` for the good total, `14-whoosh` and `05-sting` into the end card.
 
+## Shoot it on the desk
+
+The finished receipts can be laid on a photo-scanned desk with real light, shadows and a handheld camera instead of the drawn background. See "Shoot paper on a real desk" in `motion-build`. Tested: the bad receipt lies top left, and the Mail Infra one lands bottom right on "receipt", clear of the stamp. Print them 820 wide with a `gap` row of 60 at the end, because the paper normally stops at the printer and cuts the stamp. Keep the drawn version for the printing itself.
+
 ## Checks
 
 - Text on the receipt stays inside `x` 60 to 1020 and `y` 250 to 1650 in every frame (the follow camera leaves 230 px above the paper).

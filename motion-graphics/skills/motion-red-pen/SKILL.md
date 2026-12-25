@@ -81,6 +81,10 @@ World coordinates equal screen coordinates at camera scale 1. The page is `PAGE`
 
 `07-sheet` under the opening page, `06-pen-short` for the underline, `07-scribble` for each circle and each handwritten line, `06-pen` for every strike (louder for the double strike, with `09-thud`), `07-stamp` for APPROVED, `07-sheet` and `06-sheet` for the fold, `06-slide` for the tray, `08-land` for the drop, `10-chime` with the seal, `14-whoosh` and `05-sting` into the end card.
 
+## Shoot it on the desk
+
+The marked-up plan can be laid on a photo-scanned desk with real light, shadows and a handheld camera instead of the drawn background. See "Shoot paper on a real desk" in `motion-build`. Tested: the crossed-out plan lies there, and the corrected one lands on "instead". Use a sheet 980 wide with the content moved in by 50, because the loops run past the 880 page. Lay a red pen beside it. Keep the drawn version when the moving pen is the point.
+
 ## Checks
 
 - Every typed line and every circle stays inside `x` 60 to 1020 in every camera shot (camera scale at most 1.15).

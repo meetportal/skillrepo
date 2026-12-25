@@ -103,7 +103,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `tools/export.py` | loudness, delivery encode, cover, SRT, report |
 | `tools/mix.py` | voice chain (high-pass, denoise, EQ, de-ess, compression), sidechain ducked music, word keyed SFX |
 | `tools/space_vo.py` | sentence-end pauses in the voice-over, cut only between words, word timings shifted |
-| `tools/qa.py` | frame by frame QA against the shot list: size and frame rate, coverage, pops, holds, quiet seconds, empty frames, edge clipping, 30 fps strips |
+| `tools/qa.py` | frame by frame QA against the shot list: size and frame rate, coverage, pops, judder, holds, quiet seconds, empty frames, edge clipping, 30 fps strips |
 | `tools/build.sh` | render, QA, mix, export in one command; renders every frame at 2x and shrinks it back so slow moves glide (`SS=4` for very slow drifts, `SS=1` for a fast draft) |
 | `tools/new_reel.py` | start a new reel by copying any style's reference reel or starter under a new id and composition |
 | `tools/sample_words.py` | placeholder word timings for a script, to preview a starter or a new reel before it is voiced |

@@ -64,6 +64,28 @@ def pops(rows, cuts):
     return out
 
 
+def judder(rows, cuts, win=18):
+    """Stretches where the picture moves in steps: every second or third frame jumps and the ones between barely change."""
+    d = np.array([r["diff"] for r in rows])
+    hit = np.zeros(len(d), int)
+    for a in range(1, len(d) - win):
+        seg = d[a:a + win]
+        if any(a <= c < a + win for c in cuts if c) or np.percentile(seg, 80) < 0.6:
+            continue
+        for step in (2, 3):
+            on, off = max(((seg[k::step], np.delete(seg, np.s_[k::step])) for k in range(step)), key=lambda q: np.median(q[0]))
+            if np.percentile(on, 25) > 2.2 * np.percentile(off, 75):
+                hit[a:a + win] = step
+    out, start = [], None
+    for i, h in enumerate(np.r_[hit, 0]):
+        if start is not None and h != hit[start]:
+            out.append({"from": start, "to": i - 1, "steps_of": int(hit[start])})
+            start = None
+        if h and start is None:
+            start = i
+    return out
+
+
 def holds(rows, min_len, ignore_from):
     out, start = [], None
     for r in rows + [{"f": len(rows), "diff": 99}]:
@@ -143,7 +165,7 @@ def main() -> None:
     n = len(rows)
     cuts = [s["from"] for s in shots]
     end_card = next((s["from"] for s in shots if s["id"].startswith("end")), n)
-    report = {"frames": n, "spec": spec(args.video), "shots": [], "pops": pops(rows, cuts), "holds": holds(rows, 40, end_card),
+    report = {"frames": n, "spec": spec(args.video), "shots": [], "pops": pops(rows, cuts), "judder": judder(rows, cuts), "holds": holds(rows, 40, end_card),
               "quiet_seconds": quiet_seconds(rows, end_card), "audio": audio(args.video)}
     report["empty_frames"] = [r["f"] for r in rows if r["cov"] < 0.004 and r["f"] < end_card]
     report["edge_clipping"] = [r["f"] for r in rows if r["edge"] > 0.02]
@@ -174,7 +196,7 @@ def main() -> None:
     lines.append("|---|---|---|---|---|---|---|---|")
     for s in report["shots"]:
         lines.append(f"| {s['id']} | {s['seconds']} | {s['what']} | {s['coverage_mean']} | {s['coverage_min']} | {s['content_height_mean']} | {s['motion_mean']} | {s['still_frames']} |")
-    for key in ["pops", "holds", "quiet_seconds", "empty_frames", "edge_clipping", "unsafe_frames"]:
+    for key in ["pops", "judder", "holds", "quiet_seconds", "empty_frames", "edge_clipping", "unsafe_frames"]:
         lines += ["", f"{key}: {report[key] if len(str(report[key])) < 600 else str(report[key])[:600] + ' ...'}"]
     lines += ["", f"silences: {report['audio']['silences']}"]
     (args.out / "report.md").write_text("\n".join(lines) + "\n")

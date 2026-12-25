@@ -83,6 +83,10 @@ The booklet is `BOOK` (x 60, y 230, 960 by 1540) with the spiral above it; every
 
 `13-flip` on every page flip, `06-ruler` as an arrow draws, `15-clunk` for each part that lands, `11-plop` for trays, `11-pop` for small parts, `07-fire` softly under the flames, `10-tick-hi` with the gauge, `12-click` and `05-send` for the send button, `10-error` with a prohibition sign, `09-buzzer` and `13-marker` with the big cross, `10-green` and `10-chime` for checks, `14-whoosh` and `05-sting` into the end card.
 
+## Shoot it on the desk
+
+The booklet pages can be laid on a photo-scanned desk with real light, shadows and a handheld camera instead of the drawn background. See "Shoot paper on a real desk" in `motion-build`. Tested: one finished page per step, each landing on the last. Use a sheet 1100 wide with the art moved in by 40, because the figure reaches past the 960 page, and leave out the spiral.
+
 ## Checks
 
 - Header text stays below screen `y` 250 and the footer above 1650 in every camera shot (see the camera rule in Layout).
