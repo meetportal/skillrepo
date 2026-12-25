@@ -169,6 +169,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `114-english-fable-book` | a pop-up storybook gatekeeper decides whose letters pass | Brian |
 | `117-english-stock-ticker` | one name: a late-night trading terminal where the domain's reputation climbs slowly, one cold blast halts it and drags invoices, hiring and support down, then a portfolio of warming sending domains climbs quietly into replies | Brian |
 | `120-english-blueprint` | one wire: a cyan electrical drawing where billing, support and hiring run off one wire until cold outreach overloads it and the lights go out, then a revised sheet gives cold email its own limited circuits that light up with replies | Brian |
+| `123-english-swiss-grid` | where it's sent from: screen printed Swiss posters where the usual cold email advice shrinks to a footnote, the From line strikes out the main domain and re-sets a quiet one, warm-up and pace fill the grid and a reply becomes the quote poster | Brian |
 | `124-hinglish-marble-jar` | a courtyard game of kanche: one jar breaks, many hold | Guddu |
 | `125-english-marble-jar` | two jars, same marbles, and a filter that watches how fast they land | Brian |
 | `126-hinglish-snakes-ladders` | saanp seedhi: sending everything at once is the snake, the ladders are the slow way up | Raju |

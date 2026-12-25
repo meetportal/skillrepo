@@ -74,3 +74,31 @@ Start: `python3 tools/new_reel.py --from 12 --id <NN>-<language>-<slug> --comp S
 - Variations: colour pair, grid column count, diagram shapes.
 - Fits: principles, systems, clear statements.
 - Check before rendering: stills of every scene and transition, meaning text at least 44 px, safe area x 60 to 1020 and y 250 to 1650, no numbers or claims, end card from the reference reel.
+
+## Premium kit
+
+`studio/src/v4/kits/swiss-poster-pro.tsx` turns the grid into a physical object: a series of International Typographic Style posters, screen printed in black and signal red on heavy off-white stock and taped side by side on a wall. Each sheet carries its own printer's furniture (crop marks at the trim, registration targets, a colour control strip), a visible twelve-column grid in faint registration blue with column letters, a heavy top rule and a header row, and the poster's content. The type is Inter Tight (`fonts/swiss-InterTight-Variable.ttf`, SIL Open Font License) at weight 900 with tight tracking, sized to fill the grid. Ink is physical: a slight spread on every edge, red printed a hair out of register, red shapes overprinted in multiply so black shows through them, and a paper fibre texture plus an ink wear speckle (`public/swiss/paper.jpg`, `public/swiss/ink-wear.png`) blended over the whole sheet. One poster re-composes itself while the grid snaps (column lines jolt and flash on the beat); between acts the camera pulls back a little and pans along the wall to the next poster, where the taped corners and shadows show for a moment. Everything is 2D: depth comes from the wall pan, shadows and draw order.
+
+Example: reel `123-english-swiss-grid`, composition `Poster`, folder `studio/src/v4/reel123`. Start a new reel by copying that folder: `timing.ts` holds every beat (word indexes through `w`, hits snapped to the music with `onBeat`), the pans and the sheet ranges; `index.tsx` holds one render function per sheet; `sound.ts` builds `cues.json` from the same timing.
+
+| Component | Props | For |
+|---|---|---|
+| `useSwissReady` | | loads the grotesk and holds the render until it is ready |
+| `Wall` | `pans` (`{at, dur}`), `sheets` (`{from, to, render(f, live)}`), `kickY`, `focusY` | the wall of posters: a slow push on each sheet, a pull back and pan between sheets, tape and shadows only while panning, at most two sheets mounted at once; `live` is true only on the sheet the viewer is on |
+| `Sheet` | `grid` (`at`, `snaps`, `strength`, `letters`, `rows`), `under` | one printed sheet: paper, light from the top left, grid, printer's marks, content, paper and ink wear on top |
+| `GridLines`, `PrinterMarks` | | the registration-blue grid with snap jolts, and the crop marks, targets and colour strip (already inside `Sheet`) |
+| `Meta` | `left`, `leftSub`, `mid`, `right` | the poster's header row and heavy top rule |
+| `Slab` | `lines`, `size`, `y`, `x`, `color`, `weight`, `tracking`, `leading`, `enter` (`slam`, `drop`, `rise`, `set`, `cut`), `lineAt`, `out`, `outTo` (`left`, `up`, `cut`), `rate`, `outline`, `fillAt`, `accent` | huge type blocks: `slam` lands at full opacity on the hit frame with a small overshoot, `set` places letters one by one like metal type, `outline` draws non-printing blue guide type that `fillAt` prints in black, `accent` colours a letter range red |
+| `Strike` | `x`, `y`, `w`, `h`, `dur`, `rot` | a rough red strike drawn left to right through a word |
+| `Disc`, `Block`, `Rule` | | overprinted red disc, solid colour block revealed along the grid (with children), drawn rule |
+| `Label`, `BodyCopy` | | small set lines and column-aligned body copy for the colophon |
+| `TempBar` | `from`, `to`, `y`, `cold`, `warm` | a typographic temperature bar: one outlined cell per column filling red, tick scale, pointer, word labels |
+| `EnvelopeRow`, `Envelope` | `times`, `y`, `hot`, `replied` | solid envelope glyphs landing one per column on the beat; the newest or the replied ones in red |
+| `QuoteMark` | `size`, `x`, `y` | a huge red hanging quotation mark for a quote poster |
+| `SpecTable` | `rows` (`{label, value}`), `y`, `gap`, `stagger` | ruled specification rows with red tick squares (the product panel) |
+| `PosterCaption` | `words`, `voAt`, `skip`, `y` | the caption set as a poster line under a short red bar, spoken words in ink and the rest dim; skip the words the poster shows large |
+| `kick`, `onBeat`, `colX`, `spanW`, `Preload` | | camera kick on slams, beat snapping, grid geometry, hidden images so every CSS texture is waited for |
+
+Scene grammar in the example: COLD EMAIL ADVICE fills the first poster over an overprinted red disc, shrinks to a kicker and WORDS. slams in; SHORTER., FRIEND-/LIER. and a red ADD A / JOKE. slam in on the beat, then shrink into a footnote corner under FINE.*; the type slides off the grid and THE WORDS ONLY MATTER IF THEY ARRIVE. rises as blue layout guides, ARRIVE. printing in black as it is spoken; the grid snaps into an email header with an empty red From field; the From label grows into FROM at full width and sam@willowrig.co is set letter by letter, struck through in red under a NEVER. band; the struck domain drops to a footnote and trywillowrig.com is set in its place; a pan along the wall to WARMED UP. with a temperature bar filling across the columns; a hard cut to HUMAN PACE. with envelopes landing one per beat; the earlier words drop back in, set in mixed weights on the grid; a pan to a reply poster quoting the prospect under a huge red quote mark; it re-composes into a Mailinfra specification sheet; a last pan to Start / free. at full width, mailinfra.co set letter by letter and the offer line in red.
+
+Checks for this kit: every slam is fully visible on its first frame (a fade-in on a cut leaves a blank frame); measure grotesk widths before choosing sizes (caps run about 0.59 em at weight 900 and tracking -0.05 em, so eight capitals fit the grid at about 196 px); keep content between y 270 and 1150 and captions in the band at about y 1176; never let two big type blocks cross mid-move, use hard cuts on the beat for swaps; at most two sheets mounted at once; never use CSS 3D; mount the textures in `Preload`; verify a short real video render of a wall pan for flicker, not only stills.
