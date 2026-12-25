@@ -92,6 +92,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-poker-table/SKILL.md` | skill 84: a top-down green felt poker table with big chip stacks, gloved dealer hands, a river of cards and a rail |
 | `skills/motion-movie-trailer/SKILL.md` | skill 87: a cinematic movie trailer with big title cards, full-frame film shots, theatre marquees and a closing poster |
 | `skills/motion-kite-fight/SKILL.md` | skill 88: a Sankranti rooftop kite fight at golden hour with illustrated kites, manjha spools, terraces and a painted wall call to action |
+| `skills/motion-embroidery/SKILL.md` | skill 89: a filmed-looking embroidery hoop in Blender: real thread sews the words, one pull tears a word out, shears snip, the hoop turns over to show its back |
 | `skills/motion-brief/SKILL.md` | process: the idea, structure, hook and script |
 | `skills/motion-voice/SKILL.md` | process: approved voices, takes, timing |
 | `skills/motion-sound/SKILL.md` | process: a bed cut to the reel, sound cues, the mix |
