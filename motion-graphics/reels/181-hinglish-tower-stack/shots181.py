@@ -62,8 +62,8 @@ def self_stack(t, k):
     return (x, -.02, z+.5+dz), Quaternion((0, 0, 1), math.radians(turn+max(0, r)*25))
 INB = tuple(f'in{n}' for n in range(5))
 SHOTS = [
- dict(n='1 looming', a=0, take='fall', clock=[(0, 0), (9, 0)], over=hang(lambda t: 2.0-.9*sm(t/1.6), 2.0, .4, 48), rope=rope_on(), light=[L(NOON, at=(-1, -1, 6)), L(NOON, at=(.5, -1, 6))],
-      cam=[(0, V(at=(0, 0, 10.2), across=15.2, az=60, el=19, lens=22, f=8, px=(540, 990), focus=(0, 0, 15))), (1, V(at=(0, 0, 10.0), across=14.2, az=50, el=16, lens=22, f=8, px=(540, 990), focus=(0, 0, 15)))]),
+ dict(n='1 looming', a=0, take='fall', clock=[(0, 0), (9, 0)], over=hang(lambda t: 2.0-.9*sm(t/1.6), 2.0, .4, 48), rope=rope_on(), light=[L(NOON, at=(-2.5, -1, 16.5)), L(NOON, at=(.5, -1, 16.5))],
+      cam=[(0, V(at=(0, 0, 10.2), across=15.2, az=60, el=19, lens=22, f=8, px=(540, 1070), focus=(0, 0, 15))), (1, V(at=(0, 0, 10.0), across=14.2, az=50, el=16, lens=22, f=8, px=(540, 1070), focus=(0, 0, 15)))]),
  dict(n='2 belly', a=1.52, take='fall', clock=[(0, 0), (9, 0)], over=hang(1.2, 1.1, .4, 8), rope=rope_on(), light=[L(NOON, az=-150, el=42, at=(-1.5, -1, 16)), L(NOON, az=-150, el=42, at=(.6, -1, 16))],
       cam=[(0, V(at=(0, -1.7, 17.4), across=6.3, az=16, el=4, lens=75, f=8, px=(540, 800))), (1, V(at=(0, -1.7, 17.4), across=5.5, az=7, el=2, lens=75, f=8, px=(540, 800)))]),
  dict(n='3 under', a=3.22, take='fall', clock=[(0, 0), (9, 0)], over=hang(lambda t: 1.7-1.5*sm((t-3.2)/.95), 1.6), rope=rope_on(), light=[L(NOON, at=(1, 0, 3)), L(NOON, at=(0, 0, 5))],
@@ -79,7 +79,7 @@ SHOTS = [
  dict(n='8 days', a=12.82, take='days', clock=[(12.82, .42), (w(30), 3.0), (14.4, 4.0)], light=[L(MORN, az=95, el=44, at=(-16, -4, 0)), L(MORN, az=75, el=52, at=(12, 2, 0))], light_linear=True,
       cam=[(0, V(at=(0, -.9, 1.1), across=10.4, az=20, el=33, lens=34, f=8, px=(540, 880))), (1, V(at=(0, -.9, 1.7), across=9.8, az=8, el=27, lens=34, f=8, px=(540, 880)))]),
  dict(n='9 main', a=14.42, take='days', clock=[(14.42, 4.2), (16.0, 6.4), (16.9, 7.6)], main=True, shade=(-1.6, -10.5, 1), light=[L(MORN, at=(.5, 0, 2)), L(MORN, at=(1.2, .6, 2))],
-      cam=[(0, V(at=(-.9, -10.4, 1.7), across=5.6, az=-7, el=9, lens=48, f=2.8, px=(540, 1010), focus=(-1.5, -11.2, 1))), (.45, V(at=(-.7, -10.4, 1.7), across=5.8, az=-6, el=9, lens=48, f=2.8, px=(540, 1010), focus=(-1.5, -11.2, 1))), (1, V(at=(-.4, -10.4, 1.9), across=6.2, az=-3, el=10, lens=48, f=2.8, px=(540, 1010), focus=(-1.5, -11.2, 1)))]),
+      cam=[(0, V(at=(-.5, -10.4, 1.7), across=5.7, az=-17, el=9, lens=48, f=2.8, px=(540, 1010), focus=(-1.5, -11.2, 1))), (.45, V(at=(-.6, -10.4, 1.7), across=5.8, az=-8, el=9, lens=48, f=2.8, px=(540, 1010), focus=(-1.5, -11.2, 1))), (1, V(at=(-.8, -10.4, 1.9), across=6.2, az=7, el=10, lens=48, f=2.8, px=(540, 1010), focus=(-1.5, -11.2, 1)))]),
  dict(n='10 again', a=16.95, take='hold', clock=[(16.95, .35), (w(40), 1.60), (19.5, 2.2)], rope=rope_on(), light=[L(GOLD, at=(1.5, -1, 6)), L(GOLD, at=(.5, -1, 6))], hide=INB,
       cam=[(0, V(at=(0, 0, 8.4), across=13.4, az=24, el=-15, lens=27, f=6.3, px=(540, 900))), (1, V(at=(0, 0, 7.8), across=12.4, az=13, el=-13, lens=27, f=6.3, px=(540, 900)))]),
  dict(n='11 holds', a=w(40)-.10, take='hold', clock=[(w(40)-.10, 1.50), (w(40), 1.60), (19.8, 2.6)], shake=.5, rope=rope_on(lambda t: sm((t-w(40)-.05)/.8)), light=[L(GOLD, at=(0, -1.4, 6))], hide=INB,

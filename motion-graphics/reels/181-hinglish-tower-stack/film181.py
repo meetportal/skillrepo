@@ -86,8 +86,8 @@ if A.dump:                                                  # what sounds: every
     json.dump(dict(hits=out, dur=DUR, cuts=[s['a'] for s in SHOTS]+[DUR]), open(A.dump, 'w')); print(len(out), 'contacts'); sys.exit()
 # ------------------------------------------------------------------ scene
 bpy.ops.wm.read_factory_settings(use_empty=True); place.build(); S = bpy.context.scene; S.render.engine = 'CYCLES'; c = S.cycles; c.samples = A.spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .015; c.adaptive_min_samples = 12
-c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.denoising_prefilter = 'ACCURATE'; c.max_bounces = 4; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.use_light_tree = False; c.transmission_bounces = 2; c.sample_clamp_indirect = 6; c.sample_clamp_direct = 0; c.caustics_reflective = c.caustics_refractive = False; c.blur_glossy = .5
-S.render.resolution_x, S.render.resolution_y, S.render.resolution_percentage = 1080, 1920, A.pct; S.render.threads_mode = 'FIXED'; S.render.threads = A.threads; S.render.use_persistent_data = True
+c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.denoising_prefilter = 'ACCURATE'; c.denoising_quality = 'BALANCED'; c.max_bounces = 4; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.use_light_tree = False; c.transmission_bounces = 2; c.sample_clamp_indirect = 6; c.sample_clamp_direct = 0; c.caustics_reflective = c.caustics_refractive = False; c.blur_glossy = .5
+S.render.resolution_x, S.render.resolution_y, S.render.resolution_percentage = 1080, 1920, A.pct; S.render.threads_mode = 'FIXED'; S.render.threads = A.threads; S.render.use_persistent_data = A.pct < 100
 S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'; S.render.use_motion_blur = not A.noblur; S.render.motion_blur_shutter = .32; S.render.motion_blur_position = 'CENTER'
 S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_depth = '16' if A.pct == 100 else '8'; S.render.image_settings.compression = 15; S.render.fps = 30
 OBJ = {}
