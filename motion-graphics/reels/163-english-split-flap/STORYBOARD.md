@@ -20,3 +20,11 @@ Colour code: white = question, green = cleared or answered, red = the culprit on
 | 13 | 22.3 | A reply. | REPLY in green, runs out from that flap | near read, left | all tubes on, someone walks past |
 | 14 | 23.2 | Start free at mailinfra.co. | START FREE, then MAILINFRA.CO | from below, then read | day |
 | 15 | 25.8 | Pay once it works. | the address stays, PAY ONCE IT WORKS below | hall edge, slow pull | day, a traveller passes to the last frame |
+
+## As delivered
+
+- Board 8 x 6 in the `tight` cell; classic cells cut the big letters to pieces. Every word is a print from `letters.py`, which moves letters a few millimetres so no stroke falls into a gap.
+- Changed after two critics: envelope in the first frame, SUSPECT in the wide shot, MAIN and COLD over the two envelopes, OWN DOMAINS, and the pay line broken as PAY / ONCE IT WORKS (PAY ONCE / IT WORKS was read as a one-time price).
+- `python3 plan.py` writes `film.json`; `cut_voice.py` makes the voice cut; `letters.py` the prints. Views and `place.py` need new plates when they change, light and words do not.
+- `rain.pane` in `tools/flap_film.py` keeps the rain behind the window; added on this branch only.
+- Known weak: the sun stands complete for only about ten frames; most shots share the hanging board in the upper half.
