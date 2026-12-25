@@ -29,13 +29,13 @@
   "source_line": 3,
   "start": 8.235,
   "length": 1.225,
-  "gap_after": 0.95
+  "gap_after": 1.3
  },
  {
   "line": 4,
   "source": "73-hinglish-warmup-calendar",
   "source_line": 4,
-  "start": 10.41,
+  "start": 10.76,
   "length": 3.445,
   "gap_after": 0.3
  },
@@ -43,7 +43,7 @@
   "line": 5,
   "source": "73-hinglish-warmup-calendar",
   "source_line": 6,
-  "start": 14.155,
+  "start": 14.505,
   "length": 2.25,
   "gap_after": 0.42
  },
@@ -51,7 +51,7 @@
   "line": 6,
   "source": "73-hinglish-warmup-calendar",
   "source_line": 8,
-  "start": 16.825,
+  "start": 17.175,
   "length": 3.895,
   "gap_after": 0.42
  },
@@ -59,7 +59,7 @@
   "line": 7,
   "source": "73-hinglish-warmup-calendar",
   "source_line": 9,
-  "start": 21.14,
+  "start": 21.49,
   "length": 2.51,
   "gap_after": 0.26
  },
@@ -67,7 +67,7 @@
   "line": 8,
   "source": "73-hinglish-warmup-calendar",
   "source_line": 10,
-  "start": 23.91,
+  "start": 24.26,
   "length": 3.26,
   "gap_after": 1.1
  }

@@ -12,7 +12,7 @@ SEG = [  # source line, start, end, silence after
  (2,  4.795,  6.12, 0.00),   # Toh naye inbox se,
  (2,  6.260,  7.14, 0.00),   # pehle hi din,
  (2,  7.300,  8.82, 0.26),   # poori list ko email kyun?
- (3,  9.725, 10.95, 0.95),   # Seedha spam.
+ (3,  9.725, 10.95, 1.30),   # Seedha spam.
  (4, 11.615, 12.72, 0.00),   # Warm-up matlab,
  (4, 12.880, 13.80, 0.00),   # thoda aaj.
  (4, 14.080, 15.50, 0.30),   # Thoda zyada kal.
