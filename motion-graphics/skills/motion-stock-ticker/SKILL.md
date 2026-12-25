@@ -97,3 +97,30 @@ Screen coordinates. Header panel `y` 250 to 460, chart panel `y` 486 to 1338 (`C
 - `LineRow` renders SVG and must sit inside an `svg` element; it is not a positioned div.
 - `Tape` items loop four times in a 1600 px cycle; a set with only one short item leaves gaps, so give each set at least four items.
 - The header `donut` prop is replaced by the logo when an item has `brand`; give the first `Donut` part a negative `at` so frame 0 shows a full ring.
+
+## Premium kit
+
+`studio/src/v4/kits/trading-desk-pro.tsx` is the premium version of this style, built on `kits/premium.tsx`. The flat terminal becomes a late-night trading desk: a big curved monitor (top edge bowed up, bottom edge bowed down, darker screen sides and a diagonal gloss, all drawn in 2D) in a dark room with a warm lamp from the top left, a night window with city bokeh, a desk with a keyboard and a mug, and the screen's light spilling onto the wall and desk in the colour of the moment. The terminal is glossy and dark: a large ticker header (symbol, name, label, price, change pill), a smooth glowing price line with an area gradient over candlesticks and volume bars, an auto-scaling axis, a live price tag and a breathing leading point, and an LED dot-matrix ticker strip along the bottom. The camera stays close, so the monitor fills the frame, and moves by pans and small pushes. Use it instead of `kits/stock-ticker.tsx` for new reels; build to `motion-build`. No CSS 3D anywhere.
+
+Example reel: `reels/117-english-stock-ticker/` (composition `Reputation`, code in `studio/src/v4/reel117`, cues and shots from `sound.ts`). WLLW, the reputation of willowrig.co, climbs with small green +0.4% ticks; a COLD BLAST news flag pins to the line while volume swells; on "That." one wide red candle punches through the floor, the axis zooms out to catch it, the price counts down to a red minus thirty-eight percent and a breathing red HALTED banner lands. The camera tilts down to three linked sub-charts, INVOICES, HIRING and SUPPORT, that slide together and turn red with DOWN arrows on the words. An order ticket refuses the bet, then a hard cut to a portfolio of three sending domains with WARMING tags and slow, careful lines, a pull-back for "slow is the strategy", a dim quiet band, two green REPLY markers and a reply card. The Mailinfra logo takes the portfolio header, the tags turn HEALTHY, and a hero ticker banner carries the call to action while the LED strip scrolls it.
+
+| Component | Props | For |
+|---|---|---|
+| `DeskRoom` | `f`, `spill`, `alarm` | the room behind the monitor; draw it under a slower camera for parallax |
+| `CurvedMonitor` | `glow`, `alarm`, children | bezel, curved screen clip, gloss and a red edge glow for alarms; children use screen coordinates |
+| `DeskFront` | `spill` | stand, keyboard and mug in front of the monitor |
+| `TopBar` | `f`, `tabs`, `active`, `live`, `x`, `w` | terminal tabs and a LIVE dot |
+| `TickerHeader` | `f`, `symbol`, `name`, `label`, `price`, `change`, `tone`, `flashAt`, `x`, `w` | the big header; `flashAt` frames glow the price on each tick |
+| `candleGrid` | `from`, `to`, `period`, `merges` (`s`, `e`, `wide`), `vol` | the candle schedule; a merge makes one wide event candle |
+| `PriceChart` | `f`, `tc` (chart time, freeze it to halt), box, `price` (function of time), `candles`, `lo`, `hi`, `step`, `decimals`, `leadX`, `pxf`, `tone`, `flags`, `pops`, `halted` | line, area, candles, volume, axis, price tag, news flags and floating ticks |
+| `HaltBanner` | `f`, `at`, box, `title`, `sub`, `size` | the solid red banner that slams in and breathes |
+| `SubChart`, `MiniLine` | `label`, `values`, `hotAt`, `downAt` | linked small charts that light up on their word and turn red with DOWN |
+| `OrderTicket` | `at`, `outAt`, `rows` (`at`, `k`, `v`), `button`, `rejectAt`, `reject` | an order that fills row by row and gets refused |
+| `PortfolioRow` | `name`, `value` (function of time, 0 to 1), `t0`, `span`, `tc`, `tags`, `markers`, `quiet`, `enterAt` | one domain with a growing line, a status tag, REPLY markers and a quiet band |
+| `ReplyCard` | `at`, `outAt`, `initials`, `name`, `subject`, `body`, `size` | a reply arriving over the terminal |
+| `HeroBanner` | `at`, box, `kicker`, `lines` (`at`, `text`, `size`, `color`, `glow`) | the call to action as a ticker banner |
+| `LedTape` | `f`, `y`, `sets` (`at`, `items` of `text`, `tone`), `speed`, `size` | the LED strip; a set swaps in at its frame |
+| `TermCaption` | `words`, `voAt`, box, `size`, `hideFrom`, `accent` | captions on a dark terminal line |
+| `Shake`, `mix`, `Preload` | | the crash jolt, interpolation, and hidden `Img` for the grain tiles |
+
+Rules that keep it working: the chart samples `price` at any time, so the crash, ticks and noise all live in one function and the header, tag and candles agree; freeze `tc` to halt trading; animate `lo` and `hi` so a crash first punches through the floor and then the axis catches it; keep panels inside x 130 to 950 so the close camera (about 1.08 to 1.14, which hides most of the bezel) never crops their text; the red alarm ramps over eight frames and breathes, never strobes; check one real video render across the crash and the cut, not only stills.

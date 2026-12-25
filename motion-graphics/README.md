@@ -167,6 +167,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `108-english-sports-broadcast` | quiet, please: a hushed golf broadcast where the cold email putt off the main domain rolls into the spam pond, then the replay on a warmed-up domain drops into the inbox | Brian |
 | `111-english-vital-signs` | resting pace: a bedside monitor for willowrig.co goes from steady to spam report alarms and an undelivered invoice, then two warming monitors take the cold campaign and the pulse settles until a reply blips in | Brian |
 | `114-english-fable-book` | a pop-up storybook gatekeeper decides whose letters pass | Brian |
+| `117-english-stock-ticker` | one name: a late-night trading terminal where the domain's reputation climbs slowly, one cold blast halts it and drags invoices, hiring and support down, then a portfolio of warming sending domains climbs quietly into replies | Brian |
 | `120-english-blueprint` | one wire: a cyan electrical drawing where billing, support and hiring run off one wire until cold outreach overloads it and the lights go out, then a revised sheet gives cold email its own limited circuits that light up with replies | Brian |
 | `124-hinglish-marble-jar` | a courtyard game of kanche: one jar breaks, many hold | Guddu |
 | `125-english-marble-jar` | two jars, same marbles, and a filter that watches how fast they land | Brian |
