@@ -203,6 +203,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `154-english-movie-trailer` | coming soon: in a world where every inbox has a filter, one company sends everything from one domain, then separate domains star in the sequel and one reply changes everything | English |
 | `155-hinglish-kite-fight` | patang: one brother flies every email off one domain kite until the spam filter's manjha cuts it, then three domain kites rise slowly and a reply comes home | Hinglish |
 | `156-english-comic-page` | issue one: a printed comic book where a caped cold email launches from the main domain, gets stamped spam and jails the invoices, then trains in a secret base of separate domains and lands a reply | Jade |
+| `158-english-bento-grid` | every tile: a glass and aluminium bento grid where each tile builds one part of the setup, the main domain kept for invoices, a quiet sending domain, warm-up, a daily limit and green checks, until the last tile fills with a reply | Jade |
 
 ## Reels
 

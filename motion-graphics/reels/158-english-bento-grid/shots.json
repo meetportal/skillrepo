@@ -1,0 +1,68 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 115,
+  "what": "A bento grid of thick frosted glass and anodised aluminium tiles on a dark graphite surface under one soft studio light. The top tile reads Everything your cold email needs., each word lighting as it is spoken; the From line, a domain card, empty warm-up columns, the dial and grey switches sit in their tiles, and one slot in the middle is an empty recessed well with a breathing dashed outline."
+ },
+ {
+  "id": "tile-one",
+  "from": 116,
+  "to": 333,
+  "what": "The camera glides onto tile one, which lifts as the others dim: From sam@willowrig.co gets a highlight on domain, then a red strike and a red rim on Not your company's; three invoice envelopes slide out from behind an aluminium office building and an amber tag carries your invoices pops."
+ },
+ {
+  "id": "tile-two",
+  "from": 334,
+  "to": 468,
+  "what": "Glide to the silver aluminium tile two: a white domain card settles in, a soft quiet pill appears, trywillowrig.com types in letter by letter, and a soft green outreach only badge pops."
+ },
+ {
+  "id": "tile-three",
+  "from": 469,
+  "to": 619,
+  "what": "Glide down to tile three, Warm-up: a thermometer fills while warm envelopes stack in glass columns over Mon, Tue, Wed, Thu, Fri, a few a day and then a few more, with a glowing curve drawing across the tops."
+ },
+ {
+  "id": "tile-four",
+  "from": 620,
+  "to": 750,
+  "what": "Glide to the space grey tile four: a machined dial with a red daily limit marker; the needle sweeps up and settles below it, surges again on never looks like a blast, stops just short as the marker flares, and eases back to steady."
+ },
+ {
+  "id": "tile-five",
+  "from": 751,
+  "to": 899,
+  "what": "Glide to tile five: SPF, DKIM and DMARC switches flip green one by one with checks, and the whole tile rims green on All green."
+ },
+ {
+  "id": "together",
+  "from": 900,
+  "to": 980,
+  "what": "The top tile flips to Put them together... and the camera pulls out to the whole grid; a reflection sweeps across every tile in turn and the empty well starts to glow from inside."
+ },
+ {
+  "id": "fill",
+  "from": 981,
+  "to": 1018,
+  "what": "The last tile rises out of the well as glass: Inbox with a blue new pill, and a reply from Chloe Martin, Re: onboarding, Perfect timing. Free next week?"
+ },
+ {
+  "id": "replies",
+  "from": 1019,
+  "to": 1062,
+  "what": "The camera pushes into the reply tile until it fills the frame; two more reply cards stack in under Chloe's on Replies."
+ },
+ {
+  "id": "brand",
+  "from": 1063,
+  "to": 1140,
+  "what": "Pull back to the whole grid; the top tile flips to the Mailinfra logo with builds every tile for you., and a blue check lands on every tile in turn."
+ },
+ {
+  "id": "cta",
+  "from": 1141,
+  "to": 1394,
+  "what": "The top tile grows into a hero tile that takes over the frame: Mailinfra logo, Start free, a blue mailinfra.co button, Pay once it works. with a green underline, and six small glass tiles with the icons of every tile and checks; the reply tile pulses while the frame drifts slowly to the end."
+ }
+]

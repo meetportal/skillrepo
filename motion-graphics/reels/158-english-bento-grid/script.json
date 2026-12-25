@@ -1,0 +1,66 @@
+{
+  "title": "Every tile",
+  "language": "english",
+  "voice_id": "g7LVvkPWALzPxOQbF6OE",
+  "voice_name": "Jade",
+  "model_id": "eleven_v4",
+  "voice_settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.75
+  },
+  "takes": 3,
+  "lines": [
+    {
+      "text": "Here's everything your cold email needs. One tile at a time.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Tile one. The domain it's sent from.",
+      "gap_after": 0.4
+    },
+    {
+      "text": "Not your company's. That one carries the invoices.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Tile two. A quiet sending domain, made just for outreach.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Tile three. Warm-up. A few emails a day, then a few more.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Tile four. A daily limit, so it never looks like a blast.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Tile five. The checks nobody sees. All green.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Put them together...",
+      "gap_after": 0.4
+    },
+    {
+      "text": "and the last tile fills itself.",
+      "gap_after": 0.4
+    },
+    {
+      "text": "Replies.",
+      "gap_after": 0.6
+    },
+    {
+      "text": "Mailinfra=Mail_Infra builds every tile for you.",
+      "gap_after": 0.25
+    },
+    {
+      "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+      "gap_after": 0.15
+    },
+    {
+      "text": "Pay once it works.",
+      "gap_after": 0.0
+    }
+  ]
+}
