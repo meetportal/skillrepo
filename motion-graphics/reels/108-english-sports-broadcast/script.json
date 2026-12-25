@@ -1,0 +1,74 @@
+{
+ "title": "Quiet, please",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Quiet, please.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "They're lining up a cold email.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Lovely subject line. Beautiful posture.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Oh no. They're using their main domain.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "The crowd can't watch.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "And it's in the spam.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "The invoices went in after it. You hate to see that.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Let's see it again, done properly.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Different domain. Warmed up, you can tell. No rush at all.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Look at that roll...",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Inbox.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "And there's the reply.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Equipment by Mailinfra.=Mail_Infra.",
+   "gap_after": 0.25
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}
