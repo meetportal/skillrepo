@@ -89,6 +89,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-escape-room/SKILL.md` | skill 83: an escape room with a brass word-wheel padlock, UV-torch clue cards, a caged prop, an hourglass and a glowing EXIT sign |
 | `skills/motion-jigsaw-puzzle/SKILL.md` | skill 85: a top-down jigsaw puzzle on a wooden table with a box lid, big labelled pieces and a hand placing them |
 | `skills/motion-radio-show/SKILL.md` | skill 86: a late-night radio studio with a big mic, a soft ON AIR sign, a call screener, a mixing desk with taped channels and VU needles |
+| `skills/motion-poker-table/SKILL.md` | skill 84: a top-down green felt poker table with big chip stacks, gloved dealer hands, a river of cards and a rail |
 | `skills/motion-brief/SKILL.md` | process: the idea, structure, hook and script |
 | `skills/motion-voice/SKILL.md` | process: approved voices, takes, timing |
 | `skills/motion-sound/SKILL.md` | process: a bed cut to the reel, sound cues, the mix |
@@ -176,6 +177,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `148-hinglish-claw-machine` | claw: one claw grabs the whole heap of plushes and drops it in the SPAM chute, then three small claws take one plush a day and win a reply | Hinglish |
 | `149-english-smartwatch-rings` | close your rings: the watch coach warns the whole list on day one is too fast, then a training plan warms separate domains until the rings close | English |
 | `150-english-escape-room` | escape room: locked in the spam folder, the clues reveal one domain and one day, and the padlock opens on split, warm, limit, safe | English |
+| `151-english-poker-table` | all in: the company domain stack goes all in on cold email and loses to the spam river, then small domain stacks bet a few chips a day and win a reply | English |
 | `152-hinglish-jigsaw-puzzle` | puzzle: the main domain piece is forced in with the whole list and the puzzle scatters, then the right pieces click in and the last piece is a reply | Hinglish |
 | `153-english-radio-show` | late night: a caller's cold emails get no replies, every fader slams up from one domain into spam, then warmed domain channels bring a reply | English |
 

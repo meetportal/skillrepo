@@ -1,0 +1,482 @@
+[
+ {
+  "text": "You've",
+  "start": 0.0,
+  "end": 0.16,
+  "line": 0
+ },
+ {
+  "text": "got",
+  "start": 0.28,
+  "end": 0.4,
+  "line": 0
+ },
+ {
+  "text": "one",
+  "start": 0.56,
+  "end": 0.72,
+  "line": 0
+ },
+ {
+  "text": "good",
+  "start": 0.8,
+  "end": 0.96,
+  "line": 0
+ },
+ {
+  "text": "stack.",
+  "start": 1.04,
+  "end": 1.64,
+  "line": 0
+ },
+ {
+  "text": "Your",
+  "start": 1.84,
+  "end": 2.0,
+  "line": 0
+ },
+ {
+  "text": "company",
+  "start": 2.16,
+  "end": 2.32,
+  "line": 0
+ },
+ {
+  "text": "domain.",
+  "start": 2.4,
+  "end": 3.2,
+  "line": 0
+ },
+ {
+  "text": "And",
+  "start": 3.64,
+  "end": 3.72,
+  "line": 1
+ },
+ {
+  "text": "you",
+  "start": 3.8,
+  "end": 3.88,
+  "line": 1
+ },
+ {
+  "text": "push",
+  "start": 3.96,
+  "end": 4.12,
+  "line": 1
+ },
+ {
+  "text": "it",
+  "start": 4.24,
+  "end": 4.36,
+  "line": 1
+ },
+ {
+  "text": "all",
+  "start": 4.44,
+  "end": 4.6,
+  "line": 1
+ },
+ {
+  "text": "in",
+  "start": 4.76,
+  "end": 4.84,
+  "line": 1
+ },
+ {
+  "text": "on",
+  "start": 4.92,
+  "end": 5.08,
+  "line": 1
+ },
+ {
+  "text": "cold",
+  "start": 5.16,
+  "end": 5.4,
+  "line": 1
+ },
+ {
+  "text": "email.",
+  "start": 5.48,
+  "end": 6.28,
+  "line": 1
+ },
+ {
+  "text": "The",
+  "start": 6.568,
+  "end": 6.648,
+  "line": 2
+ },
+ {
+  "text": "whole",
+  "start": 6.808,
+  "end": 7.048,
+  "line": 2
+ },
+ {
+  "text": "list.",
+  "start": 7.128,
+  "end": 7.808,
+  "line": 2
+ },
+ {
+  "text": "One",
+  "start": 8.008,
+  "end": 8.168,
+  "line": 2
+ },
+ {
+  "text": "hand.",
+  "start": 8.248,
+  "end": 8.808,
+  "line": 2
+ },
+ {
+  "text": "The",
+  "start": 9.338,
+  "end": 9.418,
+  "line": 3
+ },
+ {
+  "text": "filter",
+  "start": 9.498,
+  "end": 9.818,
+  "line": 3
+ },
+ {
+  "text": "calls.",
+  "start": 9.898,
+  "end": 10.698,
+  "line": 3
+ },
+ {
+  "text": "You",
+  "start": 11.152,
+  "end": 11.312,
+  "line": 4
+ },
+ {
+  "text": "lose.",
+  "start": 11.392,
+  "end": 12.272,
+  "line": 4
+ },
+ {
+  "text": "Everything.",
+  "start": 12.352,
+  "end": 13.392,
+  "line": 4
+ },
+ {
+  "text": "Even",
+  "start": 13.512,
+  "end": 13.632,
+  "line": 4
+ },
+ {
+  "text": "the",
+  "start": 13.672,
+  "end": 13.712,
+  "line": 4
+ },
+ {
+  "text": "invoices.",
+  "start": 13.792,
+  "end": 14.672,
+  "line": 4
+ },
+ {
+  "text": "Here's",
+  "start": 15.322,
+  "end": 15.562,
+  "line": 5
+ },
+ {
+  "text": "how",
+  "start": 15.642,
+  "end": 15.722,
+  "line": 5
+ },
+ {
+  "text": "the",
+  "start": 15.762,
+  "end": 15.802,
+  "line": 5
+ },
+ {
+  "text": "pros",
+  "start": 15.882,
+  "end": 16.202,
+  "line": 5
+ },
+ {
+  "text": "play.",
+  "start": 16.282,
+  "end": 16.922,
+  "line": 5
+ },
+ {
+  "text": "Small",
+  "start": 17.2,
+  "end": 17.44,
+  "line": 6
+ },
+ {
+  "text": "stacks.",
+  "start": 17.6,
+  "end": 18.48,
+  "line": 6
+ },
+ {
+  "text": "Separate",
+  "start": 18.6,
+  "end": 18.88,
+  "line": 6
+ },
+ {
+  "text": "sending",
+  "start": 18.96,
+  "end": 19.28,
+  "line": 6
+ },
+ {
+  "text": "domains,",
+  "start": 19.56,
+  "end": 20.08,
+  "line": 6
+ },
+ {
+  "text": "just",
+  "start": 20.16,
+  "end": 20.32,
+  "line": 6
+ },
+ {
+  "text": "for",
+  "start": 20.4,
+  "end": 20.48,
+  "line": 6
+ },
+ {
+  "text": "cold",
+  "start": 20.6,
+  "end": 20.72,
+  "line": 6
+ },
+ {
+  "text": "email.",
+  "start": 20.8,
+  "end": 21.6,
+  "line": 6
+ },
+ {
+  "text": "Small",
+  "start": 21.817,
+  "end": 22.057,
+  "line": 7
+ },
+ {
+  "text": "bets.",
+  "start": 22.137,
+  "end": 22.937,
+  "line": 7
+ },
+ {
+  "text": "A",
+  "start": 23.017,
+  "end": 23.097,
+  "line": 7
+ },
+ {
+  "text": "few",
+  "start": 23.217,
+  "end": 23.337,
+  "line": 7
+ },
+ {
+  "text": "emails",
+  "start": 23.417,
+  "end": 23.737,
+  "line": 7
+ },
+ {
+  "text": "a",
+  "start": 23.777,
+  "end": 23.817,
+  "line": 7
+ },
+ {
+  "text": "day.",
+  "start": 24.137,
+  "end": 24.537,
+  "line": 7
+ },
+ {
+  "text": "The",
+  "start": 24.817,
+  "end": 24.897,
+  "line": 8
+ },
+ {
+  "text": "big",
+  "start": 24.977,
+  "end": 25.137,
+  "line": 8
+ },
+ {
+  "text": "stack",
+  "start": 25.217,
+  "end": 25.617,
+  "line": 8
+ },
+ {
+  "text": "never",
+  "start": 25.777,
+  "end": 26.017,
+  "line": 8
+ },
+ {
+  "text": "leaves",
+  "start": 26.097,
+  "end": 26.337,
+  "line": 8
+ },
+ {
+  "text": "the",
+  "start": 26.417,
+  "end": 26.457,
+  "line": 8
+ },
+ {
+  "text": "rail.",
+  "start": 26.497,
+  "end": 27.217,
+  "line": 8
+ },
+ {
+  "text": "And",
+  "start": 27.596,
+  "end": 27.756,
+  "line": 9
+ },
+ {
+  "text": "then...",
+  "start": 27.836,
+  "end": 28.636,
+  "line": 9
+ },
+ {
+  "text": "A",
+  "start": 28.905,
+  "end": 28.985,
+  "line": 10
+ },
+ {
+  "text": "reply.",
+  "start": 29.265,
+  "end": 29.945,
+  "line": 10
+ },
+ {
+  "text": "That's",
+  "start": 30.065,
+  "end": 30.265,
+  "line": 10
+ },
+ {
+  "text": "the",
+  "start": 30.305,
+  "end": 30.345,
+  "line": 10
+ },
+ {
+  "text": "pot.",
+  "start": 30.425,
+  "end": 31.065,
+  "line": 10
+ },
+ {
+  "text": "Mailinfra",
+  "start": 31.324,
+  "end": 31.964,
+  "line": 11
+ },
+ {
+  "text": "deals",
+  "start": 32.044,
+  "end": 32.364,
+  "line": 11
+ },
+ {
+  "text": "you",
+  "start": 32.444,
+  "end": 32.524,
+  "line": 11
+ },
+ {
+  "text": "in.",
+  "start": 32.684,
+  "end": 33.164,
+  "line": 11
+ },
+ {
+  "text": "Start",
+  "start": 33.311,
+  "end": 33.551,
+  "line": 12
+ },
+ {
+  "text": "free",
+  "start": 33.711,
+  "end": 34.031,
+  "line": 12
+ },
+ {
+  "text": "at",
+  "start": 34.151,
+  "end": 34.271,
+  "line": 12
+ },
+ {
+  "text": "mailinfra.co",
+  "start": 34.431,
+  "end": 36.031,
+  "line": 12
+ },
+ {
+  "text": "You",
+  "start": 36.069,
+  "end": 36.229,
+  "line": 13
+ },
+ {
+  "text": "only",
+  "start": 36.309,
+  "end": 36.549,
+  "line": 13
+ },
+ {
+  "text": "pay",
+  "start": 36.629,
+  "end": 36.949,
+  "line": 13
+ },
+ {
+  "text": "once",
+  "start": 37.029,
+  "end": 37.189,
+  "line": 13
+ },
+ {
+  "text": "it's",
+  "start": 37.229,
+  "end": 37.349,
+  "line": 13
+ },
+ {
+  "text": "working.",
+  "start": 37.429,
+  "end": 38.149,
+  "line": 13
+ }
+]

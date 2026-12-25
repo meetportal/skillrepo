@@ -1,0 +1,70 @@
+{
+ "title": "All in",
+ "language": "english",
+ "voice_id": "g7LVvkPWALzPxOQbF6OE",
+ "voice_name": "Jade",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "You've got one good stack. Your company domain.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "And you push it all in on cold email.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "The whole list. One hand.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "The filter calls.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "You lose. Everything. Even the invoices.",
+   "gap_after": 0.65
+  },
+  {
+   "text": "Here's how the pros play.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Small stacks. Separate sending domains, just for cold email.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Small bets. A few emails a day.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "The big stack never leaves the rail.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "And then...",
+   "gap_after": 0.5
+  },
+  {
+   "text": "A reply. That's the pot.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra deals you in.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "You only pay once it's working.",
+   "gap_after": 0.0
+  }
+ ]
+}
