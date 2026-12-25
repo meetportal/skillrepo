@@ -1,0 +1,62 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 65,
+  "what": "Close on an illuminated transit map behind glass: the thick green willowrig.co LED line carries SALES, BILLING and HIRING train pills toward a junction, with an unlit station marked SPAM just ahead. The hanging station sign reads WILLOWRIG.CO and the amber LED ticker reads SERVICE ANNOUNCEMENT."
+ },
+ {
+  "id": "one-line",
+  "from": 66,
+  "to": 161,
+  "what": "The camera slides back along the line to its origin and the willowrig.co line badge; a light pulse runs the whole length of the line on 'one line'. The ticker carries the voice."
+ },
+ {
+  "id": "same-track",
+  "from": 162,
+  "to": 265,
+  "what": "Closer on the pills: SALES, BILLING and HIRING flash in turn on their words, then a light pulse runs under all three on 'same track'."
+ },
+ {
+  "id": "cold-boards",
+  "from": 266,
+  "to": 371,
+  "what": "A red COLD EMAIL pill rolls in on the siding, stops at PLATFORM B and joins the line behind HIRING; then a stream of small red envelope cars floods in behind it and the line turns amber."
+ },
+ {
+  "id": "held-at-spam",
+  "from": 372,
+  "to": 517,
+  "what": "The points flip: the inbox branch goes dark and the spur to SPAM lights red. Every train rushes in and piles up at SPAM, which blinks red with a pulse ring and a camera shake; the sign turns red and the ticker blinks HELD AT SPAM."
+ },
+ {
+  "id": "new-lines",
+  "from": 518,
+  "to": 789,
+  "what": "The camera travels down the panel to three unlit LED strips, which light themselves from a COLD EMAIL ONLY hub: blue trywillowrig.com, orange getwillowrig.io, violet willowrig.email, each with its badge. They brighten gently and small envelope trains depart a few at a time."
+ },
+ {
+  "id": "running-normally",
+  "from": 790,
+  "to": 903,
+  "what": "Back on the main line: the cold cars are gone, the line re-lights green from its origin, SPAM goes dark, and SALES, BILLING and HIRING straighten out and roll onto the inbox branch. The ticker reads RUNNING NORMALLY in green."
+ },
+ {
+  "id": "inbox",
+  "from": 904,
+  "to": 1026,
+  "what": "Down to the INBOX interchange: a blue cold email train arrives, the station flares white with a pulse ring, and a backlit reply card from Grace Okafor on the platform lights up: 'Great timing. Can we talk this week?'"
+ },
+ {
+  "id": "operator",
+  "from": 1027,
+  "to": 1094,
+  "what": "The camera settles on the map's LINE STATUS legend: three new lines on Good service and willowrig.co Running normally, with the Mailinfra logo; the station sign flips to the Mailinfra logo."
+ },
+ {
+  "id": "cta",
+  "from": 1095,
+  "to": 1316,
+  "what": "On the beat the station sign lowers into the frame and reads Start free, mailinfra.co; the LED ticker grows to two rows, NOW BOARDING ALL LINES, then PAY ONCE IT WORKS, while trains keep arriving at INBOX behind."
+ }
+]
