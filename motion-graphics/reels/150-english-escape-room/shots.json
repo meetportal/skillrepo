@@ -1,0 +1,110 @@
+[
+ {
+  "id": "locked",
+  "from": 0,
+  "to": 105,
+  "what": "Close on a chained steel door: a huge brass word padlock with a red SPAM badge and four word wheels showing question marks, the chain through its shackle to both door handles, a red caged warning lamp and a big hourglass draining sand. The lock rattles; the lamp gives one soft red pulse on spam folder."
+ },
+ {
+  "id": "solve",
+  "from": 106,
+  "to": 149,
+  "what": "The wheels try to turn and jam, the lock rattles again: solve the room."
+ },
+ {
+  "id": "clue-one",
+  "from": 150,
+  "to": 238,
+  "what": "Hard cut to a pinned Clue one card: Who sent all of these? over a grid of envelopes and a blank From line. A UV torch from the bottom right sweeps a violet spot over it; the envelopes glow with the same postmark."
+ },
+ {
+  "id": "one-domain",
+  "from": 239,
+  "to": 278,
+  "what": "The UV floods the whole card: every envelope carries the same glowing W postmark and willowrig.co glows on the From line, circled in glowing ink."
+ },
+ {
+  "id": "clue-two",
+  "from": 279,
+  "to": 347,
+  "what": "Hard cut to Clue two: a week strip with Monday stuffed with a toppling pile of envelopes and the other days empty, Sent: ?. The torch sweeps from the bottom left."
+ },
+ {
+  "id": "one-day",
+  "from": 348,
+  "to": 382,
+  "what": "UV floods the card: Monday ringed in glowing ink, all of it, one day."
+ },
+ {
+  "id": "cage",
+  "from": 383,
+  "to": 447,
+  "what": "Hard cut behind iron cage bars: Willowrig's invoice for Priya Nair hangs in the cage above a pile of spam envelopes, a red padlock on the bars."
+ },
+ {
+  "id": "stuck",
+  "from": 448,
+  "to": 509,
+  "what": "Decisive: a red SPAM stamp slams onto the invoice, the cage shakes, one soft red pulse; the cage padlock rattles on too."
+ },
+ {
+  "id": "code",
+  "from": 510,
+  "to": 558,
+  "what": "Back on the big padlock, the hourglass nearly empty, the wheels twitch: what's the code?"
+ },
+ {
+  "id": "split",
+  "from": 559,
+  "to": 640,
+  "what": "Wheel one rolls to SPLIT, its icon plate turns green with a branching arrow."
+ },
+ {
+  "id": "warm",
+  "from": 641,
+  "to": 697,
+  "what": "Wheel two rolls to WARM with a flame icon."
+ },
+ {
+  "id": "limit",
+  "from": 698,
+  "to": 778,
+  "what": "Wheel three rolls to LIMIT with a few-dots meter icon."
+ },
+ {
+  "id": "safe",
+  "from": 779,
+  "to": 843,
+  "what": "Wheel four rolls to SAFE with a shield icon; all four lit green."
+ },
+ {
+  "id": "click",
+  "from": 844,
+  "to": 875,
+  "what": "Click: the shackle springs open with a golden flare, the chain drops away, the sand stops."
+ },
+ {
+  "id": "out",
+  "from": 876,
+  "to": 905,
+  "what": "Hard cut: the door swings open on a warm corridor of light, the open padlock lies on the floor."
+ },
+ {
+  "id": "reply",
+  "from": 906,
+  "to": 965,
+  "what": "A reply card floats out of the light: Priya Nair, Re: quick question about onboarding, Yes! Show me how it works. A green Reply badge pops."
+ },
+ {
+  "id": "mailinfra",
+  "from": 966,
+  "to": 1034,
+  "what": "A green Solved card drops in with the Mailinfra logo: three sending domains Healthy, Warm-up On, Daily limit with a few dots, willowrig.co Protected; the reply rests below."
+ },
+ {
+  "id": "exit",
+  "from": 1035,
+  "to": 1245,
+  "what": "Payoff: a big glowing green EXIT sign above the lit doorway: Start free, mailinfra.co underlined, Pay once it works.; the open padlock on the floor."
+ }
+]

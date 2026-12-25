@@ -11,15 +11,25 @@ def d(x, y):
     return float(np.abs(x - y).mean())
 
 
-bad = []
-if len(a) > 2 and d(a[0], a[1]) > 5 and d(a[1], a[2]) < 0.5 * d(a[0], a[1]):
-    bad.append(0)
+bad = set()
 for i in range(1, len(a) - 1):
-    p, n, s = d(a[i], a[i - 1]), d(a[i], a[i + 1]), d(a[i - 1], a[i + 1])
-    if min(p, n) > 5 and s < 0.5 * min(p, n):
-        bad.append(i)
+    for k in range(1, 5):
+        if i + k >= len(a):
+            break
+        p, n, s = d(a[i], a[i - 1]), d(a[i + k - 1], a[i + k]), d(a[i - 1], a[i + k])
+        if min(p, n) > 5 and s < 0.5 * min(p, n):
+            bad.update(range(i, i + k))
+            break
+if len(a) > 2 and d(a[0], a[1]) > 5 and d(a[1], a[2]) < 0.5 * d(a[0], a[1]):
+    bad.add(0)
 if len(a) > 2 and d(a[-1], a[-2]) > 5 and d(a[-2], a[-3]) < 0.5 * d(a[-1], a[-2]):
-    bad.append(len(a) - 1)
+    bad.add(len(a) - 1)
+std = a.std((1, 2))
+for i in range(len(a)):
+    near = np.concatenate([std[max(0, i - 6):i], std[i + 1:i + 7]])
+    if len(near) and std[i] < 0.5 * np.median(near):
+        bad.add(i)
+bad = sorted(bad)
 print("glitch frames", bad)
 if not bad:
     sys.exit(0)

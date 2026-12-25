@@ -1,0 +1,74 @@
+{
+ "title": "Escape room",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "You're locked in the spam folder.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "To get out, solve the room.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "First clue: everything you send comes from one domain.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Second clue: you sent it all in one day.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "And this door? Your invoices are stuck in here too.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "So what's the code?",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Separate domains for cold email.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "A slow warm-up.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "A daily limit you never break.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Keep the main domain out of it.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Click.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "You're out. And there's a reply waiting.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra knows the code.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}

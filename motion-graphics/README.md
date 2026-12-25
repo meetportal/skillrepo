@@ -86,6 +86,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-museum-exhibit/SKILL.md` | skill 80: a museum walk-through with glass cases, plinths, brass labels and an audio-guide caption pill |
 | `skills/motion-smartwatch-rings/SKILL.md` | skill 82: a fitness smartwatch face with activity rings, a pace gauge, a training plan and achievement badges |
 | `skills/motion-claw-machine/SKILL.md` | skill 81: an arcade claw machine cabinet with plush envelopes, a joystick, a PAKDO button and SPAM and INBOX chutes |
+| `skills/motion-escape-room/SKILL.md` | skill 83: an escape room with a brass word-wheel padlock, UV-torch clue cards, a caged prop, an hourglass and a glowing EXIT sign |
 | `skills/motion-brief/SKILL.md` | process: the idea, structure, hook and script |
 | `skills/motion-voice/SKILL.md` | process: approved voices, takes, timing |
 | `skills/motion-sound/SKILL.md` | process: a bed cut to the reel, sound cues, the mix |
@@ -172,6 +173,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `147-english-museum-exhibit` | the museum: the old wing keeps the spam blast and its stamped invoices under glass, the modern wing shows separate warmed domains and a reply on loan | English |
 | `148-hinglish-claw-machine` | claw: one claw grabs the whole heap of plushes and drops it in the SPAM chute, then three small claws take one plush a day and win a reply | Hinglish |
 | `149-english-smartwatch-rings` | close your rings: the watch coach warns the whole list on day one is too fast, then a training plan warms separate domains until the rings close | English |
+| `150-english-escape-room` | escape room: locked in the spam folder, the clues reveal one domain and one day, and the padlock opens on split, warm, limit, safe | English |
 
 ## Reels
 
