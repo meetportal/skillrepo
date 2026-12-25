@@ -72,12 +72,13 @@ def satin(pts, width, thread=0.075, rgb=(.8, .1, .1), lane=0, seed=0, slant=0.0,
     pts = np.asarray(pts, float)
     h = width / 2
     closed = np.hypot(*(pts[0] - pts[-1])) < 1e-6 and len(pts) > 4
-    if len(pts) == 2 and np.hypot(*(pts[1] - pts[0])) < h * .2:       # a dot
+    dot = len(pts) == 2 and np.hypot(*(pts[1] - pts[0])) < h * .2
+    if dot:
         c = pts.mean(0)
         pts = np.array([c - (0, 1e-3), c + (0, 1e-3)])
     if not closed and cap == "round":
         t0, t1 = pts[0] - pts[1], pts[-1] - pts[-2]
-        pts = np.vstack([pts[0] + t0 / np.hypot(*t0) * h * .93, pts, pts[-1] + t1 / np.hypot(*t1) * h * .93])
+        pts = np.vstack([pts[0] + t0 / np.hypot(*t0) * h * (.86 if dot else .93), pts, pts[-1] + t1 / np.hypot(*t1) * h * (.86 if dot else .93)])
     p, q = resample(pts, thread)
     t = np.gradient(p, axis=0)
     k = max(1, int(h * .55 / thread))                                # turn slowly through bends, as a digitiser does
@@ -91,7 +92,7 @@ def satin(pts, width, thread=0.075, rgb=(.8, .1, .1), lane=0, seed=0, slant=0.0,
         w = np.where(e < h, h * np.sqrt(np.clip(1 - ((h - e) / h) ** 2, .02, 1)), h)
     rng = np.random.default_rng(seed + 7)
     j = rng.normal(0, thread * .22, (len(p), 2))
-    full = np.sqrt(w / h)                                           # ends are flatter, so the last threads lie on the cloth
+    full = (w / h) ** 1.3                                           # ends are flatter, so the last threads lie on the cloth
     return _make(p + n * (w + j[:, 0])[:, None], p - n * (w + j[:, 1])[:, None], (.045 + .13 * h) * lift * full, (.02 + .03 * lift) * full, thread * .60, rgb, lane, seed)
 
 
@@ -141,7 +142,9 @@ def back(pts, stitch=.45, thread=.12, rgb=(.1, .1, .1), lane=0, seed=0, gap=.0):
 
 def rope(pts, width=.24, thread=.085, rgb=(.1, .1, .1), lane=0, seed=0):
     """a raised cord: narrow satin laid at a slant"""
-    return satin(pts, width, thread, rgb, lane, seed, slant=48, cap="flat", lift=1.3)
+    st = satin(pts, width, thread, rgb, lane, seed, slant=48, cap="flat", lift=1.3)
+    st.base = st.base + .06                                           # a cord lies on top of the filling it borders
+    return st
 
 
 def lettering(text, cap, thread=.075, rgb=(.8, .1, .1), weight=.215, track=.10, lanes="letters", seed=0, colours=None, tall=1.0):

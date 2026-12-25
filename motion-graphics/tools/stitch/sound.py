@@ -254,7 +254,7 @@ def main():
                 ks = [(film.t(k["t"]), k["open"]) for k in p.get("keys", []) if "open" in k]
                 for (t0, o0), (t1, o1) in zip(ks, ks[1:]):
                     if a - .05 <= t1 < b and o0 - o1 > 9 and t1 - t0 < .8:
-                        hit("snip", t1 - .085, snip(min(1.2, (o0 - o1) / 22)), -11 if o0 - o1 > 18 else -16, .15)
+                        hit("snip", t1 - .085, snip(min(1.2, (o0 - o1) / 22)), -16 if o0 - o1 > 18 else -19, .15)
             if "cut" in p and a - .05 <= film.t(p["cut"]) < b and not any(x[1] == "thread cut" and abs(x[0] - film.t(p["cut"])) < .1 for x in log):
                 for f in (196, 233, 311):
                     hit("thread cut", film.t(p["cut"]) + rng.uniform(0, .02), pluck(f, .7, .9), -19)
