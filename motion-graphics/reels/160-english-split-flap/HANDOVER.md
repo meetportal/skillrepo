@@ -1,5 +1,7 @@
 # 160-english-split-flap: handover for the render
 
+> **Pull before the film step.** Commit "Match the light of a landing flap" changed `tools/flap_film.py`: a flap that just landed was up to 20% lighter than at rest. Plates made before it stay valid; run `git pull` and then `flap.sh film`. If a film was already developed without it, develop it once more.
+
 Night airport, one lamp, voice Jade, 26.9 s (807 frames, 30 fps, 1080x1920). The design is finished. No plates and no film were rendered on the first machine: everything below was judged on quick `look` pictures only.
 
 ## Commands (fresh clone, in `motion-graphics/`)

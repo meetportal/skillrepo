@@ -270,6 +270,24 @@ class View:
             out = s if out is None else out * s
         return 1 - (1 - out) * g["soft"]
 
+    def meet(self, r, c, angle):
+        """how the light on the flap in the air must change so that it equals the resting plate at both ends of the fall"""
+        g = self.cells[r, c]
+        if "meet" not in g:
+            x0, y0, x1, y1 = g["box"]
+            g["meet"] = (np.ones(3, np.float32),) * 2
+            rest = self.C0[y0:y1, x0:x1] + self.still(r, c, " ", " ")
+            out = []
+            for a in fc.rest_angles(r, c):
+                w = self.flap(r, c, (" ", " "), a)
+                m = w[..., 3] > 0.98
+                k = rest[m].mean(0) / np.maximum(w[..., :3][m].mean(0), 1e-6) if m.sum() > 40 else np.ones(3)
+                out.append(np.clip(k, 0.6, 1.6).astype(np.float32))
+            g["meet"] = tuple(out)
+        top, bot = g["meet"]
+        t, b = np.clip((32 - angle) / 28, 0, 1), np.clip((angle - 146) / 28, 0, 1)
+        return 1 + (top - 1) * t + (bot - 1) * b
+
     def flap(self, r, c, ch, a, dim=1.0):
         """one flap in the air: (premultiplied colour + coverage) in the patch of its module"""
         g = self.cells[r, c]
@@ -284,6 +302,7 @@ class View:
         t = self.art.half(letter, 1 if low else 0, (r, c), self.ink(r), g["tex"])
         size = (t.shape[1], t.shape[0])
         col = t * cv2.resize(D, size, interpolation=cv2.INTER_LINEAR) + cv2.resize(gloss, size, interpolation=cv2.INTER_LINEAR)
+        dim = dim * self.meet(r, c, a)
         rgba = np.dstack([col * dim, np.ones(size[::-1], np.float32)])
         # the part still behind the front sheet is hidden by it
         depth = math.sin(math.radians(a)) * (fc.R0 + fc.FL * np.linspace(0, 1, size[1]))

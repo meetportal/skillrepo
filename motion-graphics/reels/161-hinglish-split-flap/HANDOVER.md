@@ -1,5 +1,7 @@
 # Handover: 161-hinglish-split-flap
 
+> **Pull before the film step.** Commit "Match the light of a landing flap" changed `tools/flap_film.py`: a flap that just landed was up to 20% lighter than at rest. Plates made before it stay valid; run `git pull` and then `flap.sh film`. If a film was already developed without it, develop it once more.
+
 29.0 s, 870 frames, 1080x1920, 30 fps, voice Raju, theme base `railway-morning`. The design is ready. No full film exists yet: nobody has seen it move, and nothing has been finished or delivered.
 
 ## Commands (from a fresh clone, inside `motion-graphics/`)
