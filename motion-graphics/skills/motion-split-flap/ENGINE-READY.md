@@ -7,7 +7,7 @@ Start signal for reels 163 to 166. Merge this branch (`claude/split-flap-next`) 
 | Feature | State |
 |---|---|
 | Colour flaps, pictures, giant words, waves, `short` drum | works, from 4 x 1 giant modules to 36 x 52 small ones |
-| Path views | push-in and pass along the flaps looked at frame by frame: no seams, no doubled edges. Orbit past the edge of the case also seen and good; crane uses the same code |
+| Path views | push-in and pass along the flaps looked at frame by frame: no seams, no doubled edges. Orbit past the edge of the case also seen and good; crane down seen in a test clip and good |
 | Lamps as layers, `light`, a lamp group called like one of your own emitters | works on board, flaps and hall |
 | `people` | works; soft walker, case on wheels, coat |
 | `movers` (railway `train`, or your own from `S.mover`) | works, throws its shadow and reflects; no motion blur of its own, so keep it behind the board |
@@ -35,7 +35,7 @@ tools/flap.sh finish <id> <name>
 | `look`, a still view / a path | 0.7 / 1.5 |
 | plates of a still view, draft / good | 1.5 / 3; a wall of 1900 modules 7 |
 | plates of a path of 3 s, draft / good | 5 / 10 |
-| moving hall (`movers`), per second of film, draft / good | 3.5 / 6 |
+| moving hall (`movers`), per second of film, draft / good | 4 / 6 to 10 (the railway is the slowest) |
 | film | about 2 s of one core per frame: 28 s in 10 to 15 minutes, close-ups with many flaps take longest |
 
 A path that was stopped goes on where it was when started again.
@@ -56,4 +56,4 @@ A path that was stopped goes on where it was when started again.
 - 21:16 UTC: close-ups develop about a third faster; the picture is the same.
 - **21:18 UTC, IMPORTANT for every film that changes lamps:** a lamp that went out took too much of its colour away, so white turned cyan after a red room (and pink inside it). Fixed with an extra matt picture per view. Merge, then run `flap.sh plates <id>` again: still views are rendered anew (3 min each), flights keep their hall pictures and only redo the board (about 3 min). Old plates still develop, with the old colours. `key` 0.3 in a red room now gives clean white.
 - 21:19 UTC: `rain` takes `pane` (from reel 163), same code as on that branch.
-- 21:45 UTC: giant words are set better: on a multiple of their letters each letter has its own modules, otherwise the word is set like a line of type with one squeeze and even gaps (MAILINFRA.CO on 8 to 12 columns). No new plates. The starter film now uses square cells.
+- 21:41 UTC: giant words are set better: on a multiple of their letters each letter has its own modules, otherwise the word is set like a line of type with one squeeze and even gaps (MAILINFRA.CO on 8 to 12 columns). No new plates. The starter film now uses square cells.

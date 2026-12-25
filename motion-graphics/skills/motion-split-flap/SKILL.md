@@ -1,6 +1,6 @@
 ---
 name: motion-split-flap
-description: Film a real-looking electromechanical split-flap board (1080x1920, 30 fps) in a lit place, with no footage. Flaps carry letters, colours, giant words and whole pictures, from three giant modules to a wall of 40 x 60. The camera truly flies through the hall, lamps fail and come back, people and trains pass, and the sound is one click per flap in rhythm. Blender renders plates of board and hall, a developer step prints the flaps, drops them on their hinges and mixes the light. Use for "your emails are flights" stories, status, before and after, verdicts, year reviews and any reel that should look like a filmed airport, railway or exhibition board, in English or Hinglish.
+description: Film a real-looking electromechanical split-flap board (1080x1920, 30 fps) in a lit place, with no footage. Flaps carry letters, colours, giant words and whole pictures, from three giant modules to a wall of about 40 x 60. The camera truly flies through the hall, lamps fail and come back, people and trains pass, and the sound is one click per flap in rhythm. Blender renders plates of board and hall, a developer step prints the flaps, drops them on their hinges and mixes the light. Use for "your emails are flights" stories, status, before and after, verdicts, year reviews and any reel that should look like a filmed airport, railway or exhibition board, in English or Hinglish.
 ---
 
 # motion-split-flap
@@ -56,22 +56,22 @@ tools/flap.sh finish 200-english-my-board my-name    # sound, copies, loudness, 
 
 Voice first (`motion-voice`): `studio/public/vo/<id>/vo.wav` and `words.json`. In a remote session run long steps detached and wait in the same turn. Order: plan and `check`; `look` at every view; draft plates and stills of hook, verdict, turn, payoff; good plates; film.
 
-Times on four cores, good quality: still view 3, path of 3 s 10, moving hall 6 per second of film, a film of 28 s 10 to 15 minutes to develop. Draft plates take a third.
+Times on four cores, good quality: still view 3, path of 3 s 10, moving hall 6 to 10 per second of film, a film of 28 s 10 to 15 minutes to develop. Draft plates take a third.
 
 ## film.json
 
 ```json
 {"theme": {"base": "night-airport", "lights+": [{"name": "alarm", "at": [0.9,-1.2,0.95], "to": [0,0,0], "size": [0.35,0.35], "power": 90, "color": [1,0.05,0.03]}]},
  "duration": 15.5, "vo_at": 0.3,
- "board": {"cols": 10, "rows": 5, "bars": false},
+ "board": {"cols": 10, "rows": 8, "cell": "square", "bars": false},
  "show":  [{"at": 0, "picture": "envelope", "how": "set"},
-           {"at": {"word": 4}, "big": "SPAM", "area": [1,1,8,3], "paper": "red", "wave": "centre"}],
- "light": [{"at": 0, "set": {"alarm": 0}}, {"at": {"word": 4}, "set": {"key": 0.12, "house": 0.2, "alarm": 1}, "secs": 0.3}],
- "views": {"read": {"at": [4.5,2], "across": 12.2, "fov": 40, "az": -8, "el": -7, "ap": 14, "px": [540,780]}},
+           {"at": {"word": 4}, "big": "SPAM", "area": [1,2,8,4], "paper": "red", "wave": "centre"}],
+ "light": [{"at": 0, "set": {"alarm": 0}}, {"at": {"word": 4}, "set": {"key": 0.32, "house": 0.2, "alarm": 0.7}, "secs": 0.3}],
+ "views": {"read": {"at": [4.5,3.5], "across": 12.2, "fov": 40, "az": -8, "el": -7, "ap": 14, "px": [540,780]}},
  "shots": [{"view": "read", "from": 0, "what": "hook"}]}
 ```
 
-The starter film (`starter-film.json`) uses every feature once; read it. Times are seconds in the film, or `{"word": i}`, `{"word": i, "end": true}`, `{"line": n}`, each with `"plus"`. Columns and rows count from zero at the top left.
+The starter film (`starter-film.json`) uses most features once; read it. Times are seconds in the film, or `{"word": i}`, `{"word": i, "end": true}`, `{"line": n}`, each with `"plus"`. Columns and rows count from zero at the top left.
 
 ### board
 
