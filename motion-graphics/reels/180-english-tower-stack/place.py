@@ -220,16 +220,39 @@ def room(P):
 
 
 def garden():
-    """what stands outside the window: trees, far out of focus, that take no sun away"""
-    rnd = random.Random(11)
-    leaf = [mat(f"tree {i}", c, 0.9, 0.1, 0, 3, 0.35) for i, c in enumerate(((0.10, 0.17, 0.06), (0.17, 0.21, 0.07), (0.07, 0.13, 0.06)))]
-    for i in range(46):
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=rnd.uniform(0.35, 0.95), location=(rnd.uniform(-9.5, -7), rnd.uniform(-4, 9), rnd.uniform(-0.8, 1.9)))
-        o = bpy.context.object
-        o.data.materials.append(leaf[i % 3])
-        o.data.shade_smooth()
-        o.scale = (1, rnd.uniform(0.8, 1.3), rnd.uniform(0.7, 1.1))
-        o.visible_shadow = False
+    """what stands outside the window: trees and morning haze as a lens that is focused on a toy sees them, one soft picture far away"""
+    import numpy as np
+    from scipy.ndimage import gaussian_filter
+    rng = np.random.default_rng(5)
+    h, w = 256, 512
+    y = np.linspace(1, 0, h)[:, None]                       # 1 at the top
+    soft = lambda q: (lambda a: (a - a.min()) / (a.max() - a.min()))(gaussian_filter(rng.random((h, w)), q))  # noqa: E731
+    crown = 0.50 + 0.22 * (gaussian_filter(rng.random(w), 26) - 0.5) / 0.06
+    tree = 1 / (1 + np.exp((y - crown[None]) * 26)) * (0.72 + 0.28 * soft(9))
+    sky = np.array([0.62, 0.74, 0.86]) * (0.75 + 0.25 * y[..., None]) + np.array([0.30, 0.20, 0.08]) * np.exp(-((y - 0.48) / 0.14) ** 2)[..., None]
+    leaf = np.array([0.115, 0.150, 0.060]) * (0.45 + 1.3 * soft(12)[..., None]) + np.array([0.22, 0.17, 0.05]) * (np.clip(soft(7) - 0.62, 0, 1) * 1.6)[..., None]
+    im = sky * (1 - tree[..., None]) + leaf * tree[..., None]
+    im = np.stack([gaussian_filter(im[..., c], 5) for c in range(3)], -1)
+    pic = bpy.data.images.new("garden", w, h, float_buffer=True)
+    pic.colorspace_settings.name = "Linear Rec.709"
+    pic.pixels.foreach_set(np.concatenate([im[::-1], np.ones((h, w, 1))], -1).astype("f").ravel())
+    pic.pack()
+    m = bpy.data.materials.new("garden")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    t, e = nt.nodes.new("ShaderNodeTexImage"), nt.nodes.new("ShaderNodeEmission")
+    t.image = pic
+    nt.links.new(t.outputs[0], e.inputs[0])
+    nt.links.new(e.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    m.cycles.emission_sampling = "NONE"
+    me = bpy.data.meshes.new("garden")
+    me.from_pydata([(-6, -7, -2.2), (-6, 13, -2.2), (-6, 13, 5.8), (-6, -7, 5.8)], [], [(0, 1, 2, 3)])
+    uv = me.uv_layers.new()
+    for i, c in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
+        uv.data[i].uv = c
+    o = put(me, "garden", m)
+    o.visible_shadow = o.visible_diffuse = False
 
 
 def ceiling():
@@ -279,7 +302,7 @@ def bunting(word, y, z, x0, x1, font_path, f0, f1):
             half = w / 2 * (1 if t < 0.68 else 1 - (t - 0.68) / 0.32 * 0.98)
             for j in range(nx + 1):
                 s_ = -1 + 2 * j / nx
-                v.append((s_ * half, (0.007 * math.sin(2.6 * t + i) + 0.006 * math.sin(2.2 * s_ + 1.7 * i)) * t, -h * t))
+                v.append((s_ * half, (0.007 * math.sin(2.6 * t + i) + 0.0035 * math.sin(2.2 * s_ + 1.7 * i)) * t * t, -h * t))
         for k in range(nz):
             for j in range(nx):
                 a = k * (nx + 1) + j
@@ -291,7 +314,7 @@ def bunting(word, y, z, x0, x1, font_path, f0, f1):
         ink = felt_letter("letter " + ch, ch, cream, font)
         ink.parent = o
         ink.rotation_euler = (math.pi / 2, 0, 0)
-        ink.location = (0, -0.0045, -0.088)
+        ink.location = (0, -0.0075, -0.088)
         for q in range(0, 24):                          # a slow swing, each on its own beat
             o.rotation_euler = (math.radians(4.0) * math.sin(q * 0.8 + i * 1.3), math.radians(1.2) * math.sin(q * 0.55 + i), 0)
             o.keyframe_insert("rotation_euler", frame=f0 + q * 6)

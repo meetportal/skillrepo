@@ -53,7 +53,7 @@ def main():
                 ev3.append((f"{name}.{lay}.{k}", q(f + 2 * k)))
     fix = {"secs": 7.2, "stacks": [{"name": n, "at": [x, 0], "turn": tu, "mess": 0.15, "on": f"BASE{n}", "layers": small} for n, x, tu in (("a", -6.2, 5), ("b", 0, -4), ("c", 6.2, 3))],
            "blocks": [{"id": f"BASE{n}", "shape": "brick", "size": [3.4, 1.8, 1.25], "at": [x, 0], "turn": tu, "colour": c} for n, x, tu, c in (("a", -6.2, 5, "blue"), ("b", 0, -4, "blue"), ("c", 6.2, 3, "blue"))]
-           + [{"id": "BIG", "shape": "cube", "size": 3.2, "at": [-2.4, 7.4], "colour": "red", "turn": 24}],
+           + [{"id": "BIG", "shape": "cube", "size": 3.2, "at": [-1.3, 9.0], "colour": "red", "turn": 24}],
            "events": [{"t": q(622) - 0.21, "do": "drop", "block": "BIG", "height": 5}, {"t": q(623), "do": "bump", "push": [0.5, 0, 0.9]}] + [lower(b, t, 0.3, 7) for b, t in ev3], "seeds": 16, "wish": {"falls": [], "stands": ["a", "b", "c"], "within": 40}}
     # takes four and five: the offer, standing on steps
     def row(prefix, text, size, pitch, y, z):
@@ -111,7 +111,7 @@ def main():
         "rain": {"at": [-1, 0, 9], "across": 19, "az": -18, "el": -8, "lens": 24, "f": 5.6},
         "crash": {"at": [-1.5, -1, 3], "across": 13, "az": -52, "el": 3, "lens": 22, "f": 4},
         "rubble": {"at": "word:SPAM", "wide": 880, "el": 56, "az": 6, "lens": 45, "f": 8, "px": [540, 425]},
-        "careful": {"at": [-6.2, 0, 3], "across": 7.8, "az": -60, "el": 4, "lens": 40, "f": 2.8, "px": [540, 860]},
+        "careful": {"at": [-6.2, 0, 3], "across": 7.8, "az": -67, "el": 4, "lens": 40, "f": 2.8, "px": [540, 860]},
         "apart": {"at": [0, 0.4, 2.0], "across": 18.5, "az": 14, "el": 58, "lens": 45, "f": 6.3, "px": [540, 800]},
         "warm": {"at": [0, 0, 3.9], "across": 6.0, "az": 28, "el": 7, "lens": 65, "f": 3.5, "px": [540, 800]},
         "limit": {"at": [0, 0, 8], "across": 23, "az": -3, "el": 2, "lens": 40, "f": 6.3},
@@ -127,8 +127,8 @@ def main():
         {"from": sec(568), "view": "limit", "what": "inside safe limits", "push": 0.07}, {"from": sec(621), "view": "steady", "what": "steady", "shake": 1, "push": 0.05}, {"from": sec(650), "view": "day", "what": "every single day", "orbit": 8},
         {"from": sec(700), "view": "offer", "what": "start free", "push": 0.06}, {"from": sec(788), "view": "pay", "what": "pay once it works", "push": 0.05}]
     sun = lambda f, az, el, power=1.0, sky=1.0, **k: {"at": sec(f), "set": {"sun": {"az": az, "el": el, "power": power}, "sky": sky}, **k}  # noqa: E731
-    film["light"] = [sun(0, -70, 17), sun(183, 4, 6, 1.1, 0.6), sun(214, -50, 24, 1.3, 1.7), sun(247, -70, 20), sun(354, -52, 38, 1.0), sun(377, -52, 38, 0.36, 1.5, secs=0.8), sun(428, -98, 15, 1.15), sun(494, -76, 24, 1.25),
-                     sun(537, -52, 20, 0.05, 0.9), sun(540, -52, 20, 1.5, 1.0, secs=0.6), sun(568, -30, 20, 1.1), sun(621, -72, 14, 1.15), sun(650, -88, 9, 1.1), sun(652, -40, 34, 1.2, secs=1.5), sun(700, -34, 18), sun(702, -20, 25, 1.05, secs=2.8), sun(788, -34, 24),
+    film["light"] = [sun(0, -70, 17), sun(183, 4, 6, 1.1, 0.6), sun(214, -50, 24, 1.3, 1.7), sun(247, -70, 20), sun(354, -52, 38, 1.0), sun(377, -52, 38, 0.36, 1.5, secs=0.8), sun(428, -98, 15, 1.15), sun(494, -30, 21, 1.15),
+                     sun(537, -52, 20, 0.05, 0.9), sun(540, -52, 20, 1.5, 1.0, secs=0.6), sun(568, -30, 20, 1.1), sun(621, -88, 14, 1.15), sun(650, -88, 9, 1.1), sun(652, -40, 34, 1.2, secs=1.5), sun(700, -34, 18), sun(702, -20, 25, 1.05, secs=2.8), sun(788, -34, 24),
                      sun(800, -24, 27, 1.1, secs=2)]
     film["sound"] = {"hush": [{"at": sec(216), "secs": 0.7}], "clear_db": 8}
     (HERE / "film.json").write_text(json.dumps(film, indent=1))
