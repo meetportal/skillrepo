@@ -52,4 +52,18 @@ THEMES = {
         "grade": {"exposure": 0.05, "temp": 0.05, "contrast": 1.12, "sat": 1.0, "black": 0.002, "grain": 0.009, "vignette": 0.22},
         "room": {"hum": 0.35, "air": 0.7, "echo": 1.2, "echo_db": -18},
     },
+    "gallery-night": {
+        "hall": {"set": "gallery", "ceiling": 1.85, "hdri": "rooftop_night", "res": "8k", "rot": 0, "light": 0.02, "show": 0.02, "tint": [0.6, 0.75, 1.1]},
+        "lights": [
+            {"name": "key", "at": [-1.5, -1.9, 1.35], "to": [0.05, 0, 0.0], "size": [0.55, 0.30], "power": 105, "color": [1.0, 0.93, 0.84]},
+            {"name": "rim", "at": [1.7, -0.45, 0.5], "to": [0.2, 0, 0.0], "size": [0.10, 0.9], "power": 11, "color": [0.36, 0.55, 1.0]},
+        ],
+        "frame": {"color": [0.014, 0.014, 0.015], "rough": 0.42, "metal": 0.0, "dust": 0.4},
+        "rail": {"color": [0.26, 0.26, 0.27], "rough": 0.34, "metal": 1.0, "dust": 0.2},
+        "box": {"color": [0.022, 0.022, 0.024], "rough": 0.36, "metal": 0.0, "dust": 0.4},
+        "title": {"color": [0.80, 0.80, 0.78], "plate": [0.018, 0.018, 0.020]},
+        "flap": {"color": [0.0150, 0.0148, 0.0150], "ink": [0.78, 0.76, 0.70], "rough": 0.52, "font": "barlow-semi-condensed-600", "big_font": "league-gothic-400", "cap": 0.74, "wear": 0.5},
+        "grade": {"exposure": 0.1, "temp": 0.0, "contrast": 1.12, "sat": 1.0, "black": 0.0, "grain": 0.009, "vignette": 0.22},
+        "room": {"hum": 0.35, "air": 0.8, "echo": 1.8, "echo_db": -16},
+    },
 }

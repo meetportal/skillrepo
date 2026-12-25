@@ -4,6 +4,7 @@ import argparse
 import importlib.util
 import json
 import math
+import os
 import pathlib
 import sys
 import tempfile
@@ -621,6 +622,8 @@ class Stage:
         self.board_objs = [o for o in bpy.data.objects if o.parent == self.board.root]
         # samples of the board, samples of an angle, samples of the hall, size of the board, of an angle, of the hall
         self.q = {"draft": (20, 10, 12, 0.5, 0.25, 0.34), "good": (32, 12, 20, 1.0, 0.3, 0.5), "best": (128, 32, 64, 1.0, 0.4, 1.0)}[quality]
+        if look:
+            self.q = (12, 8, 10, 0.4, 0.25, 0.34)
         self.grid = (14, 10) if B["cols"] * B["rows"] < 300 else (4, 3)
 
     def lamps(self, v):
@@ -741,8 +744,24 @@ def small(x):
     return x.astype(np.float16) if x.dtype == np.float32 else x
 
 
-def save(path, **k):
-    np.savez(path, **{n: small(x) if isinstance(x, np.ndarray) and n not in ("Z", "Zb") else x for n, x in k.items()})
+def save(_file, **k):
+    np.savez(_file, **{n: small(x) if isinstance(x, np.ndarray) and n not in ("Z", "Zb") else x for n, x in k.items()})
+
+
+def stamp(spec, quality):
+    """changes with everything that is built into a picture, so a path that was interrupted goes on where it stopped"""
+    import hashlib
+    T = {k: x for k, x in spec["theme"].items() if k not in ("grade", "room", "fan")}
+    pp = fc.ROOT / "reels" / spec["id"] / "place.py"
+    here = pathlib.Path(__file__).resolve().parent / "flap_places.py"
+    return hashlib.md5((json.dumps([T, spec["board"], quality], sort_keys=True) + (pp.read_text() if pp.exists() else "") + here.read_text()).encode()).hexdigest()
+
+
+def have(f, w, sign):
+    if not f.exists():
+        return False
+    z = np.load(f)
+    return json.loads(str(z["view"])) == w and ("stamp" in z.files and str(z["stamp"]) == sign or "FLAP_KEEP" in os.environ)
 
 
 def movers_active(spec, a, b):
@@ -758,6 +777,7 @@ def plates(spec, names, quality, threads, look=False):
     except Exception as e:  # noqa: BLE001
         shot_list = []
         print("no shot list yet:", e)
+    sign = stamp(spec, quality)
     common = {"sa": np.array(SHADOW_ANGLES, float), "la": np.array(LIGHT_ANGLES, float)}
     for name in names:
         t0 = time.time()
@@ -790,8 +810,10 @@ def plates(spec, names, quality, threads, look=False):
             keys = np.linspace(0, 1, nb)
             for i, s in enumerate(keys):
                 w = fc.path_view(v, float(s))
+                if have(d / f"b{i}.npz", w, sign):
+                    continue
                 cam, r, gn = st.rest(w, over, scale=st.q[3] * 0.75, depth=True, spp=st.q[0] * 0.7)
-                save(d / f"b{i}.npz", view=json.dumps(w), over=over, scale=st.q[3] * 0.75, s=s, **r)
+                save(d / f"b{i}.npz", view=json.dumps(w), over=over, scale=st.q[3] * 0.75, s=s, stamp=sign, **r)
             t1 = time.time()
             print(f"PATH {name} {nb} board pictures {t1 - t0:.0f}s", flush=True)
             still = not moving
@@ -800,13 +822,15 @@ def plates(spec, names, quality, threads, look=False):
                 hs = np.linspace(0, 1, nh)
                 for i, s in enumerate(hs):
                     w = fc.path_view(v, float(s))
+                    if have(d / f"h{i}.npz", w, sign):
+                        continue
                     cam, x, z, gn = st.hall_plate(w, 1.10, st.q[2] * 0.8, st.q[5], depth=True)
-                    save(d / f"h{i}.npz", view=json.dumps(w), over=1.10, scale=st.q[5], s=s, bg=x, Z=z)
+                    save(d / f"h{i}.npz", view=json.dumps(w), over=1.10, scale=st.q[5], s=s, stamp=sign, bg=x, Z=z)
                     print(f"  hall {i + 1}/{nh} {time.time() - t1:.0f}s", flush=True)
             else:
                 hs = np.array([])
             t2 = time.time()
-            save(out / f"{name}.npz", path=json.dumps(v), names=json.dumps(gn), bs=keys, hs=hs, **st.bake(v0), **common)
+            save(out / f"{name}.npz", path=json.dumps(v), names=json.dumps([g.name for g in st.sc.view_layers[0].lightgroups]), bs=keys, hs=hs, **st.bake(v0), **common)
             print(f"PATH {name} {len(hs)} hall pictures {t2 - t1:.0f}s, flaps {time.time() - t2:.0f}s", flush=True)
         for s in moving:                 # something drives through the hall: every frame of this shot is a picture of its own
             t1 = time.time()
@@ -817,9 +841,11 @@ def plates(spec, names, quality, threads, look=False):
             hi = int(min(s["f1"], max(fc.when(spec, m["at"]) + m["secs"] for m in act) * 30 + 2))
             for f in range(s["f0"], s["f1"]) if path else range(lo, hi):
                 w = fc.path_view(v, fc.ride(s, v, f / 30)) if path else v
+                if have(d / f"{f}.npz", w, sign + json.dumps(spec["movers"])):
+                    continue
                 st.set.drive(spec, f / 30 + 1 / 120)
                 cam, x, _, gn = st.hall_plate(w, 1.10, st.q[2], st.q[5])
-                save(d / f"{f}.npz", view=json.dumps(w), over=1.10, scale=st.q[5], bg=x)
+                save(d / f"{f}.npz", view=json.dumps(w), over=1.10, scale=st.q[5], stamp=sign + json.dumps(spec["movers"]), bg=x)
                 if (f - lo) % 10 == 0:
                     print(f"  moving hall frame {f} of {hi} {time.time() - t1:.0f}s", flush=True)
             st.set.drive(spec, -99)
