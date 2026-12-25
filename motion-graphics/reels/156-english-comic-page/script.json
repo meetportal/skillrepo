@@ -1,0 +1,78 @@
+{
+  "title": "Issue one",
+  "language": "english",
+  "voice_id": "g7LVvkPWALzPxOQbF6OE",
+  "voice_name": "Jade",
+  "model_id": "eleven_v4",
+  "voice_settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.75
+  },
+  "takes": 3,
+  "lines": [
+    {
+      "text": "Issue one. Our hero is a cold email.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Great subject line. Kind words. Ready to save the day.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "But there's a twist.",
+      "gap_after": 0.4
+    },
+    {
+      "text": "It flies out from the company's main domain.",
+      "gap_after": 0.4
+    },
+    {
+      "text": "The same one the invoices use.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "One spam report later...",
+      "gap_after": 0.35
+    },
+    {
+      "text": "Nobody's mail gets through. Not even the invoices.",
+      "gap_after": 0.6
+    },
+    {
+      "text": "Next issue. A secret base.",
+      "gap_after": 0.4
+    },
+    {
+      "text": "Separate domains, built for cold email only.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Each one trains slowly before its first mission.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "And the main domain stays home, safe.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Final page. A reply lands.",
+      "gap_after": 0.4
+    },
+    {
+      "text": "To be continued... on a call.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Mailinfra=Mail_Infra builds the base for you.",
+      "gap_after": 0.25
+    },
+    {
+      "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+      "gap_after": 0.15
+    },
+    {
+      "text": "Pay once it works.",
+      "gap_after": 0.0
+    }
+  ]
+}
