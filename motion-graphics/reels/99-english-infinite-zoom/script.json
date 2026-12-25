@@ -1,0 +1,86 @@
+{
+ "title": "Closer",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "From up here, it looks fine.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Emails going out. Team's happy.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Closer.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Nobody's replied.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "Closer.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "It's in the spam folder.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "Closer...",
+   "gap_after": 0.5
+  },
+  {
+   "text": "There. After the at sign.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "That's your real domain. On every cold email you send.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Change that one thing.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "A domain that's only for sending. Warmed up. Never rushed.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Now pull back.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "It's in the inbox.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "Further.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "Someone's typing.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra sets it up.",
+   "gap_after": 0.25
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}

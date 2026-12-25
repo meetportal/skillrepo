@@ -1,0 +1,68 @@
+[
+ {
+  "id": "dusk-high",
+  "from": 0,
+  "to": 127,
+  "what": "High above a warm brick office at dusk, rooftop sign reads WILLOWRIG, tiny envelopes fly out of one lit window, camera creeps in until the window frames the team cheering"
+ },
+ {
+  "id": "dive-laptop",
+  "from": 128,
+  "to": 197,
+  "what": "Closer: one exponential dive through the window glass, past the cheering team, into the laptop screen and its mail window"
+ },
+ {
+  "id": "no-replies",
+  "from": 198,
+  "to": 245,
+  "what": "Replies screen: No replies yet, Ruth, Maya, Arjun all No reply; the Where it landed tracker below shows a red Spam card"
+ },
+ {
+  "id": "spam-folder",
+  "from": 246,
+  "to": 335,
+  "what": "Closer: dive into the red Spam card, Ruth's spam folder full of junk with Sam's email sitting in it, red tag"
+ },
+ {
+  "id": "after-the-at",
+  "from": 336,
+  "to": 586,
+  "what": "Closer: the row opens and the camera dives into the from line until sam@willowrig.co fills the frame, @willowrig.co highlighted, Why is this in spam band, your real domain note, a cascade of cold emails all from the same domain"
+ },
+ {
+  "id": "swap",
+  "from": 587,
+  "to": 648,
+  "what": "Change that one thing: the letters after the at sign fall away and trywillowrig.com types in, green highlight, camera breathes out"
+ },
+ {
+  "id": "fix-panel",
+  "from": 649,
+  "to": 799,
+  "what": "Chip flips to Only for sending, a compact Mailinfra panel rises: warm-up thermometer fills to Warmed up, pace dial settles on Never rushed"
+ },
+ {
+  "id": "pull-inbox",
+  "from": 800,
+  "to": 901,
+  "what": "Now pull back: the same zoom reverses, the folder is now Ruth's Inbox with Sam's email green"
+ },
+ {
+  "id": "typing-reply",
+  "from": 902,
+  "to": 1000,
+  "what": "Further: the Replies screen shows Ruth Silva is typing, then her reply lands: Good timing, actually. We were just looking at this. Call Tuesday?"
+ },
+ {
+  "id": "office-night",
+  "from": 1001,
+  "to": 1050,
+  "what": "Pull out through the laptop to the office at night, lamps and string lights on, team cheering, Mailinfra wordmark arrives"
+ },
+ {
+  "id": "rooftop-cta",
+  "from": 1051,
+  "to": 1247,
+  "what": "Out through the window to the building at night; the rooftop sign is repainted: Start free, mailinfra.co, Pay once it works. Hero hold with a slow drift"
+ }
+]
