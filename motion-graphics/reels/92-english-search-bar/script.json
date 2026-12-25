@@ -1,0 +1,74 @@
+{
+ "title": "Search the fix",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "It's late. You type it again.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Why do my cold emails...",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Go to spam. Get no replies. Stop working.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Everyone's searching the same thing.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "The top result isn't a trick. It's your setup.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "One domain, doing everything.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "So search the fix instead.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Separate sending domains.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "A slow warm-up.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Safe limits.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Next morning, one new result.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "A reply.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra sets it up for you.",
+   "gap_after": 0.25
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}
