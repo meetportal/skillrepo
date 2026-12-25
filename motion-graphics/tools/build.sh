@@ -12,7 +12,9 @@ cd "$root/studio"
 start=$(date +%s)
 ss="${SS:-2}"
 BX=(); [ -n "${REMOTION_BROWSER:-}" ] && BX=(--browser-executable "$REMOTION_BROWSER" --chrome-mode chrome-for-testing)
-if [ "$ss" = "1" ]; then
+if [ -n "${SKIP_RENDER:-}" ] && [ -f "../${out}/${reel}_raw.mp4" ]; then
+  :
+elif [ "$ss" = "1" ]; then
   nice -n "${NICE:-5}" bunx remotion render "${ENTRY:-src/index.ts}" "$comp" "../${out}/${reel}_raw.mp4" --gl=${GL:-angle} --concurrency=${CONC:-6} --muted --log=error --timeout=240000 --crf=6 ${BX[@]+"${BX[@]}"}
 else
   nice -n "${NICE:-5}" bunx remotion render "${ENTRY:-src/index.ts}" "$comp" "../${out}/${reel}_ss.mp4" --scale="$ss" --gl=${GL:-angle} --concurrency=${CONC:-6} --muted --log=error --timeout=240000 --crf=6 ${BX[@]+"${BX[@]}"}

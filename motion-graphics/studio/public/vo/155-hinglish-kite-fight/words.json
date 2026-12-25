@@ -1,0 +1,500 @@
+[
+ {
+  "text": "Sankranti",
+  "start": 0.0,
+  "end": 0.64,
+  "line": 0
+ },
+ {
+  "text": "ki",
+  "start": 0.68,
+  "end": 0.72,
+  "line": 0
+ },
+ {
+  "text": "chhat.",
+  "start": 0.88,
+  "end": 1.52,
+  "line": 0
+ },
+ {
+  "text": "Sab",
+  "start": 1.76,
+  "end": 1.92,
+  "line": 0
+ },
+ {
+  "text": "ki",
+  "start": 2.0,
+  "end": 2.16,
+  "line": 0
+ },
+ {
+  "text": "patang",
+  "start": 2.24,
+  "end": 2.64,
+  "line": 0
+ },
+ {
+  "text": "aasmaan",
+  "start": 2.72,
+  "end": 3.2,
+  "line": 0
+ },
+ {
+  "text": "mein.",
+  "start": 3.28,
+  "end": 3.68,
+  "line": 0
+ },
+ {
+  "text": "Ek",
+  "start": 4.18,
+  "end": 4.42,
+  "line": 1
+ },
+ {
+  "text": "bhai",
+  "start": 4.5,
+  "end": 4.74,
+  "line": 1
+ },
+ {
+  "text": "ko",
+  "start": 4.82,
+  "end": 4.98,
+  "line": 1
+ },
+ {
+  "text": "jaldi",
+  "start": 5.06,
+  "end": 5.38,
+  "line": 1
+ },
+ {
+  "text": "thi.",
+  "start": 5.46,
+  "end": 6.18,
+  "line": 1
+ },
+ {
+  "text": "Saari",
+  "start": 6.26,
+  "end": 6.58,
+  "line": 1
+ },
+ {
+  "text": "dor",
+  "start": 6.66,
+  "end": 7.06,
+  "line": 1
+ },
+ {
+  "text": "ek",
+  "start": 7.14,
+  "end": 7.3,
+  "line": 1
+ },
+ {
+  "text": "saath",
+  "start": 7.38,
+  "end": 7.62,
+  "line": 1
+ },
+ {
+  "text": "chhod",
+  "start": 7.66,
+  "end": 7.86,
+  "line": 1
+ },
+ {
+  "text": "di.",
+  "start": 7.94,
+  "end": 8.66,
+  "line": 1
+ },
+ {
+  "text": "Poori",
+  "start": 8.83,
+  "end": 9.15,
+  "line": 2
+ },
+ {
+  "text": "list,",
+  "start": 9.23,
+  "end": 9.87,
+  "line": 2
+ },
+ {
+  "text": "ek",
+  "start": 9.95,
+  "end": 10.11,
+  "line": 2
+ },
+ {
+  "text": "hi",
+  "start": 10.19,
+  "end": 10.27,
+  "line": 2
+ },
+ {
+  "text": "domain",
+  "start": 10.43,
+  "end": 10.59,
+  "line": 2
+ },
+ {
+  "text": "se.",
+  "start": 10.67,
+  "end": 11.23,
+  "line": 2
+ },
+ {
+  "text": "Aur...",
+  "start": 11.65,
+  "end": 12.53,
+  "line": 3
+ },
+ {
+  "text": "kat",
+  "start": 12.65,
+  "end": 12.77,
+  "line": 3
+ },
+ {
+  "text": "gayi!",
+  "start": 12.89,
+  "end": 13.41,
+  "line": 3
+ },
+ {
+  "text": "Spam",
+  "start": 14.01,
+  "end": 14.41,
+  "line": 4
+ },
+ {
+  "text": "filter",
+  "start": 14.49,
+  "end": 14.81,
+  "line": 4
+ },
+ {
+  "text": "ka",
+  "start": 14.85,
+  "end": 14.97,
+  "line": 4
+ },
+ {
+  "text": "maanjha.",
+  "start": 15.13,
+  "end": 16.01,
+  "line": 4
+ },
+ {
+  "text": "Saath",
+  "start": 16.56,
+  "end": 16.88,
+  "line": 5
+ },
+ {
+  "text": "mein",
+  "start": 16.96,
+  "end": 17.2,
+  "line": 5
+ },
+ {
+  "text": "invoice",
+  "start": 17.44,
+  "end": 17.68,
+  "line": 5
+ },
+ {
+  "text": "wali",
+  "start": 17.76,
+  "end": 17.92,
+  "line": 5
+ },
+ {
+  "text": "patang",
+  "start": 18.04,
+  "end": 18.24,
+  "line": 5
+ },
+ {
+  "text": "bhi",
+  "start": 18.28,
+  "end": 18.4,
+  "line": 5
+ },
+ {
+  "text": "gayi.",
+  "start": 18.48,
+  "end": 19.12,
+  "line": 5
+ },
+ {
+  "text": "Ab",
+  "start": 19.72,
+  "end": 19.88,
+  "line": 6
+ },
+ {
+  "text": "dekho",
+  "start": 19.96,
+  "end": 20.2,
+  "line": 6
+ },
+ {
+  "text": "ustaad",
+  "start": 20.36,
+  "end": 20.6,
+  "line": 6
+ },
+ {
+  "text": "ko.",
+  "start": 20.68,
+  "end": 21.32,
+  "line": 6
+ },
+ {
+  "text": "Teen",
+  "start": 21.77,
+  "end": 22.01,
+  "line": 7
+ },
+ {
+  "text": "patang.",
+  "start": 22.09,
+  "end": 22.89,
+  "line": 7
+ },
+ {
+  "text": "Har",
+  "start": 22.97,
+  "end": 23.13,
+  "line": 7
+ },
+ {
+  "text": "ek",
+  "start": 23.29,
+  "end": 23.45,
+  "line": 7
+ },
+ {
+  "text": "ka",
+  "start": 23.53,
+  "end": 23.77,
+  "line": 7
+ },
+ {
+  "text": "apna",
+  "start": 23.85,
+  "end": 24.17,
+  "line": 7
+ },
+ {
+  "text": "sending",
+  "start": 24.21,
+  "end": 24.53,
+  "line": 7
+ },
+ {
+  "text": "domain.",
+  "start": 24.57,
+  "end": 25.45,
+  "line": 7
+ },
+ {
+  "text": "Dor",
+  "start": 25.9,
+  "end": 26.22,
+  "line": 8
+ },
+ {
+  "text": "dheere",
+  "start": 26.38,
+  "end": 26.7,
+  "line": 8
+ },
+ {
+  "text": "dheere.",
+  "start": 26.78,
+  "end": 27.58,
+  "line": 8
+ },
+ {
+  "text": "Roz",
+  "start": 27.62,
+  "end": 27.9,
+  "line": 8
+ },
+ {
+  "text": "thodi",
+  "start": 27.98,
+  "end": 28.22,
+  "line": 8
+ },
+ {
+  "text": "upar.",
+  "start": 28.3,
+  "end": 29.02,
+  "line": 8
+ },
+ {
+  "text": "Main",
+  "start": 29.346,
+  "end": 29.586,
+  "line": 9
+ },
+ {
+  "text": "domain",
+  "start": 29.666,
+  "end": 29.906,
+  "line": 9
+ },
+ {
+  "text": "ki",
+  "start": 29.946,
+  "end": 30.066,
+  "line": 9
+ },
+ {
+  "text": "patang?",
+  "start": 30.146,
+  "end": 30.866,
+  "line": 9
+ },
+ {
+  "text": "Ghar",
+  "start": 30.946,
+  "end": 31.106,
+  "line": 9
+ },
+ {
+  "text": "pe,",
+  "start": 31.186,
+  "end": 31.666,
+  "line": 9
+ },
+ {
+  "text": "safe.",
+  "start": 31.746,
+  "end": 32.546,
+  "line": 9
+ },
+ {
+  "text": "Aur",
+  "start": 33.096,
+  "end": 33.256,
+  "line": 10
+ },
+ {
+  "text": "yeh...",
+  "start": 33.336,
+  "end": 34.296,
+  "line": 10
+ },
+ {
+  "text": "reply",
+  "start": 34.496,
+  "end": 34.696,
+  "line": 10
+ },
+ {
+  "text": "aa",
+  "start": 34.776,
+  "end": 34.856,
+  "line": 10
+ },
+ {
+  "text": "gaya!",
+  "start": 34.896,
+  "end": 35.576,
+  "line": 10
+ },
+ {
+  "text": "Yeh",
+  "start": 36.076,
+  "end": 36.236,
+  "line": 11
+ },
+ {
+  "text": "ustaadi",
+  "start": 36.316,
+  "end": 36.956,
+  "line": 11
+ },
+ {
+  "text": "Mailinfra",
+  "start": 37.036,
+  "end": 37.556,
+  "line": 11
+ },
+ {
+  "text": "sikhata",
+  "start": 37.596,
+  "end": 37.956,
+  "line": 11
+ },
+ {
+  "text": "hai.",
+  "start": 37.996,
+  "end": 38.556,
+  "line": 11
+ },
+ {
+  "text": "Free",
+  "start": 38.776,
+  "end": 39.016,
+  "line": 12
+ },
+ {
+  "text": "mein",
+  "start": 39.056,
+  "end": 39.136,
+  "line": 12
+ },
+ {
+  "text": "start",
+  "start": 39.176,
+  "end": 39.416,
+  "line": 12
+ },
+ {
+  "text": "karo.",
+  "start": 39.496,
+  "end": 40.056,
+  "line": 12
+ },
+ {
+  "text": "Paise",
+  "start": 40.096,
+  "end": 40.376,
+  "line": 12
+ },
+ {
+  "text": "tab,",
+  "start": 40.456,
+  "end": 41.016,
+  "line": 12
+ },
+ {
+  "text": "jab",
+  "start": 41.136,
+  "end": 41.256,
+  "line": 12
+ },
+ {
+  "text": "kaam",
+  "start": 41.336,
+  "end": 41.496,
+  "line": 12
+ },
+ {
+  "text": "kare.",
+  "start": 41.576,
+  "end": 42.136,
+  "line": 12
+ }
+]
