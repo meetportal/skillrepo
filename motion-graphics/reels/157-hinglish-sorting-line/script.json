@@ -1,0 +1,70 @@
+{
+  "title": "Mail factory",
+  "language": "hinglish",
+  "voice_id": "hg1icMxI2KADq9a81ecq",
+  "voice_name": "Sanket",
+  "model_id": "eleven_v4",
+  "voice_settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.75
+  },
+  "takes": 3,
+  "lines": [
+    {
+      "text": "Yeh hai aapki mail factory. Har email, ek hi belt pe.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Invoice. Offer letter. Support reply.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Aur aaj, belt pe chadh gaye do hazaar cold emails.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Ek hi domain se. Ek hi speed se.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Scanner ne dekha... aur seedha spam bin.",
+      "gap_after": 0.55
+    },
+    {
+      "text": "Saath mein invoice bhi gaya. Woh toh bekasoor tha.",
+      "gap_after": 0.6
+    },
+    {
+      "text": "Toh factory ko dobara design karo.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Cold email ki apni teen lines. Apne sending domains.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Pehle warm-up oven. Dheere dheere garam.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Phir limit gate. Roz bas utne, jitne sahi hain.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Main=मेन line? Sirf invoices aur kaam ki mail.",
+      "gap_after": 0.55
+    },
+    {
+      "text": "Aur belt ke end pe... reply ka dabba bhar raha hai.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Yeh factory Mailinfra=Mail_Infra lagata hai.",
+      "gap_after": 0.3
+    },
+    {
+      "text": "Free mein start karo. Paise tab, jab kaam kare.",
+      "gap_after": 0.0
+    }
+  ]
+}

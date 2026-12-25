@@ -1,0 +1,92 @@
+[
+ {
+  "id": "flash-forward",
+  "from": 0,
+  "to": 34,
+  "what": "Close on a big riveted red SPAM bin under a red scanner glow: a heap of identical COLD envelopes, the INVOICE on top with a little manila tag reading bekasoor."
+ },
+ {
+  "id": "the-factory",
+  "from": 35,
+  "to": 136,
+  "what": "Hard cut to a warmly lit brick sorting hall: a steel conveyor with turning rollers and hazard stripes runs under a hanging willowrig.co sign; kraft parcel-envelopes ride by as the camera tracks."
+ },
+ {
+  "id": "three-labels",
+  "from": 137,
+  "to": 252,
+  "what": "The camera locks onto the belt: INVOICE, OFFER LETTER and SUPPORT REPLY ride side by side, each hopping as it is named."
+ },
+ {
+  "id": "cold-flood",
+  "from": 253,
+  "to": 380,
+  "what": "Cut to a steel hopper marked COLD EMAIL pouring identical cold envelopes onto the belt; they pile up around the invoice until the belt is crowded."
+ },
+ {
+  "id": "one-domain-one-speed",
+  "from": 381,
+  "to": 475,
+  "what": "Close on the pile under a belt speed dial: every label reads willowrig.co; on speed the needle swings from dheere to tez and the belt rushes."
+ },
+ {
+  "id": "scanner",
+  "from": 476,
+  "to": 604,
+  "what": "The pile stops under the glowing scanner arch; the scan line sweeps, the light turns a gentle red, the trapdoor drops and the cold envelopes tumble into the SPAM bin."
+ },
+ {
+  "id": "invoice-falls",
+  "from": 605,
+  "to": 737,
+  "what": "The invoice reaches the trapdoor, tips and lands on top of the heap; a bekasoor tag swings onto it while the hall dims around it."
+ },
+ {
+  "id": "blueprint",
+  "from": 738,
+  "to": 783,
+  "what": "A blueprint wipes across the frame and draws the new plan: lines A, B and C with their sending domains, a warm-up oven, a limit gate and the main line."
+ },
+ {
+  "id": "three-lines",
+  "from": 784,
+  "to": 924,
+  "what": "The blueprint wipes away to the rebuilt floor: three stacked belts, each starting from its own dock, lamps on one by one, then the docks light with trywillowrig.com, getwillowrig.io and willowrig.email."
+ },
+ {
+  "id": "warm-up-oven",
+  "from": 925,
+  "to": 1030,
+  "what": "Track to the warm-up oven over all three lines: its dial climbs slowly from thanda blue to garam orange and the envelopes come out warm."
+ },
+ {
+  "id": "limit-gate",
+  "from": 1031,
+  "to": 1168,
+  "what": "Track to the limit gate: striped flaps swing up for one envelope at a time per line, quota lamps light, roz bas utne."
+ },
+ {
+  "id": "main-line",
+  "from": 1169,
+  "to": 1287,
+  "what": "Cut up to the mezzanine: the willowrig.co main line under a glowing green MAIN LINE sign carries only invoices, offer letters and support replies, each invoice with a green tick."
+ },
+ {
+  "id": "reply-bin",
+  "from": 1288,
+  "to": 1409,
+  "what": "Cut to the end of the three lines: they disappear into a glowing green INBOX housing, a REPLIES chute drops reply cards into a green REPLY bin, and the top card rises: Vikram Rao, Sahi time pe mail aaya. Kal call karein?"
+ },
+ {
+  "id": "mailinfra-plate",
+  "from": 1410,
+  "to": 1474,
+  "what": "The card sinks back and a riveted Mailinfra maker's plate swings down on chains: three sending domains Healthy, warm-up on, roz ki limit."
+ },
+ {
+  "id": "factory-sign",
+  "from": 1475,
+  "to": 1679,
+  "what": "Tilt up to the big bulb-lit factory sign: Mailinfra, Free mein start karo, mailinfra.co underlined, Paise tab, jab kaam kare. Hold."
+ }
+]
