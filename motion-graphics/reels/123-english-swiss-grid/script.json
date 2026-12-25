@@ -1,0 +1,66 @@
+{
+ "title": "Where it's sent from",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Most cold email advice is about words.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Shorter. Friendlier. Add a joke.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Fine.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "But the words only matter if they arrive.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "So start with the part nobody makes posters about.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Where it's sent from.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Not your main domain. Never that.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "A quiet one, made for this. Warmed up before it says anything. Sending at a human pace.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Then write whatever you like.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Now somebody's reading.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra sets it up.",
+   "gap_after": 0.25
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 104,
+  "what": "Sheet A, a screen-printed Swiss poster on heavy off-white stock with a twelve-column registration-blue grid and crop marks: COLD EMAIL ADVICE in huge black grotesk over a red disc printed in overprint; the stack shrinks to a kicker, 'is about' rises in red and WORDS. slams over the disc."
+ },
+ {
+  "id": "advice",
+  "from": 105,
+  "to": 209,
+  "what": "SHORTER., FRIEND-/LIER. and ADD A / JOKE. (red) slam in as huge type blocks on the beat, each with a small camera kick."
+ },
+ {
+  "id": "fine",
+  "from": 210,
+  "to": 245,
+  "what": "On 'Fine.' the three blocks shrink into a footnote corner marked with a red asterisk; FINE.* slams in at the top."
+ },
+ {
+  "id": "arrive",
+  "from": 246,
+  "to": 336,
+  "what": "The big type slides off the grid, leaving the empty grid; THE WORDS / ONLY MATTER / IF THEY / ARRIVE. rise as non-printing blue outline type, and ARRIVE. fills with black ink as it is spoken."
+ },
+ {
+  "id": "header",
+  "from": 337,
+  "to": 450,
+  "what": "The grid snaps and an email header is typeset: To Ethan Park, Subject quick question about onboarding, and an empty red-outlined From field with a blinking caret."
+ },
+ {
+  "id": "from",
+  "from": 451,
+  "to": 503,
+  "what": "The From label grows into FROM at full width; sam@ and willowrig.co are set letter by letter in huge type."
+ },
+ {
+  "id": "not",
+  "from": 504,
+  "to": 591,
+  "what": "Red strikes cross out willowrig.co, 'your main domain' appears in red, and a red band slams in reading NEVER."
+ },
+ {
+  "id": "quiet",
+  "from": 592,
+  "to": 659,
+  "what": "The struck willowrig.co drops to a footnote; trywillowrig.com (try in red) is set letter by letter in its place."
+ },
+ {
+  "id": "pan-1",
+  "from": 659,
+  "to": 675,
+  "what": "The camera pulls back slightly and pans along the wall (tape at the sheet corners) to sheet B."
+ },
+ {
+  "id": "warm",
+  "from": 675,
+  "to": 759,
+  "what": "sam@trywillowrig.com kicker, WARMED UP. huge, and a twelve-cell typographic temperature bar on the columns filling red from cold to warm."
+ },
+ {
+  "id": "pace",
+  "from": 760,
+  "to": 798,
+  "what": "Hard cut on the beat to HUMAN PACE.; a row of envelope glyphs fills the columns, one per beat, the newest printed red."
+ },
+ {
+  "id": "write",
+  "from": 799,
+  "to": 851,
+  "what": "The earlier words drop back in, set beautifully: Shorter. (black), Friendlier. (light, indented two columns), Add a joke. (red); the envelope row keeps its pace."
+ },
+ {
+  "id": "pan-2",
+  "from": 852,
+  "to": 868,
+  "what": "Pan along the wall to sheet C."
+ },
+ {
+  "id": "reply",
+  "from": 868,
+  "to": 920,
+  "what": "A reply poster: a huge red hanging quote mark and 'Read every word. Free next week?' set as a typographic quote, signed Ethan Park, Re: quick question about onboarding."
+ },
+ {
+  "id": "brand",
+  "from": 921,
+  "to": 957,
+  "what": "The poster re-composes into a Mailinfra specification sheet: logo, then ruled rows Sending domain trywillowrig.com, Warm-up On, Pace Human, SPF DKIM DMARC Pass, each ticked with a red square."
+ },
+ {
+  "id": "pan-3",
+  "from": 958,
+  "to": 974,
+  "what": "Pan along the wall to the final sheet D."
+ },
+ {
+  "id": "cta",
+  "from": 975,
+  "to": 1193,
+  "what": "Final poster: Start / free. slam in at full width, mailinfra.co is set letter by letter, Pay once it works. rises in red; the bottom shows the full envelope row with replies turning red over a red disc, Mailinfra logo in the header. Hold with a slow push."
+ }
+]
