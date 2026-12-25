@@ -22,10 +22,10 @@ class M:
         g = s.node('ShaderNodeNewGeometry'); m = s.node('ShaderNodeMapping'); m.inputs['Scale'].default_value = (scale,)*3
         m.inputs['Rotation'].default_value = rot; m.inputs['Location'].default_value = loc
         s.l.new(g.outputs['Position'], m.inputs[0]); return m.outputs[0]
-    def tex(s, path, vec, data=False, blend=.25):
-        t = s.node('ShaderNodeTexImage', projection='BOX', projection_blend=blend); t.image = img(path, data); s.l.new(vec, t.inputs[0]); return t.outputs[0]
+    def tex(s, path, vec, data=False, blend=.25, flat=False):
+        t = s.node('ShaderNodeTexImage', **({} if flat else dict(projection='BOX', projection_blend=blend))); t.image = img(path, data); s.l.new(vec, t.inputs[0]); return t.outputs[0]
     def noise(s, vec, scale, detail=6, rough=.6):
-        t = s.node('ShaderNodeTexNoise'); t.inputs['Scale'].default_value = scale; t.inputs['Detail'].default_value = detail
+        t = s.node('ShaderNodeTexNoise'); t.inputs['Scale'].default_value = scale; t.inputs['Detail'].default_value = min(detail, 3.5)
         t.inputs['Roughness'].default_value = rough; s.l.new(vec, t.inputs[0]); return t.outputs[0]
     def ramp(s, v, stops):
         r = s.node('ShaderNodeValToRGB'); e = r.color_ramp.elements
@@ -59,17 +59,18 @@ def lime(name, scan, tint, scale=.8, dado=None, amount=.75):
         k = m.node('ShaderNodeMath', operation='MULTIPLY'); m.l.new(lt.outputs[0], k.inputs[0]); m.l.new(wear, k.inputs[1])
         dcol = m.ramp(bw.outputs[0], [(.12, tuple(x*.45 for x in dado[1])), (.7, dado[1])])
         col = m.mix(k.outputs[0], col, dcol)
-    m.set('Base Color', col); m.bump(m.tex(f'{A}/{scan}/Displacement.jpg', v, True), .006, .8); return m.m
+    m.set('Base Color', col)
+    if name == 'wall_back': m.bump(m.tex(f'{A}/{scan}/Displacement.jpg', v, True), .006, .8)
+    return m.m
 
 def tiles():
-    m = M('cement_tiles', .4, spec=.45); v = m.box(1/.8, loc=(.0625, .0625, 0))   # one picture = 4 tiles of 20 cm
-    c = m.tex(f'{A}/tiles/tile_col.jpg', v); g = m.node('ShaderNodeNewGeometry')
-    big = m.ramp(m.noise(g.outputs['Position'], 2.3, 8, .65), [(.32, (.66, .64, .62)), (.62, (1, 1, 1))])
-    m.set('Base Color', m.mix(1., c, big, 'MULTIPLY'))
-    r = m.tex(f'{A}/tiles/tile_rgh.jpg', v, True); dust = m.noise(g.outputs['Position'], 9, 8, .7)
-    a = m.node('ShaderNodeMath', operation='MULTIPLY_ADD'); m.l.new(dust, a.inputs[0]); a.inputs[1].default_value = .28; m.l.new(r, a.inputs[2])
+    m = M('cement_tiles', .4, spec=.45); v = m.box(1/.8, loc=(.5, .5, 0))   # one picture = 4 tiles of 20 cm
+    c = m.tex(f'{A}/tiles/tile_col.jpg', v, flat=True); g = m.node('ShaderNodeNewGeometry')
+    n = m.noise(g.outputs['Position'], 2.6, 8, .7); m.set('Base Color', m.mix(1., c, m.ramp(n, [(.32, (.66, .64, .62)), (.62, (1, 1, 1))]), 'MULTIPLY'))
+    r = m.tex(f'{A}/tiles/tile_rgh.jpg', v, True, flat=True)
+    a = m.node('ShaderNodeMath', operation='MULTIPLY_ADD'); m.l.new(n, a.inputs[0]); a.inputs[1].default_value = .28; m.l.new(r, a.inputs[2])
     s = m.node('ShaderNodeMath', operation='SUBTRACT'); m.l.new(a.outputs[0], s.inputs[0]); s.inputs[1].default_value = .10
-    m.set('Roughness', s.outputs[0]); m.bump(m.tex(f'{A}/tiles/tile_hgt.png', v, True), .0035, .9); return m.m
+    m.set('Roughness', s.outputs[0]); m.bump(m.tex(f'{A}/tiles/tile_hgt.png', v, True, flat=True), .0035, .9); return m.m
 
 def oxide(name='red_oxide', c=(.27, .045, .028)):
     m = M(name, .32, spec=.5); g = m.node('ShaderNodeNewGeometry').outputs['Position']
@@ -165,7 +166,7 @@ def build(spec=None):
     red = oxide(); back = 1.02
     box('step', (0, back+.40, .06), (4.4, .80, .12), red, .006); box('nosing', (0, back-.006, .113), (4.4, .035, .022), red, .008)
     W = lime('wall_back', 'yellow_plaster', (.72, .55, .30), .55, (.62, (.045, .17, .19))); box('back', (0, back+.80+.1, 1.3), (4.6, .2, 2.7), W, 0)
-    L = lime('wall_side', 'white_plaster_rough_01', (.70, .62, .50), .6, (.50, (.30, .075, .045)))
+    L = lime('wall_side', 'white_plaster_rough_01', (.80, .50, .33), .6, (.50, (.30, .075, .045)))
     box('left', (-2.0, 0, 1.2), (.2, 4.6, 2.5), L, 0); box('front', (0, -2.1, 1.2), (4.6, .2, 2.5), L, 0)
     R = lime('wall_right', 'blue_plaster_weathered', (.20, .40, .46), .6, (.45, (.60, .50, .36))); box('right', (2.0, 0, 1.2), (.2, 4.6, 2.5), R, 0)
     door(-.42, back+.78)

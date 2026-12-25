@@ -15,7 +15,7 @@ def print_text(text, w, h, fill=.80):
     lines = text.split('|'); S = 1500/max(w, h); W, Hh = int(w*S), int(h*S); im = Image.new('L', (W, Hh), 0); f = font(600); n = len(lines)
     for i, t in enumerate(lines):
         b = f.getbbox(t); g = Image.new('L', (b[2]-b[0]+8, b[3]-b[1]+8), 0); ImageDraw.Draw(g).text((4-b[0], 4-b[1]), t, font=f, fill=255)
-        tw, th = W*(fill if len(t) > 1 else .74)+(W*.07 if len(t) > 1 else 0), Hh*fill*(.92 if n > 1 else .92)/n; k = min(tw/g.width, th/g.height); sx = min(tw, g.width*k*1.12); sy = min(th, g.height*k*1.55)
+        tw, th = W*(fill if len(t) > 1 else .74)+(W*.07 if len(t) > 1 else W*.10), Hh*fill*(.92 if len(t) > 1 else 1.02)/n; k = min(tw/g.width, th/g.height); sx = min(tw, g.width*k*1.12); sy = min(th, g.height*k*1.55)
         g = g.resize((int(sx), int(sy)), Image.LANCZOS); im.paste(g, (int((W-g.width)/2), int(Hh*((i+.5)/n)+(.5-(i+.5)/n)*Hh*.06-g.height/2)))
     r = np.random.default_rng(abs(hash(text)) % 9999 if 0 else sum(map(ord, text))); a = np.asarray(im.filter(ImageFilter.GaussianBlur(1.2)), float)/255
     nz = np.asarray(Image.fromarray(r.normal(size=(Hh//5+1, W//5+1)).astype(np.float32)).resize((W, Hh), Image.BICUBIC).filter(ImageFilter.GaussianBlur(3)) if 0 else Image.fromarray((r.random((Hh//6+1, W//6+1))*255).astype(np.uint8)).resize((W, Hh), Image.BICUBIC), float)/255
@@ -49,7 +49,9 @@ def enamel(name, col, dims, prints=(), gloss=.24, wear=1., seed=0):
         base = m.ramp(blot, [(.25, tuple(q*.80 for q in c)), (.55, c), (.8, tuple(min(1, q*1.12+.004) for q in c))])
     dot = lambda ax: (lambda x: (l.new(tc, x.inputs[0]), x.outputs[ax])[1])(m.node('ShaderNodeSeparateXYZ'))
     for (fn, ax, sg, turn, w, h, ink, *off) in prints:
-        X = [dot(i) for i in range(3)]; nrm = X[ax]; e = [i for i in range(3) if i != ax]
+        X = [dot(i) for i in range(3)]
+        if len(off) > 1 and off[1]: b_ = math.radians(off[1]); X[0], X[1] = math_('ADD', math_('MULTIPLY', X[0], math.cos(b_)), math_('MULTIPLY', X[1], math.sin(b_))), math_('SUBTRACT', math_('MULTIPLY', X[1], math.cos(b_)), math_('MULTIPLY', X[0], math.sin(b_)))
+        nrm = X[ax]; e = [i for i in range(3) if i != ax]
         # right hand system: seen from outside, u to the right, v up
         if ax == 2: uu, vv = (X[0], 1), (X[1], 1)
         elif ax == 1: uu, vv = (X[0], 1), (X[2], 1)                                  # sign -1 is the front
@@ -66,9 +68,9 @@ def enamel(name, col, dims, prints=(), gloss=.24, wear=1., seed=0):
         X = [math_('SUBTRACT', dims[i]*U/2, math_('ABSOLUTE', dot(i))) for i in range(3)]
         lo = math_('MINIMUM', math_('MAXIMUM', X[0], X[1]), math_('MINIMUM', math_('MAXIMUM', X[1], X[2]), math_('MAXIMUM', X[0], X[2])))
         nz = m.noise(pos, 95, 9, .72); w_ = math_('LESS_THAN', math_('ADD', lo, math_('MULTIPLY', math_('SUBTRACT', nz, .5), -.0135*wear)), .00005+.0009*wear)
-        chips = math_('GREATER_THAN', m.noise(pos, 170, 4, .5), .735); w2 = math_('MAXIMUM', w_, math_('MULTIPLY', chips, .8))
-        base = m.mix(w2, base, beech); m.set('Roughness', math_('ADD', math_('MULTIPLY', w2, .36), m.ramp(m.noise(pos, 60, 8, .7), [(.3, (gloss*.75,)*3), (.7, (gloss*1.6,)*3)])))
-        h = math_('ADD', math_('MULTIPLY', grain, .10), math_('MULTIPLY', w2, -.5)); m.bump(h, .0006, .55)
+        w2 = w_
+        base = m.mix(w2, base, beech); m.set('Roughness', math_('ADD', math_('MULTIPLY', w2, .36), m.ramp(blot, [(.3, (gloss*.75,)*3), (.7, (gloss*1.6,)*3)])))
+        m.bump(grain, .00006, .55)
     else: m.bump(grain, .0004, .5); m.b.inputs['Roughness'].default_value = .5
     m.set('Base Color', base); return m.m
 

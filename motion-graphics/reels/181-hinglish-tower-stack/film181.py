@@ -3,7 +3,7 @@ python film181.py --frames 0,10,20-30 --spp 48 --pct 100 --out <folder>"""
 import sys, os, json, math, argparse, time, bisect, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 ap = argparse.ArgumentParser(); ap.add_argument('--frames', default='0'); ap.add_argument('--spp', type=int, default=16); ap.add_argument('--pct', type=int, default=36)
-ap.add_argument('--out', default='/root/w/look'); ap.add_argument('--cache', default='/root/w/cache'); ap.add_argument('--noblur', action='store_true'); ap.add_argument('--threads', type=int, default=4); ap.add_argument('--plan', action='store_true')
+ap.add_argument('--out', default='/root/w/look'); ap.add_argument('--cache', default='/root/w/cache'); ap.add_argument('--noblur', action='store_true'); ap.add_argument('--threads', type=int, default=4); ap.add_argument('--plan', action='store_true'); ap.add_argument('--dump')
 A = ap.parse_args()
 W = json.load(open(f'{H}/../../studio/public/vo/181-hinglish-tower-stack/words.json')); w = lambda i: W[i]['start']; we = lambda i: W[i]['end']
 FPS = 30; DUR = 28.62; N = int(DUR*FPS)
@@ -66,9 +66,27 @@ if A.plan:
     for s in SHOTS: print(s['n'], round(s['a'], 2), round(s['b'], 2), f"{(s['b']-s['a'])/DUR*100:.0f}%", s['take'])
     sys.exit()
 
+if A.dump:                                                  # what sounds: every contact of the takes that is shown, at its film second
+    out = []; VOL = lambda m: 34*m['size']**3*.6 if m['shape'] == 'bell' else .785*m['size'][0]**2*m['size'][2] if m['shape'] == 'disc' else m['size'][0]*m['size'][1]*m['size'][2]
+    def shape_name(m):
+        if m['shape'] != 'box': return 'pillar' if m['shape'] == 'bell' else 'disc'
+        d = sorted(m['size']); return 'plank' if d[2] > 2.6 and d[0] < .7 else 'long' if d[2] > 3 else 'brick' if d[2] > 1.6 else 'cube'
+    for s in SHOTS:
+        tk = T[s['take']]; last = {}
+        for (tt, i, j, imp, p) in tk.hits:
+            f = film_of(s, tt)
+            if f is None or i >= 0 and tk.meta[i]['id'] in s.get('hide', ()) or tk.meta[j]['id'] in s.get('hide', ()): continue
+            k = int(tt*tk.fps); a, b = max(0, k-3), max(1, k-1)
+            vel = lambda n: (tk.x[b, n, :3]-tk.x[a, n, :3])/((b-a)/tk.fps) if n >= 0 and abs(tk.x[b, n, 2]-tk.x[a, n, 2]) < 20 else np.zeros(3)
+            v = float(np.linalg.norm(vel(j)-vel(i)))
+            if v < .8: continue
+            sp = (ttime(s, f+.004)-ttime(s, f-.004))/.008; c = camera(s, f); az = math.radians(c['az']); P = tk.x[k, j, :3]; mj = tk.meta[j]; mi = tk.meta[i] if i >= 0 else None
+            if mi and VOL(mi) > VOL(mj): mi, mj = mj, mi
+            out.append(dict(t=round(f, 4), hit=v, size=min(VOL(mj), 14.) if not mi else VOL(mi), **{'with': VOL(mj) if mi else 0}, on='block' if mi else 'floor', across=c['across'], speed=sp, x=float(((P-np.array(c['at']))@np.array([math.cos(az), math.sin(az), 0]))/c['across']), block=(mi or mj)['id'], shape=shape_name(mi or mj), p=[float(q) for q in P[:2]], shot=s['n']))
+    json.dump(dict(hits=out, dur=DUR, cuts=[s['a'] for s in SHOTS]+[DUR]), open(A.dump, 'w')); print(len(out), 'contacts'); sys.exit()
 # ------------------------------------------------------------------ scene
 bpy.ops.wm.read_factory_settings(use_empty=True); place.build(); S = bpy.context.scene; S.render.engine = 'CYCLES'; c = S.cycles; c.samples = A.spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .015; c.adaptive_min_samples = 12
-c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.denoising_prefilter = 'ACCURATE'; c.max_bounces = 6; c.diffuse_bounces = 3; c.glossy_bounces = 3; c.transmission_bounces = 2; c.sample_clamp_indirect = 6; c.sample_clamp_direct = 0; c.caustics_reflective = c.caustics_refractive = False; c.blur_glossy = .5
+c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.denoising_prefilter = 'ACCURATE'; c.max_bounces = 4; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.use_light_tree = False; c.transmission_bounces = 2; c.sample_clamp_indirect = 6; c.sample_clamp_direct = 0; c.caustics_reflective = c.caustics_refractive = False; c.blur_glossy = .5
 S.render.resolution_x, S.render.resolution_y, S.render.resolution_percentage = 1080, 1920, A.pct; S.render.threads_mode = 'FIXED'; S.render.threads = A.threads; S.render.use_persistent_data = True
 S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'; S.render.use_motion_blur = not A.noblur; S.render.motion_blur_shutter = .5; S.render.motion_blur_position = 'CENTER'
 S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_depth = '8'; S.render.fps = 30
@@ -78,7 +96,8 @@ for tn, tk in T.items():
         if m['id'] == 'foot': continue
         col = COLOURS.get((tn, m['id']), m['col']); o = B.block(m, PRINTS(tn, i, m), seed=sum(map(ord, m['id'])) % 97, col=col, wear=.9); o.rotation_mode = 'QUATERNION'; OBJ[(tn, i)] = o
 main = B.block(dict(id='MAIN', size=(3.3, 1.5, 1.9), shape='box', col='crm'), [(B.print_text('MAIN|DOMAIN', 3.1, 1.7), 1, -1, 0, 3.1, 1.7, B.COL['blu'])], seed=77); main.location = Vector(MAIN_AT)*U; main.rotation_euler.z = math.radians(MAIN_TURN)
-mailb = B.block(dict(id='MAILB', size=(1.7, .9, 1.25), shape='box', col='yel'), [(B.print_mark('mail'), 1, -1, 0, 1.45, 1.45, B.INK)], seed=78); mailb.rotation_mode = 'QUATERNION'
+mails = [B.block(dict(id=f'MAILB{k}', size=(1, 1, 1), shape='box', col=c_), [(B.print_mark('mail'), 1, -1, 0, .95, .95, B.INK if c_ == 'yel' else B.CREAM)], seed=78+k) for k, c_ in enumerate(('yel', 'tur', 'pnk'))]
+for o in mails: o.rotation_mode = 'QUATERNION'
 # the rope: jute, three strands
 def rope_mat():
     m = place.M('jute', .9, spec=.2); t = m.node('ShaderNodeTexCoord'); wv = m.node('ShaderNodeTexWave', bands_direction='DIAGONAL'); mp = m.node('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (170, 2.0, 1); m.l.new(t.outputs['UV'], mp.inputs[0])
@@ -110,10 +129,15 @@ def shade(s):
 def render(f):
     t = f/FPS; s = shot(t+.0005); lo, hi = max(s['a'], t-.25/FPS), min(s['b']-1e-4, t+.25/FPS); pa, pb = pose_all(s, lo), pose_all(s, hi)
     for (tn, i), o in OBJ.items():
-        on = tn == s['take'] and T[tn].meta[i]['id'] not in s.get('hide', ()) and pa[i, 2] < 60; o.hide_render = not on
-        if on: key(o, f-.25, f+.25, *[(Vector(p[i, :3].tolist())*U, Quaternion((p[i, 6], *p[i, 3:6].tolist()))) for p in (pa, pb)])
-    main.hide_render = not s.get('main'); mailb.hide_render = 'mail' not in s
-    if 'mail' in s: key(mailb, f-.25, f+.25, *[(Vector(p)*U, Quaternion(q)) for p, q in (s['mail'](lo), s['mail'](hi))])
+        id_ = T[tn].meta[i]['id']; ii = i
+        if s.get('over') and id_ == 'BIG' and tn == 'hold': ii = T['fall'].i['BIG']; on = True             # hanging: the bell whose print faces us
+        else: on = tn == s['take'] and id_ not in s.get('hide', ()) and pa[i, 2] < 60 and not (s.get('over') and id_ == 'BIG')
+        o.hide_render = not on
+        if on: key(o, f-.25, f+.25, *[(Vector(p[ii, :3].tolist())*U, Quaternion((p[ii, 6], *p[ii, 3:6].tolist()))) for p in (pa, pb)])
+    main.hide_render = not s.get('main'); 
+    for k, o in enumerate(mails):
+        o.hide_render = 'mail' not in s
+        if 'mail' in s: key(o, f-.25, f+.25, *[(Vector(p)*U, q) for p, q in (self_stack(lo, k), self_stack(hi, k))])
     v, l0, q0, d0 = cam_pose(s, lo); _, l1, q1, d1 = cam_pose(s, hi); key(cam, f-.25, f+.25, (l0, q0), (l1, q1))
     cd.lens = v['lens']; cd.shift_x = -(v['px'][0]-540)/1080; cd.shift_y = (v['px'][1]-960)/1080; cd.dof.focus_distance = (d0+d1)/2; cd.dof.aperture_fstop = v['f']; light(s, t); shade(s)
     rp = s.get('rope'); rope.hide_render = not rp

@@ -178,11 +178,11 @@ def judge_build(seed):
     x = selfbuild(seed)[0][-1]; e = np.abs(x[:, 0]).max(); d = min(np.hypot(*(x[i, :2]-x[j, :2])) for i in range(9) for j in range(i)); up = sum(x[:, 2] > .6)
     turn = np.abs(x[:, 3:6]).max(1); return (max(0, e-3.6)*3+max(0, -x[:, 1].min()-3)*2+up*1.5+max(0, 1.25-d)*3+(turn < .3).sum()*.6, seed)
 ROWS = [  # words, height, colour, from the top terrace down
- (('FREE', 'MEIN'), 1.5, 'yel'), (('START', 'KARO'), 1.5, 'yel'), (('PAISE', 'TAB'), 1.0, 'tur'), (('JAB', 'KAAM', 'KARE'), 1.0, 'tur')]
+ (('FREE', 'MEIN'), 1.32, 'yel'), (('START', 'KARO'), 1.32, 'yel'), (('PAISE', 'TAB'), .95, 'tur'), (('JAB', 'KAAM', 'KARE'), .95, 'tur')]
 WID = {'FREE': 2.75, 'MEIN': 2.95, 'START': 3.05, 'KARO': 2.65, 'PAISE': 3.35, 'TAB': 2.35, 'JAB': 1.7, 'KAAM': 2.05, 'KARE': 1.95}
 def offer(times, seed=1):
     """times: real seconds at which each word touches its terrace"""
-    R = random.Random(seed); T = Take(max(times)+2.6, rest=.14, fric=.6); z = [0]; base = .85
+    R = random.Random(seed); T = Take(max(times)+2.6, rest=.14, fric=.6); z = [0]; base = .8
     T.add('site', (5.75, .95, base), (0, -2.0, base/2), quat(.3), 'pnk', text='mailinfra.co'); lev = base; n = 0; tops = []
     for r in range(len(ROWS)-1, -1, -1): tops.append((r, lev)); lev += ROWS[r][1]
     T.add('foot', (6.0, 7, .2), (0, 2.05, -3), col='wood')                       # unused, keeps the list readable
@@ -197,9 +197,10 @@ def offer(times, seed=1):
             q = quat(R.uniform(-1.0, 1.0), 0, R.uniform(-1.2, 1.2)); at = (x+WID[w]/2, y-.02+R.uniform(-.03, .03), zb+h/2)
             i = T.add(w, (WID[w], .9, h), at, q, c, text=w); lower(T, i, at, q, max(.02, times[n]-.066), 10., .30, .5); x += WID[w]+.06; n += 1
     # the coin: rolls in on its edge from the right after the last word and falls flat
-    t0 = max(times)-.35
-    c = T.add('coin', (2.0, 2.0, .28), (6.6, -4.9, 1.005), p.getQuaternionFromEuler([math.pi/2, 0, math.radians(8)]), 'gold', 'disc', wait=t0)
-    T.at(t0+.001, lambda: p.resetBaseVelocity(T.ids[c], [-1.55, .05, 0], [0, -1.55, 0], physicsClientId=T.c)); return T.run()
+    t0 = max(times)+.10
+    at, q = (.95, -4.75, 1.15), quat(20, 24, 6); c = T.add('coin', (1.45, 1.45, .2), at, q, 'gold', 'disc', dens=2.); lower(T, c, at, q, t0, 11., .30, .5)
+    p.changeDynamics(T.ids[c], -1, restitution=.30, lateralFriction=.45, rollingFriction=0, spinningFriction=0, angularDamping=.05, linearDamping=.05, physicsClientId=T.c)
+    T.at(t0+.001, lambda: p.resetBaseVelocity(T.ids[c], [0, 0, -1.2], [.3, .2, 5.0], physicsClientId=T.c)); return T.run()
 
 if __name__ == '__main__':
     take, folder = sys.argv[1:3]; n = int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3].isdigit() else 100
