@@ -3,23 +3,23 @@
   {"name": "alarm", "at": [0.9, -1.2, 0.95], "to": [0, 0, 0], "size": [0.35, 0.35], "power": 90, "color": [1, 0.05, 0.03]}]},
  "duration": 15.5,
  "vo_at": 0.3,
- "board": {"cols": 10, "rows": 5, "bars": false},
+ "board": {"cols": 10, "rows": 8, "cell": "square", "bars": false},
  "show": [
   {"at": 0, "picture": "envelope", "how": "set"},
-  {"at": 1.9, "big": "SPAM", "area": [1, 1, 8, 3], "paper": "red", "wave": "centre", "spread": 0.6},
-  {"at": 1.7, "fill": "black", "area": [0, 0, 10, 1], "wave": "top"},
-  {"at": 1.7, "fill": "black", "area": [0, 4, 10, 1], "wave": "bottom"},
-  {"at": 1.8, "fill": "black", "area": [0, 1, 1, 3]},
-  {"at": 1.8, "fill": "black", "area": [9, 1, 1, 3]},
-  {"at": 6.0, "big": "REPLY", "area": [0, 1, 10, 3], "paper": "green", "wave": "left", "spread": 0.7, "flips": 4},
-  {"at": 8.9, "big": "START", "area": [0, 0, 10, 2], "paper": "amber", "ink": [0.012, 0.012, 0.012], "wave": "diagonal", "spread": 0.5},
-  {"at": 9.2, "big": "FREE", "area": [1, 2, 8, 2], "paper": "amber", "ink": [0.012, 0.012, 0.012], "wave": "diagonal", "spread": 0.5},
-  {"at": 8.9, "fill": "black", "area": [0, 2, 1, 3]},
-  {"at": 8.9, "fill": "black", "area": [9, 2, 1, 3]},
-  {"at": 11.4, "big": "MAILINFRA.CO", "area": [0, 0, 10, 2], "wave": "left", "spread": 0.8},
-  {"at": 11.3, "fill": "black", "area": [0, 2, 10, 2], "wave": "left"},
-  {"at": 12.9, "text": "PAY WHEN", "row": 3, "col": 1, "ink": "amber"},
-  {"at": 13.3, "text": "IT WORKS", "row": 4, "col": 1, "ink": "amber"}
+  {"at": 1.9, "big": "SPAM", "area": [1, 2, 8, 4], "paper": "red", "wave": "centre", "spread": 0.6},
+  {"at": 1.7, "fill": "black", "area": [0, 0, 10, 2], "wave": "bottom"},
+  {"at": 1.7, "fill": "black", "area": [0, 6, 10, 2], "wave": "top"},
+  {"at": 1.8, "fill": "black", "area": [0, 2, 1, 4]},
+  {"at": 1.8, "fill": "black", "area": [9, 2, 1, 4]},
+  {"at": 6.0, "big": "REPLY", "area": [0, 2, 10, 4], "paper": "green", "wave": "left", "spread": 0.7, "flips": 4},
+  {"at": 8.9, "big": "START", "area": [0, 1, 10, 3], "paper": "amber", "ink": [0.012, 0.012, 0.012], "wave": "diagonal", "spread": 0.5},
+  {"at": 9.2, "big": "FREE", "area": [1, 4, 8, 3], "paper": "amber", "ink": [0.012, 0.012, 0.012], "wave": "diagonal", "spread": 0.5},
+  {"at": 9.2, "fill": "black", "area": [0, 4, 1, 3]},
+  {"at": 9.2, "fill": "black", "area": [9, 4, 1, 3]},
+  {"at": 11.4, "big": "MAILINFRA.CO", "area": [0, 1, 10, 3], "wave": "left", "spread": 0.8},
+  {"at": 11.3, "fill": "black", "area": [0, 4, 10, 3], "wave": "left"},
+  {"at": 12.9, "big": "PAY WHEN", "area": [1, 4, 8, 2], "ink": "amber", "wave": "left", "spread": 0.5},
+  {"at": 13.4, "big": "IT WORKS", "area": [1, 6, 8, 2], "ink": "amber", "wave": "left", "spread": 0.5}
  ],
  "light": [
   {"at": 0, "set": {"alarm": 0}},
@@ -30,19 +30,19 @@
   {"at": 2.9, "secs": 1.9, "way": "right", "near": 1.6, "who": "bag"},
   {"at": 13.4, "secs": 2.3, "way": "left", "near": 1.4, "who": "coat", "head": 0.72}
  ],
- "beams": [{"lamp": "key", "from": [-2, 2], "to": [11, 2], "at": 6.4, "secs": 1.6, "width": 3, "gain": 1.2}],
+ "beams": [{"lamp": "key", "from": [-2, 3.5], "to": [11, 3.5], "at": 6.4, "secs": 1.6, "width": 3, "gain": 1.2}],
  "beat": {"bpm": 112, "grid": 4},
  "hits": [{"at": 1.9, "kind": "low"}, {"at": 1.95, "kind": "lamp"}, {"at": 4.8, "kind": "lift"}],
  "views": {
   "pushin": {"ap": 12, "ease": "soft", "bake": 0.7, "path": [
-   {"at": [4.5, 2], "across": 28, "fov": 46, "az": -16, "el": -5, "px": [540, 760]},
-   {"at": [4.5, 2], "across": 11.6, "fov": 46, "az": 9, "el": -8, "px": [540, 800]}]},
-  "macro": {"at": [4.6, 2.1], "across": 3.2, "fov": 28, "az": -36, "el": -14, "ap": 18},
-  "read": {"at": [4.5, 2], "across": 12.2, "fov": 40, "az": -8, "el": -7, "ap": 14, "px": [540, 780]},
+   {"at": [4.5, 3.5], "across": 28, "fov": 46, "az": -16, "el": -5, "px": [540, 760]},
+   {"at": [4.5, 3.5], "across": 11.6, "fov": 46, "az": 9, "el": -8, "px": [540, 800]}]},
+  "macro": {"at": [4.6, 3.6], "across": 3.2, "fov": 28, "az": -36, "el": -14, "ap": 18},
+  "read": {"at": [4.5, 3.5], "across": 12.2, "fov": 40, "az": -8, "el": -7, "ap": 14, "px": [540, 780]},
   "end": {"like": "read", "az": 10, "across": 11.9},
   "crane": {"ap": 14, "ease": "soft", "path": [
-   {"at": [4.5, 1.2], "across": 15, "fov": 46, "az": 20, "el": 14, "px": [540, 800]},
-   {"at": [4.5, 2], "across": 11.6, "fov": 46, "az": 6, "el": -8, "px": [540, 790]}]}
+   {"at": [4.5, 2.4], "across": 15, "fov": 46, "az": 20, "el": 14, "px": [540, 800]},
+   {"at": [4.5, 3.5], "across": 11.6, "fov": 46, "az": 6, "el": -8, "px": [540, 790]}]}
  },
  "shots": [
   {"view": "pushin", "from": 0, "what": "from the hall to the board; the verdict lands on the way"},

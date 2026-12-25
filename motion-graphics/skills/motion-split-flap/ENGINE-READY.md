@@ -50,9 +50,10 @@ A path that was stopped goes on where it was when started again.
 
 ## Fixes after this file
 
-- 20:37 UTC: no stripes on fast flaps any more; `dust` can be seen; `stick`, `fail`, `beams` and `rain` seen and good. Only the film step changed, no new plates needed.
-- 20:42 UTC: orbit seen, good.
-- 21:02 UTC: times measured again at good quality with the machine free. Classic cells cut giant words into stripes; `square` or `tight` cells with more rows look better for them.
-- 21:17 UTC: close-ups develop about a third faster; the picture is the same.
-- **21:24 UTC, IMPORTANT for every film that changes lamps:** a lamp that went out took too much of its colour away, so white turned cyan after a red room (and pink inside it). Fixed with an extra matt picture per view. Merge, then run `flap.sh plates <id>` again: still views are rendered anew (3 min each), flights keep their hall pictures and only redo the board (about 3 min). Old plates still develop, with the old colours. `key` 0.3 in a red room now gives clean white.
-- 21:27 UTC: `rain` takes `pane` (from reel 163), same code as on that branch.
+- 20:34 UTC: no stripes on fast flaps any more; `dust` can be seen; `stick`, `fail`, `beams` and `rain` seen and good. Only the film step changed, no new plates needed.
+- 20:41 UTC: orbit seen, good.
+- 20:59 UTC: times measured again at good quality with the machine free. Classic cells cut giant words into stripes; `square` or `tight` cells with more rows look better for them.
+- 21:16 UTC: close-ups develop about a third faster; the picture is the same.
+- **21:18 UTC, IMPORTANT for every film that changes lamps:** a lamp that went out took too much of its colour away, so white turned cyan after a red room (and pink inside it). Fixed with an extra matt picture per view. Merge, then run `flap.sh plates <id>` again: still views are rendered anew (3 min each), flights keep their hall pictures and only redo the board (about 3 min). Old plates still develop, with the old colours. `key` 0.3 in a red room now gives clean white.
+- 21:19 UTC: `rain` takes `pane` (from reel 163), same code as on that branch.
+- 21:45 UTC: giant words are set better: on a multiple of their letters each letter has its own modules, otherwise the word is set like a line of type with one squeeze and even gaps (MAILINFRA.CO on 8 to 12 columns). No new plates. The starter film now uses square cells.

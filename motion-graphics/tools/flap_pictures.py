@@ -248,22 +248,32 @@ def big(p, spec, w, h):
     H = f0.getbbox("H", anchor="ls")
     cap = p["size"] * h * 2
     f = ImageFont.truetype(font, max(8, int(1000 * cap / (H[3] - H[1]))))
+    box = [f.getbbox(ch, anchor="ls") if ch != " " else (0, 0, 0, 0) for ch in word]
+    wide = [b[2] - b[0] for b in box]
     cell = w * 2 / n
-    for i, ch in enumerate(word):
+    if p["area"][2] % n == 0:                    # a letter has its own modules: the same share for each
+        q = [min(1.0, cell * 0.90 / x) if x else 1.0 for x in wide]
+        tight = min(q)
+        for k, x in enumerate(wide):
+            if x and x * q[k] < cell * 0.62:     # narrow letters: as slim as the rest of the word, wide words a little wider
+                q[k] = tight if tight < 1 or word[k] in "I.'!-" else min(cell * 0.62 / x, 1.35)
+        mid = [cell * (k + 0.5) for k in range(n)]
+    else:                                        # set like a line of type: one squeeze and even gaps for all
+        gap = 0.085 * cap
+        air = [0.45 * cap if ch == " " else x for ch, x in zip(word, wide)]
+        k1 = min(1.15, w * 2 * 0.965 / (sum(air) + gap * (n - 1)))
+        gap = min(gap * k1 * 2.2, (w * 2 * 0.965 - sum(air) * k1) / max(1, n - 1))
+        q, mid, x0 = [k1] * n, [], w - (sum(air) * k1 + gap * (n - 1)) / 2
+        for x in air:
+            mid.append(x0 + x * k1 / 2)
+            x0 += x * k1 + gap
+    for ch, bb, gw, sq, cx in zip(word, box, wide, q, mid):
         if ch == " ":
             continue
-        bb = f.getbbox(ch, anchor="ls")
-        gw = bb[2] - bb[0]
         g = Image.new("L", (gw + 8, h * 2), 0)
         ImageDraw.Draw(g).text((4 - bb[0], h + cap / 2), ch, font=f, fill=255, anchor="ls")
-        most, least = cell * 0.90, cell * (0.62 if ch not in "I.'!-" else 0)
-        q = 1.0
-        if gw > most:
-            q = most / gw
-        elif gw < least:
-            q = min(least / gw, 1.35)
-        g = g.resize((max(1, int(g.size[0] * q)), h * 2), Image.LANCZOS)
-        m.paste(g, (int(cell * (i + 0.5) - g.size[0] / 2), 0), g)
+        g = g.resize((max(1, int(g.size[0] * sq)), h * 2), Image.LANCZOS)
+        m.paste(g, (int(cx - g.size[0] / 2), 0), g)
     a = resize(np.asarray(m, np.float32) / 255, w, h)
     ink = np.array(p["ink"] or T["ink"], np.float32)
     if p["paper"] is None:

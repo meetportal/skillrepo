@@ -85,7 +85,7 @@ The starter film (`starter-film.json`) uses every feature once; read it. Times a
 |---|---|
 | `at` | the moment it is readable, the last flap down |
 | `text` + `row`, `col` or `align`, `only: [a,b]` | one letter per module; the rest of the row is cleared unless `only` |
-| `big` + `area` | a word printed across many modules. Give it a number of columns that is a multiple of its letters. `size` 0.86 of the height, `font` another cached font |
+| `big` + `area` | a word printed across many modules. On a number of columns that is a multiple of its letters each letter gets its own modules, otherwise the word is set like type with even gaps (MAILINFRA.CO on 8 to 12 columns). `size` 0.86 of the height, `font` another cached font |
 | `picture` + `area` | `envelope envelope-open tick cross cherries arrow arrow-up eye eye-shut sun moon plane bell heart warning`, or your own `reels/<id>/pictures/<name>.png` (flat shapes, few colours, transparent or full). `colours` recolours: `main second shade line light back`. `fit` `contain` or `cover`. `pixel: true` one flat colour per module |
 | `fill` | plain colour flaps, `black` empties |
 | `area` | `[col, row, cols, rows]` |
