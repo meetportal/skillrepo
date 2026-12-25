@@ -75,7 +75,7 @@ if A.dump:                                                  # what sounds: every
         tk = T[s['take']]; last = {}
         for (tt, i, j, imp, p) in tk.hits:
             f = film_of(s, tt)
-            if f is None or i >= 0 and tk.meta[i]['id'] in s.get('hide', ()) or tk.meta[j]['id'] in s.get('hide', ()): continue
+            if tt < .03 or f is None or i >= 0 and tk.meta[i]['id'] in s.get('hide', ()) or tk.meta[j]['id'] in s.get('hide', ()): continue
             k = int(tt*tk.fps); a, b = max(0, k-3), max(1, k-1)
             vel = lambda n: (tk.x[b, n, :3]-tk.x[a, n, :3])/((b-a)/tk.fps) if n >= 0 and abs(tk.x[b, n, 2]-tk.x[a, n, 2]) < 20 else np.zeros(3)
             v = float(np.linalg.norm(vel(j)-vel(i)))
