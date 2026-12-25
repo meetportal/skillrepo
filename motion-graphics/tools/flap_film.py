@@ -652,8 +652,8 @@ def people(spec, cam, t, x, w):
     return x
 
 
-def rain(spec, t, bg):
-    """thin soft streaks falling behind the board, lit by whatever stands behind them"""
+def rain(spec, t, bg, cam=None):
+    """thin soft streaks falling behind the board, lit by whatever stands behind them; `pane` [x0, x1, y, z0, z1] in board metres keeps them behind one window"""
     r = spec.get("rain")
     if not r:
         return bg
@@ -673,6 +673,13 @@ def rain(spec, t, bg):
         ln = v[i] / 60 * 1.4
         cv2.line(lay, (int(x * 8), int(y[i] * 8)), (int((x + ln * 0.05) * 8), int((y[i] + ln) * 8)), float(0.10 + 0.22 * near[i] ** 2), 1, cv2.LINE_AA, 4)
     lay = cv2.resize(cv2.GaussianBlur(lay, (0, 0), 0.9), (fc.W, fc.H), interpolation=cv2.INTER_LINEAR)[..., None] * k
+    if cam is not None and "pane" in r:
+        a, b, y, c, d = r["pane"]
+        q, z = cam.project(np.array([(a, y, d), (b, y, d), (b, y, c), (a, y, c)]))
+        m = np.zeros((fc.H, fc.W), np.uint8)
+        if z.min() > 0.05:
+            cv2.fillConvexPoly(m, np.round(q.clip(-9000, 9000)).astype(np.int32), 255, cv2.LINE_AA)
+        lay = lay * (cv2.GaussianBlur(m, (0, 0), 2)[..., None] / 255)
     lit = cv2.resize(cv2.GaussianBlur(cv2.resize(bg, (54, 96), interpolation=cv2.INTER_AREA), (0, 0), 5), (fc.W, fc.H), interpolation=cv2.INTER_LINEAR)
     return bg * (1 - 0.35 * lay) + lay * (lit * 1.5 + 0.006)
 
@@ -849,7 +856,7 @@ class Film:
                 im = im * fan[..., None]
             im = beams(self.spec, t, im, c0, lambda name: V.C[V.names.index(name)] / np.maximum(V.Csum, 1e-6) if name in V.names else 1.0)
             bg = over(*live, cam) if live is not None else over(V.bg, c0, cam)
-        bg = rain(self.spec, t, bg)
+        bg = rain(self.spec, t, bg, cam)
         q0 = c0.project(P)[0] - 0.5
         rf = V.v.get("floor")
         if rf:                               # a polished floor repeats the board upside down, softer with distance

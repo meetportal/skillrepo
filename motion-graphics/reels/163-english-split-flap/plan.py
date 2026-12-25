@@ -120,7 +120,7 @@ film = {
     "duration": 28.0, "vo_at": 0.3, "board": {"cols": 8, "rows": 6, "title": "", "cell": "tight"},
     "show": show, "light": light, "views": views, "shots": shots,
     "people": [{"at": T(10, -.5), "secs": 1.7, "way": "left", "near": 3.5, "who": "coat", "head": 0.44, "soft": 6}, {"at": T(62, .1), "secs": 2.6, "way": "right", "near": 3.5, "who": "bag", "head": 0.70, "soft": 6}],
-    "dust": {"amount": 0.35}, "rain": {"amount": 0.4, "until": T(49)},
+    "dust": {"amount": 0.35}, "rain": {"amount": 0.8, "pane": [-1.40, 1.40, 5.15, -0.42, 2.45], "until": T(49)},
     "hits": [{"at": W(9, -.05), "kind": "low"}, {"at": T(29, -.15), "kind": "lamp"}, {"at": W(31), "kind": "low"}, {"at": W(56, -.2), "kind": "lift"}, {"at": W(56), "kind": "low"}],
     "hush": [{"at": W(31, -.24), "secs": 0.4}],
 }
