@@ -51,7 +51,7 @@ for k, b in enumerate(bad):
     chain.append(f"{last}[{k + 1}:v]overlay=0:0:enable='eq(n\\,{b})'{out}")
     last = out
 fixed = video + ".fixed.mp4"
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-threads", os.environ.get("FFMPEG_THREADS", "2"), "-i", video] + inputs + ["-filter_complex", ";".join(chain), "-map", last, "-map", "0:a?", "-c:v", "libx264", "-preset", "slow", "-crf", "10", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "copy", "-movflags", "+faststart", fixed], check=True)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-threads", os.environ.get("FFMPEG_THREADS", "2"), "-i", video] + inputs + ["-filter_complex", ";".join(chain), "-map", last, "-map", "0:a?", "-threads", os.environ.get("FFMPEG_THREADS", "2"), "-c:v", "libx264", "-x264-params", "threads=2", "-preset", "slow", "-crf", "10", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "copy", "-movflags", "+faststart", fixed], check=True)
 os.replace(fixed, video)
 shutil.rmtree(tmp, ignore_errors=True)
 print("repaired", len(bad))

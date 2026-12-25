@@ -1,0 +1,70 @@
+{
+ "title": "Coming soon",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "In a world where every inbox has a filter...",
+   "gap_after": 0.6
+  },
+  {
+   "text": "One company sent everything. From one domain.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "All at once.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Spam.",
+   "gap_after": 0.7
+  },
+  {
+   "text": "And then, it came for the invoices.",
+   "gap_after": 0.7
+  },
+  {
+   "text": "Now...",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Separate sending domains.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "A slow warm-up.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "The main domain, kept safe.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "One reply.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Changes everything.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra presents.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}

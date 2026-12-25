@@ -1,0 +1,320 @@
+[
+ {
+  "text": "In",
+  "start": 0.0,
+  "end": 0.16,
+  "line": 0
+ },
+ {
+  "text": "a",
+  "start": 0.213,
+  "end": 0.267,
+  "line": 0
+ },
+ {
+  "text": "world",
+  "start": 0.32,
+  "end": 0.64,
+  "line": 0
+ },
+ {
+  "text": "where",
+  "start": 0.8,
+  "end": 0.96,
+  "line": 0
+ },
+ {
+  "text": "every",
+  "start": 1.04,
+  "end": 1.36,
+  "line": 0
+ },
+ {
+  "text": "inbox",
+  "start": 1.6,
+  "end": 1.84,
+  "line": 0
+ },
+ {
+  "text": "has",
+  "start": 1.92,
+  "end": 2.0,
+  "line": 0
+ },
+ {
+  "text": "a",
+  "start": 2.08,
+  "end": 2.16,
+  "line": 0
+ },
+ {
+  "text": "filter...",
+  "start": 2.24,
+  "end": 3.2,
+  "line": 0
+ },
+ {
+  "text": "One",
+  "start": 3.46,
+  "end": 3.7,
+  "line": 1
+ },
+ {
+  "text": "company",
+  "start": 3.78,
+  "end": 4.26,
+  "line": 1
+ },
+ {
+  "text": "sent",
+  "start": 4.46,
+  "end": 4.66,
+  "line": 1
+ },
+ {
+  "text": "everything.",
+  "start": 4.74,
+  "end": 5.86,
+  "line": 1
+ },
+ {
+  "text": "From",
+  "start": 5.94,
+  "end": 6.02,
+  "line": 1
+ },
+ {
+  "text": "one",
+  "start": 6.1,
+  "end": 6.26,
+  "line": 1
+ },
+ {
+  "text": "domain.",
+  "start": 6.34,
+  "end": 7.3,
+  "line": 1
+ },
+ {
+  "text": "All",
+  "start": 7.524,
+  "end": 7.764,
+  "line": 2
+ },
+ {
+  "text": "at",
+  "start": 7.844,
+  "end": 7.924,
+  "line": 2
+ },
+ {
+  "text": "once.",
+  "start": 8.084,
+  "end": 8.964,
+  "line": 2
+ },
+ {
+  "text": "Spam.",
+  "start": 9.266,
+  "end": 10.466,
+  "line": 3
+ },
+ {
+  "text": "And",
+  "start": 10.808,
+  "end": 10.968,
+  "line": 4
+ },
+ {
+  "text": "then,",
+  "start": 11.048,
+  "end": 11.568,
+  "line": 4
+ },
+ {
+  "text": "it",
+  "start": 11.608,
+  "end": 11.768,
+  "line": 4
+ },
+ {
+  "text": "came",
+  "start": 11.848,
+  "end": 12.088,
+  "line": 4
+ },
+ {
+  "text": "for",
+  "start": 12.128,
+  "end": 12.168,
+  "line": 4
+ },
+ {
+  "text": "the",
+  "start": 12.248,
+  "end": 12.328,
+  "line": 4
+ },
+ {
+  "text": "invoices.",
+  "start": 12.928,
+  "end": 13.608,
+  "line": 4
+ },
+ {
+  "text": "Now...",
+  "start": 14.308,
+  "end": 15.428,
+  "line": 5
+ },
+ {
+  "text": "Separate",
+  "start": 15.55,
+  "end": 16.19,
+  "line": 6
+ },
+ {
+  "text": "sending",
+  "start": 16.27,
+  "end": 16.59,
+  "line": 6
+ },
+ {
+  "text": "domains.",
+  "start": 16.87,
+  "end": 17.71,
+  "line": 6
+ },
+ {
+  "text": "A",
+  "start": 17.798,
+  "end": 17.878,
+  "line": 7
+ },
+ {
+  "text": "slow",
+  "start": 18.038,
+  "end": 18.358,
+  "line": 7
+ },
+ {
+  "text": "warm-up.",
+  "start": 18.438,
+  "end": 19.398,
+  "line": 7
+ },
+ {
+  "text": "The",
+  "start": 19.559,
+  "end": 19.719,
+  "line": 8
+ },
+ {
+  "text": "main",
+  "start": 19.839,
+  "end": 19.959,
+  "line": 8
+ },
+ {
+  "text": "domain,",
+  "start": 20.039,
+  "end": 20.839,
+  "line": 8
+ },
+ {
+  "text": "kept",
+  "start": 20.919,
+  "end": 21.159,
+  "line": 8
+ },
+ {
+  "text": "safe.",
+  "start": 21.239,
+  "end": 22.199,
+  "line": 8
+ },
+ {
+  "text": "One",
+  "start": 22.337,
+  "end": 22.577,
+  "line": 9
+ },
+ {
+  "text": "reply.",
+  "start": 22.897,
+  "end": 23.377,
+  "line": 9
+ },
+ {
+  "text": "Changes",
+  "start": 23.977,
+  "end": 24.457,
+  "line": 10
+ },
+ {
+  "text": "everything.",
+  "start": 24.697,
+  "end": 25.737,
+  "line": 10
+ },
+ {
+  "text": "Mailinfra",
+  "start": 25.949,
+  "end": 26.669,
+  "line": 11
+ },
+ {
+  "text": "presents.",
+  "start": 26.709,
+  "end": 27.549,
+  "line": 11
+ },
+ {
+  "text": "Start",
+  "start": 27.78,
+  "end": 28.18,
+  "line": 12
+ },
+ {
+  "text": "free",
+  "start": 28.26,
+  "end": 28.66,
+  "line": 12
+ },
+ {
+  "text": "at",
+  "start": 28.74,
+  "end": 28.9,
+  "line": 12
+ },
+ {
+  "text": "mailinfra.co",
+  "start": 28.98,
+  "end": 30.82,
+  "line": 12
+ },
+ {
+  "text": "Pay",
+  "start": 30.68,
+  "end": 30.84,
+  "line": 13
+ },
+ {
+  "text": "once",
+  "start": 31.0,
+  "end": 31.4,
+  "line": 13
+ },
+ {
+  "text": "it",
+  "start": 31.72,
+  "end": 31.8,
+  "line": 13
+ },
+ {
+  "text": "works.",
+  "start": 31.88,
+  "end": 32.6,
+  "line": 13
+ }
+]

@@ -90,6 +90,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-jigsaw-puzzle/SKILL.md` | skill 85: a top-down jigsaw puzzle on a wooden table with a box lid, big labelled pieces and a hand placing them |
 | `skills/motion-radio-show/SKILL.md` | skill 86: a late-night radio studio with a big mic, a soft ON AIR sign, a call screener, a mixing desk with taped channels and VU needles |
 | `skills/motion-poker-table/SKILL.md` | skill 84: a top-down green felt poker table with big chip stacks, gloved dealer hands, a river of cards and a rail |
+| `skills/motion-movie-trailer/SKILL.md` | skill 87: a cinematic movie trailer with big title cards, full-frame film shots, theatre marquees and a closing poster |
 | `skills/motion-brief/SKILL.md` | process: the idea, structure, hook and script |
 | `skills/motion-voice/SKILL.md` | process: approved voices, takes, timing |
 | `skills/motion-sound/SKILL.md` | process: a bed cut to the reel, sound cues, the mix |
@@ -180,6 +181,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `151-english-poker-table` | all in: the company domain stack goes all in on cold email and loses to the spam river, then small domain stacks bet a few chips a day and win a reply | English |
 | `152-hinglish-jigsaw-puzzle` | puzzle: the main domain piece is forced in with the whole list and the puzzle scatters, then the right pieces click in and the last piece is a reply | Hinglish |
 | `153-english-radio-show` | late night: a caller's cold emails get no replies, every fader slams up from one domain into spam, then warmed domain channels bring a reply | English |
+| `154-english-movie-trailer` | coming soon: in a world where every inbox has a filter, one company sends everything from one domain, then separate domains star in the sequel and one reply changes everything | English |
 
 ## Reels
 
