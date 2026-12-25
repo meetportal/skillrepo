@@ -22,4 +22,4 @@ for p, wav, rate, audio in todo:
     ff.two_pass(raw, base / wav, p, rate, audio)
     j = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_name,width,height,r_frame_rate,pix_fmt,nb_frames:format=duration,size", "-of", "json", str(p)], capture_output=True, text=True).stdout)
     print(p, f'{int(j["format"]["size"]) / 1e6:.2f} MB', j["format"]["duration"], "s", [tuple(s.values()) for s in j["streams"]], "LUFS, true peak", ff.export.loudness(p))
-(base / "shots.json").write_text(json.dumps([{"name": s["name"], "from": s["f0"], "to": s["f1"]} for s in story.shots()]))
+(base / "shots.json").write_text(json.dumps([{"id": s["name"], "what": s["name"], "from": s["f0"], "to": s["f1"]} for s in story.shots()]))

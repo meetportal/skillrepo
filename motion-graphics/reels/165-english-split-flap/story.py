@@ -156,8 +156,10 @@ def build():
     free &= ~((GH > 2.1) & (GH < 3.1) & (np.abs(GX) < 4.1))  # nor through the address
     r = np.hypot(GX, GH + .3)
     w.turn(full, at("working.") + .42 + (r - 3) / 10 * .80, via=(O,), every=True, mask=free, name="ring")
-    for k in range(4):                                       # then only around the sun
-        w.turn(full, at("working.") + .85 + k * .46 + (r - 3) / 3 * .42, via=(O,), every=True, mask=free & (GH < 1.95), name=f"rays {k}")
+    glow = (full[::2] == O) & (full[1::2] == O) & (GH < 1.95)
+    r = np.hypot(GX, GH + 1.0)
+    for k in range(4):                                       # then the sun itself keeps glowing, ring after ring, never past its edge
+        w.turn(full, at("working.") + .85 + k * .46 + (r - 1.6) / 1.3 * .50, via=(B,), every=True, mask=glow, name=f"glow {k}", jit=.01)
     return w
 
 
@@ -184,7 +186,7 @@ def light(t):
     """sky, sun, and the three theatre lamps: on the wall, on the person from the eye, a soft wash for the pictures"""
     shut = at("filter.") + .10
     lift, dawn = at("checks.") + .1, at("road")
-    sky = track([(0, 1.0), (shut - .06, 1.0), (shut + .42, .14), (lift, .12), (lift + 1.1, .85), (dawn - .1, .80), (dawn + 1.5, 1.15)], t)
+    sky = track([(0, 1.0), (shut - .06, 1.0), (shut + .42, .14), (9.0, .14), (9.35, .26), (10.35, .26), (11.2, .13), (lift, .12), (lift + 1.1, .85), (dawn - .1, .80), (dawn + 1.5, 1.15)], t)
     sun = track([(0, 1.0), (shut - .10, 1.0), (shut + .30, 0), (lift + .3, 0), (lift + 1.5, .8), (dawn, .8), (dawn + 1.6, 1.25)], t)
     d = track([(dawn - .2, 0), (dawn + 1.6, 1)], t)
     wash = track([(0, 1.0), (shut, 1.0), (shut + .35, 0.0), (lift, 0), (lift + 1.0, .8), (dawn + 1.4, 1.12)], t)
