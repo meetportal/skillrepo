@@ -503,7 +503,16 @@ def shade_seen(S, F, M, L, ox, oy, oz, dx, dy, dz, t, rng, depth, spread, out):
             g = F.shade[r, c, hsel]
             al0, al1, al2 = F.pal[col, 0] * g, F.pal[col, 1] * g, F.pal[col, 2] * g
             u = abs(x - (X0 + (c + .5) * P)); v = abs(z - (ZT - (r + .5) * P))
-            if HW - u < 0.0022 or (fk >= 3 and HW - v < 0.0022): al0 *= .8; al1 *= .8; al2 *= .8
+            lv = abs(v)
+            if fk < 3: lv = 0.03
+            if lv < 0.0085 and HW - u < 0.0045: al0 *= .12; al1 *= .12; al2 *= .12        # the notch at the hinge pin
+            if best < 3.0:                           # close by: scuffs, dust, edges rubbed by years of falling
+                qv = tex_at(S, 1, x * 1.7 + F.shade[r, c, 0] * 9, z * 1.7 + F.shade[r, c, 1] * 7, best * spread * 1.7)
+                q = 0.72 + 0.28 * qv[0] ** 1.6
+                wx = max(0.0, 1.0 - (HW - u) / (0.0016 + 0.0016 * qv[3])) + (max(0.0, 1.0 - (HW - lv) / (0.0020 + 0.0026 * qv[3])) if fk >= 3 else 0.0)
+                wx = min(wx, 1.0) * (0.075 if col == 0 else -0.10)
+                al0 = al0 * q + wx * (1 if col == 0 else al0); al1 = al1 * q + wx * (1 if col == 0 else al1); al2 = al2 * q + wx * (1 if col == 0 else al2)
+            elif HW - u < 0.0022 or (fk >= 3 and HW - v < 0.0022): al0 *= .8; al1 *= .8; al2 *= .8
             refl, rrough = 0.40, 0.18
         x += nx * 3e-4; y += ny * 3e-4; z += nz * 3e-4
         C = np.empty((4, 3)); wall_probe(L, x, z, C)
@@ -612,7 +621,16 @@ def shade(S, F, M, L, ox, oy, oz, dx, dy, dz, t, rng, depth, spread, out):
             g = F.shade[r, c, hsel]
             al0, al1, al2 = F.pal[col, 0] * g, F.pal[col, 1] * g, F.pal[col, 2] * g
             u = abs(x - (X0 + (c + .5) * P)); v = abs(z - (ZT - (r + .5) * P))
-            if HW - u < 0.0022 or (fk >= 3 and HW - v < 0.0022): al0 *= .8; al1 *= .8; al2 *= .8
+            lv = abs(v)
+            if fk < 3: lv = 0.03
+            if lv < 0.0085 and HW - u < 0.0045: al0 *= .12; al1 *= .12; al2 *= .12        # the notch at the hinge pin
+            if best < 3.0:                           # close by: scuffs, dust, edges rubbed by years of falling
+                qv = tex_at(S, 1, x * 1.7 + F.shade[r, c, 0] * 9, z * 1.7 + F.shade[r, c, 1] * 7, best * spread * 1.7)
+                q = 0.72 + 0.28 * qv[0] ** 1.6
+                wx = max(0.0, 1.0 - (HW - u) / (0.0016 + 0.0016 * qv[3])) + (max(0.0, 1.0 - (HW - lv) / (0.0020 + 0.0026 * qv[3])) if fk >= 3 else 0.0)
+                wx = min(wx, 1.0) * (0.075 if col == 0 else -0.10)
+                al0 = al0 * q + wx * (1 if col == 0 else al0); al1 = al1 * q + wx * (1 if col == 0 else al1); al2 = al2 * q + wx * (1 if col == 0 else al2)
+            elif HW - u < 0.0022 or (fk >= 3 and HW - v < 0.0022): al0 *= .8; al1 *= .8; al2 *= .8
             refl, rrough = 0.40, 0.18
         x += nx * 3e-4; y += ny * 3e-4; z += nz * 3e-4
         C = np.empty((4, 3)); wall_probe(L, x, z, C)

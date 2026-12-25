@@ -227,11 +227,12 @@ def road(phase=0.0, sun=None, mail=None):
     return a
 
 
-def sunrise(sun=2.2, r=3.1, words=()):
+def sunrise(sun=2.2, r=3.1, words=(), foot="", land=.98):
     """a bone sky over a low ink land with a big orange sun; words: (text, lower edge, letter width, height, stroke, colour, gap)"""
     a = sheet(BONE)
     disc(a, 0, sun, r, ORANGE)
-    rect(a, -WW / 2, WW / 2, 0, .98, INK)
+    rect(a, -WW / 2, WW / 2, 0, land, INK)
+    if foot: letters(a, foot, None, 2.24, 4, 10, 1, INK, 1)
     for text, h, w, hh, k, c, gap in words:
         letters(a, text, None, h, w, hh, k, c, gap)
     return a

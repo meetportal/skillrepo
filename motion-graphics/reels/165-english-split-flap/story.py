@@ -105,9 +105,9 @@ def build():
     w.turn(px.eye(1.0, here, iris=O, tick=True), at("checks.") + .10 + (GX - .25) * .10, name="tick", mask=GH > 5.6)
     # you write the email: a page, line by line
     T = at("write")
-    w.turn(px.letter(0), from_point(0, c, T - .42, T + .06, 1, .8), via=(O, B), every=True, name="page")
+    w.turn(px.letter(0), from_point(0, c, T - .32, T + .12, 1, .8), via=(O, B), every=True, name="page")
     for i in range(1, 7):
-        w.turn(px.letter(i), T + .16 + (i - 1) * .145 + (GX + 3.6) / 7.2 * .22, name=f"text {i}", jit=.01)
+        w.turn(px.letter(i), T + .22 + (i - 1) * .135 + (GX + 3.6) / 7.2 * .22, name=f"text {i}", jit=.01)
     # the road it takes: one wave from the feet of the person to the sky
     T = at("road")
     front = np.hypot((GX - .2) * .8, GH + 1.2)
@@ -127,33 +127,36 @@ def build():
     w.turn(px.sunrise(1.0, 3.0, [A]), np.where(GH > 8.2, T - .22 + (GX + 4) / 8 * .22, T + (8.2 - GH) * .03), via=(B,), name="START")
     w.turn(px.sunrise(1.0, 3.0, [A, C]), U - .12 + (GX + 4) / 8 * .16, name="FREE")
     # the address
-    T, U = at("mailinfra.co"), at("mailinfra.co") + 1.0
+    T, U = at("mailinfra.co"), at("mailinfra.co") + .90
     m = [("MAILINFRA", 8.45, 6, 38, 2, I, 1)]
-    w.turn(px.sunrise(1.0, 3.0, m), T + .08 + (GX + 4.2) / 8.4 * .55 + np.where(GH < 8, .10, 0), via=(B,), name="ADDRESS")
-    w.turn(px.sunrise(1.0, 3.0, m + [(".CO", 4.75, 11, 44, 3, I, 2)]), U + (GX + 2) / 4 * .34, name=".CO")
+    w.turn(px.sunrise(1.0, 3.0, m), T + .02 + (GX + 4.2) / 8.4 * .55 + np.where(GH < 8, .10, 0), via=(B,), name="ADDRESS")
+    w.turn(px.sunrise(1.0, 3.0, m + [(".CO", 4.75, 11, 44, 3, I, 2)]), U + (GX + 2) / 4 * .20, name=".CO")
     # the pay line
-    hh, g = 29 * wc.P / 2, .28                               # 29 half rows high
+    hh, g = 29 * wc.P / 2, .14                               # 29 half rows high
     y = [12.32 - .56 - hh - i * (hh + g) for i in range(4)]
     L = [("YOU ONLY", y[0], 6, 29, 2, I, 1), ("PAY", y[1], 7, 29, 2, I, 1), ("ONCE IT'S", y[2], 6, 29, 2, I, 1), ("WORKING", y[3], 6, 29, 2, O, 1)]
-    sun = (-.6, 3.05)
-    w.turn(px.sunrise(*sun), at("You", 1) - .13 + (GX + 4.4) / 9 * .10 - GH * .010, name="clear")
+    sun, F = (-1.0, 2.9), "MAILINFRA.CO"
+    w.turn(px.sunrise(*sun, (), F, .56), at("You", 1) - .13 + (GX + 4.4) / 9 * .10 - GH * .010, name="clear")
     gap = [-.75, 9, .42, 9]                                 # x where the second word of the row begins
     t1 = [at("You", 1), at("pay"), at("once"), at("working.")]
     t2 = [at("only"), 0, at("it's"), 0]
     for i in range(4):
         r = (GH > y[i] - .1) & (GH < y[i] + hh + .1)
-        pic = px.flaps(px.sunrise(*sun, L[:i + 1]))
+        pic = px.flaps(px.sunrise(*sun, L[:i + 1], F, .56))
         l1 = r & (GX < gap[i])
-        w.turn(pic, t1[i] + .08 + (GX + 4) / 8 * .16, mask=l1, name=L[i][0])
+        w.turn(pic, t1[i] + .01 + (GX + 4) / 8 * .16, mask=l1, name=L[i][0])
         if t2[i]:
-            w.turn(pic, t2[i] + .06 + (GX + .2) / 4 * .12, mask=r & (GX >= gap[i]), name=L[i][0] + " 2")
+            w.turn(pic, t2[i] + .01 + (GX + .2) / 4 * .12, mask=r & (GX >= gap[i]), name=L[i][0] + " 2")
     # the sun keeps sending rings through the free flaps until the end
     full = w.cur.copy()
     free = (full[::2] == B) & (full[1::2] == B)
     for d in (np.roll(free, 1, 0), np.roll(free, -1, 0), np.roll(free, 1, 1), np.roll(free, -1, 1)): free = free & d
     free &= ~((GH > y[3] - .25) & (GH < y[3] + hh + .25) & (np.abs(GX) < 4.05))      # not around the orange word
-    for k in range(4):
-        w.turn(full, at("working.") + .35 + k * .62 + np.hypot(GX, GH + .3) / 12.6 * 1.7, via=(O,), every=True, mask=free, name=f"rays {k}")
+    free &= ~((GH > 2.1) & (GH < 3.1) & (np.abs(GX) < 4.1))  # nor through the address
+    r = np.hypot(GX, GH + .3)
+    w.turn(full, at("working.") + .42 + (r - 3) / 10 * .80, via=(O,), every=True, mask=free, name="ring")
+    for k in range(4):                                       # then only around the sun
+        w.turn(full, at("working.") + .85 + k * .46 + (r - 3) / 3 * .42, via=(O,), every=True, mask=free & (GH < 1.95), name=f"rays {k}")
     return w
 
 
@@ -198,17 +201,17 @@ def search(t, pos):
 
 def man(t):
     """place, heading, step, letter"""
-    go = at("You", 1) - .4
-    y = track([(0, -5.0), (shut_t := at("filter.") + .05, -5.0), (shut_t + .7, -5.55), (go, -5.55), (go + 40, -5.55)], t)   # one step back when it shuts
-    walk = 0.0
-    x = track([(0, -1.9), (go, -1.9)], t)
+    go, shut_t = at("You", 1) - .35, at("filter.") + .05
+    y = track([(0, -5.0), (shut_t, -5.0), (shut_t + .7, -5.55)], t)                        # one step back when it shuts
+    x, walk, yaw = -1.9, 0.0, -.06 + .05 * math.sin(t * .9) + .03 * math.sin(t * 2.1)
     if t > go:
         s = t - go
-        d = .95 * (s - .35 * (1 - math.exp(-s / .35)))
-        y, x, walk = -5.55 + d * .985, -1.9 + d * .17, d / 1.36 * 2 * math.pi
+        d = .98 * (s - .40 * (1 - math.exp(-s / .40)))
+        x, y, walk = x + d * .985, y - d * .17, d / 1.36 * 2 * math.pi
+        yaw += (-1.68 - yaw) * ease(s / .7)
     if shut_t < t < shut_t + .8: walk = 1.1 * math.sin((t - shut_t) / .8 * math.pi)
     lift = track([(0, .12), (at("You") - .3, .12), (at("email.") + .1, 1.0), (at("road") + .1, 1.0), (at("takes.") + .4, .10)], t)
-    return {"pos": (float(x), float(y), 0.0), "yaw": -.17 if t > go else -.06, "walk": float(walk), "going": float(np.clip((t - go) / .5, 0, 1)), "lift": float(lift), "chin": float(track([(0, .25), (shut_t, .25), (shut_t + .5, .45), (at("You") - .5, .3), (at("email."), .05), (at("road"), .1), (at("road") + 1, .4)], t))}
+    return {"pos": (float(x), float(y), 0.0), "yaw": float(yaw), "walk": float(walk), "going": float(np.clip((t - go) / .5, 0, 1)), "lift": float(lift), "chin": float(track([(0, .25), (shut_t, .25), (shut_t + .5, .45), (at("You") - .5, .3), (at("email."), .05), (at("road"), .1), (at("road") + 1, .4)], t))}
 
 
 def shots():
@@ -219,19 +222,19 @@ def shots():
     add = lambda name, t, keys, hand=1.0, kick=0.0: S.append({"name": name, "t": t, "keys": keys, "hand": hand, "kick": kick})  # noqa: E731
     c = at("checks")
     add("hook", 0, [(0, (4.7, -16.4, 1.35, -.62, 0, 1.35, 61, 0, 540, -5, 8)), (2.2, (4.2, -15.5, 1.35, -.62, 0, 1.35, 61, 0, 540, -5, 8))])
-    add("rake", 2.16, [(2.16, (-4.75, -.62, 6.1, 1.6, .1, 6.45, 40, 0, 0, None, 14)), (3.7, (-4.05, -.55, 6.1, 2.4, .1, 6.5, 40, 0, 0, None, 14))])
+    add("rake", 2.16, [(2.16, (-4.75, -.62, 6.1, 1.6, .1, 6.45, 40, 190, 0, None, 14)), (3.7, (-4.05, -.55, 6.1, 2.4, .1, 6.5, 40, 190, 0, None, 14))])
     add("someone", 3.66, [(3.66, (-7.4, -14.0, 1.7, .05, 0, 1.7, 60, 0, 560, None, 5)), (6.1, (-6.1, -11.9, 1.7, .05, 0, 1.7, 60, 0, 590, None, 5))])
     add("above", 5.95, [(5.95, (4.6, -10.4, 12.4, -.55, 0, 4.7, 64, 0, 0, None, 5)), (7.7, (4.0, -9.7, 13.2, -.55, 0, 4.5, 64, 0, 0, None, 5))])
     add("shut", 7.52, [(7.52, (-2.3, -13.6, .45, -.1, 0, .45, 72, 0, 640, -5, 8)), (9.0, (-2.2, -12.8, .45, -.1, 0, .45, 72, 0, 640, -5, 8))], kick=1.0)
     add("reverse", 9.0, [(9.0, (1.2, -.45, 10.6, -1.5, -6.6, 0, 46, 0, 0, -5.5, 6)), (11.4, (.9, -.45, 9.4, -1.6, -6.2, 0, 46, 0, 0, -5.5, 6))])
     add("who", c - .12, [(c - .12, (-6.4, -16.9, 2.6, .05, 0, 2.6, 56, 0, 234, None, 5)), (13.5, (-5.9, -16.1, 2.6, .05, 0, 2.6, 56, 0, 234, None, 5))])
     add("macro", 13.30, [(13.30, (1.42, -.62, 8.12, .91, 0, 8.43, 42, 0, 0, None, 9)), (14.2, (1.40, -.92, 8.02, .91, 0, 8.43, 42, 0, 0, None, 9))])
-    add("tick", at("checks.") - .06, [(at("checks.") - .06, (5.6, -17.2, 2.2, -.35, 0, 2.2, 59, 0, 330, None, 5)), (15.5, (5.0, -16.3, 2.2, -.35, 0, 2.2, 59, 0, 330, None, 5))])
-    add("write", 15.12, [(15.12, (-5.9, -13.6, .55, -.1, 0, .55, 68, 0, 610, None, 6)), (17.1, (-5.5, -12.9, .55, -.1, 0, .55, 68, 0, 610, None, 6))])
+    add("tick", at("checks.") - .06, [(at("checks.") - .06, (4.8, -17.4, 2.2, -.35, 0, 2.2, 63, 0, 300, None, 5)), (15.6, (4.2, -16.4, 2.2, -.35, 0, 2.2, 63, 0, 300, None, 5))])
+    add("write", 15.24, [(15.24, (-5.9, -13.6, .55, -.1, 0, .55, 68, 0, 610, None, 6)), (17.1, (-5.5, -12.9, .55, -.1, 0, .55, 68, 0, 610, None, 6))])
     add("road", 17.0, [(17.0, (-1.3, -9.4, 1.6, -.95, 0, 2.9, 62, 0, 380, None, 6)), (18.35, (-.6, -13.4, 3.0, .0, 0, 3.4, 60, 0, 330, None, 6)), (20.75, (1.6, -17.4, 4.0, .05, 0, 4.0, 54, 0, 250, None, 6))], hand=.6)
     add("free", 20.72, [(20.72, (4.5, -17.3, 5.0, -.05, 0, 5.0, 55, 0, 205, None, 5)), (21.95, (4.1, -16.6, 5.0, -.05, 0, 5.0, 55, 0, 205, None, 5))])
     add("address", 21.84, [(21.84, (-6.4, -15.6, 1.9, .0, 0, 1.9, 56, 0, 480, None, 5)), (23.85, (-5.6, -15.9, 1.9, .0, 0, 1.9, 56, 0, 480, None, 5))])
-    add("end", 23.72, [(23.72, (2.6, -17.4, 1.75, .05, 0, 1.75, 53.4, 0, 474, None, 6)), (END, (1.7, -18.9, 1.75, .05, 0, 1.75, 53.4, 0, 474, None, 6))], hand=.7)
+    add("end", 23.72, [(23.72, (2.2, -18.3, 5.2, .05, 0, 5.2, 52.9, 0, 74, None, 6)), (END, (1.2, -19.3, 5.2, .05, 0, 5.2, 52.9, 0, 74, None, 6))], hand=.7)
     for a, b in zip(S, S[1:]): a["f0"], a["f1"] = round(a["t"] * FPS), round(b["t"] * FPS)
     S[-1]["f0"], S[-1]["f1"] = round(S[-1]["t"] * FPS), round(END * FPS)
     return S

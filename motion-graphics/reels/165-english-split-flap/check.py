@@ -9,12 +9,12 @@ import wall_core as wc
 
 F = film.Film.__new__(film.Film)
 F.shots = story.shots()
-G = ("FILTER", 4.2, 54), ("WHO?", 1.2, 52), ("MAILINFRA", 9.35, 32), ("START", 8.45, 44), ("FREE", 4.75, 44), ("MAILINFRA ", 8.45, 38), (".CO", 4.75, 44), ("YOU ONLY", None, 29), ("WORKING", None, 29), ("ONCE IT'S", None, 29)
-when = {"FILTER": (8.0, 8.95), "WHO?": (12.0, 13.0), "MAILINFRA": (20.1, 20.7), "START": (21.2, 21.8), "FREE": (21.5, 21.8), "MAILINFRA ": (22.7, 23.7), ".CO": (23.3, 23.7), "YOU ONLY": (24.5, 27.5), "WORKING": (25.6, 27.5), "ONCE IT'S": (25.4, 27.5)}
-size = {"FILTER": (9, 3, 2), "WHO?": (12, 3, 2), "START": (10, 3, 2), "FREE": (12, 3, 2), ".CO": (11, 3, 2)}
+G = ("MAILINFRA.CO", 2.24, 10), ("FILTER", 4.2, 54), ("WHO?", 1.2, 52), ("MAILINFRA", 9.35, 32), ("START", 8.45, 44), ("FREE", 4.75, 44), ("MAILINFRA ", 8.45, 38), (".CO", 4.75, 44), ("YOU ONLY", None, 29), ("WORKING", None, 29), ("ONCE IT'S", None, 29)
+when = {"MAILINFRA.CO": (24.0, 27.5), "FILTER": (8.0, 8.95), "WHO?": (12.0, 13.0), "MAILINFRA": (20.1, 20.7), "START": (21.2, 21.8), "FREE": (21.5, 21.8), "MAILINFRA ": (22.7, 23.7), ".CO": (23.1, 23.6), "YOU ONLY": (24.5, 27.5), "WORKING": (25.6, 27.5), "ONCE IT'S": (25.4, 27.5)}
+size = {"MAILINFRA.CO": (4, 1, 1), "FILTER": (9, 3, 2), "WHO?": (12, 3, 2), "START": (10, 3, 2), "FREE": (12, 3, 2), ".CO": (11, 3, 2)}
 W = {n: sum(px.widths(n.strip(), *size.get(n, (6, 2, 1))[:2])) + size.get(n, (6, 2, 1))[2] * (len(n.strip()) - 1) for n, _, _ in G}
 hh = 29 * wc.P / 2
-ys = {"YOU ONLY": 12.32 - .56 - hh, "WORKING": 12.32 - .56 - hh - 3 * (hh + .28), "ONCE IT'S": 12.32 - .56 - hh - 2 * (hh + .28)}
+ys = {"YOU ONLY": 12.32 - .56 - hh, "WORKING": 12.32 - .56 - hh - 3 * (hh + .14), "ONCE IT'S": 12.32 - .56 - hh - 2 * (hh + .21)}
 for name, h, n in G:
     h = ys.get(name, h)
     w, t = W[name] * wc.P / 2, n * wc.P / 2
