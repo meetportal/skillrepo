@@ -864,7 +864,7 @@ def rate(film, name, blocks, r, taken):
     for s in wish.get("stands", []):
         m = [move[j] for j, i in enumerate(ids) if i.startswith(s + ".")]
         c += 8 * float(np.mean(np.array(m) > 0.12))
-    far = np.linalg.norm(b[:, :2], axis=1)
+    far = np.linalg.norm(b[:, :2] - a[:, :2][falls].mean(0) if any(falls) else b[:, :2], axis=1) * np.array([f and x["shape"] != "ball" for f, x in zip(falls, blocks)])
     c += 3 * float(np.mean(far > wish.get("within", 9)))
     note["far"] = int((far > wish.get("within", 9)).sum())
     if b[:, 2].min() < 0.2 * min(min(x["size"]) for x in blocks):
