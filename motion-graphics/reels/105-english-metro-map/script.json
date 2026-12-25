@@ -1,0 +1,66 @@
+{
+ "title": "Service announcement",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "This is a service announcement.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "All of your mail is running on one line.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Sales. Billing. Hiring. Same track.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Cold email got on this morning. It brought everyone.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "We are now being held at Spam. We may be here a while.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Please use the new lines.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Separate domains, for cold email only. They open gently, a few trains at a time.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Your main line? Running normally. As it should.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Next stop, Inbox.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "Someone's waiting for you there.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "These lines are run by Mailinfra.=Mail_Infra.",
+   "gap_after": 0.25
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}

@@ -90,3 +90,36 @@ Keep every line's points in constants at the top of `index.tsx` (`OLD`, `TRUNK`)
 - `offsetLine` mitres corners, so very sharp turns or tight corners with large offsets kink; keep turns at 45 or 90 degrees.
 - A station label set with `whiteSpace: pre` keeps line breaks; long single-line labels can run into the next line.
 - `Route` with `pathLength` draws by fraction, not by pixels, so two lines with the same `dur` but different lengths draw at different speeds.
+
+## Premium kit
+
+`studio/src/v4/kits/transit-panel-pro.tsx` turns the map into a physical object: an illuminated transit map panel on a station wall, seen close through slightly reflective glass. The panel is smoked acrylic with uneven backlight and a printed grid; every line is a coloured LED strip in a dark channel (glow, body, hot core, visible diodes, a light chase that shows the direction of travel); stations are small LED rings that glow; a hanging station sign and a departures LED ticker are mounted in front. The camera stays close (scale 1.2 to 1.6) and slides along the lines; the new lines, the destination and a map key sit just below the main line, so the lower half of the frame is always real map, never empty panel. Everything is 2D: depth comes from draw order, drop shadows down and to the right, and a glass sheen that moves slower than the map.
+
+Example: reel `105-english-metro-map`, composition `ServiceAnnouncement`, folder `studio/src/v4/reel105`. Start a new reel by copying that folder, then change the geometry constants at the top of `index.tsx`, the ticker chunks and the sign pages.
+
+| Component | Props | For |
+|---|---|---|
+| `track(corners, radius)` | points with 90 and 45 degree turns | one geometry for drawing and for trains: a dense polyline with rounded corners, its length and its path |
+| `poseAt(track, dist)` | | the point and angle at a distance along a track |
+| `PanelBase` | `x0`, `y0`, `w`, `h`, `river`, `parks` | the acrylic panel with backlight hotspots, grid, printed water and parks |
+| `LedLine` | `id`, `f`, `t`, `color`, `width`, `lit`, `draw`, `chase`, `jam`, `housing` | an LED strip; `draw` lights it progressively with a bright head, `lit` 0 shows the unlit strip, `jam` adds flicker, a negative `chase` crawls backwards |
+| `LedStop` | `x`, `y`, `color`, `lit`, `r`, `ring`, `pop` | a glowing station ring; drive `lit` with a square wave to blink |
+| `LedHub` | `x`, `y1`, `y2`, `w`, `lit`, `flare`, `core` | a vertical interchange capsule across parallel lines; `flare` for an arrival, `core` for the fill brightness |
+| `MapLabel` | `x`, `y`, `text`, `size`, `anchor`, `color`, `lit`, `weight` | printed station names with an acrylic halo and a faint glow |
+| `LineBadge` | `x`, `y`, `text`, `color`, `pop`, `lit` | a line name plate, lower case for domains |
+| `Pill`, `pillW` | `label`, `fill`, `text`, `dot`, `rot`, `flash`, `glyph`, `w`, `h` | a lit train pill that stays upright; `glyph` draws an envelope for small cars |
+| `PulseRing` | `x`, `y`, `p`, `color`, `r` | a ring that spreads from a station |
+| `StationSign` | `f`, `box`, `pages` (`at`, `tone`, `blink`, `node`), `half` | the hanging enamel sign; pages crossfade over `half` frames each side of `at`, so the sign is never blank; animate `box` with `lerpBox` to lower it for the call to action |
+| `SignName` | `text`, `bullets` | the default sign page: line colour dots and a name |
+| `LedTicker` | `f`, `id`, `box`, `rows` (runs of `text` and `color`), `since`, `size`, `lamp`, `blink`, `pitch` | the dot matrix ticker with a status lamp; text wipes in from the left and fits its width |
+| `ReplyCard` | `x`, `y`, `w`, `lit`, `pop`, `name`, `initials`, `subject`, `body`, `tag` | a backlit reply card on the platform that switches on with a flicker |
+| `StatusLegend` | `f`, `x`, `y`, `w`, `title`, `rows`, `logoAt` | the map's line status legend, always mounted on the panel; rows light at their own `at` and the operator logo fades in at `logoAt` |
+| `PlatformClock` | `f`, `x`, `y`, `r`, `tone` | a backlit platform clock with tick marks and moving hands, no numerals; fills a quiet corner near the destination |
+| `MapKey` | `x`, `y`, `w`, `title`, `rows` (`kind`, `label`, `color`) | a printed map key (station, interchange, train, service held) that fills a quiet corner of the panel |
+| `GlassSheen` | `cx`, `cy` (camera position times scale) | reflections on the glass that drift with the camera |
+| `panelCam`, `camTransform` | shots `{at, x, y, s, dur}` | the camera; the focus point sits at x 540, y 800 (about 42 percent of the height) so the action is centred above the ticker |
+| `Preload` | `srcs` | hidden images for every texture and logo, so the renderer waits for them |
+
+Scene grammar in the example: the hook is close on the main line with its train pills heading toward an unlit SPAM station; the ticker is the caption layer and shows the voice phrase by phrase (spoken words lit, coming words dim; red for trouble, green for recovery); a red COLD EMAIL pill boards at a lettered platform, small envelope cars flood in, the points flip (the inbox branch goes dark, the spur to SPAM lights red), and everything piles up at SPAM in rows above and below the track while the station blinks; the new lines are unlit strips from the first frame and light themselves on "new lines", brighten on "open gently" and send small trains a few at a time; the main line re-lights green from its origin and the pills straighten out; a train arrives at a flaring INBOX where a reply card lights up; a live line status board sits under the main line the whole time (willowrig.co goes from good service to delays to held at Spam and back; the new lines go from planned to opening to good service), and the camera pulls back to it when the operator logo appears; the call to action lowers the sign into the frame and grows the ticker to two rows.
+
+Checks for this kit: at phone size, train pills and line names need a label of at least 54 map units and printed labels at least 56 map units at camera scale 1.2 or more; drop any label that cannot be that big; every frame should be at most about a quarter empty panel, so keep the main line between 35 and 55 percent of the height and real map below it; platform labels use letters, never numbers; keep the pile and every key label inside the camera window (half width is 540 divided by the scale); never use CSS 3D; mount the grain tiles and logos in `Preload`; verify a short real video render of the pile and the recovery for flicker, not only stills.
