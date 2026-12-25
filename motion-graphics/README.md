@@ -160,6 +160,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `90-english-split-flap` | now boarding: a dawn departures board where invoices, support and cold email crowd one gate until cold email is diverted to spam, then three new gates open slowly and the board flips to now replying | Brian |
 | `92-english-search-bar` | search the fix: a late-night search where everyone types the same question, the top result turns out to be the setup, the query is retyped as the fix and the morning brings a reply | Brian |
 | `96-english-instruction-manual` | some assembly required: a flat-pack manual for cold email, with the warning page everyone skips, the records as small parts and a warm-up that should feel boring | Brian |
+| `99-english-infinite-zoom` | closer: one continuous zoom from a happy office at dusk into the laptop, the empty replies, the spam folder and the domain after the at sign, then back out to the inbox, a reply being typed and the rooftop sign | Brian |
 | `108-english-sports-broadcast` | quiet, please: a hushed golf broadcast where the cold email putt off the main domain rolls into the spam pond, then the replay on a warmed-up domain drops into the inbox | Brian |
 | `114-english-fable-book` | a pop-up storybook gatekeeper decides whose letters pass | Brian |
 | `124-hinglish-marble-jar` | a courtyard game of kanche: one jar breaks, many hold | Guddu |
