@@ -87,16 +87,18 @@ def solve(tiles):
     F.word("b", "POORI LIST", LIST + .02, flips=5, spread=.30)
     for i in range(3):
         F.to(f"d{i}", LIST - .36 + .14 * i, "env", f(i + 1, 3), .12)
+    F.word("m", "", 4.42, flips=2, spread=.2, rest=AWN)
+    F.word("b", "", 4.50, flips=2, spread=.2, rest=AWN)
     # the lever: two match, the third fails
     F.to("d0", 5.46, "tick", f(0, 6), .105)
     F.to("d1", 5.80, "tick", f(1, 9), .105)
     F.to("d2", SPAM, "cross", f(2, 7) + ["env", "coin", "tick"], gaps=[.105] * 6 + [.12, .15, .19, .30], hang=.10)
-    F.word("m", "", 5.35, flips=2, spread=.2, rest=AWN)
     F.word("m", "SPAM!", SPAM + .05, "red", "white", 4, "centre", .12, rest=lambda c: "c:red")
     F.word("b", "", SPAM + .22, flips=3, wave="centre", spread=.18, rest=lambda c: "c:murk" if c % 2 else "c:sour")
     # phir se. blocked.
     for i, p in enumerate(("fish", "bomb", "skull")):
         F.to(f"d{i}", BLOCKED - .30 + .15 * i, p, f(i + 2, 4), .11)
+    F.word("b", "PHIR SE", SE + .05, "murk", "cream", 3, "left", .20, rest=lambda c: "c:black")
     F.word("m", "BLOCKED", BLOCKED + .04, "red", "white", 5, "left", .20, rest=lambda c: "c:black")
     # asli khiladi kismat pe nahi chalta
     for i, p in enumerate(("clover", "star", "shoe")):
@@ -118,12 +120,17 @@ def solve(tiles):
         F.to(f"d{i}", ROZ - .10 + .06 * i, "sun0")
         for k in range(1, 8):
             F.to(f"d{i}", ROZ - .10 + .06 * i + .172 * k, f"sun{k}")
+    F.word("m", "", 15.62, flips=1, spread=.12, rest=lambda c: "c:coral")
+    F.word("b", "ROZ THODA#", w(34) + .06, "teal", "cream", 3, "left", .26, gap=.07)
     F.word("m", "WARM-UP", WARMUP + .05, "gold", "ink", 3, "left", .26, rest=lambda c: "c:coral")
     # ab har spin... inbox
+    F.word("m", "", 17.28, flips=1, spread=.16, rest=lambda c: "c:gold")
+    F.word("b", "", 17.36, flips=1, spread=.16, rest=AWN2)
     F.to("d0", INBOX - .27, "inbox", ["env-coral", "star", "coin", "env-gold"], .16)
     F.to("d1", INBOX + .03, "inbox", ["env-teal", "coin", "star", "env-coral", "tick"], .16)
     F.word("m", "INBOX", INBOX + .06, "green", "white", 4, "centre", .14, rest=lambda c: "c:gold")
-    F.word("b", "", 18.0, flips=2, rest=AWN2)
+    F.word("b", "HAR SPIN", 18.24, "coral", "cream", 3, "left", .20, rest=lambda c: "c:teal")
+    F.word("b", "", 19.45, flips=1, spread=.12, rest=AWN2)
     F.to("d2", JACKPOT - .02, "inbox", ["env-gold", "coin", "cherry", "tick", "star", "env-teal", "coin"], gaps=[.17, .17, .17, .20, .24, .30, .42], hang=.20)
     F.word("m", "JACKPOT", JACKPOT + .06, "red", "cream", 5, "centre", .14, rest=lambda c: "c:gold")
     F.word("b", "REPLY#", REPLY + .06, "green", "white", 4, "left", .22, rest=GOLD)
@@ -211,7 +218,7 @@ def angle(e, t, rest):
 
 
 # ---------------------------------------------------------------- things that move
-PULLS = [(KHEENCH - .10, .34), (SE - .22, .28), (SPIN - .18, .42)]
+PULLS = [(KHEENCH - .16, .44), (SE - .26, .36), (SPIN - .20, .50)]
 
 
 def lever(t):
@@ -239,7 +246,7 @@ def reply(t):
     q = min(p, 1)
     s = max(0, t - (REPLY + .40))
     wob = 7 * math.exp(-s * 9) * math.sin(s * 30)
-    return -.03 - .195 * q, .44 + .30 * q * (1 - q) * 1.5 + .055 * q, 70 * (1 - ease(q)) - 14 * ease(q) + wob, 16 * (1 - q) - 4
+    return -.03 - .105 * q, .44 + .30 * q * (1 - q) * 1.5 - .035 * q, 70 * (1 - ease(q)) - 27 * ease(q) + .5 * wob, 16 * (1 - q) - 4
 
 
 OUT = [TEEN + .02, ALAG + .02, DOMAINS + .02]
@@ -258,16 +265,16 @@ def painted(t):
 
 
 # ---------------------------------------------------------------- lamps: (time, values), smooth in between over `s`
-BASE = dict(key=1.0, fill=.8, rimr=1.0, riml=1.0, alarm=0.0, gold=0.0, row_m=1.0, row_b=1.0, drum=1.0, tray=.6, house=.75, neon=.8, ceil=.5, bulbs=.8, chase=.4, sour=0.0)
+BASE = dict(key=1.0, fill=.8, rimr=1.0, riml=1.0, alarm=0.0, gold=.18, row_m=1.0, row_b=1.0, drum=1.0, tray=.6, house=.75, neon=.8, ceil=.5, bulbs=.8, chase=.4, sour=0.0)
 LAMPS = [
     (0.0, .1, {}),
-    (SPAM - .02, .28, dict(key=.10, fill=.10, rimr=.25, riml=.12, alarm=1.0, row_m=.55, row_b=.30, drum=.42, tray=.05, neon=.25, ceil=.05, bulbs=.35, chase=0, sour=1.0)),
+    (SPAM - .02, .28, dict(key=.10, fill=.22, rimr=.35, riml=.25, alarm=1.0, gold=0, row_m=.55, row_b=.30, drum=.42, tray=.05, neon=.25, ceil=.05, bulbs=.35, chase=0, sour=1.0)),
     (SPAM + .15, .75, dict(house=.10)),
-    (BLOCKED - .05, .30, dict(key=.03, fill=.08, rimr=.12, riml=.10, alarm=.75, row_m=.50, row_b=.18, drum=.38, neon=.08, ceil=0, bulbs=.05, house=.02)),
-    (9.42, .30, dict(alarm=.10, key=.20, fill=.35, riml=.55, row_m=.60, row_b=.35, drum=.55, sour=.75)),
+    (BLOCKED - .05, .30, dict(key=.03, fill=.20, rimr=.25, riml=.25, alarm=.75, row_m=.50, row_b=.18, drum=.38, neon=.08, ceil=0, bulbs=.05, house=.02)),
+    (9.42, .30, dict(alarm=.10, key=.30, fill=.60, riml=.7, row_m=.60, row_b=.35, drum=.55, sour=.75)),
     (NAHI - .05, .25, dict(alarm=.55)),
     (11.80, .40, dict(alarm=.0)),
-    (MACHINE + .05, 1.10, dict(key=1.05, fill=.9, rimr=1.1, riml=1.1, gold=.35, row_m=1.0, row_b=1.0, drum=1.0, tray=.7, house=1.0, neon=1.0, ceil=1.0, bulbs=1.0, chase=.5, sour=0.0)),
+    (MACHINE + .05, .75, dict(key=1.05, fill=.9, rimr=1.1, riml=1.1, gold=.35, row_m=1.0, row_b=1.0, drum=1.0, tray=.7, house=1.0, neon=1.0, ceil=1.0, bulbs=1.0, chase=.5, sour=0.0)),
     (ROZ - .1, 1.2, dict(gold=.55, key=.85, fill=.6)),
     (SPIN, .6, dict(gold=.3, key=1.0, fill=.8)),
     (19.15, .5, dict(key=.35, fill=.35, gold=.10, house=.45, bulbs=.6, row_m=.7, row_b=.6)),
@@ -303,21 +310,21 @@ SHOTS = [
     dict(name="hook", t=0.0, a=V((0, 0, 1.27), 1.44, 34, -19, -14, (552, 812), 7), b=V((0, 0, 1.27), 1.31, 34, -11, -10, (550, 812), 7)),
     dict(name="rows", t=2.02, a=V((0, 0, 1.34), 1.46, 52, 28, -28, (524, 770), 6), b=V((0, 0, 1.34), 1.37, 52, 18, -21, (524, 780), 6)),
     dict(name="lever", t=4.12, a=V((1.02, -.10, 1.62), 1.10, 40, 58, -6, (560, 760), 16, (1.02, -.1, 1.7)), b=V((1.02, -.22, 1.52), 1.00, 40, 50, -2, (560, 800), 16, (1.02, -.4, 1.5))),
-    dict(name="rake", t=5.10, a=V((-.16, -.05, 1.36), .74, 48, -52, -10, (540, 780), 13, (-.30, -.06, 1.36)), b=V((.33, -.05, 1.37), .74, 48, -38, -7, (540, 780), 13, (.36, -.06, 1.38)), ease="run"),
+    dict(name="rake", t=5.10, a=V((-.18, -.05, 1.36), .88, 48, -52, -10, (540, 780), 13, (-.30, -.06, 1.36)), b=V((.19, -.05, 1.36), .86, 48, -38, -7, (540, 780), 13, (.36, -.06, 1.38)), ease="run"),
     dict(name="spam", t=SPAM - .02, a=V((.02, 0, 1.52), 1.24, 58, -33, -17, (545, 760), 9, None, -7.0), b=V((.02, 0, 1.55), 1.10, 58, -27, -14, (545, 760), 9, None, -5.0), kick=8),
     dict(name="room", t=7.25, a=V((.18, 0, 1.22), 2.95, 50, 30, -3, (540, 860), 5), b=V((.18, 0, 1.24), 2.65, 50, 25, -3, (540, 850), 5)),
     dict(name="blocked", t=BLOCKED - .06, a=V((0, 0, 1.50), 1.36, 52, 12, 37, (540, 700), 8, None, 8.0), b=V((0, 0, 1.50), 1.25, 52, 9, 33, (540, 700), 8, None, 5.0), kick=6),
     dict(name="luck", t=9.42, a=V((0, 0, 1.40), 1.34, 30, 46, -4, (528, 790), 10, (.1, 0, 1.4)), b=V((0, 0, 1.40), 1.265, 30, 34, -7, (530, 785), 10, (.1, 0, 1.4))),
     dict(name="rebuild", t=11.80, a=V((0, 0, 1.44), 1.30, 44, -44, -10, (540, 780), 5), b=V((0, 0, 1.30), 2.55, 44, 16, -2, (540, 800), 5), ease="long"),
     dict(name="three", t=13.62, a=V((0, -.05, 1.36), 1.42, 44, 46, -5, (548, 806), 8), b=V((0, -.05, 1.36), 1.34, 44, 37, -4, (548, 806), 8)),
-    dict(name="warm", t=15.36, a=V((0, 0, 1.36), .50, 40, -38, -14, (540, 780), 13), b=V((0, 0, 1.56), 1.21, 40, -14, -9, (540, 720), 8), ease="reveal"),
+    dict(name="warm", t=15.36, a=V((0, 0, 1.36), .50, 40, -38, -14, (540, 780), 13), b=V((0, 0, 1.367), 1.29, 40, -12, -8, (542, 785), 8), ease="reveal"),
     dict(name="spin", t=16.98, a=V((.86, -.1, 1.46), 1.55, 46, 34, 17, (560, 800), 9, (1.0, -.1, 1.7)), b=V((.80, -.1, 1.42), 1.45, 46, 28, 13, (560, 800), 9, (1.0, -.3, 1.5))),
-    dict(name="inbox", t=18.02, a=V((0, 0, 1.50), 1.36, 42, -36, 13, (545, 730), 8), b=V((0, 0, 1.50), 1.25, 42, -30, 10, (545, 730), 8)),
+    dict(name="inbox", t=18.02, a=V((0, 0, 1.50), 1.36, 42, -36, 13, (545, 690), 8), b=V((0, 0, 1.50), 1.25, 42, -30, 10, (545, 690), 8)),
     dict(name="third", t=19.18, a=V((.375, -.05, 1.37), .56, 46, 47, -17, (520, 800), 15, (.37, -.09, 1.37)), b=V((.375, -.05, 1.36), .43, 46, 40, -14, (530, 800), 15, (.37, -.09, 1.36))),
     dict(name="jackpot", t=JACKPOT - .04, a=V((0, 0, 1.62), 1.16, 50, 0, -20, (540, 700), 5), b=V((0, 0, 1.28), 2.45, 50, -14, -6, (540, 800), 5), ease="late", kick=7),
     dict(name="reply", t=21.10, a=V((0, -.08, .74), 1.22, 46, -24, 33, (540, 640), 9, (0, -.08, .74)), b=V((0, -.08, .73), 1.13, 46, -16, 28, (540, 640), 9, (0, -.08, .74))),
     dict(name="offer", t=22.28, a=V((0, 0, 1.367), 1.40, 34, -40, -12, (545, 785), 6), b=V((0, 0, 1.367), 1.275, 34, -5, -4, (541, 785), 5), ease="settle"),
-    dict(name="end", t=25.16, a=V((0, 0, 1.367), 1.44, 42, 24, -16, (532, 785), 5), b=V((0, 0, 1.367), 1.285, 42, 4, -5, (538, 785), 5), ease="settle"),
+    dict(name="end", t=25.16, a=V((0, 0, 1.367), 1.52, 50, 31, -27, (522, 775), 6), b=V((0, 0, 1.367), 1.29, 50, 4, -5, (538, 785), 5), ease="settle"),
 ]
 for s_, n_ in zip(SHOTS, SHOTS[1:] + [None]):
     s_["f0"] = int(round(s_["t"] * FPS))
@@ -337,11 +344,11 @@ def camera(s, t):
     elif k == "run":
         q = ease((p - .06) / .62)
     elif k == "reveal":
-        q = ease((p - .20) / .36) * .93 + .07 * p
+        q = ease((p - .12) / .30) * .93 + .07 * p
     elif k == "settle":
         q = .80 * ease(p / .62) + .20 * p
     elif k == "late":
-        q = ease((p - .36) / .64)
+        q = ease((p - .30) / .70)
     else:
         q = ease(p * .96 + .02)
     a, b = s["a"], s["b"]

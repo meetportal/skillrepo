@@ -42,6 +42,25 @@ for s in (-1, 1):
     wall((s * .418, -.12, .47), (.05, .36, .24))
 wall((0, -2, -.05), (6, 5, .1))                   # floor of the arcade
 wall((0, .05, .17), (2, .15, .34))
+# the envelope of the reply pushes the tokens aside on its way and then leans among them
+bpy.ops.mesh.primitive_cube_add(size=1)
+env = bpy.context.object
+env.data.transform(__import__("mathutils").Matrix.Translation((0, 0, .5)))
+env.scale = (.34 * K, .016 * K, .225 * K)
+rw.collection.objects.link(env)
+env.rigid_body.type, env.rigid_body.collision_shape, env.rigid_body.kinematic = "PASSIVE", "BOX", True
+env.rigid_body.use_margin, env.rigid_body.collision_margin, env.rigid_body.friction = True, .002, .4
+env.location = (0, 80, 0)
+env.keyframe_insert("location", frame=1)
+for f in range(1, sc.frame_end + 1):
+    r = plan.reply(plan.JACKPOT + .02 + (f - 1) / RATE)
+    if r is None:
+        env.keyframe_insert("location", frame=f)
+        continue
+    env.location = (.02 * K, r[0] * K, r[1] * K)
+    env.rotation_euler = (math.radians(r[2]), 0, math.radians(r[3]))
+    env.keyframe_insert("location", frame=f)
+    env.keyframe_insert("rotation_euler", frame=f)
 rng = np.random.default_rng(8)
 objs, born = [], []
 for i in range(NT):

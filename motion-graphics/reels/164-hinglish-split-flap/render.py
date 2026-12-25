@@ -18,7 +18,7 @@ import flap_core as fc  # noqa: E402
 import place  # noqa: E402
 import plan  # noqa: E402
 
-POWER = dict(key=70, fill=26, rimr=22, riml=22, alarm=85, gold=26, tray=3.2, row_m=4.6, row_b=4.0, drum=3.0)
+POWER = dict(key=70, fill=26, rimr=14, riml=22, alarm=85, gold=26, tray=3.2, row_m=4.6, row_b=4.0, drum=3.0)
 
 
 def scene(threads):
@@ -115,7 +115,7 @@ class Film:
             pm, a, b = M["paint"][i]
             q = P.painted(tm)
             pm.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*[x * (1 - q) + y * q for x, y in zip(a, b)], 1)
-        l0, l1 = math.radians(P.lever(t)), math.radians(P.lever(t1))
+        l0, l1 = math.radians(P.lever(t)), math.radians(P.lever(t + .5 * (t1 - t)))
         M["lever"].rotation_euler[0] = l0
         if abs(l1 - l0) > 1e-4:
             self.move(M["lever"], "rotation_euler", l0, l1, 0)
@@ -163,7 +163,7 @@ class Film:
             self.move(o, "location", p0, p1)
             self.move(o, "rotation_euler", a0, a1)
         s = P.shot_of(f)
-        c0, c1 = P.camera(s, t), P.camera(s, t1)
+        c0, c1 = P.camera(s, t), P.camera(s, t + .35 * (t1 - t))
         cam, d = self.sc.camera, self.sc.camera.data
         def mat(c):
             m = np.eye(4)

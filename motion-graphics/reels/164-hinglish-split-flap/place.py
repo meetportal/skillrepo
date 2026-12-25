@@ -177,6 +177,16 @@ def machine(S, M):
         for z in (.55, 1.0, 1.5, 1.9):
             for y in (.15, .55):
                 S.ball((s * (HALF + .012), y, z), .012, brass, 12)
+    for s in (-1, 1):                                     # the side walls: walnut panels in brass frames, louvres, a maker's plate
+        x = s * (HALF + .012)
+        for z, h in ((.68, .56), (1.72, .46)):
+            S.box((x, .37, z), (.012, .46, h), walnut)
+            for a, b in (((.37, z - h / 2), (.49, .018)), ((.37, z + h / 2), (.49, .018)), ((.135, z), (.018, h)), ((.605, z), (.018, h))):
+                S.box((x + s * .004, a[0], a[1]), (.014, b[0], b[1]), brass)
+        for i in range(7):
+            S.box((x + s * .006, .37, .52 + .035 * i), (.016, .26, .012), brass)
+        S.box((x + s * .006, .37, 1.74), (.010, .20, .12), cream)
+        S.box((x + s * .008, .37, 1.74), (.010, .17, .09), enamel)
     # dark hollows behind the drums and the rows; the body front is cut by standing the flaps in front of it
     S.box((0, .048, 1.38), (1.196, .012, 1.22), black)
     # word rows: enamel frame, thin bars between the flaps, a brass lip above with a strip light under it
@@ -310,7 +320,8 @@ def machine(S, M):
     arm = new_obj("lever", None, None, (px + .035, py, pz))
     T = flap_places.Set(0)
     T.root.scale, T.root.location, T.root.parent = (1, 1, 1), (0, 0, 0), arm
-    T.tube((0, 0, -.05), (0, 0, .56), .0165, chrome, 28, .0125)
+    T.tube((0, 0, -.05), (0, 0, .56), .024, cream, 28, .018)
+    T.tube((0, 0, .10), (0, 0, .13), .028, brass, 28)
     T.ball((0, 0, 0), .040, chrome, 28)
     T.tube((0, 0, .53), (0, 0, .565), .024, brass, 28)
     T.ball((0, 0, .625), .071, S.mat("ballred", lin((205, 18, 20)), .09, 0, 0, .7), 56)
@@ -427,7 +438,6 @@ def arcade(S, M):
         neon([(s * 4.4, -5, 2.62), (s * 4.4, 4.7, 2.62)], (.08, .55, 1.0), .012)
     # what people leave behind: envelopes, a bin that is already full, a stool
     S.model("metal_trash_can", (-1.36, -.30, 0), 20, .62)
-    S.model("side_table_01", (1.52, -.62, 0), 10, 1.0)
     paper = {}
     for i, n in enumerate(("cream", "white", "pink")):
         paper[i] = S.mat("paper" + n, tuple(.8 * c for c in COL[n]), .7)
@@ -473,7 +483,7 @@ def tokens(M):
 
 def reply(M):
     """the answer: one real envelope with a green seal that comes out with the tokens"""
-    o = new_obj("reply", card_mesh("reply", .34, .225, .006))
+    o = new_obj("reply", card_mesh("reply", .34, .225, .012))
     for s in o.material_slots:
         s.link, s.material = "OBJECT", card_mat("replyface")
     M["reply"] = o
@@ -486,6 +496,7 @@ def light(M, name, at, to, size, color, spread=180):
     o = new_obj(name, d, None, at)
     o.rotation_euler = (Vector(to) - Vector(at)).to_track_quat("-Z", "Y").to_euler()
     o.visible_camera = False
+    o.visible_glossy = name not in ("tray", "gold")
     M["lights"][name] = o
 
 
