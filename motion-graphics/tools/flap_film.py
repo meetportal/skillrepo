@@ -14,6 +14,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import flap_core as fc  # noqa: E402
+import flap_pictures as fp  # noqa: E402
+import flap_ray as fr  # noqa: E402
 
 cv2.setNumThreads(1)
 TXW, TXH = 680, 512        # one half flap at 8 px per millimetre
@@ -24,11 +26,12 @@ SHUTTER = 1 / 60
 class Print:
     """the artwork of every flap: letter halves in worn ink on worn plastic, as linear albedo"""
 
-    def __init__(self, theme):
-        self.f = theme["flap"]
+    def __init__(self, spec, sol):
+        self.spec, self.sol = spec, sol
+        self.f = spec["theme"]["flap"]
         self.base = np.array(self.f["color"], np.float32)
         self.font = str(fc.CACHE / "fonts" / f"{self.f['font']}.ttf")
-        self.glyphs, self.done = {}, {}
+        self.glyphs, self.pics = {}, {}
         rng = np.random.default_rng(7)
         self.wear = [self._wear(rng) for _ in range(9)]
 
@@ -68,7 +71,7 @@ class Print:
         SS = 2
         w, h = TXW * SS, (2 * TXH + int(2 * fc.R0 * 8000)) * SS
         im = Image.new("L", (w * 2, h), 0)
-        if ch.strip() and ch not in fc.COLOURS:
+        if ch.strip():
             cap = self.f["cap"] * h
             f0 = ImageFont.truetype(self.font, 1000)
             hb = f0.getbbox("H", anchor="ls")
@@ -93,30 +96,56 @@ class Print:
         self.glyphs[ch] = (top, bot)
         return self.glyphs[ch]
 
-    def half(self, ch, lower, key, row_ink=None, size=None):
-        """albedo picture (hinge in row 0) of the upper or lower half of a letter on one particular flap, at the size it is needed"""
-        v = int(fc.h01("w", *key, ch, lower) * len(self.wear) * 2)
-        k = (ch, lower, v, tuple(row_ink or ()), size)
-        if k in self.done:
-            return self.done[k]
-        W = {n: (x[:, ::-1] if v % 2 else x) for n, x in self.wear[v // 2].items()}
-        ink = self.glyph(ch)[1 if lower else 0]
-        shade = 0.80 + 0.45 * fc.h01("shade", v, ch)
-        plastic = self.base[None, None] * (shade * (1 + 0.22 * W["smudge"]))[..., None]
-        col = np.array(row_ink or self.f["ink"], np.float32)
-        if ch in fc.COLOURS:
-            col = np.array(self.f.get("colours", {}).get(ch) or {"r": [0.50, 0.022, 0.014], "a": [0.62, 0.27, 0.012], "g": [0.030, 0.30, 0.085], "w": [0.74, 0.72, 0.66]}[ch], np.float32)
-            ink = np.ones_like(ink)
+    def piece(self, f, lower, size):
+        """the part of a big picture that one half flap carries: colour and coverage, hinge in row 0"""
+        _, i, gx, gy = f
+        P = self.sol["pics"][i]
+        n, m = P["area"][2:]
+        dx, dy = size[0] / fc.FW, size[1] / fc.FL
+        k = (i, size)
+        if k not in self.pics:
+            if P["pixel"]:
+                c, a = fp.render(P, self.spec, n * 8, max(1, round(m * 8 * fc.PH / fc.PW)))
+                c = cv2.resize(c * a[..., None], (n, m), interpolation=cv2.INTER_AREA)
+                a = cv2.resize(a, (n, m), interpolation=cv2.INTER_AREA)
+                self.pics[k] = (c / np.maximum(a, 1e-6)[..., None], a)
+            else:
+                self.pics[k] = fp.render(P, self.spec, int(round(n * fc.PW * dx)), int(round(m * fc.PH * dy)))
+        c, a = self.pics[k]
+        if P["pixel"]:
+            return np.broadcast_to(c[gy, gx], (size[1], size[0], 3)), np.full((size[1], size[0]), a[gy, gx], np.float32)
+        x0 = ((gx + 0.5) * fc.PW - fc.FW / 2) * dx - 0.5 + 0.5
+        y0 = ((gy + 0.5) * fc.PH + (fc.R0 if lower else -fc.R0 - fc.FL)) * dy
+        M = np.float32([[1, 0, x0], [0, 1, y0]])
+        fl = cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP
+        c, a = (cv2.warpAffine(q, M, size, flags=fl, borderMode=cv2.BORDER_REPLICATE) for q in (c, a))
+        return (c, a) if lower else (c[::-1], a[::-1])
+
+    def half(self, fid, lower, v, size):
+        """albedo picture (hinge in row 0) of the upper or lower half of a face on a flap with wear number v"""
+        f = self.sol["faces"][fid]
+        W = {n: cv2.resize(x[:, ::-1] if v % 2 else x, size, interpolation=cv2.INTER_AREA) for n, x in self.wear[(v * 2 + fid + lower * 3) % len(self.wear)].items()}
+        rnd = fc.h01("shade", v, fid, lower)
+        base, near = self.base, 0.0
+        if f[0] == "L":
+            ink = cv2.resize(self.glyph(f[1])[1 if lower else 0], size, interpolation=cv2.INTER_AREA)
+            col = np.array(f[2] or self.f["ink"], np.float32)
+            if f[3]:
+                base, near = np.array(f[3], np.float32), 1.0
+        elif f[0] == "C":
+            ink, col = np.zeros(size[::-1], np.float32), np.zeros(3, np.float32)
+            base, near = np.array(f[1], np.float32), 1.0
+        else:
+            col, ink = self.piece(f, lower, size)
+        shade = (0.80 + 0.45 * rnd) * (1 - near) + (0.93 + 0.12 * rnd) * near      # coloured flaps come from one pot of paint
+        plastic = base * (shade * (1 + (0.22 - 0.15 * near) * W["smudge"]))[..., None]
         a = ink * (1 - 0.75 * W["chips"]) * (1 - 0.35 * W["scr"])
         alb = plastic * (1 - a[..., None]) + col * a[..., None] * (1 - 0.055 * np.clip(W["smudge"], 0, 2))[..., None]
+        soft = 1 - 0.7 * np.maximum(ink, near)
         for n, amt, c in (("edge", 0.55, 0.085), ("scr", 0.55, 0.075), ("dust", 0.7, 0.22)):
-            m = (W[n] * amt * (1 - 0.7 * ink * (n != "edge")))[..., None].clip(0, 1)
+            m = (W[n] * amt * (soft if n != "edge" else 1.0))[..., None].clip(0, 1)
             alb = alb * (1 - m) + c * m
-        alb = alb.astype(np.float32)
-        if size:
-            alb = cv2.resize(alb, size, interpolation=cv2.INTER_AREA)
-        self.done[k] = alb
-        return alb
+        return np.ascontiguousarray(alb.astype(np.float32))
 
 
 # ---------------------------------------------------------------- helpers
@@ -157,240 +186,488 @@ def expose(im, gr, vig, gain, con, sat, black, grain, out):
                 out[y, x, c] = np.uint8(min(max(q, 0.0), 1.0) * 255 + 0.5)
 
 
+# ---------------------------------------------------------------- all prints a view needs, in several sizes
+NVAR = 7
+
+
+class Atlas:
+    """one long array with the prints of all faces this view can show; every print exists in sizes halving down"""
+
+    def __init__(self, art, sol, need, size, levels):
+        self.w, self.h = size
+        n = len(sol["faces"]) * 2
+        self.off = np.zeros((levels, n, NVAR), np.int64)
+        self.tw, self.th = np.ones((levels, n), np.int64), np.ones((levels, n), np.int64)
+        parts, at = [np.zeros((1, 3), np.float32)], 1
+        for f in sorted(need):
+            pic = sol["faces"][f][0] == "P"
+            for low in (0, 1):
+                for v in range(NVAR):
+                    if pic and v != need[f]:             # a piece of a picture exists once, on its own module
+                        continue
+                    a = art.half(f, low, v, size)
+                    for l in range(levels):
+                        self.off[l, f * 2 + low, v] = at
+                        self.th[l, f * 2 + low], self.tw[l, f * 2 + low] = a.shape[:2]
+                        parts.append(a.reshape(-1, 3))
+                        at += a.shape[0] * a.shape[1]
+                        if l < levels - 1:
+                            a = cv2.resize(a, (max(2, a.shape[1] // 2), max(2, a.shape[0] // 2)), interpolation=cv2.INTER_AREA)
+        self.T = np.concatenate(parts).astype(np.float32)
+
+
+def cam_array(c):
+    return np.array([*c.pos, *c.R.ravel(), c.f, c.cx, c.cy, c.zf, c.ap / 2], np.float64)
+
+
+COUNTS = (8, 12, 18, 28, 44)
+PTS = np.full((len(COUNTS), 64, 4), 9.0)
+for _i, _n in enumerate(COUNTS):
+    PTS[_i, :_n] = fr.lens_points(_n)
+
+
 # ---------------------------------------------------------------- one camera view
 class View:
-    def __init__(self, spec, sol, name, art):
-        z = np.load(fc.ROOT / "out/flap" / spec["id"] / spec.get("plates_dir", "plates") / f"{name}.npz")
-        self.spec, self.sol, self.art, self.name = spec, sol, art, name
+    def __init__(self, film, name, plates, frames):
+        spec, sol = film.spec, film.sol
+        self.film, self.spec, self.sol, self.art, self.name = film, spec, sol, film.art, name
+        self.dir = fc.ROOT / "out/flap" / spec["id"] / plates
         B = spec["board"]
         self.cols, self.rows = B["cols"], B["rows"]
+        self.n = self.cols * self.rows
         self.v = spec["views"][name]
-        shot = json.loads(str(z["view"]))
-        geo = ("at", "across", "fov", "az", "el", "roll", "px", "ap", "focus", "out")
-        if any(shot.get(k) != self.v.get(k) for k in geo):
-            raise SystemExit(f"view {name}: the camera changed after its plates were rendered; run `flap.sh plates {spec['id']} {name}`")
-        self.cam = fc.Cam(self.v, self.cols, self.rows, float(z["over"]), float(z["scale"]))
-        f4 = lambda k: z[k].astype(np.float32)  # noqa: E731
-        self.bg, self.C0, self.A0, self.D, self.M = f4("bg"), f4("C"), f4("A"), f4("D"), f4("M")
-        self.K = f4("K") if "K" in z.files else None
-        self.S, self.L, self.G = f4("S"), f4("L"), f4("G")
-        self.sa, self.la = np.append(z["sa"], 178.0), z["la"].astype(float)
-        self.alb0 = art.base
-        self.board = self.C0.copy()
-        self.state, self.cache = {}, {}
-        k = max(3, int(self.cam.f * 0.004 / self.cam.dist) | 1)
-        self.win = cv2.morphologyEx(self.M, cv2.MORPH_CLOSE, np.ones((k * 2 + 1, k * 2 + 1)))
-        self.cells = {}
-        for r in range(self.rows):
-            for c in range(self.cols):
-                g = self._cell(r, c)
-                if g:
-                    self.cells[r, c] = g
-        self.order = sorted(self.cells, key=lambda k: -self.cells[k]["z"])
+        self.path = "path" in self.v
+        f = self.dir / f"{name}.npz"
+        if not f.exists():
+            raise SystemExit(f"no plates for view {name}: run `tools/flap.sh plates {spec['id']} {name}`")
+        z = np.load(f)
+        self.names = json.loads(str(z["names"]))
+        got = json.loads(str(z["path" if self.path else "view"]))
+        geo = ("path",) if self.path else ("at", "across", "fov", "az", "el", "roll", "px", "ap", "focus", "out")
+        if any(got.get(k) != self.v.get(k) for k in geo):
+            raise SystemExit(f"view {name}: the camera changed after its plates were rendered; run `tools/flap.sh plates {spec['id']} {name}`")
+        self.G = fr.geo(self.cols, self.rows)
+        self.rest = np.array([fc.rest_angles(i // self.cols, i % self.cols) for i in range(self.n)], np.float64)
+        self.ev = film.ev
+        self.sa, self.la = np.append(z["sa"], 178.0), z["la"].astype(np.float64)
+        self.Lg, self.Gg = z["L"].astype(np.float32), z["Gl"].astype(np.float32)          # [angle, group, module, side, v, u, 3]
+        self.S0, self.Sg = z["S0"].astype(np.float32), z["S"].astype(np.float32)          # [group, module, h, w], [angle, ...]
+        self.alb0 = self.art.base.astype(np.float64)
+        self.lit = None
+        self.cache = {}
+        cams = [fc.Cam(fc.path_view(self.v, s), self.cols, self.rows) for s in np.linspace(0, 1, 9)] if self.path else [fc.Cam(self.v, self.cols, self.rows)]
+        big, coc = np.zeros(2), 0.0
+        self.small = 1e9
+        for c in cams:
+            px, cc, _ = self.sizes(c)
+            seen = self.boxes(c, False)[1] if len(cams) > 1 else np.ones(self.n, bool)
+            if seen.any():
+                big = np.maximum(big, px[seen].max(0))
+                self.small = min(self.small, px[seen].min())
+        tw, th = int(np.clip(big[0] * 1.25, 10, TXW)), int(np.clip(big[1] * 1.25, 8, TXH))
+        self.base = tw
+        levels = int(np.clip(math.log2(max(tw, 8) / 6), 1, 7))
+        # which faces can appear in this view: what its modules show and turn through while it is on screen
+        vis = np.zeros(self.n, bool)
+        for c in cams:
+            vis |= self.boxes(c, True)[1]
+        need = {0: 0}
+        for i in np.nonzero(vis)[0]:
+            m = sol["mods"][i // self.cols, i % self.cols]
+            for lo, hi in frames:
+                a, b, air = fc.shown(m, lo / fc.FPS)
+                ids = [a, b] + [x for f in air for x in (f["a"], f["b"])]
+                ids += [x for f in m["flaps"] if lo / fc.FPS - 1 < f["t1"] and f["t0"] < hi / fc.FPS + 0.1 for x in (f["a"], f["b"])] + [s[1] for s in m["sets"]]
+                for x in ids:
+                    need[x] = i % NVAR
+        self.atlas = Atlas(self.art, sol, need, (tw, th), levels)
+        if not self.path:
+            self.cam = fc.Cam(self.v, self.cols, self.rows, float(z["over"]), float(z["scale"]))
+            self.C, self.A0, self.D, self.M, self.bgs = z["C"].astype(np.float32), z["A"].astype(np.float32), z["D"].astype(np.float32), z["M"].astype(np.float32), z["bg"].astype(np.float32)
+            self.Csum = self.C.sum(0)
+            self.delta = np.zeros_like(self.D)
+            self.now = np.full((self.n, 2), -1, np.int64)
+            self.was = np.ones(self.n, bool)
+        else:
+            self.bs, self.hs = z["bs"], z["hs"]
 
-    def _cell(self, r, c):
-        cx, cz = fc.cell_centre(c, r, self.cols, self.rows)
-        pts = [(cx + sx * fc.PW / 2, 0, cz + sz * fc.PH / 2) for sx in (-1, 1) for sz in (-1, 1)]
-        out = [(cx + sx * fc.FW / 2, -(fc.R0 + fc.FL) * math.sin(math.radians(a)), cz + (fc.R0 + fc.FL) * math.cos(math.radians(a))) for sx in (-1, 1) for a in (35, 60, 90, 120, 145)]
-        q, _ = self.cam.project(np.array(pts + out))
-        zc = float(self.cam.project([cx, 0, cz])[1])
-        r_ = float(self.cam.coc(zc)) + 3
-        x0, y0 = np.floor(q.min(0) - r_).astype(int)
-        x1, y1 = np.ceil(q.max(0) + r_).astype(int)
-        x0, y0, x1, y1 = max(x0, 0), max(y0, 0), min(x1, self.cam.w), min(y1, self.cam.h)
-        if x1 - x0 < 4 or y1 - y0 < 4:
-            return None
-        quad = self.cam.project(np.array([pts[0], pts[1], pts[3], pts[2]]))[0]
-        m = np.zeros((y1 - y0, x1 - x0), np.float32)
-        cv2.fillConvexPoly(m, np.round((quad - [x0, y0] - 0.5) * 16).astype(np.int32), 1.0, cv2.LINE_AA, 4)
-        size = np.linalg.norm(quad[3] - quad[0]) * fc.FW / fc.PW, np.linalg.norm(quad[1] - quad[0]) * fc.FL / fc.PH
-        # texture size a little above the size on screen, so letters stay sharp and never shimmer
-        tw = int(np.clip(size[0] * 1.35, 12, TXW))
-        th = int(np.clip(size[1] * 1.35, 10, TXH))
-        v = self.cam.pos - np.array([cx, 0, cz])
-        # a shadow fades out on the sheet before it reaches the next module, so no border can show
-        edge = cv2.distanceTransform(cv2.copyMakeBorder((m > 0.5).astype(np.uint8), 1, 1, 1, 1, cv2.BORDER_REPLICATE), cv2.DIST_L2, 3)[1:-1, 1:-1]
-        reach = max(1.5, 0.055 * np.linalg.norm(quad[3] - quad[0]))
-        soft = np.clip(edge / reach, 0, 1)
-        soft = soft * soft * (3 - 2 * soft)
-        return {"soft": soft[..., None].astype(np.float32), "c": (cx, cz), "box": (x0, y0, x1, y1), "mask": m[..., None], "tex": (tw, th), "z": zc, "coc": float(self.cam.coc(zc)),
-                "view": math.degrees(math.atan2(-v[1], v[2])), "px": size}
+    # -- geometry of all modules at once
+    def sizes(self, cam):
+        i = np.arange(self.n)
+        cx, cz = (i % self.cols - (self.cols - 1) / 2) * fc.PW, ((self.rows - 1) / 2 - i // self.cols) * fc.PH
+        o = np.zeros(self.n)
+        a, z = cam.project(np.stack([cx, o, cz], -1))
+        b, _ = cam.project(np.stack([cx + fc.FW, o, cz], -1))
+        c, _ = cam.project(np.stack([cx, o, cz + fc.FL], -1))
+        return np.stack([np.linalg.norm(b - a, axis=1), np.linalg.norm(c - a, axis=1)], 1), cam.coc(z), np.stack([cx, cz], 1)
 
-    def ink(self, r):
-        return next((x.get("ink") for x in self.spec["rows"] if x["row"] == r and x.get("ink")), None)
+    def boxes(self, cam, air):
+        _, coc, c = self.sizes(cam)
+        P = [(sx * fc.PW / 2, 0, sz * fc.PH / 2) for sx in (-1, 1) for sz in (-1, 1)]
+        if air:
+            P += [(sx * fc.FW / 2, -(fc.R0 + fc.FL) * math.sin(math.radians(a)), (fc.R0 + fc.FL) * math.cos(math.radians(a))) for sx in (-1, 1) for a in (35, 60, 90, 120, 145)]
+        P = np.array(P)
+        q, zz = cam.project(P[None] + np.stack([c[:, 0], 0 * c[:, 0], c[:, 1]], 1)[:, None])
+        r = (coc + (2 if air else 1))[:, None]
+        lo, hi = np.floor(q.min(1) - r), np.ceil(q.max(1) + r)
+        ok = (zz.min(1) > 0.02) & (hi[:, 0] > 1) & (hi[:, 1] > 1) & (lo[:, 0] < cam.w - 1) & (lo[:, 1] < cam.h - 1)
+        box = np.concatenate([np.clip(lo, 0, [cam.w, cam.h]), np.clip(hi, 0, [cam.w, cam.h])], 1).astype(np.int64)
+        box[~ok] = 0
+        return box, ok
 
-    def warp(self, g, tex, deg, side, inter=cv2.INTER_LINEAR):
-        """lay a texture (hinge in row 0) on a flap at an angle, into the patch of its module"""
-        x0, y0, x1, y1 = g["box"]
-        h, w = tex.shape[:2]
-        U, V = np.array([0, 1, 1, 0.0]), np.array([0, 0, 1, 1.0])
-        p, _ = fp(g["c"], deg, U, V, side)
-        q, zz = self.cam.project(p)
-        src = np.float32([[0.5, 0.5], [w + 0.5, 0.5], [w + 0.5, h + 0.5], [0.5, h + 0.5]])   # one empty pixel all round gives soft edges
-        H = cv2.getPerspectiveTransform(src, (q - [x0 + 0.5, y0 + 0.5]).astype(np.float32))
-        t = cv2.copyMakeBorder(tex, 1, 1, 1, 1, cv2.BORDER_CONSTANT, value=0)
-        return cv2.warpPerspective(t, H, (x1 - x0, y1 - y0), flags=inter), float(zz.mean())
+    def detail(self, cam, n_of):
+        """which size of the print each module takes, and how many lens points"""
+        px, coc, _ = self.sizes(cam)
+        n = np.array([COUNTS[k] for k in n_of(px.max(1), coc)])
+        texel = np.maximum(0.85, coc * 1.6 / np.sqrt(n))
+        return np.log2(np.maximum(self.base / np.maximum(px[:, 0] / texel, 1.0), 1.0))
 
-    def still(self, r, c, top, bot):
-        """the module at rest with these two halves, without shadows: extra light because of the ink, kept until it changes"""
-        k = (r, c, top, bot)
-        if k in self.cache:
-            return self.cache[k]
-        g = self.cells[r, c]
-        x0, y0, x1, y1 = g["box"]
-        ta, ba = fc.rest_angles(r, c)
-        ink = self.ink(r)
-        acc = np.zeros((y1 - y0, x1 - x0, 3), np.float32)
-        for ch, low, a, side in ((top, 0, ta, 1), (bot, 1, ba, -1)):
-            t = self.art.half(ch, low, (r, c), ink, g["tex"])
-            rgba = np.dstack([t - self.alb0, np.ones(t.shape[:2], np.float32)])
-            w, _ = self.warp(g, rgba, a, side)
-            acc += w[..., :3]
-        acc = lens(acc, g["coc"])
-        d = acc * self.D[y0:y1, x0:x1] * self.M[y0:y1, x0:x1, None]
-        if len(self.cache) > 900:
-            self.cache.clear()
-        self.cache[k] = d
-        return d
+    # -- light
+    def light(self, w):
+        """mix the light layers of the flaps for strengths w [group, 3]"""
+        key = w.tobytes()
+        if self.lit == key:
+            return False
+        self.lit = key
+        self.L = np.einsum("agmsvuc,gc->amsvuc", self.Lg, w, optimize=True).astype(np.float32)
+        self.Gl = np.einsum("agmsvuc,gc->amsvuc", self.Gg, w, optimize=True).astype(np.float32)
+        k = w.mean(1)
+        base = np.einsum("gmhw,g->mhw", self.S0, k) + 1e-5
+        s = ((np.einsum("agmhw,g->amhw", self.Sg, k) + 1e-5) / base[None]).clip(0, 1.5)
+        self.S = np.concatenate([s, np.ones_like(s[:1])]).astype(np.float32)
+        return True
 
-    def shadow(self, r, c, air):
-        """how much light the flaps in the air leave on the things behind them"""
-        g = self.cells[r, c]
-        if "S" not in g:
-            x0, y0, x1, y1 = g["box"]
-            s = self.S.shape[2] / self.cam.w
-            M = np.float32([[1 / s, 0, -x0 + 0.5 / s - 0.5], [0, 1 / s, -y0 + 0.5 / s - 0.5]])
-            st = [cv2.warpAffine(k, M, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) for k in self.S]
-            g["S"] = np.stack(st + [np.ones_like(st[0])]).astype(np.float32)
-        out = None
-        for a in air:
-            i = int(np.clip(np.searchsorted(self.sa, a) - 1, 0, len(self.sa) - 2))
-            f = float(np.clip((a - self.sa[i]) / (self.sa[i + 1] - self.sa[i]), 0, 1))
-            s = g["S"][i] * (1 - f) + g["S"][i + 1] * f
-            out = s if out is None else out * s
-        return 1 - (1 - out) * g["soft"]
+    def meet(self, cam, C0):
+        """how the light on a flap in the air must change so that it equals the resting picture at both ends of its fall"""
+        px, _, c = self.sizes(cam)
+        out = np.ones((self.n, 2, 3), np.float64)
+        u, v = np.meshgrid([-0.36, -0.18, 0, 0.18, 0.36], [0.2, 0.4, 0.6, 0.8])
+        for s, sg in enumerate((1, -1)):
+            P = np.stack([c[:, 0, None] + u.ravel() * fc.FW, np.zeros((self.n, u.size)), c[:, 1, None] + sg * (fc.R0 + v.ravel() * fc.FL)], -1)
+            q, _ = cam.project(P)
+            x, y = np.round(q[..., 0] - 0.5).astype(int), np.round(q[..., 1] - 0.5).astype(int)
+            ok = (x >= 0) & (y >= 0) & (x < cam.w) & (y < cam.h)
+            val = C0[y.clip(0, cam.h - 1), x.clip(0, cam.w - 1)] * ok[..., None]
+            r = val.sum(1) / np.maximum(ok.sum(1), 1)[:, None]
+            f = self.Gl[0 if s == 0 else -1, :, s].mean((1, 2))
+            k = np.where((ok.sum(1) > 6)[:, None], r / np.maximum(f, 1e-6), 1.0)
+            out[:, s] = np.clip(k, 0.55, 1.8)
+        return out
 
-    def meet(self, r, c, angle):
-        """how the light on the flap in the air must change so that it equals the resting plate at both ends of the fall"""
-        g = self.cells[r, c]
-        if "meet" not in g:
-            x0, y0, x1, y1 = g["box"]
-            g["meet"] = (np.ones(3, np.float32),) * 2
-            rest = self.C0[y0:y1, x0:x1] + self.still(r, c, " ", " ")
-            out = []
-            for a in fc.rest_angles(r, c):
-                w = self.flap(r, c, (" ", " "), a)
-                m = w[..., 3] > 0.98
-                k = rest[m].mean(0) / np.maximum(w[..., :3][m].mean(0), 1e-6) if m.sum() > 40 else np.ones(3)
-                out.append(np.clip(k, 0.6, 1.6).astype(np.float32))
-            g["meet"] = tuple(out)
-        top, bot = g["meet"]
-        t, b = np.clip((32 - angle) / 28, 0, 1), np.clip((angle - 146) / 28, 0, 1)
-        return 1 + (top - 1) * t + (bot - 1) * b
+    # -- flaps
+    def busy_pass(self, im, al, C0, D, M, cam, t, busy):
+        todo = np.nonzero(busy)[0]
+        if not len(todo):
+            return
+        box, ok = self.boxes(cam, True)
+        todo = todo[ok[todo]]
+        if not len(todo):
+            return
+        px, coc, _ = self.sizes(cam)
+        _, z = cam.project(np.stack([self.sizes(cam)[2][:, 0], np.zeros(self.n), self.sizes(cam)[2][:, 1]], -1))
+        todo = todo[np.argsort(-z[todo])]
+        k = np.searchsorted(COUNTS, np.clip(6 + 0.075 * px.max(1) + 1.1 * coc, 8, COUNTS[-1])).astype(np.int64)
+        lev = self.detail(cam, lambda p, c: k)
+        e, a = self.ev, self.atlas
+        fr.draw_busy(im, al, C0, D, M, todo, box, t, SHUTTER, cam_array(cam), self.G, self.rest, e["at"], e["t0"], e["t1"], e["hold"], e["kind"], e["a"], e["b"],
+                     a.T, a.off, a.tw, a.th, lev, self.alb0, self.la, self.L, self.Gl, self.meet(cam, C0), self.sa, self.S, PTS, k, 0.09)
 
-    def flap(self, r, c, ch, a, dim=1.0):
-        """one flap in the air: (premultiplied colour + coverage) in the patch of its module"""
-        g = self.cells[r, c]
-        low = a > g["view"]                 # past the line of sight we see its back, which carries the lower half of the next letter
-        letter, side = (ch[1], -1) if low else (ch[0], 1)
-        s = 1 if low else 0
-        i = int(np.clip(np.searchsorted(self.la, a) - 1, 0, len(self.la) - 2))
-        f = float(np.clip((a - self.la[i]) / (self.la[i + 1] - self.la[i]), 0, 1))
-        D = self.L[i, r, c, s] * (1 - f) + self.L[i + 1, r, c, s] * f
-        G = self.G[i, r, c, s] * (1 - f) + self.G[i + 1, r, c, s] * f
-        gloss = np.maximum(G - D * self.alb0, 0)
-        t = self.art.half(letter, 1 if low else 0, (r, c), self.ink(r), g["tex"])
-        size = (t.shape[1], t.shape[0])
-        col = t * cv2.resize(D, size, interpolation=cv2.INTER_LINEAR) + cv2.resize(gloss, size, interpolation=cv2.INTER_LINEAR)
-        dim = dim * self.meet(r, c, a)
-        rgba = np.dstack([col * dim, np.ones(size[::-1], np.float32)])
-        # the part still behind the front sheet is hidden by it
-        depth = math.sin(math.radians(a)) * (fc.R0 + fc.FL * np.linspace(0, 1, size[1]))
-        inside = np.repeat((depth < fc.RECESS).astype(np.float32)[:, None], size[0], 1)
-        w, zz = self.warp(g, np.dstack([rgba, inside]), a, side)
-        x0, y0, x1, y1 = g["box"]
-        # the worn edge at the tip, a thin strip as thick as the flap
-        tip = np.zeros((4, size[0], 4), np.float32)
-        tip[..., :3] = (0.075 * D[-1].mean(0) * 1.3 + gloss[-1].mean(0) * 0.8) * dim
-        tip[..., 3] = 1
-        pa, _ = fp(g["c"], a, np.array([0, 1.0]), np.array([1, 1.0]), 1)
-        pb, _ = fp(g["c"], a, np.array([1, 0.0]), np.array([1, 1.0]), -1)
-        q, _ = self.cam.project(np.concatenate([pa, pb]))
-        q = (q - [x0 + 0.5, y0 + 0.5]).astype(np.float32)
-        if abs(cv2.contourArea(q)) > 0.3 * g["px"][0]:
-            H = cv2.getPerspectiveTransform(np.float32([[0.5, 0.5], [size[0] + 0.5, 0.5], [size[0] + 0.5, 4.5], [0.5, 4.5]]), q)
-            e = cv2.warpPerspective(cv2.copyMakeBorder(tip, 1, 1, 1, 1, cv2.BORDER_CONSTANT, value=0), H, (x1 - x0, y1 - y0))
-            w[..., :4] += e * (1 - w[..., 3:4])
-        hide = 1 - w[..., 4] * (1 - self.win[y0:y1, x0:x1])
-        w = w[..., :4] * hide[..., None]
-        return lens(w, float(self.cam.coc(zz)))
+    def rest_pass(self, delta, cam, which, todo, now, full):
+        k = (lambda p, c: np.searchsorted(COUNTS, np.clip(8 + 1.6 * c, 8, COUNTS[-1]))) if full else (lambda p, c: np.zeros(len(p), int))
+        n = int(k(np.zeros(self.n), self.sizes(cam)[1]).max())
+        lev = self.detail(cam, lambda p, c: np.full(len(p), n))
+        a = self.atlas
+        box, ok = self.boxes(cam, False)
+        fr.draw_rest(delta, which, todo[ok[todo]], box, now, cam_array(cam), self.G, self.rest, a.T, a.off, a.tw, a.th, lev, self.alb0, PTS[n, :COUNTS[n]])
 
-    def frame(self, t):
-        """the board as this camera's plate sees it at time t (shutter open for half a frame)"""
-        busy = []
-        for key in self.order:
-            m = self.sol["mods"][key]
-            a = fc.shown(m, t)
-            b = fc.shown(m, t + SHUTTER)
-            if a[2] or b[2]:
-                busy.append(key)
-                self.state.pop(key, None)
-            elif self.state.get(key) != b[:2]:
-                self._rest(key, b[0], b[1])
-                self.state[key] = b[:2]
-        im, al = self.board.copy(), self.A0
-        if busy:
+    def frame(self, t, w):
+        """a still view: the board as its plate sees it at time t"""
+        cam = self.cam
+        if self.light(w):
+            self.C0 = np.empty_like(self.D)
+            fr.mix_groups(self.C, w, self.C0)
+            self.Dw = self.D * (self.C0 / np.maximum(self.Csum, 1e-7))
+            self.bg = np.empty(self.bgs.shape[1:], np.float32)
+            fr.mix_groups(self.bgs, w, self.bg)
+            if self.bg.shape[:2] != self.D.shape[:2]:
+                self.bg = cv2.resize(self.bg, (cam.w, cam.h), interpolation=cv2.INTER_CUBIC).clip(0)
+        e = self.ev
+        now, busy = np.zeros((self.n, 2), np.int64), np.zeros(self.n, np.int64)
+        fr.classify(t, t + SHUTTER, e["at"], e["t0"], e["t1"], e["kind"], e["a"], e["b"], now, busy)
+        rests = busy == 0
+        ch = (rests != self.was) | (rests & (now != self.now).any(1))
+        if ch.any():                     # neighbours too, their out of focus letters reach over the border
+            g = ch.reshape(self.rows, self.cols)
+            near = cv2.dilate(g.astype(np.uint8), np.ones((3, 3), np.uint8)).ravel() > 0 if self.sizes(cam)[1].max() > 1.0 else ch
+            self.rest_pass(self.delta, cam, rests, np.nonzero(near)[0], now, True)
+            self.was, self.now = rests, now
+        im = self.C0 + self.delta * self.Dw * self.M[..., None]
+        al = self.A0
+        if busy.any():
             al = al.copy()
-        for key in busy:
-            self._busy(key, t, im, al)
-        return im, al
+            self.busy_pass(im, al, self.C0, self.Dw, self.M, cam, t, busy)
+        return im, al, cam
 
-    def _rest(self, key, top, bot):
-        g = self.cells[key]
-        x0, y0, x1, y1 = g["box"]
-        p = self.board[y0:y1, x0:x1]
-        p += g["mask"] * (self.C0[y0:y1, x0:x1] + self.still(*key, top, bot) - p)
+    # -- path views
+    def load(self, kind, i, w):
+        """a picture along the path, lights mixed"""
+        k = (kind, i)
+        x = self.cache.get(k)
+        if x is None:
+            z = np.load(self.dir / self.name / f"{kind}{i}.npz")
+            cam = fc.Cam(json.loads(str(z["view"])), self.cols, self.rows, float(z["over"]), float(z["scale"]))
+            far = z["Zb" if kind == "b" else "Z"].astype(np.float32)
+            y, xx = np.mgrid[0:cam.h, 0:cam.w].astype(np.float32)
+            ln = np.sqrt(((xx + 0.5 - cam.cx) / cam.f) ** 2 + ((y + 0.5 - cam.cy) / cam.f) ** 2 + 1)
+            x = {"cam": cam, "Z": far / ln, **{n: z[n].astype(np.float32) for n in (("C", "A", "D", "M") if kind == "b" else ("bg",))}}
+            if kind == "b":                                # outside the board its own plane goes on
+                o, d = cam.pos, (cam.R[0] * ((xx + 0.5 - cam.cx) / cam.f)[..., None] + cam.R[1] * ((y + 0.5 - cam.cy) / cam.f)[..., None] + cam.R[2])
+                pl = np.where(d[..., 1] > 1e-3, -o[1] / np.maximum(d[..., 1], 1e-3), 50.0).clip(0.02, 50).astype(np.float32)
+                x["Z"] = np.where(x["A"] > 0.5, x["Z"], pl)
+                x["Z"] = np.where((x["Z"] <= 0) | ~np.isfinite(x["Z"]), pl, x["Z"])
+            self.cache[k] = x
+            for old in [q for q in self.cache if q[0] == kind and abs(q[1] - i) > 1]:
+                del self.cache[old]
+        if x.get("w") != w.tobytes():
+            x["w"] = w.tobytes()
+            if kind == "b":
+                C = np.empty(x["D"].shape, np.float32)
+                fr.mix_groups(x["C"], w, C)
+                Dw = x["D"] * (C / np.maximum(x["C"].sum(0), 1e-7))
+                x["mix"] = [C, Dw, np.dstack([x["A"], x["M"], x["M"]])]
+            else:
+                C = np.empty(x["bg"].shape[1:], np.float32)
+                fr.mix_groups(x["bg"], w, C)
+                x["mix"] = [C]
+        return x
 
-    def _busy(self, key, t, im, al):
-        g = self.cells[key]
-        x0, y0, x1, y1 = g["box"]
-        big = max(g["px"])
-        K = int(np.clip(6 + big * 0.2, 7, 40))
-        r, c = key
-        _, ba = fc.rest_angles(r, c)
-        before = im[y0:y1, x0:x1].copy()
-        ab = al[y0:y1, x0:x1].copy()
-        acc, aa = np.zeros_like(before), np.zeros_like(ab)
-        C0 = self.C0[y0:y1, x0:x1]
-        for k in range(K):
-            ts = t + SHUTTER * (k + 0.5) / K
-            top, bot, air = fc.shown(self.sol["mods"][key], ts)
-            fl = [(float(fc.flap_angle(ts - f["t0"], f["t1"] - f["t0"], ba)), f) for f in air]
-            base = C0 + self.still(r, c, top, bot)
-            if fl:
-                s = self.shadow(r, c, [a for a, _ in fl])
-                base = C0 * s[..., 1:2] + (base - C0) * s[..., 0:1]
-            x = before + g["mask"] * (base - before)
-            alp = ab
-            fl.sort(key=lambda q: -abs(q[0] - g["view"]))
-            for i, (a, f) in enumerate(fl):
-                front = [abs(a - o[0]) for o in fl[i + 1:]]
-                w = self.flap(r, c, (f["a"], f["b"]), a, 1.0 if not front else 0.62 + 0.38 * min(1.0, min(front) / 60))
-                x = x * (1 - w[..., 3:4]) + w[..., :3]
-                alp = alp + w[..., 3] * (1 - alp)
-            acc += x
-            aa += alp
-        im[y0:y1, x0:x1] = acc / K
-        al[y0:y1, x0:x1] = aa / K
+    def between(self, kind, s, cam, w):
+        """the picture at s, seen by cam: its two neighbours moved by their real depth, then blended"""
+        S = self.bs if kind == "b" else self.hs
+        i = int(np.clip(np.searchsorted(S, s, "right") - 1, 0, len(S) - 2))
+        f = float(np.clip((s - S[i]) / (S[i + 1] - S[i]), 0, 1))
+        return warp_two(self.load(kind, i, w), self.load(kind, i + 1, w), f, cam)
+
+    def fly(self, t, s, cam, w, live=None):
+        """a path view at time t: everything in the final camera"""
+        self.light(w)
+        C0, D, am = self.between("b", s, cam, w)
+        al, M = am[..., 0].copy(), am[..., 1]
+        e = self.ev
+        now, busy = np.zeros((self.n, 2), np.int64), np.zeros(self.n, np.int64)
+        fr.classify(t, t + SHUTTER, e["at"], e["t0"], e["t1"], e["kind"], e["a"], e["b"], now, busy)
+        delta = np.zeros_like(C0)
+        self.rest_pass(delta, cam, busy == 0, np.arange(self.n), now, self.sizes(cam)[1].max() > 3)
+        im = C0 + delta * D * M[..., None]
+        self.busy_pass(im, al, C0, D, M, cam, t, busy)
+        bg = live if live is not None else self.between("h", s, cam, w)[0]
+        return im, al, bg
 
 
-def fp(c, deg, U, V, side):
-    t = math.radians(deg)
-    d = np.array([0, -math.sin(t), math.cos(t)])
-    n = np.array([0, -math.cos(t), -math.sin(t)])
-    p = np.array([c[0], 0, c[1]]) + d * (fc.R0 + fc.FL * V[..., None]) + n * side * fc.TH / 2
-    p[..., 0] += (U - 0.5) * fc.FW
-    return p, n
+@njit(cache=True, fastmath=True)
+def splat(Z, H, t, w, h, k, out):
+    """depth of one picture carried into another camera: X' = H @ (x*z, y*z, z) + t in pixel units; nearest wins"""
+    out[:] = 1e9
+    hh, ww = Z.shape
+    for y in range(hh):
+        for x in range(ww):
+            z = Z[y, x]
+            X, Y = (x + 0.5) * z, (y + 0.5) * z
+            zz = H[2, 0] * X + H[2, 1] * Y + H[2, 2] * z + t[2]
+            if zz <= 0.01:
+                continue
+            u, v = (H[0, 0] * X + H[0, 1] * Y + H[0, 2] * z + t[0]) / zz * k - 0.5, (H[1, 0] * X + H[1, 1] * Y + H[1, 2] * z + t[1]) / zz * k - 0.5
+            a, b = int(math.floor(u)), int(math.floor(v))
+            for j in range(b, b + 2):
+                for i in range(a, a + 2):
+                    if 0 <= i < w and 0 <= j < h and zz < out[j, i]:
+                        out[j, i] = zz
+
+
+@njit(cache=True, fastmath=True)
+def lookup(Zt, Zk, H, t, mx, my, wt):
+    """for every target pixel with depth Zt: where it lies in the other picture, and whether that picture really saw it"""
+    h, w = Zt.shape
+    hh, ww = Zk.shape
+    for y in range(h):
+        for x in range(w):
+            z = Zt[y, x]
+            X, Y = (x + 0.5) * z, (y + 0.5) * z
+            zz = H[2, 0] * X + H[2, 1] * Y + H[2, 2] * z + t[2]
+            u, v = (H[0, 0] * X + H[0, 1] * Y + H[0, 2] * z + t[0]) / zz - 0.5, (H[1, 0] * X + H[1, 1] * Y + H[1, 2] * z + t[1]) / zz - 0.5
+            mx[y, x], my[y, x] = u, v
+            i, j = int(u + 0.5), int(v + 0.5)
+            if i < 0 or j < 0 or i >= ww or j >= hh:
+                wt[y, x] = 0.02
+                continue
+            r = (zz - Zk[j, i]) / zz
+            wt[y, x] = 1.0 if r < 0.012 else max(0.03, 1 - (r - 0.012) * 40)
+
+
+def between_cams(a, b):
+    """pixel rays times depth in camera a -> pixel coordinates times depth in camera b"""
+    Ka = np.array([[a.f, 0, a.cx], [0, a.f, a.cy], [0, 0, 1]])
+    Kb = np.array([[b.f, 0, b.cx], [0, b.f, b.cy], [0, 0, 1]])
+    return Kb @ b.R @ a.R.T @ np.linalg.inv(Ka), Kb @ b.R @ (a.pos - b.pos)
+
+
+def warp_two(p, q, f, cam):
+    k = p["cam"].h / p["cam"].over / fc.H                 # the target depth is made at the size of the sources
+    w, h = int(round(cam.w * k)), int(round(cam.h * k))
+    best = None
+    for x, g in ((p, 1 - f), (q, f)):
+        H, t = between_cams(x["cam"], cam)
+        z = np.empty((h, w), np.float32)
+        splat(x["Z"], H, t, w, h, k, z)
+        x["_z"] = z
+    z = np.minimum(p["_z"], q["_z"]) if 0.02 < f < 0.98 else (p["_z"] if f <= 0.5 else q["_z"])
+    hole = z > 1e8
+    if hole.any():                                       # nobody saw it: it belongs to what lies behind
+        zz = np.where(hole, 0, z)
+        for _ in range(40):
+            d = cv2.dilate(zz, np.ones((3, 3), np.uint8))
+            zz = np.where(zz == 0, d, zz)
+            if (zz > 0).all():
+                break
+        z = np.where(zz == 0, 10.0, zz).astype(np.float32)
+    z = cv2.medianBlur(z.astype(np.float32), 3)
+    Z = cv2.resize(z, (cam.w, cam.h), interpolation=cv2.INTER_LINEAR)
+    out, tot = None, 0
+    for x, g in ((p, 1 - f), (q, f)):
+        if g < 0.001:
+            continue
+        H, t = between_cams(cam, x["cam"])
+        mx, my, wt = (np.empty((cam.h, cam.w), np.float32) for _ in range(3))
+        lookup(Z, x["Z"], H, t, mx, my, wt)
+        wt = cv2.blur(wt, (5, 5)) * g
+        im = [cv2.remap(c, mx, my, cv2.INTER_CUBIC if x["cam"].scale > 0.6 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).clip(0) * wt[..., None] for c in x["mix"]]
+        out = im if out is None else [a + b for a, b in zip(out, im)]
+        tot = tot + wt
+    return [a / tot[..., None] for a in out]
+
+
+# ---------------------------------------------------------------- people and dust, drawn in the camera
+def person(phase, who, h=420):
+    """a walking figure from the side as a mask, feet at the bottom; only ever used far out of focus"""
+    w = h
+    m = np.zeros((h, w), np.uint8)
+    s = h / 1.80
+    cx = w / 2
+    P = lambda x, y: (int((cx + x * s) * 16), int((h - 4 - y * s) * 16))  # noqa: E731
+
+    def limb(a, b, ra, rb):
+        n = 14
+        for i in range(n):
+            t = i / (n - 1)
+            cv2.circle(m, P(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t), int((ra + (rb - ra) * t) * s * 16), 255, -1, cv2.LINE_AA, 4)
+    a = 2 * math.pi * phase
+    bob = 0.018 * math.cos(2 * a)
+    hip, neck = (0.0, 0.92 + bob), (0.045, 1.46 + bob)
+    for k in (0, math.pi):
+        th = 0.44 * math.sin(a + k)
+        kn = max(0.06, 0.95 * math.sin(a + k + 1.9) ** 2 * (math.cos(a + k) > 0) + 0.10)
+        knee = (hip[0] + 0.44 * math.sin(th), hip[1] - 0.44 * math.cos(th))
+        foot = (knee[0] + 0.43 * math.sin(th - kn), knee[1] - 0.43 * math.cos(th - kn))
+        limb(hip, knee, 0.095, 0.062)
+        limb(knee, foot, 0.060, 0.040)
+        limb(foot, (foot[0] + 0.15, foot[1] - 0.012), 0.040, 0.026)
+        ar = -0.36 * math.sin(a + k)
+        el = (neck[0] - 0.02 + 0.30 * math.sin(ar), neck[1] - 0.08 - 0.30 * math.cos(ar))
+        limb((neck[0] - 0.02, neck[1] - 0.08), el, 0.060, 0.045)
+        limb(el, (el[0] + 0.26 * math.sin(ar + 0.35), el[1] - 0.26 * math.cos(ar + 0.35)), 0.044, 0.032)
+    limb(hip, (0.03, 1.18 + bob), 0.125, 0.130)
+    limb((0.03, 1.18 + bob), (neck[0] - 0.01, neck[1] - 0.10), 0.135, 0.120)
+    limb(neck, (0.075, 1.56 + bob), 0.060, 0.055)
+    cv2.ellipse(m, P(0.090, 1.655 + bob), (int(0.090 * s * 16), int(0.118 * s * 16)), 8, 0, 360, 255, -1, cv2.LINE_AA, 4)
+    if who in ("coat", "pair"):
+        cv2.fillConvexPoly(m, np.array([P(-0.13, 1.40), P(0.16, 1.40), P(0.21 + 0.03 * math.sin(a), 0.60), P(-0.22 + 0.03 * math.sin(a), 0.60)], np.int32), 255, cv2.LINE_AA, 4)
+    if who == "bag":                     # a case on wheels, pulled behind
+        x0 = -0.62
+        cv2.fillConvexPoly(m, np.array([P(x0 - 0.16, 0.07), P(x0 + 0.16, 0.05), P(x0 + 0.24, 0.66), P(x0 - 0.08, 0.68)], np.int32), 255, cv2.LINE_AA, 4)
+        limb((x0 + 0.17, 0.62), (-0.18, 0.86 + bob), 0.012, 0.012)
+    return m
+
+
+def people(spec, cam, t, x, w):
+    """dark soft figures between the camera and the board"""
+    k = 1 / spec["board"]["unit"] / 3                     # module metres per real metre
+    drop = spec["theme"]["hall"].get("place", {}).get("drop", 3.5)
+    for e in spec.get("people", []):
+        p = (t + SHUTTER / 2 - fc.when(spec, e["at"])) / e["secs"]
+        if not 0 <= p <= 1:
+            continue
+        near = e.get("near", 1.5) * k
+        sg = -1 if e.get("way", "right") == "left" else 1
+        tall = e.get("tall", 1.74) * k
+        floor = -drop * k
+        # the points of the plane y = -near that meet the left and the right border of the picture
+        c = cam.R.T @ np.array([[(u - cam.cx) / cam.f, (fc.H * 0.6 - cam.cy) / cam.f, 1.0] for u in (0, fc.W)]).T
+        if min(c[1]) <= 1e-3 or cam.pos[1] > -near - 0.05:
+            continue
+        X = cam.pos[0] + c[0] * (-near - cam.pos[1]) / c[1]
+        a, b = min(X) - tall * 0.62, max(X) + tall * 0.62
+        for j, lag in enumerate((0.0, 0.42) if e.get("who") == "pair" else (0.0,)):
+            px = a + (b - a) * p - lag * k if sg > 0 else b - (b - a) * p + lag * k
+            y = -near - 0.35 * k * j
+            m = person((px * sg / k / 1.45 + 0.37 * j) % 1.0, e.get("who", "walk"))
+            if sg < 0:
+                m = m[:, ::-1]
+            t2 = tall * (1 - 0.07 * j) / 1.74 * 1.80
+            z0 = floor
+            head = cam.project([px, y, floor + tall])[0][1] / fc.H
+            if "head" in e or head > 0.80:   # the camera stands on a gallery up at the board, and so do the people near it
+                want = e.get("head", 0.52) * fc.H
+                r_ = cam.R.T @ np.array([(cam.project([px, y, floor])[0][0] - cam.cx) / cam.f, (want - cam.cy) / cam.f, 1.0])
+                z0 = cam.pos[2] + r_[2] * (y - cam.pos[1]) / r_[1] - tall
+            Q = np.array([(px + sx * t2 / 2, y, z0 + sz * t2) for sx, sz in ((-1, 1), (1, 1), (1, 0), (-1, 0))])
+            q, zz = cam.project(Q)
+            if zz.min() < 0.03:
+                continue
+            H = cv2.getPerspectiveTransform(np.float32([[0, 0], [m.shape[1], 0], [m.shape[1], m.shape[0]], [0, m.shape[0]]]), (q / 4).astype(np.float32))
+            r = max(float(cam.coc(zz.mean())), e.get("soft", 16.0)) / 4
+            al = cv2.warpPerspective(np.ascontiguousarray(m).astype(np.float32) / 255, H, (fc.W // 4, fc.H // 4), flags=cv2.INTER_LINEAR)
+            step = (b - a) / e["secs"] * SHUTTER * cam.f / zz.mean() / 4
+            al = lens(al, r)
+            al = cv2.blur(al, (max(1, int(step)) | 1, 1))
+            al = cv2.GaussianBlur(al, (0, 0), 0.8)
+            al = cv2.resize(al, (fc.W, fc.H), interpolation=cv2.INTER_CUBIC).clip(0, 1)[..., None] * e.get("dark", 0.97)
+            tint = np.array(e.get("color", [0.0035, 0.0035, 0.0045]), np.float32) * float(np.mean(w) + 0.1)
+            x = x * (1 - al) + al * tint
+    return x
+
+
+def dust(spec, cam, t, x, w):
+    """motes that drift through the light in front of the board"""
+    d = spec.get("dust")
+    if not d:
+        return x
+    k = 1 / spec["board"]["unit"] / 3
+    lay = np.zeros((fc.H // 2, fc.W // 2), np.float32)
+    n = int(260 * d.get("amount", 0.5))
+    rng = np.random.default_rng(21)
+    P = rng.uniform(0, 1, (n, 3))
+    v = rng.normal(0, 1, (n, 3)) * [0.05, 0.03, 0.03] + [0.03, 0, -0.012]
+    q = (P + v * t / 2.6) % 1.0
+    ctr = cam.pos + cam.R[2] * cam.dist * 0.62
+    X = ctr + (q - 0.5) * [2.6 * k * 1.6, 0.75 * cam.dist, 3.6 * k * 1.6]
+    uv, z = cam.project(X)
+    ph = rng.uniform(0, 6.28, n)
+    for i in range(n):
+        if z[i] < 0.05 or X[i, 1] > -0.02 or not (0 < uv[i, 0] < fc.W and 0 < uv[i, 1] < fc.H):
+            continue
+        r = min(max(0.6, float(cam.coc(z[i])) / 2), 16.0)
+        g = (0.55 + 0.45 * math.sin(ph[i] + t * 1.3)) * rng.uniform(0.3, 1.0) / (r * r + 0.8)
+        a, b = uv[i] / 2
+        one = np.zeros((int(2 * r) + 5,) * 2, np.float32)
+        cv2.circle(one, (one.shape[0] // 2,) * 2, max(1, int(r)), 1.0, -1, cv2.LINE_AA)
+        x0, y0 = int(a) - one.shape[0] // 2, int(b) - one.shape[0] // 2
+        if x0 < 0 or y0 < 0 or x0 + one.shape[0] > lay.shape[1] or y0 + one.shape[0] > lay.shape[0]:
+            continue
+        lay[y0:y0 + one.shape[0], x0:x0 + one.shape[0]] += one * g
+    lay = cv2.resize(cv2.GaussianBlur(lay, (0, 0), 0.7), (fc.W, fc.H), interpolation=cv2.INTER_LINEAR)
+    lit = cv2.resize(cv2.GaussianBlur(cv2.resize(x, (108, 192), interpolation=cv2.INTER_AREA), (0, 0), 14), (fc.W, fc.H), interpolation=cv2.INTER_LINEAR)
+    col = np.array(d.get("color", [1.0, 0.92, 0.8]), np.float32)
+    return x + lay[..., None] * col * (lit.mean(-1, keepdims=True) * 1.2 + 0.004) * d.get("gain", 1.0)
 
 
 # ---------------------------------------------------------------- camera and exposure
@@ -402,11 +679,6 @@ def hand(t, seed, amount):
     return {"x": 0.0024 * n("x", *lo), "y": 0.0021 * n("y", *lo), "roll": 0.10 * n("r", *lo), "sx": 3.4 * n("sx", *lo), "sy": 3.0 * n("sy", *lo), "in": 0.0012 * n("i", *lo)}
 
 
-def ease(p, kind):
-    p = min(max(p, 0.0), 1.0)
-    return {"linear": p, "out": 1 - (1 - p) ** 3, "in": p ** 2.2}.get(kind, p * p * p * (p * (6 * p - 15) + 10))
-
-
 def move_at(shot, t):
     mv = shot.get("move", {})
     a, b = mv.get("from", {}), mv.get("to", {})
@@ -414,7 +686,7 @@ def move_at(shot, t):
     if "secs" in mv:
         t0 += mv["secs"][0]
         t1 = min(t1, shot["f0"] / fc.FPS + mv["secs"][1])
-    p = ease((t - t0) / max(1e-6, t1 - t0), mv.get("ease", "inout"))
+    p = fc.ease((t - t0) / max(1e-6, t1 - t0), mv.get("ease", "inout"))
     out = {}
     for k in set(a) | set(b):
         d = 1.0 if k == "zoom" else 0.0
@@ -422,11 +694,41 @@ def move_at(shot, t):
     return out
 
 
+def plane_map(cam, s, n, w, h):
+    """homography from a square map of the board plane, s metres wide and n pixels, into the picture of cam"""
+    P = np.array([(-s / 2, 0, s / 2), (s / 2, 0, s / 2), (s / 2, 0, -s / 2), (-s / 2, 0, -s / 2)])
+    return cv2.getPerspectiveTransform(np.float32([[0, 0], [n, 0], [n, n], [0, n]]), cam.project(P)[0].astype(np.float32))
+
+
+def beams(spec, t, im, cam, share):
+    """patches of light that wander over the board; share: name of lamp -> its part of the light, per pixel"""
+    for b in spec.get("beams", []):
+        p = (t - fc.when(spec, b["at"])) / b["secs"]
+        if not 0 < p < 1:
+            continue
+        B = spec["board"]
+        (c0, r0), (c1, r1) = b["from"], b["to"]
+        q = fc.ease(p, b.get("ease", "soft"))
+        x, z = fc.cell_centre(c0 + (c1 - c0) * q, r0 + (r1 - r0) * q, B["cols"], B["rows"])
+        n, s = 256, 2.2 * max(B["cols"] * fc.PW, B["rows"] * fc.PH) + 4 * b.get("width", 2) * fc.PW
+        g = (np.arange(n) + 0.5) / n * s - s / 2
+        X, Z = np.meshgrid(g, -g)
+        r = np.hypot((X - x) + 0.25 * (Z - z), (Z - z) / b.get("tall", 2.2)) / (b.get("width", 2) * fc.PW / 2)
+        m = 1 / (1 + np.maximum(r, 1e-3) ** 5)
+        m = m * min(1, p * 8, (1 - p) * 8) * b.get("gain", 1.6)
+        m = cv2.warpPerspective(m.astype(np.float32), plane_map(cam, s, n, cam.w, cam.h), (cam.w, cam.h), flags=cv2.INTER_LINEAR)
+        im = im * (1 + m[..., None] * share(b.get("lamp")) * np.array(b.get("color", [1, 1, 1]), np.float32))
+    return im
+
+
 def fan_shadow(spec, view, t):
     """a ceiling fan turning in front of the sun: how much of the key light reaches each point, in the plate"""
     g = spec["theme"].get("fan")
-    if not g or view.K is None:
+    lamp = next((l["name"] for l in spec["theme"]["lights"] if l.get("gobo")), None)
+    if not g or lamp not in view.names or view.path:
         return None
+    i = view.names.index(lamp)
+    K = (view.C[i].mean(-1) * view.film.w[i].mean() / (view.C0.mean(-1) + 1e-5)).clip(0, 1)
     n = 360
     s = 2.4
     y, x = np.mgrid[0:n, 0:n].astype(np.float32) / n * s - s / 2
@@ -443,16 +745,19 @@ def fan_shadow(spec, view, t):
     P = np.array([(-s / 2, 0, -s / 2), (s / 2, 0, -s / 2), (s / 2, 0, s / 2), (-s / 2, 0, s / 2)])
     H = cv2.getPerspectiveTransform(np.float32([[0, 0], [n, 0], [n, n], [0, n]]), view.cam.project(P)[0].astype(np.float32))
     m = cv2.warpPerspective(m.astype(np.float32), H, (view.cam.w, view.cam.h), borderValue=1.0)
-    return 1 - view.K * (1 - m)
+    return 1 - K * (1 - m)
 
 
 class Film:
-    def __init__(self, rid):
+    def __init__(self, rid, plates="plates"):
         self.spec = fc.load_spec(rid)
+        self.plates = plates
         self.sol = fc.solve(self.spec)
+        self.ev = fc.flat(self.sol)
         self.shots = fc.shots(self.spec, self.sol)
-        self.art = Print(self.spec["theme"])
+        self.art = Print(self.spec, self.sol)
         self.view = None
+        self.part = None
         rng = np.random.default_rng(3)
         g = [cv2.GaussianBlur(rng.standard_normal((fc.H + 128, fc.W + 128)).astype(np.float32), (0, 0), 0.75) for _ in range(3)]
         self.grain = [x / x.std() for x in g]
@@ -465,46 +770,73 @@ class Film:
     def shot_of(self, f):
         return next(s for s in reversed(self.shots) if s["f0"] <= f)
 
+    def weights(self, names, t):
+        on = fc.light_at(self.spec, t + SHUTTER / 2)
+        return np.array([on.get(n, np.ones(3)) for n in names], np.float32).round(4)
+
     def linear(self, f):
         s = self.shot_of(f)
         if self.view is None or self.view.name != s["view"]:
-            self.view = View(self.spec, self.sol, s["view"], self.art)
+            lo, hi = self.part or (0, 1 << 30)
+            self.view = View(self, s["view"], self.plates, [(max(q["f0"], lo), min(q["f1"], hi)) for q in self.shots if q["view"] == s["view"] and q["f1"] > lo and q["f0"] < hi])
         V = self.view
         t = f / fc.FPS
-        im, al = V.frame(t)
-        fan = fan_shadow(self.spec, V, t)
-        if fan is not None:
-            im = im * fan[..., None]
+        w = self.w = self.weights(V.names, t)
         mv = move_at(s, t)
-        for k, x in hand(t, s["view"] + str(s["f0"]), s.get("hand", 1.0)).items():
+        for k, x in hand(t, s["view"] + str(s["f0"]), s.get("hand", 1.0) * (0.55 if V.path else 1.0)).items():
             mv[k] = mv.get(k, 0) + x
-        if s.get("kick"):                    # the whole case trembles a little when a row settles
+        if s.get("kick"):                    # the whole case trembles a little when something settles
             for h in self.sol["holds"]:
                 d = t - h["at"]
                 if 0 <= d < 0.35 and h["run"] > 0:
                     mv["sy"] = mv.get("sy", 0) + s["kick"] * math.exp(-d * 16) * math.sin(d * 75)
-        cam = fc.Cam(V.v, V.cols, V.rows, 1.0, 1.0, mv)
+        live = self.live(V, f, w)
+        size = (fc.W, fc.H)
         w2, h2 = V.cols * fc.PW / 2, V.rows * fc.PH / 2
         P = np.array([(-w2, 0, h2), (w2, 0, h2), (w2, 0, -h2), (-w2, 0, -h2)])
-        q0, q1 = V.cam.project(P)[0] - 0.5, cam.project(P)[0] - 0.5
-        H = cv2.getPerspectiveTransform(q0.astype(np.float32), q1.astype(np.float32))
-        size = (fc.W, fc.H)
-        K0 = np.array([[V.cam.f, 0, V.cam.cx - 0.5], [0, V.cam.f, V.cam.cy - 0.5], [0, 0, 1]])
-        K1 = np.array([[cam.f, 0, cam.cx - 0.5], [0, cam.f, cam.cy - 0.5], [0, 0, 1]])
-        bg = cv2.warpPerspective(V.bg, K1 @ cam.R @ V.cam.R.T @ np.linalg.inv(K0), size, flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        if V.path:
+            p = fc.ride(s, V.v, t)
+            cam = fc.Cam(fc.path_view(V.v, p), V.cols, V.rows, 1.0, 1.0, mv)
+            im, al, bg = V.fly(t, p, cam, w, None if live is None else over(live[0], live[1], cam))
+            im = beams(self.spec, t, im, cam, lambda name: 1.0)
+            c0 = cam
+        else:
+            cam = fc.Cam(V.v, V.cols, V.rows, 1.0, 1.0, mv)
+            im, al, c0 = V.frame(t, w)
+            fan = fan_shadow(self.spec, V, t)
+            if fan is not None:
+                im = im * fan[..., None]
+            im = beams(self.spec, t, im, c0, lambda name: V.C[V.names.index(name)] / np.maximum(V.Csum, 1e-6) if name in V.names else 1.0)
+            bg = over(*live, cam) if live is not None else over(V.bg, c0, cam)
+        q0 = c0.project(P)[0] - 0.5
         rf = V.v.get("floor")
         if rf:                               # a polished floor repeats the board upside down, softer with distance
-            z0 = rf["z"]
             Pm = P.copy()
-            Pm[:, 2] = 2 * z0 - P[:, 2]
+            Pm[:, 2] = 2 * rf["z"] - P[:, 2]
             Hm = cv2.getPerspectiveTransform(q0.astype(np.float32), (cam.project(Pm)[0] - 0.5).astype(np.float32))
             m = cv2.warpPerspective(np.dstack([im, al]), Hm, size, flags=cv2.INTER_LINEAR)
             sy = rf.get("blur", 9)
             m = cv2.GaussianBlur(m, (0, 0), sigmaX=sy * 0.35, sigmaY=sy)
             k = rf.get("k", 0.35)
             bg = bg * (1 - k * m[..., 3:4]) + k * m[..., :3] * rf.get("gain", 1.0)
-        a = cv2.warpPerspective(np.dstack([im, al]), H, size, flags=cv2.INTER_CUBIC)
-        return a[..., :3] + bg * (1 - a[..., 3:4].clip(0, 1)), s
+        a = np.dstack([im, al])
+        if not V.path:
+            H = cv2.getPerspectiveTransform(q0.astype(np.float32), (cam.project(P)[0] - 0.5).astype(np.float32))
+            a = cv2.warpPerspective(a, H, size, flags=cv2.INTER_CUBIC)
+        x = a[..., :3] + bg * (1 - a[..., 3:4].clip(0, 1))
+        x = dust(self.spec, cam, t, x, w)
+        x = people(self.spec, cam, t, x, w)
+        return x, s
+
+    def live(self, V, f, w):
+        """a picture of the hall made for exactly this frame, because something drives through it"""
+        p = V.dir / f"{V.name}.live" / f"{f}.npz"
+        if not p.exists():
+            return None
+        z = np.load(p)
+        bg = np.empty(z["bg"].shape[1:], np.float32)
+        fr.mix_groups(z["bg"].astype(np.float32), w, bg)
+        return bg, fc.Cam(json.loads(str(z["view"])), V.cols, V.rows, float(z["over"]), float(z["scale"]))
 
     def frame(self, f):
         x, s = self.linear(f)
@@ -516,6 +848,16 @@ class Film:
         out = np.empty((fc.H, fc.W, 3), np.uint8)
         expose(x.astype(np.float32), gr[oy:oy + fc.H, ox:ox + fc.W], self.vig, gain, G["contrast"], G["sat"], G["black"], G["grain"], out)
         return out
+
+
+def over(bg, c, cam):
+    """the place seen by a camera that moved only a little: turned and shifted as something far away"""
+    K0 = np.array([[c.f, 0, c.cx - 0.5], [0, c.f, c.cy - 0.5], [0, 0, 1]])
+    if bg.shape[1] != c.w:
+        q = bg.shape[1] / c.w
+        K0 = np.diag([q, q, 1]) @ K0
+    K1 = np.array([[cam.f, 0, cam.cx - 0.5], [0, cam.f, cam.cy - 0.5], [0, 0, 1]])
+    return cv2.warpPerspective(bg, K1 @ cam.R @ c.R.T @ np.linalg.inv(K0), (fc.W, fc.H), flags=cv2.INTER_LINEAR if bg.shape[1] > 900 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).clip(0)
 
 
 ENC = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "5", "-pix_fmt", "yuv420p", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"]
@@ -532,16 +874,21 @@ def main():
     ap.add_argument("--part", help="k/n: develop one part of the film (used by flap.sh film)")
     a = ap.parse_args()
     base = fc.ROOT / "out/flap" / a.id
-    film = Film(a.id)
-    if a.look:
-        film.spec["plates_dir"] = "look_plates"
+    film = Film(a.id, "look_plates" if a.look else "plates")
     n = film.shots[-1]["f1"]
     if a.view:
         out = pathlib.Path(a.out or base / "look")
         out.mkdir(parents=True, exist_ok=True)
-        film.shots = [{"view": a.view, "f0": 0, "f1": n, "hand": 0}]
-        cv2.imwrite(str(out / f"{a.view}.png"), film.frame(int(a.at * fc.FPS))[..., ::-1])
-        print(out / f"{a.view}.png")
+        v = film.spec["views"][a.view]
+        many = "path" in v and a.look        # of a path: its beginning, its middle and its end
+        for i in range(3) if many else [None]:
+            name = a.view if i is None else f"{a.view}.k{i}"
+            if many:
+                film.spec["views"][name] = fc.path_view(v, i / 2)
+            film.view = None
+            film.shots = [{"view": name, "f0": 0, "f1": n, "hand": 0}]
+            cv2.imwrite(str(out / f"{name}.png"), film.frame(int(a.at * fc.FPS))[..., ::-1])
+            print(out / f"{name}.png")
         return
     if a.frames:
         out = pathlib.Path(a.out or base / "stills")
@@ -554,6 +901,7 @@ def main():
         return
     k, m = map(int, (a.part or "0/1").split("/"))
     lo, hi = n * k // m, n * (k + 1) // m
+    film.part = (lo, hi)
     (base / "parts").mkdir(parents=True, exist_ok=True)
     p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{fc.W}x{fc.H}", "-r", "30", "-i", "-", *ENC, "-threads", "1", str(base / f"parts/{k}.mp4")], stdin=subprocess.PIPE)
     for f in range(lo, hi):
