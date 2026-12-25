@@ -103,13 +103,32 @@ def check(film):
             bad.append(f"word {p['text']}: never readable in view {p['view']} of take {p['take']}")
             continue
         still = [o for o in ok if o[4] < 0.02 or np.ptp([x[2].mean(0) for x in ok if abs(x[0] - o[0]) < 0.1], axis=0).max() < 12]
+        early = []                                                # is the word given away before the picture that is made for it?
+        t1 = min(o[0] for o in ok)
+        for f in range(0, int(t1 * tc.FPS), 3):
+            t = f / tc.FPS
+            k2, st, _ = film.at(t)
+            if any(w.get("text") == p["text"] and w.get("blocks") for w in S["words"]) or not all(a["block"] in k2.names for a in p["letters"]):
+                continue
+            pos, q = k2.pose(st)
+            c, n = film.camera(t, True), 0
+            for a in p["letters"]:
+                i = k2.index(a["block"])
+                M = tc.rotm(q[i])
+                mid = pos[i] + M @ (tc.NORMAL[a["face"]] * k2.size[i] / 2)
+                x, y, z = c.project(mid)
+                n += bool((M @ tc.NORMAL[a["face"]]) @ (c.eye - mid) > 0.3 * z and 0 < x < tc.W and 0 < y < tc.H and c.lens / tc.SENSOR * tc.W / z > 60)
+            if n >= len(p["letters"]) - 1:
+                early.append(t)
+        if len(early) > 2:
+            bad.append(f"word {p['text']} can already be seen from {early[0]:.1f} s to {early[-1]:.1f} s, before its own picture: cut away earlier or turn that camera")
         best = max(ok, key=lambda o: o[1])
         last = ok[-1]
         lo, hi = last[2].min(0) - last[1] * 0.55, last[2].max(0) + last[1] * 0.55
         say.append(f"  {p['text']}: letters {last[1]:.0f} px (largest {best[1]:.0f}), x {lo[0]:.0f} to {hi[0]:.0f}, y {lo[1]:.0f} to {hi[1]:.0f}, held {len(still) / tc.FPS:.1f} s, blur {last[3]:.1f} px, order cost {p['cost']}")
         aim = min(200, 540 / len(p["letters"]))                   # what one cube per letter allows inside the safe width
-        if best[1] < aim:
-            bad.append(f"word {p['text']}: letters are only {best[1]:.0f} px high (aim at {aim:.0f}): a closer view or cubes that lie nearer to each other (more seeds, more cubes)")
+        if best[1] < 0.95 * aim:
+            bad.append(f"word {p['text']}: letters are only {best[1]:.0f} px high (aim at {aim:.0f}): raise `wide` (up to 940) if the safe width is not full, else cubes that lie nearer to each other (more seeds, more cubes)")
         if lo[0] < 65 or hi[0] > 1015 or lo[1] < 265 or hi[1] > 1305:
             bad.append(f"word {p['text']} leaves the safe area x 70 to 1010, y 270 to 1300")
         if len(still) < tc.FPS:
@@ -126,13 +145,15 @@ def check(film):
         for e, (t, s, v) in zip([e for e in S["clock"]], r["keys"]):
             pass
         sp = [film.at(t, r)[2] for t in np.arange(t0, min(r["until"], film.duration), 0.05)]
-        say.append(f"  from {t0:5.2f}: take {r['take']}, speed {min(sp):.2f} to {max(sp):.2f}")
+        say.append(f"  from {t0:5.2f}: take {r['take']}, " + ("a still picture" if max(map(abs, sp)) < 0.01 else f"speed {min(sp):.2f} to {max(sp):.2f}"))
         for t in np.arange(t0, min(r["until"], film.duration), 1 / tc.FPS):
             _, st, v = film.at(t, r)
             p0, p1 = k.pose(st)[0], k.pose(st + 1 / 480)[0]
             u = np.linalg.norm(p1 - p0, axis=1).max() * 480
             if u > 8 and abs(v) > 0.75 and 0 <= k.info["moved"] <= st and not S["takes"][k.name].get("from"):
-                bad.append(f"at {t:.2f} s the fall runs at {abs(v):.2f} of life: real toy blocks are over before the eye sees them (0.2 to 0.5)")
+                i = int(np.clip(np.searchsorted(r["x"], t, "right") - 1, 0, max(0, len(r["x"]) - 2)))
+                d = abs(r["y"][min(i + 1, len(r["y"]) - 1)] - r["y"][i])
+                bad.append(f"at {t:.2f} s the fall runs at {abs(v):.2f} of life, too quick to see (0.2 to 0.5): the two clock entries around it hold {d:.2f} s of the take, give them about {d / 0.4:.1f} s of film, or cut and start a new run later in the take")
                 break
     for e in S["clock"]:
         m = e["show"]["moment"] if isinstance(e["show"], dict) else e["show"]

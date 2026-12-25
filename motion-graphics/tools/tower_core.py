@@ -611,7 +611,7 @@ class Take:
         self.events = d["events"]
         self.hidden = {}
         for e in d["events"]:
-            if e["i"] is not None and self.blocks[e["i"]].get("wait"):
+            if e["i"] is not None and self.blocks[e["i"]].get("wait") and not e.get("hang"):
                 self.hidden.setdefault(e["i"], e["t"])
 
     def index(self, name):
@@ -986,6 +986,14 @@ def solve(film, only=None, cores=4, say=print):
                 d = np.hypot(*(last[j][:2] - e["to"]))
                 if last[j][2] > 0.62 * max(tk.size[j]) or d > 0.4:
                     say(f"  {name}: {e['block']} was set down at {e['to']} but lies at {last[j].round(1).tolist()}: something is in the way (say \"on\": true if it shall stand on others)")
+        if not before:
+            off = [b["id"] for b, x in zip(tk.blocks, tk.pose(0)[0]) if not b.get("wait") and np.linalg.norm(x - b["pos"]) > 0.35]
+            if off:
+                say(f"  {name}: {', '.join(off[:6])} fell from the stack before anything happened: nothing carries them, change the layers")
+        wish = T.get("wish", {})
+        for n, moved in ((s, np.linalg.norm(tk.pose(tk.secs)[0] - tk.pose(0)[0], axis=1)[[j for j, x in enumerate(tk.names) if x.startswith(s["name"] + ".")]]) for s in T.get("stacks", [])):
+            if T.get("events"):
+                say(f"  {name}: {n['name']}: {int((moved > 0.8).sum())} of {len(moved)} blocks fell" + (", it was to stand" if n["name"] in wish.get("stands", []) and (moved > 0.12).any() else ""))
         i = tk.info
         say(f"  {name}: seed {best}, gives way at {i['moved']:.3f}, still at {i['rest']:.3f}, {len(tk.hits)} contacts")
         for m in [f"{e['block']}.hit" for e in T.get("events", []) if e["do"] in ("drop", "lower")][:6] + ["first-floor"]:

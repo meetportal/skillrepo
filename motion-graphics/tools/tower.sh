@@ -38,6 +38,7 @@ sim)
   "$PY" tools/tower_core.py "$id" ${3:+"$3"} ;;
 check) "$PY" tools/tower_check.py "$id" ;;
 look)
+  rm -rf "out/tower/$id/look"                       # only pictures of the plan as it is now
   "$PY" tools/tower_film.py "$id" --size 432 --samples 12 --frames "$(frames "$3")" --again 2>&1 | quiet
   "$PY" tools/tower_grade.py "$id" --size 432 --stills --frames "$(frames "$3")" --out "out/tower/$id/look" ;;
 draft)

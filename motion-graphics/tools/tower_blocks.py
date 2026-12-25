@@ -236,8 +236,8 @@ def surface(b, p, edge, prints, style, wear, n):
         rough = rough * (1 - on[..., 0]) + (gloss + 0.14 * (blot - 0.4) + 0.05 * fine) * on[..., 0]
     for mask, ink, field, press in prints:
         if field is not None:
-            fc = np.array(INK["cream"], float) / 255 * (0.94 + 0.08 * blot[..., None]) - 0.03 * relief[..., None]
-            k = (field * (0.985 - 0.8 * step(0.70, 0.72, noise(q, 8, 10, 4)) * wear))[..., None]
+            fc = np.array(INK["cream"], float) / 255 * (0.88 + 0.13 * blot[..., None]) * (1 - 0.10 * (1 - step(0.05, 0.2, edge)))[..., None] - 0.03 * relief[..., None]
+            k = (field * (0.985 - 0.85 * step(0.70 - 0.07 * wear, 0.715 - 0.07 * wear, noise(q, 8, 10, 4)) * min(1, 1.6 * wear)))[..., None]
             col = col * (1 - k) + fc * k
         c = np.array(ink, float) / 255
         # ink from a wooden letter: fuller at its edge, thin in the middle, broken where the wood is low
@@ -290,7 +290,7 @@ def make(b, paint, home, folder, n):
     """writes <hash>_c.png (colour, roughness in alpha) and <hash>_h.png (height) -> path stem. b: block with key, colour, style, marks {face: mark}"""
     style, wear = b["style"], b["wear"]
     own = [str((home / "prints" / f"{m['print']}.png").stat().st_mtime) for m in b["marks"].values() if "print" in m and (home / "prints" / f"{m['print']}.png").exists()]
-    sig = json.dumps([13, b["key"], b["shape"], np.round(b["size"], 4).tolist(), b["colour"], style, wear, b.get("solid"), b["font"], sorted(b["marks"].items()), n, own], sort_keys=True, default=str)
+    sig = json.dumps([14, b["key"], b["shape"], np.round(b["size"], 4).tolist(), b["colour"], style, wear, b.get("solid"), b["font"], sorted(b["marks"].items()), n, own], sort_keys=True, default=str)
     stem = folder / hashlib.sha1(sig.encode()).hexdigest()[:16]
     if stem.with_name(stem.name + "_h.png").exists():
         return stem
@@ -318,6 +318,9 @@ def make(b, paint, home, folder, n):
                 else:
                     mask = letters(m["text"], b["font"], a / n, c / n, n)
                     mask = cv2.resize(mask, (a, c))
+                # set by hand: a little turned and off the middle
+                r = lambda s: 2 * tc.h01(b["key"], f, s) - 1  # noqa: E731, B023
+                mask = cv2.warpAffine(mask.astype(np.float32), cv2.getRotationMatrix2D((a / 2, c / 2), 2.2 * r("r"), 1) + np.array([[0, 0, 0.014 * n * r("x")], [0, 0, 0.014 * n * r("y")]]), (a, c), flags=cv2.INTER_LINEAR)
                 mask = wobble(np.rot90(mask, k).copy(), n, (b["key"], f))
                 ink = m.get("ink") or b["ink"]
                 rgb = INK[ink] if isinstance(ink, str) and ink in INK else ink
@@ -492,7 +495,7 @@ def own_material(b):
     L(n.outputs[0], bp.inputs["Height"])
     L(bp.outputs[0], s.inputs["Normal"])
     if b["style"] == "lacquer":
-        s.inputs["Coat Weight"].default_value, s.inputs["Coat Roughness"].default_value = 0.5, 0.08
+        s.inputs["Coat Weight"].default_value, s.inputs["Coat Roughness"].default_value = 1.0, 0.06
     return m
 
 

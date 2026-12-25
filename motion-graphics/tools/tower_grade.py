@@ -54,7 +54,7 @@ def grade(rgb, L, f, small=False):
         n = r.standard_normal((h, w), np.float32)
         n = cv2.GaussianBlur(n, (0, 0), 0.75) * 2.0 + 0.35 * r.standard_normal((h, w), np.float32)
         c = np.stack([cv2.GaussianBlur(r.standard_normal((h, w), np.float32), (0, 0), 1.0) for _ in range(3)], -1)
-        y = y + (n[..., None] + 0.6 * c) * L["grain"] * (0.35 + 1.0 * np.sqrt(np.clip(4 * g * (1 - g), 0, 1)) * 0.65)
+        y = y + (n[..., None] + 0.6 * c) * L["grain"] * min(1.0, w / 1080) ** 0.8 * (0.35 + 1.0 * np.sqrt(np.clip(4 * g * (1 - g), 0, 1)) * 0.65)
     return np.clip(y, 0, 1)
 
 

@@ -55,7 +55,7 @@ def cast(film):
                 near = [o["colour"] for (r, _), o in B.items() if r == root and np.linalg.norm(np.array(o["pos"]) - b["pos"]) < 1.7]
                 order = sorted(names, key=lambda n: (near.count(n), tc.h01(film.id, root, b["id"], n)))
                 c = order[0]
-            B[root, b["id"]] = {**b, "key": f"{film.id}|{root}|{b['id']}", "colour": "wood" if c == "bare" else c, "style": style, "wear": b.get("wear", P["wear"]), "font": P["font"], "marks": {},
+            B[root, b["id"]] = {**b, "key": f"{film.id}|{root}|{b['id']}", "colour": "wood" if c == "bare" else c, "style": style, "wear": float(np.clip(b.get("wear", P["wear"]) * (0.45 + 1.15 * tc.h01(film.id, root, b["id"], "wear")), 0, 1)), "font": P["font"], "marks": {},
                                 "ink": c if c in tb.INK else ["red", "blue", "green"][int(tc.h01(b["id"]) * 3)], "framed": P.get("frames", True)}
     for p in film.paint:
         if p["take"] not in roots:
