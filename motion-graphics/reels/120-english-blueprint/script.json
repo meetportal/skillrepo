@@ -1,0 +1,62 @@
+{
+ "title": "One wire",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "You wouldn't run a whole building off one wire.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "But look at your email.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Billing. Support. Hiring. And now cold outreach, on the same line.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "It'll hold. Until it doesn't.",
+   "gap_after": 0.8
+  },
+  {
+   "text": "Lights out. Everywhere.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Here's how you'd draw it properly.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Cold email on its own circuits. Each one brought up slowly, with a limit it can't cross.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "One trips? The rest of the building never notices.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "And those lights coming on? Those are replies.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra wires it for you.",
+   "gap_after": 0.25
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}
