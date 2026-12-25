@@ -18,7 +18,7 @@ class Set:
         bpy.context.scene.collection.objects.link(self.root)
         self.root.scale = (SCALE,) * 3
         self.root.location = (0, 0, -drop * SCALE)
-        self.parts, self.objs, self.drop = {}, [], drop
+        self.parts, self.objs, self.drop, self.movers = {}, [], drop, {}
         self.rng = np.random.default_rng(11)
 
     # ---- materials
@@ -42,8 +42,10 @@ class Set:
             nt.links.new(r.outputs[0], b.inputs["Roughness"])
         return m
 
-    def emit(self, name, color, power):
+    def emit(self, name, color, power, group="house"):
+        """a lamp; `group` is the light layer it belongs to (film.json: "light")"""
         m = bpy.data.materials.new(name)
+        m["group"] = group
         m.use_nodes = True
         nt = m.node_tree
         nt.nodes.clear()
@@ -90,6 +92,108 @@ class Set:
         L(bp.outputs[0], b.inputs["Normal"])
         return m
 
+    def surface(self, tex, size=2.0, wear=0.5, wet=0.0, tint=(1, 1, 1), rough=1.0, bump=0.8, rough_add=0.0):
+        """a scanned surface that was used: large stains, walked paths, the tile repeat broken up, puddles where `wet` > 0"""
+        m = self.scan(tex, size, tint, rough, bump, 0.0, rough_add)
+        nt = m.node_tree
+        L = nt.links.new
+        b = nt.nodes["Principled BSDF"]
+        co = nt.nodes.new("ShaderNodeTexCoord").outputs["Object"]
+
+        def noise(scale, detail, lo, hi, a, z, warp=0.0):
+            n = nt.nodes.new("ShaderNodeTexNoise")
+            n.inputs["Scale"].default_value, n.inputs["Detail"].default_value, n.inputs["Roughness"].default_value, n.inputs["Distortion"].default_value = scale, detail, 0.62, warp
+            L(co, n.inputs["Vector"])
+            r = nt.nodes.new("ShaderNodeMapRange")
+            for k, v in (("From Min", lo), ("From Max", hi), ("To Min", a), ("To Max", z)):
+                r.inputs[k].default_value = v
+            L(n.outputs[0], r.inputs["Value"])
+            return r.outputs[0]
+
+        def times(x, y):
+            n = nt.nodes.new("ShaderNodeMath")
+            n.operation = "MULTIPLY"
+            L(x, n.inputs[0])
+            L(y, n.inputs[1])
+            return n.outputs[0]
+        # a second copy of the scan, turned and larger, mixed in by blotches: the eye finds no repeat
+        im = next(n for n in nt.nodes if n.type == "TEX_IMAGE" and n.image.colorspace_settings.name != "Non-Color")
+        t2 = nt.nodes.new("ShaderNodeTexImage")
+        t2.image, t2.projection, t2.projection_blend = im.image, "BOX", 0.15
+        mp = nt.nodes.new("ShaderNodeMapping")
+        mp.inputs["Scale"].default_value = (1 / (size * 1.37),) * 3
+        mp.inputs["Rotation"].default_value = (0, 0, 1.1)
+        L(co, mp.inputs[0])
+        L(mp.outputs[0], t2.inputs[0])
+        mul = next(n for n in nt.nodes if n.type == "MIX")
+        two = nt.nodes.new("ShaderNodeMix")
+        two.data_type = "RGBA"
+        L(noise(0.9 / size, 3, 0.45, 0.55, 0, 1), two.inputs["Factor"])
+        L(im.outputs[0], two.inputs["A"])
+        L(t2.outputs[0], two.inputs["B"])
+        L(two.outputs["Result"], mul.inputs["A"])
+        dirt = times(noise(0.35, 8, 0.36, 0.64, 1 - 0.62 * wear, 1.0, 0.6), noise(2.6, 7, 0.32, 0.6, 1 - 0.35 * wear, 1.0, 1.5))
+        out = nt.nodes.new("ShaderNodeMix")
+        out.data_type, out.blend_type = "RGBA", "MULTIPLY"
+        out.inputs["Factor"].default_value = 1
+        L(mul.outputs["Result"], out.inputs["A"])
+        g = nt.nodes.new("ShaderNodeCombineColor")
+        for i in range(3):
+            L(dirt, g.inputs[i])
+        L(g.outputs[0], out.inputs["B"])
+        L(out.outputs["Result"], b.inputs["Base Color"])
+        ro = next(k.from_socket for k in nt.links if k.to_socket == b.inputs["Roughness"])
+        polish = times(ro, noise(0.55, 6, 0.35, 0.65, 1 - 0.45 * wear, 1.12, 0.8))
+        if wet > 0:
+            pud = noise(0.42, 5, 0.60 - 0.22 * wet, 0.64 - 0.22 * wet, 0, 1, 0.4)
+            q = nt.nodes.new("ShaderNodeMix")
+            q.data_type = "FLOAT"
+            L(pud, q.inputs["Factor"])
+            L(polish, q.inputs["A"])
+            q.inputs["B"].default_value = 0.045
+            L(q.outputs["Result"], b.inputs["Roughness"])
+            dk = nt.nodes.new("ShaderNodeMix")
+            dk.data_type, dk.blend_type = "RGBA", "MULTIPLY"
+            L(pud, dk.inputs["Factor"])
+            L(out.outputs["Result"], dk.inputs["A"])
+            dk.inputs["B"].default_value = (0.42, 0.42, 0.44, 1)
+            L(dk.outputs["Result"], b.inputs["Base Color"])
+            bp = next(n for n in nt.nodes if n.type == "BUMP")
+            inv = nt.nodes.new("ShaderNodeMath")
+            inv.operation = "MULTIPLY_ADD"
+            L(pud, inv.inputs[0])
+            inv.inputs[1].default_value, inv.inputs[2].default_value = -bump * 0.4, bump * 0.4
+            L(inv.outputs[0], bp.inputs["Strength"])
+        else:
+            L(polish, b.inputs["Roughness"])
+        return m
+
+    # ---- things that drive
+    def mover(self, name, start, end, park=False):
+        """a part of the set with its own place in the hall: build into it with the same functions, around its own zero point.
+        film.json "movers" sends it from start to end; before and after it is out of sight unless `park`"""
+        m = Set.__new__(Set)
+        m.root = bpy.data.objects.new(name, None)
+        bpy.context.scene.collection.objects.link(m.root)
+        m.root.parent = self.root
+        m.parts, m.objs, m.drop, m.movers, m.rng = {}, [], self.drop, {}, self.rng
+        m.way = np.array(start, float), np.array(end, float), park
+        m.root.location = start if park else (0, 0, -900)
+        self.movers[name] = m
+        return m
+
+    def drive(self, spec, t):
+        for name, m in self.movers.items():
+            a, b, park = m.way
+            m.root.location = tuple(a) if park else (0, 0, -900)
+            for e in spec.get("movers", []):
+                p = (t - fc.when(spec, e["at"])) / e["secs"]
+                if e["name"] == name and p >= 0:
+                    if p <= 1 or e.get("stay"):
+                        m.root.location = tuple(a + (b - a) * fc.ease(p, e.get("ease", "linear")))
+                    elif park:
+                        m.root.location = tuple(b)
+
     # ---- shapes, collected per material and written as one mesh at the end
     def add(self, mat, v, f, smooth=False):
         p = self.parts.setdefault((mat.name, smooth), [mat, [], []])
@@ -127,6 +231,9 @@ class Set:
             for j in range(n):
                 f.append((i * n + j, (i + 1) * n + j, (i + 1) * n + (j + 1) % n, i * n + (j + 1) % n))
         self.add(mat, v, f, True)
+
+    def floor(self, x0, x1, y0, y1, mat, z=0.0):
+        self.quad([(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)], mat)
 
     def quad(self, pts, mat):
         self.add(mat, pts, [tuple(range(len(pts)))])
@@ -168,7 +275,14 @@ class Set:
             o = bpy.data.objects.new(name, me)
             bpy.context.scene.collection.objects.link(o)
             o.parent = self.root
+            if mat.get("group"):
+                import sys
+                P = sys.modules.get("flap_plates") or sys.modules["__main__"]
+                o.lightgroup = P.group(mat["group"])
             self.objs.append(o)
+        for m in self.movers.values():
+            self.objs += m.done()
+        self.parts = {}
         return self.objs
 
 
