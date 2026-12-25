@@ -1,0 +1,13 @@
+{"theme":{"base":"night-airport",
+ "hall":{"set":"","ceiling":1.5,"light":0.02,"show":0.0,"place":{"drop":4.0,"time":"night","house":0.6}},
+ "lights":[{"name":"key","at":[-1.25,-1.2,0.95],"to":[0,0,0.05],"size":[0.8,0.12],"power":42,"color":[0.62,1.0,0.93]},
+           {"name":"warm","at":[1.35,-0.95,-0.35],"to":[0.1,0,0],"size":[0.14,0.14],"power":16,"color":[1.0,0.55,0.2]}],
+ "frame":{"color":[0.010,0.030,0.032],"rough":0.4},"box":{"color":[0.010,0.036,0.038]},"rail":{"color":[0.42,0.30,0.13],"rough":0.34,"metal":1.0}},
+ "duration":28.0,"vo_at":0.3,"board":{"cols":8,"rows":4,"title":""},
+ "rows":[{"row":1,"steps":[{"text":"NO","at":0,"how":"set","col":0}]},{"row":2,"steps":[{"text":"REPLY","at":0,"how":"set","col":0},{"text":"STOPPED","at":4.2}]}],
+ "views":{
+  "hall":{"at":[3.5,1.2],"across":20,"fov":50,"az":-12,"el":-6,"ap":10,"px":[540,800]},
+  "hook":{"at":[3.5,1.5],"across":11.5,"fov":46,"az":-26,"el":-13,"ap":12,"px":[540,850]},
+  "side":{"at":[3.5,1.5],"across":10.5,"fov":44,"az":30,"el":-8,"ap":14,"px":[540,790]},
+  "high":{"at":[3.5,1.6],"across":11,"fov":46,"az":-18,"el":16,"ap":14,"px":[540,700]}},
+ "shots":[{"view":"hall","from":0}]}
