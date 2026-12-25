@@ -198,9 +198,9 @@ def room(P):
     y0, y1, z0, z1 = WIN
     t = 0.24
     lx = LEFT_X - t / 2
-    box("left low", (lx, 0, z0 / 2), (t, 5.2, z0), low, 0)
-    box("left high", (lx, 0, (z1 + HIGH) / 2), (t, 5.2, HIGH - z1), up, 0)
-    box("left near", (lx, (-2.6 + y0) / 2, HIGH / 2), (t, y0 + 2.6, HIGH), up, 0)
+    box("left low", (lx, 0.45, z0 / 2), (t, 4.3, z0), low, 0)
+    box("left high", (lx, 0.45, (z1 + HIGH) / 2), (t, 4.3, HIGH - z1), up, 0)
+    box("left near", (lx, (-1.7 + y0) / 2, HIGH / 2), (t, y0 + 1.7, HIGH), up, 0)     # open behind the camera
     box("left far", (lx, (y1 + 2.6) / 2, HIGH / 2), (t, 2.6 - y1, HIGH), up, 0)
     fx = LEFT_X - 0.13
     for y in (y0 + 0.03, (y0 + y1) / 2, y1 - 0.03):
@@ -247,7 +247,7 @@ def toys(P):
 
 def build(spec):
     P = tp.Place()
-    P.floor("old_wooden_floor_01", size=2.6, wear=0.4)
+    P.floor("old_wooden_floor_01", size=1.7, wear=0.55)
     room(P)
     toys(P)
     P.model("vintage_day_bed", at=(1.28, 1.02, 0), turn=0, scale=0.80)
