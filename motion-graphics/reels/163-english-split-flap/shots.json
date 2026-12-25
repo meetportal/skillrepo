@@ -1,0 +1,92 @@
+[
+ {
+  "id": "0-hook",
+  "from": 0,
+  "to": 60,
+  "what": "NO REPLY; the tube dies"
+ },
+ {
+  "id": "1-rake",
+  "from": 60,
+  "to": 140,
+  "what": "replies stopped, one flap hangs"
+ },
+ {
+  "id": "2-hall",
+  "from": 140,
+  "to": 181,
+  "what": "somebody walks past"
+ },
+ {
+  "id": "3-right",
+  "from": 181,
+  "to": 248,
+  "what": "the copy is questioned"
+ },
+ {
+  "id": "4-above",
+  "from": 248,
+  "to": 299,
+  "what": "second suspect"
+ },
+ {
+  "id": "5-under",
+  "from": 299,
+  "to": 333,
+  "what": "the list is clean"
+ },
+ {
+  "id": "6-move",
+  "from": 333,
+  "to": 432,
+  "what": "round the board while the hall goes dark; one word is left"
+ },
+ {
+  "id": "7-tilt",
+  "from": 432,
+  "to": 484,
+  "what": "too much"
+ },
+ {
+  "id": "8-read",
+  "from": 484,
+  "to": 541,
+  "what": "split up"
+ },
+ {
+  "id": "9-rakeR",
+  "from": 541,
+  "to": 596,
+  "what": "own domain"
+ },
+ {
+  "id": "10-hall2",
+  "from": 596,
+  "to": 634,
+  "what": "first light"
+ },
+ {
+  "id": "11-macro",
+  "from": 634,
+  "to": 661,
+  "what": "one flap turns"
+ },
+ {
+  "id": "12-hero",
+  "from": 661,
+  "to": 701,
+  "what": "a reply"
+ },
+ {
+  "id": "13-offer",
+  "from": 701,
+  "to": 776,
+  "what": "start free, the address"
+ },
+ {
+  "id": "14-end",
+  "from": 776,
+  "to": 840,
+  "what": "pay once it works, the hall is awake"
+ }
+]

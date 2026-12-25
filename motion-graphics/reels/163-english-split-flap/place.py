@@ -176,10 +176,10 @@ def build(spec, tools):
         L(q.outputs[0], e.inputs[1])
         L(mix.outputs["Result"], e.inputs[0])
         S.quad([(-RAD - 0.2, y, SILL - 0.1), (RAD + 0.2, y, SILL - 0.1), (RAD + 0.2, y, SPRING + RAD + 0.2), (-RAD - 0.2, y, SPRING + RAD + 0.2)], m)
-    if P.get("time", "night") == "both" or grouped:
+    if grouped:
         glass("sky", (0.10, 0.42, 0.46), (0.02, 0.10, 0.14), P.get("sky", 0.55), "sky", Y1 + 0.52)
         # the second sheet only adds light, so both can be mixed later
-        glass("dawn", (1.0, 0.50, 0.20), (0.62, 0.55, 0.52), P.get("dawn", 3.0), "dawn", Y1 + 0.50)
+        glass("dawn", (1.0, 0.42, 0.12), (0.70, 0.46, 0.34), P.get("dawn", 1.3), "dawn", Y1 + 0.50)
         m = bpy.data.materials["dawn"]
         nt = m.node_tree
         tr, ad = nt.nodes.new("ShaderNodeBsdfTransparent"), nt.nodes.new("ShaderNodeAddShader")
@@ -191,7 +191,7 @@ def build(spec, tools):
     elif P.get("time", "night") == "night":
         glass("sky", (0.10, 0.42, 0.46), (0.02, 0.10, 0.14), P.get("sky", 0.55), "sky", Y1 + 0.52)
     else:
-        glass("dawn", (1.0, 0.50, 0.20), (0.62, 0.55, 0.52), P.get("dawn", 3.0), "dawn", Y1 + 0.52)
+        glass("dawn", (1.0, 0.42, 0.12), (0.70, 0.46, 0.34), P.get("dawn", 1.3), "dawn", Y1 + 0.52)
 
     # side walls: tiles below, plaster above, pilasters, doors
     for s in (-1, 1):
@@ -248,7 +248,7 @@ def build(spec, tools):
         v = [(x - 0.13, y - L2 - 0.05, z + tilt + 0.02), (x - 0.04, y - L2 - 0.05, z + tilt + 0.075), (x + 0.04, y - L2 - 0.05, z + tilt + 0.075), (x + 0.13, y - L2 - 0.05, z + tilt + 0.02)]
         w = [(p[0], y + L2 + 0.05, p[2] - 2 * tilt) for p in v]
         S.add(enamel, v + w, [(i, i + 1, i + 5, i + 4) for i in range(3)])
-    house = emit("house", (0.80, 1.0, 0.93), P.get("house", 9.0), "house")
+    house = emit("house", (0.80, 1.0, 0.93), P.get("house", 20.0), "house")
     bad = emit("tube", (0.72, 1.0, 0.92), P.get("tube", 9.0), "tube")
     fx, fy, fz = P.get("bad", [-2.15, 2.6, 6.35])
     for x in (-3.1, 3.1):
@@ -260,7 +260,7 @@ def build(spec, tools):
 
     # the ticket counter on the right: wood, brass grilles, the only warm lamp
     dx, y0, y1 = HALF - 0.75, 4.2, 10.6
-    desk = emit("desk", (1.0, 0.52, 0.18), P.get("desk", 7.0), "desk")
+    desk = emit("desk", (1.0, 0.52, 0.18), P.get("desk", 1.6), "desk")
     S.box((dx + 0.2, (y0 + y1) / 2, 0.55), (0.9, y1 - y0, 1.1), wood)
     S.box((dx + 0.1, (y0 + y1) / 2, 1.13), (1.2, y1 - y0 + 0.2, 0.07), wood)
     S.box((dx + 0.2, (y0 + y1) / 2, 3.35), (0.8, y1 - y0, 0.9), wood)
