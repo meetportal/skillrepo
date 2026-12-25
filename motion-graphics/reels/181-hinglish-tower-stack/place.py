@@ -181,6 +181,11 @@ def build(spec=None):
     lathe('chai', [(0, .070), (.0322, .070)], (-.275, .20, 0), M('chai', .15, colour=(.36, .17, .07)).m)
     # sky and sun
     w = bpy.data.worlds.new('sky'); bpy.context.scene.world = w; w.use_nodes = True; bg = w.node_tree.nodes['Background']; bg.inputs[0].default_value = (.50, .68, 1., 1); bg.inputs[1].default_value = 1.35
+    nt = w.node_tree; mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; g = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1.6, 1.6, 3.4); nz = nt.nodes.new('ShaderNodeTexNoise')
+    nz.inputs['Scale'].default_value = 1.7; nz.inputs['Detail'].default_value = 7; nz.inputs['Roughness'].default_value = .62; rp = nt.nodes.new('ShaderNodeValToRGB'); rp.color_ramp.elements[0].position = .46; rp.color_ramp.elements[1].position = .72
+    lp = nt.nodes.new('ShaderNodeLightPath'); bg2 = nt.nodes.new('ShaderNodeBackground'); bg2.name = 'seen'; bg2.inputs[1].default_value = 1.; mb = nt.nodes.new('ShaderNodeMixShader')
+    nt.links.new(g.outputs['Generated'], mp.inputs[0]); nt.links.new(mp.outputs[0], nz.inputs[0]); nt.links.new(nz.outputs[0], rp.inputs[0]); nt.links.new(rp.outputs[0], mx.inputs[0]); mx.inputs[6].default_value = (.20, .40, .80, 1); mx.inputs[7].default_value = (.95, .95, .97, 1)
+    nt.links.new(mx.outputs[2], bg2.inputs[0]); nt.links.new(lp.outputs['Is Camera Ray'], mb.inputs[0]); nt.links.new(bg.outputs[0], mb.inputs[1]); nt.links.new(bg2.outputs[0], mb.inputs[2]); nt.links.new(mb.outputs[0], nt.nodes['World Output'].inputs[0])      # clouds only where the camera sees them
     sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 9; sun.color = (1, .86, .66); sun.angle = math.radians(.53); so = link(bpy.data.objects.new('sun', sun)); aim(so, 60, 50)
     jaal('jaal')
     for n in ('back', 'left', 'right', 'front'): bpy.data.objects[n].visible_shadow = False   # the court is higher than it is wide: let the sun in

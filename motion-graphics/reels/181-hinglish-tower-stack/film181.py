@@ -89,7 +89,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True); place.build(); S = bpy.context
 c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.denoising_prefilter = 'ACCURATE'; c.max_bounces = 4; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.use_light_tree = False; c.transmission_bounces = 2; c.sample_clamp_indirect = 6; c.sample_clamp_direct = 0; c.caustics_reflective = c.caustics_refractive = False; c.blur_glossy = .5
 S.render.resolution_x, S.render.resolution_y, S.render.resolution_percentage = 1080, 1920, A.pct; S.render.threads_mode = 'FIXED'; S.render.threads = A.threads; S.render.use_persistent_data = True
 S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'; S.render.use_motion_blur = not A.noblur; S.render.motion_blur_shutter = .5; S.render.motion_blur_position = 'CENTER'
-S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_depth = '8'; S.render.fps = 30
+S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_depth = '16' if A.pct == 100 else '8'; S.render.image_settings.compression = 15; S.render.fps = 30
 OBJ = {}
 for tn, tk in T.items():
     for i, m in enumerate(tk.meta):
@@ -106,6 +106,8 @@ rc = bpy.data.curves.new('rope', 'CURVE'); rc.dimensions = '3D'; rc.bevel_depth 
 rk = place.lathe('ropering', [(0, 0)]*2+[(0, 0)], (0, 0, 0), rc.materials[0]) if 0 else None
 sun = bpy.data.objects['sun']; jl = bpy.data.objects['jaal']; bg = S.world.node_tree.nodes['Background']
 cd = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cd); S.collection.objects.link(cam); S.camera = cam; cd.sensor_fit = 'HORIZONTAL'; cd.sensor_width = 24; cd.clip_start = .004; cd.dof.use_dof = True; cd.dof.aperture_blades = 9; cam.rotation_mode = 'QUATERNION'
+for o in [*OBJ.values(), main, *mails]:                         # a mesh used twice is not baked into the world: persistent data would keep the first frame's shading when a block turns
+    t_ = bpy.data.objects.new('twin '+o.name, o.data); t_.location = (0, 0, -40); S.collection.objects.link(t_)
 card = place.box('shade', (0, 0, 0), (.62, .50, .004), place.M('card', .9).m, 0); card.visible_camera = card.visible_glossy = card.visible_diffuse = False
 def pose_all(s, t):
     v = T[s['take']].at(ttime(s, t)).copy(); f = s.get('over')

@@ -9,9 +9,11 @@ def face_up(q, az):
     eu, ev = fl*M[:, ua], M[:, va]; return ax, sg, max((0, 90, 180, 270), key=lambda d: float((math.cos(math.radians(d))*ev-math.sin(math.radians(d))*eu)@up))
 def PRINTS(tn, i, m):
     s = m['size']; out = []
-    if m['shape'] == 'bell': return [(B.print_text('POORI|LIST', 3.3, 2.4), 1, -1, 0, 3.05, 2.2, B.CREAM, -.92, -48 if tn == 'fall' else 0)]
+    if m['shape'] == 'bell': return [(B.print_text('POORI|LIST', 3.3, 2.4), 1, -1, 0, 3.05, 2.2, B.CREAM, -.92, -62 if tn == 'fall' else 0)]
     if m['id'] == 'BASE': return [(B.print_text('NAYA INBOX', 3, 1.1), 1, -1, 0, 2.9, 1.06, B.COL['blu']), (B.print_text('NAYA|INBOX', 1.3, 1.1), 0, -1, 0, 1.22, 1.03, B.COL['blu'])]
-    if m['shape'] == 'disc': return [(B.print_mark('rupee'), 2, g, 0, s[0]*.88, s[0]*.88, B.INK) for g in (1, -1)]
+    if m['shape'] == 'disc':
+        q = T[tn].x[-1, i, 3:]; ax, sg, _ = face_up(q, 2.5); M = Ro.from_quat(q).as_matrix(); up = np.array([0, 1, 0]); d_ = math.degrees(math.atan2(-float(sg*M[:, 0]@up), float(M[:, 1]@up)))
+        return [(B.print_mark('rupee'), 2, g, d_ if g == sg else 0, s[0]*.88, s[0]*.88, B.INK) for g in (1, -1)]
     if tn == 'fall' and i in WORD:
         ax, sg, d = face_up(T[tn].x[-1, i, 3:], WAZ); return [(B.print_text('SPAM'[WORD.index(i)], 1, 1), ax, sg, d, .96, .96, B.CREAM)]
     if m.get('text'):
@@ -57,14 +59,14 @@ INB = tuple(f'in{n}' for n in range(5))
 SHOTS = [
  dict(n='1 looming', a=0, take='fall', clock=[(0, 0), (9, 0)], over=hang(lambda t: 2.6-.9*sm(t/1.6), 3.4, .4, 24), rope=rope_on(), light=[L(NOON, at=(-1, -1, 6)), L(NOON, at=(.5, -1, 6))],
       cam=[(0, V(at=(0, 0, 12.2), across=15.5, az=34, el=33, lens=20, f=8, px=(540, 960), focus=(0, 0, 15))), (1, V(at=(0, 0, 12.4), across=13.6, az=24, el=31, lens=20, f=8, px=(540, 960), focus=(0, 0, 15)))]),
- dict(n='2 belly', a=1.52, take='fall', clock=[(0, 0), (9, 0)], over=hang(1.2, 3.0, .4, 8), rope=rope_on(), light=[L(NOON, az=-150, el=42, at=(-1.5, -1, 16)), L(NOON, az=-150, el=42, at=(.6, -1, 16))],
-      cam=[(0, V(at=(0, -1.7, 17.4), across=5.6, az=16, el=4, lens=75, f=8, px=(540, 800))), (1, V(at=(0, -1.7, 17.4), across=5.0, az=7, el=2, lens=75, f=8, px=(540, 800)))]),
+ dict(n='2 belly', a=1.52, take='fall', clock=[(0, 0), (9, 0)], over=hang(1.2, 1.1, .4, 8), rope=rope_on(), light=[L(NOON, az=-150, el=42, at=(-1.5, -1, 16)), L(NOON, az=-150, el=42, at=(.6, -1, 16))],
+      cam=[(0, V(at=(0, -1.7, 17.4), across=6.3, az=16, el=4, lens=75, f=8, px=(540, 800))), (1, V(at=(0, -1.7, 17.4), across=5.5, az=7, el=2, lens=75, f=8, px=(540, 800)))]),
  dict(n='3 under', a=3.22, take='fall', clock=[(0, 0), (9, 0)], over=hang(lambda t: 1.7-1.5*sm((t-3.2)/.95), 1.6), rope=rope_on(), light=[L(NOON, at=(1, 0, 3)), L(NOON, at=(0, 0, 5))],
       cam=[(0, V(at=(0, 0, 9.0), across=8.6, az=14, el=-47, lens=20, f=8, px=(540, 820))), (1, V(at=(0, 0, 9.2), across=8.0, az=6, el=-48, lens=20, f=8, px=(540, 820)))]),
  dict(n='4 naya inbox', a=4.18, take='fall', clock=[(0, 0), (9, 0)], over=hang(.0, .8), light=[L(NOON, at=(0, -.6, .6))],
       cam=[(0, V(at=(0, -.65, .75), across=4.6, az=66, el=8, lens=50, f=7, px=(540, 1010))), (1, V(at=(0, -.65, 1.0), across=5.0, az=52, el=6, lens=50, f=7, px=(540, 1010)))]),
  dict(n='5 hit', a=6.28, take='fall', clock=[(6.28, .045), (6.40, .055), (w(17)-.01, HIT-.004), (w(17)+.10, HIT+.018), (7.1, .46), (7.75, .76)], shake=1., light=[L(NOON, at=(0, -1, 8))],
-      cam=[(0, V(at=(.3, 0, 11.4), across=9.4, az=38, el=8, lens=36, f=5.6)), (1, V(at=(.3, 0, 10.6), across=8.6, az=32, el=6, lens=36, f=5.6))]),
+      cam=[(0, V(at=(.1, 0, 14.2), across=7.6, az=13, el=-13, lens=32, f=6.3, px=(540, 940))), (1, V(at=(.1, 0, 13.4), across=6.9, az=8, el=-10, lens=32, f=6.3, px=(540, 940)))]),
  dict(n='6 burst', a=7.72, take='fall', clock=[(7.72, .745), (8.27, .905), (w(23), 1.0778), (9.3, 1.29), (9.75, 1.62), (10.6, 2.6)], shake=.9, light=[L(NOON, at=(WC[0], WC[1], .5))],
       cam=[(0, V(at=(0, 0, 6.5), across=11, az=48, el=3, lens=30, f=8)), (.42, V(at=(WC[0]*.5, WC[1]*.5, 3.0), across=12.5, az=24, el=30, lens=32, f=8)), (.74, V(at=WC, across=6.6, az=4, el=54, lens=38, f=8, px=(540, 760))), (1, V(at=WC, across=5.5, az=WAZ, el=56, lens=40, f=8, px=(540, 760)))]),
  dict(n='7 aaj', a=10.62, take='days', clock=[(10.62, order[0]-.24), (w(27)-.02, order[0]+.02), (12.82, order[0]+.09)], light=[L(MORN, at=(-6.5, -3.5, 0)), L(MORN, at=(-3.2, -1.6, .5))], hide=tuple(m['id'] for m in T['days'].meta if m['id'] != 't0.0.0'),
@@ -80,7 +82,7 @@ SHOTS = [
  dict(n='12 inbox', a=19.78, take='hold', clock=[(19.78, 2.98), (w(43), 3.24), (21.4, 4.6)], shake=.5, light=[L(GOLD, az=-140, at=(-.6, -1.9, 6)), L(GOLD, az=-140, at=(.3, -1.9, 6))],
       cam=[(0, V(at=(0, -1.9, 6.4), across=7.2, az=20, el=13, lens=55, f=9, px=(540, 860))), (1, V(at=(0, -1.9, 6.3), across=6.3, az=8, el=9, lens=55, f=9, px=(540, 860)))]),
  dict(n='13 khud', a=21.36, take='build', clock=[(21.36, .95), (21.55, .80), (22.40, .055), (22.55, .04), (24.2, 0.)], mail=True, light=[L(GOLD, az=-135, at=(-2.2, -.5, 1)), L(GOLD, az=-135, at=(.6, -.5, 1))],
-      cam=[(0, V(at=(-.6, -.3, .9), across=8.6, az=-42, el=19, lens=30, f=9, px=(540, 860))), (.36, V(at=(0, -.4, 1.2), across=6.5, az=-20, el=9, lens=32, f=9, px=(540, 860))), (1, V(at=(0, -.5, 1.5), across=6.0, az=9, el=5, lens=34, f=9, px=(540, 860)))]),
+      cam=[(0, V(at=(-.8, -.3, 1.5), across=9.2, az=-52, el=3.5, lens=24, f=8, px=(540, 900))), (.36, V(at=(0, -.4, 1.6), across=6.9, az=-31, el=2.5, lens=25, f=8, px=(540, 860))), (1, V(at=(0, -.5, 1.75), across=5.9, az=-9, el=4, lens=28, f=8, px=(540, 840)))]),
  dict(n='14 offer', a=24.12, take='offer', clock=[(24.12, 0), (28.7, 4.58)], shake=.35, light=[L(GOLD, az=-146, el=36, at=(-3.6, -1, 4)), L(GOLD, az=-136, el=30, at=(3.0, -1, 4))], light_linear=True,
       cam=[(0, V(at=(0, .5, 7.6), across=7.9, az=-17, el=5, lens=40, f=11, px=(540, 760), focus=(0, 0, 6))), (.64, V(at=(0, -.6, 3.0), across=6.95, az=-5, el=7, lens=40, f=11, px=(540, 742), focus=(0, -1.2, 4))), (1, V(at=(0, -.6, 2.75), across=6.6, az=2.5, el=8, lens=40, f=11, px=(540, 742), focus=(0, -1.2, 4)))]),
 ]
