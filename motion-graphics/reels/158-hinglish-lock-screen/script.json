@@ -1,0 +1,100 @@
+{
+ "title": "Lock screen, filmed on a desk (Hinglish)",
+ "language": "hinglish",
+ "voice_id": "iP95p4xoKVk53GoZ742B",
+ "voice_name": "Chris (ElevenLabs premade), directed towards an Indian accent",
+ "model_id": "eleven_v3",
+ "voice_settings": {
+  "stability": 0.5
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Subah=सुबह ke=के nau=नौ baje.=बजे. Aapne=आपने badi=बड़ी campaign bhej=भेज di.=दी.",
+   "gap_after": 0.699,
+   "pin": 1,
+   "take": 1
+  },
+  {
+   "text": "Ek=एक reply. Badhiya.=बढ़िया.",
+   "gap_after": 1.161,
+   "pin": 2,
+   "take": 2
+  },
+  {
+   "text": "Phir...=फिर... delivery failed. Upar=ऊपर se,=से, spam.",
+   "gap_after": 0.52,
+   "pin": 2,
+   "take": 2
+  },
+  {
+   "text": "Aur=और phir=फिर woh,=वो, jo=जो koi=कोई nahi=नहीं batata.=बताता.",
+   "gap_after": 1.096,
+   "pin": 2,
+   "take": 2
+  },
+  {
+   "text": "Aapka=आपका invoice. Woh=वो bhi=भी spam mein.=में.",
+   "gap_after": 0.951,
+   "pin": 3,
+   "take": 3
+  },
+  {
+   "text": "Kyunki=क्योंकि sab=सब kuch=कुछ main=मेन domain se=से gaya=गया tha.=था.",
+   "gap_after": 0.678,
+   "pin": 1,
+   "take": 1
+  },
+  {
+   "text": "Chalo.=चलो. Wahi=वही din,=दिन, phir=फिर se.=से.",
+   "gap_after": 0.896,
+   "pin": 1,
+   "take": 1
+  },
+  {
+   "text": "Cold email ke=के liye=लिए alag=अलग domains. Pehle=पहले warm-up, phir=फिर aaram=आराम se=से sending.",
+   "gap_after": 0.904,
+   "pin": 3,
+   "take": 3,
+   "waits": {
+    "6": 0.62
+   }
+  },
+  {
+   "text": "Reply. Reply. Thursday ko=को baat=बात karein?=करें?",
+   "gap_after": 0.51,
+   "pin": 1,
+   "take": 1,
+   "waits": {
+    "1": 0.62,
+    "2": 0.42
+   }
+  },
+  {
+   "text": "Aur=और invoice? Paid.",
+   "gap_after": 0.252,
+   "pin": 1,
+   "take": 1
+  },
+  {
+   "text": "Yeh=ये sab=सब Mailinfra=Mail_Infra set karta=करता hai.=है.",
+   "gap_after": 0.129,
+   "pin": 1,
+   "take": 1
+  },
+  {
+   "text": "Free mein=में start karo,=करो, mailinfra.co=mailinfra_dot_co par.=पर.",
+   "gap_after": 0.1,
+   "pin": 3,
+   "take": 3,
+   "tempo": 1.1
+  },
+  {
+   "text": "Paise=पैसे tab,=तब, jab=जब kaam=काम kare.=करे.",
+   "gap_after": 0.0,
+   "pin": 3,
+   "take": 3
+  }
+ ],
+ "tag": "[Indian accent]"
+}

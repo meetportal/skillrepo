@@ -1,96 +1,134 @@
 ---
 name: motion-lock-screen
-description: Make voiced phone lock screen reels (1080x1920, 30 fps) in Remotion with no footage, for any topic. The whole frame is a generic phone lock screen: a big clock written in words, a soft gradient wallpaper that moves from morning to evening, and glassy notification cards that stack up as the day runs. The bad day piles up bounces and spam until a red "Domain blocked" banner slams on a red stack, a swipe rewinds the same day, and the replay fills the screen with replies. Use for "a day in the life" stories, before and after timelines, alert fatigue, and any message where the system talks instead of a person, in English or Hinglish.
+description: Make voiced reels of a phone lying on a desk that look filmed (1080x1920, 30 fps), for any topic. A physically lit phone with smudged glass sits on photo-scanned oak next to a coffee; ordinary notifications arrive, it buzzes on the wood, goes to sleep, and the light in the room tells the time of day. The bad day fills with bounces, the light runs backwards to nine in the morning, and the same day goes well. Blender renders the room, Remotion the screen, a compositor puts one on the other in linear light. Use for "a day in the life" stories, before and after timelines, alert fatigue, and any message where the phone talks instead of a person, in English or Hinglish.
 ---
 
 # motion-lock-screen
 
-> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+> **This skill sets the look, the motion and the sound.** `motion-brief`, `motion-voice` and `motion-review` apply as usual, and so do the safe zones, brand spelling, no-end-card and call-to-action rules in `motion-build`. Where they disagree on digits, captions, light, grain or music, this file wins.
 
-The lock screen is the viewer's own phone, so the story is told by what the phone says to them. The clock is the timeline, each notification is one event the voice names, the colour of the stack is the mood, and the rewind is the turn from problem to fix. New ideas need new notifications and a new banner; the wallpaper, clock, cards, banner and swipe stay.
+**Film the phone, do not draw the screen.** A lock screen that fills the frame is a design mock-up, however well it is made: everyone has the real thing in their pocket and knows it has an edge, a reflection, a thumb smear, and that it moves on the table when it buzzes. So the phone is an object in a room, and the reel is what a second phone would have recorded.
 
-Starter: `studio/src/v4/starter-lock-screen/` (composition `LockScreen`, sample English script in its `script.json`, placeholder word timings in `studio/public/vo/starter-lock-screen/words.json`). Start a reel with `python3 tools/new_reel.py --from lock-screen --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README. Preview a script before voicing it with `python3 tools/sample_words.py reels/<id>/script.json --out studio/public/vo/<id>/words.json`.
+Example: `reels/157-english-lock-screen/` (43 s, on the shortened voice-over of reel 69). Compare it with `reel69`, the best drawn version of the same script, to see what this skill is for.
 
-Example reel: `reels/36-english-lock-screen/` (code in `studio/src/v4/reel36`), voiced from the starter's sample script. The decisive event, the "Domain blocked" slam, lands at frame 323.
+## How it works
 
-## Design system
-
-| Token | Value | Use |
+| Layer | Made by | Changes cost |
 |---|---|---|
-| Wallpaper | `SKIES`, four gradient stops from morning peach to noon blue to afternoon amber to evening violet, blurred blobs, a sun glow, grain | the whole background; `day` from 0 to 1 picks the sky |
-| Alarm | `RED` `#E8384A` to `RED_DEEP` `#9E1426` radial wash | `alarm` 0 to 1 on the wallpaper when things go wrong |
-| Glass | `GLASS` `rgba(24,22,44,0.42)` with a 34 px backdrop blur and a 2 px light edge | every notification card |
-| Tones | `send` blue, `reply` green, `bounce` amber, `spam` red, `good` green check, `brand` Mail Infra icon on blue | the app icon square and the card tint |
-| Text | `WHITE` | clock, cards, banner |
+| Room, phone body, glass, reflections, sunlight | `tools/phone_scene.py` (Blender, one plate every 12 to 30 frames) | hours |
+| What the phone shows | `studio/src/v4/kits/phone-real.tsx`, drawn from data | minutes |
+| Screen on glass, glow on the desk, buzz, focus, exposure, noise, captions | `tools/phone_comp.py` | minutes |
+| Buzz, side key, quiet room | `tools/phone_sound.py`, cued from the picture | seconds |
 
-- Type: Poppins throughout. Clock Bold at up to 230 px, fitted to the word length (`Clock` sizes it), date SemiBold 50 px, card title Bold 58 px, card body Medium 40 px, app name and "now" SemiBold 32 px (decoration only), banner title ExtraBold 76 px and body 46 px.
-- The clock is written in words ("Nine a.m.", "Noon", "Evening"): no digits on screen. Weekday only, never a date with numbers.
-- Motion: a new card drops in from 70 px above with a back-out over 14 frames and pushes the others down with expo-out over 12 frames; cards past the fourth compress into a pile behind it; the clock rolls the new word up from below in 10 frames (down when `back` is set); the banner slams from 155 percent in 7 frames with a 16 px shake and a red edge flash; a swipe clears the stack downward in 13 frames; the camera (`screenCam`) eases between framings over 26 frames, at most 1.06 with a degree of tilt.
+The screen is never in the Blender render: there it is black glass. It is added afterwards in linear light, so reflections and smears stay on top of it, and words, timing and notifications can change without rendering the room again. **Settle cameras, light and props on the check sheet before the plates; leave the words for later.** Plates are made coarse to fine: once every shot has its first, last and glow plate, `finish` gives a complete film, and every further plate makes it better. The frames between are moved to the right place, not faded: the desk by its height, the reflection by its depth below the glass.
 
-## Layout
+```bash
+tools/phone.sh setup                                   # once: Blender and the CC0 scans
+tools/phone.sh new    <id>                             # start from reel 157
+tools/phone.sh screen <id> src/v4/reel<NN>/entry.tsx PhoneScreen<NN>
+tools/phone.sh check  <id>                             # one small finished picture per shot
+tools/phone.sh plates <id>                             # the long step; carries on after an interruption
+tools/phone.sh finish <id> <name> <cover s>            # comp, sound, export
+tools/phone.sh light  <video> <mix> <out.mp4>          # only a small file to share, no master
+```
 
-Screen coordinates, no world: status bar and punch hole on top (decoration), padlock at `y` 232, date and clock from `y` 292 to about 620, the stack from `y` 680 with four open slots of 200 px plus 20 px gaps, ending near 1560, with the pile peeking to about 1610. Cards run `x` 80 to 1000 so a 1.06 camera never crops them. The banner sits at `y` 660, `x` 80 to 1000, on top of the first card. Flashlight and camera buttons and the home bar sit below 1700 and carry no meaning.
+To use a voice-over again in a shorter cut: `tools/voice_cut.py <from id> <to id> cut.json` keeps the spans you name and moves the word timings along.
 
-## Components (`studio/src/v4/kits/lock-screen.tsx`)
+## One file per reel
 
-| Component | Props | For |
-|---|---|---|
-| `Wallpaper` | `f`, `day` (0 to 1), `alarm` (0 to 1) | the sky, sun, blobs, red alarm wash, grain; it bleeds 120 px past every edge |
-| `track` | `f`, `keys` (`[frame, value][]`) | eased keyframes for `day`, `alarm` or anything else |
-| `StatusBar` | `battery` | signal and a battery that drains through the day |
-| `Padlock` | `y` | the lock glyph |
-| `Clock` | `f`, `times` (`{at, text, back}`), `date`, `y`, `max` | the rolling clock in words |
-| `NotificationStack` | `f`, `notes` (`{at, tone, title, body, app, time}`), `top`, `x`, `w`, `open`, `clearAt` (frames), `redAt`, `redUntil` | the stack: pushes, piles, clears, turns red |
-| `NoteCard` | `note`, `red`, `w`, `h` | a single card, for a still or a custom layout |
-| `AlertBanner` | `f`, `at`, `title`, `body`, `y`, `color`, `icon`, `outAt` | the big slam on top of the stack |
-| `Flash` | `f`, `at`, `color`, `dur`, `max` | edge flash with the slam |
-| `Swipe` | `f`, `at`, `from`, `to`, `dur` | a touch dot and trail that clears the stack |
-| `BottomBar` | `f` | flashlight, camera, home bar |
-| `screenCam`, `Shake` | `f`, `shots` (`{at, s, x, y, r}`); `f`, `at`, `amount`, `len` | camera transform for the screen layer (origin `0 0`), the hit |
+`reels/<id>/film.py` holds everything, keyed to spoken words with `w(i)`:
 
-## Scene grammar
+- `LIGHTS`: moments of the day. `sun` (energy, azimuth, elevation, colour), `room`, `lamp`, `glare` (the window as the glass sees it).
+- `SHOTS`: camera keys `(frame, eye, target, roll, lens)`, where the phone lies, what else is on the desk, how much the hand shakes.
+- `SCREEN`: per shot the clock, the battery and what the phone receives. The buzz, its sound and the wake of the screen all come from these entries.
+- `LOOKS`: exposure, how much the camera reacts to the screen, noise. `CAPTIONS`: which words, until when.
 
-| Scene | Job | Screen | Timing |
-|---|---|---|---|
-| Hook | the time and the setup | clock already at the first time, two cards already there that state the risky setup, camera settles from 1.16 | first word |
-| Rising | things start | the send card, then good news (replies) | each card on its word |
-| Trouble | the causes | amber bounce cards, then red spam cards, the clock jumps an hour on each sentence, the wallpaper drifts toward evening, `alarm` rises | cards on the cause words |
-| Decisive | the root problem | `AlertBanner` slams, the whole stack turns red, shake and flash, camera pushes to 1.06 | on the naming word ("blocked") |
-| Rewind | the turn | `Swipe` down clears stack and banner, the clock rolls back with `back: true`, the sky returns to morning | on "same day" or "again" |
-| Fix | the solution | a brand card, then one green check card per fix | each card on its word |
-| Payoff | the result | a run of reply cards every 5 frames fills all four slots, evening sky, calm | on the result line, then hold 25 to 40 frames |
-| End card | CTA | `EndCard reveal="dissolve" top={420}` | at the URL word |
+## The phone tells the truth
 
-## Writing a script for this style
+What gave the drawn version away, and what to do instead:
 
-- 35 to 45 words told as a day: a start time, a few events, an evening, then "same day" and the fix.
-- Name the times in words the clock can show ("Nine A.M.", "By evening"). Never say a number the screen would need to show.
-- Card titles at most 18 characters (Marked as spam, Delivery failed), bodies at most 24.
-- One banner, at most 16 characters ("Domain blocked", "Account paused").
+| Looks generated | Looks real |
+|---|---|
+| the clock says "Nine" in a serif | `9:00`. Digits are allowed on this phone for the clock and the time stamps, nowhere else |
+| every alert is about the campaign | one ordinary thing per shot: Mum, the standup. The same ones come back at the same time on the second day |
+| red and green cards the size of a headline | every card is the same pale grey. The app icon and the words carry the news |
+| a Send button, a verdict banner, a progress bar | only what an app can really put on a lock screen: icon, title, one or two lines, a time |
+| a card that says "Your invoice: in spam" | the client writes it: "hey, never got the invoice?" then "oh wait. it's in my spam" |
+| "now" on everything | `now`, `12m ago`, `2h ago`, and the battery runs down through the day |
+| a gradient or a rendered landscape that changes colour with the plot | one ordinary holiday photo that never changes |
+| the clock rolls, words slide up | digits change. A card drops in 8 frames and pushes the others down |
 
-## Variations
+Titles stay under 24 characters, one-line bodies under 34. Product messages carry the product's name as the title, the way app messages do.
 
-- A week instead of a day: the clock shows weekday names and the date line shows "This week".
-- A night shift: start in the evening sky and run toward morning for a "while you sleep" story.
-- A good-news-only version: one run, the stack fills with replies and the banner is a green "Meeting booked".
-- A split replay: keep the red stack dimmed at the bottom and play the fix in the top slots.
-- Topics that fit: deliverability, alert fatigue, onboarding day one, a launch day, any timeline.
+## The light tells the story
+
+- The room is the clock: low warm sun at nine, higher at ten, flat cloud when things go wrong, blue dusk and one lamp at five. Two shots with the same light should be the same hour.
+- Props keep time as well: a croissant and a full mug in the morning, glasses and half a cup at noon, a nearly empty one in the evening.
+- The turn is physical: the camera is locked off, the sun runs back across the desk, the clock counts down, the cards leave in reverse.
+- Let it be dark. The phone going to sleep and lying there black, with only the window in the glass, is the strongest pause in the reel.
+
+## Camera
+
+- A phone filming a phone: a 50 mm view from 17 to 26 cm above the glass, 20 to 30 degrees off vertical, a few degrees of roll. Never square to the frame.
+- The hand is always there (`shake=1`), except on the time-lapse, which is a tripod.
+- One slow push per shot. Cut on the first word of a phrase, and change the side the camera leans from, the light, or the distance at every cut.
+- Distances: wide (phone about half the frame, once at the start and once at the end), working (cards about 750 px), close (cards about 950 px) for the two or three messages that matter.
+- Captions are white words with a soft shadow, a phrase at a time, no box and no word-by-word highlight. They stay still while the phone moves, which is what tells them apart from the screen.
 
 ## Sound
 
-`11-click` as the screen wakes, `05-send` for the campaign, `09-ding` for each reply, `10-error` for each bounce, `10-spam` for each spam card, `14-hit` plus `09-buzzer` for the banner slam, `14-suck` for the rewind, `05-pop` for the brand card, `10-green` for each fix card, a run of soft `09-ding` and `10-chime` for the reply flood, `14-whoosh` and `05-sting` on the end card.
+Only what the desk would hear: the motor on the wood (hard for bad news, soft for the rest), the side key when it sleeps, the note, a quiet room about 24 dB under the voice, the voice. No music, no chimes, no whooshes. The rewind is the same buzz played backwards.
+
+- `tools/phone_sound.py` makes all of it. With an ElevenLabs key, first run `python3 tools/sfx_gen.py tools/sfx_phone.json --out out/phone/sounds`: it then cuts the buzzes from those takes, to the two pulses the picture shows, 11 frames apart, no two in a row alike. Without a key it synthesises them, as in the example. For an ad, use takes from a paid plan.
+- The room is a morning or an evening, like the light, and changes on the cut.
+- The opening buzz is as loud as the voice: it is the hook.
+- The voice belongs in the same room. The owner reading the script into a phone at arm's length beats any generated voice.
+
+### Another language on the same picture
+
+`reels/158-hinglish-lock-screen/film.py` is reel 157 in Hinglish: it takes shots, light and plates from 77 and replaces the words, the messages and the note. Write each line to fit its shot, then `tools/voice.py gen`, `tools/voice_fit.py <script.json> 157-english-lock-screen` (starts every line where the picture expects it, at most 10 percent faster) and `tools/voice.py build`. The messages people send are in the language they would really use; system alerts stay in English. An American voice reading Hindi is as fake as a drawn phone: use one from the Hinglish list in `motion-voice`. Reel 158 comes with its script and word timings but no voice file: voice it before `finish`.
+
+### A shorter cut for Instagram
+
+A finished reel can be cut from 43 to under 30 seconds without a new plate. `Shot.clip(first, last, start, speed)` takes a piece of a finished shot into another edit; `PLATES` in the film names the reel whose plates it uses.
+
+- Shorten by leaving words out, not by speaking faster. Native Hindi voices say about 11 characters a second, so 30 seconds hold about 56 words. First to go: what the phone already shows (the hour, "delivery failed").
+- The first frame carries a two line hook (`TITLES`) in words from the script, under a stack of at most three cards.
+- Captions 72 px, at y 1370, never wider than 840 px: Instagram puts its buttons right of x 960 and the name and caption under y 1560.
+- For an Indian audience everyone on the phone has an Indian name and writes Hinglish. System alerts stay in English.
+
+## Ending
+
+A sticky note on the sleeping phone, written by `tools/hand_note.py` from `STICKY` in `film.py`: the call to action as someone would leave it for themselves. Every letter is bent and placed differently, so no two are the same. It appears on a cut, already there. Nobody's hand is needed, and none should be shown: a rendered hand undoes everything else.
+
+## Rules learned while making reel 157
+
+- Work out where the sun is mirrored in the glass: a white dot on the clock looks like a fault. Turn the sun until it falls beside the phone.
+- A sticky note in full sun clips to a plastic yellow. Its paper is duller than you think.
+- Dust, thumb prints and a smear only show where something bright is reflected. Without the window (`glare`) in one corner the glass looks like plastic.
+- The picture of the screen needs a black border of about 2 mm inside the glass, or it looks pasted on.
+- A buzz is a blur of a fifth of a millimetre. Averaging three positions reads as a double exposure; six read as a buzz.
+- Scanned props have their own idea of where the ground is: check the height of each new one, spectacles sink.
+- Nothing may lie under or across the phone.
+- The camera reacts: when the screen lights a dark room, the exposure drops a little and comes back slowly.
+- It is a rendered scene. Never call it real footage, and never write a caption that says so.
+
+## Make it yours
+
+- One real photo as the wallpaper (`studio/public/phone/`) and the owner's own voice, recorded on a phone, do more than any setting.
+- Other days: a launch day, a night shift, a week of Mondays. Other surfaces: a bedside table, a kitchen counter, a car seat. Change the scan in `desk()`, the props in `stage`, and the light.
+- Good news only: one run, ending on the message that pays.
 
 ## Checks
 
-- No digits anywhere: clock words, weekday only, "now" for every time stamp.
-- Cards and banner stay inside `x` 60 to 1020 in every camera shot (keep the camera at or under 1.06 and the stack 920 wide).
-- The camera focus `y` keeps the wallpaper edges out of frame: at scale `s`, use `y` between `960 / s` and `1920 - 960 / s` plus the 120 px bleed.
-- Every card says what the voice says at that moment; one card per spoken event, extra cards only inside a flurry.
-- The last card lands and holds at least 20 frames before the end card dissolves.
+- [ ] cover the captions: does the phone still tell the story?
+- [ ] every message is one a real app or person would send, at a time that fits the clock
+- [ ] cards are readable at 360 px wide, and the ones that matter are inside x 70 to 1010, y 270 to 1300
+- [ ] frame by frame at the first buzz, at the sleep, at the start and end of the rewind
+- [ ] nothing sinks into the desk, floats above it or runs under the phone
+- [ ] no two neighbouring shots share angle, light and distance
+- [ ] sound follows picture: a buzz for every card that arrives awake, none for those already there
 
-## Pitfalls
+## The drawn version
 
-- Cards with the same `at` sit on the same slot; give pre-existing cards negative `at` values a few frames apart.
-- `clearAt` only clears cards whose `at` is before it, so the second run needs no extra setup; a card that should survive a clear must start after it.
-- `redAt` tints every visible card, including replies, which is the point; set `redUntil` past the clear so the second run starts clean.
-- The clock roll is cut off by its own box: a long word at a large `max` overflows sideways, so keep clock words under eleven characters.
+`kits/lock-screen.tsx`, `starter-lock-screen` and reel 36 are the first version of this style, and `kits/lock-screen-pro.tsx` with reel 69 the second. Both draw the screen edge to edge in Remotion. Keep them for a quick social cut when there is no time for plates (`tools/new_reel.py --from 69`; its wallpaper is a shader, which needs `GL=angle-egl` in `tools/build.sh` on machines where the default reports "webgl2 is required"). Do not start anything new from the starter: it still carries Poppins, blurred gradients and an end card, which `motion-build` rules out.

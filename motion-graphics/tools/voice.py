@@ -10,7 +10,7 @@ import time
 import urllib.error
 import urllib.request
 
-WORKERS = 5
+WORKERS = int(os.environ.get("VOICE_WORKERS", 5))
 API = "https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps?output_format=mp3_44100_128"
 RATE = 48000
 
@@ -38,6 +38,10 @@ def spoken(text: str) -> str:
 
 def request(key: str, script: dict, text: str, prev: str, nxt: str, seed: int) -> dict:
     body = {"text": text, "model_id": script.get("model_id", "eleven_v4"), "voice_settings": script.get("voice_settings", {}), "seed": seed}
+    if script.get("tag"):  # an audio tag of eleven_v3, for example "[Indian accent]": spoken by nobody, so it is cut from the alignment below
+        body["text"] = f"{script['tag']} {text}"
+    if body["model_id"].startswith("eleven_v3"):  # takes no context
+        prev = nxt = ""
     if prev:
         body["previous_text"] = prev
     if nxt:
@@ -70,6 +74,9 @@ def generate(args, root: pathlib.Path) -> None:
         prev = " ".join(spoken(l["text"]) for l in lines[max(0, i - 2):i])
         nxt = spoken(lines[i + 1]["text"]) if i + 1 < len(lines) else ""
         result = request(key, script, text, prev, nxt, 1000 + 17 * i + k)
+        lead = len(script["tag"]) + 1 if script.get("tag") else 0
+        if lead and "".join(result["alignment"]["characters"]).startswith(script["tag"]):
+            result["alignment"] = {key: value[lead:] for key, value in result["alignment"].items()}
         (args.out / f"line{i:02d}_take{k}.mp3").write_bytes(base64.b64decode(result["audio_base64"]))
         (args.out / f"line{i:02d}_take{k}.json").write_text(json.dumps({"text": text, "alignment": result["alignment"]}))
 
@@ -107,20 +114,26 @@ def build(args) -> None:
         a, b = edges(mp3)
         alignment = json.loads((folder / f"line{i:02d}_take{take}.json").read_text())["alignment"]
         starts, ends = alignment["character_start_times_seconds"], alignment["character_end_times_seconds"]
-        pos = 0
-        for token in tokens_of(line["text"]):
+        pace = line.get("tempo", 1.0)  # above 1 is faster; the pitch stays
+        waits = {int(n): s for n, s in line.get("waits", {}).items()}  # {"4": 0.5}: half a second of silence before the fifth word
+        pos, begin = 0, a
+        for n, token in enumerate(tokens_of(line["text"])):
             j = pos + len(token["say"])
-            words.append({"text": token["text"], "start": round(cursor + starts[pos] - a, 3), "end": round(cursor + ends[j - 1] - a, 3), "line": i})
+            if n in waits:
+                middle = (ends[pos - 2] + starts[pos]) / 2
+                pieces.append((mp3, begin, middle, pace, waits[n]))
+                begin, cursor = middle, cursor + waits[n]
+            words.append({"text": token["text"], "start": round(cursor + (starts[pos] - a) / pace, 3), "end": round(cursor + (ends[j - 1] - a) / pace, 3), "line": i})
             pos = j + 1
-        pieces.append((mp3, a, b))
         gap = line.get("gap_after", 0.22)
-        report.append({"line": i, "take": take, "start": round(cursor, 3), "length": round(b - a, 3), "gap_after": gap})
-        cursor += (b - a) + gap
+        pieces.append((mp3, begin, b, pace, gap))
+        report.append({"line": i, "take": take, "start": round(cursor, 3), "length": round((b - a) / pace + sum(waits.values()), 3), "gap_after": gap})
+        cursor += (b - a) / pace + gap
     inputs, chains = [], []
-    for k, (mp3, a, b) in enumerate(pieces):
+    for k, (mp3, a, b, pace, gap) in enumerate(pieces):
         inputs += ["-i", str(mp3)]
-        gap = script["lines"][k].get("gap_after", 0.22)
-        chains.append(f"[{k}:a]aresample={RATE},aformat=channel_layouts=mono,atrim={a}:{b},asetpts=N/SR/TB,afade=t=in:d=0.015,afade=t=out:st={b - a - 0.03}:d=0.03,apad=pad_dur={gap}[p{k}]")
+        speed = f"atempo={pace}," if pace != 1 else ""
+        chains.append(f"[{k}:a]aresample={RATE},aformat=channel_layouts=mono,atrim={a}:{b},asetpts=N/SR/TB,{speed}afade=t=in:d=0.015,afade=t=out:st={(b - a) / pace - 0.03}:d=0.03,apad=pad_dur={gap}[p{k}]")
     concat = "".join(f"[p{k}]" for k in range(len(pieces))) + f"concat=n={len(pieces)}:v=0:a=1[out]"
     subprocess.run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(chains + [concat]), "-map", "[out]", "-c:a", "pcm_s24le", str(folder / "vo.wav")], check=True)
     (folder / "words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1))

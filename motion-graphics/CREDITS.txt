@@ -27,3 +27,7 @@ FONTS AND ICONS
 
 ATTRIBUTION REQUIRED IN THE POST DESCRIPTION
 - none
+
+PHOTO SCANS (reels 157 and 158, all CC0 1.0, fetched by tools/phone_assets.py, not in the repo)
+- white_oak_veneer, lythwood_room, round_spectacles, potted_plant_04, croissant, Poly Haven, https://polyhaven.com
+- the wallpaper studio/public/phone/lake.jpg is a crop of the lakeside HDRI, Poly Haven, CC0 1.0

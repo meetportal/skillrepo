@@ -37,7 +37,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-vital-signs/SKILL.md` | skill 31: a patient monitor where the ECG speeds up, alarms pop, it flatlines, then a defibrillator shock brings back a steady green pulse |
 | `skills/motion-bento-grid/SKILL.md` | skill 32: a product bento grid of rounded tiles, the camera focusing each tile while the rest dim, a small animation inside every tile |
 | `skills/motion-recipe/SKILL.md` | skill 33: a top-down cooking show, everything burnt in one pan with a SPAM tag, then separate bowls on low heat and a dish served to INBOX |
-| `skills/motion-lock-screen/SKILL.md` | skill 34: a phone lock screen where one sending day piles up notifications, turns red, then replays with only replies |
+| `skills/motion-lock-screen/SKILL.md` | skill 34: a phone filmed on a desk; one sending day piles up on its lock screen, the light runs back to morning, and the same day goes well (reel 157; reels 36 and 69 are the earlier drawn versions) |
 | `skills/motion-receipt-printer/SKILL.md` | skill 35: a thermal printer that prints the bad order line by line, gets crumpled, then prints the Mail Infra order |
 | `skills/motion-search-bar/SKILL.md` | skill 36: an unbranded search page: the question types itself, autocomplete fills with spam, the results turn into the fix |
 | `skills/motion-red-pen/SKILL.md` | skill 37: one typed plan on cream paper that a red pen strikes, corrects in the margin and stamps approved |
@@ -101,6 +101,8 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `studio/` | Remotion project: `src/kinetic`, `src/cards`, `src/lib` (brand, fonts, logo, end card, icons, sound), `src/reels` |
 | `tools/tts.py` | ElevenLabs voice-over plus per-word timings |
 | `tools/export.py` | loudness, delivery encode, cover, SRT, report |
+| `tools/phone.sh` | films a phone on a desk for `motion-lock-screen`: `setup`, `new`, `screen`, `check`, `plates`, `finish`, `light` (engine in `phone_scene.py`, `phone_cam.py`, `phone_comp.py`; `phone_sound.py` makes the buzz and the room, `phone_assets.py` fetches the scans) |
+| `tools/hand_note.py`, `tools/voice_cut.py`, `tools/voice_fit.py` | a handwritten sticky note where no two letters are alike; a shorter cut of an existing voice-over; a new voice fitted to a finished picture |
 | `tools/mix.py` | voice chain (high-pass, denoise, EQ, de-ess, compression), sidechain ducked music, word keyed SFX |
 | `tools/space_vo.py` | sentence-end pauses in the voice-over, cut only between words, word timings shifted |
 | `tools/qa.py` | frame by frame QA against the shot list: size and frame rate, coverage, pops, holds, quiet seconds, empty frames, edge clipping, 30 fps strips |
@@ -230,6 +232,8 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `34-english-bento-grid` | English | motion-bento-grid | everything cold email needs, tile by tile |
 | `35-hinglish-recipe` | Hinglish | motion-recipe | one burnt pan of spam, then a dish served to the inbox |
 | `36-english-lock-screen` | English | motion-lock-screen | one sending day on the lock screen, then the same day on Mail Infra |
+| `157-english-lock-screen` | English | motion-lock-screen | the day of reel 69 on a real-looking phone on an oak desk, with buzzes on the wood instead of music and a sticky note for the call to action |
+| `158-hinglish-lock-screen` | Hinglish | motion-lock-screen | reel 157 in Hinglish: same shots and plates, own words, messages and sticky note (script only, voice it first) |
 | `37-english-receipt-printer` | English | motion-receipt-printer | the bulk blast receipt, crumpled, then the Mail Infra order |
 | `38-english-search-bar` | English | motion-search-bar | why do my cold emails go to spam, and how to fix my setup |
 | `39-english-red-pen` | English | motion-red-pen | a cold email plan corrected line by line |

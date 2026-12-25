@@ -1,0 +1,8 @@
+[
+ {"name": "16-src-vibrate", "prompt": "Smartphone vibrating continuously on a solid wooden desk, the phone case rattling against the wood, recorded up close with another phone, dry small room, realistic foley, no music", "seconds": 3, "variants": 3, "influence": 0.7},
+ {"name": "16-src-vibrate-soft", "prompt": "Smartphone in a rubber case giving a gentle low haptic vibration on a wooden table, soft muffled hum, close recording, realistic foley", "seconds": 3, "variants": 2, "influence": 0.7},
+ {"name": "16-src-lock", "prompt": "Single quiet click of the side button on a smartphone, close microphone, dry, realistic foley one-shot", "seconds": 0.5, "variants": 3, "influence": 0.7},
+ {"name": "16-src-note", "prompt": "Sticky note being pressed onto a glass phone screen on a desk, light paper rustle and a soft tap, close, dry, realistic foley one-shot", "seconds": 0.8, "variants": 3, "influence": 0.7},
+ {"name": "16-src-room-day", "prompt": "Quiet home office room tone in the morning, window slightly open, faint distant street traffic and a few far away birds, no voices, no music, steady background ambience", "seconds": 20, "variants": 1, "influence": 0.5, "trim": false, "peak": -12},
+ {"name": "16-src-room-dusk", "prompt": "Quiet home office room tone in the evening, very soft hum, distant muffled traffic, no birds, no voices, no music, steady background ambience", "seconds": 20, "variants": 1, "influence": 0.5, "trim": false, "peak": -12}
+]

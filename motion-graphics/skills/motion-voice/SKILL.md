@@ -49,6 +49,8 @@ Library voices work over the API without adding them to the account. The default
 
 - `stability` 0.35 to 0.45 gives a varied read; `style` and `speed` do nothing on this model, so leave them out.
 - `take` pins the take for a line; without it the build picks the take whose length is closest to the median, which drops rushed and dragged outliers.
+- `waits` puts silence inside a line, so a word can land on the picture: `{"4": 0.5}` is half a second before the fifth word. `tempo` (up to 1.1) tightens a line; `tools/voice_fit.py` sets it when a voice has to fit a finished picture.
+- `tag` is an audio tag sent with every line, such as `"[Indian accent]"`, for `eleven_v3` only. It is cut from the word timings.
 - Punctuation is direction: a question mark lifts, an ellipsis hesitates, a full stop between fragments gives weight. Write the emotion into the words rather than adding tags.
 
 ## Generate and assemble
@@ -65,7 +67,7 @@ python3 tools/voice.py all reels/<id>/script.json --out studio/public/vo/<id>
 
 - Transcribe the assembled track and compare it with the script: `curl -s -X POST https://api.elevenlabs.io/v1/speech-to-text -H "xi-api-key: $KEY" -F model_id=scribe_v1 -F file=@studio/public/vo/<id>/vo.wav`. Any wrong word means a new take for that line.
 - A line that follows a one-word line can come back as the sentence before it, in every take, because the model reads the context instead of the line. The transcript shows it as a repeated sentence. Reword the line, delete its takes and generate again.
-- The account allows five requests at once and the tool uses all five, so voice one reel at a time.
+- The account allows five requests at once and the tool uses all five, so voice one reel at a time. On a smaller plan set `VOICE_WORKERS=2`.
 - Listen once at phone volume. A line that sounds flat, too fast or oddly stressed gets a pinned different take or a rewritten line, not a settings change.
 - Brand words: "Mail Infra" as two words, the URL as "mailinfra dot co".
 

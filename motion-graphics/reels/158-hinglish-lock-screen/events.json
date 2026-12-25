@@ -1,0 +1,479 @@
+{
+ "end": 1290,
+ "screen": [
+  {
+   "shot": "open",
+   "clock": "5:05",
+   "battery": 0.24,
+   "wake": -99,
+   "notes": [
+    {
+     "at": -101,
+     "app": "mail",
+     "title": "Delivery failed",
+     "body": "Your email to Omar bounced",
+     "time": "3m ago"
+    },
+    {
+     "at": -99,
+     "app": "mail",
+     "title": "Delivery failed",
+     "body": "Your email to Grace bounced",
+     "time": "2m ago"
+    },
+    {
+     "at": 2,
+     "app": "mail",
+     "title": "Delivery failed",
+     "body": "Your email to Hannah bounced",
+     "time": "now"
+    },
+    {
+     "at": 12,
+     "app": "mail",
+     "title": "Delivery failed",
+     "body": "Your email to Leo bounced",
+     "time": "now"
+    },
+    {
+     "at": 22,
+     "app": "mail",
+     "title": "Delivery failed",
+     "body": "Your email to Arjun bounced",
+     "time": "now"
+    }
+   ],
+   "from": 0,
+   "to": 33
+  },
+  {
+   "shot": "nine",
+   "clock": "9:00",
+   "battery": 0.96,
+   "wake": 45,
+   "notes": [
+    {
+     "at": 45,
+     "app": "calendar",
+     "title": "Standup",
+     "body": "Starts soon, usual link",
+     "time": "now"
+    },
+    {
+     "at": 88,
+     "app": "mail",
+     "title": "The big campaign",
+     "body": "Sending from sam@willowrig.co",
+     "time": "now"
+    }
+   ],
+   "from": 33,
+   "to": 146
+  },
+  {
+   "shot": "ten",
+   "clock": "10:24",
+   "battery": 0.81,
+   "wake": -99,
+   "notes": [
+    {
+     "at": -102,
+     "app": "mail",
+     "title": "The big campaign",
+     "body": "Sending from sam@willowrig.co",
+     "time": "1h ago"
+    },
+    {
+     "at": -99,
+     "app": "chat",
+     "title": "Mummy",
+     "body": "free ho toh call karna",
+     "time": "12m ago"
+    },
+    {
+     "at": 156,
+     "app": "mail",
+     "title": "Priya Nair",
+     "body": "Sure, sounds good",
+     "time": "now"
+    }
+   ],
+   "from": 146,
+   "to": 217
+  },
+  {
+   "shot": "noon",
+   "clock": "12:08",
+   "battery": 0.63,
+   "wake": 249,
+   "notes": [
+    {
+     "at": -101,
+     "app": "mail",
+     "title": "Priya Nair",
+     "body": "Sure, sounds good",
+     "time": "2h ago"
+    },
+    {
+     "at": 249,
+     "app": "mail",
+     "title": "Delivery failed",
+     "body": "Your email to Daniel bounced",
+     "time": "now"
+    }
+   ],
+   "from": 217,
+   "to": 292
+  },
+  {
+   "shot": "five",
+   "clock": "5:05",
+   "battery": 0.24,
+   "wake": -99,
+   "sleep": 342,
+   "notes": [
+    {
+     "at": -102,
+     "app": "mail",
+     "title": "Delivery failed",
+     "body": "Your email to Hannah bounced",
+     "time": "now"
+    },
+    {
+     "at": -100,
+     "app": "mail",
+     "title": "Delivery failed",
+     "body": "Your email to Leo bounced",
+     "time": "now"
+    },
+    {
+     "at": -99,
+     "app": "mail",
+     "title": "Delivery failed",
+     "body": "Your email to Arjun bounced",
+     "time": "now"
+    },
+    {
+     "at": 298,
+     "app": "mail",
+     "title": "Marked as spam",
+     "body": "Rohit Verma reported you",
+     "time": "now"
+    }
+   ],
+   "from": 292,
+   "to": 423
+  },
+  {
+   "shot": "nora",
+   "clock": "5:12",
+   "battery": 0.22,
+   "wake": 430,
+   "notes": [
+    {
+     "at": -99,
+     "app": "mail",
+     "title": "Marked as spam",
+     "body": "Rohit Verma reported you",
+     "time": "7m ago"
+    },
+    {
+     "at": 430,
+     "app": "chat",
+     "title": "Neha Kapoor (client)",
+     "body": "hi, invoice nahi mila abhi tak?",
+     "time": "now"
+    },
+    {
+     "at": 484,
+     "app": "chat",
+     "title": "Neha Kapoor (client)",
+     "body": "arre, spam mein pada hai",
+     "time": "now"
+    }
+   ],
+   "from": 423,
+   "to": 521
+  },
+  {
+   "shot": "flag",
+   "clock": "5:14",
+   "battery": 0.22,
+   "wake": -99,
+   "notes": [
+    {
+     "at": -99,
+     "app": "chat",
+     "title": "Neha Kapoor (client)",
+     "body": "arre, spam mein pada hai",
+     "time": "1m ago"
+    },
+    {
+     "at": 525,
+     "app": "mail",
+     "title": "willowrig.co was flagged",
+     "body": "Campaigns, invoices, team mail: all of it now goes to spam",
+     "time": "now"
+    }
+   ],
+   "from": 521,
+   "to": 611
+  },
+  {
+   "shot": "rewind",
+   "clock": "5:14",
+   "battery": 0.22,
+   "wake": -99,
+   "back": [
+    641,
+    676
+   ],
+   "hours": [
+    "5:14",
+    "5:02",
+    "4:41",
+    "4:16",
+    "3:52",
+    "3:20",
+    "2:47",
+    "2:05",
+    "1:31",
+    "12:58",
+    "12:08",
+    "11:36",
+    "11:02",
+    "10:24",
+    "9:51",
+    "9:22",
+    "9:07",
+    "9:00"
+   ],
+   "notes": [
+    {
+     "at": -108,
+     "app": "calendar",
+     "title": "Standup",
+     "body": "Starts soon, usual link",
+     "time": "",
+     "gone": 0.97
+    },
+    {
+     "at": -107,
+     "app": "mail",
+     "title": "The big campaign",
+     "body": "Sending from sam@willowrig.co",
+     "time": "",
+     "gone": 0.93
+    },
+    {
+     "at": -106,
+     "app": "mail",
+     "title": "Priya Nair",
+     "body": "Sure, sounds good",
+     "time": "",
+     "gone": 0.8
+    },
+    {
+     "at": -105,
+     "app": "mail",
+     "title": "Delivery failed",
+     "body": "Your email to Daniel bounced",
+     "time": "",
+     "gone": 0.62
+    },
+    {
+     "at": -104,
+     "app": "mail",
+     "title": "Delivery failed",
+     "body": "Your email to Leo bounced",
+     "time": "",
+     "gone": 0.45
+    },
+    {
+     "at": -103,
+     "app": "mail",
+     "title": "Marked as spam",
+     "body": "Rohit Verma reported you",
+     "time": "",
+     "gone": 0.3
+    },
+    {
+     "at": -102,
+     "app": "chat",
+     "title": "Neha Kapoor (client)",
+     "body": "arre, spam mein pada hai",
+     "time": "",
+     "gone": 0.16
+    }
+   ],
+   "from": 611,
+   "to": 685
+  },
+  {
+   "shot": "fix",
+   "clock": "9:00",
+   "battery": 0.96,
+   "wake": -99,
+   "notes": [
+    {
+     "at": 730,
+     "app": "mailinfra",
+     "title": "Mailinfra",
+     "body": "Your new domains are ready: trywillowrig.com and two more",
+     "time": "now"
+    },
+    {
+     "at": 769,
+     "app": "mailinfra",
+     "title": "Mailinfra",
+     "body": "Warm-up finished, inboxes ready",
+     "time": "now"
+    },
+    {
+     "at": 805,
+     "app": "mailinfra",
+     "title": "Mailinfra",
+     "body": "Sending now, at a safe pace",
+     "time": "now"
+    }
+   ],
+   "from": 685,
+   "to": 856
+  },
+  {
+   "shot": "yes1",
+   "clock": "10:24",
+   "battery": 0.81,
+   "wake": -99,
+   "notes": [
+    {
+     "at": -102,
+     "app": "mail",
+     "title": "The big campaign",
+     "body": "Sending from sam@trywillowrig.com",
+     "time": "1h ago"
+    },
+    {
+     "at": -99,
+     "app": "chat",
+     "title": "Mummy",
+     "body": "free ho toh call karna",
+     "time": "12m ago"
+    },
+    {
+     "at": 860,
+     "app": "mail",
+     "title": "Daniel Okafor",
+     "body": "Yes, send me the details",
+     "time": "now"
+    }
+   ],
+   "from": 856,
+   "to": 895
+  },
+  {
+   "shot": "yes2",
+   "clock": "12:08",
+   "battery": 0.63,
+   "wake": -99,
+   "notes": [
+    {
+     "at": -101,
+     "app": "mail",
+     "title": "Daniel Okafor",
+     "body": "Yes, send me the details",
+     "time": "2h ago"
+    },
+    {
+     "at": 898,
+     "app": "mail",
+     "title": "Arjun Mehta",
+     "body": "Interested, tell me more",
+     "time": "now"
+    }
+   ],
+   "from": 895,
+   "to": 916
+  },
+  {
+   "shot": "yes3",
+   "clock": "3:40",
+   "battery": 0.42,
+   "wake": -99,
+   "notes": [
+    {
+     "at": -102,
+     "app": "mail",
+     "title": "Daniel Okafor",
+     "body": "Yes, send me the details",
+     "time": "5h ago"
+    },
+    {
+     "at": -101,
+     "app": "mail",
+     "title": "Arjun Mehta",
+     "body": "Interested, tell me more",
+     "time": "3h ago"
+    },
+    {
+     "at": 921,
+     "app": "mail",
+     "title": "Maya Shah",
+     "body": "Thursday ko baat karein?",
+     "time": "now"
+    }
+   ],
+   "from": 916,
+   "to": 961
+  },
+  {
+   "shot": "paid",
+   "clock": "5:12",
+   "battery": 0.22,
+   "wake": -99,
+   "notes": [
+    {
+     "at": -99,
+     "app": "mail",
+     "title": "Maya Shah",
+     "body": "Thursday ko baat karein?",
+     "time": "1h ago"
+    },
+    {
+     "at": 968,
+     "app": "chat",
+     "title": "Neha Kapoor (client)",
+     "body": "invoice mil gaya, thanks!",
+     "time": "now"
+    },
+    {
+     "at": 1010,
+     "app": "bank",
+     "title": "Payment received",
+     "body": "Neha Kapoor paid your invoice",
+     "time": "now"
+    }
+   ],
+   "from": 961,
+   "to": 1032
+  },
+  {
+   "shot": "set",
+   "clock": "9:00",
+   "battery": 0.96,
+   "wake": null,
+   "notes": [],
+   "from": 1032,
+   "to": 1088
+  },
+  {
+   "shot": "note",
+   "clock": "9:00",
+   "battery": 0.96,
+   "wake": null,
+   "notes": [],
+   "from": 1088,
+   "to": 1290
+  }
+ ]
+}

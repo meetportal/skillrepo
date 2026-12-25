@@ -1,0 +1,67 @@
+{
+ "title": "Lock screen, filmed on a desk",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 2,
+ "lines": [
+  {
+   "text": "Nine in the morning. You hit send on the big campaign.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "One reply. Nice.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Then... delivery failed. Marked as spam.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "And then the one nobody warns you about.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "Your invoice. Also in spam.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Because it all went out from your real domain.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "So. Run that day again.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Cold email gets its own domains. Warmed up first, sent at a safe pace.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Reply. Reply. Can we talk Thursday?",
+   "gap_after": 0.4
+  },
+  {
+   "text": "And the invoice? Paid.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra sets it up for you.",
+   "gap_after": 0.25
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Only pay when it works.",
+   "gap_after": 0
+  }
+ ],
+ "source": "voice of reel 69, cut with tools/voice_cut.py (voice_cut.json)"
+}
