@@ -1,0 +1,74 @@
+{
+ "title": "Follow the cup",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Keep your eyes on the cup.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Under it? Your reputation.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Every cold email gives it a little shake.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Faster.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Faster...",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Still know where it is?",
+   "gap_after": 0.6
+  },
+  {
+   "text": "It's in spam. Sorry.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Here's the trick. You only ever had one cup.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "So take your main domain off the table. Put it somewhere safe.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Now play with other cups. Sending domains, warmed up, moving slowly.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Lift one. A reply.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Lift another. A reply.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "No trick. Just Mailinfra.=Mail_Infra.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 70,
+  "what": "Close on the street table at night: the willowrig.co brass cup tipped up by a hand, the glowing ball spilling light under its rim; the cup drops on the last word."
+ },
+ {
+  "id": "reveal",
+  "from": 71,
+  "to": 139,
+  "what": "The hand lifts the cup high: the glowing ball sits on the felt and reputation is lettered under it in gold."
+ },
+ {
+  "id": "shuffle",
+  "from": 140,
+  "to": 310,
+  "what": "The cup comes down and the three cups trade places in arcs, slowly at first, then faster with motion smears, felt folds and a shaking camera."
+ },
+ {
+  "id": "still",
+  "from": 311,
+  "to": 361,
+  "what": "The cups stop in a row, the camera eases in, the willowrig.co cup on the left."
+ },
+ {
+  "id": "empty",
+  "from": 362,
+  "to": 379,
+  "what": "The willowrig.co cup lifts on an empty felt circle."
+ },
+ {
+  "id": "spam",
+  "from": 380,
+  "to": 439,
+  "what": "Hard cut to the red SPAM tin at the table edge: the lid flips open on the glowing ball, which dims on Sorry, then the lid shuts."
+ },
+ {
+  "id": "props",
+  "from": 440,
+  "to": 548,
+  "what": "Back on the table: the two plain cups lift on nothing, flip round to cardboard PROP backs and are thrown off the table; the willowrig.co cup gleams."
+ },
+ {
+  "id": "safe",
+  "from": 549,
+  "to": 689,
+  "what": "A hand carries the willowrig.co cup up off the table to a velvet cushion on a plinth; a glass dome drops over it and a brass plaque reads kept safe."
+ },
+ {
+  "id": "new cups",
+  "from": 690,
+  "to": 866,
+  "what": "Hard cut: three new cups engraved trywillowrig.com, getwillowrig.io and willowrig.email slide in, their bands glow warm and two trade places in one slow arc."
+ },
+ {
+  "id": "reply one",
+  "from": 867,
+  "to": 934,
+  "what": "A hand lifts trywillowrig.com on a green glowing reply card that rises: Leah Morgan, This is timely. Free for a call?"
+ },
+ {
+  "id": "reply two",
+  "from": 935,
+  "to": 1008,
+  "what": "The other hand lifts getwillowrig.io on a second card: Victor Lin, Love it. Send me the details."
+ },
+ {
+  "id": "mailinfra",
+  "from": 1009,
+  "to": 1080,
+  "what": "The cups slide to the front with the cards, the hands open empty, and a brass Mailinfra plate rises with three ticked rows."
+ },
+ {
+  "id": "offer",
+  "from": 1081,
+  "to": 1298,
+  "what": "The hands fan out to the corners while Start free, mailinfra.co and Pay once it works. are lettered on the felt in gold; hold to the end."
+ }
+]
