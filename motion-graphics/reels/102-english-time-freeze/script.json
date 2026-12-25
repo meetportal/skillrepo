@@ -1,0 +1,74 @@
+{
+ "title": "Pause",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Pause.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "This email is about to hit spam. It doesn't know yet.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Walk around it for a second.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Nice subject. Kind words. No typos.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Now look behind it.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Invoices. Offer letters. Support replies. All following it, from the same domain.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "That's what's about to get hurt.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "So let's go back a little.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Give this one its own domain. Warm it up. Let it leave on its own.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Okay. Play.",
+   "gap_after": 0.7
+  },
+  {
+   "text": "Inbox.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "And behind it... nothing to worry about.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "That's Mailinfra.=Mail_Infra.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}
