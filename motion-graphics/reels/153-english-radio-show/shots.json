@@ -1,0 +1,80 @@
+[
+ {
+  "id": "on-air",
+  "from": 0,
+  "to": 89,
+  "what": "Close in a late-night radio studio: a big broadcast microphone hangs from its boom with a Late Night Inbox mic flag, the ON AIR sign glows softly red, rain runs down the window behind, and the Line one lamp glows amber over a tape label reading no replies."
+ },
+ {
+  "id": "caller",
+  "from": 90,
+  "to": 224,
+  "what": "Hard cut to the call screener: the Line one lamp glows amber for Sam, Willowrig; the board screen lists Sam's sent mail to Priya Nair, Daniel Okafor and Maya Chen, each stamped No reply in turn."
+ },
+ {
+  "id": "invoices",
+  "from": 225,
+  "to": 299,
+  "what": "Two invoice rows for Kestrel and Linden slide onto the screen, then fade to dashed ghosts tagged Missing in red."
+ },
+ {
+  "id": "one-domain",
+  "from": 300,
+  "to": 417,
+  "what": "Hard cut to the mixing desk: four channel strips taped Cold email, Invoices, Hiring and Support; one long red tape unrolls across all of them: All from willowrig.co."
+ },
+ {
+  "id": "all-at-once",
+  "from": 418,
+  "to": 469,
+  "what": "All four faders slam to the top at once, every LED meter goes red and the desk shakes; the camera tilts up to the meter bridge."
+ },
+ {
+  "id": "spam",
+  "from": 470,
+  "to": 547,
+  "what": "Decisive: both VU needles pinned in the red with peak lamps lit, the Line one lamp turns red, and the board screen flips to the Spam folder with both invoices and Priya's email inside."
+ },
+ {
+  "id": "advice",
+  "from": 548,
+  "to": 590,
+  "what": "Back on the microphone, closer: the ON AIR glow, the Line one lamp now red. Here's what you do."
+ },
+ {
+  "id": "new-channels",
+  "from": 591,
+  "to": 686,
+  "what": "Three new channel strips: their tape labels are written by hand, trywillowrig.com, getwillowrig.io, willowrig.email, and a green tape unrolls across them: Cold email only."
+ },
+ {
+  "id": "warm-up",
+  "from": 687,
+  "to": 775,
+  "what": "The three faders rise slowly in small steps while their green meters stay low and calm."
+ },
+ {
+  "id": "main-domain",
+  "from": 776,
+  "to": 854,
+  "what": "A hard cut along the desk to the willowrig.co strip: its fader slides down, Mute lights amber under a Main domain tape, and a clear guard cover drops over it with a green Hands off tape."
+ },
+ {
+  "id": "update",
+  "from": 855,
+  "to": 945,
+  "what": "Hard cut back to the call screener: the Line one lamp turns green, Sam is back; a reply from Daniel Okafor rises over the inbox: Yes! Can you walk me through it?, tagged Replied, while the invoices now read Delivered."
+ },
+ {
+  "id": "sponsor",
+  "from": 946,
+  "to": 1026,
+  "what": "The sponsor read card on a clipboard under the ON AIR sign: This hour comes to you from, the Mailinfra logo, Sending domains Healthy, Warm-up On, Main domain Safe."
+ },
+ {
+  "id": "cta",
+  "from": 1027,
+  "to": 1259,
+  "what": "Payoff: the card flips to the next one: Start free, mailinfra.co underlined in red, You only pay once it's working. The desk faders glow green below. Hold."
+ }
+]

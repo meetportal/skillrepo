@@ -1,0 +1,70 @@
+{
+ "title": "Late night",
+ "language": "english",
+ "voice_id": "g7LVvkPWALzPxOQbF6OE",
+ "voice_name": "Jade",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "You're listening to Late Night Inbox.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Our first caller says nobody answers his cold emails.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "And now his invoices are disappearing too.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Let me guess. Everything goes out from your company domain.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "All at once.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "That's a one way ticket to spam.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Here's what you do.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Get separate domains just for cold email.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Warm them up slowly. A few a day.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "And leave your main domain alone.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Oh, we have an update. He got a reply.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "This hour comes to you from Mailinfra=Mail_Infra.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "You only pay once it's working.",
+   "gap_after": 0.0
+  }
+ ]
+}
