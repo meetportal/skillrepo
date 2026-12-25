@@ -1,0 +1,70 @@
+{
+ "title": "Honest rankings",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Let's rank why nobody's replying. Honestly.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Boring subject line. C tier. Not great, not the problem.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Sent on a Monday. D tier. Nobody cares what day it is.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Everything from your main domain. Invoices too.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Straight to F. That's the one.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Now the top spot.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Separate sending domains.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Warmed up, slowly.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Kept under safe limits.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "S tier. Easily.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "And the reply agrees.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra builds the S tier for you.",
+   "gap_after": 0.25
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}

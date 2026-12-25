@@ -97,3 +97,27 @@ Screen coordinates. Title bar `y` 236 to 326, clue card `y` 348 to 524 (`x` 60 t
 - A tile without a letter needs both a colour and a `marks` entry, or it flips to an empty coloured square.
 - `ClueCard` hides its face at the flip midpoint, so a still taken six frames after a change shows the card edge-on; pick stills a few frames later.
 - Hint `glow` keys keep their amber ring after they turn green; that is intended, but remove it if a variation recolours keys yellow on a flip.
+
+## Premium kit
+
+`studio/src/v4/kits/tile-game-pro.tsx` rebuilds the puzzle as a physical board game on a walnut table under a warm brass lamp, drawn in CSS 3D (one perspective stage, `preserve-3d` all the way down). Chunky maple tiles are real boxes with engraved letters; a guess hops off a wooden tile rack in an arc, lands with a bounce and a puff of dust, then flips over with weight (lift, half turn, rock, settle) to a painted grey, yellow or green face. A paper clue card clipped to the board flips to its back for the explanation, a brass bell rings on the solve, and the board's green lacquered lid slides in for the call to action. Wood textures are generated images in `studio/public/tile-game/`. Use it instead of `kits/word-guess.tsx` for new reels; build to `motion-build`.
+
+Example reel: `reels/89-english-word-guess/` (composition `FiveLetters`, code in `studio/src/v4/reel89`). Hook: the clue card already asks what the spam filter checks first, stamped SPAM, with WORDS waiting on the rack. WORDS flips grey with a yellow R and S, LINKS flips with a yellow S, then TRUST flips green tile by tile in a cascade and the bell rings (the decisive event). The clue card turns over to "where it comes from" and "how fast it sends". The camera travels down the table to a tray with three tile stands, one per sending domain: each lights up, a sand timer flips for the slow warm-up and the stand tiles turn green on the beat, a human pace, spelling TRUST on every domain. A hard cut back to the board: a new row flips REPLY green and a reply card slides out from under the board. The lid lands with the logo, START FREE drops in tiles, then the address and the offer line.
+
+| Component | Props | For |
+|---|---|---|
+| `Stage` | `cam` (`x`, `y`, `s`, `tilt`), `shake`, `lamp`, children | the perspective stage, walnut table, warm light falloff; children use table coordinates in px |
+| `rig(f, keys)`, `mixCam`, `project`, `shakeAt(f, hits)` | `{ at, dur, cam }` keys | camera moves (eased, `dur: 0` for a hard cut), screen position of a table point, decaying shake on hits |
+| `Board`, `boardSize`, `slot(spec, col, row)` | `spec` (`x`, `y`, `cols`, `rows`, `tile`, `gap`, `pad`, `header`, `footer`), `glints` | the raised board with recessed slots; `glints` lights slot rims (index `row * cols + col`) |
+| `Tile3D` | `x`, `y`, `size`, `ch` (painted face), `topCh` (maple face, empty string for blank), `face`, `angle`, `lift`, `base`, `spin`, `pitch`, `dim`, `glow`, `glowColor` | one chunky tile with sides, shadow and engraving; `base` is the surface height (`BOARD_Z` on the board) |
+| `hopAt(f, at, from, to, dur, height)`, `flipAt(f, at, dur, height)` | | the arc from the rack with a landing bounce; the weighted flip (angle and lift) |
+| `Rack`, `rackSlot` | `x`, `y`, `w`, `tile`, `tiles` (`{ ch, dx }` or null) | the leaning tile rack; `dx` slides tiles in, null leaves a gap after a hop |
+| `PaperCard` | `x`, `y`, `w`, `h`, `flip`, `z`, `front`, `back` | the clipped clue card that turns over |
+| `TileStand` | `x`, `y`, `tile`, `letters`, `flips`, `lit`, `label`, `lean` | a small stand per sending domain with a brass name plate; tiles flip from blank to green |
+| `SandTimer` | `rot`, `a`, `b`, `stream`, `lift` | the warm-up timer; `a` and `b` are the sand in each bulb, gravity follows `rot` |
+| `Bell` | `strikes` | the brass call bell: plunger, wobble and ring lines |
+| `Upright` | `x`, `y`, `w`, `h`, `lean`, `z` | stands anything up off the table (rack, stands, bell, timer) |
+| `ReplyCard`, `Lid`, `Logo`, `SpamTag`, `LitPool`, `Dust`, `Lamp` | | the reply, the lid for the call to action, the stamp, warm light pools, landing dust, the lamp shade |
+| `TileCaptions` | `f`, `lines`, `y`, `hide` | dark caption pill; sits on the table above the board at `y` 292 |
+
+Rules that keep it working: every colour is the honest result of the guess against the answer (players notice); tiles hold letters only, never digits or dots (domain names go on brass plates and the address on the lid); every hop, flip and strike frame comes from `words.json`; keep tiles and anything lifted a little away from the clue card, because a raised tile in front hides what lies behind it in perspective; no `filter`, `opacity` below one or blend mode on a container that holds 3D children, or it flattens; standing objects use `Upright` with `lean` equal to the camera tilt so they face the lens.

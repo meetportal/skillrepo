@@ -1,0 +1,62 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 103,
+  "what": "Glossy tier board under studio light, title 'Why nobody's replying', hand holds a face-down card, RANKED honestly sticker slaps on"
+ },
+ {
+  "id": "c-tier",
+  "from": 104,
+  "to": 258,
+  "what": "Hand flips up 'Boring subject line', slams it into C, row shakes, marker note 'not the problem'"
+ },
+ {
+  "id": "d-tier",
+  "from": 259,
+  "to": 403,
+  "what": "'Sent on a Monday' card slams into D, marker note 'nobody cares'"
+ },
+ {
+  "id": "f-tier",
+  "from": 404,
+  "to": 623,
+  "what": "'Main domain' card taken from the deck, invoice slaps on, heavy slam into F: cracks, red flare, row shake, a red SPAM stamp below, red ring 'that's the one'"
+ },
+ {
+  "id": "top-spot",
+  "from": 624,
+  "to": 673,
+  "what": "Camera travels up the board to the gold S block"
+ },
+ {
+  "id": "s-cards",
+  "from": 674,
+  "to": 849,
+  "what": "Three cards placed in a stack: Separate domains, Warmed up slowly, Under safe limits"
+ },
+ {
+  "id": "s-slam",
+  "from": 850,
+  "to": 938,
+  "what": "The stack squares up, flips into one gold 'The setup' card, slams into S with sparks; 'easily' and a glint"
+ },
+ {
+  "id": "reply",
+  "from": 939,
+  "to": 1007,
+  "what": "Priya's reply card flies up on its own, holds, and lands in S beside the setup"
+ },
+ {
+  "id": "brand",
+  "from": 1008,
+  "to": 1085,
+  "what": "The setup card lifts and flips to the Mailinfra panel: three sending domains healthy, warm-up on, safe pace"
+ },
+ {
+  "id": "cta",
+  "from": 1086,
+  "to": 1322,
+  "what": "Camera travels down to the board's footer, which lights up: Start free, mailinfra.co, Pay once it works; three more reply cards land on the table below"
+ }
+]

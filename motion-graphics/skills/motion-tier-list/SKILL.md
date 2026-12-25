@@ -91,3 +91,35 @@ The board is `BOARD` (x 60, y 250, w 960, title 130 px, rows 212 px), so it fill
 - The drop shrinks the card to about 40 percent before the tile appears; if the card art is busy, the crossfade looks muddy, so keep cards to one big icon and one title.
 - `new_reel.py` replaces the composition id everywhere, so no kit name may contain `TierList`.
 - Squash on landing is mostly vertical; a wide horizontal squash pushes the tile past the board edge.
+
+## Premium kit
+
+`studio/src/v4/kits/tier-board-pro.tsx` turns the flat board into a physical object: a big glossy printed tier board lying on a dark table under one studio light from the top left, seen through a slightly tilted camera that travels across it. The board is taller than the frame (header, six rows, a footer), so every beat is a close shot. Items are chunky cards with a visible edge, a lifted shadow and a slight bend; a hand cursor carries them and slams them into their row. It overrides the flat design system above for new reels; the script rules, scene order and variations still apply.
+
+Example reel: `86-english-tier-list` (composition `HonestRankings`, code in `studio/src/v4/reel86`). Start a new reel by copying that folder, renaming the composition in `entry.ts` and `index.tsx`, pointing `timing.ts` at the new `words.json`, and rewriting the `CARDS` list, the `faces` switch and the camera keys in `camAt`.
+
+| Piece | Look |
+|---|---|
+| World | table `TB.table` with a warm light pool, board `TB.board` charcoal with a dot print, a softbox reflection and a streak that slide as the camera moves, a dark edge and a long shadow down and right |
+| Tier blocks | thick lit acrylic blocks with an edge below; S gold and F red are always lit, A to D glow softly; a landing flares the block and the tray rim |
+| Cards | 660 by 780, cream stock, a coloured art panel with one big drawn icon, a two-line Geist title, a navy back with a gold "?" |
+| Gold card | foil face "The setup" with three medallions, used for the winner once the S cards merge |
+| Footer | the call to action printed in the board's footer, unlit until the end, then each line lights on its word |
+
+| Export | Props | For |
+|---|---|---|
+| `Stage`, `Table`, `StudioLight`, `TextureWait` | `cam`, `shake`, `tilt`, `files` | the tilted world, the table, the screen light, hidden `Img` mounts of the grain tiles so the renderer waits for them (mount it once in the root) |
+| `rig`, `heroCam`, `rowCam`, `heroSpot` | `f`, keys | the camera, the framing for a held card and for a row, where a held card sits |
+| `Board` | `f`, `cam`, `title`, `flares`, `glows`, `wobbles`, `rows`, `header`, `footer` | the board; `rows[i]` renders inside row `i`, so tiles shake with it |
+| `TierBlock`, `TIERS`, `GEO`, `rowY`, `rowCenter`, `tileAt`, `TILE_S` | | blocks and geometry |
+| `Chunky` | `pose`, `faces`, `squash`, `bend`, `sway`, `edge`, `thick`, `extra` | any card; `pose.flip` turns it through `faces` in order |
+| `poseAt`, `squashAt` | `f`, start pose, keys | card paths with per-segment easing (`EASE.in` for the fall), landing squash |
+| `CardFront`, `CardBack`, `GoldFace`, `ReplyFace`, `PanelFace` | | card faces; `PanelFace` is the compact Mailinfra panel |
+| `IconSubject`, `IconMonday`, `IconDomain`, `InvoiceSheet`, `IconSplit`, `IconWarm`, `IconLimit`, `Flame`, `MiniSplit`, `MiniFlame`, `MiniLimit` | | card art |
+| `Hand`, `handState`, `gripPoint` | segments with `from`, `grab`, `release`, `to` | the hand cursor that carries a card and lets go |
+| `shakeAt`, `rowWobble` | hits | camera shake and row shake on a slam |
+| `Dust`, `Sparks`, `Cracks`, `InkStamp`, `MarkerNote`, `MarkerRing`, `Sticker`, `LitPrint` | | landing dust, gold sparks, cracks and a SPAM stamp for a heavy F, marker notes in Kalam, a ring, a slapped sticker, lit footer print |
+
+Scene grammar with this kit: open wide on the whole board with its title and a card already in the hand; for each item the camera moves to `heroCam` while the hand flips the card up, then follows the throw to `rowCam` as the card lands on the tier letter; a marker note answers the voice in the empty part of the row (captions hide while it is written). The worst item lands heavier: an object sticks onto it, it lifts, falls on `EASE.in`, and the slam cracks the tray, flares F and shakes the row and the camera. The winners stack up in the hand, square up, flip into the gold card and slam into S. The reply card flies up on its own and lands beside it. The gold card lifts and flips to `PanelFace` on the brand line, drops back, and the camera travels down the board to the footer, which lights the call to action while more reply cards land on the table.
+
+Every shot fills the frame: a face-down deck waits in the footer recess (cards for the lower rows are picked from it), the F shot frames the row low with the stamp and red spill below it, and the footer shot ends on reply cards piled on the table. Checks for the kit: card titles at most 12 characters a line at 100 px, tiles readable at `rowCam` (title at least 40 px on screen), marker notes end before world x 815 so they stay in frame at `rowCam` (scale 1.4), the footer ghost print stays invisible until the camera heads there, and Kalam notes fade out before the footer so a frame never shows three families.
