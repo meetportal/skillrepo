@@ -300,7 +300,7 @@ class Board:
         bpy.context.scene.collection.objects.link(self.root)
         R = self.root
         frame, rail, case = painted("frame", T["frame"]), painted("rail", T["rail"]), painted("case", T["box"])
-        fm = flap_material(T["flap"])
+        fm = self.fm = flap_material(T["flap"])
         dark = principled("inside", (0.006, 0.006, 0.006), 0.8)[0]
         steel = painted("steel", {"color": [0.33, 0.33, 0.34], "rough": 0.38, "metal": 1.0, "dust": 0.4}, 4)
         ivory = principled("spool", (0.16, 0.15, 0.13), 0.55)[0]
@@ -519,13 +519,12 @@ def flap_points(cx, cz, deg, U, V, side):
     return p, n * side
 
 
-def share(rnd):
-    """diffuse light per group: the whole diffuse light split in the proportion of the groups"""
-    s = rnd["G"].sum(0)
-    return rnd["G"] / np.maximum(s, 1e-7) * np.minimum(rnd["D"], 1e4)
+def parts(rnd):
+    """the part every lamp has in the light, from a picture with matt grey flaps: gloss would count a lamp twice"""
+    return rnd["G"] / np.maximum(rnd["G"].sum(0), 1e-7)
 
 
-def bake_lights(cam, rnd, cols, rows, deg, grid):
+def bake_lights(cam, rnd, cols, rows, deg, grid, part):
     """read the light on every flap face out of a picture where all flaps stand at one angle: per group [g, module, side, v, u, 3]"""
     nu, nv = grid
     u, v = (np.arange(nu) + 0.5) / nu, (np.arange(nv) + 0.5) / nv
@@ -533,7 +532,7 @@ def bake_lights(cam, rnd, cols, rows, deg, grid):
     g = len(rnd["G"])
     D = np.full((g, rows * cols, 2, nv, nu, 3), np.nan, np.float32)
     C = D.copy()
-    Dg = share(rnd)
+    Dg = part * np.minimum(rnd["D"], 1e4)
     h, w = rnd["A"].shape
     for i in range(rows * cols):
         cx, cz = fc.cell_centre(i % cols, i // cols, cols, rows)
@@ -659,6 +658,14 @@ class Stage:
         c.max_bounces, self.sc.camera.data.dof.use_dof = keep
         return z
 
+    def matt(self, on):
+        """flaps as plain grey card, to read where the light comes from"""
+        n = self.board.fm.node_tree.nodes
+        b = n["Principled BSDF"]
+        m = next(x for x in n if x.type == "MIX")
+        b.inputs["Specular IOR Level"].default_value = 0.0 if on else 0.42
+        m.inputs["A"].default_value = (0.4, 0.4, 0.4, 1) if on else (*self.T["flap"]["color"], 1)
+
     def rest(self, v, over, scale=None, depth=False, spp=None):
         """the blank board"""
         self.show_board(v)
@@ -667,6 +674,10 @@ class Stage:
         out = {"C": r["G"], "A": r["A"], "D": r["D"], "M": r["M"]}
         if depth:
             out["Zb"] = self.depth(60.0 * self.k)
+        self.matt(True)
+        self.cam(v, over, (scale or self.q[3]) / 2)
+        out["W"] = parts(render(max(8, self.q[0] // 3)))
+        self.matt(False)
         return c, out, r["names"]
 
     def hall_plate(self, v, over, spp=None, scale=None, depth=False, sharp=False):
@@ -720,7 +731,11 @@ class Stage:
         grid = self.grid if v["across"] > 4 or len(self.grid) == 0 else (36, 26)
         for a in LIGHT_ANGLES:
             fall.angle(a)
-            d, g = bake_lights(cam, render(self.q[1], True), cols, rows, a, grid)
+            r = render(self.q[1], True)
+            self.matt(True)
+            part = parts(render(max(5, self.q[1] // 2)))
+            self.matt(False)
+            d, g = bake_lights(cam, r, cols, rows, a, grid, part)
             L.append(d)
             C.append(g)
         import warnings
@@ -735,7 +750,7 @@ class Stage:
         import warnings
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            d, _ = bake_lights(cam, {"G": rest["C"], "D": rest["D"], "M": rest["M"], "A": rest["A"]}, self.B["cols"], self.B["rows"], 178.0, (4, 3))
+            d, _ = bake_lights(cam, {"G": rest["C"], "D": rest["D"], "M": rest["M"], "A": rest["A"]}, self.B["cols"], self.B["rows"], 178.0, (4, 3), np.stack([cv2.resize(x, (cam.w, cam.h)) for x in rest["W"]]))
             up = np.nanmean(d, axis=2, keepdims=True).repeat(2, 2)[None].repeat(len(LIGHT_ANGLES), 0)
             n, g = self.B["cols"] * self.B["rows"], len(rest["C"])
             return {"L": fill(up), "Gl": fill(up * self.T["flap"]["color"][0]), "S0": np.ones((g, n, 6, 6), np.float32), "S": np.ones((len(SHADOW_ANGLES), g, n, 6, 6), np.float32)}
@@ -811,10 +826,10 @@ def plates(spec, names, quality, threads, look=False):
             keys = np.linspace(0, 1, nb)
             for i, s in enumerate(keys):
                 w = fc.path_view(v, float(s))
-                if have(d / f"b{i}.npz", w, sign):
+                if have(d / f"b{i}.npz", w, sign + "w"):
                     continue
                 cam, r, gn = st.rest(w, over, scale=st.q[3] * 0.75, depth=True, spp=st.q[0] * 0.7)
-                save(d / f"b{i}.npz", view=json.dumps(w), over=over, scale=st.q[3] * 0.75, s=s, stamp=sign, **r)
+                save(d / f"b{i}.npz", view=json.dumps(w), over=over, scale=st.q[3] * 0.75, s=s, stamp=sign + "w", **r)
             t1 = time.time()
             print(f"PATH {name} {nb} board pictures {t1 - t0:.0f}s", flush=True)
             still = not moving

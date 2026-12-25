@@ -299,6 +299,7 @@ class View:
             self.cam = fc.Cam(self.v, self.cols, self.rows, float(z["over"]), float(z["scale"]))
             self.C, self.A0, self.D, self.M, self.bgs = z["C"].astype(np.float32), z["A"].astype(np.float32), z["D"].astype(np.float32), z["M"].astype(np.float32), z["bg"].astype(np.float32)
             self.Csum = self.C.sum(0)
+            self.W = z["W"].astype(np.float32) if "W" in z.files else None
             self.delta = np.zeros_like(self.D)
             self.now = np.full((self.n, 2), -1, np.int64)
             self.was = np.ones(self.n, bool)
@@ -400,7 +401,7 @@ class View:
         if self.light(w):
             self.C0 = np.empty_like(self.D)
             fr.mix_groups(self.C, w, self.C0)
-            self.Dw = self.D * (self.C0 / np.maximum(self.Csum, 1e-7))
+            self.Dw = self.D * lamp_part(self.W, w, self.C0, self.Csum)
             self.bg = np.empty(self.bgs.shape[1:], np.float32)
             fr.mix_groups(self.bgs, w, self.bg)
             if self.bg.shape[:2] != self.D.shape[:2]:
@@ -434,6 +435,8 @@ class View:
             y, xx = np.mgrid[0:cam.h, 0:cam.w].astype(np.float32)
             ln = np.sqrt(((xx + 0.5 - cam.cx) / cam.f) ** 2 + ((y + 0.5 - cam.cy) / cam.f) ** 2 + 1)
             x = {"cam": cam, "Z": far / ln, **{n: z[n].astype(np.float32) for n in (("C", "A", "D", "M") if kind == "b" else ("bg",))}}
+            if "W" in z.files:
+                x["W"] = z["W"].astype(np.float32)
             if kind == "b":                                # outside the board its own plane goes on
                 o, d = cam.pos, (cam.R[0] * ((xx + 0.5 - cam.cx) / cam.f)[..., None] + cam.R[1] * ((y + 0.5 - cam.cy) / cam.f)[..., None] + cam.R[2])
                 pl = np.where(d[..., 1] > 1e-3, -o[1] / np.maximum(d[..., 1], 1e-3), 50.0).clip(0.02, 50).astype(np.float32)
@@ -447,7 +450,7 @@ class View:
             if kind == "b":
                 C = np.empty(x["D"].shape, np.float32)
                 fr.mix_groups(x["C"], w, C)
-                Dw = x["D"] * (C / np.maximum(x["C"].sum(0), 1e-7))
+                Dw = x["D"] * lamp_part(x.get("W"), w, C, x["C"].sum(0))
                 x["mix"] = [C, Dw, np.dstack([x["A"], x["M"], x["M"]])]
             else:
                 C = np.empty(x["bg"].shape[1:], np.float32)
@@ -476,6 +479,15 @@ class View:
         self.busy_pass(im, al, C0, D, M, cam, t, busy)
         bg = live if live is not None else self.between("h", s, cam, w)[0]
         return im, al, bg
+
+
+def lamp_part(W, w, C, total):
+    """how the light on a white card changes when the lamps have strengths w"""
+    if W is None:                        # plates from before the matt pictures: guessed from the board itself
+        return C / np.maximum(total, 1e-7)
+    p = np.empty(W.shape[1:], np.float32)
+    fr.mix_groups(W, w, p)
+    return cv2.resize(p, (C.shape[1], C.shape[0]), interpolation=cv2.INTER_LINEAR)
 
 
 @njit(cache=True, fastmath=True)
