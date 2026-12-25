@@ -31,7 +31,7 @@ class Print:
         self.f = spec["theme"]["flap"]
         self.base = np.array(self.f["color"], np.float32)
         self.font = str(fc.CACHE / "fonts" / f"{self.f['font']}.ttf")
-        self.glyphs, self.pics = {}, {}
+        self.glyphs, self.pics, self.worn = {}, {}, {}
         rng = np.random.default_rng(7)
         self.wear = [self._wear(rng) for _ in range(9)]
 
@@ -110,13 +110,16 @@ class Print:
                 a = cv2.resize(a, (n, m), interpolation=cv2.INTER_AREA)
                 self.pics[k] = (c / np.maximum(a, 1e-6)[..., None], a)
             else:
-                self.pics[k] = fp.render(P, self.spec, int(round(n * fc.PW * dx)), int(round(m * fc.PH * dy)))
-        c, a = self.pics[k]
+                w, h = n * fc.PW * dx, m * fc.PH * dy
+                q = min(1.0, math.sqrt((8e6 if P["kind"] == "big" else 5e6) / (w * h)))       # a wall seen from near does not need its whole picture that fine
+                self.pics[k] = (*fp.render(P, self.spec, int(round(w * q)), int(round(h * q))), q)
+        c, a, *q = self.pics[k]
         if P["pixel"]:
             return np.broadcast_to(c[gy, gx], (size[1], size[0], 3)), np.full((size[1], size[0]), a[gy, gx], np.float32)
-        x0 = ((gx + 0.5) * fc.PW - fc.FW / 2) * dx - 0.5 + 0.5
+        x0 = ((gx + 0.5) * fc.PW - fc.FW / 2) * dx
         y0 = ((gy + 0.5) * fc.PH + (fc.R0 if lower else -fc.R0 - fc.FL)) * dy
-        M = np.float32([[1, 0, x0], [0, 1, y0]])
+        q = q[0]
+        M = np.float32([[q, 0, x0 * q], [0, q, y0 * q]])
         fl = cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP
         c, a = (cv2.warpAffine(q, M, size, flags=fl, borderMode=cv2.BORDER_REPLICATE) for q in (c, a))
         return (c, a) if lower else (c[::-1], a[::-1])
@@ -124,7 +127,10 @@ class Print:
     def half(self, fid, lower, v, size):
         """albedo picture (hinge in row 0) of the upper or lower half of a face on a flap with wear number v"""
         f = self.sol["faces"][fid]
-        W = {n: cv2.resize(x[:, ::-1] if v % 2 else x, size, interpolation=cv2.INTER_AREA) for n, x in self.wear[(v * 2 + fid + lower * 3) % len(self.wear)].items()}
+        k = (v % 2, (v * 2 + fid + lower * 3) % len(self.wear), size)
+        if k not in self.worn:
+            self.worn[k] = {n: cv2.resize(x[:, ::-1] if v % 2 else x, size, interpolation=cv2.INTER_AREA) for n, x in self.wear[k[1]].items()}
+        W = self.worn[k]
         rnd = fc.h01("shade", v, fid, lower)
         base, near = self.base, 0.0
         if f[0] == "L":
@@ -194,6 +200,7 @@ class Atlas:
     """one long array with the prints of all faces this view can show; every print exists in sizes halving down"""
 
     def __init__(self, art, sol, need, size, levels):
+        """need: face -> (wear number for a piece of a picture, finest size anybody looks at: 0 full, 1 half, ...)"""
         self.w, self.h = size
         n = len(sol["faces"]) * 2
         self.off = np.zeros((levels, n, NVAR), np.int64)
@@ -203,17 +210,20 @@ class Atlas:
             pic = sol["faces"][f][0] == "P"
             for low in (0, 1):
                 for v in range(NVAR):
-                    if pic and v != need[f]:             # a piece of a picture exists once, on its own module
+                    if pic and v != need[f][0]:          # a piece of a picture exists once, on its own module
                         continue
-                    a = art.half(f, low, v, size)
+                    k = min(need[f][1], levels - 1)      # finer sizes than that are never seen: they point to this one
+                    a = art.half(f, low, v, (max(4, self.w >> k), max(4, self.h >> k)))
                     for l in range(levels):
-                        self.off[l, f * 2 + low, v] = at
-                        self.th[l, f * 2 + low], self.tw[l, f * 2 + low] = a.shape[:2]
-                        parts.append(a.reshape(-1, 3))
-                        at += a.shape[0] * a.shape[1]
-                        if l < levels - 1:
+                        if l > k:
                             a = cv2.resize(a, (max(2, a.shape[1] // 2), max(2, a.shape[0] // 2)), interpolation=cv2.INTER_AREA)
+                        if l >= k:
+                            parts.append(a.reshape(-1, 3))
+                            at += a.shape[0] * a.shape[1]
+                        self.off[l, f * 2 + low, v] = at - a.shape[0] * a.shape[1]
+                        self.th[l, f * 2 + low], self.tw[l, f * 2 + low] = a.shape[:2]
         self.T = np.concatenate(parts).astype(np.float32)
+        art.pics.clear()
 
 
 def cam_array(c):
@@ -268,10 +278,12 @@ class View:
         self.base = tw
         levels = int(np.clip(math.log2(max(tw, 8) / 6), 1, 7))
         # which faces can appear in this view: what its modules show and turn through while it is on screen
-        vis = np.zeros(self.n, bool)
+        vis, fine = np.zeros(self.n, bool), np.full(self.n, 99.0)
         for c in cams:
-            vis |= self.boxes(c, True)[1]
-        need = {0: 0}
+            ok = self.boxes(c, True)[1]
+            vis |= ok
+            fine = np.where(ok, np.minimum(fine, self.detail(c, lambda p, q: np.full(len(p), len(COUNTS) - 1))), fine)
+        need = {0: (0, 0)}
         for i in np.nonzero(vis)[0]:
             m = sol["mods"][i // self.cols, i % self.cols]
             for lo, hi in frames:
@@ -279,7 +291,7 @@ class View:
                 ids = [a, b] + [x for f in air for x in (f["a"], f["b"])]
                 ids += [x for f in m["flaps"] if lo / fc.FPS - 1 < f["t1"] and f["t0"] < hi / fc.FPS + 0.1 for x in (f["a"], f["b"])] + [s[1] for s in m["sets"]]
                 for x in ids:
-                    need[x] = i % NVAR
+                    need[x] = (i % NVAR, min(int(fine[i]), need.get(x, (0, 99))[1]))
         self.atlas = Atlas(self.art, sol, need, (tw, th), levels)
         if not self.path:
             self.cam = fc.Cam(self.v, self.cols, self.rows, float(z["over"]), float(z["scale"]))
@@ -373,7 +385,7 @@ class View:
                      a.T, a.off, a.tw, a.th, lev, self.alb0, self.la, self.L, self.Gl, self.meet(cam, C0), self.sa, self.S, PTS, k, 0.09)
 
     def rest_pass(self, delta, cam, which, todo, now, full):
-        k = (lambda p, c: np.searchsorted(COUNTS, np.clip(8 + 1.6 * c, 8, COUNTS[-1]))) if full else (lambda p, c: np.zeros(len(p), int))
+        k = (lambda p, c: np.searchsorted(COUNTS, np.clip(8 + 1.6 * c, 8, 28))) if full else (lambda p, c: np.zeros(len(p), int))
         n = int(k(np.zeros(self.n), self.sizes(cam)[1]).max())
         lev = self.detail(cam, lambda p, c: np.full(len(p), n))
         a = self.atlas
@@ -551,7 +563,7 @@ def person(phase, who, h=420):
     """a walking figure from the side as a mask, feet at the bottom; only ever used far out of focus"""
     w = h
     m = np.zeros((h, w), np.uint8)
-    s = h / 1.80
+    s = h / 1.86
     cx = w / 2
     P = lambda x, y: (int((cx + x * s) * 16), int((h - 4 - y * s) * 16))  # noqa: E731
 
@@ -575,10 +587,10 @@ def person(phase, who, h=420):
         el = (neck[0] - 0.02 + 0.30 * math.sin(ar), neck[1] - 0.08 - 0.30 * math.cos(ar))
         limb((neck[0] - 0.02, neck[1] - 0.08), el, 0.060, 0.045)
         limb(el, (el[0] + 0.26 * math.sin(ar + 0.35), el[1] - 0.26 * math.cos(ar + 0.35)), 0.044, 0.032)
-    limb(hip, (0.03, 1.18 + bob), 0.125, 0.130)
-    limb((0.03, 1.18 + bob), (neck[0] - 0.01, neck[1] - 0.10), 0.135, 0.120)
-    limb(neck, (0.075, 1.56 + bob), 0.060, 0.055)
-    cv2.ellipse(m, P(0.090, 1.655 + bob), (int(0.090 * s * 16), int(0.118 * s * 16)), 8, 0, 360, 255, -1, cv2.LINE_AA, 4)
+    limb(hip, (0.03, 1.18 + bob), 0.135, 0.145)
+    limb((0.03, 1.18 + bob), (neck[0] - 0.01, neck[1] - 0.10), 0.152, 0.140)
+    limb(neck, (0.075, 1.56 + bob), 0.080, 0.066)
+    cv2.ellipse(m, P(0.080, 1.630 + bob), (int(0.100 * s * 16), int(0.124 * s * 16)), 8, 0, 360, 255, -1, cv2.LINE_AA, 4)
     if who in ("coat", "pair"):
         cv2.fillConvexPoly(m, np.array([P(-0.13, 1.40), P(0.16, 1.40), P(0.21 + 0.03 * math.sin(a), 0.60), P(-0.22 + 0.03 * math.sin(a), 0.60)], np.int32), 255, cv2.LINE_AA, 4)
     if who == "bag":                     # a case on wheels, pulled behind
@@ -612,7 +624,7 @@ def people(spec, cam, t, x, w):
             m = person((px * sg / k / 1.45 + 0.37 * j) % 1.0, e.get("who", "walk"))
             if sg < 0:
                 m = m[:, ::-1]
-            t2 = tall * (1 - 0.07 * j) / 1.74 * 1.80
+            t2 = tall * (1 - 0.07 * j) / 1.74 * 1.86
             z0 = floor
             head = cam.project([px, y, floor + tall])[0][1] / fc.H
             if "head" in e or head > 0.80:   # the camera stands on a gallery up at the board, and so do the people near it
