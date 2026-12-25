@@ -1,0 +1,104 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 75,
+  "what": "Brass and red mela slot machine at a night fair, 3/4 close on the glass reel window and chrome lever; frame 0 the lever is down and the reels are a blur, DAAV LAGAO glows on the sign"
+ },
+ {
+  "id": "feed",
+  "from": 75,
+  "to": 141,
+  "what": "Close on the brass coin plate engraved willowrig.co; it gleams on domain, then a stream of envelopes is pushed into the slot on poori list"
+ },
+ {
+  "id": "pull-spam",
+  "from": 141,
+  "to": 224,
+  "what": "Lever pulled on kheench, camera settles on the window; reels blur and land SPAM SPAM SPAM with weight, sign turns red SPAM"
+ },
+ {
+  "id": "pull-blocked",
+  "from": 224,
+  "to": 287,
+  "what": "Phir se: second pull lands BLOCKED on all three reels, red sign"
+ },
+ {
+  "id": "pull-invoice",
+  "from": 287,
+  "to": 333,
+  "what": "Phir se: longer spin lands INVOICE three times, sign reads INVOICE GAYA"
+ },
+ {
+  "id": "invoice-drop",
+  "from": 333,
+  "to": 375,
+  "what": "Low shot of the payout tray: an invoice slips out, slides down the brass chute and drops into the red SPAM bin"
+ },
+ {
+  "id": "kismat",
+  "from": 375,
+  "to": 455,
+  "what": "Crane up to the painted trivision marquee KISMAT ka khel; on nahi chalta its backlight and bulbs dim softly"
+ },
+ {
+  "id": "open",
+  "from": 455,
+  "to": 519,
+  "what": "On badal the lower door unlatches and swings open, the compartment lamp comes on, camera pushes in"
+ },
+ {
+  "id": "plates",
+  "from": 519,
+  "to": 570,
+  "what": "Wiring board with the Mailinfra logo: three brass plates trywillowrig.com, getwillowrig.io, willowrig.email flip down on Teen, alag, domains; coloured cables run up to the reels"
+ },
+ {
+  "id": "dial",
+  "from": 570,
+  "to": 620,
+  "what": "Close on the WARM-UP gauge: the needle climbs from thanda towards garam in small daily steps, day lamps light"
+ },
+ {
+  "id": "governor",
+  "from": 620,
+  "to": 655,
+  "what": "Close on the brass flyball governor: the balls rise and stop at the red SAFE LIMIT ring"
+ },
+ {
+  "id": "shut",
+  "from": 655,
+  "to": 692,
+  "what": "Hero shot: door thuds shut, reel labels try. get. .email light up, the coin plate now reads willowrig.co safe; lever pulled on Ab"
+ },
+ {
+  "id": "inbox",
+  "from": 692,
+  "to": 743,
+  "what": "Reels land INBOX three times, sign turns green INBOX"
+ },
+ {
+  "id": "jackpot",
+  "from": 743,
+  "to": 805,
+  "what": "Aur yeh dekho: pull, reels land REPLY in gold, sign JACKPOT, envelopes pour into the tray as the camera tilts down"
+ },
+ {
+  "id": "reply",
+  "from": 805,
+  "to": 840,
+  "what": "A reply card from Arjun Mehta springs up out of the coin tray: Perfect timing. Kal call karein?"
+ },
+ {
+  "id": "brand",
+  "from": 840,
+  "to": 886,
+  "what": "Marquee: the trivision slats turn in a wave from KISMAT to the Mailinfra logo, ki machine"
+ },
+ {
+  "id": "offer",
+  "from": 886,
+  "to": 1083,
+  "what": "Slats turn again to the painted call to action at hero size: Free mein start karo, mailinfra.co, Paise tab, jab kaam kare; hold with gentle bulb chase"
+ }
+]
