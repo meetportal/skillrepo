@@ -1,0 +1,261 @@
+"""The room of reel 180: a child's room in an old house, early morning. Metres, floor z = 0, blocks around the origin.
+A real window in the left wall lets the low sun in; everything else stands far enough away to go soft."""
+import math
+import random
+
+import bpy
+import tower_places as tp
+
+WALL_Y, LEFT_X, RIGHT_X, HIGH = 1.50, -1.42, 2.05, 2.55
+WIN = (-0.80, 1.02, 0.20, 1.95)          # window opening in the left wall: y from, y to, z from, z to
+
+
+def mat(name, colour, rough=0.6, spec=0.4, bump=0.0, scale=40.0, vary=0.0, sheen=0.0, trans=0.0):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    b.inputs["Base Color"].default_value = (*colour, 1)
+    b.inputs["Roughness"].default_value = rough
+    b.inputs["Specular IOR Level"].default_value = spec
+    if sheen:
+        b.inputs["Sheen Weight"].default_value = sheen
+    if vary or bump:
+        co = nt.nodes.new("ShaderNodeTexCoord")
+        n = nt.nodes.new("ShaderNodeTexNoise")
+        n.inputs["Scale"].default_value = scale
+        n.inputs["Detail"].default_value = 5
+        nt.links.new(co.outputs["Object"], n.inputs["Vector"])
+        if vary:
+            r = nt.nodes.new("ShaderNodeMapRange")
+            r.inputs[1].default_value, r.inputs[2].default_value = 0.3, 0.7
+            r.inputs[3].default_value, r.inputs[4].default_value = 1 - vary, 1 + vary
+            mx = nt.nodes.new("ShaderNodeVectorMath")
+            mx.operation = "SCALE"
+            mx.inputs[0].default_value = colour
+            nt.links.new(n.outputs["Fac"], r.inputs[0])
+            nt.links.new(r.outputs[0], mx.inputs["Scale"])
+            nt.links.new(mx.outputs[0], b.inputs["Base Color"])
+        if bump:
+            bp = nt.nodes.new("ShaderNodeBump")
+            bp.inputs["Strength"].default_value = bump
+            bp.inputs["Distance"].default_value = 0.002
+            nt.links.new(n.outputs["Fac"], bp.inputs["Height"])
+            nt.links.new(bp.outputs[0], b.inputs["Normal"])
+    if trans:
+        out = nt.nodes["Material Output"]
+        t = nt.nodes.new("ShaderNodeBsdfTranslucent")
+        t.inputs[0].default_value = (*colour, 1)
+        mix = nt.nodes.new("ShaderNodeMixShader")
+        mix.inputs[0].default_value = trans
+        nt.links.new(b.outputs[0], mix.inputs[1])
+        nt.links.new(t.outputs[0], mix.inputs[2])
+        nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    return m
+
+
+def put(mesh, name, m, at=(0, 0, 0), turn=0.0):
+    o = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(o)
+    o.location = at
+    o.rotation_euler = (0, 0, math.radians(turn))
+    if m:
+        mesh.materials.append(m)
+    return o
+
+
+def box(name, centre, size, m, bevel=0.003, turn=0.0):
+    x, y, z = (s / 2 for s in size)
+    v = [(a * x, b * y, c * z) for a in (-1, 1) for b in (-1, 1) for c in (-1, 1)]
+    f = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(v, [], f)
+    o = put(me, name, m, centre, turn)
+    if bevel:
+        b = o.modifiers.new("b", "BEVEL")
+        b.width, b.segments, b.limit_method = bevel, 3, "NONE"
+        me.shade_smooth()
+        o.modifiers.new("n", "WEIGHTED_NORMAL")
+    return o
+
+
+def lathe(name, prof, m, at, seg=64, turn=0.0):
+    v, f = [], []
+    for r, z in prof:
+        v += [(r * math.cos(2 * math.pi * i / seg), r * math.sin(2 * math.pi * i / seg), z) for i in range(seg)]
+    for j in range(len(prof) - 1):
+        f += [(j * seg + i, j * seg + (i + 1) % seg, (j + 1) * seg + (i + 1) % seg, (j + 1) * seg + i) for i in range(seg)]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(v, [], f)
+    me.shade_smooth()
+    return put(me, name, m, at, turn)
+
+
+def ring(name, r, t, m, at):
+    prof = [(r - t + t * math.cos(a), t + t * math.sin(a)) for a in [2 * math.pi * i / 24 for i in range(25)]]
+    return lathe(name, prof, m, at)
+
+
+def tube(name, pts, r, m):
+    c = bpy.data.curves.new(name, "CURVE")
+    c.dimensions, c.bevel_depth, c.bevel_resolution, c.resolution_u = "3D", r, 4, 8
+    s = c.splines.new("BEZIER")
+    s.bezier_points.add(len(pts) - 1)
+    for b, p in zip(s.bezier_points, pts):
+        b.co = p
+        b.handle_left_type = b.handle_right_type = "AUTO"
+    o = bpy.data.objects.new(name, c)
+    bpy.context.scene.collection.objects.link(o)
+    c.materials.append(m)
+    return o
+
+
+def curtain(name, x, y0, y1, z0, z1, m, folds=7, depth=0.035, seed=1):
+    rnd = random.Random(seed)
+    ny, nz = 150, 24
+    ph = [rnd.uniform(0, 6.28) for _ in range(4)]
+    v, f = [], []
+    for k in range(nz + 1):
+        h = k / nz
+        for i in range(ny + 1):
+            u = i / ny
+            wide = 1 - 0.10 * math.sin(math.pi * h)
+            y = (y0 + y1) / 2 + (u - 0.5) * (y1 - y0) * wide
+            d = depth * (math.sin(2 * math.pi * folds * u + ph[0]) + 0.35 * math.sin(2 * math.pi * folds * 1.7 * u + ph[1] + h))
+            v.append((x + d * (1.25 - 0.5 * h), y, z0 + (z1 - z0) * h))
+    for k in range(nz):
+        for i in range(ny):
+            a = k * (ny + 1) + i
+            f.append((a, a + 1, a + ny + 2, a + ny + 1))
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(v, [], f)
+    me.shade_smooth()
+    return put(me, name, m)
+
+
+def drawing(name, at, size, turn, kind):
+    """a child's crayon picture taped to the wall"""
+    from PIL import Image, ImageDraw
+    rnd = random.Random(kind)
+    W, H = 600, 440
+    im = Image.new("RGB", (W, H), (246, 242, 230))
+    d = ImageDraw.Draw(im)
+
+    def scr(pts, col, w=7, n=2):
+        for _ in range(n):
+            q = [(x + rnd.uniform(-5, 5), y + rnd.uniform(-5, 5)) for x, y in pts]
+            d.line(q, fill=col, width=w, joint="curve")
+    circ = lambda x, y, r: [(x + r * math.cos(a / 18 * 6.4), y + r * math.sin(a / 18 * 6.4)) for a in range(19)]  # noqa: E731
+    if kind == 1:                                       # a house and a sun
+        scr([(150, 370), (150, 210), (350, 210), (350, 370), (150, 370)], (60, 90, 170))
+        scr([(130, 215), (250, 110), (370, 215)], (200, 60, 50), 9, 3)
+        scr([(225, 370), (225, 290), (275, 290), (275, 370)], (150, 90, 40))
+        scr(circ(490, 100, 42), (240, 180, 30), 10, 5)
+        for a in range(9):
+            c, s = math.cos(a * 0.7), math.sin(a * 0.7)
+            scr([(490 + 58 * c, 100 + 58 * s), (490 + 88 * c, 100 + 88 * s)], (240, 180, 30), 7, 1)
+        scr([(20, 380), (180, 372), (400, 384), (585, 374)], (70, 150, 70), 10, 4)
+    else:                                               # a boat on waves
+        scr([(140, 270), (460, 270), (400, 340), (200, 340), (140, 270)], (180, 70, 50), 9, 3)
+        scr([(300, 265), (300, 80), (420, 220), (305, 225)], (60, 110, 180), 8, 2)
+        for r in range(3):
+            scr([(x, 360 + r * 24 + 12 * math.sin(x / 30 + r)) for x in range(20, 590, 15)], (50, 120, 190), 7, 2)
+    p = bpy.app.tempdir + f"{name}.png"
+    im.save(p)
+    m = mat(name, (1, 1, 1), 0.85, 0.2)
+    t = m.node_tree.nodes.new("ShaderNodeTexImage")
+    t.image = bpy.data.images.load(p)
+    t.image.pack()
+    m.node_tree.links.new(t.outputs[0], m.node_tree.nodes["Principled BSDF"].inputs["Base Color"])
+    w, h = size, size * H / W
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([(-w / 2, 0, -h / 2), (w / 2, 0, -h / 2), (w / 2, -0.006, h / 2), (-w / 2, -0.002, h / 2)], [], [(0, 1, 2, 3)])
+    uv = me.uv_layers.new()
+    for i, c in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
+        uv.data[i].uv = c
+    o = put(me, name, m, at)
+    o.rotation_euler = (0, math.radians(turn), 0)
+    return o
+
+
+def room(P):
+    low = mat("panel paint", (0.150, 0.235, 0.225), 0.45, 0.45, 0.25, 30, 0.10)       # old green-blue panelling
+    up = mat("wall paint", (0.60, 0.50, 0.375), 0.85, 0.25, 0.35, 60, 0.05)
+    white = mat("window paint", (0.70, 0.66, 0.57), 0.40, 0.5, 0.25, 50, 0.07)
+    # back wall
+    box("back upper", (0.3, WALL_Y + 0.06, 1.75), (4.6, 0.10, 1.75), up, 0)
+    x = LEFT_X
+    rnd = random.Random(4)
+    while x < RIGHT_X:                                  # tongue and groove boards
+        w = 0.082
+        box("board", (x + w / 2, WALL_Y + 0.012 + rnd.uniform(0, 0.0015), 0.45), (w - 0.0022, 0.022, 0.90), low, 0.0035)
+        x += w
+    box("rail", (0.3, WALL_Y - 0.004, 0.905), (3.6, 0.045, 0.045), low, 0.010)
+    box("skirting", (0.3, WALL_Y - 0.006, 0.062), (3.6, 0.028, 0.124), low, 0.006)
+    # right wall, mostly out of the picture, sends warm light back
+    box("right", (RIGHT_X + 0.05, 0, 1.3), (0.10, 5.2, 2.6), up, 0)
+    # left wall around the window
+    y0, y1, z0, z1 = WIN
+    t = 0.24
+    lx = LEFT_X - t / 2
+    box("left low", (lx, 0, z0 / 2), (t, 5.2, z0), low, 0)
+    box("left high", (lx, 0, (z1 + HIGH) / 2), (t, 5.2, HIGH - z1), up, 0)
+    box("left near", (lx, (-2.6 + y0) / 2, HIGH / 2), (t, y0 + 2.6, HIGH), up, 0)
+    box("left far", (lx, (y1 + 2.6) / 2, HIGH / 2), (t, 2.6 - y1, HIGH), up, 0)
+    fx = LEFT_X - 0.13
+    for y in (y0 + 0.03, (y0 + y1) / 2, y1 - 0.03):
+        box("stile", (fx, y, (z0 + z1) / 2), (0.05, 0.075 if y0 + 0.1 < y < y1 - 0.1 else 0.06, z1 - z0), white, 0.006)
+    for z in (z0 + 0.03, z1 - 0.03):
+        box("frame", (fx, (y0 + y1) / 2, z), (0.05, y1 - y0, 0.06), white, 0.006)
+    for z in (z0 + (z1 - z0) * 0.36, z0 + (z1 - z0) * 0.69):
+        box("bar", (fx, (y0 + y1) / 2, z), (0.028, y1 - y0, 0.024), white, 0.004)
+    for y in (y0 + (y1 - y0) * 0.25, y0 + (y1 - y0) * 0.75):
+        box("bar", (fx, y, (z0 + z1) / 2), (0.028, 0.024, z1 - z0), white, 0.004)
+    box("sill", (LEFT_X + 0.02, (y0 + y1) / 2, z0 - 0.012), (0.16, y1 - y0 + 0.16, 0.028), white, 0.008)
+    linen = mat("linen", (0.72, 0.62, 0.46), 0.9, 0.1, 0.4, 300, 0.03, 0.3, 0.45)
+    curtain("curtain far", LEFT_X + 0.075, y1 - 0.12, y1 + 0.34, 0.03, 2.2, linen, 6, 0.030, 3)
+    curtain("curtain near", LEFT_X + 0.075, y0 - 0.40, y0 + 0.05, 0.03, 2.2, linen, 6, 0.030, 5)
+
+
+def toys(P):
+    red, yel = mat("red lacquer", (0.42, 0.035, 0.025), 0.28, 0.5), mat("yellow lacquer", (0.62, 0.33, 0.035), 0.30, 0.5)
+    blu, grn = mat("blue lacquer", (0.030, 0.115, 0.27), 0.30, 0.5), mat("green lacquer", (0.06, 0.20, 0.10), 0.30, 0.5)
+    wood = mat("beech", (0.52, 0.32, 0.16), 0.45, 0.4, 0.2, 25, 0.12)
+    # ring stacker by the wall
+    at = (-0.62, 1.12)
+    lathe("stand", [(0, 0), (0.075, 0), (0.078, 0.006), (0.075, 0.014), (0.011, 0.016), (0.010, 0.17), (0.0, 0.176)], wood, (*at, 0))
+    for i, (r, m) in enumerate(((0.072, blu), (0.064, grn), (0.055, yel), (0.046, red), (0.037, blu))):
+        ring("ring", r, 0.0135, m, (at[0], at[1], 0.014 + i * 0.027))
+    # wooden car, a ball that rolled under the bench
+    c = (0.30, 1.02)
+    for dx in (-0.045, 0.045):
+        for dy in (-0.036, 0.036):
+            w = lathe("wheel", [(0, -0.008), (0.019, -0.008), (0.021, -0.004), (0.021, 0.004), (0.019, 0.008), (0, 0.008)], red, (0, 0, 0), 40)
+            a = math.radians(24)
+            w.location = (c[0] + dx * math.cos(a) - dy * math.sin(a), c[1] + dx * math.sin(a) + dy * math.cos(a), 0.021)
+            w.rotation_euler = (math.pi / 2, 0, a)
+    box("car body", (*c, 0.040), (0.150, 0.056, 0.034), yel, 0.012, 24)
+    box("car roof", (*c, 0.070), (0.074, 0.050, 0.034), yel, 0.013, 24)
+    # rug, folded over at one corner by its pile only
+    rug = mat("rug", (0.30, 0.055, 0.035), 0.95, 0.1, 1.0, 420, 0.25, 0.5)
+    rug2 = mat("rug pale", (0.58, 0.44, 0.27), 0.95, 0.1, 1.0, 420, 0.15, 0.5)
+    for i in range(9):
+        box("rug stripe", (1.22 + (i - 4) * 0.115, 0.40, 0.006), (0.116, 1.55, 0.012), rug2 if i % 3 == 1 else rug, 0.004)
+    drawing("house", (-0.12, WALL_Y - 0.003, 1.16), 0.27, -4, 1)
+    drawing("boat", (0.26, WALL_Y - 0.003, 1.21), 0.25, 3, 2)
+
+
+def build(spec):
+    P = tp.Place()
+    P.floor("old_wooden_floor_01", size=2.6, wear=0.4)
+    room(P)
+    toys(P)
+    P.model("vintage_day_bed", at=(1.28, 1.02, 0), turn=0, scale=0.80)
+    P.model("throw_pillows_01", at=(0.93, 0.98, 0.33), turn=-8, scale=0.55)
+    P.model("painted_wooden_cabinet", at=(-0.95, 1.30, 0), turn=0, scale=0.62)
+    P.model("dutch_ship_medium", at=(-0.98, 1.27, 0.735), turn=-14, scale=0.0135)
+    P.model("carved_wooden_elephant", at=(-0.68, 1.24, 0.735), turn=20, scale=1.1)
+    P.model("wicker_basket_02", at=(0.02, 1.24, 0), turn=-25, scale=1.0)
+    P.model("rubber_duck_toy", at=(0.52, 0.86, 0), turn=-35, scale=0.42)
+    P.model("book_encyclopedia_set_01", at=(-0.98, 1.20, 0.0), turn=6, scale=0.01)
+    return P
