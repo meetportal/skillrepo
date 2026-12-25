@@ -126,6 +126,9 @@ def place_of(film):
     else:
         P = tp.base(film.place["base"], film.place)
     P.finish()
+    import json
+    import tower_grade
+    (film.out / "look.json").write_text(json.dumps({k: v for k, v in P.look.items() if k in tower_grade.LOOK and v is not None}))
     return P
 
 
@@ -231,6 +234,10 @@ def build(film, frames, size, samples, threads):
         sc.collection.objects.link(o)
         o.rotation_mode = "QUATERNION"
         ob[key] = o
+        # a twin far below the floor: a mesh used twice is not baked into the world, or persistent data would keep the shading of the first frame when a block turns
+        t = bpy.data.objects.new("twin " + o.name, o.data)
+        t.location = (0, 0, -60)
+        sc.collection.objects.link(t)
     # ---- everything that moves, three moments a frame
     subs = np.array([-SHUTTER / 2, 0, SHUTTER / 2])
     X = (np.array(frames)[:, None] + subs).ravel()

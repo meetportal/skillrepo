@@ -58,7 +58,7 @@ def wood(p, key, axis):
     pore = step(0.74, 0.90, noise(q, (3.4, 96, 96), 4))
     cloud = noise(q, (0.5, 1.4, 1.4), 5, 3)
     light, dark = np.array([226, 190, 146]) / 255, np.array([176, 126, 80]) / 255
-    t = 0.93 + 0.11 * (h("tone") - 0.5) * 2
+    t = 0.80 + 0.24 * h("tone") ** 0.7
     warm = np.array([1.0, 0.985 + 0.03 * (h("w") - 0.5), 0.95 + 0.10 * (h("w") - 0.5)])
     m = np.clip(0.34 * late + 0.40 * (fibre - 0.5) + 0.34 * (cloud - 0.5) + 0.15, 0, 1)[..., None]
     c = (light * (1 - m) + dark * m) * t * warm
@@ -290,7 +290,7 @@ def make(b, paint, home, folder, n):
     """writes <hash>_c.png (colour, roughness in alpha) and <hash>_h.png (height) -> path stem. b: block with key, colour, style, marks {face: mark}"""
     style, wear = b["style"], b["wear"]
     own = [str((home / "prints" / f"{m['print']}.png").stat().st_mtime) for m in b["marks"].values() if "print" in m and (home / "prints" / f"{m['print']}.png").exists()]
-    sig = json.dumps([12, b["key"], b["shape"], np.round(b["size"], 4).tolist(), b["colour"], style, wear, b.get("solid"), b["font"], sorted(b["marks"].items()), n, own], sort_keys=True, default=str)
+    sig = json.dumps([13, b["key"], b["shape"], np.round(b["size"], 4).tolist(), b["colour"], style, wear, b.get("solid"), b["font"], sorted(b["marks"].items()), n, own], sort_keys=True, default=str)
     stem = folder / hashlib.sha1(sig.encode()).hexdigest()[:16]
     if stem.with_name(stem.name + "_h.png").exists():
         return stem
