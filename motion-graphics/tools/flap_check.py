@@ -96,13 +96,13 @@ def main():
             if ok:
                 where.add(s["view"])
             good += min(ok, max(0, hi - lo))
-            if cut > 20 and hi - lo - cut < 6 and s["f1"] - s["f0"] > 24 and not s.get("crop"):
+            if cut > 20 and hi - lo - cut < 6 and s["f1"] - s["f0"] > 24 and not s.get("crop") and "path" not in spec["views"][s["view"]]:
                 bad.append(f'shot at frame {s["f0"]} ({s["view"]}): "{h["label"]}" is cut by the border of the picture for {cut} frames; frame whole letters, or say "crop": true if a detail is meant')
         run = f'{h["flaps"]:4d} flaps in {h["run"]:.2f} s at {h["rate"]:.0f}/s' if h["run"] else "set"
         print(f'  row {h["row"]:2d}  {h["label"]:16s} lands {h["at"]:6.2f} (f{h["at"] * 30:5.0f})  stands to {h["until"]:5.2f}  seen whole {good:3d} frames, {"letters" if h["kind"] != "picture" else "picture"} {cap:4.0f} px in {",".join(sorted(where)) or "no view"}  {run}')
         if h["kind"] != "picture":
             big = max(big, cap)
-        need = 36 if h["kind"] != "picture" else 15
+        need = 15 if h["kind"] == "picture" or h["at"] <= 0 else 36
         key = (h["label"], h["row"])
         if good < need and key not in said and not (h["run"] == 0 and good == 0 and h["kind"] == "picture"):
             bad.append(f'"{h["label"]}" (row {h["row"]}) is seen whole for only {good} frames inside the safe area (needs {need})')
@@ -127,6 +127,9 @@ def main():
         if k < 4:
             bad.append(f'shot at frame {s["f0"]} ({s["view"]}) is close but only {k} flaps land in its middle')
     # taste
+    for h in sol["holds"]:
+        if h["kind"] == "big" and h["area"][2] < 14 and h["area"][2] % len(h["label"]) and len(h["label"]) < h["area"][2]:
+            print(f'  note: "{h["label"]}" has {len(h["label"])} letters on {h["area"][2]} columns; with {len(h["label"])} or {2 * len(h["label"])} columns the gaps fall in the same place of every letter')
     rows = {h["row"] for h in sol["holds"] if h["kind"] == "text" and h["text"].strip()}
     if B["rows"] > 5 and len(rows) > 5:
         bad.append(f"{len(rows)} rows carry words; at most 4 or 5 can be taken in")

@@ -145,6 +145,8 @@ def load_spec(rid: str) -> dict:
     spec.setdefault("vo_at", 0.3)
     spec["board"] = merge({"cols": 9, "rows": 7, "title": "", "cell": "classic", "unit": 1.0, "drum": "short"}, spec.get("board", {}))
     use_cell(spec["board"]["cell"])
+    if spec["board"].get("bars") is False:                # nothing between the rows: big letters run through
+        globals()["BAR"] = 0.0
     for name, v in list(spec["views"].items()):
         if "like" in v:
             spec["views"][name] = merge(spec["views"][v["like"]], {k: x for k, x in v.items() if k != "like"})

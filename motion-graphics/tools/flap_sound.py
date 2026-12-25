@@ -49,6 +49,57 @@ def whiff(rng):
     return x * np.hanning(n) ** 1.5
 
 
+def thump(rng):
+    """the whole case takes a blow: for a verdict. Short, low, no tail of a film trailer"""
+    n = int(0.55 * SR)
+    t = np.arange(n) / SR
+    f = 47 + 34 * np.exp(-t / 0.035)
+    x = 1.0 * np.sin(2 * math.pi * np.cumsum(f) / SR) * np.exp(-t / 0.13) + 0.45 * damped(118, 0.055, n) + 0.22 * damped(243, 0.03, n)
+    k = signal.sosfilt(signal.butter(2, 900, "low", fs=SR, output="sos"), rng.standard_normal(n)) * np.exp(-t / 0.018)
+    return (x + 0.5 * k) * np.minimum(1, t / 0.001)
+
+
+def relay(rng):
+    """a lamp switch: two small metal contacts"""
+    n = int(0.09 * SR)
+    x = 0.8 * damped(2150 * rng.uniform(0.94, 1.06), 0.004, n) + 0.6 * damped(870, 0.010, n) + 0.5 * damped(196, 0.022, n)
+    j = int(0.011 * SR)
+    x[j:] += 0.5 * damped(3100, 0.003, n - j)
+    return x
+
+
+def buzz(rng, up):
+    """the choke of a lamp that dies (up False) or comes on"""
+    n = int(0.7 * SR)
+    t = np.arange(n) / SR
+    x = signal.sosfilt(signal.butter(2, [90, 1400], "band", fs=SR, output="sos"), signal.square(2 * math.pi * 100 * t, 0.2))
+    e = np.exp(-t / 0.16) * (1 + 0.6 * np.sin(2 * math.pi * 23 * t)) if not up else np.minimum(1, t / 0.05) * np.exp(-t / 0.22)
+    return x * e
+
+
+def step(rng):
+    n = int(0.07 * SR)
+    t = np.arange(n) / SR
+    return signal.sosfilt(signal.butter(2, 2200, "low", fs=SR, output="sos"), rng.standard_normal(n)) * np.exp(-t / 0.006) + 0.7 * damped(170, 0.012, n)
+
+
+def drive_by(kind, secs, rng):
+    """something heavy passing: swells, moves from one side to the other"""
+    n = int(secs * SR)
+    t = np.arange(n) / SR
+    env = np.exp(-(((t / secs) - 0.5) / 0.24) ** 2)
+    lo = signal.sosfilt(signal.butter(2, [45, 260] if kind == "train" else [70, 700], "band", fs=SR, output="sos"), rng.standard_normal(n))
+    x = lo / lo.std() * 0.5
+    if kind == "train":                                  # wheels over the joints of the rail
+        for a in np.arange(0.2, secs, 0.62):
+            for d in (0, 0.13):
+                i = int((a + d) * SR)
+                k = damped(92, 0.05, int(0.2 * SR)) + 0.5 * damped(330, 0.012, int(0.2 * SR))
+                k = k[: max(0, n - i)]
+                x[i:i + len(k)] += 2.0 * k
+    return x * env
+
+
 def hall(seconds, rng, bright=3800):
     """echo of the place: a few early walls, then a soft tail"""
     n = int(seconds * 1.15 * SR)
@@ -86,8 +137,23 @@ def board_track(spec, sol, shots, n):
     clicks = [click(rng) for _ in range(40)]
     lasts = [click(rng, 1.12, True) for _ in range(12)]
     airs = [whiff(rng) for _ in range(10)]
-    cams = {k: fc.Cam(v, B["cols"], B["rows"]) for k, v in spec["views"].items()}
     log = []
+
+    def seen(t):
+        """the camera at a moment: near or far, left or right"""
+        s = next((s for s in reversed(shots) if s["f0"] / fc.FPS <= t + 1e-6), shots[0])
+        v = spec["views"][s["view"]]
+        if "path" in v:
+            v = fc.path_view(v, round(fc.ride(s, v, t), 2))
+        k = (s["view"], v["across"], v["az"] if "az" in v else 0)
+        if k not in cams:
+            cams[k] = fc.Cam(v, B["cols"], B["rows"])
+        return cams[k], v
+    cams = {}
+    # a hundred flaps at once are not a hundred times as loud
+    every = np.sort([f["t1"] for m in sol["mods"].values() for f in m["flaps"]])
+    crowd = lambda t: np.searchsorted(every, t + 0.03) - np.searchsorted(every, t - 0.03)  # noqa: E731
+    most = 14                                             # of a crowd only so many are drawn one by one
 
     def put(x, t, g, pan, send):
         i = int(round(t * SR))
@@ -105,14 +171,16 @@ def board_track(spec, sol, shots, n):
             t = f["t1"]
             if not 0 <= t < n / SR:
                 continue
-            s = next(s for s in reversed(shots) if s["f0"] / fc.FPS <= t + 1e-6)
-            cam = cams[s["view"]]
-            v = spec["views"][s["view"]]
+            log.append(round(t, 4))
+            many = crowd(t)
+            if many > 4 * most and rng.random() > 4 * most / many:
+                continue
+            cam, v = seen(t)
             p, z = cam.project(np.array([*fc.cell_centre(c, r, B["cols"], B["rows"])]).take([0, 0, 1]) * [1, 0, 1])
             u = float((p[0] - fc.W / 2) / fc.W)
             off = max(0.0, abs(u) - 0.5) + max(0.0, abs(float(p[1]) - fc.H / 2) / fc.H - 0.5)
             near = -8.0 * math.log10(v["across"] / 5) - 14 * min(off, 1.0)
-            lev = -21 + near + rng.normal(0, 1.7) + (3.0 if f["last"] else 0)
+            lev = -21 + near + rng.normal(0, 1.7) + (3.0 if f["last"] else 0) - 6.5 * math.log10(max(1.0, min(many, 4 * most) / 6)) + (2.0 if f.get("beat") else 0)
             send = db(-15 + 7 * math.log10(v["across"] / 5) + spec["theme"]["room"].get("echo_db", -17) + 17)
             x = lasts[rng.integers(len(lasts))] if f["last"] else clicks[rng.integers(len(clicks))]
             k = pitch * rng.uniform(0.97, 1.03)
@@ -120,13 +188,63 @@ def board_track(spec, sol, shots, n):
             put(x, t, db(lev), float(np.clip(u * 1.5, -0.85, 0.85)), send)
             if v["across"] < 5:
                 put(airs[rng.integers(len(airs))], t - 0.052, db(lev - 13), float(np.clip(u * 1.5, -0.85, 0.85)), 0)
-            log.append(round(t, 4))
     for h in sol["holds"]:                               # the whole row comes to rest: the case answers
         if h["run"] > 0 and 0 < h["at"] < n / SR - 0.4:
-            s = next(s for s in reversed(shots) if s["f0"] / fc.FPS <= h["at"])
+            _, v = seen(h["at"])
             m = int(0.22 * SR)
             x = 0.8 * damped(96, 0.045, m) + 0.5 * damped(188, 0.030, m) + 0.18 * damped(530, 0.012, m)
-            put(x, h["at"], db(-17 - 8 * math.log10(spec["views"][s["view"]]["across"] / 5)), 0, db(-9))
+            put(x, h["at"], db(-17 - 8 * math.log10(v["across"] / 5)), 0, db(-9))
+    beat = spec.get("beat")
+    if beat:                                             # flaps that fall together on the grid strike the case together: the pulse
+        G = 60 / beat["bpm"] / beat.get("grid", 4)
+        when_ = {}
+        for h in sol["holds"]:
+            if h["run"] > 0 and fc.when(spec, beat.get("from", 0)) <= h["at"] <= fc.when(spec, beat.get("to", 1e9)):
+                for q in h["cells"]:
+                    for f in sol["mods"][q]["flaps"]:
+                        if h["start"] - 0.01 <= f["t0"] and f["t1"] <= h["at"] + 0.01:
+                            k = (h["id"], round((h["at"] - f["t1"]) / G * 2))
+                            when_.setdefault(k, [h["at"] - k[1] * G / 2, 0])[1] += 1
+        for (_, j), (t, c) in when_.items():
+            if c < 2 or not 0 < t < n / SR - 0.3:
+                continue
+            m = int(0.18 * SR)
+            strong = 0 if j % 8 == 0 else -4 if j % 4 == 0 else -8 if j % 2 == 0 else -13
+            f0 = 132 if j % 8 == 0 else 176 if j % 4 == 0 else 236
+            put(damped(f0, 0.035, m) + 0.45 * damped(f0 * 2.7, 0.012, m) + 0.2 * damped(1450, 0.004, m), t, db(-15 + strong + 3 * math.log10(min(c, 40))), 0.25 * (-1) ** j, db(-10))
+    for e in spec.get("hits", []):
+        t = fc.when(spec, e["at"])
+        g = db(e.get("db", 0))
+        if e["kind"] == "low":
+            put(thump(rng), t, g * db(-12), 0, db(-14))
+        elif e["kind"] == "lamp":
+            put(relay(rng), t, g * db(-14), -0.3, db(-5))
+            put(buzz(rng, False), t + 0.02, g * db(-36), -0.3, db(-12))
+        elif e["kind"] == "lift":
+            for j, d in enumerate((0, 0.13, 0.22, 0.40)):
+                put(relay(rng), t + d, g * db(-16 - j), (-0.5, 0.4, -0.1, 0.6)[j], db(-4))
+            put(buzz(rng, True), t + 0.05, g * db(-38), 0, db(-12))
+    for e in spec.get("people", []):                     # heels on stone, far below everything else
+        t0, d = fc.when(spec, e["at"]), 1 if e.get("way", "right") == "right" else -1
+        for j, t in enumerate(np.arange(0.1, e["secs"], 0.52)):
+            p = t / e["secs"]
+            put(step(rng), t0 + t, db(-33 + 6 * math.sin(math.pi * p)), d * (2 * p - 1) * 0.8, db(-3))
+    for e in spec.get("movers", []):
+        kind = e.get("sound", "train" if "train" in e["name"] or "coach" in e["name"] else "plane" if "plane" in e["name"] else None)
+        if kind:
+            i = int(fc.when(spec, e["at"]) * SR)
+            x = drive_by(kind, e["secs"], rng)
+            i0 = max(0, i)
+            x = x[i0 - i: i0 - i + n - i0]
+            pan = np.linspace(-0.7, 0.7, len(x)) * (-1 if e.get("pan") == "left" else 1)
+            a = (pan + 1) * math.pi / 4
+            st = np.stack([x * np.cos(a), x * np.sin(a)], 1) * db(-25 + e.get("db", 0))
+            dry[i0:i0 + len(x)] += st
+            wet[i0:i0 + len(x)] += st * 0.25
+    for m in sol["mods"].values():                       # the flap that sticks: a dry tick where it catches
+        for f in m["flaps"]:
+            if f["hold"]:
+                put(clicks[3] * 0.6, f["t0"] + 0.085, db(-24), 0, db(-14))
     return dry, wet, sorted(log)
 
 
@@ -165,9 +283,15 @@ def main():
     ir = hall(R.get("echo", 1.4), rng)
     echo = np.stack([signal.fftconvolve(wet[:, c], ir[:, c])[:n] for c in range(2)], 1)
     tone = room_tone(n, R, rng, spec["theme"].get("fan"))
+    # the room follows the lamps: when the house goes dark its hum stops
+    ts = np.arange(0, spec["duration"] + 0.1, 0.1)
+    lit = np.array([float(np.mean(fc.light_at(spec, t).get("house", np.ones(3)))) for t in ts]).clip(0, 1.3)
+    tone *= (0.30 + 0.70 * np.interp(np.arange(n) / SR, ts, lit))[:, None]
     spans = [(fc.when(spec, h["at"]) - h.get("secs", 0.5), fc.when(spec, h["at"])) for h in spec.get("hush", [])]
     g = ramp_gain(n, spans, -20)[:, None]
     board = (dry + echo) * db(spec.get("board_db", 0)) + tone
+    pk = 0.5
+    board = np.where(np.abs(board) > pk, np.sign(board) * (pk + 0.4 * np.tanh((np.abs(board) - pk) / 0.4)), board)      # a crowd of flaps never strikes through
     vo = fc.ROOT / "studio/public/vo" / a.id / "vo.wav"
     v = voice(vo, n, spec["vo_at"]) if vo.exists() else np.zeros((n, 2))
     env = signal.sosfiltfilt(signal.butter(1, 5, fs=SR, output="sos"), np.abs(v).mean(1))

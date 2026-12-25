@@ -1,33 +1,55 @@
 {
- "theme": "night-airport",
- "duration": 12.0,
+ "theme": {"base": "night-airport", "lights+": [
+  {"name": "alarm", "at": [0.9, -1.2, 0.95], "to": [0, 0, 0], "size": [0.35, 0.35], "power": 90, "color": [1, 0.05, 0.03]}]},
+ "duration": 15.5,
  "vo_at": 0.3,
- "board": {"cols": 8, "rows": 7, "title": "DEPARTURES"},
- "rows": [
-  {"row": 1, "steps": [
-   {"text": "SAME", "at": 0, "how": "set"},
-   {"text": "START", "at": 9.2, "how": "sweep", "spread": 0.5}]},
-  {"row": 2, "steps": [
-   {"text": "EMAIL", "at": 0, "how": "set"},
-   {"text": "SPAM", "at": 3.6},
-   {"text": "FREE", "at": 9.6, "how": "sweep", "spread": 0.4}]},
-  {"row": 4, "ink": [0.75, 0.36, 0.03], "steps": [
-   {"text": "MAIL", "at": 0, "how": "set"},
-   {"text": "REPLY", "at": 6.4}]}
+ "board": {"cols": 10, "rows": 5, "bars": false},
+ "show": [
+  {"at": 0, "picture": "envelope", "how": "set"},
+  {"at": 1.9, "big": "SPAM", "area": [1, 1, 8, 3], "paper": "red", "wave": "centre", "spread": 0.6},
+  {"at": 1.7, "fill": "black", "area": [0, 0, 10, 1], "wave": "top"},
+  {"at": 1.7, "fill": "black", "area": [0, 4, 10, 1], "wave": "bottom"},
+  {"at": 1.8, "fill": "black", "area": [0, 1, 1, 3]},
+  {"at": 1.8, "fill": "black", "area": [9, 1, 1, 3]},
+  {"at": 6.0, "big": "REPLY", "area": [0, 1, 10, 3], "paper": "green", "wave": "left", "spread": 0.7, "flips": 4},
+  {"at": 8.9, "big": "START", "area": [0, 0, 10, 2], "paper": "amber", "ink": [0.012, 0.012, 0.012], "wave": "diagonal", "spread": 0.5},
+  {"at": 9.2, "big": "FREE", "area": [1, 2, 8, 2], "paper": "amber", "ink": [0.012, 0.012, 0.012], "wave": "diagonal", "spread": 0.5},
+  {"at": 8.9, "fill": "black", "area": [0, 2, 1, 3]},
+  {"at": 8.9, "fill": "black", "area": [9, 2, 1, 3]},
+  {"at": 11.4, "big": "MAILINFRA.CO", "area": [0, 0, 10, 2], "wave": "left", "spread": 0.8},
+  {"at": 11.3, "fill": "black", "area": [0, 2, 10, 2], "wave": "left"},
+  {"at": 12.9, "text": "PAY WHEN", "row": 3, "col": 1, "ink": "amber"},
+  {"at": 13.3, "text": "IT WORKS", "row": 4, "col": 1, "ink": "amber"}
  ],
+ "light": [
+  {"at": 0, "set": {"alarm": 0}},
+  {"at": 1.9, "set": {"key": 0.12, "house": 0.2, "alarm": 1}, "secs": 0.3},
+  {"at": 5.4, "set": {"key": 1, "house": 1, "alarm": 0}, "secs": 1.0}
+ ],
+ "people": [
+  {"at": 2.9, "secs": 1.9, "way": "right", "near": 1.6, "who": "bag"},
+  {"at": 13.4, "secs": 2.3, "way": "left", "near": 1.4, "who": "coat", "head": 0.72}
+ ],
+ "beams": [{"lamp": "key", "from": [-2, 2], "to": [11, 2], "at": 6.4, "secs": 1.6, "width": 3, "gain": 1.2}],
+ "beat": {"bpm": 112, "grid": 4},
+ "hits": [{"at": 1.9, "kind": "low"}, {"at": 1.95, "kind": "lamp"}, {"at": 5.4, "kind": "lift"}],
  "views": {
-  "read": {"at": [3.5, 2.6], "across": 9.2, "fov": 34, "az": 9, "el": -9, "ap": 14, "px": [540, 800]},
-  "macro": {"at": [1.6, 1.95], "across": 2.2, "fov": 28, "az": -34, "el": -16, "ap": 20, "focus": [1.4, 2, 0]},
-  "rake": {"at": [2.6, 2.2], "across": 4.6, "fov": 30, "az": -58, "el": -10, "ap": 16, "focus": [1.5, 2]},
-  "wide": {"at": [3.5, 3], "across": 21, "fov": 46, "az": -10, "el": -5, "ap": 18, "px": [540, 640], "floor": {"z": -1.1667, "k": 0.3}}
+  "pushin": {"ap": 12, "ease": "soft", "bake": 0.7, "path": [
+   {"at": [4.5, 2], "across": 28, "fov": 46, "az": -16, "el": -5, "px": [540, 760]},
+   {"at": [4.5, 2], "across": 11.6, "fov": 46, "az": 9, "el": -8, "px": [540, 800]}]},
+  "macro": {"at": [4.6, 2.1], "across": 3.2, "fov": 28, "az": -36, "el": -14, "ap": 18},
+  "read": {"at": [4.5, 2], "across": 12.2, "fov": 40, "az": -8, "el": -7, "ap": 14, "px": [540, 780]},
+  "end": {"like": "read", "az": 10, "across": 11.9},
+  "crane": {"ap": 14, "ease": "soft", "path": [
+   {"at": [4.5, 1.2], "across": 15, "fov": 46, "az": 20, "el": 14, "px": [540, 800]},
+   {"at": [4.5, 2], "across": 11.6, "fov": 46, "az": 6, "el": -8, "px": [540, 790]}]}
  },
  "shots": [
-  {"view": "read", "from": 0, "what": "two words that belong together", "move": {"to": {"in": 0.05}}},
-  {"view": "macro", "from": 2.4, "what": "the hinge while the row runs", "kick": 2},
-  {"view": "read", "from": {"land": [2, "SPAM"], "plus": -0.1}, "what": "the verdict", "kick": 3, "move": {"from": {"in": 0.10}, "to": {"in": 0.13}}},
-  {"view": "rake", "from": 5.2, "what": "the other row runs", "kick": 2},
-  {"view": "read", "from": 6.3, "what": "a reply"},
-  {"view": "wide", "from": 7.8, "what": "the hall", "move": {"to": {"in": 0.04}}},
-  {"view": "read", "from": 8.7, "what": "the offer"}
+  {"view": "pushin", "from": 0, "what": "from the hall to the board; the verdict lands on the way"},
+  {"view": "read", "from": 3.4, "what": "red room, somebody passes", "kick": 2},
+  {"view": "macro", "from": 5.1, "what": "the hinges while the word changes", "crop": true, "kick": 2},
+  {"view": "read", "from": 5.9, "what": "a reply, the lamps come back", "kick": 3, "move": {"to": {"in": 0.04}}},
+  {"view": "crane", "from": 8.0, "what": "the offer builds in three beats", "ride": [0, 1]},
+  {"view": "end", "from": 12.2, "what": "the price; a person walks through to the end", "move": {"from": {"in": 0.0}, "to": {"in": 0.05}, "ease": "linear"}}
  ]
 }

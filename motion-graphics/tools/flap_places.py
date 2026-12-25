@@ -92,8 +92,8 @@ class Set:
         L(bp.outputs[0], b.inputs["Normal"])
         return m
 
-    def surface(self, tex, size=2.0, wear=0.5, wet=0.0, tint=(1, 1, 1), rough=1.0, bump=0.8, rough_add=0.0):
-        """a scanned surface that was used: large stains, walked paths, the tile repeat broken up, puddles where `wet` > 0"""
+    def surface(self, tex, size=2.0, wear=0.5, wet=0.0, tint=(1, 1, 1), rough=1.0, bump=0.8, rough_add=0.0, tiles=False):
+        """a scanned surface that was used: large stains, walked paths, the repeat broken up (not for `tiles`, whose joints must run on), puddles where `wet` > 0"""
         m = self.scan(tex, size, tint, rough, bump, 0.0, rough_add)
         nt = m.node_tree
         L = nt.links.new
@@ -128,7 +128,7 @@ class Set:
         mul = next(n for n in nt.nodes if n.type == "MIX")
         two = nt.nodes.new("ShaderNodeMix")
         two.data_type = "RGBA"
-        L(noise(0.9 / size, 3, 0.45, 0.55, 0, 1), two.inputs["Factor"])
+        L(noise(0.9 / size, 3, 0.45, 0.55, 0, 0 if tiles else 1), two.inputs["Factor"])
         L(im.outputs[0], two.inputs["A"])
         L(t2.outputs[0], two.inputs["B"])
         L(two.outputs["Result"], mul.inputs["A"])
@@ -194,6 +194,12 @@ class Set:
                     elif park:
                         m.root.location = tuple(b)
 
+    def case(self, at, rot=0.0, size=1.0, tint=None):
+        """a leather suitcase, the plain one of the scan"""
+        d, a = 0.575 * size, math.radians(rot)
+        at = (at[0] - d * math.cos(a), at[1] - d * math.sin(a), at[2])
+        return self.model("vintage_suitcase", at, rot, 1.25 * size, tint=tint, without="_02")
+
     # ---- shapes, collected per material and written as one mesh at the end
     def add(self, mat, v, f, smooth=False):
         p = self.parts.setdefault((mat.name, smooth), [mat, [], []])
@@ -248,11 +254,16 @@ class Set:
             v += [(x0, y, z0 + d), (x1, y, z1 + d)]
         self.add(mat, v, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(n)], True)
 
-    def model(self, name, at, rot=0.0, size=1.0, tilt=0.0):
-        """a scanned object from Poly Haven standing at a place"""
+    def model(self, name, at, rot=0.0, size=1.0, tilt=0.0, tint=None, without=None):
+        """a scanned object from Poly Haven standing at a place; tint multiplies its colour,
+        `without` drops parts by a piece of their name, for example one with stickers"""
         old = set(bpy.data.objects)
         bpy.ops.import_scene.gltf(filepath=str(fc.CACHE / "models" / name / f"{name}.gltf"))
         new = [o for o in bpy.data.objects if o not in old]
+        if without:
+            for o in [o for o in new if o.type == "MESH" and (without in o.name or any(without in m.name for m in o.data.materials if m))]:
+                new.remove(o)
+                bpy.data.objects.remove(o)
         e = bpy.data.objects.new(name, None)
         bpy.context.scene.collection.objects.link(e)
         e.parent = self.root
@@ -262,7 +273,35 @@ class Set:
             if o.parent is None:
                 o.parent = e
         self.objs += [o for o in new if o.type == "MESH"]
+        if tint:
+            for o in new:
+                for sl in o.material_slots if o.type == "MESH" else ():
+                    m = sl.material = sl.material.copy()
+                    b = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+                    if not b:
+                        continue
+                    x = m.node_tree.nodes.new("ShaderNodeMix")
+                    x.data_type, x.blend_type = "RGBA", "MULTIPLY"
+                    x.inputs["Factor"].default_value = 1
+                    x.inputs["B"].default_value = (*tint, 1)
+                    k = b.inputs["Base Color"]
+                    if k.links:
+                        m.node_tree.links.new(k.links[0].from_socket, x.inputs["A"])
+                    else:
+                        x.inputs["A"].default_value = k.default_value
+                    m.node_tree.links.new(x.outputs["Result"], k)
         return e
+
+    def rope(self, posts, metal, cloth):
+        """posts with a sagging rope between them"""
+        for x, y in posts:
+            self.tube((x, y, 0), (x, y, 0.025), 0.17, metal, 28)
+            self.tube((x, y, 0.025), (x, y, 0.96), 0.022, metal, 18)
+            self.ball((x, y, 0.98), 0.040, metal, 16)
+        for (xa, ya), (xb, yb) in zip(posts, posts[1:]):
+            q = [(xa + (xb - xa) * t, ya + (yb - ya) * t, 0.90 - 0.26 * 4 * t * (1 - t)) for t in np.linspace(0, 1, 13)]
+            for a, b in zip(q, q[1:]):
+                self.tube(a, b, 0.018, cloth, 10)
 
     def done(self):
         for (name, smooth), (mat, v, f) in self.parts.items():
@@ -385,26 +424,23 @@ def airport(spec, T):
 def railway(spec, T):
     P = T["hall"].get("place", {})
     S = Set(P.get("drop", 3.5))
-    stone = S.scan("concrete_floor_worn_001", 2.6, (0.95, 0.88, 0.78), 0.8)
+    stone = S.surface("worn_tile_floor", 3.2, 0.75, P.get("wet", 0.35), (1.9, 1.62, 1.30), 0.95, 1.0, tiles=True)
     cream, maroon = S.scan("painted_plaster_wall", 1.6, tuple(P.get("cream", (1.0, 0.86, 0.60)))), S.mat("maroon", tuple(P.get("band", (0.20, 0.028, 0.022))), 0.45, 0, 0.14)
     iron = S.mat("iron", tuple(P.get("iron", (0.11, 0.17, 0.16))), 0.5, 0.0, 0.15)
     rust = S.scan("rusty_corrugated_iron", 2.0, (0.75, 0.68, 0.62))
     yellow = S.mat("yellow", (0.62, 0.40, 0.05), 0.55, 0, 0.12)
+    S.lamp_mat = S.emit("platform lamp", (1.0, 0.62, 0.26), P.get("lamps", 22.0))
     dark = S.mat("dark", (0.02, 0.02, 0.02), 0.6)
     Y0, Y1 = -26, 46
     S.quad([(-7.5, Y0, 0), (4.2, Y0, 0), (4.2, Y1, 0), (-7.5, Y1, 0)], stone)
     S.box((4.12, (Y0 + Y1) / 2, -0.55), (0.35, Y1 - Y0, 1.1), stone)
     S.box((3.55, (Y0 + Y1) / 2, 0.002), (0.34, Y1 - Y0, 0.004), yellow)
     joint = S.mat("joint", (0.10, 0.085, 0.07), 0.9)
-    for y in np.arange(Y0, Y1, 1.2):
-        S.box((-1.6, y, 0.0006), (11.6, 0.012, 0.001), joint)
-    for x in np.arange(-7, 4, 1.2):
-        S.box((x, 10, 0.0006), (0.012, 72, 0.001), joint)
     # the station building on the left
     S.box((-7.7, 10, 2.2), (0.3, 72, 4.4), cream)
     S.box((-7.53, 10, 0.7), (0.03, 72, 1.4), maroon)
     for y in np.arange(-22, 44, 5.5):
-        S.box((-7.5, y, 1.25), (0.08, 1.3, 2.5), S.parts and iron)
+        S.box((-7.5, y, 1.25), (0.08, 1.3, 2.5), iron)
         S.box((-7.46, y, 1.25), (0.05, 1.1, 2.3), dark)
         S.box((-7.45, y + 2.6, 1.9), (0.08, 1.1, 1.2), iron)
         for k in range(6):
@@ -443,10 +479,18 @@ def railway(spec, T):
     for y in np.arange(-9, 40, 5.0):
         S.model("ceiling_fan", (-0.6 + 0.0, y + 2.2, 4.62), 40 * y, 1.15)
     for i, y in enumerate((3.4, 8.2, 14, 20)):
-        S.model("painted_wooden_bench", (-5.6 if i % 2 else 1.4, y, 0), 90 if i % 2 else -90, 1.25)
+        S.model("painted_wooden_bench", (-5.6 if i % 2 else 1.4, y, 0), 90 if i % 2 else -90, 1.25, tint=(0.16, 0.30, 0.24))
     S.model("hand_truck", (-4.9, 5.6, 0), 200, 1.1)
     for i, (x, y) in enumerate(((-2.2, 11.4), (-2.7, 11.9), (-2.3, 11.7))):
         S.model("wooden_crate_01", (x, y, 0.0 if i < 2 else 0.55), 20 * i, 1.0)
+    # left luggage beside the near bench: somebody is waiting for a train
+    for (x, y, z, r, k) in ((1.05, 2.05, 0, 12, 1.0), (1.55, 1.75, 0, -20, 0.85), (-4.6, 3.6, 0, 70, 1.0)):
+        S.case((x, y, z), r, k, (0.95, 0.72, 0.5) if k == 1.0 else (0.5, 0.5, 0.45))
+    for y in np.arange(-6, 40, 5.0):             # round lamps under the roof, still burning
+        for x in (-3.9, 2.7):
+            S.tube((x + 0.35, y + 2.5, 4.6), (x + 0.35, y + 2.5, 3.75), 0.012, iron, 8)
+            S.tube((x + 0.35, y + 2.5, 3.76), (x + 0.35, y + 2.5, 3.62), 0.05, iron, 24, 0.23)
+            S.ball((x + 0.35, y + 2.5, 3.60), 0.075, S.lamp_mat, 14)
     # tracks and a plain blue coach on the far line
     S.quad([(4.2, Y0, -1.05), (30, Y0, -1.05), (30, 90, -1.05), (4.2, 90, -1.05)], S.scan("concrete_floor_worn_001", 1.2, (0.42, 0.36, 0.30), 1.0, 2.0))
     rail = S.mat("rail", (0.35, 0.30, 0.26), 0.25, 1.0)
@@ -455,6 +499,17 @@ def railway(spec, T):
             S.box((x0 + dx, 30, -0.92), (0.07, 120, 0.15), rail)
         for y in np.arange(Y0, 60, 0.65):
             S.box((x0 + 0.83, y, -1.02), (2.6, 0.22, 0.12), joint)
+    if P.get("train", True):                     # "movers": [{"name": "train", ...}] sends it along the near track
+        m = S.mover("train", P.get("train_from", (6.0, 66, 0)), P.get("train_to", (6.0, -70, 0)))
+        body, band, glass = S.mat("tbody", tuple(P.get("coach", (0.030, 0.085, 0.24))), 0.3, 0, 0.1), S.mat("tband", (0.50, 0.46, 0.36), 0.35, 0, 0.1), S.emit("train window", (1.0, 0.72, 0.38), 5.5, "train")
+        for c in range(4):
+            y = c * 15.5
+            m.box((0, y, 1.45), (2.8, 14.8, 2.9), body)
+            m.box((0, y, 1.80), (2.84, 14.82, 0.95), band)
+            m.box((0, y, 3.0), (2.5, 14.6, 0.35), dark)
+            m.box((0, y, -0.45), (2.2, 13.8, 0.8), dark)
+            for i in range(11):
+                m.box((-1.42, y - 6.3 + i * 1.26, 1.86), (0.04, 0.80, 0.62), glass)
     coach = S.mat("coach", tuple(P.get("coach", (0.030, 0.085, 0.24))), 0.35, 0, 0.12)
     light = S.mat("coachband", (0.45, 0.50, 0.52), 0.4, 0, 0.1)
     for c in range(3):
@@ -478,7 +533,7 @@ def railway(spec, T):
 def terminal(spec, T):
     P = T["hall"].get("place", {})
     S = Set(P.get("drop", 3.5))
-    terrazzo = S.scan("terrazzo_tiles", 2.4, (0.72, 0.62, 0.50), 0.55, 0.2, 0, 0.02)
+    terrazzo = S.surface("terrazzo_tiles", 2.4, 0.55, 0.0, (0.72, 0.62, 0.50), 0.55, 0.3, 0.02, tiles=True)
     walnut = S.scan("american_walnut_veneer", 1.4, (0.95, 0.72, 0.52), 0.8)
     brass = S.mat("brass", (0.72, 0.46, 0.17), 0.24, 1.0, 0.09)
     red = S.scan("dirty_carpet", 1.2, (0.55, 0.05, 0.06), 1.0)
@@ -519,11 +574,19 @@ def terminal(spec, T):
         S.model("mid_century_lounge_chair", (x, y, 0.012), r, 1.12)
     for (x, y) in ((0.1, 5.5), (0.2, 8.0)):
         S.model("side_table_01", (x, y, 0.012), 10, 1.0)
+    # the floor below the board: a runner, a rope line, a trolley somebody left, a case
+    S.box((0, 0.6, 0.006), (4.4, 6.0, 0.012), red)
+    for s in (-1, 1):
+        S.box((s * 2.12, 0.6, 0.0075), (0.05, 6.0, 0.012), brass)
+        S.rope([(s * 2.6, -1.8), (s * 2.6, 0.2), (s * 2.6, 2.2), (s * 3.9, 3.3)], brass, S.mat("ropecloth", (0.16, 0.012, 0.016), 0.8))
+    S.case((1.35, 1.7, 0.012), 24)
+    S.case((1.75, 2.25, 0.012), -12, 0.8, (0.9, 0.5, 0.36))
+    S.model("potted_plant_04", (-3.6, 3.4, 0), 20, 1.6)
     S.model("potted_plant_01", (6.6, 9.8, 0), 40, 3.0)
     S.model("potted_plant_01", (-6.8, 9.6, 0), 140, 3.2)
     # the city: towers of small warm and cold windows, far enough to turn into discs of light
     towers = S.mat("towers", (0.012, 0.014, 0.022), 0.6)
-    lit = [S.emit("w0", (1.0, 0.62, 0.28), 34), S.emit("w1", (1.0, 0.80, 0.55), 26), S.emit("w2", (0.55, 0.75, 1.0), 26), S.emit("w3", (1.0, 0.20, 0.12), 40)]
+    lit = [S.emit("w0", (1.0, 0.62, 0.28), 6.5, "city"), S.emit("w1", (1.0, 0.80, 0.55), 5, "city"), S.emit("w2", (0.55, 0.75, 1.0), 5, "city"), S.emit("w3", (1.0, 0.20, 0.12), 10, "city")]
     x = -95.0
     i = 0
     while x < 95:
@@ -540,4 +603,43 @@ def terminal(spec, T):
     return S
 
 
-PLACES = {"airport": airport, "railway": railway, "terminal": terminal}
+# ---------------------------------------------------------------- a tall concrete hall for walls of flaps and giant modules
+def gallery(spec, T):
+    P = T["hall"].get("place", {})
+    S = Set(P.get("drop", 3.4))
+    W, top, back = P.get("width", 8.0), P.get("height", 9.0), P.get("back", 3.2)
+    floor = S.surface("hangar_concrete_floor", 3.4, 0.6, P.get("wet", 0.55), (2.6, 2.6, 2.7), 0.62, 0.5)
+    wall = S.surface("concrete_wall_004", 3.2, 0.55, 0.0, (0.62, 0.63, 0.66))
+    dark = S.mat("dark", (0.020, 0.021, 0.024), 0.5, 0, 0.1)
+    steel = S.mat("steel", (0.24, 0.24, 0.25), 0.34, 1.0, 0.1)
+    S.floor(-30, 30, -26, back + 26, floor)
+    # the wall behind the board stops short of the floor hall on both sides, so the eye can go round it
+    S.box((0, back + 0.25, top / 2), (W * 1.15, 0.5, top), wall)
+    wash = S.emit("wash", (1.0, 0.70, 0.40), P.get("wash", 16.0), "wash")
+    S.box((0, back - 0.42, 0.10), (W * 1.05, 0.16, 0.10), dark)
+    S.box((0, back - 0.40, 0.155), (W * 1.0, 0.05, 0.015), wash)
+    for x in (-1, 1):                            # columns running away on both sides
+        for i, y in enumerate(np.arange(-14, back + 24, 4.6)):
+            S.box((x * (W + 0.6), y, top / 2), (0.75, 0.75, top), wall)
+    S.box((0, 4, top + 0.2), (60, 62, 0.4), dark)
+    for y in np.arange(-18, back + 24, 2.3):
+        S.box((0, y, top - 0.25), (60, 0.30, 0.55), wall)
+    cool = S.emit("tube", (0.66, 0.84, 1.0), P.get("tubes", 16.0))
+    for x in (-(W + 3.4), W + 3.4):              # tubes in the side aisles only: depth without light on the board
+        for y in np.arange(-13, back + 24, 4.6):
+            S.box((x, y, top - 1.3), (0.10, 2.6, 0.07), cool)
+    for x in (-13.5, 13.5):
+        S.box((x, 4, top / 2), (0.4, 62, top), wall)
+    S.box((0, back + 25, top / 2), (30, 0.4, top), wall)
+    door = S.emit("door", (1.0, 0.58, 0.26), P.get("door", 9.0), "door")
+    for x in (-(W + 2.8), W + 2.8):              # a lit door at the end of each aisle
+        S.box((x, back + 24.7, 1.35), (2.4, 0.08, 2.7), door)
+    for x in (-1, 1):                            # a bench each side, a rope in front of the wall
+        S.box((x * 2.6, -0.4, 0.43), (1.9, 0.46, 0.07), S.scan("american_walnut_veneer", 1.2, (0.8, 0.7, 0.6)))
+        for d in (-0.8, 0.8):
+            S.box((x * 2.6 + d, -0.4, 0.20), (0.05, 0.40, 0.40), steel)
+    S.rope([(x, 1.7) for x in np.linspace(-3.6, 3.6, 5)], steel, S.mat("ropecloth", (0.02, 0.02, 0.022), 0.8))
+    return S
+
+
+PLACES = {"gallery": gallery, "airport": airport, "railway": railway, "terminal": terminal}

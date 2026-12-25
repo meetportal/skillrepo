@@ -12,9 +12,10 @@ CACHE = ROOT / "out/flap/cache"
 UA = {"User-Agent": "flap-tool/1.0"}
 HDRI = {"night": ["rooftop_night"], "day": ["bloem_train_track_clear"], "photo": ["metro_noord", "old_depot", "dancing_hall"]}
 TEX = ["terrazzo_tiles", "concrete_floor_worn_001", "rusty_corrugated_iron", "corrugated_iron_02", "painted_plaster_wall", "rusty_metal_02",
-       "american_walnut_veneer", "green_metal_rust", "blue_metal_plate", "brown_leather", "concrete_wall_004", "marble_01", "dirty_carpet"]
+       "american_walnut_veneer", "green_metal_rust", "blue_metal_plate", "brown_leather", "concrete_wall_004", "marble_01", "dirty_carpet",
+       "worn_tile_floor", "hangar_concrete_floor"]
 MODELS = ["ceiling_fan", "mid_century_lounge_chair", "painted_wooden_bench", "hand_truck", "metal_trash_can", "potted_plant_01",
-          "modern_arm_chair_01", "side_table_01", "wooden_crate_01", "potted_plant_04", "wall_clock"]
+          "modern_arm_chair_01", "side_table_01", "wooden_crate_01", "potted_plant_04", "wall_clock", "vintage_suitcase", "hanging_industrial_lamp"]
 FONTS = {"barlow-semi-condensed": [500, 600, 700], "jost": [500, 600, 700], "overpass": [600, 700], "archivo-narrow": [600, 700], "roboto-condensed": [600, 700], "saira-semi-condensed": [600], "league-gothic": [400]}
 
 
