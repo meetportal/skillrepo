@@ -1,0 +1,146 @@
+[
+ {
+  "line": 0,
+  "source_line": 0,
+  "from": 0.0,
+  "start": 0.0,
+  "length": 1.68,
+  "gap_after": 0.33
+ },
+ {
+  "line": 1,
+  "source_line": 1,
+  "from": 2.27,
+  "start": 2.01,
+  "length": 0.83,
+  "gap_after": 0.17
+ },
+ {
+  "line": 2,
+  "source_line": 1,
+  "from": 3.3,
+  "start": 3.01,
+  "length": 0.78,
+  "gap_after": 0.17
+ },
+ {
+  "line": 3,
+  "source_line": 1,
+  "from": 4.23,
+  "start": 3.96,
+  "length": 1.13,
+  "gap_after": 0.92
+ },
+ {
+  "line": 4,
+  "source_line": 2,
+  "from": 6.18,
+  "start": 6.01,
+  "length": 0.7,
+  "gap_after": 0.42
+ },
+ {
+  "line": 5,
+  "source_line": 3,
+  "from": 7.38,
+  "start": 7.13,
+  "length": 0.52,
+  "gap_after": 0.42
+ },
+ {
+  "line": 6,
+  "source_line": 3,
+  "from": 8.33,
+  "start": 8.07,
+  "length": 0.61,
+  "gap_after": 0.64
+ },
+ {
+  "line": 7,
+  "source_line": 5,
+  "from": 12.42,
+  "start": 9.32,
+  "length": 2.04,
+  "gap_after": 0.32
+ },
+ {
+  "line": 8,
+  "source_line": 6,
+  "from": 14.97,
+  "start": 11.68,
+  "length": 1.53,
+  "gap_after": 0.52
+ },
+ {
+  "line": 9,
+  "source_line": 7,
+  "from": 17.1,
+  "start": 13.73,
+  "length": 1.25,
+  "gap_after": 0.3
+ },
+ {
+  "line": 10,
+  "source_line": 7,
+  "from": 18.77,
+  "start": 15.28,
+  "length": 1.11,
+  "gap_after": 0.5
+ },
+ {
+  "line": 11,
+  "source_line": 8,
+  "from": 21.89,
+  "start": 16.89,
+  "length": 0.95,
+  "gap_after": 0.3
+ },
+ {
+  "line": 12,
+  "source_line": 8,
+  "from": 23.28,
+  "start": 18.14,
+  "length": 0.66,
+  "gap_after": 0.85
+ },
+ {
+  "line": 13,
+  "source_line": 9,
+  "from": 25.47,
+  "start": 19.65,
+  "length": 0.78,
+  "gap_after": 0.3
+ },
+ {
+  "line": 14,
+  "source_line": 9,
+  "from": 26.41,
+  "start": 20.73,
+  "length": 0.83,
+  "gap_after": 0.55
+ },
+ {
+  "line": 15,
+  "source_line": 10,
+  "from": 27.81,
+  "start": 22.11,
+  "length": 1.42,
+  "gap_after": 0.32
+ },
+ {
+  "line": 16,
+  "source_line": 11,
+  "from": 29.61,
+  "start": 23.85,
+  "length": 1.0,
+  "gap_after": 0.26
+ },
+ {
+  "line": 17,
+  "source_line": 11,
+  "from": 30.99,
+  "start": 25.11,
+  "length": 1.81,
+  "gap_after": 0
+ }
+]
