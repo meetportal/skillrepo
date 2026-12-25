@@ -1,0 +1,68 @@
+[
+ {
+  "id": "listen",
+  "from": 0,
+  "to": 212,
+  "what": "Close on a bedside patient monitor in a dim hospital room at night: dark glass screen, phosphor-green ECG, SpO2 and DELIVERY 99% rows, patient label WILLOWRIG.CO, a COLD CAMPAIGN row marked QUEUED in amber. The status pill reads STEADY, then HEALTHY, BORING and PERFECT on the voice."
+ },
+ {
+  "id": "campaign",
+  "from": 213,
+  "to": 324,
+  "what": "The campaign row turns to SENDING, a huge spike runs through the ECG and the delivery trace bursts, the camera jolts and the heart rate word reads RAISED."
+ },
+ {
+  "id": "spam",
+  "from": 325,
+  "to": 369,
+  "what": "Amber alarm: a gently pulsing SPAM REPORT banner takes the header, the lamp on the housing glows amber, traces turn amber, HR HIGH, delivery LOW."
+ },
+ {
+  "id": "spam-two",
+  "from": 370,
+  "to": 404,
+  "what": "Red alarm: SPAM REPORT x2, the lamp and traces turn red, HR RACING."
+ },
+ {
+  "id": "invoice",
+  "from": 405,
+  "to": 506,
+  "what": "An INVOICE.PDF row slides in as SENDING; on never arrived it stamps NOT DELIVERED in solid red while the trace stutters and the delivery line drops flat."
+ },
+ {
+  "id": "running",
+  "from": 507,
+  "to": 584,
+  "what": "The banner reads STILL RUNNING; the trace stays erratic and the camera has crept closer."
+ },
+ {
+  "id": "split",
+  "from": 585,
+  "to": 817,
+  "what": "Take the weight off: the alarm clears and the camera pulls back; two Mailinfra monitors slide in beside it, trywillowrig.com and getwillowrig.io, each with a slow low cyan WARMING trace; the main monitor slows to calm green, STEADY."
+ },
+ {
+  "id": "hear",
+  "from": 818,
+  "to": 935,
+  "what": "The two monitors slide away and the camera returns close on the main screen; even beeps; the invoice row resends and turns DELIVERED; the status reads BORING again."
+ },
+ {
+  "id": "reply",
+  "from": 936,
+  "to": 997,
+  "what": "A reply card from Daniel Reyes blips onto the screen, Good timing, actually. Free for a call this week?, with an uptick in the ECG and the heart rate."
+ },
+ {
+  "id": "brand",
+  "from": 998,
+  "to": 1059,
+  "what": "The Mailinfra logo takes the header corner and a Mailinfra panel lists willowrig.co STEADY and the two sending domains WARMING."
+ },
+ {
+  "id": "cta",
+  "from": 1060,
+  "to": 1292,
+  "what": "The lower screen clears and Start free, mailinfra.co and Pay once it works. print across it in phosphor green at hero size while the calm ECG keeps sweeping above."
+ }
+]
