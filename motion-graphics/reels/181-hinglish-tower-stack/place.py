@@ -118,23 +118,26 @@ def model(name, at, turn=0, scale=1., res='2k', smooth=False):
         if o.parent is None: o.parent = e
     return e
 
-def jaal(name, cell=.17, n=15, bar=.030, z=1.55):
-    """Iron and cement screen over the courtyard: arched quatrefoils in a square grid. Its holes are the light patches."""
-    cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '2D'; cu.fill_mode = 'BOTH'; cu.extrude = .006; W = cell*n/2+.05
+def jaal(name, z=1.25, w=.70, h=.92, gap=.20, cell=.128, bar=.017, nx=5, ny=4):
+    """The open side of the veranda: a row of arched windows filled with a pierced jali. Lies over the court and is only
+    seen by the sun, so an arch of small quatrefoil light patches wanders over the tiles. Origin = middle arch."""
+    cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '2D'; cu.fill_mode = 'BOTH'; cu.extrude = .005
     def ring(p):
         s = cu.splines.new('POLY'); s.points.add(len(p)-1); s.use_cyclic_u = True
         for q, (x, y) in zip(s.points, p): q.co = (x, y, 0, 1)
-    ring([(-W, -W), (W, -W), (W, W), (-W, W)])
-    for i in range(n):
-        for j in range(n):
-            cx, cy = (i-(n-1)/2)*cell, (j-(n-1)/2)*cell; R = (cell-bar)/2; p = []
-            for k in range(64):
-                t = 2*math.pi*k/64; r = R*(.80+.20*abs(math.cos(2*t))**.8); p.append((cx+r*math.cos(t), cy+r*math.sin(t)))
-            ring(p)
-            for sx, sy in ((1, 1),):
-                ex, ey = cx+cell/2, cy+cell/2; ring([(ex+cell*.12*math.cos(q*math.pi/2), ey+cell*.12*math.sin(q*math.pi/2)) for q in range(4)] if i < n-1 and j < n-1 else [(cx, cy)]*3) if i < n-1 and j < n-1 else None
-    o = link(bpy.data.objects.new(name, cu)); o.location = (0, 0, z)
-    cu.materials.append(M('jaal', .8, colour=(.12, .11, .10)).m); o.visible_camera = False; o.visible_glossy = False; return o
+    ring([(-4, -4), (4, -4), (4, 4), (-4, 4)]); R = (cell-bar)/2; n = int(w/cell)
+    def top(x): return h*(.52+.48*(1-min(1, abs(x)/(w/2))**2.1)**.62)-h/2           # pointed arch
+    for ax in range(nx):
+        for ay in range(ny):
+            cx, cy = (ax-nx//2)*(w+gap), (ay-ny//2)*(h+gap)
+            for i in range(n):
+                for j in range(int(h/cell)+1):
+                    x, y = (i-(n-1)/2)*cell, -h/2+cell*(j+.5)
+                    if y+R*.5 > top(x): continue
+                    ring([(cx+x+R*(.76+.24*abs(math.cos(2*t))**.7)*math.cos(t), cy+y+R*(.76+.24*abs(math.cos(2*t))**.7)*math.sin(t)) for t in [2*math.pi*k/48 for k in range(48)]])
+    o = link(bpy.data.objects.new(name, cu)); o.location = (0, 0, z); cu.materials.append(M('jaal', .8, colour=(.12, .11, .10)).m)
+    for q in ('visible_camera', 'visible_glossy', 'visible_diffuse', 'visible_transmission'): setattr(o, q, False)
+    return o
 
 def pillar(at, h=2.6):
     st = lime('stone_base', 'white_plaster_rough_01', (.50, .45, .38), 3.)
@@ -176,9 +179,10 @@ def build(spec=None):
     lathe('tumbler', pr, (-.275, .20, 0), s, 128)
     lathe('chai', [(0, .070), (.0322, .070)], (-.275, .20, 0), M('chai', .15, colour=(.36, .17, .07)).m)
     # sky and sun
-    w = bpy.data.worlds.new('sky'); bpy.context.scene.world = w; w.use_nodes = True; bg = w.node_tree.nodes['Background']; bg.inputs[0].default_value = (.50, .68, 1., 1); bg.inputs[1].default_value = .75
+    w = bpy.data.worlds.new('sky'); bpy.context.scene.world = w; w.use_nodes = True; bg = w.node_tree.nodes['Background']; bg.inputs[0].default_value = (.50, .68, 1., 1); bg.inputs[1].default_value = 1.35
     sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 9; sun.color = (1, .86, .66); sun.angle = math.radians(.53); so = link(bpy.data.objects.new('sun', sun)); aim(so, 60, 50)
     jaal('jaal')
+    for n in ('back', 'left', 'right', 'front'): bpy.data.objects[n].visible_shadow = False   # the court is higher than it is wide: let the sun in
     return P
 
 def aim(o, az, el):
