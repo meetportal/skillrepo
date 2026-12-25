@@ -1,0 +1,66 @@
+{
+ "title": "Puzzle",
+ "language": "hinglish",
+ "voice_id": "hg1icMxI2KADq9a81ecq",
+ "voice_name": "Sanket",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Inbox ki picture. Bas puzzle poora karna hai.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Log pehla piece zabardasti lagate hain. Main=मेन domain se, poori list.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Fit nahi hua.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Aur poora puzzle bikhar gaya.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Invoice wala piece bhi spam mein.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Sahi tareeka?",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Pehla piece: alag sending domains.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Doosra: roz thoda warm-up.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Teesra: daily limit.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Main=मेन domain? Box mein, safe.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Aakhri piece... reply!",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Yeh puzzle Mailinfra=Mail_Infra jodta hai.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Free mein start karo. Paise tab, jab kaam kare.",
+   "gap_after": 0.0
+  }
+ ]
+}

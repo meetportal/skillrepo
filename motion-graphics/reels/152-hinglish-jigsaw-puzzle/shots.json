@@ -1,0 +1,68 @@
+[
+ {
+  "id": "table",
+  "from": 0,
+  "to": 53,
+  "what": "Top-down over a wooden table in warm light: the blue Inbox puzzle box lid fills the top, the half-built Inbox picture puzzle below it with its right column missing, loose pieces and an invoice piece on the table, and a hand already carrying a big red willowrig.co piece toward the hole."
+ },
+ {
+  "id": "force",
+  "from": 54,
+  "to": 284,
+  "what": "Glide onto the hole: the hand pushes the oversized red main domain piece over the hole, a stack of envelopes for the whole list drops onto it, and it is pressed down."
+ },
+ {
+  "id": "fit-nahi",
+  "from": 285,
+  "to": 359,
+  "what": "The piece cannot fit: it buckles with a crease, the neighbours lift, the table shakes and the puzzle trembles."
+ },
+ {
+  "id": "bikhar",
+  "from": 360,
+  "to": 399,
+  "what": "The puzzle bursts apart: every piece flies off with spin and lift, envelopes scatter, the camera pulls back over the mess."
+ },
+ {
+  "id": "spam",
+  "from": 400,
+  "to": 479,
+  "what": "The camera drops to a red SPAM tray full of face-down pieces; the invoice piece to Maya Chen flips through the air and lands on the pile."
+ },
+ {
+  "id": "sahi-tareeka",
+  "from": 480,
+  "to": 520,
+  "what": "Hard cut to the clean puzzle, everything placed except the right column, spare pieces at the sides and the box at the bottom."
+ },
+ {
+  "id": "pieces",
+  "from": 521,
+  "to": 775,
+  "what": "Close on the right column: the hand brings the Sending domains piece, then Roz thoda warm-up, then Daily limit, each hovering readable and clicking into its hole."
+ },
+ {
+  "id": "box",
+  "from": 776,
+  "to": 877,
+  "what": "Down to the open box: the hand lifts the red willowrig.co piece into the box and a green Safe tag lands on it."
+ },
+ {
+  "id": "reply",
+  "from": 878,
+  "to": 976,
+  "what": "Up to the last hole in Priya's row: the green Reply piece clicks in and a reply card from Priya Nair rises: Haan, kal baat karein?"
+ },
+ {
+  "id": "mailinfra",
+  "from": 977,
+  "to": 1034,
+  "what": "Pull back to the finished Inbox picture; a printed Mailinfra card with three healthy sending domains and warm-up on slides in."
+ },
+ {
+  "id": "offer",
+  "from": 1035,
+  "to": 1230,
+  "what": "Cut to the box lid with the Inbox picture: a sticker lands and prints Free mein start karo., mailinfra.co underlined and Paise tab, jab kaam kare. Hold."
+ }
+]

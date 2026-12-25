@@ -38,7 +38,11 @@ studio = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "studio"
 tmp = tempfile.mkdtemp()
 queue = [str(f) for b in bad for f in (b, b)]
 env = dict(os.environ, SCALE="1", FORMAT="png")
-subprocess.run(["node", "stills.mjs", entry, comp, tmp] + queue, cwd=studio, env=env, check=True, capture_output=True)
+for attempt in range(3):
+    if subprocess.run(["node", "stills.mjs", entry, comp, tmp] + queue, cwd=studio, env=env, stdout=subprocess.DEVNULL).returncode == 0:
+        break
+else:
+    sys.exit("stills failed three times")
 
 inputs, chain, last = [], [], "[0:v]"
 for k, b in enumerate(bad):
