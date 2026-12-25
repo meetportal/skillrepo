@@ -94,3 +94,31 @@ Draw items before machines, so they disappear into the tunnels and come out the 
 - Changing belt speed mid-scene breaks `beltItems` positions; keep one speed per belt and change spacing instead.
 - Negative spawn times fill the belt at frame 0; without them the hook starts on an empty belt.
 - The bin's front panel hides anything drawn below its top third, so piles are drawn above the rim.
+
+## Premium kit
+
+`studio/src/v4/kits/sorting-floor-pro.tsx` turns the flat line into a warmly lit mail sorting hall seen side-on and slightly from above, with the camera riding close to the belt. Brick walls with arched steel windows at dusk, a painted dado with a yellow pinstripe, green enamel pendant lamps throwing warm cones, a concrete floor with hazard bands and a yellow safety railing that slides past in the foreground. The belts are steel conveyors with a moving rubber top, a riveted side plate with a hazard band and stencilled domain plates, turning return rollers and legs. The mail is kraft parcel-envelopes (an envelope flap pressed into the front, a printed label sticker with a colour band) and identical white COLD mailers. Everything is 2D: the elevated view is a visible top face on every belt and parcel, depth comes from draw order, a 0.7 parallax wall layer and a 1.3 parallax foreground rail. No CSS 3D, no image textures (the grain and logos are mounted in `Preload`).
+
+Example: reel `157-hinglish-sorting-line`, composition `MailFactory`, folder `studio/src/v4/reel157`. Start a new reel by copying that folder: `timing.ts` holds every beat through `w(index)` and the caption groups, `index.tsx` lays out two worlds (the old one-belt floor and the rebuilt floor, side by side in world space, swapped under a blueprint wipe) with one camera rig, and `sound.ts` builds `cues.json` and `shots.json` from the same timing.
+
+| Component | Props | For |
+|---|---|---|
+| `Layer`, `rig`, `Place`, `shakeAt` | `cam` (`x`, `y`, `zoom`), `px` parallax | the world camera, keyframed moves, positioned children, impact shake |
+| `makeTravel` | speed keys `[frame, px per frame]` | a belt's travel as a function of frame (stops, rushes), plus `reach` to find when an item crosses a point, so items stay locked to the belt through speed changes |
+| `HallWall`, `HallFloor`, `PendantLamp`, `FgRail`, `WarmLight` | windows, lamp positions, hazard lines | the hall, its light and the foreground railing |
+| `Conveyor` | `x`, `y`, `w`, `travel`, `plate`, `plateEvery`, `legsTo`, `gap` (`x0`, `x1`, `open`), `lamp` | a belt; `gap` cuts a double trapdoor whose flaps swing down in the screen plane |
+| `Parcel`, `ParcelAt` | `kind` (`invoice`, `offer`, `support`, `cold`, `try`, `get`, `email`, `reply`), `w`, `rot`, `warm`, `chill`, `dim`, `badge` | the mail; `warm` and `chill` tint it after or before the oven, `badge` adds a tick |
+| `Hopper` | `label`, `shake`, `pour` | the source that floods the belt |
+| `SpeedDial` | `value` | a belt speed gauge from dheere to tez, no digits |
+| `ScannerBack`, `ScannerFront` | `color`, `glow`, `scan`, `lamp`, `lampOn` | a glowing arch the belt runs through, with a sweeping scan line and a red or green lamp; draw items between the two halves |
+| `BinBack`, `BinFront` | `label`, `color`, `glow`, `depth` | a big riveted bin seen from above; draw the pile between the halves so it shows over the rim |
+| `Tag` | `text`, `swing` | a manila tag in handwriting that swings onto an item |
+| `BlueprintWipe` | `inP`, `outP`, `draw` | a full-frame blueprint that wipes in, draws the new plan and wipes out, hiding the world swap |
+| `Dock`, `WarmOven`, `LimitGate`, `InboxHouse`, `Chute` | lane letters and domains, `heat`, arms with `lift` and `quota`, glow | the rebuilt floor: a dock per sending domain, an oven whose dial and mouths go from cold blue to warm orange, flap gates that let one item through at a time, the green INBOX housing and the REPLIES chute |
+| `HangingSign` | `glow`, `glowColor` | enamel signs on chains (the domain over the old belt, MAIN LINE) |
+| `ReplyCard`, `MiniCard`, `MailinfraPlate`, `FactorySign` | | the hero reply, the cards filling the reply bin, the maker's plate with healthy domains, and the bulb-lit sign carrying the call to action |
+| `FloorCaptions` | `lines`, `y` | captions on a dark plate with a hazard edge; move them to the top band while a bin label fills the lower frame |
+
+Scene grammar in the example: a flash-forward on the SPAM bin (the invoice on the heap with a bekasoor tag), a hard cut to the hall where INVOICE, OFFER LETTER and SUPPORT REPLY each hop as they are named with the camera gliding from one to the next; the hopper floods the belt with identical COLD mailers around the invoice; the speed dial swings to tez; the pile stops under the scanner arch, the scan line sweeps, the light turns a gentle red, the trapdoor opens and the heap tumbles into the bin, the invoice last; the hall dims and the tag swings on; a blueprint draws lines A, B and C, the oven, the gate and the main line; the rebuilt floor lights lane by lane and the docks light with the sending domains; the oven dial climbs and the mailers come out warm; flap gates pass one at a time while quota lamps fill; a cut up to the MAIN LINE mezzanine carrying only invoices (each with a tick) and work mail; the lanes run into the INBOX housing, reply cards drop from the chute into the REPLY bin and the top reply rises; the maker's plate swings down; a tilt up to the factory sign for the call to action.
+
+Checks for this kit: labels stay 40 px or more after the camera zoom (parcel labels are sized from the parcel width, so keep parcels at 330 px or wider); the pile in a bin must rise over the front rim or nobody sees it; a flap hinged in the screen plane is a plain 2D rotate, never a 3D flip; colour helpers accept hex or `rgb()` strings; keep the belt and its items on one `makeTravel` so nothing slides; never render the two worlds at once; run a short real video render of the belt and scanner section to check for flicker, not only stills.
