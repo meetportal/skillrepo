@@ -56,7 +56,7 @@ def cast(film):
                 order = sorted(names, key=lambda n: (near.count(n), tc.h01(film.id, root, b["id"], n)))
                 c = order[0]
             B[root, b["id"]] = {**b, "key": f"{film.id}|{root}|{b['id']}", "colour": "wood" if c == "bare" else c, "style": style, "wear": float(np.clip(b.get("wear", P["wear"]) * (0.45 + 1.15 * tc.h01(film.id, root, b["id"], "wear")), 0, 1)), "font": P["font"], "marks": {},
-                                "ink": c if c in tb.INK else ["red", "blue", "green"][int(tc.h01(b["id"]) * 3)], "framed": P.get("frames", True)}
+                                "ink": c if isinstance(c, str) and c in tb.INK else ["red", "blue", "green"][int(tc.h01(b["id"]) * 3)], "framed": P.get("frames", True)}
     for p in film.paint:
         if p["take"] not in roots:
             continue
@@ -74,7 +74,7 @@ def cast(film):
         for k in (range(6) if f == "all" else [tc.FACES.index(f)]):
             painted = b["style"] != "natural"
             m = {"turn": w.get("quarter", 0), "ink": w.get("ink") or ("cream" if painted and b["colour"] not in ("cream", "white", "yellow", "wood") else "red"), "field": bool(w.get("field", False))}
-            b["marks"][k] = {**m, **({"print": w["print"]} if "print" in w else {"text": w["text"]})}
+            b["marks"][k] = {**m, **({"print": w["print"], "size": w.get("size", 0.7)} if "print" in w else {"text": w["text"]})}
     for w in film.spec.get("words", []):
         if "share" not in w:
             continue

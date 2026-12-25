@@ -533,6 +533,9 @@ def single(film, b, out, drops, waits, rng, seed, name):
     elif len(at) == 2:
         below = [o["pos"][2] + o["size"][2] / 2 for o in out if abs(o["pos"][0] - at[0]) < (o["size"][0] + size[0]) / 2 - 0.02 and abs(o["pos"][1] - at[1]) < (o["size"][1] + size[1]) / 2 - 0.02 and o["id"] not in drops]
         at = [*at, max(below, default=0) + size[2] / 2 + 0.01]
+    if b.get("mess"):                                           # put down a little differently with every seed
+        at = [at[0] + rng.gauss(0, 0.05) * b["mess"], at[1] + rng.gauss(0, 0.05) * b["mess"], at[2]]
+        b = {**b, "turn": b.get("turn", 0) + rng.gauss(0, 2.5) * b["mess"]}
     d = drops.get(b["id"])
     if d:
         j = d.get("loose", 0.12) * (seed > 0)

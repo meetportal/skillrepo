@@ -312,7 +312,7 @@ def make(b, paint, home, folder, n):
                 a, c = (w, h) if k % 2 == 0 else (h, w)
                 if "print" in m:
                     pic = picture(m["print"], home)
-                    s = int(min(a, c) * 0.70)
+                    s = int(min(a, c) * min(1.0, m.get("size", 0.7)))
                     mask = np.zeros((c, a), np.float32)
                     mask[(c - s) // 2:(c - s) // 2 + s, (a - s) // 2:(a - s) // 2 + s] = cv2.resize(pic, (s, s), interpolation=cv2.INTER_AREA)
                 else:
