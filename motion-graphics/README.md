@@ -44,7 +44,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-tier-list/SKILL.md` | skill 38: a tier board where each option wobbles and drops into its row, the Mail Infra setup lands in S |
 | `skills/motion-slot-machine/SKILL.md` | skill 39: an arcade slot machine that lands SPAM, BLOCKED and BOUNCE, then a rebuilt machine hits an INBOX jackpot |
 | `skills/motion-shell-game/SKILL.md` | skill 40: a shell game on green felt: the ball under one cup comes up burnt, then every cup lifts on a green ball |
-| `skills/motion-tower-stack/SKILL.md` | skill 41: toy blocks stacked on one tower until a giant block topples it, then short steady towers rise |
+| `skills/motion-tower-stack/SKILL.md` | skill 41: real-looking wooden blocks filmed in Blender: a tower is hit, collapses in a true simulation, the rubble spells a word, and the same blocks build the fix (`tools/tower.sh`) |
 | `skills/motion-pocket-pet/SKILL.md` | skill 42: an egg-shaped pixel pet toy that gets sick from overfeeding, then a care routine brings it back happy |
 | `skills/motion-word-guess/SKILL.md` | skill 43: a five letter guessing game: SPAM is the wrong answer, INBOX flips all green |
 | `skills/motion-sports-broadcast/SKILL.md` | skill 44: a live match broadcast with a telestrator drawing the Mail Infra play into the INBOX goal |
