@@ -59,7 +59,8 @@ function run(T, full, file) {
 
   const own = new Map(), B = [], N = T.blocks.length;
   const mark = (c, i) => own.set(c.handle, i);
-  const ground = w.createRigidBody(R.RigidBodyDesc.kinematicPositionBased());
+  // only a floor that jumps is a moving body: a moving one would wake every sleeping tower at the first hit anywhere
+  const ground = w.createRigidBody((T.events ?? []).some((e) => e.do === "bump") ? R.RigidBodyDesc.kinematicPositionBased() : R.RigidBodyDesc.fixed());
   if (!T.no_floor) mark(w.createCollider(R.ColliderDesc.cuboid(400, 400, 5).setTranslation(0, 0, -5).setFriction(T.floor_friction ?? 0.55).setRestitution(T.floor_bounce ?? 0.3), ground), -1);
   (T.solids ?? []).forEach((s, i) => mark(w.createCollider(R.ColliderDesc.cuboid(...s.half).setTranslation(...s.at).setRotation(Q(s.quat ?? [1,0,0,0])).setFriction(0.5).setRestitution(0.3), ground), -2 - i));
   for (const [i, b] of T.blocks.entries()) {

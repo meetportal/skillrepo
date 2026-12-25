@@ -76,6 +76,8 @@ Voice first (`motion-voice`): `studio/public/vo/<id>/vo.wav` and `words.json`. I
 
 ## film.json
 
+Top level: `duration` (seconds or a time), `vo_at` (when the voice starts, 0.3), `place`, `paint`, `takes`, `clock`, `words`, `views`, `shots` (`what` is a note for you), `light`, `grade`, `sound`, `samples`.
+
 Copy `starter-film.json` in this folder; it uses nearly everything once. Lengths in **u** (one cube): x right, y away from the camera, z up, floor 0. Film times are seconds or `{"word": i}`, `{"word": i, "end": true}`, `{"line": n}`, each with `"plus"`. Words and lines count from zero.
 
 ### takes: what falls
@@ -89,7 +91,7 @@ Copy `starter-film.json` in this folder; it uses nearly everything once. Lengths
 
 - **Shapes** `cube` 1x1x1, `half` 1x1x0.5, `brick` 2x1x1, `plank` 3x1x0.5, `long` 4x1x0.5, `pillar`, `disc`, `roof`, `arch` 3x1x1.5, `ball`. `size` a factor or `[x,y,z]`. `mesh` with `"mesh": "name"`: `shapes.py` has `def name(): return verts, faces, parts` in u (`parts` = point lists, one convex piece each), optional `def material(name, block)`.
 - **Stack** `layers` from the bottom: shapes side by side, `.` a gap of half a u, `/` next row in depth, `*3` that layer three times, `cube:blue` a colour. `mess` 0 to 1. `on` a single block as foundation, or `z`. `size` scales all. Blocks are called `<stack>.<layer>.<index>` from zero; `cube cube*3` makes three layers.
-- **Single block** `at` `[x,y]` on what is below, or `[x,y,z]`; or `over` a stack with `off` `[x,y]`; `turn`, `colour`, `style`, `density` (3 for something heavy), `bounce`, `friction`.
+- **Single block** `at` `[x,y]` on what is below, or `[x,y,z]`; or `over` a stack with `off` `[x,y]`; `turn`, `colour`, `style`, `density` (3 for something heavy), `mess` (each seed puts it down a little differently), `bounce`, `friction`.
 - **Events** in take seconds:
 
 | `do` | what |
@@ -105,7 +107,9 @@ Blocks that wait for `drop`, `lower` or `set` with `from` are not there before t
 - **To make it really fall.** The solver is honest: a sound tower takes a block on its middle and stays up. Give it a weak foot (one or two cubes under a plank), let the heavy block land off its centre (`off` 0.5 to 0.8 u, `density` 1.5 to 3) and read `down` in the output of `sim` (1 = every block fell). Two cubes deep and ten high makes a dense heap; a single column throws its blocks far apart.
 - `bounce` 0.15, `friction` 0.55, `floor_bounce`, `floor_friction` in a take keep the rubble together; the defaults (0.28, 0.42, 0.3, 0.5) are livelier.
 - `"from": "fall"`: the take begins with the rubble in which that take ended, same blocks, same paint.
-- `seeds`: about 1 s of one core each. 24 to try, 60 to 160 for a word. `"seed": 27` fixes the choice; write it in when you like a fall. `wish`: `{"falls": ["tall"], "stands": ["small"], "within": 9, "down": 0.8, "up": {"BIG": "front"}}`.
+- `free.0`, `free.1` ... in such a take stand for cubes without a letter and with nothing on top, the nearest to their target. Use them in `set` and in `blocks` of a word, then the fix works with every fall.
+- **Which way it falls decides the word.** The side it falls away from ends up on top. Let the tower fall to the side, and film the standing tower from the other side, so the letters lie on faces nobody has seen. It then lies along the picture, not into it, and a word finds its row. The hit side goes down: `off` `[-0.7, 0.1]` throws this kind of tower across the picture.
+- `seeds`: about 1 s of one core each. 24 to try, 60 to 160 for a word. `"seed": 27` fixes the choice; write it in when you like a fall. `wish`: `{"falls": ["tall"], "stands": ["small"], "within": 9, "down": 0.8, "up": {"BIG": "front"}}`: which stacks fall and stand, how far (u) blocks may roll, which share must fall, which face ends up. In the list `sim` prints, lower is better; `far` counts blocks beyond `within`, `word` is how well each word reads.
 
 ### clock: which moment is seen when
 
@@ -119,14 +123,16 @@ Blocks that wait for `drop`, `lower` or `set` with `from` are not there before t
 
 `show`: take seconds, or `X.hit`, `X.floor`, `first-floor`, `break`, `rest`, `end`, or `{"moment": "X.hit", "plus": -0.1}`. Between entries the speed changes softly. `speed` fixes it at that entry. `take` starts a new run: do that on a cut. A smaller `show` later runs time backwards, which builds a structure out of its own rubble.
 
-A real tower is on the floor in a third of a second. Show falls at 0.2 to 0.4 of life, hands at 0.7 to 1. Put the hit exactly on its word and the first quarter second after it slowest: that is where weight is seen. Do not cut inside the first half second after the hit unless the next shot shows the same moment larger.
+Write the clock after `sim`: the moments depend on the tower (hit to first floor 0.25 to 1.1 s of take). To reach the rest pose without rushing, end the falling run on the cut and start a new one: `{"at": 4.2, "take": "fall", "show": "rest"}`. A few blocks still settling (`{"moment": "rest", "plus": -0.4}`) look more alive.
+
+Real blocks fall fast. Show falls at 0.2 to 0.4 of life, hands at 0.7 to 1. Put the hit exactly on its word and the first quarter second after it slowest: that is where weight is seen. Do not cut inside the first half second after the hit unless the next shot shows the same moment larger.
 
 ### words and prints
 
-- `{"text": "SPAM", "take": "fall", "when": "rest", "view": "rubble", "ink": "red"}`: painted after the fall, needs a view with `"at": "word:SPAM"`. Three to five letters, 14 cubes or more, 24 is comfortable. `sim` prints the cost; under 1.5 reads well. The engine may turn that view by up to 24 degrees and tilt it by 12 (`az_free`, `el_free`).
+- `{"text": "SPAM", "take": "fall", "when": "rest", "view": "rubble", "ink": "red"}`: painted after the fall, needs a view with `"at": "word:SPAM"`. Three to five letters, 14 cubes or more, 24 is comfortable. `sim` prints the cost; under 1.5 reads well. The engine may turn that view by up to 24 degrees and tilt it by 12 (`az_free`, `el_free`); start with `el` 45 to 50. If the letters show in an earlier shot `check` says so: cut away sooner.
 - With `"blocks": [...]` in reading order: the face each of them turns to the view gets the letter. Spaces in the text are skipped.
 - `{"text": "BLAST", "take": "fall", "block": "BIG", "face": "all"}`: a word on one block; `front back left right top bottom`, `quarter` turns it. `"field": true` puts a cream panel under it.
-- `{"print": "envelope", "share": 0.2}` scattered on cubes, kept off every face that is in view while a word reads. Prints: `envelope invoice domain plane warning clock sun moon star heart tick cross bell shield key arrow`, own black shapes in `prints/<name>.png` at 1000 px.
+- `{"print": "envelope", "share": 0.2}` scattered on cubes (or on one `block` and `face`, `size` 0.7 of its smaller side), kept off every face that is in view while a word reads. Prints: `envelope invoice domain plane warning clock sun moon star heart tick cross bell shield key arrow`, own black shapes in `prints/<name>.png` at 1000 px.
 - Inks `red blue green yellow orange cream black white` or `[r,g,b]`.
 - `paint`: `style` `natural` (bare wood, coloured line and print), `painted` (matte, worn to the wood), `lacquer` (glossy courtyard toys); `wear` 0 to 1; `font` `alfa ultra holtwood rozha bevan`; `colours` list. On painted blocks letters stand on a cream panel, so they read on any colour.
 
@@ -134,7 +140,7 @@ One cube per letter in the safe width gives about 135 px letters for four, 110 p
 
 ### Camera
 
-View: `at` a point, a block, `stack:tower`, `word:SPAM`; `across` u that fill the width there, or `wide` pixels the word fills; `az` to the right plus, `el` above plus; `lens` mm for a picture 24 mm wide; `f`; `px` where the target sits; `focus`; `roll`; `path` list of places flown through, `ease` `soft inout linear in out whip`; `follow` a block with `lag`, `keep` `[1,0,1]` (axes), `off`.
+View: `at` a point, a block, `stack:tower`, `word:SPAM`; `across` u that fill the width there, or `wide` pixels the word fills; `az` to the right plus, `el` above plus; `lens` mm for a picture 24 mm wide; `f`; `px` where the target sits; `focus`; `roll`; `path` list of places flown through (every key may stand inside an entry), `ease` `soft inout linear in out whip`; `follow` a block with `lag`, `keep` `[1,0,1]` (axes), `off`.
 Shot: `from`, `view`, `push` (0.05), `orbit`, `rise` (degrees over the shot), `hand` (0.25), `shake` (0.6, only from real hits), `focus` `[{"at","on","secs"}]`.
 
 | Shot | Numbers to start from |
@@ -146,7 +152,7 @@ Shot: `from`, `view`, `push` (0.05), `orbit`, `rise` (degrees over the shot), `h
 | hands, a row of letters | across 8.5 to 7, el 14 to 9, lens 45, f 5.6 |
 | macro on an edge | across 3, el 8, lens 70, f 5.6 |
 
-- No view over a quarter of the film. Neighbours differ by 1.6 times in size or by 25 degrees.
+- No view over a quarter of the film (films over 8 s). Neighbours differ by 1.6 times in size or by 25 degrees.
 - Low cameras make blocks big. Above `el` 20 they are toys on a floor again; keep that for words.
 - The eye may not go into the floor: height = `at` z + distance times sin(el). `check` tells.
 
@@ -200,11 +206,12 @@ One synthesised wooden knock per contact: size sets the pitch, force the level, 
 
 ## Limits and traps
 
-- **Time:** see `ENGINE-READY.md` for measured numbers. Eight samples are enough; more samples cost time and are hardly seen.
+- Walls are plain on purpose: do not let them fill more than a third of a picture; go nearer, lower, or let the window light fall on them.
+- **Time:** see `ENGINE-READY.md` for measured numbers. Six samples are enough; more cost time and are hardly seen (`"samples": 8`).
 - Changing blocks, events, seeds count or the solver changes the fall. Fix `seed` once the film is approved.
 - At 218 u/s2 the solver's default contacts are too soft: blocks sank a quarter of a cube into each other. `contact_natural_frequency` 150 in `tower_sim.mjs` cures it; `check` measures it (over 0.05 u).
 - Luck needs cubes: with fewer than 14 on the floor a word of four is rare. Raise cubes first, then `seeds`.
-- Blender's persistent data keeps the shading of the first frame on objects that turn, unless their mesh is used twice. The engine gives every block a hidden twin; do the same for things you turn yourself in `place.py`.
+- Blender's persistent data is off on purpose: with motion blur it let single blocks flash black in every fourth frame, and it kept old shading on blocks that had turned. It saves no time here. `film` names every frame with a dead black patch.
 - No hand, no string, no soft things, no liquid. Blocks do not break.
 - Letters are only painted on cubes automatically. Long words go on one long block.
 - `set` passes through other blocks on its way; send it over them (it lifts by itself) and look.

@@ -7,19 +7,19 @@
   "fall": {
    "secs": 3.5,
    "stacks": [{"name": "tower", "at": [0, 0], "turn": 8, "mess": 0.6,
-     "layers": ["cube / cube", "plank / plank", "cube . cube / cube . cube", "plank / plank", "cube cube / cube cube*2", "plank / plank", "cube cube / cube cube", "cube cube*2", "cube"]}],
-   "blocks": [{"id": "BIG", "shape": "cube", "size": 2.1, "over": "tower", "off": [0.5, -0.7], "density": 1.5, "colour": "red"}],
+     "layers": ["cube / cube", "plank / plank", "cube cube / cube cube*3", "plank / plank", "cube cube / cube cube*2", "cube cube"]}],
+   "blocks": [{"id": "BIG", "shape": "cube", "size": 2.1, "over": "tower", "off": [-0.7, 0.1], "density": 1.5, "colour": "red"}],
    "events": [{"t": 0.3, "do": "drop", "block": "BIG", "height": 7}],
    "bounce": 0.15, "friction": 0.55, "floor_bounce": 0.15, "floor_friction": 0.6, "seeds": 120, "wish": {"down": 0.9}
   },
   "fix": {
    "from": "fall", "secs": 5.2, "seeds": 1,
    "events": [
-    {"t": 0.10, "do": "set", "block": "tower.4.0", "to": [-2.2, -8], "secs": 0.9},
-    {"t": 0.75, "do": "set", "block": "tower.4.1", "to": [-1.1, -8], "secs": 0.9},
-    {"t": 1.40, "do": "set", "block": "tower.5.0", "to": [0, -8], "secs": 0.9},
-    {"t": 2.05, "do": "set", "block": "tower.5.1", "to": [1.1, -8], "secs": 0.9},
-    {"t": 2.70, "do": "set", "block": "tower.7.0", "to": [2.2, -8], "secs": 0.9}]
+    {"t": 0.10, "do": "set", "block": "free.0", "to": [-2.2, -8], "secs": 0.9},
+    {"t": 0.75, "do": "set", "block": "free.1", "to": [-1.1, -8], "secs": 0.9},
+    {"t": 1.40, "do": "set", "block": "free.2", "to": [0, -8], "secs": 0.9},
+    {"t": 2.05, "do": "set", "block": "free.3", "to": [1.1, -8], "secs": 0.9},
+    {"t": 2.70, "do": "set", "block": "free.4", "to": [2.2, -8], "secs": 0.9}]
   }
  },
  "clock": [
@@ -32,18 +32,18 @@
  ],
  "words": [
   {"text": "SPAM", "take": "fall", "when": "rest", "view": "rubble", "ink": "red"},
-  {"text": "INBOX", "take": "fix", "when": "rest", "view": "home", "blocks": ["tower.4.0", "tower.4.1", "tower.5.0", "tower.5.1", "tower.7.0"], "ink": "green"},
+  {"text": "INBOX", "take": "fix", "when": "rest", "view": "home", "blocks": ["free.0", "free.1", "free.2", "free.3", "free.4"], "ink": "green"},
   {"text": "BLAST", "take": "fall", "block": "BIG", "face": "all"},
   {"print": "envelope", "share": 0.18, "ink": "blue"}
  ],
  "views": {
-  "low": {"path": [{"at": [0, 0, 4.6], "across": 13, "az": -26, "el": 4}, {"at": [0, 0, 5.6], "across": 10.5, "az": -16, "el": 2.5}], "lens": 32, "f": 3.2, "px": [540, 860]},
-  "hit": {"at": [0, 0, 10.2], "across": 7, "az": 24, "el": -10, "lens": 40, "f": 4, "px": [540, 900]},
-  "down": {"path": [{"at": [0, 0, 5.5], "across": 14, "az": -8, "el": 5}, {"at": [0, 0, 2.5], "across": 13, "az": 6, "el": 10}], "lens": 30, "f": 4, "px": [540, 900]},
+  "low": {"path": [{"at": [0, 0, 4.6], "across": 13, "az": 28, "el": 4}, {"at": [0, 0, 5.6], "across": 10.5, "az": 17, "el": 2.5}], "lens": 32, "f": 3.2, "px": [540, 860]},
+  "hit": {"at": [0, 0, 10.2], "across": 6.6, "az": 46, "el": -9, "lens": 40, "f": 4, "px": [540, 900]},
+  "down": {"path": [{"at": [0, 0, 5.5], "across": 14, "az": 12, "el": 5}, {"at": [2.6, 0, 1.8], "across": 12, "az": 2, "el": 9}], "lens": 30, "f": 4, "px": [540, 900]},
   "rubble": {"at": "word:SPAM", "wide": 920, "az": 0, "el": 52, "lens": 50, "f": 8, "px": [540, 800]},
   "row": {"path": [{"at": [-0.6, -8, 0.8], "across": 8.5, "az": -22, "el": 14}, {"at": [0, -8, 0.7], "across": 7.2, "az": -8, "el": 10}], "lens": 45, "f": 5.6, "px": [540, 820]},
   "side": {"at": [-1.6, -8, 0.7], "across": 4.2, "az": -38, "el": 6, "lens": 60, "f": 8, "px": [560, 860]},
-  "home": {"path": [{"at": [0, -8, 0.8], "across": 6.2, "az": 24, "el": 7}, {"at": [0, -8, 0.9], "across": 7.2, "az": 6, "el": 12}], "lens": 50, "f": 5.6, "px": [540, 800]}
+  "home": {"path": [{"at": [0, -8, 0.8], "across": 7.2, "az": 24, "el": 7}, {"at": [0, -8, 0.6], "across": 6.5, "az": 2, "el": 13}], "lens": 50, "f": 5.6, "px": [540, 900]}
  },
  "shots": [
   {"from": 0, "view": "low", "what": "one more on top of a leaning tower"},

@@ -59,7 +59,7 @@ def wear_map():
     d = ImageDraw.Draw(s)
     for i in range(420):
         x, y, a = r.uniform(0, n), r.uniform(0, n), r.normal(0.3, 0.5) if i % 3 else r.uniform(0, 3.14)
-        ln, bend, g = r.gamma(1.6, 60), r.normal(0, 0.12), int(r.uniform(40, 230) * r.uniform(0.3, 1))
+        ln, bend, g = r.gamma(1.6, 38), r.normal(0, 0.03), int(r.uniform(30, 170) * r.uniform(0.2, 1))
         q = [(x + ln * k * math.cos(a + bend * k), y + ln * k * math.sin(a + bend * k)) for k in np.linspace(0, 1, 6)]
         for ox in (-n, 0, n):
             for oy in (-n, 0, n):
@@ -271,7 +271,7 @@ class Place:
     def paint(self, rgb, rough=0.5, wear=0.3, name="paint", bump=0.15):
         """painted wood or metal, handled: uneven sheen, small marks"""
         N = Nodes(name)
-        w = N.split(N.image(made("wear", wear_map), N.uv(0.9), True))
+        w = N.split(N.image(made("wear2", wear_map), N.uv(0.9), True))
         c = N.mix(N.math("MULTIPLY", w[1], 0.5 * wear), N.mix(N.math("MULTIPLY", w[0], 0.7 * wear), rgb, [x * 0.62 for x in rgb]), [min(1, x * 1.3 + 0.05) for x in rgb])
         return N.done(c, N.math("ADD", rough - 0.12 * wear, N.math("MULTIPLY", w[0], 0.3 * wear)), N.bump(w[0], bump))
 
@@ -280,7 +280,7 @@ class Place:
         d = ts.fetch("tex", tex)
         N = Nodes(tex)
         uv = N.uv(size)
-        w = N.split(N.image(made("wear", wear_map), N.uv(1.9, 0.5), True))
+        w = N.split(N.image(made("wear2", wear_map), N.uv(1.9, 0.5), True))
         c = N.image(d / f"{tex}_diff.jpg", uv)
         if mix:
             c = N.mix(N.ramp(w[0], 0.42, 0.58), c, N.image(d / f"{tex}_diff.jpg", N.uv(size * 1.31, 1.9)))
@@ -440,8 +440,8 @@ class Place:
         d = ts.fetch("tex", tex)
         N = Nodes(name or tex + " boards")
         uv = N.uv(size)
-        w = N.split(N.image(made("wear", wear_map), N.uv(1.7, 0.4, layer="Floor"), True))
-        s = N.split(N.image(made("wear", wear_map), N.uv(0.83, 1.4, (0.3, 0.1), "Floor"), True))
+        w = N.split(N.image(made("wear2", wear_map), N.uv(1.7, 0.4, layer="Floor"), True))
+        s = N.split(N.image(made("wear2", wear_map), N.uv(0.83, 1.4, (0.3, 0.1), "Floor"), True))
         c = N.mix(1.0, N.image(d / f"{tex}_diff.jpg", uv), tint, "MULTIPLY")
         c = N.mix(1.0, c, N.attr("tone").outputs["Color"], "MULTIPLY")
         h = N.new("HueSaturation")
@@ -497,8 +497,8 @@ class Place:
                         uv2.append(v[base + n][:2])
                     tn.append(col)
         N = Nodes("cement tiles")
-        w = N.split(N.image(made("wear", wear_map), N.uv(1.45, 0.4, layer="Floor"), True))
-        k = N.split(N.image(made("wear", wear_map), N.uv(0.61, 2.0, (0.2, 0.4), "Floor"), True))
+        w = N.split(N.image(made("wear2", wear_map), N.uv(1.45, 0.4, layer="Floor"), True))
+        k = N.split(N.image(made("wear2", wear_map), N.uv(0.61, 2.0, (0.2, 0.4), "Floor"), True))
         c = N.mix(1.0, N.image(made("tile", tile_map), N.uv()), N.attr("tone").outputs["Color"], "MULTIPLY")
         c = N.mix(1.0, c, tint, "MULTIPLY")
         h = N.new("HueSaturation")
@@ -741,7 +741,7 @@ def nursery(P, spec):
     """an old oak floor on a clear winter morning; the basket the blocks came from still stands by the wall"""
     P.sun(64, 17, 9.0, (1.0, 0.76, 0.50), 0.55)
     P.sky((0.17, 0.21, 0.27), 1.0, [(-65, 38, 50, (0.75, 1.0, 1.40)), (170, 60, 50, (0.12, 0.13, 0.15))], (0.07, 0.05, 0.035))
-    P.window((2, 4), sashes=3, post=0.16, target=(0.33, 0.68, 0), seat=0.2)
+    P.window((2, 4), sashes=3, post=0.16, target=(0.33, 0.68, 0))
     P.floor(spec.get("floor", "oak"), wear=spec.get("wear", 0.85))
     wall = P.scan("plastered_wall_04", 3.2, 0.12, spec.get("wall", (0.95, 1.12, 1.02)), 1.0, 0.4, mix=False)
     white = P.paint((0.66, 0.65, 0.58), 0.45, 0.5, "skirting")
@@ -798,7 +798,7 @@ def veranda(P, spec):
     for o in P.objs[n:]:
         P.backdrop(o)
     steel = Nodes("steel")
-    n = steel.split(steel.image(made("wear", wear_map), steel.uv((0.02, 1.2)), True))
+    n = steel.split(steel.image(made("wear2", wear_map), steel.uv((0.02, 1.2)), True))
     steel = steel.done((0.72, 0.71, 0.69), steel.ramp(n[0], 0.2, 0.8, 0.16, 0.34), steel.bump(n[0], 0.05), metal=1.0)
     cup = [(0, 0.002), (0.0255, 0.002), (0.0275, 0.0), (0.0290, 0.003), (0.0300, 0.012), (0.0335, 0.060), (0.0360, 0.088), (0.0385, 0.0915), (0.0390, 0.0925), (0.0380, 0.0930), (0.0350, 0.0885), (0.0325, 0.060), (0.0290, 0.012), (0.0, 0.006)]
     bowl = [(0, 0.002), (0.030, 0.002), (0.032, 0.0), (0.036, 0.004), (0.046, 0.016), (0.050, 0.038), (0.051, 0.046), (0.060, 0.049), (0.0605, 0.050), (0.050, 0.0478), (0.0485, 0.038), (0.044, 0.018), (0.034, 0.007), (0, 0.005)]
@@ -813,7 +813,7 @@ def table(P, spec):
     """a walnut table long after midnight: one lamp, the town far behind the window, everything else asleep"""
     at = (0.68, -0.13)
     P.lamp("lamp", (*at, 0.36), (0.02, 0.05, 0.0), 0.10, 13, (1, 0.60, 0.28))
-    P.sky((0.060, 0.078, 0.120), 1.0, [(195, 25, 45, (0.06, 0.09, 0.17)), (-70, 30, 50, (0.02, 0.03, 0.055))], (0.012, 0.007, 0.004))
+    P.sky((0.075, 0.095, 0.140), 1.0, [(195, 25, 45, (0.12, 0.19, 0.36)), (-75, 30, 50, (0.07, 0.11, 0.21))], (0.012, 0.007, 0.004))
     P.lamp("window light", (-1.0, 3.0, 1.15), (0, 0, 0), 1.5, 150, (1.0, 0.52, 0.42), "dawn")
     P.lamp("morning", (-2.0, -0.6, 1.4), (0, 0, 0), 1.6, 75, (0.88, 0.74, 0.95), "dawn")
     P.state0["dawn"] = 0
@@ -838,7 +838,7 @@ def table(P, spec):
         a = i * 1.35 + 0.4
         P.tube("pencil", (-0.24 - 0.02 * math.cos(a), 0.86 - 0.02 * math.sin(a), 0.012), (-0.24 + 0.034 * math.cos(a), 0.86 + 0.034 * math.sin(a), 0.165 + 0.012 * (i % 3)), 0.0038, P.paint(c, 0.4, 0.4, "pencil"), 6)
     # the room: a dark wall with a window, the town behind it
-    night = P.paint((0.30, 0.27, 0.26), 0.9, 0.3, "room")
+    night = P.paint((0.38, 0.35, 0.34), 0.9, 0.3, "room")
     P.wall(y=3.3, material=night, height=4, z=-0.75)
     for x in (-3.0, 3.0):
         P.wall(x=x, material=night, height=4, z=-0.75)

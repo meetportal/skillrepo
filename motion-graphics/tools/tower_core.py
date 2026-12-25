@@ -431,7 +431,7 @@ def layer_blocks(name, li, text, rng, mess):
     depth = [max((SHAPES[s.split(":")[0]][1] for s in r if s != "."), default=1) for r in rows]
     y = -sum(depth) / 2 - 0.02 * (len(rows) - 1) / 2
     for r, dp in zip(rows, depth):
-        w = sum(0.5 if s == "." else SHAPES[s.split(":")[0]][0] for s in r) + 0.02 * (len(r) - 1)
+        w = sum(0.5 if s == "." else SHAPES[s.split(":")[0]][0] for s in r) + 0.035 * (len(r) - 1)
         x = -w / 2
         for s in r:
             if s == ".":
@@ -441,7 +441,7 @@ def layer_blocks(name, li, text, rng, mess):
             sz = SHAPES[s]
             out.append((f"{name}.{li}.{n}", s, sz, x + sz[0] / 2, y + dp / 2, col or None))
             tall = max(tall, sz[2])
-            x += sz[0] + 0.02
+            x += sz[0] + 0.035
             n += 1
         y += dp + 0.02
     return out, tall
@@ -487,9 +487,10 @@ def blocks_of(film, name, seed=0, before=None):
                 k = 1 + (h01(film.id, id_, "k") - 0.5) * 0.012                      # no two are the same size
                 size = [s * k * st.get("size", 1) for s in sz]
                 x, y = x * st.get("size", 1), y * st.get("size", 1)
+                jx, jy = rng.gauss(0, 0.012) * mess, max(-0.09, min(0.09, rng.gauss(0, 0.045))) * mess     # nobody lines them up
                 out.append({"id": id_, "shape": shape, "size": size, "colour": col or st.get("colour"), "style": st.get("style"),
                             "wait": id_ in waits,
-                            "pos": [x0 + dx + x * math.cos(a) - y * math.sin(a), y0 + dy + x * math.sin(a) + y * math.cos(a), z + size[2] / 2 + 0.004], "quat": qz(tw + rng.gauss(0, 1.2) * mess)})
+                            "pos": [x0 + dx + jx + x * math.cos(a) - y * math.sin(a), y0 + dy + jy + x * math.sin(a) + y * math.cos(a), z + size[2] / 2 + 0.004], "quat": qz(tw + rng.gauss(0, 1.6) * mess)})
             z += tall * st.get("size", 1) * 1.006 + 0.004
     for b in T.get("blocks", []):
         if b["id"] not in under:
@@ -533,6 +534,9 @@ def single(film, b, out, drops, waits, rng, seed, name):
     elif len(at) == 2:
         below = [o["pos"][2] + o["size"][2] / 2 for o in out if abs(o["pos"][0] - at[0]) < (o["size"][0] + size[0]) / 2 - 0.02 and abs(o["pos"][1] - at[1]) < (o["size"][1] + size[1]) / 2 - 0.02 and o["id"] not in drops]
         at = [*at, max(below, default=0) + size[2] / 2 + 0.01]
+    if b.get("mess"):                                           # put down a little differently with every seed
+        at = [at[0] + rng.gauss(0, 0.05) * b["mess"], at[1] + rng.gauss(0, 0.05) * b["mess"], at[2]]
+        b = {**b, "turn": b.get("turn", 0) + rng.gauss(0, 2.5) * b["mess"]}
     d = drops.get(b["id"])
     if d:
         j = d.get("loose", 0.12) * (seed > 0)
@@ -607,14 +611,16 @@ class Take:
         self.size = np.array([b["size"] for b in self.blocks], float)
         self.hz, self.secs = d["info"]["hz"], d["info"]["secs"]
         self.table = np.fromfile(f.with_suffix(".bin"), np.float32).reshape(-1, len(self.blocks), 7)
+        self.free = d.get("free", {})
         self.hits = d["info"]["hits"]
         self.events = d["events"]
         self.hidden = {}
         for e in d["events"]:
-            if e["i"] is not None and self.blocks[e["i"]].get("wait"):
+            if e["i"] is not None and self.blocks[e["i"]].get("wait") and not e.get("hang"):
                 self.hidden.setdefault(e["i"], e["t"])
 
     def index(self, name):
+        name = self.free.get(name, name)
         if name not in self.names:
             raise PlanError(f"take {self.name} has no block {name}")
         return self.names.index(name)
@@ -818,7 +824,8 @@ def solve_words(film, name, blocks, pose_at, taken):
                     c, one = find_word(ch, cam, pos, q, size, shapes, taken, [ids.index(b)], True)
                     L += one or [None]
                 if None in L:
-                    raise PlanError(f"word {w['text']}: block {w['blocks'][L.index(None)]} shows no free face to view {w['view']}")
+                    b = w["blocks"][L.index(None)]
+                    raise PlanError(f"word {w['text']}: block {b} is a {shapes[ids.index(b)]}, letters stand on cubes" if shapes[ids.index(b)] != "cube" else f"word {w['text']}: block {b} shows no free face to view {w['view']}")
                 c = 0.0
             else:
                 c, L = find_word(text, cam, pos, q, size, shapes, taken, known=known)
@@ -921,6 +928,27 @@ def fixed_faces(film, name, blocks):
     return out
 
 
+def free_blocks(T, prev, pos, painted):
+    """"free.0", "free.1" ... in a take that starts from rubble: whole cubes without a letter and with nothing on top, each the nearest to where it is to go"""
+    want = [(e["block"], e.get("to", [0, 0])) for e in T.get("events", []) if str(e.get("block", "")).startswith("free.")]
+    out = {}
+    for name, to in want:
+        if name in out:
+            continue
+        best = None
+        for i, b in enumerate(prev.blocks):
+            if b["shape"] != "cube" or max(b["size"]) > 1.3 or b["id"] in painted or b["id"] in out.values():
+                continue
+            on = [j for j in range(len(pos)) if j != i and pos[j][2] > pos[i][2] + 0.4 and np.hypot(*(pos[j][:2] - pos[i][:2])) < 0.45 + 0.5 * max(prev.size[j][:2])]
+            c = np.hypot(*(pos[i][:2] - np.array(to[:2]))) + 100 * len(on)
+            if best is None or c < best[0]:
+                best = (c, b["id"])
+        if best is None:
+            raise PlanError(f"there is no free cube left for {name}")
+        out[name] = best[1]
+    return out
+
+
 def solids(film):
     f = film.out / "solids.json"
     return film.place.get("solids", []) + (json.loads(f.read_text()) if f.exists() else [])
@@ -933,7 +961,7 @@ def solve(film, only=None, cores=4, say=print):
         T = film.spec["takes"][name]
         if only and name not in only:
             continue
-        before, painted, taken0, shown = None, {}, [], {}
+        before, painted, taken0, shown, free = None, {}, [], {}, {}
         if T.get("from"):
             prev = Take(film, T["from"])
             pos, q = prev.pose(prev.secs)
@@ -946,6 +974,14 @@ def solve(film, only=None, cores=4, say=print):
             for d, qq in ((looks(film, T["from"]), prev.pose(0)[1]), (np.array(v).reshape(-1, 3), q)):
                 for i, f in faces_seen(d, qq):
                     shown.setdefault(prev.names[i], []).append(f)
+            free = free_blocks(T, prev, pos, painted)
+            for e in T.get("events", []):
+                e["block"] = free.get(e.get("block"), e.get("block"))
+            for w in film.spec.get("words", []):
+                if w.get("take") == name and isinstance(w.get("blocks"), list):
+                    w["blocks"] = [free.get(b, b) for b in w["blocks"]]
+                if w.get("take") == name and w.get("block") in free:
+                    w["block"] = free[w["block"]]
         n = T.get("seeds", 24 if T.get("events") else 1)
         lot = [T["seed"]] if "seed" in T else list(range(n))
         jobs = []
@@ -970,7 +1006,7 @@ def solve(film, only=None, cores=4, say=print):
         job(film, name, [J], True, f)
         info = json.loads(f.with_suffix(".json").read_text())
         info["from"] = T.get("from")
-        f.with_suffix(".json").write_text(json.dumps({"seed": best, "blocks": J["blocks"], "events": J["events"], "info": info}))
+        f.with_suffix(".json").write_text(json.dumps({"seed": best, "blocks": J["blocks"], "events": J["events"], "info": info, "free": free}))
         tk = film._takes[name] = Take(film, name)
         _, mine = solve_words(film, name, tk.blocks, lambda m: (tk.moment(m), *tk.pose(tk.moment(m))), taken0)
         for p in mine:
@@ -986,6 +1022,14 @@ def solve(film, only=None, cores=4, say=print):
                 d = np.hypot(*(last[j][:2] - e["to"]))
                 if last[j][2] > 0.62 * max(tk.size[j]) or d > 0.4:
                     say(f"  {name}: {e['block']} was set down at {e['to']} but lies at {last[j].round(1).tolist()}: something is in the way (say \"on\": true if it shall stand on others)")
+        if not before:
+            off = [b["id"] for b, x in zip(tk.blocks, tk.pose(0)[0]) if not b.get("wait") and np.linalg.norm(x - b["pos"]) > 0.35]
+            if off:
+                say(f"  {name}: {', '.join(off[:6])} fell from the stack before anything happened: nothing carries them, change the layers")
+        wish = T.get("wish", {})
+        for n, moved in ((s, np.linalg.norm(tk.pose(tk.secs)[0] - tk.pose(0)[0], axis=1)[[j for j, x in enumerate(tk.names) if x.startswith(s["name"] + ".")]]) for s in T.get("stacks", [])):
+            if T.get("events"):
+                say(f"  {name}: {n['name']}: {int((moved > 0.8).sum())} of {len(moved)} blocks fell" + (", it was to stand" if n["name"] in wish.get("stands", []) and (moved > 0.12).any() else ""))
         i = tk.info
         say(f"  {name}: seed {best}, gives way at {i['moved']:.3f}, still at {i['rest']:.3f}, {len(tk.hits)} contacts")
         for m in [f"{e['block']}.hit" for e in T.get("events", []) if e["do"] in ("drop", "lower")][:6] + ["first-floor"]:
