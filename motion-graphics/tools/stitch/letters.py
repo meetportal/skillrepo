@@ -70,6 +70,11 @@ LOW = {
     "y": (.60, [ln((0, 1), (.5, 0)), ln((1, 1), (.28, -.55))]),
 }
 
+LOW.update({
+    "j": (.34, [ln((1, 1), (1, -.10)) + arc(.1, -.10, .9, .42, 0, -100, 14), "dotr"]), "q": (.62, [BOWL, ln((1, 1), (1, -.55))]),
+    "x": (.58, [ln((0, 1), (1, 0)), ln((0, 0), (1, 1))]), "z": (.54, [ln((0, 1), (1, 1)), ln((1, 1), (0, 0)), ln((0, 0), (1, 0))]),
+})
+
 
 def glyph(ch, w):
     """strokes of one letter in cap heights, stroke width w; returns (advance width, strokes)"""
@@ -91,8 +96,9 @@ def glyph(ch, w):
     gw = max(gw, w)
     out = []
     for s in st:
-        if s == "dot":
-            out.append([(h, 1 - h * .8), (h, 1 - h * .801)])
+        if s in ("dot", "dotr"):
+            x = h if s == "dot" else gw - h
+            out.append([(x, 1 - h * .8), (x, 1 - h * .801)])
         else:
             out.append(_box(s, gw, XH, h, 1))
     return gw, out

@@ -29,18 +29,19 @@ Examples: `reels/170-english-embroidery` (linen, daylight, two equal envelopes, 
 ## Make a reel
 
 1. Voice first: `studio/public/vo/<reel>/vo.wav` (48 kHz) and `words.json`. To reuse a track that is too long: `tools/stitch.sh tighten <old id> <new id> <seconds>` shortens silences only.
-2. `tools/stitch.sh setup` once, then `tools/stitch.sh new <reel> <voice id>`. It copies `skills/motion-embroidery/starter-film.json`, a five second film that uses most features and renders as it is. Set `voice`, `duration`, colours, sets, shots. The line `CUEW initialization failed` in the log is harmless.
+2. `tools/stitch.sh setup` once, then `tools/stitch.sh new <reel> <voice id>`. It copies `skills/motion-embroidery/starter-film.json`, a five second film that uses most features and renders as it is (`check` complains about its length and number of shots, rightly). `new` only sets the voice id; the voice files must exist. Set `voice`, `duration`, colours, sets, shots. The line `CUEW initialization failed` in the log is harmless.
 3. Write the table first: words, picture, what the thread does, which side the light is on. At least 8 shots, 6 framings, no set above a quarter of the film, one signature moment (a tear, a turned hoop, a flight along a thread).
 4. `check` until it prints "no problems" or you can say why not. `look <reel>` for one small frame per shot (under two minutes; `out/stitch/<reel>/look.jpg`, in film order, frame numbers in the corner; an error leaves the old sheet in place); `look <reel> .1,.5,.95 3,4` for places in single shots.
 5. `animatic`, look at it as a sheet, fix story and timing here.
 6. `stills <reel> 45,300` full size, into `out/stitch/<reel>/stills/`: hook, verdict, turn, payoff. Give them to someone who has not seen the plan.
-7. `film <reel>`, detached, about 15 s a frame on four cores (two processes share them, so the log shows about 30 s for each). Look at every shot; change the storyboard, `again <reel> 4,7` renders only those shots.
-8. `finish <reel> <name>`: `out/stitch/final/<name>.mp4` (master, under 100 MB) and `out/stitch/drive/<name>.mp4` (small).
+7. `film <reel>`, detached, 15 to 17 s a frame on four cores (two processes share them, so the log shows about 30 s for each). Look at every shot; change the storyboard, `again <reel> 4,7` renders only those shots.
+8. `finish <reel> <name>`: `out/stitch/final/<name>.mp4` (master, under 100,000,000 bytes) and `out/stitch/drive/<name>.mp4` (small). It names missing frames if a render stopped. `--only small --small-mb 6` makes one of them again; `SPP=16 tools/stitch.sh film …` renders finer.
 
 A storyboard never needs an engine change. If it seems to, add the new picture to `plan.py` or the new thing to `Stage.prop` in `film.py`.
 
 | File in `tools/stitch/` | Does |
 |---|---|
+| `setup.py` | scans from Poly Haven |
 | `letters.py`, `plan.py` | the thread alphabet; words and pictures as stitches |
 | `scene.py` | thread, cloth, hoop, reels, shears, needles, light, camera |
 | `film.py` | the renderer; `core.py` time, camera paths, sewing and pulling |
@@ -56,13 +57,13 @@ Top level: `title voice vo_at duration colours look light music sets shots`, `so
 
 A set is one cloth with its `pieces`, `props`, optional `cloth`, `look` (both override the film's) and `turn`. Cut to a new set for a new picture; it costs nothing.
 
-`cloth`: `rx ry` inner radii of the hoop (8.7, 12.6 upright; 9.6, 9 for one word), `size` [w, h] of the cloth, `hoop: false`, `folds`, `waves`, `pitch` cm per thread, `gloss`, `stripes` [[axis, place, width, colour]], `trim` 0.32 cuts the cloth at the hoop, needed when it turns. For `trim` set `table` to about -9.5: the hoop then hangs above it.
+`cloth`: `rgb` (the film's `look.cloth` must have one), `rx ry` inner radii of the hoop (8.7, 12.6 upright; 9.6, 9 for one word), `size` [w, h] of the cloth, `hoop: false`, `folds`, `waves`, `pitch` cm per thread, `gloss`, `stripes` [[axis, place, width, colour]], `trim` 0.32 cuts the cloth at the hoop, needed when it turns. For `trim` set `table` in the set's own `cloth` to about -9.5: the hoop then hangs above it.
 
 `turn`: [{"t", "deg", "at", "tip"}] turns the hoop about its upright axis; 180 shows the back.
 
 ### pieces
 
-Common keys: `make at rot scale thread colour` or `colours`, `id`, `seed`. `size` is the width, but the height of a `paper`, and the length of a `sprig` or leaf, which grows upwards from `at` before `rot` turns it.
+Common keys: `make at rot scale thread colour` or `colours`, `id`, `seed`. `size` is the width, but the height of a `paper`, and the length of a `sprig`, which grows upwards from `at` before `rot` turns it. `at` of a word is the middle of its baseline. Letters: A to Z, a to z and `. , ? ! - '`.
 
 | make | keys |
 |---|---|
@@ -72,7 +73,7 @@ Common keys: `make at rot scale thread colour` or `colours`, `id`, `seed`. `size
 | `house person bubble eye` | `size`, colours `main line` and `roof door` / `skin` / none / `iris dark` |
 | `tick cross` | `size colour` |
 | `flower sprig leaf_pair sunrise` | `size`, colours `petal heart` / `stem leaf petal heart` / `leaf stem` / `disc ray`; sprig: `bend leaves bloom` |
-| `line` (sewn, not the loose thread below) | `points`, `stitch gap` (running stitch) or `style: "satin", width` |
+| `line` (sewn, not the loose thread below) | `points`, `stitch`, `gap` .2 or more for a running stitch (0 is a solid back stitch), or `style: "satin", width` |
 | `ring` | `size tall width colour` |
 
 | key | does |
@@ -91,8 +92,8 @@ Common keys: `make at rot scale thread colour` or `colours`, `id`, `seed`. `size
 
 | kind | keys |
 |---|---|
-| `spool` | `id colour at r h` (1.15, 3), `spin: [from, to]`, `turns` |
-| `line` (a loose thread) | `colour from to`, `sag`, `via` [points], `r`, `pluck` [times], `cut` time and `cut_at` 0 to 1, `show: [from, to]`. Ends: [x, y, z], `"spool:id"`, `"spool:id:x"` (winding off), `"piece:id"` (follows the last stitch sewn), `"piece:id:lane2"` (the third letter), `"piece:id:start"` (stays at the first). `bow` cm it hangs to the side |
+| `spool` | `id colour at r h` (1.15, 3), `full` 0 to 1, `spin: [from, to]`, `turns` |
+| `line` (a loose thread) | `colour from to`, `sag`, `via` [points], `r`, `pluck` [times], `cut` time and `cut_at` 0 to 1, `show: [from, to]`. Ends: [x, y, z], `"spool:id"`, `"spool:id:x"` (winding off), `"piece:id"` (follows the last stitch of the first letter), `"piece:id:lane2"` (of the third letter), `"piece:id:start"` (stays at the first). `bow` cm it hangs to the side |
 | `shears` | `size`, `keys` of `t at rot open tilt`. Blades point up at rot 0; `open` 3 closed, 30 open; z of `at` 1.2 to 2.6 while moving, 0.6 lying |
 | `tangle` | `colour at w h` in cm, `turns` 10 loose to 40 dense, `lift` cm, `side`, `grow: [from, to]`, `held: false` off the hoop |
 | `pin` | `colour at tilt rot size`: point in the cloth, tilt about 60 |
@@ -102,7 +103,7 @@ Common keys: `make at rot scale thread colour` or `colours`, `id`, `seed`. `size
 | `needle` | `at rot tilt size keys` |
 | `model` | `name at rot height`; Poly Haven, first `.venv/bin/python tools/stitch/setup.py model:<name>` |
 
-- `at` with two numbers stands on whatever is there, cloth or table. Give z only for something in the air.
+- `at` with two numbers stands on whatever is there, cloth or table. Give z only for something in the air; in `keys` always give all three. List a reel before the lines that use it. Pieces, `tangle`, `mirror` and lines with `held: true` turn with the hoop, other props do not.
 - Seen at `across` 17 to 18 from above: x from -8.5 to 8.5, so a reel beside an upright hoop (x 12) shows only at a slant or `across` 20. Good places: behind the hoop (y 11 to 14) at el under 50, in front at (6, -13.5).
 - From straight above a reel is a wooden disc: show it at el under 60.
 - If a word is pulled out and a line leads to it, end that line with `show`.
@@ -110,7 +111,7 @@ Common keys: `make at rot scale thread colour` or `colours`, `id`, `seed`. `size
 
 ### shots and camera
 
-`{"set", "from", "what", "cam": [keys], "ease": "soft", "kick": [times], "hand", "fine": true}`. A shot ends where the next begins. A camera key: `at` point aimed at, `across` cm that fill the width there, `az` from the side, `el` 90 from above, `lens fstop roll focus`, `t` when it is not evenly spread.
+`{"set", "from", "what", "cam": [keys], "ease": "soft", "kick": [times], "hand", "fine": true}`. A shot ends where the next begins. A camera key: `at` point aimed at, `across` cm that fill the width there, `az` from the side, `el` 90 from above, `lens fstop roll`, `focus` [x, y, z] (then in the first key too), `t` when it is not evenly spread.
 
 | Framing | across, az, el, fstop |
 |---|---|
@@ -128,15 +129,15 @@ Common keys: `make at rot scale thread colour` or `colours`, `id`, `seed`. `size
 
 ### look, light, music
 
-`look`: `world` {hdri strength turn sat tint}, `lamps` (a sun: `az el power rgb soft panes shift`; a lamp: `at to size power rgb`), `table`, `cloth`, `wood`, `wood_tint`, `silk` 0 to 1, `exposure`, `view: "Khronos PBR Neutral"` for strong colours on dark cloth. One key light from the side, low (el 30 to 40): thread needs shadows. `light`: [{"t", "lamp", "to"}] multiplies a lamp (or `world`) over time; dim to 0.5 for a verdict, back within half a second of the turn.
+`look`: `world` {hdri strength turn sat tint}, `lamps` (each with a `name`; a sun: `az el power rgb soft panes shift`; a lamp: `at to size power rgb`), `table` {tex scale rot tint sat rough}, `cloth`, `wood`, `wood_tint`, `needle_rgb`, `fuzz`, `silk` 0 to 1, `exposure`, `view: "Khronos PBR Neutral"` for strong colours on dark cloth. One key light from the side, low (el 30 to 40): thread needs shadows. `light`: [{"t", "lamp", "to"}] multiplies a lamp (or `world`) over time. Before its first key a lamp already has that key's value, so put a `to: 1` just before every dim; dim to 0.5 for a verdict, back within half a second of the turn.
 
 Two proven looks: daylight on linen (reel 170) and lamplight on indigo (reel 171). Copy one and change cloth and thread colours before inventing a third. The cloth must be clearly darker or lighter than an envelope.
 
-`music`: `bpm root light dark kit` (`hoop` or `tabla`), `db` -7, `mood` [{"t", "to": tense still warm}], `end`. Go `still` just before the worst word. Everything is synthesised by `sound.py` from the storyboard; nothing to license.
+`music`: `bpm root light dark kit` (`hoop` or `tabla`), `db` -7, `mood` [{"t", "to": tense still warm}], `end`, `seed`. Scales: major minor desh bhairavi; the first `mood` is at 0. Extra cues: `sounds` [{"t", "make": snip thump punch, "db"}]. Go `still` just before the worst word. Everything is synthesised by `sound.py` from the storyboard; nothing to license.
 
 ## Checks
 
-- [ ] `check`: no word cut by the edge, key words 200 px or more where they are short, nothing over a quarter of the film
+- [ ] `check`: no word cut by the edge; read its px and set shares yourself (it only warns under 110 px and for single shots over a quarter): key words 200 px where they are short, no set over a quarter
 - [ ] thumb size: hook, verdict, turn, payoff are four different pictures in two colour worlds
 - [ ] sound off: a stranger can say what one thread did
 - [ ] every tear, snip and turn frame by frame

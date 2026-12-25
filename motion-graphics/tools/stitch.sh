@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # A stitched film, step by step (run from motion-graphics/):
 #   tools/stitch.sh setup                        python packages, Blender as a module, CC0 scans (once per machine)
-#   tools/stitch.sh new <reel> <voice id>        reels/<reel>/film.json from the starter, voice copied from another reel
+#   tools/stitch.sh new <reel> <voice id>        reels/<reel>/film.json from the starter, with this voice id
 #   tools/stitch.sh tighten <from> <to> <secs>   shorten the silences of a voice track by that many seconds
 #   tools/stitch.sh check <reel>                 timing, word sizes, safe zone, repeated framings (seconds)
 #   tools/stitch.sh look <reel> [places] [shots] one small frame per shot at those places (0 to 1, default .75) on one sheet
