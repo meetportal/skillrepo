@@ -1,13 +1,15 @@
 """The room of reel 180: a child's room in an old house, early morning. Metres, floor z = 0, blocks around the origin.
 A real window in the left wall lets the low sun in; everything else stands far enough away to go soft."""
 import math
+import pathlib
 import random
 
 import bpy
 import tower_places as tp
 
+U = 0.045
 WALL_Y, LEFT_X, RIGHT_X, HIGH = 1.50, -1.42, 2.05, 2.55
-WIN = (-0.80, 1.02, 0.20, 1.95)          # window opening in the left wall: y from, y to, z from, z to
+WIN = (-0.98, 1.02, 0.16, 1.95)          # window opening in the left wall: y from, y to, z from, z to
 
 
 def mat(name, colour, rough=0.6, spec=0.4, bump=0.0, scale=40.0, vary=0.0, sheen=0.0, trans=0.0):
@@ -217,6 +219,106 @@ def room(P):
     curtain("curtain near", LEFT_X + 0.075, y0 - 0.40, y0 + 0.05, 0.03, 2.2, linen, 6, 0.030, 5)
 
 
+def ceiling():
+    lime = mat("ceiling", (0.62, 0.58, 0.50), 0.9, 0.2, 0.3, 40, 0.05)
+    beam = mat("beam", (0.24, 0.135, 0.07), 0.7, 0.3, 0.6, 18, 0.25)
+    box("ceiling", (0.3, 0.35, HIGH + 0.04), (3.9, 2.6, 0.08), lime, 0)
+    for x in (-0.95, -0.05, 0.85, 1.75):
+        box("beam", (x, 0.35, HIGH - 0.06), (0.13, 2.6, 0.14), beam, 0.012)
+    paper = mat("paper lamp", (0.80, 0.74, 0.62), 0.9, 0.1, 0, 1, 0, 0, 0.5)
+    prof = []
+    for i in range(121):
+        a = -math.pi / 2 + math.pi * i / 120
+        r = 0.20 + 0.004 * math.cos(i / 120 * 2 * math.pi * 15)
+        prof.append((max(0.02, r * math.cos(a)), r * math.sin(a) * 0.92))
+    lathe("paper lamp", prof, paper, (1.15, 0.62, 1.98), 72)
+    tube("lamp cord", [(1.15, 0.62, 2.16), (1.15, 0.62, HIGH)], 0.003, beam)
+
+
+def aged(o, sat=0.72, val=0.80):
+    """old oak: less orange, dull traffic patches"""
+    for m in [x.material for x in o.material_slots if x.material]:
+        nt = m.node_tree
+        b = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if not b or not b.inputs["Base Color"].links:
+            continue
+        src = b.inputs["Base Color"].links[0].from_socket
+        h = nt.nodes.new("ShaderNodeHueSaturation")
+        h.inputs["Saturation"].default_value, h.inputs["Value"].default_value = sat, val
+        nt.links.new(src, h.inputs["Color"])
+        nt.links.new(h.outputs[0], b.inputs["Base Color"])
+        co = nt.nodes.new("ShaderNodeTexCoord")
+        n = nt.nodes.new("ShaderNodeTexNoise")
+        n.inputs["Scale"].default_value, n.inputs["Detail"].default_value = 2.3, 7
+        nt.links.new(co.outputs["Object"], n.inputs["Vector"])
+        r = nt.nodes.new("ShaderNodeMapRange")
+        r.inputs[1].default_value, r.inputs[2].default_value, r.inputs[3].default_value, r.inputs[4].default_value = 0.35, 0.7, 0.02, 0.26
+        nt.links.new(n.outputs["Fac"], r.inputs[0])
+        a = nt.nodes.new("ShaderNodeMath")
+        a.use_clamp = True
+        if b.inputs["Roughness"].links:
+            nt.links.new(b.inputs["Roughness"].links[0].from_socket, a.inputs[0])
+        else:
+            a.inputs[0].default_value = b.inputs["Roughness"].default_value
+        nt.links.new(r.outputs[0], a.inputs[1])
+        nt.links.new(a.outputs[0], b.inputs["Roughness"])
+
+
+def felt_letter(name, letter, m_ink, font):
+    c = bpy.data.curves.new(name, "FONT")
+    c.body = letter
+    c.font = font
+    c.size, c.align_x, c.align_y, c.extrude, c.bevel_depth = 0.165, "CENTER", "CENTER", 0.0010, 0.0004
+    o = bpy.data.objects.new(name, c)
+    bpy.context.scene.collection.objects.link(o)
+    c.materials.append(m_ink)
+    return o
+
+
+def bunting(word, y, z, x0, x1, font_path, f0, f1):
+    """a cord with felt pennants: the limit. Only there between film frames f0 and f1, and it swings a little."""
+    cols = [(0.05, 0.22, 0.12), (0.055, 0.25, 0.135), (0.045, 0.20, 0.11), (0.05, 0.235, 0.125)]
+    cream = mat("felt cream", (0.80, 0.72, 0.56), 0.95, 0.1, 0.8, 500, 0.05, 0.5)
+    cord = mat("cord", (0.62, 0.52, 0.36), 0.9, 0.1, 0.6, 900, 0.1)
+    font = bpy.data.fonts.load(str(font_path))
+    sag = lambda u: -0.030 * 4 * u * (1 - u)  # noqa: E731
+    parts = [tube("cord", [(x0 + (x1 - x0) * i / 12, y, z + sag(i / 12)) for i in range(13)], 0.0016, cord)]
+    n = len(word)
+    for i, ch in enumerate(word):
+        u = (i + 0.5) / n * 0.80 + 0.10
+        w, h = 0.205, 0.235
+        me = bpy.data.meshes.new("pennant")
+        nx, nz = 8, 10
+        v, f = [], []
+        for k in range(nz + 1):
+            t = k / nz
+            half = w / 2 * (1 if t < 0.68 else 1 - (t - 0.68) / 0.32 * 0.98)
+            for j in range(nx + 1):
+                s_ = -1 + 2 * j / nx
+                v.append((s_ * half, 0.004 * math.sin(3 * t + i) * t, -h * t))
+        for k in range(nz):
+            for j in range(nx):
+                a = k * (nx + 1) + j
+                f.append((a, a + 1, a + nx + 2, a + nx + 1))
+        me.from_pydata(v, [], f)
+        me.shade_smooth()
+        o = put(me, "pennant", mat(f"felt {i}", cols[i % 4], 0.95, 0.1, 0.8, 500, 0.08, 0.5), (x0 + (x1 - x0) * u, y, z + sag(u)))
+        o.modifiers.new("thick", "SOLIDIFY").thickness = 0.0016
+        ink = felt_letter("letter " + ch, ch, cream, font)
+        ink.parent = o
+        ink.rotation_euler = (math.pi / 2, 0, 0)
+        ink.location = (0, -0.0045, -0.088)
+        for q in range(0, 24):                          # a slow swing, each on its own beat
+            o.rotation_euler = (math.radians(4.0) * math.sin(q * 0.8 + i * 1.3), math.radians(1.2) * math.sin(q * 0.55 + i), 0)
+            o.keyframe_insert("rotation_euler", frame=f0 + q * 6)
+        parts += [o, ink]
+    for o in parts:
+        for fr, hid in ((0, True), (f0, False), (f1, True)):
+            o.hide_render = o.hide_viewport = hid
+            o.keyframe_insert("hide_render", frame=fr)
+            o.keyframe_insert("hide_viewport", frame=fr)
+
+
 def toys(P):
     red, yel = mat("red lacquer", (0.42, 0.035, 0.025), 0.28, 0.5), mat("yellow lacquer", (0.62, 0.33, 0.035), 0.30, 0.5)
     blu, grn = mat("blue lacquer", (0.030, 0.115, 0.27), 0.30, 0.5), mat("green lacquer", (0.06, 0.20, 0.10), 0.30, 0.5)
@@ -245,11 +347,23 @@ def toys(P):
     drawing("boat", (0.26, WALL_Y - 0.003, 1.21), 0.25, 3, 2)
 
 
+def font_file():
+    """the printing type of the blocks: taken from wherever the engine keeps it"""
+    root = pathlib.Path(__file__).resolve().parents[2]
+    for p in (*root.glob("out/tower/assets/**/[aA]lfa*.ttf"), *root.glob("studio/public/fonts/**/[aA]lfa*.ttf")):
+        return p
+    raise SystemExit("Alfa Slab One is missing")
+
+
 def build(spec):
     P = tp.Place()
     P.floor("old_wooden_floor_01", size=1.7, wear=0.55)
+    for o in [o for o in bpy.data.objects if o.type == "MESH"]:
+        aged(o)
     room(P)
+    ceiling()
     toys(P)
+    bunting("SAFE", 0.0, 13.6 * U, -0.56, 0.56, font_file(), 568, 622)
     P.model("vintage_day_bed", at=(1.28, 1.02, 0), turn=0, scale=0.80)
     P.model("throw_pillows_01", at=(0.93, 0.98, 0.33), turn=-8, scale=0.55)
     P.model("painted_wooden_cabinet", at=(-0.95, 1.30, 0), turn=0, scale=0.62)
