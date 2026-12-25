@@ -94,3 +94,29 @@ World coordinates equal screen coordinates at camera scale 1. The cabinet spans 
 - A spin shorter than about 16 frames with two loops blurs into a smear; use `loops: 1` for short spins.
 - `Rebuild` renders two full cabinets while it runs; draw reels, panel and lever after it so they are not clipped.
 - The lever sits outside the cabinet on the right; a camera centred left of 520 at scale above 1.15 crops the knob.
+
+## Premium kit
+
+`studio/src/v4/kits/mela-slot-pro.tsx` rebuilds the device as a lit 3D place in three.js: a vintage brass and red lacquer slot machine at an Indian night fair, under one warm key light from the top left, with marigold garlands on the cabinet edges and the marquee arch, chasing bulbs that glow softly (no strobing), a striped tent wall, string lights and out of focus fair lights and a turning wheel behind. The camera works close: the glass reel window and the chrome lever fill the frame. Reels are real drums behind glass with a shader motion blur that follows their speed, a backward kick when the lever drops, and a weighted overshoot and settle when they stop. The marquee is a painted trivision sign whose slats turn in a wave to change the message, so the call to action is painted on the machine itself at hero size. Use it instead of `kits/slot.tsx` for new reels; build to `motion-build`.
+
+Example reel: `reels/85-hinglish-slot-machine/` (composition `KismatKaKhel`, code in `studio/src/v4/reel85`). Hook: the lever is already down and the reels are a blur under DAAV LAGAO. An envelope stack is pushed into the coin slot engraved with the main domain, then three pulls land SPAM, BLOCKED and INVOICE, and an invoice slides down a brass chute into a SPAM bin. The camera cranes up to the KISMAT marquee, which dims on "nahi chalta". The lower door swings open on a wiring board: three sending domain plates flip down and cable up to the reels, a WARM-UP gauge climbs in daily steps and a flyball governor stops at a SAFE LIMIT ring. The door shuts, the reels wear domain labels, the coin plate now reads safe, and every spin lands INBOX; the jackpot lands REPLY, pours envelopes into the tray and a reply card springs up out of it. The marquee slats turn to the logo and then to the call to action.
+
+| Component | Props | For |
+|---|---|---|
+| `MelaStage` | `f`, `cam` (`pos`, `tgt`, `fov`, `roll`), `mood`, children | the canvas: fair background, tent, string lights, bokeh, wheel, ground and petals, key light with soft shadows, rim and fills |
+| `SlotMachine` | `f`, `mood`, `m` (`MachineState`), `domains`, `labels`, `shake` | the whole cabinet: front with painted borders, crown, bulbs, garlands, and every part below |
+| `MachineState` | `reels`, `sign`, `lever`, `door`, `gleam`, `locked`, `labels`, `payline`, `paylineLevel`, `comp`, `faces`, `turn` | one object per frame that drives the machine |
+| `reelLook(f, spins, rest)`, `landOn(strip, sym, after, loops, pick)` | `Spin`: `start`, `stop`, `land` (tile position) | drum position and speed with kick, blur and settle; a landing position for a symbol at least `loops` turns away |
+| `PROBLEM_STRIP`, `FIX_STRIP`, `Sym` | `env`, `flower`, `diya`, `star`, `spam`, `blocked`, `invoice`, `inbox`, `reply` | painted tiles; a reel look can add a coloured `edge` per sending domain |
+| `ResultSign` | `text`, `color`, `level` | the lit glass sign under the reels, sized to its text |
+| `Lever`, `leverAngle(f, pulls)` | pull frames | the chrome lever with a red knob, a six frame drop and a damped spring back |
+| `Door` | `open`, `gleam`, `locked` | the lower front door with the coin plate; `locked` covers the slot with a green safe tag |
+| `Compartment`, `CompState` | `plates`, `cables`, `dial`, `days`, `gov` (`spin`, `rise`, `limit`), `lamp` | the wiring board behind the door: domain plates, cables, the WARM-UP gauge and the governor |
+| `Trivision`, `triTurn(f, changes, stagger, dur)` | `faces` (three `FaceArt`), `glow` | the turning marquee; `kismatFace`, `logoFace`, `offerFace` are ready faces |
+| `FeedStream`, `Payout`, `ReplyCard`, `InvoiceCard`, `Chute`, `SpamBin` | frames, poses | envelopes into the slot, envelopes out into the tray, the reply popping from the tray, the invoice and the bin |
+| `MOOD`, `mixMood` | `fair`, `lose`, `dim`, `fix`, `win` | light levels for bulbs, marquee, reel lamp, key and rim |
+| `MelaCaptions` | `f`, `lines` (optional `y` per line) | dark caption pill with a brass edge, near the top of the safe band |
+
+Coordinates are metres with the cabinet front at z 0 and the floor at y 0 (`M` holds every position): window 1.2 wide at y 2.25 to 2.91, sign under it, door 0.86 to 1.76, tray at 0.36, marquee centre at 3.98. A 40 degree lens about 3.7 away frames the window and sign at full width; a 3/4 view from the right adds the lever.
+
+Rules that keep it working: every frame comes from `words.json`; the last reel stops on the result word and the other two 6 frames earlier; swap a reel strip only while the window is off screen; keep sign text short (it shrinks to fit); captions sit near the top of the safe band so they never cover the window or the sign, and hide while the sign shows the same word; the call to action is painted on a marquee face, never overlaid.

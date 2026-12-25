@@ -1,0 +1,62 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 97,
+  "what": "Opens close on the printer slot under a green enamel pendant: the receipt is already curling out, full width, with the Mailinfra shop header, RINGS IT ALL UP FOR YOU, THE SHORTCUT in double height, then ORDER FOR SAM, WILLOWRIG. The camera holds close, then pulls back to show the counter as the items print."
+ },
+ {
+  "id": "items",
+  "from": 98,
+  "to": 355,
+  "what": "The paper feeds out line by line with real thermal print: ONE DOMAIN, FOR EVERYTHING, a red CONVENIENT tag; WARM-UP, a red SKIPPED tag; HUGE SEND, ON DAY ONE, a red BOLD CHOICE tag. The top of the receipt curls back under the light."
+ },
+ {
+  "id": "bottom",
+  "from": 356,
+  "to": 459,
+  "what": "A double rule, then a slow blank creep of paper to COST TO YOU. YOUR BEST LEAD and PRIYA NAIR print faint, starved of heat, as the camera leans in."
+ },
+ {
+  "id": "strike",
+  "from": 460,
+  "to": 517,
+  "what": "A red marker strikes through both faint lines; the red error light on the printer starts blinking."
+ },
+ {
+  "id": "tear",
+  "from": 518,
+  "to": 554,
+  "what": "Okay. The receipt is pulled against the serrated tear bar and ripped off upward out of frame."
+ },
+ {
+  "id": "returned",
+  "from": 555,
+  "to": 599,
+  "what": "Top-down on the counter: the torn receipt lands, a wooden rubber stamp slams RETURNED across it in red, then it is lifted and jammed onto the receipt spike over older receipts."
+ },
+ {
+  "id": "new-order",
+  "from": 600,
+  "to": 820,
+  "what": "Back at the printer, close on the slot: a fresh receipt with the same Mailinfra shop header prints NEW ORDER, SENDING DOMAINS with a tick per domain (trywillowrig.com, getwillowrig.io, willowrig.email), then the camera eases back for SLOW WARM-UP with a rising bar ramp and HUMAN PACE with evenly spaced envelopes."
+ },
+ {
+  "id": "total",
+  "from": 821,
+  "to": 881,
+  "what": "Double rule, TOTAL, then REPLIES printed as a hero inverse block with a camera kick; a cut line and a reply slip: REPLY FROM PRIYA NAIR, Just saw this. Free Monday?"
+ },
+ {
+  "id": "brand",
+  "from": 882,
+  "to": 967,
+  "what": "The camera tilts down to the printer front: its customer display lights up with the Mailinfra logo, a bell rings, and the receipt prints RUNG UP BY with the Mailinfra logo."
+ },
+ {
+  "id": "offer",
+  "from": 968,
+  "to": 1214,
+  "what": "The call to action prints on the receipt at hero size: START FREE, mailinfra.co, YOU DON'T PAY UNTIL IT WORKS. Hold with the display lit and the paper swaying."
+ }
+]

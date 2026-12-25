@@ -92,3 +92,27 @@ World coordinates equal screen coordinates at camera scale 1. The slot is at `SL
 - Stamp and crumple both clip to the paper shape, so a stamp wider than 680 px is cut off.
 - Rows closer than 10 frames apart feed as one blur; keep at least 10 frames between `at` values.
 - `followCam` needs `length` to switch from the first receipt to the second a few frames after the crumple, or the camera chases the paper ball.
+
+## Premium kit
+
+`studio/src/v4/kits/receipt-counter-pro.tsx` rebuilds the device as a lit 3D place in three.js: a charcoal thermal printer on a varnished wooden shop counter, a green enamel pendant hanging behind the paper, a blurred shop wall with shelves and string lights, and a receipt spike holding older receipts. The paper is a real strip that feeds out of the slot in stepper motor jumps, stands up past a serrated tear bar and curls back over its crest under the light, so only the newest lines face the camera. Print is drawn into a canvas with thermal texture (dot banding, uneven heat, faint low heat print with dropouts, solid red two colour tags, knocked out inverse blocks). Use it instead of `kits/receipt.tsx` for new reels; build to `motion-build`.
+
+Example reel: `reels/87-english-receipt-printer/` (composition `ReturnThat`, code in `studio/src/v4/reel87`). Hook: close on the slot, the shop header and THE SHORTCUT already curling out under the pendant. Items print with red verdict tags, the best lead prints faint and a red marker strikes it out, the receipt is torn off, stamped RETURNED on the counter and spiked. A NEW ORDER receipt prints ticks per sending domain, a warm-up ramp and evenly spaced envelopes, then TOTAL and REPLIES at hero size, a reply slip, the printer's customer display lights up with the logo, and the call to action prints at hero size on the same receipt.
+
+| Component | Props | For |
+|---|---|---|
+| `CounterStage` | `f`, `cam`, `light` (`from`, `aim`, `power`, `angle`, `fill`, `rim`, `front`), children | the canvas, shop wall, counter, key spot with soft shadows, reflections, dust motes |
+| `buildDoc(key, lines, { tornTop, tornBottom })` | `Line`: `kind` (`title`, `text`, `tag`, `check`, `dash`, `double`, `cut`, `ramp`, `pace`, `logo`, `feed`), `text`, `size` in cm, `stretch` (double height), `align`, `tone` (`ink`, `faint`, `red`), `weight`, `mt`, `dur`, `at` | lays out one receipt and paints its thermal texture once; each line feeds out at its `at` frame |
+| `fedLength(doc, f)` | | how much paper is out (`L`) and whether the motor is running (`moving`) |
+| `curlPath(L, { lean, rise, radius, turn, sway, kink })` | | the standing, curling shape above the slot; `kink` bends it over the tear bar for a tear |
+| `flatPath(len, { lift, droop })` | | a torn receipt lying on the counter with lifted ends, or drooping on the spike |
+| `Strip` | `doc`, `path`, `top` (fed length), `from`, `to`, `id` | the paper itself, printed face and plain back |
+| `StripMark` | `tex`, `path`, `top`, `u0`, `u1`, `x0`, `x1`, `id` | ink laid on the paper that follows its curl: strikes, stamps |
+| `strikeArt(w, h, p, seed)`, `stampArt(text, w, h)` | | a marker strike drawn to progress `p`; a rough rubber stamp |
+| `Printer` | `f`, `busy`, `error`, `display` | the device: lid, slot, tear bar, vents, power and error lights, a customer display that lights the logo |
+| `Pendant`, `Spike`, `Stamper`, `Marker`, `Dust` | positions, `hit` frames, `tip` | the lamp, the receipt spike with old receipts, a wooden stamp, a red marker, stamp dust |
+| `CounterCaptions` | `f`, `lines` | dark caption pill over the printer lip |
+
+Coordinates are centimetres with the slot at the origin: paper is 8 wide and stands along +y, the printer front is at z 2.6, the counter top at `COUNTER_Y`. A hero camera about 34 away with a 30 degree lens shows about twelve centimetres of paper at roughly 100 px per centimetre, so 0.6 cm type reads at 60 px and a 1.45 cm tag at hero size.
+
+Rules that keep it working: every line `at` comes from `words.json`, at least 10 frames apart; keep line text inside 7.1 cm (a monospace character is 0.6 of the size); things the voice says large get a `tag` or a `title`; marks on the paper go through `StripMark` so they bend with it; a tear is `kink` for a few frames, then the frozen strip flies out and a `flatPath` copy lands where the next shot looks; the call to action is printed, never overlaid. Open close on the slot with the shop header (logo, tagline, title) already printed so the paper fills the full width and about half the frame from frame one, keep captions on the printer body below the slot during that shot, and give every receipt the same header so a fresh one never starts as a thin strip. Any image used as a CSS background, such as the grain tiles, is also mounted once through `TexturePreload` so the renderer waits for it.
