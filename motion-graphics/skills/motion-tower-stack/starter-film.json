@@ -1,0 +1,59 @@
+{
+ "duration": 14.5,
+ "vo_at": 0.3,
+ "place": {"base": "nursery-morning"},
+ "paint": {"style": "natural", "wear": 0.5, "font": "alfa"},
+ "takes": {
+  "fall": {
+   "secs": 3.5,
+   "stacks": [{"name": "tower", "at": [0, 0], "turn": 8, "mess": 0.6,
+     "layers": ["cube . cube", "cube cube", "plank", "cube cube", "cube . cube", "half half", "cube cube", "cube cube", "plank", "cube cube", "cube . cube", "plank", "cube cube", "cube cube", "cube", "cube"]}],
+   "blocks": [{"id": "BIG", "shape": "cube", "size": 2.1, "over": "tower", "colour": "red"}],
+   "events": [{"t": 0.3, "do": "drop", "block": "BIG", "height": 8}],
+   "seeds": 160
+  },
+  "fix": {
+   "from": "fall", "secs": 5.2, "seeds": 1,
+   "events": [
+    {"t": 0.10, "do": "set", "block": "tower.0.0", "to": [-2.2, -8], "secs": 0.9},
+    {"t": 0.75, "do": "set", "block": "tower.1.0", "to": [-1.1, -8], "secs": 0.9},
+    {"t": 1.40, "do": "set", "block": "tower.0.1", "to": [0, -8], "secs": 0.9},
+    {"t": 2.05, "do": "set", "block": "tower.1.1", "to": [1.1, -8], "secs": 0.9},
+    {"t": 2.70, "do": "set", "block": "tower.3.1", "to": [2.2, -8], "secs": 0.9}]
+  }
+ },
+ "clock": [
+  {"at": 0, "take": "fall", "show": 0.2},
+  {"at": 2.2, "show": "BIG.hit", "speed": 0.22},
+  {"at": 3.6, "show": "first-floor", "speed": 0.3},
+  {"at": 5.6, "show": "rest"},
+  {"at": 7.4, "take": "fix", "show": 0, "speed": 0.8},
+  {"at": 12.0, "show": "rest"}
+ ],
+ "words": [
+  {"text": "SPAM", "take": "fall", "when": "rest", "view": "rubble", "ink": "red"},
+  {"text": "INBOX", "take": "fix", "when": "rest", "view": "row", "blocks": ["tower.0.0", "tower.1.0", "tower.0.1", "tower.1.1", "tower.3.1"], "ink": "green"},
+  {"text": "BLAST", "take": "fall", "block": "BIG", "face": "all"},
+  {"print": "envelope", "share": 0.18, "ink": "blue"}
+ ],
+ "views": {
+  "low": {"path": [{"at": [0, 0, 5.6], "across": 15, "az": -26, "el": 4}, {"at": [0, 0, 8.2], "across": 12.5, "az": -16, "el": 2.5}], "lens": 32, "f": 3.2, "px": [540, 860]},
+  "hit": {"at": [0, 0, 14.6], "across": 7.5, "az": 24, "el": -10, "lens": 40, "f": 4, "px": [540, 900]},
+  "down": {"path": [{"at": [0, 0, 8], "across": 17, "az": -8, "el": 5}, {"at": [0, 0, 3.5], "across": 15, "az": 6, "el": 10}], "lens": 30, "f": 4, "px": [540, 900]},
+  "rubble": {"at": "word:SPAM", "wide": 920, "az": 0, "el": 52, "lens": 50, "f": 8, "px": [540, 800]},
+  "row": {"path": [{"at": [-0.6, -8, 0.8], "across": 8.5, "az": -22, "el": 14}, {"at": [0, -8, 0.7], "across": 7.2, "az": 4, "el": 9}], "lens": 45, "f": 5.6, "px": [540, 820]}
+ },
+ "shots": [
+  {"from": 0, "view": "low", "what": "one more on top of a leaning tower"},
+  {"from": 2.1, "view": "hit", "shake": 1, "what": "the blast lands"},
+  {"from": 2.9, "view": "down", "shake": 1, "hand": 0.5, "what": "all of it comes down"},
+  {"from": 4.7, "view": "rubble", "push": 0.05, "what": "and lies there as a word"},
+  {"from": 7.4, "view": "row", "what": "the same blocks, set down one at a time"}
+ ],
+ "light": [
+  {"at": 0, "set": {"sun": 1}},
+  {"at": 4.7, "set": {"sun": {"az": 60, "el": 32}}},
+  {"at": 7.4, "set": {"sun": {"az": 60, "el": 20}}}
+ ],
+ "sound": {"hush": [{"at": 1.75, "secs": 0.42}]}
+}
