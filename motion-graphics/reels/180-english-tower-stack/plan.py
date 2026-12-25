@@ -65,7 +65,7 @@ def main():
         n = len(text)
         return [{"id": f"{prefix}{i}", "shape": "cube", "size": size, "at": [round((i - (n - 1) / 2) * pitch, 3), y, z], "turn": (i * 37 % 9) - 4} for i, c in enumerate(text) if c != " "]
     step = lambda i, y, top: {"id": f"STEP{i}", "shape": "cube", "size": [10.2, 2.4, top], "at": [0, y]}  # noqa: E731
-    url = {"id": "URL", "shape": "cube", "size": [9.6, 1.3, 1.5], "at": [0, -2.1], "colour": "blue"}
+    url = {"id": "URL", "shape": "cube", "size": [9.0, 1.3, 1.5], "at": [0, -2.1], "colour": "blue"}
     a, b = row("S", "START", 1.75, 1.86, 2.7, 3.75), row("F", "FREE", 2.05, 2.24, 0.3, 1.6)
     offer = {"secs": 5, "blocks": [step(0, 0.3, 1.6), step(1, 2.7, 3.75), url] + a + b, "seeds": 8, "events": []}
     r = lambda f: 0.5 + (f - 700) * SPEED / FPS  # noqa: E731
@@ -116,8 +116,8 @@ def main():
         "limit": {"at": [0, 0, 8], "across": 23, "az": -3, "el": 2, "lens": 40, "f": 6.3},
         "steady": {"at": [-1, 0, 2.6], "across": 10, "az": -30, "el": 1.5, "lens": 28, "f": 4},
         "day": {"at": [0, 4, 4], "across": 27, "az": 34, "el": 14, "lens": 30, "f": 8},
-        "offer": {"at": [0, 0, 2.8], "across": 10.9, "az": -10, "el": 10, "lens": 45, "f": 8, "px": [540, 780]},
-        "pay": {"at": [0, 2, 3.7], "across": 11.2, "az": 9, "el": 8, "lens": 45, "f": 8, "px": [540, 780]}}
+        "offer": {"at": [0, 0, 2.8], "across": 11.6, "az": -10, "el": 10, "lens": 45, "f": 8, "px": [540, 780]},
+        "pay": {"at": [0, 2, 3.7], "across": 12.2, "az": 7, "el": 8, "lens": 45, "f": 8, "px": [540, 780]}}
     film["shots"] = [
         {"from": 0, "view": "first", "what": "every send is a block", "push": 0.05}, {"from": sec(58), "view": "down", "what": "on your domain's tower"}, {"from": sec(106), "view": "climb", "what": "stack them slowly"},
         {"from": sec(188), "view": "shadow", "what": "its shadow first"}, {"from": sec(214), "view": "under", "what": "drop one giant", "hand": 0.3}, {"from": sec(247), "view": "hit", "what": "blast", "shake": 1},
