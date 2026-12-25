@@ -25,38 +25,36 @@ def names(layer, s):
 
 
 def lower(block, t, secs=0.42, high=9):
-    return {"t": round(t - FALL - secs, 4), "do": "lower", "block": block, "from": high, "secs": secs, "height": GO}
+    return {"t": round(t - FALL - secs, 4), "do": "lower", "block": block, "from": high, "secs": secs, "height": GO, "planned": True}
 
 
 def main():
-    # take one: the tower is built. Runs start on cuts; inside a run film frame f is take second (f - f0) * SPEED / 30 + t0
-    runs = [(0, 58, 0.6), (58, 106, 2.2), (106, 188, 4.0)]
-    at = lambda f: next(t0 + (f - f0) * SPEED / FPS for f0, f1, t0 in runs if f0 <= f < f1)  # noqa: E731
-    ev = []
-    for b, f in zip(names(0, TOWER[0]), (4, 23, 45)):
-        ev.append((b, at(f)))
-    for lay, t in ((1, 1.7), (2, 1.8), (3, 1.9), (4, 2.0), (8, 3.6), (5, None), (6, None), (7, None)):
-        f = {5: W["domain"], 6: W["tower"], 7: 95}.get(lay)
-        ev += [(b, at(f + 2 * i) if t is None else t) for i, b in enumerate(names(lay, TOWER[lay]))]
-    for lay, f in ((9, W["stack"]), (10, W["them"]), (11, W["slowly"]), (12, 137), (13, 143), (14, W["and"]), (15, W["it"]), (16, W["holds"]), (17, 172)):
-        ev += [(b, at(f + 2 * i)) for i, b in enumerate(names(lay, TOWER[lay]))]
-    build = {"secs": 5.6, "stacks": [{"name": "tower", "at": [0, 0], "turn": 4, "mess": 0.35, "on": "BASE", "layers": TOWER}],
-             "blocks": [{"id": "BASE", "shape": "cube", "size": BASE, "at": [0, 0], "colour": "blue"}], "events": [lower(b, t) for b, t in ev], "seeds": 12}
+    # takes one a, b, c: the tower is built; what an earlier shot has set down already stands in the next one
+    def run(name, f0, layers, lands):
+        ev = [lower(b, 0.6 + (f + 2 * i - f0) * SPEED / FPS) for lay, fr in lands.items() for i, b in enumerate(names(lay, TOWER[lay])) for f in [fr[i] - 2 * i if isinstance(fr, tuple) else fr]]
+        return {"secs": round(max(e["t"] for e in ev) + 1.6, 3), "stacks": [{"name": "tower", "at": [0, 0], "turn": 4, "mess": 0.35, "on": "BASE", "layers": TOWER[:layers]}],
+                "blocks": [{"id": "BASE", "shape": "cube", "size": BASE, "at": [0, 0], "colour": "blue"}], "events": ev, "seeds": 16, "wish": {"falls": [], "stands": ["tower"], "within": 40}}
+    one = run("one", 0, 1, {0: (4, 23, 45)})
+    two = run("two", 58, 8, {5: W["domain"], 6: W["tower"], 7: 95})
+    three = run("three", 106, 18, {9: W["stack"], 10: W["them"], 11: W["slowly"], 12: 137, 13: 143, 14: W["and"], 15: W["it"], 16: W["holds"], 17: 172})
+    build = {"stacks": three["stacks"], "blocks": three["blocks"]}
     # take two: the same tower, the giant block, the fall
     fall = {"secs": 5, "stacks": build["stacks"], "blocks": build["blocks"] + [{"id": "BIG", "shape": "cube", "size": 3.2, "over": "tower", "off": [0.8, 0.5], "colour": "red", "turn": 9}],
-            "events": [{"t": 0.6, "do": "drop", "block": "BIG", "height": 5}], "seeds": 80}
+            "events": [{"t": 0.4, "do": "drop", "block": "BIG", "height": 6, "spin": [0.3, 0.15, 0.2]}], "seeds": 80, "wish": {"down": 1.0, "within": 14}}
     # take three: three small towers, each on its own foundation
     small = ["cube . cube", "plank", "pillar . pillar", "plank", "brick", "roof"]
     ev3 = []
     q = lambda f: 0.6 + (f - 428) * SPEED / FPS  # noqa: E731
-    for name, frames in (("a", (433, 449, 459, 471, 481, 486)), ("b", (None, None, None, None, None, 497)), ("c", (None, None, None, None, 515, 586))):
+    for name, frames in (("a", (433, 449, 459, 471, 479, 486)), ("b", (0, 0, 0, 0, 0, 497)), ("c", (0, 0, 0, 0, 515, 586))):
         for lay, f in enumerate(frames):
+            if not f:                                   # stands from the beginning
+                continue
             for k, _ in enumerate([x for x in small[lay].split() if x != "."]):
-                ev3.append((f"{name}.{lay}.{k}", 0.1 + lay * 0.05 if f is None else q(f + 2 * k)))
+                ev3.append((f"{name}.{lay}.{k}", q(f + 2 * k)))
     fix = {"secs": 7.2, "stacks": [{"name": n, "at": [x, 0], "turn": tu, "mess": 0.15, "on": f"BASE{n}", "layers": small} for n, x, tu in (("a", -6.2, 5), ("b", 0, -4), ("c", 6.2, 3))],
            "blocks": [{"id": f"BASE{n}", "shape": "cube", "size": [3.4, 1.8, 1.25], "at": [x, 0], "turn": tu, "colour": c} for n, x, tu, c in (("a", -6.2, 5, "blue"), ("b", 0, -4, "blue"), ("c", 6.2, 3, "blue"))]
-           + [{"id": "BIG", "shape": "cube", "size": 3.2, "at": [3.1, 9], "colour": "red", "turn": 24}],
-           "events": [{"t": q(622) - 0.21, "do": "drop", "block": "BIG", "height": 5}, {"t": q(623), "do": "bump", "push": [0.5, 0, 0.9]}] + [lower(b, t, 0.3, 7) for b, t in ev3], "seeds": 12}
+           + [{"id": "BIG", "shape": "cube", "size": 3.2, "at": [3.1, 10], "colour": "red", "turn": 24}],
+           "events": [{"t": q(622) - 0.21, "do": "drop", "block": "BIG", "height": 5}, {"t": q(623), "do": "bump", "push": [0.5, 0, 0.9]}] + [lower(b, t, 0.3, 7) for b, t in ev3], "seeds": 16, "wish": {"falls": [], "stands": ["a", "b", "c"], "within": 40}}
     # takes four and five: the offer, standing on steps
     def row(prefix, text, size, pitch, y, z):
         n = len(text)
@@ -64,31 +62,31 @@ def main():
     step = lambda i, y, top: {"id": f"STEP{i}", "shape": "cube", "size": [10.2, 2.4, top], "at": [0, y]}  # noqa: E731
     url = {"id": "URL", "shape": "cube", "size": [9.0, 1.3, 1.5], "at": [0, -2.1], "colour": "blue"}
     a, b = row("S", "START", 1.75, 1.86, 2.7, 3.75), row("F", "FREE", 2.05, 2.24, 0.3, 1.6)
-    offer = {"secs": 5, "blocks": [step(0, 0.3, 1.6), step(1, 2.7, 3.75), url] + a + b, "seeds": 8, "events": []}
+    offer = {"secs": 5, "blocks": [step(0, 0.3, 1.6), step(1, 2.7, 3.75), url] + a + b, "seeds": 4, "wish": {"falls": []}, "events": []}
     r = lambda f: 0.5 + (f - 700) * SPEED / FPS  # noqa: E731
     offer["events"] = [lower(o["id"], r(705 + 2.5 * i), 0.3, 7) for i, o in enumerate(a)] + [lower(o["id"], r(718 + 3 * i), 0.3, 7) for i, o in enumerate(b)] + [lower("URL", r(741), 0.3, 8)]
     c, d, e = row("P", "PAY", 2.1, 2.3, 5.1, 5.1), row("O", "ONCE", 2.1, 2.3, 2.7, 2.9), row("I", "IT WORKS", 1.15, 1.24, 0.3, 1.6)
     for o in c:
         o["at"][0] = round(o["at"][0] - 1.15, 3)
     tick = {"id": "TICK", "shape": "cube", "size": 2.1, "at": [3.45, 5.1, 5.1], "colour": "green", "turn": -5}
-    pay = {"secs": 5, "blocks": [step(0, 0.3, 1.6), step(1, 2.7, 2.9), step(2, 5.1, 5.1), url] + c + d + e + [tick], "seeds": 8}
+    pay = {"secs": 5, "blocks": [step(0, 0.3, 1.6), step(1, 2.7, 2.9), step(2, 5.1, 5.1), url] + c + d + e + [tick], "seeds": 4, "wish": {"falls": []}}
     s_ = lambda f: 0.5 + (f - 788) * SPEED / FPS  # noqa: E731
     pay["events"] = ([lower(o["id"], s_(793 + 2 * i), 0.06 if i == 0 else 0.15, 7) for i, o in enumerate(c)] + [lower(o["id"], s_(804 + 2 * i), 0.2, 7) for i, o in enumerate(d)]
                      + [lower(o["id"], s_(822 + 1.5 * i), 0.3, 6) for i, o in enumerate(e)] + [lower("TICK", s_(842), 0.35, 7)])
 
     film = {"id": "180-english-tower-stack", "duration": sec(LEN), "vo_at": 0, "place": {"base": "own"}, "paint": {"style": "natural", "wear": 0.55, "font": "alfa"},
-            "takes": {"build": build, "fall": fall, "fix": fix, "offer": offer, "pay": pay}, "clock": [], "words": [], "views": {}, "shots": [], "light": []}
-    for f0, f1, t0 in runs:
-        film["clock"] += [{"at": sec(f0), "take": "build", "show": t0, "speed": SPEED}, {"at": sec(f1 - 1), "show": round(at(f1 - 1), 4)}]
+            "takes": {"one": one, "two": two, "three": three, "fall": fall, "fix": fix, "offer": offer, "pay": pay}, "clock": [], "words": [], "views": {}, "shots": [], "light": []}
+    for name, f0, f1 in (("one", 0, 58), ("two", 58, 106), ("three", 106, 188)):
+        film["clock"] += [{"at": sec(f0), "take": name, "show": 0.6, "speed": SPEED}, {"at": sec(f1 - 1), "show": round(0.6 + (f1 - 1 - f0) * SPEED / FPS, 4)}]
     film["clock"] += [
-        {"at": sec(188), "take": "fall", "show": 0}, {"at": sec(233), "show": 0.6}, {"at": sec(250), "show": "BIG.hit"},
+        {"at": sec(188), "take": "fall", "show": 0}, {"at": sec(214), "take": "fall", "show": 0.402, "speed": 0.03}, {"at": sec(232), "show": 0.44, "speed": 0.12}, {"at": sec(250), "show": "BIG.hit"},
         {"at": sec(262), "show": {"moment": "BIG.hit", "plus": 0.05}, "speed": 0.12}, {"at": sec(334), "show": "first-floor", "speed": 0.16}, {"at": sec(372), "show": "rest"},
         {"at": sec(428), "take": "fix", "show": 0.6, "speed": SPEED}, {"at": sec(699), "show": round(q(699), 4)},
         {"at": sec(700), "take": "offer", "show": 0.5, "speed": SPEED}, {"at": sec(787), "show": round(r(787), 4)},
         {"at": sec(788), "take": "pay", "show": 0.5, "speed": SPEED}, {"at": sec(LEN - 1), "show": round(s_(LEN - 1), 4)}]
     film["words"] = [
-        {"text": "DOMAIN", "take": "build", "block": "BASE", "face": "front", "ink": "cream"}, {"text": "DOMAIN", "take": "build", "block": "BASE", "face": "left", "ink": "cream"},
-        {"print": "envelope", "take": "build", "share": 0.75}, {"text": "BLAST", "take": "fall", "block": "BIG", "face": "all", "ink": "cream"},
+        *[{"text": "DOMAIN", "take": t, "block": "BASE", "face": "front", "ink": "cream"} for t in ("one", "two", "three", "fall")],
+        *[{"print": "envelope", "take": t, "share": 0.7} for t in ("one", "two", "three", "fall")], {"text": "BLAST", "take": "fall", "block": "BIG", "face": "all", "ink": "cream"},
         {"text": "SPAM", "take": "fall", "when": "rest", "view": "rubble", "ink": "red"},
         *[{"text": "DOMAIN", "take": "fix", "block": f"BASE{n}", "face": "front", "ink": "cream"} for n in "abc"], {"print": "envelope", "take": "fix", "share": 0.8},
         {"text": "START", "take": "offer", "when": "rest", "view": "offer", "blocks": [f"S{i}" for i in range(5)], "ink": "blue"},
@@ -122,6 +120,11 @@ def main():
         {"from": sec(428), "view": "careful", "what": "builds smaller towers", "push": 0.05}, {"from": sec(494), "view": "apart", "what": "separate domains"}, {"from": sec(537), "view": "warm", "what": "warmed up"},
         {"from": sec(568), "view": "limit", "what": "inside safe limits"}, {"from": sec(621), "view": "steady", "what": "steady", "shake": 1}, {"from": sec(650), "view": "day", "what": "every single day"},
         {"from": sec(700), "view": "offer", "what": "start free"}, {"from": sec(788), "view": "pay", "what": "pay once it works"}]
+    sun = lambda f, az, el, power=1.0, sky=1.0, **k: {"at": sec(f), "set": {"sun": {"az": az, "el": el, "power": power}, "sky": sky}, **k}  # noqa: E731
+    film["light"] = [sun(0, -70, 17), sun(188, 4, 6, 1.1, 0.6), sun(214, -56, 24), sun(247, -70, 20), sun(338, -66, 26, 0.8), sun(346, -66, 26, 0.10, 1.25, secs=0.9), sun(428, -98, 15, 1.15), sun(494, -66, 22, 1.15),
+                     sun(537, -52, 20, 0.05, 0.9), sun(540, -52, 20, 1.5, 1.0, secs=0.6), sun(568, -30, 20, 1.1), sun(621, -72, 14, 1.15), sun(650, -88, 9, 1.1), sun(652, -40, 34, 1.2, secs=1.5), sun(700, -28, 20), sun(788, -34, 24),
+                     sun(800, -24, 27, 1.1, secs=2)]
+    film["sound"] = {"hush": [{"at": sec(214), "secs": 0.5}], "clear_db": 8}
     (HERE / "film.json").write_text(json.dumps(film, indent=1))
 
 

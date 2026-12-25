@@ -235,35 +235,6 @@ def ceiling():
     tube("lamp cord", [(1.15, 0.62, 2.16), (1.15, 0.62, HIGH)], 0.003, beam)
 
 
-def aged(o, sat=0.72, val=0.80):
-    """old oak: less orange, dull traffic patches"""
-    for m in [x.material for x in o.material_slots if x.material]:
-        nt = m.node_tree
-        b = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
-        if not b or not b.inputs["Base Color"].links:
-            continue
-        src = b.inputs["Base Color"].links[0].from_socket
-        h = nt.nodes.new("ShaderNodeHueSaturation")
-        h.inputs["Saturation"].default_value, h.inputs["Value"].default_value = sat, val
-        nt.links.new(src, h.inputs["Color"])
-        nt.links.new(h.outputs[0], b.inputs["Base Color"])
-        co = nt.nodes.new("ShaderNodeTexCoord")
-        n = nt.nodes.new("ShaderNodeTexNoise")
-        n.inputs["Scale"].default_value, n.inputs["Detail"].default_value = 2.3, 7
-        nt.links.new(co.outputs["Object"], n.inputs["Vector"])
-        r = nt.nodes.new("ShaderNodeMapRange")
-        r.inputs[1].default_value, r.inputs[2].default_value, r.inputs[3].default_value, r.inputs[4].default_value = 0.35, 0.7, 0.02, 0.26
-        nt.links.new(n.outputs["Fac"], r.inputs[0])
-        a = nt.nodes.new("ShaderNodeMath")
-        a.use_clamp = True
-        if b.inputs["Roughness"].links:
-            nt.links.new(b.inputs["Roughness"].links[0].from_socket, a.inputs[0])
-        else:
-            a.inputs[0].default_value = b.inputs["Roughness"].default_value
-        nt.links.new(r.outputs[0], a.inputs[1])
-        nt.links.new(a.outputs[0], b.inputs["Roughness"])
-
-
 def felt_letter(name, letter, m_ink, font):
     c = bpy.data.curves.new(name, "FONT")
     c.body = letter
@@ -348,22 +319,40 @@ def toys(P):
 
 
 def font_file():
-    """the printing type of the blocks: taken from wherever the engine keeps it"""
-    root = pathlib.Path(__file__).resolve().parents[2]
-    for p in (*root.glob("out/tower/assets/**/[aA]lfa*.ttf"), *root.glob("studio/public/fonts/**/[aA]lfa*.ttf")):
-        return p
-    raise SystemExit("Alfa Slab One is missing")
+    """the printing type of the blocks, from the engine's cache"""
+    return pathlib.Path(__file__).resolve().parents[2] / "out/tower/cache/fonts/alfa.ttf"
+
+
+SHADOW = (188, 214)                      # film frames of the shot in which only the shadow of the giant is seen
+
+
+def caster(P):
+    """the giant, outside the picture: it only throws its shadow on the wall"""
+    m = mat("caster", (0.4, 0.04, 0.03))
+    o = box("caster", (0, 0, 1.3), (3.2 * U,) * 3, m, 0.004, 9)
+    o.visible_camera = o.visible_diffuse = o.visible_glossy = False
+    P.caster = o
+
+
+def update(P, frame, seconds, pose):
+    a, b = SHADOW
+    P.caster.hide_render = not a <= frame < b
+    k = min(1.0, max(0.0, (frame - a) / (b - a - 7)))
+    k = k * k * (3 - 2 * k)
+    P.caster.location = (0.036, 0.022, (31 - 7.2 * k) * U)
+    P.caster.rotation_euler = (0, 0, math.radians(20 - 11 * k))
 
 
 def build(spec):
     P = tp.Place()
-    P.floor("old_wooden_floor_01", size=1.7, wear=0.55)
-    for o in [o for o in bpy.data.objects if o.type == "MESH"]:
-        aged(o)
+    P.sun(-70, 17, 11.0, (1.0, 0.74, 0.47), 0.6)
+    P.sky((0.30, 0.38, 0.50), 1.0, [(-90, 30, 50, (0.75, 0.95, 1.25)), (10, 35, 60, (0.30, 0.28, 0.26))], (0.09, 0.065, 0.045))
+    P.floor("oak", wear=0.85)
     room(P)
     ceiling()
     toys(P)
-    bunting("SAFE", 0.0, 13.6 * U, -0.56, 0.56, font_file(), 568, 622)
+    caster(P)
+    bunting("SAFE", 0.0, 13.6 * U, -0.56, 0.56, font_file(), 568, 621)
     P.model("vintage_day_bed", at=(1.28, 1.02, 0), turn=0, scale=0.80)
     P.model("throw_pillows_01", at=(0.93, 0.98, 0.33), turn=-8, scale=0.55)
     P.model("painted_wooden_cabinet", at=(-0.95, 1.30, 0), turn=0, scale=0.62)
@@ -371,5 +360,9 @@ def build(spec):
     P.model("carved_wooden_elephant", at=(-0.68, 1.24, 0.735), turn=20, scale=1.1)
     P.model("wicker_basket_02", at=(0.02, 1.24, 0), turn=-25, scale=1.0)
     P.model("rubber_duck_toy", at=(0.52, 0.86, 0), turn=-35, scale=0.42)
-    P.model("book_encyclopedia_set_01", at=(-0.98, 1.20, 0.0), turn=6, scale=0.01)
+    P.solid((0.02, 1.24, 0.11), (0.17, 0.13, 0.11))
+    P.solid((1.28, 1.02, 0.25), (0.72, 0.30, 0.25))
+    P.solid((-0.95, 1.30, 0.37), (0.37, 0.19, 0.37))
+    P.solid((0, WALL_Y + 0.05, 1.3), (3, 0.05, 1.3))
+    P.solid((LEFT_X - 0.12, 0, 0.3), (0.12, 2.6, 0.3))
     return P
