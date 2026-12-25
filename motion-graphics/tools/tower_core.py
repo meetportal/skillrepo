@@ -663,19 +663,16 @@ def face_centre(k, pos, q, block, face):
 
 # ---------------------------------------------------------------- letters after the fall
 
-def blocked(p, eye, pos, R, size, skip):
-    """how much of the points p is hidden from eye by other blocks (boxes)"""
-    hidden = np.zeros(len(p), bool)
-    for j in range(len(pos)):
-        if j == skip:
-            continue
-        o = (eye - pos[j]) @ R[j]
-        d = (p - eye) @ R[j]
-        with np.errstate(divide="ignore", invalid="ignore"):
-            a, b = (-size[j] / 2 - o) / d, (size[j] / 2 - o) / d
-        lo, hi = np.minimum(a, b).max(1), np.maximum(a, b).min(1)
-        hidden |= (lo < hi) & (hi > 0) & (lo < 0.999)
-    return hidden
+def blocked(P, own, eye, pos, R, size):
+    """how much of each group of points P (m, k, 3) on the blocks `own` is hidden from eye by other blocks (boxes)"""
+    o = np.einsum("nj,nji->ni", eye - pos, R)                                   # the eye in every block's axes
+    d = np.einsum("mkj,nji->mkni", P - eye, R)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        a, b = (-size / 2 - o) / d, (size / 2 - o) / d
+    lo, hi = np.minimum(a, b).max(-1), np.maximum(a, b).min(-1)
+    hit = (lo < hi) & (hi > 0) & (lo < 0.999)
+    hit[np.arange(len(P)), :, own] = False
+    return hit.any(-1).mean(1)
 
 
 def looks(film, name):
@@ -710,7 +707,7 @@ def faces_seen(dirs, quat):
 def find_word(text, cam, pos, quat, size, shapes, taken, only=None, forced=False, known=()):
     """the blocks whose faces can carry `text` as seen by cam -> (cost per letter, letters). Lower is better, under 1 reads well."""
     R = rotm(quat)
-    cand = []
+    cand, pts, g = [], [], np.linspace(-0.36, 0.36, 4)
     for i in range(len(pos)):
         if only is not None and i not in only:
             continue
@@ -737,13 +734,14 @@ def find_word(text, cam, pos, quat, size, shapes, taken, only=None, forced=False
                 q = max(abs(roll), skew)
                 if best is None or q < best[0]:
                     best = (q, k, roll)
-            g = np.linspace(-0.36, 0.36, 5)
-            pts = np.array([c + (r * a + u * b) * size[i][0] for a in g for b in g])
-            hid = blocked(pts + n * 0.01, cam.eye, pos, R, size, i).mean()
-            if (hid > 0.12 or best[0] > 38) and not forced:
+            if best[0] > 38 and not forced:
                 continue
+            pts.append(c + n * 0.01 + (g[:, None, None] * r + g[None, :, None] * u).reshape(-1, 3) * size[i][0])
             k = cam.lens / SENSOR * W / s0[2] * size[i][0]
-            cand.append((s0[0], s0[1], k, i, f, best[1], best[2], 1.6 * (best[0] / 30) ** 2 + 5 * (1 - face) ** 2 + 14 * hid + 0.25 * (pos[i][2] > 1.2) + 1.1 * ((i, f) in known)))
+            cand.append((s0[0], s0[1], k, i, f, best[1], best[2], 1.6 * (best[0] / 30) ** 2 + 5 * (1 - face) ** 2 + 0.25 * (pos[i][2] > 1.2) + 1.1 * ((i, f) in known), float(np.linalg.norm([su, -sr, -su, sr][best[1]]) / 0.3 / k * size[i][0])))
+    if cand:
+        hid = blocked(np.array(pts), np.array([c[3] for c in cand]), cam.eye, pos, R, size)
+        cand = [(*c[:7], c[7] + 14 * h, c[8]) for c, h in zip(cand, hid) if h <= 0.12 or forced]
     cand.sort()
     n, L = len(cand), len(text)
     if n < L:
@@ -770,6 +768,9 @@ def find_word(text, cam, pos, quat, size, shapes, taken, only=None, forced=False
     seq = seq[::-1]
     if len({cand[j][3] for j in seq}) < L:
         return 99.0, []
+    q = [cand[j] for j in seq]                                # how high the letters get when the word fills the safe width
+    high = 920 / (q[-1][0] - q[0][0] + 0.8 * (q[0][2] + q[-1][2]) / 2) * np.mean([0.77 * a[2] * a[8] for a in q])
+    total += max(0.0, min(150, 600 / L) - high) / 45
     return total, [{"i": cand[j][3], "face": cand[j][4], "turn": cand[j][5], "roll": round(cand[j][6], 1), "char": ch} for j, ch in zip(seq, text)]
 
 
@@ -973,6 +974,13 @@ def solve(film, only=None, cores=4, say=print):
             elif p["cost"] > 1.3:
                 say(f"  {name}: {p['text']} reads badly (cost {p['cost']}); more seeds, or look at it")
         paint += mine
+        last = tk.pose(tk.secs)[0]
+        for e in T.get("events", []):
+            if e["do"] == "set" and len(e["to"]) == 2 and not e.get("on"):
+                j = tk.index(e["block"])
+                d = np.hypot(*(last[j][:2] - e["to"]))
+                if last[j][2] > 0.62 * max(tk.size[j]) or d > 0.4:
+                    say(f"  {name}: {e['block']} was set down at {e['to']} but lies at {last[j].round(1).tolist()}: something is in the way (say \"on\": true if it shall stand on others)")
         i = tk.info
         say(f"  {name}: seed {best}, gives way at {i['moved']:.3f}, still at {i['rest']:.3f}, {len(tk.hits)} contacts")
         for m in [f"{e['block']}.hit" for e in T.get("events", []) if e["do"] in ("drop", "lower")][:6] + ["first-floor"]:

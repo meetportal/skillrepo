@@ -759,7 +759,7 @@ def nursery(P, spec):
     k = rug.image(made("rug", rug_map), rug.uv((0.9, 1.4)))
     P.box("rug", (1.35, 0.55, 0.003), (1.4, 0.9, 0.007), rug.done(k, 0.95, rug.bump(k, 1.0), spec=0.15), 0.003, 98)
     # right: a low shelf with books and a wooden elephant that watches
-    P.model("painted_wooden_shelves", (0.66, 1.70, 0), 0, 1.0, tint=(0.85, 1.0, 1.0))
+    P.model("painted_wooden_shelves", (0.66, 1.70, 0), 0, 1.0, tint=(1.6, 1.7, 1.7))
     P.books((0.49, 1.52, 0.461), [(0.022, 0.15, 0.20), (0.03, 0.16, 0.22), (0.014, 0.14, 0.18), (0.026, 0.15, 0.21), (0.018, 0.15, 0.19), (0.032, 0.16, 0.215)])
     P.books((0.60, 1.52, 0.738), [(0.028, 0.15, 0.21), (0.02, 0.14, 0.19), (0.016, 0.13, 0.17)], 8, True)
     P.model("rubber_duck_toy", (0.77, 1.51, 0.738), 25, 0.55, tint=(0.8, 0.7, 0.6))
@@ -768,14 +768,14 @@ def nursery(P, spec):
 
 def veranda(P, spec):
     """an inner veranda in the south of India at noon: cement tiles, lime wash over an oxide dado, a bench wall to sit on"""
-    P.sun(48, 52, 4.2, (1.0, 0.90, 0.74), 0.55)
-    P.sky((0.34, 0.46, 0.66), 0.55, [(-60, 50, 50, (0.45, 0.65, 1.0)), (150, 10, 45, (0.90, 0.60, 0.34)), (0, 5, 40, (0.55, 0.38, 0.22))], (0.34, 0.23, 0.14))
+    P.sun(48, 52, 4.8, (1.0, 0.90, 0.74), 0.55)
+    P.sky((0.34, 0.46, 0.66), 0.55, [(-60, 50, 50, (0.45, 0.65, 1.0)), (150, 10, 45, (0.90, 0.60, 0.34)), (0, 5, 45, (1.15, 0.80, 0.50))], (0.34, 0.23, 0.14))
     P.leaves(11, 1.1, 0.10, 0.75, 1.6, (-0.62, 0.30, 0))
     P.leaves(9, 1.1, 0.10, 0.6, 1.9, (0.85, -0.50, 0), seed=8)
     P.shade("pillar", (0.52, -1.36, 1.2), (0.15, 0.15, 2.4))          # its shadow walks over the floor like the hand of a sundial
     P.shade("roof", (0, 1.9, 2.4), (6, 4.4, 0.1))
     P.floor(spec.get("floor", "tiles"), wear=spec.get("wear", 0.8))
-    lime = P.scan("painted_plaster_wall", 2.0, 0.6, spec.get("wall", (1.15, 0.95, 0.68)), 1.0, 1.0)
+    lime = P.scan("painted_plaster_wall", 2.0, 0.6, spec.get("wall", (1.75, 1.48, 1.10)), 1.0, 1.0)
     oxide = P.paint((0.21, 0.058, 0.036), 0.42, 0.8, "red oxide", 0.5)
     P.wall(y=1.62, material=lime)
     for x in (-2.2, 2.4):
@@ -783,7 +783,20 @@ def veranda(P, spec):
         P.backdrop(P.box("dado", (x * 0.996, 0, 0.21), (3.6, 0.02, 0.42), oxide, 0.004, 90))
     P.box("bench", (-0.2, 1.42, 0.17), (4.4, 0.44, 0.34), oxide, 0.022)
     # on and before the bench
-    P.model("brass_pot_01", (-0.62, 1.40, 0.34), 30, 0.8)
+    P.model("brass_pot_01", (-0.40, 1.42, 0.34), 30, 0.8)
+    green, n = P.paint((0.085, 0.175, 0.15), 0.6, 0.9, "old green"), len(P.objs)          # a shuttered window, closed against the noon
+    P.sheet("dark behind", (0.895, 1.612, 1.0), 0.84, 0.84, P.mat("dark", (0.012, 0.012, 0.011), 1))
+    for x in (0.70, 1.09):
+        for k in (-1, 1):
+            P.box("stile", (x + k * 0.165, 1.585, 1.00), (0.05, 0.035, 0.80), green)
+        for z in (0.63, 1.00, 1.37):
+            P.box("rail", (x, 1.585, z), (0.28, 0.034, 0.06), green)
+        for z in [*np.arange(0.68, 0.97, 0.034), *np.arange(1.05, 1.34, 0.034)]:
+            P.box("slat", (x, 1.588, z), (0.28, 0.006, 0.038), green, 0.001, tilt=(-35, 0))
+    for c, s in (((0.895, 1.59, 1.44), (0.92, 0.07, 0.08)), ((0.895, 1.58, 0.565), (0.96, 0.10, 0.05)), ((0.475, 1.59, 1.0), (0.05, 0.07, 0.84)), ((1.315, 1.59, 1.0), (0.05, 0.07, 0.84))):
+        P.box("frame", c, s, green, 0.004)
+    for o in P.objs[n:]:
+        P.backdrop(o)
     steel = Nodes("steel")
     n = steel.split(steel.image(made("wear", wear_map), steel.uv((0.02, 1.2)), True))
     steel = steel.done((0.72, 0.71, 0.69), steel.ramp(n[0], 0.2, 0.8, 0.16, 0.34), steel.bump(n[0], 0.05), metal=1.0)
@@ -799,10 +812,10 @@ def veranda(P, spec):
 def table(P, spec):
     """a walnut table long after midnight: one lamp, the town far behind the window, everything else asleep"""
     at = (0.68, -0.13)
-    P.lamp("lamp", (*at, 0.36), (0.02, 0.05, 0.0), 0.10, 9, (1, 0.60, 0.28))
-    P.sky((0.035, 0.048, 0.080), 1.0, [(195, 25, 45, (0.06, 0.09, 0.17)), (-70, 30, 50, (0.02, 0.03, 0.055))], (0.012, 0.007, 0.004))
+    P.lamp("lamp", (*at, 0.36), (0.02, 0.05, 0.0), 0.10, 13, (1, 0.60, 0.28))
+    P.sky((0.060, 0.078, 0.120), 1.0, [(195, 25, 45, (0.06, 0.09, 0.17)), (-70, 30, 50, (0.02, 0.03, 0.055))], (0.012, 0.007, 0.004))
     P.lamp("window light", (-1.0, 3.0, 1.15), (0, 0, 0), 1.5, 150, (1.0, 0.52, 0.42), "dawn")
-    P.lamp("morning", (-2.0, -0.6, 1.4), (0, 0, 0), 1.6, 40, (0.80, 0.72, 1.0), "dawn")
+    P.lamp("morning", (-2.0, -0.6, 1.4), (0, 0, 0), 1.6, 75, (0.88, 0.74, 0.95), "dawn")
     P.state0["dawn"] = 0
     floor = spec.get("floor", "walnut")
     if floor == "walnut":
