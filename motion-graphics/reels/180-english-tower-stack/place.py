@@ -323,7 +323,7 @@ def font_file():
     return pathlib.Path(__file__).resolve().parents[2] / "out/tower/cache/fonts/alfa.ttf"
 
 
-SHADOW = (188, 214)                      # film frames of the shot in which only the shadow of the giant is seen
+SHADOW = (183, 214)                      # film frames of the shot in which only the shadow of the giant is seen
 
 
 def caster(P):

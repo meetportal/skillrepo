@@ -1141,6 +1141,16 @@
      ],
      "colour": "green",
      "turn": -5
+    },
+    {
+     "id": "BALL",
+     "shape": "ball",
+     "size": 1.25,
+     "at": [
+      8.6,
+      -9.2
+     ],
+     "colour": "yellow"
     }
    ],
    "seeds": 4,
@@ -1282,6 +1292,16 @@
      "secs": 0.35,
      "height": 0.25,
      "planned": true
+    },
+    {
+     "t": 1.0,
+     "do": "knock",
+     "block": "BALL",
+     "push": [
+      -13,
+      0.4,
+      0
+     ]
     }
    ]
   }
@@ -1314,11 +1334,11 @@
    "speed": 0.5
   },
   {
-   "at": 6.2333,
-   "show": 1.95
+   "at": 6.0667,
+   "show": 1.8667
   },
   {
-   "at": 6.2667,
+   "at": 6.1,
    "take": "fall",
    "show": 0
   },
@@ -1349,14 +1369,26 @@
    "show": "first-floor"
   },
   {
-   "at": 11.2,
-   "show": {
-    "moment": "first-floor",
-    "plus": 0.24
-   }
+   "at": 11.7667,
+   "show": 1.46
   },
   {
-   "at": 12.6667,
+   "at": 11.8,
+   "take": "fall",
+   "show": 1.335,
+   "speed": 0.27
+  },
+  {
+   "at": 12.7,
+   "show": 1.58,
+   "speed": 0.3
+  },
+  {
+   "at": 13.5,
+   "show": 2.0
+  },
+  {
+   "at": 14.2333,
    "show": "rest"
   },
   {
@@ -1452,6 +1484,13 @@
    "when": "rest",
    "view": "rubble",
    "ink": "red"
+  },
+  {
+   "text": "BLAST",
+   "take": "fix",
+   "block": "BIG",
+   "face": "all",
+   "ink": "cream"
   },
   {
    "text": "DOMAIN",
@@ -1608,9 +1647,9 @@
      "at": [
       0,
       0,
-      7
+      5.8
      ],
-     "across": 8,
+     "across": 9.2,
      "az": -34,
      "el": 2
     },
@@ -1706,7 +1745,7 @@
    "f": 8,
    "px": [
     540,
-    780
+    490
    ]
   },
   "careful": {
@@ -1848,7 +1887,7 @@
    "what": "stack them slowly"
   },
   {
-   "from": 6.2667,
+   "from": 6.1,
    "view": "shadow",
    "what": "its shadow first"
   },
@@ -1877,7 +1916,7 @@
    "shake": 1
   },
   {
-   "from": 11.7333,
+   "from": 11.8,
    "view": "rubble",
    "what": "spam",
    "push": 0.05
@@ -1891,7 +1930,8 @@
   {
    "from": 16.4667,
    "view": "apart",
-   "what": "separate domains"
+   "what": "separate domains",
+   "orbit": -9
   },
   {
    "from": 17.9,
@@ -1901,28 +1941,33 @@
   {
    "from": 18.9333,
    "view": "limit",
-   "what": "inside safe limits"
+   "what": "inside safe limits",
+   "push": 0.07
   },
   {
    "from": 20.7,
    "view": "steady",
    "what": "steady",
-   "shake": 1
+   "shake": 1,
+   "push": 0.05
   },
   {
    "from": 21.6667,
    "view": "day",
-   "what": "every single day"
+   "what": "every single day",
+   "orbit": 8
   },
   {
    "from": 23.3333,
    "view": "offer",
-   "what": "start free"
+   "what": "start free",
+   "push": 0.06
   },
   {
    "from": 26.2667,
    "view": "pay",
-   "what": "pay once it works"
+   "what": "pay once it works",
+   "push": 0.05
   }
  ],
  "light": [
@@ -1938,7 +1983,7 @@
    }
   },
   {
-   "at": 6.2667,
+   "at": 6.1,
    "set": {
     "sun": {
      "az": 4,
@@ -1971,7 +2016,7 @@
    }
   },
   {
-   "at": 11.7333,
+   "at": 11.8,
    "set": {
     "sun": {
      "az": -52,
@@ -1982,16 +2027,16 @@
    }
   },
   {
-   "at": 11.8667,
+   "at": 12.5667,
    "set": {
     "sun": {
      "az": -52,
      "el": 38,
-     "power": 0.26
+     "power": 0.24
     },
-    "sky": 1.7
+    "sky": 1.6
    },
-   "secs": 0.9
+   "secs": 0.8
   },
   {
    "at": 14.2667,
@@ -2087,12 +2132,24 @@
    "at": 23.3333,
    "set": {
     "sun": {
-     "az": -28,
-     "el": 20,
+     "az": -34,
+     "el": 18,
      "power": 1.0
     },
     "sky": 1.0
    }
+  },
+  {
+   "at": 23.4,
+   "set": {
+    "sun": {
+     "az": -20,
+     "el": 25,
+     "power": 1.05
+    },
+    "sky": 1.0
+   },
+   "secs": 2.8
   },
   {
    "at": 26.2667,
@@ -2121,8 +2178,8 @@
  "sound": {
   "hush": [
    {
-    "at": 7.1333,
-    "secs": 0.5
+    "at": 7.2,
+    "secs": 0.7
    }
   ],
   "clear_db": 8
