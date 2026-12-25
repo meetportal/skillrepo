@@ -1,0 +1,68 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 71,
+  "what": "The whole front page on the breakfast table in window light, coffee cup top right, napkin bottom right; masthead and headline read at once."
+ },
+ {
+  "id": "headline",
+  "from": 71,
+  "to": 150,
+  "what": "Push onto the letterpress headline LOCAL COMPANY SENDS A GREAT EMAIL and the deck Nobody sees it."
+ },
+ {
+  "id": "photo",
+  "from": 150,
+  "to": 189,
+  "what": "Halftone photo of the unopened envelope alone on a doormat."
+ },
+ {
+  "id": "witness",
+  "from": 189,
+  "to": 369,
+  "what": "Pull quote from a witness, then the teaser box So what happened? Turn the page."
+ },
+ {
+  "id": "turn",
+  "from": 369,
+  "to": 421,
+  "what": "The front page lifts from the right edge, curls with shadow and lands on the left; the camera rides its edge onto page two."
+ },
+ {
+  "id": "investigation",
+  "from": 421,
+  "to": 507,
+  "what": "Page two headline IT WENT OUT FROM THE MAIN DOMAIN and the engraved diagram of willowrig.co carrying cold email and invoices."
+ },
+ {
+  "id": "spam",
+  "from": 507,
+  "to": 602,
+  "what": "Along the pipe to the SPAM bin, an invoice falling in."
+ },
+ {
+  "id": "missing",
+  "from": 602,
+  "to": 665,
+  "what": "MISSING notice for the invoice."
+ },
+ {
+  "id": "correction",
+  "from": 665,
+  "to": 910,
+  "what": "Across the gutter to the corrections box on page three; CORRECTION stamped in red, then a red tick stamped on each fix: own domains, warmed up first, steady pace; Mailinfra named in the footer."
+ },
+ {
+  "id": "tomorrow",
+  "from": 910,
+  "to": 1036,
+  "what": "Tomorrow's edition drops onto the table; headline A REPLY., Hannah Cole's reply as the lead story, then Daniel Okafor in the second column."
+ },
+ {
+  "id": "sponsor",
+  "from": 1036,
+  "to": 1359,
+  "what": "Full width sponsor ad printed at hero size: Mailinfra, Start free, mailinfra.co, Pay once it works. Hold."
+ }
+]
