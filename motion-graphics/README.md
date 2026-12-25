@@ -23,7 +23,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-paper-desk/SKILL.md` | skill 17: top-down paper-craft desk with a typing laptop |
 | `skills/motion-brick-phone/SKILL.md` | skill 18: a retro brick phone typing SMS lines over grungy backgrounds |
 | `skills/motion-retro-desktop/SKILL.md` | skill 19: one beige CRT fully in frame, 90s error dialogs dragged to the trash and a setup wizard |
-| `skills/motion-split-flap/SKILL.md` | skill 20: an airport split-flap departures board, statuses, lamps and a boarding pass |
+| `skills/motion-split-flap/SKILL.md` | skill 20: a filmed-looking split-flap board in a lit place (airport, railway, terminal): real drum, falling flaps, letters that land on the spoken word, one click per flap |
 | `skills/motion-comic-page/SKILL.md` | skill 21: a comic book page whose panels fill in as the camera flies between them, with an envelope hero |
 | `skills/motion-metro-map/SKILL.md` | skill 22: a transit map where lines draw on, stations pop, an envelope train rides, and new lines open into INBOX |
 | `skills/motion-newsprint/SKILL.md` | skill 23: a vintage front page that spins in, stamped headlines, red pen marks and a late edition with the fix |
@@ -105,6 +105,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `tools/space_vo.py` | sentence-end pauses in the voice-over, cut only between words, word timings shifted |
 | `tools/qa.py` | frame by frame QA against the shot list: size and frame rate, coverage, pops, holds, quiet seconds, empty frames, edge clipping, 30 fps strips |
 | `tools/build.sh` | render, QA, mix, export in one command; renders every frame at 2x and shrinks it back so slow moves glide (`SS=4` for very slow drifts, `SS=1` for a fast draft) |
+| `tools/flap.sh`, `tools/flap_*.py` | the split-flap film: `setup`, `new`, `check`, `look`, `plates` (Blender), `stills`, `film`, `finish`; one plan per film in `reels/<id>/film.json` |
 | `tools/new_reel.py` | start a new reel by copying any style's reference reel or starter under a new id and composition |
 | `tools/sample_words.py` | placeholder word timings for a script, to preview a starter or a new reel before it is voiced |
 | `studio/src/v4/starter-*` | starters with placeholder timings, the quickest way into a style (`bento-grid`, `clay-stopmotion`, `comic-page`, `evidence-board`, `fable-book`, `gps-reroute`, `infinite-zoom`, `instruction-manual`, `launch-film`, `lock-screen`, `marble-jar`, `metro-map`, `neon-sign`, `newsprint`, `one-shape`, `pixel-quest`, `pocket-pet`, `receipt-printer`, `recipe`, `red-pen`, `search-bar`, `shadow-puppets`, `shell-game`, `slot-machine`, `sorting-line`, `split-flap`, `sports-broadcast`, `stained-glass`, `stock-ticker`, `tier-list`, `time-freeze`, `tower-stack`, `type-tunnel`, `vital-signs`, `warmup-calendar`, `weather-map`, `word-guess`, `xray-scanner`), each with a sample script |
@@ -261,6 +262,9 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `63-hinglish-exploded-stack` | Hinglish | motion-exploded-view | rework of 15 on its voice-over: what sits inside a cold email setup |
 | `64-english-collage-show` | English | motion-retro-collage | rework of 16 on its voice-over: not your copy, your setup |
 | `65-hinglish-desktop-fix` | Hinglish | motion-retro-desktop | rework of 19 on its voice-over: errors everywhere, then setup sorted |
+| `160-english-split-flap` | English | motion-split-flap | night airport: two rows leave with the same words, one ends in SPAM, one gets a REPLY |
+| `161-hinglish-split-flap` | Hinglish | motion-split-flap | railway junction at sunrise: one overloaded express goes to the spam yard, three small trains reach the inbox |
+| `162-english-split-flap` | English | motion-split-flap | last evening of the year: the top destination was SPAM, the board clears, next year it is INBOX |
 
 ## v2 (current)
 

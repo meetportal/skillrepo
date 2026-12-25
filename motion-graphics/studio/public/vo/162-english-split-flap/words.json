@@ -1,0 +1,320 @@
+[
+ {
+  "text": "You",
+  "start": 0.03,
+  "end": 0.11,
+  "line": 0
+ },
+ {
+  "text": "sent",
+  "start": 0.27,
+  "end": 0.51,
+  "line": 0
+ },
+ {
+  "text": "a",
+  "start": 0.59,
+  "end": 0.67,
+  "line": 0
+ },
+ {
+  "text": "lot.",
+  "start": 0.75,
+  "end": 1.63,
+  "line": 0
+ },
+ {
+  "text": "All",
+  "start": 1.71,
+  "end": 1.79,
+  "line": 0
+ },
+ {
+  "text": "of",
+  "start": 1.87,
+  "end": 1.95,
+  "line": 0
+ },
+ {
+  "text": "it",
+  "start": 2.03,
+  "end": 2.11,
+  "line": 0
+ },
+ {
+  "text": "from",
+  "start": 2.19,
+  "end": 2.27,
+  "line": 0
+ },
+ {
+  "text": "your",
+  "start": 2.35,
+  "end": 2.43,
+  "line": 0
+ },
+ {
+  "text": "company",
+  "start": 2.51,
+  "end": 2.83,
+  "line": 0
+ },
+ {
+  "text": "domain.",
+  "start": 2.91,
+  "end": 3.633,
+  "line": 0
+ },
+ {
+  "text": "Your",
+  "start": 3.883,
+  "end": 4.043,
+  "line": 1
+ },
+ {
+  "text": "top",
+  "start": 4.123,
+  "end": 4.363,
+  "line": 1
+ },
+ {
+  "text": "destination...",
+  "start": 4.443,
+  "end": 5.723,
+  "line": 1
+ },
+ {
+  "text": "Spam.",
+  "start": 6.323,
+  "end": 7.233,
+  "line": 2
+ },
+ {
+  "text": "Your",
+  "start": 7.683,
+  "end": 7.843,
+  "line": 3
+ },
+ {
+  "text": "top",
+  "start": 7.923,
+  "end": 8.163,
+  "line": 3
+ },
+ {
+  "text": "reply...",
+  "start": 8.243,
+  "end": 9.443,
+  "line": 3
+ },
+ {
+  "text": "nobody.",
+  "start": 9.603,
+  "end": 10.331,
+  "line": 3
+ },
+ {
+  "text": "Okay.",
+  "start": 10.681,
+  "end": 11.561,
+  "line": 4
+ },
+ {
+  "text": "Next",
+  "start": 11.681,
+  "end": 11.801,
+  "line": 4
+ },
+ {
+  "text": "year.",
+  "start": 11.881,
+  "end": 12.349,
+  "line": 4
+ },
+ {
+  "text": "You",
+  "start": 12.549,
+  "end": 12.709,
+  "line": 5
+ },
+ {
+  "text": "moved",
+  "start": 12.869,
+  "end": 13.029,
+  "line": 5
+ },
+ {
+  "text": "cold",
+  "start": 13.189,
+  "end": 13.349,
+  "line": 5
+ },
+ {
+  "text": "email",
+  "start": 13.429,
+  "end": 13.829,
+  "line": 5
+ },
+ {
+  "text": "to",
+  "start": 13.909,
+  "end": 13.989,
+  "line": 5
+ },
+ {
+  "text": "its",
+  "start": 14.109,
+  "end": 14.229,
+  "line": 5
+ },
+ {
+  "text": "own",
+  "start": 14.309,
+  "end": 14.549,
+  "line": 5
+ },
+ {
+  "text": "sending",
+  "start": 14.709,
+  "end": 14.869,
+  "line": 5
+ },
+ {
+  "text": "domains.",
+  "start": 14.949,
+  "end": 15.716,
+  "line": 5
+ },
+ {
+  "text": "You",
+  "start": 15.916,
+  "end": 16.076,
+  "line": 6
+ },
+ {
+  "text": "warmed",
+  "start": 16.156,
+  "end": 16.396,
+  "line": 6
+ },
+ {
+  "text": "them",
+  "start": 16.476,
+  "end": 16.556,
+  "line": 6
+ },
+ {
+  "text": "up.",
+  "start": 16.636,
+  "end": 17.276,
+  "line": 6
+ },
+ {
+  "text": "A",
+  "start": 17.356,
+  "end": 17.436,
+  "line": 6
+ },
+ {
+  "text": "few",
+  "start": 17.556,
+  "end": 17.676,
+  "line": 6
+ },
+ {
+  "text": "emails",
+  "start": 17.756,
+  "end": 18.076,
+  "line": 6
+ },
+ {
+  "text": "a",
+  "start": 18.116,
+  "end": 18.156,
+  "line": 6
+ },
+ {
+  "text": "day.",
+  "start": 18.236,
+  "end": 18.733,
+  "line": 6
+ },
+ {
+  "text": "Your",
+  "start": 19.033,
+  "end": 19.273,
+  "line": 7
+ },
+ {
+  "text": "top",
+  "start": 19.393,
+  "end": 19.513,
+  "line": 7
+ },
+ {
+  "text": "destination:",
+  "start": 19.593,
+  "end": 20.713,
+  "line": 7
+ },
+ {
+  "text": "the",
+  "start": 20.793,
+  "end": 20.873,
+  "line": 7
+ },
+ {
+  "text": "inbox.",
+  "start": 20.953,
+  "end": 21.753,
+  "line": 7
+ },
+ {
+  "text": "Start",
+  "start": 22.153,
+  "end": 22.393,
+  "line": 8
+ },
+ {
+  "text": "free",
+  "start": 22.553,
+  "end": 22.953,
+  "line": 8
+ },
+ {
+  "text": "at",
+  "start": 23.113,
+  "end": 23.273,
+  "line": 8
+ },
+ {
+  "text": "mailinfra.co",
+  "start": 23.353,
+  "end": 24.976,
+  "line": 8
+ },
+ {
+  "text": "Pay",
+  "start": 25.126,
+  "end": 25.286,
+  "line": 9
+ },
+ {
+  "text": "once",
+  "start": 25.446,
+  "end": 25.846,
+  "line": 9
+ },
+ {
+  "text": "it",
+  "start": 26.006,
+  "end": 26.166,
+  "line": 9
+ },
+ {
+  "text": "works.",
+  "start": 26.246,
+  "end": 26.835,
+  "line": 9
+ }
+]

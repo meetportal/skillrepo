@@ -16,6 +16,11 @@ GENERATED AUDIO (reels 66 onward, not CC0)
 - The ElevenLabs terms allow them inside a finished reel but not as separate files, so they are not part of the public repo
 - Make your own: tools/music.py with each reel's music.json, and tools/sfx_gen.py for the effects
 
+SPLIT-FLAP FILMS (tools/flap*.py, downloaded by tools/flap.sh setup, not in the repo)
+- Skies, surfaces and objects from Poly Haven (polyhaven.com), CC0 1.0
+- Barlow Semi Condensed, Jost, Overpass, Archivo Narrow, Roboto Condensed, Saira Semi Condensed, League Gothic, SIL Open Font License 1.1, from the npm packages @fontsource/*
+- Flap clicks, clacks, echo and room tone are synthesised by tools/flap_sound.py
+
 VOICE
 - ElevenLabs text to speech, premade voices Laura (reel 01) and Liam (reel 02), model eleven_v4
 - ElevenLabs voices Jade, Brian, Raju, Guddu, Pari, Sanket (reels 66 onward), model eleven_v4; the voice of each reel is in its script.json

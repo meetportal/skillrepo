@@ -1,0 +1,761 @@
+{
+ "theme": {
+  "base": "railway-morning",
+  "hall": {
+   "light": 1.9
+  },
+  "lights": [
+   {
+    "name": "sun",
+    "at": [
+     -1.9,
+     -2.3,
+     0.29
+    ],
+    "to": [
+     0,
+     0,
+     0
+    ],
+    "size": [
+     0.09,
+     0.09
+    ],
+    "power": 150,
+    "color": [
+     1.0,
+     0.72,
+     0.42
+    ],
+    "gobo": true
+   }
+  ],
+  "flap": {
+   "color": [
+    0.011,
+    0.0105,
+    0.01
+   ],
+   "rough": 0.5,
+   "ink": [
+    0.74,
+    0.7,
+    0.58
+   ]
+  },
+  "fan": {
+   "turns": 0.14,
+   "dark": 0.42
+  },
+  "grade": {
+   "exposure": -0.45,
+   "contrast": 1.3
+  }
+ },
+ "duration": 29.0,
+ "vo_at": 0.3,
+ "board": {
+  "cols": 12,
+  "rows": 7,
+  "title": "SAMAY SARNI"
+ },
+ "rows": [
+  {
+   "row": 0,
+   "steps": [
+    {
+     "text": "YATRI",
+     "at": 0,
+     "how": "set"
+    },
+    {
+     "text": "NAYI",
+     "at": {
+      "word": 28
+     },
+     "max": 1.5
+    },
+    {
+     "text": "FREE MEIN",
+     "at": {
+      "word": 54
+     },
+     "how": "sweep",
+     "spread": 0.35,
+     "max": 1.6
+    }
+   ],
+   "ink": [
+    0.98,
+    0.93,
+    0.78
+   ]
+  },
+  {
+   "row": 1,
+   "steps": [
+    {
+     "text": "DHYAN DEIN",
+     "at": {
+      "word": 3
+     },
+     "max": 2.2,
+     "rate": 12
+    },
+    {
+     "text": "VYAVASTHA",
+     "at": {
+      "word": 29,
+      "plus": 0.05
+     },
+     "max": 1.5
+    },
+    {
+     "text": "START KARO",
+     "at": {
+      "word": 56
+     },
+     "max": 1.6
+    }
+   ],
+   "ink": [
+    0.86,
+    0.81,
+    0.68
+   ]
+  },
+  {
+   "row": 2,
+   "ink": [
+    0.74,
+    0.36,
+    0.03
+   ],
+   "steps": [
+    {
+     "text": "TIME PE",
+     "at": {
+      "word": 43
+     },
+     "max": 1.4
+    },
+    {
+     "text": "MAILINFRA.CO",
+     "at": 25.3,
+     "how": "sweep",
+     "spread": 0.5,
+     "max": 1.7
+    }
+   ]
+  },
+  {
+   "row": 3,
+   "steps": [
+    {
+     "text": "COLD EMAIL",
+     "at": 0,
+     "how": "set"
+    },
+    {
+     "text": "COLD EXPRESS",
+     "at": {
+      "word": 6
+     },
+     "how": "sweep",
+     "spread": 0.3,
+     "max": 1.55
+    },
+    {
+     "text": "",
+     "at": 8.36,
+     "max": 1.7
+    },
+    {
+     "text": "QN&K T?M&",
+     "at": 8.92,
+     "how": "set"
+    },
+    {
+     "text": "SPAM",
+     "at": {
+      "word": 20
+     },
+     "only": [
+      0,
+      3
+     ],
+     "rate": 16
+    },
+    {
+     "text": "YARD",
+     "at": {
+      "word": 21
+     },
+     "col": 5,
+     "only": [
+      5,
+      8
+     ],
+     "rate": 16
+    },
+    {
+     "text": "TEEN",
+     "at": {
+      "word": 30
+     },
+     "max": 1.7
+    },
+    {
+     "text": "APNA DOMAIN",
+     "at": {
+      "word": 38
+     },
+     "max": 1.5
+    },
+    {
+     "text": "INBOX JN",
+     "at": {
+      "word": 44
+     },
+     "max": 1.72
+    },
+    {
+     "text": "",
+     "at": 25.1,
+     "max": 1.7
+    }
+   ]
+  },
+  {
+   "row": 4,
+   "steps": [
+    {
+     "text": "EK HI DOMAIN",
+     "at": {
+      "word": 9
+     }
+    },
+    {
+     "text": "CHHOTI",
+     "at": {
+      "word": 31
+     },
+     "max": 1.7
+    },
+    {
+     "text": "APNA DOMAIN",
+     "at": {
+      "word": 38,
+      "plus": 0.17
+     },
+     "max": 1.7
+    },
+    {
+     "text": "INBOX JN",
+     "at": {
+      "word": 44,
+      "plus": 0.2
+     },
+     "max": 1.72
+    },
+    {
+     "text": "PAISE TAB",
+     "at": {
+      "word": 58
+     },
+     "max": 1.6
+    }
+   ]
+  },
+  {
+   "row": 5,
+   "steps": [
+    {
+     "text": "POORI LIST",
+     "at": {
+      "word": 12
+     },
+     "how": "sweep",
+     "spread": 0.4
+    },
+    {
+     "text": "TRAINEIN",
+     "at": {
+      "word": 32,
+      "plus": -0.06
+     },
+     "max": 1.7
+    },
+    {
+     "text": "APNA DOMAIN",
+     "at": {
+      "word": 38,
+      "plus": 0.59
+     },
+     "max": 1.7
+    },
+    {
+     "text": "INBOX JN",
+     "at": {
+      "word": 45
+     },
+     "max": 1.72
+    },
+    {
+     "text": "JAB KAAM",
+     "at": {
+      "word": 60
+     },
+     "max": 1.72
+    }
+   ]
+  },
+  {
+   "row": 6,
+   "steps": [
+    {
+     "text": "THODE DIBBE",
+     "at": {
+      "word": 41
+     },
+     "max": 1.5
+    },
+    {
+     "text": "REPLY",
+     "at": {
+      "word": 50
+     },
+     "only": [
+      0,
+      5
+     ],
+     "max": 1.7
+    },
+    {
+     "text": "AAYA",
+     "at": {
+      "word": 51
+     },
+     "col": 6,
+     "only": [
+      6,
+      11
+     ],
+     "max": 1.7
+    },
+    {
+     "text": "KARE",
+     "at": {
+      "word": 61
+     },
+     "max": 1.7
+    }
+   ]
+  }
+ ],
+ "hush": [
+  {
+   "at": {
+    "word": 20,
+    "plus": -0.09
+   },
+   "secs": 0.6
+  }
+ ],
+ "views": {
+  "read": {
+   "at": [
+    5.6,
+    2.9
+   ],
+   "across": 14.1,
+   "fov": 36,
+   "az": 8,
+   "el": -8,
+   "ap": 10,
+   "px": [
+    547,
+    770
+   ]
+  },
+  "close": {
+   "at": [
+    4.0,
+    3.6
+   ],
+   "across": 10.7,
+   "fov": 30,
+   "az": -12,
+   "el": -10,
+   "ap": 14,
+   "focus": [
+    4,
+    3
+   ],
+   "px": [
+    540,
+    800
+   ]
+  },
+  "macro": {
+   "at": [
+    9.5,
+    2.95
+   ],
+   "across": 2.5,
+   "fov": 28,
+   "az": 33,
+   "el": -16,
+   "ap": 22,
+   "focus": [
+    9.6,
+    3,
+    10
+   ],
+   "exposure": -0.3
+  },
+  "rake": {
+   "at": [
+    5.2,
+    3.9
+   ],
+   "across": 5.2,
+   "fov": 32,
+   "az": 55,
+   "el": -9,
+   "ap": 16,
+   "focus": [
+    5.5,
+    4
+   ],
+   "lights": {
+    "sun": 0.4
+   },
+   "exposure": -0.15
+  },
+  "low": {
+   "at": [
+    3.2,
+    5.3
+   ],
+   "across": 4.4,
+   "fov": 34,
+   "az": 26,
+   "el": -24,
+   "ap": 16,
+   "focus": [
+    3,
+    5
+   ],
+   "exposure": -0.15
+  },
+  "wide": {
+   "at": [
+    5.5,
+    3
+   ],
+   "across": 25,
+   "fov": 48,
+   "az": -13,
+   "el": -5,
+   "ap": 16,
+   "px": [
+    560,
+    700
+   ],
+   "floor": {
+    "z": -1.1667,
+    "k": 0.09,
+    "blur": 14
+   }
+  }
+ },
+ "shots": [
+  {
+   "view": "read",
+   "from": 0,
+   "what": "yatri dhyan dein, cold email waits",
+   "kick": 2,
+   "move": {
+    "to": {
+     "in": 0.035
+    }
+   }
+  },
+  {
+   "view": "macro",
+   "from": 2.35,
+   "what": "email turns to express",
+   "kick": 2,
+   "move": {
+    "to": {
+     "x": 0.007,
+     "in": 0.03
+    }
+   }
+  },
+  {
+   "view": "read",
+   "from": {
+    "land": [
+     3,
+     "COLD EXPRESS"
+    ],
+    "plus": -0.1
+   },
+   "what": "the express",
+   "kick": 2,
+   "move": {
+    "from": {
+     "in": 0.03
+    },
+    "to": {
+     "in": 0.01
+    }
+   }
+  },
+  {
+   "view": "rake",
+   "from": 4.2,
+   "what": "ek hi domain runs",
+   "kick": 2,
+   "move": {
+    "to": {
+     "in": 0.04
+    }
+   }
+  },
+  {
+   "view": "read",
+   "from": {
+    "land": [
+     4,
+     "EK HI DOMAIN"
+    ],
+    "plus": -0.1
+   },
+   "what": "one domain, the whole list",
+   "kick": 2,
+   "move": {
+    "to": {
+     "in": 0.035
+    }
+   }
+  },
+  {
+   "view": "wide",
+   "from": 7.12,
+   "what": "the express leaves the board, then nothing moves",
+   "move": {
+    "to": {
+     "in": 0.05
+    }
+   }
+  },
+  {
+   "view": "close",
+   "from": 8.93,
+   "what": "spam yard",
+   "kick": 4,
+   "move": {
+    "to": {
+     "in": 0.05
+    },
+    "secs": [
+     0,
+     2
+    ]
+   }
+  },
+  {
+   "view": "rake",
+   "from": 10.95,
+   "what": "spam yard is taken away",
+   "kick": 2,
+   "move": {
+    "to": {
+     "in": 0.04
+    }
+   }
+  },
+  {
+   "view": "read",
+   "from": 11.45,
+   "what": "nayi vyavastha",
+   "kick": 2,
+   "move": {
+    "to": {
+     "in": 0.03
+    }
+   }
+  },
+  {
+   "view": "low",
+   "from": 12.45,
+   "what": "three rows, one after another",
+   "kick": 2,
+   "move": {
+    "to": {
+     "in": 0.05
+    }
+   }
+  },
+  {
+   "view": "close",
+   "from": {
+    "land": [
+     4,
+     "CHHOTI"
+    ],
+    "plus": -0.08
+   },
+   "what": "teen chhoti trainein",
+   "kick": 2,
+   "move": {
+    "to": {
+     "in": 0.03
+    }
+   }
+  },
+  {
+   "view": "macro",
+   "from": 14.95,
+   "what": "all three turn",
+   "kick": 2,
+   "move": {
+    "to": {
+     "x": -0.007,
+     "in": 0.03
+    }
+   }
+  },
+  {
+   "view": "read",
+   "from": {
+    "land": [
+     3,
+     "APNA DOMAIN"
+    ],
+    "plus": -0.1
+   },
+   "what": "each its own domain",
+   "kick": 2,
+   "move": {
+    "from": {
+     "in": 0.0
+    },
+    "to": {
+     "in": 0.03
+    }
+   }
+  },
+  {
+   "view": "low",
+   "from": 17.4,
+   "what": "a few wagons",
+   "kick": 2,
+   "move": {
+    "to": {
+     "in": 0.05
+    }
+   }
+  },
+  {
+   "view": "read",
+   "from": {
+    "land": [
+     6,
+     "THODE DIBBE"
+    ],
+    "plus": -0.1
+   },
+   "what": "thode dibbe, then time pe",
+   "kick": 2,
+   "move": {
+    "from": {
+     "in": 0.035
+    },
+    "to": {
+     "in": 0.01
+    }
+   }
+  },
+  {
+   "view": "rake",
+   "from": 19.62,
+   "what": "three rows ripple",
+   "kick": 2,
+   "move": {
+    "from": {
+     "x": 0.012
+    },
+    "to": {
+     "x": -0.012
+    }
+   }
+  },
+  {
+   "view": "close",
+   "from": 20.1,
+   "what": "inbox on the row that failed",
+   "kick": 3,
+   "move": {
+    "to": {
+     "in": 0.05
+    }
+   }
+  },
+  {
+   "view": "wide",
+   "from": 21.75,
+   "what": "the hall, one row runs",
+   "move": {
+    "from": {
+     "in": 0.05
+    },
+    "to": {
+     "in": 0.09
+    }
+   }
+  },
+  {
+   "view": "read",
+   "from": {
+    "word": 50,
+    "plus": -0.1
+   },
+   "what": "reply aaya, the offer starts",
+   "kick": 3,
+   "move": {
+    "to": {
+     "in": 0.03
+    }
+   }
+  },
+  {
+   "view": "low",
+   "from": 24.75,
+   "what": "the board clears for the address",
+   "kick": 1.5,
+   "move": {
+    "to": {
+     "x": 0.007,
+     "in": 0.03
+    }
+   }
+  },
+  {
+   "view": "read",
+   "from": 25.2,
+   "what": "the offer",
+   "kick": 1.5,
+   "move": {
+    "to": {
+     "in": 0.035
+    }
+   }
+  }
+ ],
+ "board_db": -6,
+ "duck_db": -7
+}

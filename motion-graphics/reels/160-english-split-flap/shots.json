@@ -1,0 +1,92 @@
+[
+ {
+  "id": "0-hook",
+  "from": 0,
+  "to": 69,
+  "what": "two mails, the same words above them"
+ },
+ {
+  "id": "1-macro",
+  "from": 69,
+  "to": 103,
+  "what": "SAME MINUTE turns"
+ },
+ {
+  "id": "2-hook",
+  "from": 103,
+  "to": 142,
+  "what": "the third same"
+ },
+ {
+  "id": "3-verdict",
+  "from": 142,
+  "to": 195,
+  "what": "one letter is missing, silence, then it falls"
+ },
+ {
+  "id": "4-rake",
+  "from": 195,
+  "to": 254,
+  "what": "the bottom row runs"
+ },
+ {
+  "id": "5-hook",
+  "from": 254,
+  "to": 292,
+  "what": "spam and reply under the same words"
+ },
+ {
+  "id": "6-hall",
+  "from": 292,
+  "to": 342,
+  "what": "empty hall, SAME COPY"
+ },
+ {
+  "id": "7-macro",
+  "from": 342,
+  "to": 364,
+  "what": "SENT FROM turns"
+ },
+ {
+  "id": "8-hook",
+  "from": 364,
+  "to": 430,
+  "what": "the only difference"
+ },
+ {
+  "id": "9-rake",
+  "from": 430,
+  "to": 518,
+  "what": "the bottom one"
+ },
+ {
+  "id": "10-hall",
+  "from": 518,
+  "to": 544,
+  "what": "slowly"
+ },
+ {
+  "id": "11-rake",
+  "from": 544,
+  "to": 584,
+  "what": "safe pace"
+ },
+ {
+  "id": "12-offer",
+  "from": 584,
+  "to": 693,
+  "what": "start free, the address, spam is wiped"
+ },
+ {
+  "id": "13-verdict",
+  "from": 693,
+  "to": 717,
+  "what": "the spam row runs again"
+ },
+ {
+  "id": "14-offer",
+  "from": 717,
+  "to": 807,
+  "what": "the whole offer"
+ }
+]

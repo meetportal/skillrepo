@@ -1,0 +1,662 @@
+{
+ "theme": {
+  "base": "night-airport",
+  "hall": {
+   "ceiling": 1.13,
+   "place": {
+    "drop": 3.9,
+    "desk": [
+     2.7,
+     3.2
+    ],
+    "lamp": 95
+   }
+  },
+  "lights": [
+   {
+    "name": "key",
+    "at": [
+     -1.15,
+     -1.25,
+     0.98
+    ],
+    "to": [
+     0,
+     0,
+     0.1
+    ],
+    "size": [
+     0.7,
+     0.25
+    ],
+    "power": 48,
+    "color": [
+     0.72,
+     0.88,
+     1.0
+    ]
+   },
+   {
+    "name": "lamp",
+    "at": [
+     1.5,
+     -0.7,
+     -0.5
+    ],
+    "to": [
+     0.2,
+     0,
+     -0.1
+    ],
+    "size": [
+     0.12,
+     0.12
+    ],
+    "power": 11,
+    "color": [
+     1.0,
+     0.56,
+     0.22
+    ]
+   },
+   {
+    "name": "keyR",
+    "at": [
+     1.25,
+     -1.1,
+     0.96
+    ],
+    "to": [
+     -0.1,
+     0,
+     0.0
+    ],
+    "size": [
+     0.6,
+     0.25
+    ],
+    "power": 46,
+    "color": [
+     0.72,
+     0.88,
+     1.0
+    ]
+   },
+   {
+    "name": "lampL",
+    "at": [
+     -1.5,
+     -0.7,
+     -0.55
+    ],
+    "to": [
+     -0.2,
+     0,
+     -0.2
+    ],
+    "size": [
+     0.12,
+     0.12
+    ],
+    "power": 11,
+    "color": [
+     1.0,
+     0.56,
+     0.22
+    ]
+   }
+  ],
+  "grade": {
+   "exposure": 0.18,
+   "contrast": 1.2
+  }
+ },
+ "duration": 26.9,
+ "vo_at": 0.3,
+ "board": {
+  "cols": 12,
+  "rows": 9,
+  "title": "DEPARTURES"
+ },
+ "rows": [
+  {
+   "row": 0,
+   "steps": [
+    {
+     "text": "SAME EMAIL",
+     "at": 0,
+     "how": "set"
+    },
+    {
+     "text": "SAME COPY",
+     "at": {
+      "word": 20
+     },
+     "max": 1.7
+    },
+    {
+     "text": "START FREE",
+     "at": {
+      "word": 44
+     },
+     "how": "sweep",
+     "spread": 0.48,
+     "max": 1.6
+    }
+   ]
+  },
+  {
+   "row": 1,
+   "steps": [
+    {
+     "text": "SAME LIST",
+     "at": {
+      "word": 3
+     }
+    },
+    {
+     "text": "MAILINFRA.CO",
+     "at": {
+      "word": 46,
+      "plus": 1.05
+     },
+     "how": "sweep",
+     "spread": 1.05,
+     "max": 1.7
+    }
+   ]
+  },
+  {
+   "row": 2,
+   "steps": [
+    {
+     "text": "SAME MINUTE",
+     "at": {
+      "word": 5
+     }
+    },
+    {
+     "text": "SENT FROM",
+     "at": {
+      "word": 26
+     },
+     "max": 1.6
+    },
+    {
+     "text": "",
+     "at": 19.45,
+     "how": "set"
+    },
+    {
+     "text": "YOU ONLY PAY",
+     "at": {
+      "word": 49
+     },
+     "how": "sweep",
+     "spread": 0.48
+    }
+   ]
+  },
+  {
+   "row": 3,
+   "steps": [
+    {
+     "text": "MAIN DOMAIN",
+     "at": 13.1
+    },
+    {
+     "text": "",
+     "at": 19.45,
+     "how": "set"
+    },
+    {
+     "text": "ONCE IT'S",
+     "at": {
+      "word": 51
+     },
+     "how": "sweep",
+     "spread": 0.3
+    }
+   ]
+  },
+  {
+   "row": 4,
+   "steps": [
+    {
+     "text": "MAIL",
+     "at": 0.04
+    },
+    {
+     "text": "SP M",
+     "at": {
+      "word": 10,
+      "plus": -0.47
+     }
+    },
+    {
+     "text": "SPAM",
+     "at": {
+      "word": 10
+     },
+     "only": [
+      2,
+      2
+     ]
+    },
+    {
+     "text": "",
+     "at": 21.55,
+     "max": 1.7
+    },
+    {
+     "text": "WORKING",
+     "at": {
+      "word": 52
+     }
+    }
+   ]
+  },
+  {
+   "row": 5,
+   "steps": [
+    {
+     "text": "OWN DOMAIN",
+     "at": {
+      "word": 32
+     }
+    },
+    {
+     "text": "",
+     "at": 19.45,
+     "how": "set"
+    }
+   ]
+  },
+  {
+   "row": 6,
+   "steps": [
+    {
+     "text": "MAIL",
+     "at": 0.04
+    },
+    {
+     "text": "REPLY",
+     "at": {
+      "word": 16
+     },
+     "max": 1.6
+    },
+    {
+     "text": "",
+     "at": 19.45,
+     "how": "set"
+    }
+   ]
+  },
+  {
+   "row": 7,
+   "steps": [
+    {
+     "text": "SLOW WARM UP",
+     "at": {
+      "word": 35
+     }
+    },
+    {
+     "text": "",
+     "at": 19.45,
+     "how": "set"
+    }
+   ]
+  },
+  {
+   "row": 8,
+   "steps": [
+    {
+     "text": "SAFE PACE",
+     "at": {
+      "word": 41
+     }
+    },
+    {
+     "text": "",
+     "at": 19.45,
+     "how": "set"
+    }
+   ]
+  }
+ ],
+ "hush": [
+  {
+   "at": {
+    "word": 10
+   },
+   "secs": 0.42
+  }
+ ],
+ "views": {
+  "hook": {
+   "at": [
+    4.55,
+    3.0
+   ],
+   "across": 13.0,
+   "fov": 28,
+   "az": -37,
+   "el": -10,
+   "ap": 18,
+   "px": [
+    525,
+    808
+   ],
+   "focus": [
+    3,
+    3
+   ],
+   "lights": {
+    "keyR": 0,
+    "lampL": 0
+   }
+  },
+  "macro": {
+   "at": [
+    8.5,
+    2.35
+   ],
+   "across": 2.4,
+   "fov": 28,
+   "az": 36,
+   "el": -16,
+   "ap": 20,
+   "focus": [
+    8.4,
+    2,
+    0
+   ],
+   "lights": {
+    "key": 0.1,
+    "lamp": 0.3
+   }
+  },
+  "verdict": {
+   "at": [
+    1.6,
+    4.0
+   ],
+   "across": 4.5,
+   "fov": 30,
+   "az": 24,
+   "el": -15,
+   "ap": 20,
+   "px": [
+    540,
+    800
+   ],
+   "focus": [
+    2,
+    4,
+    0
+   ],
+   "lights": {
+    "key": 0.1,
+    "lamp": 0.3
+   }
+  },
+  "rake": {
+   "at": [
+    6.4,
+    6.3
+   ],
+   "across": 9.1,
+   "fov": 28,
+   "az": 52,
+   "el": -9,
+   "ap": 18,
+   "px": [
+    545,
+    785
+   ],
+   "focus": [
+    4,
+    6
+   ],
+   "lights": {
+    "key": 0.1,
+    "lamp": 0.3,
+    "lampL": 0.7
+   }
+  },
+  "hall": {
+   "at": [
+    5.5,
+    4
+   ],
+   "across": 24,
+   "fov": 48,
+   "az": 13,
+   "el": -5,
+   "ap": 16,
+   "px": [
+    540,
+    680
+   ],
+   "floor": {
+    "z": -1.3,
+    "k": 0.3
+   },
+   "lights": {
+    "keyR": 0,
+    "lampL": 0
+   }
+  },
+  "offer": {
+   "at": [
+    5.35,
+    2.0
+   ],
+   "across": 14.2,
+   "fov": 32,
+   "az": -10,
+   "el": -8,
+   "ap": 14,
+   "px": [
+    540,
+    690
+   ],
+   "lights": {
+    "keyR": 0,
+    "lampL": 0
+   }
+  }
+ },
+ "shots": [
+  {
+   "view": "hook",
+   "from": 0,
+   "what": "two mails, the same words above them",
+   "kick": 2,
+   "move": {
+    "to": {
+     "in": 0.035
+    }
+   }
+  },
+  {
+   "view": "macro",
+   "from": 2.3,
+   "what": "SAME MINUTE turns",
+   "kick": 2
+  },
+  {
+   "view": "hook",
+   "from": {
+    "land": [
+     2,
+     "SAME MINUTE"
+    ],
+    "plus": -0.1
+   },
+   "what": "the third same",
+   "kick": 2,
+   "move": {
+    "from": {
+     "in": 0.03
+    },
+    "to": {
+     "in": 0.04
+    }
+   }
+  },
+  {
+   "view": "verdict",
+   "from": 4.72,
+   "what": "one letter is missing, silence, then it falls",
+   "kick": 4,
+   "move": {
+    "to": {
+     "in": 0.05
+    }
+   }
+  },
+  {
+   "view": "rake",
+   "from": 6.5,
+   "what": "the bottom row runs",
+   "kick": 2,
+   "move": {
+    "to": {
+     "in": 0.05
+    }
+   }
+  },
+  {
+   "view": "hook",
+   "from": {
+    "land": [
+     6,
+     "REPLY"
+    ],
+    "plus": -0.1
+   },
+   "what": "spam and reply under the same words",
+   "kick": 3
+  },
+  {
+   "view": "hall",
+   "from": 9.75,
+   "what": "empty hall, SAME COPY",
+   "move": {
+    "to": {
+     "in": 0.05
+    }
+   }
+  },
+  {
+   "view": "macro",
+   "from": 11.4,
+   "what": "SENT FROM turns",
+   "kick": 2
+  },
+  {
+   "view": "hook",
+   "from": {
+    "land": [
+     2,
+     "SENT FROM"
+    ],
+    "plus": -0.1
+   },
+   "what": "the only difference",
+   "kick": 3,
+   "move": {
+    "from": {
+     "in": 0.0
+    },
+    "to": {
+     "in": 0.03
+    }
+   }
+  },
+  {
+   "view": "rake",
+   "from": 14.33,
+   "what": "the bottom one",
+   "kick": 2,
+   "move": {
+    "to": {
+     "in": 0.06
+    }
+   }
+  },
+  {
+   "view": "hall",
+   "from": 17.25,
+   "what": "slowly",
+   "move": {
+    "from": {
+     "in": 0.05
+    },
+    "to": {
+     "in": 0.08
+    }
+   }
+  },
+  {
+   "view": "rake",
+   "from": {
+    "land": [
+     8,
+     "SAFE PACE"
+    ],
+    "plus": -0.1
+   },
+   "what": "safe pace",
+   "kick": 2,
+   "move": {
+    "from": {
+     "in": 0.06
+    },
+    "to": {
+     "in": 0.08
+    }
+   }
+  },
+  {
+   "view": "offer",
+   "from": 19.45,
+   "what": "start free, the address, spam is wiped",
+   "kick": 2,
+   "move": {
+    "to": {
+     "in": 0.03
+    }
+   }
+  },
+  {
+   "view": "verdict",
+   "from": 23.1,
+   "what": "the spam row runs again",
+   "kick": 2
+  },
+  {
+   "view": "offer",
+   "from": {
+    "land": [
+     4,
+     "WORKING"
+    ],
+    "plus": -0.1
+   },
+   "what": "the whole offer",
+   "kick": 3,
+   "move": {
+    "from": {
+     "in": 0.03
+    },
+    "to": {
+     "in": 0.05
+    }
+   }
+  }
+ ]
+}

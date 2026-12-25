@@ -1,0 +1,128 @@
+[
+ {
+  "id": "0-read",
+  "from": 0,
+  "to": 70,
+  "what": "yatri dhyan dein, cold email waits"
+ },
+ {
+  "id": "1-macro",
+  "from": 70,
+  "to": 90,
+  "what": "email turns to express"
+ },
+ {
+  "id": "2-read",
+  "from": 90,
+  "to": 126,
+  "what": "the express"
+ },
+ {
+  "id": "3-rake",
+  "from": 126,
+  "to": 139,
+  "what": "ek hi domain runs"
+ },
+ {
+  "id": "4-read",
+  "from": 139,
+  "to": 214,
+  "what": "one domain, the whole list"
+ },
+ {
+  "id": "5-wide",
+  "from": 214,
+  "to": 268,
+  "what": "the express leaves the board, then nothing moves"
+ },
+ {
+  "id": "6-close",
+  "from": 268,
+  "to": 328,
+  "what": "spam yard"
+ },
+ {
+  "id": "7-rake",
+  "from": 328,
+  "to": 344,
+  "what": "spam yard is taken away"
+ },
+ {
+  "id": "8-read",
+  "from": 344,
+  "to": 374,
+  "what": "nayi vyavastha"
+ },
+ {
+  "id": "9-low",
+  "from": 374,
+  "to": 389,
+  "what": "three rows, one after another"
+ },
+ {
+  "id": "10-close",
+  "from": 389,
+  "to": 448,
+  "what": "teen chhoti trainein"
+ },
+ {
+  "id": "11-macro",
+  "from": 448,
+  "to": 474,
+  "what": "all three turn"
+ },
+ {
+  "id": "12-read",
+  "from": 474,
+  "to": 522,
+  "what": "each its own domain"
+ },
+ {
+  "id": "13-low",
+  "from": 522,
+  "to": 541,
+  "what": "a few wagons"
+ },
+ {
+  "id": "14-read",
+  "from": 541,
+  "to": 589,
+  "what": "thode dibbe, then time pe"
+ },
+ {
+  "id": "15-rake",
+  "from": 589,
+  "to": 603,
+  "what": "three rows ripple"
+ },
+ {
+  "id": "16-close",
+  "from": 603,
+  "to": 652,
+  "what": "inbox on the row that failed"
+ },
+ {
+  "id": "17-wide",
+  "from": 652,
+  "to": 672,
+  "what": "the hall, one row runs"
+ },
+ {
+  "id": "18-read",
+  "from": 672,
+  "to": 742,
+  "what": "reply aaya, the offer starts"
+ },
+ {
+  "id": "19-low",
+  "from": 742,
+  "to": 756,
+  "what": "the board clears for the address"
+ },
+ {
+  "id": "20-read",
+  "from": 756,
+  "to": 870,
+  "what": "the offer"
+ }
+]

@@ -1,0 +1,110 @@
+[
+ {
+  "id": "0-read",
+  "from": 0,
+  "to": 58,
+  "what": "hook: sent a lot, the destination is still running"
+ },
+ {
+  "id": "1-macro",
+  "from": 58,
+  "to": 82,
+  "what": "hinges: company domain"
+ },
+ {
+  "id": "2-read",
+  "from": 82,
+  "to": 118,
+  "what": "company domain"
+ },
+ {
+  "id": "3-close",
+  "from": 118,
+  "to": 169,
+  "what": "home becomes roam"
+ },
+ {
+  "id": "4-verdict",
+  "from": 169,
+  "to": 236,
+  "what": "silence, one clack, spam"
+ },
+ {
+  "id": "5-read",
+  "from": 236,
+  "to": 272,
+  "what": "top reply"
+ },
+ {
+  "id": "6-rake",
+  "from": 272,
+  "to": 329,
+  "what": "nobody"
+ },
+ {
+  "id": "7-hall",
+  "from": 329,
+  "to": 412,
+  "what": "the year falls off the board, next year, silence"
+ },
+ {
+  "id": "8-macro",
+  "from": 412,
+  "to": 454,
+  "what": "hinges: own sending domains"
+ },
+ {
+  "id": "9-read",
+  "from": 454,
+  "to": 489,
+  "what": "own sending domains"
+ },
+ {
+  "id": "10-rake",
+  "from": 489,
+  "to": 528,
+  "what": "warming up"
+ },
+ {
+  "id": "11-read",
+  "from": 528,
+  "to": 594,
+  "what": "a few a day"
+ },
+ {
+  "id": "12-verdict",
+  "from": 594,
+  "to": 614,
+  "what": "the label comes back"
+ },
+ {
+  "id": "13-close",
+  "from": 614,
+  "to": 635,
+  "what": "the same row runs"
+ },
+ {
+  "id": "14-verdict",
+  "from": 635,
+  "to": 672,
+  "what": "the same row: inbox"
+ },
+ {
+  "id": "15-read",
+  "from": 672,
+  "to": 742,
+  "what": "start free, the address"
+ },
+ {
+  "id": "16-rake",
+  "from": 742,
+  "to": 760,
+  "what": "the pay line runs"
+ },
+ {
+  "id": "17-read",
+  "from": 760,
+  "to": 837,
+  "what": "the offer"
+ }
+]
