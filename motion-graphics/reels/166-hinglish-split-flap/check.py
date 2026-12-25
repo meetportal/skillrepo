@@ -40,8 +40,7 @@ bad = []
 hold = [(r["to"], a["at"]) for r, a in zip(plan.RUNS, SOL["lands"])]
 for i, (word, at) in enumerate(hold):
     f0 = int(np.ceil(at * 30))
-    nxt = plan.RUNS[i + 1] if i + 1 < len(hold) else None
-    first = plan.N if nxt is None else (nxt["cut"] if nxt["cut"] is not None else int(min(f["t0"] for m in SOL["mods"] for f in m["flaps"] if at < f["t0"]) * 30))
+    first = plan.N if i + 1 == len(hold) else int(min(f["t0"] for m in SOL["mods"] for f in m["flaps"] if at < f["t0"]) * 30)
     out, good = {}, 0
     for f in range(f0, first):
         s = plan.shot_of(f)
@@ -55,6 +54,10 @@ for i, (word, at) in enumerate(hold):
         print(f"        {k:9s} letters {o[0]:3.0f}-{o[1]:3.0f} px, x {o[2]:4.0f}-{o[4]:4.0f}, y {o[3]:4.0f}-{o[5]:4.0f}")
     if good < 36:
         bad.append(f"{word} readable only {good} frames")
+for r, l in zip(plan.RUNS, SOL["lands"]):
+    now = [plan.shown(m, l["at"] + 0.13) for m in SOL["mods"]]
+    if any("".join(x[k][0] for x in now) != r["to"] for k in (0, 1)):
+        bad.append(f"the board does not show {r['to']!r} after its landing: {''.join(x[0][0] for x in now)!r}")
 shares = {}
 for s in plan.SHOTS:
     k = s.get("view", "path:" + "-".join(s.get("path", [])))

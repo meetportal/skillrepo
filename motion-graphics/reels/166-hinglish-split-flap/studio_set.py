@@ -342,7 +342,7 @@ def build_set():
 
     # ---- two desks, MYTH and FACT, each with a dome that lights
     for s, word, col, grp in ((-1, "MYTH", (1.0, 0.02, 0.010), "dome_r"), (1, "FACT", (0.10, 1.0, 0.14), "dome_g")):
-        cx, cy = s * 0.80, -1.75
+        cx, cy = s * 0.72, -1.75
         z0 = STAGE
         S.round_box((cx, cy, z0 + 0.46), (0.95, 0.62, 0.92), 0.02, walnut, "x")
         for i in range(12):
@@ -513,17 +513,23 @@ def build_set():
     S.boom = (np.array(piv), np.array(tip))
 
     # ---- empty velvet seats, three rows, seen from behind
-    def seat(x, y, z):
+    def seat(x, y, z, own=False):
         S.round_box((x, y, z + 0.70), (0.60, 0.13, 0.78), (0.20, 0.20, 0.04, 0.04), seatv)
         S.round_box((x, y - 0.072, z + 0.62), (0.56, 0.02, 0.60), (0.18, 0.18, 0.04, 0.04), walnut)
-        S.round_box((x, y + 0.36, z + 0.60), (0.54, 0.09, 0.46), 0.08, seatv)
+        if not own:                            # folded up, nobody sits here
+            S.round_box((x, y + 0.13, z + 0.62), (0.54, 0.10, 0.46), 0.09, seatv)
         S.box((x - 0.325, y + 0.18, z + 0.66), (0.055, 0.50, 0.05), walnut)
         S.box((x - 0.325, y + 0.10, z + 0.33), (0.045, 0.22, 0.66), black)
     for k, (y, z) in enumerate(((-7.7, 0.0), (-8.75, 0.22), (-9.8, 0.44))):
         n = 13
         for i in range(n):
             x = (i - (n - 1) / 2) * 0.67 + (0.33 if k % 2 else 0)
-            seat(x, y + 0.012 * x * x, z)
+            own = k == 0 and i == 6
+            seat(x, y + 0.012 * x * x, z, own)
+            if own:
+                S.split("cushion", (x, y + 0.10, z + 0.44))
+                S.round_box((x, y + 0.34, z + 0.44), (0.54, 0.46, 0.11), 0.09, seatv, "z")
+                S.join()
         if z:
             S.box((0, y - 0.1, z / 2), (12, 1.05, z), lining)
     S.quad([(-9, -15.3, 0.004), (9, -15.3, 0.004), (9, -7.0, 0.004), (-9, -7.0, 0.004)], S.scan("dirty_carpet", 1.4, (0.16, 0.05, 0.03), 1.0))
@@ -563,7 +569,7 @@ def build_set():
         me.materials.append(m)
     me.polygons.foreach_set("material_index", M)
     S.env = []
-    for i in range(90):
+    for i in range(150):
         o = bpy.data.objects.new(f"env{i}", me)
         bpy.context.scene.collection.objects.link(o)
         o.parent, o.hide_render = S.root, True
@@ -574,7 +580,7 @@ def build_set():
     for x in np.arange(-10.5, 10.6, 0.5):
         S.box((x, -15.27, 3.4), (0.10, 0.08, 6.8), panel)
     S.round_box((0.4, -15.2, 4.05), (4.6, 0.20, 1.55), 0.16, black)
-    S.round_box((0.4, -15.08, 4.05), (4.3, 0.02, 1.28), 0.10, S.emit("booth", (1.0, 0.56, 0.24), 1.6, "always"))
+    S.round_box((0.4, -15.08, 4.05), (4.3, 0.02, 1.28), 0.10, S.emit("booth", (1.0, 0.52, 0.20), 0.8, "always"))
     for x, w, h in ((-0.9, 0.30, 0.62), (0.3, 0.24, 0.50), (1.5, 0.34, 0.70)):       # lamps and monitors on the desk behind the glass
         S.round_box((x, -15.05, 3.42 + h / 2), (w * 1.6, 0.02, h), 0.05, black)
     for x in (-3.6, 4.4):
@@ -593,7 +599,7 @@ def build_set():
     S.lamp("stagewash", (0, -3.8, 7.1), (0, -0.4, 0.5), (3.0, 0.7), 900, (1.0, 0.72, 0.45), "house", 110)
     S.lamp("side_l", (-4.6, -1.0, 6.8), (-2.4, 1.6, 2.5), (0.6, 0.6), 700, (1.0, 0.66, 0.38), "house", 90)
     S.lamp("side_r", (4.6, -1.0, 6.8), (2.4, 1.6, 2.5), (0.6, 0.6), 700, (1.0, 0.66, 0.38), "house", 90)
-    S.lamp("seats", (0, -5.0, 7.0), (0, -8.9, 0.8), (4.0, 0.5), 260, (1.0, 0.60, 0.34), "house", 120)
+    S.lamp("seats", (0, -5.0, 7.0), (0, -8.9, 0.8), (4.0, 0.5), 620, (1.0, 0.60, 0.34), "house", 120)
     S.lamp("red_f", (-3.2, -4.4, 6.6), (0, 0, 2.6), (1.0, 1.0), 2300, (1.0, 0.015, 0.008), "red", 130)
     S.lamp("red_t", (2.6, -2.0, 7.0), (0, 0.5, 0.5), (2.0, 0.8), 2400, (1.0, 0.02, 0.010), "red", 130)
     S.lamp("red_s", (0, -5.2, 7.0), (0, -9.4, 0.8), (4.0, 0.5), 900, (1.0, 0.015, 0.008), "red", 130)

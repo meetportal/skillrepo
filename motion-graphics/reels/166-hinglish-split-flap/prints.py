@@ -10,7 +10,7 @@ import flap_core as fc
 TXW, TXH = 680, 512        # one half flap at 8 px per millimetre
 
 
-COLOURS = ()
+COLOURS = ("r", "g", "y")
 
 
 class Print:

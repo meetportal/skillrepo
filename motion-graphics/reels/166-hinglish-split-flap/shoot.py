@@ -15,7 +15,7 @@ import flap_core as fc
 import pyoidn
 
 # scale, samples of a plate, of a resting crop, of a falling crop, of the moving things, of a whole frame; scale of path shots
-Q = {"draft": (0.4, 10, 10, 5, 4, 4, 0.4), "good": (1.0, 40, 40, 14, 10, 10, 0.86)}
+Q = {"draft": (0.4, 10, 10, 5, 4, 4, 0.4), "still": (0.6, 16, 16, 10, 8, 8, 0.6), "good": (1.0, 40, 40, 14, 10, 10, 0.86)}
 OVER = 1.07
 GROUPS = ["always", "key", "house", "lens", "strip_w", "red", "green", "gold", "bulb0", "bulb1", "bulb2", "clap", "dome_r", "dome_g"] + [f"name{i}" for i in range(12)]
 
@@ -28,7 +28,7 @@ class Maker(cine.Scene):
         self.boxes = {}
         s = self.S
         self.mv = {"boom": [o for o in s.objs if o.name.startswith(("boom", "mic"))], "tvcam": [o for o in s.objs if o.name.startswith("tvcam")],
-                   "card": [o for o in s.objs if o.name.startswith("card")] + [o for o in s.objs if o.parent == s.moving["card"]], "env": list(s.env)}
+                   "card": [o for o in s.objs if o.name.startswith("card")] + [o for o in s.objs if o.parent == s.moving["card"]], "env": list(s.env), "cushion": [o for o in s.objs if o.name.startswith("cushion")]}
         self.vl = bpy.context.scene.view_layers[0]
         self.all = [o for o in bpy.data.objects if o.type in ("MESH", "FONT", "CURVE")]
         for g in GROUPS:
@@ -38,7 +38,7 @@ class Maker(cine.Scene):
     # ---- poses
     def pose(self, fs):
         """moving things at the moments fs (frames) of one shutter"""
-        for o in [self.S.moving[k] for k in ("boom", "mic", "tvcam", "card")] + self.S.env:
+        for o in [self.S.moving[k] for k in ("boom", "mic", "tvcam", "card", "cushion")] + self.S.env:
             o.animation_data_clear()
         for j, f in enumerate(fs):
             key = 100 + cine.SHUT * j / max(1, len(fs) - 1)
@@ -55,7 +55,9 @@ class Maker(cine.Scene):
             a, ti = plan.tvcam(f)
             c.rotation_euler = (math.radians(ti), 0, math.radians(a))
             k.location[2] = plan.card(f)
-            ob = [b, m, c, k]
+            q = self.S.moving["cushion"]
+            q.rotation_euler[0] = math.radians(plan.cushion(f))
+            ob = [b, m, c, k, q]
             for o, e in zip(self.S.env, plan.envelopes(f)):
                 if e is None:
                     continue
@@ -65,7 +67,7 @@ class Maker(cine.Scene):
                 o.keyframe_insert("location", frame=key)
                 o.keyframe_insert("rotation_euler", frame=key)
         if len(fs) > 1:
-            for o in [self.S.moving[k] for k in ("boom", "mic", "tvcam", "card")] + self.S.env:
+            for o in [self.S.moving[k] for k in ("boom", "mic", "tvcam", "card", "cushion")] + self.S.env:
                 if o.animation_data and o.animation_data.action:
                     cine.linear(o)
         self.env_on = [e is not None for e in plan.envelopes(fs[0])]
@@ -87,7 +89,7 @@ class Maker(cine.Scene):
 
     def still_movers(self, s):
         """things that never move in this shot belong to its plate"""
-        mv = ["boom", "tvcam"]
+        mv = ["boom", "tvcam", "cushion"]
         return [m for m in mv if m not in s["movers"]]
 
     # ---- board
@@ -120,7 +122,8 @@ class Maker(cine.Scene):
         alb, nrm = np.clip(get("Denoising Albedo"), 0, 1), get("Denoising Normal", "XYZ")
         return {g: pyoidn.denoise(get(f"Combined_{g}"), albedo=alb, normal=nrm, hdr=True).astype(np.float16) for g in GROUPS}
 
-    def run(self, shots, only, every):
+    def run(self, shots, only, every, at=None):
+        self.at = at
         for s in plan.SHOTS:
             if shots and s["id"] not in shots:
                 continue
@@ -130,17 +133,21 @@ class Maker(cine.Scene):
             (self.path_shot if "path" in s else self.still_shot)(s, d, only, every)
             print(f"SHOT {s['id']} {time.time() - t0:.0f}s", flush=True)
 
+    def frames(self, s, every):
+        fs = range(s["f0"], s["f1"], every)
+        return [f for f in self.at if s["f0"] <= f < s["f1"]] if self.at else list(fs)
+
     def path_shot(self, s, d, only, every):
         if only and only != "frames":
             return
         sc = self.q[6]
-        for f in range(s["f0"], s["f1"], every):
+        for f in self.frames(s, every):
             p = d / f"f{f:04d}.npy"
             if p.exists():
                 continue
             self.camera_blur([(plan.path_view(s, f + cine.SHUT * j / 2), None, sc) for j in range(3)])
             self.pose([f, f + cine.SHUT / 2, f + cine.SHUT])
-            self.show(["boom", "tvcam", "card", "env"])
+            self.show(["boom", "tvcam", "card", "env", "cushion"])
             self.board(f)
             self.S.light(plan.weights((f + 0.25) / fc.FPS))
             bpy.context.scene.frame_set(100)
@@ -150,12 +157,13 @@ class Maker(cine.Scene):
         v = {**plan.VIEWS[s["view"]], "over": OVER}
         bpy.context.scene.camera and bpy.context.scene.camera.animation_data_clear()
         cam = self.camera(v, None, self.q[0])
-        box = self.crop(s, cam)
-        fs = range(s["f0"], s["f1"], every)
+        bare = s.get("noboard")                 # a view that does not see the board
+        box = (0, 0, 8, 8) if bare else self.crop(s, cam)
+        fs = self.frames(s, every)
         self.pose([s["f0"]])
         bpy.context.scene.frame_set(100)
         rest = {}
-        for f in fs:
+        for f in () if bare else fs:
             k = self.state(f)
             if k and k not in rest:
                 rest[k] = f
@@ -176,7 +184,7 @@ class Maker(cine.Scene):
                     bpy.context.scene.frame_set(100)
                     np.savez(p, rk="|".join(k), **self.groups(self.q[2], box))
         if not only or only == "crops":
-            for f in fs:
+            for f in () if bare else fs:
                 p = d / f"c{f:04d}.npy"
                 if self.state(f) or p.exists():
                     continue
@@ -209,7 +217,8 @@ if __name__ == "__main__":
     ap.add_argument("--only")
     ap.add_argument("--every", type=int, default=1)
     ap.add_argument("--tag")
+    ap.add_argument("--at", help="only these frames, for stills")
     ap.add_argument("--threads", type=int, default=4)
     a = ap.parse_args()
-    Maker(a.quality, a.threads, a.tag).run(set(a.shots.split(",")) if a.shots else None, a.only, a.every)
+    Maker(a.quality, a.threads, a.tag).run(set(a.shots.split(",")) if a.shots else None, a.only, a.every, [int(x) for x in a.at.split(",")] if a.at else None)
     print("SHOOT DONE", flush=True)

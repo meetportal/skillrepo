@@ -92,7 +92,7 @@ class Dev:
         x0, y0, x1, y1 = self.box
         k = self.keys[f - s["f0"]]
         c = d / f"c{f:04d}.npy"
-        b = mix(self.rest[k]) if k in self.rest else np.load(c).astype(np.float32)
+        b = x[y0:y1, x0:x1] if s.get("noboard") else mix(self.rest[k]) if k in self.rest else np.load(c).astype(np.float32)
         x[y0:y1, x0:x1] += (b - x[y0:y1, x0:x1]) * self.feather
         m = d / f"m{f:04d}.npz"
         if s["movers"]:
