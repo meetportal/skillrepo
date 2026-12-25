@@ -8,8 +8,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 import tower_core as tc  # noqa: E402
 
 LEG, FOOT = float(os.environ.get("LEG", .62)), float(os.environ.get("FOOT", .65))      # depth of what a street tower and the main tower stand on
-DIM = {"cube": (1, 1, 1), "brick": (2, 1, 1), "plank": (3, 1, .5), "roof": (2, 1, 1), "long": (4, 1, .5), "leg": (1, LEG, 1.5), "leg2": (1, LEG, 2), "foot": (1, FOOT, 2), "base": (1, 1, 2), "sign": (4, 1, 1), "inv": (2, 1, 2)}
-KIND = {"leg": "brick", "leg2": "brick", "foot": "brick", "base": "brick", "sign": "long", "inv": "brick"}        # what the engine calls them
+DIM = {"cube": (1, 1, 1), "brick": (2, 1, 1), "plank": (3, 1, .5), "roof": (2, 1, 1), "long": (4, 1, .5), "leg": (1, LEG, 1.5), "leg2": (1, LEG, 2), "foot": (1, FOOT, 2), "base": (1, 1, 2), "sign": (4, 1, 1), "inv": (2, 1, 2), "tag": (2.9, 1, 1.15)}
+KIND = {"leg": "brick", "leg2": "brick", "foot": "brick", "base": "brick", "sign": "long", "inv": "brick", "tag": "brick"}        # what the engine calls them
 T = [["leg . leg", "plank", "cube . cube", "plank", "cube cube", "roof"], ["leg2 . leg2", "plank", "cube cube", "brick", "cube"], ["leg . leg", "plank", "brick", "cube . cube", "plank", "brick"],
      ["leg2 . leg2", "plank", "cube . cube", "plank", "brick"], ["leg . leg", "plank", "cube cube", "cube . cube", "plank", "roof"]]
 MAIN = ["foot . . foot", "sign", "cube cube cube", "long", "inv", "plank", "cube . cube", "plank", "inv", "roof"]
@@ -57,10 +57,10 @@ def night(seed):
 
 
 def dawn(seed):
-    small = {"a": ["leg2 . leg2", "plank", "cube cube", "roof"], "b": ["cube . cube", "plank", "brick"], "c": ["brick", "cube . cube", "plank", "brick"], "d": ["cube cube", "brick", "cube"]}
+    small = {"a": ["leg2 . leg2", "plank", "cube cube", "roof"], "b": ["cube . cube", "plank", "brick"], "c": ["brick", "cube . cube", "plank", "brick"], "d": ["cube cube", "brick", "tag"], "e": ["brick", "cube . cube", "plank", "tag"]}
     S = [dict(name=n, at=[x, y], turn=t, mess=.35, layers=small[k]) for n, x, y, t, k in [
-        ("A", 0, Y0, 0, "a"), ("G1a", -1.9, -1.6, 16, "c"), ("G1b", 2.1, -2.8, -8, "b"), ("G1c", -.6, -5.6, 6, "d"),
-        ("G2a", -8.6, 9.4, 14, "c"), ("G2b", -7.2, 6.1, -12, "b"), ("G2c", -10.4, 5.4, 4, "d"), ("G3a", -8.6, -8.4, -10, "b"), ("G3b", -5.6, -11.2, 12, "c")]]
+        ("A", 0, Y0, 0, "a"), ("G1a", -1.7, -1.4, 16, "c"), ("G1b", 2.4, -2.4, -8, "b"), ("G1c", .3, -5.6, 6, "d"),
+        ("G2a", -6.6, 3.6, 8, "e"), ("G2b", -8.4, 6.8, -12, "b"), ("G2c", -5.0, 6.9, 14, "c"), ("G3a", -5.6, -7.9, -10, "b"), ("G3b", -3.3, -11.4, 9, "e")]]
     S.append(dict(name="main", at=[9.5, -6.5], turn=-14, mess=.05, layers=["base . . base", *MAIN[1:]]))
     B = [SEND] + put(S, seed)
     top = next(b for b in B if b["id"] == "G1b_2_0")

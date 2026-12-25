@@ -42,7 +42,7 @@ def box(name,c,s,m,bev=0):
 def model(a,at,turn=0,scale=1,only=None,skip=()):
     with bpy.data.libraries.load(str(A/a/f'{a}.blend')) as (s,d): d.objects=s.objects
     e=link(bpy.data.objects.new(a,None)); e.location=at; e.rotation_euler=(0,0,math.radians(turn)); e.scale=[scale]*3
-    keep=[o for o in d.objects if o and not o.name.startswith('wdg') and 'stash' not in o.name and (o.type in('MESH','ARMATURE','EMPTY','CURVE'))]
+    keep=[o for o in d.objects if o and not o.name.startswith('wdg') and 'stash' not in o.name and (o.type in('MESH','ARMATURE','EMPTY'))]
     for o in keep:
         if only and o.type=='MESH' and not any(x in o.name for x in only): continue
         link(o)
@@ -94,17 +94,17 @@ def room():
     for sx in(-1,1): box('side',(sx*2.3,-.6,.5),(.12,4.4,3.4),wall)
     box('back',(0,-2.6,.5),(4.6,.12,3.4),wall); box('floor',(0,-.5,-.78),(4.7,4.4,.05),scan('fl','dark_wood',1.2,mul=.6,rough=(.3,.8)))
     for x in(x0,-.32,.32,x1): box('mull',(x,Y-.02,.77),(.045,.07,1.6),trim,.006)
-    for z in(z0+.02,.62,z1): box('rail',(0,Y-.02,z),(1.9,.07,.045),trim,.006)
+    for z in(z0+.02,.62,z1): box('rail',(0,Y-.02,z),(1.9,.055,.045),trim,.006)
     box('sill',(0,Y-.13,-.055),(2.05,.24,.035),trim,.008)
     for nm,dn in(('night',0),('dawn',1)):
         p=str(A/f'town_{nm}.png')
         if not pathlib.Path(p).exists(): town(p,dn)
     m=bpy.data.materials.new('town'); m.use_nodes=True; n=m.node_tree.nodes; l=m.node_tree.links; n.clear()
-    a=n.new('ShaderNodeTexImage'); a.extension='EXTEND'; a.image=bpy.data.images.load(str(A/'town_night.png')); b=n.new('ShaderNodeTexImage'); b.image=bpy.data.images.load(str(A/'town_dawn.png'))
+    a=n.new('ShaderNodeTexImage'); a.extension='EXTEND'; a.image=bpy.data.images.load(str(A/'town_night.png')); b=n.new('ShaderNodeTexImage'); b.extension='EXTEND'; b.image=bpy.data.images.load(str(A/'town_dawn.png'))
     x=n.new('ShaderNodeMix'); x.data_type='RGBA'; x.name='dawn'; e=n.new('ShaderNodeEmission'); e.name='E'; o=n.new('ShaderNodeOutputMaterial')
     l.new(a.outputs[0],x.inputs[6]); l.new(b.outputs[0],x.inputs[7]); l.new(x.outputs[2],e.inputs[0]); l.new(e.outputs[0],o.inputs[0])
-    me=bpy.data.meshes.new('town'); w,h=11,5.5; me.from_pydata([(-w/2,0,0),(w/2,0,0),(w/2,0,h),(-w/2,0,h)],[],[(0,1,2,3)]); uv=me.uv_layers.new()
-    for i,c in enumerate([(0,0),(1,0),(1,1),(0,1)]): uv.data[i].uv=c
+    me=bpy.data.meshes.new('town'); w,h=11,5.5; me.from_pydata([(-w/2,0,0),(w/2,0,0),(w/2,0,h*2),(-w/2,0,h*2)],[],[(0,1,2,3)]); uv=me.uv_layers.new()
+    for i,c in enumerate([(0,0),(1,0),(1,2),(0,2)]): uv.data[i].uv=c
     me.materials.append(m); t=link(bpy.data.objects.new('town',me)); t.location=(0,5.2,-1.75); t.visible_diffuse=False; t.visible_shadow=False
     box('ceiling',(0,-.5,2.18),(4.7,4.4,.05),plain('ceil',(.55,.52,.47),.9))
     cm=scan('linen','rough_linen',.5,tint=(.62,.60,.55),mul=1.1,bump=.6,rough=(.6,1))
@@ -173,7 +173,7 @@ def light_at(t):
     """night until DAWN, then the sun climbs until the end. The camera of the first shots looks away from the lamp, so a second soft light stands there"""
     n, d = t < DAWN, .42 + .58 * smooth((t - DAWN) / 13)
     E = {"lamp": 30 if n else 9 * (1 - smooth((t - DAWN) / 2.6)), "key": (28 if 3.3 <= t < 7.2 or 9.5 <= t < 10.95 else 19) if n else 16 + 20 * d, "win": 11 if n else 20 + 34 * d,
-         "fill": 2.2 if n else 7 + 9 * d, "side": 9 if 1.7 <= t < 3.3 else 0, "back": (7 if t < 1.7 else 0) if n else 9 if 20.1 <= t < 21.42 else 0, "front": 3.2 if t < 1.7 else 0, "sun": 0 if n else 1 + 7 * d}
+         "fill": 2.2 if n else 7 + 9 * d, "side": 9 if 1.7 <= t < 3.3 else 0, "back": (7 if t < 1.7 else 0) if n else 9 if 20.1 <= t < 21.42 else 0, "front": 6 if t < 1.7 else 0, "sun": 0 if n else 1 + 7 * d}
     C = {"lamp": (1, .63, .33), "key": (1, .70, .42) if n else (1, .93, .84), "win": (.36, .56, 1) if n else (1 - .02 * (1 - d), .80, .74), "fill": (.5, .62, 1) if n else (.84, .90, 1), "side": (1, .74, .48), "front": (1, .74, .50), "back": (1, .62, .32) if n else (1, .86, .70), "sun": (1, .52 + .16 * d, .26 + .24 * d)}
     for k, o in LAMPS.items():
         o.data.energy, o.data.color, o.hide_render = E[k], C[k], E[k] <= 0
