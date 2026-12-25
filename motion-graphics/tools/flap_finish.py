@@ -20,12 +20,12 @@ def run(cmd):
     return p.stderr
 
 
-def loud(src, dst):
-    """two pass, linear, to about -14 LUFS with the peaks held at about -2.5, because AAC at 96k lifts them again"""
+def loud(src, dst, limit=0.74):
+    """two pass, linear, to about -14 LUFS with the peaks held below `limit`, because AAC lifts them again (at 96k more than at 192k)"""
     m = export.measure(src)
     gain = -14.0 - float(m["input_i"])
     for _ in range(3):
-        run(["ffmpeg", "-y", "-hide_banner", "-i", src, "-af", f"volume={gain:.2f}dB,aresample=192000,alimiter=limit=0.74:attack=2:release=60:level=false,aresample=48000", "-c:a", "pcm_s24le", dst])
+        run(["ffmpeg", "-y", "-hide_banner", "-i", src, "-af", f"volume={gain:.2f}dB,aresample=192000,alimiter=limit={limit}:attack=2:release=60:level=false,aresample=48000", "-c:a", "pcm_s24le", dst])
         i, tp = export.loudness(dst)
         if abs(i + 14) < 0.25:
             break
@@ -52,12 +52,13 @@ def main():
     base = fc.ROOT / "out/flap" / a.id
     print(run_py("flap_sound.py", a.id))
     print("mix", loud(base / "mix.wav", base / "loud.wav"))
+    print("mix for the small copy", loud(base / "mix.wav", base / "loud_small.wav", 0.66))
     fin, small = fc.ROOT / "out/flap/final", fc.ROOT / "out/flap/drive"
     fin.mkdir(exist_ok=True, parents=True)
     small.mkdir(exist_ok=True, parents=True)
     d = float(spec["duration"])
     two_pass(base / "raw.mp4", base / "loud.wav", fin / f"{a.name}.mp4", 6000, "192k")
-    two_pass(base / "raw.mp4", base / "loud.wav", small / f"{a.name}.mp4", min(6000, int(a.drive_mb * 8000 / d - 104)), "96k")
+    two_pass(base / "raw.mp4", base / "loud_small.wav", small / f"{a.name}.mp4", min(6000, int(a.drive_mb * 8000 / d - 104)), "96k")
     for p in (fin / f"{a.name}.mp4", small / f"{a.name}.mp4"):
         i, tp = export.loudness(p)
         pr = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_name,width,height,r_frame_rate,pix_fmt,nb_frames:format=duration,size", "-of", "json", str(p)], capture_output=True, text=True).stdout
