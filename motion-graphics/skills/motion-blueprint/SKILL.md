@@ -83,3 +83,38 @@ Start: `python3 tools/new_reel.py --from 06 --id <NN>-<language>-<slug> --comp B
 - Variations: sheet colour (blue, white, black), drawing subjects (pipes, rooms, circuits).
 - Fits: infrastructure, architecture, process design.
 - Check before rendering: stills of every scene and transition, meaning text at least 44 px, safe area x 60 to 1020 and y 250 to 1650, no numbers or claims, end card from the reference reel.
+
+## Premium kit
+
+`studio/src/v4/kits/drafting-sheet-pro.tsx` turns the blueprint into a physical object: a real architect's sheet pinned on a wooden drafting table under a warm desk lamp. The paper is deep cyan with a fine fibre grain (a tiled texture blended over a vertical gradient), a faint printed grid, a double border with zone letters and a printed title block. Every line is crisp white ink drafted stroke by stroke while a technical pen (or a red drafting pencil for corrections) rides the tip of the current stroke, lifts and glides between strokes and leaves the frame when idle. The camera stays close (scale 0.86 to 1.16) so the drawing fills the frame, glides between areas of one sheet and only shows the table at the very end. Everything is 2D: the overlay sheet slides in flat, breaker handles flip with a vertical squash, depth comes from draw order and shadows down and to the right.
+
+Example: reel `120-english-blueprint`, composition `Circuits`, folder `studio/src/v4/reel120`. Start a new reel by copying that folder; `buildA` and `buildB` in `index.tsx` hold all geometry and every mark's start frame (from `timing.ts`), `CAMS` holds the camera, `sound.ts` derives pen sounds from the marks.
+
+| Component | Props | For |
+|---|---|---|
+| `line(id, at, dur, pts, opts)` | `w`, `color`, `dash`, `opacity`, `tool`, `tone`, `smooth`, `wobble`, `fadeAt` | one drafted stroke; a polyline truncated to the eased fraction so dashes survive; `tool` decides whether the pen or the red pencil rides it (`none` draws without a tool); `tone(f)` changes colour and glow over time (a wire going hot, then dead) |
+| `pencil(id, at, dur, pts, fadeAt)` | | a faint construction line that overshoots its ends and fades once the ink covers it |
+| `text(id, at, dur, s, x, y, opts)` | `size`, `family`, `weight`, `tracking`, `anchor`, `rot`, `hand`, `tool` | lettering revealed by a left-to-right wipe with the tool bobbing along it; `hand` places Kalam letters one by one with a little jitter |
+| `fill`, `rect`, `rectPts`, `circlePts`, `cloudPts`, `hatch`, `arrowHead` | | solid shapes that fade in, boxes, arcs, revision clouds, section hatching, filled arrowheads |
+| `dim(id, at, a, b, offset, label)` | `size`, `color` | a dimension line with extension lines, arrowheads and a word label (never a number) |
+| `callout(id, at, from, elbow, label)` | `size`, `color`, `tool`, `hand` | a leader with a dot, shoulder and label |
+| `Ink` | `f`, `marks` | renders every mark that has started |
+| `poseAt(f, marks, tool, home, windows)` | | where the pen or pencil is: on the active stroke, lifted between strokes, parked at `home` when idle, sliding in and out of the frame outside its `windows` |
+| `TechPen`, `RedPencil` | `s` (pose), `angle` | the drafting tools with soft lift-dependent shadows; they lean down and to the right so the line being drawn stays visible |
+| `SheetPaper` | `x`, `y`, `w`, `h`, `tint`, `edgeShadow` | the cyan paper with grain, gradient and edge shadow |
+| `Grid`, `Border` | | the faint printed grid and the double border with zone letters |
+| `bulbMarks` + `BulbGlow` | `on`, `flicker`, `pool` | a drafted bulb symbol and its warm glow, halo and light pool on the floor; `flicker` for a failing circuit |
+| `breakerMarks` + `BreakerHandle` | `tripped` 0 to 1, `appear` | a drafted breaker module and its live handle that snaps from the top to the bottom of the slot, turning red |
+| `Spark` | `x`, `y`, `at`, `size` | a short burst of light and streaks at a failing joint |
+| `Tag` | `label`, `appear`, `swing`, `family`, `rot` | a paper tag on a string (LIMIT on a breaker); keep tag text at 40 sheet units or more |
+| `StickyNote` | `drop`, `from`, `body`, `rot` | a yellow note that drops and is pinned on, with a curled corner |
+| `Stamp` | `at`, `label`, `rot`, `w`, `h`, `size` | an ink stamp with a textured mask that slams down |
+| `Straightedge`, `SetSquare`, `Pin`, `Tape`, `Desk` | | the physical table: an acrylic straightedge with metal ends, a translucent set square, pushpins, tape and the wood |
+| `LampLight` | `f`, `cool` | the warm lamp from the top left; `cool` 1 dims the sheet under a cold light without any flash |
+| `camAt`, `camCss` | keys `{at, dur, s, x, y, drift}` | the glide camera in sheet units, with a slow push while it holds |
+| `SheetCaption` | `words`, `voAt`, `skip`, `y`, `hide` | captions on a dark drawing-label pill in Geist; skips chunks the sheet already shows large |
+| `Preload` | `extra` | hidden images for the paper, desk, stamp mask and grain tiles, so the renderer waits for every CSS texture |
+
+Scene grammar in the example: the hook is close on a section through a three-floor office with a pen drafting one thick wire up from the MAIN DOMAIN breaker while each room's bulb lights as the wire reaches it; a rooftop sign is lettered YOUR EMAIL; the rooms are lettered BILLING, SUPPORT, HIRING on the voice; a red drafting pencil adds a COLD OUTREACH branch to the same wire and clouds the junction with OVERLOAD; the wire turns hot, sparks, the breaker snaps OFF and the bulbs go dark in turn while the lamp cools; a fresh sheet slides over it (REV B, "drawn properly"), the building keeps its own breaker and the cold email panel is inked the moment the sheet lands, and a cold email panel gets three breakers and three separate circuits named with the sending domains, each with a slow ramp curve under a dashed limit line and a LIMIT tag; one breaker trips and only its wire goes dark, the camera glides up to the still lit building; the bulbs on the cold circuits light one by one and a large sticky note reply is pinned on, centred, for a beat; a printed product label lands in the title block; APPROVED is stamped and the call to action is hand-lettered in the title block's approval field at hero size, with the drafting table showing below.
+
+Checks for this kit: labels at least 36 px on screen after the camera scale (most labels here are 44 to 66 sheet units at scale 0.86 to 1.16); keep the overlay sheet's subject printed or pencilled before it slides in, so no frame shows bare paper; keep captions below the drawing's key labels in every shot; no digits in dimensions, title block or tags; never use CSS 3D; mount every texture in `Preload`; verify a short real video render of the sheet change and the trip for flicker, not only stills.

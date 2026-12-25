@@ -1,0 +1,80 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 89,
+  "what": "Close on a deep cyan blueprint sheet under a warm desk lamp: a section through a three-floor office, a technical pen drafting one thick wire up from the MAIN DOMAIN breaker, bulbs in each room glowing warm as the wire reaches them, ONE WIRE lettered along it, title block WILLOWRIG.CO ELECTRICAL below."
+ },
+ {
+  "id": "email",
+  "from": 90,
+  "to": 151,
+  "what": "Camera glides up; the pen drafts a rooftop sign and letters YOUR EMAIL."
+ },
+ {
+  "id": "rooms",
+  "from": 152,
+  "to": 237,
+  "what": "The pen letters BILLING, SUPPORT and HIRING in the three rooms on the voice."
+ },
+ {
+  "id": "cold",
+  "from": 238,
+  "to": 337,
+  "what": "Camera glides to the basement; a red drafting pencil draws a branch off the same wire, COLD OUTREACH and a stack of envelopes, then a revision cloud on the junction and OVERLOAD; the wire turns hot orange."
+ },
+ {
+  "id": "hold",
+  "from": 338,
+  "to": 440,
+  "what": "Camera pulls back to the whole building; heat marks, bulbs flicker, sparks at the junction and along the riser."
+ },
+ {
+  "id": "out",
+  "from": 441,
+  "to": 509,
+  "what": "The breaker snaps OFF, bulbs go dark top to bottom, the wire turns dead grey and the sheet dims under a cooler light."
+ },
+ {
+  "id": "rev-b",
+  "from": 510,
+  "to": 578,
+  "what": "A fresh sheet slides over it; REV B is drafted with a revision cloud and drawn properly in hand; the building, inked, gets its own MAIN DOMAIN breaker, office mail only, its bulbs come on, and the cold email panel housing and three breaker modules are inked below as the sheet lands."
+ },
+ {
+  "id": "circuits",
+  "from": 579,
+  "to": 774,
+  "what": "Camera glides down: COLD EMAIL CIRCUITS, a panel with three breakers, three separate wires labelled trywillowrig.com, getwillowrig.io, willowrig.email, each with a slow ramp curve under a dashed warm limit line and a LIMIT tag swinging on its breaker."
+ },
+ {
+  "id": "trip",
+  "from": 775,
+  "to": 810,
+  "what": "Push in: the middle breaker snaps to TRIPPED in red with a spark and only its wire goes dark."
+ },
+ {
+  "id": "still-lit",
+  "from": 811,
+  "to": 888,
+  "what": "Camera glides up to the main building, still lit; STILL LIT is written in green with a tick and an arrow."
+ },
+ {
+  "id": "replies",
+  "from": 889,
+  "to": 988,
+  "what": "Back on the circuits: the tripped breaker resets and the bulbs light one by one; a large yellow sticky note from Olivia Brooks is pinned on: Funny timing, we were just talking about this. Free Tuesday?"
+ },
+ {
+  "id": "brand",
+  "from": 989,
+  "to": 1056,
+  "what": "Camera moves to the title block; a printed Mailinfra label slaps into the wired-by cell with the logo, Warm-up on and Limits set."
+ },
+ {
+  "id": "cta",
+  "from": 1057,
+  "to": 1292,
+  "what": "APPROVED is stamped in red on the checked cell and the pen hand-letters Start free, mailinfra.co and Pay once it works. in the approval field at hero size, the drafting table and tools below; hold."
+ }
+]
