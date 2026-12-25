@@ -208,15 +208,28 @@ def room(P):
     for y in (y0 + 0.03, (y0 + y1) / 2, y1 - 0.03):
         box("stile", (fx, y, (z0 + z1) / 2), (0.05, 0.075 if y0 + 0.1 < y < y1 - 0.1 else 0.06, z1 - z0), white, 0.006)
     for z in (z0 + 0.03, z1 - 0.03):
-        box("frame", (fx, (y0 + y1) / 2, z), (0.05, y1 - y0, 0.06), white, 0.006)
+        box("frame", (fx, (y0 + y1) / 2, z), (0.056, y1 - y0, 0.06), white, 0.006)
     for z in (z0 + (z1 - z0) * 0.36, z0 + (z1 - z0) * 0.69):
-        box("bar", (fx, (y0 + y1) / 2, z), (0.028, y1 - y0, 0.024), white, 0.004)
+        box("bar", (fx, (y0 + y1) / 2, z), (0.022, y1 - y0, 0.024), white, 0.004)
     for y in (y0 + (y1 - y0) * 0.25, y0 + (y1 - y0) * 0.75):
         box("bar", (fx, y, (z0 + z1) / 2), (0.028, 0.024, z1 - z0), white, 0.004)
     box("sill", (LEFT_X + 0.02, (y0 + y1) / 2, z0 - 0.012), (0.16, y1 - y0 + 0.16, 0.028), white, 0.008)
     linen = mat("linen", (0.72, 0.62, 0.46), 0.9, 0.1, 0.4, 300, 0.03, 0.3, 0.45)
     curtain("curtain far", LEFT_X + 0.075, y1 - 0.12, y1 + 0.34, 0.03, 2.2, linen, 6, 0.030, 3)
     curtain("curtain near", LEFT_X + 0.075, y0 - 0.40, y0 + 0.05, 0.03, 2.2, linen, 6, 0.030, 5)
+
+
+def garden():
+    """what stands outside the window: trees, far out of focus, that take no sun away"""
+    rnd = random.Random(11)
+    leaf = [mat(f"tree {i}", c, 0.9, 0.1, 0, 3, 0.35) for i, c in enumerate(((0.10, 0.17, 0.06), (0.17, 0.21, 0.07), (0.07, 0.13, 0.06)))]
+    for i in range(46):
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=rnd.uniform(0.35, 0.95), location=(rnd.uniform(-9.5, -7), rnd.uniform(-4, 9), rnd.uniform(-0.8, 1.9)))
+        o = bpy.context.object
+        o.data.materials.append(leaf[i % 3])
+        o.data.shade_smooth()
+        o.scale = (1, rnd.uniform(0.8, 1.3), rnd.uniform(0.7, 1.1))
+        o.visible_shadow = False
 
 
 def ceiling():
@@ -239,7 +252,7 @@ def felt_letter(name, letter, m_ink, font):
     c = bpy.data.curves.new(name, "FONT")
     c.body = letter
     c.font = font
-    c.size, c.align_x, c.align_y, c.extrude, c.bevel_depth = 0.165, "CENTER", "CENTER", 0.0010, 0.0004
+    c.size, c.align_x, c.align_y, c.extrude, c.bevel_depth = 0.165, "CENTER", "CENTER", 0.0003, 0.0002
     o = bpy.data.objects.new(name, c)
     bpy.context.scene.collection.objects.link(o)
     c.materials.append(m_ink)
@@ -266,15 +279,15 @@ def bunting(word, y, z, x0, x1, font_path, f0, f1):
             half = w / 2 * (1 if t < 0.68 else 1 - (t - 0.68) / 0.32 * 0.98)
             for j in range(nx + 1):
                 s_ = -1 + 2 * j / nx
-                v.append((s_ * half, 0.004 * math.sin(3 * t + i) * t, -h * t))
+                v.append((s_ * half, (0.007 * math.sin(2.6 * t + i) + 0.006 * math.sin(2.2 * s_ + 1.7 * i)) * t, -h * t))
         for k in range(nz):
             for j in range(nx):
                 a = k * (nx + 1) + j
                 f.append((a, a + 1, a + nx + 2, a + nx + 1))
         me.from_pydata(v, [], f)
         me.shade_smooth()
-        o = put(me, "pennant", mat(f"felt {i}", cols[i % 4], 0.95, 0.1, 0.8, 500, 0.08, 0.5), (x0 + (x1 - x0) * u, y, z + sag(u)))
-        o.modifiers.new("thick", "SOLIDIFY").thickness = 0.0016
+        o = put(me, "pennant", mat(f"felt {i}", cols[i % 4], 0.95, 0.1, 0.22, 900, 0.10, 0.25), (x0 + (x1 - x0) * u, y, z + sag(u)))
+        o.modifiers.new("thick", "SOLIDIFY").thickness = 0.0009
         ink = felt_letter("letter " + ch, ch, cream, font)
         ink.parent = o
         ink.rotation_euler = (math.pi / 2, 0, 0)
@@ -350,6 +363,7 @@ def build(spec):
     P.floor("oak", wear=0.85)
     room(P)
     ceiling()
+    garden()
     toys(P)
     caster(P)
     bunting("SAFE", 0.0, 13.6 * U, -0.56, 0.56, font_file(), 568, 621)
