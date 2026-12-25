@@ -24,9 +24,10 @@
  },
  "clock": [
   {"at": 0, "take": "fall", "show": 0.2},
-  {"at": 2.2, "show": "BIG.hit", "speed": 0.22},
-  {"at": 3.6, "show": "first-floor", "speed": 0.3},
-  {"at": 5.6, "show": "rest"},
+  {"at": 1.75, "show": {"moment": "BIG.hit", "plus": -0.108}, "speed": 0.24},
+  {"at": 2.2, "show": "BIG.hit", "speed": 0.24},
+  {"at": 3.3, "show": "first-floor", "speed": 0.3},
+  {"at": 5.4, "show": "rest"},
   {"at": 7.4, "take": "fix", "show": 0, "speed": 0.8},
   {"at": 12.0, "show": "rest"}
  ],
@@ -47,16 +48,16 @@
  },
  "shots": [
   {"from": 0, "view": "low", "what": "one more on top of a leaning tower"},
-  {"from": 2.1, "view": "hit", "shake": 1, "what": "the blast lands"},
-  {"from": 2.9, "view": "down", "shake": 1, "hand": 0.5, "what": "all of it comes down"},
-  {"from": 4.7, "view": "rubble", "push": 0.05, "what": "and lies there as a word"},
+  {"from": 2.1, "view": "hit", "shake": 0.6, "what": "the blast lands"},
+  {"from": 2.9, "view": "down", "shake": 0.5, "hand": 0.4, "what": "all of it comes down"},
+  {"from": 4.5, "view": "rubble", "push": 0.08, "what": "and lies there as a word"},
   {"from": 7.4, "view": "side", "what": "the first one is set down"},
   {"from": 9.4, "view": "row", "what": "the same blocks, one at a time"},
   {"from": 11.8, "view": "home", "what": "and now they say something else"}
  ],
  "light": [
   {"at": 0, "set": {"sun": 1}},
-  {"at": 4.7, "set": {"sun": {"az": 60, "el": 32}}},
+  {"at": 4.5, "set": {"sun": {"az": 60, "el": 32}}},
   {"at": 7.4, "set": {"sun": {"az": 60, "el": 20}}}
  ],
  "sound": {"hush": [{"at": 1.75, "secs": 0.42}]}

@@ -8,6 +8,7 @@
 #   tools/tower.sh draft <id>                small moving version with sound -> out/tower/<id>/draft.mp4
 #   tools/tower.sh stills <id> 0,3.5         final quality at film seconds -> out/tower/<id>/stills
 #   tools/tower.sh film <id> [a-b,c-d]       all frames (or these frame numbers); run it again and it goes on
+#   tools/tower.sh clip <id> 45-194         these finished frames with their sound -> out/tower/<id>/clip.mp4
 #   tools/tower.sh finish <id> <file name>   grade, sound, two copies, reports -> out/v4/final
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -56,8 +57,15 @@ stills)
 film)
   lock
   "$PY" tools/tower_film.py "$id" ${3:+--frames "$3"} 2>&1 | quiet ;;
+clip)
+  "$PY" tools/tower_grade.py "$id" --frames "$3" --out "out/tower/$id/clip-raw.mp4"
+  "$PY" tools/tower_sound.py "$id"
+  a="${3%-*}"; b="${3#*-}"
+  ffmpeg -y -v error -i "out/tower/$id/clip-raw.mp4" -ss "$("$PY" -c "print($a / 30)")" -t "$("$PY" -c "print(($b - $a + 1) / 30)")" -i "out/tower/$id/mix.wav" -map 0:v -map 1:a -af "afade=t=in:d=0.05,afade=t=out:st=$("$PY" -c "print(($b - $a + 1) / 30 - 0.15)"):d=0.15" \
+    -c:v libx264 -preset slow -profile:v high -b:v 8M -maxrate 16M -bufsize 24M -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k -movflags +faststart "out/tower/$id/clip.mp4"
+  echo "out/tower/$id/clip.mp4" ;;
 finish)
   "$PY" tools/tower_grade.py "$id"
   "$PY" tools/tower_finish.py "$id" "$3" ;;
-*) sed -n '2,11p' "$0" ;;
+*) sed -n '2,12p' "$0" ;;
 esac

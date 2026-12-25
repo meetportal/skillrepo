@@ -37,7 +37,7 @@ tools/tower.sh finish <id> <name>
 | `look`, one still | 5 to 7 s |
 | final frame, 6 samples (default) | 18 to 20 s with the built-in places; measure your own `place.py` with `stills` |
 | film of 780 frames | about 4 to 4.5 hours |
-| `finish` | not measured on a whole film yet, plan for 20 to 30 minutes |
+| `finish` | about 13 minutes for 26 s of film |
 
 Six samples and 64 differ by less than one step in 255 on average; `"samples": 8` in film.json costs a third more and is hardly seen.
 
@@ -48,7 +48,6 @@ Six samples and 64 differ by less than one step in 255 on average; `"samples": 8
 - Dust, motes, strings, hands: not there.
 - `film` keeps frames that exist. After a change of plan delete `out/tower/<id>/frames` (or the frames it touches).
 - Never switch `use_persistent_data` on: with motion blur single blocks flash black in some frames. `film` prints a line for every frame with a dead black patch; render those again.
-- The first 5 second proof shot at full quality is rendering while this is written; its result comes as a note below.
 
 ## Before you press `film`
 
@@ -57,3 +56,9 @@ Six samples and 64 differ by less than one step in 255 on average; `"samples": 8
 3. `git pull` this branch once more and read the notes below.
 
 ## Notes after this file
+
+- **23:55 UTC. Pull this before you press `film`, do not pull while a render is running** (the camera would jump at the join). The proof shot is done: 150 frames, no flash, no dead patch, nothing clipped, every flat area steady from frame to frame. A critic who saw only the clip found: the camera shake rattled at full speed inside slow motion. Fixed: one tremble per strong hit, slowed with the clock, default 0.4. The solver, the falls and the letters are untouched.
+- Exposure time is now 0.4 of a frame (was 0.5), `"shutter"` in film.json; collapses are crisper.
+- Clock: slow down about 0.4 s **before** the hit and keep that speed through it; if the speed drops on the hit itself, the heavy block seems to stop like foam. Look at your own `clock` for this.
+- `finish` measured: about 13 minutes for a film of 26 s. `tools/tower.sh clip <id> 45-194` gives any finished stretch with its sound.
+- Sound against a real voice (the one of reel 180): the least favourable word stays 8 dB over the knocks. A hush in which somebody speaks is reported.

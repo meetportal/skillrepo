@@ -76,7 +76,7 @@ Voice first (`motion-voice`): `studio/public/vo/<id>/vo.wav` and `words.json`. I
 
 ## film.json
 
-Top level: `duration` (seconds or a time), `vo_at` (when the voice starts, 0.3), `place`, `paint`, `takes`, `clock`, `words`, `views`, `shots` (`what` is a note for you), `light`, `grade`, `sound`, `samples`.
+Top level: `duration` (seconds or a time), `vo_at` (when the voice starts, 0.3), `place`, `paint`, `takes`, `clock`, `words`, `views`, `shots` (`what` is a note for you), `light`, `grade`, `sound`, `samples`, `shutter` (0.4 of a frame; less is crisper).
 
 Copy `starter-film.json` in this folder; it uses nearly everything once. Lengths in **u** (one cube): x right, y away from the camera, z up, floor 0. Film times are seconds or `{"word": i}`, `{"word": i, "end": true}`, `{"line": n}`, each with `"plus"`. Words and lines count from zero.
 
@@ -125,7 +125,7 @@ Blocks that wait for `drop`, `lower` or `set` with `from` are not there before t
 
 Write the clock after `sim`: the moments depend on the tower (hit to first floor 0.25 to 1.1 s of take). To reach the rest pose without rushing, end the falling run on the cut and start a new one: `{"at": 4.2, "take": "fall", "show": "rest"}`. A few blocks still settling (`{"moment": "rest", "plus": -0.4}`) look more alive.
 
-Real blocks fall fast. Show falls at 0.2 to 0.4 of life, hands at 0.7 to 1. Put the hit exactly on its word and the first quarter second after it slowest: that is where weight is seen. Do not cut inside the first half second after the hit unless the next shot shows the same moment larger.
+Real blocks fall fast. Show falls at 0.2 to 0.4 of life, hands at 0.7 to 1. Put the hit exactly on its word and the first quarter second after it slowest: that is where weight is seen. **Slow down before the hit, not at it.** Give the clock an entry about 0.4 s of film before the impact with the same `speed` as at the impact (`{"at": 1.75, "show": {"moment": "BIG.hit", "plus": -0.108}, "speed": 0.24}`); if the speed drops on the hit itself, the heavy block seems to stop like foam. Do not cut inside the first half second after the hit unless the next shot shows the same moment larger.
 
 ### words and prints
 
@@ -141,13 +141,13 @@ One cube per letter in the safe width gives about 135 px letters for four, 110 p
 ### Camera
 
 View: `at` a point, a block, `stack:tower`, `word:SPAM`; `across` u that fill the width there, or `wide` pixels the word fills; `az` to the right plus, `el` above plus; `lens` mm for a picture 24 mm wide; `f`; `px` where the target sits; `focus`; `roll`; `path` list of places flown through (every key may stand inside an entry), `ease` `soft inout linear in out whip`; `follow` a block with `lag`, `keep` `[1,0,1]` (axes), `off`.
-Shot: `from`, `view`, `push` (0.05), `orbit`, `rise` (degrees over the shot), `hand` (0.25), `shake` (0.6, only from real hits), `focus` `[{"at","on","secs"}]`.
+Shot: `from`, `view`, `push` (0.05), `orbit`, `rise` (degrees over the shot), `hand` (0.25), `shake` (0.4, only from real hits, slowed with the clock), `focus` `[{"at","on","secs"}]`.
 
 | Shot | Numbers to start from |
 |---|---|
 | hook, toy height | across 15 to 12, az -26 to -16, el 4 to 2.5, lens 32, f 3.2 |
 | the hit | across 7, el -10 (looking up at the top), lens 40, f 4 |
-| the fall | across 16, el 5 to 10, lens 30, f 4, hand 0.5, shake 1 |
+| the fall | across 16, el 5 to 10, lens 30, f 4, hand 0.5, shake 0.5 |
 | the word in the rubble | wide 920, el 52, lens 50, f 8, push 0.05 |
 | hands, a row of letters | across 8.5 to 7, el 14 to 9, lens 45, f 5.6 |
 | macro on an edge | across 3, el 8, lens 70, f 5.6 |
@@ -210,6 +210,7 @@ One synthesised wooden knock per contact: size sets the pitch, force the level, 
 - **Time:** see `ENGINE-READY.md` for measured numbers. Six samples are enough; more cost time and are hardly seen (`"samples": 8`).
 - Changing blocks, events, seeds count or the solver changes the fall. Fix `seed` once the film is approved.
 - At 218 u/s2 the solver's default contacts are too soft: blocks sank a quarter of a cube into each other. `contact_natural_frequency` 150 in `tower_sim.mjs` cures it; `check` measures it (over 0.05 u).
+- A word is most believable when some of its letters lie a little off the line and at different heights, and when the camera arrives while the last blocks still roll. Cut to it before `rest`, not after.
 - Luck needs cubes: with fewer than 14 on the floor a word of four is rare. Raise cubes first, then `seeds`.
 - Blender's persistent data is off on purpose: with motion blur it let single blocks flash black in every fourth frame, and it kept old shading on blocks that had turned. It saves no time here. `film` names every frame with a dead black patch.
 - No hand, no string, no soft things, no liquid. Blocks do not break.
