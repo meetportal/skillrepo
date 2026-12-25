@@ -1,0 +1,86 @@
+[
+ {
+  "id": "hook-board",
+  "from": 0,
+  "to": 115,
+  "what": "Dawn terminal, the departures board fills the frame: INVOICES, SUPPORT and COLD EMAIL all at gate A, status cards clattering to BOARDING, gate letters pulse on All of it"
+ },
+ {
+  "id": "one-gate",
+  "from": 116,
+  "to": 147,
+  "what": "Title flips DEPARTURES to ONE GATE in amber"
+ },
+ {
+  "id": "rows",
+  "from": 148,
+  "to": 257,
+  "what": "Halos light INVOICES, SUPPORT, then COLD EMAIL with its amber lamp"
+ },
+ {
+  "id": "jostle",
+  "from": 258,
+  "to": 302,
+  "what": "COLD EMAIL re-flips up the board row by row, the board jolts on each push"
+ },
+ {
+  "id": "delayed",
+  "from": 303,
+  "to": 375,
+  "what": "Status cards flip DELAYED in amber, row by row"
+ },
+ {
+  "id": "diverted",
+  "from": 376,
+  "to": 454,
+  "what": "All three cards flip DIVERTED, then DIVERTED: SPAM in red, shake, red spill on the floor"
+ },
+ {
+  "id": "gate-a",
+  "from": 455,
+  "to": 562,
+  "what": "Camera pans along the concourse to the gate signs: gate A lit red, OVERBOOKED, crowd of envelopes jammed at a shut door; one fine passenger lifts out; the sign squeezes on It was the gate"
+ },
+ {
+  "id": "new-gates",
+  "from": 563,
+  "to": 681,
+  "what": "Pull back: gates B, C, D flicker on with trywillowrig.com, getwillowrig.io, willowrig.email; cold email envelopes hop from A into the new gates"
+ },
+ {
+  "id": "slowly",
+  "from": 682,
+  "to": 823,
+  "what": "Doors open slowly, envelopes walk in measured groups of three, boarding bars fill"
+ },
+ {
+  "id": "main-clear",
+  "from": 824,
+  "to": 960,
+  "what": "Push to gate A: card flips to INVOICES in green, the jam drains through the door, invoices flow calmly"
+ },
+ {
+  "id": "now",
+  "from": 961,
+  "to": 1092,
+  "what": "Gate cards flip NOW BOARDING, NOW LANDED, then spin through the drum during Now..."
+ },
+ {
+  "id": "reply",
+  "from": 1093,
+  "to": 1124,
+  "what": "Cards land on NOW REPLYING, the arrivals card rises with Omar Haddad's reply"
+ },
+ {
+  "id": "brand",
+  "from": 1125,
+  "to": 1171,
+  "what": "Header flips to the Mailinfra logo, wordmark in the corner, all gates green"
+ },
+ {
+  "id": "cta",
+  "from": 1172,
+  "to": 1409,
+  "what": "Camera returns to the board: START FREE, MAILINFRA.CO and Pay once it works. flip on at hero size above INVOICES on time and COLD EMAIL now replying"
+ }
+]

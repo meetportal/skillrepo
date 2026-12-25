@@ -1,0 +1,74 @@
+{
+ "title": "Now boarding",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Your campaign is now boarding.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "All of it. Through one gate.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Invoices. Support. And the cold email, pushing to the front.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Delayed.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Delayed.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "Diverted... to spam.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "It was never the passenger. It was the gate.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "So give cold email its own. A few of them, actually.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Open each one slowly. Never send the whole crowd at once.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "And keep your main gate clear, for the mail that has to arrive.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Now boarding. Now landed.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Now... replying.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Mailinfra=Mail_Infra runs the gates.",
+   "gap_after": 0.25
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}
