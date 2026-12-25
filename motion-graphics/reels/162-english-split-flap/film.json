@@ -116,7 +116,7 @@
  "duck_db": -12,
  "board_db": 1,
  "vo_at": 0.3,
- "board": {
+ "board": {"drum": "alphabet", 
   "cols": 12,
   "rows": 8,
   "title": "YOUR YEAR IN COLD EMAIL",
