@@ -164,6 +164,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `99-english-infinite-zoom` | closer: one continuous zoom from a happy office at dusk into the laptop, the empty replies, the spam folder and the domain after the at sign, then back out to the inbox, a reply being typed and the rooftop sign | Brian |
 | `102-english-time-freeze` | pause: a paper plane freezes over the city just before the spam drain, the camera walks around it, finds the invoices, offer letters and support replies tethered behind, rewinds and sends it from its own domain into the inbox | Brian |
 | `108-english-sports-broadcast` | quiet, please: a hushed golf broadcast where the cold email putt off the main domain rolls into the spam pond, then the replay on a warmed-up domain drops into the inbox | Brian |
+| `111-english-vital-signs` | resting pace: a bedside monitor for willowrig.co goes from steady to spam report alarms and an undelivered invoice, then two warming monitors take the cold campaign and the pulse settles until a reply blips in | Brian |
 | `114-english-fable-book` | a pop-up storybook gatekeeper decides whose letters pass | Brian |
 | `124-hinglish-marble-jar` | a courtyard game of kanche: one jar breaks, many hold | Guddu |
 | `125-english-marble-jar` | two jars, same marbles, and a filter that watches how fast they land | Brian |

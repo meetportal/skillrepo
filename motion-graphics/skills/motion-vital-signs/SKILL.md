@@ -90,3 +90,29 @@ A short `09-tick` or `14-tick` on every beat (-24 dB, it follows the rhythm), `1
 - `Trace` samples the past from the current frame, so a beat added at frame `x` only appears once the sweep reaches it; time big events to the sweep head, not to the left edge.
 - Very short intervals (under 8 frames) merge beats into a smear; keep stress beats at 9 frames or more.
 - `Readout` fades each new word in, so two items closer than 10 frames flicker; drop one.
+
+## Premium kit
+
+`studio/src/v4/kits/bedside-monitor-pro.tsx` is the premium version of this style, built on `kits/premium.tsx`. The flat screen in a grey frame becomes a real bedside monitor in a dim hospital room at night: a moulded housing lit from the top left, a recessed dark glass screen with a soft reflection and scanlines, an alarm lamp on top of the housing that glows amber or red and spills onto the wall, rubber soft keys and a trim knob on the bezel, and a room edge with a warm lamp, a window with blinds, an IV pole and the bed. The camera stays close, so the screen fills most of the frame. Traces are phosphor green with a glow built from layered faint strokes, a hot core near the sweep head and a persistence trail that fades with age; each stretch of trace keeps the colour it was drawn in, so an alarm turns the line red from the head backwards. Alarms are gentle: banners and lamps breathe on a slow cosine, never a strobe and never a full-frame flash. Use it instead of `kits/vitals.tsx` for new reels; build to `motion-build`. No CSS 3D: the extra monitors slide in flat and depth comes from draw order and shadows.
+
+Example reel: `reels/111-english-vital-signs/` (composition `Steady`, code in `studio/src/v4/reel111`, rhythms in `rhythms.ts`, cues and shots from `sound.ts`). "Listen.": a calm green monitor for WILLOWRIG.CO with ECG, SpO2 and a DELIVERY 99% row, and a COLD CAMPAIGN row already QUEUED in amber; the header pill reads HEALTHY, BORING, PERFECT on the voice. The campaign sends as one huge spike. Each spam mark is an alarm banner, SPAM REPORT in amber, then SPAM REPORT x2 in red, while the heart rate word climbs from CALM to RACING. An INVOICE.PDF row stamps NOT DELIVERED in red as the trace stutters, and a STILL RUNNING banner holds over the erratic line. "Take the weight off": the camera pulls back, two Mailinfra monitors for the sending domains slide in with slow, low cyan WARMING traces, and the main monitor slows back to STEADY. Back close, the invoice resends as DELIVERED, a reply card from a prospect blips in with an uptick in the trace, a Mailinfra panel lists the domains, and the call to action prints across the screen in phosphor green at hero size while the calm ECG keeps sweeping.
+
+| Component | Props | For |
+|---|---|---|
+| `rhythm` | `segs` (`from`, `interval` or `[min, max]`, `amp`, `skip` chance, `wide` QRS), `until`, `extra` (spike beats), `flats`, `stutters`, `seed` | the beat schedule; build it once at module level and share it with the sound file |
+| `Sweep` | `f`, `id`, `rhythm`, `wave` (`ecg`, `pleth`, `flow`), box, `tints` (colour by time), `window`, `gain`, `base`, `phase`, `stroke` | a sweeping trace with erase gap, glow, hot core and persistence |
+| `signal`, `lastBeat`, `tintAt` | | the waveform value at a time, the last beat before a frame, the colour at a time |
+| `Housing` | `w`, `h`, `screen` insets, `lamp` (`color`, `k`), `keys` (icon names), `knob`, `spill`, `badge`, children | the monitor body, glass screen, alarm lamp and bezel |
+| `Room` | `f`, `alarm`, `spill` | the dim room around the monitor |
+| `Header` | `f`, `w`, `label`, `status`, `alarm` (`text`, `color`, `ink`, `at`, `since`), `logoAt` | patient label and status pill; an alarm banner that breathes and swaps text without dropping |
+| `RatePanel` | `f`, box, `beat`, `color`, `label`, `word`, `level` | heart rate as a pulsing heart, a word and an eight step ladder, no digits |
+| `EventRow`, `Pill`, `DocIcon`, `StackIcon` | `at`, `out`, `icon`, `text`, `right` | event rows such as a queued campaign or an undelivered invoice |
+| `ReplyCard` | `at`, `out`, `name`, `subject`, `body` | a reply notification on the screen |
+| `BrandPanel` | `at`, `out`, `rows` (`name`, `state`, `color`), `beat` | the Mailinfra panel with a live dot per domain |
+| `Satellite` | `domain`, `rhythm`, `tints`, `tag`, `tagColor`, `warm`, `phase` | a smaller monitor for one sending domain with the Mailinfra logo on its bezel |
+| `PhosphorText` | `at`, `text`, `size`, box, `dur` | hero type printed across the glass by a bright head |
+| `MonitorCaptions` | `words`, `voAt`, `skip` (word indices the screen already shows), `y`, `pill` | captions on the screen's message line, or on a dark pill while other monitors cover it |
+| `ScreenTabs`, `Ladder`, `Divider`, `SpO2`, `Label` | | screen furniture |
+| `Preload` | `srcs` | hidden `Img` for every CSS texture (the grain tiles) so the renderer waits for them |
+
+Rules that keep it working: give every trace its own `id` (it names the head gradient); draw glow as wide, faint strokes under the line, never with an SVG blur filter or a large CSS blur, because filtered traces dropped out for single frames in a real two-tab render; keep stress intervals at seven frames or more; a stutter window holds and jumps the sample time, so keep it under forty frames; time events to the sweep head, not the left edge; numbers stay off the screen except the few a script truly needs; check one real video render across the alarms and the monitor slide, not only stills.

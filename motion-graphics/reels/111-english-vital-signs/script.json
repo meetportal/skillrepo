@@ -1,0 +1,74 @@
+{
+ "title": "Resting pace",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Listen.",
+   "gap_after": 1.0
+  },
+  {
+   "text": "That's your domain. Healthy. Boring. Perfect.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Now send a cold campaign from it.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Someone marks you as spam.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "Then someone else.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "And the invoice you sent this morning? Never arrived.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "It can't recover while it's still running.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "So take the weight off. Cold email moves to its own domains.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "They warm up slowly, at a resting pace.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Hear that?",
+   "gap_after": 1.0
+  },
+  {
+   "text": "Boring again.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Except for the replies.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Mailinfra=Mail_Infra keeps it steady.",
+   "gap_after": 0.25
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}
