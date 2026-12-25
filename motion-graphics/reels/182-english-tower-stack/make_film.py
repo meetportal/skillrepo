@@ -40,7 +40,7 @@ def beam(i, w, z, h, **k):
 
 
 def low(t, b, secs=.25, h=8):
-    return {"t": round(t, 3), "do": "lower", "block": b, "from": h, "secs": secs, "height": .3}
+    return {"t": round(t, 3), "do": "lower", "block": b, "from": h, "secs": secs, "height": .06}
 
 
 def start():
@@ -57,7 +57,7 @@ def start():
 
 def near(B, side):
     """a few blocks that lie closer to the camera, so the table is not an empty floor"""
-    for i, (sh, x, y, t, c) in enumerate([("cube", -2.7, -5.1, 24, None), ("brick", -3.5, -5.5, -18, SKY), ("cube", 1.75, -5.6, -31, "white")] if side == "start" else
+    for i, (sh, x, y, t, c) in enumerate([("cube", -2.75, -6.0, 24, None), ("brick", -3.7, -6.7, -18, SKY), ("cube", 1.75, -5.6, -31, "white")] if side == "start" else
                                          [("roof", 3.5, -5.6, 12, None), ("cube", 2.5, -4.5, -31, "white"), ("brick", -1.0, -5.9, 21, SKY)]):
         B.append({"id": f"near{i}", "shape": sh, "at": [x, y, .504], "turn": t, **({"colour": c} if c else {})})
     return B
@@ -127,11 +127,11 @@ def main():
         "clock": [
             {"at": 0, "take": "night", "show": .10}, {"at": W(0), "show": .125}, {"at": W(1), "show": .185}, {"at": 1.7, "show": .275}, {"at": W(5), "show": .343}, {"at": 3.3, "show": .70}, {"at": 4.3, "show": 1.05}, {"at": 5.0, "show": 1.30}, {"at": 5.7, "show": 1.52}, {"at": 6.3, "show": 1.66}, {"at": 7.19, "show": 1.80},
             {"at": 7.2, "cut": True, "show": 1.0}, {"at": 9.49, "show": 1.84},
-            {"at": 9.5, "cut": True, "show": 1.76}, {"at": W(24), "show": 1.90}, {"at": 11.5, "show": 2.54}, {"at": 12.08, "show": 2.825}, {"at": 12.4, "show": 2.95}, {"at": 12.65, "show": 3.03}, {"at": 14.19, "show": 3.4},
+            {"at": 9.5, "cut": True, "show": 1.76}, {"at": W(24), "show": 1.90}, {"at": 11.5, "show": 2.52}, {"at": 12.14, "show": 2.825}, {"at": 12.42, "show": 2.95}, {"at": 12.65, "show": 3.03}, {"at": 14.19, "show": 3.4},
             {"at": 14.2, "take": "dawn", "show": .25}, {"at": W(30), "show": .651}, {"at": W(31), "show": 1.052}, {"at": W(34), "show": 1.452}, {"at": 18, "show": 1.6}, {"at": W(44), "show": 1.81}, {"at": 21.42, "show": 1.985}, {"at": 21.66, "show": 2.044}, {"at": 22.25, "show": 2.33}, {"at": 22.61, "show": 2.48},
             {"at": 22.62, "cut": True, "show": 3.98}, {"at": W(47), "show": 4.151}, {"at": 23.49, "show": 4.4},
-            {"at": 23.5, "take": "start", "show": .16}, {"at": 23.65, "show": .33}, {"at": W(48), "show": .77}, {"at": 24.15, "show": 1.0}, {"at": 26.41, "show": 2.0},
-            {"at": 26.42, "take": "pay", "show": .17}, {"at": W(52), "show": .31}, {"at": W(53), "show": .69}, {"at": 27.5, "show": .94}, {"at": W(57), "show": 1.26}, {"at": 28.97, "show": 1.8}],
+            {"at": 23.5, "take": "start", "show": .16}, {"at": 23.65, "show": .30}, {"at": W(48), "show": .74}, {"at": 24.15, "show": 1.0}, {"at": 26.41, "show": 2.0},
+            {"at": 26.42, "take": "pay", "show": .17}, {"at": W(52), "show": .288}, {"at": W(53), "show": .668}, {"at": 27.5, "show": .92}, {"at": W(57), "show": 1.238}, {"at": 28.97, "show": 1.8}],
         "views": {k: view(k) for k in MOVES},
         "shots": [{"from": K[0][0], "view": k, "what": WHAT[k], "hand": .12, "shake": {"push": 0, "again": 0, "spam": .3, "fly": .8, "crash": 1}.get(k, .5)} for k, (K, _, _) in MOVES.items()],
         "words": [
@@ -145,7 +145,7 @@ def main():
             *[{"print": "envelope", "take": t, "share": .8, "ink": "blue"} for t in ("start", "pay")],
             {"text": "YOU ONLY PAY", "take": "pay", "block": "YOU", "face": "front", "ink": "blue"}, {"text": "ONCE IT'S", "take": "pay", "block": "ONCE", "face": "front", "ink": "blue"},
             {"text": "WORKING", "take": "pay", "block": "WORK", "face": "front", "ink": "green"}, {"print": "tick", "take": "pay", "block": "TICK", "face": "front", "ink": "cream"}],
-        "sound": {"room": -54, "clear_db": 8},
+        "sound": {"room": -54, "clear_db": 8, "hits": [{"at": W(5), "db": -8}, {"at": W(24), "db": -6}, {"at": 12.14, "db": 4}]},
     }
     (HERE / "film.json").write_text(json.dumps(spec, indent=1))
     print("film.json", len(spec["takes"]["night"]["blocks"]), "blocks at night,", len(spec["takes"]["dawn"]["blocks"]), "at dawn")

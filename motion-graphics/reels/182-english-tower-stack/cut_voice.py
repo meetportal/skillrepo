@@ -22,6 +22,8 @@ CUT = [
 LEN = 28.95
 a, sr = sf.read(SRC / "vo.wav")
 words = json.load(open(SRC / "words.json"))
+next(w for w in words if w["text"] == "side.")["start"] = 30.70        # the list of reel 138 has it late: measured in the sound
+next(w for w in words if w["text"] == "too.")["end"] = 16.83
 out = np.zeros((int(LEN * sr),) + a.shape[1:])
 nw, takes = [], []
 for n, (t, s, e) in enumerate(CUT):

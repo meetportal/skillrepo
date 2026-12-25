@@ -42,7 +42,7 @@ def box(name,c,s,m,bev=0):
 def model(a,at,turn=0,scale=1,only=None,skip=()):
     with bpy.data.libraries.load(str(A/a/f'{a}.blend')) as (s,d): d.objects=s.objects
     e=link(bpy.data.objects.new(a,None)); e.location=at; e.rotation_euler=(0,0,math.radians(turn)); e.scale=[scale]*3
-    keep=[o for o in d.objects if o and not o.name.startswith('wdg') and 'stash' not in o.name and (o.type in('MESH','ARMATURE','EMPTY'))]
+    keep=[o for o in d.objects if o and not o.name.startswith('wdg') and 'stash' not in o.name and 'wire' not in o.name and (o.type in('MESH','ARMATURE','EMPTY'))]
     for o in keep:
         if only and o.type=='MESH' and not any(x in o.name for x in only): continue
         link(o)
