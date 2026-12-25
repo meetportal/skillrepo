@@ -64,19 +64,21 @@ class Print:
         chips = np.clip(self._noise(rng, 6) * 0.7 + self._noise(rng, 2.5) * 0.6 - 2.55 + 0.35 * k, 0, 0.6)
         return {"edge": edge * k, "scr": cv2.GaussianBlur(scr, (0, 0), 0.7) * k, "dust": dust * k, "smudge": smudge * k, "chips": np.clip(chips * 2.5, 0, 1)}
 
-    def glyph(self, ch):
+    def glyph(self, ch, font=None):
         """ink coverage of the whole letter over both halves; tall as `cap`, wide letters pressed to the flap width"""
-        if ch in self.glyphs:
-            return self.glyphs[ch]
+        key = (ch, font)
+        if key in self.glyphs:
+            return self.glyphs[key]
+        file = str(fc.CACHE / "fonts" / f"{font}.ttf") if font else self.font
         SS = 2
         w, h = TXW * SS, (2 * TXH + int(2 * fc.R0 * 8000)) * SS
         im = Image.new("L", (w * 2, h), 0)
         if ch.strip():
             cap = self.f["cap"] * h
-            f0 = ImageFont.truetype(self.font, 1000)
+            f0 = ImageFont.truetype(file, 1000)
             hb = f0.getbbox("H", anchor="ls")
             size = int(1000 * cap / (hb[3] - hb[1]))
-            f = ImageFont.truetype(self.font, size)
+            f = ImageFont.truetype(file, size)
             d = ImageDraw.Draw(im)
             bb = d.textbbox((0, 0), ch, font=f, anchor="ls")
             base = h / 2 + cap / 2
@@ -93,8 +95,8 @@ class Print:
         a = cv2.resize(a, (TXW, h // SS), interpolation=cv2.INTER_AREA)
         g = h // SS - 2 * TXH
         top, bot = a[:TXH][::-1], a[TXH + g:]            # both halves with the hinge in row 0
-        self.glyphs[ch] = (top, bot)
-        return self.glyphs[ch]
+        self.glyphs[key] = (top, bot)
+        return self.glyphs[key]
 
     def piece(self, f, lower, size):
         """the part of a big picture that one half flap carries: colour and coverage, hinge in row 0"""
@@ -134,7 +136,7 @@ class Print:
         rnd = fc.h01("shade", v, fid, lower)
         base, near = self.base, 0.0
         if f[0] == "L":
-            ink = cv2.resize(self.glyph(f[1])[1 if lower else 0], size, interpolation=cv2.INTER_AREA)
+            ink = cv2.resize(self.glyph(f[1], f[4] if len(f) > 4 else None)[1 if lower else 0], size, interpolation=cv2.INTER_AREA)
             col = np.array(f[2] or self.f["ink"], np.float32)
             if f[3]:
                 base, near = np.array(f[3], np.float32), 1.0
@@ -648,6 +650,31 @@ def people(spec, cam, t, x, w):
     return x
 
 
+def rain(spec, t, bg):
+    """thin soft streaks falling behind the board, lit by whatever stands behind them"""
+    r = spec.get("rain")
+    if not r:
+        return bg
+    k = min(1, max(0, (t - fc.when(spec, r.get("from", -9))) / 0.8), max(0, (fc.when(spec, r.get("until", 1e6)) - t) / 1.5 + 1))
+    if k <= 0:
+        return bg
+    rng = np.random.default_rng(5)
+    n = int(420 * r.get("amount", 0.5))
+    near = rng.uniform(0.35, 1.0, n)
+    v = 1500 + 2300 * near                                # pixels a second
+    x0, y0 = rng.uniform(-40, fc.W + 40, n), rng.uniform(0, 1, n)
+    y = (y0 * 2400 + v * t) % 2400 - 240
+    turn = np.floor((y0 * 2400 + v * t) / 2400)
+    lay = np.zeros((fc.H // 2, fc.W // 2), np.float32)
+    for i in range(n):
+        x = (x0[i] + 397.0 * turn[i]) % (fc.W + 80) - 40
+        ln = v[i] / 60 * 1.4
+        cv2.line(lay, (int(x * 8), int(y[i] * 8)), (int((x + ln * 0.05) * 8), int((y[i] + ln) * 8)), float(0.10 + 0.22 * near[i] ** 2), 1, cv2.LINE_AA, 4)
+    lay = cv2.resize(cv2.GaussianBlur(lay, (0, 0), 0.9), (fc.W, fc.H), interpolation=cv2.INTER_LINEAR)[..., None] * k
+    lit = cv2.resize(cv2.GaussianBlur(cv2.resize(bg, (54, 96), interpolation=cv2.INTER_AREA), (0, 0), 5), (fc.W, fc.H), interpolation=cv2.INTER_LINEAR)
+    return bg * (1 - 0.35 * lay) + lay * (lit * 1.5 + 0.006)
+
+
 def dust(spec, cam, t, x, w):
     """motes that drift through the light in front of the board"""
     d = spec.get("dust")
@@ -820,6 +847,7 @@ class Film:
                 im = im * fan[..., None]
             im = beams(self.spec, t, im, c0, lambda name: V.C[V.names.index(name)] / np.maximum(V.Csum, 1e-6) if name in V.names else 1.0)
             bg = over(*live, cam) if live is not None else over(V.bg, c0, cam)
+        bg = rain(self.spec, t, bg)
         q0 = c0.project(P)[0] - 0.5
         rf = V.v.get("floor")
         if rf:                               # a polished floor repeats the board upside down, softer with distance

@@ -489,6 +489,7 @@ def setup_scene(threads):
     c = sc.cycles
     c.device, c.use_denoising, c.use_adaptive_sampling = "CPU", False, True
     c.adaptive_threshold = 0.035
+    c.use_light_tree = False             # a third faster in these sets, same picture
     c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces = 4, 2, 3, 2
     c.sample_clamp_indirect = 4.0
     c.caustics_reflective = c.caustics_refractive = False
@@ -824,7 +825,7 @@ def plates(spec, names, quality, threads, look=False):
                     w = fc.path_view(v, float(s))
                     if have(d / f"h{i}.npz", w, sign):
                         continue
-                    cam, x, z, gn = st.hall_plate(w, 1.10, st.q[2] * 0.8, st.q[5], depth=True)
+                    cam, x, z, gn = st.hall_plate(w, 1.10, st.q[2] * 0.55, st.q[5], depth=True)
                     save(d / f"h{i}.npz", view=json.dumps(w), over=1.10, scale=st.q[5], s=s, stamp=sign, bg=x, Z=z)
                     print(f"  hall {i + 1}/{nh} {time.time() - t1:.0f}s", flush=True)
             else:
@@ -844,7 +845,7 @@ def plates(spec, names, quality, threads, look=False):
                 if have(d / f"{f}.npz", w, sign + json.dumps(spec["movers"])):
                     continue
                 st.set.drive(spec, f / 30 + 1 / 120)
-                cam, x, _, gn = st.hall_plate(w, 1.10, st.q[2], st.q[5])
+                cam, x, _, gn = st.hall_plate(w, 1.10, st.q[2] * 0.6, st.q[5])
                 save(d / f"{f}.npz", view=json.dumps(w), over=1.10, scale=st.q[5], stamp=sign + json.dumps(spec["movers"]), bg=x)
                 if (f - lo) % 10 == 0:
                     print(f"  moving hall frame {f} of {hi} {time.time() - t1:.0f}s", flush=True)
