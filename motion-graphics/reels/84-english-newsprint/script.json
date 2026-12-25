@@ -1,0 +1,66 @@
+{
+ "title": "Front page",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Good morning. Here's the front page.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "Local company sends a great email. Nobody sees it.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Witnesses describe the subject line as... actually quite good.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "So what happened? Turn the page.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "It went out from the company's main domain. The same one as the invoices.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "By lunchtime, the invoices were missing too.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Now, a correction.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Cold email should have its own domains. Warmed up first. Sent at a steady pace.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "In tomorrow's paper: a reply.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Then another.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "This edition was brought to you by Mailinfra.=Mail_Infra.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}

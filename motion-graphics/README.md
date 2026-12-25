@@ -152,6 +152,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `81-english-terminal` | why is nobody replying: alone in a night office, a terminal checks the copy and the list, then traces the silence to one domain carrying cold email, invoices and password resets | Brian |
 | `82-hinglish-retro-desktop` | an old computer hides the real error under Details | Pari |
 | `83-english-marble-jar` | the good jar breaks and takes every marble with it | Jade |
+| `84-english-newsprint` | front page: a morning broadsheet reports a great email nobody saw, turns the page to the investigation into the shared domain and the missing invoices, prints a correction and runs the reply in tomorrow's edition | Brian |
 | `85-hinglish-slot-machine` | kismat ka khel: a brass slot machine at a night mela lands spam, blocked and a lost invoice until the cabinet is rewired with sending domains, a warm-up gauge and a safe limit, then every spin lands inbox | Guddu |
 | `86-english-tier-list` | honest rankings: a glossy tier board where the boring subject line lands in C, Monday sends in D, the main domain cracks the F tray and the setup takes S | Brian |
 | `87-english-receipt-printer` | return that: a thermal printer on a lamp-lit counter prints the shortcut receipt, a marker crosses out the lost lead, it gets stamped returned, then the new order prints the real setup and a reply | Brian |
