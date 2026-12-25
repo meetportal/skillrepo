@@ -57,7 +57,7 @@ Six samples and 64 differ by less than one step in 255 on average; `"samples": 8
 
 ## Notes after this file
 
-- **23:55 UTC. Pull this before you press `film`, do not pull while a render is running** (the camera would jump at the join). The proof shot is done: 150 frames, no flash, no dead patch, nothing clipped, every flat area steady from frame to frame. A critic who saw only the clip found: the camera shake rattled at full speed inside slow motion. Fixed: one tremble per strong hit, slowed with the clock, default 0.4. The solver, the falls and the letters are untouched.
+- **23:45 UTC. Pull this before you press `film`, do not pull while a render is running** (the camera would jump at the join). The proof shot is done: 150 frames, no flash, no dead patch, nothing clipped, every flat area steady from frame to frame. A critic who saw only the clip found: the camera shake rattled at full speed inside slow motion. Fixed: one tremble per strong hit, slowed with the clock, default 0.4. The solver, the falls and the letters are untouched.
 - Exposure time is now 0.4 of a frame (was 0.5), `"shutter"` in film.json; collapses are crisper.
 - Clock: slow down about 0.4 s **before** the hit and keep that speed through it; if the speed drops on the hit itself, the heavy block seems to stop like foam. Look at your own `clock` for this.
 - `finish` measured: about 13 minutes for a film of 26 s. `tools/tower.sh clip <id> 45-194` gives any finished stretch with its sound.
