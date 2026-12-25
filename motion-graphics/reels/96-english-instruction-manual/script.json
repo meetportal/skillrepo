@@ -1,0 +1,66 @@
+{
+ "title": "Some assembly required",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Thank you for choosing cold email.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Some assembly required.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Do not use your main domain. People skip this page.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "They always skip this page.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Fit the sending domains first. They should feel separate. They are.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Next, the records. Small parts. Easy to lose.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Now warm it up. Slowly. If you're bored, you're doing it right.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Only then... press send.",
+   "gap_after": 0.6
+  },
+  {
+   "text": "It should sound like this.",
+   "gap_after": 1.1
+  },
+  {
+   "text": "Or skip the manual.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "Mailinfra=Mail_Infra arrives assembled.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Pay once it works.",
+   "gap_after": 0.0
+  }
+ ]
+}

@@ -98,3 +98,31 @@ The booklet is `BOOK` (x 60, y 230, 960 by 1540) with the spiral above it; every
 - `Figure` takes the top of the head as `y`; at scale 1.6 it is about 480 px tall.
 - `IsoBox` takes the front bottom left corner; its top face rises by `d * 0.42` above `y - h`.
 - Badges wider than four letters need the smaller font the kit picks automatically; keep step words short.
+
+## Premium kit
+
+`studio/src/v4/kits/assembly-manual-pro.tsx` is the premium version of this style, built on `kits/premium.tsx`. It replaces the spiral booklet with a flat-pack manual lying open on a plywood workshop floor, seen from straight above and filling the frame: thick matte paper with fibre texture and a visible page stack, clean black line drawings, steps numbered with dice pips instead of words or digits, a hard-hat mascot, and real objects (a plastic parts bag, steel screws, a reply card) lying on the paper. Pages turn with a true corner curl, which also makes the "people skip this page" gag possible.
+
+Example reel: `reels/96-english-instruction-manual/` (code in `studio/src/v4/reel96`, composition `SomeAssembly`). Start a new reel by copying that folder, pointing `timing.ts` at the new `words.json`, and rewriting the page functions in `index.tsx`; the `TURNS` list decides which page turns into which and when.
+
+| Component | Props | For |
+|---|---|---|
+| `M`, `DOMAIN`, `PAGE` | | palette, the fictional domains, page size (968 by 1760 at x 64, y 96) |
+| `rig`, `World`, `shakeAt` | `f`, start `Cam`, keys / `cam`, `shake` | camera over the floor, hits |
+| `Floor`, `Pencil`, `HexKey` | coordinates | the workshop floor and props at the frame edges |
+| `Booklet` | `rot`, children | page stack, left page, gutter shadow, floor shadow |
+| `Leaf` | `t` (0 to 1), `over`, `under` | the corner page curl; hold `t` near 0.12 for a peek |
+| `Page`, `Art` | children, `tint` | a paper page; an SVG layer in page coordinates |
+| `Pips`, `StepHead` | `n`, `title` lines, `size`, `at` | dice-pip step badge and the big step title with its rule |
+| `Board` | `x`, `y`, `w`, `h`, `d`, `label`, `holes`, `screws`, `status` | an isometric flat-pack panel, labelled, with holes and a status dot |
+| `Screw`, `ScrewOutline` | `rot`, `s`, `sink`, `spin`, `lift` | a steel screw that can fly, lift and sink into a hole; its printed outline |
+| `PartsBag` | `open` (0 to 2), `wobble`, `labels`, children | the clear parts bag that tears open and empties |
+| `Arrow`, `Measure`, `BigCross`, `Warning`, `Tick` | coordinates, `f`, `at` | manual marks: arrows, gap measures, the red cross, the warning sign, green ticks |
+| `Mascot`, `POSE`, `mixPose` | `x`, `y` (hip), `s`, `pose`, `flip`, `lying` | the mascot with stand, scratch, wave, point, carry, press, cheer, sad, shrug, listen, thumbs, sit and chin poses |
+| `Meter`, `Flame`, `Sun`, `Moon` | `fill`, `done` | warm-up progress without digits, day and night |
+| `SendButton`, `Envelope` | `press`, `w`, `rot` | the big send button and the email |
+| `Sticker` | `lines`, `f`, `at` | a sticker that slaps onto the cover |
+| `ReplyCard` | `name`, `initials`, `role`, `subject`, `body` | the reply that proves it worked |
+| `Logo`, `ManualCaptions` | `w`; `lines` | the brand on the back cover; captions in an ink pill at y 1176 |
+
+Grammar of the example: cover with a confused mascot and loose parts on frame 0, a sticker on the promise line; a red warning page whose corner curls as the voice says people skip it; one page per step with the pips badge, parts that land on their words and a parts strip in the lower zone; warm-up as the same page turned slowly again and again while the mascot gets bored and falls asleep; the send button pressed by the mascot jumping on it; the reply card in the pause after "like this"; a page turn straight to the back cover, where the exploded unit is already waiting and snaps together and the call to action takes the page at hero size. Keep every page's art between page y 120 and 1070 so the caption band stays clear, and keep physical objects off a page while it turns.

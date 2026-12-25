@@ -1,0 +1,62 @@
+[
+ {
+  "id": "cover",
+  "from": 0,
+  "to": 121,
+  "what": "A flat-pack assembly manual lies open on a plywood workshop floor, top down: the cover reads Thank you for choosing, Cold email, over an exploded view of three loose boards and three floating screws, the hard-hat mascot scratching its head under a big question mark. A yellow sticker slaps on: Some assembly required."
+ },
+ {
+  "id": "warning",
+  "from": 122,
+  "to": 202,
+  "what": "Page turn to the warning page: red triangle, Do not use your main domain. in huge type, the mascot carrying a stack of envelopes into a board labelled willowrig.co; a big red cross is drawn over it and the mascot turns sad."
+ },
+ {
+  "id": "skip",
+  "from": 203,
+  "to": 322,
+  "what": "The bottom corner curls up as people skip the page, drops back, then curls again and the page is turned anyway."
+ },
+ {
+  "id": "step-one",
+  "from": 323,
+  "to": 454,
+  "what": "One pip: Sending domains. Three separate boards drop in, trywillowrig.com, getwillowrig.io, willowrig.email; measure arrows show the gaps, the boards nudge apart, three green status dots, the mascot gives a thumbs up."
+ },
+ {
+  "id": "step-two",
+  "from": 455,
+  "to": 592,
+  "what": "Two pips: Records. A real plastic parts bag labelled SPF, DKIM, DMARC slides in, tears open and three steel screws arc into labelled holes on a rail and sink in with ticks; the camera pushes in on the small parts; a spare screw drops out and rolls off the page."
+ },
+ {
+  "id": "step-three",
+  "from": 593,
+  "to": 748,
+  "what": "Three pips: Warm up. The mascot sits on a box beside the three boards while a warmth meter fills one cell; the page turns slowly to Slowly. at night, the mascot bored, chin in hand; then Still slowly., the mascot asleep, the meter fills, turns green, tick."
+ },
+ {
+  "id": "step-four",
+  "from": 749,
+  "to": 877,
+  "what": "Four pips: Send. Three check boxes tick, the mascot jumps onto a big green send button, it clicks down and an envelope launches off the page; the mascot cups its ear."
+ },
+ {
+  "id": "reply",
+  "from": 878,
+  "to": 933,
+  "what": "A reply card slides in over the manual: Daniel Okafor, Founder, Linden, Re: quick question about onboarding, This worked. Call me?"
+ },
+ {
+  "id": "skip-manual",
+  "from": 934,
+  "to": 975,
+  "what": "As the reply card slides away, the page turns straight to the back cover, where the Mailinfra logo and the exploded unit are already waiting."
+ },
+ {
+  "id": "back-cover",
+  "from": 976,
+  "to": 1262,
+  "what": "Back cover: the Mailinfra logo over an exploded unit, its plate and three sending domain shelves floating apart; on assembled they snap into place, the dots turn green, a tick and an Arrives assembled. sticker land, the mascot cheers; it slides down as Start free, mailinfra.co underlined and Pay once it works. take the page at hero size."
+ }
+]

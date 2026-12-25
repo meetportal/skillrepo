@@ -151,6 +151,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `80-english-pixel-quest` | an envelope hero falls into spam, then tries again the right way | Jade |
 | `82-hinglish-retro-desktop` | an old computer hides the real error under Details | Pari |
 | `83-english-marble-jar` | the good jar breaks and takes every marble with it | Jade |
+| `96-english-instruction-manual` | some assembly required: a flat-pack manual for cold email, with the warning page everyone skips, the records as small parts and a warm-up that should feel boring | Brian |
 | `114-english-fable-book` | a pop-up storybook gatekeeper decides whose letters pass | Brian |
 | `124-hinglish-marble-jar` | a courtyard game of kanche: one jar breaks, many hold | Guddu |
 | `125-english-marble-jar` | two jars, same marbles, and a filter that watches how fast they land | Brian |
