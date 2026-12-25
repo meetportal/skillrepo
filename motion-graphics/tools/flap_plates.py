@@ -861,11 +861,13 @@ def travel(v, spec, point):
 
 
 def board_keys(v, spec):
-    """enough board pictures that between two of them the angle changes by less than about 5 degrees and the size by less than 22 %"""
+    """enough board pictures that between two of them the angle changes by less than about 4 degrees, the size by less than
+    22 % and the board slides by less than a sixth of the picture"""
     P = [fc.path_view(v, s) for s in np.linspace(0, 1, 40)]
     turn = sum(math.hypot(b["az"] - a["az"], b["el"] - a["el"]) for a, b in zip(P, P[1:]))
     size = sum(abs(math.log(b["across"] / a["across"])) for a, b in zip(P, P[1:]))
-    return int(np.clip(math.ceil(max(turn / 5, size / 0.22)) + 1, 3, 14))
+    slide = sum(math.hypot(b["at"][0] - a["at"][0], (b["at"][1] - a["at"][1]) * fc.PH / fc.PW) / a["across"] for a, b in zip(P, P[1:]))
+    return int(np.clip(math.ceil(max(turn / 4, size / 0.22, slide / 0.16)) + 1, 3, 16))
 
 
 def hall_keys(v, spec):
@@ -873,7 +875,7 @@ def hall_keys(v, spec):
     P = [fc.Cam(fc.path_view(v, s), B["cols"], B["rows"]) for s in np.linspace(0, 1, 40)]
     turn = sum(math.degrees(math.acos(min(1, float(a.R[2] @ b.R[2])))) for a, b in zip(P, P[1:]))
     way = sum(np.linalg.norm(b.pos - a.pos) for a, b in zip(P, P[1:])) * B["unit"]
-    return int(np.clip(math.ceil(max(turn / 2.5, way / 0.075)) + 1, 6, 30))
+    return int(np.clip(math.ceil(max(turn / 2.2, way / 0.06)) + 1, 6, 36))
 
 
 if __name__ == "__main__":

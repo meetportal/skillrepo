@@ -502,6 +502,12 @@ def railway(spec, T):
     if P.get("train", True):                     # "movers": [{"name": "train", ...}] sends it along the near track
         m = S.mover("train", P.get("train_from", (6.0, 66, 0)), P.get("train_to", (6.0, -70, 0)))
         body, band, glass = S.mat("tbody", tuple(P.get("coach", (0.030, 0.085, 0.24))), 0.3, 0, 0.1), S.mat("tband", (0.50, 0.46, 0.36), 0.35, 0, 0.1), S.emit("train window", (1.0, 0.72, 0.38), 5.5, "train")
+        head = S.emit("train head", (1.0, 0.86, 0.62), 60.0, "train")
+        m.box((0, -7.43, 2.15), (2.1, 0.05, 0.75), dark)
+        m.box((0, -7.45, 0.75), (2.5, 0.10, 0.16), S.mat("buffer", (0.45, 0.05, 0.03), 0.4))
+        for x in (-0.95, 0.95):
+            m.ball((x, -7.46, 1.25), 0.11, head, 14)
+        m.ball((0, -7.46, 2.80), 0.10, head, 14)
         for c in range(4):
             y = c * 15.5
             m.box((0, y, 1.45), (2.8, 14.8, 2.9), body)
@@ -524,8 +530,13 @@ def railway(spec, T):
     # what stands behind the tracks
     S.box((22, 30, 1.0), (0.3, 130, 3.0), S.scan("painted_plaster_wall", 3, (0.8, 0.62, 0.45)))
     leaf = S.mat("leaf", (0.055, 0.075, 0.022), 0.7)
-    for i in range(60):
-        S.ball((25 + S.rng.uniform(0, 14), S.rng.uniform(-20, 95), S.rng.uniform(2, 7)), S.rng.uniform(1.2, 3.0), leaf, 10, 0.8)
+    for i in range(26):                          # trees: a cloud of small leaf balls each, no smooth globe
+        cx, cy, cz, r = 25 + S.rng.uniform(0, 12), S.rng.uniform(-20, 95), S.rng.uniform(3.5, 7), S.rng.uniform(1.8, 3.4)
+        S.tube((cx, cy, -1), (cx, cy, cz), 0.22, dark, 8)
+        for _ in range(46):
+            d = S.rng.normal(0, 1, 3)
+            d *= r * S.rng.uniform(0.55, 1.05) / np.linalg.norm(d)
+            S.ball((cx + d[0], cy + d[1], cz + d[2] * 0.75), S.rng.uniform(0.35, 0.85), leaf, 6, 0.8)
     return S
 
 

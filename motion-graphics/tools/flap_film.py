@@ -515,7 +515,9 @@ def lookup(Zt, Zk, H, t, mx, my, wt):
                 wt[y, x] = 0.02
                 continue
             r = (zz - Zk[j, i]) / zz
-            wt[y, x] = 1.0 if r < 0.012 else max(0.03, 1 - (r - 0.012) * 40)
+            # near the border of its picture a source fades out, so no edge of it can be seen
+            e = min(max(min(min(u, ww - u), min(v, hh - v)) / (0.10 * ww), 0.02), 1.0)
+            wt[y, x] = e * e * (3 - 2 * e) * (1.0 if r < 0.012 else max(0.03, 1 - (r - 0.012) * 40)) + 1e-4
 
 
 def between_cams(a, b):
