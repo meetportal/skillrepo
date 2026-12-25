@@ -6,7 +6,7 @@ import pathlib
 
 HERE = pathlib.Path(__file__).resolve().parent
 FPS, LEN = 30, 858
-sec = lambda f: round(f / FPS, 4)  # noqa: E731
+sec = lambda f: math.floor(f / FPS * 1e6) / 1e6  # noqa: E731
 W = {"send": 23, "block": 45, "domain": 67, "tower": 82, "stack": 113, "them": 125, "slowly": 130, "and": 149, "it": 154, "holds": 159, "drop": 219, "blast": 250,
      "comes": 322, "down": 334, "spam": 383, "builds": 449, "smaller": 459, "towers": 471, "separate": 497, "warmed": 539, "inside": 572, "steady": 623, "every": 652, "day": 677,
      "start": 702, "free": 716, "url": 738, "pay": 793, "once": 803, "it2": 822, "works": 827}
@@ -85,7 +85,7 @@ def main():
         {"at": sec(183), "take": "fall", "show": 0}, {"at": sec(214), "take": "fall", "show": 0.402, "speed": 0.03}, {"at": sec(232), "show": 0.44, "speed": 0.12}, {"at": sec(250), "show": "BIG.hit"},
         {"at": sec(284), "show": {"moment": "BIG.hit", "plus": 0.17}}, {"at": sec(322), "show": "first-floor"}, {"at": sec(353), "show": 1.46},
         # the last angle steps back in time by a breath: the four letters tumble in and lie still on the word
-        {"at": sec(354), "take": "fall", "show": 1.335, "speed": 0.27}, {"at": sec(381), "show": 1.58, "speed": 0.3}, {"at": sec(405), "show": 2.0}, {"at": sec(427), "show": "rest"},
+        {"at": sec(354), "take": "fall", "show": 1.36, "speed": 0.25}, {"at": sec(381), "show": 1.58, "speed": 0.3}, {"at": sec(405), "show": 2.0}, {"at": sec(427), "show": "rest"},
         {"at": sec(428), "take": "fix", "show": 0.6, "speed": SPEED}, {"at": sec(699), "show": round(q(699), 4)},
         {"at": sec(700), "take": "offer", "show": 0.5, "speed": SPEED}, {"at": sec(787), "show": round(r(787), 4)},
         {"at": sec(788), "take": "pay", "show": 0.5, "speed": SPEED}, {"at": sec(LEN - 1), "show": round(s_(LEN - 1), 4)}]
