@@ -1,0 +1,52 @@
+# Engine ready
+
+Start signal for reels 163 to 166. Merge this branch (`claude/split-flap-next`) into yours, then `tools/flap.sh setup` once more (two new scans). Everything below was rendered and looked at. `SKILL.md` has every key; this file has state, times and limits.
+
+## Works
+
+| Feature | State |
+|---|---|
+| Colour flaps, pictures, giant words, waves, `short` drum | works, from 4 x 1 giant modules to 36 x 52 small ones |
+| Path views | push-in and pass along the flaps looked at frame by frame: no seams, no doubled edges. Orbit and crane use the same code; result noted below as soon as I have seen it |
+| Lamps as layers, `light`, a lamp group called like one of your own emitters | works on board, flaps and hall |
+| `people` | works; soft walker, case on wheels, coat |
+| `movers` (railway `train`, or your own from `S.mover`) | works, throws its shadow and reflects; no motion blur of its own, so keep it behind the board |
+| Sound with `beat`, `hits`, steps, train, rain | works, measured only |
+| Sets: new `gallery`, wet tiled railway platform with luggage and lamps, terminal with runner, ropes, cases | works |
+| `check` | also reports: one view over 40 %, no flight, cut words, small key words, dead stretches, unknown lamps, digits |
+| `text` with `font`, `theme.flap.big_font`, `rain` {amount, from, until} | added on request of reel 163 |
+
+
+## Commands
+
+```bash
+tools/flap.sh check <id>
+tools/flap.sh look <id> <view,view> <second>        # path views give beginning, middle and end
+tools/flap.sh plates <id> <view,view> draft|good    # leave the views out for all of them
+tools/flap.sh stills <id> 0,45,90-99
+tools/flap.sh film <id>
+tools/flap.sh finish <id> <name>
+```
+
+## Minutes on four cores, nothing else running
+
+| Step | Minutes |
+|---|---|
+| `look`, a still view / a path | 0.7 / 1.5 |
+| plates of a still view, draft / good | 1.5 / 5; a wall of 1900 modules 7 |
+| plates of a path of 3 s, draft / good | 5 / 10 to 14 |
+| moving hall (`movers`), per second of film, draft / good | 3.5 / 6 |
+| film | about 2 s of one core per frame: 28 s in 8 to 10 minutes |
+
+A path that was stopped goes on where it was when started again.
+
+## Changed against ENGINE-PLAN.md
+
+- `cell`, `unit`, `show`, `path`, `light`, `people`, `beat`, `hits` are as planned.
+- New: `board.bars: false` takes the bars between the rows away; do that under giant words.
+- Give a giant word a multiple of its letters as columns (SPAM on 4 or 8), then the gaps fall alike in every letter.
+- White on red under a red lamp goes pink: keep the key lamp at 0.1 to 0.2 in a red room.
+- A person needs a real aperture (`ap` 12 or more) and should not cross a word that must be read.
+
+## Fixes after this file
+

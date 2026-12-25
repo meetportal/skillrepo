@@ -56,7 +56,7 @@ tools/flap.sh finish 200-english-my-board my-name    # sound, copies, loudness, 
 
 Voice first (`motion-voice`): `studio/public/vo/<id>/vo.wav` and `words.json`. In a remote session run long steps detached and wait in the same turn. Order: plan and `check`; `look` at every view; draft plates and stills of hook, verdict, turn, payoff; good plates; film.
 
-Times on four cores, good quality: MINUTES
+Times on four cores, good quality: still view 5, path of 3 s 10 to 14, moving hall 6 per second of film, a film of 28 s 8 to 10 minutes to develop. Draft plates take a third.
 
 ## film.json
 
@@ -171,4 +171,15 @@ Large surfaces need `surface` (stains, no visible repeat), never a plain colour.
 
 ## Limits
 
-LIMITS
+- Movers have no motion blur of their own; keep them behind the board, out of focus.
+- People are flat silhouettes. They convince only out of focus and dark, in side view.
+- The board throws no moving shadow into the hall, and its reflection exists only with `floor`.
+- Lamps change strength and colour, not place. A lamp that moves must be a `beam`.
+- In a path the floor's mirror images slide a little wrongly between two hall pictures; more `hall_keys` cures it.
+- Views of a wall from very near take about 20 s for their first frame after every cut.
+- A close view with few modules shows every fault of a picture: draw PNG files at 1500 px or more.
+- Sound is measured, never heard.
+
+## Quick drafts
+
+The old drawn version still works for a storyboard in a minute: `python3 tools/new_reel.py --from split-flap`. It fakes its flips; never deliver it.
