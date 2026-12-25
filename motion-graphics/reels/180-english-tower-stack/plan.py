@@ -131,6 +131,8 @@ def main():
                      sun(537, -52, 20, 0.05, 0.9), sun(540, -52, 20, 1.5, 1.0, secs=0.6), sun(568, -30, 20, 1.1), sun(621, -88, 14, 1.15), sun(650, -88, 9, 1.1), sun(652, -40, 34, 1.2, secs=1.5), sun(700, -34, 18), sun(702, -20, 25, 1.05, secs=2.8), sun(788, -34, 24),
                      sun(800, -24, 27, 1.1, secs=2)]
     film["sound"] = {"hush": [{"at": sec(216), "secs": 0.7}], "clear_db": 8}
+    for sh in film["shots"]:                             # only the giant shakes the camera; small blocks would make a gliding camera stutter
+        sh.setdefault("shake", 0)
     (HERE / "film.json").write_text(json.dumps(film, indent=1))
 
 

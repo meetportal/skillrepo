@@ -1878,28 +1878,33 @@
    "from": 0,
    "view": "first",
    "what": "every send is a block",
-   "push": 0.05
+   "push": 0.05,
+   "shake": 0
   },
   {
    "from": 1.933333,
    "view": "down",
-   "what": "on your domain's tower"
+   "what": "on your domain's tower",
+   "shake": 0
   },
   {
    "from": 3.533333,
    "view": "climb",
-   "what": "stack them slowly"
+   "what": "stack them slowly",
+   "shake": 0
   },
   {
    "from": 6.1,
    "view": "shadow",
-   "what": "its shadow first"
+   "what": "its shadow first",
+   "shake": 0
   },
   {
    "from": 7.133333,
    "view": "under",
    "what": "drop one giant",
-   "hand": 0.3
+   "hand": 0.3,
+   "shake": 0
   },
   {
    "from": 8.233333,
@@ -1923,30 +1928,35 @@
    "from": 11.8,
    "view": "rubble",
    "what": "spam",
-   "push": 0.05
+   "push": 0.05,
+   "shake": 0
   },
   {
    "from": 14.266666,
    "view": "careful",
    "what": "builds smaller towers",
-   "push": 0.05
+   "push": 0.05,
+   "shake": 0
   },
   {
    "from": 16.466666,
    "view": "apart",
    "what": "separate domains",
-   "orbit": -9
+   "orbit": -9,
+   "shake": 0
   },
   {
    "from": 17.9,
    "view": "warm",
-   "what": "warmed up"
+   "what": "warmed up",
+   "shake": 0
   },
   {
    "from": 18.933333,
    "view": "limit",
    "what": "inside safe limits",
-   "push": 0.07
+   "push": 0.07,
+   "shake": 0
   },
   {
    "from": 20.7,
@@ -1959,19 +1969,22 @@
    "from": 21.666666,
    "view": "day",
    "what": "every single day",
-   "orbit": 8
+   "orbit": 8,
+   "shake": 0
   },
   {
    "from": 23.333333,
    "view": "offer",
    "what": "start free",
-   "push": 0.06
+   "push": 0.06,
+   "shake": 0
   },
   {
    "from": 26.266666,
    "view": "pay",
    "what": "pay once it works",
-   "push": 0.05
+   "push": 0.05,
+   "shake": 0
   }
  ],
  "light": [
