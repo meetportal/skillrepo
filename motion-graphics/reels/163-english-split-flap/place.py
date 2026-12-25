@@ -149,7 +149,7 @@ def build(spec, tools):
         runs.inputs["Scale"].default_value, runs.inputs["Detail"].default_value, runs.inputs["Distortion"].default_value = 1.6, 6, 0.9
         L(mp.outputs[0], runs.inputs["Vector"])
         drops = nt.nodes.new("ShaderNodeTexVoronoi")
-        drops.inputs["Scale"].default_value = 17
+        drops.inputs["Scale"].default_value = 9
         L(c, drops.inputs["Vector"])
         cloud = nt.nodes.new("ShaderNodeTexNoise")
         cloud.inputs["Scale"].default_value, cloud.inputs["Detail"].default_value = 0.45, 3
@@ -168,7 +168,7 @@ def build(spec, tools):
             L(a, q.inputs[0])
             L(b, q.inputs[1])
             return q.outputs[0]
-        k = mul(mul(rng(runs.outputs[0], 0.35, 0.65, 0.45, 1.35), rng(drops.outputs["Distance"], 0.05, 0.45, 1.5, 0.8)), rng(cloud.outputs[0], 0.3, 0.7, 0.45, 1.4))
+        k = mul(mul(rng(runs.outputs[0], 0.35, 0.65, 0.78, 1.18), rng(drops.outputs["Distance"], 0.10, 0.42, 2.1, 0.8)), rng(cloud.outputs[0], 0.3, 0.7, 0.30, 1.6))
         q = nt.nodes.new("ShaderNodeMath")
         q.operation = "MULTIPLY"
         q.inputs[1].default_value = power

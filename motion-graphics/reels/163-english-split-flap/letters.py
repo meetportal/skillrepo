@@ -67,7 +67,8 @@ def word(name, text, cols, rows, cap, ink, wide=0.90):
 WHITE, CREAM, DARK, AMBER, GREEN = (.78, .77, .72), (.78, .74, .64), (.012, .011, .010), (.66, .29, .012), None
 word("domain-red", "DOMAIN", 8, 6, 2.75, CREAM)
 word("domain-own", "DOMAIN", 8, 3, 2.55, DARK)
-word("address", "MAILINFRA.CO", 8, 2, 1.70, WHITE, 0.88)
+word("suspect", "SUSPECT", 8, 3, 2.55, WHITE)
+word("address", "MAILINFRA.CO", 8, 2, 1.70, AMBER, 0.88)
 word("list", "LIST", 8, 3, 2.55, WHITE)
 word("copy", "COPY", 8, 3, 2.55, WHITE)
 word("replies", "REPLIES", 8, 3, 2.55, WHITE)

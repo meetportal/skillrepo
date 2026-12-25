@@ -4,19 +4,21 @@ W = lambda i, plus=0.0, **k: {"word": i, **({"plus": plus} if plus else {}), **k
 _w = json.loads((pathlib.Path(__file__).resolve().parents[2] / "studio/public/vo/163-english-split-flap/words.json").read_text())
 T = lambda i, plus=0.0: round(_w[i]["start"] + 0.3 + plus, 3)
 LG = {"font": "league-gothic-400"}
-def big(at, word, area, **k): return {"at": at, "big": word, "area": area, "size": 0.86, **LG, **k}
+def big(at, word, area, sz=0.86, **k): return {"at": at, "big": word, "area": area, "size": sz, **LG, **k}
 def pic(at, name, area, paper=None, **k):
     """a word printed by letters.py"""
     return {"at": at, "picture": name, "area": area, **({"paper": paper} if paper else {}), **k}
 AMB, GRN, RED = "amber", "green", "red"
+TEAL = [0.02, 0.115, 0.125]
 top, low, full = [0, 0, 8, 3], [0, 3, 8, 3], [0, 0, 8, 6]
 show = [
-    big(0, "NO", [0, 0, 3, 3], how="set"), pic(0, "reply-night", low, how="set"),
+    big(0, "NO", [0, 0, 4, 3], how="set"), {"at": 0, "picture": "envelope", "area": [4, 0, 4, 3], "how": "set", "colours": {"line": "grey", "shade": "grey"}}, pic(0, "reply-night", low, how="set"),
     {"at": T(4), "fill": "black", "area": low, "how": "set"}, pic(T(4), "replies", top, how="set"),
     big(T(9, -.50), "STOPPE", [0, 3, 6, 3], wave="left", spread=0.75, flips=4, size=0.80),
     big(W(9, -.05), "D", [6, 3, 1, 3], size=0.80, flips=3, spread=0.05, wave="bottom", stick={"col": 6, "row": 4, "secs": 0.62}),
-    {"at": T(13, -.3), "fill": "black", "area": low, "flips": 1, "wave": "left", "spread": 0.3},
-    pic(W(13), "copy", top, wave="left", spread=0.35, flips=4),
+    pic(W(11, -.05), "suspect", top, wave="left", spread=0.35, flips=2),
+    {"at": W(11), "fill": "black", "area": low, "flips": 1, "wave": "left", "spread": 0.3},
+    pic(W(13), "copy", top, wave="left", spread=0.28, flips=2),
     pic(W(16), "cleared", low, paper=GRN, wave="left", spread=0.42, flips=2),
     {"at": T(20, -.15), "fill": "black", "area": low, "flips": 1, "wave": "right", "spread": 0.4},
     pic(W(20), "list", top, wave="left", spread=0.35, flips=4),
@@ -31,8 +33,10 @@ for i, k in enumerate(order):
     c, r = cells[k]
     show.append({"at": round(T(32, .0) + 1.22 * (i / 15) ** 0.72, 3), "picture": "envelope", "area": [c, r, 1, 1], "flips": 2, "colours": {"back": RED, "main": "white", "shade": [0.62, 0.55, 0.42], "line": RED}})
 show += [
-    {"at": W(40, .1), "picture": "envelope", "area": [0, 0, 4, 6], "wave": "right", "spread": 0.30, "flips": 2, "colours": {"line": [0.02, 0.115, 0.125], "shade": [0.40, 0.46, 0.42], "back": [0.02, 0.115, 0.125]}},
-    {"at": W(40, .1), "picture": "envelope", "area": [4, 0, 4, 6], "wave": "left", "spread": 0.30, "flips": 2, "colours": {"line": AMB, "shade": [0.62, 0.42, 0.16], "back": AMB}},
+    big(W(40, .1), "MAIN", [0, 0, 4, 2], sz=0.70, ink="white", paper=TEAL, wave="right", spread=0.30, flips=2),
+    big(W(40, .1), "COLD", [4, 0, 4, 2], sz=0.70, ink=[.012, .011, .010], paper=AMB, wave="left", spread=0.30, flips=2),
+    {"at": W(40, .1), "picture": "envelope", "area": [0, 2, 4, 4], "wave": "right", "spread": 0.30, "flips": 2, "colours": {"line": TEAL, "shade": [0.40, 0.46, 0.42], "back": TEAL}},
+    {"at": W(40, .1), "picture": "envelope", "area": [4, 2, 4, 4], "wave": "left", "spread": 0.30, "flips": 2, "colours": {"line": AMB, "shade": [0.62, 0.42, 0.16], "back": AMB}},
     pic(W(47), "own", top, paper=AMB, wave="left", spread=0.25, flips=2),
     pic(W(48), "domain-own", low, paper=AMB, wave="left", spread=0.35, flips=3),
     {"at": W(52, -.14), "picture": "sun", "colours": {"back": [0.012, 0.075, 0.082]}, "area": full, "wave": "bottom", "spread": 0.62, "flips": 2},
@@ -47,9 +51,9 @@ show[-2:] = [pic(W(58), "start", [0, 0, 8, 4], paper=GRN, wave="left", spread=0.
              pic(W(60, .55), "address", [0, 4, 8, 2], wave="left", spread=0.5, flips=3),
              big(W(62, .05), "PAY ONCE", [0, 0, 8, 2], wave="left", spread=0.32, flips=2),
              {"at": W(62, .05), "fill": "black", "area": [0, 2, 8, 2], "spread": 0.32, "wave": "left", "flips": 1},
-             big(W(64), "IT WORKS", [0, 2, 8, 2], ink=AMB, wave="left", spread=0.28, flips=1)]
+             big(W(64), "IT WORKS", [0, 2, 8, 2], wave="left", spread=0.28, flips=1)]
 light = [
-    {"at": 0, "set": {"house": 0.02, "fill": [0.16, 0.42, 0.46], "tube": 1, "warm": 0.12, "alarm": 0, "dawn": 0, "morning": 0, "sky": 1, "desk": 1}},
+    {"at": 0, "set": {"house": 0.02, "fill": [0.28, 0.72, 0.78], "tube": 1, "warm": 0.12, "alarm": 0, "dawn": 0, "morning": 0, "sky": 1, "desk": 1}},
     {"at": W(3, -.1), "lamp": "tube", "to": 0.30, "how": "fail", "secs": 0.75},
     {"at": T(4), "set": {"warm": 0.22, "tube": 0.80}, "secs": 0.6},
     {"at": W(9, .02), "lamp": "tube", "to": 0.10, "how": "fail", "secs": 0.7},
@@ -60,7 +64,7 @@ light = [
     {"at": T(29, -.2), "lamp": "tube", "to": 0.0, "how": "fail", "secs": 0.75},
     {"at": T(29, -.15), "set": {"sky": 0.35}, "secs": 0.8},
     {"at": W(31, -.12), "set": {"alarm": 1}, "secs": 0.27},
-    {"at": W(40, -.25), "set": {"alarm": 0, "warm": 0.9, "fill": [0.16, 0.36, 0.36], "sky": 0.8, "desk": 0.8, "tube": 0.35}, "secs": 0.6},
+    {"at": W(40, -.25), "set": {"alarm": 0, "warm": 0.9, "fill": [0.28, 0.58, 0.58], "sky": 0.8, "desk": 0.8, "tube": 0.35}, "secs": 0.6},
     {"at": T(49, .1), "set": {"dawn": 0.75, "morning": 0.55, "fill": [0.55, 0.42, 0.32], "sky": 0.25, "warm": 0.45}, "secs": 2.0},
     {"at": T(54, .1), "set": {"dawn": 1.3, "morning": 0.9, "warm": 0.25}, "secs": 1.0},
     {"at": W(56, -.25), "set": {"house": 1.3, "fill": [3.0, 2.5, 1.9], "tube": 1.3, "dawn": 1.8, "sky": 0.15}, "secs": 0.5},
@@ -69,14 +73,14 @@ C = [3.5, 2.5]
 views = {
     "hook": {"at": C, "across": 10.7, "fov": 46, "az": -25, "el": -13, "ap": 10, "px": [548, 800]},
     "rake": {"at": [3.3, 2.5], "across": 7.6, "fov": 36, "az": -48, "el": -8, "ap": 13, "px": [540, 790], "focus": [6, 4]},
-    "hall": {"at": [3.5, 2.2], "across": 23, "fov": 50, "az": -12, "el": -6, "ap": 10, "px": [540, 760]},
-    "right": {"at": C, "across": 9.4, "fov": 38, "az": 27, "el": -7, "ap": 13, "px": [540, 780]},
+    "hall": {"at": [3.5, 2.2], "across": 24, "fov": 50, "az": -12, "el": -6, "ap": 10, "px": [540, 720]},
+    "right": {"at": C, "across": 9.4, "fov": 38, "az": 27, "el": -7, "ap": 13, "px": [540, 860]},
     "above": {"at": C, "across": 14.0, "fov": 52, "az": -24, "el": 24, "ap": 11, "px": [540, 640]},
     "under": {"at": C, "across": 11.2, "fov": 54, "az": 14, "el": -34, "ap": 12, "px": [540, 800]},
     "move": {"path": [{"at": [3.5, 2.5], "across": 12.0, "az": 57, "el": -15, "px": [540, 770]}, {"at": C, "across": 11.6, "az": 25, "el": -10, "px": [540, 785], "s": 0.5}, {"at": C, "across": 9.3, "az": -5, "el": -6, "px": [540, 790]}],
              "fov": 46, "ap": 11, "ease": "soft", "bake": 0.9},
     "tilt": {"at": [3.6, 2.5], "across": 10.7, "fov": 50, "az": -33, "el": -19, "roll": 6, "ap": 13, "px": [540, 800]},
-    "read": {"at": C, "across": 9.2, "fov": 34, "az": 8, "el": -8, "ap": 13, "px": [540, 790]},
+    "read": {"at": C, "across": 9.4, "fov": 40, "az": 5, "el": -13, "ap": 11, "px": [540, 930]},
     "rakeR": {"at": [3.7, 2.5], "across": 8.4, "fov": 36, "az": 44, "el": -9, "ap": 13, "px": [540, 790], "focus": [2, 3]},
     "hall2": {"at": [3.5, 2.5], "across": 18, "fov": 52, "az": 24, "el": -10, "ap": 9, "px": [500, 770]},
     "macro": {"at": [5, 2.0], "across": 2.7, "fov": 30, "az": 34, "el": -15, "ap": 18, "px": [540, 800], "lights": {"morning": 0.3}},
@@ -115,7 +119,7 @@ film = {
               "room": {"hum": 0.55, "air": 1.1, "echo": 1.9, "echo_db": -17}},
     "duration": 28.0, "vo_at": 0.3, "board": {"cols": 8, "rows": 6, "title": "", "cell": "tight"},
     "show": show, "light": light, "views": views, "shots": shots,
-    "people": [{"at": T(10, -.35), "secs": 1.5, "way": "right", "near": 3.5, "who": "coat", "head": 0.55}, {"at": T(56, .0), "secs": 1.5, "way": "left", "near": 3.0, "who": "bag", "head": 0.68}, {"at": T(62, .2), "secs": 2.3, "way": "right", "near": 3.5, "who": "bag", "head": 0.70}],
+    "people": [{"at": T(10, -.5), "secs": 1.7, "way": "left", "near": 3.5, "who": "coat", "head": 0.44, "soft": 6}, {"at": T(62, .1), "secs": 2.6, "way": "right", "near": 3.5, "who": "bag", "head": 0.70, "soft": 6}],
     "dust": {"amount": 0.35}, "rain": {"amount": 0.4, "until": T(49)},
     "hits": [{"at": W(9, -.05), "kind": "low"}, {"at": T(29, -.15), "kind": "lamp"}, {"at": W(31), "kind": "low"}, {"at": W(56, -.2), "kind": "lift"}, {"at": W(56), "kind": "low"}],
     "hush": [{"at": W(31, -.24), "secs": 0.4}],
