@@ -2,14 +2,79 @@
 
 .venv/bin/python tools/desk_fire.py out/desk/frames --first 26 --last 82 --out out/desk/fire
 Copies are written to --out; the renders are not touched.
+A page that lands on the burning one gets no flame, glow or smoke: its outline on every frame comes from the reel's scene (reels/<id>/desk.py),
+where <id> is the folder above the frames, read by this same file under the Blender python (out/desk/venv).
 """
 import argparse
+import json
 import pathlib
+import subprocess
+import sys
 
-import cv2
 import numpy as np
 
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 GW = 270
+
+
+def outlines(reel_id: str, first: int, last: int) -> None:
+    """Runs under the Blender python. For every frame, the grid of every page that lies above the burning one, as picture coordinates from 0 to 1."""
+    import runpy
+    import types
+
+    import bpy
+    from bpy_extras.object_utils import world_to_camera_view
+    from mathutils import Vector
+
+    from desk_stage import reel
+
+    reel.load(reel_id)
+    found: dict[int, list] = {}
+    for start, end, build in runpy.run_path(str(reel.home / "desk.py"))["BEATS"].values():
+        if not start <= first < end:
+            continue
+        st = build(types.SimpleNamespace(size=1080, samples=1))
+        under = [z for _, z, heat in st.sheets if heat]
+        over = [s for s, z, heat in st.sheets if under and not heat and z > min(under)]
+        bpy.context.view_layer.update()
+        for f in range(first, min(last + 1, end)):
+            for g in (f - 0.1, f, f + 0.1):  # the shutter of the render, so a page in flight is covered with its blur
+                for _, e in st.each:
+                    e(g)
+                for s in over:
+                    m = next(fn for o, fn in st.movers if o == s.o)(g)
+                    if m is None:
+                        continue
+                    pts = [world_to_camera_view(st.scene, st.scene.camera, m @ Vector(v.co)) for v in s.o.data.vertices]
+                    grid = np.array([(p.x, 1 - p.y) for p in pts]).reshape(s.rows + 1, s.cols + 1, 2)
+                    found.setdefault(f, []).append(grid.round(5).tolist())
+    print("OUTLINES " + json.dumps(found))
+
+
+def covering(frames: pathlib.Path, first: int, last: int, w: int, h: int):
+    """frame -> mask, 1 where a page that landed on the fire is in the picture."""
+    reel_id = frames.resolve().parent.name
+    python = ROOT / "out/desk/venv/bin/python"
+    if not (ROOT / "reels" / reel_id / "desk.py").exists():
+        print(f"fire: no reel called {reel_id}, so no page outlines")
+        return lambda f: np.zeros((h, w), np.float32)
+    run = subprocess.run([str(python), __file__, "--outlines", reel_id, str(first), str(last)], capture_output=True, text=True, check=True)
+    found = json.loads(next(line for line in run.stdout.splitlines() if line.startswith("OUTLINES "))[9:])
+    print(f"fire: a page lies over it on {len(found)} frames" + (f", from {min(map(int, found))}" if found else ""))
+
+    def mask(f: int) -> np.ndarray:
+        m = np.zeros((h, w), np.uint8)
+        for grid in found.get(str(f), []):
+            g = np.round(np.array(grid) * (w, h) * 16).astype(np.int32)  # 4 bits of sub-pixel
+            cells = np.stack([g[:-1, :-1], g[:-1, 1:], g[1:, 1:], g[1:, :-1]], 2).reshape(-1, 4, 2)
+            for c in cells:
+                cv2.fillConvexPoly(m, c, 255, cv2.LINE_8, 4)
+        if not m.any():
+            return m.astype(np.float32)
+        m = cv2.dilate(m, np.ones((5, 5), np.uint8))  # the soft edge of the rendered paper
+        return cv2.GaussianBlur(m.astype(np.float32) / 255, (0, 0), 0.8)
+
+    return mask
 
 
 def embers(img: np.ndarray) -> np.ndarray:
@@ -18,6 +83,12 @@ def embers(img: np.ndarray) -> np.ndarray:
 
 
 def main() -> None:
+    if sys.argv[1:2] == ["--outlines"]:
+        outlines(sys.argv[2], int(sys.argv[3]), int(sys.argv[4]))
+        return
+    global cv2
+    import cv2
+
     p = argparse.ArgumentParser()
     p.add_argument("frames", type=pathlib.Path)
     p.add_argument("--first", type=int, required=True)
@@ -42,13 +113,17 @@ def main() -> None:
         return cv2.remap(q, xx - u, yy - v, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT) * keep
 
     out_now, last = np.zeros((gh, GW), np.float32), clean
+    covered = covering(a.frames, a.first, a.last, w, h)
     for f in range(a.first, a.last + 1):
         img = cv2.imread(str((a.frames / f"{f:04}.png").resolve()))
         src = embers(img) * np.clip(cv2.absdiff(img, clean).max(2) / 255.0 * 5 - 0.6, 0, 1).astype(np.float32)  # ink does not change, embers do
         moved = cv2.resize(cv2.absdiff(img, last).max(2).astype(np.float32) / 255, (GW, gh), interpolation=cv2.INTER_AREA)
         out_now = np.maximum(out_now, np.clip(cv2.GaussianBlur(moved, (0, 0), GW / 25) * 12 - 1.4, 0, 1))  # a page over the flames puts them out, and its red ink is not fire
-        src *= 1 - cv2.resize(out_now, (w, h))
-        heat *= 1 - out_now
+        over = covered(f)
+        src *= (1 - cv2.resize(out_now, (w, h))) * (1 - over)
+        under = 1 - cv2.resize(over, (GW, gh), interpolation=cv2.INTER_AREA)  # what a page lies on is out: no flame, no light from it
+        heat *= (1 - out_now) * under
+        smoke *= under
         last = img
         src = cv2.resize(cv2.GaussianBlur(src, (0, 0), w / 500), (GW, gh), interpolation=cv2.INTER_AREA)
         src = np.clip(src * 5, 0, 1)
@@ -78,7 +153,10 @@ def main() -> None:
         lit = lit * (1 - np.stack([0.85, 0.5, 0.25], -1) * body[..., None]) + 0.9 * flame
         out = np.clip(lit, 0, None)
         out = np.where(out > 0.7, 0.7 + 0.3 * (1 - np.exp(-(out - 0.7) / 0.3)), out) ** (1 / 2.2)
-        cv2.imwrite(str(a.out / f"{f:04}.png"), (np.clip(out, 0, 1) * 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 2])
+        out = (np.clip(out, 0, 1) * 255).astype(np.uint8)
+        if over.any():  # the page on top keeps its own picture, also where flame or glow from beside it would reach
+            out = np.round(out * (1 - over[..., None]) + img * over[..., None]).astype(np.uint8)
+        cv2.imwrite(str(a.out / f"{f:04}.png"), out, [cv2.IMWRITE_PNG_COMPRESSION, 2])
     print(f"fire on {a.last - a.first + 1} frames")
 
 
