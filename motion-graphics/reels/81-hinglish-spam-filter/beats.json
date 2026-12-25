@@ -1,0 +1,230 @@
+{
+ "end_len": 150,
+ "shots": [
+  {
+   "id": "1_hello",
+   "frame": 0
+  },
+  {
+   "id": "2_flood",
+   "frame": 181
+  },
+  {
+   "id": "3_verdict",
+   "frame": 280
+  },
+  {
+   "id": "4_domains",
+   "frame": 475
+  },
+  {
+   "id": "5_go",
+   "frame": 610
+  },
+  {
+   "id": "6_setup",
+   "frame": 674
+  },
+  {
+   "id": "end",
+   "frame": 732
+  }
+ ],
+ "cues": [
+  {
+   "frame": 106,
+   "name": "07-rustle",
+   "db": -25
+  },
+  {
+   "frame": 115,
+   "name": "13-slap",
+   "db": -17
+  },
+  {
+   "frame": 181,
+   "name": "07-rustle",
+   "db": -25
+  },
+  {
+   "frame": 190,
+   "name": "13-slap",
+   "db": -17
+  },
+  {
+   "frame": 234,
+   "name": "13-slap",
+   "db": -21
+  },
+  {
+   "frame": 239,
+   "name": "07-slap",
+   "db": -23
+  },
+  {
+   "frame": 244,
+   "name": "06-slide",
+   "db": -21
+  },
+  {
+   "frame": 249,
+   "name": "13-slap",
+   "db": -23
+  },
+  {
+   "frame": 254,
+   "name": "07-slap",
+   "db": -21
+  },
+  {
+   "frame": 259,
+   "name": "06-slide",
+   "db": -23
+  },
+  {
+   "frame": 264,
+   "name": "13-slap",
+   "db": -21
+  },
+  {
+   "frame": 269,
+   "name": "07-slap",
+   "db": -23
+  },
+  {
+   "frame": 274,
+   "name": "06-slide",
+   "db": -21
+  },
+  {
+   "frame": 279,
+   "name": "13-slap",
+   "db": -23
+  },
+  {
+   "frame": 280,
+   "name": "07-rustle",
+   "db": -25
+  },
+  {
+   "frame": 287,
+   "name": "13-slap",
+   "db": -17
+  },
+  {
+   "frame": 294,
+   "name": "06-stamp",
+   "db": -11
+  },
+  {
+   "frame": 387,
+   "name": "07-rustle",
+   "db": -25
+  },
+  {
+   "frame": 396,
+   "name": "07-slap",
+   "db": -17
+  },
+  {
+   "frame": 426,
+   "name": "06-stamp",
+   "db": -11
+  },
+  {
+   "frame": 449,
+   "name": "07-rustle",
+   "db": -25
+  },
+  {
+   "frame": 458,
+   "name": "13-slap",
+   "db": -17
+  },
+  {
+   "frame": 489,
+   "name": "06-slide",
+   "db": -21
+  },
+  {
+   "frame": 500,
+   "name": "06-slide",
+   "db": -21
+  },
+  {
+   "frame": 510,
+   "name": "07-rustle",
+   "db": -25
+  },
+  {
+   "frame": 511,
+   "name": "06-slide",
+   "db": -21
+  },
+  {
+   "frame": 519,
+   "name": "13-slap",
+   "db": -17
+  },
+  {
+   "frame": 558,
+   "name": "07-rustle",
+   "db": -25
+  },
+  {
+   "frame": 567,
+   "name": "07-slap",
+   "db": -17
+  },
+  {
+   "frame": 610,
+   "name": "07-rustle",
+   "db": -25
+  },
+  {
+   "frame": 617,
+   "name": "13-slap",
+   "db": -17
+  },
+  {
+   "frame": 630,
+   "name": "06-stamp",
+   "db": -11
+  },
+  {
+   "frame": 666,
+   "name": "07-sheet",
+   "db": -15
+  },
+  {
+   "frame": 674,
+   "name": "07-rustle",
+   "db": -25
+  },
+  {
+   "frame": 683,
+   "name": "13-slap",
+   "db": -17
+  },
+  {
+   "frame": 732,
+   "name": "07-rustle",
+   "db": -25
+  },
+  {
+   "frame": 741,
+   "name": "13-slap",
+   "db": -17
+  },
+  {
+   "frame": 773,
+   "name": "07-rustle",
+   "db": -25
+  },
+  {
+   "frame": 782,
+   "name": "07-slap",
+   "db": -17
+  }
+ ]
+}

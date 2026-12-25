@@ -1,0 +1,186 @@
+{
+ "end_len": 162,
+ "shots": [
+  {
+   "id": "1_gym",
+   "frame": 0
+  },
+  {
+   "id": "2_burnt",
+   "frame": 127
+  },
+  {
+   "id": "3_little",
+   "frame": 323
+  },
+  {
+   "id": "4_ticks",
+   "frame": 444
+  },
+  {
+   "id": "5_inbox",
+   "frame": 584
+  },
+  {
+   "id": "end",
+   "frame": 726
+  }
+ ],
+ "cues": [
+  {
+   "frame": 102,
+   "name": "07-rustle",
+   "db": -25
+  },
+  {
+   "frame": 110,
+   "name": "13-slap",
+   "db": -17
+  },
+  {
+   "frame": 127,
+   "name": "07-rustle",
+   "db": -25
+  },
+  {
+   "frame": 136,
+   "name": "13-slap",
+   "db": -17
+  },
+  {
+   "frame": 213,
+   "name": "07-fire",
+   "db": -13
+  },
+  {
+   "frame": 271,
+   "name": "07-rustle",
+   "db": -25
+  },
+  {
+   "frame": 280,
+   "name": "07-slap",
+   "db": -17
+  },
+  {
+   "frame": 323,
+   "name": "07-rustle",
+   "db": -25
+  },
+  {
+   "frame": 332,
+   "name": "13-slap",
+   "db": -17
+  },
+  {
+   "frame": 365,
+   "name": "07-rustle",
+   "db": -25
+  },
+  {
+   "frame": 374,
+   "name": "07-slap",
+   "db": -17
+  },
+  {
+   "frame": 402,
+   "name": "07-rustle",
+   "db": -25
+  },
+  {
+   "frame": 411,
+   "name": "13-slap",
+   "db": -17
+  },
+  {
+   "frame": 444,
+   "name": "07-rustle",
+   "db": -25
+  },
+  {
+   "frame": 453,
+   "name": "13-slap",
+   "db": -17
+  },
+  {
+   "frame": 471,
+   "name": "06-pen-short",
+   "db": -17
+  },
+  {
+   "frame": 481,
+   "name": "06-pen-short",
+   "db": -17
+  },
+  {
+   "frame": 490,
+   "name": "06-pen-short",
+   "db": -17
+  },
+  {
+   "frame": 499,
+   "name": "06-pen-short",
+   "db": -17
+  },
+  {
+   "frame": 507,
+   "name": "06-pen-short",
+   "db": -17
+  },
+  {
+   "frame": 515,
+   "name": "06-pen-short",
+   "db": -17
+  },
+  {
+   "frame": 523,
+   "name": "06-pen-short",
+   "db": -17
+  },
+  {
+   "frame": 535,
+   "name": "06-pen-short",
+   "db": -18.5
+  },
+  {
+   "frame": 584,
+   "name": "07-rustle",
+   "db": -25
+  },
+  {
+   "frame": 593,
+   "name": "13-slap",
+   "db": -17
+  },
+  {
+   "frame": 643,
+   "name": "07-rustle",
+   "db": -25
+  },
+  {
+   "frame": 652,
+   "name": "07-slap",
+   "db": -17
+  },
+  {
+   "frame": 726,
+   "name": "07-rustle",
+   "db": -25
+  },
+  {
+   "frame": 735,
+   "name": "13-slap",
+   "db": -17
+  },
+  {
+   "frame": 774,
+   "name": "07-rustle",
+   "db": -25
+  },
+  {
+   "frame": 783,
+   "name": "07-slap",
+   "db": -17
+  }
+ ]
+}

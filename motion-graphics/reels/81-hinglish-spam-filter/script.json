@@ -1,0 +1,47 @@
+{
+ "title": "The spam filter introduces himself, raw print on a desk (Hinglish)",
+ "language": "hinglish",
+ "voice_id": "EYuRJHRGEiUhUtCLc33A",
+ "voice_name": "Guddu",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 2,
+ "lines": [
+  {
+   "text": "Namaste. Main hoon spam filter.",
+   "gap_after": 0.2
+  },
+  {
+   "text": "Sach bataun? Pehle main bhejne wale ko dekhta hoon.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Naya domain, aur itne saare emails ek saath? Spam.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "Main=मेन domain se cold email? Uske invoices bhi spam. Sorry, boss.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Ab yeh dekho. Alag sending domains. Aaram se warm-up kiye hue.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "Jao, inbox mein.",
+   "gap_after": 0.75
+  },
+  {
+   "text": "Yeh sab Mailinfra=Mail_Infra set karta hai.",
+   "gap_after": 0.12
+  },
+  {
+   "text": "Free mein start karo. Paise tab, jab kaam kare.",
+   "gap_after": 0
+  }
+ ],
+ "source": "voice of reel 74, cut with tools/voice_cut.py (voice_cut.json)"
+}
