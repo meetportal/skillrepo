@@ -283,6 +283,12 @@ def main():
     ir = hall(R.get("echo", 1.4), rng)
     echo = np.stack([signal.fftconvolve(wet[:, c], ir[:, c])[:n] for c in range(2)], 1)
     tone = room_tone(n, R, rng, spec["theme"].get("fan"))
+    if spec.get("rain"):                                 # a quiet bed of rain on a roof
+        r = spec["rain"]
+        x = np.stack([signal.sosfilt(signal.butter(2, [900, 7000], "band", fs=SR, output="sos"), rng.standard_normal(n)) for _ in range(2)], 1)
+        t = np.arange(n) / SR
+        k = np.clip((t - fc.when(spec, r.get("from", -9))) / 1.0, 0, 1) * np.clip((fc.when(spec, r.get("until", 1e6)) - t) / 1.5 + 1, 0, 1)
+        tone += x / x.std() * (db(-47) * r.get("amount", 0.5) ** 0.5 * k)[:, None]
     # the room follows the lamps: when the house goes dark its hum stops
     ts = np.arange(0, spec["duration"] + 0.1, 0.1)
     lit = np.array([float(np.mean(fc.light_at(spec, t).get("house", np.ones(3)))) for t in ts]).clip(0, 1.3)

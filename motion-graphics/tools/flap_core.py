@@ -347,7 +347,7 @@ def solve(spec: dict) -> dict:
             faces.append(f)
         return ids[f]
 
-    def letter(ch, c, ink=None, paper=None):
+    def letter(ch, c, ink=None, paper=None, font=None):
         if c in B.get("status", []):
             if ch not in STATUS:
                 raise ValueError(f'col {c}: "{ch}" is not on that drum ({STATUS})')
@@ -356,7 +356,7 @@ def solve(spec: dict) -> dict:
             raise ValueError(f'"{ch}" is not on the drum ({LETTERS})')
         if ch == " " and paper is None:
             return 0
-        return fid(("L", ch, ink, paper))
+        return fid(("L", ch, ink, paper) + ((font,) if font else ()))
 
     beat = spec.get("beat")
     for k, e in enumerate(events(spec)):
@@ -373,7 +373,7 @@ def solve(spec: dict) -> dict:
             only = e.get("only") or ([area[0], area[0] + area[2] - 1] if "area" in e else [0, cols - 1])
             c0 = len(text) - len(text.lstrip()) if text.strip() else 0
             c1 = len(text.rstrip())
-            todo = {(r, c): letter(text[c], c, ink, paper if c0 <= c < c1 or e.get("strip") else None) for c in range(only[0], only[1] + 1)}
+            todo = {(r, c): letter(text[c], c, ink, paper if c0 <= c < c1 or e.get("strip") else None, e.get("font")) for c in range(only[0], only[1] + 1)}
             label = text.strip()
         elif kind == "fill":
             f = paint(e["fill"])
