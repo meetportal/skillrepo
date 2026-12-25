@@ -11,9 +11,9 @@ W = {"send": 23, "block": 45, "domain": 67, "tower": 82, "stack": 113, "them": 1
      "comes": 322, "down": 334, "spam": 383, "builds": 449, "smaller": 459, "towers": 471, "separate": 497, "warmed": 539, "inside": 572, "steady": 623, "every": 652, "day": 677,
      "start": 702, "free": 716, "url": 738, "pay": 793, "once": 803, "it2": 822, "works": 827}
 
-TOWER = ["cube . cube . cube / cube . cube . cube", "long / long", "pillar . . pillar / pillar . . pillar", "plank / plank", "cube . cube / cube . cube", "cube . cube / cube . cube",
-         "plank / plank", "arch", "cube . cube", "plank", "pillar . pillar", "brick", "cube . cube", "plank", "cube cube", "brick", "cube", "cube"]
-BASE = [5, 2.5, 1.25]
+TOWER = ["cube . cube . cube", "long", "pillar . pillar", "plank", "cube cube cube", "plank", "cube . cube", "cube . cube", "plank", "arch", "cube . cube", "plank",
+         "cube . cube", "cube . cube", "plank", "cube cube", "cube", "cube"]      # tested: stands still, and nothing stays up when the giant hits off centre
+BASE = [5, 1.7, 1.25]
 SPEED = 0.5            # blocks are set down at half speed
 GO = 0.25              # let go this high above the place
 FALL = math.sqrt(2 * GO * 0.045 / 9.81)
@@ -33,20 +33,17 @@ def main():
     runs = [(0, 58, 0.6), (58, 106, 2.2), (106, 188, 4.0)]
     at = lambda f: next(t0 + (f - f0) * SPEED / FPS for f0, f1, t0 in runs if f0 <= f < f1)  # noqa: E731
     ev = []
-    first = names(0, TOWER[0])
-    for b, f in zip(first, (4, 5, 23, 24, 45, 46)):
+    for b, f in zip(names(0, TOWER[0]), (4, 23, 45)):
         ev.append((b, at(f)))
-    for lay, t in ((1, 1.7), (2, 1.8), (3, 1.9), (4, 2.0)):
-        ev += [(b, t) for b in names(lay, TOWER[lay])]
-    ev += [(b, at(W["domain"] + 2 * i)) for i, b in enumerate(names(5, TOWER[5])[:2])]
-    ev += [(b, at(W["tower"] + 2 * i)) for i, b in enumerate(names(5, TOWER[5])[2:])]
-    ev += [(b, at(96 + i)) for i, b in enumerate(names(6, TOWER[6]))]
-    for lay, f in ((7, None), (8, W["stack"]), (9, W["them"]), (10, W["slowly"]), (11, 137), (12, 143), (13, W["and"]), (14, W["it"]), (15, W["holds"]), (16, 167), (17, 177)):
-        ev += [(b, 3.7 if f is None else at(f + i)) for i, b in enumerate(names(lay, TOWER[lay]))]
+    for lay, t in ((1, 1.7), (2, 1.8), (3, 1.9), (4, 2.0), (8, 3.6), (5, None), (6, None), (7, None)):
+        f = {5: W["domain"], 6: W["tower"], 7: 95}.get(lay)
+        ev += [(b, at(f + 2 * i) if t is None else t) for i, b in enumerate(names(lay, TOWER[lay]))]
+    for lay, f in ((9, W["stack"]), (10, W["them"]), (11, W["slowly"]), (12, 137), (13, 143), (14, W["and"]), (15, W["it"]), (16, W["holds"]), (17, 172)):
+        ev += [(b, at(f + 2 * i)) for i, b in enumerate(names(lay, TOWER[lay]))]
     build = {"secs": 5.6, "stacks": [{"name": "tower", "at": [0, 0], "turn": 4, "mess": 0.35, "on": "BASE", "layers": TOWER}],
              "blocks": [{"id": "BASE", "shape": "cube", "size": BASE, "at": [0, 0], "colour": "blue"}], "events": [lower(b, t) for b, t in ev], "seeds": 12}
     # take two: the same tower, the giant block, the fall
-    fall = {"secs": 5, "stacks": build["stacks"], "blocks": build["blocks"] + [{"id": "BIG", "shape": "cube", "size": 3.2, "over": "tower", "colour": "red", "turn": 9}],
+    fall = {"secs": 5, "stacks": build["stacks"], "blocks": build["blocks"] + [{"id": "BIG", "shape": "cube", "size": 3.2, "over": "tower", "off": [0.8, 0.5], "colour": "red", "turn": 9}],
             "events": [{"t": 0.6, "do": "drop", "block": "BIG", "height": 5}], "seeds": 80}
     # take three: three small towers, each on its own foundation
     small = ["cube . cube", "plank", "pillar . pillar", "plank", "brick", "roof"]

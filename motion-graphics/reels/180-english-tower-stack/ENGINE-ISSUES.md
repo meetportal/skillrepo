@@ -8,3 +8,4 @@
 6. **About thirty such events in one take**, on a tower of 17 layers, while it stays up.
 7. **One block of any size as a foundation**: `{"shape": "cube", "size": [5, 1.6, 1.2]}` under a stack, i.e. stacks need a base height or `"on": "BASE"`.
 8. **Word on given blocks that have a gap** ("IT WORKS" on seven cubes) and small letters with a dot on one long block ("mailinfra.co", 12 signs, on a block of 9 x 1.2 x 1.5 u).
+9. **"It all comes down" must be true.** Tested in Bullet (10x scale): a block dropped on the middle of the tower takes only the upper half with it, 8 to 24 of 39 blocks stay standing. Hit 0.8 u off centre on a one-deep tower of 29 blocks, 0 to 3 stay up and 17 of 20 cubes end flat on the floor. So: `"off": [x, y]` next to `over`, a `"mass"` factor for a block, and "no block still standing at its place" as a measured rule of the seed search.

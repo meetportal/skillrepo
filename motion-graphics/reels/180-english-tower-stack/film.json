@@ -24,22 +24,22 @@
      "mess": 0.35,
      "on": "BASE",
      "layers": [
-      "cube . cube . cube / cube . cube . cube",
-      "long / long",
-      "pillar . . pillar / pillar . . pillar",
-      "plank / plank",
-      "cube . cube / cube . cube",
-      "cube . cube / cube . cube",
-      "plank / plank",
+      "cube . cube . cube",
+      "long",
+      "pillar . pillar",
+      "plank",
+      "cube cube cube",
+      "plank",
+      "cube . cube",
+      "cube . cube",
+      "plank",
       "arch",
       "cube . cube",
       "plank",
-      "pillar . pillar",
-      "brick",
+      "cube . cube",
       "cube . cube",
       "plank",
       "cube cube",
-      "brick",
       "cube",
       "cube"
      ]
@@ -51,7 +51,7 @@
      "shape": "cube",
      "size": [
       5,
-      2.5,
+      1.7,
       1.25
      ],
      "at": [
@@ -71,7 +71,7 @@
      "height": 0.25
     },
     {
-     "t": 0.2154,
+     "t": 0.5154,
      "do": "lower",
      "block": "tower.0.1",
      "from": 9,
@@ -79,33 +79,9 @@
      "height": 0.25
     },
     {
-     "t": 0.5154,
-     "do": "lower",
-     "block": "tower.0.2",
-     "from": 9,
-     "secs": 0.42,
-     "height": 0.25
-    },
-    {
-     "t": 0.5321,
-     "do": "lower",
-     "block": "tower.0.3",
-     "from": 9,
-     "secs": 0.42,
-     "height": 0.25
-    },
-    {
      "t": 0.8821,
      "do": "lower",
-     "block": "tower.0.4",
-     "from": 9,
-     "secs": 0.42,
-     "height": 0.25
-    },
-    {
-     "t": 0.8988,
-     "do": "lower",
-     "block": "tower.0.5",
+     "block": "tower.0.2",
      "from": 9,
      "secs": 0.42,
      "height": 0.25
@@ -114,14 +90,6 @@
      "t": 1.2321,
      "do": "lower",
      "block": "tower.1.0",
-     "from": 9,
-     "secs": 0.42,
-     "height": 0.25
-    },
-    {
-     "t": 1.2321,
-     "do": "lower",
-     "block": "tower.1.1",
      "from": 9,
      "secs": 0.42,
      "height": 0.25
@@ -143,33 +111,9 @@
      "height": 0.25
     },
     {
-     "t": 1.3321,
-     "do": "lower",
-     "block": "tower.2.2",
-     "from": 9,
-     "secs": 0.42,
-     "height": 0.25
-    },
-    {
-     "t": 1.3321,
-     "do": "lower",
-     "block": "tower.2.3",
-     "from": 9,
-     "secs": 0.42,
-     "height": 0.25
-    },
-    {
      "t": 1.4321,
      "do": "lower",
      "block": "tower.3.0",
-     "from": 9,
-     "secs": 0.42,
-     "height": 0.25
-    },
-    {
-     "t": 1.4321,
-     "do": "lower",
-     "block": "tower.3.1",
      "from": 9,
      "secs": 0.42,
      "height": 0.25
@@ -199,9 +143,9 @@
      "height": 0.25
     },
     {
-     "t": 1.5321,
+     "t": 3.1321,
      "do": "lower",
-     "block": "tower.4.3",
+     "block": "tower.8.0",
      "from": 9,
      "secs": 0.42,
      "height": 0.25
@@ -215,31 +159,7 @@
      "height": 0.25
     },
     {
-     "t": 1.9154,
-     "do": "lower",
-     "block": "tower.5.1",
-     "from": 9,
-     "secs": 0.42,
-     "height": 0.25
-    },
-    {
      "t": 2.1321,
-     "do": "lower",
-     "block": "tower.5.2",
-     "from": 9,
-     "secs": 0.42,
-     "height": 0.25
-    },
-    {
-     "t": 2.1654,
-     "do": "lower",
-     "block": "tower.5.3",
-     "from": 9,
-     "secs": 0.42,
-     "height": 0.25
-    },
-    {
-     "t": 2.3654,
      "do": "lower",
      "block": "tower.6.0",
      "from": 9,
@@ -247,7 +167,7 @@
      "height": 0.25
     },
     {
-     "t": 2.3821,
+     "t": 2.1654,
      "do": "lower",
      "block": "tower.6.1",
      "from": 9,
@@ -255,7 +175,7 @@
      "height": 0.25
     },
     {
-     "t": 3.2321,
+     "t": 2.3488,
      "do": "lower",
      "block": "tower.7.0",
      "from": 9,
@@ -263,23 +183,15 @@
      "height": 0.25
     },
     {
+     "t": 2.3821,
+     "do": "lower",
+     "block": "tower.7.1",
+     "from": 9,
+     "secs": 0.42,
+     "height": 0.25
+    },
+    {
      "t": 3.6488,
-     "do": "lower",
-     "block": "tower.8.0",
-     "from": 9,
-     "secs": 0.42,
-     "height": 0.25
-    },
-    {
-     "t": 3.6654,
-     "do": "lower",
-     "block": "tower.8.1",
-     "from": 9,
-     "secs": 0.42,
-     "height": 0.25
-    },
-    {
-     "t": 3.8488,
      "do": "lower",
      "block": "tower.9.0",
      "from": 9,
@@ -287,7 +199,7 @@
      "height": 0.25
     },
     {
-     "t": 3.9321,
+     "t": 3.8488,
      "do": "lower",
      "block": "tower.10.0",
      "from": 9,
@@ -295,7 +207,7 @@
      "height": 0.25
     },
     {
-     "t": 3.9488,
+     "t": 3.8821,
      "do": "lower",
      "block": "tower.10.1",
      "from": 9,
@@ -303,7 +215,7 @@
      "height": 0.25
     },
     {
-     "t": 4.0488,
+     "t": 3.9321,
      "do": "lower",
      "block": "tower.11.0",
      "from": 9,
@@ -311,7 +223,7 @@
      "height": 0.25
     },
     {
-     "t": 4.1488,
+     "t": 4.0488,
      "do": "lower",
      "block": "tower.12.0",
      "from": 9,
@@ -319,7 +231,7 @@
      "height": 0.25
     },
     {
-     "t": 4.1654,
+     "t": 4.0821,
      "do": "lower",
      "block": "tower.12.1",
      "from": 9,
@@ -327,7 +239,7 @@
      "height": 0.25
     },
     {
-     "t": 4.2488,
+     "t": 4.1488,
      "do": "lower",
      "block": "tower.13.0",
      "from": 9,
@@ -335,7 +247,15 @@
      "height": 0.25
     },
     {
-     "t": 4.3321,
+     "t": 4.1821,
+     "do": "lower",
+     "block": "tower.13.1",
+     "from": 9,
+     "secs": 0.42,
+     "height": 0.25
+    },
+    {
+     "t": 4.2488,
      "do": "lower",
      "block": "tower.14.0",
      "from": 9,
@@ -343,15 +263,7 @@
      "height": 0.25
     },
     {
-     "t": 4.3488,
-     "do": "lower",
-     "block": "tower.14.1",
-     "from": 9,
-     "secs": 0.42,
-     "height": 0.25
-    },
-    {
-     "t": 4.4154,
+     "t": 4.3321,
      "do": "lower",
      "block": "tower.15.0",
      "from": 9,
@@ -359,7 +271,15 @@
      "height": 0.25
     },
     {
-     "t": 4.5488,
+     "t": 4.3654,
+     "do": "lower",
+     "block": "tower.15.1",
+     "from": 9,
+     "secs": 0.42,
+     "height": 0.25
+    },
+    {
+     "t": 4.4154,
      "do": "lower",
      "block": "tower.16.0",
      "from": 9,
@@ -367,7 +287,7 @@
      "height": 0.25
     },
     {
-     "t": 4.7154,
+     "t": 4.6321,
      "do": "lower",
      "block": "tower.17.0",
      "from": 9,
@@ -390,22 +310,22 @@
      "mess": 0.35,
      "on": "BASE",
      "layers": [
-      "cube . cube . cube / cube . cube . cube",
-      "long / long",
-      "pillar . . pillar / pillar . . pillar",
-      "plank / plank",
-      "cube . cube / cube . cube",
-      "cube . cube / cube . cube",
-      "plank / plank",
+      "cube . cube . cube",
+      "long",
+      "pillar . pillar",
+      "plank",
+      "cube cube cube",
+      "plank",
+      "cube . cube",
+      "cube . cube",
+      "plank",
       "arch",
       "cube . cube",
       "plank",
-      "pillar . pillar",
-      "brick",
+      "cube . cube",
       "cube . cube",
       "plank",
       "cube cube",
-      "brick",
       "cube",
       "cube"
      ]
@@ -417,7 +337,7 @@
      "shape": "cube",
      "size": [
       5,
-      2.5,
+      1.7,
       1.25
      ],
      "at": [
@@ -431,6 +351,10 @@
      "shape": "cube",
      "size": 3.2,
      "over": "tower",
+     "off": [
+      0.8,
+      0.5
+     ],
      "colour": "red",
      "turn": 9
     }
