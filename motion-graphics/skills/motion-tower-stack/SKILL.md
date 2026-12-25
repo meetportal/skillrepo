@@ -204,7 +204,7 @@ One synthesised wooden knock per contact: size sets the pitch, force the level, 
 - Changing blocks, events, seeds count or the solver changes the fall. Fix `seed` once the film is approved.
 - At 218 u/s2 the solver's default contacts are too soft: blocks sank a quarter of a cube into each other. `contact_natural_frequency` 150 in `tower_sim.mjs` cures it; `check` measures it (over 0.05 u).
 - Luck needs cubes: with fewer than 14 on the floor a word of four is rare. Raise cubes first, then `seeds`.
-- Blender's persistent data keeps the shading of the first frame on objects that turn, unless their mesh is used twice. The engine gives every block a hidden twin; do the same for things you turn yourself in `place.py`.
+- Blender's persistent data is off on purpose: with motion blur it let single blocks flash black in every fourth frame, and it kept old shading on blocks that had turned. It saves no time here. `film` names every frame with a dead black patch.
 - No hand, no string, no soft things, no liquid. Blocks do not break.
 - Letters are only painted on cubes automatically. Long words go on one long block.
 - `set` passes through other blocks on its way; send it over them (it lifts by itself) and look.

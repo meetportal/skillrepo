@@ -13,7 +13,7 @@ import OpenEXR
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import tower_core as tc  # noqa: E402
 
-LOOK = {"exposure": 0.0, "contrast": 1.0, "saturation": 1.06, "white": [1.0, 1.0, 1.0], "bloom": 0.05, "vignette": 0.22, "grain": 0.012, "black": 0.012}
+LOOK = {"exposure": 0.0, "contrast": 1.0, "saturation": 1.06, "white": [1.0, 1.0, 1.0], "bloom": 0.05, "vignette": 0.22, "grain": 0.010, "black": 0.012}
 
 
 def read(p):

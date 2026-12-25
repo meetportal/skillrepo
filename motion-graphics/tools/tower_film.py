@@ -234,10 +234,6 @@ def build(film, frames, size, samples, threads):
         sc.collection.objects.link(o)
         o.rotation_mode = "QUATERNION"
         ob[key] = o
-        # a twin far below the floor: a mesh used twice is not baked into the world, or persistent data would keep the shading of the first frame when a block turns
-        t = bpy.data.objects.new("twin " + o.name, o.data)
-        t.location = (0, 0, -60)
-        sc.collection.objects.link(t)
     # ---- everything that moves, three moments a frame
     subs = np.array([-SHUTTER / 2, 0, SHUTTER / 2])
     X = (np.array(frames)[:, None] + subs).ravel()
@@ -306,7 +302,7 @@ def build(film, frames, size, samples, threads):
     r.resolution_x, r.resolution_y, r.resolution_percentage = size, round(size * 16 / 9 / 2) * 2, 100
     r.fps = tc.FPS
     r.use_motion_blur, r.motion_blur_shutter, r.motion_blur_position = True, SHUTTER, "CENTER"
-    r.use_persistent_data = True
+    r.use_persistent_data = False                       # with motion blur it lets single blocks flash black now and then
     r.image_settings.file_format, r.image_settings.color_mode, r.image_settings.color_depth, r.image_settings.exr_codec = "OPEN_EXR", "RGB", "16", "DWAA"
     r.use_compositing = r.use_sequencer = False
     if threads:
@@ -353,6 +349,7 @@ def main():
     import bpy
     if a.save:
         bpy.ops.wm.save_as_mainfile(filepath=str(pathlib.Path(a.save).resolve()))
+    import tower_grade
     t0 = time.time()
     for i, f in enumerate(todo):
         sc.frame_set(f)
@@ -361,6 +358,9 @@ def main():
         sc.render.filepath = str(tmp)
         t, c0 = time.time(), sum(os.times()[:2])
         bpy.ops.render.render(write_still=True)
+        dead = int((tower_grade.read(tmp).max(-1) < 1e-5).sum())
+        if dead > 0.0002 * a.size * a.size:
+            print(f"! frame {f}: {dead} pixels are perfectly black; look at it", flush=True)
         tmp.rename(out / f"{f:05}.exr")
         print(f"@ frame {f}  {time.time() - t:.1f} s ({sum(os.times()[:2]) - c0:.0f} of one core)   {i + 1}/{len(todo)}, {(time.time() - t0) / (i + 1) * (len(todo) - i - 1) / 60:.0f} min to go", flush=True)
 
