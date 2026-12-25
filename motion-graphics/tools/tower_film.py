@@ -14,7 +14,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import tower_blocks as tb  # noqa: E402
 import tower_core as tc  # noqa: E402
 
-SHUTTER = 0.5
+SHUTTER = 0.4
 
 
 def frames_of(text, n):
@@ -235,7 +235,8 @@ def build(film, frames, size, samples, threads):
         o.rotation_mode = "QUATERNION"
         ob[key] = o
     # ---- everything that moves, three moments a frame
-    subs = np.array([-SHUTTER / 2, 0, SHUTTER / 2])
+    shutter = film.spec.get("shutter", SHUTTER)
+    subs = np.array([-shutter / 2, 0, shutter / 2])
     X = (np.array(frames)[:, None] + subs).ravel()
     keys = list(B)
     where = {k: i for i, k in enumerate(keys)}
@@ -301,7 +302,7 @@ def build(film, frames, size, samples, threads):
     r.engine = "CYCLES"
     r.resolution_x, r.resolution_y, r.resolution_percentage = size, round(size * 16 / 9 / 2) * 2, 100
     r.fps = tc.FPS
-    r.use_motion_blur, r.motion_blur_shutter, r.motion_blur_position = True, SHUTTER, "CENTER"
+    r.use_motion_blur, r.motion_blur_shutter, r.motion_blur_position = True, shutter, "CENTER"
     r.use_persistent_data = False                       # with motion blur it lets single blocks flash black now and then
     r.image_settings.file_format, r.image_settings.color_mode, r.image_settings.color_depth, r.image_settings.exr_codec = "OPEN_EXR", "RGB", "16", "DWAA"
     r.use_compositing = r.use_sequencer = False

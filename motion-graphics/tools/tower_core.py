@@ -354,7 +354,7 @@ class Film:
             c["el"] += hand * 0.35 * n("b", 0.19)
             c["roll"] += hand * 0.35 * n("c", 0.17)
             c["px"] = c["px"] + hand * np.array([7 * n("d", 0.31), 7 * n("e", 0.27)])
-            k = s.get("shake", 0.6)
+            k = s.get("shake", 0.4)
             if k:
                 c["px"] = c["px"] + k * self.shake(t, c["across"])
         return Cam(c)
@@ -368,22 +368,28 @@ class Film:
             if not len(ts):
                 continue
             tk = self.take(r["take"])
-            S = np.array([self.at(t, r)[1] for t in ts])
+            S, V = np.array([self.at(t, r)[1:] for t in ts]).T
             for t, a, b, dv, *p in tk.hits:
                 e = dv * dv * float(np.prod(tk.size[int(b)]))
                 if e < 60 or a >= 0 and e < 200:
                     continue
                 for i in np.nonzero((S[:-1] - t) * (S[1:] - t) < 0)[0]:
-                    out.append((ts[i], min(1.0, (e / 2500) ** 0.5), h01(b, t)))
-        return sorted(out)
+                    out.append((ts[i], min(1.0, (e / 2500) ** 0.5), h01(b, t), min(1.0, max(0.15, abs(V[i])))))
+        # a floor carries one tremble, not forty: of hits close together the strongest counts
+        out.sort(key=lambda x: -x[1])
+        keep = []
+        for h in out:
+            if all(abs(h[0] - k[0]) > 0.28 for k in keep):
+                keep.append(h)
+        return sorted(keep)
 
     def shake(self, t, across):
         d = np.zeros(2)
-        for t0, g, r in self._bumps:
-            if t0 > t or t - t0 > 0.5:
+        for t0, g, r, v in self._bumps:
+            x = (t - t0) * v ** 0.75                              # in slow motion the tremble is slow too
+            if x < 0 or x > 0.6:
                 continue
-            x = t - t0
-            k = g * math.exp(-x * 9) * min(1, x * 45)
+            k = g * v ** 0.35 * math.exp(-x * 9) * min(1, x * 30)
             d += k * np.array([math.sin(2 * math.pi * 7.3 * x + r * 6), 1.5 * math.cos(2 * math.pi * 8.9 * x + r)])
         m = np.hypot(*d)
         return d / max(1.0, m) * 13 * min(1.6, (10 / across) ** 0.5)

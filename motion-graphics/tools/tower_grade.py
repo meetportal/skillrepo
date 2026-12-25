@@ -162,7 +162,7 @@ def main():
     have = [int(p.stem) for p in files]
     step = have[1] - have[0] if len(have) > 1 else 1
     missing = [f for f in range(0, film.frames, step) if f not in set(have)]
-    if missing:
+    if missing and not a.frames:
         raise SystemExit(f"{len(missing)} frames are missing, the first is {missing[0]}: run tools/tower.sh film {a.id} again")
     h, w = read(files[0]).shape[:2]
     out = pathlib.Path(a.out) if a.out else film.out / ("raw.mp4" if a.size == tc.W else f"raw{a.size}.mp4")
