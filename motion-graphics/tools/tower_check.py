@@ -127,6 +127,25 @@ def check(film):
         lo, hi = last[2].min(0) - last[1] * 0.55, last[2].max(0) + last[1] * 0.55
         say.append(f"  {p['text']}: letters {last[1]:.0f} px (largest {best[1]:.0f}), x {lo[0]:.0f} to {hi[0]:.0f}, y {lo[1]:.0f} to {hi[1]:.0f}, held {len(still) / tc.FPS:.1f} s, blur {last[3]:.1f} px, order cost {p['cost']}")
         aim = min(200, 540 / len(p["letters"]))                   # what one cube per letter allows inside the safe width
+        sun = {}
+        for e in S.get("light", []):
+            if film.when(e["at"]) <= last[0] and isinstance(e["set"].get("sun"), dict):
+                sun.update(e["set"]["sun"])
+        if "az" in sun and "el" in sun:
+            pos, q = k.pose(film.at(last[0])[1])
+            x, y = np.radians(sun["az"]), np.radians(sun["el"])
+            far = 500 * np.array([np.sin(x) * np.cos(y), -np.cos(x) * np.cos(y), np.sin(y)])
+            R, g = tc.rotm(q), np.linspace(-0.36, 0.36, 7)
+            dark = []
+            for a in p["letters"]:
+                i, f = k.index(a["block"]), a["face"]
+                mid = pos[i] + R[i] @ (tc.NORMAL[f] * k.size[i] / 2 * 1.01)
+                pts = mid + (g[:, None, None] * (R[i] @ tc.RIGHT[f]) + g[None, :, None] * (R[i] @ tc.UP[f])).reshape(-1, 3) * k.size[i][0]
+                h = float(tc.blocked(pts[None], np.array([i]), far, pos, R, k.size)[0]) if (R[i] @ tc.NORMAL[f]) @ far > 0 else 1.0
+                if h > 0.15:
+                    dark.append(f"{a['char']} {100 * h:.0f} %")
+            if 0 < len(dark) and len(dark) < len(p["letters"]) + 1:
+                bad.append(f"word {p['text']}: in the shadow of blocks at sun az {sun['az']}, el {sun['el']}: {', '.join(dark)}; move the sun for this shot")
         if best[1] < 0.95 * aim:
             bad.append(f"word {p['text']}: letters are only {best[1]:.0f} px high (aim at {aim:.0f}): raise `wide` (up to 940) if the safe width is not full, else cubes that lie nearer to each other (more seeds, more cubes)")
         if lo[0] < 65 or hi[0] > 1015 or lo[1] < 265 or hi[1] > 1305:

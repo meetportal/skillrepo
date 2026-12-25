@@ -58,7 +58,7 @@ def wood(p, key, axis):
     pore = step(0.74, 0.90, noise(q, (3.4, 96, 96), 4))
     cloud = noise(q, (0.5, 1.4, 1.4), 5, 3)
     light, dark = np.array([226, 190, 146]) / 255, np.array([176, 126, 80]) / 255
-    t = 0.80 + 0.24 * h("tone") ** 0.7
+    t = 0.74 + 0.30 * h("tone") ** 0.75
     warm = np.array([1.0, 0.985 + 0.03 * (h("w") - 0.5), 0.95 + 0.10 * (h("w") - 0.5)])
     m = np.clip(0.34 * late + 0.40 * (fibre - 0.5) + 0.34 * (cloud - 0.5) + 0.15, 0, 1)[..., None]
     c = (light * (1 - m) + dark * m) * t * warm
@@ -223,8 +223,8 @@ def surface(b, p, edge, prints, style, wear, n):
         c = np.array(coat, float) / 255
         c = np.clip(c * (0.95 + 0.10 * tc.h01(key, "pt")) + 0.02 * (tc.h01(key, "pw") - 0.5), 0, 1)
         # worn where hands and floors get at it: hardly on one stretch of an edge, deep on the next, with a hard broken border
-        where = noise(q, 1.5, 15, 2)
-        line = 0.012 + 0.16 * wear * step(0.42, 0.78, where) + 0.05 * wear * (blot - 0.5)
+        where = noise(p + 9 * seed, 1.1, 15, 2)
+        line = -0.006 + 0.17 * wear * step(0.44, 0.80, where) + 0.05 * wear * (blot - 0.5)
         gone = 1 - step(-0.007, 0.007, edge - line + 0.10 * (fine - 0.5) + 0.05 * (fibre - 0.5))
         chips = step(0.775 - 0.09 * wear, 0.79 - 0.09 * wear, noise(q, 6.5, 9, 4))
         on = np.clip(1 - np.maximum(gone, chips * wear), 0, 1)[..., None]
@@ -242,9 +242,9 @@ def surface(b, p, edge, prints, style, wear, n):
         c = np.array(ink, float) / 255
         # ink from a wooden letter: fuller at its edge, thin in the middle, broken where the wood is low
         body = cv2.GaussianBlur(mask, (0, 0), 0.03 * n)
-        thin = np.clip(0.30 * step(0.45, 0.85, fibre * 0.55 + blot * 0.55) + 0.55 * step(0.60, 0.80, noise(q, (12, 12, 12), 11, 2)) * wear, 0, 1) * step(0.55, 1.0, body)
-        rub = 1 - 0.6 * wear * (1 - step(0.02, 0.11, edge))
-        k = (mask * (0.97 - 0.42 * thin) * rub)[..., None]
+        thin = np.clip(0.45 * step(0.45, 0.80, fibre * 0.55 + blot * 0.55) + 0.9 * step(0.60, 0.80, noise(q, (12, 12, 12), 11, 2)) * wear, 0, 1) * step(0.55, 1.0, body)
+        rub = 1 - np.clip(1.5 * wear * step(0.40, 0.62, noise(p + 5 * seed, 1.6, 16, 3)) * (1 - step(0.03, 0.15, edge)), 0, 0.92)
+        k = (mask * (0.97 - 0.55 * thin) * rub)[..., None]
         col = col * (1 - k) + (c * (0.95 + 0.10 * blot[..., None]) + 0.02) * k
         rough = rough * (1 - mask * 0.5) + (0.40 + 0.2 * thin) * mask * 0.5
         height = height - press * cv2.GaussianBlur(mask, (0, 0), 0.006 * n)
@@ -261,6 +261,14 @@ def surface(b, p, edge, prints, style, wear, n):
     height = height - 0.6 * sc
     col = col * (1 - 0.20 * sc[..., None])
     return np.clip(col, 0, 1), np.clip(rough, 0.08, 0.9), height
+
+
+def shifted(m, n, key):
+    """the printing block never sat quite straight"""
+    r = lambda s: 2 * tc.h01(key, s) - 1  # noqa: E731
+    h, w = m.shape
+    M = cv2.getRotationMatrix2D((w / 2, h / 2), 1.1 * r("fr"), 1) + np.array([[0, 0, 0.014 * n * r("fx")], [0, 0, 0.014 * n * r("fy")]])
+    return cv2.warpAffine(m, M, (w, h), flags=cv2.INTER_LINEAR)
 
 
 def frame_mask(w, h, n, inset=0.055, width=0.026, r=0.09):
@@ -290,7 +298,7 @@ def make(b, paint, home, folder, n):
     """writes <hash>_c.png (colour, roughness in alpha) and <hash>_h.png (height) -> path stem. b: block with key, colour, style, marks {face: mark}"""
     style, wear = b["style"], b["wear"]
     own = [str((home / "prints" / f"{m['print']}.png").stat().st_mtime) for m in b["marks"].values() if "print" in m and (home / "prints" / f"{m['print']}.png").exists()]
-    sig = json.dumps([14, b["key"], b["shape"], np.round(b["size"], 4).tolist(), b["colour"], style, wear, b.get("solid"), b["font"], sorted(b["marks"].items()), n, own], sort_keys=True, default=str)
+    sig = json.dumps([16, b["key"], b["shape"], np.round(b["size"], 4).tolist(), b["colour"], style, wear, b.get("solid"), b["font"], sorted(b["marks"].items()), n, own], sort_keys=True, default=str)
     stem = folder / hashlib.sha1(sig.encode()).hexdigest()[:16]
     if stem.with_name(stem.name + "_h.png").exists():
         return stem
@@ -330,10 +338,10 @@ def make(b, paint, home, folder, n):
                 if (style != "natural" or b.get("solid")) and m.get("field", True):
                     field = wobble(panel_mask(fw, fh, n), n, (b["key"], f, "p"))
                 elif style == "natural" and box:
-                    prints.append((wobble(frame_mask(fw, fh, n), n, (b["key"], f, "f")), rgb, None, 0.4))
+                    prints.append((wobble(shifted(frame_mask(fw, fh, n), n, (b["key"], f)), n, (b["key"], f, "f")), rgb, None, 0.4))
                 prints.append((mask, rgb, field, 1.0))
             elif style == "natural" and box and not b.get("solid") and b.get("framed", True):
-                prints.append((wobble(frame_mask(fw, fh, n), n, (b["key"], f, "f")), ink0, None, 0.4))
+                prints.append((wobble(shifted(frame_mask(fw, fh, n), n, (b["key"], f)), n, (b["key"], f, "f")), ink0, None, 0.4))
             c, r, hh = surface(b, p, edge, prints, style, wear, n)
             C[y:y + h, x:x + w], R[y:y + h, x:x + w], Hh[y:y + h, x:x + w] = c, r, hh
         used = np.zeros((AH, AW), bool)
@@ -450,7 +458,7 @@ def weld(v, faces, uv, name, soft=True):
 def dents(v, nrm, key, size, wear):
     """knocked corners and a hand-sanded unevenness"""
     rng = np.random.default_rng(int(tc.h01(key, "dents") * 1e9))
-    out = v + nrm * ((noise(v + 20 * tc.h01(key, "v"), 2.2, 14, 2) - 0.5) * 0.012)[:, None]
+    out = v + nrm * ((noise(v + 20 * tc.h01(key, "v"), 2.2, 14, 2) - 0.5) * 0.004)[:, None]
     s = np.array(size) / 2
     for _ in range(int(3 + 9 * wear)):
         c = rng.choice([-1, 1], 3) * s
@@ -459,7 +467,7 @@ def dents(v, nrm, key, size, wear):
             c[k] = rng.uniform(-s[k], s[k])                # on an edge, else on a corner
         r = rng.uniform(0.05, 0.13)
         d = np.linalg.norm(v - c, axis=1)
-        out -= (c / np.linalg.norm(c))[None] * (rng.uniform(0.006, 0.020) * np.clip(1 - (d / r) ** 2, 0, 1) ** 1.5)[:, None]
+        out -= (c / np.linalg.norm(c))[None] * (rng.uniform(0.005, 0.015) * np.clip(1 - (d / r) ** 2, 0, 1) ** 1.5)[:, None]
     return out
 
 
