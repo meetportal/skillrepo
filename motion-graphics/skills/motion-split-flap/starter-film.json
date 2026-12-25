@@ -23,8 +23,8 @@
  ],
  "light": [
   {"at": 0, "set": {"alarm": 0}},
-  {"at": 1.9, "set": {"key": 0.12, "house": 0.2, "alarm": 1}, "secs": 0.3},
-  {"at": 5.4, "set": {"key": 1, "house": 1, "alarm": 0}, "secs": 1.0}
+  {"at": 1.9, "set": {"key": 0.32, "house": 0.2, "alarm": 0.7}, "secs": 0.3},
+  {"at": 4.8, "set": {"key": 1, "house": 1, "alarm": 0}, "secs": 0.7}
  ],
  "people": [
   {"at": 2.9, "secs": 1.9, "way": "right", "near": 1.6, "who": "bag"},
@@ -32,7 +32,7 @@
  ],
  "beams": [{"lamp": "key", "from": [-2, 2], "to": [11, 2], "at": 6.4, "secs": 1.6, "width": 3, "gain": 1.2}],
  "beat": {"bpm": 112, "grid": 4},
- "hits": [{"at": 1.9, "kind": "low"}, {"at": 1.95, "kind": "lamp"}, {"at": 5.4, "kind": "lift"}],
+ "hits": [{"at": 1.9, "kind": "low"}, {"at": 1.95, "kind": "lamp"}, {"at": 4.8, "kind": "lift"}],
  "views": {
   "pushin": {"ap": 12, "ease": "soft", "bake": 0.7, "path": [
    {"at": [4.5, 2], "across": 28, "fov": 46, "az": -16, "el": -5, "px": [540, 760]},

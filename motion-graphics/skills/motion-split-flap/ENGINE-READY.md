@@ -7,7 +7,7 @@ Start signal for reels 163 to 166. Merge this branch (`claude/split-flap-next`) 
 | Feature | State |
 |---|---|
 | Colour flaps, pictures, giant words, waves, `short` drum | works, from 4 x 1 giant modules to 36 x 52 small ones |
-| Path views | push-in and pass along the flaps looked at frame by frame: no seams, no doubled edges. Orbit and crane use the same code; result noted below as soon as I have seen it |
+| Path views | push-in and pass along the flaps looked at frame by frame: no seams, no doubled edges. Orbit past the edge of the case also seen and good; crane uses the same code |
 | Lamps as layers, `light`, a lamp group called like one of your own emitters | works on board, flaps and hall |
 | `people` | works; soft walker, case on wheels, coat |
 | `movers` (railway `train`, or your own from `S.mover`) | works, throws its shadow and reflects; no motion blur of its own, so keep it behind the board |
@@ -33,8 +33,8 @@ tools/flap.sh finish <id> <name>
 | Step | Minutes |
 |---|---|
 | `look`, a still view / a path | 0.7 / 1.5 |
-| plates of a still view, draft / good | 1.5 / 5; a wall of 1900 modules 7 |
-| plates of a path of 3 s, draft / good | 5 / 10 to 14 |
+| plates of a still view, draft / good | 1.5 / 3; a wall of 1900 modules 7 |
+| plates of a path of 3 s, draft / good | 5 / 10 |
 | moving hall (`movers`), per second of film, draft / good | 3.5 / 6 |
 | film | about 2 s of one core per frame: 28 s in 8 to 10 minutes |
 
@@ -45,8 +45,11 @@ A path that was stopped goes on where it was when started again.
 - `cell`, `unit`, `show`, `path`, `light`, `people`, `beat`, `hits` are as planned.
 - New: `board.bars: false` takes the bars between the rows away; do that under giant words.
 - Give a giant word a multiple of its letters as columns (SPAM on 4 or 8), then the gaps fall alike in every letter.
-- White on red under a red lamp goes pink: keep the key lamp at 0.1 to 0.2 in a red room.
+- White on red under a red lamp goes pink: keep `key` near 0.3 and the red lamp near 0.7, and bring the lamps back before green flaps show.
 - A person needs a real aperture (`ap` 12 or more) and should not cross a word that must be read.
 
 ## Fixes after this file
 
+- 20:37 UTC: no stripes on fast flaps any more; `dust` can be seen; `stick`, `fail`, `beams` and `rain` seen and good. Only the film step changed, no new plates needed.
+- 20:42 UTC: orbit seen, good.
+- 21:02 UTC: times measured again at good quality with the machine free. Classic cells cut giant words into stripes; `square` or `tight` cells with more rows look better for them.

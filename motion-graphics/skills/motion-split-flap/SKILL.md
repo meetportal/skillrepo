@@ -56,7 +56,7 @@ tools/flap.sh finish 200-english-my-board my-name    # sound, copies, loudness, 
 
 Voice first (`motion-voice`): `studio/public/vo/<id>/vo.wav` and `words.json`. In a remote session run long steps detached and wait in the same turn. Order: plan and `check`; `look` at every view; draft plates and stills of hook, verdict, turn, payoff; good plates; film.
 
-Times on four cores, good quality: still view 5, path of 3 s 10 to 14, moving hall 6 per second of film, a film of 28 s 8 to 10 minutes to develop. Draft plates take a third.
+Times on four cores, good quality: still view 3, path of 3 s 10, moving hall 6 per second of film, a film of 28 s 8 to 10 minutes to develop. Draft plates take a third.
 
 ## film.json
 
@@ -75,7 +75,7 @@ The starter film (`starter-film.json`) uses every feature once; read it. Times a
 
 ### board
 
-`cols`, `rows`; `unit` size of a module (1 normal, 2 to 3 giant, 0.25 to 0.3 for a wall); `cell` `classic` (tall) | `square` | `tight` (hardly any frame, for picture walls); `bars: false` leaves out the bar between rows so big letters run through; `title` a painted header, usually leave it out; `drum` `short` (default) or `alphabet`.
+`cols`, `rows`; `unit` size of a module (1 normal, 2 to 3 giant, 0.25 to 0.3 for a wall); `cell` `classic` (tall) | `square` | `tight` (hardly any frame, for picture walls); `bars: false` leaves out the bar between rows so big letters run through; the gaps of `classic` still cut a giant word into stripes, so for a board that lives from giant words take `square` or `tight` with more rows; `title` a painted header, usually leave it out; `drum` `short` (default) or `alphabet`.
 
 `short`: each module carries only what it needs. All leave together, black flaps run, letters land from left to right, so no gibberish and no accidental words. `alphabet` is the true A to Z drum: long runs of half letters; use it at most once, for one short word, when the machine itself is the point.
 
@@ -123,7 +123,7 @@ Path view: two or more such places under `path`, flown through over the length o
 Groups: every lamp of `theme.lights` by its `name`, `house` (lamps in the set), `sky`, and those a set adds (gallery: `wash`, `door`; terminal: `city`; train: `train`). `light` is a list of `{"at", "set": {name: 0..2 or [r,g,b]}, "secs", "how"}` or `{"at", "lamp", "to", "how"}`; `how` `fade`, `snap`, `fail` (dies unevenly, below three flickers a second). Add lamps with `lights+`, and set them to 0 at 0.
 
 - One key from the side, one colour that disagrees, and dark. A warning lamp comes from the other side than the key.
-- When bad news lands keep key at 0.1 to 0.2, not 0: white letters need some white light to stay white on red.
+- When bad news lands keep `key` near 0.3 and the red lamp near 0.7: with less white light white letters turn pink, and green flaps under pure red are brown. Bring the lamps back before green shows.
 - Never above 1.6 for a lamp: ink burns out. Judge exposure in the brightest moment.
 - `beams` `{"lamp","from":[c,r],"to":[c,r],"at","secs","width","gain"}`: a patch of light that wanders over the board. One per film.
 
