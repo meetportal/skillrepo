@@ -33,8 +33,8 @@ def card_mat(name):
     m.use_nodes = True
     nt = m.node_tree
     b = nt.nodes["Principled BSDF"]
-    b.inputs["Roughness"].default_value = .42
-    b.inputs["Specular IOR Level"].default_value = .45
+    b.inputs["Roughness"].default_value = .50
+    b.inputs["Specular IOR Level"].default_value = .12
     if name.startswith("c:"):
         k = name[2:]
         dirty = k.startswith("old-")
@@ -496,7 +496,7 @@ def light(M, name, at, to, size, color, spread=180):
     o = new_obj(name, d, None, at)
     o.rotation_euler = (Vector(to) - Vector(at)).to_track_quat("-Z", "Y").to_euler()
     o.visible_camera = False
-    o.visible_glossy = name not in ("tray", "gold", "key")
+    o.visible_glossy = True
     M["lights"][name] = o
 
 

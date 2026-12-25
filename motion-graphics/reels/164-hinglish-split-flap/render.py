@@ -104,6 +104,8 @@ class Film:
         for n, o in M["lights"].items():
             g = "drum" if n.startswith("drum") else n
             o.data.energy = POWER[g] * L[g]
+            if n in ("gold", "tray"):                   # before the jackpot the tray stays quiet
+                o.visible_glossy = tm > P.JACKPOT - .1
             if n.startswith(("row", "drum")):
                 s = L["sour"]
                 o.data.color = (1.0, .80 - .02 * s, .55 - .30 * s)
