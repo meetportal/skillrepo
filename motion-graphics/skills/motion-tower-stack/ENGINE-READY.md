@@ -35,6 +35,7 @@ tools/tower.sh finish <id> <name>
 |---|---|
 | `sim`, 100 seeds of 30 blocks | about 1 minute |
 | `look`, one still | 5 to 7 s |
+| `draft`, moving with sound | 20 to 25 s per second of film: about 10 minutes for 26 s |
 | final frame, 6 samples (default) | 18 to 20 s with the built-in places; measure your own `place.py` with `stills` |
 | film of 780 frames | about 4 to 4.5 hours |
 | `finish` | about 13 minutes for 26 s of film |
