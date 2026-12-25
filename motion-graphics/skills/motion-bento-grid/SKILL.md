@@ -82,3 +82,30 @@ Grid inside `x` 60 to 1020: a wide tile (960 x 360) at `y` 480, two half tiles (
 - `bentoCam` assumes the layer's transform origin is (540, 1050); without it the focused tile drifts off centre.
 - Inner elements use the tile's own coordinates; a component placed with screen coordinates ends up offset by the tile position.
 - `Gauge` draws an SVG as wide as `x * 2`; keep `x` at the tile's centre.
+
+## Premium kit
+
+`studio/src/v4/kits/bento-glass-pro.tsx` is the premium version of this style, built on `kits/premium.tsx`. The cream product page becomes a physical keynote grid: thick, softly rounded tiles in frosted glass, silver and space grey anodised aluminium, lying on a dark graphite surface under one soft studio light from the top left. Every tile has a darker edge below its face for thickness, a bright rim along the top, a drop shadow down and to the right, and a reflection that sweeps across it when the camera arrives. The camera glides from tile to tile with a small pull back in the middle of each move; the visited tile lifts and fills most of the frame while the others dim. One slot in the grid starts as an empty recessed well with a breathing dashed outline, and fills itself at the payoff. The call to action is a hero tile that grows out of the headline tile and takes over the frame. Everything is 2D: no CSS 3D; flips are a `scaleY` with the face swapped at the midpoint, depth is draw order and shadow. Use it instead of `kits/bento.tsx` for new reels; build to `motion-build`.
+
+Example reel: `reels/158-english-bento-grid/` (composition `EveryTile`, code in `studio/src/v4/reel158`: `index.tsx` holds the grid, tile contents, camera and hero tile, `sound.ts` the cues and shots). A headline tile, "Everything your cold email needs.", lights word by word over a full grid with one empty well in the middle. Tile one: the From line `sam@willowrig.co` is struck out in red while invoice envelopes slide out from behind an aluminium office building, tagged "carries your invoices". Tile two: a white domain card types `trywillowrig.com` and gets a soft "outreach only" badge. Tile three: warm envelopes stack in glass columns over Mon to Fri under a rising curve and a thermometer. Tile four: a machined dial whose needle surges toward the red daily limit marker and never crosses it. Tile five: SPF, DKIM and DMARC switches flip green. The headline tile flips to "Put them together...", the camera pulls out, the well rises into a glass inbox tile with a reply, and the camera pushes into it on "Replies". The headline tile flips to the Mailinfra logo while a blue check lands on every tile, then grows into the hero tile: Start free, a mailinfra.co button, the offer line, and six small icon tiles.
+
+| Component | Props | For |
+|---|---|---|
+| `GlassTile` | `r` (`x`, `y`, `w`, `h`), `material` (`glass`, `silver`, `graphite`, `brand`), `lift`, `dim`, `glow`, `glowAmt`, `sheen`, `radius`, children | one thick tile; children use tile coordinates |
+| `EmptySlot` | `f`, `r`, `dim` | the recessed empty well with a breathing outline |
+| `Surface` | `cam` | the graphite surface and studio light, with slight parallax |
+| `camAt`, `camCss`, `visitCam`, `fitScale`, `toScreen` | keys (`at`, `dur`, `s`, `x`, `y`, `dip`, `drift`) | camera in grid coordinates; `visitCam` frames a tile above the caption line, `dip` pulls back mid move, `toScreen` maps a tile to the frame (for the hero tile) |
+| `LitWords` | `f`, `words` (`text`, `at`), `size`, `dim` | headline words that light as they are spoken |
+| `Label`, `Badge`, `Check`, `Strike` | | text, solid pills, check dots, an animated strike line |
+| `Building`, `Envelope`, `Globe` | | aluminium office block, paper envelope with a label, globe icon |
+| `TypedLine` | `f`, `text`, `at`, `end` | a domain typed letter by letter with a caret |
+| `WarmupColumns` | `f`, `days` (`day`, `count`, `at`), `curveFrom`, `curveTo` | envelope stacks over day names with a curve drawn across the tops |
+| `LimitDial` | `needle`, `limit`, `flash` | dial with ticks, green and red zones, a limit marker and a machined needle |
+| `Toggle` | `on` | an aluminium knob switch that turns green |
+| `ReplyCard` | `name`, `subject`, `lines`, `p` | a reply in a glass card |
+| `MiniGlyph` | `kind` | small line icons for the hero tile and the decor tiles |
+| `Preload` | `extra` | hidden `Img` for the grain tiles and logos |
+
+Making a reel: lay the grid out in its own coordinates about 1000 wide, with every tile that gets a visit near the frame's shape (a 488 x 440 tile fills 940 px wide at 1.92x), so a visit fills the frame and the caption fits below it at y 1190. Write every word in a tile at 40 px or more in grid units, so the whole-grid view still reads. Give each tile a quiet rest state for the opening and let its animation complete it during the visit; it keeps the finished state afterwards, so the pull back shows everything done. Put dimmed decor tiles above and below the grid so a visit to the top or bottom row never shows bare surface. Hide captions while the headline tile carries the line.
+
+Rules that keep it working: no `backdrop-filter`, CSS filters on big layers or CSS 3D; dim with an overlay inside the tile, not with opacity on the tile. Any image used as a CSS background (the grain) must also be in `Preload`. Check one real video render across a glide and the hero tile growth, not only stills.

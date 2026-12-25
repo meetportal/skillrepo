@@ -1,0 +1,134 @@
+[
+ {
+  "id": "cover",
+  "from": 0,
+  "to": 109,
+  "what": "A real printed comic lies closed on a walnut desk: MAILINFRA COMICS masthead, ISSUE ONE corner box, a teaser burst THE DAY THE INVOICES VANISHED!, and the caped envelope hero striking a pose on a halftone sunburst; the caption Our hero is a cold email pops in."
+ },
+ {
+  "id": "emblem",
+  "from": 110,
+  "to": 155,
+  "what": "The camera dives onto the hero's chest emblem, a yellow label reading QUICK QUESTION ABOUT ONBOARDING, with the caption Great subject line!"
+ },
+ {
+  "id": "kind",
+  "from": 156,
+  "to": 197,
+  "what": "The camera slides to the hero's speech balloon, Hi Priya! Loved your talk on onboarding., and the caption Kind words."
+ },
+ {
+  "id": "ready",
+  "from": 198,
+  "to": 247,
+  "what": "Pull out to the whole cover: the hero raises a fist with a TING!, and a red ribbon READY TO SAVE THE DAY! slaps across the bottom."
+ },
+ {
+  "id": "cover-turn",
+  "from": 248,
+  "to": 274,
+  "what": "The cover turns as a sliced page curl and the first page is revealed underneath."
+ },
+ {
+  "id": "launch",
+  "from": 275,
+  "to": 389,
+  "what": "Dive into the first tall panel: at night the hero crouches on the willowrig.co tower and launches with a WHOOSH!; captions But there's a twist... and It flies out from the company's main domain., the sign flares on main domain."
+ },
+ {
+  "id": "invoices",
+  "from": 390,
+  "to": 457,
+  "what": "Pan to the next panel: a cutaway of the same building, a willowrig.co plaque on the wall and invoice envelopes at work; caption The same one the invoices use."
+ },
+ {
+  "id": "spam",
+  "from": 458,
+  "to": 527,
+  "what": "Dive into a red sunburst panel: the hero flies in, a rubber stamp slams a big red SPAM impression across the panel with a THUD! and a camera shake, the hero flattened and dizzy."
+ },
+ {
+  "id": "jail",
+  "from": 528,
+  "to": 607,
+  "what": "Pan to the last panel: invoice envelopes sit in a dark cell as iron bars drop with a CLANK!; captions Nobody's mail gets through. and Not even the invoices."
+ },
+ {
+  "id": "page-one",
+  "from": 608,
+  "to": 642,
+  "what": "Pull out to the whole page, the SPAM stamp visible across it."
+ },
+ {
+  "id": "base-turn",
+  "from": 643,
+  "to": 669,
+  "what": "Page turn to the next page."
+ },
+ {
+  "id": "secret-base",
+  "from": 670,
+  "to": 727,
+  "what": "Dive into a tall cutaway: a hill at night hides a secret base, caption Next issue: a secret base., a control room with the Mailinfra console screen."
+ },
+ {
+  "id": "hangars",
+  "from": 728,
+  "to": 773,
+  "what": "Pan down through three hangars whose signs light up one by one: trywillowrig.com, getwillowrig.io, willowrig.email, envelope recruits jogging, lifting and skipping slowly; caption Separate domains,."
+ },
+ {
+  "id": "console",
+  "from": 774,
+  "to": 848,
+  "what": "Up to the control room: the Mailinfra screen with three green ticks and a red COLD EMAIL ONLY sign lighting; caption built for cold email only."
+ },
+ {
+  "id": "training",
+  "from": 849,
+  "to": 943,
+  "what": "Hard cut into the training panel: a big pace meter with its needle resting in the slow zone above a recruit jogging on a treadmill; captions Each one trains slowly... and ...before its first mission."
+ },
+ {
+  "id": "home-safe",
+  "from": 944,
+  "to": 1021,
+  "what": "Pan down to the willowrig.co office: a shield dome closes over it with a VWOOM! and shimmers on safe, invoices waving inside; caption And the main domain stays home, safe."
+ },
+ {
+  "id": "final-turn",
+  "from": 1022,
+  "to": 1065,
+  "what": "Pull out and turn to the final page."
+ },
+ {
+  "id": "reply",
+  "from": 1066,
+  "to": 1127,
+  "what": "A sunrise splash page: captions Final page. and A reply lands.; a reply envelope marked RE: swoops into the hero's hands with a FWUMP!, and Noah Bennett's balloon reads Perfect timing. We're stuck on onboarding. Got time for a call?"
+ },
+ {
+  "id": "continued",
+  "from": 1128,
+  "to": 1194,
+  "what": "Move to the bottom of the splash: a red phone rings RIIING! beside the caption boxes To be continued... and ...on a call."
+ },
+ {
+  "id": "ad-turn",
+  "from": 1195,
+  "to": 1233,
+  "what": "Pull out and turn the last page to the inside back cover."
+ },
+ {
+  "id": "back-ad",
+  "from": 1234,
+  "to": 1281,
+  "what": "A vintage mail-order ad: Mailinfra logo, BUILD YOUR OWN SECRET BASE!, the hero beside three hangar doors with green ticks, Mailinfra builds the base for you."
+ },
+ {
+  "id": "cta",
+  "from": 1282,
+  "to": 1514,
+  "what": "The camera settles on the clip-out coupon: START FREE, mailinfra.co circled in red marker, PAY ONCE IT WORKS. ticked, scissors and a pencil on the desk below; slow push to the end."
+ }
+]

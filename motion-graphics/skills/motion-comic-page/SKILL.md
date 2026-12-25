@@ -88,3 +88,33 @@ The page is the 1080 x 1920 frame. The starter grid: `P1` full width at the top 
 - A panel's content is clipped to its frame; put page-wide bursts outside the `Panel`, inside `PageCamera`.
 - Long words in half panels wrap badly at 30 px; keep captions to two or three short words.
 - Full-width panels are only 1x on screen; give them bigger props and text than the half panels.
+
+## Premium kit
+
+`studio/src/v4/kits/comic-book-pro.tsx` is the premium version of this style, built on `kits/premium.tsx`. The flat page becomes a real printed comic book lying on a walnut desk under a warm lamp: newsprint paper with fibres and aged edges, Ben-Day dot shading in every fill, colour printed slightly off register from the black plate, bold hand-inked panel borders, hand-lettered captions in yellow boxes (Kalam), speech balloons with tails, and SFX lettering in Bangers with an extruded shadow (`public/fonts/comic-Bangers-Regular.ttf`, OFL). The camera dives into panels so each one fills the frame, pulls back to the page between beats, and turns pages with a curl built from flat vertical slices of pre-rendered page prints. Everything is 2D: no CSS 3D anywhere. Use it instead of `kits/comic.tsx` for new reels; build to `motion-build`.
+
+Example reel: `reels/156-english-comic-page/` (composition `IssueOne`, code in `studio/src/v4/reel156`: `pages.tsx` holds the pages, `index.tsx` the desk, camera and turns, `prints.tsx` the page prints, `sound.ts` the cues and shots). A closed comic, MAILINFRA COMICS, ISSUE ONE: the caped envelope hero poses on the cover while the camera dives onto its subject-line chest emblem and its speech balloon. The cover turns. Page one: the hero launches from the willowrig.co tower with a WHOOSH, a cutaway shows the invoices working in the same building, a rubber stamp slams SPAM across a panel with a THUD, and the invoices end up behind bars. Page turn to the next issue: a cutaway secret base under a hill with three labelled hangars where recruits train slowly, a pace meter resting in the slow zone, and the main domain under a shield dome. Final page: a splash where a reply envelope lands in the hero's hands, a balloon from the prospect asks for a call, a phone rings, TO BE CONTINUED. The last turn reveals the inside back cover, a vintage mail-order ad whose clip-out coupon carries the call to action at hero size, circled in red marker.
+
+| Component | Props | For |
+|---|---|---|
+| `PagePaper` | children | one page: paper image, an SVG with the halftone patterns, and a multiply pass of the paper over the ink |
+| `Panel` | `r` (`x`, `y`, `w`, `h`), `id`, `bg`, `dots`, children | an inked, clipped panel; children use panel coordinates |
+| `S`, `K`, `T` | `d`, `fill`, `dots`, `w` / text, `size`, `sfx`, `fill`, `outline` | printed shape (off-register fill plus ink stroke), solid ink, and lettering |
+| `Caption` | `f`, `at`, `x`, `y`, `w`, `lines`, `size`, `rot` | yellow narration box that pops in on its word; leave `w` out and it sizes itself from the measured lettering |
+| `Balloon` | `f`, `at`, `cx`, `cy`, `rx`, `ry`, `tail`, `lines`, `name`, `shout` | speech balloon, optional name tab |
+| `Sfx` | `f`, `at`, `text`, `x`, `y`, `size`, `fill`, `shadow`, `shake` | sound effect lettering with extrusion and a short shake |
+| `Hero` | `f`, `x`, `y`, `s`, `rot`, `pose` (`hips`, `fist`, `fly`, `catch`, `phone`, `crouch`, `dizzy`), `stream`, `look`, `emblem`, `mouth` | the caped envelope; `stream` blends the cape from billowing to streaming, `emblem` letters the subject line |
+| `Envelope` | `x`, `y`, `s`, `color`, `dots`, `label`, `face`, `band`, `arms` | supporting envelopes (invoices, replies, recruits) |
+| `Recruit` | `x`, `y`, `s`, `act` (`jog`, `lift`, `rope`), `f`, `band`, `speed` | an envelope training on a treadmill, with a dumbbell or a skipping rope |
+| `Tower` | box, `sign`, `signSize`, `rows`, `cols`, `lit` | an office tower with a facade sign and halftone windows |
+| `SpamStamp` | `f`, `at`, `cx`, `cy`, `w`, `h`, `rot`, `text` | a rubber stamp that drops, leaves a distressed red impression and lifts |
+| `Bars`, `Dome`, `Gauge`, `OldPhone` | `drop` / `grow`, `shimmer` / `value`, `low`, `high` / `ring` | jail bars, shield dome, pace meter, ringing phone |
+| `Sunburst`, `SpeedLines`, `StreakLines` | | backgrounds and motion lines |
+| `Desk`, `BookEdges`, `Gutter`, `PrintPage`, `DeskLight` | `open` | the desk, page stack and shadow, the spine shading, a static print (the left page) and the lamp |
+| `PageTurn` | `t`, `front`, `back`, `r0` | the page curl from two print images; mount the next page live underneath |
+| `camAt`, `camCss`, `fitRect` | keys (`at`, `dur`, `s`, `x`, `y`, `cut`) | the camera in page coordinates; `fitRect` frames a panel by width or height |
+| `Preload` | `extra` | hidden `Img` for the paper, desk, logo, grain and every print |
+
+Making a reel: lay each page out on a 1000 x 1540 sheet and size panels near the frame's shape (a 470 x 835 panel fills 1080 x 1920 at 2.3x), so a dive fills the frame. Letter at 40 px or more on the page, so it still reads on the full-page pull back. Give every beat a caption or balloon that quotes the voice, popping in on its word. For each turn, render the outgoing page at the turn frame and its show-through back as prints (`prints.tsx`, one frame per print, `SCALE=1`), copy them to `public/comic-book/`, and list them in `Preload`. Re-render the prints whenever a page changes before its turn.
+
+Rules that keep it working: shapes print themselves (fill off register, ink on top), so later shapes cover earlier ink, exactly like painter's order; never put a CSS 3D transform on a page; never mount more than the live page, the left page print and the turning slices at once; images inside SVG and CSS backgrounds must also be in `Preload`; check one real video render across a page turn and the stamp shake, not only stills.

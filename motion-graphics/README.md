@@ -202,6 +202,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `153-english-radio-show` | late night: a caller's cold emails get no replies, every fader slams up from one domain into spam, then warmed domain channels bring a reply | English |
 | `154-english-movie-trailer` | coming soon: in a world where every inbox has a filter, one company sends everything from one domain, then separate domains star in the sequel and one reply changes everything | English |
 | `155-hinglish-kite-fight` | patang: one brother flies every email off one domain kite until the spam filter's manjha cuts it, then three domain kites rise slowly and a reply comes home | Hinglish |
+| `156-english-comic-page` | issue one: a printed comic book where a caped cold email launches from the main domain, gets stamped spam and jails the invoices, then trains in a secret base of separate domains and lands a reply | Jade |
 
 ## Reels
 
