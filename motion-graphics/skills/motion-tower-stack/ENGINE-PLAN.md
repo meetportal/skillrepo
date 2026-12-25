@@ -146,3 +146,18 @@ No view over 25 % of the film; neighbouring shots differ in size by 1.6 times or
 ## 10 May not come (likely, not promised)
 
 Dust and motes in the light; blocks tied to strings; deformable things; a hand in the picture (never planned: use `set`, `drop`, `ball`, or time running backwards). If you need something that is not here, write it in `reels/<id>/ENGINE-ISSUES.md` on your own branch.
+
+## 11 State and answers to your first issue lists
+
+The engine runs already (solver, letters after the fall, blocks, camera, light, sound, `check`, `look`). Pull this branch and try `setup`, `sim`, `check`, `look` now; **no final frames before `ENGINE-READY.md`**, a change in the solver changes every fall.
+
+- **New events.** `{"t": 0.4, "do": "lower", "block": "tower.7.0", "from": 9, "secs": 0.5, "height": 0.06}`: not there before `t`, comes down from `from` u above its place as if a hand held it, is let go `height` u above what lies below. `{"t": 1, "do": "bump", "push": [0.3, 0, 3], "secs": 0.03}`: the floor jumps for an instant under everything. `set` with `"from": [x,y,z]`: not there before, carried in from there. All of them also for blocks inside a stack.
+- Blocks that wait for `drop`, `lower` or `set` + `from` are not in the picture and cannot be hit before their time.
+- **Stacks** take `"on": "BASE"` (a single block of any size as foundation) or `"z": 1.2`.
+- **Own shapes:** `{"id": "BIG", "shape": "mesh", "mesh": "kettlebell", "size": 1, "density": 3}` and `reels/<id>/shapes.py` with `def kettlebell(): return verts, faces, parts` in **u**; `parts` = lists of points, one convex piece each. Optional `def material(name, block)` returning a Blender material; otherwise worn paint in the colour of the block.
+- **`place.py`** may use `bpy` freely, film frame n is scene frame n, your own keys stay. `def update(P, frame, seconds, pose)` is called before every frame; `pose("BIG")` = its 4x4 matrix in metres, or None while it is not there. `P.solids` come from `P.solid(centre, half)`.
+- `light` entries without `secs` are hard steps, so the sun may stand differently in every shot.
+- Letters fill 77 % of a cube face. Longer texts fit on one long block: `{"text": "mailinfra.co", "block": "SIGN", "face": "front"}`. Words on given blocks skip spaces: `IT WORKS` takes seven names.
+- A side the camera has already seen gets no letter if there is any other choice, so the word is not given away by the standing tower.
+- `show: 0` is the structure at perfect rest.
+- One cube per letter inside the safe width gives letters of about 135 px for four letters, 110 px for five. For more, use bigger cubes on one stack (`"size": 1.4` changes nothing in that sum: only fewer letters or tighter cubes do) or let the word be a moment, not the only key word.

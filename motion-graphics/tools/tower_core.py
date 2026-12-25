@@ -555,7 +555,7 @@ def own_mesh(film, name):
     return getattr(_shapes(f), name)()
 
 
-def events_of(film, name, blocks, seed, painted):
+def events_of(film, name, blocks, seed, painted, shown={}):
     ids = {b["id"]: i for i, b in enumerate(blocks)}
     rng = random.Random(f"e{name}{seed}")
     out = []
@@ -568,14 +568,18 @@ def events_of(film, name, blocks, seed, painted):
         if e.get("block") not in ids:
             raise PlanError(f"take {name}: event for unknown block {e.get('block')}")
         e = dict(e, i=ids[e["block"]])
+        if e["do"] in ("knock", "pull"):
+            blocks[e["i"]]["cause"] = True                      # it moves by itself; the tower gives way when another block does
         if e["do"] == "drop":
             e.setdefault("spin", [rng.gauss(0, 0.5), rng.gauss(0, 0.5), rng.gauss(0, 0.3)] if seed else [0.2, 0.1, 0])
         if e["do"] == "knock":
             j = 0.05 if seed else 0
             e["push"] = [p * (1 + rng.gauss(0, j)) for p in e["push"]]
+        if e["do"] in ("set", "lower", "pull"):
+            e.setdefault("secs", 0.5 if e["do"] == "lower" else 0.8)
         if e["do"] == "set":
-            e.setdefault("secs", 0.8)
             e["avoid"] = painted.get(e["block"], [])
+            e["shown"] = shown.get(e["block"], [])
             if isinstance(e.get("face"), str):
                 e["face"] = FACES.index(e["face"])
         out.append(e)
@@ -674,7 +678,36 @@ def blocked(p, eye, pos, R, size, skip):
     return hidden
 
 
-def find_word(text, cam, pos, quat, size, shapes, taken, only=None, forced=False):
+def looks(film, name):
+    """from where the camera sees this take and those it comes from, before any word: directions"""
+    chain, t = {name}, name
+    while film.spec["takes"][t].get("from"):
+        t = film.spec["takes"][t]["from"]
+        chain.add(t)
+    out, take = [], None
+    marks = []
+    for e in film.spec["clock"]:
+        take = e.get("take") or take
+        marks.append((film.when(e["at"]), take))
+    for s in film.shots:
+        k = [m for t, m in marks if t <= s["t0"] + 0.01] or [marks[0][1]]
+        v = film.spec["views"][s["view"]]
+        if k[-1] in chain and not str(v.get("at", "")).startswith("word:"):
+            for c in v.get("path", [{}]):
+                a, e = (math.radians({**v, **c}.get(x, d)) for x, d in (("az", 0), ("el", 6)))
+                out.append((math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e)))
+    return np.array(out).reshape(-1, 3)
+
+
+def faces_seen(dirs, quat):
+    """(block, face) that turn towards one of the directions"""
+    if not len(dirs):
+        return set()
+    n = np.einsum("nij,fj->nfi", rotm(quat), NORMAL)
+    return set(zip(*(k.tolist() for k in np.nonzero((n @ dirs.T).max(-1) > 0.25))))
+
+
+def find_word(text, cam, pos, quat, size, shapes, taken, only=None, forced=False, known=()):
     """the blocks whose faces can carry `text` as seen by cam -> (cost per letter, letters). Lower is better, under 1 reads well."""
     R = rotm(quat)
     cand = []
@@ -710,7 +743,7 @@ def find_word(text, cam, pos, quat, size, shapes, taken, only=None, forced=False
             if (hid > 0.12 or best[0] > 38) and not forced:
                 continue
             k = cam.lens / SENSOR * W / s0[2] * size[i][0]
-            cand.append((s0[0], s0[1], k, i, f, best[1], best[2], 1.6 * (best[0] / 30) ** 2 + 5 * (1 - face) ** 2 + 14 * hid + 0.25 * (pos[i][2] > 1.2)))
+            cand.append((s0[0], s0[1], k, i, f, best[1], best[2], 1.6 * (best[0] / 30) ** 2 + 5 * (1 - face) ** 2 + 14 * hid + 0.25 * (pos[i][2] > 1.2) + 1.1 * ((i, f) in known)))
     cand.sort()
     n, L = len(cand), len(text)
     if n < L:
@@ -753,6 +786,7 @@ def solve_words(film, name, blocks, pose_at, taken):
     """every word of the take that is painted after the fall -> (cost, [paint entries])"""
     total, out = 0.0, []
     taken = set(taken)
+    known = faces_seen(looks(film, name), pose_at(0)[2])
     size, shapes = np.array([b["size"] for b in blocks]), [b["shape"] for b in blocks]
     ids = [b["id"] for b in blocks]
     for w in film.spec.get("words", []):
@@ -781,7 +815,7 @@ def solve_words(film, name, blocks, pose_at, taken):
                     raise PlanError(f"word {w['text']}: block {w['blocks'][L.index(None)]} shows no free face to view {w['view']}")
                 c = 0.0
             else:
-                c, L = find_word(text, cam, pos, q, size, shapes, taken)
+                c, L = find_word(text, cam, pos, q, size, shapes, taken, known=known)
                 c += 0.1 * abs(d) / max(free, 1) + 0.1 * (up != 0)
             if c < best[0]:
                 best = (c, L, v.get("az", 0) + float(d), float(min(80, v.get("el", 40) + up)))
@@ -893,7 +927,7 @@ def solve(film, only=None, cores=4, say=print):
         T = film.spec["takes"][name]
         if only and name not in only:
             continue
-        before, painted, taken0 = None, {}, []
+        before, painted, taken0, shown = None, {}, [], {}
         if T.get("from"):
             prev = Take(film, T["from"])
             pos, q = prev.pose(prev.secs)
@@ -902,12 +936,16 @@ def solve(film, only=None, cores=4, say=print):
                 if p["take"] in (T["from"], prev.info.get("from")):
                     for a in p["letters"]:
                         painted.setdefault(a["block"], []).append(a["face"])
+            v = [Cam({**word_view(film, p, pos, p["az"], p["el"]).__dict__}).fwd * -1 for p in paint if p["take"] in (T["from"], prev.info.get("from"))]
+            for d, qq in ((looks(film, T["from"]), prev.pose(0)[1]), (np.array(v).reshape(-1, 3), q)):
+                for i, f in faces_seen(d, qq):
+                    shown.setdefault(prev.names[i], []).append(f)
         n = T.get("seeds", 24 if T.get("events") else 1)
         lot = [T["seed"]] if "seed" in T else list(range(n))
         jobs = []
         for s in lot:
             b = blocks_of(film, name, s, before)
-            jobs.append({"seed": s, "secs": T.get("secs", 4), "blocks": b, "events": events_of(film, name, b, s, painted), "settled": bool(before), "solids": solids(film) + T.get("solids", []),
+            jobs.append({"seed": s, "secs": T.get("secs", 4), "blocks": b, "events": events_of(film, name, b, s, painted, shown), "settled": bool(before), "solids": solids(film) + T.get("solids", []),
                          "floor_friction": film.place.get("friction", 0.5), "floor_bounce": film.place.get("bounce", 0.3)})
         ids = [b["id"] for b in jobs[0]["blocks"]]
         taken0 = [(ids.index(b), f) for b, fs in painted.items() for f in fs] + fixed_faces(film, name, jobs[0]["blocks"])

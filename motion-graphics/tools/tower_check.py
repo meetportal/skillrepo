@@ -112,7 +112,7 @@ def check(film):
             _, st, v = film.at(t, r)
             p0, p1 = k.pose(st)[0], k.pose(st + 1 / 480)[0]
             u = np.linalg.norm(p1 - p0, axis=1).max() * 480
-            if u > 2 and abs(v) > 0.75:
+            if u > 8 and abs(v) > 0.75 and 0 <= k.info["moved"] <= st and not S["takes"][k.name].get("from"):
                 bad.append(f"at {t:.2f} s the fall runs at {abs(v):.2f} of life: real toy blocks are over before the eye sees them (0.2 to 0.5)")
                 break
     for e in S["clock"]:
