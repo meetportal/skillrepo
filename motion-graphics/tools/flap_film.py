@@ -380,11 +380,11 @@ class View:
         px, coc, _ = self.sizes(cam)
         _, z = cam.project(np.stack([self.sizes(cam)[2][:, 0], np.zeros(self.n), self.sizes(cam)[2][:, 1]], -1))
         todo = todo[np.argsort(-z[todo])]
-        k = np.searchsorted(COUNTS, np.clip(6 + 0.075 * px.max(1) + 1.1 * coc, 8, COUNTS[-1])).astype(np.int64)
+        k = np.searchsorted(COUNTS, np.clip(10 + 0.075 * px.max(1) + 1.1 * coc, 8, COUNTS[-1])).astype(np.int64)
         lev = self.detail(cam, lambda p, c: k)
         e, a = self.ev, self.atlas
         fr.draw_busy(im, al, C0, D, M, todo, box, t, SHUTTER, cam_array(cam), self.G, self.rest, e["at"], e["t0"], e["t1"], e["hold"], e["kind"], e["a"], e["b"],
-                     a.T, a.off, a.tw, a.th, lev, self.alb0, self.la, self.L, self.Gl, self.meet(cam, C0), self.sa, self.S, PTS, k, 0.09)
+                     a.T, a.off, a.tw, a.th, lev, self.alb0, self.la, self.L, self.Gl, self.meet(cam, C0), self.sa, self.S, PTS, k, 0.05)
 
     def rest_pass(self, delta, cam, which, todo, now, full):
         k = (lambda p, c: np.searchsorted(COUNTS, np.clip(8 + 1.6 * c, 8, 28))) if full else (lambda p, c: np.zeros(len(p), int))
@@ -708,7 +708,7 @@ def dust(spec, cam, t, x, w):
     lay = cv2.resize(cv2.GaussianBlur(lay, (0, 0), 0.7), (fc.W, fc.H), interpolation=cv2.INTER_LINEAR)
     lit = cv2.resize(cv2.GaussianBlur(cv2.resize(x, (108, 192), interpolation=cv2.INTER_AREA), (0, 0), 14), (fc.W, fc.H), interpolation=cv2.INTER_LINEAR)
     col = np.array(d.get("color", [1.0, 0.92, 0.8]), np.float32)
-    return x + lay[..., None] * col * (lit.mean(-1, keepdims=True) * 1.2 + 0.004) * d.get("gain", 1.0)
+    return x + lay[..., None] * col * (lit.mean(-1, keepdims=True) * 5.0 + 0.012) * d.get("gain", 1.0)
 
 
 # ---------------------------------------------------------------- camera and exposure

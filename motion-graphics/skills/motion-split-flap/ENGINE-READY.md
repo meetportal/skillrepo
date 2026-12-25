@@ -50,3 +50,4 @@ A path that was stopped goes on where it was when started again.
 
 ## Fixes after this file
 
+- 20:37 UTC: no stripes on fast flaps any more; `dust` can be seen; `stick`, `fail`, `beams` and `rain` seen and good. Only the film step changed, no new plates needed.

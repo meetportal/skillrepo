@@ -215,8 +215,8 @@ def draw_busy(im, al, C, D, M, todo, boxes, t, shutter, cam, G, rest, ev, t0, t1
         n = 0
         while n < P.shape[0] and P[n, 0] < 9:
             n += 1
-        for k in range(n):
-            ts = t + shutter * (((k * 0.6180339887 + 0.31) % 1.0))
+        for k in range(64):                         # 64 moments while the shutter is open; every pixel takes its own n of them
+            ts = t + shutter * (k + 0.5) / 64
             top[k], bot[k], m = state(i, ts, ev, t0, t1, kind, fa, fb, air)
             num[k] = m
             for q in range(m):
@@ -231,8 +231,10 @@ def draw_busy(im, al, C, D, M, todo, boxes, t, shutter, cam, G, rest, ev, t0, t1
                 aa = 0.0
                 hit_any = False
                 b0, b1, b2, ba = im[y, x, 0], im[y, x, 1], im[y, x, 2], al[y, x]
-                for k in range(n):
-                    ray(x + 0.5 + P[k, 2], y + 0.5 + P[k, 3], P[k, 0], P[k, 1], cam, o, d)
+                dith = (52.9829189 * ((0.06711056 * x + 0.00583715 * y) % 1.0)) % 1.0
+                for kk in range(n):
+                    ray(x + 0.5 + P[kk, 2], y + 0.5 + P[kk, 3], P[kk, 0], P[kk, 1], cam, o, d)
+                    k = int(64 * ((kk * 0.6180339887 + 0.31 + dith / n * 1.6) % 1.0))
                     # nearest flap in the air
                     best, bq, bf, bu, bv = 1e18, -1, 0, 0.0, 0.0
                     ox, oy, oz = o[0] - cx, o[1], o[2] - cz
