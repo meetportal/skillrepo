@@ -407,7 +407,8 @@ def spots(S, F, M, L, x, y, z, nx, ny, nz, t, rng, out, nowall):
         g = min(max((a - L.scos[k, 1]) / (L.scos[k, 0] - L.scos[k, 1]), 0.0), 1.0)
         if g <= 0: continue
         g = g * g * (3 - 2 * g) * c / (r * r)
-        if blocked(S, F, M, x, y, z, dx, dy, dz, r - 0.3, t, 0.004): continue
+        if block_boxes(S.flo, S.flh, x, y, z, inv(dx), inv(dy), inv(dz), r - 0.3): continue      # the shell of the hall never stands in between
+        if hit_man(M, x, y, z, dx, dy, dz, r - 0.3, 0.004)[0] < r - 0.3: continue
         if nowall and hit_wall(F, x, y, z, dx, dy, dz, 0.4, t, False)[0] < 0.4: continue
         out[0] += g * L.scol[k, 0]; out[1] += g * L.scol[k, 1]; out[2] += g * L.scol[k, 2]
 
@@ -464,7 +465,7 @@ def shade_seen(S, F, M, L, ox, oy, oz, dx, dy, dz, t, rng, depth, spread, out):
             if jx > 1.996 or jy > 1.996: a *= 0.45
             al0, al1, al2 = a, a * 0.985, a * 0.95
             nx, ny = nx - 0.10 * bx, ny - 0.10 * by
-            refl, rrough = 1.0, 0.010 + 0.040 * min(max(0.5 * ro + 0.5 * r2, 0.0), 1.0)
+            refl, rrough = 1.0, 0.020 + 0.055 * min(max(0.5 * ro + 0.5 * r2, 0.0), 1.0)
         elif m == 3:                                 # dark steel
             al0, al1, al2 = 0.045, 0.046, 0.050
             refl, rrough = 0.5, 0.12
@@ -573,7 +574,7 @@ def shade(S, F, M, L, ox, oy, oz, dx, dy, dz, t, rng, depth, spread, out):
             if jx > 1.996 or jy > 1.996: a *= 0.45
             al0, al1, al2 = a, a * 0.985, a * 0.95
             nx, ny = nx - 0.10 * bx, ny - 0.10 * by
-            refl, rrough = 1.0, 0.010 + 0.040 * min(max(0.5 * ro + 0.5 * r2, 0.0), 1.0)
+            refl, rrough = 1.0, 0.020 + 0.055 * min(max(0.5 * ro + 0.5 * r2, 0.0), 1.0)
         elif m == 3:                                 # dark steel
             al0, al1, al2 = 0.045, 0.046, 0.050
             refl, rrough = 0.5, 0.12

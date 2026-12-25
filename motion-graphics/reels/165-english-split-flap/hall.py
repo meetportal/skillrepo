@@ -83,7 +83,7 @@ def textures():
 def build(fresh=False):
     lo, hi, mat = boxes()
     off, nu, nv, P0, N = atlas(lo, hi)
-    S = wc.Scene(lo, hi, mat, off, nu, nv, *textures(), np.zeros(1), np.zeros(1))
+    S = wc.Scene(lo, hi, mat, off, nu, nv, *textures(), lo[(mat == 3) | (mat == 4)], hi[(mat == 3) | (mat == 4)])
     f = OUT / "bake.npz"
     key = float(lo.sum() * 3 + hi.sum() * 7 + ALB.sum() + SUN[0] + wc.LM + wc.ROWS)
     if f.exists() and not fresh:

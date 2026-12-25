@@ -92,6 +92,7 @@ def letters(a, text, col, h, w, hh, s, c, gap=1, paper=BONE):
         for part, val in ((on, c), (off, paper)):
             for g in part: cv2.fillPoly(a, [np.array([(round((x + p[0]) * u), round((bottom - hh + p[1]) * z)) for p in g], np.int32)], int(val))
         x += n + gap
+        if ch == "L" and text[text.index(ch) + 1:][:1] == "T": x -= 1
     return total
 
 
@@ -128,19 +129,23 @@ def envelope(seal=1.0):
     return a
 
 
-def person(bars=0.0, shut=0.0):
+def person(bars=0, smile=False):
+    """a portrait: bars = how many of the five bars have come down, from the left"""
     a = sheet(BONE)
     disc(a, 0, 7.3, 3.75, ORANGE)
-    poly(a, [(-.75, 3.9), (.75, 3.9), (.75, 6.4), (-.75, 6.4)], INK)                       # neck
-    disc(a, 0, 7.55, 1.42, INK, 1.80)                                                      # head
-    disc(a, 0, 8.05, 1.62, INK, 1.62)                                                      # hair
-    disc(a, -1.15, 7.15, .62, INK, 1.0); disc(a, 1.15, 7.15, .62, INK, 1.0)
-    disc(a, 0, 1.75, 3.45, INK, 2.95); rect(a, -3.45, 3.45, 0, 1.75, INK)                  # shoulders
-    poly(a, [(-.62, 4.72), (.62, 4.72), (0, 3.35)], BONE)                                  # open collar
-    if bars > 0:
-        for i in range(5):
-            x = -3.6 + 1.8 * i
-            rect(a, x - .42, x + .42, WH * (1 - bars), WH, INK)
+    disc(a, 0, 1.75, 3.45, INK, 2.95); rect(a, -3.45, 3.45, 0, 1.75, INK)                  # jacket
+    disc(a, 0, 8.05, 1.98, INK, 2.12); rect(a, -1.98, 1.98, 6.3, 8.05, INK)                # hair
+    disc(a, -1.62, 6.35, .36, INK, .5); disc(a, 1.62, 6.35, .36, INK, .5)
+    poly(a, [(-.62, 4.3), (.62, 4.3), (.62, 6.4), (-.62, 6.4)], BONE)                       # neck and open collar
+    poly(a, [(-.95, 4.78), (.95, 4.78), (0, 3.2)], BONE)
+    disc(a, 0, 7.35, 1.40, BONE, 1.72)                                                     # face
+    poly(a, [(-1.5, 8.0), (-1.5, 9.4), (1.5, 9.4), (1.5, 8.1), (.9, 8.55), (-.5, 8.75), (-1.1, 8.35)], INK)      # fringe
+    rect(a, -.72, -.42, 7.42, 7.82, INK); rect(a, .42, .72, 7.42, 7.82, INK)               # eyes
+    if smile: line(a, [(.70 * math.sin(q), 6.98 - .52 * math.cos(q)) for q in np.linspace(-1.2, 1.2, 16)], .22, INK)
+    else: rect(a, -.42, .42, 6.42, 6.60, INK)
+    for i in range(bars):
+        x = -3.6 + 1.8 * i
+        rect(a, x - .42, x + .42, 0, WH, INK)
     return a
 
 
@@ -164,7 +169,7 @@ def eye(openness=1.0, look=(0.0, 0.0), iris=INK, tick=False, ask=False):
     m = a == BONE
     b = a.copy()
     ix, iy = look[0], c + look[1]
-    disc(b, ix, iy, 1.72, INK)
+    disc(b, ix, iy, 1.69, INK)
     if iris == ORANGE: disc(b, ix, iy, 1.52, ORANGE)
     else:
         disc(b, ix, iy, 1.38, BONE); disc(b, ix, iy, 1.22, INK); disc(b, ix + .42, iy + .46, .30, BONE)
@@ -175,13 +180,17 @@ def eye(openness=1.0, look=(0.0, 0.0), iris=INK, tick=False, ask=False):
 
 
 def letter(lines=6):
-    a = sheet(BONE)
-    rect(a, -3.55, .4, 10.1, 10.75, INK)
-    W = (3.4, 2.6, 3.4, 3.0, 1.2)
-    for i in range(min(lines, 5)):
-        h = 8.55 - 1.25 * i
-        rect(a, -3.55, W[i], h - .24, h + .24, INK)
-    if lines > 5: line(a, [(-3.4, 1.7), (-2.6, 2.5), (-2.3, 1.5), (-1.5, 2.4), (-1.1, 1.6), (.5, 2.0)], .30, ORANGE)
+    """a sheet of paper on the dark wall; its lines appear one after the other, then the name in orange"""
+    a = sheet(INK)
+    rect(a, -3.65, 3.65, .85, 11.5, BONE)
+    poly(a, [(2.35, 11.5), (3.65, 11.5), (3.65, 10.2)], INK); poly(a, [(2.35, 11.5), (2.35, 10.2), (3.65, 10.2)], ORANGE)
+    if lines > 0: rect(a, -2.8, .2, 9.55, 10.05, INK)
+    for i, w in enumerate((2.8, 2.1, 2.8, .9)[:max(0, lines - 1)]):
+        h = 8.35 - 1.12 * i
+        rect(a, -2.8, w, h - .21, h + .21, INK)
+    if lines > 5:
+        q = np.linspace(0, 1, 120)                                                         # a name written by hand, in loops
+        line(a, [(-2.6 + 4.4 * v - .48 * math.sin(v * 8 * math.pi), 2.75 - .62 * math.cos(v * 8 * math.pi) * (1 - .45 * v)) for v in q], .26, ORANGE)
     return a
 
 
@@ -211,7 +220,7 @@ def road(phase=0.0, sun=None, mail=None):
         poly(a, P, BONE)
     if mail is not None:                                   # the letter on its way: mail 0 at the feet, 1 at the horizon
         q = mail
-        x, h, w = VX + (-.15 - VX) * (1 - q) + bend(q), HZ * q + .25 + .2 * (1 - q), .30 + 1.25 * (1 - q)
+        x, h, w = VX + (-.15 - VX) * (1 - q) + bend(q), HZ * q + .25 + .2 * (1 - q), .34 + 1.45 * (1 - q)
         rect(a, x - w - .13, x + w + .13, h - .13, h + 1.36 * w + .13, INK)
         rect(a, x - w, x + w, h, h + 1.36 * w, BONE)
         line(a, [(x - w, h + 1.36 * w - .05), (x, h + .62 * w), (x + w, h + 1.36 * w - .05)], max(.14, .15 * w), INK)

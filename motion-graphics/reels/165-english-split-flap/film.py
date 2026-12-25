@@ -78,7 +78,7 @@ class Film:
         self.w = w
         R, C = wc.ROWS, wc.COLS
         g = np.random.default_rng(21)
-        self.shade = 1 + .055 * g.standard_normal((R, C, 2)).clip(-2.2, 2.2)
+        self.shade = 1 + .070 * g.standard_normal((R, C, 2)).clip(-2.2, 2.2)
         self.tilt = g.standard_normal((R, C, 2, 2)) * [.020, .016]
         odd = g.random((R, C, 2)) < .03                      # a few flaps never hang quite right
         self.tilt[odd] *= 2.6
@@ -181,7 +181,7 @@ def develop(x, f, exposure=1.0, scale=1.0):
     v = .64
     one = curve(x * v)                                          # each colour through the curve: bright orange would run to yellow
     hue = x / y * curve(y * v)                                  # brightness through the curve: colours keep their hue
-    x = .38 * one + .62 * hue
+    x = .26 * one + .74 * hue
     x = np.clip(x, 0, 1) ** (1 / 2.2)
     rng = np.random.default_rng(f + 1)
     n = rng.standard_normal(x.shape[:2]).astype(np.float32)

@@ -76,16 +76,15 @@ def build():
     B, O, I = px.BONE, px.ORANGE, px.INK
     w = Wall(px.envelope())
     # an inbox: a ring runs out from the seal
-    w.turn(px.envelope(), from_point(0, 5.55, .10, 1.45), via=(O,), every=True, name="ring", mask=np.hypot(GX, GH - 5.55) > 1.2)
+    w.turn(px.envelope(), from_point(0, 5.55, -.22, 1.30), via=(O,), every=True, name="ring", mask=np.hypot(GX, GH - 5.55) > 1.2)
     # someone: left to right, seen from close by
     T = at("someone")
     w.turn(px.person(), ramp(GX + .10 * GH, 2.35, T + .25), via=(I, O, B), every=True, name="person")
+    w.turn(px.person(smile=True), at("love") + .04 + (GX + .7) / 1.4 * .22, name="smile", jit=.01)
     # between you and them: bars come down one after the other
     t0 = at("Between")
-    order = {0: 0.0, 4: .16, 1: .34, 3: .50, 2: .68}
-    bar = np.clip(np.round((GX + 3.6) / 1.8), 0, 4).astype(int)
-    land = t0 + .12 + np.vectorize(order.get)(bar) + (12.32 - GH) / 12.32 * .62
-    w.turn(px.person(bars=1), land, jit=.012, name="bars")
+    for i in range(5):
+        w.turn(px.person(bars=i + 1, smile=True), t0 + .10 + i * .165 + (12.32 - GH) / 12.32 * .50, jit=.012, name=f"bar {i + 1}")
     # a filter: shut
     T = at("filter.") + .10
     w.turn(px.gate(), T - .02 - np.abs(GX) / 4.48 * .26, jit=.012, rate=11, name="FILTER")
@@ -100,9 +99,10 @@ def build():
     w.turn(px.eye(1.0, (.95, -.42), ask=True), at("who") + .06 + GX * .018, via=(O,), name="WHO?")
     w.turn(px.eye(1.0, (.95, -.42)), at("So") - .02 + JIT * .12, name="WHO off", mask=GH < 5.4)
     # the part it checks: the iris turns orange
-    T = at("part") + .08
-    w.turn(px.eye(1.0, (0, 0), iris=O), T + .42 * np.hypot(GX, GH - c) / 5.5, name="part", via=(I,), mask=GH > 5.6)
-    w.turn(px.eye(1.0, (0, 0), iris=O, tick=True), at("checks.") + .06 + (GX + .7) * .10, name="tick", mask=GH > 5.6)
+    here = (.95, -.42)                                       # one flap first, then all around it
+    T, d = at("we") + .08, np.hypot(GX - .91, GH - 7.91)
+    w.turn(px.eye(1.0, here, iris=O), np.where(d < .06, T, T + .24 + .46 * (d / 1.7) ** .7), name="part", mask=GH > 5.6)
+    w.turn(px.eye(1.0, here, iris=O, tick=True), at("checks.") + .10 + (GX - .25) * .10, name="tick", mask=GH > 5.6)
     # you write the email: a page, line by line
     T = at("write")
     w.turn(px.letter(0), from_point(0, c, T - .42, T + .06, 1, .8), via=(O, B), every=True, name="page")
@@ -113,8 +113,8 @@ def build():
     front = np.hypot((GX - .2) * .8, GH + 1.2)
     land = np.interp(front, [1.2, 6.1, 13.5], [T - .55, T + .12, T + 1.30])
     w.turn(px.road(0), land, via=(O, B, O, B), every=True, name="road")
-    for k in range(1, 9):                                    # the letter travels, the dashes run towards us
-        w.turn(px.road(-k / 3, mail=(k / 8.0) ** .8 if k < 8 else None), T + .30 + k * .135, name=f"letter {k}", jit=.01)
+    for k, m in enumerate((.04, .36, .62, .80, None)):       # the letter travels, the dashes run towards us
+        w.turn(px.road(-(k + 1) / 3, mail=m), T + (.40, .68, .93, 1.15, 1.36)[k], name=f"letter {k}", jit=.01)
     # sunrise
     T = at("Mailinfra.")
     for k, s in enumerate((-1.3, -.4, .5, 1.3, 1.9)):
@@ -132,20 +132,20 @@ def build():
     w.turn(px.sunrise(1.0, 3.0, m), T + .08 + (GX + 4.2) / 8.4 * .55 + np.where(GH < 8, .10, 0), via=(B,), name="ADDRESS")
     w.turn(px.sunrise(1.0, 3.0, m + [(".CO", 4.75, 11, 44, 3, I, 2)]), U + (GX + 2) / 4 * .34, name=".CO")
     # the pay line
-    hh, g = 28 * wc.P / 2, .42                               # 28 half rows high
+    hh, g = 29 * wc.P / 2, .28                               # 29 half rows high
     y = [12.32 - .56 - hh - i * (hh + g) for i in range(4)]
-    L = [("YOU ONLY", y[0], 6, 28, 2, I, 1), ("PAY ONCE", y[1], 6, 28, 2, I, 1), ("IT'S", y[2], 7, 28, 2, I, 1), ("WORKING", y[3], 6, 28, 2, O, 1)]
+    L = [("YOU ONLY", y[0], 6, 29, 2, I, 1), ("PAY", y[1], 7, 29, 2, I, 1), ("ONCE IT'S", y[2], 6, 29, 2, I, 1), ("WORKING", y[3], 6, 29, 2, O, 1)]
     sun = (-.6, 3.05)
     w.turn(px.sunrise(*sun), at("You", 1) - .13 + (GX + 4.4) / 9 * .10 - GH * .010, name="clear")
-    gap = [-.75, -.75, 9, 9]                                 # x where the second word of the row begins
-    t1 = [at("You", 1), at("pay"), at("it's"), at("working.")]
-    t2 = [at("only"), at("once"), 0, 0]
+    gap = [-.75, 9, .42, 9]                                 # x where the second word of the row begins
+    t1 = [at("You", 1), at("pay"), at("once"), at("working.")]
+    t2 = [at("only"), 0, at("it's"), 0]
     for i in range(4):
         r = (GH > y[i] - .1) & (GH < y[i] + hh + .1)
         pic = px.flaps(px.sunrise(*sun, L[:i + 1]))
-        l1 = r & (GX < gap[i]) if i < 2 else r
+        l1 = r & (GX < gap[i])
         w.turn(pic, t1[i] + .08 + (GX + 4) / 8 * .16, mask=l1, name=L[i][0])
-        if i < 2:
+        if t2[i]:
             w.turn(pic, t2[i] + .06 + (GX + .2) / 4 * .12, mask=r & (GX >= gap[i]), name=L[i][0] + " 2")
     # the sun keeps sending rings through the free flaps until the end
     full = w.cur.copy()
@@ -180,20 +180,20 @@ def light(t):
     """sky, sun, and the three theatre lamps: on the wall, on the person from the eye, a soft wash for the pictures"""
     shut = at("filter.") + .10
     lift, dawn = at("checks.") + .1, at("road")
-    sky = track([(0, 1.0), (shut - .06, 1.0), (shut + .42, .10), (lift, .10), (lift + 1.1, .85), (dawn - .1, .80), (dawn + 1.5, 1.15)], t)
+    sky = track([(0, 1.0), (shut - .06, 1.0), (shut + .42, .14), (lift, .12), (lift + 1.1, .85), (dawn - .1, .80), (dawn + 1.5, 1.15)], t)
     sun = track([(0, 1.0), (shut - .10, 1.0), (shut + .30, 0), (lift + .3, 0), (lift + 1.5, .8), (dawn, .8), (dawn + 1.6, 1.25)], t)
     d = track([(dawn - .2, 0), (dawn + 1.6, 1)], t)
     wash = track([(0, 1.0), (shut, 1.0), (shut + .35, 0.0), (lift, 0), (lift + 1.0, .8), (dawn + 1.4, 1.12)], t)
     eye = track([(shut - .02, 0), (shut + .45, 1), (lift, 1), (lift + 1.0, 0)], t)
-    look = track([(at("Before") - .2, 0), (at("Before") + .15, 1), (lift, 1), (lift + .7, 0)], t)
+    look = track([(at("Before") - .48, 0), (at("Before") - .20, 1), (lift, 1), (lift + .7, 0)], t)
     return {"sky": sky * (SKY + (DAWN_SKY - SKY) * d), "sun": 11.0 * sun * (SUNC + (DAWN_SUN - SUNC) * d), "wash": 1150 * wash * (np.array([1, .97, .92]) + (np.array([1, .86, .70]) - np.array([1, .97, .92])) * d),
-            "eye": 1700 * eye * np.array([.86, .94, 1.08]), "look": 900 * look * np.array([.9, .96, 1.05])}
+            "eye": 1350 * eye * np.array([.86, .94, 1.08]), "look": 900 * look * np.array([.9, .96, 1.05])}
 
 
 def search(t, pos):
     """where the eye points its lamp: it wanders over the floor, then finds the person"""
     a = at("Before")
-    return track([(a, (4.2, -9.5, 0)), (a + .55, (1.6, -11.5, 0)), (a + 1.25, (pos[0], pos[1], .9)), (99, (pos[0], pos[1], .9))], t)
+    return track([(a - .45, (1.0, -6.3, 0)), (a + .25, (.5, -8.6, 0)), (a + .95, (pos[0], pos[1], .9)), (99, (pos[0], pos[1], .9))], t)
 
 
 def man(t):
@@ -220,18 +220,18 @@ def shots():
     c = at("checks")
     add("hook", 0, [(0, (4.7, -16.4, 1.35, -.62, 0, 1.35, 61, 0, 540, -5, 8)), (2.2, (4.2, -15.5, 1.35, -.62, 0, 1.35, 61, 0, 540, -5, 8))])
     add("rake", 2.16, [(2.16, (-4.75, -.62, 6.1, 1.6, .1, 6.45, 40, 0, 0, None, 14)), (3.7, (-4.05, -.55, 6.1, 2.4, .1, 6.5, 40, 0, 0, None, 14))])
-    add("someone", 3.66, [(3.66, (-7.2, -13.6, 1.7, .05, 0, 1.7, 60, 0, 560, None, 5)), (6.1, (-6.8, -12.9, 1.7, .05, 0, 1.7, 60, 0, 560, None, 5))])
-    add("above", 5.95, [(5.95, (3.7, -8.6, 13.4, -.35, -1.9, 1.6, 62, 0, 0, None, 5)), (7.7, (3.3, -8.0, 14.0, -.35, -1.7, 1.6, 62, 0, 0, None, 5))])
+    add("someone", 3.66, [(3.66, (-7.4, -14.0, 1.7, .05, 0, 1.7, 60, 0, 560, None, 5)), (6.1, (-6.1, -11.9, 1.7, .05, 0, 1.7, 60, 0, 590, None, 5))])
+    add("above", 5.95, [(5.95, (4.6, -10.4, 12.4, -.55, 0, 4.7, 64, 0, 0, None, 5)), (7.7, (4.0, -9.7, 13.2, -.55, 0, 4.5, 64, 0, 0, None, 5))])
     add("shut", 7.52, [(7.52, (-2.3, -13.6, .45, -.1, 0, .45, 72, 0, 640, -5, 8)), (9.0, (-2.2, -12.8, .45, -.1, 0, .45, 72, 0, 640, -5, 8))], kick=1.0)
-    add("reverse", 9.0, [(9.0, (1.7, -.7, 4.3, -1.75, -6.6, 1.55, 50, 0, 0, -5.5, 10)), (11.4, (1.2, -.8, 4.0, -1.75, -6.6, 1.5, 50, 0, 0, -5.5, 10))])
-    add("who", c - .12, [(c - .12, (-6.4, -16.9, 2.6, .05, 0, 2.6, 56, 0, 380, None, 5)), (13.2, (-6.0, -16.2, 2.6, .05, 0, 2.6, 56, 0, 380, None, 5))])
-    add("macro", 13.02, [(13.02, (1.15, -1.05, 8.05, .12, 0, 8.62, 36, 0, 0, None, 16)), (14.2, (.85, -1.25, 8.0, -.02, 0, 8.62, 36, 0, 0, None, 16))])
-    add("tick", at("checks.") - .06, [(at("checks.") - .06, (7.3, -13.4, 5.2, .05, 0, 8.35, 47, 0, -60, None, 5)), (15.5, (7.0, -12.7, 5.2, .05, 0, 8.35, 47, 0, -60, None, 5))])
-    add("write", 15.12, [(15.12, (-.45, -10.1, 1.5, -1.45, 0, 1.5, 51, 0, 470, -4.0, 10)), (17.1, (-.75, -9.8, 1.5, -1.45, 0, 1.5, 51, 0, 470, -4.0, 10))])
+    add("reverse", 9.0, [(9.0, (1.2, -.45, 10.6, -1.5, -6.6, 0, 46, 0, 0, -5.5, 6)), (11.4, (.9, -.45, 9.4, -1.6, -6.2, 0, 46, 0, 0, -5.5, 6))])
+    add("who", c - .12, [(c - .12, (-6.4, -16.9, 2.6, .05, 0, 2.6, 56, 0, 234, None, 5)), (13.5, (-5.9, -16.1, 2.6, .05, 0, 2.6, 56, 0, 234, None, 5))])
+    add("macro", 13.30, [(13.30, (1.42, -.62, 8.12, .91, 0, 8.43, 42, 0, 0, None, 9)), (14.2, (1.40, -.92, 8.02, .91, 0, 8.43, 42, 0, 0, None, 9))])
+    add("tick", at("checks.") - .06, [(at("checks.") - .06, (5.6, -17.2, 2.2, -.35, 0, 2.2, 59, 0, 330, None, 5)), (15.5, (5.0, -16.3, 2.2, -.35, 0, 2.2, 59, 0, 330, None, 5))])
+    add("write", 15.12, [(15.12, (-5.9, -13.6, .55, -.1, 0, .55, 68, 0, 610, None, 6)), (17.1, (-5.5, -12.9, .55, -.1, 0, .55, 68, 0, 610, None, 6))])
     add("road", 17.0, [(17.0, (-1.3, -9.4, 1.6, -.95, 0, 2.9, 62, 0, 380, None, 6)), (18.35, (-.6, -13.4, 3.0, .0, 0, 3.4, 60, 0, 330, None, 6)), (20.75, (1.6, -17.4, 4.0, .05, 0, 4.0, 54, 0, 250, None, 6))], hand=.6)
-    add("free", 20.72, [(20.72, (4.5, -17.3, 5.0, -.05, 0, 5.0, 53, 0, 240, None, 5)), (21.95, (4.1, -16.6, 5.0, -.05, 0, 5.0, 53, 0, 240, None, 5))])
+    add("free", 20.72, [(20.72, (4.5, -17.3, 5.0, -.05, 0, 5.0, 55, 0, 205, None, 5)), (21.95, (4.1, -16.6, 5.0, -.05, 0, 5.0, 55, 0, 205, None, 5))])
     add("address", 21.84, [(21.84, (-6.4, -15.6, 1.9, .0, 0, 1.9, 56, 0, 480, None, 5)), (23.85, (-5.6, -15.9, 1.9, .0, 0, 1.9, 56, 0, 480, None, 5))])
-    add("end", 23.72, [(23.72, (2.6, -17.4, 1.75, .05, 0, 1.75, 52, 0, 480, None, 6)), (END, (1.7, -18.9, 1.75, .05, 0, 1.75, 52, 0, 480, None, 6))], hand=.7)
+    add("end", 23.72, [(23.72, (2.6, -17.4, 1.75, .05, 0, 1.75, 53.4, 0, 474, None, 6)), (END, (1.7, -18.9, 1.75, .05, 0, 1.75, 53.4, 0, 474, None, 6))], hand=.7)
     for a, b in zip(S, S[1:]): a["f0"], a["f1"] = round(a["t"] * FPS), round(b["t"] * FPS)
     S[-1]["f0"], S[-1]["f1"] = round(S[-1]["t"] * FPS), round(END * FPS)
     return S
