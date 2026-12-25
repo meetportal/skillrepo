@@ -32,12 +32,12 @@
  {
   "id": "5-wide",
   "from": 214,
-  "to": 268,
+  "to": 269,
   "what": "the express leaves the board, then nothing moves"
  },
  {
   "id": "6-close",
-  "from": 268,
+  "from": 269,
   "to": 328,
   "what": "spam yard"
  },
