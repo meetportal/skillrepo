@@ -410,7 +410,7 @@ class Film:
                 geo = np.array([r[0], r[1], (r[2] - r[0]) / c["cols"], (r[3] - r[1]) / c["rows"], c["cols"], c["rows"]], float)
                 self.quads.append({**base, "add": True, "pic": Pic(x, sc), "alpha": -1, "cells": geo, "of": c.get("name", q["name"].replace("_windows", "")), "n": c["cols"] * c["rows"]})
         self.lights = {g: np.load(d / f).astype(np.float32)[..., :3] for g, f in P["surface_light"].items()}
-        self.lrect = np.array(P.get("surface_rect", [-3.4, 2.15, 3.5, -1.9]), float)      # x0, top, x1, bottom
+        self.lrect = np.array(P.get("surface_rect") or [P.get("surface", {}).get("rect", [-3.4, 3.5, -1.9, 2.15])[i] for i in (0, 3, 1, 2)], float)      # x0, top, x1, bottom
         self.lamps = P.get("lamps", [{"at": [-1.4, -1.5, 0.3], "color": [1.0, 0.72, 0.42], "group": "lamp", "power": 1.0}, {"at": [2.5, -2.5, 2.5], "color": [0.35, 0.5, 0.8], "group": "sky", "power": 0.6}])
 
     # ---------------------------------------------- ink

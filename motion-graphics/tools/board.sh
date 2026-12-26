@@ -3,7 +3,7 @@
 #   tools/board.sh setup                    python packages (once per machine)
 #   tools/board.sh new <id>                 reels/<id>/ from the starter
 #   tools/board.sh voice <id>               cut the voice from recorded tracks, reels/<id>/voice.json
-#   tools/board.sh place <name> [--draft]   paint the pictures of a place with Blender (loft-night, or reels/<id>/place.py)
+#   tools/board.sh place <name> [--draft]   paint the pictures of a place with Blender: loft-night, or a film id with its own reels/<id>/place.py
 #   tools/board.sh check <id>               judge the plan: views, word size, safe area, timing (seconds)
 #   tools/board.sh look <id> 1.5,3.0        half size stills at these seconds, about 1 s each
 #   tools/board.sh stills <id> 0,45,90-99   full size stills by frame
@@ -29,7 +29,7 @@ new)
 voice) "$PY" tools/board_voice.py "$id" ;;
 place)
   exec 9>"$LOCK"; flock 9
-  if [ -f "reels/$id/place.py" ]; then "$PY" "reels/$id/place.py" "${@:3}"; else "$PY" tools/board_places.py "$id" "${@:3}"; fi ;;
+  "$PY" tools/board_places.py "$id" "${@:3}" ;;
 check) "$PY" tools/board_check.py "$id" ;;
 look) "$PY" tools/board_film.py "$id" --half --at "$3" ;;
 stills) "$PY" tools/board_film.py "$id" --frames "$3" ;;

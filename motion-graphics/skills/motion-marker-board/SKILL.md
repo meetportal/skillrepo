@@ -64,7 +64,7 @@ tools/board.sh finish 210-english-my-window my-name
 
 Run `film` detached with a log and wait in the same turn. Only one heavy step at a time (they share a lock).
 
-Times on four cores: @@TIMES@@
+Times on four cores: the place once, 7 minutes as `--draft`, about 50 at full quality (a finished part is skipped next time); half size still 1 to 2 s, plus about 10 s to load and once 30 s to compile after a change of the engine; full size frame 3 to 5 s, macro and heavy blur up to 8; a film of 28 s about 80 minutes; sound 4 s; finish about 5 minutes. Twice that while Blender runs beside it.
 
 ## drawing.py
 
@@ -111,6 +111,7 @@ Times are seconds, or `{"word": i}`, `{"word": i, "end": true}`, `{"line": n}`, 
 | ride behind the tip | 0.2 m off the glass, looking 0.2 m ahead, `ap` 5 | a line that becomes something |
 | climb a line | 1 m off, 1.2 m in 2.5 s, `linear`, the eye crossing from one side to the other | two or three things in a row |
 | macro | 0.15 m off, `ap` 6, `focus` on the line, push in 8 cm | the ink gives way |
+| wide from the sill | 3 m off, bars and sill in view | the world goes dark |
 | past the frame | 0.6 to 0.9 m off, 1.5 m sideways | new chapter |
 | other side of the glass | eye at positive y | the room answers; words are mirrored, so nobody must read there |
 
@@ -125,7 +126,19 @@ Times are seconds, or `{"word": i}`, `{"word": i, "end": true}`, `{"line": n}`, 
 
 ## A place of your own
 
-`place.json` lists flat pictures in space; its format is described at the top of `tools/board_places.py`, whose helpers render a front, a room, bars and light pictures with Blender. A whiteboard or paper is one opaque picture at y = 0; set `surface.kind`. Things near the lens and bars of a frame give the parallax; stand something on the sill. Separate every lamp that should ever change into its own group, and lamps in windows into `cells`.
+Write `reels/<id>/place.py` with `GROUPS = [...]` and `PICTURES = {name: function(place, draft)}` and run `tools/board.sh place <id> --draft`; the film's `place` is then the id. Take the functions of the loft in `tools/board_places.py` as patterns: a house front with lit windows, a room seen from outside, bars, things on the sill, light on the ink. This route is young: look at every picture before you build on it. What comes out is `out/board/places/<name>/place.json`, flat pictures in space:
+
+```
+{"groups": [...], "surface_rect": [x0, top, x1, bottom], "surface_light": {"lamp": "file.npy"},
+ "lamps": [{"at": [x,y,z], "color": [r,g,b], "group": "lamp", "power": 1}],          shine on wet ink
+ "marks": {"main": [[x0, x1, z0, z1], ...]},                                          places to line up with
+ "quads": [{"name", "o": [x,y,z], "u": [x,y,z], "v": [x,y,z],                         point = o + s*u + t*v, t runs down
+   "tex": {"lamp": "a.npy", "sky": "b.npy"}, "alpha": "c.npy", "add": false, "gain": 1, "side": "in",
+   "cells": {"tex": "d.npy", "cols": 5, "rows": 7}}]}
+```
+
+Pictures are linear light, float16, H x W x 3, already multiplied by alpha; `add` is for reflections (the mirrored picture at its mirrored place, gain 0.05); `side` `in` or `out` limits a picture to cameras on that side; a quad with `cells` is a picture of lit windows whose lamps are switched one by one.
+ A whiteboard or paper is one opaque picture at y = 0; set `surface.kind`. Things near the lens and bars of a frame give the parallax; stand something on the sill. Separate every lamp that should ever change into its own group, and lamps in windows into `cells`.
 
 ## Checks
 
@@ -143,6 +156,8 @@ Times are seconds, or `{"word": i}`, `{"word": i, "end": true}`, `{"line": n}`, 
 - Layers move as a whole; a figure that walks needs several layers shown in turn.
 - Drops and lines throw no shadow on things behind them.
 - Sound is measured, never heard.
+- Camera shots may leave out things that get in the way: `"without": ["anglepoise"]` names pictures that start with these words.
+- For paper that folds, stands up and throws moving shadows in sunlight there is a sister tool in the film `207-hinglish-marker-board` (`tools/popup*.py`), if it is in your branch.
 
 ## Quick drafts
 

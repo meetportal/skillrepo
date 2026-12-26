@@ -1,6 +1,6 @@
 # Marker board: engine ready
 
-Merge `claude/marker-board` into your branch. Works now: ink, camera, light, windows, voice cut, sound, check, finish. The pictures of film A's place (loft window at night) are still being painted; your own place does not have to wait for them.
+Merge `claude/marker-board` into your branch. Works now: ink, camera, light, windows, voice cut, sound, check, finish. The loft window at night is a finished example of a place (`tools/board.sh place loft-night --draft`).
 
 ## Commands
 
@@ -14,7 +14,7 @@ tools/board.sh film  <id> ["120-180"]     all frames, goes on where it stopped; 
 tools/board.sh finish <id> <file name>    sound, both copies, reports
 ```
 
-Measured on four cores: 2 to 4 s per full size frame (1 to 2 s at half size), about 25 s more for the first frame after an engine change (compiling), 5 to 10 s to load. A film of 28 s: 45 to 60 minutes.
+Measured on four cores: 3 to 5 s per full size frame, up to 8 in macro (1 to 2 s at half size), about 25 s more for the first frame after an engine change (compiling), 5 to 10 s to load. A film of 28 s: about 80 minutes.
 
 ## What you write
 
