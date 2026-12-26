@@ -498,7 +498,7 @@ def edges(col, dep, own, prm, glo, nor, line, M, ink, rim, rimw, sx, sy):
             inked = False
             for a, b in ((0, 1), (0, -1), (1, 0), (-1, 0)):
                 j = own[y + b, x + a]
-                if j >= 0 and j != i and line[j] > 0 and dep[y + b, x + a] < t - 0.12:
+                if j >= 0 and j != i and line[j] > 0 and dep[y + b, x + a] < t - 0.12 - (0.02 * t if t < 200 else 0):
                     inked = True
                     break
             if inked:

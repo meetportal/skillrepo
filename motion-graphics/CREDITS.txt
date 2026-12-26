@@ -20,6 +20,10 @@ VOICE
 - ElevenLabs text to speech, premade voices Laura (reel 01) and Liam (reel 02), model eleven_v4
 - ElevenLabs voices Jade, Brian, Raju, Guddu, Pari, Sanket (reels 66 onward), model eleven_v4; the voice of each reel is in its script.json
 
+PIXEL STAGE (reel 208, tools/pixel*)
+- World, players, lettering and all sounds are made by the code in this repo; no outside pictures, models, fonts or samples
+- Voice: ElevenLabs voice Brian, cut from the recorded tracks of reels 71, 127 and 150
+
 FONTS AND ICONS
 - Poppins and Lora, SIL Open Font License 1.1 (studio/public/fonts)
 - Playfair Display and UnifrakturMaguntia, SIL Open Font License 1.1 (studio/public/fonts/news-*, newsprint skill)

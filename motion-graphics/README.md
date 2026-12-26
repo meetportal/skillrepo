@@ -28,7 +28,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-metro-map/SKILL.md` | skill 22: a transit map where lines draw on, stations pop, an envelope train rides, and new lines open into INBOX |
 | `skills/motion-newsprint/SKILL.md` | skill 23: a vintage front page that spins in, stamped headlines, red pen marks and a late edition with the fix |
 | `skills/motion-weather-map/SKILL.md` | skill 24: a TV weather forecast with storm clouds, radar, lightning, a sweeping front and day cards that flip to sunshine |
-| `skills/motion-pixel-quest/SKILL.md` | skill 25: an original 8-bit side-scroller with an envelope hero, a heart bar, GAME OVER, power-ups and LEVEL CLEAR |
+| `skills/motion-pixel-quest/SKILL.md` | skill 25: a pixel-art game world with real light and a free camera: envelope fighters against a stone gatekeeper, words as blocks, swarms, a fall into the sea of spam, synthesised sound (`tools/pixel*`) |
 | `skills/motion-sorting-line/SKILL.md` | skill 26: a flat factory conveyor, a red filter gate over a SPAM bin, then three lanes through a warm-up oven and a limits gate |
 | `skills/motion-replicate/SKILL.md` | skill 27: recreate a reference video frame by frame as a Mail Infra reel, measured and compared beside the original |
 | `skills/motion-launch-film/SKILL.md` | skill 28: a light product launch film, word-by-word headlines on an accent pill, cards that rise, a progress line lighting each step, tags that wipe from SPAM to INBOX |
@@ -211,6 +211,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `162-english-shadow-puppets` | the tale of the cold email: a backlit puppet theatre with velvet curtains where an envelope hero and five hundred brothers march from the castle gate of the main domain until the inbox gatekeeper slams it on the invoices too, then in act two cottages on separate domains send a few messengers a day and a reply comes back | Brian |
 | `163-hinglish-terminal` | raat ke do baje: a developer's night desk where one send from the main domain floods the terminal with bounce, spam and rate limit errors and blocks the invoice, then a new plan adds separate domains, DNS records, warm-up and limits, and the morning brings a single reply | Yashraj |
 | `164-hinglish-clay-stopmotion` | Pip ki kahani: in a claymation town, Pip the envelope and five hundred brothers leave from the main domain and end up in the spam bin with the invoice, then small cottages on separate domains send a few friends a day and Pip comes back with a reply | Guddu |
+| `208-english-pixel-quest` | round one, round two: an envelope fighter throws the whole list at the stone gatekeeper of the inbox, is blocked and punched into the sea of spam with the invoices; in the morning a crew on separate domains takes small steps, the hand becomes a step, the gate opens and a reply comes out (`tools/pixel*`) | Brian |
 
 ## Reels
 

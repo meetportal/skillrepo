@@ -14,7 +14,7 @@ tools/pixel.sh finish 209-hinglish-pixel-quest <NAME>  # sound, mix, both copies
 
 Measured on four cores: 0.45 to 0.6 s of clock per frame, a draft of 29 s in 2.5 minutes, the whole film in 7 to 9.
 
-The film file is as in ENGINE-PLAN.md. New since then:
+The film file is described in SKILL.md. In short:
 
 - `C.title(S, "WORD", paint, x, y, wide, high, side=, rot=, rise=)`: solid letters in front of the picture, placed in picture pixels (270 x 480; safe area x 18 to 252, y 68 to 325). `wide` 212 is the widest that stays safe when tilted.
 - `cell_for(word, wide, distance, fov)`: letter size for words that stand in the world.

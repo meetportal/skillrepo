@@ -122,7 +122,7 @@ def door(P, e):
     return s.ring(P["brass"], (-e * 3.7, 5.0, 0.5), 0.55, 0.12, rx(math.pi / 2))
 
 
-def arena(S, fires=True, back=True, gate_open=0.0, gate_lit=0.0, green=False, rocks=True):
+def arena(S, fires=True, back=True, gate_open=0.0, gate_lit=0.0, green=False, rocks=True, sign="INBOX"):
     """A round fighting floor over the sea, pillars with fire, the gate of the inbox behind it. The keeper stands at (0, 8.5, -17)."""
     P = S.paint
     S.add(platform(P)).add(underside(P))
@@ -132,7 +132,7 @@ def arena(S, fires=True, back=True, gate_open=0.0, gate_lit=0.0, green=False, ro
         if fires and not b:
             flame(S, (x, h + 0.5, z), 1.0, i, *(("green-glow", "#7CFF9A") if green else ("fire", "#FF9A3C")))
     if back:
-        gate(S, (0, 0, -34), gate_open, gate_lit)
+        gate(S, (0, 0, -34), gate_open, gate_lit, sign)
         S.add(causeway(P), (0, -0.4, -23))
     if rocks:
         for i, (x, y, z, k) in enumerate(((-19, 2, -14, 1.2), (21, 6, -20, 1.5), (-26, 9, -34, 1.9), (17, -4, 6, 1.0), (-17, -5, 9, 1.0), (30, 0, -42, 2.4))):

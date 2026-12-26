@@ -90,7 +90,9 @@ def fighter(S, at, yaw, t, pose={}, skin="main", bag=False, crown=False, size=1.
     f, z, (lx, ly) = q["face"], hd + 0.0, q["look"]
     for e in (-1, 1):
         x, y = e * 0.27 + lx * 0.07, -0.05 + ly * 0.06
-        if f == "happy" or q["blink"] > 0.5:
+        if q["blink"] > 0.5 and f != "happy":
+            s.cap(P["ink"], b(x - 0.1, y, z), b(x + 0.1, y, z), 0.034)
+        elif f == "happy":
             s.cap(P["ink"], b(x - 0.1, y - 0.03, z), b(x, y + 0.06, z + 0.01), 0.034).cap(P["ink"], b(x, y + 0.06, z + 0.01), b(x + 0.1, y - 0.03, z), 0.034)
         elif f == "hurt":
             s.cap(P["ink"], b(x - e * -0.1, y + 0.09, z), b(x + e * -0.09, y, z), 0.032).cap(P["ink"], b(x + e * -0.09, y, z), b(x + e * 0.1, y - 0.09, z), 0.032)
@@ -252,6 +254,13 @@ def title(S, text, mat, x, y, wide, high, side="ink", depth=0.35, rot=None, key=
     u = 32.97
     cell = wide / u / text_w(text)
     return letters(S.front, text, mat, ((x - 135) / u, (240 - y) / u, 0), cell, depth, rot, high / u / (10 * cell), key=text if key else None, side=side, **o)
+
+
+def plaque(S, x, y, wide, high, mat="ink", rot=None, z=-0.75, rise=(0, 0, 0)):
+    """A dark board behind titles when the picture there is busy. Use it after the first title of the frame."""
+    u = 32.97
+    b = Shape("plaque", line=1.0).box(S.paint[mat], (0, 0, 0), (wide / u / 2, high / u / 2, 0.12), 0.1)
+    S.front.add(b, V((x - 135) / u, (240 - y) / u, z) + np.asarray(rise, float), rot)
 
 
 @functools.lru_cache(400)
