@@ -127,9 +127,8 @@ def rebuild(Z,ID,f,jx,jy,R,p,KC,KZ,KI,KR,Kp,Kf,KM,wt,sky,out,wsum):
                         px=KC[k,j+jj,i+ii]
                         if ok: w+=q; c0+=q*px[0]; c1+=q*px[1]; c2+=q*px[2]
                         if er+(1-q)*.001<e: e=er+(1-q)*.001; g0=px[0];g1=px[1];g2=px[2]
-                if out_>0: w*=math.exp(-out_*.15); e+=out_*.02
-                if w>.02: ww=wt[k]*min(1.,w*1.5)+1e-6; s0+=ww*c0/w*1.; s1+=ww*c1/w; s2+=ww*c2/w; s+=ww
-                if out_>0 and w>0 : pass
+                if out_>0: e+=out_*.02
+                if w>.02: ww=(wt[k]*min(1.,w*1.5)+1e-6)*math.exp(-out_*.15); s0+=ww*c0/w*1.; s1+=ww*c1/w; s2+=ww*c2/w; s+=ww
                 if e<be: be=e; b0=g0;b1=g1;b2=g2
             if s>0: out[y,x,0]+=s0/s; out[y,x,1]+=s1/s; out[y,x,2]+=s2/s
             else: out[y,x,0]+=b0; out[y,x,1]+=b1; out[y,x,2]+=b2; wsum[y,x]+=1
@@ -147,7 +146,7 @@ def develop(a,mood='dark',alarm=0.,glow=None,gain=1.):
         c=hue*(l*1.05)[...,None]; c=c+core*(np.array([.75,.92,1.]) if alarm<.5 else np.array([1.,.62,.5]))*.75
         c=c+np.array([.004,.010,.020])
     else:
-        t=np.exp(-tot*1.1)[...,None]; ink=hue*.85; c=t*np.array([.93,.96,.97])+(1-t)*ink*(1-.86*smooth(1.2,5.,tot)[...,None])
+        t=np.exp(-tot*1.9)[...,None]; ink=hue*.80; c=t*np.array([.93,.96,.97])+(1-t)*ink*(1-.86*smooth(1.2,5.,tot)[...,None])
     if glow: g=1-np.exp(-x*1.6); c=c*(1-.6*g[...,None]*min(1,glow[0]))+g[...,None]*glow[0]*np.array(glow[1])
     return c.astype(np.float32)
 
@@ -163,12 +162,12 @@ def snow(F,box,sim,R,p,f,jx,jy,Z,focus,ap,out,W,H,g):
         if z<-.2: continue
         zz=z; z-=p[2]
         u=R[0,0]*x+R[0,1]*y+R[0,2]*z; v=R[1,0]*x+R[1,1]*y+R[1,2]*z; d=R[2,0]*x+R[2,1]*y+R[2,2]*z
-        if d<.35: continue
+        if d<1.5: continue
         X=W/2+jx+f*u/d; Y=H/2+jy-f*v/d; r0=f*F[i,3]/d; c=f*ap*abs(1/d-1/focus); r=math.sqrt(r0*r0+c*c)+.45
         if X<-r or X>W+r or Y<-r or Y>H+r: continue
         al=min(.92,r0*r0/(r*r)*1.15); lum=g*(.55+.45*min(1.,max(0.,1-(zz-1)/14)))
         for yy in range(max(0,int(Y-r-1)),min(H,int(Y+r+2))):
             for xx in range(max(0,int(X-r-1)),min(W,int(X+r+2))):
-                q=math.sqrt((xx+.5-X)**2+(yy+.5-Y)**2); k=min(1.,max(0.,r+.5-q)); 
+                q=math.sqrt((xx+.5-X)**2+(yy+.5-Y)**2); k=min(1.,max(0.,(r+.5-q)/(1+.45*c))); 
                 if k<=0 or Z[yy,xx]*d>1: continue
                 k*=al; out[yy,xx,0]=out[yy,xx,0]*(1-k)+k*lum*.92; out[yy,xx,1]=out[yy,xx,1]*(1-k)+k*lum*.88; out[yy,xx,2]=out[yy,xx,2]*(1-k)+k*lum*.92

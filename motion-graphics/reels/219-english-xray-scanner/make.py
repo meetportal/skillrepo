@@ -25,7 +25,8 @@ def set_state(w,name,t):
     for n in ('spamface','neon','bulb'):
         q=P.MATS[n].node_tree.nodes['Principled BSDF'].inputs
         if n!='spamface': q['Emission Strength'].default_value={'neon':1.5,'bulb':7}[n]*(.0 if good else 1)
-    bpy.data.objects['redglow'].data.energy=0 if good else 420
+    bpy.data.objects['redglow'].data.energy=0 if good else 260
+    bpy.data.objects['tow'].data.energy=1500 if name=='offer' else 0
     return ex
 def key_times(s):
     n=int(round((s['t1']-s['t0'])*30)); k=s.get('keys',4)
@@ -33,12 +34,12 @@ def key_times(s):
 def visible(w,name,kind):
     """hide what a shot must not see"""
     wall=name in('front','orbit','clean')
-    for o in w.tower.children_recursive: o['off']=name!='offer'; o.hide_render=name!='offer' or o['vis']=='x'
-    for o in w.gate.children_recursive: o['off']=name=='clean'; o.hide_render=name=='clean'
+    for o in w.tower.children_recursive: o['off']=name!='offer'; o.hide_render=name!='offer' or o.get('vis')=='x'
+    for o in w.gate.children_recursive: o['off']=name=='clean'; o.hide_render=name=='clean' or o.get('vis')=='x'
     for o in w.loco['root'].children_recursive:
         if o.get('tag')=='own': o['off']=name not in('split','leave','inbox'); o.hide_render=o['off']
     
-    for o in w.spam.children_recursive: o['off']=wall; o.hide_render=wall or o['vis']=='x'
+    for o in w.spam.children_recursive: o['off']=wall; o.hide_render=wall or o.get('vis')=='x'
     for o in w.loco['root'].children_recursive:
         if o['tag'] in('rod','tagw') if o.type=='MESH' else False: o['off']=not(name in('orbit','train','domain','crash') and (o['tag']=='rod' or name=='domain'))
 def keepmask(inst,x): return [(o['vis']!='real' if x else o['vis']!='x') and not o.get('off',False) for o,_ in inst]
@@ -88,6 +89,9 @@ if __name__=='__main__':
                 if os.path.exists(p): continue
                 q=time.time(); visible(w,s['name'],s['kind']); set_state(w,s['name'],t); bpy.context.scene.render.filepath=p[:-4]+'_part.exr'; bpy.ops.render.render(write_still=True); os.rename(p[:-4]+'_part.exr',p); print('##',p,round(time.time()-q,1),flush=True)
 
+    if cmd in('frames','test'):
+        import develop as V
+        V.run(w,shots,cmd=='test',sys.modules['__main__'])
     if cmd in('pre','xs'):
         inst=instances(w); col=colours(inst); os.makedirs(OUT+'/pre',exist_ok=True); n=int(os.environ.get('N','3'))
         for s in shots:

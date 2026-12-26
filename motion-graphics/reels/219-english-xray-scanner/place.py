@@ -170,7 +170,7 @@ def buffers(par,x,s,steel):
         put('buf',mcyl(.10,.5,'x'),(x+s*.2,q*.92,1.02),par=par,mt=steel,d=.6); put('bufh',mcyl(.24,.07,'x',32,.03),(x+s*.46,q*.92,1.02),par=par,mt=mat('rim'),d=.6)
 def loco():
     r=empty('loco'); L=7.4; W=2.9; H=3.05; z0=1.05; steel=mat('understeel'); w=[]
-    cream=mat('cream',CREAM,.32,0,1,coat=.5,bump=.03,wear=.05); red=mat('redpaint',RED,.3,0,.8,coat=.5,bump=.03,wear=.05); blue=mat('bluepaint',BLUE,.3,0,.8,coat=.5,bump=.03,wear=.05); gold=mat('gold',GOLD,.22,1,.3,bump=.02,wear=.05)
+    cream=mat('cream',CREAM,.32,0,0,coat=.5,bump=.03,wear=.05); red=mat('redpaint',RED,.3,0,0,coat=.5,bump=.03,wear=.05); blue=mat('bluepaint',BLUE,.3,0,0,coat=.5,bump=.03,wear=.05); gold=mat('gold',GOLD,.22,1,.3,bump=.02,wear=.05)
     w+=bogie(r,-2.2); w+=bogie(r,2.2)
     put('chassis',mbox(L-.2,2.5,.26,.05),(0,0,1.0),par=r,mt=steel,d=.12)
     put('shell',mbox(L,W,H,.34,8),(0,0,z0+H/2+.06),par=r,mt=cream,m=(.25,.5,.25),t=.035,tag='shell')
@@ -197,9 +197,9 @@ def loco():
     for s in (-1,1):
         y=s*(W/2+.01); sx=2.25
         put('stampgold',mprism(perf(.62,.78),.05,0,'xz'),(sx,y,zc+1.98),par=r,mt=mat('stamp',(.92,.90,.84),.5,0,0,bump=0,wear=0),m=MID,d=.6)
-        put('glass',mbox(.96,.03,1.26,.01),(sx,y+s*.025,zc+1.98),par=r,mt=mat('window',(1,.62,.28),emit=3.2),m=MID,d=.6)
+        put('glass',mbox(.96,.03,1.26,.01),(sx,y+s*.025,zc+1.98),par=r,mt=mat('window',(1,.62,.28),emit=1.3),m=MID,d=.6)
         put('winbar',mbox(.05,.05,1.26,.01),(sx,y+s*.035,zc+1.98),par=r,mt=red,m=MID,d=.6); put('winbar',mbox(.96,.05,.05,.01),(sx,y+s*.035,zc+1.88),par=r,mt=red,m=MID,d=.6)
-        o=put('name',mtext('HELLO',1.32,.07,'Anton',3.95,.012,1.08),(-1.0,y,zc+1.12),(0,0,0 if s<0 else math.pi),r,gold,d=.35)
+        o=put('name',mtext('HI THERE',1.30,.07,'Anton',4.15,.012,1.06),(-1.0,y,zc+1.12),(0,0,0 if s<0 else math.pi),r,gold,d=.35)
         for i in range(3): put('wave',mtube([(1.18+.0+k*.045,y,zc+2.52-i*.13+.035*math.sin(k*.9)) for k in range(12)],.013,6),par=r,mt=steel,m=MID,d=.4)
     # destination plate at the back, lights up when it has its own domain
     put('plate',mbox(.10,2.3,1.62,.04),(-L/2-.05,0,zc+1.62),par=r,mt=steel,t=.01)
@@ -211,7 +211,7 @@ def loco():
     put('rseal',mprism([(p*1.25,q*1.25) for p,q in pts],.14,.045,'xy'),(.45,0,zr+.10),par=r,mt=mat('wax'),m=MID,d=1.)
     put('rsealring',mring(.42,.03),(.45,0,zr+.18),par=r,mt=gold,d=.5)
     for i in range(15):
-        for s in (-1,1): put('airmail',mprism([(-.15,-.11),(.07,-.11),(.15,.11),(-.07,.11)][::1],.03,.006,'xy'),(-L/2+.5+(L-1.0)*i/14,s*(W/2-.24),zr-.01),par=r,mt=red if i%2 else blue,m=MID,d=.3)
+        for s in (-1,1): put('airmail',mprism([(-.15,-.11),(.07,-.11),(.15,.11),(-.07,.11)][::1],.03,.006,'xy'),(-L/2+.5+(L-1.0)*i/14,s*(W/2-.30),zr+.012),par=r,mt=red if i%2 else blue,m=MID,d=.3)
     coupler(r,-L/2-.02,-1,steel); buffers(r,-L/2,-1,steel); buffers(r,L/2-.2,1,steel)
     # ---- inside
     I=dict(vis='x'); eng=empty('engine',(-1.35,0,zc+.42),r); pist=[]
@@ -273,7 +273,7 @@ def wagon(name,word,col):
     put('chassis',mbox(L+.1,2.3,.24,.04),(0,0,1.0),par=r,mt=steel,d=.12)
     b=empty('body',(0,0,1.14),r); container(b,L,W,H,col,name)
     for s in (-1,1): coupler(r,s*(L/2+.03),s,steel); buffers(r,s*L/2,s,steel)
-    if word: put('word',mtext(word,2.1,.20,'Anton',6.2,.02,1.06),(0,-.55,1.14+.30),par=r,m=STEEL,d=1.5,vis='x',tag='word')
+    if word: put('word',mtext(word,2.1,.20,'Anton',6.2,.02,1.06),(0,-.55,1.14+.30),par=r,m=STEEL,d=3.2,vis='x',tag='word')
     for i in range(13):
         x=-3.05+i*.51
         paper(r,x,.95,1.28,R.uniform(1.1,2.4))
@@ -342,10 +342,10 @@ def gate(x,y):
         put('side',mbox(26,.5,9,0),(13.2,s*5.2,4.2),par=r,mt=br,m=MID,d=.1)
         for k in range(6): put('ilamp',mbox(1.5,.12,.25,.03),(2.5+k*4,s*3.6,5.0),par=r,mt=mat('ilamp',(1,.62,.28),emit=26),vis='real')
     put('cornice',mbox(1.1,11.4,.35,.05),(-.05,0,8.55),par=r,mt=st,m=MID,d=.2); put('ceil',mbox(26,10.4,.4,0),(13.2,0,9),par=r,mt=br,m=MID,d=.1); put('back',mbox(.4,10.4,9.4,0),(26,0,4.4),par=r,mt=mat('warmwall',(.75,.48,.25),.8,0,0),m=MID,d=.1); put('ifloor',mbox(26,10,.1,0),(13.4,0,-.22),par=r,mt=mat('ifl',(.35,.26,.18),.35,0,0),m=MID,d=.1)
-    put('inboxword',mtext('INBOX',1.75,.34,'Anton',6.6,.03,1.14),(-.62,0,6.42),(0,0,-math.pi/2),r,mat('inboxlit',(1,.70,.34),emit=5.5),d=.4,tag='clear')
+    put('inboxword',mtext('INBOX',1.8,.14,'Anton',7.0,.02,1.18),(-.62,0,6.42),(0,0,-math.pi/2),r,mat('inboxlit',(1,.60,.24),emit=1.5),d=.4,tag='clear')
     return r
 def mast(x,y,h,ang):
-    steel=mat('understeel'); r=empty('mast',(x,y,-.3)); put('pole',mcyl(.16,h,'z',16,0,.09),(0,0,h/2),par=r,mt=steel,d=.4); put('head',mbox(2.3,.18,.9,.03),(0,0,h),(0,0,ang),r,steel,d=.3)
+    steel=mat('understeel'); r=empty('mast',(x,y,-.3)); v='real' if y<0 else 'both'; put('pole',mcyl(.16,h,'z',16,0,.09),(0,0,h/2),par=r,mt=steel,d=.25,vis=v); put('head',mbox(2.3,.18,.9,.03),(0,0,h),(0,0,ang),r,steel,d=.3,vis=v)
     for i in (-.75,0,.75):
         for z in (-.22,.22): put('fl',mbox(.5,.06,.32,.02),(i*math.cos(ang)+.13*math.sin(ang),i*math.sin(ang)-.13*math.cos(ang),h+z),(0,0,ang),r,mat('flood',(1,.80,.55),emit=60),vis='real')
 CURIO=['Rockingchair_01','ceiling_fan','cannon_01','horse_statue_01','Ukulele_01','boombox','barrel_03','vintage_grandfather_clock_01','spinning_wheel_01','metal_tool_chest','brass_pot_01','old_tyre','Lantern_01','wooden_crate_01']
@@ -368,7 +368,7 @@ def yard():
     ph('overhead_crane',(-34,TRACK2+14,8),2.6,0,vis='real'); 
     for x,y,a in ((2.2,-5.6,.2),(2.6,-7.4,.1),(5.0,3.3,1.5),(-20,3.2,.1),(-22,3.3,0)): ph('concrete_road_barrier',(x,y,-.2),1.2,a,vis='real')
     for x,y in ((-9,3.2),(12,3.1)): ph('utility_box_01',(x,y,-.2),1.4,0,vis='real')
-    for x,y in ((-12,-5.5),(-11.2,-5.9),(-11.6,-5.0),(8,3.4)): ph('barrel_03',(x,y,-.2),1.2,R.uniform(0,6),vis='real')
+    for x,y in ((-5.4,-9.6),(-4.7,-9.1),(-13.6,-10.2),(8,3.4)): ph('barrel_03',(x,y,-.2),1.2,R.uniform(0,6),vis='real')
     return s,g
 def lights():
     w=bpy.data.worlds.new('w'); bpy.context.scene.world=w; w.use_nodes=True; nt=w.node_tree; e=nt.nodes.new('ShaderNodeTexEnvironment'); e.image=bpy.data.images.load(PH+'qwantani_dusk_2_puresky.hdr'); nt.links.new(e.outputs[0],nt.nodes['Background'].inputs[0])
@@ -377,8 +377,8 @@ def lights():
         l=bpy.data.lights.new(n,'AREA'); l.shape='RECTANGLE'; l.size=size; l.size_y=sy or size; l.energy=power; l.color=col; o=bpy.data.objects.new(n,l); bpy.context.collection.objects.link(o); o.location=loc; o.rotation_euler=(Vector(look)-Vector(loc)).to_track_quat('-Z','Y').to_euler(); o.visible_camera=False; return o
     W=(1,.74,.46)
     area('m1',(-14,-7.8,11.5),(-10,0,1),2.4,1500,W); area('m2',(4,TRACK2+3,12.6),(-2,1,1),2.4,1200,W); area('m3',(-46,-7.4,12),(-40,2,0),2.4,1100,W); area('m4',(-26,TRACK2+3,12.6),(-22,0,0),2.4,1100,W); area('m5',(30,TRACK2+3,12),(34,TRACK2,0),2.4,1100,W)
-    area('redglow',(-1.6,0,4.2),(-8,0,1),9,900,(1,.07,.03),4.5); area('gatel',(45,TRACK2,3.0),(36,TRACK2,0),4,1500,(1,.6,.28),4.5)
-    area('gatew',(41,TRACK2,8.2),(45.5,TRACK2,6.5),6,260,(1,.7,.4),1)
+    area('redglow',(-1.6,0,4.2),(-8,0,1),9,900,(1,.09,.05),4.5); area('gatel',(45,TRACK2,3.0),(36,TRACK2,0),4,1500,(1,.6,.28),4.5)
+    area('tow',(-13,-19,10),(-9,-5,4.5),4,1500,(1,.80,.58)); area('gatew',(41,TRACK2,8.2),(45.5,TRACK2,6.5),6,260,(1,.7,.4),1)
 def head(par):
     l=bpy.data.lights.new('headbeam','SPOT'); l.energy=9000; l.color=(1,.82,.55); l.spot_size=.8; l.spot_blend=.7; l.shadow_soft_size=.25; o=bpy.data.objects.new('headbeam',l); bpy.context.collection.objects.link(o); o.parent=par; o.location=(3.98,0,2.53); o.rotation_euler=(0,-math.pi/2+.04,0); return o
 
@@ -388,7 +388,7 @@ def buried():
     for y,z,r in ((-1.9,-1.5,.20),(2.9,-2.3,.30),(9,-1.7,.18)): put('main',mcyl(r,190,'x',32),(0,y,z),t=.02,vis='x',mt=st); [put('flange',mring(r+.02,.04,'x'),(x,y,z),vis='x',mt=st,d=.5) for x in range(-60,60,5)]
     for j in range(4):
         y=-3+j*2.1; put('cable',mtube([(x,y+.25*math.sin(x*.35+j),-.95-.22*j+.12*math.sin(x*.5+j*2)) for x in np.arange(-70,72,1.0)],.035,6),vis='x',mt=st,m=(0,.4,.6),d=1.5)
-    for x in range(-64,66,8): put('down',mtube([(x+3,-1.9,-1.5),(x+3,-1.7,-3.2),(x+3.5,2.6,-3.4),(x+3.5,2.9,-2.3)],.12),vis='x',mt=st,t=.015); put('pit',mcyl(.75,1.9,'z',32),(x,-1.9,-1.3),vis='x',mt=st,m=MID,t=.05)
+    for x in range(-64,66,8): put('down',mtube([(x+3,-1.9,-1.5),(x+3,-1.7,-3.2),(x+3.5,2.6,-3.4),(x+3.5,2.9,-2.3)],.12),vis='x',mt=st,t=.015); put('pit',mcyl(.75,1.9,'z',32),(x,-1.9,-1.3),vis='x',mt=st,m=MID,t=.012)
     ms=[]
     for k in range(6):
         bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=2,radius=1)
@@ -419,7 +419,7 @@ def tower():
     r=empty('tower',(*TOWER,-.12)); st=mat('understeel'); h=2.6
     for i,(s,n,c) in enumerate((('WHEN IT WORKS','navy',COLS[2][1]),('PAY ONLY','brick',COLS[6][1]),('mailinfra.co','teal',COLS[0][1]),('START FREE','ochre',COLS[3][1]))):
         e=empty('tbox',(R.uniform(-.04,.04),R.uniform(-.05,.05),i*h),r); container(e,8.7,2.6,h-.03,c,n,t=.02)
-        put('offer',mtext(s,1.92,.16,'Anton',8.0,.015,1.05),(0,-.5,.34),par=e,mt=st,vis='x',d=2.2,tag='offer%d'%(3-i))
+        put('offer',mtext(s,1.92,.12,'Oswald' if s[0]=='m' else 'Anton',7.9,.012,1.12 if s[0]=='m' else 1.07),(0,-.9,.34),par=e,mt=st,vis='x',d=5,tag='offer%d'%(3-i))
         for k in range(26): paper(e,-4.0+k*.32,R.uniform(.3,.9),.1,R.uniform(.2,1.6),.3,.3)
     for q in r.children_recursive: q['tw']=1
     return r
