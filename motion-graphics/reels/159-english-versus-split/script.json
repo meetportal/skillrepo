@@ -1,0 +1,66 @@
+{
+  "title": "Same Monday",
+  "language": "english",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "voice_name": "Brian",
+  "model_id": "eleven_v4",
+  "voice_settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.75
+  },
+  "takes": 3,
+  "lines": [
+    {
+      "text": "Two founders. Same product. Same Monday.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Left side sends five hundred cold emails from the company domain.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Right side sends twenty, from a separate domain that's been warming up for weeks.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Tuesday. Left side: wow, look at all those sends.",
+      "gap_after": 0.4
+    },
+    {
+      "text": "Right side: one reply.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Wednesday. Left side's invoices start bouncing.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Right side: three replies.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Friday. Left side is googling how to get out of spam.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Right side is booking calls.",
+      "gap_after": 0.55
+    },
+    {
+      "text": "Same effort. Different setup.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Mailinfra=Mail_Infra gives you the right side.",
+      "gap_after": 0.25
+    },
+    {
+      "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+      "gap_after": 0.15
+    },
+    {
+      "text": "Pay once it works.",
+      "gap_after": 0.0
+    }
+  ]
+}
