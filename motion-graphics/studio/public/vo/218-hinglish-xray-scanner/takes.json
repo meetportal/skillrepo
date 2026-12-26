@@ -1,0 +1,146 @@
+[
+ {
+  "line": 0,
+  "source": "72-hinglish-xray-scanner",
+  "take_from": 1.59,
+  "take_to": 2.52,
+  "start": 0.0,
+  "pause_after": 0.3
+ },
+ {
+  "line": 1,
+  "source": "72-hinglish-xray-scanner",
+  "take_from": 3.02,
+  "take_to": 3.38,
+  "start": 1.23,
+  "pause_after": 0.24
+ },
+ {
+  "line": 1,
+  "source": "72-hinglish-xray-scanner",
+  "take_from": 3.61,
+  "take_to": 4.55,
+  "start": 1.83,
+  "pause_after": 0.4
+ },
+ {
+  "line": 2,
+  "source": "72-hinglish-xray-scanner",
+  "take_from": 8.1,
+  "take_to": 8.56,
+  "start": 3.17,
+  "pause_after": 0.32
+ },
+ {
+  "line": 2,
+  "source": "72-hinglish-xray-scanner",
+  "take_from": 8.94,
+  "take_to": 9.9,
+  "start": 3.95,
+  "pause_after": 0.4
+ },
+ {
+  "line": 3,
+  "source": "72-hinglish-xray-scanner",
+  "take_from": 10.43,
+  "take_to": 11.78,
+  "start": 5.31,
+  "pause_after": 0.38
+ },
+ {
+  "line": 3,
+  "source": "72-hinglish-xray-scanner",
+  "take_from": 12.15,
+  "take_to": 12.57,
+  "start": 7.04,
+  "pause_after": 0.45
+ },
+ {
+  "line": 4,
+  "source": "72-hinglish-xray-scanner",
+  "take_from": 13.24,
+  "take_to": 13.81,
+  "start": 7.91,
+  "pause_after": 0.36
+ },
+ {
+  "line": 4,
+  "source": "72-hinglish-xray-scanner",
+  "take_from": 14.17,
+  "take_to": 14.8,
+  "start": 8.84,
+  "pause_after": 0.38
+ },
+ {
+  "line": 5,
+  "source": "72-hinglish-xray-scanner",
+  "take_from": 15.27,
+  "take_to": 19.22,
+  "start": 9.85,
+  "pause_after": 0.32
+ },
+ {
+  "line": 6,
+  "source": "72-hinglish-xray-scanner",
+  "take_from": 19.7,
+  "take_to": 21.38,
+  "start": 14.12,
+  "pause_after": 0.55
+ },
+ {
+  "line": 7,
+  "source": "72-hinglish-xray-scanner",
+  "take_from": 23.7,
+  "take_to": 25.89,
+  "start": 16.35,
+  "pause_after": 0.34
+ },
+ {
+  "line": 8,
+  "source": "72-hinglish-xray-scanner",
+  "take_from": 26.31,
+  "take_to": 27.8,
+  "start": 18.88,
+  "pause_after": 0.36
+ },
+ {
+  "line": 9,
+  "source": "72-hinglish-xray-scanner",
+  "take_from": 32.53,
+  "take_to": 33.4,
+  "start": 20.73,
+  "pause_after": 0.4
+ },
+ {
+  "line": 9,
+  "source": "72-hinglish-xray-scanner",
+  "take_from": 33.9,
+  "take_to": 34.37,
+  "start": 22.0,
+  "pause_after": 0.33
+ },
+ {
+  "line": 9,
+  "source": "72-hinglish-xray-scanner",
+  "take_from": 34.71,
+  "take_to": 35.49,
+  "start": 22.8,
+  "pause_after": 0.35
+ },
+ {
+  "line": 10,
+  "source": "72-hinglish-xray-scanner",
+  "take_from": 39.33,
+  "take_to": 40.38,
+  "start": 23.93,
+  "pause_after": 0.46
+ },
+ {
+  "line": 10,
+  "source": "72-hinglish-xray-scanner",
+  "take_from": 40.84,
+  "take_to": 42.79,
+  "start": 25.44,
+  "pause_after": 0
+ }
+]
