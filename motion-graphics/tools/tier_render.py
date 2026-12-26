@@ -35,6 +35,7 @@ def frames_of(s, n):
 class Stage:
     def __init__(self, film, size):
         self.film, self.size = film, size
+        tp.PRINTS = film.out / "prints"
         self.T = tm.build(film.spec, tc.own(film, "place"))
         kinds = dict(tp.KINDS)
         mine = tc.own(film, "items")

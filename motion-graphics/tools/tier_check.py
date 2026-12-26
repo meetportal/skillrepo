@@ -32,7 +32,7 @@ def words_seen(film, s, f):
     """printed words in the frame -> [(where, text, cap height px, x0, x1, y0, y1)]"""
     v = film.camera(s, f)
     t = f / tc.FPS
-    P = film.out.parent / "prints"
+    P = film.out / "prints"
     out = []
 
     def add(where, text, meta, centre, w, h):

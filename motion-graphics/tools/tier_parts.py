@@ -3,6 +3,7 @@ import json
 import math
 import pathlib
 import sys
+import zlib
 
 import bmesh
 import bpy
@@ -14,7 +15,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import tier_setup  # noqa: E402
 
 CACHE = tier_setup.CACHE
-PRINTS = CACHE.parent / "prints"
+PRINTS = CACHE.parent / "prints"                           # tier_render sets it to the folder of the film: two films must never share a label
 COLOURS = {"blue": (0.020, 0.075, 0.30), "mint": (0.10, 0.50, 0.32), "yellow": (0.85, 0.42, 0.03), "coral": (0.80, 0.11, 0.06), "cream": (0.80, 0.70, 0.52), "red": (0.55, 0.018, 0.012),
            "green": (0.006, 0.16, 0.045), "petrol": (0.012, 0.075, 0.080), "ink": (0.012, 0.014, 0.020), "white": (0.85, 0.83, 0.78), "grey": (0.30, 0.31, 0.31), "beige": (0.52, 0.42, 0.29),
            "brass": (0.72, 0.42, 0.12), "gold": (0.90, 0.48, 0.05), "orange": (0.85, 0.19, 0.02), "violet": (0.16, 0.07, 0.42), "teal": (0.02, 0.26, 0.27), "steel": (0.34, 0.35, 0.36), "black": (0.02, 0.02, 0.02)}
@@ -314,7 +315,7 @@ def print_image(name, lines, size, paper, ink, face="anton", pad=0.08, px=1400, 
         cap = max(m[0] for m in meta)
         (PRINTS / f"{name}.json").write_text(json.dumps({"cap": cap / h, "w": max(m[1] for m in meta) / w, "cy": (meta[0][2] + meta[-1][2]) / 2 / h, "block": (meta[-1][2] - meta[0][2] + (meta[0][0] + meta[-1][0]) / 2) / h}))
     if weather:                                           # ink that did not take everywhere, dirt at the edges
-        r = np.random.default_rng(abs(hash(name)) % 1000)
+        r = np.random.default_rng(zlib.crc32(name.encode()) % 1000)
         a = np.asarray(im, np.float32)
         n = np.asarray(Image.fromarray((r.random((h // 6 + 1, w // 6 + 1)) * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC).filter(ImageFilter.GaussianBlur(4)), np.float32) / 255
         big = np.asarray(Image.fromarray((r.random((7, 9)) * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC), np.float32) / 255

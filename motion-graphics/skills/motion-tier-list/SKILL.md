@@ -171,6 +171,7 @@ Shot: `from`, `view`, `push` (0.03 to 0.05), `side` (metres, up to 0.06), `hand`
 | gauge | at [1.05, 2.95], across 0.6 to 0.75, lens 55 |
 | offer, three bays | at [0, 1.81], across 1.8, az 0, shutters on A, B, C |
 
+- For a tier with its letter set `focus` to the front of the thing (`[0.2, 0.25, tier + 0.2]`) and `f` 4.5, or its word is soft.
 - Aim below the thing: with `at` 0.35 lower than the middle of the thing it sits at y 650, in the safe area, and the sign stays out of the picture. A half-cut sign looks like a mistake.
 - Looking up (`el` below -6) the front lip hides the lower part of the thing.
 - Neighbouring shots: a third larger or smaller, or 20 degrees apart.
@@ -192,6 +193,7 @@ Every event makes its own synthesised sound at its own time. `sound`: `space` `h
 
 ## Limits
 
+- One film at a time: a second render or `look` on the same four cores slows both.
 - Things do not collide with each other. Plan falls so that they miss, or use `rest`.
 - Only `mailbox`, and own kinds with a fine mesh, crumple well. Boxes just get flat.
 - In a still shot the camera cannot travel: `push` over 0.06 or `side` over 0.08 tears edges. Take a path.

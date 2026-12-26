@@ -25,3 +25,5 @@ Keep the bill low: things far apart that move at the same time make one big rect
 See `SKILL.md`. Not tested by film A: `move` with long arcs over the machine, `lid`, own `items.py`, own `place.py` with other wall distances. Report faults in `reels/211-hinglish-tier-list/ENGINE-ISSUES.md`; it is read every 20 minutes.
 
 ## Notes after this file
+- **26 December, 11:10 UTC.** Labels (words printed on things) are now kept per film in `out/tier/<id>/prints`. Before that, two films rendered on one machine at the same time overwrote each other's words.
+- Measured with film 210: 507 rectangles at 12 s on average, 18 plates at 70 s, 139 traced frames at 21 s: about 2.4 h for 29 s of film. To get to 90 minutes: at most 80 traced frames, and nothing that moves over the whole picture for more than a second.
