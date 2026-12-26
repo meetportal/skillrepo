@@ -60,6 +60,51 @@ def on_screen(s, sh, t):
     return out
 
 
+def corners(s, n, a, t):
+    from chat_sim import shape
+    out = []
+    for b in shape(a):
+        m = cc.pose_matrix(s, n, a, t)
+        R = m[:3, :3] @ (cc.quat_mat(b["q"]) if "q" in b else np.eye(3))
+        k = np.linalg.norm(R, axis=0)
+        out.append((( m @ [*b["at"], 1])[:3], R / k, np.array(b["half"]) * k))
+    return out
+
+
+def cross(A, B, slack=0.0015):
+    """how deep two boxes sit in each other, metres (separating axes)"""
+    (ca, Ra, ha), (cb, Rb, hb) = A, B
+    ax = [*Ra.T, *Rb.T] + [np.cross(u, v) for u in Ra.T for v in Rb.T]
+    deep = 1.0
+    for x in ax:
+        n = np.linalg.norm(x)
+        if n < 1e-6:
+            continue
+        x = x / n
+        deep = min(deep, (np.abs(Ra.T @ x) @ ha) + (np.abs(Rb.T @ x) @ hb) - abs((cb - ca) @ x))
+        if deep < slack:
+            return 0.0
+    return deep
+
+
+def crossings(s, sh):
+    """actors that go through each other while the camera sees them"""
+    room, seen = s["views"][sh["view"]]["room"], {}
+    cast = {n: a for n, a in cc.expand(s).items() if a["room"] == room and a["prop"] in ("slab", "envelope", "vault")}
+    for f in range(sh["f0"], sh["f1"], 2):
+        t = f / 30
+        P = {n: corners(s, n, a, t) for n, a in cast.items() if not ("from" in a and t < cc.when(s, a["from"])) and not ("until" in a and t >= cc.when(s, a["until"]))}
+        P = {n: b for n, b in P.items() if b and b[0][0][2] > 0.004}
+        N = list(P)
+        for i, a in enumerate(N):
+            for b in N[i + 1:]:
+                if np.linalg.norm(P[a][0][0] - P[b][0][0]) < 0.2:
+                    d = max(cross(x, y) for x in P[a] for y in P[b])
+                    if d > 0.003:
+                        seen.setdefault((a, b), []).append((d, t))
+    return seen
+
+
 def main():
     s = cc.load(sys.argv[1])
     F, sh = s["frames"], s["shots"]
@@ -114,6 +159,15 @@ def main():
                     say(False, f"shot {x['i']}: '{q}' leaves the safe area")
                 if age < 0.5 and not x.get("free"):
                     say(False, f"shot {x['i']}: '{q}' can be read only {age:.1f} s")
+    print()
+    for x in sh:
+        if s["views"][x["view"]].get("run"):
+            C = crossings(s, x)
+            for (a, b), v in sorted(C.items(), key=lambda q: -max(q[1])[0])[:6]:
+                d, t = max(v)
+                say(False, f"shot {x['i']}: {a} and {b} go {d * 1000:.0f} mm through each other at {t:.2f} s")
+            if not C:
+                say(True, f"shot {x['i']}: nothing goes through anything")
     x = sh[-1]
     L = on_screen(s, x, (F - 1) / 30)
     if L:

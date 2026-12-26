@@ -1,66 +1,145 @@
 ---
 name: motion-chat-story
-description: Build a voiced chat-story reel (1080x1920, 30 fps) in Remotion with no footage. A phone floats in a dark warm room full of bokeh, a text thread between two people plays out, the voice-over is a voice note whose transcript bubbles light up word by word, a camera pushes into single bubbles, flies problem chips out of the phone and tracks a checklist message as it ticks off, then dives into the last bubble and circle-reveals the cream end card. Use for Mail Infra explainers in Hinglish or English, or any product whose pitch works as "a friend explains it over text".
+description: Film typed messages between people as a real little drama (1080x1920, 30 fps), with no footage. Real-looking phones lie on tables, car seats and kitchen counters in lit rooms; the lens goes close over the glass with reflections and depth of field; someone types, hesitates, reads and does not answer; and messages leave the phone as heavy slabs and small paper envelopes that build, slam, fall and hop on the table. Blender traces plates, a developer step draws the chat sharp through the lens, sound comes from the events. Use for "a crew plans it in a group chat", a client who does not answer, a fight or a deal over text, peer advice, any pitch that works as a conversation, in English or Hinglish.
 ---
 
 # motion-chat-story
 
-> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+> **Build to `motion-build`.** Safe zones, words and the ending come from there: no digits, no end card, the brand is Mailinfra, no Poppins or Lora, no emoji. This skill has no music; the room and the things in it are the sound.
 
-Reference build: `reels/05-hinglish-chat-story` (composition `ChatStory`, code in `studio/src/v4/reel05/`, entry `studio/src/v4/reel05/entry.ts`). Same voice pipeline as `skills/motion-kinetic-type/SKILL.md`.
+You film people who are not in the picture. Their phones, their rooms and what their messages do to the table are the actors. Decide first: who wants what, who does not answer, and which ONE message becomes a thing.
 
-Build: `GL=swangle CONC=3 ENTRY=src/v4/reel05/entry.ts OUT=out/v4 MUSIC=studio/public/music/hear-what-they-say.mp3 MUSIC_START=66 MUSIC_DB=-10 tools/build.sh 05-hinglish-chat-story ChatStory mailinfra_reel05_chat-story_hinglish 5.0`. Voice pauses from `reels/05-hinglish-chat-story/pauses.py` (base take in `vo_base.wav`), cues from `cues.py`. DOM only, but the 3D-transformed phone is rasterised again every frame: on a shared 8-core box without a GPU it takes about 6 to 8 s per frame, so check with stills from one browser (`renderStill` in a loop) instead of preview renders.
+## What went wrong in the first version, so do not repeat it
 
-## Look
+A phone floated in dark bokeh for the whole film. No table, no room, no shadow. Small bubbles repeated every spoken word. Problem and fix were both orange on navy. The end was a cream card. `chat.sh check` now looks for most of this. Treat each `!!` line as something to solve.
 
-- World: near-black warm room (`#1F1C30` to `#06070C`), a warm lamp glow top left, 17 lens-bokeh discs (soft fill, brighter rim) that parallax against the camera and grow on push-ins, a cool glow behind the phone, grain 0.08, vignette.
-- Phone: dark device frame with a rim highlight and a moving screen glare; dark chat UI of our own design (no WhatsApp or iMessage look). Outgoing bubbles are an orange gradient (brand accent) with ink text and read ticks; incoming bubbles are navy tiles with white text.
-- Type: Poppins only, 56 px in bubbles, 50 px minimum anywhere on the screen so that the full-phone shot at scale 0.86 still renders at least 44 px.
+## The story in pictures
 
-## Recipe
+- **One message, one picture.** A shot carries one key message of one to four words, 110 px high or more, better 200. Older messages may stay above it, out of focus.
+- **The chat says something else than the voice.** Voice: "And now the guard knows our face." Screen: a photo with red brackets, "Face known.", three small faces that have read it, and nobody writes.
+- **Silence is acting.** Typing dots that stop, read marks without an answer, a word taken back in the composer. Use one such moment per film.
+- **A message leaves the phone once or twice**, at the point where talk turns into fact. It rises out of the glass, flies, and lands with weight on its word.
+- **Another room for another person.** Two to four rooms; time of day tells the turn: night for the problem, first sun for the answer.
+- **Bad and good never look alike.** Bad: one red lamp, the others almost out, things thrown about. Good: warm light out of an open door, green eye, one calm envelope at a time.
+- **First frame is a poster**: a big message that promises trouble, and dots that already move.
+- **The offer is a chat too**: START FREE large, then the address, then the pay line in two lines ("Pay only when / it's working."), so nobody reads "pay once". The camera still moves.
 
-1. Voice: one take of the friend's voice note, starting at 0.45 s (mix `vo_at` 0.2 s plus the take's own lead). No long lead-in: the first word must arrive within half a second. Compute 44 RMS bars from the take into `bars.json` for the voice-note waveform.
-2. Thread: start with six old messages already in the chat so the upper third of the first frame is not empty. The founder's question is already typed in the composer at frame 0 (the hook text) and sends on frame 3 while the camera is already swinging out of a tilted close shot.
-3. The voice note bubble plays with the take (progress = VO position). Every spoken sentence also arrives as a transcript bubble whose words light from slate to white on their own word start (`Karaoke`), with the key words in red, orange or brand blue. These bubbles are the captions.
-4. Layout is computed, not measured: every message has a fixed height (`textHeight(lines)`), messages stack from the composer upward and each new one grows in with expoOut, so the thread scrolls naturally. The camera reads the same `layout(f)` to aim at a bubble while it moves.
-5. Camera is a list of keys `{at, dur, to(f), ease}`; each blends from the state of the previous keys to a (possibly moving) target. Shots: open macro on the composer, pull to the full phone, push into the diagram bubble, wide tilted phone with chips flying out, full phone, row-by-row tracking on the checklist, full phone, dive into the last bubble.
-6. Rich bubbles carry the beats: a diagram bubble (envelopes stream into one domain pill that heats, shakes, cracks and gets a "burned" tag), a checklist card from "Mail Infra" whose rows tick on their words with a little proof visual each (domains split into three pills, a warm-up bar fills, three shields light, a limit slider snaps into the green).
-7. End: the founder's reply is typed in three human bursts, sends, and a cream iris with a peach rim grows out of the send button over 13 frames (ease-out on the radius so the covered area grows evenly). The room warms toward amber during the checklist so the cream card is not a jump. The reel's own end card (`endcard.tsx`, a copy of the shared one made bigger) starts 3 frames before the iris finishes, with its peach glow at the iris origin, logo, two-line headline at 74 px, proof rows at 52 px, a 96 px gold pill, a hit at frame 44 and a looping shine.
+A shape that works for 28 s: macro of the first message (1.7 s) → the plan climbs out of the phone (4, two views) → plan A, typed (1) → the crowd rushes (2) → macro: from where (1.5) → alarm (1) → the chat goes quiet (2) → plan B (1) → flight over new phones (2.5) → one at a time (2) → another room (2) → from inside the vault (1) → the answer at dawn (1.5) → offer (5.5).
 
-## Rules the build proved
+### Other stories it can tell
 
-- Keep push-ins at or under 1.2x on left-aligned cards, centre x on the card (not the screen), or the left edge of the text crops.
-- Fly-out chips sit over the dimmed, blurred full-width phone (never shrink the phone to the side: its text drops under 44 px and it crops at x=0). Give each chip its own depth and x offset, keep them inside x 60 to 900, and fly them toward the camera and out in 8 frames so they are gone before the next card lands.
-- Do not give the first frame an empty chat: seed old messages.
-- Sound is small and tactile: synthesized pops for bubbles, a filtered-noise send whoosh, key clicks while typing, a soft two-tone tick per checklist row, a low thud on "burned", a shimmer under the end reveal (`studio/public/sfx/05-*.wav`).
+- *The client who read it.* One phone, night to morning: read marks, no answer. The unpaid invoice slab gets heavier on the table; at dawn an answer lifts it off.
+- *Family group.* Everyone writes at once, slabs pile up over one small important message; the fix is a table of its own for it.
+- *Two flatmates in two kitchens.* The same words arrive as a warm lamp in one room and as a locked box in the other.
+- *The apology.* A person types, deletes, types. The words they delete drop off the phone and stay lying there.
 
-## Pitfalls from the blind review (5/10, fixed in round 2)
+## How it works
 
-- A frozen first frame and a 1.4 s wait for the voice lost the hook. Frame 0 must already move (camera swing) and show the hook text.
-- A crash zoom into the reply bubble that snapped in 3 frames, held while a dot grew inside a word, then covered 40 % in one frame read as a glitch. Grow the iris from the send button, ease-out, no hold.
-- The burned domain drawn as a red pill with a black zigzag read as a render error. Heat it: displacement shimmer, embers, charred inner shadow, a flash and a small camera shake; the text stays readable.
-- `backdrop-filter` and `filter: blur()` glows inside the 3D phone are very slow in software GL; use plain gradients.
-- The shared end card fills only the top 65 % of the frame; keep the reel's own bigger copy and centre the column at x 490 so nothing reaches the right rail.
+Blender traces each view with **black screens**, every lamp and every screen's glow as a layer of its own. `chat_film.py` mixes the layers, moves the camera through them by depth, draws the chat as vectors through the same lens onto the glass, blurs it by the depth of field, and hides it where a thing stands in front. So **words, chat timing and grade never need new plates**. In still and path views lamp levels are free too. In a run the light is mixed while tracing.
 
-## Files
+| View | Traced | Use |
+|---|---|---|
+| still | one picture | macros over the glass; `move` and the hand give life |
+| `path` | a row of pictures on the way | one or two real camera moves with parallax; nothing on the table may move |
+| `run` | one clean background, then per frame only the area where things move | slabs, envelopes, doors, falling; the camera nearly stands |
 
-| Piece | File |
+| File | Does |
 |---|---|
-| Phone parts: `Bubble`, `Karaoke`, `VoiceNote`, `TypingDots`, `Ticks`, `Header`, `Composer`, `Icon` | `studio/src/v4/reel05/phone.tsx` |
-| Thread, layout, camera keys, room, diagram, checklist, chips, iris | `studio/src/v4/reel05/index.tsx` |
-| End card (bigger copy of the shared one) | `studio/src/v4/reel05/endcard.tsx` |
-| Word frames, durations | `studio/src/v4/reel05/timing.ts` |
-| Script, shots, cues, review notes | `reels/05-hinglish-chat-story/` |
-- Round 2 lessons: keep the whole phone in frame at about 0.92 scale and centred (it then fills the frame top to bottom); clip the message list between a solid header and composer; never let a bubble's spring overshoot (big cards grow over the bubble above); pop chips off before un-dimming; exit by expanding the reply bubble into the card and start the card under the bloom so no frame is blank cream.
+| `tools/chat.sh` | every step |
+| `tools/chat_core.py` | film file, times, cameras, moves |
+| `tools/chat_ui.py` | the interface |
+| `tools/chat_props.py` | phones, slabs, envelopes, vault, guard, rooms |
+| `tools/chat_plates.py`, `chat_film.py` | Blender step, developer step |
+| `tools/chat_sim.py`, `.mjs` | real falling |
+| `tools/chat_sound.py`, `chat_check.py`, `chat_finish.py` | sound, plan check, delivery |
 
-## Make a new reel in this style
+## Steps
 
-Start: `python3 tools/new_reel.py --from 05 --id <NN>-<language>-<slug> --comp ChatStoryNew`, then follow "Make a new reel in any style" in the README (script, voice, word indexes, stills, beats, render).
+```bash
+tools/chat.sh setup                          # once per machine; CHAT_ENV = place of the python env
+tools/chat.sh new 210-english-my-chat        # reels/<id>/film.json from the starter film
+tools/chat.sh check 210-english-my-chat      # until "no problems"
+tools/chat.sh ui 210-english-my-chat mine 0.5,2,4   # a screen alone
+tools/chat.sh sim 210-english-my-chat        # only if something is thrown; before plates
+tools/chat.sh look 210-english-my-chat       # small plates of all views (runs: every 15th frame)
+tools/chat.sh sheet 210-english-my-chat 0,45,90,150
+tools/chat.sh plates 210-english-my-chat     # full plates; a stopped job goes on
+tools/chat.sh film 210-english-my-chat       # out/chat/<id>/raw.mp4
+tools/chat.sh finish 210-english-my-chat my-name
+```
 
-- Keep: a floating phone in a dark bokeh room, a two-person thread, the voice note whose transcript lights word by word, rich bubbles for the beats, iris into the end card.
-- Change for the new idea: the two people, the opening question, the rich bubbles (diagram, checklist), the chips that fly out.
-- Scene grammar: seeded thread plus hook question; voice note; diagram bubble for the problem; chips fly out; checklist bubble for the fix; reply and iris. Key every scene start to the first word of its sentence (`t(i) - 6`) and every hit to its own word.
-- Script shape: a friend explaining over text: a question, a diagnosis, a fix list, a reply; at most 50 words.
-- Variations: room colour, bubble colours, a group chat, an inbox app instead of chat.
-- Fits: peer advice, customer questions, quick diagnoses.
-- Check before rendering: stills of every scene and transition, meaning text at least 44 px, safe area x 60 to 1020 and y 250 to 1650, no numbers or claims, end card from the reference reel.
+Voice first (`motion-voice`): `studio/public/vo/<id>/vo.wav` and `words.json`. Then plan and `check`, `look` at everything, fix, and only then full plates. Changing `chat_props.py`, `place.py`, a phone's place or a cast entry makes the plates of that room new. In a remote session run plates and film detached and wait in the same turn.
+
+TIMES
+
+## film.json
+
+Times are seconds in the film, or `{"word": i, "end": true, "plus": s}`, `{"line": n}`, `{"shot": i}`. Lengths are metres. Table top is z = 0, y goes away from the viewer. Read `starter-film.json`, then `reels/202-english-chat-story/film.json`.
+
+### phones and chats
+
+`phones`: `{"room", "at": [x, y], "turn", "lean", "lift", "body": colour, "case": colour, "chat", "wakes": [t], "sleeps": t, "bright", "track"}`. `lean` raises the top edge. `track` `[[t, [x,y,z], [rx,ry,rz]], ...]` moves a phone freely (view must be a `run`). `chat` may be a list `[{"at", "chat"}]`: the same phone shows another part of the talk after a cut.
+
+`chats`: `{"me", "title", "members", "look": "night|day", "composer": 74, "head": 96, "events": [...]}`; `head: 0, composer: 0` gives a bare screen. `people` hold name and colour.
+
+| kind | keys |
+|---|---|
+| text (default) | `text`, `size` `xs s m l xl xxl` or a number (390 is the screen's width; 88 fills it with nine letters), `accent` `red green yellow blue white black teal violet orange ghost`, `name: true`, `align: "center"`, `y` a fixed place, `until`, `strike` |
+| typing | `from`, `secs`: the dots |
+| typed | `text`, `secs` in the composer, uneven like a person; `script: [[0, "Hey"], [0.5, "He"], [0.8, "Hello"]]` for words taken back |
+| read | `by: [...]`, `text`: faces that have seen it |
+| photo | an envelope, `seal` colour, `brackets` colour for a scan |
+| system, missed, tint | a grey line, a missed call, the whole screen in a colour |
+
+Lines set with `\n` stay as they are and shrink to fit. Give big messages `\n` yourself.
+
+### cast and acts
+
+`cast`: name -> `{"room", "prop", "at", "rot", "scale", "from", "until"}`. Props: `slab` (`size [w, h, d]`, `text`, `accent` or `bg` and `ink`, `fill` height of the letters), `envelope` (`big`, `seal`, `paper`; `count, cols, gap` makes a crowd), `gate`, `vault`, `drum` (ring, door, lit room behind, all with radius `r`), `guard`, `model` (any Poly Haven object, `size`). Own ones in `place.py`: `def prop_<kind>(S, a)` returns an object.
+
+`acts`: `{"who", "at": the moment it ARRIVES, "secs", "how", "to" or "by", "rot", "scale", "arc"}`; `how` `fly slide drop slam swing push hop physics`. A slab lies on its back with the text up; `"rot": [90, 0, 0]` stands it facing the viewer, and then `at` is the middle of its back. `hop` walks (`steps`, `high`). `physics` throws (`push` m/s, `spin`, `slow`), falls on table, phones and other actors, and is pushed by doors that move. `tracks` turn the guard's `head` and the vault's `wheel`.
+
+To let something climb out of a phone: start it below the glass (z about -0.03, over the screen), first act straight up to z 0.012 in 0.28 s with `"mute": true`, second act flying to its place. It must fit inside the glass (62 x 135 mm) or start with a `scale`.
+
+Follow every way with your eyes: two things that cross at the same height at the same time go through each other. Let one wait or come from the side.
+
+### rooms and light
+
+`backroom` (night, worn table, one lamp; layers `lamp fill back alarm eye gold`), `car` (seat, street light through a wet window; `street cool`), `kitchen` (first sun; `sun day`). `rooms`: name -> `{"base": room, "grade": {...}}`; the same base may be used under two names. Every light with its own name is a layer: `light: [{"at", "set": {"alarm": 1, "lamp": 0.1}, "secs", "how": "fade|snap|fail"}]`. Switch `alarm`, `eye` and `gold` to 0 at the start.
+
+Own room: `def office(S)` in `place.py` with `S.box, S.cyl, S.ball, S.scan` (Poly Haven surface, fetch with `python tools/chat_setup.py tex:name model:name`), `S.paint, S.model(name, at, turn, size), S.lamp(name, at, to, size, power, color), S.glow, S.sky, S.cloth_noise`. Give every model a `size`: some scans come in the wrong unit, and one shelf of twenty metres swallowed all lamps here. Put the key lamp at the front left, so slabs that face the lens are lit; a weak cold light from behind draws their edges; far lamps out of focus make the depth.
+
+### views and shots
+
+`at` a point `[x,y,z]` or on a screen `{"phone", "ui": [0..390, 0..843]}`; from `az` (0 = from the bottom of the table, plus = from the right), `el` above the table, `dist`; or `from [x,y,z]`. `fov` 20 to 34 (60 only inside something), `fstop` 6 for things, 13 to 17 for words close to the glass, `roll`, `shift [x, y]` in pixels moves the picture like a shift lens: minus y lifts the words into the safe zone.
+
+| Shot | Start from |
+|---|---|
+| macro | ui [190, 560], az 14, el 40, dist 0.17, fov 27, fstop 16, roll -4, shift [0, -190], move in 0.10 |
+| from above | az 0, el 82, dist 0.20, fov 25, shift [0, -230] |
+| things come out | at [0, 0.06, 0.05], from [0.045, -0.40, 0.30], fov 20, fstop 8, run |
+| hero from below | at the thing, camera under its middle, fov 25, fstop 6, run |
+| from inside | camera behind the door looking out, fov 62, fstop 9 |
+
+`path`: places with `k` 0 to 1; the camera flows through them. `shots`: `{"view", "from", "move": {"in", "x", "y", "roll"}, "kick": [{"at", "size"}], "key": the word that counts, "free": true` for a shot without words`}`. No view above 25 percent of the film, neighbours differ in distance by a factor of two or by 25 degrees.
+
+### sound
+
+Everything in the film sounds by itself: arrivals by weight and material, steps, falling, taps, sends. `hits` `{"at", "kind"}`: `low alarm lamp lift gold reply wind car`. `hush` empties the room before a blow. `ambience`: room -> `{"tone": "room|rain_car|morning|office|street"}`. `effects_db` lifts all of it; the voice always stays above. Nobody here can hear: read the numbers `finish` prints and say that sound was only measured.
+
+## Checks
+
+- [ ] `check` prints no problem you cannot explain
+- [ ] hook, turn, blow and answer side by side at thumb size: four different pictures
+- [ ] with the sound off a stranger can tell who wanted what, what went wrong, what changed
+- [ ] every frame of one run, one path and every landing at full size: no shimmer at the edge of the traced area, nothing passes through anything
+- [ ] a cut every 1 to 3 s, on a word; the offer complete for 1.2 s and still moving
+- [ ] `finish`: about -14 LUFS, true peak at or under -1 dB; look at every frame `flashes.py` names
+
+## Limits
+
+- No hands, no people. Phones move by themselves only when they buzz or fall.
+- In a run the lamps are traced in: a new light time there means new frames.
+- In a path nothing on the table moves.
+- Shadows of moving things are only traced near them; very low lamps throw longer ones than the area holds.
+- Leather, cloth and paper hold up to about 30 cm of picture height; closer, the scan gets soft.
