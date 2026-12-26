@@ -1,0 +1,68 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 86,
+  "what": "hook: the drawing slides onto the real house"
+ },
+ {
+  "id": "one line becomes an envelope",
+  "from": 87,
+  "to": 129,
+  "what": "one line becomes an envelope"
+ },
+ {
+  "id": "up the wire",
+  "from": 130,
+  "to": 205,
+  "what": "up the wire: billing, support, hiring"
+ },
+ {
+  "id": "cold email crowds the same lin",
+  "from": 206,
+  "to": 288,
+  "what": "cold email crowds the same line"
+ },
+ {
+  "id": "macro",
+  "from": 289,
+  "to": 359,
+  "what": "macro: the wire gives way"
+ },
+ {
+  "id": "signature",
+  "from": 360,
+  "to": 396,
+  "what": "signature: the house goes dark, floor by floor"
+ },
+ {
+  "id": "from outside",
+  "from": 397,
+  "to": 432,
+  "what": "from outside: our own lamp dies"
+ },
+ {
+  "id": "past the frame to a clean pane",
+  "from": 433,
+  "to": 490,
+  "what": "past the frame to a clean pane, behind the first green line"
+ },
+ {
+  "id": "three houses, three lines",
+  "from": 491,
+  "to": 563,
+  "what": "three houses, three lines"
+ },
+ {
+  "id": "the lights come on",
+  "from": 564,
+  "to": 655,
+  "what": "the lights come on: replies"
+ },
+ {
+  "id": "the offer in one move back",
+  "from": 656,
+  "to": 845,
+  "what": "the offer in one move back"
+ }
+]

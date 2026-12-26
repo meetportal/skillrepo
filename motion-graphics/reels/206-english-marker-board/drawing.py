@@ -128,6 +128,9 @@ def layers(place, spec):
     up = [(RISER + 0.01, -1.19), (RISER - 0.012, -0.9), (RISER + 0.010, -0.45), (RISER - 0.008, 0.0), (RISER + 0.010, 0.5), (RISER - 0.004, 0.95), (RISER + 0.004, 1.17)]
     L["poster"] = I.write("ONE", 0.11, 0.79, 0.38, 0.064, "centre", seed="one", speed=9) + I.write("WIRE", 0.11, 0.31, 0.38, 0.064, "centre", seed="wi", speed=9)
     L["wire"] = {"strokes": [I.pen(up, 0.030, seed="wire", speed=2.4)], "ppm": 2000}
+    # the same wire after it has snapped: a gap, both ends bent away
+    L["wire_dead"] = {"strokes": [I.pen([(RISER + 0.004, 1.17), (RISER - 0.004, 0.95), (RISER + 0.010, 0.5), (RISER - 0.004, 0.20), (RISER + 0.030, 0.07), (RISER + 0.090, 0.02)], 0.030, seed="wu", press=(1, 0.35)),
+                                  I.pen([(RISER - 0.085, -0.085), (RISER - 0.035, -0.12), (RISER + 0.002, -0.25), (RISER + 0.010, -0.45), (RISER - 0.012, -0.9), (RISER + 0.01, -1.19)], 0.030, seed="wl", press=(0.35, 1))], "ppm": 2000}
     br = []
     for j, z in enumerate((-0.86, -0.51, -0.16, 0.19, 0.54, 0.89)):
         br.append(I.pen([(RISER, z), (0.1, z + 0.008), (0.76, z)], 0.012, seed=f"br{j}", speed=6))
