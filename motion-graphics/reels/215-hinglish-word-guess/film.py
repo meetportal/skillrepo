@@ -28,7 +28,7 @@ YG, BAR = w(46)+.12, w(46)
 E_AT, P_AT = w(48), w(49)
 REV0, REV1 = SHOT['back']-.05, w(52)-.02; LINT = w(52)
 OFF = [w(55), w(57), w(59)]; LIN2 = w(58)+.1
-HITS = [(t, .5) for t in LAND.values() if t] + [(t, 1.) for t in RAM] + [(BURST, 2.2), (w(31), 1.6), (SPLIT, .4), (BAR, .7), (E_AT, .7), (P_AT, 1.4)] + [(t+.3, .35) for t in OFF+[LIN2]]
+HITS = [(t, .5) for t in LAND.values() if t] + [(t, 1.) for t in RAM] + [(BURST, 2.2), (w(31), .9), (SPLIT, .4), (BAR, .7), (E_AT, .7), (P_AT, 1.4)] + [(t+.3, .35) for t in OFF+[LIN2]]
 
 _z = np.load(f'{ROOT}/out/b/burst.npz'); NAMES = [str(x) for x in _z['names']]
 def sim(ts):
@@ -201,9 +201,9 @@ def cam(t):
     elif s == 'back': c = lerp((-5.6, -9.4, 8.4), (-2.6, -12.8, 5.6), e), lerp((.1, 0, 4.3), (0, 0, 4.3), e), lerp(63, 57, e), 7*(1-e)
     else: c = lerp((.25, -12.6, 4.4), (-.1, -12.0, 4.6), u), (0, 0, 4.72), 53, 0
     eye, to, fov, roll = np.array(c[0], float), np.array(c[1], float), c[2], c[3]
-    sh = sum(a*math.exp(-8*(t-h)) for h, a in HITS if 0 <= t-h < .7 and h >= SHOT[s]-.05); hand = .012
-    eye = eye+[(hand*snoise(t, 1)+.03*sh*math.sin(t*71)), 0, hand*snoise(t, 2)+.035*sh*math.sin(t*83+1)]; to = to+[.02*sh*math.sin(t*64), 0, .03*sh*math.sin(t*77)]
-    return eye, to, fov, roll+.25*sh*math.sin(t*58), ap, float(fo if fo is not None else np.linalg.norm(to-eye))
+    sh = sum(a*math.exp(-8*(t-h)) for h, a in HITS if 0 <= t-h < .7 and h >= SHOT[s]-.05); hand = .012; q_ = .42 if s == 'pit' else 1
+    eye = eye+[(hand*snoise(t, 1)+.03*sh*math.sin(t*q_*71)), 0, hand*snoise(t, 2)+.035*sh*math.sin(t*q_*83+1)]; to = to+[.02*sh*math.sin(t*q_*64), 0, .03*sh*math.sin(t*q_*77)]
+    return eye, to, fov, roll+.25*sh*math.sin(t*q_*58), ap, float(fo if fo is not None else np.linalg.norm(to-eye))
 
 DUSK, STORM, DAWN = 'qwantani_dusk_2_puresky', 'wasteland_clouds_puresky', 'qwantani_sunrise_puresky'
 def light(t):

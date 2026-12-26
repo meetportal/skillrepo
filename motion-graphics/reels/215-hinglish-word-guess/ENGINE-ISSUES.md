@@ -22,4 +22,8 @@ Film B uses `word_core.Scene`, `Part.raw`, `Tracer` and `Developer` directly (`r
 
 ## Faults
 
+- **`tools/word_finish.py` does not start** (line 82: a real line break inside `"\n".join`, SyntaxError). Mended in one line on this branch.
+- `tools/qa.py` wants `shots.json` as a plain list.
+- Camera kicks faster than about 6 swings a second turn into left-right-left between single frames at 30 fps; `flashes.py` finds it. Keep the angular speed of a kick under 40.
+
 - `cv2.imwrite` warns for every jpg because the PNG option is passed to it too. Harmless.

@@ -184,7 +184,7 @@ def words(rows, face, ink, w, h, d=TD, edge='clay', rim=None):
     """A wide plate with lines of raised text: rows = [(text, height share, centre z share)]."""
     o = tile(face, edge, w, h, d); fr = -d/2 - .02
     if rim: o.slab(sbox(-w/2+.07, -h/2+.07, w/2-.07, h/2-.07).difference(sbox(-w/2+.1, -h/2+.1, w/2-.1, h/2-.1)), fr-.01, fr+.005, rim)
-    for t, sh, z in rows: o.slab(fit(glyphs(t, track=.012), w*(.9 if w > 2 else .8), h*sh, 1.5, (0, z*h)), fr-.04, fr+.005, ink, bev=.01)
+    for t, sh, z in rows: o.slab(fit(glyphs(t, track=.012), w*(.9 if w > 2 else .66), h*sh, 1.5, (0, z*h)), fr-.04, fr+.005, ink, bev=.01)
     return o
 
 def mural():
@@ -294,9 +294,9 @@ def place():
     s.box((A, 2.2, 3), (8, .3, 6), 'wall'); s.box((A, -5, -.25), (14, 15, .5), 'floor', .03); s.box((A, .75, .2), (5.2, 1.5, .4), 'carved', .03)
     for x in (-4.4, 4.4): s.box((A+x, -1.5, 3), (.8, 4, 6), 'wall', .03)
     for x, z in ((-1.55, 3.55), (0, 4.0), (1.55, 3.55)):          # hanging lamps
-        s.box((A+x, -.1, (z+6.4)/2+.1), (.018, .018, 6.4-z), 'brass', .004)
-        s.lathe([(0, 0), (.05, .01), (.2, .08), (.26, .17), (.24, .18), (.17, .1), (0, .07)], (A+x, -.1, z), 'brass', 32); s.lathe([(0, .5), (.05, .46), (.16, .42), (.03, .52), (0, .6)], (A+x, -.1, z), 'brass', 24)
-        for a in range(3): s.box((A+x+.2*math.cos(a*2.1), -.1+.2*math.sin(a*2.1), z+.3), (.01, .01, .3), 'brass', .002)
+        s.box((A+x, -.3, (z+.5+5.25)/2), (.02, .02, 4.75-z), 'brass', .004); s.box((A+x, -.2, 5.25), (.05, .3, .05), 'brass', .01); s.box((A+x, -.1, 5.25), (.22, .06, .22), 'brass', .02)
+        s.lathe([(0, 0), (.05, .01), (.2, .08), (.26, .17), (.24, .18), (.17, .1), (0, .07)], (A+x, -.3, z), 'brass', 32); s.lathe([(0, .5), (.05, .46), (.16, .42), (.03, .52), (0, .6)], (A+x, -.3, z), 'brass', 24)
+        for a in range(3): s.box((A+x+.2*math.cos(a*2.1), -.3+.2*math.sin(a*2.1), z+.3), (.01, .01, .3), 'brass', .002)
     O['alcove'] = s
     # court of the daily rail
     s = M(); C = -40; s.box((C, 0, -.3), (16, 16, .6), 'floor', .02)
@@ -321,7 +321,7 @@ def lamps_at():
     L += [(sg*(3.6+.34*i), -TER-(i*2+1.5)*TREAD, -(i*2+2)*RISE, 'steps') for i in range(5) for sg in (-1, 1)]
     L += [(sg*5.3+dx, .25, .75, 'niche') for sg in (-1, 1) for dx in (-.4, 0, .4)]
     L += [((i-2)*1.6, -.25, MZ+4*PZ+2.32, 'top') for i in range(5)]
-    L += [(40+x, -.1, z+.09, 'hang') for x, z in ((-1.55, 3.55), (0, 4.0), (1.55, 3.55))]
+    L += [(40+x, -.3, z+.09, 'hang') for x, z in ((-1.55, 3.55), (0, 4.0), (1.55, 3.55))]
     L += [(40+x, -.85 - .12*(i % 2), 0, 'warm') for i, x in enumerate(np.linspace(-2.05, 2.05, 13))]
     return L
 

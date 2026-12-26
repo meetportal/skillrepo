@@ -1,74 +1,72 @@
-{
- "shots": [
-  {
-   "id": "hook",
-   "from": 0,
-   "to": 94
-  },
-  {
-   "id": "ram",
-   "from": 94,
-   "to": 179
-  },
-  {
-   "id": "strain",
-   "from": 179,
-   "to": 233
-  },
-  {
-   "id": "verdict",
-   "from": 233,
-   "to": 270
-  },
-  {
-   "id": "burst",
-   "from": 270,
-   "to": 330
-  },
-  {
-   "id": "slide",
-   "from": 330,
-   "to": 360
-  },
-  {
-   "id": "pit",
-   "from": 360,
-   "to": 397
-  },
-  {
-   "id": "rise",
-   "from": 397,
-   "to": 449
-  },
-  {
-   "id": "alag",
-   "from": 449,
-   "to": 499
-  },
-  {
-   "id": "warm",
-   "from": 499,
-   "to": 573
-  },
-  {
-   "id": "daily",
-   "from": 573,
-   "to": 631
-  },
-  {
-   "id": "last",
-   "from": 631,
-   "to": 703
-  },
-  {
-   "id": "back",
-   "from": 703,
-   "to": 771
-  },
-  {
-   "id": "offer",
-   "from": 771,
-   "to": 870
-  }
- ]
-}
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 94
+ },
+ {
+  "id": "ram",
+  "from": 94,
+  "to": 179
+ },
+ {
+  "id": "strain",
+  "from": 179,
+  "to": 233
+ },
+ {
+  "id": "verdict",
+  "from": 233,
+  "to": 270
+ },
+ {
+  "id": "burst",
+  "from": 270,
+  "to": 330
+ },
+ {
+  "id": "slide",
+  "from": 330,
+  "to": 360
+ },
+ {
+  "id": "pit",
+  "from": 360,
+  "to": 397
+ },
+ {
+  "id": "rise",
+  "from": 397,
+  "to": 449
+ },
+ {
+  "id": "alag",
+  "from": 449,
+  "to": 499
+ },
+ {
+  "id": "warm",
+  "from": 499,
+  "to": 573
+ },
+ {
+  "id": "daily",
+  "from": 573,
+  "to": 631
+ },
+ {
+  "id": "last",
+  "from": 631,
+  "to": 703
+ },
+ {
+  "id": "back",
+  "from": 703,
+  "to": 771
+ },
+ {
+  "id": "offer",
+  "from": 771,
+  "to": 870
+ }
+]
