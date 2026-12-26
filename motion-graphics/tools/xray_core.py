@@ -85,7 +85,7 @@ class Thing:
     def visible(self, t):
         on = True
         for at, v in self.seen:
-            if t >= at:
+            if t >= at or at <= 0:                                       # a state set at 0 holds from ever: the blur looks a little before 0
                 on = v
         return on and (self.parent is None or self.parent.visible(t))
 

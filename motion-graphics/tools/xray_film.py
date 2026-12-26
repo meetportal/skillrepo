@@ -344,17 +344,17 @@ def frame_image(f, frame, subs=8, size=(W, H)):
         else:
             img = real(f, s, a, frame, "full", size)
     else:                                                               # split: the real thing on one side of the bar, its inside on the other
-        full, clean = real(f, s, a, frame, "full", size), real(f, s, a, frame, "clean", size)
+        full = real(f, s, a, frame, "full", size)
         keep = s.get("keep", -1)
         c = f.camera(frame)
-        who = [k for th in s["inside"] for k in sc.kids(th)]
-        buf = through(f, s, frame, sc, subs, 0.0 if s.get("still") else 0.5, None, 0, only=who, size=size)
-        buf = xr.crisp(buf, 2.2 * size[0] / W, 0.55)
-        m = xc.mood(s, t)
-        power = s.get("power", 1.0)
-        dark = clean * xr.positive(buf, (1, 1, 1), power)
-        glow = clean * np.exp(-0.75 * buf.sum(2, keepdims=True) * power) * 0.6 + bloom(xr.negative(buf, power, (0, 0, 0)), 0.3, 24 * size[0] / W, 0.45)
-        ray = dark * (1 - m) + glow * m
+        if s.get("ghost"):                                              # the thing alone turns to glass, the place stays: only for dark, calm places
+            clean = real(f, s, a, frame, "clean", size)
+            who = [k for th in s["inside"] for k in sc.kids(th)]
+            buf = xr.crisp(through(f, s, frame, sc, subs, 0.5, None, 0, only=who, size=size), 2.2 * size[0] / W, 0.55)
+            power = s.get("power", 1.0)
+            ray = clean * np.exp(-0.75 * buf.sum(2, keepdims=True) * power) * 0.6 + bloom(xr.negative(buf, power, (0, 0, 0)), 0.3, 24 * size[0] / W, 0.45)
+        else:                                                           # the scanned side is the scanner's own picture
+            ray = xray_picture(f, s, frame, through(f, s, frame, sc, subs, 0.5, size=size), t)
         sx = scan_x(s, t)
         front = s.get("front", -0.14)
         p0, p1 = xc.project(c, (sx, front, s.get("z", (0.0, 0.8))[0])), xc.project(c, (sx, front, s.get("z", (0.0, 0.8))[1]))
@@ -369,6 +369,8 @@ def frame_image(f, frame, subs=8, size=(W, H)):
             on = np.clip(full.mean(2, keepdims=True) * 3, 0.15, 1)      # the bar lights what it passes
             d = np.abs(side)[..., None]
             img = img + full * (np.exp(-d / 60) * 1.8 * g) * (1 - mask) * on
+            if xc.mood(s, t) < 0.5:                                     # the white side dims a little next to the bar, or nobody sees the bar
+                img = img * (1 - 0.16 * np.exp(-d / 34) * mask * g)
             lean = (xs[-1] - xs[0]) * k
             img = bar(img, float(xs[len(xs) // 2]) * k, 4.5, g, s.get("bar_colour", (0.75, 0.95, 1.0)), lean)
     if s["kind"] != "xray":

@@ -41,17 +41,20 @@ def film(f):
     s = f.scene("hook", place="hall", theme="night")
     s.light(0, 0, key=0.9, house=0.7, window=1.0, tunnel=0.5, alarm=0.0, clear=0.0, monitor=0.5)
     case = s.add("suitcase", color=RED, at=(-1.72, 0, 0))
-    s.add("word", text="REPLY", height=0.135, depth=0.05, width=0.40, at=(0, -0.02, 0.50), parent=case, real=False)
-    nahi = s.add("word", text="NAHI", height=0.165, depth=0.05, width=0.40, at=(0, -0.02, 0.95), parent=case, real=False)
+    s.add("word", text="REPLY", height=0.165, depth=0.05, width=0.37, at=(-0.035, -0.02, 0.47), parent=case, real=False)
+    nahi = s.add("word", text="NAHI", height=0.175, depth=0.05, width=0.37, at=(-0.035, -0.02, 0.95), parent=case, real=False)
     t = w("nahi")
-    s.move(nahi, t - 0.16, t + 0.06, at=(0, -0.02, 0.305), ease="fall")
+    s.move(nahi, t - 0.16, t + 0.06, at=(-0.035, -0.02, 0.275), ease="fall")
+    s.show(nahi, 0, False)
+    s.show(nahi, t - 0.16, True)
+    lane(s, -3.0, -0.8)
     s.wobble(nahi, t + 0.06, (0, 4, 0), 4, 0.16)
     s.tint(nahi, t, t + 0.12, "alarm", 0.9)
     for i, e in enumerate(heap(s, case, 9, 4, (0.17, 0.08, 0.09, 0.24))):
         s.wobble(e, t + 0.06 + 0.008 * i, (0, 7 * (-1) ** i, 0), 3.2, 0.25)
     junk(s, case)
     f.shot("hook", 0, "split", s, f.cam((-1.62, -1.45, 0.47), (-1.71, 0, 0.345), 36.5), still=True, inside=[case], mood="positive", power=1.0,
-           scan=[(0, -1.60), (0.55, -1.40, "out"), (1.4, -1.36)], z=(0, 0.8), aperture=16)
+           scan=[(0, -1.562), (0.70, -1.54, "linear"), (1.36, -1.18, "in")], z=(0, 0.8), aperture=16)
     f.key("REPLY", 0.1, 1.4, s.things[1])
     f.key("NAHI", t + 0.1, 1.4, nahi)
     f.event("scan", 0.0, 0.9)
@@ -278,7 +281,7 @@ def film(f):
             t0 = a + 0.10 + 0.20 * (i + 4 * row)
             s.tint(q, t0, t0 + 0.45, "warm", 1.0)
             f.key("WARM UP", a + 0.4, b, q)
-    f.shot("warm", a, "xray", s, f.path([(0, (-0.75, -1.05, 0.90), (-0.03, 0, 0.21), 31, -3), (1, (0.16, -1.16, 0.62), (0, 0, 0.18), 27, 0)], how="out"), paper=[(a, (0.90, 0.95, 0.98)), (b, (1.0, 0.93, 0.80))])
+    f.shot("warm", a, "xray", s, f.path([(0, (-0.70, -1.12, 0.88), (-0.045, 0, 0.20), 31, -3), (1, (0.16, -1.16, 0.62), (0, 0, 0.18), 27, 0)], how="out"), paper=[(a, (0.90, 0.95, 0.98)), (b, (1.0, 0.93, 0.80))])
     f.event("warm", a, b - a, 4)
 
     # ---------- scan again: INBOX
@@ -287,9 +290,8 @@ def film(f):
     a, b = cut["clear"], cut["offer"]
     s.light(0, 0, key=1.0, house=0.6, window=1.0, tunnel=0.6, alarm=0.0, clear=0.0, monitor=0.5)
     t = w("inbox")
-    s.light(t, 0.15, clear=1.0, key=1.1)
     case = s.add("suitcase", color=TEAL, at=(1.72, 0, 0))
-    word = s.add("word", text="INBOX", height=0.205, depth=0.05, width=0.40, at=(0, -0.03, 0.40), parent=case, real=False)
+    word = s.add("word", text="INBOX", height=0.225, depth=0.05, width=0.42, at=(0, -0.03, 0.39), parent=case, real=False)
     s.tint(word, t - 0.02, t + 0.14, "good", 1.0)
     for i in range(5):
         s.add("envelope", parent=case, w=0.33, h=0.19, at=(0.004 * i, 0.07 - 0.03 * i, 0.125), seed=i % 4, real=False)
@@ -297,8 +299,9 @@ def film(f):
         g = s.add("gear", parent=case, r=0.045 - 0.008 * i, teeth=16 - 3 * i, at=(-0.15 + 0.079 * i, 0.07, 0.68 - 0.02 * i), real=False)
         g.drive = (lambda sg: (lambda q: {"rot": (0, sg * 50 * q, 0)}))((-1) ** i * (1 + 0.22 * i))
     d = w("dekha")
-    f.shot("clear", a, "split", s, f.cam((1.30, -1.95, 0.60), (1.70, 0, 0.36), 28.5), still=True, inside=[case], mood="positive", scan=[(w("scan"), 1.38), (d + 0.55, 2.06, "inout")], keep=-1, aperture=16,
-           bar=[(w("scan") - 0.1, 0), (w("scan"), 1), (d + 0.5, 1), (d + 0.6, 0)], lit=[(t, 0), (t + 0.15, 1)])
+    f.shot("clear", a, "split", s, f.cam((1.30, -1.95, 0.60), (1.70, 0, 0.36), 28.5), still=True, inside=[case], mood="positive", scan=[(w("scan"), 1.05), (d + 0.60, 2.035, "inout")], keep=-1, aperture=16,
+           bar=[(w("scan") - 0.1, 0), (w("scan"), 1)], paper=(1.0, 0.965, 0.90))
+    lane(s, 0.8, 3.0)
     f.key("INBOX", t, b, word)
     f.event("scan", w("scan"), d + 0.55 - w("scan"), 0)
     f.event("clear", t - 0.03, 0, 2)

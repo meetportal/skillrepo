@@ -220,7 +220,7 @@ def main():
         if s.get("crop"):                                               # still camera: one good empty plate, then only what moves
             jobs.append((s, x, x, "clean"))
         for i in fr:
-            lay = ["full", "clean"] if s["kind"] == "split" else ["full"]
+            lay = ["full", "clean"] if s["kind"] == "split" and s.get("ghost") else ["full"]
             if s.get("still") and s.get("lit"):
                 lay += [k + "-lit" for k in lay]
             jobs += [(s, x, i, k) for k in lay]
