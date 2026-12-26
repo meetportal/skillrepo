@@ -55,7 +55,7 @@ class Shots(Film):
         for th,x,y,zz,rz in((1.12,-.17,-.52,.26,.16),(1.62,.38,-.74,.24,-.20)):
             if u>th-.5:
                 w=min(1,(u-th+.5)/.5);st=np.exp(-max(0,u-th)*8)*np.sin(max(0,u-th)*28)*(u>th);e.append(s.mail(g+np.array([x,y,zz+3.4*(1-w*w)+.03*st]),rz+(1-w)*2.6,-1.02+(1-w)*3+.07*st,.05*st,.95,s.inv))
-        return c,dict(mix(NOON,DUSK,.72),sr=16),e+s.cast('big','today',END-41,1.5,brake=1)
+        return c,dict(mix(NOON,DUSK,.72),sr=16,ev=1.12),e+s.cast('big','today',END-41,1.5,brake=1)
     # 6 and 7: the end, and back again. One flight.
     def s6(s,t):
         u=t-12.42;T0=1.02;v=END-41 if u<T0 else FORK+K(u,[(T0,END-41-FORK),(T0+.35,END-49-FORK),(T0+1.25,120),(T0+2.1,-9),(3.7,-14)])
@@ -114,6 +114,7 @@ class Shots(Film):
         c,L,_=at(0.)
         for q in s.arch['today']:q['off']=nm[0]=='s8'
         for q in s.arch['setup']:q['off']=nm[0]=='s1'
+        s.arch['today'][1]['off']=True;s.arch['setup'][1 if nm[0]!='s8' else 2]['off']=True  # only the side that is looked at
         for q in s.last:q['off']=nm[0]=='s11b'
         for q in s.spam:q['off']=nm[0]=='s1'
         im=s.r.render(lambda k:at(k)[0],L,lambda k:at(k)[2],n=n)

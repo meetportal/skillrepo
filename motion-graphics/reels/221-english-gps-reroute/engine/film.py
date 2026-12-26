@@ -43,6 +43,7 @@ class Film:
             p=l[g.integers(len(l))];a=g.uniform(0,6.28);d=g.uniform(6,16);x,y=p[0]+np.cos(a)*d,p[1]+np.sin(a)*d
             if min(D.near(np.array([x]),np.array([y]),q)[0][0] for q in D.LINES.values())>6.2 and y<620:extra.append((x,y,float(D.height(np.array([x]),np.array([y]))[0]),int(g.random()<.35),g.uniform(.5,1.1),a))
         for x,y,zz,k,sz,a in np.vstack([sc,np.array(extra)]):
+            if abs(float(D.height(np.array([x+1.]),np.array([y]))[0])-zz)>.5 or abs(float(D.height(np.array([x]),np.array([y+1.]))[0])-zz)>.5:continue  # nothing sits on a cliff
             groups.setdefault((int(x//90),int(y//90)),[]).extend(xf(p,T(x,y,zz-.05,a,sz)) for p in kinds[int(k)][int(a*100)%len(kinds[int(k)])])
         for v in groups.values():r.add(flatmesh(r,v),5)
         # oasis
