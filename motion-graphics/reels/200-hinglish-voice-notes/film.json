@@ -477,12 +477,13 @@
     0.5,
     0.062
    ],
-   "columns": 112,
+   "columns": 98,
    "color": "gold",
    "enter": "wave",
    "only": [
     "offer"
-   ]
+   ],
+   "fat": 0.31
   },
   {
    "name": "url",
@@ -796,7 +797,7 @@
   {
    "at": 24.76,
    "set": {
-    "street": 0.1,
+    "street": 0,
     "bulbs": 0.7,
     "bulbs2": 0.7,
     "sky": 0.8,
@@ -819,6 +820,13 @@
     "bulbs2": 0.85
    },
    "secs": 0.7
+  },
+  {
+   "at": 22.62,
+   "set": {
+    "tube": 0
+   },
+   "secs": 0.005
   }
  ],
  "hits": [
@@ -1314,7 +1322,11 @@
    "ap": 18,
    "grade": {
     "exposure": 1.35
-   }
+   },
+   "hide": [
+    "box"
+   ],
+   "spp": 0.9
   },
   "yes": {
    "path": [
@@ -1346,7 +1358,7 @@
     }
    ],
    "keys": 3,
-   "ap": 8,
+   "ap": 3.2,
    "hide": [
     "main",
     "tin"
@@ -1505,7 +1517,7 @@
      ]
     },
     {
-     "at": 23.15,
+     "at": 23.45,
      "to": "yes",
      "secs": 0.5
     }
@@ -1566,7 +1578,7 @@
    "at": 22.72,
    "kind": "note",
    "title": "Reply aaya",
-   "text": "Haan, baat karte hain",
+   "text": "",
    "color": "green"
   },
   {
@@ -1668,7 +1680,7 @@
    "at": 15.7,
    "until": 18.12,
    "secs": 1.8,
-   "amount": 2.0
+   "amount": 1.2
   },
   {
    "pos": [
@@ -1692,7 +1704,8 @@
     -9,
     9
    ],
-   "y": 5
+   "y": 5,
+   "light": 0.3
   },
   {
    "at": 4.2,
@@ -1711,7 +1724,8 @@
     9
    ],
    "y": 5,
-   "kind": "scooter"
+   "kind": "scooter",
+   "light": 0.3
   },
   {
    "at": 18.2,

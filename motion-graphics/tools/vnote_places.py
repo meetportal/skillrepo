@@ -992,7 +992,7 @@ def tapri(T, spec):
         T.tube((x - sx * 0.95, -0.52, 1.52), (x - sx * 0.95, -0.52, 1.50), 0.05, T.emit(f"side lamp{sx}", (1.0, 0.62, 0.30), 60, "street"), 16)
         T.box((x + sx * 0.2, -0.35, -0.80), (2.3, 0.6, 0.3), M["path"])
     T.model("potted_plant_01", (1.72, 0.25, -0.95), 30, 0.62)
-    T.model("utility_box_01", (-1.75, 0.10, -0.95), 178, 1.0)
+    if on("box"): T.model("utility_box_01", (-1.75, 0.10, -0.95), 178, 1.0)
 
     for i, (x, y, w, h) in enumerate(((-24, 6.5, 5, 5.5), (-27, 1.5, 6, 7.5), (-25, -4, 6, 5.0), (25, 7, 5, 6.5), (27, 1, 6, 5.0), (25, -4.5, 6, 7.0))):   # the ends of the street
         T.box((x, y, h / 2 - 1), (2.5, w, h), M[f"wall{i % 4}"])

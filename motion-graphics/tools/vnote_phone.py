@@ -152,6 +152,12 @@ class Phone:
         d.rounded_rectangle((20, y, UW - 20, y + 206), 40, fill=(238, 240, 236))
         d.rounded_rectangle((44, y + 42, 158, y + 126), 14, fill=c)
         d.line([(50, y + 50), (101, y + 92), (152, y + 50)], fill=(238, 240, 236), width=9, joint="curve")
+        if not e.get("text"):                            # one line alone may be large
+            size = 78
+            while size > 40 and d.textlength(e.get("title", ""), font=font(size, True)) > UW - 230:
+                size -= 2
+            d.text((182, y + 86), e.get("title", ""), font=font(size, True), fill=(8, 10, 11), anchor="lm")
+            return
         d.text((184, y + 62), e.get("title", ""), font=font(52, True), fill=(18, 22, 24), anchor="lm")
         for i, x in enumerate(wrap(d, e.get("text", ""), font(33), 330)[:2]):
             d.text((184, y + 114 + 40 * i), x, font=font(33), fill=(66, 74, 78), anchor="lm")
