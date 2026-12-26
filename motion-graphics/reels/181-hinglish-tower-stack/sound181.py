@@ -8,6 +8,7 @@ def add(t, hit, size, on='block', x=0., shape='cube', block='x', **k):
     hits.append({**dict(t=t, hit=hit, size=size, on=on, across=6, speed=1., x=x, block=block, shape=shape, p=[0, 0], shot='', **{'with': 1. if on == 'block' else 0}), **k})
 for k, x in zip((48, 49, 50), (-.16, .16, 0)): add(W[k]['start'], 9, 1, x=x, block=f'mail{k}')       # khud, chalata, hai
 for k in range(7): add(22.40+.024*k+.006*(k % 2), 9-k*.6, 1, x=(-.3, .28, -.1, .15, 0, -.2, .22)[k], block=f'set{k}')   # the last letters close up
+if not any(h['block'] == 'site' for h in hits): add(25.215, 12, 4.4, on='floor', shape='long', block='site')     # the address comes down
 for h in hits:
     if h['shot'].startswith('9'): h['hit'] *= .6
     if h['shot'].startswith('6') and h['on'] == 'block': h['hit'] = min(h['hit'], 14); h['with'] = min(h['with'], 1.5)

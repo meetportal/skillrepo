@@ -21,3 +21,11 @@ rows in their own colour, the weight laid down slowly, nothing moves.
 | 12 | 19.50 to 21.10 | Seedha inbox mein. | five blocks drop into the front ledge: INBOX, the envelope block beside them | front three quarter, long |
 | 13 | 21.10 to 23.85 | Mailinfra yeh warm-up khud chalata hai. | rubble on the tiles gets up by itself and becomes MAIL / INFRA | low, moving sideways |
 | 14 | 23.85 to 28.27 | Free mein start karo. Paise tab, jab kaam kare. | rows drop on their word: FREE MEIN / START KARO, then the planks PAISE TAB / JAB KAAM KARE, mailinfra.co below; the light keeps moving, a coin rolls in and falls flat | front, evening gold, slow push |
+
+## As filmed
+
+Changed after two critic rounds: shot 3 looks up from the tiles instead of down; shot 8 is a staircase (AAJ one block, KAL two, PARSO three); shot 9 pulls focus
+from MAIN DOMAIN to the coloured stacks; the plank says WARM-UP; the address drops in as a block of its own.
+
+Build: `fetch_assets.sh`, then `sim181.py` (fall, days, steps, hold, build, offer), `overlap181.py`, `film181.py`, `film181.py --dump`, `sound181.py`, `finish181.py`, `deliver181.sh`.
+Takes are solved with Bullet in this folder (the engine of the skill was not ready when they were made); knocks and mix come from `tools/tower_sound.py`.
