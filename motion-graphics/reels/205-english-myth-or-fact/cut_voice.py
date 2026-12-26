@@ -1,15 +1,15 @@
 """Cut film B's voice from recorded tracks of one speaker. Whole sentences only, 5 ms fades."""
 import json, os, numpy as np, soundfile as sf
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..", "studio/public/vo")
-ID = "205-english-myth-or-fact"; DUR = 28.8
+ID = "205-english-myth-or-fact"; DUR = 28.93
 B, T, W, S = "68-english-bucket-board", "86-english-tier-list", "89-english-word-guess", "123-english-swiss-grid"
 # (track, line, first word, last word, cut in, cut out, place in film)
 CUTS = [(B, 0, 0, 7, 0.00, 2.42, 0.20), (B, 1, 0, 3, 2.80, 4.62, 2.80),
-        (T, 2, 0, 4, 8.78, 10.25, 4.78), (T, 2, 6, 12, 11.44, 13.35, 6.20),
-        (W, 3, 0, 4, 8.80, 11.95, 8.16), (W, 1, 0, 7, 2.74, 5.25, 11.28),
-        (W, 5, 0, 1, 13.88, 14.85, 14.00), (S, 5, 0, 4, 14.75, 16.45, 15.02),
-        (W, 8, 0, 8, 21.34, 26.00, 16.62), (S, 9, 0, 3, 28.54, 30.15, 21.12),
-        (S, 10, 0, 4, 30.44, 32.15, 22.62), (S, 11, 0, 4, 32.34, 34.98, 24.08), (B, 11, 0, 5, 34.38, 36.12, 26.78)]
+        (T, 2, 0, 4, 8.78, 10.25, 5.00), (T, 2, 6, 12, 11.44, 13.35, 6.42),
+        (W, 3, 0, 4, 8.80, 11.95, 8.40), (W, 1, 0, 7, 2.74, 5.25, 11.50),
+        (W, 5, 0, 1, 13.88, 14.85, 14.20), (S, 5, 0, 4, 14.75, 16.45, 15.20),
+        (W, 8, 0, 8, 21.34, 26.00, 16.82), (S, 9, 0, 3, 28.54, 30.15, 21.30),
+        (S, 10, 0, 4, 30.44, 32.15, 22.78), (S, 11, 0, 4, 32.34, 34.98, 24.22), (B, 11, 0, 5, 34.38, 36.12, 26.90)]
 sr = 48000; out = np.zeros(int(DUR * sr)); words = []; takes = []
 for n, (tr, ln, a, b, i, o, at) in enumerate(CUTS):
     x, r = sf.read(f"{ROOT}/{tr}/vo.wav"); assert r == sr
