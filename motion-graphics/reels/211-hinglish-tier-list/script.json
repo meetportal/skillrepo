@@ -1,0 +1,35 @@
+{
+ "title": "Tier building",
+ "language": "hinglish",
+ "voice_name": "Yashraj",
+ "source": "cut from recorded tracks, see cut_voice.py",
+ "lines": [
+  {
+   "text": "Naya inbox liya, aaj hi poori list ko bhej do."
+  },
+  {
+   "text": "Spam."
+  },
+  {
+   "text": "Main domain se bhejo, trust zyada milega?"
+  },
+  {
+   "text": "Yeh sabse mehenga myth hai."
+  },
+  {
+   "text": "Ek baar spam laga, toh invoices bhi wahin jaa sakte hain."
+  },
+  {
+   "text": "Cold email ke liye alag domains. Dheere dheere warm-up."
+  },
+  {
+   "text": "Phir aata hai... reply."
+  },
+  {
+   "text": "Mailinfra yeh sab set kar deta hai."
+  },
+  {
+   "text": "Free mein start karo. Paise tab, jab kaam kare."
+  }
+ ]
+}

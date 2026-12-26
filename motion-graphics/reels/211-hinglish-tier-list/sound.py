@@ -64,6 +64,9 @@ def build():
         for k in range(6):
             if k not in done and z > 3 * k + .7: done.add(k); (relay(f / 30, -18, -.4), tone(f / 30, 392 * 2 ** ((0, 2, 4, 7, 9, 12)[k] / 12), -22, 1.6, -.2)) if f > F.SHOT["warm"][0] else None
     for k in range(26): paper(F.T_ROOF + .45 + k * .045, -23, .14, rng.uniform(-.7, .7))
+    for t1 in (F.W(48), F.W(58) + .2):      # the mail that leaves during the offer
+        for k in range(26):
+            if t1 + k * .115 < D - .5: paper(t1 + k * .115 + .05, -28, .13, -.3 + .04 * k)
     wind(F.T_REPLY - .25, F.T_REPLY + .08, -20, 500, 2600, 1.4); sfx("13-slap", F.T_REPLY + .05, -15); [tone(F.T_REPLY + .06 + i * .05, f, -18, 2.0, p) for i, (f, p) in enumerate(((784, -.3), (988, .3), (1175, 0)))]
     slats(F.W(47) - .16); slats(F.W(54) - .22); slats(F.W(58) - .34); [tone(t, f, -21, 2.2) for t, f in ((F.W(47) + .66, 587), (F.W(54) + .6, 659), (F.W(58) + .5, 784))]; tone(F.W(62, 1) - .1, 1175, -20, 2.2, .2)
 def main(out):
