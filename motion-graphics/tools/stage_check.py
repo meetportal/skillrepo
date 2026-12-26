@@ -19,11 +19,14 @@ def main():
         end = f.vo_at + f.words[-1]["end"]
         if end > D - 0.4:
             bad.append(f"the voice ends at {end:.2f}, the film at {D}")
+    small = bool(f.spec.get("test"))                      # a trial scene: only words, digits and light are judged
+    if small:
+        bad.clear()
     # shots
     S = f.shots
     if S[0]["t0"] > 0:
         bad.append("no shot at 0")
-    if len(S) < 8:
+    if len(S) < 8 and not small:
         bad.append(f"{len(S)} shots, wanted 8 or more")
     fr = []
     print("shot         from   secs  width at focus   direction  height")
@@ -35,7 +38,7 @@ def main():
         az, el = np.degrees(np.arctan2(d[0], d[1])), np.degrees(np.arctan2(d[2], np.hypot(d[0], d[1])))
         fr.append((w, az, el, tuple(np.round(c["to"][:2], 0))))
         print(f'{s["name"]:12s} {s["t0"]:5.2f}  {L:5.2f}  {w:5.2f} m   az {az:5.0f} el {el:4.0f}   z {c["at"][2]:.1f}')
-        if L / D > 0.25:
+        if L / D > 0.25 and not small:
             bad.append(f'shot {s["name"]} takes {L / D:.0%} of the film')
         if L < 0.5:
             note.append(f'shot {s["name"]} is only {L:.2f} s')
@@ -48,13 +51,13 @@ def main():
         if all(diff(a, b) for b in kinds):
             kinds.append(a)
     print(f"{len(S)} shots, {len(kinds)} clearly different framings")
-    if len(kinds) < 6:
+    if len(kinds) < 6 and not small:
         bad.append(f"{len(kinds)} different framings, wanted 6")
     moves = []
     for s in S:
         a, b = f.camera(s["t0"] + 1e-3, s), f.camera(s["t1"] - 1e-3, s)
         moves.append(np.linalg.norm(a["at"] - b["at"]) / max(a["focus"], 0.5))
-    if max(moves) < 0.35:
+    if max(moves) < 0.35 and not small:
         bad.append("no real camera move: one shot should travel a third of its distance or more")
     # movement in the first second
     A = [f.frame(n)["objects"](0.5)[:, :3].copy() for n in (0, 9, 23)]
@@ -111,7 +114,7 @@ def main():
     big = [e for e in f.events() if e["kind"] in ("slam", "sign", "shred", "trapdoor", "gate", "sink")]
     for e in big:
         d = min((abs(f.vo_at + w["start"] - e["t"]) for w in f.words), default=9)
-        if d > 0.12:
+        if d > 0.12 and f.words:
             note.append(f'{e["act"]} {e["kind"]} at {e["t"]:.2f} is {d:.2f} s away from the start of any word')
     print("\n" + "\n".join(f"note  {n}" for n in note))
     print("\n" + ("\n".join(f"FIX   {b}" for b in dict.fromkeys(bad)) or "no problems"))

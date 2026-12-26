@@ -154,7 +154,7 @@ def tube(path, r, n=12, closed=False):
     if closed:
         b = (k - 1) * (n + 1) + np.arange(n)
         c = np.arange(n)
-        idx = np.concatenate([idx, np.stack([b, c + 1, c, b, b + 1, c + 1], 1)])
+        idx = np.concatenate([idx, np.stack([b, c + 1, c, b, b + 1, c + 1], 1).reshape(-1, 3)])
     return mesh(P.reshape(-1, 3), idx, N.reshape(-1, 3))
 
 

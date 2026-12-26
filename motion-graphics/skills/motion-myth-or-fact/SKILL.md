@@ -5,7 +5,7 @@ description: Make a filmed-looking quiz show reel (1080x1920, 30 fps) in which a
 
 # motion-myth-or-fact
 
-> **Build to `motion-build`.** Safe zones, words and the ending come from there: no digits, no end card, the brand is Mailinfra, no Poppins or Lora, no music. The stage makes its own sound.
+> **Build to `motion-build`.** Safe zones, words and the ending come from there: no digits, no end card, the brand is Mailinfra, no Poppins or Lora, no music. The stage makes its own sound. Its Remotion parts (components, `Grain`, Geist, captions, `EASE`) do not apply here.
 
 You are filming a show in a theatre, not laying out cards. Decide for each claim: which **object** is the claim, how does it **die**, what does the **room** do. Only then the words.
 
@@ -68,10 +68,10 @@ Times on four cores: check 15 s, twelve small stills 30 s, draft 6 min, film of 
 
 | act | main keys |
 |---|---|
-| `theatre` | `curtain` rgb, `arch`, `arch2` paints, `arches` [[y, half width, height]], `floor` rgb, `floor_scan`, `bulbs` rgb, `hall_lights` |
-| `audience` | `rows seats z tints`, `mood` [{at, do: duck gasp jump calm, secs}] |
+| `theatre` | `curtain` rgb, `apron` (stage front), `arch`, `arch2` paints, `hall` rgb, `front` (y of the stage edge), `arches` [[y, half width, height]], `floor` rgb, `floor_scan`, `bulbs` rgb, `hall_lights` |
+| `audience` | `rows seats z tints seat`, `mood` [{at, do: duck gasp jump calm, secs}] |
 | `host` | `body foot face brow` paints, `iris` rgb, `look` [{at, to: point, "camera" or act}], `lids` [{at, open, low, brow, tilt, pupil, jaw}], `lean` [{at, deg, nod, turn, up}], `sign` [{at, text, tone: name bad good}]; `"text": ""` shows bulbs only, for shots that would cut the word |
-| `letters` | `text` line or lines, `size`, `width` (shrink to), `pos`, `yaw`, `style` myth fact good plain cream, `way` set drop rise pop, `at`, `since`, `step`, `out` {at, how: cut sink fall}, `lit` [{at, level, step}], `rail` true or "each", `board` [width, bottom, top], `font` lilita anton bowlby alfa titan bungee rubik |
+| `letters` | `text` line or lines, `size`, `width` (shrink to), `pos`, `yaw`, `style` myth fact good plain cream, `way` set drop rise pop, `at`, `since`, `step`, `out` {at, how: cut sink fall}, `lit` [{at, level, step}], `rail` true or "each", `rail_from`, `board` [width, bottom, top], `board_paint`, `board_frame`, `paint` {face: [rgb, glow], side}, `lead`, `font` lilita anton bowlby alfa titan bungee rubik |
 | `banner` | `text`, `size`, `pos`, `at`, `shred`, `until` |
 | `flood` | `at`, `count`, `pos`, `press`, `solids`, `faces`, `until` |
 | `press` | `text`, `at`, `pos`, `paint`, `block` [w, d, h], `until` or `lift` |
@@ -80,6 +80,12 @@ Times on four cores: check 15 s, twelve small stills 30 s, draft 6 min, film of 
 | `gate` | `pos` (its own place, x 40), `text`, `at`, `ride`, `riders`; behind it a wall of pigeonholes |
 | `figures` | `cast` [{path [{at, pos, yaw, lean, scale, secs, hop}], label, tint, edge, wide, look, tremble, from, until}] |
 | `podium`, `confetti` | `pos size paint from until`; `at count tints` |
+
+Paints: `brass gold chrome steel iron black cream white marigold red maroon teal green blue pink paper "white paper" rope`, or any rgb (linear light). Velvet and deep colours come out much darker than written: write them brighter, or raise the lamp `back` to about 800 for a light curtain. Change `apron`, `seat`, `bow` and `board_frame` too, or every colour world keeps the red and orange of the first.
+
+A complete example with an own act (a wrecking ball that breaks a claim, blue and yellow world): `example-own-act/` beside this file; copy both files into `reels/<id>/`.
+
+A trial scene: `"test": true` in film.json, then `check` leaves out length and number of shots.
 
 A new way to destroy or build something is an own act in `reels/<id>/acts.py`:
 
@@ -94,11 +100,16 @@ class Safe(Act):
         self.at = self.time("at")
     def plan(self):
         self.event(self.at, "slam", shake=1.5)                       # sound and camera shake
+        # a word on it must be told, or check and "fit" do not see it: self.word("SAFE", four corners, from, to)
+    def where(self, t, part=None):                                   # makes "look": [{"to": "safe"}] and "focus": "safe" work
+        return [0, -1, 0.6]
     def pose(self, t):                                               # only from t, never from the frame before
         if t > self.at - 1:
             self.K.put(self.box, T(0, -1, 0.6 + drop(t, self.at, 6)))
 ACTS = {"safe": Safe}
 ```
+
+Shapes (`sm.`): `box lathe ball shell tube sheet envelope curtain arch band along letter merge move`. Kit (`K.`): `add(mesh, mat, n)` moves, `fix(mesh, mat, place)` never moves, `put(id, matrix)`, `hide`, `glow(id, rgb)`, `print(picture)`, `text(word, size, face, side)`. Many boxes that fall: `stage_sim.run`, see `Flood`. Sound kinds: `slam sign letter rise pop shred flood trapdoor rope fall house warm gate confetti topple lift lid whoosh riser drum hum crowd_jump crowd_duck crowd_gasp`.
 
 ### Camera
 

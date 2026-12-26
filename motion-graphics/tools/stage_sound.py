@@ -233,7 +233,7 @@ def main():
     sp = lv > 0.05
     lf2 = np.sqrt(np.maximum(ss.fftconvolve((fx ** 2).mean(1), w, "same"), 0)) + 1e-6
     r = 20 * np.log10(lv[sp] / lf2[sp])
-    print(f"{len(ev)} sounds; voice above effects while it speaks: median {np.median(r):.1f} dB, closest 2 percent {np.percentile(r, 2):.1f} dB")
+    print(f"{len(ev)} sounds; no voice" if not sp.any() else f"{len(ev)} sounds; voice above effects while it speaks: median {np.median(r):.1f} dB, closest 2 percent {np.percentile(r, 2):.1f} dB")
 
 
 if __name__ == "__main__":

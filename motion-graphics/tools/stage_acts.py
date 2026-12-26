@@ -57,7 +57,7 @@ class Theatre(Act):
                     ys = [(y0, h[2]), (h[3], y1)]
             for c, d in ys:
                 K.fix(sm.mesh([(a, c, 0), (b, c, 0), (b, d, 0), (a, d, 0)], [(0, 1, 2), (0, 2, 3)], [(0, 0, 1)] * 4), fl)
-        K.fix(sm.box(18, 0.25, 1.1, 0.04), K.mat("maroon"), T(0, y0 - 0.1, -0.56))
+        K.fix(sm.box(18, 0.25, 1.1, 0.04), K.mat(s.get("apron", "maroon")), T(0, y0 - 0.1, -0.56))
         K.fix(sm.box(18, 0.34, 0.09, 0.03), K.mat("brass"), T(0, y0 - 0.1, 0.0))
         K.fix(sm.mesh([(-14, -26, 0), (14, -26, 0), (14, y0, 0), (-14, y0, 0)], [(0, 1, 2), (0, 2, 3)], [(0, 0, 1)] * 4), K.mat((0.05, 0.012, 0.016), rough=0.9, tex="fabric_pattern_07", scale=0.8, bump=0.6), T(0, 0, -1.1))
         v = K.mat(tuple(s.get("curtain", [0.008, 0.11, 0.13])), rough=0.75, sheen=1.0, type="velvet", tex="velour_velvet", scale=0.7, bump=0.35)
@@ -173,7 +173,7 @@ class Audience(Act):
         self.c = Cast(K, len(self.p), 0.86, tint=[t[int(x * 997) % len(t)] for x in self.k], key="aud")
         seat = sm.box(0.8, 0.16, 0.62, 0.07)
         for x, y, z in self.p:
-            K.fix(seat, K.mat("maroon", rough=0.6), T(x, y - 0.17, z - 0.42), key="seat")
+            K.fix(seat, K.mat(self.s.get("seat", "maroon"), rough=0.6), T(x, y - 0.17, z - 0.42), key="seat")
         self.mood = sorted([(self.f.t(m["at"]), m["do"], m.get("secs", 1.0)) for m in self.s.get("mood", [])])
 
     def plan(self):
@@ -432,7 +432,7 @@ class Letters(Act):
                 self.rail.append((K.add(sm.box(w, 0.20, 0.05, 0.02), K.mat("brass")), T(0, 0.02, zz - 0.027)))
             if s.get("board"):                           # a dark panel with bulbs behind the words
                 bw, b0, b1 = s["board"]
-                self.rail = [(K.add(sm.box(bw, 0.10, b1 - b0, 0.04), K.mat(s.get("board_paint", "black"), rough=0.6, coat=0.15)), T(0, 0.19, (b0 + b1) / 2)), (K.add(sm.box(bw + 0.16, 0.08, b1 - b0 + 0.16, 0.05), K.mat("marigold")), T(0, 0.25, (b0 + b1) / 2))]
+                self.rail = [(K.add(sm.box(bw, 0.10, b1 - b0, 0.04), K.mat(s.get("board_paint", "black"), rough=0.6, coat=0.15)), T(0, 0.19, (b0 + b1) / 2)), (K.add(sm.box(bw + 0.16, 0.08, b1 - b0 + 0.16, 0.05), K.mat(s.get("board_frame", "marigold"))), T(0, 0.25, (b0 + b1) / 2))]
                 q = [(x, 0.13, z) for x in np.linspace(-bw / 2 + 0.07, bw / 2 - 0.07, 15) for z in (b0 + 0.07, b1 - 0.07)] + [(x, 0.13, z) for x in (-bw / 2 + 0.07, bw / 2 - 0.07) for z in np.linspace(b0 + 0.07, b1 - 0.07, 13)[1:-1]]
                 self.frame = Bulbs(K, q, 0.04, WARM, 8)
             for sx in (-1, 1) if not s.get("board") else ():
