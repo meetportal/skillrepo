@@ -1,0 +1,12 @@
+[
+ {"from": "120-english-blueprint", "words": [0, 8], "gap_after": 0.27},
+ {"from": "120-english-blueprint", "words": [9, 13], "gap_after": 0.3},
+ {"from": "120-english-blueprint", "words": [14, 24], "gap_after": 0.3, "max_pause": 0.24},
+ {"from": "120-english-blueprint", "words": [25, 29], "gap_after": 0.15},
+ {"from": "120-english-blueprint", "words": [30, 32], "gap_after": 0.75},
+ {"from": "120-english-blueprint", "words": [33, 38], "gap_after": 0.3},
+ {"from": "120-english-blueprint", "words": [39, 44], "gap_after": 0.35},
+ {"from": "120-english-blueprint", "words": [65, 72], "gap_after": 0.35},
+ {"from": "120-english-blueprint", "words": [78, 81], "gap_after": 0.2},
+ {"from": "87-english-receipt-printer", "words": [73, 79], "gap_after": 0}
+]
