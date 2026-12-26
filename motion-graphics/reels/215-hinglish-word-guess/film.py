@@ -18,7 +18,7 @@ ORDER = list(SHOT); ENDS = {k: (SHOT[ORDER[i+1]] if i+1 < len(ORDER) else DUR) f
 SHOT = {k: round(v*FPS)/FPS for k, v in SHOT.items()}; ENDS = {k: round(v*FPS)/FPS for k, v in ENDS.items()}
 def shot(t):
     return [k for k in ORDER if t >= SHOT[k]-1e-6][-1]
-LAND = {'m00': 0, 'm04': 0, 'm01': 0, 'm03': 0, 'm10': 0, 'm14': 0, 'm30': 0, 'm34': 0, 'm33': 0, 'm02': .5, 'm31': .84, 'm11': 1.14, 'm32': 1.42, 'm13': 1.72, 'm12': w(5)+.04}
+LAND = {'m00': 0, 'm04': 0, 'm01': 0, 'm03': 0, 'm10': 0, 'm14': 0, 'm30': 0, 'm34': 0, 'm33': 0, 'm02': .44, 'm31': .62, 'm11': 1.08, 'm32': 1.40, 'm13': 1.72, 'm12': w(5)+.04}
 RAM = [w(10), w(11), w(11)+.3, w(12), w(12)+.3]
 FLIPB = [w(19)+.02+i*.13 for i in range(5)]
 BURST = w(25); RATE = .72
@@ -70,10 +70,13 @@ def pose(t):
         o['lin0'] = T(*lint, ry=tilt)
     if s == 'hook':
         for n, a in LAND.items():
-            h = home(n); q = np.random.default_rng(sum(map(ord, n))); d = np.array([q.uniform(-1.0, 1.6), -4.6, q.uniform(-2.6, -1.4)])
+            h = home(n); q = np.random.default_rng(sum(map(ord, n))); sd = 1 if list(LAND).index(n) % 2 else -1; d = np.array([sd*q.uniform(1.6, 2.4)+(1.0 if sd > 0 else 0), -9.6, -4.6])
+            if n == 'm31': d = np.array([.9, -6.4, -2.5]); sd = -.7
             if t >= a: y = .05*math.exp(-14*(t-a))*math.sin(45*(t-a)) if a else 0; o[n] = T(h[0], h[1]+y, h[2])
             else:
-                u = min((a-t)/1.15, 1.6); e = u**1.35; o[n] = T(*(h+d*e+[0, 0, .6*math.sin(min(u, 1)*math.pi)]), rx=150*u*u*q.choice([-1, 1]), ry=60*u*u*q.uniform(-1, 1), rz=70*u*u*q.uniform(-1, 1))
+                u = (a-t)/.78
+                if u > 1.12: continue
+                e = u**1.3; o[n] = T(*(h+d*e+[0, 0, .5*math.sin(min(u, 1)*math.pi)]), rx=(-95 if n != 'm31' else 38)*u*u, ry=50*u*u*sd, rz=60*u*u*sd)
     elif s in ('ram', 'strain', 'verdict') or (s == 'burst' and t < BURST):
         st = ss((t-RAM[4])/2.6); push = 0 if s != 'burst' else ss((t-SHOT['burst'])/(BURST-SHOT['burst']))
         for n in TILES:
