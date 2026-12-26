@@ -83,14 +83,14 @@ def simulate(c, machine):
             k = (i - full) / max(n - 1, 1)
             f0 = 1 + pre + int(span * sc.FPS * k ** c.get("rush", 0.8))
             if kind in ("jackpot", "full"):
-                at = [rng.uniform(-0.24, 0.24), rng.uniform(0.02, 0.09), t["z"] + rng.uniform(0.0, 0.06)]
+                at = [rng.uniform(-0.24, 0.24), rng.uniform(0.02, 0.09), t["z"] + rng.uniform(0.0, 0.05)]
                 pw = c.get("power", 1.0)
-                v = np.array([rng.normal(0, 0.28), -rng.uniform(0.5, 1.5), rng.uniform(0.3, 1.5)]) * pw if kind == "jackpot" else np.array([rng.normal(0, 0.1), -0.45, 0.1])
+                v = np.array([rng.normal(0, 0.30), -rng.uniform(0.5, 1.7), rng.uniform(0.3, 1.7)]) * pw if kind == "jackpot" else np.array([rng.normal(0, 0.1), -0.45, 0.1])
             elif kind == "feed":
                 side = c.get("side", -1)
-                at = [side * rng.uniform(0.42, 0.56), -rng.uniform(0.34, 0.46), p["z"] + rng.uniform(0.02, 0.14)]
-                goal = np.array([rng.normal(0, 0.035), -0.03, p["z"] + p["slot"] + rng.normal(0, 0.02)])
-                T = 0.20
+                at = [side * rng.uniform(0.30, 0.75), -rng.uniform(0.40, 0.85), p["z"] + rng.uniform(-0.05, 0.22)]
+                goal = np.array([rng.normal(0, 0.05), -0.03, p["z"] + p["slot"] + rng.normal(0, 0.025)])
+                T = rng.uniform(0.26, 0.36)
                 v = (goal - at) / T + np.array([0, 0, 0.5 * 9.81 * T])
             else:
                 at = [rng.uniform(-0.6, 0.6), rng.uniform(-0.9, -0.2), 2.3]
@@ -146,7 +146,7 @@ def simulate(c, machine):
     if kind == "feed":                                     # the first few find the slot and are gone
         gin = 0
         for i in range(N):
-            f = born[i] + round(0.20 * sc.FPS)
+            f = born[i] + round(0.30 * sc.FPS)
             if gin < c.get("in", 4) and f < len(loc):
                 loc[f:, i] = (0, 0, -99)
                 gin += 1

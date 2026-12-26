@@ -27,20 +27,27 @@
   {"at": {"word": 14, "plus": 0.04}, "set": {"key": 0.12, "room": 0.25, "alarm": 1.0, "dome": 1.0, "columns": [1.0, 0.02, 0.01], "bulbs": 0.0, "bulbs2": 0.0, "marquee": 0.35, "pay": 0.12, "drums": [0.95, 0.62, 0.5]}, "secs": 0.22},
   {"at": 7.0, "set": {"alarm": 0.55, "dome": 0.5, "columns": [0.6, 0.015, 0.006], "drums": [0.95, 0.7, 0.55]}, "secs": 0.4},
   {"at": {"word": 19, "plus": 0.1}, "set": {"alarm": 1.0, "dome": 1.0, "drums": [0.9, 0.5, 0.4]}, "secs": 0.2},
-  {"at": 9.66, "set": {"alarm": 0.0, "dome": 0.0, "columns": [0.1, 0.02, 0.01], "marquee": 1.6, "key": 0.1, "room": 0.35, "drums": 0.15, "pay": 0.05}, "how": "snap"},
+  {"at": 9.66, "set": {"alarm": 0.0, "dome": 0.0, "columns": [0.1, 0.02, 0.01], "marquee": 1.6, "key": 0.05, "room": 0.35, "drums": 0.1, "pay": 0.05}, "how": "snap"},
   {"at": {"word": 24}, "set": {"columns": 0.0, "room": 0.15, "drums": 0.05, "pay": 0.0}, "secs": 0.9, "how": "fail"},
-  {"at": 12.0, "set": {"key": 0.9, "room": 0.8, "hot": 1.0, "inside": 0.5, "marquee": 0.0, "drums": 0.0, "columns": 0.0, "bulbs": 0, "bulbs2": 0}, "how": "snap"},
-  {"at": 13.3, "set": {"marquee": 1.7, "pay": 1.5, "columns": [1.0, 0.62, 0.2], "bulbs": 0.8, "bulbs2": 0.8, "drums": 1.4, "hot": 0.0}, "secs": 0.35},
-  {"at": 14.1, "set": {"key": 0.8, "room": 1.0, "inside": 0.7, "hot": 0.0, "sun": 0.6, "columns": [1.0, 0.62, 0.2]}, "how": "snap"},
+  {"at": 12.0, "set": {"key": 0.8, "room": 0.8, "hot": 1.0, "inside": 0.5, "marquee": 0.0, "drums": 0.0, "columns": 0.0, "bulbs": 0, "bulbs2": 0, "pay": 0.9}, "how": "snap"},
+  {"at": 13.3, "set": {"marquee": 0.0, "pay": 0.5, "columns": [1.0, 0.62, 0.2], "bulbs": 0.8, "bulbs2": 0.8, "drums": 1.4, "hot": 0.0}, "secs": 0.35},
+  {"at": 14.1, "set": {"key": 0.6, "room": 1.0, "inside": 0.7, "hot": 0.0, "sun": 0.6, "columns": [1.0, 0.62, 0.2]}, "how": "snap"},
   {"at": 15.55, "set": {"valve0": 1.0}, "secs": 0.55, "how": "warm"},
   {"at": 15.75, "set": {"valve1": 1.0}, "secs": 0.55, "how": "warm"},
   {"at": 15.95, "set": {"valve2": 1.0}, "secs": 0.55, "how": "warm"},
   {"at": 16.15, "set": {"valve3": 1.0}, "secs": 0.55, "how": "warm"},
   {"at": 16.35, "set": {"valve4": 1.0}, "secs": 0.55, "how": "warm"},
-  {"at": 18.3, "set": {"sun": 0.8, "columns": [1.0, 0.62, 0.2], "drums": 1.5, "inside": 0.3, "marquee": 1.8, "pay": 1.6, "key": 0.75}, "how": "snap"},
-  {"at": {"word": 42, "plus": 0.1}, "set": {"sun": 1.4, "columns": [0.25, 1.0, 0.45], "drums": 1.9, "key": 0.85}, "secs": 0.3},
+  {"at": 18.3, "set": {"sun": 0.8, "columns": [1.0, 0.62, 0.2], "drums": 1.7, "inside": 0.3, "marquee": 0.0, "pay": 0.3, "key": 0.5}, "how": "snap"},
+  {"at": {"word": 42, "plus": 0.1}, "set": {"sun": 1.2, "columns": [0.25, 1.0, 0.45], "drums": 2.1, "key": 0.6}, "secs": 0.3},
   {"at": 21.0, "set": {"columns": [1.0, 0.7, 0.22], "tray": 3.0}, "secs": 0.2},
-  {"at": 24.9, "set": {"sun": 2.4, "key": 1.0}, "secs": 3.8}
+  {"at": 24.9, "set": {"sun": 1.7, "key": 0.55}, "secs": 3.8},
+  {"at": 4.35, "set": {"key": 0.35}, "how": "snap"},
+  {"at": 15.46, "set": {"key": 0.4}, "how": "snap"},
+  {"at": 17.06, "set": {"key": 0.55}, "how": "snap"},
+  {"at": 24.88, "set": {"key": 0.33, "drums": 2.3, "marquee": 2.3, "pay": 1.2, "tray": 3.0}, "how": "snap"},
+  {"at": {"word": 54, "plus": -0.04}, "set": {"pay": 2.4}, "secs": 0.2},
+  {"at": 22.0, "set": {"key": 0.28, "sun": 0.5, "drums": 1.7, "marquee": 0.0}, "how": "snap"},
+  {"at": 23.09, "set": {"marquee": 2.3, "key": 0.22, "drums": 0.6}, "how": "snap"}
  ],
  "chase": [
   {"at": 0, "until": 1.6, "hz": 1.4},
@@ -67,8 +74,8 @@
   {"part": "crown", "at": 12.72, "secs": 0.45, "to": {"z": 0.44999999999999996, "rz": 16.200000000000003}, "ease": "linear"},
   {"part": "marquee", "at": 12.45, "secs": 0.55, "to": {"x": 0.42, "y": -0.55, "z": 0.42, "rx": 14, "ry": 0, "rz": 26}, "ease": "burst"},
   {"part": "marquee", "at": 12.72, "secs": 0.45, "to": {"z": 0.44999999999999996, "rz": 35.1}, "ease": "linear"},
-  {"part": "pay", "at": 12.45, "secs": 0.55, "to": {"x": -0.46, "y": -0.55, "z": 0.0, "rx": 0, "ry": 16, "rz": -22}, "ease": "burst"},
-  {"part": "pay", "at": 12.72, "secs": 0.45, "to": {"z": 0.03, "rz": -29.700000000000003}, "ease": "linear"},
+  {"part": "pay", "at": 12.45, "secs": 0.55, "to": {"x": -0.6, "y": -0.55, "z": 0.12, "rx": 0, "ry": 16, "rz": -22}, "ease": "burst"},
+  {"part": "pay", "at": 12.72, "secs": 0.45, "to": {"z": 0.15, "rz": -29.700000000000003}, "ease": "linear"},
   {"part": "deck", "at": 12.45, "secs": 0.55, "to": {"x": 0.4, "y": -0.75, "z": -0.3, "rx": 30, "ry": 0, "rz": -18}, "ease": "burst"},
   {"part": "deck", "at": 12.72, "secs": 0.45, "to": {"z": -0.27, "rz": -24.3}, "ease": "linear"},
   {"part": "panel", "at": 12.45, "secs": 0.55, "to": {"x": -0.42, "y": -0.6, "z": -0.28, "rx": -35, "ry": 0, "rz": 20}, "ease": "burst"},
@@ -218,12 +225,13 @@
   {"part": "1:shaft", "at": 0, "secs": 0, "to": {"x": 0, "y": 0, "z": -99, "rx": 0, "ry": 0, "rz": 0}, "ease": "linear"}
  ],
  "coins": [
-  {"name": "list", "kind": "feed", "at": 2.45, "secs": 2.0, "n": 170, "pour": 1.75, "rush": 0.8, "in": 5},
+  {"name": "list", "kind": "feed", "at": 2.95, "secs": 1.45, "n": 230, "pour": 1.25, "rush": 0.8, "in": 5},
   {"name": "five", "kind": "slots", "at": 14.1, "secs": 1.5, "first": 0.28, "step": 0.17},
-  {"name": "jackpot", "kind": "jackpot", "at": 21.02, "secs": 1.4, "n": 260, "pour": 0.95, "rush": 0.6, "power": 1.5}
+  {"name": "jackpot", "kind": "jackpot", "at": 21.02, "secs": 1.4, "n": 320, "pour": 0.95, "rush": 1.3, "power": 1.7},
+  {"name": "after", "kind": "full", "at": 24.88, "secs": 4.1, "n": 26, "fill": 120, "pour": 3.9, "rush": 1.0}
  ],
  "views": {
-  "near-miss": {"at": [0.06, 0.02, 1.42], "dist": 1.17, "az": -21, "el": -7, "fov": 40, "roll": 5, "px": [590, 800], "ap": 7},
+  "near-miss": {"at": [0.06, 0.02, 1.42], "dist": 1.17, "az": -21, "el": -7, "fov": 40, "roll": 5, "px": [640, 800], "ap": 7},
   "slot": {"at": [0, 0, 0.835], "dist": 1.12, "az": -21, "el": 12, "fov": 40, "px": [540, 560], "ap": 7},
   "lever": {"at": [0.4, -0.1, 1.38], "dist": 1.05, "az": 40, "el": -6, "fov": 46, "roll": 3, "px": [640, 700], "ap": 9},
   "verdict": {"at": [0, 0.03, 1.42], "dist": 1.17, "az": -9, "el": -13, "fov": 40, "roll": 2, "px": [546, 780], "ap": 5},
@@ -231,13 +239,13 @@
   "sign": {"at": [0, 0, 1.76], "dist": 1.12, "az": 22, "el": -30, "fov": 42, "roll": -5, "px": [540, 700], "ap": 6},
   "rebuild": {"fov": 42, "ap": 3, "ease": "soft", "every": 1, "variant": "all", "path": [{"at": [0, 0.15, 1.2], "dist": 2.6, "az": -34, "el": 7, "px": [540, 850]}, {"at": [0, 0.15, 1.25], "dist": 2.3, "az": -4, "el": 1, "px": [540, 850]}, {"at": [0, 0.1, 1.25], "dist": 2.2, "az": 14, "el": -3, "px": [540, 850]}]},
   "slots": {"at": [0, 0, 0.835], "dist": 1.08, "az": -15, "el": -14, "fov": 40, "px": [540, 700], "ap": 6, "variant": 1},
-  "valves": {"at": [0, 0.13, 1.03], "dist": 0.92, "az": -16, "el": 4, "fov": 42, "px": [540, 720], "ap": 9, "variant": 1, "hide": ["face", "pay", "deck", "marquee", "panel", "tray", "belly", "drum0", "drum1", "drum2", "drum3", "drum4"]},
+  "valves": {"at": [0, 0.13, 1.03], "dist": 0.95, "az": -16, "el": 4, "fov": 42, "px": [575, 800], "ap": 9, "variant": 1, "hide": ["face", "pay", "deck", "marquee", "panel", "tray", "belly", "drum0", "drum1", "drum2", "drum3", "drum4", "gauge"]},
   "gauge": {"at": [0, 0.09, 0.3], "dist": 0.55, "az": 17, "el": 5, "fov": 38, "px": [540, 780], "ap": 7, "variant": 1, "hide": ["belly", "tray"]},
   "win": {"fov": 40, "ap": 5, "ease": "soft", "every": 6, "variant": 1, "path": [{"at": [0, 0.0, 1.1], "dist": 3.1, "az": 30, "el": 3, "px": [540, 800]}, {"at": [0, 0.02, 1.35], "dist": 1.9, "az": 16, "el": -4, "px": [540, 790]}, {"at": [0, 0.03, 1.42], "dist": 1.13, "az": 6, "el": -7, "px": [520, 780]}], "rest": [0, 0.25]},
-  "jackpot": {"at": [0.0, -0.1, 0.6], "dist": 0.66, "az": -27, "el": 13, "fov": 58, "roll": 3, "px": [540, 760], "ap": 5, "variant": 1},
+  "jackpot": {"at": [0, -0.12, 0.68], "dist": 0.78, "az": -24, "el": -9, "fov": 54, "roll": 3, "px": [545, 860], "ap": 4, "variant": 1},
   "reply": {"at": [0.02, 0.03, 1.42], "dist": 1.08, "az": 35, "el": 10, "fov": 40, "roll": 3, "px": [480, 780], "ap": 6, "variant": 1},
   "name": {"at": [0, 0, 1.76], "dist": 1.1, "az": -20, "el": -30, "fov": 42, "roll": 3, "px": [540, 720], "ap": 5, "variant": 1},
-  "offer": {"at": [0, 0, 1.445], "dist": 1.42, "az": 0, "el": -2, "fov": 38, "px": [540, 790], "ap": 2, "variant": 1}
+  "offer": {"at": [0, 0, 1.445], "dist": 1.4, "az": -9, "el": -7, "fov": 38, "px": [540, 790], "ap": 2, "variant": 1, "roll": 0}
  },
  "shots": [
   {"view": "near-miss", "from": 0, "what": "INBO and the last drum crawls past the X"},
@@ -302,5 +310,5 @@
   {"at": {"word": 19, "plus": 0.1}, "px": 10},
   {"at": {"word": 42, "plus": 0.1}, "px": 9}
  ],
- "grade": {"contrast": 1.12, "exposure": 1.08}
+ "grade": {"contrast": 1.12, "exposure": 1.0}
 }

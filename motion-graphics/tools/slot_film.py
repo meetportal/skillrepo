@@ -82,6 +82,17 @@ def fetch(img, zk, zt, inv, cam, out, wt):
                 out[y, x, c] = (img[b, a, c] * (1 - fx) + img[b, a + 1, c] * fx) * (1 - fy) + (img[b + 1, a, c] * (1 - fx) + img[b + 1, a + 1, c] * fx) * fy
 
 
+def speckle(A):
+    """0..1: how uncertain the printed coordinates are around a pixel"""
+    c = np.maximum(A[..., 2], 1e-3)
+    v = A[..., 1] / c
+    e = np.abs(v - cv2.blur(v, (3, 3))) * (A[..., 2] > 0.05)
+    e = cv2.blur(e, (9, 9))
+    if np.percentile(e, 97) < 0.012:
+        return None
+    return np.clip((e - 0.006) / 0.012, 0, 1)[..., None]
+
+
 def mats(cam):
     K = np.array([[cam.f, 0, cam.cx], [0, cam.f, cam.cy], [0, 0, 1.0]])
     P = K @ np.hstack([cam.R, -(cam.R @ cam.pos)[:, None]])
@@ -264,7 +275,11 @@ class Film:
         if kk is not None:
             y, x = d["Kat"]
             s = np.s_[y:y + kk.shape[0], x:x + kk.shape[1]]
-            ink = self.drum_ink(d["drums"][s], t, 0.5)
+            A = d["drums"][s]
+            ink = self.drum_ink(A, t, 0.5)
+            r = speckle(A)
+            if r is not None:                                    # a drum that itself flies: few samples, so its print is smeared where it is uncertain
+                ink = ink * (1 - r) + cv2.GaussianBlur(cv2.medianBlur(ink, 5), (0, 0), 3.0) * r
             out[s] = kk + np.maximum(out[s] - kk, 0) * ink
         return out
 
@@ -409,8 +424,9 @@ class Film:
             M = cv2.getRotationMatrix2D((px[0] * k, px[1] * k), rot, zoom)
             M[0, 2] += (dx + sx) * k
             M[1, 2] += (dy + sy) * k
-            im = cv2.warpAffine(im, M, (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
-            im = np.maximum(im, 0)
+            q = cv2.warpAffine(im / (1 + im), M, (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)     # squeezed first, so highlights do not ring
+            q = np.clip(q, 0, 0.985)
+            im = q / (1 - q)
         if not final:
             return im
         return self.finish(im, f)

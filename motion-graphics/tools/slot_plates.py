@@ -217,7 +217,7 @@ class Stage:
         blur = bool(r.get("vel")) or bool(r["coins"] and r["kind"] in ("patch", "trace"))
         s.render.use_motion_blur = blur
         s.render.use_persistent_data = not blur
-        s.render.motion_blur_shutter = 0.5
+        s.render.motion_blur_shutter = 0.5 if r.get("vel") else 0.3
         s.frame_set(10)
         if r.get("vel"):
             for f, ps in ((9.75, r["vel"][0]), (10.25, r["vel"][1])):
