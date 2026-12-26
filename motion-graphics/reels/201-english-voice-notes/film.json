@@ -37,17 +37,18 @@
    "pos": [
     0,
     0.03,
-    0.02
+    0.05
    ],
    "size": [
     0.35,
-    0.165
+    0.15
    ],
-   "columns": 46,
+   "columns": 64,
    "color": "amber",
    "enter": "set",
    "leave_secs": 0.3,
-   "alive": 1.2
+   "alive": 1.2,
+   "fat": 0.37
   },
   {
    "name": "send",
@@ -71,11 +72,12 @@
     0.34,
     0.18
    ],
-   "columns": 34,
+   "columns": 40,
    "color": "amber",
    "lead": 0.45,
    "leave_secs": 0.55,
-   "leave_order": "random"
+   "leave_order": "random",
+   "fat": 0.37
   },
   {
    "name": "words",
@@ -96,13 +98,14 @@
     0.3,
     0.112
    ],
-   "columns": 40,
+   "columns": 50,
    "color": "warm",
    "lie": 90,
    "lead": 0.5,
    "only": [
     "top"
-   ]
+   ],
+   "fat": 0.37
   },
   {
    "name": "address",
@@ -123,7 +126,7 @@
     0.36,
     0.15
    ],
-   "columns": 52,
+   "columns": 66,
    "color": "red",
    "color_from": "amber",
    "lead": 0.6,
@@ -139,7 +142,8 @@
    ],
    "only": [
     "snap"
-   ]
+   ],
+   "fat": 0.37
   },
   {
    "name": "domain",
@@ -160,7 +164,7 @@
     0.48,
     0.2
    ],
-   "columns": 66,
+   "columns": 62,
    "color": "red",
    "yaw": 180,
    "lead": 0.6,
@@ -172,8 +176,8 @@
     "secs": 0.45
    },
    "font": "archivo",
-   "gain": 0.62,
-   "fat": 0.4,
+   "gain": 1.0,
+   "fat": 0.37,
    "only": [
     "outside"
    ]
@@ -197,7 +201,7 @@
     0.43,
     0.23
    ],
-   "columns": 34,
+   "columns": 38,
    "color": "ice",
    "yaw": 180,
    "lie": 78,
@@ -212,7 +216,8 @@
    },
    "only": [
     "bed"
-   ]
+   ],
+   "fat": 0.37
   },
   {
    "name": "own",
@@ -236,7 +241,7 @@
     0.17,
     0.082
    ],
-   "columns": 42,
+   "columns": 34,
    "color": "mint",
    "enter": "wave",
    "lead": 0.45,
@@ -246,7 +251,7 @@
    ],
    "wave_height": 0.6,
    "font": "archivo",
-   "fat": 0.32
+   "fat": 0.37
   },
   {
    "name": "doms",
@@ -273,7 +278,7 @@
     0.2,
     0.068
    ],
-   "columns": 60,
+   "columns": 66,
    "color": "mint",
    "enter": "wave",
    "lead": 0.5,
@@ -281,7 +286,8 @@
    "only": [
     "sill"
    ],
-   "wave_height": 0.6
+   "wave_height": 0.6,
+   "fat": 0.37
   },
   {
    "name": "warm",
@@ -305,7 +311,7 @@
     0.2,
     0.13
    ],
-   "columns": 48,
+   "columns": 44,
    "color": "gold",
    "enter": "grow",
    "color_from": "blue",
@@ -313,7 +319,8 @@
    "stagger": 0.7,
    "only": [
     "sill"
-   ]
+   ],
+   "fat": 0.37
   },
   {
    "name": "words2",
@@ -334,13 +341,14 @@
     0.36,
     0.15
    ],
-   "columns": 48,
+   "columns": 50,
    "color": "warm",
    "lead": 0.3,
    "leave_secs": 0.05,
    "only": [
     "again"
-   ]
+   ],
+   "fat": 0.37
   },
   {
    "name": "address2",
@@ -361,13 +369,14 @@
     0.36,
     0.15
    ],
-   "columns": 52,
+   "columns": 66,
    "color": "mint",
    "color_from": "warm",
    "lead": 0.45,
    "only": [
     "again"
-   ]
+   ],
+   "fat": 0.37
   },
   {
    "name": "start",
@@ -388,13 +397,14 @@
     0.33,
     0.145
    ],
-   "columns": 40,
+   "columns": 46,
    "color": "gold",
    "enter": "grow",
    "lead": 0.3,
    "only": [
     "offer"
-   ]
+   ],
+   "fat": 0.37
   },
   {
    "name": "free",
@@ -421,7 +431,8 @@
    "lead": 0.3,
    "only": [
     "offer"
-   ]
+   ],
+   "fat": 0.37
   },
   {
    "name": "site",
@@ -445,12 +456,13 @@
     0.33,
     0.078
    ],
-   "columns": 100,
+   "columns": 108,
    "color": "white",
    "lead": 0.7,
    "only": [
     "offer"
-   ]
+   ],
+   "fat": 0.37
   },
   {
    "name": "sf",
@@ -462,18 +474,19 @@
    "pos": [
     0,
     0.06,
-    0.318
+    0.314
    ],
    "size": [
     0.33,
-    0.066
+    0.072
    ],
-   "columns": 70,
+   "columns": 90,
    "color": "gold",
    "enter": "set",
    "only": [
     "pay"
-   ]
+   ],
+   "fat": 0.37
   },
   {
    "name": "site2",
@@ -491,7 +504,7 @@
     0.33,
     0.085
    ],
-   "columns": 100,
+   "columns": 108,
    "color": "white",
    "enter": "set",
    "only": [
@@ -501,7 +514,8 @@
     "at": 27.75,
     "color": "gold",
     "secs": 0.5
-   }
+   },
+   "fat": 0.37
   },
   {
    "name": "pay",
@@ -522,13 +536,14 @@
     0.33,
     0.095
    ],
-   "columns": 56,
+   "columns": 66,
    "color": "mint",
    "lead": 0.4,
    "only": [
     "pay"
    ],
-   "alive": 1.5
+   "alive": 1.5,
+   "fat": 0.37
   },
   {
    "name": "works",
@@ -551,13 +566,14 @@
     0.33,
     0.075
    ],
-   "columns": 90,
+   "columns": 112,
    "color": "mint",
    "lead": 0.6,
    "only": [
     "pay"
    ],
-   "alive": 1.5
+   "alive": 1.5,
+   "fat": 0.37
   }
  ],
  "lanes": [
@@ -585,7 +601,7 @@
      0
     ]
    ],
-   "height": 0.05,
+   "height": 0.042,
    "pitch": 0.011,
    "color": "amber",
    "ready": true,
