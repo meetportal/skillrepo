@@ -188,7 +188,7 @@ def view_keys(view):
     if len(view["path"]) == 1:
         return [0.0]
     n = view.get("keys") or max(3, int(math.ceil(path_length(view) / 0.14)) + 1)
-    return [float(x) for x in np.linspace(0, 1, n)]
+    return [0.5] if n == 1 else [float(x) for x in np.linspace(0, 1, n)]
 
 
 def hand(t, seed, amount):
