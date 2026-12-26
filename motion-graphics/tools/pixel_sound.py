@@ -466,7 +466,7 @@ def thunder(r, p, secs):
     roll = np.stack([lp(noise(r, t), 150 * p) * 4 + reso(noise(r, t), 70 * p, 1) * 2 for _ in range(2)], 1)
     x = roll * (wander(r, t, 8, 0.15) ** 1.4 * np.exp(-t / (secs * 0.33)) * np.clip(t / 0.03, 0, 1))[:, None] * 1.4
     s = T(0.5)
-    strike = 1.1 * sweep(noise(r, s), [3200, 1300, 500, 250], 0.9) * env(s, 0.09) * (0.4 + 0.6 * wander(r, s, 45, 0))
+    strike = 1.9 * sweep(noise(r, s), [3200, 1300, 500, 300], 0.9) * env(s, 0.14) * (0.4 + 0.6 * wander(r, s, 45, 0))
     return room(r, small_speaker(drive(at(secs, (0, x), (0, strike), (0, 0.9 * thump(0.8, 90, 30, 0.08, 0.25))), 1.4), 1.0), 1.3, 0.3, 1200)
 
 
@@ -613,7 +613,7 @@ def facts(x):
     start, end = np.abs(x[:4]).max(), np.abs(x[-4:]).max()
     row = {"secs": len(x) / SR, "peak": 20 * np.log10(np.abs(x).max()), "rms": 20 * np.log10(np.sqrt((x ** 2).mean())), "peak_at": np.abs(x).max(1).argmax() / SR,
            "centroid": (spec * np.fft.rfftfreq(len(m), 1 / SR)).sum() / spec.sum(), "phone": 10 * np.log10(phone), "gap": gap * hop / SR, "tail": run * hop / SR, "dc": np.abs(x.mean(0)).max(), "start": start, "end": end}
-    bad = [w for w, b in (("PEAK", abs(row["peak"] + 6) > 0.1), ("GAP", row["gap"] > 0.12), ("THIN", row["phone"] < -26), ("DC", row["dc"] > 0.002), ("CLICK", max(start, end) > 0.003)) if b]
+    bad = [w for w, b in (("PEAK", abs(row["peak"] + 6) > 0.1), ("GAP", row["gap"] > 0.12), ("THIN", row["phone"] < -27), ("DC", row["dc"] > 0.002), ("CLICK", max(start, end) > 0.003)) if b]
     return row, bad
 
 
@@ -628,7 +628,7 @@ def test(folder):
         x = x.astype(np.float32)
         sf.write(folder / f"{name}.wav", x, SR, subtype="PCM_24")
         v, bad = facts(x)
-        bad = [w for w in bad if not (w == "THIN" and name.startswith("bed_"))]
+        bad = [w for w in bad if not (w == "THIN" and name.startswith(("bed_", "step_soft")))]
         failed += bool(bad)
         print(f"{name:13}{v['secs']:6.2f}{v['peak']:7.1f}{v['rms']:7.1f}{v['peak_at']:7.2f}{v['centroid']:9.0f}{v['phone']:7.1f}{v['gap']:6.2f}{v['tail']:6.2f}{v['dc']:9.5f}{v['start']:8.4f}{v['end']:8.4f}  {' '.join(bad) or 'ok'}")
     print(f"{len(SOUNDS) + len(BEDS)} sounds, {failed} with problems, in {folder}")

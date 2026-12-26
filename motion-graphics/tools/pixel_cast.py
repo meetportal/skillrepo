@@ -21,7 +21,7 @@ def paints():
         p.add(n + "-cloth", r, "cloth", 1.4)
         p.add(n + "-glow", r.split()[2:], emis=0.86)
     p.add("stone", "#1A1536 #2D2756 #49457A #6C6C9C #9A9FC0 #D8DDE8", "blocks", 0.62)
-    p.add("slab", "#1A1536 #2D2756 #474378 #67679A #9198BC #CED6E6", "tiles", 0.5)
+    p.add("slab", "#140F2C #221C46 #353062 #4E4A80 #7070A2 #A4AAC8", "tiles", 0.62)
     p.add("rock", "#150F2C #251C48 #3C3268 #5B5288 #857FAC #BDBAD4", "rock", 0.8)
     p.add("skin", "#17142F #2A2650 #454371 #696B95 #9BA2BE #DDE4EA", "rock", 1.1)
     p.add("iron", "#120E28 #221D42 #393561 #5C5C88 #8E94B4 #DCE6F0", "metal", 0.7)
@@ -46,7 +46,7 @@ def envelope(m, small=False):
 
 def limb(s, m, a, b, r, bend=(0, 0, 0)):
     c = (np.asarray(a, float) + b) / 2 + np.asarray(bend, float)
-    s.cap(m, a, c, r).cap(m, c, b, r)
+    s.cap(m, a, c, r).cap(m, c, b, r, op=1, k=r * 1.6)
 
 
 def tails(s, m, root, t, wind=(0, 0.1, -1), n=5, length=0.24, seed=0.0, width=0.09):
@@ -62,7 +62,7 @@ def tails(s, m, root, t, wind=(0, 0.1, -1), n=5, length=0.24, seed=0.0, width=0.
             p = q
 
 
-POSE = dict(hands=((-0.95, -0.15, 0.55), (0.95, -0.05, 0.6)), feet=((-0.36, 0, 0.1), (0.36, 0, -0.1)), lift=0.0, pitch=0.0, roll=0.0, twist=0.0, squash=0.0, face="fierce", look=(0, 0), wind=(0.1, 0.1, -1), blink=0.0)
+POSE = dict(hands=((-0.95, -0.15, 0.55), (0.95, -0.05, 0.6)), feet=((-0.36, 0, 0.1), (0.36, 0, -0.1)), lift=0.0, pitch=0.0, roll=0.0, twist=0.0, squash=0.0, face="fierce", look=(0, 0), wind=(0.5, 0.15, -0.8), blink=0.0)
 RUN = lambda t, hz=2.6: dict(feet=((-0.34, max(0, math.sin(t * hz * 6.283)) * 0.42, math.cos(t * hz * 6.283) * 0.62), (0.34, max(0, -math.sin(t * hz * 6.283)) * 0.42, -math.cos(t * hz * 6.283) * 0.62)),
                              hands=((-0.92, 0.0, -math.cos(t * hz * 6.283) * 0.6), (0.92, 0.0, math.cos(t * hz * 6.283) * 0.6)), lift=abs(math.sin(t * hz * 6.283)) * 0.16, pitch=0.22)
 
@@ -86,8 +86,7 @@ def fighter(S, at, yaw, t, pose={}, skin="main", bag=False, crown=False, size=1.
     s.box(P[band + "-cloth"], b(0, 0.31, 0), (hw + 0.035, 0.115, hd + 0.035), 0.06, body)
     if tail:
         s.ball(P[band], b(0.3, 0.31, -hd - 0.05), 0.11)
-        wind = body.T @ ry(-yaw) @ np.asarray(q["wind"], float) if len(q["wind"]) == 3 else V(0, 0, -1)
-        tails(s, P[band], b(0.3, 0.31, -hd - 0.08), t, body @ wind, seed=seed)
+        tails(s, P[band], b(0.3, 0.31, -hd - 0.08), t, q["wind"], seed=seed)
     f, z, (lx, ly) = q["face"], hd + 0.0, q["look"]
     for e in (-1, 1):
         x, y = e * 0.27 + lx * 0.07, -0.05 + ly * 0.06
@@ -184,7 +183,7 @@ def boss(S, at, yaw, t, mood=0.0, look=(0, 0), lid=0.0, jaw=0.0, brow=0.0, tilt=
     p = V(0, 0.55, 0.95) + d * V(1.36, 1.24, 0.86) * 0.93
     f = along(d)
     s.cyl(dark, p, 0.82, 0.1, 0.03, f).cyl(core, p + d * 0.05, 0.68, 0.1, 0.03, f)
-    s.box(P["void"], p + d * 0.1, (0.3 if calm else 0.15, 0.1, 0.34 if calm else 0.56), 0.05, f).ball(P["glint"], p + d * 0.2 + V(-0.3, 0.32, 0), (0.13, 0.13, 0.06))
+    s.box(P["void"], p + d * 0.1, (0.36 if calm else 0.56, 0.1, 0.32 if calm else 0.15), 0.05, f).ball(P["glint"], p + d * 0.2 + V(-0.3, 0.32, 0), (0.13, 0.13, 0.06))
     for i in range(7):
         s.cyl(P["iron"], ((i - 3) * 0.48, -1.62, 1.72), 0.12, 0.7 + jaw * 0.3, 0.03)
     s.box(core, (0, -1.62, 1.28), (1.7, 0.55, 0.06), 0.02)
@@ -195,7 +194,7 @@ def boss(S, at, yaw, t, mood=0.0, look=(0, 0), lid=0.0, jaw=0.0, brow=0.0, tilt=
     s = Shape("lids", line=1.0, noise=(0.03, 1.5), seed=5)
     shut = clamp(max(lid, blink))
     s.box(P["iron"], (0, 0.55 + lerp(1.75, 0.35, shut), 1.62), (1.55, 0.72, 0.5), 0.2, rz(0) @ rx(0.18))
-    s.box(P["iron"], (0, 0.55 - lerp(1.62, 0.72, shut), 1.6), (1.4, 0.42, 0.45), 0.18, rx(-0.1))
+    s.box(P["iron"], (0, 0.55 - lerp(1.42, 0.72, shut), 1.55), (1.3, lerp(0.16, 0.42, shut), 0.45), 0.18, rx(-0.1))
     for e in (-1, 1):
         s.box(P["skin"], (e * 1.12, 2.1 - brow * 0.35, 1.85), (1.25, 0.36, 0.42), 0.16, rz(e * lerp(-0.12, 0.42, brow)))
     S.add(s, at, R, size, flash=flash)
@@ -207,7 +206,7 @@ def boss(S, at, yaw, t, mood=0.0, look=(0, 0), lid=0.0, jaw=0.0, brow=0.0, tilt=
     S.add(s, at, R, size, flash=flash)
     if body:
         s = Shape("chest", line=1.0, noise=(0.1, 0.8), seed=11)
-        s.cone(P["skin"], (0, -5.6, -1.0), 2.8, 2.6, 3.6).cyl(P["brass"], (0, -3.15, -0.7), 2.3, 0.22, 0.08)
+        s.cone(P["skin"], (0, -7.6, -1.0), 4.6, 2.2, 3.7).cyl(P["brass"], (0, -3.15, -0.7), 2.3, 0.22, 0.08)
         for e in (-1, 1):
             s.ball(P["skin"], (e * 4.3, -4.2, -1.0), (2.1, 1.7, 1.9)).box(P["iron"], (e * 4.4, -3.4, -0.8), (1.7, 0.85, 1.6), 0.5, rz(-e * 0.3)).cone(P["brass"], (e * 4.9, -2.3, -0.8), 0.55, 0.4, 0.06, rz(-e * 0.3))
         for i in range(3):
@@ -216,7 +215,7 @@ def boss(S, at, yaw, t, mood=0.0, look=(0, 0), lid=0.0, jaw=0.0, brow=0.0, tilt=
         S.add(s, at + ry(yaw) @ V(0, 0, 0) * size, ry(yaw), size)
     up = np.asarray(at, float)
     if shut < 0.95:
-        S.lamp(up + R @ V(0, 0.6, 3.6) * size, lamp, 0.9 * (1 - shut * 0.7), 9 * size)
+        S.lamp(up + R @ V(0, 0.6, 4.2) * size, lamp, 0.62 * (1 - shut * 0.7), 9 * size)
     return S
 
 
@@ -238,7 +237,7 @@ def letters(S, text, mat, at, cell, depth=0.5, rot=None, tall=1.0, key=None, dro
         if drop is not None: p = p + V(0, drop(i), 0)
         if rise is not None: p = p + np.asarray(rise(i), float)
         q = r if turns is None else r @ turns(i)
-        S.add(s, np.asarray(at) + r @ p, q, emis=emis, flash=flash(i) if flash else 0.0, key=(key, ) if False else (f"{key}" if key else None))
+        S.add(s, np.asarray(at) + r @ p, q, emis=emis, flash=flash(i) if flash else 0.0, key=key)
         x += w + gap
     return S
 

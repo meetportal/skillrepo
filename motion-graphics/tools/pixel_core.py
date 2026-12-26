@@ -48,6 +48,14 @@ def rgb(h):
     return np.array([int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)], np.float32)
 
 
+W_AT = []
+
+
+def word(i, end=False):
+    """When spoken word i starts (or ends), in film seconds."""
+    return W_AT[i][1 if end else 0]
+
+
 def noise(t, seed=0.0):
     i = math.floor(t); f = t - i; f = f * f * (3 - 2 * f)
     r = lambda n: math.sin(n * 127.1 + seed * 311.7) * 43758.5453 % 1
@@ -226,9 +234,9 @@ def puffs(rng, tones, w, h, lumps, sun=(-0.45, -0.55)):
     bay = np.tile(T.BAYER, (h // 4 + 1, w // 4 + 1))[:h, :w]
     for cx, base, size in lumps:
         balls = []
-        for _ in range(int(16 + size * 0.24)):
+        for _ in range(int(34 + size * 0.5)):
             u = rng.uniform(-1, 1)
-            r = size * rng.uniform(0.12, 0.34) * (1 - 0.7 * u * u)
+            r = size * rng.uniform(0.07, 0.24) * (1 - 0.6 * u * u)
             balls.append((cx + u * size * 1.25, base - r * 0.5 - rng.uniform(0, 1) * size * 0.62 * (1 - u * u), r))
         balls.sort(key=lambda b: b[1])
         for x, y, r in balls:
@@ -238,7 +246,7 @@ def puffs(rng, tones, w, h, lumps, sun=(-0.45, -0.55)):
                     continue
                 dx, dy = (xx[y0:y1, x0:x1] + 0.5 - x - ox) / r, (yy[y0:y1, x0:x1] + 0.5 - y) / r
                 q = dx * dx + dy * dy
-                v = 0.5 + dx * sun[0] + dy * sun[1] - 0.3 * (yy[y0:y1, x0:x1] - base + size * 0.5) / size
+                v = 0.5 + dx * sun[0] * 0.75 + dy * sun[1] * 0.75 + 0.28 * (x - cx) / size * np.sign(sun[0]) - 0.62 * (yy[y0:y1, x0:x1] - base + size * 0.42) / size
                 v = np.clip(v, 0, 0.999) * (len(tones))
                 f = v % 1
                 n = np.clip(np.floor(v) + (np.clip((f - 0.7) / 0.3, 0, 1) > bay[y0:y1, x0:x1]), 0, len(tones) - 1)
@@ -269,7 +277,7 @@ def make_sky(spec, dens):
                     img[(sy + a) % h, (sx + e) % w] = rgb("#8FA0E0")
     if s.get("disc"):
         d = s["disc"]
-        dx = ((x / dens - math.pi - d["az"] + math.pi) % (2 * math.pi) - math.pi)[None] * dens
+        dx = ((x / dens - math.pi - d["az"] + math.pi) % (2 * math.pi) - math.pi)[None] * dens * math.cos(d["el"])
         dy = (np.arange(h) - (hor - d["el"] * dens))[:, None]
         q = np.sqrt(dx * dx + dy * dy) / (d["r"] * dens)
         for k, tone in enumerate(d.get("halo", [])):
@@ -301,6 +309,14 @@ class Stage:
         self.paint, self.look, self.t = paint, look, t
         self.items, self.lights, self.parts, self.over, self.cam = [], [], [], [], None
         self.boxes, self.shake, self.tune = [], (0, 0), {}
+        self.t2 = math.floor(t * 15 + 1e-6) / 15
+        self.layers = []
+
+    def layer(self, mask=None):
+        """Another scene on top of this one: fill the returned stage like this one. mask(x, y) -> bool picture where it shows; without mask only its objects show, not its sky."""
+        s = Stage(self.paint, self.look, self.t)
+        self.layers.append((s, mask))
+        return s
 
     def add(self, shape, at=(0, 0, 0), rot=None, size=1.0, emis=1.0, flash=0.0, mat=None, key=None, line=None, mask=None):
         """size: a number or (x, y, z) for squash. flash 0..1 turns it white. key: a word that has to be read (judged by check)."""
@@ -333,7 +349,7 @@ class Stage:
         """fn(canvas) paints on the finished picture, for bars and labels."""
         self.over.append(fn)
 
-    def render(self, lut=None):
+    def render(self, lut=None, raw=False):
         k, t, P, O, n = self.look, self.t, [], [], 0
         k = {**k, **self.tune}
         seen = {}
@@ -385,6 +401,15 @@ class Stage:
         if flash:
             col = col + (rgb(k.get("flash_color", "#FFFFFF")) - col) * flash
         self.depth, self.owner = dep, own
+        for s, m in self.layers:
+            im = s.render(raw=True)
+            yy, xx = np.mgrid[0:H, 0:W]
+            if m is None:
+                q = s.owner >= 0
+                q |= cv2.dilate(q.astype(np.uint8), np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], np.uint8)) > 0
+            else:
+                q = m(xx, yy)
+            col[q] = im[q]
         sx, sy = int(round(self.shake[0])), int(round(self.shake[1]))
         if sx or sy:
             col = np.roll(col, (sy, sx), (0, 1))
@@ -393,6 +418,8 @@ class Stage:
             if sx > 0: col[:, :sx] = col[:, sx:sx + 1]
             if sx < 0: col[:, sx:] = col[:, sx - 1:sx]
         col = np.clip(col, 0, 1).astype(np.float32)
+        if raw:
+            return col
         img = T.snap(col, lut) if lut is not None else (col * 255 + 0.5).astype(np.uint8)
         c = Canvas(img)
         for fn in self.over:
