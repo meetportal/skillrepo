@@ -200,14 +200,16 @@ export const Rail: React.FC<{ x: number; y: number; w: number; cups?: number[] }
 );
 
 export const PrintRing: React.FC<{ x: number; y: number; rx: number; ry: number; label?: string; glow?: number; size?: number; dashed?: boolean }> = ({ x, y, rx, ry, label, glow = 0, size = 64, dashed = false }) => (
-  <div style={abs(x - rx, y - ry, rx * 2, ry * 2, { transform: "translateZ(0.3px)" })}>
+  <div style={abs(x - rx, y - ry, rx * 2, ry * 2, { transform: "translateZ(1px)" })}>
     <svg width={rx * 2} height={ry * 2} viewBox={`${-rx} ${-ry} ${rx * 2} ${ry * 2}`} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>
       <ellipse rx={rx - 8} ry={ry - 8} fill={glow > 0 ? `rgba(255,214,120,${0.16 * glow})` : "none"} stroke={glow > 0 ? `rgba(255,226,150,${0.42 + 0.5 * glow})` : T.print} strokeWidth={10} strokeDasharray={dashed ? "34 22" : undefined} />
       <ellipse rx={rx - 34} ry={ry - 34} fill="none" stroke={T.print} strokeWidth={4} />
+      {label ? (
+        <text x={0} y={ry + 14 + size * 0.96} textAnchor="middle" fontFamily={FONT.display} fontWeight={700} fontSize={size} letterSpacing="0.06em" fill={glow > 0 ? `rgba(255,232,170,${0.5 + 0.5 * glow})` : T.print}>
+          {label.toUpperCase()}
+        </text>
+      ) : null}
     </svg>
-    {label ? (
-      <div style={abs(0, ry * 2 + 14, rx * 2, size * 1.3, { textAlign: "center", fontFamily: FONT.display, fontWeight: 700, fontSize: size, letterSpacing: "0.06em", color: glow > 0 ? `rgba(255,232,170,${0.5 + 0.5 * glow})` : T.print, textTransform: "uppercase", lineHeight: 1.2 })}>{label}</div>
-    ) : null}
   </div>
 );
 

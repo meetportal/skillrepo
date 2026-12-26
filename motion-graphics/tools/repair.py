@@ -38,6 +38,15 @@ for i in range(len(a)):
     near = np.concatenate([std[max(0, i - 6):i], std[i + 1:i + 7]])
     if len(near) and std[i] < 0.5 * np.median(near):
         bad.add(i)
+blocks = a.reshape(len(a), h // 6, 6, w // 6, 6)
+flat = (blocks.std((2, 4)) < 1.0).mean((1, 2))
+spread = a.std(1).mean(1) + 1
+repeat = np.max([1 - np.abs(a[:, p:] - a[:, :-p]).mean((1, 2)) / spread for p in range(5, 41)], axis=0)
+for i in range(1, len(a) - 1):
+    for k in range(1, 4):
+        if i + k < len(a) and any(x[i:i + k].min() - max(x[i - 1], x[i + k]) >= limit for x, limit in ((flat, 0.04), (repeat, 0.2))):
+            bad.update(range(i, i + k))
+            break
 done = {int(x) for x in sys.argv[4:]}
 bad = sorted(bad - done)
 print("glitch frames", bad)
@@ -79,6 +88,9 @@ for k, b in enumerate(bad):
     last = out
 fixed = video + ".fixed.mp4"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-threads", os.environ.get("FFMPEG_THREADS", "2"), "-i", video] + inputs + ["-filter_complex", ";".join(chain), "-map", last, "-map", "0:a?", "-threads", os.environ.get("FFMPEG_THREADS", "2"), "-c:v", "libx264", "-x264-params", "threads=2", "-preset", "slow", "-crf", "10", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "copy", "-movflags", "+faststart", fixed], check=True)
+check = subprocess.run(["ffmpeg", "-v", "error", "-xerror", "-threads", "2", "-i", fixed, "-f", "null", "-"], capture_output=True, text=True)
+if check.returncode or check.stderr.strip():
+    sys.exit(f"repaired file does not decode, original kept: {check.stderr[:200]}")
 os.replace(fixed, video)
 shutil.rmtree(tmp, ignore_errors=True)
 print("repaired", len(bad), flush=True)
