@@ -1,0 +1,165 @@
+{
+ "lead": 0,
+ "phrases": [
+  {
+   "from": "74-hinglish-sorting-line",
+   "words": [
+    1,
+    4
+   ],
+   "gap": 0.32
+  },
+  {
+   "from": "74-hinglish-sorting-line",
+   "words": [
+    5,
+    12
+   ],
+   "gap": 0.38
+  },
+  {
+   "from": "74-hinglish-sorting-line",
+   "words": [
+    13,
+    14
+   ],
+   "gap": 0.42
+  },
+  {
+   "from": "74-hinglish-sorting-line",
+   "words": [
+    15,
+    21
+   ],
+   "gap": 0.4
+  },
+  {
+   "from": "74-hinglish-sorting-line",
+   "words": [
+    22,
+    23
+   ],
+   "gap": 0.2
+  },
+  {
+   "from": "74-hinglish-sorting-line",
+   "words": [
+    24,
+    29
+   ],
+   "gap": 0.5
+  },
+  {
+   "from": "74-hinglish-sorting-line",
+   "words": [
+    30,
+    30
+   ],
+   "gap": 0.55
+  },
+  {
+   "from": "74-hinglish-sorting-line",
+   "words": [
+    31,
+    35
+   ],
+   "gap": 0.32
+  },
+  {
+   "from": "74-hinglish-sorting-line",
+   "words": [
+    36,
+    39
+   ],
+   "gap": 0.38
+  },
+  {
+   "from": "74-hinglish-sorting-line",
+   "words": [
+    40,
+    41
+   ],
+   "gap": 0.55
+  },
+  {
+   "from": "74-hinglish-sorting-line",
+   "words": [
+    42,
+    44
+   ],
+   "gap": 0.35
+  },
+  {
+   "from": "74-hinglish-sorting-line",
+   "words": [
+    45,
+    47
+   ],
+   "gap": 0.32
+  },
+  {
+   "from": "74-hinglish-sorting-line",
+   "words": [
+    48,
+    52
+   ],
+   "gap": 0.38
+  },
+  {
+   "from": "74-hinglish-sorting-line",
+   "words": [
+    53,
+    55
+   ],
+   "gap": 0.4
+  },
+  {
+   "from": "74-hinglish-sorting-line",
+   "words": [
+    63,
+    63
+   ],
+   "gap": 0.18
+  },
+  {
+   "from": "74-hinglish-sorting-line",
+   "words": [
+    64,
+    65
+   ],
+   "gap": 0.42
+  },
+  {
+   "from": "74-hinglish-sorting-line",
+   "words": [
+    66,
+    71
+   ],
+   "gap": 0.35
+  },
+  {
+   "from": "74-hinglish-sorting-line",
+   "words": [
+    72,
+    75
+   ],
+   "gap": 0.4
+  },
+  {
+   "from": "74-hinglish-sorting-line",
+   "words": [
+    76,
+    77
+   ],
+   "gap": 0.18
+  },
+  {
+   "from": "74-hinglish-sorting-line",
+   "words": [
+    78,
+    80
+   ],
+   "gap": 0
+  }
+ ]
+}
