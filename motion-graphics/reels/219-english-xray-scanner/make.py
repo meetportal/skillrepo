@@ -19,7 +19,7 @@ def mats(inst):
 def set_state(w,name,t):
     pose,cam,ex=F.state(name,t); P.pose(w,**{k:v for k,v in pose.items()}); P.lookat(w,*cam)
     m=P.MATS.get('ownlit')
-    if m: m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=  .03+1.5*ex.get('own',1. if name in('leave','inbox') else 0.)
+    if m: m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=  .03+1.0*ex.get('own',1. if name in('leave','inbox') else 0.)
     good=name in('split','leave','inbox','offer')
     bpy.data.objects['headbeam'].data.energy=1500
     for n in ('spamface','neon','bulb'):

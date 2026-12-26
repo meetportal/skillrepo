@@ -110,10 +110,14 @@ def mgear(R0,h,teeth=16,ax='y',hole=.25):
     me=mprism(p,h,0,'xy'); me.transform(AX[ax]); return me
 def mtext(s,h,depth,font='Anton',width=None,bev=0,space=1.):
     if font not in FONTS: FONTS[font]=bpy.data.fonts.load(FONT+font+'.ttf')
-    c=bpy.data.curves.new('t','FONT'); c.body=s; c.font=FONTS[font]; c.extrude=depth/2; c.bevel_depth=bev; c.bevel_resolution=2; c.align_x='LEFT'; c.space_character=space; c.resolution_u=8
-    o=bpy.data.objects.new('t',c); bpy.context.collection.objects.link(o); bpy.context.view_layer.update()
-    me=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(o)
-    v=np.array([x.co for x in me.vertices]); lo=v.min(0); hi=v.max(0); sz=h/(hi[1]-lo[1]); sx=sz if width is None else width/(hi[0]-lo[0])
+    def build(b,off):
+        c=bpy.data.curves.new('t','FONT'); c.body=s; c.font=FONTS[font]; c.extrude=max(.001,depth/2-bev); c.bevel_depth=b; c.offset=off; c.bevel_resolution=2; c.align_x='LEFT'; c.space_character=space; c.resolution_u=8
+        o=bpy.data.objects.new('t',c); bpy.context.collection.objects.link(o); bpy.context.view_layer.update()
+        me=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(o); v=np.array([x.co for x in me.vertices]); return me,v.min(0),v.max(0)
+    me,lo,hi=build(0,0); sz=h/(hi[1]-lo[1])
+    if bev:                                                        # the bevel is in letter units: scale it, or the letters swell shut
+        me,lo,hi=build(bev/sz,-bev/sz); sz=h/(hi[1]-lo[1]); me.transform(Matrix.Diagonal((1,1,depth/max(1e-6,hi[2]-lo[2]),1)))
+    sx=sz if width is None else width/(hi[0]-lo[0])
     me.transform(Matrix.Diagonal((sx,sz,1,1))@Matrix.Translation(-Vector(((lo[0]+hi[0])/2,lo[1],0))))
     me.transform(Matrix.Rotation(math.pi/2,4,'X')); me.update(); return me   # stands upright, reads from -y, foot at z=0
 def corr(L,H,depth=.05,pitch=.28,flip=False):
@@ -203,12 +207,12 @@ def loco():
         for i in range(3): put('wave',mtube([(1.18+.0+k*.045,y,zc+2.52-i*.13+.035*math.sin(k*.9)) for k in range(12)],.013,6),par=r,mt=steel,m=MID,d=.4)
     # destination plate at the back, lights up when it has its own domain
     put('plate',mbox(.10,2.3,1.62,.04),(-L/2-.05,0,zc+1.62),par=r,mt=steel,t=.01)
-    for i,(s,wd,hh,z) in enumerate((('OWN',1.75,.66,.86),('DOMAIN',2.02,.60,.14))): put('own',mtext(s,hh,.05,'Anton',wd,.006,1.15),(-L/2-.12,0,zc+.81+z),(0,0,-math.pi/2),r,mat('ownlit',(1,.50,.12),emit=5),d=.6,tag='own')
+    for i,(s,wd,hh,z) in enumerate((('OWN',1.35,.66,.86),('DOMAIN',1.86,.60,.14))): put('own',mtext(s,hh,.05,'Anton',wd,.006,1.15),(-L/2-.12,0,zc+.81+z),(0,0,-math.pi/2),r,mat('ownlit',(1,.50,.12),emit=5),d=.6,tag='own')
     # seen from above it is an envelope too: flap, seams, seal
     zr=z0+H+.06; f2=mat('flap2',(.93,.86,.72),.34,0,0,coat=.5,bump=.03,wear=.05); rl=L/2-.42; rw=W/2-.36
     put('rflap',mprism([(rl,-rw),(rl,rw),(.35,.14),(.22,0),(.35,-.14)],.07,.02,'xy'),(0,0,zr+.03),par=r,mt=f2,m=MID,d=.5)
-    for s in (-1,1): put('seam',mtube([(-rl,s*rw,zr+.012),(.3,s*.14,zr+.012)],.022),par=r,mt=mat('seam'),m=MID,d=.6)
-    put('rseal',mprism([(p*1.25,q*1.25) for p,q in pts],.14,.045,'xy'),(.45,0,zr+.10),par=r,mt=mat('wax'),m=MID,d=1.)
+    for s in (-1,1): put('seam',mtube([(-rl+.42,s*(rw-.16),zr+.012),(.3,s*.14,zr+.012)],.022),par=r,mt=mat('seam'),m=MID,d=.6)
+    put('rseal',mprism([(p*1.25,q*1.25) for p,q in pts],.14,.02,'xy'),(.45,0,zr+.10),par=r,mt=mat('wax'),m=MID,d=1.)
     put('rsealring',mring(.42,.03),(.45,0,zr+.18),par=r,mt=gold,d=.5)
     for i in range(15):
         for s in (-1,1): put('airmail',mprism([(-.15,-.11),(.07,-.11),(.15,.11),(-.07,.11)][::1],.03,.006,'xy'),(-L/2+.5+(L-1.0)*i/14,s*(W/2-.30),zr+.012),par=r,mt=red if i%2 else blue,m=MID,d=.3)
@@ -324,7 +328,7 @@ def track(y,x0=-95,x1=95):
 def spamwall():
     r=empty('spam',(0,0,0)); red=mat('spamface',(.70,.012,.010),.35,.0,.5,coat=.4,bump=.04,wear=.12); steel=mat('understeel')
     put('spamword',mtext('SPAM',5.4,1.1,'Anton',10.2,.05,1.17),(0,0,.95),(0,0,-math.pi/2),r,red,m=STEEL,t=.06,tag='alarm')
-    put('spamedge',mtext('SPAM',5.62,.10,'Anton',10.42,.02,1.17),(-.30,0,.85),(0,0,-math.pi/2),r,mat('neon',(1,.05,.02),emit=5),m=MID,d=.2,tag='alarm')
+    put('spamedge',mtext('SPAM',5.62,.10,'Anton',10.42,.02,1.17),(-.10,0,.85),(0,0,-math.pi/2),r,mat('neon',(1,.05,.02),emit=5),m=MID,d=.2,tag='alarm')
     put('beam',mbox(1.3,10.4,.55,.06),(0,0,.62),par=r,mt=mat('hazard',(.75,.42,.03),.5,0,.8),t=.05); 
     for q in range(-5,6): put('hz',mprism([(-.25,-.27),(.05,-.27),(.35,.27),(.05,.27)],.02,0,'yz'),(-.665,q*.95,.62),par=r,mt=steel,vis='real')
     for q in (-4,-1.6,1.6,4): put('strut',mtube([(.4,q,.4),(.4,q,5.6)],.10),par=r,mt=steel,d=.5); put('strut',mtube([(3.4,q,-.2),(.5,q,5.2)],.10),par=r,mt=steel,d=.5)
