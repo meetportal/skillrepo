@@ -40,13 +40,17 @@ class Bulbs:
         self.K.glow(self.ids, (0.03 + g[:, None] * level) * self.p * (self.c if color is None else np.asarray(color)))
 
 
+def floor_paint(K, s):
+    return K.mat(tuple(s.get("floor", [0.10, 0.042, 0.022])), rough=s.get("floor_rough", 0.30), coat=0.55, type="floor", tex=s.get("floor_scan", "herringbone_parquet"), scale=s.get("floor_scale", 2.2), bump=0.5)
+
+
 class Theatre(Act):
     """velvet, arches with bulbs, a lacquered floor and the hall. Leaves holes in the floor for every `trap`."""
 
     def build(self, K):
         super().build(K)
         s = self.s
-        fl = K.mat(tuple(s.get("floor", [0.10, 0.042, 0.022])), rough=s.get("floor_rough", 0.30), coat=0.55, type="floor", tex=s.get("floor_scan", "herringbone_parquet"), scale=s.get("floor_scale", 2.2), bump=0.5)
+        fl = floor_paint(K, s)
         x0, x1, y0, y1 = -9, 9, s.get("front", -4.2), 7
         holes = [a.hole() for a in self.f.acts if hasattr(a, "hole")]
         xs = sorted({x0, x1, *[h[0] for h in holes], *[h[1] for h in holes]})
@@ -498,7 +502,7 @@ class Letters(Act):
                     continue
                 u = max(ease((t - a) / 0.30, "back"), 0.01)
                 M = M @ T(0, 0, l["h"] / 2) @ S(u) @ T(0, 0, -l["h"] / 2)
-            if t > self.t1:
+            if t >= self.t1:
                 u = t - self.t1 - abs(self.rng[k, 1]) * 0.12
                 if self.how1 == "cut":
                     continue
@@ -537,6 +541,7 @@ class Banner(Act):
         p = K.print(im)
         self.n = s.get("strips", 18)
         self.st = [K.add(sm.sheet(w / self.n * 1.03, h, 2, 26, 0.004, ((i - 0.015) / self.n, 0, (i + 1.015) / self.n, 1), both=False), K.mat("white paper", print=p)) for i in range(self.n)]
+        self.whole = K.add(sm.sheet(w, h, 24, 8, 0.004), K.mat("white paper", print=p))
         self.rod = K.add(sm.tube([(x, 0, 0) for x in np.linspace(-w / 2 - 0.12, w / 2 + 0.12, 4)], 0.035, 12), K.mat("brass"))
         self.post = K.add(sm.tube([(0, 0, z) for z in np.linspace(0, 1, 3)], 0.03, 12), K.mat("brass"), n=2)
         self.t0, self.t1 = self.time("at", 0.0), self.time("shred", 1e9)
@@ -553,7 +558,7 @@ class Banner(Act):
             self.word(tx, [p + [x, 0, q] for x in (-0.46 * self.w, 0.46 * self.w) for q in z], self.t0, self.t1)
 
     def pose(self, t):
-        if t < self.t0 or t > self.gone:
+        if t < self.t0 or t >= self.gone:
             return
         K, p = self.K, np.array(self.s["pos"], float)
         F = T(*p)
@@ -561,6 +566,10 @@ class Banner(Act):
         for k, sx in enumerate((-1, 1)):
             K.put(self.post[k], T(p[0] + sx * (self.w / 2 + 0.1), p[1], 0) @ S(1, 1, p[2] + self.h / 2 + 0.05))
         sw = 0.03 * math.sin(t * 2.1)
+        if t < self.t1:                                                   # one sheet until the blades come
+            K.put(self.whole, F @ R(sw * 20, 0, 0) @ STAND)
+            K.par(self.whole, (0, 0.10 * math.sin(t * 2.0), 0, 0))
+            return
         for i, o in enumerate(self.st):
             x = (i + 0.5) / self.n - 0.5
             u = t - self.t1 - 0.012 * abs(i - self.n / 2)
@@ -660,7 +669,7 @@ class Flood(Act):
 
     def pose(self, t):
         import stage_sim
-        if t < self.t0 or t > self.end:
+        if t < self.t0 or t >= self.end:
             return
         O = T(*self.pos)
         if self.tp is None or t < self.tp:
@@ -717,7 +726,7 @@ class Press(Act):
 
     def pose(self, t):
         h = self.s.get("height", 6.5)
-        if t < self.t0 - 1.0 or t > self.end:
+        if t < self.t0 - 1.0 or t >= self.end:
             return
         z = drop(t, self.t0, h, 42, 0.05) + self.rest
         if t > self.t1:
@@ -745,8 +754,11 @@ class Trap(Act):
         D = self.D = s.get("deep", 6.5)
         fl = K.mat("steel", rough=0.32, tex="metal_plate", scale=0.9, bump=0.8)
         self.door = [K.add(sm.move(sm.box(a / 2 - 0.012, b - 0.02, 0.06, 0.012), T(-sx * a / 4, 0, -0.03)), fl) for sx in (-1, 1)]
-        for x, y, w, d in ((0, -b / 2 - 0.05, a + 0.2, 0.1), (0, b / 2 + 0.05, a + 0.2, 0.1), (-a / 2 - 0.05, 0, 0.1, b), (a / 2 + 0.05, 0, 0.1, b)):
-            K.fix(sm.box(w, d, 0.03, 0.01), K.mat("brass"), T(p[0] + x, p[1] + y, 0.012))
+        self.rim = [K.add(sm.box(w, d, 0.03, 0.01), K.mat("brass")) for x, y, w, d in ((0, -b / 2 - 0.05, a + 0.2, 0.1), (0, b / 2 + 0.05, a + 0.2, 0.1), (-a / 2 - 0.05, 0, 0.1, b), (a / 2 + 0.05, 0, 0.1, b))]
+        self.rim_at = [T(p[0] + x, p[1] + y, 0.012) for x, y in ((0, -b / 2 - 0.05), (0, b / 2 + 0.05), (-a / 2 - 0.05, 0), (a / 2 + 0.05, 0))]
+        th = next((q for q in self.f.spec["acts"] if q["act"] == "theatre"), {})
+        self.plug = K.add(sm.mesh([(-a / 2, -b / 2, 0), (a / 2, -b / 2, 0), (a / 2, b / 2, 0), (-a / 2, b / 2, 0)], [(0, 1, 2), (0, 2, 3)], [(0, 0, 1)] * 4), floor_paint(K, th))
+        self.gone = self.time("gone", 1e9)
         wall = K.mat((0.42, 0.07, 0.045), rough=0.55, tex="plastered_wall", scale=1.6, bump=0.6)
         for x, y, w, d in ((0, -b / 2 - 0.06, a + 0.24, 0.1), (0, b / 2 + 0.06, a + 0.24, 0.1), (-a / 2 - 0.06, 0, 0.1, b), (a / 2 + 0.06, 0, 0.1, b)):
             K.fix(sm.box(w, d, D, 0.01), wall, T(p[0] + x, p[1] + y, -D / 2 - 0.02), shadow=False)
@@ -796,6 +808,11 @@ class Trap(Act):
     def pose(self, t):
         K = self.K
         p, (a, b) = np.array(self.s.get("pos", [0, 0, 0]), float), self.ab
+        if t >= self.gone:                                                # plain floor again
+            K.put(self.plug, T(*p))
+            return
+        for i, m in zip(self.rim, self.rim_at):
+            K.put(i, m)
         o = 88 * ease((t - self.t0) / 0.14, "in") if t > self.t0 else 0
         if t > self.t0 + 0.14:
             o = 88 + 9 * math.sin((t - self.t0) * 26) * math.exp(-(t - self.t0 - 0.14) * 5)
@@ -892,7 +909,7 @@ class Houses(Act):
         return np.array(self.s.get("pos", [0, 0, 0]), float) + [(k - (self.n - 1) / 2) * self.sp, -0.6, 0.6]
 
     def pose(self, t):
-        if t < self.t0 or t > self.end:
+        if t < self.t0 or t >= self.end:
             return
         K = self.K
         O = T(*self.s.get("pos", [0, 0, 0])) @ R(0, 0, self.s.get("yaw", 0))
@@ -1022,10 +1039,14 @@ class Gate(Act):
             y = -6.5 - i * 0.95 + self.s.get("speed", 6.2) * max(t - self.tr, 0) + 0.8 * (t - self.tr)
             x = 0.62 * math.sin(i * 2.4) * (1 - 0.35 * clamp((y + 3) / 3))
             z = 0.62 + 0.55 * a[1] + 0.12 * math.sin(t * 5 + a[0] * 6) + 0.5 * clamp(y / 5)
-            if y > self.s.get("deep", 7.0) - 0.7:
-                y = self.s.get("deep", 7.0) - 0.7
-                z = 0.7 + 0.74 * int(a[1] * 5)
-            self.c.place(i, T(P[0] + x, P[1] + y, z) @ R(-16, 12 * math.sin(t * 3.1 + a[2] * 6), 180 + 14 * math.sin(t * 2 + i)), t, (0, 0.2), 1.05, 1 + 0.05 * math.sin(t * 9 + i), 0.5 * math.sin(t * 8 + i))
+            home = self.s.get("deep", 7.0) - 0.46                      # everyone has a pigeonhole of their own
+            k = ease((y - home + 4.2) / 4.0)
+            col, row = [0, -1, 1, -2, 2, -3, 3][(i * 3) % 7], 1 + i % 2
+            x = x + (col * 0.92 - x) * k
+            z = z + (row * 0.736 + 0.05 + self.c.h / 2 - z) * k
+            y = min(y, home)
+            w = 1 - k
+            self.c.place(i, T(P[0] + x, P[1] + y, z) @ R(-16 * w - 6 * k, 12 * w * math.sin(t * 3.1 + a[2] * 6), (180 + 14 * math.sin(t * 2 + i)) * w), t, (0, 0.2), 1.05, 1 + 0.05 * w * math.sin(t * 9 + i), 0.5 * w * math.sin(t * 8 + i))
 
 
 class Confetti(Act):
@@ -1086,7 +1107,7 @@ class Figures(Act):
 
     def pose(self, t):
         for i, q in enumerate(self.s["cast"]):
-            if t < self.f.t(q.get("from", 0)) or t > self.f.t(q.get("until", self.f.duration)):
+            if t < self.f.t(q.get("from", 0)) or t >= self.f.t(q.get("until", self.f.duration)):
                 continue
             v = self.state(i, t)
             tr = q.get("tremble", 0) * 0.012
@@ -1105,7 +1126,7 @@ class Podium(Act):
         self.a, self.b = self.time("from", 0.0), self.time("until", self.f.duration)
 
     def pose(self, t):
-        if self.a <= t <= self.b:
+        if self.a <= t < self.b:
             for i, m in self.A:
                 self.K.put(i, T(*self.s["pos"]) @ m)
 

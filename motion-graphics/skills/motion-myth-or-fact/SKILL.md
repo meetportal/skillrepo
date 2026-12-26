@@ -75,7 +75,7 @@ Times on four cores: check 15 s, twelve small stills 30 s, draft 6 min, film of 
 | `banner` | `text`, `size`, `pos`, `at`, `shred`, `until` |
 | `flood` | `at`, `count`, `pos`, `press`, `solids`, `faces`, `until` |
 | `press` | `text`, `at`, `pos`, `paint`, `block` [w, d, h], `until` or `lift` |
-| `trap` | `labels` two, `pos`, `open` [w, d], `at`, `pull`, `pull_g` (5 falls slowly enough to read), `since`, `until`, `side`; look up from inside with a camera at z -5 and `"roll": 180` |
+| `trap` | `labels` two, `pos`, `open` [w, d], `at`, `pull`, `pull_g` (5 falls slowly enough to read), `since`, `until`, `side`, `gone` (from then on plain floor); look up from inside with a camera at z -5 and `"roll": 180` |
 | `houses` | `paints`, `at`, `warm`, `warm_secs`, `until` |
 | `gate` | `pos` (its own place, x 40), `text`, `at`, `ride`, `riders`, `hurry` {at, secs}; behind it a wall of pigeonholes |
 | `figures` | `cast` [{path [{at, pos, yaw, lean, scale, secs, hop}], label, tint, edge, wide, look, tremble, from, until}] |
@@ -121,7 +121,7 @@ Shapes (`sm.`): `box lathe ball shell tube sheet envelope curtain arch band alon
 
 ### Light
 
-`lights` are lamps with `at to color power cone radius beam level`; `at` and `to` may be an act (`"host.eye"`). `light` changes levels: also `bulbs hall host sign letters pit rollers bad good room haze`. Key from the left front, a cool rim from behind, a soft front lamp for faces, a lamp for the audience. For bad news keep the key at 0.2 to 0.3: a pure red room has no form. Change light within 0.15 to 0.4 s, at most twice in a second.
+`lights` are lamps with `at to color power cone radius beam level`; `at` and `to` may be an act (`"host.eye"`). `light` changes levels: also `bulbs hall host sign letters pit rollers bad good room haze`. Key from the left front, a cool rim from behind, a soft front lamp for faces, a lamp for the audience. For bad news keep the key at 0.2 to 0.3: a pure red room has no form. Change light within 0.15 to 0.4 s, at most twice in a second. A change that belongs to a cut goes 0.015 s before it with `"secs": 0.01`, or the first picture of the new shot still has the old light; look at the first picture after every cut.
 
 ### Sound
 
