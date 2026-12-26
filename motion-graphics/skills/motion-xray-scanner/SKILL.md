@@ -93,7 +93,7 @@ Times on four cores, full size: x-ray 1 s a frame; traced frame 25 to 33 s; good
 
 | kind | keys | cost |
 |---|---|---|
-| `xray` | `mood` `positive` `negative` or `[(t, 0), (t + 0.3, 1)]`: the picture inverts behind a running bar. `scan=[(t, x), (t, x, "linear")]` builds it up: x is the bar in metres of the world, start and end outside the thing. `paper`, `power`, `glow` | cheap |
+| `xray` | `mood` `positive` `negative` or `[(t, 0), (t + 0.3, 1)]`: the picture inverts behind a running bar. `scan=[(t, x), (t, x, "linear")]` builds it up: x is the bar in metres of the world, start and end outside the thing. `sweep` in the same form: the bar passes and changes nothing, good for the last second. `paper`, `power`, `glow` | cheap |
 | `split` | real on one side of the bar, scanner on the other, same camera. `still=True`, `inside=[case]`, `scan`, `keep=-1` (scanned side is left). `ghost=True`: only the case turns to glass | one plate |
 | `trace` | filmed. `aperture` in mm, `focus`. `still`, `crop=[things]`, `plates=9` save time | dear |
 

@@ -330,6 +330,12 @@ def frame_image(f, frame, subs=8, size=(W, H)):
             pl = lambda q: ((1, 0, 0), scan_x(s, q))  # noqa: E731
         buf = through(f, s, frame, sc, subs, s.get("shutter", 0.5), pl, keep, size=size)
         img = xray_picture(f, s, frame, buf, t)
+        if s.get("sweep"):                                              # the bar passes once more and changes nothing: a last look
+            sw = xc.track(s["sweep"], t)
+            x0, x1 = (xc.project(f.camera(frame), (sw, s.get("front", 0.0), z))[0] * size[0] / W for z in (0.0, 0.6))
+            if -200 < x0 < size[0] + 200:
+                near = np.exp(-np.abs(np.arange(size[0], dtype=np.float32) - (x0 + x1) / 2) / (70 * size[0] / W))[None, :, None]
+                img = bar(img * (1 - 0.22 * near), (x0 + x1) / 2, 5.0, 0.9, s.get("bar_colour", (0.55, 0.85, 1.0)))
         if s.get("scan"):
             x0 = xc.project(f.camera(frame), (scan_x(s, t), s.get("front", 0.0), 0.0))[0]
             x1 = xc.project(f.camera(frame), (scan_x(s, t), s.get("front", 0.0), 0.5))[0]
