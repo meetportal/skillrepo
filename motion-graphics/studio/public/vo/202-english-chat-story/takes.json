@@ -1,0 +1,146 @@
+[
+ {
+  "line": 0,
+  "source": "132-english-heist-plan",
+  "from": 0.03,
+  "to": 0.48,
+  "start": 0.0,
+  "text": "Okay."
+ },
+ {
+  "line": 0,
+  "source": "132-english-heist-plan",
+  "from": 0.71,
+  "to": 1.46,
+  "start": 0.57,
+  "text": "Here's the job."
+ },
+ {
+  "line": 1,
+  "source": "132-english-heist-plan",
+  "from": 2.02,
+  "to": 3.68,
+  "start": 1.56,
+  "text": "The vault is the inbox."
+ },
+ {
+  "line": 1,
+  "source": "132-english-heist-plan",
+  "from": 3.95,
+  "to": 5.66,
+  "start": 3.36,
+  "text": "The guard is the spam filter."
+ },
+ {
+  "line": 2,
+  "source": "132-english-heist-plan",
+  "from": 6.33,
+  "to": 6.98,
+  "start": 5.33,
+  "text": "Plan A:"
+ },
+ {
+  "line": 2,
+  "source": "132-english-heist-plan",
+  "from": 7.36,
+  "to": 8.93,
+  "start": 6.14,
+  "text": "everyone walks in the front door."
+ },
+ {
+  "line": 2,
+  "source": "132-english-heist-plan",
+  "from": 10.17,
+  "to": 11.4,
+  "start": 7.91,
+  "text": "From our main domain."
+ },
+ {
+  "line": 3,
+  "source": "132-english-heist-plan",
+  "from": 12.03,
+  "to": 12.86,
+  "start": 9.38,
+  "text": "Alarms."
+ },
+ {
+  "line": 4,
+  "source": "132-english-heist-plan",
+  "from": 13.52,
+  "to": 15.4,
+  "start": 10.51,
+  "text": "And now the guard knows our face."
+ },
+ {
+  "line": 5,
+  "source": "132-english-heist-plan",
+  "from": 18.01,
+  "to": 18.74,
+  "start": 12.71,
+  "text": "Plan B."
+ },
+ {
+  "line": 6,
+  "source": "130-english-swipe-match",
+  "from": 19.71,
+  "to": 20.96,
+  "start": 13.68,
+  "text": "New sending domains,"
+ },
+ {
+  "line": 6,
+  "source": "130-english-swipe-match",
+  "from": 21.12,
+  "to": 22.24,
+  "start": 15.03,
+  "text": "just for cold email."
+ },
+ {
+  "line": 7,
+  "source": "132-english-heist-plan",
+  "from": 22.78,
+  "to": 24.38,
+  "start": 16.37,
+  "text": "They go in one at a time."
+ },
+ {
+  "line": 8,
+  "source": "132-english-heist-plan",
+  "from": 29.12,
+  "to": 30.99,
+  "start": 18.25,
+  "text": "Our main domain stays in the car."
+ },
+ {
+  "line": 9,
+  "source": "132-english-heist-plan",
+  "from": 31.68,
+  "to": 32.44,
+  "start": 20.4,
+  "text": "And we're in."
+ },
+ {
+  "line": 10,
+  "source": "132-english-heist-plan",
+  "from": 33.08,
+  "to": 34.17,
+  "start": 21.42,
+  "text": "Reply secured."
+ },
+ {
+  "line": 11,
+  "source": "132-english-heist-plan",
+  "from": 37.16,
+  "to": 39.67,
+  "start": 22.85,
+  "text": "Start free at mailinfra.co"
+ },
+ {
+  "line": 12,
+  "source": "132-english-heist-plan",
+  "from": 39.92,
+  "to": 41.8,
+  "start": 25.5,
+  "text": "You only pay once it's working."
+ }
+]
