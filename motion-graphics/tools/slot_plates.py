@@ -31,7 +31,7 @@ def coins_at(spec, shot, t):
     for c in spec.get("coins", []):
         t0 = round(sc.when(spec, c["at"]) * sc.FPS) / sc.FPS
         if t0 <= t + 1e-6 and t < shot["t1"] + 1e-6 and shot["t0"] <= t0 + c.get("roll", 0) + 1e-6 and t0 < shot["t1"]:
-            return [c["name"], max(0, round((t - t0 + c.get("roll", 0)) * sc.FPS))]
+            return [c["name"], min(max(0, round((t - t0 + c.get("roll", 0)) * sc.FPS)), round(c.get("secs", 99) * sc.FPS))]     # never past its end: resting frames share one plate
     return None
 
 

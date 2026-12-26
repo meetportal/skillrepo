@@ -18,7 +18,7 @@
  "signs": {
   "marquee": [
    {"at": 0, "text": "", "style": {"glass": "#f2d9a0", "ink": "#16264a"}},
-   {"at": 2.1, "text": "YOUR DOMAIN", "style": {"glass": "#f2d9a0", "ink": "#16264a"}},
+   {"at": 2.1, "text": "YOUR DOMAIN", "style": {"glass": "#f2d9a0", "ink": "#16264a"}, "letters": [{"at": {"word": 20, "plus": 0.05}, "to": 0, "secs": 0.75, "order": [4, 7, 1, 9, 0, 5, 3, 8, 2, 6], "soft": 0.7}]},
    {"at": 12.45, "text": "MAILINFRA", "style": {"glass": "#1b5f52", "ink": "#fff0c8"}},
    {"at": 22.6, "text": "START", "style": {"glass": "#1b5f52", "ink": "#fff0c8"}},
    {"at": 25.6, "text": "mailinfra.co", "style": {"glass": "#1b5f52", "ink": "#fff0c8"}}
@@ -29,7 +29,8 @@
    {"at": 7.3333, "text": "", "style": {"glass": "#f3c46a", "ink": "#7a0d18"}},
    {"at": 12.45, "text": "", "style": {"glass": "#fbe9c0", "ink": "#1b5f52"}},
    {"at": {"word": 34, "plus": -0.08}, "text": "SENDING\nDOMAINS", "style": {"glass": "#fbe9c0", "ink": "#1b5f52"}},
-   {"at": 17.6, "text": "", "style": {"glass": "#fbe9c0", "ink": "#1b5f52"}},
+   {"at": 20.0, "text": "IT WORKS", "style": {"glass": "#fbe9c0", "ink": "#1b5f52"}},
+   {"at": 22.5667, "text": "", "style": {"glass": "#fbe9c0", "ink": "#1b5f52"}},
    {"at": {"word": 50, "plus": -0.05}, "text": "mailinfra.co", "style": {"glass": "#fbe9c0", "ink": "#1b5f52"}},
    {"at": 25.6, "text": "", "style": {"glass": "#fbe9c0", "ink": "#1b5f52"}},
    {"at": {"word": 53, "plus": -0.30}, "text": "PAY ONLY WHEN\nIT WORKS", "style": {"glass": "#fbe9c0", "ink": "#1b5f52"}}
@@ -37,7 +38,8 @@
  },
  "lamps": {"sun": 1.0, "sky": 1.0, "outside": 1.0, "pendants": 0.6, "drums": 2.8, "marquee": 0.9, "pay": 0.7, "bulbs": 0.7, "bulbs2": 0.7, "tray": 0.7, "columns": [1.0, 0.55, 0.20], "alarm": 0, "spot": 0, "dome": 0, "hot": 0, "inside": 0},
  "light": [
-  {"at": {"word": 20, "plus": 0.05}, "set": {"sun": 0.0, "sky": 0.24, "outside": 0.15, "pendants": 0.12, "alarm": 0.85, "dome": 1.0, "columns": [1.0, 0.02, 0.01], "bulbs": 0, "bulbs2": 0, "marquee": 0.0, "pay": 0.05, "spot": 1.0, "drums": [11, 8, 6.5]}, "secs": 0.25},
+  {"at": {"word": 20, "plus": 0.05}, "set": {"sun": 0.0, "sky": 0.24, "outside": 0.15, "pendants": 0.12, "alarm": 0.85, "dome": 1.0, "columns": [1.0, 0.02, 0.01], "bulbs": 0, "bulbs2": 0, "marquee": 0.45, "pay": 0.05, "spot": 1.0, "drums": [15, 11, 9]}, "secs": 0.25},
+  {"at": 9.49, "set": {"marquee": 0.0, "drums": [11, 8, 6.5]}, "how": "snap"},
   {"at": {"word": 25, "plus": -0.62}, "set": {"alarm": 0.12, "dome": 0.1, "spot": 0.0, "columns": 0.0, "drums": 0.06, "marquee": 0.0, "pay": 0.0}, "secs": 0.55, "how": "fail"},
   {"at": 12.46, "set": {"sun": 1.0, "sky": 1.0, "outside": 1.0, "alarm": 0, "dome": 0.2, "spot": 0, "columns": [1.0, 0.72, 0.30], "marquee": 0.9, "pay": 0.8, "bulbs": 0.7, "bulbs2": 0.7, "drums": 3.0, "pendants": 0.6}, "how": "snap"},
   {"at": 19.35, "set": {"valve0": 1.0}, "secs": 0.4, "how": "warm"}, {"at": 19.6, "set": {"valve1": 1.0}, "secs": 0.4, "how": "warm"},
@@ -73,7 +75,7 @@
   "floor": {"at": [-0.61, -0.34, 1.02], "dist": 0.72, "az": 20, "el": -16, "fov": 46, "roll": -6, "px": [560, 760], "ap": 5, "focus": [-0.60, -0.36, 0.95]},
   "unpaid": {"at": [0, 0.03, 1.42], "dist": 1.14, "az": -24, "el": 11, "fov": 40, "roll": -4, "px": [598, 780], "ap": 6},
   "home": {"at": [-0.27, -0.15, 1.12], "dist": 1.50, "az": -27, "el": 9, "fov": 40, "px": [540, 800], "ap": 4, "variant": 1},
-  "along": {"fov": 42, "ap": 7, "ease": "soft", "every": 3, "variant": 1, "path": [
+  "along": {"fov": 42, "ap": 7, "ease": "soft", "every": 2, "variant": 1, "path": [
     {"at": [-0.24, -0.09, 1.05], "dist": 0.40, "az": -40, "el": 10, "roll": -4, "px": [500, 960]},
     {"at": [-0.04, -0.08, 1.07], "dist": 0.60, "az": -20, "el": 9, "roll": -1, "px": [540, 880]},
     {"at": [0.0, -0.05, 1.135], "dist": 0.93, "az": 5, "el": 8, "roll": 0, "px": [540, 730]}], "rest": [0, 0.2]},
@@ -81,7 +83,7 @@
   "valves": {"at": [0, 0.13, 1.04], "dist": 1.14, "az": 19, "el": -8, "fov": 42, "roll": -2, "px": [540, 800], "ap": 9, "variant": 1, "hide": ["face", "pay", "deck", "marquee", "panel"]},
   "answer": {"at": [0, 0.03, 1.42], "dist": 1.10, "az": 12, "el": -22, "fov": 40, "roll": 2, "px": [499, 780], "ap": 5, "variant": 1},
   "jackpot": {"at": [0, -0.08, 0.62], "dist": 0.95, "az": 26, "el": 8, "fov": 52, "roll": -3, "px": [530, 820], "ap": 6, "variant": 1},
-  "start": {"fov": 38, "ap": 3, "ease": "soft", "every": 5, "variant": 1, "rest": [0, 0.55], "path": [
+  "start": {"fov": 38, "ap": 3, "ease": "soft", "every": 1, "variant": 1, "rest": [0, 0.55], "path": [
     {"at": [0.05, -0.1, 0.78], "dist": 1.05, "az": -36, "el": 10, "px": [540, 850]},
     {"at": [0.02, -0.02, 1.25], "dist": 1.35, "az": -20, "el": 3, "px": [540, 800]},
     {"at": [0, 0, 1.445], "dist": 1.44, "az": -4, "el": -3, "px": [540, 790]}]},

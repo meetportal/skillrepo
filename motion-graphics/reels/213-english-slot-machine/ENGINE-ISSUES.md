@@ -8,3 +8,4 @@
 6. A coin entry may bring `"shutter"` (added here): slow motion with the normal shutter smears a falling stack into one shape.
 7. A part that moves outside the picture (the lever settling after the cut) gave an empty patch and stopped the run. Fixed here in `wanted()`.
 8. IMPORTANT for every camera path: behind the window pane the depth pass holds the pane, not the drums, so between two keys the drums show twice (ghost letters). Fixed here in `slot_film.py`: `drum_depth()` works out the drums' depth from the printed coordinates. Please take it over; keys closer together (`every` 3) clean the rest of the window edge.
+9. The lever ball floated about 9 mm above its rod; the rod is longer now (`slot_machine.py`, `lever-arm`).
