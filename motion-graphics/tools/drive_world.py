@@ -179,12 +179,14 @@ def basis(face):
 
 
 class World:
+    folder = None       # the reel's folder: own models as <name>.npz there or in models/
     def __init__(self, seed=1):
         self.rng = np.random.default_rng(seed)
         self.mats = {k: dict(v) for k, v in MATS.items()}
         self.names = list(self.mats)
         self.m = gl.Mesh()             # still world
         self.lines = gl.Mesh()         # routes of light
+        self.near = gl.Mesh()          # small things, drawn only near the lens
         self.extra = {}                # named meshes that shots may show, hide or move
         self.roads, self.lamps, self.routes, self.anchors, self.axes, self.words = {}, [], {}, {}, {}, {}
         self.height = lambda x, y: np.zeros(np.broadcast(x, y).shape)
@@ -218,7 +220,7 @@ class World:
         k = len(pos)
         e = np.empty((k, 4), "f4")
         e[:, 0], e[:, 1], e[:, 2], e[:, 3] = self.mid(mat) if isinstance(mat, str) else mat, ao, seed, aux
-        (self.lines if isinstance(mat, str) and mat == "route" else self._into or self.m).add(np.asarray(pos, "f4"), np.asarray(nrm, "f4"), np.asarray(uv, "f4"), e, np.broadcast_to(np.asarray(tint, "f4"), (k, 3)), tri)
+        (self.lines if isinstance(mat, str) and mat == "route" else self.near if isinstance(mat, str) and mat == "grassblades" else self._into or self.m).add(np.asarray(pos, "f4"), np.asarray(nrm, "f4"), np.asarray(uv, "f4"), e, np.broadcast_to(np.asarray(tint, "f4"), (k, 3)), tri)
 
     def quad(self, a, b, c, d, mat, uv=None, **kw):
         """corners anticlockwise seen from the front"""
@@ -349,7 +351,8 @@ class World:
     @staticmethod
     @functools.lru_cache(None)
     def model(name):
-        d = np.load(gl.ROOT / "out/drive/models" / f"{name}.npz", allow_pickle=False)
+        own = [p for p in (World.folder / "models" / f"{name}.npz", World.folder / f"{name}.npz") if World.folder and p.exists()] if World.folder else []
+        d = np.load(own[0] if own else gl.ROOT / "out/drive/models" / f"{name}.npz", allow_pickle=False)
         return {k: d[k] for k in d.files}
 
     def place(self, name, xyz, rot=0.0, scale=1.0, tint=(1, 1, 1), remap=None, parts=None, seed=0.0, stretch=(1, 1, 1)):

@@ -30,6 +30,7 @@ class Stage:
         self.film, self.scale, self.n = film, scale, passes
         self.G = gl.GL(passes, scale) if passes else None      # 0 passes: plan only, nothing is drawn
         self.mod = film.module()
+        dw.World.folder = film.dir
         W = self.W = dw.World(film.spec.get("seed", 1))
         fn = getattr(self.mod, "build_" + place, None) or (getattr(self.mod, "build", None) if place in ("own", None) else None) or drive_places.PLACES[place]
         W.G = self.G
@@ -42,6 +43,7 @@ class Stage:
                 assert str(x) in W.mats, f"unknown material {x} in model {m}"
         self.G.materials(W.mats)
         self.G.upload("world", *W.m.data(), cell=20.0)
+        self.G.upload("near", *W.near.data(), cell=20.0)
         self.G.upload("routes", *W.lines.data(), cell=20.0)
         for k, m in W.extra.items():
             self.G.upload("x:" + k, *m.data())
@@ -102,7 +104,7 @@ class Stage:
     def still_items(self, t):
         s = self.shot
         show = s.get("show")
-        out = [{"mesh": "world"}]
+        out = [{"mesh": "world"}, {"mesh": "near", "far": s.get("draw_near", 110.0)}]
         for k in self.W.extra:
             if (show is None or k in show) and k not in s.get("hide", []):
                 it = {"mesh": "x:" + k}

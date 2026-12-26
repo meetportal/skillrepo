@@ -51,7 +51,7 @@ def build_hills(W):
     dp.hills(W, pads=[HOME])
     R = W.roads["hill"]
     W.mat("signglow", kind=3, tint=(.5, .5, .5), emit=(.95, .95, .92), rough=.5)
-    W.mat("freshpaint", like="roadword", kind=0, tint=(4.2, 4.2, 4.0), tex="asphalt_04", scale=.3)
+    W.mat("freshpaint", like="roadword", kind=0, tint=(6.0, 6.0, 5.8), tex="asphalt_04", scale=.3)
     x, y, _ = HOME
     z = float(W.height(x, y))
     W.anchors["home"] = (x, y, z)
@@ -78,7 +78,7 @@ def build_hills(W):
     W.quad(f - r * 3.7 + [0, 0, .1], f + r * 3.7 + [0, 0, .1], f + r * 3.7 + [0, 0, 3.4], f - r * 3.7 + [0, 0, 3.4], "bluesign")
     W.word("SEPARATE", f + o * .05 + [0, 0, 1.9], 1.1, "flat", a, width=6.8, stretch=1.1, mat="signglow")
     W.word("DOMAINS", f + o * .05 + [0, 0, .45], 1.1, "flat", a, width=6.2, stretch=1.1, mat="signglow")
-    W.word("SLOW", (R.at(331)[0][0], R.at(331)[0][1], .03), 5.2, "road", width=6.3, stretch=2.6, face=heading(R, 331), mat="freshpaint")
+    W.word("SLOW", (R.at(328.8)[0][0], R.at(328.8)[0][1], .03), 5.2, "road", width=6.3, stretch=2.6, face=heading(R, 328.8), mat="freshpaint")
 
 
     # the offer: a tall road sign whose boards turn over one after the other
