@@ -1,0 +1,142 @@
+[
+ {
+  "line": 0,
+  "take": 2,
+  "start": 0.05,
+  "length": 0.822,
+  "gap_after": 0.42,
+  "source": "108-english-sports-broadcast",
+  "from": 0.03,
+  "to": 0.962
+ },
+ {
+  "line": 1,
+  "take": 3,
+  "start": 1.292,
+  "length": 1.671,
+  "gap_after": 0.3,
+  "source": "108-english-sports-broadcast",
+  "from": 1.385,
+  "to": 3.186
+ },
+ {
+  "line": 2,
+  "take": 3,
+  "start": 3.263,
+  "length": 1.28,
+  "gap_after": 0.35,
+  "source": "108-english-sports-broadcast",
+  "from": 3.615,
+  "to": 5.06
+ },
+ {
+  "line": 3,
+  "take": 2,
+  "start": 4.893,
+  "length": 2.685,
+  "gap_after": 0.54,
+  "source": "108-english-sports-broadcast",
+  "from": 7.175,
+  "to": 10.02
+ },
+ {
+  "line": 4,
+  "take": 1,
+  "start": 8.118,
+  "length": 1.433,
+  "gap_after": 0.3,
+  "source": "108-english-sports-broadcast",
+  "from": 10.57,
+  "to": 12.123
+ },
+ {
+  "line": 5,
+  "take": 3,
+  "start": 9.851,
+  "length": 1.257,
+  "gap_after": 0.44,
+  "source": "108-english-sports-broadcast",
+  "from": 12.58,
+  "to": 14.007
+ },
+ {
+  "line": 6,
+  "take": 3,
+  "start": 11.548,
+  "length": 1.735,
+  "gap_after": 0.36,
+  "source": "108-english-sports-broadcast",
+  "from": 14.535,
+  "to": 16.485
+ },
+ {
+  "line": 7,
+  "take": 3,
+  "start": 13.643,
+  "length": 2.057,
+  "gap_after": 0.32,
+  "source": "108-english-sports-broadcast",
+  "from": 18.485,
+  "to": 20.672
+ },
+ {
+  "line": 8,
+  "take": 1,
+  "start": 16.02,
+  "length": 2.71,
+  "gap_after": 0.36,
+  "source": "108-english-sports-broadcast",
+  "from": 21.17,
+  "to": 24.105
+ },
+ {
+  "line": 9,
+  "take": 2,
+  "start": 19.09,
+  "length": 1.252,
+  "gap_after": 0.55,
+  "source": "108-english-sports-broadcast",
+  "from": 26.43,
+  "to": 27.877
+ },
+ {
+  "line": 10,
+  "take": 2,
+  "start": 20.892,
+  "length": 0.651,
+  "gap_after": 0.36,
+  "source": "108-english-sports-broadcast",
+  "from": 28.485,
+  "to": 29.241
+ },
+ {
+  "line": 11,
+  "take": 2,
+  "start": 21.903,
+  "length": 1.102,
+  "gap_after": 0.34,
+  "source": "108-english-sports-broadcast",
+  "from": 29.72,
+  "to": 30.972
+ },
+ {
+  "line": 12,
+  "take": 1,
+  "start": 23.345,
+  "length": 2.534,
+  "gap_after": 0.24,
+  "source": "108-english-sports-broadcast",
+  "from": 33.335,
+  "to": 36.019
+ },
+ {
+  "line": 13,
+  "take": 2,
+  "start": 26.119,
+  "length": 1.629,
+  "gap_after": 0.0,
+  "source": "108-english-sports-broadcast",
+  "from": 36.195,
+  "to": 37.929
+ }
+]

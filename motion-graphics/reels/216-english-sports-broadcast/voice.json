@@ -1,0 +1,23 @@
+{
+ "title": "Quiet, please",
+ "source": "108-english-sports-broadcast",
+ "lead": 0.05,
+ "tail": 0.1,
+ "say": {"mailinfra.co": "M EY L IH N F R AH D AA T K OW", "mailinfra": "M EY L IH N F R AH"},
+ "lines": [
+  {"text": "Quiet, please.", "gap": 0.42},
+  {"text": "They're lining up a cold email.", "gap": 0.30},
+  {"text": "Lovely subject line.", "gap": 0.35},
+  {"text": "Oh no. They're using their main domain.", "gap": 0.54},
+  {"text": "The crowd can't watch.", "gap": 0.30, "onset": {"watch.": 11.55}},
+  {"text": "And it's in the spam.", "gap": 0.44},
+  {"text": "The invoices went in after it.", "gap": 0.36},
+  {"text": "Let's see it again, done properly.", "gap": 0.32},
+  {"text": "Different domain. Warmed up, you can tell.", "gap": 0.36},
+  {"text": "Look at that roll...", "gap": 0.55, "onset": {"roll...": 27.12}},
+  {"text": "Inbox.", "gap": 0.36},
+  {"text": "And there's the reply.", "gap": 0.34},
+  {"text": "Start free at mailinfra.co", "gap": 0.24},
+  {"text": "Pay once it works."}
+ ]
+}
