@@ -184,7 +184,7 @@ def words(rows, face, ink, w, h, d=TD, edge='clay', rim=None):
     """A wide plate with lines of raised text: rows = [(text, height share, centre z share)]."""
     o = tile(face, edge, w, h, d); fr = -d/2 - .02
     if rim: o.slab(sbox(-w/2+.07, -h/2+.07, w/2-.07, h/2-.07).difference(sbox(-w/2+.1, -h/2+.1, w/2-.1, h/2-.1)), fr-.01, fr+.005, rim)
-    for t, sh, z in rows: o.slab(fit(glyphs(t, track=.012), w*(.9 if w > 2 else .72), h*sh, 1.5, (0, z*h)), fr-.04, fr+.005, ink, bev=.01)
+    for t, sh, z in rows: o.slab(fit(glyphs(t, track=.012), w*(.9 if w > 2 else .8), h*sh, 1.5, (0, z*h)), fr-.04, fr+.005, ink, bev=.01)
     return o
 
 def mural():
@@ -268,7 +268,7 @@ def place():
                 w = rng.uniform(1.1, 1.9); w = min(w, 7.4-x); z = -(i+1)*RISE + rng.uniform(-.008, .008)
                 s.box((x+w/2, y+rng.uniform(-.008,.008), z-.45), (w-.008, TREAD+.02, .9), 'steps', .022); x += w
     s.box((0, (YP+YQ)/2, PIT-.36), (15, YP-YQ+.3, .7), 'pit', .02); s.box((0, YR-7, -.3), (24, 14, .6), 'floor', .03)
-    for x, y, k, m in ((-2.55, YR-3.4, .95, 'clay'), (-1.85, YR-3.9, .62, 'brass'), (2.35, YR-4.2, .8, 'brass'), (3.9, YR-1.2, 1.5, 'clay'), (-4.0, YR-.9, 1.4, 'brass')):
+    for x, y, k, m in ((-3.0, YR+.1, 1.2, 'clay'), (-2.25, YR-5.2, .6, 'brass'), (2.3, YR-5.0, .75, 'clay'), (3.9, YR-1.2, 1.5, 'clay'), (-4.0, YR-.9, 1.4, 'brass')):
         s.lathe([(0, 0), (.2, 0), (.24, .04), (.38, .22), (.4, .36), (.3, .52), (.17, .58), (.16, .66), (.25, .72), (.23, .73), (.13, .67), (.13, .55), (0, .5)], (x, y, 0), m, 40, (k, k, k))
     O['stairs'] = s
     # the two long sides: three tiers of small double stairs, then an arcade
@@ -343,11 +343,11 @@ def build():
     mv['lin0'] = words([('INBOX', .72, 0)], 'cobalt', 'ivory', LW, 1.28, .5, 'carved', 'gold')
     mv['lin1'] = words([('MAILINFRA', .66, 0)], 'green', 'ivory', LW, 1.28, .5, 'carved', 'gold')
     for i, ch in enumerate('FREE'): mv[f'o0{i}'] = letter(ch, 'gold', 'ink', rim='ivory')
-    mv['o04'] = words([('mein', .22, 0)], 'ivory', 'ink', TW, TH, rim='cobalt')
+    mv['o04'] = words([('mein', .3, 0)], 'ivory', 'ink', TW, TH, rim='cobalt')
     for i, ch in enumerate('START'): mv[f'o1{i}'] = letter(ch, 'gold', 'ink', rim='ivory')
     mv['lin2'] = words([('mailinfra.co', .74, 0)], 'cobalt', 'ivory', LW, 1.28, .5, 'carved', 'gold')
     mv['o2'] = words([('PAISE TAB,', .36, .2), ('JAB KAAM KARE', .36, -.22)], 'ivory', 'ink', LW-.05, TH, rim='cobalt')
-    o = M(); o.box((0, 0, 0), (.2, 1.16, .3), 'brass', .03); o.box((0, 0, 0), (.21, 1.0, .1), 'red', .01); mv['bar'] = o
+    o = M(); o.box((0, 0, .1), (.3, 1.16, .55), 'brass', .04); o.box((0, 0, .1), (.32, 1.0, .2), 'red', .01); o.box((0, 0, .1), (.2, 1.0, .57), 'red', .01); mv['bar'] = o
     for i in range(7):
         o = M(); o.box((0, 0, 0), (.98, .12, .7), 'ivory', .02); o.slab(Polygon([(-.46,.32),(0,-.06),(.46,.32),(.46,.24),(0,-.14),(-.46,.24)]), -.085, 0, 'cobalt', bev=.006); mv[f'e{i}'] = o
     for i, (x, y, z, g) in enumerate(lamps_at()):

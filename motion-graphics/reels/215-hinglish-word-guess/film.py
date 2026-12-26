@@ -18,13 +18,13 @@ ORDER = list(SHOT); ENDS = {k: (SHOT[ORDER[i+1]] if i+1 < len(ORDER) else DUR) f
 SHOT = {k: round(v*FPS)/FPS for k, v in SHOT.items()}; ENDS = {k: round(v*FPS)/FPS for k, v in ENDS.items()}
 def shot(t):
     return [k for k in ORDER if t >= SHOT[k]-1e-6][-1]
-LAND = {'m00': 0, 'm04': 0, 'm30': 0, 'm34': 0, 'm10': 0, 'm14': 0, 'm31': 0, 'm33': 0, 'm02': .42, 'm32': .72, 'm01': 1.0, 'm03': 1.24, 'm11': 1.52, 'm13': 1.76, 'm12': w(5)+.04}
+LAND = {'m00': 0, 'm04': 0, 'm01': 0, 'm03': 0, 'm10': 0, 'm14': 0, 'm30': 0, 'm34': 0, 'm33': 0, 'm02': .5, 'm31': .84, 'm11': 1.14, 'm32': 1.42, 'm13': 1.72, 'm12': w(5)+.04}
 RAM = [w(10), w(11), w(11)+.3, w(12), w(12)+.3]
 FLIPB = [w(19)+.02+i*.13 for i in range(5)]
 BURST = w(25); RATE = .72
 SPLIT, LG = w(37), w(39)
-FIRE = [w(40)+.1+i*(w(43)-w(40)-.15)/12 for i in range(13)]; RG = w(43)+.02
-YG, BAR = w(45), w(46)
+FIRE = [w(40)-.2+i*(w(43)-w(40)+.1)/12 for i in range(13)]; RG = w(43)+.02
+YG, BAR = w(46)+.12, w(46)
 E_AT, P_AT = w(48), w(49)
 REV0, REV1 = SHOT['back']-.05, w(52)-.02; LINT = w(52)
 OFF = [w(55), w(57), w(59)]; LIN2 = w(58)+.1
@@ -70,7 +70,7 @@ def pose(t):
         o['lin0'] = T(*lint, ry=tilt)
     if s == 'hook':
         for n, a in LAND.items():
-            h = home(n); q = np.random.default_rng(sum(map(ord, n))); d = np.array([q.uniform(-1.6, 1.6), -7.5, q.uniform(-1.5, 3.5)])
+            h = home(n); q = np.random.default_rng(sum(map(ord, n))); d = np.array([q.uniform(-1.0, 1.6), -4.6, q.uniform(-2.6, -1.4)])
             if t >= a: y = .05*math.exp(-14*(t-a))*math.sin(45*(t-a)) if a else 0; o[n] = T(h[0], h[1]+y, h[2])
             else:
                 u = min((a-t)/1.15, 1.6); e = u**1.35; o[n] = T(*(h+d*e+[0, 0, .6*math.sin(min(u, 1)*math.pi)]), rx=150*u*u*q.choice([-1, 1]), ry=60*u*u*q.uniform(-1, 1), rz=70*u*u*q.uniform(-1, 1))
@@ -123,7 +123,7 @@ def pose(t):
     if s == 'alag':
         k = 1-(1-np.clip((t-SPLIT)/.55, 0, 1))**4; pit = 1.0+.36*k
         for i in range(4):
-            p = (( i-1.5)*pit, W.YR-1.4+[.0, -.16, .1, -.06][i]*k, .77); sh = math.exp(-9*max(0, t-SPLIT))*math.sin(50*(t-SPLIT))*.01 if t > SPLIT else 0
+            p = (( i-1.5)*pit, W.YR-1.4+[.1, -.55, .3, -.35][i]*k, .77); sh = math.exp(-9*max(0, t-SPLIT))*math.sin(50*(t-SPLIT))*.01 if t > SPLIT else 0
             if i == 1 and t >= LG-.1: o['a1'], o['a1g'] = [m for m in (flipz(p, t, LG-.1))]
             else: o[f'a{i}'] = T(p[0]+sh, p[1], p[2], rz=[3, -2, 2, -3][i]*k)
     if s == 'warm':
@@ -140,7 +140,7 @@ def pose(t):
         for i in range(7):
             x = -40.0+1.9*(t-BAR)-(i-2)*1.12*1.0; stop = -39.55-(i-2)*1.02
             if i >= 2: x = min(x+.45, stop)
-            else: x = x+.45
+            else: x = x+.45+3.2*max(0, t-BAR+.5)**2
             o[f'e{i}'] = T(x, 2.05, .13, rx=-90, rz=2*snoise(i, 3))
     if s in ('last', 'back') or (s == 'offer'):
         for i in range(5):
@@ -175,7 +175,7 @@ def pose(t):
             q = np.random.default_rng(i+900); u = t-P_AT-.2-q.uniform(0, 5.5)
             if u > 0: z = 9.5-u*q.uniform(1.3, 1.9)
             else: continue
-            if z > .05: o[f'p{i}'] = T(q.uniform(-4, 4)+.35*math.sin(u*2+i), -q.uniform(.8, 7.5), z, rx=200*u+i*40, ry=130*u, rz=i*77)
+            if z > .05: o[f'p{i}'] = T(q.choice([-1, 1])*q.uniform(2.8, 4.6)+.2*math.sin(u*2+i), -q.uniform(.8, 7.5), z, rx=200*u+i*40, ry=130*u, rz=i*77)
     return o
 def flipz(p, t, t0, dur=.36):
     k = io((t-t0)/dur); y = p[1]-.75*math.sin(math.pi*k); return T(p[0], y, p[2], rz=180*k), T(p[0], y, p[2], rz=180*k-180)
@@ -184,18 +184,18 @@ def cam(t):
     """eye, target, vertical field of view, roll, aperture radius in m, focus distance"""
     s = shot(t); u = (t-SHOT[s])/(ENDS[s]-SHOT[s]); e = ss(u); ap, fo = .004, None
     if s == 'hook': c = lerp((2.9, -9.3, -1.3), (.9, -11.0, .6), .15*u+.85*e), lerp((-.1, 0, 4.0), (0, 0, 4.1), e), 64, -5*(1-e)
-    elif s == 'ram': c = lerp((-3.9, -2.3, 2.35), (-3.0, -3.7, 2.55), e), lerp((-1.3, -.2, 3.5), (-.1, -.2, 3.4), e), 58, 3; ap = .02
-    elif s == 'strain': c = lerp((3.6, -6.6, 9.6), (3.0, -6.0, 9.0), u), (.1, -.9, 2.2), 62, 9
+    elif s == 'ram': c = lerp((-4.4, -3.6, 1.7), (-3.9, -5.6, 1.9), e), lerp((-.9, -.2, 3.4), (-.25, -.2, 3.45), e), lerp(62, 72, e), 3; ap = .012
+    elif s == 'strain': c = lerp((3.6, -6.6, 9.6), (3.0, -6.0, 9.0), u), (.25, -.6, 2.5), 63, 4
     elif s == 'verdict': c = lerp((4.3, -7.6, .8), (3.8, -7.2, .9), u), (.0, 0, 4.0), 68, 4
     elif s == 'burst': c = lerp((-1.5, -5.2, .35), (-1.4, -12.6, -3.0), io((t-SHOT['burst']-.35)/1.45)), lerp((0.0, 0, 4.7), (0, -2.5, 1.9), ss((t-SHOT['burst']-.5)/1.3)), lerp(82, 66, ss(u)), lerp(-8, 3, ss(u))
     elif s == 'slide': c = lerp((-.5, -11.6, 1.2), (-.2, -12.2, .2), u), lerp((.1, -5.0, -1.2), (.25, -7.9, -3.3), e), 56, -3; ap = .01
-    elif s == 'pit': c = (lerp((.15, W.YP-2.2, 4.9), (.1, W.YP-2.15, 4.5), u)), (.08, W.YP-1.98, W.PIT), 53, -2+2*u
-    elif s == 'rise': c = lerp((-1.9, -14.0, -3.1), (0, -11.2, 3.6), io(u*.98+.02)), lerp((.4, -9.4, -4.2), (0, 0, 4.1), ss(u*1.15)), 60, -6*(1-e)
-    elif s == 'alag': c = lerp((-2.6, W.YR-11.3, .5), (.7, W.YR-11.6, .42), e), lerp((0, W.YR-1, 2.1), (0, W.YR-1, 2.15), u), 54, 0; ap = .008; fo = 10.1
-    elif s == 'warm': c = lerp((38.2, -8.2, .5), (39.9, -9.6, .8), e), (40.0, .4, 2.15), 50, 0; ap = .012; fo = lerp(7.2, 10.0, ss(u*1.6))
+    elif s == 'pit': c = (lerp((.15, W.YP-2.2, 4.9), (.1, W.YP-2.15, 4.5), u)), (.08, W.YP-1.98, W.PIT), 58, 0
+    elif s == 'rise': c = lerp((-1.9, -14.0, -3.1), (0, -11.2, 3.6), io(u*.98+.02)), lerp((.2, -9.6, -3.7), (0, 0, 4.7), ss(u*1.2)), 62, -6*(1-e)
+    elif s == 'alag': c = lerp((-2.6, W.YR-11.3, .5), (.7, W.YR-11.6, .42), e), lerp((0, W.YR-1, 2.1), (0, W.YR-1, 2.1), u), 57, 0; ap = .008; fo = 10.1
+    elif s == 'warm': c = lerp((38.2, -8.2, .5), (39.9, -9.6, .8), e), (40.0, .4, 2.15), 54, 0; ap = .012; fo = lerp(7.2, 10.0, ss(u*1.6))
     elif s == 'daily': c = lerp((-37.9, -6.6, 8.6), (-38.7, -6.2, 9.2), u), (-40+.05, .75, .1), 50, 5
     elif s == 'last': c = lerp((-5.6, -7.6, 1.6), (-4.2, -8.0, 2.0), e), (-.1, 0, 4.0), 64, -3
-    elif s == 'back': c = lerp((-6.0, -9.6, 9.2), (-2.6, -13.2, 5.6), e), lerp((.2, -1.6, 2.4), (0, 0, 4.2), e), lerp(64, 57, e), 7*(1-e)
+    elif s == 'back': c = lerp((-5.6, -9.4, 8.4), (-2.6, -12.8, 5.6), e), lerp((.1, 0, 4.3), (0, 0, 4.3), e), lerp(63, 57, e), 7*(1-e)
     else: c = lerp((.25, -12.6, 4.4), (-.1, -12.0, 4.6), u), (0, 0, 4.72), 53, 0
     eye, to, fov, roll = np.array(c[0], float), np.array(c[1], float), c[2], c[3]
     sh = sum(a*math.exp(-8*(t-h)) for h, a in HITS if 0 <= t-h < .7 and h >= SHOT[s]-.05); hand = .012
@@ -216,10 +216,10 @@ def light(t):
     elif s == 'pit':
         sun = None; sky = (DUSK, .18, 0, (.6, .75, 1.3)); L += [('red', (3.2, W.YP-.2, -.2), 300, (1, .14, .06), 1.2, (0, W.YP-1.6, W.PIT)), ('rim', (-3.5, W.YP-3.5, 1.4), 330, (.8, .88, 1), .9, (0, W.YP-2.2, W.PIT))]
     elif s == 'rise':
-        k = ss((t-SHOT[s])/(ENDS[s]-SHOT[s])); sun = (232, 9+15*ss(k*1.4), 1.6+2.4*k, (1, .66, .42), .8); sky = (DAWN, .85-.15*k, 0, tuple(lerp((.7, .82, 1.2), (1, 1, 1), k))); L.append(('red', (2, W.YP-1, -.5), 110*(1-ss(k*1.6)), (1, .25, .12), 1, (0, W.YP-2, W.PIT)))
+        k = ss((t-SHOT[s])/(ENDS[s]-SHOT[s])); sun = (232, 9+15*ss(k*1.4), 1.6+2.4*k, (1, .66, .42), .8); sky = (DAWN, 1.15-.4*k, 0, tuple(lerp((.7, .82, 1.2), (1, 1, 1), k))); L.append(('red', (2, W.YP-1, -.5), 110*(1-ss(k*1.6)), (1, .25, .12), 1, (0, W.YP-2, W.PIT)))
     elif s == 'alag': sun = (-30, 24, 7, (1, .7, .42), .7); sky = (DAWN, .62, 180, (1, 1, 1)); L.append(('fill', (-3.5, W.YR-9, 3), 330, (1, .85, .7), 2.5, (0, W.YR-1, 1))); ex = -.25
     elif s == 'warm':
-        sun = None; sky = (DUSK, .16, 0, (.55, .75, 1.4)); L.append(('rim', (36.5, -5.5, 4.5), 170, (.5, .65, 1), 1, (40, .5, 1)))
+        sun = None; sky = (DUSK, .16, 0, (.55, .75, 1.4)); L.append(('rim', (36.5, -5.5, 4.5), 330, (.5, .65, 1), 1, (40, .5, 1)))
         for j in range(4):
             g = f[len(LAMPS)-13+j*3:len(LAMPS)-13+j*3+3+(j == 3)]; L.append((f'w{j}', (40+(j-1.5)*1.12, -1.15, .32), 105*np.mean(g), (1, .5, .18), .16))
     elif s == 'daily': sun = (238, 32, 4.2, (1, .84, .62), .6); sky = (DAWN, .75, 0, (1, 1, 1))
