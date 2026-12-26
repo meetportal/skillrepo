@@ -214,7 +214,9 @@ def prepare(spec):
     for i in spec["ink"]:
         e = {**i, "t": when(spec, i["at"])}
         if "until" in i:
-            e["t_end"] = when(spec, i["until"])
+            e["t_end"] = round(when(spec, i["until"]) * FPS) / FPS
+        if "show" in i:                                  # drawn earlier, but seen only from here
+            e["t_show"] = round(when(spec, i["show"]) * FPS) / FPS
         if isinstance(i.get("secs"), dict):
             e["secs"] = when(spec, i["secs"]) - e["t"]
         for key in ("erase", "move", "fade"):

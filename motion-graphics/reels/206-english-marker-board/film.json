@@ -1,0 +1,2143 @@
+{
+"duration": 28.2,
+"vo_at": 0.25,
+"place": "loft-night",
+"surface": {
+"kind": "glass"
+},
+"room": {
+"kind": "loft-night"
+},
+"grade": {
+"bloom": 0.12
+},
+"light": [
+{
+"at": {
+"word": 19,
+"plus": 0
+},
+"set": {
+"lamp": 0.8
+},
+"secs": 1
+},
+{
+"at": {
+"word": 30,
+"plus": 0.25
+},
+"set": {
+"street": 0.12
+},
+"secs": 0.4,
+"how": "fail"
+},
+{
+"at": {
+"word": 32,
+"plus": -0.05
+},
+"set": {
+"city": 0.0
+},
+"secs": 0.5
+},
+{
+"at": {
+"word": 32,
+"plus": 0.62
+},
+"set": {
+"lamp": 0
+},
+"secs": 0.4,
+"how": "fail"
+},
+{
+"at": {
+"word": 38,
+"plus": 0
+},
+"set": {
+"lamp": 0.45
+},
+"secs": 1.2
+},
+{
+"at": {
+"word": 43,
+"plus": 0
+},
+"set": {
+"street": 0.7,
+"lamp": 0.8
+},
+"secs": 1
+},
+{
+"at": {
+"word": 47,
+"plus": 0
+},
+"set": {
+"street": 1,
+"city": 1,
+"lamp": 1
+},
+"secs": 1.6
+}
+],
+"windows": [
+{
+"at": 0,
+"to": 0,
+"which": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10,
+11,
+12,
+13,
+14,
+15,
+16,
+17,
+18,
+19
+],
+"secs": 0
+},
+{
+"at": 0.35,
+"which": [
+15,
+16,
+17,
+18,
+19
+],
+"to": 1,
+"spread": 0.16
+},
+{
+"at": 0.8,
+"which": [
+10,
+11,
+12,
+13,
+14
+],
+"to": 1,
+"spread": 0.16
+},
+{
+"at": 1.25,
+"which": [
+5,
+6,
+7,
+8,
+9
+],
+"to": 1,
+"spread": 0.16
+},
+{
+"at": 1.7000000000000002,
+"which": [
+0,
+1,
+2,
+3,
+4
+],
+"to": 1,
+"spread": 0.16
+},
+{
+"at": 0,
+"of": "house0",
+"to": 0,
+"secs": 0
+},
+{
+"at": 0,
+"of": "house1",
+"to": 0,
+"secs": 0
+},
+{
+"at": 0,
+"of": "house2",
+"to": 0,
+"secs": 0
+},
+{
+"at": {
+"word": 19,
+"plus": 0
+},
+"to": 0.55,
+"secs": 0.5,
+"spread": 0.6,
+"wave": "random"
+},
+{
+"at": {
+"word": 23,
+"plus": 0
+},
+"to": 0.38,
+"secs": 0.5
+},
+{
+"at": {
+"word": 27,
+"plus": 0.1
+},
+"to": 0.7,
+"secs": 0.3
+},
+{
+"at": {
+"word": 29,
+"plus": 0
+},
+"to": 0.3,
+"secs": 0.25
+},
+{
+"at": {
+"word": 30,
+"plus": 0.1
+},
+"to": 0,
+"spread": 0.62,
+"wave": "up",
+"secs": 0.05
+},
+{
+"at": {
+"word": 39,
+"plus": 0.95
+},
+"of": "house0",
+"to": 1.1,
+"spread": 0.3
+},
+{
+"at": {
+"word": 39,
+"plus": 1.3699999999999999
+},
+"of": "house1",
+"to": 1.1,
+"spread": 0.3
+},
+{
+"at": {
+"word": 39,
+"plus": 1.79
+},
+"of": "house2",
+"to": 1.1,
+"spread": 0.3
+},
+{
+"at": {
+"word": 47,
+"plus": -0.05
+},
+"to": 1.0,
+"spread": 1.5,
+"wave": "random"
+}
+],
+"ink": [
+{
+"layer": "building",
+"at": -3,
+"secs": 1.0,
+"until": {
+"word": 33,
+"plus": -0.05
+}
+},
+{
+"layer": "wire",
+"at": -1.3,
+"secs": 3.3,
+"until": {
+"word": 25,
+"plus": -0.12
+},
+"wet": 2.0
+},
+{
+"layer": "branches",
+"at": {
+"word": 7,
+"plus": 0.1
+},
+"secs": 0.6,
+"until": {
+"word": 9,
+"plus": -0.05
+}
+},
+{
+"layer": "branches",
+"at": {
+"word": 7,
+"plus": 0.1
+},
+"secs": 0.6,
+"show": {
+"word": 30,
+"plus": 0.05
+},
+"until": {
+"word": 33,
+"plus": -0.05
+}
+},
+{
+"layer": "wire",
+"at": -1.3,
+"secs": 3.3,
+"show": {
+"word": 30,
+"plus": 0.05
+},
+"until": {
+"word": 33,
+"plus": -0.05
+},
+"wet": 2.0
+},
+{
+"layer": "oneline",
+"at": {
+"word": 9,
+"plus": -0.12
+},
+"secs": 1.15,
+"until": {
+"word": 33,
+"plus": -0.05
+},
+"wet": 3
+},
+{
+"layer": "billing",
+"at": {
+"word": 14,
+"plus": -0.22
+},
+"secs": 0.62,
+"until": {
+"word": 33,
+"plus": -0.05
+}
+},
+{
+"layer": "support",
+"at": {
+"word": 15,
+"plus": -0.2
+},
+"secs": 0.66,
+"until": {
+"word": 33,
+"plus": -0.05
+}
+},
+{
+"layer": "hiring",
+"at": {
+"word": 16,
+"plus": -0.18
+},
+"secs": 0.66,
+"until": {
+"word": 33,
+"plus": -0.05
+}
+},
+{
+"layer": "wire",
+"at": -1.3,
+"secs": 3.3,
+"ink": "orange",
+"opacity": 0,
+"fade": [
+{
+"at": {
+"word": 19,
+"plus": 0
+},
+"to": 0.85,
+"secs": 1.8
+}
+],
+"glow": [
+{
+"at": {
+"word": 19,
+"plus": 0
+},
+"to": 0.8,
+"secs": 2.0
+}
+],
+"until": {
+"word": 25,
+"plus": -0.12
+},
+"silent": true
+},
+{
+"layer": "cold0",
+"at": -1,
+"secs": 0.01,
+"ink": "red",
+"silent": true,
+"shift": [
+-0.5088238910198919,
+-2.3
+],
+"glow": [
+{
+"at": 0,
+"to": 0.22
+}
+],
+"move": [
+{
+"at": {
+"word": 17,
+"plus": 0.05
+},
+"z": 1.9999999999999998,
+"secs": 0.75,
+"ease": "land"
+}
+],
+"sway": [
+{
+"at": {
+"word": 23,
+"plus": 0
+},
+"x": 0.004,
+"rate": 5.0,
+"phase": 0,
+"turn": 1.2
+}
+],
+"until": {
+"word": 33,
+"plus": -0.05
+}
+},
+{
+"layer": "cold1",
+"at": -1,
+"secs": 0.01,
+"ink": "red",
+"silent": true,
+"shift": [
+-0.4751347852174453,
+-2.3
+],
+"glow": [
+{
+"at": 0,
+"to": 0.22
+}
+],
+"move": [
+{
+"at": {
+"word": 17,
+"plus": 0.22000000000000003
+},
+"z": 1.8749999999999998,
+"secs": 0.75,
+"ease": "land"
+}
+],
+"sway": [
+{
+"at": {
+"word": 23,
+"plus": 0
+},
+"x": 0.004,
+"rate": 5.4,
+"phase": 1,
+"turn": 1.2
+}
+],
+"until": {
+"word": 33,
+"plus": -0.05
+}
+},
+{
+"layer": "cold2",
+"at": -1,
+"secs": 0.01,
+"ink": "red",
+"silent": true,
+"shift": [
+-0.49430493167971123,
+-2.3
+],
+"glow": [
+{
+"at": 0,
+"to": 0.22
+}
+],
+"move": [
+{
+"at": {
+"word": 17,
+"plus": 0.39
+},
+"z": 1.7499999999999998,
+"secs": 0.75,
+"ease": "land"
+}
+],
+"sway": [
+{
+"at": {
+"word": 23,
+"plus": 0
+},
+"x": 0.004,
+"rate": 5.8,
+"phase": 2,
+"turn": 1.2
+}
+],
+"until": {
+"word": 33,
+"plus": -0.05
+}
+},
+{
+"layer": "cold3",
+"at": -1,
+"secs": 0.01,
+"ink": "red",
+"silent": true,
+"shift": [
+-0.46856879575441857,
+-2.3
+],
+"glow": [
+{
+"at": 0,
+"to": 0.22
+}
+],
+"move": [
+{
+"at": {
+"word": 17,
+"plus": 0.56
+},
+"z": 1.6249999999999998,
+"secs": 0.75,
+"ease": "land"
+}
+],
+"sway": [
+{
+"at": {
+"word": 23,
+"plus": 0
+},
+"x": 0.004,
+"rate": 6.2,
+"phase": 3,
+"turn": 1.2
+}
+],
+"until": {
+"word": 33,
+"plus": -0.05
+}
+},
+{
+"layer": "cold4",
+"at": -1,
+"secs": 0.01,
+"ink": "red",
+"silent": true,
+"shift": [
+-0.466170766548114,
+-2.3
+],
+"glow": [
+{
+"at": 0,
+"to": 0.22
+}
+],
+"move": [
+{
+"at": {
+"word": 17,
+"plus": 0.7300000000000001
+},
+"z": 1.4999999999999998,
+"secs": 0.75,
+"ease": "land"
+}
+],
+"sway": [
+{
+"at": {
+"word": 23,
+"plus": 0
+},
+"x": 0.004,
+"rate": 6.6,
+"phase": 4,
+"turn": 1.2
+}
+],
+"until": {
+"word": 33,
+"plus": -0.05
+}
+},
+{
+"layer": "cold5",
+"at": -1,
+"secs": 0.01,
+"ink": "red",
+"silent": true,
+"shift": [
+-0.5277918254836206,
+-2.3
+],
+"glow": [
+{
+"at": 0,
+"to": 0.22
+}
+],
+"move": [
+{
+"at": {
+"word": 17,
+"plus": 0.9000000000000001
+},
+"z": 1.3749999999999998,
+"secs": 0.75,
+"ease": "land"
+}
+],
+"sway": [
+{
+"at": {
+"word": 23,
+"plus": 0
+},
+"x": 0.004,
+"rate": 7.0,
+"phase": 5,
+"turn": 1.2
+}
+],
+"until": {
+"word": 33,
+"plus": -0.05
+}
+},
+{
+"layer": "cold6",
+"at": -1,
+"secs": 0.01,
+"ink": "red",
+"silent": true,
+"shift": [
+-0.5335515209289639,
+-2.3
+],
+"glow": [
+{
+"at": 0,
+"to": 0.22
+}
+],
+"move": [
+{
+"at": {
+"word": 17,
+"plus": 1.07
+},
+"z": 1.2499999999999998,
+"secs": 0.75,
+"ease": "land"
+}
+],
+"sway": [
+{
+"at": {
+"word": 23,
+"plus": 0
+},
+"x": 0.004,
+"rate": 7.4,
+"phase": 6,
+"turn": 1.2
+}
+],
+"until": {
+"word": 33,
+"plus": -0.05
+}
+},
+{
+"layer": "cold7",
+"at": -1,
+"secs": 0.01,
+"ink": "red",
+"silent": true,
+"shift": [
+-0.4428784009693894,
+-2.3
+],
+"glow": [
+{
+"at": 0,
+"to": 0.22
+}
+],
+"move": [
+{
+"at": {
+"word": 17,
+"plus": 1.2400000000000002
+},
+"z": 1.1249999999999998,
+"secs": 0.75,
+"ease": "land"
+}
+],
+"sway": [
+{
+"at": {
+"word": 23,
+"plus": 0
+},
+"x": 0.004,
+"rate": 7.800000000000001,
+"phase": 7,
+"turn": 1.2
+}
+],
+"until": {
+"word": 33,
+"plus": -0.05
+}
+},
+{
+"layer": "cold8",
+"at": -1,
+"secs": 0.01,
+"ink": "red",
+"silent": true,
+"shift": [
+-0.5064710584239192,
+-2.3
+],
+"glow": [
+{
+"at": 0,
+"to": 0.22
+}
+],
+"move": [
+{
+"at": {
+"word": 17,
+"plus": 1.4100000000000001
+},
+"z": 0.9999999999999998,
+"secs": 0.75,
+"ease": "land"
+}
+],
+"sway": [
+{
+"at": {
+"word": 23,
+"plus": 0
+},
+"x": 0.004,
+"rate": 8.2,
+"phase": 8,
+"turn": 1.2
+}
+],
+"until": {
+"word": 33,
+"plus": -0.05
+}
+},
+{
+"layer": "coldword",
+"at": {
+"word": 19,
+"plus": -0.05
+},
+"secs": 0.8,
+"ink": "red",
+"glow": [
+{
+"at": 0,
+"to": 0.35
+}
+],
+"until": {
+"word": 33,
+"plus": -0.05
+}
+},
+{
+"layer": "hot_low",
+"at": -5,
+"secs": 0.1,
+"show": {
+"word": 25,
+"plus": -0.12
+},
+"ink": "amber",
+"silent": true,
+"glow": [
+{
+"at": {
+"word": 25,
+"plus": 0
+},
+"to": 0.35,
+"secs": 0.3
+},
+{
+"at": {
+"word": 27,
+"plus": 0
+},
+"to": 1.6,
+"secs": 0.9
+},
+{
+"at": {
+"word": 29,
+"plus": 0.0,
+"end": true
+},
+"to": 0.02,
+"secs": 0.5
+}
+],
+"sway": [
+{
+"at": {
+"word": 27,
+"plus": -0.1
+},
+"x": 0.0009,
+"rate": 6.5
+},
+{
+"at": {
+"word": 29,
+"plus": -0.1
+},
+"x": 0.0011,
+"rate": 9
+}
+],
+"pivot": [
+-0.48,
+-0.62
+],
+"move": [
+{
+"at": {
+"word": 29,
+"plus": 0.0,
+"end": true
+},
+"z": -0.035,
+"turn": 9,
+"secs": 0.35,
+"ease": "land"
+}
+],
+"until": {
+"word": 30,
+"plus": 0.05
+},
+"wet": 30
+},
+{
+"layer": "hot_high",
+"at": -5,
+"secs": 0.1,
+"show": {
+"word": 25,
+"plus": -0.12
+},
+"ink": "amber",
+"silent": true,
+"glow": [
+{
+"at": {
+"word": 25,
+"plus": 0
+},
+"to": 0.35,
+"secs": 0.3
+},
+{
+"at": {
+"word": 27,
+"plus": 0
+},
+"to": 1.6,
+"secs": 0.9
+},
+{
+"at": {
+"word": 29,
+"plus": 0.0,
+"end": true
+},
+"to": 0.02,
+"secs": 0.5
+}
+],
+"sway": [
+{
+"at": {
+"word": 27,
+"plus": -0.1
+},
+"x": 0.0009,
+"rate": 6.5
+},
+{
+"at": {
+"word": 29,
+"plus": -0.1
+},
+"x": 0.0011,
+"rate": 9
+}
+],
+"pivot": [
+-0.48,
+0.66
+],
+"move": [
+{
+"at": {
+"word": 29,
+"plus": 0.0,
+"end": true
+},
+"z": 0.012,
+"turn": 5,
+"secs": 0.35,
+"ease": "land"
+}
+],
+"until": {
+"word": 30,
+"plus": 0.05
+},
+"wet": 30
+},
+{
+"layer": "sweat",
+"at": {
+"word": 26,
+"plus": 0.1
+},
+"secs": 1.3,
+"ink": "amber",
+"glow": [
+{
+"at": {
+"word": 25,
+"plus": 0
+},
+"to": 0.35,
+"secs": 0.3
+},
+{
+"at": {
+"word": 27,
+"plus": 0
+},
+"to": 1.6,
+"secs": 0.9
+},
+{
+"at": {
+"word": 29,
+"plus": 0.0,
+"end": true
+},
+"to": 0.02,
+"secs": 0.5
+}
+],
+"until": {
+"word": 30,
+"plus": 0.05
+},
+"wet": 9
+},
+{
+"layer": "spray",
+"at": {
+"word": 29,
+"plus": 0.0,
+"end": true
+},
+"secs": 0.12,
+"ink": "yellow",
+"glow": [
+{
+"at": 0,
+"to": 6
+}
+],
+"fade": [
+{
+"at": {
+"word": 29,
+"plus": 0.1,
+"end": true
+},
+"to": 0,
+"secs": 0.14
+}
+],
+"until": {
+"word": 30,
+"plus": 0.05
+},
+"noghost": true
+},
+{
+"layer": "runs",
+"at": {
+"word": 30,
+"plus": 0.15
+},
+"secs": 2.0,
+"until": {
+"word": 33,
+"plus": -0.05
+},
+"wet": 4
+},
+{
+"layer": "wire_runs",
+"at": {
+"word": 30,
+"plus": 0.1
+},
+"secs": 2.2,
+"until": {
+"word": 33,
+"plus": -0.05
+},
+"wet": 4
+},
+{
+"layer": "first",
+"at": {
+"word": 33,
+"plus": 0.15
+},
+"secs": 1.45,
+"ink": "green",
+"glow": [
+{
+"at": 0,
+"to": 0.45
+}
+],
+"wet": 4,
+"until": {
+"word": 39,
+"plus": -0.05
+}
+},
+{
+"layer": "house0",
+"at": {
+"word": 39,
+"plus": -0.5
+},
+"secs": 0.5
+},
+{
+"layer": "line0",
+"at": {
+"word": 39,
+"plus": 0.12
+},
+"secs": 0.85,
+"ink": "green",
+"glow": [
+{
+"at": 0,
+"to": 0.3
+}
+],
+"wet": 3
+},
+{
+"layer": "house1",
+"at": {
+"word": 39,
+"plus": -0.38
+},
+"secs": 0.5
+},
+{
+"layer": "line1",
+"at": {
+"word": 39,
+"plus": 0.54
+},
+"secs": 0.85,
+"ink": "green",
+"glow": [
+{
+"at": 0,
+"to": 0.3
+}
+],
+"wet": 3
+},
+{
+"layer": "house2",
+"at": {
+"word": 39,
+"plus": -0.26
+},
+"secs": 0.5
+},
+{
+"layer": "line2",
+"at": {
+"word": 39,
+"plus": 0.96
+},
+"secs": 0.85,
+"ink": "green",
+"glow": [
+{
+"at": 0,
+"to": 0.3
+}
+],
+"wet": 3
+},
+{
+"layer": "own",
+"at": {
+"word": 43,
+"plus": -0.12
+},
+"secs": 0.75,
+"until": {
+"word": 45,
+"plus": -0.05
+}
+},
+{
+"layer": "building",
+"at": {
+"word": 45,
+"plus": -0.6
+},
+"secs": 0.8
+},
+{
+"layer": "wire",
+"at": {
+"word": 45,
+"plus": -0.3
+},
+"secs": 0.8,
+"wet": 3
+},
+{
+"layer": "branches",
+"at": {
+"word": 45,
+"plus": 0.2
+},
+"secs": 0.6
+},
+{
+"layer": "yes0",
+"at": {
+"word": 49,
+"plus": -0.1
+},
+"secs": 0.45,
+"ink": "green",
+"glow": [
+{
+"at": 0,
+"to": 0.45
+}
+]
+},
+{
+"layer": "yes1",
+"at": {
+"word": 50,
+"plus": -0.05
+},
+"secs": 0.45,
+"ink": "green",
+"glow": [
+{
+"at": 0,
+"to": 0.45
+}
+]
+},
+{
+"layer": "yes2",
+"at": {
+"word": 51,
+"plus": 0.0
+},
+"secs": 0.45,
+"ink": "green",
+"glow": [
+{
+"at": 0,
+"to": 0.45
+}
+]
+},
+{
+"layer": "rep_fill",
+"at": {
+"word": 50,
+"plus": -0.02
+},
+"secs": 0.42,
+"ink": "green",
+"glow": [
+{
+"at": 0,
+"to": 0.12
+}
+]
+},
+{
+"layer": "rep",
+"at": {
+"word": 52,
+"plus": -0.12
+},
+"secs": 0.5,
+"glow": [
+{
+"at": 0,
+"to": 0.25
+}
+]
+},
+{
+"layer": "start",
+"at": {
+"word": 53,
+"plus": -0.06
+},
+"secs": 0.42,
+"glow": [
+{
+"at": 0,
+"to": 0.35
+}
+]
+},
+{
+"layer": "free",
+"at": {
+"word": 54,
+"plus": -0.06
+},
+"secs": 0.4,
+"glow": [
+{
+"at": 0,
+"to": 0.35
+}
+]
+},
+{
+"layer": "swash",
+"at": {
+"word": 55,
+"plus": 0
+},
+"secs": 0.3,
+"ink": "green",
+"glow": [
+{
+"at": 0,
+"to": 0.4
+}
+]
+},
+{
+"layer": "address",
+"at": {
+"word": 56,
+"plus": -0.02
+},
+"secs": 0.9,
+"ink": "green",
+"glow": [
+{
+"at": 0,
+"to": 0.45
+}
+]
+},
+{
+"layer": "pay1",
+"at": {
+"word": 58,
+"plus": -0.05
+},
+"secs": 0.75,
+"glow": [
+{
+"at": 0,
+"to": 0.3
+}
+]
+},
+{
+"layer": "pay2",
+"at": {
+"word": 61,
+"plus": -0.05
+},
+"secs": 0.6,
+"glow": [
+{
+"at": 0,
+"to": 0.3
+}
+]
+}
+],
+"pulses": [
+{
+"layer": "wire",
+"at": 2.3,
+"secs": 0.6,
+"ink": "yellow",
+"gain": 1.6
+}
+],
+"kicks": [
+{
+"at": {
+"word": 29,
+"plus": 0.0,
+"end": true
+},
+"amount": 1.0
+},
+{
+"at": {
+"word": 52,
+"plus": -0.1
+},
+"amount": 0.25
+}
+],
+"shots": [
+{
+"from": 0,
+"what": "hook: the drawing slides onto the real house",
+"ease": "land",
+"hand": 0.4,
+"path": [
+{
+"eye": [
+-1.0,
+-1.75,
+-0.75
+],
+"look": [
+-0.32,
+0,
+-0.15
+],
+"ap": 4
+},
+{
+"eye": [
+0,
+-2.6,
+0
+],
+"look": [
+0,
+0,
+-0.02
+],
+"ap": 4
+}
+]
+},
+{
+"from": {
+"word": 9,
+"plus": -0.05
+},
+"what": "one line becomes an envelope",
+"ease": "soft",
+"path": [
+{
+"eye": [
+-1.0,
+-0.21,
+-1.26
+],
+"look": [
+-0.82,
+0,
+-1.31
+],
+"ap": 5
+},
+{
+"eye": [
+-0.62,
+-0.45,
+-1.36
+],
+"look": [
+-0.52,
+0,
+-1.38
+],
+"ap": 6
+},
+{
+"eye": [
+-0.44,
+-0.62,
+-1.28
+],
+"look": [
+-0.47,
+0,
+-1.34
+],
+"ap": 6
+}
+]
+},
+{
+"from": {
+"word": 14,
+"plus": -0.08
+},
+"what": "up the wire: billing, support, hiring",
+"ease": "linear",
+"path": [
+{
+"eye": [
+0.12,
+-0.98,
+-0.52
+],
+"look": [
+-0.17,
+0,
+-0.36
+],
+"ap": 7,
+"t": 0
+},
+{
+"eye": [
+-0.05,
+-0.98,
+0.02
+],
+"look": [
+-0.17,
+0,
+0.13
+],
+"ap": 7,
+"t": 0.42
+},
+{
+"eye": [
+-0.3,
+-0.98,
+0.6
+],
+"look": [
+-0.17,
+0,
+0.68
+],
+"ap": 7,
+"t": 0.82
+},
+{
+"eye": [
+-0.34,
+-0.96,
+0.64
+],
+"look": [
+-0.17,
+0,
+0.7
+],
+"ap": 7,
+"t": 1
+}
+]
+},
+{
+"from": {
+"word": 17,
+"plus": 0
+},
+"what": "cold email crowds the same line",
+"ease": "soft",
+"path": [
+{
+"eye": [
+-0.62,
+-1.05,
+-1.45
+],
+"look": [
+-0.07,
+0,
+-0.86
+],
+"ap": 7
+},
+{
+"eye": [
+-0.3,
+-1.4,
+-1.12
+],
+"look": [
+-0.04,
+0,
+-0.84
+],
+"ap": 7
+}
+]
+},
+{
+"from": {
+"word": 25,
+"plus": -0.12
+},
+"what": "macro: the wire gives way",
+"ease": "soft",
+"hand": 0.5,
+"path": [
+{
+"eye": [
+-0.33,
+-0.23,
+-0.06
+],
+"look": [
+-0.47,
+0,
+0.03
+],
+"ap": 6,
+"focus": [
+-0.48,
+0,
+0.02
+],
+"fov": 44
+},
+{
+"eye": [
+-0.43,
+-0.15,
+0.0
+],
+"look": [
+-0.476,
+0,
+0.022
+],
+"ap": 6,
+"focus": [
+-0.48,
+0,
+0.02
+],
+"fov": 44
+}
+]
+},
+{
+"from": {
+"word": 30,
+"plus": 0.05
+},
+"what": "signature: the house goes dark, floor by floor",
+"ease": "out",
+"path": [
+{
+"eye": [
+0.3,
+-2.75,
+-0.05
+],
+"look": [
+0.02,
+0,
+-0.04
+],
+"ap": 4
+},
+{
+"eye": [
+0.36,
+-3.0,
+-0.08
+],
+"look": [
+0.03,
+0,
+-0.06
+],
+"ap": 4
+}
+]
+},
+{
+"from": {
+"word": 32,
+"plus": 0.4
+},
+"what": "from outside: our own lamp dies",
+"ease": "soft",
+"path": [
+{
+"eye": [
+-0.75,
+1.75,
+-0.05
+],
+"look": [
+-0.15,
+0,
+-0.1
+],
+"ap": 4,
+"fov": 50
+},
+{
+"eye": [
+-0.45,
+1.5,
+-0.05
+],
+"look": [
+-0.1,
+0,
+-0.1
+],
+"ap": 4,
+"fov": 50
+}
+]
+},
+{
+"from": {
+"word": 33,
+"plus": -0.05
+},
+"what": "past the frame to a clean pane, behind the first green line",
+"ease": "soft",
+"path": [
+{
+"eye": [
+0.62,
+-0.62,
+0.22
+],
+"look": [
+1.15,
+0,
+0.4
+],
+"ap": 7
+},
+{
+"eye": [
+1.55,
+-0.72,
+0.3
+],
+"look": [
+2.35,
+0,
+0.42
+],
+"ap": 7
+}
+]
+},
+{
+"from": {
+"word": 39,
+"plus": -0.05
+},
+"what": "three houses, three lines",
+"ease": "soft",
+"path": [
+{
+"eye": [
+1.12,
+-2.2,
+-0.05
+],
+"look": [
+2.36,
+0,
+-0.2
+],
+"ap": 5
+},
+{
+"eye": [
+1.0,
+-2.6,
+0
+],
+"look": [
+2.3,
+0,
+0.02
+],
+"ap": 5
+}
+]
+},
+{
+"from": {
+"word": 45,
+"plus": -0.05
+},
+"what": "the lights come on: replies",
+"ease": "out",
+"path": [
+{
+"eye": [
+-0.55,
+-1.55,
+0.55
+],
+"look": [
+-0.15,
+0,
+0.45
+],
+"ap": 5
+},
+{
+"eye": [
+0,
+-2.68,
+0.05
+],
+"look": [
+0,
+0,
+0.05
+],
+"ap": 4
+}
+]
+},
+{
+"from": {
+"word": 53,
+"plus": -0.04
+},
+"what": "START FREE",
+"ease": "land",
+"path": [
+{
+"eye": [
+1.75,
+-1.35,
+0.5
+],
+"look": [
+1.98,
+0,
+0.95
+],
+"ap": 6
+},
+{
+"eye": [
+1.6,
+-1.95,
+0.42
+],
+"look": [
+2.24,
+0,
+0.68
+],
+"ap": 6
+}
+]
+},
+{
+"from": {
+"word": 56,
+"plus": -0.06
+},
+"what": "the whole offer",
+"ease": "soft",
+"path": [
+{
+"eye": [
+1.42,
+-2.2,
+0.16
+],
+"look": [
+2.29,
+0,
+0.3
+],
+"ap": 5
+},
+{
+"eye": [
+1.22,
+-2.6,
+0.02
+],
+"look": [
+2.28,
+0,
+0.155
+],
+"ap": 5
+}
+]
+}
+],
+"words": [
+{
+"text": "COLD EMAIL",
+"layer": "coldword",
+"at": {
+"word": 20,
+"plus": 0.3
+},
+"until": {
+"word": 25,
+"plus": -0.12
+}
+},
+{
+"text": "OWN/LINES",
+"layer": "own",
+"at": {
+"word": 44,
+"plus": 0
+},
+"until": {
+"word": 45,
+"plus": -0.05
+}
+},
+{
+"text": "REPLIES",
+"layer": "rep",
+"at": {
+"word": 52,
+"plus": 0.4
+},
+"until": {
+"word": 53,
+"plus": -0.04
+}
+},
+{
+"text": "START",
+"layer": "start",
+"at": {
+"word": 54,
+"plus": 0
+},
+"until": 28.2,
+"key": true
+},
+{
+"text": "FREE",
+"layer": "free",
+"at": {
+"word": 55,
+"plus": 0
+},
+"until": 28.2
+},
+{
+"text": "MAILINFRA.CO",
+"layer": "address",
+"at": {
+"word": 56,
+"plus": 0.9
+},
+"until": 28.2
+},
+{
+"text": "YOU DON'T PAY",
+"layer": "pay1",
+"at": {
+"word": 61,
+"plus": 0
+},
+"until": 28.2
+},
+{
+"text": "UNTIL IT WORKS",
+"layer": "pay2",
+"at": {
+"word": 63,
+"plus": 0.2
+},
+"until": 28.2
+}
+],
+"sound": [
+{
+"at": 0.02,
+"kind": "cap",
+"db": -4
+},
+{
+"at": 0.35,
+"kind": "relay",
+"db": -2
+},
+{
+"at": 0.8,
+"kind": "relay",
+"db": -2
+},
+{
+"at": 1.25,
+"kind": "relay",
+"db": -2
+},
+{
+"at": 1.7000000000000002,
+"kind": "relay",
+"db": -2
+},
+{
+"at": {
+"word": 9,
+"plus": -0.05
+},
+"kind": "whoosh",
+"db": -6
+},
+{
+"at": {
+"word": 17,
+"plus": 0.05
+},
+"kind": "pops",
+"secs": 1.7,
+"count": 9
+},
+{
+"at": {
+"word": 19,
+"plus": 0
+},
+"kind": "hum",
+"secs": 4.3,
+"from": 0.2,
+"to": 1.0
+},
+{
+"at": {
+"word": 27,
+"plus": -0.1
+},
+"kind": "crackle",
+"secs": 1.2
+},
+{
+"at": {
+"word": 29,
+"plus": 0.0,
+"end": true
+},
+"kind": "snap"
+},
+{
+"at": {
+"word": 30,
+"plus": 0.1
+},
+"kind": "relays",
+"secs": 0.62,
+"count": 7
+},
+{
+"at": {
+"word": 30,
+"plus": 0.12
+},
+"kind": "powerdown"
+},
+{
+"at": {
+"word": 32,
+"plus": 0.62
+},
+"kind": "relay"
+},
+{
+"at": {
+"word": 33,
+"plus": -0.05
+},
+"kind": "whoosh",
+"db": -6
+},
+{
+"at": {
+"word": 39,
+"plus": 0.95
+},
+"kind": "relay"
+},
+{
+"at": {
+"word": 39,
+"plus": 1.3699999999999999
+},
+"kind": "relay"
+},
+{
+"at": {
+"word": 39,
+"plus": 1.79
+},
+"kind": "relay"
+},
+{
+"at": {
+"word": 47,
+"plus": -0.05
+},
+"kind": "lift"
+},
+{
+"at": {
+"word": 47,
+"plus": 0
+},
+"kind": "relays",
+"secs": 1.5,
+"count": 12,
+"db": -5
+},
+{
+"at": {
+"word": 49,
+"plus": 0
+},
+"kind": "ding",
+"db": -3
+},
+{
+"at": {
+"word": 50,
+"plus": 0
+},
+"kind": "ding",
+"db": -5
+},
+{
+"at": {
+"word": 52,
+"plus": -0.1
+},
+"kind": "thump",
+"db": -8
+},
+{
+"at": {
+"word": 63,
+"plus": 0.2
+},
+"kind": "ding"
+},
+{
+"at": 27.2,
+"kind": "cap"
+}
+]
+}

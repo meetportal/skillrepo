@@ -407,7 +407,7 @@ class Film:
         """what the sound needs: when and how fast every stroke runs"""
         out = []
         for e in self.spec["_ink"]:
-            if e.get("silent"):
+            if e.get("silent") or "t_show" in e:
                 continue
             L = self.layers[e["layer"]]
             k = e.get("secs", L["total"]) / L["total"]
@@ -469,7 +469,7 @@ class Film:
                 k = surf - 0.0005
             todo.append((k, 0, q))
         for i, e in enumerate(sp["_ink"]):
-            if t < e["t"] - 0.02 or t > e.get("t_end", 1e9):
+            if t < e.get("t_show", e["t"] - 0.02) - 1e-6 or t > e.get("t_end", 1e9) - 1e-3:
                 continue
             todo.append((surf + 1e-6 * (i + e.get("z", 0)), 1, e))
         todo.sort(key=lambda x: x[0])

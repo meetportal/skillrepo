@@ -357,8 +357,8 @@ def p_main(P, d):
     S.model("exterior_aircon_unit", (1.6, 1.0, zt + .5), 0, height=1.0)
     S.sky("sky", **DUSK)
     street_lamps(S)
-    px = 90 if P.draft else 180
-    q = lit_block(P, "main", S, B, (-8.7, 8.7, STREET, zt + 7.6), px, 32 if P.draft else 110)
+    px = 70 if P.draft else 160
+    q = lit_block(P, "main", S, B, (-8.7, 8.7, STREET, zt + 7.6), px, 14 if P.draft else 40)
     P.part("main", q, marks={"main": rects})
 
 
@@ -444,7 +444,7 @@ def p_houses(P, d):
     for x in (12.93, 16.28):
         S.lamp((x, -.4, f + 2.2), WARM, 25, "street", .08)
         S.ball((x, -.1, f + 2.2), .1, S.emit("lantern", WARM, 5, "street"))
-    q = lit_block(P, "houses", S, B, (8.6, 20.8, STREET, 7.6), 90 if P.draft else 180, 32 if P.draft else 110, seed=8)
+    q = lit_block(P, "houses", S, B, (8.6, 20.8, STREET, 7.6), 70 if P.draft else 160, 14 if P.draft else 40, seed=8)
     q[1]["cells"]["first"] = MAIN["cols"] * MAIN["rows"]
     P.part("houses", q, marks={"houses": rects})
 
@@ -520,7 +520,7 @@ def p_skyline(P, d):
         S.sky("sky", **DUSK)
         k = .6 if P.draft else 1.0
         S.view(*area, px * k)
-        L, al = S.shoot(["sky", "city"], 24 if P.draft else 64, 3)
+        L, al = S.shoot(["sky", "city"], 12 if P.draft else 32, 3)
         L["sky"] = level(L["sky"], al > .9, .045)
         zz = np.linspace(area[3], area[2], al.shape[0], dtype=np.float32)[:, None]
         h = np.clip(haze * (1.25 - zz / 60), 0, .8)[..., None]                    # evening air: more of it low down and far away
@@ -578,7 +578,7 @@ def p_street(P, d):
     S.sky("sky", **DUSK)
     area = (-20, 26, STREET, STREET + 6.6)
     S.view(*area, 55 if P.draft else 110)
-    L, al = S.shoot(["sky", "street"], 32 if P.draft else 100, 4)
+    L, al = S.shoot(["sky", "street"], 14 if P.draft else 48, 4)
     L["sky"], L["street"] = level(L["sky"], al > .9, .04), shoulder(level(L["street"], al > .9, .07), 6)
     out.append(P.quad("kerb", area, 19.6, L, al))
     # the ground from above
@@ -599,7 +599,7 @@ def p_street(P, d):
     S.sky("sky", **DUSK)
     x0, x1, y0, y1 = -40, 60, 5, 60
     S.top(x0, x1, y0, y1, 16 if P.draft else 32)
-    L, al = S.shoot(["sky", "street"], 24 if P.draft else 64, 3)
+    L, al = S.shoot(["sky", "street"], 12 if P.draft else 32, 3)
     L["sky"], L["street"] = level(L["sky"], al > .5, .035), shoulder(level(L["street"], al > .5, .06), .6)
     out.append(P.free("ground", (x0, y1, STREET), (x1 - x0, 0, 0), (0, y0 - y1, 0), L))
     P.part("street", out)
@@ -688,7 +688,7 @@ def p_room(P, d):
     S = Scene(12)
     loft(S)
     S.view(*area, 120 if P.draft else 230, ROOM_EYE, y, -1)
-    L, al = S.shoot(["lamp", "sky"], 48 if P.draft else 160, 6, 4)
+    L, al = S.shoot(["lamp", "sky"], 20 if P.draft else 64, 5, 4)
     on = np.ones(al.shape, bool)
     L["lamp"], L["sky"] = shoulder(level(L["lamp"], on, .16), 4), level(L["sky"], on, .022)
     q = [P.quad("room", area, y, L, look=-1, side="out"),
@@ -732,7 +732,7 @@ def p_desk(P, d):
         o.visible_camera = False
     area = (lo[0] - .25, hi[0] + .4, FLOOR - .02, z + 1.0)
     S.view(*area, 220 if P.draft else 420, ROOM_EYE, -1.6, -1)
-    L, al = S.shoot(["lamp", "sky"], 48 if P.draft else 140, 5, 4)
+    L, al = S.shoot(["lamp", "sky"], 20 if P.draft else 64, 5, 4)
     L["lamp"], L["sky"] = shoulder(level(L["lamp"], al > .9, .30), 5), level(L["sky"], al > .9, .035)
     P.part("desk", [P.quad("desk", area, -1.6, L, al, look=-1, side="out")])
 
@@ -776,7 +776,7 @@ def p_front(P, d):
     S.lamp((.0, 3.0, -1.0), SODIUM, 40, "street", 1.0)
     S.sky("sky", **DUSK)
     groups = {"jar": jo, "marker": mk, "plant": [bpy.data.objects[n] for n in pl["parts"]], "anglepoise": lp}
-    k, spp = (.5, 48) if P.draft else (1, 160)
+    k, spp = (.4, 20) if P.draft else (.8, 64)
     S.flush()
     every = [o for g in groups.values() for o in g]
     for name, obs in groups.items():
@@ -855,8 +855,8 @@ def p_bars(P, d):
     S.lamp((-.9, -1.1, -.9), WARM, 60, "lamp", .1)
     S.lamp((2, -5, 1), WARM, 120, "lamp", .2)
     S.sky("sky", top=(.05, .07, .13), horizon=(.05, .07, .13))
-    S.view(-7, 9, -3, 4, 110 * k * 1.5)
-    X, al = S.shoot(["lamp", "sky"], 48, 3)
+    S.view(-7, 9, -3, 4, 130 * k)
+    X, al = S.shoot(["lamp", "sky"], 24, 3)
     on = np.ones(al.shape, bool)
     X["lamp"], X["sky"] = shoulder(level(X["lamp"], on, .10), .7), level(X["sky"], on, .012)
     full = (-7, 9, -3, 4)
@@ -870,8 +870,8 @@ def p_bars(P, d):
     S.lamp((0, -5, -12), SODIUM, 3000, "street", .5)
     S.sky("sky", **DUSK)
     full = (-9, 7, -6, 6)                                                                    # seen from outside: x runs the other way
-    S.view(-7, 9, -6, 6, 100 * k * 1.5)
-    X, al = S.shoot(["sky", "street"], 48, 3)
+    S.view(-7, 9, -6, 6, 110 * k)
+    X, al = S.shoot(["sky", "street"], 24, 3)
     on = np.ones(al.shape, bool)
     X["sky"], X["street"] = level(X["sky"], on, .05), level(X["street"], on, .02)
     for n, q in (("owall_left", (-7, -3.48, -6, 6)), ("owall_right", (5.78, 9, -6, 6)), ("owall_over", (-3.48, 5.78, top, 6)), ("owall_under", (-3.48, 5.78, -6, zb))):

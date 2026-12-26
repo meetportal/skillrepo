@@ -10,7 +10,6 @@ import random
 import time
 import urllib.request
 
-os.environ["OPENCV_IO_ENABLE_OPENEXR"] = "1"
 import bpy  # noqa: E402
 import cv2  # noqa: E402
 import numpy as np  # noqa: E402
@@ -134,7 +133,7 @@ class Scene:
         for sc, lo, hi, st in ((big, 0.35, 0.7, stain), (big * 7, 0.4, 0.75, stain * 0.5)):
             no = n.new("ShaderNodeTexNoise")
             no.inputs["Scale"].default_value = sc
-            no.inputs["Detail"].default_value = 8
+            no.inputs["Detail"].default_value = 3
             sq = n.new("ShaderNodeMapping")
             sq.inputs["Scale"].default_value = (1, 1, 0.35)       # rain runs down walls
             l.new(geo.outputs["Position"], sq.inputs[0])
@@ -423,9 +422,9 @@ class Scene:
         R.threads_mode, R.threads = "FIXED", THREADS
         R.film_transparent = True
         R.image_settings.file_format, R.image_settings.color_mode, R.image_settings.color_depth = "OPEN_EXR", "RGBA", "32"
-        C.samples, C.use_adaptive_sampling, C.adaptive_threshold = spp, True, 0.02
+        C.samples, C.use_adaptive_sampling, C.adaptive_threshold = spp, True, 0.04
         C.max_bounces = C.glossy_bounces = C.transmission_bounces = bounces
-        C.diffuse_bounces, C.transparent_max_bounces = min(bounces, 4), 12
+        C.diffuse_bounces, C.transparent_max_bounces = min(bounces, 3), 12
         C.sample_clamp_indirect, C.sample_clamp_direct = clamp, 0
         C.use_denoising, C.denoiser = True, "OPENIMAGEDENOISE"
         C.caustics_reflective = C.caustics_refractive = False
@@ -442,9 +441,13 @@ class Scene:
             p = pathlib.Path(tmp) / f"bb_{os.getpid()}_{g}.exr"
             R.filepath = str(p)
             bpy.ops.render.render(write_still=True)
-            a = cv2.imread(str(p), cv2.IMREAD_UNCHANGED)
+            im = bpy.data.images.load(str(p))
+            a = np.empty(len(im.pixels), np.float32)
+            im.pixels.foreach_get(a)
+            a = a.reshape(im.size[1], im.size[0], 4)[::-1]
+            bpy.data.images.remove(im)
             p.unlink()
-            out[g] = np.maximum(a[..., 2::-1], 0).astype(np.float32)
+            out[g] = np.maximum(a[..., :3], 0)
             al = a[..., 3] if al is None else np.maximum(al, a[..., 3])
             print(f"  {g} {R.resolution_x}x{R.resolution_y} {time.time() - t:.0f}s", flush=True)
         return out, np.clip(al, 0, 1)
