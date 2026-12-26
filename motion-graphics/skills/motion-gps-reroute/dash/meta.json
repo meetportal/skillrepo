@@ -1,0 +1,164 @@
+{
+ "plate_size": [
+  1188,
+  2112
+ ],
+ "frame_size": [
+  1080,
+  1920
+ ],
+ "frame_offset": [
+  54,
+  96
+ ],
+ "camera": {
+  "position": [
+   0.0,
+   0.0,
+   1.75
+  ],
+  "pitch_down_deg": 9.0,
+  "vfov_deg_frame": 62.0,
+  "vfov_deg_plate": 66.9252,
+  "focal_px": 1597.708,
+  "axes": "x right, y forward, z up",
+  "aperture_m": 0.0065,
+  "focus_m": 0.66
+ },
+ "screen": {
+  "corners_plate_px_tl_tr_br_bl": [
+   [
+    187.421,
+    1109.2152
+   ],
+   [
+    990.1043,
+    1104.485
+   ],
+   [
+    1010.8924,
+    1578.6643
+   ],
+   [
+    174.7329,
+    1591.3456
+   ]
+  ],
+  "corners_frame_px_tl_tr_br_bl": [
+   [
+    133.421,
+    1013.2152
+   ],
+   [
+    936.1043,
+    1008.485
+   ],
+   [
+    956.8924,
+    1482.6643
+   ],
+   [
+    120.7329,
+    1495.3456
+   ]
+  ],
+  "size_m": [
+   0.3385,
+   0.1945
+  ],
+  "corners_world": [
+   [
+    -0.1701,
+    0.6566,
+    1.6235
+   ],
+   [
+    0.1683,
+    0.6672,
+    1.6235
+   ],
+   [
+    0.1701,
+    0.6104,
+    1.4375
+   ],
+   [
+    -0.1683,
+    0.5997,
+    1.4375
+   ]
+  ]
+ },
+ "gauge": {
+  "centre_plate_px": [
+   146.0,
+   1026.0
+  ],
+  "centre_frame_px": [
+   92.0,
+   930.0
+  ],
+  "radius_px_right_up_left_down": [
+   110.4447,
+   107.4992,
+   111.9771,
+   108.7185
+  ],
+  "radius_px": 109.66,
+  "scale_deg": "dial runs clockwise over the top from 225 (zero) to -45 (full), 0 = right, 90 = up",
+  "uv": "gauge_uv: u right, v down, 0..1 over the disc, centre 0.5,0.5; needle from r=0.13 to r=0.80 of the radius"
+ },
+ "lamps_world": [
+  [
+   4.4,
+   19,
+   6.4
+  ],
+  [
+   4.4,
+   11,
+   6.4
+  ],
+  [
+   4.4,
+   6.5,
+   6.4
+  ],
+  [
+   4.4,
+   3.6,
+   6.4
+  ],
+  [
+   4.4,
+   1.5,
+   6.4
+  ],
+  [
+   4.4,
+   -0.7,
+   6.4
+  ]
+ ],
+ "formula": "sum(W*layer) + screen_mask*map(screen_uv) + screen_gloss*Wsky + (1-alpha)*outside; plates are premultiplied",
+ "gain": {
+  "sky": 8.0,
+  "front": 4.0,
+  "lamp": 3.5,
+  "screen": 8.0,
+  "gauge": 1.0
+ },
+ "pack_gain": {
+  "sky": 3.14453125,
+  "front": 3.97265625,
+  "lamp0": 3.9366204738616943,
+  "lamp1": 0.9242430925369263,
+  "lamp2": 0.94287109375,
+  "lamp3": 1.2587890625,
+  "lamp4": 1.1180174350738525,
+  "lamp5": 1.2412109375,
+  "screen": 0.80859375,
+  "gauge": 2.140331745147705,
+  "screen_gloss": 0.026123046875
+ }
+}

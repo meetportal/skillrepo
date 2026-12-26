@@ -1,0 +1,38 @@
+{
+ "title": "Recalculating",
+ "language": "english",
+ "voice_name": "Brian",
+ "from": "71-english-gps-reroute",
+ "lines": [
+  {
+   "text": "Starting route... to the inbox."
+  },
+  {
+   "text": "You have chosen: one domain, full speed."
+  },
+  {
+   "text": "You have arrived. At spam."
+  },
+  {
+   "text": "Your invoices are here too."
+  },
+  {
+   "text": "Recalculating."
+  },
+  {
+   "text": "Take the side road. Separate sending domains."
+  },
+  {
+   "text": "Start slow. Let them warm up."
+  },
+  {
+   "text": "You have arrived. Inbox."
+  },
+  {
+   "text": "Start free at mailinfra.co=mailinfra_dot_co."
+  },
+  {
+   "text": "Only pay when it works."
+  }
+ ]
+}

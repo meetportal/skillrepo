@@ -1,0 +1,38 @@
+{
+ "title": "You chose... today",
+ "language": "english",
+ "voice_name": "Brian",
+ "from": [
+  "137-english-choose-path",
+  "71-english-gps-reroute"
+ ],
+ "lines": [
+  {
+   "text": "Do you send it all today, from your company domain? Or set it up properly?"
+  },
+  {
+   "text": "You chose... today."
+  },
+  {
+   "text": "Every email lands in spam."
+  },
+  {
+   "text": "Then your invoices start landing there too."
+  },
+  {
+   "text": "Let's go back."
+  },
+  {
+   "text": "Separate domains for cold email. A slow warm-up."
+  },
+  {
+   "text": "A little later... a reply."
+  },
+  {
+   "text": "Start free at mailinfra.co"
+  },
+  {
+   "text": "Only pay when it works."
+  }
+ ]
+}

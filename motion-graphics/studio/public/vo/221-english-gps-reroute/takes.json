@@ -1,0 +1,74 @@
+[
+ {
+  "line": 0,
+  "source": "137-english-choose-path",
+  "source_line": 1,
+  "source_start": 3.313,
+  "start": 0.0,
+  "length": 4.784
+ },
+ {
+  "line": 1,
+  "source": "137-english-choose-path",
+  "source_line": 2,
+  "source_start": 8.577,
+  "start": 5.234,
+  "length": 1.794
+ },
+ {
+  "line": 2,
+  "source": "137-english-choose-path",
+  "source_line": 3,
+  "source_start": 10.992,
+  "start": 7.477,
+  "length": 2.044
+ },
+ {
+  "line": 3,
+  "source": "137-english-choose-path",
+  "source_line": 4,
+  "source_start": 13.578,
+  "start": 9.971,
+  "length": 2.319
+ },
+ {
+  "line": 4,
+  "source": "137-english-choose-path",
+  "source_line": 6,
+  "source_start": 18.627,
+  "start": 13.24,
+  "length": 0.937
+ },
+ {
+  "line": 5,
+  "source": "137-english-choose-path",
+  "source_line": 8,
+  "source_start": 22.432,
+  "start": 15.977,
+  "length": 3.81
+ },
+ {
+  "line": 6,
+  "source": "137-english-choose-path",
+  "source_line": 10,
+  "source_start": 30.666,
+  "start": 20.287,
+  "length": 2.18
+ },
+ {
+  "line": 7,
+  "source": "71-english-gps-reroute",
+  "source_line": 12,
+  "source_start": 35.816,
+  "start": 22.918,
+  "length": 2.705
+ },
+ {
+  "line": 8,
+  "source": "71-english-gps-reroute",
+  "source_line": 13,
+  "source_start": 38.679,
+  "start": 25.843,
+  "length": 1.689
+ }
+]
