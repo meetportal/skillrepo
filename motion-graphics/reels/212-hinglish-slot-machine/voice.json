@@ -1,0 +1,135 @@
+{
+ "voice": "Guddu",
+ "cuts": [
+  {
+   "from": "85-hinglish-slot-machine",
+   "words": [
+    0,
+    5
+   ],
+   "in": 0.04,
+   "out": 1.75,
+   "gap": 0.38
+  },
+  {
+   "from": "85-hinglish-slot-machine",
+   "words": [
+    6,
+    13
+   ],
+   "in": 2.25,
+   "out": 5.34,
+   "gap": 0.5
+  },
+  {
+   "from": "85-hinglish-slot-machine",
+   "words": [
+    14,
+    14
+   ],
+   "in": 6.17,
+   "out": 6.9,
+   "gap": 0.45
+  },
+  {
+   "from": "85-hinglish-slot-machine",
+   "words": [
+    18,
+    22
+   ],
+   "in": 9.48,
+   "out": 11.72,
+   "gap": 0.5
+  },
+  {
+   "from": "85-hinglish-slot-machine",
+   "words": [
+    23,
+    28
+   ],
+   "in": 12.41,
+   "out": 14.48,
+   "gap": 0.35
+  },
+  {
+   "from": "85-hinglish-slot-machine",
+   "words": [
+    29,
+    34
+   ],
+   "in": 14.96,
+   "out": 16.52,
+   "gap": 0.45
+  },
+  {
+   "from": "85-hinglish-slot-machine",
+   "words": [
+    36,
+    37
+   ],
+   "in": 17.45,
+   "out": 18.4,
+   "gap": 0.38
+  },
+  {
+   "from": "85-hinglish-slot-machine",
+   "words": [
+    38,
+    40
+   ],
+   "in": 18.77,
+   "out": 19.92,
+   "gap": 0.42
+  },
+  {
+   "from": "85-hinglish-slot-machine",
+   "words": [
+    41,
+    42
+   ],
+   "in": 20.35,
+   "out": 21.22,
+   "gap": 0.45
+  },
+  {
+   "from": "85-hinglish-slot-machine",
+   "words": [
+    43,
+    46
+   ],
+   "in": 21.88,
+   "out": 23.95,
+   "gap": 0.5
+  },
+  {
+   "from": "85-hinglish-slot-machine",
+   "words": [
+    50,
+    53
+   ],
+   "in": 25.47,
+   "out": 27.25,
+   "gap": 0.45
+  },
+  {
+   "from": "85-hinglish-slot-machine",
+   "words": [
+    54,
+    56
+   ],
+   "in": 27.81,
+   "out": 29.24,
+   "gap": 0.38
+  },
+  {
+   "from": "85-hinglish-slot-machine",
+   "words": [
+    57,
+    65
+   ],
+   "in": 29.6,
+   "out": 32.8,
+   "gap": 0
+  }
+ ]
+}
