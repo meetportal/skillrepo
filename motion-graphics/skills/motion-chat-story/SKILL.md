@@ -5,7 +5,7 @@ description: Film typed messages between people as a real little drama (1080x192
 
 # motion-chat-story
 
-> **Build to `motion-build`.** Safe zones, words and the ending come from there: no digits, no end card, the brand is Mailinfra, no Poppins or Lora, no emoji. This skill has no music; the room and the things in it are the sound.
+> **Build to `motion-build`.** Safe zones, words and the ending come from there: no digits, no end card, the brand is Mailinfra, no Poppins or Lora, no emoji. Words stay inside x 70 to 1010, y 270 to 1300. This skill has no music; the room and the things in it are the sound.
 
 You film people who are not in the picture. Their phones, their rooms and what their messages do to the table are the actors. Decide first: who wants what, who does not answer, and which ONE message becomes a thing.
 
@@ -68,6 +68,8 @@ tools/chat.sh film 210-english-my-chat       # out/chat/<id>/raw.mp4
 tools/chat.sh finish 210-english-my-chat my-name
 ```
 
+`sheet` and `stills` take frame numbers (30 a second), `ui` takes seconds. After `look` a run has only every 15th frame, so ask for its first frame plus multiples of 15. In a test shorter than 20 s the `!!` lines about length, number of shots and the 25 percent always remain.
+
 Voice first (`motion-voice`): `studio/public/vo/<id>/vo.wav` and `words.json`. Then plan and `check`, `look` at everything, fix, and only then full plates. Changing `chat_props.py`, `place.py`, a phone's place or a cast entry makes the plates of that room new. In a remote session run plates and film detached and wait in the same turn.
 
 Times on four cores without a graphics card: `look` of a whole film 6 minutes; full plates: a still 60 s, one key of a path 40 s (3 s of flight = 24 keys, 17 minutes), a run 8 to 20 s a frame; developing 1 to 2 s a frame, a fast flight up to 17 s. The reference film, 28.6 s with 15 shots and 290 traced frames: plates 100 minutes, developing 17, finish 6. Changes to words, chat timing or grade: only the parts they are in, `film <id> 3,4`.
@@ -87,7 +89,7 @@ Times are seconds in the film, or `{"word": i, "end": true, "plus": s}`, `{"line
 | text (default) | `text`, `size` `xs s m l xl xxl` or a number (390 is the screen's width; 88 fills it with nine letters), `accent` `red green yellow blue white black teal violet orange ghost`, `name: true`, `align: "center"`, `y` a fixed place, `until`, `strike` |
 | typing | `from`, `secs`: the dots |
 | typed | `text`, `secs` in the composer, uneven like a person; `script: [[0, "Hey"], [0.5, "He"], [0.8, "Hello"]]` for words taken back |
-| read | `by: [...]`, `text`: faces that have seen it |
+| read | `by: [...]`, `text`, `r` their size (20 if it matters): faces that have seen it |
 | photo | an envelope, `seal` colour, `brackets` colour for a scan, `label` words under it |
 | system, missed, tint | a grey line, a missed call, the whole screen in a colour |
 
@@ -97,9 +99,9 @@ Lines set with `\n` stay as they are and shrink to fit. Give big messages `\n` y
 
 `cast`: name -> `{"room", "prop", "at", "rot", "scale", "from", "until"}`. Props: `slab` (`size [w, h, d]`, `text`, `accent` or `bg` and `ink`, `fill` height of the letters), `envelope` (`big`, `seal`, `paper`; `count, cols, gap` makes a crowd), `gate`, `vault`, `drum` (ring, door, lit room behind, all with radius `r`), `guard`, `model` (any Poly Haven object, `size`). Own ones in `place.py`: `def prop_<kind>(S, a)` returns an object.
 
-`acts`: `{"who", "at": the moment it ARRIVES, "secs", "how", "to" or "by", "rot", "scale", "arc"}`; `how` `fly slide drop slam swing push hop physics`. A slab lies on its back with the text up; `"rot": [90, 0, 0]` stands it facing the viewer, and then `at` is the middle of its back. `hop` walks (`steps`, `high`). `physics` throws (`push` m/s, `spin`, `slow`), falls on table, phones and other actors, and is pushed by doors that move. `tracks` turn the guard's `head` and the vault's `wheel`.
+`acts`: `{"who", "at": the moment it ARRIVES, "secs", "how", "to" or "by", "rot", "scale", "arc"}`; `how` `fly slide drop slam swing push hop physics`. A slab lies on its back with the text up; `"rot": [90, 0, 0]` stands it facing the viewer, and then `at` is the middle of its back, so z = half its height when it stands on the table. `hop` walks (`steps`, `high`). `wob` is the rattle after landing (0 none), `lag` the seconds between members of a crowd. `physics` throws (`push` m/s, `spin`, `slow`), falls on table, phones and other actors, and is pushed by doors that move. `tracks` turn the guard's `head` and the vault's `wheel`.
 
-To let something climb out of a phone: start it below the glass (z about -0.03, over the screen), first act straight up to z 0.012 in 0.28 s with `"mute": true`, second act flying to its place. It must fit inside the glass (62 x 135 mm) or start with a `scale`.
+To let something climb out of a phone: start it below the glass (z about -0.03, over the screen), first act straight up to z 0.012 in 0.28 s with `"mute": true`, second act flying to its place. It must fit inside the glass (62 x 135 mm) or start with a `scale`. A long word lies along the phone: start with `"rot": [0, 0, 90]`; seven letters want a slab of 160 x 46 mm that starts at scale 0.78.
 
 Follow every way with your eyes: two things that cross at the same height at the same time go through each other. Let one wait or come from the side.
 
@@ -115,13 +117,15 @@ Own room: `def office(S)` in `place.py` with `S.box, S.cyl, S.ball, S.scan` (Pol
 
 | Shot | Start from |
 |---|---|
-| macro | ui [190, 560], az 14, el 40, dist 0.17, fov 27, fstop 16, roll -4, shift [0, -190], move in 0.10 |
+| macro | ui [190, 560], az 14, el 40, dist 0.17, fov 27, fstop 16, roll -4, shift [0, -190], move in 0.10. Look at the left edge: `shift` x or a smaller `move` keeps dots and letters whole |
 | from above | az 0, el 82, dist 0.20, fov 25, shift [0, -230] |
-| things come out | at [0, 0.06, 0.05], from [0.045, -0.40, 0.30], fov 20, fstop 8, run |
+| things come out | at [0, 0.06, 0.05], from [0.045, -0.40, 0.30], fov 20, fstop 9, `focus` on the landing place, run. Phone and landing place must both fit: lower the y of `at` until they do |
 | hero from below | at the thing, camera under its middle, fov 25, fstop 6, run |
 | from inside | camera behind the door looking out, fov 62, fstop 9 |
 
-`path`: places with `k` 0 to 1; the camera flows through them. `shots`: `{"view", "from", "move": {"in", "x", "y", "roll"}, "kick": [{"at", "size"}], "key": the word that counts, "free": true` for a shot without words`}`. No view above 25 percent of the film, neighbours differ in distance by a factor of two or by 25 degrees.
+`focus` is a point like `at` (default: `at`). The depth of field of the letters is drawn later, so `fstop` may be raised after the plates to sharpen words.
+
+`path`: places with `k` 0 to 1; the camera flows through them. A word on a phone it only passes will be blurred and cut: let each phone show a whole picture in one colour and end where all can be read. `shots`: `{"view", "from", "move": {"in", "x", "y", "roll"}, "kick": [{"at", "size"}], "key": the word that counts, "free": true` for a shot without words`}`; `arrive` the time a path ends, `ease` `soft inout linear in out`, `hand` 0 to 2 how alive the camera is. No view above 25 percent of the film, neighbours differ in distance by a factor of two or by 25 degrees.
 
 ### sound
 
