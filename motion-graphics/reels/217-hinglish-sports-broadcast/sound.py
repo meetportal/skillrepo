@@ -17,7 +17,7 @@ a(9.62, "groan", secs=2.0, size=1.0, gain=3, near=-6); a(9.74, "flutter", secs=1
 a(10.92, "low", gain=-3, size=.8, speed=.8); a(10.95, "flutter", secs=2.1, gain=2, speed=.6); a(11.94, "pen", secs=.48, gain=6); a(12.5, "string", secs=.5, gain=2, env=[[0, .9], [.5, .6]])
 a(13.10, "wipe", secs=.9, gain=2); a(13.2, "lift", secs=1.5, gain=0); a(13.2, "murmur", secs=6, gain=-5)
 for k in range(6): a(13.3 + .23 * k, "led", gain=0, pan=(-.5, 0, .5)[k % 3], speed=.6)
-for i, t in enumerate((14.74, 15.04, 15.34)): a(t, "pen", secs=.32, gain=6, pan=(-.4, 0, .5)[i])
+for i, t in enumerate((14.74, 15.04, 15.62)): a(t, "pen", secs=.32, gain=6, pan=(-.4, 0, .5)[i])
 a(14.7, "flutter", secs=2.6, gain=0, speed=.8)
 for i, t in enumerate((17.56, 17.92, 18.24)): a(t - .2, "flutter", secs=.5, gain=5, pan=(-.6, 0, .6)[i], speed=1 + .12 * i); a(t - .08, "pen", secs=.25, gain=3)
 a(19.16, "pen", secs=.55, gain=5, pan=.1); a(19.0, "hush", secs=.9, gain=-6, size=.7)

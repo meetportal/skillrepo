@@ -82,7 +82,6 @@ def behind(cv, s, t):
     n = s.name
     if n == "train": pass
     if n == "ustaad": big(cv, t, "USTAAD", 320, 270, 13.80, 19, SAFFRON)
-    if n == "three": big(cv, t, "APNA", 300, 190, 15.56, 19, SAFFRON); big(cv, t, "DOMAIN", 530, 190, 16.28, 19)
     if n == "upar":
         y0 = [1435, 1180, 925]
         for i, on in enumerate((17.56, 17.92, 18.24)):
@@ -116,8 +115,9 @@ def front(cv, s, t):
     if n == "name": big(cv, t, "YEH USTAADI", 310, 160, 21.70, 30, SAFFRON)
     if n == "train": q = dict(x=505, slide=-1, maxw=500); big(cv, t, "POORI", 320, 190, 5.71, 6.80, **q); big(cv, t, "LIST", 535, 205, 6.02, 6.80, **q); big(cv, t, "EK HI", 320, 200, 6.80, 9, SAFFRON, **q); big(cv, t, "DOMAIN", 550, 200, 7.24, 9, **q)
     if n == "three":
+        big(cv, t, "APNA", 292, 172, 15.56, 19, SAFFRON); big(cv, t, "DOMAIN", 492, 178, 16.28, 19)
         c, P = marks(s, t)
-        for i, on in enumerate((14.74, 15.04, 15.34)): p = P(s.place(i, t)); stroke(cv, ring(p, 196, 206, .2 + i), TELE, 9, ease(t, on, on + .34, 1.5))
+        for i, on in enumerate((14.74, 15.04, 15.62)): p = P(s.place(i, t)); stroke(cv, ring(p, 196, 206, .2 + i), TELE, 9, ease(t, on, on + .34, 1.5))
     if n == "reply":
         big(cv, t, "AUR YEH...", 330, 190, 18.93, 19.84); big(cv, t, "AA GAYA!", 298, 108, 20.58, 30, (140, 250, 175))
         c, P = marks(s, t); u = ease(t, 19.16, 19.55, 1.4); v = 1 - ease(t, 19.72, 19.86)
