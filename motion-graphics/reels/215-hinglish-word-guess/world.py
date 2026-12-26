@@ -241,6 +241,9 @@ def place():
     face = sbox(-8.5, 0, 8.5, H).difference(sbox(-W2, MZ-.05, W2, top+.05)).difference(sbox(-W2, top+.3, W2, top+1.66))
     for x in (-5.3, 5.3): face = face.difference(affinity.translate(cusped(1.7, 3.1, 1.7), x, .75)).difference(affinity.translate(cusped(1.3, 2.3, 1.3), x, 5.1))
     s.slab(face, 0, .7, 'wall', bev=.03); s.box((0, .95, H/2), (17, .3, H), 'dark')
+    s.box((0, .62, MZ+2*PZ), (5*PX+.4, .3, 4*PZ+.3), 'pit')                      # the back of the empty niches
+    for c in range(6): s.box(((c-2.5)*PX, .3, MZ+2*PZ), (.045, .42, 4*PZ+.1), 'carved', .008)
+    for q in range(5): s.box((0, .3, MZ+q*PZ), (5*PX+.1, .42, .045), 'carved', .008)
     # frame of the mural: three mouldings and a row of small blocks
     op = sbox(-W2, MZ-.05, W2, top+.05)
     for a, b, y in ((.0, .13, -.14), (.13, .2, -.07), (.2, .34, -.2)): s.slab(op.buffer(b, join_style=2).difference(op.buffer(a, join_style=2)), y, .02, 'carved', bev=.018)
@@ -292,8 +295,17 @@ def place():
     # court of the daily rail
     s = M(); C = -40; s.box((C, 0, -.3), (16, 16, .6), 'floor', .02)
     for z in (-1.02, 1.02): s.box((C, z, .06), (6.4, .16, .12), 'carved', .02)
-    s.box((C, 2.05, .02), (12, .9, .06), 'brass', .01)
+    s.box((C, 2.05, .02), (12, .9, .06), 'turq', .01)
     for y in (1.52, 2.58): s.box((C, y, .08), (12, .12, .16), 'carved', .02)
+    for y in (1.40, 2.70): s.box((C+1.05, y, .5), (.3, .2, 1.0), 'brass', .03); s.lathe([(0, 0), (.13, .02), (.16, .1), (.1, .2), (0, .26)], (C+1.05, y, 1.0), 'brass', 20)
+    s.box((C, 4.7, 2.0), (16, .5, 4), 'wall', .03)
+    for i in range(8): q = M(); q.slab(cusped(1.25, 2.3, 1.2).buffer(.12, join_style=2), -.08, .02, 'carved', bev=.02); q.slab(cusped(1.25, 2.3, 1.2), -.1, .0, 'dark'); s.put(q, T(C-6+i*1.72, 4.45, .1))
+    for i, (x, y, k) in enumerate(((-2.75, 3.55, 1.0), (-2.05, 3.85, .7), (2.5, 3.6, 1.15), (3.3, 3.3, .75), (-3.3, -1.9, .9), (3.35, -2.1, 1.1))):
+        s.lathe([(0, 0), (.2, 0), (.24, .04), (.38, .22), (.4, .36), (.3, .52), (.17, .58), (.16, .66), (.25, .72), (.23, .73), (.13, .67), (.13, .55), (0, .5)], (C+x, y, 0), 'brass' if i % 2 == 0 else 'clay', 40, (k, k, k))
+    # an arcade out of the picture that throws its shadow over the floor
+    ar = sbox(-9, 0, 9, 5.2)
+    for i in range(7): ar = ar.difference(affinity.translate(cusped(1.9, 4.0, 2.2), (i-3)*2.4, 0))
+    q = M(); q.slab(ar, -.2, .2, 'wall'); s.put(q, T(C-7.6, -4.6, 0, rz=-58))
     O['court'] = s
     return O
 
@@ -328,7 +340,7 @@ def build():
     for i, ch in enumerate('START'): mv[f'o1{i}'] = letter(ch, 'gold', 'ink', rim='ivory')
     mv['o2'] = words([('mailinfra.co', .62, 0)], 'cobalt', 'ivory', LW-.05, TH, rim='gold')
     mv['o3'] = words([('PAISE TAB,', .36, .2), ('JAB KAAM KARE', .36, -.22)], 'ivory', 'ink', LW-.05, TH, rim='cobalt')
-    o = M(); o.box((0, 0, 0), (.16, 1.1, .34), 'brass', .02); mv['bar'] = o
+    o = M(); o.box((0, 0, 0), (.2, 1.16, .3), 'brass', .03); o.box((0, 0, 0), (.21, 1.0, .1), 'red', .01); mv['bar'] = o
     for i in range(7):
         o = M(); o.box((0, 0, 0), (.98, .12, .7), 'ivory', .02); o.slab(Polygon([(-.46,.32),(0,-.06),(.46,.32),(.46,.24),(0,-.14),(-.46,.24)]), -.085, 0, 'cobalt', bev=.006); mv[f'e{i}'] = o
     for i, (x, y, z, g) in enumerate(lamps_at()):
