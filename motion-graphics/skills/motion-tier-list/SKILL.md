@@ -70,7 +70,7 @@ tools/tier.sh film 300-english-my-ranking     # everything missing, then out/tie
 tools/tier.sh finish 300-english-my-ranking my-name # sound, two copies, loudness, qa, flashes
 ```
 
-Voice first: `studio/public/vo/<id>/vo.wav` and `words.json` (`motion-voice`). In a remote session run `draft` and `film` detached (`setsid nohup ... &`) and wait in the same turn. Order: plan, `check`, `look` at every shot, `draft`, full stills of hook, fall, crush, S and offer, `film`. `check` needs one `look` before it can measure words. Times: see `ENGINE-READY.md`.
+Voice first: `studio/public/vo/<id>/vo.wav` and `words.json` (`motion-voice`). In a remote session run `draft` and `film` detached (`setsid nohup ... &`) and wait in the same turn. Order: plan, `check`, `look` at every shot, `draft`, full stills of hook, fall, crush, S and offer, `film`. `check` judges films from 20 s on by all rules: 24 to 29 s, 8 shots, 6 framings that differ, no view over 25 percent, traced frames at most 150, words of the offer inside x 70 to 1010 and y 270 to 1300, no digits, offer complete for 1.2 s; shorter ones are taken as test scenes. It needs one `look` before it can measure words, and it does not know the words on your own kinds: look at them. Times: see `ENGINE-READY.md`.
 
 ## film.json
 
@@ -82,7 +82,7 @@ Metres: x right, y away from the camera, z up. Floor of F is z 0, each tier 0.6 
 
 `machine`: `paint`, `trim`, `letters` `{"S": [r,g,b]}`, `sign` two faces (`|` = new line), `tag` words on the edge of the lift, `heat` the bay with glowing bars (or `""`), `dial` `{"text", "at": [x, z], "r"}`. Colours: `blue mint yellow coral cream red green petrol ink white grey beige brass gold orange violet teal steel black` or linear `[r,g,b]`.
 
-`place`: `{"base": "brick-hall"}` or your own `reels/<id>/place.py`:
+`place`: `{"base": "brick-hall"}`. If `reels/<id>/place.py` exists it is used instead, whatever `base` says:
 
 ```python
 import tier_machine as tm, tier_parts as tp
@@ -106,7 +106,20 @@ Give it `key`, `fill` and `sky` lamps, a floor, a wall two to four metres behind
 | `letter` | `text`, `ink`, thin envelope |
 | `crate` | `text` |
 
-All take `size`: `mailbox` `[width, depth, height]`, all others `[width, height, depth]`. Own kinds: `reels/<id>/items.py`, `def trophy(name, spec)` returns one object (an empty with children is fine) with its foot at the origin (say how tall it is with `"height"` in the item); `tier_parts` has `box cyl letters panel print_image mat emit`.
+All take `size`: `mailbox` `[width, depth, height]`, all others `[width, height, depth]`. Own kinds: `reels/<id>/items.py`, `def trophy(name, spec)` returns one object (an empty with children is fine) with its foot at the origin (say how tall it is with `"height"` in the item); parts from `tier_parts`:
+
+```python
+import tier_parts as tp
+def clock(name, spec):                                   # size 0.36 wide and high; put "height": 0.36 into the item
+    e = tp.empty(name)
+    tp.cyl(name + ".case", 0.18, 0.12, tp.mat("red", "coral", 0.35, coat=0.4), at=(0, 0, 0.18), axis="y", parent=e)
+    im = tp.print_image(name, ["TOO", "LATE"], (0.24, 0.16), "white", "ink")          # lines, size in metres, paper, ink
+    tp.panel(name + ".face", (0.24, 0.16), im, at=(0, -0.062, 0.18), parent=e)       # looks to the camera
+    tp.box(name + ".foot", (0.20, 0.10, 0.03), tp.mat("steel", "steel", 0.4, 1.0), at=(0, 0, 0.015), parent=e)
+    return e
+```
+
+`at` is the middle of a part, `rotation_euler` is in radians as always in Blender, angles in `film.json` are in degrees. Small words are printed (`print_image` and `panel`), solid `letters` need 15 cm or more. Make things as big as the bay allows, 0.4 to 0.6 wide;
 
 One or two short words per thing. A word fills the width: MONDAY on 0.46 m is 120 px high at `across` 0.9.
 
@@ -119,8 +132,8 @@ One or two short words per thing. A word fills the width: MONDAY on 0.46 m is 12
 | `set` | `open: "SAB"`, `shut: "C"`, `at` | doors changed unseen, on a cut |
 | `open`, `shut` | `tiers`, `at`, `step` | seen and heard |
 | `tremble` | `tier items at secs amount`, `grow: false` strong at once | a door that hardly holds |
-| `drop` | `item to`, `land` or `start`, `g` (5 to 8), `spin [x,y,z]`, `turn`, `rock`, `close: false` doors stay open, `rest [x,y,z,rx,ry,rz]` another end | opens every door on its way |
-| `crush` | `item at secs share up lift` | `at` = steel meets steel; `up` = the ram goes back |
+| `drop` | `item to`, `land` or `start`, `g` (5 to 8), `spin [x,y,z]`, `turn`, `rock`, `close: false` doors stay open, `rest [x,y,z,rx,ry,rz]` (metres, degrees; rx -90 lies on its back) another end | opens every door on its way |
+| `crush` | `item at secs share up lift` | one item; send others out of the pit with `rest` or hide them on the cut. `at` = steel meets steel; `up` = the ram goes back |
 | `burst` | `at n words power seed pos` | letters fly out and stay lying |
 | `flutter` | `item land secs rest` | one sheet comes down like a leaf |
 | `rise` | `items {name: dx or [dx,dy,turn]}`, `from`, `to`, `land`, `start` or `secs` | the lift |
@@ -148,12 +161,13 @@ Shot: `from`, `view`, `push` (0.03 to 0.05), `side` (metres, up to 0.06), `hand`
 
 | Picture | Start from |
 |---|---|
-| a thing on the top door | at [0.22, 2.9], across 0.95, az ±18, el 2 |
+| a thing on the top door | at [0.22, 2.86], across 0.9, az ±18, el 2 |
 | tier with its letter | at [-0.05, tier + 0.15], across 1.35, az ±24 |
 | under the doors | at [0.26, 0.3, 2.62], across 1.1, el -66, lens 22 |
 | into the shaft | at [0.16, 0.22, 3.0], across 1.1, az 24, el 36, lens 28 |
 | fall | see `fall` in the starter, 1 to 1.3 s |
-| pit | at [0, 0.2], across 1.4, az -26, el 13 |
+| pit | at [0, 0.2], across 1.4, az -26, el 13; the lower third stays floor until letters lie there (`burst`) |
+| a loss on the floor, wreck behind | at [0.15, -0.14, -0.24], across 0.8, az -14, el 9, a `flutter` letter leaning at the plinth, rest [0.12, -0.17, -0.315, -19, 0, -5] |
 | gauge | at [1.05, 2.95], across 0.6 to 0.75, lens 55 |
 | offer, three bays | at [0, 1.81], across 1.8, az 0, shutters on A, B, C |
 

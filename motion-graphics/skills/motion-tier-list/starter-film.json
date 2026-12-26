@@ -24,11 +24,11 @@
   {"at": 7.4, "set": {"S": 1.4}, "secs": 0.7, "how": "flare", "peak": 1.7},
   {"at": 8.0, "set": {"sign0": 0}, "secs": 0.2}, {"at": 8.3, "set": {"sign1": 1.2}, "secs": 0.4}],
  "views": {
-  "hook": {"at": [0.2, 2.92], "across": 1.05, "az": 18, "el": 2, "lens": 45, "f": 3},
+  "hook": {"at": [0.22, 2.85], "across": 0.90, "az": 18, "el": 2, "lens": 45, "f": 3},
   "fall": {"path": [{"at": [0.0, 0.1], "across": 1.5, "az": -18, "el": 2}, {"at": [0, 0.3], "across": 1.7, "az": 6, "el": 8}], "ease": "in", "lens": 32, "follow": {"item": "rush", "lag": 0.035}},
   "pit":  {"at": [0.0, 0.2], "across": 1.4, "az": -26, "el": 12, "lens": 35},
   "up":   {"at": [0.0, 2.75], "across": 1.4, "az": 15, "el": 1, "lens": 38},
-  "end":  {"at": [0.0, 3.1], "across": 1.95, "az": -8, "el": -5, "lens": 34}},
+  "end":  {"at": [0.08, 3.1], "across": 2.25, "az": -8, "el": -5, "lens": 34}},
  "shots": [
   {"from": 0, "view": "hook", "push": 0.05, "side": 0.05},
   {"from": 2.1, "view": "fall", "trace": true},

@@ -35,7 +35,7 @@ voice) "$PY" tools/tier_voice.py "$id" ;;
 moments) "$PY" tools/tier_core.py "$id" ;;
 check) "$PY" tools/tier_check.py "$id" ;;
 look)
-  f="$(frames "$3")"; lock
+  f="$(frames "$3")"
   "$PY" tools/tier_render.py "$id" --size 360 --frames "$f" 2>&1 | quiet
   rm -rf "out/tier/$id/look"
   "$PY" tools/tier_develop.py "$id" --size 360 --stills "$f" --out "out/tier/$id/look"
@@ -48,7 +48,7 @@ draft)
   ffmpeg -y -v error -i "out/tier/$id/raw270.mp4" -i "out/tier/$id/mix.wav" -map 0:v -map 1:a -vf scale=540:960:flags=lanczos -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a aac -b:a 160k -shortest "out/tier/$id/draft.mp4"
   echo "out/tier/$id/draft.mp4" ;;
 stills)
-  f="$(frames "$3")"; lock
+  f="$(frames "$3")"
   "$PY" tools/tier_render.py "$id" --frames "$f" 2>&1 | quiet
   "$PY" tools/tier_develop.py "$id" --stills "$f" ;;
 film)

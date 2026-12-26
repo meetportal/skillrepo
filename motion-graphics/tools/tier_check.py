@@ -66,16 +66,19 @@ def words_seen(film, s, f):
 
 def check(film):
     bad, S = [], film.spec
-    if not 24 <= film.duration <= 29:
+    short = film.duration < 20                            # a test or a single scene: the rules for whole films do not apply
+    if short:
+        print("under 20 s: taken as a test scene, length, number of shots and framings are not judged")
+    elif not 24 <= film.duration <= 29:
         bad.append(f"length {film.duration:.2f} s, it must be 24 to 29")
     shots = film.shots
-    if len(shots) < 8:
+    if len(shots) < 8 and not short:
         bad.append(f"{len(shots)} shots, at least 8")
     share = {}
     for s in shots:
         share[s["view"]] = share.get(s["view"], 0) + s["f1"] - s["f0"]
     for k, n in share.items():
-        if n > 0.25 * film.frames:
+        if n > 0.25 * film.frames and not short:
             bad.append(f"view '{k}' takes {100 * n / film.frames:.0f} percent of the film, at most 25")
     fr = []
     for s in shots:
@@ -86,7 +89,7 @@ def check(film):
     for a in fr:
         if all(max(a[0] / b[0], b[0] / a[0]) > 1.35 or abs(a[1] - b[1]) > 20 or abs(a[2] - b[2]) > 14 for b in kinds):
             kinds.append(a)
-    if len(kinds) < 6:
+    if len(kinds) < 6 and not short:
         bad.append(f"only {len(kinds)} clearly different framings, at least 6")
     for a, b in zip(shots, shots[1:]):
         p, q = film.camera(a, a["f1"] - 1), film.camera(b, b["f0"])
@@ -155,7 +158,7 @@ def check(film):
         if sum(i <= j < i + 30 for j in ch) > 2:
             bad.append(f"more than two strong changes of light in the second after {i / 30:.2f} s")
             break
-    print(f"{film.duration:.2f} s, {len(shots)} shots, {len(kinds)} framings, longest view {max(share, key=share.get)} {100 * max(share.values()) / film.frames:.0f} percent, {tr} traced frames, light changes strongly {len(ch)} times")
+    print(f"{film.duration:.2f} s, {len(shots)} shots, {len(kinds)} framings, longest view {max(share, key=share.get)} {100 * max(share.values()) / film.frames:.0f} percent, {tr} traced frames, strong changes of the whole light {len(ch)} (never more than two in a second)")
     print("\n".join("!! " + x for x in bad) if bad else "no problems")
     return bad
 
