@@ -61,6 +61,8 @@ tools/xray.sh film 218-hinglish-my-scan      # frames (resumable) and raw.mp4
 tools/xray.sh finish 218-hinglish-my-scan my-name
 ```
 
+`check` wants 24 to 29 s, 8 shots, 6 framings, no shot over a quarter of the film, words inside x 70 to 1010 and y 270 to 1300 for at least 0.55 s; in a short test ignore length and counts. `stills` go to `out/xray/<id>/stills`; `--jobs 1` when something else renders.
+
 Voice first (`motion-voice`): `studio/public/vo/<id>/vo.wav` and `words.json`. Then `film.py` with x-ray shots only, small stills until the pictures tell the story without sound, then `look` at the real ones, then trace. `trace` and `film` skip what exists: after a change delete the frames of that shot (`out/xray/<id>/frames`, and `trace/<shot>` if the real picture changed). In a remote session run long steps detached and wait in the same turn.
 
 Times on four cores, full size: x-ray 1 s a frame; traced frame 25 to 33 s; good plate 60 to 100 s; a depth frame 3 to 6 s. A film with 11 s of real shots takes 60 to 75 minutes to trace once and 12 minutes to develop as often as you like.
@@ -83,7 +85,7 @@ Times on four cores, full size: x-ray 1 s a frame; traced frame 25 to 33 s; good
 | `s.light(t, secs, key=, house=, window=, tunnel=, alarm=, clear=, monitor=)` | lamps of the hall, level or `[r, g, b]` |
 | `f.shot(name, at, kind, scene, camera, ...)` | see below |
 | `f.cam(eye, look, fov, roll)`, `f.path([(u, eye, look, fov, roll), ...], how=)` | fov across the picture; `cam_to=t` ends the flight before the cut |
-| `f.key(text, at, until, thing)` | every word to read, for `check` |
+| `f.key(text, at, until, thing)` | every word to read, for `check`; instead of the thing `box=(x0, y0, x1, y1)` in pixels |
 | `f.event(kind, at, secs, gain)`, `f.room(t, level, "hall" or "tunnel" or "inside")`, `f.kick(t, amp)` | sound; echo; a blow to the camera |
 | `f.feed(scene, "monitor", inside, cam, cam_from=, cam_to=)` | live x-ray on a screen of the place |
 
@@ -91,7 +93,7 @@ Times on four cores, full size: x-ray 1 s a frame; traced frame 25 to 33 s; good
 
 | kind | keys | cost |
 |---|---|---|
-| `xray` | `mood` `positive` `negative` or `[(t, 0), (t + 0.3, 1)]`: the picture inverts behind a running bar. `scan=[(t, x), ...]` builds it up. `paper`, `power`, `glow` | cheap |
+| `xray` | `mood` `positive` `negative` or `[(t, 0), (t + 0.3, 1)]`: the picture inverts behind a running bar. `scan=[(t, x), (t, x, "linear")]` builds it up: x is the bar in metres of the world, start and end outside the thing. `paper`, `power`, `glow` | cheap |
 | `split` | real on one side of the bar, scanner on the other, same camera. `still=True`, `inside=[case]`, `scan`, `keep=-1` (scanned side is left). `ghost=True`: only the case turns to glass | one plate |
 | `trace` | filmed. `aperture` in mm, `focus`. `still`, `crop=[things]`, `plates=9` save time | dear |
 
@@ -109,11 +111,11 @@ Times on four cores, full size: x-ray 1 s a frame; traced frame 25 to 33 s; good
 
 ### The scrap that becomes a word
 
-`shards` saws a word and moves each piece along the line of sight of `eye` (nearer and smaller, or farther and larger). Add piece by piece with `one=i`, shift each by some centimetres, let them slide home while the camera arrives at exactly that `eye`. `len(text) * pieces / 2` pieces; `spread` 0.8 to 1.2. After that only zoom or roll: a camera that leaves `eye` breaks the word.
+`shards` saws a word and moves each piece along the line of sight of `eye` (nearer and smaller, or farther and larger). `s.add("shards", text=, height=, width=, eye=, base=, pieces=6, spread=(0.8, 1.17), one=i, at=shift)`: `base` is the place of the word, `eye` the camera, both in the space of the prop. Add piece by piece with `one=i`, shift each by some centimetres, let them slide home while the camera arrives at exactly that `eye`. `len(text) * pieces / 2` pieces; `spread` 0.8 to 1.2. After that only zoom or roll: a camera that leaves `eye` breaks the word.
 
 ## Props
 
-`suitcase` (size, `color`, `ribs`, `handle`) · `word` (`height` of a capital, `width` squeezes, `depth`, `look` for a real sign: `("emit", rgb, strength)`) · `shards` · `envelope` (`open`, `lines`) · `invoice` · `tag` · `lock` · `keys` · `clock` · `bulb` · `bottle` · `gear` · `spring` · `coil` · `cable` · `roller` · `box` · `ball` · `model` (any Poly Haven model as thin skins: `setup model:rubber_duck_toy`).
+`suitcase` (`w h d color ribs handle`) · `word` (`height` of a capital, `width` the most metres it may be wide, `depth`, `look` for a real sign: `("emit", rgb, strength)`) · `shards` · `envelope` (`open`, `lines`) · `invoice` · `tag` · `lock` · `keys` · `clock` · `bulb` · `bottle` · `gear` (`r teeth d`) · `spring` (`r wire length turns`) · `coil` · `cable` (`points r`) · `roller` · `box` (`w h d r`, `skin` or `solid`, `look`) · `ball` (`r solid look`) · `model` (any Poly Haven model as thin skins: `setup model:rubber_duck_toy`).
 
 Own props: `reels/<id>/props.py`
 
@@ -122,6 +124,8 @@ def battery(P, r=0.012, h=0.05):
     P.add(P.disc((0, 0, h / 2), r, h, edge=0.001), ("paint", (0.02, 0.1, 0.05), 0.3), "metal", skin=0.12)   # thin wall
     P.add(P.disc((0, 0, h * 0.45), r * 0.8, h * 0.8), "steel", "mixed", solid=60)                          # filled: depth per metre
 ```
+
+Use it by name: `s.add("battery", at=...)`. Shapes: `P.box(at, size, r)`, `P.slab(at, w, h, d, r, edge=)` upright with its depth along y, `P.disc(at, r, d, rot=)` and `P.lathe([(r, z), ...], at=, rot=)` round the z axis (`rot=(90, 0, 0)` faces the camera), `P.tube(points, r)`, `P.plate([(x, z), ...], d)`, `P.text(...)`. `at` is the middle of the shape; build the prop upwards from z = 0.
 
 `skin`: darkness of one thin wall, 0.05 paper to 0.4 sheet metal. `solid`: closed body, darkness per metre: 10 water, 50 steel letters, 100 to 300 thin steel parts. Aim at a sum of 1 to 3 along a ray; above 5 everything is black. Kinds: `organic mixed metal alarm good warm`. Real materials: `steel chrome alu brass glass` or `("paint" | "plastic" | "rubber" | "paper" | "cloth" | "emit", colour, roughness)`. Argument names `at rot scale parent name real xray` are taken.
 

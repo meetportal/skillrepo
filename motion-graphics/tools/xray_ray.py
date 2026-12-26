@@ -65,7 +65,10 @@ def _tri(buf, W, H, px, py, iz, nx, ny, nz, sign, skin, ch, w, ch2, w2, k, ox, o
         for x in range(xa + lo, xa + hi + 1):
             if e0 >= 0 and e1 >= 0 and e2 >= 0:
                 l0, l1, l2 = e0 * inv, e1 * inv, e2 * inv
-                z = 1.0 / (l0 * z0 + l1 * z1 + l2 * z2)
+                q = l0 * z0 + l1 * z1 + l2 * z2
+                if q < 1e-9:                                           # a sliver smaller than a sub pixel
+                    q = z0
+                z = 1.0 / q
                 rx = (x + 0.5 - ox) / k
                 L = math.sqrt(1.0 + rx * rx + ry * ry)
                 ok = True
