@@ -102,11 +102,12 @@ def coins_still(spec, shot, f):
     c = coins_at(spec, shot, f / sc.FPS)
     if not c:
         return True
-    if c[0] not in _still:
+    if c[0] not in _still:                                       # frames in which any token moves, against the one before or after
         z = np.load(sc.OUT / spec["id"] / "coins" / f"{c[0]}.npz")["loc"]
         mv = np.abs(np.diff(z, axis=0)).max((1, 2)) > 2e-4
-        _still[c[0]] = int(np.nonzero(mv)[0].max()) + 1 if mv.any() else 0
-    return c[1] >= _still[c[0]]
+        _still[c[0]] = np.concatenate([[False], mv]) | np.concatenate([mv, [False]])
+    m = _still[c[0]]
+    return c[1] >= len(m) or not m[c[1]]
 
 
 # ------------------------------------------------------------------ Blender side

@@ -161,9 +161,9 @@ def still(lay, frames=2):
     p = np.array(lay); q = np.concatenate([p[:, :3], quat(p[:, 3])], 1); return np.repeat(q[None], frames, 0)
 
 
-def drop(n0, times, secs, sway=0.):
+def drop(n0, times, secs, sway=0., lay=None):
     """tokens fall on the tall stack one by one and rattle to rest; the stack leans a little more with each. 30 frames per second"""
-    lay = np.array(layouts()["fall"]); F = int(secs*30)+1; A = np.repeat(still(lay)[:1], F, 0); rng = np.random.default_rng(2); hits = []
+    lay = np.array(layouts()["fall"] if lay is None else lay); F = int(secs*30)+1; A = np.repeat(still(lay)[:1], F, 0); rng = np.random.default_rng(2); hits = []
     for i in range(len(lay)):
         t0 = -1 if i < n0 else times[i-n0] if i-n0 < len(times) else 99
         for f in range(F):
@@ -200,6 +200,9 @@ def main():
         if c["kind"] != "own": continue
         hits = None; w = c["what"]; n = int(c["secs"]*30)+1; t = np.arange(n)/30
         if w == "drop": A, hits = drop(c["from_n"], np.cumsum([c["first"]]+c["gaps"]).tolist(), c["secs"], c.get("sway", 0))
+        elif w == "tip":                                             # the last picture lives: tokens drop on the safe stack
+            b = layouts()["build"]; x, y, z, _ = b[33]; b = b+[(x+.0008, y, z+T, 1.), (x, y+.0006, z+2*T, 2.)]
+            A, hits = drop(len(b)-2, c["times"], c["secs"], 0, b)
         elif w == "tower": A = still(layouts()["fall"][:c["n"]])
         elif w == "home": A = still(layouts()["build"])
         else:

@@ -29,7 +29,8 @@
    {"at": 7.3333, "text": "", "style": {"glass": "#f3c46a", "ink": "#7a0d18"}},
    {"at": 12.45, "text": "", "style": {"glass": "#fbe9c0", "ink": "#1b5f52"}},
    {"at": {"word": 34, "plus": -0.08}, "text": "SENDING\nDOMAINS", "style": {"glass": "#fbe9c0", "ink": "#1b5f52"}},
-   {"at": 20.0, "text": "IT WORKS", "style": {"glass": "#fbe9c0", "ink": "#1b5f52"}},
+   {"at": 19.25, "text": "", "style": {"glass": "#fbe9c0", "ink": "#1b5f52"}},
+   {"at": {"word": 46, "plus": 0.30}, "text": "IT\nWORKS", "style": {"glass": "#fbe9c0", "ink": "#1b5f52"}},
    {"at": 22.5667, "text": "", "style": {"glass": "#fbe9c0", "ink": "#1b5f52"}},
    {"at": {"word": 50, "plus": -0.05}, "text": "mailinfra.co", "style": {"glass": "#fbe9c0", "ink": "#1b5f52"}},
    {"at": 25.6, "text": "", "style": {"glass": "#fbe9c0", "ink": "#1b5f52"}},
@@ -38,7 +39,9 @@
  },
  "lamps": {"sun": 1.0, "sky": 1.0, "outside": 1.0, "pendants": 0.6, "drums": 2.8, "marquee": 0.9, "pay": 0.7, "bulbs": 0.7, "bulbs2": 0.7, "tray": 0.7, "columns": [1.0, 0.55, 0.20], "alarm": 0, "spot": 0, "dome": 0, "hot": 0, "inside": 0},
  "light": [
+  {"at": 3.69, "set": {"pay": 1.7}, "how": "snap"}, {"at": 7.33, "set": {"pay": 0.7}, "how": "snap"},
   {"at": {"word": 20, "plus": 0.05}, "set": {"sun": 0.0, "sky": 0.24, "outside": 0.15, "pendants": 0.12, "alarm": 0.85, "dome": 1.0, "columns": [1.0, 0.02, 0.01], "bulbs": 0, "bulbs2": 0, "marquee": 0.45, "pay": 0.05, "spot": 1.0, "drums": [15, 11, 9]}, "secs": 0.25},
+  {"at": 9.0, "set": {"marquee": 0.06}, "secs": 0.42, "how": "fail"},
   {"at": 9.49, "set": {"marquee": 0.0, "drums": [11, 8, 6.5]}, "how": "snap"},
   {"at": {"word": 25, "plus": -0.62}, "set": {"alarm": 0.12, "dome": 0.1, "spot": 0.0, "columns": 0.0, "drums": 0.06, "marquee": 0.0, "pay": 0.0}, "secs": 0.55, "how": "fail"},
   {"at": 12.46, "set": {"sun": 1.0, "sky": 1.0, "outside": 1.0, "alarm": 0, "dome": 0.2, "spot": 0, "columns": [1.0, 0.72, 0.30], "marquee": 0.9, "pay": 0.8, "bulbs": 0.7, "bulbs2": 0.7, "drums": 3.0, "pendants": 0.6}, "how": "snap"},
@@ -64,7 +67,7 @@
   {"name": "stacks3", "kind": "own", "what": "home", "at": 20.9667, "secs": 0.1},
   {"name": "jackpot", "kind": "jackpot", "at": 22.5667, "secs": 1.0, "n": 170, "pour": 0.75, "rush": 0.6, "power": 1.2},
   {"name": "stacks4", "kind": "own", "what": "home", "at": 23.3, "secs": 0.1},
-  {"name": "stacks5", "kind": "own", "what": "home", "at": 25.6, "secs": 0.1}
+  {"name": "tip", "kind": "own", "what": "tip", "at": 25.6, "secs": 3.3, "times": [1.45, 2.45]}
  ],
  "views": {
   "tower": {"at": [-0.64, -0.30, 1.05], "dist": 0.60, "az": -34, "el": 5, "fov": 40, "roll": -3, "px": [360, 800], "ap": 7},
@@ -104,7 +107,7 @@
   {"view": "answer", "from": 20.9667, "what": "REPL and then the Y"},
   {"view": "jackpot", "from": 22.5667, "what": "the pot"},
   {"view": "start", "from": 23.3, "read": ["marquee", "pay"], "what": "START, FREE, the address"},
-  {"view": "end", "from": 25.6, "read": ["marquee", "pay"], "what": "pay line, the big stack safe in the sun"}
+  {"view": "end", "from": 25.6, "patch": [0, 0, 256, 1200], "read": ["marquee", "pay"], "what": "pay line, the big stack safe in the sun"}
  ],
  "hits": [{"at": {"word": 18, "plus": 0.06}, "px": 8}, {"at": {"word": 20, "plus": 0.05}, "px": 12}, {"at": {"word": 46, "plus": 0.06}, "px": 6}],
  "sounds": [
@@ -116,6 +119,7 @@
   {"at": {"word": 34, "plus": -0.08}, "kind": "relay"},
   {"at": 19.35, "kind": "valve", "dur": 1.0, "drum": 0}, {"at": 19.6, "kind": "valve", "dur": 1.0, "drum": 1}, {"at": 19.85, "kind": "valve", "dur": 1.0, "drum": 2}, {"at": 20.1, "kind": "valve", "dur": 0.8, "drum": 3}, {"at": 20.35, "kind": "valve", "dur": 0.6, "drum": 4},
   {"at": {"word": 46, "plus": 0.06}, "kind": "verdict", "mood": "good", "dur": 1.2}, {"at": {"word": 46, "plus": 0.12}, "kind": "bell"},
+  {"at": {"word": 46, "plus": 0.30}, "kind": "relay"}, {"at": 9.0, "kind": "relay"},
   {"at": 23.3, "kind": "whoosh", "dur": 0.9, "dir": 1}, {"at": {"word": 50, "plus": -0.05}, "kind": "relay"},
   {"at": 25.6, "kind": "relay"}, {"at": {"word": 53, "plus": -0.30}, "kind": "relay"}, {"at": 28.1, "kind": "bell", "gain": -6}
  ],
