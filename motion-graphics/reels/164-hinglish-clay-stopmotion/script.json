@@ -1,0 +1,70 @@
+{
+  "title": "Pip ki kahani",
+  "language": "hinglish",
+  "voice_id": "EYuRJHRGEiUhUtCLc33A",
+  "voice_name": "Guddu",
+  "model_id": "eleven_v4",
+  "voice_settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.75
+  },
+  "takes": 3,
+  "lines": [
+    {
+      "text": "Yeh hai Pip. Ek chhota sa clay envelope.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Pip ka kaam: naye logon tak pahunchna.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Par Pip nikla company ke main=मेन domain se. Aur akela nahi.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Uske saath paanch sau bhai. Ek hi din mein.",
+      "gap_after": 0.55
+    },
+    {
+      "text": "Spam filter ne sabko pakda, aur ek bade dabbe mein band.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Saath mein invoice bhi phas gaya.",
+      "gap_after": 0.6
+    },
+    {
+      "text": "Toh Pip ne naya raasta banaya.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Apne chhote ghar. Alag domains, sirf cold email ke liye.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Roz thode dost bahar jaate. Pehle do, phir paanch, phir dus.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Filter ne dekha, aur raasta khol diya.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Main=मेन domain? Sirf invoices ke liye.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Aur ek din, Pip wapas aaya. Haath mein ek reply.",
+      "gap_after": 0.55
+    },
+    {
+      "text": "Yeh setup Mailinfra=Mail_Infra karta hai.",
+      "gap_after": 0.3
+    },
+    {
+      "text": "Free mein start karo. Paise tab, jab kaam kare.",
+      "gap_after": 0.0
+    }
+  ]
+}

@@ -3,12 +3,21 @@ import numpy as np
 
 video, entry, comp = sys.argv[1:4]
 w, h = 108, 192
-raw = subprocess.run(["ffmpeg", "-v", "error", "-threads", "2", "-i", video, "-vf", f"scale={w}:{h}:flags=area,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
-a = np.frombuffer(raw, np.uint8).reshape(-1, h, w).astype(float)
+raw = subprocess.run(["ffmpeg", "-v", "error", "-threads", "2", "-i", video, "-vf", f"scale={w}:{h}:flags=area,format=rgb24", "-f", "rawvideo", "-"], capture_output=True).stdout
+rgb = np.frombuffer(raw, np.uint8).reshape(-1, h, w, 3).astype(np.int16)
+a = rgb @ np.array([0.299, 0.587, 0.114])
 
 
 def d(x, y):
     return float(np.abs(x - y).mean())
+
+
+def changed(i, j):
+    return np.abs(rgb[i] - rgb[j]).max(2)
+
+
+def torn_area(i, k):
+    return ((np.minimum(changed(i, i - 1), changed(i + k - 1, i + k)) > 24) & (changed(i - 1, i + k) < 10)).mean()
 
 
 bad = set()
@@ -17,7 +26,7 @@ for i in range(1, len(a) - 1):
         if i + k >= len(a):
             break
         p, n, s = d(a[i], a[i - 1]), d(a[i + k - 1], a[i + k]), d(a[i - 1], a[i + k])
-        if min(p, n) > 5 and s < 0.5 * min(p, n):
+        if (min(p, n) > 5 and s < 0.5 * min(p, n)) or torn_area(i, k) >= 0.03:
             bad.update(range(i, i + k))
             break
 if len(a) > 2 and d(a[0], a[1]) > 5 and d(a[1], a[2]) < 0.5 * d(a[0], a[1]):
@@ -37,17 +46,34 @@ if not bad:
 
 studio = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "studio")
 tmp = tempfile.mkdtemp()
-queue = [str(f) for b in bad for f in (b, b)]
 env = dict(os.environ, SCALE="1", FORMAT="png")
-for attempt in range(3):
-    if subprocess.run(["node", "stills.mjs", entry, comp, tmp] + queue, cwd=studio, env=env, stdout=subprocess.DEVNULL).returncode == 0:
+
+
+def still(folder, b):
+    out = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(folder, f"f{b:04d}.png"), "-vf", "scale=270:480:flags=area,format=rgb24", "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(out, np.uint8).reshape(480, 270, 3).astype(np.int16)
+
+
+chosen, seen, pending = {}, {b: [] for b in bad}, list(bad)
+for attempt in range(6):
+    folder = os.path.join(tmp, str(attempt))
+    os.mkdir(folder)
+    if subprocess.run(["node", "stills.mjs", entry, comp, folder] + [str(b) for b in pending], cwd=studio, env=env, stdout=subprocess.DEVNULL).returncode:
+        continue
+    for b in pending:
+        now = still(folder, b)
+        if any((np.abs(now - old).max(2) > 12).mean() < 0.0005 for old in seen[b]):
+            chosen[b] = os.path.join(folder, f"f{b:04d}.png")
+        seen[b].append(now)
+    pending = [b for b in pending if b not in chosen]
+    if not pending:
         break
-else:
-    sys.exit("stills failed three times")
+if pending:
+    sys.exit(f"no two matching stills for {pending}")
 
 inputs, chain, last = [], [], "[0:v]"
 for k, b in enumerate(bad):
-    inputs += ["-i", os.path.join(tmp, f"f{b:04d}.png")]
+    inputs += ["-i", chosen[b]]
     out = f"[v{k}]"
     chain.append(f"{last}[{k + 1}:v]overlay=0:0:enable='eq(n\\,{b})'{out}")
     last = out
