@@ -1,0 +1,60 @@
+{
+ "title": "Myth or fact: the test hall",
+ "language": "english",
+ "voice_name": "Brian",
+ "source": "cut from recorded tracks, see cut_voice.py",
+ "lines": [
+  {
+   "text": "Everyone thinks spam is a copy problem.",
+   "at": 0.2
+  },
+  {
+   "text": "Usually? It's not.",
+   "at": 2.8
+  },
+  {
+   "text": "Sent on a Monday.",
+   "at": 5.0
+  },
+  {
+   "text": "Nobody cares what day it is.",
+   "at": 6.42
+  },
+  {
+   "text": "Links? Closer. Still no.",
+   "at": 8.4
+  },
+  {
+   "text": "What does the spam filter check first?",
+   "at": 11.5
+  },
+  {
+   "text": "Trust.",
+   "at": 14.2
+  },
+  {
+   "text": "Where it's sent from.",
+   "at": 15.2
+  },
+  {
+   "text": "Separate domains. A slow warm-up. A human pace.",
+   "at": 16.82
+  },
+  {
+   "text": "Now somebody's reading.",
+   "at": 21.3
+  },
+  {
+   "text": "Mailinfra sets it up.",
+   "at": 22.78
+  },
+  {
+   "text": "Start free at mailinfra.co",
+   "at": 24.22
+  },
+  {
+   "text": "Only pay when it works.",
+   "at": 26.9
+  }
+ ]
+}
