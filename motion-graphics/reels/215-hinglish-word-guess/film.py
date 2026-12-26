@@ -99,7 +99,7 @@ def pose(t):
             if 0 < u < .9:
                 p = h+[q.choice([-.5, .5]), -.35, q.uniform(-.7, .8)]+np.array([q.normal(0, 1.4), -q.uniform(1, 3.4), q.uniform(0, 2.4)])*u+[0, 0, -4.9*u*u]; o[f'c{i}'] = T(*p, rx=700*u, ry=q.uniform(-500, 500)*u, s=.55)
     if (s == 'burst' and t >= BURST) or s in ('slide', 'pit', 'rise', 'alag', 'last') or s == 'back':
-        if s == 'back': ts = SIMEND*0+3.2*(1-ss((t-REV0)/(REV1-REV0)))
+        if s == 'back': ts = 1.5*(1-ss((t-REV0+.12)/(REV1-REV0+.12))**.9)
         elif s in ('burst', 'slide'): ts = (t-BURST)*RATE
         else: ts = SIMEND
         S = sim(ts)
@@ -183,11 +183,11 @@ def flipz(p, t, t0, dur=.36):
 def cam(t):
     """eye, target, vertical field of view, roll, aperture radius in m, focus distance"""
     s = shot(t); u = (t-SHOT[s])/(ENDS[s]-SHOT[s]); e = ss(u); ap, fo = .004, None
-    if s == 'hook': c = lerp((2.5, -12.6, -3.7), (1.1, -11.2, -.3), .15*u+.85*e), lerp((0, 0, 3.0), (0, 0, 3.75), e), 62, -3*(1-e)
+    if s == 'hook': c = lerp((2.9, -9.3, -1.3), (.9, -11.0, .6), .15*u+.85*e), lerp((-.1, 0, 4.0), (0, 0, 4.1), e), 64, -5*(1-e)
     elif s == 'ram': c = lerp((-3.9, -2.3, 2.35), (-3.0, -3.7, 2.55), e), lerp((-1.3, -.2, 3.5), (-.1, -.2, 3.4), e), 58, 3; ap = .02
-    elif s == 'strain': c = lerp((3.6, -6.6, 9.6), (3.0, -6.0, 9.0), u), (0, -.4, 3.0), 62, 9
+    elif s == 'strain': c = lerp((3.6, -6.6, 9.6), (3.0, -6.0, 9.0), u), (.1, -.9, 2.2), 62, 9
     elif s == 'verdict': c = lerp((4.3, -7.6, .8), (3.8, -7.2, .9), u), (.0, 0, 4.0), 68, 4
-    elif s == 'burst': c = lerp((-1.5, -4.6, .35), (-1.4, -12.6, -3.0), io((t-SHOT['burst']-.35)/1.45)), lerp((0.0, 0, 4.7), (0, -2.5, 1.9), ss((t-SHOT['burst']-.5)/1.3)), lerp(80, 66, ss(u)), lerp(-8, 3, ss(u))
+    elif s == 'burst': c = lerp((-1.5, -5.2, .35), (-1.4, -12.6, -3.0), io((t-SHOT['burst']-.35)/1.45)), lerp((0.0, 0, 4.7), (0, -2.5, 1.9), ss((t-SHOT['burst']-.5)/1.3)), lerp(82, 66, ss(u)), lerp(-8, 3, ss(u))
     elif s == 'slide': c = lerp((-.5, -11.6, 1.2), (-.2, -12.2, .2), u), lerp((.1, -5.0, -1.2), (.25, -7.9, -3.3), e), 56, -3; ap = .01
     elif s == 'pit': c = (lerp((.15, W.YP-2.2, 4.9), (.1, W.YP-2.15, 4.5), u)), (.08, W.YP-1.98, W.PIT), 53, -2+2*u
     elif s == 'rise': c = lerp((-1.9, -14.0, -3.1), (0, -11.2, 3.6), io(u*.98+.02)), lerp((.4, -9.4, -4.2), (0, 0, 4.1), ss(u*1.15)), 60, -6*(1-e)
@@ -195,7 +195,7 @@ def cam(t):
     elif s == 'warm': c = lerp((38.2, -8.2, .5), (39.9, -9.6, .8), e), (40.0, .4, 2.15), 50, 0; ap = .012; fo = lerp(7.2, 10.0, ss(u*1.6))
     elif s == 'daily': c = lerp((-37.9, -6.6, 8.6), (-38.7, -6.2, 9.2), u), (-40+.05, .75, .1), 50, 5
     elif s == 'last': c = lerp((-5.6, -7.6, 1.6), (-4.2, -8.0, 2.0), e), (-.1, 0, 4.0), 64, -3
-    elif s == 'back': c = lerp((-4.6, -14.6, 1.0), (-1.4, -14.2, 4.4), e), lerp((0, -2.5, 2.6), (0, 0, 4.1), e), 56, -3*(1-e)
+    elif s == 'back': c = lerp((-6.0, -9.6, 9.2), (-2.6, -13.2, 5.6), e), lerp((.2, -1.6, 2.4), (0, 0, 4.2), e), lerp(64, 57, e), 7*(1-e)
     else: c = lerp((.25, -12.6, 4.4), (-.1, -12.0, 4.6), u), (0, 0, 4.72), 53, 0
     eye, to, fov, roll = np.array(c[0], float), np.array(c[1], float), c[2], c[3]
     sh = sum(a*math.exp(-8*(t-h)) for h, a in HITS if 0 <= t-h < .7 and h >= SHOT[s]-.05); hand = .012
@@ -211,11 +211,12 @@ def light(t):
         sun = (228, lerp(17, 13, k), 5*(1-.75*k)*(1-.8*red), tuple(lerp((1, .56, .28), (1, .36, .16), k)), 1); sky = (DUSK, .75*(1-.35*k)*(1-.45*red), 0, tuple(lerp((1, 1, 1), (.75, .8, 1.15), red)))
         L.append(('red', (4.6, -6.2, -.6), 620*red, (1, .16, .07), 1.6, (0, 0, 3.6))); L.append(('rim', (-5.5, -7, 8.0), 620*red, (.45, .62, 1), 1.4, (0, -3, 1.5)))
         L += [(f'dia{j}', (x_, -2.75, .28), 17*f[j], (1, .5, .18), .07) for j, x_ in zip((0, 2, 4, 6, 8), np.linspace(-4.6, 4.6, 9)[::2])]
+        if s == 'burst': L.append(('front', (1.8, -13.6, -1.2), 560*ss((t-BURST)/.35), (1, .74, .6), 1.6, (0, -3, 5.0)))
         if s == 'slide': L[0] = ('red', (2.0, -12.5, -2.2), 520, (1, .16, .07), 1.6, (0, -6, -2)); L[1] = ('rim', (-5.0, -9, 5.0), 1100, (.7, .8, 1), 1.4, (0, -7, -2))
     elif s == 'pit':
         sun = None; sky = (DUSK, .18, 0, (.6, .75, 1.3)); L += [('red', (3.2, W.YP-.2, -.2), 300, (1, .14, .06), 1.2, (0, W.YP-1.6, W.PIT)), ('rim', (-3.5, W.YP-3.5, 1.4), 330, (.8, .88, 1), .9, (0, W.YP-2.2, W.PIT))]
     elif s == 'rise':
-        k = ss((t-SHOT[s])/(ENDS[s]-SHOT[s])); sun = (232, 6+16*k, 1.0+3.0*k, (1, .66, .42), .8); sky = (DAWN, .5+.2*k, 0, tuple(lerp((.7, .82, 1.2), (1, 1, 1), k))); L.append(('red', (2, W.YP-1, -.5), 170*(1-ss(k*1.6)), (1, .2, .1), 1, (0, W.YP-2, W.PIT)))
+        k = ss((t-SHOT[s])/(ENDS[s]-SHOT[s])); sun = (232, 9+15*ss(k*1.4), 1.6+2.4*k, (1, .66, .42), .8); sky = (DAWN, .85-.15*k, 0, tuple(lerp((.7, .82, 1.2), (1, 1, 1), k))); L.append(('red', (2, W.YP-1, -.5), 110*(1-ss(k*1.6)), (1, .25, .12), 1, (0, W.YP-2, W.PIT)))
     elif s == 'alag': sun = (-30, 24, 7, (1, .7, .42), .7); sky = (DAWN, .62, 180, (1, 1, 1)); L.append(('fill', (-3.5, W.YR-9, 3), 330, (1, .85, .7), 2.5, (0, W.YR-1, 1))); ex = -.25
     elif s == 'warm':
         sun = None; sky = (DUSK, .16, 0, (.55, .75, 1.4)); L.append(('rim', (36.5, -5.5, 4.5), 170, (.5, .65, 1), 1, (40, .5, 1)))

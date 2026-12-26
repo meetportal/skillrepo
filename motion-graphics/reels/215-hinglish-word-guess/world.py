@@ -268,7 +268,7 @@ def place():
                 w = rng.uniform(1.1, 1.9); w = min(w, 7.4-x); z = -(i+1)*RISE + rng.uniform(-.008, .008)
                 s.box((x+w/2, y+rng.uniform(-.008,.008), z-.45), (w-.008, TREAD+.02, .9), 'steps', .022); x += w
     s.box((0, (YP+YQ)/2, PIT-.36), (15, YP-YQ+.3, .7), 'pit', .02); s.box((0, YR-7, -.3), (24, 14, .6), 'floor', .03)
-    for x, y, k, m in ((-3.5, YR-.9, 1.25, 'clay'), (-4.3, YR-1.7, .9, 'brass'), (3.6, YR-.7, 1.1, 'brass'), (4.4, YR-1.6, 1.35, 'clay')):
+    for x, y, k, m in ((-2.55, YR-3.4, .95, 'clay'), (-1.85, YR-3.9, .62, 'brass'), (2.35, YR-4.2, .8, 'brass'), (3.9, YR-1.2, 1.5, 'clay'), (-4.0, YR-.9, 1.4, 'brass')):
         s.lathe([(0, 0), (.2, 0), (.24, .04), (.38, .22), (.4, .36), (.3, .52), (.17, .58), (.16, .66), (.25, .72), (.23, .73), (.13, .67), (.13, .55), (0, .5)], (x, y, 0), m, 40, (k, k, k))
     O['stairs'] = s
     # the two long sides: three tiers of small double stairs, then an arcade
