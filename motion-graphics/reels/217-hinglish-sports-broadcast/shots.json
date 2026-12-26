@@ -1,0 +1,80 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 48,
+  "what": "Two kites, one string over the other, over a town in the last sun."
+ },
+ {
+  "id": "bhai",
+  "from": 49,
+  "to": 102,
+  "what": "From behind, on the roof: he tugs, he cannot wait."
+ },
+ {
+  "id": "firki",
+  "from": 103,
+  "to": 169,
+  "what": "All the string at once: the spool on the parapet races, the string leaps out of the picture."
+ },
+ {
+  "id": "train",
+  "from": 170,
+  "to": 247,
+  "what": "The whole list on one string. The lens races up along it."
+ },
+ {
+  "id": "macro",
+  "from": 248,
+  "to": 291,
+  "what": "The glass string saws. Fibre by fibre, then all."
+ },
+ {
+  "id": "fall",
+  "from": 292,
+  "to": 327,
+  "what": "The cut train loses its wind and comes down over the roofs."
+ },
+ {
+  "id": "black",
+  "from": 328,
+  "to": 392,
+  "what": "The one that cut it: SPAM FILTER, close, its string glittering, the mails falling behind it."
+ },
+ {
+  "id": "ustaad",
+  "from": 393,
+  "to": 438,
+  "what": "Blue hour. Three spools side by side, three colours, each turning slowly on its own."
+ },
+ {
+  "id": "three",
+  "from": 439,
+  "to": 522,
+  "what": "From above: three kites, three strings, three roofs."
+ },
+ {
+  "id": "upar",
+  "from": 523,
+  "to": 565,
+  "what": "Long lens: every day a little higher."
+ },
+ {
+  "id": "reply",
+  "from": 566,
+  "to": 648,
+  "what": "A waiting sky. Then the answer comes up over the roofs, and the town lights its lanterns."
+ },
+ {
+  "id": "name",
+  "from": 649,
+  "to": 718,
+  "what": "Along the lantern string: the name on a paper banner under the kite."
+ },
+ {
+  "id": "offer",
+  "from": 719,
+  "to": 863,
+  "what": "The offer hangs in the evening sky on its own strings."
+ }
+]

@@ -153,7 +153,7 @@ class Upar(Shot):
     def act(s, W):
         A = []
         for i, (x, z, n) in enumerate(((-1.75, 1.25, "mail_orange"), (0.0, 2.75, "mail_teal"), (1.70, 4.25, "mail_violet"))):
-            on = (17.56, 17.92, 18.24)[i]; g = flyer((x, 8.6, z), .05, 2.5, (.28, 0, .05 - .05 * i), .10, i)
+            on = (17.56, 17.92, 18.24)[i]; k = (8.1, 8.8, 9.5)[i] / 8.6; g = flyer((x * k, 8.6 * k, z * k), .05, 2.5, (.28, 0, .05 - .05 * i), .10, i)
             def f(t, g=g, on=on): p, r = g(t); u = ease(t, on - .32, on + .12, 2); return p + np.array([-.25 * (1 - u), 0, -2.1 * (1 - u)]), (r[0], r[1] + .25 * math.sin(3.1416 * u), r[2])
             A.append(fly(W, n, n, f, 2.1, glow=.25)); b = breast(W, f, 2.1); A.append(W.string(f"s{i}", lambda t, b=b, i=i: W.sag(b(t), [-2.6 + 1.4 * i, 3.0, -3.4], .12), .010, W.thread(f"th{i}", THREADS[i], 1.6)))
         return A

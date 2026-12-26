@@ -101,10 +101,10 @@ class Cast:
                 A.append(string("run", line, .0115, th, 160))
                 for q in range(3):                                         # loose loops thrown over the ledge
                     def loop(t, q=q):
-                        d = max(0, t - 3.95 - q * .28); g = 1 - math.exp(-d * 5); a = np.linspace(0, 2 * np.pi * (1.8 + q * .5), 160); r_ = (.12 + .20 * g + .03 * np.sin(a * 2.3 + q)); c = np.array([-.35 + .42 * q, -.62 - .10 * q, .012 + .02 * q]); z = np.abs(np.sin(a * 1.5 + t * 9 * math.exp(-d))) * .20 * math.exp(-d * 2.2) * g
-                        return np.c_[c[0] + r_ * 1.5 * np.cos(a) + .1 * np.sin(a * .5), c[1] + r_ * .55 * np.sin(a), c[2] + z] * [1, 1, 1] + (0 if d > 0 else np.array([0, 0, -9]))
+                        d = max(0, t - 3.95 - q * .28); g = 1 - math.exp(-d * 5); a = np.linspace(0, 2 * np.pi * (1.8 + q * .5), 160); r_ = (.12 + .20 * g + .03 * np.sin(a * 2.3 + q)); c = np.array([-.35 + .42 * q, -.345, .012 + .02 * q]); z = np.abs(np.sin(a * 1.5 + t * 9 * math.exp(-d))) * .20 * math.exp(-d * 2.2) * g
+                        return np.c_[c[0] + r_ * 1.5 * np.cos(a) + .1 * np.sin(a * .5), c[1] + r_ * .33 * np.sin(a), c[2] + z] * [1, 1, 1] + (0 if d > 0 else np.array([0, 0, -9]))
                     A.append(string(f"loop{q}", loop, .0085, th, 160))
-            else: A.append(string(f"up{i}", lambda t, S=S, x=sp["x"]: sag(S.top(t), [x * 1.25 + .15, 1.6, 4.2], .02 + .006 * math.sin(5 * t + x)), .007, th))
+            else: A.append(string(f"up{i}", lambda t, S=S, x=sp["x"]: sag(S.top(t), [x * 1.65 + .35, 3.8, 10.0], .02 + .006 * math.sin(5 * t + x)), .007, th))
         if night:                                                          # one warm lamp on the ledge, cool sky behind
             l = D.lights.new("lamp", "AREA"); l.energy = 55; l.color = (1, .55, .22); l.size = .5; q = link(D.objects.new("lamp", l)); q.location = (-2.3, -1.6, 2.0); q.rotation_euler = (Vector(q.location) - Vector((0, 0, .4))).to_track_quat("Z", "Y").to_euler()
         else:
@@ -228,7 +228,7 @@ class Cast:
             x = -1.80 + i * 1.20; on = 24.0 + i * .055
             def pl(t, x=x, on=on, i=i): r = rise(t, on); g = gone(t); return rope(t, ZR, x) + [0, 0, -7.5 * (1 - r) + 8.5 * g], (.04 * math.sin(2.6 * t + i), .05 * math.sin(2.1 * t + i * .9) + .10 * (1 - r), .04 * math.sin(1.5 * t + i))
             A.append(s.lantern(f"L{i}", pl, 1.10, 1.32, .8, f"lan_{i}_{c}", 1.5, g=14))
-        A.append(string("ropeA", lambda t: np.array([rope(t, ZR + .0, x) for x in np.linspace(-4, 4, 40)]) + [0, 0, 8.5 * gone(t) + 9 * (1 - rise(t, 23.9))], .012, s.thread("h", (1, .7, .3), .8), 40))
+        A.append(string("ropeA", lambda t: np.array([rope(t, ZR + .0, x) for x in np.linspace(-4, 4, 40)]) , .012, s.thread("h", (1, .7, .3), .8), 40)); A[-1].visible = lambda t: t < 25.70
         def pb(t): r = rise(t, 24.22); return rope(t, ZB, 0) + [6.5 * gone(t), 0, -6.5 * (1 - r)], (.06 * math.sin(1.9 * t), 0, .03 * math.sin(1.2 * t))
         A += s.banner("b1", "ban_start", pb, 4.75, .95, 1.1)
         def pu(t): r = rise(t, 24.50); return rope(t, ZU, 0) + [0, .0, -6 * (1 - r)], (.05 * math.sin(1.7 * t + 1), 0, .03 * math.sin(1.1 * t + 2))

@@ -1,0 +1,59 @@
+{
+ "title": "Patang Final",
+ "language": "hinglish",
+ "voice_id": "N0QA9HCeaKXxBMW50uql",
+ "voice_name": "Yashraj",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "takes": 3,
+ "lines": [
+  {
+   "text": "Sankranti ki chhat.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Ek bhai ko jaldi thi. Saari dor ek saath chhod di.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Poori list, ek hi domain se.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Aur... kat gayi!",
+   "gap_after": 0.6
+  },
+  {
+   "text": "Spam filter ka maanjha.",
+   "gap_after": 0.55
+  },
+  {
+   "text": "Ab dekho ustaad ko.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Har ek ka apna sending domain.",
+   "gap_after": 0.45
+  },
+  {
+   "text": "Roz thodi upar.",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Aur yeh... reply aa gaya!",
+   "gap_after": 0.5
+  },
+  {
+   "text": "Yeh ustaadi Mailinfra=Mail_Infra sikhata hai.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Free mein start karo. Paise tab, jab kaam kare.",
+   "gap_after": 0.0
+  }
+ ],
+ "note": "Cut from the recorded lines of reel 155 by cut_voice.py; nothing new was spoken."
+}
