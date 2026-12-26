@@ -14,7 +14,22 @@ def normals(v, f, deg=34):
         i = o[s:e]; G = g[fi[i]]; m = (G@G.T > c)*a[fi[i], 0][None]; n = m@G; l = np.linalg.norm(n, axis=1, keepdims=True); N[i] = np.where(l > 1e-12, n/np.maximum(l, 1e-12), G)
     return N.reshape(-1, 3, 3)
 
+def glaze():
+    """hand painted, fired glaze: uneven pigment, hair cracks, dust in the cracks, a surface that is never quite flat"""
+    if os.path.exists(TEX+'/glaze_nor.png'): return
+    N = 2048; q = np.random.default_rng(3)
+    def noise(s): z = q.standard_normal((N, N), dtype=np.float32); z = np.fft.irfft2(np.fft.rfft2(z)*np.exp(-2*(np.pi*s/N)**2*(np.fft.fftfreq(N)[:, None]**2+np.fft.rfftfreq(N)[None]**2)*N*N), s=(N, N)); return (z/z.std()).astype(np.float32)
+    P = q.uniform(0, N, (900, 2)); d1 = np.full((N, N), 1e9, np.float32); d2 = d1.copy(); y, x = np.mgrid[0:N, 0:N].astype(np.float32); x = x+7*noise(16); y = y+7*noise(16)
+    lab = cv2.Subdiv2D
+    from scipy.spatial import cKDTree
+    PP = np.concatenate([P+[a*N, b*N] for a in (-1, 0, 1) for b in (-1, 0, 1)]); D, _ = cKDTree(PP).query(np.stack([x, y], -1).reshape(-1, 2), k=2, workers=4); e = (D[:, 1]-D[:, 0]).reshape(N, N).astype(np.float32)
+    crack = np.exp(-(e/1.5)**2)*np.clip(.55+.5*noise(90), 0, 1); brush = noise(40)*.35+noise(8)*.2+cv2.blur(noise(3), (61, 1))*.9; stain = np.clip(noise(150)-.7, 0, 2)
+    c = np.clip(.90+.055*brush-.33*crack-.07*stain, 0, 1); cv2.imwrite(TEX+'/glaze_c.png', cv2.merge([(c*255).astype(np.uint8)]*3))
+    r = np.clip(.10+.03*np.abs(noise(30))+.4*crack+.16*stain, .05, 1); cv2.imwrite(TEX+'/glaze_r.png', cv2.merge([(r*255).astype(np.uint8)]*3))
+    h = noise(70)*5+noise(22)*.8-1.2*crack; gx, gy = np.roll(h, -1, 1)-np.roll(h, 1, 1), np.roll(h, -1, 0)-np.roll(h, 1, 0); n = np.stack([-gx, gy, np.full_like(h, 2)], -1); n /= np.linalg.norm(n, axis=-1, keepdims=True); cv2.imwrite(TEX+'/glaze_nor.png', ((n[..., ::-1]*.5+.5)*255).astype(np.uint8))
+
 def scene():
+    glaze()
     S = wc.Scene()
     for n, d in W.MATS.items():
         if 'e' in d: S.mat(n, (0, 0, 0), kind='lamp', glow=np.array(d['c'])*d['e']); continue
@@ -24,6 +39,7 @@ def scene():
         else: kw.update(wear=.35, wear_size=.2)
         if n == 'petal': kw['trans'] = .5
         S.mat(n, **kw)
+        if d.get('coat'): f = S.matl[S.mats[n]]; f[11], f[12], f[13] = (S.image(TEX+'/'+k, c) for k, c in (('glaze_c.png', False), ('glaze_r.png', False), ('glaze_nor.png', False))); f[3] = 1; f[14] = 1.4; f[15] = .55
     O = W.build()
     for n, o in O.items():
         P = S.fixed if not o.get('mover') else S.mover(n); m = np.array([S.mat_id(x) for x in o['m']])
@@ -52,20 +68,37 @@ class Film:
         c1, c2 = F.cam(t), F.cam(t2); rows = np.stack([wc.cam_row(c[0], c[1], c[2], c[4], c[5], c[3]) for c in (c1, c2)])
         inst = [('_set', [np.eye(4)], (1, 1, 1), (0, 0, 0), (0, 0, 0))]
         for n, m in A.items():
-            m2 = B_.get(n, m); inst.append((n, [m, m2] if np.abs(m-m2).max() > 1e-5 else [m], (1, 1, 1), (0, 0, 0), (0, 0, 0)))
+            m2 = B_.get(n, m); k = sum(ord(c)*(i*37+11) for i, c in enumerate(n)); inst.append((n, [m, m2] if np.abs(m-m2).max() > 1e-5 else [m], (1, 1, 1), (0, 0, 0), (k*.371 % 1.4, k*.173 % 1.4, k*.617 % 1.4)))
         sun, sky, L, ex = F.light(t); lr = []
         if sun:
             az, el, pw, col, ang = sun; az, el = math.radians(az), math.radians(el); d = np.array([math.sin(az)*math.cos(el), math.cos(az)*math.cos(el), math.sin(el)]); r = np.zeros(20, np.float32); D = 400; R = D*math.tan(math.radians(ang)/2)
             r[0] = 1; r[1:4] = d*D; r[13] = R; r[14] = 0; r[10:13] = np.array(col)*pw/(math.pi*(R/D)**2); lr.append(r)
         for l in L:
             if l[2] > 1e-3: lr.append(wc.light_row(dict(at=np.array(l[1], float), to=np.array(l[5], float) if len(l) > 5 else None, size=(l[4], l[4]), power=l[2], colour=np.array(l[3], float), radius=l[4], cone=None, seen=0, reach=0, haze=False)))
-        hi, lo = s.sky.tone(sky); env = (hi, lo*1.0); B = s.tr.render(inst, lr or [np.zeros(20)], rows, size, spp, tuple((hi+lo)/2*.16), env, clampb=5)
+        hi, lo = s.sky.tone(sky); env = (hi, lo*1.0); B = s.tr.render(inst, lr or [np.zeros(20)], rows, size, spp, tuple((hi+lo)/2*.2), env, clampb=5)
         if raw: return B
         hole = np.clip(1-np.linalg.norm(B[2], axis=-1), 0, 1); hole = np.where(hole > .12, hole, 0)[..., None]
         if hole.max() > 0:
             v = s.sky.view(sky, rows[0], size); w, h = size; ys = np.arange(h); dz = rows[0][11]+(1-(ys+.5)/h*2)*rows[0][12]*rows[0][8]; dz = np.clip(dz*.5+.5, 0, 1)[:, None, None]; B[0][:] = np.maximum(0, B[0]+hole*(v-(env[1]*(1-dz)+env[0]*dz)).astype(np.float32))
-        look = dict(exposure=.62+ex, glow=.3, glow_from=1.3, vignette=.3, contrast=1.06, saturation=1.12, grain=.008, white=(1.02, 1, .97)); look.update(F.look(t) if hasattr(F, 'look') else {})
-        return s.dev.develop(B, look, f)
+        B = list(B); B[0] = s.dev.clean(B[0], B[1], B[2]); s.puffs(B, F.dust(t), rows[0], size, (hi+lo)*.5, sun)
+        look = dict(exposure=.5+ex, glow=.3, glow_from=1.3, vignette=.3, contrast=1.06, saturation=1.03, grain=.008, white=(1.0, .985, 1.0)); look.update(F.look(t) if hasattr(F, 'look') else {})
+        c, s.dev.clean = s.dev.clean, lambda a, b, d: a
+        try: return s.dev.develop(B, look, f)
+        finally: s.dev.clean = c
+    def puffs(s, B, D, cam, size, amb, sun):
+        if not D: return
+        if not hasattr(s, 'soft'):
+            q = np.random.default_rng(5); s.soft = []; y, x = np.mgrid[-1:1:256j, -1:1:256j].astype(np.float32); rr = np.sqrt(x*x+y*y)
+            for _ in range(8):
+                n = sum(cv2.resize(q.standard_normal((k, k)).astype(np.float32), (256, 256), interpolation=cv2.INTER_CUBIC)*a for k, a in ((4, .5), (8, .3), (16, .18), (32, .1))); s.soft.append(np.clip(1.15-rr*1.25+.45*n*(1-rr*.5), 0, 1)**1.5*np.clip(1.6*(1-rr), 0, 1))
+        w, h = size; col = (np.array([.62, .44, .31])*(amb*1.3+(np.array(sun[3])*sun[1]*0+np.array(sun[3])*sun[2]*.16 if sun else .05))).astype(np.float32)
+        for p, r, a, i in sorted(D, key=lambda d: -float((d[0]-cam[:3])@cam[9:12])):
+            (q,), z = wc.project(cam, p, size); z = float(z[0]); R = r/(z*cam[12])*h/2
+            if z < .7 or R < 2: continue
+            x0, y0 = int(q[0]-R), int(q[1]-R); n = int(2*R)+1; X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(w, x0+n), min(h, y0+n)
+            if X1 <= X0 or Y1 <= Y0: continue
+            M = np.array([[256/n, 0, (X0-x0)*256/n], [0, 256/n, (Y0-y0)*256/n]], np.float32); m = cv2.warpAffine(s.soft[i % 8], M, (X1-X0, Y1-Y0), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP)
+            m = m*np.clip((B[4][Y0:Y1, X0:X1]-z+r*.5)/r, 0, 1)*a*min(1, (z-.7)/1.5); b = B[0][Y0:Y1, X0:X1]; b += (col-b)*m[..., None]
 
 def frames(args):
     fr = []

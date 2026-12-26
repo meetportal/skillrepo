@@ -16,11 +16,11 @@ def srgb(h):
     c = np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)]) / 255
     return tuple(np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4))
 MATS = {
- 'wall':   dict(c=(1.02, .74, .53), r=.85, tex='sandstone_blocks_08', s=4.2),
- 'steps':  dict(c=(1.0, .73, .54), r=.8, tex='sandstone_blocks_08', s=2.6),
+ 'wall':   dict(c=(1.06, .68, .52), r=.85, tex='sandstone_blocks_08', s=4.2),
+ 'steps':  dict(c=(1.04, .67, .53), r=.8, tex='sandstone_blocks_08', s=2.6),
  'pit':    dict(c=(.78, .58, .46), r=.8, tex='large_sandstone_blocks_01', s=3.2),
  'floor':  dict(c=(1.25, .84, .62), r=.7, tex='red_sandstone_pavement', s=3.0),
- 'carved': dict(c=(1.12, .78, .54), r=.75, tex='marble_01', s=1.6),
+ 'carved': dict(c=(1.16, .74, .56), r=.75, tex='marble_01', s=1.6),
  'dark':   dict(c=(.05, .035, .03), r=.9),
  'clay':   dict(c=srgb('#a3512f'), r=.8),
  'cobalt': dict(c=srgb('#1238a0'), r=.13, coat=1),
@@ -184,7 +184,7 @@ def words(rows, face, ink, w, h, d=TD, edge='clay', rim=None):
     """A wide plate with lines of raised text: rows = [(text, height share, centre z share)]."""
     o = tile(face, edge, w, h, d); fr = -d/2 - .02
     if rim: o.slab(sbox(-w/2+.07, -h/2+.07, w/2-.07, h/2-.07).difference(sbox(-w/2+.1, -h/2+.1, w/2-.1, h/2-.1)), fr-.01, fr+.005, rim)
-    for t, sh, z in rows: o.slab(fit(glyphs(t, track=.012), w*.9, h*sh, 1.5, (0, z*h)), fr-.04, fr+.005, ink, bev=.01)
+    for t, sh, z in rows: o.slab(fit(glyphs(t, track=.012), w*(.9 if w > 2 else .72), h*sh, 1.5, (0, z*h)), fr-.04, fr+.005, ink, bev=.01)
     return o
 
 def mural():
@@ -268,6 +268,8 @@ def place():
                 w = rng.uniform(1.1, 1.9); w = min(w, 7.4-x); z = -(i+1)*RISE + rng.uniform(-.008, .008)
                 s.box((x+w/2, y+rng.uniform(-.008,.008), z-.45), (w-.008, TREAD+.02, .9), 'steps', .022); x += w
     s.box((0, (YP+YQ)/2, PIT-.36), (15, YP-YQ+.3, .7), 'pit', .02); s.box((0, YR-7, -.3), (24, 14, .6), 'floor', .03)
+    for x, y, k, m in ((-3.5, YR-.9, 1.25, 'clay'), (-4.3, YR-1.7, .9, 'brass'), (3.6, YR-.7, 1.1, 'brass'), (4.4, YR-1.6, 1.35, 'clay')):
+        s.lathe([(0, 0), (.2, 0), (.24, .04), (.38, .22), (.4, .36), (.3, .52), (.17, .58), (.16, .66), (.25, .72), (.23, .73), (.13, .67), (.13, .55), (0, .5)], (x, y, 0), m, 40, (k, k, k))
     O['stairs'] = s
     # the two long sides: three tiers of small double stairs, then an arcade
     s = M()
@@ -291,6 +293,10 @@ def place():
     s.slab(affinity.translate(cusped(5.3, 4.8, 2.35, 7, .12).difference(cusped(5.0, 4.6, 2.3, 7, .12)), A, 0), -.2, 0, 'carved', bev=.02)
     s.box((A, 2.2, 3), (8, .3, 6), 'wall'); s.box((A, -5, -.25), (14, 15, .5), 'floor', .03); s.box((A, .75, .2), (5.2, 1.5, .4), 'carved', .03)
     for x in (-4.4, 4.4): s.box((A+x, -1.5, 3), (.8, 4, 6), 'wall', .03)
+    for x, z in ((-1.55, 3.55), (0, 4.0), (1.55, 3.55)):          # hanging lamps
+        s.box((A+x, -.1, (z+6.4)/2+.1), (.018, .018, 6.4-z), 'brass', .004)
+        s.lathe([(0, 0), (.05, .01), (.2, .08), (.26, .17), (.24, .18), (.17, .1), (0, .07)], (A+x, -.1, z), 'brass', 32); s.lathe([(0, .5), (.05, .46), (.16, .42), (.03, .52), (0, .6)], (A+x, -.1, z), 'brass', 24)
+        for a in range(3): s.box((A+x+.2*math.cos(a*2.1), -.1+.2*math.sin(a*2.1), z+.3), (.01, .01, .3), 'brass', .002)
     O['alcove'] = s
     # court of the daily rail
     s = M(); C = -40; s.box((C, 0, -.3), (16, 16, .6), 'floor', .02)
@@ -315,6 +321,7 @@ def lamps_at():
     L += [(sg*(3.6+.34*i), -TER-(i*2+1.5)*TREAD, -(i*2+2)*RISE, 'steps') for i in range(5) for sg in (-1, 1)]
     L += [(sg*5.3+dx, .25, .75, 'niche') for sg in (-1, 1) for dx in (-.4, 0, .4)]
     L += [((i-2)*1.6, -.25, MZ+4*PZ+2.32, 'top') for i in range(5)]
+    L += [(40+x, -.1, z+.09, 'hang') for x, z in ((-1.55, 3.55), (0, 4.0), (1.55, 3.55))]
     L += [(40+x, -.85 - .12*(i % 2), 0, 'warm') for i, x in enumerate(np.linspace(-2.05, 2.05, 13))]
     return L
 
@@ -336,15 +343,15 @@ def build():
     mv['lin0'] = words([('INBOX', .72, 0)], 'cobalt', 'ivory', LW, 1.28, .5, 'carved', 'gold')
     mv['lin1'] = words([('MAILINFRA', .66, 0)], 'green', 'ivory', LW, 1.28, .5, 'carved', 'gold')
     for i, ch in enumerate('FREE'): mv[f'o0{i}'] = letter(ch, 'gold', 'ink', rim='ivory')
-    mv['o04'] = words([('mein', .3, 0)], 'ivory', 'ink', TW, TH, rim='cobalt')
+    mv['o04'] = words([('mein', .22, 0)], 'ivory', 'ink', TW, TH, rim='cobalt')
     for i, ch in enumerate('START'): mv[f'o1{i}'] = letter(ch, 'gold', 'ink', rim='ivory')
-    mv['o2'] = words([('mailinfra.co', .62, 0)], 'cobalt', 'ivory', LW-.05, TH, rim='gold')
-    mv['o3'] = words([('PAISE TAB,', .36, .2), ('JAB KAAM KARE', .36, -.22)], 'ivory', 'ink', LW-.05, TH, rim='cobalt')
+    mv['lin2'] = words([('mailinfra.co', .74, 0)], 'cobalt', 'ivory', LW, 1.28, .5, 'carved', 'gold')
+    mv['o2'] = words([('PAISE TAB,', .36, .2), ('JAB KAAM KARE', .36, -.22)], 'ivory', 'ink', LW-.05, TH, rim='cobalt')
     o = M(); o.box((0, 0, 0), (.2, 1.16, .3), 'brass', .03); o.box((0, 0, 0), (.21, 1.0, .1), 'red', .01); mv['bar'] = o
     for i in range(7):
         o = M(); o.box((0, 0, 0), (.98, .12, .7), 'ivory', .02); o.slab(Polygon([(-.46,.32),(0,-.06),(.46,.32),(.46,.24),(0,-.14),(-.46,.24)]), -.085, 0, 'cobalt', bev=.006); mv[f'e{i}'] = o
     for i, (x, y, z, g) in enumerate(lamps_at()):
-        o = M(); o.lathe(DIYA, (0, 0, 0), 'clay', 22); O[f'diya{i}'] = dict(o.out(), at=(x, y, z))
+        if g != 'hang': o = M(); o.lathe(DIYA, (0, 0, 0), 'clay', 22); O[f'diya{i}'] = dict(o.out(), at=(x, y, z))
         o = M(); o.lathe(FLAME, (0, 0, 0), 'flame', 12); mv[f'f{i}'] = o
     rng = np.random.default_rng(9)
     for i in range(70):
