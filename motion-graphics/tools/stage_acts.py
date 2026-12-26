@@ -283,6 +283,8 @@ class Host(Act):
                     it += [(l["face"], M), (l["side"], M)]
                     lets.append(l["face"])
             b = [(x, -self.HI - 0.05, z) for x in np.linspace(-1.27, 1.27, 13) for z in (-0.61, 0.61)] + [(x, -self.HI - 0.05, z) for x in (-1.27, 1.27) for z in np.linspace(-0.4, 0.4, 4)]
+            if not q["text"]:                                              # no word: a panel full of lamps
+                b += [(x, -self.HI - 0.05, z) for z in (-0.36, -0.12, 0.12, 0.36) for x in np.linspace(-1.06, 1.06, 11)]
             self.hat.append(dict(items=it, faces=np.array(lets, int), glow=np.array(glow), bulbs=Bulbs(K, b, 0.036, WARM if q.get("tone") != "good" else (0.75, 1.0, 0.3), 8), at=self.f.t(q["at"])))
         cap = sm.mesh([(0, -self.HI * 1.0, y) for y in (0,)] * 3, [(0, 1, 2)], [(1, 0, 0)] * 3)
         a = np.radians([90, 210, 330])
@@ -430,8 +432,8 @@ class Letters(Act):
                 self.rail.append((K.add(sm.box(w, 0.20, 0.05, 0.02), K.mat("brass")), T(0, 0.02, zz - 0.027)))
             if s.get("board"):                           # a dark panel with bulbs behind the words
                 bw, b0, b1 = s["board"]
-                self.rail = [(K.add(sm.box(bw, 0.10, b1 - b0, 0.04), K.mat(s.get("board_paint", "black"), rough=0.6, coat=0.15)), T(0, 0.30, (b0 + b1) / 2)), (K.add(sm.box(bw + 0.16, 0.08, b1 - b0 + 0.16, 0.05), K.mat("marigold")), T(0, 0.36, (b0 + b1) / 2))]
-                q = [(x, 0.24, z) for x in np.linspace(-bw / 2 + 0.07, bw / 2 - 0.07, 15) for z in (b0 + 0.07, b1 - 0.07)] + [(x, 0.24, z) for x in (-bw / 2 + 0.07, bw / 2 - 0.07) for z in np.linspace(b0 + 0.07, b1 - 0.07, 13)[1:-1]]
+                self.rail = [(K.add(sm.box(bw, 0.10, b1 - b0, 0.04), K.mat(s.get("board_paint", "black"), rough=0.6, coat=0.15)), T(0, 0.19, (b0 + b1) / 2)), (K.add(sm.box(bw + 0.16, 0.08, b1 - b0 + 0.16, 0.05), K.mat("marigold")), T(0, 0.25, (b0 + b1) / 2))]
+                q = [(x, 0.13, z) for x in np.linspace(-bw / 2 + 0.07, bw / 2 - 0.07, 15) for z in (b0 + 0.07, b1 - 0.07)] + [(x, 0.13, z) for x in (-bw / 2 + 0.07, bw / 2 - 0.07) for z in np.linspace(b0 + 0.07, b1 - 0.07, 13)[1:-1]]
                 self.frame = Bulbs(K, q, 0.04, WARM, 8)
             for sx in (-1, 1) if not s.get("board") else ():
                 self.rail.append((K.add(sm.tube([(0, 0, q) for q in np.linspace(-p[2], z + 0.02, 4)], 0.032, 12), K.mat("brass")), T(sx * w / 2, 0.06, 0)))
@@ -632,19 +634,22 @@ class Flood(Act):
                 d = p[i] * [1, 1, 0]
                 d /= np.linalg.norm(d) + 1e-6
                 near = math.exp(-max(abs(p[i][0]) - self.half[0], abs(p[i][1]) - self.half[1], 0) * 1.2)
-                v = d * [1, 0.15 if d[1] < 0 else 1, 1] * r.uniform(3.5, 7.0) * near + np.array([0, 0, r.uniform(1.5, 4.0 if d[1] < -0.5 else 7.0) * near])
+                v = d * [1, 0.0 if d[1] < 0 else 1, 1] * r.uniform(3.5, 7.0) * near + np.array([0, 0, r.uniform(1.0, 4.5) * near])
                 if p[i][1] < -self.half[1]:                              # in front of the word: off to the sides, so that it can be read
-                    v = np.array([(1 if p[i][0] > 0 else -1) * r.uniform(3.0, 6.5), -0.4, r.uniform(0.4, 2.0)]) * (0.5 + 0.5 * near)
+                    v = np.array([(1 if p[i][0] > 0 else -1) * r.uniform(3.0, 6.5), -0.4, r.uniform(0.2, 1.2)]) * (0.5 + 0.5 * near)
                 M = m[i, :3, :3]
                 sy = math.sqrt(M[0, 0] ** 2 + M[1, 0] ** 2)
                 e = np.degrees([math.atan2(M[2, 1], M[2, 2]), math.atan2(-M[2, 0], sy), math.atan2(M[1, 0], M[0, 0])])
                 b2.append(dict(size=(w, w * 0.68, 0.05), at=np.maximum(p[i], [-99, -99, 0.05]), rot=e, v=v, w=r.uniform(-500, 500, 3) * near, friction=0.6))
             blk = dict(size=(self.half[0] * 2 - 0.1, self.half[1] * 2 - 0.1, 2), at=(0, 0, 1.1))
             self.sim2 = stage_sim.run(b2, [floor, blk], 3.0, "burst")
+            y = self.sim2[:, :, 1, 3]                                       # none flies into the lens
+            self.sim2 = self.sim2.copy()
+            self.sim2[:, :, 1, 3] = np.where(y < -2.4, -2.4 + 0.12 * (y + 2.4), y)
             self.out, self.uid = out, np.flatnonzero(self.under)
             self.last = m
         prn = [None] + [K.print(envelope_face(**q)) for q in s.get("faces", [{"label": "HI!", "ink": [40, 40, 60]}, {"edge": [(150, 24, 20), None, (20, 50, 110), None]}])]
-        tint = s.get("tints", [[0.80, 0.70, 0.52], [0.82, 0.78, 0.68], [0.70, 0.50, 0.30], [0.66, 0.60, 0.50]])
+        tint = s.get("tints", [[0.52, 0.40, 0.25], [0.60, 0.50, 0.36], [0.44, 0.32, 0.20], [0.46, 0.44, 0.38]])
         self.ids = np.zeros(n, int)
         me = sm.envelope(w, w * 0.68, 0.05)
         for i in range(n):
@@ -806,8 +811,9 @@ class Trap(Act):
         end = []
         for i, (q, tilt, face, dr) in enumerate(P):
             M = T(*q) @ R(0, tilt, 0) @ R(90 * face * (1 if self.s.get("face_down", True) else 0), 0, 0) if i else T(*q) @ R(0, tilt, 0)
-            idle = 0.012 * math.sin(t * 3 + i)
-            lk = (0.8 * -self.side if i else 0.6 * self.side, -0.5 if dr > 0.1 else 0.1)
+            idle = 0.012 * math.sin(t * 3 + i) + 0.05 * abs(math.sin((t - self.since) * 9)) * (0 < t - self.since - 0.35 * i < 0.35)
+            q_ = (t - self.since) * 1.6 + i                            # nervous eyes until the floor goes
+            lk = (0.8 * -self.side if i else 0.6 * self.side, -0.5) if dr > 0.1 else (0.9 * (1 if math.sin(q_ * 3.1) > 0 else -1), 0.5 * math.sin(q_))
             self.c.place(i, M @ T(0, 0, idle), t, lk if not face else (0, 0.2), 1 + 0.4 * dr)
             end.append((M @ np.array([(-1 if i else 1) * self.side * self.c.w * 0.47, 0, -self.c.h * 0.10, 1]))[:3])
         A, B = end
@@ -870,7 +876,7 @@ class Houses(Act):
             b = Bulbs(K, [(0.70 * math.sin(a), -0.70 * math.cos(a), 0.235) for a in np.linspace(-1.9, 1.9, 13)], 0.038, WARM, 9)
             self.H.append(dict(parts=P, lit=np.array([dr, wi]), bulbs=b))
         ed = [(170, 60, 20), None, (14, 90, 90), None]
-        self.c = Cast(K, n, s.get("env", 0.74), prints=[K.print(envelope_face(None, edge=ed))], tint=[[0.84, 0.76, 0.60]], key="house")
+        self.c = Cast(K, n, s.get("env", 0.74), prints=[K.print(envelope_face(None, edge=ed))], tint=[[0.92, 0.89, 0.82]], key="house")
         self.t0, self.tw, self.t2 = self.time("at"), self.time("warm"), self.time("leave", 1e9)
         self.ws = s.get("warm_secs", 1.5)
         self.step = s.get("step", 0.16)
@@ -922,7 +928,7 @@ class Gate(Act):
         hw, h = self.hw, self.h = 1.55, 4.0
         fl = K.mat(tuple(s.get("floor", [0.10, 0.042, 0.022])), rough=0.28, coat=0.6, type="floor", tex="herringbone_parquet", scale=2.2, bump=0.5)
         K.fix(sm.mesh([(-9, -13, 0), (9, -13, 0), (9, 12, 0), (-9, 12, 0)], [(0, 1, 2), (0, 2, 3)], [(0, 0, 1)] * 4), fl, T(*P))
-        K.fix(sm.sheet(1.9, 17, 1, 1, 0.012), K.mat(tuple(s.get("carpet", [0.012, 0.10, 0.05])), rough=0.9, sheen=0.6, tex="fabric_pattern_07", scale=0.5, bump=0.8), T(P[0], P[1] - 4.5, 0.006))
+        K.fix(sm.sheet(1.9, 12, 1, 1, 0.012), K.mat(tuple(s.get("carpet", [0.012, 0.10, 0.05])), rough=0.9, sheen=0.6, tex="fabric_pattern_07", scale=0.5, bump=0.8), T(P[0], P[1] - 7.0, 0.006))
         v = K.mat(tuple(s.get("curtain", [0.008, 0.11, 0.13])), rough=0.75, sheen=1.0, type="velvet", tex="velour_velvet", scale=0.7, bump=0.35)
         for sx in (-1, 1):
             K.fix(sm.curtain(4.6, 9, 15, 0.18, 11 + sx, 0.0), v, T(P[0] + sx * 4.45, P[1] + 0.35, 0))
@@ -981,7 +987,7 @@ class Gate(Act):
         self.lz = s.get("text_z", h + 0.62)
         # riders
         self.n = s.get("riders", 9)
-        self.c = Cast(K, self.n, 0.86, prints=[K.print(envelope_face(None, edge=[(170, 60, 20), None, (14, 90, 90), None]))], tint=[[0.84, 0.76, 0.60], [0.84, 0.80, 0.72], [0.80, 0.62, 0.42]], key="ride")
+        self.c = Cast(K, self.n, 0.86, prints=[K.print(envelope_face(None, edge=[(170, 60, 20), None, (14, 90, 90), None]))], tint=[[0.92, 0.89, 0.82], [0.90, 0.86, 0.78]], key="ride")
         self.t0 = self.time("at")
         self.tr = self.time("ride", self.t0 - 0.4)
         self.ph = rng.uniform(0, 1, (self.n, 3))

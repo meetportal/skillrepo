@@ -76,6 +76,8 @@ def main():
         print(p, f'{int(j["format"]["size"]) / 1e6:.2f} MB', j["format"]["duration"], "s", [tuple(s.values()) for s in j["streams"]], f"{i} LUFS {tp} dBTP")
         if tp > -1.0 or abs(i + 14) > 0.7:
             print("  !! loudness out of range")
+    sh = sorted(fc.Film(a.id).load().shots, key=lambda q: q["t0"])
+    (fc.ROOT / "reels" / a.id / "shots.json").write_text(json.dumps([{"id": q["name"], "from": round(q["t0"] * 30), "to": round(q["t1"] * 30) - 1, "what": q["name"]} for q in sh], indent=1))
     q = subprocess.run([sys.executable, "tools/qa.py", str(fin / f"{a.name}.mp4"), "--shots", f"reels/{a.id}/shots.json", "--out", str(base / "qa")], cwd=fc.ROOT, capture_output=True, text=True)
     print(re.sub(r"\n+", "\n", q.stdout)[-2600:] or q.stderr[-800:])
     print(subprocess.run([sys.executable, "tools/flashes.py", str(fin / f"{a.name}.mp4")], cwd=fc.ROOT, capture_output=True, text=True).stdout)

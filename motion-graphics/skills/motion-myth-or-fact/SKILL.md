@@ -1,70 +1,137 @@
 ---
 name: motion-myth-or-fact
-description: Build a fast, flat-colour quiz-show reel (1080x1920, 30 fps) in Remotion: a title slam, three myths each asked, timed with a countdown and busted by a rubber stamp with ink splats, then a FACT payoff card with a ticking checklist and the end card. No 3D, no footage. Use for Mail Infra myth-busting reels in Hinglish or English, or any brand that wants a punchy "myth ya fact" short.
+description: Make a filmed-looking quiz show reel (1080x1920, 30 fps) in which a machine with one big eye judges claims and every myth is physically destroyed - shredded, crushed by a falling word, swallowed by a trapdoor - while the fact is built from houses, lamps and doors. Real 3D stage with velvet, brass, bulbs, an audience of envelopes, soft shadows, lens blur, motion blur and synthesised sound, rendered on a plain processor at about 6 seconds a frame. Use for myth busting, "everyone thinks", verdicts, bad advice against good advice, a judge or gatekeeper who explains himself, before and after, in English or Hinglish.
 ---
 
 # motion-myth-or-fact
 
-> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+> **Build to `motion-build`.** Safe zones, words and the ending come from there: no digits, no end card, the brand is Mailinfra, no Poppins or Lora, no music. The stage makes its own sound.
 
-Reference build: `reels/09-hinglish-myth-or-fact` (composition `MythOrFact`, code in `studio/src/v4/reel09/`, entry `entry.ts`). Same voice pipeline as `skills/motion-kinetic-type/SKILL.md`, except pauses are per word: `reels/09-hinglish-myth-or-fact/space.py` holds a `GAPS` map (word index to seconds) so every question gets a suspense beat of about 0.4 s and the answers stay tight. Build with `ENTRY=src/v4/reel09/entry.ts OUT=out/v4 CONC=3 MUSIC=studio/public/music/arpent.mp3 MUSIC_START=58 MUSIC_DB=-12 GL=swangle tools/build.sh 09-hinglish-myth-or-fact MythOrFact <name> <cover s>`.
+You are filming a show in a theatre, not laying out cards. Decide for each claim: which **object** is the claim, how does it **die**, what does the **room** do. Only then the words.
 
-## Format
+## What went wrong in the first versions, so do not repeat it
 
-| Beat | Layout | Move |
-|---|---|---|
-| Title | navy with rotating sunburst rays | MYTH (red) / ya (Lora italic) / FACT? (green) slam in on the words, then lift away as a cream page wipes up; the title becomes a persistent navy pill banner at the top |
-| Myth 1 | card centre on cream | white quote card flips in on Y, words rise in on the voice, envelopes fly into one domain chip, MYTH or FACT buttons with a countdown ring between them, MYTH presses, stamp slams into the card's empty lower right (never on the question), each question line gets its own strike, explanation with a red cross |
-| Myth 2 | horizontal split, yellow over navy | question top, speed gauge bottom; needle slams into red on "full speed", the divider becomes a draining timer, the stamp lands across the divider, then the needle drops and climbs slowly into green on "warm-up" |
-| Myth 3 | full bleed on navy | three dim tile slots drop in on the cut and light up on SPF, DKIM, DMARC, "optional?" with a timer bar, a screen-wide MYTH stamp over a navy scrim with heavy shake, the stamp leaves, then the toggles flip on one by one |
-| Fact | green circle burst | white FACT stamp, a cream card rises with Mail Infra in brand blue and a checklist that ticks on the spoken words |
-| End | the cream fact card grows to full frame in 12 frames (palette bridge), then `EndCard reveal="fade"` starts 7 frames before the card fills | cream, logo, gold mailinfra.co pill |
+Flat cards on one colour; the same front view with two buttons for the whole film; a stamp or a red mark as the only verdict, nothing ever broke; myth and fact differed by one colour; small captions; a list as the ending. `stage.sh check` reports views, sizes, cropped words and timing. Treat it as a to-do list.
 
-## Kit (`studio/src/v4/reel09/parts.tsx`)
+## The story in pictures
 
-- `Stamp`: SVG rubber stamp; a low-frequency displacement warps the edges and a high-frequency noise mask punches ink gaps. Scale 2.4 to 1 on a snap spring with a growing drop shadow, so it reads as falling onto the page.
-- `Splat`: seeded ink droplets that fly out on impact (ellipses stretched along their path that settle round).
-- `Ring`: countdown ring that depletes, ticks every 6 frames with a pulse, with a head dot; no digits (brand bans numbers and counters).
-- `Choice`: pill buttons; the picked one fills and pops, the other dims.
-- `Gauge`, `Toggle`, `Check`, `Rays`, `Dots`, `Shake`, `Word` (spring rise per word).
+- **Somebody judges.** The host is a character: eye, lids, brow, lean, a jaw that follows the voice. Give him an attitude in every shot (squint before a verdict, wide eye in the flood, drooping lid for "sorry").
+- **Every myth dies in another way**, and bigger each time: a banner is shredded, a heap is crushed by the word itself, two things on one rope go down a hole. Then a clear turn: light, sign, audience.
+- **The fact is built**: houses rise, bulbs fill one after the other, doors open, envelopes ride in.
+- **Bad**: red lamp up, key and bulbs down, low hits, silence after. **Good**: warm lamps, bulbs, green sign, soft chord.
+- One idea per picture; the claim as an object of two words at most.
+- Hold a verdict half a second. Let the audience answer it (`mood`).
+- The offer stands on a board on the stage in three beats and the show goes on around it.
 
-## Rules
+A shape that works for 28 s: host looks up (1.5) → claim on a banner, he reads (2.5) → macro of the eye (0.9) → shredded, sign turns to MYTH (0.7) → what really counts, in his beam (1.4) → second claim (1) → avalanche (2) → SPAM falls (1.2) → two on one rope, trapdoor, from below (3.7) → "sorry", close (1.1) → turn, wide (1) → fact built (3) → flight through the gate (1.6) → brand (1.9) → offer (4.8).
 
-- Each myth uses a different layout (card, split, full bleed), and the stamp grows each time (corner, divider, whole screen). Escalation keeps the repeated format from feeling repetitive.
-- Countdown sits in the voice pause after the question; MYTH button presses 4 frames before the spoken "Myth" and the stamp lands on the word with thud plus buzzer. FACT gets thud plus a two-note ding, the only bright sting.
-- Colour has one meaning: red is the myth, green the fact and anything safe, orange the word that matters, brand blue only for Mail Infra.
-- Keep stamp grit moderate: too many ink holes and a thin stamp turns into noise at phone size.
-- No digits anywhere, no "1/3" question counters, no invented stats in the explanations.
+Other stories for the same stage: a talent show where bad subject lines drop through the floor; a courtroom of advice where the judge is a mailbox; a customs officer who explains what he stops; three doors with one right one; an auction of excuses. Change curtain, arches, floor, host paint, iris and lamps first (`theatre`, `host`), then the way things die (own acts), so that no two films look like one.
 
-## Pitfalls found in the finishing pass
+## How it works
 
-- A stamp is decoration: it may hit the card, the divider or empty panel space, never the letters of the question. When the stamp is the whole screen, put a scrim under it and take it away before the next state shows.
-- Text that explains the answer must end above y 1500; the split shot's lower half is tight, so size the gauge to the half, not to the frame.
-- A shot that opens before its first spoken word needs its objects on screen as dim slots, or the cut lands on an empty panel.
-- Cross-dissolving a coloured shot into the cream end card reads as a muddy double exposure; grow a cream object into the frame instead.
-- Title slams at 1.7x scale need the word to fit the frame at the start scale too, or QA flags edge clipping.
+`stage_gl.py` draws every frame about 16 times with ordinary raster graphics and takes the mean: each time through another point of the lens, at another moment of the shutter, with each lamp lit from another point of its disc and the room light from another direction with its own shadow map. So shadows, occlusion, blur and reflections are soft and true, there is **no noise and nothing crawls**, and the camera is free. Path tracing the same stage took 55 s a frame at the lowest useful quality.
 
-## Rules from the blind review
+| File | Does |
+|---|---|
+| `tools/stage.sh` | every step |
+| `tools/stage_acts.py` | the ready acts |
+| `tools/stage_kit.py`, `stage_mesh.py` | paints, prints, letters, shapes |
+| `tools/stage_core.py` | film file, time, light, camera, base class `Act` |
+| `tools/stage_sim.py` | falling boxes with Blender's physics, cached |
+| `tools/stage_gl.py`, `stage_film.py` | the renderer; film curve, glow, grain |
+| `tools/stage_sound.py`, `stage_check.py`, `stage_finish.py`, `stage_voice.py` | sound, plan check, delivery, voice cut from recorded tracks |
 
-- A container must land full: write its text in ghost grey on landing and colour each word on its spoken word.
-- Slam the verdict stamp big and centred first, then shrink it out of the way while the next content flies in; never leave a small stamp alone on an empty panel.
-- Stamps go on the claim being busted (the headline), not on the evidence (the gauge).
-- Overscan any panel that shakes; fade header chrome during a push that would slide content under it.
-- Give every illustration one secondary behaviour: redline shake and glow on the gauge, a squash on each toggle click, a growing shadow when a card lifts.
-- Leave air before each verdict and put a sub under every stamp.
+Heavy files live in `out/stage/` (ignored by git).
 
-## Sound
+## Steps
 
-Synthesized in `reels/09-hinglish-myth-or-fact/sfx.py` into `studio/public/sfx/09-*.wav`: buzzer (detuned square through a one-pole low-pass), two-note bell ding, stamp thud (pitch-dropping sine plus filtered noise crack), card flip (band-passed noise with flutter), countdown tick.
+```bash
+tools/stage.sh setup                          # once per machine
+tools/stage.sh new 220-english-my-show        # copies starter-film.json, runs without a voice
+tools/stage.sh check 220-english-my-show      # until "no problems", or until you can defend what is left
+tools/stage.sh stills 220-english-my-show 0,45,90 4 0.4   # small and quick; look at out/stage/<id>/stills/sheet.jpg
+tools/stage.sh draft 220-english-my-show      # moving, with sound
+tools/stage.sh film 220-english-my-show       # goes on where it stopped
+tools/stage.sh again 220-english-my-show 312-345          # after a change: only these pictures
+tools/stage.sh finish 220-english-my-show my-name         # sound, two copies, loudness, qa, flashes
+```
 
-## Make a new reel in this style
+Voice first: `studio/public/vo/<id>/vo.wav` and `words.json` (`motion-voice`, or `stage_voice.py` with `reels/<id>/voice.json`). In a remote session run `film` detached (`setsid nohup … &`) and wait in the same turn. A still of the whole film: `stills` at the middle of every shot and at every event plus 5 frames.
 
-Start: `python3 tools/new_reel.py --from 09 --id <NN>-<language>-<slug> --comp MythOrFactNew`, then follow "Make a new reel in any style" in the README (script, voice, word indexes, stills, beats, render).
+Times on four cores: check 15 s, twelve small stills 30 s, draft 6 min, film of 28 s about 90 min, one second of film again 3 min. Text, light, camera and timing are as cheap as a still; nothing is baked except the physics (seconds).
 
-- Keep: flat-colour quiz show, title slam, each myth asked with a countdown and busted by a stamp with ink splats, a FACT card with a ticking checklist.
-- Change for the new idea: the three myths, their busting answers, the fact checklist.
-- Scene grammar: title slam; myth 1, 2, 3 each with countdown and stamp; fact card; end card. Key every scene start to the first word of its sentence (`t(i) - 6`) and every hit to its own word.
-- Script shape: three myth lines, each answered in one or two words, then a fact list of three or four; at most 50 words.
-- Variations: colour per round, stamp words (MYTH, FACT, NOPE), layout of the choice row.
-- Fits: myth-busting on any topic.
-- Check before rendering: stills of every scene and transition, meaning text at least 44 px, safe area x 60 to 1020 and y 250 to 1650, no numbers or claims, end card from the reference reel.
+## film.json
+
+`starter-film.json` is small and complete; `reels/204-hinglish-myth-or-fact/film.json` uses nearly everything. Metres, z up, floor 0, audience at negative y, host at y 0.6. Times: seconds, `{"word": i}`, `{"end": i}`, `{"act": name, "event": kind}`, each with `"plus"`.
+
+### Acts
+
+| act | main keys |
+|---|---|
+| `theatre` | `curtain` rgb, `arch`, `arch2` paints, `arches` [[y, half width, height]], `floor` rgb, `floor_scan`, `bulbs` rgb, `hall_lights` |
+| `audience` | `rows seats z tints`, `mood` [{at, do: duck gasp jump calm, secs}] |
+| `host` | `body foot face brow` paints, `iris` rgb, `look` [{at, to: point, "camera" or act}], `lids` [{at, open, low, brow, tilt, pupil, jaw}], `lean` [{at, deg, nod, turn, up}], `sign` [{at, text, tone: name bad good}]; `"text": ""` shows bulbs only, for shots that would cut the word |
+| `letters` | `text` line or lines, `size`, `width` (shrink to), `pos`, `yaw`, `style` myth fact good plain cream, `way` set drop rise pop, `at`, `since`, `step`, `out` {at, how: cut sink fall}, `lit` [{at, level, step}], `rail` true or "each", `board` [width, bottom, top], `font` lilita anton bowlby alfa titan bungee rubik |
+| `banner` | `text`, `size`, `pos`, `at`, `shred`, `until` |
+| `flood` | `at`, `count`, `pos`, `press`, `solids`, `faces`, `until` |
+| `press` | `text`, `at`, `pos`, `paint`, `block` [w, d, h], `until` or `lift` |
+| `trap` | `labels` two, `pos`, `open` [w, d], `at`, `pull`, `since`, `until`, `side`; look up from inside with a camera at z -5 and `"roll": 180` |
+| `houses` | `paints`, `at`, `warm`, `warm_secs`, `until` |
+| `gate` | `pos` (its own place, x 40), `text`, `at`, `ride`, `riders`; behind it a wall of pigeonholes |
+| `figures` | `cast` [{path [{at, pos, yaw, lean, scale, secs, hop}], label, tint, edge, wide, look, tremble, from, until}] |
+| `podium`, `confetti` | `pos size paint from until`; `at count tints` |
+
+A new way to destroy or build something is an own act in `reels/<id>/acts.py`:
+
+```python
+import stage_mesh as sm
+from stage_core import Act, drop, ramp
+from stage_kit import R, S, T
+class Safe(Act):
+    def build(self, K):
+        super().build(K)
+        self.box = K.add(sm.box(1.2, 1.0, 1.2, 0.08), K.mat("steel", tex="concrete_floor_worn_001", bump=0.3))
+        self.at = self.time("at")
+    def plan(self):
+        self.event(self.at, "slam", shake=1.5)                       # sound and camera shake
+    def pose(self, t):                                               # only from t, never from the frame before
+        if t > self.at - 1:
+            self.K.put(self.box, T(0, -1, 0.6 + drop(t, self.at, 6)))
+ACTS = {"safe": Safe}
+```
+
+### Camera
+
+`at`, `to`, `fov` (vertical degrees), `focus` point, `aperture` metres (0.03 deep, 0.05 normal, 0.07 dreamy), `move` one place or a list (a path), `ease` soft linear in out, `ride`, `hand`, `kick`, `roll`, `exposure`. **`fit`** {words, fill, x, y} keeps direction and lens and moves the camera until these words fill the safe area: use it for every shot with a word. Portrait is narrow: at 7 m and fov 44 the frame is 3.2 m wide.
+
+- Neighbouring shots differ by a third in distance or 17 degrees. Low for weight (z 0.7), high for a flood (z 5), from behind the audience for a turn.
+- With the camera behind y -5.5 keep it above z 1.3 or the audience covers the stage.
+- Far away sets need their own `probe`, `box`, `center` and `room_size` (see the `gate` shots): reflections and shadows are taken from there.
+
+### Light
+
+`lights` are lamps with `at to color power cone radius beam level`; `at` and `to` may be an act (`"host.eye"`). `light` changes levels: also `bulbs hall host sign letters pit rollers bad good room haze`. Key from the left front, a cool rim from behind, a soft front lamp for faces, a lamp for the audience. For bad news keep the key at 0.2 to 0.3: a pure red room has no form. Change light within 0.15 to 0.4 s, at most twice in a second.
+
+### Sound
+
+Every event sounds by itself; `"sound": {"gain": {"slam": 1.2}, "add": [{"at", "kind", "secs", "gain"}], "clear_db": 8}`. Extra kinds: `whoosh riser drum hum lid`. Effects step back while the voice speaks. You cannot hear: read the numbers and say that sound was only measured.
+
+## Checks
+
+- [ ] `check` is clean; what is left can be defended
+- [ ] stills of hook, each verdict, turn and offer side by side at thumb size: different pictures, one idea each
+- [ ] each word is read in full before it is covered or cut; no half word at an edge
+- [ ] slam, shred, fall and flight looked at frame by frame at full size
+- [ ] the last two seconds still live
+- [ ] `finish`: about -14 LUFS, true peak at or under -1 dB; look at each frame `flashes.py` names
+
+`qa.py` lists `edge_clipping` for every frame because the scene fills the picture; `check` measures the words.
+
+## Limits
+
+- No glass to look through, no folding cloth, no mimicry beyond eye, lids and jaw.
+- Fast things show 16 steps of blur: above about 200 px a frame render those pictures with 32 (`again <id> <frames> 32`).
+- Things more than 15 m from the `center` of a shot throw no shadow.
+- `flood` heaps are boxes: no bent paper in the heap. What lies under the press is pressed flat, not torn.
+- Anton and other sharp fonts need `"bevel": 0.028`.
+- The pit and the gate hall are plain from other sides than the ones shown.
