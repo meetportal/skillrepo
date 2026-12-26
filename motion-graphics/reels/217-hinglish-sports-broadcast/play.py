@@ -32,7 +32,7 @@ class Train_:
         tension = np.zeros_like(p); T = np.gradient(p, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]
         q -= T * dt * 5.0 * np.exp(-np.arange(s.n) / 14.0)[:, None]                        # the released end whips up along the line
         for i in range(1200):
-            t = i * dt; v = (p - q) / dt; wind = np.array([-2.2, 1.6, 0]) * (1 + .3 * math.sin(3 * t))
+            t = i * dt; v = (p - q) / dt; wind = np.array([-3.4, 1.6, 0]) * (1 + .3 * math.sin(3 * t))
             lift = heavy[:, None] * (np.array([0, 0, 9.0]) * math.exp(-t * 3.0) + 5.5 * np.sin(gust + t * np.array([5.1, 4.3, 6.2]) + np.arange(s.n)[:, None] * .7) * min(1, t * 2))
             drag = (.9 + 2.0 * heavy)[:, None]; a = np.array([0, 0, -9.0]) + lift - drag * (v - wind) * .9
             nq = p.copy(); p = p + (p - q) + a * dt * dt; q = nq

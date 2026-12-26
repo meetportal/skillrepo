@@ -120,7 +120,7 @@ def house(R, w, d, h, detail=1):
     B.c[-2] = roof
     ph = R.uniform(.75, 1.05); th = .16
     gap = R.random() < .3
-    for sx, sy, lx, ly in ((0, -1, w, th), (0, 1, w, th), (-1, 0, th, d), (1, 0, th, d)):
+    for sx, sy, lx, ly in ((0, -1, w, th), (0, 1, w, th), (-1, 0, th, d - 2 * th - .004), (1, 0, th, d - 2 * th - .004)):
         cx, cy = sx * (w / 2 - th / 2), sy * (d / 2 - th / 2)
         if gap:   # pierced parapet: posts and rail
             L = max(lx, ly); n = int(L / .32)
@@ -128,7 +128,7 @@ def house(R, w, d, h, detail=1):
                 q = -L / 2 + L * k / n; B.box((cx + (q if ly == th else 0), cy + (q if lx == th else 0), h + ph * .42), (.13, .13, ph * .84), 0, trim)
             B.box((cx, cy, h + ph * .92), (lx, ly, ph * .16), 0, trim)
         else:
-            B.box((cx, cy, h + ph / 2), (lx, ly, ph), 0, col); B.box((cx, cy, h + ph + .04), (lx + .1, ly + .1, .08), 0, trim)
+            B.box((cx, cy, h + ph / 2), (lx, ly, ph), 0, col); B.box((cx, cy, h + ph + .04), (lx + (.1 if lx > ly else 0), ly + .1 * (1 if lx > ly else 0) + (0 if lx > ly else -.1), .08), 0, trim)
     fl = max(2, int(h / 3.2)); fh = h / fl
     for j in range(fl):
         z = j * fh

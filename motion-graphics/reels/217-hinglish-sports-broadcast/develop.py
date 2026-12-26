@@ -81,16 +81,16 @@ def big(cv, t, text, y, cap, a, b, col=CREAM, x=70, slide=1, maxw=940):
 def behind(cv, s, t):
     n = s.name
     if n == "firki": big(cv, t, "SAARI DOR", 330, 190, 3.56, 9); big(cv, t, "EK SAATH!", 560, 200, 4.46, 9, SAFFRON)
-    if n == "train": big(cv, t, "POORI LIST", 330, 190, 5.70, 6.80); big(cv, t, "EK HI", 320, 230, 6.80, 9, SAFFRON); big(cv, t, "DOMAIN", 600, 230, 7.24, 9)
-    if n == "fall": big(cv, t, "KAT", 640, 290, 9.0, 12, CREAM, x=100); big(cv, t, "GAYI!", 985, 290, 9.0, 12, (255, 70, 50), x=100)
+    if n == "train": pass
+    if n == "fall": big(cv, t, "KAT", 300, 250, 9.0, 12, CREAM); big(cv, t, "GAYI!", 600, 260, 9.0, 12, (255, 60, 40))
     if n == "ustaad": big(cv, t, "USTAAD", 320, 270, 13.80, 19, SAFFRON)
     if n == "three": big(cv, t, "APNA", 310, 215, 15.56, 19, SAFFRON); big(cv, t, "DOMAIN", 575, 215, 16.28, 19)
-    if n == "upar": big(cv, t, "ROZ THODI", 320, 180, 17.52, 20); big(cv, t, "UPAR", 550, 230, 18.18, 20, (120, 240, 160))
+    if n == "upar": big(cv, t, "ROZ THODI", 320, 180, 17.52, 20); big(cv, t, "UPAR", 545, 195, 18.18, 20, (120, 240, 160))
 
 # ---------------------------------------------------------------- television graphics in front
 def bug(cv, t, night):
     """LIVE and the name of the match. No clock, no digits."""
-    x, y = 70, 190
+    x, y = 70, 222
     slab(cv, x, y, x + 118, y + 52, RED if not night else GREEN); put(cv, word("LIVE", 30, CREAM, FLAT, False), x + 26, y + 12)
     slab(cv, x + 126, y, x + 372, y + 52, INK, alpha=.72); put(cv, word("CHHAT CUP", 28, CREAM, FLAT, False), x + 152, y + 13)
     r = 4.5 + 1.5 * math.sin(t * 5)
@@ -102,24 +102,24 @@ def third(cv, t, a, b, tag, title, col, y=1090, cap=128):
 def marks(s, t): c = s.cam(t); return c, (lambda p: project(c, p))
 def front(cv, s, t):
     n = s.name; bug(cv, t, s.night)
-    if n == "hook": third(cv, t, .02 - .3, 1.7, "SANKRANTI", "PATANG FINAL", RED, 1075, 128)
+    if n == "hook": third(cv, t, .02 - .3, 1.7, "SANKRANTI", "PATANG FINAL", RED, 1075, 121)
     if n == "bhai": third(cv, t, 2.0, 3.5, "BHAI", "JALDI MEIN", RED, 1080, 150)
     if n == "black":
         c, P = marks(s, t); f = s.flight(t)
         a, b = P(f["breast"]), P(f["foot"]); k = np.linspace(0, 1, 40)[:, None]; side = 14 * np.sin(k * 9 + 1); L = a * (1 - k * .80) + b * k * .80; stroke(cv, L + np.c_[side[:, 0] + 34, side[:, 0] * .2 + 14], TELE, 11, ease(t, 11.94, 12.42, 1.4))
         third(cv, t, 11.96, 13.3, "SPAM FILTER KA", "MAANJHA", RED, 1090, 150)
-    if n == "ustaad": pass
+    if n == "train": big(cv, t, "POORI", 860, 175, 5.71, 6.80, maxw=520); big(cv, t, "LIST", 1075, 205, 6.02, 6.80, maxw=520); big(cv, t, "EK HI", 855, 185, 6.80, 9, SAFFRON, maxw=540); big(cv, t, "DOMAIN", 1080, 185, 7.24, 9, maxw=560)
     if n == "three":
         c, P = marks(s, t)
-        for i, on in enumerate((14.74, 15.04, 15.34)): p = P(s.place(i, t)); stroke(cv, ring(p, 205, 215, .2 + i), TELE, 10, ease(t, on, on + .34, 1.5))
+        for i, on in enumerate((14.74, 15.04, 15.34)): p = P(s.place(i, t)); stroke(cv, ring(p, 212, 222, .2 + i), TELE, 10, ease(t, on, on + .34, 1.5))
     if n == "upar":
         y0 = [1435, 1180, 925]
         for i, on in enumerate((17.56, 17.92, 18.24)):
             u = ease(t, on - .1, on + .18, 1.6); x = 95 + i * 300; stroke(cv, [(x + 285 * q, y0[i]) for q in np.linspace(0, 1, 20)], TELE, 9, u)
             if i < 2: stroke(cv, [(x + 285, y0[i] - 255 * q) for q in np.linspace(0, 1, 20)], TELE, 9, ease(t, on + .14, on + .34, 1.4))
     if n == "reply":
-        c, P = marks(s, t); u = ease(t, 19.16, 19.55, 1.4); v = 1 - ease(t, 20.0, 20.15)
-        if u > 0 and v > 0 and t < 20.16: q = np.zeros_like(cv); m = cv.copy(); stroke(m, ring((620, 1330), 150, 95, .1), TELE, 10, u); stroke(m, [(620 + 10 * math.sin(k * 3), 1190 - 230 * k) for k in np.linspace(0, 1, 20)], TELE, 10, ease(t, 19.5, 19.75)); cv[:] = cv * (1 - v) + m * v
+        c, P = marks(s, t); u = ease(t, 19.16, 19.55, 1.4); v = 1 - ease(t, 19.72, 19.86)
+        if u > 0 and v > 0 and t < 19.87: q = np.zeros_like(cv); m = cv.copy(); stroke(m, ring((620, 1330), 150, 95, .1), TELE, 10, u); stroke(m, [(620 + 10 * math.sin(k * 3), 1190 - 230 * k) for k in np.linspace(0, 1, 20)], TELE, 10, ease(t, 19.5, 19.75)); cv[:] = cv * (1 - v) + m * v
     wipe(cv, t, 13.10)
 def wipe(cv, t, at, d=.30):
     """Leaning bands of kite paper cross the picture; the cut hides under them."""
@@ -144,10 +144,13 @@ def make(f, tag=""):
         P = plate(s.name, tag); mid = round((s.t0 + s.t1) / 2 * FPS) / FPS; c0 = s.cam(mid); ph, pw = P.shape[:2]
         A = lens(c0, pw, ph, s.wide) @ frame_of(c0) @ frame_of(c).T @ np.linalg.inv(lens(c, w, h)); bg = cv2.warpPerspective(P, A, (w, h), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
     else:
-        rgb, z = exr(OUT / (s.name + tag) / f"back_{f:04d}.exr"); bg = cv2.resize(hazed(rgb, z, night).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)
+        q = OUT / (s.name + tag) / f"back_{f:04d}.exr"
+        if tag and not q.exists(): rgb, z = np.full((h, w, 3), .12, np.float32), np.ones((h, w), np.float32)     # drafts may lack a layer
+        else: rgb, z = exr(q)
+        bg = cv2.resize(hazed(rgb, z, night).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)
     bg = np.maximum(bg, 0)
     if s.name == "macro":                                              # out of focus: the black kite waits behind the strings
-        q = np.zeros((h, w), np.float32); x, y, r = (700 - 90 * (t - 8.3)) * SC, (520 + 60 * (t - 8.3)) * SC, 430 * SC; cv2.fillPoly(q, [np.array([(x, y - r), (x + r, y + r * .1), (x + r * .1, y + r), (x - r, y - r * .1)], np.int32)], 1.0); q = disc(q, 60 * SC)[..., None]; bg = bg * (1 - q * .9)
+        q = np.zeros((h, w), np.float32); x, y, r = (700 - 90 * (t - 8.3)) * SC, (520 + 60 * (t - 8.3)) * SC, 430 * SC; cv2.fillPoly(q, [np.array([(x, y - r), (x + r, y + r * .1), (x + r * .1, y + r), (x - r, y - r * .1)], np.int32)], 1.0); q = disc(q, 60 * SC)[..., None]; bg = bg * (1 - q * .97)
     lay = np.zeros((h, w, 4), np.float32); cv = np.zeros((h, w, 3), np.float32); behind(cv, s, t)
     if cv.any():                                                       # type stands in the air behind the kites and takes a little of the sky's light
         one = np.ones((h, w, 3), np.float32); behind(one, s, t); al = np.clip(1 - (one - cv).mean(2, keepdims=True), 0, 1); lin = (np.clip(cv, 0, 1) ** 2.2) * (1.35 if not night else .62) * (1 / 1.0); bg = bg * (1 - al) + lin

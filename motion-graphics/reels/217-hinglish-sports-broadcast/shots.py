@@ -55,7 +55,7 @@ class Hook(Shot):
 class Bhai(Shot):
     """From behind, on the roof: he tugs, he cannot wait."""
     name = "bhai"; t0, t1 = 1.62, 3.42; act_f = 2.0; soft = 10; act_spp = 48
-    def cam(s, t): u = ease(t, 1.5, 3.5); return cam(np.array([.62 - .22 * u, -2.25 + .2 * u, 1.36]) + hand(t, .006), (.24, 0, 1.86), 33, 2)
+    def cam(s, t): u = ease(t, 1.5, 3.5); return cam(np.array([.62 - .22 * u, -2.25 + .2 * u, 1.36]) + hand(t, .006), (.24, 0, 1.70), 33, 2)
     def town(s, t): return np.array([0, -30, 19.0])
     focus = (0, 0, 1.5)
     def act(s, W):
@@ -85,7 +85,7 @@ class Train(Shot):
     def u(s, t): return ease(t, s.t0 - .35, s.t1 + .12, 1.5)
     def cam(s, t):
         u = s.u(t); q = TRAIN.at(15.6 - 12.6 * u); a = 1.2 - 1.9 * u
-        return cam(q + np.array([1.7 * math.sin(a), -2.1 - .7 * u, 1.75 - .25 * u]) + hand(t, .01), TRAIN.at(max(-2.2, 11.6 - 14.2 * u)) + [0, 0, .9], 24, 14 * math.cos(3 * u))
+        return cam(q + np.array([1.7 * math.sin(a), -2.1 - .7 * u, 1.75 - .25 * u]) + hand(t, .01), TRAIN.at(max(-2.2, 11.6 - 14.2 * u)) + [0, 1.0 + 2.2 * u, .9], 24, 14 * math.cos(3 * u))
     def town(s, t): return s.cam(t)["at"] + np.array([-6, 10, 13.2])
     def act(s, W): return W.train(None) + W.foot()
     focus = "train"
@@ -101,16 +101,16 @@ class Macro(Shot):
 class Fall(Shot):
     """The cut train loses its wind and comes down over the roofs."""
     name = "fall"; t0, t1 = 9.72, 10.92; act_f = 0
-    def cam(s, t): return cam((-1.2, -5.2, 3.6) + hand(t, .03), (-2.9, 2.6, 7.6 - 3.8 * ease(t, 9.72, 11.0, 1.4)), 22, 8)
+    def cam(s, t): return cam((-.4, -6.4, 3.2) + hand(t, .03), (-4.3, 2.6, 7.6 - 3.8 * ease(t, 9.72, 11.0, 1.4)), 22, 8)
     def town(s, t): return np.array([8, -40, 25.0])
     def act(s, W): return W.train(SNAP)
 
 class Black(Shot):
     """The one that cut it: SPAM FILTER, close, its string glittering, the mails falling behind it."""
     name = "black"; t0, t1 = 10.92, 13.10; act_f = 0; sky = dict(SKY1, tint=(1.0, .46, .36), strength=.40)
-    def cam(s, t): return cam(hand(t, .012), (0, 10, 2.0 + .15 * ease(t, 10.9, 13)), 40 + 3 * ease(t, 10.9, 13), 2)
+    def cam(s, t): return cam(hand(t, .012), (0, 10, 1.25 + .15 * ease(t, 10.9, 13)), 40 + 3 * ease(t, 10.9, 13), 2)
     def town(s, t): return np.array([20, -34, 26.0])
-    F = flyer((.0, 6.4, 1.72), .07, 3.0, (.26, .03, .04), .06, 2)
+    F = staticmethod(flyer((.0, 6.4, 1.72), .07, 3.0, (.26, .03, .04), .06, 2))
     def flight(s, t): p, r = s.F(t); return dict(breast=p + turn(*r) @ np.array([0, -.03, -.27]) * 3.05, foot=np.array([-1.7, 2.2, -3.0]))
     def act(s, W):
         f = flyer((.0, 6.4, 1.72), .07, 3.0, (.26, .03, .04), .06, 2); A = [fly(W, "black", "spam", f, 3.05, flap=1.0, through=.35)]
@@ -120,7 +120,7 @@ class Black(Shot):
 class Ustaad(Shot):
     """Blue hour. Three spools side by side, three colours, each turning slowly on its own."""
     name = "ustaad"; t0, t1 = 13.10, 14.62; act_f = 4; night = 1; sky = SKY2; sunp = None; soft = 9
-    def cam(s, t): u = ease(t, 13.0, 14.8); return cam(np.array([-1.75 + 1.0 * u, -3.7, 1.12]) + hand(t, .005), (0, 0, .86), 30, -1)
+    def cam(s, t): u = ease(t, 13.0, 14.8); return cam(np.array([-1.75 + 1.0 * u, -3.7, 1.12]) + hand(t, .005), (-.10, 0, .86), 29, -1)
     def town(s, t): return np.array([0, -30, 22.0])
     focus = (0, -.4, .5)
     def act(s, W): return W.spool_scene([dict(x=(i - 1) * 1.12, thread=c, turns=lambda t, i=i: 1.9 * t + i, left=lambda t: .95, wild=0) for i, c in enumerate(((1.0, .36, .04), (.03, .62, .62), (.52, .20, .85)))], t0=s.t0, night=True) + [W.person("ustaad", (.55, 2.0, -.55), 3.0, 1.05, "sway", 0, .4, pose="sit", kurta=(.80, .78, .70), legs=(.7, .7, .66), cap=(.75, .18, .10), dupatta=(.75, .30, .06))]
@@ -130,9 +130,9 @@ class Three(Shot):
     name = "three"; t0, t1 = 14.62, 17.42; mode = "back"; night = 1; sky = SKY2; sunp = None; blur = .5
     def cam(s, t):
         u = ease(t, 14.2, 17.8, 1.4); a = -.85 + .75 * u; c = np.array([0, 0, -1.0])
-        return cam(np.array([math.sin(a) * 6.2, -math.cos(a) * 6.2 + .5, 11.8 - 2.2 * u]) + hand(t, .02), c + [0, 1.2 - .4 * u, -2.6], 27, -10 + 12 * u)
+        return cam(np.array([math.sin(a) * 6.2, -math.cos(a) * 6.2 + .5, 11.8 - 2.2 * u]) + hand(t, .02), c + [0, 4.6 - .3 * u, -2.6], 27, -10 + 12 * u)
     def town(s, t): return s.cam(t)["at"] * 1.0 + np.array([0, 60, 26.0])
-    SPOTS = ((-2.35, .1, 1.7), (.05, 2.6, 2.7), (2.4, -.1, 1.2)); FEET = ((-7.5, -1.5, -15), (.4, 2.5, -15), (7.5, -2.5, -15))
+    SPOTS = ((-2.35, .1, 1.7), (.05, 2.6, 2.7), (2.4, -.1, 1.2)); FEET = ((-13, -7, -15), (0, -9, -15), (13, -8, -15))
     def place(s, i, t): return flyer(s.SPOTS[i], .14, 2 + .3 * i, (-.78, .02, -.25), .10, i * 2)(t)[0]
     def act(s, W):
         A = []
@@ -144,7 +144,7 @@ class Three(Shot):
 class Upar(Shot):
     """Long lens: every day a little higher."""
     name = "upar"; t0, t1 = 17.42, 18.86; night = 1; sky = SKY2; sunp = None
-    def cam(s, t): return cam(hand(t, .012), (0, 10, 2.7 + .5 * ease(t, 17.4, 18.8)), 36, 0)
+    def cam(s, t): return cam(hand(t, .012), (0, 10, 3.15 + .45 * ease(t, 17.4, 18.8)), 36, 0)
     def town(s, t): return np.array([-15, -30, 25.0])
     def act(s, W):
         A = []
@@ -164,12 +164,12 @@ class Reply(Shot):
             u = np.clip((t - 19.78) / .62, 0, 1); u = 1 - (1 - u) ** 2.6; o = max(0, t - 20.40); b = .10 * math.exp(-o * 4) * math.sin(o * 16) if o else 0
             p = np.array([1.6, 11.0, -4.6]) * (1 - u) + np.array([.0, 5.0, 1.72]) * u + np.array([.03 * math.sin(3 * t), 0, b + .03 * math.sin(4 * t)]); return p, (.22, .70 * (1 - u) + .04 * math.sin(3 * t) + b, .12 * (1 - u))
         A = [fly(W, "reply", "reply", f, 3.0, glow=.45, flap=1.3)]; b = breast(W, f, 3.0); A.append(W.string("sr", lambda t: W.sag(b(t), [1.3, 2.2, -3.2], .08), .012, W.thread("thr", (.35, 1, .5), 1.6)))
-        A += W.lanterns(n=46, t0=20.30, seed=2); A += W.crowd([(-1.6, 6.2), (-.7, 6.7), (.45, 6.3), (1.5, 6.6)], -2.75, seed=12); W.parapet(7.2, -1.70, night=True); W.glow_light((0, 3.5, -2.2), 60); return A
+        A += W.lanterns(n=46, t0=20.30, seed=2); A += W.crowd([(-1.6, 6.2), (-.7, 6.7), (.45, 6.3), (1.5, 6.6)], -3.55, seed=12); W.parapet(7.2, -2.45, night=True); W.glow_light((0, 3.5, -2.2), 12); return A
 
 class Name(Shot):
     """Along the lantern string: the name on a paper banner under the kite."""
     name = "name"; t0, t1 = 21.62, 23.96; night = 1; sky = SKY2; sunp = None; soft = 7; act_f = 0
-    def cam(s, t): u = ease(t, 21.4, 24.0, 1.5); return cam(np.array([2.6 - 2.3 * u, -.4 + .5 * u, -1.35 + 1.1 * u]) + hand(t, .01), (0, 8.4, 1.55), 33, -7 + 7 * u)
+    def cam(s, t): u = ease(t, 21.4, 24.0, 1.5); return cam(np.array([2.6 - 2.3 * u, -.4 + .5 * u, -1.35 + 1.1 * u]) + hand(t, .01), (0, 8.4, 1.85), 40, -7 + 7 * u)
     def town(s, t): return np.array([-20, -30, 26.0])
     def act(s, W): return W.name_scene()
 

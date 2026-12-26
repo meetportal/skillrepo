@@ -16,7 +16,7 @@ class Cast:
         A = []
         for i in range(TRAIN.N):
             def path(t, i=i): p, r = TRAIN.kite(t, i, cut); return p * scale + offset, rot(*r)
-            A.append(kite(f"t{i}", "mail_red", path, 1.0 * scale, i * 1.3, 1.1 if cut is None else (lambda t: 1.1 if t < cut else 2.6)))
+            A.append(kite(f"t{i}", "mail_red", path, (1.0 if cut is None else 1.75) * scale, i * 1.3, 1.1 if cut is None else (lambda t: 1.1 if t < cut else 2.6)))
         A.append(s.string("trainline", lambda t: TRAIN.line(t, cut) * scale + offset + np.array([0, -.04, 0]), .010 if cut is None else .022, s.thread(), TRAIN.n))
         return A
 
@@ -47,7 +47,7 @@ class Cast:
         """The one roof where the one string ends."""
         b = TRAIN.base[0]; B = Build(); mats = [plaster("ledge", "painted_plaster_wall", .5, dirt=.5), plaster("ledgetop", "concrete_floor_worn_001", .4, dirt=.35)]; z = b[2] - 1.1; c = (.86, .60, .34); x, y = b[0] - .1, b[1] - .3
         B.box((x, y, z - 5), (5.2, 4.4, 10), 0, c, top=1); B.c[-2] = (.62, .55, .5)
-        for q in ((x, y - 2.1, 5.2, .16), (x, y + 2.1, 5.2, .16), (x - 2.5, y, .16, 4.4), (x + 2.5, y, .16, 4.4)): B.box((q[0], q[1], z + .35), (q[2], q[3], .7), 0, c); B.box((q[0], q[1], z + .73), (q[2] + .1, q[3] + .1, .07), 0, (.95, .75, .5))
+        for q in ((x, y - 2.1, 5.2, .16), (x, y + 2.1, 5.2, .16), (x - 2.5, y, .16, 4.0), (x + 2.5, y, .16, 4.0)): B.box((q[0], q[1], z + .35), (q[2], q[3], .7), 0, c); B.box((q[0], q[1], z + .73), (q[2] + .1, q[3] + (.1 if q[2] > 1 else -.06), .07), 0, (.95, .75, .5))
         link(D.objects.new("roof", B.mesh("roof", mats))); return [person("bhai", (b[0] - .22, b[1] - .34, z), .1, 1, "sway", 0, .2, pose="fly", kurta=(.80, .42, .06), legs=(.80, .76, .68), long=.60)]
     # ---- spools
     def spool(s, name, x, col, turns, left, wild, night):
@@ -97,7 +97,7 @@ class Cast:
             if sp["wild"]:
                 def line(t, S=S):                                          # the string leaps off, whips and leaves the picture at the top
                     a = S.top(t); k = np.linspace(0, 1, 160)[:, None]; b = np.array([.55, .9, 3.6]); g = min(1, max(0, (t - 3.85) * 2.2)); p = a * (1 - k) + b * k
-                    amp = g * np.sin(np.pi * k ** .8); return p + amp * np.c_[.26 * np.sin(k * 17 - t * 33) + .10 * np.sin(k * 41 - t * 57), .16 * np.cos(k * 15 - t * 29), .05 * np.sin(k * 23 - t * 41)]
+                    amp = g * np.sin(np.pi * k ** .8); return p + amp * np.c_[.24 * np.sin(k * 17 - t * 17) + .07 * np.sin(k * 41 - t * 25), .16 * np.cos(k * 15 - t * 15), .05 * np.sin(k * 23 - t * 21)]
                 A.append(string("run", line, .0115, th, 160))
                 for q in range(3):                                         # loose loops thrown over the ledge
                     def loop(t, q=q):
@@ -210,7 +210,7 @@ class Cast:
         from shots import flyer; A = []
         f = flyer((.05, 8.4, 3.05), .05, 2.2, (.24, 0, .02), .05, 1); A.append(kite("k", "mail_teal", lambda t: (f(t)[0], rot(*f(t)[1])), 2.0, glow=.30)); foot = lambda t: f(t)[0] + rot(*f(t)[1]) @ np.array([0, 0, -1.02])
         def place(t): p = foot(t); w = .05 * math.sin(2.1 * t); u = 1 - (1 - np.clip((t - 21.74) / .5, 0, 1)) ** 3; return p + np.array([w, 0, -.18]), (.10 * math.sin(1.9 * t) - 1.5 * (1 - u), .015 * math.sin(2.4 * t), .05 * math.sin(1.3 * t))
-        A += s.banner("nm", "ban_name", place, 4.35, 1.28, 1.5)
+        A += s.banner("nm", "ban_name", place, 4.35, 1.28, 1.2)
         for q, x in ((0, -2.1), (1, 2.1)): A.append(string(f"h{q}", lambda t, x=x: sag(foot(t), place(t)[0] + rot(*place(t)[1]) @ np.array([x, 0, 0]), .02, 12), .010, s.thread("h", (1, .7, .3), .8), 12))
         for i in range(9):                                                   # lanterns climbing the string of this kite, past the lens
             def lp(t, i=i): k = (i * .115 + (t - 21.6) * .035); p = np.array([-.5, 2.2, -1.9]) * (1 - k) + np.array([-3.4, 13, 7.6]) * k; return p + [0, 0, .05 * math.sin(3 * t + i)], (0, .10 * math.sin(2.3 * t + i), .4 + i)
@@ -223,19 +223,19 @@ class Cast:
         def rise(t, on, d=.42): u = np.clip((t - on) / d, 0, 1); v = 1 - (1 - u) ** 3; return v + .07 * math.sin(u * math.pi * 2) * (1 - u)
         gone = lambda t: ease(t, 25.12, 25.46, 2)
         rope = lambda t, z, x: np.array([x, Y, z - .10 * (1 - (x / 3.6) ** 2) + .02 * math.sin(2 * t + x)])
-        ZR, ZB, ZU = 5.42, 3.92, 2.92
+        ZR, ZB, ZU = 5.62, 3.90, 2.86
         for i, c in enumerate("FREE"):
             x = -1.80 + i * 1.20; on = 24.0 + i * .055
-            def pl(t, x=x, on=on, i=i): r = rise(t, on); g = gone(t); return rope(t, ZR, x) + [0, 0, -7.5 * (1 - r) + 6.0 * g], (.04 * math.sin(2.6 * t + i), .05 * math.sin(2.1 * t + i * .9) + .10 * (1 - r), .04 * math.sin(1.5 * t + i))
-            A.append(s.lantern(f"L{i}", pl, 1.10, 1.32, .8, f"lan_{i}_{c}", 1.9, g=14))
-        A.append(string("ropeA", lambda t: np.array([rope(t, ZR + .0, x) for x in np.linspace(-4, 4, 40)]) + [0, 0, 6.0 * gone(t) + 9 * (1 - rise(t, 23.9))], .012, s.thread("h", (1, .7, .3), .8), 40))
+            def pl(t, x=x, on=on, i=i): r = rise(t, on); g = gone(t); return rope(t, ZR, x) + [0, 0, -7.5 * (1 - r) + 8.5 * g], (.04 * math.sin(2.6 * t + i), .05 * math.sin(2.1 * t + i * .9) + .10 * (1 - r), .04 * math.sin(1.5 * t + i))
+            A.append(s.lantern(f"L{i}", pl, 1.10, 1.32, .8, f"lan_{i}_{c}", 1.5, g=14))
+        A.append(string("ropeA", lambda t: np.array([rope(t, ZR + .0, x) for x in np.linspace(-4, 4, 40)]) + [0, 0, 8.5 * gone(t) + 9 * (1 - rise(t, 23.9))], .012, s.thread("h", (1, .7, .3), .8), 40))
         def pb(t): r = rise(t, 24.42); return rope(t, ZB, 0) + [6.5 * gone(t), 0, -6.5 * (1 - r)], (.06 * math.sin(1.9 * t), 0, .03 * math.sin(1.2 * t))
-        A += s.banner("b1", "ban_start", pb, 4.75, .95, 1.5)
+        A += s.banner("b1", "ban_start", pb, 4.75, .95, 1.1)
         def pu(t): r = rise(t, 24.72); return rope(t, ZU, 0) + [0, .0, -6 * (1 - r)], (.05 * math.sin(1.7 * t + 1), 0, .03 * math.sin(1.1 * t + 2))
-        A += s.banner("b2", "ban_url", pu, 4.75, 1.19, 1.5)
+        A += s.banner("b2", "ban_url", pu, 4.75, 1.19, 1.2)
         def p1(t): r = rise(t, 25.36); return rope(t, 5.45, 0) + [0, 0, 6.5 * (1 - r)], (.05 * math.sin(1.8 * t), 0, .03 * math.sin(1.3 * t))
         def p2(t): r = rise(t, 26.34); return rope(t, 4.12, 0) + [-6.5 * (1 - r), 0, 0], (.05 * math.sin(1.6 * t + 2), 0, .03 * math.sin(1.5 * t + 1))
-        A += s.banner("b3", "ban_pay1", p1, 4.4, 1.22, 1.5); A += s.banner("b4", "ban_pay2", p2, 4.75, 1.08, 1.5)
+        A += s.banner("b3", "ban_pay1", p1, 4.4, 1.22, 1.1); A += s.banner("b4", "ban_pay2", p2, 4.75, 1.08, 1.1)
         for q, x in ((0, -2.9), (1, 2.9)): A.append(string(f"side{q}", lambda t, x=x: sag([x * 1.02, Y + .15, -5], [x * .98, Y + .15, 12], 0), .010, s.thread("h", (1, .7, .3), .8)))
         from shots import flyer
         for i, (x, n) in enumerate(((-1.6, "mail_orange"), (0.05, "mail_teal"), (1.65, "mail_violet"))):

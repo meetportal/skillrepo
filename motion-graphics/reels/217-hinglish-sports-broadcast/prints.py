@@ -96,7 +96,7 @@ def reply():
     d.polygon([(c - N * .13, y), (c - N * .05, y - N * .045), (c - N * .05, y + N * .045)], fill=cream)
     save(hem(paper(im, 12), .8), "reply")
 
-def lantern(name, text, base, ink, w=1024, h=1200, font=BOWLBY, fw=.66, fh=.56):
+def lantern(name, text, base, ink, w=1024, h=1200, font=BOWLBY, fw=.80, fh=.64):
     im = Image.new("RGB", (w, h), base); d = ImageDraw.Draw(im)
     centred(d, text, font, w / 2, h * .5, w * fw, h * fh, ink)
     d.rectangle((0, 0, w, h * .07), fill=ink); d.rectangle((0, h * .93, w, h), fill=ink)

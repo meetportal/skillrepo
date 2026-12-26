@@ -58,8 +58,8 @@ def figure(pose="fly", kurta=(.75, .30, .08), legs=(.75, .70, .60), skin=(.30, .
 
 def cloth_mat():
     if "people" in D.materials: return D.materials["people"]
-    m, N = material("people"); o = N.n("ShaderNodeOutputMaterial"); b = N.n("ShaderNodeBsdfPrincipled"); a = N.n("ShaderNodeVertexColor", layer_name="col"); b.inputs["Roughness"].default_value = .8
-    b.inputs["Sheen Weight"].default_value = .5; N.l(a.outputs[0], b.inputs[0]); N.l(b.outputs[0], o.inputs[0]); return m
+    m, N = material("people"); o = N.n("ShaderNodeOutputMaterial"); b = N.n("ShaderNodeBsdfPrincipled"); a = N.n("ShaderNodeGamma"); a.inputs[1].default_value = 1.5; a0 = N.n("ShaderNodeVertexColor", layer_name="col"); N.l(a0.outputs[0], a.inputs[0]); b.inputs["Roughness"].default_value = .8
+    b.inputs["Sheen Weight"].default_value = .5; dk = N.n("ShaderNodeMix", data_type="RGBA", blend_type="MULTIPLY"); dk.inputs[0].default_value = 1; dk.inputs[7].default_value = (.5, .5, .5, 1); N.l(a.outputs[0], dk.inputs[6]); N.l(dk.outputs[2], b.inputs[0]); N.l(b.outputs[0], o.inputs[0]); return m
 
 def person(name, at, turn=0, size=1.0, move="sway", ph=0, amp=1.0, **kw):
     """move: sway, jump, tug(function of time -> -1..1)"""
