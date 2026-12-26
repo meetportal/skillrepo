@@ -1,0 +1,104 @@
+{
+ "duration": 28.9, "vo_at": 0.15, "place": "parlour",
+ "machines": [
+  {"plate": "EK DOMAIN", "slots": 1, "colors": {"shell": [0.30, 0.010, 0.010], "face": [0.30, 0.010, 0.010]}, "dial": "SAFE LIMIT"},
+  {"plate": "ALAG DOMAINS", "slots": 5, "warm": "WARM-UP", "plate_style": {"enamel": "#0b5f49"}, "trim": "brass", "colors": {"trim": "brass", "shell": [0.006, 0.11, 0.075], "face": [0.006, 0.11, 0.075], "ball": [0.70, 0.30, 0.03]}, "dial": "SAFE LIMIT"}
+ ],
+ "strips": {"main": ["cherry", "envelope", "bell", "star", "coin", "clover", "diamond", "envelope", "crown"], "beside": ["cherry", "star", "clover", "bell", "diamond", "crown"]},
+ "spins": [
+  {"at": 1.72, "from": -1.2, "land": ["I:good", "N:good", "B:good", "O:good", "burnt"], "stops": [-0.9, -0.8, -0.7, -0.3, 1.72], "creep": {"drum": 4, "secs": 1.9, "tiles": 2.0, "pass": ["X:good"]}},
+  {"at": {"word": 14, "plus": 0.04}, "from": 4.85, "land": ["S:bad", "P:bad", "A:bad", "M:bad", "skull"], "lead": 0.36},
+  {"at": {"word": 19, "plus": 0.10}, "from": 7.0, "land": ["invoice", "G:bad", "A:bad", "Y:bad", "A:bad"], "stops": [{"word": 17, "plus": 0.06}, {"word": 19, "plus": -0.26}, {"word": 19, "plus": -0.14}, {"word": 19, "plus": -0.02}, {"word": 19, "plus": 0.10}]},
+  {"at": {"word": 42, "plus": 0.10}, "from": 18.45, "land": ["I:good", "N:good", "B:good", "O:good", "X:good"], "stops": [19.0, 19.2, 19.4, 19.6, {"word": 42, "plus": 0.10}]},
+  {"at": {"word": 44, "plus": 0.12}, "from": 21.2, "land": ["R:gold", "E:gold", "P:gold", "L:gold", "Y:gold"], "lead": 0.32},
+  {"at": {"word": 50, "plus": 0.12}, "from": 23.9, "land": ["F:good", "R:good", "E:good", "E:good", "envelope"], "lead": 0.30}
+ ],
+ "signs": {
+  "marquee": [
+   {"at": 0, "text": "KISMAT", "style": {"glass": "#7a0d18", "ink": "#ffe9b0"}, "letters": [{"at": {"word": 24, "plus": -0.10}, "to": 0, "secs": 0.85, "order": [4, 1, 5, 0, 3, 2], "soft": 0.7}]},
+   {"at": 12.0, "text": "MAILINFRA", "style": {"glass": "#0b5f49", "ink": "#fff0c8"}},
+   {"at": {"word": 47, "plus": -0.10}, "text": "MAILINFRA", "style": {"glass": "#0b5f49", "ink": "#fff0c8"}, "letters": [{"at": 23.2, "to": 1, "secs": 0.75, "soft": 1.0}]},
+   {"at": 24.9, "text": "mailinfra.co", "style": {"glass": "#0b5f49", "ink": "#fff0c8"}}
+  ],
+  "pay": [
+   {"at": 0, "text": "DAAV\nLAGAO", "style": {"glass": "#f3c46a", "ink": "#7a0d18"}},
+   {"at": 12.0, "text": "", "style": {"glass": "#fbe2a6", "ink": "#0a4a38"}},
+   {"at": 24.9, "text": "MEIN START KARO", "style": {"glass": "#fbe2a6", "ink": "#0a4a38"}},
+   {"at": {"word": 54, "plus": -0.04}, "text": "PAISE TAB,\nJAB KAAM KARE", "style": {"glass": "#fbe2a6", "ink": "#0a4a38"}}
+  ]
+ },
+ "lamps": {"key": 0.8, "fill": 0.6, "room": 1.0, "street": 1.0, "drums": 1.0, "marquee": 0.9, "pay": 0.6, "bulbs": 0.8, "bulbs2": 0.8, "tray": 0.7, "columns": [1.0, 0.42, 0.12], "alarm": 0, "sun": 0, "dome": 0, "hot": 0, "inside": 0},
+ "light": [
+  {"at": 1.72, "set": {"columns": [0.9, 0.03, 0.01], "bulbs": 0.15, "bulbs2": 0.15, "drums": 0.7}, "secs": 0.25},
+  {"at": 2.1, "set": {"columns": [1.0, 0.42, 0.12], "bulbs": 0.8, "bulbs2": 0.8, "drums": 1.0}, "how": "snap"},
+  {"at": {"word": 14, "plus": 0.04}, "set": {"key": 0.16, "room": 0.25, "alarm": 1.0, "dome": 1.0, "columns": [1.0, 0.02, 0.01], "bulbs": 0.0, "bulbs2": 0.0, "marquee": 0.35, "pay": 0.12, "drums": [0.95, 0.62, 0.50]}, "secs": 0.22},
+  {"at": 7.0, "set": {"alarm": 0.55, "dome": 0.5, "columns": [0.6, 0.015, 0.006], "drums": [0.95, 0.70, 0.55]}, "secs": 0.4},
+  {"at": {"word": 19, "plus": 0.10}, "set": {"alarm": 1.0, "dome": 1.0, "drums": [0.9, 0.50, 0.40]}, "secs": 0.2},
+  {"at": 9.55, "set": {"alarm": 0.0, "dome": 0.0, "columns": [0.10, 0.02, 0.01], "marquee": 0.95, "key": 0.10, "room": 0.35, "drums": 0.15, "pay": 0.05}, "how": "snap"},
+  {"at": {"word": 24}, "set": {"columns": 0.0, "room": 0.15, "drums": 0.05, "pay": 0.0}, "secs": 0.9, "how": "fail"},
+  {"at": 12.0, "set": {"key": 0.9, "room": 0.8, "hot": 1.0, "inside": 0.5, "marquee": 0.0, "drums": 0.0, "columns": 0.0, "bulbs": 0, "bulbs2": 0}, "how": "snap"},
+  {"at": 13.3, "set": {"marquee": 0.8, "pay": 0.6, "columns": [1.0, 0.62, 0.20], "bulbs": 0.8, "bulbs2": 0.8, "drums": 0.9, "hot": 0.0}, "secs": 0.35},
+  {"at": 14.1, "set": {"key": 1.0, "room": 1.0, "inside": 0.7, "hot": 0.0, "sun": 0.35, "columns": [1.0, 0.62, 0.20]}, "how": "snap"},
+  {"at": 15.55, "set": {"valve0": 1.0}, "secs": 0.55, "how": "warm"}, {"at": 15.75, "set": {"valve1": 1.0}, "secs": 0.55, "how": "warm"},
+  {"at": 15.95, "set": {"valve2": 1.0}, "secs": 0.55, "how": "warm"}, {"at": 16.15, "set": {"valve3": 1.0}, "secs": 0.55, "how": "warm"}, {"at": 16.35, "set": {"valve4": 1.0}, "secs": 0.55, "how": "warm"},
+  {"at": 18.3, "set": {"sun": 0.5, "columns": [1.0, 0.62, 0.20], "drums": 1.0, "inside": 0.3}, "how": "snap"},
+  {"at": {"word": 42, "plus": 0.10}, "set": {"sun": 1.0, "columns": [0.25, 1.0, 0.45], "drums": 1.15, "key": 1.1}, "secs": 0.3},
+  {"at": 21.0, "set": {"columns": [1.0, 0.70, 0.22], "tray": 1.5}, "secs": 0.2}
+ ],
+ "chase": [{"at": 0, "until": 1.6, "hz": 1.4}, {"at": 4.35, "until": 5.8, "hz": 1.6}, {"at": 18.3, "until": 28.9, "hz": 1.1, "depth": 0.7}],
+ "moves": [
+  {"part": "lever", "at": {"word": 12, "plus": -0.12}, "secs": 0.20, "to": {"rx": 92}, "ease": "in"},
+  {"part": "lever", "at": {"word": 12, "plus": 0.22}, "secs": 0.55, "to": {"rx": 0}, "ease": "settle"},
+  {"part": "needle", "at": 0, "secs": 0, "to": {"ry": -110}},
+  {"part": "1:needle", "at": 0, "secs": 0, "to": {"ry": -110}}
+ ],
+ "coins": [
+  {"name": "list", "kind": "feed", "at": 2.45, "secs": 2.0, "n": 80, "pour": 1.5, "rush": 0.75, "in": 5},
+  {"name": "five", "kind": "slots", "at": 14.1, "secs": 1.5, "first": 0.28, "step": 0.17},
+  {"name": "jackpot", "kind": "jackpot", "at": 21.02, "secs": 1.4, "n": 190, "pour": 0.95, "rush": 0.6, "power": 1.25}
+ ],
+ "views": {
+  "near-miss": {"at": [0.06, 0.02, 1.42], "dist": 1.12, "az": 24, "el": -5, "fov": 40, "roll": -4, "px": [560, 800], "ap": 7},
+  "slot": {"at": [0, 0, 0.835], "dist": 1.25, "az": -20, "el": 9, "fov": 40, "px": [540, 760], "ap": 7},
+  "lever": {"at": [0.30, 0.0, 1.38], "dist": 1.35, "az": 48, "el": -3, "fov": 46, "roll": 3, "px": [600, 760], "ap": 9},
+  "verdict": {"at": [0, 0.03, 1.42], "dist": 1.12, "az": -9, "el": -13, "fov": 40, "roll": 2, "px": [540, 780], "ap": 5},
+  "sweep": {"fov": 40, "ap": 7, "ease": "soft", "every": 5, "path": [
+    {"at": [-0.30, 0.0, 1.40], "dist": 0.62, "az": -62, "el": 4, "roll": -5, "px": [540, 760]},
+    {"at": [-0.10, 0.03, 1.42], "dist": 0.95, "az": -34, "el": 9, "roll": -2, "px": [540, 770]},
+    {"at": [0.0, 0.03, 1.42], "dist": 1.13, "az": -10, "el": 14, "roll": 0, "px": [540, 780]}]},
+  "sign": {"at": [0, 0, 1.76], "dist": 1.35, "az": 20, "el": -26, "fov": 42, "roll": -5, "px": [540, 760], "ap": 6},
+  "rebuild": {"fov": 42, "ap": 3, "ease": "soft", "every": 1, "variant": "all", "path": [
+    {"at": [0, 0.15, 1.20], "dist": 2.6, "az": -34, "el": 7, "px": [540, 850]},
+    {"at": [0, 0.15, 1.25], "dist": 2.3, "az": -4, "el": 1, "px": [540, 850]},
+    {"at": [0, 0.10, 1.25], "dist": 2.2, "az": 14, "el": -3, "px": [540, 850]}]},
+  "slots": {"at": [0, 0, 0.835], "dist": 1.22, "az": 16, "el": -7, "fov": 40, "px": [540, 770], "ap": 6, "variant": 1},
+  "valves": {"at": [0, 0.13, 1.03], "dist": 1.12, "az": -13, "el": 3, "fov": 42, "px": [540, 800], "ap": 9, "variant": 1, "hide": ["face", "pay", "deck", "marquee", "panel"]},
+  "gauge": {"at": [0, 0.09, 0.30], "dist": 0.62, "az": 20, "el": 7, "fov": 38, "px": [540, 780], "ap": 7, "variant": 1, "hide": ["belly", "tray"]},
+  "win": {"fov": 40, "ap": 5, "ease": "soft", "every": 5, "variant": 1, "path": [
+    {"at": [0, 0.0, 1.10], "dist": 3.1, "az": 30, "el": 3, "px": [540, 800]},
+    {"at": [0, 0.02, 1.35], "dist": 1.9, "az": 16, "el": -4, "px": [540, 790]},
+    {"at": [0, 0.03, 1.42], "dist": 1.12, "az": 6, "el": -7, "px": [540, 780]}], "rest": [0, 0.25]},
+  "jackpot": {"at": [0, -0.08, 0.62], "dist": 0.95, "az": -24, "el": 6, "fov": 52, "roll": 3, "px": [560, 820], "ap": 6, "variant": 1},
+  "reply": {"at": [0.02, 0.03, 1.42], "dist": 1.14, "az": 21, "el": 12, "fov": 40, "roll": 3, "px": [540, 780], "ap": 6, "variant": 1},
+  "name": {"at": [0, 0, 1.76], "dist": 1.38, "az": -17, "el": -20, "fov": 42, "roll": 3, "px": [540, 740], "ap": 5, "variant": 1},
+  "offer": {"at": [0, 0, 1.445], "dist": 1.42, "az": 0, "el": -2, "fov": 38, "px": [540, 790], "ap": 2, "variant": 1}
+ },
+ "shots": [
+  {"view": "near-miss", "from": 0, "what": "INBO and the last drum crawls past the X"},
+  {"view": "slot", "from": 2.1, "what": "one slot, the whole list"},
+  {"view": "lever", "from": 4.35, "what": "the pull"},
+  {"view": "verdict", "from": 5.42, "what": "SPAM"},
+  {"view": "sweep", "from": 6.95, "what": "again: the invoice goes too"},
+  {"view": "sign", "from": 9.55, "what": "KISMAT goes dark"},
+  {"view": "rebuild", "from": 12.0, "what": "signature: the machine comes apart and another locks together"},
+  {"view": "slots", "from": 14.1, "what": "five slots"},
+  {"view": "valves", "from": 15.45, "what": "warm-up"},
+  {"view": "gauge", "from": 17.05, "what": "safe limit"},
+  {"view": "win", "from": 18.3, "what": "INBOX"},
+  {"view": "jackpot", "from": 21.0, "what": "tokens burst out"},
+  {"view": "reply", "from": 22.0, "what": "REPLY"},
+  {"view": "name", "from": 23.1, "what": "MAILINFRA lights up"},
+  {"view": "offer", "from": 24.88, "what": "the offer on the machine"}
+ ],
+ "hits": [{"at": 1.72, "px": 5}, {"at": {"word": 14, "plus": 0.04}, "px": 14}, {"at": {"word": 19, "plus": 0.10}, "px": 10}, {"at": {"word": 42, "plus": 0.10}, "px": 9}]
+}

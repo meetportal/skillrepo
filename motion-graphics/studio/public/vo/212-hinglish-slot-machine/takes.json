@@ -1,0 +1,119 @@
+[
+ {
+  "line": 0,
+  "from": "85-hinglish-slot-machine",
+  "in": 0.04,
+  "out": 1.75,
+  "start": 0.0,
+  "length": 1.71,
+  "gap_after": 0.38
+ },
+ {
+  "line": 1,
+  "from": "85-hinglish-slot-machine",
+  "in": 2.25,
+  "out": 5.34,
+  "start": 2.09,
+  "length": 3.09,
+  "gap_after": 0.5
+ },
+ {
+  "line": 2,
+  "from": "85-hinglish-slot-machine",
+  "in": 6.17,
+  "out": 6.9,
+  "start": 5.68,
+  "length": 0.73,
+  "gap_after": 0.45
+ },
+ {
+  "line": 3,
+  "from": "85-hinglish-slot-machine",
+  "in": 9.48,
+  "out": 11.72,
+  "start": 6.86,
+  "length": 2.24,
+  "gap_after": 0.5
+ },
+ {
+  "line": 4,
+  "from": "85-hinglish-slot-machine",
+  "in": 12.41,
+  "out": 14.48,
+  "start": 9.6,
+  "length": 2.07,
+  "gap_after": 0.35
+ },
+ {
+  "line": 5,
+  "from": "85-hinglish-slot-machine",
+  "in": 14.96,
+  "out": 16.52,
+  "start": 12.02,
+  "length": 1.56,
+  "gap_after": 0.45
+ },
+ {
+  "line": 6,
+  "from": "85-hinglish-slot-machine",
+  "in": 17.45,
+  "out": 18.4,
+  "start": 14.03,
+  "length": 0.95,
+  "gap_after": 0.38
+ },
+ {
+  "line": 7,
+  "from": "85-hinglish-slot-machine",
+  "in": 18.77,
+  "out": 19.92,
+  "start": 15.36,
+  "length": 1.15,
+  "gap_after": 0.42
+ },
+ {
+  "line": 8,
+  "from": "85-hinglish-slot-machine",
+  "in": 20.35,
+  "out": 21.22,
+  "start": 16.93,
+  "length": 0.87,
+  "gap_after": 0.45
+ },
+ {
+  "line": 9,
+  "from": "85-hinglish-slot-machine",
+  "in": 21.88,
+  "out": 23.95,
+  "start": 18.25,
+  "length": 2.07,
+  "gap_after": 0.5
+ },
+ {
+  "line": 10,
+  "from": "85-hinglish-slot-machine",
+  "in": 25.47,
+  "out": 27.25,
+  "start": 20.82,
+  "length": 1.78,
+  "gap_after": 0.45
+ },
+ {
+  "line": 11,
+  "from": "85-hinglish-slot-machine",
+  "in": 27.81,
+  "out": 29.24,
+  "start": 23.05,
+  "length": 1.43,
+  "gap_after": 0.38
+ },
+ {
+  "line": 12,
+  "from": "85-hinglish-slot-machine",
+  "in": 29.6,
+  "out": 32.8,
+  "start": 24.86,
+  "length": 3.2,
+  "gap_after": 0
+ }
+]
