@@ -480,6 +480,8 @@ def bbox(st, spec, shot, fs):
             q = q[z > 0.02]
             if len(q):
                 lo, hi = np.minimum(lo, q.min(0)), np.maximum(hi, q.max(0))
+    if hi[0] <= 0 or hi[1] <= 0 or lo[0] >= sc.W or lo[1] >= sc.H or hi[0] < lo[0]:
+        return None                                              # it moves, but nobody sees it
     pad = shot.get("patch_pad", 60)
     x0, y0, x1, y1 = max(lo[0] - pad, 0), max(lo[1] - pad, 0), min(hi[0] + pad, sc.W), min(hi[1] + pad, sc.H)
     return [int(x0) // 8 * 8, int(y0) // 8 * 8, min(-(-int(x1) // 8) * 8, sc.W), min(-(-int(y1) // 8) * 8, sc.H)]
@@ -492,6 +494,8 @@ def wanted(st, spec, shot, qual):
         b = bbox(st, spec, shot, sorted(r["patches"]))
         for q in r["patches"].values():
             q["border"] = b
+        if b is None or b[2] - b[0] < 16 or b[3] - b[1] < 16:
+            r["patches"] = {}
     return r
 
 
