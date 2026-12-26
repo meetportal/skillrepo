@@ -99,7 +99,7 @@ class Macro(Shot):
 
 class Fall(Shot):
     """The cut train loses its wind and comes down over the roofs."""
-    name = "fall"; t0, t1 = 9.72, 10.92; act_f = 0
+    name = "fall"; wide = 1.55; t0, t1 = 9.72, 10.92; act_f = 0
     def cam(s, t): return cam((-.4, -6.4, 3.2) + hand(t, .03), (-4.3, 2.6, 7.6 - 3.8 * ease(t, 9.72, 11.0, 1.4)), 22, 8)
     def town(s, t): return np.array([8, -40, 25.0])
     def act(s, W): return W.train(SNAP)
@@ -123,7 +123,7 @@ class Mails(Black):
 
 class Ustaad(Shot):
     """Blue hour. Three spools side by side, three colours, each turning slowly on its own."""
-    name = "ustaad"; t0, t1 = 13.10, 14.62; act_f = 4; night = 1; sky = SKY2; sunp = None; soft = 9
+    name = "ustaad"; wide = 1.5; t0, t1 = 13.10, 14.62; act_f = 4; night = 1; sky = SKY2; sunp = None; soft = 9
     def cam(s, t): u = ease(t, 13.0, 14.8); return cam(np.array([-1.75 + 1.0 * u, -3.7, 1.12]) + hand(t, .005), (-.10, 0, .86), 29, -1)
     def town(s, t): return np.array([0, -30, 22.0])
     focus = (0, -.4, .5)
@@ -167,12 +167,12 @@ class Reply(Shot):
         def f(t):
             u = np.clip((t - 19.78) / .62, 0, 1); u = 1 - (1 - u) ** 2.6; o = max(0, t - 20.40); b = .10 * math.exp(-o * 4) * math.sin(o * 16) if o else 0
             p = np.array([1.6, 11.0, -4.6]) * (1 - u) + np.array([.0, 5.0, 1.72]) * u + np.array([.03 * math.sin(3 * t), 0, b + .03 * math.sin(4 * t)]); return p, (.22, .70 * (1 - u) + .04 * math.sin(3 * t) + b, .12 * (1 - u))
-        A = [fly(W, "reply", "reply", f, 3.0, glow=.45, flap=1.3)]; b = breast(W, f, 3.0); A.append(W.string("sr", lambda t: W.sag(b(t), [1.3, 2.2, -3.2], .08), .012, W.thread("thr", (.35, 1, .5), 1.6)))
+        A = [fly(W, "reply", "reply", f, 3.0, glow=.45, flap=1.3)]; A[0].visible = lambda t: t > 19.76; b = breast(W, f, 3.0); A.append(W.string("sr", lambda t: W.sag(b(t), [1.3, 2.2, -3.2], .08), .012, W.thread("thr", (.35, 1, .5), 1.6))); A[1].visible = A[0].visible
         A += W.lanterns(n=46, t0=20.30, seed=2); A += W.crowd([(-1.6, 6.2), (-.7, 6.7), (.45, 6.3), (1.5, 6.6)], -3.30, seed=12); W.parapet(7.2, -2.45, night=True); W.glow_light((0, 3.5, -2.2), 12); return A
 
 class Name(Shot):
     """Along the lantern string: the name on a paper banner under the kite."""
-    name = "name"; t0, t1 = 21.62, 23.96; night = 1; sky = SKY2; sunp = None; soft = 7; act_f = 0
+    name = "name"; wide = 1.72; t0, t1 = 21.62, 23.96; night = 1; sky = SKY2; sunp = None; soft = 7; act_f = 0
     def cam(s, t): u = ease(t, 21.4, 24.0, 1.5); return cam(np.array([2.6 - 2.3 * u, -.4 + .5 * u, -1.35 + 1.1 * u]) + hand(t, .01), (0, 8.4, 1.85), 40, -7 + 7 * u)
     def town(s, t): return np.array([-20, -30, 26.0])
     def act(s, W): return W.name_scene()

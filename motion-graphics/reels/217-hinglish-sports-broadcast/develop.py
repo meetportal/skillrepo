@@ -25,7 +25,7 @@ def sharpish(a): return a
 def plate(name, tag):
     s = shots.BY[name]; rgb, z = exr(OUT / (name + tag) / "plate.exr"); a = hazed(rgb, z, int(s.night))
     sky = z > 1e6; rows = np.nonzero(sky.any(1))[0]
-    if getattr(s, "soft", 0): a = disc(a, s.soft * a.shape[1] / 1350 * 1.25)
+    if getattr(s, "soft", 0): a = disc(a, s.soft * a.shape[1] / (1080 * s.wide) * 1.25)
     return a.astype(np.float32)
 def disc(a, r):
     """Lens blur: highlights become discs."""
@@ -80,12 +80,15 @@ def big(cv, t, text, y, cap, a, b, col=CREAM, x=70, slide=1, maxw=940):
     if u > 0 and a <= t < b: put(cv, word(text, cap, col, maxw=maxw), x + (1 - u) * -120 * slide, y, alpha=min(1, u * 1.6), clip=(x - 40, x - 40 + (w + 110) * u) if t < a + .3 else None)
 def behind(cv, s, t):
     n = s.name
-    if n == "firki": big(cv, t, "SAARI DOR", 330, 190, 3.56, 9); big(cv, t, "EK SAATH!", 560, 200, 4.46, 9, SAFFRON)
     if n == "train": pass
-    if n == "fall": big(cv, t, "KAT", 300, 250, 9.0, 12, CREAM); big(cv, t, "GAYI!", 600, 260, 9.0, 12)
     if n == "ustaad": big(cv, t, "USTAAD", 320, 270, 13.80, 19, SAFFRON)
     if n == "three": big(cv, t, "APNA", 300, 190, 15.56, 19, SAFFRON); big(cv, t, "DOMAIN", 530, 190, 16.28, 19)
-    if n == "upar": big(cv, t, "ROZ THODI", 320, 180, 17.52, 20); big(cv, t, "UPAR", 545, 195, 18.18, 20, (120, 240, 160))
+    if n == "upar":
+        y0 = [1435, 1180, 925]
+        for i, on in enumerate((17.56, 17.92, 18.24)):
+            x = 95 + i * 300; L = [(x, y0[i]), (x + 300, y0[i])] + ([(x + 300, y0[i + 1])] if i < 2 else []); q = np.array(L, float); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; k = np.linspace(0, d[-1], 60)
+            stroke(cv, np.c_[np.interp(k, d, q[:, 0]), np.interp(k, d, q[:, 1])], TELE, 11, ease(t, on - .1, on + .3, 1.4), glow=False)
+        big(cv, t, "ROZ THODI", 320, 180, 17.52, 20); big(cv, t, "UPAR", 545, 195, 18.18, 20, (120, 240, 160))
 
 # ---------------------------------------------------------------- television graphics in front
 def bug(cv, t, night):
@@ -102,22 +105,21 @@ def third(cv, t, a, b, tag, title, col, y=1090, cap=128):
 def marks(s, t): c = s.cam(t); return c, (lambda p: project(c, p))
 def front(cv, s, t):
     n = s.name; bug(cv, t, s.night)
-    if n == "hook": third(cv, t, -.8, 1.7, "SANKRANTI", "PATANG FINAL", RED, 1075, 121)
-    if n == "bhai": third(cv, t, 2.0, 3.5, "BHAI", "JALDI MEIN", RED, 1100, 150)
+    if n == "hook": third(cv, t, -.8, 1.7, "SANKRANTI", "PATANG FINAL", RED, 1058, 121)
+    if n == "bhai": third(cv, t, 2.0, 3.5, "BHAI", "JALDI MEIN", RED, 1062, 124)
     if n == "black":
         c, P = marks(s, t); f = s.flight(t)
-        a, b = P(f["breast"]), P(f["foot"]); k = np.linspace(0, 1, 40)[:, None]; side = 14 * np.sin(k * 9 + 1); L = a * (1 - k * .80) + b * k * .80; stroke(cv, L + np.c_[side[:, 0] + 34, side[:, 0] * .2 + 14], TELE, 11, ease(t, 11.94, 12.42, 1.4))
-        third(cv, t, 11.96, 13.3, "SPAM FILTER KA", "MAANJHA", RED, 1090, 150)
-    if n == "train": big(cv, t, "POORI", 860, 175, 5.71, 6.80, maxw=520); big(cv, t, "LIST", 1075, 205, 6.02, 6.80, maxw=520); big(cv, t, "EK HI", 855, 185, 6.80, 9, SAFFRON, maxw=540); big(cv, t, "DOMAIN", 1080, 185, 7.24, 9, maxw=560)
+        a, b = P(f["breast"]), P(f["foot"]); k = np.linspace(0, 1, 40)[:, None]; Q = f["breast"] * (1 - k * .8) + f["foot"] * k * .8; Q[:, 2] -= (4 * .10 * k * .8 * (1 - k * .8))[:, 0]; stroke(cv, [P(q) for q in Q], TELE, 9, ease(t, 11.94, 12.42, 1.4))
+        third(cv, t, 11.96, 13.3, "SPAM FILTER KA", "MAANJHA", RED, 1062, 122)
+    if n == "firki": big(cv, t, "SAARI DOR", 330, 190, 3.56, 9); big(cv, t, "EK SAATH!", 560, 200, 4.46, 9, SAFFRON)
+    if n == "fall": big(cv, t, "KAT", 300, 250, 9.0, 12); big(cv, t, "GAYI!", 600, 260, 9.0, 12)
+    if n == "name": big(cv, t, "YEH USTAADI", 310, 160, 21.70, 30, SAFFRON)
+    if n == "train": q = dict(x=505, slide=-1, maxw=500); big(cv, t, "POORI", 320, 190, 5.71, 6.80, **q); big(cv, t, "LIST", 535, 205, 6.02, 6.80, **q); big(cv, t, "EK HI", 320, 200, 6.80, 9, SAFFRON, **q); big(cv, t, "DOMAIN", 550, 200, 7.24, 9, **q)
     if n == "three":
         c, P = marks(s, t)
         for i, on in enumerate((14.74, 15.04, 15.34)): p = P(s.place(i, t)); stroke(cv, ring(p, 196, 206, .2 + i), TELE, 9, ease(t, on, on + .34, 1.5))
-    if n == "upar":
-        y0 = [1435, 1180, 925]
-        for i, on in enumerate((17.56, 17.92, 18.24)):
-            u = ease(t, on - .1, on + .18, 1.6); x = 95 + i * 300; stroke(cv, [(x + 285 * q, y0[i]) for q in np.linspace(0, 1, 20)], TELE, 9, u)
-            if i < 2: stroke(cv, [(x + 285, y0[i] - 255 * q) for q in np.linspace(0, 1, 20)], TELE, 9, ease(t, on + .14, on + .34, 1.4))
     if n == "reply":
+        big(cv, t, "AUR YEH...", 330, 190, 18.93, 19.84); big(cv, t, "AA GAYA!", 298, 108, 20.58, 30, (140, 250, 175))
         c, P = marks(s, t); u = ease(t, 19.16, 19.55, 1.4); v = 1 - ease(t, 19.72, 19.86)
         if u > 0 and v > 0 and t < 19.87: q = np.zeros_like(cv); m = cv.copy(); stroke(m, ring((620, 1330), 150, 95, .1), TELE, 10, u); stroke(m, [(620 + 10 * math.sin(k * 3), 1190 - 230 * k) for k in np.linspace(0, 1, 20)], TELE, 10, ease(t, 19.5, 19.75)); cv[:] = cv * (1 - v) + m * v
     wipe(cv, t, 13.10)
