@@ -507,10 +507,10 @@ export const SameMonday: React.FC = () => {
   const capY = 1264;
   return (
     <Stage>
-      <SideWindow x0={0} x1={D} cam={cam} mirror={-1} dim={dimOf(f, -1)} tint={sideTint("cool", dayOf(f), f, dayOf(f) >= 3 && f < MOVE.typing)}>
+      <SideWindow x0={0} x1={D} cam={cam} mirror={-1} dim={dimOf(f, -1)} tint={sideTint("cool", dayOf(f))}>
         <LeftDesk f={f} />
       </SideWindow>
-      <SideWindow x0={D} x1={1080} cam={cam} mirror={1} dim={dimOf(f, 1)} tint={sideTint("warm", dayOf(f), f)}>
+      <SideWindow x0={D} x1={1080} cam={cam} mirror={1} dim={dimOf(f, 1)} tint={sideTint("warm", dayOf(f))}>
         <RightDesk f={f} />
       </SideWindow>
       {D > 1 ? <Divider x={D} speed={D - Dprev} /> : null}

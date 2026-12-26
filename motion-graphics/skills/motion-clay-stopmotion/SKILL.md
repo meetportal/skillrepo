@@ -105,3 +105,36 @@ Clay sounds only: `11-pop` when Pip appears and when props pop, `11-squish` on e
 - Low-tessellation geometry (plain `BoxGeometry`, extrude caps) does not boil; use `blobBox`, `ball`, `sausage` and `turned`.
 - The bin squash on impact scales only the bin; anything inside it pokes through unless it is hidden or inside the same `Squash`.
 - `ThreeCanvas` needs `gl: "angle"` stills (already set in `stills.mjs`); each still takes a few seconds, render one batch at a time.
+
+## Premium kit
+
+`studio/src/v4/kits/claymation-town-pro.tsx` draws the same handmade claymation look entirely in 2D SVG, with no three.js and no CSS 3D, so it renders reliably at any concurrency. Every shape is plasticine: a soft superellipse, ellipse, rounded polygon or sausage whose outline is pushed in and out by a fixed per-object lump plus a boil that changes every drawing (three drawings in rotation, on twos), filled with a warm radial key gradient, a cool rim band on the upper right, a core shadow on the lower left, a soft gloss spot and a baked fingerprint and tool-mark relief. Depth is faked by draw order, a felt board that darkens toward the horizon, and blur on far and near layers.
+
+Example reel: `reels/164-hinglish-clay-stopmotion/` (code in `studio/src/v4/reel164`, composition `PipKiKahani`). Start a new reel by copying that folder, renaming the composition in `entry.ts`, pointing `timing.ts` at the new `words.json` and rewriting the scene components in `index.tsx`; `sound.ts` builds `cues.json` from the same timing names.
+
+Textures (public, generated in code, mounted once through `Preload` so the renderer waits for them): `claymation-town/prints.png` (tileable fingerprint, tool drag and pit relief as light and dark alpha) and `claymation-town/felt.png` (felt fibres).
+
+| Component or helper | Props | For |
+|---|---|---|
+| `ClayStage` | `f`, `cam` (`s`, `x`, `y`), `shake`, `overlay` | one SVG with all defs, the stepped camera as an SVG transform, key, rim and exposure flicker overlays |
+| `Clay`, `Rope` | `pts` or `line`, `color`, `d`, `seed`, `lump`, `boil`, `prints`, `rim`, `ao`, `gloss` | any plasticine shape; `Rope` is a sausage along a polyline (arms, posts, mouths, seams) |
+| `superellipse`, `ellipse`, `chaikin`, `quad`, `sausage`, `crescent`, `scallop` | sizes and point counts | point builders for new props |
+| `on2`, `drawingOf`, `keyed`, `ramp`, `pop`, `hopY`, `squashT`, `jit` | | timing on twos, overshoot pops, hops with anticipation and landing squash, volume-keeping squash, per-drawing hand jitter |
+| `ClayText`, `Plate` | `text`, `size`, `color` or `plate` and `ink`, `posts`, `hang`, `minW` | clay letters (extruded, rounded strokes, prints on big sizes, per-letter jitter; `boil` adds a displacement edge, off by default) and signs on clay plates |
+| `Backdrop`, `Felt`, `Cloud`, `Hill`, `Tree`, `Tuft`, `Pebble`, `Flower` | `horizon`, `night`, `d`, `seed` | the tabletop set; wrap far props in `cl-dof7` or `cl-dof11` and the front row in `cl-dof7` |
+| `Envelope` | `face` (happy, smile, shock, sad, grumpy, proud, calm, worried), `hat`, `armL`, `armR`, `walk`, `squash`, `crowd`, `tag`, `tear`, `hold`, `body` | the hero (stamp hat, stubby arms, boots) and lighter crowd envelopes |
+| `Person`, `ThoughtBubble` | `skin`, `hair`, `shirt`, `wave` | prospects and ideas |
+| `Office` | `door`, `peek`, `rattle`, `sign`, `signPulse`, `small`, `smallText` | the main domain building with a roof sign, peeking windows and a small side sign |
+| `FilterMachine`, `Gate`, `SpamBox`, `Mailbox` | `mood` 0 grumpy to 1 smiling, `look`, `chomp`; `open`; `lid`, `squash`, `labelY`; `flag` | the filter, its barrier, the spam box with a slamming lid, the inbox |
+| `Cottage`, `Road`, `Sun`, `Moon`, `CounterFlag`, `Heart` | `squash`, `doorOpen`, `lit`; `line`, `width`, `reveal`; `value`, `at` | the fix: sending-domain cottages, a road that unrolls, day and night on wires, a counter flag |
+| `ReplyCard`, `MailinfraMark`, `ClayCaption`, `Preload` | `name`, `subject`, `lines`; `words`, `hide` | the payoff card, the clay brand mark, a lumpy caption plaque, texture preloading |
+
+Rules that keep it premium and stable:
+
+- Animate only from `on2(f)`; never from the raw frame, the camera included. Pop and squash every entrance, and give each move an anticipation squash.
+- Build characters in local coordinates and place them with a transform, so the fingerprint pattern rides with them instead of swimming.
+- Labels at least 46 px on screen, inside y 270 to 1300; put the shop sign on the prop itself rather than on a separate post when three props share the frame.
+- Keep crowd envelopes in `crowd` mode (no prints, rim or gloss) and cull them once they leave the frame; about forty on screen renders comfortably.
+- Gradients are shared per colour (`ClayGradients`, mounted by `ClayStage`), fingerprints only go on shapes over about 120 px and the blur filters have bounded regions; keep it that way, since per-shape gradients, prints on small parts and unbounded blur push the GPU into tiled or half-drawn frames.
+- No full-frame blend modes, no grain overlay and no CSS 3D; texture layers are plain alpha.
+- Check a 150-frame real video for single-frame luma spikes at normal machine load; spikes that come and go with load are the shared GPU, not the scene, and the final render repairs them.

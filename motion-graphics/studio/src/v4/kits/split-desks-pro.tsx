@@ -303,12 +303,8 @@ export const Founder: React.FC<{ tone: Tone; f: number; keyTimes?: number[]; lea
   );
 };
 
-export const sideTint = (tone: Tone, level: number, f: number, flicker = false) => {
-  if (tone === "warm") return `rgba(255,160,70,${0.03 + level * 0.02})`;
-  const k = Math.floor(f / 2);
-  const dip = flicker && random(`fl${k}`) > 0.8 ? 0.1 + random(`fa${k}`) * 0.06 : 0;
-  return `rgba(${Math.round(40 - dip * 200)},${Math.round(70 - dip * 300)},${Math.round(120 - dip * 500)},${0.05 + level * 0.04 + dip})`;
-};
+export const sideTint = (tone: Tone, level: number) =>
+  tone === "warm" ? `rgba(255,160,70,${0.03 + level * 0.02})` : `rgba(40,70,120,${0.05 + level * 0.04})`;
 
 export const StickyNote: React.FC<{ x: number; y: number; rot?: number; color?: string; text?: string; size?: number; tone: Tone; ink?: string; scale?: number }> = ({ x, y, rot = 0, color = "#F6D44A", text, size = 120, tone, ink = "#2B2A26", scale = 1 }) => (
   <div

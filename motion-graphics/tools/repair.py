@@ -29,7 +29,8 @@ for i in range(len(a)):
     near = np.concatenate([std[max(0, i - 6):i], std[i + 1:i + 7]])
     if len(near) and std[i] < 0.5 * np.median(near):
         bad.add(i)
-bad = sorted(bad)
+done = {int(x) for x in sys.argv[4:]}
+bad = sorted(bad - done)
 print("glitch frames", bad)
 if not bad:
     sys.exit(0)
@@ -54,4 +55,5 @@ fixed = video + ".fixed.mp4"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-threads", os.environ.get("FFMPEG_THREADS", "2"), "-i", video] + inputs + ["-filter_complex", ";".join(chain), "-map", last, "-map", "0:a?", "-threads", os.environ.get("FFMPEG_THREADS", "2"), "-c:v", "libx264", "-x264-params", "threads=2", "-preset", "slow", "-crf", "10", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "copy", "-movflags", "+faststart", fixed], check=True)
 os.replace(fixed, video)
 shutil.rmtree(tmp, ignore_errors=True)
-print("repaired", len(bad))
+print("repaired", len(bad), flush=True)
+os.execv(sys.executable, [sys.executable, os.path.abspath(__file__), video, entry, comp] + [str(b) for b in sorted(done.union(bad))])
