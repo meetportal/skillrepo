@@ -1,0 +1,167 @@
+[
+ {
+  "line": 0,
+  "source": "126-hinglish-snakes-ladders",
+  "cut": [
+   0.03,
+   1.28
+  ],
+  "start": 0.05,
+  "length": 1.25,
+  "gap_after": 0.28
+ },
+ {
+  "line": 1,
+  "source": "126-hinglish-snakes-ladders",
+  "cut": [
+   1.82,
+   3.62
+  ],
+  "start": 1.58,
+  "length": 1.8,
+  "gap_after": 0.32
+ },
+ {
+  "line": 2,
+  "source": "126-hinglish-snakes-ladders",
+  "cut": [
+   4.14,
+   8.32
+  ],
+  "start": 3.7,
+  "length": 4.18,
+  "gap_after": 0.38
+ },
+ {
+  "line": 3,
+  "source": "126-hinglish-snakes-ladders",
+  "cut": [
+   8.88,
+   10.95
+  ],
+  "start": 8.26,
+  "length": 2.07,
+  "gap_after": 0.85
+ },
+ {
+  "line": 4,
+  "source": "126-hinglish-snakes-ladders",
+  "cut": [
+   11.82,
+   12.98
+  ],
+  "start": 11.18,
+  "length": 1.16,
+  "gap_after": 0.55
+ },
+ {
+  "line": 5,
+  "source": "126-hinglish-snakes-ladders",
+  "cut": [
+   20.13,
+   20.95
+  ],
+  "start": 12.89,
+  "length": 0.82,
+  "gap_after": 0.24
+ },
+ {
+  "line": 5,
+  "source": "126-hinglish-snakes-ladders",
+  "cut": [
+   21.58,
+   23.7
+  ],
+  "start": 13.95,
+  "length": 2.12,
+  "gap_after": 0.38
+ },
+ {
+  "line": 6,
+  "source": "126-hinglish-snakes-ladders",
+  "cut": [
+   24.23,
+   24.92
+  ],
+  "start": 16.45,
+  "length": 0.69,
+  "gap_after": 0.22
+ },
+ {
+  "line": 6,
+  "source": "126-hinglish-snakes-ladders",
+  "cut": [
+   25.36,
+   27.1
+  ],
+  "start": 17.36,
+  "length": 1.74,
+  "gap_after": 0.42
+ },
+ {
+  "line": 7,
+  "source": "126-hinglish-snakes-ladders",
+  "cut": [
+   37.64,
+   38.74
+  ],
+  "start": 19.52,
+  "length": 1.1,
+  "gap_after": 0.32
+ },
+ {
+  "line": 8,
+  "source": "126-hinglish-snakes-ladders",
+  "cut": [
+   39.24,
+   40.26
+  ],
+  "start": 20.94,
+  "length": 1.02,
+  "gap_after": 0.42
+ },
+ {
+  "line": 9,
+  "source": "126-hinglish-snakes-ladders",
+  "cut": [
+   41.12,
+   43.56
+  ],
+  "start": 22.38,
+  "length": 2.44,
+  "gap_after": 0.36
+ },
+ {
+  "line": 10,
+  "source": "126-hinglish-snakes-ladders",
+  "cut": [
+   43.94,
+   44.96
+  ],
+  "start": 25.18,
+  "length": 1.02,
+  "gap_after": 0.36
+ },
+ {
+  "line": 11,
+  "source": "126-hinglish-snakes-ladders",
+  "cut": [
+   45.39,
+   46.16
+  ],
+  "start": 26.56,
+  "length": 0.77,
+  "gap_after": 0.13
+ },
+ {
+  "line": 11,
+  "source": "126-hinglish-snakes-ladders",
+  "cut": [
+   46.29,
+   47.3
+  ],
+  "start": 27.46,
+  "length": 1.01,
+  "gap_after": 0.0
+ }
+]
