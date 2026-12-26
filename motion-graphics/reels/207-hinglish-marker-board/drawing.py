@@ -190,12 +190,12 @@ def water_tower():
     b = np.vstack([[(-2.1, 7.1), (-1.5, 6.5), (1.5, 6.5), (2.1, 7.1), (2.1, 8.9)], s.oval(0, 8.9, 2.1, 1.2, 0, 180, 20)]); s.fill(b, SKY); s.hatch(s.rect(1.2, 6.9, .9, 2.2), 52, .16, .035); s.line(b, .1, closed=True); s.line([(-2.1, 7.6), (2.1, 7.6)], .06, sil=False); s.words('PAANI', 'big', .75, -.1, 8.0, BLUE, jig=1.); return s
 
 
-def word(text, h, col, ppc=60, edge=.16, fit=None, seed=3, back=None, light=0., font='big', edgecol=INK, legs=0., post='#6b4427', track=0.):
+def word(text, h, col, ppc=60, edge=.16, fit=None, seed=3, back=None, light=0., font='big', edgecol=INK, legs=0., post='#6b4427', track=0., tall=1.):
     """standing letters cut out of the paper, on two posts if legs > 0"""
-    f = ImageFont.truetype(str(FONT[font]), 400); bb = f.getbbox('H'); w = f.getlength(text) / (bb[3] - bb[1]) * h; w = min(w, fit) if fit else w
+    f = ImageFont.truetype(str(FONT[font]), 400); bb = f.getbbox('H'); w = f.getlength(text) / (bb[3] - bb[1]) * h / tall; w = min(w, fit) if fit else w
     s = Sheet(w + .5, legs + h * 1.22 + .3, ppc, seed=seed)
     for x in ((-w * .33, w * .33) if len(text) > 1 else (0,)) if legs else (): s.fill(s.rect(x - .24, 0, .48, legs + .8), post, pen=.2); s.box(x - .24, 0, .48, legs + .8, None, .07)
-    s.words(text, font, h, 0, legs + .28, col, sil=True, streaks=True, edge=edge, edgecol=edgecol, fit=fit, track=track, jig=1.2, light=light)
+    s.words(text, font, h, 0, legs + .28, col, sil=True, streaks=True, edge=edge, edgecol=edgecol, fit=fit, track=track, tall=tall, jig=1.2, light=light)
     return s
 
 
@@ -245,8 +245,8 @@ def roads(kind, seed=1):
     return s
 
 
-def ring(rx, ry, w=.7, col=RED, turns=1.12, seed=2, ppc=60):
-    s = Sheet(rx * 2 + 2, ry * 2 + 2, ppc, seed=seed); a = np.radians(np.linspace(118, 118 - 360 * turns, 90)); g = np.linspace(1.03, .95, 90); s.line(np.stack([rx * g * np.cos(a), ry + 1 + ry * g * np.sin(a)], 1), w, col, dt=1., wob=.06, taper=.3); return s
+def ring(rx, ry, w=.7, col=RED, turns=1.12, seed=2, ppc=60, start=118):
+    s = Sheet(rx * 2 + 2, ry * 2 + 2, ppc, seed=seed); a = np.radians(np.linspace(start, start - 360 * turns, 90)); g = np.linspace(1.03, .95, 90); s.line(np.stack([rx * g * np.cos(a), ry + 1 + ry * g * np.sin(a)], 1), w, col, dt=1., wob=.06, taper=.3); return s
 
 
 def script(text, size, col, w=None, seed=4, ppc=60, under=None, font='pen', edge=0.):

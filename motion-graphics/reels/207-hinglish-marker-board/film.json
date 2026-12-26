@@ -438,7 +438,7 @@
   {
    "at": {
     "word": 58,
-    "plus": -0.12
+    "plus": 0.02
    },
    "kind": "slam",
    "db": -3
@@ -446,7 +446,7 @@
   {
    "at": {
     "word": 60,
-    "plus": -0.1
+    "plus": 0.0
    },
    "kind": "slam",
    "db": -3
@@ -454,7 +454,7 @@
   {
    "at": {
     "word": 61,
-    "plus": 0.3
+    "plus": 0.38
    },
    "kind": "slam",
    "db": -4
@@ -462,7 +462,7 @@
   {
    "at": {
     "word": 61,
-    "plus": 0.42
+    "plus": 0.5
    },
    "kind": "ding",
    "note": 4
@@ -470,7 +470,7 @@
   {
    "at": {
     "word": 62,
-    "plus": -0.08
+    "plus": 0.06
    },
    "kind": "slam",
    "db": -2

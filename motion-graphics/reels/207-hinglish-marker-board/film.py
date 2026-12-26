@@ -19,12 +19,12 @@ def drawings():
              so0=lambda: d.small_office(d.TEAL, d.DTEAL, 0, 3), so1=lambda: d.small_office(d.YEL, d.ORG, 1, 4), so2=lambda: d.small_office(d.PINK, d.VIO, 2, 5),
              v0=lambda: d.van(d.TEAL, d.DTEAL, 3, d.YEL), v1=lambda: d.van(d.YEL, d.ORG, 4, d.RED), v2=lambda: d.van(d.PINK, d.VIO, 5, d.PINK), v0f=lambda: d.van_front(d.TEAL, d.DTEAL, 3, d.YEL), v1f=lambda: d.van_front(d.YEL, d.ORG, 4, d.RED), v2f=lambda: d.van_front(d.PINK, d.VIO, 5, d.PINK), rep=lambda: d.van_front('#45b35c', '#23743a', 6, d.GREEN, ppc=220, text='REPLY'),
              w_ekhi=lambda: d.word('EK HI', 3.5, d.YEL, 90), w_list=lambda: d.word('POORI LIST', 6.2, d.ORG, 80, fit=16.8, track=.04), w_reply=lambda: d.word('REPLY!', 5.8, '#4cc862', 90, fit=11.4, legs=3.6),
-             w_free=lambda: d.word('FREE MEIN', 5.0, d.YEL, 75, light=.3, fit=18.5, legs=17.2), w_start=lambda: d.word('START KARO', 5.0, d.WHITE, 75, light=.3, fit=18.5, legs=11.6), b_site=lambda: d.banner(['mailinfra.co'], 18.5, 3.7, d.BLUE, [d.WHITE], 75, legs=7.4, sizes=[2.35], light=.5), b_pay=lambda: d.banner(['PAISE TAB,', 'JAB KAAM KARE.'], 18.5, 6.9, d.WHITE, [d.INK, d.RED], 75, legs=.35, sizes=[2.5, 2.5], light=.0),
+             w_free=lambda: d.word('FREE MEIN', 5.0, d.YEL, 75, light=.3, fit=18.5, legs=17.2), w_start=lambda: d.word('START KARO', 5.0, d.WHITE, 75, light=.3, fit=18.5, legs=11.6), b_site=lambda: d.banner(['mailinfra.co'], 18.5, 3.7, d.BLUE, [d.WHITE], 75, legs=7.4, sizes=[2.35], light=.5), b_pay=lambda: d.banner(['PAISE TAB,', 'JAB KAAM KARE'], 18.5, 6.9, d.WHITE, [d.INK, d.RED], 75, legs=.35, sizes=[2.5, 2.5], light=.0),
              w_roz=lambda: d.word('ROZ THODI', 4.6, d.WHITE, 90, fit=13.2))
     for i, c in enumerate('JAM'): D[f'j{i}'] = (lambda c=c, i=i: d.word(c, 9.5, d.RED, 80, .2, seed=20 + i))
-    for i, c in enumerate('MAILINFRA'): D[f'm{i}'] = (lambda c=c, i=i: d.word(c, 6.0, d.WHITE, 85, .24, seed=30 + i, light=.5, edgecol=d.BLUE, legs=11.5))
+    for i, c in enumerate('MAILINFRA'): D[f'm{i}'] = (lambda c=c, i=i: d.word(c, 8.0, d.WHITE, 85, .26, seed=30 + i, light=.7, tall=1.32, edgecol=d.BLUE, legs=11.5))
     for i, c in enumerate((d.RED, d.YEL, d.TEAL, d.PINK, d.WHITE, d.GREEN)): D[f'c{i}'] = (lambda c=c, i=i: d.dot(c, i))
-    FLAT = dict(road0=lambda: d.roads(0), road1=lambda: d.roads(1, 3), ring=lambda: d.ring(10.2, 5.6), rang=lambda: d.rangoli(), curb=lambda: _curb(d))
+    FLAT = dict(road0=lambda: d.roads(0), road1=lambda: d.roads(1, 3), ring=lambda: d.ring(10.2, 5.6), arc=lambda: d.ring(10.2, 5.6, turns=.56, start=12, seed=6), rang=lambda: d.rangoli(), curb=lambda: _curb(d))
     return D, FLAT
 
 
@@ -34,7 +34,7 @@ def _curb(d):
 
 META, TRACK = {}, {}
 # strokes the marker makes on screen: progress over time, first and last moment, width (for the sound)
-MARKER = dict(curb=(lambda t: cl((1.0 + 10.6 * io((t + .45) / 1.95) + 15.6) / 32), 0., 1.45, .008), ring=(lambda t: ss((t - w(5) + .1) / 1.3), w(5) - .1, w(5) + 1.2, .008), spam=(lambda t: cl((t - w(24) + .06) / 1.62), w(24) - .06, w(24) + 1.56, .016))
+MARKER = dict(curb=(lambda t: cl((1.0 + 10.6 * io((t + .45) / 1.95) + 15.6) / 32), 0., 1.45, .008), arc=(lambda t: ss((t - w(5) + .1) / 1.3), w(5) - .1, w(5) + 1.2, .008), spam=(lambda t: cl((t - w(24) + .06) / 1.62), w(24) - .06, w(24) + 1.56, .016))
 
 
 # ---------------------------------------------------------------- moving helpers
@@ -185,11 +185,11 @@ def _shehar(t, u, a, S):
 
 def _ek_hi(t, u, a, S):
     k = ss((t - a) / 1.55); S['cam'] = (mix((13.5, -7.5, 5.6), (5.6, -11.5, 4.4), k * .9 + u * .1), mix((-.4, 13, 7.0), (-.1, 13, 5.4), k), mix(48, 53, k), mix(0, -3, k))
-    p = ss((t - w(5) + .1) / 1.3); T = TRACK['ring']; m = np.interp(p * .985, T[:, 0], T[:, 1]), np.interp(p * .985, T[:, 0], T[:, 2]); lifted = 34 * ss((t - w(5) - 1.12) / .55)
-    S['items'] = ground0() + [dict(tex='ring', at=(0, 6.6), size=META['ring'], decal=True, sheet=0, prog=p, wet=.35, dry=1.2)] + town0(lambda n, x, y, i: 90. + 2.5 * math.sin(t * 7 + i) * math.exp(-(t - a) * 3), skip=())
+    p = ss((t - w(5) + .1) / 1.3); T = TRACK['arc']; m = np.interp(p * .985, T[:, 0], T[:, 1]), np.interp(p * .985, T[:, 0], T[:, 2]); lifted = 30 * ss((t - w(5) - 1.08) / .5)
+    S['items'] = ground0() + [dict(tex='arc', at=(0, 6.6), size=META['arc'], decal=True, sheet=0, prog=p, wet=.35, dry=1.2)] + town0(lambda n, x, y, i: 90. + 2.5 * math.sin(t * 7 + i) * math.exp(-(t - a) * 3), skip=())
     S['items'] = [q for q in S['items'] if q.get('decal') or not (q['at'][1] < 8 and abs(q['at'][0]) < 24)]
     S['items'] += [rise('w_ekhi', 2.2, .4, t, w(7) - .1)]
-    S['lathes'] = [marker((m[0], 6.6 + m[1], lifted), 28, -20 - 40 * p, '#d8241c')]; S['focus'] = 18; S['ap'] = .11
+    S['lathes'] = [marker((m[0] - .1 * lifted, 6.6 + m[1] - .12 * lifted, lifted + 9 * (1 - ss((t - a) / .22))), 28, -20 - 40 * p, '#d8241c')]; S['focus'] = 18; S['ap'] = .11
 
 
 def _cold_email(t, u, a, S):
@@ -282,13 +282,13 @@ MW = 'MAILINFRA'
 
 def _mailinfra(t, u, a, S):
     k = out(u * 1.15); S['cam'] = (mix((-19, -15, 24), (2.4, -30, 5.8), k), mix((-1, 10, 4.0), (.7, 16, 8.6), k), mix(44, 45, k), mix(-3, 1, k)); S['fresh'] = (-46, 60)
-    g = lambda X, Y: ss((t - 22.75 - .012 * (abs(X) + Y)) / .15) * 1.15
+    g = lambda X, Y: ss((t - 22.75 - .012 * (abs(X) + Y)) / .15) * .8
     S['items'] = ground1() + town1(t, g, lift=lambda n, X, Y, i: 90.); adv = [META[f'm{j}'][0] - 1.02 for j in range(9)]; tot = sum(adv); x = -tot / 2
     for j in range(9): S['items'].append(rise(f'm{j}', x + adv[j] / 2, 19.6 + .01 * j, t, w(55) - .24 + .026 * j, sheet=1, glow=ss((t - w(56) - .04 * j) / .15) * .9)); x += adv[j]
     S['items'] += flow(t, 21.6, .9, 5, [(-40, -.6 + .2), (45, .2)], 9, ['v0f', 'v1', 'v1']); S['focus'] = mix(34, 47, k); S['ap'] = .22
 
 
 def _offer(t, u, a, S):
-    k = ss((t - a) / 3.2); S['cam'] = (mix((9.5, -31, 7.0), (0.8, -38.5, 13.5), k), mix((1.6, -4, 9.6), (0, -4, 8.0), k), 38); S['fresh'] = (-46, 60); S['items'] = ground1() + [q for q in town1(t, 1.1, lift=lambda *q: 90.) if q['at'][1] > 4 and q['tex'] not in ('t1',)]
+    k = ss((t - a) / 3.2); S['cam'] = (mix((9.0, -35.5, 7.6), (0.8, -38.5, 13.5), k), mix((.9, -4, 10.2), (0, -4, 8.0), k), 38); S['fresh'] = (-46, 60); S['items'] = ground1() + [q for q in town1(t, 1.1, lift=lambda *q: 90.) if q['at'][1] > 4 and q['tex'] not in ('t1',)]
     S['items'] += [flip('w_free', 0, -3.2, t, w(58) - .22, sheet=1, glow=.45), flip('w_start', 0, -3.5, t, w(60) - .26, sheet=1, glow=.45), flip('b_site', 0, -3.8, t, w(61) + .12, sheet=1, glow=.45), flip('b_pay', 0, -4.1, t, w(62) - .2, sheet=1)]
     S['items'] += flow(t, 24.4, 1.15, 4, [(-40, -14.4), (45, -14.4)], 11, ['v0f', 'v0', 'v0']); S['focus'] = 33; S['ap'] = .25
