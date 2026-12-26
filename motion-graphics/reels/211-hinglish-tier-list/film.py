@@ -194,7 +194,7 @@ def apply_light(O, L):
         k = L.get("room" + n[4:], L["room"]) if n.startswith("bulb") else {"cagebulb": L["cage"], "spamword": L["spam"], "fest": .4 + .5 * L["room"]}.get(n, L["post"] if n.startswith("window") else 1); s.default_value = p * k
     for k in range(3): O[f"blank:board{k}"].default_value = float(k in L["blank"])
     O["sky"].default_value = L["sky"]; O["skytint"].default_value = (*L["tint"], 1); O["skyrot"].default_value = (0, 0, L.get("skyrot", 2.2))
-KEYS = dict(list=4, dial=[0, 6, 9, 12, 25], spam=[0, 2, 4, 7, 10, 14, 17, 20, 24, 28, 32, 35], ride=8, almost=2, top=3, fall=8, crash=[0, 3, 7, 12, 15, 18, 22, 25, 29, 32], invoice=[0, 9, 18, 27, 36, 45, 54], three=[0, 8, 16, 26, 36, 46, 54, 83], warm=7, roof=[0, 10, 17, 23, 29, 34, 40, 48, 65], board=[0, 8, 12, 16, 21, 28, 44, 66, 89], offer=[0, 6, 10, 14, 19, 26, 46, 50, 54, 59, 66, 100, 138])
+KEYS = dict(list=4, dial=[*range(0, 14), 17, 25], spam=[0, 2, 4, 7, 10, 14, 17, 20, 24, 28, 32, 35], ride=8, almost=2, top=3, fall=8, crash=[0, 3, 7, 12, 15, 18, 22, 25, 29, 32], invoice=[0, 9, 18, 27, 36, 45, 54], three=[0, 8, 16, 26, 36, 46, 54, 83], warm=7, roof=[0, 10, 17, 23, 29, 34, 40, 48, 65], board=[0, 8, 12, 16, 21, 28, 44, 66, 89], offer=[0, 6, 10, 14, 19, 26, 46, 50, 54, 59, 66, 100, 138])
 def keys(n):
     """frames of a shot that are really traced"""
     a, b = SHOT[n]; k = KEYS.get(n, 0)

@@ -11,15 +11,15 @@ in vec3 p; uniform mat4 M, V, MK[4], VK[4]; uniform vec4 lens; uniform vec4 pr; 
 void main(){ vec4 v = V * (M * vec4(p,1)); float d = -v.z; vec2 q = v.xy - lens.xy * (1. - d / lens.z); gl_Position = vec4(q * pr.xy + jit * d, d * pr.z + pr.w, d);
  for(int i=0;i<4;i++) kv[i] = (VK[i] * (MK[i] * vec4(p,1))).xyz; }"""
 FS = """#version 430
-in vec3 kv[4]; uniform sampler2D C0,C1,C2,C3,D0,D1,D2,D3; uniform vec2 pk[4]; uniform float w[4]; out vec4 o;
+in vec3 kv[4]; uniform sampler2D C0,C1,C2,C3,D0,D1,D2,D3; uniform vec2 pk[4]; uniform float w[4]; uniform vec3 gain[4]; uniform float weak; out vec4 o;
 vec4 one(sampler2D C, sampler2D D, vec3 v, vec2 pk, float w){
   if(w <= 0. || v.z > -.05) return vec4(0); float d = -v.z; vec2 u = v.xy * pk / d * .5 + .5; if(u.x<.002||u.y<.002||u.x>.998||u.y>.998) return vec4(0);
   vec3 n = normalize(cross(dFdx(v), dFdy(v))); float c = dot(n, -normalize(v)); float slope = min(6., sqrt(max(0.,1.-c*c)) / max(abs(c), .05)); if(c < .02) return vec4(0);
   float tol = .012 + d * .0011 * (1. + slope); vec4 g = textureGather(D, u); vec4 ok = step(abs(g - d), vec4(tol)); float s = dot(ok, vec4(.25)); if(s < .2) return vec4(0);
   vec2 e = 1.6 / vec2(textureSize(D, 0)); float m = s > .99 ? 1. : 0.;
   if(m > 0.) for(int i=0;i<4;i++){ vec2 q = u + e * vec2(i<2 ? (i*2-1) : 0, i<2 ? 0 : (i*2-5)); if(any(greaterThan(abs(textureGather(D, q) - d), vec4(tol * 1.6 + .01 * slope)))) m = 0.; }
-  return vec4(texture(C, u).rgb, 1.) * w * (m > 0. ? 1. : .012 * s) * (.08 + c); }
-void main(){ vec4 a = one(C0,D0,kv[0],pk[0],w[0]) + one(C1,D1,kv[1],pk[1],w[1]); if(a.a < .06) a += one(C2,D2,kv[2],pk[2],w[2]) + one(C3,D3,kv[3],pk[3],w[3]);
+  return vec4(texture(C, u).rgb, 1.) * w * (m > 0. ? 1. : weak * s) * (.08 + c); }
+void main(){ vec4 a = vec4(gain[0],1.)*one(C0,D0,kv[0],pk[0],w[0]) + vec4(gain[1],1.)*one(C1,D1,kv[1],pk[1],w[1]); if(a.a < .06) a += vec4(gain[2],1.)*one(C2,D2,kv[2],pk[2],w[2]) + vec4(gain[3],1.)*one(C3,D3,kv[3],pk[3],w[3]);
   o = a.a > 1e-5 ? vec4(a.rgb / a.a, 1.) : vec4(0.); }"""
 FD = "#version 430\nin vec3 kv[4]; out float o; void main(){ o = -kv[0].z; }"
 def exr(p): return OpenEXR.File(str(p)).channels()["RGB"].pixels
@@ -36,7 +36,7 @@ class Projector:
         for i in range(n):
             for j in range(-6, 24):
                 q = [Vector((math.cos(a) * math.cos(b), math.sin(a) * math.cos(b), math.sin(b))) * 420 for a, b in ((i * 2 * math.pi / n, j * math.pi / 48), ((i + 1) * 2 * math.pi / n, j * math.pi / 48), ((i + 1) * 2 * math.pi / n, (j + 1) * math.pi / 48), (i * 2 * math.pi / n, (j + 1) * math.pi / 48))]; dome += [q[0], q[2], q[1], q[0], q[3], q[2]]
-        geo["static"] = np.concatenate([geo["static"], np.array([tuple(q) for q in dome], "f4")])
+        geo["dome"] = np.array([tuple(q) for q in dome], "f4"); s.gain = [(1, 1, 1)] * 4
         st = geo.pop("static").reshape(-1, 3, 3); far = np.abs(st).max((1, 2)) > 60; cell = np.floor(st.mean(1) / 3).astype(int); cell[far] = 999; _, ix = np.unique(cell, axis=0, return_inverse=True); s.box = {}
         for q in range(ix.max() + 1): v = st[ix.ravel() == q].reshape(-1, 3); geo[f"static{q}"] = v; s.box[f"static{q}"] = v.min(0), v.max(0)
         for k, v in geo.items(): b = c.buffer(v.tobytes()); s.va[k] = c.vertex_array(s.p, [(b, "3f", "p")]); s.vd[k] = c.vertex_array(s.pd, [(b, "3f", "p")])
@@ -61,10 +61,11 @@ class Projector:
         near, far = .1, 900.; k = lens / 18; prog["V"].write(B(V)); prog["pr"].value = (k, k * wh[0] / wh[1], (far + near) / (far - near), -2 * far * near / (far - near)); prog["lens"].value = (*off, fd, 0); prog["jit"].value = jit
         nk = prog["VK"].array_length; prog["VK"].write(b"".join(B(q[1]) for q in keys[:nk]))
         I = Matrix(); PV = np.array(V)
-        for g, m in [(g, m) for g, m in M.items() if g != "static"] + [(g, I) for g, b in s.box.items() if seen(b, PV, k, k * wh[0] / wh[1])]:
+        for g, m in [(g, m) for g, m in M.items() if g != "static"] + [("dome", I)] + [(g, I) for g, b in s.box.items() if seen(b, PV, k, k * wh[0] / wh[1])]:
             v = va.get("env0" if g.startswith(("env", "fly")) else g)
             if v is None: continue
-            prog["M"].write(B(m)); prog["MK"].write(b"".join(B(q[0].get(g, I if g.startswith("static") else FAR)) for q in keys[:nk])); v.render()
+            if "gain" in prog and (g == "dome") != getattr(s, "gd", None): s.gd = g == "dome"; prog["gain"].value = s.gain if s.gd else [(1., 1., 1.)] * 4; prog["weak"].value = 0. if s.gd else .012
+            prog["M"].write(B(m)); prog["MK"].write(b"".join(B(q[0].get(g, I if g.startswith(("static", "dome")) else FAR)) for q in keys[:nk])); v.render()
     def key(s, n, f):
         if (n, f) in s.cache: return s.cache[n, f]
         im = exr(s.kd / f"{n}_{f:04d}.exr")[::-1].astype("f4"); im = np.minimum(im, 40); h, w = im.shape[:2]; c = s.c; ct = c.texture((w, h), 3, im.astype("f2").tobytes(), dtype="f2", alignment=1); dt = c.texture((w, h), 1, dtype="f4"); dt.filter = (c.NEAREST, c.NEAREST); fb = c.framebuffer([dt], c.depth_renderbuffer((w, h)))
@@ -80,6 +81,8 @@ class Projector:
         x = (f - a) / (b - a) if b != a else 0; x = x * x * (3 - 2 * x); w = [1 - x, x if b != a else 0, 1, 1]; w = [max(q, 1e-3) if i < 2 else q for i, q in enumerate(w)]
         s.need = {(n, k) for k in use}; kk = [s.key(n, k) for k in use]; p, c = s.p, s.c; p["pk"].value = [s.klens[n, k] for k in use]; p["w"].value = w
         for i, q in enumerate(kk): q[2].use(i); q[3].use(4 + i); p[f"C{i}"].value = i; p[f"D{i}"].value = 4 + i
+        sky = lambda q: [v * film.FN[n](q / 30, film.Pose())[1]["sky"] for v in film.FN[n](q / 30, film.Pose())[1]["tint"]]
+        now = sky(f); s.gain = [tuple(a / b for a, b in zip(now, sky(k))) for k in use]; s.gd = None      # the sky is far: only its brightness changes between keys
         s.acc.use(); s.acc.clear(0, 0, 0, 0)
         for i in range(N):
             u = (i + .5) / N; r = math.sqrt(((i * 7) % N + .5) / N); th = i * 2.39996; jx, jy = ((i * .7549 + .3) % 1 - .5), ((i * .5698 + .6) % 1 - .5)
