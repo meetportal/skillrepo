@@ -11,8 +11,8 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CACHE = ROOT / "out/vnote/cache"
 UA = {"User-Agent": "voice-notes-tool/1.0"}
-HDRI = ["kloppenheim_02_puresky", "cobblestone_street_night"]
-TEX = ["wood_table_worn", "weathered_planks", "rusty_corrugated_iron", "blue_metal_plate", "green_metal_rust", "worn_asphalt",
+HDRI = ["qwantani_dusk_2_puresky", "cobblestone_street_night"]
+TEX = ["wood_planks", "wood_table_worn", "weathered_planks", "rusty_corrugated_iron", "blue_metal_plate", "green_metal_rust", "worn_asphalt",
        "worn_plaster_wall", "painted_metal_shutter", "rusty_metal_02", "metal_plate", "old_planks_02", "rough_linen"]
 MODELS = ["small_lpg_tank", "brass_pot_01", "brass_pot_02", "brass_pan_01", "pot_enamel_01", "vintage_oil_lamp", "wooden_crate_01",
           "wooden_crate_02", "plastic_crate_01", "plastic_monobloc_chair_01", "wooden_stool_01", "painted_wooden_bench", "street_lamp_01",

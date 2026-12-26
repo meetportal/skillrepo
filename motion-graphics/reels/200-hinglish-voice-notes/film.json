@@ -1,0 +1,1427 @@
+{
+ "place": "tapri",
+ "duration": 28.96,
+ "vo_at": 0,
+ "hide": [],
+ "says": [
+  {
+   "name": "reply",
+   "word": "REPLY?",
+   "at": 0.0,
+   "enter": "set",
+   "until": 1.8,
+   "leave": "wave",
+   "leave_secs": 0.25,
+   "pos": [
+    0.02,
+    0.03,
+    0.055
+   ],
+   "size": [
+    0.48,
+    0.2
+   ],
+   "columns": 46,
+   "color": "amber",
+   "alive": 1.3
+  },
+  {
+   "name": "spam",
+   "word": "SPAM",
+   "from": 2.0,
+   "at": {
+    "word": 7,
+    "plus": 0.06
+   },
+   "lead": 0.6,
+   "until": 5.35,
+   "leave": "cut",
+   "pos": [
+    0,
+    0,
+    0.05
+   ],
+   "size": [
+    0.5,
+    0.21
+   ],
+   "columns": 40,
+   "color_from": "amber",
+   "color": "red",
+   "scatter": 0.62,
+   "eye": [
+    0,
+    -0.95,
+    0.17
+   ],
+   "gather": [
+    0.35,
+    0.9
+   ],
+   "wave_height": 0.8
+  },
+  {
+   "name": "main",
+   "word": "MAIN",
+   "at": {
+    "word": 14,
+    "plus": 0.05
+   },
+   "from": 5.35,
+   "lie": 90,
+   "pos": [
+    -0.0,
+    0.02,
+    0.007
+   ],
+   "size": [
+    0.4,
+    0.16
+   ],
+   "columns": 34,
+   "color": "warm",
+   "enter": "wave",
+   "lead": 0.5,
+   "until": 7.9,
+   "leave": "cut"
+  },
+  {
+   "name": "domain",
+   "word": "DOMAIN",
+   "at": {
+    "word": 15,
+    "plus": 0.12
+   },
+   "from": 5.35,
+   "lie": 90,
+   "pos": [
+    0,
+    -0.19,
+    0.007
+   ],
+   "size": [
+    0.4,
+    0.17
+   ],
+   "columns": 46,
+   "color": "amber",
+   "enter": "wave",
+   "lead": 0.55,
+   "until": 7.9,
+   "leave": "cut"
+  },
+  {
+   "name": "mail",
+   "picture": "envelope",
+   "at": {
+    "word": 23,
+    "plus": 0.05
+   },
+   "from": 7.9,
+   "pos": [
+    0.0,
+    0.0,
+    0.03
+   ],
+   "size": [
+    0.34,
+    0.225
+   ],
+   "columns": 34,
+   "color": "ice",
+   "enter": "wave",
+   "lead": 0.45,
+   "until": 9.65,
+   "leave": "cut"
+  },
+  {
+   "name": "rep",
+   "word": "REPUTATION",
+   "at": {
+    "word": 25,
+    "plus": 0.16
+   },
+   "from": 9.6,
+   "pos": [
+    0,
+    0.0,
+    0.04
+   ],
+   "size": [
+    0.49,
+    0.175
+   ],
+   "columns": 74,
+   "color": "amber",
+   "enter": "wave",
+   "lead": 0.4,
+   "until": 11.92,
+   "leave": "drop",
+   "leave_secs": 0.35,
+   "leave_order": "random",
+   "bites": [
+    {
+     "at": {
+      "word": 26
+     },
+     "x": 1.0,
+     "y": 0.85,
+     "r": 0.55
+    },
+    {
+     "at": {
+      "word": 26,
+      "plus": 0.17
+     },
+     "x": 0.93,
+     "y": 0.18,
+     "r": 0.42
+    },
+    {
+     "at": {
+      "word": 27
+     },
+     "x": 0.8,
+     "y": 0.72,
+     "r": 0.5
+    },
+    {
+     "at": {
+      "word": 27,
+      "plus": 0.16
+     },
+     "x": 0.72,
+     "y": 0.1,
+     "r": 0.42
+    },
+    {
+     "at": {
+      "word": 28,
+      "plus": 0.05
+     },
+     "x": 0.6,
+     "y": 0.86,
+     "r": 0.5
+    },
+    {
+     "at": {
+      "word": 29
+     },
+     "x": 0.5,
+     "y": 0.3,
+     "r": 0.46
+    },
+    {
+     "at": {
+      "word": 29,
+      "plus": 0.2
+     },
+     "x": 0.34,
+     "y": 0.95,
+     "r": 0.4
+    }
+   ]
+  },
+  {
+   "name": "simple",
+   "word": "SIMPLE",
+   "at": {
+    "word": 31,
+    "plus": 0.2
+   },
+   "lead": 0.45,
+   "from": 12.6,
+   "pos": [
+    0.7,
+    -0.17,
+    0.05
+   ],
+   "size": [
+    0.24,
+    0.1
+   ],
+   "columns": 44,
+   "color": "green",
+   "enter": "grow",
+   "order": "left",
+   "until": 13.55,
+   "leave": "cut"
+  },
+  {
+   "name": "alag",
+   "word": "ALAG",
+   "at": {
+    "word": 33,
+    "plus": 0.25
+   },
+   "from": 13.45,
+   "pos": [
+    0,
+    0.13,
+    0.06
+   ],
+   "size": [
+    0.42,
+    0.19
+   ],
+   "columns": 38,
+   "color": "mint",
+   "enter": "wave",
+   "lead": 0.4,
+   "until": 15.35,
+   "leave": "cut"
+  },
+  {
+   "name": "warm",
+   "word": "WARM",
+   "at": {
+    "word": 41,
+    "plus": 0.1
+   },
+   "from": 15.35,
+   "lead": 1.7,
+   "stagger": 0.75,
+   "enter": "grow",
+   "pos": [
+    -0.13,
+    0,
+    0.225
+   ],
+   "size": [
+    0.4,
+    0.15
+   ],
+   "columns": 36,
+   "color_from": "blue",
+   "color": "gold",
+   "until": 18.12,
+   "leave": "cut"
+  },
+  {
+   "name": "up",
+   "word": "UP",
+   "at": {
+    "word": 42,
+    "plus": 0.05
+   },
+   "from": 15.35,
+   "lead": 1.0,
+   "stagger": 0.6,
+   "enter": "grow",
+   "pos": [
+    -0.13,
+    0,
+    0.05
+   ],
+   "size": [
+    0.26,
+    0.15
+   ],
+   "columns": 24,
+   "color_from": "blue",
+   "color": "gold",
+   "until": 18.12,
+   "leave": "cut"
+  },
+  {
+   "name": "limit",
+   "word": "LIMIT",
+   "at": {
+    "word": 47,
+    "plus": 0.12
+   },
+   "from": 18.12,
+   "pos": [
+    0,
+    0.0,
+    0.035
+   ],
+   "size": [
+    0.46,
+    0.2
+   ],
+   "columns": 44,
+   "color_from": "gold",
+   "color": "green",
+   "enter": "wave",
+   "lead": 0.5,
+   "wave_height": 1.3,
+   "until": 20.45,
+   "leave": "cut"
+  },
+  {
+   "name": "sign",
+   "word": "MAILINFRA",
+   "at": {
+    "word": 53,
+    "plus": 0.2
+   },
+   "from": 20.45,
+   "lead": 0.75,
+   "yaw": 180,
+   "pos": [
+    0,
+    0.65,
+    1.455
+   ],
+   "size": [
+    2.05,
+    0.4
+   ],
+   "columns": 72,
+   "color_from": "amber",
+   "color": "warm",
+   "enter": "wave",
+   "until": 22.63,
+   "leave": "cut",
+   "only": [
+    "sign"
+   ]
+  },
+  {
+   "name": "yes",
+   "word": "REPLY",
+   "at": {
+    "word": 57
+   },
+   "from": 22.6,
+   "lead": 0.25,
+   "pos": [
+    0.04,
+    0.05,
+    0.05
+   ],
+   "size": [
+    0.44,
+    0.2
+   ],
+   "columns": 44,
+   "color": "green",
+   "enter": "wave",
+   "alive": 2.0,
+   "until": 24.75,
+   "leave": "cut"
+  },
+  {
+   "name": "free",
+   "word": "FREE",
+   "at": {
+    "word": 61,
+    "plus": 0.1
+   },
+   "from": 24.6,
+   "lead": 0.3,
+   "pos": [
+    0,
+    0.0,
+    0.48
+   ],
+   "size": [
+    0.5,
+    0.125
+   ],
+   "columns": 44,
+   "color": "gold",
+   "enter": "wave"
+  },
+  {
+   "name": "start",
+   "word": "MEIN START KAR",
+   "at": {
+    "word": 63,
+    "plus": 0.25
+   },
+   "from": 24.9,
+   "lead": 0.5,
+   "pos": [
+    0,
+    0.0,
+    0.398
+   ],
+   "size": [
+    0.5,
+    0.062
+   ],
+   "columns": 86,
+   "color": "gold",
+   "enter": "wave"
+  },
+  {
+   "name": "url",
+   "word": "MAILINFRA.CO",
+   "at": {
+    "word": 64,
+    "plus": 0.35
+   },
+   "from": 25.4,
+   "lead": 0.4,
+   "pos": [
+    0,
+    0.0,
+    0.26
+   ],
+   "size": [
+    0.5,
+    0.108
+   ],
+   "columns": 80,
+   "color": "white",
+   "enter": "wave"
+  },
+  {
+   "name": "pay",
+   "word": "PAISA TAB DENA",
+   "at": {
+    "word": 66,
+    "plus": 0.1
+   },
+   "from": 26.1,
+   "lead": 0.45,
+   "pos": [
+    0,
+    0.0,
+    0.15
+   ],
+   "size": [
+    0.5,
+    0.08
+   ],
+   "columns": 86,
+   "color": "green",
+   "enter": "wave"
+  },
+  {
+   "name": "kaam",
+   "word": "JAB KAAM KARE",
+   "at": {
+    "word": 69
+   },
+   "from": 27.0,
+   "lead": 0.4,
+   "pos": [
+    0,
+    0.0,
+    0.05
+   ],
+   "size": [
+    0.5,
+    0.08
+   ],
+   "columns": 84,
+   "color": "green",
+   "enter": "wave"
+  }
+ ],
+ "lanes": [
+  {
+   "name": "l1",
+   "path": [
+    [
+     0,
+     0.08,
+     0
+    ],
+    [
+     -0.1,
+     -0.1,
+     0
+    ],
+    [
+     -0.3,
+     -0.36,
+     0
+    ]
+   ],
+   "height": 0.055,
+   "pitch": 0.011,
+   "color": "ice",
+   "speed": 0.75,
+   "from": {
+    "word": 33,
+    "plus": 0.1
+   },
+   "until": 15.35
+  },
+  {
+   "name": "l2",
+   "path": [
+    [
+     0,
+     0.08,
+     0
+    ],
+    [
+     0.0,
+     -0.12,
+     0
+    ],
+    [
+     0.0,
+     -0.365,
+     0
+    ]
+   ],
+   "height": 0.055,
+   "pitch": 0.011,
+   "color": "amber",
+   "speed": 0.75,
+   "from": {
+    "word": 33,
+    "plus": 0.3
+   },
+   "until": 15.35
+  },
+  {
+   "name": "l3",
+   "path": [
+    [
+     0,
+     0.08,
+     0
+    ],
+    [
+     0.1,
+     -0.1,
+     0
+    ],
+    [
+     0.3,
+     -0.36,
+     0
+    ]
+   ],
+   "height": 0.055,
+   "pitch": 0.011,
+   "color": "mint",
+   "speed": 0.75,
+   "from": {
+    "word": 33,
+    "plus": 0.5
+   },
+   "until": 15.35
+  }
+ ],
+ "rods": [
+  {
+   "name": "line",
+   "a": [
+    -0.27,
+    0,
+    0.252
+   ],
+   "b": [
+    0.27,
+    0,
+    0.252
+   ],
+   "r": 0.004,
+   "color": "white",
+   "at": {
+    "word": 46
+   },
+   "until": 20.4
+  }
+ ],
+ "light": [
+  {
+   "at": 0,
+   "set": {
+    "tube": 0.35,
+    "stove": 0.6
+   },
+   "secs": 0.001
+  },
+  {
+   "at": {
+    "word": 7,
+    "plus": 0.05
+   },
+   "set": {
+    "bulbs": 0.12,
+    "bulbs2": 0.05,
+    "tube": 0,
+    "sky": 0.5,
+    "street": 0.45
+   },
+   "secs": 0.35,
+   "how": "fail"
+  },
+  {
+   "at": 5.36,
+   "set": {
+    "bulbs": 0.6,
+    "bulbs2": 0.6,
+    "tube": 0.35,
+    "sky": 1,
+    "street": 1
+   },
+   "secs": 0.001
+  },
+  {
+   "at": {
+    "word": 26
+   },
+   "set": {
+    "bulbs2": 0.12,
+    "tube": 0.1
+   },
+   "secs": 0.4,
+   "how": "fail"
+  },
+  {
+   "at": {
+    "word": 28
+   },
+   "set": {
+    "bulbs": 0.05,
+    "street": 0.35,
+    "stove": 0
+   },
+   "secs": 0.45,
+   "how": "fail"
+  },
+  {
+   "at": 11.92,
+   "set": {
+    "bulbs": 0,
+    "bulbs2": 0,
+    "tube": 0,
+    "street": 0.12,
+    "sky": 0.35
+   },
+   "secs": 0.3
+  },
+  {
+   "at": {
+    "word": 31,
+    "plus": -0.03
+   },
+   "set": {
+    "stove": 1.6
+   },
+   "secs": 0.12
+  },
+  {
+   "at": {
+    "word": 33
+   },
+   "set": {
+    "bulbs": 0.7,
+    "bulbs2": 0.4,
+    "sky": 0.8,
+    "street": 0.8
+   },
+   "secs": 0.3
+  },
+  {
+   "at": {
+    "word": 39
+   },
+   "set": {
+    "bulbs": 1.1,
+    "bulbs2": 1.1,
+    "sky": 1,
+    "street": 1
+   },
+   "secs": 1.6
+  },
+  {
+   "at": 20.45,
+   "set": {
+    "bulbs": 1,
+    "bulbs2": 1,
+    "tube": 0.6,
+    "sky": 1.0
+   },
+   "secs": 0.01
+  }
+ ],
+ "hits": [
+  {
+   "at": {
+    "word": 7,
+    "plus": 0.06
+   },
+   "kick": 1.0
+  },
+  {
+   "at": {
+    "word": 26
+   },
+   "kick": 0.35
+  },
+  {
+   "at": {
+    "word": 27
+   },
+   "kick": 0.35
+  },
+  {
+   "at": {
+    "word": 28,
+    "plus": 0.05
+   },
+   "kick": 0.5
+  },
+  {
+   "at": {
+    "word": 53,
+    "plus": 0.2
+   },
+   "kick": 0.4
+  },
+  {
+   "at": {
+    "word": 61,
+    "plus": 0.1
+   },
+   "kick": 0.5
+  }
+ ],
+ "views": {
+  "hook": {
+   "path": [
+    {
+     "eye": [
+      0.06,
+      -1.06,
+      0.25
+     ],
+     "at": [
+      0.03,
+      0,
+      0.135
+     ],
+     "fov": 35
+    },
+    {
+     "eye": [
+      0.0,
+      -0.98,
+      0.22
+     ],
+     "at": [
+      0.02,
+      0,
+      0.145
+     ],
+     "fov": 35
+    }
+   ],
+   "keys": 2,
+   "ap": 7
+  },
+  "fly": {
+   "path": [
+    {
+     "eye": [
+      0.6,
+      -0.17,
+      0.075
+     ],
+     "at": [
+      -0.1,
+      0.1,
+      0.13
+     ],
+     "fov": 48
+    },
+    {
+     "eye": [
+      0.52,
+      -0.5,
+      0.1
+     ],
+     "at": [
+      -0.04,
+      0.05,
+      0.13
+     ],
+     "fov": 44
+    },
+    {
+     "eye": [
+      0.27,
+      -0.84,
+      0.15
+     ],
+     "at": [
+      0,
+      0,
+      0.14
+     ],
+     "fov": 39
+    },
+    {
+     "eye": [
+      0,
+      -0.95,
+      0.17
+     ],
+     "at": [
+      0,
+      0,
+      0.145
+     ],
+     "fov": 36
+    }
+   ],
+   "keys": 9,
+   "ap": 6
+  },
+  "top": {
+   "path": [
+    {
+     "eye": [
+      0.03,
+      -0.46,
+      0.93
+     ],
+     "at": [
+      0.0,
+      -0.085,
+      0
+     ],
+     "fov": 32,
+     "roll": -5
+    },
+    {
+     "eye": [
+      -0.03,
+      -0.4,
+      0.88
+     ],
+     "at": [
+      0.0,
+      -0.085,
+      0
+     ],
+     "fov": 32,
+     "roll": -1
+    }
+   ],
+   "keys": 2,
+   "ap": 5
+  },
+  "mail": {
+   "path": [
+    {
+     "eye": [
+      0.44,
+      -0.62,
+      0.1
+     ],
+     "at": [
+      0.0,
+      0,
+      0.125
+     ],
+     "fov": 37
+    },
+    {
+     "eye": [
+      0.34,
+      -0.62,
+      0.11
+     ],
+     "at": [
+      0.0,
+      0,
+      0.125
+     ],
+     "fov": 37
+    }
+   ],
+   "keys": 2,
+   "ap": 8
+  },
+  "rep": {
+   "path": [
+    {
+     "eye": [
+      -0.34,
+      -0.8,
+      0.075
+     ],
+     "at": [
+      -0.0,
+      0,
+      0.12
+     ],
+     "fov": 42
+    },
+    {
+     "eye": [
+      0.2,
+      -0.82,
+      0.12
+     ],
+     "at": [
+      0.0,
+      0,
+      0.12
+     ],
+     "fov": 40
+    }
+   ],
+   "keys": 5,
+   "ap": 7
+  },
+  "simple": {
+   "path": [
+    {
+     "eye": [
+      0.5,
+      -0.68,
+      0.13
+     ],
+     "at": [
+      0.7,
+      -0.1,
+      0.1
+     ],
+     "fov": 33
+    },
+    {
+     "eye": [
+      0.56,
+      -0.64,
+      0.13
+     ],
+     "at": [
+      0.7,
+      -0.1,
+      0.1
+     ],
+     "fov": 33
+    }
+   ],
+   "keys": 2,
+   "ap": 7
+  },
+  "alag": {
+   "path": [
+    {
+     "eye": [
+      -0.1,
+      -0.92,
+      0.5
+     ],
+     "at": [
+      0,
+      -0.09,
+      0.05
+     ],
+     "fov": 36
+    },
+    {
+     "eye": [
+      0.06,
+      -0.88,
+      0.44
+     ],
+     "at": [
+      0,
+      -0.08,
+      0.06
+     ],
+     "fov": 36
+    }
+   ],
+   "keys": 3,
+   "ap": 6
+  },
+  "warm": {
+   "path": [
+    {
+     "eye": [
+      0.1,
+      -0.8,
+      0.1
+     ],
+     "at": [
+      -0.14,
+      0.02,
+      0.19
+     ],
+     "fov": 35
+    },
+    {
+     "eye": [
+      0.0,
+      -0.76,
+      0.14
+     ],
+     "at": [
+      -0.14,
+      0.02,
+      0.19
+     ],
+     "fov": 35
+    }
+   ],
+   "keys": 2,
+   "ap": 7
+  },
+  "limit": {
+   "path": [
+    {
+     "eye": [
+      -0.5,
+      -0.62,
+      0.05
+     ],
+     "at": [
+      -0.0,
+      0,
+      0.14
+     ],
+     "fov": 41
+    },
+    {
+     "eye": [
+      -0.36,
+      -0.7,
+      0.07
+     ],
+     "at": [
+      -0.0,
+      0,
+      0.14
+     ],
+     "fov": 41
+    }
+   ],
+   "keys": 2,
+   "ap": 7
+  },
+  "sign": {
+   "path": [
+    {
+     "eye": [
+      1.5,
+      3.5,
+      0.05
+     ],
+     "at": [
+      0.02,
+      0.5,
+      1.15
+     ],
+     "fov": 43
+    },
+    {
+     "eye": [
+      0.7,
+      3.2,
+      0.12
+     ],
+     "at": [
+      0,
+      0.5,
+      1.2
+     ],
+     "fov": 43
+    }
+   ],
+   "keys": 3,
+   "ap": 18
+  },
+  "yes": {
+   "path": [
+    {
+     "eye": [
+      -0.13,
+      -0.6,
+      0.2
+     ],
+     "at": [
+      -0.08,
+      -0.06,
+      0.115
+     ],
+     "fov": 47
+    },
+    {
+     "eye": [
+      -0.02,
+      -0.86,
+      0.23
+     ],
+     "at": [
+      0.02,
+      0,
+      0.135
+     ],
+     "fov": 38
+    }
+   ],
+   "keys": 3,
+   "ap": 9
+  },
+  "offer": {
+   "path": [
+    {
+     "eye": [
+      -0.12,
+      -0.86,
+      0.56
+     ],
+     "at": [
+      0,
+      0,
+      0.49
+     ],
+     "fov": 38
+    },
+    {
+     "eye": [
+      0.02,
+      -1.08,
+      0.36
+     ],
+     "at": [
+      0,
+      0,
+      0.285
+     ],
+     "fov": 36
+    }
+   ],
+   "keys": 5,
+   "ap": 7
+  }
+ },
+ "shots": [
+  {
+   "view": "hook",
+   "from": 0,
+   "focus": "reply"
+  },
+  {
+   "view": "fly",
+   "from": 2.15,
+   "focus": "spam",
+   "secs": [
+    0,
+    1.68
+   ],
+   "ease": "inout",
+   "move": {
+    "in": 0.05
+   }
+  },
+  {
+   "view": "top",
+   "from": 5.36,
+   "focus": "domain"
+  },
+  {
+   "view": "mail",
+   "from": 7.9,
+   "focus": "mail"
+  },
+  {
+   "view": "rep",
+   "from": 9.62,
+   "focus": "rep",
+   "ease": "soft"
+  },
+  {
+   "view": "simple",
+   "from": 12.58,
+   "focus": "simple"
+  },
+  {
+   "view": "alag",
+   "from": 13.52,
+   "focus": "alag"
+  },
+  {
+   "view": "warm",
+   "from": 15.35,
+   "focus": "warm"
+  },
+  {
+   "view": "limit",
+   "from": 18.12,
+   "focus": "limit"
+  },
+  {
+   "view": "sign",
+   "from": 20.45,
+   "focus": "sign"
+  },
+  {
+   "view": "yes",
+   "from": 22.62,
+   "focus": [
+    {
+     "at": 0,
+     "to": [
+      -0.2,
+      -0.23,
+      0.07
+     ]
+    },
+    {
+     "at": 23.3,
+     "to": "yes",
+     "secs": 0.5
+    }
+   ],
+   "ease": "soft"
+  },
+  {
+   "view": "offer",
+   "from": 24.75,
+   "focus": "url",
+   "secs": [
+    0.25,
+    1.7
+   ],
+   "ease": "inout"
+  }
+ ],
+ "phone": [
+  {
+   "at": -3,
+   "kind": "text",
+   "from": "me",
+   "text": "ek bhi reply nahi aaya"
+  },
+  {
+   "at": -1,
+   "kind": "voice",
+   "from": "them",
+   "span": [
+    0.3,
+    4.9
+   ]
+  },
+  {
+   "at": 5.4,
+   "kind": "voice",
+   "span": [
+    5.4,
+    7.5
+   ],
+   "from": "them"
+  },
+  {
+   "at": 13,
+   "kind": "voice",
+   "span": [
+    12.6,
+    20.2
+   ],
+   "from": "them"
+  },
+  {
+   "at": 22.72,
+   "kind": "note",
+   "title": "Reply aaya",
+   "text": "Haan, baat karte hain",
+   "color": "green"
+  }
+ ],
+ "steam": [
+  {
+   "pos": [
+    -0.385,
+    -0.215,
+    0.085
+   ],
+   "height": 0.26,
+   "width": 0.06
+  },
+  {
+   "pos": [
+    0.365,
+    0.185,
+    0.09
+   ],
+   "height": 0.26,
+   "width": 0.06
+  },
+  {
+   "pos": [
+    0.76,
+    0.04,
+    0.19
+   ],
+   "height": 0.42,
+   "width": 0.13,
+   "at": 12.7
+  },
+  {
+   "pos": [
+    -0.56,
+    0.12,
+    0.2
+   ],
+   "height": 0.4,
+   "width": 0.1,
+   "at": 15.6,
+   "secs": 1.5,
+   "amount": 1.4
+  }
+ ],
+ "cars": [
+  {
+   "at": -0.6,
+   "secs": 2.6,
+   "track": [
+    -9,
+    9
+   ],
+   "y": 5
+  },
+  {
+   "at": 4.2,
+   "secs": 1.6,
+   "track": [
+    9,
+    -9
+   ],
+   "y": 6.2
+  },
+  {
+   "at": 8.0,
+   "secs": 2.0,
+   "track": [
+    -9,
+    9
+   ],
+   "y": 5,
+   "kind": "scooter"
+  },
+  {
+   "at": 18.2,
+   "secs": 2.2,
+   "track": [
+    9,
+    -9
+   ],
+   "y": 5
+  },
+  {
+   "at": 22.8,
+   "secs": 2.2,
+   "track": [
+    -9,
+    9
+   ],
+   "y": 5
+  },
+  {
+   "at": 26.4,
+   "secs": 2.6,
+   "track": [
+    9,
+    -9
+   ],
+   "y": 5.5
+  }
+ ]
+}
