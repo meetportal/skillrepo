@@ -88,7 +88,7 @@ def recipe(spec, shot, qual, bbox=None):
         fs = sorted(set(range(f0, f1, ev)) | {f1 - 1})
         return {"mode": "path", "keys": {f: request(spec, shot, f / sc.FPS, "key") for f in fs}}
     out = {"mode": "still", "base": request(spec, shot, f0 / sc.FPS, "still"), "patches": {}}
-    if lively:
+    if lively and not shot.get("frozen"):                        # "frozen": tokens and parts stay as the shot finds them
         b = shot.get("patch") or bbox
         for f in lively + ([lively[-1] + 1] if lively[-1] + 1 < f1 else []):
             out["patches"][f] = request(spec, shot, f / sc.FPS, "patch", b)
@@ -507,6 +507,7 @@ def main():
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--film", default="film.json")
     ap.add_argument("--only", default="", help="frames, for a test")
+    ap.add_argument("--backwards", action="store_true", help="a second worker starts at the other end")
     ap.add_argument("--plan", action="store_true", help="only write the recipes")
     a = ap.parse_args(sys.argv[1:])
     spec = sc.load(a.id, a.film)
@@ -537,6 +538,7 @@ def main():
             print(i, spec["shots"][i]["view"], len(js), "pictures", js[-1][2]["border"], js[0][2]["groups"])
         return
     todo = [j for j in jobs if not (d / f"{name(j[2], a.quality)}.npz").exists()]
+    todo = todo[::-1] if a.backwards else todo
     print(f"{len(todo)} of {len(jobs)} pictures to make", flush=True)
     t0 = time.time()
     for n, (i, f, r) in enumerate(todo):

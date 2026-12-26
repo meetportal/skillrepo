@@ -304,6 +304,14 @@ class Film:
             if kk is not None:
                 y, x = d["Kat"]
                 kk += d["K"][g] * (T[y:y + kk.shape[0], x:x + kk.shape[1]] if T.ndim == 3 else T)
+        for n in ("marquee", "pay"):                             # a sign that was dark when its shot was traced: it shines, without spill
+            lv = L.get(n)
+            if n not in d["names"] and lv is not None and lv.max() > 1e-4 and (d[n][..., 2] > 0.03).any():
+                add = self.screen(d, d[n], n, t) * lv.astype(np.float32) * np.clip(d[n][..., 2:3], 0, 1) * (1.0 if n == "marquee" else 0.9)
+                out += add
+                if kk is not None:
+                    y, x = d["Kat"]
+                    kk += add[y:y + kk.shape[0], x:x + kk.shape[1]]
         if kk is not None:
             y, x = d["Kat"]
             s = np.s_[y:y + kk.shape[0], x:x + kk.shape[1]]
@@ -337,7 +345,9 @@ class Film:
                     im[r] = im[r] * (1 - m) + q * m
             return im, shot, None
         ks = sorted(int(k) for k in rec["keys"])
-        if rec["mode"] == "trace":
+        if rec["mode"] == "trace" and self.plate(rec["keys"][str(f)]) is None:
+            ks = [k for k in ks if (self.dir / "plates" / f"{rec['keys'][str(k)]}.npz").exists()]     # nothing moves but the camera: neighbours will do
+        elif rec["mode"] == "trace":
             return self.develop(self.need(rec["keys"][str(f)], i, f), t), shot, None
         a = max(k for k in ks if k <= f)
         b = min([k for k in ks if k > f] or [a])
@@ -381,7 +391,7 @@ class Film:
         for s in steps:
             tt = min(max(t + s / sc.FPS, shot["t0"]), shot["t1"])
             P, inv = mats(sc.Cam(sc.view_at(self.spec, shot, tt), w, h))
-            col, ws = np.zeros((h, w, 3), np.float32), np.zeros((h, w, 1), np.float32)
+            col, ws, sure = np.zeros((h, w, 3), np.float32), np.zeros((h, w, 1), np.float32), np.zeros((h, w), np.float32)
             zt = np.full((h, w), 1e9)
             for k, im, z, Pk, ik in pics:
                 splat(z, ik, P, zt)
@@ -401,11 +411,15 @@ class Film:
             for k, im, z, Pk, ik in pics:
                 out, wt = np.empty((h, w, 3), np.float32), np.empty((h, w), np.float32)
                 fetch(im, z, zt, inv, Pk, out, wt)
+                sure = np.maximum(sure, wt)
                 near = 1.0 if len(pics) == 1 else 1 - abs(k - f - s) / (b - a)
                 wt = (cv2.GaussianBlur(wt, (0, 0), 1.2) ** 2 * max(near, 0.001))[..., None]
                 col += out * wt
                 ws += wt
             q = col / ws
+            m = cv2.GaussianBlur((cv2.dilate((sure < 0.35).astype(np.float32), np.ones((3, 3), np.uint8))), (0, 0), 1.0)[..., None]
+            if m.max() > 0:                                      # seen by neither picture: borrow from the neighbours
+                q = q * (1 - m) + cv2.GaussianBlur(cv2.medianBlur(cv2.medianBlur(q, 5), 5), (0, 0), 1.5) * m
             acc = q if acc is None else acc + q
         return acc / len(steps)
 

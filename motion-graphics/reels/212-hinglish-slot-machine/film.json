@@ -263,7 +263,7 @@
   {"view": "jackpot", "from": 21.0, "what": "tokens burst out"},
   {"view": "reply", "from": 22.0, "what": "REPLY", "patch": [400, 1700, 480, 1780]},
   {"view": "name", "from": 23.1, "what": "MAILINFRA lights up"},
-  {"view": "offer", "from": 24.88, "what": "the offer on the machine"}
+  {"view": "offer", "from": 24.88, "what": "the offer on the machine", "frozen": true}
  ],
  "sounds": [
   {"at": 0.02, "kind": "buzz", "dur": 0.5, "gain": -14},
