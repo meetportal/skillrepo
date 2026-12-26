@@ -1985,7 +1985,7 @@
    "from": 9.533333,
    "view": "rain",
    "what": "it all comes down",
-   "shake": 1
+   "shake": 0
   },
   {
    "from": 10.666666,
@@ -2220,7 +2220,7 @@
     "sun": {
      "az": -42,
      "el": 12,
-     "power": 0.1
+     "power": 0.0
     },
     "sky": 0.8
    },
@@ -2232,7 +2232,7 @@
     "sun": {
      "az": -92,
      "el": 9,
-     "power": 0.1
+     "power": 0.0
     },
     "sky": 0.8
    }

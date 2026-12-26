@@ -126,14 +126,14 @@ def main():
     film["shots"] = [
         {"from": 0, "view": "first", "what": "every send is a block", "push": 0.05}, {"from": sec(58), "view": "down", "what": "on your domain's tower"}, {"from": sec(106), "view": "climb", "what": "stack them slowly"},
         {"from": sec(183), "view": "shadow", "what": "its shadow first"}, {"from": sec(214), "view": "under", "what": "drop one giant", "hand": 0.3}, {"from": sec(247), "view": "hit", "what": "blast", "shake": 1},
-        {"from": sec(286), "view": "rain", "what": "it all comes down", "shake": 1}, {"from": sec(320), "view": "crash", "what": "down", "shake": 0}, {"from": sec(354), "view": "rubble", "what": "spam", "push": 0.05},
+        {"from": sec(286), "view": "rain", "what": "it all comes down", "shake": 0}, {"from": sec(320), "view": "crash", "what": "down", "shake": 0}, {"from": sec(354), "view": "rubble", "what": "spam", "push": 0.05},
         {"from": sec(428), "view": "careful", "what": "builds smaller towers", "push": 0.05}, {"from": sec(494), "view": "apart", "what": "separate domains", "orbit": -9}, {"from": sec(537), "view": "warm", "what": "warmed up"},
         {"from": sec(568), "view": "limit", "what": "inside safe limits", "push": 0.07}, {"from": sec(610), "view": "steady", "what": "steady", "shake": 1, "push": 0.05}, {"from": sec(650), "view": "day", "what": "every single day", "orbit": 8},
         {"from": sec(700), "view": "offer", "what": "start free", "push": 0.06}, {"from": sec(788), "view": "pay", "what": "pay once it works", "push": 0.05}]
     sun = lambda f, az, el, power=1.0, sky=1.0, **k: {"at": sec(f), "set": {"sun": {"az": az, "el": el, "power": power}, "sky": sky}, **k}  # noqa: E731
     film["light"] = [sun(0, -70, 17), sun(183, 4, 6, 1.1, 0.6), sun(214, -50, 24, 1.3, 1.7), sun(247, -70, 20), sun(354, -52, 38, 1.0), sun(377, -52, 38, 0.36, 1.5, secs=0.8), sun(428, -98, 15, 1.15), sun(494, -30, 21, 1.15),
-                     sun(537, -52, 20, 0.05, 0.9), sun(540, -52, 20, 1.5, 1.0, secs=0.6), sun(568, -30, 20, 1.1), sun(610, -88, 14, 1.15), sun(650, -92, 9, 0.15, 0.8), sun(651, -66, 24, 1.25, 1.0, secs=0.35), sun(662, -42, 12, 0.10, 0.8, secs=0.42),
-                     sun(676, -92, 9, 0.10, 0.8), sun(677, -62, 27, 1.3, 1.05, secs=0.6), sun(700, -34, 18), sun(702, -20, 25, 1.05, secs=2.8), sun(788, -34, 24),
+                     sun(537, -52, 20, 0.05, 0.9), sun(540, -52, 20, 1.5, 1.0, secs=0.6), sun(568, -30, 20, 1.1), sun(610, -88, 14, 1.15), sun(650, -92, 9, 0.15, 0.8), sun(651, -66, 24, 1.25, 1.0, secs=0.35), sun(662, -42, 12, 0.0, 0.8, secs=0.42),
+                     sun(676, -92, 9, 0.0, 0.8), sun(677, -62, 27, 1.3, 1.05, secs=0.6), sun(700, -34, 18), sun(702, -20, 25, 1.05, secs=2.8), sun(788, -34, 24),
                      sun(800, -24, 27, 1.1, secs=2)]
     film["sound"] = {"hush": [{"at": sec(216), "secs": 0.7}], "clear_db": 8}
     for sh in film["shots"]:                             # only the giant shakes the camera; small blocks would make a gliding camera stutter
