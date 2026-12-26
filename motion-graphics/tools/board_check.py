@@ -34,10 +34,11 @@ def main():
             bi.layer_time(v)
     bad, D = [], float(sp["duration"])
     say = bad.append
-    if not 24 <= D < 30:
+    short = D < 20                                         # a test scene: the rules for a whole film do not apply
+    if not short and not 24 <= D < 30:
         say(f"length {D} s: must be 24 to under 30")
     S = sp["_shots"]
-    if len(S) < 8:
+    if not short and len(S) < 8:
         say(f"{len(S)} shots: at least 8")
     kinds = []
     print("shots")
@@ -51,13 +52,13 @@ def main():
         if new:
             kinds.append(fm)
         print(f"  {s['t0']:5.2f} to {s['t1']:5.2f}  {n:4.2f} s  move {mv:4.2f}{'  new framing' if new else ''}  {s.get('what', '')}")
-        if n > 0.25 * D:
+        if not short and n > 0.25 * D:
             say(f"shot at {s['t0']:.1f}: {n / D * 100:.0f} percent of the film, at most 25")
         if n < 0.6:
             say(f"shot at {s['t0']:.1f}: only {n:.2f} s")
         if mv < 0.05:
             say(f"shot at {s['t0']:.1f}: the camera only drifts ({mv:.2f})")
-    if len(kinds) < 6:
+    if not short and len(kinds) < 6:
         say(f"{len(kinds)} clearly different framings: at least 6")
     first = min([e["t"] + 0.0 for e in sp["_ink"] if e["t"] + e.get("secs", 1) > 0.1 and not e.get("silent")] + [9])
     m0 = np.linalg.norm(framing(bc.camera(S[0], 0)) - framing(bc.camera(S[0], 0.8)))
@@ -117,7 +118,7 @@ def main():
     ev = [bc.when(sp, e["at"]) for e in sp.get("sound", [])]
     if ev and (min(ev) < 0 or max(ev) > D):
         say("a sound lies outside the film")
-    print("problems" if bad else "no problems")
+    print("problems" if bad else "no problems" + (" (a short scene: length, number and variety of shots not judged)" if short else ""))
     for b in bad:
         print("  -", b)
     sys.exit(1 if bad else 0)

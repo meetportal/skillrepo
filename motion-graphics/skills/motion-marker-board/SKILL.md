@@ -62,6 +62,8 @@ tools/board.sh film 210-english-my-window         # goes on where it stopped; "1
 tools/board.sh finish 210-english-my-window my-name
 ```
 
+Stills lie in `out/board/<id>/stills/`, named by frame (seconds times 30). `check` judges a scene under 20 s only on its words and layers.
+
 Run `film` detached with a log and wait in the same turn. Only one heavy step at a time (they share a lock).
 
 Times on four cores: the place once, 7 minutes as `--draft`, about 50 at full quality (a finished part is skipped next time); half size still 1 to 2 s, plus about 10 s to load and once 30 s to compile after a change of the engine; full size frame 3 to 5 s, macro and heavy blur up to 8; a film of 28 s about 80 minutes; sound 4 s; finish about 5 minutes. Twice that while Blender runs beside it.
@@ -79,7 +81,10 @@ Times on four cores: the place once, 7 minutes as `--draft`, about 50 at full qu
 | `drips(points, n, w, (short, long), seed)` | paint that runs down |
 
 - Draw like an illustrator: the outline of a thing first, in one or two confident strokes, then paint, then ink on the paint. A thick line for the subject, thin for the rest.
-- To line up with the place use `place["marks"]` and project from the eye: `x_glass = eye_x + (X - eye_x) * d / (Y + d)`, `d` the distance of the eye from the glass.
+- `box`, `hatch`, `write`, `drips` return a list of strokes; `pen` and `ring` one stroke, so put those in `[ ]`. For a closed round line use `ring`.
+- To line up with the place use `place["marks"]` and project from the eye, `d` its distance from the glass: `x_glass = eye_x + (X - eye_x) * d / (Y + d)`, the same for z. With a long lens five centimetres of eye movement already push the drawing off.
+- `loft-night`: house front at Y 23.4; `marks.main` 35 windows `[x0,x1,z0,z1]`, five a floor, 17 is the middle, 32 is above the entrance; entrance x -1.05 to 1.05, z -15 to -12.75; `marks.houses` nine windows, three a floor. The surface: x -3.4 to 3.5, z -1.9 to 2.15, bars at x -1.14, 1.14, 3.44. Lamp groups `sky street city lamp`.
+- Do not hatch light on the ground, it looks like a rug: raise the lamp group.
 - Split a drawing in layers where something changes later: outline, paint, ink, mouth.
 - Letters 0.40 m high are about 200 px from 2.5 m with `fov` 46.
 
@@ -95,7 +100,9 @@ Times are seconds, or `{"word": i}`, `{"word": i, "end": true}`, `{"line": n}`, 
 | `wet` | seconds until the shine is gone |
 | `glow` | `[{"at","to","secs"}]` the ink gives light itself; 0.2 to 0.5 keeps letters readable in the dark, above 1 is hot |
 | `fade`, `opacity`, `erase` | `erase` `{"at","secs","angle","left"}` a sweep with streaks |
-| `move`, `sway`, `shift`, `pivot` | layers live: arrive, lean, tremble |
+| `move` | `[{"at","secs","x","z","scale","turn","ease"}]` metres from where it is, entries add up, `turn` in degrees against the clock |
+| `sway` | `[{"at","x","z","turn","scale","rate","phase"}]` swings, `rate` per second |
+| `shift`, `pivot` | `[x,z]` moves the whole layer; the point it turns round, normally its middle |
 | `tail` | only the newest piece shows, in seconds: sparks |
 | `silent` | no pen sound (things that slide in, copies) |
 
@@ -103,7 +110,7 @@ Times are seconds, or `{"word": i}`, `{"word": i, "end": true}`, `{"line": n}`, 
 
 **light**: `{"at","set": {group: 0..1.5}, "secs", "how": "fade"|"snap"|"fail"}`. **windows**: `{"at","of": "main"|"houses","which": [ids],"to","secs","spread","wave": "up"|"down"|"random"|"list"|"together"}`, numbered from the top left.
 
-**shots**: `{"from","path": [{"eye","look","fov","ap","focus","roll","t"}, ...],"ease","hand"}`; `ease` `soft` `land` `out` `linear` `inout`.
+**shots**: `{"from","path": [{"eye","look","fov","ap","focus","roll","t"}, ...],"ease","hand"}`; `ease` `soft` `land` `out` `linear` `inout`. `fov` is the horizontal angle, normally 46: the picture shows 2 d tan(fov / 2) metres of surface across and 1.78 times that in height, `d` the distance; 10 to 13 is a long lens onto something across the street. Words stay inside x 70 to 1010, y 270 to 1300 of the frame.
 
 | Move | Numbers | Use |
 |---|---|---|
@@ -115,7 +122,7 @@ Times are seconds, or `{"word": i}`, `{"word": i, "end": true}`, `{"line": n}`, 
 | past the frame | 0.6 to 0.9 m off, 1.5 m sideways | new chapter |
 | other side of the glass | eye at positive y | the room answers; words are mirrored, so nobody must read there |
 
-`ap` 4 keeps street and drawing sharp, 7 turns windows into discs of light. **kicks** `{"at","amount"}` shake the camera. **words** lists what must be readable for `check`. **sound**: kinds in `tools/board_sound.py`; put hits into pauses. `clear_db` 10 keeps everything well under the voice.
+`ap` 4 keeps street and drawing sharp, 7 turns windows into discs of light. **kicks** `{"at","amount"}` shake the camera. **words** lists what must be readable for `check`. **sound** `{"at","kind","db","secs","count"}`: `spark crackle hum snap powerdown relay relays lift thump cap ding pops whoosh squeak paper wind`; the pen itself is heard without an entry; put hits into pauses. `clear_db` 10 keeps everything well under the voice.
 
 ## Light and colour
 
