@@ -79,19 +79,20 @@ def versus(S, t, s):
     out = 14 * E(t, hit - 0.08, hit + 0.04, "in")
     if out < 13:
         if t > W(2) - 0.03:
-            C.title(S, "YOUR", "cream", 135, 243, 150, 42, "blue", rot=r, rise=lambda i: fly(W(2) - 0.03, -1)(i) - V(out, 0, 0))
+            C.title(S, "YOUR", "cream", 135, 240, 150, 41, "blue", rot=r, rise=lambda i: fly(W(2) - 0.03, -1)(i) - V(out, 0, 0))
         if t > W(3) - 0.05:
-            C.title(S, "DOMAIN", "cream", 135, 292, 206, 42, "blue", rot=r, rise=lambda i: fly(W(3) - 0.05, 1)(i) - V(out, 0, 0))
+            C.title(S, "DOMAIN", "cream", 135, 288, 206, 40, "blue", rot=r, rise=lambda i: fly(W(3) - 0.05, 1)(i) - V(out, 0, 0))
         if t > W(2) - 0.03:
-            C.plaque(S, 135, 269, 236, 112, "board", rot=r, rise=(-out, 0, 0))
+            C.plaque(S, 135, 266, 236, 110, "board", rot=r, rise=(-out, 0, 0))
     if t > hit:
         q = E(t, hit, hit + 0.14, "hit")
         C.title(S, "VS", "amber", lerp(135, 58, more), lerp(238, 132, more), lerp(150, 84, more), lerp(112, 62, more), "red", rot=turn(0.3 * math.sin(t * 2), 0, 0.06 + 0.5 * (1 - q)), rise=lambda i: V(0, 0, 9 * (1 - q)))
     if t > W(6) - 0.05:
-        C.title(S, "SPAM", "gold", 135, 247, 164, 42, "red", rot=r, rise=fly(W(6) - 0.05, 1))
+        C.title(S, "SPAM", "gold", 135, 243, 164, 41, "red", rot=r, rise=fly(W(6) - 0.05, 1))
     if t > W(7) - 0.05:
-        C.title(S, "FILTER", "gold", 135, 293, 206, 40, "red", rot=r, rise=fly(W(7) - 0.05, -1))
-        C.plaque(S, 135, 270, 236, 112, rot=r)
+        C.title(S, "FILTER", "gold", 135, 288, 206, 39, "red", rot=r, rise=fly(W(7) - 0.05, -1))
+    if t > W(6) - 0.05:
+        C.plaque(S, 135, 266, 236, 110, rot=r)
     quake(S, t, hit + 0.06, 6, 0.3); quake(S, t, W(6), 3, 0.2)
 
 
@@ -195,7 +196,7 @@ def rush(S, t, s):
     r = np.stack([PI + 0.5 * np.sin(a), 0.9 + 0.3 * np.sin(t * 13 + RND[:, 3] * 9), 0.7 * np.sin(t * 9 + RND[:, 4] * 9)], 1)
     C.swarm(S, p[on], r[on], size=0.62)
     if t > W(17) - 0.04:
-        C.title(S, "IN ONE DAY", "red", 135, 168, 212, 56, "ink", rot=turn(-0.1, 0, 0.05), rise=lambda i: V(0, 0, 12 * (1 - E(t, W(17) - 0.04 + i * 0.03, W(17) + 0.08 + i * 0.03, "hit"))))
+        C.title(S, "IN ONE DAY", "red", 135, 168, 212, 56, "ink", rot=turn(-0.1, 0, 0.05), rise=lambda i: V(0, 0, 6 * (1 - E(t, W(17) - 0.04 + i * 0.03, W(17) + 0.08 + i * 0.03, "hit"))))
         C.plaque(S, 135, 170, 234, 76, rot=turn(-0.1, 0, 0.05))
     n = np.random.default_rng(3).random((70, 3))
     sp = np.stack([np.cos(n[:, 0] * 6.283) * (3 + 5 * n[:, 1]), 6.5 + np.sin(n[:, 0] * 6.283) * (3 + 5 * n[:, 1]), z - 1 - (n[:, 2] * 22 + s * 30) % 22], 1)
@@ -298,9 +299,9 @@ def fall(S, t, s):
         h = r.uniform(5, 38)
         S.add(Q.rock(PAINT, 3 + i % 5), (math.cos(a) * R + (4.5 * np.sign(math.cos(a)) if math.sin(a) > 0 else 0), h, math.sin(a) * R + (3.5 if math.sin(a) > 0 else 0)), turn(a * 2, 0.2, 0.1), 0.55 + 0.8 * r.random())
     big, face = lerp(0.42, 0.185, E(k, 0.35, 1)), ry(math.radians(lerp(-26, 14, E(k, 0, 1))) * 0.9)
-    mid = V(0, 0.15, lerp(2.6, 1.25, k))
-    C.letters(S, "SPAM", "amber-glow", mid, big, 0.4, face @ rx(-PI / 2), 1.7, key="SPAM", side="red", line=1)
-    S.add(Shape("raft", line=1.0).box(PAINT["ink"], (0, 0, 0), (1, 0.2, 1), 0.1), mid - V(0, 0.25, 0), face, V(big * 18.5, 1, big * 11.5))
+    mid = V(0, 0.15, lerp(1.0, 0.75, k))
+    C.letters(S, "SPAM", "amber-glow", mid, big, 0.4, face @ rx(-PI / 2), 1.45, key="SPAM", side="red", line=1)
+    S.add(Shape("raft", line=1.0).box(PAINT["ink"], (0, 0, 0), (1, 0.2, 1), 0.1), mid - V(0, 0.25, 0), face, V(big * 18.5, 1, big * 10))
     p, a = V(0, y, 0) + (r.random((26, 3)) - 0.5) * V(9, 14, 9), r.uniform(-3, 3, (26, 3)) + t * 5
     w = np.hypot(p[:, 0], p[:, 2])
     p[:, [0, 2]] *= np.where(w < 3.4, 3.4 / np.maximum(w, 0.1), 1)[:, None]
@@ -394,9 +395,9 @@ def second(S, t, s):
     Q.arena(S)
     C.boss(S, BOSS + V(0, 0, 0), 0, S.t2, brow=0.35, look=(0, -0.4), lid=0.35)
     dr = lambda o: (lambda i: 6.5 * (1 - E(t, o - 0.17 + i * 0.03, o + 0.02 + i * 0.03, "in")))
-    C.letters(S, "ROUND", "gold", (0, 6.75, 0.5), cell_for("ROUND", 208, 16.2, 50), 0.5, tall=1.5, key="ROUND", side="amber", drop=dr(W(32)))
+    C.letters(S, "ROUND", "gold", (0, 7.0, 0.5), cell_for("ROUND", 208, 16.2, 50), 0.5, tall=1.5, key="ROUND", side="amber", drop=dr(W(32)))
     if t > W(33) - 0.17:
-        C.letters(S, "TWO", "gold", (0, 2.75, 0.9), cell_for("TWO", 196, 15.8, 50), 0.6, tall=1.55, key="TWO", side="amber", drop=lambda i: -5.5 * (1 - E(t, W(33) - 0.15 + i * 0.03, W(33) + 0.05 + i * 0.03, "back")))
+        C.letters(S, "TWO", "gold", (0, 3.42, 0.9), cell_for("TWO", 196, 15.8, 50), 0.6, tall=1.3, key="TWO", side="amber", drop=lambda i: -5.5 * (1 - E(t, W(33) - 0.15 + i * 0.03, W(33) + 0.05 + i * 0.03, "back")))
     quake(S, t, W(32) + 0.03, 3, 0.25); quake(S, t, W(33) + 0.03, 5, 0.3)
     Q.smoke(S, (0, 0, 0.9), W(33) + 0.03, 14, 9, "cream", 0.7, 0.6)
     birds(S, t)
@@ -447,7 +448,7 @@ def crew(S, t, s):
 def safe(S, t, s):
     """The main domain sits this one out, high up, with the invoices."""
     k = E(s, -0.4, 1.2)
-    S.cam = Cam((lerp(5.6, 2.2, k), lerp(8.2, 9.3, k), lerp(5.0, 6.6, k)), (3.35, 7.35, -6.5), 42, roll=lerp(4, 0, k))
+    S.cam = Cam((lerp(5.6, 2.2, k), lerp(8.2, 9.3, k), lerp(5.0, 6.6, k)), (3.35, 6.15, -6.5), 42, roll=lerp(4, 0, k))
     Q.arena(S)
     C.boss(S, BOSS, 0, S.t2, brow=0.3, look=(0.5, -0.1), lid=0.3)
     tower(S, (3.4, 0, -6.5), t)
@@ -502,7 +503,7 @@ def moves(S, t, s):
         C.title(S, "SMALL MOVES", "cream", 135, 104, 214, 54, "green", rot=turn(0.12 - 0.08 * k), rise=lambda i: V(0, 5 * (1 - E(t, o - 0.05 + i * 0.03, o + 0.14 + i * 0.03, "back")), 0))
     if t > W(41) - 0.05:
         o = W(41)
-        C.title(S, "EVERY DAY", "gold", 135, 168, 212, 54, "amber", rot=turn(0.12 - 0.08 * k), rise=lambda i: V(0, 0, 14 * (1 - E(t, o - 0.05 + i * 0.02, o + 0.12 + i * 0.02, "hit"))))
+        C.title(S, "EVERY DAY", "gold", 135, 168, 212, 54, "amber", rot=turn(0.12 - 0.08 * k), rise=lambda i: V(0, 0, 6 * (1 - E(t, o - 0.05 + i * 0.02, o + 0.12 + i * 0.02, "hit"))))
 
 
 import functools
@@ -571,7 +572,7 @@ def reply(S, t, s):
         C.fighter(S, (-2.6 + 2.6 * i, 0.9 * j, -3.4), 0.2 - 0.2 * i, S.t2, dict(face="happy" if t > got else "shock", squash=-0.4 * j, hands=((-1.0, 0.9 * (t > got), 0.2), (1.0, 0.9 * (t > got), 0.2))), c, seed=i)
     if t > got:
         o = got
-        C.letters(S, "REPLY!", "green", (0.05, 5.05, -1.2), cell_for("REPLY!", 206, 8.6, 49), 0.25, tall=2.0, key="REPLY!", side="ink", rise=lambda i: V(0, -2.6 * (1 - E(t, o + i * 0.025, o + 0.2 + i * 0.025, "back")) + 0.05 * math.sin(t * 9 - i), 0))
+        C.letters(S, "REPLY!", "green", (0.05, 4.93, -1.2), cell_for("REPLY!", 206, 8.6, 49), 0.25, tall=1.85, key="REPLY!", side="ink", rise=lambda i: V(0, -2.6 * (1 - E(t, o + i * 0.025, o + 0.2 + i * 0.025, "back")) + 0.05 * math.sin(t * 9 - i), 0))
     Q.burst(S, (0, 2.6, 0.5), got, 50, 8, ("#FFFFFF", "#FFE070", "#7CFF9A"), 0.7, size=0.06, seed=3, g=4)
     Q.confetti(S, (0, 2.5, -2), got + 0.05, 110, (4, 4.5, 2))
     S.lamp(p + V(0, 0.4, 1.6), "#FFF0B0", 0.45, 5)
@@ -583,11 +584,14 @@ CTA = 24.28
 
 def offer(S, t, s):
     k = E(s, 0, 4.7)
-    S.cam = Cam((lerp(-4.2, 2.6, k), lerp(2.8, 4.4, k), 19.3 + 0.5 * E(s, 0.8, 2.2)), (0, 4.75, 0), 47, roll=lerp(-1.5, 0.5, k))
+    up = E(s, 0, 1.7)
+    S.cam = Cam((lerp(-3.8, -2.2, up) + 5.0 * E(s, 1.0, 4.7), lerp(1.1, 4.0, up) + 0.5 * k, 19.8), (0, lerp(5.6, 4.75, up), 0), 47, roll=lerp(-4, 0, up))
     S.tune = dict(sky_yaw=0.12 + 0.02 * k)
     Q.arena(S, gate_open=1, gate_lit=1.0, green=True, sign="")
     works = W(58)
-    C.boss(S, V(0, 14.1 + 0.12 * math.sin(t * 3), -6.2), 0, S.t2, mood=1, brow=-0.15, look=(0.3 * math.sin(t * 1.3), -0.75), lid=0.15, blink=float((t * 0.55) % 1 < 0.05), body=False, nod=0.12, size=0.86)
+    C.boss(S, V(0, 26.2 + 0.3 * math.sin(t * 3), -39.5), 0, S.t2, mood=1, brow=-0.15, look=(0.3 * math.sin(t * 1.3), -0.6), lid=0.15, blink=float((t * 0.55) % 1 < 0.05), body=False, nod=0.10, size=1.75)
+    for e in (-1, 1):                        # it looks over its own wall
+        C.hand(S, (e * 6.6, 22.7, -33.6), turn(-e * 0.15, PI / 2 + 0.1, 0), e, (0.62, 0.6, 0.6, 0.62, 0.2), size=1.35, glow="green-glow")
     r1, r2 = W(50) - 0.02, W(51) - 0.02
     bump = 0.12 * spring(t, r1, 4, 8) + 0.12 * spring(t, r2, 4, 8)
     S.add(posts(), (0, -bump, 0))
@@ -613,6 +617,12 @@ def offer(S, t, s):
     for e in (-1, 1):
         Q.confetti(S, (e * 6.6, 5, 2), works, 60, (1.3, 6, 3), seed=9 + e, life=3)
     birds(S, t, (14, 19, -30))
+    for i in range(16):                      # answers keep coming out of the gate, past both sides of the words
+        q = (t * 0.34 + i / 16) % 1
+        born = t - q / 0.34
+        if born > 24.5:
+            e = -1 if i % 2 else 1
+            S.add(C.envelope(PAINT["paper"], True), (e * (0.8 + 7.4 * q ** 0.8 + (i % 3) * 0.5), 5.5 + 4.0 * math.sin(PI * q) + (i * 7 % 5) * 0.8 - 1.5 * q, -31 + 47 * q), turn(-e * 0.5 + 0.7 * math.sin(t * 4 + i), 0.3 * math.sin(t * 5 + i), 0.4 * math.sin(t * 3 + i * 2)), 0.95)
     if t > works - 0.1:
         for x in (-3.55, 3.55):
             q = E(t, works - 0.1, works + 0.25, "back")
