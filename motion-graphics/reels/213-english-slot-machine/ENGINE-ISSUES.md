@@ -6,3 +6,4 @@
 4. Wishes: `"buttons": false` for a free deck; coins of `kind: "own"` from a film's own npz (works today because an existing file with the same key is kept); a token mesh of the film; a quality between draft and good (added here as `mid`).
 5. `coins_still`: tokens that never move counted as moving in their first frame (`>` instead of `>=`), which made a patch with an empty border and "Image too small" from Blender. Fixed here; the black-drum crop is also kept at 64 x 64 or more.
 6. A coin entry may bring `"shutter"` (added here): slow motion with the normal shutter smears a falling stack into one shape.
+7. A part that moves outside the picture (the lever settling after the cut) gave an empty patch and stopped the run. Fixed here in `wanted()`.

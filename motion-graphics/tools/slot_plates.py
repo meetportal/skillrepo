@@ -492,6 +492,8 @@ def wanted(st, spec, shot, qual):
     r = recipe(spec, shot, qual, [0, 0, sc.W, sc.H])
     if r["mode"] == "still" and r["patches"] and not shot.get("patch"):
         b = bbox(st, spec, shot, sorted(r["patches"]))
+        if b[2] - b[0] < 24 or b[3] - b[1] < 24:                 # what moves is outside the picture
+            r["patches"] = {}
         for q in r["patches"].values():
             q["border"] = b
     return r
