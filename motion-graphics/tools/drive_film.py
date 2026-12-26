@@ -697,6 +697,8 @@ def picture(st, f):
     """finished frame f of the film (RGB uint8)"""
     s = st.shot
     t = f / dc.FPS - s["t0"]
+    if s.get("clock"):          # time of its own: slow motion, or backwards with falling values
+        t = float(dc.key(s["clock"], t, "linear"))
     import drive_cab
     if s.get("dash") and drive_cab.ready():
         hdr = drive_cab.compose(st, t)

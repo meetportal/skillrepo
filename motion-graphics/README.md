@@ -50,7 +50,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-sports-broadcast/SKILL.md` | skill 44: a live match broadcast with a telestrator drawing the Mail Infra play into the INBOX goal |
 | `skills/motion-xray-scanner/SKILL.md` | skill 45: an airport x-ray scanner that flags the risky parts of a setup, then passes a clean one |
 | `skills/motion-instruction-manual/SKILL.md` | skill 46: a flat assembly booklet, one step per page, with a do-not page and a finished build |
-| `skills/motion-gps-reroute/SKILL.md` | skill 47: a night-mode navigation screen that hits spam ahead, recalculates and arrives at the inbox |
+| `skills/motion-gps-reroute/SKILL.md` | skill 47: a filmed-looking drive: a loaded mail van on a wet night avenue, the route as light on the road, the city that lifts into a map to find a new way, a dawn road to the inbox (own renderer, `tools/drive.sh`) |
 | `skills/motion-warmup-calendar/SKILL.md` | skill 48: a month calendar on a desk: a day one spike gets stamped, then small days fill in like a habit tracker |
 | `skills/motion-stock-ticker/SKILL.md` | skill 49: a trading terminal where one stock crashes to spam, then a portfolio of domains grows steadily |
 | `skills/motion-one-shape/SKILL.md` | skill 50: one glossy shape that never cuts: a send button that burns, splits, warms, gauges and comes back |
@@ -140,6 +140,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `69-english-lock-screen` | one lock screen lives the same day twice | Brian |
 | `70-english-red-pen` | an editor finds nothing wrong except the From line | Jade |
 | `71-english-gps-reroute` | a deadpan navigation voice judges the route | Brian |
+| `220-english-gps-reroute` | the same voice, now a real drive: one overloaded van, spam, the city folds up into a map, three small vans arrive | Brian |
 | `72-hinglish-xray-scanner` | a doctor X-rays a sick cold email | Pari |
 | `73-hinglish-warmup-calendar` | a new inbox's first day at the gym | Sanket |
 | `74-hinglish-sorting-line` | the spam filter explains itself | Guddu |

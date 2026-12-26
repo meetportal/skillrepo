@@ -28,17 +28,21 @@ A shape that works for 28 s: chase to a promising sign (2.7 s), cab (1.4), top v
 
 ## How it works
 
+Own models: `<name>.npz` in the reel's folder (same arrays as `drive_models.py` writes) work like the built-in ones. The cab plates lie packed in `skills/motion-gps-reroute/dash/`, so nobody needs to path trace them again.
+
 `tools/drive*`: Python and an OpenGL rasteriser on the CPU (moderngl, llvmpipe). A frame is the mean of 16 passes. Each pass has its own moment, place on the lens, sun angle, sky direction with its own shadow map, group of lamps and alpha threshold; the set is the same for all frames, so the picture is smooth and never crawls. Reflections in wet streets are a true mirror picture, roughened. The paint of vehicles reflects the real surroundings. The world is flat for light and shadow and bends only when it is drawn.
 
 | File | Does |
 |---|---|
 | `tools/drive.sh` | every step |
+| `drive_setup.py`, `drive_paint.py` | scans, skies and fonts from the net; drawn pictures (emblem, letters, leaves) |
 | `drive_core.py` | film file, times, looks, cameras, vehicles |
 | `drive_gl.py` | renderer and shaders |
 | `drive_world.py` | kit: materials, roads, land, houses, lamps, signs, words, routes |
 | `drive_places.py` | `city`, `hills`, `hall`, `spam_yard`, `cheap_fir`, `net`, `fbm` |
 | `drive_film.py`, `drive_cab.py` | shots, rain, spray, mail, grade; the view from inside |
 | `drive_models.py`, `drive_dash.py` | vehicles and props (Blender); interior plates (path traced once) |
+| `drive_look.py` | contact sheet of any run of frames |
 | `drive_voice.py`, `drive_sound.py`, `drive_check.py`, `drive_finish.py` | voice cut, sound, plan check, delivery |
 
 Heavy files live in `out/drive/` (ignored by git). A film is `reels/<id>/film.json` and usually `place.py`.
@@ -53,13 +57,14 @@ tools/drive.sh check 230-english-my-drive --words
 tools/drive.sh still 230-english-my-drive 0,45,90 --passes 8
 tools/drive.sh sheet 230-english-my-drive --passes 8 --scale 0.5
 tools/drive.sh finish 230-english-my-drive --animatic   # stills with the real sound
+tools/drive.sh preview 230-english-my-drive   # whole film small and coarse with sound: judge the motion here
 tools/drive.sh film 230-english-my-drive      # all frames; again after a change: film <id> <shot names> --redo
 tools/drive.sh finish 230-english-my-drive my-name
 ```
 
 Voice first (`studio/public/vo/<id>/vo.wav`, `words.json`), then the plan until `check` is quiet, then a still of every shot at full size, then the film. Run `film` detached (`setsid nohup`) and wait in the same turn; it goes on where it stopped.
 
-@@TIMES@@
+Times on four cores: setup about 3 minutes, a place loads in 5 s, a still with 8 passes 4 to 8 s, the coarse preview of a whole film 6 to 7 minutes, the film with 16 passes 5 to 6 s per frame (three processes side by side; `film` does that), so 28 s of film take about 80 minutes. Triangles cost as much as pixels: use `car_low` for parked cars, `cheap_fir` for forests, and grass only along the part of the road that is seen.
 
 ## film.json
 
@@ -84,6 +89,7 @@ Voice first (`studio/public/vo/<id>/vo.wav`, `words.json`), then the plan until 
 | `place` | `city`, `hills`, `own` (`build` in place.py) or any `build_<name>` there; `build_city` in place.py replaces the built-in one and usually calls it first |
 | `look` | a name, or `[[0,"a"],[1.3,"b"]]` to change light inside the shot |
 | `hide`, `show`, `move` | named groups of the place. `move`: `{"name": {"shift": keys, "rx","ry","rz": degrees, "turn": degrees about W.axes[name], "scale": keys}}` about `W.anchors[name]`; scale 0 hides, so two groups can swap (dark sign, lit sign) |
+| `clock` | the shot's own time, `[[0, 2.5], [1.6, 0]]` runs it backwards (mail flies home, vehicles reverse), a flat slope is slow motion |
 | `lights` | own lamps: `{"pos", "color", "power": keys, "radius", "on": vehicle, "dir", "cos"}` |
 | `lamps`, `lamp_groups` | all street lamps; lamps with a tag (`shop`, `spam`, `hall`) |
 | `words` | words that must be readable at `t`; `min` px height. Only for `check` |
@@ -93,9 +99,9 @@ Voice first (`studio/public/vo/<id>/vo.wav`, `words.json`), then the plan until 
 
 **camera**: `on` a vehicle (metres from its middle, +y ahead) or the world. Points are `[x, y, height over the ground]` or `["road", s, lane, height]`. Two keys: even move, good for cuts; three or more: a smooth path; `"ease": "soft"` comes to rest. `ap` aperture in metres (0.012 normal, 0.03 to 0.05 shallow), `focus` metres, `shake` 0.2 to 1.2, `kick` `[[t, strength]]`. Low cameras (0.5 to 1 m) make weight and use the wet street; fov 46 to 60 wide, 36 long.
 
-**route**: `name` of a W.route, `color` (name, rgb or keys of names), `draw` how far it is lit, `tail` where it is already gone, `width`, `power`, `pulse` speed of the arrows, `head` bright front.
+**route**: `name` of a W.route, `color` (name, rgb or keys of names), `draw` how far it is lit, `tail` where it is already gone, `width`, `power`, `pulse` speed of the arrows in m/s (0 to 2 under a moving vehicle, so that the road rushes past; 5 to 10 when the camera stands), `head` bright front.
 
-**mail**: `stream` (from a moving vehicle), `burst` (`t`, `over`), `lying`; `on`, `from`, `spread`, `vel`, `vel_spread`, `carry`, `n`, `size`, `invoices` share, `face` keeps the address side readable. **spray**: `[{"on": "van"}]` on wet roads.
+**mail**: `keys` moves one hero letter, `{"kind":"keys","size":3,"keys":[[t,[x,y,z],[rx,ry,rz]],...]}`, rx 90 = upright with its address towards -y: use it when a word on a letter must be read. `stream` (from a moving vehicle), `burst` (`t`, `over`), `lying`; `on`, `from`, `spread`, `vel`, `vel_spread`, `carry`, `n`, `size`, `invoices` share, `face` keeps the address side readable. **spray**: `[{"on": "van"}]` on wet roads.
 
 **curl**: `{"at": [x,y,0], "dir": [0,1], "max": 74, "zoom": 0.016, "flatten": 0.9, "keys": [[0.1,0],[1.6,0.0125],[3.3,0.0125]]}` lifts everything ahead of `at`; the value is one over the radius. `zoom` shrinks the far part so a whole town fits a portrait picture. `map` keys melt it into calm map colours from `map_from` (radians of bend). Set `draw` to 2600 and `far` to 4000. Lay names on the map as large road words in a group. Streets must be split into short pieces to bend (the kit does it).
 
@@ -152,6 +158,8 @@ def build(W):                                   # shots with "place": "own"
 - The dashboard is one interior from one place, always night or dawn from the front.
 - Mail flutters but does not pile up; add `lying` letters.
 - `city` has straight streets. Trees far away are cards: keep the camera 15 m from them; `fir` and `tree` are for near.
+- A wrong word order of events cannot be heard here: compare `events` with `words.json`.
+- Strongly blurred bright lamps show as 16 dots: `passes` 24 for such a shot, or hide them.
 - Lamps give no shadows, only sun and sky do.
 - Sound is measured, never heard.
 

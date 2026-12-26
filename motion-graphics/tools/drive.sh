@@ -5,12 +5,12 @@ cd "$(dirname "$0")/.."
 PY=${DRIVE_PY:-$([ -x "$HOME/venv/bin/python" ] && echo "$HOME/venv/bin/python" || { [ -x /home/user/venv/bin/python ] && echo /home/user/venv/bin/python || echo python3; })}
 what=$1; id=$2; shift 2 2>/dev/null || shift $#
 case $what in
-  setup) # system parts, python parts, scans, models, dashboard
+  setup) # system parts, python parts, scans, vehicle models
     ldconfig -p | grep -q libEGL_mesa || apt-get install -y -qq libegl1 libgl1 libegl-mesa0 libgl1-mesa-dri libxkbcommon0 libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1 ffmpeg imagemagick >/dev/null
-    $PY -c "import moderngl, mapbox_earcut, fontTools, bpy, cv2, scipy, soundfile" 2>/dev/null || { [ -d "$HOME/venv" ] || uv venv -p 3.13 "$HOME/venv"; PY=$HOME/venv/bin/python; uv pip install -q --python "$PY" "bpy==5.3.1" numpy opencv-python-headless pillow scipy soundfile moderngl mapbox-earcut fonttools brotli matplotlib; }
+    $PY -c "import moderngl, mapbox_earcut, shapely, fontTools, bpy, cv2, scipy, soundfile" 2>/dev/null || { [ -d "$HOME/venv" ] || uv venv -p 3.13 "$HOME/venv"; PY=$HOME/venv/bin/python; uv pip install -q --python "$PY" "bpy==5.3.1" numpy opencv-python-headless pillow scipy soundfile moderngl mapbox-earcut shapely fonttools brotli matplotlib; }
     $PY tools/drive_setup.py
     [ -f out/drive/models/van.npz ] || $PY tools/drive_models.py
-    [ -f out/drive/dash/sky.npy ] || [ "$id" = nodash ] || $PY tools/drive_dash.py ;;
+    [ -f skills/motion-gps-reroute/dash/sky.webp ] || $PY tools/drive_dash.py ;;
   new)    mkdir -p "reels/$id"; cp skills/motion-gps-reroute/starter/film.json skills/motion-gps-reroute/starter/place.py "reels/$id/"; echo "reels/$id" ;;
   voice)  $PY tools/drive_voice.py "reels/$id/voice.json" ;;
   check)  $PY tools/drive_check.py "$id" "$@" ;;

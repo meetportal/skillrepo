@@ -805,7 +805,7 @@
      "name": "wrong",
      "color": "blue",
      "draw": 900,
-     "pulse": 14
+     "pulse": 1
     }
    ],
    "spray": [
@@ -951,7 +951,7 @@
      "name": "wrong",
      "color": "blue",
      "draw": 900,
-     "pulse": 14
+     "pulse": 1
     }
    ],
    "camera": {
@@ -1169,7 +1169,7 @@
      "name": "wrong",
      "color": "blue",
      "draw": 900,
-     "pulse": 14
+     "pulse": 1
     }
    ],
    "camera": {
@@ -1990,7 +1990,7 @@
      ],
      "width": 1.1,
      "power": 3.0,
-     "pulse": 14
+     "pulse": 9
     }
    ],
    "camera": {
