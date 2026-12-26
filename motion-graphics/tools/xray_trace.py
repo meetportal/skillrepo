@@ -200,6 +200,7 @@ def main():
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--scale", type=float, default=1.0)
     ap.add_argument("--only", help="one layer: full clean key key-lit depth")
+    ap.add_argument("--patch", help="name of a thing that changed: trace only the picture around it again and lay it into the frames that exist")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--part", default="0/1", help="for a second worker: 1/2 takes every second frame")
     a = ap.parse_args()
@@ -234,7 +235,10 @@ def main():
     n = 0
     for s, x, i, layer in jobs:
         out = xc.OUT / a.id / (f"look/{s['name']}-{i:04d}.png" if look else f"trace/{s['name']}/{layer}{i - x:04d}.{'npy' if layer == 'depth' else 'png'}")
-        if out.exists() and not a.force and not look:
+        patch = next((th for th in s["scene"].things if th.name == a.patch), None) if a.patch else None
+        if a.patch and (patch is None or layer != "full" or not out.exists()):
+            continue
+        if out.exists() and not a.force and not look and not patch:
             continue
         if last is not s["scene"]:
             stage, last = Stage(f, s["scene"]), s["scene"]
@@ -266,6 +270,10 @@ def main():
         box = None
         if layer == "full" and s.get("crop") and not look:
             box = xc_box.crop(f, s, i)
+        if patch:
+            box = xc_box.crop(f, s, i, [patch], 56)
+            if box[2] - box[0] < 8 or box[3] - box[1] < 8:
+                continue
         r = stage.sc.render
         r.use_border = r.use_crop_to_border = False
         if box:
@@ -286,10 +294,28 @@ def main():
             _render_depth(stage.sc, out, layer == "depth")
         else:
             bpy.ops.render.render(write_still=True)
-            os.replace(tmp, out)
+            if patch:
+                _paste(tmp, out, box)
+            else:
+                os.replace(tmp, out)
         n += 1
         print(f"{s['name']} {layer} frame {i} {time.time() - t1:.1f}s", flush=True)
     print(f"traced {n} in {time.time() - t0:.0f}s")
+
+
+def _paste(new, old, b):
+    import cv2
+    im, pt = cv2.imread(str(old)).astype(np.float32), cv2.imread(str(new)).astype(np.float32)
+    pt = pt[b[1]:b[3], b[0]:b[2]] if pt.shape == im.shape else pt
+    h, w = pt.shape[:2]
+    m = np.zeros((h, w), np.float32)
+    e = 14
+    m[e * (b[1] > 0):h - e * (b[3] < im.shape[0]), e * (b[0] > 0):w - e * (b[2] < im.shape[1])] = 1
+    m = cv2.GaussianBlur(m, (0, 0), 4)[..., None]
+    x = im[b[1]:b[1] + h, b[0]:b[0] + w]
+    im[b[1]:b[1] + h, b[0]:b[0] + w] = x * (1 - m) + pt * m
+    cv2.imwrite(str(old), np.clip(im + 0.5, 0, 255).astype(np.uint8))
+    new.unlink()
 
 
 def _grey():

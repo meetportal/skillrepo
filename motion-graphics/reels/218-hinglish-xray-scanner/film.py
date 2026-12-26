@@ -66,7 +66,7 @@ def film(f):
     s.light(0, 0, key=0.85, house=0.55, window=1.0, tunnel=1.0, alarm=0.0, clear=0.0, monitor=0.4)
     a, b = cut["roll"], cut["copy"]
     case = s.add("suitcase", color=RED, at=(-2.02, 0, 0), handle=0.0)
-    s.add("tag", text="WILLOWRIG", parent=case, at=(-0.06, -0.150, 0.735), rot=(3, 6, -4), w=0.20, h=0.085, size=0.42)
+    s.add("tag", text="WILLOWRIG", parent=case, at=(-0.06, -0.172, 0.735), rot=(2, 6, 0), name="tag", w=0.20, h=0.085, size=0.42)
     s.ride(case, a - 0.4, b + 0.5, 1.75, "linear")
     s.wobble(case, a + 0.1, (0, 0.6, 0), 5, 0.6)
     f.shot("roll", a, "trace", s, f.path([(0, (-2.75, -1.02, 0.17), (-1.75, 0.02, 0.42), 47, -2), (0.55, (-1.95, -0.98, 0.22), (-1.18, 0.05, 0.42), 45, 0), (1, (-1.62, -0.80, 0.30), (-0.78, 0.08, 0.45), 45, 1)], how="inout"), aperture=9)

@@ -63,7 +63,7 @@ tools/xray.sh finish 218-hinglish-my-scan my-name
 
 `check` wants 24 to 29 s, 8 shots, 6 framings, no shot over a quarter of the film, words inside x 70 to 1010 and y 270 to 1300 for at least 0.55 s; in a short test ignore length and counts. `stills` go to `out/xray/<id>/stills`; `--jobs 1` when something else renders.
 
-Voice first (`motion-voice`): `studio/public/vo/<id>/vo.wav` and `words.json`. Then `film.py` with x-ray shots only, small stills until the pictures tell the story without sound, then `look` at the real ones, then trace. `trace` and `film` skip what exists: after a change delete the frames of that shot (`out/xray/<id>/frames`, and `trace/<shot>` if the real picture changed). In a remote session run long steps detached and wait in the same turn.
+Voice first (`motion-voice`): `studio/public/vo/<id>/vo.wav` and `words.json`. Then `film.py` with x-ray shots only, small stills until the pictures tell the story without sound, then `look` at the real ones, then trace. `trace` and `film` skip what exists: after a change delete the frames of that shot (`out/xray/<id>/frames`, and `trace/<shot>` if the real picture changed). One small thing wrong in a filmed shot: give it a `name`, correct it, and `trace <id> --shot x --patch thatname` traces only the region around it (4 s a frame) and lays it into the frames. In a remote session run long steps detached and wait in the same turn.
 
 Times on four cores, full size: x-ray 1 s a frame; traced frame 25 to 33 s; good plate 60 to 100 s; a depth frame 3 to 6 s. A film with 11 s of real shots takes 60 to 75 minutes to trace once and 12 minutes to develop as often as you like.
 
