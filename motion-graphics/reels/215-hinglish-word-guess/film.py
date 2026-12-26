@@ -194,7 +194,7 @@ def cam(t):
     elif s == 'slide': c = lerp((-.5, -11.6, 1.2), (-.2, -12.2, .2), u), lerp((.1, -5.0, -1.2), (.25, -7.9, -3.3), e), 56, -3; ap = .01
     elif s == 'pit': c = (lerp((.15, W.YP-2.2, 4.9), (.1, W.YP-2.15, 4.5), u)), (.08, W.YP-1.98, W.PIT), 58, 0
     elif s == 'rise': c = lerp((-1.9, -14.0, -3.1), (0, -11.2, 3.6), io(u*.98+.02)), lerp((.2, -9.6, -3.7), (0, 0, 4.7), ss(u*1.2)), 62, -6*(1-e)
-    elif s == 'alag': c = lerp((-2.6, W.YR-11.3, .5), (.7, W.YR-11.6, .42), e), lerp((0, W.YR-1, 2.1), (0, W.YR-1, 2.1), u), 57, 0; ap = .008; fo = 10.1
+    elif s == 'alag': c = lerp((-2.6, W.YR-11.3, .5), (.7, W.YR-11.6, .42), e), lerp((0, W.YR-1, 2.1), (0, W.YR-1, 2.1), u), 57, 0; ap = .004; fo = 10.1
     elif s == 'warm': c = lerp((38.2, -8.2, .5), (39.9, -9.6, .8), e), (40.0, .4, 2.15), 54, 0; ap = .012; fo = lerp(7.2, 10.0, ss(u*1.6))
     elif s == 'daily': c = lerp((-37.9, -6.6, 8.6), (-38.7, -6.2, 9.2), u), (-40-.12, .75, .1), 54, 4
     elif s == 'last': c = lerp((-5.6, -7.6, 1.6), (-4.2, -8.0, 2.0), e), (-.1, 0, 4.0), 64, -3
@@ -219,7 +219,7 @@ def light(t):
     elif s == 'pit':
         sun = None; sky = (DUSK, .18, 0, (.6, .75, 1.3)); L += [('red', (3.2, W.YP-.2, -.2), 300, (1, .14, .06), 1.2, (0, W.YP-1.6, W.PIT)), ('rim', (-3.5, W.YP-3.5, 1.4), 330, (.8, .88, 1), .9, (0, W.YP-2.2, W.PIT))]
     elif s == 'rise':
-        k = ss((t-SHOT[s])/(ENDS[s]-SHOT[s])); sun = (232, 9+15*ss(k*1.4), 1.6+2.4*k, (1, .66, .42), .8); sky = (DAWN, 1.15-.4*k, 0, tuple(lerp((.7, .82, 1.2), (1, 1, 1), k))); L.append(('red', (2, W.YP-1, -.5), 110*(1-ss(k*1.6)), (1, .25, .12), 1, (0, W.YP-2, W.PIT)))
+        k = ss((t-SHOT[s])/(ENDS[s]-SHOT[s])); sun = (214, 40-13*k, 2.6+1.4*k, (1, .66, .42), .8); sky = (DAWN, .62+.12*k, 0, tuple(lerp((.7, .82, 1.2), (1, 1, 1), k))); L.append(('red', (2, W.YP-1, -.5), 110*(1-ss(k*1.6)), (1, .25, .12), 1, (0, W.YP-2, W.PIT)))
     elif s == 'alag': sun = (-30, 24, 7, (1, .7, .42), .7); sky = (DAWN, .62, 180, (1, 1, 1)); L.append(('fill', (-3.5, W.YR-9, 3), 330, (1, .85, .7), 2.5, (0, W.YR-1, 1))); ex = -.25
     elif s == 'warm':
         sun = None; sky = (DUSK, .16, 0, (.55, .75, 1.4)); L.append(('rim', (36.5, -5.5, 4.5), 330, (.5, .65, 1), 1, (40, .5, 1)))
@@ -236,8 +236,8 @@ def _puffs():
     for i, a in enumerate(RAM):
         h = W.cell(2, i)
         for _ in range(5): P.append((a, h+[q.uniform(-.6, .6), -.4, q.choice([-.8, .8])], np.array([q.normal(0, .5), -q.uniform(.3, 1.1), q.normal(.1, .3)]), q.uniform(.3, .6), 1.1, .30, 'ram'))
-    for _ in range(46): P.append((BURST+q.uniform(-.05, .25), np.array([q.uniform(-2.8, 2.8), -.4, q.uniform(.8, 7.4)]), np.array([q.normal(0, .9), -q.uniform(1, 5), q.uniform(-.6, .9)]), q.uniform(.6, 1.5), 2.6, .34, 'burst'))
-    for _ in range(14): P.append((BURST+q.uniform(.5, 1.0), np.array([q.uniform(-3, 3), -4-q.uniform(0, 4), -.8-q.uniform(0, 2)]), np.array([q.normal(0, .6), -q.uniform(.3, 1), q.uniform(.1, .7)]), q.uniform(.6, 1.2), 1.8, .3, 'burst slide'))
+    for _ in range(46): P.append((BURST+q.uniform(-.05, .25), np.array([q.uniform(-2.8, 2.8), -.4, q.uniform(.8, 7.4)]), np.array([q.normal(0, .9), -q.uniform(1, 5), q.uniform(-.6, .9)]), q.uniform(.6, 1.5), 2.6, .62, 'burst'))
+    for _ in range(14): P.append((BURST+q.uniform(.5, 1.0), np.array([q.uniform(-3, 3), -4-q.uniform(0, 4), -.8-q.uniform(0, 2)]), np.array([q.normal(0, .6), -q.uniform(.3, 1), q.uniform(.1, .7)]), q.uniform(.6, 1.2), 1.8, .5, 'burst slide'))
     for _ in range(12): x = q.uniform(-1.4, 1.6); P.append((w(31)+.02, np.array([x, W.YP-2.95+q.choice([-.9, .9]), W.PIT+.15]), np.array([q.normal(0, .8), q.normal(0, .9), q.uniform(.1, .5)]), q.uniform(.35, .7), 1.2, .32, 'pit'))
     for i in range(3):
         for _ in range(5): P.append((SPLIT, np.array([(i-1)*1.2, W.YR-1.5, .15]), np.array([q.normal(0, .5), -q.uniform(.2, .8), q.uniform(.1, .6)]), q.uniform(.25, .5), 1.3, .22, 'alag'))

@@ -12,14 +12,14 @@ def flame(p=1): return ws.sweep(.22, (300*p, 2600*p), .25, .3)
 def slide(d): t = np.arange(int(d*SR))/SR; n = sosfilt(butter(2, (250, 2400), 'band', fs=SR, output='sos'), q.standard_normal(len(t))); return n*(.55+.45*np.sin(2*np.pi*11*t)**2)*np.minimum(1, t/.05)
 for n, a in F.LAND.items():
     if a: e(a, 'stone', -15, F.home(n)[0]/6, 1.35); e(a-.22, 'whoosh', -29, F.home(n)[0]/6)
-for i, a in enumerate(F.RAM): e(a, 'stone', -12, (i-2)*.18, .78+.05*i); e(a-.2, 'whoosh', -24, (i-2)*.18, .8); e(a+.03, 'clack', -21, .2)
+for i, a in enumerate(F.RAM): e(a, 'stone', -12 if i < 4 else -17, (i-2)*.18, .78+.05*i); e(a-.2, 'whoosh', -24, (i-2)*.18, .8); e(a+.03, 'clack', -21, .2)
 for x in np.arange(F.SHOT['strain'], F.BURST-.1, .19): e(x+q.uniform(0, .1), 'creak', -31+6*(x > F.SHOT['burst']), q.uniform(-.5, .5), q.uniform(.7, 1.3))
 for i, a in enumerate(F.FLIPB): e(a, 'turn', -23, (i-2)*.18); e(a+.26, 'near' if i == 1 else 'no', -14 if i != 1 else -17, (i-2)*.18)
-e(F.BURST-.02, 'boom', -11); e(F.BURST, 'rumble', -24); e(w(26)+.15, 'rumble', -14)
+e(F.BURST-.02, 'boom', -12.5); e(F.BURST, 'rumble', -30); e(w(26)+.3, 'rumble', -14)
 z = F._z['hits']; last = -1
 for t, f in z:
     a = F.BURST+t/F.RATE
-    if a-last > .035 and a < F.SHOT['rise']: e(a, 'stone' if f > 6000 else 'clack', -29+min(7, np.log2(f/2500)*2), q.uniform(-.6, .6), q.uniform(.7, 1.4)); last = a
+    if a-last > .035 and a < F.SHOT['rise']: e(a, 'stone' if f > 6000 else 'clack', (-36 if a < w(26)+.32 else -26)+min(7, np.log2(f/2500)*2), q.uniform(-.6, .6), q.uniform(.7, 1.4)); last = a
 e(F.SHOT['slide'], 'slide', -23); a = w(31)+.02; e(a, 'stone', -8.5, 0, .7); e(a, 'no', -12); e(a+.26, 'stone', -18, .1, 1); e(a+.42, 'clack', -22, .1)
 e(F.SHOT['rise']-.1, 'wind', -29)
 e(F.SPLIT, 'stone', -14, 0, .9); e(F.SPLIT, 'grind', -23)
