@@ -84,7 +84,10 @@ def main():
     if out.exists():
         q = subprocess.run([sys.executable, "tools/qa.py", str(out), "--shots", str(shots), "--out", str(film.out / "qa")], cwd=core.ROOT, capture_output=True, text=True)
         print(re.sub(r"\n+", "\n", q.stdout)[-2400:] or q.stderr[-800:])
-        print(subprocess.run([sys.executable, "tools/flashes.py", str(out)], cwd=core.ROOT, capture_output=True, text=True).stdout)
+        link = film.out / "film_check_.mp4"                            # flashes.py reads a name from between underscores
+        link.unlink(missing_ok=True)
+        link.symlink_to(out)
+        print(subprocess.run([sys.executable, "tools/flashes.py", str(link)], cwd=core.ROOT, capture_output=True, text=True).stdout)
 
 
 if __name__ == "__main__":
