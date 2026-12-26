@@ -9,21 +9,23 @@
    "word": "REPLY?",
    "at": 0.0,
    "enter": "set",
-   "until": 1.8,
+   "until": 1.86,
    "leave": "wave",
    "leave_secs": 0.25,
    "pos": [
-    0.02,
     0.03,
-    0.125
+    0.03,
+    0.12
    ],
    "size": [
-    0.48,
-    0.2
+    0.52,
+    0.235
    ],
-   "columns": 46,
+   "columns": 50,
    "color": "amber",
-   "alive": 1.3
+   "alive": 1.3,
+   "fat": 0.4,
+   "font": "archivo"
   },
   {
    "name": "spam",
@@ -71,19 +73,20 @@
    "lie": 90,
    "pos": [
     0,
-    0.06,
+    0.043,
     0.007
    ],
    "size": [
     0.4,
-    0.16
+    0.15
    ],
-   "columns": 34,
+   "columns": 44,
    "color": "warm",
    "enter": "wave",
    "lead": 0.5,
    "until": 7.9,
-   "leave": "cut"
+   "leave": "cut",
+   "font": "archivo"
   },
   {
    "name": "domain",
@@ -103,7 +106,7 @@
     0.4,
     0.17
    ],
-   "columns": 46,
+   "columns": 62,
    "color": "amber",
    "enter": "wave",
    "lead": 0.55,
@@ -115,7 +118,8 @@
     },
     "color": "red",
     "secs": 0.3
-   }
+   },
+   "font": "archivo"
   },
   {
    "name": "mail",
@@ -227,7 +231,14 @@
      "y": 0.95,
      "r": 0.4
     }
-   ]
+   ],
+   "turn": {
+    "at": {
+     "word": 26
+    },
+    "color": "red",
+    "secs": 1.5
+   }
   },
   {
    "name": "simple",
@@ -265,18 +276,19 @@
    "pos": [
     0,
     0.13,
-    0.06
+    0.085
    ],
    "size": [
     0.42,
     0.19
    ],
-   "columns": 38,
+   "columns": 44,
    "color": "mint",
    "enter": "wave",
    "lead": 0.4,
    "until": 15.35,
-   "leave": "cut"
+   "leave": "cut",
+   "font": "archivo"
   },
   {
    "name": "warm",
@@ -298,7 +310,7 @@
     0.4,
     0.15
    ],
-   "columns": 36,
+   "columns": 44,
    "color_from": "blue",
    "color": [
     1,
@@ -307,7 +319,8 @@
    ],
    "until": 18.12,
    "leave": "cut",
-   "gain": 0.9
+   "gain": 0.9,
+   "font": "archivo"
   },
   {
    "name": "up",
@@ -648,12 +661,12 @@
   {
    "name": "line",
    "a": [
-    -0.27,
+    -0.235,
     0,
     0.252
    ],
    "b": [
-    0.27,
+    0.235,
     0,
     0.252
    ],
@@ -680,11 +693,11 @@
     "plus": 0.05
    },
    "set": {
-    "bulbs": 0.12,
+    "bulbs": 0.06,
     "bulbs2": 0.05,
     "tube": 0,
-    "sky": 0.5,
-    "street": 0.45
+    "sky": 0.28,
+    "street": 0.28
    },
    "secs": 0.35,
    "how": "fail"
@@ -765,7 +778,7 @@
     "bulbs": 1.1,
     "bulbs2": 1.1,
     "sky": 0.85,
-    "street": 0.4
+    "street": 0.18
    },
    "secs": 1.6
   },
@@ -782,7 +795,7 @@
   {
    "at": 24.76,
    "set": {
-    "street": 0.22,
+    "street": 0.1,
     "bulbs": 0.7,
     "bulbs2": 0.7,
     "sky": 0.8,
@@ -846,33 +859,37 @@
    "path": [
     {
      "eye": [
-      -0.46,
-      -0.86,
-      0.25
+      -0.42,
+      -0.8,
+      0.255
+     ],
+     "at": [
+      -0.03,
+      -0.02,
+      0.15
+     ],
+     "fov": 42
+    },
+    {
+     "eye": [
+      -0.33,
+      -0.79,
+      0.225
      ],
      "at": [
       -0.015,
       -0.02,
-      0.15000000000000002
-     ],
-     "fov": 39
-    },
-    {
-     "eye": [
-      -0.36,
-      -0.84,
-      0.22
-     ],
-     "at": [
-      -0.0,
-      -0.02,
       0.155
      ],
-     "fov": 38
+     "fov": 41
     }
    ],
    "keys": 2,
-   "ap": 7
+   "ap": 7,
+   "hide": [
+    "jars",
+    "stack"
+   ]
   },
   "fly": {
    "path": [

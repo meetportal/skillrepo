@@ -31,6 +31,8 @@ class Key:
         self.cam = vc.view_cam(view, self.s, over=over).scaled(float(d["scale"]))
         self.cam.w, self.cam.h = self.Z.shape[1], self.Z.shape[0]
         self.over = over
+        # the light cells as they stood when the plate was made, whatever the plan says now
+        self.cells = [dict(c, rods=[(np.array(a), np.array(b), r) for a, b, r in c["rods"]]) for c in json.loads(str(d["cells"]))] if "cells" in d else None
         # on an outline Cycles averages the depth: such a pixel would float half way. It goes to the nearer or the farther side
         k3 = np.ones((5, 5), np.uint8)
         lo, hi = cv2.erode(self.Z, k3), cv2.dilate(self.Z, k3)
@@ -139,7 +141,7 @@ class Developer:
         names = k.names
         w = vc.lamps_at(self.spec, t, [n for n in names if not n.startswith("cell")])
         cw = self.car_weights(t)
-        cell = vc.cell_weights(cells, tubes) * CELL * TUBE * self.spec.get("glow", 1.0) * view.get("glow", 1.0)
+        cell = vc.cell_weights(k.cells if k.cells is not None else cells, tubes) * CELL * TUBE * self.spec.get("glow", 1.0) * view.get("glow", 1.0)
         out = np.zeros(k.G.shape[1:], np.float32)
         for i, n in enumerate(names):
             if n.startswith("cell") and int(n[4:]) >= len(cell):

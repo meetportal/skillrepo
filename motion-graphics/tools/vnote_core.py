@@ -504,7 +504,7 @@ def say_tubes(spec, s, t, out: Tubes, events=None):
                     continue
                 A, B, th = fallen(P0, P1, rad, u, (s["name"], c, bi, gi), s.get("floor", 0.0), s.get("push", (0, -0.12)))
                 ember = math.exp(-u * 3.2) + 0.25 * math.exp(-u * 0.9)
-                hot = np.array([1, 0.16, 0.02]) * 0.7 + col * 0.3
+                hot = np.array([1, 0.07, 0.012]) * 0.85 + col * 0.15
                 out.add(A, B, rad, hot * E * ember * 1.3, (s["name"], c), dead=1 - ember)
                 if events is not None and gi == 0:
                     events.append((tb + th, "tink", float(q - p), x))

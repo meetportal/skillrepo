@@ -224,7 +224,8 @@ def main():
         names, G, Z, coat, nrm = render(int(spp * v.get("spp", 1)))
         tmp = f.with_name("." + f.name)
         np.savez(tmp, G=G.astype(np.float16), Z=Z, coat=coat.astype(np.float16), names=json.dumps(names), s=s, scale=scale, sign=sg,
-                 screens=json.dumps({k: [list(map(float, p)) for p in c] for k, c in T.screens.items()}), table=json.dumps(getattr(T, "table", [])))
+                 screens=json.dumps({k: [list(map(float, p)) for p in c] for k, c in T.screens.items()}), table=json.dumps(getattr(T, "table", [])),
+                 cells=json.dumps([dict(c, rods=[[list(map(float, p0)), list(map(float, p1)), float(r)] for p0, p1, r in c["rods"]]) for c in cs]))
         tmp.rename(f)
         print(f"{n + 1}/{len(todo)} {f.name} {time.time() - t0:.0f} s", flush=True)
 
