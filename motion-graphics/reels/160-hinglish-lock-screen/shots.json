@@ -1,0 +1,80 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 101,
+  "what": "Close over a phone lying on a wooden bedside table at dawn, window light falling across the wood, a chai cup at the corner and a white charging cable looping in. The screen is lit: Monday, a big 7:00, and a grouped pile of red Delivery failed notifications from willowrig.co. The camera eases in on the pile and a thumb taps it."
+ },
+ {
+  "id": "last-night",
+  "from": 102,
+  "to": 236,
+  "what": "The pile drops away and the oldest notification lands: Campaign sent to everyone, kal raat, sam@willowrig.co. An amber marker sweeps over willowrig.co and a company domain chip pops as the camera pushes in."
+ },
+ {
+  "id": "cascade",
+  "from": 237,
+  "to": 320,
+  "what": "The camera pulls back and red Delivery failed cards cascade in one after another, Priya Nair, Daniel Okafor, Maya Chen, Arjun Mehta, Nora Lind, each from willowrig.co, the older ones squeezing into an iOS-like pile while the wallpaper starts to redden."
+ },
+ {
+  "id": "failed",
+  "from": 321,
+  "to": 420,
+  "what": "Two hero Delivery failed cards slam in on each spoken Delivery failed, with a push-in on each."
+ },
+ {
+  "id": "client",
+  "from": 421,
+  "to": 507,
+  "what": "A chat notification from the client, Arjun Mehta: Invoice mila hi nahi? in large type on top of the red stack."
+ },
+ {
+  "id": "zero",
+  "from": 508,
+  "to": 549,
+  "what": "A dark Replies: 0 widget drops onto the stack and the zero pops red."
+ },
+ {
+  "id": "overflow",
+  "from": 550,
+  "to": 575,
+  "what": "More red cards rain in until the stack spills off the bottom of the screen; the whole screen turns into a steady red glow that spills onto the wood as the camera pulls back."
+ },
+ {
+  "id": "flip",
+  "from": 576,
+  "to": 644,
+  "what": "On Chalo the phone flips face down in a flat squash and lands; the glow dies, and the window light runs a quick sun arc backwards across the table, through night and evening back into daylight."
+ },
+ {
+  "id": "setup",
+  "from": 645,
+  "to": 1011,
+  "what": "The phone flips face up onto a Naya setup page with three widgets. Sending domains: trywillowrig.com and getwillowrig.io, cold email only. Warm-up: a week bar fills Mon to Sun and a few envelopes stack each day. Main domain: willowrig.co, sirf invoices, with a green check. The camera pushes onto each widget as it fills."
+ },
+ {
+  "id": "next-morning",
+  "from": 1012,
+  "to": 1107,
+  "what": "The screen sleeps, the light runs forward through evening and night to a new dawn, and the phone lights up again: Monday, 7:00, a calm wallpaper and a quiet Campaign sent from trywillowrig.com."
+ },
+ {
+  "id": "replies",
+  "from": 1108,
+  "to": 1213,
+  "what": "Two calm reply notifications slide in: Priya Nair, then the hero from Rohan Kapoor, Haan, interesting hai. Kab call karein?, which turns blue on Kab call karein as the camera pushes in."
+ },
+ {
+  "id": "brand",
+  "from": 1214,
+  "to": 1283,
+  "what": "A Mailinfra notification, Your setup is running, lands on top of the replies."
+ },
+ {
+  "id": "cta",
+  "from": 1284,
+  "to": 1489,
+  "what": "The Mailinfra notification grows into a hero lock screen widget: the Mailinfra logo, Free mein start karo, a blue mailinfra.co button and Paise tab, jab kaam kare with a green underline, the replies peeking below while the morning light drifts to the end."
+ }
+]

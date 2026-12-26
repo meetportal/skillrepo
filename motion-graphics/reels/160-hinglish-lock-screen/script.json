@@ -1,0 +1,70 @@
+{
+  "title": "Subah ki notification",
+  "language": "hinglish",
+  "voice_id": "06llJPvI62CjqSWOX9Gp",
+  "voice_name": "Pari",
+  "model_id": "eleven_v4",
+  "voice_settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.75
+  },
+  "takes": 3,
+  "lines": [
+    {
+      "text": "Subah ke saat baje. Phone pe ek nazar.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Kal raat cold campaign gaya tha. Company domain se.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Notification pe notification.",
+      "gap_after": 0.4
+    },
+    {
+      "text": "Delivery failed. Delivery failed.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Client: invoice mila hi nahi.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Aur ek reply bhi nahi.",
+      "gap_after": 0.6
+    },
+    {
+      "text": "Chalo, kal phir se. Is baar sahi setup ke saath.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Cold email apne alag domains se.",
+      "gap_after": 0.4
+    },
+    {
+      "text": "Pehle hafte bhar warm-up. Roz thode se mails.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Main=मेन domain? Sirf invoices ke liye.",
+      "gap_after": 0.55
+    },
+    {
+      "text": "Agli subah. Phone pe ek nazar.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Reply. Reply. Kab call karein?",
+      "gap_after": 0.55
+    },
+    {
+      "text": "Yeh setup Mailinfra=Mail_Infra karta hai.",
+      "gap_after": 0.3
+    },
+    {
+      "text": "Free mein start karo. Paise tab, jab kaam kare.",
+      "gap_after": 0.0
+    }
+  ]
+}
