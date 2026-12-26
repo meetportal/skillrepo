@@ -190,6 +190,7 @@ put(w(52) - .08, thud(90, .3, .5), -17)
 put(w(54) - .04, thud(66, .5, .4), -18)
 for k, f in enumerate((392, 494, 587, 784)):
     put(w(54) - .02 + k * .09, note(f, 1.3), -25 - k * .6, -.3 + .2 * k)
+put(w(54, True) + .50, note(784, .8), -23)
 for i in range(4):                                                                           # replies keep arriving behind
     for j in range(4):
         at = S["end"] + .25 + j * .72 + i * .21

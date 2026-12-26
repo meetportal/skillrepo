@@ -101,11 +101,11 @@ def bed_pose(t):
     return np.array([c[0] + FALL_X + .02 * ease(s / .3), y - .215 - .006 * ease(s / .3), FLOOR + Z0 + max(0, z) + .035 * abs(a)]), rot(.6 * a, a, 0) @ rot(0, 0, .42 + .09 * ease(s / .3))
 
 
-GOLD_HOPS = [(w(36), .34, .052, -.090, -.07), (w(37), .34, .0835, -.094, -.03)]
+GOLD_HOPS = [(w(36), .34, .066, -.090, -.06), (w(37), .34, .0835, -.094, -.03)]
 
 
 def gold_pose(t):
-    x, y, r, j = crawl(t, GOLD_HOPS, (.018, -.086, -.11))
+    x, y, r, j = crawl(t, GOLD_HOPS, (.048, -.086, -.10))
     return np.array([x, y, Z0 + j]), rot(0, 0, r)
 
 

@@ -1,0 +1,98 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 69,
+  "what": "hook"
+ },
+ {
+  "id": "sender",
+  "from": 70,
+  "to": 112,
+  "what": "sender"
+ },
+ {
+  "id": "side",
+  "from": 113,
+  "to": 163,
+  "what": "side"
+ },
+ {
+  "id": "over",
+  "from": 164,
+  "to": 203,
+  "what": "over"
+ },
+ {
+  "id": "client",
+  "from": 204,
+  "to": 281,
+  "what": "client"
+ },
+ {
+  "id": "fall",
+  "from": 282,
+  "to": 324,
+  "what": "fall"
+ },
+ {
+  "id": "rug",
+  "from": 325,
+  "to": 358,
+  "what": "rug"
+ },
+ {
+  "id": "row",
+  "from": 359,
+  "to": 443,
+  "what": "row"
+ },
+ {
+  "id": "main",
+  "from": 444,
+  "to": 479,
+  "what": "main"
+ },
+ {
+  "id": "ticks",
+  "from": 480,
+  "to": 529,
+  "what": "ticks"
+ },
+ {
+  "id": "morning",
+  "from": 530,
+  "to": 563,
+  "what": "morning"
+ },
+ {
+  "id": "again",
+  "from": 564,
+  "to": 619,
+  "what": "again"
+ },
+ {
+  "id": "call",
+  "from": 620,
+  "to": 653,
+  "what": "call"
+ },
+ {
+  "id": "brand",
+  "from": 654,
+  "to": 724,
+  "what": "brand"
+ },
+ {
+  "id": "offer",
+  "from": 725,
+  "to": 766,
+  "what": "offer"
+ },
+ {
+  "id": "end",
+  "from": 767,
+  "to": 863,
+  "what": "end"
+ }
+]

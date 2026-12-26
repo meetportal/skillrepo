@@ -260,10 +260,10 @@ def client(t):
         a = w(13) - .02
         k = pop(t, a - .1)
         if k:
-            bubble(p, M, 1450, 330, 190, T["them"], False, k)
+            bubble(p, M + 80, 1450, 330, 190, T["them"], False, k)
             for i in range(3):
                 q = max(0, math.sin((t - a) * 9 - i * .9))
-                p.c.drawCircle(M + 85 + i * 80, 1548 - 26 * q, 27, p.paint(T["themink"], .45 + .5 * q))
+                p.c.drawCircle(M + 165 + i * 80, 1548 - 26 * q, 27, p.paint(T["themink"], .45 + .5 * q))
             p.c.restore()
     else:
         k = .55 + .45 * pop(t, w(14) - .10, .16)
@@ -376,7 +376,7 @@ def call(t):
     T = THEME["day"]
     p = Pen("#F3FBF4", "#DDF2E2")
     header(p, T, "Naya client", "online", "#E8791C")
-    bubble(p, M, 300, W - 2 * M - 10, 1420, "#12915F", False, max(.01, pop(t, w(38) - .12, .18)))
+    bubble(p, M, 300, W - 2 * M - 10, 1420, "#12915F", False, 1)
     words(p, [("KAB", w(38) - .04), ("CALL", w(39) - .04), ("KAREIN?", w(40) - .04)], M + 56, 372, W - 2 * M - 122, 386, 52, "#F3FFF6", t, .10)
     p.c.restore()
     composer(p, T)
@@ -408,7 +408,7 @@ def offer(t):
     T = THEME["day"]
     p = Pen("#FFF6E8", "#FBE6CC")
     header(p, T, "Mailinfra", "online", ORANGE)
-    bubble(p, M, 300, W - 2 * M - 10, 1470, ORANGE, False, max(.01, pop(t, w(46) - .12, .18)))
+    bubble(p, M, 300, W - 2 * M - 10, 1470, ORANGE, False, 1)
     words(p, [("FREE MEIN", w(46) - .04), ("START", w(48) - .04), ("KARO", w(49) - .04)], M + 50, 366, W - 2 * M - 110, 408, 54, "#FFF9F0", t, .10)
     p.c.restore()
     return p.done()
@@ -418,9 +418,12 @@ def end(t):
     T = THEME["day"]
     p = Pen("#FFF6E8", "#FBE6CC")
     header(p, T, "Mailinfra", "online", ORANGE)
+    q = t - w(54, True) - .42                                             # one last nudge on the address
+    p.scaled(1 + (.045 * math.sin(math.pi * q / .36) if 0 < q < .36 else 0), W / 2, 468)
     p.rr(M, 268, W - 2 * M, 400, 62, ORANGE)
     p.text("Free mein start karo", M + 48, 366, 70, "#FFE9D6", "text")
     p.big("mailinfra.co", M + 48, 418, W - 2 * M - 96, 190, "#FFFFFF")
+    p.c.restore()
     k = pop(t, w(50) - .08)
     if k:
         bubble(p, M, 716, W - 2 * M - 10, 420, "#1D2A26", False, k)

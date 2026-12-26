@@ -15,6 +15,7 @@ cv2.setNumThreads(1)
 SRC, FONTS, OUT = pathlib.Path(sys.argv[1]), sys.argv[2], pathlib.Path(sys.argv[3])
 U.setup(FONTS)
 TABLE, STATES = S.table()
+BOX = {s[0]: s[4] for s in STATES}
 W0, H0 = 1080, 1920
 
 
@@ -99,10 +100,22 @@ def round_mask(w, h):
     return cv2.resize(m, (w, h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
 
 
+def polygon(p, W, H):
+    """soft-edged mask of the outline round some points"""
+    m = np.zeros((H, W), np.uint8)
+    h = cv2.convexHull(((p - .5) * 16).round().astype(np.int32))
+    cv2.fillConvexPoly(m, h, 255, cv2.LINE_AA, 4)
+    return m.astype(np.float32) / 255
+
+
+CALM = {"call": .12, "client": .6, "fall": .35}                       # polarising filter: how much of the reflections stays on the glass
+
+
 def draw_panel(img, cam, posef, t, ui, gain, W, H, moving):
     """adds the shining picture; returns nothing if the glass looks away"""
     at = np.array(cam["at"], float)
-    times = [t] if not moving else [t + (k / 9 - .5) * .32 / B.FPS for k in range(10)]
+    n = 32 if "fall_pose" in getattr(posef, "__name__", "") else 12
+    times = [t] if not moving else [t + (k / (n - 1) - .5) * .32 / B.FPS for k in range(n)]
     k0 = W / W0
     src = None
     acc = None
@@ -225,7 +238,7 @@ def wobble(t, k):
 
 
 ENDS = [s[1] for s in B.SHOTS[1:]] + [B.DUR]
-PUSH = {"hook": .045, "sender": .06, "side": .03, "over": .03, "client": .07, "rug": .05, "main": -.04, "ticks": .05, "morning": .05, "again": .04, "call": .06, "brand": .05, "offer": .05, "end": .09, "row": 0, "fall": 0}
+PUSH = {"hook": .045, "sender": .06, "side": .03, "over": .03, "client": .07, "rug": .05, "main": -.04, "ticks": .05, "morning": .05, "again": .04, "call": .06, "brand": .05, "offer": .015, "end": .09, "row": 0, "fall": 0}
 THUD = [(B.w(9), 10), (B.w(10), 7), (B.w(11), 14), (B.w(12), 7), (B.w(14), 7), (B.T_LAND, 26), (B.w(36), 6), (B.w(37), 9), (B.w(43), 6)]
 
 
@@ -285,7 +298,8 @@ def frame(i):
         img = mix(P, L)
         if own:
             Q = load(own)
-            x, y = Q["box"]
+            b_ = BOX[own]                                                     # Blender rounds the border down, counted from the lower left
+            x, y = int(np.floor(np.float32(b_[0]) * W)), H - int(np.floor(np.float32(1 - b_[1]) * H))
             m = mix(Q, L)
             h, w_ = m.shape[:2]
             fe = np.ones((h, w_), np.float32)
@@ -302,7 +316,11 @@ def frame(i):
                     fe[:, w_ - 1 - e] = np.minimum(fe[:, w_ - 1 - e], v)
             fe = fe[..., None]
             img[y:y + h, x:x + w_] = img[y:y + h, x:x + w_] * (1 - fe) + m * fe
-    img = np.maximum(img, 0) * EXPO[room] * (1.7 if view == 'fall' else 1)
+    img = np.maximum(img, 0) * EXPO[room] * (2.3 if view == 'fall' else 1)
+    if view in CALM and np.dot(ps["phone"][1][:, 2], np.array(cam["at"]) - ps["phone"][0]) > .004:
+        q, _ = B.project(cam, glass(ps["phone"]))
+        m = cv2.GaussianBlur(polygon(q * W / W0, W, H), (0, 0), (5 if view == "fall" else 2.5) * W / W0)[..., None]
+        img *= 1 - m * (1 - CALM[view])
     order = sorted(ps, key=lambda n: -np.linalg.norm(ps[n][0] - np.array(cam["at"])))
     for n in order:
         ui, lit = uis[n]
@@ -317,12 +335,14 @@ def frame(i):
             ring = np.stack([sx * (B.PW / 2 - .0105) + .0105 * np.cos(a), sy * (B.PH / 2 - .0105) + .0105 * np.sin(a)], 1)
             c0, R0 = ps["hero"]
             q, d = B.project(cam, np.concatenate([c0 + np.c_[ring, np.full(64, z)] @ R0.T for z in (-B.PT / 2, B.PT / 2)]))
-            hull = cv2.convexHull((q * W / W0).astype(np.float32)).astype(np.int32)
-            cover = np.zeros((H, W), np.float32)
-            cv2.fillConvexPoly(cover, hull, 1.0, cv2.LINE_AA)
+            cover = polygon(q * W / W0, W, H)
             img += hold * (1 - cv2.GaussianBlur(cover, (0, 0), max(.6, W / W0 * 1.2)))[..., None]
         else:
-            draw_panel(img, cam, lambda tt, n=n: B.poses(room, tt)[n], t, ui, PANEL[room] * lit, W, H, gone)
+            def at_pose(tt, n=n):
+                return B.poses(room, tt)[n]
+            if view == "fall":
+                at_pose.__name__ = "fall_pose"
+            draw_panel(img, cam, at_pose, t, ui, PANEL[room] * lit, W, H, gone)
     # light that spreads in the glass of the lens
     s = W / W0
     small = cv2.resize(img, (max(2, W // 4), max(2, H // 4)), interpolation=cv2.INTER_AREA)
@@ -337,6 +357,7 @@ def frame(i):
     u = (t - t0) / (ENDS[k] - t0)
     z = 1.018 + (PUSH[view] * u if PUSH[view] >= 0 else -PUSH[view] * (1 - u))
     dx, dy = wobble(t, k) * s
+    dy += 12 * s if view == "offer" else 0
     for tt, a in THUD:
         if 0 <= t - tt < .4 and t0 <= tt + .001:
             e = np.exp(-(t - tt) * 13) * a * s
