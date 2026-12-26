@@ -426,6 +426,7 @@ def s_offer():
     T = []
     for k, rr in enumerate(rows):
         for s, w, h, y in rr: T.append((k, text(f"ln{k}", s, w, h, .05, st_mat, loc=(0, y, .872), rot=(0, 0, 0), bevel=.010)))
+    for i in range(16): box("hz", (-3 + i * .4, -1.95, .005), (.4, .26, .01), M["yellow" if i % 2 else "black"], 0)
     hd = empty("head", (5, 0, 2)); box("hb", (0, 0, .30), (3.0, 1.25, .5), M["enamel"], .05, hd); box("hf", (0, 0, .03), (2.9, 1.15, .10), M["steel"], .015, hd); box("ha", (3.2, 0, .34), (3.6, .34, .28), M["yellow"], .03, hd); cyl("hc", (0, 0, .62), .3, .25, M["chrome"], hd)
     r = random.Random(4); es = [envelope(M, f"v{i}", p, 1.35, None, yw) for i, (p, yw) in enumerate([((-2.15, 2.75, .0), .3), ((-1.3, 2.95, .0), .1), ((-.45, 3.0, .0), .0), ((.45, 2.95, .0), -.05), ((1.3, 3.0, .0), -.1), ((2.15, 2.75, .0), -.3)])]
     for e in es: box("st", (e["base"].x, e["base"].y, .42), (.8, .5, .84), M["wood"], .02); e["base"].z = .85; e["root"].location.z = .85
@@ -438,7 +439,7 @@ def s_offer():
         for k, n in N:
             h = STAMP[k][0]; n.hide = t < h; c = math.exp(-max(t - h - .1, 0) * 2.0); tc = np.array((1., .98, .92)) if k != 1 else np.array((.30, 1., .45)); n.color = tuple(lerp((.92, .88, .78) if k != 1 else (.22, .80, .36), (.5, .15, .05), c)); n.emit = tuple(lerp(tc * .22, np.array((1., .26, .035)) * 3.2, c)) if k != 1 else tuple(lerp(tc * (.22 + .75 * math.exp(-((t - 28.1) / .16) ** 2)), np.array((1., .26, .035)) * 3.2, c))
         cr.pose(t, hop=((24.55, .5), (25.4, .5), (27.15, 2.5), (28.1, 1)), look=lambda t: (0, -.8))
-    near = lambda t: dict(at=lerp((-1.75, -3.0, 2.95), (-1.2, -3.15, 3.1), ss(24.0, 25.1, t)) + hand(t, .008) + shake(t, (24.40, .04)), to=(0, 1.15, .75), fov=52, focus=5.2, aperture=.035)
+    near = lambda t: dict(at=lerp((-1.75, -3.0, 2.95), (-1.2, -3.15, 3.1), ss(24.0, 25.1, t)) + hand(t, .008) + shake(t, (24.40, .04)), to=(-.04, 1.30, .92), fov=61, focus=5.2, aperture=.035)
     cam = lambda t: near(t) if t < 25.05 else dict(at=lerp((.45, -3.0, 5.75), (-.15, -2.75, 5.95), ss(24.1, 28.6, t)) + hand(t, .008) + shake(t, *[(h, .035) for h, _ in STAMP]), to=lerp((0, .10, .8), (0, .12, .8), ss(24.1, 28, t)), fov=53, focus=5.75, aperture=.03, roll=lerp(1.2, -.6, ss(24.1, 28.6, t)))
     def post(img, L, t):
         for h, k in STAMP: pts = [(s * 1.48, yc[k] + d, .9) for s in (-1, 1) for d in (-.3, 0, .3)] + [(x, yc[k] - .6, .9) for x in np.linspace(-1.2, 1.2, 7)]; sparks(img, L, t, h, pts, 90, 3.2, seed=k + 20, spread=(1, 1, .3), up=1); dust(img, L, t, h + .06, [(x, yc[k], .95) for x in np.linspace(-1.2, 1.2, 9)], 14, .20, .5, alpha=.20, seed=k, col=(.8, .74, .66), life=1.7, rise=.5)
