@@ -58,6 +58,7 @@ class Maker(cine.Scene):
             a, ti = plan.tvcam(f)
             c.rotation_euler = (math.radians(ti), 0, math.radians(a))
             k.location[2] = plan.card(f)
+            k.location[0] = plan.card_x(f)
             q = self.S.moving["cushion"]
             q.rotation_euler[0] = math.radians(plan.cushion(f))
             ob = [b, m, c, k, q]
@@ -115,6 +116,27 @@ class Maker(cine.Scene):
         m = 5 * cam.w / 1080
         x0, y0, x1, y1 = q[:, 0].min() - m, q[:, 1].min() - m, q[:, 0].max() + m, q[:, 1].max() + m
         return max(0, int(x0)), max(0, int(y0)), min(cam.w, int(math.ceil(x1))), min(cam.h, int(math.ceil(y1)))
+
+    def reach(self, movers, cam):
+        """the part of the picture that the visible moving things touch while the shutter is open"""
+        sc, B = bpy.context.scene, []
+        for sub in (0.5, 0.0):
+            sc.frame_set(100, subframe=sub)
+            for o in (o for k in movers for o in self.mv[k] if not o.hide_render):
+                q, z = cam.project(np.array([tuple(o.matrix_world @ __import__("mathutils").Vector(c)) for c in o.bound_box]))
+                if z.max() < 0.02:
+                    continue
+                if z.min() < 0.02:
+                    return 0, 0, cam.w, cam.h
+                m = 8 + 0.5 * cam.ap * cam.f * np.abs(1 / cam.zf - 1 / z).max()
+                x0, y0, x1, y1 = q[:, 0].min() - m, q[:, 1].min() - m, q[:, 0].max() + m, q[:, 1].max() + m
+                if x1 > 0 and y1 > 0 and x0 < cam.w and y0 < cam.h:
+                    B.append((x0, y0, x1, y1))
+        if not B:
+            return None
+        B = np.array(B)
+        b = max(0, int(B[:, 0].min())), max(0, int(B[:, 1].min())), min(cam.w, int(B[:, 2].max()) + 1), min(cam.h, int(B[:, 3].max()) + 1)
+        return b if b[2] - b[0] > 7 and b[3] - b[1] > 7 else None
 
     # ---- pictures
     def groups(self, spp, used, crop=None):
@@ -212,8 +234,12 @@ class Maker(cine.Scene):
                 self.show(s["movers"], hold=True)
                 self.S.light(plan.weights((f + 0.25) / fc.FPS))
                 bpy.context.scene.frame_set(100)
-                rgb, a = cine.shoot(self.q[4], alpha=True)
-                np.savez_compressed(p, c=rgb.astype(np.float16), a=(a.clip(0, 1) * 255 + .5).astype(np.uint8))
+                mb = self.reach(s["movers"], cam)
+                if mb is None:
+                    np.savez(p, none=1)
+                    continue
+                rgb, a = cine.shoot(self.q[4], mb, alpha=True)
+                np.savez_compressed(p, mbox=np.array(mb), c=rgb.astype(np.float16), a=(a.clip(0, 1) * 255 + .5).astype(np.uint8))
             bpy.context.scene.render.film_transparent = False
             self.pose([s["f0"]])
             self.show([])

@@ -30,7 +30,7 @@ VIEWS = {
     "track_a": {"pos": (-2.6, -2.6, 2.75), "to": (-1.05, 0, 3.25), "fov": 44, "px": [540, 780], "focus": (-1.1, 0, 3.25), "ap": 40},
     "track_b": {"pos": (0.9, -4.6, 2.75), "to": (0.0, 0, 3.25), "fov": 63, "px": [540, 780], "focus": (0, 0, 3.25), "ap": 40},
     "under": {"pos": (-2.7, -3.9, 5.7), "to": (0.0, 0, 3.15), "fov": 47, "px": [560, 700], "focus": (0, -0.1, 3.2)},
-    "sign": {"pos": (1.9, -5.0, 1.15), "to": (0, -0.1, 2.75), "fov": 57, "px": [515, 760], "focus": (0, -0.1, 2.3)},
+    "sign": {"pos": (1.9, -5.0, 1.62), "to": (0, -0.1, 2.75), "fov": 57, "px": [515, 760], "focus": (0, -0.1, 2.3)},
     "end": {"pos": (0.6, -8.3, 2.2), "to": B, "fov": 42, "px": [540, 640]},
     "end_b": {"pos": (-0.35, -11.8, 2.2), "to": B, "fov": 40, "px": [540, 610]},
 }
@@ -74,7 +74,7 @@ SHOTS = [
     {"id": "l_warm", "strip": 'DHEERE DHEERE WARM-UP', "f0": F["alag"] + 37, "path": ["track_a", "track_b"], "what": "real move along the row: one slow flap for every word", "ease": "inout", "secs": (0, 32)},
     {"id": "m_wait", "strip": 'PHIR AATA HAI...', "f0": F["warm"] + 37, "view": "hall", "what": "the hall goes dim, the drum slows, the microphone comes back", "zoom": (1.0, 1.12), "kick": 1, "movers": ["boom"]},
     {"id": "n_reply", "strip": 'PHIR AATA HAI...', "f0": F["reply"] - 8, "view": "slam", "what": "REPLY: the last flap falls, light, applause sign, letters rain", "zoom": (1.0, 1.05), "kick": 5, "movers": ["boom", "env"]},
-    {"id": "o_name", "strip": None, "f0": F["brand"] - 3, "view": "sign", "what": "the name lights letter by letter", "zoom": (1.0, 1.07), "movers": ["boom", "env"]},
+    {"id": "o_name", "strip": None, "f0": F["brand"] - 3, "view": "sign", "what": "the name lights letter by letter", "zoom": (1.0, 1.03), "movers": ["boom", "env"]},
     {"id": "p_run", "strip": None, "f0": F["free"] - 32, "view": "under", "what": "the board runs to the offer", "zoom": (1.05, 1.0), "movers": ["env"]},
     {"id": "q_free", "strip": None, "f0": F["free"] - 9, "view": "end", "what": "FREE!", "zoom": (1.0, 1.0), "kick": 4, "movers": ["boom", "env", "card"], "hand": 0.4, "exposure": -0.25},
     {"id": "r_end", "strip": None, "f0": F["free"] + 27, "path": ["end", "end_b"], "what": "real move: the crane pulls back, the pay card pops up, letters keep falling", "ease": "inout", "exposure": -0.25},
@@ -282,7 +282,12 @@ def card(f):
     d = (f - a) / FPS
     if d < 0:
         return -3.0
-    return -2.6 * math.exp(-d * 6.0) * math.cos(d * 9.5) + 0.010 * math.sin(f * 0.23)
+    return -2.6 * math.exp(-d * 7.0) * (1 + 7.0 * d) * (1 - 0.25 * math.sin(min(d, 1.0) * math.pi)) + 0.010 * math.sin(f * 0.23)
+
+
+def card_x(f):
+    """the card starts a little to the right, because the camera still stands there"""
+    return 0.22 * (1 - ease((f - 763) / 103, "inout"))
 
 
 def envelopes(f):
@@ -301,7 +306,7 @@ def envelopes(f):
         if front:
             x, y = -1.7 + 3.4 * r("x"), -0.75 - 0.5 * r("y")
         d = t - t0
-        if d < 0:
+        if d < 0 or front and t0 > 3.95:                          # nothing crosses the offer at the end
             out.append(None)
             continue
         v = (2.5 if i < 34 else 1.7) + 0.8 * r("v")

@@ -81,10 +81,14 @@ class Dev:
             x = np.load(p).astype(np.float32)
             k = W / x.shape[1]
             if k != 1:
-                x = cv2.resize(x, (W, H), interpolation=cv2.INTER_CUBIC).clip(0)
-            y = kick(s, f)
-            if y:
-                x = cv2.warpAffine(x, np.float32([[1, 0, 0], [0, 1, y]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+                x = cv2.resize(np.log1p(x.clip(0)), (W, H), interpolation=cv2.INTER_CUBIC)
+                x = np.expm1(x + 0.35 * (x - cv2.GaussianBlur(x, (0, 0), 1.3))).clip(0)          # these frames are shot at four fifths
+            hx, hy, ro = hand(t, "end" if s["id"] == "r_end" else s["id"], 0.4)
+            v = plan.VIEWS[s["path"][0]]["px"]
+            a = math.radians(ro)
+            M = np.float32([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0]])
+            M[:, 2] = np.array([v[0] + hx, v[1] + hy + kick(s, f)]) - M[:, :2] @ np.array(v, float)
+            x = cv2.warpAffine(x, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
             return x, s
         w = plan.weights((f + 0.25) / 30)
         mix = lambda p: sum(p[g] * w[g] for g in p if g in w)  # noqa: E731
@@ -97,8 +101,10 @@ class Dev:
         m = d / f"m{f:04d}.npz"
         if s["movers"]:
             z = np.load(m)
-            a = z["a"].astype(np.float32)[..., None] / 255
-            x = x * (1 - a) + z["c"].astype(np.float32)
+            if "none" not in z.files:
+                a = z["a"].astype(np.float32)[..., None] / 255
+                q0, r0, q1, r1 = z["mbox"] if "mbox" in z.files else (0, 0, x.shape[1], x.shape[0])
+                x[r0:r1, q0:q1] = x[r0:r1, q0:q1] * (1 - a) + z["c"].astype(np.float32)
         # the lens: zoom, hand, tremble; the plate is a little larger than the frame
         h0, w0 = x.shape[:2]
         r = w0 / 1.07 / W
@@ -106,14 +112,14 @@ class Dev:
         za, zb = s.get("zoom", (1, 1))
         fa, fb = s.get("zoom_f", (0, n))
         z = za + (zb - za) * plan.ease((f - s["f0"] - fa) / max(1, fb - fa), "out" if "zoom_f" in s else "linear")
-        hx, hy, ro = hand(t, s["id"], s.get("hand", 1.0))
+        hx, hy, ro = hand(t, "end" if s["id"] == "q_free" else s["id"], s.get("hand", 1.0))
         hy += kick(s, f)
         px = plan.VIEWS[s["view"]].get("px", [540, 800])
         a = math.radians(ro)
         M = np.float32([[z / r * math.cos(a), -z / r * math.sin(a), 0], [z / r * math.sin(a), z / r * math.cos(a), 0]])
         cx, cy = w0 / 2 + (px[0] - W / 2) * r, h0 / 2 + (px[1] - H / 2) * r            # zoom around the word
         M[:, 2] = np.array([px[0] + hx, px[1] + hy]) - M[:, :2] @ np.array([cx, cy])
-        return cv2.warpAffine(x, M, (W, H), flags=cv2.INTER_CUBIC if r > 0.9 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).clip(0), s
+        return np.expm1(cv2.warpAffine(np.log1p(x.clip(0)), M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)).clip(0), s      # as logarithm, or lamps would ring
 
     def frame(self, f):
         x, s = self.linear(f)

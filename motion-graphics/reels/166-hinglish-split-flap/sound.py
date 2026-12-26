@@ -158,9 +158,9 @@ put(squeak(0.30, 340, 430), T(S0["f_seats"]) + 0.12, -31, 0.35, -7)
 for k in range(5):
     put(slow_play(relay(1.3), 0.9), T(F["myth2"] + 3) + 0.075 * k, -26 - 3 * k, 0.6, -12)
 n = int(0.12 * SR)
-put(band(n, 300, 2400) * np.linspace(0.2, 1, n), T(F["paise"]) + 0.02, -27, 0, -13)
-put(slow_play(relay(1.4), 0.8), T(F["paise"]) + 0.19, -19, 0, -13)
-put(slow_play(relay(1.4), 0.9), T(F["paise"]) + 0.42, -27, 0, -13)
+put(band(n, 300, 2400) * np.linspace(0.2, 1, n), T(F["paise"]) + 0.28, -27, 0, -13)
+put(slow_play(relay(1.4), 0.8), T(F["paise"]) + 0.55, -19, 0, -13)
+put(slow_play(relay(1.4), 0.9), T(F["paise"]) + 0.72, -27, 0, -13)
 L = N / SR - T(F["reply"]) - 0.3
 p = paper(L, 16) * np.clip(1.25 - np.linspace(0, 1, int(L * SR)), 0.5, 1)
 put(p, T(F["reply"]) + 0.3, -27, 0, -13)
