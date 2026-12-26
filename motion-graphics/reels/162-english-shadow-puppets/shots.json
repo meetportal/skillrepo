@@ -1,0 +1,86 @@
+[
+ {
+  "id": "curtain",
+  "from": 0,
+  "to": 121,
+  "what": "A carved wooden puppet theatre seen from the audience: red velvet curtains part on a warm amber paper screen with a lamp hot spot; a painted board on ropes reads Tonight's play, The tale of the Cold Email, in front of the castle silhouette and the caped envelope hero."
+ },
+ {
+  "id": "hero",
+  "from": 122,
+  "to": 266,
+  "what": "The board lifts away; the caped envelope hero walks out of the castle gate under the cut-out banner willowrig.co, then turns and points back at the banner on main domain while the camera pushes in."
+ },
+ {
+  "id": "march",
+  "from": 267,
+  "to": 393,
+  "what": "Envelope brothers pour out of the castle gate in three depth rows (far ones soft and small, near ones crisp) and march left; a rod-held cut-out card counts up to five hundred and the crowd surges on All at once."
+ },
+ {
+  "id": "gatekeeper",
+  "from": 394,
+  "to": 485,
+  "what": "The scenery slides left to the Inbox gatehouse with its cut-out Inbox banner; the tall gatekeeper puppet with a big key raises his hand at the crowd jostling at the arch."
+ },
+ {
+  "id": "slam",
+  "from": 486,
+  "to": 528,
+  "what": "He turns the key in the tower and the portcullis drops on gate; a gentle screen shake, dust puffs, and the crowd and hero tumble back and fall away."
+ },
+ {
+  "id": "locked-out",
+  "from": 529,
+  "to": 676,
+  "what": "The castle's own messengers walk in, led by an envelope with Invoice cut into it, bump the closed portcullis and slump; a rod-held card locked out pops up beside them."
+ },
+ {
+  "id": "act-two",
+  "from": 677,
+  "to": 743,
+  "what": "The curtains swing shut and a painted board drops on ropes: Act II, then A wiser path paints in."
+ },
+ {
+  "id": "cottages",
+  "from": 744,
+  "to": 947,
+  "what": "The curtains open on three small cottages at three depths with smoking chimneys; on Separate domains their hanging signs swing in: willowrig.email, getwillowrig.io, trywillowrig.com."
+ },
+ {
+  "id": "days",
+  "from": 948,
+  "to": 1097,
+  "what": "Small messengers tiptoe out of each cottage door one at a time and walk off left; a rod-held sun arcs over for today, a crescent moon for the night with the lamp dimmed, and the sun again for tomorrow as a few more leave."
+ },
+ {
+  "id": "nod",
+  "from": 1098,
+  "to": 1178,
+  "what": "The scenery slides to the Inbox gate, now open with warm light pouring through the arch; the messengers walk in single file and the gatekeeper nods each one through."
+ },
+ {
+  "id": "invoices-only",
+  "from": 1179,
+  "to": 1299,
+  "what": "Back at the castle the gate is clear; an Invoice envelope walks out calmly and a small sign invoices only drops on chains under the willowrig.co banner and swings as the camera pushes in."
+ },
+ {
+  "id": "reply",
+  "from": 1300,
+  "to": 1430,
+  "what": "The final scene: the caped hero waits front stage with the open, glowing Inbox gatehouse in the distance; a winged letter flies out of its arch in a high arc and lands in his raised hand, its flap opens and a large silhouette reply card unfolds: Clara Bennett, Re: quick question about onboarding, Good timing. Free for a call Thursday?"
+ },
+ {
+  "id": "brand",
+  "from": 1431,
+  "to": 1519,
+  "what": "The card folds back into the letter, a small painted Mailinfra plank drops on ropes, and three cottages rise into the back row one by one as a rod-held hammer taps each, with dust puffs."
+ },
+ {
+  "id": "cta",
+  "from": 1520,
+  "to": 1739,
+  "what": "A large painted sign lowers on ropes and paints in at hero size: the Mailinfra logo, Start free, mailinfra.co on a red band, Pay once it works; the hero stays below as small messengers keep walking past while the curtains frame the stage."
+ }
+]

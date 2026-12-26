@@ -1,0 +1,70 @@
+{
+  "title": "Tale of the cold email",
+  "language": "english",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "voice_name": "Brian",
+  "model_id": "eleven_v4",
+  "voice_settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.75
+  },
+  "takes": 3,
+  "lines": [
+    {
+      "text": "Tonight's play: the tale of the cold email.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Our hero sets out from the castle gate, the company's main domain.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Behind him march five hundred brothers. All at once.",
+      "gap_after": 0.55
+    },
+    {
+      "text": "The gatekeeper of the inbox sees the crowd and slams the gate.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Now even the castle's own messengers are locked out. Invoices too.",
+      "gap_after": 0.6
+    },
+    {
+      "text": "Act two. A wiser path.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Small cottages outside the castle walls. Separate domains, built for cold email.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Each messenger leaves quietly. A few today, a few more tomorrow.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "The gatekeeper nods them through.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "And the castle gate stays clear, for invoices only.",
+      "gap_after": 0.55
+    },
+    {
+      "text": "The final scene: a letter comes back. A reply.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Mailinfra=Mail_Infra builds the cottages for you.",
+      "gap_after": 0.25
+    },
+    {
+      "text": "Start free at mailinfra.co=mailinfra_dot_co.",
+      "gap_after": 0.15
+    },
+    {
+      "text": "Pay once it works.",
+      "gap_after": 0.0
+    }
+  ]
+}
