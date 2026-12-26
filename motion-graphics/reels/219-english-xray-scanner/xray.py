@@ -147,7 +147,7 @@ def develop(a,mood='dark',alarm=0.,glow=None,gain=1.):
         c=c+np.array([.0015,.0040,.0085])
     else:
         t=np.exp(-tot*1.9)[...,None]; ink=hue*.80; c=t*np.array([.93,.96,.97])+(1-t)*ink*(1-.86*smooth(1.2,5.,tot)[...,None])
-    if glow: g=1-np.exp(-x*1.6); c=c*(1-.6*g[...,None]*min(1,glow[0]))+g[...,None]*glow[0]*np.array(glow[1])
+    if glow: g=1-np.exp(-x*1.6); c=c*(1-.94*g[...,None]*min(1,glow[0]))+g[...,None]*glow[0]*np.array(glow[1])
     return c.astype(np.float32)
 
 def flakes(seed=5,n=26000,box=22.):

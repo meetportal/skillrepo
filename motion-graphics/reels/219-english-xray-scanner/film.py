@@ -30,13 +30,13 @@ shot('orbit',T('behind')+.02,'xray')
 shot('train',T('All')-.08,'xray')
 shot('domain',T('from')-.04,'xray')
 shot('crash',T("That's")-.05,'xray')
-shot('rewind',T('So')-.04,'real',keys=8)
+shot('rewind',T('So')-.04,'real',keys=[0,3,6,8,10,12,14,16,18,21,25,32,40,48])
 shot('split',T('Give')-.06,'real',keys=8)
 shot('warm',T('Warm')-.06,'xray')
 shot('leave',T('Let')-.05,'real',keys=6)
 shot('inbox',T('Inbox')-.16,'real',keys=5)
 shot('clean',T('And')-.08,'xray')
-shot('offer',T('Start')-.10,'offer',keys=3)
+shot('offer',T('Start')-.10,'offer',keys=[0,75,92,104,116,128,141])
 for a,b in zip(SHOTS,SHOTS[1:]+[dict(t0=DUR)]): a['t0']=round(a['t0']*FPS)/FPS; b['t0']=round(b['t0']*FPS)/FPS; a['t1']=b['t0']
 if __name__=='__main__':
     for s in SHOTS: print(f"{s['name']:8}{s['kind']:6}{s['t0']:7.2f}{s['t1']:7.2f}{s['t1']-s['t0']:6.2f}  {(s['t1']-s['t0'])/DUR*100:4.0f}%")
@@ -66,15 +66,15 @@ def state(name,t,s=None):
     if name=='orbit':
         # from straight in front, where all hangs behind one face, round to the side: the pile comes apart
         w1=XF-GAP_; w2=w1-GAP_; f0=T('Invoices'); f1=T('Support')
-        K=[(s['t0'],(XF+12.7,0,2.72),(XF,0,2.62),24,0),(s['t0']+.30,(XF+12.0,-1.0,3.0),(XF-1.5,0,2.62),26,0),(f0-.08,(w1+4.6,-12.6,3.9),(w1+.1,0,2.55),36.5,0),(f1-.42,(w1+1.2,-12.4,3.1),(w1-.1,0,2.60),35,0),(f1+.04,(w2+1.2,-12.4,2.9),(w2+.05,0,2.55),35.5,0),(s['t1'],(w2-1.0,-11.8,2.6),(w2-.0,0,2.60),35.5,0)]
+        K=[(s['t0'],(XF+12.7,0,2.72),(XF,0,2.62),24,0),(s['t0']+.48,(XF+4.6,-8.0,3.5),(XF-2.6,0,2.6),31,0),(f0+.20,(w1+4.6,-12.6,3.9),(w1+.1,0,2.55),36.5,0),(f1-.42,(w1+1.2,-12.4,3.1),(w1-.1,0,2.60),35,0),(f1+.04,(w2+1.2,-12.4,2.9),(w2+.05,0,2.55),35.5,0),(s['t1'],(w2-1.0,-11.8,2.6),(w2-.0,0,2.60),35.5,0)]
         return dict(x=XF),path(K,t),{}
     if name=='train':
         K=[(s['t0'],(-20.5,-1.6,33),(-19.0,0,0),35.5,86),(s['t1'],(-17.5,-2.6,31),(-18.2,0,0),35.5,80)]
-        return dict(x=XF),path(K,t,False),dict(glow=(1.0,(1.7,.16,.05),('rod',),5.))
+        return dict(x=XF),path(K,t,False),dict(glow=(1.0,(1.25,.035,.015),('rod',),5.))
     if name=='domain':
         # through the couplings, along the one steel bar everything hangs on
         K=[(s['t0'],(XF-26.5,-.55,2.1),(XF-14,-.05,1.5),62,0),(s['t0']+1.15,(XF-9.0,-5.6,1.75),(XF-4.6,-1.4,1.45),50,0),(s['t1'],(XF-5.0,-6.6,1.55),(XF-4.42,-1.6,1.50),46,0)]
-        return dict(x=XF),path(K,t),dict(glow=(1.0,(1.7,.16,.05),('rod','tagw'),3.))
+        return dict(x=XF),path(K,t),dict(glow=(1.0,(1.25,.035,.015),('rod','tagw'),3.))
     if name=='crash':
         kk=soft(min(1,max(0,(u-.10)/1.75))); kk=.12*kk+.88*kk
         K=[(s['t0'],(1.5,-12.8,3.6),(-4.6,0,3.3),47,0),(s['t1'],(-1.0,-14.2,2.4),(-6.9,0,4.2),50,-4)]
@@ -89,25 +89,25 @@ def state(name,t,s=None):
         return st,path(K,t,False),{}
     if name=='split':
         x0=-20.0; go=.12+3.0*ease((u-.35)/1.6); 
-        K=[(s['t0'],(x0-4.95,-6.0,2.3),(x0-4.75,0,1.75),46,0),(s['t0']+1.05,(x0-5.0,-4.3,2.45),(x0-3.0,0,2.15),48,0),(s['t1'],(x0-4.75,-2.7,2.6),(x0-.9,0,2.45),48,0)]
-        return dict(x=x0+go,wx=x0),path(K,t),dict(own=soft((t-T('own')+.12)/.25))
+        K=[(s['t0'],(x0-5.75,-5.3,2.3),(x0-5.05,0,1.80),45,0),(s['t0']+.80,(x0-5.35,-3.5,2.5),(x0-3.2,0,2.15),48,0),(s['t1'],(x0-4.85,-2.5,2.6),(x0-1.0,0,2.45),48,0)]
+        return dict(x=x0+go,wx=x0),path(K,t),dict(own=soft((u-.50)/.25))
     if name=='warm':
         K=[(s['t0'],(XF+.2,-6.0,3.2),(XF-1.2,0,2.55),44,0),(s['t1'],(XF-1.2,-4.9,2.7),(XF-1.35,0,2.62),44,0)]
         return dict(x=XF,run=.6+7.5*u+6*u*u),path(K,t,False),dict(glow=(1.25*soft((u-.12)/.75),(1.7,.62,.12),('heat',),7.))
     if name=='leave':
-        x=-13+5.6*u+2.2*u*u; 
+        x=-10.2+5.0*u+2.0*u*u; 
         K=[(s['t0'],(-27,-3.2,10.5),(0,4.6,.6),44,0),(s['t1'],(-25.5,-4.6,12.0),(4,4.9,.6),42,0)]
         return dict(x=x,y=TR,wx=-9),path(K,t,False),{}
     if name=='inbox':
-        x=37.2+6.6*out(u/1.35,1.6)
+        x=38.4+6.4*out(u/1.35,1.6)
         K=[(s['t0'],(24.2,TR-6.4,3.0),(44.6,TR-.4,4.7),46,0),(s['t1'],(27.0,TR-4.9,2.5),(45,TR-.2,4.9),43,0)]
         return dict(x=x,y=TR,wx=-9),path(K,t,False),{}
     if name=='clean':
         f0=T('nothing'); x=52.; 
-        K=[(s['t0'],(x+13.2,TR,2.72),(x,TR,2.62),24,0),(T('behind',1)+.12,(x+12.6,TR-.3,2.75),(x-.3,TR,2.62),24.5,0),(f0+.25,(x+1.4,TR-13.6,3.6),(x-1.1,TR,2.7),42,0),(s['t1'],(x-.6,TR-14.0,3.3),(x-1.35,TR,2.7),42,0)]
+        K=[(s['t0'],(x+13.2,TR,2.72),(x,TR,2.62),24,0),(T('behind',1)+.12,(x+12.6,TR-.3,2.75),(x-.3,TR,2.62),24.5,0),(f0+.25,(x+1.4,TR-13.6,3.6),(x-1.9,TR,2.7),48,0),(s['t1'],(x-.6,TR-14.0,3.3),(x-2.7,TR,2.7),50,0)]
         return dict(x=x,y=TR,wx=-200,run=3*t),path(K,t),dict(mood='light',glow=(.9,(1.5,.50,.06),('heat',),7.))
     if name=='offer':
-        return dict(x=60,y=TR,wx=-200),path([(s['t0'],(-10.6,-22.6,3.2),(-9,-5.6,4.35),33.5,0),(s['t1'],(-8.4,-22.0,3.5),(-9,-5.6,4.35),33.5,0)],t),dict(u=u,glow=(1.15,(1.7,.95,.30),('offer1',),1.6))
+        return dict(x=-27.5+9.5*max(0,u-2.35),y=TR,wx=-200),path([(s['t0'],(-10.6,-22.6,3.2),(-9,-5.6,3.50),35.6,0),(s['t1'],(-8.4,-22.0,3.5),(-9,-5.6,3.50),35.6,0)],t),dict(u=u,glow=(1.15,(1.7,.95,.30),('offer1',),1.6))
 GAP_=8.55
 
 def snow_clock(name,t):

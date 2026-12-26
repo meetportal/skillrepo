@@ -275,7 +275,7 @@ def container(par,L,W,H,col,name,doors=1,snow=1,t=.02,both=True):
 def wagon(name,word,col):
     r=empty(name); L=7.0; W=2.7; H=2.95; steel=mat('understeel'); w=bogie(r,-2.2)+bogie(r,2.2)
     put('chassis',mbox(L+.1,2.3,.24,.04),(0,0,1.0),par=r,mt=steel,d=.12)
-    b=empty('body',(0,0,1.14),r); container(b,L,W,H,col,name)
+    b=empty('body',(0,0,1.14),r); container(b,L,W,H,col,name,snow=2.4)
     for s in (-1,1): coupler(r,s*(L/2+.03),s,steel); buffers(r,s*L/2,s,steel)
     if word: put('word',mtext(word,2.1,.20,'Anton',6.2,.02,1.06),(0,-.55,1.14+.30),par=r,m=STEEL,d=3.2,vis='x',tag='word')
     for i in range(13):
@@ -360,7 +360,7 @@ def stacks():
     for (y,xs,rows) in ((TRACK2+5.2,range(-60,40,8),(3,2,3,3,2,3,3,2,3,3,3,2,3)),(TRACK2+8.2,range(-64,44,8),(4,)*14),(-9.6,range(-52,-14,8),(2,1,3,1,2)),(-9.8,range(10,60,8),(1,2,3,2,3,2,2))):
         for i,x in enumerate(xs):
             for z in range(rows[i%len(rows)]):
-                n,c=COLS[(k*5+z*3)%7]; e=empty('stk',(x+R.uniform(-.25,.25),y+R.uniform(-.12,.12),-.15+z*2.78)); container(e,7.2,2.6,2.75,c,n,t=.012); [q.__setitem__('m',[v*.30 for v in q['m']]) for q in e.children]
+                n,c=COLS[(k*5+z*3)%7]; e=empty('stk',(x+R.uniform(-.25,.25),y+R.uniform(-.12,.12),-.15+z*2.78)); container(e,7.2,2.6,2.75,c,n,t=.012); [q.__setitem__('m',[v*.30 for v in q['m']]) for q in e.children]; [q.__setitem__('vis','real') for q in e.children if y<0]
                 if abs(y-TRACK2-5.2)<.1:
                     for q in range(4):
                         j=(k*3+q)%len(CURIO); ph(CURIO[j],(-2.6+q*1.75,R.uniform(-.5,.5),.12),SIZE[j],R.uniform(0,6),e,'x',(.4,.4,.3),.02)
@@ -426,6 +426,10 @@ def tower():
         put('offer',mtext(s,1.92,.12,'Oswald' if s[0]=='m' else 'Anton',7.9,.012,1.12 if s[0]=='m' else 1.07),(0,-.9,.34),par=e,mt=st,vis='x',d=5,tag='offer%d'%(3-i))
         for k in range(26): paper(e,-4.0+k*.32,R.uniform(.3,.9),.1,R.uniform(.2,1.6),.3,.3)
     for q in r.children_recursive: q['tw']=1
+    # things in the snow in front, only for this picture
+    for x,y,a in ((-13.0,-9.6,.35),(-12.2,-11.6,.1)): ph('concrete_road_barrier',(x-TOWER[0],y-TOWER[1],-.12),1.25,a,r,'real')
+    for x,y in ((-5.6,-9.2),(-5.0,-9.9),(-6.2,-10.2)): ph('barrel_03',(x-TOWER[0],y-TOWER[1],-.10),1.15,R.uniform(0,6),r,'real')
+    ph('wooden_crate_01',(-7.3-TOWER[0],-11.3-TOWER[1],-.08),1.5,.5,r,'real')
     return r
 class World: pass
 def build(real=True):

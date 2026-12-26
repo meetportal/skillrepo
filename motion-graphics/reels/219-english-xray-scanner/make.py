@@ -6,7 +6,7 @@ import numpy as np, cv2, bpy
 import place as P, film as F, xray as X
 OUT=os.environ.get('XRAY_OUT','/home/user/work/out'); W,H=1080,1920
 def setup(spp=48):
-    s=bpy.context.scene; s.render.engine='CYCLES'; c=s.cycles; c.device='CPU'; c.samples=spp; c.use_denoising=True; c.max_bounces=3; c.use_adaptive_sampling=True; c.adaptive_threshold=.04; c.caustics_reflective=False; c.sample_clamp_indirect=3
+    s=bpy.context.scene; s.render.engine='CYCLES'; c=s.cycles; c.device='CPU'; c.samples=spp; c.use_denoising=True; c.max_bounces=3; c.use_adaptive_sampling=True; c.adaptive_threshold=.07; c.caustics_reflective=False; c.sample_clamp_indirect=3
     s.render.resolution_x=W; s.render.resolution_y=H; s.render.resolution_percentage=100; s.view_settings.view_transform='Raw'; s.render.image_settings.file_format='OPEN_EXR'; s.render.image_settings.color_depth='16'; s.render.use_motion_blur=False
     bpy.data.worlds[0].node_tree.nodes['Background'].inputs[1].default_value=.13
     for m in bpy.data.materials:
@@ -30,13 +30,15 @@ def set_state(w,name,t):
     return ex
 def key_times(s):
     n=int(round((s['t1']-s['t0'])*30)); k=s.get('keys',4)
+    if isinstance(k,list): return [s['t0']+i/30 for i in k]
     return [s['t0']+i/30 for i in sorted({int(round(q)) for q in np.linspace(0,n-1,k)})] if k>1 else [s['t0']]
 def visible(w,name,kind):
     """hide what a shot must not see"""
     wall=name in('front','orbit','clean','domain')
     for g in w.w:
         for o in g['root'].children_recursive:
-            if o.get('tag')=='word': o['off']=name=='domain'
+            if o.get('tag')=='word': o['off']=name=='domain' or (name=='crash' and g is w.w[1])
+    w.spam.location.y=-1.5 if name=='leave' else 0
     for o in w.tower.children_recursive: o['off']=name!='offer'; o.hide_render=name!='offer' or o.get('vis')=='x'
     for o in w.gate.children_recursive: o['off']=name=='clean'; o.hide_render=name=='clean' or o.get('vis')=='x'
     for o in w.loco['root'].children_recursive:
@@ -89,10 +91,15 @@ def speed(name,t,shutter=.5):
     return d,dx*k/max(4,D)
 def samples(name,t,lo=4,hi=14,px=3.2): return int(min(hi,max(lo,math.ceil(max(speed(name,t))/px))))
 def xframe(w,inst,name,t,n=4):
-    A=np.zeros((H,W,4),np.float32); mt,th=matter(inst); pic=None; ex=F.state(name,t)[2]; gl=ex.get('glow')
+    A=np.zeros((H,W,4),np.float32); mt,th=matter(inst); pic=None
+    if name=='offer':                       # the email passes behind the boxes, faint, its motor warm
+        mine=set(w.loco['root'].children_recursive)
+        for i,(o,_) in enumerate(inst):
+            if o in mine: mt[i]*=.45
+    ex=F.state(name,t)[2]; gl=ex.get('glow')
     if gl:
         for i,(o,_) in enumerate(inst):
-            if o['tag'] in gl[2]: mt[i,3]=gl[3]
+            if o['tag'] in gl[2]: mt[i,3]=gl[3]*(.3 if o['tag']=='rod' and len(gl[2])>1 else 1)
     for j in range(n):
         e=Eye(w,inst,name,t+j/n*.5/30,x=True); a=np.zeros((H,W,4),np.float32); X.xray(e.V,e.T,e.I,mt,th,e.cam[2],JIT[j][0],JIT[j][1],.06,W,H,a,0.)
         c=X.develop(a,ex.get('mood','dark'),ex.get('alarm',0.),gl); pic=c if pic is None else pic+c
