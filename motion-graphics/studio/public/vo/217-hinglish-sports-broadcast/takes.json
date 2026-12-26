@@ -1,0 +1,98 @@
+[
+ {
+  "line": 0,
+  "from": "155-hinglish-kite-fight",
+  "source_start": 0.0,
+  "source_end": 1.42,
+  "start": 0.12,
+  "gain_db": -1.3
+ },
+ {
+  "line": 1,
+  "from": "155-hinglish-kite-fight",
+  "source_start": 4.15,
+  "source_end": 5.76,
+  "start": 1.68,
+  "gain_db": -0.9
+ },
+ {
+  "line": 2,
+  "from": "155-hinglish-kite-fight",
+  "source_start": 6.03,
+  "source_end": 8.2,
+  "start": 3.39,
+  "gain_db": -0.7
+ },
+ {
+  "line": 3,
+  "from": "155-hinglish-kite-fight",
+  "source_start": 8.81,
+  "source_end": 11.2,
+  "start": 5.69,
+  "gain_db": -2.7
+ },
+ {
+  "line": 4,
+  "from": "155-hinglish-kite-fight",
+  "source_start": 11.6,
+  "source_end": 13.48,
+  "start": 8.26,
+  "gain_db": -1.7
+ },
+ {
+  "line": 5,
+  "from": "155-hinglish-kite-fight",
+  "source_start": 13.97,
+  "source_end": 16.08,
+  "start": 10.82,
+  "gain_db": -3.0
+ },
+ {
+  "line": 6,
+  "from": "155-hinglish-kite-fight",
+  "source_start": 19.68,
+  "source_end": 20.94,
+  "start": 13.19,
+  "gain_db": -1.6
+ },
+ {
+  "line": 7,
+  "from": "155-hinglish-kite-fight",
+  "source_start": 22.88,
+  "source_end": 25.52,
+  "start": 14.63,
+  "gain_db": -0.6
+ },
+ {
+  "line": 8,
+  "from": "155-hinglish-kite-fight",
+  "source_start": 27.53,
+  "source_end": 28.68,
+  "start": 17.47,
+  "gain_db": -0.3
+ },
+ {
+  "line": 9,
+  "from": "155-hinglish-kite-fight",
+  "source_start": 33.05,
+  "source_end": 35.64,
+  "start": 18.88,
+  "gain_db": -3.0
+ },
+ {
+  "line": 10,
+  "from": "155-hinglish-kite-fight",
+  "source_start": 36.02,
+  "source_end": 38.2,
+  "start": 21.67,
+  "gain_db": 2.3
+ },
+ {
+  "line": 11,
+  "from": "155-hinglish-kite-fight",
+  "source_start": 38.74,
+  "source_end": 42.08,
+  "start": 23.99,
+  "gain_db": -1.3
+ }
+]
