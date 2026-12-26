@@ -130,7 +130,7 @@ def film(f):
     f.feed(s, "monitor", inside, f.path([(0, (0.95, -1.95, 0.60), (0.90, 0, 0.42), 23), (1, *lead)], how="out"), cam_from=a - 0.2, cam_to=ruko + 0.06, size=(1080, 1920))
     m, nrm = np.array([-1.92, -1.904, 0.70]), np.array([math.sin(math.radians(8)), -math.cos(math.radians(8)), 0])     # the monitor of the hall
     full = 0.29 / math.tan(math.radians(20))                            # from here the screen fills the picture exactly
-    f.shot("desk", a, "trace", s, f.path([(0, (-2.72, -3.62, 0.98), (-1.72, -1.6, 0.64), 47, 0), (0.42, (-2.35, -3.28, 0.86), (-1.80, -1.8, 0.67), 45, 0), (1, tuple(m + nrm * full), tuple(m), 40, 0)], how="inout"), plates=9, lit=[(ruko + 0.05, 0), (ruko + 0.12, 1), (b, 1)])
+    f.shot("desk", a, "trace", s, f.path([(0, (-2.72, -3.62, 0.98), (-1.72, -1.6, 0.64), 47, 0), (0.42, (-2.35, -3.28, 0.86), (-1.80, -1.8, 0.67), 45, 0), (1, tuple(m + nrm * full), tuple(m), 40, 0)], how="inout"), plates=9, more_plates=[208 / 30, 217 / 30], lit=[(ruko + 0.05, 0), (ruko + 0.12, 1), (b, 1)])
     across, up = np.array([math.cos(math.radians(8)), math.sin(math.radians(8)), 0]) * 0.29, np.array([0, 0, 0.29 * 16 / 9])
     s.screens["monitor"]["corners"] = [tuple(m + p) for p in (up - across, up + across, across - up, -across - up)]
     f.event("belt", a, ruko - a, -4)
@@ -304,16 +304,23 @@ def film(f):
     word = s.add("word", text="INBOX", height=0.225, depth=0.05, width=0.42, at=(0, -0.03, 0.39), parent=case, real=False)
     s.tint(word, t - 0.02, t + 0.14, "good", 1.0)
     for i in range(5):
-        s.add("envelope", parent=case, w=0.33, h=0.19, at=(0.004 * i, 0.07 - 0.03 * i, 0.125), seed=i % 4, real=False)
+        s.tint(s.add("envelope", parent=case, w=0.33, h=0.19, at=(0.004 * i, 0.07 - 0.03 * i, 0.115), seed=i % 4, real=False), 0, 0.01, None, 0, density=0.5)
+    for i in range(4):                                                  # replies come in on the word
+        e = s.add("envelope", parent=case, w=0.21, h=0.14, at=(0.05 * (-1) ** i, 0.02 - 0.02 * i, 1.15), rot=(0, 25 * (-1) ** i, 0), seed=i, real=False)
+        s.show(e, 0, False)
+        s.show(e, t - 0.05 + 0.16 * i, True)
+        s.move(e, t - 0.05 + 0.16 * i, t + 0.33 + 0.16 * i, at=(0.045 * (-1) ** i, 0.02 - 0.02 * i, 0.165 + 0.03 * i), rot=(0, 7 * (-1) ** i, 0), ease="settle")
+        s.tint(e, 0, 0.01, "good", 0.75, density=0.9)
+        f.event("tick", t + 0.12 + 0.16 * i, 0, -4)
     for i in range(2):
         g = s.add("gear", parent=case, r=0.045 - 0.008 * i, teeth=16 - 3 * i, at=(-0.15 + 0.079 * i, 0.07, 0.68 - 0.02 * i), real=False)
         g.drive = (lambda sg: (lambda q: {"rot": (0, sg * 50 * q, 0)}))((-1) ** i * (1 + 0.22 * i))
     d = w("dekha")
-    f.shot("clear", a, "split", s, f.cam((1.30, -1.95, 0.60), (1.70, 0, 0.36), 28.5), still=True, inside=[case], mood="positive", scan=[(w("scan"), 1.05), (d + 0.60, 2.035, "inout")], keep=-1, aperture=16,
-           bar=[(w("scan") - 0.1, 0), (w("scan"), 1)], paper=(1.0, 0.965, 0.90))
+    f.shot("clear", a, "split", s, f.cam((1.30, -1.95, 0.60), (1.70, 0, 0.36), 28.5), still=True, inside=[case], mood="positive", scan=[(w(("scan", 2)), 1.24), (d + 0.60, 2.035, "inout")], keep=-1, aperture=16,
+           bar=[(w(("scan", 2)) - 0.1, 0), (w(("scan", 2)), 1)], paper=(1.0, 0.965, 0.90))
     lane(s, 0.8, 3.0)
     f.key("INBOX", t, b, word)
-    f.event("scan", w("scan"), d + 0.55 - w("scan"), 0)
+    f.event("scan", w(("scan", 2)), d + 0.55 - w(("scan", 2)), 0)
     f.event("clear", t - 0.03, 0, 2)
     f.event("lamp", t, 0, -2)
 

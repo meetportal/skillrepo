@@ -215,6 +215,7 @@ def main():
             continue
         if s.get("plates"):                                             # still world, flying camera: a few good plates with depth, then only depth
             at = sorted({x + round((y - 1 - x) * u) for u in np.linspace(0, 1, s["plates"])}) if isinstance(s["plates"], int) else [round(t * 30) for t in s["plates"]]
+            at = sorted({*at, *(round(t * 30) for t in s.get("more_plates", []))})
             jobs += [(s, x, i, k) for i in at for k in (["key", "key-lit"] if s.get("lit") else ["key"])]
             jobs += [(s, x, i, "depth") for i in range(x, y)]
             continue

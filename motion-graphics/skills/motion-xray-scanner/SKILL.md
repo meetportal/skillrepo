@@ -74,7 +74,7 @@ Times on four cores, full size: x-ray 1 s a frame; traced frame 25 to 33 s; good
 | Call | Meaning |
 |---|---|
 | `f.duration`, `f.voice(at=0.25)` | seconds; start of the voice |
-| `w = f.word`; `w("domain")`, `w(("domain", 2))`, `w(7, end=True)` | film second of a word, of its second time, of its end |
+| `w = f.word`; `w("domain")`, `w(("domain", 2))`, `w(7, end=True)` | film second of a word (always its first time!), of its second time, of its end |
 | `s = f.scene(name, place="hall", theme="night")` | without `place` a pure x-ray scene |
 | `x = s.add(prop, at=, rot=, scale=, parent=, real=, xray=, **args)` | `real=False` only the x-ray shows it: use it for everything inside a case |
 | `s.move(x, t0, t1, at= or by=, rot=, scale=, ease=)` | `inout soft in out linear fall back settle` |
@@ -98,7 +98,7 @@ Times on four cores, full size: x-ray 1 s a frame; traced frame 25 to 33 s; good
 | `trace` | filmed. `aperture` in mm, `focus`. `still`, `crop=[things]`, `plates=9` save time | dear |
 
 - `crop`: camera and lamps must stand still. Give the list of everything that moves.
-- `plates`: camera flies, the world stands. Screens may move: give their `corners`. `lit=[(t, 0), (t + 0.1, 1)]` crosses to the lamps of the end of the shot (also for `still`).
+- `plates`: camera flies, the world stands. What a near thing hid in all plates is only painted in: look at the edges beside it, and add plates there with `more_plates=[seconds]`. Screens may move: give their `corners`. `lit=[(t, 0), (t + 0.1, 1)]` crosses to the lamps of the end of the shot (also for `still`).
 - Full tracing: at most two seconds of a film, where things touch (curtains, chute).
 
 ### Camera

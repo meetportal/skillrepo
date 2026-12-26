@@ -60,9 +60,29 @@ _MESH = {}
 JIT = [((i * 0.754877666 + 0.13) % 1 - 0.5, (i * 0.569840291 + 0.37) % 1 - 0.5) for i in range(64)]
 
 
+def looks(f, frame, scene, subs, shutter=0.5, size=(W, H)):
+    """how many moments a frame needs: about one for every three pixels the fastest visible thing travels, or its edges show double"""
+    if subs < 8 or shutter <= 0:
+        return subs
+    far = 0.0
+    for th in scene.things:
+        if th.xray and th.visible(frame / FPS):
+            p = []
+            for d in (-0.5, 0.5):
+                m, c = th.world((frame + d * shutter) / FPS), f.camera(frame, d * shutter)
+                p.append([xc.project(c, m[:3, :3] @ q + m[:3, 3]) for q in np.array([[0, 0, 0], [0.12, 0, 0.12], [-0.12, 0, 0.12]])])
+            p = np.array(p)
+            ok = (p[:, :, 2] > 0.1).all(0) & (np.abs(p[0, :, 0] - W / 2) < W) & (np.abs(p[0, :, 1] - H / 2) < H)
+            if ok.any():
+                far = max(far, float(np.linalg.norm(p[1, ok, :2] - p[0, ok, :2], axis=1).max()))
+    return int(np.clip(math.ceil(far * size[0] / W / 3), subs, 24))
+
+
 def through(f, s, frame, scene, subs=8, shutter=0.5, plane=None, keep=0, only=None, skip=(), size=(W, H), cam=None):
     """optical depth of the scene in this frame"""
     buf = np.zeros((size[1], size[0], 6), np.float32)
+    if cam is None:
+        subs = looks(f, frame, scene, subs, shutter, size)
     for i in range(subs):
         off = ((i + 0.5) / subs - 0.5) * shutter
         t = (frame + off) / FPS
@@ -197,26 +217,38 @@ def warped(f, s, a, frame, size, sub=0.0):
         mx, my = _to(c, _world(c0, b0, xx, yy, zz), (r, u, fw, k))[:2]
         zz = cv2.remap(zz, 2 * xx - mx - 0.5, 2 * yy - my - 0.5, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE)
     P = _world(c, (r, u, fw, k), xx, yy, zz)
-    near = sorted(keys, key=lambda q: abs(q - n))[:3]
+    lit = xc.track(s["lit"], frame / FPS) if s.get("lit") else 0.0
+    num, den = np.zeros((H, W, 3), np.float32), np.zeros((H, W), np.float32)
     lo = max([q for q in keys if q <= n], default=keys[0])
     hi = min([q for q in keys if q >= n], default=keys[-1])
-    use = list(dict.fromkeys([lo, hi] + near))[:3]
-    lit = xc.track(s["lit"], frame / FPS) if s.get("lit") else 0.0
-    num, den, fall = 0, 1e-6, None
-    for j, q in enumerate(use):
+    order = list(dict.fromkeys([lo, hi] + sorted(keys, key=lambda q: abs(q - n))))
+    for j, q in enumerate(order):
+        if j >= 2 and (den < 0.05).sum() < 40:                          # farther plates only fill what both neighbours could not see
+            break
         cq = f.camera(a + q)
         px, py, pz = _to(cq, P, xc.basis(cq))
         kz = _plate(d / f"key{q:04d}.npy", None)
         img = _plate(d / f"key{q:04d}.png", 1)
         if lit > 0:
             img = img * (1 - lit) + _plate(d / f"key-lit{q:04d}.png", 1) * lit
-        got = cv2.remap(kz, px - 0.5, py - 0.5, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=1e3)
+        got = cv2.remap(kz, px - 0.5, py - 0.5, cv2.INTER_NEAREST, borderMode=cv2.BORDER_CONSTANT, borderValue=1e3)
+        front = cv2.remap(cv2.erode(kz, np.ones((5, 5), np.uint8)), px - 0.5, py - 0.5, cv2.INTER_NEAREST, borderMode=cv2.BORDER_CONSTANT, borderValue=1e3)
         col = cv2.remap(img, px - 0.5, py - 0.5, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-        ok = np.exp(-((np.minimum(got, 60) - pz) / (0.012 * pz + 0.004)) ** 2) * (px > 1) * (px < W - 1) * (py > 1) * (py < H - 1)
-        ok = cv2.GaussianBlur(ok.astype(np.float32), (0, 0), 0.8)
-        w = {0: 1.0, 1: 1.0, 2: 0.02}[j] * (1 / (abs(q - n) + 0.35))
-        num, den = num + (col * (ok * w + 1e-5 * w)[..., None]), den + ok * w + 1e-5 * w
-    img = np.maximum(num / np.asarray(den)[..., None], 0).astype(np.float32)
+        inside = (px > 1) & (px < W - 1) & (py > 1) & (py < H - 1)
+        same = np.exp(-((np.minimum(got, 60) - pz) / (0.015 * pz + 0.006)) ** 2)
+        clean = np.where(np.minimum(front, 60) < pz * 0.97 - 0.01, 0.004, 1.0)     # next to something nearer the plate has mixed colours
+        ok = (same * clean * inside).astype(np.float32)
+        if j >= 2:
+            ok = ok * (den < 0.05)
+        w = ok / (abs(q - n) + 0.35)
+        num += col * w[..., None]
+        den += w
+    hole = (den < 1e-3).astype(np.uint8)
+    img = np.maximum(num / np.maximum(den, 1e-6)[..., None], 0).astype(np.float32)
+    if hole.any():                                                      # seen by no plate at all: grow it in from the side
+        small = (np.clip(img, 0, 1) ** (1 / 2.2) * 255).astype(np.uint8)
+        fill = (cv2.inpaint(small, cv2.dilate(hole, np.ones((3, 3), np.uint8)), 4, cv2.INPAINT_TELEA) / 255.0).astype(np.float32) ** 2.2
+        img = np.where(hole[..., None] > 0, fill, img)
     for name in s["scene"].screens:
         img = _screen(f, s, name, frame, img, c, zz)
     return img if size == (W, H) else cv2.resize(img, size, interpolation=cv2.INTER_AREA)
