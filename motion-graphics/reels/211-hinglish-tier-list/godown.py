@@ -175,7 +175,8 @@ def building():
         nx = int(w // 1.5)
         for a in range(nx):
             for b in range(5):
-                if rnd.random() < .82: X = x - w / 2 + (a + .5) * w / nx; Z = h - 3.6 - b * 2.1; i0 = len(V); V += [(X - .34, y - 3.03, Z - .55), (X + .34, y - 3.03, Z - .55), (X + .34, y - 3.03, Z + .55), (X - .34, y - 3.03, Z + .55)]; Fc.append((i0, i0 + 1, i0 + 2, i0 + 3)); Mi.append(int(rnd.random() < .22)); box((x + w * .2, y - 1, h - 1.4), (w * .3, 2, 1.8), m)
+                if rnd.random() < .82: X = x - w / 2 + (a + .5) * w / nx; Z = h - 3.6 - b * 2.1; i0 = len(V); V += [(X - .34, y - 3.03, Z - .55), (X + .34, y - 3.03, Z - .55), (X + .34, y - 3.03, Z + .55), (X - .34, y - 3.03, Z + .55)]; Fc.append((i0, i0 + 1, i0 + 2, i0 + 3)); Mi.append(int(rnd.random() < .22))
+        box((x + w * .2, y - 1, h - 1.4), (w * .3, 2, 1.8), m)
         if k % 2: cyl((x - w * .25, y - 1, h - 2), (x - w * .25, y - 1, h - .4), .8, haze[2], 14)
     ob = mesh("farwindows", V, Fc, [dark, lit]); ob.data.polygons.foreach_set("material_index", Mi)
     # rooms: things that stand there, each floor its own trade
@@ -292,9 +293,9 @@ def fray():
         for half in (-1, 1):
             pts = []; curl = []; a0 = s * 2 * math.pi / 6; rad = .062 if s < 6 else 0; dx, dy = R.uniform(-1, 1), R.uniform(-1, .3); q = math.hypot(dx, dy) or 1; dx /= q; dy /= q; L = R.uniform(.35, .75)
             for k in range(61):
-                z = half * k / 60 * 1.6; a = a0 + z * 7; p = Vector((rad * math.cos(a), rad * math.sin(a), z)); pts.append(p); g = max(0, 1 - abs(z) / L) ** 1.7; curl.append(p + Vector((dx * .42 * g, dy * .42 * g, half * (.16 + .3 * g * g))))
+                z = half * (k / 60 * 1.6 - .012); a = a0 + z * 7; p = Vector((rad * math.cos(a), rad * math.sin(a), z)); pts.append(p); g = max(0, 1 - abs(z) / L) ** 1.7; curl.append(p + Vector((dx * .42 * g, dy * .42 * g, half * (.16 + .3 * g * g))))
             for g_ in range(4):      # hairs of the strand
-                off = [Vector((.022 * math.cos(g_ * 1.57 + k * .5), .022 * math.sin(g_ * 1.57 + k * .5), 0)) for k in range(61)]
+                off = [Vector((.022 * math.cos(g_ * 1.57 + half * k * .5), .022 * math.sin(g_ * 1.57 + half * k * .5), 0)) for k in range(61)]
                 ob = tube([p + o for p, o in zip(pts, off)], .021, m, name="st", n=2); bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get())); bpy.data.objects.remove(ob)
                 mo = bpy.data.objects.new(f"strand{s}{half}{g_}", me); bpy.context.scene.collection.objects.link(mo); mo.location = e; mo.shape_key_add(name="B"); sk = mo.shape_key_add(name="c"); n = len(me.vertices) // 61
                 sp = 1 + .5 * R.random()

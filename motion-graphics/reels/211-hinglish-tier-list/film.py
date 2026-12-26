@@ -135,7 +135,7 @@ def s_board(t, P):
     return look((mix(-6.5, -2.6, k), mix(-15, -17.5, k), mix(15.4, 17.4, k)), (mix(-.4, 0, k), 2.6, mix(20.2, 20.9, k)), lens_for(mix(9.3, 9.0, k), 20), 8, (0, 3, 21)), light(DAY, board=ease(t, W(47) + .3, W(47) + .9) * .9, post=2, blank=(2,))
 def s_offer(t, P):
     P.slats(t, [(W(54) - .22, 0, 1), (W(58) - .34, 1, 2)]); [P.post(i, 15, 1.0, .015 * math.sin(t * 2 + i)) for i in range(3)]; k = ss(t, T_FREE, N / FPS + .5)
-    return look((mix(13.6, 12.2, k), mix(-15., -15.9, k), 18.9), (.05, 3, mix(21.45, 21.6, k)), lens_for(mix(8.2, 7.75, k), 22.8), 9, (0, 3, 22)), light(DAY, board=mix(.9, 1.25, ss(t, W(58), W(62))), sun=mix(1, .75, k), room=1, post=2.2, blank=())
+    return look((mix(15.4, 14.0, k), mix(-13.6, -14.6, k), 18.9), (.05, 3, mix(21.45, 21.6, k)), lens_for(mix(8.2, 7.75, k), 22.8), 9, (0, 3, 22)), light(DAY, board=mix(.9, 1.25, ss(t, W(58), W(62))), sun=mix(1, .75, k), room=1, post=2.2, blank=())
 FN = {n: globals()["s_" + n] for n in SHOT}
 
 def setup(scale, spp):
@@ -218,9 +218,9 @@ def main(a):
         own = {o.name for k in MOVE + ["alag"] for o in tree(O[k])} | {o.name for k in ("env", "fly") for o in O[k]} | {o.name for k, o in O.items() if k.startswith("strand")}
         for o in bpy.data.objects:      # what this shot can never see costs nothing
             if o.type == "LIGHT" or o.name in own or o is O["spam"]: continue
-            o.hide_render = (n in ("dial", "almost")) != (40 < o.matrix_world.translation.x < 60)
+            o.hide_render = n == "fray" or (n in ("dial", "almost")) != (40 < o.matrix_world.translation.x < 60)      # the rope hangs before nothing but sky
         for f in fs:
-            t = time.time(); s.cycles.samples = max(1, spp - (n in ("dial", "almost", "top", "roof", "board", "offer"))) if n != "fray" else spp * 3; s.frame_set(f); apply_light(O, L[f]); tmp = out / f"tmp{os.getpid()}.exr"; r.filepath = str(tmp); bpy.ops.render.render(write_still=True); tmp.rename(out / f"{n}_{f:04d}.exr"); print(f"KEY {f} {n} {time.time() - t:.1f}s", flush=True)
+            t = time.time(); s.cycles.samples = max(1, spp - (n in ("dial", "almost", "top", "roof", "board", "offer"))) if n != "fray" else spp + 2; s.frame_set(f); apply_light(O, L[f]); tmp = out / f"tmp{os.getpid()}.exr"; r.filepath = str(tmp); bpy.ops.render.render(write_still=True); tmp.rename(out / f"{n}_{f:04d}.exr"); print(f"KEY {f} {n} {time.time() - t:.1f}s", flush=True)
 def export(O, path):
     """triangles of everything, grouped by the thing that carries them, for the light projector"""
     dyn = {id(o): k for k, o in O.items() if isinstance(o, bpy.types.Object) and k not in ("cam",) and not k.startswith(("lamp", "wheel", "dialc", "spam", "strand"))}
