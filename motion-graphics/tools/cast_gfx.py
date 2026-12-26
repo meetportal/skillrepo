@@ -160,8 +160,10 @@ def wipe(img, film, g, t):
 
 
 def draw(img, film, t, cam, place):
+    cut = film.shot_at(t)["f0"] / 30
     for g in film.d.get("graphics", []):
         k = g["kind"]; A = film.t(g["at"])
+        if k != "wipe" and "until" in g and A < cut - .1 and film.t(g["until"]) < cut + .12: continue       # meant to end with the shot: no sliver after the cut
         if k == "wipe": wipe(img, film, g, t); continue
         if not A <= t < (film.t(g["until"]) if "until" in g else 1e9): continue
         if k in ("slab", "chip", "meter"): globals()[k](img, film, g, t)

@@ -176,6 +176,9 @@ Things that move and are not balls or cues become a group (`S.groups["kites"] = 
 - Glowing parts and pale cloth burn out: watch exposure in the brightest state first.
 - In a travelling shot the objects must be traced with the camera's own movement during the shutter, or they smear. The engine does this in `ride`; keep it if you change the tracer.
 
+- Two frames after a cut tell more than the middle of a shot: a person who sits in one frame and stands in the next, a plate of type that hangs over, a light one frame late. Look at both sides of every cut.
+- Mirror a scene, do not repeat an event: when two shots show the same fall, the second starts just before its end.
+
 ## Limits
 
 - Live things are balls and cones only. Everything else is a layer or drawn in `effects`.
