@@ -105,6 +105,34 @@ def mats(cam):
     return P, inv
 
 
+def clean_depth(d, cam):
+    """depth for the flights. The pane in front of the drums falsifies the traced depth, so the drums and what lies around them behind
+    the glass get theirs from the known shape; mixed depths on silhouettes go to one side or the other"""
+    z = d["z"].astype(np.float32).copy()
+    k = np.ones((3, 3), np.uint8)
+    lo, hi = cv2.erode(z, k), cv2.dilate(z, k)
+    z = np.where(hi - lo > 0.03 * lo, np.where(z - lo < hi - z, lo, hi), z)
+    h, w = z.shape
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    ray = ((x + 0.5 - cam.cx) / cam.f)[..., None] * cam.R[0] + ((y + 0.5 - cam.cy) / cam.f)[..., None] * cam.R[1] + cam.R[2]
+
+    def plane(yy):
+        t = (yy - cam.pos[1]) / np.where(np.abs(ray[..., 1]) < 1e-6, 1e-6, ray[..., 1])
+        return t, cam.pos + ray * t[..., None]
+    t, p = plane(0.004)
+    pane = (t > 0) & (np.abs(p[..., 0]) < 0.380) & (np.abs(p[..., 2] - 1.425) < 0.156) & (z < t * 1.6)
+    t2, _ = plane(0.045)
+    z = np.where(pane, t2, z)
+    A = d["drums"]
+    c = A[..., 2]
+    m = c > 0.5
+    u, v = A[..., 0][m] / c[m], A[..., 1][m] / c[m]
+    i = np.clip(np.floor(u), 0, 4)
+    q = np.stack([(i - 2) * 0.150 + (u - i - 0.5) * 0.145, 0.225 - 0.185 * np.cos(v), 1.425 + 0.185 * np.sin(v)], -1)
+    z[m] = (q - cam.pos) @ cam.R[2]
+    return z.astype(np.float64)
+
+
 class Film:
     def __init__(self, rid, qual="good", film="film.json"):
         self.spec = s = sc.load(rid, film)
@@ -343,8 +371,11 @@ class Film:
             d = self.need(rec["keys"][str(k)], i, f)
             im = self.develop(d, t)
             h, w = im.shape[:2]
-            P, inv = mats(sc.Cam(sc.view_at(self.spec, shot, k / sc.FPS), w, h))
-            pics.append((k, im, d["z"].astype(np.float64), P, inv))
+            cam = sc.Cam(sc.view_at(self.spec, shot, k / sc.FPS), w, h)
+            P, inv = mats(cam)
+            if "zc" not in d:
+                d["zc"] = clean_depth(d, cam)
+            pics.append((k, im, d["zc"], P, inv))
         steps = [0.0] if len(pics) == 1 and a == f and False else [-0.18, -0.06, 0.06, 0.18]
         acc = None
         for s in steps:
@@ -354,7 +385,10 @@ class Film:
             zt = np.full((h, w), 1e9)
             for k, im, z, Pk, ik in pics:
                 splat(z, ik, P, zt)
-            hole = zt > 1e8
+            zt[zt > 1e8] = 0
+            md = cv2.medianBlur(zt.astype(np.float32), 5)        # pinholes between thrown pixels let the background through
+            zt = np.where((zt <= 0) | (zt > md * 1.02) & (md > 0), md, zt)
+            hole = zt <= 0
             if hole.any():
                 zt[hole] = 0
                 g = zt.astype(np.float32)

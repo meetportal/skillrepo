@@ -61,11 +61,11 @@ tools/slot.sh finish 212-my-film my-name
 
 Order: voice, plan, `check`, `look` at every shot, stills side by side, critic, `plates`, `film`, `finish`. In a remote session run long steps detached and wait in the same turn. Plates have a hash as a name: change one shot and only that shot is traced again. Raise `"rev"` in film.json after you change the machine, room or art itself.
 
-@@TIMES@@
+Times on four cores without a GPU, quality `good`, with the parlour: still view 2 to 2.5 minutes; key of a flight 75 s (a flight of 2.7 s has 14); patch with the lever or needle 5 to 12 s a frame; patch full of tokens 20 to 40 s; camera and parts moving together 60 s a frame. A film like reel 212 takes about 3 hours of tracing, 10 to 15 minutes to develop, 5 to finish. The cheap film has two flights, no exploded machine and one pour: about 75 minutes. Tokens and exploded parts are what costs.
 
 ## film.json
 
-Times are seconds in the film, or `{"word": i}`, with `"end": true` and `"plus": s`. Read `starter-film.json`; it uses every feature once.
+Times are seconds in the film, or `{"word": i}`, with `"end": true` and `"plus": s`. `starter-film.json` is a whole film that runs as it is (it borrows the voice of reel 212 through `vo`); it uses nearly every feature. Take it apart, do not copy its story.
 
 | key | meaning |
 |---|---|
@@ -78,7 +78,7 @@ Times are seconds in the film, or `{"word": i}`, with `"end": true` and `"plus":
 | `lamps`, `light` | start levels; changes `{"at","set":{group: level or [r,g,b]},"secs","how"}`, `how` `fade snap fail warm` |
 | `chase` | `{"at","until","hz","depth"}` the bulbs take turns; keep hz under 2 |
 | `moves` | `{"part","at","secs","to":{x,y,z,rx,ry,rz},"ease"}` metres and degrees away from home; `secs: 0` puts it there; part `1:face` belongs to the second machine; z -99 is gone |
-| `coins` | `{"name","kind","at","secs","n"}`, kinds `feed slots jackpot full rain` |
+| `coins` | `{"name","kind","at","secs","n"}`, kinds: `feed` thrown at the coin slot, `slots` one into each of five, `jackpot` bursts from the tray, `full` a full tray (`fill`) into which `n` more drop, `rain`. Also `pour` seconds, `power`, `rush` (over 1: most at the start), `shutter`. A pour belongs to the shot it starts in |
 | `views`, `shots` | cameras; `{"view","from","what"}` with `hide`, `zoom`, `hand`, `slide`, `exposure` |
 | `hits` | `{"at","px"}` the camera takes a knock |
 | `sounds`, `room_tone` | extra sounds; drums, lever and tokens sound by themselves |
