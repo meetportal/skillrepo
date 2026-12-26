@@ -6,7 +6,7 @@ def key(ks,t):
     k=np.array([a for a,_ in ks],float);v=np.array([b for _,b in ks],float)
     if len(k)==1:return v[0]
     return PC(k,v,axis=0)(np.clip(t,k[0],k[-1]))
-PATH={k:np.vstack([D.LINES['approach'][:-1],D.LINES[k]]) for k in('today','setup')};S={k:np.r_[0,np.cumsum(N(np.diff(v,axis=0),axis=1))] for k,v in PATH.items()};FORK=S['today'][len(D.LINES['approach'])-1]
+_A=D.LINES['approach'];PATH={'today':np.vstack([_A[:-1],D.LINES['today']]),'setup':np.vstack([_A[_A[:,1]<-30.4],D.LINES['setup']])};S={k:np.r_[0,np.cumsum(N(np.diff(v,axis=0),axis=1))] for k,v in PATH.items()};FORK=S['today'][len(D.LINES['approach'])-1]
 def on(road,s,lat=0):
     f=lambda q:np.array([np.interp(q,S[road],PATH[road][:,i]) for i in range(3)]);a,b=f(s-1.6),f(s+1.6);d=nrm(b-a);p=f(s)+np.array([d[1],-d[0],0])*lat;return p,np.arctan2(-d[0],d[1]),np.arcsin(d[2])
 class Film:

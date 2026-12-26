@@ -39,8 +39,8 @@ for i in range(4):  # indicator
 n = int(2.15 * SR); k = np.arange(n) / n; r = norm(lp(noise(n), 5000) * 1.); out = np.zeros(n); B = 40
 for b in range(B):
     s = slice(n * b // B, n * (b + 1) // B + 400); c = 300 + 2200 * np.sin(np.pi * (b / B) ** .8) ** 1.2; seg = bp(r[s], c * .6, c * 1.5); w = np.ones(len(seg)); w[:400] = np.linspace(0, 1, 400); w[-400:] = np.linspace(1, 0, 400); out[s] += seg * w
-put(norm(out) * np.sin(np.pi * k) ** .8, 13.44, .17)
-f = 90 + 260 * np.sin(np.pi * k) ** 2 * (1 + .06 * np.sin(k * 90)); put(lp(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)), 900) * np.sin(np.pi * k) * (.6 + .4 * np.sign(np.sin(k * 170))), 13.44, .045)
+put(norm(out) * np.sin(np.pi * k) ** .8, 13.44, .27)
+f = 90 + 260 * np.sin(np.pi * k) ** 2 * (1 + .06 * np.sin(k * 90)); put(lp(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)), 900) * np.sin(np.pi * k) * (.6 + .4 * np.sign(np.sin(k * 170))), 13.44, .06)
 for t in g.uniform(13.5, 14.3, 16): n = int(.12 * SR); q = np.arange(n) / n; put(norm(bp(noise(n), 1500, 7000)) * q ** 3, t, .03, g.uniform(-.7, .7))
 hit(15.58, 95, .13, 10, .3)
 # birds and light at the oasis, two bells for the reply

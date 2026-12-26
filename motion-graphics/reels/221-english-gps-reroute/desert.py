@@ -17,7 +17,13 @@ def spline(pts, step=1.0):
     return np.vstack(out + [p[-1:]])
 
 
-LINES = {'approach': spline(APPROACH), 'today': spline(TODAY), 'setup': spline(SETUP)}
+def _join(b):
+    """approach and arm as one curve, so the road has no corner at the fork"""
+    l = spline(APPROACH + b[1:]); return l, int(np.argmin(np.hypot(l[:, 0], l[:, 1])))
+
+
+_t, _i = _join(TODAY); _s, _j = _join(SETUP)
+LINES = {'approach': _t[:_i + 1], 'today': _t[_i:], 'setup': _s[np.argmin(np.abs(_s[:, 1] + 30)):]}  # setup starts 30 m before the fork
 
 
 def near(x, y, line):
