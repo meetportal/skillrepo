@@ -65,7 +65,7 @@ float shadow(int i,mat4 M,vec3 p){vec4 q=M*vec4(p,1.);vec3 s=q.xyz/q.w*.5+.5;
 void main(){
  vec4 A=texelFetch(objs,ivec2(3,obj),0),B=texelFetch(objs,ivec2(4,obj),0),E=texelFetch(objs,ivec2(5,obj),0),T=texelFetch(objs,ivec2(6,obj),0),Q=texelFetch(objs,ivec2(7,obj),0);
  vec3 e=eye; if(mode==1)e.z=-e.z;
- vec3 n=normalize(wn),v=normalize(e-wp); const int ty=TY;
+ vec3 n=dot(wn,wn)>1e-20?normalize(wn):vec3(0,0,1),v=normalize(e-wp); const int ty=TY;
  if(dot(n,v)<0.&&(ty==2||ty==6))n=-n;
  vec3 base=A.rgb; float rough=A.w,metal=B.x,coat=B.y,sheen=B.z; vec3 emi=E.rgb;
  vec3 gn=n;
@@ -132,7 +132,7 @@ void main(){
    L+=envs(wp,jv,rough)*(f0+(max(vec3(1.-rough),f0)-f0)*fr)*occ;
    if(coat>0.)L+=envs(wp,reflect(-v,gn),.06)*coat*(.04+.96*fr)*occ;}
  }
- L+=emi;
+ L+=emi; if(any(isnan(L))||any(isinf(L)))L=vec3(0);
  col=vec4(min(L,vec3(60.)),dot(wp-e,mode==1?vec3(fwd.xy,-fwd.z):fwd));
 }"""
 
