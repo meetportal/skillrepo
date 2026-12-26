@@ -5,7 +5,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import rain
 import vnote_core as vc
 GY = .55                                                      # the pane
-HEY = dict(x0=-.215, x1=.215, z0=.42, z1=.86, columns=36)
+HEY = dict(x0=-.205, x1=.205, z0=.53, z1=.87, columns=36)
 
 
 class Layer:
@@ -16,7 +16,7 @@ class Layer:
         self.segs, step = [], (HEY["x1"] - HEY["x0"]) / HEY["columns"]         # eleven columns a letter, one left empty
         for i, ch in enumerate("HEY"):
             a = HEY["x0"] + (i * 12.4) * step
-            self.segs += [(x, p, q, c + 12 * i) for x, p, q, c in rain.word_segments(ch, vc.CACHE / "fonts/anton-400.ttf", a, a + 11 * step, HEY["z0"], HEY["z1"], 11, .02)]
+            self.segs += [(x, p, q, c + 12 * i) for x, p, q, c in rain.word_segments(ch, vc.CACHE / "fonts/archivo-700.ttf", a, a + 11 * step, HEY["z0"], HEY["z1"], 11, .02)]
         # one heavy drop runs through the close view and stops with the rain
         n = 540; v = np.where(np.arange(n) < 26, 90, 1250) * (1 + .35 * np.sin(np.arange(n) / 5.)); r = np.random.default_rng(4)
         self.R.runs.append((self.stop - .62, (.055 - rain.X0) * rain.PX + 14 * np.sin(np.arange(n) / 17.), (rain.Z1 - .90) * rain.PX + np.cumsum(v) / 60, 15., r.uniform(0, 1, 400), r.uniform(-1, 1, 400)))
@@ -33,7 +33,7 @@ class Layer:
                 d = .26 * abs(c - HEY["columns"] / 2) / HEY["columns"] + .10 * vc.h01("hey", c); u = float(vc.ease((t - self.hey + .10 - d) / .34, "out"))
                 if u <= 0: continue
                 g = max(0., t - self.go - .25 * vc.h01("go", i)); fall = 1.6 * g * g      # at the end they let go and run down
-                e = float(np.interp(t, [self.hey, self.hey + .35, self.hey + .9], [2.2, 3.4, 2.5])) * (.72 + .55 * float(vc.loud(self.spec, t - .012 * c)))
+                e = float(np.interp(t, [self.hey, self.hey + .35, self.hey + .9], [2.6, 4.4, 3.2])) * (.72 + .55 * float(vc.loud(self.spec, t - .012 * c)))
                 S.append((x, a - fall, a - (a - b) * u - fall * 1.25, warm * e * np.exp(-g * 2.5), vc.h01("ph", i) * 9))
             rain.streaks(H, L, S, .0108)
         self.memo = (k, (H, L)); return self.memo[1]

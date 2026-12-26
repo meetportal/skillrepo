@@ -24,7 +24,7 @@
    "word": 54,
    "plus": 0.02
   },
-  "go": 22.25
+  "go": 21.76
  },
  "says": [
   {
@@ -89,12 +89,12 @@
    "leave": "cut",
    "pos": [
     0,
-    -0.325,
+    -0.35,
     0.008
    ],
    "size": [
-    0.31,
-    0.12
+    0.3,
+    0.112
    ],
    "columns": 40,
    "color": "warm",
@@ -124,7 +124,7 @@
    "color": "red",
    "color_from": "amber",
    "lead": 0.6,
-   "scatter": 0.6,
+   "scatter": 0.42,
    "gather": [
     -0.45,
     0.35
@@ -151,7 +151,7 @@
     0.125
    ],
    "size": [
-    0.5,
+    0.48,
     0.2
    ],
    "columns": 66,
@@ -207,31 +207,69 @@
    "word": "OWN",
    "at": {
     "word": 41,
-    "plus": 0.1
+    "plus": 0.05
    },
-   "from": 13.1,
+   "from": 13.0,
    "until": {
     "word": 43,
-    "plus": -0.1
+    "plus": -0.2
    },
-   "leave": "wave",
+   "leave": "off",
    "pos": [
-    0.0,
+    0,
     0.4,
-    0.115
+    0.2
    ],
    "size": [
-    0.19,
-    0.13
+    0.17,
+    0.082
    ],
-   "columns": 30,
+   "columns": 42,
    "color": "mint",
-   "enter": "grow",
-   "lead": 0.6,
-   "leave_secs": 0.15,
+   "enter": "wave",
+   "lead": 0.45,
+   "leave_secs": 0.08,
    "only": [
     "sill"
-   ]
+   ],
+   "wave_height": 0.6,
+   "font": "archivo",
+   "fat": 0.32
+  },
+  {
+   "name": "doms",
+   "word": "DOMAINS",
+   "at": {
+    "word": 42,
+    "plus": 0.15
+   },
+   "from": {
+    "word": 41,
+    "plus": -0.1
+   },
+   "until": {
+    "word": 43,
+    "plus": -0.2
+   },
+   "leave": "off",
+   "pos": [
+    0,
+    0.4,
+    0.118
+   ],
+   "size": [
+    0.2,
+    0.068
+   ],
+   "columns": 60,
+   "color": "mint",
+   "enter": "wave",
+   "lead": 0.5,
+   "leave_secs": 0.08,
+   "only": [
+    "sill"
+   ],
+   "wave_height": 0.6
   },
   {
    "name": "warm",
@@ -242,7 +280,7 @@
    },
    "from": {
     "word": 43,
-    "plus": -0.1
+    "plus": 0.05
    },
    "until": 16.65,
    "leave": "cut",
@@ -259,7 +297,7 @@
    "color": "gold",
    "enter": "grow",
    "color_from": "blue",
-   "lead": 0.95,
+   "lead": 0.8,
    "stagger": 0.7,
    "only": [
     "sill"
@@ -269,11 +307,11 @@
    "name": "words2",
    "word": "WORDS",
    "at": {
-    "word": 49,
-    "plus": 0.05
+    "word": 48,
+    "plus": 0.27
    },
    "from": 16.55,
-   "until": 18.0,
+   "until": 17.92,
    "leave": "wave",
    "pos": [
     0,
@@ -287,7 +325,7 @@
    "columns": 48,
    "color": "warm",
    "lead": 0.3,
-   "leave_secs": 0.12,
+   "leave_secs": 0.05,
    "only": [
     "again"
    ]
@@ -297,9 +335,9 @@
    "word": "ADDRESS",
    "at": {
     "word": 51,
-    "plus": 0.1
+    "plus": 0.12
    },
-   "from": 17.98,
+   "from": 18.24,
    "until": 19.65,
    "leave": "cut",
    "pos": [
@@ -412,11 +450,11 @@
    "pos": [
     0,
     0.06,
-    0.3
+    0.318
    ],
    "size": [
     0.33,
-    0.085
+    0.066
    ],
    "columns": 70,
    "color": "gold",
@@ -435,18 +473,23 @@
    "pos": [
     0,
     0.06,
-    0.222
+    0.216
    ],
    "size": [
     0.33,
-    0.062
+    0.085
    ],
    "columns": 100,
    "color": "white",
    "enter": "set",
    "only": [
     "pay"
-   ]
+   ],
+   "turn": {
+    "at": 27.75,
+    "color": "gold",
+    "secs": 0.5
+   }
   },
   {
    "name": "pay",
@@ -472,7 +515,8 @@
    "lead": 0.4,
    "only": [
     "pay"
-   ]
+   ],
+   "alive": 1.5
   },
   {
    "name": "works",
@@ -500,7 +544,8 @@
    "lead": 0.6,
    "only": [
     "pay"
-   ]
+   ],
+   "alive": 1.5
   }
  ],
  "lanes": [
@@ -508,27 +553,27 @@
    "name": "voice",
    "path": [
     [
-     0.01,
-     -0.055,
+     0.03,
+     -0.07,
      0
     ],
     [
-     0.09,
-     -0.01,
+     0.14,
+     -0.13,
      0
     ],
     [
-     0.3,
-     0.0,
+     0.34,
+     -0.15,
      0
     ],
     [
      0.62,
-     0.0,
+     -0.16,
      0
     ]
    ],
-   "height": 0.07,
+   "height": 0.05,
    "pitch": 0.011,
    "color": "amber",
    "ready": true,
@@ -668,14 +713,33 @@
    "secs": 0.7
   },
   {
+   "at": 21.88,
+   "set": {
+    "sun": 0.9,
+    "dawn": 0.45,
+    "night": 0,
+    "rain": 0.2
+   },
+   "secs": 0.001
+  },
+  {
    "at": 22.77,
    "set": {
     "night": 0,
     "dawn": 0.26,
-    "sun": 0.5,
+    "sun": 0.32,
     "rain": 0.15
    },
    "secs": 0.001
+  },
+  {
+   "at": 25.6,
+   "set": {
+    "sun": 0.95,
+    "dawn": 0.36,
+    "rain": 0.4
+   },
+   "secs": 3.2
   }
  ],
  "views": {
@@ -769,12 +833,12 @@
     {
      "eye": [
       0.03,
-      -0.44,
+      -0.46,
       0.95
      ],
      "at": [
       0.0,
-      -0.235,
+      -0.262,
       0
      ],
      "fov": 24.0
@@ -782,12 +846,12 @@
     {
      "eye": [
       -0.02,
-      -0.42,
+      -0.44,
       0.9
      ],
      "at": [
       0.0,
-      -0.235,
+      -0.262,
       0
      ],
      "fov": 24.0
@@ -856,7 +920,7 @@
       0.38,
       0.27
      ],
-     "fov": 24.37
+     "fov": 24.99
     }
    ],
    "layer_last": 1,
@@ -1010,7 +1074,7 @@
      "at": [
       0,
       0.55,
-      0.66
+      0.6
      ],
      "fov": 23.14
     },
@@ -1023,7 +1087,7 @@
      "at": [
       0,
       0.55,
-      0.58
+      0.6
      ],
      "fov": 24.37
     }
@@ -1042,8 +1106,8 @@
    "path": [
     {
      "eye": [
-      -0.3,
-      -1.04,
+      -0.46,
+      -1.0,
       0.19
      ],
      "at": [
@@ -1055,8 +1119,8 @@
     },
     {
      "eye": [
-      -0.22,
-      -1.07,
+      -0.4,
+      -1.04,
       0.2
      ],
      "at": [
@@ -1115,6 +1179,26 @@
    ],
    "mirror": 0.6,
    "spp": 0.5
+  },
+  "reply": {
+   "path": [
+    {
+     "eye": [
+      0.1,
+      -0.4,
+      0.3
+     ],
+     "at": [
+      0.01,
+      -0.15,
+      0.008
+     ],
+     "fov": 17.5
+    }
+   ],
+   "ap": 3,
+   "keys": 1,
+   "spp": 0.5
   }
  },
  "shots": [
@@ -1158,8 +1242,8 @@
    "from": 8.6,
    "focus": "domain",
    "move": {
-    "in": 0.05,
-    "x": -0.06
+    "in": 0.08,
+    "x": -0.05
    }
   },
   {
@@ -1167,7 +1251,7 @@
    "from": 11.52,
    "focus": "rest",
    "move": {
-    "in": 0.06
+    "in": 0.1
    }
   },
   {
@@ -1199,9 +1283,22 @@
    ],
    "ease": "inout",
    "secs": [
-    0.3,
-    2.1
+    0.1,
+    1.26
    ]
+  },
+  {
+   "view": "reply",
+   "from": 21.88,
+   "focus": [
+    0.01,
+    -0.13,
+    0.01
+   ],
+   "move": {
+    "in": 0.05,
+    "x": 0.02
+   }
   },
   {
    "view": "offer",
@@ -1219,13 +1316,13 @@
    "at": -5,
    "kind": "text",
    "from": "me",
-   "text": "Sent the whole list."
+   "text": "Cold emails are out. Whole list."
   },
   {
    "at": -4,
    "kind": "text",
    "from": "me",
-   "text": "Nobody answers"
+   "text": "Nobody answers."
   },
   {
    "at": -1,
@@ -1266,9 +1363,7 @@
    "from": "them"
   },
   {
-   "at": {
-    "word": 54
-   },
+   "at": 21.98,
    "kind": "note",
    "title": "New reply",
    "text": "Hey, this is great timing.",

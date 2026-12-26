@@ -1,5 +1,5 @@
 """Film B's place for the voice-notes engine: the attic room of room.py, with every lamp in its light layer.
-Layers: lamp (desk), night (city), dawn (sky), sun, fairy (string of bulbs over the bed), rain (light of the lit drops), phone."""
+No cable: words lie next to the phone. Layers: lamp (desk), night (city), dawn (sky), sun, fairy (string of bulbs over the bed), rain (light of the lit drops), phone."""
 import pathlib, sys
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))

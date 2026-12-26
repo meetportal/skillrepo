@@ -168,7 +168,6 @@ def room(outside, phone=True, mark=lambda m: m):
     page = surf("page", color=(.80, .74, .62), rough=.85); box("book", (-.47, -.20, .009), (.15, .21, .018), surf("cover", color=(.05, .11, .13), rough=.5), (0, 0, .3), .003)
     box("page", (-.468, -.198, .012), (.144, .204, .017), page, (0, 0, .3), .001)
     tube("pencil", [(-.53, -.23, .025), (-.41, -.15, .025)], .0035, surf("pencil", color=(.75, .35, .05), rough=.4))
-    tube("cable", [(.012, -.225, .004), (.07, -.262, .004), (.20, -.21, .004), (.24, -.08, .004), (.23, .10, .004), (.34, .30, .004)], .0022, surf("cable", color=(.7, .68, .64), rough=.5))
     # bed at the back, seen in the reverse view and lying view
     bed = box("bed", (-.25, -2.65, -.42), (2.0, 1.75, .40), surf("matt", color=(.6, .56, .5), rough=.9), bevel=.08)
     box("head", (-.25, -3.60, .02), (2.1, .06, 1.1), beam, bevel=.02); box("rail", (-.25, -2.65, -.62), (2.1, 1.85, .14), beam, bevel=.02)
