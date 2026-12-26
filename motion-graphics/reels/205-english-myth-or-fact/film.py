@@ -329,7 +329,7 @@ def s_slam():
         unlit(st, ss(SLAM - .01, SLAM + .10, t)); k = ss(SLAM + .16, SLAM + .36, t)
         for g in st.pick("signt"): g.emit = tuple(GREEN * 1.5 * k); g.color = tuple(lerp((.2, .22, .2), GREEN * .5 + .05, k))
         cr.pose(t, duck=((SLAM, .35),), hop=((SLAM + .55, 3),))
-    cam = lambda t: dict(at=lerp((.25, -4.75, 1.02), (.12, -4.95, 1.12), ss(14.1, 15.2, t)) + shake(t, (SLAM, .085)), to=np.array((0, 0, 2.02)) + shake(t, (SLAM, .05)), fov=60, focus=4.3, aperture=.03, roll=1.2 * spring(t, SLAM, 4, 6), room=.42 + .58 * ss(SLAM - .01, SLAM + .14, t))
+    cam = lambda t: dict(at=lerp((.25, -4.75, 1.02), (.12, -4.95, 1.12), ss(14.1, 15.2, t)) + shake(t, (SLAM, .085)), to=np.array((0, 0, 2.02)) + shake(t, (SLAM, .05)), fov=60, focus=4.3, aperture=.03, roll=1.2 * spring(t, SLAM, 4, 6), probe=(0, -4.4, 1.3), room=.42 + .58 * ss(SLAM - .01, SLAM + .14, t))
     pts = [(x, -.3, 2.12) for x in np.linspace(-1.15, 1.15, 14)]
     def post(img, L, t): sparks(img, L, t, SLAM, pts, 230, 5.5, col=(9, 5.5, 2.0), life=.75, seed=11, spread=(1.3, 1, .6)); dust(img, L, t, SLAM, pts, 16, .28, 1.8, alpha=.26)
     return st, P, cam, lambda t: [dim(SUN, .18 + .72 * ss(SLAM - .01, SLAM + .14, t) + .25 * ss(SLAM + .3, SLAM + .8, t)), FILL, lamp((-3, 3.6, 4.5), (0, 0, 1.6), (.75, .88, 1), 60 * (1 - ss(SLAM, SLAM + .14, t)), 70), lamp((1.8, -4.5, 3.8), (0, 0, 1.9), GREEN, 34 * ss(SLAM + .16, SLAM + .4, t), 80)], post
@@ -469,7 +469,7 @@ def render(frames, w, h, passes, folder, shadow):
         if not fs: continue
         t0 = time.time(); st, pose, cam, lights, post = fn(); C = Camera(st, w, h, shadow)
         for f in fs:
-            t = f / FPS; img = C.shot(t, pose, cam, lights(t), {k: tuple(v_ * cam(t).get("room", 1) for v_ in v) for k, v in ROOM.items()}, haze=.0035, passes=passes); img = img.copy()
+            t = f / FPS; img = C.shot(t, pose, cam, lights(t), {k: tuple(v_ * cam(t).get("room", 1) for v_ in v) for k, v in ROOM.items()}, haze=.0035, passes=passes, probe=cam(t).get("probe", (0, -1.6, 2.2))); img = img.copy()
             if post: post(img, Lens(cam(t), w, h), t)
             p = f"{folder}/{f:04d}"; cv2.imwrite(p + "_.png", tone(img, 1.12, seed=f)[..., ::-1]); os.replace(p + "_.png", p + ".png")
         print(name, len(fs), "pictures", round((time.time() - t0) / len(fs), 2), "s each", flush=True); C.c.release()
