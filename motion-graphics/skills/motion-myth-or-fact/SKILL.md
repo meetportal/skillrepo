@@ -75,9 +75,9 @@ Times on four cores: check 15 s, twelve small stills 30 s, draft 6 min, film of 
 | `banner` | `text`, `size`, `pos`, `at`, `shred`, `until` |
 | `flood` | `at`, `count`, `pos`, `press`, `solids`, `faces`, `until` |
 | `press` | `text`, `at`, `pos`, `paint`, `block` [w, d, h], `until` or `lift` |
-| `trap` | `labels` two, `pos`, `open` [w, d], `at`, `pull`, `since`, `until`, `side`; look up from inside with a camera at z -5 and `"roll": 180` |
+| `trap` | `labels` two, `pos`, `open` [w, d], `at`, `pull`, `pull_g` (5 falls slowly enough to read), `since`, `until`, `side`; look up from inside with a camera at z -5 and `"roll": 180` |
 | `houses` | `paints`, `at`, `warm`, `warm_secs`, `until` |
-| `gate` | `pos` (its own place, x 40), `text`, `at`, `ride`, `riders`; behind it a wall of pigeonholes |
+| `gate` | `pos` (its own place, x 40), `text`, `at`, `ride`, `riders`, `hurry` {at, secs}; behind it a wall of pigeonholes |
 | `figures` | `cast` [{path [{at, pos, yaw, lean, scale, secs, hop}], label, tint, edge, wide, look, tremble, from, until}] |
 | `podium`, `confetti` | `pos size paint from until`; `at count tints` |
 

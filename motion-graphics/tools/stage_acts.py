@@ -786,7 +786,7 @@ class Trap(Act):
             f = v - sl
             vx = 2 * (edge - x0) / sl
             x = edge + (0 - edge) * ease(f / 0.35, "out") if abs(vx) > 0 else edge
-            B = (p + [x, 0, z0 - min(0.5 * 11 * f * f, 30)], 19 * sd * (1 - clamp(f * 4)), clamp(f / 0.35), 1)
+            B = (p + [x, 0, z0 - min(0.5 * self.s.get("pull_g", 11) * f * f, 30)], 19 * sd * (1 - clamp(f * 4)), clamp(f / 0.35), 1)
         return A, B
 
     def where(self, t, part=None):
@@ -1014,6 +1014,9 @@ class Gate(Act):
             K.put(l["face"], M)
             K.put(l["side"], M)
             K.glow(l["face"], np.array([3.6, 2.0, 0.6]) * lv)
+        h = self.s.get("hurry")                                     # {"at", "secs"}: after a cut the riders are that much further on
+        if h and t >= self.f.t(h["at"]):
+            t = t + h["secs"]
         for i in range(self.n):
             a = self.ph[i]
             y = -6.5 - i * 0.95 + self.s.get("speed", 6.2) * max(t - self.tr, 0) + 0.8 * (t - self.tr)

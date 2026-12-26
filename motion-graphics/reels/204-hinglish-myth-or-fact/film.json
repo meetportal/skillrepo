@@ -411,8 +411,8 @@
   {
    "act": "podium",
    "pos": [
-    1.45,
-    -2.2,
+    1.72,
+    -1.45,
     0
    ],
    "size": [
@@ -434,8 +434,8 @@
       {
        "at": 0,
        "pos": [
-        1.45,
-        -2.2,
+        1.72,
+        -1.45,
         0.46
        ],
        "yaw": 195
@@ -577,7 +577,8 @@
    },
    "since": 11.4,
    "until": 15.15,
-   "close": 15.2
+   "close": 15.2,
+   "pull_g": 5.0
   },
   {
    "act": "letters",
@@ -707,7 +708,11 @@
     "plus": -0.05
    },
    "ride": 20.4,
-   "size": 0.6
+   "size": 0.6,
+   "hurry": {
+    "at": 21.95,
+    "secs": 1.4
+   }
   },
   {
    "act": "letters",
@@ -775,7 +780,7 @@
    "act": "letters",
    "name": "address",
    "text": "mailinfra.co",
-   "size": 0.52,
+   "size": 0.48,
    "pos": [
     0,
     -2.2,
@@ -789,7 +794,7 @@
    },
    "step": 0.02,
    "font": "anton",
-   "width": 3.0,
+   "width": 2.62,
    "bevel": 0.028
   },
   {
@@ -1220,8 +1225,8 @@
     "alarm": 0,
     "eye": 1,
     "key": 0.1,
-    "top": 0.15,
-    "rim": 0.5,
+    "top": 0.55,
+    "rim": 0.7,
     "bulbs": 0.35,
     "back": 0.4,
     "rollers": 0,
@@ -1657,18 +1662,15 @@
     0
    ],
    "fov": 44,
-   "focus": [
-    -0.75,
-    -2,
-    -3.2
-   ],
-   "aperture": 0.03,
+   "focus": "trap.second",
+   "aperture": 0.014,
    "center": [
     -0.75,
     -2,
     -2.5
    ],
-   "roll": 180
+   "roll": 180,
+   "passes": 20
   },
   {
    "name": "sorry",
