@@ -141,7 +141,7 @@ class Film:
             self.add(f"bolt.{t}", (SHAFT, 0, Z[t] - 0.022))
         self.add("ram", (SHAFT, MID, 9.0), False)
         self.add("lift", (SHAFT, MID, 9.0), False)
-        self.add("needle", (0, -0.016, 0, 0, -160, 0))     # points to the lower left: empty
+        self.add("needle", (0, -0.016, 0, 0, -200, 0))     # points to the lower left: empty
         self.add("sign", (0, 0.10, Z["S"] + PITCH + 0.44))
         for sh in self.spec.get("shutters", []):
             self.add(f"shutter.{sh['tier']}", (0, -0.040, Z[sh["tier"]] + 0.004, 0, 0, 0, 1.0), False)
@@ -450,7 +450,7 @@ class Film:
         """the load gauge: to 0 empty, 0.64 where red begins, 1 the end"""
         t0, secs = self.when(e["at"]), e.get("secs", 0.5)
         a = self.i(t0)
-        now, to = self.x["needle"][a, 4], -160 + 220 * e["to"]
+        now, to = self.x["needle"][a, 4], -200 + 220 * e["to"]
         t = self.t[a:] - t0
         k = now + (to - now) * smooth(t / secs, e.get("ease", "out"))
         s = np.maximum(t - secs * 0.8, 0)

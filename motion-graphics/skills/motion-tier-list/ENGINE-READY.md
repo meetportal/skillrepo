@@ -27,3 +27,5 @@ See `SKILL.md`. Not tested by film A: `move` with long arcs over the machine, `l
 ## Notes after this file
 - **26 December, 11:10 UTC.** Labels (words printed on things) are now kept per film in `out/tier/<id>/prints`. Before that, two films rendered on one machine at the same time overwrote each other's words.
 - Measured with film 210: 507 rectangles at 12 s on average, 18 plates at 70 s, 139 traced frames at 21 s: about 2.4 h for 29 s of film. To get to 90 minutes: at most 80 traced frames, and nothing that moves over the whole picture for more than a second.
+- **After delivery of film 210:** the needle of the gauge stood 40 degrees too far (0.97 went past the red). The scale is right now: 0 where green begins, 0.64 where red begins, 1 the end. The delivered film 210 still shows the old position in the overload shot.
+- Film 210 took 4 h 40 from start to delivery on this machine, building the engine included; its render alone about 2.4 h, or 10 s a frame, above the 7 s aimed at. A next film with the advice above should need about 90 minutes.
