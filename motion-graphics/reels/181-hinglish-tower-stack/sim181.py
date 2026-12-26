@@ -152,6 +152,14 @@ def days(seed=3):
         t = .70+n*.125; i = T.add(f't{k}.{l}.{j}', (2, 1, 1), (at[0], at[1], at[2]+.06), q, c, wait=t); arr[f't{k}.{l}.{j}'] = t
         lower(T, i, at, q, t)
     return T.run(), arr
+def steps(times):
+    """thoda aaj, thoda zyada kal: one block, two blocks, three blocks. times: when the five that come lie down"""
+    R = random.Random(9); T = Take(max(times)+1.2, rest=.12); n = 0
+    for k, (x, c) in enumerate(TOW):
+        for l in range(k+1):
+            at, q = (x+R.uniform(-.07, .07)*(l > 0), -1.56+R.uniform(-.05, .05), l+.5), quat(R.uniform(-3, 3)); i = T.add(f't{k}.{l}.0', (2, 1, 1), at, q, c)
+            if k: lower(T, i, at, q, times[n], 9., .40, .12); n += 1
+    return T.run()
 def ease(a): a = min(1, max(0, a)); return a*a*(3-2*a)
 def hold(seed=5):
     R = random.Random(seed); T = Take(6.0, rest=.10, fric=.7)
@@ -183,7 +191,7 @@ WID = {'FREE': 2.75, 'MEIN': 2.95, 'START': 3.05, 'KARO': 2.65, 'PAISE': 3.35, '
 def offer(times, seed=1):
     """times: real seconds at which each word touches its terrace"""
     R = random.Random(seed); T = Take(max(times)+2.6, rest=.14, fric=.6); z = [0]; base = .95
-    T.add('site', (5.75, .95, base), (0, -2.0, base/2), quat(.3), 'pnk', text='mailinfra.co'); lev = base; n = 0; tops = []
+    T.add('site', (5.75, .95, base), (0, -2.0, base/2), quat(.3), 'pnk', text='mailinfra.co'); lower(T, 0, (0, -2.0, base/2), quat(.3), 1.07, 8., .34, .3); lev = base; n = 0; tops = []
     for r in range(len(ROWS)-1, -1, -1): tops.append((r, lev)); lev += ROWS[r][1]
     T.add('foot', (6.0, 7, .2), (0, 2.05, -3), col='wood')                       # unused, keeps the list readable
     for r, zb in tops:
@@ -214,6 +222,7 @@ if __name__ == '__main__':
         r.sort(key=lambda q: q[0])
         q = r[0]; out = fall(q[1]); save('fall_best', folder, out[:3], seed=q[1], word=q[2], az=q[3], hit=q[4], side=q[6])
     if take == 'days': r, arr = days(); save('days', folder, r, arrive=arr)
+    if take == 'steps': save('steps', folder, steps(json.loads(sys.argv[3])))
     if take == 'hold': r = hold(); save('hold', folder, r)
     if take == 'build':
         with Pool(4) as P: r = sorted(P.imap_unordered(judge_build, range(n)))

@@ -1,7 +1,7 @@
 """Deepest overlap of any two blocks (and with the floor) in each saved take, in u. /opt/pb/bin/python overlap181.py <cache>"""
 import sys, json, numpy as np, pybullet as p, itertools
 sys.argv, C = [sys.argv[0], 'x', 'x'], sys.argv[1]; import sim181 as s
-for n in ('fall', 'days', 'hold', 'build', 'offer'):
+for n in ('fall', 'days', 'steps', 'hold', 'build', 'offer'):
     x = np.load(f'{C}/{n}.npz')['x']; M = json.load(open(f'{C}/{n}.json'))['meta']; T = s.Take(.1); rest = []
     for m in M: T.add(m['id'], m['size'], (0, 0, 50), shape=m['shape'])
     w = []

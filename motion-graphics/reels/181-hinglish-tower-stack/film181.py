@@ -19,7 +19,7 @@ class Take_:
         for f in range(1, len(q)): q[f] *= np.where((q[f]*q[f-1]).sum(-1, keepdims=True) < 0, -1, 1)
     def at(s, t):
         k = min(max(t*s.fps, 0), len(s.x)-1.001); a = int(k); r = k-a; v = s.x[a]*(1-r)+s.x[a+1]*r; v[:, 3:] /= np.linalg.norm(v[:, 3:], axis=1, keepdims=True); return v
-T = {n: Take_(n) for n in ('fall', 'days', 'hold', 'build', 'offer')}
+T = {n: Take_(n) for n in ('fall', 'days', 'steps', 'hold', 'build', 'offer')}
 sm = lambda a: (lambda a: a*a*(3-2*a))(min(1, max(0, a)))
 def curve(keys, t):
     """monotone cubic through (film second, value): the clock never jerks and never runs back by itself"""
@@ -96,9 +96,9 @@ for tn, tk in T.items():
         if m['id'] == 'foot': continue
         col = COLOURS.get((tn, m['id']), m['col']); o = B.block(m, PRINTS(tn, i, m), seed=sum(map(ord, m['id'])) % 97, col=col, wear=.9); o.rotation_mode = 'QUATERNION'; OBJ[(tn, i)] = o
 ALT = {}                                                      # close to the plank the day words would be cut by the frame: there those bricks carry an envelope
-for i, m in enumerate(T['hold'].meta):
+for tn, i, m in [(tn, i, m) for tn in ('hold', 'days') for i, m in enumerate(T[tn].meta)]:
     if m['id'] in ('t0.0.0', 't1.0.0', 't2.0.0'):
-        o = B.block({**m, 'id': 'alt'+m['id']}, [(B.print_mark('mail'), 1, -1, 0, .95, .95, B.INK if m['col'] == 'yel' else B.CREAM)], seed=sum(map(ord, m['id'])) % 97, wear=.9); o.rotation_mode = 'QUATERNION'; ALT[i] = o
+        o = B.block({**m, 'id': 'alt'+tn+m['id']}, [(B.print_mark('mail'), 1, -1, 0, .95, .95, B.INK if m['col'] == 'yel' else B.CREAM)], seed=sum(map(ord, m['id'])) % 97, wear=.9); o.rotation_mode = 'QUATERNION'; ALT[tn, i] = o
 main = B.block(dict(id='MAIN', size=(3.3, 1.5, 1.9), shape='box', col='crm'), [(B.print_text('MAIN|DOMAIN', 3.1, 1.7), 1, -1, 0, 3.1, 1.7, B.COL['blu'])], seed=77); main.location = Vector(MAIN_AT)*U; main.rotation_euler.z = math.radians(MAIN_TURN)
 mails = [B.block(dict(id=f'MAILB{k}', size=(1, 1, 1), shape='box', col=c_), [(B.print_mark('mail'), 1, -1, 0, .95, .95, B.INK if c_ == 'yel' else B.CREAM)], seed=78+k) for k, c_ in enumerate(('yel', 'tur', 'pnk'))]
 for o in mails: o.rotation_mode = 'QUATERNION'
@@ -136,7 +136,7 @@ def render(f):
     t = f/FPS; s = shot(t+.0005); lo, hi = max(s['a'], t-.16/FPS), min(s['b']-1e-4, t+.16/FPS); pa, pb = pose_all(s, lo), pose_all(s, hi)
     for o in ALT.values(): o.hide_render = True
     for (tn, i), o in OBJ.items():
-        if s.get('plain') and tn == 'hold' and i in ALT: o.hide_render = True; o = ALT[i]
+        if s.get('plain') and (tn, i) in ALT: o.hide_render = True; o = ALT[tn, i]
         id_ = T[tn].meta[i]['id']; ii = i
         if s.get('over') and id_ == 'BIG' and tn == 'hold': ii = T['fall'].i['BIG']; on = True             # hanging: the bell whose print faces us
         else: on = tn == s['take'] and id_ not in s.get('hide', ()) and pa[i, 2] < 60 and not (s.get('over') and id_ == 'BIG')
