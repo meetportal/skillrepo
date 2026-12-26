@@ -51,7 +51,9 @@ def fill(im, ok):
     """pixels no plate has seen take the colour of what is seen next to them"""
     if ok.all():
         return im
-    a, w = [im * ok[..., None]], [ok.astype(np.float32)]
+    # a lamp or tube beside the hole gives nothing: what was hidden is the wall, not a second lamp
+    w0 = ok * np.where(im.max(-1) > 1.6, 1e-3, 1.0).astype(np.float32)
+    a, w = [im * w0[..., None]], [w0]
     while min(w[-1].shape) > 8 and len(w) < 8:
         a.append(cv2.resize(a[-1], (a[-1].shape[1] // 2, a[-1].shape[0] // 2), interpolation=cv2.INTER_AREA))
         w.append(cv2.resize(w[-1], (w[-1].shape[1] // 2, w[-1].shape[0] // 2), interpolation=cv2.INTER_AREA))
@@ -59,7 +61,7 @@ def fill(im, ok):
     for x, y in zip(a[-2::-1], w[-2::-1]):
         up = cv2.resize(cur, (x.shape[1], x.shape[0]), interpolation=cv2.INTER_LINEAR)
         cur = x + up * (1 - np.minimum(y, 1))[..., None]
-    return cur
+    return np.where(ok[..., None], im, cur)
 
 
 class Developer:
@@ -215,7 +217,7 @@ class Developer:
         ok = tot > 1e-9
         im = out / np.maximum(tot, 1e-12)[..., None]
         coat = coat / np.maximum(tot, 1e-12)
-        im = fill(im, ok)
+        im = fill(im, ok).astype(np.float32)
         lamps = vc.lamps_at(spec, t, ["sky", "bulbs", "street"])
         self.paint_screens(im, Z, cam, src[0][0], t)
         self.paint_cars(im, Z, cam, t)
