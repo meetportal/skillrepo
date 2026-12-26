@@ -78,5 +78,5 @@ def limit(m, th): q = maximum_filter1d(np.abs(m).max(1), w * 2 + 1); return m * 
 gain = 1.; import subprocess, re
 out = f"{ROOT}/out/verdict/205/mix.wav"
 for _ in range(4):
-    x = limit(m * gain, .84); sf.write(out, x, SR, subtype="PCM_24"); q = subprocess.run(["ffmpeg", "-nostats", "-i", out, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+    x = limit(m * gain, .79); sf.write(out, x, SR, subtype="PCM_24"); q = subprocess.run(["ffmpeg", "-nostats", "-i", out, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
     I = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", q)[-1]); P = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", q)[-1]); print("loudness", I, "peak", P); gain *= 10 ** ((-14 - I) / 20)

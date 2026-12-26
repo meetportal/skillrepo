@@ -362,7 +362,7 @@ def s_separate():
         q = out3(16.98, 17.55, t)
         for i in range(3): n = st.by[f"blk{i}"]; n.loc[:] = ((i - 1) * (1.0 + .24 * q), (-.12 if i == 1 else .10) * q + .35, 0); n.rot[2] = (i - 1) * -.05 * q + .02 * spring(t, 17.35 + i * .05, 3, 6)
         cr.pose(t, hop=((17.45, .8),), look=lambda t: (0, -.2))
-    cam = lambda t: dict(at=lerp((-1.2, -5.2, 4.9), (.10, -5.3, 5.1), ss(16.6, 18.5, t)) + hand(t, .008), to=(0, -1.55, .30), fov=57, focus=6.1, aperture=.03)
+    cam = lambda t: dict(at=lerp((-.60, -5.45, 5.15), (.20, -5.4, 5.2), ss(16.6, 18.5, t)) + hand(t, .008), to=(0, -1.55, .30), fov=57, focus=6.1, aperture=.03)
     return st, P, cam, lambda t: [dim(SUN, 1.2), FILL], lambda img, L, t: dust(img, L, t, 17.0, [(-.5, -.2, .05), (.5, -.2, .05)], 8, .2, .8, alpha=.18)
 
 
@@ -426,10 +426,10 @@ def s_brand():
 STAMP = [(24.40, 0), (25.30, 1), (27.02, 2)]
 def s_offer():
     """The press now prints: three strokes, three lines, hot and then cooling, and everybody comes to look."""
-    M = base(); st_mat = mat("ink", (1, 1, 1)); rows = [(("START FREE", 2.62, .66, 1.18),), (("MAILINFRA.CO", 2.62, .54, .42),), (("ONLY PAY", 1.75, .43, -.22), ("WHEN IT WORKS", 2.5, .43, -.80))]
+    M = base(); st_mat = mat("ink", (1, 1, 1)); rows = [(("START FREE", 2.48, .64, 1.17),), (("MAILINFRA.CO", 2.62, .54, .42),), (("ONLY PAY", 1.75, .43, -.22), ("WHEN IT WORKS", 2.5, .43, -.80))]
     box("tbl", (0, .35, .40), (3.5, 3.3, .8), M["enamel"], .05); box("sht", (0, .42, .83), (3.0, 2.95, .06), M["black"], .012)
-    for sx in (-1.38, 1.38):
-        for y in (-.93, 1.77): cyl("bolt", (sx, y, .87), .05, .05, M["chrome"], seg=6)
+    for sx in (-1.42, 1.42):
+        for y in (-.98, 1.82): cyl("bolt", (sx, y, .87), .05, .05, M["chrome"], seg=6)
     T = []
     for k, rr in enumerate(rows):
         for s, w, h, y in rr: T.append((k, text(f"ln{k}", s, w, h, .05, st_mat, loc=(0, y, .872), rot=(0, 0, 0), bevel=.010)))
@@ -449,7 +449,7 @@ def s_offer():
     near = lambda t: dict(at=lerp((-1.75, -3.0, 2.95), (-1.2, -3.15, 3.1), ss(24.0, 25.1, t)) + hand(t, .008) + shake(t, (24.40, .04)), to=(-.04, 1.30, .92), fov=61, focus=5.2, aperture=.035)
     cam = lambda t: near(t) if t < 25.05 else dict(at=lerp((.45, -3.0, 5.75), (-.15, -2.75, 5.95), ss(24.1, 28.6, t)) + hand(t, .008) + shake(t, *[(h, .035) for h, _ in STAMP]), to=lerp((0, .10, .8), (0, .12, .8), ss(24.1, 28, t)), fov=53, focus=5.75, aperture=.03, roll=lerp(1.2, -.6, ss(24.1, 28.6, t)))
     def post(img, L, t):
-        for h, k in STAMP: pts = [(s * 1.48, yc[k] + d, .9) for s in (-1, 1) for d in (-.3, 0, .3)] + [(x, yc[k] - .6, .9) for x in np.linspace(-1.2, 1.2, 7)]; sparks(img, L, t, h, pts, 90, 3.2, seed=k + 20, spread=(1, 1, .3), up=1); dust(img, L, t, h + .06, [(x, yc[k], .95) for x in np.linspace(-1.2, 1.2, 9)], 14, .20, .5, alpha=.20, seed=k, col=(.8, .74, .66), life=1.7, rise=.5)
+        for h, k in STAMP: q = np.random.default_rng(k + 3); hy = .62 if k == 2 else .37; pts = [(s * 1.48, yc[k] + q.uniform(-hy, hy), .9) for s in (-1, 1) for _ in range(24)] + [(q.uniform(-1.45, 1.45), yc[k] - hy, .9) for _ in range(70)]; sparks(img, L, t, h, pts, 90, 3.2, seed=k + 20, spread=(1, 1, .3), up=1); dust(img, L, t, h + .06, [(q.uniform(-1.3, 1.3), yc[k] + q.uniform(-.3, .3), .95) for _ in range(14)], 14, .20, .5, alpha=.20, seed=k, col=(.8, .74, .66), life=1.7, rise=.5)
     return st, P, cam, lambda t: [dim(SUN, 1.05), FILL], post
 
 
