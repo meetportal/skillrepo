@@ -346,6 +346,10 @@ class Stage:
             ys, xs = np.nonzero(c > 0.02)
             pad = 6
             bx = [max(xs.min() - pad, 0), max(ys.min() - pad, 0), min(xs.max() + pad, w), min(ys.max() + pad, h)]
+            for i, m in ((0, w), (1, h)):                         # the denoiser wants at least a few dozen pixels
+                if bx[i + 2] - bx[i] < 64:
+                    bx[i] = max(min(bx[i], m - 64), 0)
+                    bx[i + 2] = min(max(bx[i + 2], bx[i] + 64), m)
             s = self.scene
             old = (s.render.use_border, s.render.border_min_x, s.render.border_max_x, s.render.border_min_y, s.render.border_max_y)
             ox, oy = (r["border"][0] * self.scale, r["border"][1] * self.scale) if r["border"] else (0, 0)

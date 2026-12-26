@@ -1,5 +1,5 @@
 {
- "duration": 28.9, "vo_at": 0.3, "rev": 4, "place": "diner",
+ "duration": 28.9, "vo_at": 0.3, "rev": 5, "place": "diner",
  "machines": [
   {"plate": " ", "slots": 1, "plate_style": {"enamel": "#8f1d14"}, "colors": {"shell": [0.012, 0.022, 0.050], "face": [0.012, 0.022, 0.050], "ball": [0.62, 0.05, 0.02]}},
   {"plate": " ", "slots": 5, "warm": "A FEW A DAY", "trim": "brass", "colors": {"trim": "brass", "shell": [0.72, 0.60, 0.40], "face": [0.72, 0.33, 0.03], "ball": [0.03, 0.30, 0.22]}, "plate_style": {"enamel": "#1b5f52"}}
@@ -51,7 +51,7 @@
   {"part": "lever", "at": {"word": 18, "plus": 0.24}, "secs": 0.55, "to": {"rx": 0}, "ease": "settle"}
  ],
  "coins": [
-  {"name": "last", "kind": "own", "what": "drop", "at": 0, "secs": 2.1, "from_n": 59, "first": 0.36, "gaps": [0.42, 0.5], "sway": 0.004},
+  {"name": "last", "kind": "own", "what": "drop", "at": 0, "secs": 2.1, "from_n": 59, "first": 0.36, "gaps": [0.42, 0.5], "sway": 0.004, "shutter": 0.3},
   {"name": "fifty", "kind": "own", "what": "tower", "at": 2.1, "secs": 0.1, "n": 62},
   {"name": "allin", "kind": "own", "what": "drop", "at": 3.7, "secs": 2.6, "from_n": 62, "first": 0.3, "gaps": [0.18, 0.15, 0.13, 0.11, 0.1, 0.09, 0.08, 0.08, 0.08, 0.08, 0.08, 0.09, 0.1, 0.12, 0.15, 0.19, 0.24], "sway": 0.008},
   {"name": "fall", "kind": "own", "what": "fall", "at": 9.5, "secs": 1.5, "clock": [[0, 0.10], [0.45, 0.37], [1.4, 0.86]], "shutter": 0.16},

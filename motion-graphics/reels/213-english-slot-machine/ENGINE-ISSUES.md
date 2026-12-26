@@ -4,3 +4,5 @@
 2. A plate's name does not contain the machine (colours, plate words) or `place.py`: after a change the old plates are used silently. Please add both to `request()`, or say in the docs that `rev` must be raised.
 3. A coin entry is only found when its `at` is not later than the first frame of the shot after rounding to frames. `at` and `from` of 12.45 differ (12.45 and 12.467). Round `at` the same way.
 4. Wishes: `"buttons": false` for a free deck; coins of `kind: "own"` from a film's own npz (works today because an existing file with the same key is kept); a token mesh of the film; a quality between draft and good (added here as `mid`).
+5. `bake()`: when only a sliver of drum stands at the edge of the picture, the black-drum crop is a few pixels wide and OIDN stops with "Image too small". Fixed here: the crop is at least 64 x 64.
+6. A coin entry may bring `"shutter"` (added here): slow motion with the normal shutter smears a falling stack into one shape.
