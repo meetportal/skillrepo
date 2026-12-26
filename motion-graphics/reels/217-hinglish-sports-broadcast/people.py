@@ -31,7 +31,11 @@ def person(name, at, turn=0, pose=None, look=0, tall=.5, size=1.0, hop=None):
         q = np.concatenate(P.pose(pose(t))); q = q * size @ R.T + at
         if hop: q[:, 2] += hop(t)
         return q
-    a = Actor.of(P.to_blender(P.pose(pose(0.0))), v); a.person = P; a.R, a.at, a.size = R, at, size
+    ob = P.to_blender(P.pose(pose(0.0)))
+    for m in ob.data.materials:
+        b = m.node_tree.nodes.get("Principled BSDF")
+        if b: b.inputs["Subsurface Weight"].default_value = 0
+    a = Actor.of(ob, v); a.person = P; a.R, a.at, a.size = R, at, size
     def hand(t, side):
         """middle of the fist in the scene"""
         _, X = P.solve(pose(t)); b = X[f"finger3-1.{side}"] if f"finger3-1.{side}" in X else X[f"wrist.{side}"]; return np.array([b[0], -b[2], b[1]]) * .1 * size @ R.T + at

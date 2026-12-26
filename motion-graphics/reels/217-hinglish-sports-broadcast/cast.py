@@ -221,7 +221,7 @@ class Cast:
         """Row one: four big lanterns. Row two and three: paper banners. The pay line takes the place of the first two."""
         A = []; Y = 10.0
         def rise(t, on, d=.42): u = np.clip((t - on) / d, 0, 1); v = 1 - (1 - u) ** 3; return v + .07 * math.sin(u * math.pi * 2) * (1 - u)
-        gone = lambda t: ease(t, 25.12, 25.46, 2)
+        gone = lambda t: ease(t, 25.62, 25.95, 2)
         rope = lambda t, z, x: np.array([x, Y, z - .10 * (1 - (x / 3.6) ** 2) + .02 * math.sin(2 * t + x)])
         ZR, ZB, ZU = 5.62, 3.90, 2.86
         for i, c in enumerate("FREE"):
@@ -229,11 +229,11 @@ class Cast:
             def pl(t, x=x, on=on, i=i): r = rise(t, on); g = gone(t); return rope(t, ZR, x) + [0, 0, -7.5 * (1 - r) + 8.5 * g], (.04 * math.sin(2.6 * t + i), .05 * math.sin(2.1 * t + i * .9) + .10 * (1 - r), .04 * math.sin(1.5 * t + i))
             A.append(s.lantern(f"L{i}", pl, 1.10, 1.32, .8, f"lan_{i}_{c}", 1.5, g=14))
         A.append(string("ropeA", lambda t: np.array([rope(t, ZR + .0, x) for x in np.linspace(-4, 4, 40)]) + [0, 0, 8.5 * gone(t) + 9 * (1 - rise(t, 23.9))], .012, s.thread("h", (1, .7, .3), .8), 40))
-        def pb(t): r = rise(t, 24.42); return rope(t, ZB, 0) + [6.5 * gone(t), 0, -6.5 * (1 - r)], (.06 * math.sin(1.9 * t), 0, .03 * math.sin(1.2 * t))
+        def pb(t): r = rise(t, 24.22); return rope(t, ZB, 0) + [6.5 * gone(t), 0, -6.5 * (1 - r)], (.06 * math.sin(1.9 * t), 0, .03 * math.sin(1.2 * t))
         A += s.banner("b1", "ban_start", pb, 4.75, .95, 1.1)
-        def pu(t): r = rise(t, 24.72); return rope(t, ZU, 0) + [0, .0, -6 * (1 - r)], (.05 * math.sin(1.7 * t + 1), 0, .03 * math.sin(1.1 * t + 2))
+        def pu(t): r = rise(t, 24.50); return rope(t, ZU, 0) + [0, .0, -6 * (1 - r)], (.05 * math.sin(1.7 * t + 1), 0, .03 * math.sin(1.1 * t + 2))
         A += s.banner("b2", "ban_url", pu, 4.75, 1.19, 1.2)
-        def p1(t): r = rise(t, 25.36); return rope(t, 5.45, 0) + [0, 0, 6.5 * (1 - r)], (.05 * math.sin(1.8 * t), 0, .03 * math.sin(1.3 * t))
+        def p1(t): r = rise(t, 25.70); return rope(t, 5.45, 0) + [0, 0, 6.5 * (1 - r)], (.05 * math.sin(1.8 * t), 0, .03 * math.sin(1.3 * t))
         def p2(t): r = rise(t, 26.34); return rope(t, 4.12, 0) + [-6.5 * (1 - r), 0, 0], (.05 * math.sin(1.6 * t + 2), 0, .03 * math.sin(1.5 * t + 1))
         A += s.banner("b3", "ban_pay1", p1, 4.4, 1.22, 1.1); A += s.banner("b4", "ban_pay2", p2, 4.75, 1.08, 1.1)
         for q, x in ((0, -2.9), (1, 2.9)): A.append(string(f"side{q}", lambda t, x=x: sag([x * 1.02, Y + .15, -5], [x * .98, Y + .15, 12], 0), .010, s.thread("h", (1, .7, .3), .8)))

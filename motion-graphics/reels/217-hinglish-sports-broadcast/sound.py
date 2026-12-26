@@ -24,7 +24,7 @@ a(19.16, "pen", secs=.55, gain=5, pan=.1); a(19.0, "hush", secs=.9, gain=-6, siz
 a(19.80, "flutter", secs=.8, gain=8, speed=1.2); a(20.36, "low", gain=-5, size=.6); a(20.30, "lift", secs=2.0, gain=5); a(20.40, "cheer", secs=4.2, size=1.1, gain=3, near=-5)
 a(21.7, "flutter", secs=.9, gain=4)
 for i in range(4): a(24.0 + i * .055 + .30, "click", gain=-9, size=.25, speed=.7, pan=-.5 + .33 * i)
-a(24.42, "flutter", secs=.6, gain=5, pan=-.2); a(24.72, "flutter", secs=.6, gain=5, pan=.2); a(25.2, "flutter", secs=.7, gain=5); a(26.3, "flutter", secs=.6, gain=5, pan=-.5)
+a(24.22, "flutter", secs=.6, gain=5, pan=-.2); a(24.50, "flutter", secs=.6, gain=5, pan=.2); a(25.66, "flutter", secs=.7, gain=5); a(26.3, "flutter", secs=.6, gain=5, pan=-.5)
 a(24.0, "lift", secs=1.8, gain=1); a(27.2, "cheer", secs=1.6, size=.8, gain=0); a(24.5, "murmur", secs=4.3, gain=-4)
 o = ROOT / "out/cast" / ID; o.mkdir(parents=True, exist_ok=True); json.dump({"duration": DUR, "vo_at": 0.0, "clear": 11, "events": sorted(E, key=lambda e: e["t"])}, open(o / "events.json", "w"), indent=1)
 if __name__ == "__main__": subprocess.run([sys.executable, str(ROOT / "tools/cast_sound.py"), ID, "--spec"], check=True)
