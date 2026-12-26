@@ -100,6 +100,8 @@ def main(i):
                 bad.append(f'"{g["word"]}" letters are only {px:.0f} px high')
     (F.dir / "shots.json").write_text(json.dumps([{"id": f"{k}-{re.sub('[^a-z]+', '-', s.get('what', '').lower())}", "from": s["f0"], "to": s["f1"], "what": s.get("what", "")} for k, s in enumerate(F.shots)], indent=1))
     print("\nwords on screen, check the spelling:", ", ".join(sorted(k for k in seen if len(k) > 1)))
+    if F.n < 400:       # a test scene is not measured like a film
+        bad = [b for b in bad if not re.search("the film is|fewer than|only . different|a quarter", b)]
     print("\nproblems:\n  - " + "\n  - ".join(bad) if bad else "\nno problems")
 
 

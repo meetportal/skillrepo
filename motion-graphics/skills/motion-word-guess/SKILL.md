@@ -62,6 +62,8 @@ tools/word.sh film 300-english-my-guess    # goes on where it stopped; REDO=1 wi
 tools/word.sh finish 300-english-my-guess my-name
 ```
 
+`sheet <id> 0-240:12,300 8` takes frames from-to:step and the number of columns; it writes over `sheet.jpg`. `sound <id>` makes the sound alone. `check` only judges length, shots and framings from 400 frames on; words half gone such as TRUS are tiles on their way.
+
 Order: voice, place, sheet, `check` until only choices are left, stills of every shot, a stranger as critic, dense sheet of every fast moment (`sheet <id> 600-648:3 12`), film. In a remote session run `film` detached and wait in the same turn. After a change delete or redo the frames it touches: frames that exist are kept.
 
 Times on four cores: set 2 to 6 s; small frame 0.3 to 0.6 s; final frame 5 to 8 s at 5 samples, a film of 28 s under two hours. More than 5 samples is hardly visible after noise removal.
@@ -82,6 +84,8 @@ Times on four cores: set 2 to 6 s; small frame 0.3 to 0.6 s; final frame 5 to 8 
 A time is seconds, or `{"word": i}`, with `"end": true` and `"plus": s`.
 
 **guesses**: `land`, `turn`, `leave` are the moments of the first tile, `spread` (0.4), `turn_spread` (0.36), `leave_spread` (0.16) carry them over the word; `late` `{"4": 0.5}` lets one tile come late; `spins` adds full turns before the verdict; `set` stands there from the start; `until` hides a word behind a cut; `rattle` shivers. `marks` is `no`, `yes`, `near`, `blank` for all or a list; without it the engine judges honestly against the board's `answer` (then `near` appears: usually say `no`). A right letter that stays keeps its slot, the next guess brings only the others.
+
+**sky** `[[above], [below]]` is the light from where nothing stands, **ambient** the last bounce; keep both near 0.01 indoors.
 
 **light**: every lamp starts at 1, so set those of later moments to 0 at 0. `"how": "fail"` lets one die in two gasps.
 
@@ -112,8 +116,21 @@ def act(A, t):
 ```
 
 - Shapes on `S` (fixed) or on `S.mover(name)`: `box cyl ball lathe tube outline sheet text model raw`. `A.move(name, function of time, tint=, glow=)` has motion blur, `A.put(name, pose)` stands still; what is not shown is not there; one mover may be shown hundreds of times.
-- Materials: large areas need a Poly Haven `scan` or `wear`, never a plain colour. `picture=` for own images (paper, dials), `trans` for paper, `kind` `glass` or `lamp`, `tint="base"` or `"glow"` to colour from the pose.
-- Lamps: `S.light` with `to` is a panel, without it a ball; `A.lamp(...)` for one frame. A lamp gives light but is no object: build the bulb. `seen=0` keeps it out of mirrors. One lamp may have `haze=True`; its beam shows when a shot has `fog`.
+
+```text
+box(at, size, mat, r=0.004)                     cyl(at, radius, length, mat, axis="z")      ball(at, radius, mat)
+lathe([(radius, height), ...], mat, at, axis)   tube(points, radius, mat)                   raw(V, F, N, UV, mat)   own triangles, N per corner
+outline([[(x, z), ...], hole, ...], depth, mat, bevel, at)                                  sheet(at, (w, h), mat, face="-y")
+text(word, at, cap_height, mat, depth=0.006, font="barlow-condensed-700", align="center", width=limit, face="-y")
+model("poly_haven_name", at, rot, scale)        every shape also takes m=4x4
+mat(name, base, rough, metal, scan=, scale=, colour=, bump=, wear=, wear_size=, turn=, picture=, trans=, glow=, tint=, kind=, shadow=)
+light(name, at, to, (w, h), watts, colour, radius=, cone=0..0.95, seen=1, reach=0, haze=False)
+```
+
+- Names: any material or model of polyhaven.com is fetched on first use; own fonts with `python tools/word_setup.py font:<fontsource name>:<weight>`, already there: `barlow-condensed` 600 700, `barlow-semi-condensed` 600, `league-gothic` 400, `oswald` 600, `jost` 600, `caveat` 700.
+- A sign that turns about its middle needs an opening of its full height behind it (half its height deep) and free space in front. Tiles fall behind it: close gaps above the slots or let them be seen on purpose.
+- Materials: large areas need a Poly Haven `scan` or `wear`, never a plain colour. `picture=` for own images (paper, dials), `trans` for paper, `kind` `glass` or `lamp`, `tint="base"` or `"glow"` takes colour or light from `A.move(..., tint=, glow=(r, g, b))`; a bulb is `kind="lamp", tint="glow"` and a pose glow of 5 to 15.
+- Lamps: `S.light` with `to` is a panel, without it a ball; `A.lamp(...)` for one frame. A lamp gives light but is no object: build the bulb. `seen=0` keeps it out of mirrors. One lamp may have `haze=True`; its beam shows when a shot has `fog` (0.05 a hint, 0.3 thick).
 - `Board(..., pit={"walls": [...], "old": 13, "room": (x0, x1, y0, y1, z0, z1)})` makes leaving tiles tumble for real; walls are for the physics only, build the visible ones too, and leave a shaft at least 0.3 m deep behind signs that turn. `pose=` leans or moves a whole board, `traps=False` leaves out floors and bolts, `tile=`, `gap=`, `cols=`, `rows=`, `drop=` change it. `word_board.materials(S, front, ink, back_ink)` restyles the tiles.
 - Fill the frame with a place that belongs to the story, with depth in front and behind, and at least one thing in it that can answer.
 

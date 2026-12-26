@@ -327,7 +327,7 @@ class Scene:
         """scan = a Poly Haven material (colour=False keeps only its gloss and bumps); picture = own image over the uv;
         tint = "base" takes the colour from the pose, "glow" the light; kind = std | glass | lamp"""
         f = np.zeros(32, np.float32); f[0:3] = base; f[3] = rough; f[4] = metal; f[5] = f0; f[6] = {"std": 0, "glass": 1, "lamp": 2}[kind]
-        f[7] = {None: 0, "base": 1, "glow": 2, "mul": 3}[tint]; f[8:11] = glow if glow is not None else 0; f[11:14] = -1; f[14] = scale; f[15] = bump; f[17] = wear; f[18] = wear_size
+        f[7] = {None: 0, "base": 1, "glow": 2, "mul": 3}[tint]; f[8:11] = glow if glow is not None else (1, 1, 1) if tint == "glow" else 0; f[11:14] = -1; f[14] = scale; f[15] = bump; f[17] = wear; f[18] = wear_size
         f[20] = 0 if shadow and kind == "std" else 1; f[21] = trans; f[25] = turn
         if scan:
             import word_setup

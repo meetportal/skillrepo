@@ -22,7 +22,7 @@ def build(S):
         S.box(((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), (x1 - x0, y1 - y0, z1 - z0), mat, r)
     for s in (-1, 1):
         bar(*sorted((s * HW, s * (HW + 0.09))), 0.0, 2.3, "oak", FRONT - 0.02)
-    bar(-HW, HW, 1.58, 2.3, "oak", FRONT, FRONT + 0.03); bar(-HW, HW, 1.26, 1.312, "brass", FRONT, -0.05); bar(-HW, HW, 0.80, 1.26, "oak", FRONT, FRONT + 0.03)
+    bar(-HW, HW, 1.58, 1.634, "oak", FRONT, FRONT + 0.03); bar(-HW, HW, 1.886, 2.3, "oak", FRONT, FRONT + 0.03); bar(-HW, HW, 1.26, 1.312, "brass", FRONT, -0.05); bar(-HW, HW, 0.80, 1.26, "oak", FRONT, FRONT + 0.03)
     bar(-HW, HW, 0.0, 0.52, "oak", FRONT - 0.02, FRONT); bar(-HW, HW, 0, 2.3, "dark", BACK, BACK + 0.02, 0); S.box((0, 0.1, 0.36), (2 * HW, 0.6, 0.08), "dark", 0.003, m=wc.about((0, 0.1, 0.36), R("x", -6)))
     for k in range(6):
         x = (k - 2.5) * (B.tile[0] + B.gap); bar(x - 0.005, x + 0.005, 1.30, 1.59, "brass", FRONT - 0.004, 0.11, 0.003)
