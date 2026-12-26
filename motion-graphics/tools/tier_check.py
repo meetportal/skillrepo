@@ -17,7 +17,7 @@ WALK = {"crush": 1, "plate": .7, "land_metal": .8}
 def texts(film):
     m = film.spec.get("machine", {})
     out = [("sign", s) for s in m.get("sign", [])] + [("tag", m.get("tag", "")), ("dial", m.get("dial", {}).get("text", ""))]
-    out += [(f"shutter {s['tier']}", s["text"]) for s in film.spec.get("shutters", [])]
+    out += [(f"shutter {s['tier']}", s.get("text", "")) for s in film.spec.get("shutters", [])]
     for n, it in film.items.items():
         for k in ("text", "small"):
             t = it.get(k)
@@ -59,7 +59,7 @@ def words_seen(film, s, f):
         add(n, it["text"], key, (p[0], p[1] - d / 2, p[2] + (hh / 2 if it["kind"] == "mailbox" else h / 2)), w, hh)
     for sh in film.spec.get("shutters", []):
         n = f"shutter.{sh['tier']}"
-        if film.visible(n, t) and film.pose(n, t)[6] < 0.1:
+        if sh.get("text") and film.visible(n, t) and film.pose(n, t)[6] < 0.1:
             add(n, sh["text"], f"shutter-{sh['tier']}", (0, -0.05, tc.Z[sh["tier"]] + tc.PITCH / 2 - 0.04), 1.525, tc.PITCH - 0.088)
     return out
 

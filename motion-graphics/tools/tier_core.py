@@ -17,7 +17,7 @@ Z = {t: i * PITCH for i, t in enumerate(TIERS)}
 SHAFT, MID = 0.26, 0.29
 FLOOR = -0.32                                             # the hall floor in front of the machine
 OPEN = 87.0                                               # degrees
-BASE = {"key": 1, "fill": 1, "sky": 1, "hall": 1, **{t: 1 for t in TIERS}, "sign00": 1, "sign01": 1, "sign1": 0, "dial": 1, "red": 0, "gold": 0, "heat": 0}
+BASE = {"key": 1, "fill": 1, "sky": 1, "hall": 1, **{t: 1 for t in TIERS}, "sign00": 1, "sign01": 1, "sign1": 0, "dial": 1, "red": 0, "gold": 0, "heat": 0, "bar1": 0, "bar2": 0, "bar3": 0, "bar4": 0}
 
 
 def height(it):
@@ -509,7 +509,7 @@ class Film:
             t0, secs, how = self.when(e["at"]), e.get("secs", 0), e.get("how", "fade")
             a = self.i(t0) if t0 > 0 else 0
             for g, v in e["set"].items():
-                for k in (TIERS if g == "letters" else ["sign00", "sign01"] if g == "sign0" else [g]):
+                for k in (TIERS if g == "letters" else ["sign00", "sign01"] if g == "sign0" else ["heat", "bar1", "bar2", "bar3", "bar4"] if g == "heat" else [g]):
                     if k not in self.lamp:
                         self.lamp[k] = np.zeros(self.n)
                     L = self.lamp[k]
@@ -574,7 +574,7 @@ class Film:
             keys["at"] = list(keys["at"])
             t = f / FPS
             lag = fo.get("lag", 0.05)
-            z = np.mean([self.pose(fo["item"], x)[2] for x in np.linspace(t - 2 * lag, t, 9)])
+            z = np.mean([self.pose(fo["item"], x)[2] for x in np.linspace(max(s["f0"] / FPS, t - 2 * lag), max(s["f0"] / FPS, t), 9)])
             keys["at"][-1] += z * fo.get("keep", 1.0)
         return {k: [float(x) for x in v] if isinstance(v, (list, tuple)) else float(v) for k, v in keys.items()}
 

@@ -195,11 +195,13 @@ def machine(T):
     hb = m.get("heat", "A")
     if hb:
         hm = tp.emit("m.heat", (1.0, 0.16, 0.02), 1.0)
-        rods = [tp.cyl("rod", 0.011, 0.86, hm, (SHAFT, DEPTH - 0.06, Z[hb] + 0.10 + 0.085 * i), "x", None, 16) for i in range(4)]
-        for o in rods:
-            T.glowing("heat", o, hm, 9)
-        tp.box("reflector", (0.92, 0.012, 0.42), tp.mat("chrome", (0.6, 0.6, 0.62), 0.2, 1.0), (SHAFT, DEPTH - 0.02, Z[hb] + 0.225), 0.004)
-        T.lamp("heat", (SHAFT, DEPTH - 0.09, Z[hb] + 0.25), (SHAFT, -1, Z[hb] + 0.10), (0.86, 0.36), 16, (1, 0.30, 0.07), spread=165)
+        rods = [tp.cyl("rod", 0.011, 0.86, hm, (SHAFT, DEPTH - 0.06, Z[hb] + 0.325 + 0.048 * i), "x", None, 16) for i in range(4)]
+        for i, o in enumerate(rods):                      # bar1 to bar4 can come on one by one; setting heat sets them all
+            hm = tp.emit(f"m.heat{i}", (1.0, 0.16, 0.02), 1.0)
+            o.data.materials[0] = hm
+            T.glowing(f"bar{i + 1}", o, hm, 9)
+        tp.box("reflector", (0.92, 0.012, 0.24), tp.mat("chrome", (0.6, 0.6, 0.62), 0.2, 1.0), (SHAFT, DEPTH - 0.02, Z[hb] + 0.395), 0.004)
+        T.lamp("heat", (SHAFT, DEPTH - 0.09, Z[hb] + 0.40), (SHAFT, -0.6, Z[hb] - 0.1), (0.86, 0.18), 16, (1, 0.30, 0.07), spread=165)
         T.lamp("heat", (SHAFT, 0.10, Z[hb] + 0.50), (SHAFT, 0.32, Z[hb]), (0.86, 0.10), 5, (1, 0.34, 0.09), spread=150)
     # the light that belongs to the verdicts
     T.lamp("red", (SHAFT, 0.10, Z["D"] - 0.05), (SHAFT, 0.32, 0), (0.7, 0.12), 26, (1, 0.05, 0.025), spread=150)
@@ -326,7 +328,7 @@ def shutter(T, sh):
     """a roller shutter in front of one bay, words on its slats; comes out of the housing. sh: tier, text (| = new line), paint, ink"""
     t = sh["tier"]
     w, h, slat = 1.525, PITCH - 0.088, 0.032
-    im = tp.print_image(f"shutter-{t}", sh["text"].split("|"), (w, h), sh.get("paint", "gold"), sh.get("ink", "ink"), px=2000, area=(0.035, 0.09, 0.965, 0.91), weather=0.35, leading=sh.get("leading", 1.10), face=sh.get("font", "anton"))
+    im = tp.print_image(f"shutter-{t}", sh["text"].split("|") if sh.get("text") else [], (w, h), sh.get("paint", "gold"), sh.get("ink", "ink"), px=2000, area=(0.035, 0.09, 0.965, 0.91), weather=0.35, leading=sh.get("leading", 1.10), face=sh.get("font", "anton"))
     n = 128
     me = bpy.data.meshes.new(f"shutter.{t}")
     vs, uv = [], []
@@ -414,7 +416,7 @@ def brick_hall(T):
 
 
 PLACES = {"brick-hall": brick_hall}
-BASE = {"key": 1, "fill": 1, "sky": 1, "hall": 1, "S": 1, "A": 1, "B": 1, "C": 1, "D": 1, "F": 1, "sign00": 1, "sign01": 1, "sign1": 0, "dial": 1, "red": 0, "gold": 0, "heat": 0}
+BASE = {"key": 1, "fill": 1, "sky": 1, "hall": 1, "S": 1, "A": 1, "B": 1, "C": 1, "D": 1, "F": 1, "sign00": 1, "sign01": 1, "sign1": 0, "dial": 1, "red": 0, "gold": 0, "heat": 0, "bar1": 0, "bar2": 0, "bar3": 0, "bar4": 0}
 
 
 def build(spec, own=None):

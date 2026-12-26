@@ -21,7 +21,7 @@ import tier_parts as tp  # noqa: E402
 
 OVER = 1.035                                               # the plate is a little wider than the frame, so the camera can breathe
 SHUTTER = 0.45
-VERSION = 2
+VERSION = 3
 
 
 def frames_of(s, n):
@@ -207,7 +207,12 @@ def plan(film, size=tc.W):
     """what has to be rendered: per shot its reference pose and lamps, per frame its state. Pure arithmetic, the developer uses the same list"""
     names = list(film.x)
     eps = np.array([2e-4] * 3 + [0.03] * 3 + [5e-4])
-    look = digest(film.spec.get("machine"), film.spec.get("place"), film.spec.get("items"), film.spec.get("shutters"), VERSION, size, *[pathlib.Path(film.dir / f).read_text() for f in ("place.py", "items.py") if (film.dir / f).exists()])
+    look = digest(film.spec.get("machine"), film.spec.get("place"), VERSION, size, *[pathlib.Path(film.dir / f).read_text() for f in ("place.py", "items.py") if (film.dir / f).exists()])
+
+    look0, made = look, {**{n: it for n, it in film.items.items()}, **{f"shutter.{s['tier']}": s for s in film.spec.get("shutters", [])}}
+
+    def look(state):                                      # only what is in the picture counts
+        return look0 + digest([[n, made[n]] for n in names if n in made and state[n] is not None])
 
     def state(f):
         t = f / tc.FPS
@@ -235,7 +240,7 @@ def plan(film, size=tc.W):
         vary = sorted(g for g, w in groups.items() if max(w) - min(w) >= 1e-3)
         if s.get("trace"):
             for f in fs:
-                key = digest(look, "trace", film.camera(s, f), film.camera(s, min(f + 1, s["f1"] - 1)), film.weights(f / tc.FPS), [[n, st(f)[n]] for n in names if st(f)[n] is not None], [[n, st(f + 1)[n]] for n in differ(st(f), st(f + 1))], film.spec.get("samples", {}).get("trace", 5))
+                key = digest(look(st(f)), "trace", film.camera(s, f), film.camera(s, min(f + 1, s["f1"] - 1)), film.weights(f / tc.FPS), [[n, st(f)[n]] for n in names if st(f)[n] is not None], [[n, st(f + 1)[n]] for n in differ(st(f), st(f + 1))], film.spec.get("samples", {}).get("trace", 5))
                 P["frames"][f] = {"kind": "trace", "key": key, "shot": i}
             P["shots"].append({"trace": True})
             continue
@@ -249,17 +254,17 @@ def plan(film, size=tc.W):
             if best is None or c > best[2]:
                 best = (0, r, c)
         r = best[1]
-        pk = digest(look, "plate", s["spec"], const, vary, [[n, st(r)[n]] for n in names if st(r)[n] is not None], film.spec.get("samples", {}).get("plate", 20))
+        pk = digest(look(st(r)), "plate", s["spec"], const, vary, [[n, st(r)[n]] for n in names if st(r)[n] is not None], film.spec.get("samples", {}).get("plate", 20))
         P["shots"].append({"plate": pk, "ref": r, "const": const, "vary": vary})
         for f in fs:
             d = differ(st(f), st(r))
             if not d and not moving[f]:
                 P["frames"][f] = {"kind": "still", "shot": i}
             elif not moving[f]:
-                P["frames"][f] = {"kind": "hold", "shot": i, "movers": d, "key": digest(pk, "hold", [[n, st(f)[n]] for n in d])}
+                P["frames"][f] = {"kind": "hold", "shot": i, "movers": d, "key": digest(pk, "hold", look(st(f)), [[n, st(f)[n]] for n in d])}
             else:
                 near = sorted(set(d) | set(differ(st(f - 1), st(f)) if f > s["f0"] else []) | set(differ(st(f), st(f + 1)) if f + 1 < s["f1"] else []))
-                P["frames"][f] = {"kind": "move", "shot": i, "movers": near, "key": digest(pk, "move", film.weights(f / tc.FPS), [[n, st(q)[n]] for q in (f - 1, f, f + 1) for n in near], film.spec.get("samples", {}).get("crop", 6))}
+                P["frames"][f] = {"kind": "move", "shot": i, "movers": near, "key": digest(pk, "move", look(st(f)), film.weights(f / tc.FPS), [[n, st(q)[n]] for q in (f - 1, f, f + 1) for n in near], film.spec.get("samples", {}).get("crop", 6))}
     return P
 
 

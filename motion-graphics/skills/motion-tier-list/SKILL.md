@@ -128,14 +128,14 @@ One or two short words per thing. A word fills the width: MONDAY on 0.46 m is 12
 | `needle` | `at to secs` (0 empty, 0.64 red begins, 1 end) | the gauge |
 | `flag`, `lid` | `items at up` / `open` | mailbox |
 | `sign` | `land secs` | turns to its second face |
-| `shutter` | `tier land` | needs an entry in `shutters` `{tier, text, paint, ink}` |
+| `shutter` | `tier land` | needs an entry in `shutters` `{tier, text, paint, ink}`; without `text` a plain one, good to close the empty bays below the offer |
 | `sound` | `kind at secs hard` | an extra sound |
 
 `land` is the moment to put on a word. Doors that are open stay open until `shut` or `set`: a thing that lands on an open door stands in the air. Reset them on every cut to a new thing.
 
 ### light
 
-`[{"at", "set": {"key": 0.5, "red": 1}, "secs", "how"}]`, 1 = balance of the set. Groups: `key fill sky hall`, one per letter `S A B C D F` (together `letters`), `sign0`, `sign1`, `dial`, `red` (pit), `gold` (from above, down the shaft), `heat`. `how`: `fade`, `flare` (up at once, settles; `peak`), `start` (an old tube). Without `secs` it is a step: put it on a cut.
+`[{"at", "set": {"key": 0.5, "red": 1}, "secs", "how"}]`, 1 = balance of the set. Groups: `key fill sky hall`, one per letter `S A B C D F` (together `letters`), `sign0`, `sign1`, `dial`, `red` (pit), `gold` (from above, down the shaft), `heat` (or its four bars `bar1` to `bar4` one by one). `how`: `fade`, `flare` (up at once, settles; `peak`), `start` (an old tube). Without `secs` it is a step: put it on a cut.
 
 - Bad: `red` 1.1, `key` 0.2, letters 0.15 except F. Good: `gold` 0.4 to 0.7, `key` 0.75. Gold above 0.8 washes out light paint and white paper.
 - Changing a lamp that **changes during the shot** is free. A lamp that stands still belongs to the plate, and frames with movement carry their light: both are rendered again.
