@@ -1,0 +1,72 @@
+[
+ {
+  "name": "hook",
+  "start": 0,
+  "end": 49
+ },
+ {
+  "name": "send",
+  "start": 49,
+  "end": 88
+ },
+ {
+  "name": "dark",
+  "start": 88,
+  "end": 135
+ },
+ {
+  "name": "top",
+  "start": 135,
+  "end": 193
+ },
+ {
+  "name": "snap",
+  "start": 193,
+  "end": 258
+ },
+ {
+  "name": "outside",
+  "start": 258,
+  "end": 346
+ },
+ {
+  "name": "bed",
+  "start": 346,
+  "end": 394
+ },
+ {
+  "name": "sill",
+  "start": 394,
+  "end": 499
+ },
+ {
+  "name": "again",
+  "start": 499,
+  "end": 589
+ },
+ {
+  "name": "drops",
+  "start": 589,
+  "end": 619
+ },
+ {
+  "name": "hey",
+  "start": 619,
+  "end": 656
+ },
+ {
+  "name": "reply",
+  "start": 656,
+  "end": 683
+ },
+ {
+  "name": "offer",
+  "start": 683,
+  "end": 766
+ },
+ {
+  "name": "pay",
+  "start": 766,
+  "end": 861
+ }
+]

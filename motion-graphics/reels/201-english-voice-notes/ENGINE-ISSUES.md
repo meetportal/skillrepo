@@ -19,3 +19,7 @@ Written against ENGINE-PLAN.md. Most important first.
 - 72 samples cost four minutes a plate here (17 layers). `"spp": 0.5` in the views looks the same after cleaning.
 - `--size` other than 0.34, 0.5, 1 can break `scene` (sizes of two sources differ by some pixels when the lens changes along a path).
 - `vnote_places.model` and the plate sign do not see files that `place.py` imports: use `--force` after changing them.
+- `vnote_finish.py` wrote `shots.json` with other keys than `qa.py` reads (`id`, `from`, `to`, `what`): qa crashed. Fixed here.
+- `vnote_film.py`: a layer may now also have `behind(im, t, cam, buf)`, drawn before the tubes (rain on a pane behind a word).
+- **Changing `only`, `from`, `until` or `leave` after the plates are made changes which light cells a view has.** The film step then puts light in the wrong place without a word (glowing blocks on the table). Worth a check in the film step: compare the cells with those the plate was made with.
+- Jumps of the light at a cut: `at` must not lie after the frame of the cut, or the first frame shows the old light. Worth a check: snap any `secs` < 0.01 to the nearest cut.

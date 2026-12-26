@@ -170,14 +170,15 @@
    "lead": 0.6,
    "turn": {
     "at": {
-     "word": 29
+     "word": 29,
+     "plus": 0.15
     },
     "color": "dead",
-    "secs": 0.45
+    "secs": 1.15
    },
    "font": "archivo",
    "gain": 1.0,
-   "fat": 0.37,
+   "fat": 0.42,
    "only": [
     "outside"
    ]
@@ -229,7 +230,7 @@
    "from": 13.0,
    "until": {
     "word": 43,
-    "plus": -0.2
+    "plus": -0.24
    },
    "leave": "off",
    "pos": [
@@ -258,7 +259,7 @@
    "word": "DOMAINS",
    "at": {
     "word": 42,
-    "plus": 0.15
+    "plus": 0.02
    },
    "from": {
     "word": 41,
@@ -266,7 +267,7 @@
    },
    "until": {
     "word": 43,
-    "plus": -0.2
+    "plus": -0.24
    },
    "leave": "off",
    "pos": [
@@ -281,7 +282,7 @@
    "columns": 66,
    "color": "mint",
    "enter": "wave",
-   "lead": 0.5,
+   "lead": 0.42,
    "leave_secs": 0.08,
    "only": [
     "sill"
@@ -298,7 +299,7 @@
    },
    "from": {
     "word": 43,
-    "plus": 0.05
+    "plus": 0.16
    },
    "until": 16.65,
    "leave": "cut",
@@ -315,7 +316,7 @@
    "color": "gold",
    "enter": "grow",
    "color_from": "blue",
-   "lead": 0.8,
+   "lead": 0.72,
    "stagger": 0.7,
    "only": [
     "sill"
@@ -330,7 +331,7 @@
     "plus": 0.27
    },
    "from": 16.55,
-   "until": 17.92,
+   "until": 17.76,
    "leave": "wave",
    "pos": [
     0,
@@ -357,7 +358,7 @@
     "word": 51,
     "plus": 0.12
    },
-   "from": 18.24,
+   "from": 18.3,
    "until": 19.65,
    "leave": "cut",
    "pos": [
@@ -486,7 +487,8 @@
    "only": [
     "pay"
    ],
-   "fat": 0.37
+   "fat": 0.37,
+   "gain": 1.35
   },
   {
    "name": "site2",
@@ -512,10 +514,11 @@
    ],
    "turn": {
     "at": 27.75,
-    "color": "gold",
+    "color": "white",
     "secs": 0.5
    },
-   "fat": 0.37
+   "fat": 0.37,
+   "gain": 1.35
   },
   {
    "name": "pay",
@@ -639,7 +642,7 @@
    "how": "fail"
   },
   {
-   "at": 4.5,
+   "at": 4.496,
    "set": {
     "lamp": 0.3,
     "fairy": 0.5
@@ -656,7 +659,7 @@
    "secs": 0.4
   },
   {
-   "at": 8.6,
+   "at": 8.596,
    "set": {
     "fairy": 1.0,
     "lamp": 0.6
@@ -674,7 +677,7 @@
    "secs": 0.6
   },
   {
-   "at": 11.52,
+   "at": 11.5293,
    "set": {
     "fairy": 1.1,
     "night": 1.2
@@ -682,7 +685,7 @@
    "secs": 0.001
   },
   {
-   "at": 13.15,
+   "at": 13.1293,
    "set": {
     "night": 0.9,
     "lamp": 0.5,
@@ -699,7 +702,7 @@
    "secs": 3.0
   },
   {
-   "at": 16.65,
+   "at": 16.6293,
    "set": {
     "night": 0.45,
     "dawn": 0.26,
@@ -718,7 +721,7 @@
    "secs": 1.2
   },
   {
-   "at": 19.62,
+   "at": 19.6293,
    "set": {
     "night": 0.3,
     "dawn": 0.22,
@@ -741,7 +744,7 @@
    "secs": 0.7
   },
   {
-   "at": 21.88,
+   "at": 21.8627,
    "set": {
     "sun": 0.9,
     "dawn": 0.45,
@@ -751,12 +754,19 @@
    "secs": 0.001
   },
   {
-   "at": 22.77,
+   "at": 22.7627,
    "set": {
     "night": 0,
     "dawn": 0.26,
-    "sun": 0.32,
+    "sun": 0.17,
     "rain": 0.15
+   },
+   "secs": 0.001
+  },
+  {
+   "at": 25.5293,
+   "set": {
+    "sun": 0.4
    },
    "secs": 0.001
   },
@@ -956,7 +966,7 @@
    "fog": 0.12,
    "ap": 4,
    "glow": 0.7,
-   "beads": 0.45,
+   "beads": 0.2,
    "spp": 0.9
   },
   "bed": {

@@ -59,7 +59,8 @@ class Rain:
             if k < 1: continue
             i = int(min(k, len(y) - 2)); f = min(k - i, 1); yy = y[i] * (1 - f) + y[i + 1] * f; xx = x[i] * (1 - f) + x[i + 1] * f
             seg = y[:i + 1]; near = (self.by > y[0]) & (self.by < yy) ; xi = np.interp(self.by, seg, x[:i + 1])
-            hit = near & (np.abs(self.bx - xi) < rad + self.br * .6); alive &= ~(hit & (self.b0 < t)) 
+            hit = near & (np.abs(self.bx - xi) < rad + self.br * .6); hit &= self.b0 < t; gone = k / 60 - np.interp(self.by, seg, np.arange(i + 1)) / 60
+            rs = np.where(hit, rs * np.clip(1 - gone / .16, 0, 1), rs)     # swallowed, not switched off
             if yy < GH + 20: ex.append((xx, yy, rad, 1.5))
             for q in range(400):                             # small beads it leaves behind
                 yb = y[0] + q * 13.

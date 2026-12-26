@@ -38,6 +38,18 @@ class Layer:
             rain.streaks(H, L, S, .0108)
         self.memo = (k, (H, L)); return self.memo[1]
 
+    def sky(self, im, Z, ray, cam, t, m):
+        """where a slanting look passes the end of the painted city, the picture goes on mirrored"""
+        gone = m & (Z > 40)
+        if gone.sum() < 20 or cam.pos[1] > GY: return im
+        if not hasattr(self, "pics"): self.pics = {n: cv2.imread(str(vc.OUT / self.spec["id"] / "outside" / f"outside_{n}.hdr"), -1)[..., ::-1].copy() for n in ("night", "dawn")}
+        s = (9 - cam.pos[1]) / ray[..., 1]; x, z = cam.pos[0] + s * ray[..., 0], cam.pos[2] + s * ray[..., 2]
+        L = vc.lamps_at(self.spec, t, ["night", "dawn"]); add = 0
+        for n, p in self.pics.items():
+            h, w = p.shape[:2]
+            add = add + cv2.remap(p, ((x + 9) / 18 * w - .5).astype(np.float32), ((7.2 - z) / 12 * h - .5).astype(np.float32), cv2.INTER_AREA, borderMode=cv2.BORDER_REFLECT) * L[n].astype(np.float32)
+        return np.where(gone[..., None], add, im)
+
     def paint(self, im, Z, cam, t, view, size):
         h, w = Z.shape
         if view.get("rain", 1) == 0: return im
@@ -49,6 +61,7 @@ class Layer:
         if m.sum() < 200: return im
         ys, xs = np.where(m); a, b, c, d = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
         q = (slice(a, b), slice(c, d)); sub, mm = im[q], m[q]
+        sub = self.sky(sub, Z[q], ray[q], cam, t, mm)
         r = view.get("wet_blur", 17.) * size; f3 = mm.astype(np.float32); k = int(r) * 2 + 1
         if r >= 1:                                            # round lights: a true disc
             yk, xk = np.mgrid[-int(r):int(r) + 1, -int(r):int(r) + 1]; disc = np.clip(r - np.hypot(xk, yk) + .5, 0, 1).astype(np.float32); disc /= disc.sum()
