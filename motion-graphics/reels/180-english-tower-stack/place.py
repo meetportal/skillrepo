@@ -271,6 +271,130 @@ def ceiling():
     tube("lamp cord", [(1.15, 0.62, 2.16), (1.15, 0.62, HIGH)], 0.003, beam)
 
 
+def cloth(name, letter, base, font_path, seed):
+    """printed cotton: a dyed, washed ground, the letter in worn cream, a weave that shows close up"""
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    n = 768
+    m = Image.new("L", (n, n), 0)
+    ImageDraw.Draw(m).text((n / 2, n * 0.40), letter, 255, ImageFont.truetype(str(font_path), 480), anchor="mm")
+    k = np.asarray(m.filter(ImageFilter.GaussianBlur(1.6)), float) / 255
+    blot = np.asarray(Image.fromarray((rng.random((24, 24)) * 255).astype("uint8")).resize((n, n), Image.BICUBIC), float) / 255
+    fine = rng.random((n, n))
+    k = np.clip(k * 1.15 - 0.10 - 0.30 * (blot > 0.66) * (fine > 0.55), 0, 1)[..., None]
+    y, x = np.mgrid[0:n, 0:n]
+    weave = 0.5 + 0.25 * np.sin(x * math.pi / 2.5) + 0.25 * np.sin(y * math.pi / 2.5)
+    lin = (np.array(base) * (0.86 + 0.28 * blot[..., None]) * (1 - k) + np.array((0.74, 0.66, 0.50)) * k) * (0.86 + 0.20 * weave[..., None])
+    im = Image.fromarray((np.clip(lin, 0, 1) ** (1 / 2.2) * 255).astype("uint8"))
+    p = bpy.app.tempdir + f"{name}.png"
+    im.save(p)
+    mt = mat(name, base, 0.95, 0.08, 0, 1, 0, 0.25, 0.22)
+    nt = mt.node_tree
+    t = nt.nodes.new("ShaderNodeTexImage")
+    t.image = bpy.data.images.load(p)
+    t.image.pack()
+    nt.links.new(t.outputs[0], nt.nodes["Principled BSDF"].inputs["Base Color"])
+    nt.links.new(t.outputs[0], next(q for q in nt.nodes if q.type == "BSDF_TRANSLUCENT").inputs[0])
+    return mt
+
+
+def bunting(word, y, z, x0, x1, font_path, f0, f1):
+    """a cord with cotton pennants: the limit. Only there between film frames f0 and f1, and it swings a little."""
+    cols = [(0.040, 0.205, 0.105), (0.050, 0.235, 0.115), (0.036, 0.185, 0.095), (0.046, 0.220, 0.110)]
+    cord = mat("cord", (0.62, 0.52, 0.36), 0.9, 0.1, 0.6, 900, 0.1)
+    sag = lambda u: -0.034 * 4 * u * (1 - u)  # noqa: E731
+    parts = [tube("cord", [(x0 + (x1 - x0) * i / 12, y, z + sag(i / 12)) for i in range(13)], 0.0016, cord)]
+    rnd = random.Random(8)
+    n = len(word)
+    for i, ch in enumerate(word):
+        u = (i + 0.5) / n * 0.80 + 0.10
+        w, h = 0.205 * rnd.uniform(0.97, 1.03), 0.235 * rnd.uniform(0.96, 1.04)
+        hang, curl, lean = rnd.uniform(0.8, 1.2), rnd.uniform(0.010, 0.020) * rnd.choice((-1, 1)), rnd.uniform(-2.2, 2.2)
+        nx, nz = 20, 24
+        v, f, uv = [], [], []
+        for k in range(nz + 1):
+            t = k / nz
+            half = w / 2 * (1 if t < 0.66 else 1 - (t - 0.66) / 0.34 * 0.985)
+            for j in range(nx + 1):
+                q = -1 + 2 * j / nx
+                fold = 0.0045 * hang * math.sin(5.2 * q + 1.9 * i) * (0.35 + 0.65 * t) + curl * q * q * t * t + 0.006 * math.sin(2.4 * t + i) * t
+                v.append((q * half, fold, -h * t - 0.004 * (1 - t) * math.sin(math.pi * (q + 1) / 2)))
+                uv.append((0.5 + 0.5 * q * half / (w / 2), 1 - t))
+        for k in range(nz):
+            for j in range(nx):
+                a = k * (nx + 1) + j
+                f.append((a, a + nx + 1, a + nx + 2, a + 1))
+        me = bpy.data.meshes.new("pennant")
+        me.from_pydata(v, [], f)
+        lay = me.uv_layers.new()
+        for lp in me.loops:
+            lay.data[lp.index].uv = uv[lp.vertex_index]
+        me.shade_smooth()
+        o = put(me, "pennant", cloth(f"cotton {i}", ch, cols[i % 4], font_path, 20 + i), (x0 + (x1 - x0) * u, y, z + sag(u)))
+        for q in range(0, 24):                          # a slow swing, each on its own beat
+            o.rotation_euler = (math.radians(4.0) * math.sin(q * 0.8 + i * 1.3), math.radians(lean + 1.2 * math.sin(q * 0.55 + i)), 0)
+            o.keyframe_insert("rotation_euler", frame=f0 + q * 6)
+        parts.append(o)
+    for o in parts:
+        for fr, hid in ((0, True), (f0, False), (f1, True)):
+            o.hide_render = o.hide_viewport = hid
+            o.keyframe_insert("hide_render", frame=fr)
+            o.keyframe_insert("hide_viewport", frame=fr)
+
+
+def garden():
+    """what stands outside the window: trees and morning haze as a lens that is focused on a toy sees them, one soft picture far away"""
+    import numpy as np
+    from scipy.ndimage import gaussian_filter
+    rng = np.random.default_rng(5)
+    h, w = 256, 512
+    y = np.linspace(1, 0, h)[:, None]                       # 1 at the top
+    soft = lambda q: (lambda a: (a - a.min()) / (a.max() - a.min()))(gaussian_filter(rng.random((h, w)), q))  # noqa: E731
+    crown = 0.50 + 0.22 * (gaussian_filter(rng.random(w), 26) - 0.5) / 0.06
+    tree = 1 / (1 + np.exp((y - crown[None]) * 26)) * (0.72 + 0.28 * soft(9))
+    sky = np.array([0.62, 0.74, 0.86]) * (0.75 + 0.25 * y[..., None]) + np.array([0.30, 0.20, 0.08]) * np.exp(-((y - 0.48) / 0.14) ** 2)[..., None]
+    leaf = np.array([0.115, 0.150, 0.060]) * (0.45 + 1.3 * soft(12)[..., None]) + np.array([0.22, 0.17, 0.05]) * (np.clip(soft(7) - 0.62, 0, 1) * 1.6)[..., None]
+    im = sky * (1 - tree[..., None]) + leaf * tree[..., None]
+    im = np.stack([gaussian_filter(im[..., c], 5) for c in range(3)], -1)
+    pic = bpy.data.images.new("garden", w, h, float_buffer=True)
+    pic.colorspace_settings.name = "Linear Rec.709"
+    pic.pixels.foreach_set(np.concatenate([im[::-1], np.ones((h, w, 1))], -1).astype("f").ravel())
+    pic.pack()
+    m = bpy.data.materials.new("garden")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.remove(nt.nodes["Principled BSDF"])
+    t, e = nt.nodes.new("ShaderNodeTexImage"), nt.nodes.new("ShaderNodeEmission")
+    t.image = pic
+    nt.links.new(t.outputs[0], e.inputs[0])
+    nt.links.new(e.outputs[0], nt.nodes["Material Output"].inputs["Surface"])
+    m.cycles.emission_sampling = "NONE"
+    me = bpy.data.meshes.new("garden")
+    me.from_pydata([(-6, -7, -2.2), (-6, 13, -2.2), (-6, 13, 5.8), (-6, -7, 5.8)], [], [(0, 1, 2, 3)])
+    uv = me.uv_layers.new()
+    for i, c in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
+        uv.data[i].uv = c
+    o = put(me, "garden", m)
+    o.visible_shadow = o.visible_diffuse = False
+
+
+def ceiling():
+    lime = mat("ceiling", (0.62, 0.58, 0.50), 0.9, 0.2, 0.3, 40, 0.05)
+    beam = mat("beam", (0.24, 0.135, 0.07), 0.7, 0.3, 0.6, 18, 0.25)
+    box("ceiling", (0.3, 0.35, HIGH + 0.04), (3.9, 2.6, 0.08), lime, 0)
+    for x in (-0.95, -0.05, 0.85, 1.75):
+        box("beam", (x, 0.35, HIGH - 0.06), (0.13, 2.6, 0.14), beam, 0.012)
+    paper = mat("paper lamp", (0.80, 0.74, 0.62), 0.9, 0.1, 0, 1, 0, 0, 0.5)
+    prof = []
+    for i in range(121):
+        a = -math.pi / 2 + math.pi * i / 120
+        r = 0.20 + 0.004 * math.cos(i / 120 * 2 * math.pi * 15)
+        prof.append((max(0.02, r * math.cos(a)), r * math.sin(a) * 0.92))
+    lathe("paper lamp", prof, paper, (1.15, 0.62, 1.98), 72)
+    tube("lamp cord", [(1.15, 0.62, 2.16), (1.15, 0.62, HIGH)], 0.003, beam)
+
+
 def felt_letter(name, letter, m_ink, font):
     c = bpy.data.curves.new(name, "FONT")
     c.body = letter
@@ -389,7 +513,7 @@ def build(spec):
     garden()
     toys(P)
     caster(P)
-    bunting("SAFE", 0.0, 13.6 * U, -0.56, 0.56, font_file(), 568, 621)
+    bunting("SAFE", 0.0, 13.6 * U, -0.56, 0.56, font_file(), 568, 610)
     P.model("vintage_day_bed", at=(1.28, 1.02, 0), turn=0, scale=0.80)
     P.model("throw_pillows_01", at=(0.93, 0.98, 0.33), turn=-8, scale=0.55)
     P.model("painted_wooden_cabinet", at=(-0.95, 1.30, 0), turn=0, scale=0.62)

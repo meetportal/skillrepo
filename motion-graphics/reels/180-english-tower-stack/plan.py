@@ -30,13 +30,13 @@ def lower(block, t, secs=0.42, high=9):
 
 def main():
     # takes one a, b, c: the tower is built; what an earlier shot has set down already stands in the next one
-    def run(name, f0, layers, lands):
-        ev = [lower(b, 0.6 + (f + 2 * i - f0) * SPEED / FPS) for lay, fr in lands.items() for i, b in enumerate(names(lay, TOWER[lay])) for f in [fr[i] - 2 * i if isinstance(fr, tuple) else fr]]
+    def run(name, f0, layers, lands, secs=0.42, high=9):
+        ev = [lower(b, 0.6 + (f + i - f0) * SPEED / FPS, secs, high) for lay, fr in lands.items() for i, b in enumerate(names(lay, TOWER[lay])) for f in [fr[i] - i if isinstance(fr, tuple) else fr]]
         return {"secs": round(max(e["t"] for e in ev) + 1.6, 3), "stacks": [{"name": "tower", "at": [0, 0], "turn": 4, "mess": 0.35, "on": "BASE", "layers": TOWER[:layers]}],
                 "blocks": [{"id": "BASE", "shape": "brick", "size": BASE, "at": [0, 0], "colour": "blue"}], "events": ev, "seeds": 16, "wish": {"falls": [], "stands": ["tower"], "within": 40}}
     one = run("one", 0, 1, {0: (4, 23, 45)})
     two = run("two", 58, 8, {5: W["domain"], 6: W["tower"], 7: 95})
-    three = run("three", 106, 18, {9: W["stack"], 10: W["them"], 11: W["slowly"], 12: 137, 13: 143, 14: W["and"], 15: W["it"], 16: W["holds"], 17: 172})
+    three = run("three", 106, 18, {10: W["stack"], 11: W["them"], 12: 137, 13: W["and"], 14: W["holds"], 15: 166, 16: 172, 17: 178}, 0.24, 7)
     build = {"stacks": three["stacks"], "blocks": three["blocks"]}
     # take two: the same tower, the giant block, the fall
     fall = {"secs": 5, "stacks": build["stacks"], "blocks": build["blocks"] + [{"id": "BIG", "shape": "cube", "size": 3.2, "over": "tower", "off": [0.8, 0.5], "colour": "red", "turn": 9}],
@@ -54,7 +54,7 @@ def main():
     fix = {"secs": 7.2, "stacks": [{"name": n, "at": [x, 0], "turn": tu, "mess": 0.15, "on": f"BASE{n}", "layers": small} for n, x, tu in (("a", -6.2, 5), ("b", 0, -4), ("c", 6.2, 3))],
            "blocks": [{"id": f"BASE{n}", "shape": "brick", "size": [3.4, 1.8, 1.25], "at": [x, 0], "turn": tu, "colour": c} for n, x, tu, c in (("a", -6.2, 5, "blue"), ("b", 0, -4, "blue"), ("c", 6.2, 3, "blue"))]
            + [{"id": "BIG", "shape": "cube", "size": 3.2, "at": [-1.3, 9.0], "colour": "red", "turn": 24}],
-           "events": [{"t": q(622) - 0.21, "do": "drop", "block": "BIG", "height": 5}, {"t": q(623), "do": "bump", "push": [0.5, 0, 0.9]}] + [lower(b, t, 0.3, 7) for b, t in ev3], "seeds": 16, "wish": {"falls": [], "stands": ["a", "b", "c"], "within": 40}}
+           "events": [{"t": q(622) - 0.185, "do": "drop", "block": "BIG", "height": 4}, {"t": q(623), "do": "bump", "push": [0.5, 0, 0.9]}] + [lower(b, t, 0.3, 7) for b, t in ev3], "seeds": 16, "wish": {"falls": [], "stands": ["a", "b", "c"], "within": 40}}
     # takes four and five: the offer, standing on steps
     def row(prefix, text, size, pitch, y, z):
         n = len(text)
@@ -65,25 +65,28 @@ def main():
     offer = {"secs": 5, "blocks": [step(0, 0.3, 1.6), step(1, 2.7, 3.75), url] + a + b, "seeds": 4, "wish": {"falls": []}, "events": []}
     r = lambda f: 0.5 + (f - 700) * SPEED / FPS  # noqa: E731
     offer["events"] = [lower(o["id"], r(705 + 2.5 * i), 0.3, 7) for i, o in enumerate(a)] + [lower(o["id"], r(718 + 3 * i), 0.3, 7) for i, o in enumerate(b)] + [lower("URL", r(741), 0.3, 8)]
-    c, d, e = row("P", "PAY", 2.1, 2.3, 5.1, 5.1), row("O", "ONCE", 2.1, 2.3, 2.7, 2.9), row("I", "IT WORKS", 1.14, 1.2, 0.3, 1.6)
-    x = -4.55
-    for o in e:                                         # a narrow gap between the words, the tick at the very end
-        o["at"][0] = round(x + 0.5, 3)
-        o["size"] = 1.02
-        x += 1.08 + (0.5 if o["id"] == "I1" else 0)
-    tick = {"id": "TICK", "shape": "cube", "size": 1.02, "at": [round(x + 0.62, 3), 0.3, 1.6], "colour": "green", "turn": -5}
-    pay = {"secs": 5, "blocks": [step(0, 0.3, 1.6), step(1, 2.7, 2.9), step(2, 5.1, 5.1), url] + c + d + e + [tick, {"id": "BALL", "shape": "ball", "size": 1.25, "at": [8.6, -9.2], "colour": "yellow"}], "seeds": 4, "wish": {"falls": []}}
+    # PAY / ONCE IT / WORKS: the line break must not say "pay once"
+    c, d, e = row("P", "PAY", 1.95, 2.1, 5.1, 4.55), row("O", "ONCE IT", 1.42, 1.5, 2.7, 2.95), row("I", "WORKS", 1.42, 1.5, 0.3, 1.45)
+    for o in d[4:]:
+        o["at"][0] = round(o["at"][0] - 0.75, 3)                    # half a gap between the words
+    for o in d:
+        o["at"][0] = round(o["at"][0] + 0.375, 3)
+    for o in e:
+        o["at"][0] = round(o["at"][0] - 0.8, 3)
+    tick = {"id": "TICK", "shape": "cube", "size": 1.42, "at": [round(e[-1]["at"][0] + 1.6, 3), 0.3, 1.45], "colour": "green", "turn": -4}
+    pay = {"secs": 5, "blocks": [step(0, 0.3, 1.45), step(1, 2.7, 2.95), step(2, 5.1, 4.55), url] + c + d + e + [tick], "seeds": 4, "wish": {"falls": []}}
     s_ = lambda f: 0.5 + (f - 788) * SPEED / FPS  # noqa: E731
-    pay["events"] = ([lower(o["id"], s_(793 + 2 * i), 0.06 if i == 0 else 0.15, 7) for i, o in enumerate(c)] + [lower(o["id"], s_(804 + 2 * i), 0.2, 7) for i, o in enumerate(d)]
-                     + [lower(o["id"], s_(822 + 1.5 * i), 0.3, 6) for i, o in enumerate(e)] + [lower("TICK", s_(842), 0.35, 7), {"t": s_(818), "do": "knock", "block": "BALL", "push": [-13, 0.4, 0]}])
+    pay["events"] = ([lower(o["id"], s_(793 + 2 * i), 0.06 if i == 0 else 0.12, 6) for i, o in enumerate(c)] + [lower(o["id"], s_(803 + 2 * i if i < 4 else 815 + 2 * i), 0.18, 6) for i, o in enumerate(d)]
+                     + [lower(o["id"], s_(827 + 1.5 * i), 0.24, 6) for i, o in enumerate(e)] + [lower("TICK", s_(840), 0.24, 7)])
 
     film = {"id": "180-english-tower-stack", "duration": sec(LEN), "vo_at": 0, "place": {"base": "own"}, "paint": {"style": "natural", "wear": 0.55, "font": "alfa"},
+            "paint_as": {t: "fall" for t in ("one", "two", "three")},
             "takes": {"one": one, "two": two, "three": three, "fall": fall, "fix": fix, "offer": offer, "pay": pay}, "clock": [], "words": [], "views": {}, "shots": [], "light": []}
     for name, f0, f1 in (("one", 0, 58), ("two", 58, 106), ("three", 106, 183)):
         film["clock"] += [{"at": sec(f0), "take": name, "show": 0.6, "speed": SPEED}, {"at": sec(f1 - 1), "show": round(0.6 + (f1 - 1 - f0) * SPEED / FPS, 4)}]
     film["clock"] += [
-        {"at": sec(183), "take": "fall", "show": 0}, {"at": sec(214), "take": "fall", "show": 0.402, "speed": 0.03}, {"at": sec(232), "show": 0.44, "speed": 0.12}, {"at": sec(250), "show": "BIG.hit"},
-        {"at": sec(284), "show": {"moment": "BIG.hit", "plus": 0.17}}, {"at": sec(322), "show": "first-floor"}, {"at": sec(353), "show": 1.46},
+        {"at": sec(183), "take": "fall", "show": 0}, {"at": sec(214), "take": "fall", "show": 0.402, "speed": 0.03}, {"at": sec(230), "show": 0.433, "speed": 0.12}, {"at": sec(250), "show": "BIG.hit", "speed": 0.29}, {"at": sec(260), "show": {"moment": "BIG.hit", "plus": 0.085}, "speed": 0.22},
+        {"at": sec(284), "show": {"moment": "BIG.hit", "plus": 0.20}}, {"at": sec(322), "show": "first-floor"}, {"at": sec(353), "show": 1.46},
         # the last angle steps back in time by a breath: the four letters tumble in and lie still on the word
         {"at": sec(354), "take": "fall", "show": 1.36, "speed": 0.25}, {"at": sec(381), "show": 1.58, "speed": 0.3}, {"at": sec(405), "show": 2.0}, {"at": sec(427), "show": "rest"},
         {"at": sec(428), "take": "fix", "show": 0.6, "speed": SPEED}, {"at": sec(699), "show": round(q(699), 4)},
@@ -91,6 +94,7 @@ def main():
         {"at": sec(788), "take": "pay", "show": 0.5, "speed": SPEED}, {"at": sec(LEN - 1), "show": round(s_(LEN - 1), 4)}]
     film["words"] = [
         *[{"text": "DOMAIN", "take": t, "block": "BASE", "face": "front", "ink": "cream"} for t in ("one", "two", "three", "fall")],
+        *[{"print": "envelope", "take": t, "block": f"tower.0.{i}", "face": "front", "ink": k} for t in ("one", "two", "three", "fall") for i, k in enumerate(("red", "blue", "green"))],
         *[{"print": "envelope", "take": t, "share": 0.7} for t in ("one", "two", "three", "fall")], {"text": "BLAST", "take": "fall", "block": "BIG", "face": "all", "ink": "cream"},
         {"text": "SPAM", "take": "fall", "when": "rest", "view": "rubble", "ink": "red"},
         {"text": "BLAST", "take": "fix", "block": "BIG", "face": "all", "ink": "cream"}, *[{"text": "DOMAIN", "take": "fix", "block": f"BASE{n}", "face": "front", "ink": "cream"} for n in "abc"], {"print": "envelope", "take": "fix", "share": 0.8},
@@ -98,8 +102,8 @@ def main():
         {"text": "FREE", "take": "offer", "when": "rest", "view": "offer", "blocks": [f"F{i}" for i in range(4)], "ink": "green"},
         {"text": "mailinfra.co", "take": "offer", "block": "URL", "face": "front", "ink": "cream"},
         {"text": "PAY", "take": "pay", "when": "rest", "view": "pay", "blocks": ["P0", "P1", "P2"], "ink": "blue"},
-        {"text": "ONCE", "take": "pay", "when": "rest", "view": "pay", "blocks": [f"O{i}" for i in range(4)], "ink": "blue"},
-        {"text": "ITWORKS", "take": "pay", "when": "rest", "view": "pay", "blocks": [f"I{i}" for i in (0, 1, 3, 4, 5, 6, 7)], "ink": "green"},
+        {"text": "ONCEIT", "take": "pay", "when": "rest", "view": "pay", "blocks": [f"O{i}" for i in (0, 1, 2, 3, 5, 6)], "ink": "green"},
+        {"text": "WORKS", "take": "pay", "when": "rest", "view": "pay", "blocks": [f"I{i}" for i in range(5)], "ink": "green"},
         {"text": "mailinfra.co", "take": "pay", "block": "URL", "face": "front", "ink": "cream"}, {"print": "tick", "take": "pay", "block": "TICK", "face": "front", "ink": "cream"}]
     film["views"] = {
         "first": {"at": [0, 0, 1.9], "across": 6.8, "az": -24, "el": 3, "lens": 35, "f": 4, "px": [540, 900]},
@@ -113,7 +117,7 @@ def main():
         "rubble": {"at": "word:SPAM", "wide": 880, "el": 56, "az": 6, "lens": 45, "f": 8, "px": [540, 425]},
         "careful": {"at": [-6.2, 0, 3], "across": 7.8, "az": -67, "el": 4, "lens": 40, "f": 2.8, "px": [540, 860]},
         "apart": {"at": [0, 0.4, 2.0], "across": 18.5, "az": 14, "el": 58, "lens": 45, "f": 6.3, "px": [540, 800]},
-        "warm": {"at": [0, 0, 3.9], "across": 6.0, "az": 28, "el": 7, "lens": 65, "f": 3.5, "px": [540, 800]},
+        "warm": {"at": [0, 0, 3.8], "across": 8.0, "az": 9, "el": 6, "lens": 65, "f": 3.2, "px": [540, 760]},
         "limit": {"at": [0, 0, 8], "across": 23, "az": -3, "el": 2, "lens": 40, "f": 6.3},
         "steady": {"at": [6.2, 0, 3.6], "across": 9.6, "az": 62, "el": 3, "lens": 32, "f": 4, "px": [560, 830]},
         "day": {"at": [0, 1.5, 3.8], "across": 19, "az": 40, "el": 10, "lens": 32, "f": 8, "px": [540, 850]},
@@ -122,13 +126,14 @@ def main():
     film["shots"] = [
         {"from": 0, "view": "first", "what": "every send is a block", "push": 0.05}, {"from": sec(58), "view": "down", "what": "on your domain's tower"}, {"from": sec(106), "view": "climb", "what": "stack them slowly"},
         {"from": sec(183), "view": "shadow", "what": "its shadow first"}, {"from": sec(214), "view": "under", "what": "drop one giant", "hand": 0.3}, {"from": sec(247), "view": "hit", "what": "blast", "shake": 1},
-        {"from": sec(286), "view": "rain", "what": "it all comes down", "shake": 1}, {"from": sec(320), "view": "crash", "what": "down", "shake": 0.3}, {"from": sec(354), "view": "rubble", "what": "spam", "push": 0.05},
+        {"from": sec(286), "view": "rain", "what": "it all comes down", "shake": 1}, {"from": sec(320), "view": "crash", "what": "down", "shake": 0}, {"from": sec(354), "view": "rubble", "what": "spam", "push": 0.05},
         {"from": sec(428), "view": "careful", "what": "builds smaller towers", "push": 0.05}, {"from": sec(494), "view": "apart", "what": "separate domains", "orbit": -9}, {"from": sec(537), "view": "warm", "what": "warmed up"},
-        {"from": sec(568), "view": "limit", "what": "inside safe limits", "push": 0.07}, {"from": sec(621), "view": "steady", "what": "steady", "shake": 1, "push": 0.05}, {"from": sec(650), "view": "day", "what": "every single day", "orbit": 8},
+        {"from": sec(568), "view": "limit", "what": "inside safe limits", "push": 0.07}, {"from": sec(610), "view": "steady", "what": "steady", "shake": 1, "push": 0.05}, {"from": sec(650), "view": "day", "what": "every single day", "orbit": 8},
         {"from": sec(700), "view": "offer", "what": "start free", "push": 0.06}, {"from": sec(788), "view": "pay", "what": "pay once it works", "push": 0.05}]
     sun = lambda f, az, el, power=1.0, sky=1.0, **k: {"at": sec(f), "set": {"sun": {"az": az, "el": el, "power": power}, "sky": sky}, **k}  # noqa: E731
     film["light"] = [sun(0, -70, 17), sun(183, 4, 6, 1.1, 0.6), sun(214, -50, 24, 1.3, 1.7), sun(247, -70, 20), sun(354, -52, 38, 1.0), sun(377, -52, 38, 0.36, 1.5, secs=0.8), sun(428, -98, 15, 1.15), sun(494, -30, 21, 1.15),
-                     sun(537, -52, 20, 0.05, 0.9), sun(540, -52, 20, 1.5, 1.0, secs=0.6), sun(568, -30, 20, 1.1), sun(621, -88, 14, 1.15), sun(650, -88, 9, 1.1), sun(652, -40, 34, 1.2, secs=1.5), sun(700, -34, 18), sun(702, -20, 25, 1.05, secs=2.8), sun(788, -34, 24),
+                     sun(537, -52, 20, 0.05, 0.9), sun(540, -52, 20, 1.5, 1.0, secs=0.6), sun(568, -30, 20, 1.1), sun(610, -88, 14, 1.15), sun(650, -92, 9, 0.15, 0.8), sun(651, -66, 24, 1.25, 1.0, secs=0.35), sun(662, -42, 12, 0.10, 0.8, secs=0.42),
+                     sun(676, -92, 9, 0.10, 0.8), sun(677, -62, 27, 1.3, 1.05, secs=0.6), sun(700, -34, 18), sun(702, -20, 25, 1.05, secs=2.8), sun(788, -34, 24),
                      sun(800, -24, 27, 1.1, secs=2)]
     film["sound"] = {"hush": [{"at": sec(216), "secs": 0.7}], "clear_db": 8}
     for sh in film["shots"]:                             # only the giant shakes the camera; small blocks would make a gliding camera stutter

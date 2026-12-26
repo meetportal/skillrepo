@@ -38,7 +38,8 @@ def cast(film):
     """every block that exists once, with its colour and marks -> {(root, id): block}"""
     P, roots, B = film.paint_spec, lineage(film), {}
     names = P.get("colours") or tb.PALETTE[P["style"]]
-    for t, root in roots.items():
+    same = film.spec.get("paint_as", {})                      # {"one": "fall"}: the blocks of take one look like those of take fall
+    for t, root in sorted(roots.items(), key=lambda x: x[0] in same):
         used = {r["take"] for r in film.runs}
         if t not in used and not any(film.spec["takes"][x].get("from") == t for x in used):
             continue
@@ -55,7 +56,10 @@ def cast(film):
                 near = [o["colour"] for (r, _), o in B.items() if r == root and np.linalg.norm(np.array(o["pos"]) - b["pos"]) < 1.7]
                 order = sorted(names, key=lambda n: (near.count(n), tc.h01(film.id, root, b["id"], n)))
                 c = order[0]
-            B[root, b["id"]] = {**b, "key": f"{film.id}|{root}|{b['id']}", "colour": "wood" if c == "bare" else c, "style": style, "wear": b.get("wear", P["wear"]), "font": P["font"], "marks": {},
+            twin = B.get((same.get(t), b["id"]))
+            if twin is not None:
+                c = twin["colour"]
+            B[root, b["id"]] = {**b, "key": twin["key"] if twin is not None else f"{film.id}|{root}|{b['id']}", "colour": "wood" if c == "bare" else c, "style": style, "wear": b.get("wear", P["wear"]), "font": P["font"], "marks": {},
                                 "ink": c if c in tb.INK else ["red", "blue", "green"][int(tc.h01(b["id"]) * 3)], "framed": P.get("frames", True)}
     for p in film.paint:
         if p["take"] not in roots:
@@ -89,7 +93,7 @@ def cast(film):
             if b["shape"] != "cube" or w.get("take") and roots.get(w["take"]) != root:
                 continue
             for f in range(6):
-                if f not in b["marks"] and (root, id_, f) not in quiet and tc.h01("print", w["print"], b["key"], f) < w["share"]:
+                if f not in b["marks"] and (same.get(root, root), id_, f) not in quiet and tc.h01("print", w["print"], b["key"], f) < w["share"]:
                     b["marks"][f] = {"print": w["print"], "turn": int(4 * tc.h01(b["key"], f)) if f > 3 else 0, "ink": w.get("ink") or b["ink"]}
     return B, roots
 
