@@ -1,0 +1,1989 @@
+{
+ "duration": 28.7,
+ "vo_at": 0.15,
+ "haze": 0.7,
+ "room": {
+  "up": [
+   0.085,
+   0.1,
+   0.14
+  ],
+  "mid": [
+   0.075,
+   0.065,
+   0.075
+  ],
+  "down": [
+   0.07,
+   0.035,
+   0.018
+  ]
+ },
+ "grade": {
+  "exposure": 1.55,
+  "contrast": 1.12
+ },
+ "acts": [
+  {
+   "act": "theatre"
+  },
+  {
+   "act": "audience",
+   "front": -5.7,
+   "mood": [
+    {
+     "at": {
+      "word": 29,
+      "plus": -0.05
+     },
+     "do": "duck",
+     "secs": 0.8
+    },
+    {
+     "at": {
+      "word": 43
+     },
+     "do": "gasp",
+     "secs": 0.7
+    },
+    {
+     "at": {
+      "word": 61
+     },
+     "do": "jump",
+     "secs": 6
+    }
+   ],
+   "z": -0.42
+  },
+  {
+   "act": "host",
+   "pos": [
+    0,
+    0.6,
+    0
+   ],
+   "sign": [
+    {
+     "at": 0,
+     "text": [
+      "SPAM",
+      "FILTER"
+     ],
+     "tone": "name"
+    },
+    {
+     "at": 5.0,
+     "text": "MYTH",
+     "tone": "bad"
+    },
+    {
+     "at": 5.85,
+     "text": "",
+     "tone": "name"
+    },
+    {
+     "at": {
+      "word": 42,
+      "plus": 0.02
+     },
+     "text": "FACT",
+     "tone": "good"
+    },
+    {
+     "at": 17.35,
+     "text": "",
+     "tone": "good"
+    }
+   ],
+   "look": [
+    {
+     "at": 0,
+     "to": [
+      3.5,
+      -5,
+      1.0
+     ]
+    },
+    {
+     "at": 0.22,
+     "to": "camera"
+    },
+    {
+     "at": {
+      "word": 4
+     },
+     "to": [
+      -0.9,
+      -1.3,
+      1.6
+     ]
+    },
+    {
+     "at": {
+      "word": 6
+     },
+     "to": [
+      0.8,
+      -1.3,
+      1.5
+     ],
+     "secs": 0.5
+    },
+    {
+     "at": {
+      "word": 8
+     },
+     "to": [
+      -0.9,
+      -1.3,
+      1.2
+     ],
+     "secs": 0.15
+    },
+    {
+     "at": {
+      "word": 9
+     },
+     "to": [
+      0.8,
+      -1.3,
+      1.1
+     ],
+     "secs": 0.5
+    },
+    {
+     "at": 4.05,
+     "to": "camera"
+    },
+    {
+     "at": {
+      "word": 16
+     },
+     "to": "sender.0"
+    },
+    {
+     "at": {
+      "word": 21
+     },
+     "to": [
+      0,
+      -3,
+      0.8
+     ]
+    },
+    {
+     "at": 8.2,
+     "to": [
+      0,
+      -2,
+      6
+     ]
+    },
+    {
+     "at": 9.3,
+     "to": [
+      0,
+      -2,
+      1.0
+     ]
+    },
+    {
+     "at": {
+      "word": 30
+     },
+     "to": [
+      -0.6,
+      -3,
+      0.5
+     ]
+    },
+    {
+     "at": {
+      "word": 39,
+      "plus": -0.3
+     },
+     "to": "camera"
+    },
+    {
+     "at": {
+      "word": 41
+     },
+     "to": "camera"
+    },
+    {
+     "at": {
+      "word": 44
+     },
+     "to": [
+      0,
+      -3,
+      1.0
+     ]
+    },
+    {
+     "at": {
+      "word": 61
+     },
+     "to": [
+      0,
+      -4,
+      1.0
+     ]
+    },
+    {
+     "at": 27.4,
+     "to": "camera"
+    }
+   ],
+   "lids": [
+    {
+     "at": 0,
+     "open": 0.42,
+     "low": 0.45,
+     "brow": 0,
+     "tilt": 0,
+     "jaw": 0,
+     "pupil": 1
+    },
+    {
+     "at": 0.2,
+     "open": 0.95,
+     "low": 0.85,
+     "brow": 0.6
+    },
+    {
+     "at": {
+      "word": 4
+     },
+     "open": 0.66,
+     "low": 0.6,
+     "brow": 0
+    },
+    {
+     "at": {
+      "word": 13
+     },
+     "open": 0.5,
+     "low": 0.35,
+     "brow": 0.8,
+     "pupil": 0.8,
+     "tilt": 5
+    },
+    {
+     "at": 5.0,
+     "open": 0.9,
+     "low": 0.8,
+     "tilt": 0,
+     "pupil": 0.8
+    },
+    {
+     "at": {
+      "word": 16
+     },
+     "open": 0.7,
+     "low": 0.6
+    },
+    {
+     "at": 8.3,
+     "open": 1.0,
+     "low": 1.0,
+     "brow": 1,
+     "pupil": 0.6
+    },
+    {
+     "at": {
+      "word": 30
+     },
+     "open": 0.7,
+     "low": 0.6,
+     "brow": 0,
+     "pupil": 1
+    },
+    {
+     "at": {
+      "word": 39,
+      "plus": -0.1
+     },
+     "open": 0.42,
+     "low": 0.75,
+     "brow": 0.9,
+     "tilt": -9,
+     "pupil": 1.25
+    },
+    {
+     "at": {
+      "word": 41
+     },
+     "open": 0.95,
+     "low": 0.85,
+     "tilt": 0,
+     "brow": 0.5,
+     "pupil": 1
+    },
+    {
+     "at": 27.3,
+     "open": 0.55,
+     "low": 0.3
+    }
+   ],
+   "lean": [
+    {
+     "at": 0,
+     "deg": 0,
+     "nod": 0,
+     "turn": 0,
+     "up": 0
+    },
+    {
+     "at": {
+      "word": 4
+     },
+     "nod": 6
+    },
+    {
+     "at": 4.1,
+     "nod": 3,
+     "turn": 4
+    },
+    {
+     "at": 5.0,
+     "nod": 0,
+     "turn": 0
+    },
+    {
+     "at": {
+      "word": 16
+     },
+     "nod": 7
+    },
+    {
+     "at": 8.2,
+     "nod": -4
+    },
+    {
+     "at": {
+      "word": 30
+     },
+     "nod": 2
+    },
+    {
+     "at": {
+      "word": 39,
+      "plus": -0.2
+     },
+     "deg": -5,
+     "nod": 5
+    },
+    {
+     "at": {
+      "word": 41
+     },
+     "deg": 0,
+     "nod": 0
+    },
+    {
+     "at": 23.0,
+     "up": 0.62,
+     "secs": 0.3
+    }
+   ]
+  },
+  {
+   "act": "banner",
+   "text": [
+    "EMAIL",
+    "PADHTA?"
+   ],
+   "size": [
+    2.5,
+    1.66
+   ],
+   "pos": [
+    0,
+    -1.5,
+    1.28
+   ],
+   "at": 1.53,
+   "shred": 4.99,
+   "until": 5.66
+  },
+  {
+   "act": "podium",
+   "pos": [
+    0.0,
+    -3.0,
+    0
+   ],
+   "size": [
+    0.45,
+    0.1
+   ],
+   "from": 5.6,
+   "until": 7.0
+  },
+  {
+   "act": "figures",
+   "name": "sender",
+   "w": 0.95,
+   "cast": [
+    {
+     "from": 5.6,
+     "until": 7.0,
+     "path": [
+      {
+       "at": 0,
+       "pos": [
+        0,
+        -3.0,
+        0.44
+       ],
+       "yaw": 0
+      }
+     ],
+     "wide": 1.35,
+     "look": [
+      -0.4,
+      0.9
+     ],
+     "tremble": 1
+    }
+   ]
+  },
+  {
+   "act": "letters",
+   "name": "kisne",
+   "text": [
+    "KISNE",
+    "BHEJA?"
+   ],
+   "size": 0.56,
+   "pos": [
+    0,
+    -1.7,
+    0.8
+   ],
+   "style": "fact",
+   "way": "rise",
+   "at": {
+    "word": 16,
+    "plus": -0.1
+   },
+   "step": 0.02,
+   "out": {
+    "at": 7.0,
+    "how": "cut"
+   },
+   "rail": true,
+   "rail_from": 5.6
+  },
+  {
+   "act": "letters",
+   "name": "naya",
+   "text": [
+    "NAYA",
+    "DOMAIN"
+   ],
+   "size": 0.56,
+   "pos": [
+    0,
+    -1.0,
+    0
+   ],
+   "style": "cream",
+   "way": "drop",
+   "at": {
+    "word": 21,
+    "plus": 0.02
+   },
+   "step": 0.03,
+   "out": {
+    "at": 10.54,
+    "how": "cut"
+   },
+   "since": 7.0
+  },
+  {
+   "act": "flood",
+   "at": 8.25,
+   "pos": [
+    0,
+    -1.0,
+    0
+   ],
+   "count": 260,
+   "press": "spam",
+   "solids": [
+    {
+     "size": [
+      2.6,
+      0.2,
+      0.62
+     ],
+     "at": [
+      0,
+      0,
+      0.31
+     ]
+    },
+    {
+     "size": [
+      1.8,
+      0.2,
+      0.62
+     ],
+     "at": [
+      0,
+      0,
+      0.98
+     ]
+    }
+   ],
+   "until": 11.4
+  },
+  {
+   "act": "press",
+   "name": "spam",
+   "text": "SPAM",
+   "at": {
+    "word": 29,
+    "plus": 0.06
+   },
+   "pos": [
+    0,
+    -1.0,
+    0
+   ],
+   "until": 11.4
+  },
+  {
+   "act": "trap",
+   "labels": [
+    "COLD EMAIL",
+    "INVOICE"
+   ],
+   "pos": [
+    -0.75,
+    -2.0,
+    0
+   ],
+   "at": {
+    "end": 34,
+    "plus": 0.05
+   },
+   "pull": {
+    "word": 35,
+    "plus": 0.15
+   },
+   "since": 11.4,
+   "until": 15.15,
+   "close": 15.2
+  },
+  {
+   "act": "letters",
+   "name": "main1",
+   "text": [
+    "MAIN",
+    "DOMAIN"
+   ],
+   "size": 0.29,
+   "pos": [
+    -0.78,
+    -1.0,
+    1.02
+   ],
+   "style": "cream",
+   "way": "set",
+   "at": 11.4,
+   "out": {
+    "at": 13.0,
+    "how": "cut"
+   },
+   "rail": true,
+   "rail_from": 11.4
+  },
+  {
+   "act": "letters",
+   "name": "main",
+   "text": [
+    "MAIN",
+    "DOMAIN"
+   ],
+   "size": 0.42,
+   "pos": [
+    0,
+    -0.9,
+    1.0
+   ],
+   "style": "cream",
+   "way": "set",
+   "at": 12.99,
+   "out": {
+    "at": 14.0,
+    "how": "cut"
+   },
+   "rail": true,
+   "rail_from": 12.99
+  },
+  {
+   "act": "houses",
+   "pos": [
+    0,
+    -2.0,
+    0
+   ],
+   "at": 17.05,
+   "warm": {
+    "word": 47
+   },
+   "warm_secs": 1.2,
+   "until": 20.35
+  },
+  {
+   "act": "letters",
+   "name": "alag",
+   "text": [
+    "ALAG",
+    "DOMAINS"
+   ],
+   "size": 0.56,
+   "pos": [
+    0,
+    -1.2,
+    1.75
+   ],
+   "rail": true,
+   "rail_from": 17.0,
+   "style": "fact",
+   "way": "drop",
+   "at": {
+    "word": 44
+   },
+   "step": 0.05,
+   "out": {
+    "at": 18.7,
+    "how": "cut"
+   },
+   "since": 17.17
+  },
+  {
+   "act": "letters",
+   "name": "warm",
+   "text": "WARM-UP",
+   "size": 0.3,
+   "pos": [
+    0,
+    -2.0,
+    1.8
+   ],
+   "style": "fact",
+   "way": "set",
+   "at": 18.7,
+   "lit": [
+    {
+     "at": 0,
+     "level": 0.03
+    },
+    {
+     "at": {
+      "word": 47,
+      "plus": 0.1
+     },
+     "level": 1.1,
+     "step": 0.13
+    }
+   ],
+   "rail": true,
+   "rail_from": 18.7,
+   "out": {
+    "at": 20.35,
+    "how": "cut"
+   }
+  },
+  {
+   "act": "gate",
+   "pos": [
+    40,
+    0,
+    0
+   ],
+   "at": {
+    "word": 52,
+    "plus": -0.05
+   },
+   "ride": 20.4,
+   "size": 0.6
+  },
+  {
+   "act": "letters",
+   "name": "brand",
+   "text": "MAILINFRA",
+   "size": 0.6,
+   "pos": [
+    40,
+    6.1,
+    2.1
+   ],
+   "rail": true,
+   "rail_from": 20,
+   "style": "fact",
+   "way": "pop",
+   "at": {
+    "word": 57,
+    "plus": -0.55
+   },
+   "step": 0.05,
+   "out": {
+    "at": 23.88,
+    "how": "cut"
+   }
+  },
+  {
+   "act": "letters",
+   "name": "free",
+   "text": [
+    "FREE MEIN",
+    "START KARO"
+   ],
+   "size": 0.56,
+   "pos": [
+    0,
+    -2.2,
+    1.62
+   ],
+   "rail": "each",
+   "rail_from": 23.85,
+   "style": "fact",
+   "way": "drop",
+   "at": {
+    "word": 61
+   },
+   "step": 0.045,
+   "board": [
+    3.35,
+    -1.62,
+    1.4
+   ],
+   "since": 23.86,
+   "font": "anton",
+   "width": 2.86,
+   "lead": 0.16,
+   "bevel": 0.028
+  },
+  {
+   "act": "letters",
+   "name": "address",
+   "text": "mailinfra.co",
+   "size": 0.4,
+   "pos": [
+    0,
+    -2.2,
+    1.08
+   ],
+   "style": "good",
+   "way": "pop",
+   "at": {
+    "word": 64,
+    "plus": 0.1
+   },
+   "step": 0.02,
+   "font": "anton",
+   "width": 3.0,
+   "bevel": 0.028
+  },
+  {
+   "act": "letters",
+   "name": "pay",
+   "text": [
+    "PAISE TAB,",
+    "JAB KAAM KARE"
+   ],
+   "size": 0.42,
+   "pos": [
+    0,
+    -2.2,
+    0.08
+   ],
+   "style": "fact",
+   "way": "rise",
+   "at": {
+    "word": 65
+   },
+   "step": 0.045,
+   "font": "anton",
+   "width": 2.86,
+   "lead": 0.16,
+   "bevel": 0.028
+  },
+  {
+   "act": "confetti",
+   "at": 25.2
+  },
+  {
+   "act": "figures",
+   "name": "small",
+   "w": 0.72,
+   "cast": [
+    {
+     "from": 0,
+     "until": 1.5,
+     "path": [
+      {
+       "at": 0,
+       "pos": [
+        1.0,
+        -1.7,
+        0.8
+       ],
+       "yaw": 35
+      },
+      {
+       "at": 0.35,
+       "pos": [
+        1.03,
+        -1.75,
+        0.8
+       ],
+       "yaw": 8,
+       "secs": 0.3,
+       "hop": 0.12
+      }
+     ],
+     "wide": 1.3,
+     "tremble": 1,
+     "look": [
+      -0.7,
+      0.9
+     ]
+    }
+   ]
+  },
+  {
+   "act": "podium",
+   "name": "stand",
+   "pos": [
+    1.0,
+    -1.7,
+    0
+   ],
+   "size": [
+    0.4,
+    0.54
+   ],
+   "until": 1.5
+  }
+ ],
+ "lights": [
+  {
+   "name": "key",
+   "at": [
+    -4.2,
+    -6.5,
+    6.6
+   ],
+   "to": [
+    0,
+    0,
+    1.8
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "power": 260,
+   "cone": 46,
+   "radius": 0.45,
+   "beam": 0.8
+  },
+  {
+   "name": "front",
+   "at": [
+    2.6,
+    -7.5,
+    3.2
+   ],
+   "to": [
+    0,
+    0,
+    2.3
+   ],
+   "color": [
+    1.0,
+    0.86,
+    0.7
+   ],
+   "power": 230,
+   "cone": 50,
+   "radius": 0.6,
+   "beam": 0.15
+  },
+  {
+   "name": "rim",
+   "at": [
+    4.6,
+    3.0,
+    6.8
+   ],
+   "to": [
+    0,
+    -0.6,
+    1.8
+   ],
+   "color": [
+    0.35,
+    0.75,
+    1.0
+   ],
+   "power": 230,
+   "cone": 60,
+   "radius": 0.4,
+   "beam": 1.0
+  },
+  {
+   "name": "top",
+   "at": [
+    -1.4,
+    1.6,
+    7.4
+   ],
+   "to": [
+    0,
+    -1.2,
+    0.4
+   ],
+   "color": [
+    1.0,
+    0.72,
+    0.42
+   ],
+   "power": 170,
+   "cone": 48,
+   "radius": 0.4,
+   "beam": 1.6
+  },
+  {
+   "name": "back",
+   "at": [
+    0,
+    0.5,
+    8.2
+   ],
+   "to": [
+    0,
+    5.0,
+    2.5
+   ],
+   "color": [
+    0.45,
+    0.85,
+    1.0
+   ],
+   "power": 150,
+   "cone": 100,
+   "radius": 0.5,
+   "beam": 0.2
+  },
+  {
+   "name": "alarm",
+   "at": [
+    4.4,
+    -5.5,
+    5.6
+   ],
+   "to": [
+    0,
+    -0.6,
+    1.6
+   ],
+   "color": [
+    1.0,
+    0.05,
+    0.025
+   ],
+   "power": 420,
+   "cone": 60,
+   "radius": 0.4,
+   "beam": 1.0,
+   "level": 0
+  },
+  {
+   "name": "eye",
+   "at": "host.eye",
+   "to": "sender.0",
+   "color": [
+    1.0,
+    0.93,
+    0.75
+   ],
+   "power": 380,
+   "cone": 20,
+   "radius": 0.1,
+   "beam": 5,
+   "level": 0
+  },
+  {
+   "name": "gate",
+   "at": [
+    40,
+    5.6,
+    5.2
+   ],
+   "to": [
+    40,
+    -3.5,
+    0.0
+   ],
+   "color": [
+    1.0,
+    0.74,
+    0.4
+   ],
+   "power": 300,
+   "cone": 80,
+   "radius": 0.6,
+   "beam": 0.4,
+   "level": 0
+  },
+  {
+   "name": "gatekey",
+   "at": [
+    38.0,
+    -11.5,
+    5.5
+   ],
+   "to": [
+    40,
+    0,
+    2.4
+   ],
+   "color": [
+    1.0,
+    0.84,
+    0.64
+   ],
+   "power": 420,
+   "cone": 95,
+   "radius": 0.45,
+   "beam": 0.5,
+   "level": 0
+  },
+  {
+   "name": "gatehall",
+   "at": [
+    38.0,
+    1.0,
+    5.5
+   ],
+   "to": [
+    40.4,
+    7,
+    2.4
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.52
+   ],
+   "power": 210,
+   "cone": 75,
+   "radius": 0.5,
+   "beam": 0.5,
+   "level": 0
+  },
+  {
+   "name": "house",
+   "at": [
+    -5,
+    -14,
+    7
+   ],
+   "to": [
+    0,
+    -6.5,
+    -0.4
+   ],
+   "color": [
+    1.0,
+    0.62,
+    0.34
+   ],
+   "power": 430,
+   "cone": 75,
+   "radius": 0.5,
+   "beam": 0.3
+  },
+  {
+   "name": "pitlamp",
+   "at": [
+    -0.2,
+    -2.4,
+    -6.4
+   ],
+   "to": [
+    -0.75,
+    -2.0,
+    -1
+   ],
+   "color": [
+    1.0,
+    0.45,
+    0.3
+   ],
+   "power": 280,
+   "cone": 70,
+   "radius": 0.3,
+   "beam": 0.2,
+   "level": 0
+  },
+  {
+   "name": "gatefill",
+   "at": [
+    42.5,
+    -10.5,
+    3.0
+   ],
+   "to": [
+    40,
+    -2,
+    1.5
+   ],
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "power": 170,
+   "cone": 90,
+   "radius": 0.5,
+   "beam": 0.1,
+   "level": 0
+  }
+ ],
+ "light": [
+  {
+   "at": 4.85,
+   "set": {
+    "rollers": 1
+   },
+   "secs": 0.1
+  },
+  {
+   "at": 4.97,
+   "set": {
+    "alarm": 0.8,
+    "key": 0.3,
+    "top": 0.4,
+    "rim": 0.4,
+    "bulbs": 0.35,
+    "bad": 1,
+    "front": 0.35
+   },
+   "secs": 0.18
+  },
+  {
+   "at": 5.6,
+   "set": {
+    "alarm": 0,
+    "eye": 1,
+    "key": 0.1,
+    "top": 0.15,
+    "rim": 0.5,
+    "bulbs": 0.35,
+    "back": 0.4,
+    "rollers": 0,
+    "bad": 0,
+    "front": 0.12
+   },
+   "secs": 0.1
+  },
+  {
+   "at": 7.0,
+   "set": {
+    "eye": 0,
+    "key": 1,
+    "top": 1,
+    "rim": 1,
+    "bulbs": 1,
+    "back": 1,
+    "front": 1
+   },
+   "secs": 0.05
+  },
+  {
+   "at": 8.3,
+   "set": {
+    "key": 0.65,
+    "top": 0.8
+   },
+   "secs": 1.4
+  },
+  {
+   "at": 10.46,
+   "set": {
+    "alarm": 0.9,
+    "key": 0.22,
+    "top": 0.25,
+    "rim": 0.5,
+    "bulbs": 0.2,
+    "back": 0.3,
+    "bad": 1,
+    "front": 0.3
+   },
+   "secs": 0.2
+  },
+  {
+   "at": 11.4,
+   "set": {
+    "alarm": 0.25,
+    "key": 0.7,
+    "top": 0.8,
+    "rim": 0.9,
+    "bulbs": 0.6,
+    "front": 0.8
+   },
+   "secs": 0.1
+  },
+  {
+   "at": 13.02,
+   "set": {
+    "alarm": 0.75,
+    "key": 0.35,
+    "front": 0.45,
+    "pitlamp": 1
+   },
+   "secs": 0.25
+  },
+  {
+   "at": 15.12,
+   "set": {
+    "alarm": 0.0,
+    "key": 0.55,
+    "top": 0.5,
+    "rim": 0.9,
+    "bulbs": 0.3,
+    "bad": 0,
+    "front": 0.7,
+    "pitlamp": 0
+   },
+   "secs": 0.1
+  },
+  {
+   "at": 16.7,
+   "set": {
+    "key": 1.15,
+    "top": 1.3,
+    "rim": 0.8,
+    "back": 1.2,
+    "bulbs": 1.1,
+    "good": 1,
+    "front": 1.1
+   },
+   "secs": 0.4
+  },
+  {
+   "at": 20.35,
+   "set": {
+    "key": 0,
+    "top": 0,
+    "rim": 0,
+    "back": 0,
+    "gate": 1,
+    "gatekey": 1,
+    "gatehall": 1,
+    "front": 0,
+    "house": 0,
+    "gatefill": 1
+   },
+   "secs": 0.03
+  },
+  {
+   "at": 23.86,
+   "set": {
+    "key": 1.1,
+    "top": 1.3,
+    "rim": 0.9,
+    "back": 1.3,
+    "gate": 0,
+    "gatekey": 0,
+    "gatehall": 0,
+    "front": 1.1,
+    "house": 1,
+    "host": 1,
+    "bulbs": 0.8,
+    "gatefill": 0
+   },
+   "secs": 0.03
+  }
+ ],
+ "shots": [
+  {
+   "name": "hook",
+   "from": 0,
+   "at": [
+    1.1,
+    -7.6,
+    1.7
+   ],
+   "to": [
+    0,
+    0.3,
+    3.05
+   ],
+   "fov": 44,
+   "focus": [
+    0,
+    -0.2,
+    3.0
+   ],
+   "aperture": 0.05,
+   "move": {
+    "at": [
+     0.8,
+     -7.0,
+     1.8
+    ]
+   }
+  },
+  {
+   "name": "claim",
+   "from": 1.55,
+   "at": [
+    -2.4,
+    -9.6,
+    1.5
+   ],
+   "to": [
+    0,
+    -1.2,
+    2.25
+   ],
+   "fov": 40,
+   "aperture": 0.06,
+   "move": {
+    "at": [
+     -1.6,
+     -9.2,
+     1.6
+    ]
+   },
+   "fit": {
+    "words": [
+     "EMAIL",
+     "PADHTA?"
+    ],
+    "y": 860,
+    "fill": 0.97
+   }
+  },
+  {
+   "name": "eye",
+   "from": 4.08,
+   "at": [
+    0.55,
+    -2.75,
+    2.95
+   ],
+   "to": [
+    0.02,
+    -0.3,
+    2.86
+   ],
+   "fov": 38,
+   "focus": [
+    0,
+    -0.3,
+    2.85
+   ],
+   "aperture": 0.03,
+   "move": {
+    "at": [
+     0.42,
+     -2.35,
+     2.92
+    ]
+   }
+  },
+  {
+   "name": "shred",
+   "from": 4.93,
+   "at": [
+    2.2,
+    -7.4,
+    1.3
+   ],
+   "to": [
+    0,
+    -0.4,
+    2.95
+   ],
+   "fov": 46,
+   "focus": [
+    0,
+    -1.0,
+    2.6
+   ],
+   "aperture": 0.03
+  },
+  {
+   "name": "sender",
+   "from": 5.62,
+   "at": [
+    -1.3,
+    -8,
+    1.7
+   ],
+   "to": [
+    0,
+    -1.6,
+    1.2
+   ],
+   "fov": 40,
+   "aperture": 0.035,
+   "move": {
+    "at": [
+     -0.8,
+     -8,
+     1.6
+    ]
+   },
+   "fit": {
+    "words": [
+     "KISNE",
+     "BHEJA?"
+    ],
+    "fill": 0.92,
+    "y": 900
+   }
+  },
+  {
+   "name": "naya",
+   "from": 7.0,
+   "at": [
+    -3.8,
+    -5.6,
+    1.3
+   ],
+   "to": [
+    0,
+    -1.0,
+    1.0
+   ],
+   "fov": 42,
+   "aperture": 0.05,
+   "move": {
+    "at": [
+     -3.1,
+     -5.9,
+     1.2
+    ]
+   },
+   "fit": {
+    "words": [
+     "NAYA",
+     "DOMAIN"
+    ],
+    "fill": 0.98,
+    "y": 900
+   }
+  },
+  {
+   "name": "flood",
+   "from": 8.0,
+   "at": [
+    2.6,
+    -5.6,
+    4.6
+   ],
+   "to": [
+    0,
+    -0.9,
+    1.1
+   ],
+   "fov": 44,
+   "focus": [
+    0,
+    -1.2,
+    0.8
+   ],
+   "aperture": 0.05,
+   "move": {
+    "at": [
+     2.0,
+     -5.2,
+     5.0
+    ]
+   }
+  },
+  {
+   "name": "slam",
+   "from": 10.2,
+   "at": [
+    -1.2,
+    -7,
+    0.75
+   ],
+   "to": [
+    0,
+    -1.0,
+    0.9
+   ],
+   "fov": 44,
+   "aperture": 0.04,
+   "fit": {
+    "words": [
+     "SPAM"
+    ],
+    "fill": 0.86,
+    "y": 900,
+    "x": 535
+   }
+  },
+  {
+   "name": "pair",
+   "from": 11.4,
+   "at": [
+    -1.7,
+    -6,
+    0.95
+   ],
+   "to": [
+    -0.86,
+    -2.0,
+    0.78
+   ],
+   "fov": 45,
+   "focus": [
+    -0.4,
+    -2.0,
+    0.5
+   ],
+   "aperture": 0.05,
+   "move": {
+    "at": [
+     -1.1,
+     -5.5,
+     0.95
+    ]
+   }
+  },
+  {
+   "name": "drop",
+   "from": 13.0,
+   "at": [
+    1.6,
+    -6.5,
+    4.2
+   ],
+   "to": [
+    0,
+    -1.6,
+    0.8
+   ],
+   "fov": 38,
+   "aperture": 0.05,
+   "fit": {
+    "words": [
+     "MAIN",
+     "DOMAIN"
+    ],
+    "fill": 0.84,
+    "y": 520,
+    "x": 600
+   },
+   "move": {
+    "at": [
+     1.2,
+     -6.5,
+     4.4
+    ]
+   }
+  },
+  {
+   "name": "pit",
+   "from": 14.0,
+   "at": [
+    -0.75,
+    -2.35,
+    -4.9
+   ],
+   "to": [
+    -0.75,
+    -2.0,
+    0
+   ],
+   "fov": 44,
+   "focus": [
+    -0.75,
+    -2,
+    -3.2
+   ],
+   "aperture": 0.03,
+   "center": [
+    -0.75,
+    -2,
+    -2.5
+   ],
+   "roll": 180
+  },
+  {
+   "name": "sorry",
+   "from": 15.12,
+   "at": [
+    -2.3,
+    -4.6,
+    2.0
+   ],
+   "to": [
+    0,
+    -0.1,
+    2.45
+   ],
+   "fov": 38,
+   "focus": [
+    0,
+    -0.35,
+    2.7
+   ],
+   "aperture": 0.05,
+   "move": {
+    "at": [
+     -2.0,
+     -4.3,
+     2.05
+    ]
+   }
+  },
+  {
+   "name": "turn",
+   "from": 16.25,
+   "at": [
+    0.6,
+    -13.0,
+    2.2
+   ],
+   "to": [
+    0,
+    0,
+    3.1
+   ],
+   "fov": 38,
+   "focus": [
+    0,
+    0,
+    3
+   ],
+   "aperture": 0.07,
+   "move": {
+    "at": [
+     0.3,
+     -11.6,
+     3.0
+    ]
+   },
+   "ease": "out"
+  },
+  {
+   "name": "houses",
+   "from": 17.17,
+   "at": [
+    -3.0,
+    -7.8,
+    2.6
+   ],
+   "to": [
+    0,
+    -1.8,
+    1.9
+   ],
+   "fov": 36,
+   "aperture": 0.05,
+   "move": {
+    "at": [
+     -1.2,
+     -7.8,
+     2.4
+    ]
+   },
+   "fit": {
+    "words": [
+     "ALAG",
+     "DOMAINS"
+    ],
+    "fill": 0.97,
+    "y": 560
+   }
+  },
+  {
+   "name": "warm",
+   "from": 18.7,
+   "at": [
+    2.4,
+    -7,
+    1.9
+   ],
+   "to": [
+    0,
+    -2.2,
+    1.5
+   ],
+   "fov": 34,
+   "aperture": 0.05,
+   "move": {
+    "at": [
+     1.5,
+     -7,
+     1.8
+    ]
+   },
+   "fit": {
+    "words": [
+     "WARM-UP"
+    ],
+    "fill": 0.95,
+    "y": 480
+   }
+  },
+  {
+   "name": "gate",
+   "from": 20.35,
+   "at": [
+    40.8,
+    -9.6,
+    1.7
+   ],
+   "to": [
+    40,
+    0,
+    3.45
+   ],
+   "fov": 46,
+   "focus": [
+    40,
+    0,
+    3
+   ],
+   "aperture": 0.03,
+   "move": [
+    {
+     "at": [
+      40.5,
+      -6.0,
+      1.6
+     ],
+     "to": [
+      40,
+      2,
+      2.7
+     ],
+     "focus": [
+      40,
+      2,
+      3
+     ]
+    },
+    {
+     "at": [
+      40.0,
+      0.5,
+      1.9
+     ],
+     "to": [
+      40,
+      6.5,
+      2.6
+     ],
+     "focus": [
+      40,
+      6,
+      2.5
+     ]
+    }
+   ],
+   "ease": "in",
+   "probe": [
+    40,
+    -2,
+    2
+   ],
+   "box": [
+    [
+     33.5,
+     -13,
+     0
+    ],
+    [
+     46.5,
+     7.4,
+     8.5
+    ]
+   ],
+   "center": [
+    40,
+    -1,
+    1.5
+   ],
+   "room_size": 9
+  },
+  {
+   "name": "brand",
+   "from": 21.95,
+   "at": [
+    39.0,
+    1.6,
+    0.6
+   ],
+   "to": [
+    40,
+    6,
+    2.3
+   ],
+   "fov": 80,
+   "aperture": 0.05,
+   "move": {
+    "at": [
+     39.6,
+     1.6,
+     0.6
+    ]
+   },
+   "probe": [
+    40,
+    2,
+    2
+   ],
+   "box": [
+    [
+     33.5,
+     -3,
+     0
+    ],
+    [
+     46.5,
+     7.4,
+     8.5
+    ]
+   ],
+   "center": [
+    40,
+    4,
+    1.5
+   ],
+   "room_size": 7,
+   "fit": {
+    "words": [
+     "MAILINFRA"
+    ],
+    "fill": 0.98,
+    "y": 720
+   }
+  },
+  {
+   "name": "free",
+   "from": 23.86,
+   "at": [
+    2.0,
+    -7,
+    1.8
+   ],
+   "to": [
+    0,
+    -2,
+    1.9
+   ],
+   "fov": 40,
+   "aperture": 0.04,
+   "move": {
+    "at": [
+     1.2,
+     -7,
+     1.7
+    ]
+   },
+   "fit": {
+    "words": [
+     "FREE MEIN",
+     "START KARO",
+     "mailinfra.co"
+    ],
+    "fill": 0.97,
+    "y": 790
+   }
+  },
+  {
+   "name": "offer",
+   "from": 25.08,
+   "at": [
+    -0.9,
+    -8,
+    1.5
+   ],
+   "to": [
+    0,
+    -2,
+    1.35
+   ],
+   "fov": 42,
+   "aperture": 0.05,
+   "move": {
+    "at": [
+     0.5,
+     -8,
+     1.75
+    ],
+    "fill": 0.96
+   },
+   "ease": "linear",
+   "fit": {
+    "words": [
+     "FREE MEIN",
+     "START KARO",
+     "mailinfra.co",
+     "PAISE TAB,",
+     "JAB KAAM KARE"
+    ],
+    "fill": 0.97,
+    "y": 785
+   }
+  }
+ ],
+ "sound": {
+  "gain": {
+   "slam": 1.2
+  },
+  "add": [
+   {
+    "at": 20.55,
+    "kind": "whoosh",
+    "secs": 1.4,
+    "gain": 0.8
+   },
+   {
+    "at": 9.7,
+    "kind": "riser",
+    "secs": 0.82,
+    "gain": 0.8
+   },
+   {
+    "at": 5.6,
+    "kind": "hum",
+    "secs": 1.3
+   },
+   {
+    "at": 4.35,
+    "kind": "drum",
+    "gain": 0.5
+   },
+   {
+    "at": 4.72,
+    "kind": "drum",
+    "gain": 0.7
+   },
+   {
+    "at": 0.2,
+    "kind": "lid",
+    "gain": 1.5
+   }
+  ]
+ }
+}

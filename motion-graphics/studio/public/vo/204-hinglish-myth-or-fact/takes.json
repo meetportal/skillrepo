@@ -1,0 +1,211 @@
+[
+ {
+  "line": 0,
+  "from": "74-hinglish-sorting-line",
+  "words": [
+   1,
+   4
+  ],
+  "start": 0.0,
+  "length": 1.26,
+  "gap_after": 0.192
+ },
+ {
+  "line": 1,
+  "from": "74-hinglish-sorting-line",
+  "words": [
+   5,
+   12
+  ],
+  "start": 1.452,
+  "length": 2.335,
+  "gap_after": 0.231
+ },
+ {
+  "line": 2,
+  "from": "74-hinglish-sorting-line",
+  "words": [
+   13,
+   14
+  ],
+  "start": 4.017,
+  "length": 0.654,
+  "gap_after": 0.346
+ },
+ {
+  "line": 3,
+  "from": "74-hinglish-sorting-line",
+  "words": [
+   15,
+   21
+  ],
+  "start": 5.017,
+  "length": 1.702,
+  "gap_after": 0.25
+ },
+ {
+  "line": 4,
+  "from": "74-hinglish-sorting-line",
+  "words": [
+   22,
+   23
+  ],
+  "start": 6.969,
+  "length": 0.87,
+  "gap_after": 0.115
+ },
+ {
+  "line": 5,
+  "from": "74-hinglish-sorting-line",
+  "words": [
+   24,
+   29
+  ],
+  "start": 7.955,
+  "length": 1.918,
+  "gap_after": 0.404
+ },
+ {
+  "line": 6,
+  "from": "74-hinglish-sorting-line",
+  "words": [
+   30,
+   30
+  ],
+  "start": 10.277,
+  "length": 0.712,
+  "gap_after": 0.365
+ },
+ {
+  "line": 7,
+  "from": "74-hinglish-sorting-line",
+  "words": [
+   31,
+   35
+  ],
+  "start": 11.354,
+  "length": 1.505,
+  "gap_after": 0.192
+ },
+ {
+  "line": 8,
+  "from": "74-hinglish-sorting-line",
+  "words": [
+   36,
+   39
+  ],
+  "start": 13.051,
+  "length": 1.803,
+  "gap_after": 0.231
+ },
+ {
+  "line": 9,
+  "from": "74-hinglish-sorting-line",
+  "words": [
+   40,
+   41
+  ],
+  "start": 15.085,
+  "length": 0.743,
+  "gap_after": 0.346
+ },
+ {
+  "line": 10,
+  "from": "74-hinglish-sorting-line",
+  "words": [
+   42,
+   44
+  ],
+  "start": 16.174,
+  "length": 0.74,
+  "gap_after": 0.212
+ },
+ {
+  "line": 11,
+  "from": "74-hinglish-sorting-line",
+  "words": [
+   45,
+   47
+  ],
+  "start": 17.126,
+  "length": 1.216,
+  "gap_after": 0.192
+ },
+ {
+  "line": 12,
+  "from": "74-hinglish-sorting-line",
+  "words": [
+   48,
+   52
+  ],
+  "start": 18.535,
+  "length": 1.447,
+  "gap_after": 0.288
+ },
+ {
+  "line": 13,
+  "from": "74-hinglish-sorting-line",
+  "words": [
+   63,
+   63
+  ],
+  "start": 20.27,
+  "length": 0.596,
+  "gap_after": 0.115
+ },
+ {
+  "line": 14,
+  "from": "74-hinglish-sorting-line",
+  "words": [
+   64,
+   65
+  ],
+  "start": 20.982,
+  "length": 0.601,
+  "gap_after": 0.269
+ },
+ {
+  "line": 15,
+  "from": "74-hinglish-sorting-line",
+  "words": [
+   66,
+   71
+  ],
+  "start": 21.852,
+  "length": 1.716,
+  "gap_after": 0.212
+ },
+ {
+  "line": 16,
+  "from": "74-hinglish-sorting-line",
+  "words": [
+   72,
+   75
+  ],
+  "start": 23.78,
+  "length": 0.947,
+  "gap_after": 0.25
+ },
+ {
+  "line": 17,
+  "from": "74-hinglish-sorting-line",
+  "words": [
+   76,
+   77
+  ],
+  "start": 24.977,
+  "length": 0.712,
+  "gap_after": 0.115
+ },
+ {
+  "line": 18,
+  "from": "74-hinglish-sorting-line",
+  "words": [
+   78,
+   80
+  ],
+  "start": 25.804,
+  "length": 0.832,
+  "gap_after": 0.0
+ }
+]
