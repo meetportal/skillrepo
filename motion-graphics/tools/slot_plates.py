@@ -399,6 +399,8 @@ def prints(spec, m):
             a = (np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8)
             cv2.imwrite(str(p), a[..., ::-1] if a.ndim == 3 else a)
         return str(p)
+    if "trim" in m:
+        m["colors"] = {"trim": m["trim"], **m.get("colors", {})}
     own = lambda k: str(pathlib.Path(spec["dir"]) / m[k]) if m.get(k) else None  # noqa: E731
     st = spec.get("art_style", {})
     if m.get("plate"):                                           # the words stand in the upper part, the slots need the rest

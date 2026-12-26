@@ -55,6 +55,8 @@ def main():
         say(f"the film is {D} s long, it must be 24 to 29.9")
     elif D > 29.05:
         say(f"the film is {D} s long, over 29")
+    if s["words"] and s["words"][-1]["end"] + s["vo_at"] > D:
+        say(f"the voice ends at {s['words'][-1]['end'] + s['vo_at']:.2f} s, after the film")
     print(f"{D} s, {len(s['shots'])} shots, {len(s['views'])} views\n")
     use = {}
     for i, h in enumerate(s["shots"]):
@@ -85,7 +87,7 @@ def main():
     for x, y in zip(s["shots"], s["shots"][1:]):
         p, q = sc.view_at(s, x, x["t1"] - 0.02), sc.view_at(s, y, y["t0"])
         if max(q["dist"] / p["dist"], p["dist"] / q["dist"]) < 1.3 and abs(q["az"] - p["az"]) < 15 and abs(q["el"] - p["el"]) < 12 and np.linalg.norm(np.subtract(q["at"], p["at"])) < 0.2:
-            say(f"the cut at {y['t0']:.2f} s jumps: {x['view']} and {y['view']} look alike")
+            say(f"the cut at {y['t0']:.2f} s jumps: {x['view']} and {y['view']} look alike (change az by 15 degrees, el by 12, dist by a third or the place by 0.2 m)")
     if not any("path" in s["views"][h["view"]] for h in s["shots"]):
         say("no real camera move (a view with a path)")
     # drums
@@ -106,7 +108,7 @@ def main():
         if t > 0.1 and outside(b):
             say(f"{word} at {t:.2f} s leaves the safe area in view {h['view']}: {[round(x) for x in b] if b else 'behind the camera'}")
         if lh < (150 if h is s["shots"][-1] else 185):       # the offer shares the picture with two signs
-            say(f"{word} is {lh:.0f} px high in view {h['view']}, wanted 200")
+            say(f"{word} is {lh:.0f} px high in view {h['view']}, wanted {150 if h is s['shots'][-1] else 185} or more: go closer or more frontal")
         if rest < 0.55:
             say(f"{word} stands for only {rest:.2f} s before the cut or the next spin")
     # signs in the shots where they are meant to be read

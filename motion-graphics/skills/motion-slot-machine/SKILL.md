@@ -24,7 +24,7 @@ You are filming a machine you want to touch, in a room where something is at sta
 - **The same object carries problem and fix**: one slot becomes five, the cabinet changes colour, the word that failed lands.
 - **Bad and good never look alike**: bad = red letters on soiled ivory, the room dark, red dome and columns, bulbs dead. Good = green or gold letters, bulbs running, warm signs, daylight in the room.
 - Shots that work: drums from the side at letter height, the coin plate with tokens thrown at it, the lever ball coming at the lens, the marquee from far below, valves, gauge, tray, and one wide that shows the room.
-- **The offer is built on the machine**: FREE on the drums, address on the marquee, the pay line on the glass, one after the other; bulbs and light keep living.
+- **The offer is built on the machine**: FREE on the drums, address on the marquee, the pay line on the glass, one after the other; bulbs and light keep living. If the voice says "you only pay once it's working", the glass says it in two lines that break after "pay", or "PAY WHEN IT WORKS".
 
 Other stories: all in on one stack (one slot, one shaft); three shortcuts that each cost something (three pulls, three ways to lose); "it worked once" (a jackpot that never repeats); a rigged machine opened from behind; two machines side by side, one for luck and one for setup; a sleeping parlour where one machine after the other wakes up; any brand whose key words fit five letters.
 
@@ -52,7 +52,8 @@ tools/slot.sh setup                              # once per machine
 tools/slot.sh voice 212-my-film                  # reels/<id>/voice.json -> vo.wav, words.json
 tools/slot.sh new 212-my-film                    # film.json from the starter film
 tools/slot.sh check 212-my-film                  # until "no problems"
-tools/slot.sh look 212-my-film 0,3 20,180        # shots, frames: half size, half a minute a picture
+tools/slot.sh sim 212-my-film                    # token physics, seconds; look and plates do it too
+tools/slot.sh look 212-my-film 0,3 20,180        # shots (from 0), frames of the film: half size, in out/slot/<id>/look
 tools/slot.sh plates 212-my-film "" good         # everything, resumable; or shots: 3,4
 tools/slot.sh stills 212-my-film 0,180,600
 tools/slot.sh film 212-my-film
@@ -79,7 +80,7 @@ Times are seconds in the film, or `{"word": i}`, with `"end": true` and `"plus":
 | `chase` | `{"at","until","hz","depth"}` the bulbs take turns; keep hz under 2 |
 | `moves` | `{"part","at","secs","to":{x,y,z,rx,ry,rz},"ease"}` metres and degrees away from home; `secs: 0` puts it there; part `1:face` belongs to the second machine; z -99 is gone |
 | `coins` | `{"name","kind","at","secs","n"}`, kinds: `feed` thrown at the coin slot, `slots` one into each of five, `jackpot` bursts from the tray, `full` a full tray (`fill`) into which `n` more drop, `rain`. Also `pour` seconds, `power`, `rush` (over 1: most at the start), `shutter`. A pour belongs to the shot it starts in |
-| `views`, `shots` | cameras; `{"view","from","what"}` with `hide`, `zoom`, `hand`, `slide`, `exposure` |
+| `views`, `shots` | cameras; `{"view","from","what"}` with `read` (`["marquee"]`: check that this sign stays in the safe area), `hide`, `zoom`, `hand`, `slide`, `exposure` |
 | `hits` | `{"at","px"}` the camera takes a knock |
 | `sounds`, `room_tone` | extra sounds; drums, lever and tokens sound by themselves |
 | `grade` | `exposure contrast sat bloom vignette grain tint` |
@@ -92,7 +93,7 @@ Parts: `side_l side_r back base crown face drum0..4 marquee pay deck panel tray 
 
 ### Spins
 
-`{"at","from","land":[5 tiles],"lead","stops":[5 times],"creep","set"}`. `at` is the last drum. A tile is a letter or `envelope open skull burnt fire cherry bell star clover diamond crown coin tick cross arrow invoice question blank`, with `:bad`, `:good` or `:gold`; or `reels/<id>/tiles/<name>.png`. `creep` `{"drum","secs","tiles","pass":["X:good"]}` lets one drum crawl, with these tiles sliding past. `set: true` puts a result there at once; use it behind a cut when the machine changes.
+`{"at","from","land":[5 tiles],"lead","stops":[5 times],"creep","set"}`. `at` is the last drum, `lead` (0.44) how much earlier the first one lands. A tile is a letter or `envelope open skull burnt fire cherry bell star clover diamond crown coin tick cross arrow invoice question blank`, with `:bad`, `:good` or `:gold`; or `reels/<id>/tiles/<name>.png`. `creep` `{"drum","secs","tiles","pass":["X:good"]}` lets one drum crawl, with these tiles sliding past. `set: true` puts a result there at once; use it behind a cut when the machine changes.
 
 - Key word on its word: `{"word": n, "plus": 0.1}`; the drum needs a hair longer than the voice.
 - A word must stand 0.6 s. Before a verdict let the drums run at least 0.7 s.
@@ -101,6 +102,7 @@ Parts: `side_l side_r back base crown face drum0..4 marquee pay deck panel tray 
 
 `at` point looked at, `dist` metres, `az` plus from the right, `el` plus from above, `roll`, `fov` across, `px` where `at` sits in the picture, `ap` aperture in mm. All five drums fill the safe width at `dist` 1.15, `fov` 40. `path`: two or more places, flown through during the shot; `ease`, `rest: [start, end]`, `every`: a traced picture every n frames (6 for slow, 4 for fast flights, 1 when parts move too).
 
+- `check` wants at least six clearly different framings, no view over a quarter of the film, and neighbours that differ by 15 degrees of `az`, 12 of `el`, a third of `dist` or 0.2 m of place.
 - Low angles make the machine a giant; more than `el` -30 hides the drums behind the frame.
 - From the side (`az` over 35) the letters shrink: go closer.
 - White blob on glass or lacquer: the key lamp is mirrored. Turn the camera 10 degrees or lower `key`.

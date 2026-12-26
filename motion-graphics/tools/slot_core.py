@@ -221,7 +221,7 @@ class Drums:
         last = [spec.get("first", ["blank"] * 5)] * 2
         for s in sorted(spec["spins"], key=lambda s: when(spec, s["at"])):
             t1 = when(spec, s["at"])
-            lead = s.get("lead", 0.44)
+            lead = 0.0 if s.get("set") else s.get("lead", 0.44)
             order = s.get("order", [0, 1, 2, 3, 4])
             sp = {"land": s["land"], "set": s.get("set", False), "drum": []}
             for d in range(5):
@@ -299,7 +299,7 @@ class Drums:
             cur = None
             for sp in self.spins:
                 q = sp["drum"][d]
-                if t >= q["start"] - 0.10 or q["set"] and t >= q["stop"] - 1e-6 or cur is None and not q["set"] and sp is self.spins[0]:
+                if (t >= q["stop"] - 1e-6 if q["set"] else t >= q["start"] - 0.10) or cur is None and not q["set"] and sp is self.spins[0]:
                     if cur is not None:
                         old = cur["land"]
                     cur = q
