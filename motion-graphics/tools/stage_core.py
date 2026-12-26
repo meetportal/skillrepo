@@ -259,8 +259,8 @@ class Film:
     def frame(self, n, slow=1.0):
         """what the renderer needs for picture n"""
         t = n / FPS
-        shut = 0.5 / FPS
         s = self.shot(t)
+        shut = 0.5 / FPS * float(s.get("shutter", 1))
         ts = [max(t + (u - 0.5) * shut, s["t0"] if t >= s["t0"] else 0) for u in (0, 0.5, 1)]
         O = []
         for q in ts:
@@ -286,7 +286,7 @@ class Film:
         return {"objects": objects, "camera": lambda u: self.camera(ts[0] + (ts[2] - ts[0]) * u, s), "lights": lights,
                 "room": {k: np.asarray(v) * g for k, v in r.items()}, "haze": 0.012 * float(self.spec.get("haze", 1)) * self.lamp("haze", t),
                 "clock": t, "shutter": shut, "probe": s.get("probe", self.spec.get("probe", [0, -2.2, 2.0])), "box": self.spec.get("box", [[-7, -14, -0.5], [7, 5, 8.5]]),
-                "focus": s.get("center", [0, 0, 1.5]), "room_size": s.get("room_size", 6.0), "exposure": s.get("exposure", 1.0), "cam": cam}
+                "focus": s.get("center", [0, 0, 1.5]), "room_size": s.get("room_size", 6.0), "exposure": s.get("exposure", 1.0), "passes": s.get("passes"), "cam": cam}
 
     def project(self, p, t, s=None):
         """picture position in pixels of points (n, 3), and their distance"""

@@ -536,7 +536,7 @@ class Banner(Act):
         d.rectangle((22, 22, 1577, H - 23), outline=tuple(s.get("ink", [165, 18, 14])) + (255,), width=10)
         p = K.print(im)
         self.n = s.get("strips", 18)
-        self.st = [K.add(sm.sheet(w / self.n, h, 2, 26, 0.004, (i / self.n, 0, (i + 1) / self.n, 1), both=False), K.mat("white paper", print=p)) for i in range(self.n)]
+        self.st = [K.add(sm.sheet(w / self.n * 1.03, h, 2, 26, 0.004, ((i - 0.015) / self.n, 0, (i + 1.015) / self.n, 1), both=False), K.mat("white paper", print=p)) for i in range(self.n)]
         self.rod = K.add(sm.tube([(x, 0, 0) for x in np.linspace(-w / 2 - 0.12, w / 2 + 0.12, 4)], 0.035, 12), K.mat("brass"))
         self.post = K.add(sm.tube([(0, 0, z) for z in np.linspace(0, 1, 3)], 0.03, 12), K.mat("brass"), n=2)
         self.t0, self.t1 = self.time("at", 0.0), self.time("shred", 1e9)

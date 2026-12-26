@@ -89,7 +89,7 @@ def main():
     for f in todo:
         t = time.time()
         q = film.frame(f)
-        img, fog = R.frame(q, a.passes)
+        img, fog = R.frame(q, q["passes"] or a.passes if a.scale == 1 else a.passes)
         p = develop(img, fog, film, f, q["exposure"])
         name = out / f"{f:04d}.{'jpg' if a.jpg else 'png'}"
         tmp = name.with_suffix(f".tmp{os.getpid()}{name.suffix}")

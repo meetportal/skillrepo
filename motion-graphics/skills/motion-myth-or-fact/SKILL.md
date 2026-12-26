@@ -113,7 +113,7 @@ Shapes (`sm.`): `box lathe ball shell tube sheet envelope curtain arch band alon
 
 ### Camera
 
-`at`, `to`, `fov` (vertical degrees), `focus` point, `aperture` metres (0.03 deep, 0.05 normal, 0.07 dreamy), `move` one place or a list (a path), `ease` soft linear in out, `ride`, `hand`, `kick`, `roll`, `exposure`. **`fit`** {words, fill, x, y} keeps direction and lens and moves the camera until these words fill the safe area: use it for every shot with a word. Portrait is narrow: at 7 m and fov 44 the frame is 3.2 m wide.
+`at`, `to`, `fov` (vertical degrees), `focus` point, `aperture` metres (0.03 deep, 0.05 normal, 0.07 dreamy), `move` one place or a list (a path), `ease` soft linear in out, `ride`, `hand`, `kick`, `roll`, `exposure`, `passes` and `shutter` (for shots with very fast things: 28 and 0.5). **`fit`** {words, fill, x, y} keeps direction and lens and moves the camera until these words fill the safe area: use it for every shot with a word. Portrait is narrow: at 7 m and fov 44 the frame is 3.2 m wide.
 
 - Neighbouring shots differ by a third in distance or 17 degrees. Low for weight (z 0.7), high for a flood (z 5), from behind the audience for a turn.
 - With the camera behind y -5.5 keep it above z 1.3 or the audience covers the stage.
@@ -141,7 +141,7 @@ Every event sounds by itself; `"sound": {"gain": {"slam": 1.2}, "add": [{"at", "
 ## Limits
 
 - No glass to look through, no folding cloth, no mimicry beyond eye, lids and jaw.
-- Fast things show 16 steps of blur: above about 200 px a frame render those pictures with 32 (`again <id> <frames> 32`).
+- Fast things show 16 steps of blur: above about 100 px a frame give the shot `"passes": 28, "shutter": 0.5`.
 - Things more than 15 m from the `center` of a shot throw no shadow.
 - `flood` heaps are boxes: no bent paper in the heap. What lies under the press is pressed flat, not torn.
 - Anton and other sharp fonts need `"bevel": 0.028`.
