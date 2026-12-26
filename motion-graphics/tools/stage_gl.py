@@ -14,14 +14,14 @@ MAXL = 10
 TYPES = {"std": 0, "eye": 1, "paper": 2, "bulb": 3, "floor": 4, "grille": 5, "velvet": 6}
 
 VS = """
-#version 430
 in vec3 in_pos; in vec3 in_nrm; in vec2 in_uv; in float in_obj;
 uniform mat4 VP; uniform sampler2D objs; uniform float zsign; uniform float clock;
+invariant gl_Position;
 out vec3 wp; out vec3 wn; out vec3 lp; out vec3 ln; out vec2 uv; flat out int obj;
 void main(){
   int o=int(in_obj+.5); obj=o;
   vec4 a=texelFetch(objs,ivec2(0,o),0),b=texelFetch(objs,ivec2(1,o),0),c=texelFetch(objs,ivec2(2,o),0);
-  vec4 q=texelFetch(objs,ivec2(7,o),0); float ty=texelFetch(objs,ivec2(4,o),0).w;
+  vec4 q=texelFetch(objs,ivec2(7,o),0); const float ty=float(TY);
   vec3 p=in_pos, n=in_nrm;
   if(ty>1.5&&ty<2.5&&(q.x!=0.||q.y!=0.)){            // paper: q.x bends along x, q.y along y (radians per metre)
     float k=q.x; if(abs(k)>1e-3){float t=p.x*k; float r=1./k-p.z; vec3 u=vec3(sin(t)*r,p.y,1./k-cos(t)*r); n=vec3(n.x*cos(t)-n.z*sin(t),n.y,n.x*sin(t)+n.z*cos(t)); p=u;}
@@ -31,18 +31,18 @@ void main(){
   mat3 M=mat3(vec3(a.x,b.x,c.x),vec3(a.y,b.y,c.y),vec3(a.z,b.z,c.z));
   mat3 N=mat3(cross(M[1],M[2]),cross(M[2],M[0]),cross(M[0],M[1]));
   wp=M*p+vec3(a.w,b.w,c.w); wn=N*n; lp=in_pos; ln=in_nrm; uv=in_uv;
-  gl_Position=VP*vec4(wp.xy,wp.z*zsign,1.);
+  gl_Position=VP*vec4(wp.xy,wp.z*zsign,1.); gl_ClipDistance[0]=zsign<0.?wp.z-.002:1.;
 }"""
 
-FS_DEPTH = "#version 430\nvoid main(){}"
+FS_DEPTH = "void main(){}"
 
 FS = """
-#version 430
+layout(early_fragment_tests) in;
 in vec3 wp; in vec3 wn; in vec3 lp; in vec3 ln; in vec2 uv; flat in int obj;
 layout(location=0) out vec4 col;
 uniform sampler2D objs; uniform sampler2DArray tex; uniform sampler2DArray nrmtex; uniform sampler2DArray prints;
 uniform sampler2DShadow smap; uniform sampler2D cube; uniform sampler2D refl;
-uniform vec3 eye; uniform vec3 fwd; uniform float zsign; uniform int mode;  // 0 picture 1 mirror 2 cube
+uniform vec3 eye; uniform vec3 fwd; uniform float zsign; const int mode=MODE;  // 0 picture 1 mirror 2 cube
 uniform int nl; uniform vec3 Lp[4]; uniform vec3 Ld[4]; uniform vec3 Lc[4]; uniform vec4 Ls[4]; uniform mat4 Lm[4];
 uniform vec3 Ad; uniform mat4 Am; uniform vec3 Aup; uniform vec3 Amid; uniform vec3 Adn; uniform float Aw; uniform int Ai;
 uniform vec4 jit; uniform vec2 res; uniform float clock; uniform vec3 probe; uniform vec3 boxmin; uniform vec3 boxmax;
@@ -61,12 +61,11 @@ vec3 envs(vec3 p,vec3 r,float rough){
  d=normalize(d);return textureLod(cube,vec2(atan(d.y,d.x)/(2.*PI)+.5,acos(clamp(d.z,-1.,1.))/PI),rough*5.).rgb;}
 float shadow(int i,mat4 M,vec3 p){vec4 q=M*vec4(p,1.);vec3 s=q.xyz/q.w*.5+.5;
  if(s.z>1.||any(lessThan(s.xy,vec2(0)))||any(greaterThan(s.xy,vec2(1))))return 1.;
- float e=.8/textureSize(smap,0).x;s.xy=(clamp(s.xy,.002,.998)+vec2(i%2,i/2))*.5;return .25*(texture(smap,vec3(s.xy+vec2(e,e),s.z))+texture(smap,vec3(s.xy+vec2(-e,e),s.z))+texture(smap,vec3(s.xy+vec2(e,-e),s.z))+texture(smap,vec3(s.xy+vec2(-e,-e),s.z)));}
+ float e=.8/textureSize(smap,0).x;s.xy=(clamp(s.xy,.002,.998)+vec2(i%2,i/2))*.5;if(mode!=0)return texture(smap,vec3(s.xy,s.z));return .5*(texture(smap,vec3(s.xy+vec2(e,e*.4),s.z))+texture(smap,vec3(s.xy-vec2(e,e*.4),s.z)));}
 void main(){
  vec4 A=texelFetch(objs,ivec2(3,obj),0),B=texelFetch(objs,ivec2(4,obj),0),E=texelFetch(objs,ivec2(5,obj),0),T=texelFetch(objs,ivec2(6,obj),0),Q=texelFetch(objs,ivec2(7,obj),0);
- if(mode==1&&wp.z<.002)discard;
  vec3 e=eye; if(mode==1)e.z=-e.z;
- vec3 n=normalize(wn),v=normalize(e-wp); int ty=int(B.w+.5);
+ vec3 n=normalize(wn),v=normalize(e-wp); const int ty=TY;
  if(dot(n,v)<0.&&(ty==2||ty==6))n=-n;
  vec3 base=A.rgb; float rough=A.w,metal=B.x,coat=B.y,sheen=B.z; vec3 emi=E.rgb;
  vec3 gn=n;
@@ -78,8 +77,7 @@ void main(){
    vec3 wt=normalize(vec3(dot(a,tx),dot(b,tx),dot(cc,tx))),wb=normalize(vec3(dot(a,ty_),dot(b,ty_),dot(cc,ty_)));
    n=normalize(n+T.z*(wt*k.x+wb*k.y));}
  }
- float wear=ns(wp*.9+7.)*.5+ns(lp*5.)*.3+ns(lp*21.)*.2; 
- if(ty==0){rough=clamp(rough*(.75+.55*wear),.04,1.);base*=.88+.24*wear;}
+ if(ty==0){float wear=.55*ns(lp*3.7+wp*.2+7.)+.45*ns(lp*17.);rough=clamp(rough*(.75+.55*wear),.04,1.);base*=.88+.24*wear;}
  float trans=0.;
  if(E.w>=0.){vec4 p=texture(prints,vec3(uv,E.w)); if(uv.x>=0.&&uv.x<=1.){ base=mix(base,p.rgb,p.a); if(Q.w>0.)emi+=p.rgb*p.a*Q.w; }}
  if(ty==2){base*=.93+.1*ns(lp*vec3(90,90,1))+.05*ns(lp*11.);trans=.35;}
@@ -115,15 +113,15 @@ void main(){
   if(cone<=0.)continue; float ndl=dot(n,l),g=dot(gn,l);
   float sh=shadow(i,Lm[i],wp+gn*sign(g)*bias+l*.004);
   vec3 I=Lc[i]*cone/d2*(.55+.45*smoothstep(Ls[i].x,1.,c));
-  if(g>0.&&ndl>0.){L+=I*sh*(dif/PI*ndl+spec(n,v,l,max(rough,.09),f0));
-   if(coat>0.)L+=I*sh*coat*spec(gn,v,l,.10,vec3(.04));
-   if(sheen>0.)L+=I*sh*base*sheen*pow(1.-max(dot(n,v),0.),2.5)*ndl*.6;}
+  if(g>0.&&ndl>0.){L+=I*sh*(dif/PI*ndl+(TY==6?vec3(0):spec(n,v,l,max(rough,.09),f0)));
+   if(TY!=6&&TY!=2&&coat>0.)L+=I*sh*coat*spec(gn,v,l,.10,vec3(.04));
+   if((TY==6||TY==0)&&sheen>0.)L+=I*sh*base*sheen*pow(1.-max(dot(n,v),0.),2.5)*ndl*.6;}
   else if(trans>0.)L+=I*sh*dif*vec3(1.,.82,.6)*trans/PI*max(-ndl,0.);
  }
  {float nd=dot(n,Ad);float sh=shadow(Ai,Am,wp+gn*.02);vec3 am=amb(Ad)*4.*Aw;L+=dif*am*max(nd,0.)*sh;
   L+=dif*amb(n)*.10; if(trans>0.)L+=dif*am*trans*max(-nd,0.)*sh;}
  float occ=.45+.55*clamp(wp.z*1.2,0.,1.);
- if(mode!=2){
+ if(mode!=2&&TY!=6&&TY!=2){
   vec3 r=reflect(-v,n);float fr=pow(1.-max(dot(n,v),0.),5.);
   if(ty==4){
    vec2 s=gl_FragCoord.xy/res; float dist=length(e-wp);
@@ -225,7 +223,14 @@ class Renderer:
         self.c = c = moderngl.create_standalone_context(backend="egl", require=430)
         self.w, self.h, self.sr = width, height, shadow
         P = lambda v, f: c.program(vertex_shader=v, fragment_shader=f)
-        self.p, self.pd, self.pa, self.pf = P(VS, FS), P(VS, FS_DEPTH), P(VQ, FS_ACC), P(VQ, FS_FOG)
+        self.pa, self.pf = P(VQ, FS_ACC), P(VQ, FS_FOG)
+        self.progs = {}                                  # one program per surface type and use: the processor pays for every branch
+
+        def prog(ty, mode):
+            if (ty, mode) not in self.progs:
+                h = f"#version 430\n#define TY {ty}\n#define MODE {max(mode, 0)}\n"
+                self.progs[ty, mode] = P(h + VS, h + (FS if mode >= 0 else FS_DEPTH))
+            return self.progs[ty, mode]
         self.pack = pack
         self.n = pack["count"]
         self.objs = c.texture((ROWS, self.n), 4, dtype="f4")
@@ -245,7 +250,11 @@ class Renderer:
             vb = c.buffer(np.hstack([m["pos"], m["nrm"], m["uv"]]).astype("f4").tobytes())
             ib = c.buffer(m["idx"].astype("i4").tobytes())
             ob = c.buffer(np.asarray(m["objs"], "f4").tobytes())
-            self.vaos.append((c.vertex_array(self.p, bind(self.p, vb, ob), ib), c.vertex_array(self.pd, bind(self.pd, vb, ob), ib), len(m["objs"]), m.get("shadow", True)))
+            os_ = c.buffer(np.asarray(m["objs"], "f4").tobytes())
+            ce = (m["pos"].min(0) + m["pos"].max(0)) / 2
+            ty = int(m["type"])
+            mk = lambda mode, o: c.vertex_array(prog(ty, mode), bind(prog(ty, mode), vb, o), ib)
+            self.vaos.append({0: mk(0, ob), 1: mk(1, ob), 2: mk(2, ob), "pre": mk(-1, ob), "sh": mk(-1, os_), "ids": np.asarray(m["objs"], int), "shadow": m.get("shadow", True), "ob": ob, "os": os_, "c": ce, "r": float(np.linalg.norm(m["pos"] - ce, axis=1).max()), "nm": 0, "ns": 0})
         q = c.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], "f4").tobytes())
         self.qa, self.qf = c.vertex_array(self.pa, [(q, "2f", "p")]), c.vertex_array(self.pf, [(q, "2f", "p")])
 
@@ -267,7 +276,7 @@ class Renderer:
         self.afbo = c.framebuffer([self.acc])
         self.fog = c.texture((width // 4, height // 4), 4, dtype="f4")
         self.ffbo = c.framebuffer([self.fog])
-        # shadow maps: up to 3 lamps and the room light, four quarters of one picture
+        # shadow maps: the lamps of this pass and the room light, four quarters of one picture
         self.smap = c.depth_texture((shadow * 2, shadow * 2))
         self.smap.compare_func = "<="
         self.smap.filter = (moderngl.LINEAR, moderngl.LINEAR)
@@ -301,10 +310,43 @@ class Renderer:
             idx[m] = (k * self.cs * self.cs + y * self.cs + x)[m]
         self.eidx = idx
 
-    def _draw(self, which, shadow=False):
+    def _draw(self, which):
         for v in self.vaos:
-            if v[2] and (not shadow or v[3]):
-                v[which].render(instances=v[2])
+            n = v["ns" if which == "sh" else "nm"]
+            if n:
+                v[which].render(instances=n)
+
+    def _cull(self, O, cam, probe_all):
+        """only what the lens, the floor mirror or a lamp can see is drawn; hidden things (size 0) never"""
+        r, u, f = look_at(cam["at"], cam["to"], cam.get("roll", 0))
+        ty = math.tan(math.radians(cam["fov"]) / 2) * 1.08
+        tx = ty * self.w / self.h + 0.02
+        eye = np.asarray(cam["at"], float)
+        for v in self.vaos:
+            M = O[v["ids"], :3]
+            s = np.sqrt((M[:, :, :3] ** 2).sum(1).max(1))
+            p = M[:, :, :3] @ v["c"] + M[:, :, 3]
+            R_ = s * v["r"] * (1.15 if v["r"] < 3 else 1.0) + cam["aperture"] * 2 + 0.05
+            on = s > 1e-6
+            see = np.zeros(len(p), bool)
+            for sg in (1, -1):
+                q = p * [1, 1, sg] - eye
+                z = q @ f
+                see |= (z > -R_) & (np.abs(q @ r) < np.maximum(z, 0) * tx + R_ * math.hypot(1, tx)) & (np.abs(q @ u) < np.maximum(z, 0) * ty + R_ * math.hypot(1, ty))
+            a = v["ids"][on & see]
+            near = np.linalg.norm(p - np.asarray(probe_all), axis=1) - R_ < 15
+            b = v["ids"][on & near] if v["shadow"] else []
+            v["nm"], v["ns"] = len(a), len(b)
+            if len(a):
+                v["ob"].write(a.astype("f4").tobytes())
+            if len(b):
+                v["os"].write(b.astype("f4").tobytes())
+            v["all"] = v["ids"][on & near]
+
+    def _all(self, modes, **k):
+        for (ty, m), p in self.progs.items():
+            if m in modes:
+                self._set(p, **k)
 
     @staticmethod
     def _set(p, **k):
@@ -322,7 +364,7 @@ class Renderer:
         cam0 = f["camera"](0.5)
         lights = [l for l in f["lights"] if max(l["color"]) > 1e-4]
         K = len(lights)
-        per = min(3, max(K, 1))
+        per = min(2, max(K, 1))
         # which lamps burn in which pass; a lamp that is on in m of n passes counts n/m
         order = [[(i * per + k) % K for k in range(per)] if K else [] for i in range(passes)]
         cnt = np.zeros(max(K, 1))
@@ -335,10 +377,11 @@ class Renderer:
         self.ffbo.clear()
         room = f["room"]
         self.tex.use(1), self.nrm.use(2), self.prints.use(3), self.env.use(5), self.rcol.use(6)
-        for p in (self.p, self.pd, self.pf, self.pa):
+        for p in (*self.progs.values(), self.pf, self.pa):
             self._set(p, objs=0, tex=1, nrmtex=2, prints=3, smap=4, cube=5, refl=6, src=7)
-        P = self.p
-        self._set(P, res=(float(self.w), float(self.h)), Aup=tuple(room["up"]), Amid=tuple(room["mid"]), Adn=tuple(room["down"]), probe=tuple(f["probe"]), boxmin=tuple(f["box"][0]), boxmax=tuple(f["box"][1]))
+        PIC = (0, 1, 2)
+        self._all(PIC, res=(float(self.w), float(self.h)), Aup=tuple(room["up"]), Amid=tuple(room["mid"]), Adn=tuple(room["down"]), probe=tuple(f["probe"]), boxmin=tuple(f["box"][0]), boxmax=tuple(f["box"][1]))
+        self._cull(f["objects"](0.5), cam0, f["focus"])
         perm = [(i * 7 + 3) % passes for i in range(passes)] if math.gcd(7, passes) == 1 else [(i * 11 + 3) % passes for i in range(passes)]
         for i in range(-1, passes):
             s = max(i, 0)
@@ -350,10 +393,11 @@ class Renderer:
             # shadow maps
             c.enable(G.DEPTH_TEST)
             c.disable(G.CULL_FACE | G.BLEND)
+            c.depth_func = "<="
             self.sfbo.use()
             self.sfbo.clear(depth=1.0)
             Lp, Ld, Lc, Ls, Lm = (np.zeros((4, 3)), np.zeros((4, 3)), np.zeros((4, 3)), np.zeros((4, 4)), np.zeros((4, 4, 4)))
-            self._set(self.pd, zsign=1.0, clock=clock)
+            self._all((-1,), zsign=1.0, clock=clock)
             use = order[s]
             for k, li in enumerate(use):
                 l = lights[li]
@@ -368,8 +412,8 @@ class Renderer:
                 Lp[k], Ld[k], Lc[k], Lm[k] = pos, d2, np.asarray(l["color"]) * (passes / cnt[li] if i >= 0 else K / per), m.T
                 Ls[k] = (math.cos(half), math.cos(half * (1 - l.get("soft", 0.25))), l.get("beam", 1.0), 0)
                 self.sfbo.viewport = ((k % 2) * self.sr, (k // 2) * self.sr, self.sr, self.sr)
-                self._set(self.pd, VP=m.T)
-                self._draw(1, True)
+                self._all((-1,), VP=m.T)
+                self._draw("sh")
             z = 1 - 2 * (s + 0.5) / passes
             az = s * 2.399963 + 0.7
             q = math.sqrt(1 - z * z)
@@ -378,27 +422,31 @@ class Renderer:
             r_, u_, d_ = look_at(ctr + ad * 12, ctr)
             am = ortho(f.get("room_size", 6.0), 1, 26) @ view(ctr + ad * 12, r_, u_, d_)
             self.sfbo.viewport = (self.sr, self.sr, self.sr, self.sr)
-            self._set(self.pd, VP=am.T)
-            self._draw(1, True)
+            self._all((-1,), VP=am.T)
+            self._draw("sh")
             self.smap.use(4)
             nl = len(use)
             jz, jw = disc(perm[s], passes, 0.9)
-            self._set(P, nl=nl, Lp=Lp, Ld=Ld, Lc=Lc, Ls=Ls, Lm=Lm, Ad=tuple(ad), Am=am.T, Aw=1.0, Ai=3, jit=(halton(s + 1, 5) * 2 - 1, 0.0, jz, jw), clock=clock)
+            self._all(PIC, nl=nl, Lp=Lp, Ld=Ld, Lc=Lc, Ls=Ls, Lm=Lm, Ad=tuple(ad), Am=am.T, Aw=1.0, Ai=3, jit=(halton(s + 1, 5) * 2 - 1, 0.0, jz, jw), clock=clock)
             if i < 0:                                   # what shiny things see: the room around the probe, once a frame
                 faces = []
-                self._set(P, mode=2, zsign=1.0, eye=tuple(f["probe"]))
+                self._all((2,), zsign=1.0, eye=tuple(f["probe"]))
+                for v in self.vaos:
+                    v["ob"].write(v["all"].astype("f4").tobytes()) if len(v["all"]) else None
+                    v["nm"] = len(v["all"])
                 self.cfbo.use()
                 for fd, up in self.FACES:
                     self.cfbo.clear(*[x * 0.6 for x in room["mid"]], 30.0, depth=1.0)
                     fd, up = np.array(fd, float), np.array(up, float)
                     vm = persp(1, 1, 0.1, 40) @ view(f["probe"], np.cross(fd, up), up, fd)
-                    self._set(P, VP=vm.T, fwd=tuple(fd))
-                    self._draw(0)
+                    self._all((2,), VP=vm.T, fwd=tuple(fd))
+                    self._draw(2)
                     faces.append(np.frombuffer(self.cfbo.read(components=4, dtype="f2"), "f2").reshape(self.cs, self.cs, 4))
                 e = np.stack(faces).reshape(-1, 4)[self.eidx]
                 self.env.write(np.minimum(e, 24).astype("f2").tobytes())
                 self.env.build_mipmaps()
                 self.env.use(5)
+                self._cull(f["objects"](0.5), cam0, f["focus"])
                 continue
             r, up, fw = look_at(cam["at"], cam["to"], cam.get("roll", 0))
             tx = ty * self.w / self.h
@@ -410,23 +458,29 @@ class Renderer:
             sx = -lx * R / (fo * tx) + px * 2 / self.w
             sy = -ly * R / (fo * ty) + py * 2 / self.h
             vp = persp(tx, ty, cam.get("near", 0.08), 60, sx, sy) @ view(eye, r, up, fw)
-            self._set(P, eye=tuple(eye), fwd=tuple(fw), VP=vp.T)
+            self._all((0, 1), eye=tuple(eye), fwd=tuple(fw), VP=vp.T)
             if f.get("mirror", True):
                 self.rfbo.use()
                 self.rfbo.clear(0, 0, 0, 30, depth=1.0)
-                self._set(P, mode=1, zsign=-1.0)
-                self._draw(0)
+                c.enable_direct(0x3000)                  # cut at the floor
+                self._all((-1,), VP=vp.T, zsign=-1.0)
+                self._all((1,), zsign=-1.0)
+                self.rfbo.color_mask = (False,) * 4
+                self._draw("pre")
+                self.rfbo.color_mask = (True,) * 4
+                self._draw(1)
+                c.disable_direct(0x3000)
                 self.rcol.build_mipmaps()
                 self.rcol.filter = (G.LINEAR_MIPMAP_LINEAR, G.LINEAR)
                 self.rcol.use(6)
             self.fbo.use()
             self.fbo.clear(0, 0, 0, 40, depth=1.0)
-            self._set(self.pd, VP=vp.T, zsign=1.0)
+            self._all((-1,), VP=vp.T, zsign=1.0)
             self.fbo.color_mask = (False,) * 4
-            self._draw(1)
+            self._draw("pre")
             self.fbo.color_mask = (True,) * 4
             c.depth_func = "<="
-            self._set(P, mode=0, zsign=1.0)
+            self._all((0,), zsign=1.0)
             self._draw(0)
             c.disable(G.DEPTH_TEST)
             c.enable(G.BLEND)

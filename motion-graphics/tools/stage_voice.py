@@ -1,10 +1,12 @@
 """Cut a voice track from recorded tracks of one speaker: whole sentences or clean phrases, natural pauses, no clipped breaths.
 reels/<id>/voice.json: {"lead": 0, "phrases": [{"from": "<reel id>", "words": [first, last], "gap": 0.3, "gain": 0}]}
+"tempo": 1.04 speaks 4 percent faster at the same pitch (more than 1.06 is heard).
 Word numbers are those of studio/public/vo/<from>/words.json, both included; gap is the pause after the phrase in seconds.
 Cut points are looked for in the quiet between words. Writes studio/public/vo/<id>/{vo.wav,words.json,takes.json}.
   python tools/stage_voice.py <id>          python tools/stage_voice.py --words <reel id>   (lists word numbers)"""
 import json
 import pathlib
+import subprocess
 import sys
 
 import numpy as np
@@ -64,6 +66,15 @@ def main():
         takes.append({"line": n, "from": p["from"], "words": [i, j], "start": round(t0, 3), "length": round(len(c) / sr, 3), "gap_after": p.get("gap", 0)})
         out += [c, np.zeros(int(p.get("gap", 0) * sr))]
     y = np.concatenate(out)
+    k = float(plan.get("tempo", 1))
+    if k != 1:
+        raw = np.asarray(y, "f4").tobytes()
+        r = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-af", f"atempo={k}", "-f", "f32le", "-"], input=raw, capture_output=True, check=True)
+        y = np.frombuffer(r.stdout, "f4")
+        for q in words + takes:
+            for n in ("start", "end", "length", "gap_after"):
+                if n in q:
+                    q[n] = round(q[n] / k, 3)
     d = VO / rid
     d.mkdir(parents=True, exist_ok=True)
     sf.write(d / "vo.wav", y, sr, subtype="PCM_16")
