@@ -25,5 +25,10 @@ FONTS AND ICONS
 - Playfair Display and UnifrakturMaguntia, SIL Open Font License 1.1 (studio/public/fonts/news-*, newsprint skill)
 - Lucide mail and other icons, ISC (studio/public/logos/ISC-Lucide.txt)
 
+VOICE-NOTES SKILL (tools/vnote*)
+- Scans, objects and skies from Poly Haven, CC0, fetched by tools/vnote_setup.py; the list is in that file
+- Anton, Archivo, Archivo Black and League Gothic, SIL Open Font License 1.1, fetched from npm (@fontsource)
+- The tea stall, glasses, kettle, stove, phone, tubes and every sound are made by the code; the voice is cut from reel 67
+
 ATTRIBUTION REQUIRED IN THE POST DESCRIPTION
 - none

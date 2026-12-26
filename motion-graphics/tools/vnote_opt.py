@@ -129,8 +129,8 @@ def draw_tubes(im, Z, A, B, R, C, D, pos, Rm, f, cx, cy, env, power, mirror, hgt
                 if not mirror and zz > Z[y, x] + 0.0015:
                     continue
                 side = (ex * dy - ey * dx)
-                hot = nd ** 5 * 0.42 * lum
-                core = 0.34 + 0.66 * nd ** 1.4
+                hot = nd ** 6 * 0.24 * lum
+                core = 0.22 + 0.78 * nd ** 1.8
                 rim = (1 - nd) ** 3
                 # glass skin: rim light, and one long highlight off centre
                 hl = math.exp(-((m - 0.52) / 0.12) ** 2) if side > 0 else 0.0

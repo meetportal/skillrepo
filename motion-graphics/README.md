@@ -92,6 +92,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-poker-table/SKILL.md` | skill 84: a top-down green felt poker table with big chip stacks, gloved dealer hands, a river of cards and a rail |
 | `skills/motion-movie-trailer/SKILL.md` | skill 87: a cinematic movie trailer with big title cards, full-frame film shots, theatre marquees and a closing poster |
 | `skills/motion-kite-fight/SKILL.md` | skill 88: a Sankranti rooftop kite fight at golden hour with illustrated kites, manjha spools, terraces and a painted wall call to action |
+| `skills/motion-voice-notes/SKILL.md` | skill 89: a voice note as light: the waveform is a row of glowing glass tubes in a real place (a tea stall at dusk) that slide into the key words, get eaten, fall, come back; Blender plates and a fast developer step (`tools/vnote.sh`) |
 | `skills/motion-brief/SKILL.md` | process: the idea, structure, hook and script |
 | `skills/motion-voice/SKILL.md` | process: approved voices, takes, timing |
 | `skills/motion-sound/SKILL.md` | process: a bed cut to the reel, sound cues, the mix |
@@ -135,6 +136,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | Reel | Idea | Voice |
 |---|---|---|
 | `66-english-same-email` | the same email from two domains, two outcomes | Jade |
+| `200-hinglish-voice-notes` | the friend's voice stands on the counter of a tea stall as glass tubes: REPLY? turns to SPAM, his reputation is eaten in the dark, then the light comes back | Raju |
 | `67-hinglish-voice-notes` | a friend explains in voice notes, then a reply lands | Raju |
 | `68-english-bucket-board` | one overflowing bucket against several, drawn live | Brian |
 | `69-english-lock-screen` | one lock screen lives the same day twice | Brian |

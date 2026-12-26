@@ -19,7 +19,7 @@ import OpenEXR  # noqa: E402
 import pyoidn  # noqa: E402
 
 #           size, samples, noise threshold
-QUALITY = {"look": (0.34, 12, 0.3), "draft": (0.5, 40, 0.1), "good": (1.0, 72, 0.06), "best": (1.0, 160, 0.03)}
+QUALITY = {"look": (0.34, 12, 0.3), "draft": (0.5, 40, 0.1), "good": (1.0, 40, 0.06), "best": (1.0, 160, 0.03)}
 OVER = 1.10
 
 
@@ -37,8 +37,8 @@ def setup(threads, thr):
     c = sc.cycles
     c.device, c.use_denoising, c.use_adaptive_sampling = "CPU", False, True
     c.adaptive_threshold = thr
-    c.use_light_tree = True
-    c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.transparent_max_bounces = 8, 2, 3, 7, 6
+    c.use_light_tree = False           # a third faster in the tea stall, same picture
+    c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.transparent_max_bounces = 6, 2, 3, 6, 6
     c.sample_clamp_indirect, c.sample_clamp_direct = 3.0, 0
     c.caustics_reflective = c.caustics_refractive = False
     c.blur_glossy = 0.6
@@ -55,6 +55,27 @@ def setup(threads, thr):
     a = v.aovs.add()
     a.name, a.type = "coat", "VALUE"
     return sc
+
+
+def world(k):
+    """the sky of a place: T.sky = {"hdri", "strength", "tint", "rot"}, in the light group `sky`"""
+    if not k:
+        return
+    w = bpy.data.worlds.new("sky")
+    bpy.context.scene.world = w
+    w.use_nodes = True
+    nt = w.node_tree
+    bg, env, mul = nt.nodes["Background"], nt.nodes.new("ShaderNodeTexEnvironment"), nt.nodes.new("ShaderNodeMix")
+    mp, co = nt.nodes.new("ShaderNodeMapping"), nt.nodes.new("ShaderNodeTexCoord")
+    env.image = bpy.data.images.load(str(vc.CACHE / "hdri" / f"{k['hdri']}.hdr"), check_existing=True)
+    mp.inputs["Rotation"].default_value = (0, 0, math.radians(k.get("rot", 0)))
+    mul.data_type, mul.blend_type = "RGBA", "MULTIPLY"
+    mul.inputs["Factor"].default_value = 1
+    mul.inputs["B"].default_value = (*k.get("tint", (1, 1, 1)), 1)
+    for a, b in ((co.outputs["Generated"], mp.inputs[0]), (mp.outputs[0], env.inputs[0]), (env.outputs[0], mul.inputs["A"]), (mul.outputs["Result"], bg.inputs[0])):
+        nt.links.new(a, b)
+    bg.inputs[1].default_value = k.get("strength", 1.0)
+    w.lightgroup = group("sky")
 
 
 def set_camera(cam):
@@ -139,12 +160,18 @@ def flat_depth(z, cam):
     return z
 
 
+def dress(spec, view):
+    """the set for one view: a view may hide props and bring its own phones and props"""
+    v = spec["views"][view]
+    return dict(spec, hide=spec.get("hide", []) + v.get("hide", []), phones=spec.get("phones", []) + v.get("phones", []), props=spec.get("props", []) + v.get("props", []), view=view)
+
+
 def sign_of(spec, view, quality, k):
     src = b"".join((pathlib.Path(__file__).parent / n).read_bytes() for n in ("vnote_places.py", "vnote_plates.py"))
     own = pathlib.Path(spec["_dir"]) / "place.py"
     src += own.read_bytes() if own.exists() else b""
     cs = vc.cells(spec, view)
-    d = [spec["views"][view]["path"], quality, k, spec.get("place"), spec.get("set"), spec.get("phones"), spec.get("hide"), [[c["name"], c["a"], c["b"], [[list(map(float, p)) for p in r[:2]] for r in c["rods"]]] for c in cs]]
+    d = [spec["views"][view]["path"], quality, k, spec.get("place"), spec.get("set"), *[dress(spec, view)[x] for x in ("phones", "hide", "props")], [[c["name"], c["a"], c["b"], [[list(map(float, p)) for p in r[:2]] for r in c["rods"]]] for c in cs]]
     return hashlib.sha1(src + json.dumps(d, sort_keys=True).encode()).hexdigest()
 
 
@@ -186,7 +213,8 @@ def main():
         t0 = time.time()
         if last != name:                                 # light layers cannot be taken away again, so every view starts clean
             setup(a.threads, thr)
-            T = vp.build(spec.get("place", "tapri"), spec, spec["_dir"])
+            T = vp.build(spec.get("place", "tapri"), dress(spec, name), spec["_dir"])
+            world(T.sky)
             cs = vc.cells(spec, name)
             add_cells(cs)
             last = name

@@ -38,7 +38,7 @@ class Layer:
             rain.streaks(H, L, S, .0108)
         self.memo = (k, (H, L)); return self.memo[1]
 
-    def draw(self, im, Z, cam, t, view, size):
+    def paint(self, im, Z, cam, t, view, size):
         h, w = Z.shape
         if view.get("rain", 1) == 0: return im
         yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
@@ -54,7 +54,23 @@ class Layer:
             yk, xk = np.mgrid[-int(r):int(r) + 1, -int(r):int(r) + 1]; disc = np.clip(r - np.hypot(xk, yk) + .5, 0, 1).astype(np.float32); disc /= disc.sum()
             back = cv2.filter2D(sub * f3[..., None], -1, disc, borderType=cv2.BORDER_REPLICATE) / np.maximum(cv2.filter2D(f3, -1, disc, borderType=cv2.BORDER_REPLICATE), .02)[..., None]
         else: back = sub
-        H, L = self.water(t, view["_name"])
+        H, L = self.water(t, view["name"])
         im[q] = rain.glass(np.where(mm[..., None], back, sub), gx[q], gz[q], mm, H, L, fog=view.get("fog", .35), sky=view.get("sky", (.35, .45, .8)))
         Z[q] = np.where(mm, s[q], Z[q])
         return im
+
+
+_made = {}
+
+
+def _paint(im, t, cam, buf, over):
+    view = dict(buf["spec"]["views"][buf["view"]], name=buf["view"])
+    if bool(view.get("layer_last")) != over: return im
+    if "it" not in _made: _made["it"] = Layer(buf["spec"])
+    return _made["it"].paint(im, buf["Z"], cam, t, view, buf["size"])
+
+
+def behind(im, t, cam, buf): return _paint(im, t, cam, buf, False)      # seen from the room: tubes stand in front of the pane
+
+
+def draw(im, t, cam, buf): return _paint(im, t, cam, buf, True)         # seen from the street: the pane is in front
