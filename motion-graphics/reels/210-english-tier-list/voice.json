@@ -1,0 +1,19 @@
+{"voice": "Brian", "lead_in": 0.05, "pieces": [
+ {"from": "86-english-tier-list", "cut": [0.06, 2.1], "text": "Let's rank why nobody's replying.", "gap": 0.2},
+ {"from": "86-english-tier-list", "cut": [8.82, 10.1], "text": "Sent on a Monday.", "gap": 0.22},
+ {"from": "86-english-tier-list", "cut": [10.43, 11.27], "text": "D tier.", "gap": 0.38},
+ {"from": "86-english-tier-list", "cut": [3.68, 5.04], "text": "Boring subject line.", "gap": 0.2},
+ {"from": "86-english-tier-list", "cut": [5.38, 6.2], "text": "C tier.", "gap": 0.4},
+ {"from": "86-english-tier-list", "cut": [13.65, 15.42], "text": "Everything from your main domain.", "gap": 0.3},
+ {"from": "86-english-tier-list", "cut": [17.57, 18.73], "text": "Straight to F.", "gap": 0.66},
+ {"from": "86-english-tier-list", "cut": [18.93, 19.95], "text": "That's the one.", "gap": 0.4},
+ {"from": "86-english-tier-list", "cut": [22.57, 24.4], "text": "Separate sending domains.", "gap": 0.16},
+ {"from": "86-english-tier-list", "cut": [24.75, 25.54], "text": "Warmed up,", "gap": 0.14},
+ {"from": "86-english-tier-list", "cut": [25.8, 26.6], "text": "slowly.", "gap": 0.14},
+ {"from": "86-english-tier-list", "cut": [26.92, 28.63], "text": "Kept under safe limits.", "gap": 0.3},
+ {"from": "86-english-tier-list", "cut": [29.13, 29.97], "text": "S tier.", "gap": 0.3},
+ {"from": "86-english-tier-list", "cut": [31.45, 32.88], "text": "And the reply agrees.", "gap": 0.14},
+ {"from": "86-english-tier-list", "cut": [33.37, 35.86], "text": "Mailinfra builds the S tier for you.", "gap": 0.04},
+ {"from": "86-english-tier-list", "cut": [36.16, 38.84], "text": "Start free at mailinfra.co", "gap": 0.06},
+ {"from": "68-english-bucket-board", "cut": [34.4, 36.16], "text": "Only pay when it works.", "gap": 0.0}
+]}

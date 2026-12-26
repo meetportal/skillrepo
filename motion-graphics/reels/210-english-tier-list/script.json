@@ -1,0 +1,76 @@
+{
+ "title": "The judging machine",
+ "language": "english",
+ "voice_name": "Brian",
+ "source": "cut from recorded tracks, see voice.json",
+ "lines": [
+  {
+   "text": "Let's rank why nobody's replying.",
+   "gap_after": 0.2
+  },
+  {
+   "text": "Sent on a Monday.",
+   "gap_after": 0.22
+  },
+  {
+   "text": "D tier.",
+   "gap_after": 0.38
+  },
+  {
+   "text": "Boring subject line.",
+   "gap_after": 0.2
+  },
+  {
+   "text": "C tier.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Everything from your main domain.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Straight to F.",
+   "gap_after": 0.66
+  },
+  {
+   "text": "That's the one.",
+   "gap_after": 0.4
+  },
+  {
+   "text": "Separate sending domains.",
+   "gap_after": 0.16
+  },
+  {
+   "text": "Warmed up,",
+   "gap_after": 0.14
+  },
+  {
+   "text": "slowly.",
+   "gap_after": 0.14
+  },
+  {
+   "text": "Kept under safe limits.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "S tier.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "And the reply agrees.",
+   "gap_after": 0.14
+  },
+  {
+   "text": "Mailinfra builds the S tier for you.",
+   "gap_after": 0.04
+  },
+  {
+   "text": "Start free at mailinfra.co",
+   "gap_after": 0.06
+  },
+  {
+   "text": "Only pay when it works.",
+   "gap_after": 0.0
+  }
+ ]
+}
