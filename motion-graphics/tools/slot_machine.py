@@ -60,7 +60,7 @@ def metal(name, kind=None, rough=None, brushed=False):
     ro = rough if rough is not None else ro
     m, nt, b = nodes(name)
     b.inputs["Base Color"].default_value, b.inputs["Metallic"].default_value = (*c, 1), 1
-    nt.links.new(_noise(nt, 14, 0.35, 0.7, ro * 0.7, ro * 1.6 + 0.03, 6, (0.05, 1, 1) if brushed else None), b.inputs["Roughness"])
+    nt.links.new(_noise(nt, 14, 0.35, 0.7, ro * (0.85 if brushed else 0.7), ro * (1.2 if brushed else 1.6) + 0.03, 6), b.inputs["Roughness"])
     if brushed:
         bp = nt.nodes.new("ShaderNodeBump")
         bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = 0.10, 0.0004
@@ -103,6 +103,25 @@ def emit(name, c, power, lg):
     e.inputs[0].default_value, e.inputs[1].default_value = (*c, 1), power
     nt.links.new(e.outputs[0], o.inputs[0])
     m["group"] = lg
+    return m
+
+
+def column():
+    """a glass column with a tube in its middle: bright core, darker edge, bubbles that caught the light"""
+    m = emit("column", (1, 1, 1), 1.0, "columns")
+    nt = m.node_tree
+    e = next(n for n in nt.nodes if n.type == "EMISSION")
+    lw = nt.nodes.new("ShaderNodeLayerWeight")
+    lw.inputs[0].default_value = 0.5
+    r = nt.nodes.new("ShaderNodeMapRange")
+    for k, v in (("From Min", 0.0), ("From Max", 0.75), ("To Min", 1.7), ("To Max", 0.10)):
+        r.inputs[k].default_value = v
+    nt.links.new(lw.outputs["Facing"], r.inputs["Value"])
+    mu = nt.nodes.new("ShaderNodeMath")
+    mu.operation = "MULTIPLY"
+    nt.links.new(r.outputs[0], mu.inputs[0])
+    nt.links.new(_noise(nt, 60, 0.38, 0.62, 0.35, 1.15, 2, (1, 1, 0.5)), mu.inputs[1])
+    nt.links.new(mu.outputs[0], e.inputs[1])
     return m
 
 
@@ -160,6 +179,7 @@ def printed(name, aov, lit=None, base=(0.8, 0.8, 0.8), rough=0.3):
     b.inputs["Roughness"].default_value = rough
     b.inputs["Coat Weight"].default_value, b.inputs["Coat Roughness"].default_value = 0.5, 0.06
     if lit:
+        b.inputs["Coat Weight"].default_value, b.inputs["Coat Roughness"].default_value, b.inputs["Specular IOR Level"].default_value = 0.12, 0.10, 0.25
         b.inputs["Base Color"].default_value = (0.02, 0.02, 0.02, 1)
         b.inputs["Emission Color"].default_value = (1, 1, 1, 1)
         b.inputs["Emission Strength"].default_value = lit[0]
@@ -333,8 +353,8 @@ class Machine:
         trim = c["trim"]
         self.m = m = {"trim": metal("trim", trim), "shell": lacquer("shell", c["shell"]), "face": lacquer("face", c["face"]), "accent": lacquer("accent", c["accent"], 0.18),
                       "brass": metal("brass"), "steel": metal("steel", brushed=True), "copper": metal("copper"), "iron": metal("iron"), "chrome": metal("chrome"),
-                      "dark": plain("dark", (0.012, 0.011, 0.010), 0.6), "ball": lacquer("ball", c["ball"], 0.05), "rubber": plain("rubber", (0.02, 0.02, 0.02), 0.7),
-                      "bake": plain("bake", (0.10, 0.035, 0.015), 0.35), "glass": glass("glass"), "wood": plain("wood", (0.10, 0.045, 0.018), 0.55)}
+                      "dark": lacquer("dark", (0.010, 0.009, 0.009), 0.35), "ball": lacquer("ball", c["ball"], 0.05), "rubber": plain("rubber", (0.02, 0.02, 0.02), 0.7),
+                      "bake": plain("bake", (0.10, 0.035, 0.015), 0.35), "glass": glass("glass", 0.4), "wood": lacquer("wood", (0.030, 0.013, 0.007), 0.5)}
         self.lights = []
         self._shell(K, m)
         self._face(K, m)
@@ -358,7 +378,7 @@ class Machine:
             for i in range(3):                                    # speed lines, pressed chrome strips along the flank
                 K.box(f"{n}-strip{i}", (s * (W / 2 + 0.004), D / 2 + 0.03, 0.62 - 0.05 * i), (0.008, D - 0.12, 0.016), m["trim"], p, 0.0035)
             K.rod(f"{n}-post", (s * (W / 2 - 0.004), 0.012, H / 2 - 0.01), 0.022, H - 0.10, m["trim"], p, "z", 40)      # the thick corner post
-            col = plain("column0", (0.25, 0.16, 0.10), 0.15) if self.asleep else emit("column", (1, 1, 1), 1.3, "columns")
+            col = plain("column0", (0.25, 0.16, 0.10), 0.15) if self.asleep else column()
             K.rod(f"{n}-column", (s * (W / 2 - 0.045), -0.006, H / 2 + 0.04), 0.0135, H - 0.26, col, p, "z", 28)     # a glowing glass column, its colour is free
             for i in range(7):
                 K.lathe(f"{n}-cuff{i}", [(0.0135, -0.010), (0.0165, -0.008), (0.0165, 0.008), (0.0135, 0.010)], m["trim"], p, (s * (W / 2 - 0.045), -0.006, 0.17 + i * (H - 0.26) / 6), "z", 28)
@@ -366,6 +386,16 @@ class Machine:
         K.box("back", (0, D - 0.01, H / 2 - 0.02), (W - 0.05, 0.02, H - 0.10), m["wood"], p)
         for z in (1.23, 1.60, 1.90):                             # shelves the works stand on
             K.box(f"shelf{z}", (0, D * 0.62, z), (W - 0.06, D * 0.62, 0.008), m["steel"], p, 0.001)
+        if not self.asleep:
+            rows = [rrect(0.012, 0.012, 0.0055, 3, -0.36 + 0.045 * i, 0.32 + 0.045 * j) for i in range(17) for j in range(18)]
+            K.panel("perforated", rrect(W - 0.08, 0.92, 0.01, 4, 0, 0.70), rows, m["iron"], p, D - 0.05, 0.006, 0.001)
+            for i in range(6):
+                K.box(f"relay{i}", (-0.33 + 0.132 * i, D - 0.075, 0.99), (0.075, 0.05, 0.10), m["bake" if i % 2 else "steel"], p, 0.004)
+                K.box(f"relay-top{i}", (-0.33 + 0.132 * i, D - 0.103, 0.965), (0.05, 0.008, 0.03), m["brass"], p, 0.002)
+            for i in range(3):
+                K.rod(f"can{i}", (-0.30 + 0.09 * i, D - 0.10, 0.60), 0.032, 0.13, m["steel"], p, "z", 32, 0.006)
+            K.box("trafo", (0.22, D - 0.11, 0.60), (0.20, 0.11, 0.15), m["iron"], p, 0.008)
+            K.box("trafo-coil", (0.22, D - 0.12, 0.60), (0.11, 0.14, 0.09), m["copper"], p, 0.016)
         p = K.part("base")
         K.box("plinth", (0, D / 2 + 0.01, 0.05), (W + 0.05, D + 0.05, 0.10), m["dark"], p, 0.008)
         K.box("plinth-strip", (0, -0.018, 0.085), (W + 0.056, 0.012, 0.018), m["trim"], p, 0.005)

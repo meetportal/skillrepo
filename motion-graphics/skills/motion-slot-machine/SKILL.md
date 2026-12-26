@@ -1,122 +1,138 @@
 ---
 name: motion-slot-machine
-description: Make voiced arcade slot machine reels (1080x1920, 30 fps) in Remotion with no footage, for any topic. A chunky lacquered cabinet with chrome or gold trim, chasing bulbs, three spinning reels behind glass, an LED result panel and a pull lever fills the frame. The lever is pulled on the voice and the reels land bad outcomes with a buzzer and red lights, then a sweep rebuilds the cabinet as the Mail Infra machine whose reels land the fixes one by one and finally a triple jackpot that sprays envelopes out of the tray. Use for "stop gambling with X" hooks, luck versus setup stories and before and after comparisons, in Hinglish or English.
+description: Film a real-looking five-drum slot machine (1080x1920, 30 fps) in a lit room, with no footage. Each drum carries one giant letter, so SPAM, INBOX, REPLY or FREE land letter by letter with real suspense, and the marquee, pay glass, plates, dial, lamps and tokens tell the rest. Cameras fly past the drums, the cabinet comes apart in the air and another locks together, tokens pour with real physics. Blender traces plates light by light, a developer step prints letters, spins drums, mixes lamps and grades. Use for "stop gambling with X", luck versus setup, near misses, jackpots, before and after, one risk versus many small safe ones, in English or Hinglish.
 ---
 
 # motion-slot-machine
 
-> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+> **Build to `motion-build`.** Safe zones, words and the ending come from there: no digits, no end card, the brand is Mailinfra, no Poppins or Lora. No music: the machine is the music.
 
-The machine is the argument: one pull is one send, each losing line is a failure the voice names, and the rebuilt machine shows that a good setup makes the jackpot certain instead of lucky. New ideas need new symbols and new panel words; the cabinet, bulbs, reels, panel, lever and payout stay.
+You are filming a machine you want to touch, in a room where something is at stake. The drums are the screen. A verdict is not a caption under the machine, it is what the five drums land on.
 
-Starter: `studio/src/v4/starter-slot-machine/` (composition `SlotMachine`, sample Hinglish script in its `script.json`, placeholder word timings in `studio/public/vo/starter-slot-machine/words.json`). Start a reel with `python3 tools/new_reel.py --from slot-machine --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README. Preview a script before voicing it with `python3 tools/sample_words.py reels/<id>/script.json --out studio/public/vo/<id>/words.json`.
+## What went wrong before, so do not repeat it
 
-Example reel: `reels/41-hinglish-slot-machine/` (code in `studio/src/v4/reel41`), voiced from the starter's sample script.
+- A drawn or plastic cabinet, seen from the front for the whole film.
+- Three small reels with icons nobody could read, and a label below that did the talking.
+- Caption pills repeating the voice, soft bokeh instead of a place, a neat diagram as the inside of the machine, a sign as the ending.
+- In the first tests of this engine: a lamp mirrored as a white blob over a sign, exploded parts that left the frame before anyone saw them, an old word still on the drums after the machine had changed, all signs lit at once so nothing was the subject.
 
-## Design system
+## The story in pictures
 
-| Token | Value | Use |
-|---|---|---|
-| Gamble cabinet | `GAMBLE`: red lacquer `#A3161F`, gold trim `GOLD`, gold title | the machine of the problem |
-| Mail Infra cabinet | `INFRA`: brand blue `#1F57A8`, chrome trim `CHROME`, white title MAIL INFRA | the rebuilt machine |
-| Lose | `LOSE` `#E8343F` | losing symbols, blinking bulbs, red payline, panel words for failures |
-| Win | `WIN` `#33D39A` | fix symbols, reel glow, green payline, INBOX |
-| Panel light | `LIGHT` `#FFE8A3` | neutral LED words |
-| Casino | `Casino`: dark plum room with soft bokeh and a dotted carpet | background behind the cabinet |
+- **One idea a picture.** If the drums speak, leave the pay glass empty (`"text": ""`) and the marquee quiet.
+- **Five letters is a gift**: INBOX, REPLY, START, BLOCK, SETUP, TRUST. Four letters plus a symbol: SPAM + skull, FREE + envelope, GONE + burnt envelope. A symbol first: invoice + GAYA.
+- **Suspense is a drum that crawls**: I N B O and the last drum slides past the X. The same word lands complete in the second half; that is the pay-off.
+- **The same object carries problem and fix**: one slot becomes five, the cabinet changes colour, the word that failed lands.
+- **Bad and good never look alike**: bad = red letters on soiled ivory, the room dark, red dome and columns, bulbs dead. Good = green or gold letters, bulbs running, warm signs, daylight in the room.
+- Shots that work: drums from the side at letter height, the coin plate with tokens thrown at it, the lever ball coming at the lens, the marquee from far below, valves, gauge, tray, and one wide that shows the room.
+- **The offer is built on the machine**: FREE on the drums, address on the marquee, the pay line on the glass, one after the other; bulbs and light keep living.
 
-- Type: Poppins Black 118 px for the marquee title (keep it to ten characters), JetBrains Mono ExtraBold (`MONO`) for the LED panel, sized automatically from 112 px down to 56 px by text length. Nothing else on screen carries text.
-- Symbols (`SYMBOLS`): envelope, star, bell, gem (neutral fillers), spam, blocked, bounce (losers), domain, warm, limits, inbox (fixes). Each is a 200 px tile drawn in SVG. Add new keys for new topics and put them on the strip.
-- Motion: a reel is a pure function of the frame (`reelPos`): a small backward kick when it starts, cubic deceleration to the target, and a damped wobble for 12 frames after it stops. Speed becomes a vertical blur. Three reels stop six frames apart so the last one lands on the word. The lever swings down in 7 frames and springs back. Bulbs chase in `idle`, blink red in `lose`, race in `win`.
+Other stories: all in on one stack (one slot, one shaft); three shortcuts that each cost something (three pulls, three ways to lose); "it worked once" (a jackpot that never repeats); a rigged machine opened from behind; two machines side by side, one for luck and one for setup; a sleeping parlour where one machine after the other wakes up; any brand whose key words fit five letters.
 
-## Layout
+## How it works
 
-World coordinates equal screen coordinates at camera scale 1. The cabinet spans `x` 90 to 950 (centre 520) and `y` 170 to 1720: marquee `y` 170 to 460, reel window `y` 500 to 930, LED panel `y` 975 to 1145, button deck with coin slot `y` 1185 to 1335, payout tray `y` 1395 to 1585. The lever pivot is at (968, 780) on the right side. The full machine shot is about scale 1.0 centred at (525, 950); the reel close up is scale 1.12 centred at (530, 790), which keeps reels and panel inside the safe area.
+| File | Does |
+|---|---|
+| `tools/slot.sh` | every step |
+| `tools/slot_core.py` | time, cameras, drums, parts, lamps; no pictures |
+| `tools/slot_machine.py` | the cabinet and its works in metres, every part movable |
+| `tools/slot_places.py`, `slot_setup.py` | rooms, scans (Poly Haven, CC0), helpers for your own room |
+| `tools/slot_art.py` | tiles, signs, plates, dial, door art, token |
+| `tools/slot_sim.py` | tokens with physics, contacts kept for the sound |
+| `tools/slot_plates.py` | Blender: pictures per camera, light by light |
+| `tools/slot_film.py` | developer step: letters, spins, lamps, flight, bloom, grade |
+| `tools/slot_events.py`, `slot_sound.py` | one sound per event, synthesised, under the voice |
+| `tools/slot_check.py`, `slot_finish.py`, `slot_voice.py` | plan check, delivery, voice cut |
 
-## Components (`studio/src/v4/kits/slot.tsx`)
+Every lamp is its own picture, and the drums are traced once white and once black. So **words, symbols, spin timing, signs, lamp levels, chase, shake, grade and sound need no new plates**. Camera, parts, tokens, machine colours, plates and a lamp that was off in a shot do.
 
-| Component | Props | For |
-|---|---|---|
-| `Casino` | `f`, `tint` | background room, switch the tint after the rebuild |
-| `slotCam` | `f`, `shots` (`{at, x, y, s, r}`), `len`, `drift` | transform for the world layer (origin `0 0`), with a slow push |
-| `Cabinet` | `f`, `theme`, `modes` (`{at, mode}`), `titleScale` | body, marquee with title and bulbs, bezels, buttons, coin slot, tray |
-| `Rebuild` | `f`, `at`, `dur`, `from`, `to` | a glowing scan line that rebuilds one cabinet into another, with sparks |
-| `SlotReel` | `f`, `idx`, `spins` (`{start, stop, land, loops}`), `strip`, `glows` (`{at, end, color}`) | one reel; spins chain from wherever the last one stopped |
-| `Payline` | `f`, `flashes` (`{at, color}`) | the line and arrows across the middle row |
-| `ResultPanel` | `f`, `items` (`{at, text, color}`), `blinkAt` | LED words that change on the voice |
-| `Lever` | `f`, `pulls`, `knob` | the pull handle |
-| `FeedStream` | `f`, `at`, `count`, `every` | envelopes flying into the coin slot |
-| `Payout`, `TrayPile` | `f`, `at`, `count` | envelopes spraying out of the tray, then resting in it |
-| `Rays`, `Confetti` | `f`, `at` | jackpot light rays behind the marquee and falling confetti |
-| `Shake` | `f`, `hits`, `amount` | the hit on every landing |
+## Steps
 
-## Scene grammar
+```bash
+tools/slot.sh setup                              # once per machine
+tools/slot.sh voice 212-my-film                  # reels/<id>/voice.json -> vo.wav, words.json
+tools/slot.sh new 212-my-film                    # film.json from the starter film
+tools/slot.sh check 212-my-film                  # until "no problems"
+tools/slot.sh look 212-my-film 0,3 20,180        # shots, frames: half size, half a minute a picture
+tools/slot.sh plates 212-my-film "" good         # everything, resumable; or shots: 3,4
+tools/slot.sh stills 212-my-film 0,180,600
+tools/slot.sh film 212-my-film
+tools/slot.sh finish 212-my-film my-name
+```
 
-| Scene | Job | Machine | Timing |
-|---|---|---|---|
-| Hook | the risky habit | close on the machine, envelopes fly into the coin slot, panel asks the question | stream on the "all" word |
-| Gamble | name it a gamble | pull back to the full machine, bulbs race, panel calls it a gamble | on "gamble" |
-| Pulls | the failures | three pulls; each lands three losing symbols, red payline, red blink, buzzer and shake | lever on the pull word, last reel on the failure word |
-| Rebuild | the turn | the scan line rebuilds the cabinet as MAIL INFRA, room turns blue, panel says it is setup, not luck | sweep on the brand name |
-| Fix | the solution | camera on the reels, each reel lands one fix symbol with a green glow | each reel on its fix word |
-| Jackpot | the payoff | one more pull, three INBOX symbols, bulbs race, rays, envelopes spray out, confetti | INBOX on its word, hold 30 frames |
-| End card | CTA | `EndCard reveal="dissolve" top={420}` | at the URL word |
+Order: voice, plan, `check`, `look` at every shot, stills side by side, critic, `plates`, `film`, `finish`. In a remote session run long steps detached and wait in the same turn. Plates have a hash as a name: change one shot and only that shot is traced again. Raise `"rev"` in film.json after you change the machine, room or art itself.
 
-## Writing a script for this style
+@@TIMES@@
 
-- 30 to 45 words. Gambling words carry it: pull, lever, luck, jackpot, every time.
-- Three failures at most, each a single panel word of at most 8 characters (SPAM, BLOCKED, BOUNCE).
-- Three fixes, one per reel; the panel word for each at most 13 characters (ALAG DOMAINS, SAFE LIMITS).
-- Leave at least a second between the last fix word and the jackpot word so the final pull has room to spin.
-- No numbers: never a payout amount, a credit counter or a lucky seven.
+## film.json
 
-## Variations
+Times are seconds in the film, or `{"word": i}`, with `"end": true` and `"plus": s`. Read `starter-film.json`; it uses every feature once.
 
-- A prize wheel instead of reels: the same cabinet with one big wheel behind the glass.
-- A claw machine: the claw grabs SPAM twice, then the rebuilt machine grabs INBOX.
-- Two machines side by side: the gamble machine loses while the Mail Infra one wins on every pull.
-- Topics that fit: shortcuts versus process, buying lists, "growth hacks", any luck versus system story.
+| key | meaning |
+|---|---|
+| `duration`, `vo_at`, `vo` | length, start of the voice, another voice folder |
+| `place` | `parlour`, or a file `reels/<id>/place.py` with `build(S, spec)` (example at the top of `slot_places.py`) |
+| `machine` or `machines` | one, or two for before and after; a view takes the second with `"variant": 1`, both with `"all"` |
+| `strips.main` | what runs past while the drums turn |
+| `spins` | see below |
+| `signs` | `marquee`, `pay`: list of `{"at","text","style":{"glass","ink"},"letters"}`; `letters`: `[{"at","to":0 or 1,"secs","order"}]` lets letters die or light one by one |
+| `lamps`, `light` | start levels; changes `{"at","set":{group: level or [r,g,b]},"secs","how"}`, `how` `fade snap fail warm` |
+| `chase` | `{"at","until","hz","depth"}` the bulbs take turns; keep hz under 2 |
+| `moves` | `{"part","at","secs","to":{x,y,z,rx,ry,rz},"ease"}` metres and degrees away from home; `secs: 0` puts it there; part `1:face` belongs to the second machine; z -99 is gone |
+| `coins` | `{"name","kind","at","secs","n"}`, kinds `feed slots jackpot full rain` |
+| `views`, `shots` | cameras; `{"view","from","what"}` with `hide`, `zoom`, `hand`, `slide`, `exposure` |
+| `hits` | `{"at","px"}` the camera takes a knock |
+| `sounds`, `room_tone` | extra sounds; drums, lever and tokens sound by themselves |
+| `grade` | `exposure contrast sat bloom vignette grain tint` |
 
-## Sound
+### Machine
 
-`05-chip` as envelopes go in, `11-bell` on the gamble word, `15-clunk` plus `15-whir-short` for each pull, `09-buzzer` on every losing landing, `15-sweep` for the rebuild, `11-lock1`, `11-lock2`, `11-lock3` as each fix reel locks, `10-chime` plus `11-bell` plus `10-rack` for the jackpot, `05-sting` on the end card.
+`colors` (`shell face accent ball`, linear rgb; `trim` `chrome` or `brass`; `collars` five colours), `plate` (words on the coin panel), `slots` 1 or 5, `warm` (plate under the valves), `dial` (words on the gauge), `plate_style`, `belly_style`, `dial_style` (see `slot_art.py`), or own pictures `belly_file`, `dial_file`.
+
+Parts: `side_l side_r back base crown face drum0..4 marquee pay deck panel tray belly lever-base lever shaft motor0..4 valves gauge needle stopper`. Metres, floor z 0, front y 0: marquee z 1.74, drums 1.42, pay glass 1.13, deck 0.98, coin plate 0.84, tray 0.58, door art 0.29; valves 1.03 and gauge 0.30 stand inside, so hide `face pay deck marquee panel` or `belly tray` to see them.
+
+### Spins
+
+`{"at","from","land":[5 tiles],"lead","stops":[5 times],"creep","set"}`. `at` is the last drum. A tile is a letter or `envelope open skull burnt fire cherry bell star clover diamond crown coin tick cross arrow invoice question blank`, with `:bad`, `:good` or `:gold`; or `reels/<id>/tiles/<name>.png`. `creep` `{"drum","secs","tiles","pass":["X:good"]}` lets one drum crawl, with these tiles sliding past. `set: true` puts a result there at once; use it behind a cut when the machine changes.
+
+- Key word on its word: `{"word": n, "plus": 0.1}`; the drum needs a hair longer than the voice.
+- A word must stand 0.6 s. Before a verdict let the drums run at least 0.7 s.
+
+### Camera
+
+`at` point looked at, `dist` metres, `az` plus from the right, `el` plus from above, `roll`, `fov` across, `px` where `at` sits in the picture, `ap` aperture in mm. All five drums fill the safe width at `dist` 1.15, `fov` 40. `path`: two or more places, flown through during the shot; `ease`, `rest: [start, end]`, `every`: a traced picture every n frames (6 for slow, 4 for fast flights, 1 when parts move too).
+
+- Low angles make the machine a giant; more than `el` -30 hides the drums behind the frame.
+- From the side (`az` over 35) the letters shrink: go closer.
+- White blob on glass or lacquer: the key lamp is mirrored. Turn the camera 10 degrees or lower `key`.
+
+### Light
+
+Groups: `drums` (tubes in the window), `marquee`, `pay`, `bulbs`, `bulbs2`, `columns` (glass columns, any colour), `dome`, `tray`, `inside`, `hot` (the one shaft), `valve0..4`; from the parlour `key fill room street alarm sun`. Signs shine only when they are stronger than the room: `marquee` 1.5 to 2 with `key` at 0.6 to 0.8. Verdict bad: `key` to 0.12, `room` 0.25, `alarm` and `dome` 1, columns red. Strong changes at most two in any second.
+
+### Sound
+
+Drums tick with their true speed, stops clunk, tokens ring at every contact of the physics. Add with `sounds`: `verdict` (`mood`), `buzz relay whoosh motor valve gauge clank assemble paper spark bell sub`. Fields: top of `slot_sound.py`. Effects stay 7 dB under the voice. You cannot hear: read the report and say so.
 
 ## Checks
 
-- Each reel's last `stop` lands on its word; the first two reels stop 12 and 6 frames earlier.
-- Panel words fit: count characters, at least 56 px after the auto size.
-- The marquee title stays inside the glass (ten characters at most, or pass a smaller `titleScale`).
-- Payout envelopes never cover the INBOX panel word.
-- The jackpot holds at least 30 frames before the end card.
+- [ ] `check` prints no problem
+- [ ] hook, verdict, turn, pay-off side by side at thumb size: four different pictures
+- [ ] every frame of one landing, one flight and the signature moment at full size: no jump when a drum rests, no ghost on chrome, no crawl
+- [ ] no old word on the drums or signs after a cut
+- [ ] about -14 LUFS, peak at or under -1 dB; look at each frame `flashes.py` names
+- [ ] the last two seconds still move
 
-## Pitfalls
+`qa.py` reports edge clipping everywhere because the scene fills the picture; the safe area is judged by `check`.
 
-- `reelPos` chains spins: a spin's start position is wherever the previous one stopped, so keep spins in time order and never overlap them on one reel.
-- A spin shorter than about 16 frames with two loops blurs into a smear; use `loops: 1` for short spins.
-- `Rebuild` renders two full cabinets while it runs; draw reels, panel and lever after it so they are not clipped.
-- The lever sits outside the cabinet on the right; a camera centred left of 520 at scale above 1.15 crops the knob.
+## Limits
 
-## Premium kit
+- A drum lights its surroundings as if it were plain ivory; the colour of its letters does not spill.
+- In a flight, reflections move with the surface they are on. With `every` 6 this is invisible at slow speed, not in fast flights.
+- Paper does not bend, tokens are the only free bodies, no people.
+- A lamp keeps its place; only level and colour change.
+- Fully traced frames (parts and camera together) are the expensive ones: keep them under 90 a film.
+- Sound is measured, never heard.
 
-`studio/src/v4/kits/mela-slot-pro.tsx` rebuilds the device as a lit 3D place in three.js: a vintage brass and red lacquer slot machine at an Indian night fair, under one warm key light from the top left, with marigold garlands on the cabinet edges and the marquee arch, chasing bulbs that glow softly (no strobing), a striped tent wall, string lights and out of focus fair lights and a turning wheel behind. The camera works close: the glass reel window and the chrome lever fill the frame. Reels are real drums behind glass with a shader motion blur that follows their speed, a backward kick when the lever drops, and a weighted overshoot and settle when they stop. The marquee is a painted trivision sign whose slats turn in a wave to change the message, so the call to action is painted on the machine itself at hero size. Use it instead of `kits/slot.tsx` for new reels; build to `motion-build`.
+## Quick drafts
 
-Example reel: `reels/85-hinglish-slot-machine/` (composition `KismatKaKhel`, code in `studio/src/v4/reel85`). Hook: the lever is already down and the reels are a blur under DAAV LAGAO. An envelope stack is pushed into the coin slot engraved with the main domain, then three pulls land SPAM, BLOCKED and INVOICE, and an invoice slides down a brass chute into a SPAM bin. The camera cranes up to the KISMAT marquee, which dims on "nahi chalta". The lower door swings open on a wiring board: three sending domain plates flip down and cable up to the reels, a WARM-UP gauge climbs in daily steps and a flyball governor stops at a SAFE LIMIT ring. The door shuts, the reels wear domain labels, the coin plate now reads safe, and every spin lands INBOX; the jackpot lands REPLY, pours envelopes into the tray and a reply card springs up out of it. The marquee slats turn to the logo and then to the call to action.
-
-| Component | Props | For |
-|---|---|---|
-| `MelaStage` | `f`, `cam` (`pos`, `tgt`, `fov`, `roll`), `mood`, children | the canvas: fair background, tent, string lights, bokeh, wheel, ground and petals, key light with soft shadows, rim and fills |
-| `SlotMachine` | `f`, `mood`, `m` (`MachineState`), `domains`, `labels`, `shake` | the whole cabinet: front with painted borders, crown, bulbs, garlands, and every part below |
-| `MachineState` | `reels`, `sign`, `lever`, `door`, `gleam`, `locked`, `labels`, `payline`, `paylineLevel`, `comp`, `faces`, `turn` | one object per frame that drives the machine |
-| `reelLook(f, spins, rest)`, `landOn(strip, sym, after, loops, pick)` | `Spin`: `start`, `stop`, `land` (tile position) | drum position and speed with kick, blur and settle; a landing position for a symbol at least `loops` turns away |
-| `PROBLEM_STRIP`, `FIX_STRIP`, `Sym` | `env`, `flower`, `diya`, `star`, `spam`, `blocked`, `invoice`, `inbox`, `reply` | painted tiles; a reel look can add a coloured `edge` per sending domain |
-| `ResultSign` | `text`, `color`, `level` | the lit glass sign under the reels, sized to its text |
-| `Lever`, `leverAngle(f, pulls)` | pull frames | the chrome lever with a red knob, a six frame drop and a damped spring back |
-| `Door` | `open`, `gleam`, `locked` | the lower front door with the coin plate; `locked` covers the slot with a green safe tag |
-| `Compartment`, `CompState` | `plates`, `cables`, `dial`, `days`, `gov` (`spin`, `rise`, `limit`), `lamp` | the wiring board behind the door: domain plates, cables, the WARM-UP gauge and the governor |
-| `Trivision`, `triTurn(f, changes, stagger, dur)` | `faces` (three `FaceArt`), `glow` | the turning marquee; `kismatFace`, `logoFace`, `offerFace` are ready faces |
-| `FeedStream`, `Payout`, `ReplyCard`, `InvoiceCard`, `Chute`, `SpamBin` | frames, poses | envelopes into the slot, envelopes out into the tray, the reply popping from the tray, the invoice and the bin |
-| `MOOD`, `mixMood` | `fair`, `lose`, `dim`, `fix`, `win` | light levels for bulbs, marquee, reel lamp, key and rim |
-| `MelaCaptions` | `f`, `lines` (optional `y` per line) | dark caption pill with a brass edge, near the top of the safe band |
-
-Coordinates are metres with the cabinet front at z 0 and the floor at y 0 (`M` holds every position): window 1.2 wide at y 2.25 to 2.91, sign under it, door 0.86 to 1.76, tray at 0.36, marquee centre at 3.98. A 40 degree lens about 3.7 away frames the window and sign at full width; a 3/4 view from the right adds the lever.
-
-Rules that keep it working: every frame comes from `words.json`; the last reel stops on the result word and the other two 6 frames earlier; swap a reel strip only while the window is off screen; keep sign text short (it shrinks to fit); captions sit near the top of the safe band so they never cover the window or the sign, and hide while the sign shows the same word; the call to action is painted on a marquee face, never overlaid.
+The drawn versions still exist for a storyboard: `studio/src/v4/starter-slot-machine`, `kits/slot.tsx`, `kits/mela-slot-pro.tsx`. Never deliver them.

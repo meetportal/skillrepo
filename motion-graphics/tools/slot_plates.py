@@ -17,9 +17,10 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import slot_core as sc  # noqa: E402
 
 QUAL = {  # samples: still view, key of a camera path, moving patch, fully traced frame
-    "look": dict(still=24, key=16, patch=16, trace=16, thr=0.08),
-    "draft": dict(still=48, key=24, patch=24, trace=20, thr=0.05),
-    "good": dict(still=160, key=72, patch=56, trace=44, thr=0.02),
+    "look": dict(still=12, key=8, patch=8, trace=6, thr=0.1),
+    "draft": dict(still=20, key=10, patch=6, trace=6, thr=0.06),
+    "good": dict(still=40, key=16, patch=10, trace=9, thr=0.02),
+    "best": dict(still=96, key=32, patch=24, trace=20, thr=0.015),
 }
 SCREENS = ("drums", "marquee", "pay")
 
@@ -41,14 +42,29 @@ def groups_on(spec, shot):
     return sorted(on)
 
 
+def steady(spec, shot):
+    """lamps that keep one level through a shot: moving pictures store them as one sum, which saves most of the denoising"""
+    ts = np.arange(shot["t0"], shot["t1"] - 0.001, 1 / 30)
+    L = [sc.lamps(spec, t) for t in ts]
+    return {g: np.round(L[0][g], 4).tolist() for g in groups_on(spec, shot) if g not in ("marquee", "pay") and all(np.abs(x[g] - L[0][g]).max() < 1e-3 for x in L)}
+
+
 def request(spec, shot, t, kind, border=None):
     cam = sc.view_at(spec, shot, t)
     v = spec["views"][shot["view"]]
     r = {"cam": {k: np.round(cam[k], 5).tolist() for k in cam if k in (*sc.KEYS, "at", "px", "focus")}, "parts": sc.parts_at(spec, t), "coins": coins_at(spec, shot, t),
          "hide": sorted(shot.get("hide", v.get("hide", []))), "groups": groups_on(spec, shot), "border": border, "kind": kind, "variant": shot.get("variant", v.get("variant", 0)),
          "rev": spec.get("rev", 0), "room": spec["place"]}
+    if kind != "still":
+        r["steady"] = steady(spec, shot)
     if kind == "trace" or kind == "patch":
         r["vel"] = [sc.parts_at(spec, t - 0.25 / sc.FPS), sc.parts_at(spec, t + 0.25 / sc.FPS)] if sc.moving(spec, t - 0.02, t + 0.02) else None
+        if r["vel"]:                                             # a part that is put somewhere at once must not smear
+            a, b = r["vel"]
+            for n in set(a) | set(b):
+                p, q = a.get(n, [0] * 6), b.get(n, [0] * 6)
+                if abs(p[2] - q[2]) > 5 or np.abs(np.subtract(p[:3], q[:3])).max() > 0.5:
+                    a[n] = b[n] = r["parts"].get(n, [0] * 6)
     return r
 
 
@@ -102,7 +118,7 @@ class Stage:
         s.render.engine = "CYCLES"
         c = s.cycles
         c.device, c.use_denoising, c.use_adaptive_sampling, c.adaptive_threshold = "CPU", False, True, QUAL[qual]["thr"]
-        c.adaptive_min_samples = 12
+        c.adaptive_min_samples = 8
         c.use_light_tree = False
         c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.transparent_max_bounces = 5, 2, 4, 2, 8
         c.sample_clamp_indirect, c.sample_clamp_direct = 3.0, 0.0
@@ -157,7 +173,7 @@ class Stage:
         if ":" in n:
             i, n = n.split(":")
             return self.machines[int(i)].parts.get(n)
-        return m.parts.get(n)
+        return self.machines[0].parts.get(n)                     # a plain name is the first machine
 
     def pose(self, m, parts):
         for n in self.moved | set(parts):
@@ -183,7 +199,7 @@ class Stage:
         far = {n for n, v in r["parts"].items() if v[2] < -50}
         for i, q in self.machines.items():
             names = {o: n for n, o in q.parts.items()}
-            gone = {n for n in names.values() if n in hide or f"{i}:{n}" in hide or (n in far and q is m) or f"{i}:{n}" in far}
+            gone = {n for n in names.values() if n in hide or f"{i}:{n}" in hide or (n in far and i == 0) or f"{i}:{n}" in far}
             for o in q.root.children_recursive:
                 if o.type == "EMPTY":
                     continue
@@ -275,7 +291,7 @@ class Stage:
         s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = cam.w, cam.h, 100
 
     # ---- one picture
-    def shoot(self, spp, groups):
+    def shoot(self, spp, groups, steady=None):
         import OpenEXR
         import pyoidn
         s = self.scene
@@ -295,7 +311,11 @@ class Stage:
             return np.ascontiguousarray(np.stack([ch[next(k for k in ch if k.endswith(f"{p}.{n}"))] for n in names], -1))
         alb, nrm = np.clip(get("Denoising Albedo"), 0, 1), get("Denoising Normal", "XYZ")
         have = [g for g in groups if g in s.view_layers[0].lightgroups]
-        G = [pyoidn.denoise(np.minimum(get(f"Combined_{g}"), 400), albedo=alb, normal=nrm, hdr=True).clip(0) for g in have]
+        raw = {g: np.minimum(get(f"Combined_{g}"), 400) for g in have}
+        if steady:
+            raw["_steady"] = sum(raw.pop(g) * np.array(v, np.float32) for g, v in steady.items() if g in raw)
+            have = list(raw)
+        G = [pyoidn.denoise(np.ascontiguousarray(a, np.float32), albedo=alb, normal=nrm, hdr=True).clip(0) for a in raw.values()]
         z = ch[next(k for k in ch if "Mist" in k)] * 100
         A = {n: get(f".{n}") for n in SCREENS}
         self.times = (t1 - t0, time.time() - t1)
@@ -310,7 +330,7 @@ class Stage:
             for x in dms:
                 x.default_value = (v, v, v, 1)
         white(0.8)
-        names, G, z, A = self.shoot(spp, r["groups"])
+        names, G, z, A = self.shoot(spp, r["groups"], r.get("steady"))
         out = dict(names=names, G=G, z=z, **A)
         c = A["drums"][..., 2]
         if (c > 0.02).sum() > 200 and not r.get("nodrums"):      # a second picture with black drums: the difference is what ink can take away
@@ -327,7 +347,7 @@ class Stage:
             s.render.border_min_y, s.render.border_max_y = 1 - (bx[3] + oy) / H, 1 - (bx[1] + oy) / H
             white(0.0)
             t = self.times
-            _, K, _, _ = self.shoot(max(spp // 2, 12), r["groups"])
+            _, K, _, _ = self.shoot(max(spp // 2, 6), r["groups"], r.get("steady"))
             self.times = (t[0] + self.times[0], t[1] + self.times[1])
             white(0.8)
             s.render.use_border, s.render.border_min_x, s.render.border_max_x, s.render.border_min_y, s.render.border_max_y = old
