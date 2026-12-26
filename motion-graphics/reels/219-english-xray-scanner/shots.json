@@ -1,0 +1,92 @@
+[
+ {
+  "id": "chase",
+  "from": 0,
+  "to": 74,
+  "what": "train races at the letters SPAM, seen from above"
+ },
+ {
+  "id": "gap",
+  "from": 75,
+  "to": 110,
+  "what": "the world stands still, nose and wall"
+ },
+ {
+  "id": "hello",
+  "from": 111,
+  "to": 151,
+  "what": "the nice outside"
+ },
+ {
+  "id": "front",
+  "from": 152,
+  "to": 171,
+  "what": "beam goes down over the nose"
+ },
+ {
+  "id": "orbit",
+  "from": 172,
+  "to": 277,
+  "what": "round from the front to the side, the pile comes apart"
+ },
+ {
+  "id": "train",
+  "from": 278,
+  "to": 311,
+  "what": "whole train on one rod, from above"
+ },
+ {
+  "id": "domain",
+  "from": 312,
+  "to": 372,
+  "what": "along the rod to the tag SAME DOMAIN"
+ },
+ {
+  "id": "crash",
+  "from": 373,
+  "to": 433,
+  "what": "what would happen"
+ },
+ {
+  "id": "rewind",
+  "from": 434,
+  "to": 482,
+  "what": "back, from above"
+ },
+ {
+  "id": "split",
+  "from": 483,
+  "to": 542,
+  "what": "the coupling opens"
+ },
+ {
+  "id": "warm",
+  "from": 543,
+  "to": 573,
+  "what": "motor gets warm"
+ },
+ {
+  "id": "leave",
+  "from": 574,
+  "to": 615,
+  "what": "leaves alone on its own track"
+ },
+ {
+  "id": "inbox",
+  "from": 616,
+  "to": 652,
+  "what": "into the inbox"
+ },
+ {
+  "id": "clean",
+  "from": 653,
+  "to": 724,
+  "what": "same look from the front, nothing behind"
+ },
+ {
+  "id": "offer",
+  "from": 725,
+  "to": 866,
+  "what": "beam opens four boxes"
+ }
+]

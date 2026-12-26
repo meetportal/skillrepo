@@ -144,7 +144,7 @@ def develop(a,mood='dark',alarm=0.,glow=None,gain=1.):
     if mood=='dark':
         l=A**1.35; core=smooth(1.9,5.2,tot)[...,None]
         c=hue*(l*1.05)[...,None]; c=c+core*(np.array([.75,.92,1.]) if alarm<.5 else np.array([1.,.62,.5]))*.75
-        c=c+np.array([.004,.010,.020])
+        c=c+np.array([.0015,.0040,.0085])
     else:
         t=np.exp(-tot*1.9)[...,None]; ink=hue*.80; c=t*np.array([.93,.96,.97])+(1-t)*ink*(1-.86*smooth(1.2,5.,tot)[...,None])
     if glow: g=1-np.exp(-x*1.6); c=c*(1-.6*g[...,None]*min(1,glow[0]))+g[...,None]*glow[0]*np.array(glow[1])

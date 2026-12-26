@@ -33,7 +33,10 @@ def key_times(s):
     return [s['t0']+i/30 for i in sorted({int(round(q)) for q in np.linspace(0,n-1,k)})] if k>1 else [s['t0']]
 def visible(w,name,kind):
     """hide what a shot must not see"""
-    wall=name in('front','orbit','clean')
+    wall=name in('front','orbit','clean','domain')
+    for g in w.w:
+        for o in g['root'].children_recursive:
+            if o.get('tag')=='word': o['off']=name=='domain'
     for o in w.tower.children_recursive: o['off']=name!='offer'; o.hide_render=name!='offer' or o.get('vis')=='x'
     for o in w.gate.children_recursive: o['off']=name=='clean'; o.hide_render=name=='clean' or o.get('vis')=='x'
     for o in w.loco['root'].children_recursive:
@@ -66,6 +69,25 @@ def preview(w,inst,name,t,col):
     im=col[D]*sh[...,None]; im[D<0]=(.10,.12,.22); return np.clip(im,0,1)**.45
 def matter(inst):
     a=np.array([[*o['m'],0.] for o,_ in inst],np.float64); return a,np.array([float(o['t']) for o,_ in inst])
+def halton(i,b):
+    f=1.; r=0.
+    while i>0: f/=b; r+=f*(i%b); i//=b
+    return r
+JIT+=[(halton(i,2)-.5,halton(i,3)-.5) for i in range(len(JIT)+1,40)]
+def speed(name,t,shutter=.5):
+    """pixels that the middle and the edges of the picture travel while the shutter is open"""
+    from mathutils import Vector
+    P0=None; d=0
+    for q in (0,shutter/30):
+        (e,l,f,r)=F.state(name,t+q)[1]; e=Vector(e); l=Vector(l); fw=(l-e).normalized(); rt=fw.cross(Vector((0,0,1))).normalized(); up=rt.cross(fw); k=W/2/math.tan(math.radians(f)/2)
+        if P0 is None: D=(l-e).length; P0=[e+fw*D*z+rt*x*D*W/2/k*z for x,z in ((0,1),(.9,1),(-.9,1),(0,.6),(.8,.6))]
+        c=[(k*(p-e).dot(rt)/max(.1,(p-e).dot(fw)),k*(p-e).dot(up)/max(.1,(p-e).dot(fw))) for p in P0]
+        if q: d=max(math.hypot(a[0]-b[0],a[1]-b[1]) for a,b in zip(c,c0))
+        c0=c
+    pose0=F.state(name,t)[0]; pose1=F.state(name,t+shutter/30)[0]; dx=abs(pose1['x']-pose0['x'])
+    if pose0.get('ws') and pose1.get('ws'): dx=max(dx,max(abs(a-b) for u,v in zip(pose0['ws'],pose1['ws']) for a,b in zip(u,v))*2)
+    return d,dx*k/max(4,D)
+def samples(name,t,lo=4,hi=14,px=3.2): return int(min(hi,max(lo,math.ceil(max(speed(name,t))/px))))
 def xframe(w,inst,name,t,n=4):
     A=np.zeros((H,W,4),np.float32); mt,th=matter(inst); pic=None; ex=F.state(name,t)[2]; gl=ex.get('glow')
     if gl:

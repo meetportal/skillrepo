@@ -14,7 +14,7 @@ def film_look(a,expo=1.):
     a=bloom(a*expo,1.1,.55)*VIG; l=a@np.array([.25,.65,.10],np.float32); a=l[...,None]+(a-l[...,None])*1.10
     return aces(np.maximum(a*.82,0))**(1/2.2)
 def scan_look(a,mood):
-    if mood=='dark': a=bloom(a,.55,.55)*VIG; a=1-np.exp(-np.maximum(a,0)*1.55); return a**(1/1.95)
+    if mood=='dark': a=bloom(a,.55,.55)*VIG; a=1-np.exp(-np.maximum(a,0)*2.0); a=a**(1/1.95); return a*(1-.30*(1-a)**2.2)
     a=a*np.array([1.0,.965,.90],np.float32); return np.clip(a*(1-.10*(1-VIG)*2.2),0,1)**(1/2.2)
 def grain(p,i,amt):
     r=np.random.RandomState(i%97); n=r.randn(H//2,W//2).astype(np.float32); n=cv2.resize(n,(W,H),interpolation=cv2.INTER_LINEAR); return np.clip(p+(n*amt)[...,None],0,1)
@@ -44,9 +44,9 @@ def band(x,c,s): return np.exp(-((x-c)/s)**2)
 def frame(w,inst,shot,i,K,M,n=5):
     t=i/30; name=shot['name']; kind=shot['kind']; tt=max(t,shot['t0'])
     if kind=='xray':
-        a=M.xframe(w,inst,name,tt,min(n,4)); ex=F.state(name,tt)[2]; mood=ex.get('mood','dark'); p=scan_look(a,mood)
+        a=M.xframe(w,inst,name,tt,M.samples(name,tt)); ex=F.state(name,tt)[2]; mood=ex.get('mood','dark'); p=scan_look(a,mood)
         return grain(p,i,.012 if mood=='dark' else .006)
-    if kind=='real': a,Z,D,e,miss=real(w,inst,name,tt,K,n=n); return grain(film_look(a),i,.010)
+    if kind=='real': n=M.samples(name,tt,n,11,5.); a,Z,D,e,miss=real(w,inst,name,tt,K,n=n); return grain(film_look(a),i,.010)
     a,Z,D,e,miss=real(w,inst,name,tt,K,n=n); x=M.xframe(w,inst,name,tt,min(n,3)); x=scan_look(x,'dark'); R,p,f=e.cam; ex=F.state(name,tt)[2]
     if kind=='split':
         # a flat beam goes down over the nose: above it the world is glass
