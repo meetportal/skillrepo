@@ -207,6 +207,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `158-english-bento-grid` | every tile: a glass and aluminium bento grid where each tile builds one part of the setup, the main domain kept for invoices, a quiet sending domain, warm-up, a daily limit and green checks, until the last tile fills with a reply | Jade |
 | `159-english-versus-split` | same monday: two founders at split over-the-shoulder desks through one week, one blasting five hundred emails from the company domain into bounces and spam searches, the other sending twenty a day from a warmed separate domain into a full calendar | Brian |
 | `160-hinglish-lock-screen` | subah ki notification: a phone on a bedside table at seven where failed delivery alerts from last night's company domain campaign flood the lock screen, then the phone flips, a new setup of separate warmed domains runs and the next morning brings replies | Pari |
+| `161-hinglish-paper-desk` | sam ka desk: a stop-motion papercraft desk where one send from the main domain storms the desk with envelopes, bounce and spam stamps and a client call, then a new plan sets up three small paper laptops that warm up into a pile of replies | Raju |
 
 ## Reels
 
