@@ -1,0 +1,72 @@
+{
+ "title": "Round one, round two",
+ "language": "english",
+ "voice_name": "Brian",
+ "note": "cut from recorded tracks, see voice.json",
+ "lines": [
+  {
+   "text": "Round one.",
+   "at": 0.12
+  },
+  {
+   "text": "Your domain versus the spam filter.",
+   "at": 1.22
+  },
+  {
+   "text": "You open with the big move.",
+   "at": 3.68
+  },
+  {
+   "text": "The whole list.",
+   "at": 5.62
+  },
+  {
+   "text": "In one day.",
+   "at": 6.88
+  },
+  {
+   "text": "Blocked.",
+   "at": 8.3
+  },
+  {
+   "text": "Counter. Straight into spam.",
+   "at": 9.45
+  },
+  {
+   "text": "And your invoices went down with it.",
+   "at": 12.1
+  },
+  {
+   "text": "Round two.",
+   "at": 14.62
+  },
+  {
+   "text": "Separate domains for cold email.",
+   "at": 15.8
+  },
+  {
+   "text": "Small moves.",
+   "at": 18.28
+  },
+  {
+   "text": "Every day.",
+   "at": 19.55
+  },
+  {
+   "text": "The filter doesn't even block.",
+   "at": 20.75
+  },
+  {
+   "text": "A reply.",
+   "at": 23.02
+  },
+  {
+   "text": "Start free at mailinfra.co",
+   "at": 24.36
+  },
+  {
+   "text": "Only pay when it works.",
+   "at": 26.96
+  }
+ ]
+}

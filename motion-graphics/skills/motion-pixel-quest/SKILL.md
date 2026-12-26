@@ -67,7 +67,7 @@ tools/pixel.sh finish 220-english-my-quest my-name     # sound, mix, two copies,
 
 Order: voice, shot list with times, stills of every shot at start, event and end, `check`, draft and sheets, critic, film, finish. **Frames are not redrawn by themselves after a change**: name the changed shots.
 
-Times on four cores: about 0.5 s of clock per frame; a still 1 to 3 s after a start of 5 s; a draft of 29 s 2.5 minutes; the whole film 7 to 8 minutes; finish about 4 to 6. The first run on a machine compiles for half a minute.
+Times on four cores: about 0.5 s of clock per frame; a still 1 to 3 s after a start of 5 s; a draft of 29 s 2.5 minutes; the whole film 7 to 8 minutes; finish about 4. The first run on a machine compiles for half a minute.
 
 ## voice.json
 
@@ -161,7 +161,7 @@ Names: `step step_soft hop land dash whoosh whoosh_big swarm paper paper_burst c
 - [ ] every hand and foot in the sheet: nobody stands inside a wall, nothing goes through anything
 - [ ] 20 consecutive full frames of a still view: only what should move moves
 - [ ] every key word whole, inside the safe area, nothing in front of it for longer than a blink
-- [ ] `finish` reports about -14 LUFS, peak at or under -1 dB; look at each frame `flashes.py` names
+- [ ] `finish` reports about -14 LUFS, peak at or under -1 dB, and the biggest hits are not in its list `effects_held_down_by_voice` (move them into a pause); look at each frame `flashes.py` names
 - [ ] the last two seconds still move
 
 `qa.py` marks `edge_clipping` and `unsafe_frames` for every frame, because the scene fills the picture; the safe area is measured by `check`.
