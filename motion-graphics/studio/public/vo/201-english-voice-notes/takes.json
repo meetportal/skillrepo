@@ -1,0 +1,100 @@
+[
+ {
+  "source": "77-english-glass-words",
+  "from": 0.02,
+  "to": 1.32,
+  "at": 0.1,
+  "line": 0
+ },
+ {
+  "source": "77-english-glass-words",
+  "from": 1.72,
+  "to": 2.86,
+  "at": 1.5,
+  "line": 0
+ },
+ {
+  "source": "77-english-glass-words",
+  "from": 3.04,
+  "to": 4.4,
+  "at": 2.7,
+  "line": 0
+ },
+ {
+  "source": "77-english-glass-words",
+  "from": 13.68,
+  "to": 15.34,
+  "at": 4.56,
+  "line": 5
+ },
+ {
+  "source": "77-english-glass-words",
+  "from": 15.86,
+  "to": 17.98,
+  "at": 6.38,
+  "line": 6
+ },
+ {
+  "source": "77-english-glass-words",
+  "from": 18.52,
+  "to": 20.98,
+  "at": 8.7,
+  "line": 7
+ },
+ {
+  "source": "77-english-glass-words",
+  "from": 21.62,
+  "to": 22.95,
+  "at": 11.46,
+  "line": 8
+ },
+ {
+  "source": "77-english-glass-words",
+  "from": 23.14,
+  "to": 26.62,
+  "at": 12.99,
+  "line": 8
+ },
+ {
+  "source": "77-english-glass-words",
+  "from": 27.19,
+  "to": 28.22,
+  "at": 16.73,
+  "line": 9
+ },
+ {
+  "source": "77-english-glass-words",
+  "from": 28.57,
+  "to": 29.82,
+  "at": 17.9,
+  "line": 10
+ },
+ {
+  "source": "77-english-glass-words",
+  "from": 30.36,
+  "to": 31.08,
+  "at": 19.43,
+  "line": 11
+ },
+ {
+  "source": "77-english-glass-words",
+  "from": 31.7,
+  "to": 33.58,
+  "at": 20.65,
+  "line": 12
+ },
+ {
+  "source": "77-english-glass-words",
+  "from": 36.24,
+  "to": 38.74,
+  "at": 22.85,
+  "line": 14
+ },
+ {
+  "source": "77-english-glass-words",
+  "from": 38.92,
+  "to": 40.88,
+  "at": 25.51,
+  "line": 15
+ }
+]
