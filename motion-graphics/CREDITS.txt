@@ -27,3 +27,5 @@ FONTS AND ICONS
 
 ATTRIBUTION REQUIRED IN THE POST DESCRIPTION
 - none
+
+Lilita One (tools/quest3d/font), Juan Montoreano, SIL Open Font License 1.1, licence text beside the font.
