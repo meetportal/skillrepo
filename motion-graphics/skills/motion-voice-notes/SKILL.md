@@ -147,6 +147,16 @@ Keep free: |x| < 0.42, y -0.12 to 0.12 for words. Put something near, something 
 
 `reels/<id>/layer.py` with `draw(im, t, cam, buf)` draws the film's own effect in linear light before the lens (rain on a pane, dust, fire).
 
+## Traps already paid for
+
+- A lit line behind small letters (shop lights) reads as a strike-through: turn that lamp group to 0 behind a text block.
+- A glass closer than 20 cm to the lens shows double in a flight: `hide` it in that view.
+- A bar of light on the phone is the reflection of a lamp: set that group to 0 for the shot. Headlights behind a word: move the car half a second, or `"light": 0.3`.
+- Lamps that come back right after a cut make three strong changes in a second (dark, cut, light). Let them return inside the shot before the cut.
+- A crowd of thin bars is not a letter: wide words take `"font": "archivo"` and 10 or more columns a letter, A and N most of all.
+- Finish framing and hiding in `look`. In the first film five views were rendered twice for a sticker, a jar and a prop, about an hour.
+- Never wait for a render with `pgrep -f` on a text that your own waiting command contains; it finds itself. Chain steps in one script, the lock does the rest.
+
 ## Checks
 
 - [ ] `check` prints no problem, and every "look at" line was looked at
