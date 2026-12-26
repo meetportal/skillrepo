@@ -141,7 +141,6 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `69-english-lock-screen` | one lock screen lives the same day twice | Brian |
 | `70-english-red-pen` | an editor finds nothing wrong except the From line | Jade |
 | `71-english-gps-reroute` | a deadpan navigation voice judges the route | Brian |
-| `220-english-gps-reroute` | the same voice, now a real drive: one overloaded van, spam, the city folds up into a map, three small vans arrive | Brian |
 | `221-english-gps-reroute` | a fork in the desert: the wrong road ends at spam, time runs back, three small vans take the other one (own renderer, video in the folder) | Brian |
 | `72-hinglish-xray-scanner` | a doctor X-rays a sick cold email | Pari |
 | `73-hinglish-warmup-calendar` | a new inbox's first day at the gym | Sanket |
