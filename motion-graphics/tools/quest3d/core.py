@@ -249,7 +249,7 @@ def surface(G, q, hitwell, px, py, pz, nx, ny, nz, tm):
             s = 1. if z > 0 else -1.
             edge = fy - (1. - 1.15 * (1 - fx))
             if s > 0 and abs(edge) < .10:
-                return 20, -1.6, 0.
+                return 20, -1.15, 0.
             if s > 0 and edge > 0:
                 return 20, .5, 0.
             if s < 0 and abs(fy + .1) < .06:
@@ -290,7 +290,9 @@ def surface(G, q, hitwell, px, py, pz, nx, ny, nz, tm):
         g = min(a - math.floor(a), b - math.floor(b))
         return 10, .2 if g > .2 else -.8, 0.
     if m == 24:  # lamp flame and other lights
-        return 24, 9., 1.
+        h = (py - q[2]) / (q[5] - q[2] + 1e-6)
+        c = max(0., -(nz * -1.))  # bright heart, orange rim and tip
+        return 24, -1. - 5. * max(0., h) - (3. if abs(nx) > .75 else 0.), 1.
     if m == 25:  # cloth with stripe
         f = y * 6 - math.floor(y * 6)
         return 14, .4 if f > .35 else -.6, 0.
@@ -380,7 +382,7 @@ def render(Q, T, G, C, K, A, L, WL, tm, dith, BY, stp):
             mir = 0
             if WL[0] > 0 and dy < 0:
                 tw = (WL[1] - oy) / dy
-                if tw > 0 and (t < 0 or tw < t):
+                if tw > 0 and (t < 0 or tw < t) and (G[0] == 0 or well(G, ox + dx * tw, oz + dz * tw) < WL[1]):
                     x, z = ox + dx * tw, oz + dz * tw
                     # rings from up to three splashes and long quiet ripples
                     a = math.sin(z * 3.1 + tm * 2.1 + math.sin(x * 1.3 + tm)) * WL[2]
@@ -492,7 +494,7 @@ R[19] = ramp8("#3a1040", "#8a1f6a", "#d63f86", "#ff7fa0", "#ffd0c8")            
 R[20] = ramp8("#3b2348", "#7a5270", "#b98d8c", "#e8c9a4", "#fff0cf", "#fffdf2")  # paper
 R[21] = ramp8("#5a2a10", "#c46a12", "#ffb31e", "#ffe84a", "#ffffb0")             # snake eye
 R[22] = ramp8("#ffffff", "#ffffff")
-R[24] = ramp8("#ff9a2e", "#ffd75a", "#fff7c8")                                   # flame
+R[24] = ramp8("#f2542a", "#ff9a2e", "#ffd75a", "#fffbe0")                                   # flame
 R[27] = ramp8("#4a1430", "#b0283a", "#ff6a35", "#ffb63e", "#fff07e", "#fffbe0")  # lit letters
 R[28] = ramp8("#2a1838", "#7a5270", "#e8c9a4", "#fff0cf", "#fffdf2")             # cream letters
 R[30] = ramp8("#0a0a24", "#122a4a", "#1c5a72", "#3f9a9a", "#a4e6cc")             # water

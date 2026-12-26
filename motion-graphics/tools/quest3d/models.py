@@ -30,12 +30,12 @@ def hero(s, p, k=1., yaw=0., pitch=0., roll=0., sq=0., legs=(0, 0), hands=None, 
         if eye == 'shut':
             s.cap(at(x - .07, y, z), at(x + .07, y, z), .022 * k, 3)
         elif eye == 'happy':
-            s.cap(at(x - .08, y - .03, z), at(x, y + .05, z), .026 * k, 3); s.cap(at(x, y + .05, z), at(x + .08, y - .03, z), .026 * k, 3)
+            for u0, v0, u1, v1 in ((-.095, -.05, -.05, .035), (-.05, .035, .05, .035), (.05, .035, .095, -.05)): s.cap(at(x + u0, y + v0, z), at(x + u1, y + v1, z), .027 * k, 3)
         else:
             w = 1.45 if eye == 'wide' else 1.
             if eye == 'wide':
-                s.ell(at(x, y, z - .02), (.115 * k, .15 * k, .04 * k), 22, M)
-                s.ell(at(x + look[0] * .04, y + look[1] * .04, z + .015), (.05 * k, .07 * k, .03 * k), 3, M)
+                s.ell(at(x, y, z - .02), (.15 * k, .185 * k, .045 * k), 3, M); s.new(); s.ell(at(x, y, z + .005), (.115 * k, .15 * k, .035 * k), 22, M); s.new()
+                s.ell(at(x + look[0] * .04, y + look[1] * .04, z + .035), (.05 * k, .07 * k, .03 * k), 3, M)
             else:
                 s.ell(at(x, y, z), (.062 * k, .10 * k, .03 * k), 3, M)
                 if full: s.ell(at(x + .02, y + .045, z + .028), (.024 * k, .03 * k, .012 * k), 22, M)
@@ -45,9 +45,9 @@ def hero(s, p, k=1., yaw=0., pitch=0., roll=0., sq=0., legs=(0, 0), hands=None, 
         if mouth == 'smile':
             s.cap(at(-.06, -.17, z), at(0, -.2, z), .018 * k, 3); s.cap(at(0, -.2, z), at(.06, -.17, z), .018 * k, 3)
         elif mouth == 'open':
-            s.ell(at(0, -.19, z - .005), (.085 * k, .07 * k, .025 * k), 4, M, e21=0)
+            s.ell(at(0, -.205, z - .005), (.12 * k, .085 * k, .02 * k), 3, M); s.new(); s.ell(at(0, -.245, z + .008), (.07 * k, .035 * k, .02 * k), 4, M)
         elif mouth == 'scream':
-            s.ell(at(0, -.2, z - .005), (.12 * k, .10 * k, .025 * k), 4, M)
+            s.ell(at(0, -.21, z - .005), (.16 * k, .11 * k, .02 * k), 3, M); s.new(); s.ell(at(0, -.27, z + .008), (.09 * k, .04 * k, .02 * k), 4, M)
         elif mouth == 'flat':
             s.cap(at(-.07, -.19, z), at(.07, -.17, z), .018 * k, 3)
     s.new()
@@ -122,10 +122,10 @@ def cobra(s, c, k=1., yaw=0., pitch=0., roll=0., jaw=0., hood=1., tongue=0., sli
         for d in (-1, 1): s.cap(b, b + J @ V(d * .16, .12 * math.sin(t * 20 + .5), .28) * k * tongue, .045 * k, 12, rb=.015 * k)
     s.new()
     for d in (-1, 1):
-        E = M @ rot(d * .55, -.1, -d * .28)
-        s.ell(at(d * .47, .22, .46), (.20 * k, .20 * k, .13 * k), 21, E, e21=glow, e22=slit)
+        E = M @ rot(d * .42, -.42, -d * .30)
+        s.ell(at(d * .37, .33, .66), (.21 * k, .20 * k, .13 * k), 21, E, e21=glow, e22=slit)
         s.new()
-        s.cap(at(d * .24, .30, .72), at(d * .60, .45, .38), .10 * k, 9, rb=.09 * k)   # heavy brow
+        s.cap(at(d * .15, .38, .80), at(d * .56, .56, .56), .10 * k, 9, rb=.06 * k)   # heavy brow
         s.cap(at(d * .13, .10, 1.27), at(d * .16, .11, 1.24), .035 * k, 3)
         s.new()
 
@@ -135,7 +135,9 @@ def diya(s, p, k=1., lit=1., t=0., lamp=True, power=.5, reach=2.6):
     s.ell(p + V(0, .07, 0) * k, (.2 * k, .09 * k, .2 * k), 14)
     if lit > 0:
         f = 1 + .12 * math.sin(t * 17 + p[0] * 5) + .08 * math.sin(t * 29 + p[1])
-        s.new(); s.cap(p + V(0, .17, 0) * k, p + V(.02 * math.sin(t * 13 + p[0]), .17 + .24 * f * lit, 0) * k, .075 * k * lit, 24, rb=.015 * k)
+        w = .03 * math.sin(t * 13 + p[0]); s.new()
+        s.cap(p + V(0, .20, 0) * k, p + V(w, .20 + .13 * f * lit, 0) * k, .075 * k * lit, 24, rb=.05 * k * lit, k=.02)
+        s.cap(p + V(w, .20 + .13 * f * lit, 0) * k, p + V(2.4 * w, .20 + .30 * f * lit, 0) * k, .05 * k * lit, 24, rb=.006 * k, k=.02)
         if lamp: s.lamp(p + V(0, .4, .15) * k, power * lit * f, reach, 0)
 
 
