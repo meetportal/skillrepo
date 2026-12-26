@@ -16,7 +16,7 @@ def w(i, end=False):
 
 
 PT, PW, PH = .0082, .0745, .1582
-EDGE = .2478                              # right edge of the bedside table
+EDGE = .2520                              # right edge of the bedside table
 Z0 = PT / 2 + .0022                       # the camera plate lifts the phone a little
 
 
@@ -249,7 +249,7 @@ def _aim(view):
     """keeps the place of the camera and turns it; steps back along its line if the words are too large"""
     cam = VIEWS[view] = dict(VIEWS[view])
     full = dict(cam, focus=cam["focus"] or tuple(FOCUS[view]))
-    for _ in range(40):
+    for _ in range(150):
         b = text_box(view, full)
         sz = max((b[2] - b[0]) / 900, (b[3] - b[1]) / 985)
         at, R, f = matrices(full)

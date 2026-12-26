@@ -61,7 +61,7 @@ def lamps(view, room, t):
 
 
 EXPO = {"dawn": 2.5, "gold": 2.7, "office": 1.35, "flat": 1.3}
-PANEL = {"dawn": .72, "gold": 1.0, "office": 1.05, "flat": 1.0}         # brightness of a white screen before the grade
+PANEL = {"dawn": 1.15, "gold": 1.35, "office": 1.45, "flat": 1.4}         # brightness of a white screen before the grade
 
 
 # ---------------------------------------------------------------- lens

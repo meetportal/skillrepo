@@ -117,7 +117,7 @@ def render(key, view, t, blur, box=None):
         s.render.border_min_x, s.render.border_max_x, s.render.border_min_y, s.render.border_max_y = x0, x1, 1 - y1, 1 - y0
     tmp = out / f"_{key}.exr"
     s.render.filepath = str(tmp)
-    c.samples = int(samples * (2.6 if "_" not in key else 1.4 if view == "row" else 1))      # pictures that stay get more light
+    c.samples = int(samples * (1 if "~" in key else 2 if "_" not in key else 1.4 if view == "row" else 1))      # pictures that stay get more light
     bpy.ops.render.render(write_still=True)
     t1 = time.time()
     parts = {p.name(): p.channels for p in OpenEXR.File(str(tmp), separate_channels=True).parts}

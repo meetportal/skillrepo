@@ -48,7 +48,9 @@ def scan(name, tex, scale=1., tint=(1, 1, 1), rough=(0, 1), bump=1., turn=0., ax
     L(co.outputs["Object"], mp.inputs["Vector"])
 
     def img(k, data):
-        p = ASSETS / "tex" / f"{tex}_{k}_2k.jpg"
+        p = ASSETS / "tex" / f"{tex}_{k}_4k.jpg"             # tables are seen from very near
+        if not p.exists():
+            p = ASSETS / "tex" / f"{tex}_{k}_2k.jpg"
         if not p.exists():
             return None
         t = nt.nodes.new("ShaderNodeTexImage")
@@ -359,7 +361,9 @@ def bedroom(gold=False):
     curtain("curtain", x1 - .22, x1 + .18, y - .06, FLOOR + .03, 1.42, cur, 5, .026, 2.1)
     r = mat("rod", (.05, .045, .04), .4, .6)
     lathe("rod", [(0, -.75), (.009, -.75), (.009, .75), (0, .75)], r, ((x0 + x1) / 2, y - .06, 1.44), rot=(0, math.pi / 2, 0))
-    model("painted_wooden_nightstand", (0, 0, FLOOR))
+    model("painted_wooden_nightstand", (0, 0, FLOOR - .004))
+    top = scan("tabletop", "wood_table_worn", .55, (1.40, 1.68, 2.05), (.30, .72), 1.2, wear=.2)
+    box("tabletop", (0, 0, -.018), (.507, .530, .036), top, .0045, seg=4)
     linen = scan("duvet", "cotton_jersey", .5, (.55, .62, .74), (.7, 1), .6)
     pil = scan("pillow", "cotton_jersey", .4, (.86, .84, .8), (.7, 1), .6)
     bed((-.98, -.62, -.16), 1.1, 1.95, linen, pil)
@@ -383,7 +387,7 @@ def bedroom(gold=False):
 
 def office():
     """A long oak desk in the sun from the left window; shelves, plants and a chair far behind. Groups: sun, day, back, sky"""
-    desk = scan("desk", "oak_veneer_01", .9, (.95, .80, .64), (.28, .62), .5, wear=.18)
+    desk = scan("desk", "oak_veneer_01", .62, (.95, .80, .64), (.28, .62), .5, wear=.18)
     box("desk", (.1, .05, -.018), (2.3, .82, .036), desk, .004)
     leg = mat("leg", (.03, .03, .03), .45, .5)
     for px in (-.95, 1.15):
