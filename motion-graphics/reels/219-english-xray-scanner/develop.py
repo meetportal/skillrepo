@@ -62,7 +62,7 @@ def frame(w,inst,shot,i,K,M,n=5):
     o=1-(1-np.clip(base,0,1))*(1-np.clip(g*.95+.22*band(wz,z,.35)*mask,0,1)[...,None]*np.array([.55,.95,1.],np.float32)); return grain(o.astype(np.float32),i,.010)
 def offer_line(t):
     """height of the beam: it stops nowhere, but it is through each box when its words are said"""
-    top=10.5; h=2.6; k=[(F.T('Start')-.10,top+.1),(F.T('Start')+.28,top-h),(F.T('at',0)+.02,top-h-.25),(F.T('at',0)+.50,top-2*h),(F.T('Only')-.10,top-2*h-.35),(F.T('Only')+.26,top-3*h),(F.T('when')+.30,top-4*h-.1),(F.DUR,top-4*h-.6)]
+    top=10.5; h=2.6; k=[(F.T('Start')-.10,top+.1),(F.T('Start')+.28,top-h),(F.T('at',0)+.02,top-h-.25),(F.T('at',0)+.50,top-2*h),(F.T('Only')-.14,top-2*h-.35),(F.T('Only')+.18,top-3*h),(F.T('pay')+.22,top-4*h-.1),(F.DUR,top-4*h-.6)]
     from scipy.interpolate import PchipInterpolator
     return float(PchipInterpolator([a for a,_ in k],[b for _,b in k])(min(t,F.DUR)))
 def run(w,shots,test,M):

@@ -95,7 +95,7 @@ def xframe(w,inst,name,t,n=4):
     if name=='offer':                       # the email passes behind the boxes, faint, its motor warm
         mine=set(w.loco['root'].children_recursive)
         for i,(o,_) in enumerate(inst):
-            if o in mine: mt[i]*=.45
+            if o in mine: mt[i]*=.28
     ex=F.state(name,t)[2]; gl=ex.get('glow')
     if gl:
         for i,(o,_) in enumerate(inst):

@@ -55,7 +55,7 @@ t0,d=shot('leave'); ev('train',t0,d+.2,-1,-.2); ev('wind',t0,3.); ev('horn',t0+.
 t0,d=shot('inbox'); ev('train',t0+.1,1.1,-1); ev('clear',W('Inbox')+.02,gain=1)
 t0,d=shot('clean'); ev('scan',t0,.6,1); ev('whoosh',W('nothing')-.1,1.1,1); ev('engine',t0+.3,2.0,-9)
 t0,d=shot('offer'); ev('wind',t0,d,1); ev('train',t0+2.35,2.3,-2,-.3)
-for i,(a,b) in enumerate(((W('Start')-.1,.45),(W('at'),.5),(W('Only')-.1,.4),(W('when')-.25,.55))): ev('scan',a,b,0); ev('stamp',a+b-.05,gain=-3); ev('reveal',a,b,-1)
+for i,(a,b) in enumerate(((W('Start')-.1,.45),(W('at'),.5),(W('Only')-.14,.34),(W('pay')-.15,.4))): ev('scan',a,b,0); ev('stamp',a+b-.05,gain=-3); ev('reveal',a,b,-1)
 ev('horn',F.DUR-.95,gain=-9)
 out=ROOT/'out/xray'/F.ID; out.mkdir(parents=True,exist_ok=True)
 json.dump(dict(duration=F.DUR,vo_at=F.AT,vo_id=F.ID,effects_db=5,clear_db=8,room=[dict(at=0,kind='hall',level=.5),dict(at=s['front']['t0'],kind='tunnel',level=.5),dict(at=s['rewind']['t0'],kind='hall',level=.5),dict(at=s['warm']['t0'],kind='inside',level=.6),dict(at=s['leave']['t0'],kind='hall',level=.5),dict(at=s['clean']['t0'],kind='tunnel',level=.4),dict(at=s['offer']['t0'],kind='hall',level=.5)],events=sorted(E,key=lambda e:e['at'])),open(out/'events.json','w'),indent=1)
