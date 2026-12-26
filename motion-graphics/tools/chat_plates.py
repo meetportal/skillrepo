@@ -22,9 +22,9 @@ import OpenEXR  # noqa: E402
 import pyoidn  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 
-Q = {"look": (10, 0.4), "draft": (18, 0.5), "good": (44, 1.0), "best": (96, 1.0)}
-RUN = {"look": 4, "draft": 5, "good": 8, "best": 24}
-OVER = 1.06                          # plates are a little wider than the film, so a living hand never shows an edge
+Q = {"look": (10, 0.4), "draft": (18, 0.5), "good": (14, 1.0), "best": (40, 1.0)}
+RUN = {"look": 4, "draft": 5, "good": 6, "best": 16}
+OVER = 1.08                          # plates are a little wider than the film, so a living hand never shows an edge
 
 
 def scene(threads):
@@ -100,7 +100,7 @@ def shoot(spp, clean=True, mix=None):
             out["names"], names = ["all"], []
         for g in names:
             x = get(f"Combined_{g}")
-            G.append(np.zeros_like(x) if x.max() < 1e-5 else pyoidn.denoise(x, albedo=alb, normal=nrm, hdr=True).clip(0))
+            G.append(np.zeros_like(x) if x.max() < 2e-3 else pyoidn.denoise(x, albedo=alb, normal=nrm, hdr=True).clip(0))
         out["G"] = np.stack(G)
         out["M"] = ch[next(k for k in ch if ".glass" in k)]
         if mix is not None:                  # few samples: the edge of a fast thing over the glass must not sparkle
@@ -148,6 +148,15 @@ class Stage:
             else:
                 o.animation_data_clear()
                 o.matrix_world = Matrix(m.tolist())
+        for n, o in self.S.phones.items():
+            p = self.spec["phones"][n]
+            if p.get("track"):
+                M = [cc.phone_matrix(p, t), cc.phone_matrix(p, t + 1 / cc.FPS)]
+                if run:
+                    self.keys(o, M)
+                else:
+                    o.animation_data_clear()
+                    o.matrix_world = Matrix(M[0].tolist())
         for part in ("head", "wheel"):       # the guard's head turns, the wheel of the vault spins
             o = getattr(self.S, part, None)
             if o:
@@ -189,6 +198,12 @@ class Stage:
             m = cc.pose_matrix(self.spec, n, a, t)
             extra = json.dumps([track(self.spec, "head", t).round(3).tolist()]) if a["prop"] == "guard" else json.dumps([track(self.spec, "wheel", t).round(3).tolist()]) if a["prop"] == "vault" else ""
             out[n] = ((self.corners[n] @ m.T)[:, :3], m.round(5).tolist(), extra)
+        for n in self.S.phones:
+            p = self.spec["phones"][n]
+            if p.get("track"):
+                m = cc.phone_matrix(p, t)
+                c = np.array([[x * cc.PW / 2, y * cc.PH / 2, z, 1] for x in (-1, 1) for y in (-1, 1) for z in (0, cc.PD)])
+                out[f"phone {n}"] = ((c @ m.T)[:, :3], m.round(5).tolist(), "")
         return out
 
     def region(self, cam, t, t0):
@@ -280,7 +295,7 @@ def base_time(sh, v):
     return (sh["f0"] if v.get("base") == "start" else sh["f1"] - 1) / cc.FPS
 
 
-def jobs(s, name):
+def jobs(s, name, rough=False):
     """what a view needs: list of (file name, camera, time)"""
     v = s["views"][name]
     mine = [x for x in s["shots"] if x["view"] == name]
@@ -291,6 +306,7 @@ def jobs(s, name):
     t = cc.when(s, v["time"]) if "time" in v else (mine[0]["f0"] / cc.FPS + 0.01 if mine else 0)
     if "path" in v:
         n = path_keys(s, v)
+        n = max(3, n // 3) if rough else n
         return [(f"k{i:02d}", cc.path_cam(s, v, i / (n - 1)), t) for i in range(n)]
     return [("k00", cc.cam_of(s, v), t)]
 
@@ -316,13 +332,13 @@ def main():
             sign0 = stamp(s, v, v["room"])
         d = base / n
         d.mkdir(parents=True, exist_ok=True)
-        J = jobs(s, n)
+        J = jobs(s, n, a.quality == "look")
         if v.get("run") and a.quality in ("look", "draft"):
             J = [j for j in J if j[0][0] == "b"] + [j for j in J if j[0][0] == "f"][:: int(a.only or 15)]
         t0, done = time.time(), 0
         k = v.get("quality", 1.0)
         for tag, cam, t in J:
-            act = [cc.pose_matrix(s, m, q, t).round(6).tolist() for m, (_, q) in st.S.actors.items()] + [track(s, p, t).round(4).tolist() for p in ("head", "wheel")]
+            act = [cc.pose_matrix(s, m, q, t).round(6).tolist() for m, (_, q) in st.S.actors.items()] + [track(s, p, t).round(4).tolist() for p in ("head", "wheel")] + [cc.phone_matrix(s["phones"][m], t).round(6).tolist() for m in st.S.phones]
             sign = hashlib.md5(json.dumps([sign0, cam.R.round(7).tolist(), cam.pos.round(7).tolist(), cam.fov, cam.fstop, cam.focus, cam.shift.tolist(), act, spp * k, {q: np.round(x, 3).tolist() for q, x in lights(s, v["room"], t).items()} if tag[0] == "f" else 0, t if st.S.own and hasattr(st.S.own, "drive") else 0]).encode()).hexdigest()
             f = d / f"{tag}.npz"
             if f.exists():
@@ -350,7 +366,7 @@ def main():
                 x1, y1 = min(max(x1, x0 + 16), rw), min(max(y1, y0 + 16), rh)
                 b = st.sc.render
                 b.border_min_x, b.border_max_x, b.border_min_y, b.border_max_y = (x0 + 0.01) / rw, (x1 + 0.01) / rw, (rh - y1 + 0.01) / rh, (rh - y0 + 0.01) / rh
-            r = shoot(max(4, int(RUN[a.quality] * k)) if run else max(4, int(spp * k)), mix=lights(s, v["room"], t) if run else None)
+            r = shoot(max(4, int(RUN[a.quality] * k)) if run else max(4, int(spp * k * (0.6 if tag[0] == "k" and "path" in v else 1))), mix=lights(s, v["room"], t) if run else None)
             box = [0, 0]
             if run:
                 z = r["Z"][::2, ::2] * 8.0

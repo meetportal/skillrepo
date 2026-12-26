@@ -200,12 +200,12 @@ def screens(s, sh, cam, t, room):
     for n, p in s["phones"].items():
         if p["room"] != room:
             continue
-        m = cc.phone_matrix(p)
+        m = cc.phone_matrix(p, t)
         if (cam.pos - m[:3, 3]) @ m[:3, 2] <= 0.002:
             continue
         h = cam.screen_h(m)
         q = np.array([[0, 0, 1], [cc.UI_W, 0, 1], [cc.UI_W, cc.UI_H, 1], [0, cc.UI_H, 1.0]]) @ h.T
-        cor = np.stack([cc.glass(p, u, v) for u, v in ((0, 0), (390, 0), (390, cc.UI_H), (0, cc.UI_H))])
+        cor = np.stack([cc.glass(p, u, v, 0, t) for u, v in ((0, 0), (390, 0), (390, cc.UI_H), (0, cc.UI_H))])
         if (cam.project(cor)[1] < 0.004).any():
             near = True
         else:

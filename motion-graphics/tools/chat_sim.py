@@ -77,7 +77,7 @@ def main():
         fixed = [{"half": [1.0, 1.0, 0.05], "p": [0, 0, -0.05], "q": [0, 0, 0, 1]}]
         for p in s["phones"].values():
             if p["room"] == room:
-                m = cc.phone_matrix(p)
+                m = cc.phone_matrix(p, t0)
                 fixed.append({"half": [cc.PW / 2, cc.PH / 2, cc.PD / 2], "p": (m @ [0, 0, cc.PD / 2, 1])[:3].tolist(), "q": quat(m[:3, :3])})
         job = {"node": str(cc.OUT / "node"), "dt": DT, "steps": steps, "keep": KEEP, "gravity": 9.81, "bodies": bodies, "movers": movers, "fixed": fixed, "out": str(d / "sim_out.json")}
         (d / "sim_job.json").write_text(json.dumps(job))

@@ -133,6 +133,10 @@ def mat4(R, p):
 def phone_matrix(p, t=0.0):
     """phone space: x right, y to the top of the screen, z out of the glass, origin in the middle of the back.
     turn about the table's normal, lean lifts the top edge; lift floats it (a stand, a cradle, a cushion)"""
+    if p.get("track"):               # a free way: [[seconds, [x, y, z], [rx, ry, rz]], ...], z = height of the back's middle
+        T = p["track"]
+        q = [np.interp(t, [e[0] for e in T], [e[k][j] for e in T]) for k in (1, 2) for j in range(3)]
+        return mat4(euler(q[3:]), q[:3])
     ln = math.radians(p.get("lean", 0))
     R = rz(math.radians(p.get("turn", 0))) @ rx(ln) @ ry(math.radians(p.get("roll", 0)))
     x, y = p.get("at", [0, 0])[:2]
@@ -140,9 +144,9 @@ def phone_matrix(p, t=0.0):
     return mat4(R, [x, y, z])
 
 
-def glass(p, u, v, up=0.0):
+def glass(p, u, v, up=0.0, t=0.0):
     """a point on the glass of a phone from interface units (0..390 across, 0..UI_H down) to the room"""
-    m = phone_matrix(p)
+    m = phone_matrix(p, t)
     q = np.array([(u / UI_W - 0.5) * SW, (0.5 - v / UI_H) * SH, PD + up, 1.0])
     return (m @ q)[:3]
 
@@ -237,13 +241,16 @@ def path_cam(s, v, k):
     if "path" not in v:
         return cam_of(s, v)
     P = v["path"]
-    base = {q: v[q] for q in ("fov", "fstop", "at", "focus", "rel") if q in v}
+    base = {q: v[q] for q in ("fov", "fstop", "at", "focus", "rel", "shift", "roll") if q in v}
     cs = [cam_of(s, {**base, **p}) for p in P]
     at = [p.get("k", i / (len(P) - 1)) for i, p in enumerate(P)]
-    for i in range(len(P) - 1):
-        if k <= at[i + 1] or i == len(P) - 2:
-            x = (k - at[i]) / (at[i + 1] - at[i])
-            return blend_cam(cs[i], cs[i + 1], min(1, max(0, x)), v.get("bow", 0))
+    k = min(at[-1], max(at[0], k))
+    if len(P) == 2:
+        return blend_cam(cs[0], cs[1], k, v.get("bow", 0))
+    from scipy.interpolate import PchipInterpolator             # one flowing line through all places, no stop and no overshoot
+    rows = np.array([[*c.pos, *(c.pos - c.R[:, 2] * c.focus), c.fov, roll_of(c), math.log(c.fstop), *c.shift] for c in cs])
+    q = PchipInterpolator(at, rows)(k)
+    return Cam(q[:3], q[3:6], q[6], q[7], q[3:6], math.exp(q[8]), q[9:11])
 
 
 def ride(s, sh, t):
@@ -267,7 +274,7 @@ def shot_cam(s, sh, t):
     m = sh.get("move", {})
     e = EASE[m.get("ease", "linear")](x) - 0.5 * (0 if m.get("from_zero") else 1)
     aim = c.pos - c.R[:, 2] * c.focus
-    pos = c.pos + (aim - c.pos) * m.get("in", 0) * e + (c.R[:, 0] * m.get("x", 0) + c.R[:, 1] * m.get("y", 0)) * e * c.focus
+    pos = c.pos + (aim - c.pos) * m.get("in", 0) * EASE[m.get("ease", "linear")](x) + (c.R[:, 0] * m.get("x", 0) + c.R[:, 1] * m.get("y", 0)) * e * c.focus
     aim2 = aim + (c.R[:, 0] * m.get("px", 0) + c.R[:, 1] * m.get("py", 0)) * e * c.focus
     roll = roll_of(c) + m.get("roll", 0) * e
     h = sh.get("hand", s.get("hand", 1.0)) * 0.0011 * c.focus

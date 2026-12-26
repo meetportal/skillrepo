@@ -1,0 +1,38 @@
+{
+ "title": "Starter: one message that lands on the table",
+ "duration": 8.0,
+ "vo_at": 0.2,
+ "grade": {"screen": 0.85},
+ "rooms": {"desk": {"base": "backroom"}, "dawn": {"base": "kitchen"}},
+ "people": {"sam": {"name": "Sam", "color": "#FFC53A"}, "ada": {"name": "Ada", "color": "#5FD0FF"}, "mail": {"name": "Mailinfra", "color": "#1F5EFF", "ink": "#FFFFFF"}},
+ "phones": {
+  "mine": {"room": "desk", "at": [0, -0.08], "turn": -3, "body": "#2A2D33", "chat": "talk"},
+  "reply": {"room": "dawn", "at": [0, 0], "turn": 4, "body": "#C9CCD1", "chat": "offer"}},
+ "chats": {
+  "talk": {"me": "sam", "title": "Ada", "members": ["ada"], "events": [
+   {"at": -1, "from": "sam", "text": "Did you\nget it?", "size": 88},
+   {"at": 0.4, "kind": "read", "by": ["ada"], "text": "Read"},
+   {"at": 0.9, "secs": 1.2, "kind": "typing", "from": "ada"}]},
+  "offer": {"me": "sam", "look": "day", "title": "Mailinfra", "members": ["mail"], "events": [
+   {"at": 5.2, "from": "mail", "text": "Start\nfree.", "size": 118, "accent": "blue"},
+   {"at": 6.0, "from": "mail", "text": "mailinfra.co", "size": 58, "accent": "blue"}]}},
+ "cast": {
+  "word": {"room": "desk", "prop": "slab", "size": [0.120, 0.044, 0.020], "text": "SPAM", "fill": 0.86, "accent": "red", "at": [0, -0.08, -0.03], "rot": [0, 0, 90]},
+  "mail": {"room": "desk", "prop": "envelope", "at": [0.0, 0.085, 0]}},
+ "acts": [
+  {"who": "word", "at": 2.9, "secs": 0.3, "to": [0, -0.08, 0.012], "mute": true, "wob": 0},
+  {"who": "word", "at": 3.4, "secs": 0.4, "to": [0, 0.120, 0.0221], "rot": [90, 0, 0], "arc": 0.06},
+  {"who": "mail", "at": 3.4, "secs": 0, "how": "physics", "push": [0.1, -0.5, 0.6], "slow": 0.6}],
+ "light": [{"at": 0, "secs": 0, "set": {"alarm": 0}}, {"at": 3.4, "secs": 0.12, "set": {"alarm": 0.8, "lamp": 0.25, "fill": 0.4}}],
+ "views": {
+  "macro": {"room": "desk", "at": {"phone": "mine", "ui": [190, 600]}, "az": 14, "el": 42, "dist": 0.17, "fov": 27, "fstop": 13, "roll": -4, "shift": [0, -130]},
+  "land": {"room": "desk", "run": true, "at": [0, 0.06, 0.03], "from": [0.04, -0.36, 0.26], "fov": 21, "fstop": 8},
+  "end": {"room": "dawn", "fov": 27, "fstop": 8, "shift": [0, -120], "path": [
+   {"at": {"phone": "reply", "ui": [195, 600]}, "az": 14, "el": 50, "dist": 0.18}, {"at": {"phone": "reply", "ui": [195, 560]}, "az": -6, "el": 62, "dist": 0.23}]}},
+ "shots": [
+  {"view": "macro", "from": 0, "what": "read, and no answer", "move": {"in": 0.10}},
+  {"view": "land", "from": 2.6, "what": "the verdict falls on the table", "key": "SPAM", "kick": [{"at": 3.4, "size": 0.6}]},
+  {"view": "end", "from": 5.0, "what": "the offer", "arrive": 7.4}],
+ "ambience": {"desk": {"tone": "room"}, "dawn": {"tone": "morning"}},
+ "hits": [{"at": 3.4, "kind": "low"}, {"at": 5.2, "kind": "reply"}]
+}
