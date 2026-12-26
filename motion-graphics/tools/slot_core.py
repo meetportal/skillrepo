@@ -282,6 +282,8 @@ class Drums:
             if x < run:
                 return -0.06 + cruise(x)
             s = (x - run) / cs
+            if s < 1 and ct >= 1.5:                              # it all but stops on the tile before, then slips on
+                return goal + (ct - 1) * (1 - (1 - s / 0.6) ** 1.8) if s < 0.6 else goal + ct - 1 + ((s - 0.6) / 0.4) ** 2.2
             if s < 1:
                 # slower and slower, nearly stops before the last tile
                 return goal + ct * (1.9 * s - 1.35 * s * s + 0.45 * s ** 3 + 0.0 * s)

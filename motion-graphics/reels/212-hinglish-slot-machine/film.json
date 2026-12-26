@@ -20,16 +20,16 @@
   "marquee": [{"at": 0, "text": "KISMAT", "style": {"glass": "#7a0d18", "ink": "#ffe9b0"}, "letters": [{"at": {"word": 24, "plus": -0.1}, "to": 0, "secs": 0.85, "order": [4, 1, 5, 0, 3, 2], "soft": 0.7}]}, {"at": 12.0, "text": "MAILINFRA", "style": {"glass": "#0b5f49", "ink": "#fff0c8"}}, {"at": {"word": 47, "plus": -0.1}, "text": "MAILINFRA", "style": {"glass": "#0b5f49", "ink": "#fff0c8"}, "letters": [{"at": 23.2, "to": 1, "secs": 0.75, "soft": 1.0}]}, {"at": 24.9, "text": "mailinfra.co", "style": {"glass": "#0b5f49", "ink": "#fff0c8"}}],
   "pay": [{"at": 0, "text": "", "style": {"glass": "#f3c46a", "ink": "#7a0d18"}}, {"at": 12.0, "text": "", "style": {"glass": "#fbe2a6", "ink": "#0a4a38"}}, {"at": 24.9, "text": "MEIN START KARO", "style": {"glass": "#fbe2a6", "ink": "#0a4a38"}}, {"at": {"word": 54, "plus": -0.04}, "text": "PAISE TAB,\nJAB KAAM KARE", "style": {"glass": "#fbe2a6", "ink": "#0a4a38"}}]
  },
- "lamps": {"key": 0.6, "fill": 0.6, "room": 1.0, "street": 1.0, "drums": 1.25, "marquee": 1.3, "pay": 0.8, "bulbs": 0.8, "bulbs2": 0.8, "tray": 0.7, "columns": [0.9, 0.42, 0.13], "alarm": 0, "sun": 0, "dome": 0, "hot": 0, "inside": 0},
+ "lamps": {"key": 0.6, "fill": 0.6, "room": 1.0, "street": 1.0, "drums": 1.25, "marquee": 0.85, "pay": 0.8, "bulbs": 0.8, "bulbs2": 0.8, "tray": 0.7, "columns": [0.9, 0.42, 0.13], "alarm": 0, "sun": 0, "dome": 0, "hot": 0, "inside": 0},
  "light": [
   {"at": 1.45, "set": {"columns": [0.9, 0.03, 0.01], "bulbs": 0.15, "bulbs2": 0.15, "drums": 0.7}, "secs": 0.25},
   {"at": 2.1, "set": {"columns": [0.9, 0.42, 0.13], "bulbs": 0.8, "bulbs2": 0.8, "drums": 1.25}, "how": "snap"},
   {"at": {"word": 14, "plus": 0.04}, "set": {"key": 0.12, "room": 0.25, "alarm": 1.0, "dome": 1.0, "columns": [1.0, 0.02, 0.01], "bulbs": 0.0, "bulbs2": 0.0, "marquee": 0.35, "pay": 0.12, "drums": [0.95, 0.62, 0.5]}, "secs": 0.22},
   {"at": 7.0, "set": {"alarm": 0.55, "dome": 0.5, "columns": [0.6, 0.015, 0.006], "drums": [0.95, 0.7, 0.55]}, "secs": 0.4},
   {"at": {"word": 19, "plus": 0.1}, "set": {"alarm": 1.0, "dome": 1.0, "drums": [0.9, 0.5, 0.4]}, "secs": 0.2},
-  {"at": 9.66, "set": {"alarm": 0.0, "dome": 0.0, "columns": [0.1, 0.02, 0.01], "marquee": 1.6, "key": 0.05, "room": 0.35, "drums": 0.1, "pay": 0.05}, "how": "snap"},
+  {"at": 9.66, "set": {"alarm": 0.0, "dome": 0.0, "columns": [0.1, 0.02, 0.01], "marquee": 1.6, "key": 0, "room": 0.1, "drums": 0.03, "pay": 0.05, "fill": 0.4, "street": 0.5}, "how": "snap"},
   {"at": {"word": 24}, "set": {"columns": 0.0, "room": 0.15, "drums": 0.05, "pay": 0.0}, "secs": 0.9, "how": "fail"},
-  {"at": 12.0, "set": {"key": 0.8, "room": 0.8, "hot": 1.0, "inside": 0.5, "marquee": 0.0, "drums": 0.0, "columns": 0.0, "bulbs": 0, "bulbs2": 0, "pay": 0.9}, "how": "snap"},
+  {"at": 12.0, "set": {"key": 0.8, "room": 0.8, "hot": 1.0, "inside": 0.5, "marquee": 0.0, "drums": 0.0, "columns": 0.0, "bulbs": 0, "bulbs2": 0, "pay": 0.9, "fill": 0.6, "street": 1.0}, "how": "snap"},
   {"at": 13.3, "set": {"marquee": 0.0, "pay": 0.5, "columns": [1.0, 0.62, 0.2], "bulbs": 0.8, "bulbs2": 0.8, "drums": 1.4, "hot": 0.0}, "secs": 0.35},
   {"at": 14.1, "set": {"key": 0.6, "room": 1.0, "inside": 0.7, "hot": 0.0, "sun": 0.6, "columns": [1.0, 0.62, 0.2]}, "how": "snap"},
   {"at": 15.55, "set": {"valve0": 1.0}, "secs": 0.55, "how": "warm"},
@@ -228,6 +228,7 @@
   {"name": "list", "kind": "feed", "at": 2.95, "secs": 1.45, "n": 230, "pour": 1.25, "rush": 0.8, "in": 5},
   {"name": "five", "kind": "slots", "at": 14.1, "secs": 1.5, "first": 0.28, "step": 0.17},
   {"name": "jackpot", "kind": "jackpot", "at": 21.02, "secs": 1.4, "n": 320, "pour": 0.95, "rush": 1.3, "power": 1.7},
+  {"name": "heap", "kind": "full", "at": 22.0, "secs": 0.2, "n": 1, "fill": 120, "pour": 0.1},
   {"name": "after", "kind": "full", "at": 24.88, "secs": 2.6, "n": 16, "fill": 120, "pour": 1.5, "rush": 1.0}
  ],
  "views": {
@@ -260,7 +261,7 @@
   {"view": "gauge", "from": 17.05, "what": "safe limit"},
   {"view": "win", "from": 18.3, "what": "INBOX"},
   {"view": "jackpot", "from": 21.0, "what": "tokens burst out"},
-  {"view": "reply", "from": 22.0, "what": "REPLY"},
+  {"view": "reply", "from": 22.0, "what": "REPLY", "patch": [400, 1700, 480, 1780]},
   {"view": "name", "from": 23.1, "what": "MAILINFRA lights up"},
   {"view": "offer", "from": 24.88, "what": "the offer on the machine"}
  ],

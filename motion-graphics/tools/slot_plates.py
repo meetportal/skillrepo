@@ -106,7 +106,7 @@ def coins_still(spec, shot, f):
         z = np.load(sc.OUT / spec["id"] / "coins" / f"{c[0]}.npz")["loc"]
         mv = np.abs(np.diff(z, axis=0)).max((1, 2)) > 2e-4
         _still[c[0]] = int(np.nonzero(mv)[0].max()) + 1 if mv.any() else 0
-    return c[1] > _still[c[0]]
+    return c[1] >= _still[c[0]]
 
 
 # ------------------------------------------------------------------ Blender side
@@ -222,7 +222,7 @@ class Stage:
         blur = bool(r.get("vel")) or bool(r["coins"] and r["kind"] in ("patch", "trace"))
         s.render.use_motion_blur = blur
         s.render.use_persistent_data = not blur
-        s.render.motion_blur_shutter = 0.5 if r.get("vel") else 0.3
+        s.render.motion_blur_shutter = 0.5 if r.get("vel") else self.shutter(r)
         s.frame_set(10)
         if r.get("vel"):
             for f, ps in ((9.75, r["vel"][0]), (10.25, r["vel"][1])):
@@ -241,6 +241,9 @@ class Stage:
         if b:
             s.render.border_min_x, s.render.border_max_x = b[0] / sc.W, b[2] / sc.W
             s.render.border_min_y, s.render.border_max_y = 1 - b[3] / sc.H, 1 - b[1] / sc.H
+
+    def shutter(self, r):
+        return next((c["shutter"] for c in self.spec.get("coins", []) if r["coins"] and c["name"] == r["coins"][0] and "shutter" in c), 0.3)
 
     def put_coins(self, c, blur):
         from mathutils import Quaternion
@@ -341,7 +344,7 @@ class Stage:
         if (c > 0.02).sum() > 200 and not r.get("nodrums"):      # a second picture with black drums: the difference is what ink can take away
             h, w = c.shape
             ys, xs = np.nonzero(c > 0.02)
-            pad = 6
+            pad = 6 if np.ptp(xs) > 64 and np.ptp(ys) > 64 else 40
             bx = [max(xs.min() - pad, 0), max(ys.min() - pad, 0), min(xs.max() + pad, w), min(ys.max() + pad, h)]
             s = self.scene
             old = (s.render.use_border, s.render.border_min_x, s.render.border_max_x, s.render.border_min_y, s.render.border_max_y)
