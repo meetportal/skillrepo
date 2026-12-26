@@ -1,0 +1,704 @@
+[
+ {
+  "text": "Tonight's",
+  "start": -0.024,
+  "end": 0.456,
+  "line": 0
+ },
+ {
+  "text": "play:",
+  "start": 0.536,
+  "end": 1.336,
+  "line": 0
+ },
+ {
+  "text": "the",
+  "start": 1.416,
+  "end": 1.496,
+  "line": 0
+ },
+ {
+  "text": "tale",
+  "start": 1.576,
+  "end": 1.976,
+  "line": 0
+ },
+ {
+  "text": "of",
+  "start": 2.056,
+  "end": 2.136,
+  "line": 0
+ },
+ {
+  "text": "the",
+  "start": 2.216,
+  "end": 2.296,
+  "line": 0
+ },
+ {
+  "text": "cold",
+  "start": 2.376,
+  "end": 2.696,
+  "line": 0
+ },
+ {
+  "text": "email.",
+  "start": 2.776,
+  "end": 3.416,
+  "line": 0
+ },
+ {
+  "text": "Our",
+  "start": 3.87,
+  "end": 4.11,
+  "line": 1
+ },
+ {
+  "text": "hero",
+  "start": 4.31,
+  "end": 4.51,
+  "line": 1
+ },
+ {
+  "text": "sets",
+  "start": 4.59,
+  "end": 4.83,
+  "line": 1
+ },
+ {
+  "text": "out",
+  "start": 4.91,
+  "end": 5.07,
+  "line": 1
+ },
+ {
+  "text": "from",
+  "start": 5.15,
+  "end": 5.23,
+  "line": 1
+ },
+ {
+  "text": "the",
+  "start": 5.27,
+  "end": 5.31,
+  "line": 1
+ },
+ {
+  "text": "castle",
+  "start": 5.39,
+  "end": 5.71,
+  "line": 1
+ },
+ {
+  "text": "gate,",
+  "start": 5.79,
+  "end": 6.51,
+  "line": 1
+ },
+ {
+  "text": "the",
+  "start": 6.59,
+  "end": 6.67,
+  "line": 1
+ },
+ {
+  "text": "company's",
+  "start": 6.87,
+  "end": 7.23,
+  "line": 1
+ },
+ {
+  "text": "main",
+  "start": 7.31,
+  "end": 7.55,
+  "line": 1
+ },
+ {
+  "text": "domain.",
+  "start": 8.03,
+  "end": 8.59,
+  "line": 1
+ },
+ {
+  "text": "Behind",
+  "start": 8.695,
+  "end": 9.095,
+  "line": 2
+ },
+ {
+  "text": "him",
+  "start": 9.175,
+  "end": 9.415,
+  "line": 2
+ },
+ {
+  "text": "march",
+  "start": 9.495,
+  "end": 9.895,
+  "line": 2
+ },
+ {
+  "text": "five",
+  "start": 9.975,
+  "end": 10.215,
+  "line": 2
+ },
+ {
+  "text": "hundred",
+  "start": 10.295,
+  "end": 10.615,
+  "line": 2
+ },
+ {
+  "text": "brothers.",
+  "start": 10.695,
+  "end": 11.575,
+  "line": 2
+ },
+ {
+  "text": "All",
+  "start": 11.655,
+  "end": 11.735,
+  "line": 2
+ },
+ {
+  "text": "at",
+  "start": 11.815,
+  "end": 11.975,
+  "line": 2
+ },
+ {
+  "text": "once.",
+  "start": 12.055,
+  "end": 13.015,
+  "line": 2
+ },
+ {
+  "text": "The",
+  "start": 13.117,
+  "end": 13.277,
+  "line": 3
+ },
+ {
+  "text": "gatekeeper",
+  "start": 13.357,
+  "end": 13.837,
+  "line": 3
+ },
+ {
+  "text": "of",
+  "start": 13.917,
+  "end": 13.997,
+  "line": 3
+ },
+ {
+  "text": "the",
+  "start": 14.077,
+  "end": 14.157,
+  "line": 3
+ },
+ {
+  "text": "inbox",
+  "start": 14.237,
+  "end": 14.717,
+  "line": 3
+ },
+ {
+  "text": "sees",
+  "start": 14.797,
+  "end": 15.037,
+  "line": 3
+ },
+ {
+  "text": "the",
+  "start": 15.117,
+  "end": 15.197,
+  "line": 3
+ },
+ {
+  "text": "crowd",
+  "start": 15.357,
+  "end": 15.677,
+  "line": 3
+ },
+ {
+  "text": "and",
+  "start": 15.757,
+  "end": 15.917,
+  "line": 3
+ },
+ {
+  "text": "slams",
+  "start": 15.997,
+  "end": 16.397,
+  "line": 3
+ },
+ {
+  "text": "the",
+  "start": 16.477,
+  "end": 16.557,
+  "line": 3
+ },
+ {
+  "text": "gate.",
+  "start": 16.957,
+  "end": 17.437,
+  "line": 3
+ },
+ {
+  "text": "Now",
+  "start": 17.426,
+  "end": 17.746,
+  "line": 4
+ },
+ {
+  "text": "even",
+  "start": 17.866,
+  "end": 17.986,
+  "line": 4
+ },
+ {
+  "text": "the",
+  "start": 18.066,
+  "end": 18.146,
+  "line": 4
+ },
+ {
+  "text": "castle's",
+  "start": 18.346,
+  "end": 18.706,
+  "line": 4
+ },
+ {
+  "text": "own",
+  "start": 18.786,
+  "end": 19.026,
+  "line": 4
+ },
+ {
+  "text": "messengers",
+  "start": 19.146,
+  "end": 19.586,
+  "line": 4
+ },
+ {
+  "text": "are",
+  "start": 19.666,
+  "end": 19.746,
+  "line": 4
+ },
+ {
+  "text": "locked",
+  "start": 19.866,
+  "end": 19.986,
+  "line": 4
+ },
+ {
+  "text": "out.",
+  "start": 20.066,
+  "end": 20.666,
+  "line": 4
+ },
+ {
+  "text": "Invoices",
+  "start": 20.706,
+  "end": 21.266,
+  "line": 4
+ },
+ {
+  "text": "too.",
+  "start": 21.346,
+  "end": 22.226,
+  "line": 4
+ },
+ {
+  "text": "Act",
+  "start": 22.38,
+  "end": 22.54,
+  "line": 5
+ },
+ {
+  "text": "two.",
+  "start": 22.7,
+  "end": 23.5,
+  "line": 5
+ },
+ {
+  "text": "A",
+  "start": 23.54,
+  "end": 23.58,
+  "line": 5
+ },
+ {
+  "text": "wiser",
+  "start": 23.74,
+  "end": 24.06,
+  "line": 5
+ },
+ {
+  "text": "path.",
+  "start": 24.14,
+  "end": 25.18,
+  "line": 5
+ },
+ {
+  "text": "Small",
+  "start": 25.237,
+  "end": 25.557,
+  "line": 6
+ },
+ {
+  "text": "cottages",
+  "start": 25.717,
+  "end": 26.277,
+  "line": 6
+ },
+ {
+  "text": "outside",
+  "start": 26.357,
+  "end": 26.757,
+  "line": 6
+ },
+ {
+  "text": "the",
+  "start": 26.797,
+  "end": 26.837,
+  "line": 6
+ },
+ {
+  "text": "castle",
+  "start": 26.917,
+  "end": 27.237,
+  "line": 6
+ },
+ {
+  "text": "walls.",
+  "start": 27.317,
+  "end": 28.197,
+  "line": 6
+ },
+ {
+  "text": "Separate",
+  "start": 28.277,
+  "end": 28.597,
+  "line": 6
+ },
+ {
+  "text": "domains,",
+  "start": 28.677,
+  "end": 29.637,
+  "line": 6
+ },
+ {
+  "text": "built",
+  "start": 29.757,
+  "end": 29.877,
+  "line": 6
+ },
+ {
+  "text": "for",
+  "start": 29.957,
+  "end": 30.037,
+  "line": 6
+ },
+ {
+  "text": "cold",
+  "start": 30.117,
+  "end": 30.357,
+  "line": 6
+ },
+ {
+  "text": "email.",
+  "start": 30.557,
+  "end": 31.317,
+  "line": 6
+ },
+ {
+  "text": "Each",
+  "start": 31.392,
+  "end": 31.632,
+  "line": 7
+ },
+ {
+  "text": "messenger",
+  "start": 31.712,
+  "end": 32.272,
+  "line": 7
+ },
+ {
+  "text": "leaves",
+  "start": 32.352,
+  "end": 32.592,
+  "line": 7
+ },
+ {
+  "text": "quietly.",
+  "start": 32.672,
+  "end": 33.712,
+  "line": 7
+ },
+ {
+  "text": "A",
+  "start": 33.792,
+  "end": 33.872,
+  "line": 7
+ },
+ {
+  "text": "few",
+  "start": 33.952,
+  "end": 34.112,
+  "line": 7
+ },
+ {
+  "text": "today,",
+  "start": 34.352,
+  "end": 34.992,
+  "line": 7
+ },
+ {
+  "text": "a",
+  "start": 35.072,
+  "end": 35.152,
+  "line": 7
+ },
+ {
+  "text": "few",
+  "start": 35.232,
+  "end": 35.392,
+  "line": 7
+ },
+ {
+  "text": "more",
+  "start": 35.472,
+  "end": 35.632,
+  "line": 7
+ },
+ {
+  "text": "tomorrow.",
+  "start": 35.712,
+  "end": 36.672,
+  "line": 7
+ },
+ {
+  "text": "The",
+  "start": 36.794,
+  "end": 36.874,
+  "line": 8
+ },
+ {
+  "text": "gatekeeper",
+  "start": 36.954,
+  "end": 37.594,
+  "line": 8
+ },
+ {
+  "text": "nods",
+  "start": 37.674,
+  "end": 37.994,
+  "line": 8
+ },
+ {
+  "text": "them",
+  "start": 38.114,
+  "end": 38.234,
+  "line": 8
+ },
+ {
+  "text": "through.",
+  "start": 38.674,
+  "end": 39.194,
+  "line": 8
+ },
+ {
+  "text": "And",
+  "start": 39.182,
+  "end": 39.262,
+  "line": 9
+ },
+ {
+  "text": "the",
+  "start": 39.342,
+  "end": 39.422,
+  "line": 9
+ },
+ {
+  "text": "castle",
+  "start": 39.502,
+  "end": 39.822,
+  "line": 9
+ },
+ {
+  "text": "gate",
+  "start": 39.902,
+  "end": 40.142,
+  "line": 9
+ },
+ {
+  "text": "stays",
+  "start": 40.222,
+  "end": 40.542,
+  "line": 9
+ },
+ {
+  "text": "clear,",
+  "start": 40.622,
+  "end": 41.302,
+  "line": 9
+ },
+ {
+  "text": "for",
+  "start": 41.342,
+  "end": 41.502,
+  "line": 9
+ },
+ {
+  "text": "invoices",
+  "start": 41.582,
+  "end": 42.142,
+  "line": 9
+ },
+ {
+  "text": "only.",
+  "start": 42.222,
+  "end": 43.102,
+  "line": 9
+ },
+ {
+  "text": "The",
+  "start": 43.209,
+  "end": 43.369,
+  "line": 10
+ },
+ {
+  "text": "final",
+  "start": 43.449,
+  "end": 43.769,
+  "line": 10
+ },
+ {
+  "text": "scene:",
+  "start": 43.849,
+  "end": 44.729,
+  "line": 10
+ },
+ {
+  "text": "a",
+  "start": 44.769,
+  "end": 44.809,
+  "line": 10
+ },
+ {
+  "text": "letter",
+  "start": 44.889,
+  "end": 45.129,
+  "line": 10
+ },
+ {
+  "text": "comes",
+  "start": 45.289,
+  "end": 45.449,
+  "line": 10
+ },
+ {
+  "text": "back.",
+  "start": 45.609,
+  "end": 46.089,
+  "line": 10
+ },
+ {
+  "text": "A",
+  "start": 46.169,
+  "end": 46.209,
+  "line": 10
+ },
+ {
+  "text": "reply.",
+  "start": 46.249,
+  "end": 47.369,
+  "line": 10
+ },
+ {
+  "text": "Mailinfra",
+  "start": 47.507,
+  "end": 48.227,
+  "line": 11
+ },
+ {
+  "text": "builds",
+  "start": 48.307,
+  "end": 48.587,
+  "line": 11
+ },
+ {
+  "text": "the",
+  "start": 48.627,
+  "end": 48.707,
+  "line": 11
+ },
+ {
+  "text": "cottages",
+  "start": 48.787,
+  "end": 49.267,
+  "line": 11
+ },
+ {
+  "text": "for",
+  "start": 49.347,
+  "end": 49.507,
+  "line": 11
+ },
+ {
+  "text": "you.",
+  "start": 49.587,
+  "end": 50.227,
+  "line": 11
+ },
+ {
+  "text": "Start",
+  "start": 50.477,
+  "end": 50.797,
+  "line": 12
+ },
+ {
+  "text": "free",
+  "start": 50.957,
+  "end": 51.357,
+  "line": 12
+ },
+ {
+  "text": "at",
+  "start": 51.437,
+  "end": 51.677,
+  "line": 12
+ },
+ {
+  "text": "mailinfra.co",
+  "start": 51.837,
+  "end": 53.437,
+  "line": 12
+ },
+ {
+  "text": "Pay",
+  "start": 53.305,
+  "end": 53.465,
+  "line": 13
+ },
+ {
+  "text": "once",
+  "start": 53.625,
+  "end": 53.785,
+  "line": 13
+ },
+ {
+  "text": "it",
+  "start": 53.865,
+  "end": 53.945,
+  "line": 13
+ },
+ {
+  "text": "works.",
+  "start": 54.025,
+  "end": 54.745,
+  "line": 13
+ }
+]
