@@ -1,99 +1,160 @@
 ---
 name: motion-gps-reroute
-description: Make voiced turn-by-turn navigation reels (1080x1920, 30 fps) in Remotion with no footage, for any topic. A generic night-mode navigation screen: a tilted 3D street map that turns under a blue location puck, a green maneuver banner on top, a speed chip and a trip sheet at the bottom. The car speeds down the wrong road, a red SPAM zone appears ahead and the banner turns red, then RECALCULATING spins the whole map in an overview, a new route draws around the hazard through named streets (it splits into three lanes for separate domains), the road clears and the car arrives at a standing INBOX pin. Use for "you are on the wrong path" stories, fixes told as directions, step by step setups and before and after journeys, in English or Hinglish.
+description: Film a real-looking drive (1080x1920, 30 fps) with no footage. A loaded mail van on a wet city avenue at night, the route as light lying on the road, a red dead end, then the street lifts like a wave and becomes a map on which a new route is found, a dawn road through hills, small vans in convoy, a warm hall at the end and an offer on turning road signs. Own places of roads, land, trees, houses, signs and words are thirty lines of Python. Real motion blur, lens blur, wet reflections, rain, shadows, no GPU. Use for "you are on the wrong road" stories, reroutes, two roads to choose from, journeys, warnings, convoys, arrivals, before and after, in English or Hinglish.
 ---
 
 # motion-gps-reroute
 
-> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+> **Build to `motion-build`.** Safe zones, words and the ending come from there: no digits, no end card, the brand is Mailinfra, no Poppins or Lora. No music here: rain, engine and road are the score.
 
-The navigation screen turns advice into directions: the destination is the goal, the road the viewer is on is the mistake, the hazard is the consequence, RECALCULATING is the turn from problem to fix, and every street of the new route is one step the voice names. New ideas need new street names, a new hazard and new banners; the map, puck, banner, chip, sheet, overview spin and pin stay.
+You are filming a drive, not showing a map screen. Decide first what the vehicle carries, what the wrong road costs it, what the world does at the moment of rerouting, and where the right road ends. Navigation is the narrator; the road, the signs and the light are the graphics.
 
-Starter: `studio/src/v4/starter-gps-reroute/` (composition `GpsReroute`, sample English script in its `script.json`, placeholder word timings in `studio/public/vo/starter-gps-reroute/words.json`). Start a reel with `python3 tools/new_reel.py --from gps-reroute --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README. Preview a script before voicing it with `python3 tools/sample_words.py reels/<id>/script.json --out studio/public/vo/<id>/words.json`.
+## What went wrong in the first films, so do not repeat it
 
-Example reel: `reels/49-english-gps-reroute/` (code in `studio/src/v4/reel49`), voiced from the starter's sample script. The decisive event: the RECALCULATING spin runs from frame 224 to 264 and the new route draws from 264 to 288; the arrival lands at 504.
+One rear view for the whole film. Envelope boxes with wheels instead of vehicles. A dark empty floor. Cards floating over the picture that carried the story, and captions repeating the voice. The reroute was a cut to a flat map. Problem and fix under the same light. A card as the ending. `drive.sh check` now reports the ones that can be measured: treat its list as work, not advice.
 
-## Design system
+## The story in pictures
 
-| Token | Value | Use |
-|---|---|---|
-| Night | `NIGHT` `#0D1323`, `BLOCK` `#141C30`, `BUILDING` `#1A2440`, `STREET` `#222B44`, `ARTERY` `#2D3854` | the city map |
-| Label | `LABEL` `#8C99BC` Poppins Bold 64 px on the map | street names (decoration; the banner carries the meaning) |
-| Route | `ROUTE` `#3D8BFF` with a `ROUTE_GLOW` blur and a dark casing | the active route, the puck |
-| Jam | `JAM` `#F0414E` | the bad stretch of road, the hazard zone, the "Full speed" chip |
-| Banner tones | `GO` `#1C7C57`, `WARN` `#C92F3D`, `CALC` `#3A4259`, brand blue | maneuver banner states, blended with `color-mix` as they change |
-| Pin | red `#E9425A`, turning green `#21B07A` on arrival | the destination |
+- **One vehicle, one load, one road per part.** The load shows the mistake (a tower of mail on one roof) and its loss is the cost (invoices on wet asphalt). The fix is seen as other vehicles, more room, less speed.
+- **Bad and good never share light.** Night, rain, red against dawn, dry road, green. The change of light is the change of fortune.
+- **The route is light on the road**: blue while we believe in it, red when it is wrong, green when it is right, amber while it searches.
+- **Words are things there**: painted on the road (`SLOW`), light on the street (`ONE DOMAIN`), a gantry sign, letters on a steel frame that strike like neon, boards that turn over. Never a card over the picture, never the whole sentence.
+- **One big move.** The curl (below) or another moment that only this world can do: a bridge that opens, headlights failing, a fork seen from above. Give it three to four seconds and silence before the next sentence.
+- Vary: chase, top view, wheel height, face to face, wide, cab, landscape. Neighbouring shots differ by a factor of two in distance or by 25 degrees.
 
-- Type: Poppins. Banner title ExtraBold 68 px, banner sub SemiBold 46 px, trip sheet title ExtraBold 64 px with a status pill 38 px and sub 44 px, speed chip ExtraBold 50 px, hazard label Black 190 px on the map, pin label ExtraBold 124 px.
-- No distances, times, ETAs or speeds as numbers: the banner says "Full speed", the sheet says "Delayed", "On time", "Arrived", the speed gauge is a needle only.
-- Motion: the map sits on a plane tilted 56 degrees in a 1500 px perspective and rotates so the travel direction points up (`headingAt` looks 130 px ahead and behind, so turns are smooth); the car follows `drive` keyframes (linear with an ease-out into the last key); banners blend colour and slide their text up in 12 frames; the overview eases in over 22 frames to tilt 20 and zoom 0.25 while the map spins one full turn in 40 frames; the new route draws with an in-out over about 24 frames; lanes split in 14 frames; the pin bobs and grows on arrival with expanding ground rings; the camera orbits about 28 degrees during the arrival hold.
+A shape that works for 28 s: chase to a promising sign (2.7 s), cab (1.4), top view with the cause in light (1.1), wheel height at speed (1.4), brakes in red light (1.3), the sign strikes (1), the load bursts (2), the curl (4), home and convoy (2.2), slow (1.3), first sun on the vans (1.4), arrival (2.4), the offer on road signs in two views (6).
 
-## Layout
+**Other stories**: two roads at a fork, once each, with the first as a warning; a toll gate that closes; a mountain pass in fog with one lamp; a convoy where one breaks down and the others drive on; a delivery against the clock; a jam on the main road and an empty lane beside it; a road that is still being painted; day instead of night with `day-clear`. Topics: deliverability, onboarding, migration, "you are doing it the hard way".
 
-World coordinates for the map (`W` 5000, `H` 8200, a 500 px grid, roads on grid lines). Screen layout is fixed: the banner from `y` 230 (about 210 px tall, plus a 130 px lane strip when lanes show), the puck anchored at screen `y` 1180, the speed chip at `y` 1366 on the left, the trip sheet from `y` 1490 to the bottom. In the overview the anchor moves to `y` 990 and the centre is a world point between the hazard and the destination; keep the puck above the sheet and the destination below the banner.
+## How it works
 
-## Components (`studio/src/v4/kits/gps-reroute.tsx`)
+`tools/drive*`: Python and an OpenGL rasteriser on the CPU (moderngl, llvmpipe). A frame is the mean of 16 passes. Each pass has its own moment, place on the lens, sun angle, sky direction with its own shadow map, group of lamps and alpha threshold; the set is the same for all frames, so the picture is smooth and never crawls. Reflections in wet streets are a true mirror picture, roughened. The paint of vehicles reflects the real surroundings. The world is flat for light and shadow and bends only when it is drawn.
 
-| Component | Props | For |
-|---|---|---|
-| `CityMap` | `w`, `h`, `roads` (`{pts, name, w}`), `grid`, `seed`, `parks`, `river` | the static night city: blocks, buildings, streets, named arteries |
-| `NavCamera` | `cx`, `cy`, `heading`, `tilt`, `zoom`, `anchorY`, children | the 3D plane; children use world coordinates |
-| `atDist`, `headingAt`, `drive`, `ease` | route and distance; `f` and keys | car position, heading, motion keyframes |
-| `RouteLine` | `pts`, `draw`, `passed`, `from`, `to`, `color`, `glow`, `lanes`, `laneGap`, `opacity` | a route that draws, hides what is behind the car, recolours a stretch, splits into three lanes |
-| `Hazard` | `f`, `at`, `x`, `y`, `rx`, `ry`, `label`, `outAt` | the striped red zone with a big label |
-| `Puck` | `x`, `y`, `heading`, `f`, `size`, `pulse` | the location arrow with pulse rings |
-| `Upright` | `x`, `y`, `face`, `w`, `h`, children | stands a child up off the tilted map, facing the camera |
-| `DestPin`, `GroundRing` | `f`, `label`, `arrivedAt`; `f`, `x`, `y`, `at`, `color`, `r` | the destination flag and its rings |
-| `ManeuverBanner` | `f`, `items` (`{at, tone, icon, title, sub}`), `lanes` (`{at, lit, total}`) | the top banner; icons `straight`, `right`, `left`, `flag`, `alert`, `spin`, `brand` |
-| `TripSheet` | `f`, `items` (`{at, title, sub, status, tone, brand}`) | the bottom sheet |
-| `SpeedChip` | `f`, `items` (`{at, text, tone, level}`), `y`, `hide` | gauge and speed word |
-| `SpeedLines`, `Horizon` | `f`, `amount`; `amount` | speed streaks; the dark fade over the far map |
+| File | Does |
+|---|---|
+| `tools/drive.sh` | every step |
+| `drive_core.py` | film file, times, looks, cameras, vehicles |
+| `drive_gl.py` | renderer and shaders |
+| `drive_world.py` | kit: materials, roads, land, houses, lamps, signs, words, routes |
+| `drive_places.py` | `city`, `hills`, `hall`, `spam_yard`, `cheap_fir`, `net`, `fbm` |
+| `drive_film.py`, `drive_cab.py` | shots, rain, spray, mail, grade; the view from inside |
+| `drive_models.py`, `drive_dash.py` | vehicles and props (Blender); interior plates (path traced once) |
+| `drive_voice.py`, `drive_sound.py`, `drive_check.py`, `drive_finish.py` | voice cut, sound, plan check, delivery |
 
-## Scene grammar
+Heavy files live in `out/drive/` (ignored by git). A film is `reels/<id>/film.json` and usually `place.py`.
 
-| Scene | Job | Screen | Timing |
-|---|---|---|---|
-| Hook | the goal and the wrong road | already driving, banner "Head to the inbox" via the bad road, sheet "Fastest" | first word, items at negative `at` so frame 0 is complete |
-| Speed | the mistake | zoom out and tilt up, speed lines, chip "Full speed" in red | on "speed" or "fast" |
-| Warning | the consequence | the road ahead turns red, the hazard zone grows, banner red, sheet "Delayed", car brakes to a stop short of the zone | on "warning" and the hazard word |
-| Recalculating | the turn | grey banner with spinner, overview pull back, the map spins once, the old route greys out | on "recalculating" |
-| New route | the fix | the blue route draws around the hazard, the camera dives back to the puck; one banner per street | each street on its word; lanes split on "separate" |
-| Clear | the result | banner "The road is clear", sheet "On time", cruising | on "clear" |
-| Arrival | payoff | the pin turns green and grows, rings, banner "You have arrived", slow orbit | on "arrived", hold to the end card |
-| Brand | sign-off | banner and sheet turn to Mail Infra | on "Mail Infra" |
-| End card | CTA | `EndCard reveal="dissolve" top={420}` inside `<Sequence style={{ zIndex: 500 }}>`, so it covers the banner, chip and sheet (they carry their own z-index) | at the URL word |
+## Steps
 
-## Writing a script for this style
+```bash
+tools/drive.sh setup                          # once per machine, a few minutes
+tools/drive.sh new 230-english-my-drive       # starter: a city ride and an own country road
+tools/drive.sh voice 230-english-my-drive     # only if you cut the voice from recorded lines (reels/<id>/voice.json)
+tools/drive.sh check 230-english-my-drive --words
+tools/drive.sh still 230-english-my-drive 0,45,90 --passes 8
+tools/drive.sh sheet 230-english-my-drive --passes 8 --scale 0.5
+tools/drive.sh finish 230-english-my-drive --animatic   # stills with the real sound
+tools/drive.sh film 230-english-my-drive      # all frames; again after a change: film <id> <shot names> --redo
+tools/drive.sh finish 230-english-my-drive my-name
+```
 
-- 35 to 45 words in driving words: route, ahead, recalculating, turn, road, arrived.
-- One wrong road and one hazard; then at most three streets on the new route, each named for a fix ("Separate Domains", "Warm-up Way", "Safe Limits Rd").
-- Banner titles at most 18 characters, subs at most 26.
-- No numbers anywhere: no distances, minutes, speeds or exit numbers.
+Voice first (`studio/public/vo/<id>/vo.wav`, `words.json`), then the plan until `check` is quiet, then a still of every shot at full size, then the film. Run `film` detached (`setsid nohup`) and wait in the same turn; it goes on where it stopped.
 
-## Variations
+@@TIMES@@
 
-- Day mode: swap the night tokens for a pale map and keep the same banners.
-- Two destinations: the pin first reads SPAM (where the road really leads), then the reroute targets INBOX.
-- A convoy: several pucks on the three lanes for separate domains, each arriving in turn.
-- A toll road: a gate on the bad road that closes (blocked) instead of a hazard zone.
-- Topics that fit: deliverability, onboarding paths, "you are doing it the hard way", migration guides.
+## film.json
+
+```json
+{"duration": 28.5, "vo_at": 0.25,
+ "looks": {"mine": {"base": "night-rain", "fog": 0.012}},
+ "sound": {"beds": [], "events": []},
+ "shots": [
+  {"from": {"word": 12, "plus": -0.02}, "what": "arrive", "place": "city", "look": "night-red",
+   "cast": [{"name": "van", "model": "van", "road": "avenue", "lane": 3.2, "s": [[0,512],[0.5,523],[1.5,530]], "brake": 1, "load": 1}],
+   "route": [{"name": "wrong", "color": "red", "draw": 900}],
+   "camera": {"keys": [{"t": 0, "at": [-0.6,441.8,0.62], "to": [3,430,2.9], "fov": 46}], "ap": 0.02, "focus": [[0,24],[1,11]], "shake": 0.6},
+   "words": [{"text": "SPAM", "t": 0.7}]}]}
+```
+
+`from`: seconds, `{"word": i, "end": true}`, `{"line": n}` or `{"shot": name}`, each with `"plus"`. All times inside a shot count from its start. A value that changes is `[[t, value], ...]`, eased.
+
+**Shot**
+
+| key | meaning |
+|---|---|
+| `place` | `city`, `hills`, `own` (`build` in place.py) or any `build_<name>` there; `build_city` in place.py replaces the built-in one and usually calls it first |
+| `look` | a name, or `[[0,"a"],[1.3,"b"]]` to change light inside the shot |
+| `hide`, `show`, `move` | named groups of the place. `move`: `{"name": {"shift": keys, "rx","ry","rz": degrees, "turn": degrees about W.axes[name], "scale": keys}}` about `W.anchors[name]`; scale 0 hides, so two groups can swap (dark sign, lit sign) |
+| `lights` | own lamps: `{"pos", "color", "power": keys, "radius", "on": vehicle, "dir", "cos"}` |
+| `lamps`, `lamp_groups` | all street lamps; lamps with a tag (`shop`, `spam`, `hall`) |
+| `words` | words that must be readable at `t`; `min` px height. Only for `check` |
+| `ev`, `rain`, `passes`, `shutter`, `draw`, `mirror_draw`, `sun_extent`, `extent` | exposure in stops; rain 0..1; quality; 0.5 = film; distances in metres |
+
+**cast**: `model` `van` (`load`, `doors` 0..1), `mini`, `car`; `road`, `lane` (metres right of the middle), `s` distance along the road, or `pos` and `yaw` to park (a height may be the name of an anchor); `paint`, `paint2`, `lights`, `head_gain`, `brake`, `steer`, `sway`, `lean` (load), `bounce`, `reverse`. Speeds: 6 m/s calm, 17 fast in town. Make `s` smooth: braking needs three or four keys.
+
+**camera**: `on` a vehicle (metres from its middle, +y ahead) or the world. Points are `[x, y, height over the ground]` or `["road", s, lane, height]`. Two keys: even move, good for cuts; three or more: a smooth path; `"ease": "soft"` comes to rest. `ap` aperture in metres (0.012 normal, 0.03 to 0.05 shallow), `focus` metres, `shake` 0.2 to 1.2, `kick` `[[t, strength]]`. Low cameras (0.5 to 1 m) make weight and use the wet street; fov 46 to 60 wide, 36 long.
+
+**route**: `name` of a W.route, `color` (name, rgb or keys of names), `draw` how far it is lit, `tail` where it is already gone, `width`, `power`, `pulse` speed of the arrows, `head` bright front.
+
+**mail**: `stream` (from a moving vehicle), `burst` (`t`, `over`), `lying`; `on`, `from`, `spread`, `vel`, `vel_spread`, `carry`, `n`, `size`, `invoices` share, `face` keeps the address side readable. **spray**: `[{"on": "van"}]` on wet roads.
+
+**curl**: `{"at": [x,y,0], "dir": [0,1], "max": 74, "zoom": 0.016, "flatten": 0.9, "keys": [[0.1,0],[1.6,0.0125],[3.3,0.0125]]}` lifts everything ahead of `at`; the value is one over the radius. `zoom` shrinks the far part so a whole town fits a portrait picture. `map` keys melt it into calm map colours from `map_from` (radians of bend). Set `draw` to 2600 and `far` to 4000. Lay names on the map as large road words in a group. Streets must be split into short pieces to bend (the kit does it).
+
+**dash**: `{"title": "INBOX", "speed": [[0,.5],[1.4,.9]], "wiper": 0.95}` in a shot whose camera is on the van at `[0,1,1.75]` looking to `[0,11,0.166]`, fov 62: the real street outside, drops and wipers on the glass, interior lit by the lamps that pass, a live map with the shot's routes on the screen.
+
+## Looks
+
+`night-rain`, `night-red`, `blue-hour`, `dawn-hills`, `day-clear`, `dusk`. Any key can be overridden: `sky` (Poly Haven name, fetched by itself), `sky_tint`, `sun`, `sun_az` (degrees right of +y), `sun_el`, `hemi`, `fog`, `fog_col`, `fog_sun`, `haze`, `haze_col`, `wet`, `puddles`, `ripple`, `lamps`, `glow`, `win` (share of lit windows), `rain`, `exposure`, `contrast`, `sat`, `lift`, `gain`, `bloom`, `grain`.
+
+- Shoot against or across the sun: long shadows, glowing grass. With the sun behind the camera the land looks flat, so use it only for a face or a front.
+- Keep blacks. If a night picture turns brown, lower `glow` and `fog_col` first, not the lamps.
+- An emitter above about 3 turns white; for a deep red or blue stay near 2 in its main channel and under 0.05 in the others.
+
+## place.py
+
+```python
+import drive_places as dp
+def build(W):                                   # shots with "place": "own"
+    W.height = lambda x, y: ...                  # land; calm near roads; must accept arrays
+    r = W.road("lane", [(0,-60),(0,40),(12,130),(0,340)], 7.0, 2, "asphalt_dry", pavement=0)
+    W.ground(-300, 300, -80, 700, 6, flat=["lane"])
+    W.grass("lane", 0, r.length, .2, 9, 10)
+    W.building(20, 60, 14, 18, 5, "brick", seed=3, sides="ws")
+    W.lamp(8, 40, 180); W.light((0,0,3), (1,.6,.3), 80, 20, "tag")
+    W.board((6,120,2), 3.6, 1.3); W.word("HOME", (6,119.9,2.3), .8, "flat", width=2.8)
+    W.word("SLOW", (0,90,.02), 5, "road", width=6, stretch=2.4)   # long letters: read at a flat angle
+    W.place("house", (30,100,W.height(30,100)), -90)
+    W.route("way", "lane", 0, r.length, 1.7)
+    with W.group("gate"): W.box((0,200,0), (8,.3,3), "steel")
+```
+
+`W.mat(name, like=..., tint=, rough=, kind=, emit=)` makes materials (kind 0 surface, 3 glowing, 6 picture, 9 worn paint, 10 land, 12 lacquer). `update(stage, shot, t, items, lights)` in place.py may add moving things per pass. Large surfaces need a scan (`tex`), never a plain colour. Everything stands on something.
 
 ## Sound
 
-`11-click` as the screen wakes, `15-whir` and `14-whoosh` for full speed, `14-buzz` for the warning and `10-error` for the hazard, `15-whir-short` and `10-swell` for the recalculating spin, `15-sweep` as the new route draws and `10-green` when it lands, `15-click` and `15-tick` for each maneuver, `11-whoosh` for the clear road, `10-chime` and `11-bell` on arrival, `05-pop` for the brand banner, `14-whoosh` and `05-sting` on the end card.
+`sound.beds` and `sound.events` in film.json, times as everywhere; `python tools/drive_sound.py --list` names all. Beds follow `speed` and `keys`. Good levels: engine -30, rain -35, hum -31, birds -35; hits -18 to -22, brakes and letters -23, small things -28. Put the big sounds into pauses: under a word their middle is lowered until the voice is `clear_db` (8) above them, and the report names each case. You cannot hear: say that sound was only measured.
 
 ## Checks
 
-- The banner always names what the voice says; the map can lag a little, the banner cannot.
-- Nothing important under the banner (above `y` 440) or under the sheet (below `y` 1490): check the puck and the destination in the overview.
-- Frame 0 is complete: the first banner and sheet items need a negative `at`.
-- No real navigation app look: no brand colours of real apps, no real map tiles, no street names from real cities.
-- The car never moves backward: `drive` keys must increase in both frame and distance.
+- [ ] `check` prints "no problems"; `--words` shows key words 200 px high where the shot allows
+- [ ] stills of hook, verdict, big move and payoff side by side at thumb size: four different pictures
+- [ ] every shot: vehicle not cut by accident, no word half behind something, nothing standing in the air
+- [ ] twenty consecutive full-size frames of the fastest shot, and every frame of the big move
+- [ ] with the sound off a stranger can say who failed, why and what to do
+- [ ] the last two seconds still move; the whole offer stands at least 1.2 s
+- [ ] `finish`: about -14 LUFS, peak at or under -1 dB; look at each frame `flashes.py` names
 
-## Pitfalls
+`qa.py` lists `unsafe_frames` and `edge_clipping` for most frames because the scene fills the picture; the safe area is measured by `check`.
 
-- The heading jumps if a route doubles back on itself within 130 px; keep corners at least 260 px apart or lower `look` in `headingAt`.
-- `Upright` children are seen edge-on in the overview (tilt 20), so the destination also needs a flat `GroundRing` to be visible there.
-- `RouteLine` uses `pathLength` equal to the real length, so `passed`, `from` and `to` are world distances, not fractions.
-- The overview spin must end on a multiple of 360 (the starter takes it modulo 360) or the camera will spin back when it mixes into follow mode.
-- A large plane is one big layer: keep `W` and `H` under about 8000 px or Chrome rasterises it blurry.
+## Limits
+
+- Wet reflections work on flat ground at height 0 only; hills are dry.
+- Vehicles do not collide and suspension is only suggested. No people. Glass is dark, the cab behind it is simple.
+- The dashboard is one interior from one place, always night or dawn from the front.
+- Mail flutters but does not pile up; add `lying` letters.
+- `city` has straight streets. Trees far away are cards: keep the camera 15 m from them; `fir` and `tree` are for near.
+- Lamps give no shadows, only sun and sky do.
+- Sound is measured, never heard.
+
+## Quick drafts
+
+The old Remotion version (`python3 tools/new_reel.py --from gps-reroute`) still makes a storyboard in minutes; never deliver it.
