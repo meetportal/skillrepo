@@ -177,10 +177,10 @@ class Developer:
             src.append((k, g, k.mixed[1]))
         # depth in the new camera, made at the size of the sources
         z = None
+        r = max(k.cam.f / cam.f for k, g, _ in src)
+        sw, sh = (w, h) if abs(r - 1) < 0.45 else (int(round(w * r)), int(round(h * r)))
+        c2 = cam.scaled(sw / w) if sw != w else cam
         for k, g, _ in src:
-            r = k.cam.f / cam.f
-            sw, sh = (w, h) if abs(r - 1) < 0.35 else (int(round(w * r)), int(round(h * r)))
-            c2 = cam.scaled(sw / w) if sw != w else cam
             M, tr = between(k.cam, c2)
             q = np.empty((sh, sw), np.float32)
             vo.splat(k.Z, M, tr, sw, sh, q)

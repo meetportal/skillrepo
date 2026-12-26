@@ -3,7 +3,7 @@
   {"name": "ask", "word": "REPLY?", "at": 0, "enter": "set", "until": 1.9, "leave": "wave", "leave_secs": 0.25, "pos": [0.02, 0.03, 0.055], "size": [0.48, 0.20], "columns": 46, "color": "amber"},
   {"name": "bad", "word": "SPAM", "from": 2.1, "at": {"word": 7, "plus": 0.06}, "lead": 0.6, "until": 4.9, "leave": "drop", "pos": [0, 0, 0.05], "size": [0.46, 0.20], "columns": 40, "color_from": "amber", "color": "red"},
   {"name": "url", "word": "MAILINFRA.CO", "from": 6.2, "at": 6.8, "pos": [0, 0, 0.09], "size": [0.50, 0.11], "columns": 108, "color": "white", "only": ["end"]},
-  {"name": "free", "word": "FREE", "from": 5.9, "at": {"word": 8, "plus": 0.15}, "lead": 0.4, "pos": [0, 0, 0.23], "size": [0.48, 0.15], "columns": 44, "color": "gold", "only": ["end"]}],
+  {"name": "free", "word": "FREE", "from": 5.9, "at": {"word": 12, "plus": 0.1}, "lead": 0.4, "pos": [0, 0, 0.23], "size": [0.48, 0.15], "columns": 44, "color": "gold", "only": ["end"]}],
  "light": [
   {"at": 0, "set": {"tube": 0.35, "stove": 0.6}, "secs": 0.001},
   {"at": {"word": 7, "plus": 0.05}, "set": {"bulbs": 0.12, "bulbs2": 0.05, "tube": 0, "sky": 0.5, "street": 0.45}, "secs": 0.35, "how": "fail"},

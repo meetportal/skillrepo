@@ -47,7 +47,7 @@ Heavy files live in `out/vnote/` (ignored by git). A film is `reels/<id>/film.js
 ```bash
 tools/vnote.sh setup                       # once per machine
 tools/vnote.sh new 210-english-my-note     # starter plan and voice, runs as it is
-tools/vnote.sh check 210-english-my-note   # until "no problems"
+tools/vnote.sh check 210-english-my-note   # until "no problems" (the 8 s starter itself is too short to pass)
 tools/vnote.sh look 210-english-my-note    # small plates, then look.jpg: three moments of every shot
 tools/vnote.sh plates 210-english-my-note "" good
 tools/vnote.sh stills 210-english-my-note 0,45,90
@@ -57,9 +57,13 @@ tools/vnote.sh finish 210-english-my-note my-name
 
 Voice first. New takes with `motion-voice`, or cut from recorded tracks: `studio/public/vo/<id>/takes.json` lists `track`, `line`, `at` (seconds in the film), optionally `from_word` and `to_word`; `vnote.sh cut <id>` finds the silence around each phrase, fades 5 ms and writes `vo.wav` and `words.json`.
 
+`look` shows three moments of a shot: see an event in between with `vnote.sh stills <id> <frames> look`. With views named, the sheet holds only those.
+
+Which voices are recorded: `reels/*/script.json` (`voice_name`, texts) and `studio/public/vo/*/words.json`; every line of a track is a take you can cut.
+
 Do not start good plates before `look` convinces you: hook, verdict, turn and offer side by side at thumb size must be four different pictures. In a remote session run plates and film detached and wait in the same turn; both go on where they were stopped.
 
-**Times**, four cores: `look` 10 to 15 s a plate; good plate about TIME_PLATE s; developing TIME_FRAME s a frame and core. 25 to 30 plates carry a film of 29 s. Every later change of words, light or timing costs only the frames it touches (`fresh`, then `film`).
+**Times**, four cores: `look` 10 to 20 s a plate; good plate 160 to 220 s, less with `"spp": 0.5` in a view whose set is mostly out of focus; developing 2 to 7 s a frame and core. 25 to 30 plates carry a film of 29 s. Every later change of words, light or timing costs only the frames it touches (`fresh`, then `film`).
 
 ## film.json
 
@@ -78,7 +82,8 @@ Do not start good plates before `look` convinces you: hook, verdict, turn and of
 | `color`, `color_from`, `turn` | name or linear `[r,g,b]`: `amber warm gold white red pink violet blue ice teal mint green`; `turn` `{"at","color","secs"}` changes it while it stands |
 | `bites` | `[{"at","x","y","r"}]`: round pieces eaten, x and y 0 to 1 in the word, r in letter heights |
 | `scatter`, `eye`, `gather` | tubes hang at different depths and only from `eye` (= last place of the flight) stand as a word; `scatter` 0.5 to 0.7; `gather` `[a,b]` seconds after `at` in which they slide together |
-| `alive`, `gain`, `only` | how strongly it moves with the voice, light, views it belongs to |
+| `alive`, `gain`, `wave_height` | how strongly it moves with the voice, its light, height of the waveform before the word |
+| `only` | `[views]` it belongs to; always set it for a heap that fell, or it lies in the next shot too |
 
 `lanes`: a waveform along a `path` with `height`, `pitch`, `speed`, `floor` (least height), `color`, `color_to`, `leave`. `rods`: a line of light from `a` to `b`.
 
@@ -102,26 +107,43 @@ Groups of `tapri`: `bulbs bulbs2 tube stove street sky phone`, cars come from `c
 
 ### The rest
 
-- `phone`: `voice` (with `span`), `text`, `note` (banner), `on`, `off`; `phone` names which; `chat` `{"name","accent","avatar"}`.
+- `phone`: `voice` (with `span`), `text`, `note` (banner), `on`, `off`; `phone` names which; `chat` `{"name","accent","avatar"}`, no digits there either.
 - `steam` `{"pos","height","width","at","until","amount"}`, `cars` `{"at","secs","track","y","kind","light"}`.
 - `sound` `{"place": "street|rain|quiet", "gain": {"place","tubes","events"}}`. `grade` `exposure contrast sat bloom grain vignette tint`.
 
 ## Own place
 
-`"place": "own"` and `reels/<id>/place.py` with `build(T, spec)`. Real metres, everything stands on something, no plain large surfaces.
+`"place": "own"` and `reels/<id>/place.py` with `build(T, spec)`. Real metres, everything stands on something, no plain large surfaces. A whole small set (a workshop bench at night, made in minutes) is `example-place.py` beside this file, its film `example-place-film.json`.
 
 ```python
 def build(T, spec):
-    wood = T.mirrors(T.surface("wood_table_worn", 0.95, 0.35))      # this top mirrors the tubes; keep it at z = 0
-    T.box((0, 0, -0.018), (1.6, 0.8, 0.036), wood)
+    hide = spec.get("hide", [])                                     # your set reads hide and phones itself
+    wood = T.surface("wood_table_worn", 0.95, 0.35)
+    T.box((0, 0, -0.020), (1.6, 0.8, 0.036), wood)
+    top = T.mirrors(T.surface("wood_table_worn", 0.95, 0.35))       # only the top mirrors: a quad at z = 0, never the whole box
+    T.quad([(-0.8, -0.4, 0), (0.8, -0.4, 0), (0.8, 0.4, 0), (-0.8, 0.4, 0)], top)
     T.table = [(-0.8, 0.8, -0.4, 0.4)]
     T.box((0, 1.1, 0.4), (3, 0.05, 2.4), T.surface("worn_plaster_wall", 1.7, 0.6))
     T.lamp("lamp", (0.6, 0.3, 0.5), (0, 0, 0), 6, (1, 0.6, 0.3), (0.12, 0.12))
-    T.phone("main", (-0.2, -0.26, 0.0015), 0, 66)                   # leaning; tilt 0 lies flat
+    if "main" not in hide:
+        T.phone("main", (-0.2, -0.26, 0.0015), 0, 66)               # leaning; tilt 0 lies flat. Put something behind it
+    for p in spec.get("phones", []):
+        T.phone(p["name"], p["at"], p.get("yaw", 0), p.get("tilt", 0))
     T.sky = {"hdri": "qwantani_dusk_2_puresky", "strength": 0.1, "tint": (0.5, 0.66, 1.3), "rot": 0}
 ```
 
-Shapes `box tube ball lathe curve prism cloth wave floor quad`, objects `model` (Poly Haven, fetch with `python tools/vnote_setup.py model:name tex:name hdri:name`) and `phone`, materials `mat emit picture scan surface glass`. Keep free: |x| < 0.42, y -0.12 to 0.12 for words. Put something near, something behind and lights far away; one thing that steams or flickers.
+| toolbox `T` | |
+|---|---|
+| shapes | `box(centre, size, mat, rot)` `tube(a, b, r, mat, r2=)` `ball(c, r, mat, squash=)` `lathe(at, [(radius, height)...], mat)` `curve(points, r, mat)` `quad(points, mat)` `floor(x0, x1, y0, y1, mat, z)` `prism(outline, a, b, mat)` `cloth(at, size, mat)` `wave(x0, x1, y0, y1, z0, z1, mat)` corrugated sheet |
+| things | `model(name, at, rot, size, tint=)` from Poly Haven, `phone(name, at, yaw, tilt)` |
+| lamps | `lamp(group, at, to, power, color, size)` an unseen lamp, `emit(name, color, power, group)` a glowing material, `picture(name, path, power, group)` a glowing image |
+| materials | `mat(name, color, rough, metal)` `scan(tex, size, tint, rough, bump)` `surface(tex, size, wear, wet, tint)` `glass(name, tint)` `mirrors(mat)` |
+
+`ls out/vnote/cache/models out/vnote/cache/tex` shows what is on disk; more with `/opt/vnote-env/bin/python tools/vnote_setup.py model:name tex:name hdri:name`. `props` in film.json: `{"kind": "chai" | "jar" | any model name, "at", "size", "yaw"}`.
+
+`fov` is across the narrow picture: at 1 m distance and 38 degrees you see 0.7 m across and more than 1.2 m of height, so build the wall, what hangs over the table and what is under its edge. A flight looks along the table: it needs side walls or a street there.
+
+Keep free: |x| < 0.42, y -0.12 to 0.12 for words. Put something near, something behind and lights far away; one thing that steams or flickers.
 
 `reels/<id>/layer.py` with `draw(im, t, cam, buf)` draws the film's own effect in linear light before the lens (rain on a pane, dust, fire).
 
