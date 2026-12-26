@@ -142,7 +142,7 @@ class Truck:
         for o in gone: o.hide_render = True
         self.shoot(p, spp)
         for o in gone: o.hide_render = False
-         print(f"look {t:.2f} {s['name']} {time.time() - q:.1f} s", flush=True); return p
+        print(f"look {t:.2f} {s['name']} {time.time() - q:.1f} s", flush=True); return p
 
 
 if __name__ == "__main__":

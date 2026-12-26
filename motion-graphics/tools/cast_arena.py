@@ -80,7 +80,8 @@ def table(S, bad=0, good=1, cloth=CLOTH):
 
 def ball_picture(kind, sender=None, colour=(196, 34, 22)):
     """equirect 4096 x 2048. The mark on one side (x+), on the other (x-) the sender: two lines of type that can fill the screen"""
-    W, H = 4096, 2048; ivory, ink = (236, 226, 204), (20, 34, 66)
+    if kind == "invoice": return around(page())
+    W, H = 4096, 2048; ivory, ink = (242, 233, 212), (24, 42, 92)
     im = Image.new("RGBA", (W, H), (*(ivory if kind == "email" else (196, 40, 24)), 255)); d = ImageDraw.Draw(im)
     for x in (0, W // 2, W):                               # x+ at the middle, x- at the edge
         if kind == "email":
@@ -89,14 +90,25 @@ def ball_picture(kind, sender=None, colour=(196, 34, 22)):
             else:
                 for i, t in enumerate(sender):
                     t = cp.write(t, 460, colour, space=4); k = min(1.0, 1010 / t.width); t = t.resize((int(t.width * k), int(t.height * min(1, k * 1.15)))); cp.paste_safe(im, t, x, H / 2 + (-215 if i == 0 else 215))
-        else:
-            r = 520; d.ellipse((x - r, H / 2 - r, x + r, H / 2 + r), fill=(*ivory, 255))
-            d.rounded_rectangle((x - 190, H / 2 - 330, x + 190, H / 2 + 120), 24, fill=(*ink, 255))
-            for i, w in enumerate((250, 250, 160)): d.rounded_rectangle((x - 125, H / 2 - 260 + i * 95, x - 125 + w, H / 2 - 222 + i * 95), 12, fill=(*ivory, 255))
-            t = cp.write("INVOICE", 210, ink); cp.paste_safe(im, t, x, H / 2 + 260)
     if kind == "email":
         for x in (W // 4, 3 * W // 4): d.rectangle((x - 30, 0, x + 30, H), fill=(*colour, 255))
     return im
+
+
+def page(ink=(24, 42, 92), paper=(242, 233, 212), stamp=(222, 40, 24)):
+    """an invoice as a mark: a page with a folded corner, lines and a sum in a box"""
+    im = Image.new("RGBA", (800, 800), (*paper, 255)); d = ImageDraw.Draw(im)
+    d.polygon([(190, 90), (500, 90), (630, 220), (630, 710), (190, 710)], fill=(*ink, 255)); d.polygon([(500, 90), (500, 220), (630, 220)], fill=(*stamp, 255))
+    for y, x1 in ((290, 550), (370, 550), (450, 430)): d.rounded_rectangle((265, y, x1, y + 34), 16, fill=(*paper, 255))
+    d.rounded_rectangle((400, 560, 560, 640), 16, fill=(*stamp, 255)); return im
+
+
+def around(mark, W=3072):
+    """the same flat mark on six sides of a ball, so one is always in sight"""
+    H = W // 2; u, v = np.meshgrid((np.arange(W) + .5) / W, (np.arange(H) + .5) / H); lon, lat = (u - .5) * 2 * np.pi, (.5 - v) * np.pi
+    D = np.stack([np.cos(lat) * np.cos(lon), np.cos(lat) * np.sin(lon), np.sin(lat)], -1); a = np.abs(D).argmax(-1); s = np.sign(np.take_along_axis(D, a[..., None], -1))[..., 0]; m = np.abs(D).max(-1)
+    x = np.where(a == 0, D[..., 1] * s, np.where(a == 1, -D[..., 0] * s, D[..., 1])) / m; y = np.where(a == 2, D[..., 0] * s, D[..., 2]) / m
+    k = np.asarray(mark.convert("RGB")); px = ((x * .98 + 1) / 2 * (k.shape[1] - 1)).round().astype(int); py = ((1 - (y * .98 + 1) / 2) * (k.shape[0] - 1)).round().astype(int); return Image.fromarray(k[py, px]).convert("RGBA")
 
 
 def _paste_safe(im, part, cx, cy):
@@ -112,8 +124,8 @@ def cue_picture(text="COLD EMAIL FINAL", maker="MAILINFRA", band=(16, 26, 58), i
     R(0, .0085, (58, 122, 214)); R(.0085, .0215, (236, 230, 212)); R(.0215, .0245, (190, 140, 60)); R(.86, 1.47, band); R(1.45, 1.47, (14, 14, 14))
     n = np.random.default_rng(1).integers(-26, 26, (H, int(.0085 * px), 1)); q = np.asarray(im).copy(); q[:, :n.shape[1], :3] = np.clip(q[:, :n.shape[1], :3] + n, 0, 255); im = Image.fromarray(q); d = ImageDraw.Draw(im)
     for x in (.862, .87, 1.15, 1.16, 1.43, 1.44): d.rectangle((x * px, 0, x * px + 9, H), fill=(*ink, 255))
-    for s, x0, x1 in ((maker, .05, .20), (text, .88, 1.14), (maker, 1.17, 1.42)):
-        for cy in (0, H / 2, H):
+    for s, x0, x1 in ((maker if turned else "", .05, .20), (text, .88, 1.14), (maker, 1.17, 1.42)):
+        for cy in (0, H / 2, H) if s else ():
             t = cp.write(s, 100, ink if x0 > .5 else (30, 40, 70), space=8); k = min(1, (x1 - x0) * px / t.width); t = t.resize((int(t.width * k), int(t.height * k)), Image.LANCZOS); cp.paste_safe2(im, t.rotate(180) if turned else t, (x0 + x1) / 2 * px, cy)       # turned: reads from the butt to the tip
     return im
 

@@ -90,7 +90,7 @@ POSES = {
     "chin":       dict(spine=(22, 0, 0), head=(2, 0, 0), hand=("head", (0.5, -0.5, 1.5)), elbow=(0.5, -1, 0.3), curl=60, sit=1),
     "arms_fold":  dict(spine=(3, 0, 0), head=(3, 0, 0), hand=("hip", (-1.2, 3.4, 2.0)), elbow=(1, -0.6, 0.3), curl=25, sit=1),
     "hands_head": dict(spine=(6, 0, 0), head=(12, 0, 0), hand=("head", (0.55, 1.75, 0.25)), elbow=(1, 0.35, 0.2), curl=20),
-    "cover":      dict(spine=(16, 0, 0), head=(20, 0, 0), hand=("head", (0.45, 0.75, 1.55)), elbow=(0.9, -0.7, 0.5), curl=12, sit=1),
+    "cover":      dict(spine=(16, 0, 0), head=(20, 0, 0), hand=("head", (1.05, 0.25, 1.45)), elbow=(0.9, -0.9, 0.4), curl=12, sit=1),
     "cheer":      dict(spine=(-7, 0, 0), head=(-12, 0, 0), hand=("head", (3.2, 5.2, 0.6)), elbow=(1, 0.1, 0.2), curl=70),
     "cheer2":     dict(spine=(-3, 8, 0), head=(-8, 0, 0), hand=("head", (1.6, 5.9, 0.9)), elbow=(1, 0.2, 0.4), curl=95),
     "clap":       dict(spine=(2, 0, 0), head=(-3, 0, 0), hand=("head", (1.05, -2.6, 3.0)), elbow=(1, -0.9, -0.1), curl=5),
@@ -298,6 +298,23 @@ class Person:
         obj.data.vertices.foreach_set("co", V.ravel()); obj.data.update()
 
 
+# the data's own mark is printed on four shirts: (centre u, v from the top, radius, where clean cloth is)
+MARKS = {"outfit_male_casualsuit02": (.560, .172, .075, (0, .15)), "outfit_male_casualsuit04": (.563, .172, .075, (0, .15)),
+         "outfit_female_casualsuit01": (.795, .226, .090, (-.17, 0)), "outfit_female_casualsuit02": (.795, .226, .090, (-.17, 0))}
+
+
+def clean(f):
+    """path of a cloth picture without the printed mark"""
+    k = next((k for k in MARKS if f.startswith(k)), None)
+    if not k: return DATA / "textures" / f
+    out = pathlib.Path("/tmp/cast_cloth") / f
+    if not out.exists():
+        from PIL import Image, ImageDraw, ImageFilter
+        out.parent.mkdir(exist_ok=True); im = Image.open(DATA / "textures" / f).convert("RGB"); W, H = im.size; u, v, r, (du, dv) = MARKS[k]; m = Image.new("L", im.size); ImageDraw.Draw(m).ellipse(((u - r) * W, (v - r) * H, (u + r) * W, (v + r) * H), fill=255)
+        moved = Image.new("RGB", im.size); moved.paste(im, (-round(du * W), -round(dv * H))); im.paste(moved, (0, 0), m.filter(ImageFilter.GaussianBlur(W * .006))); im.save(out, quality=95)
+    return out
+
+
 def material(kind, mat, person):
     import bpy
     dye = person.dye if kind == "outfit" else None
@@ -315,7 +332,7 @@ def material(kind, mat, person):
     nt = m.node_tree; b = nt.nodes["Principled BSDF"]
     b.inputs["Roughness"].default_value = 0.42 if kind == "skin" else 0.35 if kind in ("eyes", "shoes") else 0.8
     b.inputs["Specular IOR Level"].default_value = 0.35 if kind == "skin" else 0.25
-    t = nt.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(str(DATA / "textures" / f), check_existing=True)
+    t = nt.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(str(clean(f)), check_existing=True)
     c = t.outputs["Color"]
     if dye is not None:
         x = nt.nodes.new("ShaderNodeMix"); x.data_type = "RGBA"; x.blend_type = "MULTIPLY"; x.inputs[0].default_value = 1

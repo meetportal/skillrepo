@@ -33,11 +33,11 @@
   },
   {
    "at": {
-    "word": 50,
-    "plus": 0.1
+    "line": 10,
+    "plus": -0.02
    },
    "state": "inbox",
-   "secs": 0.18
+   "secs": 0.001
   },
   {
    "at": {
@@ -67,12 +67,28 @@
  "grade": {
   "all": {
    "contrast": 1.04,
-   "ev": 0.2
+   "ev": 0.25,
+   "lift": [
+    0.006,
+    0.007,
+    0.01
+   ]
   },
   "spam": {
    "sat": 0.96
   },
-  "grain": 0.011
+  "grain": 0.007,
+  "warm": {
+   "gain": [
+    1.07,
+    1.0,
+    0.92
+   ],
+   "ev": 0.38
+  },
+  "inbox": {
+   "ev": 0.3
+  }
  },
  "shots": [
   {
@@ -281,24 +297,65 @@
    ]
   },
   {
-   "name": "crowd",
+   "name": "faces",
    "from": {
     "line": 4,
     "plus": -0.06
    },
-   "light": "tense",
+   "what": "the front rows hide their faces",
+   "live": false,
+   "light": "fear",
    "crowd": "shock",
    "mood_at": {
     "line": 4,
-    "plus": -0.3
+    "plus": -0.05
    },
+   "smooth": "fans_pit",
+   "hide": [
+    "player",
+    "winner"
+   ],
+   "hand": 0.5,
+   "cam": {
+    "at": [
+     0.35,
+     1.2,
+     0.62
+    ],
+    "to": [
+     0.05,
+     4.4,
+     0.7
+    ],
+    "mm": 60,
+    "f": 2.8,
+    "focus": 3.2
+   },
+   "layers": [
+    {
+     "name": "near",
+     "of": "fans_pit",
+     "scale": 0.6,
+     "spp": 20
+    }
+   ]
+  },
+  {
+   "name": "crowd",
+   "from": {
+    "word": 20,
+    "plus": 0.14
+   },
+   "light": "tense",
+   "crowd": "shock",
+   "mood_at": -5,
    "clock": [
     [
      {
-      "line": 4,
-      "plus": -0.06
+      "word": 20,
+      "plus": 0.14
      },
-     0.1
+     0.16
     ],
     [
      {
@@ -308,7 +365,7 @@
      0.72
     ]
    ],
-   "cue": false,
+   "cue": true,
    "layers": [
     {
      "name": "near",
@@ -473,7 +530,8 @@
     "f": 8,
     "focus": 1.26
    },
-   "inv": 2.1
+   "inv": 2.1,
+   "shutter": 0.35
   },
   {
    "name": "replay",
@@ -524,6 +582,10 @@
     "mm": 35,
     "f": 8,
     "focus": 3.2
+   },
+   "swap": {
+    "word": 36,
+    "plus": 0.45
    }
   },
   {
@@ -682,7 +744,6 @@
    "follow": true,
    "keys": [
     {
-     "u": 1,
      "at": [
       -0.13,
       -0.31,
@@ -693,43 +754,50 @@
       0.1,
       0.0
      ],
-     "ease": "soft"
+     "ease": "soft",
+     "when": {
+      "line": 10,
+      "plus": -0.35
+     }
     }
    ],
    "hand": 0,
    "show": [
     2.6,
-    0.63,
+    3.7715899999999998,
     0
-   ]
+   ],
+   "live_spp": 36,
+   "reach": 9
   },
   {
    "name": "inbox",
    "from": {
     "line": 10,
-    "plus": -0.35
+    "plus": -0.72
    },
    "side": "good",
    "clock": [
     [
      {
       "line": 10,
-      "plus": -0.35
+      "plus": -0.72
      },
      2.2
     ],
     [
      {
-      "word": 50,
-      "plus": 0.05
+      "line": 10,
+      "plus": -0.4
      },
-     2.78
+     2.56
     ],
     [
      {
-      "line": 11
+      "line": 10,
+      "plus": -0.02
      },
-     3.6
+     3.06
     ]
    ],
    "cue": false,
@@ -767,10 +835,101 @@
    ],
    "show": [
     2.6,
-    0.63,
+    3.7715899999999998,
     0
    ],
    "slack": 0.03
+  },
+  {
+   "name": "goal",
+   "from": {
+    "line": 10,
+    "plus": -0.02
+   },
+   "what": "the ball falls into the green, the crowd is up",
+   "side": "good",
+   "clock": [
+    [
+     {
+      "line": 10,
+      "plus": -0.02
+     },
+     2.66
+    ],
+    [
+     {
+      "line": 11,
+      "plus": -0.06
+     },
+     3.5
+    ]
+   ],
+   "cue": false,
+   "hide": [
+    "player",
+    "winner"
+   ],
+   "crowd": "joy",
+   "mood_at": {
+    "line": 10,
+    "plus": -0.35
+   },
+   "show": [
+    2.6,
+    3.77,
+    0
+   ],
+   "probes": [
+    [
+     0.6,
+     1.255,
+     0.0286
+    ],
+    [
+     0.655,
+     1.295,
+     -0.03
+    ]
+   ],
+   "cam": {
+    "at": [
+     0.12,
+     0.18,
+     0.28
+    ],
+    "to": [
+     0.66,
+     1.3,
+     -0.067
+    ],
+    "mm": 30,
+    "f": 5.6,
+    "focus": 1.3
+   },
+   "shake": [
+    {
+     "at": {
+      "line": 10,
+      "plus": 0.12
+     },
+     "px": 10,
+     "secs": 0.3
+    }
+   ],
+   "layers": [
+    {
+     "name": "far",
+     "of": "fans_far",
+     "scale": 0.5,
+     "spp": 16,
+     "box": [
+      0,
+      0,
+      1,
+      0.55
+     ]
+    }
+   ]
   },
   {
    "name": "reply",
@@ -967,7 +1126,7 @@
    "text": "LIVE",
    "tone": "bad",
    "at": {
-    "line": 2,
+    "line": 3,
     "plus": -0.06
    },
    "until": {
@@ -979,7 +1138,7 @@
    "kind": "slab",
    "text": "SPAM",
    "tone": "bad",
-   "size": 300,
+   "size": 240,
    "y": 1290,
    "align": "centre",
    "at": {
@@ -1051,20 +1210,20 @@
      0.002
     ],
     [
-     0.64,
-     1.21,
+     0.575,
+     1.195,
      0.002
     ]
    ],
    "at": {
     "word": 37,
-    "plus": 0
+    "plus": 0.1
    },
    "until": {
     "line": 8,
     "plus": -0.08
    },
-   "secs": 0.6,
+   "secs": 0.5,
    "width": 0.022,
    "head": 0.12
   },
@@ -1079,7 +1238,7 @@
     "line": 9,
     "plus": -0.02
    },
-   "y": 600,
+   "y": 690,
    "steps": [
     {
      "word": 41,
@@ -1097,18 +1256,19 @@
      "word": 45,
      "plus": 0.05
     }
-   ]
+   ],
+   "size": 164
   },
   {
    "kind": "slab",
    "text": "INBOX",
    "tone": "good",
-   "size": 240,
-   "y": 640,
+   "size": 260,
+   "y": 1290,
    "align": "centre",
    "at": {
-    "word": 50,
-    "plus": 0.02
+    "line": 10,
+    "plus": 0
    },
    "until": {
     "line": 11,

@@ -12,7 +12,7 @@ from scipy.spatial.transform import Rotation
 def probe_maps(env):
     """panorama (h, 2h, 3), centre = +y, up = +z -> (sharp mips, cosine light for every normal, light directions with their energy)"""
     env = np.minimum(env, 30).astype(np.float32); h, w = env.shape[:2]
-    small = cv2.resize(env, (64, 32), interpolation=cv2.INTER_AREA); th = (0.5 - (np.arange(32) + .5) / 32) * math.pi; ph = ((np.arange(64) + .5) / 64 - .5) * 2 * math.pi
+    env = cv2.GaussianBlur(env, (0, 0), w / 1024 * .8); small = cv2.resize(env, (64, 32), interpolation=cv2.INTER_AREA); th = (0.5 - (np.arange(32) + .5) / 32) * math.pi; ph = ((np.arange(64) + .5) / 64 - .5) * 2 * math.pi
     P, T = np.meshgrid(ph, th); D = np.stack([np.sin(P) * np.cos(T), np.cos(P) * np.cos(T), np.sin(T)], -1).reshape(-1, 3); dw = (np.cos(T) * (math.pi / 32) * (2 * math.pi / 64)).ravel()
     E = small.reshape(-1, 3) * dw[:, None]; C = np.maximum(D @ D.T, 0) / math.pi; irr = (C @ E).reshape(32, 64, 3).astype(np.float32)
     soft = cv2.GaussianBlur(cv2.copyMakeBorder(env, 0, 0, 48, 48, cv2.BORDER_WRAP), (0, 0), w / 1024 * 11.0)[:, 48:-48]
@@ -105,7 +105,7 @@ def _trace(x0, y0, w, h, cam, B, F, cx, cy, lens, foc, pos0, pos1, rad, rot0, ro
                     uz = (M0[0, 2] * nx + M0[1, 2] * ny + M0[2, 2] * nz) * (1 - tt) + (M1[0, 2] * nx + M1[1, 2] * ny + M1[2, 2] * nz) * tt
                     l_ = math.sqrt(ux * ux + uy * uy + uz * uz) + 1e-9
                     r, g, bl = _tex(tex[which[hit]], math.atan2(uy, ux) / 6.2831853 + .5, .5 - math.asin(min(1.0, max(-1.0, uz / l_))) / 3.14159265, True); f0 = gloss; hgt = czk - rad[hit] - cloth_z
-                    ao = 1 - .80 * max(0.0, -nz) ** 1.5 * math.exp(-max(0.0, hgt) / .02); dk = dark[hit]
+                    ao = 1 - .58 * max(0.0, -nz) ** 1.5 * math.exp(-max(0.0, hgt) / .02); dk = dark[hit]
                 else:
                     k = hit - 1000
                     for q_ in range(9): C[q_] = cones0[k, q_] * (1 - tt) + cones1[k, q_] * tt

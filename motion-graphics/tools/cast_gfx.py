@@ -139,14 +139,14 @@ def ring(img, film, g, t, cam, place):
 
 
 def meter(img, film, g, t):
-    """a warm-up: bars that rise one by one, each a bit higher"""
-    a, b = life(film, g, t); bg, ink = TONES["dark"]; y = g.get("y", 1290); h, w = g.get("h", 300), 940; x = 70; u = ease(a / .22, "out"); fade = min(1, max(0, b / .12)); X = x + w * u
-    shade(img, x, y - h, X, y, a=.4 * fade); poly(img, [(x, y - h), (X, y - h), (X, y), (x, y)], bg, .93 * fade); st = [film.t(s) for s in g["steps"]]; n = len(st); px = g.get("size", 128); W1 = word(g["text"], px, ink, 3)
-    if u < .85: return
-    over(img, W1, x + 40, y - h / 2 - px / 2, fade); x0 = x + 40 + W1.shape[1] + 50; bw = (x + w - 36 - x0) / n
-    for i, s in enumerate(st):
-        k = ease((t - s) / .28, "out"); hh = (h - 70) * (.25 + .75 * (i + 1) / n); X0 = x0 + i * bw; poly(img, [(X0, y - 35 - hh), (X0 + bw - 14, y - 35 - hh), (X0 + bw - 14, y - 35), (X0, y - 35)], (44, 52, 84), fade)
-        if k > 0: c = np.array((255, 150, 40)) * (1 - i / (n - 1)) + np.array((30, 205, 105)) * (i / (n - 1)); poly(img, [(X0, y - 35 - hh * k), (X0 + bw - 14, y - 35 - hh * k), (X0 + bw - 14, y - 35), (X0, y - 35)], c, fade)
+    """a warm-up: the word, under it one bar that fills step by step from orange to green"""
+    a, b = life(film, g, t); bg, ink = TONES["dark"]; px = g.get("size", 180); h = px + 210; y, x, w = g.get("y", 1290), 70, 940; u = ease(a / .22, "out"); fade = min(1, max(0, b / .1)); X = x + w * u
+    shade(img, x, y - h, X, y, a=.4 * fade); poly(img, [(x, y - h), (X, y - h), (X, y), (x, y)], bg, .94 * fade); st = [film.t(s) for s in g["steps"]]; n = len(st)
+    if u < .8: return
+    W1 = word(g["text"], px, ink, 5); over(img, W1, x + (w - W1.shape[1]) / 2, y - h + 46, fade); x0, x1, y0, y1 = x + 44, x + w - 44, y - 122, y - 44; poly(img, [(x0, y0), (x1, y0), (x1, y1), (x0, y1)], (42, 50, 82), fade)
+    k = sum(ease((t - s) / .30, "out") for s in st) / n; c = np.array((255, 150, 40)) * (1 - k) + np.array((30, 215, 110)) * k
+    if k > .01: poly(img, [(x0, y0), (x0 + (x1 - x0) * k, y0), (x0 + (x1 - x0) * k, y1), (x0, y1)], c, fade)
+    for i in range(1, n): q = x0 + (x1 - x0) * i / n; poly(img, [(q - 4, y0), (q + 4, y0), (q + 4, y1), (q - 4, y1)], bg, fade)
 
 
 def wipe(img, film, g, t):

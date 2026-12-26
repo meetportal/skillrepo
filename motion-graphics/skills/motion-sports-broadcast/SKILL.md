@@ -21,13 +21,13 @@ You run the TV truck at a final. Something small is about to decide everything, 
 | Place | the whole arena once, wide, from the player's end | the big screen names what is played for |
 | Duel | face to face over the ball | the only face, half in the dark, out of focus |
 | Cause | the ball turns and shows its sender | the object itself carries the words, as big as the screen |
-| Fear | from behind the spectators | hands go to heads before the ball has fallen |
+| Fear | the faces, then from behind the spectators | hands go up before the ball has fallen; `smooth` lets a group change pose without a jump |
 | Verdict | the bad goal | red light in a sixth of a second, whole hall, one word |
 | Damage | from above, what was dragged along follows | slow, silent, one after the other |
 | Turn | replay wipe, the balls run backwards, a line is drawn to the right goal | the same table, calm light |
 | Fix | the same ball with another sender, small calm strokes | a warm-up you can see |
 | Chase | the camera flies with the rolling ball | the one shot with parallax |
-| Signature | the lens sits inside the goal, the ball hangs on the lip, and drops past us | hold it a third of a second too long |
+| Signature | the lens sits inside the goal, the ball hangs on the lip with its sender in full view, and drops past us; cut on the word to the goal from outside, crowd up | hold it a third of a second too long |
 | Joy | the same crowd, now jumping, paper in the light | the mirror of Fear |
 | Offer | big screen in two or three beats, the hall still living | tilt up, then one other angle |
 
@@ -73,7 +73,7 @@ tools/cast.sh finish 220-english-my-final my-name  # sound, two copies, loudness
 
 Voice first: `studio/public/vo/<id>/vo.wav` and `words.json` (`motion-voice`, or a cut from old tracks with `voice.json` and `cast_voice.py`). `film.json` may borrow a voice with `"voice": "<other id>"`. Every step skips what exists; when a camera changes, its old plates are thrown away by themselves, **when light, set or people change delete `out/cast/<id>/light/<shot>` yourself**. In a remote session run long steps detached and wait in the same turn.
 
-TIMES
+Times on four cores (half a million samples a second): building the hall 15 s; `look` 25 s; draft of a whole film 12 to 15 minutes; a final plate 80 to 120 s, a probe 12 s, a crowd layer 7 s a frame, a dolly frame 13 s; the whole final film about 90 minutes; developing it about 15 minutes; `finish` about 5.
 
 ## film.json
 
@@ -125,10 +125,11 @@ Write `place.py` with `build(F)` that starts from `cp.Set()` and returns it. The
 
 ```python
 import cast_arena as arena, cast_places as cp
+from PIL import Image                      # band() draws a wall picture: copy it from the starter's place.py
 def build(F):
     S = cp.Set(); arena.hall(S, crowd=14)
     S.box("plinth", (1, 1, 0.8), (0, 0, -0.4), S.mat("oak", (0.2, 0.1, 0.05), 0.4), bevel=0.01)
-    S.states_from({"calm": {"screens": {"band": "hush"}}}, {"black": arena.plain((0, 0, 0)), "hush": arena.band("QUIET", (4, 22, 84), (245, 244, 238))})
+    S.states_from({"calm": {"screens": {"band": "hush"}}}, {"black": Image.new("RGBA", (8, 8), (0, 0, 0, 255)), "hush": band("QUIET", (4, 22, 84), (245, 244, 238))})
     return S
 ```
 

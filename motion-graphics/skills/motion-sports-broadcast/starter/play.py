@@ -85,7 +85,7 @@ def live(F, s, t):
         q0 = at(run, 0, s["show"][0])[1].inv() * face(s["show"][1], s["show"][2] if len(s["show"]) > 2 else 0.0)
     hit = F.t(s["hit"]) if "hit" in s else 1e9
     if "clock" in s: hit = -1e9 if a >= 0 else 1e9
-    skin = "good" if good else "bad"
+    skin = "good" if good or ("swap" in s and t >= F.t(s["swap"])) else "bad"      # the replay hands the player another ball
     if "clock" in s: p, q = at(run, 0, a); q = q * q0
     elif t < hit:
         p, q = np.array([*SPOT, R]), q0
@@ -93,7 +93,7 @@ def live(F, s, t):
             e = F.t(s["rest"]); T = e - s["t0"]; d = max(0.0, e - t) / T; q = face(s["face"] + s.get("spin", 5.0) * d * d, s.get("nod", 0.0) + .10 * d * math.sin(t * 17))
     else: p, q = at(run, 0, (t - hit) * s.get("speed", 1.0)); q = q * q0
     dark = 1.0 if p[2] > 0 else max(.12, 1 + p[2] / .075)
-    if s.get("ball", True): out.append(dict(ball=skin, at=p, q=q.as_quat(), dark=dark))
+    if s.get("ball", True) and p[2] > -.085: out.append(dict(ball=skin, at=p, q=q.as_quat(), dark=dark))
     if s.get("cue", True):
         d = np.array(s.get("cue_dir", [-.31, -.95, .085] if good else [.31, -.95, .085]), float); d /= np.linalg.norm(d); gap = cap.feather(t, hit, s.get("amp", .05), F.t(s["cue_in"]) if "cue_in" in s else None)
         if gap is not None: out.append(dict(cue="cue_good" if good else "cue", at=np.array([*SPOT, R]) + d * (R + gap), dir=d))
@@ -149,7 +149,7 @@ def sounds(F):
     add(0, "room", secs=F.duration, env=[[0, 0], [7.4, -2], [8, 2], [10, 0], [13, -4], [19, -6], [20.8, -8], [21.5, 2]]); add(0, "led", gain=2); add(0.02, "slide", secs=.5)
     add(S["wide"]["t0"], "relay", gain=-6, pan=-.2); add(S["wide"]["t0"] + .1, "murmur", secs=1.5, gain=-6); add(S["player"]["t0"], "hush", secs=3.5, gain=-3)
     hit = F.t(S["main"]["hit"]); add(hit - .55, "slide", secs=.45); add(hit, "cue", gain=5, size=1.3); add(hit, "low", gain=-4); add(hit + .02, "roll", secs=.5, gain=3)
-    add(S["crowd"]["t0"] + .05, "gasp", gain=1); add(S["crowd"]["t0"] + .55, "click", size=.7, gain=2); add(S["crowd"]["t0"] + 1.15, "click", size=.6, gain=1)
+    add(S["faces"]["t0"] + .05, "gasp", gain=1); add(S["crowd"]["t0"] + .22, "click", size=.7, gain=2); add(S["crowd"]["t0"] + .6, "click", size=.6, gain=1)
     s = S["spam"]
     for a, k, g in ((C["hit"], "cushion", 2), (C["hit"] + .10, "rattle", 2), (C["hit"] + .22, "cushion", -3), (C["hit"] + .42, "drop", 4)):
         t = film_time(s, a)
@@ -163,7 +163,15 @@ def sounds(F):
     add(S["new"]["t0"], "led", gain=3); add(S["new"]["t0"], "lift", secs=1.3, gain=-5); add(S["new"]["t0"] + .02, "roll", secs=.5, gain=0)
     for i in range(3): add(S["warmup"]["t0"] + .1 + .5 * i, "slide", secs=.4, gain=1)
     h = F.t(S["warmup"]["hit"]); add(h, "cue", gain=1, size=.6, speed=.8); add(h + .03, "roll", secs=S["inbox"]["t0"] + .1 - h, gain=6, env=[[0, 1], [1.2, .5], [1.9, .1]])
-    t = film_time(S["inbox"], 2.95) or W(50); add(t, "drop", gain=4, speed=.8, pan=.2); add(t + .05, "relay", gain=1); add(t, "lift", secs=2.2, gain=0); add(t + .22, "cheer", secs=6.2, gain=0); add(W(54, .3, True), "applause", secs=4.6, gain=-1)
+    t = film_time(S["inbox"], 2.93) or W(50); add(t, "drop", gain=4, speed=.8, pan=.2); add(t + .05, "relay", gain=1); t = S["goal"]["t0"]; add(t + .02, "low", gain=-3); add(t, "lift", secs=2.2, gain=0); add(t + .25, "cheer", secs=6.2, gain=0); add(W(54, .3, True), "applause", secs=4.6, gain=-1)
     for n in ("free", "url", "pay"):
         if n in S: add(S[n]["t0"], "led", gain=4); add(S[n]["t0"], "relay", gain=-3)
     return E
+
+
+def ground(lab, s, x, geo, cam):
+    """the way to the pocket glows on the cloth in front of the rolling ball: dashes in light, soft at the edge"""
+    P = geo[0]; a, b = SPOT, np.array([.605, 1.269]); u = (b - a) / np.linalg.norm(b - a); q = P[..., :2] - a; along, off = q @ u, np.abs(q @ np.array([-u[1], u[0]]))
+    m = np.clip(1.5 - off / .006, 0, 1) * (np.abs(P[..., 2]) < .004) * np.clip((.5 - np.abs((along / .115) % 1 - .5) * 1.0 - .19) / .03, 0, 1) * (along > 0) * (along < np.linalg.norm(b - a) - .02)
+    import cv2
+    m = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.6); g = cv2.GaussianBlur(m, (0, 0), 14); return x + (m[..., None] * .85 + g[..., None] * .35) * np.array([.10, 1.0, .38], np.float32)
