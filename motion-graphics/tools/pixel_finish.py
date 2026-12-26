@@ -53,10 +53,22 @@ def load_voice(path):
     return x * 0.1 / np.sqrt((level[db(level) > spoken - 15] ** 2).mean())
 
 
+def sounding(voice, spans):
+    """Word times often run on through a pause into the next word: keep only the parts where the voice is heard."""
+    k = int(0.12 * SR)
+    loud = (rms(voice, 0.03) > 10 ** (-34 / 20)).astype(np.uint8)
+    loud = minimum_filter1d(maximum_filter1d(loud, k), k)
+    out = []
+    for w, a, b in spans:
+        e = np.flatnonzero(np.diff(np.r_[0, loud[a:b], 0].astype(int)))
+        out += [(w, a + i, a + j) for i, j in zip(e[::2], e[1::2]) if j - i > 0.05 * SR]
+    return out
+
+
 def duck(voice, fx, words, margin):
     """Gain for the effects: while the voice speaks they stay `margin` dB under its level; between words they are free."""
     v, f = rms(voice, 0.16), rms(fx, 0.05)
-    talking = rms(voice, 0.03) > 10 ** (-42 / 20)
+    talking = rms(voice, 0.03) > 10 ** (-34 / 20)
     talking = maximum_filter1d(talking.astype(np.uint8), int(0.07 * SR)) > 0
     for a, b in words:
         talking[a:b] = True
@@ -170,7 +182,7 @@ def main():
     ap.add_argument("--preset", default="slow")
     ap.add_argument("--threads", type=int, default=0)
     ap.add_argument("--fx", type=float, default=0.0, help="level of all effects before ducking, dB")
-    ap.add_argument("--margin", type=float, default=11.0, help="voice over effects while speaking, dB")
+    ap.add_argument("--margin", type=float, default=9.5, help="voice over effects while speaking, dB")
     ap.add_argument("--mbps", type=float, default=6.0)
     ap.add_argument("--drive-mb", type=float, default=6.6)
     ap.add_argument("--shots", type=pathlib.Path, help="shot list for qa.py")
@@ -203,6 +215,7 @@ def main():
         spans = [(w["text"], max(0, int((w["start"] + args.voice_at) * SR)), min(n, int((w["end"] + args.voice_at) * SR))) for w in json.loads(listing.read_text())]
         spans = [s for s in spans if s[2] - s[1] > 0.03 * SR]
     fx = limit(fx, -4)  # one huge hit is caught here, 16 dB over the voice level, before it reaches the master limiter
+    spans = sounding(voice, spans)
     gain = duck(voice, fx, [s[1:] for s in spans], args.margin)
     under = fx * 10 ** (gain / 20)[:, None]
     mix = voice[:, None] + under
