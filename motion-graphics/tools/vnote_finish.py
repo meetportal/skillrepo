@@ -63,7 +63,7 @@ def main():
     if len(have) != n:
         raise SystemExit(f"{len(have)} of {n} frames are there: run film first")
     run(["ffmpeg", "-y", "-v", "error", "-framerate", "30", "-i", base / "frames/f%04d.jpg", "-vf", "scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p", "-c:v", "libx264", "-preset", "fast", "-crf", "8", *COLOR, base / "raw.mp4"])
-    (vc.ROOT / "reels" / a.id / "shots.json").write_text(json.dumps([{"name": s["view"], "start": s["f0"], "end": s["f1"]} for s in spec["shots"]], indent=1))
+    (vc.ROOT / "reels" / a.id / "shots.json").write_text(json.dumps([{"id": f"{i:02d}-{s['view']}", "what": s.get("what", s["view"]), "from": s["f0"], "to": s["f1"]} for i, s in enumerate(spec["shots"])], indent=1))
     two_pass(base / "raw.mp4", base / "loud.wav", fin / f"{a.name}.mp4", 6000, "192k")
     two_pass(base / "raw.mp4", base / "loud_small.wav", small / f"{a.name}.mp4", min(6000, int(a.drive_mb * 8000 / d - 104)), "96k")
     for p in (fin / f"{a.name}.mp4", small / f"{a.name}.mp4"):
