@@ -20,7 +20,7 @@ def norm(v):
 
 def basis(at, to, roll=0.0):
     """columns right, up, back of a camera at `at` that looks to `to`"""
-    f = norm(np.subtract(to, at)); r = np.cross(f, [0, 0, 1.0]); r = norm(r) if np.linalg.norm(r) > 1e-4 else np.array([1.0, 0, 0]); u = np.cross(r, f)
+    f = norm(np.subtract(to, at)); r = np.cross(f, [0, 0, 1.0] if abs(f[2]) < .97 else [0, 1.0, 0]); r = norm(r) if np.linalg.norm(r) > 1e-4 else np.array([1.0, 0, 0]); u = np.cross(r, f)
     a = math.radians(roll); r, u = r * math.cos(a) + u * math.sin(a), u * math.cos(a) - r * math.sin(a)
     return np.stack([r, u, -f], 1)
 
@@ -62,8 +62,17 @@ class Film:
         for a, b in zip(S, S[1:] + [None]):
             a["t1"] = b["t0"] if b else self.duration
             a["f0"], a["f1"] = round(a["t0"] * FPS), round(a["t1"] * FPS)
-        self.shots = S
+        self.shots = S; self._play = None; self.scale = 1.0
         self.lights = sorted([dict(l, t=self.t(l["at"])) for l in self.d.get("light", [{"at": 0, "state": "calm"}])], key=lambda l: l["t"])
+
+    @property
+    def play(self):
+        """the film's play.py: where the live things are"""
+        if self._play is None:
+            import importlib.util, sys
+            p = self.dir / "play.py"; self._play = False
+            if p.exists(): sys.path.insert(0, str(self.dir)); q = importlib.util.spec_from_file_location("play", p); m = importlib.util.module_from_spec(q); q.loader.exec_module(m); self._play = m
+        return self._play
 
     def t(self, a):
         """a moment: seconds, {"word": i, "end": true, "plus": s}, {"line": n}, {"shot": name, "plus": s}"""
@@ -131,6 +140,9 @@ class Film:
                         elif n in x: c[n] = x[n]
                     break
         at, to = np.array(c["at"], float), np.array(c["to"], float)
+        if s.get("follow"):                                # at and to are offsets from the first live thing: the camera travels with it
+            p = np.array(self.play.live(self, s, t)[0]["at"], float); at, to = at + p, to + p
+            if c.get("focus") == "it": c["focus"] = p.tolist()
         h = s.get("hand", 0.35)                            # the operator's hands, in thousandths of the distance: slow, never regular
         if h:
             d = np.linalg.norm(to - at) * 0.001 * h; g = s["i"] * 7.3
@@ -152,6 +164,6 @@ class Film:
             d = np.array([[x, -y, -c.F] for x in (-W / 2, W / 2) for y in (-H / 2, H / 2)]) @ c.B.T
             q = d @ mid.B; corners.append(np.stack([q[:, 0] / -q[:, 2], -q[:, 1] / -q[:, 2]], 1))
         a = np.concatenate(corners); lo, hi = a.min(0), a.max(0); m = 6 / tele
-        half = np.maximum(np.abs(lo), np.abs(hi)) + m; F = tele * s.get("density", 1.0)
+        half = np.maximum(np.abs(lo), np.abs(hi)) + m; F = tele * s.get("density", 1.0) * self.scale
         w, h = (int(math.ceil(2 * half[0] * F / 2) * 2), int(math.ceil(2 * half[1] * F / 2) * 2))
         c = Cam(mid.at, mid.at - mid.B[:, 2], F / h * 36.0, w, h, f=mid.f, focus=mid.focus, B=mid.B); return c

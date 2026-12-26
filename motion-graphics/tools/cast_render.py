@@ -4,7 +4,7 @@
                                             probes: the panorama a ball sees at given points
     cast_render.py <id> frames [shot ...]   soft layers of moving people, and every frame of a dolly shot
     cast_render.py <id> look <moment> ...   a quick whole picture without what is live
-Every file that exists is skipped: a stopped run goes on where it was. --draft: a quarter of the samples; --range a-b: film frames"""
+Every file that exists is skipped: a stopped run goes on where it was. --draft: small and rough, a whole film in about ten minutes; --range a-b: film frames"""
 import argparse
 import importlib.util
 import json
@@ -24,7 +24,7 @@ import cast_core as cc  # noqa: E402
 
 class Truck:
     def __init__(self, rid, draft=False, tag=""):
-        self.film = F = cc.Film(rid); self.draft = draft
+        self.film = F = cc.Film(rid); self.draft = draft; F.scale = .42 if draft else 1.0
         spec = importlib.util.spec_from_file_location("place", F.dir / "place.py"); self.place = importlib.util.module_from_spec(spec)
         sys.path.insert(0, str(F.dir)); spec.loader.exec_module(self.place)
         t = time.time(); self.S = self.place.build(F); self.scene = s = bpy.context.scene
@@ -55,7 +55,7 @@ class Truck:
         return out
 
     def shoot(self, path, samples, box=None, h=None):
-        r = self.scene.render; self.scene.cycles.samples = max(4, samples // 4) if self.draft else samples
+        r = self.scene.render; self.scene.cycles.samples = max(4, samples // 2) if self.draft else samples
         if box:
             w, hh = r.resolution_x, r.resolution_y; r.use_border = r.use_crop_to_border = True
             r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = box[0] / w, box[2] / w, 1 - box[3] / hh, 1 - box[1] / hh
@@ -85,17 +85,20 @@ class Truck:
             d = self.folder(s); mid = (s["t0"] + s["t1"]) / 2; hid = self.group([l["of"] for l in s.get("layers", [])] + s.get("hide", []))
             for o in hid: o.hide_render = True
             if s["mode"] == "tripod":
-                c = self.film.master(s); (d / "master.json").write_text(json.dumps(dict(at=c.at.tolist(), B=c.B.tolist(), mm=c.mm, w=c.w, h=c.h, f=c.f, focus=c.focus))); self.cam.matrix_world = self.lens(c); self.pose(s, mid)
+                c = self.film.master(s); new = json.dumps(dict(at=c.at.tolist(), B=c.B.tolist(), mm=c.mm, w=c.w, h=c.h, f=c.f, focus=c.focus))
+                if (d / "master.json").exists() and (d / "master.json").read_text() != new:      # the camera has changed: what was traced for the old one is worth nothing
+                    for q in d.glob("*.exr"): q.unlink()
+                (d / "master.json").write_text(new); self.cam.matrix_world = self.lens(c); self.pose(s, mid)
                 if not (d / "data.exr").exists() and s.get("live", True): self.data(d / "data.exr")
                 for q in self.film.states_of(s):
                     p = d / f"plate_{q}.exr"
                     if p.exists(): continue
-                    t = time.time(); self.S.light(q); self.shoot(p, s.get("spp", 40)); print(f"plate {s['name']} {q} {c.w}x{c.h} {time.time() - t:.0f} s", flush=True)
+                    t = time.time(); self.S.light(q); self.shoot(p, s.get("spp", 28)); print(f"plate {s['name']} {q} {c.w}x{c.h} {time.time() - t:.0f} s", flush=True)
             for n, at in enumerate(s.get("probes", [])):
                 for q in self.film.states_of(s):
                     p = d / f"probe_{n}_{q}.exr"
                     if p.exists(): continue
-                    t = time.time(); self.S.light(q); self.pano(at); self.shoot(p, 40); self.cd.type = "PERSP"; print(f"probe {s['name']} {n} {q} {time.time() - t:.0f} s", flush=True)
+                    t = time.time(); self.S.light(q); self.pano(at); self.shoot(p, 28); self.cd.type = "PERSP"; print(f"probe {s['name']} {n} {q} {time.time() - t:.0f} s", flush=True)
             for o in hid: o.hide_render = False
 
     def pano(self, at):
@@ -112,26 +115,36 @@ class Truck:
                 mine = set(o.name for o in self.group([l["of"]])) if l["of"] else None; vis = {}
                 if mine is not None:
                     for o in bpy.data.objects:
-                        if o.type == "MESH" and o.name not in mine: vis[o.name] = o.visible_camera; o.visible_camera = False
+                        if o.type == "MESH" and o.name not in mine: vis[o.name] = o.is_holdout; o.is_holdout = True       # they still hide and light the people
                     r.film_transparent = True; r.image_settings.color_mode = "RGBA"
-                elif s.get("hide"):
-                    for o in self.group(s["hide"]): o.hide_render = True
+                gone = [o for o in self.group(s.get("hide", [])) if not mine or o.name not in mine]
+                for o in gone: o.hide_render = True
                 todo = [f for f in range(s["f0"], s["f1"]) if not (d / f"{l['name']}_{f:05d}.exr").exists() and not (rng and not rng[0] <= f <= rng[1])]
                 if s["mode"] == "dolly": todo.sort(key=lambda f: (bin(f)[::-1].index("1") if f else 9) * -1)       # coarse first, so a stopped run still shows the whole move
                 for f in todo:
-                    t = time.time(); self.pose(s, f / cc.FPS); self.cam.matrix_world = self.lens(self.film.cam(s, f / cc.FPS) if s["mode"] == "dolly" else M); r.resolution_percentage = round(l.get("scale", .4) * 100)
+                    t = time.time(); self.pose(s, f / cc.FPS); self.cam.matrix_world = self.lens(self.film.cam(s, f / cc.FPS) if s["mode"] == "dolly" else M); r.resolution_percentage = round(l.get("scale", .4) * 100 * (1 if s["mode"] != "dolly" or not self.draft else .5))
                     b = l.get("box"); b = [b[0] * r.resolution_x, b[1] * r.resolution_y, b[2] * r.resolution_x, b[3] * r.resolution_y] if b else None
-                    if s["mode"] == "dolly" and s.get("live", True): self.data(d / f"data_{f:05d}.exr")
+                    if s["mode"] == "dolly":
+                        if s.get("live", True): self.data(d / f"data_{f:05d}.exr")
+                        for k, fr in ((-.25, 0), (.25, 2), (0, 1)):                    # the camera moves while the shutter is open
+                            self.cam.matrix_world = self.lens(self.film.cam(s, (f + k) / cc.FPS)); self.cam.keyframe_insert("location", frame=fr); self.cam.keyframe_insert("rotation_euler", frame=fr)
+                        self.scene.frame_set(1); r.resolution_percentage = round(l.get("scale", .4) * 100 * (.5 if self.draft else 1)); r.use_motion_blur = True; r.motion_blur_shutter = 1.9; r.motion_blur_position = "CENTER"
                     self.shoot(d / f"{l['name']}_{f:05d}.exr", l.get("spp", 12), b); print(f"{s['name']} {l['name']} {f} {time.time() - t:.1f} s", flush=True)
-                for n, v in vis.items(): bpy.data.objects[n].visible_camera = v
+                    if s["mode"] == "dolly": self.cam.animation_data_clear(); r.use_motion_blur = False
+                for n, v in vis.items(): bpy.data.objects[n].is_holdout = v
                 r.film_transparent = False; r.image_settings.color_mode = "RGB"
-                if s.get("hide") and mine is None:
-                    for o in self.group(s["hide"]): o.hide_render = False
+                for o in gone: o.hide_render = False
 
     def look(self, t, scale=0.5, spp=24, path=None):
-        s = self.film.shot_at(t); self.scene.render.use_motion_blur = False
+        s = self.film.shot_at(t); gone = self.group(s.get('hide', [])); self.scene.render.use_motion_blur = False
         self.pose(s, t); self.cam.matrix_world = self.lens(self.film.cam(s, t)); self.scene.render.resolution_percentage = int(scale * 100)
-        d = self.film.out / "look"; d.mkdir(exist_ok=True); p = path or d / f"{t:06.2f}.exr"; q = time.time(); self.draft = False; self.shoot(p, spp); print(f"look {t:.2f} {s['name']} {time.time() - q:.1f} s", flush=True); return p
+        d = self.film.out / "look"; d.mkdir(exist_ok=True); p = path or d / f"{t:06.2f}.exr"; q = time.time(); self.draft = False
+        for o in gone: o.hide_render = True
+        self.shoot(p, spp)
+        for o in gone: o.hide_render = False
+        import cv2
+        import cast_dev
+        im = cast_dev.show(cast_dev.read(p)); cv2.imwrite(str(p.with_suffix(".png")), im); print(f"look {t:.2f} {s['name']} {time.time() - q:.1f} s  {p.with_suffix('.png')}", flush=True); return p
 
 
 if __name__ == "__main__":

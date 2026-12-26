@@ -4,8 +4,8 @@ import math
 import os
 import pathlib
 
+import bpy  # first: it brings bmesh and mathutils
 import bmesh
-import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 from PIL import Image, ImageDraw, ImageFont
@@ -90,7 +90,7 @@ class Set:
         if name in bpy.data.materials:
             return bpy.data.materials[name]
         m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links; b = N["Principled BSDF"]
-        co = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1 / size,) * 3; mp.inputs["Rotation"].default_value = (0, 0, turn)
+        co = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1 / size,) * 3; mp.inputs["Rotation"].default_value = (0, 0, turn); mp.inputs["Location"].default_value = (50.3,) * 3   # never cross zero: box mapping shows a seam there
         L.new(co.outputs[coords], mp.inputs[0])
 
         def tx(kind, srgb):
@@ -301,11 +301,11 @@ class Set:
             for q in set(poses) | set(others):
                 o = p.to_blender(p.pose(**{q: 1})); me = o.data; bpy.data.objects.remove(o)
                 z = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", z); self.lib[i, q] = (me, float(z.reshape(-1, 3)[:, 2].min()))
-        last = -1
+        recent = []
         for s, (x, y, z, a) in enumerate(seats):
             i = int(rng.integers(n))
-            while i == last: i = int(rng.integers(n))
-            last = i; q = poses[int(rng.integers(len(poses)))]
+            while i in recent: i = int(rng.integers(n))            # nobody sits near a double
+            recent = (recent + [i])[-min(9, n // 2):]; q = poses[int(rng.integers(len(poses)))]
             me, lo = self.lib[i, q]; o = bpy.data.objects.new(f"fan.{s:03d}", me); self.coll.objects.link(o)
             k = float(rng.uniform(0.94, 1.05)); a2 = a + float(rng.normal(0, 0.12))
             o.scale = (k,) * 3; o.location = (x, y, z - lo * k); o.rotation_euler = (0, 0, a2)
@@ -316,14 +316,23 @@ class Set:
         if o.data != me: o.data = me
         o.location = (fan["at"][0] + dx, fan["at"][1], fan["at"][2] - lo * fan["k"] + dz); o.rotation_euler = (0, 0, fan["a"] + turn)
 
-    def mood(self, t, how, since=0.0):
+    def fan_mix(self, fan, a, b, k):
+        """a fan between two poses, on a mesh of its own"""
+        p = self.team[fan["who"]]; o = fan["o"]; v = p.pose(**{a: 1 - k + 1e-3, b: k + 1e-3})
+        if "own" not in fan: fan["own"] = self.lib[fan["who"], a][0].copy()
+        if o.data != fan["own"]: o.data = fan["own"]
+        p.update(o, v); lo = self.lib[fan["who"], a][1] * (1 - k) + self.lib[fan["who"], b][1] * k; o.location = (*fan["at"][:2], fan["at"][2] - lo * fan["k"])
+
+    def mood(self, t, how, since=0.0, smooth=()):
         """the whole crowd: 'hush' sits and breathes, 'shock' hands to the head one after the other, 'joy' jumps and claps"""
         for f in self.fans:
             u, v = f["u"], f["v"]; lag = 0.05 + 0.45 * u; d = t - since - lag
             if how == "hush" or d < 0:
                 self.fan_pose(f, f["rest"], turn=0.03 * math.sin(t * (0.5 + v) + 9 * u), dx=0.008 * math.sin(t * (0.7 + u) + 7 * v))
+            elif how == "shock" and d < .32 and f["o"].name in smooth:
+                k = d / .32; self.fan_mix(f, f["rest"], "cover" if v < .35 or f.get("sits") else "hands_head", k * k * (3 - 2 * k))
             elif how == "shock":
-                self.fan_pose(f, "cover" if v < 0.35 else "hands_head", turn=0.05 * math.sin(t * 1.3 + 9 * u))
+                self.fan_pose(f, "cover" if v < 0.35 or f.get("sits") else "hands_head", turn=0.05 * math.sin(t * 1.3 + 9 * u))
             else:
                 ph = t * (2.1 + 0.8 * v) + u
                 if v < 0.62:

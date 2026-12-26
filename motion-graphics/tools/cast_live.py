@@ -11,11 +11,11 @@ from scipy.spatial.transform import Rotation
 
 def probe_maps(env):
     """panorama (h, 2h, 3), centre = +y, up = +z -> (sharp mips, cosine light for every normal, light directions with their energy)"""
-    env = np.minimum(env, 60).astype(np.float32); h, w = env.shape[:2]
-    small = cv2.resize(env, (64, 32), interpolation=cv2.INTER_AREA); th = (0.5 - (np.arange(32) + .5) / 32) * math.pi; ph = ((np.arange(64) + .5) / 64 - .5) * 2 * math.pi
+    env = np.minimum(env, 30).astype(np.float32); h, w = env.shape[:2]
+    env = cv2.GaussianBlur(env, (0, 0), w / 1024 * .8); small = cv2.resize(env, (64, 32), interpolation=cv2.INTER_AREA); th = (0.5 - (np.arange(32) + .5) / 32) * math.pi; ph = ((np.arange(64) + .5) / 64 - .5) * 2 * math.pi
     P, T = np.meshgrid(ph, th); D = np.stack([np.sin(P) * np.cos(T), np.cos(P) * np.cos(T), np.sin(T)], -1).reshape(-1, 3); dw = (np.cos(T) * (math.pi / 32) * (2 * math.pi / 64)).ravel()
     E = small.reshape(-1, 3) * dw[:, None]; C = np.maximum(D @ D.T, 0) / math.pi; irr = (C @ E).reshape(32, 64, 3).astype(np.float32)
-    soft = cv2.GaussianBlur(cv2.copyMakeBorder(env, 0, 0, 24, 24, cv2.BORDER_WRAP), (0, 0), w / 1024 * 3.0)[:, 24:-24]
+    soft = cv2.GaussianBlur(cv2.copyMakeBorder(env, 0, 0, 48, 48, cv2.BORDER_WRAP), (0, 0), w / 1024 * 11.0)[:, 48:-48]
     # directions for shadows: 384 of them, chosen by energy, stratified
     m = cv2.resize(env, (128, 64), interpolation=cv2.INTER_AREA); th = (0.5 - (np.arange(64) + .5) / 64) * math.pi; ph = ((np.arange(128) + .5) / 128 - .5) * 2 * math.pi; P, T = np.meshgrid(ph, th)
     D = np.stack([np.sin(P) * np.cos(T), np.cos(P) * np.cos(T), np.sin(T)], -1).reshape(-1, 3); e = (m.mean(-1) * np.cos(T)).ravel(); e = e * (D[:, 2] > -0.05); c = np.cumsum(e) / e.sum(); n = 384; i = np.searchsorted(c, (np.arange(n) + .5) / n).clip(0, len(c) - 1)
@@ -65,7 +65,7 @@ def _cone(ox, oy, oz, dx, dy, dz, C, tmin):
 
 
 @njit(parallel=True, fastmath=True)
-def _trace(x0, y0, w, h, cam, B, F, cx, cy, lens, foc, pos0, pos1, rad, rot0, rot1, tex, which, cones0, cones1, ctex, env, soft, irr, dep, n, seed, gloss, dark, cloth_z, live_lo):
+def _trace(x0, y0, w, h, cam, B, F, cx, cy, lens, foc, pos0, pos1, rad, rot0, rot1, tex, which, cones0, cones1, ctex, env, soft, irr, dep, n, seed, gloss, dark, cloth_z, slack):
     """-> premultiplied rgb, alpha"""
     out = np.zeros((h, w, 4), np.float32); m = len(rad); nc = len(cones0)
     for j in prange(h):
@@ -73,8 +73,8 @@ def _trace(x0, y0, w, h, cam, B, F, cx, cy, lens, foc, pos0, pos1, rad, rot0, ro
             R = G = Bl = A = 0.0; D = dep[y0 + j, x0 + i]
             for s in range(n):
                 # low discrepancy, one pattern for all pixels turned by a fixed hash: no crawl
-                hsh = (((x0 + i) * 73856093) ^ ((y0 + j) * 19349663)) & 1023
-                tt = ((s + .5) / n + hsh * .6180339 / 7) % 1.0; a1 = (s * .7548776 + hsh * .317) % 1.0; a2 = (s * .5698402 + hsh * .731) % 1.0; a3 = (s * .8191725 + hsh * .137) % 1.0; a4 = (s * .6710436 + hsh * .911) % 1.0
+                hsh = (52.9829189 * ((.06711056 * (x0 + i) + .00583715 * (y0 + j)) % 1.0)) % 1.0      # evenly spread over neighbours: reads as smooth, not as sand
+                tt = ((s + hsh) / n) % 1.0; a1 = (s * .7548776 + hsh) % 1.0; a2 = (s * .5698402 + hsh * 1.7) % 1.0; a3 = (s * .8191725 + hsh * 2.3) % 1.0; a4 = (s * .6710436 + hsh * 3.1) % 1.0
                 qx, qy = (x0 + i + a1 - cx) / F, -(y0 + j + a2 - cy) / F
                 lr = lens * math.sqrt(a3); la = 6.2831853 * a4; lx, ly = lr * math.cos(la), lr * math.sin(la)
                 vx, vy, vz = qx * foc - lx, qy * foc - ly, -foc; L = 1 / math.sqrt(vx * vx + vy * vy + vz * vz); vx *= L; vy *= L; vz *= L
@@ -94,7 +94,7 @@ def _trace(x0, y0, w, h, cam, B, F, cx, cy, lens, foc, pos0, pos1, rad, rot0, ro
                     if t < best: best = t; hit = 1000 + k; ss = sa
                 if hit < 0: continue
                 zc = best * (-vz)
-                if zc > D + .004: continue                  # something of the set stands in front
+                if zc > D + slack: continue                  # something of the set stands in front
                 hx, hy, hz = ox + dx * best, oy + dy * best, oz + dz * best
                 if hit < 1000:
                     cxk, cyk, czk = (pos0[hit, q_] * (1 - tt) + pos1[hit, q_] * tt for q_ in range(3)) if False else (pos0[hit, 0] * (1 - tt) + pos1[hit, 0] * tt, pos0[hit, 1] * (1 - tt) + pos1[hit, 1] * tt, pos0[hit, 2] * (1 - tt) + pos1[hit, 2] * tt)
@@ -105,7 +105,7 @@ def _trace(x0, y0, w, h, cam, B, F, cx, cy, lens, foc, pos0, pos1, rad, rot0, ro
                     uz = (M0[0, 2] * nx + M0[1, 2] * ny + M0[2, 2] * nz) * (1 - tt) + (M1[0, 2] * nx + M1[1, 2] * ny + M1[2, 2] * nz) * tt
                     l_ = math.sqrt(ux * ux + uy * uy + uz * uz) + 1e-9
                     r, g, bl = _tex(tex[which[hit]], math.atan2(uy, ux) / 6.2831853 + .5, .5 - math.asin(min(1.0, max(-1.0, uz / l_))) / 3.14159265, True); f0 = gloss; hgt = czk - rad[hit] - cloth_z
-                    ao = 1 - .80 * max(0.0, -nz) ** 1.5 * math.exp(-max(0.0, hgt) / .02); dk = dark[hit]
+                    ao = 1 - .58 * max(0.0, -nz) ** 1.5 * math.exp(-max(0.0, hgt) / .02); dk = dark[hit]
                 else:
                     k = hit - 1000
                     for q_ in range(9): C[q_] = cones0[k, q_] * (1 - tt) + cones1[k, q_] * tt
@@ -118,7 +118,9 @@ def _trace(x0, y0, w, h, cam, B, F, cx, cy, lens, foc, pos0, pos1, rad, rot0, ro
                 ir, ig, ib = _env(irr, nx, ny, nz); c = -(dx * nx + dy * ny + dz * nz); c = min(1.0, max(0.0, c)); fr = f0 + (1 - f0) * (1 - c) ** 5 * .75 if f0 > 0 else 0.0
                 r *= ir * ao * (1 - fr) * dk; g *= ig * ao * (1 - fr) * dk; bl *= ib * ao * (1 - fr) * dk
                 if fr > 0:
-                    rx, ry, rz = dx + 2 * c * nx, dy + 2 * c * ny, dz + 2 * c * nz; er, eg, eb = _env(env if hit < 1000 else soft, rx, ry, rz)
+                    rx, ry, rz = dx + 2 * c * nx, dy + 2 * c * ny, dz + 2 * c * nz; er, eg, eb = _env(soft, rx, ry, rz)
+                    if hit < 1000 and c > .25:             # towards the rim a whole hall is squeezed into a few pixels: only the soft picture there
+                        w_ = min(1.0, (c - .25) * 3); e0, e1, e2 = _env(env, rx, ry, rz); er += (e0 - er) * w_; eg += (e1 - eg) * w_; eb += (e2 - eb) * w_
                     # neighbours in the reflection
                     for k in range(m):
                         if k == hit: continue
@@ -180,7 +182,7 @@ class Live:
     def __init__(self, textures, cues):
         self.tex = {k: mips(v.astype(np.float32)) for k, v in textures.items()}; self.cues = {k: (v[0].astype(np.float32), *v[1:]) for k, v in cues.items()}
 
-    def frame(self, img, cam, t0, t1, probe, P, N, depth, samples=20, reach=9.0, gloss=0.045):
+    def frame(self, img, cam, t0, t1, probe, P, N, depth, samples=20, reach=9.0, gloss=0.045, slack=0.004):
         """img linear plate (changed in place). t0, t1: lists of objects at shutter open and close:
         {"ball": texture, "at": xyz, "q": rotation (xyzw), "r": radius, "dark": 1} or {"cue": name, "at": tip, "dir": towards the butt}"""
         env, soft, irr, dirs, col = probe; h, w = img.shape[:2]
@@ -201,6 +203,13 @@ class Live:
             f = 2 if (x1 - x0) * (y1 - y0) > 200000 else 1
             Ps, Ns = P[y0:y1:f, x0:x1:f].astype(np.float64), N[y0:y1:f, x0:x1:f].astype(np.float64); sh = _shadow(Ps, Ns, Ps.shape[1], Ps.shape[0], mid, rad, km, dirs.astype(np.float64), col.astype(np.float64), reach)
             if f > 1: sh = cv2.resize(sh, (x1 - x0, y1 - y0), interpolation=cv2.INTER_LINEAR)
+            m = np.ones(sh.shape[:2], np.float32); e = max(8, min(sh.shape[:2]) // 8)       # the darkening ends softly where we stop looking for it
+            for ax, a0, a1, end in ((0, y0, y1, h), (1, x0, x1, w)):
+                k = np.arange(sh.shape[ax], dtype=np.float32); q = np.ones_like(k)
+                if a0 > 0: q = np.minimum(q, k / e)
+                if a1 < end: q = np.minimum(q, (len(k) - 1 - k) / e)
+                q = q.clip(0, 1); q = q * q * (3 - 2 * q); m *= q[:, None] if ax == 0 else q[None]
+            sh = 1 - (1 - sh) * m[..., None]
             coc = getattr(cam, "lens", 0) * cam.F * abs(1 / max(.03, cam.px(mid[0])[0, 2] if len(mid) else cam.focus) - 1 / cam.focus)
             if coc > 1.2: sh = cv2.GaussianBlur(sh, (0, 0), min(coc * .5, 40))
             img[y0:y1, x0:x1] *= sh
@@ -212,8 +221,10 @@ class Live:
         if len(d): bl = float(np.max(lens * cam.F * np.abs(1 / d[:, 2] - 1 / cam.focus))); 
         x0, y0, x1, y1 = _bounds(cam, pts, w, h, 3 + min(bl, 160))
         if x1 <= x0 or y1 <= y0: return img
-        n = samples if bl < 6 else min(64, int(samples * (1 + bl / 14)))
-        o = _trace(x0, y0, x1 - x0, y1 - y0, cam.at.astype(float), cam.B.astype(float), float(cam.F), cam.w / 2, cam.h / 2, lens, float(cam.focus), p0, p1, rad, m0, m1, T, np.arange(len(T)), k0, k1, CT, env, soft, irr, depth.astype(np.float32), n, 0, gloss, dark, 0.0, 0)
+        mv = max([float(np.linalg.norm(cam.px(b)[0, :2] - cam.px(a)[0, :2])) for a, b in zip(p0, p1)] + [0]); n = min(160, int(samples * (1 + max(0, bl - 5) / 12 + max(0, mv - 6) / 12)))
+        o = _trace(x0, y0, x1 - x0, y1 - y0, cam.at.astype(float), cam.B.astype(float), float(cam.F), cam.w / 2, cam.h / 2, lens, float(cam.focus), p0, p1, rad, m0, m1, T, np.arange(len(T)), k0, k1, CT, env, soft, irr, depth.astype(np.float32), n, 0, gloss, dark, 0.0, slack)
+        d = cam.px(np.concatenate([p0, p1]))[:, 2] if len(p0) else np.array([cam.focus]); bb = float(np.max(lens * cam.F * np.abs(1 / np.maximum(d, .02) - 1 / cam.focus)))
+        if len(p0) == 1 and (mv > 10 or bb > 10): o = cv2.GaussianBlur(o, (0, 0), min(4.0, max(mv / 16, bb / 16)))      # the fine sand of few samples in a wide blur
         s = img[y0:y1, x0:x1]; s *= 1 - o[..., 3:]; s += o[..., :3]; return img
 
 
