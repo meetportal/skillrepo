@@ -1,0 +1,18 @@
+{"seconds": 29.0, "cuts": [
+ {"src": "127-english-fight-game", "from": 0.0, "to": 0.88, "at": 0.12},
+ {"src": "127-english-fight-game", "from": 1.32, "to": 3.56, "at": 1.22},
+ {"src": "127-english-fight-game", "from": 4.12, "to": 5.90, "at": 3.68, "text": "You open with the big move."},
+ {"src": "127-english-fight-game", "from": 6.32, "to": 7.40, "at": 5.62},
+ {"src": "127-english-fight-game", "from": 7.73, "to": 8.84, "at": 6.88, "text": "In one day."},
+ {"src": "127-english-fight-game", "from": 9.44, "to": 10.06, "at": 8.30},
+ {"src": "127-english-fight-game", "from": 16.30, "to": 18.46, "at": 9.45},
+ {"src": "127-english-fight-game", "from": 19.15, "to": 21.10, "at": 12.10},
+ {"src": "127-english-fight-game", "from": 21.89, "to": 22.80, "at": 14.62},
+ {"src": "150-english-escape-room", "from": 18.45, "to": 20.75, "at": 15.80},
+ {"src": "127-english-fight-game", "from": 28.78, "to": 29.84, "at": 18.28},
+ {"src": "127-english-fight-game", "from": 30.17, "to": 30.96, "at": 19.55},
+ {"src": "127-english-fight-game", "from": 32.81, "to": 34.62, "at": 20.75},
+ {"src": "127-english-fight-game", "from": 35.31, "to": 36.12, "at": 23.02},
+ {"src": "127-english-fight-game", "from": 40.92, "to": 43.46, "at": 24.36},
+ {"src": "71-english-gps-reroute", "from": 38.68, "to": 40.40, "at": 26.96}
+]}
