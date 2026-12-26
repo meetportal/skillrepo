@@ -68,6 +68,7 @@ class Run(Key):
             k[:, -n:] *= r[::-1]
         if y + h < base.h:
             k[-n:] *= r[::-1, None]
+        self.match(out, g, x, y, w, h)
         out[y:y + h, x:x + w] += (g - out[y:y + h, x:x + w]) * k[..., None]
         a = self.M[y:y + h, x:x + w].astype(np.float32)
         self.M[y:y + h, x:x + w] = (a + (m - a) * k).astype(np.uint8)
@@ -75,6 +76,39 @@ class Run(Key):
         t = self.Z[y // 2:y // 2 + d.shape[0], x // 2:x // 2 + d.shape[1]]
         t[:] = d[: t.shape[0], : t.shape[1]]
         self.done = out
+
+    @staticmethod
+    def match(out, g, x, y, w, h):
+        """a door that opens changes the light of the whole room a little, also outside the traced patch: along the patch's border the
+        background is measured against the patch and follows it softly, so no edge can be seen"""
+        q = 8
+        H2, W2 = out.shape[0] // q, out.shape[1] // q
+        x0, y0, x1, y1 = math.ceil(x / q), math.ceil(y / q), (x + w) // q, (y + h) // q
+        if x1 - x0 < 8 or y1 - y0 < 8 or (x == 0 and y == 0 and x1 >= W2 and y1 >= H2):
+            return
+        lo = cv2.GaussianBlur(cv2.resize(out[: H2 * q, : W2 * q], (W2, H2), interpolation=cv2.INTER_AREA), (0, 0), 1.2)
+        new = lo.copy()
+        yy, xx = y0 * q - y, x0 * q - x
+        pg = cv2.resize(g[yy: yy + (y1 - y0) * q, xx: xx + (x1 - x0) * q], (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA)
+        new[y0:y1, x0:x1] = cv2.GaussianBlur(pg, (0, 0), 1.2)
+        ring = np.zeros((H2, W2), np.float32)
+        n = 3
+        if x0 > 1:
+            ring[y0:y1, x0 + 1:x0 + 1 + n] = 1
+        if x1 < W2 - 1:
+            ring[y0:y1, x1 - 1 - n:x1 - 1] = 1
+        if y0 > 1:
+            ring[y0 + 1:y0 + 1 + n, x0:x1] = 1
+        if y1 < H2 - 1:
+            ring[y1 - 1 - n:y1 - 1, x0:x1] = 1
+        if ring.sum() < 4:
+            return
+        r = np.clip(np.log((new + 0.004) / (lo + 0.004)), -0.7, 0.7) * ring[..., None]
+        d = cv2.distanceTransform((1 - ring).astype(np.uint8), cv2.DIST_L2, 5)
+        big = lambda a, k: cv2.GaussianBlur(a, (0, 0), k, borderType=cv2.BORDER_CONSTANT)  # noqa: E731
+        num, den = big(r, 5) + 0.02 * big(r, 22), big(ring, 5) + 0.02 * big(ring, 22)
+        gain = np.exp(num / np.maximum(den, 1e-6)[..., None] * np.exp(-d / 45)[..., None])
+        out *= cv2.resize(gain.astype(np.float32), (out.shape[1], out.shape[0]), interpolation=cv2.INTER_LINEAR)
 
     def mix(self, L):
         return self.done

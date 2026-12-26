@@ -9,7 +9,7 @@
 #   tools/chat.sh plates <id> [view,view] [quality]   Blender plates: draft, good (default), best
 #   tools/chat.sh sheet <id> <frames>            stills side by side, from the best plates there are
 #   tools/chat.sh stills <id> <frames>           full size stills, for example 0,30,45-60
-#   tools/chat.sh film <id>                      develop all frames on all cores
+#   tools/chat.sh film <id> [part,part]          develop all frames on all cores; or only some of the 20 parts again
 #   tools/chat.sh finish <id> <file name>        sound, normal copy, small copy, reports
 # Only one heavy step runs at a time; a stopped step goes on where it was.
 set -euo pipefail
@@ -42,9 +42,8 @@ sheet) "$PY" tools/chat_film.py "$id" --frames "$3" --sheet "out/chat/$id/sheet.
 stills) "$PY" tools/chat_film.py "$id" --frames "$3" 2>&1 | quiet; echo "out/chat/$id/stills" ;;
 film)
   exec 9>"$LOCK"; flock 9
-  rm -rf "out/chat/$id/parts"
-  N=$((CORES * 5))
-  seq 0 $((N - 1)) | xargs -P "$CORES" -I{} "$PY" tools/chat_film.py "$id" --part "{}/$N" 2>&1 | quiet
+  N=20
+  if [ -n "${3:-}" ]; then echo "$3" | tr ',' '\n'; else rm -rf "out/chat/$id/parts"; seq 0 $((N - 1)); fi | xargs -P "$CORES" -I{} "$PY" tools/chat_film.py "$id" --part "{}/$N" 2>&1 | quiet
   for ((k = 0; k < N; k++)); do echo "file '$k.mp4'"; done > "out/chat/$id/parts/list.txt"
   ffmpeg -y -v error -f concat -i "out/chat/$id/parts/list.txt" -c copy "out/chat/$id/raw.mp4"
   echo "out/chat/$id/raw.mp4" ;;

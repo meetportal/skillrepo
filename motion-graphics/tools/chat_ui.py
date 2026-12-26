@@ -245,7 +245,7 @@ def state(spec, chat, t):
         if "until" in e:
             gone = cc.smooth((t - cc.when(spec, e["until"])) / 0.18)
         items.append({"e": e, "i": i, "k": k, "x": min(1, x), "a": a, "gone": gone, **measure(e, me)})
-    floor = UH - comp - 14
+    floor = UH - comp - 14 - sum(34 * cc.smooth((t - cc.when(spec, e["at"])) / 0.25) for e in ev if e.get("kind") == "read" and "y" not in e and cc.when(spec, e["at"]) <= t)
     y = floor
     for m in reversed(items):
         grow = spring(m["x"]) if m["k"] != "typing" else cc.smooth(m["x"])
