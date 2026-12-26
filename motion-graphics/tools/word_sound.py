@@ -81,7 +81,7 @@ def events(F):
                     if m == "yes":
                         E += [(q, "yes", -23, pan, 2 ** ([0, 2, 4, 7, 12][min(score, 4)] / 12)), (q + 0.08, "bolt", -19, pan, 1)]; score += 1
                     elif m in ("no", "near"):
-                        E.append((q, m, -15 if m == "no" else -22, pan, 1))
+                        E.append((q, m, -18 if m == "no" else -23, pan, 1))
                 if g["leave"] and g["leave"][c] is not None and g["leave"][c] < end:
                     E.append((g["leave"][c], "trap", -23, pan, 1 + 0.05 * c))
         for t, v, x in getattr(b, "hits", []):
