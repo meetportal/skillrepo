@@ -182,7 +182,7 @@ def main():
         if a.sheet:
             im.append(m)
         else:
-            tmp = p.with_suffix(".tmp." + a.ext); cv2.imwrite(str(tmp), m[..., ::-1], [cv2.IMWRITE_PNG_COMPRESSION, 1]); tmp.rename(p)
+            tmp = p.with_suffix(".tmp." + a.ext); cv2.imwrite(str(tmp), m[..., ::-1], [cv2.IMWRITE_PNG_COMPRESSION, 1] if a.ext == "png" else [cv2.IMWRITE_JPEG_QUALITY, 92]); tmp.rename(p)
     out = pathlib.Path(a.out) if a.out else OUT / a.id / "frames"; out.mkdir(parents=True, exist_ok=True); fr = frames_of(a.frames, F.n) if a.frames else list(range(F.n))
     print(f"set ready in {time.time() - t0:.1f} s, {F.tr.tris} triangles, {len(fr)} frames, {size[0]}x{size[1]}, {spp} samples", flush=True); im = []; t0 = time.time(); k = 0
     for f in fr:

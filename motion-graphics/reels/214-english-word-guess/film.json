@@ -258,10 +258,12 @@
     "inbox": 0.12,
     "inboxl": 0.12,
     "inboxr": 0.12,
-    "fill": 0.12,
-    "rim": 0.15
+    "fill": 0.05,
+    "rim": 0.05,
+    "doorsl": 0,
+    "doorsr": 0
    },
-   "secs": 0.3
+   "secs": 0.12
   },
   {
    "at": {
@@ -278,7 +280,9 @@
     "inboxr": 1,
     "house": 0.8,
     "fill": 0.9,
-    "rim": 0.6
+    "rim": 0.6,
+    "doorsl": 0.8,
+    "doorsr": 0.8
    },
    "secs": 0.02
   },

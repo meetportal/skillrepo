@@ -167,7 +167,7 @@ def build(S):
     S.light("rim", (2.2, -0.9, 2.3), (0.1, 0.05, 1.4), (0.35, 0.9), 34, cool)
     S.light("fill", (0.9, -3.2, 1.6), (0, 0, 1.4), (1.6, 1.8), 26, (0.7, 0.82, 1.0), seen=0.35)
     S.light("house", (0, -2.2, 3.6), (0, -0.6, 0), (3.2, 0.5), 130, warm)
-    S.light("letter", (-1.35, -1.72, 1.55), (-0.07, -0.95, 1.18), (0.4, 0.4), 22, (1.0, 0.84, 0.62), cone=0.75, seen=0)
+    S.light("letter", (-1.35, -1.72, 1.55), (-0.07, -0.95, 1.18), (0.4, 0.4), 38, (1.0, 0.84, 0.62), cone=0.75, seen=0)
     S.light("well", (0, 0.12, 1.30), (0, 0.12, 0.3), (0.8, 0.2), 12, (1.0, 0.72, 0.45), seen=0, cone=0.8, haze=True)
     S.light("alarm", (0.0, 0.05, 0.66), (0, -0.05, 0.3), (0.7, 0.12), 26, (1.0, 0.05, 0.02), seen=0)
     S.light("slot", (0, FX - 0.13, 1.712), (0, 0.02, 1.46), (0.86, 0.03), 8, (1.0, 0.86, 0.66), seen=0, cone=0.3)
@@ -267,7 +267,7 @@ def act(A, t):
             op = m["human"] + 0.30 + 0.36 * pace
         elif r.random() < 0.55:
             op = m["reply"] + 0.02 + 0.20 * abs(d - 0.7) + 0.12 * r.random()
-        A.put("cellframe", T(x, y, z)); A.put("cell", T(x, y, z), glow=np.array((1.0, 0.50, 0.15)) * (0.003 + 0.62 * k * fl * warmth))
+        A.put("cellframe", T(x, y, z)); A.put("cell", T(x, y, z), glow=np.array((1.0, 0.50, 0.15)) * (0.003 + (3.0 if t < m["take"] + 0.02 else 0.62) * k * fl * warmth))
         if own < 0:
             A.put("letter", T(x + 0.03 * (r.random() - 0.5), y + 0.15, z - 0.03) @ R("y", 12 * (r.random() - 0.5)) @ R("x", 78 + 6 * r.random()), off=(r.random(), 0, 0))
 
