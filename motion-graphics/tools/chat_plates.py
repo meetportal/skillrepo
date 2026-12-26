@@ -23,7 +23,7 @@ import pyoidn  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 
 Q = {"look": (10, 0.4), "draft": (18, 0.5), "good": (14, 1.0), "best": (40, 1.0)}
-RUN = {"look": 4, "draft": 5, "good": 6, "best": 16}
+RUN = {"look": 4, "draft": 5, "good": 3, "best": 10}
 OVER = 1.08                          # plates are a little wider than the film, so a living hand never shows an edge
 
 
@@ -211,7 +211,7 @@ class Stage:
         A, B, C = self.boxes(t), self.boxes(t0), self.boxes(t + 0.5 / cc.FPS)
         P = []
         L = cc.light_at(self.spec, t)
-        lamps = [np.array(o.location) for o in bpy.data.objects if o.type == "LIGHT" and not o.parent and o.data.energy * float(np.max(L.get(o.lightgroup, 1))) > 8]
+        lamps = [np.array(o.location) for o in bpy.data.objects if o.type == "LIGHT" and not o.parent and o.data.energy * float(np.max(L.get(o.lightgroup, 1))) > 8 and not (o.data.type == "AREA" and o.data.size > 0.4)]
         for n in set(A) | set(B):
             if n in A and n in B and A[n][1:] == B[n][1:] == C.get(n, A[n])[1:]:
                 continue
@@ -222,11 +222,13 @@ class Stage:
                         continue
                     P.append(q)
                     for l in lamps:
+                        if q[:, 2].min() > 0.05:         # high above the table a shadow is only a breath
+                            continue
                         if l[2] > q[:, 2].max() + 0.02:
                             k = np.clip(q[:, 2:] / (l[2] - q[:, 2:]), 0, 1.0)
                             s = q + (q - l) * k
                             d = np.linalg.norm(s[:, :2] - q[:, :2], axis=1, keepdims=True)
-                            P.append(np.where(d > 0.10, q + (s - q) * 0.10 / np.maximum(d, 1e-6), s))
+                            P.append(np.where(d > 0.06, q + (s - q) * 0.06 / np.maximum(d, 1e-6), s))
         if not P:
             return None
         P = np.concatenate(P)
@@ -355,6 +357,10 @@ def main():
                 reg = st.region(cam, t, base_time(sh, v))
                 if reg is None:
                     reg = (0.5, 0.5, 0.502, 0.502)
+            now = lights(s, v["room"], t) if run else {}
+            for o in bpy.data.objects:           # lamps that are off must not take samples from those that are on
+                if o.type == "LIGHT":
+                    o.hide_render = run and float(np.max(now.get(o.lightgroup, 1))) < 0.01
             z = None if run else st.depth(cam, scale / 2, OVER)
             set_camera(cam, scale, OVER)
             ms = st.sc.world.mist_settings
@@ -366,7 +372,7 @@ def main():
                 x1, y1 = min(max(x1, x0 + 16), rw), min(max(y1, y0 + 16), rh)
                 b = st.sc.render
                 b.border_min_x, b.border_max_x, b.border_min_y, b.border_max_y = (x0 + 0.01) / rw, (x1 + 0.01) / rw, (rh - y1 + 0.01) / rh, (rh - y0 + 0.01) / rh
-            r = shoot(max(4, int(RUN[a.quality] * k)) if run else max(4, int(spp * k * (0.6 if tag[0] == "k" and "path" in v else 1))), mix=lights(s, v["room"], t) if run else None)
+            r = shoot(max(2, int(round(RUN[a.quality] * k))) if run else max(4, int(spp * k * (0.6 if tag[0] == "k" and "path" in v else 1))), mix=lights(s, v["room"], t) if run else None)
             box = [0, 0]
             if run:
                 z = r["Z"][::2, ::2] * 8.0

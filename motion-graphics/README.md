@@ -8,7 +8,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-ui-cards/SKILL.md` | skill 2: animated UI cards explainer reels |
 | `skills/motion-glass-words/SKILL.md` | skill 3: dark glass 3D objects under huge refracted words |
 | `skills/motion-glass-ui/SKILL.md` | skill 4: light frosted product film with a cursor and glossy 3D icons |
-| `skills/motion-chat-story/SKILL.md` | skill 5: a phone in a dark bokeh room where a text thread plays out |
+| `skills/motion-chat-story/SKILL.md` | skill 5: a chat filmed as a drama (`tools/chat*`, Blender plates plus a developer step): real phones in lit rooms, the lens over the glass, messages that leave the phone as slabs and paper envelopes |
 | `skills/motion-blueprint/SKILL.md` | skill 6: an engineering drawing drafted line by line on a blue sheet |
 | `skills/motion-paper-zine/SKILL.md` | skill 7: one tall cut-paper zine spread the camera travels down in stepped moves, torn scraps and ransom headlines |
 | `skills/motion-globe-arcs/SKILL.md` | skill 8: a dot-matrix night globe with glowing great-circle arcs |
@@ -211,6 +211,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `162-english-shadow-puppets` | the tale of the cold email: a backlit puppet theatre with velvet curtains where an envelope hero and five hundred brothers march from the castle gate of the main domain until the inbox gatekeeper slams it on the invoices too, then in act two cottages on separate domains send a few messengers a day and a reply comes back | Brian |
 | `163-hinglish-terminal` | raat ke do baje: a developer's night desk where one send from the main domain floods the terminal with bounce, spam and rate limit errors and blocks the invoice, then a new plan adds separate domains, DNS records, warm-up and limits, and the morning brings a single reply | Yashraj |
 | `164-hinglish-clay-stopmotion` | Pip ki kahani: in a claymation town, Pip the envelope and five hundred brothers leave from the main domain and end up in the spam bin with the invoice, then small cottages on separate domains send a few friends a day and Pip comes back with a reply | Guddu |
+| `202-english-chat-story` | the job: a crew plans in a group chat, the plan climbs out of the phone and becomes a small vault guarded by the spam filter; everyone at the front door means alarm, new sending domains go in one at a time, the main domain stays belted in the car, and at dawn the answer arrives | Jade |
 
 ## Reels
 

@@ -25,5 +25,10 @@ FONTS AND ICONS
 - Playfair Display and UnifrakturMaguntia, SIL Open Font License 1.1 (studio/public/fonts/news-*, newsprint skill)
 - Lucide mail and other icons, ISC (studio/public/logos/ISC-Lucide.txt)
 
+CHAT-STORY ENGINE (tools/chat*, fetched by tools/chat_setup.py, not stored here)
+- Surfaces and objects from Poly Haven, https://polyhaven.com, CC0 1.0
+- Blender as the python module bpy (GPL), Rapier physics (Apache 2.0), Skia (BSD), Open Image Denoise (Apache 2.0)
+- All sounds are synthesised by tools/chat_sound.py
+
 ATTRIBUTION REQUIRED IN THE POST DESCRIPTION
 - none
