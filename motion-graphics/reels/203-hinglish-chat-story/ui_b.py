@@ -400,6 +400,7 @@ def brand(t):
         bubble(p, M, 800, W - 2 * M - 10, 640, ORANGE, False, k)
         p.big("MAILINFRA", M + 48, 900, W - 2 * M - 106, 440, "#FFF9F0")
         p.c.restore()
+    composer(p, T, caret=(t * 1.8) % 1 < .55)
     return p.done()
 
 

@@ -214,8 +214,8 @@ def tone(x, look):
     return np.clip(np.where(y < .0031308, y * 12.92, 1.055 * np.maximum(y, 1e-9) ** (1 / 2.4) - .055), 0, 1)
 
 
-LOOK = {"dawn": {"power": 1.22, "slope": (.99, 1.0, 1.03), "sat": 1.30}, "gold": {"power": 1.20, "slope": (1.03, 1.0, .95), "sat": 1.30},
-        "office": {"power": 1.20, "slope": (1.02, 1.01, .98), "sat": 1.28}, "flat": {"power": 1.20, "slope": (1.02, 1.01, .98), "sat": 1.28}}
+LOOK = {"dawn": {"power": 1.32, "slope": (1.08, 1.09, 1.12), "sat": 1.30}, "gold": {"power": 1.34, "slope": (1.11, 1.08, 1.03), "sat": 1.28},
+        "office": {"power": 1.42, "slope": (1.13, 1.115, 1.09), "sat": 1.26}, "flat": {"power": 1.42, "slope": (1.13, 1.115, 1.09), "sat": 1.26}}
 
 
 def wobble(t, k):
@@ -312,7 +312,11 @@ def frame(i):
         if room == "office" and n != "hero":                                   # the phone in front hides them
             hold = np.zeros_like(img)
             draw_panel(hold, cam, lambda tt, n=n: B.poses(room, tt)[n], t, ui, PANEL[room] * lit, W, H, False)
-            q, d = B.project(cam, S.corners(ps["hero"], 1.0))
+            a = np.linspace(0, 2 * np.pi, 64, endpoint=False)
+            sx, sy = np.sign(np.cos(a)), np.sign(np.sin(a))
+            ring = np.stack([sx * (B.PW / 2 - .0105) + .0105 * np.cos(a), sy * (B.PH / 2 - .0105) + .0105 * np.sin(a)], 1)
+            c0, R0 = ps["hero"]
+            q, d = B.project(cam, np.concatenate([c0 + np.c_[ring, np.full(64, z)] @ R0.T for z in (-B.PT / 2, B.PT / 2)]))
             hull = cv2.convexHull((q * W / W0).astype(np.float32)).astype(np.int32)
             cover = np.zeros((H, W), np.float32)
             cv2.fillConvexPoly(cover, hull, 1.0, cv2.LINE_AA)

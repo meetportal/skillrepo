@@ -3,7 +3,7 @@ import numpy as np
 
 import plan_b as B
 
-STEP = 3                                     # on the dolly every third frame is traced, the ones between are re-projected
+STEP = 1                                     # every frame of the dolly is traced: moving pictures by depth (3) leaves ghosts round the phones
 SUNNY = {v: "" for v in ("main", "ticks", "brand", "offer", "end")}
 LEAVES = 3                                   # leaf shadow pictures per sunny view
 
