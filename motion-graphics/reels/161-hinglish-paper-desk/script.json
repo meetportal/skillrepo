@@ -1,0 +1,66 @@
+{
+  "title": "Sam ka desk",
+  "language": "hinglish",
+  "voice_id": "3gsg3cxXyFLcGIfNbM6C",
+  "voice_name": "Raju",
+  "model_id": "eleven_v4",
+  "voice_settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.75
+  },
+  "takes": 3,
+  "lines": [
+    {
+      "text": "Yeh hai Sam ka desk. Chai, laptop, aur ek badi planning.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Aaj se cold email shuru. Poori list, ek saath.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Aur bhejega kahan se? Company ke main=मेन domain se.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Send dabaya... aur desk pe toofan.",
+      "gap_after": 0.55
+    },
+    {
+      "text": "Bounce. Spam. Aur client ka call: invoice kahan hai?",
+      "gap_after": 0.6
+    },
+    {
+      "text": "Ruko. Desk saaf karo. Plan dobara banao.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Cold email ke liye alag domains. Teen chhote laptop.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Har ek pehle warm-up karega. Roz thoda thoda.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Limit set. Koi jaldbaazi nahi.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Main=मेन domain? Sirf invoices aur kaam ki baat.",
+      "gap_after": 0.55
+    },
+    {
+      "text": "Do hafte baad... desk pe sirf replies.",
+      "gap_after": 0.55
+    },
+    {
+      "text": "Yeh setup Mailinfra=Mail_Infra karta hai.",
+      "gap_after": 0.3
+    },
+    {
+      "text": "Free mein start karo. Paise tab, jab kaam kare.",
+      "gap_after": 0.0
+    }
+  ]
+}

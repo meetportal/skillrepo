@@ -85,3 +85,34 @@ The reel file adds its own screens (problem, fix checklist, email draft) and the
 - Props drawn before the laptop disappear under it; place them in the free corners listed under Layout.
 - Long bin labels below the bin get hidden by the right arm; the kit puts the label above.
 - A dip of the screen at each change is enough; a full white flash reads as a glitch.
+
+## Premium kit
+
+`studio/src/v4/kits/papercraft-desk-pro.tsx` is the premium version of this style, built on `kits/premium.tsx`. The flat coloured desk becomes a handmade paper-craft set shot top-down and close: a kraft paper desk mat with visible fibres, and every prop cut from layered cardstock with its own fibre texture, a light cut edge and soft drop shadows that grow when a piece lifts. Everything moves like stop-motion cutouts: positions are sampled on twos (`twos`), held pieces boil slightly every four frames (`boil`), entrances are snappy springs (`hop`). The laptop screen is a printed card that swaps by sliding out while the next card drops in. Everything is 2D: no CSS 3D; flips are `scaleY` squashes with a face swap, depth is draw order and shadow size. The camera stays top-down and moves in gentle pans and push-ins; the desk always fills the frame. Use it instead of the flat desk for new paper desk reels; build to `motion-build`.
+
+Textures are generated once with `python3 tools/paper_textures.py studio/public/papercraft-desk` (`kraft.jpg` for the mat, `fibre.png`, a tileable fibre multiplied into every card). Both are mounted by `Preload`, so the renderer waits for them.
+
+Example reel: `reels/161-hinglish-paper-desk/` (composition `SamKaDesk`, code in `studio/src/v4/reel161`: `index.tsx` holds the desk layout, screen cards, camera keys and the sweep, `timing.ts` the word frames, `sound.ts` the cues and shots). A big sticky on the laptop reads "Cold email: Poori list. Ek saath." and a red marker underlines and circles it while an envelope pile grows on the keyboard. The sticky peels away to show the screen card, where `sam@willowrig.co` is typed into From and marked. A paper hand presses Send, forty envelopes burst off the laptop, BOUNCE and SPAM stamps flap down and the paper phone rocks with a client call card, "Invoice kahan hai?". A flat paper hand sweeps the mess off the desk, a new sticky is written ("Naya plan"), and three small laptops slide in with the sending domains on their screens, each with a warm-up thermometer that fills a step per day and a Limit dial that snaps into the green. The camera pushes in so the three rows fill the frame. The big laptop rises over them with a "sirf invoices" sticker, then drops off the desk as a tear-off calendar flips to "Do hafte baad". Three big reply cards stack and a large centred hero reply lands on top; the pile slides away before the Mailinfra checklist card is clipped on alone, and a layered paper banner unrolls with the call to action.
+
+| Component | Props | For |
+|---|---|---|
+| `Desk`, `DeskLight` | `left`, `top`, `width`, `height` | kraft mat clipped to the area the camera can reach (default world -150 to 1310 by -260 to 2400) and the top-left key light; widen it only if a camera key shows past the edge |
+| `Card` | `x`, `y`, `w`, `h`, `id`, `f`, `color`, `radius`, `rot`, `depth`, `amp`, `clip`, `sx`, `sy`, `origin`, `print` | the cardstock piece everything is made of; `depth` sets the shadow, `clip` takes a CSS polygon, `print` adds fibre over the printed text |
+| `PaperLaptop` | `x`, `y`, `w`, `id`, `screens` (`at`, `node`, `color`), children | lid, bezel, printed screen card that swaps at each `at`, keyboard deck; `laptopDims(w, deck, lid)` gives the screen size for its content; `deck` and `lid` are height ratios for short rows of small laptops |
+| `Sticky` | `size`, `color`, `rot`, `sx`, `sy`, children | sticky note with an adhesive band and a curled corner |
+| `Hand`, `Stroke` | `text`, `at`, `cps`, `size` / `d`, `at`, `dur`, `width` | handwriting that appears letter by letter on twos; marker strokes drawn along a path |
+| `Envelope`, `FlyingEnvelope` | `w`, `color`, `stamp` / `from`, `to`, `at`, `spin`, `rest`, `push` | paper envelopes; the flying one lifts (bigger, longer shadow) mid-flight and can be pushed by a sweep |
+| `Stamp` | `at`, `word`, `rot`, `size`, `push` | a red cardstock stamp that flaps down from its top edge |
+| `PaperPhone` | `ringFrom`, `ringTo`, `push`, children | paper phone that rocks gently with paper ring arcs while ringing, never flashing |
+| `PaperHand` | `pose` (`point`, `flat`), `s`, `sleeve`, `press` | cut-paper hand and sleeve; `x`, `y` is the fingertip |
+| `ChaiCup` | `r`, `wild` | cup on a saucer with a curling paper steam ribbon; `wild` whips the steam and rattles the cup |
+| `Thermo`, `LimitDial` | `level`, `steps`, `label` / `turn`, `safe` | stepped warm-up thermometer; dial with green, amber and red zones and a Limit tab that turns mint |
+| `CalendarPad` | `pages` (`top`, `big`, `hand`), `flips`, `flipDur` | tear-off calendar whose pages flip in 2D over the binding |
+| `Sticker`, `PaperClip`, `Pencil` | | stickers that slap on, clips and desk dressing |
+| `PaperCaption` | `f`, `words`, `voAt`, `y`, `hide` | captions on a white paper strip; move `y` to the top when the device fills the lower band |
+| `Banner` | `at`, `y`, `h`, children | layered paper banner that unrolls from the centre with notched tails, for the call to action |
+| `Preload` | `extra` | hidden `Img` for the grain tiles, both paper textures and the logo |
+
+Making a reel: lay the desk out once in world coordinates (the frame at camera scale one) and move a single camera over it; keep the hero device in the safe band and let props fill the top and bottom. Tell the problem with mess that piles up on the desk and the fix with order: a sweep, then neat rows. Swap screen cards on the beat rather than animating inside them. Keep text at 44 px or more inside anything the camera shows below scale one.
+
+Rules that keep it working: no CSS 3D; one world layer with one camera, never stacked full-page copies; drop mess off the render tree once it has been swept off frame. Any image used as a CSS background must be in `Preload`. Keep the desk clipped: when the camera pushes in, an oversized mat makes the scaled world surface large enough to give tiled frames. Check real video renders of the busiest stretch (the burst and the stamps) and of a pushed-in stretch, not only stills.
