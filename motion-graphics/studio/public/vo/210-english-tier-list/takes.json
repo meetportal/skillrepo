@@ -1,0 +1,206 @@
+[
+ {
+  "line": 0,
+  "text": "Let's rank why nobody's replying.",
+  "from": "86-english-tier-list",
+  "cut": [
+   0.06,
+   2.1
+  ],
+  "start": 0.0,
+  "length": 2.04,
+  "gap_after": 0.24
+ },
+ {
+  "line": 1,
+  "text": "Boring subject line.",
+  "from": "86-english-tier-list",
+  "cut": [
+   3.68,
+   5.04
+  ],
+  "start": 2.28,
+  "length": 1.36,
+  "gap_after": 0.26
+ },
+ {
+  "line": 2,
+  "text": "C tier.",
+  "from": "86-english-tier-list",
+  "cut": [
+   5.38,
+   6.2
+  ],
+  "start": 3.9,
+  "length": 0.82,
+  "gap_after": 0.36
+ },
+ {
+  "line": 3,
+  "text": "Sent on a Monday.",
+  "from": "86-english-tier-list",
+  "cut": [
+   8.82,
+   10.1
+  ],
+  "start": 5.08,
+  "length": 1.28,
+  "gap_after": 0.24
+ },
+ {
+  "line": 4,
+  "text": "D tier.",
+  "from": "86-english-tier-list",
+  "cut": [
+   10.43,
+   11.27
+  ],
+  "start": 6.6,
+  "length": 0.84,
+  "gap_after": 0.36
+ },
+ {
+  "line": 5,
+  "text": "Everything from your main domain.",
+  "from": "86-english-tier-list",
+  "cut": [
+   13.65,
+   15.42
+  ],
+  "start": 7.8,
+  "length": 1.77,
+  "gap_after": 0.3
+ },
+ {
+  "line": 6,
+  "text": "Straight to F.",
+  "from": "86-english-tier-list",
+  "cut": [
+   17.57,
+   18.73
+  ],
+  "start": 9.87,
+  "length": 1.16,
+  "gap_after": 0.66
+ },
+ {
+  "line": 7,
+  "text": "That's the one.",
+  "from": "86-english-tier-list",
+  "cut": [
+   18.93,
+   19.95
+  ],
+  "start": 11.69,
+  "length": 1.02,
+  "gap_after": 0.52
+ },
+ {
+  "line": 8,
+  "text": "Separate sending domains.",
+  "from": "86-english-tier-list",
+  "cut": [
+   22.57,
+   24.4
+  ],
+  "start": 13.23,
+  "length": 1.83,
+  "gap_after": 0.16
+ },
+ {
+  "line": 9,
+  "text": "Warmed up,",
+  "from": "86-english-tier-list",
+  "cut": [
+   24.75,
+   25.54
+  ],
+  "start": 15.22,
+  "length": 0.79,
+  "gap_after": 0.14
+ },
+ {
+  "line": 10,
+  "text": "slowly.",
+  "from": "86-english-tier-list",
+  "cut": [
+   25.8,
+   26.6
+  ],
+  "start": 16.15,
+  "length": 0.8,
+  "gap_after": 0.18
+ },
+ {
+  "line": 11,
+  "text": "Kept under safe limits.",
+  "from": "86-english-tier-list",
+  "cut": [
+   26.92,
+   28.63
+  ],
+  "start": 17.13,
+  "length": 1.71,
+  "gap_after": 0.3
+ },
+ {
+  "line": 12,
+  "text": "S tier.",
+  "from": "86-english-tier-list",
+  "cut": [
+   29.13,
+   29.97
+  ],
+  "start": 19.14,
+  "length": 0.84,
+  "gap_after": 0.3
+ },
+ {
+  "line": 13,
+  "text": "And the reply agrees.",
+  "from": "86-english-tier-list",
+  "cut": [
+   31.45,
+   32.88
+  ],
+  "start": 20.28,
+  "length": 1.43,
+  "gap_after": 0.18
+ },
+ {
+  "line": 14,
+  "text": "Mailinfra builds the S tier for you.",
+  "from": "86-english-tier-list",
+  "cut": [
+   33.37,
+   35.86
+  ],
+  "start": 21.89,
+  "length": 2.49,
+  "gap_after": 0.04
+ },
+ {
+  "line": 15,
+  "text": "Start free at mailinfra.co",
+  "from": "86-english-tier-list",
+  "cut": [
+   36.16,
+   38.84
+  ],
+  "start": 24.42,
+  "length": 2.68,
+  "gap_after": 0.06
+ },
+ {
+  "line": 16,
+  "text": "Only pay when it works.",
+  "from": "68-english-bucket-board",
+  "cut": [
+   34.4,
+   36.16
+  ],
+  "start": 27.16,
+  "length": 1.76,
+  "gap_after": 0.0
+ }
+]
