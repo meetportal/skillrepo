@@ -17,7 +17,7 @@ import vnote_opt as vo  # noqa: E402
 import vnote_phone as vp  # noqa: E402
 
 cv2.setNumThreads(1)
-TUBE = 5.0                      # brightness of a tube of strength 1 against the set
+TUBE = 2.9                      # brightness of a tube of strength 1 against the set
 CELL = 0.1                      # plates carry the cells ten times too bright
 
 
@@ -67,6 +67,13 @@ class Developer:
         m = g.mean(-1, keepdims=True)
         self.grain = 0.75 * m + 0.35 * g
         self.phone = vp.Phone(self.spec)
+        self.layer = None
+        own = pathlib.Path(self.spec["_dir"]) / "layer.py"
+        if own.exists():
+            import importlib.util
+            m = importlib.util.spec_from_file_location("film_layer", own)
+            self.layer = importlib.util.module_from_spec(m)
+            m.loader.exec_module(self.layer)
         self.noise = self._noise()
 
     def _noise(self):
@@ -83,6 +90,9 @@ class Developer:
     def view_keys(self, name):
         ks = json.loads((self.dir / f"{name}.json").read_text())
         return ks
+
+    def ready(self, name):
+        return (self.dir / f"{name}.json").exists() and all((self.dir / f"{name}-{i:02d}.npz").exists() for i in range(len(self.view_keys(name))))
 
     def key(self, name, i, over=1.10):
         k = (name, i)
@@ -106,7 +116,7 @@ class Developer:
             if x is None:
                 continue
             for i, cx in enumerate((-4.0, 0.0, 4.0)):
-                w[f"car{i}"] += c.get("light", 1.0) * max(0.0, 1 - abs(x - cx) / 4.0) ** 1.5
+                w[f"car{i}"] += 0.3 * c.get("light", 1.0) * max(0.0, 1 - abs(x - cx) / 4.0) ** 1.5
         return w
 
     def car_x(self, c, t):
@@ -123,6 +133,8 @@ class Developer:
         cell = vc.cell_weights(cells, tubes) * CELL * TUBE * self.spec.get("glow", 1.0) * view.get("glow", 1.0)
         out = np.zeros(k.G.shape[1:], np.float32)
         for i, n in enumerate(names):
+            if n.startswith("cell") and int(n[4:]) >= len(cell):
+                continue                                 # the plan changed after this plate was made
             v = cell[int(n[4:])] if n.startswith("cell") else w[n] * cw.get(n, 1.0)
             if n == "phone":
                 v = v * self.phone.light(t)
@@ -209,10 +221,12 @@ class Developer:
                     vx = (np.arange(w) + 0.5 - cam.cx) / cam.f
                     up = -(R[0, 2] * vx[None] + R[1, 2] * vy[:, None] + R[2, 2]) / np.sqrt(1 + vx[None] ** 2 + vy[:, None] ** 2)
                     F = (0.035 + 0.965 * (1 - np.clip(up, 0, 1)) ** 5).astype(np.float32)
-                    F = np.minimum(F, 0.55) * coat * view.get("mirror", 1) * 1.5
+                    F = np.minimum(F, 0.55) * coat * view.get("mirror", 1) * 1.15
                     im += (0.45 * s1 + 0.55 * s2) * F[..., None]
             vo.draw_tubes(im, Z, A, B, r, C, D, pos, R, cam.f, cam.cx, cam.cy, amb, TUBE, False, np.zeros((1, 1), np.float32), 0, h)
-        im = self.blur(im, Z, cam, view, shot, t)
+        if self.layer:                                   # the film's own drawing, in light, before the lens
+            im = self.layer.draw(im, t, cam, {"Z": Z, "coat": coat, "tubes": tubes, "spec": spec, "shot": shot, "view": name, "size": self.size})
+        im = self.blur(im, Z, cam, view, shot, t).astype(np.float32)
         self.paint_steam(im, Z, cam, t, tubes, lamps)
         return im
 
@@ -255,7 +269,7 @@ class Developer:
         big = cv2.dilate(big, np.ones((7, 7), np.uint8))
         out, bl = np.empty_like(small), np.empty((hh, hw), np.float32)
         vo.lens(small, zs, big, A / 2, zf, 110, out, bl)
-        out = cv2.resize(cv2.GaussianBlur(out, (0, 0), 0.7), (w, h), interpolation=cv2.INTER_LINEAR)
+        out = cv2.resize(cv2.GaussianBlur(out, (0, 0), 0.9), (w, h), interpolation=cv2.INTER_LINEAR)
         bl = cv2.resize(cv2.blur(bl, (3, 3)), (w, h), interpolation=cv2.INTER_LINEAR)
         k = np.clip(bl, 0, 1)[..., None]
         return im * (1 - k) + out * k
@@ -421,7 +435,7 @@ class Developer:
         out = np.empty((h, w, 3), np.uint8)
         gx, gy = int(vc.h01(f, "gx") * 640), int(vc.h01(f, "gy") * 512)
         vo.tone(im.astype(np.float32), self.grain, gx, gy, ex, g.get("contrast", 1.06), g.get("sat", 1.10), g.get("black", 0.008), g.get("grain", 0.011), g.get("vignette", 0.55), np.array(g.get("tint", [1, 1, 1]), float), out)
-        return out[..., ::-1]
+        return np.ascontiguousarray(out[..., ::-1])
 
 
 def frames_of(s):
@@ -450,7 +464,7 @@ def main():
         D.size = 0.34 if a.size == 1 else a.size
         rows = []
         for sh in D.spec["shots"]:
-            if (a.views and sh["view"] not in a.views.split(",")) or not (D.dir / f"{sh['view']}.json").exists():
+            if (a.views and sh["view"] not in a.views.split(",")) or not D.ready(sh["view"]):
                 continue
             fs = [sh["f0"], (sh["f0"] + sh["f1"]) // 2, sh["f1"] - 1]
             if fs[0]:

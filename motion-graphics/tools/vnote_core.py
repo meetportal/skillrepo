@@ -15,8 +15,8 @@ W, H, FPS = 1080, 1920, 30
 
 # light of a tube, linear RGB; the middle of a lit tube goes towards white on its own
 COLORS = {
-    "amber": (1.0, 0.40, 0.055), "warm": (1.0, 0.56, 0.17), "red": (1.0, 0.030, 0.018), "green": (0.10, 1.0, 0.20), "mint": (0.16, 1.0, 0.50),
-    "blue": (0.06, 0.26, 1.0), "ice": (0.32, 0.66, 1.0), "white": (1.0, 0.86, 0.68), "pink": (1.0, 0.10, 0.34), "violet": (0.42, 0.12, 1.0), "teal": (0.03, 0.80, 0.72), "gold": (1.0, 0.62, 0.10), "dead": (0, 0, 0)}
+    "amber": (1.0, 0.40, 0.055), "warm": (1.0, 0.56, 0.17), "red": (1.0, 0.030, 0.018), "green": (0.10, 1.0, 0.20), "mint": (0.08, 1.0, 0.40),
+    "blue": (0.06, 0.26, 1.0), "ice": (0.13, 0.42, 1.0), "white": (1.0, 0.86, 0.68), "pink": (1.0, 0.10, 0.34), "violet": (0.42, 0.12, 1.0), "teal": (0.03, 0.80, 0.72), "gold": (1.0, 0.62, 0.10), "dead": (0, 0, 0)}
 
 
 def color(c):
@@ -188,7 +188,7 @@ def view_keys(view):
     if len(view["path"]) == 1:
         return [0.0]
     n = view.get("keys") or max(3, int(math.ceil(path_length(view) / 0.14)) + 1)
-    return [float(x) for x in np.linspace(0, 1, n)]
+    return [0.5] if n == 1 else [float(x) for x in np.linspace(0, 1, n)]
 
 
 def hand(t, seed, amount):
@@ -310,21 +310,43 @@ def slices(word, n, aspect, font=None, picture=None, folder=None):
     from PIL import Image, ImageDraw, ImageFont
     if picture:
         p = pathlib.Path(folder or ".") / "pictures" / f"{picture}.png"
-        m = np.asarray(Image.open(p).convert("LA"), float).prod(-1) / 255 ** 2 if p.exists() else _picture(picture)
-    else:
-        best = None
-        for k in [font] if font else ["league", "anton", "archivo", "black"]:
-            f = ImageFont.truetype(str(CACHE / "fonts" / FONTS[k]), 500)
-            b = f.getbbox(word)
-            a = (b[2] - b[0]) / (b[3] - b[1])
-            # stretching a wide letter narrow looks worse than the other way round
-            score = abs(math.log(aspect / a))
-            if best is None or score < best[0]:
-                best = (score, f, b)
-        _, f, b = best
-        im = Image.new("L", (b[2] - b[0], b[3] - b[1]), 0)
-        ImageDraw.Draw(im).text((-b[0], -b[1]), word, font=f, fill=255)
-        m = np.asarray(im, float) / 255
+        return _cut(np.asarray(Image.open(p).convert("LA"), float).prod(-1) / 255 ** 2 if p.exists() else _picture(picture), n)
+    best = None
+    for k in [font] if font else ["league", "anton", "archivo", "black"]:
+        f = ImageFont.truetype(str(CACHE / "fonts" / FONTS[k]), 500)
+        b = f.getbbox(word)
+        # stretching a wide letter narrow looks worse than the other way round
+        score = abs(math.log(aspect / ((b[2] - b[0]) / (b[3] - b[1]) * 1.08)))
+        if best is None or score < best[0]:
+            best = (score, f, b)
+    _, f, b = best
+    # every letter gets whole columns of its own and at least one dark column to the next: sliced letters must not grow together
+    gap = 1 if n / len(word) < 13 else 2
+    wid = [0.6 * f.getlength("n") if c == " " else (lambda q: q[2] - q[0])(f.getbbox(c)) for c in word]
+    free = n - gap * (len(word) - 1)
+    if free < 3 * len(word):
+        raise SystemExit(f"{word}: {n} columns are too few, take {5 * len(word)} or more")
+    share = np.array(wid) / sum(wid) * free
+    k = np.maximum(2, np.floor(share).astype(int))
+    while k.sum() < free:
+        k[np.argmax(share - k)] += 1
+    while k.sum() > free:
+        k[np.argmin(np.where(k > 2, share - k, 99))] -= 1
+    cols = []
+    for i, (c, m) in enumerate(zip(word, k)):
+        if i:
+            cols += [[] for _ in range(gap)]
+        if c == " ":
+            cols += [[] for _ in range(m)]
+            continue
+        q = f.getbbox(c)
+        im = Image.new("L", (q[2] - q[0], b[3] - b[1]), 0)
+        ImageDraw.Draw(im).text((-q[0], -b[1]), c, font=f, fill=255)
+        cols += _cut(np.asarray(im, float) / 255, int(m))
+    return cols
+
+
+def _cut(m, n):
     h, w = m.shape
     cols = []
     for c in range(n):
@@ -338,7 +360,7 @@ def slices(word, n, aspect, font=None, picture=None, folder=None):
                 out[-1][1] = s[1]
             else:
                 out.append(s)
-        cols.append([tuple(s) for s in out if s[1] - s[0] > 0.05])
+        cols.append([tuple(s) for s in out if s[1] - s[0] > 0.075])
     return cols
 
 
@@ -423,7 +445,7 @@ def fallen(p0, p1, r, u, key, floor=0.0, push=(0, 0)):
 
 
 def say_tubes(spec, s, t, out: Tubes, events=None):
-    if t < s["_from"] or t > s["_until"] + 1.6 or (t > s["_until"] and s.get("leave", "off") == "cut"):
+    if t < s["_from"] or t > s["_until"] + s.get("leave_secs", 0.45) + 1.2 or (t > s["_until"] and s.get("leave", "off") == "cut"):
         return
     n, (w, h) = columns(s), s["size"]
     o, X, U, N = frame_of(s)
@@ -494,6 +516,12 @@ def say_tubes(spec, s, t, out: Tubes, events=None):
                 E *= k
                 if k < 0.03:
                     continue
+            elif leave == "sleep" and u > 0:             # sinks to a stub and goes out, gently
+                k = float(ease(u / 0.9))
+                E *= max(0.0, 1 - k) ** 1.5
+                if k > 0.985:
+                    continue
+                segs = [(p * (1 - k), max(p * (1 - k) + 0.02, q * (1 - k))) for p, q in segs]
             elif leave == "wave" and u > 0:
                 k = float(ease(u / 0.3))
                 m = 1 - k
@@ -561,7 +589,7 @@ def lane_points(ln):
 
 
 def lane_tubes(spec, ln, t, out: Tubes, events=None):
-    if not ln["_from"] <= t <= ln["_until"] + 0.6:
+    if not ln["_from"] <= t <= ln["_until"] + (0 if ln.get("leave") == "cut" else 0.6):
         return
     P, u = lane_points(ln)
     n = len(P)
@@ -570,7 +598,7 @@ def lane_tubes(spec, ln, t, out: Tubes, events=None):
     pitch = u[1] - u[0]
     rad = pitch * ln.get("fat", 0.33)
     H_ = lively(spec, np.arange(n) if ln.get("run", "out") == "out" else np.arange(n)[::-1], t, pitch / max(v, 1e-3))
-    H_ *= ln.get("lift", 1.0)
+    H_ = np.maximum(H_ * ln.get("lift", 1.0), ln.get("floor", 0.0) * (0.7 + 0.3 * np.sin(np.arange(n) * 0.8 - t * 7)))
     if "limit" in ln:                                    # everything too tall is pressed down under a line
         L = ln["limit"]
         k = float(ease((t - L["_at"]) / 0.25, "out"))
@@ -628,7 +656,7 @@ def view_names(spec, view):
     ts = [(s["_t0"], s["_t1"]) for s in spec["shots"] if s["view"] == view]
     r = []
     for x in spec.get("says", []) + spec.get("lanes", []) + spec.get("rods", []):
-        tail = 1.6 if x.get("leave") == "drop" else 0.4
+        tail = {"drop": 1.6, "sleep": 1.5, "cut": -0.02}.get(x.get("leave"), 0.4)
         if x.get("only") and view not in x["only"]:
             continue
         if any(x["_from"] < b and x["_until"] + tail > a for a, b in ts):

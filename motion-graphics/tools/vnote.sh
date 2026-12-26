@@ -32,6 +32,9 @@ new)
   mkdir -p "reels/$id"
   [ -e "reels/$id/film.json" ] && { echo "reels/$id/film.json exists"; exit 1; }
   cp skills/motion-voice-notes/starter-film.json "reels/$id/film.json"
+  mkdir -p "studio/public/vo/$id"
+  [ -e "studio/public/vo/$id/takes.json" ] || cp skills/motion-voice-notes/starter-takes.json "studio/public/vo/$id/takes.json"
+  "$PY" tools/vnote_cut.py "$id"
   echo "reels/$id/film.json" ;;
 cut) "$PY" tools/vnote_cut.py "$id" ;;
 check) "$PY" tools/vnote_check.py "$id" ;;

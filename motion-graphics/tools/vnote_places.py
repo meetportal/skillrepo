@@ -64,6 +64,21 @@ class Set:
         nt.links.new(e.outputs[0], o.inputs[0])
         return m
 
+    def picture(self, name, path, power=1.0, group="lamps"):
+        """a surface that shines with an image (UV or, on flat quads and boxes, its generated coordinates): a view outside, a screen, a poster in a light box"""
+        m = self.emit(name, (1, 1, 1), power, group)
+        nt = m.node_tree
+        t, c = nt.nodes.new("ShaderNodeTexImage"), nt.nodes.new("ShaderNodeTexCoord")
+        t.image = bpy.data.images.load(str(path), check_existing=True)
+        sep, com = nt.nodes.new("ShaderNodeSeparateXYZ"), nt.nodes.new("ShaderNodeCombineXYZ")
+        nt.links.new(c.outputs["Generated"], sep.inputs[0])
+        nt.links.new(sep.outputs[0], com.inputs[0])      # x across, z up: for an upright picture facing -y
+        nt.links.new(sep.outputs[2], com.inputs[1])
+        nt.links.new(com.outputs[0], t.inputs[0])
+        e = next(n for n in nt.nodes if n.type == "EMISSION")
+        nt.links.new(t.outputs[0], e.inputs[0])
+        return m
+
     def scan(self, tex, size=2.0, tint=(1, 1, 1), rough=1.0, bump=0.6, metal=0.0, rough_add=0.0, turn=0.0):
         """a Poly Haven surface; size: metres one tile covers; turn: degrees in the picture plane"""
         m = bpy.data.materials.new(tex)
@@ -684,11 +699,11 @@ def shop(T, x, w, M, lit=None, floors=2, tone=0, seed=0, y=12.0, g0=-0.95):
         T.tube((x + w * 0.2, y + 2, top + 0.6), (x + w * 0.2, y + 2, top + 1.9), 0.62, M["tank"], 28)
 
 
-def tapri(T, spec):
-    hide = set(spec.get("hide", []))
-    rng = T.rng
-    M = {}
-    on = lambda n: n not in hide  # noqa: E731
+def kitchen(T):
+    """materials of the small props, made once: chai_glass, jar and kettle need them (T.M)"""
+    if getattr(T, "M", None):
+        return T.M
+    M = T.M = {}
     M["glass"] = T.glass("chai glass", (0.93, 0.97, 0.95), 0.0, thin=False)
     M["jar"] = T.glass("jar", (0.93, 0.97, 0.94), 0.03)
     M["chai"] = T.mat("chai", (0.40, 0.155, 0.045), 0.16)
@@ -714,7 +729,14 @@ def tapri(T, spec):
     M["tubelight"] = T.emit("tubelight", (0.72, 0.90, 1.0), 26, "tube")
     M["leaf"] = T.mat("leaf", (0.035, 0.085, 0.022), 0.55)
     M["bark"] = T.scan("old_planks_02", 1.0, (0.35, 0.30, 0.26), 1.0, 0.8)
+    return M
 
+
+def tapri(T, spec):
+    hide = set(spec.get("hide", []))
+    rng = T.rng
+    M = kitchen(T)
+    on = lambda n: n not in hide  # noqa: E731
     # ---- the counter
     top = T.mirrors(T.surface("wood_planks", 1.05, 0.55, 0, (0.72, 0.50, 0.36), 0.50, 1.3, -0.07, tiles=True))
     x0, x1, y0, y1 = -1.34, 1.34, -0.70, 0.375
@@ -845,6 +867,7 @@ def tapri(T, spec):
                 x += 0.09
             i += 1
     T.tube((-0.52, -1.42, 1.225), (0.52, -1.42, 1.225), 0.0135, M["tubelight"], 16)
+    T.lamp("tube", (0, -1.0, 1.17), (0, -0.2, 0), 6.0, (0.70, 0.88, 1.0), (1.1, 0.05))
     T.box((0, -1.42, 1.252), (1.14, 0.045, 0.035), M["steel"])
     if on("tank"):
         T.model("small_lpg_tank", (0.95, -0.75, -0.95), 30, 1.0)
@@ -884,6 +907,7 @@ def tapri(T, spec):
     T.floor(-24, 24, 2.4, 10.4, T.surface("worn_asphalt", 3.2, 0.6, 0.75, (0.62, 0.62, 0.68), 0.9, 0.7), -1.0)
     M["path"] = T.surface("worn_plaster_wall", 2.6, 0.9, 0.3, (0.42, 0.38, 0.34), 1.0, 0.8)
     T.floor(-24, 24, 0.38, 2.4, M["path"], -0.95)
+    T.floor(-24, 24, -4.5, 0.38, M["path"], -0.985)
     T.box((0, 2.42, -0.99), (48, 0.14, 0.10), M["path"])
     T.floor(-24, 24, 10.4, 16, M["path"], -0.90)
     T.box((0, 10.4, -0.95), (48, 0.16, 0.12), M["path"])
@@ -970,10 +994,15 @@ def tapri(T, spec):
     T.model("potted_plant_01", (1.72, 0.25, -0.95), 30, 0.62)
     T.model("utility_box_01", (-1.75, 0.10, -0.95), 178, 1.0)
 
+    for i, (x, y, w, h) in enumerate(((-24, 6.5, 5, 5.5), (-27, 1.5, 6, 7.5), (-25, -4, 6, 5.0), (25, 7, 5, 6.5), (27, 1, 6, 5.0), (25, -4.5, 6, 7.0))):   # the ends of the street
+        T.box((x, y, h / 2 - 1), (2.5, w, h), M[f"wall{i % 4}"])
+        for k in range(5):
+            T.box((x - math.copysign(1.27, x), y - w * 0.36 + k * w * 0.18, h * (0.35 + 0.3 * (k % 2)) - 0.6), (0.03, 0.55, 0.9), M["window" if (i + k) % 3 == 0 else "pane"])
+
     # ---- passing headlights: three places on the road, cross-faded by the film
     for i, x in enumerate((-4.0, 0.0, 4.0)):
         for d in (-0.55, 0.55):
-            T.lamp(f"car{i}", (x + (d if i == 1 else 0), 5.2 + (0 if i == 1 else d), -0.35), (0.10 * x * -1, 0.0, 0.18), 130, (1.0, 0.86, 0.66), spread=62, kind="SPOT", blur=0.07)
+            T.lamp(f"car{i}", (x + (d if i == 1 else 0), 5.2 + (0 if i == 1 else d), 0.42), (0.10 * x * -1, 0.0, 0.10), 100 if i == 1 else 700, (1.0, 0.86, 0.66), spread=62, kind="SPOT", blur=0.07)
     T.sky = {"hdri": "qwantani_dusk_2_puresky", "strength": 0.17, "tint": (0.50, 0.66, 1.30), "rot": -108}
 
 
@@ -990,5 +1019,14 @@ def build(name, spec, reel_dir=None):
         mod.build(T, spec)
     else:
         PLACES[name](T, spec)
+    for p in spec.get("props", []):                      # small things a film or a view brings along
+        if p["kind"] == "chai":
+            chai_glass(T, p["at"], p.get("full", 0.84), kitchen(T), p.get("size", 1.0))
+        elif p["kind"] == "jar":
+            jar(T, p["at"], kitchen(T), p.get("what", "rusk"), p.get("size", 1.0), p.get("seed", 0))
+        elif p["kind"] == "phone":
+            T.phone(p["name"], p["at"], p.get("yaw", 0), p.get("tilt", 0))
+        else:
+            T.model(p["kind"], p["at"], p.get("yaw", 0), p.get("size", 1.0))
     T.done()
     return T
