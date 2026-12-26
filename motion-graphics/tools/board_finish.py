@@ -43,6 +43,18 @@ def two_pass(raw, wav, out, kbps, audio):
         f.unlink()
 
 
+def tame(src, wav, out, limit, audio):
+    """AAC can throw one sharp hit over the limit: then only the sound is made again, held a little lower; the picture is copied"""
+    for _ in range(5):
+        if export.loudness(out)[1] <= -1.1:
+            return
+        limit *= 0.86
+        loud(src, wav, limit)
+        t = out.with_name(f".{out.stem}-t.mp4")
+        run(["ffmpeg", "-y", "-v", "error", "-i", out, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", audio, "-ar", "48000", "-shortest", "-movflags", "+faststart", t])
+        t.replace(out)
+
+
 def main():
     ap = argparse.ArgumentParser(description="Finish a marker-board film")
     ap.add_argument("id")
@@ -68,6 +80,8 @@ def main():
     d = float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", raw]))
     two_pass(raw, base / "loud.wav", fin / f"{a.name}.mp4", 6000, "192k")
     two_pass(raw, base / "loud_small.wav", small / f"{a.name}.mp4", min(6000, int(a.drive_mb * 8000 / d - 110)), "96k")
+    tame(base / "mix.wav", base / "loud.wav", fin / f"{a.name}.mp4", 0.74, "192k")
+    tame(base / "mix.wav", base / "loud_small.wav", small / f"{a.name}.mp4", 0.66, "96k")
     ok = 24 <= d < 30
     if not ok:
         say(f"!! length {d:.2f} s")

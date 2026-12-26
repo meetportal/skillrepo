@@ -66,7 +66,7 @@ Stills lie in `out/board/<id>/stills/`, named by frame (seconds times 30). `chec
 
 Run `film` detached with a log and wait in the same turn. Only one heavy step at a time (they share a lock).
 
-Times on four cores: the place once, 7 minutes as `--draft`, about 50 at full quality (a finished part is skipped next time); half size still 1 to 2 s, plus about 10 s to load and once 30 s to compile after a change of the engine; full size frame 3 to 5 s, macro and heavy blur up to 8; a film of 28 s about 80 minutes; sound 4 s; finish about 5 minutes. Twice that while Blender runs beside it.
+Times on four cores: the place once, 7 minutes as `--draft`, about 50 at full quality (a finished part is skipped next time); half size still 1 to 2 s, plus about 10 s to load and once 30 s to compile after a change of the engine; full size frame 3 to 5 s, macro and heavy blur up to 8; a film of 28 s about 75 minutes; sound 4 s; finish about 3 minutes. Twice that while Blender runs beside it.
 
 ## drawing.py
 
@@ -85,6 +85,8 @@ Times on four cores: the place once, 7 minutes as `--draft`, about 50 at full qu
 - To line up with the place use `place["marks"]` and project from the eye, `d` its distance from the glass: `x_glass = eye_x + (X - eye_x) * d / (Y + d)`, the same for z. With a long lens five centimetres of eye movement already push the drawing off.
 - `loft-night`: house front at Y 23.4; `marks.main` 35 windows `[x0,x1,z0,z1]`, five a floor, 17 is the middle, 32 is above the entrance; entrance x -1.05 to 1.05, z -15 to -12.75; `marks.houses` nine windows, three a floor. The surface: x -3.4 to 3.5, z -1.9 to 2.15, bars at x -1.14, 1.14, 3.44. Lamp groups `sky street city lamp`.
 - Do not hatch light on the ground, it looks like a rug: raise the lamp group.
+- Paint first, letters after: start the letters when the patch is dry on its far side too, about 0.3 s later, or they stand in the air.
+- Something that broke in the macro must be drawn broken in the wide shot that follows: a second layer with `show`.
 - Split a drawing in layers where something changes later: outline, paint, ink, mouth.
 - Letters 0.40 m high are about 200 px from 2.5 m with `fov` 46.
 
