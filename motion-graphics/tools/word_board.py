@@ -76,13 +76,13 @@ class Board:
     def width(self):
         return self.cols * (self.tile[0] + self.gap) - self.gap
 
-    def guess(self, word, land, turn=None, leave=None, row=0, marks=None, spread=0.4, turn_spread=0.36, leave_spread=0.16, spins=0, order=None, col=0, set_=False, late=None, until=None):
-        """land / turn / leave: seconds of the first tile, the others follow within the spread; until = gone from then on (hide it behind a cut); late = {column: extra seconds for landing}"""
+    def guess(self, word, land, turn=None, leave=None, row=0, marks=None, spread=0.4, turn_spread=0.36, leave_spread=0.16, spins=0, order=None, col=0, set_=False, late=None, until=None, rattle=None):
+        """land / turn / leave: seconds of the first tile, the others follow within the spread; rattle = a second at which they shiver one after another; until = gone from then on (hide it behind a cut); late = {column: extra seconds for landing}"""
         n = len(word); k = order or list(range(n)); q = {c: i / max(1, n - 1) for i, c in enumerate(k)}
         m = marks or (judge(word, self.answer[:n]) if self.answer else ["blank"] * n)
         if isinstance(m, str):
             m = [m] * n
-        g = dict(word=word, row=row, col=col, marks=m, set=set_, spins=spins, until=until, skip=set(), land=[-9 if set_ else land + spread * q[c] + (late or {}).get(c, 0) for c in range(n)],
+        g = dict(word=word, row=row, col=col, marks=m, set=set_, spins=spins, until=until, skip=set(), rattle=rattle, land=[-9 if set_ else land + spread * q[c] + (late or {}).get(c, 0) for c in range(n)],
                  turn=[None if turn is None else turn + turn_spread * q[c] for c in range(n)], leave=None)
         if leave is not None:
             out = [c for c in range(n) if m[c] == "no"] + [c for c in range(n) if m[c] == "near"]
@@ -160,6 +160,10 @@ class Board:
             a = 180 * half * (wc.smooth(min(1, k * 0.94)) if k < 1 else 1)
             if k >= 0.9:
                 a = 180 * half * (1 + 0.035 / half * math.exp(-11 * (t - F - dur * 0.9)) * math.sin(30 * (t - F - dur * 0.9))) if k >= 1 else a
+        if g["rattle"] is not None:
+            q = t - g["rattle"] - 0.09 * c
+            if q > 0:
+                a += 15 * math.exp(-6 * q) * math.sin(34 * q); z += 0.010 * math.exp(-8 * q) * abs(math.sin(25 * q))
         M = T(*(s + [0, 0, z])) @ R("z", a) @ R("y", tilt)
         if X is not None and t > X and self.pit:       # world pose, not moved by M again
             return self.flying(self.fly[(self.guesses.index(g), c)], t)

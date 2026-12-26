@@ -2,12 +2,12 @@
  {
   "id": "0-poster-five-question-marks",
   "from": 0,
-  "to": 60,
+  "to": 76,
   "what": "poster: five question marks"
  },
  {
   "id": "1-words-comes-down-the-chute",
-  "from": 60,
+  "from": 76,
   "to": 114,
   "what": "WORDS comes down the chute"
  },
@@ -44,18 +44,18 @@
  {
   "id": "7-trust-lands",
   "from": 286,
-  "to": 307,
+  "to": 310,
   "what": "TRUST lands"
  },
  {
   "id": "8-tile-by-tile-the-last-one-waits",
-  "from": 307,
-  "to": 329,
+  "from": 310,
+  "to": 331,
   "what": "tile by tile, the last one waits"
  },
  {
   "id": "9-the-hall-lights-up",
-  "from": 329,
+  "from": 331,
   "to": 357,
   "what": "the hall lights up"
  },
@@ -92,12 +92,12 @@
  {
   "id": "15-reply",
   "from": 597,
-  "to": 620,
+  "to": 614,
   "what": "REPLY"
  },
  {
   "id": "16-every-box-answers",
-  "from": 620,
+  "from": 614,
   "to": 642,
   "what": "every box answers"
  },

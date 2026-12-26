@@ -35,7 +35,7 @@ def pictures(S):
         if t:
             m = Image.new("L", (1500, 420), 0); g = ImageDraw.Draw(m); f = fo("barlow-condensed-700", 236); wd = f.getlength(t); g.rounded_rectangle((750 - wd / 2 - 50, 40, 750 + wd / 2 + 50, 380), 24, outline=255, width=22); g.text((750, 205), t, font=f, fill=255, anchor="mm")
             n = cv2.GaussianBlur(np.random.default_rng(3).random((420, 1500)).astype(np.float32), (0, 0), 5); n = np.clip((n - n.mean()) / n.std() * 0.35 + 0.92, 0.25, 1); m = Image.fromarray((np.asarray(m) * n).astype(np.uint8)).rotate(ang, expand=True, resample=3)
-            o.paste(Image.new("RGB", m.size, col), (620 - m.width // 2, 580 - m.height // 2), m)
+            o.paste(Image.new("RGB", m.size, col), (620 - m.width // 2, 640 - m.height // 2), m)
         a = np.asarray(o).astype(float) * linen[..., None]; cv2.imwrite(str(d / name), np.clip(a, 0, 255).astype(np.uint8)[..., ::-1])
     ink(im, "", None, "envelope.png", 0); ink(im, "UNKNOWN", (186, 22, 16), "envelope_no.png", 9); ink(im, "TRUSTED", (10, 110, 58), "envelope_yes.png", 7)
     # dial
@@ -63,7 +63,7 @@ def build(S):
     S.mat("enamel_door", (0.020, 0.085, 0.066), 0.6, f0=0.05, scan="blue_metal_plate", colour=False, scale=0.6, bump=0.3, wear=0.4, wear_size=0.15)
     S.mat("black", (0.020, 0.019, 0.018), 0.5, scan="metal_plate_02", colour=False, scale=0.5, bump=0.5)
     S.mat("cream", (0.78, 0.68, 0.48), 0.30, wear=0.15); S.mat("red", (0.46, 0.022, 0.014), 0.24, f0=0.05, wear=0.25, wear_size=0.1); S.mat("ink", (0.02, 0.018, 0.016), 0.3)
-    S.mat("green", (0.012, 0.23, 0.085), 0.24, f0=0.05, wear=0.2, wear_size=0.1)
+    S.mat("green", (0.005, 0.105, 0.042), 0.55, f0=0.05, wear=0.2, wear_size=0.1)
     S.mat("walnut", (0.55, 0.5, 0.48), 0.8, scan="american_walnut_veneer", scale=0.9, turn=True); S.mat("floor", (0.62, 0.58, 0.54), 0.55, scan="terrazzo_tiles", scale=1.6, bump=0.6, wear=0.4, wear_size=0.8)
     S.mat("plaster", (0.30, 0.34, 0.32), 0.9, scan="painted_plaster_wall", scale=2.0); S.mat("glass", (0.95, 0.97, 0.95), kind="glass", f0=0.04)
     S.mat("paper", (0.95, 0.95, 0.95), 0.75, picture=d / "envelope.png", trans=0.25); S.mat("paper_no", (0.95, 0.95, 0.95), 0.75, picture=d / "envelope_no.png", trans=0.25); S.mat("paper_yes", (0.95, 0.95, 0.95), 0.75, picture=d / "envelope_yes.png", trans=0.25); S.mat("paper_back", (0.80, 0.72, 0.55), 0.75, scan="rough_linen", colour=False, scale=0.3, bump=0.3, trans=0.25)
@@ -91,7 +91,7 @@ def build(S):
     bar(-HW, HW, 0.0, 2.62, "black", Y1, Y1 + 0.01, 0.0)                                     # back
     w = B.tile[0] + B.gap
     for k in range(6):                                                                      # fins between the slots
-        x = (k - 2.5) * w; bar(x - 0.0055, x + 0.0055, 1.35, 1.63, "brass", y0 - 0.006, 0.12, 0.004)
+        x = (k - 2.5) * w; bar(x - 0.0055, x + 0.0055, 1.35, 1.63, "brass", -0.058, 0.12, 0.004)
     bar(-HW, HW, 1.35, 1.64, "black", 0.115, 0.125, 0)                                     # behind the tiles
     for c in range(5):
         x = B.slot(c)[0]; S.lathe([(0.013, 0), (0.022, 0), (0.022, 0.008), (0.015, 0.012), (0.013, 0.012)], "brass_hi", (x, y0 - 0.002, 1.661), "y")
@@ -112,7 +112,9 @@ def build(S):
         return p
     BK = R("x", 180)      # the back is read after half a turn
     p = sign("title", TITLE[1], "black", "green"); p.text("SPAM FILTER", (0, -0.031, 0), 0.150, "cream", depth=0.012, bevel=0.0025, width=0.80); p.text("mailinfra.co", (0, -0.031, 0.006), 0.128, "cream", depth=0.012, bevel=0.0025, width=0.80, font="barlow-condensed-700", m=BK)
-    p = sign("plate", PLATE[1], "red", "green"); p.text("SPAM", (0, -0.031, 0), 0.165, "cream", depth=0.012, bevel=0.0025, track=1.12)
+    p = sign("plate", PLATE[1], "red", "green"); tick = [[(-0.105, 0.012), (-0.072, 0.045), (-0.022, -0.006), (0.078, 0.092), (0.112, 0.058), (-0.022, -0.076)]]
+    p.outline(tick, 0.012, "cream", 0.0025, at=(0, -0.043, 0), m=BK); p.text("SPAM", (0, -0.031, 0), 0.165, "cream", depth=0.012, bevel=0.0025, track=1.12)
+    p = sign("plate2", PLATE[1], "green", "green"); p.outline(tick, 0.012, "cream", 0.0025, at=(0, -0.043, 0))
     p.text("PAY", (0, -0.031, 0.052), 0.080, "cream", depth=0.010, bevel=0.002, m=BK, track=1.05); p.text("ONCE IT WORKS", (0, -0.031, -0.052), 0.080, "cream", depth=0.010, bevel=0.002, m=BK, track=1.05)
     # the middle sign carries the two instruments on one side and five more tiles on the other
     h = DRUM[1]; p = S.mover("drum"); p.box((0, 0, 0), (2 * HW - 0.012, 0.075, h - 0.008), "enamel", 0.006)
@@ -127,6 +129,7 @@ def build(S):
         p.box(((c - 2.5) * w, 0.046, 0), (0.011, 0.034, 0.30), "brass", 0.003)
     for q in (-1, 1):
         p.box((0, 0.046, q * 0.145), (0.87, 0.034, 0.016), "brass", 0.003)
+    e = S.mover("answer"); e.box((0, 0, 0), (0.34, 0.0035, 0.20), "paper_back", 0.0015); e.box((0, -0.0022, -0.088), (0.34, 0.001, 0.014), "green", 0.0004); e.text("Yes, let's talk.", (0, -0.0024, 0.012), 0.050, "ink", depth=0.0012, bevel=0.0002, font="caveat-700", width=0.30)
     for k, mt in (("", "paper"), ("_no", "paper_no"), ("_yes", "paper_yes")):
         e = S.mover("envelope" + k); e.sheet((0, -0.0022, 0), (0.325, 0.225), mt); e.box((0, 0, 0), (0.325, 0.0036, 0.225), "paper_back", 0.0015)
     e = S.mover("letter"); e.box((0, 0, 0), (0.20, 0.145, 0.004), "paper_back", 0.0016); e.outline([[(-0.098, 0.07), (0.098, 0.07), (0, -0.012)]], 0.0012, "cream", at=(0, 0, 0.0032), m=R("x", -90))
@@ -149,7 +152,7 @@ def build(S):
     c = S.mover("cell"); c.box((0, 0.245, 0), (DW, 0.006, DH), "cell", 0); c.box((0, 0.13, -DH / 2 + 0.012), (DW - 0.02, 0.22, 0.004), "walnut", 0)
     for named in (False, True):
         letterbox_door(S, "own_door" if named else "door", named)
-    for k, name in enumerate(("hello.yours", "team.yours", "hey.yours")):
+    for k, name in enumerate(("DOMAIN A", "DOMAIN B", "DOMAIN C")):
         q2 = S.mover(f"name{k}"); q2.box((0, 0, 0), (0.286, 0.008, 0.076), "cream", 0.003); q2.text(name, (0, -0.004, 0.003), 0.046, "ink", depth=0.004, bevel=0.0008, width=0.262)
     S.box((0, 0.45, 1.7), (12, 0.02, 6), "plaster", 0); S.box((0, -3, -0.01), (12, 8, 0.02), "floor", 0)
     for s in (-1, 1):
@@ -164,7 +167,7 @@ def build(S):
     S.light("rim", (2.2, -0.9, 2.3), (0.1, 0.05, 1.4), (0.35, 0.9), 34, cool)
     S.light("fill", (0.9, -3.2, 1.6), (0, 0, 1.4), (1.6, 1.8), 26, (0.7, 0.82, 1.0), seen=0.35)
     S.light("house", (0, -2.2, 3.6), (0, -0.6, 0), (3.2, 0.5), 130, warm)
-    S.light("letter", (-0.75, -1.9, 1.75), (-0.07, -0.95, 1.18), (0.4, 0.4), 12, (1.0, 0.84, 0.62), cone=0.75, seen=0)
+    S.light("letter", (-1.35, -1.72, 1.55), (-0.07, -0.95, 1.18), (0.4, 0.4), 22, (1.0, 0.84, 0.62), cone=0.75, seen=0)
     S.light("well", (0, 0.12, 1.30), (0, 0.12, 0.3), (0.8, 0.2), 12, (1.0, 0.72, 0.45), seen=0, cone=0.8, haze=True)
     S.light("alarm", (0.0, 0.05, 0.66), (0, -0.05, 0.3), (0.7, 0.12), 26, (1.0, 0.05, 0.02), seen=0)
     S.light("slot", (0, FX - 0.13, 1.712), (0, 0.02, 1.46), (0.86, 0.03), 8, (1.0, 0.86, 0.66), seen=0, cone=0.3)
@@ -202,13 +205,14 @@ def turn(t, at, half=1, dur=0.42):
 def plan(F):
     """moments of this film, all from the voice"""
     w = lambda i, plus=0.0, end=False: F.when({"word": i, "plus": plus, "end": end})  # noqa: E731
-    F.m = dict(wave=w(18, 1.32), fast=w(26, -0.1), domains=w(30, 0.1), warm=w(33, -0.1), human=w(36, 0.0), reply=w(38, 0.35), take=w(19, 0.40), stamp=w(23, 0.02), brand=w(39, -0.02), free=w(45, -0.25), pay=w(48, -0.05), dead=[w(8, 0.25), w(14, 0.2)])
+    F.m = dict(wave=w(18, 1.32), fast=w(26, -0.1), domains=w(30, 0.1), warm=w(33, -0.1), human=w(36, 0.0), reply=w(38, 0.24), take=w(19, 0.40), stamp=w(23, 0.02), brand=w(39, -0.02), free=w(45, -0.25), pay=w(48, -0.05), dead=[w(8, 0.25), w(14, 0.2)])
 
 
 def act(A, t):
     S, m = A.film.S, A.film.m
     A.move("title", lambda q: T(0, FX + 0.034, TITLE[0]) @ R("x", -turn(q, m["brand"])))
-    A.move("plate", lambda q: T(0, FX + 0.034, PLATE[0]) @ R("x", -turn(q, m["pay"])))
+    up = m["reply"] + 0.10                                       # SPAM turns to a tick with REPLY, the tick turns to the pay line
+    A.move("plate" if t < m["pay"] - 0.1 else "plate2", lambda q: T(0, FX + 0.034, PLATE[0]) @ R("x", -turn(q, up if t < m["pay"] - 0.1 else m["pay"])))
     dm = lambda q: T(0, FX + 0.055, DRUM[0]) @ R("x", -turn(q, m["free"] - 0.1, 1, 0.5))  # noqa: E731
     A.move("drum", dm); key = S.boards["lock"].key
     if t < m["wave"]:          # nobody may read the backs of the signs from inside before they turn
@@ -225,7 +229,7 @@ def act(A, t):
     A.move(name, letter)
     # needle: hunts in the red, drops, creeps up and rests at HUMAN; angle from the middle, minus is left
     def needle(q):
-        a = float(wc.keys(q, [(0, -84), (m["fast"] - 0.5, -84), (m["fast"] + 0.25, 66), (m["fast"] + 1.7, 74), (m["warm"] - 0.35, 74), (m["warm"] + 0.1, -80), (m["warm"] + 1.25, -42), (m["human"] + 0.3, -2), (99, 0)]))
+        a = float(wc.keys(q, [(0, -84), (m["fast"] - 0.5, -84), (m["fast"] + 0.25, 80), (m["fast"] + 1.7, 82), (m["warm"] - 0.35, 82), (m["warm"] + 0.1, -80), (m["warm"] + 1.25, -42), (m["human"] + 0.3, -2), (99, 0)]))
         return a + (5.0 * math.sin(47 * q) + 3 * math.sin(83 * q)) * wc.ramp(q, m["fast"], m["fast"] + 0.3) * (1 - wc.ramp(q, m["warm"] - 0.4, m["warm"]))
     A.move("needle", lambda q: dm(q) @ T(0.225, -0.0540, -0.028) @ R("y", needle(q)))
     for c, ch in enumerate("FREE!"):
@@ -234,12 +238,23 @@ def act(A, t):
     for k, x in enumerate((-0.27, 0.27, 0.0)):
         v = 1.0
         if k < 2:
-            q = t - m["dead"][k]; v = 1 if q < 0 else 2.2 if q < 0.034 else 0.35 * math.exp(-q * 9)
+            q = t - m["dead"][k]; v = 1 if q < 0 else 2.0 if q < 0.034 else 0.35 * math.exp(-q * 9); v = max(v, wc.ease_out(wc.ramp(t, m["brand"] + 0.45 + 0.18 * k, m["brand"] + 0.75 + 0.18 * k)) if t > m["brand"] else 0)
         elif m["dead"][1] < t < m["wave"]:
             v = 0.85 + 0.15 * math.sin(31 * t) * math.sin(7.3 * t)
         A.put("bulb", T(x, FX - 0.082, 2.048), glow=np.array((1.0, 0.55, 0.22)) * 14 * v)
         if v > 0.01:
-            A.lamp((x, FX - 0.082, 2.048), (1.0, 0.62, 0.30), 3.0 * v, radius=0.030, seen=0, reach=2.5)
+            A.lamp((x, FX - 0.082, 2.048), (1.0, 0.62, 0.30), 2.4 * v, radius=0.030, seen=0, reach=2.5)
+    q0 = m["reply"] + 0.02                                       # one answer comes all the way to us
+    if q0 < t < m["brand"]:
+        def answer(q):
+            k = wc.ease_out(wc.ramp(q, q0, q0 + 0.62)); a, b = np.array([1.30, 0.10, 1.75]), np.array([-0.50, -2.42, 1.30]); p = a + (b - a) * k; p[2] += 0.25 * math.sin(math.pi * k)
+            return T(*p) @ R("z", -15 + 60 * (1 - k)) @ R("x", -4 - 200 * (1 - k)) @ R("y", 4 + 30 * (1 - k))
+        A.move("answer", answer); A.lamp((-1.5, -3.3, 2.0), (1.0, 0.86, 0.66), 26 * wc.ramp(t, q0, q0 + 0.3), to=(-0.5, -2.4, 1.3), size=(0.3, 0.3), cone=0.8, seen=0)
+    # at the end letters, not wrong words, come down the chute
+    for k in range(9):
+        q0 = m["free"] + 0.9 + 0.42 * k
+        if q0 - 0.05 < t < q0 + 0.36:
+            A.move("letter", lambda q: T(-0.30 + 0.15 * ((k * 3) % 5), 0.03, 2.66 - 4.4 * max(0, q - q0) ** 1.4 * 1.6) @ R("y", 25 * math.sin(k * 2.1) + 90 * (q - q0)) @ R("x", 78), off=(0.2 * k, 0, 0))
     # letterboxes
     y = WALL
     for n, (x, z) in enumerate(S.data["cells"]):
@@ -258,7 +273,7 @@ def act(A, t):
 
         def ang(q):
             if own >= 0:
-                a = q - (m["domains"] + 0.30 * own); return float(wc.keys(a, [(-0.55, 0), (-0.30, 105), (0.22, 105), (0.42, 0)])) + (6 * math.exp(-14 * (a - 0.42)) * abs(math.sin(30 * (a - 0.42))) if a > 0.42 else 0)
+                a = q - (m["domains"] + 0.30 * own); return float(wc.keys(a, [(-0.75, 0), (-0.42, 108), (0.22, 105), (0.42, 0)])) + (6 * math.exp(-14 * (a - 0.42)) * abs(math.sin(30 * (a - 0.42))) if a > 0.42 else 0)
             if op is None or q < op:
                 return 7 * math.exp(-9 * max(0, q - on)) * math.sin(40 * max(0, q - on)) if q > on else 0.0
             return 112 * wc.settle(q - op, 3.2, 6.5)
@@ -268,14 +283,14 @@ def act(A, t):
             if t0 - 0.35 < t:
                 A.move("letter", lambda q: T(x + 0.45 * (1 - wc.smooth((q - t0 + 0.35) / 0.5)), y + 0.12 - 1.3 * (1 - wc.smooth((q - t0 + 0.35) / 0.5)), z - 0.01 + 0.25 * (1 - wc.smooth((q - t0 + 0.35) / 0.5))) @ R("z", 40 * (1 - wc.smooth((q - t0 + 0.35) / 0.5))) @ R("x", 62))
         elif op is not None and t > op - 0.02:
-            jump = 0.16 + 0.10 * r.random(); a0 = 14 * (r.random() - 0.5)
-            A.move("letter", lambda q: T(x, y + 0.14 - (jump + 0.14) * wc.settle(q - op - 0.05, 3.0, 8), z - 0.050) @ R("z", a0) @ R("x", 26), off=(r.random(), r.random(), 0))
+            out = 0.02 + 0.05 * r.random(); a0 = 26 * (r.random() - 0.5); tip = -8 - 16 * r.random(); lag = 0.06 + 0.10 * r.random()      # it slides over the sill and rests on it
+            A.move("letter", lambda q: T(x + 0.04 * (a0 / 26), y + 0.15 - (0.15 + out) * wc.settle(q - op - lag, 2.6, 9), z - DH / 2 + 0.030) @ R("z", a0 * wc.smooth(wc.ramp(q, op, op + 0.4))) @ R("x", tip * wc.smooth(wc.ramp(q, op + lag, op + lag + 0.3))), off=(r.random(), r.random(), 0))
 
 
 def sounds(F):
     """what this set adds to the sounds of the tiles"""
     m = F.m; E = [(t, "pop", -20, x, 1) for t, x in zip(m["dead"], (-0.3, 0.3))] + [(m["wave"], "swell", -21, 0, 1), (m["reply"] + 0.1, "swell", -23, 0, 1.335)]
-    E += [(m["brand"], "sign", -17, 0, 1), (m["free"] - 0.1, "sign", -17, 0, 0.85), (m["pay"], "sign", -17, 0, 1.1), (m["take"] - 0.2, "paper", -24, -0.2, 0.8), (m["stamp"], "stamp", -13, 0, 1), (m["fast"] + 0.2, "stop", -22, 0.2, 0.7)]
+    E += [(m["brand"] + 0.5 + 0.18 * k, "yes", -29, (-0.3, 0.3)[k], 1.5) for k in range(2)]; E += [(m["free"] + 0.95 + 0.42 * k, "paper", -30, 0, 1) for k in range(8)]; E += [(m["brand"], "sign", -17, 0, 1), (m["free"] - 0.1, "sign", -17, 0, 0.85), (m["reply"] + 0.1, "sign", -19, 0, 1.2), (m["pay"], "sign", -17, 0, 1.1), (m["take"] - 0.2, "paper", -24, -0.2, 0.8), (m["reply"] + 0.15, "paper", -22, 0.3, 0.7), (m["stamp"], "stamp", -13, 0, 1), (m["fast"] + 0.2, "stop", -22, 0.2, 0.7)]
     E += [(m["fast"] + 0.3 + 0.067 * k, "tick", -31, 0.15, 1.0 + 0.1 * (k % 2)) for k in range(16)] + [(m["warm"] + 0.1 + 0.16 * k, "tick", -31, 0.1, 0.8) for k in range(8)] + [(m["human"] + 0.3, "yes", -27, 0.1, 0.75)]
     rel = np.random.default_rng(2)
     for x, z in F.S.data["cells"][::5]:

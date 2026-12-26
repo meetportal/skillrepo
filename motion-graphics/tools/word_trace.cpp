@@ -124,7 +124,7 @@ static inline float vnoise(V3 p) {
 }
 
 struct Frame {
-  RTCScene top; const float* inst; std::vector<Light> li; V3 amb, envTop, envLow; float px;   // px: size of a pixel at distance one
+  RTCScene top; const float* inst; const float* xf; std::vector<uint32_t> at; std::vector<Light> li; V3 amb, envTop, envLow; float px;   // px: size of a pixel at distance one
 };
 
 static inline void rayset(RTCRayHit& r, V3 o, V3 d, float tn, float tf, float time, unsigned mask) {
@@ -140,7 +140,8 @@ static Hit trace(const Frame& F, V3 o, V3 d, float time, float dist0, float rnd,
   if (r.hit.geomID == RTC_INVALID_GEOMETRY_ID) return h;
   int ii = r.hit.instID[0]; const float* I = F.inst + ii * NI; const Mesh& m = meshes[(int)I[0]];
   int tri = m.map[r.hit.geomID][r.hit.primID]; const Mat& M = mats[m.M[tri]]; const float* f = M.f;
-  float X[12]; rtcGetGeometryTransform(rtcGetGeometry(F.top, ii), time, RTC_FORMAT_FLOAT3X4_COLUMN_MAJOR, X);
+  float X[12]; const float* q0 = F.xf + F.at[ii]; int nt = (int)I[1];
+  if (nt < 2) memcpy(X, q0, 48); else { float z = std::min(time, 0.99999f) * (nt - 1); int k = (int)z; z -= k; const float* q1 = q0 + 12 * k; for (int j = 0; j < 12; j++) X[j] = q1[j] * (1 - z) + q1[j + 12] * z; }
   V3 cx = v3(X), cy = v3(X + 3), cz = v3(X + 6);
   float u = r.hit.u, v = r.hit.v, w = 1 - u - v;
   const uint32_t* T = &m.T[3 * tri]; const float* N = &m.N[9 * tri];
@@ -197,7 +198,8 @@ static V3 direct(const Frame& F, const Hit& h, V3 v, float time, Smp& s, bool gl
   int n = (int)F.li.size(); V3 bd{0, 0, 0}, bs{0, 0, 0}, bl{0, 0, 0}; float bt = 0, sum = 0, bw = 0;
   V3 kd = h.alb * (1 - h.metal), f0 = mix(V3{h.f0, h.f0, h.f0}, h.alb, h.metal);
   float al = std::max(0.03f, h.rough * h.rough), nv = std::max(0.02f, dot(h.n, v)); bool sp = gloss && h.rough >= SMOOTH;
-  for (int i = 0; i < n; i++) {
+  int stepi = !spec && n > 6 ? 2 : 1, i0 = stepi > 1 ? (int)(s.one() * 1.9999f) : 0;     // a bounced ray asks every second lamp
+  for (int i = i0; i < n; i += stepi) {
     const Light& L = F.li[i]; V3 q; float w;
     float ua = frac(a + i * 0.618034f), ub = frac(b + i * 0.381966f);
     if (L.type != 1) {
@@ -212,9 +214,12 @@ static V3 direct(const Frame& F, const Hit& h, V3 v, float time, Smp& s, bool gl
       sum += k; float p = k / sum; if (pick < p) { pick /= p; bd = cd; bs = cs; bl = d; bt = r; bw = k; } else pick = (pick - p) / (1 - p);
     } else {
       V3 c0 = L.p - h.p; float d2 = dot(c0, c0), r = sqrtf(d2); if (r <= L.r) continue; if (L.range > 0 && r > L.range) continue;
-      V3 dc = c0 * (1 / r); V3 t = norm(fabsf(dc.z) < 0.9f ? cross(dc, V3{0, 0, 1}) : cross(dc, V3{1, 0, 0})), k2 = cross(dc, t);
+      V3 dc = c0 * (1 / r); V3 d = dc;
+      if (L.r > 0.03f * r) {
+      V3 t = norm(fabsf(dc.z) < 0.9f ? cross(dc, V3{0, 0, 1}) : cross(dc, V3{1, 0, 0})), k2 = cross(dc, t);
       float cm = sqrtf(std::max(0.f, 1 - L.r * L.r / d2)), ct = 1 - ua * (1 - cm), st = sqrtf(std::max(0.f, 1 - ct * ct)), ph = 2 * PI * ub;
-      V3 d = dc * ct + t * (st * cosf(ph)) + k2 * (st * sinf(ph)); w = 2 * PI * (1 - cm); if (cm > 0.9999f) w = PI * L.r * L.r / d2;
+      d = dc * ct + t * (st * cosf(ph)) + k2 * (st * sinf(ph)); w = 2 * PI * (1 - cm);
+      } else w = PI * L.r * L.r / d2;
       float nl = dot(h.n, d); if (nl <= 0) { if (h.trans <= 0) continue; nl = -nl * h.trans; } else if (dot(h.ng, d) <= 0) continue;
       V3 fd = kd * (nl / PI), fs{0, 0, 0};
       if (sp) { V3 H = norm(d + v); float hv = std::max(0.f, dot(H, v)), fr = powf(1 - hv, 5); fs = (f0 + (V3{1, 1, 1} - f0) * (fr * (1 - h.rough * 0.7f))) * (ggxD(std::max(0.f, dot(h.n, H)), al) * smithV(nv, nl, al) * nl); }
@@ -226,7 +231,7 @@ static V3 direct(const Frame& F, const Hit& h, V3 v, float time, Smp& s, bool gl
   if (bw <= 0) return {0, 0, 0};
   V3 o = h.p + h.ng * (dot(bl, h.ng) > 0 ? 3e-4f : -3e-4f);
   if (blocked(F, o, bl, bt * 0.999f - 3e-4f, time)) return {0, 0, 0};
-  float g = sum / bw; if (spec) *spec = bs * g; return bd * g;
+  float g = stepi * sum / bw; if (spec) *spec = bs * g; return bd * g;
 }
 
 static V3 env(const Frame& F, V3 d) { return mix(F.envLow, F.envTop, clampf(d.z * 0.5f + 0.5f, 0, 1)); }
@@ -268,14 +273,14 @@ static Cam camAt(const float* c, float t) {   // two poses: position, right, up,
 // opt: 0 clamp of bounced light, 1 fog density, 2 blades, 3 least samples, 4 seed, 5 fog anisotropy, 6 fog falloff height (0 none), 7 noise that is good enough
 extern "C" int wt_render(int W, int H, int spp, const float* cam, int ni, const float* inst, const float* xf, int nl, const float* lp, const float* env6, const float* amb, const float* opt,
                          float* out, float* alb, float* nor, float* fog, float* dep) {
-  Frame F; F.inst = inst; F.amb = v3(amb); F.envTop = v3(env6); F.envLow = v3(env6 + 3);
+  Frame F; F.inst = inst; F.xf = xf; F.amb = v3(amb); F.envTop = v3(env6); F.envLow = v3(env6 + 3);
   F.top = rtcNewScene(dev); rtcSetSceneBuildQuality(F.top, RTC_BUILD_QUALITY_MEDIUM);
   size_t off = 0;
   for (int i = 0; i < ni; i++) {
     const float* I = inst + i * NI; int nt = (int)I[1]; const Mesh& m = meshes[(int)I[0]];
     RTCGeometry G = rtcNewGeometry(dev, RTC_GEOMETRY_TYPE_INSTANCE); rtcSetGeometryInstancedScene(G, m.s); rtcSetGeometryTimeStepCount(G, nt);
     for (int t = 0; t < nt; t++) rtcSetGeometryTransform(G, t, RTC_FORMAT_FLOAT3X4_COLUMN_MAJOR, xf + off + 12 * t);
-    off += 12 * nt; rtcSetGeometryMask(G, 3); rtcCommitGeometry(G); rtcAttachGeometryByID(F.top, G, i); rtcReleaseGeometry(G);
+    F.at.push_back((uint32_t)off); off += 12 * nt; rtcSetGeometryMask(G, 3); rtcCommitGeometry(G); rtcAttachGeometryByID(F.top, G, i); rtcReleaseGeometry(G);
   }
   rtcCommitScene(F.top);
   int fogl = -1;

@@ -51,7 +51,7 @@ class Film:
         self.place.build(self.S)
         for g in self.spec.get("guesses", []):
             g = dict(g); b = self.S.boards[g.pop("board")]
-            for k in ("land", "turn", "leave", "until"):
+            for k in ("land", "turn", "leave", "until", "rattle"):
                 if g.get(k) is not None:
                     g[k] = self.when(g[k])
             if "late" in g:
@@ -84,7 +84,12 @@ class Film:
 
     def camera(self, f, s=None):
         """camera row at frame f (may be a fraction)"""
-        s = s or self.shot(int(f)); t = f / FPS; t0, t1 = s["f0"] / FPS, s["f1"] / FPS; ks = s["cam"] if isinstance(s["cam"], list) else [s["cam"]]
+        s = s or self.shot(int(f)); t = f / FPS
+        if hasattr(self.place, "camera"):          # place.py may drive the camera itself: a wc.cam_row(...) or None
+            c = self.place.camera(self, t, s)
+            if c is not None:
+                return c
+        t0, t1 = s["f0"] / FPS, s["f1"] / FPS; ks = s["cam"] if isinstance(s["cam"], list) else [s["cam"]]
         def tm(k, i):
             if "t" in k:
                 return self.when(k["t"]) if isinstance(k["t"], dict) else t0 + k["t"]
@@ -147,7 +152,7 @@ class Film:
         A = self.frame(f); cam = np.stack([self.camera(f, self.shot(f)), self.camera(f + SHUTTER, self.shot(f))])
         amb = np.array(A.amb, float) * (np.ones(3)); names = set(self.tr.ids); inst = [i for i in A.inst if i[0] in names]
         B = self.tr.render(inst, A.rows, cam, size, spp, amb, A.env, fog=A.fog, seed=self.spec.get("seed", 1) + (f if self.spec.get("live_noise") else 0))
-        return B if raw else dev.develop(B, A.look, f)
+        return (B, A.look) if raw else dev.develop(B, A.look, f)
 
 
 def sheet(imgs, labels, cols, path, w=270):
@@ -169,19 +174,29 @@ def main():
     ap = argparse.ArgumentParser(description="Render a word-guess film"); ap.add_argument("id"); ap.add_argument("--frames"); ap.add_argument("--size", type=float, default=1.0); ap.add_argument("--spp", type=int, default=0)
     ap.add_argument("--out"); ap.add_argument("--sheet"); ap.add_argument("--cols", type=int, default=6); ap.add_argument("--threads", type=int, default=4); ap.add_argument("--quality", default="balanced"); ap.add_argument("--ext", default="png"); ap.add_argument("--redo", action="store_true")
     a = ap.parse_args(); t0 = time.time(); F = Film(a.id, a.threads); dev = wc.Developer(a.quality); size = (round(1080 * a.size / 2) * 2, round(1920 * a.size / 2) * 2); spp = a.spp or F.spec.get("samples", 10)
+    from concurrent.futures import ThreadPoolExecutor
+    pool, jobs = ThreadPoolExecutor(1), []
+
+    def finish(B, look, f, p):
+        m = dev.develop(B, look, f)
+        if a.sheet:
+            im.append(m)
+        else:
+            tmp = p.with_suffix(".tmp." + a.ext); cv2.imwrite(str(tmp), m[..., ::-1], [cv2.IMWRITE_PNG_COMPRESSION, 1]); tmp.rename(p)
     out = pathlib.Path(a.out) if a.out else OUT / a.id / "frames"; out.mkdir(parents=True, exist_ok=True); fr = frames_of(a.frames, F.n) if a.frames else list(range(F.n))
     print(f"set ready in {time.time() - t0:.1f} s, {F.tr.tris} triangles, {len(fr)} frames, {size[0]}x{size[1]}, {spp} samples", flush=True); im = []; t0 = time.time(); k = 0
     for f in fr:
         p = out / f"{f:04d}.{a.ext}"
         if p.exists() and not a.redo and not a.sheet:
             continue
-        m = F.render(f, size, F.shot(f).get("samples", spp) if not a.spp else spp, dev); k += 1
-        if a.sheet:
-            im.append(m)
-        else:
-            tmp = p.with_suffix(".tmp." + a.ext); cv2.imwrite(str(tmp), m[..., ::-1], [cv2.IMWRITE_PNG_COMPRESSION, 1]); tmp.rename(p)
+        B, look = F.render(f, size, F.shot(f).get("samples", spp) if not a.spp else spp, raw=True); k += 1
+        if len(jobs) > 1:
+            jobs.pop(0).result()
+        jobs.append(pool.submit(finish, B, look, f, p))      # noise removal and grade run while the next frame is traced
         if k % 10 == 0 or f == fr[-1]:
             print(f"frame {f}  {(time.time() - t0) / k:.2f} s each", flush=True)
+    for j in jobs:
+        j.result()
     if a.sheet:
         sheet(im, [f"{f}  {f / FPS:.1f}" for f in fr], a.cols, a.sheet)
 

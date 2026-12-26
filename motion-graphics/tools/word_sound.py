@@ -74,6 +74,8 @@ def events(F):
                 pan = 0.35 * (c + g["col"] - mid) / max(1, mid)
                 if not g["set"] and g["land"][c] < end:
                     E.append((g["land"][c], "land", -13, pan, 1 + 0.03 * c))
+                if g["rattle"] is not None:
+                    E.append((g["rattle"] + 0.09 * c + 0.03, "stop", -24, pan, 0.8 + 0.06 * c))
                 if g["turn"][c] is not None and g["turn"][c] < end:
                     q = g["turn"][c] + b.TURN * 0.92; m = g["marks"][c]; E += [(g["turn"][c], "turn", -25, pan, 1), (q, "stop", -21, pan, 1)]
                     if m == "yes":
