@@ -113,7 +113,7 @@ def word(im, text, cx, top, cap, ramp=15, t=99, mode='slam', out=None, depth=3, 
         dx = dy = 0; g = glyph(ch, cap)
         if ch != ' ' and tt >= 0:
             if mode == 'slam' and tt < 4:
-                k = [1.22, 1.1, .94, 1.03][int(tt)]; c2 = max(4, int(cap * k)); g = glyph(ch, c2)
+                k = min([1.22, 1.1, .94, 1.03][int(tt)], 186 / (w + 4)); c2 = max(4, int(cap * k)); g = glyph(ch, c2)
                 dx = int((x + adv / 2 - cx) * (k - 1) - (c2 - cap) * .3); dy = -(c2 - cap) // 2
             elif mode == 'drop': dy = int([-34, -20, -8, 2, 3, 1][int(tt)]) if tt < 6 else 0
             elif mode == 'rise': dy = int([30, 18, 8, -4, -3, -1][int(tt)]) if tt < 6 else 0

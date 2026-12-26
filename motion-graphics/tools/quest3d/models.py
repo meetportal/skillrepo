@@ -125,7 +125,7 @@ def cobra(s, c, k=1., yaw=0., pitch=0., roll=0., jaw=0., hood=1., tongue=0., sli
         E = M @ rot(d * .42, -.42, -d * .30)
         s.ell(at(d * .37, .33, .66), (.21 * k, .20 * k, .13 * k), 21, E, e21=glow, e22=slit)
         s.new()
-        s.cap(at(d * .15, .38, .80), at(d * .56, .56, .56), .10 * k, 9, rb=.06 * k)   # heavy brow
+        s.cap(at(d * .15, .38, .80), at(d * .56, .56, .56), .10 * k, 10, rb=.06 * k, u=(.95, 1.0), ref=M @ V(0, 1, .1))   # heavy brow
         s.cap(at(d * .13, .10, 1.27), at(d * .16, .11, 1.24), .035 * k, 3)
         s.new()
 
