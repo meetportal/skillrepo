@@ -211,7 +211,8 @@ def hoarding():
         uv += [(0, 0)] * 6; ob = mesh(f"slat{i}", v, f, mats, (-W / 2 + p * (i + .5), y, z0), uv=uv); O[f"slat{i}"] = ob
         for k, q in enumerate(ob.data.polygons): q.material_index = min(k, 3)
     for x in (-W / 2 - .14, W / 2 + .14): box((x, y, z0 + Hh / 2), (.2, .5, Hh + .6), MATS["trimred"] if "trimred" in MATS else paint("trimred", (.62, .05, .06), .35, coat=.5), .02)
-    for z in (z0 - .16, z0 + Hh + .16): box((0, y, z), (W + .5, .5, .24), paint("trimred", (.62, .05, .06), .35, coat=.5), .02)
+    for z in (z0 - .16, z0 + Hh + .16): box((0, y, z), (W + .54, .54, .24), paint("trimred", (.62, .05, .06), .35, coat=.5), .02)
+    box((0, y + .32, z0 + Hh / 2), (W, .06, Hh), paint("backing", (.03, .05, .05), .8))      # no sky between the slats
     for x in (-3.2, -1.1, 1.1, 3.2): cyl((x, y + .1, 15), (x, y + .1, z0), .08, steel, 12); cyl((x, y + 2.4, 15), (x, y + .2, z0 + Hh * .7), .06, steel, 10)
     for x in (-2.8, -.95, .95, 2.8):
         cyl((x, y, z0 + Hh + .3), (x, y - 1.3, z0 + Hh + .75), .03, steel, 10); cyl((x, y - 1.3, z0 + Hh + .5), (x, y - 1.3, z0 + Hh + .8), .22, MATS["shade"], 20, r2=.06)

@@ -23,7 +23,9 @@ class Pose(dict):
     def put(s, n, loc, rot=(0, 0, 0), sc=1): s[n] = (tuple(loc) if loc is not None else None, tuple(rot), sc)
     def cage(s, z, rx=0, ry=0, dx=0):
         s.put("cage", (dx, 0, z), (rx, ry, 0)); s.put("cable", (dx, 1.4, z + 2.85), (0, 0, 0), (1, 1, max(.1, 18.1 - z - 2.85)))
-    def post(s, i, z, y=1.15, sway=0): x = (i - 1) * 1.13; s.put(f"post{i}", (x, y, z), (0, sway, 0)); s.put(f"cable{i}", (x + 1.8 * sway, y, z + 1.78), (0, 0, 0), (1, 1, max(.1, 18.4 - z - 1.78)))
+    def post(s, i, z, y=1.15, sway=0):
+        x = (i - 1) * 1.13; s.put(f"post{i}", (x, y, z), (0, sway, 0)); a = Vector((x + 1.8 * sway, y, z + 1.78)); b = Vector((x, y, 18.4)) if y > .5 else Vector((x * .55, 1.4, 18.95)); d = b - a      # out on the terrace the ropes lean back to the beam
+        s.put(f"cable{i}", a, tuple(d.to_track_quat("Z", "Y").to_euler()) if y <= .5 else (0, 0, 0), (1, 1, max(.1, d.length)))
     def tower(s, z, lean=0, t=0, ry=0, rx=0):
         s.put("bundle", (0, 0, z), (rx, ry, 0)); s.put("listboard", (0, .24 - .02 * abs(lean), 1.05), (0, .05 * math.sin(t * 5.2) * (1 + abs(lean) * 3) - .02, 0)); E = []
         for k, (x, y, q, a, fl) in enumerate(STACK):
@@ -89,7 +91,7 @@ def inv_fall(P, t, z):
     for k in range(7):
         R = random.Random(k + 3); lag = R.uniform(.9, 2.6); u = t - T_FALL; x = (-1.1 + k * .37); P.put(f"inv{k}", (x + .2 * math.sin(t * 7 + k), .2 + .25 * math.sin(k * 2.1), z + 2.3 + lag * ease(t, T_FALL, T_CRASH, 2) * (.4 + k * .22)), (.5 * math.sin(t * 8 + k), .6 * math.sin(t * 6.3 + k * 2), .7 * math.sin(t * 5 + k * 1.7)), .75)
 def s_fall(t, P):
-    z = fall_z(t); s = ss(t, T_FALL, T_CRASH); P.put("cage", (0, 0, z), (.03 * math.sin(t * 23), .05 * math.sin(t * 17), 0)); P.put("trunk", (0, 1.05, z + .12 * abs(math.sin(t * 15))), (.05 * math.sin(t * 19), .06 * math.sin(t * 13), 0)); P.put("cable", (0, 1.4, z + 2.8), (.25 * math.sin(t * 9), .2 * math.sin(t * 8), 0), (1, 1, 2.6)); inv_fall(P, t, z)
+    z = fall_z(t); s = ss(t, T_FALL, T_CRASH); P.put("cage", (0, 0, z), (.03 * math.sin(t * 23), .05 * math.sin(t * 17), 0)); P.put("trunk", (0, 1.05, z + .12 * abs(math.sin(t * 15))), (.05 * math.sin(t * 19), .06 * math.sin(t * 13), 0)); P.put("cable", (0, 1.4, z + 2.8), (.1, 1.25 * ease(t, T_FALL - .05, T_FALL + .35, 2) + .12 * math.sin(t * 19), 0), (1, 1, 1.15)); inv_fall(P, t, z)
     zc = z + mix(1.0, .75, s); return look((-.6, -8.6, zc + mix(1.8, .2, s)), (-1.42, .5, zc + .35), lens_for(6.75, 9.2), 5.6, (0, .45, zc), .05 * math.sin(t * 11)), light(DAY, DUSK, ss(t, T_FALL + .1, T_CRASH), room=1.3, cage=1.2)
 def wreck(P, t, fl=True):
     P.put("cage", (0, 0, .44), (0, -.055, 0)); P.put("trunk", (-.12, .62, .56), (.0, .13, .05)); P.burst(9) if BURST is not None else None
@@ -99,7 +101,7 @@ def wreck(P, t, fl=True):
 def s_crash(t, P):
     wreck(P, t); u = t - T_CRASH; k = ring(t, T_CRASH, .07, 9, 6); P.put("cage", (0, 0, .44 + .05 * abs(ring(t, T_CRASH, 1, 6, 6))), (0, -.055 * ease(t, T_CRASH, T_CRASH + .16), 0)); b = ease(t, T_CRASH, T_CRASH + .2); P.put("trunk", (-.12 * b, mix(1.05, .62, b), .56 + .16 * abs(ring(t, T_CRASH, 1, 3, 5))), (0, .13 * b + .04 * ring(t, T_CRASH, 1, 4, 5), .05 * b))
     for q in range(7): P.put(f"inv{q}", ((-1.72, 1.7, -1.62, 1.8, -1.85, 1.66, -1.7)[q] + .08 * math.sin(t * 3 + q), -.35 - .1 * (q % 3), max(1.0 + .25 * q, 3.3 + .33 * ((q * 3) % 7) - 4.2 * u)), (.6 * math.sin(t * 3.4 + q), .7 * math.sin(t * 2.9 + 2 * q), .6 * math.sin(t * 2.3 + q)), .62)
-    return look((-.9, -6.6, .8 + k), (-.05, .5, 2.05 + k), lens_for(3.9, 7.2), 5.6, (0, 0, 1)), light(DUSK, room=.25, room0=2.2, fill=.6, spam=mix(3.6, 2.2, ss(t, T_CRASH, T_CRASH + .5)), sky=.16, cage=.12)
+    return look((-.8, -6.4, 2.35 + k), (-.05, .5, 2.2 + k), lens_for(3.9, 7.2), 5.6, (0, 0, 1)), light(DUSK, room=.25, room0=2.2, fill=.6, spam=mix(3.6, 2.2, ss(t, T_CRASH, T_CRASH + .5)), sky=.16, cage=.12)
 LAND = [(.0, -2.0, .55, .1), (-.95, -1.9, .1, -.5), (.95, -1.75, .12, .4), (1.35, -3.0, .1, -.25), (-1.2, -3.1, .1, .2), (.3, -3.6, .1, .7), (-1.5, -2.4, .1, .9)]
 def pile(x, y, r):
     e = BURST[-1]; q = e[(abs(e[:, 0] - x) < r) & (abs(e[:, 1] - y) < r)]; return float(np.sort(q[:, 2])[-3:].max()) + .1 if len(q) else .06
@@ -112,7 +114,7 @@ def three_z(i, t): return 8.15 + 6.4 * (1 - ease(t, T_DARK + .12 + i * .19, T_DA
 def s_three(t, P):
     for i in range(3): P.post(i, three_z(i, t), .75, .02 * math.sin(t * 2.6 + i) * (1 - ss(t, T_DARK, T_WARM) * .6))
     k = ss(t, T_DARK + .1, T_WARM); P.sign = "alag"; P["show"] = ["alag"]
-    return look((mix(-1.9, -.5, k), -7.4, 9.0), (0, .5, 9.95), lens_for(3.85, 8.1), 5, (0, 1.6, 10)), light(DUSK, DAY, .55 * ss(t, T_DARK, T_WARM), room=mix(.25, 1.1, ss(t, T_DARK + .1, T_DARK + .8)), post=1.6, shaft=mix(.5, 3.4, ss(t, W(38) - .15, W(38) + .25)))
+    return look((mix(-1.15, -.3, k), -7.4, 9.0), (0, .5, 9.95), lens_for(3.85, 8.1), 5, (0, 1.6, 10)), light(DUSK, DAY, .55 * ss(t, T_DARK, T_WARM), room=mix(.25, 1.1, ss(t, T_DARK + .1, T_DARK + .8)), post=1.6, shaft=mix(.5, 3.4, ss(t, W(38) - .15, W(38) + .25)))
 def warm_z(t): return mix(2.6, 15.0, ss(t, T_WARM - .25, T_ROOF + .55))
 def s_warm(t, P):
     wreck(P, t); z = warm_z(t); P["env"] = None
@@ -120,22 +122,32 @@ def s_warm(t, P):
     P.put("cage", (0, 0, .1), (0, -.055, 0)); P.put("trunk", (0, 0, -60)); k = ss(t, T_WARM, T_ROOF); L = light(DUSK, DAY, .25 + .75 * k, post=2.5, cage=0)
     for f in range(6): L[f"room{f}"] = .12 + 1.5 * ss(z + 1.6, f * 3, f * 3 + 1.4)
     L["room0"] = .5; return look((1.2, -38, 9.2), (.0, .5, 8.9), lens_for(11.0, 38.5), 11, None), L
+TERR = -.06      # in front of the legs of the headframe
 def s_roof(t, P):
     z = 15 + .03 * ring(t, T_ROOF + .3, 1, 3, 4) - .5 * (1 - ease(t, T_ROOF - .1, T_ROOF + .4)); P.slats(t, [(-9, 0, 0)])
-    for i in range(3): P.post(i, z, 1.0, .012 * math.sin(t * 2.4 + i))
+    for i in range(3): P.post(i, z, TERR, .012 * math.sin(t * 2.4 + i))
     fl = []
     for k in range(26):
         R = random.Random(k); t0 = T_ROOF + .45 + k * .045; u = t - t0; i = k % 3; a = R.uniform(-1, 1); x0 = (i - 1) * 1.13
-        fl.append(((x0 + a * 1.9 * u * u + .1 * math.sin(u * 9 + k), .45 - 1.0 * ease(u, 0, .25) - 1.2 * u, z + 1.12 + 1.1 * u + 2.6 * u * u), (1.2 + .5 * math.sin(u * 13 + k), .4 * math.sin(u * 7 + k), a * 1.2 * u), min(1, .55 + 1.5 * u) * .8) if u > 0 else ((0, 0, -80), (0, 0, 0), 1))
+        fl.append(((x0 + a * 1.9 * u * u + .1 * math.sin(u * 9 + k), TERR - .5 - .7 * ease(u, 0, .25) - .3 * u, z + 1.12 + 1.1 * u + 2.6 * u * u), (1.2 + .5 * math.sin(u * 13 + k), .4 * math.sin(u * 7 + k), a * 1.2 * u), min(1, .55 + 1.5 * u) * .8) if u > 0 else ((0, 0, -80), (0, 0, 0), 1))
     P["fly"] = fl; e = ease(t, T_REPLY - .26, T_REPLY + .10, 3); w = ring(t, T_REPLY + .05, .06, 3, 3.5)
-    P.put("reply", mv((0, .4, z + 1.15), (-.5, -2.35, 18.2), e) if e > 0 else (0, 0, -90), (mix(-1.2, .06, e), w * .5 + .025 * math.sin(t * 2.3), (1 - e) * 1.6 + w), mix(.3, 1.62, e))
+    P.put("reply", mv((0, TERR - .6, z + 1.15), (-.5, -2.35, 18.2), e) if e > 0 else (0, 0, -90), (mix(-1.2, .06, e), w * .5 + .025 * math.sin(t * 2.3), (1 - e) * 1.6 + w), mix(.3, 1.62, e))
     return look((.9 - .5 * ss(t, T_ROOF, T_BOARD), -11.6, 15.6), (-1.18, .3, 16.75), lens_for(mix(6.7, 6.4, ss(t, T_ROOF, T_BOARD)), 12.1), 4, mv((0, .5, 16), (0, -2.3, 16.3), e)), light(DAY, post=1.6, board=0, room=.9)
+def mail(t, t1, n=26, gap=.115):
+    """replies keep leaving the shops, out to the right, under the words"""
+    fl = []
+    for k in range(n):
+        R = random.Random(k + 50); u = t - t1 - k * gap; i = k % 3; a = R.uniform(-.4, 1)
+        fl.append((((i - 1) * 1.13 + a * .9 * u + 1.5 * u * u, TERR - .5 - .9 * ease(u, 0, .25) - .9 * u, 15 + 1.12 + 1.15 * u + .25 * math.sin(u * 5 + k) * min(1, u * 3)), (1.25 + .4 * math.sin(u * 8 + k), .35 * math.sin(u * 6 + k), .5 * a * u), min(1, .55 + 1.5 * u) * .8) if u > 0 else ((0, 0, -80), (0, 0, 0), 1))
+    return fl
 def s_board(t, P):
-    P.slats(t, [(W(47) - .16, 2, 3)]); k = ss(t, T_BOARD - .2, T_FREE + .2); [P.post(i, 15, 1.0, .01 * math.sin(t * 2 + i)) for i in range(3)]
+    P["fly"] = mail(t, W(48))
+    P.slats(t, [(W(47) - .16, 2, 3)]); k = ss(t, T_BOARD - .2, T_FREE + .2); [P.post(i, 15, TERR, .01 * math.sin(t * 2 + i)) for i in range(3)]
     return look((mix(-6.5, -2.6, k), mix(-15, -17.5, k), mix(15.4, 17.4, k)), (mix(-.4, 0, k), 2.6, mix(20.2, 20.9, k)), lens_for(mix(9.3, 9.0, k), 20), 8, (0, 3, 21)), light(DAY, board=ease(t, W(47) + .3, W(47) + .9) * .9, post=2, blank=(2,))
 def s_offer(t, P):
-    P.slats(t, [(W(54) - .22, 0, 1), (W(58) - .34, 1, 2)]); [P.post(i, 15, 1.0, .015 * math.sin(t * 2 + i)) for i in range(3)]; k = ss(t, T_FREE, N / FPS + .5)
-    return look((mix(15.4, 14.0, k), mix(-13.6, -14.6, k), 18.9), (.05, 3, mix(21.45, 21.6, k)), lens_for(mix(8.2, 7.75, k), 22.8), 9, (0, 3, 22)), light(DAY, board=mix(.9, 1.25, ss(t, W(58), W(62))), sun=mix(1, .75, k), room=1, post=2.2, blank=())
+    P["fly"] = mail(t, W(58) + .2)
+    P.slats(t, [(W(54) - .22, 0, 1), (W(58) - .34, 1, 2)]); [P.post(i, 15, TERR, .015 * math.sin(t * 2 + i)) for i in range(3)]; k = ss(t, T_FREE, N / FPS + .5)
+    return look((mix(15.4, 14.0, k), mix(-13.6, -14.6, k), 18.9), (.05, 3, mix(21.45, 21.6, k)), lens_for(mix(8.35, 7.6, k), 22.8), 9, (0, 3, 22)), light(DAY, board=mix(.9, 1.25, ss(t, W(58), W(62))), sun=mix(1, .75, k), room=1, post=2.2, blank=())
 FN = {n: globals()["s_" + n] for n in SHOT}
 
 def setup(scale, spp):
@@ -194,7 +206,7 @@ def apply_light(O, L):
         k = L.get("room" + n[4:], L["room"]) if n.startswith("bulb") else {"cagebulb": L["cage"], "spamword": L["spam"], "fest": .4 + .5 * L["room"]}.get(n, L["post"] if n.startswith("window") else 1); s.default_value = p * k
     for k in range(3): O[f"blank:board{k}"].default_value = float(k in L["blank"])
     O["sky"].default_value = L["sky"]; O["skytint"].default_value = (*L["tint"], 1); O["skyrot"].default_value = (0, 0, L.get("skyrot", 2.2))
-KEYS = dict(list=4, dial=[*range(0, 14), 17, 25], spam=[0, 2, 4, 7, 10, 14, 17, 20, 24, 28, 32, 35], ride=8, almost=2, top=3, fall=8, crash=[0, 3, 7, 12, 15, 18, 22, 25, 29, 32], invoice=[0, 9, 18, 27, 36, 45, 54], three=[0, 8, 16, 26, 36, 46, 54, 83], warm=7, roof=[0, 10, 17, 23, 29, 34, 40, 48, 65], board=[0, 8, 12, 16, 21, 28, 44, 66, 89], offer=[0, 6, 10, 14, 19, 26, 46, 50, 54, 59, 66, 100, 138])
+KEYS = dict(list=4, dial=[*range(0, 14), 17, 25], spam=[0, 2, 4, 7, 10, 14, 17, 20, 24, 28, 32, 35], ride=8, almost=2, top=3, fall=[0, 5, 7, 8, 10, 12, 15, 20, 25, 30, 35], crash=[0, 3, 7, 12, 15, 18, 22, 25, 29, 32], invoice=[0, 9, 18, 27, 36, 45, 54], three=[0, 8, 16, 26, 36, 46, 54, 83], warm=7, roof=[0, 10, 17, 23, 29, 34, 40, 48, 65], board=[0, 8, 12, 16, 21, 28, 35, 42, 49, 56, 63, 70, 77, 84, 89], offer=[0, 6, 10, 14, 19, 26, 46, 50, 54, 59, 66, 73, 80, 87, 94, 101, 108, 115, 122, 130, 138])
 def keys(n):
     """frames of a shot that are really traced"""
     a, b = SHOT[n]; k = KEYS.get(n, 0)

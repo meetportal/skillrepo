@@ -127,6 +127,6 @@ def main(a):
     for f in fr[::val("--step", 1)]:
         d = out / f"f{f:04d}.png"
         if d.exists() and "--again" not in a: continue
-        n = next(k for k, (x, y) in film.SHOT.items() if x <= f < y); t = time.time(); m = NS.get(n, N); m = 28 if n == "three" and f < x + 38 else m; s = P.frame(f, m if "--n" not in a else N); im = grade(s, f, n); cv2.imwrite(str(d) + ".tmp.png", im[..., ::-1], [cv2.IMWRITE_PNG_COMPRESSION, 2]); os.rename(str(d) + ".tmp.png", d)
+        n = next(k for k, (x, y) in film.SHOT.items() if x <= f < y); t = time.time(); m = NS.get(n, N); m = 28 if n == "three" and f < film.SHOT[n][0] + 38 else m; s = P.frame(f, m if "--n" not in a else N); im = grade(s, f, n); cv2.imwrite(str(d) + ".tmp.png", im[..., ::-1], [cv2.IMWRITE_PNG_COMPRESSION, 2]); os.rename(str(d) + ".tmp.png", d)
         print(f"DEV {f} {n} {time.time() - t:.2f}s holes {getattr(P, 'holes', 0):.4f}", flush=True)
 if __name__ == "__main__": main(sys.argv[1:])
