@@ -319,7 +319,7 @@ class GL:
                    "mirror": c.program(vertex_shader=src(VERT, clip="0.012"), fragment_shader=src(FRAG, "MIRROR")),
                    "probe": c.program(vertex_shader=src(VERT), fragment_shader=src(FRAG, "PROBE"))}
         head = FRAG[:FRAG.index("void main()")].replace("in vec3 vW; in vec3 vN; in vec2 vUV; flat in vec4 vX; in vec3 vT; in vec3 vV; in float vAO; in float vTh; in float vSc;", "in vec3 vD;")
-        self.sky = c.program(vertex_shader=SKYV, fragment_shader=src(head + "void main(){ vec3 d = normalize(vD); if(uMap > .999){ oC = vec4(.01,.018,.045,9e3); return; } vec3 s = sky(d,0.); oC = vec4(fogged(s,d,1500.,uCam)*1.,9e3); }"))
+        self.sky = c.program(vertex_shader=SKYV, fragment_shader=src(head + "void main(){ vec3 d = normalize(vD); vec3 nv = vec3(.01,.018,.045); if(uMap > .999){ oC = vec4(nv,9e3); return; } vec3 s = fogged(sky(d,0.),d,1500.,uCam); oC = vec4(mix(s,nv,uMap),9e3); }"))
         self.dep = c.program(vertex_shader=src(DEPTHV), fragment_shader=DEPTHF)
         self.dep4 = c.program(vertex_shader=src(DEPTHV4), fragment_shader=DEPTHF4)
         self.part = c.program(vertex_shader=PARTV, fragment_shader=PARTF)

@@ -66,7 +66,7 @@ tools/drive.sh finish 230-english-my-drive my-name
 
 Voice first (`studio/public/vo/<id>/vo.wav`, `words.json`), then the plan until `check` is quiet, then a still of every shot at full size, then the film. Run `film` detached (`setsid nohup`) and wait in the same turn; it goes on where it stopped.
 
-Times on four cores: setup about 3 minutes, a place loads in 5 s, a still with 8 passes 4 to 8 s, the coarse preview of a whole film 6 to 7 minutes, the film with 16 passes 5 to 6 s per frame (three processes side by side; `film` does that), so 28 s of film take about 80 minutes. Triangles cost as much as pixels: use `car_low` for parked cars, `cheap_fir` for forests, and grass only along the part of the road that is seen.
+Times on four cores: setup about 3 minutes, a place loads in 5 s, a still with 8 passes 4 to 8 s, the coarse preview of a whole film 6 to 7 minutes, the film with 16 passes 5 to 6 s per frame (three processes side by side; `film` does that), so 28.5 s of film took 73 minutes, and one shot again 2 to 10. Rendering again only what changed: delete those frames in `out/drive/<id>/frames/` and run `film` with the shot's name. Triangles cost as much as pixels: use `car_low` for parked cars, `cheap_fir` for forests, and grass only along the part of the road that is seen.
 
 ## film.json
 
@@ -165,6 +165,8 @@ A valley: `np.clip((-x - 16) / 95, 0, 1) ** 1.1 * 85` for the left wall, the sam
 `qa.py` lists `unsafe_frames` and `edge_clipping` for most frames because the scene fills the picture; the safe area is measured by `check`.
 
 ## Limits
+
+- When the curl folds down again, buildings cut through the names on the map: let the name groups shrink away first (`scale` keys about `W.anchors`).
 
 - Wet reflections work on flat ground at height 0 only; hills are dry.
 - Vehicles do not collide and suspension is only suggested. No people. Glass is dark, the cab behind it is simple.

@@ -741,7 +741,8 @@
    "hide": [
     "spam_lit",
     "spam_dark",
-    "maplabels"
+    "maplabels",
+    "mapspam"
    ],
    "cast": [
     {
@@ -901,6 +902,7 @@
    "hide": [
     "spam_lit",
     "maplabels",
+    "mapspam",
     "spam_dark"
    ],
    "dash": {
@@ -990,6 +992,7 @@
    },
    "hide": [
     "maplabels",
+    "mapspam",
     "spam_dark",
     "bigspam"
    ],
@@ -1124,6 +1127,7 @@
    },
    "hide": [
     "maplabels",
+    "mapspam",
     "spam_dark",
     "bigspam"
    ],
@@ -1235,6 +1239,7 @@
    "hide": [
     "spam_dark",
     "maplabels",
+    "mapspam",
     "bigspam"
    ],
    "cast": [
@@ -1396,6 +1401,7 @@
    "place": "city",
    "hide": [
     "maplabels",
+    "mapspam",
     "bigspam"
    ],
    "look": "night-red",
@@ -1590,6 +1596,7 @@
    "hide": [
     "spam_dark",
     "maplabels",
+    "mapspam",
     "bigspam",
     "bulbs",
     "signals"
@@ -1821,6 +1828,34 @@
       [
        0.31,
        1
+      ],
+      [
+       3.5,
+       1
+      ],
+      [
+       3.8,
+       0
+      ]
+     ]
+    },
+    "mapspam": {
+     "scale": [
+      [
+       0.3,
+       0
+      ],
+      [
+       0.31,
+       1
+      ],
+      [
+       3.3,
+       1
+      ],
+      [
+       3.55,
+       0
       ]
      ]
     },
@@ -2722,17 +2757,17 @@
    "shaft": 1,
    "cast": [
     {
-     "name": "m1",
+     "name": "m0",
      "model": "mini",
      "paint": [
-      0.9,
-      0.46,
-      0.05
+      0.06,
+      0.3,
+      0.72
      ],
      "paint2": [
-      0.1,
+      0.02,
       0.05,
-      0.02
+      0.12
      ],
      "head_gain": 0.25,
      "road": "hill",

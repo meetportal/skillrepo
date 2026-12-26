@@ -99,6 +99,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-review/SKILL.md` | process: notes from a viewer mapped to exact fixes, the rubric and the slop checklist |
 | `reels/<id>/script.json` | the script (at most 50 words), voice, model and settings |
 | `studio/` | Remotion project: `src/kinetic`, `src/cards`, `src/lib` (brand, fonts, logo, end card, icons, sound), `src/reels` |
+| `tools/drive.sh`, `tools/drive_*.py` | filmed-looking drives (skill gps-reroute): own renderer, vehicles, places, rain, map curl, cab view, sound, plan check, delivery |
 | `tools/tts.py` | ElevenLabs voice-over plus per-word timings |
 | `tools/export.py` | loudness, delivery encode, cover, SRT, report |
 | `tools/mix.py` | voice chain (high-pass, denoise, EQ, de-ess, compression), sidechain ducked music, word keyed SFX |

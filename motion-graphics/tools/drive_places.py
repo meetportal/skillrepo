@@ -174,8 +174,10 @@ def city(W, seed=4):
     with W.group("maplabels"):          # names on the map, only for the curl
         W.mat("mapred", kind=3, tint=(0, 0, 0), emit=(3.6, .06, .03), lift=12)
         W.mat("mapgold", kind=3, tint=(0, 0, 0), emit=(3.6, 2.3, .8), lift=12)
-        W.word("SPAM", (0, Y1 + 24, 9.0), 40, "road", width=128, mat="mapred", stretch=1.25, name="mapspam")
         W.word("INBOX", (0, ny * BY + 90, 9.0), 150, "road", width=700, mat="mapgold", stretch=1.3, name="mapinbox")
+    with W.group("mapspam"):
+        W.word("SPAM", (0, Y1 + 24, 9.0), 40, "road", width=128, mat="mapred", stretch=1.25, name="mapspam")
+    W.anchors["maplabels"], W.anchors["mapspam"] = (0, ny * BY + 90, 9.0), (0, Y1 + 40, 9.0)
     W.anchors["spam"] = (0, Y1, 0)
     # routes: the wrong one, the search, the new one
     W.route("wrong", "avenue", 0, 100 + Y1 - 6, 0.0)
@@ -196,7 +198,8 @@ def city(W, seed=4):
     for a, b, c in zip(p[:-2], p[1:-1], p[2:]):
         q.append(np.array(b))
     q.append(np.array(p[-1]))
-    W.route("new", fillet(q), 0, 1250, 0.0, z=.08)
+    end = type(R)(fillet(q), smooth=False).length - 12          # stops in front of the name
+    W.route("new", fillet(q), 0, end, 0.0, z=.08)
     W.roads["newroad"] = type(R)(fillet(q), smooth=False)
     W.roads["newroad"].width = 10
 

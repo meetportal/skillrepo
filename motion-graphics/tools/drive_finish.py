@@ -101,15 +101,15 @@ def main():
     small.mkdir(exist_ok=True)
     two_pass(base / "frames", base / "loud.wav", fin / f"{a.name}.mp4", 6000, "192k")
     two_pass(base / "frames", base / "loud_small.wav", small / f"{a.name}.mp4", min(6000, int(a.drive_mb * 8000 / f.duration - 104)), "96k")
-    shots = [{"name": s["name"], "from": s["f0"], "to": s["f1"], "start": s["f0"] / 30, "end": s["f1"] / 30} for s in f.shots]
-    (f.dir / "shots.json").write_text(json.dumps({"cuts": [s["f0"] for s in f.shots[1:]], "shots": shots}, indent=1))
+    shots = [{"id": s["name"].replace(" ", "-"), "from": s["f0"], "to": s["f1"] - 1, "what": s.get("note", s["name"])} for s in f.shots]
+    (f.dir / "shots.json").write_text(json.dumps(shots, indent=1))
     for p in (fin / f"{a.name}.mp4", small / f"{a.name}.mp4"):
         i, tp = export.loudness(p)
         j = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=codec_name,width,height,r_frame_rate,pix_fmt,nb_frames:format=duration,size", "-of", "json", str(p)], capture_output=True, text=True).stdout)
         print(p, f'{int(j["format"]["size"]) / 1e6:.2f} MB', j["format"]["duration"], "s", [tuple(s.values()) for s in j["streams"]], f"{i} LUFS {tp} dBTP")
         if tp > -1.0 or abs(i + 14) > .7:
             print("  !! loudness out of range")
-    q = subprocess.run([sys.executable, "tools/qa.py", str(fin / f"{a.name}.mp4"), "--out", str(base / "qa")], cwd=dc.ROOT, capture_output=True, text=True)
+    q = subprocess.run([sys.executable, "tools/qa.py", str(fin / f"{a.name}.mp4"), "--shots", str(f.dir / "shots.json"), "--out", str(base / "qa")], cwd=dc.ROOT, capture_output=True, text=True)
     print(re.sub(r"\n+", "\n", q.stdout)[-1800:] or q.stderr[-600:])
     print(subprocess.run([sys.executable, "tools/flashes.py", str(fin / f"{a.name}.mp4")], cwd=dc.ROOT, capture_output=True, text=True).stdout)
 
