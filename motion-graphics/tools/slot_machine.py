@@ -491,7 +491,7 @@ class Machine:
         K.box("deck-top", (0, -d["out"] / 2 + 0.028, d["z"] + d["h"] / 2), (M["W"] - 0.08, d["out"] + 0.015, 0.004), m["trim"], p, 0.0015)
         K.box("deck-strip", (0, -d["out"] - 0.002, d["z"]), (M["W"] - 0.05, 0.010, 0.016), m["trim"], p, 0.004)
         cols = self.colors["collars"]
-        for i in range(5):
+        for i in range(5 if self.spec.get("buttons", True) else 0):
             x = (i - 2) * 0.150
             K.lathe(f"button-ring{i}", [(0.030, 0), (0.031, 0.006), (0.025, 0.010), (0.024, 0)], m["trim"], p, (x, -d["out"] * 0.48, d["z"] + d["h"] / 2 + 0.002))
             K.lathe(f"button{i}", [(0, 0.016), (0.014, 0.015), (0.021, 0.012), (0.0235, 0.006), (0.0235, 0)], lacquer(f"button{i}", cols[i % len(cols)], 0.08), p, (x, -d["out"] * 0.48, d["z"] + d["h"] / 2 + 0.002))

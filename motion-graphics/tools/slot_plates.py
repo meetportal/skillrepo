@@ -18,8 +18,9 @@ import slot_core as sc  # noqa: E402
 
 QUAL = {  # samples: still view, key of a camera path, moving patch, fully traced frame
     "look": dict(still=12, key=8, patch=8, trace=6, thr=0.1),
-    "draft": dict(still=20, key=10, patch=6, trace=6, thr=0.06),
-    "good": dict(still=40, key=16, patch=10, trace=9, thr=0.02),
+    "draft": dict(still=12, key=8, patch=5, trace=4, thr=0.06),
+    "mid": dict(still=16, key=10, patch=6, trace=5, thr=0.05),
+    "good": dict(still=24, key=12, patch=8, trace=6, thr=0.035),
     "best": dict(still=96, key=32, patch=24, trace=20, thr=0.015),
 }
 SCREENS = ("drums", "marquee", "pay")
@@ -28,7 +29,7 @@ SCREENS = ("drums", "marquee", "pay")
 def coins_at(spec, shot, t):
     """[file, frame] of the coin cache, or None"""
     for c in spec.get("coins", []):
-        t0 = sc.when(spec, c["at"])
+        t0 = round(sc.when(spec, c["at"]) * sc.FPS) / sc.FPS
         if t0 <= t + 1e-6 and t < shot["t1"] + 1e-6 and shot["t0"] <= t0 + c.get("roll", 0) + 1e-6 and t0 < shot["t1"]:
             return [c["name"], max(0, round((t - t0 + c.get("roll", 0)) * sc.FPS))]
     return None
@@ -146,6 +147,10 @@ class Stage:
         s.world = self.w
         self.w.mist_settings.start, self.w.mist_settings.depth, self.w.mist_settings.falloff = 0, 100, "LINEAR"
         self._machines()
+        for g in [m.node_tree for m in bpy.data.materials if m.node_tree] + list(bpy.data.node_groups):
+            for n in g.nodes:                                    # octaves nobody sees cost a third of the time
+                if n.type == "TEX_NOISE":
+                    n.inputs["Detail"].default_value = min(n.inputs["Detail"].default_value, 2.5)
         self.token = None
         self.coins = []
         self.coin_cache = {}

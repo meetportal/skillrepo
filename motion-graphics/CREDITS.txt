@@ -20,6 +20,11 @@ VOICE
 - ElevenLabs text to speech, premade voices Laura (reel 01) and Liam (reel 02), model eleven_v4
 - ElevenLabs voices Jade, Brian, Raju, Guddu, Pari, Sanket (reels 66 onward), model eleven_v4; the voice of each reel is in its script.json
 
+SLOT MACHINE FILMS (reels 212 and 213, tools/slot*)
+- Surfaces, objects and skies: Poly Haven, CC0 (fetched by tools/slot_setup.py, not in the repo)
+- Alfa Slab One, Bowlby One, Passion One, Oswald, Anton, League Gothic, Tilt Neon, SIL Open Font License 1.1 (fetched from npm, not in the repo)
+- Drum art, signs and all sounds are made by tools/slot_art.py and tools/slot_sound.py
+
 FONTS AND ICONS
 - Poppins and Lora, SIL Open Font License 1.1 (studio/public/fonts)
 - Playfair Display and UnifrakturMaguntia, SIL Open Font License 1.1 (studio/public/fonts/news-*, newsprint skill)
