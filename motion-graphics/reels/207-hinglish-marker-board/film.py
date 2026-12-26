@@ -64,6 +64,11 @@ def item(tex, x, y, z=0., **k): return dict(tex=tex, at=(x, y, z), size=META[tex
 def rise(tex, x, y, t, at, **k): return item(tex, x, y, 0. if t > at else -60., lift=pop(t, at), **k)
 
 
+def flip(tex, x, y, t, at, secs=.42, **k):
+    """turns up from the front, back first, and stops dead: nothing behind it is touched"""
+    q = cl((t - at) / secs); return item(tex, x, y, 0. if q > 0 else -60., lift=180 - 90 * (1 - (1 - q) ** 2.4), **k)
+
+
 def marker(tip, lean, turn, col, L=19., r=1.55, bob=0.):
     """a fat paint marker standing on its tip; no hand"""
     a, b = math.radians(lean), math.radians(turn); ax = (math.sin(a) * math.cos(b), math.sin(a) * math.sin(b), math.cos(a)); c = lin(col); wh = (.80, .77, .70)
@@ -206,7 +211,7 @@ def _poori_list(t, u, a, S):
 
 
 def _jam(t, u, a, S):
-    r = np.random.default_rng(3); sh = shake(t, w(23) + .02, .5); S['cam'] = ((1.2 + sh[0], -60 + 8 * u, 17 + sh[1]), (0 + sh[0] * .4, 0, 7.6), 23.3, .6 * sh[0])
+    r = np.random.default_rng(3); sh = shake(t, w(23) + .02, .5); S['cam'] = ((1.2 + sh[0], -60 + 4.5 * u, 17 + sh[1]), (0 + sh[0] * .4, 0, 7.6), 23.3, .6 * sh[0])
     S['items'] = ground0() + [q for q in town0(lambda *q: 90.) if not (q['at'][1] < 12 and abs(q['at'][0]) < 9.5)]
     for j, y in enumerate((-17.5, -14.2, -11, -7.8, 1.5, 5.)):
         n = 5
@@ -233,7 +238,7 @@ def _spam(t, u, a, S):
 
 def _naya_kaagaz(t, u, a, S):
     rx = roll_x(t); k = io(u * 1.02); S['fresh'] = (-46, rx); R = 4.3
-    S['cam'] = (sway([(0, -15, -25, 33), (.18, -10, -25, 32), (.42, 1, -26, 23), (.68, 6.5, -23, 9.5), (1, 5.2, -17.5, 4.2)], u), sway([(0, -11, 5, 0), (.18, -4, 5, 0), (.42, 4, 6, 2.0), (.68, 1.4, 8, 5.2), (1, .5, 9, 6.1)], u), 46)
+    S['cam'] = (sway([(0, -15, -25, 33), (.18, -10, -25, 32), (.42, 1, -26, 23), (.68, 5.4, -23.5, 9.5), (1, 2.6, -19.5, 4.4)], u), sway([(0, -11, 5, 0), (.18, -4, 5, 0), (.42, 4, 6, 2.0), (.68, 1.4, 8, 5.2), (1, .3, 9, 6.0)], u), 46)
     old = [dict(tex=n, at=(x, y), size=META[n], decal=True, sheet=0) for n, x, y in TOWN if n != 'po'] + [dict(tex=n, at=(0, 13.4), size=META[n], decal=True, sheet=0) for n in ('poshut', 'spam')]
     S['items'] = ground0() + old + ground1() + town1(t)
     c = (.60, .40, .20); S['lathes'] = [dict(at=(rx, -24.4, R), axis=(0, 1, 0), rings=[(0, .001, .03, .02, .02, 0), (0.001, 1.1, .42, .27, .13, 0), (.0015, 1.5, *c, 0, 2), (.002, R, *c, 0, 1), (72.8, R, *c, 0, 2), (72.801, .01)])]
@@ -285,5 +290,5 @@ def _mailinfra(t, u, a, S):
 
 def _offer(t, u, a, S):
     k = ss((t - a) / 3.2); S['cam'] = (mix((9.5, -31, 7.0), (0.8, -38.5, 13.5), k), mix((1.6, -4, 9.6), (0, -4, 8.0), k), 38); S['fresh'] = (-46, 60); S['items'] = ground1() + [q for q in town1(t, 1.1, lift=lambda *q: 90.) if q['at'][1] > 4 and q['tex'] not in ('t1',)]
-    S['items'] += [rise('w_free', 0, -3.2, t, w(58) - .14, sheet=1, glow=.45), rise('w_start', 0, -3.7, t, w(60) - .12, sheet=1, glow=.45), rise('b_site', 0, -4.2, t, w(61) + .28, sheet=1, glow=.45), rise('b_pay', 0, -4.7, t, w(62) - .1, sheet=1)]
+    S['items'] += [flip('w_free', 0, -3.2, t, w(58) - .22, sheet=1, glow=.45), flip('w_start', 0, -3.5, t, w(60) - .26, sheet=1, glow=.45), flip('b_site', 0, -3.8, t, w(61) + .12, sheet=1, glow=.45), flip('b_pay', 0, -4.1, t, w(62) - .2, sheet=1)]
     S['items'] += flow(t, 24.4, 1.15, 4, [(-40, -14.4), (45, -14.4)], 11, ['v0f', 'v0', 'v0']); S['focus'] = 33; S['ap'] = .25
