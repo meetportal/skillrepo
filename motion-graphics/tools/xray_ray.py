@@ -209,7 +209,8 @@ def negative(buf, power=1.0, base=(0.004, 0.007, 0.012)):
     total = d.sum(2, keepdims=True)
     lum = 0.95 * (1 - np.exp(-0.50 * total)) * (0.55 + 0.45 * total / (total + 1.6))
     share = d ** 1.25
+    share[:, :, 3:] *= 3.2                                              # signal colours stay pure over everything
     share = share / (share.sum(2, keepdims=True) + 1e-6)                # the heavier matter wins the colour
     col = np.tensordot(share, GLOW, (2, 0))
-    white = np.clip((total - 2.4) / 7, 0, 0.42)
+    white = np.clip((total - 2.4) / 7, 0, 0.42) * (1 - 0.8 * d[:, :, 3:].sum(2, keepdims=True) / (total + 1e-6)) ** 2
     return (lum * (col * (1 - white) + white) + np.array(base, np.float32)).astype(np.float32)

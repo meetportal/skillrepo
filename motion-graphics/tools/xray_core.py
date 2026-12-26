@@ -298,6 +298,10 @@ class Film:
     def room(self, at, level, kind="hall"):
         self.rooms.append(dict(at=at, level=level, kind=kind))
 
+    def feed(self, scene, screen, src, cam, size=(1080, 1742), **k):
+        """the picture on a screen of the place: an x-ray of scene `src` through `cam`, frame by frame. Same keys as an x-ray shot"""
+        scene.screens[screen] = Shot(name="feed", kind="xray", scene=src, cam=cam, size=size, at=0.0, **k)
+
     def kick(self, t, amp=1.0, decay=0.16):
         self.kicks.append((t, amp, decay))
 
@@ -337,6 +341,7 @@ def track(keys, t, how="linear"):
         return keys[0][1]
     for (a, x, *_), (b, y, *e) in zip(keys, keys[1:]):
         if t <= b:
+            x, y = (np.array(v, float) if isinstance(v, tuple) else v for v in (x, y))
             return x + (y - x) * ease((t - a) / max(1e-6, b - a), e[0] if e else how)
     return keys[-1][1]
 

@@ -157,10 +157,7 @@ class P:
         path = FONTS / f"{font}.ttf"
         if not path.exists():
             raise SystemExit(f"font {font} is not in the cache: tools/xray.sh setup")
-        out = []
         f = bpy.data.fonts.load(str(path), check_existing=True)
-        for i, ch in enumerate(text):
-            pass
         cu = bpy.data.curves.new("text", "FONT")
         cu.body, cu.font, cu.size, cu.resolution_u = text, f, 1.0, res
         cu.align_x, cu.space_character = "CENTER", 1.0 + track
@@ -185,31 +182,42 @@ class P:
 
 
 def _cap_height(path):
-    from fontTools.ttLib import TTFont
-    t = TTFont(str(path))
-    return (getattr(t["OS/2"], "sCapHeight", 0) or 0.7 * t["head"].unitsPerEm) / t["head"].unitsPerEm
+    """height of an H at text size 1, as Blender sets it"""
+    if str(path) not in _CAP:
+        cu = bpy.data.curves.new("h", "FONT")
+        cu.body, cu.font, cu.size = "H", bpy.data.fonts.load(str(path), check_existing=True), 1.0
+        ob = bpy.data.objects.new("h", cu)
+        bpy.context.scene.collection.objects.link(ob)
+        me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+        _CAP[str(path)] = max(v.co.y for v in me.vertices)
+        bpy.data.objects.remove(ob)
+    return _CAP[str(path)]
+
+
+_CAP = {}
 
 
 # ---------- things ----------
-def word(P, text="DOMAIN", height=0.13, depth=0.05, font=FONT, matter="metal", density=48.0, real="steel", width=None, track=0.02, bevel=0.0015, gap=None):
+def word(P, text="DOMAIN", height=0.13, depth=0.05, font=FONT, matter="metal", density=48.0, look="steel", width=None, track=0.02, bevel=0.0015, gap=None):
     """heavy steel letters. width squeezes a long word"""
-    P.add(P.text(text, height, depth, font, bevel, track, width), real, matter, solid=density, smooth=30)
+    P.add(P.text(text, height, depth, font, bevel, track, width), look, matter, solid=density, smooth=30)
 
 
-def shards(P, text="DOMAIN", height=0.13, depth=0.02, eye=(0, -1.4, 0.3), at=(0, 0, 0), pieces=5, spread=(0.72, 1.35), font=FONT, matter="metal", density=95.0, width=None,
+def shards(P, text="DOMAIN", height=0.13, depth=0.02, eye=(0, -1.4, 0.3), base=(0, 0, 0), pieces=5, spread=(0.72, 1.35), font=FONT, matter="metal", density=95.0, width=None,
            track=0.02, seed=3, one=None):
     """a word sawn to pieces that hang at different depths, so that it reads only from `eye` (in the space of this prop). one: give back only piece number `one`"""
     ob = P.text(text, height, depth, font, 0.0, track, width)
     rng = np.random.default_rng(seed)
     bm = bmesh.new()
     bm.from_mesh(ob.data)
-    bm.transform(Matrix.Translation(Vector(at)))
+    bm.transform(Matrix.Translation(Vector(base)))
     # saw by random planes that all contain the depth axis, so that cuts are clean seen from the eye
     co = np.array([v.co for v in bm.verts])
     x0, x1, z0, z1 = co[:, 0].min(), co[:, 0].max(), co[:, 2].min(), co[:, 2].max()
     n = max(1, len(text))
     seeds = np.array([[x0 + (x1 - x0) * (i + rng.uniform(0.2, 0.8)) / (n * pieces / 2), rng.choice([0.22, 0.78]) * (z1 - z0) + z0 + rng.uniform(-.1, .1) * (z1 - z0)] for i in range(int(n * pieces / 2))])
     e = np.array(eye, float)
+    ks = np.exp(rng.uniform(math.log(spread[0]), math.log(spread[1]), len(seeds)))
     for i, s in enumerate(seeds):
         if one is not None and i != one:
             continue
@@ -218,7 +226,7 @@ def shards(P, text="DOMAIN", height=0.13, depth=0.02, eye=(0, -1.4, 0.3), at=(0,
             if j == i or np.linalg.norm(q - s) > (x1 - x0) * 0.6:
                 continue
             m, d = (s + q) / 2, q - s
-            a = np.array([m[0], at[1], m[1]])
+            a = np.array([m[0], base[1], m[1]])
             nrm = np.cross(np.cross([d[0], 0, d[1]], [0, 1, 0]), a - e)          # the cut plane holds the line of sight
             nrm = nrm if nrm @ np.array([d[0], 0, d[1]]) > 0 else -nrm
             g = list(b.verts) + list(b.edges) + list(b.faces)
@@ -229,7 +237,7 @@ def shards(P, text="DOMAIN", height=0.13, depth=0.02, eye=(0, -1.4, 0.3), at=(0,
         if len(b.faces) < 4:
             b.free()
             continue
-        k = math.exp(rng.uniform(math.log(spread[0]), math.log(spread[1])))
+        k = float(ks[i])
         for v in b.verts:
             v.co = Vector(e + (np.array(v.co) - e) * k)
         bmesh.ops.triangulate(b, faces=b.faces)
@@ -486,12 +494,20 @@ def keys(P):
         P.add(P.plate(out, 0.002, (0, 0.003 * k, -0.018), (0, ang, 0), holes=[[(0.004 * math.cos(-b), 0.004 * math.sin(-b) - 0.002) for b in np.linspace(0, 2 * math.pi, 12, endpoint=False)]]), "brass", "metal", solid=420)
 
 
-def box(P, w=0.3, h=0.2, d=0.2, r=0.01, matter="organic", skin=0.08, solid=None, real=("plastic", (0.4, 0.4, 0.42))):
-    P.add(P.box((0, 0, h / 2), (w, d, h), r, 4), real, matter, solid=solid, skin=None if solid else skin)
+def roller(P, length=0.55, r=0.024):
+    """a belt roller across the lane, with axle and bearings"""
+    P.add(P.disc((0, 0, 0), r, length, (90, 0, 0), 28, 0.002), "alu", "metal", skin=0.10)
+    P.add(P.disc((0, 0, 0), 0.006, length + 0.06, (90, 0, 0), 14), "steel", "metal", solid=30)
+    for q in (-1, 1):
+        P.add(P.disc((0, q * (length / 2 - 0.01), 0), r * 0.92, 0.016, (90, 0, 0), 28), "steel", "metal", solid=60)
 
 
-def ball(P, r=0.02, matter="organic", solid=20.0, real=("plastic", (0.6, 0.1, 0.05))):
-    P.add(P.lathe([(r * math.sin(a), -r * math.cos(a)) for a in np.linspace(0.02, math.pi - 0.02, 20)], 32), real, matter, solid=solid)
+def box(P, w=0.3, h=0.2, d=0.2, r=0.01, matter="organic", skin=0.08, solid=None, look=("plastic", (0.4, 0.4, 0.42))):
+    P.add(P.box((0, 0, h / 2), (w, d, h), r, 4), look, matter, solid=solid, skin=None if solid else skin)
+
+
+def ball(P, r=0.02, matter="organic", solid=20.0, look=("plastic", (0.6, 0.1, 0.05))):
+    P.add(P.lathe([(r * math.sin(a), -r * math.cos(a)) for a in np.linspace(0.02, math.pi - 0.02, 20)], 32), look, matter, solid=solid)
 
 
 def bulb(P, r=0.045, matter="warm"):

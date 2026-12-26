@@ -117,22 +117,30 @@ def xray_picture(f, s, frame, buf, t):
     h, w = buf.shape[:2]
     buf = xr.crisp(buf, 2.2 * w / W, s.get("crisp", 0.55))
     m = xc.mood(s, t)
+    wipe = None
+    if 0 < m < 1:                                                       # the operator inverts the picture: it runs across like a scan, never a grey mix
+        edge = np.arange(w, dtype=np.float32)[None, :, None] / w * 1.1 - 0.05
+        wipe = (m - 0.0, np.clip((m - edge) * w / 6, 0, 1))
+        m = wipe[1]
+    lo, hi = (np.min(m), np.max(m))
     if (w, h) not in _LAMP:
         _LAMP[(w, h)] = lamp(w, h)
     L = _LAMP[(w, h)][..., None]
     tone = np.array(xc.track(s.get("paper", (0.93, 0.955, 0.97)), t), np.float32)
     g, col = grain(frame, w, h)
     out = 0
-    if m < 1:
+    if lo < 1:
         p = xr.positive(buf, tone, s.get("power", 1.0)) * (0.60 + 0.42 * L)
         p = p * (1 + 0.012 * col[..., None]) + (0.003 + 0.009 * np.sqrt(np.clip(p, 0, 1))) * g[..., None] * s.get("noise", 1.0)
         out = out + (1 - m) * p
-    if m > 0:
+    if hi > 0:
         n = xr.negative(buf, s.get("power", 1.0) * s.get("glow", 1.0), s.get("base", (0.004, 0.008, 0.014)))
         n = n * (0.72 + 0.45 * L) + 0.006 * L * np.array(s.get("haze", (0.25, 0.55, 1.0)), np.float32)
         n = bloom(n, s.get("bloom", 0.35), 24 * w / W, 0.45)
         n = n * (1 + 0.02 * col[..., None]) + (0.0004 + 0.010 * np.sqrt(np.clip(n, 0, 1))) * g[..., None] * s.get("noise", 1.0)
         out = out + m * n
+    if wipe:
+        out = bar(out, (wipe[0] + 0.05) / 1.1 * w, 5.0, 0.9, s.get("bar_colour", (0.8, 0.95, 1.0)))
     return np.maximum(out, 0).astype(np.float32)
 
 
@@ -142,10 +150,15 @@ def real(f, s, a, frame, layer, size):
     p = xc.OUT / f.id / "trace" / s["name"] / f"{layer}{k - a:04d}.png"
     img = cv2.imread(str(p))
     if img is None:
-        raise SystemExit(f"missing {p}: run trace")
+        raise RuntimeError(f"missing {p}: run trace")
     if (img.shape[1], img.shape[0]) != size:
         img = cv2.resize(img, size, interpolation=cv2.INTER_AREA if img.shape[1] > size[0] else cv2.INTER_CUBIC)
-    return _LUT[img[:, :, ::-1]]
+    img = _LUT[img[:, :, ::-1]]
+    if s.get("still") and s.get("lit") and layer in ("full", "clean"):  # a second plate with the lamps of the end of the shot
+        g = xc.track(s["lit"], frame / FPS)
+        if g > 0:
+            img = img * (1 - g) + real(f, s, a, frame, layer + "-lit", size) * g
+    return img
 
 
 def bar(img, x, width=5.0, gain=1.0, colour=(0.75, 0.95, 1.0), lean=0.0, y0=0.0, y1=1.0):
@@ -166,6 +179,145 @@ def grade(img, s, frame, t):
     return srgb(img)
 
 
+def warped(f, s, a, frame, size, sub=0.0):
+    """a frame of a flight through a still world: colours from the two nearest plates, brought to their place by true depth; screens put on by their corners"""
+    d = xc.OUT / f.id / "trace" / s["name"]
+    keys = sorted(int(p.stem[3:]) for p in d.glob("key[0-9][0-9][0-9][0-9].png"))
+    if not keys:
+        raise RuntimeError(f"no plates for {s['name']}: run trace")
+    n = frame - a
+    c = f.camera(frame, sub)
+    r, u, fw, k = xc.basis(c)
+    z = np.load(d / f"depth{n:04d}.npy")
+    c0 = f.camera(frame)                                                 # the depth belongs to the middle of the frame
+    b0 = xc.basis(c0)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32) + 0.5
+    zz = np.minimum(cv2.medianBlur(z, 3), 60.0)
+    if sub:                                                              # shifted a little for the blur: good enough within one frame
+        mx, my = _to(c, _world(c0, b0, xx, yy, zz), (r, u, fw, k))[:2]
+        zz = cv2.remap(zz, 2 * xx - mx - 0.5, 2 * yy - my - 0.5, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE)
+    P = _world(c, (r, u, fw, k), xx, yy, zz)
+    near = sorted(keys, key=lambda q: abs(q - n))[:3]
+    lo = max([q for q in keys if q <= n], default=keys[0])
+    hi = min([q for q in keys if q >= n], default=keys[-1])
+    use = list(dict.fromkeys([lo, hi] + near))[:3]
+    lit = xc.track(s["lit"], frame / FPS) if s.get("lit") else 0.0
+    num, den, fall = 0, 1e-6, None
+    for j, q in enumerate(use):
+        cq = f.camera(a + q)
+        px, py, pz = _to(cq, P, xc.basis(cq))
+        kz = _plate(d / f"key{q:04d}.npy", None)
+        img = _plate(d / f"key{q:04d}.png", 1)
+        if lit > 0:
+            img = img * (1 - lit) + _plate(d / f"key-lit{q:04d}.png", 1) * lit
+        got = cv2.remap(kz, px - 0.5, py - 0.5, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=1e3)
+        col = cv2.remap(img, px - 0.5, py - 0.5, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        ok = np.exp(-((np.minimum(got, 60) - pz) / (0.012 * pz + 0.004)) ** 2) * (px > 1) * (px < W - 1) * (py > 1) * (py < H - 1)
+        ok = cv2.GaussianBlur(ok.astype(np.float32), (0, 0), 0.8)
+        w = {0: 1.0, 1: 1.0, 2: 0.02}[j] * (1 / (abs(q - n) + 0.35))
+        num, den = num + (col * (ok * w + 1e-5 * w)[..., None]), den + ok * w + 1e-5 * w
+    img = np.maximum(num / np.asarray(den)[..., None], 0).astype(np.float32)
+    for name in s["scene"].screens:
+        img = _screen(f, s, name, frame, img, c, zz)
+    return img if size == (W, H) else cv2.resize(img, size, interpolation=cv2.INTER_AREA)
+
+
+def _world(c, b, xx, yy, z):
+    r, u, fw, k = b
+    X, Y = (xx - W / 2) / k, (H / 2 - yy) / k
+    return [c["eye"][i] + z * (fw[i] + X * r[i] + Y * u[i]) for i in range(3)]
+
+
+def _to(c, P, b):
+    r, u, fw, k = b
+    q = [P[i] - c["eye"][i] for i in range(3)]
+    z = sum(q[i] * fw[i] for i in range(3))
+    z = np.maximum(z, 1e-3)
+    return ((W / 2 + k * sum(q[i] * r[i] for i in range(3)) / z).astype(np.float32), (H / 2 - k * sum(q[i] * u[i] for i in range(3)) / z).astype(np.float32), z.astype(np.float32))
+
+
+_PL = {}
+
+
+def _plate(p, colour):
+    if p not in _PL:
+        if len(_PL) > 14:
+            _PL.clear()
+        _PL[p] = np.load(p) if colour is None else _LUT[cv2.imread(str(p))[:, :, ::-1]]
+    return _PL[p]
+
+
+def _screen(f, s, name, frame, img, c, z):
+    """the picture of a screen on its place: true corners, hidden by what stands in front, a little of the room on the glass"""
+    fd = s["scene"].screens[name]
+    q = fd.get("corners")                                               # left top, right top, right bottom, left bottom in the world
+    pic = _LUT[cv2.imread(str(feed_file(f, s, name, frame)))[:, :, ::-1]]
+    h, w = pic.shape[:2]
+    dst = np.array([xc.project(c, p) for p in q])
+    M = cv2.getPerspectiveTransform(np.float32([[0, 0], [w, 0], [w, h], [0, h]]) - 0.5, np.float32(dst[:, :2]) - 0.5)
+    shrink = np.sqrt(abs(np.linalg.det(M[:2, :2])))
+    if shrink < 0.75:
+        pic = cv2.GaussianBlur(pic, (0, 0), 0.42 / max(shrink, 0.1))
+    on = cv2.warpPerspective(pic, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    m = cv2.warpPerspective(np.ones((h, w), np.float32), M, (W, H), flags=cv2.INTER_LINEAR)
+    n = np.cross(np.subtract(q[1], q[0]), np.subtract(q[3], q[0]))
+    n = n / np.linalg.norm(n)
+    r, u, fw, k = xc.basis(c)
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32) + 0.5
+    X, Y = (xx - W / 2) / k, (H / 2 - yy) / k
+    g = sum(n[i] * (fw[i] + X * r[i] + Y * u[i]) for i in range(3))
+    zs = (n @ (np.array(q[0]) - c["eye"])) / g
+    m = m * cv2.GaussianBlur((z > zs - 0.02).astype(np.float32), (0, 0), 0.6)
+    glass = 0.94
+    return img * (1 - m[..., None]) + np.maximum(on, 0) * glass * m[..., None]
+
+
+def cropped(f, s, a, frame, size):
+    """still camera: the good empty plate with the moving part laid in, soft at its border"""
+    d = xc.OUT / f.id / "trace" / s["name"]
+    base = _plate(d / "clean0000.png", 1)
+    im = cv2.imread(str(d / f"full{frame - a:04d}.png"))
+    if im is None:
+        raise RuntimeError(f"missing frame {frame} of {s['name']}: run trace")
+    import xray_trace_box
+    x0, y0, x1, y1 = xray_trace_box.crop(f, s, frame)
+    new = _LUT[im[:, :, ::-1]]
+    if new.shape[:2] == (H, W):
+        new = new[y0:y1, x0:x1]
+    m = np.zeros((H, W), np.float32)
+    e = 26
+    m[(y0 + e) * (y0 > 0):H if y1 >= H else y1 - e, (x0 + e) * (x0 > 0):W if x1 >= W else x1 - e] = 1
+    m = cv2.GaussianBlur(m, (0, 0), 8)[y0:y1, x0:x1, None]
+    out = base.copy()
+    out[y0:y1, x0:x1] = base[y0:y1, x0:x1] * (1 - m) + new * m
+    amp = sum(x * math.exp(-(frame / FPS - t) / dc) * math.sin(47 * (frame / FPS - t) + 0.5) for t, x, dc in f.kicks if a / FPS <= t <= frame / FPS)
+    if abs(amp) > 0.02:                                                  # the blow reaches the camera
+        M = np.float32([[1.022, 0, -0.011 * W + 7 * amp], [0, 1.022, -0.011 * H + 13 * amp]])
+        out = cv2.warpAffine(out, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    return out if size == (W, H) else cv2.resize(out, size, interpolation=cv2.INTER_AREA)
+
+
+def feed_file(f, s, name, frame):
+    """the picture a screen shows in this frame, developed when it is asked for"""
+    fd = s["scene"].screens[name]
+    out = xc.OUT / f.id / "feed" / f"{s['name']}-{name}-{frame:04d}.jpg"
+    if not out.exists():
+        out.parent.mkdir(parents=True, exist_ok=True)
+        t = frame / FPS
+        a, b = fd.get("cam_from", s["at"]), fd.get("cam_to", s["at"] + 1)
+        cam = fd["cam"].at((t - a) / max(1e-6, b - a), t)
+        pl = (lambda q: ((1, 0, 0), scan_x(fd, q))) if fd.get("scan") else None
+        buf = through(f, fd, frame, fd["scene"], 4, 0.5, pl, fd.get("keep", -1) if pl else 0, size=fd["size"], cam=cam)
+        img = grade(xray_picture(f, fd, frame, buf, t), fd, frame, t)
+        cv2.imwrite(str(out), (np.clip(img, 0, 1)[:, :, ::-1] * 255 + 0.5).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 96])
+    return out
+
+
+def _feed(job):
+    k, i, name = job
+    feed_file(_F, _F.shots[k], name, i)
+
+
 def frame_image(f, frame, subs=8, size=(W, H)):
     s, a, b = f.shot_at(frame)
     t = frame / FPS
@@ -178,8 +330,19 @@ def frame_image(f, frame, subs=8, size=(W, H)):
             pl = lambda q: ((1, 0, 0), scan_x(s, q))  # noqa: E731
         buf = through(f, s, frame, sc, subs, s.get("shutter", 0.5), pl, keep, size=size)
         img = xray_picture(f, s, frame, buf, t)
+        if s.get("scan"):
+            x0 = xc.project(f.camera(frame), (scan_x(s, t), s.get("front", 0.0), 0.0))[0]
+            x1 = xc.project(f.camera(frame), (scan_x(s, t), s.get("front", 0.0), 0.5))[0]
+            if -100 < x0 < W + 100:
+                img = img * 0.96
+                img = bar(np.minimum(img, 0.90 + 0 * img) if xc.mood(s, t) < 0.5 else img, (x0 + x1) / 2 * size[0] / W, 5.0, 0.8 * xc.track(s.get("bar", 1.0), t), s.get("bar_colour", (0.55, 0.85, 1.0)), 0.0)
     elif kind == "trace":
-        img = real(f, s, a, frame, "full", size)
+        if s.get("plates"):
+            img = sum(warped(f, s, a, frame, size, q) for q in (-0.17, 0.0, 0.17)) / 3 if s.get("blur", True) and subs > 4 else warped(f, s, a, frame, size)
+        elif s.get("crop"):
+            img = cropped(f, s, a, frame, size)
+        else:
+            img = real(f, s, a, frame, "full", size)
     else:                                                               # split: the real thing on one side of the bar, its inside on the other
         full, clean = real(f, s, a, frame, "full", size), real(f, s, a, frame, "clean", size)
         keep = s.get("keep", -1)
@@ -254,6 +417,7 @@ def main():
     ap.add_argument("--subs", type=int, default=8)
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--feeds", action="store_true", help="develop the pictures of all screens first (before the real shots are traced)")
     ap.add_argument("--video", action="store_true", help="write raw.mp4 from all frames")
     a = ap.parse_args()
     f = xc.load(a.id)
@@ -265,6 +429,13 @@ def main():
     dst = pathlib.Path(a.out) if a.out else xc.OUT / a.id / "frames"
     dst.mkdir(parents=True, exist_ok=True)
     warm(f)
+    if a.feeds:
+        jobs = [(k, i, name) for k, (s, x, y) in enumerate(f.spans()) if s["kind"] != "xray" for name in s["scene"].screens for i in range(x, y) if i in set(fr)]
+        with mp.get_context("spawn").Pool(a.jobs, _init, (a.id,)) as pool:
+            for _ in pool.imap_unordered(_feed, jobs):
+                pass
+        print(len(jobs), "screen pictures")
+        return
     size = (int(W * a.scale) // 2 * 2, int(H * a.scale) // 2 * 2)
     jobs = [(i, dst / f"f{i:04d}.jpg", a.subs, size, 97) for i in fr if a.force or a.out or not (dst / f"f{i:04d}.jpg").exists()]
     t0 = time.time()

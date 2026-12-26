@@ -13,6 +13,7 @@ from mathutils import Matrix
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import xray_core as xc  # noqa: E402
 import xray_props as xp  # noqa: E402
+import xray_trace_box as xc_box  # noqa: E402
 
 PLAIN = {"steel": ((0.52, 0.53, 0.55), 0.30, 1.0), "chrome": ((0.72, 0.73, 0.75), 0.10, 1.0), "alu": ((0.66, 0.67, 0.69), 0.34, 1.0), "brass": ((0.70, 0.46, 0.16), 0.26, 1.0),
          "grey": ((0.35, 0.36, 0.37), 0.5, 0.0)}
@@ -119,7 +120,7 @@ class Stage:
         cam.sensor_fit = "HORIZONTAL"
         cam.clip_start = 0.01
 
-    def pose(self, t, hide=()):
+    def pose(self, t, hide=(), lamps=None):
         boxes = []
         for th, (emp, obs, span) in self.things.items():
             m = th.world(t)
@@ -136,7 +137,7 @@ class Stage:
                 self.place.curtains(boxes)
             if hasattr(self.place, "belt"):
                 self.place.belt(self.s.belt_at(t))
-            lv = self.s.levels(t)
+            lv = self.s.levels(t if lamps is None else lamps)
             if lv:
                 self.place.set_lights({k: (float(v) if np.ndim(v) == 0 else [float(x) for x in v]) for k, v in lv.items()})
 
@@ -167,14 +168,13 @@ def _span(obs):
 def settings(sc, size, spp, blur, threads):
     sc.render.engine = "CYCLES"
     c = sc.cycles
-    c.device, c.samples, c.use_adaptive_sampling, c.adaptive_threshold = "CPU", spp, True, 0.03
-    c.adaptive_min_samples = min(16, spp)
-    c.use_denoising, c.denoiser = True, "OPENIMAGEDENOISE"
-    c.denoising_input_passes, c.denoising_prefilter = "RGB_ALBEDO_NORMAL", "FAST"
-    c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.transparent_max_bounces = 5, 2, 3, 4, 8
-    c.sample_clamp_indirect, c.sample_clamp_direct = 6, 0
+    c.device = "CPU"
+    c.samples, c.use_adaptive_sampling, c.adaptive_threshold, c.adaptive_min_samples = spp, True, 0.04, 6
+    c.use_denoising, c.denoiser, c.denoising_input_passes, c.denoising_prefilter, c.denoising_quality = True, "OPENIMAGEDENOISE", "RGB_ALBEDO_NORMAL", "FAST", "HIGH"
+    c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.transparent_max_bounces = 3, 1, 2, 2, 6
+    c.use_light_tree = False                                            # few lamps: measured faster without
     c.caustics_reflective = c.caustics_refractive = False
-    c.use_light_tree = True
+    c.sample_clamp_indirect, c.sample_clamp_direct, c.blur_glossy = 3, 12, 0.6
     r = sc.render
     r.resolution_x, r.resolution_y, r.resolution_percentage = size[0], size[1], 100
     r.threads_mode, r.threads = "FIXED", threads
@@ -196,7 +196,7 @@ def main():
     ap.add_argument("id")
     ap.add_argument("--shot")
     ap.add_argument("--look", help="seconds or frames of the film as f12,f40: small quick pictures into out/xray/<id>/look")
-    ap.add_argument("--spp", type=int, default=56)
+    ap.add_argument("--spp", type=int, default=0, help="0: 10 for moving frames, 40 for plates")
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--scale", type=float, default=1.0)
     ap.add_argument("--force", action="store_true")
@@ -210,27 +210,41 @@ def main():
             continue
         fr = [x] if s.get("still") else range(x, y)
         if look:
-            fr = [i for i in look if x <= i < y]
+            jobs += [(s, x, i, "full") for i in look if x <= i < y]
+            continue
+        if s.get("plates"):                                             # still world, flying camera: a few good plates with depth, then only depth
+            at = sorted({x + round((y - 1 - x) * u) for u in np.linspace(0, 1, s["plates"])}) if isinstance(s["plates"], int) else [round(t * 30) for t in s["plates"]]
+            jobs += [(s, x, i, k) for i in at for k in (["key", "key-lit"] if s.get("lit") else ["key"])]
+            jobs += [(s, x, i, "depth") for i in range(x, y)]
+            continue
+        if s.get("crop"):                                               # still camera: one good empty plate, then only what moves
+            jobs.append((s, x, x, "clean"))
         for i in fr:
-            for layer in ("full", "clean") if s["kind"] == "split" and not look else ("full",):
-                jobs.append((s, x, i, layer))
+            lay = ["full", "clean"] if s["kind"] == "split" else ["full"]
+            if s.get("still") and s.get("lit"):
+                lay += [k + "-lit" for k in lay]
+            jobs += [(s, x, i, k) for k in lay]
     p, q = (int(v) for v in a.part.split("/"))
     jobs = jobs[p::q]
     stage, last, t0 = None, None, time.time()
     n = 0
     for s, x, i, layer in jobs:
-        out = xc.OUT / a.id / (f"look/{s['name']}-{i:04d}.png" if look else f"trace/{s['name']}/{layer}{i - x:04d}.png")
+        out = xc.OUT / a.id / (f"look/{s['name']}-{i:04d}.png" if look else f"trace/{s['name']}/{layer}{i - x:04d}.{'npy' if layer == 'depth' else 'png'}")
         if out.exists() and not a.force and not look:
             continue
         if last is not s["scene"]:
             stage, last = Stage(f, s["scene"]), s["scene"]
         size = (540, 960) if look and a.scale == 1 else (int(1080 * a.scale), int(1920 * a.scale))
         still = s.get("still", False)
-        settings(stage.sc, size, 40 if look else a.spp, not still and s.get("blur", True), a.threads)
+        good = still or layer.startswith("key") or (layer == "clean" and s.get("crop"))
+        spp = 10 if look else 1 if layer == "depth" else (a.spp or (s.get("spp") or (30 if good else 9)))
+        settings(stage.sc, size, spp, not good and layer != "depth" and s.get("blur", True), a.threads)
+        _depth(stage.sc, layer.startswith("key") or layer == "depth", layer == "depth")
         stage.sc.view_settings.exposure = s.get("stops", 0.0)
         stage.sc.cycles.seed = i * 7 % 10007
-        hide = [k for th in (s.get("inside") or []) for k in s["scene"].kids(th)] if layer == "clean" else []
+        hide = [k for th in (s.get("inside") or s.get("crop") or []) for k in s["scene"].kids(th)] if layer.startswith("clean") else []
         t = i / xc.FPS
+        lamps = s["lit"][-1][0] if layer.endswith("-lit") else None
         b0, b1 = f.spans()[[z[0] is s for z in f.spans()].index(True)][1:]
         for k, d in ((0, -0.5), (1, 0.0), (2, 0.5)):                     # keys half a frame before and after, for the blur
             stage.sc.frame_set(10 + k)
@@ -241,19 +255,83 @@ def main():
                 _key(stage, 10 + k)
         stage.sc.frame_set(11)
         if not stage.sc.render.use_motion_blur:
-            stage.pose(t, hide)
+            stage.pose(t, hide, lamps)
             stage.look(f.camera(i), s)
         else:
             stage.sc.render.motion_blur_shutter = 1.0 * 0.5
+        box = None
+        if layer == "full" and s.get("crop") and not look:
+            box = xc_box.crop(f, s, i)
+        r = stage.sc.render
+        r.use_border = r.use_crop_to_border = False
+        if box:
+            r.use_border = True                                          # border counts from the lower left
+            r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = box[0] / xc.W, box[2] / xc.W, 1 - box[3] / xc.H, 1 - box[1] / xc.H
+        if s.get("plates") and s["scene"].screens and not look:
+            for name in s["scene"].screens:                             # the picture is put on later, here only its light
+                stage.place.screens[name](str(_grey()))
+        elif s["scene"].screens and stage.place is not None:
+            import xray_film
+            for name in s["scene"].screens:
+                stage.place.screens[name](str(xray_film.feed_file(f, s, name, i)))
         out.parent.mkdir(parents=True, exist_ok=True)
         tmp = out.with_suffix(".part.png")
         stage.sc.render.filepath = str(tmp)
         t1 = time.time()
-        bpy.ops.render.render(write_still=True)
-        os.replace(tmp, out)
+        if layer == "depth" or layer.startswith("key"):
+            _render_depth(stage.sc, out, layer == "depth")
+        else:
+            bpy.ops.render.render(write_still=True)
+            os.replace(tmp, out)
         n += 1
         print(f"{s['name']} {layer} frame {i} {time.time() - t1:.1f}s", flush=True)
     print(f"traced {n} in {time.time() - t0:.0f}s")
+
+
+def _grey():
+    p = xc.CACHE / "grey.png"
+    if not p.exists():
+        import cv2
+        cv2.imwrite(str(p), np.full((32, 18, 3), 0, np.uint8) + np.array([205, 208, 200], np.uint8))
+    return p
+
+
+def _depth(sc, on, only):
+    vl = sc.view_layers[0]
+    vl.use_pass_z = on
+    if only:
+        sc.cycles.use_denoising, sc.cycles.max_bounces, sc.cycles.diffuse_bounces, sc.cycles.glossy_bounces, sc.cycles.pixel_filter_type = False, 0, 0, 0, "BOX"
+        sc.cycles.filter_width = 0.01
+    else:
+        sc.cycles.pixel_filter_type, sc.cycles.filter_width = "BLACKMAN_HARRIS", 1.5
+
+
+def _render_depth(sc, out, only):
+    """multilayer file, depth taken out as numpy (metres along the view axis); the picture through the normal png path"""
+    im = sc.render.image_settings
+    exr = out.with_suffix(".tmp.exr")
+    old = im.media_type if hasattr(im, "media_type") else None
+    if old is not None:
+        im.media_type = "MULTI_LAYER_IMAGE"
+    im.file_format, im.color_depth = "OPEN_EXR_MULTILAYER", "32"
+    sc.render.filepath = str(exr)
+    bpy.ops.render.render(write_still=True)
+    import OpenEXR
+    with OpenEXR.File(str(exr)) as fl:
+        ch = {k: v.pixels for part in fl.parts for k, v in part.channels.items()}
+    z = next(v for k, v in ch.items() if ".Depth" in k or k.endswith("Z"))
+    np.save(out.with_suffix(".npy"), np.asarray(z if z.ndim == 2 else z[..., 0], np.float32))
+    exr.unlink()
+    if not only:
+        img = bpy.data.images.get("Render Result")
+        if old is not None:
+            im.media_type = "IMAGE"
+        im.file_format, im.color_mode, im.color_depth = "PNG", "RGB", "8"
+        tmp = str(out) + ".part.png"
+        img.save_render(tmp, scene=sc)
+        os.replace(tmp, out)
+    elif old is not None:
+        im.media_type = "IMAGE"
 
 
 def _key(stage, fr):
