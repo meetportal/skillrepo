@@ -30,8 +30,8 @@ shot('orbit',T('behind')+.02,'xray')
 shot('train',T('All')-.08,'xray')
 shot('domain',T('from')-.04,'xray')
 shot('crash',T("That's")-.05,'xray')
-shot('rewind',T('So')-.04,'real',keys=[0,3,6,8,10,12,14,16,18,21,25,32,40,48])
-shot('split',T('Give')-.06,'real',keys=8)
+shot('rewind',T('So')-.04,'real',keys=[0,3,6,7,8,9,10,11,12,13,14,15,16,17,18,19,21,23,25,32,40,48])
+shot('split',T('Give')-.06,'real',keys=[0,8,17,21,25,28,31,34,37,42,51,59])
 shot('warm',T('Warm')-.06,'xray')
 shot('leave',T('Let')-.05,'real',keys=6)
 shot('inbox',T('Inbox')-.16,'real',keys=5)
@@ -73,7 +73,7 @@ def state(name,t,s=None):
         return dict(x=XF),path(K,t,False),dict(glow=(1.0,(1.25,.035,.015),('rod',),5.))
     if name=='domain':
         # through the couplings, along the one steel bar everything hangs on
-        K=[(s['t0'],(XF-26.5,-.55,2.1),(XF-14,-.05,1.5),62,0),(s['t0']+1.15,(XF-9.0,-5.6,1.75),(XF-4.6,-1.4,1.45),50,0),(s['t1'],(XF-5.0,-6.6,1.55),(XF-4.42,-1.6,1.50),46,0)]
+        K=[(s['t0'],(XF-26.5,-.55,2.1),(XF-14,-.05,1.5),62,0),(s['t0']+.86,(XF-9.0,-5.6,1.75),(XF-4.6,-1.4,1.45),50,0),(s['t0']+1.22,(XF-6.0,-6.5,1.62),(XF-4.45,-1.6,1.50),46.5,0),(s['t1'],(XF-4.7,-6.4,1.50),(XF-4.42,-1.6,1.50),45,0)]
         return dict(x=XF),path(K,t),dict(glow=(1.0,(1.25,.035,.015),('rod','tagw'),3.))
     if name=='crash':
         kk=soft(min(1,max(0,(u-.10)/1.75))); kk=.12*kk+.88*kk
@@ -96,7 +96,7 @@ def state(name,t,s=None):
         return dict(x=XF,run=.6+7.5*u+6*u*u),path(K,t,False),dict(glow=(1.25*soft((u-.12)/.75),(1.7,.62,.12),('heat',),7.))
     if name=='leave':
         x=-10.2+5.0*u+2.0*u*u; 
-        K=[(s['t0'],(-27,-3.2,10.5),(0,4.6,.6),44,0),(s['t1'],(-25.5,-4.6,12.0),(4,4.9,.6),42,0)]
+        K=[(s['t0'],(-27,-3.2,10.5),(0,3.5,.6),45,0),(s['t1'],(-25.5,-4.6,12.0),(4,3.6,.6),44,0)]
         return dict(x=x,y=TR,wx=-9),path(K,t,False),{}
     if name=='inbox':
         x=38.4+6.4*out(u/1.35,1.6)

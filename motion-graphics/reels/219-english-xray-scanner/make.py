@@ -38,7 +38,7 @@ def visible(w,name,kind):
     for g in w.w:
         for o in g['root'].children_recursive:
             if o.get('tag')=='word': o['off']=name=='domain' or (name=='crash' and g is w.w[1])
-    w.spam.location.y=-1.5 if name=='leave' else 0
+    w.spam.location.y=-.8 if name=='leave' else 0
     for o in w.tower.children_recursive: o['off']=name!='offer'; o.hide_render=name!='offer' or o.get('vis')=='x'
     for o in w.gate.children_recursive: o['off']=name=='clean'; o.hide_render=name=='clean' or o.get('vis')=='x'
     for o in w.loco['root'].children_recursive:

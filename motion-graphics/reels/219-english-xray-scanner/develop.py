@@ -26,7 +26,8 @@ class Keys:
     def two(s,t):
         T=np.array(s.t); j=int(np.clip(np.searchsorted(T,t)-1,0,max(0,len(T)-2))); 
         if len(T)==1: return [0],np.array([1.])
-        k=np.clip((t-T[j])/(T[j+1]-T[j]),0,1); k=k*k*(3-2*k); return [j,j+1],np.array([1-k,k])
+        k=np.clip((t-T[j])/(T[j+1]-T[j]),0,1); k=k*k*(3-2*k); more=[q for q in (j-1,j+2,j-2,j+3) if 0<=q<len(T)]   # weight 0: only asked for places the two neighbours do not see
+        return [j,j+1]+more,np.array([1-k,k]+[0.]*len(more))
 def fog(C,Z,D,amt=1.):
     d=np.where(D>=0,1/np.maximum(Z,1e-6),160.); k=(1-np.exp(-np.maximum(d-10,0)/260*amt))[...,None]; return C*(1-k)+k*np.array([.17,.145,.20],np.float32)
 FL=X.flakes()

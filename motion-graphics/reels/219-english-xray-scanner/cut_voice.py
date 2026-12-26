@@ -25,6 +25,9 @@ for i,(d,s,e,g) in enumerate(CUT):
         words.append(dict(text=q['text'],start=round(max(t,t+q['start']-s),3),end=round(min(t+L,t+q['end']-s),3),line=i))
     takes.append(dict(line=i,source=d,from_=s,to=round(s+L,3),start=round(t,3),text=' '.join(q['text'] for q in ws)))
     out+= [p,np.zeros(int(g*SR))]; t+=L+int(g*SR)/SR
+# two words that the source file places in the pause after them; measured on the sound
+for l,a0,b0 in ((7,.75,1.22),(10,1.22,1.69)):
+    t0=takes[l]['start']; q=[w for w in words if w['line']==l][-1]; assert q['text']=='domain.'; q['start']=round(t0+a0,3); q['end']=round(t0+b0,3)
 v=np.concatenate(out); o=f'studio/public/vo/{ID}/'
 sf.write(o+'vo.wav',v,SR,subtype='PCM_16')
 json.dump(words,open(o+'words.json','w'),indent=0); json.dump(takes,open(o+'takes.json','w'),indent=1)
