@@ -234,7 +234,7 @@ def main():
     for k, b in M.b.items():
         g = 1 - (1 - duck[k]) * talk
         mid = band(b.T, 700, 4200, 1).T
-        bed += (b - 0.45 * talk[:, None] * mid) * g[:, None] * db(so.get(k, 0))
+        bed += (b - 0.45 * talk[:, None] * mid) * g[:, None] * db({'place': 6, 'tubes': 7, 'events': 6}[k] + so.get('gain', {}).get(k, 0))
     # a small room for the effects
     ir = np.stack([noise(int(0.35 * SR), rng), noise(int(0.35 * SR), rng)], -1) * np.exp(-np.arange(int(0.35 * SR)) / SR * 16)[:, None]
     wet = np.stack([signal.fftconvolve(signal.sosfilt(signal.butter(1, 3800, fs=SR, output="sos"), bed[:, i]), ir[:, i])[:N] for i in range(2)], -1)
