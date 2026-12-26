@@ -1922,7 +1922,7 @@
    "from": 10.666666,
    "view": "crash",
    "what": "down",
-   "shake": 1
+   "shake": 0.3
   },
   {
    "from": 11.8,

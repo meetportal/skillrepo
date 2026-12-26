@@ -122,7 +122,7 @@ def main():
     film["shots"] = [
         {"from": 0, "view": "first", "what": "every send is a block", "push": 0.05}, {"from": sec(58), "view": "down", "what": "on your domain's tower"}, {"from": sec(106), "view": "climb", "what": "stack them slowly"},
         {"from": sec(183), "view": "shadow", "what": "its shadow first"}, {"from": sec(214), "view": "under", "what": "drop one giant", "hand": 0.3}, {"from": sec(247), "view": "hit", "what": "blast", "shake": 1},
-        {"from": sec(286), "view": "rain", "what": "it all comes down", "shake": 1}, {"from": sec(320), "view": "crash", "what": "down", "shake": 1}, {"from": sec(354), "view": "rubble", "what": "spam", "push": 0.05},
+        {"from": sec(286), "view": "rain", "what": "it all comes down", "shake": 1}, {"from": sec(320), "view": "crash", "what": "down", "shake": 0.3}, {"from": sec(354), "view": "rubble", "what": "spam", "push": 0.05},
         {"from": sec(428), "view": "careful", "what": "builds smaller towers", "push": 0.05}, {"from": sec(494), "view": "apart", "what": "separate domains", "orbit": -9}, {"from": sec(537), "view": "warm", "what": "warmed up"},
         {"from": sec(568), "view": "limit", "what": "inside safe limits", "push": 0.07}, {"from": sec(621), "view": "steady", "what": "steady", "shake": 1, "push": 0.05}, {"from": sec(650), "view": "day", "what": "every single day", "orbit": 8},
         {"from": sec(700), "view": "offer", "what": "start free", "push": 0.06}, {"from": sec(788), "view": "pay", "what": "pay once it works", "push": 0.05}]
