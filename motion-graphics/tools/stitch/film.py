@@ -505,6 +505,8 @@ def main():
         on = parse(a.shots)
         todo = [f for f in todo if film.shot_at(f) in on]
     k, n = map(int, a.part.split("/"))
+    if not a.again:                                                   # share out only what is still missing
+        todo = [f for f in todo if not (out / f"{f:05d}.png").exists()]
     jobs = [(i, f) for i in range(len(film.shots)) for f in todo if film.shot_at(f) == i]
     jobs = jobs[k * len(jobs) // n:(k + 1) * len(jobs) // n]
     stage, now = None, None

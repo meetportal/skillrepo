@@ -157,6 +157,9 @@ Two proven looks: daylight on linen (reel 170) and lamplight on indigo (reel 171
 | fat beads in a running stitch, holes in the sun | `thread` too thick for a line, too thin for a fill | line .08 to .10, fill .09 |
 | a prop hovers or sinks | `at` height | leave z out |
 | a word is unreadable over pictures | same height, same colour | `on: 0.3`, or cut to a set where the word is alone |
+| blades look like white or navy card | they mirror the lamp, or nothing | `roll` -10 to -18 on the shears, `steel_rgb` |
+| a needle is a brown ghost in a close view | motion blur and a wide aperture | the set's own `look`: `shutter` .08, silver `needle_rgb`; `leaps` 1.3, `fstop` 4.5 |
+| shears cover a word | tips reach 9 cm beyond `at` | move `at` down, look at the frame where the word lands |
 | frames take twice as long | `fine`, many pieces with `fuzz` 3, a second lamp | `fuzz: 1` in crowds, one lamp |
 
 Limits: thread does not collide with thread; shears pass over cloth, they do not cut it; long loose threads have no weight of their own beyond the built-in motion; no hands.
