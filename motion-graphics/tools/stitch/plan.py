@@ -332,14 +332,22 @@ def messy(st, amount=1.0, seed=0):
     return st
 
 
-def tangle(w, h, turns=26, seed=0, lift=.9):
-    """a bird's nest: one long knotted path, (n, 3)"""
+def tangle(w, h, turns=26, seed=0, lift=.9, wild=.22):
+    """a bird's nest: one long knotted path, (n, 3). `wild` is the share of loops that escape the knot"""
     from scipy.interpolate import CubicSpline
     rng = np.random.default_rng(seed)
     m = turns * 3
-    r = np.sqrt(rng.random(m)) * .5
+    core = rng.normal(0, .5, (4, 2)) * .34                             # a few knots, not one ball
+    k = np.sort(rng.integers(0, 4, m))
+    r = np.abs(rng.normal(0, .23, m)) + .05
+    out = rng.random(m) < wild
+    r = np.where(out, rng.uniform(.42, .68, m), r)
     a = np.cumsum(rng.uniform(.9, 2.9, m) * np.where(rng.random(m) < .85, 1, -1))
-    p = np.c_[r * np.cos(a) * w, r * np.sin(a) * h, .08 + lift * rng.random(m) * (1.05 - 2 * r)]
-    q = CubicSpline(np.arange(m), p)(np.linspace(0, m - 1, m * 22))
+    c = core[k] * np.array([1.0, .8])
+    x, y = c[:, 0] + r * np.cos(a), c[:, 1] + r * np.sin(a)
+    z = .08 + lift * rng.random(m) * np.clip(1.15 - 1.9 * np.hypot(x, y), .06, 1)
+    end = np.array([[.72, .30, .05], [.95, .12, .05]]) * np.sign(rng.normal(0, 1, (1, 3)))   # and a loose end
+    p = np.vstack([np.c_[x * w, y * h, z], np.abs(end) * (w, h, 1) * (np.sign(end[:1]) * (1, 1, 0) + (0, 0, 1))])
+    q = CubicSpline(np.arange(len(p)), p)(np.linspace(0, len(p) - 1, len(p) * 22))
     q[:, 2] = np.maximum(q[:, 2], .05)
     return q

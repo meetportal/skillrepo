@@ -126,7 +126,7 @@ class Stage:
         self.spread = (0, 0) if "trim" in lc else tuple(lc.get("size", (29, 40)))
         self.cotton = S.thread_mat("cotton", silk=L.get("silk", 0))
         self.wood = S.hoop_wood("wood", L.get("wood", "oak_veneer_01"), tuple(L.get("wood_tint", (1, .84, .64))))
-        self.brass, self.steel = S.plain("brass", (.80, .56, .24), .26, 1, noise=.2), S.plain("steel", (.72, .73, .75), .2, 1, noise=.15)
+        self.brass, self.steel = S.plain("brass", (.80, .56, .24), .26, 1, noise=.2), S.plain("steel", (.90, .91, .93), .30, 1, noise=.12)
         self.gilt = S.plain("gilt", tuple(L.get("needle_rgb", (.86, .50, .13))), .22, 1)
         self.hole = S.plain("hole", tuple(.12 * c for c in film.colour(lc["rgb"])), .9)
         self.root = bpy.data.objects.new("work", None)
@@ -169,7 +169,7 @@ class Stage:
         back = p.get("side") == "back"
         near = self.shot.get("fine", False)
         name = p.get("id", f"piece{n}")
-        w = S.Sewn(name, st, self.cotton, self.cloth.z, m=13 if near else 9, k=9 if near else 6, back=back, fuzz=p.get("fuzz", self.look.get("fuzz", 3)), holes=self.hole if ("sew" in p or "pull" in p) else None, dive=.7 if self.spread == (0, 0) else 2.4)
+        w = S.Sewn(name, st, self.cotton, self.cloth.z, m=13 if near else 9, k=9 if near else 6, back=back, fuzz=p.get("fuzz", self.look.get("fuzz", 3)), holes=self.hole if ("sew" in p or "pull" in p) else None, dive=-.4 if self.spread == (0, 0) else 2.4)
         order = [np.flatnonzero(st.lane == k) for k in range(int(st.lane.max()) + 1)]
         count = [len(o) for o in order]
         rank = np.zeros(len(st))
@@ -405,6 +405,9 @@ class Stage:
                 for x in pluck:
                     if t > x:
                         q = q + (p.get("swing", .35) * math.exp(-5 * (t - x)) * math.sin(2 * math.pi * 9 * (t - x)) * np.sin(np.pi * u))[:, None] * side
+                if self.cloth.hoop and p.get("over", True):            # it rests on the rim of the hoop
+                    e = self.cloth.edge(q[:, 0], q[:, 1])
+                    q[:, 2] = np.maximum(q[:, 2], (.27 + r) * np.exp(-((e - .30) / .75) ** 4))
                 q[:, 2] = np.maximum(q[:, 2], np.where(p.get("over", True), self.cloth.z(q[:, 0], q[:, 1]) + r, -99))
                 return q
 
