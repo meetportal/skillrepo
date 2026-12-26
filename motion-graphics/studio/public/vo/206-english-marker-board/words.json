@@ -1,0 +1,386 @@
+[
+ {
+  "text": "You",
+  "start": 0.0,
+  "end": 0.135,
+  "line": 0
+ },
+ {
+  "text": "wouldn't",
+  "start": 0.225,
+  "end": 0.375,
+  "line": 0
+ },
+ {
+  "text": "run",
+  "start": 0.465,
+  "end": 0.535,
+  "line": 0
+ },
+ {
+  "text": "a",
+  "start": 0.625,
+  "end": 0.695,
+  "line": 0
+ },
+ {
+  "text": "whole",
+  "start": 0.785,
+  "end": 1.015,
+  "line": 0
+ },
+ {
+  "text": "building",
+  "start": 1.225,
+  "end": 1.415,
+  "line": 0
+ },
+ {
+  "text": "off",
+  "start": 1.545,
+  "end": 1.655,
+  "line": 0
+ },
+ {
+  "text": "one",
+  "start": 1.745,
+  "end": 1.895,
+  "line": 0
+ },
+ {
+  "text": "wire.",
+  "start": 1.985,
+  "end": 2.425,
+  "line": 0
+ },
+ {
+  "text": "But",
+  "start": 2.705,
+  "end": 2.825,
+  "line": 1
+ },
+ {
+  "text": "look",
+  "start": 2.915,
+  "end": 2.985,
+  "line": 1
+ },
+ {
+  "text": "at",
+  "start": 3.075,
+  "end": 3.145,
+  "line": 1
+ },
+ {
+  "text": "your",
+  "start": 3.235,
+  "end": 3.305,
+  "line": 1
+ },
+ {
+  "text": "email.",
+  "start": 3.395,
+  "end": 3.855,
+  "line": 1
+ },
+ {
+  "text": "Billing.",
+  "start": 4.16,
+  "end": 4.67,
+  "line": 2
+ },
+ {
+  "text": "Support.",
+  "start": 4.915,
+  "end": 5.505,
+  "line": 2
+ },
+ {
+  "text": "Hiring.",
+  "start": 5.75,
+  "end": 6.355,
+  "line": 2
+ },
+ {
+  "text": "And",
+  "start": 6.6,
+  "end": 6.67,
+  "line": 2
+ },
+ {
+  "text": "now",
+  "start": 6.76,
+  "end": 6.99,
+  "line": 2
+ },
+ {
+  "text": "cold",
+  "start": 7.085,
+  "end": 7.39,
+  "line": 2
+ },
+ {
+  "text": "outreach,",
+  "start": 7.48,
+  "end": 7.985,
+  "line": 2
+ },
+ {
+  "text": "on",
+  "start": 8.225,
+  "end": 8.32,
+  "line": 2
+ },
+ {
+  "text": "the",
+  "start": 8.41,
+  "end": 8.48,
+  "line": 2
+ },
+ {
+  "text": "same",
+  "start": 8.57,
+  "end": 8.8,
+  "line": 2
+ },
+ {
+  "text": "line.",
+  "start": 8.89,
+  "end": 9.2,
+  "line": 2
+ },
+ {
+  "text": "It'll",
+  "start": 9.505,
+  "end": 9.73,
+  "line": 3
+ },
+ {
+  "text": "hold.",
+  "start": 9.82,
+  "end": 10.195,
+  "line": 3
+ },
+ {
+  "text": "Until",
+  "start": 10.625,
+  "end": 10.93,
+  "line": 3
+ },
+ {
+  "text": "it",
+  "start": 11.02,
+  "end": 11.09,
+  "line": 3
+ },
+ {
+  "text": "doesn't.",
+  "start": 11.22,
+  "end": 11.55,
+  "line": 3
+ },
+ {
+  "text": "Lights",
+  "start": 11.71,
+  "end": 12.02,
+  "line": 4
+ },
+ {
+  "text": "out.",
+  "start": 12.11,
+  "end": 12.305,
+  "line": 4
+ },
+ {
+  "text": "Everywhere.",
+  "start": 12.85,
+  "end": 13.485,
+  "line": 4
+ },
+ {
+  "text": "Here's",
+  "start": 14.245,
+  "end": 14.515,
+  "line": 5
+ },
+ {
+  "text": "how",
+  "start": 14.605,
+  "end": 14.675,
+  "line": 5
+ },
+ {
+  "text": "you'd",
+  "start": 14.765,
+  "end": 14.915,
+  "line": 5
+ },
+ {
+  "text": "draw",
+  "start": 15.005,
+  "end": 15.075,
+  "line": 5
+ },
+ {
+  "text": "it",
+  "start": 15.165,
+  "end": 15.215,
+  "line": 5
+ },
+ {
+  "text": "properly.",
+  "start": 15.325,
+  "end": 15.85,
+  "line": 5
+ },
+ {
+  "text": "Cold",
+  "start": 16.155,
+  "end": 16.365,
+  "line": 6
+ },
+ {
+  "text": "email",
+  "start": 16.535,
+  "end": 16.925,
+  "line": 6
+ },
+ {
+  "text": "on",
+  "start": 17.015,
+  "end": 17.085,
+  "line": 6
+ },
+ {
+  "text": "its",
+  "start": 17.175,
+  "end": 17.325,
+  "line": 6
+ },
+ {
+  "text": "own",
+  "start": 17.415,
+  "end": 17.645,
+  "line": 6
+ },
+ {
+  "text": "circuits.",
+  "start": 17.735,
+  "end": 18.25,
+  "line": 6
+ },
+ {
+  "text": "And",
+  "start": 18.605,
+  "end": 18.715,
+  "line": 7
+ },
+ {
+  "text": "those",
+  "start": 18.805,
+  "end": 18.875,
+  "line": 7
+ },
+ {
+  "text": "lights",
+  "start": 18.965,
+  "end": 19.195,
+  "line": 7
+ },
+ {
+  "text": "coming",
+  "start": 19.285,
+  "end": 19.515,
+  "line": 7
+ },
+ {
+  "text": "on?",
+  "start": 19.605,
+  "end": 19.8,
+  "line": 7
+ },
+ {
+  "text": "Those",
+  "start": 20.2,
+  "end": 20.475,
+  "line": 7
+ },
+ {
+  "text": "are",
+  "start": 20.525,
+  "end": 20.555,
+  "line": 7
+ },
+ {
+  "text": "replies.",
+  "start": 20.645,
+  "end": 21.315,
+  "line": 7
+ },
+ {
+  "text": "Start",
+  "start": 21.67,
+  "end": 21.97,
+  "line": 8
+ },
+ {
+  "text": "free",
+  "start": 22.14,
+  "end": 22.45,
+  "line": 8
+ },
+ {
+  "text": "at",
+  "start": 22.62,
+  "end": 22.85,
+  "line": 8
+ },
+ {
+  "text": "mailinfra.co",
+  "start": 23.02,
+  "end": 24.21,
+  "line": 8
+ },
+ {
+  "text": "And",
+  "start": 24.415,
+  "end": 24.48,
+  "line": 9
+ },
+ {
+  "text": "you",
+  "start": 24.575,
+  "end": 24.645,
+  "line": 9
+ },
+ {
+  "text": "don't",
+  "start": 24.735,
+  "end": 24.98,
+  "line": 9
+ },
+ {
+  "text": "pay",
+  "start": 25.255,
+  "end": 25.44,
+  "line": 9
+ },
+ {
+  "text": "until",
+  "start": 25.615,
+  "end": 25.76,
+  "line": 9
+ },
+ {
+  "text": "it",
+  "start": 25.855,
+  "end": 25.925,
+  "line": 9
+ },
+ {
+  "text": "works.",
+  "start": 26.205,
+  "end": 26.395,
+  "line": 9
+ }
+]

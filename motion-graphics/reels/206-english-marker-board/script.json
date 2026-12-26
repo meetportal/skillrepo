@@ -1,0 +1,49 @@
+{
+ "title": "Lights out",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "source": "cut with tools/board_voice.py from recorded tracks, see voice.json",
+ "lines": [
+  {
+   "text": "You wouldn't run a whole building off one wire.",
+   "gap_after": 0.27
+  },
+  {
+   "text": "But look at your email.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Billing. Support. Hiring. And now cold outreach, on the same line.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "It'll hold. Until it doesn't.",
+   "gap_after": 0.15
+  },
+  {
+   "text": "Lights out. Everywhere.",
+   "gap_after": 0.75
+  },
+  {
+   "text": "Here's how you'd draw it properly.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Cold email on its own circuits.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "And those lights coming on? Those are replies.",
+   "gap_after": 0.35
+  },
+  {
+   "text": "Start free at mailinfra.co",
+   "gap_after": 0.2
+  },
+  {
+   "text": "And you don't pay until it works.",
+   "gap_after": 0
+  }
+ ]
+}
