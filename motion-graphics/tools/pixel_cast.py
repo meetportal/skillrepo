@@ -8,7 +8,7 @@ def paints():
     p = Paint()
     p.add("paper", "#46356A #8C72A2 #C9AFC2 #EEDCD0 #FDF3E0 #FFFFF4", "envelope", 1 / 0.78)
     p.add("sheet", "#5B4A7C #A08DB4 #D5C6D2 #F0E6DD #FFFAEE #FFFFFF")
-    p.add("head", "#1B2A6B #274A9E #3A74D0 #5C9DF0 #9CCBFF #DDF0FF")
+    p.add("head", "#141C50 #1A2F7C #2446A8 #2F5CCB #4A7CE4 #7CA8F4").add("board", "#0B1238 #121C58 #1A2C7E #2340A4 #2F56C4 #4C78DC").add("leaf", "#082A2C #0C443C #11604A #187E54 #27A060 #56C878")
     p.add("invoice", "#5B4A7C #A08DB4 #D5C6D2 #F0E6DD #FFFAEE #FFFFFF", "lines", 1.0, alt="head")
     p.add("ink", "#0D0820 #171030 #221944 #33285E #4B3D7C #7567A8")
     p.add("glint", "#FFFFFF #FFFFFF", emis=1)
@@ -19,7 +19,7 @@ def paints():
                  "gold": "#4E2414 #8A4A14 #C8801C #F5B52E #FFE070 #FFFBD0", "cream": "#5A4468 #9C7F92 #D2B6A8 #F3DFC0 #FFF6DC #FFFFF4"}.items():
         p.add(n, r)
         p.add(n + "-cloth", r, "cloth", 1.4)
-        p.add(n + "-glow", r.split()[2:], emis=0.86)
+        p.add(n + "-glow", r.split()[2:], emis=0.62)
     p.add("stone", "#1A1536 #2D2756 #49457A #6C6C9C #9A9FC0 #D8DDE8", "blocks", 0.62)
     p.add("slab", "#140F2C #221C46 #353062 #4E4A80 #7070A2 #A4AAC8", "tiles", 0.62)
     p.add("rock", "#150F2C #251C48 #3C3268 #5B5288 #857FAC #BDBAD4", "rock", 0.8)
@@ -29,7 +29,7 @@ def paints():
     p.add("wood", "#1F1230 #3B1F3C #643646 #935248 #C47C52 #EFB573", "planks", 1.6)
     p.add("void", "#07040F #07040F")
     p.add("fire", "#C01C36 #F03A3C #FF7A2C #FFB02E #FFE070 #FFFBD0", emis=0.8)
-    p.add("eye", "#430C2C #C01C36 #FF4A3C #FF8A3C #FFD060 #FFFBD0", emis=0.72)
+    p.add("eye", "#430C2C #A81434 #E03038 #FF5A2C #FF9A38 #FFE09A", emis=0.72)
     p.add("tar", "#2A0620 #4C0A2C #7E1038 #BE1C40 #F2503E #FFC07A", emis=0.35, gloss=0.55)
     p.add("water", "#12305E #1D568A #2F87AE #54B8C4 #A0E6D4 #F4FFF0", gloss=0.7)
     return p
@@ -215,7 +215,7 @@ def boss(S, at, yaw, t, mood=0.0, look=(0, 0), lid=0.0, jaw=0.0, brow=0.0, tilt=
         S.add(s, at + ry(yaw) @ V(0, 0, 0) * size, ry(yaw), size)
     up = np.asarray(at, float)
     if shut < 0.95:
-        S.lamp(up + R @ V(0, 0.6, 4.2) * size, lamp, 0.62 * (1 - shut * 0.7), 9 * size)
+        S.lamp(up + R @ V(0, 0.6, 4.4) * size, lamp, 0.42 * (1 - shut * 0.7), 9 * size)
     return S
 
 
@@ -242,6 +242,18 @@ def letters(S, text, mat, at, cell, depth=0.5, rot=None, tall=1.0, key=None, dro
     return S
 
 
+def title(S, text, mat, x, y, wide, high, side="ink", depth=0.35, rot=None, key=True, tune=None, **o):
+    """A word of solid letters in front of the picture. x, y centre, wide and high in picture pixels (270 x 480)."""
+    from pixel_core import Cam, text_w
+    if not hasattr(S, "front"):
+        S.front = S.layer()
+        S.front.cam = Cam((0, 0, 20), (0, 0, 0), 40)
+        S.front.tune = dict(key=dict(dir=(-0.45, 0.7, 0.65), color="#FFF6E0", power=0.62), ambient=("#C8C4F0", 0.34), bloom=0, fog=dict([("from", 90), ("to", 200), ("color", "#000000")]), sea=None)
+    u = 32.97
+    cell = wide / u / text_w(text)
+    return letters(S.front, text, mat, ((x - 135) / u, (240 - y) / u, 0), cell, depth, rot, high / u / (10 * cell), key=text if key else None, side=side, **o)
+
+
 @functools.lru_cache(400)
 def letter(ch, m, side, cell, depth, tall, line, noise=(0, 1)):
     s = Shape("letter", line=line, noise=noise, seed=ord(ch))
@@ -260,7 +272,7 @@ def letter(ch, m, side, cell, depth, tall, line, noise=(0, 1)):
 def invoice(m, head, ink):
     s = Shape("invoice", line=1.0)
     s.box(m, (0, 0, 0), (1.0, 1.3, 0.03), 0.02)
-    return s.word(ink, "INVOICE", (0, 0.98, 0.035), 0.036, 0.012)
+    return s.word(ink, "INVOICE", (0, 0.99, 0.035), 0.036, 0.012, tall=1.35)
 
 
 @functools.lru_cache(16)
@@ -276,3 +288,29 @@ def swarm(S, centres, spins, mat="paper", size=0.6, emis=1.0):
     e = envelope(S.paint[mat], True)
     for c, a in zip(centres, spins):
         S.add(e, c, turn(*a), size, emis=emis)
+
+
+def company():
+    """A sheet of everybody: python tools/pixel_cast.py"""
+    import cv2, pathlib
+    from pixel_core import Stage, Cam
+    import pixel_places as Q
+    P, out = paints(), []
+    for t, faces in ((0.3, ("fierce", "calm", "happy")), (0.7, ("shock", "hurt", "fierce"))):
+        S = Stage(P, Q.LOOKS["day"], t); S.cam = Cam((0, 2.2, 13), (0, 2.6, 0), 40)
+        S.add(Q.platform(P), (0, 0, -3))
+        for i, f in enumerate(faces):
+            fighter(S, ((i - 1) * 1.75, 0, 0), 0.2 - 0.2 * i, t, dict(face=f), ("main", "teal", "amber", "violet", "red", "main")[i + 3 * (t > 0.5)], bag=i == 0, crown=i == 1, size=0.8)
+        for i, (n, c) in enumerate((("fist", FIST), ("palm", PALM), ("cup", CUP))):
+            hand(S, ((i - 1) * 1.8, 4.9, -1), turn(0.3), 1, c, size=0.42)
+        out.append(S.render())
+    for mood, kw in ((0, dict(brow=1, jaw=0.6)), (1, dict(brow=-0.1, lid=0.15))):
+        S = Stage(P, Q.LOOKS["night" if not mood else "day"], 0.5); S.cam = Cam((1.5, 0, 16), (0, -0.8, 0), 40)
+        boss(S, (0, 0, 0), 0.1, 0.5, mood=mood, **kw)
+        out.append(S.render())
+    f = pathlib.Path("out/pixel/cast.png"); f.parent.mkdir(parents=True, exist_ok=True)
+    cv2.imwrite(str(f), np.repeat(np.repeat(np.hstack(out), 2, 0), 2, 1)[..., ::-1]); print(f)
+
+
+if __name__ == "__main__":
+    company()

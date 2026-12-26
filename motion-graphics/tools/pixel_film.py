@@ -21,7 +21,7 @@ def load(rid):
 
 
 def shot_at(F, t):
-    return max((s for s in F.SHOTS if s["at"] <= t + 1e-6), key=lambda s: s["at"])
+    return max((s for s in F.SHOTS if round(s["at"] * 30) <= round(t * 30)), key=lambda s: s["at"])
 
 
 def stage(F, t):
@@ -30,7 +30,7 @@ def stage(F, t):
     look = h["look"]
     look = getattr(F, "LOOKS", {}).get(look) or __import__("pixel_places").LOOKS[look]
     S = K.Stage(F.PAINT, look, t)
-    h["fn"](S, t, t - h["at"])
+    h["fn"](S, t, max(0.0, t - h["at"]))
     return S
 
 
@@ -104,11 +104,11 @@ def main():
             fr = sorted({round(float(x) * 30) for q in args for x in q.split(",")})
         run(rid, fr, d, min(4, len(fr)))
         ims = [cv2.imread(str(d / f"{i:04d}.png")) for i in fr]
-        k = 2 if len(ims) <= 6 else 1
+        k = 2 if len(ims) <= 6 else 1.5
         for i, im in zip(fr, ims):
             cv2.putText(im, f"{i / 30:.2f}", (3, 474), cv2.FONT_HERSHEY_SIMPLEX, 0.35, (255, 255, 255), 1)
-        ims = [np.repeat(np.repeat(im, k, 0), k, 1) for im in ims]
-        cols = 6 if k == 2 else 8
+        ims = [cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_NEAREST) for im in ims]
+        cols = 5 if k == 1.5 else 6
         while len(ims) % cols and len(ims) > cols:
             ims.append(np.zeros_like(ims[0]))
         rows = [np.hstack(ims[r:r + cols]) for r in range(0, len(ims), cols)]
@@ -124,7 +124,7 @@ def main():
             f = base / "lut" / f"{h['name']}.npy"
             if args or not (d / f"{a:04d}.png").exists():
                 f.unlink(missing_ok=True)
-            fr += [i for i in range(a, b, step) if args or not (d / f"{i:04d}.png").exists()]
+            fr += [i for i in range(a, b) if i % step == 0 and (args or not (d / f"{i:04d}.png").exists())]
         fr.sort(key=lambda i: i)
         run(rid, fr, d)
     elif what == "raw":

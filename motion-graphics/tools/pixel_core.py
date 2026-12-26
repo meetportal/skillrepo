@@ -137,6 +137,11 @@ def text_grid(s, gap=1, space=4):
     return g[:13] if g[10:].any() else g[:10]
 
 
+def cell_for(s, wide, dist, fov=40):
+    """Size of one letter dot so that the word is `wide` picture pixels (of 270) at this distance."""
+    return wide / H * 2 * dist * math.tan(math.radians(fov) / 2) / text_w(s)
+
+
 def text_w(s):
     return text_grid(s).shape[1]
 
@@ -211,14 +216,14 @@ class Cam:
         self.f, self.r, self.u, self.t = f, r, u, math.tan(math.radians(fov) / 2)
 
     def row(self):
-        return np.array([*self.eye, *self.r, *self.u, *self.f, self.t], np.float32)
+        return np.array([*self.eye, *self.r, *self.u, *self.f, self.t, *self.shift], np.float32)
 
     def see(self, p):
         """World points to picture x, y and distance (negative = behind)."""
         d = np.atleast_2d(np.asarray(p, float)) - self.eye
         z = d @ self.f
         q = np.maximum(z, 1e-3) * self.t
-        x, y = W / 2 + (d @ self.r) / q * H / 2, H / 2 - (d @ self.u) / q * H / 2
+        x, y = W / 2 + self.shift[0] + (d @ self.r) / q * H / 2, H / 2 + self.shift[1] - (d @ self.u) / q * H / 2
         return np.stack([x, y, np.where(z > 0.05, np.linalg.norm(d, axis=1), -1)], 1)
 
 
@@ -234,9 +239,9 @@ def puffs(rng, tones, w, h, lumps, sun=(-0.45, -0.55)):
     bay = np.tile(T.BAYER, (h // 4 + 1, w // 4 + 1))[:h, :w]
     for cx, base, size in lumps:
         balls = []
-        for _ in range(int(34 + size * 0.5)):
+        for _ in range(int(70 + size * 0.7)):
             u = rng.uniform(-1, 1)
-            r = size * rng.uniform(0.07, 0.24) * (1 - 0.6 * u * u)
+            r = size * rng.uniform(0.05, 0.18) * (1 - 0.6 * u * u)
             balls.append((cx + u * size * 1.25, base - r * 0.5 - rng.uniform(0, 1) * size * 0.62 * (1 - u * u), r))
         balls.sort(key=lambda b: b[1])
         for x, y, r in balls:
@@ -334,6 +339,9 @@ class Stage:
         pts = np.atleast_2d(pts)
         if not len(pts):
             return
+        self.parts.append((pts, color, size, glow, alpha, stretch, near))
+
+    def _dots(self, pts, color, size, glow, alpha, stretch, near):
         q = self.cam.see(pts)
         n = len(pts)
         s = np.broadcast_to(np.asarray(size, float), (n,)).copy()
@@ -343,7 +351,7 @@ class Stage:
         h = w if stretch is None else np.maximum(1, w * stretch)
         ok = (q[:, 2] > 0) & (q[:, 0] > -20) & (q[:, 0] < W + 20) & (q[:, 1] > -40) & (q[:, 1] < H + 40)
         p = np.stack([q[:, 0], q[:, 1], q[:, 2] - near, w, h], 1)[ok].astype(np.float32)
-        self.parts.append((p, c[ok], np.broadcast_to(np.float32(glow), (n,))[ok].astype(np.float32)))
+        return p, c[ok], np.broadcast_to(np.float32(glow), (n,))[ok].astype(np.float32)
 
     def draw(self, fn):
         """fn(canvas) paints on the finished picture, for bars and labels."""
@@ -366,6 +374,7 @@ class Stage:
             o[17], o[18], o[20], o[21], o[22], o[25], o[26], o[27] = seen[id(s)], len(pr), s.noise[0], s.noise[1], mask, emis, mat, s.seed
             O.append(o); line[j] = ln
         cam = self.cam
+        cam.shift = (round(self.shake[0]), round(self.shake[1]))
         dens = H / 2 / cam.t
         dens = float(round(dens / 20) * 20)
         sky = make_sky(json.dumps(k["sky"], sort_keys=True), dens)
@@ -373,11 +382,12 @@ class Stage:
         sun = sun / np.linalg.norm(sun)
         sea = k.get("sea")
         fog = k["fog"]
-        G = np.zeros(27, np.float32)
+        G = np.zeros(31, np.float32)
+        G[27:30], G[30] = cam.eye, 2 * cam.t / H
         G[0], G[1], G[2], G[3], G[4:7], G[7:10], G[10], G[11:14] = t, dens, k.get("sky_yaw", 0) + t * k.get("sky_turn", 0), k["ambient"][1], rgb(k["ambient"][0]), sun, key["power"], rgb(key["color"])
         if sea:
             G[14], G[15], G[16], G[17] = sea["y"], self.paint[sea["mat"]] + 1, sea.get("scale", 0.5), sea.get("bump", 0.8)
-        G[18], G[19], G[20], G[21], G[22], G[23], G[24:27] = fog["from"], fog["to"], k.get("dither", 0.7), k.get("contact", 0.5), k.get("tint", 0.75), fog.get("most", 1), rgb(fog["color"])
+        G[18], G[19], G[20], G[21], G[22], G[23], G[24:27] = fog["from"], fog["to"], k.get("dither", 0.7), k.get("contact", 0.5), k.get("tint", 0.62), fog.get("most", 1), rgb(fog["color"])
         L = np.array(self.lights, np.float32) if self.lights else np.zeros((0, 9), np.float32)
         A = np.concatenate(ATLAS.parts)
         O = np.array(O, np.float32) if O else np.zeros((0, 28), np.float32)
@@ -385,8 +395,8 @@ class Stage:
         col, dep, own, prm, glo, nor = T.trace(O, P, A, np.array(self.paint.rows, np.float32), L, G, sky, cam.row(), W, H)
         side = np.sign([sun @ cam.r, sun @ cam.u]).astype(int)
         col = T.edges(col, dep, own, prm, glo, nor, line, np.zeros((1, 1), np.float32), rgb(k.get("ink", "#120B24")), rgb(k.get("rim", "#FFE9C0")), np.float32(k.get("rim_power", 0.6)), int(side[0]), int(side[1]))
-        for p, c, g in self.parts:
-            T.dots(col, dep, glo, p, c, g)
+        for a in self.parts:
+            T.dots(col, dep, glo, *self._dots(*a))
         b = k.get("bloom", 0.5)
         if b:
             src = col * np.minimum(glo, 1)[..., None]
@@ -402,6 +412,7 @@ class Stage:
             col = col + (rgb(k.get("flash_color", "#FFFFFF")) - col) * flash
         self.depth, self.owner = dep, own
         for s, m in self.layers:
+            s.shake = self.shake if m is not None else (0, 0)
             im = s.render(raw=True)
             yy, xx = np.mgrid[0:H, 0:W]
             if m is None:
@@ -410,13 +421,6 @@ class Stage:
             else:
                 q = m(xx, yy)
             col[q] = im[q]
-        sx, sy = int(round(self.shake[0])), int(round(self.shake[1]))
-        if sx or sy:
-            col = np.roll(col, (sy, sx), (0, 1))
-            if sy > 0: col[:sy] = col[sy]
-            if sy < 0: col[sy:] = col[sy - 1]
-            if sx > 0: col[:, :sx] = col[:, sx:sx + 1]
-            if sx < 0: col[:, sx:] = col[:, sx - 1:sx]
         col = np.clip(col, 0, 1).astype(np.float32)
         if raw:
             return col
@@ -428,11 +432,15 @@ class Stage:
 
     def word_boxes(self):
         """Where the marked words stand in the picture, in final pixels: name, x0, y0, x1, y1."""
-        out = []
+        out = [b for s, _ in self.layers for b in s.word_boxes()]
         for key, s, at, rot, size in self.boxes:
-            q = np.array(s.p)
-            c, e = [], []
-            for lo, hi in zip(s.lo, s.hi):
+            c = []
+            for r, lo, hi in zip(s.p, s.lo, s.hi):
+                if r[0] == T.GLYPH:
+                    edge = np.array([r[16], r[17], 0]) * 2 / np.array([r[20] / 4, r[21] / 4, 1])
+                    lo, hi = lo + edge, hi - edge
+                elif any(q[0] == T.GLYPH for q in s.p):
+                    continue
                 for i in range(8):
                     c.append([(lo, hi)[i >> a & 1][a] for a in range(3)])
             w = (np.eye(3) if rot is None else rot) @ (np.array(c) * size).T

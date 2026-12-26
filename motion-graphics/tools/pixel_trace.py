@@ -332,6 +332,11 @@ def light(O, P, A, M, L, G, i, k, x, y, z, nx, ny, nz, px, py, full):
     s = 1 / (np.sqrt(a * a + b * b + c * c) + 1e-9)
     a *= s; b *= s; c *= s
     dv, alt = pattern(m, lx, ly, lz, q[4] * a + q[5] * b + q[6] * c, q[7] * a + q[8] * b + q[9] * c, q[10] * a + q[11] * b + q[12] * c, o[27])
+    if m[0] > 0:
+        ux, uy, uz = x - G[27], y - G[28], z - G[29]
+        r = np.sqrt(ux * ux + uy * uy + uz * uz) + 1e-6
+        foot = r * G[30] / max(0.04, abs(ux * nx + uy * ny + uz * nz) / r)
+        dv *= min(1, max(0, 1.35 - foot * m[1] * 3.2))
     if alt:
         m = M[int(m[3])]
     d = BAYER[py & 3, px & 3]
@@ -400,8 +405,8 @@ def trace(O, P, A, M, L, G, sky, cam, W, H):
     sea, now = G[14], G[0]
     for py in prange(H):
         for px in range(W):
-            u = (px + 0.5 - W * 0.5) / (H * 0.5) * cam[12]
-            v = (H * 0.5 - py - 0.5) / (H * 0.5) * cam[12]
+            u = (px + 0.5 - cam[13] - W * 0.5) / (H * 0.5) * cam[12]
+            v = (H * 0.5 - py - 0.5 + cam[14]) / (H * 0.5) * cam[12]
             dx = cam[9] + cam[3] * u + cam[6] * v
             dy = cam[10] + cam[4] * u + cam[7] * v
             dz = cam[11] + cam[5] * u + cam[8] * v

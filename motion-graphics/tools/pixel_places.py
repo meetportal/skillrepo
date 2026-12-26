@@ -9,11 +9,11 @@ LOOKS = {
     "night": dict(
         sky=dict(bands=["#3A1440", "#4A1C50", "#4B2362", "#3E2468", "#2E2060", "#211A50", "#161440", "#0E0D2C"], low=-0.1, high=1.0, stars=0.55, seed=3,
                  disc=dict(az=0.42, el=0.60, r=0.105, color="#FFF1D0", halo=["#33276E", "#4C3C8C", "#7A66B0"], step=0.32, spots="#E8D0B4"), clouds=STORM),
-        key=dict(dir=(0.55, 0.85, 0.30), color="#B8CCFF", power=0.72), ambient=("#6A58C8", 0.30),
+        key=dict(dir=(0.55, 0.85, 0.30), color="#B8CCFF", power=0.72), ambient=("#8A80DC", 0.34),
         fog=dict([("from", 22), ("to", 130), ("color", "#3A1C58"), ("most", 0.85)]), sea=dict(y=-10, mat="tar", scale=0.32, bump=0.6), rim="#CFE0FF", rim_power=0.55, bloom=0.5),
     "spam": dict(
         sky=dict(bands=["#7A1030", "#8E1834", "#6E1440", "#4A1046", "#2E0C40", "#1C0A34", "#120828"], low=-0.15, high=0.9, stars=0, seed=5,
-                 clouds=[dict(el=0.08, size=0.36, n=10, vary=0.08, tones=["#2A0A30", "#4A0F3C", "#7A1A42", "#B0304A", "#F0604E"], sun=(0.0, 0.6))]),
+                 clouds=[dict(el=0.08, size=0.36, n=10, vary=0.08, tones=["#3A0C34", "#561038", "#7C1A40", "#A82C48", "#D84C4C"], sun=(0.45, -0.5))]),
         key=dict(dir=(-0.5, 0.75, 0.55), color="#FFB0A0", power=0.62), ambient=("#C03060", 0.36),
         fog=dict([("from", 16), ("to", 90), ("color", "#5E1238"), ("most", 0.9)]), sea=dict(y=0, mat="tar", scale=0.42, bump=0.7), rim="#FF9A6A", rim_power=0.7, bloom=0.55),
     "dawn": dict(
@@ -106,7 +106,10 @@ def gate(S, at, open=0.0, lit=0.0, word="INBOX"):
         S.add(s, at + V(e * 4.5, 0, 0.2), ry(e * open * 1.9))
     letters(S, word, "gold-glow" if lit > 0.5 else "brass", at + V(0, 20.4, 2.2), 0.28, 0.25, tall=1.0)
     if lit > 0.02:
-        g = Shape("glow", line=0.0, mask=1).box(P["gold-glow"], (0, 8, 0), (4.4, 8.6, 0.1), 0.05)
+        g = Shape("glow", line=0.0, mask=1).box(P["amber-glow"], (0, 8, 0), (4.4, 8.6, 0.1), 0.05)
+        for i, m in enumerate(("gold-glow", "cream-glow")):
+            r = 3.5 - i * 1.25 + 0.12 * math.sin(S.t2 * 3 + i)
+            g.box(P[m], (0, 5, 0.12 + 0.1 * i), (r, 7, 0.05), 0.02).cyl(P[m], (0, 12, 0.12 + 0.1 * i), r, 0.05, 0.02, rx(math.pi / 2))
         S.add(g, at + V(0, 0, -1.2))
         S.lamp(at + V(0, 8, 5), "#FFD878", 1.2 * lit * max(open, 0.15), 30)
 
