@@ -310,6 +310,48 @@ class Scene:
         root["parts"] = [o.name for o in new]
         return root
 
+    def fill(self, root, r, full=.85):
+        """books, boxes and rolls on every board of a shelf that came in with model()"""
+        from mathutils import Vector
+        bpy.context.view_layer.update()
+        lo, hi = bounds([bpy.data.objects[n] for n in root["parts"]])
+        dg, cx, cy, z, boards = bpy.context.evaluated_depsgraph_get(), (lo[0] + hi[0]) / 2 + .03, (lo[1] + hi[1]) / 2, hi[2] + .1, []
+        while z > lo[2]:
+            ok, p, nrm, *_ = self.S.ray_cast(dg, Vector((cx, cy, z)), Vector((0, 0, -1)))
+            if not ok or p.z < lo[2]:
+                break
+            if nrm.z > .7:
+                boards.append(p.z)
+            z = p.z - .004
+        tones = [(.30, .06, .04), (.07, .12, .20), (.42, .36, .26), (.06, .14, .09), (.50, .46, .40), (.22, .11, .05), (.06, .055, .055), (.35, .22, .07)]
+        for i, b in enumerate(boards):
+            room = (boards[i - 1] - b - .06) if i else .34
+            if room < .1:
+                continue
+            x, end = lo[0] + .07, hi[0] - .07
+            while x < end - .05:
+                k = r.random()
+                if k > full:
+                    x += r.uniform(.08, .3)
+                elif k < .16:                                                   # a box
+                    w, h = r.uniform(.2, .36), r.uniform(.4, .8) * min(room, .32)
+                    if x + w < end:
+                        self.box((x + w / 2, cy, b + h / 2), (w, (hi[1] - lo[1]) * .7, h), self.plain(f"case{r.randrange(3)}", [(.30, .20, .11), (.09, .10, .10), (.42, .38, .30)][r.randrange(3)], .8))
+                    x += w + .03
+                elif k < .24:                                                   # rolls of drawings, end on
+                    for q in range(r.randrange(2, 5)):
+                        self.tube((x + .04 + q * .075, cy - .15, b + .037), (x + .04 + q * .075, cy + .15, b + .037), .035, self.plain("paper", (.62, .58, .50), .85))
+                    x += .36
+                else:                                                           # a run of books
+                    for _ in range(r.randrange(4, 12)):
+                        w, h = r.uniform(.018, .05), r.uniform(.6, .92) * min(room, .32)
+                        if x + w > end:
+                            break
+                        self.box((x + w / 2, hi[1] - .2 if hi[1] - lo[1] > .45 else cy, b + h / 2), (w * .93, .2, h), self.plain(f"bk{(q := r.randrange(8))}", tones[q], .7))
+                        x += w
+                    x += .02
+        return boards
+
     # -- light
     def lamp(self, at, col, power, group, size=0.1, to=None, spot=None, shape=None):
         d = bpy.data.lights.new("l", "SPOT" if spot else "AREA" if shape else "POINT")
@@ -422,7 +464,7 @@ class Scene:
         R.threads_mode, R.threads = "FIXED", THREADS
         R.film_transparent = True
         R.image_settings.file_format, R.image_settings.color_mode, R.image_settings.color_depth = "OPEN_EXR", "RGBA", "32"
-        C.samples, C.use_adaptive_sampling, C.adaptive_threshold = spp, True, 0.04
+        C.samples, C.use_adaptive_sampling, C.adaptive_threshold = spp, False, 0.04
         C.max_bounces = C.glossy_bounces = C.transmission_bounces = bounces
         C.diffuse_bounces, C.transparent_max_bounces = min(bounces, 3), 12
         C.sample_clamp_indirect, C.sample_clamp_direct = clamp, 0

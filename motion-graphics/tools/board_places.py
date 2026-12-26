@@ -31,7 +31,9 @@ class Place:
         (self.dir / "parts").mkdir(parents=True, exist_ok=True)
 
     def save(self, file, a):
-        np.save(self.dir / file, np.nan_to_num(a).astype(np.float16))
+        t = self.dir / f"~{file}"                              # written aside, then moved: a film being made never meets half a file
+        np.save(t, np.nan_to_num(a).astype(np.float16))
+        t.replace(self.dir / file)
         return file
 
     def quad(self, name, rect, y, layers=None, alpha=None, look=1, cells=None, **more):
@@ -65,7 +67,9 @@ class Place:
                 d["quads"] += j["quads"]
                 for k, v in j["top"].items():
                     d.setdefault(k, {}).update(v)
-        (self.dir / "place.json").write_text(json.dumps(d, indent=1))
+        t = self.dir / "~place.json"
+        t.write_text(json.dumps(d, indent=1))
+        t.replace(self.dir / "place.json")
         return d
 
 
@@ -87,7 +91,7 @@ FAR = 23.4                                             # facade plane: glass off
 STREET = -15.0
 MAIN = dict(x0=-8.0, pitch=3.2, cols=5, rows=7, z0=10.5, storey=3.5, w=2.36, h=2.5)
 HOUSE = dict(x0=9.575, pitch=3.35, cols=3, rows=3, z0=1.2, storey=3.4, w=1.62, h=2.0, base=-8.0)
-DUSK = dict(top=(0.10, 0.17, 0.34), horizon=(0.30, 0.30, 0.42), side=(0.62, 0.42, 0.42), side_dir=(-1, -0.7, 0.35))
+DUSK = dict(top=(0.10, 0.17, 0.34), horizon=(0.30, 0.30, 0.42), side=(0.95, 0.62, 0.58), side_dir=(-1, -0.7, 0.35))
 SODIUM = (1.0, 0.50, 0.17)
 WARM = (1.0, 0.62, 0.30)
 
@@ -99,7 +103,7 @@ def win_rects(B):
 
 def warm(r):
     """lamp colours of real rooms: 2700 to 3800 K, now and then a cooler tube"""
-    return r.choice([(1, .56, .24), (1, .62, .30), (1, .68, .37), (1, .74, .46), (1, .60, .27), (1, .82, .60)])
+    return r.choice([(1, .50, .18), (1, .55, .23), (1, .60, .28), (1, .66, .36), (1, .53, .21), (1, .76, .50)])
 
 
 def room_behind(S, rect, y, r, kind):
@@ -108,12 +112,12 @@ def room_behind(S, rect, y, r, kind):
     X0, X1, Z0, Z1, D = x0 - .30, x1 + .30, z0 - .72, z1 + .28, r.uniform(2.8, 4.2)
     n = f"{x0:.1f}{z0:.1f}"
     wall = r.choice([(.62, .52, .40), (.70, .64, .52), (.42, .47, .40), (.52, .36, .26), (.60, .58, .56), (.36, .42, .48), (.72, .55, .33)])
-    w = S.plain("iw" + n, wall, .9)
+    w = S.plain("iw" + n, tuple(.62 * q ** 1.35 for q in wall), .9)      # dim walls: the lamp stays the brightest thing
     dark, wood = S.plain("idark", (.05, .04, .035), .7), S.plain("iwood", (.22, .11, .05), .5)
     S.span(X0, X1, y + D, y + D + .05, Z0, Z1, w)
     S.span(X0 - .05, X0, y, y + D, Z0, Z1, w)
     S.span(X1, X1 + .05, y, y + D, Z0, Z1, w)
-    S.span(X0, X1, y, y + D, Z1, Z1 + .05, S.plain("iceil", (.72, .69, .63), .9))
+    S.span(X0, X1, y, y + D, Z1, Z1 + .05, S.plain("iceil", (.40, .37, .32), .9))
     S.span(X0, X1, y, y + D, Z0 - .05, Z0, wood)
     c = warm(r)
     cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
@@ -234,7 +238,7 @@ def pane(S, rect, y):
     S.tag(S.mesh("pane2", [(x0, y + .02, z0), (x1, y + .02, z0), (x1, y + .02, z1), (x0, y + .02, z1)], [(0, 1, 2, 3)], S.plain("black", (0, 0, 0), 1, 0, 0)), "cells", False)
 
 
-def cells_even(a, rects, area, r, lo=.75, hi=1.15):
+def cells_even(a, rects, area, r, lo=.50, hi=1.05):
     """each lit window gets its own mean brightness, whatever its lamps came to"""
     H, W = a.shape[:2]
     x0, x1, z0, z1 = area
@@ -357,8 +361,8 @@ def p_main(P, d):
     S.model("exterior_aircon_unit", (1.6, 1.0, zt + .5), 0, height=1.0)
     S.sky("sky", **DUSK)
     street_lamps(S)
-    px = 70 if P.draft else 160
-    q = lit_block(P, "main", S, B, (-8.7, 8.7, STREET, zt + 7.6), px, 14 if P.draft else 40)
+    px = 60 if P.draft else 110
+    q = lit_block(P, "main", S, B, (-8.7, 8.7, STREET, zt + 7.6), px, 8 if P.draft else 18)
     P.part("main", q, marks={"main": rects})
 
 
@@ -366,7 +370,7 @@ def p_houses(P, d):
     from board_blend import Scene
     S, B, r = Scene(4), HOUSE, random.Random(29)
     cream = S.scan("cream", "yellow_plaster", 2.6, (.95, .88, .74), .55, bump=.3, sat=.6)
-    red = S.scan("redb", "brick_wall_006", 2.0, (.9, .55, .42), .5)
+    red = S.scan("redb", "brick_wall_006", 2.0, (.72, .47, .40), .6, sat=.72)
     teal = S.scan("teal", "grey_plaster_02", 2.4, (.30, .52, .52), .55, bump=.3)
     trim = S.scan("trim", "concrete_wall_008", 2.2, (1.05, .98, .86), .4, bump=.3)
     slate = S.scan("slate", "roof_slates_02", 1.8, (.6, .62, .7), .4)
@@ -379,9 +383,11 @@ def p_houses(P, d):
         x0 = 9.8 + h * 3.35
         x1, cx = x0 + 2.9, x0 + 1.45
         hr = [rects[k] for k in range(9) if k % 3 == h]
-        door = (x0 + .28, x0 + 1.15, f, f + 1.0)                           # low area door beside the steps, below the first floor window
         S.wall(x0, x1, f, top, 0, .4, hr, wallm)
-        S.span(x0, x1, .4, 5.5, f, top, wallm)
+        S.span(x0, x1, 5.3, 5.5, f, top, wallm)
+        S.span(x0, x0 + .1, .4, 5.4, f, top, wallm)
+        S.span(x1 - .1, x1, .4, 5.4, f, top, wallm)
+        S.span(x0, x1, .4, 5.4, top - .1, top, wallm)
         for i, q in enumerate(hr):
             a, b, c, e = q
             S.wall(a - .13, b + .13, c - .02, e + .13, -.045, .05, [(a, b, c - .1, e)], trim)
@@ -419,7 +425,7 @@ def p_houses(P, d):
             window_frame(S, (cx - .4, cx + .4, top + .3, top + 1.35), -.06, dark, 2, .6)
             pane(S, (cx - .4, cx + .4, top + .3, top + 1.35), -.03)
         chx = x1 - .45 if h != 1 else x0 + .4
-        S.box((chx, 1.8, top + 2.4), (.5, .6, 2.9), red)
+        S.box((chx, 1.8, top + 1.9), (.5, .6, 3.9), red)
         S.box((chx, 1.8, top + 3.85), (.62, .72, .12), trim)
         for q in (-.13, .13):
             S.tube((chx + q, 1.8, top + 3.9), (chx + q, 1.8, top + 4.25), .08, S.plain("clay", (.3, .12, .06), .8))
@@ -434,8 +440,10 @@ def p_houses(P, d):
     S.span(8.75, 20.6, -.62, 1.2, f - .12, f + .05, trim)
     for a, b, c, e in arch:
         pts = [((a + b) / 2 + 1.05 * math.cos(t), e + 1.05 * math.sin(t) - .02) for t in np.linspace(0, math.pi, 20)]
-        S.prism(pts, -.52, -.505, S.plain("hole", (.008, .008, .01), .9))
-        S.span(a, b, .1, .15, c, e, S.scan("gate", "weathered_planks", 1.4, (.22, .26, .25), .5))
+        gate = S.scan("gate", "weathered_planks", 1.4, (.22, .26, .25), .5)
+        S.prism(pts, -.52, -.505, gate)
+        S.span(a, b, -.3, -.25, c, e, gate)
+        S.box(((a + b) / 2, -.31, (c + e) / 2 + .3), (.03, .02, e - c + .6), dark)
     for k in range(72):
         S.box((8.85 + k * .162, -.55, f + .47), (.02, .02, .85), dark)
     S.box((14.7, -.55, f + .92), (11.8, .045, .045), dark)
@@ -444,7 +452,7 @@ def p_houses(P, d):
     for x in (12.93, 16.28):
         S.lamp((x, -.4, f + 2.2), WARM, 25, "street", .08)
         S.ball((x, -.1, f + 2.2), .1, S.emit("lantern", WARM, 5, "street"))
-    q = lit_block(P, "houses", S, B, (8.6, 20.8, STREET, 7.6), 70 if P.draft else 160, 14 if P.draft else 40, seed=8)
+    q = lit_block(P, "houses", S, B, (8.6, 20.8, STREET, 7.6), 60 if P.draft else 115, 8 if P.draft else 18, seed=8)
     q[1]["cells"]["first"] = MAIN["cols"] * MAIN["rows"]
     P.part("houses", q, marks={"houses": rects})
 
@@ -484,7 +492,7 @@ def tower(S, r, x0, x1, z0, z1, y, mats, win, near):
 def p_skyline(P, d):
     from board_blend import Scene
     out = []
-    for name, y, area, px, seed, hgt, haze in (("skyline_near", 60., (-50, 78, STREET, 38), 26, 5, (-2, 17), .10), ("skyline_far", 150., (-125, 185, STREET, 74), 11, 9, (4, 44), .32)):
+    for name, y, area, px, seed, hgt, haze in (("skyline_near", 60., (-60, 135, STREET, 34), 24, 5, (-2, 17), .10), ("skyline_far", 150., (-150, 340, STREET, 70), 9, 9, (4, 44), .32)):
         S, r = Scene(seed), random.Random(seed)
         near = y < 100
         mats = [S.scan("a", "red_brick_03", 3, (.7, .55, .5), .5), S.scan("b", "concrete_wall_008", 5, (.75, .72, .7), .5), S.scan("c", "dark_brick_wall", 3, (.9, .8, .75), .5), S.scan("e", "yellow_plaster", 5, (.7, .62, .52), .5, sat=.6)]
@@ -518,9 +526,9 @@ def p_skyline(P, d):
             if v:
                 S.mesh(f"win{k}", v, f, m)
         S.sky("sky", **DUSK)
-        k = .6 if P.draft else 1.0
+        k = .5 if P.draft else .85
         S.view(*area, px * k)
-        L, al = S.shoot(["sky", "city"], 12 if P.draft else 32, 3)
+        L, al = S.shoot(["sky", "city"], 8 if P.draft else 14, 3)
         L["sky"] = level(L["sky"], al > .9, .045)
         zz = np.linspace(area[3], area[2], al.shape[0], dtype=np.float32)[:, None]
         h = np.clip(haze * (1.25 - zz / 60), 0, .8)[..., None]                    # evening air: more of it low down and far away
@@ -530,13 +538,53 @@ def p_skyline(P, d):
     P.part("skyline", out)
 
 
+def p_street_front(P, d):
+    """the neighbours of the office block, so the street is closed on both sides"""
+    from board_blend import Scene
+    out = []
+    cols = [None, (1, .55, .24), (1, .64, .32), (1, .72, .42), (1, .60, .28), (1, .80, .58), (1, .68, .36)]
+    for name, area, seed in (("neighbours_left", (-40, -8.55, STREET, 13), 15), ("neighbours_right", (20.5, 75, STREET, 13), 16)):
+        S, r = Scene(seed), random.Random(seed)
+        mats = [S.scan("a", "brick_wall_006", 2.2, (.66, .46, .40), .6, sat=.7), S.scan("b", "concrete_wall_008", 3, (.85, .80, .74), .5), S.scan("c", "dark_brick_wall", 2, (.9, .8, .75), .5), S.scan("e", "yellow_plaster", 3, (.75, .66, .56), .6, sat=.5)]
+        base = S.scan("base", "large_sandstone_blocks_01", 2.4, (.5, .46, .42), .5)
+        S.plain("sills", (.13, .125, .12), .7)
+        win, x = {k: [] for k in range(7)}, area[0] - (3 if seed == 15 else 0)
+        while x < area[1] - .5:
+            w = r.uniform(7, 11)
+            if area[1] - x - w < 5:
+                w = area[1] - x
+            h, m = r.uniform(-1.5, 7.5), r.choice(mats)
+            tower(S, r, x, x + w, STREET + 4, h, 0., [m], win, True)
+            S.span(x, x + w, 0, 3, STREET, STREET + 4, base)
+            S.span(x, x + w, -.25, 0, STREET + 3.75, STREET + 4.05, "sills")
+            n = int(w / 3)
+            for k in range(n):                                              # shops, closed for the night
+                a = x + (k + .5) * w / n
+                q = (a - w / n * .38, a + w / n * .38, STREET + (.5 if k else .05), STREET + 3.2)
+                window_frame(S, q, -.05, S.plain("shopf", (.03, .035, .035), .5), 2, .8)
+                win[0].append((*q, -.04))
+            x += w
+        for k, rs in win.items():
+            m = S.glass() if k == 0 else S.emit(f"w{k}", cols[k], [0, 1.0, .7, 1.2, .5, .8, .6][k], "city")
+            v = [p for a, b, c, e, yy in rs for p in ((a, yy, c), (b, yy, c), (b, yy, e), (a, yy, e))]
+            if v:
+                S.mesh(f"win{k}", v, [(i, i + 1, i + 2, i + 3) for i in range(0, len(v), 4)], m)
+        S.sky("sky", **DUSK)
+        street_lamps(S, xs=(-33, -22, -11, 22, 33, 44, 55, 66))
+        S.view(*area, 26 if P.draft else 50)
+        L, al = S.shoot(["sky", "street", "city"], 8 if P.draft else 16, 3)
+        L["sky"], L["street"] = level(L["sky"], al > .9, .045), shoulder(level(L["street"], al > .9, .03), .6)
+        out.append(P.quad(name, area, FAR + .15, L, al))
+    P.part("street_front", out)
+
+
 def p_sky(P, d):
     """blue hour: own gradient, the clouds of a photographed evening"""
     import cv2
     from board_blend import hdri
     a = cv2.imread(str(hdri("belfast_sunset_puresky")), cv2.IMREAD_UNCHANGED)[..., ::-1].astype(np.float32)
-    area, y = (-430, 530, -70, 480), 400.
-    W, H = 1920, 1100
+    area, y = (-900, 1500, -70, 480), 400.
+    W, H = 3600, 900
     X, Z = np.meshgrid(np.linspace(area[0], area[1], W), np.linspace(area[3], area[2], H))
     az, el = np.arctan2(X, y), np.arctan2(Z, np.hypot(X, y))
     u = ((az / (2 * math.pi) + .36) % 1) * a.shape[1]
@@ -560,46 +608,46 @@ def p_street(P, d):
     # what stands at the kerb, from the front
     S = Scene(6)
     dark, metal = S.plain("tyre", (.012, .012, .013), .8), S.plain("post", (.03, .035, .035), .45, .6)
-    for x in (-11, 0, 11, 22):
+    for x in (-11, 0, 11, 22, 33):
         S.tube((x, 0, STREET), (x, 0, STREET + .9), .11, metal, .07)
         S.tube((x, 0, STREET + .9), (x, 0, STREET + 5.6), .055, metal, .045)
         S.tube((x, 0, STREET + 5.6), (x, -.9, STREET + 6.0), .035, metal)
         S.tube((x, -.95, STREET + 5.78), (x, -.95, STREET + 6.05), .24, metal, .07)
         S.ball((x, -.95, STREET + 5.76), .13, S.emit("bulb", SODIUM, 9, "street"))
         S.lamp((x, -.95, STREET + 5.5), SODIUM, 420, "street", .15)
-    for i, (x, col) in enumerate(((-14.6, (.05, .06, .08)), (-7.6, (.10, .015, .012)), (4.6, (.09, .095, .10)), (8.9, (.012, .03, .05)), (16.4, (.07, .075, .06)))):
+    for i, (x, col) in enumerate(((-14.6, (.05, .06, .08)), (-7.6, (.10, .015, .012)), (4.6, (.09, .095, .10)), (8.9, (.012, .03, .05)), (16.4, (.07, .075, .06)), (26.5, (.06, .05, .045)), (36.2, (.04, .05, .07)))):
         car(S, x, 0, STREET, S.plain(f"car{i}", col, .25, .5), dark)
-    S.model("covered_car", (-3.2, .2, STREET), 90 if False else 0)
+    S.model("covered_car", (-3.2, .2, STREET), 0)
     r = random.Random(2)
     for x in (2.1, 13.2):
         S.box((x, .9, STREET + .3), (1.1, .5, .6), S.plain("tub", (.12, .11, .10), .8))
         for k in range(5):
             leafy(S, (x - .4 + k * .2, .9, STREET + .55), .7, r, False)
     S.sky("sky", **DUSK)
-    area = (-20, 26, STREET, STREET + 6.6)
-    S.view(*area, 55 if P.draft else 110)
-    L, al = S.shoot(["sky", "street"], 14 if P.draft else 48, 4)
+    area = (-20, 40, STREET, STREET + 6.6)
+    S.view(*area, 40 if P.draft else 90)
+    L, al = S.shoot(["sky", "street"], 10 if P.draft else 32, 4)
     L["sky"], L["street"] = level(L["sky"], al > .9, .04), shoulder(level(L["street"], al > .9, .07), 6)
     out.append(P.quad("kerb", area, 19.6, L, al))
     # the ground from above
     S = Scene(7)
     asp = S.scan("asphalt", "asphalt_02", 3.2, (.55, .55, .58), .6, .55, .6, .22)
     pav = S.scan("pave", "concrete_pavement", 2.4, (.75, .72, .68), .5, .8)
-    S.span(-50, 70, 9.5, 20.2, -.2, 0, asp)
-    S.span(-50, 70, 20.2, 23.6, -.2, .12, pav)
-    S.span(-50, 70, 3, 9.5, -.2, .12, pav)
-    S.span(-50, 70, 23.6, 62, -.2, 0, asp)
+    S.span(-60, 120, 9.5, 20.2, -.2, 0, asp)
+    S.span(-60, 120, 20.2, 23.6, -.2, .12, pav)
+    S.span(-60, 120, 3, 9.5, -.2, .12, pav)
+    S.span(-60, 120, 23.6, 62, -.2, 0, asp)
     paint = S.scan("line", "white_plaster_rough_01", 2, (.6, .6, .58), .7)
-    for k in range(30):
+    for k in range(44):
         S.box((-48 + k * 4, 14.8, .002), (1.9, .11, .006), paint)
-    S.box((10, 20.12, .06), (120, .16, .14), S.plain("kerbstone", (.28, .27, .26), .8))
-    for x in (-33, -22, -11, 0, 11, 22, 33, 44):
+    S.box((30, 20.12, .06), (180, .16, .14), S.plain("kerbstone", (.28, .27, .26), .8))
+    for x in range(-44, 111, 11):
         S.lamp((x, 18.7, 5.5), SODIUM, 420, "street", .2)
         S.lamp((x + 5, 45, 5.5), SODIUM, 420, "street", .2)
     S.sky("sky", **DUSK)
-    x0, x1, y0, y1 = -40, 60, 5, 60
-    S.top(x0, x1, y0, y1, 16 if P.draft else 32)
-    L, al = S.shoot(["sky", "street"], 12 if P.draft else 32, 3)
+    x0, x1, y0, y1 = -50, 110, 5, 60
+    S.top(x0, x1, y0, y1, 10 if P.draft else 20)
+    L, al = S.shoot(["sky", "street"], 8 if P.draft else 14, 3)
     L["sky"], L["street"] = level(L["sky"], al > .5, .035), shoulder(level(L["street"], al > .5, .06), .6)
     out.append(P.free("ground", (x0, y1, STREET), (x1 - x0, 0, 0), (0, y0 - y1, 0), L))
     P.part("street", out)
@@ -629,7 +677,7 @@ ROOM_EYE = (.6, 1.5, 0.)
 def loft(S, desk=False):
     r = random.Random(5)
     brick = S.scan("lbrick", "whitewashed_brick", 2.3, (.80, .70, .60), .45)
-    floor = S.scan("lfloor", "wood_floor_worn", 2.6, (.75, .60, .48), .4, .8)
+    floor = S.scan("lfloor", "wood_floor_worn", 2.6, (.62, .55, .48), .5, .8, sat=.75)
     beam = S.scan("beam", "brown_planks_05", 1.6, (.45, .36, .28), .4)
     plaster = S.scan("plaster", "grey_plaster_02", 3, (.62, .60, .55), .4, bump=.3)
     dark, steel = S.plain("ldark", (.03, .03, .032), .5), S.plain("lsteel", (.05, .055, .06), .4, .7)
@@ -644,9 +692,8 @@ def loft(S, desk=False):
     S.span(-6, 7, -5.0, -4.75, top - .62, top - .32, beam)
     for x in (-3.2, 3.9):
         S.span(x - .14, x + .14, -5.0, -4.75, FLOOR, top - .6, beam)
-    S.model("steel_frame_shelves_02", (3.1, -6.6, FLOOR), 0, height=2.9)
-    S.model("steel_frame_shelves_01", (5.4, -6.6, FLOOR), 0, height=2.6)
-    S.model("wooden_bookshelf_worn", (-1.9, -6.7, FLOOR), 0, height=2.5)
+    for k, x, h in (("steel_frame_shelves_02", 3.1, 2.9), ("steel_frame_shelves_01", 5.4, 2.6), ("wooden_bookshelf_worn", -1.9, 2.5)):
+        S.fill(S.model(k, (x, -6.65, FLOOR), 0, height=h), r)
     S.model("book_encyclopedia_set_01", (-1.9, -6.6, FLOOR + 2.5), 0, height=.3)
     S.model("mid_century_lounge_chair", (-1.5, -4.0, FLOOR), 140, height=1.0)
     S.model("potted_plant_02", (-2.9, -4.4, FLOOR), 20, height=1.7)
@@ -684,13 +731,13 @@ def loft(S, desk=False):
 
 def p_room(P, d):
     from board_blend import Scene
-    area, y = (-3.5, 4.7, -4.25, 4.25), -4.5
+    area, y = (-8, 9.2, -5.5, 5.5), -4.5
     S = Scene(12)
     loft(S)
-    S.view(*area, 120 if P.draft else 230, ROOM_EYE, y, -1)
-    L, al = S.shoot(["lamp", "sky"], 20 if P.draft else 64, 5, 4)
+    S.view(*area, 45 if P.draft else 100, ROOM_EYE, y, -1)
+    L, al = S.shoot(["lamp", "sky"], 14 if P.draft else 30, 5, 4)
     on = np.ones(al.shape, bool)
-    L["lamp"], L["sky"] = shoulder(level(L["lamp"], on, .16), 4), level(L["sky"], on, .022)
+    L["lamp"], L["sky"] = shoulder(level(L["lamp"], on, .16), 4), level(L["sky"], on, .05)
     q = [P.quad("room", area, y, L, look=-1, side="out"),
          P.quad("room_in_glass", area, -y, {g: f"room_{g}.npy" for g in L}, look=-1, side="in", add=True, gain=.05)]
     P.part("room", q)
@@ -706,7 +753,7 @@ def p_desk(P, d):
     S.flush()
     room = list(bpy.data.objects)
     r = random.Random(4)
-    t = S.model("WoodenTable_02", (.2, -1.65, FLOOR), 0, height=1.02)
+    t = S.model("metal_office_desk", (.2, -1.75, FLOOR), 180, scale=1.15)
     lo, hi = bounds([bpy.data.objects[n] for n in t["parts"]])
     z = hi[2]
     print("desk", lo, hi)
@@ -731,8 +778,8 @@ def p_desk(P, d):
     for o in room:
         o.visible_camera = False
     area = (lo[0] - .25, hi[0] + .4, FLOOR - .02, z + 1.0)
-    S.view(*area, 220 if P.draft else 420, ROOM_EYE, -1.6, -1)
-    L, al = S.shoot(["lamp", "sky"], 20 if P.draft else 64, 5, 4)
+    S.view(*area, 160 if P.draft else 320, ROOM_EYE, -1.6, -1)
+    L, al = S.shoot(["lamp", "sky"], 14 if P.draft else 48, 5, 4)
     L["lamp"], L["sky"] = shoulder(level(L["lamp"], al > .9, .30), 5), level(L["sky"], al > .9, .035)
     P.part("desk", [P.quad("desk", area, -1.6, L, al, look=-1, side="out")])
 
@@ -767,16 +814,17 @@ def p_front(P, d):
     mk = [S.tube((.22, -.24, SILL + .0098), (.345, -.20, SILL + .0098), .0095, body, seg=24), S.tube((.345, -.20, SILL + .0098), (.362, -.1945, SILL + .0098), .0055, S.plain("nib", (.75, .74, .70), .6), .003, 16),
           S.tube((.40, -.27, SILL + .0105), (.452, -.262, SILL + .0105), .0105, S.plain("capw", (.8, .78, .74), .3), seg=24)]
     pl = S.model("potted_plant_04", (.95, -.23, SILL), 30, height=.42)
-    la = S.model("desk_lamp_arm_01", (-.80, -.2, SILL), 15, height=.62)
+    la = S.model("desk_lamp_arm_01", (-.80, -.2, SILL + .018), 195, height=.62)
     lp = [bpy.data.objects[n] for n in la["parts"]]
     a, b = bounds(lp)
     print("lamp", a, b)
+    lp.append(S.tube((-.80, -.2, SILL), (-.80, -.2, SILL + .022), .085, S.plain("foot", (.03, .03, .032), .4), .078, 48))
     S.lamp((-.45, -.55, SILL + .75), WARM, 9, "lamp", .05)
     S.lamp((-.3, -1.6, .6), WARM, 26, "lamp", .4)
     S.lamp((.0, 3.0, -1.0), SODIUM, 40, "street", 1.0)
     S.sky("sky", **DUSK)
     groups = {"jar": jo, "marker": mk, "plant": [bpy.data.objects[n] for n in pl["parts"]], "anglepoise": lp}
-    k, spp = (.4, 20) if P.draft else (.8, 64)
+    k, spp = (.35, 16) if P.draft else (.75, 48)
     S.flush()
     every = [o for g in groups.values() for o in g]
     for name, obs in groups.items():
@@ -789,7 +837,7 @@ def p_front(P, d):
         L, al = S.shoot(["lamp", "sky", "street"], spp, 5, 6)
         L["lamp"] = shoulder(level(L["lamp"], al > .9, .20), 3)
         L["sky"], L["street"] = level(L["sky"], al > .9, .035), level(L["street"], al > .9, .012)
-        out.append(P.quad(name, area, float((lo[1] + hi[1]) / 2), L, al, side="in"))
+        out.append(P.quad(name, area, float(lo[1] * .85 + hi[1] * .15), L, al, side="in"))
     for o in board:
         o.visible_camera = True
     for o in every:
@@ -797,6 +845,9 @@ def p_front(P, d):
     S.top(-3.5, 5.7, -.45, 0, 400 * (.6 if P.draft else 1))
     L, al = S.shoot(["lamp", "sky", "street"], spp // 2, 4)
     on = np.ones(al.shape, bool)
+    import cv2
+    for g in L:                                              # under a thing it is dark, never black
+        L[g] = np.maximum(L[g], .3 * cv2.GaussianBlur(L[g], (0, 0), al.shape[0] * .35))
     L["lamp"], L["sky"], L["street"] = shoulder(level(L["lamp"], on, .055), 1.2), level(L["sky"], on, .02), level(L["street"], on, .006)
     out.append(P.free("window_board", (-3.5, 0, SILL), (9.2, 0, 0), (0, -.45, 0), L))
     out.append(P.free("window_board_edge", (-3.5, -.45, SILL), (9.2, 0, 0), (0, 0, -.06), {g: np.repeat(a[-6:], 4, 0) * .7 for g, a in L.items()}, side="in"))
@@ -808,12 +859,12 @@ def steel(h, w, seed, light, edge=.05, across=True):
     from board_blend import noise
     n, m = noise(h, w, 90, seed), noise(h, w, 9, seed + 1, 2)
     base = .055 * (.75 + .5 * n) * (.9 + .2 * m)
-    wear = np.clip((noise(h, w, 26, seed + 2) - .60) * 6, 0, 1) * np.clip((m - .45) * 4, 0, 1)
+    wear = np.clip((noise(h, w, 26, seed + 2) - .55) * 3, 0, 1) * np.clip((m - .45) * 4, 0, 1)
     t = np.linspace(0, 1, w if across else h, dtype=np.float32)
     e = np.exp(-t / edge) + np.exp(-(1 - t) / edge)
     e = np.broadcast_to(e[None, :] if across else e[:, None], (h, w))
-    col = base[..., None] * np.array([.92, 1.0, 1.02]) + wear[..., None] * np.array([.10, .085, .07])
-    hi = (e * (.5 + .8 * noise(h, w, 40, seed + 3)))[..., None]
+    col = base[..., None] * np.array([.92, 1.0, 1.02]) + wear[..., None] * np.array([.022, .018, .015])
+    hi = .45 * (e * (.7 + .5 * noise(h, w, 160, seed + 3, 2)))[..., None]
     R, C = np.meshgrid(np.linspace(0, 1, h), np.linspace(0, 1, w), indexing="ij")
     out = {}
     for g, f in light.items():
@@ -856,14 +907,14 @@ def p_bars(P, d):
     S.lamp((2, -5, 1), WARM, 120, "lamp", .2)
     S.sky("sky", top=(.05, .07, .13), horizon=(.05, .07, .13))
     S.view(-7, 9, -3, 4, 130 * k)
-    X, al = S.shoot(["lamp", "sky"], 24, 3)
+    X, al = S.shoot(["lamp", "sky"], 14, 3)
     on = np.ones(al.shape, bool)
-    X["lamp"], X["sky"] = shoulder(level(X["lamp"], on, .10), .7), level(X["sky"], on, .012)
+    X["lamp"], X["sky"] = shoulder(level(X["lamp"], on, .20), .9), level(X["sky"], on, .02)
     full = (-7, 9, -3, 4)
     for n, q, y in (("wall_left", (-7, -3.48, -3, 4), y0 - .002), ("wall_right", (5.78, 9, -3, 4), y0 - .002), ("wall_over", (-3.48, 5.78, top, 4), y0 - .002), ("wall_under", (-3.48, 5.78, -3, zb - .06), y0 - .002)):
         out.append(P.quad(n, q, y, {g: crop(a, full, q) for g, a in X.items()}, side="in"))
     S = Scene(32)
-    br = S.scan("obrick", "dark_brick_wall", 2.1, (.95, .8, .72), .5)
+    br = S.scan("obrick", "dark_brick_wall", 1.35, (.95, .8, .72), .5)
     S.span(-7, 9, 0, .3, -6, 6, br)
     S.span(-3.6, 5.9, -.12, 0, SILL - .2, SILL, S.scan("ostone", "concrete_wall_008", 2, (.95, .86, .74), .5))
     S.span(-3.6, 5.9, -.05, 0, top, top + .3, "ostone")
@@ -871,7 +922,7 @@ def p_bars(P, d):
     S.sky("sky", **DUSK)
     full = (-9, 7, -6, 6)                                                                    # seen from outside: x runs the other way
     S.view(-7, 9, -6, 6, 110 * k)
-    X, al = S.shoot(["sky", "street"], 24, 3)
+    X, al = S.shoot(["sky", "street"], 14, 3)
     on = np.ones(al.shape, bool)
     X["sky"], X["street"] = level(X["sky"], on, .05), level(X["street"], on, .02)
     for n, q in (("owall_left", (-7, -3.48, -6, 6)), ("owall_right", (5.78, 9, -6, 6)), ("owall_over", (-3.48, 5.78, top, 6)), ("owall_under", (-3.48, 5.78, -6, zb))):
@@ -904,7 +955,7 @@ def p_glass(P, d):
     P.part("glass", out)
 
 
-LOFT = {"light": p_light, "sky": p_sky, "bars": p_bars, "main": p_main, "houses": p_houses, "room": p_room, "front": p_front, "skyline": p_skyline, "desk": p_desk, "street": p_street, "glass": p_glass}
+LOFT = {"light": p_light, "sky": p_sky, "bars": p_bars, "main": p_main, "houses": p_houses, "street_front": p_street_front, "room": p_room, "front": p_front, "skyline": p_skyline, "desk": p_desk, "street": p_street, "glass": p_glass}
 GROUPS = ["sky", "street", "city", "lamp"]
 READY = {"loft-night": (GROUPS, LOFT)}
 

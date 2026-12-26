@@ -72,16 +72,17 @@ def frames(place, ids, pen=0.0085, eye=EYE_A, group="main", grow=0.012):
 
 
 def bill(cx, cz, w):
-    """an invoice: a sheet with a torn foot, BILL on it, lines, a total"""
+    """an invoice: a painted sheet with a torn foot, and in black ink BILL, lines, a total. Returns outline, paint, ink"""
     h = w * 1.18
     x0, x1, t, b = cx - w / 2, cx + w / 2, cz + h / 2, cz - h / 2
     teeth = [(x1 - (x1 - x0) * i / 8, b + (0.035 * w / 0.4 if i % 2 else 0)) for i in range(9)]
-    s = [I.pen([(x0, b), (x0, t), (x1, t), *teeth], 0.015, False, seed="bill", speed=4)]
-    s += I.write("BILL", cx, t - 0.40 * h, 0.27 * h, 0.021, "centre", seed="bl", speed=5)
+    line = [I.pen([(x0, b), (x0, t), (x1, t), *teeth], 0.015, False, seed="bill", speed=4)]
+    paint = I.hatch([(x0, b + 0.01), (x0, t), (x1, t), (x1, b + 0.01)], 0.040, 0.62, 86, seed="bp", speed=14)
+    s = I.write("BILL", cx, t - 0.42 * h, 0.29 * h, 0.026, "centre", seed="bl", speed=6)
     for j, (z, l) in enumerate(((0.56, 0.72), (0.68, 0.56))):
-        s.append(I.pen([(x0 + 0.12 * w, t - z * h), (x0 + (0.12 + l) * w, t - z * h)], 0.010, False, seed=f"bl{j}", speed=5))
-    s.append(I.pen([(x1 - 0.48 * w, t - 0.84 * h), (x1 - 0.12 * w, t - 0.835 * h)], 0.020, False, seed="tot", speed=5))
-    return s
+        s.append(I.pen([(x0 + 0.13 * w, t - z * h), (x0 + (0.13 + l) * w, t - z * h)], 0.011, False, seed=f"bl{j}", speed=5))
+    s.append(I.pen([(x1 - 0.48 * w, t - 0.84 * h), (x1 - 0.13 * w, t - 0.835 * h)], 0.022, False, seed="tot", speed=5))
+    return line, paint, s
 
 
 def headset(cx, cz, w):
@@ -94,19 +95,20 @@ def headset(cx, cz, w):
     s.append(I.pen([(cx + r * 1.2, cz - 0.42 * r), (cx + r * 1.0, cz - r * 0.95), (cx + r * 0.42, cz - r * 0.80)], 0.012, seed="mic", speed=4))
     s.append(I.pen([(cx - 0.38 * r, cz + 0.24 * r), (cx - 0.37 * r, cz + 0.02 * r)], 0.018, False, seed="e1"))
     s.append(I.pen([(cx + 0.34 * r, cz + 0.25 * r), (cx + 0.35 * r, cz + 0.03 * r)], 0.018, False, seed="e2"))
-    s.append(I.pen([(cx - 0.42 * r, cz - 0.34 * r), (cx - 0.08 * r, cz - 0.56 * r), (cx + 0.36 * r, cz - 0.36 * r)], 0.014, seed="smile"))
-    return s
+    smile = [I.pen([(cx - 0.42 * r, cz - 0.34 * r), (cx - 0.08 * r, cz - 0.56 * r), (cx + 0.36 * r, cz - 0.36 * r)], 0.014, seed="smile")]
+    frown = [I.pen([(cx - 0.36 * r, cz - 0.56 * r), (cx - 0.04 * r, cz - 0.34 * r), (cx + 0.32 * r, cz - 0.54 * r)], 0.014, seed="frown")]
+    return s, smile, frown
 
 
 def hiring(cx, cz, w):
-    """hiring: an empty chair under a hanging sign"""
-    s = I.box(cx - w * 0.5, cz + 0.02 * w, cx + w * 0.5, cz + 0.42 * w, 0.015, seed="sign", speed=4)
-    s.append(I.pen([(cx - 0.32 * w, cz + 0.43 * w), (cx, cz + 0.66 * w), (cx + 0.32 * w, cz + 0.43 * w)], 0.010, False, seed="cord", speed=4))
-    s += I.write("HIRING", cx, cz + 0.115 * w, 0.215 * w, 0.017, "centre", seed="hi", speed=5)
+    """hiring: an empty chair under a painted sign. Returns lines, paint, ink"""
+    s = [I.pen([(cx - 0.32 * w, cz + 0.43 * w), (cx, cz + 0.66 * w), (cx + 0.32 * w, cz + 0.43 * w)], 0.010, False, seed="cord", speed=4)]
     s += I.box(cx - 0.13 * w, cz - 0.50 * w, cx + 0.15 * w, cz - 0.47 * w, 0.012, seed="seat")
     s.append(I.pen([(cx - 0.14 * w, cz - 0.12 * w), (cx - 0.13 * w, cz - 0.70 * w)], 0.014, False, seed="c1", speed=4))
     s.append(I.pen([(cx + 0.15 * w, cz - 0.48 * w), (cx + 0.16 * w, cz - 0.70 * w)], 0.014, False, seed="c2", speed=4))
-    return s
+    paint = I.hatch([(cx - w * 0.52, cz + 0.01 * w), (cx + w * 0.52, cz), (cx + w * 0.52, cz + 0.43 * w), (cx - w * 0.52, cz + 0.42 * w)], 0.040, 0.62, 3, seed="sp", speed=14)
+    ink = I.write("HIRING", cx, cz + 0.105 * w, 0.23 * w, 0.022, "centre", seed="hi", speed=6)
+    return s, paint, ink
 
 
 def bubble(cx, cz, w, h, tail=-1, pen=0.014, seed="b"):
@@ -141,9 +143,15 @@ def layers(place, spec):
     p = np.vstack([I.smooth(one, 0.004), I.corners(env, 0.004)])
     L["oneline"] = {"strokes": [I.Stroke(p, 0.017, "one", wob=0.0016, speed=2.0)], "ppm": 3000}
     # what hangs on it
-    L["billing"] = {"strokes": [I.pen([(RISER, -0.42), (RISER + 0.09, -0.40), (RISER + 0.17, -0.42)], 0.016, seed="tb")] + bill(RISER + 0.40, -0.37, 0.42), "ppm": 2200}
-    L["support"] = {"strokes": [I.pen([(RISER, 0.15), (RISER + 0.09, 0.17), (RISER + 0.17, 0.15)], 0.016, seed="ts")] + headset(RISER + 0.41, 0.14, 0.46), "ppm": 2200}
-    L["hiring"] = {"strokes": [I.pen([(RISER, 0.76), (RISER + 0.08, 0.78), (RISER + 0.15, 0.76)], 0.016, seed="th")] + hiring(RISER + 0.41, 0.70, 0.44), "ppm": 2200}
+    b1, b2, b3 = bill(RISER + 0.40, -0.37, 0.42)
+    L["billing"] = {"strokes": [I.pen([(RISER, -0.42), (RISER + 0.09, -0.40), (RISER + 0.17, -0.42)], 0.016, seed="tb")] + b1, "ppm": 2200}
+    L["bill_paint"], L["bill_ink"] = {"strokes": b2, "ppm": 2200}, {"strokes": b3, "ppm": 2200}
+    h1, h2, h3 = headset(RISER + 0.41, 0.14, 0.46)
+    L["support"] = {"strokes": [I.pen([(RISER, 0.15), (RISER + 0.09, 0.17), (RISER + 0.17, 0.15)], 0.016, seed="ts")] + h1, "ppm": 2200}
+    L["smile"], L["frown"] = {"strokes": h2, "ppm": 2200}, {"strokes": h3, "ppm": 2200}
+    g1, g2, g3 = hiring(RISER + 0.41, 0.70, 0.46)
+    L["hiring"] = {"strokes": [I.pen([(RISER, 0.76), (RISER + 0.08, 0.78), (RISER + 0.15, 0.76)], 0.016, seed="th")] + g1, "ppm": 2200}
+    L["sign_paint"], L["sign_ink"] = {"strokes": g2, "ppm": 2200}, {"strokes": g3, "ppm": 2200}
     # the cold mail pushes in: a crowd of envelopes, all on the same line
     for i in range(9):
         w = 0.17 + 0.05 * h01("cw", i)
@@ -156,11 +164,15 @@ def layers(place, spec):
     L["hot_low"] = {"strokes": [I.Stroke(I.even(np.stack([f(lo), lo], 1), 0.002), 0.030, "hl", wob=0.0008, press=(1, 0.32), speed=9)], "ppm": 5200}
     L["hot_high"] = {"strokes": [I.Stroke(I.even(np.stack([f(hi), hi], 1), 0.002), 0.030, "hh", wob=0.0008, press=(0.32, 1), speed=9)], "ppm": 5200}
     rng = np.random.default_rng(4)
-    L["spray"] = {"strokes": [I.pen([(f(zc) + 0.022 * np.cos(q), zc + 0.022 * np.sin(q)), (f(zc) + r * np.cos(q), zc + r * np.sin(q) - 0.12 * r)], 0.0032 + 0.003 * rng.random(), False, seed=f"sp{i}", speed=3, wob=0)
-                              for i, (q, r) in enumerate(zip(np.linspace(0, 6.1, 17), 0.05 + 0.075 * rng.random(17)))], "ppm": 5200}
+    def spark(i):
+        q, r = 6.283 * h01("sq", i), 0.03 + 0.10 * h01("sr", i) ** 1.6
+        t = np.linspace(0.12, 1, 14)
+        x, z = f(zc) + r * np.cos(q) * t, zc + r * np.sin(q) * t - 0.05 * t * t * (0.4 + h01("sg", i))
+        return I.Stroke(I.even(np.stack([x, z], 1), 0.0006), 0.0010 + 0.0022 * h01("sw", i) ** 2, f"sp{i}", wob=0, press=(0.9, 0.1), speed=1.0 + 1.4 * h01("sv", i))
+    L["spray"] = {"strokes": [spark(i) for i in range(38)], "ppm": 5200}
     for s in L["spray"]["strokes"]:
         s.at = 0.0
-    L["sweat"] = {"strokes": I.drips(np.stack([f(np.linspace(-0.05, 0.16, 40)) + 0.004, np.linspace(-0.05, 0.16, 40)], 1), 5, 0.0060, (0.03, 0.11), "sw"), "ppm": 5200}
+    L["sweat"] = {"strokes": I.drips(np.stack([f(np.linspace(-0.05, 0.16, 40)), np.linspace(-0.05, 0.16, 40)], 1), 5, 0.0060, (0.03, 0.11), "sw"), "ppm": 5200}
     # everything runs down the glass
     b = L["building"]
     dr = I.drips(b[1].p, 11, 0.012, (0.25, 1.30), "d1") + I.drips(b[3].p, 7, 0.009, (0.15, 0.9), "d2")
@@ -169,7 +181,8 @@ def layers(place, spec):
     L["runs"] = dr
     L["wire_runs"] = I.drips(L["wire"]["strokes"][0].p[-60:], 2, 0.016, (0.5, 1.3), "wr")
     # the right way: three houses, three lines
-    H = place.get("marks", {}).get("house_boxes") or [[9.9, 12.8, -15, -4.4], [13.1, 16.0, -15, -4.0], [16.3, 19.2, -15, -4.7]]
+    hw = place.get("marks", {}).get("houses")              # windows, three a floor, top floor first
+    H = [[w[0] - 0.72, w[1] + 0.72, -8.4, 3.2] for w in hw[:3]] if hw else [[9.9, 12.8, -8, 3], [13.1, 16.0, -8, 3], [16.3, 19.2, -8, 3]]
     cs = []
     for j, b in enumerate(H[:3]):
         x0, z0 = on_glass(b[0], b[2], 23.4, EYE_B)
@@ -180,22 +193,26 @@ def layers(place, spec):
     src = [cs[0][0] - 0.02, cs[1][0], cs[2][0] + 0.02]
     for j, (m, z0, z1, x0, x1) in enumerate(cs):
         zz = -1.60
-        L[f"line{j}"] = {"strokes": [I.pen([(src[j], zz), (src[j] + 0.012, zz + 0.2), (m - 0.01, z0 + 0.45), (m, z1 + 0.04)], 0.026, seed=f"ln{j}", speed=1.6)], "ppm": 2000}
+        L[f"line{j}"] = {"strokes": [I.pen([(src[j], zz), (src[j] + 0.012, zz + 0.2), (m - 0.012, z0 - 0.25), (m, z0 + 0.13)], 0.026, seed=f"ln{j}", speed=1.6)], "ppm": 2000}
     L["first"] = {"strokes": [I.pen([(1.24, 0.40), (1.50, 0.47), (1.78, 0.36), (2.10, 0.44), (2.42, 0.38), (2.80, 0.46), (3.2, 0.41)], 0.032, seed="first", speed=1.7)], "ppm": 2600}
-    L["own"] = I.write("OWN", 2.28, 0.66, 0.42, 0.068, "centre", seed="own", speed=9) + I.write("LINES", 2.30, 0.12, 0.42, 0.068, "centre", seed="lin", speed=9)
+    L["own"] = I.write("OWN", 2.28, 1.05, 0.42, 0.068, "centre", seed="own", speed=9) + I.write("LINES", 2.30, 0.53, 0.42, 0.068, "centre", seed="lin", speed=9)
     # replies: bubbles over the windows of the big house
     W = rects(place, "main", EYE_A)
     L["frames"] = frames(place, range(len(W))) if W else []
     L["rep_fill"] = I.hatch([(-0.93, 0.16), (0.93, 0.18), (0.93, 0.72), (-0.93, 0.70)], 0.050, 0.62, 4, seed="rf", speed=16)
-    L["rep"] = I.write("REPLIES", 0, 0.245, 0.392, 0.064, "centre", seed="rep", speed=9)
-    for j, (x, z, w, h) in enumerate(((-0.44, 0.98, 0.42, 0.25), (0.42, -0.22, 0.46, 0.27), (-0.40, -0.55, 0.42, 0.25))):
-        L[f"yes{j}"] = [bubble(x, z, w, h, seed=f"y{j}", pen=0.016)] + I.write(("YES", "SURE", "CALL ME")[j], x, z - 0.055 * (0.8 if j == 2 else 1), 0.11 if j != 2 else 0.085, 0.017, "centre", seed=f"yt{j}", speed=7)
+    L["rep"] = I.write("REPLIES", 0, 0.24, 0.402, 0.066, "centre", seed="rep", speed=9, track=0.15)
+    for j, (x, z, w, h) in enumerate(((-0.44, 0.96, 0.50, 0.26), (0.40, -0.22, 0.56, 0.28), (-0.34, -0.58, 0.66, 0.27))):
+        q = np.linspace(0, 6.283, 28, endpoint=False)
+        r = lambda c: np.sign(c) * np.abs(c) ** 0.6  # noqa: E731
+        L[f"yes{j}"] = [bubble(x, z, w, h, seed=f"y{j}", pen=0.018)] + I.hatch(np.stack([x + 0.5 * w * r(np.cos(q)), z + 0.49 * h * r(np.sin(q))], 1), 0.042, 0.6, 4, seed=f"yf{j}", speed=22)
+        L[f"say{j}"] = I.write(("YES", "SURE", "CALL ME")[j], x, z - 0.068, 0.135, 0.026, "centre", seed=f"yt{j}", speed=8)
     # the offer, on the evening sky above the small houses
     cx = 2.30
+    L["panel"] = I.hatch([(cx - 0.90, 0.285), (cx + 0.92, 0.265), (cx + 0.90, 1.47), (cx - 0.92, 1.455)], 0.085, 0.60, 3, seed="pn", speed=30)
     L["start"] = I.write("START", cx, 0.93, 0.46, 0.077, "centre", seed="st", speed=8)
     L["free"] = I.write("FREE", cx, 0.36, 0.46, 0.077, "centre", seed="fr", speed=8)
     L["swash"] = [I.pen([(cx - 0.80, 0.265), (cx - 0.2, 0.295), (cx + 0.82, 0.270)], 0.030, seed="sw", speed=5, dry=0.3)]
-    L["address"] = I.write("MAILINFRA.CO", cx, 0.035, 0.185, 0.031, "centre", seed="ad", speed=8, track=0.155)
-    L["pay1"] = I.write("YOU DON'T PAY", cx, -0.225, 0.170, 0.027, "centre", seed="p1", speed=8)
-    L["pay2"] = I.write("UNTIL IT WORKS", cx, -0.455, 0.170, 0.027, "centre", seed="p2", speed=8)
+    L["address"] = I.write("MAILINFRA.CO", cx, 0.020, 0.200, 0.037, "centre", seed="ad", speed=8, track=0.155)
+    L["pay1"] = I.write("YOU DON'T PAY", cx, -0.235, 0.172, 0.031, "centre", seed="p1", speed=8)
+    L["pay2"] = I.write("UNTIL IT WORKS", cx, -0.465, 0.172, 0.031, "centre", seed="p2", speed=8)
     return L

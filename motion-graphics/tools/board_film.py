@@ -217,8 +217,13 @@ def _lum(lm, rect, x, z, out):
         out[c] = (lm[j, i, c] * (1 - u) + lm[j, i + 1, c] * u) * (1 - v) + (lm[j + 1, i, c] * (1 - u) + lm[j + 1, i + 1, c] * u) * v
 
 
+@nb.njit(cache=True, fastmath=True, inline="always")
+def side0(nx, nz):
+    return max(0.35, 1 + 0.45 * (nz * 0.8 - nx * 0.6))
+
+
 @nb.njit(cache=True, fastmath=True, parallel=True)
-def draw_ink(img, d, off, hh, ww, hms, coc, foc, sc, now, secs, ink, wet_tau, opa, glow, puls, eye, lamps, lm, lrect, rect, wipe, ghost, back, gsharp, melt):
+def draw_ink(img, d, off, hh, ww, hms, coc, foc, sc, now, secs, ink, wet_tau, opa, glow, puls, eye, lamps, lm, lrect, rect, wipe, ghost, back, gsharp, tail):
     """a layer of ink. now: seconds since the layer began, per tap; puls: k x 5 (centre 0..1, width, r, g, b)"""
     H, W = img.shape[:2]
     N = hms.shape[0]
@@ -259,6 +264,10 @@ def draw_ink(img, d, off, hh, ww, hms, coc, foc, sc, now, secs, ink, wet_tau, op
                 if age < -0.02:
                     continue
                 vis = min(1.0, (age + 0.02) / 0.03)
+                if tail > 0:                               # only the newest piece of the line shows: sparks, passing light
+                    vis *= max(0.0, 1 - age / tail)
+                    if vis <= 0:
+                        continue
                 x, zz = rect[0] + s * (rect[2] - rect[0]), rect[1] + t * (rect[3] - rect[1])
                 if wipe[0] > 0:                             # wiped away: a straight sweep with streaks, a film of paint stays behind it
                     q = x * wipe[1] + zz * wipe[2]
@@ -269,14 +278,15 @@ def draw_ink(img, d, off, hh, ww, hms, coc, foc, sc, now, secs, ink, wet_tau, op
                 a *= vis * opa
                 wet = math.exp(-age / wet_tau)
                 _lum(lm, lrect, x, zz, L)
-                den = 0.70 + 0.42 * sh + 0.10 * (1 - wet)
+                den = 0.66 + 0.50 * sh + 0.08 * (1 - wet)
+                gl = glow * (0.25 + 1.15 * sh) * side0(nx, nz)
                 em = 0.0
                 er = eg = eb = 0.0
                 for k in range(puls.shape[0]):
                     g = (T - puls[k, 0]) / puls[k, 1]
                     if g > 0:
                         g *= 2.2                                # sharp head, long tail behind it
-                    em = math.exp(-0.5 * g * g)
+                    em = math.exp(-0.5 * g * g) * (0.45 + 0.9 * sh)
                     er += puls[k, 2] * em
                     eg += puls[k, 3] * em
                     eb += puls[k, 4] * em
@@ -306,9 +316,9 @@ def draw_ink(img, d, off, hh, ww, hms, coc, foc, sc, now, secs, ink, wet_tau, op
                 if back:
                     den *= 0.55
                 A += a
-                rgb[0] += a * (ink[0] * L[0] * den * side + ink[0] * glow + er + sp0)
-                rgb[1] += a * (ink[1] * L[1] * den * side + ink[1] * glow + eg + sp1)
-                rgb[2] += a * (ink[2] * L[2] * den * side + ink[2] * glow + eb + sp2)
+                rgb[0] += a * (ink[0] * L[0] * den * side + ink[0] * gl + er + sp0)
+                rgb[1] += a * (ink[1] * L[1] * den * side + ink[1] * gl + eg + sp1)
+                rgb[2] += a * (ink[2] * L[2] * den * side + ink[2] * gl + eb + sp2)
             if A <= 0:
                 continue
             a = min(1.0, A / N)
@@ -369,7 +379,7 @@ class Film:
                 x, sc = pack(np.load(d / c["tex"]).astype(np.float32)[..., :3])
                 r = c.get("rect", [0, 0, 1, 1])                # part of the picture (s0, t0, s1, t1) the cell grid covers
                 geo = np.array([r[0], r[1], (r[2] - r[0]) / c["cols"], (r[3] - r[1]) / c["rows"], c["cols"], c["rows"]], float)
-                self.quads.append({**base, "add": True, "pic": Pic(x, sc), "alpha": -1, "cells": geo, "of": c.get("name", q["name"]), "n": c["cols"] * c["rows"]})
+                self.quads.append({**base, "add": True, "pic": Pic(x, sc), "alpha": -1, "cells": geo, "of": c.get("name", q["name"].replace("_windows", "")), "n": c["cols"] * c["rows"]})
         self.lights = {g: np.load(d / f).astype(np.float32)[..., :3] for g, f in P["surface_light"].items()}
         self.lrect = np.array(P.get("surface_rect", [-3.4, 2.15, 3.5, -1.9]), float)      # x0, top, x1, bottom
         self.lamps = P.get("lamps", [{"at": [-1.4, -1.5, 0.3], "color": [1.0, 0.72, 0.42], "group": "lamp", "power": 1.0}, {"at": [2.5, -2.5, 2.5], "color": [0.35, 0.5, 0.8], "group": "sky", "power": 0.6}])
@@ -590,6 +600,9 @@ class Film:
         for i, (p,) in enumerate(P5):
             q = (t - p["t"]) / p["secs"]
             a, b = p.get("span", [0, 1])
+            q = bc.ease(q, p.get("ease", "linear"))
+            if p.get("swell"):                            # heat that gathers in one place
+                p = {**p, "gain": p.get("gain", 2.0) * q ** 1.5}
             col = np.array(INKS[p["ink"]] if isinstance(p.get("ink"), str) else p.get("ink", ink))
             pu[i] = [a + (b - a) * q, p.get("width", 0.06), *(col * p.get("gain", 2.0) * ex)]
         glow = 0.0
@@ -611,9 +624,9 @@ class Film:
         kind = self.spec.get("surface", {}).get("kind", "glass")
         if kind == "glass" and not back and not e.get("noghost"):      # the ink seen again in the far side of the pane
             hm = homs(cam, lambda tt: O(tt) + np.array([0, 0.016, 0]), U, V, TAPS[COUNTS[1] if n < 28 else n], s)
-            draw_ink(img, P.d, P.off, P.h, P.w, hm, coc, foc, s, now(hm), secs, ink, e.get("wet", 1.2), opa, ex_glow, pu, eye, lamps * 1.0, lm, self.lrect, r, wipe, 0.13, 0, 1.0, 0.0)
+            draw_ink(img, P.d, P.off, P.h, P.w, hm, coc, foc, s, now(hm), secs, ink, e.get("wet", 1.2), opa, ex_glow, pu, eye, lamps * 1.0, lm, self.lrect, r, wipe, 0.13, 0, 1.0, float(e.get("tail", 0)))
         hm = homs(cam, O, U, V, TAPS[n], s)
-        draw_ink(img, P.d, P.off, P.h, P.w, hm, coc, foc, s, now(hm), secs, ink, e.get("wet", 1.2), opa, ex_glow, pu, eye, lamps * ex, lm, self.lrect, r, wipe, 0.0, back, {"glass": 1.0, "whiteboard": 1.0, "paper": 0.15}[kind], 0.0)
+        draw_ink(img, P.d, P.off, P.h, P.w, hm, coc, foc, s, now(hm), secs, ink, e.get("wet", 1.2), opa, ex_glow, pu, eye, lamps * ex, lm, self.lrect, r, wipe, 0.0, back, {"glass": 1.0, "whiteboard": 1.0, "paper": 0.15}[kind], float(e.get("tail", 0)))
 
     # ---------------------------------------------- development: light scatter, curve, grain
     def develop(self, x, f):
