@@ -250,7 +250,7 @@ class Film:
         out = np.zeros((h, w, 3), np.float32)
         kk = np.zeros((*d["K"].shape[1:3], 3), np.float32) if "K" in d else None
         for g, n in enumerate(d["names"]):
-            lv = L.get(n)
+            lv = sc.rgb(1) if n == "_steady" else L.get(n)
             if lv is None or lv.max() < 1e-4:
                 continue
             lv = lv.astype(np.float32)

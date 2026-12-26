@@ -422,8 +422,8 @@ class Set:
 
     def pane(self, tint, axis, power=1.0, flutes=0.022, bend=0.45, far=7.0, shift=0.0, view="street", group="street", gloss=True):
         """a fluted window pane with a street behind it that is only painted: the shader follows the eye through the glass to a picture `far` metres
-        away and bends it at the flutes and at the rain. axis "y": the street lies at +y, "x": at -x. The sun of the room shines through it, tinted.
-        gloss=False: the picture only, to lay a second view (the dawn) behind the first; it lights nothing, put S.light() areas before it"""
+        away and bends it at the flutes and at the rain. axis "y": the street lies at +y, "x": at -x. The sun of the room shines through it, tinted
+        (lay a gel() of the same tint with it). gloss=False: the picture only, to lay a second view (the dawn) behind the first; it lights nothing, put S.light() areas before it"""
         im = bpy.data.images.load(str(made(view, {"street": street_picture, "dawn": dawn_picture}[view])), check_existing=True)
         N = Nodes(f"pane-{view}-{axis}")
         geo = N.new("ShaderNodeNewGeometry")
@@ -444,7 +444,7 @@ class Set:
         e = N.new("ShaderNodeEmission", {0: N.mix(1.0, t, tint, "MULTIPLY"), 1: N.math("MULTIPLY", old, power)})
         clear = N.new("ShaderNodeBsdfTransparent", {0: tint})
         both = N.new("ShaderNodeAddShader", {0: e.outputs[0], 1: clear.outputs[0]})
-        N.m["group"], N.m["lit"], N.m["clear"] = group, False, True
+        N.m["group"], N.m["lit"] = group, False
         if not gloss:
             N.nt.links.new(both.outputs[0], N.nt.nodes["Material Output"].inputs[0])
             return N.m
@@ -452,6 +452,13 @@ class Set:
         gl = N.new("ShaderNodeBsdfGlossy", {0: (1, 1, 1), "Roughness": 0.08, "Normal": n})
         x = N.new("ShaderNodeMixShader", {0: N.new("ShaderNodeFresnel", {0: 1.5}).outputs[0], 1: both.outputs[0], 2: gl.outputs[0]})
         N.nt.links.new(x.outputs[0], N.nt.nodes["Material Output"].inputs[0])
+        return N.m
+
+    def gel(self, tint):
+        """coloured film only sunlight and lamps meet: lay it with a pane(), which itself casts no shadow, and the room gets coloured patches of light"""
+        N = Nodes("gel")
+        N.nt.links.new(N.new("ShaderNodeBsdfTransparent", {0: tint}).outputs[0], N.nt.nodes["Material Output"].inputs[0])
+        N.m["gel"] = True
         return N.m
 
     # ---- shapes, collected per material and written as one mesh at the end
@@ -706,10 +713,12 @@ class Set:
         self.objs.append(o)
         if self.tag:
             self.named.setdefault(self.tag, []).append(o)
+        if mat and mat.get("gel"):
+            o.visible_camera = o.visible_diffuse = o.visible_glossy = o.visible_transmission = False
         if mat and mat.get("group"):
             o.lightgroup = self.group(mat["group"])
             if not mat.get("lit", True):
-                o.visible_diffuse, o.visible_shadow = False, bool(mat.get("clear"))
+                o.visible_diffuse = o.visible_shadow = False
                 mat.cycles.emission_sampling = "NONE"
         return o
 
@@ -751,7 +760,7 @@ def chair(S, x, y, rot, wood, cane):
         S.path([at((s * 0.15, -0.14, 0.45)), at((s * 0.165, -0.165, 0.22)), at((s * 0.185, -0.20, 0))], 0.0155, wood, 10)
 
 
-def window(S, axis, wall, a0, a1, z0, z1, cols, rows, wood, panes, dawn, kick=0.0, post=0.07, inset=0.16):
+def window(S, axis, wall, a0, a1, z0, z1, cols, rows, wood, panes, gels, dawn, kick=0.0, post=0.07, inset=0.16):
     """frame, bars and fluted panes in a hole of a wall. axis "y": back wall at y = wall; "x": left wall at x = wall"""
     def put(a, z, wa, wz, d, mat, out=0.0):
         c, s = ((a, wall + inset + out, z), (wa, d, wz)) if axis == "y" else ((wall - inset - out, a, z), (d, wa, wz))
@@ -785,6 +794,7 @@ def window(S, axis, wall, a0, a1, z0, z1, cols, rows, wood, panes, dawn, kick=0.
                         k = 1 + int(r.integers(len(panes) - 1)) if (j in (0, rr - 1) and r.random() < 0.55) or r.random() < 0.10 else 0
                     n += 1
                     sheet(p, q, s, t, panes[k], 0.0)
+                    sheet(p, q, s, t, gels[k], 0.02)
             for i in range(1, cols):
                 put(a + (b - a) * i / cols, (lo + hi) / 2, 0.026, hi - lo, 0.045, wood)
             for j in range(1, rr):
@@ -856,11 +866,12 @@ def parlour(S, spec):
     # ---- door and windows to the street
     tints = [(0.72, 0.86, 0.84), (0.95, 0.50, 0.08), (0.80, 0.05, 0.04), (0.06, 0.45, 0.22), (0.08, 0.20, 0.75)]
     dawn = [S.pane((1, 1, 1), a, 0.85, view="dawn", group="sun", gloss=False, bend=0.25) for a in "yx"]
+    gels = [S.gel(t) for t in tints]
     green = S.mat("window-paint", (0.045, 0.13, 0.115), 0.35, 0, 0.12)
-    window(S, "y", Y1, *door, 2, 4, green, [S.pane(t, "y", 1.5, shift=1.5) for t in tints], dawn[0], kick=0.72)
+    window(S, "y", Y1, *door, 2, 4, green, [S.pane(t, "y", 1.5, shift=1.5) for t in tints], gels, dawn[0], kick=0.72)
     side = [S.pane(t, "x", 1.5, shift=5.0) for t in tints]
     for w in win:
-        window(S, "x", X0, *w, 2, 4, green, side, dawn[1])
+        window(S, "x", X0, *w, 2, 4, green, side, gels, dawn[1])
         S.box((X0 + 0.02, (w[0] + w[1]) / 2, w[2] - 0.02), (0.20, w[1] - w[0] + 0.24, 0.045), marble)
         for a in (w[0] - 0.05, w[1] + 0.05):
             S.box((X0 + 0.02, a, (w[2] + w[3]) / 2), (0.045, 0.10, w[3] - w[2]), wz)
@@ -990,7 +1001,7 @@ def parlour(S, spec):
         S.model("wooden_crate_02", (-4.30, 1.45, 0.345), 8, 0.7)
         S.model("plastic_crate_02", (-3.80, 2.65, 0), 12, 1.0)
         S.model("plastic_crate_02", (-3.79, 2.66, 0.235), 5, 1.0, tint=(0.6, 0.16, 0.10))
-    bott = [S.glass("bottle-green", (0.10, 0.42, 0.20)), S.glass("bottle-amber", (0.55, 0.22, 0.04)), S.glass("bottle-clear", (0.78, 0.92, 0.90))]
+    bott = [S.mat("bottle-green", (0.012, 0.075, 0.035), 0.06), S.mat("bottle-amber", (0.13, 0.040, 0.008), 0.06), S.mat("bottle-teal", (0.10, 0.22, 0.20), 0.06)]     # full and far: no need to trace through them
 
     def bottle(x, y, z, k, h=1.0):
         S.lathe((x, y, z), [(0.001, 0), (0.030 * h, 0), (0.033 * h, 0.006), (0.033 * h, 0.13 * h), (0.026 * h, 0.165 * h), (0.013 * h, 0.20 * h), (0.0125 * h, 0.25 * h), (0.015 * h, 0.252 * h), (0.015 * h, 0.262 * h), (0.001, 0.262 * h)], bott[k % 3], 18)

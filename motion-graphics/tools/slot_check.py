@@ -97,13 +97,15 @@ def main():
         h = sc.shot_at(s, t + 0.05)
         c = sc.Cam(sc.view_at(s, h, min(t + 0.3, h["t1"] - 0.02)))
         word = "".join(x.split(":")[0][0] if len(x.split(":")[0]) == 1 else "*" for x in q["land"])
+        if not word.strip("*"):
+            continue                                             # only symbols, nothing to read
         b, lh = drum_word(c), letter_height(c)
         rest = min([x["start"] for o in dr.spins for x in o["drum"] if x["start"] > t] + [h["t1"]]) - t
         rest = min(rest, h["t1"] - t)
         print(f"   drums {word} at {t:.2f}, readable {rest:.2f} s, {lh:.0f} px high in {h['view']}")
         if t > 0.1 and outside(b):
             say(f"{word} at {t:.2f} s leaves the safe area in view {h['view']}: {[round(x) for x in b] if b else 'behind the camera'}")
-        if lh < 185:
+        if lh < (150 if h is s["shots"][-1] else 185):       # the offer shares the picture with two signs
             say(f"{word} is {lh:.0f} px high in view {h['view']}, wanted 200")
         if rest < 0.55:
             say(f"{word} stands for only {rest:.2f} s before the cut or the next spin")
