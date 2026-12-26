@@ -154,6 +154,9 @@ def make(f, tag=""):
     lay = np.zeros((h, w, 4), np.float32); cv = np.zeros((h, w, 3), np.float32); behind(cv, s, t)
     if cv.any():                                                       # type stands in the air behind the kites and takes a little of the sky's light
         one = np.ones((h, w, 3), np.float32); behind(one, s, t); al = np.clip(1 - (one - cv).mean(2, keepdims=True), 0, 1); lin = (np.clip(cv, 0, 1) ** 2.2) * (1.35 if not night else .62) * (1 / 1.0); bg = bg * (1 - al) + lin
+    p = OUT / ("mails" + tag) / f"act_{f:04d}.exr"
+    if s.name == "black" and p.exists():
+        a, _ = exr(p); a = a * .92; hz = HAZE[0][0] * .10 * a[..., 3:4]; bg = bg * (1 - a[..., 3:4]) + a[..., :3] * .9 + hz
     p = OUT / (s.name + tag) / f"act_{f:04d}.exr"
     if p.exists(): a, _ = exr(p); bg = bg * (1 - a[..., 3:4]) + a[..., :3]
     x = bg * EXPO[s.name]; lo = cv2.resize(np.maximum(x - (1.0 if not night else .7), 0), (w // 4, h // 4), interpolation=cv2.INTER_AREA); lo = np.minimum(lo, 6)

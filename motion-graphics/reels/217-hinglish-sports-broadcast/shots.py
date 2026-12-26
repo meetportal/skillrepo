@@ -114,7 +114,12 @@ class Black(Shot):
     def act(s, W):
         f = flyer((.0, 6.4, 1.72), .07, 3.0, (.26, .03, .04), .06, 2); A = [fly(W, "black", "spam", f, 3.05, flap=1.0, through=.35)]
         b = breast(W, f, 3.05); A.append(W.string("s2", lambda t: W.sag(b(t), [-1.7, 2.2, -3.0], .10), .012, W.thread("manjha", (.10, .75, .42), .5)))
-        A += W.train(SNAP, offset=np.array([-6.5, 21, -1.5]), scale=.8); return A
+        return A
+
+class Mails(Black):
+    """Second layer of the same picture: the cut train going down far behind the black kite."""
+    name = "mails"
+    def act(s, W): return W.train(SNAP + 1.35, offset=np.array([10.6, 18, .5]), scale=1.0)
 
 class Ustaad(Shot):
     """Blue hour. Three spools side by side, three colours, each turning slowly on its own."""
@@ -180,4 +185,4 @@ class Offer(Shot):
     def act(s, W): return W.offer_scene()
 
 SHOTS = [Hook(), Bhai(), Firki(), Train(), Macro(), Fall(), Black(), Ustaad(), Three(), Upar(), Reply(), Name(), Offer()]
-BY = {s.name: s for s in SHOTS}
+BY = {s.name: s for s in SHOTS + [Mails()]}
