@@ -129,6 +129,26 @@ def wipe(cv, t, at, d=.30):
     for off, wd, col in ((-120, 160, SAFFRON), (40, 1500, RED), (300, 900, (168, 14, 40)), (1540, 90, CREAM), (1630, 170, TEAL)): a = x0 + off - 420; poly(cv, [(a + 420, -10), (a + wd + 420, -10), (a + wd, 1930), (a, 1930)], col)
     cx = x0 + 760 - 210; z = 330; poly(cv, [(cx, 960 - z), (cx + z, 960), (cx, 960 + z), (cx - z, 960)], SAFFRON); poly(cv, [(cx, 960 - z * .72), (cx + z * .72, 960), (cx, 960 + z * .72), (cx - z * .72, 960)], CREAM); poly(cv, [(cx - 26, 960 + z), (cx + 26, 960 + z), (cx + 70, 960 + z + 110), (cx - 70, 960 + z + 110)], SAFFRON)
 
+# ---------------------------------------------------------------- a town picture between two traced ones
+@functools.lru_cache(4)
+def back(name, tag, f): rgb, z = exr(OUT / (name + tag) / f"back_{f:04d}.exr"); return np.minimum(rgb[..., :3], 8).copy(), np.minimum(z, 4000).copy()
+def town_view(s, f): t = f / FPS; c = s.cam(t); return c, frame_of(c), np.asarray(s.town(t), float)
+def carry(s, tag, f, g, w, h):
+    """Picture g seen from the lens of frame f, by its own depth. Returns colour, depth and how far to trust every pixel."""
+    rgb, z = back(s.name, tag, g); cf, Rf, pf = town_view(s, f); cg, Rg, pg = town_view(s, g); K, Kg = lens(cf, w, h), lens(cg, w, h); x, y = np.meshgrid(np.arange(w) + .5, np.arange(h) + .5)
+    ray = np.stack([(x - K[0, 2]) / K[0, 0], (y - K[1, 2]) / K[1, 1], np.ones_like(x)], -1) @ Rf; T = pf - pg                      # Blender's depth is measured along the axis of the lens
+    u, v, d = x.astype(np.float32), y.astype(np.float32), z.copy()
+    for _ in range(7):
+        P = ray * d[..., None] + T; q = P @ Rg.T; n = np.maximum(q[..., 2], .1); u = (Kg[0, 0] * q[..., 0] / n + Kg[0, 2]).astype(np.float32); v = (Kg[1, 1] * q[..., 1] / n + Kg[1, 2]).astype(np.float32)
+        zg = cv2.remap(z, u - .5, v - .5, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE); W3 = np.stack([(u - Kg[0, 2]) / Kg[0, 0], (v - Kg[1, 2]) / Kg[1, 1], np.ones_like(u)], -1) * zg[..., None]; d = np.maximum(((W3 @ Rg - T) @ Rf[2]).astype(np.float32), .2)
+    err = np.abs(q[..., 2] - zg) / zg; ok = np.exp(-(err / .02) ** 2) * ((u > 0) & (u < w) & (v > 0) & (v < h)) + 1e-4
+    return cv2.remap(rgb, u - .5, v - .5, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE), d, ok.astype(np.float32)
+def between(s, tag, f):
+    have = [g for g in range(f - 6, f + 7) if (OUT / (s.name + tag) / f"back_{g:04d}.exr").exists()]
+    if f in have: rgb, z = back(s.name, tag, f); return rgb, z
+    a, b = max(g for g in have if g < f), min(g for g in have if g > f); h, w = back(s.name, tag, a)[1].shape; A, B = carry(s, tag, f, a, w, h), carry(s, tag, f, b, w, h); k = (f - a) / (b - a); m = (1 - k) * A[2], k * B[2]; n = m[0] + m[1]
+    return (A[0] * m[0][..., None] + B[0] * m[1][..., None]) / n[..., None], np.where(m[0] > m[1], A[1], B[1])
+
 # ---------------------------------------------------------------- the frame
 EXPO = dict(hook=1.0, bhai=1.0, firki=1.15, train=1.05, macro=1.0, fall=1.0, black=.95, ustaad=1.9, three=1.9, upar=1.9, reply=1.9, name=1.7, offer=1.7)
 def shot_at(f): return next(s for s in shots.SHOTS if round(s.t0 * FPS) <= f < round(s.t1 * FPS))
@@ -144,9 +164,7 @@ def make(f, tag=""):
         P = plate(s.name, tag); mid = round((s.t0 + s.t1) / 2 * FPS) / FPS; c0 = s.cam(mid); ph, pw = P.shape[:2]
         A = lens(c0, pw, ph, s.wide) @ frame_of(c0) @ frame_of(c).T @ np.linalg.inv(lens(c, w, h)); bg = cv2.warpPerspective(P, A, (w, h), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
     else:
-        q = OUT / (s.name + tag) / f"back_{f:04d}.exr"
-        if tag and not q.exists(): rgb, z = np.full((h, w, 3), .12, np.float32), np.ones((h, w), np.float32)     # drafts may lack a layer
-        else: rgb, z = exr(q)
+        rgb, z = between(s, tag, f); rgb = disc(np.clip(rgb, 0, 5).astype(np.float32), 1.3 * w / 1080)      # behind the plane of focus
         bg = cv2.resize(hazed(rgb, z, night).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)
     bg = np.maximum(bg, 0)
     if s.name == "macro":                                              # out of focus: the black kite waits behind the strings
