@@ -35,7 +35,8 @@ def emit(name, color, power, group, image=None):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
     e = nt.nodes.new("ShaderNodeEmission"); o = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(e.outputs[0], o.inputs[0])
     e.inputs[0].default_value = (*color, 1); e.inputs[1].default_value = power
-    if image:
+    if image:                                                 # clear apart from its own light, so that night and dawn can lie on top of each other
+        a = nt.nodes.new("ShaderNodeAddShader"); c = nt.nodes.new("ShaderNodeBsdfTransparent"); nt.links.new(e.outputs[0], a.inputs[0]); nt.links.new(c.outputs[0], a.inputs[1]); nt.links.new(a.outputs[0], o.inputs[0])
         t = nt.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(str(image)); t.extension = "EXTEND"; nt.links.new(t.outputs[0], e.inputs[0])
     GROUPS.setdefault(group, []).append(("mat", m.name, power)); m["g"] = group; return m
 
@@ -121,7 +122,7 @@ def duvet_mesh(mat):
     return grid("duvet", lambda p, q: tuple(pts[round(q * (nv - 1)), round(p * (nu - 1))]), nu, nv, mat, .02)
 
 
-def room(outside, phone=True):
+def room(outside, phone=True, mark=lambda m: m):
     walnut = surf("walnut", "black_walnut_veneer_02", .8, (.95, .80, .70), rough=.27, coat=.25, rot=math.pi / 2)
     wall = surf("wall", "painted_plaster_wall", 1.6, (.30, .42, .46), rough=.8, bump=.8)
     white = surf("paint", "painted_plaster_wall", .7, (1.0, .95, .86), rough=.42, bump=.4)
@@ -129,7 +130,8 @@ def room(outside, phone=True):
     linen = surf("linen", "rough_linen", .35, (.95, .88, .78), rough=.9, sheen=.3); floor = surf("floor", "wooden_floor_02", 1.6, (.75, .62, .5), rough=.45)
     brass = surf("brass", color=(.75, .50, .22), rough=.25, metal=1); black = surf("black", color=(.015, .016, .02), rough=.35)
     # desk
-    box("desk", (0, -.05, -.02), (1.72, .82, .04), walnut, bevel=.006)
+    top = walnut.copy(); top.name = "desktop"; mark(top)
+    box("desk", (0, -.05, -.02), (1.72, .82, .04), top, bevel=.006)
     for x in (-.8, .8):
         for y in (-.4, .3): box("leg", (x, y, -.39), (.05, .05, .70), walnut)
     box("apron", (0, -.4, -.09), (1.6, .02, .10), walnut)
@@ -188,6 +190,7 @@ def room(outside, phone=True):
     lamp("night", "AREA", (0, .75, .95), (0, -1.2, -.1), 9, (.24, .42, 1.0), 1.1, .9); lamp("night", "SPOT", (1.6, 2.6, .5), (-.2, -.5, .25), 40, (1, .42, .12), .05, spot=.7)
     lamp("dawn", "AREA", (0, .75, .95), (0, -1.2, -.1), 26, (1, .72, .58), 1.1, .9)
     lamp("sun", "SUN", (1.0, 3, .95), (0, 0, .10), 9, (1, .62, .30), .012)
+    lamp("rain", "AREA", (0, .50, .66), (0, -.4, .0), 3.0, (1, .70, .36), .5, .5)
     if phone: make_phone((0, -.14, 0), math.radians(6), black)
 
 

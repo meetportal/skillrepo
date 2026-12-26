@@ -51,9 +51,9 @@ class Rain:
     def clock(self, t):                                      # after `stop` the rain slows and stands still
         return t if t < self.stop else self.stop + .35 * (1 - np.exp(-(t - self.stop) / .35))
 
-    def height(self, t):
+    def height(self, t, share=1.):
         t = self.clock(t); H = np.zeros((GH, GW), np.float32)
-        age = np.clip((t - self.b0) / 1.2, 0, 1); rs = self.br * age ** .5; alive = np.ones(len(rs), bool); ex = []
+        age = np.clip((t - self.b0) / 1.2, 0, 1); rs = self.br * age ** .5; alive = np.arange(len(rs)) < share * len(rs); ex = []
         for t0, x, y, rad, u, s in self.runs:
             k = (t - t0) * 60
             if k < 1: continue

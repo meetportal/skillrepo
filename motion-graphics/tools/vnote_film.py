@@ -68,6 +68,16 @@ class Developer:
         self.grain = 0.75 * m + 0.35 * g
         self.phone = vp.Phone(self.spec)
         self.noise = self._noise()
+        self.layer = None                                # reels/<id>/layer.py: the film's own layer, Layer(spec).draw(im, Z, cam, t, view, size)
+        own = pathlib.Path(self.spec["_dir"]) / "layer.py"
+        if own.exists():
+            import importlib.util
+            m = importlib.util.spec_from_file_location("own_layer", own)
+            mod = importlib.util.module_from_spec(m)
+            m.loader.exec_module(mod)
+            self.layer = mod.Layer(self.spec)
+        for k, v in self.spec["views"].items():
+            v["_name"] = k
 
     def _noise(self):
         """soft cloud, repeats on both axes"""
@@ -187,6 +197,8 @@ class Developer:
         lamps = vc.lamps_at(spec, t, ["sky", "bulbs", "street"])
         self.paint_screens(im, Z, cam, src[0][0], t)
         self.paint_cars(im, Z, cam, t)
+        if self.layer and not view.get("layer_last"):
+            im = self.layer.draw(im, Z, cam, t, view, self.size)
         R = cam.R.astype(np.float64)
         pos = cam.pos.astype(np.float64)
         amb = im[:: 16, :: 16].reshape(-1, 3).mean(0) * 1.3 + 0.004
@@ -212,6 +224,8 @@ class Developer:
                     F = np.minimum(F, 0.55) * coat * view.get("mirror", 1) * 1.5
                     im += (0.45 * s1 + 0.55 * s2) * F[..., None]
             vo.draw_tubes(im, Z, A, B, r, C, D, pos, R, cam.f, cam.cx, cam.cy, amb, TUBE, False, np.zeros((1, 1), np.float32), 0, h)
+        if self.layer and view.get("layer_last"):
+            im = self.layer.draw(im, Z, cam, t, view, self.size)
         im = self.blur(im, Z, cam, view, shot, t)
         self.paint_steam(im, Z, cam, t, tubes, lamps)
         return im

@@ -1,261 +1,414 @@
 {
- "place": "attic",
+ "place": "own",
  "duration": 28.7,
  "vo_at": 0.15,
+ "chat": {
+  "name": "Jade",
+  "avatar": [
+   240,
+   150,
+   90
+  ],
+  "accent": [
+   255,
+   170,
+   80
+  ]
+ },
+ "rain": {
+  "stop": {
+   "word": 52,
+   "plus": 0.12
+  },
+  "hey": {
+   "word": 54,
+   "plus": 0.02
+  },
+  "go": 22.25
+ },
  "says": [
+  {
+   "name": "noreply",
+   "word": "NO REPLY",
+   "at": 0.0,
+   "from": 0,
+   "until": 1.15,
+   "leave": "wave",
+   "pos": [
+    0,
+    0.03,
+    0.02
+   ],
+   "size": [
+    0.35,
+    0.165
+   ],
+   "columns": 46,
+   "color": "amber",
+   "enter": "set",
+   "leave_secs": 0.3,
+   "alive": 1.2
+  },
   {
    "name": "send",
    "word": "SEND",
    "at": {
-    "word": 7
+    "word": 7,
+    "plus": 0.06
    },
-   "from": 1.7,
-   "until": 2.95,
+   "from": 1.6,
+   "until": {
+    "word": 10,
+    "plus": 0.05
+   },
+   "leave": "drop",
    "pos": [
     0,
     0.1,
-    0
+    0.02
    ],
    "size": [
     0.34,
-    0.17
+    0.18
    ],
    "columns": 34,
-   "color": "amber"
+   "color": "amber",
+   "lead": 0.45,
+   "leave_secs": 0.55,
+   "leave_order": "random"
   },
   {
    "name": "words",
    "word": "WORDS",
    "at": {
-    "word": 16
+    "word": 16,
+    "plus": 0.05
    },
-   "from": 4.6,
-   "until": 6.5,
+   "from": 4.45,
+   "until": 6.42,
+   "leave": "cut",
    "pos": [
     0,
-    -0.33,
+    -0.325,
     0.008
    ],
    "size": [
-    0.35,
-    0.115
+    0.31,
+    0.12
    ],
-   "lie": 90,
    "columns": 40,
-   "color": "amber"
+   "color": "warm",
+   "lie": 90,
+   "lead": 0.5
   },
   {
    "name": "address",
    "word": "ADDRESS",
    "at": {
-    "word": 21
+    "word": 21,
+    "plus": 0.1
    },
-   "from": 6.4,
-   "until": 8.7,
+   "from": 6.3,
+   "until": 8.6,
+   "leave": "cut",
    "pos": [
     0,
-    0.02,
-    0
+    0.03,
+    0.02
    ],
    "size": [
-    0.33,
-    0.125
+    0.36,
+    0.15
    ],
-   "columns": 48,
+   "columns": 52,
    "color": "red",
-   "scatter": 0.6
+   "color_from": "amber",
+   "lead": 0.6,
+   "scatter": 0.6,
+   "gather": [
+    -0.45,
+    0.35
+   ],
+   "eye": [
+    0.08,
+    -0.98,
+    0.17
+   ]
   },
   {
    "name": "domain",
    "word": "DOMAIN",
    "at": {
-    "word": 27
+    "word": 27,
+    "plus": 0.05
    },
-   "from": 8.6,
-   "until": 11.6,
+   "from": 8.45,
+   "until": 11.52,
+   "leave": "cut",
    "pos": [
     0,
     0.4,
-    0.112
+    0.125
    ],
    "size": [
     0.5,
-    0.24
+    0.2
    ],
+   "columns": 66,
+   "color": "red",
    "yaw": 180,
-   "columns": 48,
-   "color": "red"
+   "lead": 0.6,
+   "turn": {
+    "at": {
+     "word": 29
+    },
+    "color": "dead",
+    "secs": 0.45
+   },
+   "font": "archivo",
+   "gain": 0.62,
+   "fat": 0.4
   },
   {
    "name": "rest",
    "word": "REST",
    "at": {
-    "word": 36
+    "word": 36,
+    "plus": 0.08
    },
-   "from": 11.5,
-   "until": 13.2,
+   "from": 11.45,
+   "until": 13.15,
+   "leave": "cut",
    "pos": [
     -0.24,
     -2.6,
     -0.05
    ],
    "size": [
-    0.46,
-    0.24
+    0.43,
+    0.23
    ],
+   "columns": 34,
+   "color": "ice",
+   "yaw": 180,
    "lie": 78,
-   "columns": 32,
-   "color": "blue",
-   "yaw": 180
+   "lead": 0.6,
+   "turn": {
+    "at": {
+     "word": 36,
+     "plus": 0.62
+    },
+    "color": "blue",
+    "secs": 0.6
+   }
+  },
+  {
+   "name": "own",
+   "word": "OWN",
+   "at": {
+    "word": 41,
+    "plus": 0.1
+   },
+   "from": 13.1,
+   "until": {
+    "word": 43,
+    "plus": -0.1
+   },
+   "leave": "wave",
+   "pos": [
+    0.0,
+    0.4,
+    0.115
+   ],
+   "size": [
+    0.19,
+    0.13
+   ],
+   "columns": 30,
+   "color": "mint",
+   "enter": "grow",
+   "lead": 0.6,
+   "leave_secs": 0.15,
+   "only": [
+    "sill"
+   ]
   },
   {
    "name": "warm",
    "word": "WARM",
    "at": {
-    "word": 44
+    "word": 44,
+    "plus": 0.35
    },
-   "from": 13.1,
-   "until": 16.7,
+   "from": {
+    "word": 43,
+    "plus": -0.1
+   },
+   "until": 16.65,
+   "leave": "cut",
    "pos": [
-    0.01,
+    0.0,
     0.4,
-    0.112
+    0.115
    ],
    "size": [
-    0.19,
-    0.105
+    0.2,
+    0.13
    ],
    "columns": 48,
-   "color": "amber"
+   "color": "gold",
+   "enter": "grow",
+   "color_from": "blue",
+   "lead": 0.95,
+   "stagger": 0.7,
+   "only": [
+    "sill"
+   ]
   },
   {
    "name": "words2",
    "word": "WORDS",
    "at": {
-    "word": 49
+    "word": 49,
+    "plus": 0.05
    },
-   "from": 16.6,
-   "until": 18.1,
+   "from": 16.55,
+   "until": 18.0,
+   "leave": "wave",
    "pos": [
     0,
-    0.02,
-    0
+    0.03,
+    0.02
    ],
    "size": [
-    0.33,
-    0.125
+    0.36,
+    0.15
    ],
    "columns": 48,
-   "color": "amber"
+   "color": "warm",
+   "lead": 0.3,
+   "leave_secs": 0.12,
+   "only": [
+    "again"
+   ]
   },
   {
    "name": "address2",
    "word": "ADDRESS",
    "at": {
-    "word": 51
+    "word": 51,
+    "plus": 0.1
    },
-   "from": 18.1,
-   "until": 19.7,
+   "from": 17.98,
+   "until": 19.65,
+   "leave": "cut",
    "pos": [
     0,
-    0.02,
-    0
+    0.03,
+    0.02
    ],
    "size": [
-    0.33,
-    0.125
+    0.36,
+    0.15
    ],
-   "columns": 48,
-   "color": "green"
+   "columns": 52,
+   "color": "mint",
+   "color_from": "warm",
+   "lead": 0.45,
+   "only": [
+    "again"
+   ]
   },
   {
    "name": "start",
    "word": "START",
    "at": {
-    "word": 59
+    "word": 59,
+    "plus": 0.05
    },
-   "from": 22.7,
-   "until": 25.6,
+   "from": 22.75,
+   "until": 25.55,
+   "leave": "cut",
    "pos": [
     0,
     0.06,
-    0.3
+    0.283
    ],
    "size": [
     0.33,
-    0.15
+    0.145
    ],
    "columns": 40,
-   "color": "gold"
+   "color": "gold",
+   "enter": "grow",
+   "lead": 0.3,
+   "only": [
+    "offer"
+   ]
   },
   {
    "name": "free",
    "word": "FREE",
    "at": {
-    "word": 60
+    "word": 60,
+    "plus": 0.05
    },
-   "from": 22.7,
-   "until": 25.6,
+   "from": 22.75,
+   "until": 25.55,
+   "leave": "cut",
    "pos": [
     0,
     0.06,
-    0.125
+    0.122
    ],
    "size": [
     0.33,
-    0.15
+    0.145
    ],
    "columns": 40,
-   "color": "gold"
+   "color": "gold",
+   "enter": "grow",
+   "lead": 0.3,
+   "only": [
+    "offer"
+   ]
   },
   {
    "name": "site",
    "word": "MAILINFRA.CO",
    "at": {
-    "word": 62
+    "word": 62,
+    "plus": 0.75
    },
-   "from": 22.7,
-   "until": 25.6,
+   "from": {
+    "word": 62,
+    "plus": -0.1
+   },
+   "until": 25.55,
+   "leave": "cut",
    "pos": [
     0,
     0.06,
-    0.02
+    0.03
    ],
    "size": [
     0.33,
-    0.072
+    0.078
    ],
-   "columns": 96,
-   "color": "white"
+   "columns": 100,
+   "color": "white",
+   "lead": 0.7,
+   "only": [
+    "offer"
+   ]
   },
   {
-   "name": "when",
-   "word": "WHEN IT",
-   "at": {
-    "word": 68
-   },
+   "name": "sf",
+   "word": "START FREE",
+   "at": 0.0,
    "from": 25.5,
-   "until": 29,
-   "pos": [
-    0,
-    0.06,
-    0.165
-   ],
-   "size": [
-    0.33,
-    0.12
-   ],
-   "columns": 48,
-   "color": "gold"
-  },
-  {
-   "name": "pay",
-   "word": "PAY ONLY",
-   "at": {
-    "word": 65
-   },
-   "from": 25.5,
-   "until": 29,
+   "until": 30,
+   "leave": "cut",
    "pos": [
     0,
     0.06,
@@ -263,168 +416,449 @@
    ],
    "size": [
     0.33,
-    0.15
+    0.085
    ],
-   "columns": 52,
-   "color": "gold"
+   "columns": 70,
+   "color": "gold",
+   "enter": "set",
+   "only": [
+    "pay"
+   ]
   },
   {
-   "name": "works",
-   "word": "WORKS",
-   "at": {
-    "word": 68
-   },
+   "name": "site2",
+   "word": "MAILINFRA.CO",
+   "at": 0.0,
    "from": 25.5,
-   "until": 29,
+   "until": 30,
+   "leave": "cut",
    "pos": [
     0,
     0.06,
-    0.02
+    0.222
    ],
    "size": [
     0.33,
-    0.13
+    0.062
    ],
-   "columns": 48,
-   "color": "green"
+   "columns": 100,
+   "color": "white",
+   "enter": "set",
+   "only": [
+    "pay"
+   ]
+  },
+  {
+   "name": "pay",
+   "word": "PAY ONLY",
+   "at": {
+    "word": 65,
+    "plus": 0.06
+   },
+   "from": 25.5,
+   "until": 30,
+   "leave": "cut",
+   "pos": [
+    0,
+    0.06,
+    0.112
+   ],
+   "size": [
+    0.33,
+    0.095
+   ],
+   "columns": 56,
+   "color": "mint",
+   "lead": 0.4,
+   "only": [
+    "pay"
+   ]
+  },
+  {
+   "name": "works",
+   "word": "WHEN IT WORKS",
+   "at": {
+    "word": 68,
+    "plus": 0.1
+   },
+   "from": {
+    "word": 66
+   },
+   "until": 30,
+   "leave": "cut",
+   "pos": [
+    0,
+    0.06,
+    0.022
+   ],
+   "size": [
+    0.33,
+    0.075
+   ],
+   "columns": 90,
+   "color": "mint",
+   "lead": 0.6,
+   "only": [
+    "pay"
+   ]
   }
  ],
- "lanes": [],
- "light": [],
+ "lanes": [
+  {
+   "name": "voice",
+   "path": [
+    [
+     0.01,
+     -0.055,
+     0
+    ],
+    [
+     0.09,
+     -0.01,
+     0
+    ],
+    [
+     0.3,
+     0.0,
+     0
+    ],
+    [
+     0.62,
+     0.0,
+     0
+    ]
+   ],
+   "height": 0.07,
+   "pitch": 0.011,
+   "color": "amber",
+   "ready": true,
+   "from": 0,
+   "until": 1.72,
+   "only": [
+    "hook"
+   ]
+  }
+ ],
+ "light": [
+  {
+   "at": -1,
+   "set": {
+    "lamp": 1,
+    "night": 1,
+    "dawn": 0,
+    "sun": 0,
+    "fairy": 0.6,
+    "rain": 0,
+    "phone": 1
+   },
+   "secs": 0.001
+  },
+  {
+   "at": {
+    "word": 10,
+    "plus": 0.02
+   },
+   "set": {
+    "lamp": 0.03,
+    "fairy": 0.12
+   },
+   "secs": 0.5,
+   "how": "fail"
+  },
+  {
+   "at": 4.5,
+   "set": {
+    "lamp": 0.3,
+    "fairy": 0.5
+   },
+   "secs": 0.001
+  },
+  {
+   "at": {
+    "word": 21
+   },
+   "set": {
+    "lamp": 0.18
+   },
+   "secs": 0.4
+  },
+  {
+   "at": 8.6,
+   "set": {
+    "fairy": 1.0,
+    "lamp": 0.6
+   },
+   "secs": 0.001
+  },
+  {
+   "at": {
+    "word": 29
+   },
+   "set": {
+    "fairy": 0.35,
+    "lamp": 0.2
+   },
+   "secs": 0.6
+  },
+  {
+   "at": 11.52,
+   "set": {
+    "fairy": 1.1,
+    "night": 1.2
+   },
+   "secs": 0.001
+  },
+  {
+   "at": 13.15,
+   "set": {
+    "night": 0.9,
+    "lamp": 0.5,
+    "dawn": 0.03
+   },
+   "secs": 0.001
+  },
+  {
+   "at": 13.3,
+   "set": {
+    "night": 0.55,
+    "dawn": 0.22
+   },
+   "secs": 3.0
+  },
+  {
+   "at": 16.65,
+   "set": {
+    "night": 0.45,
+    "dawn": 0.26,
+    "lamp": 0.35
+   },
+   "secs": 0.001
+  },
+  {
+   "at": {
+    "word": 50
+   },
+   "set": {
+    "dawn": 0.45,
+    "lamp": 0.15
+   },
+   "secs": 1.2
+  },
+  {
+   "at": 19.62,
+   "set": {
+    "night": 0.3,
+    "dawn": 0.22,
+    "lamp": 0,
+    "fairy": 0
+   },
+   "secs": 0.001
+  },
+  {
+   "at": {
+    "word": 54,
+    "plus": -0.05
+   },
+   "set": {
+    "sun": 1,
+    "dawn": 0.34,
+    "night": 0.05,
+    "rain": 1
+   },
+   "secs": 0.7
+  },
+  {
+   "at": 22.77,
+   "set": {
+    "night": 0,
+    "dawn": 0.26,
+    "sun": 0.5,
+    "rain": 0.15
+   },
+   "secs": 0.001
+  }
+ ],
  "views": {
   "hook": {
    "path": [
     {
      "eye": [
       -0.24,
-      -0.47,
+      -0.92,
       0.07
      ],
      "at": [
-      0.06,
-      -0.06,
-      0.05
+      0,
+      0.03,
+      0.135
      ],
-     "fov": 44
+     "fov": 25.61
     },
     {
      "eye": [
-      0.02,
-      -0.4,
-      0.085
+      -0.1,
+      -0.97,
+      0.15
      ],
      "at": [
-      0.22,
-      0.1,
-      0.06
+      0,
+      0.03,
+      0.145
      ],
-     "fov": 44
+     "fov": 24.37
     }
    ],
-   "ap": 4
+   "keys": 2,
+   "ap": 6
   },
   "send": {
    "path": [
     {
      "eye": [
-      0.1,
-      -0.86,
-      0.09
+      0.26,
+      -0.92,
+      0.05
      ],
      "at": [
       0.0,
       0.1,
-      0.17
+      0.115
      ],
-     "fov": 40
+     "fov": 24.37
+    },
+    {
+     "eye": [
+      0.22,
+      -0.95,
+      0.06
+     ],
+     "at": [
+      0.0,
+      0.1,
+      0.115
+     ],
+     "fov": 24.37
     }
    ],
-   "ap": 4
+   "keys": 2,
+   "ap": 6
   },
   "dark": {
    "path": [
     {
      "eye": [
-      1.3,
-      -2.35,
-      1.2
+      1.24,
+      -2.05,
+      1.12
      ],
      "at": [
-      -0.1,
+      -0.08,
       0.1,
-      0.18
+      0.2
      ],
-     "fov": 42
+     "fov": 24.37
     }
    ],
-   "ap": 4
+   "ap": 3
   },
   "top": {
    "path": [
     {
      "eye": [
       0.03,
-      -0.36,
-      0.98
+      -0.44,
+      0.95
      ],
      "at": [
       0.0,
-      -0.18,
+      -0.235,
       0
      ],
-     "fov": 40
+     "fov": 24.0
+    },
+    {
+     "eye": [
+      -0.02,
+      -0.42,
+      0.9
+     ],
+     "at": [
+      0.0,
+      -0.235,
+      0
+     ],
+     "fov": 24.0
     }
    ],
-   "ap": 4
+   "keys": 2,
+   "ap": 5
   },
   "snap": {
    "path": [
     {
      "eye": [
-      -0.62,
-      -0.5,
-      0.05
+      -0.66,
+      -0.3,
+      0.06
      ],
      "at": [
-      -0.1,
+      -0.05,
       0.05,
-      0.07
+      0.09
      ],
-     "fov": 44
+     "fov": 29.39
     },
     {
      "eye": [
-      0.1,
-      -0.86,
-      0.2
+      -0.42,
+      -0.72,
+      0.1
+     ],
+     "at": [
+      -0.02,
+      0.04,
+      0.1
+     ],
+     "fov": 26.86
+    },
+    {
+     "eye": [
+      0.08,
+      -0.98,
+      0.17
      ],
      "at": [
       0,
-      0.02,
-      0.1
+      0.03,
+      0.11
      ],
-     "fov": 40
+     "fov": 24.37
     }
    ],
-   "ap": 4
+   "ap": 6
   },
   "outside": {
    "path": [
     {
      "eye": [
-      0.22,
-      1.8,
-      0.66
+      0.2,
+      1.72,
+      0.62
      ],
      "at": [
       0,
-      0.35,
-      0.36
+      0.38,
+      0.27
      ],
-     "fov": 40
+     "fov": 24.37
     }
    ],
-   "ap": 4
+   "layer_last": 1,
+   "wet_blur": 0,
+   "fog": 0.12,
+   "ap": 4,
+   "glow": 0.7,
+   "beads": 0.45
   },
   "bed": {
    "path": [
@@ -439,211 +873,414 @@
       -2.56,
       -0.02
      ],
-     "fov": 38
+     "fov": 21.92
     }
    ],
-   "ap": 4
+   "ap": 5
   },
   "sill": {
    "path": [
     {
      "eye": [
-      -0.18,
-      -0.42,
+      -0.16,
+      -0.4,
       0.3
      ],
      "at": [
-      0.02,
-      0.45,
-      0.27
+      0.0,
+      0.42,
+      0.125
      ],
-     "fov": 36
+     "fov": 19.52
     },
     {
      "eye": [
-      -0.05,
-      -0.26,
-      0.25
+      -0.06,
+      -0.28,
+      0.24
      ],
      "at": [
-      0.02,
-      0.45,
-      0.23
+      0.0,
+      0.42,
+      0.125
      ],
-     "fov": 36
+     "fov": 19.52
     }
    ],
-   "ap": 4
+   "keys": 2,
+   "ap": 6
   },
   "again": {
    "path": [
     {
      "eye": [
-      0.6,
-      -0.66,
-      0.26
+      0.66,
+      -0.7,
+      0.24
      ],
      "at": [
       -0.02,
-      0.02,
-      0.12
+      0.03,
+      0.1
      ],
-     "fov": 40
+     "fov": 24.37
     },
     {
      "eye": [
-      0.05,
+      0.38,
       -0.92,
-      0.17
+      0.18
      ],
      "at": [
       0,
-      0.02,
-      0.13
+      0.03,
+      0.1
      ],
-     "fov": 40
+     "fov": 24.37
+    },
+    {
+     "eye": [
+      0.02,
+      -1.02,
+      0.15
+     ],
+     "at": [
+      0,
+      0.03,
+      0.11
+     ],
+     "fov": 24.37
     }
    ],
-   "ap": 4
+   "ap": 6
   },
   "drops": {
    "path": [
     {
      "eye": [
-      0.1,
-      0.22,
-      0.6
+      0.16,
+      0.18,
+      0.66
      ],
      "at": [
-      0.02,
+      0.03,
       0.55,
-      0.63
+      0.68
      ],
-     "fov": 36
+     "fov": 21.92
+    },
+    {
+     "eye": [
+      0.13,
+      0.2,
+      0.66
+     ],
+     "at": [
+      0.03,
+      0.55,
+      0.68
+     ],
+     "fov": 21.92
     }
    ],
-   "ap": 4
+   "keys": 2,
+   "ap": 5,
+   "wet_blur": 30
   },
   "hey": {
    "path": [
     {
      "eye": [
       0,
-      -0.78,
-      0.52
+      -0.62,
+      0.6
      ],
      "at": [
       0,
       0.55,
-      0.6
+      0.66
      ],
-     "fov": 40
+     "fov": 23.14
     },
     {
      "eye": [
       0,
-      -1.02,
-      0.5
+      -1.05,
+      0.46
      ],
      "at": [
       0,
       0.55,
-      0.56
+      0.58
      ],
-     "fov": 40
+     "fov": 24.37
     }
    ],
-   "ap": 4
+   "ap": 4,
+   "wet_blur": 12,
+   "sky": [
+    1.2,
+    0.8,
+    0.5
+   ]
   },
   "offer": {
    "path": [
     {
      "eye": [
-      -0.26,
-      -1.02,
+      -0.3,
+      -1.04,
+      0.19
+     ],
+     "at": [
+      0,
+      0.04,
+      0.17
+     ],
+     "fov": 23.14
+    },
+    {
+     "eye": [
+      -0.22,
+      -1.07,
       0.2
      ],
      "at": [
       0,
-      0.02,
-      0.22
+      0.04,
+      0.17
      ],
-     "fov": 40
+     "fov": 23.14
     }
    ],
-   "ap": 4
+   "keys": 2,
+   "ap": 6,
+   "sky": [
+    1.2,
+    0.8,
+    0.5
+   ],
+   "mirror": 0.6
   },
   "pay": {
    "path": [
     {
      "eye": [
-      0.42,
-      -1.05,
-      0.4
+      0.44,
+      -1.02,
+      0.36
      ],
      "at": [
       0,
-      0.03,
-      0.22
+      0.05,
+      0.145
      ],
-     "fov": 40
+     "fov": 23.14
+    },
+    {
+     "eye": [
+      0.34,
+      -1.1,
+      0.33
+     ],
+     "at": [
+      0,
+      0.05,
+      0.145
+     ],
+     "fov": 23.14
     }
    ],
-   "ap": 4
+   "keys": 2,
+   "ap": 6,
+   "sky": [
+    1.2,
+    0.8,
+    0.5
+   ],
+   "mirror": 0.6
   }
  },
  "shots": [
   {
    "view": "hook",
-   "from": 0
+   "from": 0,
+   "focus": "noreply"
   },
   {
    "view": "send",
-   "from": 1.7
+   "from": 1.62,
+   "focus": "send"
   },
   {
    "view": "dark",
-   "from": 2.9
+   "from": {
+    "word": 10,
+    "plus": -0.72
+   },
+   "focus": "send",
+   "move": {
+    "in": 0.1
+   }
   },
   {
    "view": "top",
-   "from": 4.62
+   "from": 4.5,
+   "focus": "words"
   },
   {
    "view": "snap",
-   "from": 6.42
+   "from": 6.42,
+   "focus": "address",
+   "secs": [
+    0,
+    1.35
+   ]
   },
   {
    "view": "outside",
-   "from": 8.62
+   "from": 8.6,
+   "focus": "domain",
+   "move": {
+    "in": 0.12,
+    "x": -0.06
+   }
   },
   {
    "view": "bed",
-   "from": 11.55
+   "from": 11.52,
+   "focus": "rest",
+   "move": {
+    "in": 0.06
+   }
   },
   {
    "view": "sill",
-   "from": 13.15
+   "from": 13.15,
+   "focus": "warm"
   },
   {
    "view": "again",
-   "from": 16.65
+   "from": 16.65,
+   "focus": "words2"
   },
   {
    "view": "drops",
-   "from": 19.6
+   "from": 19.62,
+   "focus": [
+    0.03,
+    0.55,
+    0.68
+   ]
   },
   {
    "view": "hey",
-   "from": 20.62
+   "from": 20.62,
+   "focus": [
+    0,
+    0.55,
+    0.62
+   ],
+   "ease": "inout",
+   "secs": [
+    0.3,
+    2.1
+   ]
   },
   {
    "view": "offer",
-   "from": 22.75
+   "from": 22.77,
+   "focus": "free"
   },
   {
    "view": "pay",
-   "from": 25.55
+   "from": 25.55,
+   "focus": "pay"
   }
- ]
+ ],
+ "phone": [
+  {
+   "at": -5,
+   "kind": "text",
+   "from": "me",
+   "text": "Sent the whole list."
+  },
+  {
+   "at": -4,
+   "kind": "text",
+   "from": "me",
+   "text": "Nobody answers"
+  },
+  {
+   "at": -1,
+   "kind": "voice",
+   "span": [
+    0.25,
+    4.2
+   ],
+   "from": "them"
+  },
+  {
+   "at": {
+    "word": 10,
+    "plus": 0.1
+   },
+   "kind": "off"
+  },
+  {
+   "at": 4.6,
+   "kind": "on"
+  },
+  {
+   "at": 4.6,
+   "kind": "voice",
+   "span": [
+    4.6,
+    11.9
+   ],
+   "from": "them"
+  },
+  {
+   "at": 16.6,
+   "kind": "voice",
+   "span": [
+    12,
+    19.3
+   ],
+   "from": "them"
+  },
+  {
+   "at": {
+    "word": 54
+   },
+   "kind": "note",
+   "title": "New reply",
+   "text": "Hey, this is great timing.",
+   "color": "green"
+  }
+ ],
+ "hits": [
+  {
+   "at": {
+    "word": 10,
+    "plus": 0.05
+   },
+   "kick": 0.3
+  }
+ ],
+ "sound": {
+  "place": "rain",
+  "until": {
+   "word": 52
+  },
+  "chimes": [
+   {
+    "at": {
+     "word": 54,
+     "plus": -0.1
+    },
+    "secs": 0.45
+   }
+  ]
+ }
 }

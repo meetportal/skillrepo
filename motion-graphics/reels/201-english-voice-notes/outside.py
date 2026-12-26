@@ -12,13 +12,13 @@ def paint(out):
     glow = np.exp(-((xx - 1650) / 700) ** 2 - ((v - .62) / .16) ** 2)[..., None]
     night += glow * [.10, .055, .035]
     a = np.clip(v / .62, 0, 1)[..., None] ** 1.6
-    dawn = (1 - a) * np.array([.17, .30, .55]) + a * np.array([1.5, .80, .42])
-    dawn += np.exp(-((xx - 1330) / 520) ** 2 - ((v - .60) / .13) ** 2)[..., None] * [2.6, 1.35, .5]
+    dawn = (1 - a) * np.array([.10, .19, .46]) + a * np.array([1.55, .58, .22])
+    dawn += np.exp(-((xx - 1330) / 520) ** 2 - ((v - .60) / .13) ** 2)[..., None] * [2.6, 1.05, .28]
     d = np.hypot(xx - 1330, (yy - .57 * H))
-    dawn += (1 / (1 + np.exp((d - 62) / 5)))[..., None] * np.array([34., 22., 11.])
+    dawn += (1 / (1 + np.exp(np.clip((d - 62) / 5, -50, 50))))[..., None] * np.array([34., 22., 11.])
     clouds = cv2.resize(rng.random((18, 9)).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC)
     clouds = np.clip(cv2.GaussianBlur(clouds, (0, 0), 30) * 2.2 - 1.0, 0, 1)[..., None] * np.clip(1.4 - v * 2.2, 0, 1)[..., None]
-    dawn = dawn * (1 - .5 * clouds) + clouds * [1.1, .52, .42]
+    dawn = dawn * (1 - .35 * clouds) + clouds * [.62, .20, .17]
     lights = np.zeros((H, W, 3), np.float32)
     cols = np.array([[1., .55, .18], [1., .66, .30], [1., .42, .12], [.55, .75, 1.], [1., .80, .55]])
     for layer in range(7):                                   # far to near
@@ -33,7 +33,7 @@ def paint(out):
             if rng.random() < .3: body = np.array([[x, H], [x, y0], [x + w, y0], [x + w, H]], np.int32)
             shade = rng.uniform(.8, 1.2)
             n = np.array([.020, .026, .045]) * (1.25 - k) * shade + (1 - k) * np.array([.030, .024, .030])
-            m = np.array([.10, .085, .10]) * shade * (1.1 - .75 * k) + (1 - k) ** 1.5 * np.array([.95, .52, .33])
+            m = np.array([.10, .085, .10]) * shade * (1.1 - .75 * k) + (1 - k) ** 1.5 * np.array([.80, .30, .17])
             cv2.fillPoly(night, [body], n.tolist()); cv2.fillPoly(dawn, [body], m.tolist()); cv2.fillPoly(lights, [body], (0, 0, 0))
             if rng.random() < .6:
                 cx = x + w * rng.uniform(.2, .7); cw = 9 + 10 * k

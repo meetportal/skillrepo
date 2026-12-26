@@ -123,13 +123,22 @@ def main():
         M.put("place", 0, bub * curve(T, L["stove"] * (0.35 + 0.9 * np.isin(views, so.get("flame_views", ["simple", "warm"]))), N), -44, 0.3)
     elif place == "rain":
         a = band(noise(N, rng, 0.9), 300, 9000)
-        g = curve(T, 0.7 + 0.3 * near, N)
+        dry = vc.when(spec, so["until"]) if "until" in so else 1e9     # the rain stops here
+        g = curve(T, (0.7 + 0.3 * near) * np.clip(1 - (T - dry) / 0.7, 0.05, 1), N)
         M.put("place", 0, a * g, -46, -0.3)
         M.put("place", 0, np.roll(a, 9001) * g, -46, 0.3)
         t = 0.0
         while t < spec["duration"]:
             M.put("place", t, glass(rng, rng.uniform(700, 1900), 0.06, 0.4), rng.uniform(-58, -46), rng.uniform(-0.8, 0.8))
-            t += rng.exponential(0.06)
+            t += rng.exponential(0.06 if t < dry else 0.8)
+        t = dry + 1.6
+        while t < spec["duration"] - 0.5:                    # a few birds far away once it is dry
+            f0 = rng.uniform(2600, 3900)
+            for i in range(rng.integers(2, 5)):
+                q = np.arange(int(0.09 * SR)) / SR
+                y = np.sin(2 * np.pi * (f0 * q + rng.uniform(-9000, 9000) * q * q)) * np.sin(np.pi * q / 0.09) ** 2
+                M.put("place", t + 0.13 * i, y, -47, rng.uniform(-0.7, 0.7))
+            t += rng.uniform(0.7, 1.5)
     else:
         M.put("place", 0, signal.sosfilt(signal.butter(2, 500, fs=SR, output="sos"), noise(N, rng, 1.4)), -50)
 
@@ -166,6 +175,10 @@ def main():
             M.put("events", t, y, -31, b["x"] - 0.5, f"bite of {s['name']}")
             for _ in range(5):
                 M.put("events", t + rng.uniform(0, 0.09), glass(rng, rng.uniform(1500, 4200), 0.22, 1.2), rng.uniform(-37, -31), b["x"] - 0.5)
+    for c in so.get("chimes", []):                           # a word made by the film's own layer rings like the others
+        t0, n = vc.when(spec, c["at"]), c.get("n", 12)
+        for i in range(n):
+            M.put("tubes", t0 + c.get("secs", 0.4) * i / n, glass(rng, c.get("base", 1180) * 2 ** (scale[min(i, 10)] / 12), 0.6, 0.6), -36 + 5 * i / n, (-1) ** i * 0.5 * i / n, "chime" if i == 0 else None)
     seen = set()
     fell = 0
     for t, what, size, xx in sorted(ev):
@@ -234,7 +247,7 @@ def main():
     for k, b in M.b.items():
         g = 1 - (1 - duck[k]) * talk
         mid = band(b.T, 700, 4200, 1).T
-        bed += (b - 0.45 * talk[:, None] * mid) * g[:, None] * db(so.get(k, 0))
+        bed += (b - 0.45 * talk[:, None] * mid) * g[:, None] * db(so.get("gain", {}).get(k, 0))
     # a small room for the effects
     ir = np.stack([noise(int(0.35 * SR), rng), noise(int(0.35 * SR), rng)], -1) * np.exp(-np.arange(int(0.35 * SR)) / SR * 16)[:, None]
     wet = np.stack([signal.fftconvolve(signal.sosfilt(signal.butter(1, 3800, fs=SR, output="sos"), bed[:, i]), ir[:, i])[:N] for i in range(2)], -1)
