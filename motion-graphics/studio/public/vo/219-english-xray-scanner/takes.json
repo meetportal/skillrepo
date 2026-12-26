@@ -1,0 +1,146 @@
+[
+ {
+  "line": 0,
+  "source": "102-english-time-freeze",
+  "from_": 1.29,
+  "to": 3.36,
+  "start": 0.0,
+  "text": "This email is about to hit spam."
+ },
+ {
+  "line": 1,
+  "source": "102-english-time-freeze",
+  "from_": 3.76,
+  "to": 4.82,
+  "start": 2.33,
+  "text": "It doesn't know yet."
+ },
+ {
+  "line": 2,
+  "source": "102-english-time-freeze",
+  "from_": 7.42,
+  "to": 8.36,
+  "start": 3.69,
+  "text": "Nice subject."
+ },
+ {
+  "line": 3,
+  "source": "102-english-time-freeze",
+  "from_": 11.42,
+  "to": 12.53,
+  "start": 4.99,
+  "text": "Now look behind it."
+ },
+ {
+  "line": 4,
+  "source": "102-english-time-freeze",
+  "from_": 13.07,
+  "to": 13.96,
+  "start": 6.4,
+  "text": "Invoices."
+ },
+ {
+  "line": 5,
+  "source": "102-english-time-freeze",
+  "from_": 15.33,
+  "to": 16.52,
+  "start": 7.53,
+  "text": "Support replies."
+ },
+ {
+  "line": 6,
+  "source": "102-english-time-freeze",
+  "from_": 17.02,
+  "to": 17.99,
+  "start": 9.08,
+  "text": "All following"
+ },
+ {
+  "line": 7,
+  "source": "102-english-time-freeze",
+  "from_": 18.25,
+  "to": 20.14,
+  "start": 10.19,
+  "text": "from the same domain."
+ },
+ {
+  "line": 8,
+  "source": "102-english-time-freeze",
+  "from_": 20.61,
+  "to": 22.23,
+  "start": 12.36,
+  "text": "That's what's about to get hurt."
+ },
+ {
+  "line": 9,
+  "source": "102-english-time-freeze",
+  "from_": 22.82,
+  "to": 24.14,
+  "start": 14.38,
+  "text": "So let's go back a little."
+ },
+ {
+  "line": 10,
+  "source": "102-english-time-freeze",
+  "from_": 24.77,
+  "to": 26.54,
+  "start": 16.04,
+  "text": "Give this one its own domain."
+ },
+ {
+  "line": 11,
+  "source": "102-english-time-freeze",
+  "from_": 26.95,
+  "to": 27.7,
+  "start": 17.97,
+  "text": "Warm it up."
+ },
+ {
+  "line": 12,
+  "source": "102-english-time-freeze",
+  "from_": 27.97,
+  "to": 29.18,
+  "start": 18.98,
+  "text": "Let it leave on its own."
+ },
+ {
+  "line": 13,
+  "source": "102-english-time-freeze",
+  "from_": 31.97,
+  "to": 32.77,
+  "start": 20.57,
+  "text": "Inbox."
+ },
+ {
+  "line": 14,
+  "source": "102-english-time-freeze",
+  "from_": 33.26,
+  "to": 34.03,
+  "start": 21.71,
+  "text": "And behind"
+ },
+ {
+  "line": 15,
+  "source": "102-english-time-freeze",
+  "from_": 34.45,
+  "to": 35.6,
+  "start": 22.7,
+  "text": "nothing to worry about."
+ },
+ {
+  "line": 16,
+  "source": "69-english-lock-screen",
+  "from_": 39.6,
+  "to": 42.24,
+  "start": 24.15,
+  "text": "Start free at mailinfra.co"
+ },
+ {
+  "line": 17,
+  "source": "69-english-lock-screen",
+  "from_": 42.46,
+  "to": 43.97,
+  "start": 26.91,
+  "text": "Only pay when it works."
+ }
+]
