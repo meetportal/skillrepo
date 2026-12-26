@@ -9,7 +9,7 @@ case $step in
     command -v ffmpeg >/dev/null || (apt-get update -qq; apt-get install -y -qq ffmpeg)
     apt-get install -y -qq libegl1 libgl1 libxkbcommon0 libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1 >/dev/null || true
     [ -x "$PY" ] || uv venv -q -p 3.13 "$(dirname "$(dirname "$PY")")"
-    uv pip install -q -p "$(dirname "$(dirname "$PY")")" bpy==5.3.1 numpy opencv-python-headless pillow scipy soundfile numba OpenEXR
+    uv pip install -q -p "$(dirname "$(dirname "$PY")")" bpy==5.3.1 numpy opencv-python-headless pillow scipy soundfile numba OpenEXR pocketsphinx
     A=/opt/assets; mkdir -p $A/ara/ara3d-data                         # people: plain CC0 data files, nothing in the package is run
     [ -f $A/ara/ara3d-data/package/assets/base.pack ] || (cd $A/ara/ara3d-data && npm pack ara3d-data@1.4.0 >/dev/null 2>&1 && tar xzf ./*.tgz)
     $PY tools/cast_setup.py tex:polar_fleece tex:scuba_suede tex:black_walnut_veneer_02 tex:white_maple_veneer tex:brown_leather tex:dirty_carpet ;;
