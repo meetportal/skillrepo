@@ -255,6 +255,13 @@ def act(A, t):
         q0 = m["free"] + 0.9 + 0.42 * k
         if q0 - 0.05 < t < q0 + 0.36:
             A.move("letter", lambda q: T(-0.30 + 0.15 * ((k * 3) % 5), 0.03, 2.66 - 4.4 * max(0, q - q0) ** 1.4 * 1.6) @ R("y", 25 * math.sin(k * 2.1) + 90 * (q - q0)) @ R("x", 78), off=(0.2 * k, 0, 0))
+    # and bury the rejected words in the tray
+    if t > m["free"] - 0.12 - 0.36:
+        r = np.random.default_rng(21)
+        for k in range(22):
+            q0 = (m["free"] + 1.45 + 0.42 * (k - 13)) if k >= 13 else -9; x, yy, z, a, b, c = -0.33 + 0.66 * ((k * 5) % 13) / 12 + r.uniform(-0.02, 0.02), r.uniform(-0.03, 0.10), 0.515 + 0.006 * k, r.uniform(-35, 35), r.uniform(42, 66), r.uniform(-14, 14)
+            if t > q0 - 0.2:
+                A.move("letter", lambda q: T(x, yy, z + 0.35 * max(0.0, (q0 - q) / 0.2) ** 0.7) @ R("y", c) @ R("z", a + 60 * max(0, q0 - q)) @ R("x", b), off=(0.13 * k, 0, 0))
     # letterboxes
     y = WALL
     for n, (x, z) in enumerate(S.data["cells"]):

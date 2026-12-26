@@ -111,7 +111,7 @@ class Film:
         for tk, amp in self.kicks:
             q = t - tk
             if 0 <= q < 0.5:
-                k = amp * np.exp(-11 * q) * np.linalg.norm(to - at) * 0.006; at = at + k * np.array([np.sin(47 * q), 0, np.cos(61 * q)]); to = to + k * np.array([-np.sin(53 * q), 0, np.sin(71 * q)])
+                k = amp * np.exp(-11 * q) * np.linalg.norm(to - at) * 0.006; at = at + k * np.array([np.sin(31 * q), 0, np.cos(37 * q)]); to = to + k * np.array([-np.sin(34 * q), 0, np.sin(39 * q)])
         return wc.cam_row(at, to, float(val("fov")), float(val("aperture")), focus, float(val("roll")), val("shift"))
 
     @property

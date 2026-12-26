@@ -79,8 +79,7 @@ def run_py(tool, *args):
     p = subprocess.run([sys.executable, f"tools/{tool}", *args], cwd=fc.ROOT, capture_output=True, text=True)
     if p.returncode:
         raise SystemExit(p.stderr[-1500:])
-    return "
-".join(x for x in p.stdout.splitlines() if "INFO" not in x and x.strip())
+    return "\n".join(x for x in p.stdout.splitlines() if "INFO" not in x and x.strip())
 
 
 if __name__ == "__main__":
