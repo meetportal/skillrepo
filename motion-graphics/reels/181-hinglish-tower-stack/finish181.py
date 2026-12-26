@@ -25,7 +25,7 @@ def grade(x, n):
     h, w = x.shape[:2]; lin = np.clip(x, 0, 1)**2.2; s = cv2.resize(lin, (w//4, h//4), interpolation=cv2.INTER_AREA); hi = np.clip(s-.45, 0, None)
     glow = cv2.resize(.6*cv2.GaussianBlur(hi, (0, 0), w*.004)+.4*cv2.GaussianBlur(hi, (0, 0), w*.014), (w, h)); lin = lin+glow*.16
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); d = ((xx/w-.5)/.75)**2+((yy/h-.46)/.72)**2; lin *= (1-.16*np.clip(d, 0, 1.3)**1.3)[..., None]; y = np.clip(lin, 0, 1.2)**(1/2.2)
-    r = np.random.default_rng(1000+n); nz = cv2.GaussianBlur(r.standard_normal((h, w), np.float32), (0, 0), .7)*1.9; l = np.clip(y.mean(-1), 0, 1); return np.clip(y+(nz*.0105*(.4+.6*np.sqrt(np.clip(4*l*(1-l), 0, 1))))[..., None], 0, 1)
+    r = np.random.default_rng(1000+n); nz = cv2.GaussianBlur(r.standard_normal((h, w), np.float32), (0, 0), .7)*1.9; l = np.clip(y.mean(-1), 0, 1); return np.clip(y+(nz*.0075*(.4+.6*np.sqrt(np.clip(4*l*(1-l), 0, 1))))[..., None], 0, 1)
 def one(n): return n, (grade(steady(n), n)*255+np.random.default_rng(n).random((1,), np.float32)*0+.5).astype(np.uint8)
 if A.stills:
     os.makedirs(A.stills, exist_ok=True)
