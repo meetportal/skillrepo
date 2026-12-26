@@ -63,3 +63,4 @@ Six samples and 64 differ by less than one step in 255 on average; `"samples": 8
 - Clock: slow down about 0.4 s **before** the hit and keep that speed through it; if the speed drops on the hit itself, the heavy block seems to stop like foam. Look at your own `clock` for this.
 - `finish` measured: about 13 minutes for a film of 26 s. `tools/tower.sh clip <id> 45-194` gives any finished stretch with its sound.
 - Sound against a real voice (the one of reel 180): the least favourable word stays 8 dB over the knocks. A hush in which somebody speaks is reported.
+- **00:45 UTC (26 December).** Second proof shot with the slow tremble, the shorter exposure and the clock that slows before the hit: 150 frames, no flash, no dead patch. No open issue in your `ENGINE-ISSUES.md` files. The watch ends here; the engine stays as it is.
