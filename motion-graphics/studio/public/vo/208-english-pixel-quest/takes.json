@@ -1,0 +1,146 @@
+[
+ {
+  "src": "127-english-fight-game",
+  "from": 0.0,
+  "to": 0.88,
+  "at": 0.12,
+  "line": 0,
+  "rms_db": -18.7,
+  "text": "Round one."
+ },
+ {
+  "src": "127-english-fight-game",
+  "from": 1.32,
+  "to": 3.56,
+  "at": 1.22,
+  "line": 1,
+  "rms_db": -20.3,
+  "text": "Your domain versus the spam filter."
+ },
+ {
+  "src": "127-english-fight-game",
+  "from": 4.12,
+  "to": 5.9,
+  "at": 3.68,
+  "text": "You open with the big move.",
+  "line": 2,
+  "rms_db": -19.4
+ },
+ {
+  "src": "127-english-fight-game",
+  "from": 6.32,
+  "to": 7.4,
+  "at": 5.62,
+  "line": 3,
+  "rms_db": -20.2,
+  "text": "The whole list."
+ },
+ {
+  "src": "127-english-fight-game",
+  "from": 7.73,
+  "to": 8.84,
+  "at": 6.88,
+  "text": "In one day.",
+  "line": 4,
+  "rms_db": -18.5
+ },
+ {
+  "src": "127-english-fight-game",
+  "from": 9.44,
+  "to": 10.06,
+  "at": 8.3,
+  "line": 5,
+  "rms_db": -18.1,
+  "text": "Blocked."
+ },
+ {
+  "src": "127-english-fight-game",
+  "from": 16.3,
+  "to": 18.46,
+  "at": 9.45,
+  "line": 6,
+  "rms_db": -19.8,
+  "text": "Counter. Straight into spam."
+ },
+ {
+  "src": "127-english-fight-game",
+  "from": 19.15,
+  "to": 21.1,
+  "at": 12.1,
+  "line": 7,
+  "rms_db": -19.2,
+  "text": "And your invoices went down with it."
+ },
+ {
+  "src": "127-english-fight-game",
+  "from": 21.89,
+  "to": 22.8,
+  "at": 14.62,
+  "line": 8,
+  "rms_db": -17.8,
+  "text": "Round two."
+ },
+ {
+  "src": "150-english-escape-room",
+  "from": 18.45,
+  "to": 20.75,
+  "at": 15.8,
+  "line": 9,
+  "rms_db": -20.5,
+  "text": "Separate domains for cold email."
+ },
+ {
+  "src": "127-english-fight-game",
+  "from": 28.78,
+  "to": 29.84,
+  "at": 18.28,
+  "line": 10,
+  "rms_db": -19.2,
+  "text": "Small moves."
+ },
+ {
+  "src": "127-english-fight-game",
+  "from": 30.17,
+  "to": 30.96,
+  "at": 19.55,
+  "line": 11,
+  "rms_db": -19.9,
+  "text": "Every day."
+ },
+ {
+  "src": "127-english-fight-game",
+  "from": 32.81,
+  "to": 34.62,
+  "at": 20.75,
+  "line": 12,
+  "rms_db": -20.2,
+  "text": "The filter doesn't even block."
+ },
+ {
+  "src": "127-english-fight-game",
+  "from": 35.31,
+  "to": 36.12,
+  "at": 23.02,
+  "line": 13,
+  "rms_db": -18.7,
+  "text": "A reply."
+ },
+ {
+  "src": "127-english-fight-game",
+  "from": 40.92,
+  "to": 43.46,
+  "at": 24.36,
+  "line": 14,
+  "rms_db": -20.0,
+  "text": "Start free at mailinfra.co"
+ },
+ {
+  "src": "71-english-gps-reroute",
+  "from": 38.68,
+  "to": 40.4,
+  "at": 26.96,
+  "line": 15,
+  "rms_db": -19.4,
+  "text": "Only pay when it works."
+ }
+]
