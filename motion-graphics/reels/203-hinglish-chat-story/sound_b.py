@@ -113,7 +113,7 @@ for t0, d, *_ in B.GOLD_HOPS:
 put(B.GOLD_HOPS[1][0] + .30, thud(120, .2, .6), -20, .2)                                   # it meets the book
 # messages
 put(.03, thud(95, .3, .5), -17)
-put(w(8), thud(70, .4, .4), -15)
+put(w(8), thud(70, .4, .4), -22)
 for a, b in ((9, 10), (11, 12)):
     put(w(a) - .02, thud(58, .5, .5), -11)
     put(w(b) - .02, thud(74, .4, .6), -13)
@@ -136,7 +136,7 @@ put(B.T_LAND, norm(filt(rng.standard_normal(int(.2 * SR)), "lowpass", 900) * np.
 put(B.T_LAND + .20, thud(80, .25, .7), -16, .1)
 put(B.T_LAND + .31, thud(100, .2, .7), -23, .15)
 x = tt(.34)
-put(B.T_LAND + .80, np.sin(2 * np.pi * (620 * x - 640 * x * x)) * np.exp(-x * 9), -27)
+put(B.T_LAND + .70, np.sin(2 * np.pi * (620 * x - 640 * x * x)) * np.exp(-x * 9), -27)
 # sun comes in
 put(S["row"] - .95, air(1.1, 260, 1700, .85), -29)
 # office: screens wake, letters land as four rising bars
@@ -148,10 +148,10 @@ put(w(28) - .04, thud(88, .3, .5), -18)
 put(w(29) - .04, thud(78, .3, .5), -18)
 put(w(31) - .10, air(.22, 500, 1600, .6), -25)
 put(w(31) + .06, thud(100, .3, .5), -18)
-for k, at in enumerate((w(31) + .16, w(32))):
+for k, at in enumerate((w(31) + .12, w(31) + .36)):
     put(at, tap(1900 + 260 * k, .05), -23, .2)
-put(w(33) + .02, note(587, .8), -20)
-put(w(33) + .12, note(784, 1.0), -19)
+put(w(32) - .02, note(587, .8), -24)
+put(w(32) + .10, note(784, 1.0), -24)
 
 
 # morning: two birds far outside the window
@@ -187,9 +187,9 @@ for k, i in enumerate((46, 48, 49)):
     put(w(i) - .04, thud((98, 90, 80)[k], .3, .5), -17)
 put(w(50) - .08, thud(96, .3, .5), -17)
 put(w(52) - .08, thud(90, .3, .5), -17)
-put(w(54) - .04, thud(66, .5, .4), -12)
+put(w(54) - .04, thud(66, .5, .4), -18)
 for k, f in enumerate((392, 494, 587, 784)):
-    put(w(54) - .02 + k * .09, note(f, 1.3), -20 - k * .6, -.3 + .2 * k)
+    put(w(54) - .02 + k * .09, note(f, 1.3), -25 - k * .6, -.3 + .2 * k)
 for i in range(4):                                                                           # replies keep arriving behind
     for j in range(4):
         at = S["end"] + .25 + j * .72 + i * .21

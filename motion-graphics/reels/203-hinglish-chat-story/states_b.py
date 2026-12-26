@@ -83,7 +83,7 @@ def table():
 
 def states(room, views=()):
     if views and views[0] == "+rest":
-        return [s[:5] for s in table()[1] if s[5] == room and ("_" not in s[0] or s[0] in ("row_0359", "row_0398", "row_0410", "row_0413") or s[0].startswith("fall") and int(s[0][5:] if s[0][5:].isdigit() else 0) % 6 == 0)]
+        return [s[:5] for s in table()[1] if s[5] == room and ("_" not in s[0] or s[0] in ("row_0359", "row_0398", "row_0410", "row_0413", "row_0422") or s[0].startswith("fall") and int(s[0][5:] if s[0][5:].isdigit() else 0) % 6 == 0)]
     return [s[:5] for s in table()[1] if s[5] == room and (not views or s[1] in views)]
 
 

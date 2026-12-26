@@ -52,9 +52,9 @@ vl.use_pass_z = vl.use_pass_normal = True
 vl.cycles.denoising_store_passes = True
 c = s.cycles
 c.samples, c.use_adaptive_sampling, c.adaptive_threshold, c.use_denoising = samples, True, .02, False
-c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.transparent_max_bounces = 7, 3, 3, 6, 8
+c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.transparent_max_bounces = 5, 2, 3, 5, 8
 c.sample_clamp_indirect, c.sample_clamp_direct, c.caustics_refractive, c.caustics_reflective, c.blur_glossy = 3, 40, False, False, .6
-c.seed = 7
+c.seed, c.use_light_tree = 7, False
 s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = W, H, 100
 s.render.image_settings.media_type = "MULTI_LAYER_IMAGE"
 s.render.image_settings.file_format = "OPEN_EXR_MULTILAYER"
@@ -109,7 +109,7 @@ def render(key, view, t, blur, box=None):
         for o in bpy.data.objects:
             if o.type == "LIGHT" or o.lightgroup in ("sky", "screen", "row") and not o.name.endswith("_glass"):
                 o.hide_render = j > 0 and o.lightgroup != "sun"
-    s.render.use_motion_blur, s.render.motion_blur_shutter = bool(blur), .5
+    s.render.use_motion_blur, s.render.motion_blur_shutter = bool(blur), .32
     s.frame_set(1)
     s.render.use_border = s.render.use_crop_to_border = box is not None
     if box is not None:
@@ -117,6 +117,7 @@ def render(key, view, t, blur, box=None):
         s.render.border_min_x, s.render.border_max_x, s.render.border_min_y, s.render.border_max_y = x0, x1, 1 - y1, 1 - y0
     tmp = out / f"_{key}.exr"
     s.render.filepath = str(tmp)
+    c.samples = int(samples * (2.6 if "_" not in key else 1.4 if view == "row" else 1))      # pictures that stay get more light
     bpy.ops.render.render(write_still=True)
     t1 = time.time()
     parts = {p.name(): p.channels for p in OpenEXR.File(str(tmp), separate_channels=True).parts}

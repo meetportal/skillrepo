@@ -51,7 +51,7 @@ def lamps(view, room, t):
             die = 0
         d = {"dawn": 1.15, "sky": .9, "fill": .9, "lamp": .95 * die, "screen": 40.0 if view == "fall" else 8.0}
         if view == "rug":                                                       # the sun finds the dead phone
-            u = ramp(t, (B.T_LAND + .85, 0), (B.SHOTS[7][1], 1))
+            u = ramp(t, (B.T_LAND + .72, 0), (B.SHOTS[7][1], 1))
             d.update(dawn=np.array([1.15 + 1.6 * u, 1.15 + .35 * u, 1.15 - .55 * u]), fill=np.array([.9 + .9 * u, .9 + .2 * u, .9 - .4 * u]))
         return d
     if room == "gold":
@@ -102,7 +102,7 @@ def round_mask(w, h):
 def draw_panel(img, cam, posef, t, ui, gain, W, H, moving):
     """adds the shining picture; returns nothing if the glass looks away"""
     at = np.array(cam["at"], float)
-    times = [t] if not moving else [t + (k / 9 - .5) * .5 / B.FPS for k in range(10)]
+    times = [t] if not moving else [t + (k / 9 - .5) * .32 / B.FPS for k in range(10)]
     k0 = W / W0
     src = None
     acc = None
@@ -225,7 +225,7 @@ def wobble(t, k):
 
 
 ENDS = [s[1] for s in B.SHOTS[1:]] + [B.DUR]
-PUSH = {"hook": .045, "sender": .06, "side": .03, "over": .03, "client": .07, "rug": .05, "main": -.04, "ticks": .05, "morning": .05, "again": .04, "call": .06, "brand": .05, "offer": .05, "end": .06, "row": 0, "fall": 0}
+PUSH = {"hook": .045, "sender": .06, "side": .03, "over": .03, "client": .07, "rug": .05, "main": -.04, "ticks": .05, "morning": .05, "again": .04, "call": .06, "brand": .05, "offer": .05, "end": .09, "row": 0, "fall": 0}
 THUD = [(B.w(9), 10), (B.w(10), 7), (B.w(11), 14), (B.w(12), 7), (B.w(14), 7), (B.T_LAND, 26), (B.w(36), 6), (B.w(37), 9), (B.w(43), 6)]
 
 

@@ -32,8 +32,8 @@ def lerp(a, b, u):
 # ---------------------------------------------------------------- the phone on the bedside table
 # (start, length, x, y, turn): one buzz drives it a step
 HOPS = [(-.1, .42, .150, -.100, -.13), (w(9), .34, .183, -.106, -.19), (w(10), .26, .197, -.110, -.23), (w(11), .36, .224, -.116, -.29), (w(14), .24, .2385, -.118, -.32)]
-START = (.112, -.096, -.08)
-T_TIP, T_AIR, T_LAND = w(18) - .02, w(20) - .14, w(22) + .02
+START = (.130, -.097, -.09)
+T_TIP, T_AIR, T_LAND = w(18) - .02, w(20) - .14, w(22, True) + .01
 FALL_X = .335                             # how far it flies out while falling
 FLOOR = -.62 + .010
 
@@ -133,23 +133,23 @@ def V(at, to, fov, stop, focus=None, roll=0):
 
 VIEWS = {
     "hook": V((.185, -.330, .205), (.136, -.092, .004), 40, 7),
-    "sender": V((.112, -.250, .150), (.160, -.106, 0), 47, 4),
+    "sender": V((.118, -.268, .092), (.155, -.098, 0), 50, 5.6),
     "side": V((.330, -.385, .195), (.180, -.085, .000), 42, 5.6),
-    "over": V((.335, -.225, .310), (.224, -.116, 0), 43, 4.5),
+    "over": V((.335, -.225, .310), (.224, -.116, 0), 42, 5, roll=38),
     "client": V((.175, -.280, .175), (.236, -.112, 0), 42, 4),
-    "fall": V((.670, -.500, -.545), (.330, -.150, -.180), 66, 8, (.46, -.27, -.35)),
-    "rug": V((.720, -.560, -.375), (.612, -.338, -.606), 41, 5),
+    "fall": V((.640, -.470, -.520), (.350, -.165, -.200), 60, 8, (.46, -.27, -.35)),
+    "rug": V((.720, -.560, -.375), (.612, -.338, -.606), 33, 5),
     "main": V((.440, -.350, .205), (.396, -.105, .000), 41, 4),
     "ticks": V((.350, -.285, .175), (.404, -.110, 0), 41, 4),
     "morning": V((.330, -.800, .300), (.150, .10, .045), 53, 5.6),
-    "again": V((.130, -.380, .225), (.080, -.080, .000), 43, 5.6),
+    "again": V((.095, -.385, .230), (.072, -.085, .000), 35, 5.6),
     "call": V((.045, -.265, .215), (.090, -.090, 0), 40, 4),
     "brand": V((-.015, -.525, .105), (-.068, -.240, .076), 36, 4),
     "offer": V((.125, -.455, .125), (-.064, -.245, .080), 37, 4),
-    "end": V((-.105, -.700, .180), (-.074, -.200, .092), 31, 5.6),
+    "end": V((-.105, -.700, .180), (-.074, -.200, .092), 30, 5.6),
 }
 ROW_A = V((-.400, -.300, .100), (-.280, -.030, .080), 40, 4.5)
-ROW_B = V((-.162, -1.060, .230), (-.162, -.010, .100), 41, 8)
+ROW_B = V((-.162, -1.000, .220), (-.162, -.010, .080), 40.5, 8)
 SHOTS = [  # view, start, room, note
     ("hook", 0, "dawn"), ("sender", w(6) - .08, "dawn"), ("side", w(9) - .10, "dawn"), ("over", w(11) - .10, "dawn"), ("client", w(13) - .14, "dawn"),
     ("fall", w(18) - .20, "dawn"), ("rug", T_LAND, "dawn"), ("row", w(23) - .30, "flat"), ("main", w(28) - .10, "flat"), ("ticks", w(30) - .06, "flat"),
@@ -207,6 +207,8 @@ def matrices(cam, W=1080, H=1920):
     x = np.cross(z, [0, 0, 1])
     x /= np.linalg.norm(x)
     y = np.cross(z, x)
+    r = math.radians(cam.get("roll", 0))
+    x, y = math.cos(r) * x + math.sin(r) * y, math.cos(r) * y - math.sin(r) * x
     f = H / 2 / math.tan(math.radians(cam["fov"]) / 2)
     return at, np.stack([x, y, z]), f
 
@@ -225,7 +227,51 @@ def coc(cam, d, H=1920):
     return F * F / cam["stop"] / (s - F) * np.abs(d - s) / d / .024 * H
 
 
+# words on the glass per view (left, top, right, bottom in panel pixels of 900 x 1966); the aim is moved until they sit in the safe band
+TEXT = {"hook": (128, 300, 796, 1600), "sender": (102, 330, 798, 1660), "over": (96, 372, 804, 1552), "client": (102, 546, 788, 1628), "rug": (66, 330, 834, 1702), "main": (60, 330, 840, 1600),
+        "ticks": (102, 270, 788, 1750), "again": (102, 390, 788, 1670), "call": (102, 372, 788, 1634), "brand": (94, 380, 788, 1400), "offer": (96, 366, 790, 1698), "end": (94, 290, 788, 1800),
+        "side": (96, 372, 804, 1552)}
+
+
+def text_box(view, cam):
+    room = next(s[2] for s in SHOTS if s[0] == view)
+    k = next(i for i, s in enumerate(SHOTS) if s[0] == view)
+    te = (SHOTS[k + 1][1] if k + 1 < len(SHOTS) else DUR) - .04
+    p = poses(room, te)
+    c, R = p.get("phone") or p["hero"]
+    x0, y0, x1, y1 = TEXT[view]
+    P = [c + R @ np.array([(u / 900 - .5) * .0706, (.5 - v / 1966) * .1542, PT / 2]) for u in (x0, x1) for v in (y0, y1)]
+    q = project(cam, P)[0]
+    return np.r_[q.min(0), q.max(0)]
+
+
+def _aim(view):
+    """keeps the place of the camera and turns it; steps back along its line if the words are too large"""
+    cam = VIEWS[view] = dict(VIEWS[view])
+    full = dict(cam, focus=cam["focus"] or tuple(FOCUS[view]))
+    for _ in range(40):
+        b = text_box(view, full)
+        sz = max((b[2] - b[0]) / 900, (b[3] - b[1]) / 985)
+        at, R, f = matrices(full)
+        if sz > 1:
+            to = np.array(full["to"], float)
+            full["at"] = tuple(to + (at - to) * min(1.05, sz ** .7))
+            continue
+        d = np.linalg.norm(np.array(full["to"]) - at)
+        dx, dy = (b[0] + b[2]) / 2 - 540, (b[1] + b[3]) / 2 - 785
+        if abs(dx) + abs(dy) < 2:
+            break
+        full["to"] = tuple(np.array(full["to"]) + (R[0] * dx + R[1] * dy) * d / f * .8)
+    cam["at"], cam["to"] = full["at"], full["to"]
+
+
+for _v in TEXT:
+    _aim(_v)
+
+
 if __name__ == "__main__":
     for k, s in enumerate(SHOTS):
         e = SHOTS[k + 1][1] if k + 1 < len(SHOTS) else DUR
         print(f"{s[0]:8s} {s[1]:6.2f} {e - s[1]:5.2f}s {100 * (e - s[1]) / DUR:4.1f}%")
+    for v in TEXT:
+        print(v, np.round(text_box(v, dict(VIEWS[v], focus=(0, 0, 0)))).astype(int), "at", np.round(VIEWS[v]["at"], 3), "to", np.round(VIEWS[v]["to"], 3))

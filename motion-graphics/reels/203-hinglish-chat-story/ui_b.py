@@ -197,14 +197,18 @@ def hook(t):
     T = THEME["night"]
     p = Pen(T["bg"], T["bg2"])
     header(p, T, "Team", "online")
-    p.rr(M, 300, 520, 128, 50, T["old"])
-    p.text("Campaign gaya?", M + 44, 384, 60, T["ink"])
-    bubble(p, 70, 500, W - 70 - M, 1190, T["me"], True)
-    words(p, [("COLD", None), ("CAMPAIGN", None), ("GAYA", None)], 128, 566, W - 70 - M - 116, 288, 42, T["meink"])
-    ticks(p, W - M - 70, 1640, -1 if t > .10 else 1, T["meink"], 1.2)
+    bubble(p, 70, 640, W - 70 - M, 1100, T["me"], True)
+    words(p, [("COLD", None), ("CAMPAIGN", None), ("GAYA", None)], 128, 694, W - 70 - M - 116, 272, 36, T["meink"])
+    ticks(p, W - M - 70, 1690, -1, T["meink"], 1.2)
+    p.c.restore()
+    k = 1 + .05 * max(0, math.sin(t * 21)) * math.exp(-3 * t)
+    p.scaled(k, W / 2, 420)
+    p.rr(24, 250, W - 48, 350, 60, "#E0301E")
+    p.big("MAIL WAPAS", 300, 300, W - 48 - 330, 112, "#FFF3EC")
+    p.big("AA GAYA", 300, 440, W - 48 - 330, 112, "#FFF3EC")
+    ticks(p, 164, 425, -1, "#FFFFFF", 3.0)
     p.c.restore()
     composer(p, T)
-    banner(p, t, .02, "Mail wapas aa gaya")
     return p.done()
 
 
@@ -213,10 +217,10 @@ def sender(t):
     p = Pen(T["bg"], T["bg2"])
     header(p, T, "Message info", "kahan se gaya", "#6B5A3A")
     r = up(t, w(8), .16)
-    p.rr(M, 300, W - 2 * M, 1480, 70, "#F5A33B")
+    p.rr(M, 300, W - 2 * M, 1480, 70, "#E8ECF5")
     if r:
         p.rr(M, 300, W - 2 * M, 1480, 70, "#E0301E", r)
-    ink = "#231203" if r < .5 else "#FFF3EC"
+    ink = "#131B2C" if r < .5 else "#FFF3EC"
     p.text("Bheja gaya", M + 56, 396, 60, ink, "text", .75)
     words(p, [("COMPANY", w(6)), ("DOMAIN", w(7)), ("SE", w(8))], M + 56, 450, W - 2 * M - 112, 372, 48, ink, t)
     p.c.restore() if False else None
@@ -293,8 +297,8 @@ def row(n, t):
             k = pop(t, a)
             if k:
                 y = 1560 - sum(330 * up(t, B.SHOTS[15][1] + .25 + q * .72 + i * .21, .2) for q in range(j + 1, 5))
-                bubble(p, M + 10, y, 640, 270, "#12915F", False, k)
-                p.big("REPLY", M + 70, y + 56, 500, 158, "#F3FFF6")
+                bubble(p, M + 10, y, 740, 270, "#12915F", False, k)
+                ticks(p, W / 2, y + 140, 2, "#F3FFF6", 3.4)
                 p.c.restore()
         return p.done()
     if t < at:
@@ -312,13 +316,13 @@ def row(n, t):
     p = Pen(c, c)
     k = 1 + .22 * (1 - up(t, at, .14))
     p.scaled(k, W / 2, H / 2)
-    p.big("ALAG"[i], 120, 330, W - 240, 1130, ink)
+    p.big("ALAG"[i], 110, 230, W - 220, 1110, ink)
     p.c.restore()
     k = pop(t, w(27) + i * .06)
     if k:
-        p.scaled(k, W / 2, 1680)
-        p.rr(110, 1580, W - 220, 210, 105, ink)
-        p.text("domain", W / 2, 1722, 130, c, "text", align=.5)
+        p.scaled(k, W / 2, 1610)
+        p.rr(70, 1440, W - 140, 350, 90, ink)
+        p.big("DOMAIN", 130, 1505, W - 260, 220, c)
         p.c.restore()
     return p.done()
 
@@ -328,7 +332,6 @@ def hero_main(t):
     p = Pen("#FFF9EC", "#F3E8D2")
     header(p, T, "Company", "aaram se", "#128A5E")
     words(p, [("MAIN", w(28) - .04), ("DOMAIN?", w(29) - .04)], M + 14, 330, W - 2 * M - 28, 600, 70, "#0C6B48", t, .11)
-    crack(p)
     return p.done()
 
 
@@ -336,23 +339,21 @@ def hero_ticks(t):
     T = THEME["day"]
     p = Pen(T["bg"], T["bg2"])
     header(p, T, "Client", "online", "#3F7A78")
-    a, r = w(31) - .10, w(33) + .02
+    words(p, [("SIRF", w(30) - .05)], M + 56, 270, W - 2 * M - 112, 300, 0, "#0C6B48", t, .10)
+    a, r = w(31) - .10, w(32) - .02
     k = pop(t, a, .2)
-    lift = 0
     if k:
-        bubble(p, 90, 300 - lift, W - 90 - M, 760, T["me"], True, k)
-        p.rr(136, 346, W - 90 - M - 92, 560, 34, "#FFFFFF")
-        p.big("INVOICE", 176, 392, W - 90 - M - 172, 250, "#0F3D2C")
-        for j, q in enumerate((.92, .7, .82)):
-            p.rr(176, 696 + j * 62, (W - 90 - M - 172) * q, 26, 13, "#B9D6C6")
-        ticks(p, W - M - 70, 982, 1 + (t > w(32)), "#E9FFF2", 1.7)
+        bubble(p, 90, 610, W - 90 - M, 560, T["me"], True, k)
+        p.rr(136, 652, W - 90 - M - 92, 390, 34, "#FFFFFF")
+        p.big("INVOICE", 176, 690, W - 90 - M - 172, 250, "#0F3D2C")
+        p.rr(176, 976, (W - 90 - M - 172) * .8, 26, 13, "#B9D6C6")
+        ticks(p, W - M - 80, 1106, 1 + (t > w(31) + .36), "#E9FFF2", 1.5)
         p.c.restore()
     k = pop(t, r, .2)
     if k:
-        bubble(p, M, 1130, W - 2 * M - 40, 640, T["them"], False, k)
-        words(p, [("MIL", None), ("GAYI!", None)], M + 56, 1186, W - 2 * M - 152, 240, 42, "#0C7A50")
+        bubble(p, M, 1230, W - 2 * M - 40, 590, T["them"], False, k)
+        words(p, [("MIL", None), ("GAYI!", None)], M + 56, 1280, W - 2 * M - 152, 224, 36, "#0C7A50")
         p.c.restore()
-    crack(p)
     return p.done()
 
 
@@ -368,7 +369,6 @@ def morning(t):
             bubble(p, M, y, W - 2 * M - 10, 690, "#12915F", False, k)
             p.big("REPLY", M + 56, y + 90, W - 2 * M - 122, 500, "#F3FFF6")
             p.c.restore()
-    crack(p)
     return p.done()
 
 
@@ -380,7 +380,6 @@ def call(t):
     words(p, [("KAB", w(38) - .04), ("CALL", w(39) - .04), ("KAREIN?", w(40) - .04)], M + 56, 372, W - 2 * M - 122, 386, 52, "#F3FFF6", t, .10)
     p.c.restore()
     composer(p, T)
-    crack(p)
     return p.done()
 
 
@@ -398,10 +397,9 @@ def brand(t):
         p.c.restore()
     k = pop(t, w(43) - .08)
     if k:
-        bubble(p, M, 800, W - 2 * M - 10, 900, ORANGE, False, k)
-        p.big("MAILINFRA", M + 48, 890, W - 2 * M - 106, 720, "#FFF9F0")
+        bubble(p, M, 800, W - 2 * M - 10, 640, ORANGE, False, k)
+        p.big("MAILINFRA", M + 48, 900, W - 2 * M - 106, 440, "#FFF9F0")
         p.c.restore()
-    crack(p)
     return p.done()
 
 
@@ -412,7 +410,6 @@ def offer(t):
     bubble(p, M, 300, W - 2 * M - 10, 1470, ORANGE, False, max(.01, pop(t, w(46) - .12, .18)))
     words(p, [("FREE MEIN", w(46) - .04), ("START", w(48) - .04), ("KARO", w(49) - .04)], M + 50, 366, W - 2 * M - 110, 408, 54, "#FFF9F0", t, .10)
     p.c.restore()
-    crack(p)
     return p.done()
 
 
@@ -433,7 +430,6 @@ def end(t):
         bubble(p, M, 1186, W - 2 * M - 10, 690, "#128A5E", False, k)
         words(p, [("JAB KAAM", None), ("KARE.", w(54) - .04)], M + 48, 1240, W - 2 * M - 106, 270, 42, "#F3FFF6", t, .1)
         p.c.restore()
-    crack(p)
     return p.done()
 
 
@@ -449,7 +445,7 @@ def draw(view, phone, t):
          "morning": morning, "again": morning, "call": call, "brand": brand, "offer": offer, "end": end}[view]
     lit = 1.0
     if view == "rug":                                                   # the panel gives up
-        d = B.T_LAND + .80
+        d = B.T_LAND + .70
         lit = 1.0 if t < d else max(0, 1 - (t - d) / .16) ** 2
     if view == "morning":
         lit = up(t, w(35) + .12, .2)
