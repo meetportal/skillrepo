@@ -15,14 +15,17 @@ def run(out):
         s.collection.objects.unlink(o); col.objects.link(o); b = o.rigid_body; b.type = kind; b.collision_shape = "BOX"; b.use_margin = True; b.collision_margin = .001
         for a, v in k.items(): setattr(b, a, v)
     walls = [((0, 0, -.25), (30, 30, .5)), ((0, 3.62, 3), (3.6, .3, 9)), ((-1.62, 1.5, 3), (.2, 4.4, 9)), ((1.62, 1.5, 3), (.2, 4.4, 9)), ((-3.25, .55, 3), (3.0, .5, 9)), ((3.2, 1.0, .35), (2.6, 1.8, .7))]
-    for c, d in walls: add(g.box(c, d, m), "PASSIVE", friction=.7, restitution=.05)
+    for c, d in walls: add(g.box(c, d, m), "PASSIVE", friction=.9, restitution=.05)
     v, f, uv = g.envelope_mesh(); me = g.mesh("e", v, f, m).data; bpy.data.objects.remove(bpy.data.objects["e"]); obs = []; R = random.Random(3)
     for k, (x, y, z, a, fl) in enumerate(stack()):
-        o = bpy.data.objects.new("e", me); s.collection.objects.link(o); add(o, "ACTIVE", mass=.12, friction=.35, restitution=.12, linear_damping=.12, angular_damping=.25); obs.append(o); o.rotation_mode = "XYZ"
+        o = bpy.data.objects.new("e", me); s.collection.objects.link(o); add(o, "ACTIVE", mass=.12, friction=.6, restitution=.08, linear_damping=.3, angular_damping=.35); obs.append(o); o.rotation_mode = "XYZ"
         # frame 1 to 3 driven: thrown down, the pile opens towards the camera
-        lay = z / 2; vx, vy, vz = x * (.6 + 1.2 * lay) + R.gauss(0, .3), -(.9 + 2.6 * lay) + R.gauss(0, .3), -7.5 + 3 * lay
+        lay = z / 2; vx, vy, vz = x * (.6 + 1.2 * lay) + R.gauss(0, .3), -(.5 + 1.2 * lay) + R.gauss(0, .3), -7.5 + 3 * lay
         rot = (fl, 0, a); b = o.rigid_body; b.kinematic = True; b.keyframe_insert("kinematic", frame=1); b.keyframe_insert("kinematic", frame=3); b.kinematic = False; b.keyframe_insert("kinematic", frame=4)
         for fr in (1, 4): t = (fr - 1) / 60; o.location = (x + vx * t, y + vy * t, z + .42 + vz * t); o.rotation_euler = (fl + R.gauss(0, .004) * (fr - 1), R.gauss(0, .004) * (fr - 1), a + R.gauss(0, .05) * (fr - 1)); o.keyframe_insert("location", frame=fr); o.keyframe_insert("rotation_euler", frame=fr)
+    for x, y, f0, top in ((-.85, .9, 4, 1.1), (.15, .7, 6, .7), (.9, 1.0, 5, 1.0), (-.35, 1.35, 9, .8), (.5, 1.3, 11, 1.1)):      # the floor gives back the blow: hidden pistons under the pile
+        o = g.cyl((0, 0, -.45), (0, 0, .45), .3, m, 14, r2=.12); add(o, "PASSIVE", friction=.3, restitution=.3); o.rigid_body.collision_shape = "CONVEX_HULL"; o.rigid_body.kinematic = True
+        for fr, z in ((1, -.6), (f0, -.6), (f0 + 17, top * .22 - .45), (f0 + 40, -.6)): o.location = (x, y, z); o.keyframe_insert("location", frame=fr)
     A = np.zeros((165, 270, 7), "f4")
     for fr in range(1, 166):
         s.frame_set(fr); dg = bpy.context.evaluated_depsgraph_get()

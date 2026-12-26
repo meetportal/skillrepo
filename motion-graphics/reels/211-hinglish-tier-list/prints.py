@@ -49,11 +49,11 @@ cx, cy = W / 2, 620; d.rounded_rectangle((cx - 430, cy - 290, cx + 430, cy + 290
 word(im, "MAILINFRA", (170, 1130, W - 170, 1960), (255, 246, 222), shade=((222, 74, 40), 34)); im.save(OUT / "board0.png")
 im = sunburst((250, 184, 46), (253, 196, 70), W / 2, Hh * .5); d = frame(im, (150, 30, 40))
 word(im, "FREE MEIN", (190, 190, W - 190, 860), (150, 24, 40), shade=((255, 236, 180), 20)); word(im, "START KARO", (190, 960, W - 190, 1630), (150, 24, 40), shade=((255, 236, 180), 20))
-d.rounded_rectangle((190, 1750, W - 190, 2140), 70, fill=(150, 24, 40)); word(im, "mailinfra.co", (330, 1800, W - 330, 2090), (255, 246, 222), stretch=False); im.save(OUT / "board1.png")
+d.rounded_rectangle((190, 1750, W - 190, 2140), 70, fill=(150, 24, 40)); word(im, "mailinfra.co", (420, 1806, W - 420, 2084), (255, 246, 222)); im.save(OUT / "board1.png")
 im = sunburst((12, 104, 78), (15, 118, 88), W / 2, Hh * .5); d = frame(im, (255, 214, 110))
-word(im, "FREE MEIN START KARO", (330, 150, W - 330, 400), (255, 214, 110), stretch=False)
+word(im, "FREE MEIN START KARO", (300, 170, W - 300, 400), (255, 214, 110))
 word(im, "PAISE TAB,", (190, 500, W - 190, 1090), (255, 248, 226), shade=((6, 58, 44), 22)); word(im, "JAB KAAM KARE", (190, 1190, W - 190, 1680), (255, 248, 226), shade=((6, 58, 44), 22))
-d.rounded_rectangle((190, 1790, W - 190, 2150), 70, fill=(255, 214, 110)); word(im, "mailinfra.co", (330, 1835, W - 330, 2105), (12, 70, 54), stretch=False); im.save(OUT / "board2.png")
+d.rounded_rectangle((190, 1790, W - 190, 2150), 70, fill=(255, 214, 110)); word(im, "mailinfra.co", (420, 1840, W - 420, 2100), (8, 44, 34)); im.save(OUT / "board2.png")
 # dial face, drawn from the angles the needle uses
 S = 2000; im = paper(S, S, (240, 226, 192), 4, 21); d = ImageDraw.Draw(im); c = S / 2, 1340
 for r, w in ((960, 26), (610, 10)): d.arc((c[0] - r, c[1] - r, c[0] + r, c[1] + r), 178, 362, fill=(30, 28, 32), width=w)

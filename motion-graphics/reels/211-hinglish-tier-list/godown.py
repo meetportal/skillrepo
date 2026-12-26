@@ -169,9 +169,15 @@ def building():
             for q in (0, 1): box((s * (6.4 + q * 2.4), .28, 1.6 + k * 2.9), (1.15, .12, 1.7), paint("shut" + str(s), (.06, .2, .2) if s < 0 else (.33, .12, .07), .5), .02); box((s * (6.4 + q * 2.4), .2, .68 + k * 2.9), (1.5, .3, .1), trim, .02)
     box((0, -8, -.35), (60, 17, .3), scan("street", "concrete_floor_worn_001", (.55, .5, .46), .22, .3, 1)); box((0, 1.7, -.16), (3.6, 4, .3), floor)
     haze = [paint(f"far{k}", c, .9) for k, c in enumerate(((.42, .33, .33), (.5, .4, .36), (.36, .32, .38), (.55, .46, .4)))]
+    dark = paint("farwin", (.24, .22, .29), .3); lit = paint("farlit", (1, .62, .25), .4, emit=2.5); V, Fc, Mi = [], [], []
     for k in range(70):
-        y = rnd.uniform(16, 95); x = rnd.uniform(-1, 1) * (12 + y * .55); h = rnd.uniform(8, 15) + y * .05; w = rnd.uniform(4, 9); m = rnd.choice(haze); box((x, y, h / 2 - 2), (w, 6, h), m); box((x + w * .2, y - 1, h - 1.4), (w * .3, 2, 1.8), m)
+        y = rnd.uniform(16, 95); x = rnd.uniform(-1, 1) * (12 + y * .55); h = rnd.uniform(8, 15) + y * .05; w = rnd.uniform(4, 9); m = rnd.choice(haze); box((x, y, h / 2 - 2), (w, 6, h), m); box((x, y, h - 1.9), (w + .5, 6.4, .25), m)
+        nx = int(w // 1.5)
+        for a in range(nx):
+            for b in range(5):
+                if rnd.random() < .82: X = x - w / 2 + (a + .5) * w / nx; Z = h - 3.6 - b * 2.1; i0 = len(V); V += [(X - .34, y - 3.03, Z - .55), (X + .34, y - 3.03, Z - .55), (X + .34, y - 3.03, Z + .55), (X - .34, y - 3.03, Z + .55)]; Fc.append((i0, i0 + 1, i0 + 2, i0 + 3)); Mi.append(int(rnd.random() < .22)); box((x + w * .2, y - 1, h - 1.4), (w * .3, 2, 1.8), m)
         if k % 2: cyl((x - w * .25, y - 1, h - 2), (x - w * .25, y - 1, h - .4), .8, haze[2], 14)
+    ob = mesh("farwindows", V, Fc, [dark, lit]); ob.data.polygons.foreach_set("material_index", Mi)
     # rooms: things that stand there, each floor its own trade
     def put(k, x, y, i, *a, **q): model(k, (x, y, i * H + .035), *a, **q)
     put("wooden_barrels_01", 3.4, 2.9, 0, 1.1, .4); put("metal_trash_can", 2.3, 1.2, 0, .8, .2); put("compost_bags", 4.0, 1.4, 0, .5, 1.); put("cement_bag", 2.5, 2.6, 0, .35, .3)
@@ -194,7 +200,7 @@ def building():
 def blank(key):
     m = MATS[key]; n, l = m.node_tree.nodes, m.node_tree.links; t = n["Image Texture"]; mx = n.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.inputs[0].default_value = 0; l.new(t.outputs[0], mx.inputs[6]); mx.inputs[7].default_value = (.012, .11, .12, 1); l.new(mx.outputs[2], n["Principled BSDF"].inputs["Base Color"]); O["blank:" + key] = mx.inputs[0]
 def hoarding():
-    steel = MATS["steel"]; W, Hh, N, z0, y = 7.2, 5.76, 24, 19.6, 3.4; p = W / N; r = p / math.sqrt(3) * .985; mats = [printed(f"board{k}", f"board{k}.png", .45) for k in range(3)] + [paint("slatend", (.1, .1, .1), .5)]
+    steel = MATS["steel"]; W, Hh, N, z0, y = 7.2, 5.76, 24, 19.6, 3.4; p = W / N; r = p / math.sqrt(3) * .985; mats = [printed(f"board{k}", f"board{k}.png", .85) for k in range(3)] + [paint("slatend", (.1, .1, .1), .5)]
     [blank(f"board{k}") for k in range(3)]
     for i in range(N):
         v = []; uv = []
@@ -258,7 +264,9 @@ def houses():
         for x in (-W / 2 + .03, W / 2 - .03): box((x, 0, .6), (.06, .74, 1.2), m, .01, e)
         box((0, .36, .6), (W, .05, 1.2), m, 0, e); box((0, -.36, .19), (W, .05, .38), m, .01, e); box((0, -.36, 1.08), (W, .05, .24), m, .01, e)
         box((0, -.42, .4), (W + .04, .2, .05), br, .012, e)      # counter
-        w = paint(f"window{i}", (1, .60, .24), .4, emit=2.2); box((0, .30, .67), (W - .12, .04, .54), w, 0, e)
+        w = paint(f"window{i}", (1, .60, .24), .4, emit=.9); box((0, .30, .67), (W - .12, .04, .54), w, 0, e)
+        v_, f_, uv_ = envelope_mesh()
+        for k in range(3): q_ = mesh("post", v_, f_, printed(f"env{k}", f"env{k}.png", .8), (-.24 + .23 * k, .12 - .05 * k, .55), uv=uv_, parent=e); q_.rotation_euler = (1.25, 0, (-.12, .1, -.05)[k]); q_.scale = (.52,) * 3
         for k in range(8):      # awning
             x = -.47 + k * .1343; mesh("aw", [(x, -.38, 1.13), (x + .1343, -.38, 1.13), (x + .1343, -.72, .93), (x, -.72, .93), (x + .1343, -.73, .84), (x + .067, -.735, .80), (x, -.73, .84)], [(0, 3, 2, 1), (3, 6, 5, 4, 2)], cream if k % 2 else paint(f"aw{i}", c, .6), parent=e)
         v = [(-.56, -.5, 1.16), (.56, -.5, 1.16), (.56, .5, 1.16), (-.56, .5, 1.16), (-.56, 0, 1.62), (.56, 0, 1.62)]; mesh("roof", v, [(0, 1, 5, 4), (2, 3, 4, 5), (0, 4, 3), (1, 2, 5), (0, 3, 2, 1)], tin, parent=e)
@@ -274,12 +282,12 @@ def dial():
     for a, b in (((-1.12, 0, -.76), (1.12, 0, -.76)), ((-1.12, 0, .76), (1.12, 0, .76)), ((-1.12, 0, -.76), (-1.12, 0, .76)), ((1.12, 0, -.76), (1.12, 0, .76))): cyl(e + Vector(a) + Vector((0, -.03, 0)), e + Vector(b) + Vector((0, -.03, 0)), .055, br, 16)
     # texture row 1340 of 2000 -> height
     pz = -.72 + (((1 - 1340 / 2000) - .1) / (2 / 3)) * 1.44; nd = empty("needle", e + Vector((0, -.09, pz))); red = paint("needle", (.75, .03, .03), .25, coat=.8)
-    mesh("n", [(-.18, 0, -.05), (-.18, 0, .05), (.62, 0, .035), (.62, 0, .09), (.86, 0, 0), (.62, 0, -.09), (.62, 0, -.035)] + [(-.18, .03, -.05), (-.18, .03, .05), (.62, .03, .035), (.62, .03, .09), (.86, .03, 0), (.62, .03, -.09), (.62, .03, -.035)], [(0, 1, 2, 3, 4, 5, 6)[::-1]] + [(k, (k + 1) % 7, (k + 1) % 7 + 7, k + 7) for k in range(7)], red, parent=nd)
+    mesh("n", [(-.18, 0, -.05), (-.18, 0, .05), (.48, 0, .035), (.48, 0, .09), (.68, 0, 0), (.48, 0, -.09), (.48, 0, -.035)] + [(-.18, .03, -.05), (-.18, .03, .05), (.48, .03, .035), (.48, .03, .09), (.68, .03, 0), (.48, .03, -.09), (.48, .03, -.035)], [(0, 1, 2, 3, 4, 5, 6)[::-1]] + [(k, (k + 1) % 7, (k + 1) % 7 + 7, k + 7) for k in range(7)], red, parent=nd)
     cyl((0, -.05, 0), (0, .08, 0), .1, br, 32, nd); O["dialcentre"] = e
     lamp("dial", "AREA", e + Vector((-1.6, -2.2, 2.2)), 150, (1, .8, .55), .5, aim=e); lamp("dialred", "AREA", e + Vector((1.8, -1.6, -1.4)), 120, (1, .05, .02), .6, aim=e)
 def fray():
     """the rope from very near: seven strands, each lets go on its own"""
-    e = Vector((80, 0, 18)); m = scan("obj strand", "brown_planks_05", (.62, .5, .36), 9, .3, 1.5, bump=1.); R = random.Random(2)
+    e = Vector((80, 0, 18)); m = scan("obj strand", "brown_planks_05", (.62, .5, .36), 9, .3, 1.5, bump=.35); R = random.Random(2)
     for s in range(7):
         for half in (-1, 1):
             pts = []; curl = []; a0 = s * 2 * math.pi / 6; rad = .062 if s < 6 else 0; dx, dy = R.uniform(-1, 1), R.uniform(-1, .3); q = math.hypot(dx, dy) or 1; dx /= q; dy /= q; L = R.uniform(.35, .75)
@@ -295,7 +303,7 @@ def fray():
                 me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); O[f"strand{s}{half}{g_}"] = mo
 def signs():
     """words painted on the walls"""
-    m = paint("spamword", (1., .045, .02), .5, emit=.35, chip=.2); o = text("SPAM", 3.05, 1.5, m, (0, 3.5, 4.35), "fat", .02); O["spam"] = o
+    m = paint("spamword", (1., .045, .02), .5, emit=.35, chip=.2); o = text("SPAM", 3.05, 1.5, m, (0, 3.5, 4.85), "fat", .02); O["spam"] = o
 def build():
     s = bpy.context.scene
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)

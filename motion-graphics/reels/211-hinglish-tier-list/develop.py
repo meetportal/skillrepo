@@ -69,7 +69,8 @@ class Projector:
         if (n, f) in s.cache: return s.cache[n, f]
         im = exr(s.kd / f"{n}_{f:04d}.exr")[::-1].astype("f4"); im = np.minimum(im, 40); h, w = im.shape[:2]; c = s.c; ct = c.texture((w, h), 3, im.astype("f2").tobytes(), dtype="f2", alignment=1); dt = c.texture((w, h), 1, dtype="f4"); dt.filter = (c.NEAREST, c.NEAREST); fb = c.framebuffer([dt], c.depth_renderbuffer((w, h)))
         M, V, lens, *_ = s.pose(n, f / 30); lens /= film.OVER; fb.use(); c.disable(c.BLEND); fb.clear(1e4); s.draw(s.vd, s.pd, M, V, lens, (w, h), [(M, V)] * 4)
-        if len(s.cache) > 6: old = min(s.cache, key=lambda q: abs(q[1] - f) * -1); [x.release() for x in s.cache.pop(old)[2:]]
+        spare = [q for q in s.cache if q not in s.need]
+        if len(s.cache) > 6 and spare: old = max(spare, key=lambda q: abs(q[1] - f)); [x.release() for x in s.cache.pop(old)[2:]]
         s.cache[n, f] = (M, V, ct, dt, fb); s.klens = getattr(s, "klens", {}); s.klens[n, f] = (lens / 18, lens / 18 * w / h); return s.cache[n, f]
     def frame(s, f, N, shutter=.5):
         n = next(k for k, (a, b) in film.SHOT.items() if a <= f < b)
@@ -77,7 +78,7 @@ class Projector:
             im = exr(s.kd / f"{n}_{f:04d}.exr").astype("f4"); return cv2.resize(im, (s.W, s.H), interpolation=cv2.INTER_AREA) if im.shape[0] != s.H else im
         ks = [k for k in film.keys(n) if (s.kd / f"{n}_{k:04d}.exr").exists()]; order = sorted(ks, key=lambda k: abs(k - f)); a = max([k for k in ks if k <= f] or [ks[0]]); b = min([k for k in ks if k > f] or [a]); rest = [k for k in order if k not in (a, b)][:2]; use = [a, b if b != a else (rest or [a])[0]] + (rest + [a, a])[:2]
         x = (f - a) / (b - a) if b != a else 0; x = x * x * (3 - 2 * x); w = [1 - x, x if b != a else 0, 1, 1]; w = [max(q, 1e-3) if i < 2 else q for i, q in enumerate(w)]
-        kk = [s.key(n, k) for k in use]; p, c = s.p, s.c; p["pk"].value = [s.klens[n, k] for k in use]; p["w"].value = w
+        s.need = {(n, k) for k in use}; kk = [s.key(n, k) for k in use]; p, c = s.p, s.c; p["pk"].value = [s.klens[n, k] for k in use]; p["w"].value = w
         for i, q in enumerate(kk): q[2].use(i); q[3].use(4 + i); p[f"C{i}"].value = i; p[f"D{i}"].value = 4 + i
         s.acc.use(); s.acc.clear(0, 0, 0, 0)
         for i in range(N):
@@ -102,8 +103,8 @@ EXPO = dict(list=1.25, dial=.85, spam=1.35, ride=1.15, almost=.8, top=.8, fray=.
 def grade(x, f, n):
     """lens bloom, a film curve that keeps colour, a soft dark edge, grain"""
     H, W = x.shape[:2]; x = np.maximum(x, 0) * EXPO[n]; hi = np.minimum(np.maximum(x - .9, 0), 6); s = cv2.resize(hi, (W // 4, H // 4), interpolation=cv2.INTER_AREA); b = sum(cv2.GaussianBlur(s, (0, 0), q * W / 4320) * k for q, k in ((9, .10), (32, .07), (100, .05))); x = x + cv2.resize(b, (W, H), interpolation=cv2.INTER_LINEAR)
-    m = x.max(2, keepdims=True); c = lambda v: (v * (2.45 * v + .015)) / (v * (2.35 * v + .70) + .14); k = c(m) / np.maximum(m, 1e-5); y = x * k; pc = c(x); y = y * .62 + pc * .38; y = np.clip(y, 0, 1)
-    L = y @ np.array([.21, .72, .07], "f4"); y = np.clip(L[..., None] + (y - L[..., None]) * 1.08, 0, 1); yy, xx = np.mgrid[0:H, 0:W].astype("f4"); r = np.hypot((xx - W / 2) / W, (yy - H * .45) / H * 1.1); y *= (1 - .55 * np.clip(r - .36, 0, 1) ** 1.3)[..., None]
+    m = x.max(2, keepdims=True); c = lambda v: (v * (2.6 * v + .0)) / (v * (2.5 * v + .66) + .165); k = c(m) / np.maximum(m, 1e-5); y = x * k; pc = c(x); y = y * .62 + pc * .38; y = np.clip(y, 0, 1)
+    L = y @ np.array([.21, .72, .07], "f4"); y = np.clip(L[..., None] + (y - L[..., None]) * 1.2, 0, 1); yy, xx = np.mgrid[0:H, 0:W].astype("f4"); r = np.hypot((xx - W / 2) / W, (yy - H * .45) / H * 1.1); y *= (1 - .55 * np.clip(r - .36, 0, 1) ** 1.3)[..., None]
     y = np.where(y < .0031308, y * 12.92, 1.055 * np.maximum(y, 1e-6) ** (1 / 2.4) - .055); g = np.random.default_rng(f).normal(0, 1, (H, W)).astype("f4"); g = cv2.GaussianBlur(g, (0, 0), .7) * 1.6; y += (g * .010 * (1 - .5 * L))[..., None]; return (np.clip(y, 0, 1) * 255 + .5).astype("u1")
 def main(a):
     val = lambda k, d: type(d)(a[a.index(k) + 1]) if k in a else d
