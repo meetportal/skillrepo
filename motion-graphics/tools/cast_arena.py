@@ -16,7 +16,7 @@ CLOTH = (0.012, 0.085, 0.20)
 
 def table(S, bad=0, good=1, cloth=CLOTH):
     T = cs.Table(); X, Y = T.w / 2, T.l / 2; c, s, j = T.cut
-    clothm = S.surface("polar_fleece", 0.16, tint=tuple(1.9 * q for q in cloth), sat=0.0, rough=0.92, bump=0.35, sheen=0.35)
+    clothm = S.surface("polar_fleece", 0.16, tint=tuple(1.9 * q for q in cloth), sat=0.0, rough=0.92, bump=0.35, sheen=0.06)
     wood = S.surface("black_walnut_veneer_02", 0.9, tint=(0.40, 0.25, 0.17), rough=0.34, bump=0.05, coat=0.7, turn=math.pi / 2)
     brass = S.mat("brass", (0.72, 0.46, 0.18), 0.24, 1.0); leather = S.surface("brown_leather", 0.25, tint=(0.18, 0.16, 0.16), rough=0.5, bump=0.4)
     W = 0.135                                              # width of rail and cushion together
@@ -70,7 +70,7 @@ def table(S, bad=0, good=1, cloth=CLOTH):
         a = math.atan2(py, px) if n < 4 else (math.pi if px < 0 else 0); sw = 1.95 if n < 4 else 1.35
         ro, ri = 0.090, 0.0735
         S.shape(f"ring{n}", [cp.arc(px, py, ro, a - sw, a + sw, 60) + cp.arc(px, py, ri, a + sw, a - sw, 60)], 0.040, 0.0495, brass, 0.0025, 4)
-        em = S.emit(f"{name}.{n}", (1, 1, 1), 60 if name != "plain" else 1.0)
+        em = S.emit(f"{name}.{n}", (1, 1, 1), 20 if name != "plain" else 0.6)
         S.shape(f"glow{n}", [cp.arc(px, py, 0.0735, a - 1.9 * sw / 1.95, a + 1.9 * sw / 1.95, 60) + cp.arc(px, py, 0.0705, a + 1.9 * sw / 1.95, a - 1.9 * sw / 1.95, 60)], 0.030, 0.0385, em, 0.0)
         S.shape(f"wall{n}", [cp.arc(px, py, 0.0742, a - sw, a + sw, 60) + cp.arc(px, py, 0.0728, a + sw, a - sw, 60)], -0.02, 0.042, leather, 0.0)
         if name != "plain":                                # light inside the cup, so the hole itself glows
@@ -105,7 +105,7 @@ def _paste_safe(im, part, cx, cy):
 cp.paste_safe = _paste_safe
 
 
-def cue_picture(text="COLD EMAIL FINAL", maker="MAILINFRA", band=(16, 26, 58), ink=(232, 190, 110)):
+def cue_picture(text="COLD EMAIL FINAL", maker="MAILINFRA", band=(16, 26, 58), ink=(232, 190, 110), turned=False):
     """a cue unrolled: length left (tip) to right (butt), round it top to bottom. 1.47 m, chalked tip, ferrule, maple, inlaid butt"""
     L, W, H = 1.47, 6144, 384; px = W / L; wood = np.asarray(Image.open(cp.ASSETS / "tex/white_maple_veneer_diff.jpg").convert("RGB").rotate(0).resize((2048, 384)), np.float32)
     a = np.tile(wood, (1, 3, 1))[:, :W] * np.array([.98, .90, .74]); im = Image.fromarray(a.clip(0, 255).astype(np.uint8)).convert("RGBA"); d = ImageDraw.Draw(im); R = lambda x0, x1, c: d.rectangle((x0 * px, 0, x1 * px, H), fill=(*c, 255))  # noqa: E731
@@ -114,7 +114,7 @@ def cue_picture(text="COLD EMAIL FINAL", maker="MAILINFRA", band=(16, 26, 58), i
     for x in (.862, .87, 1.15, 1.16, 1.43, 1.44): d.rectangle((x * px, 0, x * px + 9, H), fill=(*ink, 255))
     for s, x0, x1 in ((maker, .05, .20), (text, .88, 1.14), (maker, 1.17, 1.42)):
         for cy in (0, H / 2, H):
-            t = cp.write(s, 100, ink if x0 > .5 else (30, 40, 70), space=8); k = min(1, (x1 - x0) * px / t.width); t = t.resize((int(t.width * k), int(t.height * k)), Image.LANCZOS); cp.paste_safe2(im, t, (x0 + x1) / 2 * px, cy)
+            t = cp.write(s, 100, ink if x0 > .5 else (30, 40, 70), space=8); k = min(1, (x1 - x0) * px / t.width); t = t.resize((int(t.width * k), int(t.height * k)), Image.LANCZOS); cp.paste_safe2(im, t.rotate(180) if turned else t, (x0 + x1) / 2 * px, cy)       # turned: reads from the butt to the tip
     return im
 
 
@@ -142,7 +142,7 @@ def hall(S, rows=7, crowd=14, seed=4):
     strip("ring_far", (-bx, by), (bx, by), board, z0, z0 + hb, 1); strip("ring_left", (-bx, -by), (-bx, by), board, z0, z0 + hb, 1.2); strip("ring_right", (bx, by), (bx, -by), board, z0, z0 + hb, 1.2)
     for nm, ln, m in (("f", 2 * bx, (0, by + .06)), ("l", 2 * by, (-bx - .06, 0)), ("r", 2 * by, (bx + .06, 0))):
         S.box("bk_" + nm, (ln if nm == "f" else .1, .1 if nm == "f" else ln, hb + .1), (*m, z0 + hb / 2 - .01), black, 0.006)
-    band = S.screen("band", 1.5, (260, 26)); zb = FLOOR + 0.25 + PIT * RISE + 1.02; hbnd = 0.95; db = PIT * STEP + 0.42
+    band = S.screen("band", 1.5, (260, 26)); zb = FLOOR + 0.25 + PIT * RISE + 1.30; hbnd = 0.95; db = PIT * STEP + 0.42
     strip("band_f", (-6, by + db), (6, by + db), band, zb, zb + hbnd, 1)
     strip("band_l", (-bx - db, -4.2), (-bx - db, by + db), band, zb, zb + hbnd, .64); strip("band_r", (bx + db, by + db), (bx + db, -4.2), band, zb, zb + hbnd, .64)
     S.box("band_bf", (12.4, .1, hbnd + .16), (0, by + db + .07, zb + hbnd / 2), black)
@@ -150,7 +150,7 @@ def hall(S, rows=7, crowd=14, seed=4):
     seats = []; chair = S.surface("scuba_suede", 0.8, tint=(0.02, 0.03, 0.06), sat=0.0, rough=0.8)
     for side in ("f", "l", "r"):
         for i in range(rows if side == "f" else rows - 1):
-            up = i >= PIT; z = FLOOR + 0.25 + i * RISE + (1.35 if up else 0); d = i * STEP + 0.75 + (0.25 if up else 0); sg = -1 if side == "l" else 1
+            up = i >= PIT; z = FLOOR + 0.25 + i * RISE + (1.63 if up else 0); d = i * STEP + 0.75 + (0.25 if up else 0); sg = -1 if side == "l" else 1
             half = (bx + 0.6 + 0.55 * i) if side == "f" else by + 0.5
             if side == "f": S.box(f"step{side}{i}", (2 * half, STEP, z - FLOOR), (0, by + d, (z + FLOOR) / 2), dark)
             else: S.box(f"step{side}{i}", (STEP, 2 * half, z - FLOOR), (sg * (bx + d), 0, (z + FLOOR) / 2), dark)

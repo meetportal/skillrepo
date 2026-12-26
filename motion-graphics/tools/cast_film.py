@@ -82,6 +82,18 @@ class Lab:
         d = np.array([max(1e-3, np.linalg.norm(np.array(p) - c)) for p in P]); i = np.argsort(d)[:2]; w = 1 / d[i] ** 2; w = np.round(w / w.sum() * 24) / 24
         return self.probe_maps(s["name"], tuple((int(n), float(q)) for n, q in zip(i, w) if q > 0), a, b, round(k * 12) / 12)
 
+    @staticmethod
+    def ride(objs, a, b):
+        """objects as camera a sees them, placed in the world of camera b"""
+        from scipy.spatial.transform import Rotation as R
+        M = b.B @ a.B.T; out = []
+        for o in objs:
+            o = dict(o, at=b.at + M @ (np.array(o["at"]) - a.at))
+            if "q" in o: o["q"] = (R.from_matrix(M) * R.from_quat(o["q"])).as_quat()
+            if "dir" in o: o["dir"] = M @ np.array(o["dir"])
+            out.append(o)
+        return out
+
     def objects(self, s, t): return self.play.live(self.film, s, t) if self.play and s.get("live", True) else []
 
     def linear(self, f, bare=False):
@@ -100,6 +112,8 @@ class Lab:
             if x.shape[:2] != (cam.h, cam.w): x = cv2.resize(x, (cam.w, cam.h), interpolation=cv2.INTER_CUBIC).clip(0)
         o0 = [] if bare else self.objects(s, t - .25 / cc.FPS * s.get("shutter", 1)); o1 = [] if bare else self.objects(s, t + .25 / cc.FPS * s.get("shutter", 1))
         if o0 and len(o0) == len(o1):
+            if s["mode"] == "dolly":                       # the camera travels while the shutter is open: put that motion on the objects
+                o0, o1 = (self.ride(o, F.cam(s, t + k / cc.FPS * s.get("shutter", 1)), cam) for o, k in ((o0, -.25), (o1, .25)))
             P, N = g if g else (None, None); dep = np.full((cam.h, cam.w), 1e9, np.float32) if P is None else -((P - cam.at.astype(np.float32)) @ cam.B[:, 2].astype(np.float32))
             if P is not None: dep[np.abs(P).sum(-1) < 1e-9] = 1e9
             self.live.frame(x, cam, o0, o1, self.mixed(s, t), P, N, dep, s.get("live_spp", 20), dark_reach(s))
@@ -144,6 +158,11 @@ def _init(rid, draft):
 def _one(f): return f, _L.frame(f)
 
 
+def _still(f):
+    try: return _one(f)
+    except (OSError, RuntimeError) as e: print("frame", f, "not ready:", str(e)[:120]); return f, np.full((cc.H, cc.W, 3), 40, np.uint8)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("id"); ap.add_argument("what"); ap.add_argument("args", nargs="*"); ap.add_argument("--draft", action="store_true"); ap.add_argument("--jobs", type=int, default=4); ap.add_argument("--out"); a = ap.parse_args(); F = cc.Film(a.id)
     if a.what == "stills" or a.what == "sheet":
@@ -151,7 +170,7 @@ if __name__ == "__main__":
         if L: R = [(f, L.frame(f)) for f in fr]
         else:
             Lab(a.id, a.draft)
-            with mp.get_context("spawn").Pool(min(a.jobs, len(fr)), _init, (a.id, a.draft)) as p: R = p.map(_one, fr, 1)
+            with mp.get_context("spawn").Pool(min(a.jobs, len(fr)), _init, (a.id, a.draft)) as p: R = p.map(_still, fr, 1)
         for f, x in R: cv2.imwrite(str(d / f"{f:05d}.png"), x)
         k = 480 if len(fr) > 3 else 900; T = [cv2.resize(x, (k, k * 16 // 9), interpolation=cv2.INTER_AREA) for _, x in R]; T += [T[0] * 0] * (-len(T) % 5 if len(T) > 5 else 0); n = 5 if len(T) > 5 else len(T); cv2.imwrite(str(F.out / "sheet.jpg"), np.vstack([np.hstack(T[i:i + n]) for i in range(0, len(T), n)]), [1, 88]); print(F.out / "sheet.jpg", fr)
     else:

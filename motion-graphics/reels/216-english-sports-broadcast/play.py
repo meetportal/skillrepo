@@ -37,15 +37,14 @@ def play():
     if _C: return _C
     T = cs.Table(); bad, good = T.pockets[0], T.pockets[1]
     # first try: far too fast. It clips two invoices and drags them along
-    lip = lambda p, k: p + (SPOT - p) / np.linalg.norm(SPOT - p) * k  # noqa: E731
-    jaw = np.array([-0.612, 1.168]); a1, a2 = np.array([-0.235, 0.16]), np.array([-0.315, 0.60])
+    jaw = np.array([-0.609, 1.172]); a1, a2 = np.array([-0.235, 0.16]), np.array([-0.315, 0.60])
     hit = 0.80
-    E = _path([(0, hit, glide(SPOT, jaw, hit, 2.1)), (hit, hit + .10, glide(jaw, [-0.655, 1.205], .10, .5)), (hit + .10, hit + .22, glide([-0.655, 1.205], [-0.603, 1.232], .12, .35)), (hit + .22, hit + .42, glide([-0.603, 1.232], [-0.655, 1.292], .20, .25))], SPOT)
-    I1 = _path([(0.32, 2.35, glide(a1, lip(bad, .06), 2.03, .32))], a1); I2 = _path([(0.52, 3.15, glide(a2, lip(bad, .06) + (0.012, -.004), 2.63, .22))], a2)
+    E = _path([(0, hit, glide(SPOT, jaw, hit, 2.1)), (hit, hit + .10, glide(jaw, [-0.578, 1.252], .10, .5)), (hit + .10, hit + .22, glide([-0.578, 1.252], [-0.622, 1.268], .12, .3)), (hit + .22, hit + .42, glide([-0.622, 1.268], [-0.660, 1.300], .20, .25))], SPOT)
+    I1 = _path([(0.32, 2.35, glide(a1, (-.600, 1.262), 2.03, .32))], a1); I2 = _path([(0.52, 3.15, glide(a2, (-.606, 1.256), 2.63, .22))], a2)
     first = T.finish(dict(P=np.stack([E[0], I1[0], I2[0]], 1), V=np.stack([E[1], I1[1], I2[1]], 1), pocket=np.zeros(3, int), tin=np.array([hit + .42, 2.35, 3.15])))
     # second try: slow, dies on the lip, hangs, falls
-    edge = lip(good, 0.0672); G = 2.25
-    P, V = _path([(0, G, glide(SPOT, edge, G, .035))], SPOT); d = (good - SPOT) / np.linalg.norm(good - SPOT)
+    edge = np.array([.605, 1.269]); G = 2.25                  # through the middle of the mouth, not along the jaw
+    P, V = _path([(0, G, glide(SPOT, edge, G, .035))], SPOT); d = (good - edge) / np.linalg.norm(good - edge)          # it tips over the lip towards the middle of the hole
     n = len(P); pos = np.zeros((n, 1, 3)); th, w, vh, z, fall = 0.0, 0.0, 0.0, R, False; s = 0.0
     for f in range(n):
         t = f / 240 - G
@@ -56,7 +55,7 @@ def play():
                 w += 9.81 / (1.4 * R) * math.sin(th) / 240; th += w / 240; pos[f, 0] = (*(edge + d * (s + R * math.sin(th))), R * math.cos(th))
                 if th > 0.95: fall = True; vh, z, vz, h = w * R * math.cos(th), R * math.cos(th), -w * R * math.sin(th), s + R * math.sin(th)
             else:
-                vz -= 9.81 / 240; z = max(-0.105, z + vz / 240); h = min(0.095, h + vh / 240); pos[f, 0] = (*(edge + d * h), z)
+                vz -= 9.81 / 240; z = max(-0.105, z + vz / 240); h = min(0.072, h + vh / 240); pos[f, 0] = (*(edge + d * h), z)
         V[f] = (pos[f, 0, :2] - pos[max(0, f - 1), 0, :2]) * 240
     second = T.finish(dict(P=pos[..., :2].copy(), V=V[:, None], pocket=np.array([-1]), tin=np.array([-1.0]))); second["pos"] = pos
     # turn the ball at rest: the envelope up and towards the player's side
@@ -75,10 +74,16 @@ def face(turn, tilt=0.0):
     return Rotation.from_euler("yz", [tilt, turn])
 
 
+UP = Rotation.from_matrix(np.array([[0, 1, 0], [0, 0, 1], [1, 0, 0]], float))      # the mark looks up, its top to +y
+
+
 def live(F, s, t):
     """-> the balls and cues of shot s at film time t"""
     C = play(); act = s.get("act", "rest"); a = F.clock(s, t); good = s.get("side") == "good"; run = C["second"] if good else C["first"]; out = []
-    q0 = face(s.get("face", math.pi / 2), s.get("nod", 0.0)); hit = F.t(s["hit"]) if "hit" in s else 1e9
+    q0 = face(s.get("face", math.pi / 2), s.get("nod", 0.0))
+    if "show" in s:                                        # turned at the start so that at action second show[0] the mark looks to show[1], upright
+        q0 = at(run, 0, s["show"][0])[1].inv() * face(s["show"][1], s["show"][2] if len(s["show"]) > 2 else 0.0)
+    hit = F.t(s["hit"]) if "hit" in s else 1e9
     if "clock" in s: hit = -1e9 if a >= 0 else 1e9
     skin = "good" if good else "bad"
     if "clock" in s: p, q = at(run, 0, a); q = q * q0
@@ -90,17 +95,35 @@ def live(F, s, t):
     dark = 1.0 if p[2] > 0 else max(.12, 1 + p[2] / .075)
     if s.get("ball", True): out.append(dict(ball=skin, at=p, q=q.as_quat(), dark=dark))
     if s.get("cue", True):
-        d = np.array(s.get("cue_dir", [-.31, -.95, .085] if good else [.31, -.95, .085]), float); d /= np.linalg.norm(d); gap = cap.feather(t, hit, s.get("amp", .05), s.get("cue_in"))
-        if gap is not None: out.append(dict(cue="cue", at=np.array([*SPOT, R]) + d * (R + gap), dir=d))
+        d = np.array(s.get("cue_dir", [-.31, -.95, .085] if good else [.31, -.95, .085]), float); d /= np.linalg.norm(d); gap = cap.feather(t, hit, s.get("amp", .05), F.t(s["cue_in"]) if "cue_in" in s else None)
+        if gap is not None: out.append(dict(cue="cue_good" if good else "cue", at=np.array([*SPOT, R]) + d * (R + gap), dir=d))
     if not good:
         for i in (1, 2):
-            p, q = at(run, i, a if "clock" in s else (0 if t < hit else (t - hit) * s.get("speed", 1.0))); out.append(dict(ball="invoice", at=p, q=(q * face(*s.get("inv", (-math.pi / 2, .3)))).as_quat(), dark=1.0 if p[2] > 0 else max(.12, 1 + p[2] / .075)))
+            p, q = at(run, i, a if "clock" in s else (0 if t < hit else (t - hit) * s.get("speed", 1.0))); out.append(dict(ball="invoice", at=p, q=(q * (at(run, i, s["inv"])[1].inv() * UP if "inv" in s else face(-math.pi / 2, .3))).as_quat(), dark=1.0 if p[2] > 0 else max(.12, 1 + p[2] / .075)))
     return out
+
+
+def confetti(x, t, cam, n=230):
+    """paper falls through the light: real pieces at real places, turning, blurred by how far they are from the focus"""
+    import cv2
+    g = np.random.default_rng(8); P = np.stack([g.uniform(-2.6, 2.6, n), g.uniform(-3.6, 5.2, n), g.uniform(1.2, 6.5, n)], 1); w, ph, v = g.uniform(3, 8, n), g.uniform(0, 6.3, n), g.uniform(.75, 1.15, n)
+    C = np.array([(1.5, 1.45, 1.35), (.05, .95, .32), (1.5, .95, .12), (1.5, 1.45, 1.35)])[g.integers(0, 4, n)]; P[:, 2] = P[:, 2] - v * t; P[:, 0] += .10 * np.sin(t * 2.1 + ph); P[:, 1] += .08 * np.cos(t * 1.7 + ph); q = cam.px(P)
+    for i in np.argsort(-q[:, 2]):
+        X, Y, d = q[i]
+        if d < .5 or P[i, 2] < -.7: continue
+        L = .030 * cam.F / d; b = cam.mm / cam.f / 1000 * cam.F * abs(1 / d - 1 / cam.focus) / 2 + v[i] / 60 * cam.F / d * .5; m = int(L + 2 * b + 4)
+        if not (-m < X < x.shape[1] + m and -m < Y < x.shape[0] + m) or m > 400: continue
+        a, k = ph[i] + t * w[i] * .4, abs(math.cos(t * w[i] + ph[i])) * .9 + .1; e, f = np.array([math.cos(a), math.sin(a)]) * L, np.array([-math.sin(a), math.cos(a)]) * L * .45 * k
+        pic = np.zeros((2 * m, 2 * m), np.uint8); c = np.array([m + X % 1, m + Y % 1]); cv2.fillPoly(pic, [np.round(np.array([c + e / 2 + f / 2, c - e / 2 + f / 2, c - e / 2 - f / 2, c + e / 2 - f / 2]) * 16).astype(np.int32)], 255, cv2.LINE_AA, 4)
+        al = cv2.GaussianBlur(pic.astype(np.float32) / 255, (0, 0), max(.4, b * .6))[..., None]; x0, y0 = int(X // 1) - m, int(Y // 1) - m; X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(x.shape[1], x0 + 2 * m), min(x.shape[0], y0 + 2 * m)
+        if X1 > X0 and Y1 > Y0: z = al[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0]; r = x[Y0:Y1, X0:X1]; r *= 1 - z; r += z * C[i] * (.35 + .55 * k)
+    return x
 
 
 def effects(lab, s, x, t, cam, geo):
     """chalk: a breath of blue dust where the tip has hit"""
     import cv2
+    if s.get("paper"): x = confetti(x, t - lab.film.t(s["paper"]), cam)
     if "hit" not in s: return x
     a = (t - lab.film.t(s["hit"])) * max(.5, s.get("speed", 1.0) * 2)
     if not 0 < a < .5: return x
@@ -110,7 +133,7 @@ def effects(lab, s, x, t, cam, geo):
         _C["_dust"] = (np.clip((n - .33) * 2.6, 0, 1) * np.clip(1 - np.hypot(xx, yy), 0, 1) ** 1.3).astype(np.float32)
     m = int(2 * r); h, w = x.shape[:2]
     if m < 4: return x
-    al = cv2.resize(_C["_dust"], (m, m)) * .85 * (1 - a / .5) ** 1.5 * (1 if s.get("side") != "good" else .5); x0, y0 = int(q[0] - r), int(q[1] - r); X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(w, x0 + m), min(h, y0 + m)
+    al = cv2.resize(_C["_dust"], (m, m)) * .5 * (1 - a / .5) ** 1.5 * (1 if s.get("side") != "good" else .5); x0, y0 = int(q[0] - r), int(q[1] - r); X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(w, x0 + m), min(h, y0 + m)
     if X1 > X0 and Y1 > Y0: b = al[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0, None]; x[Y0:Y1, X0:X1] = x[Y0:Y1, X0:X1] * (1 - b) + b * np.array([.10, .30, .75], np.float32)
     return x
 

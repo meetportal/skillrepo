@@ -20,7 +20,7 @@ def norm(v):
 
 def basis(at, to, roll=0.0):
     """columns right, up, back of a camera at `at` that looks to `to`"""
-    f = norm(np.subtract(to, at)); r = np.cross(f, [0, 0, 1.0]); r = norm(r) if np.linalg.norm(r) > 1e-4 else np.array([1.0, 0, 0]); u = np.cross(r, f)
+    f = norm(np.subtract(to, at)); r = np.cross(f, [0, 0, 1.0] if abs(f[2]) < .97 else [0, 1.0, 0]); r = norm(r) if np.linalg.norm(r) > 1e-4 else np.array([1.0, 0, 0]); u = np.cross(r, f)
     a = math.radians(roll); r, u = r * math.cos(a) + u * math.sin(a), u * math.cos(a) - r * math.sin(a)
     return np.stack([r, u, -f], 1)
 
