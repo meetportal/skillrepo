@@ -49,20 +49,21 @@ def limb(s, m, a, b, r, bend=(0, 0, 0)):
     s.cap(m, a, c, r).cap(m, c, b, r, op=1, k=r * 1.6)
 
 
-def tails(s, m, root, t, wind=(0, 0.1, -1), n=5, length=0.24, seed=0.0, width=0.09):
-    """Two cloth ends that trail along the wind."""
+def tails(s, m, root, t, wind=(0, 0.1, -1), n=4, length=0.27, seed=0.0, width=0.125):
+    """Two flat ribbon ends that trail along the wind."""
     w = np.asarray(wind, float)
     for k in (0, 1):
-        p = np.asarray(root, float) + V(0.05 * k, -0.05 * k, 0)
-        for i in range(n):
-            a = 0.25 + 0.16 * i
-            d = w + V(math.sin(t * 9 - i * 0.9 + k * 1.7 + seed) * a * 0.7, math.sin(t * 7.3 - i * 1.1 + k * 2.4 + seed) * a - 0.12 * i, 0)
-            q = p + d / (np.linalg.norm(d) + 1e-6) * length
-            s.cap(m, p, q, width * (1 - i * 0.1), width * (1 - (i + 1) * 0.1))
+        p = np.asarray(root, float) + V(0.09 * (1 - 2 * k), -0.03 * k, 0)
+        for i in range(n - k):
+            a = 0.12 + 0.10 * i
+            d = w + V(math.sin(t * 9 - i * 0.9 + k * 1.7 + seed) * a * 0.6 + 0.22 * (1 - 2 * k), math.sin(t * 7.3 - i * 1.1 + k * 2.4 + seed) * a - 0.16 * i, 0)
+            d = d / (np.linalg.norm(d) + 1e-6)
+            q = p + d * length
+            s.box(m, (p + q) / 2, (width, length / 2 + 0.03, 0.035), 0.03, along(d))
             p = q
 
 
-POSE = dict(hands=((-0.95, -0.15, 0.55), (0.95, -0.05, 0.6)), feet=((-0.36, 0, 0.1), (0.36, 0, -0.1)), lift=0.0, pitch=0.0, roll=0.0, twist=0.0, squash=0.0, face="fierce", look=(0, 0), wind=(0.5, 0.15, -0.8), blink=0.0)
+POSE = dict(hands=((-0.95, -0.15, 0.55), (0.95, -0.05, 0.6)), feet=((-0.36, 0, 0.1), (0.36, 0, -0.1)), lift=0.0, pitch=0.0, roll=0.0, twist=0.0, squash=0.0, face="fierce", look=(0, 0), wind=(0.35, -0.45, -0.6), blink=0.0)
 RUN = lambda t, hz=2.6: dict(feet=((-0.34, max(0, math.sin(t * hz * 6.283)) * 0.42, math.cos(t * hz * 6.283) * 0.62), (0.34, max(0, -math.sin(t * hz * 6.283)) * 0.42, -math.cos(t * hz * 6.283) * 0.62)),
                              hands=((-0.92, 0.0, -math.cos(t * hz * 6.283) * 0.6), (0.92, 0.0, math.cos(t * hz * 6.283) * 0.6)), lift=abs(math.sin(t * hz * 6.283)) * 0.16, pitch=0.22)
 
