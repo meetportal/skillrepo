@@ -1,15 +1,15 @@
 {
- "duration": 28.9, "vo_at": 0.3, "rev": 1, "place": "diner",
+ "duration": 28.9, "vo_at": 0.3, "rev": 4, "place": "diner",
  "machines": [
-  {"slots": 1, "colors": {"shell": [0.012, 0.022, 0.050], "face": [0.012, 0.022, 0.050], "ball": [0.62, 0.05, 0.02]}},
-  {"slots": 5, "warm": "A FEW A DAY", "trim": "brass", "colors": {"trim": "brass", "shell": [0.72, 0.60, 0.40], "face": [0.72, 0.33, 0.03], "ball": [0.03, 0.30, 0.22]}, "plate_style": {"enamel": "#1b5f52"}}
+  {"plate": " ", "slots": 1, "plate_style": {"enamel": "#8f1d14"}, "colors": {"shell": [0.012, 0.022, 0.050], "face": [0.012, 0.022, 0.050], "ball": [0.62, 0.05, 0.02]}},
+  {"plate": " ", "slots": 5, "warm": "A FEW A DAY", "trim": "brass", "colors": {"trim": "brass", "shell": [0.72, 0.60, 0.40], "face": [0.72, 0.33, 0.03], "ball": [0.03, 0.30, 0.22]}, "plate_style": {"enamel": "#1b5f52"}}
  ],
  "strips": {"main": ["cherry", "envelope", "bell", "star", "coin", "clover", "diamond", "envelope", "crown"], "beside": ["cherry", "star", "clover", "bell", "diamond", "crown"]},
  "first": ["envelope", "star", "bell", "coin", "clover"],
  "spins": [
   {"at": 1.95, "from": -1.2, "land": ["crown", "crown", "crown", "crown", "crown"], "lead": 0.6, "speed": 5},
   {"at": {"word": 20, "plus": 0.05}, "from": 7.0, "land": ["S:bad", "P:bad", "A:bad", "M:bad", "skull"], "lead": 0.62},
-  {"at": {"word": 24, "plus": 0.10}, "from": 9.9, "land": ["invoice", "invoice", "invoice", "invoice", "invoice"], "lead": 0.22},
+  {"at": {"word": 24, "plus": 0.10}, "from": 9.45, "land": ["invoice", "invoice", "invoice", "invoice", "invoice"], "lead": 0.22},
   {"at": 14.2, "from": 12.45, "land": ["envelope", "envelope", "envelope", "envelope", "envelope"], "lead": 0.7},
   {"at": {"word": 39, "plus": 0.08}, "from": 16.9, "land": ["C:good", "O:good", "L:good", "D:good", "envelope"], "stops": [17.95, 18.05, 18.15, 18.27, {"word": 39, "plus": 0.08}]},
   {"at": {"word": 46, "plus": 0.06}, "from": 19.6, "land": ["R:gold", "E:gold", "P:gold", "L:gold", "Y:gold"], "stops": [21.0, 21.12, 21.24, 21.36, {"word": 46, "plus": 0.06}], "creep": {"drum": 4, "secs": 0.62, "tiles": 1.0}},
@@ -17,7 +17,8 @@
  ],
  "signs": {
   "marquee": [
-   {"at": 0, "text": "YOUR DOMAIN", "style": {"glass": "#f2d9a0", "ink": "#16264a"}},
+   {"at": 0, "text": "", "style": {"glass": "#f2d9a0", "ink": "#16264a"}},
+   {"at": 2.1, "text": "YOUR DOMAIN", "style": {"glass": "#f2d9a0", "ink": "#16264a"}},
    {"at": 12.45, "text": "MAILINFRA", "style": {"glass": "#1b5f52", "ink": "#fff0c8"}},
    {"at": 22.6, "text": "START", "style": {"glass": "#1b5f52", "ink": "#fff0c8"}},
    {"at": 25.6, "text": "mailinfra.co", "style": {"glass": "#1b5f52", "ink": "#fff0c8"}}
@@ -33,12 +34,11 @@
    {"at": {"word": 53, "plus": -0.30}, "text": "PAY ONLY WHEN\nIT WORKS", "style": {"glass": "#fbe9c0", "ink": "#1b5f52"}}
   ]
  },
- "lamps": {"sun": 1.0, "sky": 1.0, "outside": 1.0, "pendants": 0.6, "drums": 2.8, "marquee": 0.9, "pay": 0.7, "bulbs": 0.7, "bulbs2": 0.7, "tray": 0.7, "columns": [1.0, 0.55, 0.20], "alarm": 0, "dome": 0, "hot": 0, "inside": 0},
+ "lamps": {"sun": 1.0, "sky": 1.0, "outside": 1.0, "pendants": 0.6, "drums": 2.8, "marquee": 0.9, "pay": 0.7, "bulbs": 0.7, "bulbs2": 0.7, "tray": 0.7, "columns": [1.0, 0.55, 0.20], "alarm": 0, "spot": 0, "dome": 0, "hot": 0, "inside": 0},
  "light": [
-  {"at": {"word": 20, "plus": 0.05}, "set": {"sun": 0.0, "sky": 0.24, "outside": 0.15, "pendants": 0.12, "alarm": 0.85, "dome": 1.0, "columns": [1.0, 0.02, 0.01], "bulbs": 0, "bulbs2": 0, "marquee": 0.0, "pay": 0.05, "drums": [4.5, 3.3, 2.7]}, "secs": 0.25},
-  {"at": {"word": 25, "plus": -0.62}, "set": {"alarm": 0.12, "dome": 0.1, "columns": 0.0, "drums": 0.06, "marquee": 0.0, "pay": 0.0}, "secs": 0.55, "how": "fail"},
-  {"at": 12.45, "set": {"sun": 0.25, "sky": 0.45, "outside": 0.8, "alarm": 0, "dome": 0, "pendants": 0.4, "drums": 0.7}, "how": "snap"},
-  {"at": 12.5, "set": {"sun": 1.0, "sky": 1.0, "outside": 1.0, "columns": [1.0, 0.72, 0.30], "marquee": 0.9, "pay": 0.8, "bulbs": 0.7, "bulbs2": 0.7, "drums": 3.0, "dome": 0.2, "pendants": 0.6}, "secs": 0.7},
+  {"at": {"word": 20, "plus": 0.05}, "set": {"sun": 0.0, "sky": 0.24, "outside": 0.15, "pendants": 0.12, "alarm": 0.85, "dome": 1.0, "columns": [1.0, 0.02, 0.01], "bulbs": 0, "bulbs2": 0, "marquee": 0.0, "pay": 0.05, "spot": 1.0, "drums": [11, 8, 6.5]}, "secs": 0.25},
+  {"at": {"word": 25, "plus": -0.62}, "set": {"alarm": 0.12, "dome": 0.1, "spot": 0.0, "columns": 0.0, "drums": 0.06, "marquee": 0.0, "pay": 0.0}, "secs": 0.55, "how": "fail"},
+  {"at": 12.46, "set": {"sun": 1.0, "sky": 1.0, "outside": 1.0, "alarm": 0, "dome": 0.2, "spot": 0, "columns": [1.0, 0.72, 0.30], "marquee": 0.9, "pay": 0.8, "bulbs": 0.7, "bulbs2": 0.7, "drums": 3.0, "pendants": 0.6}, "how": "snap"},
   {"at": 19.35, "set": {"valve0": 1.0}, "secs": 0.4, "how": "warm"}, {"at": 19.6, "set": {"valve1": 1.0}, "secs": 0.4, "how": "warm"},
   {"at": 19.85, "set": {"valve2": 1.0}, "secs": 0.4, "how": "warm"}, {"at": 20.1, "set": {"valve3": 1.0}, "secs": 0.4, "how": "warm"}, {"at": 20.35, "set": {"valve4": 1.0}, "secs": 0.4, "how": "warm"},
   {"at": 20.95, "set": {"sun": 0.45, "sky": 0.6}, "how": "snap"},
@@ -54,8 +54,8 @@
   {"name": "last", "kind": "own", "what": "drop", "at": 0, "secs": 2.1, "from_n": 59, "first": 0.36, "gaps": [0.42, 0.5], "sway": 0.004},
   {"name": "fifty", "kind": "own", "what": "tower", "at": 2.1, "secs": 0.1, "n": 62},
   {"name": "allin", "kind": "own", "what": "drop", "at": 3.7, "secs": 2.6, "from_n": 62, "first": 0.3, "gaps": [0.18, 0.15, 0.13, 0.11, 0.1, 0.09, 0.08, 0.08, 0.08, 0.08, 0.08, 0.09, 0.1, 0.12, 0.15, 0.19, 0.24], "sway": 0.008},
-  {"name": "fall", "kind": "own", "what": "fall", "at": 9.5, "secs": 1.5, "clock": [[0, 0.30], [0.9, 0.68], [1.4, 1.0]]},
-  {"name": "home", "kind": "own", "what": "build", "at": 12.4667, "secs": 2.35, "clock": [[0, 1.55], [0.35, 1.38], [1.5, 0.55], [2.05, 0.0], [2.35, 0.0]]},
+  {"name": "fall", "kind": "own", "what": "fall", "at": 9.5, "secs": 1.5, "clock": [[0, 0.10], [0.45, 0.37], [1.4, 0.86]], "shutter": 0.16},
+  {"name": "home", "kind": "own", "what": "build", "at": 12.4667, "secs": 2.35, "clock": [[0, 1.55], [0.35, 1.38], [1.5, 0.55], [2.05, 0.0], [2.35, 0.0]], "shutter": 0.28},
   {"name": "stacks1", "kind": "own", "what": "home", "at": 14.7667, "secs": 0.1},
   {"name": "stacks2", "kind": "own", "what": "home", "at": 17.6, "secs": 0.1},
   {"name": "stacks3", "kind": "own", "what": "home", "at": 20.9667, "secs": 0.1},
@@ -69,18 +69,21 @@
   "pile": {"at": [-0.64, -0.30, 1.10], "dist": 0.80, "az": 48, "el": 3, "fov": 40, "roll": 2, "px": [560, 860], "ap": 9},
   "lever": {"at": [0.36, 0.0, 1.38], "dist": 1.25, "az": 44, "el": -6, "fov": 46, "roll": 4, "px": [620, 760], "ap": 8},
   "verdict": {"at": [0, 0.03, 1.42], "dist": 1.12, "az": 10, "el": -14, "fov": 40, "roll": -2, "px": [512, 780], "ap": 5},
-  "floor": {"at": [-0.60, -0.36, 0.74], "dist": 1.35, "az": 30, "el": -13, "fov": 46, "roll": -5, "px": [540, 860], "ap": 6, "focus": [-0.55, -0.40, 0.7]},
+  "floor": {"at": [-0.61, -0.34, 1.02], "dist": 0.72, "az": 20, "el": -16, "fov": 46, "roll": -6, "px": [560, 760], "ap": 5, "focus": [-0.60, -0.36, 0.95]},
   "unpaid": {"at": [0, 0.03, 1.42], "dist": 1.14, "az": -24, "el": 11, "fov": 40, "roll": -4, "px": [598, 780], "ap": 6},
   "home": {"at": [-0.27, -0.15, 1.12], "dist": 1.50, "az": -27, "el": 9, "fov": 40, "px": [540, 800], "ap": 4, "variant": 1},
   "along": {"fov": 42, "ap": 8, "ease": "soft", "every": 5, "variant": 1, "path": [
     {"at": [-0.40, -0.10, 1.05], "dist": 0.50, "az": -62, "el": 7, "roll": -4, "px": [540, 900]},
     {"at": [-0.05, -0.08, 1.08], "dist": 0.72, "az": -22, "el": 9, "roll": -1, "px": [540, 860]},
     {"at": [0.0, -0.05, 1.13], "dist": 1.14, "az": 8, "el": 12, "roll": 0, "px": [540, 800]}], "rest": [0, 0.15]},
-  "cold": {"at": [0, 0.03, 1.40], "dist": 1.14, "az": -29, "el": 9, "fov": 40, "roll": -3, "px": [604, 780], "ap": 6, "variant": 1},
+  "cold": {"at": [0, 0.03, 1.40], "dist": 1.14, "az": -40, "el": -3, "fov": 40, "roll": -4, "px": [600, 770], "ap": 6, "variant": 1},
   "valves": {"at": [0, 0.13, 1.04], "dist": 1.14, "az": 19, "el": -8, "fov": 42, "roll": -2, "px": [540, 800], "ap": 9, "variant": 1, "hide": ["face", "pay", "deck", "marquee", "panel"]},
-  "answer": {"at": [0, 0.03, 1.42], "dist": 1.10, "az": 14, "el": -9, "fov": 40, "roll": -2, "px": [505, 780], "ap": 5, "variant": 1},
+  "answer": {"at": [0, 0.03, 1.42], "dist": 1.10, "az": 12, "el": -22, "fov": 40, "roll": 2, "px": [499, 780], "ap": 5, "variant": 1},
   "jackpot": {"at": [0, -0.08, 0.62], "dist": 0.95, "az": 26, "el": 8, "fov": 52, "roll": -3, "px": [530, 820], "ap": 6, "variant": 1},
-  "start": {"at": [0, 0, 1.445], "dist": 1.44, "az": 7, "el": -4, "fov": 38, "px": [540, 790], "ap": 3, "variant": 1},
+  "start": {"fov": 38, "ap": 3, "ease": "soft", "every": 5, "variant": 1, "rest": [0, 0.55], "path": [
+    {"at": [0.05, -0.1, 0.78], "dist": 1.05, "az": -36, "el": 10, "px": [540, 850]},
+    {"at": [0.02, -0.02, 1.25], "dist": 1.35, "az": -20, "el": 3, "px": [540, 800]},
+    {"at": [0, 0, 1.445], "dist": 1.44, "az": -4, "el": -3, "px": [540, 790]}]},
   "end": {"at": [-0.10, 0, 1.43], "dist": 1.95, "az": -20, "el": 3, "fov": 38, "px": [540, 760], "ap": 3, "variant": 1}
  },
  "shots": [
@@ -101,5 +104,16 @@
   {"view": "end", "from": 25.6, "read": ["marquee", "pay"], "what": "pay line, the big stack safe in the sun"}
  ],
  "hits": [{"at": {"word": 18, "plus": 0.06}, "px": 8}, {"at": {"word": 20, "plus": 0.05}, "px": 12}, {"at": {"word": 46, "plus": 0.06}, "px": 6}],
- "room_tone": {"kind": "parlour", "rain": 0.0}
+ "sounds": [
+  {"at": 2.1, "kind": "relay"},
+  {"at": {"word": 20, "plus": 0.05}, "kind": "verdict", "mood": "bad", "dur": 1.2}, {"at": {"word": 20, "plus": 0.10}, "kind": "sub", "dur": 0.9},
+  {"at": 9.55, "kind": "clank", "mass": 0.7},
+  {"at": {"word": 25, "plus": -0.62}, "kind": "relay"},
+  {"at": 12.46, "kind": "paper", "dur": 0.5}, {"at": 12.5, "kind": "whoosh", "dur": 1.2, "dir": 1},
+  {"at": 19.35, "kind": "valve", "dur": 1.0, "drum": 0}, {"at": 19.6, "kind": "valve", "dur": 1.0, "drum": 1}, {"at": 19.85, "kind": "valve", "dur": 1.0, "drum": 2}, {"at": 20.1, "kind": "valve", "dur": 0.8, "drum": 3}, {"at": 20.35, "kind": "valve", "dur": 0.6, "drum": 4},
+  {"at": {"word": 46, "plus": 0.06}, "kind": "verdict", "mood": "good", "dur": 1.2}, {"at": {"word": 46, "plus": 0.12}, "kind": "bell"},
+  {"at": 23.3, "kind": "whoosh", "dur": 0.9, "dir": 1}, {"at": {"word": 50, "plus": -0.05}, "kind": "relay"},
+  {"at": 25.6, "kind": "relay"}, {"at": {"word": 53, "plus": -0.30}, "kind": "relay"}, {"at": 28.1, "kind": "bell", "gain": -6}
+ ],
+ "room_tone": {"kind": "hall", "rain": 0.0}
 }
