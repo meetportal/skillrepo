@@ -16,6 +16,10 @@ GENERATED AUDIO (reels 66 onward, not CC0)
 - The ElevenLabs terms allow them inside a finished reel but not as separate files, so they are not part of the public repo
 - Make your own: tools/music.py with each reel's music.json, and tools/sfx_gen.py for the effects
 
+VERDICT STAGE (tools/stage*, skill motion-myth-or-fact)
+- Surface scans from Poly Haven, CC0, downloaded by tools/stage_setup.py
+- All sounds are synthesised by tools/stage_sound.py; all shapes are built by tools/stage_mesh.py
+
 VOICE
 - ElevenLabs text to speech, premade voices Laura (reel 01) and Liam (reel 02), model eleven_v4
 - ElevenLabs voices Jade, Brian, Raju, Guddu, Pari, Sanket (reels 66 onward), model eleven_v4; the voice of each reel is in its script.json
@@ -23,6 +27,7 @@ VOICE
 FONTS AND ICONS
 - Poppins and Lora, SIL Open Font License 1.1 (studio/public/fonts)
 - Playfair Display and UnifrakturMaguntia, SIL Open Font License 1.1 (studio/public/fonts/news-*, newsprint skill)
+- Lilita One, Anton, Bowlby One, Alfa Slab One, Titan One, Bungee, Rubik, Baloo 2, Shrikhand, Chango, SIL Open Font License 1.1 (downloaded by tools/stage_setup.py, verdict stage)
 - Lucide mail and other icons, ISC (studio/public/logos/ISC-Lucide.txt)
 
 ATTRIBUTION REQUIRED IN THE POST DESCRIPTION

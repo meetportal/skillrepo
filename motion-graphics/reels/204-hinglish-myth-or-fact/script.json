@@ -1,0 +1,27 @@
+{
+ "title": "The spam filter hosts the quiz",
+ "language": "hinglish",
+ "voice_name": "Guddu",
+ "source": "cut from 74-hinglish-sorting-line, see voice.json",
+ "lines": [
+  "Main hoon spam filter.",
+  "Log sochte hain main unka email padhta hoon.",
+  "Sach bataun?",
+  "Pehle main bhejne wale ko dekhta hoon.",
+  "Naya domain,",
+  "aur itne saare emails ek saath?",
+  "Spam.",
+  "Main domain se cold email?",
+  "Uske invoices bhi spam.",
+  "Sorry, boss.",
+  "Ab yeh dekho.",
+  "Alag sending domains.",
+  "Aaram se warm-up kiye hue.",
+  "Jao,",
+  "inbox mein.",
+  "Yeh sab Mailinfra set karta hai.",
+  "Free mein start karo.",
+  "Paise tab,",
+  "jab kaam kare."
+ ]
+}

@@ -12,7 +12,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-blueprint/SKILL.md` | skill 6: an engineering drawing drafted line by line on a blue sheet |
 | `skills/motion-paper-zine/SKILL.md` | skill 7: one tall cut-paper zine spread the camera travels down in stepped moves, torn scraps and ransom headlines |
 | `skills/motion-globe-arcs/SKILL.md` | skill 8: a dot-matrix night globe with glowing great-circle arcs |
-| `skills/motion-myth-or-fact/SKILL.md` | skill 9: flat-colour quiz show where myths get stamped |
+| `skills/motion-myth-or-fact/SKILL.md` | skill 9: a filmed quiz show stage where a one-eyed machine judges claims and every myth is shredded, crushed or dropped through the floor (own renderer, `tools/stage.sh`) |
 | `skills/motion-terminal/SKILL.md` | skill 10: a dark terminal with typed commands, streamed output and DNS records |
 | `skills/motion-clay-diorama/SKILL.md` | skill 11: real claymation on one plasticine island: a crowded house collapses, separate domain houses rise |
 | `skills/motion-swiss-grid/SKILL.md` | skill 12: International Typographic Style on a visible twelve column grid |
@@ -211,6 +211,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `162-english-shadow-puppets` | the tale of the cold email: a backlit puppet theatre with velvet curtains where an envelope hero and five hundred brothers march from the castle gate of the main domain until the inbox gatekeeper slams it on the invoices too, then in act two cottages on separate domains send a few messengers a day and a reply comes back | Brian |
 | `163-hinglish-terminal` | raat ke do baje: a developer's night desk where one send from the main domain floods the terminal with bounce, spam and rate limit errors and blocks the invoice, then a new plan adds separate domains, DNS records, warm-up and limits, and the morning brings a single reply | Yashraj |
 | `164-hinglish-clay-stopmotion` | Pip ki kahani: in a claymation town, Pip the envelope and five hundred brothers leave from the main domain and end up in the spam bin with the invoice, then small cottages on separate domains send a few friends a day and Pip comes back with a reply | Guddu |
+| `204-hinglish-myth-or-fact` | the spam filter hosts his own quiz show: he does not read your mail, he looks at who sent it; an avalanche is crushed by SPAM, an invoice on the same rope falls with the cold email, then separate houses warm up and the inbox gate opens | Guddu |
 
 ## Reels
 

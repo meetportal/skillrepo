@@ -259,11 +259,11 @@ class Host(Act):
         lid = K.mat(s.get("lid", s.get("body", "marigold")), rough=0.42, coat=0.45)
         self.up, self.lo = part(sm.shell(0.825, 0.055), lid), part(sm.shell(0.825, 0.045), lid)
         self.rim = [part(sm.lathe([(0.82, 0.012), (0.89, 0.016), (0.90, -0.006), (0.885, -0.02), (0.82, -0.016)], 80), trim, key="rim") for _ in range(2)]
-        self.brow = part(sm.box(0.92, 0.10, 0.12, 0.05, 4), K.mat(s.get("brow", "black")))
+        self.brow = part(sm.box(0.92, 0.10, 0.12, 0.05, 4), K.mat(s.get("brow", "maroon")))
         # hat: a three-sided sign that turns
-        self.HZ, self.HI = 4.52, 0.40
+        self.HZ, self.HI = 4.68, 0.40
         for sx in (-1, 1):
-            part(sm.tube([(sx * 1.12, -0.1, 2.85), (sx * 1.36, -0.05, 3.2), (sx * 1.46, 0, 3.9), (sx * 1.46, 0, 4.52)], 0.045, 12), trim)
+            part(sm.tube([(sx * 1.12, -0.1, 2.85), (sx * 1.36, -0.05, 3.2), (sx * 1.46, 0, 3.9), (sx * 1.46, 0, 4.68)], 0.045, 12), trim)
             part(sm.lathe([(0, 0.1), (0.13, 0.09), (0.16, 0.0), (0.16, -0.06), (0, -0.06)], 32), trim, T(sx * 1.44, 0, self.HZ) @ R(0, sx * 90, 0), key="axle")
         self.signs = s.get("sign", [{"at": 0, "text": ["SPAM", "FILTER"], "tone": "name"}])
         tones = {"name": ("teal", (0.95, 0.80, 0.50), (3.2, 2.0, 0.75)), "bad": ("red", (0.95, 0.85, 0.7), (5.0, 3.2, 2.2)), "good": ("green", (0.9, 0.95, 0.75), (3.4, 4.2, 1.7))}
