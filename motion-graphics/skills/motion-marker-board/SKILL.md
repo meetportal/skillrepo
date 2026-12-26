@@ -15,8 +15,9 @@ You are not animating a board, you are filming a window (or a wall, or a table) 
 - The camera only drifted and scrolled, always square to the board.
 - Icons in a grid with small labels, arrows between boxes: a slide, not a story.
 - Ink was a coloured line of even width. It had no wet edge, no overlap, no weight; it could not break or run.
+- Letters came from fonts, a glossy clip-art pen floated over them without a hand, and pill captions repeated every spoken word. Half of the page stayed empty.
 - Red cross and green tick carried the verdict alone. The world never answered.
-- White line drawings over a bright background vanished. **Paint the sheet, the sign, the bubble solid and letter on top of it.**
+- White line drawings over a bright background vanished. **Paint the sheet, the sign, the bubble solid and letter on top of it**; under small lines lay a black patch.
 
 `tools/board.sh check` reports what can be measured of this. Treat its list as a to-do list.
 
@@ -98,7 +99,7 @@ Times are seconds, or `{"word": i}`, `{"word": i, "end": true}`, `{"line": n}`, 
 | `tail` | only the newest piece shows, in seconds: sparks |
 | `silent` | no pen sound (things that slide in, copies) |
 
-**pulses**: `{"layer","at","secs","ink","gain","width","span"}` a wave of light along the line; with `span: [1,1]` and `swell` heat that gathers at one end.
+**pulses**: `{"layer","at","secs","ink","gain","width","span"}` a wave of light along the line; with `span: [1,1]` and `swell` heat that gathers at one end, `off` the time it starts to cool.
 
 **light**: `{"at","set": {group: 0..1.5}, "secs", "how": "fade"|"snap"|"fail"}`. **windows**: `{"at","of": "main"|"houses","which": [ids],"to","secs","spread","wave": "up"|"down"|"random"|"list"|"together"}`, numbered from the top left.
 

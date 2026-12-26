@@ -16,7 +16,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-terminal/SKILL.md` | skill 10: a dark terminal with typed commands, streamed output and DNS records |
 | `skills/motion-clay-diorama/SKILL.md` | skill 11: real claymation on one plasticine island: a crowded house collapses, separate domain houses rise |
 | `skills/motion-swiss-grid/SKILL.md` | skill 12: International Typographic Style on a visible twelve column grid |
-| `skills/motion-marker-board/SKILL.md` | skill 13: whiteboard explainer drawn in marker strokes |
+| `skills/motion-marker-board/SKILL.md` | skill 13: a drawing in wet marker on a real window, board or paper roll that takes over the world behind it; filmed by `tools/board.sh` |
 | `skills/motion-versus-split/SKILL.md` | skill 14: split screen, hard way against right way |
 | `skills/motion-exploded-view/SKILL.md` | skill 15: a big modular 3D stack that explodes vertically from a fixed base, one big label per layer, then slams shut |
 | `skills/motion-retro-collage/SKILL.md` | skill 16: one fictional retro magazine with a recurring halftone host, one cut-out object per cause, pages torn to reveal the fix |
@@ -228,6 +228,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `10-english-terminal` | English | motion-terminal | the whole setup in one command |
 | `11-hinglish-clay-diorama` | Hinglish | motion-clay-diorama | what your cold email house looks like |
 | `12-english-swiss-grid` | English | motion-swiss-grid | good cold email is a system |
+| `206-english-marker-board` | English | motion-marker-board | one wire drawn on a loft window feeds the house across the street, until it snaps |
 | `13-hinglish-marker-board` | Hinglish | motion-marker-board | the setup explained on a whiteboard |
 | `14-english-versus-split` | English | motion-versus-split | the hard way and the right way |
 | `15-hinglish-exploded-view` | Hinglish | motion-exploded-view | what sits inside a cold email setup |

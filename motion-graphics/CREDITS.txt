@@ -24,6 +24,7 @@ FONTS AND ICONS
 - Poppins and Lora, SIL Open Font License 1.1 (studio/public/fonts)
 - Playfair Display and UnifrakturMaguntia, SIL Open Font License 1.1 (studio/public/fonts/news-*, newsprint skill)
 - Lucide mail and other icons, ISC (studio/public/logos/ISC-Lucide.txt)
+- Scans used by tools/board_places.py (brick, wood, concrete, asphalt, sky, furniture): Poly Haven, CC0; downloaded when a place is painted, not stored in the repo
 
 ATTRIBUTION REQUIRED IN THE POST DESCRIPTION
 - none

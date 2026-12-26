@@ -157,18 +157,20 @@ def draw_quad(img, d, off, hh, ww, scale, C, hms, coc, mix, alpha, add, cells, c
     """one flat picture over the image. mix: C x 3 weights from channels to rgb; cells: the channels are lit windows with their own strength"""
     H, W = img.shape[:2]
     N = hms.shape[0]
+    ja, jb = np.argmin(hms[:, 10]), np.argmax(hms[:, 10])
     tw, th = ww[0], hh[0]
     for Y in nb.prange(H):
         v = np.zeros(C, np.float32)
         acc = np.zeros(C + 1, np.float32)
         for X in range(W):
             s0, t0, w0, fp = _foot(hms[0], X, Y, tw, th)
-            sm, tm, wm, _ = _foot(hms[N // 2], X, Y, tw, th)
+            sm, tm, wm, _ = _foot(hms[ja], X, Y, tw, th)
+            sn, tn, _, _ = _foot(hms[jb], X, Y, tw, th)
             if w0 <= 0 and wm <= 0:
                 continue
             z = hms[0, 9] / max(w0, 1e-9)
             c = coc * abs(foc - 1 / z) * sc                # radius of the light disc in pixels
-            mv = (abs(s0 - sm) * tw + abs(t0 - tm) * th) / max(fp, 1e-6)
+            mv = 1.1 * (abs(sn - sm) * tw + abs(tn - tm) * th) / max(fp, 1e-6)      # travel while the shutter is open, pixels
             r = 1.2 * max(c, mv * 0.5) + 1.5
             fw = _wide(hms[0], X, Y, tw, th, fp)
             es, et = r * fw / tw, r * fw / th
@@ -227,6 +229,7 @@ def draw_ink(img, d, off, hh, ww, hms, coc, foc, sc, now, secs, ink, wet_tau, op
     """a layer of ink. now: seconds since the layer began, per tap; puls: k x 5 (centre 0..1, width, r, g, b)"""
     H, W = img.shape[:2]
     N = hms.shape[0]
+    ja, jb = np.argmin(hms[:, 10]), np.argmax(hms[:, 10])
     tw, th = ww[0], hh[0]
     for Y in nb.prange(H):
         v = np.zeros(5, np.float32)
@@ -234,12 +237,13 @@ def draw_ink(img, d, off, hh, ww, hms, coc, foc, sc, now, secs, ink, wet_tau, op
         rgb = np.zeros(3)
         for X in range(W):
             s0, t0, w0, fp = _foot(hms[0], X, Y, tw, th)
-            sm, tm, wm, _ = _foot(hms[N // 2], X, Y, tw, th)
+            sm, tm, wm, _ = _foot(hms[ja], X, Y, tw, th)
+            sn, tn, _, _ = _foot(hms[jb], X, Y, tw, th)
             if w0 <= 0:
                 continue
             z = hms[0, 9] / w0
             c = coc * abs(foc - 1 / z) * sc
-            mv = (abs(s0 - sm) * tw + abs(t0 - tm) * th) / max(fp, 1e-6)
+            mv = 1.1 * (abs(sn - sm) * tw + abs(tn - tm) * th) / max(fp, 1e-6)      # travel while the shutter is open, pixels
             r = 1.2 * max(c, mv * 0.5) + 1.5
             fw = _wide(hms[0], X, Y, tw, th, fp)
             es, et = r * fw / tw, r * fw / th
@@ -606,7 +610,7 @@ class Film:
             n = max(n, COUNTS[2])
         ink = np.array(INKS[e.get("ink", "white")] if isinstance(e.get("ink", "white"), str) else e["ink"], float)
         P = L["pic"]
-        P5 = [[p] for p in self.spec["_pulses"] if p["layer"] == e["layer"] and p["t"] <= t <= p["t"] + p["secs"] * 1.15]
+        P5 = [[p] for p in self.spec["_pulses"] if p["layer"] == e["layer"] and p["t"] <= t <= (bc.when(self.spec, p["off"]) + 1.2 if "off" in p else p["t"] + p["secs"] * 1.15)]
         pu = np.zeros((len(P5), 5))
         for i, (p,) in enumerate(P5):
             q = (t - p["t"]) / p["secs"]
@@ -614,6 +618,9 @@ class Film:
             q = bc.ease(q, p.get("ease", "linear"))
             if p.get("swell"):                            # heat that gathers in one place
                 p = {**p, "gain": p.get("gain", 2.0) * q ** 1.5}
+            if "off" in p:                                # and cools from here
+                d = max(0.0, t - bc.when(self.spec, p["off"]))
+                p = {**p, "gain": p.get("gain", 2.0) * math.exp(-d / 0.10)}
             col = np.array(INKS[p["ink"]] if isinstance(p.get("ink"), str) else p.get("ink", ink))
             pu[i] = [a + (b - a) * q, p.get("width", 0.06), *(col * p.get("gain", 2.0) * ex)]
         glow = 0.0
@@ -684,6 +691,7 @@ def main():
     ap.add_argument("--half", action="store_true")
     ap.add_argument("--film", action="store_true")
     ap.add_argument("--draft", action="store_true", help="half size animatic")
+    ap.add_argument("--only", help="render just these frames now, no film file")
     ap.add_argument("--step", type=int, default=1, help="draft: render every n-th frame and hold it")
     ap.add_argument("--redo", help="frames to render again, for example 120-180")
     a = ap.parse_args()
@@ -703,7 +711,7 @@ def main():
     n = round(F.spec["duration"] * bc.FPS)
     redo = set(parse(a.redo)) if a.redo else set()
     t0, c = time.time(), 0
-    for f in range(n):
+    for f in parse(a.only) if a.only else range(n):
         p = d / f"{f:04d}.png"
         if f % a.step:
             q = d / f"{f - f % a.step:04d}.png"
@@ -716,6 +724,8 @@ def main():
         c += 1
         if c % 20 == 0:
             print(f, "of", n, round((time.time() - t0) / c, 2), "s a frame", flush=True)
+    if a.only:
+        return
     out = F.dir / ("draft.mp4" if a.draft else "raw.mp4")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", "30", "-i", str(d / "%04d.png"), "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-preset", "fast", "-crf", "20" if a.draft else "9",
                     "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv", str(out)], check=True)

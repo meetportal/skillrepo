@@ -47,6 +47,7 @@ def main():
     ap = argparse.ArgumentParser(description="Finish a marker-board film")
     ap.add_argument("id")
     ap.add_argument("name")
+    ap.add_argument("--sound", default="board_sound.py", help="another sound script in tools/, called with the id, writing mix.wav")
     ap.add_argument("--drive-mb", type=float, default=6.4)
     a = ap.parse_args()
     base = ROOT / "out/board" / a.id
@@ -59,7 +60,7 @@ def main():
         lines.append(" ".join(str(q) for q in x))
         print(lines[-1], flush=True)
 
-    say("sound", run([sys.executable, "tools/board_sound.py", a.id]).strip())
+    say("sound", run([sys.executable, f"tools/{a.sound}", a.id]).strip())
     say("mix", loud(base / "mix.wav", base / "loud.wav", 0.74), "small copy", loud(base / "mix.wav", base / "loud_small.wav", 0.66))
     fin, small = ROOT / "out/board/final", ROOT / "out/board/drive"
     fin.mkdir(exist_ok=True, parents=True)
