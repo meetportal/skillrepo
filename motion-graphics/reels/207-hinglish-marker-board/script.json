@@ -1,0 +1,60 @@
+{
+ "title": "Kaagaz ka shehar",
+ "language": "hinglish",
+ "voice_name": "Yashraj",
+ "voice": "cut from reel 139 by cut_voice.py, tempo 1.05",
+ "lines": [
+  {
+   "text": "Yeh hai aapka shehar.",
+   "gap_after": 0.16
+  },
+  {
+   "text": "Aur yeh, aapka ek hi post office.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Phir aapne cold email shuru kiya.",
+   "gap_after": 0.16
+  },
+  {
+   "text": "Poori list, ek hi din mein.",
+   "gap_after": 0.26
+  },
+  {
+   "text": "Jam.",
+   "gap_after": 0.3
+  },
+  {
+   "text": "Spam filter ne poora post office band kar diya.",
+   "gap_after": 0.36
+  },
+  {
+   "text": "Toh shehar mein naye chhote post office bane.",
+   "gap_after": 0.26
+  },
+  {
+   "text": "Har ek ka apna sending domain.",
+   "gap_after": 0.12
+  },
+  {
+   "text": "Roz thodi gaadiyan.",
+   "gap_after": 0.28
+  },
+  {
+   "text": "reply aa gaya!",
+   "gap_after": 0.26
+  },
+  {
+   "text": "Yeh shehar Mailinfra basata hai.",
+   "gap_after": 0.2
+  },
+  {
+   "text": "Free mein start karo.",
+   "gap_after": 0.1
+  },
+  {
+   "text": "Paise tab, jab kaam kare.",
+   "gap_after": 0.0
+  }
+ ]
+}

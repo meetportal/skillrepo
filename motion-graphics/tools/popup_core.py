@@ -326,7 +326,7 @@ def trace(W, H, cam, Q, QT, QP, buf, meta, tcnt, tlst, TS, tw, scnt, slst, lcnt,
                         for c in range(3): ir[c] += irr(sh, nx, ny, nz, c) * vis * P[33 + c] + bounce * (P[6 + c] * Lz + P[15 + c] * .5) * (.55 - .16 * c) * vis
                         # soft mirror of the room in gloss and wet ink
                         if gl > 0 or wet > 0:
-                            dn = dx * nx + dy * ny + dz * nz; envlook(envb, dx - 2 * dn * nx, dy - 2 * dn * ny, dz - 2 * dn * nz, rot, e3); fr = .04 + .96 * (1 + min(0., dn)) ** 5; f = min(fr * (gl * .8 + wet * 2.2), .7)
+                            dn = dx * nx + dy * ny + dz * nz; envlook(envb, dx - 2 * dn * nx, dy - 2 * dn * ny, dz - 2 * dn * nz, rot, e3); fr = .04 + .96 * (1 + min(0., dn)) ** 5; f = min(fr * (gl * .8 + wet * 1.0), .5)
                             spx += e3[0] * f * vis; spy += e3[1] * f * vis; spz += e3[2] * f * vis
                         if wet > 0:
                             for c in range(3): al[c] *= 1 - .25 * wet

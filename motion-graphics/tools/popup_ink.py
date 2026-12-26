@@ -43,7 +43,7 @@ class Sheet:
         y0, y1, x0, x1 = y.min(), y.max() + 1, x.min(), x.max() + 1; q = (slice(y0, y1), slice(x0, x1)); m = m[q]; c = np.broadcast_to(lin(col) if not isinstance(col, np.ndarray) or col.ndim == 1 else col, m.shape + (3,)).copy()
         if streak is not None: c *= streak[q][..., None]
         s.c[q] = s.c[q] * (1 - m[..., None]) + c * m[..., None]; s.a[q] = s.a[q] * (1 - m) + m; s.g[q] = s.g[q] * (1 - m) + gloss * m; s.e[q] *= 1 - m
-        T = np.full(m.shape, s.now, F) if t is None else t[q]; s.t[q] = np.where(m > .4, T, s.t[q])
+        T = np.full(m.shape, s.now, F) if t is None else t[q]; s.t[q] = np.where((m > .4) | (s.a[q] < .5) & (T > 0), T, s.t[q])
 
     def line(s, pts, w=.09, col=INK, closed=False, wob=None, taper=.5, raw=False, sil=True, dt=0., alpha=1.):
         p = np.asarray(pts, float) if raw else s.hand(pts, closed, wob); n = len(p); u = np.linspace(0, 1, n); pr = 1 + .16 * np.interp(u, np.linspace(0, 1, 6), s.rng.normal(0, 1, 6))
@@ -51,7 +51,7 @@ class Sheet:
         q = s.px(p) * 16; m = np.zeros((s.H, s.W), np.uint8); T = np.zeros((s.H, s.W), F) if dt else None
         for i in range(n - 1):
             a, b = tuple(int(v) for v in q[i]), tuple(int(v) for v in q[i + 1]); th = max(1, int(round(w * s.k * pr[i]))); cv2.line(m, a, b, 255, th, cv2.LINE_AA, 4)
-            if dt: cv2.line(T, a, b, float(s.now + dt * u[i]) + 1e-5, th + 3, cv2.LINE_8, 4)
+            if dt: cv2.line(T, a, b, float(s.now + dt * u[i]) + 1e-5, th + 12, cv2.LINE_8, 4)
         mf = m.astype(F) / 255
         mf = np.clip((mf + s.fibre()[:s.H, :s.W] * .5 * (mf > .02) - .5) * 2.2 + .5, 0, 1) * alpha
         s._put(mf, col, T, .55)

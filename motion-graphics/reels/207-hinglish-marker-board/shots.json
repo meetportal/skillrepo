@@ -1,0 +1,74 @@
+[
+ {
+  "id": "shehar",
+  "from": 0,
+  "to": 59,
+  "what": "A yellow marker as tall as a tower draws the road edge; the paper town folds up behind it."
+ },
+ {
+  "id": "ek-hi",
+  "from": 60,
+  "to": 140,
+  "what": "The old post office close; a red marker rings it, EK HI stands up in front."
+ },
+ {
+  "id": "cold-email",
+  "from": 141,
+  "to": 207,
+  "what": "Street level: a COLD EMAIL van stops in front of the lens, more vans come out of the gate."
+ },
+ {
+  "id": "poori-list",
+  "from": 208,
+  "to": 281,
+  "what": "Crane up over the town: vans fill the roads, POORI LIST."
+ },
+ {
+  "id": "jam",
+  "from": 282,
+  "to": 314,
+  "what": "Long lens: bumper to bumper, JAM falls on the queue."
+ },
+ {
+  "id": "spam",
+  "from": 315,
+  "to": 417,
+  "what": "The light dies, a black marker writes SPAM across the post office, the whole town falls flat."
+ },
+ {
+  "id": "naya-kaagaz",
+  "from": 418,
+  "to": 510,
+  "what": "A fresh paper roll runs over the ruined town; the camera swoops down as three small post offices stand up."
+ },
+ {
+  "id": "domain",
+  "from": 511,
+  "to": 579,
+  "what": "Pass along the three offices; each DOMAIN board switches on."
+ },
+ {
+  "id": "roz-thodi",
+  "from": 580,
+  "to": 630,
+  "what": "From above: one van at a time leaves, ROZ THODI."
+ },
+ {
+  "id": "reply",
+  "from": 631,
+  "to": 672,
+  "what": "A green van arrives, REPLY! stands up, paper confetti, the town hops."
+ },
+ {
+  "id": "mailinfra",
+  "from": 673,
+  "to": 745,
+  "what": "Dusk: windows light, MAILINFRA rises over the roofs."
+ },
+ {
+  "id": "offer",
+  "from": 746,
+  "to": 860,
+  "what": "Night: FREE MEIN START KARO, mailinfra.co and PAISE TAB, JAB KAAM KARE rise one behind the other; vans keep passing."
+ }
+]

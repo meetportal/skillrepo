@@ -172,16 +172,16 @@ def scene(t):
 def _shehar(t, u, a, S):
     k = ss((t + .3) / 2.5); tip = 1.0 + 10.6 * io((t + .45) / 1.95)
     S['cam'] = (mix((-4.2, -14.5, 5.2), (-2.0, -25, 13.5), k), mix((1.0, 12, 7.2), (0, 10, 6.6), k), mix(49, 42, k))
-    S['items'] = ground0() + [dict(tex='curb', at=(3.4, -16.2), size=META['curb'], decal=True, sheet=0, prog=cl((tip + 15.6) / 32), wet=1., dry=2.)]
+    S['items'] = ground0() + [dict(tex='curb', at=(3.4, -16.2), size=META['curb'], decal=True, sheet=0, prog=cl((tip + 15.6) / 32), wet=.3, dry=2.)]
     S['items'] += town0(lambda n, x, y, i: pop(t, -.95 + (y + 12) * .036 + abs(x) * .010) if n != 'po' else 90 - 22 * math.exp(-max(0, t) * 4.5) * math.cos(8 * t))
-    S['lathes'] = [marker((3.5, tip, .0 + 7 * ss((t - 1.35) / .5)), 20, 35, '#d8241c')]
+    S['lathes'] = [marker((3.5, tip, .0 + 7 * ss((t - 1.35) / .5)), 20, 35, '#f6b01c')]
     S['items'] = [q for q in S['items'] if q.get('decal') or not (q['at'][1] < -5 or (q['at'][1] < 0 and abs(q['at'][0]) < 6))]; S['focus'] = mix(26, 36, k); S['ap'] = .16
 
 
 def _ek_hi(t, u, a, S):
     k = ss((t - a) / 1.55); S['cam'] = (mix((13.5, -7.5, 5.6), (5.6, -11.5, 4.4), k * .9 + u * .1), mix((-.4, 13, 7.0), (-.1, 13, 5.4), k), mix(48, 53, k), mix(0, -3, k))
     p = ss((t - w(5) + .1) / 1.3); T = TRACK['ring']; m = np.interp(p * .985, T[:, 0], T[:, 1]), np.interp(p * .985, T[:, 0], T[:, 2]); lifted = 34 * ss((t - w(5) - 1.12) / .55)
-    S['items'] = ground0() + [dict(tex='ring', at=(0, 6.6), size=META['ring'], decal=True, sheet=0, prog=p, wet=1., dry=1.2)] + town0(lambda n, x, y, i: 90. + 2.5 * math.sin(t * 7 + i) * math.exp(-(t - a) * 3), skip=())
+    S['items'] = ground0() + [dict(tex='ring', at=(0, 6.6), size=META['ring'], decal=True, sheet=0, prog=p, wet=.35, dry=1.2)] + town0(lambda n, x, y, i: 90. + 2.5 * math.sin(t * 7 + i) * math.exp(-(t - a) * 3), skip=())
     S['items'] = [q for q in S['items'] if q.get('decal') or not (q['at'][1] < 8 and abs(q['at'][0]) < 24)]
     S['items'] += [rise('w_ekhi', 2.2, .4, t, w(7) - .1)]
     S['lathes'] = [marker((m[0], 6.6 + m[1], lifted), 28, -20 - 40 * p, '#d8241c')]; S['focus'] = 18; S['ap'] = .11

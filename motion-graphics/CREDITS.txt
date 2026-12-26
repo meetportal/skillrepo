@@ -27,3 +27,5 @@ FONTS AND ICONS
 
 ATTRIBUTION REQUIRED IN THE POST DESCRIPTION
 - none
+
+Reel 207 (paper town): room light and backdrop "Artist Workshop" and table wood "Wood Table Worn" from Poly Haven (CC0). Fonts Londrina Solid and Caveat Brush (SIL Open Font License 1.1, licence files in reels/207-hinglish-marker-board/fonts). All drawings and effects are computed by the tools in this repo.
