@@ -7,7 +7,13 @@ import slot_core as sc
 
 
 def events(spec):
-    ev = sc.Drums(spec).events()
+    ev = []
+    for e in sc.Drums(spec).events():                            # drums that were already running when the film starts
+        if e.get("end", e["t"]) <= 0.05:
+            continue
+        if e["t"] < 0:
+            e["t"], e["speed"] = 0.0, [q for q in e["speed"] if q[0] >= 0]
+        ev.append(e)
     for m in spec.get("moves", []):
         t = sc.when(spec, m["at"])
         for p in (m["part"] if isinstance(m["part"], list) else [m["part"]])[:1]:
@@ -33,7 +39,7 @@ def events(spec):
         if "until" in e:
             e["end"] = sc.when(spec, e.pop("until"))
         ev.append(e)
-    return sorted(ev, key=lambda e: e["t"])
+    return sorted([e for e in ev if e["t"] < spec["duration"]], key=lambda e: e["t"])
 
 
 def write(rid, film="film.json"):
