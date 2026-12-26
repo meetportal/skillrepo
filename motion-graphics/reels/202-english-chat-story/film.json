@@ -25,7 +25,7 @@
            "chat": [{"at": 0, "chat": "hook"}, {"at": 5.4, "chat": "plan"}, {"at": 10.6, "chat": "known"}, {"at": 12.8, "chat": "again"}]},
   "one": {"room": "trio", "at": [-0.090, -0.10], "turn": 7, "body": "#0F5F5B", "chat": "one", "wakes": [13.70]},
   "two": {"room": "trio", "at": [0.0, 0.0], "turn": -5, "body": "#4A3A8C", "chat": "two", "wakes": [14.1]},
-  "three": {"room": "trio", "at": [0.090, 0.10], "turn": 6, "body": "#8A6A1C", "chat": "three", "wakes": [14.7]},
+  "three": {"room": "trio", "at": [0.090, 0.10], "turn": 6, "body": "#1B3F8F", "chat": "three", "wakes": [14.7]},
   "driver": {"room": "car", "at": [0.012, 0.085], "turn": -6, "lift": 0.002, "body": "#2A2D33", "chat": "driver"},
   "client": {"room": "dawn", "at": [0.0, 0.02], "turn": 5, "body": "#C9CCD1", "chat": "client"},
   "last": {"room": "dawn", "at": [-0.02, -0.17], "turn": -4, "body": "#2A2D33", "chat": "offer"}
@@ -43,16 +43,16 @@
   "known": {"me": "nova", "title": "The crew", "members": ["nova", "dex", "milo", "wheels"], "events": [
     {"kind": "tint", "at": 10, "color": "#5A0B08", "amount": 0.85},
     {"at": 10.72, "from": "milo", "name": true, "kind": "photo", "w": 330, "h": 250, "brackets": "#FF2B24"},
-    {"at": 11.68, "from": "milo", "text": "Face\nknown.", "size": 88, "accent": "red"},
+    {"at": 11.68, "from": "milo", "text": "Blocked.", "size": 88, "accent": "red"},
     {"at": 12.05, "kind": "read", "by": ["dex", "wheels", "nova"], "r": 17}]},
   "again": {"me": "nova", "title": "The crew", "members": ["nova", "dex", "milo", "wheels"], "events": [
-    {"at": 12.93, "from": "nova", "text": "Plan\nB.", "size": 150, "align": "center"}]},
+    {"at": 12.86, "from": "nova", "text": "Plan\nB.", "size": 150, "align": "center"}]},
   "one": {"me": "x", "head": 0, "composer": 0, "events": [{"at": 13.80, "from": "a", "until": 15.22, "text": "New", "size": 150, "accent": "teal", "align": "center", "y": 330},
-    {"at": 15.28, "from": "a", "kind": "photo", "w": 390, "h": 843, "accent": "teal", "seal": "#16C7BE", "align": "center", "y": 0}]},
+    {"at": 15.28, "from": "a", "kind": "photo", "w": 390, "h": 843, "label": "New\ndomain", "accent": "teal", "seal": "#16C7BE", "align": "center", "y": 0}]},
   "two": {"me": "x", "head": 0, "composer": 0, "events": [{"at": 14.14, "from": "a", "until": 15.22, "text": "sending", "size": 88, "accent": "violet", "align": "center", "y": 350},
-    {"at": 15.28, "from": "a", "kind": "photo", "w": 390, "h": 843, "accent": "violet", "seal": "#8C6BFF", "align": "center", "y": 0}]},
-  "three": {"me": "x", "head": 0, "composer": 0, "events": [{"at": 14.74, "from": "a", "until": 15.22, "text": "domains", "size": 84, "accent": "yellow", "align": "center", "y": 350},
-    {"at": 15.28, "from": "a", "kind": "photo", "w": 390, "h": 843, "accent": "yellow", "seal": "#FFC53A", "align": "center", "y": 0}]},
+    {"at": 15.28, "from": "a", "kind": "photo", "w": 390, "h": 843, "label": "New\ndomain", "accent": "violet", "seal": "#8C6BFF", "align": "center", "y": 0}]},
+  "three": {"me": "x", "head": 0, "composer": 0, "events": [{"at": 14.74, "from": "a", "until": 15.22, "text": "domains", "size": 84, "accent": "blue", "align": "center", "y": 350},
+    {"at": 15.28, "from": "a", "kind": "photo", "w": 390, "h": 843, "label": "New\ndomain", "accent": "blue", "seal": "#1F6BFF", "align": "center", "y": 0}]},
   "driver": {"me": "nova", "title": "Wheels", "members": ["wheels"], "events": [
     {"at": 10, "from": "nova", "text": "Main domain?", "size": 44},
     {"at": 18.0, "secs": 0.9, "kind": "typing", "from": "wheels"},
@@ -64,7 +64,9 @@
   "offer": {"me": "nova", "look": "day", "title": "Mailinfra", "members": ["mail"], "events": [
     {"at": 23.12, "from": "mail", "text": "Start\nfree.", "size": 118, "accent": "blue"},
     {"at": 24.25, "from": "mail", "text": "mailinfra.co", "size": 58, "accent": "blue"},
-    {"at": 25.80, "from": "mail", "text": "Pay only when\nit's working.", "size": 48, "accent": "green"}]}
+    {"at": 25.80, "from": "mail", "text": "Pay only when\nit's working.", "size": 48, "accent": "green"},
+    {"at": 26.72, "secs": 0.55, "kind": "typed", "text": "We're in."},
+    {"at": 27.32, "from": "nova", "text": "We're in.", "size": 56, "accent": "yellow"}]}
  },
  "cast": {
   "p1": {"room": "desk", "prop": "slab", "size": [0.026, 0.0235, 0.024], "text": "in.", "at": [-0.02, -0.1, -0.03]},
@@ -84,7 +86,7 @@
   "crew": {"room": "desk", "prop": "envelope", "count": 18, "cols": 4, "gap": [0.035, 0.0185], "big": 0.62, "seal": "#FF7A1A", "at": [0, -0.09, -0.05], "rot": [0, 0, 0], "until": 12.8},
   "n1": {"room": "desk", "prop": "envelope", "big": 0.62, "seal": "#16C7BE", "at": [0.0, 0.052, 0], "from": 16.0},
   "n2": {"room": "desk", "prop": "envelope", "big": 0.62, "seal": "#8C6BFF", "at": [-0.008, 0.012, 0], "rot": [0, 0, 6], "from": 16.0},
-  "n3": {"room": "desk", "prop": "envelope", "big": 0.62, "seal": "#FFC53A", "at": [0.006, -0.020, 0], "rot": [0, 0, -5], "from": 16.0},
+  "n3": {"room": "desk", "prop": "envelope", "big": 0.62, "seal": "#1F6BFF", "at": [0.006, -0.020, 0], "rot": [0, 0, -5], "from": 16.0},
   "main": {"room": "car", "prop": "envelope", "big": 2.5, "seal": "#FF7A1A", "at": [-0.004, -0.128, 0.003], "rot": [-90, 0, 4]},
   "belt": {"room": "car", "prop": "belt", "at": [-0.004, -0.060, 0.0005], "rot": [0, 0, 6], "half": 0.066, "high": 0.0080, "wide": 0.032}
  },
@@ -136,7 +138,7 @@
  ],
  "views": {
   "hook": {"room": "desk", "at": {"phone": "lead", "ui": [190, 560]}, "az": 14, "el": 40, "dist": 0.174, "fov": 27, "fstop": 17, "roll": -4, "shift": [10, -190]},
-  "rise": {"room": "desk", "run": true, "at": [0.0, 0.062, 0.052], "from": [0.045, -0.40, 0.30], "fov": 20, "fstop": 8},
+  "rise": {"room": "desk", "run": true, "at": [0.0, 0.062, 0.052], "from": [0.045, -0.40, 0.30], "fov": 20, "fstop": 9, "focus": [0, 0.135, 0.085]},
   "watch": {"room": "desk", "run": true, "at": [0.004, 0.150, 0.164], "from": [0.105, -0.17, 0.115], "fov": 25, "fstop": 6},
   "planA": {"room": "desk", "at": {"phone": "lead", "ui": [195, 560]}, "az": -30, "el": 60, "dist": 0.19, "fov": 27, "fstop": 9, "roll": 5, "shift": [-30, -110]},
   "crowd": {"room": "desk", "run": true, "at": [0.0, 0.110, 0.078], "from": [-0.075, -0.17, 0.120], "fov": 34, "fstop": 9, "focus": [0, 0.085, 0.012]},
@@ -149,15 +151,15 @@
      {"at": {"phone": "one", "ui": [205, 425]}, "az": 9, "el": 46, "dist": 0.172, "k": 0.10},
      {"at": {"phone": "two", "ui": [195, 440]}, "az": -6, "el": 48, "dist": 0.175, "k": 0.25},
      {"at": {"phone": "three", "ui": [195, 440]}, "az": 2, "el": 46, "dist": 0.185, "k": 0.46},
-     {"at": [0.0, 0.0, 0.0], "az": -14, "el": 56, "dist": 0.50, "k": 0.84},
-     {"at": [0.0, 0.0, 0.0], "az": -17, "el": 57, "dist": 0.47, "k": 1.0}]},
+     {"at": [0.0, 0.0, 0.0], "az": -14, "el": 56, "dist": 0.52, "k": 0.84},
+     {"at": [0.0, 0.0, 0.0], "az": -17, "el": 57, "dist": 0.49, "k": 1.0}]},
   "single": {"room": "desk", "run": true, "at": [-0.004, 0.120, 0.088], "from": [0.17, -0.125, 0.075], "fov": 34, "fstop": 9, "focus": [0, 0.075, 0.012]},
   "car": {"room": "car", "at": [0.0, -0.005, 0.01], "az": -10, "el": 66, "dist": 0.345, "fov": 29, "fstop": 6, "shift": [0, -40], "roll": -4},
   "inside": {"room": "desk", "run": true, "at": [0.0, 0.10, 0.040], "from": [0.012, 0.257, 0.058], "fov": 62, "fstop": 9},
   "reply": {"room": "dawn", "at": {"phone": "client", "ui": [195, 560]}, "az": -24, "el": 44, "dist": 0.205, "fov": 27, "fstop": 9, "roll": 4, "shift": [-20, -100]},
   "offer": {"room": "dawn", "fov": 27, "shift": [0, -140], "fstop": 7, "path": [
      {"at": {"phone": "last", "ui": [195, 545]}, "az": 16, "el": 50, "dist": 0.175},
-     {"at": {"phone": "last", "ui": [195, 500]}, "az": -6, "el": 62, "dist": 0.215}]}
+     {"at": {"phone": "last", "ui": [195, 470]}, "az": -6, "el": 62, "dist": 0.222}]}
  },
  "shots": [
   {"view": "hook", "from": 0, "what": "the message", "move": {"in": 0.10, "x": 0.06}},

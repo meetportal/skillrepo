@@ -363,7 +363,10 @@ def draw(cv, spec, phone, t):
                 cv.drawCircle(x + 26 + j * 22, y + h / 2 - 4.5 * max(0, u), 7.2, paint(ink, a * (0.45 + 0.5 * max(0, u))))
         elif k == "photo":
             bubble(cv, x, y, w, h, bg, mine, a)
-            pic_envelope(cv, x + w * 0.18, y + h * 0.5 - w * 0.64 * 0.34, w * 0.64, seal=e.get("seal", "#FF7A1A"))
+            up = h * 0.13 if e.get("label") else 0
+            pic_envelope(cv, x + w * 0.18, y + h * 0.5 - w * 0.64 * 0.34 - up, w * 0.64, seal=e.get("seal", "#FF7A1A"))
+            for j, q in enumerate(e.get("label", "").split("\n")):
+                text(cv, q, x + w / 2, y + h * 0.5 + w * 0.36 + j * 76 - up * 0.4, 80, ink, a, 680, "center")
             if e.get("brackets"):
                 q = 1 - cc.smooth((t - m["a"] - 0.15) / 0.35)
                 d = 16 + 30 * q

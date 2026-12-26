@@ -6,6 +6,7 @@ import hashlib
 import importlib.util
 import json
 import math
+import os
 import pathlib
 import sys
 import tempfile
@@ -265,11 +266,12 @@ def track(s, part, t):
     return r
 
 
-def stamp(spec, v, room):
+def stamp(spec, v, room, t):
+    """changes with everything this picture shows: tools, own props, phones, and only those actors that are there at the time"""
     src = "".join((cc.ROOT / "tools" / f).read_text() for f in ("chat_props.py",))
     own = cc.ROOT / "reels" / spec["id"] / "place.py"
     ph = {n: {k: x for k, x in p.items() if k not in ("chat", "wakes", "sleeps")} for n, p in spec["phones"].items() if p["room"] == room}
-    cast = {n: a for n, a in spec.get("cast", {}).items() if a["room"] == room}
+    cast = {n: a for n, a in spec.get("cast", {}).items() if a["room"] == room and not ("from" in a and t < cc.when(spec, a["from"])) and not ("until" in a and t >= cc.when(spec, a["until"]))}
     return hashlib.md5(json.dumps([src, own.read_text() if own.exists() else "", ph, cast, spec.get("rooms", {}).get(room)], sort_keys=True).encode()).hexdigest()
 
 
@@ -331,7 +333,6 @@ def main():
         v = s["views"][n]
         if st is None or st.room != v["room"]:
             st = Stage(s, v["room"], a.threads)
-            sign0 = stamp(s, v, v["room"])
         d = base / n
         d.mkdir(parents=True, exist_ok=True)
         J = jobs(s, n, a.quality == "look")
@@ -341,8 +342,11 @@ def main():
         k = v.get("quality", 1.0)
         for tag, cam, t in J:
             act = [cc.pose_matrix(s, m, q, t).round(6).tolist() for m, (_, q) in st.S.actors.items()] + [track(s, p, t).round(4).tolist() for p in ("head", "wheel")] + [cc.phone_matrix(s["phones"][m], t).round(6).tolist() for m in st.S.phones]
+            sign0 = stamp(s, v, v["room"], t)
             sign = hashlib.md5(json.dumps([sign0, cam.R.round(7).tolist(), cam.pos.round(7).tolist(), cam.fov, cam.fstop, cam.focus, cam.shift.tolist(), act, spp * k, {q: np.round(x, 3).tolist() for q, x in lights(s, v["room"], t).items()} if tag[0] == "f" else 0, t if st.S.own and hasattr(st.S.own, "drive") else 0]).encode()).hexdigest()
             f = d / f"{tag}.npz"
+            if f.exists() and n in os.environ.get("CHAT_KEEP", "").split(","):     # you know better: keep the pictures of these views
+                continue
             if f.exists():
                 try:
                     if str(np.load(f)["sign"]) == sign:

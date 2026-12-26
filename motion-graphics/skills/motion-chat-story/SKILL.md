@@ -16,13 +16,13 @@ A phone floated in dark bokeh for the whole film. No table, no room, no shadow. 
 ## The story in pictures
 
 - **One message, one picture.** A shot carries one key message of one to four words, 110 px high or more, better 200. Older messages may stay above it, out of focus.
-- **The chat says something else than the voice.** Voice: "And now the guard knows our face." Screen: a photo with red brackets, "Face known.", three small faces that have read it, and nobody writes.
+- **The chat says something else than the voice.** Voice: "And now the guard knows our face." Screen: a photo with red brackets, "Blocked.", three small faces that have read it, and nobody writes.
 - **Silence is acting.** Typing dots that stop, read marks without an answer, a word taken back in the composer. Use one such moment per film.
 - **A message leaves the phone once or twice**, at the point where talk turns into fact. It rises out of the glass, flies, and lands with weight on its word.
 - **Another room for another person.** Two to four rooms; time of day tells the turn: night for the problem, first sun for the answer.
 - **Bad and good never look alike.** Bad: one red lamp, the others almost out, things thrown about. Good: warm light out of an open door, green eye, one calm envelope at a time.
 - **First frame is a poster**: a big message that promises trouble, and dots that already move.
-- **The offer is a chat too**: START FREE large, then the address, then the pay line in two lines ("Pay only when / it's working."), so nobody reads "pay once". The camera still moves.
+- **The offer is a chat too**: START FREE large, then the address, then the pay line in two lines ("Pay only when / it's working."), so nobody reads "pay once". After the last line one more thing happens: somebody answers.
 
 A shape that works for 28 s: macro of the first message (1.7 s) → the plan climbs out of the phone (4, two views) → plan A, typed (1) → the crowd rushes (2) → macro: from where (1.5) → alarm (1) → the chat goes quiet (2) → plan B (1) → flight over new phones (2.5) → one at a time (2) → another room (2) → from inside the vault (1) → the answer at dawn (1.5) → offer (5.5).
 
@@ -88,7 +88,7 @@ Times are seconds in the film, or `{"word": i, "end": true, "plus": s}`, `{"line
 | typing | `from`, `secs`: the dots |
 | typed | `text`, `secs` in the composer, uneven like a person; `script: [[0, "Hey"], [0.5, "He"], [0.8, "Hello"]]` for words taken back |
 | read | `by: [...]`, `text`: faces that have seen it |
-| photo | an envelope, `seal` colour, `brackets` colour for a scan |
+| photo | an envelope, `seal` colour, `brackets` colour for a scan, `label` words under it |
 | system, missed, tint | a grey line, a missed call, the whole screen in a colour |
 
 Lines set with `\n` stay as they are and shrink to fit. Give big messages `\n` yourself.
