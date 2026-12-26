@@ -13,3 +13,12 @@ Faults met on the way:
 2. A camera path that crosses an arch goes through its letters. Check the height at the crossing.
 3. Letters seen from behind are mirrored; put a second word on the back.
 4. Two boards one centimetre apart flicker; keep seven.
+
+## After ENGINE-READY.md
+
+The shared engine arrived while this film was already in its full render, so film B stays on `engine/`. The shared branch is merged here. What `tools/drive*` would need to make this film from a film file:
+
+1. A dry land material: sand on the flat, scanned rock laid on steep faces from the side (two directions), bands of colour by height. `land` only knows grass, dry grass and rock by slope.
+2. Two roads that share an entry: edge lines and shoulders must stop where the other road lies, or a strip of sand closes the mouth of the side road (`_join` in `desert.py`, `inn` in `engine/pv.py`).
+3. A shot that runs backwards: mail bursts read from a clock that goes down, together with `s`, the route and the sun.
+4. `build_<name>` with models from the reel folder (`make_vans.py`, `make_letters.py` write plain npz meshes).
