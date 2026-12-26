@@ -555,7 +555,7 @@ class Machine:
         p = K.part("lever", (q["x"] + 0.030, q["y"], q["z"]))
         L = q["len"]
         K.rod("lever-hub", (0, 0, 0), 0.030, 0.036, m["chrome"], p, "x", 40, 0.005)
-        K.lathe("lever-arm", [(0.0, 0.0), (0.015, 0.0), (0.0135, L * 0.5), (0.0115, L * 0.86), (0.017, L * 0.875), (0.017, L * 0.90), (0.010, L * 0.91), (0, L * 0.91)], m["chrome"], p, (0, 0, 0), "z", 32)
+        K.lathe("lever-arm", [(0.0, 0.0), (0.015, 0.0), (0.0135, L * 0.5), (0.0115, L * 0.86), (0.017, L * 0.875), (0.017, L * 0.90), (0.010, L * 0.915), (0.010, L * 0.945), (0, L * 0.945)], m["chrome"], p, (0, 0, 0), "z", 32)
         K.ball("lever-ball", (0, 0, L + 0.02), 0.047, m["ball"], p, 56)
         p.rotation_euler = (math.radians(self.spec.get("lever_rest", 12)), 0, 0)
         p["home_rot"] = tuple(p.rotation_euler)

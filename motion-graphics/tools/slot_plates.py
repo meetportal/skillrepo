@@ -50,12 +50,19 @@ def steady(spec, shot):
     return {g: np.round(L[0][g], 4).tolist() for g in groups_on(spec, shot) if g not in ("marquee", "pay") and all(np.abs(x[g] - L[0][g]).max() < 1e-3 for x in L)}
 
 
+def made(spec):
+    """changes with the machines, the art style and the film's own room, so old plates are never used for a new machine"""
+    p = pathlib.Path(spec.get("dir", ".")) / "place.py"
+    t = json.dumps([spec.get("machines"), spec.get("machine"), spec.get("art_style"), spec.get("asleep")], sort_keys=True) + (p.read_text() if p.exists() else "")
+    return hashlib.sha1(t.encode()).hexdigest()[:8]
+
+
 def request(spec, shot, t, kind, border=None):
     cam = sc.view_at(spec, shot, t)
     v = spec["views"][shot["view"]]
     r = {"cam": {k: np.round(cam[k], 5).tolist() for k in cam if k in (*sc.KEYS, "at", "px", "focus")}, "parts": sc.parts_at(spec, t), "coins": coins_at(spec, shot, t),
          "hide": sorted(shot.get("hide", v.get("hide", []))), "groups": groups_on(spec, shot), "border": border, "kind": kind, "variant": shot.get("variant", v.get("variant", 0)),
-         "rev": spec.get("rev", 0), "room": spec["place"]}
+         "rev": spec.get("rev", 0), "room": spec["place"], "made": made(spec)}
     if kind != "still":
         r["steady"] = steady(spec, shot)
     if kind == "trace" or kind == "patch":

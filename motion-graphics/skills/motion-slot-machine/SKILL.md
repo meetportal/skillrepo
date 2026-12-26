@@ -15,10 +15,11 @@ You are filming a machine you want to touch, in a room where something is at sta
 - Three small reels with icons nobody could read, and a label below that did the talking.
 - Caption pills repeating the voice, soft bokeh instead of a place, a neat diagram as the inside of the machine, a sign as the ending.
 - In the first tests of this engine: a lamp mirrored as a white blob over a sign, exploded parts that left the frame before anyone saw them, an old word still on the drums after the machine had changed, all signs lit at once so nothing was the subject.
+- Tokens lying inside the metal of the tray, one token frozen in the air behind a cut, a blurred cherry stem that read as a seven, an R whose leg hid behind a post (REPLY became BEPLY).
 
 ## The story in pictures
 
-- **One idea a picture.** If the drums speak, leave the pay glass empty (`"text": ""`) and the marquee quiet.
+- **One idea a picture.** If the drums speak, put symbols on the pay glass (`"text": "", "tiles": ["envelope", "star", ...]`; an empty glass looks unfinished) and the marquee quiet.
 - **Five letters is a gift**: INBOX, REPLY, START, BLOCK, SETUP, TRUST. Four letters plus a symbol: SPAM + skull, FREE + envelope, GONE + burnt envelope. A symbol first: invoice + GAYA.
 - **Suspense is a drum that crawls**: I N B O and the last drum slides past the X. The same word lands complete in the second half; that is the pay-off.
 - **The same object carries problem and fix**: one slot becomes five, the cabinet changes colour, the word that failed lands.
@@ -60,9 +61,9 @@ tools/slot.sh film 212-my-film
 tools/slot.sh finish 212-my-film my-name
 ```
 
-Order: voice, plan, `check`, `look` at every shot, stills side by side, critic, `plates`, `film`, `finish`. In a remote session run long steps detached and wait in the same turn. Plates have a hash as a name: change one shot and only that shot is traced again. Raise `"rev"` in film.json after you change the machine, room or art itself.
+Order: voice, plan, `check`, `look` at every shot, stills side by side, critic, `plates`, `film`, `finish`. In a remote session run long steps detached and wait in the same turn. Plates have a hash as a name: change one shot and only that shot is traced again. The name covers the film's machines and its own room; raise `"rev"` after you change the engine's machine, room or art. Two workers: a second run of `slot_plates.py` with `--backwards` starts at the other end; about 4 GB each, not three at once.
 
-Times on four cores without a GPU, quality `good`, with the parlour: still view 2 to 2.5 minutes; key of a flight 75 s (a flight of 2.7 s has 14); patch with the lever or needle 5 to 12 s a frame; patch full of tokens 20 to 40 s; camera and parts moving together 60 s a frame. A film like reel 212 takes about 3 hours of tracing, 10 to 15 minutes to develop, 5 to finish. The cheap film has two flights, no exploded machine and one pour: about 75 minutes. Tokens and exploded parts are what costs.
+Times on four cores without a GPU, quality `good`, with the parlour: still view 2 to 2.5 minutes; key of a flight 75 s (a flight of 2.7 s has 14); patch with the lever or needle 5 to 12 s a frame; patch full of tokens 20 to 40 s; camera and parts moving together 60 s a frame. Reel 212 took about 4 hours of tracing (with corrections, two workers), 8 minutes to develop all frames, 2 to finish. The cheap film has two flights, no exploded machine and one pour: about 75 minutes. Tokens and exploded parts are what costs.
 
 ## film.json
 
@@ -75,12 +76,12 @@ Times are seconds in the film, or `{"word": i}`, with `"end": true` and `"plus":
 | `machine` or `machines` | one, or two for before and after; a view takes the second with `"variant": 1`, both with `"all"` |
 | `strips.main` | what runs past while the drums turn |
 | `spins` | see below |
-| `signs` | `marquee`, `pay`: list of `{"at","text","style":{"glass","ink"},"letters"}`; `letters`: `[{"at","to":0 or 1,"secs","order"}]` lets letters die or light one by one |
+| `signs` | `marquee`, `pay`: list of `{"at","text","tiles","style":{"glass","ink"},"letters"}`; `letters`: `[{"at","to":0 or 1,"secs","order"}]` lets letters die or light one by one |
 | `lamps`, `light` | start levels; changes `{"at","set":{group: level or [r,g,b]},"secs","how"}`, `how` `fade snap fail warm` |
 | `chase` | `{"at","until","hz","depth"}` the bulbs take turns; keep hz under 2 |
 | `moves` | `{"part","at","secs","to":{x,y,z,rx,ry,rz},"ease"}` metres and degrees away from home; `secs: 0` puts it there; part `1:face` belongs to the second machine; z -99 is gone |
 | `coins` | `{"name","kind","at","secs","n"}`, kinds: `feed` thrown at the coin slot, `slots` one into each of five, `jackpot` bursts from the tray, `full` a full tray (`fill`) into which `n` more drop, `rain`. Also `pour` seconds, `power`, `rush` (over 1: most at the start), `shutter`. A pour belongs to the shot it starts in |
-| `views`, `shots` | cameras; `{"view","from","what"}` with `read` (`["marquee"]`: check that this sign stays in the safe area), `hide`, `zoom`, `hand`, `slide`, `exposure` |
+| `views`, `shots` | cameras; `{"view","from","what"}` with `frozen` (tokens and parts stay as the shot finds them, no patches), `read` (`["marquee"]`: check that this sign stays in the safe area), `hide`, `zoom`, `hand`, `slide`, `exposure` |
 | `hits` | `{"at","px"}` the camera takes a knock |
 | `sounds`, `room_tone` | extra sounds; drums, lever and tokens sound by themselves |
 | `grade` | `exposure contrast sat bloom vignette grain tint` |
@@ -97,6 +98,7 @@ Parts: `side_l side_r back base crown face drum0..4 marquee pay deck panel tray 
 
 - Key word on its word: `{"word": n, "plus": 0.1}`; the drum needs a hair longer than the voice.
 - A word must stand 0.6 s. Before a verdict let the drums run at least 0.7 s.
+- Keep cherries out of `strips.main`: blurred they look like a digit.
 
 ### Camera
 
@@ -104,6 +106,7 @@ Parts: `side_l side_r back base crown face drum0..4 marquee pay deck panel tray 
 
 - `check` wants at least six clearly different framings, no view over a quarter of the film, and neighbours that differ by 15 degrees of `az`, 12 of `el`, a third of `dist` or 0.2 m of place.
 - Low angles make the machine a giant; more than `el` -30 hides the drums behind the frame.
+- The posts between the drums hide the edge of a letter from the side: over `az` 20 look at every letter in a still.
 - From the side (`az` over 35) the letters shrink: go closer.
 - White blob on glass or lacquer: the key lamp is mirrored. Turn the camera 10 degrees or lower `key`.
 
@@ -132,6 +135,8 @@ Drums tick with their true speed, stops clunk, tokens ring at every contact of t
 - In a flight, reflections move with the surface they are on. With `every` 6 this is invisible at slow speed, not in fast flights.
 - Paper does not bend, tokens are the only free bodies, no people.
 - A lamp keeps its place; only level and colour change.
+- Lamps that stay at one level during a flight, patch or traced shot are stored as one sum: changing them means tracing that shot again. Lamps that change stay free.
+- A lamp group at zero during a shot is not traced; marquee and pay glass can still be lit later, without spill.
 - Fully traced frames (parts and camera together) are the expensive ones: keep them under 90 a film.
 - Sound is measured, never heard.
 

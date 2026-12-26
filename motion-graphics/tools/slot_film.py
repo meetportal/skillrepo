@@ -108,12 +108,13 @@ def mats(cam):
 def clean_depth(d, cam):
     """depth for the flights. The pane in front of the drums falsifies the traced depth, so the drums and what lies around them behind
     the glass get theirs from the known shape; mixed depths on silhouettes go to one side or the other"""
-    z = d["z"].astype(np.float32).copy()
+    h, w = d["z"].shape
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    # the pass holds the distance along the ray, the flight needs the depth along the view
+    z = d["z"].astype(np.float32) / np.sqrt(1 + ((x + 0.5 - cam.cx) / cam.f) ** 2 + ((y + 0.5 - cam.cy) / cam.f) ** 2)
     k = np.ones((3, 3), np.uint8)
     lo, hi = cv2.erode(z, k), cv2.dilate(z, k)
     z = np.where(hi - lo > 0.03 * lo, np.where(z - lo < hi - z, lo, hi), z)
-    h, w = z.shape
-    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
     ray = ((x + 0.5 - cam.cx) / cam.f)[..., None] * cam.R[0] + ((y + 0.5 - cam.cy) / cam.f)[..., None] * cam.R[1] + cam.R[2]
 
     def plane(yy):
@@ -159,7 +160,7 @@ class Film:
                 raise SystemExit(f"no plates for shot {i}: tools/slot.sh plates {self.spec['id']} {i}")
         return self.recs[i]
 
-    def plate(self, n, keep=7):
+    def plate(self, n, keep=4):
         if n in self.plates:
             self.plates.move_to_end(n)
             return self.plates[n]

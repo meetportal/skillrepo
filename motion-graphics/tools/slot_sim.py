@@ -145,6 +145,10 @@ def simulate(c, machine):
             if f < born[i] - 1:
                 loc[f - 1, i] = (0, 0, -99)
     loc, rot = loc[pre:], rot[pre:]
+    if full:                                               # tokens of the heap that came to rest somewhere else
+        z0 = t["z"] - 0.09
+        out = (loc[0, :full, 2] > t["z"] + 0.06) | (loc[0, :full, 2] < z0) | (loc[0, :full, 1] < -0.185)
+        loc[:, np.nonzero(out)[0]] = (0, 0, -99)
     if kind == "feed":                                     # the first few find the slot and are gone
         gin = 0
         for i in range(N):
