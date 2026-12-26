@@ -102,7 +102,7 @@ def pose(t):
             if 0 < u < .9:
                 p = h+[q.choice([-.5, .5]), -.35, q.uniform(-.7, .8)]+np.array([q.normal(0, 1.4), -q.uniform(1, 3.4), q.uniform(0, 2.4)])*u+[0, 0, -4.9*u*u]; o[f'c{i}'] = T(*p, rx=700*u, ry=q.uniform(-500, 500)*u, s=.55)
     if (s == 'burst' and t >= BURST) or s in ('slide', 'pit', 'rise', 'alag', 'last') or s == 'back':
-        if s == 'back': ts = 1.5*(1-ss((t-REV0+.12)/(REV1-REV0+.12))**.9)
+        if s == 'back': ts = .8*(1-ss((t-REV0+.1)/(REV1-REV0+.1)))
         elif s in ('burst', 'slide'): ts = (t-BURST)*RATE
         else: ts = SIMEND
         S = sim(ts)
