@@ -82,7 +82,7 @@ def behind(cv, s, t):
     n = s.name
     if n == "firki": big(cv, t, "SAARI DOR", 330, 190, 3.56, 9); big(cv, t, "EK SAATH!", 560, 200, 4.46, 9, SAFFRON)
     if n == "train": pass
-    if n == "fall": big(cv, t, "KAT", 300, 250, 9.0, 12, CREAM); big(cv, t, "GAYI!", 600, 260, 9.0, 12, (255, 60, 40))
+    if n == "fall": big(cv, t, "KAT", 300, 250, 9.0, 12, CREAM); big(cv, t, "GAYI!", 600, 260, 9.0, 12)
     if n == "ustaad": big(cv, t, "USTAAD", 320, 270, 13.80, 19, SAFFRON)
     if n == "three": big(cv, t, "APNA", 300, 190, 15.56, 19, SAFFRON); big(cv, t, "DOMAIN", 530, 190, 16.28, 19)
     if n == "upar": big(cv, t, "ROZ THODI", 320, 180, 17.52, 20); big(cv, t, "UPAR", 545, 195, 18.18, 20, (120, 240, 160))

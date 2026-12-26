@@ -24,7 +24,7 @@ def turn(rx, ry, rz):
     return np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]]) @ np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]]) @ np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]])
 
 class Shot:
-    t0 = t1 = 0; name = ""; mode = "plate"; wide = 1.25; night = 0.0; sky = SKY1; sunp = dict(az=-14, el=6, power=4.5); town_f = 0; town_focus = None; spp = 48; act_f = 0; focus = None; seed = 3; keep = staticmethod(lambda x, y: True); blur = .5; soft = 2.0
+    t0 = t1 = 0; name = ""; mode = "plate"; wide = 1.25; night = 0.0; sky = SKY1; sunp = dict(az=-14, el=6, power=4.5); town_f = 0; town_focus = None; spp = 26; act_f = 0; focus = None; seed = 3; keep = staticmethod(lambda x, y: True); blur = .5; soft = 2.0
     def town(s, t): return np.array([0, 0, 24.0])
     def act(s, W): return []
 

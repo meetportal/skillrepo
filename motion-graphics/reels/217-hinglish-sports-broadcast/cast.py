@@ -113,7 +113,7 @@ class Cast:
 
     # ---- the cut, in centimetres
     def fibres(s):
-        R = np.random.default_rng(11); n = 120; nf = 210; ring = np.linspace(0, 2 * np.pi, 3, endpoint=False); L = 26.0
+        R = np.random.default_rng(11); n = 80; nf = 210; ring = np.linspace(0, 2 * np.pi, 3, endpoint=False); L = 26.0
         ply = R.integers(0, 3, nf); r1 = np.sqrt(R.uniform(0, 1, nf)) * .30; ph = R.uniform(0, 6.28, nf); tw = R.uniform(.9, 1.15, nf); stray = np.where(R.random(nf) < .12, R.uniform(.05, .28, nf), 0)
         gone = np.sort(R.uniform(0, 1, nf)) ** .8 * .85 + 8.42; gone = np.where(gone > SNAP - .05, SNAP, gone); top = np.argsort(-np.sin(ply * 2.09 + 1.3) - .2 * np.sin(ph)); g2 = np.empty(nf); g2[top] = gone; gone = np.minimum(g2, SNAP)
         fl = R.normal(size=(nf, 3)); d = (np.linspace(0, 1, n) ** 1.7) * L                                     # distance from the cut
