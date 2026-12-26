@@ -20,6 +20,15 @@ OPEN = 87.0                                               # degrees
 BASE = {"key": 1, "fill": 1, "sky": 1, "hall": 1, **{t: 1 for t in TIERS}, "sign00": 1, "sign01": 1, "sign1": 0, "dial": 1, "red": 0, "gold": 0, "heat": 0}
 
 
+def height(it):
+    """how tall a thing stands. mailbox sizes are [width, depth, height], all others [width, height, depth]"""
+    if "height" in it:
+        return it["height"]
+    if it["kind"] == "mailbox":
+        return it.get("size", (0.56, 0.32, 0.42))[2]
+    return it.get("size", {"envelope": (0, 0.36), "calendar": (0, 0.42), "letter": (0, 0.17), "crate": (0, 0.38)}.get(it["kind"], (0, 0.4)))[1]
+
+
 class PlanError(SystemExit):
     pass
 
@@ -290,9 +299,9 @@ class Film:
     def do_crush(self, e):
         """the ram comes down on a thing in the pit; `at` = steel meets steel"""
         n, t1 = e["item"], self.when(e["at"])
-        size = self.items[n].get("size", (0.56, 0.32, 0.42))
+        tall = height(self.items[n])
         p = self.x[n][self.i(t1)].copy()
-        top, k1, fall = p[2] + size[2], e.get("share", 0.34), e.get("secs", 0.45)
+        top, k1, fall = p[2] + tall, e.get("share", 0.34), e.get("secs", 0.45)
         t0 = t1 - fall
         a = self.i(t0)
         t = self.t[a:] - t0
@@ -300,7 +309,7 @@ class Film:
         s = np.clip((t - fall) / squash, 0, 1)
         k = 1 - (1 - k1) * smooth(s, "out")
         k = np.where(t > fall + squash, k1 + 0.012 * np.abs(spring(t - fall - squash, 9, 0.25, 0.35)), k)
-        z = np.where(t < fall, top + e.get("above", 1.5) * (1 - (t / fall) ** 1.7), p[2] + size[2] * k)
+        z = np.where(t < fall, top + e.get("above", 1.5) * (1 - (t / fall) ** 1.7), p[2] + tall * k)
         up = self.when(e["up"]) if "up" in e else None
         if up is not None:
             z += e.get("lift", 1.6) * smooth((self.t[a:] - up) / e.get("up_secs", 1.0), "soft")
@@ -410,7 +419,7 @@ class Film:
         self.seen["lift"][a:] = True
         for n, p in e.get("items", {}).items():
             p = p if isinstance(p, list) else [p, 0, 0]
-            self.x[n][a:, 0], self.x[n][a:, 1], self.x[n][a:, 2] = SHAFT + p[0], MID + p[1], z + (0.037 if self.spec.get("machine", {}).get("tag") else 0.002)
+            self.x[n][a:, 0], self.x[n][a:, 1], self.x[n][a:, 2] = SHAFT + p[0], MID + p[1], z + (0.042 if self.spec.get("machine", {}).get("tag") else 0.002)
             self.x[n][a:, 3:5] = 0
             self.x[n][a:, 5] = p[2] if len(p) > 2 else 0
             self.x[n][a:, 6] = 1

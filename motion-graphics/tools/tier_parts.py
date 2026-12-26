@@ -16,7 +16,7 @@ import tier_setup  # noqa: E402
 CACHE = tier_setup.CACHE
 PRINTS = CACHE.parent / "prints"
 COLOURS = {"blue": (0.020, 0.075, 0.30), "mint": (0.10, 0.50, 0.32), "yellow": (0.85, 0.42, 0.03), "coral": (0.80, 0.11, 0.06), "cream": (0.80, 0.70, 0.52), "red": (0.55, 0.018, 0.012),
-           "green": (0.02, 0.30, 0.09), "petrol": (0.012, 0.075, 0.080), "ink": (0.012, 0.014, 0.020), "white": (0.85, 0.83, 0.78), "grey": (0.30, 0.31, 0.31), "beige": (0.52, 0.42, 0.29),
+           "green": (0.006, 0.16, 0.045), "petrol": (0.012, 0.075, 0.080), "ink": (0.012, 0.014, 0.020), "white": (0.85, 0.83, 0.78), "grey": (0.30, 0.31, 0.31), "beige": (0.52, 0.42, 0.29),
            "brass": (0.72, 0.42, 0.12), "gold": (0.90, 0.48, 0.05), "orange": (0.85, 0.19, 0.02), "violet": (0.16, 0.07, 0.42), "teal": (0.02, 0.26, 0.27), "steel": (0.34, 0.35, 0.36), "black": (0.02, 0.02, 0.02)}
 
 
@@ -123,11 +123,21 @@ def mat(name, colour=(0.5, 0.5, 0.5), rough=0.45, metal=0.0, coat=0.0, tex=None,
         col = t.outputs[0]
     if wear:
         no = N.new("ShaderNodeTexNoise")
-        no.inputs["Scale"].default_value, no.inputs["Detail"].default_value = 9.0, 5
-        co = N.new("ShaderNodeTexCoord")
-        L.new(co.outputs["Object"], no.inputs["Vector"])
+        no.inputs["Scale"].default_value, no.inputs["Detail"].default_value = 24.0, 3
+        co, oi, ad = N.new("ShaderNodeTexCoord"), N.new("ShaderNodeObjectInfo"), N.new("ShaderNodeVectorMath")
+        ad.operation = "MULTIPLY_ADD"                     # every part is worn in other places
+        ad.inputs[1].default_value = (1, 1, 1)
+        L.new(co.outputs["Object"], ad.inputs[0])
+        cx = N.new("ShaderNodeCombineXYZ")
+        ml = N.new("ShaderNodeMath")
+        ml.operation, ml.inputs[1].default_value = "MULTIPLY", 40
+        L.new(oi.outputs["Random"], ml.inputs[0])
+        L.new(ml.outputs[0], cx.inputs[0])
+        L.new(ml.outputs[0], cx.inputs[2])
+        L.new(cx.outputs[0], ad.inputs[2])
+        L.new(ad.outputs[0], no.inputs["Vector"])
         rp = N.new("ShaderNodeMapRange")
-        rp.inputs[1].default_value, rp.inputs[2].default_value = 0.70 - 0.16 * wear, 0.72 - 0.16 * wear
+        rp.inputs[1].default_value, rp.inputs[2].default_value = 0.735 - 0.12 * wear, 0.755 - 0.12 * wear
         L.new(no.outputs[0], rp.inputs[0])
         mx = N.new("ShaderNodeMix")
         mx.data_type = "RGBA"
@@ -505,7 +515,7 @@ def crate(name, spec):
     """a plain wooden box with a word on it"""
     w, h, t = spec.get("size", (0.46, 0.38, 0.34))
     e = empty(name)
-    wood = mat("crate.wood", "beige", 0.7, tex="wood_table_worn", size=0.8, tint=0.7)
+    wood = mat("crate.wood", "beige", 0.7, tex="wood_table_worn", size=0.8, tint=0.7, bump=0)
     box(name + ".body", (w, t, h), wood, (0, 0, h / 2), bevel=0.006, parent=e)
     if spec.get("text"):
         im = print_image(name, spec["text"].split("|"), (w * 0.86, h * 0.6), spec.get("colour", "cream"), spec.get("ink", "ink"))

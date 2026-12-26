@@ -92,10 +92,10 @@ def machine(T):
     m = T.spec.get("machine", {})
     paint = tp.rgb(m.get("paint", "petrol"))
     trim = tp.rgb(m.get("trim", "brass"))
-    P = tp.mat("m.paint", paint, 0.42, 0.0, 0.25, tex="blue_metal_plate", size=0.9, bump=0.5, wear=0.55)
+    P = tp.mat("m.paint", paint, 0.42, 0.0, 0.25, tex="blue_metal_plate", size=0.9, bump=0, wear=0.55)
     IN = tp.mat("m.inside", [v * 0.8 for v in paint], 0.55, 0.0, 0.0, tex="painted_metal_shutter", size=0.75, bump=0.9)
-    ST = tp.mat("m.steel", (0.42, 0.42, 0.43), 0.42, 1.0, tex="metal_plate_02", size=0.5, bump=0.4)
-    DK = tp.mat("m.dark", (0.10, 0.10, 0.11), 0.5, 1.0, tex="metal_plate_02", size=0.4, bump=0.4)
+    ST = tp.mat("m.steel", (0.42, 0.42, 0.43), 0.42, 1.0, tex="metal_plate_02", size=0.5, bump=0)
+    DK = tp.mat("m.dark", (0.10, 0.10, 0.11), 0.5, 1.0, tex="metal_plate_02", size=0.4, bump=0)
     BR = tp.mat("m.brass", trim, 0.32, 1.0)
     cols = {**TIER_COLOURS, **{k: tp.rgb(v) for k, v in m.get("letters", {}).items()}}
     top = Z["S"] + PITCH
@@ -162,10 +162,10 @@ def machine(T):
             tp.cyl("rope", 0.0045, 5.0, DK, (sx * 0.435, sy, 2.5), "z", li, 10)
             tp.box("clamp", (0.03, 0.03, 0.06), BR, (sx * 0.435, sy, 0.03), 0.005, li)
     if m.get("tag"):
-        im = tp.print_image("tag", [m["tag"]], (0.84, 0.110), m.get("tag_colour", "cream"), "ink", weather=0.3)
-        tp.panel("tagp", (0.84, 0.110), im, (0, -0.268, 0.017), li, 0.35, 0.5)
-        tp.box("tagb", (0.86, 0.008, 0.126), BR, (0, -0.262, 0.017), 0.003, li)
-        tp.box("riser", (0.84, 0.36, 0.035), DK, (0, 0.03, 0.0175), 0.004, li)
+        im = tp.print_image("tag", [m["tag"]], (0.84, 0.082), m.get("tag_colour", "cream"), "ink", weather=0.3)
+        tp.panel("tagp", (0.84, 0.082), im, (0, -0.268, -0.002), li, 0.35, 0.5)
+        tp.box("tagb", (0.86, 0.008, 0.096), BR, (0, -0.262, -0.002), 0.003, li)
+        tp.box("riser", (0.84, 0.36, 0.040), DK, (0, 0.03, 0.020), 0.004, li)
     T.movers["lift"] = li
     # sign on top, two faces, turns about its long axis
     s = tp.empty("sign")
@@ -352,7 +352,7 @@ def shutter(T, sh):
 
 def brick_hall(T):
     """an old brick hall at dusk: tall window left, cool; a warm lamp right; crates, pipes, ladder"""
-    br = tp.mat("w.brick", (0.20, 0.085, 0.05), 0.75, tex="factory_brick", size=1.7, tint=0.35, bump=1.0)
+    br = tp.mat("w.brick", (0.20, 0.085, 0.05), 0.75, tex="factory_brick", size=1.7, tint=0.35, bump=0)
     fl = tp.mat("w.floor", (0.14, 0.13, 0.12), 0.42, tex="hangar_concrete_floor", size=3.0, tint=0.6, bump=0.4)
     ir = tp.mat("w.iron", (0.03, 0.035, 0.04), 0.5, 0.6)
     y = 3.0
@@ -376,7 +376,7 @@ def brick_hall(T):
         T.glowing("sky", o, gl, 1.5)
         T.lamp("sky", (c, y - 0.05, (z0 + z1) / 2), (c * 0.6, -2, 0.5), (W, z1 - z0), 38, (0.38, 0.58, 1.0), spread=150)
     # roof: dark boards, steel girders, a skylight over the shaft
-    bd = tp.mat("w.boards", (0.075, 0.045, 0.028), 0.7, tex="wood_table_worn", size=1.1, tint=0.8)
+    bd = tp.mat("w.boards", (0.075, 0.045, 0.028), 0.7, tex="wood_table_worn", size=1.1, tint=0.8, bump=0)
     for cx, w in ((-4.3, 6.4), (4.3, 6.4)):
         tp.box("roof", (w, 14, 0.1), bd, (cx, -1, 8.0), 0)
     for yy, d in ((-5.5, 6.0), (2.3, 3.4)):

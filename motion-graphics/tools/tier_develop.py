@@ -260,8 +260,8 @@ class Developer:
             side += hand * 0.004 * Z0 * (math.sin(1.9 * t + r) + 0.6 * math.sin(3.1 * t + 2 * r))
             rise = hand * 0.003 * Z0 * (math.sin(1.5 * t + 3 * r) + 0.5 * math.sin(2.7 * t + r))
             zs = np.minimum(z, 40)
-            q = max(1, round(5 * W / 1080)) | 1
-            zs = cv2.GaussianBlur(cv2.erode(zs, np.ones((q, q))), (0, 0), 2.0 * W / 1080 + 0.3)
+            q = max(1, round(9 * W / 1080)) | 1            # near things a little wider, the step beside them soft: blurred edges have torn depths
+            zs = cv2.GaussianBlur(cv2.erode(cv2.medianBlur(zs, 5), np.ones((q, q))), (0, 0), 5.0 * W / 1080 + 0.3)
             mx, my = px * (Z0 - push) / Z0 + cx, py * (Z0 - push) / Z0 + cy
             for _ in range(4):
                 zz = np.maximum(cv2.remap(zs, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), push + 0.05)

@@ -1,0 +1,37 @@
+{"title": "Starter: one thing falls, one rises", "duration": 12.0, "vo_at": 0.0,
+ "place": {"base": "brick-hall"},
+ "machine": {"paint": "petrol", "sign": ["WHY|SO SLOW?", "MAILINFRA"], "tag": "ONE AT A TIME", "heat": "A", "dial": {"text": "SAFE|LIMIT"}},
+ "items": {
+  "rush": {"kind": "crate", "text": "ALL AT|ONCE"},
+  "calm": {"kind": "mailbox", "text": "", "badge": "envelope", "size": [0.34, 0.22, 0.26], "colour": "mint", "flag_down": true}},
+ "shutters": [{"tier": "A", "text": "START FREE", "paint": "gold"}],
+ "play": [
+  {"do": "put", "item": "rush", "tier": "S", "at": 0, "turn": 8},
+  {"do": "tremble", "tier": "S", "items": ["rush"], "at": 0, "secs": 1.6, "amount": 2.5},
+  {"do": "drop", "item": "rush", "to": "F", "land": 3.0, "g": 7, "spin": [8, -14, 0], "close": false},
+  {"do": "crush", "item": "rush", "at": 3.8, "share": 0.4, "up": 4.6},
+  {"do": "burst", "at": 3.82, "n": 14, "words": ["", "", "LATE"]},
+  {"do": "set", "at": 5.4, "open": "SABCD"},
+  {"do": "hide", "items": ["rush", "ram"], "at": 5.4},
+  {"do": "rise", "items": {"calm": [0, 0, 6]}, "from": 0.6, "to": "S", "start": 5.4, "land": 7.4},
+  {"do": "shut", "tiers": "S", "at": 7.5},
+  {"do": "flag", "items": ["calm"], "at": 8.0},
+  {"do": "sign", "land": 8.6},
+  {"do": "shutter", "tier": "A", "land": 9.8}],
+ "light": [
+  {"at": 1.9, "set": {"red": 1.1, "key": 0.25, "fill": 0.5}, "secs": 0.3},
+  {"at": 5.4, "set": {"red": 0, "gold": 0.5, "key": 0.7, "fill": 1}},
+  {"at": 7.4, "set": {"S": 1.4}, "secs": 0.7, "how": "flare", "peak": 1.7},
+  {"at": 8.0, "set": {"sign0": 0}, "secs": 0.2}, {"at": 8.3, "set": {"sign1": 1.2}, "secs": 0.4}],
+ "views": {
+  "hook": {"at": [0.2, 2.92], "across": 1.05, "az": 18, "el": 2, "lens": 45, "f": 3},
+  "fall": {"path": [{"at": [0.0, 0.1], "across": 1.5, "az": -18, "el": 2}, {"at": [0, 0.3], "across": 1.7, "az": 6, "el": 8}], "ease": "in", "lens": 32, "follow": {"item": "rush", "lag": 0.035}},
+  "pit":  {"at": [0.0, 0.2], "across": 1.4, "az": -26, "el": 12, "lens": 35},
+  "up":   {"at": [0.0, 2.75], "across": 1.4, "az": 15, "el": 1, "lens": 38},
+  "end":  {"at": [0.0, 3.1], "across": 1.95, "az": -8, "el": -5, "lens": 34}},
+ "shots": [
+  {"from": 0, "view": "hook", "push": 0.05, "side": 0.05},
+  {"from": 2.1, "view": "fall", "trace": true},
+  {"from": 3.3, "view": "pit", "push": 0.03, "shake": 2},
+  {"from": 5.4, "view": "up", "push": 0.04, "side": -0.04},
+  {"from": 7.9, "view": "end", "push": 0.04, "side": 0.05}]}

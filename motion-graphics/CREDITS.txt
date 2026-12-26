@@ -24,6 +24,10 @@ FONTS AND ICONS
 - Poppins and Lora, SIL Open Font License 1.1 (studio/public/fonts)
 - Playfair Display and UnifrakturMaguntia, SIL Open Font License 1.1 (studio/public/fonts/news-*, newsprint skill)
 - Lucide mail and other icons, ISC (studio/public/logos/ISC-Lucide.txt)
+- Anton, Alfa Slab One, Archivo Black, Kalam, SIL Open Font License 1.1 (fetched by tools/tier_setup.py, not in the repo)
+
+SCANS AND OBJECTS (judging machine, fetched by tools/tier_setup.py, not in the repo)
+- Poly Haven (polyhaven.com), CC0 1.0: surfaces factory_brick, hangar_concrete_floor, metal_plate_02, blue_metal_plate, painted_metal_shutter, wood_table_worn; objects hanging_industrial_lamp, wooden_crate_02, metal_tool_chest, barrel_03, wooden_ladder_02
 
 ATTRIBUTION REQUIRED IN THE POST DESCRIPTION
 - none

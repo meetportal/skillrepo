@@ -1,125 +1,191 @@
 ---
 name: motion-tier-list
-description: Make voiced tier list reels (1080x1920, 30 fps) in Remotion with no footage, for any topic. A dark tier board with S, A, B, C, D and F rows in rainbow colours fills the frame; each option is held up as a big wobbling card while the board dims, then thrown into its tier on the tier letter with a squash, a row flash and a camera kick; the winning option slams into S with a gold glow and confetti, and its tile turns into the Mail Infra name. Use for ranking setups, tools, habits or mistakes, "worst to best" comparisons and hot takes, in English or Hinglish.
+description: Film a ranking as a real machine (1080x1920, 30 fps) with no footage. A tall steel cabinet has six bays, S to F, each with a big lit letter and a trapdoor. Things to be judged fall through the doors until a tier holds them; F is a pit with a ram that crushes; what deserves S rides a lift up the same shaft and the doors bolt shut under it; the offer comes down as roller shutters. Blender renders one plate per view and only the rectangle that moves; a developer step mixes lamps, small camera moves, haze and grade. Use for ranking setups, tools, habits, mistakes or hot takes, "worst to best", verdicts with consequences, and before and after stories, in English or Hinglish.
 ---
 
 # motion-tier-list
 
-> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+> **Build to `motion-build`.** Safe zones, words and the ending come from there: no digits, no end card, the brand is Mailinfra, no Poppins or Lora. No music: the machine makes the sound.
 
-The format is the internet's ranking board: the viewer already knows S is best and F is worst, so a tile landing in a row is the verdict with no words needed. New ideas need new cards and a new board title; the board, the held card, the drop, the tiles and the payoff stay.
+You are filming a judge made of steel. The viewer knows that S is best and F is worst, so the machine only has to do it: hold, drop, crush or lift. Decide first what falls, how far, and what the pit does with it. Words come after that.
 
-Starter: `studio/src/v4/starter-tier-list/` (composition `TierList`, sample script in its `script.json`, placeholder word timings in `studio/public/vo/starter-tier-list/words.json`). Start a reel with `python3 tools/new_reel.py --from tier-list --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README. Preview a script before voicing it with `python3 tools/sample_words.py reels/<id>/script.json --out studio/public/vo/<id>/words.json`.
+## What went wrong in the first versions, so do not repeat it
 
-Example reel: `reels/40-english-tier-list/` (code in `studio/src/v4/reel40`), voiced from the starter's sample script.
+- Every option was the same card with another drawing. Now each option is an object with its own weight.
+- A cartoon hand put cards into rows. Now a verdict is a fall that a door stops.
+- One flat front view for the whole film. Now every beat has its own camera: under the doors, over the shaft, in the pit, on the gauge.
+- Caption pills repeated the voice. Now the object carries the word.
+- Bad and good differed only by row. Now bad is red, loud and falls; good is warm, quiet and rises.
+- The ending was a text list on black. Now it closes the machine, bay by bay.
 
-## Design system
+## The story in pictures
 
-| Token | Value | Use |
+| Beat | Picture | Seconds |
 |---|---|---|
-| Backdrop | radial `#343846` to `#0F1015` with a faint dot grid | behind the board |
-| Board | `BOARD_BG` `#16171C`, rows `ROW_BG` `#23252D` | the tier board |
-| Tier colours | S `#FF7A7A`, A `#FFB772`, B `#FFDC6E`, C `#F2F27A`, D `#B6EE7C`, F `#7CC4FF` (`TIERS`) | the label blocks, row flashes |
-| Tile | `TILE` `#FFFDF6`, ink `TILE_INK` `#1B1D24` | held cards and row tiles |
-| Losing tiles | F `#D9DCE3` with a grey icon, D `#E9E4D8` | they read as dull next to S |
-| Winner | S tile `#FFF4CC`, glow `GOLD` `#FFD24A` | the payoff |
+| Hook | the first thing already trembles on the top door, sign above asks the question; then the whole tower, its letters coming on | 2 |
+| First verdict | close on the thing, door gives way, seen from below; lands on its tier, the letter flares | 3 |
+| Second verdict | the same event seen from above, shorter fall | 2.5 |
+| The culprit | the biggest thing; the gauge slams into red, the bolt bends | 2 |
+| Fall and crush | traced camera falls with it, takes the others along, ram, what was inside flies out | 3 |
+| The loss | one detail on the floor, still, readable | 0.7 |
+| Fix | the good things come up the same shaft; what they need, one close picture each | 6 |
+| S | they stand, doors bolt, light | 2.5 |
+| Offer | sign turns to the name, shutters fall bay by bay | 5 to 7 |
 
-- Type: Poppins Black, uppercase. Board title 74 px, tier letters 132 px, held card titles 92 px (lines of the winner card 72 px), row tile text 56 px in two lines, the brand name on the S tile 62 px.
-- Motion: rows build in on the first frames (label pops with back out, the track wipes in from the left, 5 frames apart); a held card rises from below in 14 frames, wobbles with two slow sines and dims the board to 62 percent; the drop takes 12 frames along an arc, shrinks toward the slot and crossfades into the row tile, which lands with a vertical squash; the landing flashes the row border in its tier colour, pops the label and kicks the camera; S also gets a pulsing gold glow and 30 confetti pieces.
+- Order the options so that the last one can knock the earlier ones down with it: far fall, short fall, all the way.
+- The same gauge, door or box must appear in the bad and the good half.
+- After every verdict the light answers within a third of a second.
+- Never let two things fall in the same way: change `spin`, distance, camera.
 
-## Layout
+**Other stories it can tell:** two things in one shaft and only one is held; a thing in S whose door opens later (a hidden flaw); the ram that stops a hand's breadth above something good; a full machine where everything sits one tier too high and one jolt moves all down; ranking subject lines, tools, habits, excuses, channels, hiring mistakes.
 
-The board is `BOARD` (x 60, y 250, w 960, title 130 px, rows 212 px), so it fills the safe area exactly from `y` 250 to 1652. Labels are 180 px wide; `slotRect(row, w)` gives a tile slot 176 px tall starting 22 px right of the label (the starter uses 740 px tiles). Held cards are 900 by 700 centred at 540, 960, over the dimmed board. Do not zoom the camera in: the board already spans the full safe width, so any scale above 1 pushes the labels or tiles past `x` 60 or 1020; use the kick and a small tilt for emphasis.
+## How it works
 
-## Components (`studio/src/v4/kits/tier.tsx`)
+| Step | File |
+|---|---|
+| every step | `tools/tier.sh` |
+| plan: times, falls, doors, lamps, camera, as tables | `tools/tier_core.py` |
+| shapes, materials, prints, things to be judged, crumpling | `tools/tier_parts.py` |
+| machine, hall, lamps | `tools/tier_machine.py`, `tier_machine_cam.py` |
+| Blender step: plates, crops, traced frames | `tools/tier_render.py` |
+| developer step: lamps, camera breath, haze, beam, grade | `tools/tier_develop.py` |
+| judge of the plan, sound, delivery, voice cut, downloads | `tools/tier_check.py`, `tier_sound.py`, `tier_finish.py`, `tier_voice.py`, `tier_setup.py` |
 
-| Component | Props | For |
+- **Still shot** (camera on a tripod): one plate, cleaned lamp by lamp, with depth. While something moves, only the rectangle around it is traced, with its true shadow and motion blur, and only what differs from the plate is taken over. `push`, `side`, `hand` and `shake` are made afterwards from the depth, with real parallax.
+- **Traced shot** (`"trace": true`): every frame whole. For true flights.
+- Files in `out/tier/<id>/raw1080` are named after their content. Change the plan and only what changed is rendered; stop at any time and run the same command again.
+
+## Steps
+
+```bash
+tools/tier.sh setup                           # once per machine, 2 minutes
+tools/tier.sh new 300-english-my-ranking      # copies starter-film.json: 12 s, runs without a voice
+tools/tier.sh voice 300-english-my-ranking    # optional: cuts a voice from recorded tracks, reels/<id>/voice.json
+tools/tier.sh moments 300-english-my-ranking  # every shot and every event with its time
+tools/tier.sh check 300-english-my-ranking    # until "no problems"
+tools/tier.sh look 300-english-my-ranking 0,2.5,5   # one sheet of small stills at film seconds, 5 to 8 s each
+tools/tier.sh draft 300-english-my-ranking    # whole film small, with sound: judge timing here
+tools/tier.sh stills 300-english-my-ranking 0,5     # full quality
+tools/tier.sh film 300-english-my-ranking     # everything missing, then out/tier/<id>/raw.mp4
+tools/tier.sh finish 300-english-my-ranking my-name # sound, two copies, loudness, qa, flashes
+```
+
+Voice first: `studio/public/vo/<id>/vo.wav` and `words.json` (`motion-voice`). In a remote session run `draft` and `film` detached (`setsid nohup ... &`) and wait in the same turn. Order: plan, `check`, `look` at every shot, `draft`, full stills of hook, fall, crush, S and offer, `film`. `check` needs one `look` before it can measure words. Times: see `ENGINE-READY.md`.
+
+## film.json
+
+`starter-film.json` in this folder is the smallest complete film; `reels/210-english-tier-list/film.json` uses everything. Times are seconds of the film, or `{"word": i}`, `{"word": i, "end": true}`, `{"line": n}`, each with `"plus"`. Words and lines count from zero.
+
+Metres: x right, y away from the camera, z up. Floor of F is z 0, each tier 0.6 higher (D 0.6, C 1.2, B 1.8, A 2.4, S 3.0), the floor of the hall -0.32. The front of the machine is y 0; letters stand at x -0.5, things on the doors at x 0.26, y 0.29. A thing may be 0.6 wide and 0.45 high.
+
+### machine, place
+
+`machine`: `paint`, `trim`, `letters` `{"S": [r,g,b]}`, `sign` two faces (`|` = new line), `tag` words on the edge of the lift, `heat` the bay with glowing bars (or `""`), `dial` `{"text", "at": [x, z], "r"}`. Colours: `blue mint yellow coral cream red green petrol ink white grey beige brass gold orange violet teal steel black` or linear `[r,g,b]`.
+
+`place`: `{"base": "brick-hall"}` or your own `reels/<id>/place.py`:
+
+```python
+import tier_machine as tm, tier_parts as tp
+def build(T):
+    fl = tp.mat("floor", (0.2, 0.2, 0.2), 0.4, tex="concrete_floor_02", size=3)      # a Poly Haven name, fetched when missing
+    tp.box("floor", (14, 14, 0.1), fl, (0, -1, -0.37), 0)
+    T.model("wooden_crate_02", (1.8, 1.5, -0.32), turn=20, size=1.2)
+    T.lamp("key", at=(2.6, -2.9, 4.6), to=(0.1, 0.2, 1.9), size=0.9, watts=330, colour=(1, 0.8, 0.58))
+    T.lamp("fill", (-3, -2.4, 2.2), (0, 0.2, 1.8), (1.6, 2.6), 75, (0.42, 0.62, 1))
+```
+
+Give it `key`, `fill` and `sky` lamps, a floor, a wall two to four metres behind and a roof; the camera looks up often. Everything stands on something, no signs with real names.
+
+### items: what is judged
+
+| kind | keys |
+|---|---|
+| `envelope` | `text`, `small` (little line above), `colour`, `ink` |
+| `calendar` | `text`, `colour` of the head |
+| `mailbox` | `text` (`|` new line), `badge: "envelope"`, `colour`, `flag`, `flag_down`, `stuffed: true` with `letters: [...]`; can be crushed |
+| `letter` | `text`, `ink`, thin envelope |
+| `crate` | `text` |
+
+All take `size`: `mailbox` `[width, depth, height]`, all others `[width, height, depth]`. Own kinds: `reels/<id>/items.py`, `def trophy(name, spec)` returns one object (an empty with children is fine) with its foot at the origin (say how tall it is with `"height"` in the item); `tier_parts` has `box cyl letters panel print_image mat emit`.
+
+One or two short words per thing. A word fills the width: MONDAY on 0.46 m is 120 px high at `across` 0.9.
+
+### play: what happens
+
+| do | keys | what |
 |---|---|---|
-| `Backdrop` | | background |
-| `tierCam`, `kick` | `f`, `shots` / `ats` | camera transform for the world layer (origin `0 0`), landing hits |
-| `Board` | `f`, `title`, `titleAt`, `introAt`, `flashes`, `glowRow` | the board, build in, row flashes, the gold row |
-| `Dim` | `f`, `from`, `to` | darkens the board while a card is held |
-| `HeldCard` | `f`, `at`, `dropAt`, `row`, `slotW`, children | the card held up, wobbling, then thrown into `row` |
-| `RowTile` | `f`, `at`, `row`, `w`, `color`, children | the tile that lands in a row |
-| `CardLine` | `f`, `at`, `icon`, `text`, `size` | a line that types onto a held card on its word |
-| `Sparkles` | `f`, `at`, `x`, `y`, `n`, `spread` | confetti burst |
-| `IconGlobe`, `IconFlame`, `IconGauge`, `IconPile`, `IconBlast`, `MailMark` | `size`, `color` | card and tile art |
-| `rowTop`, `slotRect`, `TIERS`, `BOARD` | | geometry |
+| `put` | `item tier at`, `dx dy turn`, or `pos rot` | stands there from then on |
+| `hide` | `item` or `items`, `at` | gone, do it on a cut; also `"ram"`, `"lift"` |
+| `set` | `open: "SAB"`, `shut: "C"`, `at` | doors changed unseen, on a cut |
+| `open`, `shut` | `tiers`, `at`, `step` | seen and heard |
+| `tremble` | `tier items at secs amount`, `grow: false` strong at once | a door that hardly holds |
+| `drop` | `item to`, `land` or `start`, `g` (5 to 8), `spin [x,y,z]`, `turn`, `rock`, `close: false` doors stay open, `rest [x,y,z,rx,ry,rz]` another end | opens every door on its way |
+| `crush` | `item at secs share up lift` | `at` = steel meets steel; `up` = the ram goes back |
+| `burst` | `at n words power seed pos` | letters fly out and stay lying |
+| `flutter` | `item land secs rest` | one sheet comes down like a leaf |
+| `rise` | `items {name: dx or [dx,dy,turn]}`, `from`, `to`, `land`, `start` or `secs` | the lift |
+| `move` | `item pos from_rot to land secs arc ease` | anything else |
+| `needle` | `at to secs` (0 empty, 0.64 red begins, 1 end) | the gauge |
+| `flag`, `lid` | `items at up` / `open` | mailbox |
+| `sign` | `land secs` | turns to its second face |
+| `shutter` | `tier land` | needs an entry in `shutters` `{tier, text, paint, ink}` |
+| `sound` | `kind at secs hard` | an extra sound |
 
-## Scene grammar
+`land` is the moment to put on a word. Doors that are open stay open until `shut` or `set`: a thing that lands on an open door stands in the air. Reset them on every cut to a new thing.
 
-| Scene | Job | Board | Timing |
-|---|---|---|---|
-| Hook | the promise | board built in with its title, all rows empty | already moving on frame 0 |
-| Card per option | name the option | board dims, the card rises and wobbles | card at the option's first word minus 6 |
-| Verdict per option | rank it | the card is thrown, the tile lands, row flash and kick | drop starts on the tier letter, lands 12 frames later |
-| Winner | the fix | card lines appear one per fix phrase, then the slam into S with glow and confetti | lines on their words, slam on "S" |
-| Brand | who builds it | the S tile's "THE SETUP" swaps to the Mail Infra mark and name | on "Mail" |
-| End card | CTA | `EndCard reveal="dissolve" top={420}` | at the URL word |
+### light
 
-## Writing a script for this style
+`[{"at", "set": {"key": 0.5, "red": 1}, "secs", "how"}]`, 1 = balance of the set. Groups: `key fill sky hall`, one per letter `S A B C D F` (together `letters`), `sign0`, `sign1`, `dial`, `red` (pit), `gold` (from above, down the shaft), `heat`. `how`: `fade`, `flare` (up at once, settles; `peak`), `start` (an old tube). Without `secs` it is a step: put it on a cut.
 
-- 25 to 45 words: "Let's rank ...", then each option followed by its tier letter as its own beat ("... : F tier."), worst first, winner last.
-- Two or three losing options and one winner; say the tier letter alone so the drop can land on it.
-- Card titles at most 15 characters a line and two lines; tile text the same words in two lines at most 15 characters each.
-- The winner card lists its parts on their own words, at most three.
-- Never put scores, counts or percentages on the tiles: the row is the score.
+- Bad: `red` 1.1, `key` 0.2, letters 0.15 except F. Good: `gold` 0.4 to 0.7, `key` 0.75. Gold above 0.8 washes out light paint and white paper.
+- Changing a lamp that **changes during the shot** is free. A lamp that stands still belongs to the plate, and frames with movement carry their light: both are rendered again.
 
-## Variations
+### views and shots
 
-- Fill every row: six options, one per tier, faster drops (8 frames) for a list reel.
-- A re-rank: a tile in S gets pulled out and dropped to F when a hidden flaw is revealed.
-- Viewer vote: tiles hover between two rows and wobble before the narrator decides.
-- Two boards side by side ("what people do" against "what works").
-- Topics that fit: email setups, tools, sending habits, subject line styles, follow-up timing.
+View: `at` `[x, z]` (or `[x, y, z]`), `across` metres over the width there, `az` from the right plus, `el` from above plus, `lens` (22 to 60), `f`, `focus` a point or `focus_plus` metres behind `at`. `path` with two or more of these, `ease`, `follow` `{"item", "lag"}`: needs `"trace": true` in the shot.
+
+Shot: `from`, `view`, `push` (0.03 to 0.05), `side` (metres, up to 0.06), `hand` 0.4, `shake` 0.6 (2 in the pit), `trace`.
+
+| Picture | Start from |
+|---|---|
+| a thing on the top door | at [0.22, 2.9], across 0.95, az ±18, el 2 |
+| tier with its letter | at [-0.05, tier + 0.15], across 1.35, az ±24 |
+| under the doors | at [0.26, 0.3, 2.62], across 1.1, el -66, lens 22 |
+| into the shaft | at [0.16, 0.22, 3.0], across 1.1, az 24, el 36, lens 28 |
+| fall | see `fall` in the starter, 1 to 1.3 s |
+| pit | at [0, 0.2], across 1.4, az -26, el 13 |
+| gauge | at [1.05, 2.95], across 0.6 to 0.75, lens 55 |
+| offer, three bays | at [0, 1.81], across 1.8, az 0, shutters on A, B, C |
+
+- Aim below the thing: with `at` 0.35 lower than the middle of the thing it sits at y 650, in the safe area, and the sign stays out of the picture. A half-cut sign looks like a mistake.
+- Looking up (`el` below -6) the front lip hides the lower part of the thing.
+- Neighbouring shots: a third larger or smaller, or 20 degrees apart.
+- A traced path that ends in the exact values of the next still view cuts without a seam.
 
 ## Sound
 
-`11-pop` for each row building in, `11-whoosh` as a card rises, `08-whip` on the throw, `13-slap` when the tile lands, `08-fail` under F, `05-chip` for each line on the winner card, `10-swell` before the S throw, `15-hit` with `05-sub` and `10-chime` on the S slam, `05-bloom` for the brand swap, `14-whoosh` and `05-sting` into the end card.
+Every event makes its own synthesised sound at its own time. `sound`: `space` `hall dry stone`, `room` dB, `gain`, `clear_db` 8, `hush` `[{"at","secs"}]`, `hits` `[{"at","kind":"low"}]`. Kinds for `do: sound`: `latch door shut bolt land_paper land_box land_metal thud creak strain ram crush paper lift settle heat gauge chime glow lamp lamp_off buzz plate flutter whoosh tick shutter`. Effects are ducked under every word: put the crush into a gap of the voice, or it loses its force. You cannot hear: read the report, and say that sound was only measured.
 
 ## Checks
 
-- The board stays within `x` 60 to 1020 and `y` 250 to 1650 on every frame (camera scale 1).
-- Each tile lands on its tier letter (12 frames after the drop starts).
-- Tile text fits its tile at 56 px with no wrapping beyond two lines.
-- The S slam is the biggest hit in the reel: glow, confetti, kick and the loudest cue.
-- The brand swap happens on the brand word and holds at least 30 frames before the end card.
+- [ ] `check` prints no problem, or you can say why you keep one
+- [ ] the sheet from `look`: nothing stands in the air, no ram or lift left over from an earlier beat, no word cut by the frame
+- [ ] hook, crush, S and offer side by side at thumb size: four different pictures
+- [ ] sound off: a stranger can say what is worst, what is best and why
+- [ ] 20 frames of the fall and of the crush in a row at full size
+- [ ] `finish`: about -14 LUFS, true peak at or under -1 dB, small copy under 6.6 MB; look at each frame `flashes.py` names
+- [ ] the last second still moves
 
-## Pitfalls
+## Limits
 
-- The held cards sit in a second world layer after the `Dim` layers, so they are not dimmed; anything placed in the board layer will be dimmed while a card is up.
-- The drop shrinks the card to about 40 percent before the tile appears; if the card art is busy, the crossfade looks muddy, so keep cards to one big icon and one title.
-- `new_reel.py` replaces the composition id everywhere, so no kit name may contain `TierList`.
-- Squash on landing is mostly vertical; a wide horizontal squash pushes the tile past the board edge.
+- Things do not collide with each other. Plan falls so that they miss, or use `rest`.
+- Only `mailbox`, and own kinds with a fine mesh, crumple well. Boxes just get flat.
+- In a still shot the camera cannot travel: `push` over 0.06 or `side` over 0.08 tears edges. Take a path.
+- Light that a moving thing throws far away (beyond its rectangle) is missing.
+- No people, cloth, liquid or hands.
+- `qa.py` reports edges and safe area for every frame because the scene fills the picture; words are measured by `check`.
+- Sound is measured, never heard.
 
-## Premium kit
+## Quick storyboard
 
-`studio/src/v4/kits/tier-board-pro.tsx` turns the flat board into a physical object: a big glossy printed tier board lying on a dark table under one studio light from the top left, seen through a slightly tilted camera that travels across it. The board is taller than the frame (header, six rows, a footer), so every beat is a close shot. Items are chunky cards with a visible edge, a lifted shadow and a slight bend; a hand cursor carries them and slams them into their row. It overrides the flat design system above for new reels; the script rules, scene order and variations still apply.
-
-Example reel: `86-english-tier-list` (composition `HonestRankings`, code in `studio/src/v4/reel86`). Start a new reel by copying that folder, renaming the composition in `entry.ts` and `index.tsx`, pointing `timing.ts` at the new `words.json`, and rewriting the `CARDS` list, the `faces` switch and the camera keys in `camAt`.
-
-| Piece | Look |
-|---|---|
-| World | table `TB.table` with a warm light pool, board `TB.board` charcoal with a dot print, a softbox reflection and a streak that slide as the camera moves, a dark edge and a long shadow down and right |
-| Tier blocks | thick lit acrylic blocks with an edge below; S gold and F red are always lit, A to D glow softly; a landing flares the block and the tray rim |
-| Cards | 660 by 780, cream stock, a coloured art panel with one big drawn icon, a two-line Geist title, a navy back with a gold "?" |
-| Gold card | foil face "The setup" with three medallions, used for the winner once the S cards merge |
-| Footer | the call to action printed in the board's footer, unlit until the end, then each line lights on its word |
-
-| Export | Props | For |
-|---|---|---|
-| `Stage`, `Table`, `StudioLight`, `TextureWait` | `cam`, `shake`, `tilt`, `files` | the tilted world, the table, the screen light, hidden `Img` mounts of the grain tiles so the renderer waits for them (mount it once in the root) |
-| `rig`, `heroCam`, `rowCam`, `heroSpot` | `f`, keys | the camera, the framing for a held card and for a row, where a held card sits |
-| `Board` | `f`, `cam`, `title`, `flares`, `glows`, `wobbles`, `rows`, `header`, `footer` | the board; `rows[i]` renders inside row `i`, so tiles shake with it |
-| `TierBlock`, `TIERS`, `GEO`, `rowY`, `rowCenter`, `tileAt`, `TILE_S` | | blocks and geometry |
-| `Chunky` | `pose`, `faces`, `squash`, `bend`, `sway`, `edge`, `thick`, `extra` | any card; `pose.flip` turns it through `faces` in order |
-| `poseAt`, `squashAt` | `f`, start pose, keys | card paths with per-segment easing (`EASE.in` for the fall), landing squash |
-| `CardFront`, `CardBack`, `GoldFace`, `ReplyFace`, `PanelFace` | | card faces; `PanelFace` is the compact Mailinfra panel |
-| `IconSubject`, `IconMonday`, `IconDomain`, `InvoiceSheet`, `IconSplit`, `IconWarm`, `IconLimit`, `Flame`, `MiniSplit`, `MiniFlame`, `MiniLimit` | | card art |
-| `Hand`, `handState`, `gripPoint` | segments with `from`, `grab`, `release`, `to` | the hand cursor that carries a card and lets go |
-| `shakeAt`, `rowWobble` | hits | camera shake and row shake on a slam |
-| `Dust`, `Sparks`, `Cracks`, `InkStamp`, `MarkerNote`, `MarkerRing`, `Sticker`, `LitPrint` | | landing dust, gold sparks, cracks and a SPAM stamp for a heavy F, marker notes in Kalam, a ring, a slapped sticker, lit footer print |
-
-Scene grammar with this kit: open wide on the whole board with its title and a card already in the hand; for each item the camera moves to `heroCam` while the hand flips the card up, then follows the throw to `rowCam` as the card lands on the tier letter; a marker note answers the voice in the empty part of the row (captions hide while it is written). The worst item lands heavier: an object sticks onto it, it lifts, falls on `EASE.in`, and the slam cracks the tray, flares F and shakes the row and the camera. The winners stack up in the hand, square up, flip into the gold card and slam into S. The reply card flies up on its own and lands beside it. The gold card lifts and flips to `PanelFace` on the brand line, drops back, and the camera travels down the board to the footer, which lights the call to action while more reply cards land on the table.
-
-Every shot fills the frame: a face-down deck waits in the footer recess (cards for the lower rows are picked from it), the F shot frames the row low with the stamp and red spill below it, and the footer shot ends on reply cards piled on the table. Checks for the kit: card titles at most 12 characters a line at 100 px, tiles readable at `rowCam` (title at least 40 px on screen), marker notes end before world x 815 so they stay in frame at `rowCam` (scale 1.4), the footer ghost print stays invisible until the camera heads there, and Kalam notes fade out before the footer so a frame never shows three families.
+The old flat board (`python3 tools/new_reel.py --from tier-list`, kits `tier.tsx` and `tier-board-pro.tsx`, reels 40 and 86) still sketches a script in a minute. Never deliver it.

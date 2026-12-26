@@ -19,9 +19,9 @@ import tier_core as tc  # noqa: E402
 import tier_machine as tm  # noqa: E402
 import tier_parts as tp  # noqa: E402
 
-OVER = 1.05                                               # the plate is a little wider than the frame, so the camera can breathe
+OVER = 1.035                                               # the plate is a little wider than the frame, so the camera can breathe
 SHUTTER = 0.45
-VERSION = 1
+VERSION = 2
 
 
 def frames_of(s, n):
@@ -84,7 +84,7 @@ class Stage:
             self.obj[n].data.vertices.foreach_set("co", v.astype(np.float32).reshape(-1))
             self.obj[n].data.update()
         elif any(c.name in self.rest for c in self.meshes.get(n, [])):
-            hh = self.film.items[n].get("size", (0.56, 0.32, 0.42))[2]
+            hh = tc.height(self.film.items[n])
             for c in self.meshes[n]:
                 M, v = self.rest[c.name]
                 w = v @ M[:3, :3].T + M[:3, 3]
@@ -161,13 +161,21 @@ class Stage:
         if not pts:
             return None
         c = np.concatenate(pts)
-        lo, hi = c.min(0) - (0.07, 0.06, 0.09), c.max(0) + (0.07, 0.05, 0.05)
+        lo, hi = c.min(0), c.max(0)
+        g = min(1.0, float(np.linalg.norm(hi - lo)) / 0.35)     # a small thing throws a small shadow
+        lo, hi = lo - np.array((0.07, 0.06, 0.09)) * g, hi + np.array((0.07, 0.05, 0.05)) * g
         q = np.array([(x, y, z, 1) for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]) @ view_proj.T
-        w = q[:, 3]
-        if (w <= 0.02).all():
+        near, cut = 0.05, []                              # the part behind the lens is cut off
+        for i in range(8):
+            if q[i, 3] > near:
+                cut.append(q[i])
+            for j in (i ^ 1, i ^ 2, i ^ 4):
+                if j > i and (q[i, 3] > near) != (q[j, 3] > near):
+                    cut.append(q[i] + (q[j] - q[i]) * (near - q[i, 3]) / (q[j, 3] - q[i, 3]))
+        if not cut:
             return None
-        if (w <= 0.02).any():
-            return (0.0, 0.0, 1.0, 1.0)
+        q = np.array(cut)
+        w = q[:, 3]
         u = 0.5 + 0.5 * q[:, 0] / w
         v = 0.5 + 0.5 * q[:, 1] / w
         r = (max(0, u.min()), max(0, v.min()), min(1, u.max()), min(1, v.max()))
@@ -227,7 +235,7 @@ def plan(film, size=tc.W):
         vary = sorted(g for g, w in groups.items() if max(w) - min(w) >= 1e-3)
         if s.get("trace"):
             for f in fs:
-                key = digest(look, "trace", film.camera(s, f), film.camera(s, min(f + 1, s["f1"] - 1)), film.weights(f / tc.FPS), [[n, st(f)[n]] for n in names if st(f)[n] is not None], [[n, st(f + 1)[n]] for n in differ(st(f), st(f + 1))], film.spec.get("samples", {}).get("trace", 8))
+                key = digest(look, "trace", film.camera(s, f), film.camera(s, min(f + 1, s["f1"] - 1)), film.weights(f / tc.FPS), [[n, st(f)[n]] for n in names if st(f)[n] is not None], [[n, st(f + 1)[n]] for n in differ(st(f), st(f + 1))], film.spec.get("samples", {}).get("trace", 5))
                 P["frames"][f] = {"kind": "trace", "key": key, "shot": i}
             P["shots"].append({"trace": True})
             continue
@@ -241,7 +249,7 @@ def plan(film, size=tc.W):
             if best is None or c > best[2]:
                 best = (0, r, c)
         r = best[1]
-        pk = digest(look, "plate", s["spec"], const, vary, [[n, st(r)[n]] for n in names if st(r)[n] is not None], film.spec.get("samples", {}).get("plate", 32))
+        pk = digest(look, "plate", s["spec"], const, vary, [[n, st(r)[n]] for n in names if st(r)[n] is not None], film.spec.get("samples", {}).get("plate", 20))
         P["shots"].append({"plate": pk, "ref": r, "const": const, "vary": vary})
         for f in fs:
             d = differ(st(f), st(r))
@@ -251,7 +259,7 @@ def plan(film, size=tc.W):
                 P["frames"][f] = {"kind": "hold", "shot": i, "movers": d, "key": digest(pk, "hold", [[n, st(f)[n]] for n in d])}
             else:
                 near = sorted(set(d) | set(differ(st(f - 1), st(f)) if f > s["f0"] else []) | set(differ(st(f), st(f + 1)) if f + 1 < s["f1"] else []))
-                P["frames"][f] = {"kind": "move", "shot": i, "movers": near, "key": digest(pk, "move", film.weights(f / tc.FPS), [[n, st(q)[n]] for q in (f - 1, f, f + 1) for n in near], film.spec.get("samples", {}).get("crop", 10))}
+                P["frames"][f] = {"kind": "move", "shot": i, "movers": near, "key": digest(pk, "move", film.weights(f / tc.FPS), [[n, st(q)[n]] for q in (f - 1, f, f + 1) for n in near], film.spec.get("samples", {}).get("crop", 6))}
     return P
 
 
@@ -302,7 +310,7 @@ def main():
         return
     S = Stage(film, a.size)
     small = a.size / tc.W
-    sam = {"plate": 32, "hold": 24, "move": 10, "trace": 8, **film.spec.get("samples", {})}
+    sam = {"plate": 20, "hold": 16, "move": 6, "trace": 5, **film.spec.get("samples", {})}
     if small < 0.7:
         sam = {"plate": 16, "hold": 16, "move": 8, "trace": 6}
     sam["move"] = film.spec.get("samples", {}).get("crop", sam["move"]) if small >= 0.7 else sam["move"]
