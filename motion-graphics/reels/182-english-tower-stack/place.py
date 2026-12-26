@@ -237,5 +237,13 @@ def update(P, frame, seconds, pose):
                 [stick(o, "send", (1.8, 3.6), .7, s) for s in (1, -1)]
             elif block in ("main_4_0", "main_8_0"):
                 [stick(o, "invoice", (1.84, 1.84), .985, s) for s in (1, -1)]
+            if block == "G2a_3_0" and take == "dawn":        # half hidden behind the white block in the shot of the main tower, a label would read as a slip
+                me = bpy.data.meshes.new("cover")
+                k = o.dimensions.y / .985 / o.scale.y
+                me.from_pydata([(x * k, -.4955 * k, z * k) for x, z in ((-1.39, -.52), (1.39, -.52), (1.39, .52), (-1.39, .52))], [], [(0, 1, 2, 3)])
+                me.materials.append(plain("cover", (.139, .342, .552), .5))
+                c = link(bpy.data.objects.new("cover", me))
+                c.parent, c.visible_shadow = o, False
+    bpy.data.objects["cover"].hide_render = not 17.19 < seconds < 20.09
     light_at(seconds)
     bpy.context.scene.cycles.use_light_tree = False        # six lamps: a plain pick is a fifth faster and no noisier here

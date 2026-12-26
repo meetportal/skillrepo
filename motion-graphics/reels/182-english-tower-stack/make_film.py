@@ -58,7 +58,7 @@ def start():
 def near(B, side):
     """a few blocks that lie closer to the camera, so the table is not an empty floor"""
     for i, (sh, x, y, t, c) in enumerate([("cube", -2.75, -6.0, 24, None), ("brick", -3.7, -6.7, -18, SKY), ("cube", 1.75, -5.6, -31, "white")] if side == "start" else
-                                         [("roof", 3.5, -5.6, 12, None), ("cube", 2.5, -4.5, -31, "white"), ("brick", -1.0, -5.9, 21, SKY)]):
+                                         [("roof", 1.25, -6.7, 9, None), ("cube", 3.1, -4.3, -31, "white"), ("brick", -1.0, -5.9, 21, SKY)]):
         B.append({"id": f"near{i}", "shape": sh, "at": [x, y, .504], "turn": t, **({"colour": c} if c else {})})
     return B
 
@@ -136,7 +136,7 @@ def main():
         "shots": [{"from": K[0][0], "view": k, "what": WHAT[k], "hand": .12, "shake": {"push": 0, "again": 0, "spam": .3, "fly": .8, "crash": 1}.get(k, .5)} for k, (K, _, _) in MOVES.items()],
         "words": [
             {"text": "SPAM", "take": "night", "when": "rest", "view": "spam", "ink": [150, 16, 12], "blocks": ["main_2_0", "main_2_1", "main_2_2", "R4_4_1"]},
-            *[{"text": "DOMAIN", "take": t, "block": "main_1_0", "face": f, "ink": "cream"} for t in ("night", "dawn") for f in ("front", "back", "top", "bottom")],
+            *[{"text": "DOMAIN", "take": t, "block": "main_1_0", "face": f, "ink": "cream"} for t in ("night", "dawn") for f in ("front", "top", "bottom")],
             *[{"text": "DOMAIN", "take": "dawn", "block": b, "face": "front", "ink": "blue"} for b in ("G1c_2_0", "G2a_3_0", "G3b_3_0")],
             {"print": "envelope", "take": "night", "share": .42, "ink": [52, 44, 44]}, {"print": "envelope", "take": "dawn", "share": .45, "ink": "blue"},
             {"text": "REPLY", "take": "dawn", "block": "REPLY", "face": "front", "ink": "cream"},
@@ -145,7 +145,7 @@ def main():
             *[{"print": "envelope", "take": t, "share": .8, "ink": "blue"} for t in ("start", "pay")],
             {"text": "YOU ONLY PAY", "take": "pay", "block": "YOU", "face": "front", "ink": "blue"}, {"text": "ONCE IT'S", "take": "pay", "block": "ONCE", "face": "front", "ink": "blue"},
             {"text": "WORKING", "take": "pay", "block": "WORK", "face": "front", "ink": "green"}, {"print": "tick", "take": "pay", "block": "TICK", "face": "front", "ink": "cream"}],
-        "sound": {"room": -54, "clear_db": 8, "hits": [{"at": W(5), "db": -8}, {"at": W(24), "db": -6}, {"at": 12.14, "db": 4}]},
+        "sound": {"room": -54, "gain": -5, "clear_db": 8, "hits": [{"at": W(5), "db": -8}, {"at": W(24), "db": -6}, {"at": 12.14, "db": 0}]},
     }
     (HERE / "film.json").write_text(json.dumps(spec, indent=1))
     print("film.json", len(spec["takes"]["night"]["blocks"]), "blocks at night,", len(spec["takes"]["dawn"]["blocks"]), "at dawn")

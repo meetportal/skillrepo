@@ -3103,18 +3103,18 @@
      "id": "near0",
      "shape": "roof",
      "at": [
-      3.5,
-      -5.6,
+      1.25,
+      -6.7,
       0.504
      ],
-     "turn": 12
+     "turn": 9
     },
     {
      "id": "near1",
      "shape": "cube",
      "at": [
-      2.5,
-      -4.5,
+      3.1,
+      -4.3,
       0.504
      ],
      "turn": -31,
@@ -5242,13 +5242,6 @@
    "text": "DOMAIN",
    "take": "night",
    "block": "main_1_0",
-   "face": "back",
-   "ink": "cream"
-  },
-  {
-   "text": "DOMAIN",
-   "take": "night",
-   "block": "main_1_0",
    "face": "top",
    "ink": "cream"
   },
@@ -5264,13 +5257,6 @@
    "take": "dawn",
    "block": "main_1_0",
    "face": "front",
-   "ink": "cream"
-  },
-  {
-   "text": "DOMAIN",
-   "take": "dawn",
-   "block": "main_1_0",
-   "face": "back",
    "ink": "cream"
   },
   {
@@ -5444,6 +5430,7 @@
  ],
  "sound": {
   "room": -54,
+  "gain": -5,
   "clear_db": 8,
   "hits": [
    {
@@ -5460,7 +5447,7 @@
    },
    {
     "at": 12.14,
-    "db": 4
+    "db": 0
    }
   ]
  }
