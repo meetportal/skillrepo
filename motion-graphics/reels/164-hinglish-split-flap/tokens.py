@@ -96,6 +96,8 @@ for f in range(1, sc.frame_end + 1):
 t0 = plan.JACKPOT + .02
 loc = np.array(loc, np.float32)
 bad = [i for i in range(NT) if loc[born[i] + 1:, i, 2].max() > .9]
+e = loc[-1]                   # nothing may rest on an edge the picture does not show
+bad += [i for i in range(NT) if not (e[i, 2] < .06 or (abs(e[i, 0]) < .40 and e[i, 1] > -.285 and e[i, 2] < .50))]
 loc = np.delete(loc, bad, 1)
 rot = np.delete(np.array(rot, np.float32), bad, 1)
 born = [b for i, b in enumerate(born) if i not in bad]

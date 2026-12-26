@@ -1,4 +1,5 @@
 """Linear pictures to finished frames: dusty air, bloom of the bulbs, colour, grain. python develop.py <in> <out dir or .mp4> [frames]"""
+import json
 import pathlib
 import subprocess
 import sys
@@ -14,6 +15,8 @@ import plan  # noqa: E402
 
 cv2.setNumThreads(1)
 _g = None
+_e = HERE / "even.json"
+EVEN = {int(k): v for k, v in json.loads(_e.read_text()).items()} if _e.exists() else {}
 
 
 def grain():
@@ -43,6 +46,7 @@ def develop(p, f):
     k = (1 - np.exp(-np.maximum(z - 2.2, 0) / 9.0))[..., None] * .55
     air = np.array([.050, .020, .034]) * (.25 + .9 * L["house"] + .4 * L["ceil"]) + np.array([.10, .006, .004]) * L["alarm"] * .8
     im = im * (1 - k * .6) + k * air.astype(np.float32)
+    im = im * EVEN.get(f, 1.0) * (1 + .30 * plan.ease((t - 9.42) / .3) * (1 - plan.ease((t - 12.1) / .6)))      # the dark shot a little more open
     # bloom
     small = cv2.resize(im, (540, 960), interpolation=cv2.INTER_AREA)
     hot = np.minimum(np.maximum(small - 1.5, 0), 9)

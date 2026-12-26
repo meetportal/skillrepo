@@ -16,7 +16,7 @@ W = ROOT / "out/flap/164-hinglish-split-flap"
 (HERE / "shots.json").write_text(json.dumps([{"id": f"{i}-{s['name']}", "from": s["f0"], "to": s["f1"], "what": s["name"]} for i, s in enumerate(plan.SHOTS)], indent=1))
 print(subprocess.run([sys.executable, str(HERE / "sound.py")], capture_output=True, text=True).stdout)
 print("mix", ff.loud(W / "mix.wav", W / "loud.wav"))
-print("small mix", ff.loud(W / "mix.wav", W / "loud_small.wav", .66))
+print("small mix", ff.loud(W / "mix.wav", W / "loud_small.wav", .56))
 fin, small = ROOT / f"out/flap/final/{name}.mp4", ROOT / f"out/flap/drive/{name}.mp4"
 for p in (fin, small):
     p.parent.mkdir(parents=True, exist_ok=True)

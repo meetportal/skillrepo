@@ -37,3 +37,11 @@ $PY cut_voice.py; $PY check.py; $PY sheet.py $W/look.png .3 4
 ./film.sh $W/full 1 6 2            # about four hours on four cores, goes on where it stopped
 $PY develop.py $W/full $W/raw.mp4 && $PY finish.py $W/raw.mp4 split-flap-v6-hinglish
 ```
+
+## After the render
+
+- `patch.py` took two tokens out of finished frames that had come to rest on invisible edges; `tokens.py` now drops such tokens by itself.
+- `even.py` writes `even.json`: a calm exposure for the two macro shots, where pale and dark cards made the frame jump. Run it on `raw.mp4`, then develop again.
+- Measured: 28.96 s, 868 frames, -14.3 LUFS, peaks at -1.4 dBTP, landings within a frame of the plan, `flashes.py` clean. Nobody has heard the sound.
+- Weak: upper words in low angle shots are 140 to 170 px high; some words are cut by the frame for a few frames in the lever and macro shots while they flip away;
+  START KARO stands under one second with the address (the address itself also stood from 22.9 to 25.3 s); no hand pulls the lever.
