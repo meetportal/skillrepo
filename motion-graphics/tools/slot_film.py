@@ -86,6 +86,19 @@ def fetch(img, zk, zt, inv, cam, out, wt):
                 out[y, x, c] = (img[b, a, c] * (1 - fx) + img[b, a + 1, c] * fx) * (1 - fy) + (img[b + 1, a, c] * (1 - fx) + img[b + 1, a + 1, c] * fx) * fy
 
 
+def drum_depth(d, cam):
+    """depth of a picture. The pane in front of the drums writes its own depth, so theirs is worked out from the printed coordinates"""
+    z, A = d["z"].astype(np.float64), d["drums"]
+    c = A[..., 2]
+    yy, xx = np.nonzero(c > 0.55)
+    if len(yy):
+        u, v = A[yy, xx, 0] / c[yy, xx], A[yy, xx, 1] / c[yy, xx]
+        i = np.clip(np.floor(u), 0, 4)
+        p = np.stack([(i - 2) * 0.150 + (u - i - 0.5) * 0.145, 0.225 - 0.185 * np.cos(v), 1.425 + 0.185 * np.sin(v)], -1)
+        z[yy, xx] = (p - cam.pos) @ cam.R[2]
+    return z
+
+
 def speckle(A):
     """0..1: how uncertain the printed coordinates are around a pixel"""
     c = np.maximum(A[..., 2], 1e-3)
@@ -344,7 +357,8 @@ class Film:
             im = self.develop(d, t)
             h, w = im.shape[:2]
             P, inv = mats(sc.Cam(sc.view_at(self.spec, shot, k / sc.FPS), w, h))
-            pics.append((k, im, d["z"].astype(np.float64), P, inv))
+            z = drum_depth(d, sc.Cam(sc.view_at(self.spec, shot, k / sc.FPS), w, h))
+            pics.append((k, im, z, P, inv))
         steps = [0.0] if len(pics) == 1 and a == f and False else [-0.18, -0.06, 0.06, 0.18]
         acc = None
         for s in steps:
