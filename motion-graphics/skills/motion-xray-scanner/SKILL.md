@@ -158,5 +158,6 @@ Use it by name: `s.add("battery", at=...)`. Shapes: `P.box(at, size, r)`, `P.sla
 - The bar is a flat upright plane that moves along x.
 - Blur of the x-ray is made of eight moments: a very fast part shows them.
 - In `plates` flights mirror images on glossy things slide a little; more plates help.
+- A filmed shot with moving things and a moving camera must be traced frame by frame. If a film needs more than two seconds of that, `reels/219-english-xray-scanner` (film B) rebuilds such shots from every sixth traced frame with its own small renderer.
 - Traced frames have nine samples and a denoiser: fine in motion, slightly painted when you stop them.
 - Sound is measured, never heard.

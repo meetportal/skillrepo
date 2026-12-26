@@ -70,12 +70,12 @@ def looks(f, frame, scene, subs, shutter=0.5, size=(W, H)):
             p = []
             for d in (-0.5, 0.5):
                 m, c = th.world((frame + d * shutter) / FPS), f.camera(frame, d * shutter)
-                p.append([xc.project(c, m[:3, :3] @ q + m[:3, 3]) for q in np.array([[0, 0, 0], [0.12, 0, 0.12], [-0.12, 0, 0.12]])])
+                p.append([xc.project(c, m[:3, :3] @ q + m[:3, 3]) for q in np.array([[0, 0, 0], [0.12, 0, 0.12], [-0.12, 0, 0.12], [0, 0.28, 0], [0, -0.28, 0]])])
             p = np.array(p)
             ok = (p[:, :, 2] > 0.1).all(0) & (np.abs(p[0, :, 0] - W / 2) < W) & (np.abs(p[0, :, 1] - H / 2) < H)
             if ok.any():
                 far = max(far, float(np.linalg.norm(p[1, ok, :2] - p[0, ok, :2], axis=1).max()))
-    return int(np.clip(math.ceil(far * size[0] / W / 3), subs, 24))
+    return int(np.clip(math.ceil(far * size[0] / W / 2.5), subs, 28))
 
 
 def through(f, s, frame, scene, subs=8, shutter=0.5, plane=None, keep=0, only=None, skip=(), size=(W, H), cam=None):
@@ -343,7 +343,7 @@ def cropped(f, s, a, frame, size):
     out = base.copy()
     out[y0:y1, x0:x1] = base[y0:y1, x0:x1] * (1 - m) + new * m
     amp = sum(x * math.exp(-(frame / FPS - t) / dc) * math.sin(47 * (frame / FPS - t) + 0.5) for t, x, dc in f.kicks if a / FPS <= t <= frame / FPS)
-    if abs(amp) > 0.02:                                                  # the blow reaches the camera
+    if any(a / FPS <= t for t, _, _ in f.kicks if t < f.shot_at(frame)[2] / FPS):   # the blow reaches the camera; its small zoom holds for the whole shot, or it would blink
         M = np.float32([[1.022, 0, -0.011 * W + 7 * amp], [0, 1.022, -0.011 * H + 13 * amp]])
         out = cv2.warpAffine(out, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
     return out if size == (W, H) else cv2.resize(out, size, interpolation=cv2.INTER_AREA)

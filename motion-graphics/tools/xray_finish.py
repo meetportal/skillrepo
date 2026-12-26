@@ -83,7 +83,10 @@ def main():
         sj.write_text(json.dumps([{"id": "film", "from": 0, "to": round(d * 30) - 1, "what": "film"}]))
     q = subprocess.run([sys.executable, "tools/qa.py", str(fin / f"{a.name}.mp4"), "--shots", str(sj), "--out", str(base / "qa")], cwd=ROOT, capture_output=True, text=True)
     print(re.sub(r"\n+", "\n", q.stdout)[-2600:] or q.stderr[-800:])
-    print(subprocess.run([sys.executable, "tools/flashes.py", str(fin / f"{a.name}.mp4")], cwd=ROOT, capture_output=True, text=True).stdout)
+    probe = base / f"film_{a.id}_.mp4"                                   # flashes.py wants an underscore in the name
+    probe.unlink(missing_ok=True)
+    probe.symlink_to((fin / f"{a.name}.mp4").resolve())
+    print(subprocess.run([sys.executable, "tools/flashes.py", str(probe)], cwd=ROOT, capture_output=True, text=True).stdout)
 
 
 def run_py(tool, *args):

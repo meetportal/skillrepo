@@ -1,0 +1,41 @@
+{
+ "title": "One suitcase carries everything",
+ "language": "hinglish",
+ "voice_name": "Pari",
+ "note": "cut from the recorded track of 72-hinglish-xray-scanner, see takes.json",
+ "lines": [
+  {
+   "text": "Reply nahi aa rahe?"
+  },
+  {
+   "text": "Chalo, scan karte hain."
+  },
+  {
+   "text": "Copy? Bilkul fit."
+  },
+  {
+   "text": "Toh problem kya hai... ruko."
+  },
+  {
+   "text": "Yeh dekho. Domain."
+  },
+  {
+   "text": "Cold emails aur invoices, sab ek hi domain se jaa rahe hain."
+  },
+  {
+   "text": "Isiliye sab spam mein."
+  },
+  {
+   "text": "Cold email ke liye alag domains."
+  },
+  {
+   "text": "Dheere dheere warm-up."
+  },
+  {
+   "text": "Ab scan karo. Dekha? Inbox."
+  },
+  {
+   "text": "Free mein start karo. Paise tab, jab kaam kare."
+  }
+ ]
+}

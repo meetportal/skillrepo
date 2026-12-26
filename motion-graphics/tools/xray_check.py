@@ -117,7 +117,7 @@ def write_events(f):
     d.mkdir(parents=True, exist_ok=True)
     ev = [e for e in f.events if e["at"] < f.duration]
     (d / "events.json").write_text(json.dumps(dict(id=f.id, duration=f.duration, vo_at=f.vo_at, room=f.rooms or [dict(at=0, level=1.0, kind="hall")], events=ev), indent=1))
-    (d / "shots.json").write_text(json.dumps([dict(id=s["name"], start=a, end=b) for s, a, b in f.spans()], indent=1))
+    (d / "shots.json").write_text(json.dumps([dict([("id", s["name"]), ("from", a), ("to", b), ("name", s["name"])]) for s, a, b in f.spans()], indent=1))
     print("events", len(ev))
 
 
