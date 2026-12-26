@@ -44,7 +44,7 @@ def splat(z, inv, cam, oz):
     for y in range(h):
         for x in range(w):
             d = z[y, x]
-            px, py, pz = (inv[k, 0] * (x + 0.5) * d + inv[k, 1] * (y + 0.5) * d + inv[k, 2] * d + inv[k, 3] for k in range(3))
+            px, py, pz = inv[0, 0] * (x + 0.5) * d + inv[0, 1] * (y + 0.5) * d + inv[0, 2] * d + inv[0, 3], inv[1, 0] * (x + 0.5) * d + inv[1, 1] * (y + 0.5) * d + inv[1, 2] * d + inv[1, 3], inv[2, 0] * (x + 0.5) * d + inv[2, 1] * (y + 0.5) * d + inv[2, 2] * d + inv[2, 3]
             qz = cam[2, 0] * px + cam[2, 1] * py + cam[2, 2] * pz + cam[2, 3]
             if qz < 0.01:
                 continue
@@ -64,7 +64,7 @@ def fetch(img, zk, zt, inv, cam, out, wt):
     for y in range(h):
         for x in range(w):
             d = zt[y, x]
-            px, py, pz = (inv[k, 0] * (x + 0.5) * d + inv[k, 1] * (y + 0.5) * d + inv[k, 2] * d + inv[k, 3] for k in range(3))
+            px, py, pz = inv[0, 0] * (x + 0.5) * d + inv[0, 1] * (y + 0.5) * d + inv[0, 2] * d + inv[0, 3], inv[1, 0] * (x + 0.5) * d + inv[1, 1] * (y + 0.5) * d + inv[1, 2] * d + inv[1, 3], inv[2, 0] * (x + 0.5) * d + inv[2, 1] * (y + 0.5) * d + inv[2, 2] * d + inv[2, 3]
             qz = cam[2, 0] * px + cam[2, 1] * py + cam[2, 2] * pz + cam[2, 3]
             if qz < 0.01:
                 wt[y, x] = 0
@@ -107,7 +107,7 @@ class Film:
     # ---- pictures from disk
     def rec(self, i):
         if i not in self.recs:
-            for q in (self.qual, "good", "draft", "look"):
+            for q in (self.qual, "good", "mid", "draft", "look"):
                 p = self.dir / "plates" / f"shot{i:02d}.{q}.json"
                 if p.exists():
                     self.recs[i] = json.loads(p.read_text())

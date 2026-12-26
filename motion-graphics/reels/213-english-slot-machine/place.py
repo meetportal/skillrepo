@@ -1,13 +1,17 @@
 """A roadside diner in the desert, low morning sun through blinds from the left. Cream, mint, coral and chrome.
 Metres, floor z 0, the machine stands at the origin with its front at y 0 and looks to -y. `build(S)` adds set and lamps to the open Blender scene.
-Every lamp and every glowing material carries a "group": sun, sky, pendants (S may be anything, only used when it offers `group`)."""
+Lamp groups: sun, sky (soft light from the windows), outside (the road behind the glass), pendants, alarm (red, from the right)."""
 import math, os
 from pathlib import Path
 import numpy as np
+import sys
 import bpy
 
-ASSETS = Path(os.environ.get("SLOT_ASSETS", Path.home()/"ph"))       # Poly Haven files, all CC0
-COL = lambda n: bpy.context.scene.collection
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import slot_places, slot_setup
+ASSETS = slot_setup.CACHE                                 # Poly Haven files, all CC0
+MODELS = ["bar_chair_round_01", "CashRegister_01", "potted_plant_01", "tea_set_01"]
 
 
 def mat(name, color, rough=.4, metal=0., coat=0., noise=0., scale=3., bump=0.):
@@ -33,7 +37,10 @@ def glow(name, color, power, group):
 
 
 def put(o, m):
-    o.data.materials.clear(); o.data.materials.append(m); return o
+    o.data.materials.clear(); o.data.materials.append(m)
+    if "group" in m:
+        o.lightgroup = slot_places.group(m["group"]); o.visible_diffuse = o.visible_shadow = False; m.cycles.emission_sampling = "NONE"
+    return o
 
 
 def box(x0, x1, y0, y1, z0, z1, m, bev=.004, rot=None):
@@ -58,7 +65,7 @@ def lathe(prof, m, at=(0, 0, 0), n=72):
 
 
 def model(name, at, rot=0., scale=1.):
-    p = ASSETS/"m"/name/f"{name}.gltf"
+    p = ASSETS/"models"/name/f"{name}.gltf"
     if not p.exists(): print("missing", p); return []
     old = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=str(p)); new = [o for o in bpy.data.objects if o not in old]
     e = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(e)
@@ -97,16 +104,20 @@ def wall_tiles(name, col, size=(.15, .075)):
     q = nt.nodes.new("ShaderNodeBump"); q.invert = True; q.inputs["Distance"].default_value = .002; L(t.outputs[1], q.inputs["Height"]); L(q.outputs[0], b.inputs["Normal"]); return m
 
 
-def lamp(name, group, typ, loc, to, power, color, size=1., spread=None):
-    from mathutils import Vector
-    d = bpy.data.lights.new(name, typ); o = bpy.data.objects.new(name, d); bpy.context.scene.collection.objects.link(o)
-    o.location = loc; o.rotation_euler = (Vector(to)-Vector(loc)).to_track_quat("-Z", "Y").to_euler(); d.energy, d.color = power, color
-    if typ == "AREA": d.shape = "RECTANGLE"; d.size, d.size_y = (size if isinstance(size, tuple) else (size, size)); d.spread = spread or math.pi
-    if typ == "SUN": d.angle = math.radians(.7)
-    o["group"] = d["group"] = group; return o
+def bare_deck():
+    """no buttons: the five small stacks need the deck"""
+    import slot_machine as sm
+    if hasattr(sm.Machine, "_deck_full"): return
+    sm.Machine._deck_full = sm.Machine._deck
+    def deck(self, K, m):
+        self._deck_full(K, m)
+        for o in [o for o in self.parts["deck"].children if o.name.startswith("button")]: bpy.data.objects.remove(o)
+    sm.Machine._deck = deck
 
 
-def build(S=None):
+def build(S, spec=None):
+    slot_setup.ensure([], MODELS, [("goegap_road", "2k")]); bare_deck()
+    import coins, slot_machine; slot_machine.token_mesh = lambda maps=None: coins.token()
     cream, mint, coral = (.74, .62, .43), (.20, .47, .38), (.66, .13, .075)
     chrome = mat("chrome_set", (.80, .80, .79), .10, 1, noise=.05, scale=20)
     floor = tiles((.62, .55, .42), (.075, .20, .165))
@@ -121,8 +132,8 @@ def build(S=None):
     for x in (-3.2, 3.2): box(x-.06, x+.06, Y-.02, Y+.16, zs, zt, chrome, .01)
     for a, b in ((-5, -.62), (.62, 5)):
         box(a, b, Y-.09, Y+.16, zs-.035, zs, formica, .008)
-    im = bpy.data.images.load(str(ASSETS/"goegap_road_2k.hdr"))   # the road outside, seen through both windows
-    m = bpy.data.materials.new("outside"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); m["group"] = "sky"
+    im = bpy.data.images.load(str(ASSETS/"hdri/goegap_road_2k.hdr"))   # the road outside, seen through both windows
+    m = bpy.data.materials.new("outside"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); m["group"] = "outside"
     e, o, t, u, mp = [nt.nodes.new("ShaderNode"+k) for k in ("Emission", "OutputMaterial", "TexImage", "TexCoord", "Mapping")]
     t.image = im; t.interpolation = "Cubic"; mp.inputs["Location"].default_value = (.075, .39, 0); mp.inputs["Scale"].default_value = (.75, .30, 1)
     nt.links.new(u.outputs["UV"], mp.inputs[0]); nt.links.new(mp.outputs[0], t.inputs[0]); nt.links.new(t.outputs[0], e.inputs[0]); nt.links.new(e.outputs[0], o.inputs[0]); e.inputs[1].default_value = .55
@@ -159,13 +170,14 @@ def build(S=None):
     bulb = glow("pendant", (1, .62, .28), 28, "pendants")
     for x, y in ((2.0, -.4), (2.0, -1.7), (2.0, -3.0), (-1.95, -1.05), (-1.95, -2.47)):
         lathe([(.17, 0), (.165, .04), (.10, .12), (.035, .17), (.03, .22)], mat("shade", coral, .2, coat=.6), (x, y, 1.98)); lathe([(.05, 0), (.06, .03), (.03, .07)], bulb, (x, y, 1.985), 24); box(x-.004, x+.004, y-.004, y+.004, 2.2, 3, dark, 0)
-        lamp("pend", "pendants", "AREA", (x, y, 1.97), (x, y, 0), 14, (1, .66, .34), .2)
+        S.light("pendants", (x, y, 1.97), (x, y, 0), 14, (1, .66, .34), .2, mirror=False)
     model("CashRegister_01", (2.05, -.55, 1.02), math.radians(-90)); model("potted_plant_01", (-1.12, .42, 0), 1, 1.); model("tea_set_01", (2.02, -1.5, 1.02), 1)
     box(-5, 5, -7, 2, 3.0, 3.05, paint, 0)
     # pedestal for the stack, right beside the machine
-    lathe([(.17, 0), (.17, .018), (.05, .045), (.028, .08), (.028, .89), (.07, .90)], chrome, (-.60, -.30, 0)); lathe([(.098, .90), (.105, .905), (.105, .925), (.098, .93)], wood, (-.60, -.30, 0), 96)
-    # light: sun, sky from both window sides, warm bounce
-    d = np.array([-.80, -.52, .27]); lamp("sun", "sun", "SUN", tuple(d*8+np.array([0, 0, 1.2])), (0, 0, 1.2), 9, (1, .74, .46))
-    lamp("sky_l", "sky", "AREA", (X+.05, -2.1, 1.6), (0, -1.4, 1.1), 55, (.72, .86, 1), (4.6, 1.8)); lamp("sky_b", "sky", "AREA", (0, -6.4, 2.4), (0, 0, 1.2), 70, (1, .93, .82), (5, 1.6))
-    lamp("sky_r", "sky", "AREA", (2.2, Y-.1, 1.7), (1.5, -3, .6), 25, (.8, .9, 1), (2.4, 1.2))
-    return {"pedestal": (-.60, -.30, .93)}
+    lathe([(.17, 0), (.17, .018), (.05, .045), (.028, .08), (.028, .89), (.07, .90)], chrome, (-.64, -.30, 0)); lathe([(.098, .90), (.105, .905), (.105, .925), (.098, .93)], wood, (-.64, -.30, 0), 96)
+    # light
+    d = np.array([-.80, -.52, .27]); S.light("sun", tuple(d*8+np.array([0, 0, 1.2])), (0, 0, 1.2), 9, (1, .74, .46), kind="SUN", soft=.7)
+    S.light("sky", (X+.05, -2.1, 1.6), (0, -1.4, 1.1), 55, (.72, .86, 1), (4.6, 1.8)); S.light("sky", (0, -6.4, 2.4), (0, 0, 1.2), 70, (1, .93, .82), (5, 1.6), mirror=False)
+    S.light("sky", (2.2, Y-.1, 1.7), (1.5, -3, .6), 25, (.8, .9, 1), (2.4, 1.2))
+    S.light("alarm", (1.9, -1.9, 2.3), (-.1, 0, 1.1), 55, (1, .035, .015), (.5, .5))
+    S.neighbours = []

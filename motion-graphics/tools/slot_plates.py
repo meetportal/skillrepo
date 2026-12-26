@@ -19,6 +19,7 @@ import slot_core as sc  # noqa: E402
 QUAL = {  # samples: still view, key of a camera path, moving patch, fully traced frame
     "look": dict(still=24, key=16, patch=16, trace=16, thr=0.08),
     "draft": dict(still=48, key=24, patch=24, trace=20, thr=0.05),
+    "mid": dict(still=80, key=32, patch=18, trace=18, thr=0.035),
     "good": dict(still=160, key=72, patch=56, trace=44, thr=0.02),
 }
 SCREENS = ("drums", "marquee", "pay")

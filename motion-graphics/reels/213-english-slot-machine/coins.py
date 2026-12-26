@@ -6,11 +6,11 @@ import math, sys
 import numpy as np
 import bpy
 
-R, T = 0.030, 0.0052                      # token: radius, thickness
-PED = (-0.60, -0.30, 0.93)                # pedestal top beside the machine
+R, T = 0.0225, 0.0040                      # token: radius, thickness
+PED = (-0.64, -0.30, 0.93)                # pedestal top beside the machine
 PED_R = 0.105
-DECK_Z, DECK_Y = 1.072, -0.135            # five small stacks, one under each drum
-DRUM_X = [-0.28, -0.14, 0.0, 0.14, 0.28]
+DECK_Z, DECK_Y = 1.0125, -0.085            # five small stacks, one under each drum
+DRUM_X = [-0.30, -0.15, 0.0, 0.15, 0.30]
 FPS = 120
 
 
@@ -54,9 +54,16 @@ def token(name="token", seg=96):
     for s in (1, -1):
         for l in ((-W, -H, W, -H), (W, -H, W, H), (W, H, -W, H), (-W, H, -W, -H), (-W, H, 0, -.001), (0, -.001, W, H)):
             bar(*l, .0021, s)
+    for v in bm.verts: v.co *= R/.030
     bm.normal_update(); bm.to_mesh(me); bm.free()
     me.shade_smooth() if hasattr(me, "shade_smooth") else None
     me.set_sharp_from_angle(angle=math.radians(28))
+    m = bpy.data.materials.new("brass-token"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    b.inputs["Metallic"].default_value = 1; n = nt.nodes.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value, n.inputs["Detail"].default_value = 90, 6
+    oi = nt.nodes.new("ShaderNodeObjectInfo"); r = nt.nodes.new("ShaderNodeMapRange"); r.inputs["From Min"].default_value, r.inputs["From Max"].default_value, r.inputs["To Min"].default_value, r.inputs["To Max"].default_value = .3, .7, .14, .34
+    nt.links.new(n.outputs[0], r.inputs["Value"]); nt.links.new(r.outputs[0], b.inputs["Roughness"])
+    x = nt.nodes.new("ShaderNodeMix"); x.data_type = "RGBA"; x.inputs["A"].default_value, x.inputs["B"].default_value = (.86, .53, .17, 1), (.80, .42, .12, 1)   # no two tokens are quite alike
+    nt.links.new(oi.outputs["Random"], x.inputs["Factor"]); nt.links.new(x.outputs["Result"], b.inputs["Base Color"]); me.materials.append(m)
     return me
 
 
@@ -71,8 +78,8 @@ def tower(n, x, y, z, rng, jitter=.0011, lean=(0, 0)):
 
 def layouts():
     rng = np.random.default_rng(5)
-    fall = tower(66, *PED, rng)
-    build = tower(26, *PED, rng, .0008)
+    fall = tower(80, *PED, rng)
+    build = tower(34, *PED, rng, .0008)
     for x in DRUM_X:
         build += tower(8, x, DECK_Y, DECK_Z, rng, .0006)
     return {"fall": fall, "build": build}
@@ -98,9 +105,9 @@ def simulate(kind, secs):
         bpy.ops.mesh.primitive_cube_add(size=1, location=[S*(a+b)/2 for a, b in ((x0, x1), (y0, y1), (z0, z1))])
         o = bpy.context.object; o.scale = [S*(b-a) for a, b in ((x0, x1), (y0, y1), (z0, z1))]
         bpy.ops.object.transform_apply(location=False); body(o, "PASSIVE", "BOX", .5, .25, **k); return o
-    box(-6, 6, -6, 2, -.2, 0)                                # floor
-    box(-.37, .37, 0, .55, 0, 1.75)                          # cabinet
-    deck = box(-.37, .37, -.21, 0, .96, DECK_Z, kin=True)    # deck
+    box(-6, 6, -6, .8, -.2, 0)                                # floor
+    box(-.47, .47, 0, .58, 0, 1.98)                          # cabinet
+    deck = box(-.44, .44, -.14, 0, .96, DECK_Z, kin=True)    # deck
     bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=PED_R*S, depth=.03*S, location=(PED[0]*S, PED[1]*S, (PED[2]-.015)*S))
     ped = bpy.context.object; body(ped, "PASSIVE", "CONVEX_HULL", .5, .2, kin=True)
     bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=.03*S, depth=.88*S, location=(PED[0]*S, PED[1]*S, .45*S))
@@ -126,8 +133,8 @@ def simulate(kind, secs):
     if kind == "build":  # played backwards: every coin is thrown off its stack, the top one first, and lands on the floor
         rng = np.random.default_rng(8); lay = layouts()[kind]
         for i, o in enumerate(coins):
-            big = i < 26; k = i if big else (i-26) % 8; col = 0 if big else (i-26)//8
-            rel = 6+int((25-k)*3.6) if big else 14+(7-k)*11+col*5          # frame of release
+            big = i < 34; k = i if big else (i-34) % 8; col = 0 if big else (i-34)//8
+            rel = 6+int((33-k)*2.9) if big else 14+(7-k)*11+col*5          # frame of release
             v = np.array([rng.normal(-.25 if big else (col-2)*.18, .22), rng.uniform(-1.25, -.55), rng.uniform(1.2, 2.3)])/FPS*S
             tilt = rng.normal(0, .035, 2); p = np.array(o.location); r = o.rotation_euler.z
             o.rigid_body.kinematic = True
@@ -146,7 +153,64 @@ def simulate(kind, secs):
     return A
 
 
+def quat(a):
+    return np.stack([np.cos(a/2), 0*a, 0*a, np.sin(a/2)], -1)
+
+
+def still(lay, frames=2):
+    p = np.array(lay); q = np.concatenate([p[:, :3], quat(p[:, 3])], 1); return np.repeat(q[None], frames, 0)
+
+
+def drop(n0, times, secs, sway=0.):
+    """tokens fall on the tall stack one by one and rattle to rest; the stack leans a little more with each. 30 frames per second"""
+    lay = np.array(layouts()["fall"]); F = int(secs*30)+1; A = np.repeat(still(lay)[:1], F, 0); rng = np.random.default_rng(2); hits = []
+    for i in range(len(lay)):
+        t0 = -1 if i < n0 else times[i-n0] if i-n0 < len(times) else 99
+        for f in range(F):
+            x = f/30-t0; h = 0; tilt = 0
+            if i >= n0:
+                if x < 0: h = 4.9*x*x+.25*(-x)*1.5; tilt = min(-x*2.2, 1.1)
+                elif x < .25: e = math.exp(-x*16); h = .004*e*abs(math.sin(x*38)); tilt = .10*e
+                if x < -.45: A[f, i, :3] = (0, 0, -99); continue
+            A[f, i, 2] += h
+            ax = rng.uniform(0, 6.28) if f == 0 else ax
+            if tilt: A[f, i, 3:] = (math.cos(tilt/2), math.cos(ax)*math.sin(tilt/2), math.sin(ax)*math.sin(tilt/2), 0)
+        if 0 <= t0 < secs: hits.append([t0, i, 2.2, -.6, 1.1])
+    z = A[..., 2]-PED[2]; t = np.arange(F)/30; grow = np.interp(t, [0, secs], [.3, 1])
+    for f in range(F):
+        b = np.clip(z[f], 0, .34)/.32; w = sway*grow[f]*math.sin(5.2*t[f]+.4); m = z[f] > -1
+        A[f, m, 0] += (b[m]**1.7)*(.012*grow[f]*(sway > 0)+w); A[f, m, 1] += (b[m]**1.7)*w*.5
+    return A, hits
+
+
+def at(A, times):
+    """the 120 fps run seen at any moment (slow motion included)"""
+    x = np.clip(np.asarray(times)*FPS, 0, len(A)-1.001); i = x.astype(int); f = (x-i)[:, None, None]
+    a, b = A[i], A[i+1]; s = np.sign((a[..., 3:]*b[..., 3:]).sum(-1, keepdims=True)); s[s == 0] = 1
+    o = a.copy(); o[..., :3] += (b[..., :3]-a[..., :3])*f; q = a[..., 3:]*(1-f)+b[..., 3:]*s*f; o[..., 3:] = q/np.linalg.norm(q, axis=-1, keepdims=True); return o
+
+
+def main():
+    """writes out/slot/<id>/coins/<name>.npz for every entry of kind "own" in film.json"""
+    import json
+    root = __import__("pathlib").Path(__file__).resolve().parents[2]; rid = __import__("pathlib").Path(__file__).resolve().parent.name
+    sys.path.insert(0, str(root/"tools")); import slot_sim
+    spec = json.loads((root/"reels"/rid/"film.json").read_text()); d = root/"out/slot"/rid/"coins"; d.mkdir(parents=True, exist_ok=True); runs = {}
+    for c in spec["coins"]:
+        if c["kind"] != "own": continue
+        hits = None; w = c["what"]; n = int(c["secs"]*30)+1; t = np.arange(n)/30
+        if w == "drop": A, hits = drop(c["from_n"], np.cumsum([c["first"]]+c["gaps"]).tolist(), c["secs"], c.get("sway", 0))
+        elif w == "tower": A = still(layouts()["fall"][:c["n"]])
+        elif w == "home": A = still(layouts()["build"])
+        else:
+            if w not in runs: runs[w] = simulate(w, {"fall": 2.6, "build": 2.6}[w])
+            A = at(runs[w], np.interp(t, *zip(*c["clock"])))          # clock: [seconds in the shot, seconds in the run]
+        A = A.astype(np.float32); q = A[..., 3:]
+        for f in range(1, len(q)): q[f][(q[f]*q[f-1]).sum(-1) < 0] *= -1
+        hits = slot_sim.contacts(A[..., :3]) if hits is None else hits
+        np.savez(d/f"{c['name']}.npz", loc=A[..., :3], rot=q, contacts=np.array(hits, np.float32).reshape(-1, 5), key=json.dumps({k: v for k, v in c.items() if k != "at"}, sort_keys=True))
+        print(c["name"], A.shape, "contacts", len(hits), "x", A[..., 0][A[..., 2] > -5].min().round(2), A[..., 0].max().round(2), "top", A[..., 2].max().round(2))
+
+
 if __name__ == "__main__":
-    A = simulate(sys.argv[1], {"fall": 2.2, "build": 2.6}[sys.argv[1]]); np.save(sys.argv[2], A.astype(np.float32))
-    for f in range(0, len(A), 24):
-        z = A[f, :, 2]; print(f, "floor", int((z < .08).sum()), "top", round(float(z.max()), 3), "spread x", A[f, :, 0].min().round(2), A[f, :, 0].max().round(2), "y", A[f, :, 1].min().round(2))
+    main()
