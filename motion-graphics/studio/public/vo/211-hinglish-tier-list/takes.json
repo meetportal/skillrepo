@@ -1,0 +1,95 @@
+{
+ "voice": "Yashraj",
+ "cuts": [
+  {
+   "source": "76-hinglish-myth-or-fact",
+   "start": 12.42,
+   "end": 15.466,
+   "at": 0.22,
+   "edge_db": [
+    -26,
+    -78
+   ]
+  },
+  {
+   "source": "163-hinglish-terminal",
+   "start": 16.786,
+   "end": 17.674,
+   "at": 3.526,
+   "edge_db": [
+    -47,
+    -40
+   ]
+  },
+  {
+   "source": "76-hinglish-myth-or-fact",
+   "start": 20.26,
+   "end": 23.184,
+   "at": 4.834,
+   "edge_db": [
+    -120,
+    -75
+   ]
+  },
+  {
+   "source": "76-hinglish-myth-or-fact",
+   "start": 23.77,
+   "end": 25.826,
+   "at": 7.998,
+   "edge_db": [
+    -120,
+    -57
+   ]
+  },
+  {
+   "source": "76-hinglish-myth-or-fact",
+   "start": 26.24,
+   "end": 29.798,
+   "at": 10.394,
+   "edge_db": [
+    -120,
+    -74
+   ]
+  },
+  {
+   "source": "76-hinglish-myth-or-fact",
+   "start": 32.16,
+   "end": 36.082,
+   "at": 14.572,
+   "edge_db": [
+    -120,
+    -34
+   ]
+  },
+  {
+   "source": "76-hinglish-myth-or-fact",
+   "start": 37.93,
+   "end": 39.846,
+   "at": 18.854,
+   "edge_db": [
+    -120,
+    -43
+   ]
+  },
+  {
+   "source": "76-hinglish-myth-or-fact",
+   "start": 40.58,
+   "end": 43.334,
+   "at": 21.19,
+   "edge_db": [
+    -120,
+    -34
+   ]
+  },
+  {
+   "source": "76-hinglish-myth-or-fact",
+   "start": 43.53,
+   "end": 46.993,
+   "at": 24.164,
+   "edge_db": [
+    -120,
+    -56
+   ]
+  }
+ ]
+}
