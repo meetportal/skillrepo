@@ -48,7 +48,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-pocket-pet/SKILL.md` | skill 42: an egg-shaped pixel pet toy that gets sick from overfeeding, then a care routine brings it back happy |
 | `skills/motion-word-guess/SKILL.md` | skill 43: a five letter guessing game: SPAM is the wrong answer, INBOX flips all green |
 | `skills/motion-sports-broadcast/SKILL.md` | skill 44: a live match broadcast with a telestrator drawing the Mail Infra play into the INBOX goal |
-| `skills/motion-xray-scanner/SKILL.md` | skill 45: an airport x-ray scanner that flags the risky parts of a setup, then passes a clean one |
+| `skills/motion-xray-scanner/SKILL.md` | skill 45: real luggage in a filmed security hall and a physically true 3D x-ray of its inside; steel words hide in the case until the scan bar or the right camera angle finds them (`tools/xray.sh`) |
 | `skills/motion-instruction-manual/SKILL.md` | skill 46: a flat assembly booklet, one step per page, with a do-not page and a finished build |
 | `skills/motion-gps-reroute/SKILL.md` | skill 47: a night-mode navigation screen that hits spam ahead, recalculates and arrives at the inbox |
 | `skills/motion-warmup-calendar/SKILL.md` | skill 48: a month calendar on a desk: a day one spike gets stamped, then small days fill in like a habit tracker |
@@ -141,6 +141,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `70-english-red-pen` | an editor finds nothing wrong except the From line | Jade |
 | `71-english-gps-reroute` | a deadpan navigation voice judges the route | Brian |
 | `72-hinglish-xray-scanner` | a doctor X-rays a sick cold email | Pari |
+| `218-hinglish-xray-scanner` | one red suitcase carries every mail: the scanner finds the one domain, four small cases pass (`tools/xray.sh`, not Remotion) | Pari |
 | `73-hinglish-warmup-calendar` | a new inbox's first day at the gym | Sanket |
 | `74-hinglish-sorting-line` | the spam filter explains itself | Guddu |
 | `75-english-evidence-board` | a detective follows the string to the main domain | Brian |

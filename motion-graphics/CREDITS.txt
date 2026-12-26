@@ -25,5 +25,12 @@ FONTS AND ICONS
 - Playfair Display and UnifrakturMaguntia, SIL Open Font License 1.1 (studio/public/fonts/news-*, newsprint skill)
 - Lucide mail and other icons, ISC (studio/public/logos/ISC-Lucide.txt)
 
+X-RAY SCANNER FILMS (tools/xray*, fetched by tools/xray.sh setup, not in the repo)
+- Skies, surfaces and models from Poly Haven, CC0, https://polyhaven.com: qwantani_dusk_1_puresky, qwantani_sunrise_puresky, metal_plate,
+  rubberized_track, concrete_wall_004, painted_concrete, brushed_concrete, granite_tile, potted_plant_04, security_camera_01, metal_trash_can,
+  WetFloorSign_01, korean_fire_extinguisher_01, modern_arm_chair_01 and others listed in tools/xray_setup.py
+- Barlow Condensed, League Gothic, Saira Stencil One, Archivo Narrow, Big Shoulders, SIL Open Font License 1.1
+- All sounds are synthesised by tools/xray_sound.py
+
 ATTRIBUTION REQUIRED IN THE POST DESCRIPTION
 - none
