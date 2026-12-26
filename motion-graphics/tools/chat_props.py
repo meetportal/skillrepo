@@ -96,7 +96,7 @@ class Set:
         w.lightgroup = self.group(key)
 
     # ---- materials
-    def paint(self, name, color, rough=0.5, metal=0.0, spec=0.5, coat=0.0, bump=0.0, bump_scale=300, wear=0.08, sub=0.0, trans=0.0):
+    def paint(self, name, color, rough=0.5, metal=0.0, spec=0.5, coat=0.0, bump=0.0, bump_scale=300, wear=0.08, sub=0.0, trans=0.0, mottle=0.0):
         """a plain material with uneven gloss, so nothing looks poured from a computer"""
         if name in self.mats:
             return self.mats[name]
@@ -118,6 +118,15 @@ class Set:
         r = node(nt, "ShaderNodeMapRange", **{"From Min": 0.3, "From Max": 0.7, "To Min": max(0.02, rough - wear), "To Max": min(1, rough + wear)})
         nt.links.new(n.outputs[0], r.inputs["Value"])
         nt.links.new(r.outputs[0], b.inputs["Roughness"])
+        if mottle:                   # fibres and stains: paper is never one colour
+            q = node(nt, "ShaderNodeTexNoise", Scale=85, Detail=5, Roughness=0.72)
+            nt.links.new(co, q.inputs["Vector"])
+            w = node(nt, "ShaderNodeMapRange", **{"From Min": 0.3, "From Max": 0.7, "To Min": 1 - mottle, "To Max": 1 + mottle * 0.4})
+            nt.links.new(q.outputs[0], w.inputs["Value"])
+            v = node(nt, "ShaderNodeVectorMath", _operation="SCALE")
+            v.inputs[0].default_value = col(color)
+            nt.links.new(w.outputs[0], v.inputs["Scale"])
+            nt.links.new(v.outputs[0], b.inputs["Base Color"])
         if bump:
             f = node(nt, "ShaderNodeTexNoise", Scale=bump_scale, Detail=1, Roughness=0.6)
             nt.links.new(co, f.inputs["Vector"])
@@ -460,9 +469,9 @@ class Set:
         w, h, d = 0.050 * k, 0.034 * k, 0.0016 * k
         root = bpy.data.objects.new("env", None)
         self.sc.collection.objects.link(root)
-        c = a.get("paper", "#F6EBD6")
-        pa = self.paint(f"paper_{c}", c, 0.85, 0, 0.3, bump=0.25, bump_scale=1400)
-        fold = self.paint(f"paperfold_{c}", [x * 0.93 for x in col(c)], 0.85, 0, 0.3, bump=0.25, bump_scale=1400)
+        c = a.get("paper", "#EADCC2")
+        pa = self.paint(f"paper_{c}", c, 0.85, 0, 0.3, bump=0.35, bump_scale=1100, mottle=0.16)
+        fold = self.paint(f"paperfold_{c}", [x * 0.80 for x in col(c)], 0.85, 0, 0.3, bump=0.35, bump_scale=1100, mottle=0.16)
         se = self.paint(f"seal_{a.get('seal', '#FF7A1A')}", a.get("seal", "#FF7A1A"), 0.28, 0, 0.6, coat=0.5)
         n = 14                       # the body is a little full
         V, F = [], []
@@ -664,7 +673,7 @@ def backroom(S):
 
 def car(S):
     """night: the passenger seat of a parked car, street light through a wet window"""
-    lea = S.scan("leather", "brown_leather", 0.42, (0.42, 0.40, 0.42), 0.35, 1.0)
+    lea = S.scan("leather", "brown_leather", 0.30, (0.34, 0.31, 0.32), 0.12, 0.35)
     n = 60                           # a seat: soft hollow, two bolsters, stitched channels
     V, F = [], []
     for j in range(n + 1):
@@ -729,13 +738,13 @@ def wet_window(S, key, at, to, color, power):
     nt = m.node_tree
     nt.nodes.clear()
     co = node(nt, "ShaderNodeTexCoord").outputs["Object"]
-    vo = node(nt, "ShaderNodeTexVoronoi", Scale=26.0, Randomness=1.0)
+    vo = node(nt, "ShaderNodeTexVoronoi", Scale=15.0, Randomness=1.0)
     nz = node(nt, "ShaderNodeTexNoise", Scale=9.0, Detail=3)
-    vo2 = node(nt, "ShaderNodeTexVoronoi", Scale=70.0)
+    vo2 = node(nt, "ShaderNodeTexVoronoi", Scale=44.0)
     for q in (vo, nz, vo2):
         nt.links.new(co, q.inputs["Vector"])
-    r1 = node(nt, "ShaderNodeMapRange", **{"From Min": 0.16, "From Max": 0.34, "To Min": 0.10, "To Max": 1.0})
-    r2 = node(nt, "ShaderNodeMapRange", **{"From Min": 0.12, "From Max": 0.40, "To Min": 0.45, "To Max": 1.0})
+    r1 = node(nt, "ShaderNodeMapRange", **{"From Min": 0.20, "From Max": 0.42, "To Min": 0.03, "To Max": 1.0})
+    r2 = node(nt, "ShaderNodeMapRange", **{"From Min": 0.15, "From Max": 0.42, "To Min": 0.30, "To Max": 1.0})
     nt.links.new(vo.outputs["Distance"], r1.inputs["Value"])
     nt.links.new(vo2.outputs["Distance"], r2.inputs["Value"])
     mu = node(nt, "ShaderNodeMath", _operation="MULTIPLY")

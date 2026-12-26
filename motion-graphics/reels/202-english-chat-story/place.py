@@ -31,6 +31,6 @@ def prop_belt(S, a):
             FF.append((2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1))
         S.mesh("st", VV, FF, st, parent=root)
     bk = S.paint("buckle", "#0B0C0F", 0.35, coat=0.3)
-    S.slab_mesh("buckle", 0.050, 0.058, 0.016, 0.008, bk, 0.003, root).location = (0.118, 0, 0.0005)
-    S.slab_mesh("press", 0.022, 0.040, 0.003, 0.004, S.paint("press", "#D8261C", 0.4, coat=0.2), 0.001, root).location = (0.128, 0, 0.0160)
+    S.slab_mesh("buckle", 0.050, 0.058, 0.016, 0.008, bk, 0.003, root).location = (0.074, 0, 0.0005)
+    S.slab_mesh("press", 0.022, 0.040, 0.003, 0.004, S.paint("press", "#D8261C", 0.4, coat=0.2), 0.001, root).location = (0.084, 0, 0.0160)
     return root
