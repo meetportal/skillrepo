@@ -4,7 +4,7 @@
                                             probes: the panorama a ball sees at given points
     cast_render.py <id> frames [shot ...]   soft layers of moving people, and every frame of a dolly shot
     cast_render.py <id> look <moment> ...   a quick whole picture without what is live
-Every file that exists is skipped: a stopped run goes on where it was. --draft: a quarter of the samples; --range a-b: film frames"""
+Every file that exists is skipped: a stopped run goes on where it was. --draft: small and rough, a whole film in about ten minutes; --range a-b: film frames"""
 import argparse
 import importlib.util
 import json
@@ -24,7 +24,7 @@ import cast_core as cc  # noqa: E402
 
 class Truck:
     def __init__(self, rid, draft=False, tag=""):
-        self.film = F = cc.Film(rid); self.draft = draft
+        self.film = F = cc.Film(rid); self.draft = draft; F.scale = .42 if draft else 1.0
         spec = importlib.util.spec_from_file_location("place", F.dir / "place.py"); self.place = importlib.util.module_from_spec(spec)
         sys.path.insert(0, str(F.dir)); spec.loader.exec_module(self.place)
         t = time.time(); self.S = self.place.build(F); self.scene = s = bpy.context.scene
@@ -55,7 +55,7 @@ class Truck:
         return out
 
     def shoot(self, path, samples, box=None, h=None):
-        r = self.scene.render; self.scene.cycles.samples = max(4, samples // 4) if self.draft else samples
+        r = self.scene.render; self.scene.cycles.samples = max(4, samples // 2) if self.draft else samples
         if box:
             w, hh = r.resolution_x, r.resolution_y; r.use_border = r.use_crop_to_border = True
             r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = box[0] / w, box[2] / w, 1 - box[3] / hh, 1 - box[1] / hh
@@ -112,18 +112,23 @@ class Truck:
                 mine = set(o.name for o in self.group([l["of"]])) if l["of"] else None; vis = {}
                 if mine is not None:
                     for o in bpy.data.objects:
-                        if o.type == "MESH" and o.name not in mine: vis[o.name] = o.visible_camera; o.visible_camera = False
+                        if o.type == "MESH" and o.name not in mine: vis[o.name] = o.is_holdout; o.is_holdout = True       # they still hide and light the people
                     r.film_transparent = True; r.image_settings.color_mode = "RGBA"
                 elif s.get("hide"):
                     for o in self.group(s["hide"]): o.hide_render = True
                 todo = [f for f in range(s["f0"], s["f1"]) if not (d / f"{l['name']}_{f:05d}.exr").exists() and not (rng and not rng[0] <= f <= rng[1])]
                 if s["mode"] == "dolly": todo.sort(key=lambda f: (bin(f)[::-1].index("1") if f else 9) * -1)       # coarse first, so a stopped run still shows the whole move
                 for f in todo:
-                    t = time.time(); self.pose(s, f / cc.FPS); self.cam.matrix_world = self.lens(self.film.cam(s, f / cc.FPS) if s["mode"] == "dolly" else M); r.resolution_percentage = round(l.get("scale", .4) * 100)
+                    t = time.time(); self.pose(s, f / cc.FPS); self.cam.matrix_world = self.lens(self.film.cam(s, f / cc.FPS) if s["mode"] == "dolly" else M); r.resolution_percentage = round(l.get("scale", .4) * 100 * (1 if s["mode"] != "dolly" or not self.draft else .5))
                     b = l.get("box"); b = [b[0] * r.resolution_x, b[1] * r.resolution_y, b[2] * r.resolution_x, b[3] * r.resolution_y] if b else None
-                    if s["mode"] == "dolly" and s.get("live", True): self.data(d / f"data_{f:05d}.exr")
+                    if s["mode"] == "dolly":
+                        if s.get("live", True): self.data(d / f"data_{f:05d}.exr")
+                        for k, fr in ((-.25, 0), (.25, 2), (0, 1)):                    # the camera moves while the shutter is open
+                            self.cam.matrix_world = self.lens(self.film.cam(s, (f + k) / cc.FPS)); self.cam.keyframe_insert("location", frame=fr); self.cam.keyframe_insert("rotation_euler", frame=fr)
+                        self.scene.frame_set(1); r.resolution_percentage = round(l.get("scale", .4) * 100 * (.5 if self.draft else 1)); r.use_motion_blur = True; r.motion_blur_shutter = 1.9; r.motion_blur_position = "CENTER"
                     self.shoot(d / f"{l['name']}_{f:05d}.exr", l.get("spp", 12), b); print(f"{s['name']} {l['name']} {f} {time.time() - t:.1f} s", flush=True)
-                for n, v in vis.items(): bpy.data.objects[n].visible_camera = v
+                    if s["mode"] == "dolly": self.cam.animation_data_clear(); r.use_motion_blur = False
+                for n, v in vis.items(): bpy.data.objects[n].is_holdout = v
                 r.film_transparent = False; r.image_settings.color_mode = "RGB"
                 if s.get("hide") and mine is None:
                     for o in self.group(s["hide"]): o.hide_render = False

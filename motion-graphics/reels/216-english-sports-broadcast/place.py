@@ -48,10 +48,10 @@ def build(F):
     S = cp.Set(); arena.hall(S); arena.table(S)
     W = (245, 244, 238); NAVY = (4, 14, 44)
     pics = {"black": Image.new("RGBA", (16, 16), (0, 0, 0, 255)),
-            "quiet": band("QUIET", (4, 22, 84), W, 1), "spam": band("SPAM", (190, 8, 6), W), "inbox": band("INBOX", (2, 120, 50), W), "replay": band("REPLAY", NAVY, W), "again": band("AGAIN", NAVY, W, 1),
+            "quiet": band("QUIET", (4, 22, 84), W), "spam": band("SPAM", (190, 8, 6), W), "inbox": band("INBOX", (2, 120, 50), W), "replay": band("REPLAY", NAVY, W), "again": band("AGAIN", NAVY, W, 1),
             "reply": band("REPLY", (2, 120, 50), W), "free": band("FREE", (2, 120, 50), W, 1),
             "r_quiet": ring("QUIET", (4, 22, 84), W), "r_spam": ring("SPAM", (190, 8, 6), W), "r_inbox": ring("INBOX", (2, 120, 50), W), "r_replay": ring("REPLAY", NAVY, W), "r_brand": ring("MAILINFRA", (2, 120, 50), W),
-            "b_live": big(["COLD EMAIL", "FINAL"], NAVY, W, sizes=[330, 330], accent=(30, 96, 235)), "b_spam": big(["SPAM"], (190, 8, 6), W, sizes=[760]), "b_replay": big(["REPLAY"], NAVY, W, sizes=[560], accent=(255, 214, 30)),
+            "b_live": big(["COLD", "EMAIL"], NAVY, W, sizes=[430, 430], accent=(30, 96, 235)), "b_spam": big(["SPAM"], (190, 8, 6), W, sizes=[760]), "b_replay": big(["REPLAY"], NAVY, W, sizes=[560], accent=(255, 214, 30)),
             "b_inbox": big(["INBOX"], (2, 120, 50), W, sizes=[700]), "b_reply": big(["REPLY"], (2, 120, 50), W, icon=cp.envelope(620, W, (2, 120, 50), (255, 206, 40)), sizes=[520]),
             "b_free": big(["START", "FREE"], (2, 120, 50), W, sizes=[500, 500]), "b_url": big(["MAILINFRA", ".CO"], W, [NAVY, (2, 130, 56)], sizes=[430, 430]), "b_pay": big(["PAY", "ONCE IT", "WORKS"], (2, 120, 50), [W, W, (255, 214, 60)], sizes=[300, 300, 380])}
     red, grn, off = [2.2, .05, .03], [.08, 1.9, .5], [.02, .02, .03]
@@ -73,7 +73,7 @@ def build(F):
 
 def person(S):
     p = S.person = people.Person("player", outfit="toigo_suit_with_jacket_and_bowtie", hair="short04", skin="middleage_african_male", tall=.75)
-    v = p.pose(STOOP); o = S.obj["player"] = p.to_blender(v); o.rotation_euler = (0, 0, math.pi); o.location = (0.035, -1.80, arena.FLOOR - min(q[:, 2].min() for q in v)); return o
+    v = p.pose(STOOP); o = S.obj["player"] = p.to_blender(v); o.rotation_euler = (0, 0, math.pi + .318); o.location = (0.37, -1.735, arena.FLOOR - min(q[:, 2].min() for q in v)); return o
 
 
 STOOP = dict(spine=(66, 0, 0), head=(-64, 0, 0), tilt=14, handL=("abs", (0.3, 0.1, 8.0)), handR=("abs", (-0.55, 1.15, -1.6)), hand=("abs", (0, 0, 0)), elbow=(1, .4, 0), elbowL=(.4, -1, 0), elbowR=(.5, 1.0, -.7), curl=55)

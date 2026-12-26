@@ -39,9 +39,9 @@ def catalog():
 def target(name):
     m, a = pack("targets.pack")
     o, n, s = m["targets"][name]
-    q = [(a[c + "lo"][o:o + n].astype(np.int32) | (a[c + "hi"][o:o + n].astype(np.int32) << 8)) for c in "xyz"]
-    v = np.stack([np.where(c > 32767, c - 65536, c) for c in q], 1) * s
-    return a["idx"][o:o + n].astype(np.int64), v.astype(np.float32)
+    q = [(a[c + "lo"][o:o + n].astype(np.int64) | (a[c + "hi"][o:o + n].astype(np.int64) << 8)) for c in "xyz"]
+    v = np.stack([np.cumsum(np.where(c > 32767, c - 65536, c)) for c in q], 1) * s                 # places and indices are both stored as steps
+    return np.cumsum(a["idx"][o:o + n].astype(np.int64)), v.astype(np.float32)
 
 
 @functools.lru_cache(None)
@@ -343,6 +343,6 @@ def cast(n, seed=1, dyes=None):
         g = "female" if i % 2 else "male"
         out.append(Person(f"fan{i:02d}", outfit=(WOMEN if i % 2 else MEN)[rng.integers(4 if i % 2 else 8)], hair=(HAIR_F if i % 2 else HAIR_M)[(i // 2) % (8 if i % 2 else 5)],
                           skin=f"{['young', 'middleage', 'old', 'young'][rng.integers(4)]}_{['african', 'asian', 'caucasian'][i % 3]}_{g}",
-                          dye=dyes[i % len(dyes)], tall=float(rng.uniform(0.2, 0.9)),
+                          dye=dyes[i % len(dyes)], tall=float(rng.uniform(0.36, 0.72)),
                           build=["averagemuscle-averageweight", "averagemuscle-maxweight", "averagemuscle-minweight"][rng.choice(3, p=[0.55, 0.3, 0.15])]))
     return out

@@ -4,8 +4,8 @@ import math
 import os
 import pathlib
 
+import bpy  # first: it brings bmesh and mathutils
 import bmesh
-import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 from PIL import Image, ImageDraw, ImageFont
@@ -90,7 +90,7 @@ class Set:
         if name in bpy.data.materials:
             return bpy.data.materials[name]
         m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; N, L = nt.nodes, nt.links; b = N["Principled BSDF"]
-        co = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1 / size,) * 3; mp.inputs["Rotation"].default_value = (0, 0, turn)
+        co = N.new("ShaderNodeTexCoord"); mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (1 / size,) * 3; mp.inputs["Rotation"].default_value = (0, 0, turn); mp.inputs["Location"].default_value = (50.3,) * 3   # never cross zero: box mapping shows a seam there
         L.new(co.outputs[coords], mp.inputs[0])
 
         def tx(kind, srgb):

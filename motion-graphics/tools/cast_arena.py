@@ -4,7 +4,7 @@ The cloth is z = 0, the hall floor z = -0.80. x across, y along; the player stan
 import math
 
 import numpy as np
-from mathutils import Vector
+import bpy  # noqa: F401  (first: it brings mathutils)
 from PIL import Image, ImageDraw
 
 import cast_places as cp
@@ -16,7 +16,7 @@ CLOTH = (0.012, 0.085, 0.20)
 
 def table(S, bad=0, good=1, cloth=CLOTH):
     T = cs.Table(); X, Y = T.w / 2, T.l / 2; c, s, j = T.cut
-    clothm = S.surface("polar_fleece", 0.16, tint=tuple(4.0 * q for q in cloth), sat=0.0, rough=0.92, bump=0.35, sheen=0.35)
+    clothm = S.surface("polar_fleece", 0.16, tint=tuple(1.9 * q for q in cloth), sat=0.0, rough=0.92, bump=0.35, sheen=0.35)
     wood = S.surface("black_walnut_veneer_02", 0.9, tint=(0.40, 0.25, 0.17), rough=0.34, bump=0.05, coat=0.7, turn=math.pi / 2)
     brass = S.mat("brass", (0.72, 0.46, 0.18), 0.24, 1.0); leather = S.surface("brown_leather", 0.25, tint=(0.18, 0.16, 0.16), rough=0.5, bump=0.4)
     W = 0.135                                              # width of rail and cushion together
@@ -124,3 +124,66 @@ def _paste_safe2(im, part, cx, cy):
 cp.paste_safe2 = _paste_safe2
 
 
+
+
+FAR, SIDE = 3.35, 2.75                                     # distance of the ring of boards
+PIT, STEP, RISE = 3, 0.86, 0.30                            # rows below the LED band, depth and height of a row
+
+
+def hall(S, rows=7, crowd=14, seed=4):
+    """floor, stands with people in two tiers, LED band between them, boards round the ring, the big screen, lamps, beams"""
+    carpet = S.surface("dirty_carpet", 1.1, tint=(0.35, 0.42, 0.6), sat=0.2, gain=0.8, rough=0.95)
+    S.box("floor", (40, 40, 0.1), (0, 0, FLOOR - 0.05), carpet)
+    dark = S.surface("scuba_suede", 1.3, tint=(0.05, 0.06, 0.085), sat=0.0, rough=0.7); black = S.mat("truss", (0.02, 0.02, 0.022), 0.45, 0.6)
+    bx, by, hb, z0 = SIDE, FAR, 0.62, FLOOR + 0.08; board = S.screen("ring", 1.0, None)
+
+    def strip(name, a, b, mat, z0, z1, rep):
+        S.quad(name, [(*a, z0), (*b, z0), (*b, z1), (*a, z1)], mat, ((0, 0), (rep, 0), (rep, 1), (0, 1)))
+    strip("ring_far", (-bx, by), (bx, by), board, z0, z0 + hb, 1); strip("ring_left", (-bx, -by), (-bx, by), board, z0, z0 + hb, 1.2); strip("ring_right", (bx, by), (bx, -by), board, z0, z0 + hb, 1.2)
+    for nm, ln, m in (("f", 2 * bx, (0, by + .06)), ("l", 2 * by, (-bx - .06, 0)), ("r", 2 * by, (bx + .06, 0))):
+        S.box("bk_" + nm, (ln if nm == "f" else .1, .1 if nm == "f" else ln, hb + .1), (*m, z0 + hb / 2 - .01), black, 0.006)
+    band = S.screen("band", 1.5, (260, 26)); zb = FLOOR + 0.25 + PIT * RISE + 1.02; hbnd = 0.95; db = PIT * STEP + 0.42
+    strip("band_f", (-6, by + db), (6, by + db), band, zb, zb + hbnd, 1)
+    strip("band_l", (-bx - db, -4.2), (-bx - db, by + db), band, zb, zb + hbnd, .64); strip("band_r", (bx + db, by + db), (bx + db, -4.2), band, zb, zb + hbnd, .64)
+    S.box("band_bf", (12.4, .1, hbnd + .16), (0, by + db + .07, zb + hbnd / 2), black)
+    for sg in (-1, 1): S.box(f"band_b{sg}", (.1, 11, hbnd + .16), (sg * (bx + db + .07), 1.2, zb + hbnd / 2), black)
+    seats = []; chair = S.surface("scuba_suede", 0.8, tint=(0.02, 0.03, 0.06), sat=0.0, rough=0.8)
+    for side in ("f", "l", "r"):
+        for i in range(rows if side == "f" else rows - 1):
+            up = i >= PIT; z = FLOOR + 0.25 + i * RISE + (1.35 if up else 0); d = i * STEP + 0.75 + (0.25 if up else 0); sg = -1 if side == "l" else 1
+            half = (bx + 0.6 + 0.55 * i) if side == "f" else by + 0.5
+            if side == "f": S.box(f"step{side}{i}", (2 * half, STEP, z - FLOOR), (0, by + d, (z + FLOOR) / 2), dark)
+            else: S.box(f"step{side}{i}", (STEP, 2 * half, z - FLOOR), (sg * (bx + d), 0, (z + FLOOR) / 2), dark)
+            for q in range(int(2 * half / 0.58)):
+                u = -half + 0.29 + q * 0.58 + (0.29 if i % 2 else 0)
+                if u > half - .2: continue
+                if side == "f": seats.append((u, by + d + 0.05, z, -u * 0.05)); back = (u, by + d + .33, z + .55)
+                else: seats.append((sg * (bx + d + .05), u, z, sg * -math.pi / 2)); back = (sg * (bx + d + .33), u, z + .55)
+                S.box(f"seat{side}{i}{q}", (0.46, .05, .5) if side == "f" else (.05, .46, .5), back, chair)
+    for i in range(4):                                     # the stand behind the player, seen from the far side
+        z = FLOOR + 0.25 + i * RISE; y = -7.6 - i * STEP; S.box(f"stepn{i}", (13, STEP, z - FLOOR), (0, y, (z + FLOOR) / 2), dark)
+        for q in range(20):
+            x = -5.8 + q * .61 + (.3 if i % 2 else 0); seats.append((x, y, z, math.pi)); S.box(f"seatn{i}{q}", (.46, .05, .5), (x, y - .28, z + .55), chair)
+    strip("ring_near", (5.6, -6.9), (-5.6, -6.9), board, z0, z0 + hb, 2); strip("band_n", (6.4, -11.2), (-6.4, -11.2), band, 1.3, 2.35, 1); S.box("wall_n", (24, .3, 9), (0, -11.5, 2.4), dark)
+    if crowd:
+        S.crowd([s for s in seats if s[1] > -2.6 or s[1] < -6], crowd, seed=seed)
+        S.groups["fans"] = [f["o"] for f in S.fans]; S.groups["fans_far"] = [f["o"] for f in S.fans if f["at"][1] > by]; S.groups["fans_pit"] = [f["o"] for f in S.fans if f["at"][1] > by and f["at"][2] < 1]
+    S.box("wall", (24, .3, 9), (0, by + rows * STEP + 1.6, 2.4), S.mat("wall", (0.012, 0.014, 0.02), 0.8))
+    cube = S.screen("big", 1.1, None); w, h, zc, yc = 2.7, 2.1, 3.35, 0.75
+    S.quad("big_front", [(-w / 2, yc, zc - h / 2), (w / 2, yc, zc - h / 2), (w / 2, yc, zc + h / 2), (-w / 2, yc, zc + h / 2)], cube)
+    S.quad("big_back", [(w / 2, yc + w, zc - h / 2), (-w / 2, yc + w, zc - h / 2), (-w / 2, yc + w, zc + h / 2), (w / 2, yc + w, zc + h / 2)], cube)
+    for sg in (-1, 1):
+        a, b = (0, w) if sg > 0 else (w, 0); S.quad(f"big_side{sg}", [(sg * w / 2, yc + a, zc - h / 2), (sg * w / 2, yc + b, zc - h / 2), (sg * w / 2, yc + b, zc + h / 2), (sg * w / 2, yc + a, zc + h / 2)], cube)
+        for e in (0, w): S.box(f"cable{sg}{e}", (.03, .03, 4), (sg * (w / 2 - .1), yc + e, zc + h / 2 + 2), black)
+    S.box("big_box", (w - .02, w - .02, h - .02), (0, yc + w / 2, zc), black)
+    for z in (zc - h / 2 - .035, zc + h / 2 + .035): S.box(f"big_rim{z:.1f}", (w + .1, w + .1, .07), (0, yc + w / 2, z), black, 0.01)
+    # lamps: two long softboxes beside the screen are the key, cool rims from behind, a wash on the crowd
+    for sg in (-1, 1):
+        S.box(f"box{sg}", (.62, 3.0, .12), (sg * 0.98, -0.1, 2.28), black, .01)
+        S.quad(f"soft{sg}", [(sg * 0.98 - .28, -1.55, 2.215), (sg * 0.98 - .28, 1.35, 2.215), (sg * 0.98 + .28, 1.35, 2.215), (sg * 0.98 + .28, -1.55, 2.215)], S.emit(f"key.{sg}", (1, 0.90, 0.76), 3.4))
+        S.lamp(f"rim.{sg}", (sg * 2.4, 3.0, 2.7), (0, 0, 0), (.5, .5), 26, (0.62, 0.78, 1.0), 1.2)
+        S.lamp(f"crowd.{sg}", (sg * 3.0, 0.5, 5.2), (sg * 1.2, by + 2.8, .3), (1.6, 1.6), 60, (0.45, 0.6, 1.0), 2.2); S.lamp(f"crowdl.{sg}", (0, 0, 5.4), (sg * (bx + 2.6), 0, 0.4), (1.6, 1.6), 45, (0.45, 0.6, 1.0), 2.2)
+    S.lamp("crowdl.n", (0, -4.5, 5.4), (0, -9, 0.4), (1.6, 1.6), 45, (0.45, 0.6, 1.0), 2.2)
+    for i, x in enumerate((-4.2, -2.1, 2.1, 4.2)):
+        S.beam(f"beam.{i}", (x, by + 4.6, 6.2), (x * 0.35, by - 1.2, FLOOR), 0.10, 0.85, (0.6, 0.78, 1.0), 0.05)
+        S.quad(f"flood{i}", [(x - .16, by + 4.6, 6.1), (x + .16, by + 4.6, 6.1), (x + .16, by + 4.5, 6.4), (x - .16, by + 4.5, 6.4)], S.emit(f"flood.{i}", (0.8, 0.9, 1.0), 40))

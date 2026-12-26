@@ -27,12 +27,14 @@ LIN = ((np.arange(256) / 255.0) ** 2.2).astype(np.float32)
 
 
 def channels(p):
+    out = {}
     with OpenEXR.File(str(p)) as f:
-        out = {}
-        for k, c in f.channels().items():
-            if c.pixels.ndim == 3:
-                for i, q in enumerate("RGBA"[:c.pixels.shape[2]]): out[f"{k}.{q}"] = c.pixels[..., i]
-            else: out[k] = c.pixels
+        for part in f.parts:
+            for k, c in part.channels.items():
+                if c.pixels.ndim == 3:
+                    names = "XYZ" if "Position" in k or "Normal" in k else "RGBA"
+                    for i, q in enumerate(names[:c.pixels.shape[2]]): out[f"{k}.{q}"] = c.pixels[..., i]
+                else: out[k] = c.pixels
     return out
 
 
@@ -48,7 +50,7 @@ def geometry(p):
 
 class Lab:
     def __init__(self, rid, draft=False):
-        self.film = F = cc.Film(rid); self.dir = F.out / ("draft" if draft else "light"); sys.path.insert(0, str(F.dir)); self.play = self.load("play")
+        self.film = F = cc.Film(rid); self.dir = F.out / ("draft" if draft else "light"); sys.path.insert(0, str(F.dir)); self.play = F.play
         t = F.out / "textures.npz"
         if not t.exists() or t.stat().st_mtime < (F.dir / "place.py").stat().st_mtime:
             place = self.load("place"); b, c = place.textures() if hasattr(place, "textures") else ({}, {})
