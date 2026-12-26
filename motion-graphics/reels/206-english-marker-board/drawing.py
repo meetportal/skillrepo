@@ -158,7 +158,7 @@ def layers(place, spec):
     # the place where it gives way, drawn for a lens a hand's width away
     zc = 0.02
     f = lambda z: RISER - 0.008 + 0.012 * np.sin((z - zc) * 6)  # noqa: E731
-    lo, hi = np.linspace(-0.62, zc, 40), np.linspace(zc, 0.66, 40)
+    lo, hi = np.linspace(-0.62, zc - 0.004, 40), np.linspace(zc + 0.004, 0.66, 40)    # the round ends just touch
     L["hot_low"] = {"strokes": [I.Stroke(I.even(np.stack([f(lo), lo], 1), 0.002), 0.030, "hl", wob=0.0008, press=(1, 0.32), speed=9)], "ppm": 5200}
     L["hot_high"] = {"strokes": [I.Stroke(I.even(np.stack([f(hi), hi], 1), 0.002), 0.030, "hh", wob=0.0008, press=(0.32, 1), speed=9)], "ppm": 5200}
     rng = np.random.default_rng(4)

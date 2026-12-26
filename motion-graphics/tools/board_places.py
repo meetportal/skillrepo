@@ -1,7 +1,7 @@
 """The places a marker-board film can stand in: flat pictures in 3D, one picture per lamp group (format: ENGINE-PLAN.md / SKILL.md).
 
     python tools/board_places.py loft-night [--draft] [--only main,room]      ready place, into out/board/places/loft-night
-    a film's own place: reels/<id>/place.py with  build(place, draft, only)   python tools/board_places.py <id>
+    a film's own place: reels/<id>/place.py with  GROUPS and PICTURES = {name: function(place, draft)}   python tools/board_places.py <id>
 
 Every picture is a function; each is rendered in its own process and place.json is rewritten after each one, so the step can be stopped and
 taken up again: --only renders single pictures anew, and pictures that are already there at the asked quality are skipped (--force: not)."""
@@ -731,7 +731,7 @@ def loft(S, desk=False):
 
 def p_room(P, d):
     from board_blend import Scene
-    area, y = (-8, 9.2, -5, 8), -4.5
+    area, y = (-8, 9.2, -6.6, 8), -4.5
     S = Scene(12)
     loft(S)
     S.view(*area, 45 if P.draft else 100, ROOM_EYE, y, -1)
@@ -787,6 +787,16 @@ def p_desk(P, d):
 SILL = -1.9
 
 
+def bulb_glow(a, al, at=(.605, .170)):
+    """the burning bulb in the shade of the anglepoise and the light on the inside of the shade; it goes out with the group `lamp`"""
+    h, w = al.shape
+    X, Y = np.meshgrid(np.arange(w) - at[0] * w, np.arange(h) - at[1] * h)
+    r = np.hypot(X, Y) / w
+    grey = np.clip(1.6 - 2.2 * (a.max(-1) - a.min(-1)) / (a.max(-1) + 1e-4), 0, 1)              # white enamel yes, orange paint no
+    g = (2.6 * np.exp(-(r / .055) ** 4) + .75 * np.exp(-(r / .20) ** 2)) * grey * al * (Y < .10 * h)
+    return (g[..., None] * np.array([1., .74, .42])).astype(np.float32)
+
+
 def p_front(P, d):
     """what stands on the window board, near the lens, and the board itself from above"""
     import bpy
@@ -837,6 +847,8 @@ def p_front(P, d):
         L, al = S.shoot(["lamp", "sky", "street"], spp, 5, 6)
         L["lamp"] = shoulder(level(L["lamp"], al > .9, .20), 3)
         L["sky"], L["street"] = level(L["sky"], al > .9, .035), level(L["street"], al > .9, .012)
+        if name == "anglepoise":
+            L["lamp"] = L["lamp"] + bulb_glow(L["lamp"], al)
         out.append(P.quad(name, area, float(lo[1] * .85 + hi[1] * .15), L, al, side="in"))
     for o in board:
         o.visible_camera = True

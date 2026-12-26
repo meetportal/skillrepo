@@ -208,6 +208,31 @@ def draw_quad(img, d, off, hh, ww, scale, C, hms, coc, mix, alpha, add, cells, c
                 img[Y, X, q] = img[Y, X, q] * (1 - a) + x / N
 
 
+@nb.njit(cache=True, fastmath=True, parallel=True)
+def premix(d, scale, mix, alpha):
+    """all lamp groups of a picture added up at their present strength: 3 channels, or 4 with alpha"""
+    n, C = d.shape
+    top = np.zeros(3)
+    for i in range(C):
+        for q in range(3):
+            top[q] += 65535.0 * scale[i] * mix[i, q]
+    top = np.maximum(top, 1e-9)
+    out = np.empty((n, 4 if alpha >= 0 else 3), np.uint16)
+    k = np.empty((C, 3), np.float32)
+    for i in range(C):
+        for q in range(3):
+            k[i, q] = scale[i] * mix[i, q] / top[q] * 65535.0
+    for p in nb.prange(n):
+        for q in range(3):
+            x = 0.0
+            for i in range(C):
+                x += d[p, i] * k[i, q]
+            out[p, q] = int(min(65535.0, x + 0.5))
+        if alpha >= 0:
+            out[p, 3] = d[p, alpha]
+    return out, top / 65535.0
+
+
 @nb.njit(cache=True, fastmath=True, inline="always")
 def _lum(lm, rect, x, z, out):
     H, W = lm.shape[:2]
@@ -225,17 +250,17 @@ def side0(nx, nz):
 
 
 @nb.njit(cache=True, fastmath=True, parallel=True)
-def draw_ink(img, d, off, hh, ww, hms, coc, foc, sc, now, secs, ink, wet_tau, opa, glow, puls, eye, lamps, lm, lrect, rect, wipe, ghost, back, gsharp, tail):
+def draw_ink(img, d, off, hh, ww, hms, coc, foc, sc, now, secs, ink, wet_tau, opa, glow, puls, eye, lamps, lm, lrect, rect, wipe, ghost, back, gsharp, tail, win):
     """a layer of ink. now: seconds since the layer began, per tap; puls: k x 5 (centre 0..1, width, r, g, b)"""
     H, W = img.shape[:2]
     N = hms.shape[0]
     ja, jb = np.argmin(hms[:, 10]), np.argmax(hms[:, 10])
     tw, th = ww[0], hh[0]
-    for Y in nb.prange(H):
+    for Y in nb.prange(win[1], win[3]):
         v = np.zeros(5, np.float32)
         L = np.zeros(3)
         rgb = np.zeros(3)
-        for X in range(W):
+        for X in range(win[0], win[2]):
             s0, t0, w0, fp = _foot(hms[0], X, Y, tw, th)
             sm, tm, wm, _ = _foot(hms[ja], X, Y, tw, th)
             sn, tn, _, _ = _foot(hms[jb], X, Y, tw, th)
@@ -521,7 +546,7 @@ class Film:
             s = 0.5
             img = np.zeros((bc.H // 2, bc.W // 2, 3), np.float32)
         for _, kind, q in todo:
-            if small and (kind == 1 or q["o"][1] < 8 or q["add"] and "cells" not in q):
+            if small and (kind == 1 or q["o"][1] < 3):
                 small, s = False, 1.0
                 full[:] = np.maximum(cv2.resize(img, (bc.W, bc.H), interpolation=cv2.INTER_CUBIC), 0)
                 img = full
@@ -547,7 +572,17 @@ class Film:
                 hm = homs(cam, q["o"], q["u"], q["v"], TAPS[n], s)
                 if n >= 56 and not half and not q["add"] and q["alpha"] < 0 and False:
                     pass
-                draw_quad(img, P.d, P.off, P.h, P.w, P.scale, C, hm, coc, mix, q["alpha"], q["add"], "cells" in q, cg, q.get("cells", zero), foc, s)
+                D, sca, al = P.d, P.scale, q["alpha"]
+                if "cells" not in q and len(q["groups"]) > 1:      # one sum instead of every lamp on its own, kept until the light changes
+                    key = tuple(np.round(mix[:-1 if al >= 0 else None].max(1), 4)) if al >= 0 else tuple(np.round(mix.max(1), 4))
+                    if q.get("mixed", (None,))[0] != key:
+                        q["mixed"] = (key, *premix(P.d, P.scale, mix, al))
+                    D, tops = q["mixed"][1:]
+                    C = D.shape[1]
+                    sca = np.append(tops, P.scale[al]).astype(np.float32) if al >= 0 else tops.astype(np.float32)
+                    mix = np.eye(4)[:, :3] if al >= 0 else np.eye(3)
+                    al = 3 if al >= 0 else -1
+                draw_quad(img, D, P.off, P.h, P.w, sca, C, hm, coc, mix, al, q["add"], "cells" in q, cg, q.get("cells", zero), foc, s)
             else:
                 self.ink_layer(img, q, t, shut, cam, c0, count, coc, foc, s, lm * ex, lamps, ex, eye)
         if small:
@@ -608,6 +643,15 @@ class Film:
         mv = np.hypot(*(bc.project(c0["c"], O(0.0))[0] - bc.project(c0["c"], O(1.0))[0]))
         if mv > 6:
             n = max(n, COUNTS[2])
+        # the part of the picture this layer can touch
+        win = (0, 0, img.shape[1], img.shape[0])
+        cs = [(bc.project(cam(tt)["c"], O(tt) + a * U(tt) + b * V(tt) + np.array([0, dy, 0]))) for tt in (0.0, 1.0) for a in (0, 1) for b in (0, 1) for dy in (0, 0.016)]
+        if min(z for _, z in cs) > 0.04:
+            pad = 1.3 * max(coc * abs(foc - 1 / z) for _, z in cs) + 6
+            xs, ys = [p[0] for p, _ in cs], [p[1] for p, _ in cs]
+            win = (int(max(0, (min(xs) - pad) * s)), int(max(0, (min(ys) - pad) * s)), int(max(0, min(img.shape[1], (max(xs) + pad) * s + 1))), int(max(0, min(img.shape[0], (max(ys) + pad) * s + 1))))
+            if win[2] <= win[0] or win[3] <= win[1]:
+                return
         ink = np.array(INKS[e.get("ink", "white")] if isinstance(e.get("ink", "white"), str) else e["ink"], float)
         P = L["pic"]
         P5 = [[p] for p in self.spec["_pulses"] if p["layer"] == e["layer"] and p["t"] <= t <= (bc.when(self.spec, p["off"]) + 1.2 if "off" in p else p["t"] + p["secs"] * 1.15)]
@@ -642,9 +686,9 @@ class Film:
         kind = self.spec.get("surface", {}).get("kind", "glass")
         if kind == "glass" and not back and not e.get("noghost"):      # the ink seen again in the far side of the pane
             hm = homs(cam, lambda tt: O(tt) + np.array([0, 0.016, 0]), U, V, TAPS[COUNTS[1] if n < 28 else n], s)
-            draw_ink(img, P.d, P.off, P.h, P.w, hm, coc, foc, s, now(hm), secs, ink, e.get("wet", 1.2), opa, ex_glow, pu, eye, lamps * 1.0, lm, self.lrect, r, wipe, 0.13, 0, 1.0, float(e.get("tail", 0)))
+            draw_ink(img, P.d, P.off, P.h, P.w, hm, coc, foc, s, now(hm), secs, ink, e.get("wet", 1.2), opa, ex_glow, pu, eye, lamps * 1.0, lm, self.lrect, r, wipe, 0.13, 0, 1.0, float(e.get("tail", 0)), win)
         hm = homs(cam, O, U, V, TAPS[n], s)
-        draw_ink(img, P.d, P.off, P.h, P.w, hm, coc, foc, s, now(hm), secs, ink, e.get("wet", 1.2), opa, ex_glow, pu, eye, lamps * ex, lm, self.lrect, r, wipe, 0.0, back, {"glass": 1.0, "whiteboard": 1.0, "paper": 0.15}[kind], float(e.get("tail", 0)))
+        draw_ink(img, P.d, P.off, P.h, P.w, hm, coc, foc, s, now(hm), secs, ink, e.get("wet", 1.2), opa, ex_glow, pu, eye, lamps * ex, lm, self.lrect, r, wipe, 0.0, back, {"glass": 1.0, "whiteboard": 1.0, "paper": 0.15}[kind], float(e.get("tail", 0)), win)
 
     # ---------------------------------------------- development: light scatter, curve, grain
     def develop(self, x, f):
