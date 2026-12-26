@@ -43,7 +43,7 @@ class Crowd:
     def pose(s, t, duck=(), hop=(), gasp=(), look=lambda t: (0, 0), calm=1.):
         for e, r, f, ey, a, b in s.e:
             tt = t - a * .10; dk = max([out3(x, x + .09, tt) * (1 - ss(x + d, x + d + .35, tt)) for x, d in duck] or [0])
-            hp = sum(max(0, math.sin((tt - x) * (7.2 + b * 1.6))) * .20 * (1 if x < tt < x + d else 0) for x, d in hop); gp = max([out3(x, x + .12, tt) * (1 - ss(x + d, x + d + .3, tt)) for x, d in gasp] or [0])
+            hp = max(max(0, math.sin((tt - x) * (7.2 + b * 1.6))) * .20 * (1 if x < tt < x + d else 0) for x, d in hop) if hop else 0; gp = max([out3(x, x + .12, tt) * (1 - ss(x + d, x + d + .3, tt)) for x, d in gasp] or [0])
             br = .012 * math.sin(t * 2.1 + a * 9) * calm; lx, lz = look(tt)
             r.loc[2] = e["base"].z + hp; r.scale[:] = e["s"] * np.array([1 + .22 * dk - .10 * hp / .2 * .5, 1, 1 - .42 * dk + br + .10 * hp / .2])
             r.rot[0] = -.10 * gp + .12 * dk; r.rot[1] = .035 * math.sin(t * 1.4 + b * 9) * calm + .12 * hp * (1 if b > .5 else -1) * 3; r.rot[2] = e["yaw"] + lx * .35
@@ -126,9 +126,10 @@ def base(**k): reset(); M = surfaces(); hall(M); return M
 def stands(M, seed=3, y=2.0, x=3.3, n=3, rows=3):
     r = random.Random(seed); return bench(M, -x, y, n, rows, r, .35) + bench(M, x, y, n, rows, r, -.35)
 CRUSH, SMASH, SNAP, SLAM = 4.02, 7.02, 10.74, 14.27
-plz = lambda t: keys(t, (0, 3.35), (.22, 3.35), (.62, 3.02), (1.35, 3.02), (1.75, 2.70), (2.35, 2.70), (3.12, 2.17), (3.55, 2.06), (3.94, 2.02), (CRUSH, 1.115, in3))
+plz = lambda t: keys(t, (0, 3.42), (.18, 3.42), (.34, 3.14, in3), (.95, 3.14), (1.11, 2.86, in3), (1.70, 2.86), (1.86, 2.58, in3), (2.42, 2.58), (2.58, 2.34, in3), (2.78, 2.34), (3.05, 2.13), (3.45, 1.98), (3.94, 1.80), (CRUSH, 1.115, in3))
 
 
+JOLT = (.34, 1.11, 1.86, 2.58)
 def copyset(M):
     P = press(M); o = text("copy", "COPY", 2.35, 1.13, .55, M["red"], loc=(0, 0, 1.02), bevel=.03); remesh(o, .02); crowd = stands(M); drops = []
     for i in range(46): drops.append(ball("drop", (0, 0, -9), 1, M["red"], sub=3))
@@ -136,7 +137,7 @@ def copyset(M):
     for x in g:
         if not cuts or x - cuts[-1][-1] > .02: cuts.append([x])
         else: cuts[-1].append(x)
-    cuts = [float(np.mean(c)) for c in cuts][:3] or [-.6, 0, .6]; wax = Wax(st, n, cuts); wax.h = lambda t: min(1., max(.075, (plz(t) - 1.02) / wax.h0)); wax.lean = lambda t: .10 * ss(3.1, 3.94, t) + .003 * math.sin(t * 60) * ss(2.9, 3.2, t) * (t < CRUSH)
+    cuts = [float(np.mean(c)) for c in cuts][:3] or [-.6, 0, .6]; wax = Wax(st, n, cuts); wax.h = lambda t: min(1., max(.075, (plz(t) - 1.02) / wax.h0)); wax.lean = lambda t: .10 * ss(3.1, 3.94, t) + .003 * math.sin(t * 60) * ss(2.9, 3.2, t) * (t < CRUSH) + sum(.07 * spring(t, j, 5, 6) for j in JOLT)
     r = np.random.default_rng(4); a = r.uniform(-math.pi, 0, 46); D = np.stack([np.cos(a) * 1.3, -np.abs(np.sin(a)) * .72, np.full(46, .10)], 1); Vv = np.stack([np.cos(a) * r.uniform(1, 4.5, 46), -np.abs(np.sin(a)) * r.uniform(1, 5, 46), r.uniform(.3, 4.2, 46)], 1); sz = r.uniform(.012, .055, 46) ; dn = st.pick("drop")
     glowm = st.pick("signt")
     def pose(t, on=CRUSH):
@@ -153,14 +154,14 @@ def copyset(M):
 def s_hook():
     M = base(); st, pose, cr = copyset(M)
     def P(t): pose(t); cr.pose(t, look=lambda t: (0, 1), gasp=((1.35, 1.6),))
-    cam = lambda t: dict(at=lerp((-1.75, -5.7, .95), (-.95, -5.2, 1.25), ss(0, 2.9, t)) + hand(t), to=lerp((0, 0, 2.42), (0, 0, 2.18), ss(0, 2.9, t)), fov=lerp(59, 53, ss(0, 2.9, t)), focus=5.6, aperture=.035)
-    return st, P, cam, lambda t: [SUN, FILL], None
+    cam = lambda t: dict(at=lerp((-2.7, -5.6, .55), (-.75, -4.95, 1.35), ss(-.6, 2.9, t)) + hand(t) + shake(t, *[(j, .022) for j in JOLT]), to=lerp((0, 0, 2.42), (0, 0, 2.18), ss(0, 2.9, t)), fov=lerp(61, 54, ss(0, 2.9, t)), focus=5.6, aperture=.035)
+    return st, P, cam, lambda t: [SUN, FILL], lambda img, L, t: [dust(img, L, t, j, [(x, -.6, plz(j) + .05) for x in (-1, 0, 1)], 6, .12, .5, alpha=.22, seed=i, rise=-.8) for i, j in enumerate(JOLT)]
 
 
 def s_crush():
     M = base(); st, pose, cr = copyset(M)
     def P(t): pose(t); cr.pose(t, duck=((CRUSH, 1),))
-    cam = lambda t: dict(at=lerp((2.35, -3.65, 1.28), (1.85, -3.85, 1.35), ss(2.7, 4.4, t)) + hand(t, .006) + shake(t, (CRUSH, .055)), to=np.array((-.16, -.15, keys(t, (2.7, 1.75), (3.9, 1.72), (4.15, 1.68)))) + shake(t, (CRUSH, .03)), fov=58, focus=3.7, aperture=.03)
+    cam = lambda t: dict(at=lerp((2.35, -3.65, 1.28), (1.85, -3.85, 1.35), ss(2.7, 4.4, t)) + hand(t, .006) + shake(t, (CRUSH, .055)), to=np.array((-.04, -.15, keys(t, (2.7, 1.75), (3.9, 1.72), (4.15, 1.68)))) + shake(t, (CRUSH, .03)), fov=64, focus=3.7, aperture=.03)
     def post(img, L, t): dust(img, L, t, CRUSH, [(x, -.7, 1.05) for x in np.linspace(-1.3, 1.3, 9)], 20, .30, 1.6, alpha=.32, col=(.42, .30, .24))
     return st, P, cam, lambda t: [dim(SUN, 1 - .45 * (t >= CRUSH)), FILL, lamp((-1.5, -5, 3.4), (0, 0, 1.4), RED, 60 * (t >= CRUSH) * ss(CRUSH, CRUSH + .12, t), 70)], post
 
@@ -202,8 +203,8 @@ def hiding(M): r = random.Random(9); return [envelope(M, f"hid{i}", (-.78 + i * 
 
 
 def s_monday():
-    M = base(); L_, _ = mondayset(M, False); es = bench(M, -3.0, 2.8, 3, 3, random.Random(5), .4) + bench(M, 3.0, 2.8, 3, 3, random.Random(6), -.4) + hiding(M); st = Stage(); cr = Crowd(st, es); N = [st.by[o.name] for o in L_]; pv = st.by["pivot"]; st.by["sign"].loc[0] += .95
-    for n in st.pick("rod"): n.loc[0] += .95
+    M = base(); L_, _ = mondayset(M, False); es = bench(M, -3.0, 2.8, 3, 3, random.Random(5), .4) + bench(M, 3.0, 2.8, 3, 3, random.Random(6), -.4) + hiding(M); st = Stage(); cr = Crowd(st, es); N = [st.by[o.name] for o in L_]; pv = st.by["pivot"]; st.by["sign"].hide = True
+    for n in st.pick("rod"): n.hide = True
     T = [5.22 + i * .09 for i in range(6)]
     def P(t):
         for i, n in enumerate(N): f = in3(T[i] - .22, T[i], t); n.loc[2] = 1.0 + 2.6 * (1 - f) + .10 * abs(spring(t, T[i], 3, 9)); n.rot[1] = .05 * spring(t, T[i], 4, 6) * (-1) ** i
@@ -245,12 +246,12 @@ def linkset(M):
             bmesh.ops.recalc_face_normals(bm, faces=bm.faces); m2 = bpy.data.meshes.new(f"half{i}{up__}"); bm.to_mesh(m2); bm.free(); m2.materials.append(M["steel"]); m2.materials.append(hot); obj(f"half{i}{up__}", m2, None, par)
         bpy.data.objects.remove(o)
     lampbox(M, "sign", "MYTH", (0, -.62, .56), 2.1, .80, tuple(RED))
-gap = lambda t: keys(t, (8.2, 0), (9.40, .0), (9.52, .045, out3), (10.45, .07), (SNAP, .10), (SNAP + .10, .62, out3), (11.7, .80))
+gap = lambda t: keys(t, (8.2, 0), (8.60, .0), (8.68, .028, out3), (9.40, .045), (9.50, .10, out3), (10.20, .125), (10.28, .175, out3), (SNAP, .20), (SNAP + .10, .62, out3), (11.7, .80))
 def linkpose(st):
     hots = [n for n in st.nodes if n.mat == "hot"]; sg = st.pick("signt")
     def P(t):
         g = gap(t); q = ss(8.4, 10.6, t); j = .004 * math.sin(t * 95) * q * (t < SNAP); st.by["up"].loc[:] = (j, 0, g + .10 * spring(t, SNAP, 4, 5)); st.by["lo"].loc[:] = (-j, 0, -g * .75 - .06 * spring(t, SNAP, 5, 5))
-        h = ss(9.40, 9.6, t) * (3 + 5 * ss(9.6, SNAP, t)) * (1 - .8 * ss(SNAP + .2, 11.6, t))
+        h = ss(8.60, 8.75, t) * (2.5 + 5.5 * ss(9.2, SNAP, t)) * (1 - .8 * ss(SNAP + .2, 11.6, t))
         for n in hots: n.emit = tuple(np.array((1., .28, .04)) * h); n.color = (.2, .1, .06)
         for n in sg: on = t >= SNAP; n.emit = tuple(RED * 1.3 * on); n.color = tuple(RED * .5 + .06) if on else (.3, .27, .24)
     return P
@@ -259,18 +260,18 @@ def linkpose(st):
 def s_links():
     M = base(); linkset(M); es = bench(M, -3.6, 1.6, 3, 3, random.Random(2), .5) + bench(M, 3.6, 1.6, 3, 3, random.Random(3), -.5); st = Stage(); cr = Crowd(st, es); lp = linkpose(st)
     def P(t): lp(t); cr.pose(t, gasp=((9.5, 1.5),), look=lambda t: (0, .5))
-    cam = lambda t: dict(at=lerp((1.25, -5.3, 1.75), (.55, -4.15, 2.05), ss(8.2, 10.5, t)) + hand(t, .008) + shake(t, (9.44, .03)), to=lerp((0, 0, 2.3), (0, 0, 2.28), ss(8.2, 10.5, t)), fov=60, focus=lerp(5.3, 4.2, ss(8.2, 10.5, t)), aperture=.03)
+    cam = lambda t: dict(at=lerp((1.25, -5.3, 1.75), (.45, -4.6, 1.6), ss(8.2, 10.5, t)) + hand(t, .008) + shake(t, (8.64, .015), (9.44, .03)), to=lerp((0, 0, 2.2), (0, 0, 1.93), ss(8.2, 10.5, t)), fov=60, focus=lerp(5.3, 4.5, ss(8.2, 10.5, t)), aperture=.03)
     pts = [(x, -.14, 2.16) for x in np.linspace(-1.1, 1.1, 12)]
-    def post(img, L, t): sparks(img, L, t, 9.42, pts, 70, 2.6, seed=3); sparks(img, L, t, 9.95, pts, 26, 1.6, seed=4); dust(img, L, t, 9.42, pts, 10, .16, .7, alpha=.22)
-    return st, P, cam, lambda t: [dim(SUN, 1 - .25 * ss(9, 10.4, t)), FILL, lamp((0, -1.4, 2.16), (0, 0, 2.16), AMBER, 5 * ss(9.4, 9.7, t), 130, .1, 0)], post
+    def post(img, L, t): sparks(img, L, t, 8.62, pts, 40, 2.0, seed=2); sparks(img, L, t, 9.42, pts, 90, 2.8, seed=3); dust(img, L, t, 9.42, pts, 10, .16, .7, alpha=.22)
+    return st, P, cam, lambda t: [dim(SUN, 1 - .25 * ss(9, 10.4, t)), FILL, lamp((0, -1.4, 2.16), (0, 0, 2.16), AMBER, 5 * ss(8.6, 9.6, t), 130, .1, 0)], post
 
 
 def s_snap():
     M = base(); linkset(M); es = bench(M, -2.6, 2.6, 2, 3, random.Random(2), .35) + bench(M, 2.6, 2.6, 2, 3, random.Random(3), -.35); st = Stage(); cr = Crowd(st, es); lp = linkpose(st)
     def P(t): lp(t); cr.pose(t, duck=((SNAP, 1),))
-    cam = lambda t: dict(at=np.array((-1.95 + .2 * ss(10.6, 11.6, t), -4.35, .72)) + shake(t, (SNAP, .06)), to=np.array((.02, 0, 2.1)) + shake(t, (SNAP, .03)), fov=66, focus=3.9, aperture=.03, roll=-4)
+    cam = lambda t: dict(at=np.array((-1.95 + .3 * ss(10.0, 11.5, t), -4.35, .72)) + shake(t, (10.24, .02), (SNAP, .06)), to=np.array((.02, 0, 2.1)) + shake(t, (SNAP, .03)), fov=66, focus=3.9, aperture=.03, roll=-4)
     pts = [(x, -.14, 2.16) for x in np.linspace(-1.1, 1.1, 12)]
-    def post(img, L, t): sparks(img, L, t, SNAP, pts, 150, 5.2, seed=8, life=.8); dust(img, L, t, SNAP, pts, 14, .25, 1.4, alpha=.25)
+    def post(img, L, t): sparks(img, L, t, 10.22, pts, 60, 2.4, seed=5); sparks(img, L, t, SNAP, pts, 150, 5.2, seed=8, life=.8); dust(img, L, t, SNAP, pts, 14, .25, 1.4, alpha=.25)
     return st, P, cam, lambda t: [dim(SUN, 1 - .4 * (t >= SNAP)), FILL, lamp((-1.5, -4, 4.4), (0, 0, 2.2), RED, 60 * (t >= SNAP), 80)], post
 
 
@@ -286,18 +287,25 @@ def trustset(M, whole=True, plate=True):
     return P, pcs
 
 
+def unlit(st, k):
+    """The word on the bed: a dark shape until the blow, brass after it."""
+    b = MATS["brass"][0]
+    for n in st.pick("tru") + st.pick("dom"): n.color = tuple(lerp((.012, .013, .016), b, k)); n.rough = float(.55 + (.19 - .55) * k)
+
+
 def s_flight():
     """Over the heads of the audience, past the columns, down to the new word."""
-    M = base(); trustset(M); es = stands(M, 3); st = Stage(); cr = Crowd(st, es)
+    M = base(); trustset(M); es = stands(M, 3) + bench(M, 3.1, -2.1, 3, 2, random.Random(14), -1.87); st = Stage(); cr = Crowd(st, es)
     def P(t):
         z = keys(t, (11.3, 2.35), (13.2, 3.35), (14.0, 3.42)); st.by["platen"].loc[2] = z; st.by["mroot"].loc[2] = z + .63; cr.pose(t, look=lambda t: (0, .4))
+        unlit(st, 0.)
         for g in st.pick("signt"): g.color = (.2, .22, .2)
         for g in st.pick("mt"): g.color = tuple(RED * .55 + .03); g.emit = tuple(RED * .35)
-    K = [((4.6, 3.55, 2.75), (0, .6, 1.9)), ((4.35, .2, 2.35), (-.2, 0, 1.75)), ((2.75, -3.3, 1.35), (0, -.1, 1.75)), ((.25, -4.75, 1.02), (0, 0, 2.02))]
+    K = [((4.75, -3.55, 2.55), (0, .1, 1.5)), ((3.7, -4.7, 2.5), (0, 0, 1.7)), ((1.9, -4.9, 1.2), (0, 0, 1.9)), ((.25, -4.75, 1.02), (0, 0, 2.02))]
     def cam(t):
         x = clamp((t - 11.45) / (14.1 - 11.45)); x = x * x * (3 - 2 * x) * .75 + x * .25; b = [(1 - x) ** 3, 3 * x * (1 - x) ** 2, 3 * x * x * (1 - x), x ** 3]
-        a, to = sum(np.array(k[0]) * w for k, w in zip(K, b)), sum(np.array(k[1]) * w for k, w in zip(K, b)); return dict(at=a + hand(t, .006), to=to, fov=lerp(66, 60, x), focus=max(1.2, np.linalg.norm(a - np.array((0, -.2, 1.6)))), aperture=.03, roll=-5 * math.sin(math.pi * x))
-    return st, P, cam, lambda t: [SUN, FILL], None
+        a, to = sum(np.array(k[0]) * w for k, w in zip(K, b)), sum(np.array(k[1]) * w for k, w in zip(K, b)); return dict(at=a + hand(t, .006), to=to, fov=lerp(66, 60, x), focus=max(1.2, np.linalg.norm(a - np.array((0, -.2, 1.6)))), aperture=.03, roll=-4 * math.sin(math.pi * x), room=.62 - .20 * ss(11.4, 13.2, t))
+    return st, P, cam, lambda t: [dim(SUN, .60 - .42 * ss(11.4, 13.0, t), (.9, .97, 1.1)), dim(FILL, .3), lamp((-3, 3.6, 4.5), (0, 0, 1.6), (.75, .88, 1), 60, 70)], None
 
 
 def s_slam():
@@ -311,13 +319,13 @@ def s_slam():
         z = fall_(t); st.by["platen"].loc[2] = z; off = z - 2.14 if t < SLAM else 0
         for n, m in zip(sh, root0): n.track = (0, 120, m if off == 0 else (m[:2] + np.array([[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, off]])))
         for n in mt: n.color = tuple(RED * .55 + .03); n.emit = tuple(RED * (.35 if t < SLAM else .1))
-        k = ss(SLAM + .16, SLAM + .36, t)
+        unlit(st, ss(SLAM - .01, SLAM + .10, t)); k = ss(SLAM + .16, SLAM + .36, t)
         for g in st.pick("signt"): g.emit = tuple(GREEN * 1.5 * k); g.color = tuple(lerp((.2, .22, .2), GREEN * .5 + .05, k))
         cr.pose(t, duck=((SLAM, .35),), hop=((SLAM + .55, 3),))
-    cam = lambda t: dict(at=lerp((.25, -4.75, 1.02), (.12, -4.95, 1.12), ss(14.1, 15.2, t)) + shake(t, (SLAM, .085)), to=np.array((0, 0, 2.02)) + shake(t, (SLAM, .05)), fov=60, focus=4.3, aperture=.03, roll=1.2 * spring(t, SLAM, 4, 6))
+    cam = lambda t: dict(at=lerp((.25, -4.75, 1.02), (.12, -4.95, 1.12), ss(14.1, 15.2, t)) + shake(t, (SLAM, .085)), to=np.array((0, 0, 2.02)) + shake(t, (SLAM, .05)), fov=60, focus=4.3, aperture=.03, roll=1.2 * spring(t, SLAM, 4, 6), room=.42 + .58 * ss(SLAM - .01, SLAM + .14, t))
     pts = [(x, -.3, 2.12) for x in np.linspace(-1.15, 1.15, 14)]
     def post(img, L, t): sparks(img, L, t, SLAM, pts, 230, 5.5, col=(9, 5.5, 2.0), life=.75, seed=11, spread=(1.3, 1, .6)); dust(img, L, t, SLAM, pts, 16, .28, 1.8, alpha=.26)
-    return st, P, cam, lambda t: [dim(SUN, .82 + .38 * ss(SLAM + .2, SLAM + .7, t)), FILL, lamp((1.8, -4.5, 3.8), (0, 0, 1.9), GREEN, 34 * ss(SLAM + .16, SLAM + .4, t), 80)], post
+    return st, P, cam, lambda t: [dim(SUN, .18 + .72 * ss(SLAM - .01, SLAM + .14, t) + .25 * ss(SLAM + .3, SLAM + .8, t)), FILL, lamp((-3, 3.6, 4.5), (0, 0, 1.6), (.75, .88, 1), 60 * (1 - ss(SLAM, SLAM + .14, t)), 70), lamp((1.8, -4.5, 3.8), (0, 0, 1.9), GREEN, 34 * ss(SLAM + .16, SLAM + .4, t), 80)], post
 
 
 def s_domain():
@@ -327,7 +335,7 @@ def s_domain():
         st.by["platen"].loc[2] = 2.12; k = ss(15.45, 15.8, t)
         for g in D: g.emit = tuple(np.array((1., .62, .18)) * .55 * k)
         for g in st.pick("signt"): g.emit = tuple(GREEN * 1.5); g.color = tuple(GREEN * .5 + .05)
-    cam = lambda t: dict(at=lerp((-1.7, -4.3, 2.5), (-2.05, -3.75, .42), ss(15.1, 16.2, t)) + hand(t, .006), to=lerp((0, -.2, 1.75), (.05, -.35, 1.06), ss(15.1, 16.2, t)), fov=62, focus=4.2, aperture=.03, room=1 - .35 * ss(15.4, 15.9, t))
+    cam = lambda t: dict(at=lerp((-1.7, -4.9, 2.6), (-2.45, -4.5, .62), ss(15.0, 16.8, t)) + hand(t, .006), to=lerp((0, -.2, 1.55), (.05, -.30, 1.32), ss(15.0, 16.5, t)), fov=62, focus=4.8, aperture=.03, room=1 - .35 * ss(15.4, 15.9, t))
     return st, P, cam, lambda t: [dim(SUN, 1.15), FILL, lamp((.8, -3.4, 1.0), (0, -.7, .4), AMBER, 5 * ss(15.45, 15.8, t), 90, .3, 0)], lambda img, L, t: dust(img, L, t, 15.0, [(x, -.8, 1.0) for x in (-1, 0, 1)], 6, .2, .5, alpha=.15, rise=-.3)
 
 
@@ -339,40 +347,41 @@ def s_separate():
         for sx in (-.36, .36):
             for sy in (-.36, .36): cyl("wh", (sx, sy, .06), .07, .09, M["rubber"], r_, 24, (0, math.pi / 2, 0))
         B.append(envelope(M, f"own{i}", (0, 0, .96), 1.55, r_))
-    paint = mat("white", (1, 1, 1)); text("fl", "SEPARATE", 2.75, .82, .012, paint, loc=(0, -1.95, .004), rot=(0, 0, 0), bevel=0)
+    paint = mat("white", (1, 1, 1)); text("fl", "SEPARATE", 2.9, .80, .012, M["enamel"], loc=(0, -1.95, .004), rot=(0, 0, 0), bevel=0)
+    text("fl2", "DOMAINS", 2.9, .80, .012, M["enamel"], loc=(0, -2.92, .004), rot=(0, 0, 0), bevel=0)
     for x in (-.6, .6): box("ln", (x * 1.02, .9, .004), (.05, 3.4, .008), paint, 0)
     st = Stage(); cr = Crowd(st, B, 3)
     def P(t):
         q = out3(16.98, 17.55, t)
         for i in range(3): n = st.by[f"blk{i}"]; n.loc[:] = ((i - 1) * (1.0 + .24 * q), (-.12 if i == 1 else .10) * q + .35, 0); n.rot[2] = (i - 1) * -.05 * q + .02 * spring(t, 17.35 + i * .05, 3, 6)
         cr.pose(t, hop=((17.45, .8),), look=lambda t: (0, -.2))
-    cam = lambda t: dict(at=lerp((-1.3, -4.5, 4.7), (-.35, -4.7, 4.95), ss(16.75, 18.5, t)) + hand(t, .008), to=(0, -.85, .42), fov=58, focus=6.1, aperture=.03)
+    cam = lambda t: dict(at=lerp((-1.2, -5.2, 4.9), (.10, -5.3, 5.1), ss(16.6, 18.5, t)) + hand(t, .008), to=(0, -1.55, .30), fov=57, focus=6.1, aperture=.03)
     return st, P, cam, lambda t: [dim(SUN, 1.2), FILL], lambda img, L, t: dust(img, L, t, 17.0, [(-.5, -.2, .05), (.5, -.2, .05)], 8, .2, .8, alpha=.18)
 
 
 def s_warm():
-    M = base(); hot = mat("cold", (.4, .4, .4)); a = text("wa", "WARM", 2.05, .98, .30, hot, loc=(0, 0, 1.55), bevel=.02, split=True); b = text("wb", "UP", 1.05, .98, .30, hot, loc=(-.50, 0, .42), bevel=.02, split=True)
+    M = base(); hot = mat("cold", (.4, .4, .4)); a = text("hotA", "WARM", 2.05, .98, .30, hot, loc=(0, 0, 1.55), bevel=.02, split=True); b = text("hotB", "UP", 1.05, .98, .30, hot, loc=(-.50, 0, .42), bevel=.02, split=True)
     box("tb", (0, 0, .20), (2.6, .9, .4), M["enamel"], .04); box("sh", (0, 0, 1.48), (2.4, .5, .09), M["steel"], .015)
     for sx in (-1.12, 1.12): box("su", (sx, .12, .9), (.10, .2, 1.1), M["enamel2"], .015)
     for i in range(7): cyl("coil", (0, -.30 + i * .1, .425), .022, 2.3, mat("coil", (.3, .3, .3)), rot=(0, math.pi / 2, 0), seg=16)
-    e = envelope(M, "cosy", (.62, -.08, .45), 1.45, yaw=-.15); st = Stage(); cr = Crowd(st, [e]); st_ = MATS.setdefault("cold", ((.42, .43, .46), .3, .8, .2, 0, 0)); MATS.setdefault("coil", ((.2, .2, .2), .4, .6, 0, 0, 0)); H = st.pick("wa") + st.pick("wb"); C = st.pick("coil"); o = {n.name: k for k, n in enumerate(st.pick("wb") + st.pick("wa"))}
+    e = envelope(M, "cosy", (.62, -.08, .45), 1.45, yaw=-.15); st = Stage(); cr = Crowd(st, [e]); st_ = MATS.setdefault("cold", ((.42, .43, .46), .3, .8, .2, 0, 0)); MATS.setdefault("coil", ((.2, .2, .2), .4, .6, 0, 0, 0)); H = st.pick("hotA") + st.pick("hotB"); C = st.pick("coil"); o = {n.name: k for k, n in enumerate(st.pick("hotB") + st.pick("hotA"))}
     heat = lambda t, d=0.: ss(18.45 + d, 19.65 + d * .4, t)
     def P(t):
-        for n in H: k = heat(t, o[n.name] * .08); n.emit = tuple(np.array((1.0, .30 * k + .03, .03 * k)) * (k ** 1.6) * 1.25); n.color = tuple(lerp((.42, .45, .50), (.30, .10, .04), k))
+        for n in H: k = heat(t, o[n.name] * .08); n.emit = tuple(np.array((1.0, .21 * k + .02, .015 * k)) * (k ** 1.6) * .62); n.color = tuple(lerp((.42, .45, .50), (.30, .10, .04), k))
         for n in C: k = heat(t, -.25); n.emit = tuple(np.array((1., .25, .03)) * 4 * k * k)
         cr.pose(t, look=lambda t: (-.6, .6 * ss(18.6, 19.2, t))); n = st.by[e["root"].name]; n.rot[1] += .05 * math.sin(t * 5) * heat(t)
     cam = lambda t: dict(at=lerp((-1.65, -3.5, .85), (-1.0, -3.75, 1.15), ss(18.3, 20, t)) + hand(t, .006), to=(0, 0, 1.50), fov=58, focus=3.7, aperture=.03, room=.55)
-    return st, P, cam, lambda t: [dim(SUN, .30, (.80, .95, 1.2)), dim(FILL, .5), lamp((0, -1.6, 1.6), (0, .4, 1.4), (1, .36, .07), 1.7 * heat(t) ** 1.6, 150, .4, 0)], None
+    return st, P, cam, lambda t: [dim(SUN, .30, (.80, .95, 1.2)), dim(FILL, .5), lamp((0, -1.6, 1.6), (0, .4, 1.4), (1, .36, .07), 1.5 * heat(t) ** 1.6, 150, .4, 0)], None
 
 
 def s_pace():
     """Single file through the hall, past the big letters on the wall."""
     M = base(); text("w1", "HUMAN", 3.0, 1.45, .20, M["enamel2"], loc=(0, 4.40, 3.85), bevel=.012); text("w2", "PACE", 3.0, 1.45, .20, M["enamel2"], loc=(0, 4.40, 2.18), bevel=.012); box("wk", (0, 1.4, .30), (26, 1.0, .60), M["wood"], .02); box("wk2", (0, .92, .55), (26, .03, .12), M["yellow"], 0)
-    es = [envelope(M, f"wlk{i}", (0, 1.4, .6), 1.75, None, 0) for i in range(5)]; st = Stage(); cr = Crowd(st, es, 5); N = [st.by[e["root"].name] for e in es]
+    es = [envelope(M, f"wlk{i}", (0, 1.4, .6), 1.75, None, 0) for i in range(7)]; st = Stage(); cr = Crowd(st, es, 5); N = [st.by[e["root"].name] for e in es]
     def P(t):
         cr.pose(t, look=lambda t: (.7, 0), calm=.3)
         for i, n in enumerate(N):
-            ph = (t - 19.9) * 1.55 + i * .5; s = math.floor(ph); f = ph - s; m = ss(.18, .82, f); j = math.sin(math.pi * clamp((f - .18) / .64)); n.loc[:] = (-2.7 + (s + m) * .62 + (i - 2.2) * 1.72 + (2 - i) * .31 * 0, 1.4, .6 + .20 * j); q = math.exp(-((f - .88) / .08) ** 2) * .16 - .12 * j; n.scale[:] = 1.75 * np.array([1 + q * .7, 1, 1 - q]); n.rot[:] = (0, .10 * j, .35)
+            ph = (t - 19.9) * 1.55 + i * .5; s = math.floor(ph); f = ph - s; m = ss(.18, .82, f); j = math.sin(math.pi * clamp((f - .18) / .64)); n.loc[:] = (-2.7 + (s + m) * .62 + (i - 2.2) * 1.12 + (2 - i) * .31 * 0, 1.4, .6 + .20 * j); q = math.exp(-((f - .88) / .08) ** 2) * .16 - .12 * j; n.scale[:] = 1.75 * np.array([1 + q * .7, 1, 1 - q]); n.rot[:] = (0, .10 * j, .35)
     cam = lambda t: dict(at=lerp((-.55, -3.2, 1.05), (.25, -3.2, 1.05), (t - 19.9) / 1.4) + hand(t, .006), to=lerp((-.05, 4.4, 2.75), (.03, 4.4, 2.75), (t - 19.9) / 1.4), fov=49, focus=6.2, aperture=.05)
     return st, P, cam, lambda t: [dim(SUN, 1.25), FILL], None
 
@@ -386,22 +395,22 @@ def print_card(lines, w=1024, h=1024, bg=(222, 200, 160), ink=(3, 46, 24), font=
 
 def s_reading():
     """One of them opens; a letter comes out."""
-    M = base(); big = envelope(M, "hero", (0, 0, 1.0), 3.6, None, .0); box("dk", (0, .1, .93), (6, 1.3, .14), M["wood"], .02); es = bench(M, 0, 2.6, 5, 3, random.Random(12), 0, .8, 1.2)
+    M = base(); big = envelope(M, "hero", (0, 0, 1.0), 3.6, None, .0); box("dk", (0, .1, .47), (6, 1.3, 1.06), M["wood"], .03); es = bench(M, 0, 2.6, 5, 3, random.Random(12), 0, .8, 1.2)
     me = bpy.data.meshes.new("card"); me.from_pydata([(-.88, 0, 0), (.88, 0, 0), (.88, 0, 1.76), (-.88, 0, 1.76)], [], [(0, 1, 2, 3)]); u = me.uv_layers.new(); [setattr(u.data[i], "uv", v) for i, v in enumerate([(0, 1), (1, 1), (1, 0), (0, 0)])]; obj("card", me, M["paper"], None, (0, -.02, 1.2))
-    box("cardb", (0, .012, .38), (1.76, .015, 2.76), M["paper"], .004, bpy.data.objects["card"]); st = Stage([print_card([("LET'S", .80), ("TALK", .80)])]); cr = Crowd(st, [big]); c2 = Crowd(st, es, 7); st.by["card"].print_ = 0; st.by["cardb"].parent = st.by["card"]; h = st.by[big["flap"].name]
+    box("cardb", (0, .012, .58), (1.76, .015, 2.36), M["paper"], .004, bpy.data.objects["card"]); st = Stage([print_card([("LET'S", .80), ("TALK", .80)])]); cr = Crowd(st, [big]); c2 = Crowd(st, es, 7); st.by["card"].print_ = 0; st.by["cardb"].parent = st.by["card"]; h = st.by[big["flap"].name]
     def P(t):
-        cr.pose(t, look=lambda t: (0, .8 * ss(21.4, 21.8, t))); c2.pose(t, gasp=((21.6, .4),), hop=((21.95, 3),)); h.scale[2] = 1 - .42 * out3(21.38, 21.72, t); h.rot[0] = -.1 - 2.85 * out3(21.38, 21.72, t) + .15 * spring(t, 21.72, 3, 6); r = out3(21.55, 22.1, t); st.by["card"].loc[2] = 2.02 - .40 * (1 - r) - .50 * (1 - r) + .52 * r + .05 * spring(t, 22.05, 2.5, 5); st.by["card"].rot[1] = .035 * r + .02 * math.sin(t * 2)
-    cam = lambda t: dict(at=lerp((1.35, -4.6, 1.75), (.55, -4.75, 2.2), ss(21.1, 22.6, t)) + hand(t, .008), to=lerp((0, 0, 2.15), (0, 0, 2.78), ss(21.3, 22.0, t)), fov=lerp(50, 55, ss(21.3, 22.0, t)), focus=4.75, aperture=.045)
+        cr.pose(t, look=lambda t: (0, .8 * ss(21.4, 21.8, t))); c2.pose(t, gasp=((21.6, .4),), hop=((21.95, 3),)); h.scale[2] = 1 - .42 * out3(21.38, 21.72, t); h.rot[0] = -.1 - 2.85 * out3(21.38, 21.72, t) + .15 * spring(t, 21.72, 3, 6); r = out3(21.55, 22.1, t); st.by["card"].loc[2] = .58 + 2.30 * r + .05 * spring(t, 22.05, 2.5, 5); st.by["card"].rot[1] = .035 * r + .02 * math.sin(t * 2)
+    cam = lambda t: dict(at=lerp((1.35, -4.6, 1.75), (.55, -4.75, 2.2), ss(21.1, 22.6, t)) + hand(t, .008), to=lerp((0, 0, 2.15), (0, 0, 2.92), ss(21.3, 22.0, t)), fov=lerp(50, 55, ss(21.3, 22.0, t)), focus=4.75, aperture=.045)
     return st, P, cam, lambda t: [dim(SUN, 1.25), FILL], None
 
 
 def s_brand():
-    M = base(); press(M, "MAILINFRA", tuple(GREEN)); box("sheet", (0, -.1, 1.05), (2.7, 1.2, .05), M["enamel2"], .01); es = stands(M, 3); st = Stage(); cr = Crowd(st, es); H = [23.02, 23.72]
+    M = base(); press(M, "MAILINFRA", tuple(GREEN)); B = [empty(f"mini{i}", ((i - 1) * .86, -.05, 1.02)) for i in range(3)]; [(box("mb", (0, 0, .36), (.74, .74, .72), M[c], .04, b), text("ma", "@", .5, .5, .05, M["brass"], font="barlow-condensed-700", parent=b, loc=(0, -.39, .10), bevel=.008)) for b, c in zip(B, ("yellow", "red", "cream"))]; es = stands(M, 3); st = Stage(); cr = Crowd(st, es); H = [23.02]
     def P(t):
-        z = keys(t, (22.6, 2.5), (22.84, 2.6), (H[0], 1.09, in3), (H[0] + .14, 1.09), (H[0] + .45, 2.25), (H[1] - .16, 2.3), (H[1], 1.09, in3), (24.0, 1.09), (24.3, 1.9)); st.by["platen"].loc[2] = z
+        z = keys(t, (22.6, 2.5), (22.84, 2.6), (H[0], 1.09, in3), (H[0] + .32, 1.09), (H[0] + .78, 2.15), (24.3, 2.3)); q = clamp((z - 1.06) / .72) if t > H[0] else 0; [setattr(st.by[f"mini{i}"], "hide", t < H[0]) or st.by[f"mini{i}"].scale.__setitem__(2, max(.03, q + .10 * spring(t, H[0] + .66, 3, 6))) for i in range(3)]; st.by["platen"].loc[2] = z
         for g in st.pick("signt"): g.emit = tuple(GREEN * 1.3 + .12); g.color = tuple(GREEN * .4 + .08)
         cr.pose(t, hop=((22.6, 3),))
-    cam = lambda t: dict(at=lerp((1.5, -5.0, 1.9), (.9, -4.6, 2.0), ss(22.6, 24.2, t)) + hand(t, .006) + shake(t, (H[0], .03), (H[1], .03)), to=(0, 0, 2.15), fov=58, focus=4.6, aperture=.035)
+    cam = lambda t: dict(at=lerp((1.5, -5.0, 1.9), (.9, -4.6, 2.0), ss(22.6, 24.2, t)) + hand(t, .006) + shake(t, (H[0], .03)), to=(0, 0, 2.15), fov=58, focus=4.6, aperture=.035)
     pts = [(x, -.7, 1.08) for x in np.linspace(-1.2, 1.2, 10)]
     def post(img, L, t): [sparks(img, L, t, h, pts, 90, 3.6, seed=int(h * 9), spread=(1, 1, .4), up=1) for h in H]; [dust(img, L, t, h, pts, 9, .2, 1., alpha=.2, seed=int(h * 7)) for h in H]
     return st, P, cam, lambda t: [dim(SUN, 1.1), FILL, lamp((2, -4, 3.6), (0, 0, 2), GREEN, 14, 80)], post
@@ -410,7 +419,7 @@ def s_brand():
 STAMP = [(24.40, 0), (25.30, 1), (27.02, 2)]
 def s_offer():
     """The press now prints: three strokes, three lines, hot and then cooling, and everybody comes to look."""
-    M = base(); st_mat = mat("ink", (1, 1, 1)); rows = [(("START FREE", 2.62, .66, 1.18),), (("MAILINFRA.CO", 2.62, .54, .42),), (("ONLY PAY", 1.75, .43, -.22), ("WHEN IT WORKS", 2.62, .43, -.80))]
+    M = base(); st_mat = mat("ink", (1, 1, 1)); rows = [(("START FREE", 2.62, .66, 1.18),), (("MAILINFRA.CO", 2.62, .54, .42),), (("ONLY PAY", 1.75, .43, -.22), ("WHEN IT WORKS", 2.5, .43, -.80))]
     box("tbl", (0, .35, .40), (3.5, 3.3, .8), M["enamel"], .05); box("sht", (0, .42, .83), (3.0, 2.95, .06), M["black"], .012)
     for sx in (-1.38, 1.38):
         for y in (-.93, 1.77): cyl("bolt", (sx, y, .87), .05, .05, M["chrome"], seg=6)
@@ -424,18 +433,19 @@ def s_offer():
     def P(t):
         x, y, z = 5.6, yc[0], 2.0
         for h, k in STAMP:
-            if h - .42 < t < h + .75: x = keys(t, (h - .42, 5.6), (h - .13, 0., out3), (h + .10, 0.), (h + .50, 5.8, in3)); z = keys(t, (h - .42, 1.75), (h - .10, 1.7), (h, .89, in3), (h + .08, .89), (h + .20, 1.55)); y = yc[k]
-        st.by["head"].loc[:] = (x, y, z)
+            if h - .42 < t < h + .75: x = keys(t, (h - .42, 5.6), (h - .13, 0., out3), (h + .10, 0.), (h + .50, 5.8, in3)); z = keys(t, (h - .42, 1.75), (h - .10, 1.7), (h, .89, in3), (h + .08, .89), (h + .20, 1.12)); y = yc[k]
+        st.by["head"].loc[:] = (x, y, z); st.by["head"].scale[1] = 1.0 if t > 26 else .60
         for k, n in N:
-            h = STAMP[k][0]; n.hide = t < h; c = math.exp(-max(t - h - .1, 0) * 2.0); tc = np.array((1., .98, .92)) if k != 1 else np.array((.30, 1., .45)); n.color = tuple(lerp((.92, .88, .78) if k != 1 else (.22, .80, .36), (.5, .15, .05), c)); n.emit = tuple(lerp(tc * .22, np.array((1., .26, .035)) * 3.2, c))
-        cr.pose(t, hop=((24.55, .5), (25.4, .5), (27.15, 2.5)), look=lambda t: (0, -.8))
-    cam = lambda t: dict(at=lerp((.45, -3.0, 5.75), (-.15, -2.75, 5.95), ss(24.1, 28.6, t)) + hand(t, .008) + shake(t, *[(h, .035) for h, _ in STAMP]), to=lerp((0, .10, .8), (0, .12, .8), ss(24.1, 28, t)), fov=53, focus=5.75, aperture=.03, roll=lerp(1.2, -.6, ss(24.1, 28.6, t)))
+            h = STAMP[k][0]; n.hide = t < h; c = math.exp(-max(t - h - .1, 0) * 2.0); tc = np.array((1., .98, .92)) if k != 1 else np.array((.30, 1., .45)); n.color = tuple(lerp((.92, .88, .78) if k != 1 else (.22, .80, .36), (.5, .15, .05), c)); n.emit = tuple(lerp(tc * .22, np.array((1., .26, .035)) * 3.2, c)) if k != 1 else tuple(lerp(tc * (.22 + .75 * math.exp(-((t - 28.1) / .16) ** 2)), np.array((1., .26, .035)) * 3.2, c))
+        cr.pose(t, hop=((24.55, .5), (25.4, .5), (27.15, 2.5), (28.1, 1)), look=lambda t: (0, -.8))
+    near = lambda t: dict(at=lerp((-1.75, -3.0, 2.95), (-1.2, -3.15, 3.1), ss(24.0, 25.1, t)) + hand(t, .008) + shake(t, (24.40, .04)), to=(0, 1.15, .75), fov=52, focus=5.2, aperture=.035)
+    cam = lambda t: near(t) if t < 25.05 else dict(at=lerp((.45, -3.0, 5.75), (-.15, -2.75, 5.95), ss(24.1, 28.6, t)) + hand(t, .008) + shake(t, *[(h, .035) for h, _ in STAMP]), to=lerp((0, .10, .8), (0, .12, .8), ss(24.1, 28, t)), fov=53, focus=5.75, aperture=.03, roll=lerp(1.2, -.6, ss(24.1, 28.6, t)))
     def post(img, L, t):
         for h, k in STAMP: pts = [(s * 1.48, yc[k] + d, .9) for s in (-1, 1) for d in (-.3, 0, .3)] + [(x, yc[k] - .6, .9) for x in np.linspace(-1.2, 1.2, 7)]; sparks(img, L, t, h, pts, 90, 3.2, seed=k + 20, spread=(1, 1, .3), up=1); dust(img, L, t, h + .06, [(x, yc[k], .95) for x in np.linspace(-1.2, 1.2, 9)], 14, .20, .5, alpha=.20, seed=k, col=(.8, .74, .66), life=1.7, rise=.5)
     return st, P, cam, lambda t: [dim(SUN, 1.05), FILL], post
 
 
-SHOTS = [("hook", 0, s_hook), ("crush", 2.75, s_crush), ("splat", 4.43, s_splat), ("monday", 5.07, s_monday), ("smash", 6.87, s_smash), ("links", 8.27, s_links), ("snap", 10.63, s_snap), ("flight", 11.43, s_flight), ("slam", 14.07, s_slam),
+SHOTS = [("hook", 0, s_hook), ("crush", 2.75, s_crush), ("splat", 4.43, s_splat), ("monday", 5.07, s_monday), ("smash", 6.87, s_smash), ("links", 8.27, s_links), ("snap", 10.07, s_snap), ("flight", 11.43, s_flight), ("slam", 14.07, s_slam),
          ("domain", 15.2, s_domain), ("separate", 16.77, s_separate), ("warm", 18.37, s_warm), ("pace", 19.93, s_pace), ("reading", 21.2, s_reading), ("brand", 22.7, s_brand), ("offer", 24.13, s_offer)]
 def shot_of(f):
     k = 0

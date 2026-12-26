@@ -29,7 +29,7 @@ def bell(f, d=1.3): return modal([f, f * 2.0, f * 3.01, f * 4.2], d, d / 3.5, 5)
 def spark(d=.6, seed=1): r = np.random.default_rng(seed); x = np.zeros(int(d * SR)); [x.__setitem__(slice(i, i + 40), x[i:i + 40] + r.normal(0, 1, len(x[i:i + 40]))) for i in (r.beta(1, 3, 130) * (d - .01) * SR).astype(int)]; return bp(x, 3500, 12000)
 def crowd(t, n=7, f=950, up=1.4, span=.25, db=-25): [put(squeak(f * rng.uniform(.8, 1.4), up, rng.uniform(.06, .12)), t + rng.uniform(0, span), db - rng.uniform(0, 5), rng.uniform(-.8, .8)) for _ in range(n)]
 # hook
-for a, b in ((.22, .62), (1.35, 1.75), (2.35, 3.12)): put(motor(b - a, 62, 50), a, -23); put(hiss(.35), b - .02, -29); put(clang(140, .5, 3), b, -29)
+for b in (.34, 1.11, 1.86, 2.58): put(motor(.22, 62, 50), b - .2, -23); put(hiss(.35), b, -27); put(clang(140, .6, 3), b, -21); put(boom(60, .4), b, -17)
 crowd(1.45, 5, 800, .8); put(creak(.75, 4), 3.15, -20)
 # crush
 put(boom(50, .9), 4.02, -5); put(crunch(.35, 180, 2600, 80), 4.02, -9); put(clang(95, 1.2, 5), 4.03, -14); put(np.sin(2 * np.pi * 112 * T(.42)) * np.sign(np.sin(2 * np.pi * 56 * T(.42))) * env(T(.42), .005, .3), 4.10, -20)
@@ -41,7 +41,7 @@ put(creak(.4, 8), 6.45, -24); put(whoosh(.6, 120, 900), 6.50, -15); put(boom(62,
 for i in range(16): put(clang(1500 * rng.uniform(.8, 1.9), .18, i), 7.15 + rng.uniform(0, 1.0), -25 - rng.uniform(0, 8), rng.uniform(-.8, .8))
 crowd(7.12, 6, 900, .7)
 # links
-put(motor(1.1, 46, 58), 8.3, -24); put(creak(.9, 5), 8.75, -21); put(clang(330, .9, 7), 9.44, -13); put(spark(.5, 2), 9.44, -22); put(creak(.75, 6), 9.85, -19)
+put(motor(1.1, 46, 58), 8.3, -24); put(clang(420, .6, 6), 8.62, -18); put(spark(.35, 9), 8.62, -25); put(clang(300, .7, 5), 10.24, -14); put(spark(.5, 8), 10.24, -21); put(clang(330, .9, 7), 9.44, -13); put(spark(.5, 2), 9.44, -22); put(creak(.75, 6), 9.85, -19)
 put(clang(260, 1.7, 8), 10.74, -8); put(boom(70, .6), 10.74, -9); put(spark(.9, 3), 10.74, -17); [put(clang(700, .2, i), 10.95 + i * .07, -24 - i * 2) for i in range(5)]
 # flight and slam: the hall holds its breath
 put(whoosh(2.3, 120, 1100), 11.45, -23); put(motor(1.3, 40, 64), 12.4, -28); put(hiss(.25), 13.85, -25)
@@ -58,7 +58,7 @@ for i in range(5):
 # reading
 put(paper(.3), 21.38, -16); put(whoosh(.45, 700, 4000), 21.58, -20); put(bell(784, 1.2), 22.02, -18); put(bell(1175, 1.4), 22.12, -20); crowd(22.0, 8, 1100, 1.5, .5, -24)
 # brand and offer
-for h, d in ((23.02, -10), (23.72, -11), (24.40, -9), (25.30, -10), (27.02, -8)):
+for h, d in ((23.02, -10), (24.40, -9), (25.30, -10), (27.02, -8)):
     put(whoosh(.22, 200, 1500), h - .22, d - 9); put(boom(54, .7), h, d); put(clang(155, 1., int(h * 7)), h, d - 5); put(spark(.45, int(h)), h, d - 12); put(hiss(.9, 2500, 9000), h + .1, d - 17)
 for f, t in ((659, 27.45), (830, 27.52), (988, 27.60), (1318, 27.70)): put(bell(f, 1.5), t, -23)
 crowd(27.4, 12, 1050, 1.5, .8, -25)

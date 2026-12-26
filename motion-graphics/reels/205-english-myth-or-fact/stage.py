@@ -6,6 +6,9 @@ from mathutils import Euler
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "tools")] + ([os.environ["STAGE_GL"]] if os.environ.get("STAGE_GL") else [])
 import stage_gl as gl
 import world as W
+# one bad pixel becomes a white star through the lens: keep numbers that are no numbers out of the picture
+if "isnan(L)" not in gl.FS: gl.FS = gl.FS.replace(" col=vec4(min(L,vec3(60.))", " if(any(isnan(L))||any(isinf(L)))L=dif*.2+emi;\n col=vec4(clamp(L,vec3(0.),vec3(40.))")
+assert "isnan(L)" in gl.FS
 
 SCANS = ["hangar_concrete_floor", "long_white_tiles", "concrete_wall_004", "oak_veneer_01", "blue_metal_plate", "green_metal_rust", "white_rough_plaster"]
 # colour, rough, metal, coat, sheen, type, scan, tiles per metre, bump
@@ -42,6 +45,8 @@ def mesh_arrays(me, only=None):
     if me.uv_layers: u = np.empty(n * 2, "f4"); me.uv_layers[0].data.foreach_get("uv", u); uv = u.reshape(-1, 2)
     if only is not None:
         ti = np.empty(len(me.loop_triangles), "i4"); me.loop_triangles.foreach_get("material_index", ti); t = t.reshape(-1, 3)[ti == only].reshape(-1)
+    tr = t.reshape(-1, 3); fn = np.cross(pos[tr[:, 1]] - pos[tr[:, 0]], pos[tr[:, 2]] - pos[tr[:, 0]]); ar = np.linalg.norm(fn, axis=1); ok = ar > 1e-10; tr, fn = tr[ok], fn[ok] / ar[ok, None]; t = tr.reshape(-1)
+    bad = np.linalg.norm(nrm, axis=1) < .5; bad = bad | ~np.isfinite(nrm).all(1); vf = np.zeros_like(nrm); vf[t] = np.repeat(fn, 3, 0); nrm = np.where(bad[:, None], vf, nrm)
     key = np.round(np.hstack([pos, nrm, uv]), 5); u_, first, inv = np.unique(key, axis=0, return_index=True, return_inverse=True)
     idx = inv.reshape(-1)[t]; used, idx = np.unique(idx, return_inverse=True); f = first[used]
     return dict(pos=pos[f], nrm=nrm[f], uv=uv[f], idx=idx.reshape(-1).astype("i4"))
