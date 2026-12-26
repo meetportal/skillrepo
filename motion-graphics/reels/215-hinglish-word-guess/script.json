@@ -1,0 +1,21 @@
+{
+ "title": "Bikhra puzzle",
+ "language": "hinglish",
+ "voice_id": "hg1icMxI2KADq9a81ecq",
+ "voice_name": "Sanket",
+ "source": "cut from reel 152 with cut_voice.py",
+ "lines": [
+  {"text": "Inbox ki picture. Bas puzzle poora karna hai."},
+  {"text": "Log pehla piece zabardasti lagate hain. Main domain se, poori list."},
+  {"text": "Fit nahi hua."},
+  {"text": "Aur poora puzzle bikhar gaya."},
+  {"text": "Invoice wala piece bhi spam mein."},
+  {"text": "Sahi tareeka?"},
+  {"text": "Pehla piece: alag sending domains."},
+  {"text": "Doosra: roz thoda warm-up."},
+  {"text": "Teesra: daily limit."},
+  {"text": "Aakhri piece... reply!"},
+  {"text": "Yeh puzzle Mailinfra jodta hai."},
+  {"text": "Free mein start karo. Paise tab, jab kaam kare."}
+ ]
+}
