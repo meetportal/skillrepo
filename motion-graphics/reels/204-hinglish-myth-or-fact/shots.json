@@ -1,0 +1,116 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 45,
+  "what": "hook"
+ },
+ {
+  "id": "claim",
+  "from": 46,
+  "to": 121,
+  "what": "claim"
+ },
+ {
+  "id": "eye",
+  "from": 122,
+  "to": 147,
+  "what": "eye"
+ },
+ {
+  "id": "shred",
+  "from": 148,
+  "to": 168,
+  "what": "shred"
+ },
+ {
+  "id": "sender",
+  "from": 169,
+  "to": 209,
+  "what": "sender"
+ },
+ {
+  "id": "naya",
+  "from": 210,
+  "to": 239,
+  "what": "naya"
+ },
+ {
+  "id": "flood",
+  "from": 240,
+  "to": 305,
+  "what": "flood"
+ },
+ {
+  "id": "slam",
+  "from": 306,
+  "to": 341,
+  "what": "slam"
+ },
+ {
+  "id": "pair",
+  "from": 342,
+  "to": 389,
+  "what": "pair"
+ },
+ {
+  "id": "drop",
+  "from": 390,
+  "to": 419,
+  "what": "drop"
+ },
+ {
+  "id": "pit",
+  "from": 420,
+  "to": 453,
+  "what": "pit"
+ },
+ {
+  "id": "sorry",
+  "from": 454,
+  "to": 487,
+  "what": "sorry"
+ },
+ {
+  "id": "turn",
+  "from": 488,
+  "to": 514,
+  "what": "turn"
+ },
+ {
+  "id": "houses",
+  "from": 515,
+  "to": 560,
+  "what": "houses"
+ },
+ {
+  "id": "warm",
+  "from": 561,
+  "to": 609,
+  "what": "warm"
+ },
+ {
+  "id": "gate",
+  "from": 610,
+  "to": 657,
+  "what": "gate"
+ },
+ {
+  "id": "brand",
+  "from": 658,
+  "to": 715,
+  "what": "brand"
+ },
+ {
+  "id": "free",
+  "from": 716,
+  "to": 751,
+  "what": "free"
+ },
+ {
+  "id": "offer",
+  "from": 752,
+  "to": 860,
+  "what": "offer"
+ }
+]

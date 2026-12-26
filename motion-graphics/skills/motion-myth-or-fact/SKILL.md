@@ -58,7 +58,7 @@ tools/stage.sh finish 220-english-my-show my-name         # sound, two copies, l
 
 Voice first: `studio/public/vo/<id>/vo.wav` and `words.json` (`motion-voice`, or `stage_voice.py` with `reels/<id>/voice.json`). In a remote session run `film` detached (`setsid nohup … &`) and wait in the same turn. A still of the whole film: `stills` at the middle of every shot and at every event plus 5 frames.
 
-Times on four cores: check 15 s, twelve small stills 30 s, draft 6 min, film of 28 s about 90 min, one second of film again 3 min. Text, light, camera and timing are as cheap as a still; nothing is baked except the physics (seconds).
+Times on four cores: check 15 s, twelve small stills 30 s, draft 6 min, film of 28 s about 90 min (6 s a frame), one second of film again 3 min; plan another hour for the frames a critic sends back. Text, light, camera and timing are as cheap as a still; nothing is baked except the physics (seconds).
 
 ## film.json
 
