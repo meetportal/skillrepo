@@ -70,8 +70,8 @@ def height(x, y):
     rock = np.maximum(np.maximum(terrace(wall), terrace(mesa, 9)), 0)
     h = dunes + np.maximum(rock, hill * .55 + .45 * terrace(hill, 6))
     # roads cut their bed into all of it
-    for d, z, w in ((ds, zs, WIDTH['setup']), (dt, zt, 9), (da, za, 9)):
-        h = z - .12 + (h - (z - .12)) * ss(w / 2 + .8, w / 2 + 13, d)
+    for d, z, w, bed in ((ds, zs, WIDTH['setup'], np.where(y > 400, 42, 13)), (dt, zt, 9, 13), (da, za, 9, 13)):
+        h = z - .12 + (h - (z - .12)) * ss(w / 2 + .8, w / 2 + bed, d)
     # basin of the oasis
     lake = ss(95, 60, np.hypot(x - 430, (y - 740) * .8)); return h * (1 - lake) + (-.6) * lake
 
