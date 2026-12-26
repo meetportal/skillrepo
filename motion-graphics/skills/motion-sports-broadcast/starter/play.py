@@ -130,10 +130,10 @@ def effects(lab, s, x, t, cam, geo):
     d = np.array([.31, -.95, .1]) * (1 if s.get("side") != "good" else np.array([-1, 1, 1])); q = cam.px(np.array([*SPOT, R]) + d * (R + .01 + .02 * a) + [0, 0, .014 * a])[0]; k = cam.F / q[2]; r = (.010 + .055 * (1 - math.exp(-a * 7))) * k
     if "_dust" not in _C:
         g = np.random.default_rng(2); n = sum(cv2.resize(g.random((m, m)).astype(np.float32), (512, 512), interpolation=cv2.INTER_CUBIC) * w for m, w in ((6, .5), (14, .3), (34, .2))); yy, xx = np.mgrid[-1:1:512j, -1:1:512j]
-        _C["_dust"] = (np.clip((n - .33) * 2.6, 0, 1) * np.clip(1 - np.hypot(xx, yy), 0, 1) ** 1.3).astype(np.float32)
+        _C["_dust"] = (np.clip((n - .22) * 1.5, 0, 1) * np.clip(1 - np.hypot(xx, yy), 0, 1) ** 1.3).astype(np.float32)
     m = int(2 * r); h, w = x.shape[:2]
     if m < 4: return x
-    al = cv2.resize(_C["_dust"], (m, m)) * .5 * (1 - a / .5) ** 1.5 * (1 if s.get("side") != "good" else .5); x0, y0 = int(q[0] - r), int(q[1] - r); X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(w, x0 + m), min(h, y0 + m)
+    al = cv2.resize(_C["_dust"], (m, m)) * .42 * (1 - a / .5) ** 1.5 * (1 if s.get("side") != "good" else .5); x0, y0 = int(q[0] - r), int(q[1] - r); X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(w, x0 + m), min(h, y0 + m)
     if X1 > X0 and Y1 > Y0: b = al[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0, None]; x[Y0:Y1, X0:X1] = x[Y0:Y1, X0:X1] * (1 - b) + b * np.array([.10, .30, .75], np.float32)
     return x
 

@@ -47,7 +47,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-tower-stack/SKILL.md` | skill 41: toy blocks stacked on one tower until a giant block topples it, then short steady towers rise |
 | `skills/motion-pocket-pet/SKILL.md` | skill 42: an egg-shaped pixel pet toy that gets sick from overfeeding, then a care routine brings it back happy |
 | `skills/motion-word-guess/SKILL.md` | skill 43: a five letter guessing game: SPAM is the wrong answer, INBOX flips all green |
-| `skills/motion-sports-broadcast/SKILL.md` | skill 44: a live match broadcast with a telestrator drawing the Mail Infra play into the INBOX goal |
+| `skills/motion-sports-broadcast/SKILL.md` | skill 44: a live match shot like television: a photoreal arena with a crowd that hushes and jumps, long lenses, slow motion, replay with a drawn line, a lens inside the pocket, LED walls that answer; ready place is a cue-sport final at night |
 | `skills/motion-xray-scanner/SKILL.md` | skill 45: an airport x-ray scanner that flags the risky parts of a setup, then passes a clean one |
 | `skills/motion-instruction-manual/SKILL.md` | skill 46: a flat assembly booklet, one step per page, with a do-not page and a finished build |
 | `skills/motion-gps-reroute/SKILL.md` | skill 47: a night-mode navigation screen that hits spam ahead, recalculates and arrives at the inbox |
@@ -107,6 +107,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `tools/build.sh` | render, QA, mix, export in one command; renders every frame at 2x and shrinks it back so slow moves glide (`SS=4` for very slow drifts, `SS=1` for a fast draft) |
 | `tools/new_reel.py` | start a new reel by copying any style's reference reel or starter under a new id and composition |
 | `tools/sample_words.py` | placeholder word timings for a script, to preview a starter or a new reel before it is voiced |
+| `tools/cast.sh`, `tools/cast_*.py` | the sports broadcast film: `setup`, `new`, `check`, `look`, `draft`, `sheet`, `all` (Blender), `film`, `finish`; one film per `reels/<id>/film.json`, `play.py`, `place.py`. `cast_people.py` makes posed, dressed people for any Blender scene |
 | `studio/src/v4/starter-*` | starters with placeholder timings, the quickest way into a style (`bento-grid`, `clay-stopmotion`, `comic-page`, `evidence-board`, `fable-book`, `gps-reroute`, `infinite-zoom`, `instruction-manual`, `launch-film`, `lock-screen`, `marble-jar`, `metro-map`, `neon-sign`, `newsprint`, `one-shape`, `pixel-quest`, `pocket-pet`, `receipt-printer`, `recipe`, `red-pen`, `search-bar`, `shadow-puppets`, `shell-game`, `slot-machine`, `sorting-line`, `split-flap`, `sports-broadcast`, `stained-glass`, `stock-ticker`, `tier-list`, `time-freeze`, `tower-stack`, `type-tunnel`, `vital-signs`, `warmup-calendar`, `weather-map`, `word-guess`, `xray-scanner`), each with a sample script |
 | `tools/study.py` | study a reference video: a steady 30 fps 1080x1920 copy, labelled sheets of every frame, cuts, jumps, holds, sound hits, a breakdown to fill in (`refs/studies/<id>`) |
 | `tools/look.py` | frames of a study or a render, with a crop and a pixel grid |
@@ -164,6 +165,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `99-english-infinite-zoom` | closer: one continuous zoom from a happy office at dusk into the laptop, the empty replies, the spam folder and the domain after the at sign, then back out to the inbox, a reply being typed and the rooftop sign | Brian |
 | `102-english-time-freeze` | pause: a paper plane freezes over the city just before the spam drain, the camera walks around it, finds the invoices, offer letters and support replies tethered behind, rewinds and sends it from its own domain into the inbox | Brian |
 | `105-english-metro-map` | service announcement: a backlit transit panel where sales, billing and hiring share one line until cold email boards and everything is held at spam, then three new lines open and a train reaches the inbox | Brian |
+| `216-english-sports-broadcast` | quiet, please: a cue-sport final at night; the email sent from the main domain drops into spam and drags two invoices along, then the same email from a new domain hangs on the lip of the inbox | Brian |
 | `108-english-sports-broadcast` | quiet, please: a hushed golf broadcast where the cold email putt off the main domain rolls into the spam pond, then the replay on a warmed-up domain drops into the inbox | Brian |
 | `111-english-vital-signs` | resting pace: a bedside monitor for willowrig.co goes from steady to spam report alarms and an undelivered invoice, then two warming monitors take the cold campaign and the pulse settles until a reply blips in | Brian |
 | `114-english-fable-book` | a pop-up storybook gatekeeper decides whose letters pass | Brian |

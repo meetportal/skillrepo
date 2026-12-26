@@ -301,11 +301,11 @@ class Set:
             for q in set(poses) | set(others):
                 o = p.to_blender(p.pose(**{q: 1})); me = o.data; bpy.data.objects.remove(o)
                 z = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get("co", z); self.lib[i, q] = (me, float(z.reshape(-1, 3)[:, 2].min()))
-        last = -1
+        recent = []
         for s, (x, y, z, a) in enumerate(seats):
             i = int(rng.integers(n))
-            while i == last: i = int(rng.integers(n))
-            last = i; q = poses[int(rng.integers(len(poses)))]
+            while i in recent: i = int(rng.integers(n))            # nobody sits near a double
+            recent = (recent + [i])[-min(9, n // 2):]; q = poses[int(rng.integers(len(poses)))]
             me, lo = self.lib[i, q]; o = bpy.data.objects.new(f"fan.{s:03d}", me); self.coll.objects.link(o)
             k = float(rng.uniform(0.94, 1.05)); a2 = a + float(rng.normal(0, 0.12))
             o.scale = (k,) * 3; o.location = (x, y, z - lo * k); o.rotation_euler = (0, 0, a2)

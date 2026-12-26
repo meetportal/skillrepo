@@ -130,7 +130,7 @@ FAR, SIDE = 3.35, 2.75                                     # distance of the rin
 PIT, STEP, RISE = 3, 0.86, 0.30                            # rows below the LED band, depth and height of a row
 
 
-def hall(S, rows=7, crowd=14, seed=4):
+def hall(S, rows=7, crowd=24, seed=4):
     """floor, stands with people in two tiers, LED band between them, boards round the ring, the big screen, lamps, beams"""
     carpet = S.surface("dirty_carpet", 1.1, tint=(0.35, 0.42, 0.6), sat=0.2, gain=0.8, rough=0.95)
     S.box("floor", (40, 40, 0.1), (0, 0, FLOOR - 0.05), carpet)
@@ -150,7 +150,7 @@ def hall(S, rows=7, crowd=14, seed=4):
     seats = []; chair = S.surface("scuba_suede", 0.8, tint=(0.02, 0.03, 0.06), sat=0.0, rough=0.8)
     for side in ("f", "l", "r"):
         for i in range(rows if side == "f" else rows - 1):
-            up = i >= PIT; z = FLOOR + 0.25 + i * RISE + (1.63 if up else 0); d = i * STEP + 0.75 + (0.25 if up else 0); sg = -1 if side == "l" else 1
+            up = i >= PIT; z = FLOOR + 0.25 + i * RISE + (1.63 if up else 0); d = i * STEP + 0.75 + (0.62 if up else 0); sg = -1 if side == "l" else 1
             half = (bx + 0.6 + 0.55 * i) if side == "f" else by + 0.5
             if side == "f": S.box(f"step{side}{i}", (2 * half, STEP, z - FLOOR), (0, by + d, (z + FLOOR) / 2), dark)
             else: S.box(f"step{side}{i}", (STEP, 2 * half, z - FLOOR), (sg * (bx + d), 0, (z + FLOOR) / 2), dark)
@@ -168,7 +168,7 @@ def hall(S, rows=7, crowd=14, seed=4):
     if crowd:
         S.crowd([s for s in seats if s[1] > -2.6 or s[1] < -6], crowd, seed=seed)
         S.groups["fans"] = [f["o"] for f in S.fans]; S.groups["fans_far"] = [f["o"] for f in S.fans if f["at"][1] > by]; S.groups["fans_low"] = [f["o"] for f in S.fans if by < f["at"][1] < by + 2.2 and f["at"][2] < 1]; S.groups["fans_pit"] = [f["o"] for f in S.fans if f["at"][1] > by and f["at"][2] < 1]
-    S.box("wall", (24, .3, 9), (0, by + rows * STEP + 1.6, 2.4), S.mat("wall", (0.012, 0.014, 0.02), 0.8))
+    S.box("wall", (24, .3, 9), (0, by + rows * STEP + 2.0, 2.4), S.mat("wall", (0.012, 0.014, 0.02), 0.8))
     cube = S.screen("big", 1.1, None); w, h, zc, yc = 2.7, 2.1, 3.35, 0.75
     S.quad("big_front", [(-w / 2, yc, zc - h / 2), (w / 2, yc, zc - h / 2), (w / 2, yc, zc + h / 2), (-w / 2, yc, zc + h / 2)], cube)
     S.quad("big_back", [(w / 2, yc + w, zc - h / 2), (-w / 2, yc + w, zc - h / 2), (-w / 2, yc + w, zc + h / 2), (w / 2, yc + w, zc + h / 2)], cube)

@@ -223,7 +223,8 @@ class Live:
         if x1 <= x0 or y1 <= y0: return img
         mv = max([float(np.linalg.norm(cam.px(b)[0, :2] - cam.px(a)[0, :2])) for a, b in zip(p0, p1)] + [0]); n = min(160, int(samples * (1 + max(0, bl - 5) / 12 + max(0, mv - 6) / 12)))
         o = _trace(x0, y0, x1 - x0, y1 - y0, cam.at.astype(float), cam.B.astype(float), float(cam.F), cam.w / 2, cam.h / 2, lens, float(cam.focus), p0, p1, rad, m0, m1, T, np.arange(len(T)), k0, k1, CT, env, soft, irr, depth.astype(np.float32), n, 0, gloss, dark, 0.0, slack)
-        if mv > 8 or bl > 8: o = cv2.GaussianBlur(o, (0, 0), min(4.0, max(mv / 14, bl / 14)))      # the fine sand of few samples in a wide blur
+        d = cam.px(np.concatenate([p0, p1]))[:, 2] if len(p0) else np.array([cam.focus]); bb = float(np.max(lens * cam.F * np.abs(1 / np.maximum(d, .02) - 1 / cam.focus)))
+        if len(p0) == 1 and (mv > 10 or bb > 10): o = cv2.GaussianBlur(o, (0, 0), min(4.0, max(mv / 16, bb / 16)))      # the fine sand of few samples in a wide blur
         s = img[y0:y1, x0:x1]; s *= 1 - o[..., 3:]; s += o[..., :3]; return img
 
 

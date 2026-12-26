@@ -58,6 +58,7 @@ def build(F):
     base = {"bad": [1.5, .06, .03], "good": [.06, 1.2, .4], "plain": .5}
     S.states_from({
         "calm": {"lamps": base, "screens": {"band": "quiet", "ring": "r_quiet", "big": "b_live"}},
+        "open": {"lamps": base, "screens": {"band": "again", "ring": "r_quiet", "big": "b_live"}},
         "tense": {"lamps": dict(base, key=.62, crowd=[.5, .35, .35], crowdl=[.5, .35, .35], good=[.02, .25, .1], bad=red), "screens": {"band": "quiet", "ring": "r_quiet", "big": "b_live"}},
         "spam": {"lamps": dict(base, key=[.40, .26, .24], rim=[1.8, .12, .06], crowd=[1.3, .10, .06], crowdl=[1.3, .10, .06], beam=.5, flood=[1.2, .1, .05], bad=[1.5, .04, .02], good=[.01, .05, .02]), "screens": {"band": "spam", "ring": "r_spam", "big": "b_spam"}},
         "replay": {"lamps": dict(base, key=.8, crowd=.6, crowdl=.6), "screens": {"band": "replay", "ring": "r_replay", "big": "b_replay"}},

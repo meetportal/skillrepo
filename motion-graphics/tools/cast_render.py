@@ -136,9 +136,13 @@ class Truck:
                 for o in gone: o.hide_render = False
 
     def look(self, t, scale=0.5, spp=24, path=None):
-        s = self.film.shot_at(t); self.scene.render.use_motion_blur = False
+        s = self.film.shot_at(t); gone = self.group(s.get('hide', [])); self.scene.render.use_motion_blur = False
         self.pose(s, t); self.cam.matrix_world = self.lens(self.film.cam(s, t)); self.scene.render.resolution_percentage = int(scale * 100)
-        d = self.film.out / "look"; d.mkdir(exist_ok=True); p = path or d / f"{t:06.2f}.exr"; q = time.time(); self.draft = False; self.shoot(p, spp); print(f"look {t:.2f} {s['name']} {time.time() - q:.1f} s", flush=True); return p
+        d = self.film.out / "look"; d.mkdir(exist_ok=True); p = path or d / f"{t:06.2f}.exr"; q = time.time(); self.draft = False
+        for o in gone: o.hide_render = True
+        self.shoot(p, spp)
+        for o in gone: o.hide_render = False
+         print(f"look {t:.2f} {s['name']} {time.time() - q:.1f} s", flush=True); return p
 
 
 if __name__ == "__main__":

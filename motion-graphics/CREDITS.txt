@@ -25,5 +25,12 @@ FONTS AND ICONS
 - Playfair Display and UnifrakturMaguntia, SIL Open Font License 1.1 (studio/public/fonts/news-*, newsprint skill)
 - Lucide mail and other icons, ISC (studio/public/logos/ISC-Lucide.txt)
 
+- Barlow Condensed, SIL Open Font License 1.1, The Barlow Project Authors (studio/public/fonts, sports broadcast)
+
+SPORTS BROADCAST (all CC0 1.0, fetched by tools/cast.sh setup, not part of the repo)
+- People: MakeHuman base body, shapes, skins, clothes and hair by Data Collection AB, Joel Palmius, Jonas Hauquier, and community pieces by Margaret Toigo, Elvaerwyn, culturalibre, RehmanPolanski and others, read from the npm data package ara3d-data
+- Surfaces: Poly Haven, https://polyhaven.com (polar_fleece, scuba_suede, black_walnut_veneer, white_maple_veneer, brown_leather, dirty_carpet)
+- Sound: made by tools/cast_sound.py, no samples
+
 ATTRIBUTION REQUIRED IN THE POST DESCRIPTION
 - none
