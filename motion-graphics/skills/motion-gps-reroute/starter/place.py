@@ -1,7 +1,7 @@
 """An own place in thirty lines: a country road at dusk with trees, a barn and one sign. `build` serves shots with "place": "own"."""
 import numpy as np
 
-import drive_places as dp
+import drive_places as dp  # tools/ is on the path
 
 
 def build(W):
@@ -17,4 +17,7 @@ def build(W):
     p, d = road.at(200, 6.5)
     W.board((p[0], p[1], p[2] + 2.0), 3.6, 1.3, color=(.02, .16, .07))
     W.word("HOME", (p[0], p[1] - .08, p[2] + 2.25), .8, "flat", width=2.8)
+    W.anchors["arm"] = (-4.0, 292.0, float(W.height(0, 292)) + 1.0)       # a barrier: hinge, then what moves
+    with W.group("arm"):
+        W.box((0, 292, W.anchors["arm"][2] - .08), (8, .1, .18), "steel", bottom=True)
     W.route("way", "lane", 0, road.length, 1.7)

@@ -62,6 +62,8 @@ tools/drive.sh film 230-english-my-drive      # all frames; again after a change
 tools/drive.sh finish 230-english-my-drive my-name
 ```
 
+`still` takes frame numbers of the whole film (seconds x 30) and writes `out/drive/<id>/stills/`. `check` ends with an error code as long as it has remarks; for a small test its remarks on number and length of shots do not matter. It warns below 80 px; the aim for a key word is 200.
+
 Voice first (`studio/public/vo/<id>/vo.wav`, `words.json`), then the plan until `check` is quiet, then a still of every shot at full size, then the film. Run `film` detached (`setsid nohup`) and wait in the same turn; it goes on where it stopped.
 
 Times on four cores: setup about 3 minutes, a place loads in 5 s, a still with 8 passes 4 to 8 s, the coarse preview of a whole film 6 to 7 minutes, the film with 16 passes 5 to 6 s per frame (three processes side by side; `film` does that), so 28 s of film take about 80 minutes. Triangles cost as much as pixels: use `car_low` for parked cars, `cheap_fir` for forests, and grass only along the part of the road that is seen.
@@ -82,6 +84,8 @@ Times on four cores: setup about 3 minutes, a place loads in 5 s, a still with 8
 
 `from`: seconds, `{"word": i, "end": true}`, `{"line": n}` or `{"shot": name}`, each with `"plus"`. All times inside a shot count from its start. A value that changes is `[[t, value], ...]`, eased.
 
+**Where things are.** `s` counts from a road's first point and is not y: `W.s_at(road, x, y)` finds it, and `W.roads[name].at(s, lane)` gives point and direction. A curved road swings past its points, so take the place of words, signs and gates from `at`. Camera heights and road words count from the ground; `place`, `box`, `board`, `building`, `lamp`, `light` and standing words need the absolute height, `W.height(x, y)`. `box` stands on the middle of its base, `board` and `word` on the middle of their lower edge. `face` 0 is read by somebody driving towards +y: film it from behind the vehicle, from ahead it is mirrored and `check` does not notice.
+
 **Shot**
 
 | key | meaning |
@@ -93,11 +97,11 @@ Times on four cores: setup about 3 minutes, a place loads in 5 s, a still with 8
 | `lights` | own lamps: `{"pos", "color", "power": keys, "radius", "on": vehicle, "dir", "cos"}` |
 | `lamps`, `lamp_groups` | all street lamps; lamps with a tag (`shop`, `spam`, `hall`) |
 | `words` | words that must be readable at `t`; `min` px height. Only for `check` |
-| `ev`, `rain`, `passes`, `shutter`, `draw`, `mirror_draw`, `sun_extent`, `extent` | exposure in stops; rain 0..1; quality; 0.5 = film; distances in metres |
+| `ev`, `rain`, `passes`, `shutter`, `draw`, `mirror_draw`, `sun_extent`, `extent` | exposure in stops; rain 0..1; quality; 0.5 = film. `draw` (420 m) is where buildings and trees end; land never ends. `near` 1.0 for signs beyond 60 m, not in the cab |
 
 **cast**: `model` `van` (`load`, `doors` 0..1), `mini`, `car`; `road`, `lane` (metres right of the middle), `s` distance along the road, or `pos` and `yaw` to park (a height may be the name of an anchor); `paint`, `paint2`, `lights`, `head_gain`, `brake`, `steer`, `sway`, `lean` (load), `bounce`, `reverse`. Speeds: 6 m/s calm, 17 fast in town. Make `s` smooth: braking needs three or four keys.
 
-**camera**: `on` a vehicle (metres from its middle, +y ahead) or the world. Points are `[x, y, height over the ground]` or `["road", s, lane, height]`. Two keys: even move, good for cuts; three or more: a smooth path; `"ease": "soft"` comes to rest. `ap` aperture in metres (0.012 normal, 0.03 to 0.05 shallow), `focus` metres, `shake` 0.2 to 1.2, `kick` `[[t, strength]]`. Low cameras (0.5 to 1 m) make weight and use the wet street; fov 46 to 60 wide, 36 long.
+**camera**: `on` a vehicle (metres from its middle, +y ahead) or the world. Points are `[x, y, height over the ground]` or `["road", s, lane, height]`. Two keys: even move, good for cuts; three or more: a smooth path; `"ease": "soft"` comes to rest. `ap` aperture in metres (0.012 normal, 0.03 to 0.05 shallow), `focus` metres, `shake` 0.2 to 1.2, `kick` `[[t, strength]]`. Low cameras (0.5 to 1 m) make weight and use the wet street; `fov` is vertical, 46 to 60 wide, 36 long: at fov 44 and 30 m the picture is 24 m high but only 13.6 m wide. A painted word behind a waiting vehicle needs a high camera (5 to 8 m up, 10 to 20 m behind) and `stretch` 2.6 to 3.5.
 
 **route**: `name` of a W.route, `color` (name, rgb or keys of names), `draw` how far it is lit, `tail` where it is already gone, `width`, `power`, `pulse` speed of the arrows in m/s (0 to 2 under a moving vehicle, so that the road rushes past; 5 to 10 when the camera stands), `head` bright front.
 
@@ -105,39 +109,48 @@ Times on four cores: setup about 3 minutes, a place loads in 5 s, a still with 8
 
 **curl**: `{"at": [x,y,0], "dir": [0,1], "max": 74, "zoom": 0.016, "flatten": 0.9, "keys": [[0.1,0],[1.6,0.0125],[3.3,0.0125]]}` lifts everything ahead of `at`; the value is one over the radius. `zoom` shrinks the far part so a whole town fits a portrait picture. `map` keys melt it into calm map colours from `map_from` (radians of bend). Set `draw` to 2600 and `far` to 4000. Lay names on the map as large road words in a group. Streets must be split into short pieces to bend (the kit does it).
 
-**dash**: `{"title": "INBOX", "speed": [[0,.5],[1.4,.9]], "wiper": 0.95}` in a shot whose camera is on the van at `[0,1,1.75]` looking to `[0,11,0.166]`, fov 62: the real street outside, drops and wipers on the glass, interior lit by the lamps that pass, a live map with the shot's routes on the screen.
+**dash** (van or mini): `{"title": "INBOX", "speed": [[0,.5],[1.4,.9]], "wiper": 0.95}` in a shot whose camera is on the van at `[0,1,1.75]` looking to `[0,11,0.166]`, fov 62: the real street outside, drops and wipers on the glass, interior lit by the lamps that pass, a live map with the shot's routes on the screen. More keys: `interior`, `sky` (light from outside, about 9 at night, 3.5 by day), `front` (rgb or keys), `screen`, `drops`, `shake`.
 
 ## Looks
 
 `night-rain`, `night-red`, `blue-hour`, `dawn-hills`, `day-clear`, `dusk`. Any key can be overridden: `sky` (Poly Haven name, fetched by itself), `sky_tint`, `sun`, `sun_az` (degrees right of +y), `sun_el`, `hemi`, `fog`, `fog_col`, `fog_sun`, `haze`, `haze_col`, `wet`, `puddles`, `ripple`, `lamps`, `glow`, `win` (share of lit windows), `rain`, `exposure`, `contrast`, `sat`, `lift`, `gain`, `bloom`, `grain`.
 
 - Shoot against or across the sun: long shadows, glowing grass. With the sun behind the camera the land looks flat, so use it only for a face or a front.
+- By day set `head_gain` 0 on vehicles, or pale patches lie on the road; amber then looks yellow.
 - Keep blacks. If a night picture turns brown, lower `glow` and `fog_col` first, not the lamps.
 - An emitter above about 3 turns white; for a deep red or blue stay near 2 in its main channel and under 0.05 in the others.
 
 ## place.py
 
 ```python
+import numpy as np
 import drive_places as dp
 def build(W):                                   # shots with "place": "own"
     W.height = lambda x, y: ...                  # land; calm near roads; must accept arrays
-    r = W.road("lane", [(0,-60),(0,40),(12,130),(0,340)], 7.0, 2, "asphalt_dry", pavement=0)
+    r = W.road("lane", [(0,-60),(0,40),(12,130),(0,340)], 7.0, 2, "asphalt_dry", pavement=0, gap=[(150,156)])
     W.ground(-300, 300, -80, 700, 6, flat=["lane"])
     W.grass("lane", 0, r.length, .2, 9, 10)
-    W.building(20, 60, 14, 18, 5, "brick", seed=3, sides="ws")
-    W.lamp(8, 40, 180); W.light((0,0,3), (1,.6,.3), 80, 20, "tag")
-    W.board((6,120,2), 3.6, 1.3); W.word("HOME", (6,119.9,2.3), .8, "flat", width=2.8)
-    W.word("SLOW", (0,90,.02), 5, "road", width=6, stretch=2.4)   # long letters: read at a flat angle
-    W.place("house", (30,100,W.height(30,100)), -90)
-    W.route("way", "lane", 0, r.length, 1.7)
-    with W.group("gate"): W.box((0,200,0), (8,.3,3), "steel")
+    p, d = r.at(150)
+    W.word("SLOW", (p[0], p[1], .02), 5, "road", width=5.4, stretch=2.6)   # long letters: read at a flat angle
+    z = float(W.height(6, 120))
+    W.board((6,120,z+2), 3.6, 1.3); W.word("HOME", (6,119.9,z+2.3), .8, "flat", width=2.8)
+    W.place("house", (30,100,float(W.height(30,100))), -90)       # garage towards -x; W.building() for town houses
+    W.lamp(8, 40, 180, z=z); W.light((0,0,3), (1,.6,.3), 80, 20, "tag")
+    W.route("way", "lane", 0, r.length, 1.7)                       # last number: lane
+    W.anchors["arm"] = (-4, 292, z+1)                              # hinge of a part that moves
+    with W.group("arm"): W.box((0,292,z+.92), (8,.1,.18), "steel", bottom=True)
+    # in the shot: "move": {"arm": {"ry": [[1.5,0],[2.8,-82]]}}  (minus lifts an arm that points to +x)
 ```
+
+A valley: `np.clip((-x - 16) / 95, 0, 1) ** 1.1 * 85` for the left wall, the same with +x for the right one, and a third across the end of the road, or half of the picture is empty sky.
+
+`W.place` names: barrier, bench, bin, bush, car, car_low, fir, gantry, house, hydrant, lamp, mini, parcel, post, rail, sack, signal, tree, van. Materials: asphalt, asphalt_dry, pavement, concrete, brick, brickdark, plaster, stone, corrugated, rust, wood, steel, iron, trim, land, earth, signface (tint), signword, glow. By day use `fir` within 80 m and `cheap_fir` behind it, many together.
 
 `W.mat(name, like=..., tint=, rough=, kind=, emit=)` makes materials (kind 0 surface, 3 glowing, 6 picture, 9 worn paint, 10 land, 12 lacquer). `update(stage, shot, t, items, lights)` in place.py may add moving things per pass. Large surfaces need a scan (`tex`), never a plain colour. Everything stands on something.
 
 ## Sound
 
-`sound.beds` and `sound.events` in film.json, times as everywhere; `python tools/drive_sound.py --list` names all. Beds follow `speed` and `keys`. Good levels: engine -30, rain -35, hum -31, birds -35; hits -18 to -22, brakes and letters -23, small things -28. Put the big sounds into pauses: under a word their middle is lowered until the voice is `clear_db` (8) above them, and the report names each case. You cannot hear: say that sound was only measured.
+`sound.beds` and `sound.events` in film.json, times as everywhere; `~/venv/bin/python tools/drive_sound.py --list` names all. Beds follow `speed` and `keys`. Good levels: engine -30, rain -35, hum -31, birds -35; hits -18 to -22, brakes and letters -23, small things -28. Put the big sounds into pauses: under a word their middle is lowered until the voice is `clear_db` (8) above them, and the report names each case. You cannot hear: say that sound was only measured.
 
 ## Checks
 

@@ -705,7 +705,8 @@
    {
     "t": {
      "word": 39,
-     "plus": 0.02
+     "end": true,
+     "plus": -0.02
     },
     "name": "arrive",
     "db": -23

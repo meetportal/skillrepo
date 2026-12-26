@@ -512,7 +512,7 @@ class GL:
                 q = vp @ c4
                 if prog not in ("dep", "dep4") and (q[3] < -m["r"][0] or (abs(q[:2]) > q[3] + m["r"][0] * np.linalg.norm(vp[:2, :3], axis=1)).any()):
                     continue
-            for a, n, *_ in (self._cull(m, vp, curled, (far[0], min(far[1], it.get("far", 1e9))) if far else None) if mm is None else m["chunks"]):
+            for a, n, *_ in (self._cull(m, vp, curled, (far[0], 1e9 if it.get("far") == -1 else min(far[1], it.get("far", 1e9))) if far else None) if mm is None else m["chunks"]):
                 m["vao"][prog].render(vertices=n, first=a)
 
     def particles(self, vp, cam, arr, add=True):

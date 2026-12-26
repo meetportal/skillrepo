@@ -43,6 +43,7 @@ class Stage:
                 assert str(x) in W.mats, f"unknown material {x} in model {m}"
         self.G.materials(W.mats)
         self.G.upload("world", *W.m.data(), cell=20.0)
+        self.G.upload("land", *W.land.data(), cell=60.0)
         self.G.upload("near", *W.near.data(), cell=20.0)
         self.G.upload("routes", *W.lines.data(), cell=20.0)
         for k, m in W.extra.items():
@@ -104,7 +105,7 @@ class Stage:
     def still_items(self, t):
         s = self.shot
         show = s.get("show")
-        out = [{"mesh": "world"}, {"mesh": "near", "far": s.get("draw_near", 110.0)}]
+        out = [{"mesh": "world"}, {"mesh": "land", "far": -1}, {"mesh": "near", "far": s.get("draw_near", 110.0)}]
         for k in self.W.extra:
             if (show is None or k in show) and k not in s.get("hide", []):
                 it = {"mesh": "x:" + k}
@@ -702,6 +703,8 @@ def picture(st, f):
     import drive_cab
     if s.get("dash") and drive_cab.ready():
         hdr = drive_cab.compose(st, t)
+        if st.scale != 1:
+            hdr = cv2.resize(hdr, (st.G.w, st.G.h), interpolation=cv2.INTER_AREA)
     else:
         hdr, _ = st.render(t)
     ex = 2 ** float(dc.key(s.get("ev", 0), t))

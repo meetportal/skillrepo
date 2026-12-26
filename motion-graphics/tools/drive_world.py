@@ -186,6 +186,7 @@ class World:
         self.names = list(self.mats)
         self.m = gl.Mesh()             # still world
         self.lines = gl.Mesh()         # routes of light
+        self.land = gl.Mesh()          # the ground, never cut off by distance
         self.near = gl.Mesh()          # small things, drawn only near the lens
         self.extra = {}                # named meshes that shots may show, hide or move
         self.roads, self.lamps, self.routes, self.anchors, self.axes, self.words = {}, [], {}, {}, {}, {}
@@ -220,7 +221,7 @@ class World:
         k = len(pos)
         e = np.empty((k, 4), "f4")
         e[:, 0], e[:, 1], e[:, 2], e[:, 3] = self.mid(mat) if isinstance(mat, str) else mat, ao, seed, aux
-        (self.lines if isinstance(mat, str) and mat == "route" else self.near if isinstance(mat, str) and mat == "grassblades" else self._into or self.m).add(np.asarray(pos, "f4"), np.asarray(nrm, "f4"), np.asarray(uv, "f4"), e, np.broadcast_to(np.asarray(tint, "f4"), (k, 3)), tri)
+        (self.lines if isinstance(mat, str) and mat == "route" else self.near if isinstance(mat, str) and mat == "grassblades" else self.land if isinstance(mat, str) and self._into is None and self.mats[mat].get("kind") == 10 else self._into or self.m).add(np.asarray(pos, "f4"), np.asarray(nrm, "f4"), np.asarray(uv, "f4"), e, np.broadcast_to(np.asarray(tint, "f4"), (k, 3)), tri)
 
     def quad(self, a, b, c, d, mat, uv=None, **kw):
         """corners anticlockwise seen from the front"""
@@ -282,8 +283,8 @@ class World:
         T = np.r_[np.c_[k, k + n + 1, k + n + 2], np.c_[k, k + n + 2, k + 1]]
         self.put(P, np.tile(gl.norm(d * np.sign(d[2])), (len(P), 1)), uv, mat, T, aux=aux, **kw)
 
-    def road(self, name, pts, width=12.0, lanes=2, mat="asphalt", pavement=3.5, centre="dash", edge=True, smooth=True, draw=True, z=0.0, s0=0.0, s1=None, line="paintline"):
-        """centre: dash, double, yellow or none. pavement 0 leaves the sides to the land."""
+    def road(self, name, pts, width=12.0, lanes=2, mat="asphalt", pavement=3.5, centre="dash", edge=True, smooth=True, draw=True, z=0.0, s0=0.0, s1=None, line="paintline", gap=()):
+        """centre: dash, double, yellow or none. pavement 0 leaves the sides to the land. gap: [(s0, s1)] without dashes."""
         r = Road(pts, self.height if self.height(0, 0) is not None else None, smooth=smooth)
         self.roads[name] = r
         r.width = width
@@ -304,6 +305,8 @@ class World:
                     self.strip(name, s0, s1, x + o - 0.06, x + o + 0.06, "paintyellow" if centre == "yellow" else line, up)
             elif centre != "none":
                 for s in np.arange(s0 + 1, s1 - 4, 9.0):
+                    if any(a - 3.6 < s < b for a, b in gap):       # room for a painted word
+                        continue
                     self.strip(name, s, s + 3.6, x - 0.08, x + 0.08, line, up, step=1.8)
         if pavement:
             for sgn in (-1, 1):
@@ -315,6 +318,11 @@ class World:
                 P = np.stack([p[:-1], p[1:], p[1:] + [0, 0, 0.15], p[:-1] + [0, 0, 0.15]], 1) + [0, 0, z]
                 self.quads(P if sgn < 0 else P[:, [1, 0, 3, 2]], "kerb", np.tile([(0, 0), (4, 0), (4, .15), (0, .15)], (len(P), 1, 1)))
         return r
+
+    def s_at(self, road, x, y):
+        """distance along a road that lies nearest to a point"""
+        r = self.roads[road]
+        return float(r.s[np.argmin((r.p[:, 0] - x) ** 2 + (r.p[:, 1] - y) ** 2)])
 
     def crossing(self, road, s, width=None):
         r = self.roads[road]
@@ -424,7 +432,7 @@ class World:
             self.quad(p - right * a + up * (h / 2 - b) + out * o, p + right * a + up * (h / 2 - b) + out * o, p + right * a + up * (h / 2 + b) + out * o, p - right * a + up * (h / 2 + b) + out * o, m, tint=tint)
         self.box(p - out * depth / 2, (w, depth * 0.98, h), "iron", face)
         rect(w / 2, h / 2, 0.004, mat, border)
-        rect(w / 2 - 0.09, h / 2 - 0.09, 0.008, mat, color)
+        rect(w / 2 - 0.09, h / 2 - 0.09, 0.030, mat, color)      # far enough apart for a lens 100 m away
 
     def gantry(self, y, x=0.0, z=0.0, face=0.0, stretch=1.0):
         self.place("gantry", (x, y, z), face, stretch=(stretch, 1, 1))

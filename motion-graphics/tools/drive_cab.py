@@ -88,7 +88,7 @@ def live_map(st, t, w=1000, h=576):
         G.f_map.use()
         G.f_map.clear(.004, .010, .030)
         pm["uAlpha"].value = (i + .5) / n
-        G.draw("main", vp, [{"mesh": "world"}], far=(p, 420.0))
+        G.draw("main", vp, [{"mesh": "world"}, {"mesh": "land"}], far=(p, 420.0))
         G.draw_routes(vp, G.f_map)
         out += np.frombuffer(G.f_map.read(components=3, dtype="f4"), "f4").reshape(h, w, 3)[::-1] / n
     G.u(pm, uMap=keep[0], uMapFrom=keep[1])
@@ -210,7 +210,7 @@ def compose(st, t):
                 x = (ys[i] - y) / (ys[i] - ys[i + 1])
                 w[i] += c * f * (1 - x)
                 w[i + 1] += c * f * x
-    sky = np.array(st.G.pm["main"]["uSkyAvg"].value) * d.get("sky", 9.0)
+    sky = np.array(st.G.pm["main"]["uSkyAvg"].value) * d.get("sky", 9.0 if L["sun"][0] < .5 and L["win"] > .05 else 3.5)
     scr = nav.mean((0, 1))
     scr = scr * .55 + scr.mean() * .45
     c = P["sky"] * (sky * k).astype("f4") + P["screen"] * (scr * 2.2 * k).astype("f4") + P["gauge"] * np.float32([.75, .85, 1.0]) * k

@@ -18,7 +18,7 @@ def build_city(W):
     W.gantry(74)
     W.mat("gantryblue", kind=3, tint=(.006, .045, .26), emit=(.004, .035, .24), rough=.4)
     W.board((GX, 73.0, 5.7), 10.4, 4.5, color=(1, 1, 1), border=(1, 1, 1), mat="gantryblue")
-    W.quad((GX - 5.05, 72.985, 5.85), (GX + 5.05, 72.985, 5.85), (GX + 5.05, 72.985, 10.05), (GX - 5.05, 72.985, 10.05), "gantryblue")
+    W.quad((GX - 5.05, 72.955, 5.85), (GX + 5.05, 72.955, 5.85), (GX + 5.05, 72.955, 10.05), (GX - 5.05, 72.955, 10.05), "gantryblue")
     W.word("INBOX", (GX - .95, 72.92, 6.6), 2.6, "flat", width=6.9, stretch=1.12, spacing=.03, tint=(1.1, 1.1, 1.1))
     arrow(W, (GX + 3.75, 72.92, 6.6), 2.7)
     # where this road really leads, seen from the first frame
@@ -74,7 +74,7 @@ def build_hills(W):
         W.tube(b + r * 4.5 + [0, 0, z] + [0, .15, 0], b - r * 3.4 + [0, 0, z] + [0, .15, 0], .09, "steel", 8)
     W.board(b + [0, 0, 5.6], 7.6, 3.5, a, color=(1, 1, 1), border=(1, 1, 1), mat="signglow")
     o = np.array([r[1], -r[0], 0])
-    f = b + [0, 0, 5.6] + o * .03
+    f = b + [0, 0, 5.6] + o * .05
     W.quad(f - r * 3.7 + [0, 0, .1], f + r * 3.7 + [0, 0, .1], f + r * 3.7 + [0, 0, 3.4], f - r * 3.7 + [0, 0, 3.4], "bluesign")
     W.word("SEPARATE", f + o * .05 + [0, 0, 1.9], 1.1, "flat", a, width=6.8, stretch=1.1, mat="signglow")
     W.word("DOMAINS", f + o * .05 + [0, 0, .45], 1.1, "flat", a, width=6.2, stretch=1.1, mat="signglow")
