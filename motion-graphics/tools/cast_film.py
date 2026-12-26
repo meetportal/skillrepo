@@ -157,19 +157,19 @@ def _one(f): return f, _L.frame(f)
 
 def _still(f):
     try: return _one(f)
-    except (OSError, RuntimeError) as e: print("frame", f, "not ready:", str(e)[:120]); return f, np.full((cc.H, cc.W, 3), 40, np.uint8)
+    except (OSError, RuntimeError) as e: print("frame", f, "is not traced yet (run draft and add --draft, or all <id> <shot>):", str(e)[:120]); return f, np.full((cc.H, cc.W, 3), 40, np.uint8)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("id"); ap.add_argument("what"); ap.add_argument("args", nargs="*"); ap.add_argument("--draft", action="store_true"); ap.add_argument("--jobs", type=int, default=4); ap.add_argument("--out"); a = ap.parse_args(); F = cc.Film(a.id)
     if a.what == "stills" or a.what == "sheet":
-        fr = [round(F.t(json.loads(x)) * cc.FPS) if not x.startswith("f") else int(x[1:]) for x in a.args] if a.args else [round((s["f0"] + s["f1"]) / 2) for s in F.shots]; d = pathlib.Path(a.out or F.out / "stills"); d.mkdir(exist_ok=True, parents=True); L = Lab(a.id, a.draft) if len(fr) < 3 else None
-        if L: R = [(f, L.frame(f)) for f in fr]
+        fr = [round(F.t(json.loads(x)) * cc.FPS) if not x.startswith("f") else int(x[1:]) for x in a.args] if a.args else [round(s["f0"] + (s["f1"] - s["f0"]) * .7) for s in F.shots]; d = pathlib.Path(a.out or F.out / "stills"); d.mkdir(exist_ok=True, parents=True); L = Lab(a.id, a.draft) if len(fr) < 3 else None
+        if L: _L = L; R = [_still(f) for f in fr]
         else:
             Lab(a.id, a.draft)
             with mp.get_context("spawn").Pool(min(a.jobs, len(fr)), _init, (a.id, a.draft)) as p: R = p.map(_still, fr, 1)
         for f, x in R: cv2.imwrite(str(d / f"{f:05d}.png"), x)
-        k = 480 if len(fr) > 3 else 900; T = [cv2.resize(x, (k, k * 16 // 9), interpolation=cv2.INTER_AREA) for _, x in R]; T += [T[0] * 0] * (-len(T) % 5 if len(T) > 5 else 0); n = 5 if len(T) > 5 else len(T); cv2.imwrite(str(F.out / "sheet.jpg"), np.vstack([np.hstack(T[i:i + n]) for i in range(0, len(T), n)]), [1, 88]); print(F.out / "sheet.jpg", fr)
+        k = 480 if len(fr) > 3 else 900; T = [cv2.resize(x, (k, k * 16 // 9), interpolation=cv2.INTER_AREA) for _, x in R]; T += [T[0] * 0] * (-len(T) % 5 if len(T) > 5 else 0); n = 5 if len(T) > 5 else len(T); out = F.out / f"{a.what}.jpg"; cv2.imwrite(str(out), np.vstack([np.hstack(T[i:i + n]) for i in range(0, len(T), n)]), [1, 88]); print(out, "and full size in", d, fr)
     else:
         Lab(a.id, a.draft); out = a.out or F.out / "raw.mp4"; p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{cc.W}x{cc.H}", "-r", "30", "-i", "-", "-c:v", "libx264", "-preset", "fast", "-crf", "8", "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-vf", "scale=out_color_matrix=bt709:out_range=tv", str(out)], stdin=subprocess.PIPE)
         with mp.get_context("spawn").Pool(a.jobs, _init, (a.id, a.draft)) as pool:

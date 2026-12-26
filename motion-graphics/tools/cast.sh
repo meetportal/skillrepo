@@ -14,9 +14,9 @@ case $step in
     [ -f $A/ara/ara3d-data/package/assets/base.pack ] || (cd $A/ara/ara3d-data && npm pack ara3d-data@1.4.0 >/dev/null 2>&1 && tar xzf ./*.tgz)
     $PY tools/cast_setup.py tex:polar_fleece tex:scuba_suede tex:black_walnut_veneer_02 tex:white_maple_veneer tex:brown_leather tex:dirty_carpet ;;
   new)                                         # new <id>: copy the starter film
-    mkdir -p "reels/$1"; cp -n skills/motion-sports-broadcast/starter/* "reels/$1/"; echo "reels/$1: film.json, place.py, play.py" ;;
+    mkdir -p "reels/$1"; for f in skills/motion-sports-broadcast/starter/*; do [ -e "reels/$1/$(basename "$f")" ] || cp "$f" "reels/$1/"; done; echo "reels/$1: film.json, place.py, play.py" ;;
   check)  $PY tools/cast_check.py "$@" ;;
-  look)   $PY tools/cast_render.py "$1" look "${@:2}" --scale 0.35 --spp 10 2>&1 | grep -E '^(look|Trace|[A-Za-z]*Error)' ;;
+  look)   $PY tools/cast_render.py "$1" look "${@:2}" --scale 0.35 --spp 10 > /tmp/cast_look.log 2>&1 || { tail -15 /tmp/cast_look.log; exit 1; }; grep '^look' /tmp/cast_look.log ;;
   draft)  $PY tools/cast_render.py "$1" all "${@:2}" --draft ;;
   sheet)  $PY tools/cast_film.py "$1" sheet "${@:2}" ;;
   plates|frames|all) $PY tools/cast_render.py "$1" "$step" "${@:2}" ;;

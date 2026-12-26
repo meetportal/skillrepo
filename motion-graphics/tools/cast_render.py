@@ -142,7 +142,9 @@ class Truck:
         for o in gone: o.hide_render = True
         self.shoot(p, spp)
         for o in gone: o.hide_render = False
-        print(f"look {t:.2f} {s['name']} {time.time() - q:.1f} s", flush=True); return p
+        import cv2
+        import cast_dev
+        im = cast_dev.show(cast_dev.read(p)); cv2.imwrite(str(p.with_suffix(".png")), im); print(f"look {t:.2f} {s['name']} {time.time() - q:.1f} s  {p.with_suffix('.png')}", flush=True); return p
 
 
 if __name__ == "__main__":

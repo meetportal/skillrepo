@@ -1,4 +1,4 @@
-"""Judge a film's plan before anything is traced: cast_check.py <id>. Rules of motion-build plus what went wrong in the first broadcast films."""
+"""Judge a film's plan before anything is traced: cast_check.py <id> [--part] (part: skip the rules for a whole film). Rules of motion-build plus what went wrong in the first broadcast films."""
 import json
 import math
 import re
@@ -10,7 +10,7 @@ import cast_core as cc
 import cast_gfx as gfx
 
 
-def main(rid):
+def main(rid, part=False):
     F = cc.Film(rid); bad, note = [], []; S = F.shots
     if not 24 <= F.duration < 30: bad.append(f"length {F.duration} s, wanted 24 to 29")
     if F.words and F.vo_at + F.words[-1]["end"] > F.duration - .3: bad.append("the voice runs into the end")
@@ -42,6 +42,21 @@ def main(rid):
                 if g.get("size", 200) * min(1, 850 / w) < 150: bad.append(f"slab {l}: {g.get('size', 200) * min(1, 850 / w):.0f} px high, use two lines")
             if g.get("y", 1290) > 1300 or g.get("y", 1290) - len(L) * g.get("size", 200) * 1.48 < 262: bad.append(f"slab {L} leaves y 270 to 1300")
         if "until" in g and g["kind"] in ("slab", "tag") and F.t(g["until"]) - F.t(g["at"]) < .7: note.append(f"{L}: on screen only {F.t(g['until']) - F.t(g['at']):.2f} s")
+    src_ = (F.dir / "place.py").read_text() if (F.dir / "place.py").exists() else ""
+    for q in {q for s in S for q in F.states_of(s)}:
+        if src_ and f'"{q}": {{' not in src_: bad.append(f"light state {q} is not written in place.py")
+    for q in set(re.findall(r'"(?:band|ring|big)": "(\w+)"', src_)):
+        if f'"{q}":' not in src_: bad.append(f"screen picture {q} is missing in place.py")
+    if F.play and hasattr(F.play, "sounds"):
+        try: F.play.sounds(F)
+        except Exception as e: bad.append(f"play.py sounds() fails: {type(e).__name__} {e} (it names shots and words of the starter)")
+    if F.play and hasattr(F.play, "live"):                 # a slab must not lie on the thing everybody looks at
+        for g in F.d.get("graphics", []):
+            if g["kind"] != "slab": continue
+            t = F.t(g["at"]) + .3; s = F.shot_at(t); o = [q for q in (F.play.live(F, s, t) if s.get("live", True) else []) if "ball" in q]
+            if o:
+                q = F.cam(s, t).px(o[0]["at"])[0]; L = g["text"] if isinstance(g["text"], list) else [g["text"]]
+                if g.get("y", 1290) - len(L) * g.get("size", 200) * 1.5 < q[1] < g.get("y", 1290) and 0 < q[0] < 1080: note.append(f"{s['name']}: the slab {L} lies on the ball at {t:.1f} s")
     texts += [r["text"] for s in S for r in s.get("reads", [])]; src = (F.dir / "place.py").read_text() if (F.dir / "place.py").exists() else ""
     for t in texts + re.findall(r'(?:band|ring|write)\("([^"]+)"', src):
         if re.search(r"\d", t): bad.append(f"digit on screen: {t}")
@@ -49,6 +64,7 @@ def main(rid):
     jumps = [l["t"] for l in L if l["t"] > 0] + [s["t0"] for s, p in zip(S[1:], S) if s.get("light") != p.get("light")]
     for t in jumps:
         if sum(t <= q < t + 1 for q in jumps) > 2: note.append(f"more than two light changes in the second after {t:.1f}: check with flashes.py")
+    if part: bad = [b for b in bad if not re.match(r"length|only \d+ (shots|different)|no camera|.*quarter of the film", b)]
     print(f"{rid}: {F.duration} s, {len(S)} shots, {len(kinds)} framings")
     for s in S: print(f"  {s['t0']:6.2f} {s['t1'] - s['t0']:5.2f} s  {s['name']:10s} {s['mode']:7s} {'+'.join(F.states_of(s)):16s} {s.get('what', '')}  | {' '.join(w['text'] for w in F.words if s['t0'] <= w['start'] + F.vo_at < s['t1'])}")
     for b in bad: print("PROBLEM ", b)
@@ -56,4 +72,4 @@ def main(rid):
     print("no problems" if not bad else f"{len(bad)} problems"); return len(bad)
 
 
-if __name__ == "__main__": sys.exit(1 if main(sys.argv[1]) else 0)
+if __name__ == "__main__": sys.exit(1 if main(sys.argv[1], "--part" in sys.argv) else 0)

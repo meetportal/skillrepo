@@ -61,9 +61,9 @@ A film is three files in `reels/<id>/`: `film.json` (shots, cameras, light, grap
 ```bash
 tools/cast.sh setup                                # once per machine, about 3 minutes
 tools/cast.sh new 220-english-my-final             # copies the starter: a complete 28 s film
-tools/cast.sh check 220-english-my-final           # until "no problems"
-tools/cast.sh look 220-english-my-final 2.0        # a rough frame of the set in seconds (no balls, no graphics)
-tools/cast.sh draft 220-english-my-final           # small plates and layers of the whole film
+tools/cast.sh check 220-english-my-final           # until "no problems"; --part for a test of a few shots
+tools/cast.sh look 220-english-my-final 2.0        # a rough frame of the set, prints a PNG (no balls, no graphics)
+tools/cast.sh draft 220-english-my-final           # small plates and layers; also "draft <id> <shot> ..."
 tools/cast.sh sheet 220-english-my-final --draft   # one picture of every shot; stills <id> 4.1 '{"word": 26}' --draft
 tools/cast.sh animatic 220-english-my-final        # draft film with sound
 tools/cast.sh all 220-english-my-final             # final plates, probes, layers, dolly; also "all <id> <shot>"
@@ -71,7 +71,7 @@ tools/cast.sh film 220-english-my-final            # develop: out/cast/<id>/raw.
 tools/cast.sh finish 220-english-my-final my-name  # sound, two copies, loudness, qa, flashes, contact sheets
 ```
 
-Voice first: `studio/public/vo/<id>/vo.wav` and `words.json` (`motion-voice`, or a cut from old tracks with `voice.json` and `cast_voice.py`). `film.json` may borrow a voice with `"voice": "<other id>"`. Every step skips what exists; when a camera changes, its old plates are thrown away by themselves, **when light, set or people change delete `out/cast/<id>/light/<shot>` yourself**. In a remote session run long steps detached and wait in the same turn.
+Voice first: `studio/public/vo/<id>/vo.wav` and `words.json` (`motion-voice`, or a cut from old tracks with `voice.json` and `cast_voice.py`). `film.json` may borrow a voice with `"voice": "<other id>"`. Every step skips what exists; when a camera changes, its old plates are thrown away by themselves, **when light, set or people change delete `out/cast/<id>/light/<shot>` (and `draft/<shot>`) yourself**. In a remote session run long steps detached and wait in the same turn.
 
 Times on four cores (half a million samples a second): building the hall 15 s; `look` 25 s; draft of a whole film 12 to 15 minutes; a final plate 80 to 120 s, a probe 12 s, a crowd layer 7 s a frame, a dolly frame 13 s; the whole final film about 90 minutes; developing it about 15 minutes; `finish` about 5.
 
@@ -83,7 +83,7 @@ Times on four cores (half a million samples a second): building the hall 15 s; `
  "grade": {"all": {"contrast": 1.04, "ev": 0.2}, "grain": 0.011},
  "shots": [{"name": "hook", "from": 0, "what": "ball, tip, QUIET", "hide": ["player"], "probes": [[0, -0.72, 0.0286]],
             "cam": {"at": [0, -1.07, 0.066], "to": [0, -0.72, 0.085], "mm": 54, "f": 22, "focus": [0, -0.745, 0.03]},
-            "reads": [{"text": "QUIET", "at": [0, 6.35, 1.98], "h": 0.76, "w": 2.0}]}],
+            "reads": [{"text": "QUIET", "at": [0, 6.35, 2.12], "h": 0.76, "w": 2.0}]}],
  "graphics": [{"kind": "slab", "text": "SPAM", "tone": "bad", "size": 300, "y": 1290, "align": "centre", "at": {"word": 26}, "until": {"line": 6}}]}
 ```
 
@@ -104,11 +104,26 @@ A moment is seconds, or `{"word": i}`, `{"line": n}`, `{"shot": "name"}`, each w
 | `reads` | words that live in the world, so that `check` can measure them |
 | `spp`, `scale` | samples of the plate (40), size of dolly frames (0.5) |
 
+All other keys belong to your own `play.py` and `place.py`. In the starter: `side` bad or good, `face` compass angle of the envelope in radians (0 = +x, pi/2 = +y; the sender is on its back), `rest` moment a twisted ball stops, `spin`, `hit` moment of the stroke, `cue_in`, `amp`, `speed`, `swap` moment the ball changes, `show`, `cue: false`, `live: false` (no balls at all), `crowd` hush, shock or joy with `mood_at` and `smooth`, `paper` start of the falling paper, `winner` place of the winner, `slack`.
+
+`stills` writes `stills.jpg` and full size frames in `out/cast/<id>/stills/`; `sheet` shows every shot at 70 percent of its length. The `y` of a slab is its lower edge, two lines grow upwards.
+
 Graphics: `chip slab tag meter line ring wipe`, described at the top of `tools/cast_gfx.py`. `line` and `ring` lie on the cloth in metres; `tag` hangs on a live thing (`"on": "ball1"`).
+
+## Map of the arena
+
+Metres, z up. Cloth z 0, hall floor -0.80. The player stands at -y and looks to +y. Ball spot (0, -0.72); cloth x ±0.635, y ±1.27; bad pocket (-0.665, 1.30), good pocket (0.665, 1.30).
+
+- Boards round the ring: x ±2.75, far side y 3.35, z -0.72 to -0.10.
+- LED band: far wall y 6.35, side walls x ±5.75, z 1.65 to 2.60, middle 2.12. `band()` repeats its word every 2.45 m, one copy at x 0; `gap=4.9` leaves one word in most lenses. `reads` must name the copy you aim at.
+- Big screen: a cube 2.7 m wide, 2.1 high, front y 0.75, back 3.45, middle z 3.35.
+- Two light boxes: x ±0.98, y -1.55 to 1.35, z 2.2. They and the cube fill the top of high or wide pictures.
+- Far crowd from y 4.1, upper tier above the band, near stand from y -7.6, sides from x ±3.5.
+- Groups: `fans fans_far fans_pit fans_low`; the starter adds `player winner party`. Hide `winner` wherever he has not won yet.
 
 ## Light
 
-States are written in `place.py`: `{"calm": {"lamps": {"key": 1, "crowd": [0.5, 0.35, 0.35]}, "screens": {"band": "quiet", "big": "b_live"}}}`. A lamp takes a level or a colour. Names in the arena: `key rim crowd crowdl beam flood bad good plain`, screens `ring band big`.
+States are written in `place.py`: `{"calm": {"lamps": {"key": 1, "crowd": [0.5, 0.35, 0.35]}, "screens": {"band": "quiet", "big": "b_live"}}}`. A lamp takes a level or a colour. Names in the arena: `key rim crowd crowdl beam flood bad good plain`, screens `ring band big`. A lamp that a state does not name stays at 1, `"*"` sets all the others; a screen without a picture is black.
 
 - Key warm and from above, crowd cool and three stops darker. Lit evenly, the crowd looks like a game.
 - Red verdict: key down to a third, rims and crowd red. Green verdict: key up, beams up.
@@ -133,11 +148,15 @@ def build(F):
     return S
 ```
 
+Give all three screens a picture (copy `band`, `ring`, `big` from the starter). The key hangs overhead, so an upright object needs its own lamp: `S.lamp("spot", at, to, (0.3, 0.3), 10, (1, 0.9, 0.78), 1.0)`; the part of a lamp's name before a dot is its name in the light states. `play.py`, `animate` and `textures` may be missing.
+
+Shapes: `S.box(name, size, centre, mat, bevel)`, `S.quad(name, four corners, mat)`, `S.lathe(name, [(radius, height), ...], mat)` around z, `S.shape(name, [outline, hole, ...], z0, z1, mat, bevel)`, `S.ball(name, r, mat, at)`, `S.model(name, at, rot, scale)`; materials `S.mat(name, colour, rough, metal)`, `S.surface(...)`, `S.printed(name, picture, rough)`, `S.emit(name, colour, level)`, `S.screen(name)`. Everything is in `S.obj[name]`: `S.obj["dart"].location = (x, y, z)` in `animate` moves it.
+
 Things that move and are not balls or cues become a group (`S.groups["kites"] = [...]`), move in `animate(S, F, s, t)` and are named in `layers`. Rain, dust, paper and strings are drawn in `effects` (see `confetti` in the starter): `cam.px([x, y, z])` tells where and how far. Large surfaces take `S.surface(<Poly Haven name>)`, fetched with `tools/cast_setup.py tex:<name>`.
 
 ## Sound
 
-`play.py: sounds(F)` returns events from the same clock as the picture; kinds are listed at the top of `cast_sound.py`. The room is the instrument: hush before the stroke, one dry click, the drop, then everybody. Nothing plays under a verdict word but the blow itself. Crowd voices are synthetic: keep them short, or behind claps. You cannot hear: read the report and say that sound was only measured.
+`play.py: sounds(F)` returns events from the same clock as the picture; kinds are listed at the top of `cast_sound.py`. The starter's `sounds` names its shots and word numbers: new shots or another voice mean rewriting it; the smallest version is `return [dict(t=0, kind="room", secs=F.duration)]`. The room is the instrument: hush before the stroke, one dry click, the drop, then everybody. Nothing plays under a verdict word but the blow itself. Crowd voices are synthetic: keep them short, or behind claps. You cannot hear: read the report and say that sound was only measured.
 
 ## Checks
 
