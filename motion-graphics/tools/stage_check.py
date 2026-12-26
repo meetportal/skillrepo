@@ -79,7 +79,7 @@ def main():
                     x0, x1, y0, y1 = p[:, 0].min(), p[:, 0].max(), p[:, 1].min(), p[:, 1].max()
                     seen = x1 > 0 and x0 < 1080 and y1 > 0 and y0 < 1920
                     ok = x0 >= SAFE[0] and x1 <= SAFE[1] and y0 >= SAFE[2] and y1 <= SAFE[3]
-                        if x1 > 40 and x0 < 1040 and y1 > 60 and y0 < 1860:
+                    if x1 > 40 and x0 < 1040 and y1 > 60 and y0 < 1860:
                         r = dict(s=s["name"], h=h, x0=x0, x1=x1, y0=y0, y1=y1, ok=ok, secs=t1 - t0, crop=x0 < 0 or x1 > 1080)
                         if best is None or r["s"] != best[-1]["s"]:
                             best = (best or []) + [r]

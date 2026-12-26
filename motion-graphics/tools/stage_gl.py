@@ -224,37 +224,13 @@ class Renderer:
         self.w, self.h, self.sr = width, height, shadow
         P = lambda v, f: c.program(vertex_shader=v, fragment_shader=f)
         self.pa, self.pf = P(VQ, FS_ACC), P(VQ, FS_FOG)
-        self.progs = {}                                  # one program per surface type and use: the processor pays for every branch
-
-        def prog(ty, mode):
-            if (ty, mode) not in self.progs:
-                h = f"#version 430\n#define TY {ty}\n#define MODE {max(mode, 0)}\n"
-                self.progs[ty, mode] = P(h + VS, h + (FS if mode >= 0 else FS_DEPTH))
-            return self.progs[ty, mode]
         self.pack = pack
         self.n = pack["count"]
         self.objs = c.texture((ROWS, self.n), 4, dtype="f4")
         self.objs.filter = (moderngl.NEAREST, moderngl.NEAREST)
-        self.vaos = []
-
-        def bind(p, vb, ob):
-            f, names = [], []
-            for name, k in (("in_pos", 3), ("in_nrm", 3), ("in_uv", 2)):
-                if name in p:
-                    f.append(f"{k}f")
-                    names.append(name)
-                else:
-                    f.append(f"{k * 4}x")
-            return [(vb, " ".join(f), *names), (ob, "1f/i", "in_obj")]
-        for m in pack["draws"]:
-            vb = c.buffer(np.hstack([m["pos"], m["nrm"], m["uv"]]).astype("f4").tobytes())
-            ib = c.buffer(m["idx"].astype("i4").tobytes())
-            ob = c.buffer(np.asarray(m["objs"], "f4").tobytes())
-            os_ = c.buffer(np.asarray(m["objs"], "f4").tobytes())
-            ce = (m["pos"].min(0) + m["pos"].max(0)) / 2
-            ty = int(m["type"])
-            mk = lambda mode, o: c.vertex_array(prog(ty, mode), bind(prog(ty, mode), vb, o), ib)
-            self.vaos.append({0: mk(0, ob), 1: mk(1, ob), 2: mk(2, ob), "pre": mk(-1, ob), "sh": mk(-1, os_), "ids": np.asarray(m["objs"], int), "shadow": m.get("shadow", True), "ob": ob, "os": os_, "c": ce, "r": float(np.linalg.norm(m["pos"] - ce, axis=1).max()), "nm": 0, "ns": 0})
+        self.vaos, self.progs = [], {}
+        if all("type" in m for m in pack["draws"]):
+            self._shapes(None)
         q = c.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], "f4").tobytes())
         self.qa, self.qf = c.vertex_array(self.pa, [(q, "2f", "p")]), c.vertex_array(self.pf, [(q, "2f", "p")])
 
@@ -290,6 +266,37 @@ class Renderer:
         self.env.filter = (moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR)
         self.env.repeat_y = False
         self._env_lookup()
+
+    def _shapes(self, O):
+        """buffers and programs; the surface type comes from the shape ("type") or from the first object that uses it"""
+        c = self.c
+        P = lambda v, f: c.program(vertex_shader=v, fragment_shader=f)
+        self.progs = {}                                  # one program per surface type and use: the processor pays for every branch
+
+        def prog(ty, mode):
+            if (ty, mode) not in self.progs:
+                h = f"#version 430\n#define TY {ty}\n#define MODE {max(mode, 0)}\n"
+                self.progs[ty, mode] = P(h + VS, h + (FS if mode >= 0 else FS_DEPTH))
+            return self.progs[ty, mode]
+
+        def bind(p, vb, ob):
+            f, names = [], []
+            for name, k in (("in_pos", 3), ("in_nrm", 3), ("in_uv", 2)):
+                if name in p:
+                    f.append(f"{k}f")
+                    names.append(name)
+                else:
+                    f.append(f"{k * 4}x")
+            return [(vb, " ".join(f), *names), (ob, "1f/i", "in_obj")]
+        for m in self.pack["draws"]:
+            vb = c.buffer(np.hstack([m["pos"], m["nrm"], m["uv"]]).astype("f4").tobytes())
+            ib = c.buffer(m["idx"].astype("i4").tobytes())
+            ob = c.buffer(np.asarray(m["objs"], "f4").tobytes())
+            os_ = c.buffer(np.asarray(m["objs"], "f4").tobytes())
+            ce = (m["pos"].min(0) + m["pos"].max(0)) / 2
+            ty = int(m["type"]) if "type" in m else int(O[m["objs"][0], 4, 3] + 0.5)
+            mk = lambda mode, o: c.vertex_array(prog(ty, mode), bind(prog(ty, mode), vb, o), ib)
+            self.vaos.append({0: mk(0, ob), 1: mk(1, ob), 2: mk(2, ob), "pre": mk(-1, ob), "sh": mk(-1, os_), "ids": np.asarray(m["objs"], int), "shadow": m.get("shadow", True), "ob": ob, "os": os_, "c": ce, "r": float(np.linalg.norm(m["pos"] - ce, axis=1).max()), "nm": 0, "ns": 0})
 
     FACES = [((1, 0, 0), (0, 0, 1)), ((-1, 0, 0), (0, 0, 1)), ((0, 1, 0), (0, 0, 1)), ((0, -1, 0), (0, 0, 1)), ((0, 0, 1), (0, 1, 0)), ((0, 0, -1), (0, 1, 0))]
 
@@ -361,6 +368,8 @@ class Renderer:
     def frame(self, f, passes=24):
         """f: the picture as numbers. objects(u) -> (n, 8, 4) at shutter position u in 0..1; camera(u) -> dict; lights: list; room, haze, clock, probe, box"""
         c, G = self.c, moderngl
+        if not self.vaos:
+            self._shapes(f["objects"](0.5))
         cam0 = f["camera"](0.5)
         lights = [l for l in f["lights"] if max(l["color"]) > 1e-4]
         K = len(lights)

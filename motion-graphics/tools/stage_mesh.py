@@ -271,7 +271,7 @@ def _advance(font, text, size):
 
 def letter(font, ch, size, depth, bevel=0.03):
     """one letter, standing in xz and facing -y, left bottom at the origin; returns (face, sides). size is the height of a capital"""
-    key = hashlib.md5(f"{font}|{ch}|{depth / size:.4f}|{bevel / size:.4f}|3".encode()).hexdigest()[:16]
+    key = hashlib.md5(f"{font}|{ch}|{depth / size:.4f}|{bevel / size:.4f}|5".encode()).hexdigest()[:16]
     f = LIB / "letters" / f"{key}.npz"
     if not f.exists():
         import bpy
@@ -297,6 +297,10 @@ def letter(font, ch, size, depth, bevel=0.03):
         hh = np.array([q.co[1] for q in o.evaluated_get(dg).to_mesh().vertices])
         k = 1 / (hh.max() - hh.min())
         v[:, :2] = v[:, :2] * k
+        flat = np.array([x for x in p.getbbox(ch)], float) * em / 1000       # the bevel grows spikes on sharp corners: keep them in the letter
+        base = p.getbbox("H")[3] * em / 1000
+        v[:, 0] = np.clip(v[:, 0], flat[0] - 0.012, flat[2] + 0.012)
+        v[:, 1] = np.clip(v[:, 1], base - flat[3] - 0.012, base - flat[1] + 0.012)
         bpy.data.objects.remove(o)
         v = np.stack([v[:, 0], -v[:, 2], v[:, 1]], -1)
         f.parent.mkdir(parents=True, exist_ok=True)

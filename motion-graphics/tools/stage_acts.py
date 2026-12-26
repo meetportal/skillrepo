@@ -167,7 +167,7 @@ class Audience(Act):
         super().build(K)
         r, n = self.s.get("rows", 3), self.s.get("seats", 9)
         rng = np.random.default_rng(self.s.get("seed", 2))
-        self.p = np.array([[(k - (n - 1) / 2) * 0.98 + (j % 2) * 0.49 + rng.uniform(-0.06, 0.06), self.s.get("front", -5.6) - j * 1.05, -0.62 + 0.20 * j] for j in range(r) for k in range(n)])
+        self.p = np.array([[(k - (n - 1) / 2) * 0.98 + (j % 2) * 0.49 + rng.uniform(-0.06, 0.06), self.s.get("front", -5.6) - j * 1.05, self.s.get("z", -0.62) + 0.20 * j] for j in range(r) for k in range(n)])
         self.k = rng.uniform(0, 1, len(self.p))
         t = self.s.get("tints", [[0.78, 0.66, 0.46], [0.80, 0.74, 0.62], [0.72, 0.42, 0.20], [0.30, 0.50, 0.48], [0.76, 0.55, 0.42]])
         self.c = Cast(K, len(self.p), 0.86, tint=[t[int(x * 997) % len(t)] for x in self.k], key="aud")
@@ -274,7 +274,7 @@ class Host(Act):
             it = [(K.add(sm.box(2.66, 0.07, 1.34, 0.03), K.mat(pl), key="hp" + pl), T(0, -self.HI, 0))]
             H = 1.02 if len(row) == 1 else 0.50
             lets = []
-            for j, tx in enumerate(row):
+            for j, tx in enumerate(row if q["text"] else []):      # "" is a sign with bulbs only, for shots that would cut a word
                 L, w = K.text(tx, H, K.mat(ink, rough=0.4, glow=(1, 1, 1)), K.mat("gold"), 0.10, 0.018, s.get("font", "lilita"), 0.05, 2.30)
                 hh = L[0]["h"]
                 z = -hh / 2 if len(row) == 1 else (0.045 if j == 0 else -0.045 - hh)
@@ -283,7 +283,7 @@ class Host(Act):
                     it += [(l["face"], M), (l["side"], M)]
                     lets.append(l["face"])
             b = [(x, -self.HI - 0.05, z) for x in np.linspace(-1.27, 1.27, 13) for z in (-0.61, 0.61)] + [(x, -self.HI - 0.05, z) for x in (-1.27, 1.27) for z in np.linspace(-0.4, 0.4, 4)]
-            self.hat.append(dict(items=it, faces=np.array(lets), glow=np.array(glow), bulbs=Bulbs(K, b, 0.036, WARM if q.get("tone") != "good" else (0.75, 1.0, 0.3), 8), at=self.f.t(q["at"])))
+            self.hat.append(dict(items=it, faces=np.array(lets, int), glow=np.array(glow), bulbs=Bulbs(K, b, 0.036, WARM if q.get("tone") != "good" else (0.75, 1.0, 0.3), 8), at=self.f.t(q["at"])))
         cap = sm.mesh([(0, -self.HI * 1.0, y) for y in (0,)] * 3, [(0, 1, 2)], [(1, 0, 0)] * 3)
         a = np.radians([90, 210, 330])
         rr = self.HI * 2
@@ -292,11 +292,12 @@ class Host(Act):
         self.keys = {k: sorted([{**q, "t": self.f.t(q["at"])} for q in s.get(k, d)], key=lambda q: q["t"]) for k, d in (("look", [{"at": 0, "to": "camera"}]), ("lids", [{"at": 0, "open": 0.8}]), ("lean", [{"at": 0, "deg": 0}]))}
 
     def plan(self):
-        for q in self.hat[1:]:
-            self.event(q["at"], "sign", shake=0.35)
+        for q, d in zip(self.hat[1:], self.signs[1:]):
+            if d["text"]:
+                self.event(q["at"], "sign", shake=0.35)
         for k, q in enumerate(self.signs):
             a, b = self.hat[k]["at"] + (0.15 if k else 0), self.hat[k + 1]["at"] - 0.15 if k + 1 < len(self.hat) else self.f.duration
-            if q.get("tone") == "name" or k:
+            if q["text"]:
                 p = np.array(self.s.get("pos", [0, 0.6, 0]), float) + [0, -0.5, self.HZ]
                 self.word(" ".join(q["text"]) if isinstance(q["text"], list) else q["text"], [p + [x, 0, z] for x in (-1.15, 1.15) for z in (-0.5, 0.5)], a, min(b, a + 1.3))
         for k in self.keys["lids"][1:]:
@@ -318,7 +319,7 @@ class Host(Act):
         g = self.key("lean", "deg", t, 0, 0.45)
         n = self.key("lean", "nod", t, 0, 0.45)
         y = self.key("lean", "turn", t, 0, 0.5)
-        return T(*self.s.get("pos", [0, 0.6, 0])) @ R(0, 0, self.s.get("yaw", 0) + y) @ R(n + 0.5 * math.sin(t * 1.7), g + 0.6 * math.sin(t * 1.3), 0) @ S(1 - 0.004 * talk, 1, 1 + 0.008 * talk)
+        return T(*self.s.get("pos", [0, 0.6, 0])) @ T(0, 0, self.key("lean", "up", t, 0, 0.5)) @ R(0, 0, self.s.get("yaw", 0) + y) @ R(n + 0.5 * math.sin(t * 1.7), g + 0.6 * math.sin(t * 1.3), 0) @ S(1 - 0.004 * talk, 1, 1 + 0.008 * talk)
 
     def where(self, t, part=None):
         p = {"eye": self.EYE + [0, -0.8, 0], "sign": [0, -0.4, self.HZ if hasattr(self, "HZ") else 4.5], "mouth": [0, -0.7, 0.9], None: [0, 0, 0]}[part]
@@ -412,10 +413,10 @@ class Letters(Act):
         rows = s["text"] if isinstance(s["text"], list) else [s["text"]]
         sizes = s["size"] if isinstance(s["size"], list) else [s["size"]] * len(rows)
         self.L, z = [], 0.0
-        lead = s.get("lead", 0.14)
+        lead = s.get("lead", 0.26)
         self.rowbox = []
         for tx, h in reversed(list(zip(rows, sizes))):
-            L, w = K.text(tx, h, K.mat(st["face"][0], rough=0.42, coat=0.3, glow=(1, 1, 1)), K.mat(st["side"]), s.get("depth", 0.3) * h, None, s.get("font", "lilita"), s.get("gap", 0.05), s.get("width"))
+            L, w = K.text(tx, h, K.mat(st["face"][0], rough=0.42, coat=0.3, glow=(1, 1, 1)), K.mat(st["side"]), s.get("depth", 0.3) * h, s.get("bevel", 0.045) * h, s.get("font", "lilita"), s.get("gap", 0.05), s.get("width"))
             hh = L[0]["h"]
             for l in L:
                 self.L.append({**l, "z": z, "row": tx})
@@ -437,6 +438,7 @@ class Letters(Act):
         self.glow_rgb = np.array(st["face"][1])
         self.t0 = self.time("at", 0.0)
         self.step = s.get("step", 0.05)
+        self.since = self.time("since", 0.0)
         o = s.get("out")
         self.t1 = self.f.t(o["at"]) if o else 1e9
         self.how1 = o.get("how", "sink") if o else None
@@ -465,7 +467,7 @@ class Letters(Act):
 
     def pose(self, t):
         way, K = self.s.get("way", "set"), self.K
-        if t < self.t0 - 1.5 or t > self.t1 + 2.5:
+        if t < self.t0 - 1.5 or t > self.t1 + 2.5 or t < self.since:
             return
         F = self.frame_m(t)
         for i, m in self.rail:
@@ -630,7 +632,9 @@ class Flood(Act):
                 d = p[i] * [1, 1, 0]
                 d /= np.linalg.norm(d) + 1e-6
                 near = math.exp(-max(abs(p[i][0]) - self.half[0], abs(p[i][1]) - self.half[1], 0) * 1.2)
-                v = d * [1, 0.45 if d[1] < 0 else 1, 1] * r.uniform(3.5, 7.0) * near + np.array([0, 0, r.uniform(1.5, 4.0 if d[1] < -0.5 else 7.0) * near])
+                v = d * [1, 0.15 if d[1] < 0 else 1, 1] * r.uniform(3.5, 7.0) * near + np.array([0, 0, r.uniform(1.5, 4.0 if d[1] < -0.5 else 7.0) * near])
+                if p[i][1] < -self.half[1]:                              # in front of the word: off to the sides, so that it can be read
+                    v = np.array([(1 if p[i][0] > 0 else -1) * r.uniform(3.0, 6.5), -0.4, r.uniform(0.4, 2.0)]) * (0.5 + 0.5 * near)
                 M = m[i, :3, :3]
                 sy = math.sqrt(M[0, 0] ** 2 + M[1, 0] ** 2)
                 e = np.degrees([math.atan2(M[2, 1], M[2, 2]), math.atan2(-M[2, 0], sy), math.atan2(M[1, 0], M[0, 0])])
@@ -696,6 +700,7 @@ class Press(Act):
         self.t0 = self.time("at")
         self.t1 = self.time("lift", 1e9)
         self.rest = s.get("rest", 0.13)
+        self.end = self.time("until", self.f.duration)
 
     def plan(self):
         self.event(self.t0, "slam", 1.0, shake=self.s.get("shake", 2.2))
@@ -703,11 +708,11 @@ class Press(Act):
             self.event(self.t1, "lift")
         w, z, h, b = self.wb
         p = np.array(self.s.get("pos", [0, 0, 0]), float)
-        self.word(self.s["text"], [p + [x, -b / 2, q + self.rest] for x in (-w / 2, w / 2) for q in (z, z + h)], self.t0, min(self.t1, self.f.duration))
+        self.word(self.s["text"], [p + [x, -b / 2, q + self.rest] for x in (-w / 2, w / 2) for q in (z, z + h)], self.t0, min(self.t1, self.end))
 
     def pose(self, t):
         h = self.s.get("height", 6.5)
-        if t < self.t0 - 1.0:
+        if t < self.t0 - 1.0 or t > self.end:
             return
         z = drop(t, self.t0, h, 42, 0.05) + self.rest
         if t > self.t1:
@@ -737,10 +742,10 @@ class Trap(Act):
         self.door = [K.add(sm.move(sm.box(a / 2 - 0.012, b - 0.02, 0.06, 0.012), T(-sx * a / 4, 0, -0.03)), fl) for sx in (-1, 1)]
         for x, y, w, d in ((0, -b / 2 - 0.05, a + 0.2, 0.1), (0, b / 2 + 0.05, a + 0.2, 0.1), (-a / 2 - 0.05, 0, 0.1, b), (a / 2 + 0.05, 0, 0.1, b)):
             K.fix(sm.box(w, d, 0.03, 0.01), K.mat("brass"), T(p[0] + x, p[1] + y, 0.012))
-        wall = K.mat((0.10, 0.02, 0.015), rough=0.55, tex="plastered_wall", scale=1.6, bump=0.6)
+        wall = K.mat((0.42, 0.07, 0.045), rough=0.55, tex="plastered_wall", scale=1.6, bump=0.6)
         for x, y, w, d in ((0, -b / 2 - 0.06, a + 0.24, 0.1), (0, b / 2 + 0.06, a + 0.24, 0.1), (-a / 2 - 0.06, 0, 0.1, b), (a / 2 + 0.06, 0, 0.1, b)):
             K.fix(sm.box(w, d, D, 0.01), wall, T(p[0] + x, p[1] + y, -D / 2 - 0.02), shadow=False)
-        pts = [(x, y, z) for z in np.arange(-0.6, -D, -0.62) for x, y in ([(sx * (a / 2 - 0.03), q) for sx in (-1, 1) for q in np.linspace(-b / 2 + 0.12, b / 2 - 0.12, 4)])]
+        pts = [(x, y, z) for z in np.arange(-0.6, -D, -0.62) for x, y in ([(sx * (a / 2 - 0.03), q) for sx in (-1, 1) for q in np.linspace(-b / 2 + 0.12, b / 2 - 0.12, 4)] + [(q, sy * (b / 2 - 0.03)) for sy in (-1, 1) for q in np.linspace(-a / 2 + 0.2, a / 2 - 0.2, 4)])]
         self.red = Bulbs(K, np.array(pts) + p, 0.04, s.get("glow", [1.0, 0.07, 0.03]), 9)
         ink = [(150, 20, 16), (24, 40, 90)]
         self.c = Cast(K, 2, s.get("w", 1.15), prints=[K.print(envelope_face(x, ink[i], font_name=s.get("font", "lilita"))) for i, x in enumerate(s["labels"])], tint=[[0.80, 0.68, 0.48], [0.84, 0.80, 0.70]], key="trap")
@@ -800,7 +805,7 @@ class Trap(Act):
         P = self.bodies(t)
         end = []
         for i, (q, tilt, face, dr) in enumerate(P):
-            M = T(*q) @ R(0, tilt, 0) @ R(-90 * face * (1 if self.s.get("face_down", True) else 0), 0, 0) if i else T(*q) @ R(0, tilt, 0)
+            M = T(*q) @ R(0, tilt, 0) @ R(90 * face * (1 if self.s.get("face_down", True) else 0), 0, 0) if i else T(*q) @ R(0, tilt, 0)
             idle = 0.012 * math.sin(t * 3 + i)
             lk = (0.8 * -self.side if i else 0.6 * self.side, -0.5 if dr > 0.1 else 0.1)
             self.c.place(i, M @ T(0, 0, idle), t, lk if not face else (0, 0.2), 1 + 0.4 * dr)
@@ -917,7 +922,7 @@ class Gate(Act):
         hw, h = self.hw, self.h = 1.55, 4.0
         fl = K.mat(tuple(s.get("floor", [0.10, 0.042, 0.022])), rough=0.28, coat=0.6, type="floor", tex="herringbone_parquet", scale=2.2, bump=0.5)
         K.fix(sm.mesh([(-9, -13, 0), (9, -13, 0), (9, 12, 0), (-9, 12, 0)], [(0, 1, 2), (0, 2, 3)], [(0, 0, 1)] * 4), fl, T(*P))
-        K.fix(sm.sheet(1.9, 17, 1, 1, 0.012), K.mat(tuple(s.get("carpet", [0.02, 0.20, 0.09])), rough=0.9, sheen=0.6, tex="fabric_pattern_07", scale=0.5, bump=0.8), T(P[0], P[1] - 4.5, 0.006))
+        K.fix(sm.sheet(1.9, 17, 1, 1, 0.012), K.mat(tuple(s.get("carpet", [0.012, 0.10, 0.05])), rough=0.9, sheen=0.6, tex="fabric_pattern_07", scale=0.5, bump=0.8), T(P[0], P[1] - 4.5, 0.006))
         v = K.mat(tuple(s.get("curtain", [0.008, 0.11, 0.13])), rough=0.75, sheen=1.0, type="velvet", tex="velour_velvet", scale=0.7, bump=0.35)
         for sx in (-1, 1):
             K.fix(sm.curtain(4.6, 9, 15, 0.18, 11 + sx, 0.0), v, T(P[0] + sx * 4.45, P[1] + 0.35, 0))
