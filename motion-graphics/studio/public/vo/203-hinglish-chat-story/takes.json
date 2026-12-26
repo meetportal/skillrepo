@@ -1,0 +1,182 @@
+[
+ {
+  "line": 0,
+  "from": "160-hinglish-lock-screen",
+  "source": [
+   3.8,
+   5.59
+  ],
+  "start": 0.05,
+  "length": 1.79
+ },
+ {
+  "line": 1,
+  "from": "160-hinglish-lock-screen",
+  "source": [
+   6.02,
+   7.1
+  ],
+  "start": 2.14,
+  "length": 1.08
+ },
+ {
+  "line": 2,
+  "from": "160-hinglish-lock-screen",
+  "source": [
+   10.58,
+   11.66
+  ],
+  "start": 3.6,
+  "length": 1.08
+ },
+ {
+  "line": 3,
+  "from": "160-hinglish-lock-screen",
+  "source": [
+   12.15,
+   13.27
+  ],
+  "start": 5.04,
+  "length": 1.12
+ },
+ {
+  "line": 4,
+  "from": "160-hinglish-lock-screen",
+  "source": [
+   13.91,
+   14.43
+  ],
+  "start": 6.66,
+  "length": 0.52
+ },
+ {
+  "line": 5,
+  "from": "160-hinglish-lock-screen",
+  "source": [
+   14.93,
+   16.15
+  ],
+  "start": 7.6,
+  "length": 1.22
+ },
+ {
+  "line": 6,
+  "from": "160-hinglish-lock-screen",
+  "source": [
+   16.83,
+   18.07
+  ],
+  "start": 9.32,
+  "length": 1.24
+ },
+ {
+  "line": 7,
+  "from": "160-hinglish-lock-screen",
+  "source": [
+   23.21,
+   25.45
+  ],
+  "start": 12.01,
+  "length": 2.24
+ },
+ {
+  "line": 8,
+  "from": "160-hinglish-lock-screen",
+  "source": [
+   30.36,
+   31.06
+  ],
+  "start": 14.63,
+  "length": 0.7
+ },
+ {
+  "line": 9,
+  "from": "160-hinglish-lock-screen",
+  "source": [
+   31.53,
+   32.95
+  ],
+  "start": 15.69,
+  "length": 1.42
+ },
+ {
+  "line": 10,
+  "from": "160-hinglish-lock-screen",
+  "source": [
+   33.69,
+   34.37
+  ],
+  "start": 17.61,
+  "length": 0.68
+ },
+ {
+  "line": 11,
+  "from": "160-hinglish-lock-screen",
+  "source": [
+   36.83,
+   37.37
+  ],
+  "start": 18.69,
+  "length": 0.54
+ },
+ {
+  "line": 12,
+  "from": "160-hinglish-lock-screen",
+  "source": [
+   37.77,
+   38.32
+  ],
+  "start": 19.57,
+  "length": 0.55
+ },
+ {
+  "line": 13,
+  "from": "160-hinglish-lock-screen",
+  "source": [
+   38.86,
+   39.59
+  ],
+  "start": 20.5,
+  "length": 0.73
+ },
+ {
+  "line": 14,
+  "from": "160-hinglish-lock-screen",
+  "source": [
+   40.27,
+   42.2
+  ],
+  "start": 21.68,
+  "length": 1.93
+ },
+ {
+  "line": 15,
+  "from": "160-hinglish-lock-screen",
+  "source": [
+   42.78,
+   43.82
+  ],
+  "start": 23.99,
+  "length": 1.04
+ },
+ {
+  "line": 16,
+  "from": "160-hinglish-lock-screen",
+  "source": [
+   44.41,
+   45.08
+  ],
+  "start": 25.45,
+  "length": 0.67
+ },
+ {
+  "line": 17,
+  "from": "160-hinglish-lock-screen",
+  "source": [
+   45.4,
+   46.3
+  ],
+  "start": 26.4,
+  "length": 0.9
+ }
+]
