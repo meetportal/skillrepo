@@ -472,7 +472,7 @@ class Film:
         surf = -abs(eye[1])
         todo = []
         for q in self.quads:
-            if q["side"] and q["side"] != side:
+            if q["side"] and q["side"] != side or any(q["name"].startswith(w) for w in shot.get("without", [])):
                 continue
             k = place(q)
             if q["add"] and "cells" not in q:
@@ -511,7 +511,16 @@ class Film:
             return COUNTS[0] if m < 0.8 else COUNTS[1] if m < 4 else COUNTS[2] if m < 11 else COUNTS[3]
 
         zero = np.zeros(6)
+        # a far world that is well out of focus holds no fine detail: half size is enough and four times as fast
+        full, small = img, not half and eye[1] < 0 and coc * (foc - 1 / 15) > 6.5
+        if small:
+            s = 0.5
+            img = np.zeros((bc.H // 2, bc.W // 2, 3), np.float32)
         for _, kind, q in todo:
+            if small and (kind == 1 or q["o"][1] < 8 or q["add"] and "cells" not in q):
+                small, s = False, 1.0
+                full[:] = np.maximum(cv2.resize(img, (bc.W, bc.H), interpolation=cv2.INTER_CUBIC), 0)
+                img = full
             if kind == 0:
                 n = count(q["o"], q["u"], q["v"])
                 if not n:
@@ -537,6 +546,8 @@ class Film:
                 draw_quad(img, P.d, P.off, P.h, P.w, P.scale, C, hm, coc, mix, q["alpha"], q["add"], "cells" in q, cg, q.get("cells", zero), foc, s)
             else:
                 self.ink_layer(img, q, t, shut, cam, c0, count, coc, foc, s, lm * ex, lamps, ex, eye)
+        if small:
+            img = np.maximum(cv2.resize(img, (bc.W, bc.H), interpolation=cv2.INTER_CUBIC), 0)
         return img, c0
 
     def ink_layer(self, img, e, t, shut, cam, c0, count, coc, foc, s, lm, lamps, ex, eye):
@@ -673,6 +684,7 @@ def main():
     ap.add_argument("--half", action="store_true")
     ap.add_argument("--film", action="store_true")
     ap.add_argument("--draft", action="store_true", help="half size animatic")
+    ap.add_argument("--step", type=int, default=1, help="draft: render every n-th frame and hold it")
     ap.add_argument("--redo", help="frames to render again, for example 120-180")
     a = ap.parse_args()
     t0 = time.time()
@@ -693,6 +705,10 @@ def main():
     t0, c = time.time(), 0
     for f in range(n):
         p = d / f"{f:04d}.png"
+        if f % a.step:
+            q = d / f"{f - f % a.step:04d}.png"
+            p.write_bytes(q.read_bytes())
+            continue
         if p.exists() and f not in redo:
             continue
         cv2.imwrite(str(d / "tmp.png"), F.render(f, a.draft), [cv2.IMWRITE_PNG_COMPRESSION, 1])

@@ -1,0 +1,19 @@
+{
+ "duration": 6.0, "vo_at": 0.25, "place": "loft-night", "surface": {"kind": "glass"}, "room": {"kind": "loft-night"},
+ "light": [{"at": 0, "set": {"sky": 0.7}, "secs": 0}, {"at": 3.2, "set": {"lamp": 0.2, "street": 0.2, "city": 0.2}, "secs": 0.5, "how": "fail"}],
+ "windows": [{"at": 0, "to": 0.75, "secs": 0}, {"at": 3.0, "to": 0, "spread": 0.7, "wave": "up"}, {"at": 4.4, "which": [17], "to": 1.1}],
+ "ink": [
+  {"layer": "frame", "at": 0.2, "secs": 0.8},
+  {"layer": "ring", "at": 4.3, "secs": 0.5, "ink": "green", "glow": [{"at": 0, "to": 0.3}]},
+  {"layer": "arrow", "at": 0.9, "secs": 0.7, "ink": "red", "until": 4.2},
+  {"layer": "panel", "at": 4.7, "secs": 0.35, "ink": "green"},
+  {"layer": "word", "at": 4.9, "secs": 0.45, "glow": [{"at": 0, "to": 0.2}]}
+ ],
+ "shots": [
+  {"from": 0, "what": "close, then the drawing slides onto the real window", "ease": "land", "path": [{"eye": [-0.7, -0.8, -0.3], "look": [0, 0, 0], "ap": 6}, {"eye": [0, -2.6, 0], "look": [0, 0, 0], "ap": 4}]},
+  {"from": 2.6, "what": "the lights go", "ease": "soft", "path": [{"eye": [0.5, -1.5, -0.4], "look": [0.1, 0, 0.1], "ap": 6}, {"eye": [0.3, -1.9, -0.3], "look": [0.05, 0, 0.1], "ap": 6}]},
+  {"from": 4.2, "what": "one light left", "ease": "land", "path": [{"eye": [-0.4, -2.0, 0.3], "look": [0, 0, 0.35], "ap": 5}, {"eye": [0, -2.6, 0.1], "look": [0, 0, 0.3], "ap": 4}]}
+ ],
+ "words": [{"text": "LOOK", "layer": "word", "at": 5.35, "until": 6.0}],
+ "sound": [{"at": 0.05, "kind": "cap"}, {"at": 3.0, "kind": "relays", "secs": 0.7, "count": 7}, {"at": 3.0, "kind": "powerdown"}, {"at": 4.4, "kind": "relay"}, {"at": 5.3, "kind": "ding"}]
+}

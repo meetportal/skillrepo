@@ -731,7 +731,7 @@ def loft(S, desk=False):
 
 def p_room(P, d):
     from board_blend import Scene
-    area, y = (-8, 9.2, -5.5, 5.5), -4.5
+    area, y = (-8, 9.2, -5, 8), -4.5
     S = Scene(12)
     loft(S)
     S.view(*area, 45 if P.draft else 100, ROOM_EYE, y, -1)
@@ -849,7 +849,7 @@ def p_front(P, d):
     for g in L:                                              # under a thing it is dark, never black
         L[g] = np.maximum(L[g], .3 * cv2.GaussianBlur(L[g], (0, 0), al.shape[0] * .35))
     L["lamp"], L["sky"], L["street"] = shoulder(level(L["lamp"], on, .055), 1.2), level(L["sky"], on, .02), level(L["street"], on, .006)
-    out.append(P.free("window_board", (-3.5, 0, SILL), (9.2, 0, 0), (0, -.45, 0), L))
+    out.append(P.free("window_board", (-3.5, .053, SILL), (9.2, 0, 0), (0, -.503, 0), L))
     out.append(P.free("window_board_edge", (-3.5, -.45, SILL), (9.2, 0, 0), (0, 0, -.06), {g: np.repeat(a[-6:], 4, 0) * .7 for g, a in L.items()}, side="in"))
     P.part("front", out)
 

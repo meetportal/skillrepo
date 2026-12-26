@@ -1,74 +1,148 @@
 ---
 name: motion-marker-board
-description: Build a voiced whiteboard explainer reel (1080x1920, 30 fps) in Remotion with no footage and no fake hand: marker strokes draw on along slightly wobbly hand-drawn paths, hand-lettered words appear letter by letter, sticky notes slap on, red crosses mark the wrong way and green ticks the right way, an eraser wipes between ideas, and a slow camera drifts, scrolls and pulls back across a tall board. Use for Mail Infra "let me explain on the board" reels in Hinglish or English, or any brand that wants a friendly teacher-style short.
+description: Film a drawing that comes alive on a real surface (1080x1920, 30 fps, voiced, no footage, no fake hand). Wet paint marker on a loft window over a real street, on a whiteboard or on a paper roll; lines grow, shine, dry, glow with current, snap, drip and get wiped; the camera flies along the ink a hand's width away and pulls back to a place whose lamps and windows answer what is drawn. Blender paints the place once, a tracer films it in 2 to 4 seconds a frame. Use for "let me draw it for you" explainers, cause and fix stories, systems, maps, plans, and any reel where a sketch should take over the real world, in English or Hinglish.
 ---
 
 # motion-marker-board
 
-> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+> **Build to `motion-build`.** Safe zones, words and the ending come from there: the brand is Mailinfra, no digits, no end card, no Poppins or Lora. No music here; pen, relays and room are the sound.
 
-Reference build: `reels/13-hinglish-marker-board` (composition `MarkerBoard`, code in `studio/src/v4/reel13/`, entry `entry.ts`). Voice: Bella (Hinglish) with `tools/space_vo.py --gap 0.3` (8 sentence pauses, 25.2 s). Cues and shots from `reels/13-hinglish-marker-board/cues.py`, sfx from `sfx.py`. Build (machine rules: lock, CONC 2):
+You are not animating a board, you are filming a window (or a wall, or a table) on which somebody draws, and the world behind it obeys. Decide first: what is the surface, what real thing lies behind or around it, and what does the drawing DO to that thing?
+
+## What went wrong in the first films, so do not repeat it
+
+- A flat white page filled the frame from start to end. No room, no hour of the day, nothing in front or behind.
+- The camera only drifted and scrolled, always square to the board.
+- Icons in a grid with small labels, arrows between boxes: a slide, not a story.
+- Ink was a coloured line of even width. It had no wet edge, no overlap, no weight; it could not break or run.
+- Red cross and green tick carried the verdict alone. The world never answered.
+- White line drawings over a bright background vanished. **Paint the sheet, the sign, the bubble solid and letter on top of it.**
+
+`tools/board.sh check` reports what can be measured of this. Treat its list as a to-do list.
+
+## The story in pictures
+
+- **The drawing controls something real.** A wire feeds the house across the street, a drawn tap fills a glass on the sill, a route on the map lights the real road. Good and bad are then visible without a word.
+- **Line it up once.** Seen from one exact point, the drawing lies on the real thing; from anywhere else it floats before it. Start beside that point and glide onto it: the sketch snaps onto the house. This is the opening nobody scrolls past.
+- **One line can be several things**: a wire that becomes an envelope, a road that becomes a face. Draw it in one stroke and let the camera ride behind its tip.
+- **Break the ink itself.** The bad moment happens in the paint at macro distance: it heats, thins, sweats, snaps. Then cut wide and let the world go dark, floor by floor.
+- **Fresh place for the fix**: pass the window frame, or the edge of the board, to clean surface. Never erase and redraw in the same framing.
+- **The offer is a painted sign**: a solid patch of marker, white capitals on it, address and pay line under it, world alive behind.
+
+A shape that works for 28 s: glide onto the real thing (3 s), one line becomes the subject (1.5), flight along it past two or three painted things (2.5), the crowd that is too much (2.5), macro of the ink giving way (2.5), lights out wide (1.5), the same from the other side of the glass (1), past the frame to clean glass (2), the right way (2.5), the world comes back (3), painted offer in two views (6).
+
+Other stories: a paper roll on a workshop table where a drawn city gets its post offices; a whiteboard in a school corridor whose drawn plumbing leaks onto the floor tiles; a shop window at dawn, lettered letter by letter while the street wakes; a glass door between two rooms, each drawing its half of a contract; a car's fogged side window with the route home.
+
+## How it works
+
+| File | Does |
+|---|---|
+| `tools/board.sh` | every step |
+| `tools/board_places.py`, `reels/<id>/place.py` | Blender paints the place as flat pictures in space, one per lamp group, once |
+| `tools/board_ink.py` | pen, box, ring, hatch, lettering, drips; turns strokes into maps: cover, relief, streaks and the moment each point was drawn |
+| `tools/board_film.py` | the tracer: 5 to 56 rays per pixel over lens and shutter |
+| `tools/board_core.py` | times, camera, light over time |
+| `tools/board_check.py` | judges the plan |
+| `tools/board_voice.py`, `board_sound.py`, `board_finish.py` | voice cut, sound from the strokes themselves, delivery |
+
+Changing text, strokes, timing, light or camera needs no new Blender pictures. World: metres, the surface is y = 0, x right, z up from eye height, the camera at negative y; positive y is behind the glass.
+
+## Steps
 
 ```bash
-GL=swangle CONC=2 ENTRY=src/v4/reel13/entry.ts OUT=out/v4 MUSIC=studio/public/music/hear-what-they-say.mp3 MUSIC_START=92 MUSIC_DB=-12 \
-  tools/build.sh 13-hinglish-marker-board MarkerBoard mailinfra_reel13_marker-board_hinglish 6.4
+tools/board.sh setup
+tools/board.sh new 210-english-my-window          # starter: a small scene of six seconds, runs as it is
+tools/board.sh place loft-night --draft           # once per machine; without --draft for the final pictures
+tools/board.sh voice 210-english-my-window        # needs voice.json, see tools/board_voice.py; or put vo.wav and words.json in studio/public/vo/<id>
+tools/board.sh check 210-english-my-window        # until "no problems"
+tools/board.sh look 210-english-my-window 0,1.5,3 # half size stills by second
+tools/board.sh draft 210-english-my-window        # half size film with sound
+tools/board.sh film 210-english-my-window         # goes on where it stopped; "120-180" renders these frames again
+tools/board.sh finish 210-english-my-window my-name
 ```
 
-## Board and camera
+Run `film` detached with a log and wait in the same turn. Only one heavy step at a time (they share a lock).
 
-- One board in board pixels (2600 x 3400), transformed as a whole: `translate(480 - x z, 900 - y z) scale(z)`, so the camera target always lands at screen (480, 900), the centre of the safe area. Keyframes ease in and out with a geometric zoom blend plus a few pixels of sine drift, so the board never freezes.
-- Lay the board out portrait: one idea per column about 840 board px wide and 1,100 to 1,500 tall. A landscape layout leaves the lower half of every frame empty.
-- Keep the newest stroke around screen y 950 to 1150 with the earlier lines still visible above; scroll down as the explanation grows, pull back (z about 0.6) for the summary, push in again for the payoff.
-- Board look: off-white `#F8F8F5`, faint ghost marks from old erasures (rough grey strokes at 7 %), a broad soft reflection band in screen space that shifts with the camera, a light inner vignette and 4 % grain.
+Times on four cores: @@TIMES@@
 
-## Kit (`board.tsx`)
+## drawing.py
 
-| Piece | What |
+`layers(place, spec)` returns `{name: strokes}` or `{name: {"strokes": [...], "ppm": 2200}}`. `ppm` is pixels per metre of the map: 1400 at reading distance, 2200 at an arm's length, 3000 to 5200 for macro (only for small layers).
+
+| Function | Draws |
 |---|---|
-| `roughLine`, `roughEllipse`, `roughRect` | seeded perpendicular jitter, smoothed with quadratic midpoints; ellipses overshoot their start like a real hand; rectangles overshoot their corners |
-| `Stroke` | draws a path on with `pathLength=1` dash offset, slightly eased so the marker speeds up and slows down |
-| `Arrow`, `Cross`, `Tick`, `Dashed` | curved arrow with the head drawn after the shaft, two-stroke red cross, one-stroke green tick, dashed limit line revealed through a drawn mask |
-| `Hand` | Poppins ExtraBold or Lora Bold Italic, letters appear one by one (each whole, never half drawn) with seeded rotation and baseline jitter |
-| `Sticky` | yellow note that drops from 1.35x with a lift shadow, slaps flat with a small wobble, folded corner |
-| eraser | three horizontal passes (alternating direction) clip the erased group with an `evenodd` hole path, the felt block rides the active pass, a 5 % ghost stays behind |
+| `pen(points, w, curve=True, seed=, speed=, press=, nib=, dry=)` | one touch; `curve=False` keeps corners; `nib` 1 is a chisel tip; `press` pressure at both ends |
+| `box(x0,z0,x1,z1,w)`, `ring(cx,cz,rx,rz,w)` | by hand: ends run past each other |
+| `hatch(polygon, w, pitch, angle)` | solid marker fill; pen 0.04 to 0.08 m and pitch 0.6 for a painted sign |
+| `write(TEXT, x, z, height, pen, "centre")` | our own marker capitals, stroke by stroke; pen about 0.165 of the height; A to Z and `. , ' ! ? -` |
+| `drips(points, n, w, (short, long), seed)` | paint that runs down |
 
-## Story shape (reel 13)
+- Draw like an illustrator: the outline of a thing first, in one or two confident strokes, then paint, then ink on the paint. A thick line for the subject, thin for the rest.
+- To line up with the place use `place["marks"]` and project from the eye: `x_glass = eye_x + (X - eye_x) * d / (Y + d)`, `d` the distance of the eye from the glass.
+- Split a drawing in layers where something changes later: outline, paint, ink, mouth.
+- Letters 0.40 m high are about 200 px from 2.5 m with `fov` 46.
 
-1. "Chalo, board pe samjhaati hoon." The cap clicks off, an orange swoosh and "Chalo," are already drawing on frame 0, then an envelope doodle and an arrow pointing down.
-2. Wrong way: one circle "ek domain", six envelopes with arrows into it, a red arrow down to a red SPAM box, a red cross over the domain. The eraser wipes it in three passes.
-3. Right way, a new column: "Sahi tareeka?" in green, three globe doodles (domains), an inbox under each with orange marker hatching for "warm", three sticky notes SPF, DKIM, DMARC with green ticks on "set", then bars under a dashed green limit line with a tick.
-4. Pull back: "Ye poora setup", a brand blue box drawn around the whole right way, "Mail Infra" in brand blue, underlined, "karta hai."
-5. A big sticky note slaps over the page on "Safe", "domains. Scalable sending." write onto it with an orange underline, then the whole board page flips up and away to reveal the cream end card.
+## film.json
 
-## Rules from the blind review
+Times are seconds, or `{"word": i}`, `{"word": i, "end": true}`, `{"line": n}`, each with `"plus"`.
 
-- Hook with the problem already drawn on frame 0, then rewind it (drive every stroke and letter with a progress floor: hook up, rewind down, then the normal write-on).
-- Compose each page for the full portrait frame and let the camera rest on pages; move only between rests.
-- Erase along one continuous scrub path and mask the drawing with that same path; never cross-fade.
-- Keep every prop in the drawn, flat style (flat eraser, flat sticky shadows); no glossy 3D objects on a line board.
-- Marker sounds only at stroke starts, short and low-passed, well under the voice.
-- Use the board's own objects as transitions: eraser, pan, a sticky slap, a page flip into the end card. Never repeat one more than twice.
-- Inboxes read as trays with envelopes, never as empty rectangles.
+**ink**: `{"layer", "at", "secs", "ink"}`; colours `white red green amber yellow blue sky black orange pink grey` or linear `[r,g,b]`. Later entries lie on top.
 
-## Rules
+| key | meaning |
+|---|---|
+| `until`, `show` | gone from here; drawn before, but seen only from here (use both to change a layer behind a cut) |
+| `wet` | seconds until the shine is gone |
+| `glow` | `[{"at","to","secs"}]` the ink gives light itself; 0.2 to 0.5 keeps letters readable in the dark, above 1 is hot |
+| `fade`, `opacity`, `erase` | `erase` `{"at","secs","angle","left"}` a sweep with streaks |
+| `move`, `sway`, `shift`, `pivot` | layers live: arrive, lean, tremble |
+| `tail` | only the newest piece shows, in seconds: sparks |
+| `silent` | no pen sound (things that slide in, copies) |
 
-- Brand blue only for Mail Infra items (the box, the name and its underline); red only for the wrong way, green for the right way, orange for emphasis.
-- Text that matters at 64 board px or more at zoom 0.9 to 1.0 (56 px or more on screen); only the summary pull-back shrinks it, and by then it has been read.
-- Start the end card 12 frames before the last eraser pass ends, or the frame goes blank cream.
-- Decoration never crosses a label: route arrows around words (the intro arrow first crossed "saare emails").
+**pulses**: `{"layer","at","secs","ink","gain","width","span"}` a wave of light along the line; with `span: [1,1]` and `swell` heat that gathers at one end.
 
-## Sound
+**light**: `{"at","set": {group: 0..1.5}, "secs", "how": "fade"|"snap"|"fail"}`. **windows**: `{"at","of": "main"|"houses","which": [ids],"to","secs","spread","wave": "up"|"down"|"random"|"list"|"together"}`, numbered from the top left.
 
-`studio/public/sfx/13-*.wav`: marker strokes in three lengths (band-passed hiss with a flutter and a faint squeak), cap click, eraser swipe (felt noise in three strokes, stereo offset), sticky-note slap (noise crack plus a low body). Shared `impact` under the SPAM cross and the end, `whoosh` on camera moves, `ding` on the CTA pulse.
+**shots**: `{"from","path": [{"eye","look","fov","ap","focus","roll","t"}, ...],"ease","hand"}`; `ease` `soft` `land` `out` `linear` `inout`.
 
-## Make a new reel in this style
+| Move | Numbers | Use |
+|---|---|---|
+| glide onto the real thing | from 1 m beside to the lined-up eye, `land` | hook |
+| ride behind the tip | 0.2 m off the glass, looking 0.2 m ahead, `ap` 5 | a line that becomes something |
+| climb a line | 1 m off, 1.2 m in 2.5 s, `linear`, the eye crossing from one side to the other | two or three things in a row |
+| macro | 0.15 m off, `ap` 6, `focus` on the line, push in 8 cm | the ink gives way |
+| past the frame | 0.6 to 0.9 m off, 1.5 m sideways | new chapter |
+| other side of the glass | eye at positive y | the room answers; words are mirrored, so nobody must read there |
 
-Start: `python3 tools/new_reel.py --from 13 --id <NN>-<language>-<slug> --comp MarkerBoardNew`, then follow "Make a new reel in any style" in the README (script, voice, word indexes, stills, beats, render).
+`ap` 4 keeps street and drawing sharp, 7 turns windows into discs of light. **kicks** `{"at","amount"}` shake the camera. **words** lists what must be readable for `check`. **sound**: kinds in `tools/board_sound.py`; put hits into pauses. `clear_db` 10 keeps everything well under the voice.
 
-- Keep: a whiteboard with wobbly marker strokes drawing on, hand-lettered words letter by letter, sticky notes, red crosses and green ticks, an eraser wipe between sections.
-- Change for the new idea: the drawings per section, the notes, what gets crossed and ticked.
-- Scene grammar: title hook; the wrong way drawn and crossed; eraser; the right way drawn and ticked; summary; end card. Key every scene start to the first word of its sentence (`t(i) - 6`) and every hit to its own word.
-- Script shape: a teacher explaining: problem, why, fix, summary; at most 50 words.
-- Variations: marker colours, board colour (white, glass, chalk), drawing subjects.
-- Fits: how-to explainers, comparisons, step lists.
-- Check before rendering: stills of every scene and transition, meaning text at least 44 px, safe area x 60 to 1020 and y 250 to 1650, no numbers or claims, end card from the reference reel.
+## Light and colour
+
+- White paint reads on dark, black ink on painted sheets. Over lit windows nothing thin reads: lower the windows to 0.6, blur them, or paint a patch behind.
+- Red is crowd and heat, green is the way that works. A failing lamp browns out first (0.45, 0.3), then dies.
+- After the blackout keep the sky near 0.55: silhouettes stay, and the first green line is the only bright thing.
+- Never more than two big brightness changes in a second: let floors go dark one after another.
+
+## A place of your own
+
+`place.json` lists flat pictures in space; its format is described at the top of `tools/board_places.py`, whose helpers render a front, a room, bars and light pictures with Blender. A whiteboard or paper is one opaque picture at y = 0; set `surface.kind`. Things near the lens and bars of a frame give the parallax; stand something on the sill. Separate every lamp that should ever change into its own group, and lamps in windows into `cells`.
+
+## Checks
+
+- [ ] `check` prints no problem
+- [ ] hook, break, dark, turn, offer side by side at thumb size: five different pictures
+- [ ] with the sound off a stranger can say what failed, why, and what to do
+- [ ] every frame of the break and of one flight at full size: no jump, no double edge, no cut word
+- [ ] each drawn thing is recognised in half a second
+- [ ] `finish` reports about -14 LUFS, true peak at or under -1 dB; look at each frame `flashes.py` names
+- [ ] the last two seconds still live
+
+## Limits
+
+- The world is flat pictures. From more than about 40 degrees beside, a house front looks like a front. No people walking, no hands, no cloth.
+- Layers move as a whole; a figure that walks needs several layers shown in turn.
+- Drops and lines throw no shadow on things behind them.
+- Sound is measured, never heard.
+
+## Quick drafts
+
+The old drawn boards still work for a storyboard: `python3 tools/new_reel.py --from 13`. Never deliver them.

@@ -58,7 +58,8 @@ class Stroke:
         k = np.minimum(1, d / max(1e-6, w * 1.2))
         k2 = np.minimum(1, (d[-1] - d) / max(1e-6, w * 2.0))
         r = w / 2 * (press[0] + (1 - press[0]) * k) * (press[1] + (1 - press[1]) * k2)
-        r *= 1 + 0.07 * np.sin(2 * math.pi * d / 0.19 + 6.3 * h01(seed, "r")) + 0.04 * np.sin(2 * math.pi * d / 0.047 + 6.3 * h01(seed, "q"))
+        if kind != 'drip':
+            r *= 1 + 0.07 * np.sin(2 * math.pi * d / 0.19 + 6.3 * h01(seed, "r")) + 0.04 * np.sin(2 * math.pi * d / 0.047 + 6.3 * h01(seed, "q"))
         if nib:
             t = np.gradient(self.p, axis=0)
             a = np.arctan2(t[:, 1], t[:, 0]) - math.radians(angle)
@@ -66,7 +67,7 @@ class Stroke:
             r *= (1 - nib) + nib * np.convolve(np.pad(f, 6, "edge"), np.ones(13) / 13, "valid")[:n]
         if bulb:                                          # a drop hangs at the end
             e = (d[-1] - d) / w
-            r *= 0.55 + 0.45 * np.exp(-d / (w * 2)) + bulb * np.exp(-((e - 0.9) / 0.9) ** 2)
+            r *= 0.50 + 0.30 * np.exp(-d / (w * 2)) + bulb * np.exp(-np.maximum(0.0, e - 0.7) / 1.1) * np.minimum(1, 0.35 + e)
         self.r = r
         self.seed = int(h01("s", seed) * 1e6)
         self.speed, self.gap, self.kind, self.dry, self.w = speed, gap, kind, dry, w
@@ -283,7 +284,7 @@ def _lay(cov, tim, sha, hei, px, py, pr, pt, pd, seed, dry, total, ppm):
             if b < -1:
                 continue
             q, s = bq[j, i], bs[j, i] / ppm                # across -1..1, metres along
-            rough = 0.9 * (_noise((x0 + i) / ppm * 700, (y0 + j) / ppm * 700, seed) - 0.5) * min(3.0, ppm / 1200)
+            rough = 0.55 * (_noise((x0 + i) / ppm * 700, (y0 + j) / ppm * 700, seed) - 0.5) * min(3.0, ppm / 1200)
             c = min(1.0, max(0.0, b + 0.5 + rough))
             if c <= 0:
                 continue
