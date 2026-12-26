@@ -39,7 +39,7 @@ def lamp(at, to, col, power, cone=70, radius=.3, beam=.4): return dict(at=at, to
 
 class Crowd:
     """The audience. mood(t) -> dict(duck, hop, lean, look) for all; every envelope is a little late in its own way."""
-    def __init__(s, st, es, seed=1): r = random.Random(seed); s.e = [(e, st.by[e["root"].name], st.by[e["flap"].name], [st.by[x.name] for x in e["eyes"]], r.random(), r.random()) for e in es]
+    def __init__(s, st, es, seed=1): r = random.Random(seed); s.shut = []; s.e = [(e, st.by[e["root"].name], st.by[e["flap"].name], [st.by[x.name] for x in e["eyes"]], r.random(), r.random()) for e in es]
     def pose(s, t, duck=(), hop=(), gasp=(), look=lambda t: (0, 0), calm=1.):
         for e, r, f, ey, a, b in s.e:
             tt = t - a * .10; dk = max([out3(x, x + .09, tt) * (1 - ss(x + d, x + d + .35, tt)) for x, d in duck] or [0])
@@ -47,7 +47,7 @@ class Crowd:
             br = .012 * math.sin(t * 2.1 + a * 9) * calm; lx, lz = look(tt)
             r.loc[2] = e["base"].z + hp; r.scale[:] = e["s"] * np.array([1 + .22 * dk - .10 * hp / .2 * .5, 1, 1 - .42 * dk + br + .10 * hp / .2])
             r.rot[0] = -.10 * gp + .12 * dk; r.rot[1] = .035 * math.sin(t * 1.4 + b * 9) * calm + .12 * hp * (1 if b > .5 else -1) * 3; r.rot[2] = e["yaw"] + lx * .35
-            f.rot[0] = -(.10 + 1.0 * gp + .7 * min(1, hp * 6))
+            f.rot[0] = -(.10 + (1.0 * gp + .7 * min(1, hp * 6)) * (0 if e in s.shut else 1))
             bl = 1 - .9 * (1 if ((t * .31 + b) % 1) < .035 else 0)
             for k, x in enumerate(ey): x.loc[0] = (-1, 1)[k] * .085 + lx * .03; x.loc[2] = .142 + lz * .03; x.scale[:] = (1 + .35 * gp, .5, (1.25 + .4 * gp) * bl * (1 - .75 * dk))
 
@@ -69,7 +69,7 @@ class Shards:
             K = np.zeros((len(p), 3, 3)); K[:, 0, 1], K[:, 0, 2], K[:, 1, 0], K[:, 1, 2], K[:, 2, 0], K[:, 2, 1] = -ax[:, 2], ax[:, 1], ax[:, 2], -ax[:, 0], -ax[:, 1], ax[:, 0]
             R = (np.eye(3) + np.sin(ang)[:, None, None] * K + (1 - np.cos(ang))[:, None, None] * (K @ K)) @ R
         for i, q in enumerate(nodes): q.track = (0., fps, M[i])
-        s.nodes = nodes
+        s.nodes, s.release = nodes, dl
 
 
 class Wax:
@@ -88,9 +88,9 @@ class Wax:
         n = np.zeros((s.weld.max() + 1, 3)); [np.add.at(n, s.weld[s.idx[:, k]], f) for k in range(3)]; n = n[s.weld]; n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-9; return P, n.astype("f4")
 
 
-def remesh(o, size):
-    m = o.modifiers.new("r", "REMESH"); m.mode = "VOXEL"; m.voxel_size = size; m.use_smooth_shade = True; k = o.modifiers.new("s", "SMOOTH"); k.iterations = 4; k.factor = .5
-    bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); o.modifiers.clear(); o.data = me; me.materials.clear(); me.materials.append(world._m["red"])
+def remesh(o, size, look="red"):
+    m = o.modifiers.new("r", "REMESH"); m.mode = "VOXEL"; m.voxel_size = size; m.use_smooth_shade = True; k = o.modifiers.new("s", "SMOOTH"); k.iterations = 4 if look == "red" else 7; k.factor = .5
+    bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); o.modifiers.clear(); o.data = me; me.materials.clear(); me.materials.append(world._m[look])
 
 
 # ------------------------------------------------------------------ light that flies: sparks, dust, drops (drawn through the shot's lens)
@@ -168,8 +168,8 @@ def s_crush():
 
 def s_splat():
     """The stand answers: the front row gets the wax."""
-    M = base(); es = bench(M, 0, 1.2, 3, 3, random.Random(8), 0, .66, 1.25); sp = [ball("spl", (0, 0, -9), 1, M["red"], sub=4) for _ in range(9)]; st = Stage(); cr = Crowd(st, es, 4); S = st.pick("spl"); T0 = 4.72
-    r = np.random.default_rng(9); tgt = [(-.02, 1.09, .83)] + [(x, 1.10, z) for x, z in ((-.22, .70), (.17, .98), (.10, .66), (.60, .88), (-.72, .80), (-.55, .98), (.78, .70), (.02, 1.02))]; sz = [.125, .035, .045, .03, .05, .04, .03, .028, .03]
+    M = base(); es = bench(M, 0, 1.2, 3, 3, random.Random(8), 0, .66, 1.25); sp = [ball("spl", (0, 0, -9), 1, M["red"], sub=4) for _ in range(9)]; st = Stage(); cr = Crowd(st, es, 4); cr.shut = es[:3]; S = st.pick("spl"); T0 = 4.72
+    r = np.random.default_rng(9); tgt = [(-.02, 1.075, .83)] + [(x, 1.09, z) for x, z in ((-.22, .70), (.17, .98), (.10, .66), (.60, .88), (-.72, .80), (-.55, .98), (.78, .70), (.02, 1.02))]; sz = [.125, .035, .045, .03, .05, .04, .03, .028, .03]
     def P(t):
         cr.pose(t, duck=((4.44, .10),), gasp=((4.74, .5),), look=lambda t: (0, -.4))
         for i, n in enumerate(S):
@@ -183,7 +183,7 @@ def s_splat():
 def mondayset(M, broken):
     fr = M["yellow"]
     for sx in (-1, 1): box("post", (sx * 1.35, 0, .45), (.16, .5, .9), M["enamel2"], .02); box("foot", (sx * 1.35, 0, .04), (.4, 1.1, .08), M["dark"], .02)
-    box("beam", (0, 0, .93), (3.0, .55, .14), fr, .02); L_ = text("mon", "MONDAY", 2.7, 1.08, .34, M["blue"], loc=(0, 0, 1.0), bevel=.025, split=True)
+    box("beam", (0, 0, .93), (3.0, .55, .14), fr, .02); L_ = text("mon", "MONDAY", 2.7, 1.08, .34, M["blue"], loc=(0, 0, 1.0), bevel=0, split=True); [remesh(o, .0095, "blue") for o in L_]
     sg, _ = lampbox(M, "sign", "MYTH", (-.42, 1.9, 3.25), 2.3, .85, tuple(RED)); 
     for sx in (-1, 1): cyl("rod", (sx * .9 - .42, 1.9, 5.2), .03, 3.2, M["dark"])
     pv = empty("pivot", (.92, 0, 7.6)); ball("ball", (0, 0, -6.05), .46, M["steel"], pv, 5); cyl("eye", (0, 0, -5.56), .10, .14, M["dark"], pv)
@@ -194,8 +194,11 @@ def mondayset(M, broken):
     pcs = []
     if broken:
         bpy.context.view_layer.update(); r = random.Random(6)
-        for o in L_: pcs += shatter(o, 20, r, M["raw"], (.92, 0, 1.55), .22)
-        for o in L_: bpy.data.objects.remove(o)
+        plain = text("mq", "MONDAY", 2.7, 1.08, .34, M["blue"], loc=(0, 0, 1.0), bevel=0, split=True); bpy.context.view_layer.update()
+        for i, o in enumerate(plain):
+            q = shatter(o, 20, r, M["raw"], (.92, 0, 1.55), .22); pcs += q
+            for k in q: k["letter"] = i
+        for o in plain: bpy.data.objects.remove(o)
     return L_, pcs
 
 
@@ -215,11 +218,15 @@ def s_monday():
 
 
 def s_smash():
-    M = base(); _, pcs = mondayset(M, True); es = bench(M, -2.55, 2.5, 2, 3, random.Random(5), .3) + bench(M, 2.55, 2.5, 2, 3, random.Random(6), -.3) + hiding(M); st = Stage(); cr = Crowd(st, es); pv = st.by["pivot"]
-    Shards(st, pcs, (.92, .2, 1.55), (0, -1, .10), 5.2, 3, wave=11, lift=1.6, scatter=1.1, reach=1.7, floors=((0, None), (1.0, (0, 0, 1.5, .27))))
+    M = base(); whole, pcs = mondayset(M, True); es = bench(M, -2.55, 2.5, 2, 3, random.Random(5), .3) + bench(M, 2.55, 2.5, 2, 3, random.Random(6), -.3) + hiding(M); st = Stage(); cr = Crowd(st, es); pv = st.by["pivot"]
+    WH = [st.by[o.name] for o in whole]; sd = Shards(st, pcs, (.92, .2, 1.55), (0, -1, .10), 5.2, 3, wave=11, lift=1.6, scatter=1.1, reach=1.7, floors=((0, None), (1.0, (0, 0, 1.5, .27))))
     sim = lambda t: keys(t, (6.8, -.2, lambda a, b, t: 0), (SMASH, 0., lambda a, b, t: clamp((t - a) / (b - a))), (SMASH + .10, .10, lambda a, b, t: (t - a) / (b - a)), (8.45, .47, lambda a, b, t: clamp((t - a) / (b - a)))); st.simtime = sim
     def P(t):
-        s = sim(t); pv.rot[0] = clamp(.075 - s * 1.35 * (1 - .22 * s) if s > 0 else .075 - s * 1.9, -.9, 1.2); on = s > 0
+        s = sim(t)
+        for i, w in enumerate(WH):                       # a letter stays whole until the blow reaches it
+            mine = [k for k, o in enumerate(pcs) if o["letter"] == i]; w.hide = s >= min(sd.release[k] for k in mine)
+            for k in mine: sd.nodes[k].hide = not w.hide
+        pv.rot[0] = clamp(.075 - s * 1.35 * (1 - .22 * s) if s > 0 else .075 - s * 1.9, -.9, 1.2); on = s > 0
         for g in st.pick("signt"): g.emit = tuple(RED * (1.3 if on else .0)); g.color = tuple(RED * .5 + .06) if on else (.3, .27, .24)
         cr.pose(t, duck=((SMASH + .05, 1.0),))
     cam = lambda t: dict(at=lerp((.15, -5.1, 1.35), (-.25, -4.7, 1.25), ss(6.8, 8.3, t)) + shake(t, (SMASH, .05)), to=np.array((.0, .1, 2.12)), fov=57, focus=4.6, aperture=.028)
@@ -360,14 +367,14 @@ def s_separate():
 
 
 def s_warm():
-    M = base(); hot = mat("cold", (.4, .4, .4)); a = text("hotA", "WARM", 2.05, .98, .30, hot, loc=(0, 0, 1.55), bevel=.02, split=True); b = text("hotB", "UP", 1.05, .98, .30, hot, loc=(-.50, 0, .42), bevel=.02, split=True)
+    M = base(); hot = mat("cold", (.4, .4, .4)); a = text("hotA", "WARM", 2.05, .98, .30, hot, loc=(0, 0, 1.55), bevel=0, split=True); b = text("hotB", "UP", 1.05, .98, .30, hot, loc=(-.42, 0, .42), bevel=0, split=True); [remesh(o, .0095, "cold") for o in a + b]
     box("tb", (0, 0, .20), (2.6, .9, .4), M["enamel"], .04); box("sh", (0, 0, 1.48), (2.4, .5, .09), M["steel"], .015)
     for sx in (-1.12, 1.12): box("su", (sx, .12, .9), (.10, .2, 1.1), M["enamel2"], .015)
     for i in range(7): cyl("coil", (0, -.30 + i * .1, .425), .022, 2.3, mat("coil", (.3, .3, .3)), rot=(0, math.pi / 2, 0), seg=16)
     e = envelope(M, "cosy", (.62, -.08, .45), 1.45, yaw=-.15); st = Stage(); cr = Crowd(st, [e]); st_ = MATS.setdefault("cold", ((.42, .43, .46), .3, .8, .2, 0, 0)); MATS.setdefault("coil", ((.2, .2, .2), .4, .6, 0, 0, 0)); H = st.pick("hotA") + st.pick("hotB"); C = st.pick("coil"); o = {n.name: k for k, n in enumerate(st.pick("hotB") + st.pick("hotA"))}
     heat = lambda t, d=0.: ss(18.45 + d, 19.65 + d * .4, t)
     def P(t):
-        for n in H: k = heat(t, o[n.name] * .08); n.emit = tuple(np.array((1.0, .21 * k + .02, .015 * k)) * (k ** 1.6) * .62); n.color = tuple(lerp((.42, .45, .50), (.30, .10, .04), k))
+        for n in H: k = heat(t, o[n.name] * .08); n.emit = tuple(np.array((1.0, .21 * k + .02, .015 * k)) * (k ** 1.6) * .52); n.color = tuple(lerp((.42, .45, .50), (.30, .10, .04), k))
         for n in C: k = heat(t, -.25); n.emit = tuple(np.array((1., .25, .03)) * 4 * k * k)
         cr.pose(t, look=lambda t: (-.6, .6 * ss(18.6, 19.2, t))); n = st.by[e["root"].name]; n.rot[1] += .05 * math.sin(t * 5) * heat(t)
     cam = lambda t: dict(at=lerp((-1.65, -3.5, .85), (-1.0, -3.75, 1.15), ss(18.3, 20, t)) + hand(t, .006), to=(0, 0, 1.50), fov=58, focus=3.7, aperture=.03, room=.55)
