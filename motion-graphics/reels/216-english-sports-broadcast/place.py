@@ -23,7 +23,7 @@ def band(word, bg, ink, second=None, gap=2.45):
 
 def ring(word, bg, ink, once=False):
     W, H = 5600, 632; im = Image.new("RGBA", (W, H), (*bg, 255)); e = cp.envelope(300, ink, bg); t = cp.write(word, 420, ink) if word else e
-    for i in range(-2, 3): cp.paste_safe(im, t if (i == 0 or not once) and i % 2 == 0 else e, W / 2 + i * 1150, H / 2)
+    for i in ((-2, 0, 2) if once else range(-2, 3)): cp.paste_safe(im, t if (i == 0 or not once) and i % 2 == 0 else e, W / 2 + i * 1150, H / 2)
     return im
 
 

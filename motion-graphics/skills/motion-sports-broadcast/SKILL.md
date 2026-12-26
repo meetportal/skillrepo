@@ -98,7 +98,7 @@ A moment is seconds, or `{"word": i}`, `{"line": n}`, `{"shot": "name"}`, each w
 | `hand`, `shake` | operator's hands 0 to 1 (0.35); blows `[{"at", "px", "secs"}]` |
 | `light` | own light state for the shot; otherwise the film's `light` list |
 | `clock` | `[[moment, action second], ...]`: slope below 1 is slow motion, backwards is a rewind |
-| `probes` | points where the ball will be; two where it travels far, one more inside a pocket |
+| `probes` | points where the ball will be; two where it travels far, one more inside a pocket. The two nearest to the first ball are mixed; `probe_mix: [0.8, 0.2]` fixes the shares when several balls come and go |
 | `layers` | `[{"name", "of": group, "scale": 0.4, "spp": 20, "soft": 1, "box": [x0, y0, x1, y1]}]` moving people |
 | `hide` | groups or objects that are not in this shot |
 | `reads` | words that live in the world, so that `check` can measure them |

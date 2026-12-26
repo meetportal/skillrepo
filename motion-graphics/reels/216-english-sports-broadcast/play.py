@@ -37,11 +37,11 @@ def play():
     if _C: return _C
     T = cs.Table(); bad, good = T.pockets[0], T.pockets[1]
     # first try: far too fast. It clips two invoices and drags them along
-    jaw = np.array([-0.609, 1.172]); a1, a2 = np.array([-0.235, 0.16]), np.array([-0.315, 0.60])
+    jaw = np.array([-0.609, 1.172]); a1, a2 = np.array([-0.224, 0.165]), np.array([-0.364, 0.60])
     hit = 0.80
     E = _path([(0, hit, glide(SPOT, jaw, hit, 2.1)), (hit, hit + .10, glide(jaw, [-0.578, 1.252], .10, .5)), (hit + .10, hit + .22, glide([-0.578, 1.252], [-0.622, 1.268], .12, .3)), (hit + .22, hit + .42, glide([-0.622, 1.268], [-0.660, 1.300], .20, .25))], SPOT)
-    I1 = _path([(0.32, 2.35, glide(a1, (-.600, 1.262), 2.03, .32))], a1); I2 = _path([(0.52, 3.15, glide(a2, (-.606, 1.256), 2.63, .22))], a2)
-    first = T.finish(dict(P=np.stack([E[0], I1[0], I2[0]], 1), V=np.stack([E[1], I1[1], I2[1]], 1), pocket=np.zeros(3, int), tin=np.array([hit + .42, 2.35, 3.15])))
+    I1 = _path([(0.35, 3.15, glide(a1, (-.600, 1.262), 2.80, .22))], a1); I2 = _path([(0.53, 2.35, glide(a2, (-.604, 1.258), 1.82, .30))], a2)      # the one in front stays in front
+    first = T.finish(dict(P=np.stack([E[0], I1[0], I2[0]], 1), V=np.stack([E[1], I1[1], I2[1]], 1), pocket=np.zeros(3, int), tin=np.array([hit + .42, 3.15, 2.35])))
     # second try: slow, dies on the lip, hangs, falls
     edge = np.array([.605, 1.269]); G = 2.25                  # through the middle of the mouth, not along the jaw
     P, V = _path([(0, G, glide(SPOT, edge, G, .035))], SPOT); d = (good - edge) / np.linalg.norm(good - edge)          # it tips over the lip towards the middle of the hole
@@ -95,7 +95,7 @@ def live(F, s, t):
     dark = 1.0 if p[2] > 0 else max(.12, 1 + p[2] / .075)
     if s.get("ball", True) and p[2] > -.085: out.append(dict(ball=skin, at=p, q=q.as_quat(), dark=dark))
     if s.get("cue", True):
-        d = np.array(s.get("cue_dir", [-.31, -.95, .085] if good else [.31, -.95, .085]), float); d /= np.linalg.norm(d); gap = cap.feather(t, hit, s.get("amp", .05), F.t(s["cue_in"]) if "cue_in" in s else None)
+        d = np.array(s.get("cue_dir", [-.31, -.95, .085] if good else [.31, -.95, .085]), float); d /= np.linalg.norm(d); gap = cap.feather(t, hit, s.get("amp", .05), F.t(s["cue_in"]) if "cue_in" in s else None, 1.35 * (s.get("speed", 1.0) if good else 1.9 * s.get("speed", 1.0)))
         if gap is not None: out.append(dict(cue="cue_good" if good else "cue", at=np.array([*SPOT, R]) + d * (R + gap), dir=d))
     if not good:
         for i in (1, 2):
@@ -103,10 +103,10 @@ def live(F, s, t):
     return out
 
 
-def confetti(x, t, cam, n=230):
+def confetti(x, t, cam, n=520):
     """paper falls through the light: real pieces at real places, turning, blurred by how far they are from the focus"""
     import cv2
-    g = np.random.default_rng(8); P = np.stack([g.uniform(-2.6, 2.6, n), g.uniform(-3.6, 5.2, n), g.uniform(1.2, 6.5, n)], 1); w, ph, v = g.uniform(3, 8, n), g.uniform(0, 6.3, n), g.uniform(.75, 1.15, n)
+    g = np.random.default_rng(8); P = np.stack([g.uniform(-2.6, 2.6, n), g.uniform(-3.6, 5.2, n), g.uniform(1.2, 13.5, n)], 1); w, ph, v = g.uniform(3, 8, n), g.uniform(0, 6.3, n), g.uniform(.75, 1.15, n)
     C = np.array([(1.5, 1.45, 1.35), (.05, .95, .32), (1.5, .95, .12), (1.5, 1.45, 1.35)])[g.integers(0, 4, n)]; P[:, 2] = P[:, 2] - v * t; P[:, 0] += .10 * np.sin(t * 2.1 + ph); P[:, 1] += .08 * np.cos(t * 1.7 + ph); q = cam.px(P)
     for i in np.argsort(-q[:, 2]):
         X, Y, d = q[i]
@@ -133,7 +133,7 @@ def effects(lab, s, x, t, cam, geo):
         _C["_dust"] = (np.clip((n - .22) * 1.5, 0, 1) * np.clip(1 - np.hypot(xx, yy), 0, 1) ** 1.3).astype(np.float32)
     m = int(2 * r); h, w = x.shape[:2]
     if m < 4: return x
-    al = cv2.resize(_C["_dust"], (m, m)) * .42 * (1 - a / .5) ** 1.5 * (1 if s.get("side") != "good" else .5); x0, y0 = int(q[0] - r), int(q[1] - r); X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(w, x0 + m), min(h, y0 + m)
+    al = cv2.resize(_C["_dust"], (m, m)) * .22 * (1 - a / .5) ** 1.5 * (1 if s.get("side") != "good" else .5); x0, y0 = int(q[0] - r), int(q[1] - r); X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(w, x0 + m), min(h, y0 + m)
     if X1 > X0 and Y1 > Y0: b = al[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0, None]; x[Y0:Y1, X0:X1] = x[Y0:Y1, X0:X1] * (1 - b) + b * np.array([.10, .30, .75], np.float32)
     return x
 

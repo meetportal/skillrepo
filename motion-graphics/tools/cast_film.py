@@ -79,6 +79,7 @@ class Lab:
 
     def mixed(self, s, t):
         P = s.get("probes", []); a, b, k = self.film.light_at(t, s); objs = self.objects(s, t); c = np.array(objs[0]["at"]) if objs else np.zeros(3)
+        if "probe_mix" in s: return self.probe_maps(s["name"], tuple(enumerate(s["probe_mix"])), a, b, round(k * 12) / 12)
         d = np.array([max(1e-3, np.linalg.norm(np.array(p) - c)) for p in P]); i = np.argsort(d)[:2]; w = 1 / d[i] ** 2; w = np.round(w / w.sum() * 24) / 24
         return self.probe_maps(s["name"], tuple((int(n), float(q)) for n, q in zip(i, w) if q > 0), a, b, round(k * 12) / 12)
 

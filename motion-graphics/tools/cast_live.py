@@ -64,7 +64,7 @@ def _cone(ox, oy, oz, dx, dy, dz, C, tmin):
     return 1e9, 0.0
 
 
-@njit(parallel=True, fastmath=True)
+@njit(parallel=True, fastmath=True, cache=True)
 def _trace(x0, y0, w, h, cam, B, F, cx, cy, lens, foc, pos0, pos1, rad, rot0, rot1, tex, which, cones0, cones1, ctex, env, soft, irr, dep, n, seed, gloss, dark, cloth_z, slack):
     """-> premultiplied rgb, alpha"""
     out = np.zeros((h, w, 4), np.float32); m = len(rad); nc = len(cones0)
@@ -138,7 +138,7 @@ def _trace(x0, y0, w, h, cam, B, F, cx, cy, lens, foc, pos0, pos1, rad, rot0, ro
     return out
 
 
-@njit(parallel=True, fastmath=True)
+@njit(parallel=True, fastmath=True, cache=True)
 def _shadow(P, N, w, h, pos, rad, cones, dirs, col, reach):
     """share of the light that still arrives at every pixel, per colour"""
     out = np.ones((h, w, 3), np.float32); nd = len(dirs)
@@ -191,7 +191,7 @@ class Live:
         p0, p1 = (np.array([o["at"] for o in b], float).reshape(-1, 3) for b in (b0, b1)); rad = np.array([o.get("r", .0286) for o in b0], float); dark = np.array([o.get("dark", 1.0) for o in b0], float)
         m0, m1 = (np.array([Rotation.from_quat(o["q"]).as_matrix() for o in b], float).reshape(-1, 3, 3) for b in (b0, b1))
         px = max([2 * r * cam.F / max(.02, cam.px(p)[0, 2]) for r, p in zip(rad, p0)] + [1]); lev = lambda t: t[min(len(t) - 1, max(0, int(math.log2(max(1, t[0].shape[1] / (px * 3.14159 * 1.15))))))]  # noqa: E731
-        T = tuple(lev(self.tex[o["ball"]]) for o in b0) or (np.zeros((4, 4, 3), np.float32),); mw, mh = max(t.shape[1] for t in T), max(t.shape[0] for t in T); T = tuple(t if t.shape[:2] == (mh, mw) else cv2.resize(t, (mw, mh)) for t in T)
+        T = tuple(lev(self.tex[o["ball"]]) for o in b0) or (np.zeros((4, 4, 3), np.float32),); mw, mh = max(t.shape[1] for t in T), max(t.shape[0] for t in T); T = tuple(t if t.shape[:2] == (mh, mw) else cv2.resize(t, (mw, mh)) for t in T); T += (T[0],) * (4 - len(T))       # always four, so the tracer is compiled once
 
         def cone(o): _, L, a, b = self.cues[o["cue"]]; d = np.array(o["dir"], float); return [*o["at"], *(d / np.linalg.norm(d)), L, a, b]
         k0, k1 = (np.array([cone(o) for o in c], float).reshape(-1, 9) for c in (c0, c1)); CT = tuple(self.cues[o["cue"]][0] for o in c0) or (np.zeros((4, 4, 3), np.float32),)
@@ -217,19 +217,39 @@ class Live:
         lens = cam.mm / cam.f / 2000.0; pts = []
         for p, r in list(zip(p0, rad)) + list(zip(p1, rad)): pts += [p + np.array(q) * r * 1.25 for q in ((-1, -1, -1), (1, -1, -1), (-1, 1, -1), (1, 1, -1), (-1, -1, 1), (1, -1, 1), (-1, 1, 1), (1, 1, 1))]
         for k in list(k0) + list(k1): pts += [k[:3] + k[3:6] * s * k[6] + np.array(q) * .02 for s in np.linspace(0, 1, 40) for q in ((-1, -1, -1), (1, 1, 1), (1, -1, 1), (-1, 1, -1))]
-        d = cam.px(np.array(pts)); d = d[d[:, 2] > .03]; bl = 0
-        if len(d): bl = float(np.max(lens * cam.F * np.abs(1 / d[:, 2] - 1 / cam.focus))); 
-        x0, y0, x1, y1 = _bounds(cam, pts, w, h, 3 + min(bl, 160))
-        if x1 <= x0 or y1 <= y0: return img
-        mv = max([float(np.linalg.norm(cam.px(b)[0, :2] - cam.px(a)[0, :2])) for a, b in zip(p0, p1)] + [0]); n = min(160, int(samples * (1 + max(0, bl - 5) / 12 + max(0, mv - 6) / 12)))
-        o = _trace(x0, y0, x1 - x0, y1 - y0, cam.at.astype(float), cam.B.astype(float), float(cam.F), cam.w / 2, cam.h / 2, lens, float(cam.focus), p0, p1, rad, m0, m1, T, np.arange(len(T)), k0, k1, CT, env, soft, irr, depth.astype(np.float32), n, 0, gloss, dark, 0.0, slack)
-        d = cam.px(np.concatenate([p0, p1]))[:, 2] if len(p0) else np.array([cam.focus]); bb = float(np.max(lens * cam.F * np.abs(1 / np.maximum(d, .02) - 1 / cam.focus)))
-        if len(p0) == 1 and (mv > 10 or bb > 10): o = cv2.GaussianBlur(o, (0, 0), min(4.0, max(mv / 16, bb / 16)))      # the fine sand of few samples in a wide blur
-        s = img[y0:y1, x0:x1]; s *= 1 - o[..., 3:]; s += o[..., :3]; return img
+        P3 = np.array(pts); d = cam.px(P3); ok = d[:, 2] > .03; coc = lens * cam.F * np.abs(1 / np.maximum(d[:, 2], .03) - 1 / cam.focus)
+        nb = 8 * 2 * len(rad); bb = float(coc[:nb].max()) if nb else 0.0; bl = float(coc[ok].max()) if ok.any() else 0.0
+        mv = max([float(np.linalg.norm(cam.px(b)[0, :2] - cam.px(a)[0, :2])) for a, b in zip(p0, p1)] + [0]); n = min(56, int(samples * (1 + max(0, bb - 5) / 12 + max(0, mv - 6) / 12)))
+        depth = depth.astype(np.float32); which = np.arange(len(T)); at, B = cam.at.astype(float), cam.B.astype(float)
+
+        def trace(x0, y0, x1, y1, n, f=1):
+            return _trace(x0 // f, y0 // f, (x1 - x0) // f, (y1 - y0) // f, at, B, float(cam.F) / f, cam.w / 2 / f, cam.h / 2 / f, lens, float(cam.focus), p0, p1, rad, m0, m1, T, which, k0, k1, CT, env, soft, irr, depth[::f, ::f] if f > 1 else depth, n, 0, gloss, dark, 0.0, slack)
+
+        def lay(o, x0, y0, x1, y1): s = img[y0:y1, x0:x1]; s *= 1 - o[..., 3:]; s += o[..., :3]
+        # sharp: the balls and the part of a cue that is nearly in focus. Far out of focus: half size with few samples, nobody can tell
+        near = np.arange(len(P3)) < nb; near |= (coc < 7) & ok; x0, y0, x1, y1 = _bounds(cam, P3[near & ok], w, h, 3 + min(max(bb, 7 if (near[nb:] & ok[nb:]).any() else 0), 160)) if (near & ok).any() else (0, 0, 0, 0)
+        sharp = x1 > x0 and y1 > y0
+        X0, Y0, X1, Y1 = _bounds(cam, P3[ok], w, h, 3 + min(bl, 160)) if ok.any() else (0, 0, 0, 0)
+        if (~near & ok).any() and X1 > X0 and Y1 > Y0:
+            X0, Y0 = X0 // 2 * 2, Y0 // 2 * 2; X1, Y1 = X0 + (X1 - X0) // 2 * 2, Y0 + (Y1 - Y0) // 2 * 2; o = np.zeros((Y1 - Y0, X1 - X0, 4), np.float32); o[:] = cv2.resize(cv2.GaussianBlur(trace(X0, Y0, X1, Y1, 36, 2), (0, 0), .8), (X1 - X0, Y1 - Y0), interpolation=cv2.INTER_LINEAR)
+            if sharp:
+                x0, y0, x1, y1 = max(x0, X0), max(y0, Y0), min(x1, X1), min(y1, Y1); q = trace(x0, y0, x1, y1, n); m = np.ones(q.shape[:2], np.float32); e = 24      # the two meet in a soft seam
+                if x0 > X0: m[:, :e] *= np.linspace(0, 1, e)[None]
+                if x1 < X1: m[:, -e:] *= np.linspace(1, 0, e)[None]
+                if y0 > Y0: m[:e] *= np.linspace(0, 1, e)[:, None]
+                if y1 < Y1: m[-e:] *= np.linspace(1, 0, e)[:, None]
+                m = m[..., None]; r = o[y0 - Y0:y1 - Y0, x0 - X0:x1 - X0]; r *= 1 - m; r += q * m
+            lay(o, X0, Y0, X1, Y1)
+        elif sharp:
+            o = trace(x0, y0, x1, y1, n)
+            if len(p0) == 1 and (mv > 10 or bb > 10): o = cv2.GaussianBlur(o, (0, 0), min(4.0, max(mv / 16, bb / 16)))      # the fine sand of few samples in a wide blur
+            lay(o, x0, y0, x1, y1)
+        return img
 
 
 def _bounds(cam, pts, w, h, m):
     if not len(pts): return 0, 0, 0, 0
-    q = cam.px(np.array(pts)); q = q[q[:, 2] > .03]
-    if not len(q): return 0, 0, 0, 0
-    return max(0, int(q[:, 0].min() - m)), max(0, int(q[:, 1].min() - m)), min(w, int(q[:, 0].max() + m) + 1), min(h, int(q[:, 1].max() + m) + 1)
+    q = (np.array(pts, float) - cam.at) @ cam.B
+    if (-q[:, 2] > .03).sum() == 0: return 0, 0, 0, 0
+    d = np.maximum(-q[:, 2], .03); x, y = cam.w / 2 + cam.F * q[:, 0] / d, cam.h / 2 - cam.F * q[:, 1] / d         # points beside or behind the lens push the box outwards, they must not drop out
+    return max(0, int(max(-9e6, x.min() - m))), max(0, int(max(-9e6, y.min() - m))), min(w, int(min(9e6, x.max() + m)) + 1), min(h, int(min(9e6, y.max() + m)) + 1)

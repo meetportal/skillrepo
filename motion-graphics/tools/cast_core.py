@@ -106,6 +106,7 @@ class Film:
         """-> state a, state b, mix. A cut may own its light: shot['light'] wins"""
         if s and s.get("light"):
             return s["light"], s["light"], 0.0
+        if s: t = min(max(t, s["t0"] + 1e-3), s["t1"] - 1e-3)          # a cut and its light change belong to the same frame
         a = b = self.lights[0]["state"]; k = 0.0
         for l in self.lights:
             if t >= l["t"]:
