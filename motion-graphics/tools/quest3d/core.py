@@ -42,7 +42,8 @@ def dprim(q, T, px, py, pz):
         k0 = math.sqrt(a * a + b * b + c * c)
         a /= q[4]; b /= q[5]; c /= q[6]
         k1 = math.sqrt(a * a + b * b + c * c)
-        return k0 * (k0 - 1) / (k1 + 1e-9) if k0 > 1e-6 else -min(q[4], q[5], q[6])
+        d = k0 * (k0 - 1) / (k1 + 1e-9) if k0 > 1e-6 else -min(q[4], q[5], q[6])
+        return max(d, -y) if q[20] > 0 else d
     if ty == CYL:
         a, b = math.sqrt(x * x + z * z) - q[4], abs(y) - q[5]
         return math.sqrt(max(a, 0.) ** 2 + max(b, 0.) ** 2) + min(max(a, b), 0.)
@@ -198,6 +199,16 @@ def surface(G, q, hitwell, px, py, pz, nx, ny, nz, tm):
         w = u / G[5] + .5 * (int(k) & 1)
         a = w - math.floor(w) - .5
         back = d + G[9] - math.floor((d + G[9] - .02) / G[4]) * G[4]
+        back = d + G[9] - math.floor((d + G[9] - .02) / G[4]) * G[4]
+        if back < .1:  # front of the stairs: smooth pale stone with a line under every tread
+            tri = min(1., max(0., abs(a) * 2 * 1.25 - .12)) * G[6]
+            fy = v / G[3] - k
+            under = math.floor(tri) / G[6] - fy
+            if under < .07:
+                return 1, .9, 0.
+            if tri - math.floor(tri) < .12:
+                return 1, -1.6, 0.
+            return 1, -.7 - 1.2 * min(1., under * 1.2), 0.
         if back > G[9] - .1:
             fy = v / G[3] - k
             au = abs(a) * G[5]
@@ -251,6 +262,14 @@ def surface(G, q, hitwell, px, py, pz, nx, ny, nz, tm):
         if z > 0 and x < -q[4] * .3 and y > q[5] * .28:
             return 22, 9., 1.
         return 21, 1.2 + q[21], q[21] * .3
+    if m == 9:  # snake head: scales, a gold stripe down the nose, pale lips
+        if y < -.45 * q[5] and q[21] < 1:
+            return 11, .1, 0.
+        if abs(x) < .1 * q[4] + .03 and z > -.2:
+            return 11, .3, 0.
+        a, b = z * 4.5 + x * 4.5, z * 4.5 - x * 4.5
+        g = min(a - math.floor(a), b - math.floor(b))
+        return (11, .2, 0.) if q[21] >= 1 else (10, .4 if g > .16 else -.8, 0.)
     if m == 13:  # wood
         a = x if abs(x) > abs(z) else z
         f = math.sin(y * 9 + a * 25) + math.sin(y * 3.1)
@@ -409,7 +428,7 @@ def render(Q, T, G, C, K, A, L, WL, tm, dith, BY, stp):
             if c > 0 and K[3] > 0 and em < 1:
                 if not blocked(Q, T, G, ex, ey, ez, K[0], K[1], K[2], 60., act2, b):
                     v += K[3] * min(1., c * 1.25)
-                    if m in (10, 11, 12, 15, 16, 23, 27, 28):  # shine
+                    if m in (9, 10, 11, 12, 15, 16, 23, 27, 28):  # shine
                         hx, hy, hz = K[0] - dx, K[1] - dy, K[2] - dz
                         l = math.sqrt(hx * hx + hy * hy + hz * hz)
                         s = (nx * hx + ny * hy + nz * hz) / l
@@ -459,6 +478,7 @@ R[2] = ramp8("#0c0820", "#1b1038", "#33184a", "#5b2a58", "#93465c")             
 R[3] = ramp8("#0a0716", "#15102a", "#2a2140")                                    # ink
 R[4] = ramp8("#2b0a1c", "#5e1026", "#a3202e", "#e0443a", "#ff8a5c")              # mouth
 R[5] = ramp8("#3a2438", "#8b6a72", "#d9c3ad", "#fff6df", "#ffffff")              # fang, bone
+R[9] = ramp8("#061a22", "#0a3a38", "#12694a", "#2f9e4f", "#86cf55", "#e3f58a")
 R[10] = ramp8("#061a22", "#0a3a38", "#12694a", "#2f9e4f", "#86cf55", "#e3f58a")  # snake green
 R[11] = ramp8("#2e1a2a", "#75452f", "#c08236", "#f0be4e", "#ffeb9a", "#fffbe0")  # snake gold
 R[12] = ramp8("#1c0826", "#5a1030", "#a81f38", "#e84a3c", "#ff9160")             # snake red
@@ -521,7 +541,7 @@ def shade(buf, BY=BAYER, fog=None, grade=None, dith=.35, outline=True, sky=None,
         wc = R[water]
         lum = refl.mean(-1) / 255
         q = np.clip(np.floor(lum * 6 + by * .4 + .4), 0, 6).astype(int)
-        out = np.where(w[..., None], wc[q] * .55 + refl * .45, out)
+        out = np.where(w[..., None], wc[q] * .72 + refl * .28, out)
         out = np.where((wat == 2)[..., None], wc[np.minimum(q + 2, 7)], out)
     if grade is not None:
         lo, hi = np.array(grade[0], float), np.array(grade[1], float)
@@ -551,8 +571,8 @@ class Scene:
     def box(s, c, h, mat, M=None, r=.03, k=0.):
         s._add(BOX, c, h, min(r, min(h) * .99), M, mat, k, bound=float(np.linalg.norm(h)))
 
-    def ell(s, c, h, mat, M=None, k=0., e21=0., e22=0.):
-        s._add(ELL, c, h, 0, M, mat, k, e21=e21, e22=e22, bound=float(max(h)) * 1.02)
+    def ell(s, c, h, mat, M=None, k=0., e21=0., e22=0., half=0.):
+        s._add(ELL, c, h, 0, M, mat, k, e20=half, e21=e21, e22=e22, bound=float(max(h)) * 1.02)
 
     def cap(s, a, b, ra, mat, rb=None, k=0., u=(0, 0), ref=(0, 0, 1)):
         a, b = np.asarray(a, float), np.asarray(b, float)

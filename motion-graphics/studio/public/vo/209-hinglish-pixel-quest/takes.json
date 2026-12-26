@@ -8,7 +8,7 @@
   ],
   "start": 0.05,
   "length": 1.25,
-  "gap_after": 0.28
+  "gap_after": 0.2
  },
  {
   "line": 1,
@@ -17,9 +17,9 @@
    1.82,
    3.62
   ],
-  "start": 1.58,
+  "start": 1.5,
   "length": 1.8,
-  "gap_after": 0.32
+  "gap_after": 0.24
  },
  {
   "line": 2,
@@ -28,9 +28,9 @@
    4.14,
    8.32
   ],
-  "start": 3.7,
+  "start": 3.54,
   "length": 4.18,
-  "gap_after": 0.38
+  "gap_after": 0.28
  },
  {
   "line": 3,
@@ -39,9 +39,9 @@
    8.88,
    10.95
   ],
-  "start": 8.26,
+  "start": 8.0,
   "length": 2.07,
-  "gap_after": 0.85
+  "gap_after": 0.76
  },
  {
   "line": 4,
@@ -50,9 +50,9 @@
    11.82,
    12.98
   ],
-  "start": 11.18,
+  "start": 10.83,
   "length": 1.16,
-  "gap_after": 0.55
+  "gap_after": 0.42
  },
  {
   "line": 5,
@@ -61,9 +61,9 @@
    20.13,
    20.95
   ],
-  "start": 12.89,
+  "start": 12.41,
   "length": 0.82,
-  "gap_after": 0.24
+  "gap_after": 0.2
  },
  {
   "line": 5,
@@ -72,9 +72,9 @@
    21.58,
    23.7
   ],
-  "start": 13.95,
+  "start": 13.43,
   "length": 2.12,
-  "gap_after": 0.38
+  "gap_after": 0.32
  },
  {
   "line": 6,
@@ -83,9 +83,9 @@
    24.23,
    24.92
   ],
-  "start": 16.45,
+  "start": 15.87,
   "length": 0.69,
-  "gap_after": 0.22
+  "gap_after": 0.2
  },
  {
   "line": 6,
@@ -94,9 +94,9 @@
    25.36,
    27.1
   ],
-  "start": 17.36,
+  "start": 16.76,
   "length": 1.74,
-  "gap_after": 0.42
+  "gap_after": 0.36
  },
  {
   "line": 7,
@@ -105,9 +105,9 @@
    37.64,
    38.74
   ],
-  "start": 19.52,
+  "start": 18.86,
   "length": 1.1,
-  "gap_after": 0.32
+  "gap_after": 0.28
  },
  {
   "line": 8,
@@ -116,9 +116,9 @@
    39.24,
    40.26
   ],
-  "start": 20.94,
+  "start": 20.24,
   "length": 1.02,
-  "gap_after": 0.42
+  "gap_after": 0.36
  },
  {
   "line": 9,
@@ -127,9 +127,9 @@
    41.12,
    43.56
   ],
-  "start": 22.38,
+  "start": 21.62,
   "length": 2.44,
-  "gap_after": 0.36
+  "gap_after": 0.32
  },
  {
   "line": 10,
@@ -138,9 +138,9 @@
    43.94,
    44.96
   ],
-  "start": 25.18,
+  "start": 24.38,
   "length": 1.02,
-  "gap_after": 0.36
+  "gap_after": 0.34
  },
  {
   "line": 11,
@@ -149,9 +149,9 @@
    45.39,
    46.16
   ],
-  "start": 26.56,
+  "start": 25.74,
   "length": 0.77,
-  "gap_after": 0.13
+  "gap_after": 0.12
  },
  {
   "line": 11,
@@ -160,8 +160,8 @@
    46.29,
    47.3
   ],
-  "start": 27.46,
+  "start": 26.63,
   "length": 1.01,
-  "gap_after": 0.0
+  "gap_after": 0
  }
 ]
