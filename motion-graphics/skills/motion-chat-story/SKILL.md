@@ -70,7 +70,7 @@ tools/chat.sh finish 210-english-my-chat my-name
 
 Voice first (`motion-voice`): `studio/public/vo/<id>/vo.wav` and `words.json`. Then plan and `check`, `look` at everything, fix, and only then full plates. Changing `chat_props.py`, `place.py`, a phone's place or a cast entry makes the plates of that room new. In a remote session run plates and film detached and wait in the same turn.
 
-TIMES
+Times on four cores without a graphics card: `look` of a whole film 6 minutes; full plates: a still 60 s, one key of a path 40 s (3 s of flight = 24 keys, 17 minutes), a run 8 to 20 s a frame; developing 1 to 2 s a frame, a fast flight up to 17 s. The reference film, 28.6 s with 15 shots and 290 traced frames: plates 100 minutes, developing 17, finish 6. Changes to words, chat timing or grade: only the parts they are in, `film <id> 3,4`.
 
 ## film.json
 
