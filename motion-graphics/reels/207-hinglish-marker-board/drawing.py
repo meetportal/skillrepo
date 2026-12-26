@@ -139,7 +139,7 @@ def van(col=WHITE, dark='#cfc7b4', seed=1, mark=RED, text=None, ppc=130, face=1)
     """side view, drives to the right (face 1) or left (-1)"""
     s = Sheet(4.6, 2.95, ppc, seed=seed); fx = lambda p: [(x * face, y) for x, y in p]
     body = fx([(-2.2, .42), (-2.2, 2.65), (-2.0, 2.8), (.75, 2.8), (1.35, 2.62), (1.9, 1.65), (2.22, 1.42), (2.25, .42)]); s.fill(body, col, ang=3, pen=.4); s.fill(fx([(-2.2, .42), (-2.2, .78), (2.25, .78), (2.25, .42)]), dark, ang=2, pen=.3)
-    s.hatch(fx([(-2.2, .8), (-2.2, 1.15), (.5, 1.0), (.5, .8)]), 50, .14, .028); s.line(body, .085, closed=True)
+    if not text: s.hatch(fx([(-2.2, .8), (-2.2, 1.15), (.5, 1.0), (.5, .8)]), 50, .14, .028); s.line(body, .085, closed=True)
     g = fx([(.95, 1.55), (.95, 2.42), (1.22, 2.42), (1.68, 1.55)]); s.fill(g, '#2d4a55', pen=.2, sil=False); s.light(g, .35); s.line(g, .05, closed=True); s.line(fx([(1.05, 1.7), (1.2, 2.2)]), .04, WHITE, sil=False)
     s.line(fx([(.75, .5), (.75, 2.75)]), .045, sil=False); s.fill([(2.12 * face + .09 * math.cos(a), 1.12 + .13 * math.sin(a)) for a in np.linspace(0, 6.28, 14)], YEL, pen=.1); s.light(s.oval(2.12 * face, 1.12, .1, .14), 1.)
     if text:
@@ -235,6 +235,9 @@ def roads(kind, seed=1):
         for y in np.arange(a + 1, b - 1, 2.6): s.line([(x, y + oy), (x, y + 1.3 + oy)], .17, WHITE if kind == 0 else YEL)
     if kind == 0:
         for x in np.arange(-2.2, 2.4, .8): s.fill(s.rect(x - .2, 11.0 + oy, .42, 1.5), WHITE, pen=.3)
+    if kind == 0:             # scribbled lawns between the roads
+        for x, y, a, b in ((-12, -8, 7.5, 2.8), (12, -8.4, 7.5, 2.6), (-12, 3.3, 7.8, 1.9), (12, 3.3, 7.8, 1.9), (-7, -19.5, 4, 2), (9, -20, 6, 2.2), (-13, 16.5, 7, 3.2), (14, 16.5, 6.5, 3.2)):
+            q = np.linspace(0, 6.283, 40); s.fill(np.stack([x + a * np.sign(np.cos(q)) * np.abs(np.cos(q)) ** .6, y + oy + b * np.sign(np.sin(q)) * np.abs(np.sin(q)) ** .6], 1), '#8fae5a', ang=24, pen=.5, cover=.955)
     for _ in range(150):      # grass strokes and pebbles
         x, y = s.rng.uniform(-45, 45), s.rng.uniform(1, H - 1); q = s.px([(x, y)])[0].astype(int)
         if m[max(0, q[1] - 24):q[1] + 24, max(0, q[0] - 24):q[0] + 24].any(): continue

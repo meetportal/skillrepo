@@ -223,6 +223,7 @@ def trace(W, H, cam, Q, QT, QP, buf, meta, tcnt, tlst, TS, tw, scnt, slst, lcnt,
                                 off = 0. if onp == 0 else 17.3
                                 samp(buf, meta, 0, (px + off) / 40., (py + off) / 40., math.log2(max(1e-6, best * pixang * meta[0, 0] / 40.)) - .3, True, c8)
                                 al[0] = c8[0]; al[1] = c8[1]; al[2] = c8[2]
+                                if onp == 1: al[0] = min(.95, al[0] * P[37]); al[1] = min(.95, al[1] * P[38]); al[2] = min(.95, al[2] * P[39])
                                 # ink lying on the sheet, in drawing order
                                 for j in range(a0, a1):
                                     q = tlst[j]
@@ -246,6 +247,7 @@ def trace(W, H, cam, Q, QT, QP, buf, meta, tcnt, tlst, TS, tw, scnt, slst, lcnt,
                             ku = (QP[k, q, 7] + hs * QP[k, q, 9] + off) / 40.; kv = (QP[k, q, 8] + hr * QP[k, q, 10] + off) / 40.
                             samp(buf, meta, 0, ku, kv, math.log2(max(1e-6, best * pixang * meta[0, 0] / 40.)) - .3, True, c8)
                             al[0] = c8[0]; al[1] = c8[1]; al[2] = c8[2]; thin = .22
+                            if QT[q, 3] == 1: al[0] = min(.95, al[0] * P[37]); al[1] = min(.95, al[1] * P[38]); al[2] = min(.95, al[2] * P[39])
                             if not back:
                                 pr = QP[k, q, 0]; a = k8[3]
                                 if pr < 1: a *= min(1., max(0., (pr - k8[6]) * 60.))
@@ -269,7 +271,7 @@ def trace(W, H, cam, Q, QT, QP, buf, meta, tcnt, tlst, TS, tw, scnt, slst, lcnt,
                             al[0] = LC[i, s, 0]; al[1] = LC[i, s, 1]; al[2] = LC[i, s, 2]; gl = LC[i, s, 3]
                             if LC[i, s, 4] == 1:       # paper roll skin
                                 ang = math.atan2((px - LP[k, i, 0]), pz - LP[k, i, 2]) * LR[i, s, 1]
-                                samp(buf, meta, 0, (LP[k, i, 0] - ang + 17.3) / 40., (py + 17.3) / 40., math.log2(max(1e-6, best * pixang * meta[0, 0] / 40.)), True, c8); al[0] = c8[0]; al[1] = c8[1]; al[2] = c8[2]
+                                samp(buf, meta, 0, (LP[k, i, 0] - ang + 17.3) / 40., (py + 17.3) / 40., math.log2(max(1e-6, best * pixang * meta[0, 0] / 40.)), True, c8); al[0] = min(.95, c8[0] * P[37]); al[1] = min(.95, c8[1] * P[38]); al[2] = min(.95, c8[2] * P[39])
                             elif LC[i, s, 4] == 2:     # end of the roll: layers of paper
                                 rr_ = LR[i, s, 1] + fr * (LR[i, s + 1, 1] - LR[i, s, 1]); g = .72 + .28 * math.sin(rr_ * 42 + math.atan2(px - LP[k, i, 0], pz - LP[k, i, 2]))
                                 al[0] *= g; al[1] *= g; al[2] *= g
@@ -426,7 +428,7 @@ class Engine:
         lst = np.concatenate(lst).astype(np.int32) if cnt[-1] else np.zeros(1, np.int32)
         P = np.zeros(40); P[0], P[1], P[2] = ap, dist, S0.get('turn', s.room.turn); P[3:6] = L; P[6:9] = np.array(S0['sun']['col'], float); P[9] = S0['sun'].get('soft', .02); P[12:15] = lp
         if S0.get('lamp'): P[15:18] = S0['lamp']['col']; P[18] = lr; P[19] = S0['lamp'].get('cone', .35)
-        P[20] = p; P[21] = S0.get('bounce', .8); P[24:27] = e1; P[27:30] = e2; gb = S0.get('gobo', (120., 0., 0.)); P[30], P[31], P[32] = gb; am = np.array(S0.get('ambient', (1, 1, 1)), float); P[33:36] = am; P[36] = S0.get('table', 78.)
+        P[20] = p; P[21] = S0.get('bounce', .8); P[24:27] = e1; P[27:30] = e2; gb = S0.get('gobo', (120., 0., 0.)); P[30], P[31], P[32] = gb; am = np.array(S0.get('ambient', (1, 1, 1)), float); P[33:36] = am; P[36] = S0.get('table', 78.); P[37:40] = S0.get('fresh_tint', (1.18, 1.34, 1.62))
         a0, b0 = S0.get('sheet', ((-60, 60), (-30, 60))); fr = S0.get('fresh', (1, 0)); G = np.array([*a0, *b0, *fr], float)
         bg = np.array(S0.get('backdrop', am), F); alb = np.zeros((H, W, 3), F); ir = np.zeros_like(alb); rest = np.zeros_like(alb); spp = np.zeros((H, W), np.int32); coc = np.zeros((H, W), F)
         trace(W, H, cam, Q, QT, QP, s.buf, s.meta, cnt, lst, TS, tw, sc, sl, lc, ll, nc, nll, LP, LA, LB, LR, LN, LC, nl, G, s.room.full * bg, s.room.small * bg, s.room.sh, s.gobo, P, SEQ, lo, hi, thr, seed, alb, ir, rest, spp, coc)

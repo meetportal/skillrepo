@@ -18,11 +18,11 @@ def drawings():
              t0=lambda: d.tree(4), t1=lambda: d.tree(14, 4.4, '#6c9a3c'), t2=lambda: d.tree(24, 6.2, '#3f7f45'), p0=lambda: d.palm(5), p1=lambda: d.palm(15, 8.6),
              so0=lambda: d.small_office(d.TEAL, d.DTEAL, 0, 3), so1=lambda: d.small_office(d.YEL, d.ORG, 1, 4), so2=lambda: d.small_office(d.PINK, d.VIO, 2, 5),
              v0=lambda: d.van(d.TEAL, d.DTEAL, 3, d.YEL), v1=lambda: d.van(d.YEL, d.ORG, 4, d.RED), v2=lambda: d.van(d.PINK, d.VIO, 5, d.PINK), v0f=lambda: d.van_front(d.TEAL, d.DTEAL, 3, d.YEL), v1f=lambda: d.van_front(d.YEL, d.ORG, 4, d.RED), v2f=lambda: d.van_front(d.PINK, d.VIO, 5, d.PINK), rep=lambda: d.van_front('#45b35c', '#23743a', 6, d.GREEN, ppc=220, text='REPLY'),
-             w_ekhi=lambda: d.word('EK HI', 4.4, d.YEL, 90), w_list=lambda: d.word('POORI LIST', 6.2, d.WHITE, 80, fit=16.8, track=.04), w_reply=lambda: d.word('REPLY!', 5.8, d.GREEN, 90, fit=11.4, legs=3.6),
+             w_ekhi=lambda: d.word('EK HI', 3.5, d.YEL, 90), w_list=lambda: d.word('POORI LIST', 6.2, d.ORG, 80, fit=16.8, track=.04), w_reply=lambda: d.word('REPLY!', 5.8, '#4cc862', 90, fit=11.4, legs=3.6),
              w_free=lambda: d.word('FREE MEIN', 5.0, d.YEL, 75, light=.3, fit=18.5, legs=17.2), w_start=lambda: d.word('START KARO', 5.0, d.WHITE, 75, light=.3, fit=18.5, legs=11.6), b_site=lambda: d.banner(['mailinfra.co'], 18.5, 3.7, d.BLUE, [d.WHITE], 75, legs=7.4, sizes=[2.35], light=.5), b_pay=lambda: d.banner(['PAISE TAB,', 'JAB KAAM KARE.'], 18.5, 6.9, d.WHITE, [d.INK, d.RED], 75, legs=.35, sizes=[2.5, 2.5], light=.0),
              w_roz=lambda: d.word('ROZ THODI', 4.6, d.WHITE, 90, fit=13.2))
     for i, c in enumerate('JAM'): D[f'j{i}'] = (lambda c=c, i=i: d.word(c, 9.5, d.RED, 80, .2, seed=20 + i))
-    for i, c in enumerate('MAILINFRA'): D[f'm{i}'] = (lambda c=c, i=i: d.word(c, 6.0, d.WHITE, 85, .24, seed=30 + i, light=.5, edgecol=d.BLUE, legs=10.5))
+    for i, c in enumerate('MAILINFRA'): D[f'm{i}'] = (lambda c=c, i=i: d.word(c, 6.0, d.WHITE, 85, .24, seed=30 + i, light=.5, edgecol=d.BLUE, legs=11.5))
     for i, c in enumerate((d.RED, d.YEL, d.TEAL, d.PINK, d.WHITE, d.GREEN)): D[f'c{i}'] = (lambda c=c, i=i: d.dot(c, i))
     FLAT = dict(road0=lambda: d.roads(0), road1=lambda: d.roads(1, 3), ring=lambda: d.ring(10.2, 5.6), rang=lambda: d.rangoli(), curb=lambda: _curb(d))
     return D, FLAT
@@ -34,7 +34,7 @@ def _curb(d):
 
 META, TRACK = {}, {}
 # strokes the marker makes on screen: progress over time, first and last moment, width (for the sound)
-MARKER = dict(curb=(lambda t: cl((-7.0 + 18.8 * io((t + .45) / 1.95) + 15.6) / 32), 0., 1.45, .008), ring=(lambda t: ss((t - w(5) + .1) / 1.3), w(5) - .1, w(5) + 1.2, .008), spam=(lambda t: cl((t - w(24) + .06) / 1.62), w(24) - .06, w(24) + 1.56, .016))
+MARKER = dict(curb=(lambda t: cl((1.0 + 10.6 * io((t + .45) / 1.95) + 15.6) / 32), 0., 1.45, .008), ring=(lambda t: ss((t - w(5) + .1) / 1.3), w(5) - .1, w(5) + 1.2, .008), spam=(lambda t: cl((t - w(24) + .06) / 1.62), w(24) - .06, w(24) + 1.56, .016))
 
 
 # ---------------------------------------------------------------- moving helpers
@@ -50,6 +50,12 @@ def shake(t, at, amp=.5): x = t - at; return (0, 0) if x < 0 or x > .8 else (amp
 def path(pts, x):
     """smooth way through points (t, x, y, z)"""
     p = np.array(pts, float); return tuple(np.interp(x, p[:, 0], p[:, i]) for i in range(1, p.shape[1]))
+
+
+def sway(pts, x):
+    """the same, but without corners"""
+    from scipy.interpolate import PchipInterpolator
+    p = np.array(pts, float); return tuple(float(v) for v in PchipInterpolator(p[:, 0], p[:, 1:])(cl(x)))
 
 
 def item(tex, x, y, z=0., **k): return dict(tex=tex, at=(x, y, z), size=META[tex], **k)
@@ -124,7 +130,8 @@ def town1(t, glow=0., hop=None, lift=None):
     for i, (n, x, y) in enumerate(TOWN1):
         ro = R0 + RD * np.interp((x + 5 + 34) / 84, [ss(q) for q in np.linspace(0, 1, 40)], np.linspace(0, 1, 40)); at = max(AT.get(n, 0), ro + .10 + .012 * y)
         l = pop(t, at) if lift is None else lift(n, x, y, i)
-        o.append(item(n, x, y, hop(x, y) if hop else 0., lift=l, sheet=1, glow=glow(x, y) if callable(glow) else glow))
+        seen = roll_x(t) > x + META[n][0] / 2 - 4.0      # still under the roll until then
+        o.append(item(n, x, y, (hop(x, y) if hop else 0.) if seen else -60., lift=l, sheet=1, glow=glow(x, y) if callable(glow) else glow))
     return o
 
 
@@ -163,21 +170,21 @@ def scene(t):
 
 
 def _shehar(t, u, a, S):
-    k = ss((t + .3) / 2.5); tip = -7.0 + 18.8 * io((t + .45) / 1.95)
-    S['cam'] = (mix((-6.5, -24.5, 6.2), (-2.0, -25, 13.5), k), mix((1.9, 6, 7.4), (0, 10, 6.6), k), mix(45, 42, k))
+    k = ss((t + .3) / 2.5); tip = 1.0 + 10.6 * io((t + .45) / 1.95)
+    S['cam'] = (mix((-4.2, -14.5, 5.2), (-2.0, -25, 13.5), k), mix((1.0, 12, 7.2), (0, 10, 6.6), k), mix(49, 42, k))
     S['items'] = ground0() + [dict(tex='curb', at=(3.4, -16.2), size=META['curb'], decal=True, sheet=0, prog=cl((tip + 15.6) / 32), wet=1., dry=2.)]
-    S['items'] += town0(lambda n, x, y, i: pop(t, -.62 + (y + 12) * .036 + abs(x) * .010) if n != 'po' else 90 - 22 * math.exp(-max(0, t) * 4.5) * math.cos(8 * t))
-    S['lathes'] = [marker((3.5, tip, .0 + 7 * ss((t - 1.35) / .5)), 24, -35, '#d8241c')]
-    S['items'] = [q for q in S['items'] if not (q['tex'] == 'p0' and q['at'][1] < -5)]; S['focus'] = 34; S['ap'] = .24
+    S['items'] += town0(lambda n, x, y, i: pop(t, -.95 + (y + 12) * .036 + abs(x) * .010) if n != 'po' else 90 - 22 * math.exp(-max(0, t) * 4.5) * math.cos(8 * t))
+    S['lathes'] = [marker((3.5, tip, .0 + 7 * ss((t - 1.35) / .5)), 20, 35, '#d8241c')]
+    S['items'] = [q for q in S['items'] if q.get('decal') or not (q['at'][1] < -5 or (q['at'][1] < 0 and abs(q['at'][0]) < 6))]; S['focus'] = mix(26, 36, k); S['ap'] = .16
 
 
 def _ek_hi(t, u, a, S):
-    k = io(u); S['cam'] = (mix((15.5, -11.5, 3.6), (7.0, -19.0, 6.2), k), mix((.2, 13, 7.4), (.2, 12, 6.7), k), 42)
-    p = ss((t - w(5) + .1) / 1.3); T = TRACK['ring']; m = np.interp(p * .985, T[:, 0], T[:, 1]), np.interp(p * .985, T[:, 0], T[:, 2]); lifted = 18 * ss((t - w(5) - 1.15) / .4)
+    k = ss((t - a) / 1.55); S['cam'] = (mix((13.5, -7.5, 5.6), (5.6, -11.5, 4.4), k * .9 + u * .1), mix((-.4, 13, 7.0), (-.1, 13, 5.4), k), mix(48, 53, k), mix(0, -3, k))
+    p = ss((t - w(5) + .1) / 1.3); T = TRACK['ring']; m = np.interp(p * .985, T[:, 0], T[:, 1]), np.interp(p * .985, T[:, 0], T[:, 2]); lifted = 34 * ss((t - w(5) - 1.12) / .55)
     S['items'] = ground0() + [dict(tex='ring', at=(0, 6.6), size=META['ring'], decal=True, sheet=0, prog=p, wet=1., dry=1.2)] + town0(lambda n, x, y, i: 90. + 2.5 * math.sin(t * 7 + i) * math.exp(-(t - a) * 3), skip=())
     S['items'] = [q for q in S['items'] if q.get('decal') or not (q['at'][1] < 8 and abs(q['at'][0]) < 24)]
-    S['items'] += [rise('w_ekhi', 2.1, -.4, t, w(7) - .1)]
-    S['lathes'] = [marker((m[0], 6.6 + m[1], lifted), 28, -20 - 40 * p, '#d8241c')]; S['focus'] = 24; S['ap'] = .17
+    S['items'] += [rise('w_ekhi', 2.2, .4, t, w(7) - .1)]
+    S['lathes'] = [marker((m[0], 6.6 + m[1], lifted), 28, -20 - 40 * p, '#d8241c')]; S['focus'] = 18; S['ap'] = .11
 
 
 def _cold_email(t, u, a, S):
@@ -192,28 +199,28 @@ ROUTES = [([(0.8, 12), (0.8, 8.2), (45, 8.2)], 'r'), ([(-.8, 12), (-.8, 9.6), (-
 
 
 def _poori_list(t, u, a, S):
-    k = io(u * .96 + .02); S['cam'] = (mix((9, -30, 18), (-9, -31, 36), k), mix((-1.6, 1, 3), (0, 3, 0), k), mix(45, 43, k))
-    S['items'] = ground0() + [q for q in town0(lambda *q: 90.) if not (q['tex'] in ('p0', 't1') and q['at'][1] < -5)]
+    k = io(u * .96 + .02); S['cam'] = (mix((9, -30, 18), (-9, -31, 36), k), mix((-1.6, -.5, .2), (0, 1.0, -1.5), k), mix(45, 43, k))
+    S['items'] = ground0() + [q for q in town0(lambda *q: 90.) if not (q['at'][1] < -5 and abs(q['at'][0]) < 13)]
     for j, (r, _) in enumerate(ROUTES): S['items'] += flow(t, a - 1.5 + .08 * j, .29, 14, r, 14 + j % 3, ['vanf', 'van', 'vanl'])
     S['items'] += [item('w_list', 0, -12.2, 0 if t > w(17) - .1 else -60, lift=min(66, pop(t, w(17) - .1) * .72))]; S['focus'] = None; S['ap'] = .3
 
 
 def _jam(t, u, a, S):
-    r = np.random.default_rng(3); sh = shake(t, w(23) + .02, .5); S['cam'] = ((1.2 + sh[0], -58 + 3.5 * out(u), 17 + sh[1]), (0 + sh[0] * .4, 0, 7.6), 23.3, .6 * sh[0])
+    r = np.random.default_rng(3); sh = shake(t, w(23) + .02, .5); S['cam'] = ((1.2 + sh[0], -60 + 8 * u, 17 + sh[1]), (0 + sh[0] * .4, 0, 7.6), 23.3, .6 * sh[0])
     S['items'] = ground0() + [q for q in town0(lambda *q: 90.) if not (q['at'][1] < 12 and abs(q['at'][0]) < 9.5)]
     for j, y in enumerate((-17.5, -14.2, -11, -7.8, 1.5, 5.)):
         n = 5
         for m in range(n):
             x = (m - (n - 1) / 2) * 3.9 + (.9 if j % 2 else -.6) + r.uniform(-.3, .3); f = r.random(); nm = 'vanf' if f < .42 else ('van' if f < .72 else 'vanl' if f < .9 else 'auto'); ph = r.uniform(0, 6)
-            S['items'].append(item(nm, x, y, .12 * abs(math.sin(t * 16 + ph)) * math.exp(-3 * u), lean=r.uniform(-5, 5) + 1.4 * math.sin(t * 21 + ph) * math.exp(-2.5 * u), yaw=r.uniform(-10, 10)))
+            S['items'].append(item(nm, x, y, .16 * abs(math.sin(t * 13 + ph)) * (.45 + .55 * math.exp(-3 * u)), lean=r.uniform(-5, 5) + 1.5 * math.sin(t * 17 + ph) * (.4 + .6 * math.exp(-2.5 * u)), yaw=r.uniform(-10, 10)))
     for j, x in enumerate((-5.9, .0, 6.3)):
-        q = cl((t - w(23) + .14 - .05 * j) / .16); S['items'].append(item(f'j{j}', x, -3.4 + .4 * j, 9 * (1 - q) ** 2 + 2.6, lean=(-5, 3, -4)[j] * q, yaw=(4, -3, 5)[j]))
+        q = cl((t - w(23) + .14 - .05 * j) / .16); S['items'].append(item(f'j{j}', x, -3.4 + .4 * j, 9 * (1 - q) ** 2 + 2.6, lean=(-5, 3, -4)[j] * q + .8 * math.sin(t * 19 + j) * (q >= 1), yaw=(4, -3, 5)[j]))
     S['focus'] = 55; S['ap'] = .7
 
 
 def _spam(t, u, a, S):
     p = cl((t - w(24) + .06) / 1.62); T = TRACK['spam']; x, z = np.interp(p * .985, T[:, 0], T[:, 1]), np.interp(p * .985, T[:, 0], T[:, 2]); hit = w(30) + .06; sh = shake(t, hit + .33, .8); k = ss(u * 1.1); z2 = out((t - hit - .15) / 1.1)
-    S['cam'] = (mix(mix((-8.5, -10.5, 4.6), (1.5, -15.0, 6.4), k), (2.5, -30, 17), z2), mix(mix((-1.2, 13, 6.4), (0, 13, 6.4), k), (0, 9, 2.5), z2), mix(38, 42, z2), sh[0]); S['cam'] = ((S['cam'][0][0] + sh[0], S['cam'][0][1], S['cam'][0][2] + sh[1]), *S['cam'][1:])
+    S['cam'] = (mix(mix((-8.5, -10.5, 4.6), (1.5, -15.0, 6.4), k), (2.5, -30, 17), z2), mix(mix((-1.2, 13, 6.4), (0, 13, 6.4), k), (0, 9, 2.5), z2), mix(38, 42, z2), sh[0] + 3.5 * k * (1 - z2)); S['cam'] = ((S['cam'][0][0] + sh[0], S['cam'][0][1], S['cam'][0][2] + sh[1]), *S['cam'][1:])
     def lift(n, X, Y, i): d = math.hypot(X, Y - 13.4); return fall(t, hit + (0 if n == 'po' else .10 + d * .017))
     S['items'] = ground0() + [dict(tex='ring', at=(0, 6.6), size=META['ring'], decal=True, sheet=0)] + town0(lift)
     for q in S['items']:
@@ -226,30 +233,30 @@ def _spam(t, u, a, S):
 
 def _naya_kaagaz(t, u, a, S):
     rx = roll_x(t); k = io(u * 1.02); S['fresh'] = (-46, rx); R = 4.3
-    S['cam'] = (path([(0, -21, -25, 8.4), (.2, -14, -25, 8.2), (.45, 1, -24.5, 8.8), (.7, 4.2, -23.6, 10.2), (1, 1.6, -21.5, 11.4)], u), path([(0, -14, 8, 5.4), (.2, -5, 8, 5.6), (.45, 4, 8, 5.4), (.7, 1.6, 8, 5.4), (1, .2, 8, 5.6)], u), 45)
-    old = [dict(tex=n, at=(x, y), size=META[n], decal=True, sheet=0) for n, x, y in TOWN]
+    S['cam'] = (sway([(0, -15, -25, 33), (.18, -10, -25, 32), (.42, 1, -26, 23), (.68, 6.5, -23, 9.5), (1, 5.2, -17.5, 4.2)], u), sway([(0, -11, 5, 0), (.18, -4, 5, 0), (.42, 4, 6, 2.0), (.68, 1.4, 8, 5.2), (1, .5, 9, 6.1)], u), 46)
+    old = [dict(tex=n, at=(x, y), size=META[n], decal=True, sheet=0) for n, x, y in TOWN if n != 'po'] + [dict(tex=n, at=(0, 13.4), size=META[n], decal=True, sheet=0) for n in ('poshut', 'spam')]
     S['items'] = ground0() + old + ground1() + town1(t)
     c = (.60, .40, .20); S['lathes'] = [dict(at=(rx, -24.4, R), axis=(0, 1, 0), rings=[(0, .001, .03, .02, .02, 0), (0.001, 1.1, .42, .27, .13, 0), (.0015, 1.5, *c, 0, 2), (.002, R, *c, 0, 1), (72.8, R, *c, 0, 2), (72.801, .01)])]
-    S['focus'] = 29; S['ap'] = .25
+    S['focus'] = float(np.interp(u, [0, .42, .68, 1], [44, 38, 32, 25])); S['ap'] = .2
 
 
 def _domain(t, u, a, S):
     pt = [(0, -9.8, -5.0, 7.7), (.24, -6.5, -5.4, 7.4), (.36, -4.6, -3.6, 7.4), (.56, .2, 2.6, 7.4), (.68, 2.2, .8, 7.4), (.90, 6.9, -4.2, 7.4), (1, 7.2, -4.5, 7.5)]
-    s = path([(0, .06), (.18, .24), (.30, .38), (.46, .56), (.60, .70), (.80, .92), (1, 1.)], u)[0]; x, y, z = path(pt, s); tx = path([(0, -6.9), (.24, -6.6), (.56, .3), (.92, 7.), (1, 7.)], s)[0]
+    s = sway([(0, .10), (.20, .24), (.36, .54), (.48, .57), (.66, .88), (.76, .93), (1, 1.)], u)[0]; x, y, z = path(pt, s); tx = path([(0, -6.9), (.24, -6.6), (.56, .3), (.92, 7.), (1, 7.)], s)[0]
     S['cam'] = ((x, y, z), (tx, y + 10, 7.0), 45); S['fresh'] = (-46, 60)
     lit = [w(42), w(44) + .1, w(46)]
     def glow(X, Y): return max([.0] + [1.2 * ss((t - lit[j] + .1) / .12) if abs(X - OFF[j][0]) < .1 and abs(Y - OFF[j][1]) < .1 else 0 for j in range(3)])
-    S['items'] = ground1() + town1(t, glow, hop=lambda X, Y: max([0.] + [.45 * max(0., math.sin(cl((t - lit[j] + .1) / .3) * math.pi)) if abs(X - OFF[j][0]) < .1 and abs(Y - OFF[j][1]) < .1 else 0 for j in range(3)])); S['focus'] = 10; S['ap'] = .22
+    S['items'] = ground1() + town1(t, glow, hop=lambda X, Y: max([0.] + [.45 * max(0., math.sin(cl((t - lit[j] + .1) / .3) * math.pi)) if abs(X - OFF[j][0]) < .1 and abs(Y - OFF[j][1]) < .1 else 0 for j in range(3)])); S['items'] = [q for q in S['items'] if q['tex'] != 't1']; S['focus'] = 10; S['ap'] = .22
 
 
 def _roz_thodi(t, u, a, S):
-    k = ss(u); S['cam'] = (mix((-12.5, -22.5, 14.0), (-7.0, -25.5, 16.5), k), mix((-.2, 3, 2.0), (0, 3, 1.4), k), 42); S['fresh'] = (-46, 60); S['items'] = ground1() + town1(t, .05)
+    k = ss(u); S['cam'] = (mix((-12.5, -22.5, 14.0), (-7.0, -25.5, 16.5), k), mix((-.2, 2.4, .4), (0, 2.4, -.2), k), 43); S['fresh'] = (-46, 60); S['items'] = ground1() + town1(t, .05)
     for j, (n, nf, d) in enumerate((('v0', 'v0f', 0.), ('v1', 'v1f', .42), ('v2', 'v2f', .84))):
         X, Y = OFF[j]; S['items'] += flow(t, a - .5 + d, 1, 1, [(X, Y - .4), (X + .2, .2), (45, -.2)], 8.5, [nf, n, n])
     S['items'] += [rise('w_roz', -2.9, -7.6, t, w(47) - .12)]; S['focus'] = 23; S['ap'] = .17
 
 
-def confetti(t, at, n=60):
+def confetti(t, at, n=130):
     r = np.random.default_rng(6); o = []
     for i in range(n):
         x0 = r.uniform(-6, 6); vx, vy, vz = r.uniform(-11, 11), r.uniform(-1, 9), r.uniform(20, 36); q = max(0., t - at - r.uniform(0, .12)); k = (1 - math.exp(-1.6 * q)) / 1.6; z = 5 + vz * k - 11 * q * q; f = r.uniform(3, 8); g = r.uniform(0, 6)
@@ -260,7 +267,7 @@ def confetti(t, at, n=60):
 def _reply(t, u, a, S):
     k = out(u); S['cam'] = (mix((2.5, -27, 3.6), (-3.5, -24.4, 4.6), k), mix((0, 5, 6.4), (0, 5, 6.2), k), 41); S['fresh'] = (-46, 60)
     hop = lambda X, Y: 1.1 * abs(math.sin((t - w(52)) * 9 + X * .4)) * math.exp(-max(0, t - w(52)) * 2.2) if t > w(52) else 0.
-    S['items'] = ground1() + town1(t, .05, hop=hop); y = path([(20.6, 4.), (w(50) + .16, -9.6), (30, -9.6)], t)[0]; b = up(t, w(50) + .1, 3.4, 6)
+    S['items'] = ground1() + town1(t, .05, hop=hop); y = path([(20.6, 4.), (w(50) + .16, -13.2), (30, -13.2)], t)[0]; b = up(t, w(50) + .1, 3.4, 6)
     S['items'] = [q for q in S['items'] if q['tex'] != 'so1'] + [item('so1', *OFF[1], hop(*OFF[1]), sheet=1, glow=.05)]
     S['items'] += [rise('w_reply', -.5, -4.6, t, w(50) - .1), dict(item('rep', 0, y, .25 * abs(math.sin(t * 15)) * math.exp(-2 * max(0, t - w(50)))), lean=2 * math.sin(t * 18) * math.exp(-3 * max(0, t - w(50))))]; S['items'] += confetti(t, w(50) + .05); S['focus'] = 16; S['ap'] = .16
 
@@ -269,14 +276,14 @@ MW = 'MAILINFRA'
 
 
 def _mailinfra(t, u, a, S):
-    k = io(u); S['cam'] = (mix((13, -23, 7.5), (-2.0, -31, 15.5), k), mix((0, 14, 8.0), (0, 16, 8.4), k), 42); S['fresh'] = (-46, 60)
+    k = out(u * 1.15); S['cam'] = (mix((-19, -15, 24), (2.4, -30, 5.8), k), mix((-1, 10, 4.0), (.7, 16, 8.6), k), mix(44, 45, k), mix(-3, 1, k)); S['fresh'] = (-46, 60)
     g = lambda X, Y: ss((t - 22.75 - .012 * (abs(X) + Y)) / .15) * 1.15
     S['items'] = ground1() + town1(t, g, lift=lambda n, X, Y, i: 90.); adv = [META[f'm{j}'][0] - 1.02 for j in range(9)]; tot = sum(adv); x = -tot / 2
-    for j in range(9): S['items'].append(rise(f'm{j}', x + adv[j] / 2, 19.6 + .01 * j, t, w(55) - .14 + .04 * j, sheet=1, glow=ss((t - w(56) - .04 * j) / .15) * .9)); x += adv[j]
-    S['items'] += flow(t, 21.6, .9, 5, [(-40, -.6 + .2), (45, .2)], 9, ['v0f', 'v1', 'v1']); S['focus'] = 48; S['ap'] = .4
+    for j in range(9): S['items'].append(rise(f'm{j}', x + adv[j] / 2, 19.6 + .01 * j, t, w(55) - .24 + .026 * j, sheet=1, glow=ss((t - w(56) - .04 * j) / .15) * .9)); x += adv[j]
+    S['items'] += flow(t, 21.6, .9, 5, [(-40, -.6 + .2), (45, .2)], 9, ['v0f', 'v1', 'v1']); S['focus'] = mix(34, 47, k); S['ap'] = .22
 
 
 def _offer(t, u, a, S):
-    k = ss((t - a) / 3.2); S['cam'] = (mix((9.5, -31, 7.0), (0.8, -38.5, 13.5), k), mix((0, -4, 12.4), (0, -4, 10.6), k), 37.5); S['fresh'] = (-46, 60); S['items'] = ground1() + [q for q in town1(t, 1.1, lift=lambda *q: 90.) if q['at'][1] > 5 and q['tex'] not in ('t1',)]
+    k = ss((t - a) / 3.2); S['cam'] = (mix((9.5, -31, 7.0), (0.8, -38.5, 13.5), k), mix((1.6, -4, 9.6), (0, -4, 8.0), k), 38); S['fresh'] = (-46, 60); S['items'] = ground1() + [q for q in town1(t, 1.1, lift=lambda *q: 90.) if q['at'][1] > 4 and q['tex'] not in ('t1',)]
     S['items'] += [rise('w_free', 0, -3.2, t, w(58) - .14, sheet=1, glow=.45), rise('w_start', 0, -3.7, t, w(60) - .12, sheet=1, glow=.45), rise('b_site', 0, -4.2, t, w(61) + .28, sheet=1, glow=.45), rise('b_pay', 0, -4.7, t, w(62) - .1, sheet=1)]
     S['items'] += flow(t, 24.4, 1.15, 4, [(-40, -14.4), (45, -14.4)], 11, ['v0f', 'v0', 'v0']); S['focus'] = 33; S['ap'] = .25
