@@ -1,0 +1,280 @@
+{
+ "duration": 24.0,
+ "vo_at": 0.25,
+ "looks": {
+  "mine": {
+   "base": "night-rain",
+   "rain": 0.6
+  }
+ },
+ "shots": [
+  {
+   "from": 0,
+   "what": "ride",
+   "place": "city",
+   "look": "mine",
+   "hide": [
+    "maplabels"
+   ],
+   "cast": [
+    {
+     "name": "van",
+     "model": "van",
+     "road": "avenue",
+     "lane": 1.8,
+     "s": [
+      [
+       0,
+       130
+      ],
+      [
+       6,
+       215
+      ]
+     ],
+     "load": 1,
+     "bounce": 1.4
+    }
+   ],
+   "route": [
+    {
+     "name": "wrong",
+     "color": "blue",
+     "draw": 900,
+     "pulse": 14
+    }
+   ],
+   "spray": [
+    {
+     "on": "van"
+    }
+   ],
+   "mail": [
+    {
+     "kind": "stream",
+     "on": "van",
+     "t": [
+      -1.5,
+      6
+     ],
+     "n": 160,
+     "from": [
+      0,
+      -2.2,
+      4.0
+     ],
+     "carry": 0.45,
+     "size": 1.5
+    }
+   ],
+   "camera": {
+    "on": "van",
+    "keys": [
+     {
+      "t": 0,
+      "at": [
+       -3.4,
+       -12.5,
+       0.95
+      ],
+      "to": [
+       -0.4,
+       4,
+       4.0
+      ],
+      "fov": 56
+     },
+     {
+      "t": 6,
+      "at": [
+       -1.5,
+       -8,
+       1.2
+      ],
+      "to": [
+       0,
+       4,
+       3.0
+      ],
+      "fov": 56
+     }
+    ],
+    "ap": 0.012,
+    "focus": 10,
+    "shake": 0.6
+   }
+  },
+  {
+   "from": 6,
+   "what": "country",
+   "place": "own",
+   "look": "dusk",
+   "cast": [
+    {
+     "name": "mini",
+     "model": "mini",
+     "road": "lane",
+     "lane": 1.7,
+     "s": [
+      [
+       0,
+       60
+      ],
+      [
+       18,
+       170
+      ]
+     ],
+     "paint": [
+      0.9,
+      0.5,
+      0.08
+     ],
+     "head_gain": 0.3
+    }
+   ],
+   "route": [
+    {
+     "name": "way",
+     "color": "green",
+     "draw": [
+      [
+       0,
+       60
+      ],
+      [
+       3,
+       400
+      ]
+     ],
+     "pulse": 5
+    }
+   ],
+   "camera": {
+    "on": "mini",
+    "keys": [
+     {
+      "t": 0,
+      "at": [
+       -3,
+       8,
+       0.8
+      ],
+      "to": [
+       0,
+       -4,
+       1.4
+      ],
+      "fov": 40
+     },
+     {
+      "t": 9,
+      "at": [
+       -6,
+       0,
+       1.6
+      ],
+      "to": [
+       0,
+       1,
+       1.2
+      ],
+      "fov": 40
+     },
+     {
+      "t": 18,
+      "at": [
+       -1.5,
+       -8,
+       2.6
+      ],
+      "to": [
+       0,
+       10,
+       1.5
+      ],
+      "fov": 50
+     }
+    ],
+    "ap": 0.03,
+    "focus": 8,
+    "shake": 0.3
+   },
+   "words": []
+  }
+ ],
+ "sound": {
+  "clear_db": 8,
+  "beds": [
+   {
+    "name": "rain_city",
+    "db": -35,
+    "keys": [
+     [
+      0,
+      1
+     ],
+     [
+      5.9,
+      1
+     ],
+     [
+      6,
+      0
+     ]
+    ]
+   },
+   {
+    "name": "engine_van",
+    "db": -29,
+    "keys": [
+     [
+      0,
+      1
+     ],
+     [
+      5.9,
+      1
+     ],
+     [
+      6,
+      0
+     ]
+    ],
+    "speed": [
+     [
+      0,
+      14
+     ],
+     [
+      6,
+      14
+     ]
+    ]
+   },
+   {
+    "name": "dawn_birds",
+    "db": -35,
+    "keys": [
+     [
+      6,
+      0
+     ],
+     [
+      7,
+      1
+     ]
+    ]
+   }
+  ],
+  "events": [
+   {
+    "t": {
+     "shot": "country"
+    },
+    "name": "whoosh",
+    "db": -25
+   }
+  ]
+ }
+}

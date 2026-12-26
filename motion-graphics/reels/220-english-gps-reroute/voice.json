@@ -1,0 +1,95 @@
+{
+ "id": "220-english-gps-reroute",
+ "clips": [
+  {
+   "from": "71-english-gps-reroute",
+   "words": [
+    0,
+    4
+   ],
+   "gap": 0.22,
+   "pause": 0.3
+  },
+  {
+   "from": "71-english-gps-reroute",
+   "words": [
+    5,
+    11
+   ],
+   "gap": 0.3,
+   "pause": 0.28
+  },
+  {
+   "from": "71-english-gps-reroute",
+   "words": [
+    15,
+    19
+   ],
+   "gap": 0.25,
+   "pause": 0.25
+  },
+  {
+   "from": "71-english-gps-reroute",
+   "words": [
+    20,
+    24
+   ],
+   "gap": 0.5,
+   "pause": 9
+  },
+  {
+   "from": "71-english-gps-reroute",
+   "words": [
+    25,
+    25
+   ],
+   "gap": 1.5,
+   "pause": 9
+  },
+  {
+   "from": "71-english-gps-reroute",
+   "words": [
+    26,
+    32
+   ],
+   "gap": 0.28,
+   "pause": 0.2
+  },
+  {
+   "from": "71-english-gps-reroute",
+   "words": [
+    33,
+    38
+   ],
+   "gap": 0.35,
+   "pause": 0.25
+  },
+  {
+   "from": "71-english-gps-reroute",
+   "words": [
+    55,
+    58
+   ],
+   "gap": 0.4,
+   "pause": 0.25
+  },
+  {
+   "from": "71-english-gps-reroute",
+   "words": [
+    62,
+    65
+   ],
+   "gap": 0.15,
+   "pause": 0.2
+  },
+  {
+   "from": "71-english-gps-reroute",
+   "words": [
+    66,
+    70
+   ],
+   "gap": 0.9,
+   "pause": 9
+  }
+ ]
+}

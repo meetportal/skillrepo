@@ -1,0 +1,112 @@
+[
+ {
+  "line": 0,
+  "from": "71-english-gps-reroute",
+  "words": [
+   0,
+   4
+  ],
+  "start": 0.0,
+  "length": 2.213,
+  "gap_after": 0.22
+ },
+ {
+  "line": 1,
+  "from": "71-english-gps-reroute",
+  "words": [
+   5,
+   11
+  ],
+  "start": 2.433,
+  "length": 3.688,
+  "gap_after": 0.3
+ },
+ {
+  "line": 2,
+  "from": "71-english-gps-reroute",
+  "words": [
+   15,
+   19
+  ],
+  "start": 6.421,
+  "length": 2.167,
+  "gap_after": 0.25
+ },
+ {
+  "line": 3,
+  "from": "71-english-gps-reroute",
+  "words": [
+   20,
+   24
+  ],
+  "start": 8.838,
+  "length": 1.605,
+  "gap_after": 0.5
+ },
+ {
+  "line": 4,
+  "from": "71-english-gps-reroute",
+  "words": [
+   25,
+   25
+  ],
+  "start": 10.943,
+  "length": 1.044,
+  "gap_after": 1.5
+ },
+ {
+  "line": 5,
+  "from": "71-english-gps-reroute",
+  "words": [
+   26,
+   32
+  ],
+  "start": 13.487,
+  "length": 3.337,
+  "gap_after": 0.28
+ },
+ {
+  "line": 6,
+  "from": "71-english-gps-reroute",
+  "words": [
+   33,
+   38
+  ],
+  "start": 17.104,
+  "length": 2.409,
+  "gap_after": 0.35
+ },
+ {
+  "line": 7,
+  "from": "71-english-gps-reroute",
+  "words": [
+   55,
+   58
+  ],
+  "start": 19.862,
+  "length": 2.046,
+  "gap_after": 0.4
+ },
+ {
+  "line": 8,
+  "from": "71-english-gps-reroute",
+  "words": [
+   62,
+   65
+  ],
+  "start": 22.309,
+  "length": 2.624,
+  "gap_after": 0.15
+ },
+ {
+  "line": 9,
+  "from": "71-english-gps-reroute",
+  "words": [
+   66,
+   70
+  ],
+  "start": 25.083,
+  "length": 1.644,
+  "gap_after": 0.9
+ }
+]
