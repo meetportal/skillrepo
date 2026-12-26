@@ -106,7 +106,7 @@ def coins_still(spec, shot, f):
         z = np.load(sc.OUT / spec["id"] / "coins" / f"{c[0]}.npz")["loc"]
         mv = np.abs(np.diff(z, axis=0)).max((1, 2)) > 2e-4
         _still[c[0]] = int(np.nonzero(mv)[0].max()) + 1 if mv.any() else 0
-    return c[1] > _still[c[0]]
+    return c[1] >= _still[c[0]]
 
 
 # ------------------------------------------------------------------ Blender side
@@ -541,7 +541,11 @@ def main():
         p = d / f"{name(r, a.quality)}.npz"
         if p.exists():
             continue
-        save(p, st.bake(r))
+        try:
+            d_ = st.bake(r)
+        except RuntimeError as e:
+            raise SystemExit(f"shot {i} {f}: {e} border {r['border']} coins {r['coins']}")
+        save(p, d_)
         print(f"shot {i} {f}: {st.times[0]:.1f}s render, {st.times[1]:.1f}s denoise | {n + 1}/{len(todo)}, {(time.time() - t0) / 60:.1f} min", flush=True)
 
 
