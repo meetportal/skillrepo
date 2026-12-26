@@ -731,7 +731,7 @@ def lamps_at(spec, t, names):
                 continue
             v = np.array(v, float) if isinstance(v, list) else np.full(3, float(v))
             u = (t - e["_at"]) / max(secs, 1e-3)
-            if how == "snap":
+            if how == "snap" or secs <= 0.01:
                 p = 1.0
             elif how == "fail":                          # dies unevenly, below three flickers a second
                 p = float(np.clip(u + 0.22 * math.sin(u * 8.0) * (1 - min(u, 1)), 0, 1))

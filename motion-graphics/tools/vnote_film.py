@@ -31,6 +31,13 @@ class Key:
         self.cam = vc.view_cam(view, self.s, over=over).scaled(float(d["scale"]))
         self.cam.w, self.cam.h = self.Z.shape[1], self.Z.shape[0]
         self.over = over
+        # on an outline Cycles averages the depth: such a pixel would float half way. It goes to the nearer or the farther side
+        k3 = np.ones((5, 5), np.uint8)
+        lo, hi = cv2.erode(self.Z, k3), cv2.dilate(self.Z, k3)
+        mid = (hi > lo * 1.12) & (self.Z > lo * 1.02) & (self.Z < hi * 0.98)
+        self.Z = np.where(mid, np.where(self.Z * self.Z < lo * hi, lo, hi), self.Z).astype(np.float32)
+        # beside a nearer thing a pixel still holds some of its light (a lamp!), but lies at the depth of what is behind: do not trust it
+        self.safe = np.where(self.Z > cv2.erode(self.Z, np.ones((9, 9), np.uint8)) * 1.025, 1e-5, 1.0).astype(np.float32)
 
 
 def between(a, b):
@@ -140,6 +147,12 @@ class Developer:
                 v = v * self.phone.light(t)
             if max(v) > 1e-4:
                 vo.add_group(out, k.G[i], *map(float, v))
+        out = np.minimum(out, 40.0)
+        # the rim of a lamp smears onto what lies behind it: there the wall takes the colour next to the lamp
+        hot = cv2.dilate(out.max(-1), np.ones((7, 7), np.uint8)) > 5
+        rim = hot & (k.safe < 0.5)
+        if rim.any():
+            out[rim] = cv2.erode(out, np.ones((13, 13), np.uint8))[rim]
         return out
 
     # ---- one moment through the lens
@@ -187,14 +200,21 @@ class Developer:
             M, tr = between(cam, k.cam)
             mx, my, wt = (np.empty((h, w), np.float32) for _ in range(3))
             vo.lookup(Z, k.Z, M, tr, mx, my, wt)
-            wt = wt * max(g, 1e-3)
+            sf = cv2.remap(k.safe, mx, my, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE)
+            wt = wt * max(g, 1e-3) * sf
             how = cv2.INTER_CUBIC if k.cam.f / cam.f > 0.8 else cv2.INTER_LINEAR
-            out += cv2.remap(mixd, mx, my, how, borderMode=cv2.BORDER_REPLICATE).clip(0) * wt[..., None]
+            col = cv2.remap(mixd, mx, my, how, borderMode=cv2.BORDER_REPLICATE).clip(0)
+            if len(src) > 1:                             # beside an edge no colour from across it
+                e = sf < 0.5
+                near = cv2.remap(mixd, mx, my, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE)
+                e &= col.max(-1) > near.max(-1) * 1.5 + 0.3
+                col[e] = near[e]
+            out += col * wt[..., None]
             coat += cv2.remap(k.coat, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) * wt
             tot += wt
-        ok = tot > 2e-4
-        im = out / np.maximum(tot, 1e-6)[..., None]
-        coat = coat / np.maximum(tot, 1e-6)
+        ok = tot > 1e-9
+        im = out / np.maximum(tot, 1e-12)[..., None]
+        coat = coat / np.maximum(tot, 1e-12)
         im = fill(im, ok)
         lamps = vc.lamps_at(spec, t, ["sky", "bulbs", "street"])
         self.paint_screens(im, Z, cam, src[0][0], t)

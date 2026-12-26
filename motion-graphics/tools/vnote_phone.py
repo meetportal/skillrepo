@@ -41,7 +41,7 @@ class Phone:
         for e in self.items:
             if "span" in e:
                 e["_span"] = [vc.when(spec, x) for x in e["span"]]
-        self.look = spec.get("chat", {})
+        self.look = {k: tuple(v) if isinstance(v, list) else v for k, v in spec.get("chat", {}).items()}
         self.last = {}
 
     def on(self, name, t):
