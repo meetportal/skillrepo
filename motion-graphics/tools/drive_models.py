@@ -129,6 +129,8 @@ def sheet(P, N=None, UV=None, cu=False, cv=False):
 def rbox(sx, sy, sz, r=.01, seg=1, c=(0, 0, 0)):
     """Box with rounded edges, centred on c. Faces have uv 0..1."""
     h = A([sx, sy, sz]) / 2; r = min(r, h.min() * .999)
+    seg = min(seg, 2)
+    if seg == 1 or r < .04: return bevelbox(h, r).at(c)
     ang = np.radians(np.linspace(0, 45, seg + 1))
     t = np.concatenate([-np.tan(ang[::-1]), np.tan(ang)])
     sg = np.concatenate([-np.ones(seg + 1), np.ones(seg + 1)])
@@ -144,6 +146,29 @@ def rbox(sx, sy, sz, r=.01, seg=1, c=(0, 0, 0)):
             uv = np.stack([P[..., a] / (2 * h[a]) + .5, P[..., b] / (2 * h[b]) + .5], -1)
             out.append(sheet(P, n, uv))
     return join(out).at(c)
+
+
+def bevelbox(h, r):
+    """Box with one flat bevel, normals blended from face to face."""
+    V, N, UV, T = [], [], [], []; ids = {}
+    for ax in range(3):
+        a, b = (ax + 1) % 3, (ax + 2) % 3
+        for s in (1, -1):
+            for u in (1, -1):
+                for v in (1, -1):
+                    p = np.zeros(3); n = np.zeros(3); n[ax] = s; p[ax] = s * h[ax]; p[a] = u * (h[a] - r); p[b] = v * (h[b] - r); sg = [0, 0, 0]; sg[ax], sg[a], sg[b] = s, u, v
+                    ids[ax, tuple(sg)] = len(V); V.append(p); N.append(n); UV.append((u * .5 + .5, v * .5 + .5))
+            q = [];
+            for u, v in ((1, 1), (-1, 1), (-1, -1), (1, -1)): sg = [0, 0, 0]; sg[ax], sg[a], sg[b] = s, u, v; q.append(ids[ax, tuple(sg)])
+            T += [(q[0], q[1], q[2]), (q[0], q[2], q[3])]
+    for ax in range(3):                                               # edges along ax, between faces a and b
+        a, b = (ax + 1) % 3, (ax + 2) % 3
+        for u in (1, -1):
+            for v in (1, -1):
+                g = lambda f, w: ids[f, tuple({ax: w, a: u, b: v}[i] for i in range(3))]
+                T += [(g(a, 1), g(b, 1), g(b, -1)), (g(a, 1), g(b, -1), g(a, -1))]
+    T += [tuple(ids[ax, (x, y, z)] for ax in range(3)) for x in (1, -1) for y in (1, -1) for z in (1, -1)]
+    return G(V, N, T, UV)
 
 
 def lines(P, closed=False, thresh=38):
@@ -217,6 +242,7 @@ def sweep(path, prof, normal=None, closed=False, cap=True, thresh=38, miter=Fals
 
 def rrect2(w, h, r, k=3):
     """Rounded rectangle outline, points."""
+    k = 1 if r < .013 else min(k, 2)
     out = []
     for cx, cy, a0 in ((w / 2 - r, h / 2 - r, 0), (r - w / 2, h / 2 - r, 90), (r - w / 2, r - h / 2, 180), (w / 2 - r, r - h / 2, 270)):
         for a in np.radians(np.linspace(a0, a0 + 90, k + 1)): out.append((cx + r * math.cos(a), cy + r * math.sin(a)))
@@ -224,7 +250,7 @@ def rrect2(w, h, r, k=3):
 
 
 def tube(path, r, n=8, closed=False, normal=None):
-    a = np.arange(n) * 2 * np.pi / n
+    n = min(n, 5 if r < .012 else 6 if r < .025 else 8 if r < .05 else n); a = np.arange(n) * 2 * np.pi / n
     return sweep(path, np.stack([np.cos(a), np.sin(a)], 1) * r, normal, closed, thresh=80)
 
 
@@ -242,7 +268,7 @@ def bend(pts, r=.1, k=4, closed=False):
 # ---------------------------------------------------------------- 2D outlines
 
 def rr(x0, y0, x1, y1, r=.05, q=4):
-    r = min(r, .499 * abs(x1 - x0), .499 * abs(y1 - y0))
+    r = min(r, .499 * abs(x1 - x0), .499 * abs(y1 - y0)); q = min(q, 2 if r < .05 else 3)
     return box(min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)).buffer(-r).buffer(r, quad_segs=q)
 
 
@@ -291,7 +317,7 @@ def fill2(p, grid=None):
 
 def plate(p, h=.02, b=.004, seg=2, back=False, dome=0, grid=None):
     """Extrude a 2D outline in local z from 0 to h with rounded front edges."""
-    out = []; caps = []
+    out = []; seg = 1 if b < .007 else min(seg, 2)
     for q in polys(p):
         q = shapely.geometry.polygon.orient(q); rs = []
         for r in [q.exterior, *q.interiors]:
@@ -390,13 +416,16 @@ class Skin:
         o, d = {"r": ((9, u, v), -X), "l": ((-9, u, v), X), "b": ((u, -9, v), Y), "f": ((u, 9, v), -Y), "t": ((u, v, 9), -Z)}[side]
         return s.ray(o, d)
 
-    AX = {"r": (X, 1, 2), "l": (-X, 1, 2), "b": (-Y, 0, 2), "f": (Y, 0, 2), "t": (Z, 0, 1)}
+    AX = {"r": (X, 1, 2), "l": (-X, 1, 2), "b": (-Y, 0, 2), "f": (Y, 0, 2), "t": (Z, 0, 1), "u": (-Z, 0, 1)}
 
     def _tn(s):
         a, b, c = (s.V[s.T[:, i]] for i in range(3)); return unit(np.cross(b - a, c - a))
 
     def cut(s, side, shapes, lim=.12):
-        d, i, j = s.AX[side]; f = s._tn() @ d > lim; T = s.T[f]
+        d, i, j = s.AX[side]; f = s._tn() @ d > lim
+        q = s.V[s.T][..., [i, j]]; lo, hi = q.min(1), q.max(1); near = np.zeros(len(f), bool)      # leave what no outline comes near
+        for x0, y0, x1, y1 in (h.bounds for h in shapes): near |= (hi[:, 0] > x0) & (lo[:, 0] < x1) & (hi[:, 1] > y0) & (lo[:, 1] < y1)
+        f &= near; T = s.T[f]
         us = np.unique(T); mp = np.full(len(s.V), -1); mp[us] = np.arange(len(us)); T2 = mp[T]
         P2 = s.V[us][:, [i, j]]
         a, b, c = (P2[T2[:, k]] for k in range(3))
@@ -411,11 +440,13 @@ class Skin:
         v, t = A([tuple(q) for q in res[0]]), A(res[2]); flat = BVHTree.FromPolygons(np.c_[P2, 0 * P2[:, 0]].tolist(), T2.tolist())
         c = v[t].mean(1); of = A([-1 if h is None else h for h in (flat.ray_cast(Vector((x, y, 1)), Vector((0, 0, -1)))[2] for x, y in c)])
         nt, of = t[of >= 0], of[of >= 0]
+        lon = lambda q: np.linalg.norm(q - np.roll(q, 1, 1), axis=2).max(1)          # hull slivers just outside the patch are longer than their parent
+        ok = lon(v[nt]) <= lon(P2[T2[of]]) * 1.01 + 1e-5; nt, of = nt[ok], of[ok]
         own = np.zeros(len(v), int); own[nt.ravel()] = np.repeat(of, 3)
         a, b, c = (P2[T2[own, k]] for k in range(3)); e1, e2, e = b - a, c - a, v - a
         D = e1[:, 0] * e2[:, 1] - e1[:, 1] * e2[:, 0]; D = np.where(abs(D) < 1e-14, 1, D)
         w1 = (e[:, 0] * e2[:, 1] - e[:, 1] * e2[:, 0]) / D; w2 = (e1[:, 0] * e[:, 1] - e1[:, 1] * e[:, 0]) / D
-        w = np.stack([1 - w1 - w2, w1, w2], 1); src = us[T2[own]]
+        w = np.clip(np.stack([1 - w1 - w2, w1, w2], 1), 0, 1); w /= w.sum(1, keepdims=True); src = us[T2[own]]
         V3 = np.einsum("nk,nkd->nd", w, s.V[src]); N3 = np.einsum("nk,nkd->nd", w, s.N[src])
         rest = s.T[~f]
         g = G(np.r_[s.V, V3], np.r_[s.N, N3], np.r_[rest, nt + len(s.V)], None, False)
@@ -447,7 +478,7 @@ class Skin:
         if not rim: return
         e = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]); el = np.tile(L, 3)
         k = np.sort(e, 1); _, inv, cnt = np.unique(k, axis=0, return_inverse=True, return_counts=True)
-        ob = cnt[inv.ravel()] == 1; e, el = e[ob], el[ob]
+        ob = (cnt[inv.ravel()] == 1) & (s.N[e][:, :, 2].min(1) > -.6); e, el = e[ob], el[ob]
         out = unit(np.cross(V[e[:, 1]] - V[e[:, 0]], s.N[e[:, 0]] + s.N[e[:, 1]]))
         t = np.zeros_like(V); np.add.at(t, e[:, 0], out); np.add.at(t, e[:, 1], out); t = unit(t)
         n = s.N; dv = -n if rimdir is None else np.broadcast_to(A(rimdir, float), n.shape)
@@ -458,7 +489,7 @@ class Skin:
             Tn = [np.r_[np.c_[ee[:, 0] + i * m, ee[:, 1] + i * m, ee[:, 1] + (i + 1) * m], np.c_[ee[:, 0] + i * m, ee[:, 1] + (i + 1) * m, ee[:, 0] + (i + 1) * m]] for i in range(len(R) - 1)]
             M.add(G(np.concatenate([r[0] for r in R]), np.concatenate([r[1] for r in R]), np.concatenate(Tn)), mt, part)
 
-    def patch(s, side, u0, v0, u1, v1, nu=10, nv=8, lift=.004, uv=(0, 0, 1, 1)):
+    def patch(s, side, u0, v0, u1, v1, nu=6, nv=4, lift=.004, uv=(0, 0, 1, 1)):
         """Decal lying on the skin. uv corners go with (u0,v0) (u1,v1)."""
         P = []; N = []
         for u in np.linspace(u0, u1, nu + 1):
@@ -489,8 +520,11 @@ class Skin:
 
 def clear_arch(sk, ys, r, zmax):
     """Take away the rolled lower edge of the shell where the arches open."""
-    c = sk.V[sk.T].mean(1); n = sk._tn(); k = np.zeros(len(c), bool)
+    sk.cut("u", [box(-9, y - r, 9, y + r) for y in ys], .3); c = sk.V[sk.T].mean(1); n = sk._tn(); k = np.zeros(len(c), bool)
     for y in ys: k |= (abs(c[:, 1] - y) < r - .001) & (c[:, 2] < zmax) & (n[:, 2] < .5)
+    q = sk.V[sk.T]; a, b = q[..., 1].min(1), q[..., 1].max(1)          # leftover slivers that span an opening
+    for y in ys: k |= (np.minimum(b, y + r - .01) > np.maximum(a, y - r + .01)) & (q[..., 2].max(1) < zmax)
+    k |= n[:, 2] < -.97                                               # flat underside, the chassis plate covers it
     for o in ("body", "sill"):
         if o in sk.names: sk.lab[k & (sk.lab == sk.names.index(o))] = sk.names.index("arch")
 
@@ -571,9 +605,9 @@ def bake(pos, nrm, tri, part, mat, M, D, rays):
 def wheel(M, part, c, R, w, side, style, rim_r, detail=1):
     """Wheel with its axle at c; side +1 has the outside at +x."""
     M.part(part, c); h = w / 2; out = []
-    n = {2: 40, 1: 30, 0: 20}[detail]; tr = .008 if detail else .006; sh = R - .012
-    P = [(-h * .80, rim_r - .004), (-h * .97, rim_r + (R - rim_r) * .3), (-h, rim_r + (R - rim_r) * .52), (-h * .95, R - (R - rim_r) * .22), (-h * .84, sh), (-h * .72, R)]
-    gr = [-.42, 0, .42] if detail else []
+    n = {2: 26, 1: 20, 0: 18}[detail]; tr = .008 if detail else .006; sh = R - .012
+    P = [(-h * .80, rim_r - .004), (-h, rim_r + (R - rim_r) * .52), (-h * .95, R - (R - rim_r) * .22), (-h * .84, sh), (-h * .72, R)]
+    gr = [-.22, .22] if detail else []
     for g in gr: P += [(h * (g - .05), R), (h * (g - .035), R - tr), (h * (g + .035), R - tr), (h * (g + .05), R)]
     P += [(-x, r) for x, r in P[:6][::-1]]
     tyre = lathe(P, n, 30)
@@ -583,10 +617,10 @@ def wheel(M, part, c, R, w, side, style, rim_r, detail=1):
     if (rad * tyre.N).sum() < 0: tyre = G(tyre.V, -tyre.N, tyre.T, tyre.UV)
     M.add(tyre.copy().at(c), "rubber", part)
     if detail:   # shoulder tread blocks
-        nb = 40 if detail == 2 else 28
+        nb = 24 if detail == 2 else 18
         for sx in (-1, 1):
             for i in range(nb):
-                b = block(h * .30, .55 * 2 * math.pi * R / nb, .012)
+                b = block(h * .30, .55 * 2 * math.pi * R / nb, .012, 3)
                 b.rot(Z, 12 * sx).rot(Y, -sx * 10).move(sx * h * .80, 0, R - .009).rot(X, (i + (.5 if sx > 0 else 0)) * 360 / nb); out.append(b)
         M.add(join(out).at(c), "rubber", part)
     q = lambda P: orient_x(lathe(P, n, 34), 1)
@@ -597,8 +631,8 @@ def wheel(M, part, c, R, w, side, style, rim_r, detail=1):
     if style == "steel":
         d0, d1 = h * .30, h * .62
         f = lambda r: d0 + (d1 - d0) * ss(.45, .72, r / rim_r) - .035 * ss(.78, 1., r / rim_r)
-        k = 8; hol = unary_union([affinity.rotate(affinity.scale(disc(rim_r * .73, 0, rim_r * .105, 14), 1, 1.35), 360 / k * i, (0, 0)) for i in range(k)])
-        dsc = disc(0, 0, rim_r - .028, n).difference(hol); g.append(disk_plate(dsc, f, .012, rim_r, .06))
+        k = 8; hol = unary_union([affinity.rotate(affinity.scale(disc(rim_r * .73, 0, rim_r * .105, 9), 1, 1.35), 360 / k * i, (0, 0)) for i in range(k)])
+        dsc = disc(0, 0, rim_r - .028, n).difference(hol); g.append(disk_plate(dsc, f, .012, rim_r, .11))
     else:
         k = 5; d0, d1 = h * .55, h * .80
         f = lambda r: d0 + (d1 - d0) * ss(.25, 1., r / rim_r)
@@ -610,26 +644,28 @@ def wheel(M, part, c, R, w, side, style, rim_r, detail=1):
                 ps = [(r0, t - w0), (r1, t - w1), (r1 * 1.0, t - w1 * .5), (r1, t), (r1, t + w1 * .5), (r1, t + w1), (r0, t + w0)]
                 hol.append(rpoly([(r * math.cos(b), r * math.sin(b)) for r, b in ps], .008, 3 if detail else 1))
             else:   # rounded petals for the friendly one
-                hol.append(affinity.rotate(affinity.scale(disc(rim_r * .60, 0, rim_r * .235, 18), 1.0, .92), 360 / k * i, (0, 0)))
-        dsc = disc(0, 0, rim_r - .02, n).difference(unary_union(hol)); g.append(disk_plate(dsc, f, .022, rim_r, .05 if detail else .09, 1))
+                hol.append(affinity.rotate(affinity.scale(disc(rim_r * .60, 0, rim_r * .235, 11), 1.0, .92), 360 / k * i, (0, 0)))
+        dsc = disc(0, 0, rim_r - .02, n).difference(unary_union(hol)); g.append(disk_plate(dsc, f, .022, rim_r, .09, 1))
     G_ = join(g); hub = f(A([rim_r * .1]))[0]
     if side < 0: G_ = G_.mx()
     M.add(G_.at(c), "rim", part)
-    H = [(hub, rim_r * .27), (hub + .018, rim_r * .255), (hub + .027, rim_r * .2), (hub + .03, 0)] if style != "steel" else \
+    H = [(hub, rim_r * .27), (hub + .022, rim_r * .24), (hub + .03, 0)] if style != "steel" else \
         [(hub - .002, rim_r * .30), (hub + .03, rim_r * .285), (hub + .042, rim_r * .22), (hub + .047, 0)]
-    cap = orient_x(lathe(H, 24, 50), 1); nuts = []
+    cap = orient_x(lathe(H, 14, 50), 1); nuts = []
     if detail:
         kn = 8 if style == "steel" else 5
-        for i in range(kn): nuts.append(orient_x(lathe([(0, .012), (.014, .011), (.018, .007), (.018, 0)], 6, 30), 1).move(f(A([rim_r * .4]))[0], 0, rim_r * .4).rot(X, 360 / kn * (i + .5)))
-    ca = join([cap] + nuts); back = lathe([(-h * .35, rim_r - .03), (-h * .35, 0)], 24)
-    back = G(back.V, np.tile(X, (len(back.V), 1)), back.T); br = orient_x(lathe([(-h * .2, rim_r * .78), (-h * .05, rim_r * .78), (-h * .05, 0)], 24), 1)
+        for i in range(kn): nuts.append(orient_x(lathe([(0, .012), (.016, .010), (.018, 0)], 5, 30), 1).move(f(A([rim_r * .4]))[0], 0, rim_r * .4).rot(X, 360 / kn * (i + .5)))
+    ca = join([cap] + nuts); back = lathe([(-h * .35, rim_r - .03), (-h * .35, 0)], 14)
+    back = G(back.V, np.tile(X, (len(back.V), 1)), back.T); br = orient_x(lathe([(-h * .2, rim_r * .78), (-h * .05, rim_r * .78), (-h * .05, 0)], 14), 1)
     if side < 0: ca, back, br = ca.mx(), back.mx(), br.mx()
     M.add(ca.at(c), "chrome", part); M.add(back.at(c), "black", part); M.add(br.at(c), "black" if style == "steel" else "chrome", part)
 
 
-def block(x, y, z):
+def block(x, y, z, faces=0):
+    """Sharp box without its underside; faces=3 keeps the top and the two y sides."""
     x, y, z = x / 2, y / 2, z / 2; g = []
     for n, u, v in ((Z, X * x, Y * y), (X, Y * y, Z * z), (-X, Y * y, Z * z), (Y, X * x, Z * z), (-Y, X * x, Z * z)):
+        if faces and abs(n[0]) > .5: continue
         o = n * A([x, y, z]); g.append(G([o - u - v, o + u - v, o + u + v, o - u + v], [n] * 4, [(0, 1, 2), (0, 2, 3)]))
     return join(g)
 
@@ -652,7 +688,7 @@ def disk_plate(p, f, b, rim_r, grid, seg=1):
     return warp(G(V, N, g.T, g.UV), lambda V: np.c_[V[:, 0] + f(np.hypot(V[:, 1], V[:, 2])), V[:, 1:]])
 
 
-def arch(M, sk, y, z, r, flare=.03, width=.055, mat="black", depth=.34, n=18, zlo=.44, x_in=.55):
+def arch(M, sk, y, z, r, flare=.03, width=.055, mat="black", depth=.34, n=15, zlo=.44, x_in=.55):
     """Flared lip and dark wheel house on both sides."""
     a0 = math.degrees(math.asin(np.clip((zlo - z) / r, -1, 1)))
     ang = np.radians(np.linspace(a0, 180 - a0, n))
@@ -674,11 +710,11 @@ def arch(M, sk, y, z, r, flare=.03, width=.055, mat="black", depth=.34, n=18, zl
 def round_lamp(r, mat, M, place, bezel="chrome", dome=.35, part="body", n=28, depth=.02):
     """Lens plus bezel ring; place(g) puts local z-outward geometry."""
     q = lambda P: G(*(lambda g: (g.V[:, [1, 2, 0]], g.N[:, [1, 2, 0]], g.T, g.UV))(orient_x(lathe(P, n, 50), 1)))
-    lens = [(depth + r * dome * (1 - t * t), r * t) for t in np.linspace(1, 0, 5)]
+    n = max(12, int(n * .7)); lens = [(depth + r * dome * (1 - t * t), r * t) for t in np.linspace(1, 0, 4)]
     M.add(place(q(lens)), mat, part)
     if bezel:
-        w = r * .16; a = np.linspace(0, np.pi, 5)
-        n = max(16, int(n * .8)); ring = lathe([(-.01, r + w)] + [(depth + .012 * math.sin(t) + .002, r + w / 2 + w / 2 * math.cos(t)) for t in a] + [(depth - .01, r)], n, 60)
+        w = r * .16; a = np.linspace(0, np.pi, 4)
+        n = max(12, int(n * .7)); ring = lathe([(-.01, r + w)] + [(depth + .012 * math.sin(t) + .002, r + w / 2 + w / 2 * math.cos(t)) for t in a] + [(depth - .01, r)], n, 60)
         g = G(ring.V[:, [1, 2, 0]], ring.N[:, [1, 2, 0]], ring.T); 
         if g.N[:, 2].sum() < 0: g = G(g.V, -g.N, g.T)
         M.add(place(g), bezel, part)
@@ -717,8 +753,8 @@ def rear_doors(M, sk, D, seam, wins, em, lock, hinge_z, tunnel_y, thick=.045, se
         g = plate(fr, .018, .006); M.add(G(np.c_[g.V[:, 0], g.V[:, 2] + y - .004, g.V[:, 1]], np.c_[g.N[:, 0], g.N[:, 2], g.N[:, 1]], g.T), "inside", part)
         # emblem half, continuous uv
         ew, e0, e1 = em
-        if s < 0: M.add(sk.patch("b", -ew, e0, -seam - .004, e1, 8, 10, .004, (0, 0, .5 - (seam + .004) / 2 / ew, 1)), "emblem", part)
-        else: M.add(sk.patch("b", seam + .004, e0, ew, e1, 8, 10, .004, (.5 + (seam + .004) / 2 / ew, 0, 1, 1)), "emblem", part)
+        if s < 0: M.add(sk.patch("b", -ew, e0, -seam - .004, e1, 4, 5, .004, (0, 0, .5 - (seam + .004) / 2 / ew, 1)), "emblem", part)
+        else: M.add(sk.patch("b", seam + .004, e0, ew, e1, 4, 5, .004, (.5 + (seam + .004) / 2 / ew, 0, 1, 1)), "emblem", part)
         for z in hinge_z:
             q, _ = sk.on("b", s * x1, z)
             M.add(tube([q + [0, -.012, -.05], q + [0, -.012, .05]], .012, 10), "black", part)
@@ -738,7 +774,7 @@ def rear_doors(M, sk, D, seam, wins, em, lock, hinge_z, tunnel_y, thick=.045, se
     v, t = fill2(op, .3); M.add(G(np.c_[v[:, 0], np.full(len(v), tunnel_y), v[:, 1]], np.tile(-Y, (len(v), 1)), t), "inside")
     jr = D.buffer(.012).difference(op); v, t = fill2(jr); y0 = A([sk.on("b", *q)[0][1] + seal + .001 for q in v]); M.add(G(np.c_[v[:, 0], y0, v[:, 1]], np.tile(-Y, (len(v), 1)), t), "black")
     L = tunnel_y - yb; xi = -op.bounds[0]
-    for i in range(7): M.add(rbox(.03, L - .02, .012, .004, 1, (-.6 * xi / .8 + i * .2 * xi / .8, yb + L / 2, op.bounds[1] + .004)), "inside")
+    for i in range(7): M.add(block(.03, L - .02, .012).move((i - 3) * .25 * xi, yb + L / 2, op.bounds[1] + .004), "inside")
     for z in np.linspace(op.bounds[1] + .35, op.bounds[3] - .3, 3):
         for s in (-1, 1): M.add(rbox(.024, L - .02, .07, .006, 1, (s * (xi - .008), yb + L / 2, z)), "inside")
     # latch
@@ -763,7 +799,7 @@ def seats(M, xs, y, z, w=.46):
 
 
 def steering(M, x, y, z, r=.2):
-    a = np.linspace(0, 2 * np.pi, 25)[:-1]; g = [tube(np.c_[r * np.cos(a), r * np.sin(a), 0 * a], .014, 8, True)]
+    a = np.linspace(0, 2 * np.pi, 15)[:-1]; g = [tube(np.c_[r * np.cos(a), r * np.sin(a), 0 * a], .014, 8, True)]
     for t in (90, 210, 330): g.append(rbox(.03, r, .015, .005, 1, (0, r / 2, 0)).rot(Z, t))
     M.add(join(g).rot(X, 55).move(x, y, z), "black")
 
@@ -791,7 +827,7 @@ def van():
         yy = y - .17 * u ** 2 * ss(1.4, 2.5, y) + .02 * u ** 2 * (1 - ss(-2.9, -2.2, y)) + .035 * (1 - ss(1.2, 2.56, z)) * 0
         zz = z - .035 * u ** 2 * ss(1.2, 2.5, z) + .02 * (1 - ((y + .6) / 2.4) ** 2) * ss(2.2, 2.56, z)
         return np.stack([x * k, yy, zz], 1)
-    sk = Skin(prof, W, edge, f, .30, 8, 4, .34)
+    sk = Skin(prof, W, edge, f, .42, 6, 3, .50)
     ya, yr, R, ra = 1.90, -1.74, .39, .485
     ar = [disc(y, R, ra, 40).union(box(y - ra, 0, y + ra, R)) for y in (ya, yr)]
     door = rr(.42, .54, 1.32, 2.34, .07); dw = rr(.52, 1.40, 1.23, 2.24, .07)
@@ -819,7 +855,7 @@ def van():
     D = rr(-.86, .72, .86, 2.32, .07)
     wins = [rr(s * .10, 1.80, s * .74, 2.20, .06) for s in (1, -1)]
     rear_doors(M, sk, D, .006, wins, (.58, 1.00, 1.70), .875, (.92, 1.52, 2.14), .25)
-    sk.emit(M, {"body": "paint", "stripe": "paint2"}, rim=.03)
+    sk.emit(M, {"body": "paint", "stripe": "paint2"}, rim=.03, fine=False)
     sk.emit(M, {"seal": "black"}, rim=.016, b=.004, off=-.002, fine=False); sk.emit(M, {"glass": "glass"}, rim=0, off=-.010)
     sk.emit(M, {"gap": "black"}, rim=0, off=-.028)
     sk.emit(M, {"grille": "black"}, rim=0, off=-.045); sk.emit(M, {"lampbay": "black"}, rim=0, off=-.05)
@@ -835,7 +871,7 @@ def van():
         M.add(sk.mount(rbox(.17, .05, .035, .014, 3, (0, 0, .02)), sd, .56, 1.22), "black")
         M.add(sk.mount(plate(rr(-.11, -.045, .11, .045, .03), .004, .002), sd, .56, 1.22, -.001), "black")
         c = -1.225; w, h = .84, .525; zc = 1.72
-        e = sk.patch(sd, c + s * -w, zc - h, c + s * w, zc + h, 12, 8, .004); M.add(e, "emblem")
+        e = sk.patch(sd, c + s * -w, zc - h, c + s * w, zc + h, 6, 6, .004); M.add(e, "emblem")
         for y in (-2.60, -.15): M.add(sk.mount(plate(rr(-.045, -.018, .045, .018, .016), .014, .006, 3), sd, y, .885), "amber")
         M.add(sk.mount(plate(rr(-.05, -.028, .05, .028, .024), .02, .01, 3), sd, 1.40 + .02, 1.18), "amber")
         P, N = sk.along(sd, [(y, .50) for y in np.linspace(yr + ra + .10, ya - ra - .12, 4)]); M.add(sweep(P, rrect2(.12, .03, .012, 2) + [0, .006], N), "black")
@@ -855,8 +891,8 @@ def van():
         M.add(tube(A([a + na * .02, (a + b) / 2 + na * .035 + [0, 0, -.01], b + nb * .022]), .008, 6), "black")
         M.add(sweep(*(lambda q: (q[0], rrect2(.012, .02, .003, 1), q[1]))(sk.along("f", [(x, 1.60 + .03 * t) for t, x in zip(np.linspace(-1, 1, 7), np.linspace(s * .10 - .05, s * .10 + .47, 7))], .012))), "black")
         for x in (.18, .62): M.add(sk.mount(plate(rr(-.05, -.016, .05, .016, .014), .022, .008, 3), "f", s * x, 2.47, -.002), "amber")
-    bar(M, sk, .56, .24, 2, 178, .0, .085, "black", (0, 2.0), 30, .035, ya + ra + .045)
-    bar(M, sk, .665, .035, 5, 175, .062, .03, "chrome", (0, 2.0), 28, .01, ya + ra + .07)
+    bar(M, sk, .56, .24, 2, 178, .0, .085, "black", (0, 2.0), 22, .035, ya + ra + .045)
+    bar(M, sk, .665, .035, 5, 175, .062, .03, "chrome", (0, 2.0), 22, .01, ya + ra + .07)
     P, N = sk.along("f", [(x, 1.445) for x in np.linspace(-.82, .82, 13)], .002); M.add(sweep(P, rrect2(.07, .012, .004, 1), N), "black")
     P, N = sk.along("f", [(x, 2.42) for x in np.linspace(-.86, .86, 15)], .03)                      # sun visor
     M.add(sweep(P, [(-.075, .075), (-.068, .088), (0, .055), (.05, 0), (.05, -.035), (.03, -.035), (-.01, .03)], N), "black")
@@ -932,7 +968,7 @@ def mini():
         yy = y - .16 * u ** 2 * ss(.4, 1.4, y) + .05 * u ** 2 * (1 - ss(-1.6, -.9, y))
         zz = z - .03 * u ** 2 * ss(1.2, 1.85, z)
         return np.stack([x * k, yy, zz], 1)
-    sk = Skin(prof, W, edge, f, .25, 8, 4, .34)
+    sk = Skin(prof, W, edge, f, .34, 6, 3, .46)
     ya, yr, R, ra = 1.06, -1.04, .285, .355
     ar = [disc(y, R, ra, 36).union(box(y - ra, 0, y + ra, R)) for y in (ya, yr)]
     door = Polygon([(-.20, .40), (-.20, 1.66), (.42, 1.66), (.88, 1.08), (.92, .92), (.92, .40)]).difference(ar[0].buffer(.045, quad_segs=7))
@@ -960,28 +996,28 @@ def mini():
     D = rr(-.545, .47, .545, 1.60, .10, 4)
     wins = [rr(s * .065, 1.13, s * .455, 1.50, .075, 4) for s in (1, -1)]
     rear_doors(M, sk, D, .005, wins, (.37, .615, 1.065), .545, (.66, 1.33), -.24, .04, .024)
-    sk.emit(M, {"body": "paint", "mask": "paint2", "sill": "black"}, rim=.024, b=.0025)
+    sk.emit(M, {"body": "paint", "mask": "paint2", "sill": "black"}, rim=.024, b=.0025, fine=False)
     sk.emit(M, {"seal": "black"}, rim=.014, b=.004, off=-.002, fine=False); sk.emit(M, {"glass": "glass"}, rim=0, off=-.009)
     sk.emit(M, {"gap": "black"}, rim=0, off=-.022); sk.emit(M, {"grille": "black"}, rim=0, off=-.035)
-    arch(M, sk, ya, R, ra, .022, .045, zlo=.32, x_in=.36, n=18); arch(M, sk, yr, R, ra, .022, .045, zlo=.32, x_in=.538, n=18)
+    arch(M, sk, ya, R, ra, .022, .045, zlo=.32, x_in=.36, n=15); arch(M, sk, yr, R, ra, .022, .045, zlo=.32, x_in=.538, n=15)
     for sd, s in (("r", 1), ("l", -1)):
         P, N = sk.along(sd, [(y, 1.70) for y in np.linspace(-1.36, -.24, 5)])
         M.add(sweep(P, rrect2(.022, .016, .006, 2), N), "black")
         M.add(sk.mount(rbox(.15, .032, .028, .012, 3, (0, 0, .022)), sd, -.09, .97), "chrome")
         M.add(sk.mount(plate(rr(-.085, -.028, .085, .028, .024), .004, .002), sd, -.09, .97, -.001), "black")
         c = -.88; w, h = .50, .3125; zc = 1.265
-        M.add(sk.patch(sd, c - s * w, zc - h, c + s * w, zc + h, 12, 8, .004), "emblem")
+        M.add(sk.patch(sd, c - s * w, zc - h, c + s * w, zc + h, 6, 6, .004), "emblem")
         round_lamp(.024, "amber", M, lambda g: sk.mount(g, sd, .80, .82), "black", .3, n=14, depth=.004)
         P, N = sk.along(sd, [(y, .355) for y in np.linspace(yr + ra + .07, ya - ra - .08, 8)]); M.add(sweep(P, rrect2(.09, .03, .012, 2) + [0, .004], N), "black")
     # face
     for s in (1, -1):
-        round_lamp(.098, "head", M, lambda g: sk.mount(g, "f", s * .435, .752), "chrome", .28, n=40, depth=.016)
-        a = np.linspace(0, 2 * np.pi, 29)[:-1]; P, N = sk.along("f", [(s * .435 + .126 * math.cos(t), .752 + .126 * math.sin(t)) for t in a])
+        round_lamp(.098, "head", M, lambda g: sk.mount(g, "f", s * .435, .752), "chrome", .28, n=36, depth=.016)
+        a = np.linspace(0, 2 * np.pi, 23)[:-1]; P, N = sk.along("f", [(s * .435 + .126 * math.cos(t), .752 + .126 * math.sin(t)) for t in a])
         M.add(sweep(P, rrect2(.014, .012, .004, 2), N, closed=True), "black")
         M.add(sk.mount(plate(rr(-.05, -.018, .05, .018, .017), .014, .007, 3), "f", s * .50, .475, .002), "amber")
     P, N = sk.along("f", [(x, .752) for x in np.linspace(-.19, .19, 9)]); M.add(sweep(P, rrect2(.022, .012, .005, 2), N), "chrome")
     for z in (.452, .475, .498): P, N = sk.along("f", [(x, z) for x in np.linspace(-.38, .38, 9)], -.02); M.add(sweep(P, rrect2(.010, .02, .003, 1), N), "black")
-    bar(M, sk, .355, .13, 2, 178, 0, .06, "black", (0, 1.0), 30, .028, ya + ra + .03)
+    bar(M, sk, .355, .13, 2, 178, 0, .06, "black", (0, 1.0), 24, .028, ya + ra + .03)
     for s in (1, -1):
         a, na = sk.on("f", s * .06 - .16, 1.10); q = sk.along("f", [(x, 1.155 + .02 * t) for t, x in zip(np.linspace(-1, 1, 7), np.linspace(s * .06 - .18, s * .06 + .24, 7))], .010)
         M.add(sweep(q[0], rrect2(.010, .016, .003, 1), q[1]), "black"); M.add(tube([a + na * .012, q[0][3] + na * .012], .006, 6), "black")
@@ -989,11 +1025,11 @@ def mini():
     # rear
     for s in (1, -1):
         for z, r, mt in ((.99, .050, "tail"), (.855, .050, "tail"), (.735, .036, "amber")):
-            round_lamp(r, mt, M, lambda g: sk.mount(g, "b", s * .622, z), "chrome", .32, n=30, depth=.012)
+            round_lamp(r, mt, M, lambda g: sk.mount(g, "b", s * .622, z), "chrome", .32, n=22, depth=.012)
     M.add(sk.mount(plate(rr(-.20, -.020, .20, .020, .018), .018, .007, 2), "b", 0, 1.665, -.003), "black")
     M.add(sk.mount(plate(rr(-.185, -.012, .185, .012, .011), .010, .005, 3), "b", 0, 1.665, .013), "brake")
     P, N = sk.along("b", [(x, 1.745) for x in np.linspace(-.52, .52, 11)]); M.add(sweep(P, [(-.02, -.02), (-.02, .075), (-.012, .085), (.0, .078), (.03, -.02)], N, thresh=60), "paint")
-    bar(M, sk, .375, .15, 182, 358, 0, .07, "black", (0, -1.1), 30, .03, -yr + ra + .03)
+    bar(M, sk, .375, .15, 182, 358, 0, .07, "black", (0, -1.1), 24, .03, -yr + ra + .03)
     p = sk.on("b", 0, .385)[0][1] - .061
     M.add(plate(rr(-.20, -.058, .20, .058, .014), .008, .004).frame((0, p, .385), X, Z, -Y), "chrome")
     M.add(plate(rr(-.18, -.045, .18, .045, .010), .004, .002).frame((0, p - .007, .385), X, Z, -Y), "plate")
@@ -1130,14 +1166,14 @@ def sackg(L, w, h, seed=0, n=16, m=12):
     P = np.concatenate([np.repeat(c0, n, 0), P, np.repeat(c1, n, 0)], 1)
     N = np.cross(np.roll(P, -1, 0) - np.roll(P, 1, 0), np.gradient(P, axis=1))
     if ((P - P.mean((0, 1))) * N)[:, 2:-5].sum() < 0: N = -N
-    N[:, 0] = [-1, 0, 0]; N[:, -1] = [1, 0, 0]; i = int(np.argmin(abs(t - .87))) + 1; c = P[:, i].mean(0); q = np.linspace(0, 2 * np.pi, 13)[:-1]
-    tie = tube(c + np.stack([0 * q, np.cos(q) * neck * w * .56, np.sin(q) * neck * h * .56], 1), .016 * (w / .5), 6, True)
+    N[:, 0] = [-1, 0, 0]; N[:, -1] = [1, 0, 0]; i = int(np.argmin(abs(t - .87))) + 1; c = P[:, i].mean(0); q = np.linspace(0, 2 * np.pi, 2 + n // 2)[:-1]
+    tie = tube(c + np.stack([0 * q, np.cos(q) * neck * w * .56, np.sin(q) * neck * h * .56], 1), .016 * (w / .5), 4, True)
     return sheet(P, unit(N), cu=True), tie
 
 
 def parcelg(x, y, z):
     """Carton with tape and labels: list of (geometry, material)."""
-    out = [(rbox(x, y, z, .012, 1), "card"), (rbox(.052, y + .002, z + .002, .012, 1), "sack")]
+    out = [(rbox(x, y, z, .012, 1), "card"), (block(.052, y + .002, z + .002, 3), "sack")]
     out.append((quad(min(.18, x * .32), min(.12, y * .3)).move(-x * .25, -y * .18, z / 2 + .0028), "paper"))
     for u, w, a, b in ((X, -Y, x, y), (Y, X, y, x), (-Y, -X, y, x)):
         out.append((quad(min(.17, a * .36), min(.12, z * .42)).frame(w * (b / 2 + .0018) + u * a * .24 + Z * z * .08, u, Z, w), "paper"))
@@ -1146,7 +1182,7 @@ def parcelg(x, y, z):
 
 def bundleg(w, d, h, seed=0):
     """Stack of letters tied with two straps."""
-    g = np.random.default_rng(seed); out = []; n = max(4, int(h / .028)); t = h / n
+    g = np.random.default_rng(seed); out = []; n = max(4, int(h / .036)); t = h / n
     for i in range(n): out.append((block(w * g.uniform(.94, 1), d * g.uniform(.94, 1), t * .82).rot(Z, g.uniform(-3, 3)).move(g.uniform(-.006, .006), g.uniform(-.006, .006), -h / 2 + t * (i + .5)), "paper"))
     return out + [(block(.03, d + .012, h + .010), "strap"), (block(w + .012, .03, h + .010), "strap")]
 
@@ -1156,7 +1192,7 @@ def load(M, z0):
     g = np.random.default_rng(11); M.part("load", (0, -1.05, z0)); items = []
     def put(gs, p, yaw=0, tilt=(0, 0)):
         for q, m in gs: items.append([q.rot(Z, yaw).rot(X, tilt[0]).rot(Y, tilt[1]).move(*p), m])
-    def bag(L, w, h, sd): a, b = sackg(L, w, h, sd, 14, 10); return [(a, "sack"), (b, "strap")]
+    def bag(L, w, h, sd): a, b = sackg(L, w, h, sd, 11, 8); return [(a, "sack"), (b, "strap")]
     k = 0
     for iy, y in enumerate(np.linspace(-2.36, .26, 5)):              # cartons at the bottom
         for ix, x in enumerate((-.56, 0, .56)):
@@ -1179,7 +1215,7 @@ def load(M, z0):
 
     def loop(sel, a, b, c, lo, hi):                                  # strap pulled tight over everything
         S = P[sel]; hull = shapely.MultiPoint(np.r_[S[:, [a, 2]], [(lo, z0 - .02), (hi, z0 - .02)]]).convex_hull.buffer(.006)
-        r = densify(A(hull.exterior.simplify(.02).coords)[:-1], .3); d = unit(np.roll(r, -1, 0) - np.roll(r, 1, 0)); n = np.stack([d[:, 1], -d[:, 0]], 1); n = n * np.sign(((r - r.mean(0)) * n).sum())
+        r = densify(A(hull.exterior.simplify(.02).coords)[:-1], .5); d = unit(np.roll(r, -1, 0) - np.roll(r, 1, 0)); n = np.stack([d[:, 1], -d[:, 0]], 1); n = n * np.sign(((r - r.mean(0)) * n).sum())
         Q = np.zeros((len(r), 3)); N = Q.copy(); Q[:, a], Q[:, 2], Q[:, b] = r[:, 0], r[:, 1], c; N[:, a], N[:, 2] = n[:, 0], n[:, 1]
         M.add(sweep(Q, [(-.026, -.004), (.026, -.004), (.026, .004), (-.026, .004)], N, closed=True), "strap", "load"); return Q, N
     for y in (-2.20, -1.45, -.70, .06):
@@ -1195,16 +1231,21 @@ def load(M, z0):
 
 # ----------------------------------------------------------------------- car
 
-def car():
-    M = Model("car"); W = .885
-    prof = [(-1.98, .23, .10), (-2.04, .84, .15), (-1.60, 1.45, .22), (-.10, 1.49, .9), (.92, .955, .45), (1.90, .80, .26), (2.05, .24, .16)]
-    edge = lambda y, z: .06 + .05 * ss(.3, .6, z)
+CAR_PROF = [(-1.98, .23, .10), (-2.04, .84, .15), (-1.60, 1.45, .22), (-.10, 1.49, .9), (.92, .955, .45), (1.90, .80, .26), (2.05, .24, .16)]
+CAR_EDGE = lambda y, z: .06 + .05 * ss(.3, .6, z)
 
+
+def car_bend(W):
     def f(V):
         x, y, z = V.T; u = np.abs(x / W) ** 2.6
         k = 1 - .245 * np.clip((z - .90) / .59, 0, 1.2) ** 1.15 + .03 * np.sin(np.clip((z - .23) / .75, 0, 1) * np.pi) - .10 * ss(1.0, 2.1, y) - .06 * (1 - ss(-2.1, -1.2, y))
         return np.stack([x * k, y - .26 * u * ss(.7, 1.9, y) + .15 * u * (1 - ss(-1.9, -1.1, y)), z - .03 * (x / W) ** 2 * ss(.95, 1.4, z)], 1)
-    sk = Skin(prof, W, edge, f, .26, 6, 3, .28)
+    return f
+
+
+def car():
+    M = Model("car"); W = .885
+    sk = Skin(CAR_PROF, W, CAR_EDGE, car_bend(W), .26, 6, 3, .28)
     ya, yr, R, ra = 1.30, -1.28, .318, .365; ar = [disc(y, R, ra, 24).union(box(y - ra, 0, y + ra, R)) for y in (ya, yr)]
     dr = lambda P, a, m: Polygon(P).difference(a.buffer(m, quad_segs=6)).buffer(-.03, quad_segs=2).buffer(.03, quad_segs=2).simplify(.002)
     fd = dr([(.80, .36), (.80, .90), (.70, .965), (.06, 1.385), (-.36, 1.405), (-.36, .36)], ar[0], .04)
@@ -1243,7 +1284,46 @@ def car():
     for x in (-.32, .12): q = sk.along("f", [(x + t, 1.025 + .02 * t) for t in np.linspace(-.22, .30, 5)], .008); M.add(sweep(q[0], rrect2(.012, .014, .003, 1), q[1]), "black")
     M.add(G([(-.72, -1.9, .24), (.72, -1.9, .24), (.72, 1.8, .24), (-.72, 1.8, .24)], [-Z] * 4, [(0, 1, 2), (0, 2, 3)]), "black")
     for part, x, y, s in (("wheel_fl", -.765, ya, -1), ("wheel_fr", .765, ya, 1), ("wheel_rl", -.765, yr, -1), ("wheel_rr", .765, yr, 1)): wheel(M, part, (x, y, R), R, .20, s, "alloy", .225, 0)
-    M.info = {"wheel_radius": [R], "head": [(s * .62, 1.86, .655) for s in (-1, 1)], "tail": [(s * .67, -1.93, .82) for s in (-1, 1)], "brake": [(0, -1.75, 1.372)]}
+    M.info = {"wheel_radius": [R], "head": [(s * .62, 1.86, .655) for s in (-1, 1)], "tail": [(s * .67, -1.93, .82) for s in (-1, 1)], "brake": [(0, -1.70, 1.41)]}
+    return M
+
+
+def car_low():
+    """The same car for parked traffic: one part, flush panels, simple wheels."""
+    M = Model("car_low"); W = .885
+    sk = Skin(CAR_PROF, W, CAR_EDGE, car_bend(W), .5, 4, 2, .45)
+    ya, yr, R, ra = 1.30, -1.28, .318, .365; ar = [disc(y, R, ra, 12).union(box(y - ra, 0, y + ra, R)) for y in (ya, yr)]; sill = box(-3, .1, 3, .33)
+    fw = Polygon([(.60, .975), (-.02, 1.345), (-.32, 1.36), (-.32, .965)]); rw = Polygon([(-.40, .965), (-.40, 1.36), (-.98, 1.335), (-1.38, 1.10), (-1.41, .985)])
+    dlo = Polygon([(.68, .945), (-.02, 1.37), (-.32, 1.385), (-.99, 1.362), (-1.46, 1.11), (-1.50, .955)]); gp = [box(x - .005, .33, x + .005, .945) for x in (-.36, .76)] + [box(-1.005, .69, -.995, .945)]
+    for sd in "rl":
+        sk.cut(sd, ar + gp + [fw, rw, dlo, sill])
+        for a in ar: sk.label(sd, "arch", a)
+        for w in (fw, rw): sk.label(sd, "glass", w)
+        sk.label(sd, "seal", dlo).label(sd, "sill", sill)
+        for w in gp: sk.label(sd, "seal", w)
+    ws = Polygon([(-.65, 1.00), (.65, 1.00), (.55, 1.40), (-.55, 1.40)]); gr = Polygon([(-.62, .1), (.62, .1), (.62, .30), (.50, .47), (-.50, .47), (-.62, .30)]); slot = box(-.36, .60, .36, .645)
+    hl = [Polygon([(s * .40, .635), (s * .79, .735), (s * .80, .66), (s * .46, .575)]) for s in (1, -1)]; tl = [Polygon([(s * .47, .775), (s * .47, .86), (s * .86, .91), (s * .86, .735)]) for s in (1, -1)]
+    sk.cut("f", [ws, gr, slot] + hl); sk.label("f", "glass", ws).label("f", "sill", gr).label("f", "seal", slot)
+    bw = rpoly([(-.60, .975), (.60, .975), (.53, 1.355), (-.53, 1.355)], .05, 1); lb = Polygon([(-.72, .1), (.72, .1), (.62, .41), (-.62, .41)]); hg = box(-.655, .556, .655, .564)
+    sk.cut("b", [bw, bw.buffer(-.02), lb, hg] + tl); sk.label("b", "glass", bw.buffer(-.02)).label("b", "seal", bw).label("b", "sill", lb).label("b", "seal", hg)
+    for h in hl: sk.label("f", "headl", h)
+    for t in tl: sk.label("b", "taill", t)
+    clear_arch(sk, (ya, yr), ra, .33)
+    sk.emit(M, {"body": "paint", "sill": "black", "seal": "black", "glass": "glass", "headl": "head", "taill": "tail"}, rim=0)
+    for y in (ya, yr): arch(M, sk, y, R, ra, 0, 0, None, .3, 9, .33, .45)
+    pp = quad(.52, .11); M.add(sk.mount(pp, "b", 0, .665, .012), "plate"); M.add(sk.mount(pp, "f", 0, .52, .015), "plate")
+    P, N = sk.along("b", [(x, 1.40) for x in np.linspace(-.52, .52, 4)]); M.add(sweep(P, [(-.02, -.02), (-.025, .07), (-.005, .085), (.05, -.02)], N, thresh=60), "paint"); M.add(sk.mount(quad(.36, .02), "b", 0, 1.372, .063), "brake")
+    q, _ = sk.on("r", .60, .96); M.both(rbox(.19, .09, .125, .035, 1, (q[0] + .11, .60, 1.00)), "paint"); M.both(quad(.13, .08).frame((q[0] + .11, .553, 1.00), X, Z, -Y), "chrome")
+    for sd in "rl":
+        for y in (-.20, -.97): M.add(sk.mount(block(.17, .028, .026), sd, y, .83, .012), "paint")
+    M.add(G([(-.72, -1.9, .24), (.72, -1.9, .24), (.72, 1.8, .24), (-.72, 1.8, .24)], [-Z] * 4, [(0, 1, 2), (0, 2, 3)]), "black")
+    for y in (ya, yr):
+        t = lathe([(.02, .235), (.086, .235), (.10, .27), (.082, .31), (.06, R), (-.10, R)], 14, 44); r = unit(np.c_[t.V[:, 0] * 0, t.V[:, 1:]])
+        if (t.N * (r + X * .3)).sum() < 0: t = G(t.V, -t.N, t.T, t.UV)
+        M.both(t.move(.765, y, R), "rubber"); d = orient_x(lathe([(.080, .238), (.070, .215), (.066, .07), (.078, .05), (.080, 0)], 14, 50), 1); M.both(d.move(.765, y, R), "rim")
+        H = [G(A([(.0735, r_ * math.cos(b), r_ * math.sin(b)) for r_, b in ((.075, c), (.205, c - .40), (.212, c), (.205, c + .40))]), [X] * 4, [(0, 1, 2), (0, 2, 3)]) for c in np.arange(5) * 2 * math.pi / 5 + math.pi / 2]
+        M.both(join(H).move(.765, y, R), "black")
+    M.info = {"wheel_radius": [R], "head": [(s * .62, 1.82, .655) for s in (-1, 1)], "tail": [(s * .67, -1.90, .82) for s in (-1, 1)], "brake": [(0, -1.77, 1.372)]}
     return M
 
 
@@ -1413,6 +1493,7 @@ COL = dict(paint=(.75, .10, .06), paint2=(.93, .86, .70), glass=(.01, .013, .016
            sack=(.45, .40, .30), strap=(.05, .12, .35), bulb=(1, .85, .6), bark=(.12, .08, .05), needles=(.05, .12, .05), leaves=(.10, .20, .05), wall=(.62, .58, .50), roof=(.22, .10, .07),
            wood=(.28, .17, .09), window=(.9, .7, .4), sig_r=(.8, .02, .02), sig_y=(.8, .5, .02), sig_g=(.02, .6, .2), emblem=(.95, .93, .88), steel=(.4, .4, .42))
 VIEWS = {"van": [(200, 12, 1), (180, 5, 1), (90, 6, 1), (35, 10, 1), (0, 6, 1), (0, 80, 1.25), (215, 6, .42, (.6, -2.6, 1.1)), (28, 6, .42, (.5, 2.4, 1.1)), "open"],
+         "car_low": [(205, 12, 1), (180, 5, 1), (90, 6, 1), (35, 10, 1), (0, 6, 1), (0, 80, 1.25)],
          "load": [(205, 14, .55, (0, -1, 3.4)), (90, 4, .55, (0, -1, 3.4)), (30, 10, .55, (0, -1, 3.4)), (0, 60, .55, (0, -1, 3.4))],
          "garage": [(180, 2, .5, (-2.3, -4, 1.6)), (195, 4, .42, (1.6, -4, 1.7))],
          "mini": [(205, 12, 1), (180, 5, 1), (90, 6, 1), (35, 10, 1), (0, 6, 1), (0, 80, 1.25), (215, 6, .45, (.4, -1.4, .8)), (28, 6, .45, (.3, 1.2, .8)), "open"],
@@ -1473,7 +1554,7 @@ def sheets(names, only=None):
         S.save(os.path.join(OUT, f"sheet_{name}.png"))
 
 
-ALL = ["van", "mini", "lamp", "fir", "gantry"] + [n for n in "car signal parcel sack bin hydrant bench barrier tree bush post rail house".split() if n in globals()]
+ALL = ["van", "mini", "lamp", "fir", "gantry"] + [n for n in "car car_low signal parcel sack bin hydrant bench barrier tree bush post rail house".split() if n in globals()]
 
 
 if __name__ == "__main__":
@@ -1483,4 +1564,4 @@ if __name__ == "__main__":
     if "--sheet" in sys.argv: sheets(names, only)
     else:
         for n in names:
-            m = globals()[n](); big = n in ("house", "gantry", "fir", "tree"); m.save(3. if big else 1.6 if n in ("van", "mini", "car") else 1.)
+            m = globals()[n](); big = n in ("house", "gantry", "fir", "tree"); m.save(3. if big else 1.6 if n in ("van", "mini", "car", "car_low") else 1.)

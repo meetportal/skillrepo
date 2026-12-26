@@ -41,19 +41,22 @@ class Stage:
             for x in W.model(m)["mats"]:
                 assert str(x) in W.mats, f"unknown material {x} in model {m}"
         self.G.materials(W.mats)
-        self.G.upload("world", *W.m.data(), cell=40.0)
+        self.G.upload("world", *W.m.data(), cell=20.0)
+        self.G.upload("routes", *W.lines.data(), cell=20.0)
         for k, m in W.extra.items():
             self.G.upload("x:" + k, *m.data())
         for m in self.models:
             d = W.model(m)
-            ids = np.array([W.mid(str(x)) for x in d["mats"]])
+            ids = np.array([W.mid("emblemw" if m == "mini" and str(x) == "emblem" else str(x)) for x in d["mats"]])
+            back = np.array([W.mid("parkhead") if str(x) == "head" else ids[j] for j, x in enumerate(d["mats"])])    # reversing lamps stay dark
+            mid = np.where((d["pos"][:, 1] < 0) & (m != "house"), back[d["mat"]], ids[d["mat"]])
             aux = np.array([{"brake": 1, "head": 2, "paint2": 1}.get(str(x), 0) for x in d["mats"]], float)
             for i, p in enumerate(d["parts"]):
                 keep = d["part"] == i
                 re = np.cumsum(keep) - 1
                 tri = d["tri"][keep[d["tri"][:, 0]]]
                 k = keep.sum()
-                v = np.c_[d["pos"][keep], d["nrm"][keep], d["uv"][keep], ids[d["mat"][keep]], d["ao"][keep], np.full(k, .37), aux[d["mat"][keep]], np.ones((k, 3))]
+                v = np.c_[d["pos"][keep], d["nrm"][keep], d["uv"][keep], mid[keep], d["ao"][keep], np.full(k, .37), aux[d["mat"][keep]], np.ones((k, 3))]
                 self.G.upload(f"{m}:{p}", v, re[tri])
         L = W.lamps
         self.lp = np.array([l[0] for l in L]) if L else np.zeros((0, 3))
@@ -216,10 +219,17 @@ class Stage:
             reach = s.get("lamp_reach", 78.0)
             w = np.clip((reach - d) / (reach * .25), 0, 1) * gain
             i = np.flatnonzero(w > 0)
-            i = np.sort(i[np.argsort(d[i])][:gl.NLAMP * 4])
-            groups = next(g for g in (1, 2, 4) if len(i) <= gl.NLAMP * g)
+            near = cam0 + fwd0 * 9
+            power = (self.lc[i].max(1) * w[i]) / (4 + ((self.lp[i] - near) ** 2).sum(1))
+            i = i[np.argsort(-power)][:gl.NLAMP]
+            rest = np.flatnonzero(w > 0)
+            rest = rest[np.argsort(d[rest])]
+            always = np.sort(i[:7])
+            rest = np.sort(np.setdiff1d(rest, always, assume_unique=True)[:0]) if len(np.flatnonzero(w > 0)) <= 7 else np.sort(rest[~np.isin(rest, always)][:(gl.NLAMP - 7) * 4])
+            groups = next(g for g in (1, 2, 4) if len(rest) <= (gl.NLAMP - 7) * g)
+            i = np.r_[always, rest]
         else:
-            i, groups, w = np.zeros(0, int), 1, None
+            i, groups, w, always, rest = np.zeros(0, int), 1, None, [], []
         self.near_lamps = (self.lp[i], self.lc[i] * (w[i, None] * lamps if len(i) else 1), self.lr[i])
         pb, dr = G.pm, float(dc.key(s.get("rain", L["rain"]), t))
         curl = s.get("curl")
@@ -234,7 +244,7 @@ class Stage:
         hero = self.actors.get(s.get("probe")) or next(iter(self.actors.values()), None)
         tun = {"uSkyP": (turn, 0, 0, 0), "uSkyP2": (turn2, 0, 0, 0), "uSkyMix": kx if L2 else 0.0, "uSkyTint": tuple(L["sky_tint"]), "uSkyTint2": tuple(L2["sky_tint"]) if L2 else (0, 0, 0), "uHazeCol": tuple(L["haze_col"]), "uHaze": L["haze"],
                "uSunDir": tuple(sd), "uSunCol": tuple(sun), "uFogCol": tuple(L["fog_col"]), "uFogSun": tuple(L["fog_sun"]), "uFog": (L["fog"], L["fog_fall"], float(s.get("fog_base", 0)), 0), "uWin": L["win"], "uLampGlow": L["glow"],
-               "uWind": L["wind"], "uRgl": s.get("route_halo", 1.0 if sun.max() < .5 else .35), "uMap": float(dc.key(s.get("map", 0), t)), "uMapFrom": s.get("map_from", .25), "uLod": s.get("lod", -1.1),
+               "uWind": L["wind"], "uNear": s.get("near", .15), "uRgl": s.get("route_halo", 1.0 if sun.max() < .5 else .35), "uMap": float(dc.key(s.get("map", 0), t)), "uMapFrom": s.get("map_from", .25), "uLod": s.get("lod", -1.1),
                "tDiff": 0, "tNor": 1, "tDec": 2, "tMirror": 3, "tNoise": 4, "tSky": 5, "tSky2": 6, "tProbe": 7, "tSun": 8, "tHemi": 9, "uNL": 0, "uND": 0, "uNV": 0}
         avg = np.mean([self.sky_at(L, small, turn, d) for d in gl_dirs()], 0) * (1 - (kx if L2 else 0)) + (np.mean([self.sky_at(L2, small2, turn2, d) for d in gl_dirs()], 0) * kx if L2 else 0)
         tun["uSkyAvg"] = tuple(avg * L["hemi"] + sun * max(sd[2], .1) * .25)
@@ -281,6 +291,9 @@ class Stage:
             cars, dyn = [], []
             for a in self.actors.values():
                 it, ca, li, _ = a.items(tt)
+                if s.get("dash") and a.name == s["camera"].get("on"):
+                    dyn += li[:2]        # we sit inside: only its headlamps are seen
+                    continue
                 items += it
                 cars.append(ca)
                 dyn += li
@@ -296,10 +309,11 @@ class Stage:
                 self.mod.update(self, s, tt, items, dyn)
             dyn = sorted(dyn, key=lambda q: np.linalg.norm(q[0][:3] - cam))[:gl.NDYN]
             g = i_p % groups
-            sel = i[g::groups]
+            sel = np.r_[always, rest[g::groups]].astype(int)
+            wg = np.r_[np.ones(len(always)), np.full(len(rest[g::groups]), float(groups))]
             LP, LC = np.zeros((gl.NLAMP, 4), "f4"), np.zeros((gl.NLAMP, 4), "f4")
             if len(sel):
-                LP[:len(sel)], LC[:len(sel)] = np.c_[self.lp[sel], self.lr[sel]], np.c_[self.lc[sel] * lamps, w[sel] * groups]
+                LP[:len(sel)], LC[:len(sel)] = np.c_[self.lp[sel], self.lr[sel]], np.c_[self.lc[sel] * lamps, w[sel] * wg]
             DP, DC, DD = (np.zeros((gl.NDYN, 4), "f4") for _ in range(3))
             for j, (p, r, col, dd) in enumerate(dyn):
                 DP[j], DC[j], DD[j] = (*p[:3], r), (*col, 1), dd
@@ -352,6 +366,8 @@ class Stage:
             c.depth_func = "<="
             G.va_sky.render()
             c.depth_func = "<"
+            if rts:
+                G.draw_routes(vp, G.f_main, ck > 0)
             pa = self.particles(tt, shutter / n, cam, fwd, L, dr, avg)
             for arr, add in pa:
                 G.particles(vp, eye, arr, add)
@@ -371,11 +387,11 @@ class Stage:
 
     def mirrored(self, vp, items, eye, mc, curled, fr):
         """the world upside down under the street: positions stay as they are, the view matrix is mirrored"""
-        G = self.G
+        G, s_far = self.G, self.shot.get("mirror_draw", 150.0)
         G.ctx.enable_direct(0x3000)     # GL_CLIP_DISTANCE0
         # rays and fog come from the mirrored eye, which sees the same thing as the real eye by way of the street
         G.pm["mirror"]["uCam"].value = tuple(mc)
-        G.draw("mirror", vp, items, curled=curled, far=(eye, 260.0))
+        G.draw("mirror", vp, items, curled=curled, far=(eye, s_far))
         G.ctx.disable_direct(0x3000)
         G.sky["uCam"].value = tuple(mc)
         G.sky["uIVP"].write(gl.b4(np.linalg.inv(vp)))
@@ -427,6 +443,7 @@ class Stage:
 
     def particles(self, t, dt, cam, fwd, L, rain, avg):
         out = []
+        cv = (self.camera(t + .01)[0] - self.camera(t - .01)[0]) / .02
         T = t + self.shot["t0"]
         if rain > .01:
             r = self.rain[:int(5200 * min(rain, 1))]
@@ -442,8 +459,8 @@ class Stage:
             col = self.light_at(p) * .030 + avg * .35
             a = np.zeros((len(p), 12), "f4")
             a[:, :3], a[:, 3] = p, .0011 + near * .00022
-            a[:, 4:7] = vel * dt * 1.15
-            a[:, 8:11] = col * 7
+            a[:, 4:7] = (vel - cv) * dt * 1.1
+            a[:, 8:11] = col * 13
             a[:, 11] = np.clip(near / 1.2, .15, 1) * rain
             out.append((a, True))
             m = 420
@@ -662,8 +679,8 @@ def picture(st, f):
     """finished frame f of the film (RGB uint8)"""
     s = st.shot
     t = f / dc.FPS - s["t0"]
-    if s.get("dash") and (dc.ROOT / "out/drive/dash/meta.json").exists():
-        import drive_cab
+    import drive_cab
+    if s.get("dash") and drive_cab.ready():
         hdr = drive_cab.compose(st, t)
     else:
         hdr, _ = st.render(t)

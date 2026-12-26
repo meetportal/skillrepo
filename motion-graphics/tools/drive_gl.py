@@ -17,7 +17,7 @@ CACHE = ROOT / "out/drive/cache"
 W, H = 1080, 1920
 FMT, ATT = "3f4 3f4 2f4 4f4 3f4", ("pos", "nrm", "uv", "ext", "tint")   # ext: material, ao, seed, aux
 STRIDE = 60
-DECALS = ["emblem", "envelope", "invoice", "needles", "leaves", "grass", "puff", "arrow", "stamp", "paper"]
+DECALS = ["emblem", "envelope", "invoice", "needles", "leaves", "grass", "puff", "arrow", "stamp", "paper", "emblemw"]
 NCAR, NLAMP, NDYN = 8, 12, 12
 
 COMMON = """
@@ -37,7 +37,7 @@ vec3 curl(vec3 p, out float th, out float sc){
 
 VERT = COMMON + """
 in vec3 pos; in vec3 nrm; in vec2 uv; in vec4 ext; in vec3 tint;
-uniform mat4 uVP; uniform mat4 uM; uniform vec3 uPaint; uniform vec3 uPaint2; uniform float uTime; uniform vec3 uGlow; uniform float uWind;
+uniform mat4 uVP; uniform mat4 uM; uniform float uNear; uniform vec3 uPaint; uniform vec3 uPaint2; uniform float uTime; uniform vec3 uGlow; uniform float uWind;
 out vec3 vW; out vec3 vN; out vec2 vUV; flat out vec4 vX; out vec3 vT; out vec3 vV; out float vAO; out float vTh; out float vSc;
 void main(){
   vec4 w = uM*vec4(pos,1.); int m = int(ext.x+.5); float kind = mats[m].b.w;
@@ -46,7 +46,7 @@ void main(){
   vec3 v = uCam - p; float a = dot(v.xy, uCurl1.xy); vec2 side = v.xy - uCurl1.xy*a;
   float c = cos(th), s = sin(th); vec3 vl = vec3(side + uCurl1.xy*(a*c + v.z*s), -a*s + v.z*c);
   vW = w.xyz; vN = n; vUV = uv; vX = ext; vT = tint; vV = th > 0. ? vl : v; vAO = ext.y; vTh = th;
-  gl_Position = uVP*vec4(p,1.); gl_Position.z -= mats[m].c.w*gl_Position.w*.00001;
+  gl_Position = uVP*vec4(p,1.); gl_Position.z -= mats[m].c.w*(.0015+.0002*gl_Position.w)*2.*uNear/max(gl_Position.w,.2);
   gl_ClipDistance[0] = w.z - CLIPZ;
 }
 """
@@ -60,7 +60,7 @@ uniform sampler2DShadow tSun; uniform sampler2DShadow tHemi; uniform mat4 uSunVP
 uniform vec3 uSunDir, uSunCol, uHemiDir, uHemiCol, uSkyAvg, uFogCol, uFogSun; uniform vec4 uFog;   // density, height falloff, base z, mie
 uniform vec4 uSkyP; uniform vec4 uSkyP2; uniform float uSkyMix; uniform vec3 uSkyTint, uSkyTint2, uHazeCol; uniform float uHaze;
 uniform vec4 uWet;    // wetness, puddles, ripple, mirror on
-uniform vec3 uPaint, uPaint2, uGlow; uniform float uTime, uAlpha, uLod, uWin; uniform vec2 uRes; uniform vec2 uJit;
+uniform vec3 uPaint, uPaint2, uGlow; uniform float uBase, uTime, uAlpha, uLod, uWin; uniform vec2 uRes; uniform vec2 uJit;
 uniform int uNL; uniform vec4 uLP[NL]; uniform vec4 uLC[NL];       // pos, radius ; colour, weight
 uniform int uND; uniform vec4 uDP[ND]; uniform vec4 uDC[ND]; uniform vec4 uDD[ND];   // dynamic: pos,radius ; colour ; dir, cos
 uniform int uNV; uniform vec4 uVP0[NC]; uniform vec4 uVP1[NC];     // vehicles: pos, half length ; dir.xy, half width, height
@@ -116,7 +116,7 @@ void main(){
     float per = 3.4; float c0 = fract((s - uTime*r.w + abs(vUV.x)*.75)/per); float ch = smoothstep(.0,.05,c0)*smoothstep(.46,.41,c0); ch = mix(ch,.62,clamp(far,0.,1.));
     float gl = (exp(-x*x*.9)*.16 + exp(-abs(x)*1.2)*.05)*smoothstep(3.3,1.2,x)*uRgl; float head = exp(-(r.x-s)*.10)*uRc[ri].w; float fade = smoothstep(0.,3.,s-r.y);
     float I = max(edge*.9, inn*ch*(.55+.45*x)) + inn*.10; float al = clamp(I*1.15,0.,1.); vec3 rc = uRc[ri].rgb; vec3 c = rc*(I + gl)*(1.+2.5*head)*fade + vec3(dot(rc,vec3(.33)))*edge*.10*fade;
-    float cov = max(al, clamp(gl*2.6,0.,1.))*fade; float dth = al > .5 ? uAlpha : fract(uAlpha + 52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))); if(cov < dth) discard; oC = vec4(fogged(c/max(cov,.08)*mix(1.,cov,step(cov,.08)),rd,D*mix(1.,.35,uMap),V0), D); return; }
+    c *= smoothstep(0.,1.6,r.x-s)*exp(-uFog.x*D*mix(.6,.2,uMap)); al = clamp(I*.8,0.,.85)*fade; oC = vec4(c, al); return; }   // drawn after everything else, laid over the street
   vec2 tuv = vUV; vec3 T = vec3(1,0,0), B = vec3(0,1,0); 
   if(m.a.w >= 0. && kind != 6. && kind != 4.){ vec3 an = abs(Ng); if(m.b.z > 0.){ if(an.z > an.x && an.z > an.y){ tuv = P.xy; } else if(an.x > an.y){ tuv = P.yz; T = vec3(0,1,0); B = vec3(0,0,1); } else { tuv = P.xz; B = vec3(0,0,1); } }
     float sc = abs(m.b.z); tuv *= sc; vec4 t = texture(tDiff, vec3(tuv,m.a.w), uLod); alb *= t.rgb*t.rgb; rough = clamp(rough*(t.a*1.4+.25),.05,1.);
@@ -128,7 +128,7 @@ void main(){
   float dec = 1.;
   if(kind == 4. || kind == 6.){ vec4 t = texture(tDec, vec3(vUV,m.a.w), kind == 4. ? -1.2 : uLod); dec = t.a; if(t.a < uAlpha*.96+.02) discard; alb *= t.rgb*t.rgb; if(kind == 4.){ trans = .55; } }
   if(kind == 9.){ float n = texture(tNoise, P.xy*.55).r*.6+texture(tNoise,P.xy*2.3).g*.4; if(n < .30+.12*uAlpha) discard; alb *= .75+.5*n; }   // worn road paint
-  if(kind == 5.){ alb = (vX.w > .5 ? uPaint2 : uPaint)*vT; cc = 1.; float dirt = smoothstep(1.1,.2,vUV.x*0.+P.z)*texture(tNoise,P.yz*.6).r; alb = mix(alb, vec3(.09,.08,.07), dirt*.35*step(vW.z,2.)); rough = mix(rough,.8,dirt*.5); }
+  if(kind == 5.){ alb = (vX.w > .5 ? uPaint2 : uPaint)*vT; cc = 1.; float dirt = smoothstep(.95,.25,P.z-uBase)*texture(tNoise,vUV*.7+P.z*.3).r; alb = mix(alb, vec3(.09,.08,.07), dirt*.3); rough = mix(rough,.8,dirt*.4); }
   if(kind == 12.) cc = 1.;
   if(kind == 7.){ emit = m.c.rgb*uGlow[int(vX.w+.5)]; cc = 1.; }   // vehicle lamps: aux 0 tail 1 brake 2 head
   float wet = 0., pud = 0.;
@@ -461,6 +461,15 @@ class GL:
         vb, ib = self.ctx.buffer(verts.tobytes()), self.ctx.buffer(tris.tobytes())
         self.meshes[name] = {"vao": self._vaos(vb, ib), "chunks": chunks, "c": np.array([x[2] for x in chunks]), "r": np.array([x[3] for x in chunks]), "tris": len(tris), "buf": (vb, ib)}
 
+    def draw_routes(self, vp, target, curled=False):
+        c = self.ctx
+        c.enable(moderngl.BLEND)
+        c.blend_func = (moderngl.ONE, moderngl.ONE_MINUS_SRC_ALPHA)
+        target.depth_mask = False
+        self.draw("main", vp, [{"mesh": "routes"}], curled=curled)
+        target.depth_mask = True
+        c.disable(moderngl.BLEND)
+
     @staticmethod
     def u(p, **kw):
         for k, v in kw.items():
@@ -496,7 +505,12 @@ class GL:
             mm = it.get("m")
             p["uM"].write(b4(np.eye(4) if mm is None else mm))
             if prog not in ("dep", "dep4"):
-                self.u(p, uPaint=tuple(it.get("paint", (0.8, 0.8, 0.8))), uPaint2=tuple(it.get("paint2", (0.1, 0.1, 0.1))), uGlow=tuple(it.get("glow", (0, 0, 0))))
+                self.u(p, uBase=0.0 if mm is None else float(mm[2, 3]), uPaint=tuple(it.get("paint", (0.8, 0.8, 0.8))), uPaint2=tuple(it.get("paint2", (0.1, 0.1, 0.1))), uGlow=tuple(it.get("glow", (0, 0, 0))))
+            if mm is not None and not curled:      # moving parts outside the picture are not sent at all
+                c4 = np.r_[m["c"][0], 1] @ np.asarray(mm).T
+                q = vp @ c4
+                if prog not in ("dep", "dep4") and (q[3] < -m["r"][0] or (abs(q[:2]) > q[3] + m["r"][0] * np.linalg.norm(vp[:2, :3], axis=1)).any()):
+                    continue
             for a, n, *_ in (self._cull(m, vp, curled, far) if mm is None else m["chunks"]):
                 m["vao"][prog].render(vertices=n, first=a)
 

@@ -22,10 +22,10 @@ def _env(d, x0, y0, x1, y1, line, w, fill=None):
     d.line([(x0 + w, y0 + w), (cx, cy), (x1 - w, y0 + w)], fill=line, width=w, joint="curve")
 
 
-def emblem(n):
-    im = Image.new("RGBA", (n, n), (30, 60, 190, 0))
+def emblem(n, ink=(24, 48, 150)):
+    im = Image.new("RGBA", (n, n), (*ink, 0))
     d = ImageDraw.Draw(im)
-    _env(d, n * 0.10, n * 0.22, n * 0.90, n * 0.78, (24, 48, 150, 255), int(n * 0.055))
+    _env(d, n * 0.10, n * 0.22, n * 0.90, n * 0.78, (*ink, 255), int(n * 0.055))
     return im
 
 
@@ -136,7 +136,7 @@ def arrow(n):
 
 
 def make(k, n=1024):
-    f = {"emblem": emblem, "envelope": envelope, "invoice": lambda m: envelope(m, "INVOICE"), "needles": needles, "leaves": leaves, "grass": grass, "puff": puff, "arrow": arrow, "paper": paper,
+    f = {"emblem": emblem, "emblemw": lambda m: emblem(m, (238, 236, 228)), "envelope": envelope, "invoice": lambda m: envelope(m, "INVOICE"), "needles": needles, "leaves": leaves, "grass": grass, "puff": puff, "arrow": arrow, "paper": paper,
          "stamp": lambda m: envelope(m, "ADDRESS")}[k]
     im = f(n)
     a = np.array(im)

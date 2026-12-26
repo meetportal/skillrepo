@@ -30,7 +30,7 @@ MATS = {
     "window": dict(kind=2, tint=(1, 1, 1), rough=0.06),
     "farwall": dict(kind=11, tex="concrete_panels", scale=-0.2, tint=(0.62, 0.58, 0.60), rough=0.8),
     "glow": dict(kind=3, tint=(0, 0, 0), emit=(1, 1, 1), rough=0.6),
-    "route": dict(kind=8, lift=14),
+    "route": dict(kind=8, lift=8),
     "signface": dict(tint=(1, 1, 1), rough=0.35),
     "signword": dict(kind=3, tint=(0.8, 0.8, 0.8), emit=(0.35, 0.35, 0.35), rough=0.5, lift=4),
     "grassblades": dict(kind=4, tex="grass", tint=(0.95, 1.0, 0.80), rough=0.9),
@@ -38,9 +38,9 @@ MATS = {
     "paint": dict(kind=5, rough=0.35), "paint2": dict(kind=5, rough=0.35),
     "glass": dict(tint=(0.012, 0.014, 0.018), rough=0.04, metal=0), "rubber": dict(tint=(0.022, 0.022, 0.024), rough=0.85),
     "mast": dict(tint=(0.30, 0.31, 0.33), rough=0.4), "rim": dict(tint=(0.42, 0.43, 0.45), rough=0.35, metal=1), "chrome": dict(tint=(0.7, 0.7, 0.72), rough=0.12, metal=1), "black": dict(tint=(0.025, 0.025, 0.028), rough=0.55),
-    "tail": dict(kind=7, tint=(0.25, 0.01, 0.01), emit=(9, 0.35, 0.16), rough=0.15), "brake": dict(kind=7, tint=(0.25, 0.01, 0.01), emit=(9, 0.3, 0.15), rough=0.15),
+    "tail": dict(kind=7, tint=(0.25, 0.01, 0.01), emit=(3.6, 0.045, 0.02), rough=0.15), "brake": dict(kind=7, tint=(0.25, 0.01, 0.01), emit=(3.6, 0.045, 0.02), rough=0.15),
     "head": dict(kind=7, tint=(0.7, 0.7, 0.7), emit=(14, 12.5, 10), rough=0.1), "amber": dict(kind=7, tint=(0.5, 0.2, 0.02), emit=(2, 0.8, 0.1), rough=0.2),
-    "plate": dict(tint=(0.75, 0.75, 0.70), rough=0.5), "emblem": dict(kind=6, tex="emblem", tint=(2.2, 2.2, 2.2), rough=0.4, lift=3), "inside": dict(tint=(0.32, 0.30, 0.28), rough=0.8),
+    "plate": dict(tint=(0.75, 0.75, 0.70), rough=0.5), "emblem": dict(kind=6, tex="emblem", tint=(2.2, 2.2, 2.2), rough=0.4, lift=3), "emblemw": dict(kind=6, tex="emblemw", tint=(.95, .95, .95), rough=0.4, lift=3), "inside": dict(tint=(0.32, 0.30, 0.28), rough=0.8),
     "paper": dict(kind=6, tex="envelope", tint=(1.05, 1.05, 1.05), rough=0.8), "invoice": dict(kind=6, tex="invoice", tint=(1.05, 1.05, 1.05), rough=0.8),
     "letterface": dict(kind=6, tex="stamp", tint=(1.05, 1.05, 1.05), rough=0.8), "card": dict(tint=(0.42, 0.27, 0.15), rough=0.85), "sack": dict(tex="painted_plaster_wall", scale=0.8, tint=(0.95, 0.85, 0.65), rough=0.95), "strap": dict(tint=(0.75, 0.10, 0.03), rough=0.7),
     "bulb": dict(kind=3, tint=(0.8, 0.8, 0.8), emit=(26, 17, 8.5)), "sig_r": dict(kind=3, emit=(16, 0.5, 0.2)), "sig_y": dict(tint=(0.10, 0.06, 0.01)), "sig_g": dict(tint=(0.01, 0.08, 0.03)),
@@ -184,6 +184,7 @@ class World:
         self.mats = {k: dict(v) for k, v in MATS.items()}
         self.names = list(self.mats)
         self.m = gl.Mesh()             # still world
+        self.lines = gl.Mesh()         # routes of light
         self.extra = {}                # named meshes that shots may show, hide or move
         self.roads, self.lamps, self.routes, self.anchors, self.axes, self.words = {}, [], {}, {}, {}, {}
         self.height = lambda x, y: np.zeros(np.broadcast(x, y).shape)
@@ -217,7 +218,7 @@ class World:
         k = len(pos)
         e = np.empty((k, 4), "f4")
         e[:, 0], e[:, 1], e[:, 2], e[:, 3] = self.mid(mat) if isinstance(mat, str) else mat, ao, seed, aux
-        (self._into or self.m).add(np.asarray(pos, "f4"), np.asarray(nrm, "f4"), np.asarray(uv, "f4"), e, np.broadcast_to(np.asarray(tint, "f4"), (k, 3)), tri)
+        (self.lines if isinstance(mat, str) and mat == "route" else self._into or self.m).add(np.asarray(pos, "f4"), np.asarray(nrm, "f4"), np.asarray(uv, "f4"), e, np.broadcast_to(np.asarray(tint, "f4"), (k, 3)), tri)
 
     def quad(self, a, b, c, d, mat, uv=None, **kw):
         """corners anticlockwise seen from the front"""
@@ -264,7 +265,7 @@ class World:
         self.put(P, np.r_[N, N], np.c_[np.r_[t, t] * r, np.r_[t * 0, t * 0 + np.linalg.norm(b - a)]], mat, np.r_[np.c_[k, k + 1, k + n + 2], np.c_[k, k + n + 2, k + n + 1]], **kw)
 
     # ------------- roads and land
-    def strip(self, road, s0, s1, a, b, mat, z=0.0, step=2.0, uvm=True, aux=0.0, **kw):
+    def strip(self, road, s0, s1, a, b, mat, z=0.0, step=2.0, uvm=True, aux=0.0, mid=0.0, **kw):
         """a ribbon along a road between two sideways distances (right is plus)"""
         r = self.roads[road] if isinstance(road, str) else road
         n = max(int((s1 - s0) / step), 1)
@@ -273,7 +274,7 @@ class World:
         L, _ = r.at(s, fa)
         R, _ = r.at(s, fb)
         P = np.r_[L, R] + [0, 0, z]
-        uv = np.r_[np.c_[fa, s], np.c_[fb, s]]
+        uv = np.r_[np.c_[fa - mid, s], np.c_[fb - mid, s]]
         k = np.arange(n)
         d = np.cross(R[-1] - L[-1], L[-1] - L[-2])
         T = np.r_[np.c_[k, k + n + 1, k + n + 2], np.c_[k, k + n + 2, k + 1]]
@@ -367,7 +368,7 @@ class World:
             tri = tri[keep[tri[:, 0]]]
         self.put((d["pos"] * stretch * scale) @ R.T + np.asarray(xyz, float), d["nrm"] @ R.T, d["uv"], ids[d["mat"]], tri, tint=tint, ao=d["ao"], seed=seed + xyz[0] * 0.37 + xyz[1] * 0.11, aux=np.clip(d["pos"][:, 2] / 8, 0, 1))
 
-    def lamp(self, x, y, side=0.0, h=8.0, color=(1.0, 0.64, 0.34), power=80.0, radius=30.0, model="lamp", arm=1.8, z=0.0):
+    def lamp(self, x, y, side=0.0, h=8.0, color=(1.0, 0.70, 0.43), power=80.0, radius=30.0, model="lamp", arm=1.8, z=0.0):
         """street lamp; side = where its arm points in degrees (0 = +x)"""
         if model:
             self.place(model, (x, y, z), side)
@@ -431,7 +432,7 @@ class World:
         r = self.roads[road] if isinstance(road, str) else Road(road, self.height, smooth=False)
         i = self.routes.setdefault(name, len(self.routes))
         assert i < 8, "at most eight routes"
-        self.strip(r, s0, s1, lane - width if not callable(lane) else (lambda s: lane(s) - width), lane + width if not callable(lane) else (lambda s: lane(s) + width), "route", z, step, aux=i)
+        self.strip(r, s0, s1, lane - width if not callable(lane) else (lambda s: lane(s) - width), lane + width if not callable(lane) else (lambda s: lane(s) + width), "route", z, step, aux=i, mid=lane if not callable(lane) else 0)
         return r
 
     # ------------- buildings

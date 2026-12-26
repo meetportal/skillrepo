@@ -623,8 +623,9 @@ def finish(out):
         a = np.maximum(raw(l), 0) * (alpha > 0)[..., None]; m = mask[..., None]
         if l == 'sky':
             save(out, 'screen_gloss', a * m); a = a * (1 - m)
-        if l == 'screen':                                              # only the interior, not the glass
-            a = a * (1 - m)
+        if l == 'screen':
+            from scipy.ndimage import maximum_filter               # only the interior, without the glass and its lit cut edge
+            a = a * (1 - maximum_filter(mask, max(1, round(5 * w / OW))))[..., None]
         save(out, l, a)
 
 

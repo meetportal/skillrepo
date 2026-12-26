@@ -156,7 +156,7 @@ def city(W, seed=4):
             y = 16.0
             while y < 455:
                 if (y % BY) > 14 and (y % BY) < BY - 12 and rng.uniform() < .45:
-                    W.place("car", (side * 6.0, y, 0), 0 if side > 0 else 180, tint=(1, 1, 1), remap={"paint": f"park{rng.integers(5)}", "paint2": "black", "tail": "parktail", "brake": "parktail", "head": "parkhead", "amber": "parkhead", "emblem": "parktail"})
+                    W.place("car_low", (side * 6.0, y, 0), 0 if side > 0 else 180, tint=(1, 1, 1), remap={"paint": f"park{rng.integers(5)}", "paint2": "black", "tail": "parktail", "brake": "parktail", "head": "parkhead", "amber": "parkhead", "emblem": "parktail"})
                 y += rng.uniform(5.2, 7.5)
         for y in np.arange(20, 460, 21):
             s = rng.choice([-1, 1])
@@ -176,7 +176,7 @@ def city(W, seed=4):
         W.word("INBOX", (0, ny * BY + 90, 9.0), 150, "road", width=560, mat="mapgold", stretch=1.3, name="mapinbox")
     W.anchors["spam"] = (0, Y1, 0)
     # routes: the wrong one, the search, the new one
-    W.route("wrong", "avenue", 0, 100 + Y1 - 6, 1.8)
+    W.route("wrong", "avenue", 0, 100 + Y1 - 6, 0.0)
     y0 = 3 * BY
     segs = []
     for by in range(3, ny):                       # flood through the grid from the crossing in front of us
@@ -278,8 +278,9 @@ def hall(W, p, face=0.0, word="INBOX", size=3.4, w=22.0, d=26.0, h=7.5, color=(1
     W.box(p + o * .15 + up * dh, (dw_ * 2 + 1, .5, .4), "steel", face)
     W.light(p + o * 5 + up * 4.5, color, 210, 34, "hall")
     W.word(word, p + o * .2 + up * (h + .75), size, "letters", face, depth=.5, mat="goldletters", spacing=.06)
+    W.box(p - o * .35 + up * (h + .1), (D * 1.62, .16, size + 1.3), "steel", face)
     for x in np.linspace(-D * .7, D * .7, 6):
-        W.tube(p + r * x + o * -.4 + up * h, p + r * x + o * -.4 + up * (h + size), .06, "steel", 5)
+        W.tube(p + r * x + o * -.7 + up * h, p + r * x + o * -.7 + up * (h + size + 1), .06, "steel", 5)
 
 
 def hills(W, seed=2, pads=(), signs=()):
@@ -352,7 +353,7 @@ def hills(W, seed=2, pads=(), signs=()):
     hz = float(height(0.0, 640.0))
     W.anchors["hall"] = (0, 640, hz)
     hall(W, (0, 640, hz))
-    W.route("way", "hill", 0, R.length, 1.85)
+    W.route("way", "hill", 0, R.length, 0.0)
 
 
 PLACES = {"city": city, "hills": hills}

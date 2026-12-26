@@ -15,7 +15,7 @@ FPS = 30
 # sky: scan, tint, turn (0..1). sun: colour, or None = night. `lamps` street light, `win` share of lit windows
 LOOKS = {
     "night-rain": dict(sky="kloofendal_overcast_puresky", sky_tint=(0.013, 0.017, 0.040), turn=0.0, sun=(0, 0, 0), sun_dir=(0.3, 0.5, 0.8), hemi=1.0, fog=0.0080, fog_fall=0.035, fog_col=(0.007, 0.011, 0.028), fog_sun=(0, 0, 0),
-                       haze=6.0, haze_col=(0.030, 0.030, 0.055), wet=1.0, puddles=0.75, ripple=0.8, lamps=1.0, glow=0.00055, win=0.42, rain=1.0, wind=0.6, exposure=1.35, contrast=1.18, sat=1.12, lift=(0.0, 0.004, 0.018), gain=(1.02, 1.0, 1.0), bloom=0.16, grain=0.013),
+                       haze=6.0, haze_col=(0.030, 0.030, 0.055), wet=1.0, puddles=0.75, ripple=0.8, lamps=1.0, glow=0.00055, win=0.42, rain=1.0, wind=0.6, exposure=1.35, contrast=1.18, sat=1.12, lift=(0.0, 0.004, 0.018), gain=(1.02, 1.0, 1.0), bloom=0.16, grain=0.010),
     "night-red": dict(base="night-rain", sky_tint=(0.016, 0.006, 0.010), haze_col=(0.085, 0.006, 0.006), fog=0.011, fog_col=(0.022, 0.002, 0.003), lamps=0.25, win=0.10),
     "dawn-hills": dict(sky="kloppenheim_06_puresky", sky_tint=(0.40, 0.42, 0.50), turn=None, sun=(5.0, 2.6, 1.15), sun_az=8, sun_el=7, hemi=1.15, fog=0.0030, fog_fall=0.055, fog_col=(0.20, 0.20, 0.25), fog_sun=(1.0, 0.50, 0.22),
                        haze=11.0, haze_col=(0.62, 0.40, 0.29), wet=0.0, puddles=0.0, ripple=0.0, lamps=0.35, glow=0.0004, win=0.25, rain=0.0, wind=1.0, exposure=1.0, contrast=1.05, sat=1.10, lift=(0.004, 0.002, 0.008), gain=(1.03, 1.0, 0.97), bloom=0.14, grain=0.014),
@@ -236,5 +236,5 @@ class Actor:
             for sx in (-.65, .65):
                 li.append((m @ np.r_[sx * B * .8, L + .05, .85, 1], 24.0 if self.model == "mini" else 34.0, np.array([1, .88, .70]) * 90 * h * d.get("head_gain", 1.0), np.r_[gl.norm(fwd - m[:3, 2] * .13), .86]))
         if glow[0] > .02:
-            li.append((m @ np.r_[0, -L - .55, .9, 1], 7.0, np.array([1, .05, .03]) * 5.5 * glow[0], np.array([0, 0, 0, -1.0])))
+            li.append((m @ np.r_[0, -L - .55, .9, 1], 7.0, np.array([1, .05, .03]) * 2.4 * glow[0], np.array([0, 0, 0, -1.0])))
         return out, cast, li, (m, v, s)
