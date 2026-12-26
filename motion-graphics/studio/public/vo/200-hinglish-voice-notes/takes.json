@@ -1,0 +1,69 @@
+{
+ "voice": "Raju",
+ "tail": 0.8,
+ "takes": [
+  {
+   "track": "67-hinglish-voice-notes",
+   "line": 0,
+   "at": 0.32
+  },
+  {
+   "track": "67-hinglish-voice-notes",
+   "line": 1,
+   "at": 2.5
+  },
+  {
+   "track": "67-hinglish-voice-notes",
+   "line": 3,
+   "at": 5.45
+  },
+  {
+   "track": "67-hinglish-voice-notes",
+   "line": 4,
+   "at": 7.95
+  },
+  {
+   "track": "67-hinglish-voice-notes",
+   "line": 5,
+   "at": 12.65
+  },
+  {
+   "track": "67-hinglish-voice-notes",
+   "line": 6,
+   "at": 13.6
+  },
+  {
+   "track": "67-hinglish-voice-notes",
+   "line": 7,
+   "at": 15.4
+  },
+  {
+   "track": "67-hinglish-voice-notes",
+   "line": 8,
+   "at": 18.2
+  },
+  {
+   "track": "67-hinglish-voice-notes",
+   "line": 9,
+   "at": 20.6,
+   "to_word": 5
+  },
+  {
+   "track": "67-hinglish-voice-notes",
+   "line": 10,
+   "at": 23.0
+  },
+  {
+   "track": "67-hinglish-voice-notes",
+   "line": 11,
+   "at": 24.9,
+   "to_word": 3
+  },
+  {
+   "track": "67-hinglish-voice-notes",
+   "line": 11,
+   "at": 26.25,
+   "from_word": 4
+  }
+ ]
+}
