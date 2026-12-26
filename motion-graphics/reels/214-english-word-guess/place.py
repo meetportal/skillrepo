@@ -247,7 +247,7 @@ def act(A, t):
     q0 = m["reply"] + 0.02                                       # one answer comes all the way to us
     if q0 < t < m["brand"]:
         def answer(q):
-            k = wc.ease_out(wc.ramp(q, q0, q0 + 0.62)); a, b = np.array([1.30, 0.10, 1.75]), np.array([-0.50, -2.42, 1.30]); p = a + (b - a) * k; p[2] += 0.25 * math.sin(math.pi * k)
+            k = wc.ease_out(wc.ramp(q, q0, q0 + 0.62)); a, b = np.array([1.30, 0.10, 1.75]), np.array([-0.50, -2.42, 1.338]); p = a + (b - a) * k; p[2] += 0.25 * math.sin(math.pi * k)
             return T(*p) @ R("z", -15 + 60 * (1 - k)) @ R("x", -4 - 200 * (1 - k)) @ R("y", 4 + 30 * (1 - k))
         A.move("answer", answer); A.lamp((-1.5, -3.3, 2.0), (1.0, 0.86, 0.66), 26 * wc.ramp(t, q0, q0 + 0.3), to=(-0.5, -2.4, 1.3), size=(0.3, 0.3), cone=0.8, seen=0)
     # at the end letters, not wrong words, come down the chute

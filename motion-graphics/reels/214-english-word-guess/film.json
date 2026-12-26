@@ -82,7 +82,7 @@
    "turn_spread": 0.44,
    "until": {
     "word": 38,
-    "plus": -0.15
+    "plus": -0.25
    }
   },
   {
@@ -101,7 +101,7 @@
    "turn_spread": 0.2,
    "until": {
     "word": 44,
-    "plus": -0.12
+    "plus": -0.15
    }
   },
   {
@@ -110,9 +110,9 @@
    "marks": "yes",
    "land": {
     "word": 44,
-    "plus": 0.0
+    "plus": 0.085
    },
-   "spread": 0.2,
+   "spread": 0.16,
    "turn": {
     "word": 45,
     "plus": -0.12

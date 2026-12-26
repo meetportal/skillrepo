@@ -110,7 +110,7 @@ class Board:
                     if g["row"] != o["row"] or not 0 <= i < len(o["word"]) or c in g["skip"] or i in o["skip"]:
                         continue
                     gone = min(g["until"] or 1e9, g["leave"][c] + 0.3 if g["leave"] and g["leave"][c] is not None else 1e9)
-                    if gone > o["land"][i] - 0.12 and (o["until"] is None or o["until"] > g["land"][c]):
+                    if gone > o["land"][i] - math.sqrt(2 * self.tile[1] / 9.81) and (o["until"] is None or o["until"] > g["land"][c]):
                         out.append(f'"{g["word"]}" still fills slot {c + 1} when "{o["word"]}" lands there')
         return out
 

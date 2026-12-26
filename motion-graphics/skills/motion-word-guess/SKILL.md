@@ -17,6 +17,7 @@ The viewer plays along because something is at stake: every wrong word costs a l
 - A verdict that changed a colour and nothing else in the world.
 - In film 214, first cut: START FREE stood above a red SPAM sign. Look at every frame as if it were the only one: which words are in it together?
 - Tiles deep behind their dividers are unreadable from the side. Keep the dividers close to the tile faces.
+- New tiles fell through the old word that still stood there for three frames before a cut. `check` now reports it: end the old word with `until` a quarter of a second before the new one lands, behind the cut, or let it leave.
 - A camera that travels while the tiles spin shows only smears. Hold still during a turn, move between turns.
 
 ## The story in pictures
@@ -66,7 +67,7 @@ tools/word.sh finish 300-english-my-guess my-name
 
 Order: voice, place, sheet, `check` until only choices are left, stills of every shot, a stranger as critic, dense sheet of every fast moment (`sheet <id> 600-648:3 12`), film. In a remote session run `film` detached and wait in the same turn. After a change delete or redo the frames it touches: frames that exist are kept.
 
-Times on four cores: set 2 to 6 s; small frame 0.3 to 0.6 s; final frame 5 to 8 s at 5 samples, a film of 28 s under two hours. More than 5 samples is hardly visible after noise removal.
+Times on four cores: set 2 to 6 s; small frame 0.3 to 0.6 s; final frame 5 to 8 s at 5 samples, a film of 28 s under two hours (film 214: 864 frames at 6.7 s, plus about 350 frames rendered again after critics). More than 5 samples is hardly visible after noise removal.
 
 ## film.json
 
