@@ -1,0 +1,16 @@
+{"duration": 7.0, "vo_at": 0.3, "samples": 5, "ambient": 0.012, "sky": [[0.010, 0.013, 0.020], [0.004, 0.004, 0.005]],
+ "look": {"exposure": 0.3},
+ "guesses": [
+  {"board": "board", "word": "NIGHT", "land": 0.4, "turn": 1.2, "leave": 2.1},
+  {"board": "board", "word": "LIGHT", "land": 3.6, "turn": 4.5}
+ ],
+ "light": [
+  {"at": 0, "set": {"tray": 0.3}},
+  {"at": 1.7, "set": {"key": 0.35, "tray": 1.0}, "secs": 0.25},
+  {"at": 4.9, "set": {"key": 1.0, "tray": 0.0}, "secs": 0.5}
+ ],
+ "shots": [
+  {"from": 0, "what": "first guess lands", "cam": [{"at": [-0.5, -2.2, 1.25], "to": [0, 0, 1.5], "fov": 46, "aperture": 0.008}, {"at": [-0.3, -2.05, 1.32], "to": [0, 0, 1.5]}]},
+  {"from": 2.0, "what": "into the tray", "cam": [{"at": [0.4, -1.6, 1.0], "to": [0, 0.05, 0.62], "fov": 46, "aperture": 0.008}, {"at": [0.3, -1.45, 0.98], "to": [0, 0.05, 0.6]}]},
+  {"from": 3.3, "what": "the right word", "ease": "soft", "cam": [{"at": [0.1, -1.95, 1.4], "to": [0, 0, 1.48], "fov": 46, "aperture": 0.006}, {"at": [-0.7, -3.0, 1.2], "to": [0, 0, 1.4], "fov": 46}]}
+ ]}

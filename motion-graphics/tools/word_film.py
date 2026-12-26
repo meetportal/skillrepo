@@ -123,7 +123,7 @@ class Film:
             for a, e in hist:
                 if t < a:
                     break
-                to, d = e["set"][name], e.get("secs", 0.15); k = wc.ramp(t, a, a + d)
+                to, d = e["set"][name], e.get("secs", 0.15); k = wc.ramp(t, a, a + d) if a > 0 else 1.0
                 if e.get("how") == "fail" and k < 1:      # dies in two gasps
                     k = 0.0 if k < 0.15 else 0.75 if k < 0.35 else 0.35 if k < 0.6 else 0.9
                 v = v + (to - v) * k

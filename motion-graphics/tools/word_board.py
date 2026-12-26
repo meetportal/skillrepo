@@ -34,6 +34,9 @@ def tile_parts(S, size=(0.16, 0.25, 0.045), cap=0.76, font="barlow-condensed-700
     """one mesh per letter: ivory front with a dark letter, lacquer back with a light one (the back takes the colour of the verdict)"""
     if "tile" not in S.mats:
         materials(S)
+    for n, a in (("brass", dict(base=(0.80, 0.50, 0.19), rough=0.30, metal=1, wear=0.5, wear_size=0.09)), ("steel", dict(base=(0.45, 0.45, 0.46), rough=0.3, metal=1, wear=0.3))):
+        if n not in S.mats:
+            S.mat(n, **a)
     w, h, d = size; key = f"tile{w:.3f}x{h:.3f}"
     if key + "A" in S.parts:
         return key
@@ -53,9 +56,10 @@ def tile_parts(S, size=(0.16, 0.25, 0.045), cap=0.76, font="barlow-condensed-700
 class Board:
     """slots in the wall. at = middle of the first row, front face of a resting tile lies `sink` behind the front of the frame"""
 
-    def __init__(self, S, name, at=(0, 0, 1.5), cols=5, rows=1, tile=(0.16, 0.25, 0.045), gap=0.014, row_gap=0.05, drop=0.75, answer=None, traps=True, pit=None):
-        """pit = {"walls": [...], "old": n, "room": (x0, x1, y0, y1, z0, z1)}: tiles that leave tumble down there for real, `old` ones already lie in it"""
-        self.S, self.name, self.at, self.cols, self.rows, self.tile, self.gap, self.row_gap, self.drop, self.answer, self.traps, self.pit = S, name, np.array(at, float), cols, rows, tile, gap, row_gap, drop, answer, traps, pit
+    def __init__(self, S, name, at=(0, 0, 1.5), cols=5, rows=1, tile=(0.16, 0.25, 0.045), gap=0.014, row_gap=0.05, drop=0.75, answer=None, traps=True, pit=None, pose=None):
+        """pose = 4x4 that puts the whole board somewhere else, leaning or lying (tiles then fall along its own z).
+        pit = {"walls": [...], "old": n, "room": (x0, x1, y0, y1, z0, z1)}: tiles that leave tumble down there for real, `old` ones already lie in it"""
+        self.S, self.name, self.at, self.cols, self.rows, self.tile, self.gap, self.row_gap, self.drop, self.answer, self.traps, self.pit = S, name, np.array(at, float), cols, rows, tile, gap, row_gap, drop, answer, traps, pit; self.M = np.eye(4) if pose is None else np.asarray(pose, float)
         self.key = tile_parts(S, tile); self.guesses = []; S.boards[name] = self
         w, h, d = tile; self.depth = w * 1.06
         if traps:
@@ -78,15 +82,37 @@ class Board:
         m = marks or (judge(word, self.answer[:n]) if self.answer else ["blank"] * n)
         if isinstance(m, str):
             m = [m] * n
-        g = dict(word=word, row=row, col=col, marks=m, set=set_, spins=spins, until=until, land=[-9 if set_ else land + spread * q[c] + (late or {}).get(c, 0) for c in range(n)],
+        g = dict(word=word, row=row, col=col, marks=m, set=set_, spins=spins, until=until, skip=set(), land=[-9 if set_ else land + spread * q[c] + (late or {}).get(c, 0) for c in range(n)],
                  turn=[None if turn is None else turn + turn_spread * q[c] for c in range(n)], leave=None)
         if leave is not None:
             out = [c for c in range(n) if m[c] == "no"] + [c for c in range(n) if m[c] == "near"]
             if len(out) == n or "yes" not in m:
-                g["leave"] = [leave + leave_spread * (out.index(c) if c in out else 0) * 1.0 + (0.22 if m[c] == "near" and "no" in m else 0) for c in range(n)]
+                g["leave"] = [leave + leave_spread * (out.index(c) if c in out else 0) * 1.0 + (0.10 if m[c] == "near" and "no" in m else 0) for c in range(n)]
             else:
                 g["leave"] = [leave + leave_spread * out.index(c) if c in out else None for c in range(n)]
+        # a right letter that stays keeps its slot: the next guess brings only what is missing
+        for c in range(n):
+            for o in self.guesses:
+                i = c + col - o["col"]
+                if o["row"] == row and 0 <= i < len(o["word"]) and i not in o["skip"] and o["marks"][i] == "yes" and o["word"][i] == word[c] and not (o["leave"] and o["leave"][i] is not None) and (o["until"] is None or o["until"] > g["land"][c]):
+                    g["skip"].add(c); g["land"][c], g["turn"][c] = 1e9, None
+                    if g["leave"]:
+                        g["leave"][c] = None
         self.guesses.append(g); return g
+
+    def clashes(self):
+        """two tiles in one slot at the same time"""
+        out = []
+        for a, g in enumerate(self.guesses):
+            for o in self.guesses[a + 1:]:
+                for c in range(len(g["word"])):
+                    i = c + g["col"] - o["col"]
+                    if g["row"] != o["row"] or not 0 <= i < len(o["word"]) or c in g["skip"] or i in o["skip"]:
+                        continue
+                    gone = min(g["until"] or 1e9, g["leave"][c] + 0.3 if g["leave"] and g["leave"][c] is not None else 1e9)
+                    if gone > o["land"][i] - 0.12 and (o["until"] is None or o["until"] > g["land"][c]):
+                        out.append(f'"{g["word"]}" still fills slot {c + 1} when "{o["word"]}" lands there')
+        return out
 
     TURN = 0.30     # seconds of half a turn
 
@@ -105,7 +131,7 @@ class Board:
             for c, X in enumerate(g["leave"] or []):
                 if X is None:
                     continue
-                L, F = g["leave"], X; self.fly[(gi, c)] = len(bodies); g["leave"] = None; P = self.pose(g, c, F); g["leave"] = L
+                L, F = g["leave"], X; self.fly[(gi, c)] = len(bodies); g["leave"] = None; P = self.M @ self.pose(g, c, F); g["leave"] = L
                 bodies.append(dict(size=(w, d, h), pose=P, at=X + lead, push=(rng.uniform(-0.1, 0.1), 0.42, -0.25), spin=(rng.uniform(-110, -50), rng.uniform(-30, 30), rng.uniform(-30, 30))))
         end = max([b["at"] for b in bodies] + [0]) + 3.0
         self.sim = wp.tumble(film.id, self.name, bodies, self.pit["walls"], end); self.lead = lead
@@ -117,6 +143,8 @@ class Board:
 
     def pose(self, g, c, t):
         """matrix of one tile, or None"""
+        if c in g["skip"]:
+            return None
         s = self.slot(c + g["col"], g["row"]); L, F, X = g["land"][c], g["turn"][c], g["leave"][c] if g["leave"] else None
         if t < L:
             z = 0.5 * 9.81 * (t - L) ** 2
@@ -133,7 +161,7 @@ class Board:
             if k >= 0.9:
                 a = 180 * half * (1 + 0.035 / half * math.exp(-11 * (t - F - dur * 0.9)) * math.sin(30 * (t - F - dur * 0.9))) if k >= 1 else a
         M = T(*(s + [0, 0, z])) @ R("z", a) @ R("y", tilt)
-        if X is not None and t > X and self.pit:
+        if X is not None and t > X and self.pit:       # world pose, not moved by M again
             return self.flying(self.fly[(self.guesses.index(g), c)], t)
         if X is not None and t > X:
             q = t - X; dz = 0.5 * 9.81 * q * q
@@ -185,16 +213,18 @@ class Board:
                 P = [self.pose(g, c, t) for t in times]
                 if any(p is None for p in P):
                     continue
+                if not (self.pit and g["leave"] and g["leave"][c] is not None and times[-1] > g["leave"][c]):
+                    P = [self.M @ p for p in P]
                 v = VERDICT.get(g["marks"][c], g["marks"][c]) if g["turn"][c] is not None else VERDICT["blank"]
                 A.put(self.key + ch, P, tint=v, off=(0.31 * c + 0.7 * g["row"] + 0.13 * ord(ch), 0.2 * c, 0.37 * c))
         for c in range(self.cols):
             for r in range(self.rows):
                 s = self.slot(c, r); h = self.tile[1]
                 if self.traps:
-                    A.put(self.name + "_trap", [T(s[0], s[1] + self.depth / 2, s[2] - h / 2 - 0.002) @ R("x", self.trap(c, t)) for t in times])
+                    A.put(self.name + "_trap", [self.M @ T(s[0], s[1] + self.depth / 2, s[2] - h / 2 - 0.002) @ R("x", self.trap(c, t)) for t in times])
                 if self.traps:
-                    A.put(self.name + "_bolt", [T(s[0], s[1] - self.depth * 0.5 + 0.018, s[2] - h / 2 - 0.045 + 0.042 * self.bolt(c, t)) for t in times])
+                    A.put(self.name + "_bolt", [self.M @ T(s[0], s[1] - self.depth * 0.5 + 0.018, s[2] - h / 2 - 0.045 + 0.042 * self.bolt(c, t)) for t in times])
                 v, k = self.lamp(c, times[0]); col = np.array(LAMP.get(v, (0, 0, 0))) * k
-                A.put(self.name + "_jewel", [T(s[0], s[1] - self.depth / 2 - 0.022, s[2] + h / 2 + 0.036)], glow=col * 7 + 0.004)
+                A.put(self.name + "_jewel", [self.M @ T(s[0], s[1] - self.depth / 2 - 0.022, s[2] + h / 2 + 0.036)], glow=col * 7 + 0.004)
                 if k > 0.01:
-                    A.lamp(at=(s[0], s[1] - self.depth / 2 - 0.05, s[2] + h / 2 + 0.030), colour=col, power=1.5, radius=0.014, seen=0, reach=1.6)
+                    A.lamp(at=(self.M @ [s[0], s[1] - self.depth / 2 - 0.05, s[2] + h / 2 + 0.030, 1])[:3], colour=col, power=1.5, radius=0.014, seen=0, reach=1.6)
