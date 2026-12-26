@@ -446,7 +446,7 @@ class Film:
         """what the sound needs: when and how fast every stroke runs"""
         out = []
         for e in self.spec["_ink"]:
-            if e.get("silent") or "t_show" in e:
+            if e.get("silent") or e.get("t_show", -1e9) > e["t"] + e.get("secs", 1.0):
                 continue
             L = self.layers[e["layer"]]
             k = e.get("secs", L["total"]) / L["total"]
