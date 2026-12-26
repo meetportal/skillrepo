@@ -516,6 +516,8 @@ def say_tubes(spec, s, t, out: Tubes, events=None):
                 E *= k
                 if k < 0.03:
                     continue
+                g = min(1.0, (k - 0.03) / 0.45)          # the dark glass sinks into its foot, it does not vanish
+                segs = [(p * g, max(p * g + 0.01, q * g)) for p, q in segs]
             elif leave == "sleep" and u > 0:             # sinks to a stub and goes out, gently
                 k = float(ease(u / 0.9))
                 E *= max(0.0, 1 - k) ** 1.5

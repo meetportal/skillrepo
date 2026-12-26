@@ -295,11 +295,11 @@
    "word": "WARM",
    "at": {
     "word": 44,
-    "plus": 0.35
+    "plus": 0.45
    },
    "from": {
     "word": 43,
-    "plus": 0.16
+    "plus": 0.1
    },
    "until": 16.65,
    "leave": "cut",
@@ -316,7 +316,7 @@
    "color": "gold",
    "enter": "grow",
    "color_from": "blue",
-   "lead": 0.72,
+   "lead": 0.56,
    "stagger": 0.7,
    "only": [
     "sill"
