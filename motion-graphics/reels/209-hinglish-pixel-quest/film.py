@@ -170,9 +170,10 @@ def swarm(f):
     ladder(s, A, B, w=w, step=.7, mat=15, r=.12)
     d = (B - A) / np.linalg.norm(B - A); r = rng(8); T = a / 30
     for i in range(64):
-        u = (r.random() * 1.0 + T * .11) % 1.0; q = A + (B - A) * u; sd = 1 if i % 2 else -1
+        u0 = r.random(); u = (u0 + T * .11) % 1.0; e = (u0 + 238 / 30 * .11) % 1.0; near = (i % 3 == 0 or i % 5 == 0) and .17 < e < .69   # nobody climbs through the hero
+        q = A + (B - A) * u; sd = 1 if i % 2 else -1
         ph = r.random()
-        small(s, q + V(sd * r.uniform(.25, 1.0), 0, -.75 if i % 3 else .45), r.uniform(.8, 1.05), yaw=math.pi * 0 + r.uniform(-.4, .4), pitch=-.85, t=T * 1.6 + ph, run=.7, band=None if i % 7 else 16)
+        small(s, q + V(sd * r.uniform(.25, 1.0), 0, -.75 if not near else .45), r.uniform(.8, 1.05), yaw=math.pi * 0 + r.uniform(-.4, .4), pitch=-.85, t=T * 1.6 + ph, run=.7, band=None if i % 7 else 16)
     c = climb(a / 9)
     hero(s, A + (B - A) * .80 + V(0, -.2, 1.0), 1.5, pitch=-.95, yaw=.2, eye='happy', mouth='open', t=T, wind=.8, band=14, legs=c['legs'], hands=((-.55, .35 + .1 * math.sin(a * .35), .15), (.55, .35 - .1 * math.sin(a * .35), .15)))
     p = V(2.6 - 1.2 * lin(f, 192, 238), 24.6, 5.2); cam = camera(p, (0, 12.5, .4), 58, roll=.10 - .16 * lin(f, 192, 238))
@@ -189,7 +190,7 @@ def waking(f, m, y0=8., top=22., cx=0.):
     c = lambda y: V(cx + amp * math.sin(y * .62 - a * .19) * (1 - .3 * m), y, .0 + .7 * amp * math.sin(y * .5 - a * .16 + 1))
     n = 74; ys = np.linspace(y0, top, n)
     P = [c(y) for y in ys]
-    if m > .08:
+    if .62 * sm((m - .04) * 1.4) > .09:
         R0 = .62 * sm((m - .04) * 1.4)
         u = 0; s.new()
         for j in range(n - 1):
@@ -370,7 +371,7 @@ def lampshot(f):
     hero(s, (.9, y + .05 + .62 * sm(st) , z + 1.7 - .1 * st), 2.2, yaw=.35, pitch=-.05, eye='open', look=(-.9, -.8), mouth='smile', t=a / 30, wind=.2, legs=(.5 * (1 - st), -.2), sq=.10 * math.sin(math.pi * lin(f, 488, 496)))
     diya(s, (-1.05, y + .02, z + 2.5), 2.4, lit=lit, t=f / 30, power=1.5, reach=6.5)
     for i, x in enumerate((-2.6, 3.1)): diya(s, (x, y, z + .6), 1.3, lit=0)
-    cam = camera((-1.0, y + .9, z + 8.4 - .8 * tw(f, 474, 505)), (.42, y + 1.9, z + .8), 45, roll=.04)
+    cam = camera((-1.0, y + .9, z + 8.4 - .8 * tw(f, 474, 505)), (.72, y + 1.9, z + .8), 46, roll=.04)
     b = s.render(cam); im = shade(b, sky=sky(cam, 'night'), fog=((20, 16, 60), 9, 20, .6), grade=((.7, .75, 1.25), (1, .96, .95)))
     r = rng(6); n = 22; t = (r.random(n) + f / 40) % 1
     P = np.stack([-1.05 + r.uniform(-.3, .3, n) + .25 * np.sin(f * .1 + np.arange(n)), y + .9 + 2.8 * t, z + 2.5 + r.uniform(-.3, .3, n)], 1)
@@ -402,7 +403,7 @@ def warm(f):
     w = tw(f, 505, 556)
     b = s.render(cam); im = shade(b, sky=sky(cam, 'dusk'), fog=((60, 40, 100), 12, 26, .4), grade=(mix((.7, .78, 1.2), (1, .85, .8), w), mix((.88, .92, 1.1), (1.05, 1, .92), w)))
     im = word(im, 'WARM-UP', 108, 60, fit('WARM-UP', 48), 27, t=f - 541, mode='slam', heat=lin(f, 541, 549), clock=f)
-    if f < 541: im = word(im, 'THODA', 108, 56, 42, 28, t=f - 520, mode='hop'); im = word(im, 'THODA', 108, 102, 42, 15, t=f - 532, mode='hop')
+    if f < 541: im = word(im, 'THODA', 108, 56, fit('THODA', 42, 180), 28, t=f - 520, mode='hop'); im = word(im, 'THODA', 108, 102, fit('THODA', 42, 180), 15, t=f - 532, mode='hop')
     return im, b, 0
 
 
@@ -414,17 +415,17 @@ def summit(f):
     for x in (-6.5, 7.4): flag(s, (x, 0, -6), 3.2, 16 if x < 0 else 19, t=f / 30, w=1.9)
     postbox(s, (-2.2, .2, -5.5), 1.15, up=0)
     ladder(s, (0, -7, 1.6), (0, .9, .25), w=.62, step=.6, r=.10)
-    j = lin(f, 572, 585); hop = 4 * j * (1 - j); p = mix((0, -1.15 + .25 * lin(f, 560, 570), 1.2), (-1.75, .2, -1.5), sm(j)) + V(0, 1.5 * hop, 0)
+    j = lin(f, 572, 585); hop = 4 * j * (1 - j); p = mix((0, -1.15 + .25 * lin(f, 560, 570), 1.2), (-1.45, .2, -1.5), sm(j)) + V(0, 1.5 * hop, 0)
     land = f - 585
     hero(s, p, 1.25, yaw=.25 - math.pi * 0 , roll=0, eye='happy' if f > 572 else 'angry', mouth='open' if f > 572 else 'flat', t=a / 30, wind=1.2, sq=[.22, .16, .02, -.08, -.03, 0][min(5, land // 2)] if land >= 0 else (-.10 if j > 0 else 0),
          legs=(.4, -.4) if 0 < j < 1 else (0, 0), hands=((-.7, .55, .1), (.7, .55, .1)) if f > 574 else ((-.45, .45, -.2), (.45, .45, -.2)))
     # the snake snaps at the place where the hero was
     r_ = out3(lin(f, 580, 588)) - tw(f, 592, 603) * 1.1
-    h = V(2.0 - .35 * r_, -4.4 + 6.0 * r_, 1.7 - .9 * r_)
+    h = V(2.15 - .35 * r_, -4.4 + 6.0 * r_, 1.7 - .9 * r_)
     cobra(s, h, 1.0, yaw=-1.75, pitch=.1, jaw=.8 * lin(f, 579, 584) * (1 - lin(f, 586, 588)), hood=.6, slit=.1, glow=1, t=f / 30)
     snake(s, [V(3.4, -9, 3.6), V(3.3, -7, 3.2), h + V(1.3, -2.2, .7), h + V(.5, -.4, .1)], .5, ref=(0, 0, 1), tail=False)
     u = tw(f, 560, 603); sh = shake(f, 585, 3, 8)
-    cam = camera(mix((-1.6, -.2, 7.8), (-3.4, 3.6, 9.0), u), mix((.2, 1.6, -1), (.75, 2.4, -4), u), 53, shift=sh)
+    cam = camera(mix((-1.6, -.2, 7.8), (-3.4, 3.6, 9.0), u), mix((.2, 1.6, -1), (.3, 2.4, -4), u), 53, shift=sh)
     b = s.render(cam); im = shade(b, sky=sky(cam, 'gold', sun=(14, 13), sunr=5, drift=f * .03), fog=((255, 214, 150), 14, 60, .4), grade=((1.05, .85, .95), (1.05, 1, .95)))
     im = petals(im, cam, f, 575, 40)
     im = word(im, 'UPAR!', 108, 58, fit('UPAR!', 52), 15, t=f - 573, mode='rise')
@@ -555,7 +556,7 @@ def pay(f):
     pavilion(s, (4.6, 0, -11), 1.2)
     s.lamp(c + V(0, 2.6, 2.4), .7, 6, 0)
     u = tw(f, 768, 850)
-    cam = camera(mix((1.6, 2.3, 10.6), (-.6, 2.9, 11.4), u), mix((.45, 4.0, 0), (0, 4.45, 0), u), 50)
+    cam = camera(mix((1.6, 2.3, 10.6), (-.6, 2.9, 11.4), u), mix((.45, 3.85, 0), (0, 4.22, 0), u), 50)
     b = s.render(cam); im = shade(b, sky=sky(cam, 'night', stars=True, drift=f * .02), grade=((.8, .8, 1.2), (1, .97, 1)), fog=((36, 40, 100), 14, 34, .5))
     t = (f - 829) / 30
     if t > 0:
@@ -564,7 +565,7 @@ def pay(f):
         im = dots(im, cam, P, np.where(P[:, 1] > 0, .16 * (1 - lin(t, 0, 1.1)), 0), R[15][4 + r.integers(0, 4, n)], b[2])
         im = petals(im, cam, f, 830, 40, z0=1, y0=8, box=(6, 8, 5), dep=b[2])
     im = word(im, 'FREE MEIN START KARO', 108, 55, fit('FREE MEIN START KARO', 30), 28, t=99, depth=2)
-    im = word(im, 'PAISE TAB,', 108, 79, fit('PAISE TAB,', 34), 15, t=f - 771, mode='drop'); im = word(im, 'JAB KAAM', 108, 114, fit('JAB KAAM', 34), 17, t=f - 801, mode='slam'); im = word(im, 'KARE', 108, 150, 30, 17, t=f - 818, mode='slam')
+    im = word(im, 'PAISE TAB,', 108, 79, fit('PAISE TAB,', 34), 15, t=f - 771, mode='rise'); im = word(im, 'JAB KAAM', 108, 114, fit('JAB KAAM', 34), 17, t=f - 801, mode='slam'); im = word(im, 'KARE', 108, 150, 30, 17, t=f - 818, mode='slam')
     im = word(im, 'mailinfra.co', 108, 188, fit('mailinfra.co', 30, 180), 28, t=f - 772, mode='rise')
     return im, b, 0
 
