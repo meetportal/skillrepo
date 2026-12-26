@@ -25,7 +25,7 @@ def run(out):
         for fr in (1, 4): t = (fr - 1) / 60; o.location = (x + vx * t, y + vy * t, z + .42 + vz * t); o.rotation_euler = (fl + R.gauss(0, .004) * (fr - 1), R.gauss(0, .004) * (fr - 1), a + R.gauss(0, .05) * (fr - 1)); o.keyframe_insert("location", frame=fr); o.keyframe_insert("rotation_euler", frame=fr)
     for x, y, f0, top in ((-.85, .9, 4, 1.1), (.15, .7, 6, .7), (.9, 1.0, 5, 1.0), (-.35, 1.35, 9, .8), (.5, 1.3, 11, 1.1)):      # the floor gives back the blow: hidden pistons under the pile
         o = g.cyl((0, 0, -.45), (0, 0, .45), .3, m, 14, r2=.12); add(o, "PASSIVE", friction=.3, restitution=.3); o.rigid_body.collision_shape = "CONVEX_HULL"; o.rigid_body.kinematic = True
-        for fr, z in ((1, -.6), (f0, -.6), (f0 + 17, top * .22 - .45), (f0 + 40, -.6)): o.location = (x, y, z); o.keyframe_insert("location", frame=fr)
+        for fr, z in ((1, -.6), (f0, -.6), (f0 + 17, top * .42 - .45), (f0 + 40, -.6)): o.location = (x, y, z); o.keyframe_insert("location", frame=fr)
     A = np.zeros((165, 270, 7), "f4")
     for fr in range(1, 166):
         s.frame_set(fr); dg = bpy.context.evaluated_depsgraph_get()

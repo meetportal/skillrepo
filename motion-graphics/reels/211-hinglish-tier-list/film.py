@@ -95,7 +95,7 @@ def wreck(P, t, fl=True):
     P.put("cage", (0, 0, .44), (0, -.055, 0)); P.put("trunk", (-.12, .62, .56), (.0, .13, .05)); P.burst(9) if BURST is not None else None
     for i in range(len(P["env"])):      # the wreck cleared its own place: nothing lies inside the trunk or the cage floor
         (p, r, s) = P["env"][i]
-        if abs(p[0]) < 1.66 and p[1] > -.42 and p[2] > .15: P["env"][i] = ((p[0], p[1], -50), r, s)
+        if abs(p[0]) < 1.66 and p[1] > -.42 and p[2] > .15 or abs(p[0]) < 1.75 and p[1] > -2.2 and p[2] > .3: P["env"][i] = ((p[0], p[1], -50), r, s)
 def s_crash(t, P):
     wreck(P, t); u = t - T_CRASH; k = ring(t, T_CRASH, .07, 9, 6); P.put("cage", (0, 0, .44 + .05 * abs(ring(t, T_CRASH, 1, 6, 6))), (0, -.055 * ease(t, T_CRASH, T_CRASH + .16), 0)); b = ease(t, T_CRASH, T_CRASH + .2); P.put("trunk", (-.12 * b, mix(1.05, .62, b), .56 + .16 * abs(ring(t, T_CRASH, 1, 3, 5))), (0, .13 * b + .04 * ring(t, T_CRASH, 1, 4, 5), .05 * b))
     for q in range(7): P.put(f"inv{q}", ((-1.72, 1.7, -1.62, 1.8, -1.85, 1.66, -1.7)[q] + .08 * math.sin(t * 3 + q), -.35 - .1 * (q % 3), max(1.0 + .25 * q, 3.3 + .33 * ((q * 3) % 7) - 4.2 * u)), (.6 * math.sin(t * 3.4 + q), .7 * math.sin(t * 2.9 + 2 * q), .6 * math.sin(t * 2.3 + q)), .62)
@@ -194,7 +194,7 @@ def apply_light(O, L):
         k = L.get("room" + n[4:], L["room"]) if n.startswith("bulb") else {"cagebulb": L["cage"], "spamword": L["spam"], "fest": .4 + .5 * L["room"]}.get(n, L["post"] if n.startswith("window") else 1); s.default_value = p * k
     for k in range(3): O[f"blank:board{k}"].default_value = float(k in L["blank"])
     O["sky"].default_value = L["sky"]; O["skytint"].default_value = (*L["tint"], 1); O["skyrot"].default_value = (0, 0, L.get("skyrot", 2.2))
-KEYS = dict(list=4, dial=[0, 6, 9, 12, 25], spam=[0, 2, 4, 7, 10, 14, 20, 28, 35], ride=8, almost=2, top=3, fall=8, crash=[0, 3, 7, 12, 18, 25, 32], invoice=[0, 9, 18, 27, 36, 45, 54], three=[0, 8, 16, 26, 36, 46, 54, 83], warm=7, roof=[0, 10, 17, 23, 29, 34, 40, 48, 65], board=[0, 8, 12, 16, 21, 28, 44, 66, 89], offer=[0, 6, 10, 14, 19, 26, 46, 50, 54, 59, 66, 100, 138])
+KEYS = dict(list=4, dial=[0, 6, 9, 12, 25], spam=[0, 2, 4, 7, 10, 14, 17, 20, 24, 28, 32, 35], ride=8, almost=2, top=3, fall=8, crash=[0, 3, 7, 12, 15, 18, 22, 25, 29, 32], invoice=[0, 9, 18, 27, 36, 45, 54], three=[0, 8, 16, 26, 36, 46, 54, 83], warm=7, roof=[0, 10, 17, 23, 29, 34, 40, 48, 65], board=[0, 8, 12, 16, 21, 28, 44, 66, 89], offer=[0, 6, 10, 14, 19, 26, 46, 50, 54, 59, 66, 100, 138])
 def keys(n):
     """frames of a shot that are really traced"""
     a, b = SHOT[n]; k = KEYS.get(n, 0)
@@ -220,7 +220,7 @@ def main(a):
             if o.type == "LIGHT" or o.name in own or o is O["spam"]: continue
             o.hide_render = (n in ("dial", "almost")) != (40 < o.matrix_world.translation.x < 60)
         for f in fs:
-            t = time.time(); s.frame_set(f); apply_light(O, L[f]); tmp = out / f"tmp{os.getpid()}.exr"; r.filepath = str(tmp); bpy.ops.render.render(write_still=True); tmp.rename(out / f"{n}_{f:04d}.exr"); print(f"KEY {f} {n} {time.time() - t:.1f}s", flush=True)
+            t = time.time(); s.cycles.samples = max(1, spp - (n in ("dial", "almost", "top", "roof", "board", "offer"))) if n != "fray" else spp * 3; s.frame_set(f); apply_light(O, L[f]); tmp = out / f"tmp{os.getpid()}.exr"; r.filepath = str(tmp); bpy.ops.render.render(write_still=True); tmp.rename(out / f"{n}_{f:04d}.exr"); print(f"KEY {f} {n} {time.time() - t:.1f}s", flush=True)
 def export(O, path):
     """triangles of everything, grouped by the thing that carries them, for the light projector"""
     dyn = {id(o): k for k, o in O.items() if isinstance(o, bpy.types.Object) and k not in ("cam",) and not k.startswith(("lamp", "wheel", "dialc", "spam", "strand"))}

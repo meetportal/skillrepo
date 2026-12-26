@@ -248,7 +248,7 @@ def trunk():
     box((0, 0, .8), (2.6, 1.3, 1.5), blue, .05, e)
     n = 14; v = []; 
     for x in (-1.32, 1.32): v += [(x, -.68 * math.cos(a), 1.56 + .34 * math.sin(a)) for a in np.linspace(0, math.pi, n)]
-    lid = mesh("lid", v, [(k, k + n, k + n + 1, k + 1) for k in range(n - 1)] + [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1)), (0, n - 1, 2 * n - 1, n)], blue, parent=e)
+    lid = mesh("lid", v, [(k, k + n, k + n + 1, k + 1) for k in range(n - 1)] + [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1)), (0, n - 1, 2 * n - 1, n)], blue, parent=e); lid.data.polygons.foreach_set('use_smooth', [len(q.vertices) == 4 and i < n - 1 for i, q in enumerate(lid.data.polygons)]); lid.modifiers.new('e', 'EDGE_SPLIT').split_angle = .6
     for x in (-1.24, 1.24): box((x, 0, .8), (.16, 1.36, 1.56), br, .02, e); tube([(x, -.69 * math.cos(a), 1.56 + .35 * math.sin(a)) for a in np.linspace(0, math.pi, 20)], .05, br, e)
     for z in (.1, 1.5): box((0, -.655, z), (2.6, .06, .13), br, .015, e)
     for x in (-1.24, 1.24):
