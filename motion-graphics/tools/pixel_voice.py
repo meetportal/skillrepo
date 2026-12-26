@@ -39,7 +39,7 @@ def main(plan, rid):
             if w["start"] >= c["from"] - 0.06 and w["start"] < c["to"] - 0.05:
                 words.append({"text": w["text"], "start": round(max(c["at"], w["start"] - c["from"] + c["at"]), 3), "end": round(min(end, w["end"] - c["from"] + c["at"]), 3), "line": n})
         takes.append({**c, "line": n, "rms_db": round(float(20 * np.log10(loud)), 1), "text": " ".join(w["text"] for w in words if w["line"] == n)})
-        print(f"{c['at']:6.2f}-{end:5.2f}  gap to next {plan['cuts'][n + 1]['at'] - end if n + 1 < len(plan['cuts']) else plan['seconds'] - end:.2f}  {takes[-1]['rms_db']} dB  {takes[-1]['text']}")
+        print(f"[{len(words) - sum(w['line'] == n for w in words)}] {c['at']:6.2f}-{end:5.2f}  gap to next {plan['cuts'][n + 1]['at'] - end if n + 1 < len(plan['cuts']) else plan['seconds'] - end:.2f}  {takes[-1]['rms_db']} dB  {takes[-1]['text']}")
     d = ROOT / "studio/public/vo" / rid
     d.mkdir(parents=True, exist_ok=True)
     sf.write(d / "vo.wav", out, SR, subtype="PCM_16")

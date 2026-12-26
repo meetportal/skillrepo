@@ -29,6 +29,11 @@ def ease(t, a=0.0, b=1.0, how="io"):
     return t
 
 
+def held(t, at, stop=0.1):
+    """Hit stop: a time that stands still for a moment after a hit at `at`."""
+    return t if t < at else at if t < at + stop else t - stop
+
+
 def spring(t, at, hz=5.0, damp=6.0):
     """Ringing after a hit at time `at`: 1 at the hit, then swings to 0."""
     return 0.0 if t < at else math.exp(-damp * (t - at)) * math.cos((t - at) * hz * 6.283)
@@ -382,7 +387,8 @@ class Stage:
         sun = sun / np.linalg.norm(sun)
         sea = k.get("sea")
         fog = k["fog"]
-        G = np.zeros(31, np.float32)
+        G = np.zeros(32, np.float32)
+        G[31] = fog.get("reach", max(200, fog["to"]))
         G[27:30], G[30] = cam.eye, 2 * cam.t / H
         G[0], G[1], G[2], G[3], G[4:7], G[7:10], G[10], G[11:14] = t, dens, k.get("sky_yaw", 0) + t * k.get("sky_turn", 0), k["ambient"][1], rgb(k["ambient"][0]), sun, key["power"], rgb(key["color"])
         if sea:

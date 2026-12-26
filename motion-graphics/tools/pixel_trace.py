@@ -412,7 +412,7 @@ def trace(O, P, A, M, L, G, sky, cam, W, H):
             dz = cam[11] + cam[5] * u + cam[8] * v
             s = 1 / np.sqrt(dx * dx + dy * dy + dz * dz)
             dx *= s; dy *= s; dz *= s
-            far = np.float32(G[19])
+            far = np.float32(G[31])
             ts = np.float32(1e6)
             if G[15] > 0 and dy < -1e-4 and ey > sea:
                 ts = (sea - ey) / dy

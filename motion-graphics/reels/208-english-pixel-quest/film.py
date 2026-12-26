@@ -24,11 +24,6 @@ def quake(S, t, at, power=5, life=0.45):
         S.shake = (S.shake[0] + k * noise(n * 0.9, 1), S.shake[1] + k * noise(n * 0.9, 7))
 
 
-def held(t, at, stop=0.1):
-    """Hit stop: time stands still for a moment after a hit."""
-    return t if t < at else at if t < at + stop else t - stop
-
-
 # ---------------------------------------------------------------- round one
 SLAM = 0.40
 
@@ -154,7 +149,7 @@ def whole(S, t, s):
     """All envelopes at once: the crowd becomes the words, then leaves as one."""
     ang = lerp(0.42, -0.30, E(s, 0, 1.4))
     c = V(0, 6.2, 0)
-    S.look = {**S.look, "fog": dict([("from", 24), ("to", 60), ("color", "#2A1450"), ("most", 0.72)])}
+    S.look = {**S.look, "fog": dict([("from", 24), ("to", 60), ("color", "#2A1450"), ("most", 0.72), ("reach", 60)])}
     S.cam = Cam(c + ry(ang) @ V(0, -3.6 + 1.5 * E(s, 0, 1.4), 24.5), c + V(0, 0.6, 0), 50, roll=2 * math.sin(s))
     Q.arena(S, back=False)
     C.boss(S, BOSS + V(0, -4.6 + 0.4 * math.sin(t * 2), 0), 0, S.t2, brow=0.2, look=(0.1, 0.55), jaw=0.2)

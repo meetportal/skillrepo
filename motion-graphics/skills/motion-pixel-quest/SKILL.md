@@ -71,7 +71,9 @@ Times on four cores: about 0.5 s of clock per frame; a still 1 to 3 s after a st
 
 ## voice.json
 
-`{"seconds": 29.0, "cuts": [{"src": "127-english-fight-game", "from": 9.44, "to": 10.06, "at": 8.30, "text": "Blocked."}]}`. `src` is a folder in `studio/public/vo`. Cut in the silences: the tool warns when a cut clips a sound. `text` is optional; give it when the word times of the source are off at the end of a line (they often are). `W(i)` in the film is the start of word i, `W(i, True)` its end.
+`{"seconds": 29.0, "cuts": [{"src": "127-english-fight-game", "from": 9.44, "to": 10.06, "at": 8.30, "text": "Blocked."}]}`. `src` is a folder in `studio/public/vo`. Cut in the silences: the tool warns when a cut clips a sound. Word times of a source are in `studio/public/vo/<src>/words.json`; start in the silence about 0.05 s before the word. Never deliver a cut with a warning. `text` is optional; give it when the word times of the source are off at the end of a line (they often are). `seconds` here and `SECONDS` in film.py must be the same.
+
+`W(i)` in the film is the start of word i, `W(i, True)` its end. Words are counted through all cuts; `voice` prints the number of the first word of each cut in brackets: count again after a change. Keep the line `from pixel_core import word as W` below the star import, else `W` is the picture width.
 
 ## film.py
 
@@ -90,37 +92,66 @@ BEDS = [("storm", 0, 1.8, -28, 0.1)]              # name, from, to, level dB, fa
 
 - Players use `S.t2` (time in steps of a fifteenth: that is the hand-drawn feel); cameras, falling words and swarms use `t`.
 - `ease(t, a, b, how)`: `io` soft, `out` lands, `in` falls, `hit` very fast then soft, `back` overshoots, `lin`. `keys(t, (time, value), ...)`. `spring(t, at)` rings after a hit.
-- Hit stop: compute the action with `held(t, hit, 0.1)`, a time that stands still after the hit (see film 208).
+- Hit stop: compute the action with `held(t, hit, 0.1)`, a time that stands still after the hit.
+- `SECONDS`, `PAINT = C.paints()`, `SHOTS`, `SOUND`, `BEDS` are needed; `LOOKS` for own looks.
 
 ### Players
 
-`fighter(S, at, yaw, t, pose, skin, bag, crown, size)`: front is +z, `yaw=math.pi` looks away from a camera at +z. Skins `main teal amber violet red`. Pose keys: `face` fierce calm happy shock hurt; `hands`, `feet` two points each; `lift pitch roll twist`; `squash` plus is flat, minus is tall; `look`; `wind`; `blink`. `C.blend(a, b, k)` goes between poses, `C.RUN(t)` runs.
+`fighter(S, at, yaw, t, pose, skin, bag, crown, size)`: about 1.6 wide and 1.7 high, stands on `at`. `hands` are measured from the middle of the body (1.12 up), `feet` from the ground. Front is +z, `yaw=math.pi` looks away from a camera at +z. Skins `main teal amber violet red`. Pose keys: `face` fierce calm happy shock hurt; `hands`, `feet` two points each; `lift pitch roll twist`; `squash` plus is flat, minus is tall; `look`; `wind`; `blink`. `C.blend(a, b, k)` goes between poses, `C.RUN(t)` runs.
 
 `boss(S, at, yaw, t, mood, look, lid, jaw, brow, nod, blink, body)`: `mood` 0 red, 1 green. `hand(S, at, rot, side, curl)`: palm +z, fingers +y; curls `FIST PALM CUP REST POINT`. Fist from above `turn(0, math.pi)`, fist at the camera `turn(0, math.pi / 2)`, open step towards us `turn(2.75, -math.pi / 2)`.
 
-Own things: `Shape("cup").cyl(paint, at, r, half).ring(...)` then `S.add(shape, at, rot, size)`. Parts take `op=1` (melt, `k` how much), `op=2` (cut away). `size` may be `(x, y, z)`. Put `@functools.lru_cache` on what does not change; never change a shape after its first use. Paint: `PAINT.add(name, "six colours dark to light", pattern, scale, emis=, gloss=, alt=)`; shift the hue from cold dark to warm light, never only the brightness. Patterns `blocks bricks tiles planks metal rock mossy bark cloth lines stripes envelope`.
+Own things: build a `Shape`, then `S.add(shape, at, rot, size)`; `size` may be `(x, y, z)`.
+
+```python
+@functools.lru_cache(4)
+def boat(P):                                          # P is S.paint; P["wood"] is the paint, not the bare name
+    s = Shape("boat", noise=(0.03, 1.5))              # noise: height and fineness of a rough surface
+    s.box(P["wood"], (0, 0.4, 0), (0.9, 0.5, 2.2), 0.3).box(P["wood"], (0, 0.8, 0), (0.7, 0.5, 1.9), 0.2, op=2)
+    return s.cap(P["brass"], (0, 0.8, 2.2), (0, 2.0, 2.6), 0.1, 0.06)
+```
+
+| part | sizes (all half sizes, axis y) |
+|---|---|
+| `box(paint, at, (x, y, z), r, rot)` | r rounds the edge |
+| `ball(paint, at, r or (x, y, z), rot)` | |
+| `cap(paint, a, b, r1, r2)` | round stick from a to b |
+| `cyl(paint, at, r, half, edge, rot)`, `cone(paint, at, half, r_low, r_high, rot)`, `ring(paint, at, r, thick, rot)` | |
+| `word(paint, text, at, cell, depth, rot, tall)` | letters on a sign |
+
+Parts work in order: `op=1` melts into what is there (`k` how much), `op=2` cuts it away. Turn with `rx ry rz turn(yaw, pitch, roll)` in radians. Put `lru_cache` on what does not change; never change a shape after its first use.
+
+Paints: `paper sheet invoice ink stone slab rock skin iron brass wood boot board leaf void fire eye tar water`, and `blue teal amber violet red green gold cream`, each also as `-cloth` and `-glow`. Paint: `PAINT.add(name, "six colours dark to light", pattern, scale, emis=, gloss=, alt=)`; shift the hue from cold dark to warm light, never only the brightness. Patterns `blocks bricks tiles planks metal rock mossy bark cloth lines stripes envelope`.
 
 ### Words
 
 - `title(S, text, paint, x, y, wide, high)`: solid letters in front of everything, in picture pixels of 270 x 480. Safe area x 18 to 252, y 68 to 325. With a tilt keep `wide` at or under 212. High 48 to 74 gives 200 to 300 px.
 - `letters(S, text, paint, at, cell_for(text, wide, distance, fov), depth, tall=, key=text)`: words that stand in the world, cast shadows and can be walked round. `rise`, `drop`, `turns` move single letters.
+- `letters` that must be read want a plain paint, not `-glow`, with `side="ink"` or a dark one; `gap=1.6` parts thin letters.
 - `plaque` after a title when the picture behind is busy (bars, bricks).
+- `check` measures where words stand, not what flies in front of them: keep confetti, drops and players off them yourself, and shadows too (`S.add(..., mask=5)` throws none).
 - `key` marks what `check` measures. Two words per picture at most.
 - `letter_dots` in film 208: a swarm that becomes a word. Use narrow gaps or the word falls apart.
 
 ### Camera and light
 
+- `fov` is the height; the picture is only 0.56 times as wide. What must be seen whole at distance d and fov 50 is at most 0.5 d wide.
 - 46 to 58 degrees for action, 40 to 48 for faces. Low eye (y 0.7 to 1.5) makes things large. Roll of 2 to 6 degrees belongs to danger; none in calm shots.
 - A flight needs near things: pillars, rocks, falling sheets. Move 60 to 90 degrees or 10 m in 1.5 s, then hold.
 - Neighbouring shots never at the same distance and height.
-- `Q.LOOKS`: `night spam dawn day`. Copy one, change `key` (dir, color, power), `ambient`, `fog`, `sky`, `sea`. The key comes from the side or behind the camera; a face in the shade turns to the ambient colour, so keep ambient pale.
+- `Q.LOOKS`: `night spam dawn day`. Copy one, change `key` (dir, color, power), `ambient`, `fog`, `sky`, `sea`.
+- `fog` `from`, `to` in metres from the eye, `color`, `most` 0 to 1. It does not touch the sky: for a foggy place give the sky bands and clouds the colour of the fog.
+- `sea` `dict(y=, mat="water" or "tar", scale=, bump=)` or None. The looks have it 10 m under the floor (`spam`: 0); set y=0 for boats and keep the inside of a hull above it.
+- `S.lamp(at, color, power, reach)` is a point light. `S.dust(points, color, size, glow, alpha)` draws points: mist, spray, sparks, light beams (nothing is see-through, a beam is many points).
+- World helpers: `flame(S, at, size)`, `rock(P, seed)`, `pillar(P, h)`, `gate(S, at, open, lit, word)`, `burst(S, at, t0, n, speed, color)`, `smoke(S, at, t0, n, speed, paint)`, `embers(S, n)`, `rain(S, n)`, `confetti(S, at, t0, n, spread)`.
+- The key comes from the side or behind the camera; a face in the shade turns to the ambient colour, so keep ambient pale.
 - `S.tune = dict(key=..., ambient=...)` changes the light in a frame. No more than two strong changes of brightness in any second.
 - `S.layer(mask)` puts a second scene into the picture (split screen).
 - `S.shake = (x, y)` in pixels, 3 to 9 at the hit.
 
 ### Sound
 
-`python tools/pixel_sound.py --test out/pixel/sounds` (with the venv) renders and measures every sound. Put heavy hits in the gap just before the word: on a word they are held down. One sound per event, small ones 8 to 14 dB lower. You cannot hear: read the report of `finish` and say that sound was only measured.
+Names: `step step_soft hop land dash whoosh whoosh_big swarm paper paper_burst charge block slam stone crack eye_alarm eye_calm punch fall splash bubble sink title pop chime perfect confetti button sign unfurl coin gate thunder day`; beds `wind storm tar dawn drone warm`. `python tools/pixel_sound.py --test out/pixel/sounds` (with the venv) renders and measures them all. `whoosh_big` and `charge` peak at their end: start them early. Put heavy hits in the gap just before the word: on a word they are held down. One sound per event, small ones 8 to 14 dB lower. You cannot hear: read the report of `finish` and say that sound was only measured.
 
 ## Checks
 
