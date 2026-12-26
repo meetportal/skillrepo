@@ -316,6 +316,26 @@ def cropped(f, s, a, frame, size):
     new = _LUT[im[:, :, ::-1]]
     if new.shape[:2] == (H, W):
         new = new[y0:y1, x0:x1]
+    c1 = f.camera(frame)
+    keep, f.kicks = f.kicks, []
+    c0 = f.camera(frame)
+    f.kicks = keep
+    if np.abs(c1["look"] - c0["look"]).max() > 1e-6:                     # traced with the blow in the camera: a pure turn, so it can be turned back exactly
+        def K(c):
+            r, u, fw, k = xc.basis(c)
+            return np.array([[k, 0, W / 2], [0, k, H / 2], [0, 0, 1]]) @ np.stack([r, -u, fw])
+        full = base.copy()
+        got = np.zeros((H, W), np.float32)
+        full[y0:y1, x0:x1], got[y0:y1, x0:x1] = new, 1
+        M = K(c0) @ np.linalg.inv(K(c1))
+        full = cv2.warpPerspective(full, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        q = np.array([[x0, y0, 1], [x1, y0, 1], [x1, y1, 1], [x0, y1, 1]], float) @ M.T
+        q = q[:, :2] / q[:, 2:]
+        lo, hi = np.ceil(np.maximum(q[[0, 1]].min(0)[1], q[[0, 1]].max(0)[1])), np.floor(q[[2, 3]].min(0)[1])
+        lf, rt = np.ceil(q[[0, 3]].max(0)[0]), np.floor(q[[1, 2]].min(0)[0])
+        x0, y0 = (0 if x0 == 0 else int(max(0, lf))), (0 if y0 == 0 else int(max(0, lo)))
+        x1, y1 = (W if x1 == W else int(min(W, rt))), (H if y1 == H else int(min(H, hi)))
+        new = full[y0:y1, x0:x1]
     m = np.zeros((H, W), np.float32)
     e = 26
     m[(y0 + e) * (y0 > 0):H if y1 >= H else y1 - e, (x0 + e) * (x0 > 0):W if x1 >= W else x1 - e] = 1

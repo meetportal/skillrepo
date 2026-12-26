@@ -35,7 +35,7 @@ def film(f):
     w = f.word
     f.voice(at=0.25)
     f.duration = 28.8
-    cut = dict(roll=1.40, copy=3.33, desk=5.43, dive=8.10, pack=10.0, one=12.13, spam=14.30, four=16.33, warm=18.97, clear=20.80, offer=24.0)
+    cut = dict(roll=1.40, copy=3.33, desk=5.43, dive=8.10, pack=10.0, one=12.13, spam=436 / 30, four=16.33, warm=18.97, clear=20.80, offer=24.0)
 
     # ---------- hook: the case half in light, half in x-ray; NAHI drops in
     s = f.scene("hook", place="hall", theme="night")
@@ -181,7 +181,7 @@ def film(f):
     # ---------- one lock holds it all, until it does not
     s = f.scene("one")
     a, b = cut["one"], cut["spam"]
-    snap = b - 0.42
+    snap = 13.88
     lock = s.add("lock", scale=4.6, at=(0, 0, 0))
     s.tint(lock, 0, 0.01, None, 0, density=0.10)
     ek = s.add("word", text="EK HI", height=0.105, depth=0.03, width=0.30, at=(0, -0.09, 0.143), density=130)
@@ -201,7 +201,7 @@ def film(f):
         x.drive = shake(0 if i < 3 else i)
     for i, e in enumerate(everything):
         to = (r.uniform(-.24, .24), r.uniform(-.55, -.15), r.uniform(-.25, .42))    # the whole load comes down at the lens
-        s.move(e, snap + 0.008 * i, snap + 0.46 + 0.01 * i, at=to, rot=tuple(r.uniform(-120, 120, 3)), ease="linear")
+        s.move(e, snap + 0.008 * i, snap + 0.62 + 0.012 * i, at=to, rot=tuple(r.uniform(-120, 120, 3)), ease="linear")
     for x in (lock, ek, dm):
         s.move(x, snap, snap + 0.45, by=(0, 0, -0.75), ease="fall")
     f.shot("one", a, "xray", s, f.path([(0, (0.62, -1.00, -0.32), (0.02, 0, 0.16), 31, 5), (1, (-0.22, -1.02, -0.16), (0, 0, 0.115), 27, 0)], how="soft"), mood="negative", glow=0.9)
@@ -218,7 +218,7 @@ def film(f):
     s.add("word", text="SPAM", height=0.36, depth=0.012, width=0.92, at=(3.55, -0.655, -0.545), look=("emit", (1.0, 0.86, 0.78), 0.9), bevel=0.0)
     case = s.add("suitcase", color=RED, at=(1.95, 0, 0))
     moving = [case]
-    s.move(case, a - 0.3, t - 0.42, at=(2.58, 0, 0.0), rot=(0, 4, 0), ease="linear")
+    s.move(case, 14.0, t - 0.42, at=(2.58, 0, 0.0), rot=(0, 4, 0), ease="linear")
     s.move(case, t - 0.42, t, at=(3.30, 0, -0.50), rot=(0, 30, 0), ease="fall")
     s.wobble(case, t, (0, 5, 2), 3.4, 0.16)
     r = np.random.default_rng(2)
