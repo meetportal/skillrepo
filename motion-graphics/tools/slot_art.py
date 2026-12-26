@@ -1087,6 +1087,25 @@ def sign(text, size=(1680, 624), style=None, look="marquee", fit=1., alive=None)
     return _sign(text, (int(size[0]), int(size[1])), _key(style), look, float(fit), al).copy()
 
 
+def sign_row(tiles, size, style=None, look="pay"):
+    """a lit glass with a row of symbols from the drums instead of words, a pay table without numbers"""
+    out = sign("", size, style, look)
+    h, w = out.shape[:2]
+    n = len(tiles)
+    th = int(h * .74)
+    tw = int(th * TILE_W / TILE_H)
+    gap = (w * .90 - n * tw) / max(n, 1)
+    for i, t in enumerate(tiles):
+        a = cv2.resize(tile(t), (tw, th), interpolation=cv2.INTER_AREA) / to_lin(np.array(srgb(INKS["ivory"]), np.float32))
+        x, y = int(w * .05 + gap / 2 + i * (tw + gap)), (h - th) // 2
+        m = np.zeros((th, tw), np.float32)
+        m[6:-6, 6:-6] = 1
+        m = cv2.GaussianBlur(m, (0, 0), 4)[..., None]
+        r = np.s_[y:y + th, x:x + tw]
+        out[r] *= 1 - m + m * np.clip(a, 0, 1.0)
+    return out
+
+
 # ------------------------------------------------------------------ plates
 @functools.lru_cache(32)
 def _plate(text, size, look, skey):
@@ -1223,12 +1242,12 @@ def _dial(size, words, skey):
         p.fill(q, S["red"] if i > 40 else edge)
     main, rest = words[0], words[1:]
     ls = main.split("\n") if "\n" in main else (main.split(" ", 1) if len(main) > 7 and " " in main else [main])
-    hs = 122 if len(ls) > 1 else 140
+    hs = 138 if len(ls) > 1 else 140
     for i, l in enumerate(ls):
         f = font("cond", 400)
         b = f.getbbox(l)
-        w = min(430, (b[2] - b[0]) / (b[3] - b[1]) * hs * 1.15)
-        _word(p, l, "cond", 500, (664 if len(ls) > 1 else 742) + i * (hs + 24), w, hs, S["red"] if i == len(ls) - 1 else edge)
+        w = min(470, (b[2] - b[0]) / (b[3] - b[1]) * hs * 1.15)
+        _word(p, l, "cond", 500, (652 if len(ls) > 1 else 742) + i * (hs + 20), w, hs, S.get("dial_word", S["green"]) if i == len(ls) - 1 else edge)
     if rest:
         for i, l in enumerate(rest):
             t = 0 if len(rest) == 1 else -82 + 164 * i / (len(rest) - 1)

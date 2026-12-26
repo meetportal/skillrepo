@@ -7,7 +7,7 @@
   {"plate": "EK DOMAIN", "slots": 1, "colors": {"shell": [0.3, 0.01, 0.01], "face": [0.3, 0.01, 0.01]}, "dial": "SAFE LIMIT"},
   {"plate": "ALAG DOMAINS", "slots": 5, "warm": "WARM-UP", "plate_style": {"enamel": "#0b5f49"}, "trim": "brass", "colors": {"trim": "brass", "shell": [0.006, 0.11, 0.075], "face": [0.006, 0.11, 0.075], "ball": [0.7, 0.3, 0.03]}, "dial": "SAFE LIMIT"}
  ],
- "strips": {"main": ["cherry", "envelope", "bell", "star", "coin", "clover", "diamond", "envelope", "crown"], "beside": ["cherry", "star", "clover", "bell", "diamond", "crown"]},
+ "strips": {"main": ["cherry", "envelope", "bell", "star", "coin", "crown", "diamond", "envelope", "crown"], "beside": ["cherry", "star", "coin", "bell", "diamond", "crown"]},
  "spins": [
   {"at": 1.45, "from": -1.2, "land": ["I:good", "N:good", "B:good", "O:good", "burnt"], "stops": [-0.9, -0.8, -0.7, -0.3, 1.45], "creep": {"drum": 4, "secs": 1.65, "tiles": 2.0, "pass": ["X:good"]}},
   {"at": {"word": 14, "plus": 0.04}, "from": 4.85, "land": ["S:bad", "P:bad", "A:bad", "M:bad", "skull"], "lead": 0.36},

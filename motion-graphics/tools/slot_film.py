@@ -209,11 +209,11 @@ class Film:
                         v = min(p / q.get("soft", 1.0), 1)
                         alive[l] += (q["to"] - alive[l]) * v
             alive = tuple(np.round(alive, 2))
-        key = (which, text, json.dumps(cur.get("style"), sort_keys=True), cur.get("look"), alive)
+        key = (which, text, tuple(cur.get("tiles", ())), json.dumps(cur.get("style"), sort_keys=True), cur.get("look"), alive)
         if key not in self.signs:
             if len(self.signs) > 40:
                 self.signs.clear()
-            im = art.sign(text, SIGN_PX[which], cur.get("style"), cur.get("look", which), **({"alive": alive} if alive else {}))
+            im = art.sign_row(cur["tiles"], SIGN_PX[which], cur.get("style"), cur.get("look", which)) if cur.get("tiles") else art.sign(text, SIGN_PX[which], cur.get("style"), cur.get("look", which), **({"alive": alive} if alive else {}))
             im = np.ascontiguousarray(im, np.float32)
             self.signs[key] = (im, im.mean((0, 1)))
         return self.signs[key], t0

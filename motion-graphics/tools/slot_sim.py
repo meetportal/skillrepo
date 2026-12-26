@@ -53,8 +53,10 @@ def simulate(c, machine):
     solid("floor", (0, 0, -0.05), (8, 8, 0.1), rest=0.4)
     solid("front-low", (0, 0.05, zb / 2 - 0.004), (M["W"], 0.1, zb), rest=0.3)
     solid("ramp", (0, 0.10, t["z"] - 0.066), (t["w"] + 0.06, 0.26, 0.02), (math.radians(12), 0, 0), 0.2)
-    solid("bowl", (0, -0.085, zb - 0.002), (2 * w2, 0.19, 0.012))
-    solid("bowl-front", (0, -0.176, zb + 0.040), (2 * w2, 0.012, 0.095), (math.radians(10), 0, 0))
+    solid("bowl", (0, -0.085, zb + 0.004), (2 * w2, 0.19, 0.014))
+    # the bent front sheet, as a plane just inside of it
+    a = math.atan2(0.076, 0.084)
+    solid("bowl-front", (0, -0.128 - 0.008 * math.cos(a), zb + 0.050 - 0.008 * math.sin(a)), (2 * w2, 0.014, 0.125), (a, 0, 0))
     for sx in (-1, 1):
         solid(f"cheek{sx}", (sx * (w2 + 0.004), -0.08, zb + 0.05), (0.012, 0.20, 0.10))
         solid(f"mouth{sx}", (sx * (t["w"] / 2 + 0.09), 0.05, t["z"]), (0.18, 0.1, 0.24))
