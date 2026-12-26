@@ -167,7 +167,7 @@
    "cloth": {"hoop": false, "size": [40, 56], "waves": 0.12},
    "pieces": [{"make": "word", "text": "SPAM", "cap": 4.3, "at": [0.4, 0.2], "colour": "red", "messy": 0.7, "thread": 0.095, "sew": ["w30-0.45", "w30+0.05"], "stagger": 0.4}],
    "props": [
-    {"kind": "shears", "size": 0.9, "keys": [{"t": "w30-0.1", "at": [5.4, -13.4, 1.6], "rot": 30, "open": 30}, {"t": "w30+0.05", "open": 3}, {"t": "w30+0.5", "at": [5.8, -13.8, 1.4], "rot": 27, "open": 3}, {"t": "w30+0.75", "open": 20}, {"t": "w30+0.95", "open": 3}]},
+    {"kind": "shears", "size": 0.9, "keys": [{"t": "w30-0.1", "at": [5.4, -13.4, 1.6], "rot": 30, "open": 30}, {"t": "w30+0.05", "open": 3}, {"t": "w30+0.5", "at": [5.8, -13.8, 1.4], "rot": 27, "open": 3}, {"t": "w30+0.75", "open": 20}, {"t": "w30+0.95", "open": 3}], "roll": -16, "tilt": 5},
     {"kind": "spool", "id": "n", "colour": "red", "at": [-4.5, 9.5], "r": 1.0, "h": 2.4},
     {"kind": "tangle", "colour": "red", "at": [-3.6, -6.6], "w": 8.5, "h": 5.0, "turns": 24, "lift": 1.5, "seed": 2, "r": 0.055, "held": false},
     {"kind": "tangle", "colour": "cream", "at": [4.6, 8.2], "w": 7.5, "h": 3.8, "turns": 20, "lift": 1.3, "seed": 5, "r": 0.055, "held": false}
@@ -194,7 +194,7 @@
     {"make": "word", "text": "SPAM", "cap": 3.7, "at": [0, -4.0], "rot": 5, "colour": "red", "messy": 0.8, "sew": ["w38-0.05", "w39+0.05"], "stagger": 0.4}
    ],
    "props": [
-    {"kind": "shears", "size": 0.82, "keys": [{"t": "w36-0.2", "at": [11.5, -13.5, 2.0], "rot": 38, "open": 30}, {"t": "w37-0.15", "at": [9.6, -10.6, 1.5], "rot": 38, "open": 32}, {"t": "w37-0.03", "open": 3}, {"t": "w38", "at": [9.6, -12.6, 1.6], "rot": 36, "open": 10}]},
+    {"kind": "shears", "size": 0.82, "keys": [{"t": "w36-0.2", "at": [11.5, -13.5, 2.0], "rot": 38, "open": 30}, {"t": "w37-0.15", "at": [9.6, -10.6, 1.5], "rot": 38, "open": 32}, {"t": "w37-0.03", "open": 3}, {"t": "w38", "at": [9.6, -12.6, 1.6], "rot": 36, "open": 10}], "roll": -16, "tilt": 5},
     {"kind": "spool", "id": "r", "colour": "red", "at": [-7.4, 14.6]},
     {"kind": "mirror", "at": [7.0, 1.6], "r": 0.5, "colour": "gold"},
     {"kind": "mirror", "at": [-7.2, -3.4], "r": 0.5, "colour": "gold"}
@@ -274,7 +274,9 @@
       {"t": "w59", "at": [6.6, -8.4, 2.0], "rot": 18, "open": 5},
       {"t": "w60", "at": [7.4, -10.0, 1.8], "rot": 4, "open": 2},
       {"t": "w62+0.35", "at": [9.2, -16.0, 0.6], "rot": -20, "open": 0}
-     ]
+     ],
+     "roll": -16,
+     "tilt": 5
     },
     {"kind": "spool", "id": "t", "colour": "gold", "at": [-12, -8]}
    ]
