@@ -89,7 +89,7 @@ class Part:
     """a bag of triangles; every shape method adds to it"""
 
     def __init__(self, scene, name):
-        self.S, self.name, self.v, self.t, self.n, self.u, self.m, self.k = scene, name, [], [], [], [], [], 0
+        self.S, self.name, self.v, self.t, self.n, self.u, self.m, self.k, self.labels = scene, name, [], [], [], [], [], 0, []
 
     def raw(self, V, F, N, U, mat, m=None):
         V = np.asarray(V, float).reshape(-1, 3); F = np.asarray(F, np.int64).reshape(-1, 3); N = np.asarray(N, float).reshape(-1, 3, 3)
@@ -208,7 +208,9 @@ class Part:
             sx = width / (x1 - x0)
         ax = {"center": (x0 + x1) / 2, "left": x0, "right": x1}[align]
         M = T(*at) @ {"-y": np.eye(4), "y": R("z", 180), "z": R("x", -90), "x": R("z", 90), "-x": R("z", -90)}[face] @ R("x", 90) @ Sc(sx, k, k) @ T(-ax, -cap / 2, (depth / 2) / k)
-        return self.raw(V, F, N, None, mat, M if m is None else m @ M)
+        M = M if m is None else m @ M; a, b = V[:, 0].min(), V[:, 0].max(); e = V[:, 2].max()
+        self.labels.append((s, np.array([[a, 0, e, 1], [b, 0, e, 1], [b, cap, e, 1], [a, cap, e, 1]]) @ M.T, M[:3, :3] @ np.array([0, 0, 1.0])))
+        return self.raw(V, F, N, None, mat, M)
 
     def _curve(self, cu, mat, M, m):
         import bpy
@@ -236,6 +238,7 @@ class Part:
         return self
 
     def add(self, other, m=None):
+        q = np.eye(4) if m is None else m; self.labels += [(t, c @ q.T, q[:3, :3] @ n) for t, c, n in other.labels]
         for V, F, N, U, M in zip(*other.arrays_list()):
             self.raw(V, F, N, U, M, m)
         return self

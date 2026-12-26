@@ -12,7 +12,7 @@ HZ = 120
 def tumble(film_id, name, bodies, walls, until, seed=1, bounce=0.25, friction=0.45):
     """bodies: [{"size": (x, y, z), "pose": 4x4, "at": seconds of release, "push": (vx, vy, vz), "spin": (ax, ay, az) degrees per second}]
     walls: [{"at": centre, "size": full size, "rot": degrees about x}]. Gives an array [body, step, 4, 4] at HZ steps a second."""
-    key = hashlib.sha1(json.dumps([[b["size"], np.round(b["pose"], 5).tolist(), round(b["at"], 4), b.get("push"), b.get("spin")] for b in bodies] + [walls, until, seed, bounce, friction, 4], default=list).encode()).hexdigest()[:12]
+    key = hashlib.sha1(json.dumps([[b["size"], np.round(b["pose"], 5).tolist(), round(b["at"], 4), b.get("push"), b.get("spin")] for b in bodies] + [walls, until, seed, bounce, friction, 5], default=list).encode()).hexdigest()[:12]
     p = wc.OUT / film_id / f"{name}-{key}.npy"
     if p.exists():
         return np.load(p)
@@ -36,7 +36,8 @@ def tumble(film_id, name, bodies, walls, until, seed=1, bounce=0.25, friction=0.
                 P = np.asarray(b["pose"], float); v, a = np.array(b.get("push", (0, 0, 0)), float), b.get("spin", (0, 0, 0))
                 Q = P.copy(); Q[:3, 3] = 0; M = wc.T(*(P[:3, 3] + v / HZ)) @ wc.R("x", a[0] / HZ) @ wc.R("y", a[1] / HZ) @ wc.R("z", a[2] / HZ) @ Q
                 r.kinematic = True
-                for fr, m in ((0, P), (f - 1, P), (f, M)):
+                far = wc.T(30 + 3 * len(obs), 0, 0) @ P       # waits far away: two tiles must never share a slot
+                for fr, m in ((0, far), (max(1, f - 13), far), (max(2, f - 12), P), (f - 1, P), (f, M)):
                     o.matrix_world = Matrix(m.tolist()); o.keyframe_insert("location", frame=fr); o.keyframe_insert("rotation_quaternion", frame=fr)
                 r.kinematic = True; r.keyframe_insert("kinematic", frame=f); r.kinematic = False; r.keyframe_insert("kinematic", frame=f + 1)
         R = np.empty((len(obs), n + 1, 4, 4))

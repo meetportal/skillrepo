@@ -1,0 +1,122 @@
+[
+ {
+  "id": "0-poster-five-question-marks",
+  "from": 0,
+  "to": 60,
+  "what": "poster: five question marks"
+ },
+ {
+  "id": "1-words-comes-down-the-chute",
+  "from": 60,
+  "to": 114,
+  "what": "WORDS comes down the chute"
+ },
+ {
+  "id": "2-verdict-red",
+  "from": 114,
+  "to": 142,
+  "what": "verdict red"
+ },
+ {
+  "id": "3-in-the-pit-words-rain-down",
+  "from": 142,
+  "to": 166,
+  "what": "in the pit, WORDS rain down"
+ },
+ {
+  "id": "4-links-from-below",
+  "from": 166,
+  "to": 220,
+  "what": "LINKS from below"
+ },
+ {
+  "id": "5-links-crash-into-spam",
+  "from": 220,
+  "to": 242,
+  "what": "LINKS crash into SPAM"
+ },
+ {
+  "id": "6-one-bulb-left",
+  "from": 242,
+  "to": 286,
+  "what": "one bulb left"
+ },
+ {
+  "id": "7-trust-lands",
+  "from": 286,
+  "to": 307,
+  "what": "TRUST lands"
+ },
+ {
+  "id": "8-tile-by-tile-the-last-one-waits",
+  "from": 307,
+  "to": 329,
+  "what": "tile by tile, the last one waits"
+ },
+ {
+  "id": "9-the-hall-lights-up",
+  "from": 329,
+  "to": 357,
+  "what": "the hall lights up"
+ },
+ {
+  "id": "10-where-from",
+  "from": 357,
+  "to": 397,
+  "what": "where from"
+ },
+ {
+  "id": "11-how-fast",
+  "from": 397,
+  "to": 450,
+  "what": "how fast"
+ },
+ {
+  "id": "12-separate-domains",
+  "from": 450,
+  "to": 507,
+  "what": "separate domains"
+ },
+ {
+  "id": "13-slow-warm-up",
+  "from": 507,
+  "to": 554,
+  "what": "slow warm-up"
+ },
+ {
+  "id": "14-human-pace",
+  "from": 554,
+  "to": 597,
+  "what": "human pace"
+ },
+ {
+  "id": "15-reply",
+  "from": 597,
+  "to": 620,
+  "what": "REPLY"
+ },
+ {
+  "id": "16-every-box-answers",
+  "from": 620,
+  "to": 642,
+  "what": "every box answers"
+ },
+ {
+  "id": "17-mailinfra",
+  "from": 642,
+  "to": 698,
+  "what": "mailinfra"
+ },
+ {
+  "id": "18-start-free",
+  "from": 698,
+  "to": 740,
+  "what": "start free"
+ },
+ {
+  "id": "19-offer",
+  "from": 740,
+  "to": 864,
+  "what": "offer"
+ }
+]

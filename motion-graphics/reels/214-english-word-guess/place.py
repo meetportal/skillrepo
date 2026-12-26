@@ -26,14 +26,18 @@ def pictures(S):
     for k in range(0, 1300, 104):
         for y in (0, 868):
             q.polygon([(k, y), (k + 52, y), (k + 26, y + 32), (k - 26, y + 32)], fill=(176, 40, 32) if k // 104 % 2 else (36, 70, 120))
-    q.rounded_rectangle((960, 80, 1220, 390), 6, fill=(250, 244, 228)); q.rectangle((984, 104, 1196, 366), fill=(24, 92, 66))
-    q.ellipse((1032, 150, 1148, 266), outline=(240, 226, 190), width=10); q.line((1050, 320, 1130, 320), fill=(240, 226, 190), width=12)
-    for k in range(5):
-        q.arc((620, 150 + 34 * k, 1010, 220 + 34 * k), 190, 350, fill=(60, 50, 60), width=7)
-    q.ellipse((540, 96, 830, 386), outline=(60, 50, 60), width=8); q.ellipse((580, 136, 790, 346), outline=(60, 50, 60), width=5)
-    q.text((685, 241), "NEW", font=fo("barlow-condensed-700", 110), fill=(60, 50, 60), anchor="mm")
-    q.text((90, 90), "sam", font=fo("caveat-700", 150), fill=(28, 34, 74)); q.text((330, 560), "to a new client", font=fo("caveat-700", 170), fill=(28, 34, 74), anchor="lm")
-    a = np.asarray(im).astype(float) * linen[..., None]; cv2.imwrite(str(d / "envelope.png"), np.clip(a, 0, 255).astype(np.uint8)[..., ::-1])
+    q.rectangle((1070, 60, 1244, 270), fill=(250, 244, 228)); q.rectangle((1086, 76, 1228, 254), fill=(24, 92, 66)); q.ellipse((1114, 104, 1200, 190), outline=(240, 226, 190), width=9); q.line((1118, 226, 1196, 226), fill=(240, 226, 190), width=10)
+    q.text((84, 60), "from:", font=fo("caveat-700", 130), fill=(28, 34, 74)); q.text((80, 318), "a new domain", font=fo("caveat-700", 236), fill=(28, 34, 74), anchor="lm"); q.text((760, 790), "to: your client", font=fo("caveat-700", 96), fill=(28, 34, 74), anchor="lm")
+
+    def ink(im, t, col, name, ang):
+        """a rubber stamp with uneven ink"""
+        o = im.convert("RGB")
+        if t:
+            m = Image.new("L", (1500, 420), 0); g = ImageDraw.Draw(m); f = fo("barlow-condensed-700", 236); wd = f.getlength(t); g.rounded_rectangle((750 - wd / 2 - 50, 40, 750 + wd / 2 + 50, 380), 24, outline=255, width=22); g.text((750, 205), t, font=f, fill=255, anchor="mm")
+            n = cv2.GaussianBlur(np.random.default_rng(3).random((420, 1500)).astype(np.float32), (0, 0), 5); n = np.clip((n - n.mean()) / n.std() * 0.35 + 0.92, 0.25, 1); m = Image.fromarray((np.asarray(m) * n).astype(np.uint8)).rotate(ang, expand=True, resample=3)
+            o.paste(Image.new("RGB", m.size, col), (620 - m.width // 2, 580 - m.height // 2), m)
+        a = np.asarray(o).astype(float) * linen[..., None]; cv2.imwrite(str(d / name), np.clip(a, 0, 255).astype(np.uint8)[..., ::-1])
+    ink(im, "", None, "envelope.png", 0); ink(im, "UNKNOWN", (186, 22, 16), "envelope_no.png", 9); ink(im, "TRUSTED", (10, 110, 58), "envelope_yes.png", 7)
     # dial
     n = 1600; im = Image.new("RGB", (n, n), (240, 230, 204)); q = ImageDraw.Draw(im); c = n / 2
     def arc(a0, a1, r0, r1, col):
@@ -54,7 +58,7 @@ def build(S):
     d = pictures(S)
     S.mat("brass", (0.80, 0.50, 0.19), 0.30, metal=1, wear=0.5, wear_size=0.09)
     S.mat("brass_hi", (0.92, 0.62, 0.27), 0.20, metal=1, wear=0.2, wear_size=0.05)
-    S.mat("steel", (0.45, 0.45, 0.46), 0.3, metal=1, wear=0.3)
+    S.mat("steel_dark", (0.06, 0.055, 0.05), 0.5, metal=0.0, wear=0.5, wear_size=0.1); S.mat("steel", (0.45, 0.45, 0.46), 0.3, metal=1, wear=0.3)
     S.mat("enamel", (0.020, 0.095, 0.070), 0.55, f0=0.05, scan="blue_metal_plate", colour=False, scale=0.8, bump=0.35, wear=0.35, wear_size=0.2)
     S.mat("enamel_door", (0.020, 0.085, 0.066), 0.6, f0=0.05, scan="blue_metal_plate", colour=False, scale=0.6, bump=0.3, wear=0.4, wear_size=0.15)
     S.mat("black", (0.020, 0.019, 0.018), 0.5, scan="metal_plate_02", colour=False, scale=0.5, bump=0.5)
@@ -62,13 +66,13 @@ def build(S):
     S.mat("green", (0.012, 0.23, 0.085), 0.24, f0=0.05, wear=0.2, wear_size=0.1)
     S.mat("walnut", (0.55, 0.5, 0.48), 0.8, scan="american_walnut_veneer", scale=0.9, turn=True); S.mat("floor", (0.62, 0.58, 0.54), 0.55, scan="terrazzo_tiles", scale=1.6, bump=0.6, wear=0.4, wear_size=0.8)
     S.mat("plaster", (0.30, 0.34, 0.32), 0.9, scan="painted_plaster_wall", scale=2.0); S.mat("glass", (0.95, 0.97, 0.95), kind="glass", f0=0.04)
-    S.mat("paper", (0.95, 0.95, 0.95), 0.75, picture=d / "envelope.png", trans=0.25); S.mat("paper_back", (0.80, 0.72, 0.55), 0.75, scan="rough_linen", colour=False, scale=0.3, bump=0.3, trans=0.25)
+    S.mat("paper", (0.95, 0.95, 0.95), 0.75, picture=d / "envelope.png", trans=0.25); S.mat("paper_no", (0.95, 0.95, 0.95), 0.75, picture=d / "envelope_no.png", trans=0.25); S.mat("paper_yes", (0.95, 0.95, 0.95), 0.75, picture=d / "envelope_yes.png", trans=0.25); S.mat("paper_back", (0.80, 0.72, 0.55), 0.75, scan="rough_linen", colour=False, scale=0.3, bump=0.3, trans=0.25)
     S.mat("dial", (0.9, 0.9, 0.9), 0.6, picture=d / "dial.png"); S.mat("bulb", (0, 0, 0), kind="lamp", tint="glow", glow=(1, 1, 1)); S.mat("cell", (0.34, 0.25, 0.15), 0.8, tint="glow", glow=(1, 1, 1))
     materials(S)
     Y1 = 0.36
     walls = [dict(at=(0, Y1 + 0.05, 0.7), size=(1.2, 0.1, 1.5)), dict(at=(0, -0.045, 1.0), size=(1.2, 0.02, 0.62)), dict(at=(-HW - 0.05, 0.1, 0.8), size=(0.1, 1, 1.6)), dict(at=(HW + 0.05, 0.1, 0.8), size=(0.1, 1, 1.6)),
              dict(at=(0, 0.12, 0.24), size=(1.2, 0.7, 0.08), rot=-7), dict(at=(0, FX - 0.01, 0.33), size=(1.2, 0.03, 0.2)), dict(at=(0, 0.03, 1.235), size=(0.9, 0.012, 0.012), rot=45)]
-    B = Board(S, "lock", at=(0, 0, Z), drop=1.0, answer="TRUST", pit=dict(walls=walls, old=7, room=(-HW, HW, FX, Y1, 0.29, 0.7))); y0, y1 = FX, Y1
+    B = Board(S, "lock", at=(0, 0, Z), drop=1.0, answer="TRUST", pit=dict(walls=walls, old=13, room=(-HW, HW, FX, Y1, 0.29, 0.7))); y0, y1 = FX, Y1
     # -------------------------------------------------------------- machine, fixed
     def bar(x0, x1, z0, z1, mat, ya=y0, yb=y1, r=0.006):
         S.box(((x0 + x1) / 2, (ya + yb) / 2, (z0 + z1) / 2), (x1 - x0, yb - ya, z1 - z0), mat, r)
@@ -115,6 +119,7 @@ def build(S):
     p.lathe([(0.118, 0), (0.130, 0), (0.134, 0.012), (0.128, 0.026), (0.116, 0.026), (0.113, 0.012), (0, 0.012)], "brass_hi", (0.225, -0.0375, -0.028), "y", 72)
     a = np.linspace(0, 2 * math.pi, 73); P = np.stack([np.stack([0 * a + 0.225, 0 * a - 0.0500, 0 * a - 0.028], -1), np.stack([0.225 + 0.1145 * np.cos(a), 0 * a - 0.0500, 0.1145 * np.sin(a) - 0.028], -1)]); N = np.zeros_like(P); N[..., 1] = -1
     p.grid(P, N, "dial", U=np.stack([np.full((73, 2), 0.5), np.stack([0.5 + 0.5 * np.cos(a), 0.5 + 0.5 * np.sin(a)], -1)]))
+    S.mover("cover").box((0, 0, 1.02), (2 * HW, 0.006, 0.62), "steel_dark", 0.002)
     S.mover("needle").box((0, 0, 0.034), (0.0065, 0.003, 0.100), "ink", 0.001).cyl((0, -0.001, 0), 0.013, 0.008, "brass_hi", "y").box((0, 0, -0.020), (0.011, 0.003, 0.022), "ink", 0.001)
     p.text("HOW FAST", (0.225, -0.0375, 0.138), 0.034, "cream", depth=0.005, bevel=0.001, track=1.05); p.text("WHERE FROM", (-0.225, -0.0375, 0.138), 0.034, "cream", depth=0.005, bevel=0.001, track=1.05)
     p.box((-0.225, -0.047, -0.135), (0.36, 0.022, 0.012), "brass_hi", 0.004); p.box((-0.225, -0.056, -0.122), (0.36, 0.004, 0.030), "brass_hi", 0.0015)
@@ -122,7 +127,8 @@ def build(S):
         p.box(((c - 2.5) * w, 0.046, 0), (0.011, 0.034, 0.30), "brass", 0.003)
     for q in (-1, 1):
         p.box((0, 0.046, q * 0.145), (0.87, 0.034, 0.016), "brass", 0.003)
-    e = S.mover("envelope"); e.sheet((0, -0.0022, 0), (0.325, 0.225), "paper"); e.box((0, 0, 0), (0.325, 0.0036, 0.225), "paper_back", 0.0015)
+    for k, mt in (("", "paper"), ("_no", "paper_no"), ("_yes", "paper_yes")):
+        e = S.mover("envelope" + k); e.sheet((0, -0.0022, 0), (0.325, 0.225), mt); e.box((0, 0, 0), (0.325, 0.0036, 0.225), "paper_back", 0.0015)
     e = S.mover("letter"); e.box((0, 0, 0), (0.20, 0.145, 0.004), "paper_back", 0.0016); e.outline([[(-0.098, 0.07), (0.098, 0.07), (0, -0.012)]], 0.0012, "cream", at=(0, 0, 0.0032), m=R("x", -90))
     e.cyl((0, 0.012 - 0.012, 0.0036), 0.013, 0.003, "red", "z")
     # -------------------------------------------------------------- wall of letterboxes
@@ -141,13 +147,8 @@ def build(S):
     for sz in (-1, 1):
         g.box((0, 0.12, sz * DH / 2), (DW, 0.26, 0.014), "brass", 0.003)
     c = S.mover("cell"); c.box((0, 0.245, 0), (DW, 0.006, DH), "cell", 0); c.box((0, 0.13, -DH / 2 + 0.012), (DW - 0.02, 0.22, 0.004), "walnut", 0)
-    p = S.mover("door"); w0, h0 = DW - 0.020, DH - 0.020; t = 0.016            # hinge on the left at x = 0
-    q = lambda x0, x1, z0, z1: p.box(((x0 + x1) / 2, 0, (z0 + z1) / 2), (x1 - x0, t, z1 - z0), "enamel_door", 0.004)  # noqa: E731
-    q(0, w0, -h0 / 2, -0.030); q(0, w0, 0.066, h0 / 2); q(0, 0.05, -0.034, 0.070); q(w0 - 0.05, w0, -0.034, 0.070)
-    for (x0, x1, z0, z1) in ((0.046, w0 - 0.046, -0.038, -0.030), (0.046, w0 - 0.046, 0.066, 0.074), (0.046, 0.054, -0.034, 0.070), (w0 - 0.054, w0 - 0.046, -0.034, 0.070)):
-        p.box(((x0 + x1) / 2, -0.009, (z0 + z1) / 2), (x1 - x0, 0.007, z1 - z0), "brass_hi", 0.002)
-    p.box((w0 / 2, 0, 0.018), (w0 - 0.1, 0.003, 0.10), "glass", 0); p.lathe([(0.016, 0), (0.016, 0.004), (0.007, 0.006), (0.006, 0.016), (0.013, 0.022), (0.011, 0.030), (0, 0.032)], "brass_hi", (w0 - 0.035, -0.008, -0.070), "y", 24)
-    p.box((w0 / 2 - 0.02, -0.009, -0.070), (0.13, 0.004, 0.026), "brass_hi", 0.001)
+    for named in (False, True):
+        letterbox_door(S, "own_door" if named else "door", named)
     for k, name in enumerate(("hello.yours", "team.yours", "hey.yours")):
         q2 = S.mover(f"name{k}"); q2.box((0, 0, 0), (0.286, 0.008, 0.076), "cream", 0.003); q2.text(name, (0, -0.004, 0.003), 0.046, "ink", depth=0.004, bevel=0.0008, width=0.262)
     S.box((0, 0.45, 1.7), (12, 0.02, 6), "plaster", 0); S.box((0, -3, -0.01), (12, 8, 0.02), "floor", 0)
@@ -163,15 +164,31 @@ def build(S):
     S.light("rim", (2.2, -0.9, 2.3), (0.1, 0.05, 1.4), (0.35, 0.9), 34, cool)
     S.light("fill", (0.9, -3.2, 1.6), (0, 0, 1.4), (1.6, 1.8), 26, (0.7, 0.82, 1.0), seen=0.35)
     S.light("house", (0, -2.2, 3.6), (0, -0.6, 0), (3.2, 0.5), 130, warm)
+    S.light("letter", (-0.75, -1.9, 1.75), (-0.07, -0.95, 1.18), (0.4, 0.4), 12, (1.0, 0.84, 0.62), cone=0.75, seen=0)
+    S.light("well", (0, 0.12, 1.30), (0, 0.12, 0.3), (0.8, 0.2), 12, (1.0, 0.72, 0.45), seen=0, cone=0.8, haze=True)
     S.light("alarm", (0.0, 0.05, 0.66), (0, -0.05, 0.3), (0.7, 0.12), 26, (1.0, 0.05, 0.02), seen=0)
-    S.light("slot", (0, FX - 0.24, 1.80), (0, 0, 1.47), (0.86, 0.04), 13, (1.0, 0.86, 0.66), seen=0, cone=0.3)
-    S.light("pitup", (0, 0.30, 0.34), (0, 0.02, 1.0), (0.7, 0.08), 34, (1.0, 0.07, 0.03), seen=0)
-    S.light("shaft", (0, 0.10, 1.345), (0, 0.12, 0.4), (0.84, 0.16), 60, (1.0, 0.80, 0.55), seen=1)
+    S.light("slot", (0, FX - 0.13, 1.712), (0, 0.02, 1.46), (0.86, 0.03), 8, (1.0, 0.86, 0.66), seen=0, cone=0.3)
+    S.light("pitup", (0, 0.30, 0.34), (0, 0.02, 1.0), (0.7, 0.08), 9, (1.0, 0.07, 0.03), seen=0)
+    S.light("shaft", (0, 0.10, 1.345), (0, 0.12, 0.4), (0.84, 0.16), 16, (1.0, 0.80, 0.55), seen=1)
     S.light("dialr", (0.75, -0.8, 1.45), (0.225, -0.15, 1.12), (0.3, 0.3), 22, (1.0, 0.05, 0.025), seen=0.0)
+    S.light("doorsl", (-2.1, -1.5, 2.3), (-1.135, 0.15, 1.5), (0.5, 0.4), 70, (1.0, 0.80, 0.56), cone=0.5)
+    S.light("doorsr", (0.3, -1.9, 2.4), (0.85, 0.15, 1.45), (0.5, 0.4), 60, (1.0, 0.80, 0.56), cone=0.5)
     S.light("alarm2", (1.3, -1.3, 0.35), (0, 0, 1.4), (0.5, 0.3), 45, (1.0, 0.05, 0.025), seen=0.3)
     S.light("inbox", (0, 0.02, 4.2), (0, -1.6, 0), (4.5, 0.4), 150, (1.0, 0.70, 0.36), seen=0)
     S.light("inboxl", (-1.7, 0.02, 1.7), (-0.9, -1.6, 1.3), (1.5, 2.2), 60, (1.0, 0.70, 0.36), seen=0)
     S.light("inboxr", (1.7, 0.02, 1.7), (0.9, -1.6, 1.3), (1.5, 2.2), 60, (1.0, 0.70, 0.36), seen=0)
+
+
+def letterbox_door(S, key, named):
+    p = S.mover(key); w0, h0 = DW - 0.020, DH - 0.020; t = 0.016            # hinge on the left at x = 0
+    q = lambda x0, x1, z0, z1: p.box(((x0 + x1) / 2, 0, (z0 + z1) / 2), (x1 - x0, t, z1 - z0), "enamel_door", 0.004)  # noqa: E731
+    q(0, w0, -h0 / 2, -0.030); q(0, w0, 0.066, h0 / 2); q(0, 0.05, -0.034, 0.070); q(w0 - 0.05, w0, -0.034, 0.070)
+    for (x0, x1, z0, z1) in ((0.046, w0 - 0.046, -0.038, -0.030), (0.046, w0 - 0.046, 0.066, 0.074), (0.046, 0.054, -0.034, 0.070), (w0 - 0.054, w0 - 0.046, -0.034, 0.070)):
+        p.box(((x0 + x1) / 2, -0.009, (z0 + z1) / 2), (x1 - x0, 0.007, z1 - z0), "brass_hi", 0.002)
+    p.box((w0 / 2, 0, 0.018), (w0 - 0.1, 0.003, 0.10), "glass", 0)
+    if not named:
+        p.lathe([(0.016, 0), (0.016, 0.004), (0.007, 0.006), (0.006, 0.016), (0.013, 0.022), (0.011, 0.030), (0, 0.032)], "brass_hi", (w0 - 0.035, -0.008, -0.070), "y", 24)
+        p.box((w0 / 2 - 0.02, -0.009, -0.070), (0.13, 0.004, 0.026), "brass_hi", 0.001)
 
 
 def turn(t, at, half=1, dur=0.42):
@@ -185,7 +202,7 @@ def turn(t, at, half=1, dur=0.42):
 def plan(F):
     """moments of this film, all from the voice"""
     w = lambda i, plus=0.0, end=False: F.when({"word": i, "plus": plus, "end": end})  # noqa: E731
-    F.m = dict(wave=w(18, 1.32), fast=w(26, -0.1), domains=w(30, 0.1), warm=w(33, -0.1), human=w(36, 0.0), reply=w(38, 0.35), brand=w(39, -0.02), free=w(45, -0.25), pay=w(48, -0.05), dead=[w(8, 0.25), w(14, 0.2)])
+    F.m = dict(wave=w(18, 1.32), fast=w(26, -0.1), domains=w(30, 0.1), warm=w(33, -0.1), human=w(36, 0.0), reply=w(38, 0.35), take=w(19, 0.40), stamp=w(23, 0.02), brand=w(39, -0.02), free=w(45, -0.25), pay=w(48, -0.05), dead=[w(8, 0.25), w(14, 0.2)])
 
 
 def act(A, t):
@@ -194,7 +211,18 @@ def act(A, t):
     A.move("plate", lambda q: T(0, FX + 0.034, PLATE[0]) @ R("x", -turn(q, m["pay"])))
     dm = lambda q: T(0, FX + 0.055, DRUM[0]) @ R("x", -turn(q, m["free"] - 0.1, 1, 0.5))  # noqa: E731
     A.move("drum", dm); key = S.boards["lock"].key
-    A.move("envelope", lambda q: dm(q) @ T(-0.225, -0.052, -0.014) @ R("x", -4))
+    if t < m["wave"]:          # nobody may read the backs of the signs from inside before they turn
+        A.put("cover", T(0, 0.022, 0))
+    # the letter under question: taken out and held to the lens, stamped; later it carries the other stamp
+    st = m["stamp"]; name = "envelope" if t < st else "envelope_no" if t < m["human"] else "envelope_yes"
+
+    def letter(q):
+        rest = dm(q) @ T(-0.225, -0.052, -0.014) @ R("x", -4)
+        if not m["take"] - 0.6 < q < m["fast"] - 0.02:
+            return rest
+        k = wc.ease_out(wc.ramp(q, m["take"] - 0.25, m["take"] + 0.30)); hit = math.exp(-12 * (q - st)) * math.sin(38 * (q - st)) if q > st else 0
+        return T(-0.225 + 0.155 * k, FX - 0.85 * k, 1.136 + 0.05 * k) @ R("z", -8 * k * (1 - 0.6 * wc.ramp(q, m["take"], m["fast"]))) @ R("x", -4 + 14 * k * (1 - k) * 2 - 6 * hit) @ R("y", 3 * k + 2.2 * hit)
+    A.move(name, letter)
     # needle: hunts in the red, drops, creeps up and rests at HUMAN; angle from the middle, minus is left
     def needle(q):
         a = float(wc.keys(q, [(0, -84), (m["fast"] - 0.5, -84), (m["fast"] + 0.25, 66), (m["fast"] + 1.7, 74), (m["warm"] - 0.35, 74), (m["warm"] + 0.1, -80), (m["warm"] + 1.25, -42), (m["human"] + 0.3, -2), (99, 0)]))
@@ -211,7 +239,7 @@ def act(A, t):
             v = 0.85 + 0.15 * math.sin(31 * t) * math.sin(7.3 * t)
         A.put("bulb", T(x, FX - 0.082, 2.048), glow=np.array((1.0, 0.55, 0.22)) * 14 * v)
         if v > 0.01:
-            A.lamp((x, FX - 0.082, 2.048), (1.0, 0.62, 0.30), 5.0 * v, radius=0.030, seen=0, reach=2.5)
+            A.lamp((x, FX - 0.082, 2.048), (1.0, 0.62, 0.30), 3.0 * v, radius=0.030, seen=0, reach=2.5)
     # letterboxes
     y = WALL
     for n, (x, z) in enumerate(S.data["cells"]):
@@ -234,11 +262,28 @@ def act(A, t):
             if op is None or q < op:
                 return 7 * math.exp(-9 * max(0, q - on)) * math.sin(40 * max(0, q - on)) if q > on else 0.0
             return 112 * wc.settle(q - op, 3.2, 6.5)
-        A.move("door", lambda q: T(x - (DW - 0.020) / 2, y - 0.012, z) @ R("z", -ang(q)), off=(r.random(), r.random(), r.random()))
+        A.move("own_door" if own >= 0 else "door", lambda q: T(x - (DW - 0.020) / 2, y - 0.012, z) @ R("z", -ang(q)), off=(r.random(), r.random(), r.random()))
         if own >= 0:
             A.move(f"name{own}", lambda q: T(x - (DW - 0.020) / 2, y - 0.012, z) @ R("z", -ang(q)) @ T((DW - 0.02) / 2, -0.014, -0.070)); t0 = m["domains"] + 0.30 * own
             if t0 - 0.35 < t:
                 A.move("letter", lambda q: T(x + 0.45 * (1 - wc.smooth((q - t0 + 0.35) / 0.5)), y + 0.12 - 1.3 * (1 - wc.smooth((q - t0 + 0.35) / 0.5)), z - 0.01 + 0.25 * (1 - wc.smooth((q - t0 + 0.35) / 0.5))) @ R("z", 40 * (1 - wc.smooth((q - t0 + 0.35) / 0.5))) @ R("x", 62))
         elif op is not None and t > op - 0.02:
             jump = 0.16 + 0.10 * r.random(); a0 = 14 * (r.random() - 0.5)
-            A.move("letter", lambda q: T(x, y + 0.14 - (jump + 0.14) * wc.settle(q - op - 0.05, 3.0, 8), z - 0.060) @ R("z", a0) @ R("x", 10), off=(r.random(), r.random(), 0))
+            A.move("letter", lambda q: T(x, y + 0.14 - (jump + 0.14) * wc.settle(q - op - 0.05, 3.0, 8), z - 0.050) @ R("z", a0) @ R("x", 26), off=(r.random(), r.random(), 0))
+
+
+def sounds(F):
+    """what this set adds to the sounds of the tiles"""
+    m = F.m; E = [(t, "pop", -20, x, 1) for t, x in zip(m["dead"], (-0.3, 0.3))] + [(m["wave"], "swell", -21, 0, 1), (m["reply"] + 0.1, "swell", -23, 0, 1.335)]
+    E += [(m["brand"], "sign", -17, 0, 1), (m["free"] - 0.1, "sign", -17, 0, 0.85), (m["pay"], "sign", -17, 0, 1.1), (m["take"] - 0.2, "paper", -24, -0.2, 0.8), (m["stamp"], "stamp", -13, 0, 1), (m["fast"] + 0.2, "stop", -22, 0.2, 0.7)]
+    E += [(m["fast"] + 0.3 + 0.067 * k, "tick", -31, 0.15, 1.0 + 0.1 * (k % 2)) for k in range(16)] + [(m["warm"] + 0.1 + 0.16 * k, "tick", -31, 0.1, 0.8) for k in range(8)] + [(m["human"] + 0.3, "yes", -27, 0.1, 0.75)]
+    rel = np.random.default_rng(2)
+    for x, z in F.S.data["cells"][::5]:
+        E.append((m["wave"] + 0.06 + 0.27 * math.hypot(x, z - 1.5), "relay", -31, max(-0.7, min(0.7, x / 2.4)), rel.uniform(0.8, 1.2)))
+    for x, z in F.S.data["cells"][::6]:
+        t = m["reply"] + 0.05 + 0.20 * abs(math.hypot(x, z - 1.5) - 0.7); p = max(-0.7, min(0.7, x / 2.4)); E += [(t, "latch", -30, p, rel.uniform(0.8, 1.2)), (t + 0.05, "paper", -31, p, rel.uniform(0.9, 1.1))]
+    for k in range(3):
+        t = m["domains"] + 0.30 * k; E += [(t - 0.2, "paper", -25, -0.1, 1), (t + 0.42, "latch", -20, 0, 0.8), (t + 0.44, "yes", -29, 0, 0.75 * 2 ** (k * 2 / 12))]
+    for k in range(4):
+        t = m["human"] + 0.30 + 0.36 * k; E += [(t, "latch", -23, 0.3, 1), (t + 0.06, "paper", -25, 0.3, 1)]
+    return E
