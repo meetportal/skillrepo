@@ -155,7 +155,7 @@ def irr(sh, x, y, z, c):
 
 
 @njit(parallel=True, fastmath=True, cache=True)
-def trace(W, H, cam, Q, QT, QP, buf, meta, tcnt, tlst, TS, tw, scnt, slst, lcnt, llst, ncnt, nlst, LP, LA, LB, LR, LN, LC, nl, G, env, envb, sh, gobo, P, seq, lo, hi, thr, seed, alb_o, irr_o, rest_o, spp_o):
+def trace(W, H, cam, Q, QT, QP, buf, meta, tcnt, tlst, TS, tw, scnt, slst, lcnt, llst, ncnt, nlst, LP, LA, LB, LR, LN, LC, nl, G, env, envb, sh, gobo, P, seq, lo, hi, thr, seed, alb_o, irr_o, rest_o, spp_o, coc_o):
     """cam[k]: eye3 right3 up3 fwd3 (right and up already scaled so that pixel offsets give directions) ; P: float parameters"""
     K = cam.shape[0]; ap, zf, rot = P[0], P[1], P[2]; Lx, Ly, Lz = P[3], P[4], P[5]; lam = P[12:15]; pixang = P[20]
     th = (H + TS - 1) // TS
@@ -165,7 +165,7 @@ def trace(W, H, cam, Q, QT, QP, buf, meta, tcnt, tlst, TS, tw, scnt, slst, lcnt,
             a0 = tcnt[ty * tw + tx]; a1 = tcnt[ty * tw + tx + 1]
             for y in range(ty * TS, min(H, ty * TS + TS)):
                 for x in range(tx * TS, min(W, tx * TS + TS)):
-                    sA0 = 0.; sA1 = 0.; sA2 = 0.; sI0 = 0.; sI1 = 0.; sI2 = 0.; sR0 = 0.; sR1 = 0.; sR2 = 0.; m = 0.; m2 = 0.; n = 0
+                    sA0 = 0.; sA1 = 0.; sA2 = 0.; sI0 = 0.; sI1 = 0.; sI2 = 0.; sR0 = 0.; sR1 = 0.; sR2 = 0.; m = 0.; m2 = 0.; n = 0; sc = 0.
                     hsh = (x * 73856093) ^ (y * 19349663) ^ (seed * 83492791)
                     while n < hi:
                         if n == lo:
@@ -204,6 +204,7 @@ def trace(W, H, cam, Q, QT, QP, buf, meta, tcnt, tlst, TS, tw, scnt, slst, lcnt,
                             if c8[4] <= .02 + .96 * ((rr + j * .381) % 1.): continue
                             best = t; kind = 2; hq = q; hs = s; hr = r
                             for c in range(8): k8[c] = c8[c]
+                        zz = best * (dx * C[9] + dy * C[10] + dz * C[11]) if kind else 1e5; sc += ap / pixang * abs(1 / zz - 1 / zf)
                         if kind == 0:
                             envlook(env, dx, dy, dz, rot, e3)
                             r0_ = e3[0]; r1_ = e3[1]; r2_ = e3[2]
@@ -241,6 +242,7 @@ def trace(W, H, cam, Q, QT, QP, buf, meta, tcnt, tlst, TS, tw, scnt, slst, lcnt,
                             q = hq; sq = q; off = 0. if QT[q, 3] == 0 else 17.3
                             nx = Q[k, q, 9]; ny = Q[k, q, 10]; nz = Q[k, q, 11]; back = nx * dx + ny * dy + nz * dz > 0
                             if back: nx = -nx; ny = -ny; nz = -nz
+                            if QT[q, 2] & 2: back = False
                             ku = (QP[k, q, 7] + hs * QP[k, q, 9] + off) / 40.; kv = (QP[k, q, 8] + hr * QP[k, q, 10] + off) / 40.
                             samp(buf, meta, 0, ku, kv, math.log2(max(1e-6, best * pixang * meta[0, 0] / 40.)) - .3, True, c8)
                             al[0] = c8[0]; al[1] = c8[1]; al[2] = c8[2]; thin = .22
@@ -253,7 +255,7 @@ def trace(W, H, cam, Q, QT, QP, buf, meta, tcnt, tlst, TS, tw, scnt, slst, lcnt,
                                     gl = a * k8[7] * .5; cover = a; thin *= 1 - .7 * a
                                     if pr < 1: wet = max(0., 1 - (pr - k8[6]) * 6) * a
                                 g = k8[5] * QP[k, q, 2]
-                                em[0] = 1.0 * g; em[1] = .60 * g; em[2] = .22 * g
+                                em[0] = 1.0 * g; em[1] = .66 * g; em[2] = .27 * g
                                 if QT[q, 1] >= 0 and QP[k, q, 1] > 0:
                                     samp(buf, meta, QT[q, 1], hs, 1 - hr, math.log2(max(1e-6, best * pixang * QP[k, q, 11])) - .3, False, o8)
                                     a = o8[3]; pr = QP[k, q, 1]
@@ -332,7 +334,7 @@ def trace(W, H, cam, Q, QT, QP, buf, meta, tcnt, tlst, TS, tw, scnt, slst, lcnt,
                         q_ = min(al[1] * (.35 + .65 * ir[1]) + spy, 1.5); m += q_; m2 += q_ * q_; n += 1
                     f = 1. / n
                     alb_o[y, x, 0] = sA0 * f; alb_o[y, x, 1] = sA1 * f; alb_o[y, x, 2] = sA2 * f; irr_o[y, x, 0] = sI0 * f; irr_o[y, x, 1] = sI1 * f; irr_o[y, x, 2] = sI2 * f
-                    rest_o[y, x, 0] = sR0 * f; rest_o[y, x, 1] = sR1 * f; rest_o[y, x, 2] = sR2 * f; spp_o[y, x] = n
+                    rest_o[y, x, 0] = sR0 * f; rest_o[y, x, 1] = sR1 * f; rest_o[y, x, 2] = sR2 * f; spp_o[y, x] = n; coc_o[y, x] = sc * f
 
 
 # ---------- the room
@@ -371,13 +373,13 @@ class Engine:
     def __init__(s, tex, room, gobo, W=1080, H=1920):
         s.buf, s.meta = tex.done(); s.ids = tex.ids; s.room = room; s.gobo = gobo.astype(F); s.W, s.H = W, H
 
-    def render(s, scene, t, shutter=.5 / 30, K=6, lo=6, hi=40, thr=.0025, seed=0, scale=1.):
-        W, H = int(s.W * scale), int(s.H * scale); st = [scene(t + shutter * (k / max(1, K - 1) - .5)) for k in range(K)]; S0 = st[K // 2]
+    def render(s, scene, t, shutter=.5 / 30, K=12, lo=6, hi=30, thr=.004, seed=0, scale=1.):
+        W, H = int(s.W * scale), int(s.H * scale); st = [scene(t + shutter * (k / max(1, K - 1) - .5)) for k in range(K)]; S0 = st[K // 2]; st = [S if S.get('shot') == S0.get('shot') and len(S['items']) == len(S0['items']) else S0 for S in st]   # the shutter never looks across a cut
         cam = np.zeros((K, 18)); 
         for k, S in enumerate(st): cam[k], p, dist = look(*S['cam'], W=W, H=H)
         dist = S0.get('focus') or dist
         items = S0['items']; n = len(items); Q = np.zeros((K, max(1, n), 12)); QP = np.zeros((K, max(1, n), 12)); QT = np.zeros((max(1, n), 4), np.int64); M = s.meta
-        for i, it in enumerate(items): QT[i] = (s.ids[it['tex']], s.ids[it['over']] if it.get('over') else -1, 1 if it.get('decal') else 0, it.get('sheet', 0))
+        for i, it in enumerate(items): QT[i] = (s.ids[it['tex']], s.ids[it['over']] if it.get('over') else -1, (1 if it.get('decal') else 0) + (2 if it.get('both') else 0), it.get('sheet', 0))
         for k, S in enumerate(st):
             assert len(S['items']) == n, 'the number of items may not change inside one frame'
             for i, it in enumerate(S['items']):
@@ -407,7 +409,7 @@ class Engine:
         TS = 24; tw, th = (W + TS - 1) // TS, (H + TS - 1) // TS; gn = max(tw, th); box = np.zeros((len(ok), 4), np.int32); box[:] = (0, -1, 0, -1); ap = S0.get('ap', .3)
         for i in range(n):
             lo_, hi_ = np.array([1e9, 1e9]), np.array([-1e9, -1e9])
-            for k in (0, K // 2, K - 1):
+            for k in range(0, K, max(1, (K - 1) // 3)):
                 C = cam[k]; d = c[k, i] - C[:3]; zz = d @ C[9:12]; X = d @ C[12:15]; Y = d @ C[15:18]; near = .6; pts = []
                 for a in range(4):
                     b = (a + 1) % 4
@@ -426,10 +428,20 @@ class Engine:
         if S0.get('lamp'): P[15:18] = S0['lamp']['col']; P[18] = lr; P[19] = S0['lamp'].get('cone', .35)
         P[20] = p; P[21] = S0.get('bounce', .8); P[24:27] = e1; P[27:30] = e2; gb = S0.get('gobo', (120., 0., 0.)); P[30], P[31], P[32] = gb; am = np.array(S0.get('ambient', (1, 1, 1)), float); P[33:36] = am; P[36] = S0.get('table', 78.)
         a0, b0 = S0.get('sheet', ((-60, 60), (-30, 60))); fr = S0.get('fresh', (1, 0)); G = np.array([*a0, *b0, *fr], float)
-        bg = np.array(S0.get('backdrop', am), F); alb = np.zeros((H, W, 3), F); ir = np.zeros_like(alb); rest = np.zeros_like(alb); spp = np.zeros((H, W), np.int32)
-        trace(W, H, cam, Q, QT, QP, s.buf, s.meta, cnt, lst, TS, tw, sc, sl, lc, ll, nc, nll, LP, LA, LB, LR, LN, LC, nl, G, s.room.full * bg, s.room.small * bg, s.room.sh, s.gobo, P, SEQ, lo, hi, thr, seed, alb, ir, rest, spp)
+        bg = np.array(S0.get('backdrop', am), F); alb = np.zeros((H, W, 3), F); ir = np.zeros_like(alb); rest = np.zeros_like(alb); spp = np.zeros((H, W), np.int32); coc = np.zeros((H, W), F)
+        trace(W, H, cam, Q, QT, QP, s.buf, s.meta, cnt, lst, TS, tw, sc, sl, lc, ll, nc, nll, LP, LA, LB, LR, LN, LC, nl, G, s.room.full * bg, s.room.small * bg, s.room.sh, s.gobo, P, SEQ, lo, hi, thr, seed, alb, ir, rest, spp, coc)
         ir = calm(ir, alb, spp); s.spp = float(spp.mean())
-        return alb * ir + rest, S0
+        return soften(alb * ir + rest, coc), S0
+
+
+def soften(img, coc):
+    """what the lens blurs anyway loses its sampling grain: a small extra blur that grows with the blur disc and never reaches sharp things"""
+    c = cv2.GaussianBlur(coc, (0, 0), 1.); out = img.copy(); lg = np.log1p(img)
+    for lo, hi, s in ((1.6, 4, 1.0), (4, 9, 1.8), (9, 20, 3.2), (20, 1e9, 5.)):
+        w = np.clip((c - lo * .55) / (lo * .45), 0, 1); k = np.clip((c - lo * .8) / (lo * .5), 0, 1)[..., None]
+        if k.max() <= 0: break
+        a = cv2.GaussianBlur(lg * w[..., None], (0, 0), s); b = cv2.GaussianBlur(w, (0, 0), s)[..., None]; out = out * (1 - k) + np.expm1(a / np.maximum(b, 1e-3)) * k
+    return out
 
 
 def calm(ir, alb, spp):

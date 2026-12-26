@@ -1,0 +1,507 @@
+{
+ "engine": "popup",
+ "duration": 28.7,
+ "vo_at": 0.1,
+ "surface": {
+  "kind": "paper"
+ },
+ "room": {
+  "kind": "day-office"
+ },
+ "pen_db": 3,
+ "clear_db": 7,
+ "sound": [
+  {
+   "at": 0.0,
+   "kind": "flaps",
+   "secs": 1.0,
+   "count": 26,
+   "db": 1
+  },
+  {
+   "at": 0.02,
+   "kind": "motor",
+   "secs": 1.2,
+   "db": -4
+  },
+  {
+   "at": 0.05,
+   "kind": "cap"
+  },
+  {
+   "at": 1.98,
+   "kind": "whoosh",
+   "secs": 0.5
+  },
+  {
+   "at": {
+    "word": 7,
+    "plus": -0.1
+   },
+   "kind": "slam",
+   "db": -3
+  },
+  {
+   "at": {
+    "word": 8,
+    "plus": 0.05
+   },
+   "kind": "flap"
+  },
+  {
+   "at": 4.72,
+   "kind": "motor",
+   "secs": 1.2,
+   "db": 4,
+   "pan": [
+    -0.8,
+    0.2
+   ]
+  },
+  {
+   "at": {
+    "word": 13,
+    "plus": -0.12
+   },
+   "kind": "squeak",
+   "secs": 0.12,
+   "pitch": 0.7,
+   "db": -3
+  },
+  {
+   "at": {
+    "word": 16,
+    "plus": 0.0
+   },
+   "kind": "motor",
+   "secs": 1.0,
+   "db": 4,
+   "pan": [
+    0,
+    0.9
+   ]
+  },
+  {
+   "at": 5.95,
+   "kind": "motor",
+   "secs": 1.0,
+   "db": 2,
+   "pan": [
+    -0.4,
+    -0.8
+   ]
+  },
+  {
+   "at": {
+    "word": 16,
+    "plus": 0.62
+   },
+   "kind": "horn",
+   "note": 2
+  },
+  {
+   "at": {
+    "word": 17,
+    "plus": -0.1
+   },
+   "kind": "slam",
+   "db": -5
+  },
+  {
+   "at": 7.05,
+   "kind": "motor",
+   "secs": 2.3,
+   "db": 2
+  },
+  {
+   "at": 7.75,
+   "kind": "horn",
+   "note": -3
+  },
+  {
+   "at": 8.45,
+   "kind": "horns",
+   "secs": 0.7,
+   "count": 5,
+   "db": -1
+  },
+  {
+   "at": 9.2,
+   "kind": "whoosh",
+   "secs": 0.4,
+   "db": 1
+  },
+  {
+   "at": {
+    "word": 23,
+    "plus": -0.13
+   },
+   "kind": "slam",
+   "db": 1,
+   "pan": -0.3
+  },
+  {
+   "at": {
+    "word": 23,
+    "plus": -0.05
+   },
+   "kind": "slam",
+   "db": 1
+  },
+  {
+   "at": {
+    "word": 23,
+    "plus": 0.0
+   },
+   "kind": "slam",
+   "db": 3,
+   "pan": 0.3
+  },
+  {
+   "at": {
+    "word": 23,
+    "plus": 0.3
+   },
+   "kind": "horns",
+   "secs": 0.75,
+   "count": 9,
+   "db": 4
+  },
+  {
+   "at": {
+    "word": 24,
+    "plus": -0.12
+   },
+   "kind": "thump",
+   "db": -1
+  },
+  {
+   "at": {
+    "word": 25,
+    "plus": -0.05
+   },
+   "kind": "powerdown",
+   "secs": 1.2,
+   "db": -5
+  },
+  {
+   "at": {
+    "word": 30,
+    "plus": 0.36
+   },
+   "kind": "slam",
+   "db": 4
+  },
+  {
+   "at": {
+    "word": 30,
+    "plus": 0.12
+   },
+   "kind": "flaps",
+   "secs": 0.95,
+   "count": 34,
+   "way": "down",
+   "db": 5
+  },
+  {
+   "at": 13.55,
+   "kind": "wind",
+   "secs": 1.0,
+   "db": 2
+  },
+  {
+   "at": 13.55,
+   "kind": "rollout",
+   "secs": 1.95,
+   "db": 4,
+   "pan": [
+    -0.8,
+    0.9
+   ]
+  },
+  {
+   "at": 14.15,
+   "kind": "lift",
+   "secs": 1.6,
+   "db": -3
+  },
+  {
+   "at": {
+    "word": 36,
+    "plus": -0.08
+   },
+   "kind": "slam",
+   "db": -5,
+   "pan": -0.4
+  },
+  {
+   "at": {
+    "word": 37,
+    "plus": 0.05
+   },
+   "kind": "slam",
+   "db": -5
+  },
+  {
+   "at": {
+    "word": 40,
+    "plus": -0.12
+   },
+   "kind": "slam",
+   "db": -4,
+   "pan": 0.4
+  },
+  {
+   "at": 15.0,
+   "kind": "flaps",
+   "secs": 1.1,
+   "count": 14,
+   "db": -3
+  },
+  {
+   "at": {
+    "word": 42,
+    "plus": -0.1
+   },
+   "kind": "relay"
+  },
+  {
+   "at": {
+    "word": 42,
+    "plus": -0.1
+   },
+   "kind": "ding",
+   "note": -5
+  },
+  {
+   "at": 17.75,
+   "kind": "whoosh",
+   "secs": 0.4,
+   "db": -3
+  },
+  {
+   "at": {
+    "word": 44,
+    "plus": 0.0
+   },
+   "kind": "relay"
+  },
+  {
+   "at": {
+    "word": 44,
+    "plus": 0.0
+   },
+   "kind": "ding",
+   "note": -1
+  },
+  {
+   "at": 18.5,
+   "kind": "whoosh",
+   "secs": 0.45,
+   "db": -3
+  },
+  {
+   "at": {
+    "word": 46,
+    "plus": -0.1
+   },
+   "kind": "relay"
+  },
+  {
+   "at": {
+    "word": 46,
+    "plus": -0.1
+   },
+   "kind": "ding",
+   "note": 2
+  },
+  {
+   "at": {
+    "word": 47,
+    "plus": -0.1
+   },
+   "kind": "slam",
+   "db": -6
+  },
+  {
+   "at": 19.4,
+   "kind": "motor",
+   "secs": 1.0,
+   "db": 0,
+   "pan": [
+    -0.4,
+    0.6
+   ]
+  },
+  {
+   "at": 20.1,
+   "kind": "motor",
+   "secs": 0.9,
+   "db": 0,
+   "pan": [
+    0,
+    0.7
+   ]
+  },
+  {
+   "at": 20.55,
+   "kind": "horn",
+   "note": 5,
+   "secs": 0.1
+  },
+  {
+   "at": 20.75,
+   "kind": "motor",
+   "secs": 0.7,
+   "db": 4
+  },
+  {
+   "at": {
+    "word": 50,
+    "plus": -0.06
+   },
+   "kind": "slam",
+   "db": -3
+  },
+  {
+   "at": {
+    "word": 50,
+    "plus": 0.05
+   },
+   "kind": "ding",
+   "note": 7,
+   "db": 3
+  },
+  {
+   "at": {
+    "word": 50,
+    "plus": 0.12
+   },
+   "kind": "ding",
+   "note": 12,
+   "db": 2
+  },
+  {
+   "at": {
+    "word": 50,
+    "plus": 0.1
+   },
+   "kind": "pops",
+   "secs": 0.7,
+   "count": 14,
+   "db": 2
+  },
+  {
+   "at": {
+    "word": 52,
+    "plus": 0.1
+   },
+   "kind": "flaps",
+   "secs": 0.7,
+   "count": 12,
+   "db": -3
+  },
+  {
+   "at": 22.5,
+   "kind": "powerdown",
+   "secs": 0.8,
+   "db": -12
+  },
+  {
+   "at": 22.75,
+   "kind": "relays",
+   "secs": 0.6,
+   "count": 9,
+   "way": "up",
+   "db": -3
+  },
+  {
+   "at": {
+    "word": 55,
+    "plus": -0.14
+   },
+   "kind": "flaps",
+   "secs": 0.42,
+   "count": 9,
+   "way": "up",
+   "db": 3
+  },
+  {
+   "at": {
+    "word": 56,
+    "plus": -0.02
+   },
+   "kind": "lift",
+   "secs": 1.2,
+   "db": -1
+  },
+  {
+   "at": {
+    "word": 58,
+    "plus": -0.12
+   },
+   "kind": "slam",
+   "db": -3
+  },
+  {
+   "at": {
+    "word": 60,
+    "plus": -0.1
+   },
+   "kind": "slam",
+   "db": -3
+  },
+  {
+   "at": {
+    "word": 61,
+    "plus": 0.3
+   },
+   "kind": "slam",
+   "db": -4
+  },
+  {
+   "at": {
+    "word": 61,
+    "plus": 0.42
+   },
+   "kind": "ding",
+   "note": 4
+  },
+  {
+   "at": {
+    "word": 62,
+    "plus": -0.08
+   },
+   "kind": "slam",
+   "db": -2
+  },
+  {
+   "at": 27.2,
+   "kind": "motor",
+   "secs": 1.4,
+   "db": 0,
+   "pan": [
+    -0.8,
+    0.7
+   ]
+  },
+  {
+   "at": {
+    "word": 66,
+    "plus": 0.42
+   },
+   "kind": "ding",
+   "note": 9,
+   "db": 2
+  }
+ ],
+ "hush": [
+  {
+   "at": {
+    "word": 24,
+    "plus": -0.12
+   },
+   "secs": 0.14
+  }
+ ]
+}

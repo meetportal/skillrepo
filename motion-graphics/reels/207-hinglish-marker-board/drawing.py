@@ -50,15 +50,26 @@ def post_office(shut=False):
 
 
 def spam_paint():
-    """what the filter writes across the post office: thick, wet, dripping"""
-    s = Sheet(15, 16.4, 92, seed=12); s.wob = 1.5; C = '#0d0b0a'
-    def st(p, dt): p = s.hand(p, wob=.05); s.line(p, 1.5, CREAM, dt=dt, taper=.1, raw=True); s.now -= dt; s.line(p, 1.1, C, dt=dt, taper=.12, raw=True)
-    y, h = 2.6, 6.4; top, mid = y + h, y + h / 2
-    st(np.vstack([s.oval(-5.75, y + h * .74, 1.05, h * .235, 25, 262, 16), s.oval(-5.75, y + h * .26, 1.05, h * .25, 88, -155, 16)]), 1.2)
-    st([(-3.3, y - .1), (-3.3, top)], .6); st([(-3.3, top), (-1.5, top - .2), (-1.1, mid + 1.4), (-1.6, mid + .1), (-3.2, mid - .2)], .7)
-    st([(-.6, y - .1), (.75, top + .1), (2.0, y - .1)], 1.); st([(-.1, y + 1.9), (1.5, y + 1.9)], .4)
-    st([(3.2, y - .1), (3.3, top), (4.95, mid - .3), (6.6, top + .1), (6.8, y - .1)], 1.4)
-    for x, L in ((-5.8, 2.0), (-3.3, 1.3), (-.6, 1.8), (2.0, 1.1), (3.2, 2.2), (6.8, 1.6), (4.95, 1.0)): s.line([(x, y + .4), (x + .03, y - L)], .2, C, dt=.35, taper=0, wob=.01); s.fill(s.oval(x + .03, y - L, .17, .24), C, pen=.2)
+    """what the filter writes across the post office: thick, wet, dripping, with a light edge so that it reads on red"""
+    s = Sheet(15, 16.4, 92, seed=12); s.wob = 1.5; C = '#0d0b0a'; y, h = 1.45, 5.3; top, mid = y + h, y + h / 2
+    P = [(np.vstack([s.oval(-5.75, y + h * .74, 1.05, h * .235, 25, 262, 16), s.oval(-5.75, y + h * .26, 1.05, h * .25, 88, -155, 16)]), 1.2), ([(-3.2, y - .1), (-3.2, top)], .6), (np.vstack([[(-3.2, top)], s.oval(-2.3, y + h * .72, 1.0, h * .27, 80, -80, 14), [(-3.2, mid - .3)]]), .7),
+         ([(-.55, y - .1), (.75, top + .1), (2.05, y - .1)], 1.), ([(-.1, y + 1.7), (1.6, y + 1.7)], .4), ([(3.3, y - .1), (3.4, top), (5.05, mid - .3), (6.7, top + .1), (6.85, y - .1)], 1.4)]
+    P = [(s.hand(p, wob=.05), dt) for p, dt in P]
+    for w, c in ((1.42, CREAM), (1.02, C)):
+        s.now = 0.; s.track = []
+        for p, dt in P: s.line(p, w, c, dt=dt, taper=.1, raw=True)
+        for x, L in ((-5.9, .9), (-3.2, 1.2), (-.55, .8), (2.05, 1.1), (3.3, 1.2), (6.85, .9)): s.line([(x, y + .4), (x + .03, y - L)], w - .82, c, dt=.3, taper=0, wob=.01)
+    return s
+
+
+def rangoli(r=4.2, ppc=70):
+    """a floor drawing in front of the houses"""
+    s = Sheet(2 * r + 1, 2 * r + 1, ppc, seed=31); c = r + .5; a = lambda n, o=0: np.linspace(0, 2 * np.pi, n, endpoint=False) + o
+    for R, n, L, col, o in ((r * .62, 12, r * .40, PINK, 0), (r * .60, 12, r * .30, YEL, np.pi / 12), (r * .34, 8, r * .30, TEAL, 0), (r * .2, 8, r * .18, WHITE, np.pi / 8)):
+        for q in a(n, o): u = np.array([math.cos(q), math.sin(q)]); v = np.array([-u[1], u[0]]); t = np.linspace(0, 1, 12)[:, None]; w = np.sin(np.pi * t) * L * .30; m = np.array([0, c]) + u * (R - L * .1) + u * L * t; p = np.vstack([m + v * w, (m - v * w)[::-1]]); s.fill(p, col, ang=math.degrees(q), pen=.2); s.line(p, .06, closed=True)
+    s.fill(s.oval(0, c, r * .14), RED, pen=.2)
+    for R in (r * .14, r * .62, r * 1.0): s.line(s.oval(0, c, R, n=70), .08, WHITE if R > r * .5 else INK, closed=True)
+    for q in a(24): s.fill(s.oval(r * 1.07 * math.cos(q), c + r * 1.07 * math.sin(q), .13), RED if int(q * 24 / 6.283 + .5) % 2 else WHITE, pen=.1)
     return s
 
 
@@ -159,7 +170,7 @@ def small_office(col, trim, mark, seed):
     g = s.arch(-.95, .38, 1.9, 2.75); f(g, '#241a14'); s.light(g, .8); s.line(g, .09)
     for x in (-2.5, 1.45): window(s, x, 1.15, 1.05, 1.7, arch=True)
     for x in (-2.0, 2.0): s.line([(x, 5.45), (x, 6.35)], .12)       # board on the roof: its own domain
-    f(s.rect(-3.2, 6.1, 6.4, 2.35), trim, ang=2, pen=.5); s.box(-3.2, 6.1, 6.4, 2.35, None, .1); s.words('DOMAIN', 'big', 1.55, 0, 6.48, WHITE, fit=5.7, jig=1., light=.55)
+    f(s.rect(-3.2, 6.1, 6.4, 2.35), trim, ang=2, pen=.5); s.box(-3.2, 6.1, 6.4, 2.35, None, .1); s.words('DOMAIN', 'big', 1.55, 0, 6.48, WHITE, fit=5.7, jig=1., light=.4)
     s.line([(0, 8.45), (0, 9.5)], .06)
     a = np.linspace(0, 2 * np.pi, 40)
     if mark == 0: f(s.oval(0, 9.2, .36), YEL, pen=.15); s.line(s.oval(0, 9.2, .36), .06, closed=True)
@@ -179,12 +190,12 @@ def water_tower():
     b = np.vstack([[(-2.1, 7.1), (-1.5, 6.5), (1.5, 6.5), (2.1, 7.1), (2.1, 8.9)], s.oval(0, 8.9, 2.1, 1.2, 0, 180, 20)]); s.fill(b, SKY); s.hatch(s.rect(1.2, 6.9, .9, 2.2), 52, .16, .035); s.line(b, .1, closed=True); s.line([(-2.1, 7.6), (2.1, 7.6)], .06, sil=False); s.words('PAANI', 'big', .75, -.1, 8.0, BLUE, jig=1.); return s
 
 
-def word(text, h, col, ppc=60, edge=.16, fit=None, seed=3, back=None, light=0., font='big', edgecol=INK, legs=0., post='#6b4427'):
+def word(text, h, col, ppc=60, edge=.16, fit=None, seed=3, back=None, light=0., font='big', edgecol=INK, legs=0., post='#6b4427', track=0.):
     """standing letters cut out of the paper, on two posts if legs > 0"""
     f = ImageFont.truetype(str(FONT[font]), 400); bb = f.getbbox('H'); w = f.getlength(text) / (bb[3] - bb[1]) * h; w = min(w, fit) if fit else w
     s = Sheet(w + .5, legs + h * 1.22 + .3, ppc, seed=seed)
     for x in ((-w * .33, w * .33) if len(text) > 1 else (0,)) if legs else (): s.fill(s.rect(x - .24, 0, .48, legs + .8), post, pen=.2); s.box(x - .24, 0, .48, legs + .8, None, .07)
-    s.words(text, font, h, 0, legs + .28, col, sil=True, streaks=True, edge=edge, edgecol=edgecol, fit=fit, jig=1.2, light=light)
+    s.words(text, font, h, 0, legs + .28, col, sil=True, streaks=True, edge=edge, edgecol=edgecol, fit=fit, track=track, jig=1.2, light=light)
     return s
 
 
