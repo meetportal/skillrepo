@@ -210,6 +210,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `161-hinglish-paper-desk` | sam ka desk: a stop-motion papercraft desk where one send from the main domain storms the desk with envelopes, bounce and spam stamps and a client call, then a new plan sets up three small paper laptops that warm up into a pile of replies | Raju |
 | `162-english-shadow-puppets` | the tale of the cold email: a backlit puppet theatre with velvet curtains where an envelope hero and five hundred brothers march from the castle gate of the main domain until the inbox gatekeeper slams it on the invoices too, then in act two cottages on separate domains send a few messengers a day and a reply comes back | Brian |
 | `163-hinglish-terminal` | raat ke do baje: a developer's night desk where one send from the main domain floods the terminal with bounce, spam and rate limit errors and blocks the invoice, then a new plan adds separate domains, DNS records, warm-up and limits, and the morning brings a single reply | Yashraj |
+| `164-hinglish-clay-stopmotion` | Pip ki kahani: in a claymation town, Pip the envelope and five hundred brothers leave from the main domain and end up in the spam bin with the invoice, then small cottages on separate domains send a few friends a day and Pip comes back with a reply | Guddu |
 
 ## Reels
 
