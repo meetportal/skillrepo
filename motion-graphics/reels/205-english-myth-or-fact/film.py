@@ -456,7 +456,7 @@ def shot_of(f):
 
 def render(frames, w, h, passes, folder, shadow):
     """frames: list of film frames. One world at a time; a finished picture is never made twice."""
-    os.makedirs(folder, exist_ok=True); todo = [f for f in frames if not os.path.exists(f"{folder}/{f:04d}.png")]
+    os.makedirs(folder, exist_ok=True); part, of = (int(x) for x in os.environ.get("PART", "0/1").split("/")); todo = [f for f in frames if not os.path.exists(f"{folder}/{f:04d}.png")]; todo = todo[part::of]
     for k, (name, a, fn) in enumerate(SHOTS):
         fs = [f for f in todo if shot_of(f) == k]
         if not fs: continue

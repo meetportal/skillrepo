@@ -83,9 +83,8 @@ class Stage:
             if n.mesh: by[n.mesh].append(n)
         draws = []
         for m in names:
-            if not by[m] or m in s.dyn: continue
-            d = dict(s.meshes[m]); d["objs"] = list(range(k, k + len(by[m]))); d["shadow"] = by[m][0].name != "floor"; s.order += by[m]; k += len(by[m]); draws.append(d)
-        for m in s.dyn: s.dyn[m]["obj"] = k; s.order += by[m]; k += 1
+            if not by[m]: continue
+            d = dict(s.meshes[m]); d["objs"] = list(range(k, k + len(by[m]))); d["shadow"] = by[m][0].name != "floor"; d["name"] = m; d["type"] = int((MATS.get(by[m][0].mat) or MATS["steel"])[5]); s.order += by[m]; k += len(by[m]); draws.append(d)
         T, N = [], []
         for t in SCANS:
             def im(x, f=1):
@@ -116,10 +115,17 @@ class Stage:
 class Camera(gl.Renderer):
     """The skill's renderer plus meshes whose points change every frame (soft wax)."""
     def __init__(s, stage, w=1080, h=1920, shadow=1536):
-        super().__init__(stage.pack(), w, h, shadow); s.stage = stage; c = s.c; s.live = {}
-        for name, d in stage.dyn.items():
-            a = stage.meshes[name]; vb = c.buffer(np.hstack([a["pos"], a["nrm"], a["uv"]]).astype("f4").tobytes(), dynamic=True); ib = c.buffer(a["idx"].astype("i4").tobytes()); ob = c.buffer(np.array([d["obj"]], "f4").tobytes())
-            s.vaos.append((c.vertex_array(s.p, [(vb, "3f 3f 2f", "in_pos", "in_nrm", "in_uv"), (ob, "1f/i", "in_obj")], ib), c.vertex_array(s.pd, [(vb, "3f 20x", "in_pos"), (ob, "1f/i", "in_obj")], ib), 1, True)); s.live[name] = vb
+        s.stage, s.live = stage, {}; super().__init__(stage.pack(), w, h, shadow)
+
+    def _shapes(s, O):
+        super()._shapes(O); c = s.c
+        for m, v in zip(s.pack["draws"], s.vaos):
+            if m["name"] not in s.stage.dyn: continue
+            vb = c.buffer(np.hstack([m["pos"], m["nrm"], m["uv"]]).astype("f4").tobytes(), dynamic=True); ib = c.buffer(m["idx"].astype("i4").tobytes()); s.live[m["name"]] = vb; v["r"] *= 2.2
+            for key, mode, ob in ((0, 0, "ob"), (1, 1, "ob"), (2, 2, "ob"), ("pre", -1, "ob"), ("sh", -1, "os")):
+                p = s.progs[m["type"], mode]; f, n = [], []
+                for a, k in (("in_pos", 3), ("in_nrm", 3), ("in_uv", 2)): f.append(f"{k}f" if a in p else f"{k * 4}x"); n += [a] if a in p else []
+                v[key] = c.vertex_array(p, [(vb, " ".join(f), *n), (v[ob], "1f/i", "in_obj")], ib)
 
     def shot(s, t, pose, camera, lights, room, haze=.0, passes=24, shutter=.5 / 30, focus=(0, 0, 2), room_size=7., probe=(0, -1.6, 2.2)):
         """pose(t) moves the nodes; camera(t) -> dict(at,to,fov (vertical),focus,aperture)."""
