@@ -1,0 +1,56 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 117,
+  "what": "A true split screen of two matching founder desks seen over the founders' shoulders, each tall laptop screen filling almost half the frame height, sharing one horizon line and a centre divider with a flip card reading MONDAY. Left: harsh blue-white office light, laptop compose screen from willowrig.co to 500 contacts. Right: warm golden window light through blinds, the same laptop and screen from trywillowrig.com to 20 contacts."
+ },
+ {
+  "id": "left-blast",
+  "from": 118,
+  "to": 249,
+  "what": "Both cameras push in, mirrored. The left founder clicks Send and the giant counter races to 500 from willowrig.co with a red progress bar; the right side dims."
+ },
+ {
+  "id": "right-slow",
+  "from": 250,
+  "to": 403,
+  "what": "Focus swaps right: Send to 20 from trywillowrig.com, a Warmed up badge with a flame, warm-up bars rising over weeks, and a calm ring counting a small number sent."
+ },
+ {
+  "id": "tuesday",
+  "from": 404,
+  "to": 625,
+  "what": "The day card flips to TUESDAY and both desks jump a day: the left coffee is gone and sticky notes appear under colder light. Left screen: Sent 500, Replies 0 with a red box and a rising sends line against a flat replies line. Right screen: an empty inbox reading No replies yet, then Priya Nair's reply Happy to chat! lands."
+ },
+ {
+  "id": "wednesday",
+  "from": 626,
+  "to": 823,
+  "what": "WEDNESDAY: a paper cup, crumpled paper and a stamped printout on the left. Left screen: invoice rows to Daniel, Priya and Maya, then a red BOUNCED banner slams across. Right: Daniel Okafor and Maya Chen replies stack gently on top of Priya's, the count reads three."
+ },
+ {
+  "id": "friday",
+  "from": 824,
+  "to": 1011,
+  "what": "FRIDAY: the left desk is a mess, the cup tipped over and notes everywhere, the light flickers; the founder types how to get out of spam into a search box. Right: the calendar fills with call blocks over Sophie Turner's reply card, Booked Thursday! Bringing my team., her Thursday block in gold."
+ },
+ {
+  "id": "same-effort",
+  "from": 1012,
+  "to": 1066,
+  "what": "Both cameras pull back and both founders type Hi Priya, quick question at the same moment with identical hands; on Different setup the From lines light up, willowrig.co in red with a cross, trywillowrig.com in green."
+ },
+ {
+  "id": "slide",
+  "from": 1067,
+  "to": 1159,
+  "what": "The divider slides all the way left, the day card lifts away, and the warm right desk takes the whole frame. Its screen shows the Mailinfra panel: trywillowrig.com, Warm-up on with a toggle, Main domain safe, then All set."
+ },
+ {
+  "id": "cta",
+  "from": 1160,
+  "to": 1403,
+  "what": "The camera pushes into the right laptop until its screen fills the frame: Mailinfra logo, Start free, a blue mailinfra.co button the cursor clicks, and Pay once it works. with works underlined in green; steam and warm light keep moving to the end."
+ }
+]

@@ -205,6 +205,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `156-english-comic-page` | issue one: a printed comic book where a caped cold email launches from the main domain, gets stamped spam and jails the invoices, then trains in a secret base of separate domains and lands a reply | Jade |
 | `157-hinglish-sorting-line` | mail factory: a warmly lit sorting floor where a flood of cold mail on the main belt drags an innocent invoice into the spam bin, then a blueprint rebuilds three new belts through warm-up ovens and a limit gate into a reply bin | Sanket |
 | `158-english-bento-grid` | every tile: a glass and aluminium bento grid where each tile builds one part of the setup, the main domain kept for invoices, a quiet sending domain, warm-up, a daily limit and green checks, until the last tile fills with a reply | Jade |
+| `159-english-versus-split` | same monday: two founders at split over-the-shoulder desks through one week, one blasting five hundred emails from the company domain into bounces and spam searches, the other sending twenty a day from a warmed separate domain into a full calendar | Brian |
 
 ## Reels
 
