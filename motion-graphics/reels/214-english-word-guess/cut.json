@@ -1,0 +1,14 @@
+{"pieces": [
+ {"from": "89-english-word-guess", "words": [4, 10], "gap": 0.42},
+ {"from": "89-english-word-guess", "words": [11, 12], "gap": 0.1},
+ {"from": "89-english-word-guess", "words": [13, 15], "gap": 0.38},
+ {"from": "89-english-word-guess", "words": [16, 16], "gap": 0.3},
+ {"from": "89-english-word-guess", "words": [18, 19], "gap": 0.42},
+ {"from": "89-english-word-guess", "words": [20, 22], "gap": 0.75},
+ {"from": "89-english-word-guess", "words": [23, 23], "gap": 1.15},
+ {"from": "89-english-word-guess", "words": [24, 34], "gap": 0.35},
+ {"from": "89-english-word-guess", "words": [40, 47], "gap": 0.6},
+ {"from": "89-english-word-guess", "words": [50, 50], "gap": 0.75},
+ {"from": "89-english-word-guess", "words": [51, 55], "gap": 0.2},
+ {"from": "89-english-word-guess", "words": [56, 59], "gap": 0.2},
+ {"from": "89-english-word-guess", "words": [60, 63], "gap": 0.1}]}
