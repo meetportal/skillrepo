@@ -1,0 +1,314 @@
+[
+ {
+  "text": "What",
+  "start": 0.0,
+  "end": 0.232,
+  "line": 0
+ },
+ {
+  "text": "does",
+  "start": 0.312,
+  "end": 0.392,
+  "line": 0
+ },
+ {
+  "text": "the",
+  "start": 0.472,
+  "end": 0.552,
+  "line": 0
+ },
+ {
+  "text": "spam",
+  "start": 0.752,
+  "end": 0.952,
+  "line": 0
+ },
+ {
+  "text": "filter",
+  "start": 1.032,
+  "end": 1.352,
+  "line": 0
+ },
+ {
+  "text": "check",
+  "start": 1.432,
+  "end": 1.672,
+  "line": 0
+ },
+ {
+  "text": "first?",
+  "start": 1.752,
+  "end": 2.212,
+  "line": 0
+ },
+ {
+  "text": "Words?",
+  "start": 2.632,
+  "end": 3.578,
+  "line": 1
+ },
+ {
+  "text": "Nope.",
+  "start": 3.658,
+  "end": 4.102,
+  "line": 1
+ },
+ {
+  "text": "Not",
+  "start": 4.356,
+  "end": 4.476,
+  "line": 2
+ },
+ {
+  "text": "your",
+  "start": 4.556,
+  "end": 4.636,
+  "line": 2
+ },
+ {
+  "text": "words.",
+  "start": 4.876,
+  "end": 5.176,
+  "line": 2
+ },
+ {
+  "text": "Links?",
+  "start": 5.556,
+  "end": 6.142,
+  "line": 3
+ },
+ {
+  "text": "Still",
+  "start": 6.464,
+  "end": 6.624,
+  "line": 4
+ },
+ {
+  "text": "no.",
+  "start": 6.704,
+  "end": 7.084,
+  "line": 4
+ },
+ {
+  "text": "One",
+  "start": 7.504,
+  "end": 7.736,
+  "line": 5
+ },
+ {
+  "text": "guess",
+  "start": 7.816,
+  "end": 8.056,
+  "line": 5
+ },
+ {
+  "text": "left.",
+  "start": 8.136,
+  "end": 8.596,
+  "line": 5
+ },
+ {
+  "text": "Trust.",
+  "start": 9.35,
+  "end": 9.97,
+  "line": 6
+ },
+ {
+  "text": "Where",
+  "start": 11.12,
+  "end": 11.334,
+  "line": 7
+ },
+ {
+  "text": "the",
+  "start": 11.414,
+  "end": 11.494,
+  "line": 7
+ },
+ {
+  "text": "email",
+  "start": 11.574,
+  "end": 11.894,
+  "line": 7
+ },
+ {
+  "text": "comes",
+  "start": 11.974,
+  "end": 12.214,
+  "line": 7
+ },
+ {
+  "text": "from,",
+  "start": 12.294,
+  "end": 12.827,
+  "line": 7
+ },
+ {
+  "text": "and",
+  "start": 12.881,
+  "end": 12.934,
+  "line": 7
+ },
+ {
+  "text": "how",
+  "start": 13.014,
+  "end": 13.254,
+  "line": 7
+ },
+ {
+  "text": "fast",
+  "start": 13.334,
+  "end": 13.574,
+  "line": 7
+ },
+ {
+  "text": "it's",
+  "start": 13.654,
+  "end": 13.814,
+  "line": 7
+ },
+ {
+  "text": "been",
+  "start": 13.894,
+  "end": 13.974,
+  "line": 7
+ },
+ {
+  "text": "sending.",
+  "start": 14.054,
+  "end": 14.434,
+  "line": 7
+ },
+ {
+  "text": "Separate",
+  "start": 14.784,
+  "end": 15.342,
+  "line": 8
+ },
+ {
+  "text": "domains.",
+  "start": 15.662,
+  "end": 16.462,
+  "line": 8
+ },
+ {
+  "text": "A",
+  "start": 16.502,
+  "end": 16.542,
+  "line": 8
+ },
+ {
+  "text": "slow",
+  "start": 16.702,
+  "end": 17.022,
+  "line": 8
+ },
+ {
+  "text": "warm-up.",
+  "start": 17.102,
+  "end": 17.982,
+  "line": 8
+ },
+ {
+  "text": "A",
+  "start": 18.022,
+  "end": 18.062,
+  "line": 8
+ },
+ {
+  "text": "human",
+  "start": 18.222,
+  "end": 18.542,
+  "line": 8
+ },
+ {
+  "text": "pace.",
+  "start": 18.622,
+  "end": 19.088,
+  "line": 8
+ },
+ {
+  "text": "Reply.",
+  "start": 19.688,
+  "end": 20.378,
+  "line": 9
+ },
+ {
+  "text": "Mailinfra",
+  "start": 21.128,
+  "end": 21.902,
+  "line": 10
+ },
+ {
+  "text": "solves",
+  "start": 21.982,
+  "end": 22.222,
+  "line": 10
+ },
+ {
+  "text": "it",
+  "start": 22.302,
+  "end": 22.382,
+  "line": 10
+ },
+ {
+  "text": "for",
+  "start": 22.462,
+  "end": 22.622,
+  "line": 10
+ },
+ {
+  "text": "you.",
+  "start": 22.702,
+  "end": 22.852,
+  "line": 10
+ },
+ {
+  "text": "Start",
+  "start": 23.053,
+  "end": 23.293,
+  "line": 11
+ },
+ {
+  "text": "free",
+  "start": 23.533,
+  "end": 23.933,
+  "line": 11
+ },
+ {
+  "text": "at",
+  "start": 24.013,
+  "end": 24.253,
+  "line": 11
+ },
+ {
+  "text": "mailinfra.co",
+  "start": 24.413,
+  "end": 25.673,
+  "line": 11
+ },
+ {
+  "text": "Pay",
+  "start": 25.873,
+  "end": 26.003,
+  "line": 12
+ },
+ {
+  "text": "once",
+  "start": 26.163,
+  "end": 26.563,
+  "line": 12
+ },
+ {
+  "text": "it",
+  "start": 26.803,
+  "end": 26.883,
+  "line": 12
+ },
+ {
+  "text": "works.",
+  "start": 26.963,
+  "end": 27.467,
+  "line": 12
+ }
+]
