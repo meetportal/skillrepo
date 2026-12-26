@@ -126,7 +126,7 @@ class Stage:
         self.spread = (0, 0) if "trim" in lc else tuple(lc.get("size", (29, 40)))
         self.cotton = S.thread_mat("cotton", silk=L.get("silk", 0))
         self.wood = S.hoop_wood("wood", L.get("wood", "oak_veneer_01"), tuple(L.get("wood_tint", (1, .84, .64))))
-        self.brass, self.steel = S.plain("brass", (.80, .56, .24), .26, 1, noise=.2), S.plain("steel", (.90, .91, .93), .30, 1, noise=.12)
+        self.brass, self.steel = S.plain("brass", (.80, .56, .24), .26, 1, noise=.2), S.plain("steel", tuple(L.get("steel_rgb", (.90, .91, .93))), .30, 1, noise=.12)
         self.gilt = S.plain("gilt", tuple(L.get("needle_rgb", (.86, .50, .13))), .22, 1)
         self.hole = S.plain("hole", tuple(.12 * c for c in film.colour(lc["rgb"])), .9)
         self.root = bpy.data.objects.new("work", None)

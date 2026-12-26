@@ -27,7 +27,8 @@
   "wood_tint": [1, 0.62, 0.42],
   "silk": 0.45,
   "view": "Khronos PBR Neutral",
-  "exposure": 0.0
+  "exposure": 0.0,
+  "steel_rgb": [0.5, 0.52, 0.56]
  },
  "light": [
   {"t": "w30-0.05", "lamp": "lamp", "to": 1},
@@ -316,7 +317,7 @@
    "pieces": [
     {"make": "word", "text": "FREE", "cap": 4.5, "at": [0, 0.7], "colour": "marigold", "thread": 0.1, "sew": ["w72-0.45", "w72+0.05"], "stagger": 0.5, "tall": 1.05},
     {"make": "word", "text": "mailinfra.co", "cap": 1.9, "at": [0, -3.8], "colour": "cream", "weight": 0.18, "thread": 0.07, "sew": ["w74-0.3", "w75+0.05"], "stagger": 0.6, "needle": 4, "needle_size": 3.0, "leaps": 3.4, "tall": 1.35, "track": 0.15},
-    {"make": "tick", "size": 4.0, "at": [0, -7.4], "colour": "green", "sew": ["w79-0.1", "w80+0.1"]},
+    {"make": "tick", "size": 3.4, "at": [0, -7.0], "colour": "green", "sew": ["w79-0.1", "w80+0.1"]},
     {"make": "flower", "size": 2.5, "at": [0.0, 10.6], "petals": 9, "colours": {"petal": "marigold", "heart": "orange"}, "seed": 0, "sew": ["w76+0.00", "w76+0.85"]},
     {"make": "flower", "size": 2.5, "at": [-2.74, 9.76], "petals": 9, "colours": {"petal": "marigold", "heart": "orange"}, "seed": 1, "sew": ["w76+0.20", "w76+1.05"]},
     {"make": "flower", "size": 2.5, "at": [2.74, 9.76], "petals": 9, "colours": {"petal": "pink", "heart": "gold"}, "seed": 2, "sew": ["w76+0.40", "w76+1.25"]},
@@ -368,7 +369,7 @@
   {"set": "inbox", "from": "w63-0.12", "what": "INBOX in marigold", "cam": [{"at": [0, -6.0], "across": 17, "az": 9, "el": 50, "fstop": 4}, {"at": [0, -5.4], "across": 17.4, "az": 4, "el": 62, "fstop": 4}]},
   {"set": "brand", "from": "w66-0.1", "what": "nine needles by lamplight", "cam": [{"at": [0, -0.8], "across": 19, "az": 12, "el": 38, "fstop": 4}, {"at": [0, -0.9], "across": 17.8, "az": 3, "el": 48, "fstop": 4.5}]},
   {"set": "offer", "from": "w72-0.12", "what": "FREE", "cam": [{"at": [0, -0.6], "across": 17.6, "az": -9, "el": 50, "fstop": 4}, {"at": [0, -1.4], "across": 17.4, "az": -6, "el": 56, "fstop": 4}]},
-  {"set": "offer", "from": "w76-0.1", "what": "address and tick while a garland grows around them", "cam": [{"at": [-0.2, -3.0], "across": 17.2, "az": 13, "el": 56, "fstop": 4.5}, {"t": "w80", "at": [0, -2.2], "across": 19.2, "az": -4, "el": 70, "fstop": 5.5}, {"at": [0, -2.0], "across": 18.5, "az": -8, "el": 68, "fstop": 5.5}]}
+  {"set": "offer", "from": "w76-0.1", "what": "address and tick while a garland grows around them", "cam": [{"at": [-0.2, -3.6], "across": 17.2, "az": 13, "el": 56, "fstop": 4.5}, {"t": "w80", "at": [0, -3.5], "across": 19.2, "az": -4, "el": 70, "fstop": 5.5}, {"at": [0, -3.4], "across": 18.5, "az": -8, "el": 68, "fstop": 5.5}]}
  ],
  "music": {"bpm": 104, "root": 138.59, "light": "desh", "dark": "bhairavi", "kit": "tabla", "db": -7, "seed": 8, "mood": [{"t": 0, "to": "warm"}, {"t": "w5", "to": "tense"}, {"t": "w29", "to": "still"}, {"t": "w31", "to": "tense"}, {"t": "w37", "to": "still"}, {"t": "w42", "to": "warm"}], "end": "w80"}
 }

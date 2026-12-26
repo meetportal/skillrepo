@@ -129,7 +129,7 @@ Common keys: `make at rot scale thread colour` or `colours`, `id`, `seed`. `size
 
 ### look, light, music
 
-`look`: `world` {hdri strength turn sat tint}, `lamps` (each with a `name`; a sun: `az el power rgb soft panes shift`; a lamp: `at to size power rgb`), `table` {tex scale rot tint sat rough}, `cloth`, `wood`, `wood_tint`, `needle_rgb`, `fuzz`, `silk` 0 to 1, `exposure`, `view: "Khronos PBR Neutral"` for strong colours on dark cloth. One key light from the side, low (el 30 to 40): thread needs shadows. `light`: [{"t", "lamp", "to"}] multiplies a lamp (or `world`) over time. Before its first key a lamp already has that key's value, so put a `to: 1` just before every dim; dim to 0.5 for a verdict, back within half a second of the turn.
+`look`: `world` {hdri strength turn sat tint}, `lamps` (each with a `name`; a sun: `az el power rgb soft panes shift`; a lamp: `at to size power rgb`), `table` {tex scale rot tint sat rough}, `cloth`, `wood`, `wood_tint`, `needle_rgb`, `steel_rgb` (darker under a strong lamp), `fuzz`, `silk` 0 to 1, `exposure`, `view: "Khronos PBR Neutral"` for strong colours on dark cloth. One key light from the side, low (el 30 to 40): thread needs shadows. `light`: [{"t", "lamp", "to"}] multiplies a lamp (or `world`) over time. Before its first key a lamp already has that key's value, so put a `to: 1` just before every dim; dim to 0.5 for a verdict, back within half a second of the turn.
 
 Two proven looks: daylight on linen (reel 170) and lamplight on indigo (reel 171). Copy one and change cloth and thread colours before inventing a third. The cloth must be clearly darker or lighter than an envelope.
 
