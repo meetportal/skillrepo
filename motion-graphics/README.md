@@ -46,7 +46,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-shell-game/SKILL.md` | skill 40: a shell game on green felt: the ball under one cup comes up burnt, then every cup lifts on a green ball |
 | `skills/motion-tower-stack/SKILL.md` | skill 41: toy blocks stacked on one tower until a giant block topples it, then short steady towers rise |
 | `skills/motion-pocket-pet/SKILL.md` | skill 42: an egg-shaped pixel pet toy that gets sick from overfeeding, then a care routine brings it back happy |
-| `skills/motion-word-guess/SKILL.md` | skill 43: a five letter guessing game: SPAM is the wrong answer, INBOX flips all green |
+| `skills/motion-word-guess/SKILL.md` | skill 43: a five letter guessing game as a filmed machine: tiles fall, spin and lock or drop into a pit, signs turn, the room answers (`tools/word.sh`, own ray tracer) |
 | `skills/motion-sports-broadcast/SKILL.md` | skill 44: a live match broadcast with a telestrator drawing the Mail Infra play into the INBOX goal |
 | `skills/motion-xray-scanner/SKILL.md` | skill 45: an airport x-ray scanner that flags the risky parts of a setup, then passes a clean one |
 | `skills/motion-instruction-manual/SKILL.md` | skill 46: a flat assembly booklet, one step per page, with a do-not page and a finished build |
@@ -157,6 +157,7 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `86-english-tier-list` | honest rankings: a glossy tier board where the boring subject line lands in C, Monday sends in D, the main domain cracks the F tray and the setup takes S | Brian |
 | `87-english-receipt-printer` | return that: a thermal printer on a lamp-lit counter prints the shortcut receipt, a marker crosses out the lost lead, it gets stamped returned, then the new order prints the real setup and a reply | Brian |
 | `89-english-word-guess` | five letters: a wooden tile word game under a warm lamp where WORDS and LINKS miss, TRUST flips green tile by tile, three Mailinfra stands spell it again and tomorrow's row is REPLY | Brian |
+| `214-english-word-guess` | the letter lock: a spam filter cabinet in a wall of letterboxes rejects WORDS and LINKS, TRUST wakes the hall, every sign turns to its better side | Brian |
 | `90-english-split-flap` | now boarding: a dawn departures board where invoices, support and cold email crowd one gate until cold email is diverted to spam, then three new gates open slowly and the board flips to now replying | Brian |
 | `92-english-search-bar` | search the fix: a late-night search where everyone types the same question, the top result turns out to be the setup, the query is retyped as the fix and the morning brings a reply | Brian |
 | `93-english-shell-game` | follow the cup: brass cups on green felt shuffle the willowrig.co reputation until it lands in the spam tin, the main domain goes under a glass dome and new domain cups lift on replies | Brian |

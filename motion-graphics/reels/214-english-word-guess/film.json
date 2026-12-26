@@ -159,7 +159,7 @@
   {
    "at": {
     "word": 9,
-    "plus": 0.02
+    "plus": 0.235
    },
    "set": {
     "well": 0.75,
@@ -489,7 +489,7 @@
   {
    "from": {
     "word": 9,
-    "plus": 0.03
+    "plus": 0.24
    },
    "what": "in the pit, WORDS rain down",
    "cam": [

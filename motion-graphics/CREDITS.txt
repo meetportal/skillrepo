@@ -25,5 +25,11 @@ FONTS AND ICONS
 - Playfair Display and UnifrakturMaguntia, SIL Open Font License 1.1 (studio/public/fonts/news-*, newsprint skill)
 - Lucide mail and other icons, ISC (studio/public/logos/ISC-Lucide.txt)
 
+WORD-GUESS FILMS (tools/word*)
+- Scanned materials and objects from Poly Haven, CC0 (fetched by tools/word_setup.py, not in the repo)
+- Barlow, Oswald, League Gothic, Jost and Caveat, SIL Open Font License 1.1, from the Fontsource npm packages
+- Embree and Open Image Denoise, Apache License 2.0; Blender as a Python module, GPL (tools only)
+- Sounds are synthesised in tools/word_sound.py
+
 ATTRIBUTION REQUIRED IN THE POST DESCRIPTION
 - none
