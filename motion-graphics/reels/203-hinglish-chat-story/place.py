@@ -428,3 +428,85 @@ def office():
     sun("sun", (-2.6, -.75, 1.75), (0, 0, 0), 10, (1, .80, .56), .7)
     area("day", (-1.65, .6, .9), (.4, .2, 0), (3.2, 2.2), 60, (.80, .90, 1.))
     area("back", (1.2, 1.6, 2.3), (.8, 3, 0), (2.2, 1.2), 45, (1, .86, .70))
+
+
+# ------------------------------------------------------------ the phone
+GW, GH = .0706, .1542                                   # lit glass
+PW, PH, PT, PR = .0745, .1582, .0082, .0105             # body
+
+
+def _ring(w, h, r, z, n=10):
+    p = []
+    for sx, sy, a0 in ((1, 1, 0), (-1, 1, 90), (-1, -1, 180), (1, -1, 270)):
+        for i in range(n + 1):
+            a = math.radians(a0 + 90 * i / n)
+            p.append((sx * (w / 2 - r) + r * math.cos(a), sy * (h / 2 - r) + r * math.sin(a), z))
+    return p
+
+
+def phone(name, color=(.035, .037, .042), glow_group="screen", cracked=False):
+    """metal frame, black glass, camera plate on the back. Centre at the origin, glass up (+z), top of the screen at +y.
+    The glass throws light into the room (group `glow_group`) but looks black to the camera; the chat is drawn on it afterwards."""
+    body = mat(name + "_frame", color, .32, .85)
+    back = mat(name + "_back", tuple(.8 * c for c in color), .42, .1, coat=.3)
+    e = .0016
+    rings = [_ring(PW - 2 * e, PH - 2 * e, PR - e, PT / 2), _ring(PW - .5 * e, PH - .5 * e, PR - .25 * e, PT / 2 - .3 * e), _ring(PW, PH, PR, PT / 2 - e),
+             _ring(PW, PH, PR, -PT / 2 + e), _ring(PW - .5 * e, PH - .5 * e, PR - .25 * e, -PT / 2 + .3 * e), _ring(PW - 2 * e, PH - 2 * e, PR - e, -PT / 2)]
+    n = len(rings[0])
+    v = [p for r in rings for p in r]
+    f = [(k * n + i, (k + 1) * n + i, (k + 1) * n + (i + 1) % n, k * n + (i + 1) % n) for k in range(5) for i in range(n)]
+    f += [tuple(range(n)), tuple(reversed(range(5 * n, 6 * n)))]
+    o = mesh(name, v, f, body, smooth=True)
+    o.data.materials.append(back)
+    o.data.polygons[-1].material_index = 1
+    o.data.set_sharp_from_angle(angle=math.radians(35))
+    g = mat(name + "_glass", (.004, .004, .005), .045, spec=.28)
+    nt, L = g.node_tree, g.node_tree.links.new
+    b = nt.nodes["Principled BSDF"]
+    co, no, mr = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeTexNoise"), nt.nodes.new("ShaderNodeMapRange")
+    no.inputs["Scale"].default_value, no.inputs["Detail"].default_value, no.inputs["Distortion"].default_value = 38, 5, 1.6
+    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = .45, .75
+    mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = .035, .16           # smears of a thumb
+    L(co.outputs["Object"], no.inputs["Vector"])
+    L(no.outputs[0], mr.inputs["Value"])
+    L(mr.outputs[0], b.inputs["Roughness"])
+    lp, m1 = nt.nodes.new("ShaderNodeLightPath"), nt.nodes.new("ShaderNodeMath")
+    m1.operation, m1.inputs[0].default_value = "SUBTRACT", 1
+    L(lp.outputs["Is Camera Ray"], m1.inputs[1])
+    m2 = nt.nodes.new("ShaderNodeMath")
+    m2.operation, m2.inputs[1].default_value = "MULTIPLY", 1.0
+    L(m1.outputs[0], m2.inputs[0])
+    b.inputs["Emission Color"].default_value = (1, 1, 1, 1)
+    L(m2.outputs[0], b.inputs["Emission Strength"])
+    pts = _ring(GW + .0012, GH + .0012, .0086, 0)
+    gl = mesh(name + "_glass", pts, [tuple(range(len(pts)))], g, (0, 0, PT / 2 + .00012))
+    gl.parent = o
+    gl.lightgroup = group(glow_group)
+    lens = mat(name + "_lens", (.005, .006, .012), .06, coat=1)
+    pl = box(name + "_plate", (-.019, .058, -PT / 2 - .0007), (.027, .027, .0016), back, .0007)
+    pl.parent = o
+    for x, y in ((-.0245, .0635), (-.0135, .0525)):
+        c = lathe(name + "_cam", [(0, -.0014), (.0045, -.0014), (.0056, -.001), (.0056, .001)], lens, (x, y, -PT / 2 - .0014))
+        c.parent = o
+    for y, h in ((.028, .011), (.010, .018)):
+        k = box(name + "_key", (PW / 2 + .0002, y, 0), (.0009, h, .0026), body, .0003)
+        k.parent = o
+    return o
+
+
+def stand(x, y, turn, deg, color, name="stand"):
+    """bent sheet metal that a phone leans on; returns the pose of the phone in it"""
+    m = mat(name, color, .38, .0, coat=.25)
+    r = bpy.data.objects.new(name, None)
+    bpy.context.scene.collection.objects.link(r)
+    a = math.radians(deg)
+    up, out = V((0, math.cos(a), math.sin(a))), V((0, -math.sin(a), math.cos(a)))
+    foot = V((0, 0, .0045))
+    c = foot + up * (PH / 2) + out * (PT / 2)
+    parts = [box(name, (0, .028, .0011), (.058, .082, .0022), m, .0009), box(name, (0, -.0125, .005), (.05, .002, .010), m, .0009),
+             box(name, tuple(foot + up * .038 - out * .0014), (.058, .082, .0022), m, .0009, (a, 0, 0))]
+    for p in parts:
+        p.parent = r
+    r.location, r.rotation_euler = (x, y, 0), (0, 0, turn)
+    R = mathutils.Matrix.Rotation(turn, 3, "Z")
+    return tuple(V((x, y, 0)) + R @ c), (a, 0, turn)
