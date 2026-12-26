@@ -252,6 +252,11 @@ class Actor:
         s.o = link(D.objects.new(name, me)); s.o.shape_key_add(name="A"); s.k = s.o.shape_key_add(name="B")
         dr = s.k.driver_add("value").driver; dr.type = "SCRIPTED"; dr.expression = "frame/2"; s.k.slider_max = 1
         s.A = me.shape_keys.key_blocks["A"]; s.visible = lambda t: True
+    @classmethod
+    def of(cls, o, verts):
+        """An object that exists already (a dressed person) moved by verts(t)."""
+        s = cls.__new__(cls); s.fn = verts; s.o = o; o.shape_key_add(name="A"); s.k = o.shape_key_add(name="B"); dr = s.k.driver_add("value").driver; dr.type = "SCRIPTED"; dr.expression = "frame/2"; s.k.slider_max = 1
+        s.A = o.data.shape_keys.key_blocks["A"]; s.visible = lambda t: True; return s
     def pose(s, t, dt=1 / 30, moving=True):
         v = s.visible(t); s.o.hide_render = not v
         if not v: return

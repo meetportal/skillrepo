@@ -4,7 +4,7 @@ import numpy as np
 from world import *
 import world
 from play import *
-from people import person
+from people import person, arms, fly_pose, calm_pose
 
 class Cast:
     rot = staticmethod(rot); sag = staticmethod(sag); kite = staticmethod(kite); string = staticmethod(lambda *a, **k: string(*a, **{'px': 3.4, **k}))
@@ -23,10 +23,10 @@ class Cast:
     # ---- the roofs watch
     def crowd(s, spots, floor, mood="cheer", size=1.0, seed=1, light=None):
         """spots: (x, y) of the feet; figures seen from behind."""
-        R = np.random.default_rng(seed); K = [(.70, .10, .08), (.85, .55, .10), (.08, .32, .40), (.82, .76, .66), (.45, .10, .32), (.12, .36, .20), (.75, .34, .10)]; L = [(.75, .70, .6), (.12, .13, .18), (.35, .3, .26)]; A = []
+        R = np.random.default_rng(seed); A = []
         for i, (x, y) in enumerate(spots):
-            pose = R.choice(["cheer", "one", "point", "cheer"]) if mood == "cheer" else R.choice(["head", "head", "point"])
-            A.append(person(f"p{i}", (x, y, floor), R.uniform(-.5, .5), size * R.uniform(.90, 1.04), "jump" if mood == "cheer" and R.random() < .6 else "sway", i * 1.7, 1.0, pose=str(pose), kurta=K[i % 7], legs=L[i % 3], long=.62 if i % 3 else .80, cap=(.85, .8, .7) if i % 5 == 3 else None, dupatta=K[(i + 3) % 7] if i % 4 == 2 else None))
+            kind = ("cheer", "one", "point", "cheer", "clap", "one")[(i + seed) % 6]; q = i * 1.7; j = R.random() < .5
+            A.append(person(f"p{i}", (x, y, floor), R.uniform(-.5, .5), lambda t, k=kind, q=q: arms(t, q, k), i + seed, R.uniform(.2, .8), size, (lambda t, q=q: abs(math.sin(5.6 * t + q)) ** 1.4 * .09) if j else None))
         return A
     def parapet(s, y, z, w=8, col=(.80, .46, .32), night=False):
         B = Build(); mats = [plaster("ledge", "painted_plaster_wall", .9, dirt=.5, bump=.6), plaster("ledgetop", "concrete_floor_worn_001", .8, dirt=.35, bump=.5), simple("bulbA", (1, .5, .15), .4, 0, 30, (1, .5, .15))]
@@ -35,7 +35,7 @@ class Cast:
             for k in range(int(w / .3)): B.box((-w / 2 + k * .3, y + .02, z - .02 - .06 * abs(math.sin(k * .7))), (.035, .035, .045), 2, (1, 1, 1))
         link(D.objects.new("parapet", B.mesh("parapet", mats)))
 
-    person = staticmethod(person)
+    person = staticmethod(person); fly_pose = staticmethod(fly_pose); calm_pose = staticmethod(calm_pose)
     def glow_light(s, at, power, col=(1, .55, .22), size=2.0):
         l = D.lights.new("gl", "AREA"); l.energy = power; l.color = col; l.size = size; q = link(D.objects.new("gl", l)); q.location = at; q.rotation_euler = Vector((0, -1, -.6)).to_track_quat("Z", "Y").to_euler()
     def held_spool(s, where, turns):
@@ -48,7 +48,7 @@ class Cast:
         b = TRAIN.base[0]; B = Build(); mats = [plaster("ledge", "painted_plaster_wall", .5, dirt=.5), plaster("ledgetop", "concrete_floor_worn_001", .4, dirt=.35)]; z = b[2] - 1.1; c = (.86, .60, .34); x, y = b[0] - .1, b[1] - .3
         B.box((x, y, z - 5), (5.2, 4.4, 10), 0, c, top=1); B.c[-2] = (.62, .55, .5)
         for q in ((x, y - 2.1, 5.2, .16), (x, y + 2.1, 5.2, .16), (x - 2.5, y, .16, 4.0), (x + 2.5, y, .16, 4.0)): B.box((q[0], q[1], z + .35), (q[2], q[3], .7), 0, c); B.box((q[0], q[1], z + .73), (q[2] + .1, q[3] + (.1 if q[2] > 1 else -.06), .07), 0, (.95, .75, .5))
-        link(D.objects.new("roof", B.mesh("roof", mats))); return [person("bhai", (b[0] - .22, b[1] - .34, z), .1, 1, "sway", 0, .2, pose="fly", kurta=(.80, .42, .06), legs=(.80, .76, .68), long=.60)]
+        link(D.objects.new("roof", B.mesh("roof", mats))); return [person("bhai", (b[0] - .16, b[1] - .52, z), 0, lambda t: fly_pose(.2 + .2 * math.sin(3 * t)), 1)]
     # ---- spools
     def spool(s, name, x, col, turns, left, wild, night):
         """Wooden firki: two turned discs, a drum of thread, handles that lie in a fork of brick or wood."""
@@ -150,7 +150,7 @@ class Cast:
         A.append(Actor("grains", grains, fc, [glass], smooth=False))
         nd = 420; bt = np.where(R.random(nd) < .45, R.uniform(8.45, SNAP, nd), SNAP + R.uniform(0, .02, nd)); vel = R.normal(size=(nd, 3)) * [9, 5, 9] * (1 + 1.6 * (bt >= SNAP))[:, None] + [0, -3, 2]; ds = R.uniform(.02, .085, nd) * (1 + .4 * (bt >= SNAP)); dt4 = R.normal(size=(nd, 4, 3)); dt4 /= np.linalg.norm(dt4, axis=2)[..., None]; spin_ = R.uniform(-9, 9, nd)
         def dust(t):
-            tau = t - bt; tt = np.maximum(tau, 0); g = (1 - np.exp(-tt * 3.2)) / 3.2; p = vel * g[:, None] + np.array([0, -.6, 0]) + np.array([0, 0, -6.0]) * (tt ** 2)[:, None]; p[tau <= 0] = [0, 60, 0]; return (p[:, None] + dt4 * ds[:, None, None]).reshape(-1, 3)
+            tau = t - bt; tt = np.maximum(tau, 0); g = (1 - np.exp(-tt * 3.2)) / 3.2; p = vel * g[:, None] + np.array([0, -.6, 0]) + np.array([0, 0, -6.0]) * (tt ** 2)[:, None]; p[tau <= 0] = [0, 0, -900]; return (p[:, None] + dt4 * ds[:, None, None]).reshape(-1, 3)
         fd = [(4 * i + a, 4 * i + b_, 4 * i + c_) for i in range(nd) for a, b_, c_ in ((0, 1, 2), (0, 2, 3), (0, 3, 1), (1, 3, 2))]; A.append(Actor("dust", dust, fd, [simple("spark", (1, .8, .5), .2, 0, 1.6, (1, .55, .2))], smooth=False))
         for at, to_, e, c, z in (((-14, 12, 16), (0, 0, 0), 26000, (1, .58, .28), 5), ((16, -14, 10), (0, 0, 0), 6000, (.75, .85, 1), 9)):
             l = D.lights.new("rim", "AREA"); l.energy = e; l.color = c; l.size = z; q = link(D.objects.new("rim", l)); q.location = at; q.rotation_euler = (Vector(at) - Vector(to_)).to_track_quat("Z", "Y").to_euler()
@@ -239,5 +239,5 @@ class Cast:
         for q, x in ((0, -2.9), (1, 2.9)): A.append(string(f"side{q}", lambda t, x=x: sag([x * 1.02, Y + .15, -5], [x * .98, Y + .15, 12], 0), .010, s.thread("h", (1, .7, .3), .8)))
         from shots import flyer
         for i, (x, n) in enumerate(((-1.6, "mail_orange"), (0.05, "mail_teal"), (1.65, "mail_violet"))):
-            f = flyer((x, 10.5, 6.75 + .22 * (i == 1)), .06, 1.6 + .2 * i, (.25, 0, 0), .10, i * 2); A.append(kite(f"o{n}", n, lambda t, f=f: (f(t)[0], rot(*f(t)[1])), 1.25, i, glow=.30))
+            f = flyer((x, 10.5, 7.0 + .22 * (i == 1)), .06, 1.6 + .2 * i, (.25, 0, 0), .10, i * 2); A.append(kite(f"o{n}", n, lambda t, f=f: (f(t)[0], rot(*f(t)[1])), 1.25, i, glow=.30))
         return A + s.lanterns(44, 0, 5)

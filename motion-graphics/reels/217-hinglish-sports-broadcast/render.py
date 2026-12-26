@@ -23,7 +23,7 @@ def main(name, layer, spec="all", scale=1.0, spp=None):
             t = f / FPS; t0 = time.time(); k = s.cam(t); at = s.town(t); aim(c, at, at + k["to"] - k["at"], k["mm"], s.town_f, None, k["roll"], s.wide if layer == "plate" else 1)
             shoot(d / ("plate.exr" if layer == "plate" else f"back_{f:04d}.exr"), 0); print(name, layer, f, round(time.time() - t0, 1), flush=True)
         return
-    sky(**dict(s.sky, name='small_' + s.sky['name'])); s.sunp and sun(**s.sunp); A = s.act(Cast(s)); clean = name in ("hook", "bhai", "firki", "ustaad", "reply", "train"); engine(1080, 1920, int(spp or (18 if clean else 32)), clean, True, scale); q = bpy.context.scene.cycles; q.max_bounces = 3; q.diffuse_bounces = 1; q.glossy_bounces = 1; q.transmission_bounces = 2; q.adaptive_threshold = .05
+    sky(**dict(s.sky, name='small_' + s.sky['name'])); s.sunp and sun(**s.sunp); A = s.act(Cast(s)); clean = name in ("hook", "bhai", "firki", "ustaad", "reply", "train"); engine(1080, 1920, int(spp or (10 if clean else dict(macro=32, offer=18, name=20).get(name, 24))), clean, True, scale); q = bpy.context.scene.cycles; q.max_bounces = 3; q.diffuse_bounces = 1; q.glossy_bounces = 1; q.transmission_bounces = 2; q.adaptive_threshold = .05
     for f in todo:
         t = f / FPS; t0 = time.time(); k = s.cam(t); EYE.update(at=k['at'], f=1080 * k['mm'] / 24); [a.pose(t) for a in A]
         fo = None

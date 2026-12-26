@@ -24,7 +24,7 @@ def turn(rx, ry, rz):
     return np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]]) @ np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]]) @ np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]])
 
 class Shot:
-    t0 = t1 = 0; name = ""; mode = "plate"; wide = 1.25; night = 0.0; sky = SKY1; sunp = dict(az=-14, el=6, power=4.5); town_f = 0; town_focus = None; spp = 48; act_f = 0; focus = None; seed = 3; keep = staticmethod(lambda x, y: True); blur = .5
+    t0 = t1 = 0; name = ""; mode = "plate"; wide = 1.25; night = 0.0; sky = SKY1; sunp = dict(az=-14, el=6, power=4.5); town_f = 0; town_focus = None; spp = 48; act_f = 0; focus = None; seed = 3; keep = staticmethod(lambda x, y: True); blur = .5; soft = 2.0
     def town(s, t): return np.array([0, 0, 24.0])
     def act(s, W): return []
 
@@ -60,12 +60,11 @@ class Bhai(Shot):
     focus = (0, 0, 1.5)
     def act(s, W):
         tug = lambda t: max(0, math.sin((t - 1.75) * 11.5)) ** 2 if t > 1.75 else 0
-        A = [W.person("bhai", (-.18, 0, 0), .30, 1.0, tug, pose="pull", kurta=(.80, .42, .06), legs=(.80, .76, .68), long=.60, voxel=.007)]
-        hand_ = lambda t: np.array([-.18, 0, 0]) + W.rot(0, 0, .30) @ np.array([.24, .22 - .10 * tug(t) * 1.3, 1.87 - .03 * tug(t)])
+        B = W.person("bhai", (-.18, 0, 0), -.30, lambda t: W.fly_pose(tug(t)), 3, .7); A = [B]; hand_ = lambda t: B.hand(t, "R")
         f = flyer((1.25, 8.5, 6.3), .10, 3, (.25, .10, .1), .15, 3); g = lambda t: (f(t)[0] - np.array([0, .4, .25]) * tug(t - .10), f(t)[1])
         A.append(fly(W, "red", "mail_red", g, 1.65, flap=1.6)); b = breast(W, g, 1.65)
         A.append(W.string("s", lambda t: W.sag(hand_(t), b(t), .18 * (1 - tug(t))), .004, W.thread(), px=4))
-        A.append(W.held_spool(lambda t: np.array([-.18, 0, 0]) + W.rot(0, 0, .30) @ np.array([-.20, .40 - .08 * tug(t), 1.13]), lambda t: 5 * max(0, t - 1.8)))
+        A.append(W.held_spool(lambda t: B.hand(t, "L") + np.array([-.10, .06, .02]), lambda t: 5 * max(0, t - 1.8)))
         R = np.random.default_rng(9)
         for i in range(8): h = flyer((R.uniform(-9, 9), R.uniform(26, 40), R.uniform(6, 22)), .5, R.uniform(1, 2), (.3, 0, R.uniform(-.5, .5)), .25, i); A.append(fly(W, f"far{i}", f"plain{(i + 3) % 8}", h, R.uniform(1.1, 1.8)))
         A += W.crowd([(-1.9, 5.2), (1.9, 6.0), (2.6, 5.7)], -.35, seed=3)
@@ -123,16 +122,16 @@ class Ustaad(Shot):
     def cam(s, t): u = ease(t, 13.0, 14.8); return cam(np.array([-1.75 + 1.0 * u, -3.7, 1.12]) + hand(t, .005), (-.10, 0, .86), 29, -1)
     def town(s, t): return np.array([0, -30, 22.0])
     focus = (0, -.4, .5)
-    def act(s, W): return W.spool_scene([dict(x=(i - 1) * 1.12, thread=c, turns=lambda t, i=i: 1.9 * t + i, left=lambda t: .95, wild=0) for i, c in enumerate(((1.0, .36, .04), (.03, .62, .62), (.52, .20, .85)))], t0=s.t0, night=True) + [W.person("ustaad", (.55, 2.0, -.55), 3.0, 1.05, "sway", 0, .4, pose="sit", kurta=(.80, .78, .70), legs=(.7, .7, .66), cap=(.75, .18, .10), dupatta=(.75, .30, .06))]
+    def act(s, W): return W.spool_scene([dict(x=(i - 1) * 1.12, thread=c, turns=lambda t, i=i: 1.9 * t + i, left=lambda t: .95, wild=0) for i, c in enumerate(((1.0, .36, .04), (.03, .62, .62), (.52, .20, .85)))], t0=s.t0, night=True) + [W.person("ustaad", (.46, 1.70, -.30), math.pi, W.calm_pose, 3, .5)]
 
 class Three(Shot):
     """From above: three kites, three strings, three roofs."""
     name = "three"; t0, t1 = 14.62, 17.42; mode = "back"; night = 1; sky = SKY2; sunp = None; blur = .5
     def cam(s, t):
         u = ease(t, 14.2, 17.8, 1.4); a = -.85 + .75 * u; c = np.array([0, 0, -1.0])
-        return cam(np.array([math.sin(a) * 6.2, -math.cos(a) * 6.2 + .5, 11.8 - 2.2 * u]) + hand(t, .02), c + [0, 4.6 - .3 * u, -2.6], 27, -10 + 12 * u)
+        return cam(np.array([math.sin(a) * 6.2, -math.cos(a) * 6.2 + .5, 11.8 - 2.2 * u]) + hand(t, .02), c + [.7 * (1 - u), 7.6 - .3 * u, -2.6], 27, -10 + 12 * u)
     def town(s, t): return s.cam(t)["at"] * 1.0 + np.array([0, 60, 26.0])
-    SPOTS = ((-2.35, .1, 1.7), (.05, 2.6, 2.7), (2.4, -.1, 1.2)); FEET = ((-13, -7, -15), (0, -9, -15), (13, -8, -15))
+    SPOTS = ((-2.35, .1, 1.7), (.05, 2.0, 2.7), (2.4, -.1, 1.2)); FEET = ((-13, -7, -15), (0, -9, -15), (13, -8, -15))
     def place(s, i, t): return flyer(s.SPOTS[i], .14, 2 + .3 * i, (-.78, .02, -.25), .10, i * 2)(t)[0]
     def act(s, W):
         A = []
@@ -164,7 +163,7 @@ class Reply(Shot):
             u = np.clip((t - 19.78) / .62, 0, 1); u = 1 - (1 - u) ** 2.6; o = max(0, t - 20.40); b = .10 * math.exp(-o * 4) * math.sin(o * 16) if o else 0
             p = np.array([1.6, 11.0, -4.6]) * (1 - u) + np.array([.0, 5.0, 1.72]) * u + np.array([.03 * math.sin(3 * t), 0, b + .03 * math.sin(4 * t)]); return p, (.22, .70 * (1 - u) + .04 * math.sin(3 * t) + b, .12 * (1 - u))
         A = [fly(W, "reply", "reply", f, 3.0, glow=.45, flap=1.3)]; b = breast(W, f, 3.0); A.append(W.string("sr", lambda t: W.sag(b(t), [1.3, 2.2, -3.2], .08), .012, W.thread("thr", (.35, 1, .5), 1.6)))
-        A += W.lanterns(n=46, t0=20.30, seed=2); A += W.crowd([(-1.6, 6.2), (-.7, 6.7), (.45, 6.3), (1.5, 6.6)], -3.55, seed=12); W.parapet(7.2, -2.45, night=True); W.glow_light((0, 3.5, -2.2), 12); return A
+        A += W.lanterns(n=46, t0=20.30, seed=2); A += W.crowd([(-1.6, 6.2), (-.7, 6.7), (.45, 6.3), (1.5, 6.6)], -3.30, seed=12); W.parapet(7.2, -2.45, night=True); W.glow_light((0, 3.5, -2.2), 12); return A
 
 class Name(Shot):
     """Along the lantern string: the name on a paper banner under the kite."""

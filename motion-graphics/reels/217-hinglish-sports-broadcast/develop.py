@@ -84,7 +84,7 @@ def behind(cv, s, t):
     if n == "train": pass
     if n == "fall": big(cv, t, "KAT", 300, 250, 9.0, 12, CREAM); big(cv, t, "GAYI!", 600, 260, 9.0, 12, (255, 60, 40))
     if n == "ustaad": big(cv, t, "USTAAD", 320, 270, 13.80, 19, SAFFRON)
-    if n == "three": big(cv, t, "APNA", 310, 215, 15.56, 19, SAFFRON); big(cv, t, "DOMAIN", 575, 215, 16.28, 19)
+    if n == "three": big(cv, t, "APNA", 300, 190, 15.56, 19, SAFFRON); big(cv, t, "DOMAIN", 530, 190, 16.28, 19)
     if n == "upar": big(cv, t, "ROZ THODI", 320, 180, 17.52, 20); big(cv, t, "UPAR", 545, 195, 18.18, 20, (120, 240, 160))
 
 # ---------------------------------------------------------------- television graphics in front
@@ -102,8 +102,8 @@ def third(cv, t, a, b, tag, title, col, y=1090, cap=128):
 def marks(s, t): c = s.cam(t); return c, (lambda p: project(c, p))
 def front(cv, s, t):
     n = s.name; bug(cv, t, s.night)
-    if n == "hook": third(cv, t, .02 - .3, 1.7, "SANKRANTI", "PATANG FINAL", RED, 1075, 121)
-    if n == "bhai": third(cv, t, 2.0, 3.5, "BHAI", "JALDI MEIN", RED, 1080, 150)
+    if n == "hook": third(cv, t, -.8, 1.7, "SANKRANTI", "PATANG FINAL", RED, 1075, 121)
+    if n == "bhai": third(cv, t, 2.0, 3.5, "BHAI", "JALDI MEIN", RED, 1100, 150)
     if n == "black":
         c, P = marks(s, t); f = s.flight(t)
         a, b = P(f["breast"]), P(f["foot"]); k = np.linspace(0, 1, 40)[:, None]; side = 14 * np.sin(k * 9 + 1); L = a * (1 - k * .80) + b * k * .80; stroke(cv, L + np.c_[side[:, 0] + 34, side[:, 0] * .2 + 14], TELE, 11, ease(t, 11.94, 12.42, 1.4))
@@ -111,7 +111,7 @@ def front(cv, s, t):
     if n == "train": big(cv, t, "POORI", 860, 175, 5.71, 6.80, maxw=520); big(cv, t, "LIST", 1075, 205, 6.02, 6.80, maxw=520); big(cv, t, "EK HI", 855, 185, 6.80, 9, SAFFRON, maxw=540); big(cv, t, "DOMAIN", 1080, 185, 7.24, 9, maxw=560)
     if n == "three":
         c, P = marks(s, t)
-        for i, on in enumerate((14.74, 15.04, 15.34)): p = P(s.place(i, t)); stroke(cv, ring(p, 212, 222, .2 + i), TELE, 10, ease(t, on, on + .34, 1.5))
+        for i, on in enumerate((14.74, 15.04, 15.34)): p = P(s.place(i, t)); stroke(cv, ring(p, 196, 206, .2 + i), TELE, 9, ease(t, on, on + .34, 1.5))
     if n == "upar":
         y0 = [1435, 1180, 925]
         for i, on in enumerate((17.56, 17.92, 18.24)):
