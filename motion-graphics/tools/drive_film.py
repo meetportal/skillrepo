@@ -86,7 +86,7 @@ class Stage:
 
     def begin(self, shot):
         self.plan(shot)
-        self.mail = [Mail(self, m, i) for i, m in enumerate(shot.get("mail", []))]
+        self.mail = [(Letter if m.get("kind") == "keys" else Mail)(self, m, i) for i, m in enumerate(shot.get("mail", []))]
         lk = shot.get("look", "night-rain")
         self.lk = [[0, lk]] if isinstance(lk, str) else lk
         c = shot.get("centre")
@@ -554,6 +554,22 @@ def gl_dirs(n=24):
     return out
 
 
+class Letter:
+    """one letter on a path of its own: {"kind": "keys", "keys": [[t, [x, y, z], [rx, ry, rz] degrees], ...], "size": 2.8}; rx 90 = upright, address to -y"""
+
+    def __init__(self, stage, d, seed):
+        self.d, self.inv = d, np.array([d.get("invoices", 1) > 0])
+
+    def at(self, t):
+        ks = self.d["keys"]
+        ts = [k[0] for k in ks]
+        x = dc.path(ts, [[*k[1], *k[2]] for k in ks], t)
+        a = np.radians(x[3:])
+        R = gl.rot([0, 0, 1], a[2]) @ gl.rot([1, 0, 0], a[0]) @ gl.rot([0, 1, 0], a[1])
+        M = gl.mat4(R, x[:3], self.d.get("size", 1) if t >= ts[0] - .02 else .0001)
+        return M[None], self.inv
+
+
 class Mail:
     """letters that fly, flutter and come to rest. kinds: stream (from a moving vehicle), burst (at one moment), lying"""
 
@@ -740,7 +756,7 @@ def main():
             ims.append(im)
             print(f"{f} {film.shot_at(f)['name']} {time.time() - t:.2f} s", flush=True)
         return
-    out = base / "frames"
+    out = pathlib.Path(a.out or base / "frames")
     out.mkdir(parents=True, exist_ok=True)
     k, n = map(int, a.part.split("/"))
     todo = [s for s in film.shots if not a.which or s["name"] in a.which or str(s["i"]) in a.which]

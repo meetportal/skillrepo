@@ -89,7 +89,7 @@ def meta():
     c = [proj(local(SCR, sx * SW / 2, sy * SH / 2)) for sx, sy in ((-1, 1), (1, 1), (1, -1), (-1, -1))]
     g = proj(local(GAU)); rim = [np.linalg.norm(proj(local(GAU, GR * a, GR * b)) - g) for a, b in ((1, 0), (0, 1), (-1, 0), (0, -1))]
     off = np.array([(OW - FW) / 2, (OH - FH) / 2])
-    r = lambda v: [round(float(a), 2) for a in v]
+    r = lambda v: [round(float(a), 4) for a in v]
     return {
         'plate_size': [OW, OH], 'frame_size': [FW, FH], 'frame_offset': [int(off[0]), int(off[1])],
         'camera': {'position': CAM.tolist(), 'pitch_down_deg': PITCH, 'vfov_deg_frame': VFOV,
@@ -617,7 +617,7 @@ def finish(out):
     g = np.clip(raw('geom'), 0, 1); h, w = g.shape[:2]; mask, alpha = g[..., 0], g[..., 3]
     mask = np.where(mask > .996, 1, mask); alpha = np.where(alpha > .996, 1, np.where(alpha < .002, 0, alpha))
     save(out, 'screen_mask', mask); save(out, 'gauge_mask', g[..., 1]); save(out, 'alpha', alpha)
-    su, gu = uvs(w, h); save(out, 'screen_uv', su); save(out, 'gauge_uv', gu)
+    su, gu = uvs(w, h); np.save(os.path.join(out, 'screen_uv.npy'), su.astype(np.float32)); np.save(os.path.join(out, 'gauge_uv.npy'), gu.astype(np.float32))  # half floats would step
     for l in LAYERS:
         if not have(l): continue
         a = np.maximum(raw(l), 0) * (alpha > 0)[..., None]; m = mask[..., None]

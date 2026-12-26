@@ -68,7 +68,7 @@ def city(W, seed=4):
     Y1 = 6 * BY - 6                      # the avenue runs into the yard here
     # the ground of the whole city is street; blocks lie on it
     xs, ys = np.arange(-nx - 1, nx + 1) * BX, np.arange(-2, ny + 1) * BY
-    g = 8.0
+    g = BY / 16
     X, Y = np.meshgrid(np.arange(xs[0], -xs[0] + 1, BX / 8), np.arange(ys[0], ys[-1] + BY + 1, g))
     m, n = X.shape
     i = (np.arange(m - 1)[:, None] * n + np.arange(n - 1)[None]).ravel()
@@ -161,19 +161,21 @@ def city(W, seed=4):
         for y in np.arange(20, 460, 21):
             s = rng.choice([-1, 1])
             W.place(rng.choice(["bin", "hydrant"]), (s * 8.3, y + rng.uniform(-3, 3), .15), rng.uniform(0, 360))
-        for k in range(1, 6):
-            W.place("signal", (8.0, k * BY - 6.5, .15), 180)
+        with W.group("signals"):
+            for k in range(1, 6):
+                W.place("signal", (8.0, k * BY - 6.5, .15), 180)
     except FileNotFoundError as e:
         print("prop missing", e)
     for k in range(1, 6):
         y = k * BY + 34
-        W.cable((-11, y, 9.5), (11, y + 2, 9.2), 1.4, .015, 11)
+        with W.group("bulbs"):
+            W.cable((-11, y, 9.5), (11, y + 2, 9.2), 1.4, .015, 11)
     spam_yard(W, Y1 - 10)
     with W.group("maplabels"):          # names on the map, only for the curl
         W.mat("mapred", kind=3, tint=(0, 0, 0), emit=(3.6, .06, .03), lift=12)
         W.mat("mapgold", kind=3, tint=(0, 0, 0), emit=(3.6, 2.3, .8), lift=12)
         W.word("SPAM", (0, Y1 + 24, 9.0), 40, "road", width=128, mat="mapred", stretch=1.25, name="mapspam")
-        W.word("INBOX", (0, ny * BY + 90, 9.0), 150, "road", width=560, mat="mapgold", stretch=1.3, name="mapinbox")
+        W.word("INBOX", (0, ny * BY + 90, 9.0), 150, "road", width=700, mat="mapgold", stretch=1.3, name="mapinbox")
     W.anchors["spam"] = (0, Y1, 0)
     # routes: the wrong one, the search, the new one
     W.route("wrong", "avenue", 0, 100 + Y1 - 6, 0.0)
@@ -189,7 +191,7 @@ def city(W, seed=4):
             if bx <= 0:
                 segs.append(((bx * BX, by * BY), ((bx - 1) * BX, by * BY), d))
     net(W, "search", segs)
-    p = [(1.8, y0 - 62), (1.8, y0 - 8), (9, y0 + .5), (BX - 9, y0 + .5), (BX, y0 + 9), (BX, y0 + 2 * BY - 9), (BX + 9, y0 + 2 * BY), (2 * BX - 9, y0 + 2 * BY), (2 * BX, y0 + 2 * BY + 9), (2 * BX, y0 + 6 * BY - 9), (2 * BX - 9, y0 + 6 * BY), (9, y0 + 6 * BY), (0, y0 + 6 * BY + 9), (0, ny * BY + 60)]
+    p = [(1.8, y0 - 62), (1.8, y0 + BY - 8), (9, y0 + BY + .5), (BX - 9, y0 + BY + .5), (BX, y0 + BY + 9), (BX, y0 + 6 * BY - 9), (BX - 9, y0 + 6 * BY), (9, y0 + 6 * BY), (0, y0 + 6 * BY + 9), (0, ny * BY + 60)]
     q = [np.array(p[0])]
     for a, b, c in zip(p[:-2], p[1:-1], p[2:]):
         q.append(np.array(b))
@@ -250,7 +252,8 @@ def hall(W, p, face=0.0, word="INBOX", size=3.4, w=22.0, d=26.0, h=7.5, color=(1
     up = np.array([0, 0, 1.0])
     W.mat("hallglow", kind=3, tint=(.8, .8, .8), emit=tuple(np.array(color) * 9))
     W.mat("goldletters", kind=3, tint=(.8, .7, .5), emit=(3.0, 1.35, .26), rough=.4)
-    W.mat("halltimber", tex="wood_planks_dirt", scale=.35, tint=(1.0, .62, .38), rough=.7)
+    W.mat("halltimber", tex="wood_planks_dirt", scale=.9, tint=(.62, .44, .31), rough=.75)
+    W.mat("rack", tex="wood_planks_dirt", scale=1.2, tint=(1.1, .85, .6), rough=.7)
 
     def q(a, b, c, e, mat, **kw):
         f = [p + r * x + o * y + up * z for x, y, z in (a, b, c, e)]
@@ -267,11 +270,35 @@ def hall(W, p, face=0.0, word="INBOX", size=3.4, w=22.0, d=26.0, h=7.5, color=(1
     q((-D + .3, 0, 0), (-D + .3, -d, 0), (-D + .3, -d, h), (-D + .3, 0, h), "halltimber")
     q((D - .3, -d, 0), (D - .3, 0, 0), (D - .3, 0, h), (D - .3, -d, h), "halltimber")
     q((-D, -d, h - .1), (D, -d, h - .1), (D, -.3, h - .1), (-D, -.3, h - .1), "halltimber")
-    q((-D, .2, .03), (D, .2, .03), (D, -d, .03), (-D, -d, .03), "concrete")
+    q((-dw_ - .4, 16, .035), (dw_ + .4, 16, .035), (dw_ + .4, -d, .10), (-dw_ - .4, -d, .10), "concrete", tint=(.75, .72, .68))
+    q((-D, .2, .06), (D, .2, .06), (D, -d, .06), (-D, -d, .06), "concrete")
+    # pigeonholes along the back and both sides, half full of mail
+    rng = np.random.default_rng(12)
+
+    def shelf(o0, along, n, inward):
+        for k in range(n + 1):
+            W.box(o0 + along * k * 1.5 + inward * .45, (.06, .9, 4.6) if abs(along @ r) > .5 else (.9, .06, 4.6), "rack", face)
+        for j in range(6):
+            c = o0 + along * n * .75 + inward * .45 + up * (.15 + j * .88)
+            W.box(c, (n * 1.5, .9, .06) if abs(along @ r) > .5 else (.9, n * 1.5, .06), "rack", face)
+            for k in range(n):
+                if j < 5 and rng.uniform() < .8:
+                    e = o0 + along * (k + .5) * 1.5 + inward * .5 + up * (.21 + j * .88)
+                    for m_ in range(int(rng.integers(1, 4))):
+                        t = [(.86, .82, .74), (.52, .34, .19), (.80, .74, .62), (.20, .34, .62), (.75, .30, .14)][int(rng.integers(5))]
+                        W.box(e + along * rng.uniform(-.42, .42), (rng.uniform(.25, .5), rng.uniform(.3, .6), rng.uniform(.2, .62)), "card", rng.uniform(-12, 12), tint=np.array(t) / (.42, .27, .15))
+    shelf(p - r * D * .86 - o * (d - .9), r, int(D * 1.72 / 1.5), o)
+    for sgn in (-1, 1):
+        shelf(p + r * sgn * (D - 1.3) - o * (d - 2.5), o, int((d - 5) / 1.5), -r * sgn)
+    for x in (-D * .45, 0, D * .45):
+        for y in (-4, -11, -18):
+            c = p + r * x + o * y + up * (h - 2.2)
+            W.tube(c, c + up * 2.1, .02, "wire", 4)
+            W.box(c - up * .1, (.5, .5, .12), "hallglow", face)
     for y in np.linspace(-3, -d + 3, 5):
         q((-D * .7, y, h - .35), (-D * .7, y + .35, h - .35), (D * .7, y + .35, h - .35), (D * .7, y, h - .35), "hallglow")
         for x in (-D * .4, D * .4):
-            W.light(p + r * x + o * y + up * (h - 1.2), color, 75, 22, "hall")
+            W.light(p + r * x + o * y + up * (h - 1.6), color, 120, 24, "hall")
     for x in (-dw_ - .25, dw_ + .25):
         W.box(p + r * x + o * .15, (.5, .5, dh + .3), "steel", face)
         W.box(p + r * x + o * .42 + up * 1.2, (.12, .08, dh - 1.6), "hallglow", face)

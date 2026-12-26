@@ -72,7 +72,8 @@ vec2 eq(vec3 d){ return vec2(atan(d.x,d.y)/(2.*PI)+.5, .5-asin(clamp(d.z,-1.,1.)
 vec3 skyOne(sampler2D t, vec4 p, vec3 tint, vec3 d, float lod){ vec2 u = eq(d); u.x = fract(u.x+p.x); return textureLod(t,u,lod).rgb*tint; }
 vec3 sky(vec3 d, float lod){ vec3 q = vec3(d.xy, abs(d.z)); vec3 c = skyOne(tSky,uSkyP,uSkyTint,q,lod); if(uSkyMix > 0.) c = mix(c, skyOne(tSky2,uSkyP2,uSkyTint2,q,lod), uSkyMix);
   float h = exp(-max(q.z,0.)*uHaze); return mix(c, uHazeCol, h*.92); }
-float inscat(vec3 q, vec3 rd, float D){ float b = dot(q,rd); float h = sqrt(max(dot(q,q)-b*b,.02)); return (atan((D-b)/h)+atan(b/h))/h; }
+float at_(float x){ float a = abs(x); float r = 1.5707963*a*(.596227+a)/(1.+a*(1.192454+a)); return x < 0. ? -r : r; }   // quick arc tangent
+float inscat(vec3 q, vec3 rd, float D){ float b = dot(q,rd); float h = sqrt(max(dot(q,q)-b*b,.02)); float ih = 1./h; return (at_((D-b)*ih)+at_(b*ih))*ih; }
 vec3 fogged(vec3 c, vec3 rd, float D, vec3 V0){   // V0 camera in shading space
   float z0 = V0.z - uFog.z, dz = rd.z*D; float k = uFog.y; float f = abs(dz*k) > .001 ? (1.-exp(-dz*k))/(dz*k) : 1.;
   float tau = uFog.x*D*exp(-max(z0,0.)*k)*f; float T = exp(-min(tau,30.));
@@ -116,7 +117,7 @@ void main(){
     float per = 3.4; float c0 = fract((s - uTime*r.w + abs(vUV.x)*.75)/per); float ch = smoothstep(.0,.05,c0)*smoothstep(.46,.41,c0); ch = mix(ch,.62,clamp(far,0.,1.));
     float gl = (exp(-x*x*.9)*.16 + exp(-abs(x)*1.2)*.05)*smoothstep(3.3,1.2,x)*uRgl; float head = exp(-(r.x-s)*.10)*uRc[ri].w; float fade = smoothstep(0.,3.,s-r.y);
     float I = max(edge*.9, inn*ch*(.55+.45*x)) + inn*.10; float al = clamp(I*1.15,0.,1.); vec3 rc = uRc[ri].rgb; vec3 c = rc*(I + gl)*(1.+2.5*head)*fade + vec3(dot(rc,vec3(.33)))*edge*.10*fade;
-    c *= smoothstep(0.,1.6,r.x-s)*exp(-uFog.x*D*mix(.6,.2,uMap)); al = clamp(I*.8,0.,.85)*fade; oC = vec4(c, al); return; }   // drawn after everything else, laid over the street
+    c *= smoothstep(0.,1.6,r.x-s)*exp(-uFog.x*D*mix(.6,.2,uMap)); al = clamp(I*.8,0.,.85)*fade*clamp(max(rc.r,max(rc.g,rc.b))*1.5,0.,1.); oC = vec4(c, al); return; }   // drawn after everything else, laid over the street
   vec2 tuv = vUV; vec3 T = vec3(1,0,0), B = vec3(0,1,0); 
   if(m.a.w >= 0. && kind != 6. && kind != 4.){ vec3 an = abs(Ng); if(m.b.z > 0.){ if(an.z > an.x && an.z > an.y){ tuv = P.xy; } else if(an.x > an.y){ tuv = P.yz; T = vec3(0,1,0); B = vec3(0,0,1); } else { tuv = P.xz; B = vec3(0,0,1); } }
     float sc = abs(m.b.z); tuv *= sc; vec4 t = texture(tDiff, vec3(tuv,m.a.w), uLod); alb *= t.rgb*t.rgb; rough = clamp(rough*(t.a*1.4+.25),.05,1.);

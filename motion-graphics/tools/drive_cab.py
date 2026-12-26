@@ -50,7 +50,7 @@ def plates():
     if (DIR / "alpha.npy").exists():
         for n in LIGHT + ["alpha", "screen_mask", "gauge_mask", "screen_uv", "gauge_uv"]:
             f = DIR / f"{n}.npy"
-            p[n] = np.nan_to_num(np.load(f).astype("f4"), nan=-1) if f.exists() else np.zeros((2112, 1188, 3), "f4")
+            p[n] = np.minimum(np.nan_to_num(np.load(f).astype("f4"), nan=-1), 4) if f.exists() else np.zeros((2112, 1188, 3), "f4")
         p["meta"] = json.loads((DIR / "meta.json").read_text())
         return p
     m = p["meta"] = json.loads((PACK / "meta.json").read_text())
@@ -210,13 +210,14 @@ def compose(st, t):
                 x = (ys[i] - y) / (ys[i] - ys[i + 1])
                 w[i] += c * f * (1 - x)
                 w[i + 1] += c * f * x
-    sky = np.array(st.G.pm["main"]["uSkyAvg"].value) * d.get("sky", 1.6)
+    sky = np.array(st.G.pm["main"]["uSkyAvg"].value) * d.get("sky", 9.0)
     scr = nav.mean((0, 1))
+    scr = scr * .55 + scr.mean() * .45
     c = P["sky"] * (sky * k).astype("f4") + P["screen"] * (scr * 2.2 * k).astype("f4") + P["gauge"] * np.float32([.75, .85, 1.0]) * k
     c = c + P["front"] * (np.array(dc.key(d.get("front", [0, 0, 0]), t), float) * k).astype("f4")
     for i in range(6):
         if w[i].max() > .003:
-            c = c + P[f"lamp{i}"] * (w[i] * .55 * k).astype("f4")
+            c = c + P[f"lamp{i}"] * (w[i] * [2.6, 2.2, 1.5, 1.1, 1.1, 1.1][i] * k).astype("f4")
     uv = P["screen_uv"]
     q = cv2.remap(nav.astype("f4"), np.clip(uv[..., 0], 0, 1) * (nav.shape[1] - 1), np.clip(uv[..., 1], 0, 1) * (nav.shape[0] - 1), cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
     c = c + P["screen_mask"][..., None] * q * d.get("screen", 1.5) + P["screen_gloss"] * (sky * 1.0).astype("f4")
