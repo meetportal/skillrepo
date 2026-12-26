@@ -1,0 +1,80 @@
+[
+ {
+  "id": "s1",
+  "from": 0,
+  "to": 79,
+  "what": "race to the fork"
+ },
+ {
+  "id": "s2",
+  "from": 79,
+  "to": 161,
+  "what": "fork from above"
+ },
+ {
+  "id": "s3",
+  "from": 161,
+  "to": 221,
+  "what": "it chooses"
+ },
+ {
+  "id": "s4a",
+  "from": 221,
+  "to": 262,
+  "what": "canyon run"
+ },
+ {
+  "id": "s4b",
+  "from": 262,
+  "to": 304,
+  "what": "SPAM"
+ },
+ {
+  "id": "s5",
+  "from": 304,
+  "to": 373,
+  "what": "INVOICE"
+ },
+ {
+  "id": "s6",
+  "from": 373,
+  "to": 484,
+  "what": "the end and the rewind"
+ },
+ {
+  "id": "s8",
+  "from": 484,
+  "to": 559,
+  "what": "three domains"
+ },
+ {
+  "id": "s9",
+  "from": 559,
+  "to": 613,
+  "what": "SLOW"
+ },
+ {
+  "id": "s10",
+  "from": 613,
+  "to": 693,
+  "what": "REPLY"
+ },
+ {
+  "id": "s11a",
+  "from": 693,
+  "to": 730,
+  "what": "START FREE"
+ },
+ {
+  "id": "s11b",
+  "from": 730,
+  "to": 777,
+  "what": "mailinfra.co"
+ },
+ {
+  "id": "s11c",
+  "from": 777,
+  "to": 858,
+  "what": "offer complete"
+ }
+]

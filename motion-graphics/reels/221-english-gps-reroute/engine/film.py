@@ -133,7 +133,7 @@ class Film:
             b=t0+i/rate;a=t-b
             if a<0 or a>life:continue
             gg=np.random.default_rng(i*7+seed);p=src(b)+gg.normal(0,.35,3)*[1,1,.2]+np.array([gg.normal(0,.5),gg.normal(0,.5),.55+.4*gg.random()])*a;sz=size*(.45+1.5*a/life)*(.8+.5*gg.random());L.append((p,sz,dens*np.sin(np.pi*min(1,(a/life)**.5))**1.0*(1-a/life)))
-        L.sort(key=lambda q:-N(q[0]-cam['at']))
+        L=[(p,z_,d*min(1,max(0,(N(p-cam['at'])-z_-3)/7))) for p,z_,d in L];L=[q for q in L if q[2]>.004];L.sort(key=lambda q:-N(q[0]-cam['at']))
         for p,sz,d in L:V+=[p-r*sz-u*sz,p+r*sz-u*sz,p+r*sz+u*sz,p-r*sz+u*sz];UV+=[[0,0],[1,0],[1,1],[0,1]];C+=[[d,d,d]]*4
         if not V:return []
         i=np.arange(len(L))[:,None]*4;f=np.stack([i+[0,1,2],i+[0,2,3]],1).reshape(-1,3);return [dict(s.r.mesh(np.array(V),f,np.array(C),np.tile([0,0,1.],(len(V),1)),np.array(UV)),kind=11,M=np.eye(4),tex=None,em=.5)]
