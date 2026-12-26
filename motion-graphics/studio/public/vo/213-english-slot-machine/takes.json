@@ -1,0 +1,112 @@
+[
+ {
+  "line": 0,
+  "source": "151-english-poker-table",
+  "from": 0.0,
+  "to": 3.07,
+  "start": 0.0,
+  "edge_db": [
+   -77.5,
+   -54.6
+  ]
+ },
+ {
+  "line": 1,
+  "source": "151-english-poker-table",
+  "from": 3.62,
+  "to": 6.08,
+  "start": 3.41,
+  "edge_db": [
+   -166.4,
+   -166.4
+  ]
+ },
+ {
+  "line": 2,
+  "source": "138-english-chain-reaction",
+  "from": 0.0,
+  "to": 0.973,
+  "start": 6.21,
+  "edge_db": [
+   -79.9,
+   -54.6
+  ]
+ },
+ {
+  "line": 3,
+  "source": "151-english-poker-table",
+  "from": 11.119,
+  "to": 14.612,
+  "start": 8.132,
+  "edge_db": [
+   -165.6,
+   -70.8
+  ]
+ },
+ {
+  "line": 4,
+  "source": "138-english-chain-reaction",
+  "from": 17.686,
+  "to": 19.591,
+  "start": 12.225,
+  "edge_db": [
+   -166.8,
+   -68.5
+  ]
+ },
+ {
+  "line": 5,
+  "source": "151-english-poker-table",
+  "from": 17.177,
+  "to": 21.4,
+  "start": 14.47,
+  "edge_db": [
+   -166.5,
+   -166.5
+  ]
+ },
+ {
+  "line": 6,
+  "source": "151-english-poker-table",
+  "from": 22.939,
+  "to": 24.337,
+  "start": 19.052,
+  "edge_db": [
+   -69.6,
+   -163.0
+  ]
+ },
+ {
+  "line": 7,
+  "source": "151-english-poker-table",
+  "from": 28.892,
+  "to": 29.745,
+  "start": 21.25,
+  "edge_db": [
+   -164.8,
+   -71.7
+  ]
+ },
+ {
+  "line": 8,
+  "source": "151-english-poker-table",
+  "from": 33.286,
+  "to": 35.853,
+  "start": 22.723,
+  "edge_db": [
+   -168.0,
+   -70.4
+  ]
+ },
+ {
+  "line": 9,
+  "source": "151-english-poker-table",
+  "from": 36.064,
+  "to": 37.977,
+  "start": 25.51,
+  "edge_db": [
+   -84.4,
+   -70.5
+  ]
+ }
+]
