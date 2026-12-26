@@ -1,0 +1,92 @@
+[
+ {
+  "id": "hook",
+  "from": 0,
+  "to": 118,
+  "what": "Wide on a developer's desk at night, drifting slowly closer: a large monitor with a translucent dark terminal window and a warm glow, city lights out of focus through the window above, an architect lamp pouring a soft cone over a red mug with steam, a backlit keyboard, a notebook, and an amber seven segment alarm clock reading 2:00 AM. The caption sits over the window."
+ },
+ {
+  "id": "the-list",
+  "from": 119,
+  "to": 233,
+  "what": "Push in until the terminal fills the frame. head all.csv is typed with a block cursor; Priya Nair, Daniel Okafor, Maya Chen, Arjun Mehta and Nora Lind print, then an amber line: poori list."
+ },
+ {
+  "id": "send",
+  "from": 234,
+  "to": 344,
+  "what": "The output scrolls up and send --list all.csv --from sam@willowrig.co is typed across two lines in syntax colours; willowrig.co gets an amber underline on domain, Enter lands on se."
+ },
+ {
+  "id": "all-green",
+  "from": 345,
+  "to": 392,
+  "what": "A block progress bar fills green and three sent lines tick green."
+ },
+ {
+  "id": "rain",
+  "from": 393,
+  "to": 480,
+  "what": "The bar stalls red, then red error lines (550 bounced, 550 spam, 421 rate limited, rejected, deferred) cascade and scroll fast with a soft red glow; the camera eases back so the red light spills over the monitor, the wall and the desk."
+ },
+ {
+  "id": "verdict",
+  "from": 481,
+  "to": 646,
+  "what": "Hard cut close: big red summary rows land on each word (bounced 550, spam flagged, rate limit 421), then a reputation meter for willowrig.co drains from green through amber to empty and a red zero chip snaps in."
+ },
+ {
+  "id": "invoice",
+  "from": 647,
+  "to": 725,
+  "what": "The output scrolls to a billing job: invoice-0412 to client, and a huge red blocked chip slams in with a short shake. The room is lit red."
+ },
+ {
+  "id": "plan-md",
+  "from": 726,
+  "to": 815,
+  "what": "Hard cut to a fresh plan.md in vim, the red fades out of the room: # naya plan, alag domains, warm-up, limit, main: invoices are typed fast with tildes below and an INSERT bar."
+ },
+ {
+  "id": "domains",
+  "from": 816,
+  "to": 950,
+  "what": "Back in the shell: domains add trywillowrig.com getwillowrig.io willowrig.email is typed, three domain rows print as added, and SPF, DKIM and DMARC chips tick green one by one under each."
+ },
+ {
+  "id": "warm-up",
+  "from": 951,
+  "to": 1107,
+  "what": "warmup start --all prints an ASCII block chart with one column per day over two weeks, amber cells turning green as they grow; limit --per-day 30 is typed and a dashed red limit line draws across the chart with every column under it."
+ },
+ {
+  "id": "main-domain",
+  "from": 1108,
+  "to": 1199,
+  "what": "route willowrig.co --only invoices is typed; a green chip lands: willowrig.co: invoices only, then the billing retry prints invoice-0412 to client with a green delivered chip."
+ },
+ {
+  "id": "two-weeks",
+  "from": 1200,
+  "to": 1301,
+  "what": "The camera pulls back to the wide desk while morning light floods the window, the lamp goes off, the clock reads 9:30 AM and the title 2 weeks later sits in the sky; then the camera pushes back into the quiet terminal where replies --watch is waiting."
+ },
+ {
+  "id": "reply",
+  "from": 1302,
+  "to": 1360,
+  "what": "One highlighted green line prints: reply from Neha Sharma: \"Haan, interesting. Is hafte call karein?\""
+ },
+ {
+  "id": "mailinfra",
+  "from": 1361,
+  "to": 1416,
+  "what": "The camera settles as the Mailinfra logo prints below the reply with five green rows: three sending domains healthy, warm-up on and limit set, willowrig.co invoices only."
+ },
+ {
+  "id": "cta",
+  "from": 1417,
+  "to": 1613,
+  "what": "The screen becomes a big terminal banner in an amber box: Mailinfra in glowing pixel blocks, Free mein start karo at hero size, a green mailinfra.co chip and Paise tab, jab kaam kare in amber with a blinking block cursor, morning light on the desk."
+ }
+]

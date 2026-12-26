@@ -94,3 +94,41 @@ Wide desk with the problem already on the screen (a big red result chip), push i
 - Keep terminal content above y 1220 so the caption pill and the platform overlay never cover it.
 - Progress is block cells and ticks only, never digits; key caps carry no legends.
 - The lid is the only 3D element; keep it at 0 while text must be read so it renders flat and sharp.
+
+## Premium kit: night desk
+
+`studio/src/v4/kits/night-terminal-desk-pro.tsx` sets the terminal on a large desktop monitor in a dark room at night: a slightly translucent warm-dark terminal window with macOS controls, a desk lamp with a soft cone from the top left, a red mug with steam, a backlit keyboard that lights the keys being typed, an amber seven segment alarm clock, and city lights out of focus through the window behind. The camera moves between a wide shot of the desk and close-ups where the terminal fills the frame, and the light of the room follows the story: warm at night, red while errors pour in, morning sun at the payoff. Everything is 2D: depth comes from draw order, a background layer that scales less than the desk (parallax) and soft gradient bokeh, never CSS 3D. Mono type is JetBrains Mono (OFL, bundled in `studio/public/fonts/10-*` with its licence) as `MONO`; window titles and captions are Inter.
+
+Example reel: `studio/src/v4/reel163/` (composition `RaatKeDoBaje`, Hinglish). Start a new reel by copying that folder, pointing `timing.ts` at the new `words.json`, rewriting the typed strings and the screen components in `index.tsx` (`TapeA`, `PlanEditor`, `TapeE`, `ReplyScreen`, `CtaScreen`), and exporting `cues.json` and `shots.json` from `sound.ts`.
+
+### World and camera
+
+World pixels: the display is `SCREEN` (x -560 to 1640, y 60 to 1435), the terminal window `WIN` (x 30 to 1050, y 100 to 1400) sits in its middle, the desk starts at `DESK_Y`. Camera scale 1 centred on (540, 800) frames the terminal with its title bar near the top of the safe band; about 0.43 centred on (560, 1040) shows the whole desk with the window and city above. Move the camera with `camAt(f, keys)` (each key eases from the current state; a key with `dur: 1` is a hard cut) and draw two layers: `layerStyle(cam, shake, 0.62)` for the room and `layerStyle(cam, shake)` for the desk, each wrapped in `Viewport` so only what the camera sees is painted.
+
+| Component | Props | What it is |
+|---|---|---|
+| `Room` | `f`, `dawn`, `glow`, `glowAmt` | back wall, big window with mullions, soft skyline and twinkling bokeh; `dawn` 0 to 1 turns night into morning with sun orbs; the monitor's bias glow on the wall in the colour `glow` |
+| `Desk` | `dawn`, `lamp`, `glow`, `glowAmt` | wood desk with grain, the monitor's light pool, the lamp pool and morning sun |
+| `Monitor` | `dawn`, `lamp`, `glow`, `glowAmt`, children | thin bezel, aluminium stand, dark wallpaper and a glass sheen; children render on the display in world coordinates |
+| `SideWindows` | `f` | a dim code editor (coloured bars, no text) and a small live graph widget either side of the terminal, for the wide shots |
+| `TermWindow` | `title`, `alarm`, children | the translucent terminal window with traffic lights and a 40 px title; `alarm` 0 to 1 adds a red bloom behind the text; children are clipped to the content box |
+| `Line` | `y`, `segs`, `n`, `size`, `prompt`, `icon`, `cursor`, `glow`, `appear` | one mono line made of syntax-coloured `Seg`s (`c` colour, `w` weight, or `bg` and `ink` for an inverse chip), typed to `n` characters, with an optional chevron prompt, tick or cross icon and a solid or blinking block cursor |
+| `typeSchedule`, `shownAt` | text, start, frames per char | human key rhythm; the same times drive the text, the keyboard glow (`Press` list) and the key sounds |
+| `BlockBar` | `p`, `cells`, `color`, `head` | block cell progress bar or meter, no digits |
+| `AsciiChart` | `heights`, `at`, `rows`, `limitRow`, `limitAt`, `labels`, `labelSize` | block-cell column chart that grows one column at a time, with a dashed limit line drawn across |
+| `PixelWord` | `text`, `cell`, `p` | glowing pixel-block lettering for the banner, revealed left to right (glyphs for the brand name) |
+| `Keyboard`, `Mug`, `AlarmClock`, `Notebook`, `DeskLamp` | `presses`, `dawn`, `lamp`, `time`, `on` | the desk props; the clock uses drawn seven segment digits |
+| `DeskCaption` | `words`, `voAt`, `y`, `hide` | caption pill; put it over the window (`y` about 300) in wide shots and near the bottom of the terminal (about 1420, still clear of the platform overlay) in close-ups |
+| `TimeTitle` | `at`, `out`, `text` | a big time-jump title over the window in the wide shot |
+| `Preload` | `extra` | hidden `Img` for the grain tiles and the logo, so the renderer waits for them |
+
+### Scene grammar
+
+Wide desk at night with the clock in view; push in as the first command is typed; output prints in big lines; the main command runs; green progress; the bar stalls and red error lines cascade while the camera eases back so the red light spills over the room; hard cut to big summary rows and a meter draining to empty; one business casualty (an invoice blocked); hard cut to a fresh plan file typed fast; each fix as its own command whose output scrolls the previous block away (rows that tick, a growing chart, a limit line, a route rule), with the casualty now delivered; pull back to the wide desk as morning comes in with a time-jump title; push back in on one highlighted reply line; the product panel prints with its logo; the call to action is the terminal's own banner at hero size, ending on a blinking prompt.
+
+### Checks
+
+- Terminal lines 54 to 84 px in world pixels with the camera at 1.0 or more in reading beats, and every chip, chart label and status row at 54 px or more (reviewers measure cap height, which is about 0.73 of the font size, and want 36 px or more on a phone); only fast scrolling lines such as the error cascade may be smaller. About 16 characters fit at 84 px, 22 at 66 px and 25 at 60 px, so wrap commands by hand onto indented continuation lines.
+- Fill each close-up: spread every block from content `y` about 40 down to the caption (content `y` about 900 to 1000, depending on the camera) with no large empty band below it, by spacing lines out, scrolling so the active block sits mid-frame and scrolling earlier output away when a new block prints. Scroll whole blocks so a line is either fully shown or fully above the title bar.
+- No CSS 3D, no `mix-blend-mode` and no large blur shadows inside the scaled layers, no text glow on dozens of lines at once, and clip both layers with `Viewport`. A wide box shadow on the terminal, glows on every cascade line, and a city view nested in its own overflow-clipped box each gave tiled frames in real video renders while every still looked fine; with them removed, the room drawn flat and elements at zero opacity left out of the tree, the same stretches rendered clean.
+- Check one real video render of the error cascade (camera pull, hard cut, summary) frame by frame, not only stills.

@@ -1,0 +1,70 @@
+{
+  "title": "Raat ke do baje",
+  "language": "hinglish",
+  "voice_id": "N0QA9HCeaKXxBMW50uql",
+  "voice_name": "Yashraj",
+  "model_id": "eleven_v4",
+  "voice_settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.75
+  },
+  "takes": 3,
+  "lines": [
+    {
+      "text": "Raat ke do baje. Ek developer, ek terminal.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Plan simple tha: poori list pe cold email.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Send command chalaya. Company ke main=मेन domain se.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Pehle sab green. Phir... errors ki baarish.",
+      "gap_after": 0.55
+    },
+    {
+      "text": "Bounce. Spam. Rate limit. Aur domain ki reputation zero.",
+      "gap_after": 0.6
+    },
+    {
+      "text": "Ab invoices bhi nahi ja rahe.",
+      "gap_after": 0.6
+    },
+    {
+      "text": "Toh developer ne naya plan likha.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Cold email ke liye alag domains.",
+      "gap_after": 0.4
+    },
+    {
+      "text": "DNS records sahi. Har domain ka warm-up.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Roz thode emails. Limit ke andar.",
+      "gap_after": 0.45
+    },
+    {
+      "text": "Main=मेन domain sirf invoices ke liye.",
+      "gap_after": 0.5
+    },
+    {
+      "text": "Do hafte baad, terminal pe sirf ek line: reply aaya.",
+      "gap_after": 0.55
+    },
+    {
+      "text": "Yeh poora setup Mailinfra=Mail_Infra karta hai.",
+      "gap_after": 0.3
+    },
+    {
+      "text": "Free mein start karo. Paise tab, jab kaam kare.",
+      "gap_after": 0.0
+    }
+  ]
+}
