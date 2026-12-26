@@ -105,14 +105,16 @@ def film(f):
     inside = f.scene("inside")
     lane(inside)
     case = inside.add("suitcase", color=RED)
-    heap(inside, case, 20, 11, (0.16, 0.09, 0.10, 0.62))
-    junk(inside, case)
+    stuff = heap(inside, case, 20, 11, (0.16, 0.09, 0.10, 0.62)) + junk(inside, case)
     eye = np.array([0.0, -0.78, 0.43])                                  # the only place from which the scrap reads DOMAIN
     n = 18
     r = np.random.default_rng(5)
     t = w(("domain", 1))
     lock_at = t + 0.06
     sh = []
+    inside.tint(case, lock_at, lock_at + 0.14, "alarm", 1.0, density=0.34)
+    for e in stuff:                                                     # everything else steps back
+        inside.tint(e, lock_at - 0.12, lock_at + 0.10, None, 0, density=0.30)
     for i in range(n):
         p = inside.add("shards", text="DOMAIN", height=0.155, depth=0.022, width=0.385, eye=tuple(eye), base=(0, 0, 0.405), pieces=6, spread=(0.80, 1.17), one=i, real=False)
         p.at = p.at + np.array([r.uniform(-.03, .03), r.uniform(-.02, .02), r.uniform(-.05, .05)])
@@ -153,9 +155,9 @@ def film(f):
     a, b = cut["pack"], cut["one"]
     case = s.add("suitcase", color=RED)
     for e in heap(s, case, 10, 21, (0.17, 0.09, 0.08, 0.20)):
-        s.tint(e, 0, 0.01, None, 0, density=0.55)
-    junk(s, case)
-    lines = [("COLD", 0.120, w(("cold", 1)), 0.222), ("EMAIL", 0.120, w(("cold", 1)), 0.082), ("INVOICE", 0.140, w("invoices"), 0.362)]
+        s.tint(e, 0, 0.01, None, 0, density=0.32)
+    s.tint(case, 0, 0.01, "alarm", 1.0, density=0.34)
+    lines = [("COLD", 0.115, w(("cold", 1)), 0.206), ("EMAIL", 0.115, w(("cold", 1)), 0.076), ("INVOICE", 0.145, w("invoices"), 0.375)]
     for k, (txt, h, t, z) in enumerate(lines):
         th = s.add("word", text=txt, height=h, depth=0.055, width=0.41, at=(0, -0.03, 1.05 + z))
         t = max(t, a + 0.16)
@@ -172,6 +174,7 @@ def film(f):
         t = a + 0.05 + i * 0.115
         inv = i % 3 == 2
         e = s.add("invoice" if inv else "envelope", at=(r.uniform(-.14, .14), r.uniform(0.02, .09), 1.15), rot=(r.uniform(-20, 20), r.uniform(-60, 60), 0), **(dict(w=0.12, h=0.16, text="") if inv else dict(w=0.16, h=0.11, seed=i % 4)))
+        s.tint(e, 0, 0.01, None, 0, density=0.42)
         s.move(e, t - 0.1, t + 0.35, at=(r.uniform(-.17, .17), r.uniform(0.02, .09), 0.18 + 0.45 * i / 16), rot=(r.uniform(-20, 20), r.uniform(-40, 40), 0), ease="fall")
     f.shot("pack", a, "xray", s, f.path([(0, (-0.42, -1.22, 0.74), (0, 0, 0.205), 27, -3), (1, (0.20, -1.24, 0.42), (0, 0, 0.185), 25.0, 1)], how="out"), mood="negative")
 
@@ -180,17 +183,17 @@ def film(f):
     a, b = cut["one"], cut["spam"]
     snap = b - 0.42
     lock = s.add("lock", scale=4.6, at=(0, 0, 0))
-    s.tint(lock, 0, 0.01, None, 0, density=0.17)
-    ek = s.add("word", text="EK HI", height=0.105, depth=0.03, width=0.30, at=(0, -0.09, 0.143), density=80)
-    dm = s.add("word", text="DOMAIN", height=0.105, depth=0.03, width=0.30, at=(0, -0.09, 0.022), density=80)
+    s.tint(lock, 0, 0.01, None, 0, density=0.10)
+    ek = s.add("word", text="EK HI", height=0.105, depth=0.03, width=0.30, at=(0, -0.09, 0.143), density=130)
+    dm = s.add("word", text="DOMAIN", height=0.105, depth=0.03, width=0.30, at=(0, -0.09, 0.022), density=130)
     for x in (ek, dm):
         s.tint(x, 0, 0.01, "alarm", 1.0)
-    s.tint(s.add("suitcase", scale=1.75, at=(0, 0.35, -0.50)), 0, 0.01, None, 0, density=0.45)
+    s.tint(s.add("suitcase", scale=1.75, at=(0, 0.35, -0.50)), 0, 0.01, "alarm", 1.0, density=0.26)
     r = np.random.default_rng(12)
     for i in range(9):
         q = math.radians(-62 + 124 * i / 8)
         p = [(0.03 * math.sin(q), 0, 0.455), (0.22 * math.sin(q), 0.02 * (i % 3 - 1), 0.42 + 0.16 * math.cos(q)), (0.75 * math.sin(q), 0.08 * (i % 3 - 1), 0.42 + 0.60 * math.cos(q))]
-        s.add("cable", points=tuple(p), r=0.009)
+        s.add("cable", points=tuple(p), r=0.005)
     everything = [s.add("envelope" if i % 4 else "invoice", at=(0.52 * math.sin(q) + 0.05 * r.uniform(-1, 1), 0.1 * r.uniform(-1, 1), 0.36 + 0.44 * math.cos(q) + 0.05 * r.uniform(-1, 1)), rot=(r.uniform(-25, 25), r.uniform(-50, 50), 0),
                   **(dict(w=0.21, h=0.145, seed=i % 4) if i % 4 else dict(w=0.14, h=0.19, text=""))) for i, q in enumerate(np.linspace(-1.35, 1.35, 22))]
     shake = lambda k, a=a: (lambda t: {"rot": (0, (0.25 + 1.5 * max(0, (t - a) / (snap - a)) ** 2) * math.sin(t * 61 + k) * (t < snap), 0)})  # noqa: E731
@@ -251,17 +254,24 @@ def film(f):
             s.add("envelope", parent=k, w=0.21, h=0.13, at=(0, 0.05 - 0.02 * j, 0.095), seed=j)
         f.event("tick", t + 0.05 * i, 0, -2, -0.6 + 0.4 * i)
     lane(s, -2.6, 1.6, 0.14)
-    for z, d, sp in ((0.98, 0.9, 0.16), (-0.98, 0.5, -0.12)):           # other lanes, above and below, calm traffic
+    for z, d, sp in ((0.98, 0.9, 0.16), (-1.22, 0.5, -0.12)):           # calm traffic on other lanes, pale
         for i in range(20):
-            s.add("roller", at=(-2.4 + 0.24 * i, d, z - 0.045))
+            s.tint(s.add("roller", at=(-2.4 + 0.24 * i, d, z - 0.045)), 0, 0.01, None, 0, density=0.35)
         for y in (-0.31, 0.31):
-            s.add("box", at=(0, d + y, z - 0.075), w=5.0, d=0.012, h=0.055, matter="metal", solid=60)
+            s.tint(s.add("box", at=(0, d + y, z - 0.075), w=5.0, d=0.012, h=0.055, matter="metal", solid=60), 0, 0.01, None, 0, density=0.35)
         for i in range(5):
             k = s.add("suitcase", at=(-2.0 + 0.95 * i, d, z), w=0.40, h=0.54, d=0.22, ribs=7)
-            k.drive = (lambda sp, a: (lambda t: {"at": (sp * (t - a), 0, 0)}))(sp, a)
-            for j in range(3):
-                s.add("envelope", parent=k, w=0.27, h=0.17, at=(0, 0.05 - 0.04 * j, 0.10), seed=j)
-    f.shot("four", a, "xray", s, f.path([(0, (-1.75, -1.35, 0.62), (-0.95, 0, 0.30), 44, 3), (0.62, (0.18, -1.95, 0.55), (0.0, 0, 0.17), 41, 0), (1, (0.30, -1.97, 0.52), (0.0, 0, 0.17), 40.5, 0)], how="inout"), cam_to=t + 0.45)
+            k.drive = lambda t, a=a, sp=sp: {"at": (sp * (t - a), 0, 0)}
+            s.tint(k, 0, 0.01, None, 0, density=0.35)
+    dom = s.add("word", text="DOMAINS", height=0.235, depth=0.05, width=1.20, at=(0, -0.03, -0.75))
+    td = w("domains")
+    s.show(dom, 0, False)
+    s.show(dom, td - 0.18, True)
+    s.move(dom, td - 0.18, td + 0.04, at=(0, -0.03, -0.42), ease="out")
+    s.tint(dom, 0, 0.01, "good", 1.0)
+    f.key("DOMAINS", td + 0.1, b, dom)
+    f.event("steel", td, 0.3, -2)
+    f.shot("four", a, "xray", s, f.path([(0, (-1.75, -1.35, 0.62), (-0.95, 0, 0.20), 44, 3), (0.62, (0.18, -1.95, 0.55), (0.02, 0, -0.02), 42, 0), (1, (0.30, -1.97, 0.48), (0.02, 0, -0.03), 41.7, 0)], how="inout"), cam_to=t + 0.45)
     f.event("whoosh", a + 0.4, 0.7, -3)
     f.event("roll", a, t - a, 0)
     f.event("clear", t + 0.25, 0, -4)
@@ -271,7 +281,7 @@ def film(f):
     a, b = cut["warm"], cut["clear"]
     s.add("coil", r=0.085, wire=0.009, length=0.62, turns=9, at=(-0.31, 0.05, 0.585), rot=(0, 90, 0))
     s.add("suitcase", scale=1.55, at=(0, 0.25, -0.42), ribs=9)
-    for i, (x, z, q, n) in enumerate(((-0.24, -0.17, 0.105, 22), (-0.055, -0.105, 0.082, 17), (0.12, -0.18, 0.100, 21), (0.285, -0.09, 0.070, 14))):
+    for i, (x, z, q, n) in enumerate(((-0.24, -0.17, 0.105, 22), (-0.055, -0.105, 0.082, 17), (0.12, -0.18, 0.100, 21))):
         g = s.add("gear", r=q, teeth=n, at=(x, 0.10, z), d=0.02)
         g.drive = (lambda sg, k: (lambda t: {"rot": (0, sg * 520 / k * t, 0)}))((-1) ** i, n)
     for row, (txt, z, ww) in enumerate((("WARM", 0.30, 0.44), ("UP", 0.075, 0.24))):
@@ -281,7 +291,7 @@ def film(f):
             t0 = a + 0.10 + 0.20 * (i + 4 * row)
             s.tint(q, t0, t0 + 0.45, "warm", 1.0)
             f.key("WARM UP", a + 0.4, b, q)
-    f.shot("warm", a, "xray", s, f.path([(0, (-0.70, -1.12, 0.88), (-0.045, 0, 0.20), 31, -3), (1, (0.16, -1.16, 0.62), (0.008, 0, 0.18), 27.4, 0)], how="out"), paper=[(a, (0.90, 0.95, 0.98)), (b, (1.0, 0.93, 0.80))])
+    f.shot("warm", a, "xray", s, f.path([(0, (-0.70, -1.12, 0.88), (-0.045, 0, 0.17), 33.5, -3), (1, (0.16, -1.16, 0.62), (0.008, 0, 0.15), 30, 0)], how="out"), paper=[(a, (0.90, 0.95, 0.98)), (b, (1.0, 0.93, 0.80))])
     f.event("warm", a, b - a, 4)
 
     # ---------- scan again: INBOX
@@ -312,12 +322,14 @@ def film(f):
     a, b = cut["offer"], f.duration
     t1, t2, t3, t4 = w("free") - 0.02, w(("start", 1)), w("paise"), w("jab")
     case = s.add("suitcase", w=0.62, h=0.92, d=0.27, ribs=9, color=TEAL, at=(0, 0.06, -0.06))
-    rows = [("FREE MEIN", 0.142, 0.51, 0.632, t1, "good"), ("START KARO", 0.152, 0.52, 0.462, t2, "good"), ("mailinfra.co", 0.088, 0.52, 0.330, t2 + 0.55, None),
-            ("PAISE TAB,", 0.072, 0.40, 0.200, t3, None), ("JAB KAAM KARE", 0.072, 0.50, 0.105, t4, None)]
+    rows = [("FREE MEIN", 0.128, 0.50, 0.672, t1, "good"), ("START KARO", 0.128, 0.50, 0.520, t2, "good"), ("mailinfra.co", 0.108, 0.53, 0.376, t2 + 0.55, None),
+            ("PAISE TAB,", 0.072, 0.40, 0.260, t3, None), ("JAB KAAM KARE", 0.072, 0.50, 0.165, t4, None)]
     for k, (txt, h, ww, z, t, col) in enumerate(rows):
         side = (-1) ** k
-        th = s.add("word", text=txt, height=h, depth=0.045 if k < 2 else 0.03, width=ww, at=(side * 1.1, -0.04, z), density=50 if k < 2 else 85)
-        s.move(th, t - 0.22, t + 0.10, at=(0, -0.04, z), ease="out")
+        th = s.add("word", text=txt, height=h, depth=0.045 if k < 2 else 0.03, width=ww, at=(side * 0.34, -0.04, z), density=50 if k < 2 else 85)
+        s.show(th, 0, False)
+        s.show(th, t - 0.12, True)
+        s.move(th, t - 0.12, t + 0.14, at=(0, -0.04, z), ease="out")
         if col:
             s.tint(th, 0, 0.01, col, 1.0)
         f.key(txt, t + 0.12, b, th)
@@ -329,12 +341,12 @@ def film(f):
         s.add("box", at=(0, 0.06 + y, -0.135), w=3.0, d=0.012, h=0.055, matter="metal", solid=60)
     r = np.random.default_rng(3)
     for i in range(16):
-        x, z = (-1) ** i * r.uniform(.38, .62), r.uniform(-.6, 1.0)
+        x, z = (-1) ** i * r.uniform(.56, .80), r.uniform(-.6, 1.0)
         e = s.add("envelope", w=0.17, h=0.115, seed=i % 4, at=(x, 0.55 + 0.05 * (i % 5), z), rot=(r.uniform(-15, 15), r.uniform(-25, 25), r.uniform(-20, 20)))
         e.drive = (lambda k: (lambda t: {"at": (0.05 * math.sin(t * 0.7 + k), 0, 0.24 * (t - a)), "rot": (0, 9 * math.sin(t * 0.8 + k), 0)}))(i)
     for i, (x, z, q, n) in enumerate(((-0.215, 0.875, 0.040, 16), (0.215, 0.040, 0.034, 14))):
         s.add("gear", r=q, teeth=n, at=(x, 0.08, z)).drive = lambda t: {"rot": (0, 60 * t, 0)}
-    f.shot("offer", a, "xray", s, f.path([(0, (-0.75, -1.50, 0.85), (0, 0, 0.47), 28, -4), (0.35, (0.02, -1.80, 0.52), (0, 0, 0.335), 24.5, 0), (1, (0.36, -1.74, 0.36), (0, 0, 0.330), 24.0, 0)], how="out"), paper=(1.0, 0.965, 0.90))
+    f.shot("offer", a, "xray", s, f.path([(0, (-0.75, -1.50, 0.85), (0, 0, 0.50), 28, -4), (0.35, (0.02, -1.80, 0.52), (0, 0, 0.350), 24.5, 0), (1, (0.36, -1.74, 0.36), (0, 0, 0.345), 24.0, 0)], how="out"), paper=(1.0, 0.965, 0.90))
     f.event("reveal", a, 0.5, 0)
     f.event("clear", b - 1.15, 0, -2)
     f.room(0, 1.0, "hall")

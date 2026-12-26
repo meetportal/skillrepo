@@ -375,7 +375,7 @@ def frame_image(f, frame, subs=8, size=(W, H)):
             img = bar(img, float(xs[len(xs) // 2]) * k, 4.5, g, s.get("bar_colour", (0.75, 0.95, 1.0)), lean)
     if s["kind"] != "xray":
         gr = grain(frame, *size)[0]
-        img = np.maximum(0, img + (0.0016 + 0.012 * np.sqrt(np.clip(img, 0, 1))) * gr[..., None])
+        img = np.maximum(0, img + (0.0002 + 0.0045 * np.sqrt(np.clip(img, 0, 1))) * gr[..., None])
     hook = getattr(f, "develop", None)                                  # a film may add its own last touch
     if hook:
         img = hook(f, s, frame, img)

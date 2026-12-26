@@ -199,6 +199,7 @@ def main():
     ap.add_argument("--spp", type=int, default=0, help="0: 10 for moving frames, 40 for plates")
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--scale", type=float, default=1.0)
+    ap.add_argument("--only", help="one layer: full clean key key-lit depth")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--part", default="0/1", help="for a second worker: 1/2 takes every second frame")
     a = ap.parse_args()
@@ -224,6 +225,8 @@ def main():
             if s.get("still") and s.get("lit"):
                 lay += [k + "-lit" for k in lay]
             jobs += [(s, x, i, k) for k in lay]
+    if a.only:
+        jobs = [j for j in jobs if j[3] == a.only]
     p, q = (int(v) for v in a.part.split("/"))
     jobs = jobs[p::q]
     stage, last, t0 = None, None, time.time()
