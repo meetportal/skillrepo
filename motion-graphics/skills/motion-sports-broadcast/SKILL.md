@@ -1,125 +1,166 @@
 ---
 name: motion-sports-broadcast
-description: Make voiced live sports broadcast reels (1080x1920, 30 fps) in Remotion with no footage, for any topic. A football pitch seen from a tilted broadcast camera with stands and ad boards, a score bug where the score is told with ball markers instead of digits, a lower third that names each beat, a replay stinger wipe, and a yellow telestrator that draws circles, passing arrows and a shooting lane on the frozen pitch before the play runs into the goal. Use for play-by-play stories, "what went wrong and how to fix it" breakdowns and comeback arcs, in Hinglish or English.
+description: Film a live match the way television shoots it (1080x1920, 30 fps, voiced), with no footage. A photoreal arena with a dressed crowd that hushes, holds its head and jumps, long lenses, slow motion, a replay with a drawn line on the frozen picture, a lens inside the pocket, LED walls that answer every verdict, own broadcast graphics without digits. Ready place - a cue-sport final at night where the ball is the email; any other sport or contest by writing a place. Blender traces plates once, a developer step adds balls, cues, light, crowd and graphics in minutes. Use for play-by-play stories, first try and second try, "what went wrong", comebacks, rituals of quiet and tension, in English or Hinglish.
 ---
 
 # motion-sports-broadcast
 
-> **Build to `motion-build`.** This skill supplies the device, the scene ideas and the code starting point. Where it names fonts, text sizes, colours, safe zones, an end card, a script length or stock sounds, `motion-build`, `motion-brief`, `motion-voice` and `motion-sound` win: no Poppins or Lora, no `EndCard`, no library music.
+> **Build to `motion-build`.** Safe zones, words and the ending come from there: no digits, no end card, no music, the brand is Mailinfra, no Poppins or Lora.
 
-The match is the argument: the first play is the problem (the runner trips and the ball rolls into the wrong net), the replay wipe is the turn, the telestrator is the explanation, and the second play is the fix scoring. New ideas need new plays and new goal labels; the pitch, broadcast camera, score bug, lower third, replay wipe and telestrator stay.
+You run the TV truck at a final. Something small is about to decide everything, the hall holds its breath, and the cameras are in places nobody in the hall can be. Decide first what the ball is, what the two goals are, and which single moment people will want to see again. Words come after that.
 
-Starter: `studio/src/v4/starter-sports-broadcast/` (composition `SportsBroadcast`, sample English script in its `script.json`, placeholder word timings in `studio/public/vo/starter-sports-broadcast/words.json`). Start a reel with `python3 tools/new_reel.py --from sports-broadcast --id <NN>-<language>-<slug> --comp <Name>` and follow "Make a new reel in any style" in the README. Preview a script before voicing it with `python3 tools/sample_words.py reels/<id>/script.json --out studio/public/vo/<id>/words.json`.
+## What went wrong in the first films, so do not repeat it
 
-Example reel: `reels/46-english-sports-broadcast/` (code in `studio/src/v4/reel46`), voiced from the starter's sample script.
+`reels/46` and `reels/108`: drawn figures on an empty green pitch, one tilted view for most of the film, words of 50 px in four boxes at once, goal and miss in the same light, a crowd of paper dolls that never cared, a card with a list as the ending. `check` reports most of this. Traps met while building this version are at the end.
 
-## Design system
+## The story in pictures
 
-| Token | Value | Use |
+| Beat | Picture | Tricks that carry it |
 |---|---|---|
-| Grass | `GRASS` `#2E8B3E` and `GRASS_DARK` `#267A35` mowing stripes, turf noise | the pitch, `Pitch` |
-| Lines | `LINE`, 8 px white | touchlines, boxes, centre circle |
-| Stands | dark navy tiers with crowd noise that shifts every 8 frames, ad boards (`MATCH DAY`, `COLD EMAIL CUP`, `LIVE`) | `Stand`, behind and around the pitch |
-| Problem | `HOME` `#E0453A` runner kit, `BAD` `#F0465A` SPAM goal and banner | the failing play |
-| Fix | `AWAY` (brand blue) kit, `GOOD` `#2FCB8B` INBOX goal and banner | the winning play |
-| Telestrator | `TELE` `#FFE03A` with glow and a drop shadow | circles, arrows, lanes |
-| Graphics | `BUG` `#0F1626` glass bug, white lower-third bar with a colour tab | broadcast chrome |
+| Hush | the ball fills the frame, the tip trembles in front of it, QUIET on the wall behind | something moves in frame zero |
+| Place | the whole arena once, wide, from the player's end | the big screen names what is played for |
+| Duel | face to face over the ball | the only face, half in the dark, out of focus |
+| Cause | the ball turns and shows its sender | the object itself carries the words, as big as the screen |
+| Fear | from behind the spectators | hands go to heads before the ball has fallen |
+| Verdict | the bad goal | red light in a sixth of a second, whole hall, one word |
+| Damage | from above, what was dragged along follows | slow, silent, one after the other |
+| Turn | replay wipe, the balls run backwards, a line is drawn to the right goal | the same table, calm light |
+| Fix | the same ball with another sender, small calm strokes | a warm-up you can see |
+| Chase | the camera flies with the rolling ball | the one shot with parallax |
+| Signature | the lens sits inside the goal, the ball hangs on the lip, and drops past us | hold it a third of a second too long |
+| Joy | the same crowd, now jumping, paper in the light | the mirror of Fear |
+| Offer | big screen in two or three beats, the hall still living | tilt up, then one other angle |
 
-- Type: Poppins Black and ExtraBold, upper case. Lower third title 72 px, sub 52 px, score bug team names 56 px, banners 170 px, replay 170 px, goal boards 72 px.
-- Motion: the lower third wipes in from the left over 12 frames (expo out) and only re-animates when its title changes; banners stretch in skewed with a shine sweep; the replay wipe is a diagonal red, white, navy, white, blue band crossing in 18 frames; telestrator strokes draw over 10 to 16 frames (in-out) and arrowheads pop at the end; camera moves 12 to 30 frames; small shakes on the trip, the spam goal and the inbox goal.
+- **The same object fails and wins.** Bad and good differ in sender, speed, light, crowd and sound.
+- **One word per picture**, on the object, on a wall, on the big screen or on one slab. Never two places at once.
+- **Every verdict is answered** by lamps, screens, crowd and sound within five frames.
+- Shots of 1.2 to 3 s; the longest view under a quarter of the film. Neighbours differ by a factor of 1.6 in size or 25 degrees.
+- A slow-motion factor per shot (`clock`), never a slowed-down video.
 
-## Layout
+Other stories this skill can tell: a penalty in the rain (keeper = filter), a last throw of darts (the board = the inbox), a chess clock (warm-up = patience), a relay whose baton is the invoice, a kite duel over roofs (film B, `reels/217-hinglish-sports-broadcast`), a cooking or typing contest covered like a final. A script that whispers fits better than one that shouts.
 
-World coordinates: the pitch runs `x` 40 to 1040, `y` 150 (INBOX goal, far end) to 2850 (SPAM goal, near end). `Broadcast` tilts the world by `TILT` 26 degrees with perspective 2400 and puts the camera point (`cam.x`, `cam.y`) at screen (540, 1000); raise `cam.y` to move the view toward the near end. Players, balls and goals are `Upright` billboards that stand on their world point (feet at the point) with a ground `Shadow`.
+## How it works
 
-Screen: score bug top left at `y` 250, telestrator chip top right at `y` 270, lower third at `y` 1470, banners centred at `y` 860 (problem) or 1180 (when the goal must stay visible above it). Keep the net that scores above the lower third in the goal shots: camera `y` about 2410 for the near goal, about 500 for the far goal at scale 1.
+TV cameras stand on tripods: pan, tilt and zoom show no parallax. So Blender traces one wide clean **plate** per camera and light state, with position and normal of every pixel, and a **probe**, the panorama the ball sees. `cast_live.py`, an own small ray tracer, puts balls and cues in with real reflection, shadow, lens and motion blur. Pan, zoom, shake, light changes, slow motion, graphics, grade and timing are free afterwards. People who move are a small **layer** of their own. One shot per film may really travel (**dolly**).
 
-## Components (`studio/src/v4/kits/sports-broadcast.tsx`)
+| File | Does |
+|---|---|
+| `tools/cast.sh` | every step |
+| `tools/cast_core.py` | film file, clock, cameras |
+| `tools/cast_places.py`, `cast_arena.py` | set building helpers; the arena, table, ball and cue pictures |
+| `tools/cast_people.py` | people: body, clothes, hair, skin, poses (CC0 data, own skinning) |
+| `tools/cast_sim.py`, `cast_arena_play.py` | ball physics and rolling, how a cue is played |
+| `tools/cast_render.py` | Blender: plates, probes, layers, dolly |
+| `tools/cast_live.py`, `cast_dev.py`, `cast_film.py`, `cast_gfx.py` | balls and cues, film curve, frame assembly, graphics |
+| `tools/cast_check.py`, `cast_voice.py`, `cast_events.py`, `cast_sound.py`, `cast_finish.py` | plan check, voice cut from old tracks, sound, delivery copies |
 
-| Component | Props | For |
-|---|---|---|
-| `Broadcast` | `cam` (`{x, y, s}`), `shake`, `f`, children | the tilted 3D world |
-| `camShot` | `f`, `shots` (`{at, x, y, s, dur}`) | eased camera between keys |
-| `Stand`, `Pitch` | `f`, `boards` | stadium, ad boards and the field |
-| `Goal` | `x`, `y`, `label`, `color`, `f`, `rippleAt` | a goal with a label board; the net bulges and glows on `rippleAt` |
-| `Player` | `x`, `y`, `kit`, `trim`, `f`, `pose` (run, stand, trip, down, jump, kick), `speed`, `fall`, `facing`, `scale`, `badge` | billboard footballer with a run cycle |
-| `Ball` | `x`, `y`, `z` (height), `f`, `scale` | spinning ball with a ground shadow |
-| `along` | `pts`, `u` | position along a polyline for passes |
-| `TeleCircle`, `TeleArrow`, `TeleLane` | `f`, `at`, positions, `dashed`, `bend`, `fade` | telestrator drawings in world space, so they sit on the grass under perspective |
-| `TeleChip` | `f`, `at`, `outAt`, `text` | the ANALYSIS pen chip |
-| `ScoreBug` | `f`, `home` and `away` (`{name, color, balls: frames}`) | team rows; each frame in `balls` adds a glowing ball marker and flashes the row |
-| `LowerThird` | `f`, `items` (`{at, title, sub, color, logo}`), `outAt`, `top` | the beat names; `logo` adds the Mail Infra logo |
-| `Banner`, `ReplayWipe`, `SpeedLines`, `Confetti`, `BroadcastFrame` | `f`, `at` | goal banners, the stinger, the sprint, the celebration, the vignette |
+A film is three files in `reels/<id>/`: `film.json` (shots, cameras, light, graphics), `play.py` (what happens, without Blender: `live`, `effects`, `sounds`), `place.py` (the set in Blender: `build`, `animate`, `textures`). Heavy files live in `out/cast/<id>/`.
 
-## Scene grammar
+## Steps
 
-| Scene | Job | Pitch | Timing |
-|---|---|---|---|
-| Kickoff | the setup | camera tracks the red runner up from his own goal (labelled SPAM), lower third names him | first word |
-| Too fast | the cause | speed lines, faster run cycle, lower third in red | on "fast" |
-| Down | the failure | trip, shake, the ball rolls back into the SPAM net, SPAM banner, the bug's SPAM row gets a marker | ball in the net on "spam" |
-| Replay | the turn | `ReplayWipe` covers the cut; the second half starts under it with the blue team on the far half | on "but" |
-| Telestrator | the fix, decisive event | ANALYSIS chip, a circle under each blue player (one per separate thing), dashed passing arrows (gradual steps), a lane and a shot arrow to the INBOX goal | one drawing per fix word |
-| Goal | the payoff | the drawings fade, the ball follows the arrows, the net ripples, INBOX banner, confetti, the bug's INBOX row gets a marker | ball in the net on "inbox" |
-| Celebration | brand | players run to the goal and jump, lower third "what a setup" with the logo | on the brand words |
-| End card | CTA | `EndCard reveal="dissolve" top={420}` | at the URL word |
+```bash
+tools/cast.sh setup                                # once per machine, about 3 minutes
+tools/cast.sh new 220-english-my-final             # copies the starter: a complete 28 s film
+tools/cast.sh check 220-english-my-final           # until "no problems"
+tools/cast.sh look 220-english-my-final 2.0        # a rough frame of the set in seconds (no balls, no graphics)
+tools/cast.sh draft 220-english-my-final           # small plates and layers of the whole film
+tools/cast.sh sheet 220-english-my-final --draft   # one picture of every shot; stills <id> 4.1 '{"word": 26}' --draft
+tools/cast.sh animatic 220-english-my-final        # draft film with sound
+tools/cast.sh all 220-english-my-final             # final plates, probes, layers, dolly; also "all <id> <shot>"
+tools/cast.sh film 220-english-my-final            # develop: out/cast/<id>/raw.mp4
+tools/cast.sh finish 220-english-my-final my-name  # sound, two copies, loudness, qa, flashes, contact sheets
+```
 
-## Writing a script for this style
+Voice first: `studio/public/vo/<id>/vo.wav` and `words.json` (`motion-voice`, or a cut from old tracks with `voice.json` and `cast_voice.py`). `film.json` may borrow a voice with `"voice": "<other id>"`. Every step skips what exists; when a camera changes, its old plates are thrown away by themselves, **when light, set or people change delete `out/cast/<id>/light/<shot>` yourself**. In a remote session run long steps detached and wait in the same turn.
 
-- 35 to 45 words in commentary voice: "here comes", "he's down", "watch this play", "and it's in".
-- One failing play, one replay line, three telestrator beats at most, one goal.
-- Lower third titles at most 18 characters, subs at most 22.
-- No numbers on screen: no clock, no score digits, no shirt numbers. The score is ball markers in the bug.
+TIMES
 
-## Variations
+## film.json
 
-- Basketball court: the same camera over a wooden floor, hoops instead of goals.
-- A race: lanes and a finish line, the telestrator marks pacing.
-- Penalty shootout: each fix is one penalty that lands, the bug fills with markers.
-- Night match: floodlight glare in the corners, darker grass.
-- Topics that fit: deliverability comebacks, "the play that saved our launch", process breakdowns, team setups.
+```json
+{"duration": 28.4, "vo_at": 0.1,
+ "light": [{"at": 0, "state": "calm"}, {"at": {"word": 26}, "state": "spam", "secs": 0.16}],
+ "grade": {"all": {"contrast": 1.04, "ev": 0.2}, "grain": 0.011},
+ "shots": [{"name": "hook", "from": 0, "what": "ball, tip, QUIET", "hide": ["player"], "probes": [[0, -0.72, 0.0286]],
+            "cam": {"at": [0, -1.07, 0.066], "to": [0, -0.72, 0.085], "mm": 54, "f": 22, "focus": [0, -0.745, 0.03]},
+            "reads": [{"text": "QUIET", "at": [0, 6.35, 1.98], "h": 0.76, "w": 2.0}]}],
+ "graphics": [{"kind": "slab", "text": "SPAM", "tone": "bad", "size": 300, "y": 1290, "align": "centre", "at": {"word": 26}, "until": {"line": 6}}]}
+```
+
+A moment is seconds, or `{"word": i}`, `{"line": n}`, `{"shot": "name"}`, each with `"end": true` and `"plus": s`.
+
+| shot key | meaning |
+|---|---|
+| `mode` | `tripod` (default) or `dolly` (at most one, 1 to 2 s) |
+| `cam` | `at`, `to` in metres, `mm` (36 mm on the long side; 25 wide, 85 macro), `f`, `focus` point or metres |
+| `keys` | later camera values: `{"u": 0..1 or "when": moment, "to", "mm", ..., "ease"}`; a tripod may change `to`, `mm`, `roll`, never `at` |
+| `follow` | true: `at` and `to` are offsets from the first live thing, `"focus": "it"`; for the dolly |
+| `hand`, `shake` | operator's hands 0 to 1 (0.35); blows `[{"at", "px", "secs"}]` |
+| `light` | own light state for the shot; otherwise the film's `light` list |
+| `clock` | `[[moment, action second], ...]`: slope below 1 is slow motion, backwards is a rewind |
+| `probes` | points where the ball will be; two where it travels far, one more inside a pocket |
+| `layers` | `[{"name", "of": group, "scale": 0.4, "spp": 20, "soft": 1, "box": [x0, y0, x1, y1]}]` moving people |
+| `hide` | groups or objects that are not in this shot |
+| `reads` | words that live in the world, so that `check` can measure them |
+| `spp`, `scale` | samples of the plate (40), size of dolly frames (0.5) |
+
+Graphics: `chip slab tag meter line ring wipe`, described at the top of `tools/cast_gfx.py`. `line` and `ring` lie on the cloth in metres; `tag` hangs on a live thing (`"on": "ball1"`).
+
+## Light
+
+States are written in `place.py`: `{"calm": {"lamps": {"key": 1, "crowd": [0.5, 0.35, 0.35]}, "screens": {"band": "quiet", "big": "b_live"}}}`. A lamp takes a level or a colour. Names in the arena: `key rim crowd crowdl beam flood bad good plain`, screens `ring band big`.
+
+- Key warm and from above, crowd cool and three stops darker. Lit evenly, the crowd looks like a game.
+- Red verdict: key down to a third, rims and crowd red. Green verdict: key up, beams up.
+- A lamp that shines on the ball from 5 cm (the rings in the pockets) needs a tenth of what looks right on the plate.
+- Cut on a light change or let it take 0.12 to 0.2 s. No flicker.
+
+## People
+
+`people.cast(n)` makes different ones; `S.crowd(seats)` seats them, `S.mood(t, "hush" | "shock" | "joy", since)` moves them. A single figure: `Person(...)`, `pose(watch=0.4, cheer=0.6)` or a dict with `spine`, `head`, `hand`, `elbow`, `sit`, `curl`. They hold up in half light, from behind, or out of focus, also large. Never sharp and close.
+
+## Another sport or place
+
+Write `place.py` with `build(F)` that starts from `cp.Set()` and returns it. The hall (`arena.hall(S)`) works without the table.
+
+```python
+import cast_arena as arena, cast_places as cp
+def build(F):
+    S = cp.Set(); arena.hall(S, crowd=14)
+    S.box("plinth", (1, 1, 0.8), (0, 0, -0.4), S.mat("oak", (0.2, 0.1, 0.05), 0.4), bevel=0.01)
+    S.states_from({"calm": {"screens": {"band": "hush"}}}, {"black": arena.plain((0, 0, 0)), "hush": arena.band("QUIET", (4, 22, 84), (245, 244, 238))})
+    return S
+```
+
+Things that move and are not balls or cues become a group (`S.groups["kites"] = [...]`), move in `animate(S, F, s, t)` and are named in `layers`. Rain, dust, paper and strings are drawn in `effects` (see `confetti` in the starter): `cam.px([x, y, z])` tells where and how far. Large surfaces take `S.surface(<Poly Haven name>)`, fetched with `tools/cast_setup.py tex:<name>`.
 
 ## Sound
 
-`10-swell` crowd at kickoff and on the goal, `12-wipe` for each lower third, `15-whoosh` on the sprint, `09-thud` on the trip, `09-buzzer` plus `12-thump` on the spam goal, `15-sweep` under the replay wipe, `13-marker-short` and `13-marker` for each telestrator stroke, `05-tick` on the passes, `08-whip` for the shot, `14-hit` on the inbox goal (the biggest accent), `05-sting` on the end card.
+`play.py: sounds(F)` returns events from the same clock as the picture; kinds are listed at the top of `cast_sound.py`. The room is the instrument: hush before the stroke, one dry click, the drop, then everybody. Nothing plays under a verdict word but the blow itself. Crowd voices are synthetic: keep them short, or behind claps. You cannot hear: read the report and say that sound was only measured.
 
 ## Checks
 
-- Every player's feet touch its shadow (billboards stand on their point).
-- The scoring net is visible above the lower third and the banner on both goals.
-- Telestrator drawings start on their words and never cover the lower third.
-- Nothing important outside `x` 60 to 1020 and `y` 250 to 1650; the bug and chip never overlap.
-- No digits anywhere: ad boards, bug and lower thirds use words.
+- [ ] `check` prints no problem
+- [ ] the sheet at thumb size: no two shots look alike, bad and good are clear without a word
+- [ ] every frame of the chase and of the signature shot at full size
+- [ ] the ball never touches a cushion it should not: distance of its path to the jaws is at least its radius
+- [ ] slabs and chips cover neither the goal nor the ball at the moment that counts
+- [ ] type on a ball stands upright in the frame that shows it (`"show": [action second, compass angle]` in the starter's `play.py`)
+- [ ] `finish`: about -14 LUFS, peak at or under -1 dB, no strobing; look at each frame `flashes.py` names
 
-## Pitfalls
+## Traps already paid for
 
-- `Upright` children anchor at their bottom centre; wrapping them in another positioned box with `bottom: 0` lifts them off the grass.
-- `Broadcast` uses CSS 3D (`preserve-3d`); an element with `overflow: hidden`, `filter` or `opacity` below 1 between the world and a billboard flattens it. Put shadows and glows on the inner element.
-- Large camera scales below about 0.8 show the stands as a dark band at the top and make players small; frame the action, not the whole pitch.
-- `LowerThird` treats consecutive items with the same title as one card; add a `sub` on a later item to extend it without re-wiping.
+- This machine traces about half a million samples a second. A full frame per frame of film is out of the question; think in plates.
+- A crowd that stands between the lens and the play hides it. Put the camera over the heads.
+- LED walls show words cut by the frame. Give walls near the edge a picture without type.
+- Glowing parts and pale cloth burn out: watch exposure in the brightest state first.
+- In a travelling shot the objects must be traced with the camera's own movement during the shutter, or they smear. The engine does this in `ride`; keep it if you change the tracer.
 
-## Premium kit
+## Limits
 
-`studio/src/v4/kits/golf-broadcast-pro.tsx` turns the broadcast into a hushed precision sport: a televised putt on a golden-hour green, built on `kits/premium.tsx`. Use it when the script whispers ("quiet, please", "lovely posture", "look at that roll") instead of shouting play-by-play. The football kit above stays for loud matches.
+- Live things are balls and cones only. Everything else is a layer or drawn in `effects`.
+- The spectators in a plate stand still; only a layer moves. In shots under two seconds with a soft background nobody notices.
+- Reflections of the ball in polished wood are missing.
+- No walking people, no faces in focus, no cloth in the wind.
 
-The world is a real 3D ground plane, not a flat drawing. Every shot is a `Lens` (camera position, yaw, pitch, focal length); the green, fringe, pond, bunker, cup, trees, rope line and gallery are projected through it, so a camera move is a lens keyframe and parallax comes for free. The ball, the tracer and the aim line live in the same world, so they stay glued to the grass while the camera moves.
-
-| Component | Props | For |
-|---|---|---|
-| `Lens`, `project`, `polyPath`, `linePath`, `lensAt` | `lens`, world points `v3(x, y, z)` in metres, keys `{at, x, y, z, yaw, pitch, F}` | the camera; `lensAt` eases between keys |
-| `Course` | `lens`, `f`, `id`, `mood` (`MOOD.gold` or `MOOD.amber`), `green`, `pond`, `bunker`, `fairway` (`Blob`s), `cup` (`{x, z, flagText}`), `gallery` (`{z, x0, x1, rows, seed, pose(i)}`), `stakes`, `under`, children | the whole place: sky and low sun, tree line with haze, striped green, water with glints, red penalty stakes, rope line and a crowd that reacts |
-| `Fan` | `pose` (watch, cover, peek, mouth, head, cheer, clap), `mix`, `shirt`, `skin`, `hat` | one spectator; `mix` blends from watching to the reaction |
-| `Golfer` | `swing` (radians of the pendulum), `ball` (`{x, spin}` in cm along the line) | front-on player over the putt, rim-lit from the top left |
-| `HeroBall`, `BallDisc` | `r`, `spin`, `lines` (print) | the macro ball with dimples and printed text; the small ball in wide shots |
-| `PutterHead` | `label`, `tone` (steel, brass), `labelColor`, `w` | the macro mallet with the domain stamped on top |
-| `Tracer`, `AimLine`, `Splash`, `bez`, `bezRange` | `lens`, world path | the ball trace, the dotted read, the water splash, paths as bezier curves |
-| `Tag` | `x`, `y`, `dx`, `dy`, `text`, `color`, `icon` (ball, flag, none) | augmented labels pinned to the ball, the pond and the flag |
-| `LiveBug`, `CornerChip`, `LowerThird`, `Slab`, `ReplayWipe`, `Commentary` | `f`, `at`, text props | broadcast chrome: player bug with outcome dots, SLO-MO chip, lower thirds (`logo` adds the Mailinfra logo), skewed result slabs, the replay stinger, word-lit commentary captions |
-| `TeleCircle`, `TeleLine` | `f`, `at`, screen geometry | telestrator rings and lines |
-| `WarmMeter`, `ReplyCard`, `Headcover`, `Leaderboard` | `f`, `at`, content | the warm-up stat card, the reply as a broadcast card, caddie bag headcovers, the course leaderboard whose plates slide in for the call to action |
-
-Scene grammar with this kit: the hook is the marshal's QUIET PLEASE paddle in front of the player; macros on the ball (subject line printed on it) and the putter (domain stamped on it); the gallery covers its eyes; a high camera follows the red tracer off the green into a pond tagged SPAM; the replay wipe opens a warmer second green; a new putter stamped with a sending domain takes practice strokes while the warm-up meter fills; a slow-motion stroke; a tracking dolly behind the ball into the cup tagged INBOX; the reply card; the caddie bag carries the domains and the Mailinfra panel; the leaderboard spells the offer.
-
-Example reel: `reels/108-english-sports-broadcast/` (code in `studio/src/v4/reel108`, composition `QuietPlease`). Start a new one by copying that folder, then change `timing.ts` (word indices), the lens keys, the labels and the plates.
-
-Pitfalls: keep the camera pitched down 0.5 to 0.8 radians for the high shots, or the whole green collapses into a thin band; tags and slabs start below the bug (y 430 or lower); a `Course` `id` must be unique per frame because the gradients and clip paths use it; the ball and cup are drawn about four times real size so they read on a phone.
+The drawn football pitch (`kits/sports-broadcast.tsx`) and golf green (`kits/golf-broadcast-pro.tsx`) still serve for a storyboard; do not deliver them.

@@ -119,7 +119,8 @@ class Table:
                     c = self.pockets[pk]
                     vz -= 9.81 * dt; z += vz * dt
                     xy = xy + vxy * dt
-                    d = xy - c; L = np.hypot(*d); lim = 0.062 - R      # the wall of the cup
+                    d = xy - c; L = np.hypot(*d); lim = 0.062 - R      # the wall of the cup, reached from the lip in a tenth of a second
+                    lim += max(0.0, 0.050 * (1 - (f / RATE - ti) / 0.10))
                     if L > lim:
                         nrm = d / L; xy = c + nrm * lim; vn = vxy @ nrm
                         if vn > 0: vxy = vxy - 1.35 * vn * nrm; w *= 0.8

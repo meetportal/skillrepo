@@ -2,7 +2,7 @@
 handed to Blender as meshes. No rig in the scene: a pose is numbers, the skinning is numpy, so a figure can move in every frame.
 
     P = Person("seat14", outfit="male_casualsuit04", hair="short02", skin="young_african_male", dye=(0.1,0.1,0.14))
-    verts = P.pose(watch=0.4, hands_head=0.6)          # mix of named poses, metres, z up, facing -y, feet near z 0
+    verts = P.pose(watch=0.4, hands_head=0.6)          # mix of named poses, metres, z up, facing -y, hips near z 0 (shift up by the lowest z)
     obj = P.to_blender(verts)                          # an object with the parts as material slots; P.update(obj, verts) later
 
 Body axes inside this file: x = the figure's left, y = up, z = forward, unit 1 dm (MakeHuman)."""
@@ -203,7 +203,7 @@ class Person:
             if m[0] == "upperarm01":
                 s = 1 if side == "L" else -1
                 ref, h = p["hand" + side] if "hand" + side in p else p["hand"]
-                e = np.array(p.get("elbow" + side, p["elbow"]), float) * (s, 1, 1)
+                e = np.array(p.get("elbow" + side, p.get("elbow", (1, -0.5, 0))), float) * (s, 1, 1)
                 if ref == "head":
                     goal = X["head"] + R["head"] @ (np.array(h) * (s, 1, 1) * sc)
                 elif ref == "hip":

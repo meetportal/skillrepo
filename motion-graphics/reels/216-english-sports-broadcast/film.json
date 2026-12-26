@@ -312,8 +312,9 @@
     {
      "name": "near",
      "of": "fans_pit",
-     "scale": 0.4,
-     "spp": 12
+     "scale": 0.42,
+     "spp": 20,
+     "soft": 1.0
     }
    ],
    "probes": [
@@ -325,18 +326,18 @@
    ],
    "cam": {
     "at": [
-     0.35,
-     6.2,
-     1.75
+     0.3,
+     6.15,
+     2.55
     ],
     "to": [
-     0.0,
-     0.0,
-     0.25
+     0,
+     0.95,
+     -0.05
     ],
-    "mm": 46,
-    "f": 2.8,
-    "focus": 5.6
+    "mm": 43,
+    "f": 5.6,
+    "focus": 6.4
    },
    "hide": [
     "winner"
@@ -750,8 +751,8 @@
      0.028
     ],
     "to": [
-     0.612,
-     1.262,
+     0.606,
+     1.268,
      0.0235
     ],
     "mm": 25,
@@ -767,7 +768,8 @@
     2.6,
     0.63,
     0
-   ]
+   ],
+   "slack": 0.03
   },
   {
    "name": "reply",
@@ -781,24 +783,25 @@
    "layers": [
     {
      "name": "near",
-     "of": "fans_pit",
-     "scale": 0.4,
-     "spp": 12
+     "of": "fans_low",
+     "scale": 0.42,
+     "spp": 20,
+     "soft": 0.8
     }
    ],
    "cam": {
     "at": [
-     0.15,
-     6.3,
-     1.5
+     0.05,
+     6.2,
+     2.0
     ],
     "to": [
-     0.02,
+     0.0,
      3.45,
-     2.45
+     2.75
     ],
-    "mm": 23,
-    "f": 2.8,
+    "mm": 18.5,
+    "f": 5.6,
     "focus": 3.4
    },
    "reads": [
@@ -810,11 +813,12 @@
       3.05
      ],
      "h": 0.55,
-     "w": 1.5
+     "w": 1.7
     }
    ],
    "hide": [
-    "player"
+    "player",
+    "fans_pit"
    ],
    "paper": {
     "line": 10,
@@ -869,8 +873,8 @@
     {
      "name": "far",
      "of": "party",
-     "scale": 0.45,
-     "spp": 12
+     "scale": 0.4,
+     "spp": 10
     }
    ],
    "what": "tilt up to the big screen",
@@ -892,7 +896,8 @@
    "paper": {
     "line": 10,
     "plus": -0.2
-   }
+   },
+   "spp": 20
   },
   {
    "name": "pay",
@@ -929,7 +934,7 @@
      "name": "far",
      "of": "fans_far",
      "scale": 0.4,
-     "spp": 10
+     "spp": 12
     }
    ],
    "what": "from the cloth up to the screen",
@@ -1097,8 +1102,8 @@
    "kind": "slab",
    "text": "INBOX",
    "tone": "good",
-   "size": 300,
-   "y": 1290,
+   "size": 240,
+   "y": 640,
    "align": "centre",
    "at": {
     "word": 50,

@@ -116,14 +116,14 @@ class Lab:
                 o0, o1 = (self.ride(o, F.cam(s, t + k / cc.FPS * s.get("shutter", 1)), cam) for o, k in ((o0, -.25), (o1, .25)))
             P, N = g if g else (None, None); dep = np.full((cam.h, cam.w), 1e9, np.float32) if P is None else -((P - cam.at.astype(np.float32)) @ cam.B[:, 2].astype(np.float32))
             if P is not None: dep[np.abs(P).sum(-1) < 1e-9] = 1e9
-            self.live.frame(x, cam, o0, o1, self.mixed(s, t), P, N, dep, s.get("live_spp", 20), dark_reach(s))
+            self.live.frame(x, cam, o0, o1, self.mixed(s, t), P, N, dep, s.get("live_spp", 20), s.get("reach", 9.0), slack=s.get("slack", .004))
         for l in s.get("layers", []):
             p = d / f"{l['name']}_{f:05d}.exr"
             if not p.exists():
                 c = sorted(d.glob(f"{l['name']}_*.exr"), key=lambda q: abs(int(q.stem.split('_')[-1]) - f))
                 if not c: continue
                 p = c[0]
-            q = rgba(p); b = l.get("box", [0, 0, 1, 1]); x0, y0, x1, y1 = (round(v * m) for v, m in zip(b, (cam.w, cam.h) * 2)); q = cv2.resize(q, (x1 - x0, y1 - y0), interpolation=cv2.INTER_CUBIC).clip(0); y = x[y0:y1, x0:x1]; y *= 1 - q[..., 3:].clip(0, 1); y += q[..., :3]
+            q = rgba(p); q = cv2.GaussianBlur(q, (0, 0), l['soft']) if l.get('soft') else q; b = l.get("box", [0, 0, 1, 1]); x0, y0, x1, y1 = (round(v * m) for v, m in zip(b, (cam.w, cam.h) * 2)); q = cv2.resize(q, (x1 - x0, y1 - y0), interpolation=cv2.INTER_CUBIC).clip(0); y = x[y0:y1, x0:x1]; y *= 1 - q[..., 3:].clip(0, 1); y += q[..., :3]
         if hasattr(self.play, "effects") and not bare: x = self.play.effects(self, s, x, t, cam, g)
         return x, cam, s, t
 
@@ -143,9 +143,6 @@ class Lab:
 
     def place_of(self, s, n, t):
         o = [q for q in self.objects(s, t) if "ball" in q]; i = int(n[4:]) if n.startswith("ball") and n[4:] else 0; return np.array(o[i]["at"])
-
-
-def dark_reach(s): return s.get("reach", 9.0)
 
 
 _L = None

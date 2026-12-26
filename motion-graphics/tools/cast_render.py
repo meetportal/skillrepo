@@ -85,17 +85,20 @@ class Truck:
             d = self.folder(s); mid = (s["t0"] + s["t1"]) / 2; hid = self.group([l["of"] for l in s.get("layers", [])] + s.get("hide", []))
             for o in hid: o.hide_render = True
             if s["mode"] == "tripod":
-                c = self.film.master(s); (d / "master.json").write_text(json.dumps(dict(at=c.at.tolist(), B=c.B.tolist(), mm=c.mm, w=c.w, h=c.h, f=c.f, focus=c.focus))); self.cam.matrix_world = self.lens(c); self.pose(s, mid)
+                c = self.film.master(s); new = json.dumps(dict(at=c.at.tolist(), B=c.B.tolist(), mm=c.mm, w=c.w, h=c.h, f=c.f, focus=c.focus))
+                if (d / "master.json").exists() and (d / "master.json").read_text() != new:      # the camera has changed: what was traced for the old one is worth nothing
+                    for q in d.glob("*.exr"): q.unlink()
+                (d / "master.json").write_text(new); self.cam.matrix_world = self.lens(c); self.pose(s, mid)
                 if not (d / "data.exr").exists() and s.get("live", True): self.data(d / "data.exr")
                 for q in self.film.states_of(s):
                     p = d / f"plate_{q}.exr"
                     if p.exists(): continue
-                    t = time.time(); self.S.light(q); self.shoot(p, s.get("spp", 40)); print(f"plate {s['name']} {q} {c.w}x{c.h} {time.time() - t:.0f} s", flush=True)
+                    t = time.time(); self.S.light(q); self.shoot(p, s.get("spp", 28)); print(f"plate {s['name']} {q} {c.w}x{c.h} {time.time() - t:.0f} s", flush=True)
             for n, at in enumerate(s.get("probes", [])):
                 for q in self.film.states_of(s):
                     p = d / f"probe_{n}_{q}.exr"
                     if p.exists(): continue
-                    t = time.time(); self.S.light(q); self.pano(at); self.shoot(p, 40); self.cd.type = "PERSP"; print(f"probe {s['name']} {n} {q} {time.time() - t:.0f} s", flush=True)
+                    t = time.time(); self.S.light(q); self.pano(at); self.shoot(p, 28); self.cd.type = "PERSP"; print(f"probe {s['name']} {n} {q} {time.time() - t:.0f} s", flush=True)
             for o in hid: o.hide_render = False
 
     def pano(self, at):
@@ -114,8 +117,8 @@ class Truck:
                     for o in bpy.data.objects:
                         if o.type == "MESH" and o.name not in mine: vis[o.name] = o.is_holdout; o.is_holdout = True       # they still hide and light the people
                     r.film_transparent = True; r.image_settings.color_mode = "RGBA"
-                elif s.get("hide"):
-                    for o in self.group(s["hide"]): o.hide_render = True
+                gone = [o for o in self.group(s.get("hide", [])) if not mine or o.name not in mine]
+                for o in gone: o.hide_render = True
                 todo = [f for f in range(s["f0"], s["f1"]) if not (d / f"{l['name']}_{f:05d}.exr").exists() and not (rng and not rng[0] <= f <= rng[1])]
                 if s["mode"] == "dolly": todo.sort(key=lambda f: (bin(f)[::-1].index("1") if f else 9) * -1)       # coarse first, so a stopped run still shows the whole move
                 for f in todo:
@@ -130,8 +133,7 @@ class Truck:
                     if s["mode"] == "dolly": self.cam.animation_data_clear(); r.use_motion_blur = False
                 for n, v in vis.items(): bpy.data.objects[n].is_holdout = v
                 r.film_transparent = False; r.image_settings.color_mode = "RGB"
-                if s.get("hide") and mine is None:
-                    for o in self.group(s["hide"]): o.hide_render = False
+                for o in gone: o.hide_render = False
 
     def look(self, t, scale=0.5, spp=24, path=None):
         s = self.film.shot_at(t); self.scene.render.use_motion_blur = False

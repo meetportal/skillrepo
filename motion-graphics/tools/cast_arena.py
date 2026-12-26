@@ -167,7 +167,7 @@ def hall(S, rows=7, crowd=14, seed=4):
     strip("ring_near", (5.6, -6.9), (-5.6, -6.9), board, z0, z0 + hb, 2); strip("band_n", (6.4, -11.2), (-6.4, -11.2), band, 1.3, 2.35, 1); S.box("wall_n", (24, .3, 9), (0, -11.5, 2.4), dark)
     if crowd:
         S.crowd([s for s in seats if s[1] > -2.6 or s[1] < -6], crowd, seed=seed)
-        S.groups["fans"] = [f["o"] for f in S.fans]; S.groups["fans_far"] = [f["o"] for f in S.fans if f["at"][1] > by]; S.groups["fans_pit"] = [f["o"] for f in S.fans if f["at"][1] > by and f["at"][2] < 1]
+        S.groups["fans"] = [f["o"] for f in S.fans]; S.groups["fans_far"] = [f["o"] for f in S.fans if f["at"][1] > by]; S.groups["fans_low"] = [f["o"] for f in S.fans if by < f["at"][1] < by + 2.2 and f["at"][2] < 1]; S.groups["fans_pit"] = [f["o"] for f in S.fans if f["at"][1] > by and f["at"][2] < 1]
     S.box("wall", (24, .3, 9), (0, by + rows * STEP + 1.6, 2.4), S.mat("wall", (0.012, 0.014, 0.02), 0.8))
     cube = S.screen("big", 1.1, None); w, h, zc, yc = 2.7, 2.1, 3.35, 0.75
     S.quad("big_front", [(-w / 2, yc, zc - h / 2), (w / 2, yc, zc - h / 2), (w / 2, yc, zc + h / 2), (-w / 2, yc, zc + h / 2)], cube)
