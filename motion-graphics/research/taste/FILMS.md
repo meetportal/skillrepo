@@ -8,7 +8,7 @@ Learn the principle, not the shot. The third line of every device is an idea of 
 
 **If you only read one screen**
 1. Give one object several jobs, and let it *cause* the next picture. That is what separates the best films from the rest.
-2. Change ONE thing in the word itself, then leave emptiness. Device 7 and 9 are the models.
+2. Change ONE thing in the word itself, then leave emptiness. Devices 1 and 2 are the models.
 3. Type arrives fast and lands slowly without overshoot. Only things with weight overshoot.
 4. Rest more than these films do. Most of them fail here, even the good ones.
 5. End on the object that carried the film, then stay still for 75 to 100 frames.
@@ -178,7 +178,7 @@ const struck = (f) => interpolate(f, [0,1,2,3,4,6,11,17,21], [0,.1,.38,.71,1,1.0
 - *Seen* (yt-e4y): forty words, all spelt only with the letters of one word. *Suits* a whole film as a rule of the game.
 - *Time* letters slide 10, unused ones out in 4, word rests 18 to 24, five or six words at most, no empty gaps.
 - *Build* glyphs keyed by their index in the source word, x per state from measured advance widths (`getAdvanceWidth` in opentype.js, with kerning), `spring({damping:18, stiffness:180})`.
-- *Ours* the letters of the name spell its own story: from **mailinfra** you can set *mail, fail, final, fair, firm, rain, aim, main* (checked). "fail" and "mail" differ by one letter that the name also owns. Film: fail, the f steps out, m steps in, mail, then the rest of the letters arrive and it is the name. **Strongest signature idea in this file; one film only.**
+- *Ours* the letters of the name spell its own story: from **mailinfra** you can set *mail, fail, final, fair, firm, rain, aim, main* (checked). "fail" and "mail" differ by one letter that the name also owns. Film: "fail", the f steps out, the m steps in, "mail", then the other letters arrive and it is the name. We set it: the letters a, i, l stay exactly where they are, only the first one changes. **Strongest signature idea in this file; one film only.**
 
 **8. A block hides a letter while it changes** · WO
 - *Seen* (yt-e4y): a plain square slides onto a letter; when it leaves, another letter is there. *Suits* fix, swap, correct.
@@ -214,13 +214,13 @@ const struck = (f) => interpolate(f, [0,1,2,3,4,6,11,17,21], [0,.1,.38,.71,1,1.0
 - *Seen* (yt-TDC): letters in extreme close-up, a guide line and a handle; terminals are trimmed until the new form stands. *Suits* detail, precise, small change.
 - *Time* 15 per cut, rest 20, then a cut to the whole word.
 - *Build* two paths with equal point count, interpolated; the handle moves on the same eased value.
-- *Ours* COLD in capitals, very close on the first letter: one short bar is added to the C and it is a G. Pull back: GOLD. Say nothing about results; the line under it is "same list, better setup".
+- *Ours* COLD in capitals, very close on the first letter: one short bar is added to the C and it is a G. Pull back: GOLD. Set in Urbanist 800 the two words differ only in the first letter, so nothing else moves. It is a joke about one stroke, not a promise: the line under it is "same list, better setup".
 
 **14. The strokes of the word become the thing** · WO
 - *Seen* (p06): a greeting ducks, then its uprights fan out as fingers and it waves. *Suits* any word whose letters hold a drawing.
 - *Time* duck 14 with a 3 frame hold, spring open 9, two swings of 21, exit 6. **Rest 18 on the readable word first.**
 - *Build* every stroke is a rigid rounded rect with two poses `{x,y,rot,len}`; duck shortens only the uprights to 69 percent; `spring({damping:14,stiffness:170,mass:.7})`, 1 frame delay per stroke. Never morph outlines.
-- *Ours* the capital M is already an envelope: the V is the flap, the two stems are the sides. M ducks, widens, one line closes the bottom, the flap folds shut. No icon was used.
+- *Ours* the capital M is already an envelope: the V is the flap, the two stems are the sides. M ducks, widens by two thirds, one line closes the bottom, the flap becomes flatter. We drew it and it reads at once. **Careful:** a red or many-coloured M-envelope is a well known mail product's mark. Close the top as well, use our ink only, let it be a moment inside the film and never the logo.
 
 **15. Signs become letters** · both
 - *Seen* (p15): two dots and a curve turn into a name, with the same strokes. *Suits* a name, a beginning.
@@ -318,7 +318,7 @@ const struck = (f) => interpolate(f, [0,1,2,3,4,6,11,17,21], [0,.1,.38,.71,1,1.0
 - *Seen* (yt-okw): slips leave a crooked pile, shrink on a straight path and click into a list, one on every beat. *Suits* sorted, set up. Use words or plain tags, never an app screen.
 - *Time* 8 per flight, row lit 7, one every 15.
 - *Build* start pose with seeded rotation, end pose on a grid, `Easing.bezier(.5,0,.2,1)`.
-- *Ours* the crooked letters of "scattered" fly one by one into a straight line and are, in the same order, "tidy" words of the setup: domain, inbox, record.
+- *Ours* a crooked heap of white tags with words on them, "domain", "inbox", "record", "reply-to". On every beat the top one flies into a straight column and turns our colour for a moment. The heap gets visibly smaller and the last tag finds the last free place.
 
 **31. Four letters in a rolling window** · WO
 - *Seen* (yt-okw): the digits of a price roll and lock from left to right, the last one creeps. *Suits* decide, result, luck. Digits are banned for us, letters are not.
@@ -418,11 +418,11 @@ const struck = (f) => interpolate(f, [0,1,2,3,4,6,11,17,21], [0,.1,.38,.71,1,1.0
 - *Build* nested ellipses with stagger, hit scale by keys. No shake.
 - *Ours* the rings are the turns of an @ sign, grown from the inside out. A small white letter flies in and sits exactly in the a.
 
-**47. The square that was hiding** · WO
+**47. The o that fills** · WO
 - *Seen* (yt-eB2): an o fills up, takes the only colour of the film, the line leaves, and a dot of the same size falls into the next card and is the mark. *Suits* soon, last sentence before the name.
 - *Time* fill 6, colour 16, exit 12, dot falls 6, rest.
 - *Build* stroke width of the o from thin to 2r; next `Sequence` starts at the same cx.
-- *Ours* the two o's of "too soon": the first stays hollow, the second fills with our accent, waits, and is what later rings the bell in 23.
+- *Ours* "too soon" owns four o's. Three stay hollow, the last fills with our accent, waits, drops out of the line, and is the actor of the next scene (it can ring the bell in 23).
 
 **48. Tips, and lets the next one in** · WO
 - *Seen* (yt-eB2): "Coming" tips up round its first letter, and as it falls back "soon" is pushed out below. Cause and effect in ten frames. *Suits* two-part phrases.
@@ -547,4 +547,4 @@ These twelve pairs were set by us at 112 px on off-white and looked at. All are 
 - **Easing** was fitted to positions read from compressed pictures. The curves are good to a few percent, single frames less so.
 - **Silent tracks** (p01, p02, p06, p15, p22) may have had sound in the original.
 - Loops in p01 and p06 may come from the upload and not from the maker.
-- The *Ours* ideas, *Build* notes and the rest times marked as advice are not tested in a render yet.
+- The *Ours* ideas, *Build* notes and the rest times marked as advice are not tested in a moving render. As stills we set only the ideas of 7, 13, 14 and 15, and the type pairs.
