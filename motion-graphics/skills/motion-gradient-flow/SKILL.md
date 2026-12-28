@@ -14,6 +14,8 @@ Examples: `reels/232-english-gradient-flow` (voice, one long space, pine and apr
 - Yes: one opinion worth saying, a product whose value is calm or invisible, a launch, a manifesto line, a before and after of an idea.
 - No: a list of features, a demo of an interface, figures, a joke that needs a character. Fast word play with a new typeface on every card is `motion-word-objects`. Loud synced captions are `motion-kinetic-type`. One morphing object is `motion-one-shape`.
 
+A change of ground should mean something: in reel 233 the card is the outside of a door and the field is the room behind it.
+
 ## The taste, as rules
 
 1. **One idea per picture.** One or two words, or one thing. On a normal card at least 90 percent of the frame is bare ground.
@@ -79,6 +81,8 @@ Use each once. Not two films in a row with the same three.
 | Round shape grows into the next ground | release | 11 | circle, colour mixed to the card |
 | Card folds into a bubble, a pill, a badge | statement becomes thing | 20 | one `rect`, width, height and radius on one `glide`; the end of the starter, backwards |
 | Pill becomes the address, dots become its points | ending | 20 | `seat` and `fly` in `Reply`, `reel232/index.tsx` |
+| Full stop grows and we go in through it | why, look closer | 16 | scale the scene round `stopOf` with exp(4.8 t²); it must cover all four corners |
+| Pills as bolts drawn back | steps, open | see reel 233 | grip the empty end, never the word |
 | Glass badge | parts of a whole, three at most | 12 each, 8 apart | `Badge` |
 
 Taken by the client's references, never repeat: a bin that eats labels, an eye that looks at badges, a ball on a white wave, cards circling a word, a globe as an O, red with black and white.
@@ -89,7 +93,7 @@ Taken by the client's references, never repeat: a bin that eats labels, an eye t
 - Type is drawn from outlines: `layout` knows the ink edges, so boxes, pills and centring are exact. Closing punctuation hangs outside the centre.
 - If a word changes size, set the scene left aligned (`align="l"`, x about 128) so that nothing else has to move.
 - **The stop as actor**: draw the word with `ghostStop` and a `circle` at `stopOf(...)` with the same style, align and pairs, every frame. When it travels it needs a radius of at least 15 px, better 20.
-- Look at every key word at full size and set `pairs`, for example `{ "s.": 0.03 }` when a coloured stop touches an italic s. Check r, f, t, y and any letter before the stop.
+- Look at every key word at full size, the brand name first, and set `pairs`, for example `{ "s.": 0.03 }` when a coloured stop touches an italic s. Check r, f, t, y and any letter before the stop.
 - **Palette**: choose the hue from the thought, not from the brand guide. `deep` near black in the same hue, `mid` at about a third of the light, `lit` strong but not neon. Ink on the card is the dark hue, not black. Good starts: pine `#02110E #07493C #17906F` with apricot `#FFA63D`; indigo `#0B0A1E #2A2478 #5A62D8`; plum `#14060F #571B45 #A83E83`. Do not reuse the palette of another film.
 - A second hue in the field is allowed only as an event with a meaning (dawn at "warmed up"). The shader darkens the field round it, otherwise two hues mix to mud.
 - Keep the field darker behind type with `calm`.
@@ -110,7 +114,7 @@ Taken by the client's references, never repeat: a bin that eats labels, an eye t
 5. Draft: `tools/flow_render.sh <entry> <Comp> <frames> <id> <name> draft`. Look at a sheet of 4 to 6 frames a second and at every transition. Run `flashes.py`.
 6. A fresh critic with stills, sheet and the nine rules above. Fix. Final render with the same script, critic again.
 
-Honest times on 4 cores without a graphics card: twenty stills 20 s with JOBS=4, 35 s with JOBS=2, draft about 2 to 3 minutes, final about 6 to 10. A film takes 1 to 3 hours, most of it looking and moving things by a few frames.
+Honest times on 4 cores without a graphics card: twenty stills 20 s with JOBS=4, 35 s with JOBS=2, draft about 2 minutes, final with both copies about 7. A film takes 1 to 3 hours, most of it looking and moving things by a few frames.
 
 ## Traps
 
@@ -121,7 +125,7 @@ Honest times on 4 cores without a graphics card: twenty stills 20 s with JOBS=4,
 - An italic word bent on a curve looks broken; bend upright letters, seven or more of them.
 - Everything on the voice's beat and nothing between: let the actor fill a pause.
 - Banding shows in the small copy first, in the darkest third. Keep the grain, use `aq-mode=3`.
-- A cursor that covers the word it clicks: click beside the text.
+- A cursor that covers the word it clicks: click beside the text. A ripple through letters looks like a scratch: rings go behind type or away.
 
 - Two arrivals at once at the end. Order: address, then name, then offer. The critic of reel 232 could not see its best idea until everything else waited.
 - A warm glow left under the brand card turns to mud and steals the accent. Let it fade before the name comes.

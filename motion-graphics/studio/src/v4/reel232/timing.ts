@@ -11,7 +11,7 @@ export const V = {
   start: 636, at: 659, address: 670, only: 720, works: 750,
 };
 export const CARD = 211;
-export const WRITE = 523;
+export const WRITE = 527;
 export const REPLY = 580;
 export const END = 630;
 export const HOPS = [188, 194, 204];

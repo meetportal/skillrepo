@@ -21,7 +21,7 @@ ffmpeg -v error -y -f concat -safe 0 -i "$out/${id}_$mode.txt" -c copy "$raw"
 [ "$mode" = draft ] && { echo "$raw"; exit; }
 col=(-pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart)
 x="aq-mode=3:aq-strength=1.1:deblock=-1,-1"
-ffmpeg -v error -y -i "$raw" -i "$out/${id}_mix.wav" -map 0:v -map 1:a -c:v libx264 -preset slow -crf 15 -maxrate 9M -bufsize 16M -x264-params "$x" "${col[@]}" -c:a aac -b:a 192k -shortest "$out/final/$name.mp4"
+ffmpeg -v error -y -i "$raw" -i "$out/${id}_mix.wav" -map 0:v -map 1:a -c:v libx264 -preset slow -crf 15 -maxrate 7600k -bufsize 14M -x264-params "$x" "${col[@]}" -c:a aac -b:a 192k -shortest "$out/final/$name.mp4"
 sec=$(python3 -c "print($n/30)"); rate=$(python3 -c "print(int((6.35e6*8/($n/30)-100e3)/1000))")
 for pass in 1 2; do
   o=("$out/final/$name-drive.mp4"); [ $pass = 1 ] && o=(-f null /dev/null)

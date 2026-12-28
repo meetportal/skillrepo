@@ -97,7 +97,7 @@ const Edit: FC<{ f: number }> = ({ f }) => {
 /* Two: one long space, from "Fine." along the line to the sun */
 const FINE: Style = { size: 66, wght: 500, track: -0.02 };
 const fineStop = stopOf("Fine", FINE, 540, 820);
-const ARRIVE: Style = { size: 268, wght: 700, italic: true, track: -0.045, pairs: { "e.": 0.02 } };
+const ARRIVE: Style = { size: 268, wght: 700, italic: true, track: -0.045, pairs: { "e.": 0.035 } };
 const BASE = 900;
 const arriveStop = stopOf("arrive", ARRIVE, 2700, BASE - 14);
 const AT = { x: 3780, y: 910 };
@@ -128,7 +128,7 @@ const roadCam = (f: number) => {
     { at: 0, v: [540, 960] },
     { at: 235, v: [1570, 960], len: 22, ease: "hand" },
     { at: 293, v: [2700, 960], len: 17 },
-    { at: 317, v: [AT.x, 960], len: 15, ease: "hand" },
+    { at: 319, v: [AT.x, 960], len: 13, ease: "hand" },
     { at: 444, v: [AT.x, 960 + DOWN], len: 21, ease: "hand" },
   ]);
   return [x!, y!, 1];
@@ -138,8 +138,8 @@ const Road: FC<{ f: number }> = ({ f }) => {
   const cam = roadCam(f);
   const edge = 540 + EDGE - cam[0]!;
   const pen = f < 296 ? tArrive * (0.5 * hand(f, 234, 264) + 0.24 * hand(f, 256, 300)) : mix(tArrive * (0.5 + 0.24 * hand(296, 256, 300)), tArrive, soft(f, 296, 16));
-  const lineTo = f < 317 ? pen : 1;
-  const turnT = hand(f, 318, 336), signT = hand(f, 334, 362);
+  const lineTo = f < 319 ? pen : 1;
+  const turnT = hand(f, 319, 337), signT = hand(f, 334, 362);
   const tail = glide(f, 338, 24);
   const roadPart = 0.86;
   const fat = mix(9, 54, hand(f, 356, 369));
@@ -152,13 +152,13 @@ const Road: FC<{ f: number }> = ({ f }) => {
   let dot: P;
   const pr = 15;
   if (f < 236) dot = { ...fineStop };
-  else if (f < 317) {
+  else if (f < 319) {
     const p = onLine(ROAD, pen);
     const settle = soft(f, 298, 12);
     dot = { x: p.x, y: mix(p.y, arriveStop.y, settle), r: mix(mix(fineStop.r, pr, lin(f, 238, 250)), arriveStop.r, settle) };
   } else if (f < 336) {
     const p = onLine(TURN, mix(tArrive * roadFrac, 1, turnT));
-    const go = lin(f, 317, 323);
+    const go = lin(f, 319, 324);
     dot = { x: p.x, y: mix(arriveStop.y, p.y, go), r: mix(arriveStop.r, pr, go) };
   } else {
     const p = onLine(SIGN, signT), q = mark(p.x, p.y);
@@ -176,7 +176,7 @@ const Road: FC<{ f: number }> = ({ f }) => {
   const taken = f >= 402;
   const rise = glide(f, 462, 30);
   const sunY = HORIZON + SUN * 1.05 * (1 - rise);
-  const lift = 125 * Math.pow(lin(f, 505, 513), 2), melt = lin(f, 506, 513);
+  const lift = 125 * Math.pow(lin(f, 509, 517), 2), melt = lin(f, 510, 517);
   const wall = (onCard: boolean): ReactNode => {
     const c = onCard ? INK : WHITE;
     return (
@@ -185,12 +185,12 @@ const Road: FC<{ f: number }> = ({ f }) => {
         <Type f={f} text="But the words" x={1570} y={640} {...quiet} size={96} fill={c} in={{ at: [246, 250, 256] }} />
         <Type f={f} text="only matter" x={1570} y={752} {...quiet} size={96} fill={c} in={{ at: [265, 273] }} />
         <Type f={f} text="if they" x={1570} y={864} {...quiet} size={96} fill={c} in={{ at: [279, 283] }} />
-        <FlowLine d={ROAD} from={f < 317 ? 0 : 1} to={lineTo} color={c} w={9} />
-        <FlowLine d={TURN} from={f < 317 ? 1 : mix(0, 1, tail)} to={f < 317 ? 0 : mix(tArrive * roadFrac, 1, turnT)} color={c} w={9} />
+        <FlowLine d={ROAD} from={f < 319 ? 0 : 1} to={lineTo} color={c} w={9} />
+        <FlowLine d={TURN} from={f < 319 ? 1 : mix(0, 1, tail)} to={f < 319 ? 0 : mix(tArrive * roadFrac, 1, turnT)} color={c} w={9} />
         {!onCard && <Type
           f={f} text="arrive" ghostStop x={2700} y={BASE - 14} {...ARRIVE} fill={c}
           letter={(i) => {
-            const t = soft(f, 293 + (5 - i) * 1.2, 13);
+            const t = soft(f, 292 + (5 - i) * 1.1, 12);
             const dx = -(1 - t) * 1000;
             const l = layout("arrive.", ARRIVE), g = l.glyphs[i]!, x = startX(l, 2700) + (g.x0 + g.x1) / 2 + dx;
             const q = onLine(ROAD, reach(ROAD, x));
@@ -213,7 +213,7 @@ const Road: FC<{ f: number }> = ({ f }) => {
         <Camera f={f} at={roadCam} blur={0.16}>
           {f < 330 && <g clipPath="url(#card)">{wall(true)}</g>}
           {f < 372 && <g clipPath="url(#open)">{wall(false)}</g>}
-          <Type f={f} text="Where it’s" x={AT.x} y={392} {...quiet} size={96} fill={WHITE} in={{ at: [327, 335] }} out={{ at: 366, kind: "up", len: 6 }} />
+          <Type f={f} text="Where it’s" x={AT.x} y={392} {...quiet} size={96} fill={WHITE} in={{ at: [328, 335] }} out={{ at: 366, kind: "up", len: 6 }} />
           <Type f={f} text="sent from." x={AT.x} y={500} {...quiet} size={96} fill={WHITE} in={{ at: [344, 353] }} out={{ at: 366, kind: "up", len: 6 }} />
           {f >= 334 && <g transform={`translate(${ax} ${ay}) scale(${as}) translate(${-AT.x} ${-AT.y})`}><FlowLine d={SIGN} to={signT} color={WHITE} w={fat} /></g>}
           <Type f={f} text="Not your" align="l" x={row.pill - mainW / 2 + 58} y={672} {...quiet} size={96} fill={WHITE} in={{ at: [374, 380] }} out={{ at: 406, kind: "up" }} />
@@ -229,13 +229,13 @@ const Road: FC<{ f: number }> = ({ f }) => {
           <g opacity={1 - melt}>
           {f >= 460 && <FlowLine d={`M${AT.x} ${HORIZON} L${AT.x + 700} ${HORIZON}`} to={glide(f, 461, 16)} color={WHITE} w={7} />}
           {f >= 460 && <FlowLine d={`M${AT.x} ${HORIZON} L${AT.x - 700} ${HORIZON}`} to={glide(f, 461, 16)} color={WHITE} w={7} />}
-          <Type f={f} text="before it says" x={AT.x} y={HORIZON + 136} {...quiet} size={88} fill={WHITE} in={{ at: [474, 483, 488] }} />
-          <Type f={f} text="anything." x={AT.x} y={HORIZON + 238} {...quiet} size={88} fill={WHITE} in={{ at: 498 }} />
+          <Type f={f} text="before it says" x={AT.x} y={HORIZON + 136} {...quiet} size={88} fill={WHITE} in={{ at: [472, 480, 485] }} />
+          <Type f={f} text="anything." x={AT.x} y={HORIZON + 238} {...quiet} size={88} fill={WHITE} in={{ at: 492 }} />
           </g>
           {melt > 0 && <circle cx={AT.x} cy={sunY - lift} r={SUN} fill="#FFB457" opacity={melt} />}
           {f < 462 && <Dot {...dot} />}
         </Camera>
-        {f >= 513 && <circle cx={540} cy={HORIZON - DOWN - 125} r={mix(SUN, 1500, Math.pow(lin(f, 512, WRITE), 1.7))} fill={mixHex("#FFB457", CARD_FILL, lin(f, 513, WRITE))} />}
+        {f >= 517 && <circle cx={540} cy={HORIZON - DOWN - 125} r={mix(SUN, 1500, Math.pow(lin(f, 516, WRITE), 1.7))} fill={mixHex("#FFB457", CARD_FILL, lin(f, 517, WRITE))} />}
       </Stage>
     </>
   );
@@ -255,7 +255,7 @@ const likeI = (() => {
   const g = likeL.glyphs[1]!, j = layout("i", LIKE).glyphs[0]!;
   return { x: startX(likeL, likeX) + (g.x0 + g.x1) / 2, y: likeY + j.y0 + likeStop.r, r: likeStop.r };
 })();
-const ADDRESS: Style = { size: 116, wght: 650, track: -0.03, pairs: { "a.": 0.05, ".c": 0.05 } };
+const ADDRESS: Style = { size: 116, wght: 650, track: -0.03, pairs: { "a.": 0.05, ".c": 0.05, nf: 0.02, ra: 0.02 } };
 const ADDR = "maılınfra.co";
 const addrL = layout(ADDR, ADDRESS);
 const PILL_Y = 905;
@@ -295,11 +295,11 @@ const Reply: FC<{ f: number }> = ({ f }) => {
     { at: 698, x: 806, y: PILL_Y + 74, len: 25, arc: 70 },
     { at: 724, x: 1190, y: 1500, len: 18, arc: -60 },
   ]);
-  const NAME: Style = { size: 214, wght: 700, track: -0.045 };
+  const NAME: Style = { size: 214, wght: 700, track: -0.045, pairs: { nf: 0.033, ra: 0.033, ai: 0.014 } };
   return (
     <Stage>
       <g transform={`translate(540 ${cy}) scale(${s})`}><rect x={-w / 2} y={-h / 2} width={w} height={h} rx={Math.min(h / 2, mix(0, 116, clamp(fold * 1.4)))} fill={CARD_FILL} /></g>
-      <Type f={f} text="Then write" x={540} y={470} {...quiet} size={96} fill={INK} in={{ at: [526, 532] }} out={textOut} />
+      <Type f={f} text="Then write" x={540} y={470} {...quiet} size={96} fill={INK} in={{ at: [527, 533] }} out={textOut} />
       <Type f={f} text="whatever" bend={grin} x={540} y={676} {...WHAT} fill={INK} in={{ at: 538, rise: 0.2 }} out={textOut} />
       <Type f={f} text="you" x={540} y={935} {...YOU} fill={INK} in={{ at: 551, rise: 0.2 }} out={textOut} />
       <Type f={f} text="lıke" x={likeX} y={likeY} {...LIKE} fill={INK} in={{ at: 559, rise: 0.2 }} out={textOut} />
@@ -330,7 +330,7 @@ export const GradientFlow: FC = () => {
   return (
     <AbsoluteFill style={{ background: PALETTE.deep, overflow: "hidden" }}>
       <Field f={f} palette={PALETTE} t={flow} seed={2.3} lift={light[0]!} warm={late ? 0.8 * (1 - hand(f, 628, 700)) : hand(f, 460, 502) * 0.9}
-        sun={late ? [540, 2010, 640] : [540, HORIZON - 960 + 960 - DOWN + 20, 560 * (0.4 + 0.6 * sun)]} floor={late ? undefined : [HORIZON - DOWN, 0.38]} calm={[540, 800, 560, 420]} />
+        sun={late ? [540, 2010, 640] : [540, HORIZON - 960 + 960 - DOWN + 20, 560 * (0.4 + 0.6 * sun)]} floor={late ? undefined : [HORIZON - DOWN, 0.38 + 0.62 * lin(f, 510, 518)]} calm={[540, 800, 560, 420]} />
       {f < CARD ? <Edit f={f} /> : f < WRITE ? <Road f={f} /> : <Reply f={f} />}
     </AbsoluteFill>
   );
