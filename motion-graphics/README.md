@@ -92,6 +92,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-poker-table/SKILL.md` | skill 84: a top-down green felt poker table with big chip stacks, gloved dealer hands, a river of cards and a rail |
 | `skills/motion-movie-trailer/SKILL.md` | skill 87: a cinematic movie trailer with big title cards, full-frame film shots, theatre marquees and a closing poster |
 | `skills/motion-kite-fight/SKILL.md` | skill 88: a Sankranti rooftop kite fight at golden hour with illustrated kites, manjha spools, terraces and a painted wall call to action |
+| `skills/motion-raw/SKILL.md` | skill 89: raw print: clean plates run through a bad press, then the pages laid, thrown, burned and dealt on a real-looking desk in window light, with room for real photos |
 | `skills/motion-brief/SKILL.md` | process: the idea, structure, hook and script |
 | `skills/motion-voice/SKILL.md` | process: approved voices, takes, timing |
 | `skills/motion-sound/SKILL.md` | process: a bed cut to the reel, sound cues, the mix |
@@ -109,6 +110,8 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `tools/qa.py` | frame by frame QA against the shot list: size and frame rate, coverage, pops, holds, quiet seconds, empty frames, edge clipping, 30 fps strips |
 | `tools/build.sh` | render, QA, mix, export in one command; renders every frame at 2x and shrinks it back so slow moves glide (`SS=4` for very slow drifts, `SS=1` for a fast draft) |
 | `tools/new_reel.py` | start a new reel by copying any style's reference reel or starter under a new id and composition |
+| `tools/desk.sh` | shoots the pages of any paper style on a real-looking desk: `setup`, `print`, `check`, `render`, `finish` (engine in `desk_scene.py`, `desk_stage.py`, `desk_reel.py`; `desk_assets.py`, `desk_fire.py`, `phone_look.py`, `desk_finish.sh` for scans, flames, camera and export) |
+| `tools/raw_bed.py` | synthesises the duplicator that plays under a `motion-raw` reel instead of music |
 | `tools/sample_words.py` | placeholder word timings for a script, to preview a starter or a new reel before it is voiced |
 | `tools/neon.sh` | shoots a neon sign for `motion-neon-sign`: `setup`, `new`, `check`, `plates`, `film`, `finish` (engine in `neon_type.py`, `neon_scene.py`, `neon_comp.py`, `neon_sound.py`; scans in `studio/public/neon`) |
 | `tools/vo_recut.py` | a shorter cut of an existing voice-over, by word numbers, with its word timings |
@@ -290,6 +293,8 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `63-hinglish-exploded-stack` | Hinglish | motion-exploded-view | rework of 15 on its voice-over: what sits inside a cold email setup |
 | `64-english-collage-show` | English | motion-retro-collage | rework of 16 on its voice-over: not your copy, your setup |
 | `65-hinglish-desktop-fix` | Hinglish | motion-retro-desktop | rework of 19 on its voice-over: errors everywhere, then setup sorted |
+| `225-english-raw-print` | English | motion-raw | is your domain burning, on the voice-over of reel 20: the print falls apart with the domain, then comes back into register |
+| `226-english-desk-print` | English | motion-raw | the pages of 225 thrown, burned, piled and dealt on a real-looking desk, filmed like a phone clip |
 
 ## v2 (current)
 
