@@ -139,7 +139,7 @@ lo_g = curve([(0, .8), (B, .9), (B + 10, .32), (T["noAnswer"], .22), (T["noAnswe
 mi_g = curve([(0, .28), (B, .3), (B + 10, .05), (T["youClick"], .03), (T["boltA"], .1), (T["boltB"], .18), (T["boltC"], .28), (T["boltsOut"], .28), (T["doorKnockA"] - 6, .02), (T["door"], .02), (T["doorOpen"], .5), (T["end"] - 60, .36), (T["end"], 0)])
 to_g = curve([(0, 0), (T["door"], 0), (T["doorOpen"], .4), (T["ohOut"], .25), (T["dotB"], .18), (T["end"] - 60, .18), (T["end"], 0)])
 bed = lp(low, 420) * lo_g[:, None] + lp(mid, 900) * mi_g[:, None] + lp(top, 2400) * to_g[:, None]
-bed *= db(-21) / np.sqrt((bed[int(T["doorOpen"] / FPS * SR):int(T["ohOut"] / FPS * SR)] ** 2).mean())
+bed *= db(-26) / np.sqrt((bed[int(T["doorOpen"] / FPS * SR):int(T["ohOut"] / FPS * SR)] ** 2).mean())
 bed += lp(hp(rng.normal(size=(N, 2)), 120), 1400) * db(-62)
 
 # one small room for everything

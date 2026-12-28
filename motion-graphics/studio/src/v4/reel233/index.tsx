@@ -57,6 +57,8 @@ const Opening: React.FC<{ f: number }> = ({ f }) => {
   const b = arrive(f, T.knockB - 1, 0.6);
   return (
     <Svg>
+      <Ring f={f} at={T.knockA} x={905} y={800} color="#fff" />
+      <Ring f={f} at={T.knockB} x={905} y={800} color="#fff" r={430} />
       <g transform={`translate(80 700) scale(${1 - 0.022 * press(f, T.knockA)}) translate(-80 -700)`}>
         <Line text="Knock," x={80} y={700} size={286} weight={700} track={-0.04} fill="#fff" />
       </g>
@@ -65,8 +67,6 @@ const Opening: React.FC<{ f: number }> = ({ f }) => {
           <Line text="knock." x={80} y={960} size={286} weight={800} italic track={-0.04} fill="#fff" o={clamp((f - T.knockB + 2) / 2)} />
         </g>
       )}
-      <Ring f={f} at={T.knockA} x={905} y={800} color="#fff" />
-      <Ring f={f} at={T.knockB} x={905} y={800} color="#fff" r={430} />
       <Cursor {...c} down={p} />
     </Svg>
   );
@@ -79,9 +79,9 @@ const Email: React.FC<{ f: number }> = ({ f }) => {
   return (
     <Svg>
       <defs><filter id="whip" x="-30%" width="160%" y="-10%" height="120%"><feGaussianBlur stdDeviation={`${speed} 0`} /></filter></defs>
-      <g transform={`translate(${-1250 * whip} 0)`} filter={speed > 0.6 ? "url(#whip)" : undefined}>
+      <g transform={`translate(${-1250 * whip} 0)`} filter={whip > 0.01 ? "url(#whip)" : undefined}>
         <Line text="You wrote a" x={84} y={640} size={104} weight={500} fill={INK} letter={rise(f, T.wrote, 1.2)} />
-        {f >= T.good && <Line text="good email." x={84 + 260 * (1 - a)} y={822} size={180} weight={800} italic track={-0.04} fill={INK} o={clamp((f - T.good + 1) / 3)} />}
+        {f >= T.good && <g filter={whip === 0 && speed > 0.6 ? "url(#whip)" : undefined}><Line text="good email." x={84 + 260 * (1 - a)} y={822} size={180} weight={800} italic track={-0.04} fill={INK} o={clamp((f - T.good + 1) / 3)} /></g>}
       </g>
     </Svg>
   );
@@ -131,18 +131,18 @@ const LENS = { x: 540, y: 590, r: 300 };
 /** What the sender looks like through the glass: straight in the middle, squeezed at the rim. */
 const bend = (x: number, y: number): [number, number] => {
   const d = Math.hypot(x, y);
-  const k = 1 / Math.sqrt(1 + d * d);
+  const k = 1 / Math.sqrt(1 + 0.75 * d * d);
   return [x * k * LENS.r, y * k * LENS.r];
 };
 const poly = (pts: [number, number][]) => "M" + pts.map(([x, y]) => bend(x, y).map((v) => v.toFixed(2)).join(" ")).join("L") + "Z";
 const Inside: React.FC<{ f: number }> = ({ f }) => {
   const open = arrive(f, T.lens, 0.76);
   const lean = glide(f, T.lean, T.lean + 13);
-  const zoom = mix(0.00058, 0.00088, lean);
+  const zoom = mix(0.00055, 0.00073, lean);
   const px = mix(-0.1, 0.04, glide(f, 268, 296)) - 0.04 * lean;
   const knock = press(f, T.lensKnockA) + press(f, T.lensKnockB);
   const word = (hello as [number, number][][]).map((c) => poly(c.map(([x, y]) => [x * zoom + px, -y * zoom - 0.04 + 0.1 * lean] as [number, number]))).join("");
-  const c = { x: mix(1.7, 0.5, glide(f, 276, 300)) + 1.3 * lean, y: mix(1.2, 0.42, glide(f, 276, 300)) + 0.5 * lean };
+  const c = { x: mix(1.7, 0.5, glide(f, 276, 300)) + 1.3 * lean, y: mix(1.2, 0.5, glide(f, 276, 300)) + 0.5 * lean };
   const cs = 0.0046 * (1 - 0.16 * knock);
   const arrow = ([[0, 0], [0, 26], [0, 52], [0, 78], [9, 69], [19, 60], [25, 75], [32, 90], [47, 83.5], [41, 70], [34, 54], [47, 54], [60, 54], [40, 36], [20, 18]] as [number, number][]).map(([x, y]): [number, number] => [c.x + x * cs, c.y + y * cs]);
   const shut = f >= T.coverShut ? 1 : Math.pow(clamp((f - T.cover) / (T.coverShut - T.cover)), 1.6);
@@ -156,7 +156,7 @@ const Inside: React.FC<{ f: number }> = ({ f }) => {
         <clipPath id="glass"><circle r={LENS.r} /></clipPath>
         <radialGradient id="edge"><stop offset="0.7" stopColor="#8FAAF2" stopOpacity={0} /><stop offset="1" stopColor="#5A7FE8" stopOpacity={0.6} /></radialGradient>
       </defs>
-      {f < 372 && (
+      {f < 354 && (
         <g opacity={1 - out}>
           <g transform={`translate(${LENS.x + jolt} ${LENS.y}) scale(${r / LENS.r})`}>
             <circle r={LENS.r + 20} fill="#0B1B63" />
@@ -196,7 +196,7 @@ const Introduce: React.FC<{ f: number }> = ({ f }) => {
 };
 
 const Bolts: React.FC<{ f: number }> = ({ f }) => {
-  const you = { x: 84, y: 800, w: 500, h: 236 };
+  const you = { x: 84, y: 800, w: 452, h: 236 };
   const m = glide(f, T.morph, T.morph + 15);
   const sel = arrive(f, T.youClick, 0.6);
   const away = (i: number) => 1100 * leave(f, T.boltsOut + i * 2, 9);
@@ -204,7 +204,7 @@ const Bolts: React.FC<{ f: number }> = ({ f }) => {
     <g>
       {ROWS.map((r, i) => {
         const keep = arrive(f, T.bolts + 8 + i * 3) * (1 - leave(f, T.boltsOut + 2 + i * 2, 8));
-        return <rect key={i} x={SEAM + 22 + 260 * (1 - keep)} y={r.y - 106} width={92} height={212} rx={30} fill="#D3DDF6" />;
+        return <rect key={i} x={SEAM + 22 + 260 * (1 - keep)} y={r.y - 106} width={92} height={212} rx={30} fill="#B4C5F1" />;
       })}
       {ROWS.map((r, i) => {
         const d = drawn(f, HITS[i]!);
@@ -235,10 +235,10 @@ const Bolts: React.FC<{ f: number }> = ({ f }) => {
 
 const HandF: React.FC<{ f: number }> = ({ f }) => {
   const y = (i: number) => ROWS[i]!.y + 28;
-  const gx = BOLT.x + BOLT.w - 230;
+  const gx = BOLT.x + BOLT.w - 112;
   const pull = HITS.reduce((s, h) => (f > h - 11 && f <= h ? s - BOLT.draw * drawn(f, h) : s), 0);
   const e = gx - BOLT.draw;
-  const c = along(f, [[388, 1130, 1500], [410, 520, 985], [434, 520, 985], [470, gx, y(0)], [T.boltA, gx, y(0)], [T.boltA + 0.01, e, y(0)], [T.boltA + 3, e, y(0)], [T.boltB - 11, gx, y(1)], [T.boltB, gx, y(1)], [T.boltB + 0.01, e, y(1)], [T.boltB + 3, e, y(1)], [T.boltC - 11, gx, y(2)], [T.boltC, gx, y(2)], [T.boltC + 0.01, e, y(2)], [T.boltC + 6, e, y(2)], [570, 640, 1080], [590, 640, 1080], [606, 760, 1960]]);
+  const c = along(f, [[370, 1130, 1500], [392, 490, 1000], [416, 490, 1000], [453, gx, y(0)], [T.boltA, gx, y(0)], [T.boltA + 0.01, e, y(0)], [T.boltA + 3, e, y(0)], [T.boltB - 11, gx, y(1)], [T.boltB, gx, y(1)], [T.boltB + 0.01, e, y(1)], [T.boltB + 3, e, y(1)], [T.boltC - 11, gx, y(2)], [T.boltC, gx, y(2)], [T.boltC + 0.01, e, y(2)], [T.boltC + 3, e, y(2)], [554, 640, 1080], [572, 640, 1080], [588, 760, 1960]]);
   const hold = HITS.reduce((s, h) => Math.max(s, clamp((f - h + 13) / 3) * (1 - clamp((f - h - 1) / 3))), 0);
   const down = Math.max(hold, press(f, T.youClick), press(f, T.doorKnockA), press(f, T.doorKnockB));
   return <Cursor x={c.x + pull} y={c.y} dark down={down} />;
@@ -259,20 +259,20 @@ const Door: React.FC<{ f: number }> = ({ f }) => {
         <div style={{ position: "absolute", left: SEAM, top: -200, width: 1400, height: 2400, background: CARD }} />
         <div style={{ position: "absolute", left: -900, top: -200, width: 900 + SEAM - gap + nudge * 0, height: 2400, background: CARD, transform: `rotateY(${74 * turn}deg)`, transformOrigin: "900px 50%", overflow: turn > 0 ? "visible" : undefined }}>
           <Svg style={{ left: 900, top: 200 }}>
+        <Ring f={f} at={T.doorKnockA} x={640} y={1080} color={BLUE} />
+        <Ring f={f} at={T.doorKnockB} x={640} y={1080} color={BLUE} r={430} />
             {f >= T.doorKnockA - 1 && <Line text="Knock," x={84} y={690} size={222} weight={700} track={-0.04} fill={INK} o={clamp((f - T.doorKnockA + 2) / 2)} />}
             {f >= T.doorKnockB - 1 && <g transform={`translate(84 895) scale(${1.05 - 0.05 * kb}) translate(-84 -895)`}><Line text="knock." x={84} y={895} size={222} weight={800} italic track={-0.04} fill={INK} /></g>}
           </Svg>
           <div style={{ position: "absolute", inset: 0, background: `linear-gradient(90deg, ${INK}00 50%, #0A2BA8)`, opacity: 0.5 * turn }} />
         </div>
-        {seam < 1919 && <div style={{ position: "absolute", left: SEAM - gap - 1, top: seam, width: gap + 2, height: 1920, background: CARD }} />}
+        {seam < 1919 && <div style={{ position: "absolute", left: SEAM - gap - 4, top: seam, width: gap + 8, height: 1920, background: CARD }} />}
       </AbsoluteFill>
       <Svg>
+        <Ring f={f} at={T.youClick} x={490} y={985} color={BLUE} r={300} />
         {f < T.bolts && <Introduce f={f} />}
         {f < T.boltsOut + 16 && <Bolts f={f} />}
-        <Ring f={f} at={T.youClick} x={520} y={985} color={BLUE} r={300} />
-        <Ring f={f} at={T.doorKnockA} x={640} y={1080} color={BLUE} />
-        <Ring f={f} at={T.doorKnockB} x={640} y={1080} color={BLUE} r={430} />
-        {f < 607 && <HandF f={f} />}
+        {f < 589 && <HandF f={f} />}
       </Svg>
     </AbsoluteFill>
   );
@@ -291,13 +291,13 @@ const Room: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
-const NAME = { size: 214, weight: 700, track: -0.045 };
+const NAME = { size: 214, weight: 700, track: -0.045, kern: { 4: 0.028 } };
 const Ending: React.FC<{ f: number }> = ({ f }) => {
   const word = "Maılınfra";
   const l = layout(word, NAME);
   const x0 = 540 - l.left - l.width / 2;
   const base = 700;
-  const one = layout("ı", { ...NAME, track: 0 });
+  const one = layout("ı", { size: NAME.size, weight: NAME.weight, track: 0 });
   const dot = (i: number, hit: number) => {
     if (f < hit - 5) return null;
     const fall = clamp((f - hit + 5) / 5);
@@ -306,22 +306,22 @@ const Ending: React.FC<{ f: number }> = ({ f }) => {
     return <ellipse key={i} cx={x} cy={base - NAME.size * 0.64 - 150 * (1 - fall * fall) + sq * 15} rx={15 * (1 + sq)} ry={15 * (1 - sq)} fill="#fff" opacity={clamp((f - hit + 6) / 2)} />;
   };
   const p = arrive(f, T.free, 0.74);
-  const c = along(f, [[748, 1140, 1330], [769, 786, 930]]);
+  const c = along(f, [[748, 1140, 1330], [769, 816, 945]]);
   const click = press(f, T.freeClick);
   return (
     <Svg>
       <defs><clipPath id="nm"><rect x={0} y={480} width={1080} height={base - 480 + 8} /></clipPath></defs>
+      <Ring f={f} at={T.freeClick} x={816} y={945} color="#fff" r={420} />
       <g clipPath="url(#nm)"><Line text={word} center x={540} y={base} {...NAME} fill="#fff" letter={(i) => ({ dy: 220 * (1 - arrive(f, T.name + i * 1.2, 0.68)) })} /></g>
-      {dot(3, T.dotA)}{dot(5, T.dotB)}
+      {dot(2, T.dotA)}{dot(4, T.dotB)}
       {f >= T.free && (
         <g opacity={clamp((f - T.free + 1) / 3)} transform={`translate(540 ${900 + 46 * (1 - p)}) scale(${1 - 0.03 * click})`}>
           <rect x={-300} y={-88} width={600} height={176} rx={88} fill={CARD} />
           <Line text="Start free." center x={0} y={35} size={108} weight={700} track={-0.035} fill={INK} />
         </g>
       )}
-      <Line text="Pay only when it works." center x={540} y={1118} size={72} weight={500} track={-0.02} fill="#fff" letter={rise(f, T.pay, 0.5, 18)} />
-      <Line text="mailinfra.co" center x={540} y={1238} size={72} weight={700} track={-0.02} fill="#fff" letter={rise(f, T.url, 0.6, 18)} />
-      <Ring f={f} at={T.freeClick} x={786} y={930} color="#fff" r={420} />
+      <Line text="Pay only when it works." center x={540} y={1118} size={66} weight={500} track={-0.02} fill="#fff" letter={rise(f, T.pay, 0.5, 18)} />
+      <Line text="mailinfra.co" center x={540} y={1262} size={72} weight={700} track={-0.02} fill="#fff" letter={rise(f, T.url, 0.6, 18)} />
       <Cursor {...c} down={click} />
     </Svg>
   );
@@ -341,11 +341,11 @@ const Film: React.FC = () => {
   const flow = f / 30 + 0.9 * arrive(f, T.knockA, 0.9) + 0.9 * arrive(f, T.knockB, 0.9) + 2.5 * glide(f, T.door - 10, T.doorOpen + 20);
   const field = f < 100
     ? <Field t={flow} seed={f} lamp={[0.98, 0.12]} gain={1.02} calm={0.5} quiet={[0.72, 0.42]} ramp={RAMP} />
-    : f < 400
+    : f < 382
       ? <Field t={flow + 4} seed={f} lamp={[0.5, 1.75]} gain={mix(0.35, 0.8, arrive(f, T.lens, 0.92)) - 0.3 * arrive(f, T.coverShut, 0.8)} calm={0.75} quiet={[0.95, 0.45]} ramp={RAMP} />
-      : <Field t={flow + 9} seed={f} lamp={[mix(0.6, 0.95, glide(f, 640, 720)), mix(0.75, 0.05, glide(f, 640, 730))]} gain={f < T.door ? 1.25 : mix(1.25, 1.0, glide(f, 610, 660))} calm={mix(0, 0.78, glide(f, 594, 634))} quiet={[mix(0.7, 0.86, glide(f, 660, 720)), 0.42]} ramp={RAMP} />;
+      : <Field t={flow + 9} seed={f} lamp={[mix(0.6, 0.95, glide(f, 640, 720)), mix(0.75, 0.05, glide(f, 640, 730))]} gain={f < T.door ? 1.25 : mix(1.25, 1.0, glide(f, 592, 642))} calm={mix(0, 0.78, glide(f, 576, 616))} quiet={[mix(0.7, 0.86, glide(f, 660, 720)), 0.42]} ramp={RAMP} />;
   const card = 1 - arrive(f, T.cardIn, 0.8);
-  const showField = f < 92 || (f >= T.inside && f < 402) || f >= T.bolts;
+  const showField = f < 92 || (f >= T.inside && f < 384) || f >= T.bolts;
   return (
     <AbsoluteFill style={{ background: f < T.inside && f > 80 ? CARD : RAMP[0] }}>
       {showField && field}
@@ -357,7 +357,7 @@ const Film: React.FC = () => {
           {f >= T.wasnt && <Words f={f} />}
         </AbsoluteFill>
       )}
-      {f >= T.inside && f < 390 && <Inside f={f} />}
+      {f >= T.inside && f < 372 && <Inside f={f} />}
       {f >= T.oh - 4 && f < T.ohOut + 9 && <Room f={f} />}
       {f >= T.cardUp && f < T.doorOpen + 8 && <Door f={f} />}
       {f >= T.name && <Ending f={f} />}

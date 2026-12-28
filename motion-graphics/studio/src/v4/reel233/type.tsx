@@ -9,18 +9,20 @@ export const faceReady = Promise.all([
 ]);
 
 let ctx: CanvasRenderingContext2D | null = null;
-export type Face = { size: number; weight?: number; italic?: boolean; track?: number };
+export type Face = { size: number; weight?: number; italic?: boolean; track?: number; kern?: Record<number, number> };
 
 /** Left edge of every letter with real kerning, and the ink box of the whole line. */
-export const layout = (text: string, { size, weight = 600, italic, track = -0.025 }: Face) => {
+export const layout = (text: string, { size, weight = 600, italic, track = -0.025, kern = {} }: Face) => {
   ctx ??= document.createElement("canvas").getContext("2d")!;
   ctx.font = `${italic ? "italic " : ""}${Math.round(weight)} 200px "${FACE}"`;
   const k = size / 200;
   const w = (s: string) => ctx!.measureText(s).width * k;
-  const xs = [...text].map((c, i) => w(text.slice(0, i + 1)) - w(c) + i * track * size);
+  /** `kern` opens a pair by hand: letter index to em, everything after it moves along. */
+  const extra = (i: number) => Object.entries(kern).reduce((s, [at, em]) => s + (i >= Number(at) ? em * size : 0), 0);
+  const xs = [...text].map((c, i) => w(text.slice(0, i + 1)) - w(c) + i * track * size + extra(i));
   const m = ctx.measureText(text);
   const left = -m.actualBoundingBoxLeft * k;
-  const right = m.actualBoundingBoxRight * k + (text.length - 1) * track * size;
+  const right = m.actualBoundingBoxRight * k + (text.length - 1) * track * size + extra(text.length);
   return { xs, left, right, width: right - left };
 };
 
