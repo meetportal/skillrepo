@@ -9,7 +9,7 @@ description: Make elegant typographic reels (1080x1920, 30 fps) in Remotion wher
 
 Every card holds one thought: a word, a thing, or a word with one thing in it. The thing does one small physical action, and that action says what the word says. Nothing else is on the card. The viewer smiles because they understood it themselves, so never explain the joke.
 
-Starter: `studio/src/v4/starter-word-objects/` (five seconds, three cards). Full film: `studio/src/v4/reel230/`. Kit: `studio/src/v4/kits/word-objects.tsx`.
+Starter: `studio/src/v4/starter-word-objects/` (five seconds, three cards). Full film: `studio/src/v4/reel230/`. A second film with a voice, its own palette and other objects (pencil, postmark, dial, radiator) is reel 231, once its branch is merged; it also shows letters that change weight and real motion blur. Kit: `studio/src/v4/kits/word-objects.tsx`.
 
 ## The taste, in numbers
 
@@ -54,7 +54,7 @@ Do not use one twice the same way in a film, and do not reuse one that a film fo
 | Flag on an upright* (`FlagD`) | address, arrived, raise | hinged on top of the d, lies flat, snaps up once; the letter stays whole | 11 |
 | Letter is pressed in* (`word-objects.print.json`) | proof, you, sign | leave the gap empty first, that is the setup | 5 |
 | Blind emboss* (`Emboss`) | unseen, quiet, hidden | word in ground colour; a low light makes it readable for one beat, then goes | light 12, hold 16 |
-| Packed in a container* (Blender `tin`) | spam, stuck, too many | prerender 31 frames, open on eased time | 30 |
+| Packed in a container* (Blender `tin`) | spam, stuck, too many | prerender 31 frames, opening with an ease; the opener stops before it covers the last letter | 30 |
 | Object is the baseline* (`level`) | setup, balance, straight | tilt 8 degrees, wait, true up; the word is fixed to it | 16 |
 | Goes through a slot* (clip at the lip) | send, submit, choose | the thing speeds up, vanishes at the lower lip, flap shuts on the beat | 14 |
 | Faces change* (`faces` in `setWord`) | rewrite, many, unsure | mixed letters matched by x-height; each step a hard change | 2 to 11 a step |
@@ -117,7 +117,7 @@ Other pairs that work: Inter Tight 800 with Newsreader italic; Hanken Grotesk 80
 ## Checks
 
 - [ ] Words alone, in order, make one thought; a stranger can say what it is about.
-- [ ] `word_objects_check.py` has no fault.
+- [ ] `word_objects_check.py` has no fault. It measures the ink in the last third of a card, when things rest; look at the moves yourself.
 - [ ] Every object says its word without help, and at phone size.
 - [ ] No pair of letters touches by accident (rt, ra, ff, ta); no gap looks larger than its neighbours.
 - [ ] No event later than 15 frames before the cut, except a light going out.
@@ -131,6 +131,7 @@ Other pairs that work: Inter Tight 800 with Newsreader italic; Hanken Grotesk 80
 - Small coloured patches on letters look like a rendering fault. An object needs a silhouette: a pole and a plate, not a tab.
 - Fine lines in the accent turn into a pale tint on a phone. Six thick ridges, not twenty thin ones.
 - A dark ink word in a beam of light must fit inside the beam at every letter.
+- Coloured letters throw red slivers into steel; the script hides them from reflections.
 - Metal seen from above looks like plaster unless its surroundings go from bright to dark across the zenith; the Blender script sets that up.
 - Prerendered frames of a moving object belong to one set. After a change of material render all of them.
 
