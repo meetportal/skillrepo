@@ -40,14 +40,14 @@ Mark = closeness to the taste out of ten, our judgement. Length in seconds. "Cut
 | **yt-zp6** rebrand of a design tool [link](https://www.youtube.com/watch?v=zp6yMVD4LCk) | 20.2, 640x360 | 0, panels and wipes | `#0A363A` `#66FEAA` `#FFFFFF`, and four more | Cal Sans with Inter | one value moves a line and reveals the word behind it | showing palette and type specimen, 18 frames of rest at the end | 7 |
 | **yt-EfC** kitchen platform rebrand [link](https://www.youtube.com/watch?v=EfCkoqafS8k) | 43.9, 854x480 | 7 colour cuts, about 12 pictures | `#FDEFD5` `#43AD67` `#F6C7C6` `#FD4440` `#740438` and more | geometric medium (Outfit, Urbanist) | one thin line with one dot causes everything and ends as the point in the address | white type on food photos, circles drifting over text | 7 |
 | **p08** turning word list [link](https://v1.pinimg.com/videos/iht/expMp4/51/cf/90/51cf904934ece97678d444451ca9e925_720w.mp4) | 9.0, 736x414 | 0, 12 steps | `#000000` `#FFFFFF` `#7C7C7C` | geometric semibold | the still pointer is nudged by each word | the same step twelve times | 6.5 |
-| **p10** explainer on grid paper [link](https://v1.pinimg.com/videos/iht/expMp4/67/b0/c4/67b0c4e3aed4e86abf65507e2eab40b0_720w.mp4) | 17.9, 720x1280 | 2 | `#FFFFFF` `#DBDADA` `#230C98` and six accents | Inter-like + italic serif + condensed (Anton) | one object is built by another, contact by contact | stars turning in the corners because the scene has no idea | 6.5 |
+| **p10** explainer on grid paper [link](https://v1.pinimg.com/videos/iht/expMp4/67/b0/c4/67b0c4e3aed4e86abf65507e2eab40b0_720w.mp4) | 17.9, 720x1280 | 2 | `#FFFFFF` `#DBDADA` `#240C9D` and six accents | Inter-like + italic serif + condensed (Anton) | one object is built by another, contact by contact | stars turning in the corners because the scene has no idea | 6.5 |
 | **p19** net-zero manifesto [link](https://v1.pinimg.com/videos/mc/720p/b5/9a/83/b59a8388ac9723e5e6b4b39f422c580b.mp4) | 88.9, 736x414 | 46 | creams `#F4EEE2`, sage `#E0E7DF`, orange `#DB743F`, near black `#171919` | sans bold and light + text serif italic + condensed (Montserrat, Source Serif 4, Anton) | each word of a sentence is cast in its own face | a new world on every card, print marks as decoration | 6, single cards 9 |
 | **yt-QJi** funding announcement [link](https://www.youtube.com/watch?v=QJieXo4K6lA) | 48.0, 640x360 | about 25 | `#FFFFFF` `#042C53` `#030202`, five accents | IBM Plex Sans Bold | act the word with one change, then hold emptiness | triangles and dots floating behind single words | 6, jokes 9 |
 | **yt-e4y** every word hidden in one word [link](https://www.youtube.com/watch?v=e4ydEmml_xw) | 82.5, 640x360 | 0, about 40 word states | `#000000` `#FEFEFE` | humanist bold caps (Open Sans) | a closed set of letters as the rule of the film, the viewer plays along | 82 seconds of it, tiny type, a new preset for each word | 6, idea 9 |
-| **p18** one word as a wall [link](https://v1.pinimg.com/videos/mc/720p/89/93/a5/8993a572686296c6575d470e3357b1f5.mp4) | 6.0, 234x416 | 3 | `#FEFEFF` `#000000` | heavy geometric caps (Montserrat Black) | letters arrive pressed together, then breathe out | a wall of type without air for four seconds | 6 |
+| **p18** one word as a wall [link](https://v1.pinimg.com/videos/mc/720p/89/93/a5/8993a572686296c6575d470e3357b1f5.mp4) | 6.0, 234x416 | 3 | `#FFFFFF` `#000000` | heavy geometric caps (Montserrat Black) | letters arrive pressed together, then breathe out | a wall of type without air for four seconds | 6 |
 | **p22** value line, type only [link](https://v1.pinimg.com/videos/mc/720p/e2/72/6e/e2726e18535fc1c57ea591e5d114aed8.mp4) | 4.6, 240x300 | 4, plus 1 word cut | `#B3B1BD` `#8EA0A3` `#4C676A` `#FFFFFF` | slanted condensed caps (Anton) | connecting words small, meaning words three times larger, ground changes on them | a letter trick against the meaning: "people" loses its letters | 6 |
 | **yt-Sgm** translation app [link](https://www.youtube.com/watch?v=SgmuplXU2iY) | 33.0, 854x480 | 4 | `#F8F7FE` `#0454FC` `#7EC4FC` | Inter light, tight | one star wipes, bounces, writes the words and stays in the logo | phones in 3D, tilted dashboards, confetti | 5.5 |
-| **p11** creator promo [link](https://v1.pinimg.com/videos/iht/expMp4/91/55/ec/9155ec81841c2e4acc20a249038e3e32_720w.mp4) | 17.9, 720x1280 | about 12 | `#FAF4EE` `#030303` `#E32D29` | Inter Tight, very tight | a change of card born from an action: a touch, a lamp | emoji and clip art that only grow | 5 |
+| **p11** creator promo [link](https://v1.pinimg.com/videos/iht/expMp4/91/55/ec/9155ec81841c2e4acc20a249038e3e32_720w.mp4) | 17.8, 720x1280 | about 12 | `#FAF4EE` `#030303` `#E32D29` | Inter Tight, very tight | a change of card born from an action: a touch, a lamp | emoji and clip art that only grow | 5 |
 | **yt-okw** finance app [link](https://www.youtube.com/watch?v=okwUbs14z9I) | 30.0, 854x480 | 12 | `#0A0A0A` `#F0EFE8` `#C6FD3E` `#FA3B33` | Inter Black + JetBrains Mono | the beat grid as law, 1, 2, 4, 8 beats | full dashboards, every word slammed to full width | 5 |
 | **p02** ink-drop logo [link](https://v1.pinimg.com/videos/iht/720p/0c/6c/46/0c6c467b1e1dae67324353756f15428a.mp4) | 8.8, 720x720 | 0, four short flashes of ground | `#71E4C8` `#171717` | fat brush lettering | only one silhouette on screen, each one step from the next | smiling blobs, splashes, speed marks | 4.5 |
 | **yt-TDC** studio reel [link](https://www.youtube.com/watch?v=TDC7eVrkduY) | 36.4 (last 3.9 black), 854x480 | 17 hard, about 9 hidden | `#000000` `#FDFDFD` `#0095F5`, marble in all hues | Montserrat Bold + custom script | things look at what is coming before it comes | a new visual world every second, glitch, 3D props | 4, word cards 8 |
@@ -59,13 +59,13 @@ Mark = closeness to the taste out of ten, our judgement. Length in seconds. "Cut
 | What | Seen in the good moments | Use |
 |---|---|---|
 | Single words in a run, same place, same ground | 4 to 8 frames each, key word 12 to 18 (p19 m) | only for 5 to 8 words, once per film, no more than 2 seconds |
-| Quick card | 15 to 30 (yt-okw), 12 to 40 (yt-eB2) | 18 to 30 |
+| Quick card | 15 to 30 (yt-okw), 9 to 40 (yt-eB2) | 18 to 30 |
 | Normal card | 33 to 60 | 36 to 60 |
 | Slow picture with one action | 75 to 170 | 75 to 130 |
-| Whole-film median card | p19 50, p11 about 46, yt-okw 15 to 60 | |
+| Whole-film median card | p19 50, p11 about 46, yt-okw 60 (its cards run 15 to 180) | |
 | Rest after a word can be read | 9 to 12 in most films, and it is too short (m: p06 9, p08 9, p11 12, p10 10) | **15 to 20 at least**, 24 or more for a line |
 | Pure emptiness as a punch line | 25 (yt-QJi m) | 15 to 25, once |
-| Last still picture | good: p02 79, p15 74, p19 82, yt-Sgm 83 after the last typed letter, yt-okw 84, yt-EfC 97. Bad: 6 to 18 (p10, p11, p18, yt-zp6) | **75 to 100** |
+| Last still picture | good: p02 79, p15 74, p19 82, yt-Sgm 83 after the last typed letter, yt-okw 84, yt-EfC 97. Bad: 7 to 18 (p10, p11, p18, yt-zp6) | **75 to 100** |
 
 ### 3.2 Easing, share of the way done after 25, 50 and 75 percent of the time
 
@@ -117,23 +117,25 @@ Mark = closeness to the taste out of ten, our judgement. Length in seconds. "Cut
 - Levels run from -8.1 to -16.1 LUFS, and eight of thirteen peak above 0 dB, so they clip. Do not copy that; stay at -14 and peak -1.
 - Strict grid: yt-okw, 120 beats a minute, 15 frames a beat, every cut within 13 ms of a hit.
 - Free: p19 has music on a grid of 125, but its cuts follow the sentence, not the grid. Both ways work. A film should choose one.
-- Fitted to contacts: yt-Sgm, the word appears 1 to 3 frames after the star touches down. This is the model for our designed sound.
+- Fitted to contacts: yt-Sgm, the first word appears 1 frame after the star touches down, the second 3 before it. For us: word and sound 0 to 1 frame after contact. This is the model for our designed sound.
 - Missed chance: in p20 the music ignores all but one of the four landings. One soft knock per landing would have doubled the effect.
 - yt-EfC lets the music thin out 1 to 1.7 seconds before the next scene and come back on the new colour. Sound that breathes in.
 
 ## 4. Device library
 
-**How to read it.** *Seen* = what happens and in which film. *Suits* = word or idea. *Time* = frames at 30 fps. *Build* = Remotion. *Ours* = a fresh idea for a brand that sets up cold email so that it lands. **WO** = motion-word-objects, **GF** = motion-gradient-flow. `f` is the local frame. No digits on screen, ever. `STUDY.md` has more devices; where one is close to one here, the *Ours* line differs on purpose. **Take each idea once across the four films**, and write into the reel's folder which number you took.
+**How to read it.** *Seen* = what happens and in which film. *Suits* = word or idea. *Time* = frames at 30 fps. *Build* = Remotion. *Ours* = a fresh idea for a brand that sets up cold email so that it lands. **WO** = motion-word-objects, **GF** = motion-gradient-flow. `f` is the local frame. No digits on screen, ever. "Small" and "tiny" in an *Ours* line mean 44 to 60 px when the joke depends on it. `STUDY.md` has more devices; where one is close to one here, the *Ours* line differs on purpose. **Take each idea once across the four films**, and write into the reel's folder which number you took.
 
 House helpers used below:
 
 ```ts
+import {Easing, interpolate} from 'remotion';
 const c = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const snap  = Easing.bezier(.1,.8,.2,1),  rise  = Easing.bezier(.2,.8,.7,.9);
 const step  = Easing.bezier(.5,.1,0,1),   panel = Easing.bezier(.8,0,.25,1);
 const leave = Easing.bezier(.75,.1,.65,.05);
-const go = (f, a, b, from, to, e) => interpolate(f, [a,b], [from,to], {...c, easing: e});
-const struck = (f) => interpolate(f, [0,1,2,3,4,6,11,17,21], [0,.1,.38,.71,1,1.06,.96,1.02,1], c);
+const go = (f: number, a: number, b: number, from: number, to: number, e: (t: number) => number = Easing.linear) =>
+  interpolate(f, [a,b], [from,to], {...c, easing: e});
+const struck = (f: number) => interpolate(f, [0,1,2,3,4,6,11,17,21], [0,.1,.38,.71,1,1.06,.96,1.02,1], c);
 ```
 
 ### A. The word does what it says
@@ -141,18 +143,18 @@ const struck = (f) => interpolate(f, [0,1,2,3,4,6,11,17,21], [0,.1,.38,.71,1,1.0
 **1. The stretched letter** · WO
 - *Seen* (p19, best card of the set): in "extra mile" the foot of the L grows as a thin line and pushes the E almost out of the frame. *Suits* far, wait, long, reach, almost.
 - *Time* letters 4 apart; line 18, of which 55 percent in the first 4 and 88 percent by 10; rest 20.
-- *Build* draw that letter as rects or a path in the exact stroke weight of the face; `w = go(f,0,18,0,W,Easing.bezier(.1,.7,.2,1))`; the next letter sits at `x = foot + w + gap`.
+- *Build* draw that letter as rects or a path in the exact stroke weight of the face; `w = go(f,0,18,0,W,Easing.bezier(.2,.9,.7,1))`; the next letter sits at `x = foot + w + gap`.
 - *Ours* "almost there": the crossbar of the last t reaches for the next word and stops a hair short. Much later in the film the same bar comes back and touches.
 
 **2. The light leaves the line** · both
 - *Seen* (yt-QJi): "left in the dark" fades from its first word to its last, then 25 frames of black. *Suits* silence, ignored, lost, night.
 - *Time* 50 for the fade, straight speed, 15 to 25 empty, then the smallest word of the film.
 - *Build* `maskImage: linear-gradient(90deg, transparent ${x-35}%, #000 ${x}%)`, x from 20 to 135, linear. In GF the field goes dark with the same x.
-- *Ours* "You pressed send." dims from the left. Nothing. Then, tiny: "hello?"
+- *Ours* "You pressed send." dims from the left. Nothing. Then, small: "hello?"
 
 **3. One letter hangs loose** · WO
 - *Seen* (yt-QJi): the n of "broken" tips over its foot and swings like a picture on one nail; all others stay exact. *Suits* broken, loose, not quite.
-- *Time* degrees at frames 0, 5, 11, 20, 29, 38: 0, 90, 150, 107, 132, 125. Rest 12. (The film cuts before it rests; do not.)
+- *Time* degrees at frames 0, 11, 20, 29, 38: 0, 150, 107, 132, 125 (it passes 90 at frame 5). Rest 12. (The film cuts before it rests; do not.)
 - *Build* own span, `transformOrigin: '0% 95%'`, the keys above with `Easing.inOut(Easing.sin)`.
 - *Ours* the p of "setup" hangs crooked. The cursor comes, taps it once, it clicks straight. That tap is the product.
 
@@ -165,7 +167,7 @@ const struck = (f) => interpolate(f, [0,1,2,3,4,6,11,17,21], [0,.1,.38,.71,1,1.0
 **5. The line climbs** · both
 - *Seen* (yt-QJi): "on the rise" starts with its right end 11 percent low, swings through straight and ends slightly above. *Suits* better, growing, waking.
 - *Time* 38, 55/83/97.
-- *Build* `y_i = k*Math.pow(i/n,2.2)`, `rotate = atan(dy/dx)`, k from +11 to -2 percent of the height.
+- *Build* `y_i = k*Math.pow(i/(n-1),2.2)`, rotate by `Math.atan2(dy,dx)` in `rad`, both in px, k from +11 to -2 percent of the height.
 - *Ours* "reputation" lies on a sagging washing line. Each small peg that is set pulls the line a little straighter; after the third it is level.
 
 **6. One word elbows the line apart** · WO
@@ -177,7 +179,7 @@ const struck = (f) => interpolate(f, [0,1,2,3,4,6,11,17,21], [0,.1,.38,.71,1,1.0
 **7. Same letters, other word** · WO
 - *Seen* (yt-e4y): forty words, all spelt only with the letters of one word. *Suits* a whole film as a rule of the game.
 - *Time* letters slide 10, unused ones out in 4, word rests 18 to 24, five or six words at most, no empty gaps.
-- *Build* glyphs keyed by their index in the source word, x per state from measured advance widths (`getAdvanceWidth` in opentype.js, with kerning), `spring({damping:18, stiffness:180})`.
+- *Build* glyphs keyed by their index in the source word, x per state from measured advance widths (`font.getAdvanceWidth` of the npm package opentype.js, which must be added first, or measure once and store the numbers), moved with `go(f,0,10,x0,x1,snap)`, no overshoot.
 - *Ours* the letters of the name spell its own story: from **mailinfra** you can set *mail, fail, final, fair, firm, rain, aim, main* (checked). "fail" and "mail" differ by one letter that the name also owns. Film: "fail", the f steps out, the m steps in, "mail", then the other letters arrive and it is the name. We set it: the letters a, i, l stay exactly where they are, only the first one changes. **Strongest signature idea in this file; one film only.**
 
 **8. A block hides a letter while it changes** · WO
@@ -208,7 +210,7 @@ const struck = (f) => interpolate(f, [0,1,2,3,4,6,11,17,21], [0,.1,.38,.71,1,1.0
 - *Seen* (p19): "change" swaps the face of one letter after the other while it grows. *Suits* change, many people, identity.
 - *Time* 2 to 3 per letter from the left, 14 in all.
 - *Build* array of two faces per letter, `f < from + 2*i ? A : B`, tight tracking, optical baseline per face.
-- *Ours* "stranger" starts in a grim blackletter first letter and becomes, letter by letter, the same warm face as "friend" on the next card.
+- *Ours* "stranger" stands in a cold, narrow face. Letter by letter, from the left, it changes into a warm, round one. The next card says "friend" in that same face.
 
 **13. One stroke turns the word** · WO
 - *Seen* (yt-TDC): letters in extreme close-up, a guide line and a handle; terminals are trimmed until the new form stands. *Suits* detail, precise, small change.
@@ -219,19 +221,19 @@ const struck = (f) => interpolate(f, [0,1,2,3,4,6,11,17,21], [0,.1,.38,.71,1,1.0
 **14. The strokes of the word become the thing** · WO
 - *Seen* (p06): a greeting ducks, then its uprights fan out as fingers and it waves. *Suits* any word whose letters hold a drawing.
 - *Time* duck 14 with a 3 frame hold, spring open 9, two swings of 21, exit 6. **Rest 18 on the readable word first.**
-- *Build* every stroke is a rigid rounded rect with two poses `{x,y,rot,len}`; duck shortens only the uprights to 69 percent; `spring({damping:14,stiffness:170,mass:.7})`, 1 frame delay per stroke. Never morph outlines.
+- *Build* every stroke is a rigid rounded rect with two poses `{x,y,rot,len}`; duck shortens only the uprights to 69 percent; `spring({frame: f - start - i, fps, config: {damping:15, stiffness:170, mass:.7}})`, so 1 frame of delay per stroke and about 5 percent overshoot. Never morph outlines.
 - *Ours* the capital M is already an envelope: the V is the flap, the two stems are the sides. M ducks, widens by two thirds, one line closes the bottom, the flap becomes flatter. We drew it and it reads at once. **Careful:** a red or many-coloured M-envelope is a well known mail product's mark. Close the top as well, use our ink only, let it be a moment inside the film and never the logo.
 
 **15. Signs become letters** · both
 - *Seen* (p15): two dots and a curve turn into a name, with the same strokes. *Suits* a name, a beginning.
-- *Time* signs 12, one small twitch 8, writing 24, free ends 7 past and back in 7, rest 75.
+- *Time* signs 12, one small twitch 8, writing 24, free ends 5 percent past (the film has 7) and back in 7 frames, rest 75.
 - *Build* paths with equal point counts and round caps, constant stroke width; ends on a separate spring.
 - *Ours* the three dots of "someone is typing" pulse, then jump up and stay: they are the two i-dots and the point in **mailinfra.co**. The letters grow in under them. (There are exactly three. Also a perfect ending.)
 
 **16. Two letters are eyes** · WO
 - *Seen* (yt-TDC): two eyes stand at the end of a line, dead still, then turn to where the next word will come from. *Suits* look, wait, notice. Keep it to two discs, no face, no lids.
 - *Time* open 9, **still 20**, turn 5, grow 9, next word 5 later.
-- *Build* two circles in the counters of the letters, pupils on keyframes, `ellipse` clip for the opening.
+- *Build* two circles in the counters of the letters, radius from 0 to full in 9 (no lid shape), pupils on x keyframes.
 - *Ours* the two o's of "look" are peepholes. Something white comes to the door from the left, both look, and they slowly look away again.
 
 **17. The full stop has weight** · both
@@ -246,7 +248,7 @@ const struck = (f) => interpolate(f, [0,1,2,3,4,6,11,17,21], [0,.1,.38,.71,1,1.0
 - *Seen* (yt-eB2): a line underlines, runs up and wipes the text away, rests, swings down like a gate, and a letter steps out from behind it. *Suits* next, open, structure. The best chain without a cut in the set.
 - *Time* draw 6, hold 2, wipe 6, rest 4, shorten 6, swing 7, hold 3, letter out 8, line in 4.
 - *Build* one `<rect>`; text `clipPath: inset(0 0 ${bottom}% 0)` with bottom tied to the line's y; swing with `transformOrigin: left`; letter in a box whose left edge is the line.
-- *Ours* the line under "Sent." rises and takes the word with it, stands up on its end, and is the l in the middle of the name. In GF: it is the horizon where the field begins.
+- *Ours* the line under "Sent." rises and takes the word with it, stands up on its end, and is the l of "mail" in the name; the other letters come out from both sides of it. In GF: it is the horizon where the field begins.
 
 **19. The knock that raises a letter** · WO
 - *Seen* (p20): a dot bounces along, and where it lands a letter shoots up as a solid block; its holes open 6 frames later. *Suits* step by step, wake, build.
@@ -303,7 +305,7 @@ const struck = (f) => interpolate(f, [0,1,2,3,4,6,11,17,21], [0,.1,.38,.71,1,1.0
 - *Ours* "you" and "them" stand close. A closed mail slot drops between them and pushes them apart. For the rest of the film they try to close that gap.
 
 **28. The box you pull** · WO
-- *Seen* (p19): NO in a selection box; box and word grow together in 4 frames while the handles keep their size. *Suits* bigger, choose, no.
+- *Seen* (p19): NO in a selection box; box and word grow together in 5 frames while the handles keep their size. *Suits* bigger, choose, no.
 - *Time* hold 2, pull 5, rest 14.
 - *Build* handles as unscaled children at the corners, only the inner word and rect are scaled.
 - *Ours* "LOUDER" is dragged larger and larger until it is cropped by the frame. The tiny grey "no reply" under it never changes its size.
@@ -355,7 +357,7 @@ const struck = (f) => interpolate(f, [0,1,2,3,4,6,11,17,21], [0,.1,.38,.71,1,1.0
 **36. The wall empties** · WO
 - *Seen* (p18): a frame full of one word loses its letters on a diagonal, row by row, until one letter is left. *Suits* less, quiet, finally.
 - *Time* row every 4, letters inside a row 1 to 2, 26 in all. Wall on screen under 45.
-- *Build* visible while `f < start + row*3.5 + order[letter]`, no fade.
+- *Build* visible while `f < start + row*4.2 + order[letter]*1.2`, no fade.
 - *Ours* a wall of "following up" drains away. The last thing left is an "o", and it becomes the o of "hello". Keep the wall light grey, so no flash.
 
 **37. The reading bar** · GF as a glass pill, WO as a flat bar
@@ -463,7 +465,7 @@ A proposal, so that the four do not collide. If a film changes it, write it down
 | Pull-back into a disc, text changes at the smallest point | 7 in, 10 out | hides a cut in a breath | yt-EfC |
 | Breath: 2 to 6 empty frames between two phrases | 2 to 6 | punctuation | yt-QJi |
 
-- The lamp that fails (p11, 6 frames, dark, bright, half, dark) is a fine idea but breaks our rule on brightness changes. **One** dip to half over 4 frames, then dark, is allowed and enough.
+- The lamp that fails (p11, 6 frames, dark, bright, half, dark) is a fine idea but breaks our rule on brightness changes. For us: **one** step down to half, 4 frames, then dark, never back to bright, and no other strong change in that second.
 - Two or three kinds of transition in one film. The best films use one, or none.
 - The next picture is already moving when it appears (3 to 5 frames in). A cut from still to still is a slide show, except in the one-word run.
 
@@ -477,19 +479,19 @@ All frames at 30 fps, counted from the start of the ending. The real rest comes 
 4. **Two become one** (yt-EfC). Bubbles run together, 5, pass through each other, snap together, 10, a hole opens and it is the first letter; it moves aside in 22 and the others come out from behind it 2 apart.
 5. **Mark first, name from behind it** (yt-Sgm, yt-zp6). Everything is cut away except the actor in its place, 24 slide, name in two halves 2 apart, gap closes in 14, address typed 2 to 3 per letter, then 83 still.
 6. **Folded name opens** (yt-zp6). Only the first letter stands; the others slide out from behind it, last letters first, 13 to 15.
-7. **Signs settle as letters** (p15). 24 of writing, only the free ends go too far, 75 still.
+7. **Signs settle as letters** (p15). 24 of writing, only the free ends go too far, 5 percent at most for us, 75 still.
 8. **No build at all** (p19). Cut to a calm ground, address already set, a large ring turns very slowly at the edge, an underline is drawn on the last sound, 82 of rest in silence. Very confident, and simple.
 9. **One element per bar** (yt-okw). Name on the beat, line one bar later, button one bar later, then 84 still.
 
 **For ours.** Name 45 to 60 percent of the width, optical centre at 42 to 46 percent of the height. Offer in one line, in a pill or underlined. Order: name, 20 frames, offer, 20 frames, address. Rest at least 75. "Alive" means one thing: the field moves slowly, or a caret blinks twice, or light runs once through the accent. The type itself stands still. Sound ends before the picture, 1 to 2 seconds of near silence are good (p19 m).
 
-**Bad endings in the set:** three jumps of scale (yt-eB2), an information slide with eleven pieces after the real end (yt-QJi), stopping 6 to 12 frames after the last word (p10, p11, p18), 4 seconds of black without a name (yt-TDC).
+**Bad endings in the set:** three jumps of scale (yt-eB2), an information slide with eleven pieces after the real end (yt-QJi), stopping 7 to 10 frames after the last word (p10, p11, p18), 4 seconds of black without a name (yt-TDC).
 
 ## 7. What makes such films look cheap, with the frames that show it
 
 | Fault | Where, why | Instead |
 |---|---|---|
-| The word leaves as soon as it is there | p06 rests 9 frames before it moves; yt-zp6's rolling words stand upright 3 | 15 to 20, always |
+| The word leaves as soon as it is there | p06 rests 9 frames before it moves; yt-zp6's rolling words stand upright 3 | 15 to 20, except inside the one-word run of 3.1 |
 | The same arrival every time | yt-okw: the slam from 140 percent, by the eighth word it is a preset | three arrivals per film, chosen by meaning |
 | Ornament because the scene has no idea | p10 corner stars turn for seconds, p11 the same grey ribbon behind three cards, yt-QJi triangles behind "to" and "through" | leave it empty, or find the idea |
 | Marks that say "design" | p19 crop marks and codes on nearly every card, yt-okw brackets and a jittering time code | none |
@@ -506,7 +508,7 @@ All frames at 30 fps, counted from the start of the ending. The real rest comes 
 | Half-transparent parts in a flat mark | p15 the mouth fades to half for 10 frames | flat colours, change the form and not the opacity |
 | Motion blur on thin strokes | p06 fingers turn to fog | blur only on surfaces and fast exits, 2 to 4 frames |
 | Zoom blur, glow, glitch, confetti, warp | yt-eB2 start, p11 all black cards, yt-TDC, yt-Sgm "Done", p18 | none of them |
-| 24 pictures a second in a 30 file | p20, p18 repeat frames, arcs judder | animate at 30; stepped motion only on purpose, whole object, on twos |
+| Repeated frames | p20 is 24 pictures in a 30 file, p18 about 17 in a 25 file, arcs judder | animate at 30; stepped motion only on purpose, whole object, on twos |
 | Everything one size | yt-Sgm text 7 to 8 percent all through, yt-e4y never above 25 percent of the width | tiny, then very large, at least twice |
 | Drift that never ends | yt-EfC shapes, p11 cards | drift under 3 percent, and it stops |
 | Loud, clipped sound | eight of thirteen films peak over 0 dB | -14 and -1 |
