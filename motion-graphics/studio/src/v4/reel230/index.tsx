@@ -122,13 +122,13 @@ const Words: React.FC<CardProps> = ({ f }) => {
   </Svg>;
 };
 
-const wasThe = setWord("It was the", { size: 84, face: "grotMid", track: -0.02 }), setup = setWord("setup.", { size: 260, fit: 830 });
+const wasThe = setWord("It was the", { size: 84, face: "grotMid", track: -0.02 }), setup = setWord("setup.", { size: 260, fit: 806 });
 const Setup: React.FC<CardProps> = ({ f }) => {
-  const e = E.setup, r = -8 * (1 - weigh(f, e.tilt, 16, 0.05)), cy = 1010, top = cy - 61, bub = clamp(-r / 8, -0.2, 1) * 88 * 1;
+  const e = E.setup, r = -8 * (1 - weigh(f, e.tilt, 16, 0.05)), cy = 1010, top = cy - 60, bub = clamp(-r / 8, -0.2, 1) * 88 * 1;
   return <>
     <Svg><Type word={wasThe} {...at(wasThe, { left: L0 + 4, base: 480 })} fill={INK} pose={rise(f, -4, 1)} /></Svg>
     <AbsoluteFill style={{ transform: `rotate(${r}deg)`, transformOrigin: `540px ${cy}px` }}>
-      <Obj src="level.webp" cx={W / 2} cy={cy} w={1066} ratio={3.4 / 11} />
+      <Obj src="level.webp" cx={W / 2} cy={cy} w={1036} ratio={3.4 / 11} />
       <Svg>
         <g transform={`translate(${W / 2 + bub} ${cy - 2})`}><rect x={-34} y={-17} width={68} height={32} rx={16} fill="#F6FBE4" opacity={0.9} /><rect x={-34} y={-17} width={68} height={32} rx={16} fill="none" stroke="#6F8038" strokeWidth={2.5} opacity={0.6} /></g>
         {[-46, 46].map((x) => <rect key={x} x={W / 2 + x - 2.5} y={cy - 27} width={5} height={54} fill={INK} />)}
@@ -140,10 +140,10 @@ const Setup: React.FC<CardProps> = ({ f }) => {
 
 const needs = setWord("Cold email needs", { size: 84, face: "grotMid", track: -0.02 }), itsOwn = setWord("its own", { size: 250, face: "serif" }), address = setWord("address,", { size: 220, fit: W - 2 * L0 });
 const Address: React.FC<CardProps> = ({ f }) => {
-  const o = at(address, { left: L0, base: 1030 });
+  const o = at(address, { left: L0, base: 1060 });
   return <Svg>
     <Type word={needs} {...at(needs, { left: L0 + 4, base: 480 })} fill={INK} pose={rise(f, -4, 1)} />
-    <Type word={itsOwn} {...at(itsOwn, { left: L0 - 2, base: 700 })} fill={INK} pose={rise(f, 3, 1)} />
+    <Type word={itsOwn} {...at(itsOwn, { left: L0 - 2, base: 690 })} fill={INK} pose={rise(f, 3, 1)} />
     <Type word={address} {...o} fill={INK} pose={(l) => ({ hide: l.i === 2 })} />
     <FlagD letter={address.letters[2]!} {...o} t={weigh(f, E.address.flag, 11, 0.06)} fill={INK} flag={ACCENT} />
   </Svg>;

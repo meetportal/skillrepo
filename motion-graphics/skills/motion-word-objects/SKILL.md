@@ -51,7 +51,7 @@ Do not use one twice the same way in a film, and do not reuse one that a film fo
 | Letter is a thing* (`Obj` in a `gap`) | nouns you can draw: match as l, bell as dot | object height = letter height plus 10 to 40 percent; weight close to the stems | acts at beat 1 to 2 |
 | Neighbours react* (`pose` with `oy: 1`, `r`) | warm, trust, fear | letters lean 5 to 8 degrees from the foot; the rest stay exact | 14 |
 | Stem opens as a door* (`Door`) | open, answer, in, start | light falls away from the hinge; a reply can stand in the light | 22 |
-| Upright is a flag* (`FlagD`) | address, arrived, raise | lies on the bowl, snaps up once | 11 |
+| Flag on an upright* (`FlagD`) | address, arrived, raise | hinged on top of the d, lies flat, snaps up once; the letter stays whole | 11 |
 | Letter is pressed in* (`word-objects.print.json`) | proof, you, sign | leave the gap empty first, that is the setup | 5 |
 | Blind emboss* (`Emboss`) | unseen, quiet, hidden | word in ground colour; a low light makes it readable for one beat, then goes | light 12, hold 16 |
 | Packed in a container* (Blender `tin`) | spam, stuck, too many | prerender 31 frames, open on eased time | 30 |

@@ -155,14 +155,13 @@ export const Emboss: React.FC<{ word: Word; x: number; y: number; ground: string
   );
 };
 
-/** A letter d whose upright is a mailbox flag: an arm with a plate. `t` 0 lies on the bowl, 1 stands. */
-export const FlagD: React.FC<{ letter: Letter; x: number; y: number; t: number; fill: string; flag: string; tall?: number; plate?: number }> = ({ letter, x, y, t, fill, flag, tall = 470, plate = 400 }) => {
-  const id = React.useId().replace(/\W/g, ""), g = letter.g, cut = -FACES[letter.face].xh, x1 = g.b[2], arm = 104, x0 = x1 - arm;
+/** A letter d with a mailbox flag hinged on top of its upright. `t` 0 lies flat to the left, 1 stands. The letter itself stays whole. */
+export const FlagD: React.FC<{ letter: Letter; x: number; y: number; t: number; fill: string; flag: string; tall?: number; plate?: number }> = ({ letter, x, y, t, fill, flag, tall = 380, plate = 390 }) => {
+  const g = letter.g, top = g.b[1], x0 = g.b[2] - 199, arm = 84;
   return (
     <g transform={`translate(${x + letter.x} ${y}) scale(${letter.k})`}>
-      <clipPath id={id}><rect x={-50} y={cut} width={1200} height={1200} /></clipPath>
-      <path d={g.d} fill={fill} clipPath={`url(#${id})`} />
-      <g transform={`rotate(${-90 * (1 - t)} ${x0} ${cut})`}><path d={`M${x0} ${cut + 1}V${cut - tall}H${x0 + plate}V${cut - tall + 225}H${x1}V${cut + 1}Z`} fill={flag} /></g>
+      <path d={g.d} fill={fill} />
+      <g transform={`rotate(${-90 * (1 - t)} ${x0} ${top})`}><path d={`M${x0} ${top + 1}V${top - tall}H${x0 + plate}V${top - tall + 215}H${x0 + arm}V${top + 1}Z`} fill={flag} /></g>
     </g>
   );
 };
