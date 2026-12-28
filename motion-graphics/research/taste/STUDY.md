@@ -1,6 +1,6 @@
 # Taste study for `motion-word-objects` and `motion-gradient-flow`
 
-**How far to trust this.** References A and B were decoded and looked at in contact sheets every 3rd frame (10 per second), with every frame around the main transitions; the numbers in section 2 are measured from their pixels. No other film could be opened today: this machine's network settings refuse every film site (`ACCESS.md`). Other films are therefore marked "watched earlier" (frame notes by an earlier machine in this repo) or "read about". Nothing from a "read about" film is used as a measured number. Lines marked **Advice** are judgement, not measurement.
+**How far to trust this.** 21 films were looked at in contact sheets on this machine: references A and B at every 3rd frame, with every frame around the main transitions, and nineteen more films from the client's folder (section 2.9). Of those, eight short ones were sampled at 7 to 10 pictures per second, the rest at 1.7 to 6. Numbers in 2.1 to 2.7 are measured from the pixels of A and B, numbers in 2.9 from the pixels of the nineteen. Nobody listened to anything: sound is measured only. Lines marked **Advice** are judgement, not measurement. Films known only from articles are listed apart in section 7 and lend no numbers.
 
 Frames are at 30 fps. A is 832x464, 420 frames. B is 720x1280, 1499 frames.
 
@@ -109,6 +109,49 @@ A: last picture 84 frames; name fixed after 16, address selected after 24, then 
 - **Flash.** A goes light to dark to light inside 6 frames (204 to 210). B jumps strongly in brightness about ten times in 50 s. Our limit is two strong changes in any second.
 - **Unread text.** Several of A's cards last 2 to 7 frames. That works for a sign such as an asterisk, not for a word needed to follow the thought.
 
+### 2.9 Nineteen more films, watched
+
+Ids are those used in section 7. "Cuts" are sudden full-picture changes found by software; wipes and soft changes are not in it. "Bare" is the median share of the frame that is plain ground. "Still" is the share of frames that hardly change. For films with photographs, "bare" means little.
+
+| Id | Length, fps | Cuts per s | Bare | Still | What it teaches |
+|---|---|---|---|---|---|
+| p01 | 5 s, 30 | 0.8 | 96% | 35% | the full stop opens and closes the ground; the name is built from parts on the dark side |
+| p02 | 9 s, 24 | 0.5 | 93% | 34% | blobs become faces, a "!", then letters; the finished name rests for about 70 frames |
+| p06 | 13 s, 30 (one loop of 6.7) | 0 | 94% | 32% | "Hello!" rearranges into a waving hand made of its own letters |
+| p08 | 9 s, 30 | 0 | 85% | 32% | a turning list of words with a fixed arrow; the list spells a sentence |
+| p10 | 18 s, 30 | 0.2 | 92% | 25% | one object per phrase; condensed and italic faces mixed; a ball builds the first card |
+| p11 | 18 s, 25 | 0.6 | 78% | 11% | light and dark worlds, one red; stock emoji and glow make it cheaper |
+| p15 | 5 s, 30 | 0 | 94% | 77% | a winking face becomes a handwritten name with one line |
+| p18 | 6 s, 25 | 2.2 | 47% | 37% | one word stacked into a wall; a bar of inverted colour travels through it |
+| p19 | 89 s, 25 | 0.6 | 78% | 42% | the richest one: weights and faces mixed inside a sentence, runs of single-word cards, collage |
+| p20 | 7 s, 30 | 0 | 96% | 79% | a dot bounces; each landing pushes up one letter |
+| p22 | 5 s, 30 | 0.9 | 98% | 43% | quiet small words, then the key word large on a new soft ground |
+| yt-TDC | 36 s, 24 | 1.4 | 88% | 22% | a bomb between two words, eyes beside "mission"; too many styles for our taste |
+| yt-QJi | 48 s, 24 | 0.4 | 95% | 48% | a letter drops off "broken"; "in the dark" goes dark; "rise" bends upward; a chess piece in "domination" |
+| yt-EfC | 44 s, 30 | 0.2 | 94% | 39% | dots, half discs and pans carry each phrase into the next; the last dot is part of the logo |
+| yt-zp6 | 20 s, 30 | 0.1 | 97% | 22% | words in pills; panels slide over each other; one slot rolls through several words |
+| yt-eB2 | 14 s, 30 | 0.6 | 94% | 34% | a line swings like a door and leaves a letter; the o of "soon" takes colours, then becomes the end sign |
+| yt-e4y | 82 s, 30 | 0.1 | 99% | 83% | one word only: other words are found inside it, with a dry second voice in tiny italics |
+| yt-okw | 30 s, 30 | 0.6 | 85% | 44% | list of loud words, one per beat of 15 frames; heavy type and a lime accent |
+| yt-Sgm | 33 s, 30 | 0.03 | 95% | 20% | pale ground, blue only; a bar becomes a dot, then a tick; the star of the logo writes the last line |
+
+**Measured moves in them**
+- **p08, list step:** one step every 22 to 23 frames, about 12 of them moving. Shift per frame in the middle of the step: 1, 4, 9, 22, 18, 10, 6, 4, 3, 2, 2, 1, 1. Quick push, long settle, no bounce.
+- **p15, face to name:** 30 frames for the whole change, then about 85 frames of rest.
+- **p20, bounce:** one letter every 30 frames; the dot squashes for 3 frames; the letter rises in 5, passes its height slightly and settles by frame 9 after contact.
+- **p06, word to hand:** letters travel for 20 frames, then the hand waves twice.
+- **yt-QJi, falling letter:** 5 frames to swing down, then two small swings that die within 14.
+- **yt-zp6, rolling slot:** old word leaves in 9 frames, new one settles in 9, next word after about 18.
+- **p01, dot as ground:** dark closes in about 9 frames, letters build over 27, white opens again in 9 to 12.
+
+**What the nineteen add to the taste**
+1. The strongest ideas use only the word itself (p06, p15, p20, yt-e4y). They need no icon and no second colour.
+2. Bare ground of 92 to 98 percent is normal here, not special to A.
+3. The best short films do one trick, finish it, and rest for a quarter to more than half of their length.
+4. Mixed typefaces work inside a sentence as well: light, bold and italic on neighbouring words (p19, p10).
+5. The weaker ones (p11, yt-TDC, parts of p10) add glow, emoji, stock objects and new styles. That is the line we do not cross.
+6. The end sign is prepared earlier: a dot, star or line used in the film becomes part of it (yt-EfC, yt-eB2, yt-Sgm).
+
 ## 3. Devices
 
 Frames: `in / rest / out`. **WO** = motion-word-objects, **GF** = motion-gradient-flow. "Seen in" names the film the principle comes from; "new" means proposed here. The fresh idea is always ours. All timings except those of A and B are advice.
@@ -177,7 +220,25 @@ Frames: `in / rest / out`. **WO** = motion-word-objects, **GF** = motion-gradien
 | 41 | Huge type seen through the shape of a letter (new) | inside view | 18 through / 24 | both | fly through the counter of the o in "inbox"; it is quiet and bright inside |
 | 42 | A shape crosses the cut and becomes something else (watched earlier: Raycast, NeuraFlow, Fresco) | product idea | 9 to 15 | GF | cursor becomes a paper plane, the plane becomes the bar of the f in the name |
 
-**Signature moment candidates:** 17 (cold becomes old), 15 (sent, seen), 12 (Hi through the slot), 28 (drops into one pill), 39 (one lit window).
+### Taken from the nineteen films
+
+| # | What is seen | Suits | Frames | For | Fresh idea for cold email setup |
+|---|---|---|---|---|---|
+| 43 | A shorter word is found inside a word (yt-e4y) | hidden truth | others fade 8 / 24 / 8 | WO | "delivered" goes quiet except for "live"; "unread" drops two letters and is "read"; "trust" without its t is "rust" |
+| 44 | The letters rearrange into a picture of the meaning (p06) | greeting, action | 20 travel / 2 waves of 12 | WO | "reply" folds into a curved return arrow made only of its own strokes |
+| 45 | One stroke is first a sign, then writes the word (p15) | warmth, human | 30 change / 60 | both | a flat line on the ground, like no pulse, lifts and writes "hello" |
+| 46 | A bouncing dot pushes up one letter per landing (p20) | step by step | 30 per letter, or 15 when quick | WO | the dot lands on "ready" five times; on the last it stays as the full stop |
+| 47 | A turning list with a fixed pointer (p08) | routine, choice | 12 move, 10 rest | GF | the list says send, wait, send, wait; it slows and stops on "reply" |
+| 48 | One slot in a sentence rolls through words (yt-zp6) | many uses, one place | 9 out, 9 in, 18 rest | GF | "Written for" everyone, anyone, someone, you. The last one stays |
+| 49 | A bar of inverted colour runs down a wall of one word (p18) | search, one of many | 3 per row, 20 for the wall | WO | wall of "hi"; the bar passes them all and rests on the one with a name after it. Keep ground changes small, no flashing |
+| 50 | A line swings like a door and leaves a letter behind (yt-eB2) | opening | 12 swing / 18 | both | the caret itself swings open and the word is behind it |
+| 51 | The end of a line does what it says: fades, bends, climbs (yt-QJi) | mood words | 10 to 14 / 20 | both | "going cold" loses its colour from the left; "getting warmer" gains it back |
+| 52 | Neighbouring words change weight as they are read (p19) | voice without sound | each word 6 to 9 / 20 | both | "you" is light the first time and heavy the second; same line, new meaning |
+| 53 | A bar shrinks to a dot, the dot opens as a tick (yt-Sgm) | finished | 8, 8, 10 / 20 | GF | the setup line contracts to one point, and that point becomes the dot in the name |
+
+Devices 4, 9, 30 and 35 in the tables above also have relatives here: a letter falls in yt-QJi, a dot acts in p20 and yt-EfC, a bar fills in yt-Sgm, a dot opens the ground in p01. So for those, the idea on top must be ours and must be clearly different.
+
+**Signature moment candidates:** 43 (live inside delivered), 17 (cold becomes old), 15 (sent, seen), 45 (flat line writes hello), 28 (drops into one pill), 39 (one lit window). Give each of the four films a different one.
 
 **From a line of copy to a device.** Find the one word that carries the change. Ask what that word does in real life (falls, opens, weighs, warms). Look for the letter with the same outline as the thing that does it. If no letter fits, let the desktop sign do it (select, drag, type). If neither works, leave the word alone and use scale. Never add an object that only illustrates.
 
@@ -235,21 +296,43 @@ Schibsted, Host and Familjen Grotesk were also rendered and work. Pixelify Sans 
 - WO: dry, close, almost no room. GF: a low held tone that opens as the field brightens, with small soft clicks for the cursor.
 - With voice: the word appears 0 to 2 frames before it is spoken. Bed at least 15 dB under the voice.
 
+**The nineteen, measured:** six have no usable sound (p01, p02, p06, p15 and p22 are silent, p08 has no track). The other thirteen run from -8.1 to -16.1 LUFS, and eight of them peak above 0 dB. Louder is not the taste; keep our own levels.
+
 ## 7. Sources
 
 **Watched today, frame by frame**
 - Reference A, word play: a landscape film of 14 s for this same brand, given by the client. No public address.
 - Reference B, gradient and white: https://in.pinterest.com/pin/791437334567656517/ (seen from the client's copy)
 
-**Watched earlier by another machine in this repo, not today.** Full frame notes: `../yt-reference-breakdowns.md`. Nearer to software launch films than to this taste, but useful for shape changes and restraint.
+**Watched today in contact sheets, from the client's folder.** Titles are not known for all of them, so the address is the name.
+- p01 https://v1.pinimg.com/videos/iht/720p/0c/4c/40/0c4c403895c4e1fbebdf5bcac4aea9ea.mp4
+- p02 https://v1.pinimg.com/videos/iht/720p/0c/6c/46/0c6c467b1e1dae67324353756f15428a.mp4
+- p06 https://v1.pinimg.com/videos/iht/720p/e3/8e/da/e38edaf484febcbdb718ff23d8ebdab0.mp4
+- p08 https://v1.pinimg.com/videos/iht/expMp4/51/cf/90/51cf904934ece97678d444451ca9e925_720w.mp4
+- p10 https://v1.pinimg.com/videos/iht/expMp4/67/b0/c4/67b0c4e3aed4e86abf65507e2eab40b0_720w.mp4
+- p11 https://v1.pinimg.com/videos/iht/expMp4/91/55/ec/9155ec81841c2e4acc20a249038e3e32_720w.mp4
+- p15 https://v1.pinimg.com/videos/mc/720p/3c/bc/6c/3cbc6c3593e487c8f1ac2e0445b2e00c.mp4
+- p18 https://v1.pinimg.com/videos/mc/720p/89/93/a5/8993a572686296c6575d470e3357b1f5.mp4
+- p19 https://v1.pinimg.com/videos/mc/720p/b5/9a/83/b59a8388ac9723e5e6b4b39f422c580b.mp4
+- p20 https://v1.pinimg.com/videos/mc/720p/c5/03/9d/c5039d39ee253cbb43de33da5ffee267.mp4
+- p22 https://v1.pinimg.com/videos/mc/720p/e2/72/6e/e2726e18535fc1c57ea591e5d114aed8.mp4
+- yt-TDC https://www.youtube.com/watch?v=TDC7eVrkduY
+- yt-QJi https://www.youtube.com/watch?v=QJieXo4K6lA
+- yt-EfC https://www.youtube.com/watch?v=EfCkoqafS8k
+- yt-zp6 https://www.youtube.com/watch?v=zp6yMVD4LCk
+- yt-eB2 https://www.youtube.com/watch?v=eB2lagODyWE
+- yt-Sgm https://www.youtube.com/watch?v=SgmuplXU2iY
+- yt-e4y https://www.youtube.com/watch?v=e4ydEmml_xw
+- yt-okw https://www.youtube.com/watch?v=okwUbs14z9I
+
+**Watched earlier by another machine in this repo, not today.** Frame notes in `../yt-reference-breakdowns.md`.
 - Raycast, New Raycast: https://www.youtube.com/watch?v=Mi173xGb0ZA
 - NeuralSeek promo: https://www.youtube.com/watch?v=naaIkPjDth4
-- Buzz by Hive: https://www.youtube.com/watch?v=q3rqPOUJZoU (small calm text, one accent word, a selection box that becomes an editor)
-- NeuraFlow: https://www.youtube.com/watch?v=aSte18D2_YE (no hard cuts, one shape becomes the logo)
+- Buzz by Hive: https://www.youtube.com/watch?v=q3rqPOUJZoU
+- NeuraFlow: https://www.youtube.com/watch?v=aSte18D2_YE
 - Doks.AI: https://www.youtube.com/watch?v=jX4dLxiso6A
-- Fresco brand launch: https://www.youtube.com/watch?v=EfCkoqafS8k (every transition is a travelling shape)
 - Introducing Linear Releases: https://www.youtube.com/watch?v=6dIwFoQ0eVg
-- Introducing Jitter 1.0: https://www.youtube.com/watch?v=DlS41IjSR4g (17 cuts in 10 s, each frame a finished design)
+- Introducing Jitter 1.0: https://www.youtube.com/watch?v=DlS41IjSR4g
 
 **Read about only, through search summaries. Neither film nor stills were seen.** Worth watching when a machine with access is free.
 - OpenAI brand film, Studio Dumbar: https://studiodumbar.com/work/openai-brand-film (built from a dot, with sound made alongside)
@@ -266,4 +349,4 @@ Schibsted, Host and Familjen Grotesk were also rendered and work. Pixelify Sans 
 - Kinetic type with four custom alphabets: https://contra.com/p/vEWOL7vr-kinetic-type-with-four-custom-alphabets
 - Dandy brand video: https://wearefevr.com/dandy
 
-**What is missing.** The task asked for 12 to 20 further films watched through contact sheets. None could be watched. The study therefore rests on two films for its measurements; sections 3 to 6 are design judgement built on them. Not reached: Pinterest and its related pins, Instagram, YouTube, Vimeo, Behance, Dribbble.
+**What is missing.** This machine could not search Pinterest, Instagram, YouTube, Vimeo, Behance or Dribbble itself; the nineteen films were chosen by somebody else. Among them there is no second film with a living gradient field and only one with a cursor or hand as guide for longer than a moment (yt-Sgm), so the advice for motion-gradient-flow rests mainly on reference B.
