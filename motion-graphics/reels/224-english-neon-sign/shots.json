@@ -1,0 +1,62 @@
+[
+ {
+  "id": "1_wide",
+  "from": 0,
+  "to": 94,
+  "what": "wide"
+ },
+ {
+  "id": "2_row",
+  "from": 94,
+  "to": 169,
+  "what": "row"
+ },
+ {
+  "id": "3_rake",
+  "from": 169,
+  "to": 289,
+  "what": "rake"
+ },
+ {
+  "id": "4_tight",
+  "from": 289,
+  "to": 345,
+  "what": "tight"
+ },
+ {
+  "id": "5_box",
+  "from": 345,
+  "to": 442,
+  "what": "box"
+ },
+ {
+  "id": "6_boxes",
+  "from": 442,
+  "to": 543,
+  "what": "boxes"
+ },
+ {
+  "id": "7_warm",
+  "from": 543,
+  "to": 637,
+  "what": "warm"
+ },
+ {
+  "id": "8_alive",
+  "from": 637,
+  "to": 676,
+  "what": "alive"
+ },
+ {
+  "id": "9_replies",
+  "from": 676,
+  "to": 746,
+  "what": "replies"
+ },
+ {
+  "id": "10_cta",
+  "from": 746,
+  "to": 1004,
+  "what": "cta"
+ }
+]
