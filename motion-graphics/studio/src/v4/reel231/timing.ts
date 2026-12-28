@@ -11,7 +11,7 @@ export const T = {
   from: 380, stamp: 408,
   main: 421, jar: 438, clink: 450,
   quiet: 469, turn: 478, turned: 492,
-  warm: 507, col1: 517, col2: 526, say: 541,
+  warm: 507, col1: 517, col2: 525, col3: 533, say: 541,
   write: 570, pen: 586, penUp: 617,
   again: 632, eHome: 667,
   brand: 683, free: 697, site: 718, line: 736, pay: 765, blink: 812,

@@ -1,6 +1,6 @@
 import { getLength, getPointAtLength } from "@remotion/paths";
 import React from "react";
-import { Bg, BUTTER, CROSS, DAY, DottedLetter, ease, fit, glide, HOT, leave, line, mix, NIGHT, Pal, Pencil, PLUM, RASP, Ring, SCRIPT, Sharpener, Shaving, soft, weigh } from "./parts";
+import { Bg, BUTTER, CROSS, DAY, DottedLetter, ease, fit, glide, leave, line, mix, NIGHT, Pal, Pencil, PLUM, RASP, Ring, SCRIPT, Sharpener, Shaving, soft, weigh } from "./parts";
 import { T } from "./timing";
 import { full, mid, setWord, Type, Word } from "./type";
 
@@ -10,20 +10,20 @@ const serif = { face: "serif" as const };
 const rise = (t: number, at: number, gap = 1.6, by = 26) => (i: number) => { const k = soft(t - at - i * gap, 9); return { y: (1 - k) * by, o: Math.min(1, k * 1.6) }; };
 
 /* 1. a wall of the word */
-const wallWord = setWord("words, words, words, words,", 400, { w: 1, track: -44 });
+const wallWord = setWord("words, words, words, words,", 330, { w: 1, track: -44 });
 const advice = setWord("cold email advice:", fit("cold email advice:", 800, serif), serif);
 const only = setWord("words.", fit("words.", 860), {});
 export const Words: Card = ({ t, c = DAY }) => {
   const out = leave(t - T.words + 7, 8);
   const k = soft(t - T.words, 12);
-  const rows = [-3, -2, -1, 1, 2, 3, 4];
+  const rows = [-3, -2, -1, 1, 2, 3, 4, 5];
   return (
     <>
       <Bg c={c.bg} />
       {out < 1 && rows.map((r) => {
-        const up = r < 0, y = up ? 632 + (r + 1) * 318 : 1132 + (r - 1) * 318;
-        const drift = (r % 2 ? 1 : -1) * (210 * (1 - glide(t + 3, 34)) + t * 0.35);
-        return <Type key={r} word={wallWord} from="left" x={-760 + drift + (r % 2 ? 0 : 330)} y={y + (up ? -1 : 1) * out * 1500} fill={c.fg} />;
+        const up = r < 0, y = up ? 620 + (r + 1) * 268 : 1098 + (r - 1) * 268;
+        const drift = (r % 2 ? 1 : -1) * 3.6 * (t - 26), step = wallWord.letters[6]!.x;
+        return <Type key={r} word={wallWord} from="left" x={(r % 2 ? 60 : 430) - step + drift} y={y + (up ? -1 : 1) * out * 1500} fill={c.fg} />;
       })}
       <Type word={advice} y={mix(792, 640, glide(t - T.words + 6, 16))} fill={t < T.words ? c.ac : c.fg} />
       {t >= T.words && <g transform={`translate(540 900) scale(${mix(1.16, 1, k)}) translate(-540 -900)`}><Type word={only} y={910} fill={c.fg} /></g>}
@@ -53,10 +53,10 @@ export const Shorter: Card = ({ t, c = DAY }) => {
 };
 
 /* 3. friendlier: the two dots are the eyes */
-const fr = setWord("friendlier", fit("friendlier", 880, { track: -6 }), { track: -6 });
+const fr = setWord("friendlier", fit("friendlier", 890, { track: 14 }), { track: 14 });
 export const Friendlier: Card = ({ t, c = DAY }) => {
   const b = weigh(t - T.smile, 13), m = mid(fr), y0 = 830;
-  const R = 1 / (0.00001 + 0.00138 * b);
+  const R = 1 / (0.00001 + 0.00118 * b);
   return (
     <>
       <Bg c={c.bg} />
@@ -104,10 +104,10 @@ export const Fine: Card = ({ t, c = DAY }) => (
 );
 
 /* 6 and 13. the last letter does not arrive, and later it does */
-const matter = setWord("words only matter", fit("words only matter", 720, serif), serif), ifthey = setWord("if they", matter.size, serif);
+const matter = setWord("words only matter", fit("words only matter", 800, serif), serif), ifthey = setWord("if they", matter.size, serif);
 const withM = setWord("With Mailinfra,", matter.size, serif), they = setWord("they", matter.size, serif);
-const arr = setWord("arrive", fit("arrive", 720), {});
-const E = arr.letters[5]!, er = (E.ink.x1 - E.ink.x0) / 2 + 2, GAP = 158;
+const arr = setWord("arrive", fit("arrive", 700), {});
+const E = arr.letters[5]!, er = (E.ink.x1 - E.ink.x0) / 2 + 2, GAP = 138;
 const Rolling: React.FC<{ off: number; x0: number; y: number; fill: string }> = ({ off, x0, y, fill }) => {
   const cx = (E.ink.x0 + E.ink.x1) / 2, cy = (E.ink.y0 + E.ink.y1) / 2;
   return <path d={full(E)} fill={fill} transform={`translate(${x0 + E.x + off + cx} ${y + cy}) rotate(${(off / er) * 57.2958}) translate(${-cx} ${-cy})`} />;
@@ -118,8 +118,8 @@ export const Arrive: Card = ({ t, c = DAY }) => {
   return (
     <>
       <Bg c={c.bg} />
-      <Type word={matter} from="left" x={ax0 + arr.ink.x0} y={600} fill={c.fg} each={(i) => rise(t, T.arrive + (i < 5 ? 0 : i < 9 ? 17 : 26), 1)(i < 5 ? i : i < 9 ? i - 5 : i - 9)} />
-      <Type word={ifthey} from="left" x={ax0 + arr.ink.x0} y={712} fill={c.fg} each={(i) => rise(t, T.arrive + 38, 1.2)(i)} />
+      <Type word={matter} from="left" x={ax0 + arr.ink.x0} y={570} fill={c.fg} each={(i) => rise(t, T.arrive + (i < 5 ? 0 : i < 9 ? 17 : 26), 1)(i < 5 ? i : i < 9 ? i - 5 : i - 9)} />
+      <Type word={ifthey} from="left" x={ax0 + arr.ink.x0} y={700} fill={c.fg} each={(i) => rise(t, T.arrive + 38, 1.2)(i)} />
       <Type word={arr} from="left" x={ax0 + arr.ink.x0} y={960} fill={c.fg} each={(i) => { const k = soft(t - T.letters - i * 2, 11); return { hide: i === 5, x: (1 - k) * 900, o: k > 0 ? 1 : 0 }; }} />
       <Rolling off={roll} x0={ax0} y={960} fill={c.ac} />
     </>
@@ -131,8 +131,8 @@ export const Arrived: Card = ({ t, c = DAY }) => {
   return (
     <>
       <Bg c={c.bg} />
-      <Type word={withM} from="left" x={x + arr.ink.x0} y={600} fill={c.fg} each={rise(t, T.again + 3, 0.8)} />
-      <Type word={they} from="left" x={x + arr.ink.x0} y={712} fill={c.fg} each={rise(t, T.again + 12, 1)} />
+      <Type word={withM} from="left" x={x + arr.ink.x0} y={570} fill={c.fg} each={rise(t, T.again + 3, 0.8)} />
+      <Type word={they} from="left" x={x + arr.ink.x0} y={700} fill={c.fg} each={rise(t, T.again + 12, 1)} />
       <Type word={arr} from="left" x={x + arr.ink.x0} y={960} fill={c.fg} each={(i) => ({ hide: i === 5, x: -hit * [2, 3, 4, 6, 9, 0][i]! })} />
       <Rolling off={Math.max(0, off)} x0={x} y={960} fill={c.ac} />
     </>
@@ -140,25 +140,24 @@ export const Arrived: Card = ({ t, c = DAY }) => {
 };
 
 /* 7. a wall of posters, one of them empty */
-const Hush: Card = ({ c = HOT }) => <><Bg c={c.bg} /><Type word={setWord("Hey!!!", fit("Hey!!!", 900), {})} y={1040} fill={c.fg} /></>;
 const wallT = 1e4;
 const POSTERS: { col: number; row: number; el: React.ReactNode }[] = [
-  { col: 0, row: 0, el: <Friendlier t={T.wink - 6} c={HOT} /> },
+  { col: 0, row: 0, el: <Friendlier t={T.wink - 6} c={DAY} /> },
   { col: 1, row: 0, el: <Words t={34} c={{ bg: BUTTER, fg: PLUM, ac: RASP }} /> },
-  { col: 2, row: 0, el: <Joke t={wallT} c={HOT} /> },
+  { col: 2, row: 0, el: <Joke t={wallT} c={DAY} /> },
   { col: 2, row: 1, el: <Shorter t={118} c={DAY} /> },
   { col: 0, row: 2, el: <Fine t={wallT} c={DAY} /> },
-  { col: 1, row: 2, el: <Hush t={0} c={HOT} /> },
-  { col: 2, row: 2, el: <Words t={70} c={{ bg: BUTTER, fg: RASP, ac: PLUM }} /> },
-  { col: 0, row: -1, el: <Hush t={0} c={DAY} /> }, { col: 1, row: -1, el: <Fine t={wallT} c={HOT} /> }, { col: 2, row: -1, el: <Friendlier t={T.wink - 6} c={DAY} /> },
-  { col: 0, row: 3, el: <Joke t={wallT} c={DAY} /> }, { col: 1, row: 3, el: <Friendlier t={T.wink - 6} c={DAY} /> }, { col: 2, row: 3, el: <Fine t={wallT} c={HOT} /> },
+  { col: 1, row: 2, el: <Words t={70} c={DAY} /> },
+  { col: 2, row: 2, el: <Friendlier t={T.wink - 6} c={{ bg: BUTTER, fg: RASP, ac: PLUM }} /> },
+  { col: 0, row: -1, el: <Shorter t={118} c={DAY} /> }, { col: 1, row: -1, el: <Fine t={wallT} c={DAY} /> }, { col: 2, row: -1, el: <Friendlier t={T.wink - 6} c={DAY} /> },
+  { col: 0, row: 3, el: <Joke t={wallT} c={DAY} /> }, { col: 1, row: 3, el: <Friendlier t={T.wink - 6} c={DAY} /> }, { col: 2, row: 3, el: <Fine t={wallT} c={DAY} /> },
 ];
 const PX = 1172, PY = 2012;
 const Sheet: React.FC<{ col: number; row: number; children: React.ReactNode; r?: number; s?: number }> = ({ col, row, children, r = 0, s = 1 }) => (
   <g transform={`translate(${col * PX + 540} ${row * PY + 960}) rotate(${r}) scale(${s}) translate(-540 -960)`}><g clipPath="url(#sheet)">{children}</g></g>
 );
 export const Posters: Card = ({ t }) => {
-  const a = glide(t - T.back, 30), b = ease(t - T.into, T.from - T.into + 1);
+  const a = glide(t - T.back, 32) * ease(t - T.back + 1.5, 9), b = ease(t - T.into, T.from - T.into + 1);
   const wide = 0.31, z = Math.exp(mix(mix(0, Math.log(wide), a) - 0.0007 * Math.max(0, t - T.back - 20), 0, b));
   // pull back from the last sheet, then in to the empty one: the point under the middle of the frame
   const q = (Math.min(1, (1 - z) / (1 - wide)));
@@ -178,24 +177,24 @@ export const Posters: Card = ({ t }) => {
 };
 
 /* 8. from: the o is a postmark */
-const sent = setWord("where it’s sent", fit("where it’s sent", 640, serif), serif), fw = (() => { const w = setWord("from", fit("from", 730), {}); w.letters.forEach((l, i) => { l.x += [0, 0, 62, 130][i]!; }); return { ...w, ink: { ...w.ink, x1: w.ink.x1 + 130 } }; })();
+const sent = setWord("where it’s sent", fit("where it’s sent", 640, serif), serif), fw = (() => { const w = setWord("from", fit("from", 710), {}); w.letters.forEach((l, i) => { l.x += [0, 0, 76, 152][i]!; }); return { ...w, ink: { ...w.ink, x1: w.ink.x1 + 152 } }; })();
 export const From: Card = ({ t, c = DAY }) => {
   const x0 = 540 - mid(fw), y = 880, o = fw.letters[2]!, ox = x0 + o.x + (o.ink.x0 + o.ink.x1) / 2, oy = y + (o.ink.y0 + o.ink.y1) / 2, r = (o.ink.x1 - o.ink.x0) / 2;
   const k = soft(t - T.stamp + 1, 5), on = t >= T.stamp - 1, jolt = on ? 7 * Math.exp(-(t - T.stamp + 1) / 2) : 0;
-  const wave = (yy: number) => { let d = `M${ox + r * 1.72} ${yy}`; for (let i = 0; i < 9; i++) d += `q30 ${i % 2 ? 22 : -22} 60 0`; return d; };
+  const wave = (yy: number) => { let d = `M${x0 + fw.ink.x1 + 30} ${yy}`; for (let i = 0; i < 9; i++) d += `q30 ${i % 2 ? 22 : -22} 60 0`; return d; };
   return (
     <>
       <Bg c={c.bg} />
       <Type word={sent} from="left" x={x0 + fw.ink.x0} y={560} fill={c.fg} each={(i) => rise(t, T.from + (i < 5 ? 1 : i < 9 ? 7 : 16), 1)(i < 5 ? i : i < 9 ? i - 5 : i - 9)} />
       <g transform={`translate(0 ${jolt})`}>
-        {on && <g opacity={Math.min(1, 0.3 + k)} transform={`translate(${ox} ${oy}) scale(${mix(1.25, 1, k)}) rotate(-8) translate(${-ox} ${-oy})`}>
+        {on && <g transform={`translate(${ox} ${oy}) scale(${mix(1.25, 1, k)}) translate(${-ox} ${-oy})`}>
           {[-0.95, -0.32, 0.32, 0.95].map((q) => <path key={q} d={wave(oy + q * r)} fill="none" stroke={c.ac} strokeWidth={13} />)}
         </g>}
         {fw.letters.map((l, i) => { if (i === 2) return null; const e = soft(t - T.stamp + 14 - i * 2, 10); return <path key={i} d={full(l)} fill={c.fg} opacity={Math.min(1, e * 2)} transform={`translate(${x0 + l.x} ${y + (1 - e) * 50})`} />; })}
-        {on && <g transform={`translate(${ox} ${oy}) scale(${mix(1.25, 1, k)}) rotate(-8)`} opacity={Math.min(1, 0.3 + k)}>
+        {on && <g transform={`translate(${ox} ${oy}) scale(${mix(1.25, 1, k)}) rotate(-8)`}>
           <circle r={r * 1.62} fill={c.bg} /><circle r={r * 1.56} fill="none" stroke={c.ac} strokeWidth={13} />
           <circle r={r * 0.8} fill="none" stroke={c.ac} strokeWidth={r * 0.42} />
-          <Ring text="YOUR ADDRESS YOUR ADDRESS " r={r * 1.13} size={r * 0.33} a0={-Math.PI} fill={c.ac} />
+          <Ring text="YOUR ADDRESS" r={r * 1.14} size={r * 0.42} a0={-Math.PI * 1.08} span={Math.PI * 1.3} fill={c.ac} />
         </g>}
       </g>
     </>
@@ -230,12 +229,12 @@ export const Main: Card = ({ t, c = NIGHT }) => {
 };
 
 /* 10. quiet: the bowl of the q is a dial */
-const QS = fit("quiet", 860);
+const QS = fit("quiet", 800);
 export const Quiet: Card = ({ t, c = NIGHT }) => {
-  const k = ease(t - T.turn, T.turned - T.turn), w = mix(1, 0.02, k), word = setWord("quiet", QS, { w, track: mix(-34, 6, k) });
-  const y = 880, x0 = 540 - mid(word), q = word.letters[0]!, xh = QS * 0.27, bowl = xh * 1.0, stem = mix(0.19, 0.026, k) * QS * 0.86;
-  const right = x0 + q.x + q.ink.x1, cx = right - Math.max(stem, 8) - mix(-14, 16, k) - bowl, cy = y - xh, a = soft(t - T.quiet, 9);
-  const s1 = setWord("a", 170, serif), s2 = setWord("one.", 170, serif), o = Math.min(1, a * 1.6), left = cx - bowl, last = x0 + word.ink.x1;
+  const k = ease(t - T.turn, T.turned - T.turn), w = mix(1, 0.05, k), word = setWord("quiet", QS, { w, track: mix(-34, 6, k) });
+  const y = 880, x0 = 540 - mid(word), q = word.letters[0]!, xh = QS * 0.27, bowl = xh * 1.0, stem = mix(0.19, 0.04, k) * QS * 0.86;
+  const right = x0 + q.x + q.ink.x1, cx = right - stem + mix(16, 5, k) - bowl, cy = y - xh, a = soft(t - T.quiet, 9);
+  const s1 = setWord("a", 170, serif), s2 = setWord("one.", 170, serif), o = Math.min(1, a * 1.6), left = cx - bowl;
   return (
     <>
       <Bg c={c.bg} />
@@ -247,36 +246,33 @@ export const Quiet: Card = ({ t, c = NIGHT }) => {
         <path d={`M0 ${-bowl * 0.42}V${-bowl * 0.84}`} transform={`translate(${cx} ${cy}) rotate(${mix(125, -125, k)})`} stroke={c.fg} strokeWidth={18} strokeLinecap="round" />
         {Array.from({ length: 11 }, (_, i) => { const d = -125 + i * 25, lit = mix(125, -125, k) >= d - 1; return <circle key={i} cx={0} cy={-bowl * 1.2} r={7} fill={c.fg} opacity={d > 40 && d < 140 ? 0 : lit ? 1 : 0.28} transform={`translate(${cx} ${cy}) rotate(${d})`} />; })}
       </g>
-      <Type word={s2} from="right" x={last} y={1140} fill={c.fg} each={rise(t, T.turned - 5, 1.2)} />
+      <Type word={s2} from="left" x={left} y={1140} fill={c.fg} each={rise(t, T.turned - 5, 1.2)} />
     </>
   );
 };
 
-/* 11. warm: the m is a radiator and grows columns */
-const WS = 262, war = setWord("war", WS, {}), em = setWord("m", WS, {}).letters[0]!;
-const hot = (k: number) => { const a = [44, 11, 30], b = [222, 34, 93]; return `rgb(${a.map((v, i) => Math.round(mix(v, b[i]!, k))).join(",")})`; };
+/* 11. warm: the m is a radiator, and heats column by column */
+const WS = 300, war = setWord("war", WS, {}), XH = -setWord("x", WS, {}).ink.y0;
 const says = setWord("before it says", 128, serif), any = setWord("anything", 128, serif);
 export const Warm: Card = ({ t }) => {
-  const pitch = (em.ink.x1 - em.ink.x0) * 0.411, k1 = soft(t - T.col1, 8), k2 = soft(t - T.col2, 8), grow = pitch * (k1 + k2);
-  const mx = war.ink.x1 + 20 - em.ink.x0, wide = mx + em.ink.x1 - war.ink.x0 + grow, x0 = 500 - wide / 2 - war.ink.x0, y = 800, a = soft(t - T.warm, 9);
-  const heat = (i: number) => ease(t - T.col1 - 4 - i * 4, 16), xe = x0 + mx + em.ink.x1 + grow;
-  const id = "heat";
+  const y = 800, a = soft(t - T.warm, 9), col = 70, gap = 26, x0 = 96 - war.ink.x0, mx = x0 + war.ink.x1 + 14, wide = col * 3 + gap * 2, turn = 0.25 + 2.7 * ease(t - T.warm - 3, 14);
+  const h = XH + 8, xe = mx + wide, wheel = 74 * Math.abs(Math.cos(turn)) + 18;
+  const level = (i: number) => ease(t - [T.col1, T.col2, T.col3][2 - i]!, 11);
+  const parts = <><rect x={mx + col / 2} y={y - h * 0.86} width={wide - col} height={h * 0.27} />{[0, 1, 2].map((i) => <rect key={i} x={mx + i * (col + gap)} y={y - h} width={col} height={h} rx={col / 2} />)}</>;
   return (
     <>
       <Bg c={BUTTER} />
-      <defs><linearGradient id={id} gradientUnits="userSpaceOnUse" x1={x0 + mx} x2={xe} y1="0" y2="0">{[0, 1, 2, 3, 4].map((i) => <stop key={i} offset={i / 4} stopColor={hot(heat(4 - i))} />)}</linearGradient></defs>
+      <clipPath id="hot">{[0, 1, 2].map((i) => { const k = level(i); return <rect key={i} x={mx + i * (col + gap) - gap / 2} y={y - h * k} width={col + gap} height={h * k + 2} />; })}</clipPath>
       <g opacity={Math.min(1, a * 1.6)} transform={`translate(0 ${(1 - a) * 46})`}>
-        {war.letters.map((l, i) => <path key={i} d={full(l)} fill={hot(heat(9 - i))} transform={`translate(${x0 + l.x} ${y})`} />)}
-        <g fill={`url(#${id})`}>{[pitch * (k1 + k2), pitch * k1, 0].map((d, i) => <g key={i}><clipPath id={`col${i}`}><rect x={x0 + mx + d + (d > 0 ? em.ink.x0 + 24 : -40)} y={y - 400} width={900} height={420} /></clipPath><g clipPath={`url(#col${i})`}><path d={full(em)} transform={`translate(${x0 + mx + d} ${y})`} fill={`url(#${id})`} style={{ transformBox: "view-box" }} /></g></g>)}</g>
+        {war.letters.map((l, i) => <path key={i} d={full(l)} fill={PLUM} transform={`translate(${x0 + l.x} ${y})`} />)}
+        <path d={`M${xe - 20} ${y - 46}H1100`} stroke={PLUM} strokeWidth={20} />
+        <g fill={PLUM}>{parts}</g><g fill={RASP} clipPath="url(#hot)">{parts}</g>
+        <path d={`M${xe + 58} ${y - 60}V${y - 108}`} stroke={PLUM} strokeWidth={16} />
+        <rect x={xe + 28} y={y - 72} width={60} height={52} rx={9} fill={PLUM} />
+        <rect x={xe + 58 - wheel / 2} y={y - 130} width={wheel} height={30} rx={15} fill={RASP} />
       </g>
-      <g opacity={Math.min(1, a * 1.6)} transform={`translate(${xe} ${y})`}>
-        <path d="M-1 -23H400" stroke={PLUM} strokeWidth={20} />
-        <rect x={34} y={-42} width={52} height={38} rx={6} fill={PLUM} />
-        <path d="M60 -40V-72" stroke={PLUM} strokeWidth={12} />
-        <rect x={60 - 34 * Math.abs(Math.cos(0.25 + 2.7 * ease(t - T.warm - 4, 16))) - 7} y={-90} width={68 * Math.abs(Math.cos(0.25 + 2.7 * ease(t - T.warm - 4, 16))) + 14} height={22} rx={11} fill={RASP} />
-      </g>
-      <Type word={says} y={980} fill={PLUM} each={rise(t, T.say - 14, 0.9)} />
-      <Type word={any} y={1104} fill={PLUM} each={rise(t, T.say + 9, 1.1)} />
+      <Type word={says} from="left" x={96} y={990} fill={PLUM} each={rise(t, T.say - 14, 0.9)} />
+      <Type word={any} from="left" x={96} y={1116} fill={PLUM} each={rise(t, T.say + 9, 1.1)} />
     </>
   );
 };
@@ -290,7 +286,7 @@ export const Write: Card = ({ t }) => {
   const end = at(SCRIPT, LEN), c0 = at(CROSS, 0);
   let p = t < T.pen ? at(SCRIPT, 0) : t < T.penUp - 5 ? at(SCRIPT, Math.min(a, LEN)) : t < T.penUp - 3 ? { x: mix(end.x, c0.x, line(t - T.penUp + 5, 2)), y: mix(end.y, c0.y, line(t - T.penUp + 5, 2)) - 30 * Math.sin(line(t - T.penUp + 5, 2) * Math.PI) } : at(CROSS, Math.min(b, CLEN));
   const q = sx(p), come = 1 - soft(t - T.write - 4, 11), go = glide(t - T.penUp - 2, 16);
-  const px = q.x + come * 700 + mix(0, 430 - q.x, go), py = q.y - come * 900 + mix(0, 1130 - q.y, go);
+  const px = q.x + come * 700 + mix(0, 430 - q.x, go), py = q.y - come * 900 + mix(0, 1150 - q.y, go);
   const word = "matrix(0.93 0 -0.1488 1.05 82 930)";
   return (
     <>
@@ -300,16 +296,16 @@ export const Write: Card = ({ t }) => {
         {t > T.pen && <path d={SCRIPT} strokeDasharray={`${a} ${LEN + 50}`} />}
         {t > T.penUp - 3 && <path d={CROSS} strokeDasharray={`${b} ${CLEN + 50}`} />}
       </g>
-      <g transform={`translate(${px} ${py}) rotate(${mix(136, 180, go) + Math.sin(a / 60) * 1.6})`}><Pencil id="stub" h={112} len={290} name={{ word: stub, right: -112 * 1.28 - 262, y: 24 }} /></g>
+      <g transform={`translate(${px} ${py}) rotate(${mix(136, 180, go) + Math.sin(a / 60) * 1.6})`}><Pencil id="stub" h={112} len={290} name={{ word: stub, right: -112 * 1.28 - 262, y: 24, flip: true }} /></g>
     </>
   );
 };
 
 /* 14. the name stands up */
-const name = setWord("Mailinfra", fit("Mailinfra", 860), {}), free = setWord("Start free.", 176, serif), site = setWord("mailinfra.co", fit("mailinfra.co", 560, { w: 0.72 }), { w: 0.72, track: -18 });
-const pay1 = setWord("Pay only", 104, serif), pay2 = setWord("when it works.", 104, serif);
+const name = setWord("Mailinfra", fit("Mailinfra", 860), {}), free = setWord("Start free.", 190, serif), site = setWord("mailinfra.co", fit("mailinfra.co", 560, { w: 0.72 }), { w: 0.72, track: -18 });
+const pay = setWord("Pay only when it works.", fit("Pay only when it works.", 800, serif), serif);
 export const Brand: Card = ({ t, c = NIGHT }) => {
-  const x0 = 540 - mid(name), y = 560, L = 560, d = ease(t - T.line + 8, 14), px = 260 + L * d;
+  const x0 = 540 - mid(name), y = 530, L = 560, d = ease(t - T.line + 8, 14), px = 260 + L * d;
   const come = 1 - soft(t - T.line + 20, 12), rest = glide(t - T.line - 7, 18);
   return (
     <>
@@ -320,11 +316,10 @@ export const Brand: Card = ({ t, c = NIGHT }) => {
         return <g key={i} transform={`translate(${x0 + l.x} ${y}) skewX(${(1 - k) * -38}) scale(1 ${Math.max(0.02, k)})`}>{l.ch === "i" ? <DottedLetter l={l} fill={c.fg} sy={mix(1, 0.12, sh)} /> : <path d={full(l)} fill={c.fg} />}</g>;
       })}
       <Type word={free} y={790} fill={c.fg} each={rise(t, T.free, 1.3)} />
-      <Type word={site} y={948} fill={c.fg} each={rise(t, T.site, 1)} />
-      {d > 0 && <path d={`M260 1000Q540 ${992} ${px} 1000`} stroke={c.ac} strokeWidth={14} fill="none" strokeLinecap="round" />}
-      {t > T.line - 20 && <g transform={`translate(${mix(px, 846, rest) + come * 500} ${1000 + come * 900}) rotate(${mix(-128, -180, rest)})`}><Pencil id="stub2" h={76} len={92} /></g>}
-      <Type word={pay1} y={1146} fill={c.fg} each={rise(t, T.pay, 1)} />
-      <Type word={pay2} y={1258} fill={c.fg} each={rise(t, T.pay + 9, 1)} />
+      <Type word={site} y={1140} fill={c.fg} each={rise(t, T.site, 1)} />
+      {d > 0 && <path d={`M260 1196Q540 1188 ${px} 1196`} stroke={c.ac} strokeWidth={14} fill="none" strokeLinecap="round" />}
+      {t > T.line - 20 && <g transform={`translate(${mix(px, 850, rest) + come * 500} ${1196 + come * 700}) rotate(${mix(-128, -180, rest)})`}><Pencil id="stub2" h={72} len={78} lead={RASP} /></g>}
+      <Type word={pay} y={918} fill={c.fg} each={rise(t, T.pay, 0.7)} />
     </>
   );
 };

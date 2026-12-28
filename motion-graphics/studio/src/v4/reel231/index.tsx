@@ -13,7 +13,7 @@ export const At: React.FC<{ t: number }> = ({ t }) => {
 };
 const Film: React.FC = () => <At t={useCurrentFrame()} />;
 /** Real motion blur: `SUB` moments spread over 0.4 of each frame, averaged by reels/231-english-word-objects/render.sh. */
-export const SUB = 5;
+export const SUB = 8;
 const Moments: React.FC = () => { const f = useCurrentFrame(); return <At t={Math.floor(f / SUB) + ((f % SUB) / SUB) * 0.4} />; };
 
 export const Root: React.FC = () => (

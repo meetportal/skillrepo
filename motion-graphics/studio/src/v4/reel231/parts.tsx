@@ -24,22 +24,22 @@ export const Bg: React.FC<{ c: string }> = ({ c }) => <rect width={1080} height=
 export const fit = (text: string, width: number, o: Parameters<typeof setWord>[2] = {}) => { const w = setWord(text, 100, o); return (100 * width) / (w.ink.x1 - w.ink.x0); };
 
 /** A hexagonal pencil lying along x with its point at 0,0. `len` is the painted part, `name` is printed on it and ends at the cut. */
-export const Pencil: React.FC<{ h: number; len: number; name?: { word: Word; right: number; y: number }; id: string; tip?: number }> = ({ h, len, name, id, tip = 1 }) => {
+export const Pencil: React.FC<{ h: number; len: number; name?: { word: Word; right: number; y: number; flip?: boolean }; id: string; lead?: string }> = ({ h, len, name, id, lead: leadC = PLUM }) => {
   const cone = h * 1.28, a = h / 2, s = h * 0.25;
   const cut = `M${-cone - len} ${-a}H${-cone} q${s * 0.9} ${s * 0.5} 0 ${s} q${s * 1.15} ${s} 0 ${s * 2} q${s * 0.9} ${s * 0.5} 0 ${s} H${-cone - len}Z`;
   const at = (x: number) => (a * -x) / cone;
-  const lead = cone * 0.27 * tip;
+  const lead = cone * 0.27;
   return (
     <g>
       <path d={`M${-cone} ${-a}L0 0L${-cone} ${a}Z`} fill="#E9C48B" />
       <path d={`M${-cone} ${a * 0.3}L0 0L${-cone} ${a}Z`} fill="#D3A768" />
-      <path d={`M${-lead} ${-at(-lead)}L-3 -2.5Q2 0 -3 2.5L${-lead} ${at(-lead)}Q${-lead - 8} 0 ${-lead} ${-at(-lead)}Z`} fill={PLUM} />
+      <path d={`M${-lead} ${-at(-lead)}L-3 -2.5Q2 0 -3 2.5L${-lead} ${at(-lead)}Q${-lead - 8} 0 ${-lead} ${-at(-lead)}Z`} fill={leadC} />
       <clipPath id={id}><path d={cut} /></clipPath>
       <g clipPath={`url(#${id})`}>
         <rect x={-cone - len} y={-a} width={len + h} height={h} fill={RASP} />
         <rect x={-cone - len} y={-a} width={len + h} height={s} fill="#EE5580" />
         <rect x={-cone - len} y={a - s} width={len + h} height={s} fill="#AD1546" />
-        {name && <Type word={name.word} x={name.right} from="left" y={name.y} fill={BUTTER} />}
+        {name && <g transform={name.flip ? `rotate(180 ${name.right + (name.word.ink.x1 - name.word.ink.x0) / 2} 0)` : undefined}><Type word={name.word} x={name.right} from="left" y={name.y} fill={BUTTER} /></g>}
       </g>
     </g>
   );

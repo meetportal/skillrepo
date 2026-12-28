@@ -70,7 +70,7 @@ for i in range(9): put(tick(2100 - 110 * i, .04), T["turn"] + 1.5 + i * 1.35, -2
 put(wood(D("D", 3), .8), T["turned"] + 1, -27)
 # 11 valve, columns, heat
 for i in range(4): put(tick(1500 + 90 * i, .04), T["warm"] + 5 + i * 3, -28, .6)
-put(metal(D("Fs", 4), .7, .12), T["col1"], -23, .2); put(metal(D("A", 4), .7, .12), T["col2"], -23, .35)
+put(metal(D("Fs", 4), .7, .12), T["col1"], -23, .2); put(metal(D("A", 4), .7, .12), T["col2"], -23, .3); put(metal(D("B", 4), .7, .12), T["col3"], -24, .1)
 t = tt(1.7); put(fade(low(sum(np.sin(2 * np.pi * f * t + p) for f, p in ((D("D", 3), 0), (D("Fs", 3), 1), (D("A", 3), 2))) + .5 * noise(1.7), 700) * np.sin(np.pi * np.linspace(0, 1, len(t)) ** .8) ** 1.5, .1, .3), T["col1"] + 4, -25)
 # 12 pencil on paper: one hiss per stroke
 put(tick(1100, .05), T["pen"], -25, -.6)
