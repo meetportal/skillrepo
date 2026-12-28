@@ -1,0 +1,86 @@
+[
+ {
+  "id": "hi",
+  "from": 0,
+  "to": 30,
+  "what": "Hi"
+ },
+ {
+  "id": "hiAgain",
+  "from": 30,
+  "to": 45,
+  "what": "hi?"
+ },
+ {
+  "id": "hello",
+  "from": 45,
+  "to": 75,
+  "what": "hello?"
+ },
+ {
+  "id": "wrote",
+  "from": 75,
+  "to": 135,
+  "what": "You wrote it. You rerewrote it."
+ },
+ {
+  "id": "sent",
+  "from": 135,
+  "to": 180,
+  "what": "You sent it."
+ },
+ {
+  "id": "seen",
+  "from": 180,
+  "to": 255,
+  "what": "Sent isn’t seen."
+ },
+ {
+  "id": "spam",
+  "from": 255,
+  "to": 330,
+  "what": "It was in spam."
+ },
+ {
+  "id": "words",
+  "from": 330,
+  "to": 375,
+  "what": "It was never the words."
+ },
+ {
+  "id": "setup",
+  "from": 375,
+  "to": 435,
+  "what": "It was the setup."
+ },
+ {
+  "id": "address",
+  "from": 435,
+  "to": 495,
+  "what": "Cold email needs its own address,"
+ },
+ {
+  "id": "proof",
+  "from": 495,
+  "to": 540,
+  "what": "proof it’s you,"
+ },
+ {
+  "id": "cold",
+  "from": 540,
+  "to": 600,
+  "what": "and no cold start."
+ },
+ {
+  "id": "door",
+  "from": 600,
+  "to": 720,
+  "what": "Now say Hi. oh, hi."
+ },
+ {
+  "id": "end",
+  "from": 720,
+  "to": 840,
+  "what": "Mailinfra. Start free. Pay only when it works. mailinfra.co"
+ }
+]
