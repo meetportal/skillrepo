@@ -1,4 +1,5 @@
 import { FC, useLayoutEffect, useRef } from "react";
+import { continueRender, delayRender } from "remotion";
 import { FPS } from "../../../lib/brand";
 
 const VERT = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
@@ -48,8 +49,15 @@ export const Field: FC<FieldProps> = ({ f, palette, t, seed = 1, lift = 0, warm 
   const ref = useRef<HTMLCanvasElement>(null);
   const gl = useRef<{ c: WebGLRenderingContext; u: (n: string) => WebGLUniformLocation | null } | null>(null);
   useLayoutEffect(() => {
+    // The shader runs on a hidden canvas and is copied into a plain one. A WebGL canvas on the page is its own layer, and the
+    // drawing above it then sometimes misses a frame in the render. The two animation frames wait until everything is painted.
+    const wait = delayRender("field");
+    const done = () => requestAnimationFrame(() => requestAnimationFrame(() => continueRender(wait)));
     if (!gl.current) {
-      const c = ref.current!.getContext("webgl", { preserveDrawingBuffer: true, antialias: false })!;
+      const off = document.createElement("canvas");
+      off.width = width;
+      off.height = height;
+      const c = off.getContext("webgl", { preserveDrawingBuffer: true, antialias: false })!;
       const prog = c.createProgram()!;
       for (const [type, src] of [[c.VERTEX_SHADER, VERT], [c.FRAGMENT_SHADER, FRAG]] as const) {
         const s = c.createShader(type)!;
@@ -76,6 +84,8 @@ export const Field: FC<FieldProps> = ({ f, palette, t, seed = 1, lift = 0, warm 
     c.uniform4f(u("calm"), ...calm);
     c.drawArrays(c.TRIANGLES, 0, 3);
     c.finish();
+    ref.current!.getContext("2d", { willReadFrequently: true, alpha: false })!.drawImage(c.canvas as HTMLCanvasElement, 0, 0);
+    done();
   });
   return <canvas ref={ref} width={width} height={height} style={{ position: "absolute", inset: 0, width, height }} />;
 };

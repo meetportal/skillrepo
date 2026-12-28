@@ -126,7 +126,7 @@ const rowX = (w: number) => {
 const roadCam = (f: number) => {
   const [x, y] = track(f, [
     { at: 0, v: [540, 960] },
-    { at: 235, v: [1620, 960], len: 22, ease: "hand" },
+    { at: 235, v: [1570, 960], len: 22, ease: "hand" },
     { at: 291, v: [2700, 960], len: 26 },
     { at: 314, v: [AT.x, 960], len: 20, ease: "hand" },
     { at: 444, v: [AT.x, 960 + DOWN], len: 21, ease: "hand" },
@@ -181,9 +181,9 @@ const Road: FC<{ f: number }> = ({ f }) => {
     return (
       <>
         <Type f={f} text="Fine" ghostStop x={540} y={820} {...FINE} fill={c} />
-        <Type f={f} text="But the words" x={1620} y={640} {...quiet} size={96} fill={c} in={{ at: [246, 250, 256] }} />
-        <Type f={f} text="only matter" x={1620} y={752} {...quiet} size={96} fill={c} in={{ at: [266, 275] }} />
-        <Type f={f} text="if they" x={1620} y={864} {...quiet} size={96} fill={c} in={{ at: [287, 291] }} />
+        <Type f={f} text="But the words" x={1570} y={640} {...quiet} size={96} fill={c} in={{ at: [246, 250, 256] }} />
+        <Type f={f} text="only matter" x={1570} y={752} {...quiet} size={96} fill={c} in={{ at: [266, 275] }} />
+        <Type f={f} text="if they" x={1570} y={864} {...quiet} size={96} fill={c} in={{ at: [287, 291] }} />
         <FlowLine d={ROAD} from={f < 317 ? 0 : 1} to={lineTo} color={c} w={9} />
         <FlowLine d={TURN} from={f < 317 ? 1 : mix(0, 1, tail)} to={f < 317 ? 0 : mix(tArrive * roadFrac, 1, turnT)} color={c} w={9} />
         <Type
@@ -252,7 +252,7 @@ const likeI = (() => {
   return { x: startX(likeL, likeX) + (g.x0 + g.x1) / 2, y: likeY + j.y0 + likeStop.r, r: likeStop.r };
 })();
 const ADDRESS: Style = { size: 116, wght: 650, track: -0.03, pairs: { "a.": 0.022, ".c": 0.022 } };
-const ADDR = "mailinfra.co";
+const ADDR = "maılınfra.co";
 const addrL = layout(ADDR, ADDRESS);
 const PILL_Y = 905;
 const BUBBLE = { w: 460, h: 232, y: 800 };
@@ -270,19 +270,26 @@ const Reply: FC<{ f: number }> = ({ f }) => {
     return n > 0 && n < 27 && Math.floor(n / 9) % 2 === 0 ? -30 * Math.sin((Math.PI * (n % 9)) / 9) : 0;
   };
   const spot = (i: number) => ({ x: 540 + (i - 1) * 104, y: BUBBLE.y + typing(i), r: 30 });
-  const g = addrL.glyphs[9]!;
   const cap = (addrL.xh * 0.45 + addrL.cap * 0.55) / 2;
-  const period = { x: startX(addrL, 540) + (g.x0 + g.x1) / 2, y: PILL_Y + cap - (g.x1 - g.x0) / 2, r: ((g.x1 - g.x0) / 2) * 1.12 };
+  const seat = (i: number): P => {
+    const g = addrL.glyphs[[2, 4, 9][i]!]!, x = startX(addrL, 540) + (g.x0 + g.x1) / 2;
+    const p = addrL.glyphs[9]!, r = ((p.x1 - p.x0) / 2) * 1.12;
+    return i === 2 ? { x, y: PILL_Y + cap - r / 1.12, r } : { x, y: PILL_Y + cap + layout("i", ADDRESS).glyphs[0]!.y0 + r, r };
+  };
+  const fly = (i: number): P => {
+    const t = glide(f, END + (2 - i) * 2, 20), q = { x: 540 + (i - 1) * 104, y: BUBBLE.y, r: 30 }, e = seat(i);
+    return { x: mix(q.x, e.x, t), y: mix(q.y, e.y, t), r: mix(q.r, e.r, t) };
+  };
   const hop = lin(f, 566, 576);
   let dot: P = { x: mix(likeStop.x, likeI.x, hop), y: mix(likeStop.y, likeI.y, hop) - 4 * 135 * hop * (1 - hop), r: likeStop.r };
-  if (f >= REPLY - 4) { const t = glide(f, REPLY - 4, 16), q = spot(0); dot = { x: mix(likeI.x, q.x, t), y: mix(likeI.y, q.y, t), r: mix(likeI.r, q.r, t) }; }
-  if (f >= END) { const t = glide(f, END, 20), q = { x: 436, y: BUBBLE.y, r: 30 }; dot = { x: mix(q.x, period.x, t), y: mix(q.y, period.y, t), r: mix(q.r, period.r, t) }; }
+  if (f >= REPLY - 4) { const t = glide(f, REPLY - 4, 16), q = spot(2); dot = { x: mix(likeI.x, q.x, t), y: mix(likeI.y, q.y, t), r: mix(likeI.r, q.r, t) }; }
+  if (f >= END) dot = fly(2);
   const breath = f > 735 ? 1 + 0.16 * Math.max(0, Math.sin(((f - 735) / 44) * Math.PI)) ** 6 : 1;
   const textOut = { at: REPLY - 6, len: 5 };
   const grin = smile(44, 830);
   const cur = pointer(f, [
     { at: 672, x: 1010, y: 1560 },
-    { at: 698, x: 790, y: PILL_Y + 52, len: 25, arc: 70 },
+    { at: 698, x: 884, y: PILL_Y + 62, len: 25, arc: 70 },
     { at: 752, x: 1190, y: 1500, len: 30, arc: -60 },
   ]);
   const NAME: Style = { size: 214, wght: 700, track: -0.045 };
@@ -294,11 +301,15 @@ const Reply: FC<{ f: number }> = ({ f }) => {
       <Type f={f} text="you" x={540} y={935} {...YOU} fill={INK} in={{ at: 551, rise: 0.2 }} out={textOut} />
       <Type f={f} text="lıke" ghostStop x={likeX} y={likeY} {...LIKE} fill={INK} in={{ at: 559, rise: 0.2 }} out={textOut} />
       <Type f={f} text="Someone’s typing" x={540} y={1070} {...quiet} size={96} fill={WHITE} in={{ at: [586, 602] }} out={{ at: 625, len: 6 }} />
-      {[1, 2].map((i) => f >= 588 + i * 3 && f < END + 6 && <circle key={i} cx={spot(i).x} cy={spot(i).y} r={30 * land(f, 588 + i * 3, 9) * (1 - leave(f, END - 1, 6))} fill={INK} />)}
+      
       <Type f={f} text="Mailinfra" x={540} y={560} {...NAME} fill={WHITE} in={{ at: END + 2, kind: "letter", step: 1.6, rise: 0.22 }} />
       <Type f={f} text="Start free at" x={540} y={736} {...quiet} size={84} fill={WHITE} in={{ at: [635, 648, 659] }} />
       <g transform={`translate(540 ${PILL_Y}) scale(${s}) translate(-540 ${-PILL_Y})`}>
         <Type f={f} text={ADDR} x={540} y={PILL_Y + cap} {...ADDRESS} fill={INK} hide={[9]} in={{ at: 642, kind: "letter", step: 1.6, rise: 0.2 }} />
+        {[0, 1].map((i) => {
+          const at = 588 + (1 - i) * 4, p = f < END ? spot(i) : fly(i);
+          return f >= at && <circle key={i} cx={p.x} cy={p.y} r={p.r * land(f, at, 9)} fill={INK} />;
+        })}
         {f >= 559 && <Dot {...dot} r={dot.r * breath} />}
       </g>
       <Type f={f} text="Only pay when it works." x={540} y={1130} {...quiet} size={84} fill={WHITE} in={{ at: [718, 730, 738, 744, 749] }} />
