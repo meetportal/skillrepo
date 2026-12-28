@@ -142,7 +142,7 @@ if A.object == "slot":
 
 if A.object == "tin":
     stage(11.4, 7)
-    steel = STEEL(); W, H, R, D = 9.0, 3.7, .95, 1.1
+    steel = STEEL(); W, H, R, D = 9.0, 3.7, .8, 1.1
     ring = rrect(W, H, R)
     n = len(ring); lowr = rrect(W - .12, H - .12, R - .06)
     add("wall", [(x, y, D) for x, y in ring] + [(x, y, 0) for x, y in lowr], [(i, (i+1) % n, n + (i+1) % n, n + i) for i in range(n)], steel)
@@ -151,9 +151,10 @@ if A.object == "tin":
     c = bpy.data.curves.new("t", "FONT"); c.body = A.word; c.font = bpy.data.fonts.load(os.path.abspath(A.font)); c.size = 3.6; c.space_character = .99
     c.align_x = "CENTER"; c.extrude = .24; c.bevel_depth = .045; c.bevel_resolution = 4
     t = bpy.data.objects.new("t", c); col.objects.link(t); c.materials.append(mat("acc", A.accent, .33, 0, .5)); bpy.context.view_layer.update()
-    k = 7.35 / t.dimensions.x; t.scale = (k, k, 1); bpy.context.view_layer.update()
+    t.visible_glossy = False   # no red slivers in the steel
+    k = 7.15 / t.dimensions.x; t.scale = (k, k, 1); bpy.context.view_layer.update()
     bb = [t.matrix_world @ __import__("mathutils").Vector(v) for v in t.bound_box]
-    t.location = (-.42 - (min(v.x for v in bb) + max(v.x for v in bb)) / 2, -(min(v.y for v in bb) + max(v.y for v in bb)) / 2 - .1, .42)
+    t.location = (-.5 - (min(v.x for v in bb) + max(v.x for v in bb)) / 2, -(min(v.y for v in bb) + max(v.y for v in bb)) / 2 - .1, .42)
     w, h, r = W - .2, H - .2, R - .1; NX, NY = 420, 160; lidm = mat("lid", "#DDE2DA", .2, 1, bump=.03)
     def half(x):
         d = abs(x) - (w/2 - r); return h/2 if d <= 0 else h/2 - r + math.sqrt(max(0, r*r - d*d))
@@ -182,7 +183,7 @@ if A.object == "tin":
     N = 31
     for i in span(N):
         u = i/(N-1); e = u*u*(3 - 2*u)
-        o = lid(-w/2 + e*(w - .5)); shoot(f"tin_{i:02d}"); bpy.data.objects.remove(o)
+        o = lid(-w/2 + e*(w - .9)); shoot(f"tin_{i:02d}"); bpy.data.objects.remove(o)
 
 if A.object == "level":
     stage(11, 3.4)

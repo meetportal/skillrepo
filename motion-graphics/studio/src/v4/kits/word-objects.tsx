@@ -155,13 +155,13 @@ export const Emboss: React.FC<{ word: Word; x: number; y: number; ground: string
   );
 };
 
-/** A letter d with a mailbox flag hinged on top of its upright. `t` 0 lies flat to the left, 1 stands. The letter itself stays whole. */
-export const FlagD: React.FC<{ letter: Letter; x: number; y: number; t: number; fill: string; flag: string; tall?: number; plate?: number }> = ({ letter, x, y, t, fill, flag, tall = 380, plate = 390 }) => {
-  const g = letter.g, top = g.b[1], x0 = g.b[2] - 199, arm = 84;
+/** A letter d with a mailbox flag hinged on top of its upright. `t` 0 lies flat to the left, 1 stands with its plate turned to us. The letter itself stays whole. */
+export const FlagD: React.FC<{ letter: Letter; x: number; y: number; t: number; fill: string; flag: string; tall?: number; plate?: number }> = ({ letter, x, y, t, fill, flag, tall = 380, plate = 440 }) => {
+  const g = letter.g, top = g.b[1], x0 = g.b[2] - 199, arm = 70, w = arm + (plate - arm) * Math.max(0, t);
   return (
     <g transform={`translate(${x + letter.x} ${y}) scale(${letter.k})`}>
       <path d={g.d} fill={fill} />
-      <g transform={`rotate(${-90 * (1 - t)} ${x0} ${top})`}><path d={`M${x0} ${top + 1}V${top - tall}H${x0 + plate}V${top - tall + 215}H${x0 + arm}V${top + 1}Z`} fill={flag} /></g>
+      <g transform={`rotate(${-90 * (1 - t)} ${x0} ${top})`}><path d={`M${x0} ${top + 1}V${top - tall}H${x0 + w}V${top - tall + 215}H${x0 + arm}V${top + 1}Z`} fill={flag} /></g>
     </g>
   );
 };

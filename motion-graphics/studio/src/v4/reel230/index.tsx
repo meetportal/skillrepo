@@ -45,25 +45,25 @@ const Hello: React.FC<CardProps> = ({ f }) => {
 const G: Face = "grot";
 const DRAFTS: { t: string; faces: Face[] }[] = [
   { t: "wrote", faces: [G, G, G, G, G] },
-  { t: "rewrote", faces: ["serif", "serif", "slab", G, "serif", G, "bodoni"] },
-  { t: "rerewrote", faces: ["cond", G, "bodoni", "slab", G, "serif", "pixel", "slab", G] },
+  { t: "rewrote", faces: ["serif", "serif", G, G, G, G, G] },
+  { t: "rerewrote", faces: ["serif", "serif", "serif", "serif", G, G, G, G, G] },
 ];
-const drafts = DRAFTS.map((d) => setWord(d.t, { size: 200, fit: W - 2 * L0, faces: d.faces, track: -0.02 }));
+const drafts = DRAFTS.map((d) => setWord(d.t, { size: 200, fit: W - 2 * L0, faces: d.faces, track: -0.02, kern: d.t === "wrote" ? {} : { 2: 0.09 } }));
 const you = setWord("You", { size: 190 }), it = setWord("it.", { size: 190 });
 const YOU = at(you, { left: L0, base: 560 });
 const Wrote: React.FC<CardProps> = ({ f }) => {
   const cuts = [0, E.wrote.re1, E.wrote.re2], n = cuts.filter((c) => f >= c).length - 1, now = drafts[n]!, was = drafts[Math.max(0, n - 1)]!;
   const t = n ? soft(f, cuts[n]! - 1, 9) : 1, mid = 800, o = at(now, { left: L0, cy: mid }), p = at(was, { left: L0, cy: mid });
   const base = (w: typeof now) => mid + (w.size * 0.528) / 2;
-  const second = n ? now.letters[1]! : null;
-  const caretX = second ? o.x + second.x + second.a + 1 : L0 - 26;
+  const third = now.letters[2]!, ink = third.g.b[0] * third.k;      // the caret rides just in front of the word it pushes
+  const caretX = n ? mix(p.x + was.letters[0]!.x, o.x + third.x, t) + ink - now.size * 0.05 : 0;
   return <Svg>
     <Type word={you} {...YOU} fill={INK} pose={rise(f, -4, 2)} />
     <g>{now.letters.map((l) => {
       const j = l.i - 2, q = n ? was.letters[j] : undefined, fresh = n > 0 && j < 0;
       const x = q ? mix(p.x + q.x, o.x + l.x, t) : o.x + l.x, s = q ? mix(q.k * (FACES[q.face].xh / FACES[l.face].xh), l.k, t) : l.k, y = q ? mix(base(was), base(now), t) : base(now);
       const first = n === 0 ? soft(f, E.wrote.wrote! + l.i * 2, 10) : 1;
-      return <path key={`${n}-${l.i}`} d={l.g.d} fill={fresh ? ACCENT : INK} opacity={n === 0 ? clamp((f - E.wrote.wrote! - l.i * 2) / 3) : fresh ? clamp((f - cuts[n]!) / 2) : 1} transform={`translate(${x} ${y + (1 - first) * 40}) scale(${s})`} />;
+      return <path key={`${n}-${l.i}`} d={l.g.d} fill={fresh ? ACCENT : INK} opacity={n === 0 ? clamp((f - E.wrote.wrote! - l.i * 2) / 3) : fresh ? clamp((f - cuts[n]! - 4) / 2) : 1} transform={`translate(${x} ${y + (1 - first) * 40}) scale(${s})`} />;
     })}</g>
     {n > 0 ? <Caret f={f} x={caretX} y0={base(now) - now.size * 0.78} y1={base(now) + now.size * 0.14} w={7} fill={ACCENT} busyUntil={cuts[n]! + 16} /> : null}
     <Type word={it} {...at(it, { right: W - L0, base: 1130 })} fill={INK} pose={rise(f, E.wrote.it!, 2)} />
@@ -177,7 +177,7 @@ const Cold: React.FC<CardProps> = ({ f }) => {
   </>;
 };
 
-const nowSay = setWord("Now say", { size: 150 }), ohHi = setWord("oh, hi.", { size: 166, face: "serif" });
+const nowSay = setWord("Now say", { size: 150 }), ohHi = setWord("oh, hi.", { size: 154, face: "serif" });
 const DoorCard: React.FC<CardProps> = ({ f, len }) => {
   const e = E.door, p = press(f, e.press, 2), t = weigh(f, e.open, 22, 0.02) * 1, z = move(f, e.through - 4, len - e.through + 1), s = 1 + 15 * z ** 2.2, px = stem.x + stem.w * 0.4, py = (stem.y0 + stem.y1) / 2;
   const show = f >= e.hi;
@@ -187,13 +187,13 @@ const DoorCard: React.FC<CardProps> = ({ f, len }) => {
       {show ? <Type word={hiWord} {...HI} fill={PALE} pose={(l, n) => (l.i === 1 ? { hide: true } : rise(f, e.hi - 2, 2, 0.05)(l, n))} /> : null}
       {show ? <Door x={stem.x} y0={stem.y0} y1={stem.y1} w={stem.w} t={t} leaf={ACCENT} shade="#A93208" light={PALE} reach={800} spread={1.05} /> : null}
       <Ring f={f} at={e.press + 2} {...bellAt} r={bellAt.d / 2} color={ACCENT} />
-      <Type word={ohHi} {...at(ohHi, { right: stem.x + stem.w * 0.82, base: 1392 })} fill={INK} pose={rise(f, e.reply, 2, 0.1)} />
+      <Type word={ohHi} {...at(ohHi, { right: stem.x + stem.w * 0.72, base: 1398 })} fill={INK} pose={rise(f, e.reply, 2, 0.1)} />
     </Svg>
     {show ? <Bell {...bellAt} down={p} /> : null}
   </AbsoluteFill>;
 };
 
-const name = setWord("Mailinfra", { size: 180, fit: W - 2 * L0, track: -0.03 }), free = setWord("Start free.", { size: 82, track: -0.018 }), pay = setWord("Pay only when it works.", { size: 82, face: "grotMid", track: -0.022 }), url = setWord("mailinfra.co", { size: 82, face: "grotMid", track: -0.018 });
+const name = setWord("Mailinfra", { size: 180, fit: W - 2 * L0, track: -0.03, kern: { 2: 0.042, 3: -0.014, 4: -0.014, 5: -0.01 } }), free = setWord("Start free.", { size: 82, track: -0.018 }), pay = setWord("Pay only when it works.", { size: 82, face: "grotMid", track: -0.022 }), url = setWord("mailinfra.co", { size: 82, face: "grotMid", track: -0.018 });
 const End: React.FC<CardProps> = ({ f }) => {
   const e = E.end, o = at(name, { left: L0, base: 700 }), i = name.letters[2]!, k = i.k, sx = o.x + i.x + 60 * k, sw = 199 * k, cx = sx + sw / 2, t = glide(f, e.name, 20), big = mix(7, 1, t), ax = mix(W / 2 - cx, 0, t), ay = mix(240, 0, t);
   const d = 262 * k, by = 700 - 528 * k - 0.5 * d - 16 * k, p = press(f, e.press, 2), ajar = 0.42 * weigh(f, e.press + 9, 16, 0.02), u = at(url, { left: L0, base: 1160 });
