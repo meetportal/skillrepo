@@ -31,7 +31,9 @@ Think as one team: film maker (idea, rhythm), graphic designer (layout, type), a
 6. Rhythm: runs of quick cards, then one that breathes. Contrast of scale, contrast of light and dark.
 7. A clean, confident brand ending.
 
-`motion-graphics/research/taste/STUDY.md` on branch `claude/client-taste` extends this with more films in the same taste. Read it when it is there; it wins over the notes above where it is more exact.
+`motion-graphics/research/taste/STUDY.md` on branch `claude/client-taste` extends this with more films in the same taste. `FILMS.md` beside it studies nineteen more films in this taste, frame by frame, and holds a library of devices. Both win over the notes above where they are more exact.
+
+Video sites are blocked on the cloud machines; the references and the nineteen films are on Drive, see `research/taste/ACCESS.md` for how to fetch them. Film machines start at once with the engine, voice, copy ideas and objects, but lock the storyboard only after reading both files, or 50 minutes after the start if they are not there.
 
 ## The two skills
 
