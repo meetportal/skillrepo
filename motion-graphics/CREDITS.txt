@@ -42,3 +42,7 @@ ATTRIBUTION REQUIRED IN THE POST DESCRIPTION
 PHOTO SCANS (reels 222 and 223, all CC0 1.0, fetched by tools/phone_assets.py, not in the repo)
 - white_oak_veneer, lythwood_room, round_spectacles, potted_plant_04, croissant, Poly Haven, https://polyhaven.com
 - the wallpaper studio/public/phone/lake.jpg is a crop of the lakeside HDRI, Poly Haven, CC0 1.0
+
+WORD OBJECTS (skill motion-word-objects, reel 230)
+- Archivo, Instrument Serif, Bodoni Moda, Alfa Slab One, Pixelify Sans, Anton, JetBrains Mono: SIL Open Font License 1.1; Permanent Marker: Apache License 2.0 (npm @fontsource, licences in studio/public/word-objects/licences)
+- Bell, slot, tin, level and match are modelled and rendered by tools/word_objects_blender.py; fingerprint by tools/word_objects_print.py (it is generated, nobody's finger); all sounds synthesised by tools/word_objects_sound.py

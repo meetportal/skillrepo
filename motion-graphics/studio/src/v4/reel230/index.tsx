@@ -14,8 +14,9 @@ const L0 = 92;                                  // left edge shared by all left-
 
 /** "Hi" with a bell for a dot. Returns everything the door needs too. */
 const hiWord = setWord("Hi", { size: 800, fit: 880, track: -0.025 });
-const HI = at(hiWord, { cx: W / 2, base: 1090 });
+const HI = at(hiWord, { cx: W / 2 - 8, base: 1090 });
 const stem = (() => { const l = hiWord.letters[1]!; const x = HI.x + l.x + 60 * l.k; return { x, w: 199 * l.k, y0: HI.y - 528 * l.k, y1: HI.y, k: l.k }; })();
+const UP = 70;
 const Bell: React.FC<{ x: number; y: number; d: number; down: number }> = ({ x, y, d, down }) => <Obj src={`bell_${down > 0.66 ? 2 : down > 0.2 ? 1 : 0}.webp`} cx={x} cy={y} w={d * 1.5} ratio={1} />;
 const bellAt = { x: stem.x + stem.w / 2, y: stem.y0 - 142, d: 224 };
 
@@ -46,13 +47,12 @@ const DRAFTS: { t: string; faces: Face[] }[] = [
   { t: "wrote", faces: [G, G, G, G, G] },
   { t: "rewrote", faces: ["serif", "serif", "slab", G, "serif", G, "bodoni"] },
   { t: "rerewrote", faces: ["cond", G, "bodoni", "slab", G, "serif", "pixel", "slab", G] },
-  { t: "rererewrote", faces: ["slab", "serif", G, "pixel", "cond", G, "bodoni", "slab", "serif", "cond", G] },
 ];
 const drafts = DRAFTS.map((d) => setWord(d.t, { size: 200, fit: W - 2 * L0, faces: d.faces, track: -0.02 }));
 const you = setWord("You", { size: 190 }), it = setWord("it.", { size: 190 });
 const YOU = at(you, { left: L0, base: 560 });
 const Wrote: React.FC<CardProps> = ({ f }) => {
-  const cuts = [0, E.wrote.re1, E.wrote.re2, E.wrote.re3], n = cuts.filter((c) => f >= c).length - 1, now = drafts[n]!, was = drafts[Math.max(0, n - 1)]!;
+  const cuts = [0, E.wrote.re1, E.wrote.re2], n = cuts.filter((c) => f >= c).length - 1, now = drafts[n]!, was = drafts[Math.max(0, n - 1)]!;
   const t = n ? soft(f, cuts[n]! - 1, 9) : 1, mid = 800, o = at(now, { left: L0, cy: mid }), p = at(was, { left: L0, cy: mid });
   const base = (w: typeof now) => mid + (w.size * 0.528) / 2;
   const second = n ? now.letters[1]! : null;
@@ -73,7 +73,7 @@ const Wrote: React.FC<CardProps> = ({ f }) => {
 const sentIt = setWord("sent it.", { size: 150 });
 const Sent: React.FC<CardProps> = ({ f }) => {
   const cy = 1010, lip = cy + 48, h = 380, w = 640, drop = E.sent.drop, end = E.sent.in;
-  const into = move(f, drop, end - drop), y = mix(640, lip + h / 2 + 12, into) - 260 * (1 - soft(f, -3, 11));
+  const into = move(f, drop, end - drop), y = mix(640, lip + h / 2 + 12, into);
   const v = (move(f + 0.5, drop, end - drop) - move(f - 0.5, drop, end - drop)) * 560;
   const open = f < end ? soft(f, drop + 1, 6) : 1 - weigh(f, end + 1, 5, 0);
   const o = at(sentIt, { cx: W / 2, cy: 0 });
@@ -81,7 +81,7 @@ const Sent: React.FC<CardProps> = ({ f }) => {
     <Svg><Type word={you} {...YOU} y={430} fill={INK} /></Svg>
     <Obj src={`slot_${pad(open * 8)}.webp`} cx={W / 2} cy={cy + (f >= E.sent.shut ? 5 * (1 - soft(f, E.sent.shut, 6)) : 0)} w={1000} ratio={0.38} />
     <AbsoluteFill style={{ clipPath: `inset(0 0 ${1920 - lip}px 0)` }}>
-      <div style={{ position: "absolute", left: W / 2 - w / 2, top: y - h / 2, width: w, height: h, background: "#FFFFFF", borderRadius: 6, boxShadow: "14px 20px 30px rgba(22,33,27,.20), 2px 3px 5px rgba(22,33,27,.18)" }}>
+      <div style={{ position: "absolute", left: W / 2 - w / 2 + 520 * (1 - soft(f, -2, 13)), top: y - h / 2, width: w, height: h, background: "#FFFFFF", borderRadius: 6, boxShadow: "14px 20px 30px rgba(22,33,27,.20), 2px 3px 5px rgba(22,33,27,.18)" }}>
         <svg width={w} height={h} viewBox={`${W / 2 - w / 2} ${-h / 2} ${w} ${h}`}><Type word={sentIt} x={o.x} y={o.y} fill={INK} blur={[0, v * 0.12]} /></svg>
       </div>
     </AbsoluteFill>
@@ -105,7 +105,7 @@ const Spam: React.FC<CardProps> = ({ f }) => {
   const e = E.spam, n = clamp((f - e.peel) / (e.open - e.peel)) * 30, s = settle(f, -3, 0.1), pull = 10 * Math.sin(Math.PI * clamp((f - e.peel) / (e.open - e.peel)));
   return <>
     <Svg><Type word={wasIn} {...at(wasIn, { left: L0 - 6, base: 560 })} fill={PALE} pose={rise(f, -4, 1)} /></Svg>
-    <Obj src={`tin_${pad(n)}.webp`} cx={W / 2 + pull} cy={860} w={1140} ratio={6.2 / 11.4} s={s} r={-0.6 * Math.sin(Math.PI * clamp((f - e.peel) / (e.open - e.peel)))} />
+    <Obj src={`tin_${pad(n)}.webp`} cx={W / 2 + pull} cy={860} w={1140} ratio={7 / 11.4} s={s} r={-0.6 * Math.sin(Math.PI * clamp((f - e.peel) / (e.open - e.peel)))} />
   </>;
 };
 
@@ -124,11 +124,11 @@ const Words: React.FC<CardProps> = ({ f }) => {
 
 const wasThe = setWord("It was the", { size: 84, face: "grotMid", track: -0.02 }), setup = setWord("setup.", { size: 260, fit: 830 });
 const Setup: React.FC<CardProps> = ({ f }) => {
-  const e = E.setup, r = -8 * (1 - weigh(f, e.tilt, 16, 0.05)), cy = 1010, top = cy - 63, bub = clamp(-r / 8, -0.2, 1) * 88 * 1;
+  const e = E.setup, r = -8 * (1 - weigh(f, e.tilt, 16, 0.05)), cy = 1010, top = cy - 61, bub = clamp(-r / 8, -0.2, 1) * 88 * 1;
   return <>
     <Svg><Type word={wasThe} {...at(wasThe, { left: L0 + 4, base: 480 })} fill={INK} pose={rise(f, -4, 1)} /></Svg>
     <AbsoluteFill style={{ transform: `rotate(${r}deg)`, transformOrigin: `540px ${cy}px` }}>
-      <Obj src="level.webp" cx={W / 2} cy={cy} w={1100} ratio={3.4 / 11} />
+      <Obj src="level.webp" cx={W / 2} cy={cy} w={1066} ratio={3.4 / 11} />
       <Svg>
         <g transform={`translate(${W / 2 + bub} ${cy - 2})`}><rect x={-34} y={-17} width={68} height={32} rx={16} fill="#F6FBE4" opacity={0.9} /><rect x={-34} y={-17} width={68} height={32} rx={16} fill="none" stroke="#6F8038" strokeWidth={2.5} opacity={0.6} /></g>
         {[-46, 46].map((x) => <rect key={x} x={W / 2 + x - 2.5} y={cy - 27} width={5} height={54} fill={INK} />)}
@@ -138,75 +138,77 @@ const Setup: React.FC<CardProps> = ({ f }) => {
   </>;
 };
 
-const yourOwn = setWord("Your own", { size: 230, face: "serif" }), address = setWord("address.", { size: 220, fit: W - 2 * L0 });
+const needs = setWord("Cold email needs", { size: 84, face: "grotMid", track: -0.02 }), itsOwn = setWord("its own", { size: 250, face: "serif" }), address = setWord("address,", { size: 220, fit: W - 2 * L0 });
 const Address: React.FC<CardProps> = ({ f }) => {
-  const o = at(address, { left: L0, base: 900 }), e = E.address;
+  const o = at(address, { left: L0, base: 1030 });
   return <Svg>
-    <Type word={yourOwn} {...at(yourOwn, { left: L0 - 4, base: 640 })} fill={INK} pose={rise(f, -4, 1)} />
-    <Type word={address} {...o} fill={INK} pose={(l) => ({ hide: l.i === 1 || l.i === 2 })} />
-    {[1, 2].map((i) => <FlagD key={i} letter={address.letters[i]!} {...o} t={weigh(f, i === 1 ? e.flagA : e.flagB, 11, 0.06)} fill={INK} flag={ACCENT} tall={1.35} />)}
+    <Type word={needs} {...at(needs, { left: L0 + 4, base: 480 })} fill={INK} pose={rise(f, -4, 1)} />
+    <Type word={itsOwn} {...at(itsOwn, { left: L0 - 2, base: 700 })} fill={INK} pose={rise(f, 3, 1)} />
+    <Type word={address} {...o} fill={INK} pose={(l) => ({ hide: l.i === 2 })} />
+    <FlagD letter={address.letters[2]!} {...o} t={weigh(f, E.address.flag, 11, 0.06)} fill={INK} flag={ACCENT} />
   </Svg>;
 };
 
-const proof = setWord("Proof", { size: 300, fit: W - 2 * L0 }), itsYou = setWord("it’s you.", { size: 250, face: "serif" });
+const proof = setWord("proof", { size: 300, fit: W - 2 * L0 }), itsYou = setWord("it’s you,", { size: 250, face: "serif" });
 const Proof: React.FC<CardProps> = ({ f }) => {
   const o = at(proof, { left: L0, base: 760 }), e = E.proof.print, l = proof.letters[3]!, b = l.g.b, cx = o.x + l.x + ((b[0] + b[2]) / 2) * l.k, cy = o.y + ((b[1] + b[3]) / 2) * l.k, k = l.k;
   return <Svg>
     <Type word={proof} {...o} fill={INK} pose={(q, n) => (q.i === 3 ? { hide: true } : rise(f, -4, 2)(q, n))} />
-    {f >= e - 3 ? <g transform={`translate(${cx} ${cy}) rotate(${-7}) scale(${k * 1.05 * mix(1.25, 1, soft(f, e - 3, 5))}) translate(${-print.w / 2} ${-print.h / 2})`} opacity={clamp((f - e + 3) / 3)}><path d={print.d} fill={ACCENT} fillRule="evenodd" /></g> : null}
-    <Type word={itsYou} {...at(itsYou, { right: W - L0, base: 1010 })} fill={INK} pose={rise(f, e + 5, 1)} />
+    {f >= e - 3 ? <g transform={`translate(${cx} ${cy}) rotate(${-7}) scale(${k * mix(1.25, 1, soft(f, e - 3, 5))}) translate(${-print.w / 2} ${-print.h / 2})`} opacity={clamp((f - e + 3) / 3)}><path d={print.d} fill={ACCENT} fillRule="evenodd" /></g> : null}
+    <Type word={itsYou} {...at(itsYou, { left: L0 - 2, base: 1010 })} fill={INK} pose={rise(f, e + 5, 1)} />
   </Svg>;
 };
 
-const neverStart = setWord("Never start", { size: 150 }), cold = setWord("cold.", { size: 300, fit: W - 2 * L0, gap: { 2: 0.24 }, track: -0.02 });
+const andNo = setWord("and no", { size: 250, face: "serif" }), start = setWord("start.", { size: 250, face: "serif" }), cold = setWord("cold", { size: 300, fit: W - 2 * L0, gap: { 2: 0.24 }, track: -0.02 });
 const Flame: React.FC<{ f: number; x: number; y: number; at: number }> = ({ f, x, y, at: t0 }) => {
   if (f < t0) return null; const g = weigh(f, t0, 12, 0.06), a = 1 + 0.035 * Math.sin(f * 0.9) + 0.02 * Math.sin(f * 1.7), sway = 3 * Math.sin(f * 0.42);
   const drop = (w: number, h: number) => `M0 0C${-w} 0 ${-w * 1.05} ${-h * 0.42} ${-w * 0.35 + sway * 0.4} ${-h * 0.72}C${-w * 0.12 + sway} ${-h * 0.84} ${sway} ${-h * 0.93} ${sway * 1.4} ${-h}C${w * 0.28 + sway} ${-h * 0.8} ${w * 1.05} ${-h * 0.5} ${w * 0.95} ${-h * 0.26}C${w * 0.9} ${-h * 0.08} ${w * 0.5} 0 0 0Z`;
-  return <g transform={`translate(${x} ${y}) scale(${g} ${g * a})`}><path d={drop(46, 190)} fill={ACCENT} /><path d={drop(25, 104)} fill="#FFD9A8" transform="translate(0 -6)" /></g>;
+  return <g transform={`translate(${x} ${y}) scale(${g} ${g * a})`}><path d={drop(43, 172)} fill={ACCENT} /><path d={drop(23, 94)} fill="#FFD9A8" transform="translate(0 -6)" /></g>;
 };
 const Cold: React.FC<CardProps> = ({ f }) => {
-  const o = at(cold, { left: L0, base: 1060 }), l = cold.letters[2]!, x = o.x + l.x + l.a / 2, e = E.cold, mh = 400, mw = mh * (1.4 / 6), foot = 1060, my = foot - mh * 0.468 + 3, head = my - mh * 0.45, t = weigh(f, e.lean, 14, 0.05);
+  const o = at(cold, { left: L0, base: 1020 }), l = cold.letters[2]!, x = o.x + l.x + l.a / 2, e = E.cold, mh = 425, mw = mh * (2.4 / 6.8), foot = 1020, my = foot - (mh * 2.85) / 6.8 + 3, head = my - (mh * 2.85) / 6.8, t = weigh(f, e.lean, 14, 0.05);
   const lean = [{ r: 5, x: 10 }, { r: 8, x: 6 }, {}, { r: -7, x: -2 }, {}] as { r?: number; x?: number }[];
   return <>
-    <Svg><Type word={neverStart} {...at(neverStart, { left: L0, base: 420 })} fill={INK} pose={rise(f, -4, 1)} />
+    <Svg><Type word={andNo} {...at(andNo, { left: L0 - 2, base: 450 })} fill={INK} pose={rise(f, -4, 1)} />
+      <Type word={start} {...at(start, { right: W - L0, base: 1232 })} fill={INK} pose={rise(f, 5, 1)} />
       <Type word={cold} {...o} fill={INK} pose={(q) => (q.i === 2 ? { hide: true } : { oy: 1, r: (lean[q.i]!.r ?? 0) * t, x: (lean[q.i]!.x ?? 0) * t })} /></Svg>
-    <Obj src="match.webp" cx={x} cy={my} w={mw} ratio={6 / 1.4} />
-    <Svg><Flame f={f} x={x} y={head + 26} at={e.strike} /></Svg>
+    <Obj src="match.webp" cx={x} cy={my} w={mw} ratio={6.8 / 2.4} />
+    <Svg><Flame f={f} x={x} y={head + 30} at={e.strike} /></Svg>
   </>;
 };
 
-const nowSay = setWord("Now say", { size: 150 }), ohHi = setWord("oh, hi.", { size: 130, face: "serif" });
+const nowSay = setWord("Now say", { size: 150 }), ohHi = setWord("oh, hi.", { size: 166, face: "serif" });
 const DoorCard: React.FC<CardProps> = ({ f, len }) => {
   const e = E.door, p = press(f, e.press, 2), t = weigh(f, e.open, 22, 0.02) * 1, z = move(f, e.through - 4, len - e.through + 1), s = 1 + 15 * z ** 2.2, px = stem.x + stem.w * 0.4, py = (stem.y0 + stem.y1) / 2;
   const show = f >= e.hi;
-  return <AbsoluteFill style={{ transform: `translate(${(W / 2 - px) * z}px, ${(960 - py) * z}px) scale(${s})`, transformOrigin: `${px}px ${py}px` }}>
+  return <AbsoluteFill style={{ transform: `translate(${(W / 2 - px) * z}px, ${(960 - py) * z - UP * (1 - z)}px) scale(${s})`, transformOrigin: `${px}px ${py}px` }}>
     <Svg>
-      <Type word={nowSay} {...at(nowSay, { left: HI.x + hiWord.box.x0, base: 330 })} fill={PALE} pose={rise(f, -4, 1)} />
+      <Type word={nowSay} {...at(nowSay, { left: HI.x + hiWord.box.x0, base: 408 })} fill={PALE} pose={(l, n) => { const p = rise(f, -4, 1)(l, n); return { ...p, o: p.o! * (1 - clamp((f - e.open) / 8)) }; }} />
       {show ? <Type word={hiWord} {...HI} fill={PALE} pose={(l, n) => (l.i === 1 ? { hide: true } : rise(f, e.hi - 2, 2, 0.05)(l, n))} /> : null}
       {show ? <Door x={stem.x} y0={stem.y0} y1={stem.y1} w={stem.w} t={t} leaf={ACCENT} shade="#A93208" light={PALE} reach={800} spread={1.05} /> : null}
       <Ring f={f} at={e.press + 2} {...bellAt} r={bellAt.d / 2} color={ACCENT} />
-      <Type word={ohHi} {...at(ohHi, { right: stem.x + stem.w * 0.72, base: 1292 })} fill={INK} pose={rise(f, e.reply, 2, 0.1)} />
+      <Type word={ohHi} {...at(ohHi, { right: stem.x + stem.w * 0.82, base: 1392 })} fill={INK} pose={rise(f, e.reply, 2, 0.1)} />
     </Svg>
     {show ? <Bell {...bellAt} down={p} /> : null}
   </AbsoluteFill>;
 };
 
-const name = setWord("Mailinfra", { size: 180, fit: W - 2 * L0, track: -0.03 }), free = setWord("Start free.", { size: 120 }), pay = setWord("Pay only when it works.", { size: 78, face: "grotMid", track: -0.02 }), url = setWord("mailinfra.co", { size: 78, face: "grotMid", track: -0.015 });
+const name = setWord("Mailinfra", { size: 180, fit: W - 2 * L0, track: -0.03 }), free = setWord("Start free.", { size: 82, track: -0.018 }), pay = setWord("Pay only when it works.", { size: 82, face: "grotMid", track: -0.022 }), url = setWord("mailinfra.co", { size: 82, face: "grotMid", track: -0.018 });
 const End: React.FC<CardProps> = ({ f }) => {
   const e = E.end, o = at(name, { left: L0, base: 700 }), i = name.letters[2]!, k = i.k, sx = o.x + i.x + 60 * k, sw = 199 * k, cx = sx + sw / 2, t = glide(f, e.name, 20), big = mix(7, 1, t), ax = mix(W / 2 - cx, 0, t), ay = mix(240, 0, t);
-  const d = 262 * k, by = 700 - 528 * k - 0.5 * d - 16 * k, p = press(f, e.press, 2), ajar = 0.42 * weigh(f, e.press + 9, 16, 0.02), u = at(url, { left: L0, base: 1190 });
+  const d = 262 * k, by = 700 - 528 * k - 0.5 * d - 16 * k, p = press(f, e.press, 2), ajar = 0.42 * weigh(f, e.press + 9, 16, 0.02), u = at(url, { left: L0, base: 1160 });
   const dotOf = name.letters[4]!, dx = o.x + dotOf.x + 159.5 * k;
   return <>
     <Svg>
       <Type word={name} {...o} fill={INK} pose={(l) => { if (l.i === 2) return { hide: true }; const s = soft(f, 5 + Math.abs(l.i - 2) * 1.2, 13), from = cx - (o.x + l.x + l.a / 2); return { x: from * 0.55 * (1 - s), o: clamp((f - 5 - Math.abs(l.i - 2) * 1.2) / 4), ...(l.i === 4 ? { d: STEM } : {}) }; }} />
       <circle cx={dx} cy={by} r={d * 0.44} fill={INK} opacity={clamp((f - 12) / 4)} />
       <About x={cx} y={700} s={big} dx={ax} dy={ay}><Door x={sx} y0={700 - 528 * k} y1={700} w={sw} t={ajar} leaf={ACCENT} shade="#A93208" light="#FFFFFF" reach={0.01} /><Ring f={f} at={e.press + 2} x={cx} y={by} r={d / 2} color={ACCENT} /></About>
-      <Type word={free} {...at(free, { left: L0, base: 910 })} fill={INK} pose={rise(f, e.free, 1)} />
-      <Type word={pay} {...at(pay, { left: L0, base: 1020 })} fill={INK} pose={rise(f, e.pay, 0.6)} />
+      <Type word={free} {...at(free, { left: L0, base: 868 })} fill={INK} pose={rise(f, e.free, 1)} />
+      <Type word={pay} {...at(pay, { left: L0, base: 972 })} fill={INK} pose={rise(f, e.pay, 0.6)} />
       <Type word={url} {...u} fill={INK} pose={rise(f, e.url, 0.8)} />
-      <rect x={L0} y={1212} width={url.w * glide(f, e.url + 6, 18)} height={7} fill={ACCENT} />
     </Svg>
-    <Bell x={cx + ax} y={700 + ay + (by - 700) * big} d={d * big} down={p} />
+    <Bell x={cx + ax} y={700 + ay + (by - 700) * big} d={d * big * (f > 19 ? 0 : 1)} down={p} />
+    <Svg><circle cx={cx} cy={by} r={d * 0.46 * (1 - 0.14 * p)} fill={ACCENT} opacity={clamp((f - 14) / 5)} /></Svg>
   </>;
 };
 

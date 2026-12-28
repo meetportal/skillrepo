@@ -47,7 +47,7 @@ if video:
         if c.get("bleed"): continue
         g = v[min(len(v)-1, c["from"]), 2, 2]; box = None
         for f in range(c["from"] + min(14, c["len"]//2), min(c["from"] + c["len"], len(v)), 3):
-            m = np.abs(v[f] - g).sum(2) > 150; ys, xs = np.where(m)
+            m = np.abs(v[f] - g).sum(2) > 210; ys, xs = np.where(m)
             if len(ys): b = (xs.min()*4, ys.min()*4, xs.max()*4+4, ys.max()*4+4); box = b if box is None else (min(box[0], b[0]), min(box[1], b[1]), max(box[2], b[2]), max(box[3], b[3]))
         if box is None: bad.append(f"{c['id']}: nothing on the card"); continue
         ok = box[0] >= 62 and box[2] <= 1018 and box[1] >= 262 and box[3] <= 1308

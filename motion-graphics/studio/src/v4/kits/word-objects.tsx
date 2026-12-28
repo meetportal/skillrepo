@@ -33,6 +33,8 @@ const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))
 export const tint = (a: string, b: string, t: number) => { const x = hex(a), y = hex(b); return `rgb(${x.map((v, i) => Math.round(mix(v, y[i]!, clamp(t)))).join(",")})`; };
 
 /* ---------- layout ---------- */
+/** Pairs of the heavy grotesque that still touch when it is set tight, in 1/1000 em. Set by eye. */
+const HOUSE: Record<string, number> = { rt: 26, st: 8, ta: 10, ar: 8, ra: 6, ff: 14, rf: 10, tt: 14, fr: 6, ry: 8, xt: 8, ct: 8, "f.": 6 };
 export type Letter = { ch: string; i: number; x: number; y: number; k: number; face: Face; g: Glyph; a: number };
 export type Word = { letters: Letter[]; box: { x0: number; y0: number; x1: number; y1: number }; w: number; h: number; size: number };
 export type WordOpts = {
@@ -45,7 +47,7 @@ export type WordOpts = {
   /** size to this ink width instead */ fit?: number;
 };
 export const setWord = (text: string, o: WordOpts): Word => {
-  const base = o.face ?? "grot", track = o.track ?? (base === "serif" || base === "roman" ? -0.01 : -0.035);
+  const base = o.face ?? "grot", track = o.track ?? (base === "serif" || base === "roman" ? -0.01 : -0.024);
   const lay = (size: number): Word => {
     let pen = 0; const letters: Letter[] = []; const chars = [...text];
     chars.forEach((ch, i) => {
@@ -54,7 +56,7 @@ export const setWord = (text: string, o: WordOpts): Word => {
       pen += (o.kern?.[i] ?? 0) * size;
       if (ch === " ") { pen += F.space * k * (base.startsWith("grot") ? 1.3 : 1) + track * size; return; }
       const g = F.g[ch]; if (!g) throw new Error(`no "${ch}" in ${face}`);
-      const prev = chars[i - 1]; if (prev && (o.faces?.[i - 1] ?? base) === face) pen += (F.k[prev + ch] ?? 0) * k;
+      const prev = chars[i - 1]; if (prev && (o.faces?.[i - 1] ?? base) === face) pen += ((F.k[prev + ch] ?? 0) + (face.startsWith("grot") ? HOUSE[prev + ch] ?? 0 : 0)) * k;
       const a = o.gap?.[i] !== undefined ? o.gap[i]! * size : g.a * k;
       letters.push({ ch, i, x: pen, y: 0, k, face, g, a });
       pen += a + track * size;
@@ -146,14 +148,14 @@ export const Emboss: React.FC<{ word: Word; x: number; y: number; ground: string
   );
 };
 
-/** A letter d whose upright is a mailbox flag. `t` 0 lies on the bowl, 1 stands. */
-export const FlagD: React.FC<{ letter: Letter; x: number; y: number; t: number; fill: string; flag: string; tall?: number }> = ({ letter, x, y, t, fill, flag, tall = 1 }) => {
-  const id = React.useId().replace(/\W/g, ""), g = letter.g, cut = -FACES[letter.face].xh, x1 = g.b[2], x0 = x1 - 199, h = (cut - g.b[1]) * tall;
+/** A letter d whose upright is a mailbox flag: an arm with a plate. `t` 0 lies on the bowl, 1 stands. */
+export const FlagD: React.FC<{ letter: Letter; x: number; y: number; t: number; fill: string; flag: string; tall?: number; plate?: number }> = ({ letter, x, y, t, fill, flag, tall = 470, plate = 400 }) => {
+  const id = React.useId().replace(/\W/g, ""), g = letter.g, cut = -FACES[letter.face].xh, x1 = g.b[2], arm = 104, x0 = x1 - arm;
   return (
     <g transform={`translate(${x + letter.x} ${y}) scale(${letter.k})`}>
       <clipPath id={id}><rect x={-50} y={cut} width={1200} height={1200} /></clipPath>
       <path d={g.d} fill={fill} clipPath={`url(#${id})`} />
-      <g transform={`rotate(${-90 * (1 - t)} ${x0} ${cut})`}><rect x={x0} y={cut - h} width={x1 - x0} height={h + 1} fill={flag} /></g>
+      <g transform={`rotate(${-90 * (1 - t)} ${x0} ${cut})`}><path d={`M${x0} ${cut + 1}V${cut - tall}H${x0 + plate}V${cut - tall + 225}H${x1}V${cut + 1}Z`} fill={flag} /></g>
     </g>
   );
 };
@@ -165,7 +167,7 @@ export const Door: React.FC<{ x: number; y0: number; y1: number; w: number; t: n
   return (
     <g>
       <defs><linearGradient id={id} x1="0" y1={y1} x2="0" y2={y1 + reach} gradientUnits="userSpaceOnUse"><stop offset="0" stopColor={light} stopOpacity={1} /><stop offset="0.45" stopColor={light} stopOpacity={0.82} /><stop offset="1" stopColor={light} stopOpacity={0} /></linearGradient></defs>
-      {t > 0 ? <><polygon points={`${edge},${y1} ${far},${y1} ${far + d * reach * spread * t},${y1 + reach} ${edge + d * reach * 0.04},${y1 + reach}`} fill={`url(#${id})`} /><rect x={x} y={y0} width={w} height={h} fill={light} /></> : null}
+      {t > 0 ? <><polygon points={`${edge},${y1} ${far},${y1} ${far + d * reach * spread * t},${y1 + reach} ${edge - d * reach * 0.12 * t},${y1 + reach}`} fill={`url(#${id})`} /><rect x={x} y={y0} width={w} height={h} fill={light} /></> : null}
       <polygon points={`${hx},${y0} ${edge},${y0 + dip} ${edge},${y1 - dip} ${hx},${y1}`} fill={tint(leaf, shade, t * 0.7)} />
       {t > 0.02 ? <polygon points={`${edge},${y0 + dip} ${edge + th},${y0 + dip} ${edge + th},${y1 - dip} ${edge},${y1 - dip}`} fill={shade} /> : null}
     </g>

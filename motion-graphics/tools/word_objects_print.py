@@ -11,7 +11,7 @@ u, v = (x - w * .5) / (w * .5), (y - h * .5) / (h * .5)
 ang = np.arctan2(v * .92 + .04, (u - .05 * v)) + np.pi / 2
 ang += .38 * np.clip(v - .25, 0, 1) * np.sign(u) * -1 + .22 * np.exp(-(u * u + v * v) * 9)
 rng = np.random.default_rng(11); img = rng.normal(0, 1, (h, w)).astype(np.float32)
-N, lam, sig = 36, 25 * K, 9.5 * K
+N, lam, sig = 36, 47 * K, 15 * K
 ks = []
 for i in range(N):
     t = i * np.pi / N; r = int(3 * sig); yy, xx = np.mgrid[-r:r+1, -r:r+1].astype(np.float32)
@@ -24,9 +24,9 @@ for _ in range(14):
         m = idx == i
         if m.any(): out[m] = cv2.filter2D(img, -1, ks[i])[m]
     img = np.tanh(out / (out.std() + 1e-6) * 1.6)
-img = cv2.GaussianBlur(img, (0, 0), 2.5 * K)
+img = cv2.GaussianBlur(img, (0, 0), 4 * K)
 edge = 1 - (np.abs(u) ** 2.35 + np.abs(v) ** 2.35)
-ridge = np.minimum(img + .12, edge * 14)
+ridge = np.minimum(img + .42, edge * 14)
 big = (ridge > 0).astype(np.uint8)
 cs, _ = cv2.findContours(big, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
 d = ""

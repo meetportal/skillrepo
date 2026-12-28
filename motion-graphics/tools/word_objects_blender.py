@@ -141,19 +141,19 @@ if A.object == "slot":
         shoot(f"slot_{i:02d}")
 
 if A.object == "tin":
-    stage(11.4, 6.2)
+    stage(11.4, 7)
     steel = STEEL(); W, H, R, D = 9.0, 3.7, .95, 1.1
     ring = rrect(W, H, R)
     n = len(ring); lowr = rrect(W - .12, H - .12, R - .06)
     add("wall", [(x, y, D) for x, y in ring] + [(x, y, 0) for x, y in lowr], [(i, (i+1) % n, n + (i+1) % n, n + i) for i in range(n)], steel)
     slab("bottom", rrect(W - .1, H - .1, R - .05), 0, .08, mat("in", "#C2C9BF", .36, 1), .02)
     tube("bead", ring, D, .13, steel)
-    c = bpy.data.curves.new("t", "FONT"); c.body = A.word; c.font = bpy.data.fonts.load(os.path.abspath(A.font)); c.size = 3.6; c.space_character = .93
+    c = bpy.data.curves.new("t", "FONT"); c.body = A.word; c.font = bpy.data.fonts.load(os.path.abspath(A.font)); c.size = 3.6; c.space_character = .99
     c.align_x = "CENTER"; c.extrude = .24; c.bevel_depth = .045; c.bevel_resolution = 4
     t = bpy.data.objects.new("t", c); col.objects.link(t); c.materials.append(mat("acc", A.accent, .33, 0, .5)); bpy.context.view_layer.update()
     k = 7.35 / t.dimensions.x; t.scale = (k, k, 1); bpy.context.view_layer.update()
     bb = [t.matrix_world @ __import__("mathutils").Vector(v) for v in t.bound_box]
-    t.location = (-.42 - (min(v.x for v in bb) + max(v.x for v in bb)) / 2, -(min(v.y for v in bb) + max(v.y for v in bb)) / 2, .42)
+    t.location = (-.42 - (min(v.x for v in bb) + max(v.x for v in bb)) / 2, -(min(v.y for v in bb) + max(v.y for v in bb)) / 2 - .1, .42)
     w, h, r = W - .2, H - .2, R - .1; NX, NY = 420, 160; lidm = mat("lid", "#DDE2DA", .2, 1, bump=.03)
     def half(x):
         d = abs(x) - (w/2 - r); return h/2 if d <= 0 else h/2 - r + math.sqrt(max(0, r*r - d*d))
@@ -200,10 +200,10 @@ if A.object == "level":
     shoot("level")
 
 if A.object == "match":
-    stage(1.4, 6)
+    stage(2.4, 6.8)
     wood = mat("wood", "#E3C08F", .7, bump=.12); acc = mat("acc", A.accent, .55)
-    slab("stick", [(x, y - .25) for x, y in rrect(.36, 5.2, .03)], .1, .42, wood, .03)
+    slab("stick", [(x, y - .25) for x, y in rrect(.6, 5.2, .04)], .1, .42, wood, .03)
     bpy.ops.mesh.primitive_uv_sphere_add(segments=64, ring_count=32, location=(0, 2.32, .3)); o = bpy.context.object
-    o.scale = (.31, .42, .3); o.data.materials.append(acc)
+    o.scale = (.47, .56, .34); o.data.materials.append(acc)
     for p in o.data.polygons: p.use_smooth = True
     shoot("match")
