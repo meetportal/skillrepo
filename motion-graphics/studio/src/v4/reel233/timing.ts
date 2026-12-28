@@ -8,7 +8,7 @@ export const T = {
   cardUp: 352, so: 362, you: 378, youClick: 396, morph: 418,
   bolts: 424, boltA: 468, boltB: 495, boltC: 522, boltsOut: 538,
   doorKnockA: 558, doorKnockB: 567, door: 585, doorOpen: 627,
-  oh: 606, itsYou: 624, ohOut: 684,
+  oh: 611, itsYou: 624, ohOut: 684,
   name: 690, dotA: 711, dotB: 720, free: 732, pay: 741, url: 750, freeClick: 774,
   end: 840,
 };

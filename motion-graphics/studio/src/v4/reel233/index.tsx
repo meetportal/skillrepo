@@ -15,17 +15,17 @@ const Svg: React.FC<{ children: ReactNode; style?: React.CSSProperties }> = ({ c
   <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0, overflow: "visible", ...style }}>{children}</svg>
 );
 
-type Key = [number, number, number];
+type Key = [frame: number, x: number, y: number, bend?: number];
 /** The hand: rest to rest between keys, on a slightly bent path. */
 const along = (f: number, keys: Key[], bend = 0.07) => {
   const first = keys[0]!;
   if (f <= first[0]) return { x: first[1], y: first[2] };
   for (let i = 1; i < keys.length; i++) {
     const [a, x0, y0] = keys[i - 1]!;
-    const [b, x1, y1] = keys[i]!;
+    const [b, x1, y1, own] = keys[i]!;
     if (f <= b) {
       const t = glide(f, a, b);
-      const s = Math.sin(Math.PI * t) * bend;
+      const s = Math.sin(Math.PI * t) * (own ?? bend);
       return { x: mix(x0, x1, t) - (y1 - y0) * s, y: mix(y0, y1, t) + (x1 - x0) * s };
     }
   }
@@ -88,14 +88,16 @@ const Email: React.FC<{ f: number }> = ({ f }) => {
 };
 
 const NoAnswer: React.FC<{ f: number }> = ({ f }) => {
-  const out = leave(f, T.noAnswerOut, 7);
+  const out = Math.pow(clamp((f - T.noAnswerOut) / 7), 1.4);
   const c = along(f, [[148, 1130, 1240], [166, 640, 930], [188, 640, 930], [200, 1160, 1010]]);
   const p = 0.8 * (press(f, T.tapA) + press(f, T.tapB));
   return (
     <Svg>
       <Line text="No answer." center x={540} y={800} size={62} weight={600} track={-0.015} fill={INK} letter={(i) => ({ o: clamp((f - T.noAnswer - i * 1.2) / 4) * (1 - out) })} />
-      <Ring f={f} at={T.tapA} x={640} y={930} r={90} w={5} color={INK} />
-      <Ring f={f} at={T.tapB} x={640} y={930} r={90} w={5} color={INK} />
+      <g opacity={1 - out}>
+        <Ring f={f} at={T.tapA} x={640} y={930} r={90} w={5} color={INK} />
+        <Ring f={f} at={T.tapB} x={640} y={930} r={90} w={5} color={INK} />
+      </g>
       <Cursor {...c} dark down={p} />
     </Svg>
   );
@@ -106,7 +108,7 @@ const Words: React.FC<{ f: number }> = ({ f }) => {
   const l = layout("the words", WORDS);
   const dot = { x: 84 + l.width + 32, y: 850 - 21, r: 23 };
   const t = clamp((f - T.zoom) / (T.inside - T.zoom));
-  const s = Math.exp(4.35 * t * t);
+  const s = Math.exp(4.8 * t * t);
   const stop = arrive(f, T.words + 14, 0.6);
   const drop = f < T.words + 14 ? 0 : 1;
   const cx = mix(dot.x, 540, glide(f, T.zoom, T.inside - 2));
@@ -156,6 +158,7 @@ const Inside: React.FC<{ f: number }> = ({ f }) => {
         <clipPath id="glass"><circle r={LENS.r} /></clipPath>
         <radialGradient id="edge"><stop offset="0.7" stopColor="#8FAAF2" stopOpacity={0} /><stop offset="1" stopColor="#5A7FE8" stopOpacity={0.6} /></radialGradient>
       </defs>
+      {f < T.inside + 7 && <rect width={1080} height={1920} fill={INK} opacity={1 - (f - T.inside + 1) / 8} />}
       {f < 354 && (
         <g opacity={1 - out}>
           <g transform={`translate(${LENS.x + jolt} ${LENS.y}) scale(${r / LENS.r})`}>
@@ -227,7 +230,7 @@ const Bolts: React.FC<{ f: number }> = ({ f }) => {
         );
       })}
       {f >= T.you && f < T.morph + 9 && (
-        <Line text="you." x={mix(84 + 58 * sel, 330, m)} y={mix(975, 590, m)} size={mix(196, 130, m)} weight={800} italic track={-0.04} fill={f < T.youClick ? INK : "#fff"} letter={(i) => { const s = rise(f, T.you, 2, 40)(i); return { ...s, o: s.o * (1 - clamp((f - T.morph - 2) / 6)) }; }} />
+        <Line text="you." x={mix(84 + 58 * glide(f, T.youClick - 10, T.youClick - 1), 330, m)} y={mix(975, 590, m)} size={mix(196, 130, m)} weight={800} italic track={-0.04} fill={f < T.youClick ? INK : "#fff"} letter={(i) => { const s = rise(f, T.you, 2, 40)(i); return { ...s, o: s.o * (1 - clamp((f - T.morph - 2) / 6)) }; }} />
       )}
     </g>
   );
@@ -238,7 +241,7 @@ const HandF: React.FC<{ f: number }> = ({ f }) => {
   const gx = BOLT.x + BOLT.w - 112;
   const pull = HITS.reduce((s, h) => (f > h - 11 && f <= h ? s - BOLT.draw * drawn(f, h) : s), 0);
   const e = gx - BOLT.draw;
-  const c = along(f, [[370, 1130, 1500], [392, 490, 1000], [416, 490, 1000], [453, gx, y(0)], [T.boltA, gx, y(0)], [T.boltA + 0.01, e, y(0)], [T.boltA + 3, e, y(0)], [T.boltB - 11, gx, y(1)], [T.boltB, gx, y(1)], [T.boltB + 0.01, e, y(1)], [T.boltB + 3, e, y(1)], [T.boltC - 11, gx, y(2)], [T.boltC, gx, y(2)], [T.boltC + 0.01, e, y(2)], [T.boltC + 3, e, y(2)], [554, 640, 1080], [572, 640, 1080], [588, 760, 1960]]);
+  const c = along(f, [[370, 1130, 1500], [392, 490, 1000], [416, 490, 1000], [453, gx, y(0)], [T.boltA, gx, y(0)], [T.boltA + 0.01, e, y(0)], [T.boltA + 3, e, y(0)], [T.boltB - 11, gx, y(1), -0.5], [T.boltB, gx, y(1)], [T.boltB + 0.01, e, y(1)], [T.boltB + 3, e, y(1)], [T.boltC - 11, gx, y(2), -0.5], [T.boltC, gx, y(2)], [T.boltC + 0.01, e, y(2)], [T.boltC + 3, e, y(2)], [554, 640, 1080], [572, 640, 1080], [588, 760, 1960]]);
   const hold = HITS.reduce((s, h) => Math.max(s, clamp((f - h + 13) / 3) * (1 - clamp((f - h - 1) / 3))), 0);
   const down = Math.max(hold, press(f, T.youClick), press(f, T.doorKnockA), press(f, T.doorKnockB));
   return <Cursor x={c.x + pull} y={c.y} dark down={down} />;
