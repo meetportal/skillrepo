@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """Check a word-objects film. Data first, then the picture if a video is given (a 0.25 scale draft is enough).
 
-  .venv/bin/python -I tools/word_objects_check.py studio/src/v4/<reel>/film.json [draft.mp4] [reels/<id>/cues.json]
+  .venv/bin/python -I tools/word_objects_check.py studio/src/v4/<reel>/film.json [--short] [draft.mp4] [reels/<id>/cues.json]
 """
 import json, re, subprocess, sys
 import numpy as np
-args = sys.argv[1:]; film = json.load(open(args[0])); video = next((a for a in args if a.endswith(".mp4")), None); cues = next((a for a in args[1:] if a.endswith(".json")), None)
+args = [a for a in sys.argv[1:] if a != "--short"]; short = "--short" in sys.argv; film = json.load(open(args[0])); video = next((a for a in args if a.endswith(".mp4")), None); cues = next((a for a in args[1:] if a.endswith(".json")), None)
 bad, note, cards, n = [], [], [], 0
 for c in film["cards"]:
     L = round(c["beats"]*15); cards.append({**c, "from": n, "len": L}); n += L
 print(f"{len(cards)} cards, {n} frames, {n/30:.1f} s")
-if not 540 <= n <= 840: bad.append(f"length {n/30:.1f} s, wanted 18 to 28")
-if len({c['len'] for c in cards}) < 4: bad.append("fewer than four different card lengths: the pace is flat")
+if not short and not 540 <= n <= 840: bad.append(f"length {n/30:.1f} s, wanted 18 to 28")
+if not short and len({c['len'] for c in cards}) < 4: bad.append("fewer than four different card lengths: the pace is flat")
 for a, b, c in zip(cards, cards[1:], cards[2:]):
     if a["len"] == b["len"] == c["len"]: note.append(f"three equal cards in a row at {a['id']}")
 for c in cards:
@@ -22,7 +22,7 @@ for c in cards:
     if c is not cards[-1] and c["len"] - last < 12 and c["len"] > 20: note.append(f"{c['id']}: last event {c['len']-last} frames before the cut")
     for k, v in c.get("on", {}).items():
         if v >= c["len"]: bad.append(f"{c['id']}.{k} is after the cut")
-if cards[-1]["len"] < 90: bad.append("ending shorter than three seconds")
+if not short and cards[-1]["len"] < 90: bad.append("ending shorter than three seconds")
 print("read it aloud:", " / ".join(c["say"] for c in cards))
 if cues:
     by = {c["id"]: c for c in cards}; have = {(q["card"], q["at"]) for q in json.load(open(cues))["cues"]}

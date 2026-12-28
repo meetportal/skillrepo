@@ -1,11 +1,11 @@
 import { AbsoluteFill } from "remotion";
-import { About, at, CardProps, Caret, clamp, Door, Emboss, Face, FACES, Film, FilmData, FlagD, Grain, glide, inkOf, leave, mix, move, Obj, press, Ring, rise, setWord, settle, soft, Svg, Type, W, weigh } from "../kits/word-objects";
+import { About, at, CardProps, Caret, clamp, Door, Emboss, eventsOf, Face, FACES, Film, FilmData, FlagD, Grain, glide, inkOf, leave, mix, move, Obj, press, Ring, rise, setWord, settle, soft, Svg, Type, W, weigh } from "../kits/word-objects";
 import print from "../kits/word-objects.print.json";
 import film from "./film.json";
 
 const { pale: PALE, ink: INK, accent: ACCENT } = film.colors;
 /** E.card.event = the frame inside that card at which it happens. */
-const E: Record<string, any> = Object.fromEntries(film.cards.map((c) => [c.id, c.on]));
+const E: Record<string, any> = eventsOf(film);
 
 const pad = (n: number) => String(clamp(Math.round(n), 0, 99)).padStart(2, "0");
 /** The i without its dot: the bell takes that place. */

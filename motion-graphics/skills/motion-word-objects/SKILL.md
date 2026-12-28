@@ -5,7 +5,7 @@ description: Make elegant typographic reels (1080x1920, 30 fps) in Remotion wher
 
 # motion-word-objects
 
-> `motion-brief`, `motion-voice`, `motion-sound` and `motion-review` hold. `motion-build` holds except for four things this style turns round: empty space is wanted, flat grounds are wanted, there is no physical world, and the film ends on a designed brand lock-up that stays alive.
+> `motion-brief`, `motion-voice`, `motion-sound` and `motion-review` hold. `motion-build` holds except for four things this style turns round: empty space is wanted, flat grounds are wanted, there is no physical world, and the film ends on a designed brand lock-up. It "stays alive" by one tiny action of its object, once, about 45 frames before the end; otherwise it stands still.
 
 Every card holds one thought: a word, a thing, or a word with one thing in it. The thing does one small physical action, and that action says what the word says. Nothing else is on the card. The viewer smiles because they understood it themselves, so never explain the joke.
 
@@ -16,7 +16,7 @@ Starter: `studio/src/v4/starter-word-objects/` (five seconds, three cards). Full
 1. **Empty.** 85 to 97 percent of a card is bare ground. One idea per card. If you can take something away and the card still works, take it away.
 2. **Type is the picture.** Key word 700 to 900 px wide; quiet line 84 px; a lone small word 74 to 80 px, once or twice in a film; nothing that must be read under 44 px.
 3. **Two faces do the talking.** Archivo 900 for what is certain, Instrument Serif italic for the human voice. Other faces only as single letters inside one word, on one or two cards.
-4. **Two grounds, one accent.** Pale, deep, ink, accent, and no fifth colour except the material of an object (steel, wood). The accent sits on the thing that acts, or on the key word, not on both. Never the palette of an earlier film.
+4. **Two grounds, one accent.** Pale, deep, ink, accent, and no fifth colour except the material of an object (steel, wood). The accent sits on the thing that acts, or on the key word, not on both; what falls off the thing (crumbs, sparks) counts as the thing. Never the palette of an earlier film.
 5. **One left edge.** Cards are set from the same left margin (92 px). Breaking it, by a centred card or a word pushed right, is an event.
 6. **Fast in, soft landing, rest.** Letters 1 to 2 frames apart, 11 frames each. Type never overshoots. Only things with weight do, 5 percent, once.
 7. **Everything rests.** At least 15 frames after the last event of a card, 24 when a line has to be read. Nothing drifts, breathes or wobbles while it rests.
@@ -73,7 +73,7 @@ More, with sources and build notes: `research/taste/FILMS.md` and `STUDY.md`, wh
 ## Steps
 
 1. **Copy** (20 min). One thought, about 35 to 45 words without a voice, no digits, no invented results. Offer lines: "Start free." and "Pay only when it works." on two lines, never "pay once".
-2. **Film file.** Copy the starter folder to `studio/src/v4/reel<NN>/`. In `film.json` give each card `id`, `beats`, `ground`, `say` and the frames in `on` at which things happen. Picture, sound and check all read these numbers, so never write one twice. Run the check on the data alone; fix reading time now.
+2. **Film file.** Copy the starter folder to `studio/src/v4/reel<NN>/`, rename the component in `index.tsx` and `entry.ts` and set `reel` in `film.json`. In `film.json` give each card `id`, `beats`, `ground`, `say` and the frames in `on` at which things happen. Picture, sound and check all read these numbers, so never write one twice. Reading time: a card needs 8 frames plus 7 per word, the last card at least 90. Run the check on the data alone and fix this now (`--short` for tests under 18 s).
 3. **Three posters.** Build the hook, the signature moment and the end first and look at them at full size. If one would not hang on a wall, change the idea, not the effects.
 4. **Objects.** Draw flat things in SVG. Render tactile ones with `tools/word_objects_blender.py` (`pip install bpy`), then `tools/word_objects_pack.py <png folder> studio/public/word-objects`. Seen straight from above, light top left, soft shadow to the lower right. Two to five per film.
 5. **Cards.** One component per card, `({f, len})`. Set words with `setWord`, place their ink with `at`, draw with `Type`.
@@ -98,10 +98,11 @@ First time: `npm install --legacy-peer-deps` in `studio/`, and `python3 -m venv 
 
 - `setWord(text, {size, face, faces, track, kern, gap, fit})` returns letters and the real ink box. `fit: 896` sizes the word to that ink width. `kern: {3: 0.02}` adds em before letter 3. `gap: {2: 0.24}` leaves a hole of that many em for an object, so hide that letter in `pose`. An apostrophe is `’`.
 - `at(word, {left | right | cx, base | cy})` gives the origin that puts the ink there. `inkOf(word, i, origin)` gives one letter's box, for objects, selection boxes and doors.
-- `<Type word x y fill pose={(letter, n) => ({x, y, r, s, o, fill, d, hide, ox, oy})} blur />`. `d` swaps the outline: `"M60 0V-528H259V0Z"` is the i of the grotesque without its dot. `ox`, `oy` set the turning point inside the letter.
+- `<Type word x y fill pose={(letter, n) => ({x, y, r, s, o, fill, d, hide, ox, oy})} blur />`. `d` swaps the outline, but keeps the advance and turning box of the old letter: `"M60 0V-528H259V0Z"` is the i of the grotesque without its dot. `ox`, `oy` set the turning point inside the letter.
 - Time: `soft` (type), `glide` (large things), `leave` (exits), `move` (rest to rest), `weigh` (objects, overshoots), `press` (buttons), `rise(f, from, step)` (letters come up).
 - Units: letter outlines are 1000 per em, y down, baseline 0. Multiply by `letter.k` for pixels.
-- Start a card's first word at about -4, so the cut lands on a picture and not on an empty ground.
+- A card's first word starts before the cut: `rise(f, -4, 1)` shows letters still arriving, good inside a film; the very first card must stand complete on frame 0, so use -16 there, or no entrance.
+- `Cut` takes shapes out of a letter (bites, notches). `drop(f, land)` times the height gives a fall with one low hop. `eventsOf(film)` gives `E.card.event`.
 
 ## Sound
 

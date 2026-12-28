@@ -28,6 +28,9 @@ export const weigh = (f: number, at: number, n = 12, over = 0.05) => { const t =
 /** 0, down to 1 in 3 frames, back to 0 in 4: a press. */
 export const press = (f: number, at: number, hold = 0) => clamp((f - at) / 3) * (1 - clamp((f - at - 3 - hold) / 4));
 
+/** Something falls and lands on frame `land`: 1 above, 0 at rest, one low hop. Multiply by the height of the fall. */
+export const drop = (f: number, land: number, n = 9, hop = 0.05) => (f <= land ? 1 - clamp((f - land + n) / n) ** 2 : f < land + 7 ? hop * Math.sin((Math.PI * (f - land)) / 7) : 0);
+
 /* ---------- colour ---------- */
 const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 export const tint = (a: string, b: string, t: number) => { const x = hex(a), y = hex(b); return `rgb(${x.map((v, i) => Math.round(mix(v, y[i]!, clamp(t)))).join(",")})`; };
@@ -99,6 +102,8 @@ export const rise = (f: number, from: number, step = 2, dist = 0.16) => (l: Lett
 export const settle = (f: number, from: number, big = 0.5) => 1 + big * (1 - soft(f, from, 12)) * (f >= from ? 1 : 0);
 
 export const Svg: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({ children, style }) => <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} style={{ position: "absolute", inset: 0, overflow: "visible", ...style }}>{children}</svg>;
+/** Cut holes into whatever is inside: `holes` is any black SVG shape in frame coordinates. For bites, notches, slits. */
+export const Cut: React.FC<{ holes: React.ReactNode; children: React.ReactNode }> = ({ holes, children }) => { const id = React.useId().replace(/\W/g, ""); return <g mask={`url(#${id})`}><mask id={id} maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}><rect width={W} height={H} fill="#fff" />{holes}</mask>{children}</g>; };
 /** Scale or turn a group round a point. */
 export const About: React.FC<{ x: number; y: number; s?: number; r?: number; dx?: number; dy?: number; children: React.ReactNode }> = ({ x, y, s = 1, r = 0, dx = 0, dy = 0, children }) => <g transform={`translate(${x + dx} ${y + dy}) rotate(${r}) scale(${s}) translate(${-x} ${-y})`}>{children}</g>;
 /** A prerendered object, placed by its centre. `w` is the width of the whole picture, shadow included. */
@@ -111,6 +116,8 @@ export type CardData = { id: string; beats: number; ground: string; /** the word
 export type FilmData = { reel: string; colors: Record<string, string>; cards: CardData[] };
 export type CardProps = { f: number; len: number };
 export const timeline = (cards: CardData[]) => { let from = 0; return cards.map((c) => { const len = Math.round(c.beats * BEAT), r = { ...c, from, len }; from += len; return r; }); };
+/** `E.card.event`: the frame inside a card at which something happens. Throws on a name that is not in film.json. */
+export const eventsOf = (film: { cards: { id: string; on: object }[] }): Record<string, Record<string, number>> => { const strict = (o: any, w: string): any => new Proxy(o, { get: (t, k) => { if (typeof k === "string" && !(k in t)) throw new Error(`film.json has no ${w}${k}`); return t[k as string]; } }); return strict(Object.fromEntries(film.cards.map((c) => [c.id, strict(c.on, c.id + ".")])), ""); };
 export const lengthOf = (cards: CardData[]) => cards.reduce((n, c) => n + Math.round(c.beats * BEAT), 0);
 export const Film: React.FC<{ film: FilmData; views: Record<string, React.FC<CardProps>> }> = ({ film, views }) => {
   const frame = useCurrentFrame(); const all = timeline(film.cards);

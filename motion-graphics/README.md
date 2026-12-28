@@ -93,12 +93,12 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-movie-trailer/SKILL.md` | skill 87: a cinematic movie trailer with big title cards, full-frame film shots, theatre marquees and a closing poster |
 | `skills/motion-kite-fight/SKILL.md` | skill 88: a Sankranti rooftop kite fight at golden hour with illustrated kites, manjha spools, terraces and a painted wall call to action |
 | `skills/motion-raw/SKILL.md` | skill 89: raw print: clean plates run through a bad press, then the pages laid, thrown, burned and dealt on a real-looking desk in window light, with room for real photos |
+| `skills/motion-word-objects/SKILL.md` | skill 90: elegant word play on empty grounds, letters that are doors, matches and flags, one small object and one dry joke per card |
 | `skills/motion-brief/SKILL.md` | process: the idea, structure, hook and script |
 | `skills/motion-voice/SKILL.md` | process: approved voices, takes, timing |
 | `skills/motion-sound/SKILL.md` | process: a bed cut to the reel, sound cues, the mix |
 | `skills/motion-build/SKILL.md` | process: the design, type, light, motion and layout rules every reel follows |
 | `skills/motion-review/SKILL.md` | process: notes from a viewer mapped to exact fixes, the rubric and the slop checklist |
-| `skills/motion-word-objects/SKILL.md` | skill 90: elegant word play on empty grounds, letters that are doors, matches and flags, one small object and one dry joke per card |
 | `reels/<id>/script.json` | the script (at most 50 words), voice, model and settings |
 | `studio/` | Remotion project: `src/kinetic`, `src/cards`, `src/lib` (brand, fonts, logo, end card, icons, sound), `src/reels` |
 | `tools/drive.sh`, `tools/drive_*.py` | filmed-looking drives (skill gps-reroute): own renderer, vehicles, places, rain, map curl, cab view, sound, plan check, delivery |
