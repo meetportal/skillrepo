@@ -1,0 +1,152 @@
+{
+ "reel": "231-english-word-objects",
+ "about": "Card data for tools/word_objects_check.py. The film itself reads timing.ts.",
+ "colors": {
+  "pale": "#F6E39A",
+  "deep": "#2C0B1E",
+  "ink": "#2C0B1E",
+  "accent": "#DE225D"
+ },
+ "cards": [
+  {
+   "id": "wall",
+   "beats": 5.3333,
+   "ground": "pale",
+   "say": "cold email advice: words.",
+   "on": {
+    "words": 58
+   },
+   "bleed": true
+  },
+  {
+   "id": "pencil",
+   "beats": 2.6,
+   "ground": "pale",
+   "say": "short",
+   "on": {
+    "bite": 8,
+    "bitten": 23
+   },
+   "bleed": true
+  },
+  {
+   "id": "friendly",
+   "beats": 2.4667,
+   "ground": "pale",
+   "say": "friendlier",
+   "on": {
+    "smile": 12,
+    "wink": 26
+   }
+  },
+  {
+   "id": "joke",
+   "beats": 2.1333,
+   "ground": "pale",
+   "say": "add a joke",
+   "on": {
+    "spring": 12
+   }
+  },
+  {
+   "id": "fine",
+   "beats": 1.6667,
+   "ground": "pale",
+   "say": "Fine.",
+   "on": {
+    "stop": 5
+   }
+  },
+  {
+   "id": "arrive",
+   "beats": 5.5333,
+   "ground": "pale",
+   "say": "words only matter if they arrive",
+   "on": {
+    "letters": 49,
+    "roll": 55
+   }
+  },
+  {
+   "id": "posters",
+   "beats": 5.6,
+   "ground": "pale",
+   "say": "",
+   "on": {
+    "blank": 60,
+    "into": 70
+   },
+   "bleed": true
+  },
+  {
+   "id": "from",
+   "beats": 2.7333,
+   "ground": "pale",
+   "say": "where it’s sent from",
+   "on": {
+    "stamp": 28
+   },
+   "bleed": true
+  },
+  {
+   "id": "main",
+   "beats": 3.2,
+   "ground": "deep",
+   "say": "not your main domain",
+   "on": {
+    "clink": 29
+   }
+  },
+  {
+   "id": "quiet",
+   "beats": 2.5333,
+   "ground": "deep",
+   "say": "a quiet one.",
+   "on": {
+    "turn": 9
+   }
+  },
+  {
+   "id": "warm",
+   "beats": 4.2,
+   "ground": "pale",
+   "say": "warm before it says anything",
+   "on": {
+    "heat": 10,
+    "say": 34
+   },
+   "bleed": true
+  },
+  {
+   "id": "write",
+   "beats": 4.1333,
+   "ground": "pale",
+   "say": "then write whatever",
+   "on": {
+    "pen": 16,
+    "up": 47
+   }
+  },
+  {
+   "id": "again",
+   "beats": 3.4,
+   "ground": "pale",
+   "say": "With Mailinfra, they arrive",
+   "on": {
+    "home": 35
+   }
+  },
+  {
+   "id": "brand",
+   "beats": 10.4667,
+   "ground": "deep",
+   "say": "Mailinfra Start free. Pay only when it works. mailinfra.co",
+   "on": {
+    "free": 14,
+    "site": 35,
+    "line": 53,
+    "pay": 82
+   }
+  }
+ ]
+}

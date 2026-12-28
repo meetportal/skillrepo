@@ -14,7 +14,7 @@ const wallWord = setWord("words, words, words, words,", 330, { w: 1, track: -44 
 const advice = setWord("cold email advice:", fit("cold email advice:", 800, serif), serif);
 const only = setWord("words.", fit("words.", 860), {});
 export const Words: Card = ({ t, c = DAY }) => {
-  const out = leave(t - T.words + 7, 8);
+  const out = leave(t - T.words + 9, 10);
   const k = soft(t - T.words, 12);
   const rows = [-3, -2, -1, 1, 2, 3, 4, 5];
   return (
@@ -23,7 +23,7 @@ export const Words: Card = ({ t, c = DAY }) => {
       {out < 1 && rows.map((r) => {
         const up = r < 0, y = up ? 620 + (r + 1) * 268 : 1098 + (r - 1) * 268;
         const drift = (r % 2 ? 1 : -1) * 3.6 * (t - 26), step = wallWord.letters[6]!.x;
-        return <Type key={r} word={wallWord} from="left" x={(r % 2 ? 60 : 430) - step + drift} y={y + (up ? -1 : 1) * out * 1500} fill={c.fg} />;
+        return <Type key={r} word={wallWord} from="left" x={(r % 2 ? 60 : 430) - step + drift} y={y + (up ? -1 : 1) * out * 1300} fill={c.fg} />;
       })}
       <Type word={advice} y={mix(792, 640, glide(t - T.words + 6, 16))} fill={t < T.words ? c.ac : c.fg} />
       {t >= T.words && <g transform={`translate(540 900) scale(${mix(1.16, 1, k)}) translate(-540 -900)`}><Type word={only} y={910} fill={c.fg} /></g>}
@@ -84,7 +84,7 @@ export const Joke: Card = ({ t, c = DAY }) => {
   return (
     <>
       <Bg c={c.bg} />
-      <Type word={addA} from="left" x={x0 + jk.letters[1]!.x + jk.letters[1]!.ink.x0 + 26} y={y - 400} fill={c.fg} each={rise(t, T.joke, 1)} />
+      <Type word={addA} from="left" x={x0 + jk.letters[1]!.x + jk.letters[1]!.ink.x0 + 56} y={y - 400} fill={c.fg} each={rise(t, T.joke, 1)} />
       <g transform={`translate(${x0} ${y + (1 - k) * 60})`} opacity={Math.min(1, k * 1.8)}>
         <path d={body.d} fill={c.fg} />
         <g transform={`translate(${j.x + cx} ${body.ink.y0}) rotate(${lean})`}>
@@ -170,6 +170,7 @@ export const Posters: Card = ({ t }) => {
       <g transform={`translate(540 960) scale(${z}) translate(${-cx} ${-(PY + 960)})`}>
         {POSTERS.map((p, i) => <Sheet key={i} col={p.col} row={p.row}>{p.el}</Sheet>)}
         <Sheet col={0} row={1}><Arrive t={t} /></Sheet>
+        {n >= 0 && <g transform={`translate(${PX + 540} ${PY + 960}) rotate(${mix(-7, 0, soft(n - 3, 10))}) scale(${mix(1.35, 1, k)})`}><rect x={-632} y={-1052} width={1264} height={2104} fill={PLUM} /></g>}
         {n >= 0 && <Sheet col={1} row={1} s={mix(1.35, 1, k)} r={mix(-7, 0, soft(n - 3, 10))}><Bg c={BUTTER} /></Sheet>}
       </g>
     </>
@@ -181,20 +182,16 @@ const sent = setWord("where it’s sent", fit("where it’s sent", 640, serif), 
 export const From: Card = ({ t, c = DAY }) => {
   const x0 = 540 - mid(fw), y = 880, o = fw.letters[2]!, ox = x0 + o.x + (o.ink.x0 + o.ink.x1) / 2, oy = y + (o.ink.y0 + o.ink.y1) / 2, r = (o.ink.x1 - o.ink.x0) / 2;
   const k = soft(t - T.stamp + 1, 5), on = t >= T.stamp - 1, jolt = on ? 7 * Math.exp(-(t - T.stamp + 1) / 2) : 0;
-  const wave = (yy: number) => { let d = `M${x0 + fw.ink.x1 + 30} ${yy}`; for (let i = 0; i < 9; i++) d += `q30 ${i % 2 ? 22 : -22} 60 0`; return d; };
   return (
     <>
       <Bg c={c.bg} />
       <Type word={sent} from="left" x={x0 + fw.ink.x0} y={560} fill={c.fg} each={(i) => rise(t, T.from + (i < 5 ? 1 : i < 9 ? 7 : 16), 1)(i < 5 ? i : i < 9 ? i - 5 : i - 9)} />
       <g transform={`translate(0 ${jolt})`}>
-        {on && <g transform={`translate(${ox} ${oy}) scale(${mix(1.25, 1, k)}) translate(${-ox} ${-oy})`}>
-          {[-0.95, -0.32, 0.32, 0.95].map((q) => <path key={q} d={wave(oy + q * r)} fill="none" stroke={c.ac} strokeWidth={13} />)}
-        </g>}
         {fw.letters.map((l, i) => { if (i === 2) return null; const e = soft(t - T.stamp + 14 - i * 2, 10); return <path key={i} d={full(l)} fill={c.fg} opacity={Math.min(1, e * 2)} transform={`translate(${x0 + l.x} ${y + (1 - e) * 50})`} />; })}
         {on && <g transform={`translate(${ox} ${oy}) scale(${mix(1.25, 1, k)}) rotate(-8)`}>
-          <circle r={r * 1.62} fill={c.bg} /><circle r={r * 1.56} fill="none" stroke={c.ac} strokeWidth={13} />
+          <circle r={r * 1.55} fill={c.bg} /><circle r={r * 1.49} fill="none" stroke={c.ac} strokeWidth={13} />
           <circle r={r * 0.8} fill="none" stroke={c.ac} strokeWidth={r * 0.42} />
-          <Ring text="YOUR ADDRESS" r={r * 1.14} size={r * 0.42} a0={-Math.PI * 1.08} span={Math.PI * 1.3} fill={c.ac} />
+          <Ring text="YOUR ADDRESS" r={r * 1.1} size={r * 0.4} a0={-Math.PI * 1.08} span={Math.PI * 1.3} fill={c.ac} />
         </g>}
       </g>
     </>
@@ -255,7 +252,7 @@ export const Quiet: Card = ({ t, c = NIGHT }) => {
 const WS = 300, war = setWord("war", WS, {}), XH = -setWord("x", WS, {}).ink.y0;
 const says = setWord("before it says", 128, serif), any = setWord("anything", 128, serif);
 export const Warm: Card = ({ t }) => {
-  const y = 800, a = soft(t - T.warm, 9), col = 70, gap = 26, x0 = 96 - war.ink.x0, mx = x0 + war.ink.x1 + 14, wide = col * 3 + gap * 2, turn = 0.25 + 2.7 * ease(t - T.warm - 3, 14);
+  const y = 800, a = soft(t - T.warm, 9), col = 70, gap = 26, x0 = 96 - war.ink.x0, mx = x0 + war.ink.x1 + 25, wide = col * 3 + gap * 2, turn = 0.25 + 2.7 * ease(t - T.warm - 3, 14);
   const h = XH + 8, xe = mx + wide, wheel = 74 * Math.abs(Math.cos(turn)) + 18;
   const level = (i: number) => ease(t - [T.col1, T.col2, T.col3][2 - i]!, 11);
   const parts = <><rect x={mx + col / 2} y={y - h * 0.86} width={wide - col} height={h * 0.27} />{[0, 1, 2].map((i) => <rect key={i} x={mx + i * (col + gap)} y={y - h} width={col} height={h} rx={col / 2} />)}</>;
@@ -282,16 +279,16 @@ const LEN = getLength(SCRIPT), CLEN = getLength(CROSS), thenW = setWord("then wr
 const at = (d: string, l: number) => getPointAtLength(d, l)!;
 export const Write: Card = ({ t }) => {
   const n = T.penUp - T.pen, u = line(t - T.pen, n - 5), a = mix(u, ease(u, 1), 0.35) * LEN, b = line(t - T.penUp + 3, 4) * CLEN;
-  const sx = (p: { x: number; y: number }) => ({ x: 82 + 0.93 * (p.x - 0.16 * p.y), y: 930 + 1.05 * p.y });
+  const sx = (p: { x: number; y: number }) => ({ x: 82 + 0.93 * (p.x - 0.16 * p.y), y: 990 + 1.05 * p.y });
   const end = at(SCRIPT, LEN), c0 = at(CROSS, 0);
   let p = t < T.pen ? at(SCRIPT, 0) : t < T.penUp - 5 ? at(SCRIPT, Math.min(a, LEN)) : t < T.penUp - 3 ? { x: mix(end.x, c0.x, line(t - T.penUp + 5, 2)), y: mix(end.y, c0.y, line(t - T.penUp + 5, 2)) - 30 * Math.sin(line(t - T.penUp + 5, 2) * Math.PI) } : at(CROSS, Math.min(b, CLEN));
-  const q = sx(p), come = 1 - soft(t - T.write - 4, 11), go = glide(t - T.penUp - 2, 16);
-  const px = q.x + come * 700 + mix(0, 430 - q.x, go), py = q.y - come * 900 + mix(0, 1150 - q.y, go);
-  const word = "matrix(0.93 0 -0.1488 1.05 82 930)";
+  const q = sx(p), come = 1 - soft(t - T.write - 3, 12), go = glide(t - T.penUp - 2, 16);
+  const px = q.x + come * 700 + mix(0, 430 - q.x, go), py = q.y - come * 900 + mix(0, 1200 - q.y, go);
+  const word = "matrix(0.93 0 -0.1488 1.05 82 990)";
   return (
     <>
       <Bg c={BUTTER} />
-      <Type word={thenW} y={500} fill={PLUM} each={rise(t, T.write + 3, 1.1)} />
+      <Type word={thenW} y={420} fill={PLUM} each={rise(t, T.write, 1.1)} />
       <g transform={word} fill="none" stroke={PLUM} strokeWidth={17} strokeLinecap="round" strokeLinejoin="round">
         {t > T.pen && <path d={SCRIPT} strokeDasharray={`${a} ${LEN + 50}`} />}
         {t > T.penUp - 3 && <path d={CROSS} strokeDasharray={`${b} ${CLEN + 50}`} />}

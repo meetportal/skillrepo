@@ -23,3 +23,11 @@ Palette: butter `#F6E39A`, aubergine `#2C0B1E` (also the ink), raspberry `#DE225
 
 Signature moments: "friendlier" smiling, and the e that does not arrive.
 Differs from film A in ground, faces, objects and pace; none of its taken ideas are used.
+
+Build, from `motion-graphics/` (python needs numpy, scipy, soundfile):
+
+```bash
+python reels/231-english-word-objects/cut_voice.py
+python reels/231-english-word-objects/sound.py mix.wav
+REMOTION_BROWSER=<chrome> reels/231-english-word-objects/render.sh <folder>   # about four minutes, writes picture.mkv
+```

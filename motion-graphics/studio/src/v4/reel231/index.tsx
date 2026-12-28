@@ -12,9 +12,9 @@ export const At: React.FC<{ t: number }> = ({ t }) => {
   return <AbsoluteFill><svg viewBox="0 0 1080 1920" width={1080} height={1920}><C t={t} /></svg></AbsoluteFill>;
 };
 const Film: React.FC = () => <At t={useCurrentFrame()} />;
-/** Real motion blur: `SUB` moments spread over 0.4 of each frame, averaged by reels/231-english-word-objects/render.sh. */
+/** Real motion blur: `SUB` moments spread over 0.3 of each frame, averaged by reels/231-english-word-objects/render.sh. */
 export const SUB = 8;
-const Moments: React.FC = () => { const f = useCurrentFrame(); return <At t={Math.floor(f / SUB) + ((f % SUB) / SUB) * 0.4} />; };
+const Moments: React.FC = () => { const f = useCurrentFrame(); return <At t={Math.floor(f / SUB) + ((f % SUB) / SUB) * 0.3} />; };
 
 export const Root: React.FC = () => (
   <>
