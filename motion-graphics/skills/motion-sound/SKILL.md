@@ -33,6 +33,10 @@ Cues go in `reels/<id>/cues.json`: `{"t": seconds, "name": "r6-pop-2", "db": -26
 - Nothing on looping motion or on every element of a stagger; a stagger gets one sound, or a soft run with each level 2 dB lower.
 - Levels: keys and taps -32 to -28, clicks and pops -28 to -24, whooshes and sends -24 to -20, thuds and spam hits -20 to -16, chimes -24 to -20.
 
+### Sound for things that look filmed
+
+When the picture is a real place (the desk in `motion-build`), a music bed gives it away. Use only what that place would make: paper sliding, a slap on wood, fire, and a quiet room (`tools/raw_bed.py --stop 0`) at about -34 dB. `tools/desk_reel.py <id> --timing` writes these cues from the events in the picture, so sound and contact cannot drift apart. The voice should sound recorded in the same room: the owner's phone recording first, a generated voice second.
+
 ## Mix and export
 
 `tools/build.sh` runs the whole chain. Settings per reel:

@@ -43,7 +43,10 @@ When a note removes something, look at that stretch again: taking an element out
 | "add a sound when X" | a sound effect on an event | a cue on that word in `reels/<id>/beats.json`, `python3 tools/beats.py <id>` |
 | "make it like the other one" | reuse a scene's style | copy that scene's pattern (same eases, timings and sizes) instead of inventing a new one |
 | "the voice sounds rushed", "robotic", "AI" | even gaps, a flat take, a narrator voice | raise `gap_after` on the lines, pin other takes, or change the voice, see `motion-voice` |
+| "not clean", "no finishing" | small faults around landings, soft picture, judder | go through "Finish" in `motion-build` line by line with the frames open; list every fault with its time before fixing any |
 | "looks like AI", "looks like a template" | defaults nobody changed | run the slop checklist below and fix every hit, starting with type, layout and the ending |
+| "still looks like AI" after that | texture without a place: no surface, light or camera | for paper styles, shoot it on the desk ("Shoot paper on a real desk" in `motion-build`); for others, one real photo or a phone recording of the voice does more than another effect |
+| "I only see half of it" | a partial preview went out | send whole reels; if a part must go out, say so before the link |
 
 ## Gates
 
@@ -90,6 +93,8 @@ Blind review: give a fresh reviewer only the file (no brief, no script) and ask:
 - [ ] a hook that does not lead into the story
 - [ ] a list of three features in one sentence on screen
 - [ ] large empty areas, or the subject smaller than half the frame
+- [ ] a drawn sheet or card floating on a plain dark background with one soft shadow
+- [ ] things stepping at 15 fps under a smooth camera; one object showing through another at a landing
 - [ ] text and state the viewer must read outside x 70 to 1010, y 270 to 1300
 
 ## First-draft checklist
@@ -105,6 +110,7 @@ Before showing anything, look at stills of every scene start, every hand-off, th
 - [ ] statements 110 px or more, interface text at least 36 px on screen, meaningful text inside x 70 to 1010 and y 270 to 1300
 - [ ] no numbers or unapproved claims; "Mail Infra" in captions; captions or device text carry every spoken line
 - [ ] every visual event on its word, cuts on beats, the call to action readable for at least 2 s at the end
-- [ ] `qa.py`: spec has no problems, no pops outside cuts, about -14 LUFS and a true peak at or under -1 dBTP on the export
+- [ ] every landing looked at two frames before, on and after contact; nothing pokes through, nothing floats
+- [ ] `qa.py`: spec has no problems, no pops outside cuts, no `judder` outside stop-motion styles, about -14 LUFS and a true peak at or under -1 dBTP on the export
 
 The longer rules behind these are in `research/motion-bible.md`, `research/r6-premium-converting.md` and `research/r6-process.md`.
