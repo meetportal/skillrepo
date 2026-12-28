@@ -2,8 +2,8 @@
 
 .venv/bin/python tools/flow_check.py reels/<id>/film.json [out/v4/<id>.mp4]
 
-Reading time: a spoken line is judged from its last word to its exit (at least 8 frames); a silent text needs 10 frames plus 6 per word.
-Mark a spoken text in film.json with nothing; mark a silent one with "silent": true, a running set piece with "set": true (safe area and size are skipped)."""
+Reading time: a text needs 10 frames plus 6 per word. A line that appears word by word with the voice may be shorter: give "last", the frame its
+last word appears, and it needs 8 frames after that. "set": true marks a set piece that may run off the frame."""
 import json
 import pathlib
 import subprocess
@@ -23,7 +23,10 @@ for x in film["texts"]:
     if x["size"] < 44:
         bad.append(f"'{say}' is {x['size']} px")
     need = 10 + 6 * len(say.split())
-    if stay < need:
+    if "last" in x:
+        if x["out"] - x["last"] < 8:
+            bad.append(f"'{say}' leaves {x['out'] - x['last']} frames after its last word, needs 8")
+    elif stay < need:
         bad.append(f"'{say}' stays {stay} frames, needs {need}")
     if stay > 200 and x["out"] < film["frames"]:
         note.append(f"'{say}' stays {stay} frames")

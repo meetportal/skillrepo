@@ -4,7 +4,7 @@ import { FPS } from "../../../lib/brand";
 
 const VERT = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
 const FRAG = `precision highp float;
-uniform vec2 res;uniform float t,seed,lift,grain,frame,warm;uniform vec3 deep,mid,lit,glow;uniform vec3 sun;uniform vec4 calm;
+uniform vec2 res;uniform float t,seed,lift,grain,frame,warm;uniform vec3 deep,mid,lit,glow;uniform vec3 sun;uniform vec4 calm;uniform vec2 flr;
 vec2 h2(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return -1.+2.*fract(sin(p)*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*f*(f*(f*6.-15.)+10.);
 return mix(mix(dot(h2(i),f),dot(h2(i+vec2(1,0)),f-vec2(1,0)),u.x),mix(dot(h2(i+vec2(0,1)),f-vec2(0,1)),dot(h2(i+vec2(1,1)),f-vec2(1,1)),u.x),u.y);}
@@ -18,7 +18,7 @@ float v=1./(1.+exp(-6.4*(a*.95+b*.75+lift-.05)));
 vec2 c=(px-calm.xy)/calm.zw;float hold=exp(-dot(c,c));v=mix(v,min(v,.34),hold*.8);
 float d=length((px-sun.xy)/vec2(1.25,1.))/max(sun.z,1.);v*=1.-.92*warm*exp(-d*d*.3);
 vec3 col=mix(mix(deep,mid,smoothstep(0.,.62,v)),lit,smoothstep(.3,1.,v));
-col=mix(col,glow,warm*exp(-d*d*2.1)*.86);
+col=mix(col,glow,warm*exp(-d*d*2.1)*.86*(px.y>flr.x?flr.y:1.));
 col=pow(max(col,0.),vec3(1./2.2));
 float g=r(gl_FragCoord.xy+vec2(mod(frame,64.)*17.,mod(frame,61.)*29.))+r(gl_FragCoord.yx+vec2(mod(frame,59.)*13.,7.))-1.;
 gl_FragColor=vec4(col+g*grain/255.,1.);}`;
@@ -39,13 +39,15 @@ export type FieldProps = {
   sun?: [number, number, number];
   /** keep the field dark behind type: centre x, y and half size x, y */
   calm?: [number, number, number, number];
+  /** a real horizon: below y the glow keeps only this share */
+  floor?: [number, number];
   grain?: number;
   width?: number;
   height?: number;
 };
 
 /** The living ground. One hue into almost black, mixed in linear light, dithered and with fine grain. */
-export const Field: FC<FieldProps> = ({ f, palette, t, seed = 1, lift = 0, warm = 0, sun = [540, 1100, 500], calm = [540, 800, 1, 1], grain = 2.2, width = 1080, height = 1920 }) => {
+export const Field: FC<FieldProps> = ({ f, palette, t, seed = 1, lift = 0, warm = 0, sun = [540, 1100, 500], calm = [540, 800, 1, 1], floor = [9999, 1], grain = 2.2, width = 1080, height = 1920 }) => {
   const ref = useRef<HTMLCanvasElement>(null);
   const gl = useRef<{ c: WebGLRenderingContext; u: (n: string) => WebGLUniformLocation | null } | null>(null);
   useLayoutEffect(() => {
@@ -82,6 +84,7 @@ export const Field: FC<FieldProps> = ({ f, palette, t, seed = 1, lift = 0, warm 
     for (const k of ["deep", "mid", "lit", "glow"] as const) c.uniform3fv(u(k), rgb(palette[k]));
     c.uniform3f(u("sun"), ...sun);
     c.uniform4f(u("calm"), ...calm);
+    c.uniform2f(u("flr"), ...floor);
     c.drawArrays(c.TRIANGLES, 0, 3);
     c.finish();
     ref.current!.getContext("2d", { willReadFrequently: true, alpha: false })!.drawImage(c.canvas as HTMLCanvasElement, 0, 0);

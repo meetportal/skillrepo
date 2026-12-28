@@ -1,7 +1,7 @@
 import { FC, ReactNode } from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import {
-  Box, boxOf, Camera, clamp, Cursor, Field, FlowLine, glide, hand, land, layout, leave, lin, mix, mixBox, onLine, Pill, pointer, press, reach, Ripple, Select, smile, soft, Stage, startX, stopOf, Style, track, Type,
+  Box, boxOf, Camera, clamp, Cursor, Field, FlowLine, glide, hand, land, layout, leave, lin, mix, mixBox, onLine, Pill, pointer, press, reach, Select, smile, soft, Stage, startX, stopOf, Style, track, Type,
 } from "../kits/gradient-flow";
 import { CARD, CARD_FILL, DOT, END, HOPS, INK, PALETTE, REPLY, V, WHITE, WRITE } from "./timing";
 
@@ -127,8 +127,8 @@ const roadCam = (f: number) => {
   const [x, y] = track(f, [
     { at: 0, v: [540, 960] },
     { at: 235, v: [1570, 960], len: 22, ease: "hand" },
-    { at: 291, v: [2700, 960], len: 26 },
-    { at: 314, v: [AT.x, 960], len: 20, ease: "hand" },
+    { at: 293, v: [2700, 960], len: 17 },
+    { at: 317, v: [AT.x, 960], len: 15, ease: "hand" },
     { at: 444, v: [AT.x, 960 + DOWN], len: 21, ease: "hand" },
   ]);
   return [x!, y!, 1];
@@ -139,7 +139,7 @@ const Road: FC<{ f: number }> = ({ f }) => {
   const edge = 540 + EDGE - cam[0]!;
   const pen = f < 296 ? tArrive * (0.5 * hand(f, 234, 264) + 0.24 * hand(f, 256, 300)) : mix(tArrive * (0.5 + 0.24 * hand(296, 256, 300)), tArrive, soft(f, 296, 16));
   const lineTo = f < 317 ? pen : 1;
-  const turnT = hand(f, 317, 338), signT = hand(f, 334, 362);
+  const turnT = hand(f, 318, 336), signT = hand(f, 334, 362);
   const tail = glide(f, 338, 24);
   const roadPart = 0.86;
   const fat = mix(9, 54, hand(f, 356, 369));
@@ -176,26 +176,27 @@ const Road: FC<{ f: number }> = ({ f }) => {
   const taken = f >= 402;
   const rise = glide(f, 462, 30);
   const sunY = HORIZON + SUN * 1.05 * (1 - rise);
+  const lift = 125 * Math.pow(lin(f, 505, 513), 2), melt = lin(f, 506, 513);
   const wall = (onCard: boolean): ReactNode => {
     const c = onCard ? INK : WHITE;
     return (
       <>
         <Type f={f} text="Fine" ghostStop x={540} y={820} {...FINE} fill={c} />
         <Type f={f} text="But the words" x={1570} y={640} {...quiet} size={96} fill={c} in={{ at: [246, 250, 256] }} />
-        <Type f={f} text="only matter" x={1570} y={752} {...quiet} size={96} fill={c} in={{ at: [266, 275] }} />
-        <Type f={f} text="if they" x={1570} y={864} {...quiet} size={96} fill={c} in={{ at: [287, 291] }} />
+        <Type f={f} text="only matter" x={1570} y={752} {...quiet} size={96} fill={c} in={{ at: [265, 273] }} />
+        <Type f={f} text="if they" x={1570} y={864} {...quiet} size={96} fill={c} in={{ at: [279, 283] }} />
         <FlowLine d={ROAD} from={f < 317 ? 0 : 1} to={lineTo} color={c} w={9} />
         <FlowLine d={TURN} from={f < 317 ? 1 : mix(0, 1, tail)} to={f < 317 ? 0 : mix(tArrive * roadFrac, 1, turnT)} color={c} w={9} />
-        <Type
+        {!onCard && <Type
           f={f} text="arrive" ghostStop x={2700} y={BASE - 14} {...ARRIVE} fill={c}
           letter={(i) => {
-            const t = soft(f, 294 + (5 - i) * 1.6, 15);
+            const t = soft(f, 293 + (5 - i) * 1.2, 13);
             const dx = -(1 - t) * 1000;
             const l = layout("arrive.", ARRIVE), g = l.glyphs[i]!, x = startX(l, 2700) + (g.x0 + g.x1) / 2 + dx;
             const q = onLine(ROAD, reach(ROAD, x));
-            return { dx, dy: q.y - BASE, rot: q.a * (1 - t), o: f < 294 ? 0 : 1 };
+            return { dx, dy: q.y - BASE, rot: q.a * (1 - t), o: f < 293 ? 0 : 1 };
           }}
-        />
+        />}
       </>
     );
   };
@@ -212,10 +213,10 @@ const Road: FC<{ f: number }> = ({ f }) => {
         <Camera f={f} at={roadCam} blur={0.16}>
           {f < 330 && <g clipPath="url(#card)">{wall(true)}</g>}
           {f < 372 && <g clipPath="url(#open)">{wall(false)}</g>}
-          <Type f={f} text="Where it’s" x={AT.x} y={392} {...quiet} size={96} fill={WHITE} in={{ at: [326, 335] }} out={{ at: 366, kind: "up", len: 6 }} />
+          <Type f={f} text="Where it’s" x={AT.x} y={392} {...quiet} size={96} fill={WHITE} in={{ at: [327, 335] }} out={{ at: 366, kind: "up", len: 6 }} />
           <Type f={f} text="sent from." x={AT.x} y={500} {...quiet} size={96} fill={WHITE} in={{ at: [344, 353] }} out={{ at: 366, kind: "up", len: 6 }} />
           {f >= 334 && <g transform={`translate(${ax} ${ay}) scale(${as}) translate(${-AT.x} ${-AT.y})`}><FlowLine d={SIGN} to={signT} color={WHITE} w={fat} /></g>}
-          <Type f={f} text="Not your" x={AT.x} y={600} {...quiet} size={96} fill={WHITE} in={{ at: [374, 380] }} out={{ at: 406, kind: "up" }} />
+          <Type f={f} text="Not your" align="l" x={row.pill - mainW / 2 + 58} y={672} {...quiet} size={96} fill={WHITE} in={{ at: [374, 380] }} out={{ at: 406, kind: "up" }} />
           {f >= 400 && f < 436 && <Pill f={f} text="" kind="slot" x={mix(row.pill, row2.pill, swap)} y={ROW_Y} w={mix(mainW, calmW, swap)} h={196} type={MAIN} o={lin(f, 402, 406) * (1 - lin(f, 420, 426))} />}
           {f >= 380 && f < 418 && (
             <Pill f={f} text="main domain" x={row.pill + (taken ? pull.x : 0)} y={ROW_Y + (taken ? pull.y : 0)} rot={taken ? clamp(pull.x / 40, 0, 11) : 0} w={mainW} h={196} type={MAIN} ink={INK} s={(0.82 + 0.18 * land(f, 382, 12)) * press(f, 401, 0.05)} o={lin(f, 381, 385)} />
@@ -224,14 +225,17 @@ const Road: FC<{ f: number }> = ({ f }) => {
           {f >= 384 && f < 420 && <Cursor f={f} {...grab} clicks={[401]} ink={INK} />}
 
           <Type f={f} text="Warmed up" x={AT.x} y={DOWN + 580} size={180} track={-0.042} wght={mix(400, 700, hand(f, 466, 498))} fill={WHITE} in={{ at: [457, 469] }} />
-          {f >= 458 && <g clipPath="url(#sky)"><circle cx={AT.x} cy={sunY} r={SUN} fill="url(#sun)" /></g>}
+          {f >= 458 && <g clipPath="url(#sky)"><circle cx={AT.x} cy={sunY - lift} r={SUN} fill="url(#sun)" /></g>}
+          <g opacity={1 - melt}>
           {f >= 460 && <FlowLine d={`M${AT.x} ${HORIZON} L${AT.x + 700} ${HORIZON}`} to={glide(f, 461, 16)} color={WHITE} w={7} />}
           {f >= 460 && <FlowLine d={`M${AT.x} ${HORIZON} L${AT.x - 700} ${HORIZON}`} to={glide(f, 461, 16)} color={WHITE} w={7} />}
           <Type f={f} text="before it says" x={AT.x} y={HORIZON + 136} {...quiet} size={88} fill={WHITE} in={{ at: [474, 483, 488] }} />
           <Type f={f} text="anything." x={AT.x} y={HORIZON + 238} {...quiet} size={88} fill={WHITE} in={{ at: 498 }} />
+          </g>
+          {melt > 0 && <circle cx={AT.x} cy={sunY - lift} r={SUN} fill="#FFB457" opacity={melt} />}
           {f < 462 && <Dot {...dot} />}
         </Camera>
-        {f >= 512 && <circle cx={540} cy={HORIZON - DOWN - 30} r={mix(SUN, 1500, Math.pow(lin(f, 512, WRITE), 1.7))} fill={mixHex("#FFB457", CARD_FILL, lin(f, 512, WRITE))} />}
+        {f >= 513 && <circle cx={540} cy={HORIZON - DOWN - 125} r={mix(SUN, 1500, Math.pow(lin(f, 512, WRITE), 1.7))} fill={mixHex("#FFB457", CARD_FILL, lin(f, 513, WRITE))} />}
       </Stage>
     </>
   );
@@ -246,12 +250,12 @@ const YOU: Style = { size: 262, wght: 650, wdth: 75, track: -0.045 };
 const LIKE: Style = { size: 236, wght: 650, track: -0.04 };
 const likeX = 540, likeY = 1190;
 const likeStop = stopOf("lıke", LIKE, likeX, likeY);
-const likeL = layout("lıke.", LIKE);
+const likeL = layout("lıke", LIKE);
 const likeI = (() => {
   const g = likeL.glyphs[1]!, j = layout("i", LIKE).glyphs[0]!;
   return { x: startX(likeL, likeX) + (g.x0 + g.x1) / 2, y: likeY + j.y0 + likeStop.r, r: likeStop.r };
 })();
-const ADDRESS: Style = { size: 116, wght: 650, track: -0.03, pairs: { "a.": 0.022, ".c": 0.022 } };
+const ADDRESS: Style = { size: 116, wght: 650, track: -0.03, pairs: { "a.": 0.05, ".c": 0.05 } };
 const ADDR = "maılınfra.co";
 const addrL = layout(ADDR, ADDRESS);
 const PILL_Y = 905;
@@ -263,7 +267,7 @@ const Reply: FC<{ f: number }> = ({ f }) => {
   const grow = glide(f, END, 20);
   const w = mix(mix(1080, BUBBLE.w, fold), addrW, grow), h = mix(mix(1920, BUBBLE.h, fold), 212, grow);
   const cy = mix(mix(960, BUBBLE.y, fold), PILL_Y, grow);
-  const click = 704;
+  const click = 702;
   const s = press(f, click, 0.05);
   const typing = (i: number) => {
     const n = f - 595 - i * 4;
@@ -273,15 +277,14 @@ const Reply: FC<{ f: number }> = ({ f }) => {
   const cap = (addrL.xh * 0.45 + addrL.cap * 0.55) / 2;
   const seat = (i: number): P => {
     const g = addrL.glyphs[[2, 4, 9][i]!]!, x = startX(addrL, 540) + (g.x0 + g.x1) / 2;
-    const p = addrL.glyphs[9]!, r = ((p.x1 - p.x0) / 2) * 1.12;
-    return i === 2 ? { x, y: PILL_Y + cap - r / 1.12, r } : { x, y: PILL_Y + cap + layout("i", ADDRESS).glyphs[0]!.y0 + r, r };
+    const p = addrL.glyphs[9]!, r0 = (p.x1 - p.x0) / 2, r = r0 * (i === 2 ? 1.42 : 1.12);
+    return i === 2 ? { x, y: PILL_Y + cap - r + 1, r } : { x, y: PILL_Y + cap + layout("i", ADDRESS).glyphs[0]!.y0 + r, r };
   };
   const fly = (i: number): P => {
     const t = glide(f, END + (2 - i) * 2, 20), q = { x: 540 + (i - 1) * 104, y: BUBBLE.y, r: 30 }, e = seat(i);
     return { x: mix(q.x, e.x, t), y: mix(q.y, e.y, t), r: mix(q.r, e.r, t) };
   };
-  const hop = lin(f, 566, 576);
-  let dot: P = { x: mix(likeStop.x, likeI.x, hop), y: mix(likeStop.y, likeI.y, hop) - 4 * 135 * hop * (1 - hop), r: likeStop.r };
+  let dot: P = { ...likeI, y: likeI.y + (1 - soft(f, 559, 12)) * 0.2 * LIKE.size };
   if (f >= REPLY - 4) { const t = glide(f, REPLY - 4, 16), q = spot(2); dot = { x: mix(likeI.x, q.x, t), y: mix(likeI.y, q.y, t), r: mix(likeI.r, q.r, t) }; }
   if (f >= END) dot = fly(2);
   const breath = f > 735 ? 1 + 0.16 * Math.max(0, Math.sin(((f - 735) / 44) * Math.PI)) ** 6 : 1;
@@ -289,8 +292,8 @@ const Reply: FC<{ f: number }> = ({ f }) => {
   const grin = smile(44, 830);
   const cur = pointer(f, [
     { at: 672, x: 1010, y: 1560 },
-    { at: 698, x: 884, y: PILL_Y + 62, len: 25, arc: 70 },
-    { at: 752, x: 1190, y: 1500, len: 30, arc: -60 },
+    { at: 698, x: 806, y: PILL_Y + 74, len: 25, arc: 70 },
+    { at: 724, x: 1190, y: 1500, len: 18, arc: -60 },
   ]);
   const NAME: Style = { size: 214, wght: 700, track: -0.045 };
   return (
@@ -299,10 +302,10 @@ const Reply: FC<{ f: number }> = ({ f }) => {
       <Type f={f} text="Then write" x={540} y={470} {...quiet} size={96} fill={INK} in={{ at: [526, 532] }} out={textOut} />
       <Type f={f} text="whatever" bend={grin} x={540} y={676} {...WHAT} fill={INK} in={{ at: 538, rise: 0.2 }} out={textOut} />
       <Type f={f} text="you" x={540} y={935} {...YOU} fill={INK} in={{ at: 551, rise: 0.2 }} out={textOut} />
-      <Type f={f} text="lıke" ghostStop x={likeX} y={likeY} {...LIKE} fill={INK} in={{ at: 559, rise: 0.2 }} out={textOut} />
+      <Type f={f} text="lıke" x={likeX} y={likeY} {...LIKE} fill={INK} in={{ at: 559, rise: 0.2 }} out={textOut} />
       <Type f={f} text="Someone’s typing" x={540} y={1070} {...quiet} size={96} fill={WHITE} in={{ at: [586, 602] }} out={{ at: 625, len: 6 }} />
       
-      <Type f={f} text="Mailinfra" x={540} y={560} {...NAME} fill={WHITE} in={{ at: END + 2, kind: "letter", step: 1.6, rise: 0.22 }} />
+      <Type f={f} text="Mailinfra" x={540} y={560} {...NAME} fill={WHITE} in={{ at: 663, rise: 0.12 }} />
       <Type f={f} text="Start free at" x={540} y={736} {...quiet} size={84} fill={WHITE} in={{ at: [635, 648, 659] }} />
       <g transform={`translate(540 ${PILL_Y}) scale(${s}) translate(-540 ${-PILL_Y})`}>
         <Type f={f} text={ADDR} x={540} y={PILL_Y + cap} {...ADDRESS} fill={INK} hide={[9]} in={{ at: 642, kind: "letter", step: 1.6, rise: 0.2 }} />
@@ -310,11 +313,10 @@ const Reply: FC<{ f: number }> = ({ f }) => {
           const at = 588 + (1 - i) * 4, p = f < END ? spot(i) : fly(i);
           return f >= at && <circle key={i} cx={p.x} cy={p.y} r={p.r * land(f, at, 9)} fill={INK} />;
         })}
-        {f >= 559 && <Dot {...dot} r={dot.r * breath} />}
+        {f >= 559 && <g opacity={lin(f, 558, 563)}><Dot {...dot} r={dot.r * breath} /></g>}
       </g>
-      <Type f={f} text="Only pay when it works." x={540} y={1130} {...quiet} size={84} fill={WHITE} in={{ at: [718, 730, 738, 744, 749] }} />
-      <Ripple f={f} at={click} x={cur.x} y={cur.y} color={INK} r={120} />
-      {f >= 673 && f < 752 && <Cursor f={f} {...cur} clicks={[click]} ink={INK} />}
+      <Type f={f} text="Only pay when it works." x={540} y={1172} {...quiet} size={70} fill={WHITE} in={{ at: [718, 730, 738, 744, 749] }} />
+      {f >= 673 && f < 726 && <Cursor f={f} {...cur} clicks={[click]} ink={INK} />}
     </Stage>
   );
 };
@@ -324,11 +326,11 @@ export const GradientFlow: FC = () => {
   const sun = clamp(lin(f, 462, 500));
   const late = f >= REPLY - 4;
   const flow = 0.6 + f * 0.0135 + 0.35 * glide(f, 92, 40) + 0.4 * hand(f, 291, 345) + 0.45 * hand(f, 447, 500);
-  const light = track(f, [{ at: 0, v: [0.02] }, { at: 84, v: [0.12], len: 20 }, { at: 176, v: [0] }, { at: 360, v: [-0.1], len: 40 }, { at: 450, v: [-0.13], len: 40 }]);
+  const light = track(f, [{ at: 0, v: [0.02] }, { at: 84, v: [0.05], len: 20 }, { at: 176, v: [0] }, { at: 360, v: [-0.1], len: 40 }, { at: 450, v: [-0.13], len: 40 }, { at: 640, v: [-0.3], len: 70, ease: "hand" }]);
   return (
     <AbsoluteFill style={{ background: PALETTE.deep, overflow: "hidden" }}>
-      <Field f={f} palette={PALETTE} t={flow} seed={2.3} lift={light[0]!} warm={late ? 0.8 : hand(f, 460, 502) * 0.9}
-        sun={late ? [540, 2010, 640] : [540, HORIZON - 960 + 960 - DOWN + 20, 560 * (0.4 + 0.6 * sun)]} calm={[540, 800, 560, 420]} />
+      <Field f={f} palette={PALETTE} t={flow} seed={2.3} lift={light[0]!} warm={late ? 0.8 * (1 - hand(f, 628, 700)) : hand(f, 460, 502) * 0.9}
+        sun={late ? [540, 2010, 640] : [540, HORIZON - 960 + 960 - DOWN + 20, 560 * (0.4 + 0.6 * sun)]} floor={late ? undefined : [HORIZON - DOWN, 0.38]} calm={[540, 800, 560, 420]} />
       {f < CARD ? <Edit f={f} /> : f < WRITE ? <Road f={f} /> : <Reply f={f} />}
     </AbsoluteFill>
   );
