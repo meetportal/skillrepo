@@ -2,7 +2,7 @@
 # All steps of a drive film. Python: set DRIVE_PY, or a venv at ~/venv.
 set -e
 cd "$(dirname "$0")/.."
-PY=${DRIVE_PY:-$([ -x "$HOME/venv/bin/python" ] && echo "$HOME/venv/bin/python" || { [ -x /home/user/venv/bin/python ] && echo /home/user/venv/bin/python || echo python3; })}
+PY=${DRIVE_PY:-python3}; [ -n "$DRIVE_PY" ] || [ ! -x "$HOME/venv/bin/python" ] || PY=$HOME/venv/bin/python
 what=$1; id=$2; shift 2 2>/dev/null || shift $#
 case $what in
   setup) # system parts, python parts, scans, vehicle models
