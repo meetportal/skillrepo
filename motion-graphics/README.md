@@ -107,7 +107,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `tools/hand_note.py`, `tools/voice_cut.py`, `tools/voice_fit.py` | a handwritten sticky note where no two letters are alike; a shorter cut of an existing voice-over; a new voice fitted to a finished picture |
 | `tools/mix.py` | voice chain (high-pass, denoise, EQ, de-ess, compression), sidechain ducked music, word keyed SFX |
 | `tools/space_vo.py` | sentence-end pauses in the voice-over, cut only between words, word timings shifted |
-| `tools/qa.py` | frame by frame QA against the shot list: size and frame rate, coverage, pops, holds, quiet seconds, empty frames, edge clipping, 30 fps strips |
+| `tools/qa.py` | frame by frame QA against the shot list: size and frame rate, coverage, pops, judder, holds, quiet seconds, empty frames, edge clipping, 30 fps strips |
 | `tools/build.sh` | render, QA, mix, export in one command; renders every frame at 2x and shrinks it back so slow moves glide (`SS=4` for very slow drifts, `SS=1` for a fast draft) |
 | `tools/new_reel.py` | start a new reel by copying any style's reference reel or starter under a new id and composition |
 | `tools/desk.sh` | shoots the pages of any paper style on a real-looking desk: `setup`, `print`, `check`, `render`, `finish` (engine in `desk_scene.py`, `desk_stage.py`, `desk_reel.py`; `desk_assets.py`, `desk_fire.py`, `phone_look.py`, `desk_finish.sh` for scans, flames, camera and export) |
