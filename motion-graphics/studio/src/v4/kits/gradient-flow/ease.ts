@@ -22,7 +22,7 @@ export const land = (f: number, at: number, len = 12) => {
   const t = clamp((f - at) / len);
   return t >= 1 ? 1 : 1 - Math.pow(1 - t, 3) + 0.115 * Math.sin(Math.PI * t) * t;
 };
-/** Press: three frames down, three up. Returns the scale. */
+/** Press: three frames down, four up. Returns the scale. */
 export const press = (f: number, at: number, depth = 0.1) => 1 - depth * (f <= at ? lin(f, at - 3, at) : 1 - lin(f, at, at + 4));
 
 export type Key = { at: number; v: number[]; len?: number; ease?: "glide" | "soft" | "hand" };

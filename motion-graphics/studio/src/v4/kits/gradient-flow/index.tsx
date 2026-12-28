@@ -46,9 +46,9 @@ export const pointer = (f: number, steps: Step[]) => {
   }
   return p;
 };
-/** The hand of the film: arrow with its tip on x, y. Clicks press it down for three frames. */
-export const Cursor: FC<{ f: number; x: number; y: number; clicks?: number[]; ink: string; fill?: string; size?: number; o?: number }> = ({ f, x, y, clicks = [], ink, fill = "#FFFFFF", size = 92, o = 1 }) => {
-  const s = (size / 100) * clicks.reduce((m, c) => m * press(f, c, 0.14), 1);
+/** The hand of the film: arrow with its tip on x, y. Clicks press it down for three frames; hold [from, to] keeps it down during a drag. */
+export const Cursor: FC<{ f: number; x: number; y: number; clicks?: number[]; hold?: [number, number]; ink: string; fill?: string; size?: number; o?: number }> = ({ f, x, y, clicks = [], hold, ink, fill = "#FFFFFF", size = 92, o = 1 }) => {
+  const s = (size / 100) * (hold ? 1 - 0.1 * lin(f, hold[0] - 3, hold[0]) * (1 - lin(f, hold[1], hold[1] + 4)) : 1) * clicks.reduce((m, c) => m * press(f, c, 0.14), 1);
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
       <path d="M4 7 L4 88 L25 69 L39 101 L55 94 L41 63 L69 62 Z" fill="#000" opacity={0.2} transform="translate(3 6)" />
@@ -114,8 +114,13 @@ export const FlowLine: FC<{ d: string; from?: number; to: number; color: string;
   const len = useMemo(() => getLength(d), [d]);
   const a = clamp(from), b = clamp(to);
   if (b - a <= 0.0005) return null;
-  const dash = b >= 0.9999 && a <= 0 ? undefined : a <= 0 ? evolvePath(b, d) : { strokeDasharray: `0 ${a * len} ${(b - a) * len} ${len}`, strokeDashoffset: 0 };
+  const dash = b >= 0.9999 && a <= 0 ? undefined : a <= 0 ? evolvePath(b, d) : { strokeDasharray: `${(b - a) * len} ${len * 2}`, strokeDashoffset: -a * len };
   return <path d={d} fill="none" stroke={color} strokeWidth={w} strokeLinecap={cap} strokeLinejoin="round" {...dash} />;
+};
+/** An at sign in one stroke, radius r, ready for `FlowLine`: outer ring from the lower right, round into the bowl. It ends at x + 0.427 r, y. */
+export const atSign = (x: number, y: number, r: number) => {
+  const p = (dx: number, dy: number) => `${x + dx * r} ${y + dy * r}`;
+  return `M${p(0.5736, 0.8192)} A${r} ${r} 0 1 1 ${p(1, 0)} C${p(1, 0.633)} ${p(0.427, 0.583)} ${p(0.427, 0)} A${0.427 * r} ${0.427 * r} 0 1 0 ${p(-0.427, 0)} A${0.427 * r} ${0.427 * r} 0 1 0 ${p(0.427, 0)}`;
 };
 /** Point and direction on the line, for whatever travels on it. */
 export const onLine = (d: string, t: number) => {

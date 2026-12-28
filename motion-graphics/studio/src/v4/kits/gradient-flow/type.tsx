@@ -44,6 +44,7 @@ export const layout = (text: string, s: Style): Line => {
     const gap = (s.track ?? -0.02) * s.size + (s.pairs?.[ch + next] ?? 0) * s.size;
     const g = face.glyphs[ch];
     if (!g) {
+      if (ch !== " ") throw new Error(`no outline for "${ch}" in "${text}"; add it to CHARS in tools/type_outlines.py`);
       x += at(face.space) * u + gap;
       return;
     }
@@ -60,6 +61,7 @@ export const layout = (text: string, s: Style): Line => {
     glyphs.push({ ch, i, x, adv, d, x0: x + x0, x1: x + x1, y0, y1 });
     x += adv + (face.kern[ch + next] ? at(face.kern[ch + next]!) * u : 0) + gap;
   });
+  if (!glyphs.length) throw new Error("layout: the text is empty");
   const line: Line = {
     glyphs, size: s.size, width: x, cap: face.cap * u, xh: face.xh * u,
     x0: Math.min(...glyphs.map((g) => g.x0)), x1: Math.max(...glyphs.map((g) => g.x1)),

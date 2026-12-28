@@ -2,7 +2,7 @@
 
 .venv/bin/python tools/type_outlines.py studio/public/fonts/flow-InstrumentSans.woff2 --wght 400 700 --wdth 75 100 --out studio/src/v4/kits/gradient-flow/instrument.json
 
-Writes, for every printable ASCII sign plus dotless i and j, the outline at each corner of the chosen axes (all corners share the same points,
+Writes, for ASCII, western European letters, quotes, dashes and dotless i and j, the outline at each corner of the chosen axes (all corners share the same points,
 so the kit blends between them), the advance widths and the kerning pairs. Italics are a second call with the italic file."""
 import argparse
 import itertools
@@ -21,7 +21,7 @@ p.add_argument("--wdth", type=float, nargs=2)
 p.add_argument("--out", type=pathlib.Path, required=True)
 a = p.parse_args()
 
-CHARS = [chr(c) for c in range(33, 127)] + ["ı", "ȷ", "’", "“", "”", "–", "…"]
+CHARS = [chr(c) for c in range(33, 127)] + ["ı", "ȷ", "‘", "’", "“", "”", "–", "—", "…", "•", "€"] + [chr(c) for c in range(0xA1, 0x100) if c != 0xAD]
 corners = list(itertools.product(a.wdth or [None], a.wght))
 sources = []
 for wdth, wght in corners:

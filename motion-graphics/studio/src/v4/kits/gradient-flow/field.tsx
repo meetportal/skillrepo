@@ -68,13 +68,13 @@ export const Field: FC<FieldProps> = ({ f, palette, t, seed = 1, lift = 0, warm 
         if (!c.getShaderParameter(s, c.COMPILE_STATUS)) throw new Error(c.getShaderInfoLog(s) ?? "shader");
         c.attachShader(prog, s);
       }
+      c.bindAttribLocation(prog, 0, "p");
       c.linkProgram(prog);
       c.useProgram(prog);
       c.bindBuffer(c.ARRAY_BUFFER, c.createBuffer());
       c.bufferData(c.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), c.STATIC_DRAW);
       c.enableVertexAttribArray(0);
-      c.bindAttribLocation(prog, 0, "p");
-      c.vertexAttribPointer(c.getAttribLocation(prog, "p"), 2, c.FLOAT, false, 0, 0);
+      c.vertexAttribPointer(0, 2, c.FLOAT, false, 0, 0);
       gl.current = { c, u: (n) => c.getUniformLocation(prog, n) };
     }
     const { c, u } = gl.current;

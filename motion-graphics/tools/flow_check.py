@@ -1,6 +1,6 @@
 """Check a motion-gradient-flow film: reading time, text size, safe area, digits, rests, and with a render also brightness changes and stillness at the end.
 
-.venv/bin/python tools/flow_check.py reels/<id>/film.json [out/v4/<id>.mp4]
+.venv/bin/python tools/flow_check.py reels/<id>/film.json [out/v4/<id>.mp4] [--scene]     --scene: one scene under 10 s
 
 Reading time: a text needs 10 frames plus 6 per word. A line that appears word by word with the voice may be shorter: give "last", the frame its
 last word appears, and it needs 8 frames after that. "set": true marks a set piece that may run off the frame."""
@@ -11,6 +11,8 @@ import sys
 
 import numpy as np
 
+short = "--scene" in sys.argv
+sys.argv = [q for q in sys.argv if q != "--scene"]
 film = json.loads(pathlib.Path(sys.argv[1]).read_text())
 bad, note = [], []
 for x in film["texts"]:
@@ -30,16 +32,16 @@ for x in film["texts"]:
         bad.append(f"'{say}' stays {stay} frames, needs {need}")
     if stay > 200 and x["out"] < film["frames"]:
         note.append(f"'{say}' stays {stay} frames")
-if film["frames"] - film["rest_from"] < 75:
-    bad.append(f"last information arrives {film['frames'] - film['rest_from']} frames before the end, needs 75")
-if not 540 <= film["frames"] <= 840:
+if film["frames"] - film["rest_from"] < (film["frames"] // 3 if short else 75):
+    bad.append(f"last information arrives {film['frames'] - film['rest_from']} frames before the end, needs {film['frames'] // 3 if short else 75}")
+if not short and not 540 <= film["frames"] <= 840:
     bad.append(f"length {film['frames']} frames, wanted 540 to 840")
 g = film["grounds"]
 for (a, f0), (b, f1) in zip(g, g[1:]):
     if f1 - f0 < 45:
         bad.append(f"ground changes at {f0} and {f1}, closer than 45 frames")
 gaps = np.diff([x["in"] for x in film["texts"]])
-if gaps.std() < 6:
+if len(gaps) >= 3 and gaps.std() < 6:
     note.append("texts arrive at an even beat: vary it")
 if len(sys.argv) > 2:
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", sys.argv[2], "-vf", "scale=54:96:flags=area,format=gray", "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
