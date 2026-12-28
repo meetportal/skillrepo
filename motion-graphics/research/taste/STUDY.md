@@ -84,7 +84,7 @@ Both have one or two bursts and at least one long breath. Neither runs at an eve
 | Film | Grounds | Type | Accent |
 |---|---|---|---|
 | A | `#F2EBE4`, sometimes `#FFFFFF`, one card `#141724` | `#141723` | folder blue `#4481CF`; envelope line `#0606E5` |
-| B, own world | field from `#CC0000`-like red through `#880002` and `#530000` to `#0B0000`; white `#FFFFFF` | white; on white `#8D0003`; one card `#505050` | the same red as a filled selection `#770001` |
+| B, own world | field from `#CC0000` (its brightest 1 percent) through `#880002` and `#530000` to `#0B0000`; white `#FFFFFF` | white; on white `#8D0003`; one card `#505050` | the same red as a filled selection `#770001` |
 | B, client logos | `#0A2238`, `#125C68`, `#ECEBEC`, `#000000` | logo colours | this passage breaks the film's palette and is its weakest part |
 
 These palettes are taken; do not use them. **Advice, four starting points (ground, second ground, ink, accent):**
@@ -106,7 +106,7 @@ A: last picture 84 frames; name fixed after 16, address selected after 24, then 
 
 ### 2.8 Do not copy these two faults
 
-- **Flash.** A goes light to dark to light inside 6 frames (204 to 210). B changes brightness strongly 13 times. Our limit is two strong changes in any second.
+- **Flash.** A goes light to dark to light inside 6 frames (204 to 210). B jumps strongly in brightness about ten times in 50 s. Our limit is two strong changes in any second.
 - **Unread text.** Several of A's cards last 2 to 7 frames. That works for a sign such as an asterisk, not for a word needed to follow the thought.
 
 ## 3. Devices
@@ -158,7 +158,7 @@ Frames: `in / rest / out`. **WO** = motion-word-objects, **GF** = motion-gradien
 | 27 | Something looks at each item as it appears (B, eye) | attention | look 4 to 6 before the item | GF | a small lamp turns its cone to each round badge: domain, inbox, record |
 | 28 | Round badges appear one after another (B) | parts of a whole | 9 to 12 each, 33 apart / 40 | GF | three badges merge like drops into one pill: "ready" |
 | 29 | Cards circle a word (B) | many around one | whole turn over 60+, no stop | GF | small envelopes circle "one inbox", then line up and wait their turn |
-| 30 | A thermometer or bar fills inside a letter (new) | warm-up | 30 to 45 / 15 | both | the l in "cold" fills from the bottom; when full, the word says "called" |
+| 30 | A thermometer or bar fills inside a letter (new) | warm-up | 30 to 45 / 15 | both | the l in "cold" fills from the bottom; when it is full the letters turn, one by one, into "warm" |
 | 31 | A paper plane folds from the card itself (new) | sending | 24 fold, 12 fly / 0 | WO | the white card with "Hi" folds and leaves through the counter of the o |
 | 32 | A domino row of letters (new) | cause and effect | 2 per letter / 18 | WO | "one bad send" falls letter by letter and knocks over "reputation" |
 
