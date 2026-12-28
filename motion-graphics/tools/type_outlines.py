@@ -74,6 +74,17 @@ for c in chars:
     outs = [flat(f, cmap[ord(c)]) for f, _ in sources]
     assert len({o for o, _ in outs}) == 1, f"outlines of {c} do not match"
     glyphs[c] = {"o": outs[0][0], "p": [q for _, q in outs], "a": [width(h, c) for _, h in sources]}
+for bare, dotted in (("ı", "i"), ("ȷ", "j")):
+    if bare in glyphs:
+        continue
+    g = glyphs[dotted]
+    parts, n = [], 0
+    for contour in g["o"].split("Z")[:-1]:
+        size = 2 * sum({"M": 1, "L": 1, "Q": 2, "C": 3}[o] for o in contour)
+        parts.append((min(g["p"][0][n + 1:n + size:2]), contour + "Z", n, n + size))
+        n += size
+    body = [q for q in parts if q[0] < max(v[0] for v in parts)]
+    glyphs[bare] = {"o": "".join(q[1] for q in body), "p": [[v for q in body for v in m[q[2]:q[3]]] for m in g["p"]], "a": g["a"]}
 for x, y in itertools.product(chars, chars):
     k = [width(h, x + y) - glyphs[x]["a"][i] - glyphs[y]["a"][i] for i, (_, h) in enumerate(sources)]
     if any(k):
