@@ -4,7 +4,7 @@ For the four film machines. `CLIENT-TASTE.md` is the brief, `STUDY.md` studies t
 
 How it was done: every film was laid out completely at 6 to 10 pictures a second and looked at, the best moments frame by frame. Positions, sizes, colours and sound were measured by script. **(m)** measured, **(e)** by eye, no mark = our advice. **All frame counts are converted to 30 fps** unless a line says otherwise. Nobody heard the sound.
 
-Learn the principle, not the shot. The third line of every device is an idea of our own for Mailinfra; the thing seen in the film belongs to that film.
+Learn the principle, not the shot. The *Ours* line of every device is an idea of our own for Mailinfra; the thing seen in the film belongs to that film.
 
 **If you only read one screen**
 1. Give one object several jobs, and let it *cause* the next picture. That is what separates the best films from the rest.
