@@ -1,0 +1,92 @@
+[
+ {
+  "id": "open",
+  "from": 0,
+  "to": 32,
+  "what": "Delivery failed, Delivery failed, Delivery failed, Delivery failed, Delivery failed"
+ },
+ {
+  "id": "nine",
+  "from": 33,
+  "to": 145,
+  "what": "Standup, The big campaign"
+ },
+ {
+  "id": "ten",
+  "from": 146,
+  "to": 216,
+  "what": "The big campaign, Mum, Priya Nair"
+ },
+ {
+  "id": "noon",
+  "from": 217,
+  "to": 291,
+  "what": "Priya Nair, Delivery failed"
+ },
+ {
+  "id": "five",
+  "from": 292,
+  "to": 422,
+  "what": "Delivery failed, Delivery failed, Delivery failed, Marked as spam"
+ },
+ {
+  "id": "nora",
+  "from": 423,
+  "to": 520,
+  "what": "Marked as spam, Nora Lind (client), Nora Lind (client)"
+ },
+ {
+  "id": "flag",
+  "from": 521,
+  "to": 610,
+  "what": "Nora Lind (client), willowrig.co was flagged"
+ },
+ {
+  "id": "rewind",
+  "from": 611,
+  "to": 684,
+  "what": "Standup, The big campaign, Priya Nair, Delivery failed, Delivery failed, Marked as spam, Nora Lind (client)"
+ },
+ {
+  "id": "fix",
+  "from": 685,
+  "to": 855,
+  "what": "Mailinfra, Mailinfra, Mailinfra"
+ },
+ {
+  "id": "yes1",
+  "from": 856,
+  "to": 894,
+  "what": "The big campaign, Mum, Daniel Okafor"
+ },
+ {
+  "id": "yes2",
+  "from": 895,
+  "to": 915,
+  "what": "Daniel Okafor, Arjun Mehta"
+ },
+ {
+  "id": "yes3",
+  "from": 916,
+  "to": 960,
+  "what": "Daniel Okafor, Arjun Mehta, Maya Chen"
+ },
+ {
+  "id": "paid",
+  "from": 961,
+  "to": 1031,
+  "what": "Maya Chen, Nora Lind (client), Payment received"
+ },
+ {
+  "id": "set",
+  "from": 1032,
+  "to": 1087,
+  "what": "sticky note on the sleeping phone"
+ },
+ {
+  "id": "note",
+  "from": 1088,
+  "to": 1289,
+  "what": "sticky note on the sleeping phone"
+ }
+]
