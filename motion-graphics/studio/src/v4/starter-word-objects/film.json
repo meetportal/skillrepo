@@ -1,0 +1,9 @@
+{
+  "reel": "starter-word-objects",
+  "colors": {"pale": "#EDE7F0", "deep": "#1D1430", "ink": "#1D1430", "accent": "#E0245E"},
+  "cards": [
+    {"id": "knock", "beats": 3, "ground": "pale", "say": "Anyone in?", "on": {"in": 0, "look": 15}},
+    {"id": "wait", "beats": 2, "ground": "pale", "say": "wait", "on": {"type": 2}, "tiny": true},
+    {"id": "open", "beats": 5, "ground": "deep", "say": "Come in.", "on": {"word": 0, "open": 22}}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "reel": "230-english-word-objects",
+  "colors": {"pale": "#E6EBDF", "deep": "#12211A", "ink": "#16211B", "accent": "#FF5A1F"},
+  "cards": [
+    {"id": "hi", "beats": 2, "ground": "pale", "say": "Hi", "on": {"press": 7}},
+    {"id": "hiAgain", "beats": 1, "ground": "pale", "say": "hi?", "on": {"press": 4}},
+    {"id": "hello", "beats": 2, "ground": "pale", "say": "hello?", "on": {"type": 2}, "tiny": true},
+    {"id": "wrote", "beats": 5, "ground": "pale", "say": "You rererewrote it.", "on": {"wrote": 6, "it": 16, "re1": 30, "re2": 38, "re3": 45}},
+    {"id": "sent", "beats": 3, "ground": "pale", "say": "You sent it.", "on": {"drop": 12, "in": 26, "shut": 30}},
+    {"id": "seen", "beats": 5, "ground": "pale", "say": "Sent isn’t seen.", "on": {"isnt": 13, "stop": 30, "light": 38, "dark": 66}},
+    {"id": "spam", "beats": 5, "ground": "deep", "say": "It was in spam.", "on": {"peel": 15, "open": 45}},
+    {"id": "words", "beats": 3, "ground": "deep", "say": "It was never the words.", "on": {"calm": 15}},
+    {"id": "setup", "beats": 4, "ground": "pale", "say": "It was the setup.", "on": {"tilt": 18, "level": 30}},
+    {"id": "address", "beats": 4, "ground": "pale", "say": "Your own address.", "on": {"flagA": 15, "flagB": 30}},
+    {"id": "proof", "beats": 3, "ground": "pale", "say": "Proof it’s you.", "on": {"print": 15}},
+    {"id": "cold", "beats": 4, "ground": "pale", "say": "Never start cold.", "on": {"strike": 15, "lean": 23}},
+    {"id": "door", "beats": 7, "ground": "deep", "say": "Now say Hi. oh, hi.", "on": {"hi": 15, "press": 30, "open": 45, "reply": 60, "through": 90}, "bleed": true},
+    {"id": "end", "beats": 8, "ground": "pale", "say": "Mailinfra. Start free. Pay only when it works. mailinfra.co", "on": {"name": 0, "free": 15, "pay": 23, "url": 30, "press": 75}}
+  ]
+}
