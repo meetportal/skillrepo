@@ -1,0 +1,161 @@
+[
+ {
+  "t": 0.067,
+  "name": "16-phone-buzz-1",
+  "db": -6
+ },
+ {
+  "t": 0.4,
+  "name": "16-phone-buzz-2",
+  "db": -6
+ },
+ {
+  "t": 0.733,
+  "name": "16-phone-buzz-1",
+  "db": -6
+ },
+ {
+  "t": 1.5,
+  "name": "16-phone-buzz-soft",
+  "db": -18
+ },
+ {
+  "t": 2.933,
+  "name": "16-phone-buzz-soft",
+  "db": -18
+ },
+ {
+  "t": 5.2,
+  "name": "16-phone-buzz-soft",
+  "db": -18
+ },
+ {
+  "t": 8.3,
+  "name": "16-phone-buzz-1",
+  "db": -10
+ },
+ {
+  "t": 9.933,
+  "name": "16-phone-buzz-2",
+  "db": -10
+ },
+ {
+  "t": 11.367,
+  "name": "16-phone-lock",
+  "db": -20
+ },
+ {
+  "t": 14.333,
+  "name": "16-phone-buzz-soft",
+  "db": -18
+ },
+ {
+  "t": 16.133,
+  "name": "16-phone-buzz-soft",
+  "db": -18
+ },
+ {
+  "t": 17.5,
+  "name": "16-phone-buzz-1",
+  "db": -10
+ },
+ {
+  "t": 21.455,
+  "name": "16-phone-back",
+  "db": -23.666666666666668,
+  "pitch": -3.0
+ },
+ {
+  "t": 21.619,
+  "name": "16-phone-back",
+  "db": -23.0,
+  "pitch": -1.0000000000000009
+ },
+ {
+  "t": 21.763,
+  "name": "16-phone-back",
+  "db": -22.333333333333332,
+  "pitch": 1.0
+ },
+ {
+  "t": 21.879,
+  "name": "16-phone-back",
+  "db": -21.666666666666668,
+  "pitch": 3.0
+ },
+ {
+  "t": 21.95,
+  "name": "16-phone-back",
+  "db": -21.0,
+  "pitch": 5.0
+ },
+ {
+  "t": 22.021,
+  "name": "16-phone-back",
+  "db": -21.666666666666668,
+  "pitch": 2.999999999999999
+ },
+ {
+  "t": 22.137,
+  "name": "16-phone-back",
+  "db": -22.333333333333332,
+  "pitch": 1.0
+ },
+ {
+  "t": 22.281,
+  "name": "16-phone-back",
+  "db": -23.0,
+  "pitch": -1.0000000000000009
+ },
+ {
+  "t": 22.445,
+  "name": "16-phone-back",
+  "db": -23.666666666666668,
+  "pitch": -3.0
+ },
+ {
+  "t": 24.333,
+  "name": "16-phone-buzz-soft",
+  "db": -18
+ },
+ {
+  "t": 25.633,
+  "name": "16-phone-buzz-soft",
+  "db": -18
+ },
+ {
+  "t": 26.833,
+  "name": "16-phone-buzz-soft",
+  "db": -18
+ },
+ {
+  "t": 28.667,
+  "name": "16-phone-buzz-soft",
+  "db": -18
+ },
+ {
+  "t": 29.933,
+  "name": "16-phone-buzz-soft",
+  "db": -18
+ },
+ {
+  "t": 30.7,
+  "name": "16-phone-buzz-soft",
+  "db": -18
+ },
+ {
+  "t": 32.267,
+  "name": "16-phone-buzz-soft",
+  "db": -18
+ },
+ {
+  "t": 33.667,
+  "name": "16-phone-buzz-soft",
+  "db": -18
+ },
+ {
+  "t": 34.367,
+  "name": "13-slap",
+  "db": -19
+ }
+]
