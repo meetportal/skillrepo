@@ -1,0 +1,74 @@
+[
+ {
+  "id": "words",
+  "from": 0,
+  "to": 94,
+  "what": "cursor selects words"
+ },
+ {
+  "id": "edits",
+  "from": 95,
+  "to": 156,
+  "what": "shorter, friendlier"
+ },
+ {
+  "id": "joke",
+  "from": 157,
+  "to": 210,
+  "what": "the stop becomes the dot of the j"
+ },
+ {
+  "id": "fine",
+  "from": 211,
+  "to": 235,
+  "what": "tiny Fine"
+ },
+ {
+  "id": "but",
+  "from": 236,
+  "to": 292,
+  "what": "line draws, but the words only matter if they"
+ },
+ {
+  "id": "arrive",
+  "from": 293,
+  "to": 318,
+  "what": "arrive rides in"
+ },
+ {
+  "id": "sign",
+  "from": 319,
+  "to": 366,
+  "what": "line writes the at sign"
+ },
+ {
+  "id": "domain",
+  "from": 367,
+  "to": 443,
+  "what": "pill swapped"
+ },
+ {
+  "id": "warm",
+  "from": 444,
+  "to": 516,
+  "what": "sunrise"
+ },
+ {
+  "id": "write",
+  "from": 517,
+  "to": 575,
+  "what": "whatever you like"
+ },
+ {
+  "id": "typing",
+  "from": 576,
+  "to": 629,
+  "what": "reply bubble"
+ },
+ {
+  "id": "end",
+  "from": 630,
+  "to": 831,
+  "what": "lock-up"
+ }
+]

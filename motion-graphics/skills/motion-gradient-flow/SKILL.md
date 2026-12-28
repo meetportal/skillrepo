@@ -124,6 +124,7 @@ Honest times on 4 cores without a graphics card: twenty stills 20 s with JOBS=4,
 - Two texts at the same place in the same frames, leaving and arriving. Let the old one finish.
 - An italic word bent on a curve looks broken; bend upright letters, seven or more of them.
 - Everything on the voice's beat and nothing between: let the actor fill a pause.
+- **Colour and peak on the delivery file.** Compare a patch of the finished film with the still: the renderer writes bt601, and relabelling it as bt709 turned every green teal. Measure true peak after the AAC encode, not on the mix. `flow_render.sh` handles both; look anyway.
 - Banding shows in the small copy first, in the darkest third. Keep the grain, use `aq-mode=3`.
 - A cursor that covers the word it clicks: click beside the text. A ripple through letters looks like a scratch: rings go behind type or away.
 
