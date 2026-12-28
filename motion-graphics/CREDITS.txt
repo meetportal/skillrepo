@@ -25,5 +25,10 @@ FONTS AND ICONS
 - Playfair Display and UnifrakturMaguntia, SIL Open Font License 1.1 (studio/public/fonts/news-*, newsprint skill)
 - Lucide mail and other icons, ISC (studio/public/logos/ISC-Lucide.txt)
 
+SCANS AND SKIES (drive films, skill gps-reroute; fetched by tools/drive_setup.py, not stored here)
+- Ground, wall, wood and roof scans and sky panoramas from Poly Haven, https://polyhaven.com, CC0 1.0
+- Overpass, Archivo Narrow, Barlow Condensed, League Gothic, Anton, Geist, SIL Open Font License 1.1 (npm @fontsource)
+- Vehicles, props, cab interior, letters and all sounds of these films are made by the scripts in tools/drive_*
+
 ATTRIBUTION REQUIRED IN THE POST DESCRIPTION
 - none
