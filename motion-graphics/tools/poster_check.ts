@@ -111,7 +111,17 @@ film.posters.forEach((p, i) => {
   if (sizes.size > 3) say(`${sizes.size} sizes of type, at most 3`);
   if (before) { const moved = px.filter((c, k) => c !== before![k]).length / px.length; if (moved < 0.15) hint(`only ${(100 * moved).toFixed(0)} % of the picture differs from the poster before`); }
   before = px;
-  for (const a of p.acts ?? []) if (a.at < p.at + total && i) hint(`act on ${a.id} starts at ${a.at}, before the poster stands at ${p.at + total}`);
+  // an act may start while its shape is still on the way, unless that shape is turning or in pieces
+  const moves = change(film, i).moves;
+  for (const a of p.acts ?? []) {
+    const ids = [a.id].flat(), mine = p.shapes.filter((q) => ids.some((d) => (d.endsWith("*") ? q.id.startsWith(d.slice(0, -1)) : d === q.id)));
+    if (!mine.length) say(`the act on ${ids.join(", ")} finds no shape`);
+    mine.forEach((q, k) => {
+      const there = p.at + Math.max(0, ...moves.filter((m) => m.id === q.id).map((m) => m.delay + (p.len ?? 20)));
+      const own = moves.filter((m) => m.id === q.id);
+      if (i && (own.length > 1 || own.some((m) => m.to.turn !== 0)) && a.at + k * (a.step ?? 0) < there - 0.5) say(`the act on ${q.id} starts at ${a.at + k * (a.step ?? 0)}, its shape arrives at ${Math.ceil(there)}: it would jump`);
+    });
+  }
 });
 if (!bigs) note.push("no very large word in the film (big: true)");
 if (bigs > 3) note.push(`${bigs} very large words: one or two carry more`);
