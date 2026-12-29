@@ -5,6 +5,8 @@ import { openBrowser, renderFrames, selectComposition } from "@remotion/renderer
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+// the renderer complains about container memory on every call: not our concern
+for (const k of ["log", "warn", "error"]) { const say = console[k]; console[k] = (...a) => (/differing memory|Memory reported by|--memory flag|lower amount of memory/.test(String(a[0])) ? undefined : say(...a)); }
 const [entry, comp, out, range] = process.argv.slice(2);
 if (!entry || !comp || !out) { console.error("usage: node living_probe.mjs <entry.ts> <CompositionId> <out.json> [from-to]"); process.exit(1); }
 const chromiumOptions = { gl: "angle" }, inputProps = { probe: true };
@@ -25,7 +27,7 @@ const part = async (k, n) => {
       frameRange: [a + k * step, Math.min(b, a + (k + 1) * step - 1)], onStart: () => {}, onFrameUpdate: () => {},
       onBrowserLog: (l) => {
         if (!l.text.startsWith("LT ")) { if (l.type === "error") errors.push(l.text); return; }
-        const v = JSON.parse(l.text.slice(3)); seen.set(`${v.f}|${v.scene}|${v.block ?? ""}|${v.text}|${v.g[0][8]}|${Math.round(v.g[0][2] / 40)}`, v);
+        const v = JSON.parse(l.text.slice(3)); seen.set(v.flood ? `flood${v.f}` : `${v.f}|${v.scene}|${v.block ?? ""}|${v.text}|${v.g[0][8]}|${Math.round(v.g[0][2] / 40)}`, v);
       },
     });
   } finally {

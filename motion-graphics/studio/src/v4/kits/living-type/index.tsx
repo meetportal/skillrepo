@@ -137,9 +137,9 @@ export const Word: FC<WordProps & { block?: string; edge?: [number, number]; loo
 };
 
 /** A full stop on its own, centred on x, y: for stops that travel. Same look as the word it comes from. */
-export const Stop: FC<{ x: number; y: number; look: Look; fill: string; s?: number; rot?: number }> = ({ x, y, look, fill, s = 1, rot = 0 }) => {
-  const g = shapeOf(".", look);
-  return <path d={g.d} fill={fill} transform={`translate(${x} ${y}) rotate(${rot}) scale(${s}) translate(${-(g.x0 + g.x1) / 2} ${-(g.y0 + g.y1) / 2})`} />;
+export const Stop: FC<{ x: number; y: number; look: Look; fill: string; /** radius in px, as dotOf gives it; without it the size of the look counts */ r?: number; s?: number; rot?: number }> = ({ x, y, look, fill, r, s = 1, rot = 0 }) => {
+  const g = shapeOf(".", look), k = r ? (2 * r) / Math.min(g.x1 - g.x0, g.y1 - g.y0) : s;
+  return <path d={g.d} fill={fill} transform={`translate(${x} ${y}) rotate(${rot}) scale(${k}) translate(${-(g.x0 + g.x1) / 2} ${-(g.y0 + g.y1) / 2})`} />;
 };
 
 /** Several rows with shared outer edges, from packBlock. Capitals only. `name` keeps the report readable. */
@@ -178,6 +178,8 @@ export const Ground: FC<{ f: number; cuts: [number, string][] }> = ({ f, cuts })
 /** A full stop, the hole of an o, any point grows until it is the next ground. Children stand on the new ground and are seen only through it. */
 export const Flood: FC<{ f: number; at: number; x: number; y: number; r: number; color: string; len?: number; square?: boolean; children?: ReactNode }> = ({ f, at, x, y, r, color, len = 16, square, children }) => {
   const id = useId();
+  const probe = Boolean((getInputProps() as { probe?: boolean }).probe) && f >= at;
+  useLayoutEffect(() => { if (probe) console.log("LT " + JSON.stringify({ f, flood: true, scene: "", text: "", g: [["", x, y, x, y, 0, 0, 1, 0]] })); });
   if (f < at) return null;
   const far = Math.hypot(Math.max(x, 1080 - x), Math.max(y, 1920 - y)) + 20, R = r + (far - r) * Math.pow(lin(f, at, at + len), 2.4);
   const shape = square ? <rect x={x - R} y={y - R} width={2 * R} height={2 * R} /> : <circle cx={x} cy={y} r={R} />;

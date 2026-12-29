@@ -2,7 +2,7 @@ import { FC, Fragment } from "react";
 import { hand, lin, mix, soft } from "../gradient-flow/ease";
 import { Stop, Word } from ".";
 import { drop } from "./acts";
-import { dotOf, Fitted, inkOf, Look, Row, setRow } from "./letters";
+import { Fitted, inkOf, Look, Row, setRow } from "./letters";
 
 /** A row on the way from one fitted state to another, letter by letter: `t(i)` 0 is `a`, 1 is `b`. Same text in both; sizes, axes and tracking all travel, neighbours give way.
  *  For a word that fills the measure and turns itself down, or a wave of change that runs through a line. */
@@ -36,7 +36,7 @@ export const stopAt = (f: number, seats: { at: number; len?: number; arc?: numbe
 };
 export const TravellingStop: FC<{ f: number; seats: Parameters<typeof stopAt>[1]; min?: number; look: Look; fill: string }> = ({ f, seats, min, look, fill }) => {
   const s = stopAt(f, seats, min);
-  return <Stop x={s.x} y={s.y} look={look} fill={fill} s={s.r / dotOf(setRow(".", look), 0, 0, 0).r} />;
+  return <Stop x={s.x} y={s.y} look={look} fill={fill} r={s.r} />;
 };
 
 /** Letters nobody needs any more lose their weight where they stand and are gone after `len` frames. Hide them in the word from `at` on. */

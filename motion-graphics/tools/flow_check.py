@@ -1,6 +1,6 @@
 """Check a motion-gradient-flow film: reading time, text size, safe area, digits, rests, and with a render also brightness changes and stillness at the end.
 
-.venv/bin/python tools/flow_check.py reels/<id>/film.json [out/v4/<id>.mp4] [--scene]     --scene: one scene under 10 s
+.venv/bin/python tools/flow_check.py reels/<id>/film.json [out/v4/<id>.mp4] [--scene]     --scene: one short scene, 5 to 12 s
 
 Reading time: a text needs 10 frames plus 6 per word. A line that appears word by word with the voice may be shorter: give "last", the frame its
 last word appears, and it needs 8 frames after that. "set": true marks a set piece that may run off the frame."""

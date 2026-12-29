@@ -53,3 +53,10 @@ export const drop = (f: number, at: number, high: number, o: { g?: number; rot?:
   const a = fall(f, at, high, { ...o, rot: 0 });
   return { dy: (a.dy ?? 0) - high, rot: (o.rot ?? 0) * (1 - lin(f, at, fallHit(at, high, o.g))), o: f < at ? 0 : 1 };
 };
+/** A row that leaves like coupled carriages: the first letter of the direction pulls, each next one follows `step` frames later. n: letters in the row; dist negative to the left. */
+export const pullOut = (f: number, at: number, i: number, n: number, dist: number, step = 1.6, len = 12): Act => ({ dx: dist * leave(f, at + (dist > 0 ? n - 1 - i : i) * step, len) });
+/** The same row coming in from `dist` px away and stopping, letter after letter, without touching. */
+export const pullIn = (f: number, at: number, i: number, n: number, dist: number, step = 1.6, len = 14): Act => {
+  const k = at + (dist > 0 ? i : n - 1 - i) * step;
+  return { dx: dist * (1 - soft(f, k, len)), o: f < k ? 0 : 1 };
+};

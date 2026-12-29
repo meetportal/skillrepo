@@ -6,7 +6,7 @@
 FAULT letters that run into each other, a letter that trembles, a block whose outer edge moves or whose stems differ, rows spaced out because the width
 axis ran out, text outside the safe area, under 44 px, too short to read, digits, an invisible letter. NOTE things to look at.
 In film.json "spoken": {"text": frame of its last word} lets a text leave 8 frames after that word. --write puts "texts" into film.json for tools/flow_check.py.
-Text marked `set` is a picture and need not be read or stay inside; `touch` letters may overlap."""
+Letters that go faster than 14 px a frame do not count as reading time. Text marked `set` is a picture and need not be read or stay inside; `touch` letters may overlap."""
 import collections
 import json
 import pathlib
@@ -18,6 +18,8 @@ rep = json.loads(pathlib.Path(args[0]).read_text())
 film_path = pathlib.Path(args[1]) if len(args) > 1 else None
 film = json.loads(film_path.read_text()) if film_path else {}
 found = collections.defaultdict(list)          # message -> frames
+floods = {w["f"] for w in rep["words"] if w.get("flood")}   # one word lies over another on purpose
+rep["words"] = [w for w in rep["words"] if not w.get("flood")]
 runs = collections.defaultdict(dict)           # (scene, block, text) -> frame -> word
 for w in rep["words"]:
     key = (w.get("scene", ""), w.get("block") or "", w["text"])
@@ -31,6 +33,16 @@ def say(kind, msg, f):
 
 
 blocks = collections.defaultdict(list)
+
+
+def calm(fr, f):
+    """Can be read in this frame: no letter goes faster than 14 px a frame."""
+    if f - 1 not in fr:
+        return True
+    was = {g[8]: g for g in fr[f - 1]["g"]}
+    return all(g[8] not in was or max(abs(g[1] - was[g[8]][1]), abs(g[4] - was[g[8]][4])) < 14 for g in fr[f]["g"])
+
+
 texts = []
 for key, fr in runs.items():
     name = f"{key[0]}: '{key[2]}'"
@@ -90,7 +102,7 @@ for key, fr in runs.items():
         say("FAULT", f"{name} rests outside the safe area {[round(v) for v in box]}", whole[len(whole) // 2])
     first = min(f for f in frames if len(fr[f]["g"]) >= max(1, most - 1))
     last_word = film.get("spoken", {}).get(key[2])
-    need, stay = 10 + 6 * len(key[2].split()), frames[-1] + 1 - first
+    need, stay = 10 + 6 * len(key[2].split()), sum(f >= first and calm(fr, f) for f in frames)
     if last_word is not None:
         if frames[-1] + 1 - last_word < 8:
             say("FAULT", f"{name} leaves {frames[-1] + 1 - last_word} frames after its last word, needs 8", frames[-1])
@@ -107,6 +119,8 @@ for key, fr in runs.items():
         if not w.get("set") and not w.get("touch"):
             byframe[f].append((key, [g for g in w["g"] if g[7] > .5]))
 for f, ws in byframe.items():
+    if f in floods:
+        continue
     for n, (ka, a) in enumerate(ws):
         for kb, b in ws[n + 1:]:
             for p in a:
