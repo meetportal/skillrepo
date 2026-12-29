@@ -8,6 +8,10 @@ import instrumentItalic from "./instrument-italic.json";
 type Glyph = { o: string; p: number[][]; a: number[] };
 type Face = { upm: number; cap: number; xh: number; wght: number[]; wdth: number[] | null; space: number[]; glyphs: Record<string, Glyph>; kern: Record<string, number[]> };
 const FACES = { instrument: [instrument, instrumentItalic], hanken: [hanken, hankenItalic] } as unknown as Record<string, [Face, Face]>;
+/** Another typeface from tools/type_outlines.py under a name of its own: `addFace("figtree", json)`. Without an italic file the upright is used. */
+export const addFace = (name: string, upright: unknown, italic: unknown = upright) => {
+  FACES[name] = [upright as Face, italic as Face];
+};
 
 export type Style = {
   size: number;
@@ -18,7 +22,8 @@ export type Style = {
   italic?: boolean;
   /** in em; -0.02 for quiet lines, -0.035 to -0.045 for key words */
   track?: number;
-  font?: "instrument" | "hanken";
+  /** instrument, hanken, or a name given to `addFace` */
+  font?: string;
   /** extra space in em after a pair, for kerning by eye: { "rd": -0.01 } */
   pairs?: Record<string, number>;
 };
@@ -31,7 +36,9 @@ export const layout = (text: string, s: Style): Line => {
   const key = text + JSON.stringify(s);
   const hit = cache.get(key);
   if (hit) return hit;
-  const face = FACES[s.font ?? "instrument"]![s.italic ? 1 : 0];
+  const family = FACES[s.font ?? "instrument"];
+  if (!family) throw new Error(`no typeface called "${s.font}"; load it with addFace`);
+  const face = family[s.italic ? 1 : 0];
   const wt = clamp(((s.wght ?? 600) - face.wght[0]!) / (face.wght[1]! - face.wght[0]!));
   const wd = face.wdth ? clamp(((s.wdth ?? 100) - face.wdth[0]!) / (face.wdth[1]! - face.wdth[0]!)) : 0;
   const k = face.wdth ? [(1 - wd) * (1 - wt), (1 - wd) * wt, wd * (1 - wt), wd * wt] : [1 - wt, wt];
