@@ -3,11 +3,13 @@ import { Edit, Film, keysOf } from "../kits/one-control/film";
 /** Frames, all taken from the waveform of the voice. */
 export const T = {
   send: 40, shrink: 43, open1: 53, err1: 60, ok1: 107, close1: 110, open2: 141, err2: 149, ok2: 188, close2: 191, open3: 217, err3: 225,
-  finger: 250, ruko: 260, mat: 297, drain: 322, press: 357, details: 360, one: 411, lift: 458, leave: 477, split: 509, main: 559, flush: 604, reply: 651, okay: 696, brand: 703, free: 711, offer: 754, last: 821, end: 838,
+  finger: 250, ruko: 260, mat: 297, drain: 322, press: 357, details: 360, one: 411, lift: 458, leave: 477, split: 509, main: 558, flush: 604, reply: 651, okay: 696, brand: 703, free: 709, offer: 754, last: 821, end: 838,
 };
 export const EDITS: Edit[] = [{ at: 3, type: " email", pace: 2.6 }];
 export const DOMAINS = ["yourbrandhq.co", "getyourbrand.co", "yourbrandteam.co"] as const;
 const btn = "btn";
+/** The second place of the film, below the first: main domain, last dialog, end. */
+export const BELOW = 900;
 
 export const film: Film = {
   id: "251-hinglish-one-control", frames: T.end, rest_from: T.offer + 9, face: "schibsted",
@@ -22,15 +24,18 @@ export const film: Film = {
     { at: T.close2, w: 768, h: 244, y: 890, r: "full" },
     { at: T.open3, w: 880, h: 920, y: 740, r: 116 },
     { at: T.details, w: 924, h: 720, y: 750, r: 104, len: 20 },
-    { at: T.one + 9, h: 560, y: 825, r: 104, len: 18 },
-    { at: T.leave, h: 320, y: 960, len: 18 },
-    { at: T.split, h: 200, y: 900, r: 100, len: 16 },
-    { at: T.main, w: 900, h: 360, y: 980, r: 104, len: 20 },
-    { at: T.reply, w: 748, h: 150, y: 500, r: "full", curve: "cut" },
-    { at: T.reply + 1, w: 880, h: 820, y: 740, r: 116, len: 17 },
-    { at: T.brand, w: 900, h: 300, y: 630, r: 150, len: 18 },
-    { at: T.free, h: 440, y: 700, r: 150, len: 16 },
-    { at: T.offer, h: 548, y: 754, r: 150, len: 18 },
+    { at: T.one + 12, h: 560, y: 825, r: 104, len: 18 },
+    { at: T.leave, h: 200, y: 810, r: 100, len: 18 },
+    { at: T.split, y: 900, len: 16 },
+    // it goes down on its own, the camera goes with it, the three stay where they are
+    { at: T.main, w: 900, h: 420, y: BELOW + 820, r: 116, len: 24 },
+    { at: T.flush, h: 660, lift: 0, len: 16 },
+    // the last dialog comes down from the three
+    { at: T.reply, w: 748, h: 150, y: 500, r: "full", lift: 1, curve: "cut" },
+    { at: T.reply + 1, w: 880, h: 820, y: BELOW + 740, r: 116, len: 20 },
+    { at: T.brand, w: 924, h: 320, y: BELOW + 630, r: 160, len: 18 },
+    { at: T.free, h: 478, y: BELOW + 709, r: 160, len: 16 },
+    { at: T.offer, h: 576, y: BELOW + 758, r: 160, len: 18 },
   ],
   more: {
     // the live button: one thing that wanders through the whole film
@@ -42,17 +47,17 @@ export const film: Film = {
       { at: T.details, x: 268, y: 505, w: 308, h: 124, len: 20 },
       // along the empty head of the card, then down on the one word that is left; up and back the same way
       { at: T.one, x: 734, w: 460, h: 128, len: 13 },
-      { at: T.one + 10, y: 825, len: 13 },
+      { at: T.one + 12, y: 825, len: 13 },
       { at: T.lift, y: 675, len: 11 },
       { at: T.lift + 7, x: 304, w: 372, h: 124, len: 13 },
       { at: T.leave, x: 540, y: 520, w: 924, h: 220, len: 18 },
-      { at: T.split, y: 500, w: 748, h: 150, len: 14 },
-      { at: T.reply + 1, y: 972, w: 720, h: 196, len: 25 },
-      { at: T.brand, y: 630, w: 868, h: 268, len: 18 },
+      { at: T.split, y: 500, w: 748, h: 150, lift: 0.4, len: 14 },
+      { at: T.reply + 1, y: BELOW + 972, w: 720, h: 196, lift: 1, len: 20 },
+      { at: T.brand, y: BELOW + 630, w: 844, h: 240, len: 18 },
     ],
     // two more that come out from behind it
-    up: [{ at: 0, x: 540, y: 500, w: 700, h: 140, fill: "live" }, { at: T.split + 3, y: 330, w: 748, h: 150, len: 16 }, { at: T.reply - 5, y: 500, w: 600, h: 130, len: 9 }],
-    low: [{ at: 0, x: 540, y: 500, w: 700, h: 140, fill: "live" }, { at: T.split + 12, y: 670, w: 748, h: 150, len: 16 }, { at: T.reply - 5, y: 500, w: 600, h: 130, len: 9 }],
+    up: [{ at: 0, x: 540, y: 500, w: 700, h: 140, fill: "live", lift: 0.4 }, { at: T.split + 3, y: 326, w: 748, h: 150, len: 16 }],
+    low: [{ at: 0, x: 540, y: 500, w: 700, h: 140, fill: "live", lift: 0.4 }, { at: T.split + 12, y: 674, w: 748, h: 150, len: 16 }],
   },
   says: [
     { say: "Cold email", in: 0, out: T.shrink + 2, last: 20, size: 108, side: "l", dx: 92, own: true },
@@ -63,25 +68,28 @@ export const film: Film = {
     { say: "Ruko.", in: T.ruko, out: T.details + 2, size: 236, edge: "b", dy: -632 },
     { say: "OK mat dabao.", in: T.mat, out: T.details + 2, last: 314, size: 92, edge: "b", dy: -310, own: true },
     { say: "Details", in: T.err1 + 8, out: T.close1 + 2, size: 56, edge: "b", dy: -115, dx: -28, own: true },
-    { say: "Invoice", in: T.details + 18, out: T.split + 2, size: 62, side: "l", dx: 74, own: true },
+    { say: "Invoice", in: T.details + 18, out: T.leave + 2, size: 62, side: "l", dx: 74, own: true },
     { say: "yourbrand.co", in: T.details + 12, out: T.split, size: 62, side: "r", dx: -73, own: true },
     { say: "Cold email", in: T.leave + 8, out: T.split + 2, last: 488, size: 116, within: btn, own: true },
-    { say: DOMAINS[0], in: T.split + 8, out: T.reply - 4, size: 74, loose: true, within: "up" },
+    { say: DOMAINS[0], in: T.split + 8, out: T.main + 24, size: 74, loose: true, within: "up" },
     { say: DOMAINS[1], in: T.split + 5, out: T.reply + 3, size: 74, loose: true, within: btn },
-    { say: DOMAINS[2], in: T.split + 17, out: T.reply - 4, size: 74, loose: true, within: "low" },
-    { say: "Main domain", in: T.main + 7, out: T.flush + 1, last: 583, size: 60, dy: -84, own: true },
-    { say: "yourbrand.co", in: T.main + 9, out: T.flush + 1, last: 583, size: 118, dy: 36, own: true },
-    { say: "Haath mat lagao.", in: T.flush + 4, out: T.reply, last: 630, size: 102, dy: 40, own: true },
+    { say: DOMAINS[2], in: T.split + 17, out: T.main + 24, size: 74, loose: true, within: "low" },
+    { say: "Main domain", in: T.main + 8, out: T.flush + 1, last: 583, size: 62, dy: -92, own: true },
+    { say: "yourbrand.co", in: T.main + 9, out: T.flush + 1, last: 583, size: 124, dy: 40, own: true },
+    { say: "Haath mat\nlagao.", in: T.flush + 6, out: T.reply, last: 630, size: 180, lead: 0.98, dy: 56, own: true },
     { say: "Reply\naaya hai.", in: [658, 672, 682], out: T.brand + 2, size: 180, lead: 0.98, edge: "t", dy: 276 },
     { say: "OK", in: T.reply + 9, out: T.brand + 2, size: 92, within: btn },
     { say: "Mailinfra.co", in: T.brand + 5, out: T.end + 20, size: 142, within: btn },
-    { say: "Free mein start karo.", in: 714, out: T.end + 20, last: 740, size: 76, edge: "t", dy: 372 },
-    { say: "Paise tab, jab kaam kare.", in: T.offer + 3, out: T.end + 20, size: 58, edge: "t", dy: 466, color: "quiet" },
+    { say: "Free mein start karo.", in: 716, out: T.end + 20, last: 740, size: 76, edge: "t", dy: 372 },
+    { say: "Paise tab, jab kaam kare.", in: T.offer + 3, out: T.end + 20, size: 66, edge: "t", dy: 474 },
   ],
-  lens: [{ at: 0, v: [540, 960, 1] }, { at: 276, v: [540, 930, 1.42], len: 24 }, { at: T.details, v: [540, 960, 1], len: 22 }, { at: T.one + 6, v: [734, 885, 2.12], len: 22 }, { at: T.lift + 3, v: [540, 960, 1], len: 22 }, { at: T.main, v: [540, 1095, 1], len: 22 }, { at: T.reply, v: [540, 960, 1], len: 20 }],
+  lens: [
+    { at: 0, v: [540, 960, 1] }, { at: 276, v: [540, 930, 1.34], len: 24 }, { at: T.details, v: [540, 960, 1], len: 22 },
+    { at: T.one + 8, v: [734, 885, 2.12], len: 22 }, { at: T.lift + 3, v: [540, 960, 1], len: 22 }, { at: T.main, v: [540, BELOW + 960, 1], len: 24 },
+  ],
   presses: [
-    { at: T.send, on: btn, depth: 0.08 }, { at: T.ok1, on: btn, depth: 0.05 }, { at: T.ok2, on: btn, depth: 0.05 },
-    { at: T.finger, hold: T.mat - T.finger, on: btn, depth: 0.05 }, { at: T.press, on: btn, depth: 0.06 }, { at: T.okay, on: btn, depth: 0.05 }, { at: T.last, on: btn, depth: 0.04 },
+    { at: T.send, within: btn, depth: 0.08 }, { at: T.ok1, within: btn, depth: 0.05 }, { at: T.ok2, within: btn, depth: 0.05 },
+    { at: T.finger, hold: T.mat - T.finger, within: btn, depth: 0.05 }, { at: T.press, within: btn, depth: 0.06 }, { at: T.okay, within: btn, depth: 0.05 }, { at: T.last, within: btn, depth: 0.04 },
   ],
   grounds: [["ink", 0]],
   fx_db: 9.5,
@@ -107,7 +115,7 @@ export const film: Film = {
     { f: T.one + 17, s: "thud", note: "D2", db: -20 },
     { f: T.lift + 6, s: "tick", note: "D4", db: -28 }, { f: T.leave + 2, s: "pop", note: "A4", db: -23 },
     { f: T.split + 5, s: "pop", note: "D5", db: -23 }, { f: T.split + 14, s: "pop", note: "F5", db: -23 },
-    { f: T.main + 9, s: "tap", note: "A3", db: -25 },
+    { f: T.main + 8, s: "air", len: 18, db: -30 },
     { f: T.flush + 6, s: "thud", note: "A2", db: -20 },
     { f: T.reply + 8, s: "glass", note: "F#4", db: -23 }, { f: T.reply + 14, s: "glass", note: "A4", db: -22 },
     { f: T.okay, s: "tap", note: "D4", db: -18 }, { f: T.free + 4, s: "tick", note: "D4", db: -28 }, { f: T.brand + 8, s: "glass", note: "D5", db: -24 },

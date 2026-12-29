@@ -1,9 +1,11 @@
 import { clamp, glide, hand, lin, mix, move, settle, soft } from "./ease";
 
 /** x, y is the centre. r is the corner radius; "full" makes a pill or a circle. */
-export type Form = { x: number; y: number; w: number; h: number; r: number; fill: string; o: number };
+export type Form = { x: number; y: number; w: number; h: number; r: number; fill: string; o: number;
+  /** how far it stands off the ground: 1 at rest, 0.3 sunk or switched off, 1.5 raised */
+  lift?: number };
 export type Curve = "move" | "settle" | "glide" | "soft" | "hand" | "cut";
-export type FormKey = { at: number; x?: number; y?: number; w?: number; h?: number; r?: number | "full"; fill?: string; o?: number; len?: number; curve?: Curve };
+export type FormKey = { at: number; x?: number; y?: number; w?: number; h?: number; r?: number | "full"; fill?: string; o?: number; lift?: number; len?: number; curve?: Curve };
 
 const CURVE: Record<Curve, (f: number, at: number, len?: number) => number> = {
   move, settle, glide, soft, hand: (f, at, len = 20) => hand(f, at, at + len), cut: (f, at) => (f >= at ? 1 : 0),
@@ -39,7 +41,7 @@ export const formAt = (f: number, keys: FormKey[], colour: (name: string) => str
   const rad = (r: number | "full" | undefined, w: number, h: number) => (r === "full" || r === undefined ? Math.min(w, h) / 2 : Math.min(r, w / 2, h / 2));
   let rule: number | "full" = k0.r ?? "full";
   let to = { x: k0.x ?? 540, y: k0.y ?? 820, w: k0.w ?? 600, h: k0.h ?? 180 };
-  let cur: Form = { ...to, r: rad(rule, to.w, to.h), fill: colour(k0.fill ?? "body"), o: k0.o ?? 1 };
+  let cur: Form = { ...to, r: rad(rule, to.w, to.h), fill: colour(k0.fill ?? "body"), o: k0.o ?? 1, lift: k0.lift ?? 1 };
   for (const k of keys.slice(1)) {
     if (f < k.at) break;
     const t = curveOf(k, f);
@@ -47,7 +49,7 @@ export const formAt = (f: number, keys: FormKey[], colour: (name: string) => str
     rule = k.r ?? rule;
     cur = {
       x: mix(cur.x, to.x, t), y: mix(cur.y, to.y, t), w: Math.max(2, mix(cur.w, to.w, t)), h: Math.max(2, mix(cur.h, to.h, t)),
-      r: Math.max(0, mix(cur.r, rad(rule, to.w, to.h), t)), fill: k.fill ? tint(cur.fill, colour(k.fill), clamp(t)) : cur.fill, o: k.o === undefined ? cur.o : mix(cur.o, k.o, clamp(t)),
+      r: Math.max(0, mix(cur.r, rad(rule, to.w, to.h), t)), fill: k.fill ? tint(cur.fill, colour(k.fill), clamp(t)) : cur.fill, o: k.o === undefined ? cur.o : mix(cur.o, k.o, clamp(t)), lift: k.lift === undefined ? cur.lift : mix(cur.lift ?? 1, k.lift, clamp(t)),
     };
   }
   return cur;
@@ -103,7 +105,7 @@ export const stretchOf = (s: Shape, from: number, to: number) => {
 };
 
 /** Distance of a point from the edge of a form, exact on the edge itself. */
-const far = (f: Form) => {
+export const far = (f: Form) => {
   const { a, b, n } = corner(f);
   const F = (x: number, y: number) => {
     const p = Math.max(0, (Math.abs(x - f.x) - f.w / 2 + a) / a), q = Math.max(0, (Math.abs(y - f.y) - f.h / 2 + b) / b);
@@ -128,6 +130,10 @@ export const joinOf = (A: Form, B: Form, reach: number) => {
     const p = da(x0 + i * c, y0 + j * c), q = db(x0 + i * c, y0 + j * c), h = Math.max(k - Math.abs(p - q), 0) / k;
     v[j * (nx + 1) + i] = Math.min(p, q) - (h * h * k) / 4;
   }
+  return contour(v, nx, ny, x0, y0, c);
+};
+/** The zero line of a field of (nx + 1) x (ny + 1) values, negative inside, as a path. */
+export const contour = (v: Float64Array, nx: number, ny: number, x0: number, y0: number, c: number) => {
   // Marching squares, inside on the right hand, then the pieces are linked to rings.
   const next = new Map<string, [string, number, number]>();
   const val = (i: number, j: number) => v[j * (nx + 1) + i]!;
@@ -149,7 +155,27 @@ export const joinOf = (A: Form, B: Form, reach: number) => {
   }
   return d;
 };
-export const between = (a: Form, b: Form, t: number): Form => ({ x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), w: mix(a.w, b.w, t), h: mix(a.h, b.h, t), r: mix(a.r, b.r, t), fill: tint(a.fill, b.fill, clamp(t)), o: mix(a.o, b.o, clamp(t)) });
+/** One form with any number of small ones coming out of it or going into it, all in one outline. `reach` is how far each neck holds. */
+export const joinAll = (A: Form, parts: Form[], reach: number) => {
+  const all = parts.map((B) => {
+    const deep = Math.min((A.w + B.w) / 2 - Math.abs(A.x - B.x), (A.h + B.h) / 2 - Math.abs(A.y - B.y)) / Math.min(A.w, B.w, A.h, B.h);
+    return { B, k: Math.max(0.01, reach * clamp(1.15 - 1.3 * deep)), d: far(B) };
+  });
+  const box = [A, ...parts], pad = reach / 2 + 8;
+  const x0 = Math.min(...box.map((q) => q.x - q.w / 2)) - pad, x1 = Math.max(...box.map((q) => q.x + q.w / 2)) + pad, y0 = Math.min(...box.map((q) => q.y - q.h / 2)) - pad, y1 = Math.max(...box.map((q) => q.y + q.h / 2)) + pad;
+  const c = Math.max(4, Math.max(x1 - x0, y1 - y0) / 240), nx = Math.ceil((x1 - x0) / c), ny = Math.ceil((y1 - y0) / c), da = far(A), v = new Float64Array((nx + 1) * (ny + 1));
+  for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
+    const x = x0 + i * c, y = y0 + j * c, base = da(x, y); let m = base;
+    for (const { B, k, d } of all) {
+      if (Math.abs(x - B.x) > B.w / 2 + k + 40) continue;
+      const q = d(x, y), h = Math.max(k - Math.abs(base - q), 0) / k;
+      m = Math.min(m, Math.min(base, q) - (h * h * k) / 4);
+    }
+    v[j * (nx + 1) + i] = m;
+  }
+  return contour(v, nx, ny, x0, y0, c);
+};
+export const between = (a: Form, b: Form, t: number): Form => ({ x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), w: mix(a.w, b.w, t), h: mix(a.h, b.h, t), r: mix(a.r, b.r, t), fill: tint(a.fill, b.fill, clamp(t)), o: mix(a.o, b.o, clamp(t)), lift: mix(a.lift ?? 1, b.lift ?? 1, clamp(t)) });
 
 export type LensKey = { at: number; v: [number, number, number]; len?: number; curve?: Curve };
 /** The camera: world point in the middle of the frame, and zoom. Zooms are even to the eye and run round one still point. */

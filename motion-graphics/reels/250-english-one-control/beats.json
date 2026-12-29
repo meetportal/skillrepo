@@ -1,0 +1,23 @@
+{
+ "end_len": 132,
+ "shots": [
+  {
+   "id": "1_hook",
+   "word": 0,
+   "offset": -6
+  },
+  {
+   "id": "end",
+   "word": -1,
+   "offset": -6
+  }
+ ],
+ "cues": [
+  {
+   "word": 0,
+   "offset": -2,
+   "name": "pop",
+   "db": -24
+  }
+ ]
+}

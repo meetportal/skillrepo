@@ -3,7 +3,7 @@ import { AbsoluteFill } from "remotion";
 import { layout, startX, Style, Type } from "../gradient-flow/type";
 import { chance, clamp, knob, leave, lin, mix, pressed, roll, soft, spring } from "./ease";
 import { colourIn, drop, Edit, Film, formIn, keysOf, Look, place, Say, styleOf } from "./film";
-import { Form, joinOf, lensAt, light, pathOf, stretchOf, tint } from "./form";
+import { Form, joinAll, joinOf, lensAt, light, pathOf, stretchOf, tint } from "./form";
 
 export * from "./ease";
 export * from "./form";
@@ -38,6 +38,9 @@ const useRegion = (f: { x: number; y: number; w: number; h: number }, pad: numbe
   return { x: x0, y: y0, width: Math.max(1, x1 - x0), height: Math.max(1, y1 - y0), seen: x1 > x0 && y1 > y0 };
 };
 
+/** Top and bottom colour of a surface: a breath of light from above, less on strong colours. */
+export const sheen = (col: string) => { const L = light(col), dark = L < 0.55; return [tint(col, "#FFFFFF", dark ? 0.07 : mix(0.07, 0.16, clamp((L - 0.6) / 0.35))), tint(col, "#000000", dark ? 0.1 : 0.028)] as const; };
+
 export type BodyProps = {
   form: Pick<Form, "x" | "y" | "w" | "h" | "r"> & Partial<Form>;
   /** raised: stands on the ground. well: cut in. flat: no light at all. */
@@ -57,7 +60,7 @@ export const Body: FC<BodyProps> = ({ form: q, kind = "raised", fill, press = 0,
   const id = useId(), { look } = useWorld(), c = colourIn(look);
   const col = c(fill ?? q.fill ?? (kind === "well" ? look.well ?? tint(look.body, look.ink, 0.09) : "body"));
   const path = d ?? pathOf(q), at = d ? undefined : `translate(${q.x} ${q.y})`;
-  const L = light(col), dark = L < 0.55, u = clamp(Math.min(q.w, q.h) / 200, 0.12, 1.25) * lift * (1 - 0.62 * clamp(press));
+  const L = light(col), dark = L < 0.55, pale = clamp((L - 0.6) / 0.35), u = clamp(Math.min(q.w, q.h) / 200, 0.12, 1.25) * lift * (1 - 0.62 * clamp(press));
   const shade = tint(look.ground, "#000000", light(look.ground) < 0.4 ? 0.85 : 0.72), R = useRegion(q, 40 + 150 * u);
   if (!R.seen || o <= 0) return null;
   const y0 = d ? q.y - q.h / 2 : -q.h / 2, y1 = d ? q.y + q.h / 2 : q.h / 2;
@@ -85,8 +88,8 @@ export const Body: FC<BodyProps> = ({ form: q, kind = "raised", fill, press = 0,
         {clip}
         <filter id={id + "s"} filterUnits="userSpaceOnUse" x={R.x - (d ? 0 : q.x)} y={R.y - (d ? 0 : q.y)} width={R.width} height={R.height + 60}><feGaussianBlur stdDeviation={34 * u} /></filter>
         <filter id={id + "t"} filterUnits="userSpaceOnUse" x={R.x - (d ? 0 : q.x)} y={R.y - (d ? 0 : q.y)} width={R.width} height={R.height + 60}><feGaussianBlur stdDeviation={5 * u} /></filter>
-        <linearGradient id={id + "f"} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={y0} y2={y1}><stop offset="0" stopColor={tint(col, "#FFFFFF", dark ? 0.07 : 0.16)} /><stop offset="1" stopColor={tint(col, "#000000", dark ? 0.1 : 0.028)} /></linearGradient>
-        <linearGradient id={id + "l"} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={y0} y2={mix(y0, y1, 0.6)}><stop offset="0" stopColor="#FFFFFF" stopOpacity={(dark ? 0.34 : 0.95) * (1 - 0.5 * clamp(press))} /><stop offset="1" stopColor="#FFFFFF" stopOpacity={dark ? 0.05 : 0} /></linearGradient>
+        <linearGradient id={id + "f"} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={y0} y2={y1}><stop offset="0" stopColor={sheen(col)[0]} /><stop offset="1" stopColor={sheen(col)[1]} /></linearGradient>
+        <linearGradient id={id + "l"} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={y0} y2={mix(y0, y1, 0.6)}><stop offset="0" stopColor="#FFFFFF" stopOpacity={(dark ? 0.34 : mix(0.4, 0.95, pale)) * (1 - 0.5 * clamp(press))} /><stop offset="1" stopColor="#FFFFFF" stopOpacity={dark ? 0.05 : 0} /></linearGradient>
       </defs>
       <g transform={at}>
         <path d={path} fill={shade} opacity={0.2 * Math.min(1, 0.4 + lift)} filter={`url(#${id}s)`} transform={`translate(0 ${26 * u})`} />
@@ -101,23 +104,64 @@ export const Body: FC<BodyProps> = ({ form: q, kind = "raised", fill, press = 0,
   );
 };
 
+/** The control filling from the left with a colour, `v` 0 to 1, with a round front. Put it into `under`; at 1 let the form itself take the colour with a `cut` key. */
+export const Gauge: FC<{ form: Form; v: number; fill?: string }> = ({ form: q, v, fill = "live" }) => {
+  const id = useId(), { look } = useWorld(), [a, b] = sheen(colourIn(look)(fill)), r = Math.min(q.r, q.h / 2);
+  if (v <= 0) return null;
+  return (
+    <g>
+      <defs><linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={q.y - q.h / 2} y2={q.y + q.h / 2}><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient></defs>
+      <path d={pathOf({ w: q.w + 2 * r, h: q.h, r })} transform={`translate(${mix(q.x - q.w - 2 * r, q.x - r, v)} ${q.y})`} fill={`url(#${id})`} />
+    </g>
+  );
+};
+
+/** A colour that spreads through the control from one point, `v` 0 to 1: from the word that was changed, from the button that was pressed. For `under`. */
+export const Bloom: FC<{ form: Form; x: number; y: number; v: number; fill?: string }> = ({ form: q, x, y, v, fill = "live" }) => {
+  const id = useId(), { look } = useWorld(), [a, b] = sheen(colourIn(look)(fill)), R = Math.hypot(Math.abs(x - q.x) + q.w / 2, Math.abs(y - q.y) + q.h / 2);
+  if (v <= 0) return null;
+  return (
+    <g>
+      <defs><linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={q.y - q.h / 2} y2={q.y + q.h / 2}><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient></defs>
+      <circle cx={x} cy={y} r={R * 1.02 * v} fill={`url(#${id})`} />
+    </g>
+  );
+};
+
 /** How far the control is pushed in at a frame. */
-export const pressAt = (f: number, film: Pick<Film, "presses">, on?: string) => (film.presses ?? []).filter((p) => p.on === on).reduce((m, p) => { const v = pressed(f, p.at, p.hold); return Math.abs(v) > Math.abs(m) ? v : m; }, 0);
+export const pressAt = (f: number, film: Pick<Film, "presses">, name?: string) => pushOf(f, film, name).p;
+const pushOf = (f: number, film: Pick<Film, "presses">, name?: string) =>
+  (film.presses ?? []).filter((k) => k.within === name).reduce((m, k) => { const p = pressed(f, k.at, k.hold); return Math.abs(p) > Math.abs(m.p) ? { p, depth: k.depth ?? 0.035 } : m; }, { p: 0, depth: 0.035 });
 
 /** The one control: the form of this frame, its press, its words. `children` draws more into it, in world coordinates. `name` draws a form of `film.more` instead, with its own words. */
 export const Control: FC<{ f: number; film: Film; kind?: BodyProps["kind"]; name?: string; form?: Form; d?: string; lift?: number; under?: (form: Form) => ReactNode; children?: (form: Form) => ReactNode; says?: Say[] }> = ({ f, film, kind, name, form, d, lift, under, children, says }) => {
-  const q = form ?? formIn(film, f, name), p = pressAt(f, film, name), id = useId();
-  const depth = film.presses?.find((k) => k.on === name && f >= k.at - 3 && f <= k.at + (k.hold ?? 2) + 12)?.depth ?? 0.035;
+  const q = form ?? formIn(film, f, name), { p, depth } = pushOf(f, film, name), id = useId();
   if (q.o <= 0.001) return null;
   return (
     <g transform={`translate(${q.x} ${q.y}) scale(${1 - depth * p}) translate(${-q.x} ${-q.y})`} opacity={q.o}>
-      <Body form={q} kind={kind} press={Math.max(0, p)} d={d} lift={lift} />
+      <Body form={q} kind={kind} press={Math.max(0, p)} d={d} lift={lift ?? q.lift} />
       <defs><clipPath id={id}>{d ? <path d={d} /> : <path d={pathOf(q)} transform={`translate(${q.x} ${q.y})`} />}</clipPath></defs>
       <g clipPath={`url(#${id})`}>
         {under?.(q)}
         <Says f={f} says={says ?? film.says.filter((s) => s.within === name)} form={q} film={film} />
         {children?.(q)}
       </g>
+    </g>
+  );
+};
+
+export type Bead = { x: number; y: number; r: number; /** how far it has taken the second colour, 0 to 1 */ t?: number };
+/** Drops that leave the control or come home to it. Those within `reach` hang on it by a neck and share its outline, the free ones are drawn beside it.
+ *  Draw the control with the outline it hands over: `<Shed form={q} beads={..}>{(d) => <Control f film form={q} d={d} />}</Shed>`. */
+export const Shed: FC<{ form: Form; beads: Bead[]; reach?: number; to?: string; children: (d?: string) => ReactNode }> = ({ form, beads, reach = 70, to = "live", children }) => {
+  const { look, view: v } = useWorld(), c = colourIn(look);
+  const gap = (b: Bead) => Math.hypot(Math.max(0, Math.abs(b.x - form.x) - form.w / 2 + form.r), Math.max(0, Math.abs(b.y - form.y) - form.h / 2 + form.r)) - form.r - b.r;
+  const asForm = (b: Bead): Form => ({ x: b.x, y: b.y, w: 2 * b.r, h: 2 * b.r, r: b.r, fill: form.fill, o: 1 });
+  const seen = beads.filter((b) => b.r > 0.5 && b.y + b.r > v.y0 - 60 && b.y - b.r < v.y1 + 60), near = seen.filter((b) => gap(b) < reach * 0.5 && gap(b) > -2 * b.r - 6), free = seen.filter((b) => gap(b) >= 0);
+  return (
+    <g>
+      {free.map((b, i) => <Body key={i} form={asForm(b)} fill={tint(form.fill, c(to), clamp(b.t ?? 0))} lift={0.7} />)}
+      {children(near.length ? joinAll(form, near.map(asForm), reach) : undefined)}
     </g>
   );
 };
@@ -140,7 +184,7 @@ export const Says: FC<{ f: number; says: Say[]; form: Form; film: Film }> = ({ f
         const ats = Array.isArray(s.in) ? s.in : null, first = ats ? ats[0]! : (s.in as number);
         if (s.own || f < first || f >= s.out) return null;
         const colour = s.color === "quiet" ? film.look.quiet ?? tint(form.fill, film.look.ink, 0.62) : c(s.color ?? "ink");
-        const go = s.go === "cut" ? 0 : leave(f, s.out - GO, GO);
+        const go = s.go === "cut" || s.out >= film.frames ? 0 : leave(f, s.out - GO, GO);
         const lines = place(film, s, form);
         if (s.how === "type") return <Typed key={n} f={f} edits={[{ at: first, type: s.say }]} x={lines[0]!.x} y={lines[0]!.y} side={s.side} style={lines[0]!.st} color={colour} />;
         let w = 0;
@@ -157,6 +201,20 @@ export const Says: FC<{ f: number; says: Say[]; form: Form; film: Film }> = ({ f
           });
         });
         return s.go === "up" ? <g key={n} opacity={1 - go} transform={`translate(0 ${-go * s.size * 0.5})`}>{body}</g> : go > 0 ? <Focus key={n} t={1 - go} px={s.size * 0.1}>{body}</Focus> : <g key={n}>{body}</g>;
+      })}
+    </>
+  );
+};
+
+/** A state that goes on being written: "Sent", then "Sent to spam." The words that were there stay where they are, each new one sharpens on its frame in `ats`. x is the left edge. */
+export const Grow: FC<{ f: number; text: string; x: number; y: number; ats: number[]; from: number; to: number; style: Style; color?: string }> = ({ f, text, x, y, ats, from, to, style, color = "ink" }) => {
+  const { look, face } = useWorld(), words = text.split(" ");
+  if (f < from || f >= to) return null;
+  return (
+    <>
+      {words.map((w, n) => {
+        const at = words.slice(0, n).join(" ").length + (n ? 1 : 0), on = ats[Math.min(n, ats.length - 1)]!, hide = [...text].map((_, i) => i).filter((i) => i < at || i >= at + w.length);
+        return f < on ? null : <Focus key={n} t={soft(f, on - 1, ARRIVE) * (1 - leave(f, to - GO, GO))} px={style.size * 0.12}><Type f={f} text={text} x={x} y={y} align="l" {...style} font={style.font ?? face} fill={colourIn(look)(color)} hide={hide} /></Focus>;
       })}
     </>
   );
@@ -242,16 +300,17 @@ export const textAt = (f: number, edits: Edit[], base = "", seed = 1) => typedAt
 /** A line that a hand writes, corrects or fills in. `base` is there from the start; edits type, erase, or put the caret somewhere. Letters behind the caret glide aside. */
 export const Typed: FC<{ f: number; edits: Edit[]; base?: string; x: number; y: number; side?: "l" | "c" | "r"; style: Style; color?: string; caret?: string | null; seed?: number; caretFrom?: number; caretTo?: number; paint?: (i: number, ch: string, id: number) => string | undefined }> = ({ f, edits, base = "", x, y, side = "l", style, color = "ink", caret = "live", seed = 1, caretFrom = 0, caretTo = 1e9, paint }) => {
   const { look, face } = useWorld(), c = colourIn(look), st = { font: face, ...style }, keys = keysOf(edits, seed);
+  const slot = (g: number) => (caret ? style.size * 0.07 * soft(g, caretFrom, 8) * (1 - soft(g, caretTo, 8)) : 0); // a caret inside a word needs a little room of its own
   const pose = (g: number) => {
     const s = typedAt(g, keys, base), text = s.cells.map((q) => q.ch).join("");
     const pos = new Map<number, number>(); let cx = x;
     if (text.trim()) {
       const l = layout(text, st), left = startX(l, x, side, false);
-      l.glyphs.forEach((q) => pos.set(s.cells[q.i]!.id, left + q.x));
+      l.glyphs.forEach((q) => pos.set(s.cells[q.i]!.id, left + q.x + (q.i >= s.at && s.at > 0 ? slot(g) : 0)));
       const before = l.glyphs.filter((q) => q.i < s.at), b = before[before.length - 1], air = style.size * 0.08, spaces = b ? s.at - 1 - b.i : s.at;
       cx = (b ? left + b.x1 + air : left + l.x0 - air) + spaces * style.size * 0.24;
       const after = l.glyphs.find((q) => q.i >= s.at);
-      if (b && after && !spaces) cx = left + (b.x1 + after.x0) / 2;
+      if (b && after && !spaces) cx = left + (b.x1 + after.x0 + slot(g)) / 2;
     }
     return { s, text, pos, cx };
   };
@@ -259,7 +318,7 @@ export const Typed: FC<{ f: number; edits: Edit[]; base?: string; x: number; y: 
   const now = pose(f), count = now.s.cells.length, ahead = [f + 1, f + 2].map(pose), behind = [f - 1, f - 2].map(pose), l = now.text.trim() ? layout(now.text, st) : null;
   const near = behind.some((p) => p.s.cells.length > count) ? behind : ahead.some((p) => p.s.cells.length < count) ? [] : ahead;
   const lagAt = (i: number) => { const id = now.s.cells[i]?.id, v = id === undefined ? undefined : now.pos.get(id); return v === undefined ? 0 : near.reduce((m, p) => m + ((p.pos.get(id!) ?? v) - v) / 3, 0); };
-  const idle = f - now.s.last, on = idle < 14 || Math.floor((idle - 14) / 15) % 2 === 1, h = style.size * 0.98;
+  const idle = f - now.s.last, on = idle < 14 || keys.some((k) => k.f > f && k.f - f < 14) || Math.floor((idle - 14) / 15) % 2 === 1, h = style.size * 0.98;
   return (
     <g>
       {l?.glyphs.map((q) => { const id = now.s.cells[q.i]!.id; return <path key={id} d={q.d} fill={c(paint?.(q.i, q.ch, id) ?? color)} transform={`translate(${now.pos.get(id)! + lagAt(q.i)} ${y})`} />; })}
