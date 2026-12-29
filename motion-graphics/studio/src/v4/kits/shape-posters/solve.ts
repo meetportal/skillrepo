@@ -128,7 +128,10 @@ export const standing = (p: Poster, f: number): Seen[] => {
       const at = a.at + i * (a.step ?? 0), len = a.len ?? 14;
       if (f <= at) return;
       const cur = now.get(s.id)!;
-      const target = { ...cur.shape, ...(typeof a.to === "function" ? a.to(cur.shape, i) : a.to) };
+      const { r: round, ...rest } = (typeof a.to === "function" ? a.to(cur.shape, i) : a.to) ?? {};
+      const target: Shape = { ...cur.shape, ...rest };
+      if (typeof round === "number") { target.r = [round, round, round, round]; if (isDisc(cur.shape)) target.w = target.h = 2 * round; }
+      else if (round) target.r = round;
       const t = run(a.ease, f, at, len), done = f >= at + len;
       if (a.tip) {
         const [px, py] = a.tip.over, w = ((a.tip.turn * t) / 180) * Math.PI, dx = cur.shape.x - px, dy = cur.shape.y - py;
@@ -150,6 +153,7 @@ const swapped = (s: Shape, all: Shape[], x?: Exchange) => {
   return region && s.id !== region.id && all.indexOf(s) > all.indexOf(region) && inside(region, s.x, s.y) ? x.swap[s.fill] ?? s.fill : s.fill;
 };
 
+const EDGES = ["left", "right", "top", "bottom", "point"];
 /** Everything that has to move to turn poster a (as it stands) into poster b. */
 export const solve = (a: Poster, b: Poster): Move[] => {
   const A = standing(a, b.at).map((s) => s.shape), B = b.shapes;
@@ -158,7 +162,7 @@ export const solve = (a: Poster, b: Poster): Move[] => {
   const fillB = new Map(B.map((s) => [s.id, keep ? s.fill : swapped(s, B, b.exchange)]));
   const byId = new Map(A.map((s) => [s.id, s]));
   const kids = new Map<string, Shape[]>(), merges = new Map<string, Shape[]>(), moves: Move[] = [];
-  const usedA = new Set<string>(b.groundFrom ? [b.groundFrom] : []), usedB = new Set<string>();
+  const usedA = new Set<string>(b.groundFrom && !EDGES.includes(b.groundFrom) ? [b.groundFrom] : []), usedB = new Set<string>();
   const link = (s: Shape, t: Shape) => {
     kids.set(s.id, [...(kids.get(s.id) ?? []), t]);
     merges.set(t.id, [...(merges.get(t.id) ?? []), s]);
@@ -168,7 +172,6 @@ export const solve = (a: Poster, b: Poster): Move[] => {
     const [from, to] = m.ground ? [m.from, m.to] : facing(m.from, m.to, m.spin);
     moves.push({ ...m, key: `${m.was ?? "new"}>${m.id ?? "out"}`, from, to, delay: 0 });
   };
-  const EDGES = ["left", "right", "top", "bottom", "point"];
   B.forEach((t, z) => {
     if (t.shift) { push({ id: t.id, from: { ...t, x: t.x + t.shift[0], y: t.y + t.shift[1] }, to: t, fill: fillB.get(t.id)!, fillTo: fillB.get(t.id)!, z0: z, z1: z }); usedB.add(t.id); return; }
     if (t.from === undefined) return;
@@ -183,7 +186,7 @@ export const solve = (a: Poster, b: Poster): Move[] => {
       usedB.add(t.id);
     }
   });
-  if (b.groundFrom && !byId.has(b.groundFrom)) throw new Error(`poster "${b.name}": groundFrom "${b.groundFrom}" is not in poster "${a.name}"`);
+  if (b.groundFrom && !EDGES.includes(b.groundFrom) && !byId.has(b.groundFrom)) throw new Error(`poster "${b.name}": groundFrom "${b.groundFrom}" is not in poster "${a.name}"`);
   for (const side of new Set(Object.values(b.leave ?? {}))) {
     const go = [...new Set(Object.entries(b.leave!).filter((e) => e[1] === side).flatMap(([q]) => pick(A, q)))].filter((q) => !usedA.has(q.id));
     offTogether(go, side).forEach((to, i) => {
@@ -216,11 +219,12 @@ export const solve = (a: Poster, b: Poster): Move[] => {
     const k = `${id}>${t.id}`;
     push({ was: id, id: t.id, from: starts.get(k)!, to: ends.get(k)!, fill: fillA.get(id)!, fillTo: fillB.get(t.id)!, z0: A.findIndex((s) => s.id === id), z1: B.indexOf(t), spin: t.spin });
   }
-  if (b.groundFrom) {
+  if (b.groundFrom && !EDGES.includes(b.groundFrom)) {
     const s = byId.get(b.groundFrom)!;
     push({ was: s.id, from: s, to: cover(s), fill: fillA.get(s.id)!, fillTo: b.ground, z0: -0.5, z1: -0.5, ground: "grows" });
   } else if (a.ground !== b.ground && b.len !== 0 && !moves.some((m) => m.ground === "shrinks")) {
-    push({ from: { ...FRAME, y: ROWS + 0.05, h: 0.1 }, to: FRAME, fill: b.ground, fillTo: b.ground, z0: -0.5, z1: -0.5, ground: "grows" });
+    const e = b.groundFrom ?? "bottom";
+    push({ from: e === "left" || e === "right" ? { ...FRAME, x: e === "left" ? 0 : COLS, w: 0 } : e === "point" ? { ...FRAME, w: 0, h: 0 } : { ...FRAME, y: e === "top" ? 0 : ROWS, h: 0 }, to: FRAME, fill: b.ground, fillTo: b.ground, z0: -0.5, z1: -0.5, ground: "grows" });
   }
   // whoever comes or goes keeps its place between its neighbours: what lay under the floor sinks behind the floor
   const place = (z: number, now: "z0" | "z1", then: "z0" | "z1") => {

@@ -25,7 +25,11 @@ export type Corner = "tl" | "tr" | "br" | "bl";
 const make = (id: string, x: number, y: number, w: number, h: number, r: Corners, fill: string): Shape => ({ id, x, y, w, h, r, turn: 0, fill });
 
 export const disc = (id: string, cx: number, cy: number, r: number, fill: string) => make(id, cx, cy, 2 * r, 2 * r, [r, r, r, r], fill);
-export const ring = (id: string, cx: number, cy: number, r: number, hole: number, fill: string): Shape => ({ ...disc(id, cx, cy, r, fill), hole });
+/** hole is a share of r between 0 and 1, not units. */
+export const ring = (id: string, cx: number, cy: number, r: number, hole: number, fill: string): Shape => {
+  if (hole < 0 || hole >= 1) throw new Error(`ring "${id}": hole is a share of the radius between 0 and 1, not ${hole} units`);
+  return { ...disc(id, cx, cy, r, fill), hole };
+};
 /** Half a disc. cx, cy is the centre of the whole circle, side is the half that is kept. */
 export const half = (id: string, cx: number, cy: number, r: number, side: Side, fill: string) =>
   side === "top" ? make(id, cx, cy - r / 2, 2 * r, r, [r, r, 0, 0], fill)

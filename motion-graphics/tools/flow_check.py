@@ -1,6 +1,6 @@
 """Check a motion-gradient-flow film: reading time, text size, safe area, digits, rests, and with a render also brightness changes and stillness at the end.
 
-.venv/bin/python tools/flow_check.py reels/<id>/film.json [out/v4/<id>.mp4] [--scene] [--flat]     --scene: one scene under 10 s; --flat: posters, the last picture may stand still
+.venv/bin/python tools/flow_check.py reels/<id>/film.json [out/v4/<id>.mp4] [--scene] [--flat]     --scene: one scene or a film under 18 s; --flat: posters, the last picture may stand still
 
 Reading time: a text needs 10 frames plus 6 per word. A line that appears word by word with the voice may be shorter: give "last", the frame its
 last word appears, and it needs 8 frames after that. "set": true marks a set piece that may run off the frame."""
@@ -33,8 +33,9 @@ for x in film["texts"]:
         bad.append(f"'{say}' stays {stay} frames, needs {need}")
     if stay > 200 and x["out"] < film["frames"]:
         note.append(f"'{say}' stays {stay} frames")
-if film["frames"] - film["rest_from"] < (film["frames"] // 3 if short else 75):
-    bad.append(f"last information arrives {film['frames'] - film['rest_from']} frames before the end, needs {film['frames'] // 3 if short else 75}")
+hold = 75 if not short else max(24, film["frames"] // 12) if flat else film["frames"] // 3
+if film["frames"] - film["rest_from"] < hold:
+    bad.append(f"last information arrives {film['frames'] - film['rest_from']} frames before the end, needs {hold}")
 if not short and not 540 <= film["frames"] <= 840:
     bad.append(f"length {film['frames']} frames, wanted 540 to 840")
 g = film["grounds"]

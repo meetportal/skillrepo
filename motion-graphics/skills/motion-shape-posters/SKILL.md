@@ -114,12 +114,12 @@ export const film: Film = {
 };
 ```
 
-- Builders: `disc(id, cx, cy, r, fill)`, `ring(id, cx, cy, r, hole, fill)`, `half(id, cx, cy, r, side, fill)`, `quarter(id, cx, cy, r, corner, fill)` (cx, cy is the centre of the whole circle), `square(id, x, y, s, fill)`, `bar(id, x, y, w, h, fill, round?)`, `leaf(id, x, y, s, "tl" | "tr", fill)` (x, y is the top left corner), `grid(id, cols, rows, fn)`, `share(id, weights, x, y, width, fills, gap)`, `zoomed(shapes, k, from, to)`, `gate(id, x, y, r, side, fill)`, `unbitten(gate, side)`.
+- Builders: `disc(id, cx, cy, r, fill)`, `ring(id, cx, cy, r, hole, fill)` (hole is a share of r, 0 to 1), `half(id, cx, cy, r, side, fill)`, `quarter(id, cx, cy, r, corner, fill)` (cx, cy is the centre of the whole circle), `square(id, x, y, s, fill)`, `bar(id, x, y, w, h, fill, round?)`, `leaf(id, x, y, s, "tl" | "tr", fill)` (x, y is the top left corner), `grid(id, cols, rows, fn)`, `share(id, weights, x, y, width, fills, gap)`, `zoomed(shapes, k, from, to)`, `gate(id, x, y, r, side, fill)`, `unbitten(gate, side)`.
 - Shape extras: `from` (id, ids, `"x*"`, `"ground"`, `"left" "right" "top" "bottom"`, `"point"`), `delay`, `spin` (quarter turns), `melt` (copies that flow instead of cut pieces).
 - Poster: `at`, `len`, `stagger`, `order` (left right top bottom near far diagonal list), `path` (straight grid grid-y arc), `ease` (swing soft glide hand fall in linear), `ground`, `groundFrom`, `leave: { id: side }`, `overlaps`, `exchange`, `still`.
-- **Acts** (`acts` in a poster): `{ id, at, len, ease, step, to }`. `at` is a film frame, `id` one, several or `"x*"`, `step` the frames between them. In `to`, x and y are the shape's **centre** (builders of blocks take the top left corner), `h`, `w`, `r`, `turn`, `fill` can change too; `to: (s, i) => ({ y: s.y + 2 })` moves from where it is. `tip: { over: [x, y], turn: 90 }` tips a block over its corner or swings a sheet round a nail. A series of acts on one shape runs in order.
+- **Acts** (`acts` in a poster): `{ id, at, len, ease, step, to }`. `at` is a film frame, `id` one, several or `"x*"`, `step` the frames between them. In `to`, x and y are the shape's **centre** (builders of blocks take the top left corner), `w`, `h`, `r`, `hole`, `turn`, `fill` can change too, `r: 4.5` grows a disc; `to: (s, i) => ({ y: s.y + 2 })` moves from where it is. `tip: { over: [x, y], turn: 90 }` tips a block over its corner or swings a sheet round a nail. A series of acts on one shape runs in order.
 - Words: one entry is **one line**, y is the baseline, the next line sits 1.05 to 1.15 x size lower; first baseline of a huge word at 3.6 (200 px) to 4.3 (290 px). `at` one frame or one per word, `out`, `in` (rise letter cut), `big`, `mask` (seen only inside a shape), `rides` (travels with a shape; x, y is for the shape's place before its acts), `pairs` (kerning), `set` (may leave the safe area). A line with its own `out` may stay on over several posters.
-- What the solver does without help: same id continues; the rest is matched by colour, distance and size; spare shapes split off or merge into the nearest of the same colour, or use the nearest edge. Name `from` for everything the viewer should follow, and `leave` for everything that should go. For a new ground name `groundFrom`, `from: "ground"` or a block that covers it; without a name the new colour rises from the bottom.
+- What the solver does without help: same id continues; the rest is matched by colour, distance and size; spare shapes split off or merge into the nearest of the same colour, or use the nearest edge. Name `from` for everything the viewer should follow, and `leave` for everything that should go. For a new ground name `groundFrom`, `from: "ground"` or a block that covers it; `groundFrom` also takes an edge (`"top"`); without a name the new colour rises from the bottom. To flood over a pattern that must not move: `groundOver: true` and `leave: { "*": "stay" }`.
 - Cut pieces that wait for a `delay` show their cut: use `melt: true` for them. When many merge into a few, list all shapes of one colour, then all of the other, not in pairs.
 - Later in the list is on top. A shape that comes or goes stays between its neighbours in the list: put a floor last and things sink behind it.
 
@@ -164,7 +164,7 @@ tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <id> <file name> [
 .venv/bin/python tools/flow_check.py reels/<id>/film.json out/v4/<id>_draft.mp4 --flat && .venv/bin/python tools/flashes.py out/v4/<id>_draft.mp4
 ```
 
-A `draft` is half size and silent. `flow_check.py --flat` allows an end that stands still, add `--scene` for a film under 10 s. For work outside `reels/`: copy the starter folder, rename the composition in `entry.ts`, set `id` and `frames` in `film.ts`.
+A `draft` is half size and silent. `flow_check.py --flat` allows an end that stands still (last word 75 frames before the end); `--flat --scene` is for films under 18 s (25 frames, any length). For work outside `reels/`: copy the starter folder, rename the composition in `entry.ts`, set `id` and `frames` in `film.ts`; `--write` makes a new `film.json` wherever you point it.
 
 Own drawing beside the kit: `index.tsx` exports `Film: FC<{ f: number }>` that returns `<Posters film={film} f={f} under={...} over={...}>...</Posters>`; the sheet tool uses it.
 
@@ -176,8 +176,8 @@ Own drawing beside the kit: `index.tsx` exports `Film: FC<{ f: number }>` that r
 - The action below y 13.5 is hidden by the app. Build a floor there and let things stand on it.
 - Falling shapes through a line of type: let the type go first, or arrive when the last one has landed.
 - A disc made `from` the same parent as a tiny one starts as a cloud. Give the tiny one `from: "point"` and a `delay`.
-- Four things change at once: ground, floor, shapes, type. Clear the type first, move one edge, then the shapes.
-- `rest` and `poster_check.ts` take the last frame of a poster. If acts run to the end, give the sheet tool frames by hand and look yourself; moving shapes are not measured.
+- Four things change at once: ground, floor, shapes, type. Clear the type first (`out` 5 to 8 frames before the next `at` when an edge or a shape crosses it), move one edge, then the shapes.
+- `rest` and `poster_check.ts` take the last frame of a poster. If acts run to the end, give the sheet tool frames by hand (`54,114,170`) and look yourself; moving shapes are not measured.
 - The end card is the poster people rework most. Bring the film's main form to it at the largest size of the film and let the name stand clear of it.
 
 ## Not email: three films
