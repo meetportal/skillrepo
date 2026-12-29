@@ -141,6 +141,7 @@ ffmpeg -i out/v4/<id>_draft.mp4 -t 7 -vf "fps=6,scale=230:-1,tile=11x4" -frames:
 - `Field` is a canvas, not SVG: it stands beside `Stage`, never inside. To open a box into the field, put `Field` into an `AbsoluteFill` with `clipPath: inset(top right bottom left)` mixed from the box to -40 px, one `Stage` below, one above. Run past the frame edge: `glide` has a long tail and leaves a hairline.
 - The outlines hold western European letters, quotes and dashes. A missing sign stops the render with its name.
 - `film.json`: `{"frames":600,"rest_from":520,"texts":[{"say":"We draw less.","in":2,"out":56,"size":96,"box":[128,480,720,881]}],"grounds":[["card",0],["field",60]],"bed":[],"sounds":[]}`. `rest_from` is when the last information is in place, `last` on a text is when its last spoken word appears. No digits in `say`, `size` 44 or more. Sounds and bed: see the head of `tools/flow_sound.py`.
+- Reel 233 has no `sounds` or `bed` in its `film.json`. Its sound comes from `tools/flow_b_sound.py studio/src/v4/reel233/timing.ts <out.wav>`; `flow_sound.py` is for films built on the kit.
 
 ## Traps
 
