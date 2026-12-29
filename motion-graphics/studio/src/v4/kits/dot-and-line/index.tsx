@@ -42,8 +42,8 @@ export const Disc: FC<{ q: Dot; before?: Dot; after?: Dot; c: Inks; color?: stri
   const vx = before ? q.x - before.x : 0, vy = before ? q.y - before.y : 0, wx = after.x - q.x, wy = after.y - q.y;
   const v = vx * wx + vy * wy > 0 ? Math.min(Math.hypot(vx, vy), Math.hypot(wx, wy)) : 0;
   const k = 1 + Math.min(0.32, Math.max(0, v / q.r - 0.35) * 0.11), dir = v > 0.01 && k > 1 ? (Math.atan2(vy, vx) * 180) / Math.PI : 0;
-  const fill = color ?? shade(c, q), w = q.ring / c.s;
-  const ring = q.ring > 0.05 && w < q.r;
+  const fill = color ?? shade(c, q), w = mix(Math.min(q.r, q.ring / c.s), q.r, clamp(q.fill));
+  const ring = q.ring > 0.05 && w < q.r - 0.05;
   return (
     <g transform={`translate(${n2(q.x)} ${n2(q.y)}) rotate(${n2(dir)}) scale(${k.toFixed(4)} ${(1 / Math.sqrt(k)).toFixed(4)}) rotate(${n2(q.rot - dir)}) scale(${q.sx} ${q.sy})`} opacity={q.o}>
       {ring ? <circle r={q.r - w / 2} fill="none" stroke={fill} strokeWidth={w} /> : <circle r={q.r} fill={fill} />}
@@ -93,17 +93,17 @@ export const Play: FC<PlayProps> = ({ score, under, over, frame, at }) => {
   const names = Object.keys(score.dots), front = score.front ?? [], wires = Object.keys(score.wires ?? {});
   const drawDot = (name: string, c: Inks) => <Disc key={name} q={dotAt(score, name, f)} before={f > 0 ? dotAt(score, name, f - 1) : undefined} after={dotAt(score, name, f + 1)} c={c} />;
   const drawWire = (name: string, c: Inks) => <Stroke key={name} q={score.wires![name]!(f)} c={c} />;
-  const scene = (c: Inks) => (
+  const scene = (c: Inks, skip?: string) => (
     <>
       <g transform={world}>
         {under?.(f, c)}
-        {wires.filter((n) => !front.includes(n)).map((n) => drawWire(n, c))}
+        {wires.filter((n) => n !== skip && !front.includes(n)).map((n) => drawWire(n, c))}
         {(score.skins ?? []).map(([a, b, reach], i) => { const p = dotAt(score, a, f), d = neck(p, dotAt(score, b, f), reach); return d && <path key={i} d={d} fill={shade(c, p)} />; })}
         {names.filter((n) => !front.includes(n)).map((n) => drawDot(n, c))}
       </g>
       {score.says.map((q, i) => { const s = <Sentence key={i} f={f} q={q} type={score.type} c={c} />; return q.world ? <g key={i} transform={world}>{s}</g> : s; })}
       <g transform={world}>
-        {front.map((n) => (score.dots[n] ? drawDot(n, c) : drawWire(n, c)))}
+        {front.filter((n) => n !== skip).map((n) => (score.dots[n] ? drawDot(n, c) : drawWire(n, c)))}
         {over?.(f, c)}
       </g>
       {frame?.(f, c)}
@@ -141,7 +141,7 @@ export const Play: FC<PlayProps> = ({ score, under, over, frame, at }) => {
         {q && (
           <>
             <defs><clipPath id={id}>{shape}</clipPath></defs>
-            <g clipPath={`url(#${id})`}><rect width={1080} height={1920} fill={tint} />{scene(next)}</g>
+            <g clipPath={`url(#${id})`}><rect width={1080} height={1920} fill={tint} />{scene(next, q.how === "half" ? q.rim : undefined)}</g>
             {dress}
           </>
         )}

@@ -45,8 +45,10 @@ export const ease = (kind: Ease, f: number, at: number, len = LEN[kind]) => {
 export type Dot = {
   x: number; y: number;
   r: number;
-  /** 0 is a full disc, above 0 a ring of this weight in pixels, whatever the zoom */
+  /** 0 is a full disc, above 0 a ring of this weight in frame pixels, whatever the zoom; from disc to ring it empties from the middle, back to 0 it fills */
   ring: number;
+  /** 1 is filled, 0 is the bare ring; follows from `ring`, no need to set it */
+  fill: number;
   o: number;
   /** 0 ink, 1 accent */
   accent: number;
@@ -56,7 +58,7 @@ export type Dot = {
   sx: number; sy: number; rot: number;
 };
 export type DotFn = Fn<Dot>;
-const DOT: Dot = { x: 540, y: 820, r: 24, ring: 0, o: 1, accent: 0, tone: 0, sx: 1, sy: 1, rot: 0 };
+const DOT: Dot = { x: 540, y: 820, r: 24, ring: 0, fill: 1, o: 1, accent: 0, tone: 0, sx: 1, sy: 1, rot: 0 };
 type Moves = { [K in keyof Dot]?: number | Fn<number> };
 export type DotKey = Moves & {
   at: number; len?: number; ease?: Ease;
@@ -68,15 +70,19 @@ export type DotKey = Moves & {
 /** One dot for the whole film. Each key names only what changes and starts from wherever the dot is at that frame, so it cannot jump. */
 export const dot = (start: Partial<Dot>, keys: DotKey[] = []): DotFn => {
   const init = { ...DOT, ...start };
+  if (start.fill === undefined) init.fill = init.ring > 0 ? 0 : 1;
   const sorted = keys.map((k, i) => ({ k, i })).sort((a, b) => a.k.at - b.k.at || a.i - b.i).map((q) => q.k);
   const names = Object.keys(DOT) as (keyof Dot)[];
   const goal = (k: DotKey, p: keyof Dot, f: number): number | undefined => {
-    const v = k[p];
+    let v = k[p];
+    if (p === "ring" && v === 0) v = undefined;
+    if (p === "fill" && v === undefined && k.ring !== undefined) v = k.ring === 0 ? 1 : 0;
     if (v !== undefined) return typeof v === "function" ? v(f) : v;
     if (k.on && (p === "x" || p === "y" || k.all)) return k.on(f)[p];
     return undefined;
   };
   const by = Object.fromEntries(names.map((p) => [p, sorted.filter((k) => goal(k, p, k.at) !== undefined)])) as Record<keyof Dot, DotKey[]>;
+  if (!init.ring && by.ring[0]) init.ring = goal(by.ring[0], "ring", by.ring[0].at)!;
   const froms = new Map<string, number>();
   const from = (p: keyof Dot, i: number): number => {
     const id = `${p}${i}`;
@@ -439,12 +445,12 @@ export const letterOf = (s: Say, type: Style, index: number) => {
   return { ...box, tip };
 };
 /** Name, address and offer for the last scene, one after another. The three stand still once they are there. */
-export const lockup = (o: { at: number; end: number; name?: string; address?: string; offer?: string; x?: number; y?: number; size?: number; small?: number; steps?: [number, number]; hide?: number[]; bare?: number[]; letters?: Say["letters"]; nameOnly?: Partial<Say>; addressAt?: number[]; offerAt?: number[] }): Say[] => {
+export const lockup = (o: { at: number; end: number; name?: string; address?: string; offer?: string; x?: number; y?: number; size?: number; small?: number; steps?: [number, number]; hide?: number[]; bare?: number[]; letters?: Say["letters"]; nameOnly?: Partial<Say>; addressAt?: number[]; offerAt?: number[]; align?: "c" | "l" }): Say[] => {
   const x = o.x ?? 540, y = o.y ?? 830, size = o.size ?? 168, small = o.small ?? 64, [a, b] = o.steps ?? [22, 44];
   return [
-    { text: o.name ?? "Mailinfra", at: o.at, out: o.end, exit: 0, x, y, size, wght: 600, track: -0.035, hide: o.hide, bare: o.bare, letters: o.letters, touch: true, ...o.nameOnly },
-    ...(o.address === "" ? [] : [{ text: o.address ?? "Start free at mailinfra.co", at: o.addressAt ?? o.at + a, out: o.end, exit: 0, x, y: y + size * 0.95, size: small, step: 2 }]),
-    ...(o.offer === "" ? [] : [{ text: o.offer ?? "Pay only when it works.", at: o.offerAt ?? o.at + b, out: o.end, exit: 0, x, y: y + size * 0.95 + small * 1.5, size: small, step: 2, tone: 0.3 }]),
+    { text: o.name ?? "Mailinfra", at: o.at, out: o.end, exit: 0, x, y, size, wght: 600, track: -0.035, align: o.align, hide: o.hide, bare: o.bare, letters: o.letters, touch: true, ...o.nameOnly },
+    ...(o.address === "" ? [] : [{ text: o.address ?? "Start free at mailinfra.co", at: o.addressAt ?? o.at + a, out: o.end, exit: 0, align: o.align, x, y: y + size * 0.95, size: small, step: 2 }]),
+    ...(o.offer === "" ? [] : [{ text: o.offer ?? "Pay only when it works.", at: o.offerAt ?? o.at + b, out: o.end, exit: 0, align: o.align, x, y: y + size * 0.95 + small * 1.5, size: small, step: 2 }]),
   ];
 };
 
@@ -454,7 +460,7 @@ export type Flood = { at: number; to: Side; len?: number } & (
   | { /** a dot grows over the whole frame. The dot is hidden from `at` on and grows back at `back` */ how?: "open"; from: string | P; back?: number }
   | { /** the old ground shrinks into a dot of the film and is that dot from then on */ how: "close"; into: string }
   | { /** a straight edge runs across. angle 0 moves to the right, 90 down */ how: "wipe"; angle?: number }
-  | { /** the new ground lies on one side of a line that moves as you like: a point of it and its direction in degrees; the new ground is on its right hand. Until `until`; then the frame belongs to `then` */ how: "half"; edge: Fn<P & { a: number }>; until: number; then: Side }
+  | { /** the new ground lies on one side of a line that moves as you like: a point of it and its direction in degrees; the new ground is on its right hand. Until `until`; then the frame belongs to `then` */ how: "half"; edge: Fn<P & { a: number }>; until: number; then: Side; /** a line of the film that lies on the edge: it is drawn on the old side only, so the edge stays one clean line */ rim?: string }
 );
 export type View = { x: number; y: number; s: number };
 /** A camera that trails something softly: `lag` frames behind, `lead` frames ahead of it. */

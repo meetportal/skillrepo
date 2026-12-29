@@ -98,7 +98,7 @@ for (let f = 0; f < score.frames; f++) {
     for (const [n, d] of live) {
       if (hides(d) || d.tone > 0.8) continue;
       const g = gap(d.X, d.Y), r = d.r * v.s;
-      if (d.ring > 0.05) { const far = Math.max(...[[b.x0, b.y0], [b.x1, b.y0], [b.x0, b.y1], [b.x1, b.y1]].map(([x, y]) => Math.hypot(x! - d.X, y! - d.Y))); if (far < r - 20) continue; }
+      if (d.ring > 0.05 && d.fill < 0.5) { const far = Math.max(...[[b.x0, b.y0], [b.x1, b.y0], [b.x0, b.y1], [b.x1, b.y1]].map(([x, y]) => Math.hypot(x! - d.X, y! - d.Y))); if (far < r - 20) continue; }
       if (g < r) tell("FAULT", f, `dot ${n} lies on ${name}`);
       else if (g < r + 28) tell("NOTE", f, `dot ${n} comes close to ${name}`);
     }
