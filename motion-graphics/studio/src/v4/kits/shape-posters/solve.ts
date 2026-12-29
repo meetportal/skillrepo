@@ -5,7 +5,7 @@ import { run } from "./motion";
 /** One piece on its way from poster to poster. `was` and `id` are the old and the new shape it belongs to. */
 export type Move = { key: string; was?: string; id?: string; from: Form; to: Form; fill: string; fillTo: string; z0: number; z1: number; ground?: "grows" | "shrinks"; delay: number };
 /** What is drawn in one frame, bottom first. `sweep` is a new colour crossing the shape. */
-export type Item = { key: string; id?: string; was?: string; form: Form; fill: string; sweep?: { fill: string; t: number; angle: number }; /** a cut piece: drawn a hair larger so that no seam shows */ seam?: boolean; /** an act is still moving it */ busy?: boolean };
+export type Item = { key: string; id?: string; was?: string; form: Form; fill: string; sweep?: { fill: string; t: number; angle: number }; /** a cut piece: px of its own colour round it, so that no seam shows */ seam?: number; /** an act is still moving it */ busy?: boolean };
 
 const area = (f: Form) => Math.max(0.01, f.w * f.h);
 const off = (f: Form, side: string): Form => {
@@ -268,7 +268,8 @@ export const stateAt = (film: Film, f: number): State => {
       form = { ...form, x: form.x - dy * s, y: form.y + dx * s };
     } else if (b.ease === "fall" && !m.ground) form = { ...form, x: m.from.x + dx * Math.sqrt(t) };
     const angle = Math.hypot(dx, dy) < 0.05 ? -90 : (Math.atan2(dy, dx) * 180) / Math.PI;
-    const seam = moves.some((q) => q !== m && ((t < 0.3 && q.was === m.was && !!m.was) || (t > 0.7 && q.id === m.id && !!m.id)));
+    const joins = (k: "was" | "id") => !!m[k] && moves.some((q) => q !== m && q[k] === m[k]);
+    const seam = t < 0.3 && joins("was") ? 1.2 : t > 0.7 && joins("id") ? 1.2 + 40 * (1 - t) : undefined;
     const item: Item = alone ? { ...real(one!), key: m.key, was: m.was, fill: one!.busy || one!.shape.fill !== b.shapes.find((s) => s.id === m.id)!.fill ? one!.shape.fill : m.fillTo }
       : { key: m.key, id: m.id, was: m.was, form, seam, fill: t >= 1 ? m.fillTo : m.fill, sweep: m.fill !== m.fillTo && t < 1 ? { fill: m.fillTo, t, angle } : undefined };
     return { item, z: m.ground === "grows" ? -0.5 : t < 0.5 ? m.z0 : m.z1 };
