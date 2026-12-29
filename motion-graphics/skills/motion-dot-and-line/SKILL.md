@@ -100,13 +100,14 @@ Use a device once per film. Marked ones are taken by an example film: use the pa
 | A dot becomes a full stop or the point of an i (243) | it works, it is complete | 17 to 20 | `letterOf`, `hop`, `bare`, `toWorld` |
 | Sentence is pushed, bumped out, found again (244) | the words are a thing too | 6 to 10 a push | `move` on `say` |
 | Dot goes flat, is a dash, comes back (244) | no, minus, pause | 10 | hide the dot, round `wire` from half a pixel to its length while `w` falls from the diameter |
-| Line lies across, dots collect, it tips | judgement, balance lost | 16, 11 degrees are enough | `seesaw`, `steps` |
-| Line bows, leans, turns to something | greeting, attention; it is a line and stays one | 12 down, 8 rest, 14 up | `rod`, `bows`, `aim` |
+| Line lies across, dots collect, it tips (245) | judgement, balance lost | 16, 11 degrees are enough | `seesaw`, `steps` |
+| Line bows, leans, turns to something (245) | greeting, attention; it is a line and stays one | 12 down, 8 rest, 14 up | `rod`, `bows`, `aim` |
+| Line runs along under the words like a finger (245) | reading, attention | the voice | `rod` lying, `x` by `steps` on the word frames |
 | Dot is thrown to a place | delivery | 14 to 18 | `toss` and its `hit` |
 | Dot stands on tiptoe, ducks before it sends (244) | hope, effort; no face needed | 34; 11 | `tiptoe`, `crouch` |
 | Camera goes up and finds what was sent (244) | the reveal, the reason | 34 | `camera`, everything that left is still there |
 | Two dots are the colon of a word (244) | reply, introduction | 18 | `colonOf`, `hide` |
-| Line grows thick until it is the ground | calm takes over | 18 | flood `swell`, `line` |
+| Line grows thick until it is the ground (245) | calm takes over | 18 | flood `swell`, `line` |
 
 Taken by the client's references, never use: polygons turning round a sentence, dust bursting out of a large word, a hill of dots tipping over, a world map, a dot grid that parts, a row of swinging balls, a line that closes a filled circle and then a filled square, a dot hopping out the letters of a name, numbered points joined to letters, a disc with a satellite and a pulse.
 
@@ -202,6 +203,9 @@ Honest times on 4 cores without a graphics card: test under a second, sheet of 5
 
 ## Traps
 
+- **An even row at an even speed strobes**: it moves by half its own spacing in a frame. Let the front ones go first and pull the row apart; give small dots in a row `flex: 0.45` or they look like beans.
+- **Dots first, letters second.** Points and full stops are in place before the word comes in round them; the other way round dots fall across letters. Dots in the bowls of b and o are eyes: a dot in a word needs a job the alphabet knows.
+- A gesture has one meaning and one direction in the whole film.
 - **A barrier that slides away needs somebody behind it**, and that is a new sign to explain. Let the barrier become the somebody, or the way.
 - The reveal in the middle is where critics lost all three films. Show the product as one touch with one visible answer, and give it a third of the time you planned.
 - **Ring with a few dots at the bottom looks like a face or a bowling ball** when there are three. Take four or one. Two dots and a slanted line read as a percent sign: pass quickly or keep one dot away.
