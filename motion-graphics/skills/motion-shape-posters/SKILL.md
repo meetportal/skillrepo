@@ -84,13 +84,13 @@ Each once per film. "Kit" is what to write in `film.ts`.
 | Full stop is a shape | the end of the argument | 8 to 15 | a small `disc` beside a word without its stop |
 | Nearer, further | from the plan to one block and back | 18 to 24 | `zoomed(shapes, k, from, to)`, same ids in both posters |
 | A wall opens | a way out, a door | 10 | `gate(id, x, y, r, side, ground)`, before the act: `unbitten(gate, side)` |
-| The series on a wall | these belong together, one of them is wrong | 24 to 26 for the view | `Wall`, `Hang` in `index.tsx`, see `reel247/index.tsx`; a sheet falls or slides away |
+| The series on a wall | these belong together, one of them is wrong | 24 to 26 for the view | `Wall`, `Hang` in `index.tsx`, see `reel247/index.tsx`; a sheet falls or slides away. Whole pixels for the sheets (306 x 544), or a grey line shows |
 | One block unfolds into many | growth, sharing the work | 10 a block, 4 apart | `unfold(ids, places, parent, at)`, all stand at the first place |
 | Things close up until solid | jam, full, no air | 30 | discs on a grid grow from r 0.4 to touching, then turn into squares of the same cells |
 | Word inside the form | this thing is that | arrives with it | `rides`; x, y belong to the place where the shape comes to rest |
 | Hard cut to stillness | meanwhile, dry | 0 | `len: 0`; type out on the same frame is cut with it |
 
-Taken, do not repeat. 246: two fields with marbles, hail that becomes a pile, the stair of fifteen, the stop that falls out of a large disc. 247: a no entry disc, quarters that fly, ice and envelope, six posters on a wall, the one that falls, houses with a light. 248: streets between blocks, the bite in the wall as a door, the jam that turns solid, offices that slide out of each other.
+Taken, do not repeat. 246: two fields with marbles, hail that becomes a pile, the stair of fifteen, the stop that falls out of a large disc. 247: a no entry disc, round bars that fly, an iceberg and an envelope, six posters on a wall, the one that falls, houses with a light. 248: streets between blocks, the bite in the wall as a door, the jam that turns solid, offices that slide out of each other.
 
 ## Structures for a film
 
@@ -149,7 +149,7 @@ export const film: Film = {
 2. `python3 tools/new_reel.py --from shape-posters --id <NN>-english-<slug> --comp <Name>`. Fill `film.ts` with resting posters only. `poster_sheet.tsx ... rest`. Redesign until each one hangs on the wall.
 3. Add `from`, `leave`, `acts`, words from the voice. Look at every change with step 2.
 4. `poster_check.ts --write` makes `film.json` and keeps the `sounds` and `bed` you write into it by hand; then `flow_sound.py`.
-5. A fresh critic with sheets and rules only. Fix. Draft, `flashes.py`, `flow_check.py`, final.
+5. A fresh critic with sheets and rules only; the examples got 7.4 to 7.9, and every round found real faults, mostly in the middle posters and the end card. Fix. Draft, `flashes.py`, `flow_check.py`, final.
 
 Times on 4 cores: a sheet 2 s, draft 1 minute, final with both copies 3 to 4. A film takes one to three hours, nearly all of it choosing pictures.
 
@@ -170,7 +170,7 @@ tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <id> <file name> [
 .venv/bin/python tools/flow_check.py reels/<id>/film.json out/v4/<id>_draft.mp4 --flat && .venv/bin/python tools/flashes.py out/v4/<id>_draft.mp4
 ```
 
-A `draft` is half size and silent. `flow_check.py --flat` allows an end that stands still (last word 75 frames before the end); `--flat --scene` is for films under 18 s (25 frames, any length). A word counts as read 8 frames after it appears. For work outside `reels/`: copy the starter folder, rename the composition in `entry.ts` (the component in `index.tsx` may keep its name), set `id` and `frames` in `film.ts`; `--write` makes a new `film.json` wherever you point it.
+A `draft` is half size and silent. Flat films need few bits: `CRF=` and `DRIVE_MB=` before `tools/flow_render.sh` set both copies. `flow_check.py --flat` allows an end that stands still (last word 75 frames before the end); `--flat --scene` is for films under 18 s (25 frames, any length). A word counts as read 8 frames after it appears. For work outside `reels/`: copy the starter folder, rename the composition in `entry.ts` (the component in `index.tsx` may keep its name), set `id` and `frames` in `film.ts`; `--write` makes a new `film.json` wherever you point it.
 
 Own drawing beside the kit: `index.tsx` exports `Film: FC<{ f: number }>` that returns `<Posters film={film} f={f} under={...} over={...}>...</Posters>`; the sheet tool uses it.
 

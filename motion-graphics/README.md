@@ -304,6 +304,8 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `232-english-gradient-flow` | English | motion-gradient-flow | a cursor edits the words, then follows the full stop to where they are sent from; voice cut from earlier recordings |
 | `233-english-gradient-flow` | English | motion-gradient-flow | knock, knock: a stranger at the door until the setup is done; no voice |
 | `246-english-shape-posters` | English | motion-shape-posters | two jars, same marbles: all today or a few each day; voice cut from reel 125 |
+| `247-english-shape-posters` | English | motion-shape-posters | never send cold mail from home: six posters hang on a wall as one sentence, then one falls off; no voice |
+| `248-hinglish-shape-posters` | Hinglish | motion-shape-posters | a town with one post office: the streets jam, then many small offices share the work; voice cut from reel 139 |
 
 ## v2 (current)
 
