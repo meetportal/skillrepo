@@ -283,7 +283,7 @@ export const stateAt = (film: Film, f: number): State => {
       const s = Math.sin(Math.PI * t) * 0.22;
       form = { ...form, x: form.x - dy * s, y: form.y + dx * s };
     } else if (b.ease === "fall" && !m.ground) form = { ...form, x: m.from.x + dx * Math.sqrt(t) };
-    const angle = Math.hypot(dx, dy) < 0.05 ? -90 : (Math.atan2(dy, dx) * 180) / Math.PI;
+    const angle = b.shapes.find((s) => s.id === m.id)?.sweep ?? (Math.hypot(dx, dy) < 0.05 ? -90 : (Math.atan2(dy, dx) * 180) / Math.PI);
     const joins = (k: "was" | "id") => !!m[k] && moves.some((q) => q !== m && q[k] === m[k]);
     const seam = t < 0.3 && joins("was") ? 1.2 : t > 0.7 && joins("id") ? 1.2 + 40 * (1 - t) : undefined;
     const item: Item = alone ? { ...real(one!), key: m.key, was: m.was, fill: one!.busy || one!.shape.fill !== b.shapes.find((s) => s.id === m.id)!.fill ? one!.shape.fill : m.fillTo }
