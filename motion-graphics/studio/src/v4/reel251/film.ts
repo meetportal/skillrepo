@@ -93,8 +93,8 @@ export const film: Film = {
     { at: T.one + 8, v: [734, 885, 2.12], len: 22 }, { at: T.lift + 3, v: [540, 960, 1], len: 22 }, { at: T.main, v: [540, BELOW + 947, 1.1], len: 24 }, { at: T.reply, v: [540, BELOW + 960, 1], len: 20 },
   ],
   presses: [
-    { at: T.send, on: btn, depth: 0.08 }, { at: T.ok1, on: btn, depth: 0.05 }, { at: T.ok2, on: btn, depth: 0.05 },
-    { at: T.finger, hold: T.mat - T.finger, on: btn, depth: 0.05 }, { at: T.press, on: btn, depth: 0.06 }, { at: T.okay, on: btn, depth: 0.05 }, { at: T.last, on: btn, depth: 0.04 },
+    { at: T.send, within: btn, depth: 0.08 }, { at: T.ok1, within: btn, depth: 0.05 }, { at: T.ok2, within: btn, depth: 0.05 },
+    { at: T.finger, hold: T.mat - T.finger, within: btn, depth: 0.05 }, { at: T.press, within: btn, depth: 0.06 }, { at: T.okay, within: btn, depth: 0.05 }, { at: T.last, within: btn, depth: 0.04 },
   ],
   grounds: [["ink", 0]],
   fx_db: 9.5,
