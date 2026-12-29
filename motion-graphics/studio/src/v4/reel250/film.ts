@@ -4,11 +4,11 @@ import { Film, hug, inkWidth, styleOf } from "../kits/one-control/film";
 export const T = {
   press: 8, go: 16, sent: 40, read: 80, spam: 120, again: 152, refuse: [168, 176, 184], no: 192, open: 232, stops: [248, 264, 280], fold: 312,
   few: 328, drops: [336, 352, 368], enough: 384, tue: 424, tueGo: 440, wed: 456, wedGo: 472, thu: 488, thuGo: 504, sun: 536, off: 568, land: 604,
-  reply: 610, calm: 660, name: 706, free: 730, pay: 752, nudge: 792, end: 840,
+  reply: 610, calm: 660, name: 706, free: 738, pay: 756, nudge: 788, end: 840,
 };
 const face = "figtree", M = { face };
 export const Y = 820;
-export const S = { all: 176, line: 98, no: 92, send: 150, day: 122, reply: 164, name: 152, free: 104, pay: 58 };
+export const S = { all: 176, line: 98, no: 150, send: 150, day: 122, reply: 164, name: 146, free: 104, pay: 64 };
 const W = (say: string, size: number, air: number) => hug(M, { say, size }, air);
 const width = (say: string, size: number) => inkWidth(say, styleOf(M, { size }));
 /** a space of the typeface at this size, from ink to ink */
@@ -19,7 +19,7 @@ export const LEFT = 540 - sent / 2;
 export const SENDW = pair("Send", "a few", S.send), PAD = 104;
 export const GROW = 0.13;
 const day = (k: number) => ({ w: 800 + 90 * k, h: 236 + 52 * k });
-export const STACK = { w: 900, name: { y: 648, h: 340 }, free: { y: 952, h: 204 }, pay: { y: 1002, h: 304 } };
+export const STACK = { w: 900, name: { y: 648, h: 340 }, free: { y: 950, h: 200 }, pay: { y: 1008, h: 316 } };
 const MUTE = "#E3BC4B";
 
 /* The drops. All: a wall. Few: one at a time. Each day a little more. */
@@ -42,7 +42,7 @@ export const film: Film = {
     { at: T.refuse[0]!, w: 880, h: 336, len: 8 },
     { at: T.refuse[1]!, w: 800, h: 300, len: 8 },
     { at: T.refuse[2]!, w: 720, h: 264, len: 8 },
-    { at: T.no, w: W("No.", S.no, 66), h: 176, len: 16 },
+    { at: T.no, w: W("No.", S.no, 92), h: 264, len: 16 },
     { at: T.open, w: SENDW + 2 * PAD, h: 640, r: 150, len: 20 },
     { at: T.fold, h: 300, r: "full", len: 18 },
     { at: T.enough, w: W("Enough for today.", S.line, 84), h: 220, len: 18 },
@@ -67,9 +67,9 @@ export const film: Film = {
     { say: "Send all", in: 0, out: T.sent + 3, size: S.all, how: "cut" },
     { say: "Sent to everyone.", in: T.sent + 5, out: T.read + 4, size: S.line, own: true },
     { say: "Read by no one.", in: T.read + 8, out: T.spam + 2, size: S.line, own: true },
-    { say: "All in spam.", in: T.spam + 5, out: T.again + 2, size: S.line, dx: -9, color: "on" },
+    { say: "All in spam.", in: T.spam + 5, out: T.again + 2, size: S.line, dx: -9, color: "on", how: "rise" },
     { say: "Send all", in: T.again + 5, out: T.no + 2, size: S.all },
-    { say: "No.", in: T.no + 5, out: T.open + 2, size: S.no, dx: -9 },
+    { say: "No.", in: T.no + 5, out: T.open + 2, size: S.no, dx: -14 },
     { say: "Send a few", in: T.stops[2]! + 18, out: T.enough + 2, size: S.send, own: true },
     { say: "Enough for today.", in: T.enough + 5, out: T.tue + 3, size: S.line, dx: -9, go: "up" },
     { say: "Tuesday", in: T.tue + 5, out: T.wed + 5, size: S.day, own: true },
@@ -78,9 +78,10 @@ export const film: Film = {
     { say: "Sunday.", in: T.sun + 16, out: T.reply + 2, size: S.day, own: true, color: "on" },
     { say: "Someone\nreplied.", in: T.reply + 5, out: T.calm + 2, size: S.reply, lead: 1.06, color: "on" },
     { say: "Patience,\nbuilt in.", in: T.calm + 8, out: T.name + 2, size: S.reply, lead: 1.06, own: true },
-    { say: "Mailinfra.co", in: T.name + 7, out: T.end, size: S.name, own: true },
+    { say: "Mailinfra.co", in: T.name + 11, out: T.end, size: S.name, own: true, dy: -40 },
+    { say: "The setup for cold email.", in: T.name + 22, out: T.end, size: S.pay, wght: 560, dy: 78 },
     { say: "Start free", in: T.free + 13, out: T.end, size: S.free, color: "on", within: "free", edge: "t", dy: 102 },
-    { say: "Pay only when it works.", in: T.pay + 6, out: T.end, size: S.pay, wght: 560, color: "on", within: "free", edge: "t", dy: 212 },
+    { say: "Pay only when it works.", in: T.pay + 5, out: T.end, size: S.pay, wght: 560, color: "on", within: "free", edge: "t", dy: 218 },
   ],
   presses: [
     { at: T.press, hold: T.go - T.press, depth: 0.05 },
@@ -111,7 +112,7 @@ export const film: Film = {
     { f: T.read + 8, s: "tick", note: "D4", db: -25 }, { f: T.read + 12, s: "tap", note: "B3", db: -23 },
     { f: T.spam + 8, s: "deep", note: "E2", db: -21 },
     { f: T.again + 8, s: "tap", note: "D4", db: -25 },
-    ...T.refuse.map((f) => ({ f, s: "rim", db: -21 })),
+    ...T.refuse.flatMap((f, i) => [{ f, s: "rim", db: -21 }, { f: f + 2, s: "stretch", note: ["D4", "B3", "G3"][i]!, to: ["G3", "E3", "D3"][i]!, len: 6, db: -27 }]),
     { f: T.no + 8, s: "thud", note: "E2", db: -18, room: 0.05 },
     // the wheel, slower and lower with every value
     { f: T.open + 8, s: "tap", note: "G3", db: -25 },
@@ -136,6 +137,6 @@ export const film: Film = {
     { f: T.calm + 14, s: "pluck", note: "D5", db: -24, room: 0.3 },
     { f: T.name + 8, s: "tap", note: "G3", db: -23 }, { f: T.name + 8, s: "pluck", note: "G4", db: -23, room: 0.3 },
     { f: T.free + 8, s: "pluck", note: "B4", db: -23, room: 0.3 }, { f: T.pay + 6, s: "pluck", note: "D5", db: -23, room: 0.3 },
-    { f: T.nudge, s: "click", db: -24 }, { f: T.nudge + 2, s: "glass", note: "G5", db: -26, room: 0.4 },
+    { f: T.nudge, s: "click", db: -24 }, { f: T.nudge + 12, s: "glass", note: "G5", db: -24, room: 0.4 },
   ],
 };
