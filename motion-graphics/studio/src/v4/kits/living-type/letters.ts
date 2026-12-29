@@ -285,7 +285,7 @@ export const morphPath = (a: string, b: string, t: number): string => {
     const x = pick(A, solid), y = pick(B, solid);
     for (let i = 0; i < Math.max(x.length, y.length); i++) {
       const dot = (r: P[]): P[] => { const c = heart(r); return r.map(() => c); };
-      const p = x[i] ?? dot(y[i]!), q = y[i] ? turn(p, y[i]!) : dot(p);
+      const p = x[i] ?? dot(y[i]!), e = y[i], q = e ? turn(p, area(p) * area(e) < 0 ? [...e].reverse() : e) : dot(p); // rings drawn the other way round would turn inside out
       out += p.map((v, k) => `${k ? "L" : "M"}${mix(v[0], q[k]![0], t).toFixed(2)} ${mix(v[1], q[k]![1], t).toFixed(2)}`).join("") + "Z";
     }
   }

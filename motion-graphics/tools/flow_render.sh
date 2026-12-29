@@ -14,7 +14,7 @@ cd "$root/studio"
 pids=(); parts=3; step=$(( (n + parts - 1) / parts )); : > "$out/${id}_$mode.txt"
 for ((k = 0; k < parts; k++)); do
   a=$((k * step)); b=$((a + step - 1)); [ $b -ge $n ] && b=$((n - 1))
-  bunx remotion render "$entry" "$comp" "$out/${id}_$mode$k.mp4" --frames=$a-$b --gl=angle --concurrency=2 --muted --log=error --timeout=120000 "${set_[@]}" ${bx[@]+"${bx[@]}"} > "$out/${id}_$mode$k.log" 2>&1 &
+  bunx remotion render "$entry" "$comp" "$out/${id}_$mode$k.mp4" --frames=$a-$b --gl=angle --concurrency=2 --muted --public-dir="${PUBLIC_DIR:-public}" --log=error --timeout=120000 "${set_[@]}" ${bx[@]+"${bx[@]}"} > "$out/${id}_$mode$k.log" 2>&1 &
   pids+=($!); echo "file '${id}_$mode$k.mp4'" >> "$out/${id}_$mode.txt"
 done
 for p in "${pids[@]}"; do wait "$p"; done
