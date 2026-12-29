@@ -6,8 +6,7 @@ import { soft } from "./motion";
 import { extent, Form, pathOf, placeOf, U } from "./form";
 import { change, Item, standing, State, stateAt } from "./solve";
 
-export * from "./film";
-export * from "./form";
+export * from "./data";
 export * from "./motion";
 export * from "./solve";
 export { layout, startX, Type } from "../gradient-flow/type";
