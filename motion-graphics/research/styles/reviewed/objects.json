@@ -1,0 +1,3859 @@
+{
+ "family": "objects",
+ "styles": [
+  {
+   "slug": "letter-swap",
+   "name": "Letter swapped for a thing",
+   "device": "One word stands alone and one of its letters becomes the thing it names: the O is a doughnut, the i is a smile, the round letters look about; then the letter comes back.",
+   "look": "One plain colour ground per word, a small white or ink sans or rounded word in the middle, nothing else; the object is as flat as the letters.",
+   "pattern": "Word as plain type; the one letter acts and is the thing; short rest; hard cut to the next colour with the next word; five to eight words, each with a different kind of joke; one word that only waits; brand name with one acting letter that settles.",
+   "rhythm": "About 3 to 4 seconds per word in the film seen, for us 1.5 to 2.5: read, act in 8 to 14 frames, rest at least 15; hard cuts between grounds.",
+   "fits": "Brand names, benefits in one word, launches.",
+   "complexity": 1,
+   "existing_skill": "motion-word-objects",
+   "status": "keep",
+   "rank": 1,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "note": "motion-word-objects already has this device among many; here it is the whole film. Close to word-acts-itself in type, which uses letters only.",
+   "best": "a4d2dd457a",
+   "links": [
+    {
+     "id": "a4d2dd457a",
+     "url": "https://www.youtube.com/watch?v=ox6WXhL1zwo",
+     "platform": "YouTube",
+     "title": "Animated Words - Motion Graphics - YouTube",
+     "duration": 57.2,
+     "verdict": "match",
+     "taste": 9,
+     "seen": "One small word per plain colour card and each does what it says: a doughnut for the O, a smiley inside smile, dominoes that fall, a moon that rises out of its O, the two o of look as eyes.",
+     "moved_from": null
+    },
+    {
+     "id": "b74e105d90",
+     "url": "https://vimeo.com/30168074",
+     "platform": "Vimeo",
+     "title": "Word as Image",
+     "duration": 175,
+     "verdict": "still",
+     "taste": 8,
+     "seen": "One still: the letters of the word gravity lie tumbled at the foot of an empty white frame.",
+     "moved_from": null
+    },
+    {
+     "id": "a784bffb59",
+     "url": "https://www.behance.net/gallery/149395803/Discovery-Channel-Rebrand",
+     "platform": "Behance",
+     "title": "Discovery Channel Rebrand",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "f0d4d0520e",
+     "url": "https://dribbble.com/shots/2619810-Sport-Expressive-Typography-Hockey",
+     "platform": "Dribbble",
+     "title": "Sport Expressive Typography: Hockey on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "087bf54115",
+     "url": "https://www.youtube.com/watch?v=p4pz5rdsN9c",
+     "platform": "YouTube",
+     "title": "Top Premiere Pro Projects: Scribble - Animated Handwriting Typeface + Free Font",
+     "duration": 54.0,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Preview of an animated handwriting font.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/63894888451437440/",
+     "platform": "Pinterest",
+     "title": "16 Clever Typographic Animations That Visualize The Meanings Of Different Words"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=P9aYlm3nul8",
+     "platform": "YouTube",
+     "title": "Kinetic typography \"inspired by Word As Image\"2013 - YouTube"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Zd37W3CAgI0",
+     "platform": "YouTube",
+     "title": "Kinetic typography \"Inspire Word As Image 2012\" - YouTube"
+    },
+    {
+     "url": "https://www.youtube.com/shorts/-mDkbyjpcH0",
+     "platform": "YouTube",
+     "title": "BOOM · animated typographic poster - YouTube"
+    }
+   ]
+  },
+  {
+   "slug": "logo-shapes-play",
+   "name": "Logo shapes at play",
+   "device": "A mark made of two or three plain shapes keeps turning into recognisable things (a dog, a guitar, a brush) and always comes back to the mark.",
+   "look": "White ground, mark in solid black, sometimes one quick burst of a few muted colours; no lines, no text besides the mark.",
+   "pattern": "A small thing crosses the empty frame; it turns into a disc; the disc and its parts snap into the mark; rest; the parts become one thing after another, each with a rest on the mark between; the parts multiply to a pattern and clear away; one part is late and rolls in last; the mark stands.",
+   "rhythm": "A change of 10 to 16 frames, the thing holds 20 to 30, the mark rests at least 30 every time it returns; three to five turns in 20 seconds.",
+   "fits": "Brand launches, mergers, showing what a company does, sign-offs.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "keep",
+   "rank": 2,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": true,
+   "note": "Not primitives-build-wordmark or living-logo from lines-and-structure: here the finished mark turns into recognisable things and comes back.",
+   "best": "e7a493ca76",
+   "links": [
+    {
+     "id": "e7a493ca76",
+     "url": "https://www.pinterest.com/pin/animation-loops-created-for-the-ball-doggett-merge-launch-2017--71565081572233875/",
+     "platform": "Pinterest",
+     "title": "Ball & Doggett animated logo",
+     "duration": 70.6,
+     "verdict": "match",
+     "taste": 9,
+     "seen": "Three plain black shapes are the letters B&D on white; between rests they turn into a running dog, guitars, brushes, a field of coloured paper shapes and rolling halves, and always come back.",
+     "moved_from": "lettered-balls"
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/544513411189824292/",
+     "platform": "Pinterest",
+     "title": "Shapes Animation Loop"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/loop-logo-animation-graphiclab-on-dribbble--519391769540384814/",
+     "platform": "Pinterest",
+     "title": "Loop Logo Animation: GraphicLab on Dribbble"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/587227238892537407/",
+     "platform": "Pinterest",
+     "title": "Rolling R Motion Graphics: Animation Design Tutorial"
+    }
+   ]
+  },
+  {
+   "slug": "icon-gag",
+   "name": "One icon, one joke",
+   "device": "One flat icon stands alone in a large empty frame, does its one proper thing, and leaves.",
+   "look": "Dark or pale plain ground, icon in thin lines of one accent, a short ground line, one flat tone for light or shadow; or a calm grid of such signs.",
+   "pattern": "Icon still for a moment; it behaves; caption lands; five or six such cards; one icon refuses to move; the icons come together in one row; row closes to the logo.",
+   "rhythm": "Arrive 8 to 10 frames, still 15, action about a second (the lamp goes on and off), still, out in 8; 60 to 90 frames per icon.",
+   "fits": "Feature lists, service overviews, values.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "keep",
+   "rank": 3,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "note": null,
+   "best": "a3119131c4",
+   "links": [
+    {
+     "id": "a3119131c4",
+     "url": "https://www.pinterest.com/pin/icon-lamp-animation--502925483367007736/",
+     "platform": "Pinterest",
+     "title": "Icon Lamp Animation",
+     "duration": 5.9,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "A thin red line lamp on near-black hops in, switches its cone of light on and off, and slides out.",
+     "moved_from": null
+    },
+    {
+     "id": "835d422426",
+     "url": "https://vimeo.com/1043458173",
+     "platform": "Vimeo",
+     "title": "Motion Grid",
+     "duration": 40,
+     "verdict": "still",
+     "taste": 8,
+     "seen": "One still: a calm grid of fifteen flat signs on white, each made of a few simple shapes with one coloured dot on it.",
+     "moved_from": "knolling"
+    },
+    {
+     "id": "dd5d3c1ac1",
+     "url": "https://www.behance.net/gallery/16232721/Animated-Icons-Exercise",
+     "platform": "Behance",
+     "title": "Animated Icons Exercise",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "eca9f75db8",
+     "url": "https://dribbble.com/shots/3362004-Icon-loop-Video-production",
+     "platform": "Dribbble",
+     "title": "Icon loop - Video production on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "a78d28c4c7",
+     "url": "https://dribbble.com/shots/2349572-Animated-icon-set",
+     "platform": "Dribbble",
+     "title": "Animated icon set",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/142215300708225844/",
+     "platform": "Pinterest",
+     "title": "Animated Icons by Ramotion - Dribbble"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/537969117965875514/",
+     "platform": "Pinterest",
+     "title": "Cursive Labs Icon Animated"
+    },
+    {
+     "url": "https://in.pinterest.com/pin/718957528059893173/",
+     "platform": "Pinterest",
+     "title": "BLOCK & TACKLE Motion Design Exploration"
+    }
+   ]
+  },
+  {
+   "slug": "paper-plane",
+   "name": "Paper plane",
+   "device": "A small white plane flies one long curve through an empty frame and leaves two fine lines; words appear where it has just been.",
+   "look": "One saturated or pale ground, white plane with one fold tone, two or three hair-thin trail lines, small sans.",
+   "pattern": "An envelope or sheet is tapped and folds into the plane; it shoots off; first word where it passed; it leaves the frame and the frame stays empty for a beat; it comes back from the other side with the next word; it hovers over its flat shadow and waits; it lands beside the logo.",
+   "rhythm": "About 1.5 seconds per curve, slower at the top, then up to a second of empty frame before it returns; words hold 30 after the pass.",
+   "fits": "Sending, travel, onboarding, newsletters.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "keep",
+   "rank": 4,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "note": null,
+   "best": "4675a2bc14",
+   "links": [
+    {
+     "id": "4675a2bc14",
+     "url": "https://www.pinterest.com/pin/523191681708713514/",
+     "platform": "Pinterest",
+     "title": "Paper Plane",
+     "duration": 3.3,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "A small white paper plane flies one long curve through an empty blue frame, leaves two fine lines behind it, goes out and comes back.",
+     "moved_from": null
+    },
+    {
+     "id": "1a39c41776",
+     "url": "https://in.pinterest.com/pin/986851337089147273/",
+     "platform": "Pinterest",
+     "title": "Envelope to Paper Plane Animation",
+     "duration": 6.8,
+     "verdict": "partly",
+     "taste": 7,
+     "seen": "White line signs on green: a hand taps an envelope, rings go out, the envelope folds into a paper plane and shoots off.",
+     "moved_from": null
+    },
+    {
+     "id": "50315965e3",
+     "url": "https://www.pinterest.com/pin/tiny-paper-airplane-in-motion-graphics--99571841760058040/",
+     "platform": "Pinterest",
+     "title": "Tiny Paper Airplane in Motion Graphics",
+     "duration": 3.5,
+     "verdict": "partly",
+     "taste": 7,
+     "seen": "A folded white plane floats up and down over its flat shadow on light blue; it stays in place.",
+     "moved_from": null
+    },
+    {
+     "id": "b5c080d628",
+     "url": "https://dribbble.com/shots/4295515-Paper-plane-animation-gif",
+     "platform": "Dribbble",
+     "title": "Paper plane animation gif on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "61c4d43715",
+     "url": "https://dribbble.com/shots/6642472-Paper-Airplane-Cloud-Loop",
+     "platform": "Dribbble",
+     "title": "Paper Airplane Cloud Loop on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "18cd869484",
+     "url": "https://dribbble.com/shots/6497695-Paper-Plane",
+     "platform": "Dribbble",
+     "title": "Paper Plane on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "a77ce8b83f",
+     "url": "https://www.youtube.com/watch?v=JpDEI62spI8",
+     "platform": "YouTube",
+     "title": "Simple Paper Plane Design in Modern Vector Look Animation | Green Screen",
+     "duration": 7.0,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Green screen stock of a paper plane that hardly moves.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/paper-airplane-loop-gif-by-slanted-studios--10203536645583854/",
+     "platform": "Pinterest",
+     "title": "Paper Airplane Loop GIF by Slanted Studios"
+    },
+    {
+     "url": "https://in.pinterest.com/pin/564498134519640355/",
+     "platform": "Pinterest",
+     "title": "Flyaway Send Button"
+    }
+   ]
+  },
+  {
+   "slug": "keycap-press",
+   "name": "Keycap press",
+   "device": "A single keycap goes down and every press changes the word beside it.",
+   "look": "Pale grey ground, one cream or white keycap with soft shadow, ink sans, accent on one key only.",
+   "pattern": "Keycap alone, still; first press, first word; four presses in a run, four words; two keys pressed together for the turn; one long press that empties the card; the key carries the brand sign and the address is typed.",
+   "rhythm": "Press 3 frames down and 6 up, word arrives on the bottom of the press; runs of 12 to 18 frames, then a hold of 40.",
+   "fits": "Shortcuts, speed, one step does it, software launches.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "thin",
+   "rank": 5,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "note": null,
+   "best": null,
+   "links": [
+    {
+     "id": "dc89e57020",
+     "url": "https://www.pinterest.com/pin/design-terminology-gif-with-white-keyboard-keys--469429961172849639/",
+     "platform": "Pinterest",
+     "title": "Design Terminology GIF with White Keyboard Keys",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "a37ee98ed2",
+     "url": "https://dribbble.com/shots/657592-Key-gif",
+     "platform": "Dribbble",
+     "title": "Key gif on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "f3a47c273b",
+     "url": "https://dribbble.com/shots/23064674-Interactive-Keyboard-animation",
+     "platform": "Dribbble",
+     "title": "Interactive Keyboard animation on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "33a8615b32",
+     "url": "https://br.pinterest.com/pin/628815166718171714/",
+     "platform": "Pinterest",
+     "title": "Delete button gif",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "545724fe8c",
+     "url": "https://dribbble.com/shots/6119727-Keyboard-Minimal-Animation",
+     "platform": "Dribbble",
+     "title": "Keyboard Minimal Animation 💻 on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "e0024efd2a",
+     "url": "https://www.youtube.com/watch?v=nvbslsbkAEs",
+     "platform": "YouTube",
+     "title": "Mechanical Keyboard (Rendering)",
+     "duration": 5.3,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "3D render of a whole keyboard under a moving light; no key goes down.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://in.pinterest.com/pin/minimal-keyboard-by-bayejidmotion-video--23292123066657379/",
+     "platform": "Pinterest",
+     "title": "Minimal Keyboard [Video]"
+    },
+    {
+     "url": "https://in.pinterest.com/pin/1012254453765715985/",
+     "platform": "Pinterest",
+     "title": "3D Keyboard Animation"
+    },
+    {
+     "url": "https://co.pinterest.com/pin/593982638369273101/",
+     "platform": "Pinterest",
+     "title": "Keypress Button Icon"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/500251471100584150/",
+     "platform": "Pinterest",
+     "title": "New trending GIF on Giphy"
+    }
+   ]
+  },
+  {
+   "slug": "balance-scale",
+   "name": "Two words on a beam",
+   "device": "A plain beam on one point tips under what lies on it, overshoots less and less, and comes level only when the weight is right.",
+   "look": "One dark or pale ground, a beam as a single thick line, a small foot in grey, a disc or a word as weight; no detail at all.",
+   "pattern": "Beam level with one ball; the ball moves off centre and the beam tips; it rolls to the other side, tips further; one word lands left, a heavier one right; a small third one brings it level; the beam becomes the underline of the claim; logo on it.",
+   "rhythm": "One long movement without cuts: swings of 25 to 40 frames that grow and then calm down, level held 45.",
+   "fits": "Trade-offs, price against value, work and life, fairness.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "keep",
+   "rank": 6,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "note": null,
+   "best": "651d69d40b",
+   "links": [
+    {
+     "id": "651d69d40b",
+     "url": "https://ar.pinterest.com/pin/156640893283310015/",
+     "platform": "Pinterest",
+     "title": "Balance in Motion Design Animation",
+     "duration": 10.1,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "White beam on a grey foot, black ground: a small ball rolls along it, the beam tips to and fro and comes level at the end; no words.",
+     "moved_from": null
+    },
+    {
+     "id": "c33ffd4965",
+     "url": "https://www.youtube.com/watch?v=bVXATN0Qh-I",
+     "platform": "YouTube",
+     "title": "Hozier – Eat Your Young | Kinetic Typography Animation (Motion Design)",
+     "duration": 72.2,
+     "verdict": "partly",
+     "taste": 5,
+     "seen": "Lyric film in red, black and cream with rough type; in one passage a money bag and some words tip the two pans of a black scale.",
+     "moved_from": "keycap-press"
+    },
+    {
+     "id": "2a1c9e532f",
+     "url": "https://in.pinterest.com/pin/see-saw-animation--393290979955419915/",
+     "platform": "Pinterest",
+     "title": "See Saw Animation",
+     "duration": 1.9,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "A flat coloured playground seesaw rocks evenly on white; it never finds balance and carries nothing.",
+     "moved_from": null
+    },
+    {
+     "id": "d90602d6ef",
+     "url": "https://dribbble.com/shots/7097666--10-balance-scale-icon-animation-Font-Awesome-series",
+     "platform": "Dribbble",
+     "title": "#10 balance-scale icon animation (Font Awesome series) on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "e9945c8fcc",
+     "url": "https://de.pinterest.com/pin/589901251237808760/",
+     "platform": "Pinterest",
+     "title": "Balance text animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "2c40f55ece",
+     "url": "https://dribbble.com/shots/4869750-See-Saw-Animation",
+     "platform": "Dribbble",
+     "title": "See Saw Animation on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "6ef5985fb8",
+     "url": "https://vimeo.com/139778866",
+     "platform": "Vimeo",
+     "title": "National Grid - Power Responsive - Motion Graphics Animation",
+     "duration": 112,
+     "verdict": "wrong",
+     "taste": 5,
+     "seen": "One still: thin coloured rings and discs beside a small grey line of text; no beam or scale.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/spheres-3d-balancing-on-a-seesaw-bu-in-2022--848436017310844744/",
+     "platform": "Pinterest",
+     "title": "Balancing Spheres 3D on Seesaw"
+    }
+   ]
+  },
+  {
+   "slug": "envelope-letter",
+   "name": "Envelope and letter",
+   "device": "A white envelope comes into the frame, the flap lifts and shows its coloured lining, and a card rises that carries two large words.",
+   "look": "Very pale ground, white envelope cropped by the lower edge, one deep colour for lining and type, cream card, one slab or serif.",
+   "pattern": "Empty ground; envelope rises from below, closed; flap lifts, colour flashes up; card rises half way, first word; all the way, whole line; long rest; it sinks back and the next envelope brings the answer; last card carries the brand.",
+   "rhythm": "Envelope 14 frames, flap 12, card 18, reading hold 50 to 90; the hold is longer than everything before it.",
+   "fits": "Invitations, letters from a founder, announcements, thanks.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "keep",
+   "rank": 7,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "note": null,
+   "best": "a331228702",
+   "links": [
+    {
+     "id": "a331228702",
+     "url": "https://www.pinterest.com/pin/854417360527623735/",
+     "platform": "Pinterest",
+     "title": "Animated Invitation and Envelope",
+     "duration": 11.2,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "A white envelope comes up from below on a pale ground, the flap with dark green lining lifts and a cream card rises with two large words.",
+     "moved_from": null
+    },
+    {
+     "id": "42b05c33c0",
+     "url": "https://www.pinterest.com/pin/envelope-animation-by-maher-azab--88101736448574363/",
+     "platform": "Pinterest",
+     "title": "Envelope Animation",
+     "duration": 2.6,
+     "verdict": "match",
+     "taste": 5,
+     "seen": "A flat airmail envelope on cream opens and three sheets rise out of it; the front one has a smiling face, which is too cute for us.",
+     "moved_from": null
+    },
+    {
+     "id": "b4e09e3b3a",
+     "url": "https://www.youtube.com/watch?v=am_0BxUjXHg",
+     "platform": "YouTube",
+     "title": "Envelope Opening Green Screen | Gold Wax Seal Wedding Invitation Animation",
+     "duration": 5.0,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "Green screen stock: a wax seal breaks, the flap opens and an empty card comes forward.",
+     "moved_from": null
+    },
+    {
+     "id": "272df43a96",
+     "url": "https://dribbble.com/shots/14338109-Envelope-Open-Animation-with-Hearts",
+     "platform": "Dribbble",
+     "title": "Envelope Open Animation with Hearts on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "56c8b941e9",
+     "url": "https://dribbble.com/shots/1787782-You-are-a-winner-of-1000000",
+     "platform": "Dribbble",
+     "title": "You are a winner of $1000000",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "560a8d3b94",
+     "url": "https://dribbble.com/shots/5557502-Mail-Opening-Animation-for-Wedding-Party-Invitation",
+     "platform": "Dribbble",
+     "title": "Mail Opening Animation for Wedding Party Invitation on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "47e3f690e3",
+     "url": "https://www.pinterest.com/pin/108438303500620554/",
+     "platform": "Pinterest",
+     "title": "Animated Mail (Open Envelope)",
+     "duration": 12.2,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Two open envelopes stand almost still on pale blue; only the letters shiver.",
+     "moved_from": null
+    },
+    {
+     "id": "cb0d39d7d0",
+     "url": "https://www.youtube.com/watch?v=Wrp41DxkWvo",
+     "platform": "YouTube",
+     "title": "50 Professional Cinematic Titles, Credits Roll, and Movie Badges | Movie Title",
+     "duration": 43.0,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Preview of a film title pack.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "bin-lid",
+   "name": "Bin with a lid",
+   "device": "A flat bin springs its lid open, things hop in one after another in an arc, the bin rocks once and the lid shuts.",
+   "look": "White ground, bin in one colour with a few white lines, words as small pills or plain discs in two or three tints.",
+   "pattern": "Bin alone, still; the first word appears beside it; the lid flies up; three to five words hop in one behind the other; the bin rocks, lid closes; long still; the lid opens once more and throws one word back; that word grows to the claim; brand.",
+   "rhythm": "Still for about 20 frames, lid 6, hops 10 to 12 and overlapping, rock 12, rest at least 30.",
+   "fits": "What we leave out, myths, clean-up, simplification.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "keep",
+   "rank": 8,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "note": null,
+   "best": "40f46ea3b2",
+   "links": [
+    {
+     "id": "40f46ea3b2",
+     "url": "https://in.pinterest.com/pin/1102889396286026142/",
+     "platform": "Pinterest",
+     "title": "Trash Can Icon Animation",
+     "duration": 4.5,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "One blue flat bin on white: the lid springs up, three coloured balls hop in one after another, the bin rocks and the lid closes.",
+     "moved_from": null
+    },
+    {
+     "id": "c81cce996e",
+     "url": "https://www.pinterest.com/pin/427138345920895698/",
+     "platform": "Pinterest",
+     "title": "Animated Trash/Delete Button",
+     "duration": 3.3,
+     "verdict": "partly",
+     "taste": 5,
+     "seen": "A tiny round button in an empty pale frame; the bin sign lifts its lid while the button turns from red to green and back.",
+     "moved_from": null
+    },
+    {
+     "id": "67975e8d45",
+     "url": "https://www.pinterest.com/pin/616571005212523512/",
+     "platform": "Pinterest",
+     "title": "Micro Interaction Trash/Delete Concept",
+     "duration": 2.9,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "A grey phone list where a row is swiped away and a small bin sign tips its lid for a moment.",
+     "moved_from": null
+    },
+    {
+     "id": "3c7295d013",
+     "url": "https://dribbble.com/shots/11651798-Trash-Bin-Animation",
+     "platform": "Dribbble",
+     "title": "Trash Bin Animation on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "b6d393f768",
+     "url": "https://dribbble.com/shots/3433834-Empty-Trash",
+     "platform": "Dribbble",
+     "title": "Empty Trash on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/delete-icon-to-button-animation--544443042450087594/",
+     "platform": "Pinterest",
+     "title": "Delete Icon with Confirmation"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/empty-trash-by-thijs-de-mooij--675117800383907129/",
+     "platform": "Pinterest",
+     "title": "Best Icons of the Month: White Trash Can Icon Set"
+    }
+   ]
+  },
+  {
+   "slug": "dial-knob",
+   "name": "Knob and dial",
+   "device": "A round knob turns and a ring of small marks round it fills exactly to its angle; the word or level follows.",
+   "look": "Dark or grey ground, one matte round knob with a dot, a ring of short bars in one warm accent, large sans beside or above.",
+   "pattern": "Knob at rest, low word; quarter turn, next word; words pass quickly in one long turn; it goes one step too far; small turn back; the right word locks; knob becomes the dot of the logo.",
+   "rhythm": "Slow, even turns: 60 to 90 frames for a full sweep, marks light up one by one, a stop of 20 at each word, final lock held 50.",
+   "fits": "Control, fine tuning, levels, choosing the right amount.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "keep",
+   "rank": 9,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "note": null,
+   "best": "f7b21d0e4f",
+   "links": [
+    {
+     "id": "a0c9b9a24c",
+     "url": "https://www.pinterest.com/pin/26880929001151298/",
+     "platform": "Pinterest",
+     "title": "Interactive Lighting Design",
+     "duration": 8.6,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "A white round knob on a dark tilted phone turns, and fine marks light up round it one by one, then go out again.",
+     "moved_from": null
+    },
+    {
+     "id": "f7b21d0e4f",
+     "url": "https://www.pinterest.com/pin/281334307955933650/",
+     "platform": "Pinterest",
+     "title": "Animated Knob",
+     "duration": 28.8,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "One dark knob on a grey ground turns up and down again; a ring of small bars round it fills with warm light exactly to its angle.",
+     "moved_from": null
+    },
+    {
+     "id": "49318b08ad",
+     "url": "https://www.pinterest.com/pin/851180398325534635/",
+     "platform": "Pinterest",
+     "title": "40 - Volume Dial in 2021",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "ece957dda9",
+     "url": "https://dribbble.com/shots/6752986-Animated-Knob",
+     "platform": "Dribbble",
+     "title": "Animated Knob on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "fba925ea86",
+     "url": "https://dribbble.com/shots/4522230-Knobs-Gif",
+     "platform": "Dribbble",
+     "title": "Knobs - Gif on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "db13673558",
+     "url": "https://www.youtube.com/watch?v=RjltpY357So",
+     "platform": "YouTube",
+     "title": "Twist Knob Design and Motion Test",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "4b387ec432",
+     "url": "https://www.youtube.com/watch?v=jJf0So0tGvg",
+     "platform": "YouTube",
+     "title": "Motion Graphics Explainer Video for Employee Attendance Tracking | MobiClocks",
+     "duration": 33.0,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Software explainer with stock building sites, screens and an agency badge.",
+     "moved_from": null
+    },
+    {
+     "id": "a62b6061a1",
+     "url": "https://www.youtube.com/watch?v=LcF6ut-1M94",
+     "platform": "YouTube",
+     "title": "Dark Cinematic Background - 100% Free Stock Footage No Copyright",
+     "duration": 10.0,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Stock loop of dark smoke and embers.",
+     "moved_from": null
+    },
+    {
+     "id": "40e135b241",
+     "url": "https://www.youtube.com/watch?v=Zj2-uyJ6BDs",
+     "platform": "YouTube",
+     "title": "Wind Up Gear Clicks 02 Sound Effect | SFX Free for Non-Profit Projects",
+     "duration": 10.3,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Sound clip with a waveform and a subscribe card.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/54606214204396341/",
+     "platform": "Pinterest",
+     "title": "Dribbble - Volume Control"
+    },
+    {
+     "url": "https://mx.pinterest.com/pin/736620082835927968/",
+     "platform": "Pinterest",
+     "title": "Volume Control"
+    }
+   ]
+  },
+  {
+   "slug": "origami-fold",
+   "name": "Folded sheet",
+   "device": "A flat band or sheet folds along thin dotted lines, fold by fold, into a sign, and the name is set beside it.",
+   "look": "Dark grey or pale ground, sheet one tone away from it, one bright accent for the last fold, hairline fold marks, wide spaced sans.",
+   "pattern": "Plain ground; a band lies across it; a dotted line shows the first fold, it folds; second line, second fold; a small block is left; the accent folds out of it; the name arrives letter by letter; for a longer film each fold brings one word before that.",
+   "rhythm": "Whole fold run about 1.5 seconds with 6 to 8 frames per fold, name 20 frames, then rest for as long again.",
+   "fits": "Transformation, craft, step by step, flexible products.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "keep",
+   "rank": 10,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "note": "Close to fold-unfold in lines-and-structure and unfolding-paper in grounds; if all three survive, merge into one.",
+   "best": "66fe574ad9",
+   "links": [
+    {
+     "id": "66fe574ad9",
+     "url": "https://jp.pinterest.com/pin/301037556355053644/",
+     "platform": "Pinterest",
+     "title": "Origami Systems Logo Animation",
+     "duration": 3.2,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "On dark grey a flat band is folded along thin dotted lines into a small block, an orange triangle folds out of it, and the name is set letter by letter beside it; then it rests.",
+     "moved_from": null
+    },
+    {
+     "id": "1b55e9157c",
+     "url": "https://vimeo.com/117647032",
+     "platform": "Vimeo",
+     "title": "Logo Animation",
+     "duration": 15,
+     "verdict": "still",
+     "taste": 6,
+     "seen": "One still: a blue sheet, half folded, lies with soft shadow on a white ground.",
+     "moved_from": null
+    },
+    {
+     "id": "4d6734b691",
+     "url": "https://www.pinterest.com/pin/281686151670522296/",
+     "platform": "Pinterest",
+     "title": "Origami Preloader",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "5829f66bdb",
+     "url": "https://vimeo.com/182415505",
+     "platform": "Vimeo",
+     "title": "Trio Orange - Animation de logo",
+     "duration": 5,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "One still: a 3D landscape of coloured paper facets.",
+     "moved_from": null
+    },
+    {
+     "id": "2c16730f38",
+     "url": "https://vimeo.com/135483923",
+     "platform": "Vimeo",
+     "title": "Roald Dahl Logo Animation",
+     "duration": 15,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "One still: colourful 3D letters of an author's name before clouds.",
+     "moved_from": null
+    },
+    {
+     "id": "6b6ab35e18",
+     "url": "https://www.youtube.com/watch?v=1dWpYKaWL9Y",
+     "platform": "YouTube",
+     "title": "Paper Sound Effects",
+     "duration": 11.6,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Preview of a paper title kit with crumpled sheets.",
+     "moved_from": null
+    },
+    {
+     "id": "daa492d624",
+     "url": "https://www.youtube.com/watch?v=Jnwu4ZhB0ac",
+     "platform": "YouTube",
+     "title": "Free Stock Vídeo Crumpled Paper Background",
+     "duration": 32.3,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Stock loop of crumpled paper.",
+     "moved_from": null
+    },
+    {
+     "id": "1cf231cc44",
+     "url": "https://www.youtube.com/watch?v=H8qNRsXPNcM",
+     "platform": "YouTube",
+     "title": "TOP 5 PAPER MOVING green screen",
+     "duration": 50.5,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Green screen stock of paper balls and sheets.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/431571576773791656/",
+     "platform": "Pinterest",
+     "title": "Origami Logo Animation"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/japanese-origami-logo-animation--434386326577315485/",
+     "platform": "Pinterest",
+     "title": "Japanese Origami Logo Animation"
+    }
+   ]
+  },
+  {
+   "slug": "rubber-stamp",
+   "name": "Rubber stamp",
+   "device": "A stamp comes down, stays a moment, lifts and leaves a clean print; each new print frames the same word in another way.",
+   "look": "White or one pale ground, stamp in two or three flat tones, print in one ink; ring with text, bar, square as frames.",
+   "pattern": "Empty sheet; first stamp, a ring with text; rest; it is replaced by a bar; then a square; a quick row on a stack where each printed sheet flies off; one large print fills the frame; brand mark as last stamp.",
+   "rhythm": "Fall 5 frames, contact 6 to 10, lift 6, print rests 30 or more; three to five prints in all.",
+   "fits": "Approval, promise, done, deadlines, policies.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "keep",
+   "rank": 11,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "note": null,
+   "best": "7d1ee2add4",
+   "links": [
+    {
+     "id": "7d1ee2add4",
+     "url": "https://es.pinterest.com/pin/778841329341738105/",
+     "platform": "Pinterest",
+     "title": "Stamp Animation",
+     "duration": 2.0,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "A flat stamp seen from above at an angle presses on a stack of sheets on rose ground and leaves a heart; the sheet flies off and the next one lies ready.",
+     "moved_from": null
+    },
+    {
+     "id": "1571f382fc",
+     "url": "https://www.youtube.com/watch?v=PjpiTXuWJfM",
+     "platform": "YouTube",
+     "title": "Stamp Your Logo - Motion Graphic - YouTube",
+     "duration": 6.3,
+     "verdict": "match",
+     "taste": 5,
+     "seen": "On white a dark stamp comes down three times and each time leaves the same name in another frame: ring with text, bar, square.",
+     "moved_from": null
+    },
+    {
+     "id": "f47ec961cc",
+     "url": "https://dribbble.com/shots/8344739-Stamp-Animated-Icon",
+     "platform": "Dribbble",
+     "title": "Stamp Animated Icon on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "8bb7e54db9",
+     "url": "https://dribbble.com/shots/11114608-Animated-Stamp-01",
+     "platform": "Dribbble",
+     "title": "Animated Stamp 01 on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "f0b68c5bce",
+     "url": "https://www.youtube.com/watch?v=vgQ6ZgjiJMM",
+     "platform": "YouTube",
+     "title": "Motion Graphics Explainer Video for Product Hunt | Collato",
+     "duration": 52.0,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "Software explainer in violet; no stamp.",
+     "moved_from": null
+    },
+    {
+     "id": "a621a68744",
+     "url": "https://www.youtube.com/watch?v=P1dXp9oCNtk",
+     "platform": "YouTube",
+     "title": ".feast \"Tarot\" - Motion Graphics",
+     "duration": 37.6,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "Dense red and black type film with eyes, hands and suns; no stamp.",
+     "moved_from": null
+    },
+    {
+     "id": "9b6a73457f",
+     "url": "https://www.youtube.com/watch?v=syaR9eVx9pQ",
+     "platform": "YouTube",
+     "title": "Rubber Stamps Animation",
+     "duration": 22.9,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Stock preview of four wooden stamps with a transparent grid.",
+     "moved_from": null
+    },
+    {
+     "id": "20ad09f554",
+     "url": "https://www.youtube.com/watch?v=yFsaesvxIEU",
+     "platform": "YouTube",
+     "title": "Free 4K Rubber Stamp Overlays for Documentaries (+ Redaction & Foley)",
+     "duration": 14.1,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Preview of a stamp and redaction pack in grunge look.",
+     "moved_from": null
+    },
+    {
+     "id": "00edab8420",
+     "url": "https://vimeo.com/211180046",
+     "platform": "Vimeo",
+     "title": "Stamp Animation",
+     "duration": 18,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "One still: photo postage stamps with a postmark on brown paper.",
+     "moved_from": null
+    },
+    {
+     "id": "d3dfc90a83",
+     "url": "https://www.youtube.com/watch?v=XT3hGR8PzGI",
+     "platform": "YouTube",
+     "title": "Stamp logo reveal - 0002",
+     "duration": 6.0,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Template: a photographed hand stamps a logo on a paint blot.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "card-fan",
+   "name": "Cards fan out",
+   "device": "A few equal cards stand open as a fan, the middle one turns over and shows the answer, turns back, and the fan closes to a single card.",
+   "look": "One strong plain ground, white cards with one pattern colour on the back, long soft flat shadow, one sign on the face.",
+   "pattern": "Stack, square on; fan opens; each card shows its word; one lifts out; it turns, other side is the answer; fan closes and is cut twice; last card on top is the logo.",
+   "rhythm": "Fan opens 10 to 14 frames, turn 8, answer held 30 to 45, fan closes in 6 and the single card rests.",
+   "fits": "Choice, offers, teams, options.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "keep",
+   "rank": 12,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "note": "Not card-deck-shuffle from interface: there cards go to the back of a stack, here a fan opens and one card is turned.",
+   "best": "4eeb38ec56",
+   "links": [
+    {
+     "id": "4eeb38ec56",
+     "url": "https://www.pinterest.com/pin/choose-a-card-animation-for-dribbble--271764158755888995/",
+     "platform": "Pinterest",
+     "title": "Choose a card animation for Dribbble",
+     "duration": 3.0,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "Five flat playing cards stand as a fan on a pink ground, the middle one turns over to show its face, turns back, and the fan closes to one card.",
+     "moved_from": null
+    },
+    {
+     "id": "262c2bbee7",
+     "url": "https://x.com/nasm423/status/1795133452016054401",
+     "platform": "X",
+     "title": "\"Little weekend prototype: iMessage style card stack. Always love a good reason to dive into @FacebookOrigami and work through visual + interactive puzzles like this. Here’s a bit about how I built it and a link to download ↓\" / X",
+     "duration": 25.1,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "A hand holds a phone and flicks through a small stack of plain coloured cards; filmed, not a finished picture.",
+     "moved_from": null
+    },
+    {
+     "id": "329afaccef",
+     "url": "https://dribbble.com/shots/14232981-Card-Swipe-Animation",
+     "platform": "Dribbble",
+     "title": "Card Swipe Animation on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "df5e73f894",
+     "url": "https://dribbble.com/shots/6722273-Tarot-Reveal-Animation",
+     "platform": "Dribbble",
+     "title": "Tarot Reveal Animation on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "214a8253fe",
+     "url": "https://www.pinterest.com/pin/29625310035608331/",
+     "platform": "Pinterest",
+     "title": "Playing Card Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "79dd831dbc",
+     "url": "https://dribbble.com/shots/24002503-Queen-of-Hearts-Card-Shuffle-Animation",
+     "platform": "Dribbble",
+     "title": "Queen of Hearts - Card Shuffle Animation on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "fe5518bb41",
+     "url": "https://www.youtube.com/watch?v=BaWrJajJRjA",
+     "platform": "YouTube",
+     "title": "Apple Christmas Ad | 3D Motion Graphics",
+     "duration": 17.2,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "Busy 3D product advert with phones, balls and gifts.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://in.pinterest.com/pin/seamless-loop-animation--112730796955242089/",
+     "platform": "Pinterest",
+     "title": "Seamless loop animation"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/430093833137882787/",
+     "platform": "Pinterest",
+     "title": "Please Wait....."
+    }
+   ]
+  },
+  {
+   "slug": "ticket-tear",
+   "name": "Ticket and stub",
+   "device": "A ticket slides out of a slot, hangs by its row of holes, is torn off and falls away; the next one brings the next words.",
+   "look": "White ground, one long flat slot in a deep colour, one bright ticket with notched corners, bold sans printed on it.",
+   "pattern": "Slot alone; the ticket comes out in two pushes; its words can be read; it tears at the holes and swings away; next ticket, quicker; a small run; one comes out blank and waits; the last carries the brand and is not torn. Leave out the confetti.",
+   "rhythm": "Out 20 frames with one stop, hang 25, tear 5, fall 14.",
+   "fits": "Events, launches with a date, offers, entry and access.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "keep",
+   "rank": 13,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "note": null,
+   "best": "b9c2170be5",
+   "links": [
+    {
+     "id": "b9c2170be5",
+     "url": "https://www.pinterest.com/pin/ticket-animation-v2-by-latham-arnott-on-dribbble--1022528290366364924/",
+     "platform": "Pinterest",
+     "title": "Ticket Animation V2 on Dribbble",
+     "duration": 6.0,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "A yellow ticket comes out of a blue slot on white, hangs, is torn off along the holes and falls; then it is drawn in again and some confetti pops.",
+     "moved_from": null
+    },
+    {
+     "id": "a7b1ea0549",
+     "url": "https://www.pinterest.com/pin/tickets-tickets-arcade-loop-2d-animation--419890365262214683/",
+     "platform": "Pinterest",
+     "title": "Tickets",
+     "duration": 5.8,
+     "verdict": "partly",
+     "taste": 3,
+     "seen": "A strip of yellow tickets with cartoon faces runs out of a slot; none is torn.",
+     "moved_from": null
+    },
+    {
+     "id": "1702141abe",
+     "url": "https://vimeo.com/21015061",
+     "platform": "Vimeo",
+     "title": "From A to B - tear off calendar animation",
+     "duration": 85,
+     "verdict": "still",
+     "taste": 5,
+     "seen": "One still: a tear-off calendar under a black clip, a large number on the sheet; torn paper, not a ticket.",
+     "moved_from": null
+    },
+    {
+     "id": "a88b92aa48",
+     "url": "https://www.pinterest.com/pin/236790892887133098/",
+     "platform": "Pinterest",
+     "title": "Ticket UI Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "4bd8ac9015",
+     "url": "https://www.linkedin.com/posts/kassandrasanch_little-ticket-animation-i-made-forever-ago-activity-7069682539992416256-PSNw",
+     "platform": "LinkedIn",
+     "title": "Little ticket animation I made forever ago with HTML / CSS / a little…",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "273b503f03",
+     "url": "https://x.com/totopc/status/1445101309342879748",
+     "platform": "X",
+     "title": "\"[Figma Basic Animations] Ticket / Coupon Tear to Redeem Animation in @figmadesign https://t.co/uhcmf7USC4\" / X",
+     "duration": 721.7,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Software tutorial about a coupon on a phone.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "folder-open",
+   "name": "Folder opens",
+   "device": "A large flat folder tips its front open so that the sheets show, while a small label above it changes its words; folders swap by a sideways slide.",
+   "look": "Off-white ground, one folder in two tones of one colour with fine grain, small square label, blurred small folders far behind.",
+   "pattern": "Closed folder pops up; it opens; label sets the first two words; slide to a folder in the second colour with the next words; slide back, third words; sheets rise; everything clears; a tidy row of small folders; brand. Use a cursor, not a cartoon hand.",
+   "rhythm": "Quick: about 1 second per folder and label, slides 8 to 10 frames, the final row held 40.",
+   "fits": "Everything in one place, case studies, reports, handovers.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "keep",
+   "rank": 14,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "note": null,
+   "best": "484a41824d",
+   "links": [
+    {
+     "id": "484a41824d",
+     "url": "https://www.pinterest.com/pin/45036065018910616/",
+     "platform": "Pinterest",
+     "title": "Motion inspiration - Windows [Video]",
+     "duration": 4.8,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "A large flat folder on off-white tips open and shows its sheets while a small square label above changes its words; a cartoon hand swipes to a pink one, and it ends on a calm row of small folders.",
+     "moved_from": "desktop-still-life"
+    },
+    {
+     "id": "715e9ac1dc",
+     "url": "https://dribbble.com/shots/5683618-Animated-Folder-Closed-Open",
+     "platform": "Dribbble",
+     "title": "Animated Folder Closed/Open on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "0d2262b49e",
+     "url": "https://dribbble.com/shots/14070972-Archived-mails-folder-animation",
+     "platform": "Dribbble",
+     "title": "Archived mails folder animation on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "26fd59b4d7",
+     "url": "https://dribbble.com/shots/11983664-Folder-Open-Animation",
+     "platform": "Dribbble",
+     "title": "Folder Open Animation on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "27a2f331a6",
+     "url": "https://www.pinterest.com/pin/folder-process-animation-gif--52143308174472693/",
+     "platform": "Pinterest",
+     "title": "Folder Process Animation [GIF]",
+     "duration": 1.0,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Four outline folders with loading rings; none of them opens.",
+     "moved_from": null
+    },
+    {
+     "id": "b6cbce0686",
+     "url": "https://www.youtube.com/watch?v=RqS1QPZt84g",
+     "platform": "YouTube",
+     "title": "Make STUNNING Message Animations in DaVinci Resolve 20",
+     "duration": 83.2,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Software tutorial for message bubbles.",
+     "moved_from": null
+    },
+    {
+     "id": "20a0b34dea",
+     "url": "https://www.youtube.com/watch?v=bwO-5xr_dDQ",
+     "platform": "YouTube",
+     "title": "2781 -  Logo Reveal Flat minimal intro animation any colors",
+     "duration": 25.1,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Logo template preview with placeholder text.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://in.pinterest.com/pin/animation-of-folder-opening-and-closing--769200811419183189/",
+     "platform": "Pinterest",
+     "title": "Animation of folder opening and closing"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/821484788264995635/",
+     "platform": "Pinterest",
+     "title": "Animated Folder Icons"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/document_admin--475270566934016208/",
+     "platform": "Pinterest",
+     "title": "Stunning 3D Folder Display Effect"
+    }
+   ]
+  },
+  {
+   "slug": "looking-eyes",
+   "name": "Two eyes that look",
+   "device": "Two plain discs with pupils look towards the next word before it comes, and blink on the cut.",
+   "look": "Solid ground, two white circles, black pupils, one large sans, no face.",
+   "pattern": "Eyes shut as two lines; open; look left, word arrives there; look right, second word; roll after a moving dot; look straight out; blink, and they sit in the two round letters of the brand.",
+   "rhythm": "Look 5 frames, wait 10 to 15, word 8, blink 4; much stillness.",
+   "fits": "Attention, brand awareness, curiosity, look here.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "thin",
+   "rank": 15,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "note": null,
+   "best": null,
+   "links": [
+    {
+     "id": "2c9d64ff4d",
+     "url": "https://www.pinterest.com/pin/691584086514410471/",
+     "platform": "Pinterest",
+     "title": "Look At Us Eye GIF - Look At Us Eye Looking Around - Discover & Share GIFs",
+     "duration": 3.2,
+     "verdict": "partly",
+     "taste": 3,
+     "seen": "A real eye in black and white on black looks left, right and at us; a photo, single, a little eerie.",
+     "moved_from": null
+    },
+    {
+     "id": "bc63091c80",
+     "url": "https://www.pinterest.com/pin/986851337100366772/",
+     "platform": "Pinterest",
+     "title": "Eye Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "65f3e1e270",
+     "url": "https://www.behance.net/gallery/57014627/OEyedrops-Visual-identity?locale=en_US",
+     "platform": "Behance",
+     "title": "Øyedrops / Visual identity :: Behance",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "330395218f",
+     "url": "https://dribbble.com/shots/19700580-Logo-Animation-for-Video-Creation-Software",
+     "platform": "Dribbble",
+     "title": "Logo Animation for Video Creation Software on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "2a55e20ecb",
+     "url": "https://dribbble.com/shots/3616044-Eye-Logo-Animation",
+     "platform": "Dribbble",
+     "title": "Eye Logo Animation on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "d440250121",
+     "url": "https://www.youtube.com/watch?v=TDC7eVrkduY",
+     "platform": "YouTube",
+     "title": "Kinetic Typography Brand Video | Optious",
+     "duration": 36.4,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Loud agency film with liquid colours and many effects.",
+     "moved_from": null
+    },
+    {
+     "id": "9dc07acbe2",
+     "url": "https://www.youtube.com/watch?v=OzUnqQk4eOg",
+     "platform": "YouTube",
+     "title": "2D Animation Reel 2022",
+     "duration": 69.6,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Reel of a character animator.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/eyes-animation-gif--537265430526363476/",
+     "platform": "Pinterest",
+     "title": "Eyes Animation [GIF]"
+    },
+    {
+     "url": "https://ar.pinterest.com/pin/602778731371841249/",
+     "platform": "Pinterest",
+     "title": "Simple eye graphic design"
+    },
+    {
+     "url": "https://co.pinterest.com/pin/761249143281613891/",
+     "platform": "Pinterest",
+     "title": "Watch out"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/watch-your-steps--98586679330981900/",
+     "platform": "Pinterest",
+     "title": "Steps Design: Motion Graphics Logo with Eyes"
+    }
+   ]
+  },
+  {
+   "slug": "flip-book",
+   "name": "Turning pages",
+   "device": "A small open book lies in the middle; its pages turn one by one, then many in one quick flick, and each spread has one word or sign.",
+   "look": "One plain colour ground with a lot of air, small flat book with dark or red cover, white pages with pale grey blocks.",
+   "pattern": "Cover with title; three slow pages with one word each; quick flick where a tiny drawing moves in the corner; stop on a blank page; one line is set there; last page; back cover with the brand.",
+   "rhythm": "Single pages 8 to 10 frames with 20 to 30 rest, one flick of about 15 frames in which several pages stand fanned, then a long rest.",
+   "fits": "Stories, histories, annual reviews, learning.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "keep",
+   "rank": 16,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "note": null,
+   "best": "f25b469b34",
+   "links": [
+    {
+     "id": "f25b469b34",
+     "url": "https://www.pinterest.com/pin/page-turning--347269821270979256/",
+     "platform": "Pinterest",
+     "title": "Page Turning on Dribbble",
+     "duration": 7.2,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "A small flat book, alone in the middle of a blue ground: pages turn one by one, then many at once in a quick flick, and it comes back to the first spread.",
+     "moved_from": null
+    },
+    {
+     "id": "a861c1b49f",
+     "url": "https://jp.pinterest.com/pin/547680004706863292/",
+     "platform": "Pinterest",
+     "title": "Book Page Flip Animation",
+     "duration": 5.7,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "An open flat book with red cover and long shadow on green; one page after another turns to the left.",
+     "moved_from": null
+    },
+    {
+     "id": "c6acce5afb",
+     "url": "https://dribbble.com/shots/15202687-Booksview-Logo-Animation",
+     "platform": "Dribbble",
+     "title": "Booksview Logo Animation on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "2a58f1c824",
+     "url": "https://dribbble.com/shots/1445412-2-5D-Flip-Book-Run-Cycle",
+     "platform": "Dribbble",
+     "title": "2.5D Flip-Book Run Cycle on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "46f3633b4e",
+     "url": "https://www.youtube.com/watch?v=LzeAlJxmJNs",
+     "platform": "YouTube",
+     "title": "flipmovie - YouTube",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "1387e44b42",
+     "url": "https://www.youtube.com/watch?v=M9mqqg1Q0qA",
+     "platform": "YouTube",
+     "title": "Ultimate Pack - Motion design resources : 32 Transitions",
+     "duration": 52.2,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Preview of a transition pack.",
+     "moved_from": null
+    },
+    {
+     "id": "8dd47103f3",
+     "url": "https://www.youtube.com/watch?v=Nn3hWyLV-BM",
+     "platform": "YouTube",
+     "title": "Apple SaaS Concept - Clean UI Motion Graphics & Product Animation",
+     "duration": 10.0,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Violet concept film with a phone and floating pages.",
+     "moved_from": null
+    },
+    {
+     "id": "a5e39e02c7",
+     "url": "https://www.youtube.com/watch?v=hGc2BjCGLdg",
+     "platform": "YouTube",
+     "title": "Pages turning animation (Book animation) - Adobe after effects",
+     "duration": 5.0,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Green and white test clip of a 3D book opening, made for others to fill.",
+     "moved_from": null
+    },
+    {
+     "id": "ab3f0e9566",
+     "url": "https://www.youtube.com/watch?v=76bo8tbXREk",
+     "platform": "YouTube",
+     "title": "Turn Scripts into Animated Explainer Videos with One Click!",
+     "duration": 16.0,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Advert for animation software with cartoon people.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "sticker-peel",
+   "name": "Sticker on, sticker off",
+   "device": "A flat sticker lies on the ground, a corner curls, the whole sticker is pulled off and falls, and what is under it comes to light.",
+   "look": "Cream or one plain ground, sticker in one accent with thin dark line, pale back of the paper, one flat object or bold word on it.",
+   "pattern": "Sticker with the old claim; still; corner curls; it comes off in one pull and falls out of the frame; empty ground for a beat; the new thing builds itself in the free place; a new sticker frame closes round it; last sticker is the logo.",
+   "rhythm": "Still 25 frames, curl 6, pull 8, empty 10, building up 30 to 40, rest 40.",
+   "fits": "Old claim against new claim, offers, drops, events.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "keep",
+   "rank": 17,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "note": null,
+   "best": "a1c4da14cf",
+   "links": [
+    {
+     "id": "a1c4da14cf",
+     "url": "https://www.pinterest.com/pin/animated-camera-icon-gif--44191640080144793/",
+     "platform": "Pinterest",
+     "title": "Animated Camera Icon {gif}",
+     "duration": 4.8,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "An orange square with a flat camera on cream: the corner curls, the whole square is peeled off and falls away, then the camera draws itself again piece by piece.",
+     "moved_from": "icon-gag"
+    },
+    {
+     "id": "6041393cd4",
+     "url": "https://vimeo.com/566654002",
+     "platform": "Vimeo",
+     "title": "STICKY ICKY on Vimeo",
+     "duration": 47,
+     "verdict": "still",
+     "taste": 4,
+     "seen": "One still: an opened white envelope with a hand-drawn animal on blue; no sticker is peeled in it.",
+     "moved_from": null
+    },
+    {
+     "id": "cf88b6517c",
+     "url": "https://dribbble.com/shots/1363237-UAB-New-Year-Animation",
+     "platform": "Dribbble",
+     "title": "UAB New Year Animation on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "e3927fa9bd",
+     "url": "https://dribbble.com/shots/3070428-Sticker-Peeling",
+     "platform": "Dribbble",
+     "title": "Sticker Peeling",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "88bbd27712",
+     "url": "https://dribbble.com/shots/6684800-Peel-Off-Logo-Animation-Flock-Messaging-App",
+     "platform": "Dribbble",
+     "title": "Peel Off Logo Animation - Flock Messaging App on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "2e2caa1371",
+     "url": "https://www.youtube.com/watch?v=wlycURH2dTU",
+     "platform": "YouTube",
+     "title": "Sticker Peel Animation",
+     "duration": 185.0,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Software tutorial; its first frames show a shoe sticker with a curled corner on a ground of repeated words.",
+     "moved_from": null
+    },
+    {
+     "id": "f65f702f91",
+     "url": "https://www.youtube.com/watch?v=F4arrOsEMaI",
+     "platform": "YouTube",
+     "title": "Stickers And Titles Constructor — Social Toolkit (Ae, Pr, Dr, FCPX)",
+     "duration": 57.7,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Template shop preview.",
+     "moved_from": null
+    },
+    {
+     "id": "c1f763632f",
+     "url": "https://www.youtube.com/watch?v=K6kJ_UPbodY",
+     "platform": "YouTube",
+     "title": "Colorful Sticker Titles — Free AI-Ready Minimal Text Pack, 20 Titles (AE, PR, DR)",
+     "duration": 94.8,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Template shop preview.",
+     "moved_from": null
+    },
+    {
+     "id": "b5a758e6f4",
+     "url": "https://www.youtube.com/watch?v=1jH51Sk5HvQ",
+     "platform": "YouTube",
+     "title": "Free Animated Sticker Titles - Minimal Cartoon Text (Ae, Pr, Dr, FCPX)",
+     "duration": 99.4,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Template shop preview.",
+     "moved_from": null
+    },
+    {
+     "id": "33efae614f",
+     "url": "https://www.youtube.com/watch?v=_zLjIa8D4dE",
+     "platform": "YouTube",
+     "title": "Colorful Sticker Titles - Free Minimal Text Pack, 20 Titles (Ae, Pr, Dr)",
+     "duration": 89.4,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Template shop preview.",
+     "moved_from": null
+    },
+    {
+     "id": "ab72194731",
+     "url": "https://www.youtube.com/watch?v=LBE1sVeB2DY",
+     "platform": "YouTube",
+     "title": "Stickers And Titles Constructor — Social Toolkit for AI Video (AE, PR, DR, FCPX)",
+     "duration": 64.8,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Template shop preview.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://in.pinterest.com/pin/sticker-peel-animation--353814114491839945/",
+     "platform": "Pinterest",
+     "title": "Sticker Peel Animation"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/332773859967075031/",
+     "platform": "Pinterest",
+     "title": "Animated Stickers Loop"
+    },
+    {
+     "url": "https://in.pinterest.com/pin/520236194465970103/",
+     "platform": "Pinterest",
+     "title": "Dunzo - Animated Sticker Pack"
+    }
+   ]
+  },
+  {
+   "slug": "falling-pills",
+   "name": "Falling pills",
+   "device": "Words in pills, tags and discs drop in, knock softly together and lie as a heap at the foot of the frame.",
+   "look": "White ground, pills in ink, one tint and one accent, medium sans at one size.",
+   "pattern": "Short line on top; first pill falls; a dozen follow; heap rests, readable; one pill is picked out and rises; the others drop through the floor; pill becomes the button under the logo.",
+   "rhythm": "Falls 12 to 18 frames, 3 to 5 apart, no bounce above a tenth of the height, rest 45.",
+   "fits": "Many services, topics, too much of everything, skills.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "thin",
+   "rank": 18,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "note": "Close to letters-with-weight in type and gravity-stack in lines-and-structure; the difference is the heap of labelled pills.",
+   "best": null,
+   "links": [
+    {
+     "id": "bd9acad23d",
+     "url": "https://dribbble.com/shots/6317261-Gravity-typography",
+     "platform": "Dribbble",
+     "title": "Gravity typography on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "b92ce84374",
+     "url": "https://www.pinterest.com/pin/ex8-patrik-hbner-generative-design-and-creative-coding-for-brands--11118330319618224/",
+     "platform": "Pinterest",
+     "title": "Pinterest",
+     "duration": 24.3,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "Black splinters fly round a large letter X, Y and V; particle play, no pills.",
+     "moved_from": null
+    },
+    {
+     "id": "24a6172d0c",
+     "url": "https://vimeo.com/40696968",
+     "platform": "Vimeo",
+     "title": "Falling Blocks",
+     "duration": 15,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "One still: red toy bricks lie on grey.",
+     "moved_from": null
+    },
+    {
+     "id": "3fca897e58",
+     "url": "https://www.youtube.com/watch?v=qo0E6if3ieA",
+     "platform": "YouTube",
+     "title": "Pill Station Logo Animation Design 1",
+     "duration": 11.7,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Logo intro with violet light streaks.",
+     "moved_from": null
+    },
+    {
+     "id": "86652d72a1",
+     "url": "https://www.youtube.com/watch?v=U9GRoJFaJ98",
+     "platform": "YouTube",
+     "title": "【MG4You - Motion Graphic】 Pills",
+     "duration": 10.1,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "3D medicine capsules over chemical signs.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/1107252258429972306/",
+     "platform": "Pinterest",
+     "title": "Falling Text with Gravity (Physics2D)"
+    },
+    {
+     "url": "https://in.pinterest.com/pin/803822233532668666/",
+     "platform": "Pinterest",
+     "title": "Kinetic Typography Experiment"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/568298046721128612/",
+     "platform": "Pinterest",
+     "title": "Motion Graphics: White 'My Name is' Text Animation on Blue Background"
+    }
+   ]
+  },
+  {
+   "slug": "letter-tiles",
+   "name": "Letter tiles",
+   "device": "Loose square tiles with one letter each slide together into a word, and the same tiles move on to spell the next one.",
+   "look": "White tiles on a white or warm grey ground, black grotesque capital, soft contact shadow, seen straight from above rather than in 3D.",
+   "pattern": "Loose tiles lie apart; they slide into a word; two tiles change places and it is another word; one tile is pushed out; accent tile comes in; final word; all tiles close up into the brand name.",
+   "rhythm": "Slides 8 to 10 frames, tiles 2 apart, each word rests 24.",
+   "fits": "Small change with a large effect, naming, word games.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "keep",
+   "rank": 19,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "note": null,
+   "best": "d682027cde",
+   "links": [
+    {
+     "id": "d682027cde",
+     "url": "https://www.youtube.com/watch?v=7lVpPoX-yh8",
+     "platform": "YouTube",
+     "title": "Making LILLE City Name with Letter Tiles | Motion Graphics - Envato elements",
+     "duration": 5.0,
+     "verdict": "match",
+     "taste": 5,
+     "seen": "White 3D letter tiles lie loose on a white table, the camera moves over them and five slide together to a city name.",
+     "moved_from": null
+    },
+    {
+     "id": "bb7f2ac95a",
+     "url": "https://www.youtube.com/watch?v=T87s9L9xVo8",
+     "platform": "YouTube",
+     "title": "Scrabble Tiles - Stop Motion - YouTube",
+     "duration": 44.6,
+     "verdict": "match",
+     "taste": 4,
+     "seen": "Home-made stop motion: wooden letter tiles move on a grey table and spell one word after another, now and then pushed by a hand.",
+     "moved_from": null
+    },
+    {
+     "id": "24d0eabdf8",
+     "url": "https://vimeo.com/30740257",
+     "platform": "Vimeo",
+     "title": "Scrabble Stop Motion Animation",
+     "duration": 35,
+     "verdict": "still",
+     "taste": 3,
+     "seen": "One still: a photographed game board with two wooden letter tiles on it.",
+     "moved_from": null
+    },
+    {
+     "id": "ce8ceec16f",
+     "url": "https://vimeo.com/460439398",
+     "platform": "Vimeo",
+     "title": "Rearrange the letters. on Vimeo",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "a35bb5542b",
+     "url": "https://www.pinterest.com/pin/scrabble-animation--712905815994971880/",
+     "platform": "Pinterest",
+     "title": "Scrabble Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "d18447c4ed",
+     "url": "https://vimeo.com/8471158",
+     "platform": "Vimeo",
+     "title": "Scrabble Animation 01 on Vimeo",
+     "duration": 70,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "One still: a photographed empty board game.",
+     "moved_from": null
+    },
+    {
+     "id": "42b697c9bc",
+     "url": "https://www.youtube.com/watch?v=DWYxsu8RQKY",
+     "platform": "YouTube",
+     "title": "Logo Animation Polygon Style: OHCC",
+     "duration": 8.3,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Logo intro with polygons.",
+     "moved_from": null
+    },
+    {
+     "id": "23325fcb23",
+     "url": "https://www.youtube.com/watch?v=hy9yU2aMZt8",
+     "platform": "YouTube",
+     "title": "Thumbnail Bright Letter Icons On Neon Background Playful Display Of Letter Tiles With Social Motifs",
+     "duration": 10.0,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Green screen stock: torn paper letters pop up as a word and go.",
+     "moved_from": null
+    },
+    {
+     "id": "686f968532",
+     "url": "https://www.youtube.com/watch?v=B-sE1D3UGLw",
+     "platform": "YouTube",
+     "title": "Create Epic TRAILER TEXT Animation in Premiere Pro",
+     "duration": 122.3,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Software tutorial for trailer titles.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/184295809722359717/",
+     "platform": "Pinterest",
+     "title": "AD"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/1071645673850515024/",
+     "platform": "Pinterest",
+     "title": "Rolling typo animation"
+    }
+   ]
+  },
+  {
+   "slug": "round-badge",
+   "name": "Round badge",
+   "device": "A seal with type round its edge turns slowly and flips like a coin to change its message.",
+   "look": "Single colour ground, one flat disc, letterspaced capitals on the rim, one sign in the centre.",
+   "pattern": "Rim type sets letter by letter round an empty centre; centre sign lands; badge turns; flip, new message; it shrinks into the corner of a large word as seal; comes back large; brand badge at rest.",
+   "rhythm": "Turn one eighth per second, flip 14 frames, rest 35.",
+   "fits": "Quality marks, anniversaries, guarantees, food and craft.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "thin",
+   "rank": 20,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "note": null,
+   "best": null,
+   "links": [
+    {
+     "id": "67d68bc18e",
+     "url": "https://vimeo.com/78376506",
+     "platform": "Vimeo",
+     "title": "Badge Animation",
+     "duration": 5,
+     "verdict": "still",
+     "taste": 4,
+     "seen": "One still: a detailed round club badge with arrows and ribbons on dark green.",
+     "moved_from": null
+    },
+    {
+     "id": "9dad51d15e",
+     "url": "https://dribbble.com/shots/20414238-Simple-circular-text-animation",
+     "platform": "Dribbble",
+     "title": "Simple circular text animation on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "60360e2b9f",
+     "url": "https://www.youtube.com/watch?v=jYo6yAQ8mvU",
+     "platform": "YouTube",
+     "title": "Spotify Animated Logo Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "73009acd86",
+     "url": "https://dribbble.com/shots/3313758-Spinning-Badge",
+     "platform": "Dribbble",
+     "title": "Spinning Badge on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "a5ccaf036a",
+     "url": "https://dribbble.com/shots/3749075-Badge-Animation",
+     "platform": "Dribbble",
+     "title": "Badge Animation on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "c6fe6ffd01",
+     "url": "https://dribbble.com/shots/4542714-CSS-3D-Transform-Rotating-Badge",
+     "platform": "Dribbble",
+     "title": "CSS 3D Transform Rotating Badge on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "810465cf2a",
+     "url": "https://www.pinterest.com/pin/416371928035839049/",
+     "platform": "Pinterest",
+     "title": "Circle Logo #1 gif",
+     "duration": 1.3,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "A coloured ring gets thinner and thicker on white; no type, no turn.",
+     "moved_from": null
+    },
+    {
+     "id": "b6ac1cc550",
+     "url": "https://www.youtube.com/watch?v=jIPBiCuSn2A",
+     "platform": "YouTube",
+     "title": "Flat Round Logo - Logo Animation  & Video Maker Kolhapur",
+     "duration": 11.2,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Template intro with a ring, crosses and stripes round a logo.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/327918416603389408/",
+     "platform": "Pinterest",
+     "title": "Spinning Circle Animation"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/134474738860249053/",
+     "platform": "Pinterest",
+     "title": "Simple Flipping Logo Animation"
+    },
+    {
+     "url": "https://es.pinterest.com/pin/488359153362175590/",
+     "platform": "Pinterest",
+     "title": "Coin Flip Animation: Gold Coin with Logo"
+    }
+   ]
+  },
+  {
+   "slug": "word-from-things",
+   "name": "Word built from things",
+   "device": "Dozens of equal small discs or things move freely, meet for a moment as a word or sign, and go apart again.",
+   "look": "White ground, one kind of round thing in two dark tones, letters built on a coarse even grid, nothing else.",
+   "pattern": "One disc; a few; many cross the frame; they meet and the word stands; hold; they drop and lie at the foot of the frame; a few rise to a ring or sign; all meet as the brand name.",
+   "rhythm": "Gathering 40 to 60 frames, the word stands at least 40 (in the film seen only an instant, too short), falling 25.",
+   "fits": "Many small parts make the whole, community, saving, craft.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "keep",
+   "rank": 21,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "note": null,
+   "best": "0730ac27f2",
+   "links": [
+    {
+     "id": "0730ac27f2",
+     "url": "https://www.youtube.com/watch?v=IOkre4dEEUU",
+     "platform": "YouTube",
+     "title": "Text Emerges from Chaotic Bouncing Balls - YouTube",
+     "duration": 134.9,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "Dozens of small dark and red balls bounce about on white, meet for an instant as the word HELLO, fall apart, and later meet as a ring.",
+     "moved_from": "lettered-balls"
+    },
+    {
+     "id": "d9fe4b3078",
+     "url": "https://www.youtube.com/watch?v=LQmuMJLKnbk",
+     "platform": "YouTube",
+     "title": "Lego Alphabet Project - YouTube",
+     "duration": 72.0,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "Red toy bricks form one letter of the alphabet after another on dark blue; between them a toy figure walks through.",
+     "moved_from": null
+    },
+    {
+     "id": "ccd707d50a",
+     "url": "https://vimeo.com/178925359",
+     "platform": "Vimeo",
+     "title": "24 Hour Coffee Bean Animation",
+     "duration": 16,
+     "verdict": "still",
+     "taste": 5,
+     "seen": "One still: coffee beans lie as the word coffee on cream between winter branches.",
+     "moved_from": null
+    },
+    {
+     "id": "b411ec96ed",
+     "url": "https://www.pinterest.com/pin/48695239696423635/",
+     "platform": "Pinterest",
+     "title": "Typography Stop Motion",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "e5cf79e2c3",
+     "url": "https://www.youtube.com/watch?v=eH8t7ZQQaNg",
+     "platform": "YouTube",
+     "title": "spotify motion graphics ad",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "9c54d9a173",
+     "url": "https://www.behance.net/gallery/80204613/36-Days-of-Type?locale=en_US",
+     "platform": "Behance",
+     "title": "36 Days of Type",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "7822173982",
+     "url": "https://www.youtube.com/watch?v=6TDYJqoNsGU",
+     "platform": "YouTube",
+     "title": "Motion Graphics Promo Video for Communications Product | Dexatel",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "6cacbe1dcc",
+     "url": "https://www.pinterest.com/pin/stop-motion-video-with-letters-and-objects-creative-ideas--337770040807069856/",
+     "platform": "Pinterest",
+     "title": "Stop Motion Video with Letters and Objects: Creative Ideas",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/typografie--336081190948821723/",
+     "platform": "Pinterest",
+     "title": "Typografie"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Fd0KgKryDa4",
+     "platform": "YouTube",
+     "title": "Tape Type - Stop-Motion Animation Typography - YouTube"
+    }
+   ]
+  },
+  {
+   "slug": "desktop-still-life",
+   "name": "Desktop still life",
+   "device": "File icons, folder names, a caret and a selection frame are placed around large type like ornaments and one of them is moved at a time.",
+   "look": "Off-white ground, one large serif or grotesque word, desktop bits small and flat, one blue or green accent.",
+   "pattern": "Large word with two file icons; a frame is drawn round both; one icon is dragged into the word; a file is renamed and that is the copy; icons line up; all are selected and gone; name of the brand as a file label.",
+   "rhythm": "Placements every 15 to 20 frames, one drag of 25, one hold of 50.",
+   "fits": "Creative studios, tools, portfolios, calls for work.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "thin",
+   "rank": 22,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "note": "The skill motion-retro-desktop is a full old desktop; this would be type first with a few flat bits.",
+   "best": null,
+   "links": [
+    {
+     "id": "4dafde1708",
+     "url": "https://www.pinterest.com/pin/292241463309187724/",
+     "platform": "Pinterest",
+     "title": "Windows folder animation",
+     "duration": 2.6,
+     "verdict": "partly",
+     "taste": 3,
+     "seen": "The old system copy animation: a sheet flies from one pixel folder to the other on magenta; no type.",
+     "moved_from": null
+    },
+    {
+     "id": "0dad13397b",
+     "url": "https://dribbble.com/shots/11048538-Animated-Cursors",
+     "platform": "Dribbble",
+     "title": "Animated Cursors on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "87c279bde4",
+     "url": "https://www.behance.net/gallery/107237695/90s-UX-interface-Motion-design",
+     "platform": "Behance",
+     "title": "90s UX interface",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "8bf4580c86",
+     "url": "https://dribbble.com/shots/6090255-File-Explorer-Icon-Animation",
+     "platform": "Dribbble",
+     "title": "File Explorer Icon Animation on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "31ac3a3e4a",
+     "url": "https://www.youtube.com/watch?v=iF19lWWG6UM",
+     "platform": "YouTube",
+     "title": "Gold orange abstract animation background. Free 4K Video",
+     "duration": 24.0,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Stock loop of golden particles.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "clock-hands",
+   "name": "Clock hands",
+   "device": "Two clock hands sweep round and whatever they pass changes: a word comes, a word goes, the ground turns.",
+   "look": "Pale ground with dark second half, two straight hands, no numerals, small words where hours would be.",
+   "pattern": "Hands at rest as one line; first sweep sets a word at each quarter; fast run through a day with light changing to dark; stop; hands meet on one word; they lie level as underline; logo.",
+   "rhythm": "Sweeps 20 to 45 frames, quick run once, stop held 40.",
+   "fits": "Time saved, opening hours, waiting, daily rhythm.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "thin",
+   "rank": 23,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "note": null,
+   "best": null,
+   "links": [
+    {
+     "id": "35521177af",
+     "url": "https://www.pinterest.com/pin/95771929549635728/",
+     "platform": "Pinterest",
+     "title": "Clock [gif]",
+     "duration": 5.0,
+     "verdict": "partly",
+     "taste": 7,
+     "seen": "A dark flat watch face with one orange hand falls together into an orange disc with a sign and builds itself up again; the hands hardly sweep.",
+     "moved_from": null
+    },
+    {
+     "id": "30217a9a82",
+     "url": "https://www.pinterest.com/pin/558305685054485776/",
+     "platform": "Pinterest",
+     "title": "Clock Animation: Time Rotating Seconds, Hours and Minutes",
+     "duration": 9.0,
+     "verdict": "partly",
+     "taste": 5,
+     "seen": "A white wall clock on teal; the hands run round and its flat shadow travels with the hour, nothing else changes.",
+     "moved_from": null
+    },
+    {
+     "id": "8c03493bc5",
+     "url": "https://vimeo.com/174226879",
+     "platform": "Vimeo",
+     "title": "ClockClock 24 by Humans since 1982",
+     "duration": 62,
+     "verdict": "still",
+     "taste": 8,
+     "seen": "One still: a white wall object with 24 round clocks whose thick black hands together form a wave of lines.",
+     "moved_from": null
+    },
+    {
+     "id": "eb67334d7a",
+     "url": "https://dribbble.com/shots/1578743-Chess-Clock-Animation",
+     "platform": "Dribbble",
+     "title": "Chess Clock Animation on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "4060578606",
+     "url": "https://vimeo.com/51590256",
+     "platform": "Vimeo",
+     "title": "The Mill - Time (2011)",
+     "duration": 229,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "One still with four dark photographic fragments; no clock hands to be seen.",
+     "moved_from": null
+    },
+    {
+     "id": "8c1a90bdf3",
+     "url": "https://www.youtube.com/watch?v=ogIXGMKiQEc",
+     "platform": "YouTube",
+     "title": "Animated Clock with Moving Hands | Red Bezel Minimalist Design | Green Screen | Chroma Key Footage",
+     "duration": 10.0,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Green screen stock of a red wall clock.",
+     "moved_from": null
+    },
+    {
+     "id": "fa2533c970",
+     "url": "https://www.youtube.com/watch?v=TPJlFoX-F2o",
+     "platform": "YouTube",
+     "title": "CLOCK ANIMATION | GREEN SCREEN VIDEO | WALL CLOCK MOVING EFFECT #ClockAnimation",
+     "duration": 12.4,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Green screen stock of clock hands with a subscribe card at the end.",
+     "moved_from": null
+    },
+    {
+     "id": "739c2066ab",
+     "url": "https://www.youtube.com/watch?v=x4DiSHPbHoY",
+     "platform": "YouTube",
+     "title": "Red Analog Clock Animation with Rotating Clock Hand Time Passing on Green Screen Chroma Key Seamless",
+     "duration": 10.0,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Green screen stock of a red line clock.",
+     "moved_from": null
+    },
+    {
+     "id": "4178122bcb",
+     "url": "https://www.youtube.com/watch?v=yBDZ5pZgDdU",
+     "platform": "YouTube",
+     "title": "Happy New Year 2027 Golden Butterfly Clock Animation | Green Screen Animation | AI Generated",
+     "duration": 7.8,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Green screen stock of a golden alarm clock with sparks and a year.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/88805423898174549/",
+     "platform": "Pinterest",
+     "title": "Time motion graphics"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/1126181450618466173/",
+     "platform": "Pinterest",
+     "title": "Clock animation video"
+    },
+    {
+     "url": "https://jp.pinterest.com/pin/707417054001931473/",
+     "platform": "Pinterest",
+     "title": "Timeout + Shot Block: GastaLoops"
+    }
+   ]
+  },
+  {
+   "slug": "padlock-key",
+   "name": "Lock and key",
+   "device": "A padlock floats still, springs open with a tilt, and shuts again; open and shut are the two states of the word beside it.",
+   "look": "One plain ground, lock from ring and block in one colour, small flat shadow under it, three short strokes at the click, bold sans; no face.",
+   "pattern": "Word behind a closed ring; two keys that do not fit; third one turns; shackle springs up; word steps out and grows; lock closes on something else; keyhole becomes the dot of the logo.",
+   "rhythm": "Still 30 frames, opening 5 with a tilt of about ten degrees, open held 20 to 40, closing 5.",
+   "fits": "Privacy, access, membership, unlocks.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "keep",
+   "rank": 24,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "note": null,
+   "best": "da3b0bc37b",
+   "links": [
+    {
+     "id": "da3b0bc37b",
+     "url": "https://www.pinterest.com/pin/675117800372649023/",
+     "platform": "Pinterest",
+     "title": "Lock Icon Loop",
+     "duration": 3.8,
+     "verdict": "match",
+     "taste": 5,
+     "seen": "A yellow outlined padlock floats on coral, springs open with three small strokes, tilts, and closes again.",
+     "moved_from": null
+    },
+    {
+     "id": "57d58be94d",
+     "url": "https://www.pinterest.com/pin/1152358623379062888/",
+     "platform": "Pinterest",
+     "title": "Unlock Animation",
+     "duration": 3.9,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "A yellow padlock with a cartoon face snaps shut and springs open with small sparks; no key and no word.",
+     "moved_from": null
+    },
+    {
+     "id": "c006a124a0",
+     "url": "https://dribbble.com/shots/4937800-Animated-Padlock-Icon",
+     "platform": "Dribbble",
+     "title": "Animated Padlock Icon on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "5135978a15",
+     "url": "https://www.pinterest.com/pin/645914771557383086/",
+     "platform": "Pinterest",
+     "title": "Lock Unlock Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "31aced1d9d",
+     "url": "https://www.youtube.com/watch?v=KSr_P3I1QpM",
+     "platform": "YouTube",
+     "title": "A virtual experience of the world of Hafele - Digital Locks",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "091c3084b4",
+     "url": "https://dribbble.com/shots/19649968-Lock-Unlock-icon-animation",
+     "platform": "Dribbble",
+     "title": "Lock / Unlock icon animation on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/108438303507591465/",
+     "platform": "Pinterest",
+     "title": "Lock - Unlock Framer Animation"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/620511654919193057/",
+     "platform": "Pinterest",
+     "title": "Lock Screen Animation"
+    },
+    {
+     "url": "https://pt.pinterest.com/pin/834573374739968069/",
+     "platform": "Pinterest",
+     "title": "Lock in gif"
+    }
+   ]
+  },
+  {
+   "slug": "pencil-eraser",
+   "name": "Pencil and eraser",
+   "device": "A pencil draws a word or line, an eraser takes out part of it and the correction changes the sense.",
+   "look": "Paper white, graphite line, pencil and eraser as two flat shapes, one accent.",
+   "pattern": "Pencil sets a word; underline; eraser takes one part out, small crumbs fall; new part is written; quick row of small drawings in one line; everything rubbed out but one word; brand drawn in one stroke.",
+   "rhythm": "Writing 25 to 35 frames, erasing 14, pause 12 before the correction.",
+   "fits": "Drafts, better versions, design, education.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "thin",
+   "rank": 25,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "note": null,
+   "best": "64298e6780",
+   "links": [
+    {
+     "id": "64298e6780",
+     "url": "https://www.youtube.com/watch?v=ccmhvtN_Ujo",
+     "platform": "YouTube",
+     "title": "Pencil & Eraser (Stop Motion Animation Short Film)",
+     "duration": 98.3,
+     "verdict": "match",
+     "taste": 4,
+     "seen": "Stop motion on brown paper: a pencil writes a sentence word by word, then a red eraser comes in and takes an interest in the last word.",
+     "moved_from": null
+    },
+    {
+     "id": "dad5abad46",
+     "url": "https://www.youtube.com/watch?v=3eR8M5HVaeM",
+     "platform": "YouTube",
+     "title": "PENCIL, ERASER",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "a016563fc2",
+     "url": "https://www.pinterest.com/pin/pen-pencil-loop-animation--259027416064100195/",
+     "platform": "Pinterest",
+     "title": "Pen & Pencil Loop Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "1a89111855",
+     "url": "https://www.youtube.com/watch?v=f9HrK52NRik",
+     "platform": "YouTube",
+     "title": "Pencil and eraser have a talk",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "f09c37df0a",
+     "url": "https://dribbble.com/shots/2534343-Draw-Erase",
+     "platform": "Dribbble",
+     "title": "Draw & Erase",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "73cee52342",
+     "url": "https://dribbble.com/shots/4637227-Pencil-draw-and-erase-loop",
+     "platform": "Dribbble",
+     "title": "Pencil draw and erase loop on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "822b9db204",
+     "url": "https://www.pinterest.com/pin/via-giphy--482729653806439050/",
+     "platform": "Pinterest",
+     "title": "School Pencil GIF",
+     "duration": 9.9,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "A flat pencil goes in and out of a sharpener with a face; nothing is drawn or erased.",
+     "moved_from": null
+    },
+    {
+     "id": "d1f24e69f4",
+     "url": "https://www.youtube.com/watch?v=vG3NRNL77mI",
+     "platform": "YouTube",
+     "title": "결정 | Motion Design Personal Project",
+     "duration": 30.0,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Heavy heat-colour 3D film with one large word at the end.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/655907133221698362/",
+     "platform": "Pinterest",
+     "title": "A Pen That Draws Itself"
+    },
+    {
+     "url": "https://in.pinterest.com/pin/pencil-animation--10203536642693140/",
+     "platform": "Pinterest",
+     "title": "Pencil Animation"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/281052832971381831/",
+     "platform": "Pinterest",
+     "title": "Draw Pin - Rebound"
+    }
+   ]
+  },
+  {
+   "slug": "sticky-notes",
+   "name": "Notes from the pad",
+   "device": "One square pad stays in the middle and each note peeled away uncovers the next word.",
+   "look": "Plain ground, one square in the accent tint, handwriting-free bold sans, curled lower edge.",
+   "pattern": "Pad with first word; peel, second; three quick peels; one note is stuck beside the pad and stays; more join it into a sentence; pad is empty; last note is the brand.",
+   "rhythm": "Peel 9 frames, quick run of 14 per note, sentence holds 60.",
+   "fits": "Priorities, to-dos, reminders, workshops.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "thin",
+   "rank": 26,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "note": null,
+   "best": null,
+   "links": [
+    {
+     "id": "12e60ad0eb",
+     "url": "https://www.pinterest.com/pin/postit-note-stop-motion--869476271785750102/",
+     "platform": "Pinterest",
+     "title": "Post-it Note Stop Motion",
+     "duration": 132.9,
+     "verdict": "partly",
+     "taste": 3,
+     "seen": "Home video: a pad with handwritten words is peeled for the titles, then hundreds of notes on a wall form signs round a person.",
+     "moved_from": null
+    },
+    {
+     "id": "4a00baf140",
+     "url": "https://vimeo.com/598239137",
+     "platform": "Vimeo",
+     "title": "Post It on Vimeo",
+     "duration": 15,
+     "verdict": "still",
+     "taste": 4,
+     "seen": "One still: twelve orange and brown notes with handwritten numbers lie as a clock on yellow.",
+     "moved_from": null
+    },
+    {
+     "id": "544a3f7b08",
+     "url": "https://dribbble.com/shots/11285069--23-Sticky-Notes-Interaction",
+     "platform": "Dribbble",
+     "title": "#23 Sticky Notes Interaction on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "d18d7a522b",
+     "url": "https://uk.pinterest.com/pin/707628160190707170/",
+     "platform": "Pinterest",
+     "title": "Sticky Note Stop Motion , #animationideasforbeginners #motion #Note #Sticky #Stop",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "0f4f482ea3",
+     "url": "https://vimeo.com/35224982",
+     "platform": "Vimeo",
+     "title": "Post-It, Galeria Melissa, Brazil",
+     "duration": 58,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "One still: a picture of a wall covered with notes.",
+     "moved_from": null
+    },
+    {
+     "id": "3606c33c88",
+     "url": "https://www.pinterest.com/pin/311381761734493152/",
+     "platform": "Pinterest",
+     "title": "Digital Sticky Notes Animation",
+     "duration": 17.6,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Mock-up of a note app; nothing is peeled.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://in.pinterest.com/pin/654288652148508227/",
+     "platform": "Pinterest",
+     "title": "Post-it"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/422281210289706/",
+     "platform": "Pinterest",
+     "title": "Post-it"
+    },
+    {
+     "url": "https://br.pinterest.com/pin/173529391877463009/",
+     "platform": "Pinterest",
+     "title": "DEADLINE post-it stop motion - YouTube"
+    }
+   ]
+  },
+  {
+   "slug": "filling-glass",
+   "name": "Glass that fills",
+   "device": "A flat level rises in a glass, cup or letter and the words follow the level.",
+   "look": "One pale ground, outline vessel, one flat liquid colour, small sans at the rim.",
+   "pattern": "Empty glass, small word; first pour to a third, word changes; second pour; it stops just under the rim; one drop more and it stands above it; the glass is emptied in one tilt; the liquid is the ground of the logo.",
+   "rhythm": "Pours 25 to 35 frames with one soft swell, stops held 25.",
+   "fits": "Progress, enough and too much, energy, food and drink.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "thin",
+   "rank": 27,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "note": null,
+   "best": null,
+   "links": [
+    {
+     "id": "d2b57e0fab",
+     "url": "https://es.pinterest.com/pin/722827808977723102/",
+     "platform": "Pinterest",
+     "title": "Motion Graphics: Bottles Filling with Liquid GIF",
+     "duration": 6.1,
+     "verdict": "partly",
+     "taste": 3,
+     "seen": "Yellow liquid rises in outlined bottles for a third of the loop, then a machine and a cartoon face follow.",
+     "moved_from": null
+    },
+    {
+     "id": "05530c5fc4",
+     "url": "https://dribbble.com/shots/2129973-Cup-Loader-CSS-Animation",
+     "platform": "Dribbble",
+     "title": "Cup Loader CSS Animation on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "20153d7b2b",
+     "url": "https://jp.pinterest.com/pin/534380312058180814/",
+     "platform": "Pinterest",
+     "title": "Wine Time Motion Graphics",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "37d1d9aa84",
+     "url": "https://www.youtube.com/watch?v=SgmuplXU2iY",
+     "platform": "YouTube",
+     "title": "Best SaaS Product Launch Ad Video | LangEase",
+     "duration": 33.0,
+     "verdict": "wrong",
+     "taste": 5,
+     "seen": "Software launch film with small words, a progress bar and screens; no glass.",
+     "moved_from": null
+    },
+    {
+     "id": "eaaf418357",
+     "url": "https://www.youtube.com/watch?v=gCfCN4e9euY",
+     "platform": "YouTube",
+     "title": "Glass filling with liquid Animation",
+     "duration": 273.8,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Software tutorial; only its first card shows three glasses filling.",
+     "moved_from": null
+    },
+    {
+     "id": "f4fbe8fea8",
+     "url": "https://www.pinterest.com/pin/139330182210372674/",
+     "platform": "Pinterest",
+     "title": "Glass filling with liquid Animation",
+     "duration": 273.8,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "The same software tutorial as the YouTube link.",
+     "moved_from": null
+    },
+    {
+     "id": "eb60d249b0",
+     "url": "https://www.youtube.com/watch?v=S56q3ga7rbA",
+     "platform": "YouTube",
+     "title": "Motion Graphic Assignment (Baileys) #1",
+     "duration": 8.4,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Photos of bottles fade into each other on black.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://in.pinterest.com/pin/daily-ui-76-loading-water-glass-animation--422281208188942/",
+     "platform": "Pinterest",
+     "title": "Daily UI 76: Loading Water Glass Animation"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/too-much-by-matfab--492649953418294/",
+     "platform": "Pinterest",
+     "title": "Too much by mat&fab"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/681169512380684782/",
+     "platform": "Pinterest",
+     "title": "Dribbble - Pour Carefully"
+    }
+   ]
+  },
+  {
+   "slug": "knolling",
+   "name": "Laid out in order",
+   "device": "Loose small objects slide and turn at right angles into a tidy flat-lay with one gap left for the word.",
+   "look": "One matt ground seen from straight above, small flat objects with equal spacing, one sans.",
+   "pattern": "Objects lie in disorder; one is set straight; the others follow in groups; a gap stays; the word goes into it; one object is exchanged for another; all slide out to the edges and the brand remains.",
+   "rhythm": "Moves 14 frames in groups 4 apart, order held 60.",
+   "fits": "What is in the kit, preparation, order, makers.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "thin",
+   "rank": 28,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "note": null,
+   "best": null,
+   "links": [
+    {
+     "id": "8082d1bb41",
+     "url": "https://www.pinterest.com/pin/356980707947296523/",
+     "platform": "Pinterest",
+     "title": "Flatlay Animation",
+     "duration": 3.8,
+     "verdict": "partly",
+     "taste": 5,
+     "seen": "Flat-lay photo on yellow: two cosmetic products slide in and turn upright into the free middle, then leave; the rest stays put.",
+     "moved_from": null
+    },
+    {
+     "id": "c12ad5ddd6",
+     "url": "https://vimeo.com/137503137",
+     "platform": "Vimeo",
+     "title": "Poppin - Table Top - Stop Motion",
+     "duration": 47,
+     "verdict": "still",
+     "taste": 5,
+     "seen": "One still: red, white and turquoise desk objects stand tidily on white.",
+     "moved_from": null
+    },
+    {
+     "id": "9d925c6dd7",
+     "url": "https://www.youtube.com/watch?v=4xJ5su62eMk",
+     "platform": "YouTube",
+     "title": "90 Degrees: A Video About Knolling - YouTube",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "9df2db472f",
+     "url": "https://www.youtube.com/watch?v=4s9KLukhXdk",
+     "platform": "YouTube",
+     "title": "Motion Graphics Portfolio | 2025",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "08f53b5b81",
+     "url": "https://www.youtube.com/watch?v=BePoG2ONkTw",
+     "platform": "YouTube",
+     "title": "Mobile Apps Motion Graphics Ad",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "20dfabd35d",
+     "url": "https://www.youtube.com/watch?v=WSbXrzDyIH0",
+     "platform": "YouTube",
+     "title": "Idea Opener — Crisp Gradient Logo Sting (Ae, Pr, Dr, FCPX)",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "11ea24934f",
+     "url": "https://www.youtube.com/watch?v=JpWHQGEboLk",
+     "platform": "YouTube",
+     "title": "Modern Designer Titles Trendy Vertical Typography Social Media Story Pack",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "37430c08af",
+     "url": "https://www.tiktok.com/@lambertweston/video/7447928581424024874",
+     "platform": "TikTok",
+     "title": "Always be knolling (ANK)!!! #knolling #organize #tidy #studiospace #art #glassandstone",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "cfb2c8c44c",
+     "url": "https://www.youtube.com/watch?v=6TPJAtGuxoU",
+     "platform": "YouTube",
+     "title": "Motion Designer Promo with Character Animation (Ae, Pr, Dr)",
+     "duration": 56.8,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Template shop preview.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/416653403026308992/",
+     "platform": "Pinterest",
+     "title": "What's in My Bag? (GIF Flatlay) on Behance"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=-dDn8meDBl0",
+     "platform": "YouTube",
+     "title": "Flatlay in stop motion - YouTube"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=o1eOK_8z94M",
+     "platform": "YouTube",
+     "title": "Baby moccasin animated fashion flat lay - YouTube"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=EJuUhegtlOc",
+     "platform": "YouTube",
+     "title": "One Minute Design: What is Knolling? - YouTube"
+    }
+   ]
+  },
+  {
+   "slug": "shape-match-cut",
+   "name": "Same outline, other thing",
+   "device": "Hard cuts between different flat objects that sit in the same place with the same outline.",
+   "look": "One constant ground, objects centred at one size, small caption below, one accent.",
+   "pattern": "Plain disc; it is a coin, a button, a record, a sun, each on a cut; caption changes with it; one breath on the plain disc; a row of quick ones; the outline turns out to be the brand sign.",
+   "rhythm": "Cuts every 8 to 14 frames on one ground, two holds of 40.",
+   "fits": "One product with many uses, universal ideas, brand signs.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "drop",
+   "rank": null,
+   "described_from": "idea",
+   "drop_reason": "The same style is kept in lines-and-structure; its usable links are listed in strays.",
+   "twin_of": "shape-match-cut",
+   "added": false,
+   "note": null,
+   "best": null,
+   "links": [
+    {
+     "id": "0d18794474",
+     "url": "https://www.youtube.com/watch?v=yeKTO0v5imI",
+     "platform": "YouTube",
+     "title": "Outline Logo Reveal | 3D Logo | Logo Intro | Saavi Studios",
+     "duration": 12.0,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Logo template preview with placeholder text.",
+     "moved_from": null
+    },
+    {
+     "id": "018f907062",
+     "url": "https://www.youtube.com/watch?v=Qot-pou8J1A",
+     "platform": "YouTube",
+     "title": "Minimal Red Right Triangle Arrow | Premium 4K Navigation Motion Graphics",
+     "duration": 10.0,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Stock loop of red arrow heads on black.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "magnifier",
+   "name": "Magnifying glass",
+   "device": "A lens travels over tiny type and what lies under it is large, clear or worded differently.",
+   "look": "White ground, very small grey text, lens as one ring with accent handle, large sans inside.",
+   "pattern": "Frame full of small print; lens enters and passes; it stops on one word; word in the lens differs from the word outside; lens goes on to the second find; it swells until it is the ground; brand inside the round.",
+   "rhythm": "Travel 30 to 40 frames, two stops of 40, no shaking.",
+   "fits": "Fine print, research, transparency, detail.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "drop",
+   "rank": null,
+   "described_from": "idea",
+   "drop_reason": "Twin of clear-lens in the family grounds, where a lens also travels over small text and enlarges what lies under it. The only fitting film shows a glass that enlarges nothing.",
+   "twin_of": "clear-lens",
+   "added": false,
+   "note": null,
+   "best": null,
+   "links": [
+    {
+     "id": "2adee0347f",
+     "url": "https://www.pinterest.com/pin/magnifying-glass-animation--708402216398555826/",
+     "platform": "Pinterest",
+     "title": "Magnifying Glass Animation for Motion Graphics",
+     "duration": 10.7,
+     "verdict": "partly",
+     "taste": 5,
+     "seen": "A flat magnifying glass glides over a flat document on mint green; nothing under it grows.",
+     "moved_from": null
+    },
+    {
+     "id": "cc7dd478b0",
+     "url": "https://www.youtube.com/watch?v=5SyXntyGq-0",
+     "platform": "YouTube",
+     "title": "Reel",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "b8c7ae4044",
+     "url": "https://dribbble.com/shots/4913921-Magnifying-glass-scrolling-loop-animation",
+     "platform": "Dribbble",
+     "title": "Magnifying glass scrolling loop animation on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "b66d85438e",
+     "url": "https://dribbble.com/shots/6076039-Magnifying-glass-animation",
+     "platform": "Dribbble",
+     "title": "Magnifying glass animation on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "3b0fe7b8b1",
+     "url": "https://dribbble.com/shots/4261116-Magnifying-glass-dribbble-animation",
+     "platform": "Dribbble",
+     "title": "Magnifying glass dribbble animation on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "289bc54263",
+     "url": "https://www.pinterest.com/pin/257690409904841167/",
+     "platform": "Pinterest",
+     "title": "After Effects Motion Graphics Magnifying Glass",
+     "duration": 754.9,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Software tutorial; two frames of the result show a lens enlarging tiny words on brown paper.",
+     "moved_from": null
+    },
+    {
+     "id": "8a2931781c",
+     "url": "https://www.youtube.com/watch?v=CuBgzL8kNBM",
+     "platform": "YouTube",
+     "title": "Magnify Glass  GREEN SCREEN",
+     "duration": 12.0,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Green screen stock of a magnifying glass.",
+     "moved_from": null
+    },
+    {
+     "id": "b5d0fb7392",
+     "url": "https://www.youtube.com/watch?v=17LNmeqTvz0",
+     "platform": "YouTube",
+     "title": "Spherical Logo String",
+     "duration": 7.0,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Logo intro with coloured streaks on a ball.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "balloon-lift",
+   "name": "Balloon lift",
+   "device": "A word fills with air, grows round and light and lifts out of the line, and is let go or tied down.",
+   "look": "Pale sky or cream ground, one glossless rounded letter shape in the accent, thin string, small sans.",
+   "pattern": "Flat thin word; one letter fills; it lifts and pulls the line up on a string; second word stays heavy on the floor; string is cut; it drifts out; brand floats and settles.",
+   "rhythm": "Filling 25 frames, lift 40 with slow start, long holds.",
+   "fits": "Ease, relief, growth, celebrations.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "drop",
+   "rank": null,
+   "described_from": "idea",
+   "drop_reason": "Every balloon film found is glossy 3D or a birthday clip. Air-filled letters need a 3D look or cloth-like bending, which is outside the taste.",
+   "twin_of": null,
+   "added": false,
+   "note": null,
+   "best": null,
+   "links": [
+    {
+     "id": "6e76dc7335",
+     "url": "https://www.pinterest.com/pin/typography--76279787432797599/",
+     "platform": "Pinterest",
+     "title": "Inflated 3D Blender Type - ZEUS",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "9313fa3990",
+     "url": "https://kr.pinterest.com/pin/21532904464816998/",
+     "platform": "Pinterest",
+     "title": "Blue balloon gif",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "d33860e6af",
+     "url": "https://www.pinterest.com/pin/322007442102048976/",
+     "platform": "Pinterest",
+     "title": "Balloon Floating Away Gif",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "4f8ce8b54b",
+     "url": "https://vimeo.com/134718997",
+     "platform": "Vimeo",
+     "title": "Inflatable Balloon animation",
+     "duration": 12,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "One still: a glossy 3D inflated snake in pink and yellow; no word, no string.",
+     "moved_from": null
+    },
+    {
+     "id": "2be28cb8d8",
+     "url": "https://www.youtube.com/watch?v=E5BtC4TKXUo",
+     "platform": "YouTube",
+     "title": "LottieLift for Blender: Lottie, SVG & PNG to 3D in One Click",
+     "duration": 43.1,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Advert for a 3D add-on with glossy icons and screen recordings.",
+     "moved_from": null
+    },
+    {
+     "id": "a9ed658dde",
+     "url": "https://vimeo.com/337024545",
+     "platform": "Vimeo",
+     "title": "Houdini Vellum Balloon Visual Development on Vimeo",
+     "duration": 42,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "One still: a 3D foil letter F bursting into scraps and confetti on black.",
+     "moved_from": null
+    },
+    {
+     "id": "fd47def981",
+     "url": "https://www.youtube.com/watch?v=Qd5uPWxDJuc",
+     "platform": "YouTube",
+     "title": "Fireworks  Background Loop |  Animation Videos | No Copyright | Visual Effects Video.",
+     "duration": 10.0,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Stock loop of golden fireworks on black.",
+     "moved_from": null
+    },
+    {
+     "id": "429433d452",
+     "url": "https://www.youtube.com/watch?v=3L4wDhrs0NA",
+     "platform": "YouTube",
+     "title": "Happy Birthday Countdown | Happy Birthday Song | Unforgettable Birthday Wishes #Birthday #video",
+     "duration": 60.3,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Birthday countdown with cake, balloon bunches, confetti and fireworks.",
+     "moved_from": null
+    },
+    {
+     "id": "6aa2ef434d",
+     "url": "https://www.youtube.com/watch?v=i-D7EjfTME4",
+     "platform": "YouTube",
+     "title": "Sinus Lift - Maxillary Sinus Augmentation ©",
+     "duration": 134.5,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Medical 3D film about a dental operation.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "lettered-balls",
+   "name": "Lettered balls",
+   "device": "Balls with a letter each roll along a line, touch and come to rest as a word, each letter upright.",
+   "look": "White ground, flat discs in ink and one accent, bold geometric capitals, one thin floor line.",
+   "pattern": "One ball rolls in; others follow and knock it on; word stands; the floor tips and they roll off; second word from the other side; one ball is missing and arrives late; last word is the name.",
+   "rhythm": "Roll 25 to 35 frames, knocks 4 apart, word rests 30.",
+   "fits": "Team, momentum, sequence, play and learning brands.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "drop",
+   "rank": null,
+   "described_from": "idea",
+   "drop_reason": "No film shows it. The one device of rolling lettered balls belongs to motion-word-objects, which already comes from a reference film with it; it is a set piece there, not a style.",
+   "twin_of": null,
+   "added": false,
+   "note": null,
+   "best": null,
+   "links": [
+    {
+     "id": "11ef7e5304",
+     "url": "https://www.behance.net/gallery/177477313/IMEX-Animations",
+     "platform": "Behance",
+     "title": "IMEX Animations",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "e01046a398",
+     "url": "https://dribbble.com/shots/22253547-Balls-logo-animation",
+     "platform": "Dribbble",
+     "title": "Balls logo animation on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "940941d304",
+     "url": "https://www.youtube.com/watch?v=okrjVbgqodQ",
+     "platform": "YouTube",
+     "title": "CREATIVE OCEAN DESIGNS 10th ANNIVERSARY LOGO REVEAL",
+     "duration": 12.1,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Anniversary logo put together from red and grey parts.",
+     "moved_from": null
+    },
+    {
+     "id": "a62badf7d3",
+     "url": "https://www.youtube.com/watch?v=UztavLjINXY",
+     "platform": "YouTube",
+     "title": "Balls Logo Reveal Animation | After Effect by SP Productions",
+     "duration": 6.2,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Logo intro with glowing red and green dots and a flare.",
+     "moved_from": null
+    },
+    {
+     "id": "3b2cfc2d85",
+     "url": "https://www.youtube.com/watch?v=13I5hgIjeMw",
+     "platform": "YouTube",
+     "title": "The Ultimate ABCD Song - Learn Your Letters!#nursery educational #kids learning",
+     "duration": 107.4,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Children's alphabet cartoon.",
+     "moved_from": null
+    },
+    {
+     "id": "5ab7c761cb",
+     "url": "https://www.youtube.com/watch?v=awyWKyr9EiE",
+     "platform": "YouTube",
+     "title": "Prompt for Generating  Disco Ball Neon Tubes Typography  Lettering   3D Text in ChatGPT",
+     "duration": 77.2,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Screen recording of image prompts.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "zipper",
+   "name": "Zip",
+   "device": "A zip runs across the frame and parts the card along its line to show the next one.",
+   "look": "Two solid grounds, a row of small teeth in ink, one slider in the accent, large sans cut by the opening.",
+   "pattern": "Closed card with a line of type; slider moves and opens it a little; the first word below; fully open; it runs back and closes to another line; last opening shows the brand ground; slider rests as a sign.",
+   "rhythm": "Run 20 to 28 frames with slow end, words held 35.",
+   "fits": "Reveal, unpacking, fashion, travel, before and after.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "drop",
+   "rank": null,
+   "described_from": "idea",
+   "drop_reason": "The bending cloth along the teeth is fiddly to build and looks like a software effect; the only film seen is a demonstration of exactly that effect. A plain opening line does the same job more calmly.",
+   "twin_of": null,
+   "added": false,
+   "note": null,
+   "best": null,
+   "links": [
+    {
+     "id": "09019ca5ec",
+     "url": "https://dribbble.com/shots/7919912-Z-is-for-Zipper",
+     "platform": "Dribbble",
+     "title": "Z is for Zipper on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "21e3118028",
+     "url": "https://dribbble.com/shots/3208769-Zipper",
+     "platform": "Dribbble",
+     "title": "Zipper!",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "f89754d3f8",
+     "url": "https://dribbble.com/shots/1902061-Infinite-Zipper",
+     "platform": "Dribbble",
+     "title": "Infinite Zipper on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "fbbe59aae4",
+     "url": "https://fr.pinterest.com/pin/play-google-zipper-online-elgoog-trong-2024--21673641950758927/",
+     "platform": "Pinterest",
+     "title": "Play Google Zipper Online - elgooG",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page could not be opened.",
+     "moved_from": null
+    },
+    {
+     "id": "a2116e9faf",
+     "url": "https://in.pinterest.com/pin/830280881346444394/",
+     "platform": "Pinterest",
+     "title": "Split In After Effects",
+     "duration": 1.7,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "A demonstration of a software effect: the word ZIPPER opens along a toothed line; the settings panel stays in the picture.",
+     "moved_from": null
+    },
+    {
+     "id": "20aa2eaf2f",
+     "url": "https://www.youtube.com/watch?v=lsEjjETVhOM",
+     "platform": "YouTube",
+     "title": "1000+ 2D ANIMATION REELS BUNDLE FREE 🔰📈",
+     "duration": 46.0,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "A masked person talks to the camera and sells a bundle.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  }
+ ],
+ "strays": [
+  {
+   "id": "ea8fba789a",
+   "url": "https://www.youtube.com/watch?v=YJAJppVaOXc",
+   "platform": "YouTube",
+   "title": "2D Motion Graphics | Inspiration Series",
+   "duration": 36.0,
+   "verdict": "wrong",
+   "taste": 5,
+   "seen": "Flat paper-textured objects turn into each other on plain colour grounds: cup, building, ship, van, glass.",
+   "moved_from": "falling-pills",
+   "suggested_family": "lines-and-structure",
+   "idea": "shape-morph-chain"
+  },
+  {
+   "id": "e69312dbe7",
+   "url": "https://www.youtube.com/watch?v=xBZzVNi_4Xw",
+   "platform": "YouTube",
+   "title": "[motion graphics] hi, aflow. - identity film",
+   "duration": 46.5,
+   "verdict": "wrong",
+   "taste": 6,
+   "seen": "One glowing ball leads through black, white and violet spaces and becomes the start of a logo; no pills.",
+   "moved_from": "falling-pills",
+   "suggested_family": "lines-and-structure",
+   "idea": "dot-protagonist"
+  },
+  {
+   "id": "7907e9ba6e",
+   "url": "https://in.pinterest.com/pin/395613148511138457/",
+   "platform": "Pinterest",
+   "title": "Motion Graphics Typography: Words Turned into Playful Animations",
+   "duration": 4.5,
+   "verdict": "wrong",
+   "taste": 6,
+   "seen": "Two small words on black; the bar of the f grows very long and pulls the letters round through the frame like a train; nothing is swapped.",
+   "moved_from": "letter-swap",
+   "suggested_family": "type",
+   "idea": "stretched-letter"
+  },
+  {
+   "id": "af65cdbc11",
+   "url": "https://www.youtube.com/watch?v=dSUbI5p4dNA",
+   "platform": "YouTube",
+   "title": "Visa Card Logo Animation  Clean 2D Motion Graphics Reveal",
+   "duration": 6.3,
+   "verdict": "wrong",
+   "taste": 5,
+   "seen": "A blue bank card spins in on pale grey, gets its details, shrinks away, and the brand name takes its place; no eyes.",
+   "moved_from": "looking-eyes",
+   "suggested_family": "lines-and-structure",
+   "idea": "logo ending: the product becomes the word mark"
+  },
+  {
+   "id": "adb04bd984",
+   "url": "https://www.youtube.com/watch?v=bPidDgTo8hM",
+   "platform": "YouTube",
+   "title": "minimalist motion graphics",
+   "duration": 53.1,
+   "verdict": "wrong",
+   "taste": 9,
+   "seen": "White dots on one dark green ground do everything: a dot drops, multiplies round a disc, becomes a globe, a chain, a heap, an hourglass, always with one small line of text; no plane.",
+   "moved_from": "paper-plane",
+   "suggested_family": "lines-and-structure",
+   "idea": "dot-protagonist"
+  },
+  {
+   "id": "010a883fcc",
+   "url": "https://www.youtube.com/watch?v=7CzlfwH8xdo",
+   "platform": "YouTube",
+   "title": "Apple-Style Minimalist Brand Video Example  Abstract Motion Graphics Animation",
+   "duration": 35.0,
+   "verdict": "wrong",
+   "taste": 7,
+   "seen": "One pale green glowing ball on black gathers dots, moves through a diamond and becomes the centre of a ring, with one short line per beat; no match cut. An agency badge sits in the corner.",
+   "moved_from": "shape-match-cut",
+   "suggested_family": "lines-and-structure",
+   "idea": "dot-protagonist"
+  },
+  {
+   "id": "062308a60f",
+   "url": "https://se.pinterest.com/pin/circle-match-cut-2024--814025701428408958/",
+   "platform": "Pinterest",
+   "title": "Circle Match Cut",
+   "duration": null,
+   "verdict": "unseen",
+   "taste": null,
+   "seen": "No picture: the page could not be opened.",
+   "moved_from": "shape-match-cut",
+   "suggested_family": "lines-and-structure",
+   "idea": "shape-match-cut"
+  },
+  {
+   "id": "bd05c96ddb",
+   "url": "https://www.pinterest.com/pin/master-motion-design-using-match-cuts-in-animation-youtube--470415123598254872/",
+   "platform": "Pinterest",
+   "title": "Match cut gif",
+   "duration": null,
+   "verdict": "unseen",
+   "taste": null,
+   "seen": "No picture: the page could not be opened.",
+   "moved_from": "shape-match-cut",
+   "suggested_family": "lines-and-structure",
+   "idea": "shape-match-cut"
+  },
+  {
+   "id": "c9fb0c3e38",
+   "url": "https://www.tiktok.com/@mikogtrz.visuals/video/7342186166797503745",
+   "platform": "TikTok",
+   "title": "Match Cut Style: 'How to' below: 1. Pick a shape you want to match when shooting. In my case, a 'round' shape. 2. Take a picture of everything you see that is 'round' in shape. Try to keep it centered when shooting. 3. In editing, I first imported the photos in Photoshop. 4. Created a 'round' shape to use as my guide. Lower its opacity a little bit and keep it on top of all the layers (photos). 5. Adjust the photos based on the guide. Export it as .png and open it in Premiere Pro. 6. Line it all up and play around with the animation. Add music and you're DONE! For more photo and video styles for your next project, Thanks! Peace!  #edit  #videography  #photography  #adobe  #filmmker #fyp #vfx  #aftereffects  #premierepro  #videoediting  #filmmaking  #videoeditors  #matchcuts  #timelapse  #hyperlapse",
+   "duration": null,
+   "verdict": "unseen",
+   "taste": null,
+   "seen": "No picture: the page could not be opened.",
+   "moved_from": "shape-match-cut",
+   "suggested_family": "lines-and-structure",
+   "idea": "shape-match-cut"
+  },
+  {
+   "id": "0413f3a6a2",
+   "url": "https://vimeo.com/1191907828",
+   "platform": "Vimeo",
+   "title": "Ode to Circles",
+   "duration": 105,
+   "verdict": "still",
+   "taste": 4,
+   "seen": "One still: a black planet disc before a coloured star cloud; photographic.",
+   "moved_from": "shape-match-cut",
+   "suggested_family": "lines-and-structure",
+   "idea": "shape-match-cut"
+  },
+  {
+   "id": "d6c2eb6b21",
+   "url": "https://vimeo.com/96491285",
+   "platform": "Vimeo",
+   "title": "Graphic Match Montage",
+   "duration": 78,
+   "verdict": "still",
+   "taste": 4,
+   "seen": "One still: a small wheel on a shelf in black and white film.",
+   "moved_from": "shape-match-cut",
+   "suggested_family": "lines-and-structure",
+   "idea": "shape-match-cut"
+  },
+  {
+   "id": "dedff43a97",
+   "url": "https://www.youtube.com/watch?v=awUYikrGsKk",
+   "platform": "YouTube",
+   "title": "Best AI SaaS Product Launch Video | Numtera",
+   "duration": 95.3,
+   "verdict": "wrong",
+   "taste": 7,
+   "seen": "Software launch film: single short lines on white and on soft blue gradients, with calm floating panels; the tickets are support tickets.",
+   "moved_from": "ticket-tear",
+   "suggested_family": "grounds",
+   "idea": "gradient-tide"
+  },
+  {
+   "url": "https://dribbble.com/shots/2896993-Match-Box-gif",
+   "platform": "Dribbble",
+   "title": "Match Box gif on Dribbble",
+   "why": "title 'Match Box gif'; summary: made in Sketch with a gif plugin, frame by frame; sliding open is not stated",
+   "idea": "Drawer slides out (style left out, too few fitting links)",
+   "verdict": "unseen",
+   "from_scout": true
+  },
+  {
+   "url": "https://www.pinterest.com/pin/739434832554290349/",
+   "platform": "Pinterest",
+   "title": "Custom File Cabinet Pull File",
+   "why": "summary: animation of a long drawer on a filing cabinet opening up",
+   "idea": "Drawer slides out (style left out, too few fitting links)",
+   "verdict": "unseen",
+   "from_scout": true
+  },
+  {
+   "url": "https://www.pinterest.com/pin/327777679109981133/",
+   "platform": "Pinterest",
+   "title": "Box Opening Sequence",
+   "why": "loose match: box-opening sequence, 'entire animation created with flat layers'; cardboard box with flaps, not a sliding drawer",
+   "idea": "Drawer slides out (style left out, too few fitting links)",
+   "verdict": "unseen",
+   "from_scout": true
+  },
+  {
+   "url": "https://vimeo.com/84618785",
+   "platform": "Vimeo",
+   "title": "Haworth File Drawer Insert Animation",
+   "why": "loose match: title only: 'File Drawer Insert Animation'; probably a product animation",
+   "idea": "Drawer slides out (style left out, too few fitting links)",
+   "verdict": "unseen",
+   "from_scout": true
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=dZUFWPgpxvs",
+   "platform": "YouTube",
+   "title": "Matchbox-short animation",
+   "why": "loose match: title only: 'Matchbox-short animation'; no description in the result",
+   "idea": "Drawer slides out (style left out, too few fitting links)",
+   "verdict": "unseen",
+   "from_scout": true
+  },
+  {
+   "url": "https://dribbble.com/shots/25404771-Framer-Inline-text-images-Component",
+   "platform": "Dribbble",
+   "title": "Framer Inline text + images Component on Dribbble",
+   "why": "Loose match: summary says a component for embedding inline images within a line of text, images placed by a * symbol. A web component; motion not confirmed.",
+   "idea": "Pictures in the sentence (style left out, too few fitting links)",
+   "verdict": "unseen",
+   "from_scout": true
+  },
+  {
+   "url": "https://www.behance.net/gallery/6794971/BEST-WISHES-2013-REBUS",
+   "platform": "Behance",
+   "title": "BEST WISHES 2013 • REBUS",
+   "why": "Loose match: summary says stop-motion piece built as a rebus illustrating five words from a quotation. Made in clay, not flat.",
+   "idea": "Pictures in the sentence (style left out, too few fitting links)",
+   "verdict": "unseen",
+   "from_scout": true
+  },
+  {
+   "url": "https://vimeo.com/35717352",
+   "platform": "Vimeo",
+   "title": "Fight Club - Kinetic Typography",
+   "why": "Loose match: summary says kinetic typography of the film's eight rules with illustrations, colours and textures following the dialogue. Inline pictures not stated.",
+   "idea": "Pictures in the sentence (style left out, too few fitting links)",
+   "verdict": "unseen",
+   "from_scout": true
+  },
+  {
+   "url": "https://dribbble.com/shots/1976773-Discount-Tag",
+   "platform": "Dribbble",
+   "title": "Discount Tag",
+   "why": "Summary: 'animated discount tag for Typeform'. Swing or flip not stated.",
+   "idea": "Swing tag (style left out, too few fitting links)",
+   "verdict": "unseen",
+   "from_scout": true
+  },
+  {
+   "url": "https://dribbble.com/shots/4903787-Price-Tag-Animated-Icon",
+   "platform": "Dribbble",
+   "title": "Price Tag Animated Icon on Dribbble",
+   "why": "Title says animated price tag icon; summary: part of a series of animated icons. Swing or flip not stated.",
+   "idea": "Swing tag (style left out, too few fitting links)",
+   "verdict": "unseen",
+   "from_scout": true
+  },
+  {
+   "url": "https://vimeo.com/65353988",
+   "platform": "Vimeo",
+   "title": "The History of Typography - Animated Short",
+   "why": "summary: a paper-letter animation, '291 Paper Letters. 2,454 Photographs'",
+   "idea": "paper-letters: cut-out paper letters moved frame by frame",
+   "verdict": "unseen",
+   "from_scout": true
+  },
+  {
+   "url": "https://www.behance.net/gallery/114299411/36-Days-of-Type",
+   "platform": "Behance",
+   "title": "36 Days of Type",
+   "why": "Summary: each letter is the first letter of one thing's name and shares its visual form; motion design brings them to life.",
+   "idea": "letter turns into the object it names",
+   "verdict": "unseen",
+   "from_scout": true
+  }
+ ]
+}
