@@ -161,7 +161,7 @@ export const Shed: FC<{ form: Form; beads: Bead[]; reach?: number; to?: string; 
   const { look, view: v } = useWorld(), c = colourIn(look);
   const gap = (b: Bead) => Math.hypot(Math.max(0, Math.abs(b.x - form.x) - form.w / 2 + form.r), Math.max(0, Math.abs(b.y - form.y) - form.h / 2 + form.r)) - form.r - b.r;
   const asForm = (b: Bead): Form => ({ x: b.x, y: b.y, w: 2 * b.r, h: 2 * b.r, r: b.r, fill: form.fill, o: 1 });
-  const seen = beads.filter((b) => b.r > 0.5 && b.y + b.r > v.y0 - 60 && b.y - b.r < v.y1 + 60), near = seen.filter((b) => gap(b) < reach * 0.5 && gap(b) > -2 * b.r - 6), free = seen.filter((b) => gap(b) >= 0);
+  const seen = beads.filter((b) => b.r > 0.5 && b.y + b.r > v.y0 - 60 && b.y - b.r < v.y1 + 60), near = seen.filter((b) => gap(b) < reach * 0.5 && gap(b) > -2 * b.r - 6), free = seen.filter((b) => gap(b) >= reach * 0.5);
   return (
     <g>
       {free.map((b, i) => <Body key={i} form={asForm(b)} fill={tint(form.fill, c(to), clamp(b.t ?? 0))} lift={0.7} />)}
@@ -261,7 +261,7 @@ export const wheelAt = (f: number, stops: Stop[], start = 0) => stops.reduce((p,
 /** The frames on which a value passes the middle, for one tick each. */
 export const clicksOf = (stops: Stop[], start = 0) => { const out: number[] = []; const end = Math.max(...stops.map((s) => s.at + (s.len ?? 26))); for (let f = 1; f <= end; f++) if (Math.round(wheelAt(f, stops, start)) !== Math.round(wheelAt(f - 1, stops, start))) out.push(f); return out; };
 /** A wheel of words. Values lie on a drum: neighbours are flatter and paler. `open` 0 shows only the chosen one. x is the centre, or the left edge with align "l". */
-export const Wheel: FC<{ f: number; x: number; y: number; items: string[]; stops: Stop[]; start?: number; row?: number; open?: number; style: Style; color?: string; pick?: string; align?: "c" | "l" | "r" }> = ({ f, x, y, items, stops, start = 0, row, open = 1, style, color = "ink", pick, align = "c" }) => {
+export const Wheel: FC<{ f: number; x: number; y: number; items: string[]; stops: Stop[]; start?: number; row?: number; open?: number; style: Style; color?: string; pick?: string; align?: "c" | "l" | "r"; /** all values stand on the baseline of this text, for a wheel inside a line */ base?: string }> = ({ f, x, y, items, stops, start = 0, row, open = 1, style, color = "ink", pick, align = "c", base }) => {
   const { look, face } = useWorld(), c = colourIn(look), st = { font: face, ...style }, p = wheelAt(f, stops, start), h = row ?? style.size * 1.35, step = 0.42, R = h / Math.sin(step);
   return (
     <g>
@@ -270,7 +270,7 @@ export const Wheel: FC<{ f: number; x: number; y: number; items: string[]; stops
         if (Math.abs(a) > 1.45) return null;
         const near = 1 - clamp(Math.abs(i - p)), o = mix(near, Math.pow(Math.cos(a), 2) * (0.24 + 0.76 * near), open);
         if (o < 0.01) return null;
-        return <g key={i} transform={`translate(${x} ${y + Math.sin(a) * R * mix(0.72, 1, open)}) scale(${mix(1, 0.94, 1 - near)} ${Math.cos(a)})`} opacity={o}><Type f={f} text={t} x={0} y={drop(t, st)} align={align} {...st} fill={pick ? tint(c(color), c(pick), near) : c(color)} /></g>;
+        return <g key={i} transform={`translate(${x} ${y + Math.sin(a) * R * mix(0.72, 1, open)}) scale(${mix(1, 0.94, 1 - near)} ${Math.cos(a)})`} opacity={o}><Type f={f} text={t} x={0} y={drop(base ?? t, st)} align={align} {...st} fill={pick ? tint(c(color), c(pick), near) : c(color)} /></g>;
       })}
     </g>
   );

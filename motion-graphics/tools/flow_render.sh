@@ -31,6 +31,8 @@ fi
 col=(-pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart)
 # The renderer writes the older bt601 matrix without saying so. Convert, do not just relabel, or every green turns teal.
 vf="scale=in_color_matrix=bt601:out_color_matrix=bt709:in_range=tv:out_range=tv:flags=accurate_rnd+full_chroma_int:sws_dither=ed"
+# GRAIN=3 lays a still, fine noise over plain grounds, so that soft shadows do not break into steps.
+[ -n "${GRAIN:-}" ] && vf="$vf,noise=alls=$GRAIN"
 # The encoder adds up to a decibel of peak at low rates, so the limit sits lower here than in the mix.
 af="alimiter=limit=0.72:attack=2:release=60:level=false"
 x="aq-mode=3:aq-strength=1.1:deblock=-1,-1"
