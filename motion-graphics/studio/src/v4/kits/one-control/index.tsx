@@ -38,6 +38,9 @@ const useRegion = (f: { x: number; y: number; w: number; h: number }, pad: numbe
   return { x: x0, y: y0, width: Math.max(1, x1 - x0), height: Math.max(1, y1 - y0), seen: x1 > x0 && y1 > y0 };
 };
 
+/** Top and bottom colour of a surface: a breath of light from above, less on strong colours. */
+export const sheen = (col: string) => { const L = light(col), dark = L < 0.55; return [tint(col, "#FFFFFF", dark ? 0.07 : mix(0.07, 0.16, clamp((L - 0.6) / 0.35))), tint(col, "#000000", dark ? 0.1 : 0.028)] as const; };
+
 export type BodyProps = {
   form: Pick<Form, "x" | "y" | "w" | "h" | "r"> & Partial<Form>;
   /** raised: stands on the ground. well: cut in. flat: no light at all. */
@@ -57,7 +60,7 @@ export const Body: FC<BodyProps> = ({ form: q, kind = "raised", fill, press = 0,
   const id = useId(), { look } = useWorld(), c = colourIn(look);
   const col = c(fill ?? q.fill ?? (kind === "well" ? look.well ?? tint(look.body, look.ink, 0.09) : "body"));
   const path = d ?? pathOf(q), at = d ? undefined : `translate(${q.x} ${q.y})`;
-  const L = light(col), dark = L < 0.55, u = clamp(Math.min(q.w, q.h) / 200, 0.12, 1.25) * lift * (1 - 0.62 * clamp(press));
+  const L = light(col), dark = L < 0.55, pale = clamp((L - 0.6) / 0.35), u = clamp(Math.min(q.w, q.h) / 200, 0.12, 1.25) * lift * (1 - 0.62 * clamp(press));
   const shade = tint(look.ground, "#000000", light(look.ground) < 0.4 ? 0.85 : 0.72), R = useRegion(q, 40 + 150 * u);
   if (!R.seen || o <= 0) return null;
   const y0 = d ? q.y - q.h / 2 : -q.h / 2, y1 = d ? q.y + q.h / 2 : q.h / 2;
@@ -85,8 +88,8 @@ export const Body: FC<BodyProps> = ({ form: q, kind = "raised", fill, press = 0,
         {clip}
         <filter id={id + "s"} filterUnits="userSpaceOnUse" x={R.x - (d ? 0 : q.x)} y={R.y - (d ? 0 : q.y)} width={R.width} height={R.height + 60}><feGaussianBlur stdDeviation={34 * u} /></filter>
         <filter id={id + "t"} filterUnits="userSpaceOnUse" x={R.x - (d ? 0 : q.x)} y={R.y - (d ? 0 : q.y)} width={R.width} height={R.height + 60}><feGaussianBlur stdDeviation={5 * u} /></filter>
-        <linearGradient id={id + "f"} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={y0} y2={y1}><stop offset="0" stopColor={tint(col, "#FFFFFF", dark ? 0.07 : 0.16)} /><stop offset="1" stopColor={tint(col, "#000000", dark ? 0.1 : 0.028)} /></linearGradient>
-        <linearGradient id={id + "l"} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={y0} y2={mix(y0, y1, 0.6)}><stop offset="0" stopColor="#FFFFFF" stopOpacity={(dark ? 0.34 : 0.95) * (1 - 0.5 * clamp(press))} /><stop offset="1" stopColor="#FFFFFF" stopOpacity={dark ? 0.05 : 0} /></linearGradient>
+        <linearGradient id={id + "f"} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={y0} y2={y1}><stop offset="0" stopColor={sheen(col)[0]} /><stop offset="1" stopColor={sheen(col)[1]} /></linearGradient>
+        <linearGradient id={id + "l"} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={y0} y2={mix(y0, y1, 0.6)}><stop offset="0" stopColor="#FFFFFF" stopOpacity={(dark ? 0.34 : mix(0.4, 0.95, pale)) * (1 - 0.5 * clamp(press))} /><stop offset="1" stopColor="#FFFFFF" stopOpacity={dark ? 0.05 : 0} /></linearGradient>
       </defs>
       <g transform={at}>
         <path d={path} fill={shade} opacity={0.2 * Math.min(1, 0.4 + lift)} filter={`url(#${id}s)`} transform={`translate(0 ${26 * u})`} />
@@ -97,6 +100,18 @@ export const Body: FC<BodyProps> = ({ form: q, kind = "raised", fill, press = 0,
         {press > 0 && <path d={path} fill="#000000" opacity={0.055 * clamp(press)} />}
       </g>
       {children}
+    </g>
+  );
+};
+
+/** The control filling from the left with a colour, `v` 0 to 1, with a round front. Put it into `under`; at 1 let the form itself take the colour with a `cut` key. */
+export const Gauge: FC<{ form: Form; v: number; fill?: string }> = ({ form: q, v, fill = "live" }) => {
+  const id = useId(), { look } = useWorld(), [a, b] = sheen(colourIn(look)(fill)), r = Math.min(q.r, q.h / 2);
+  if (v <= 0) return null;
+  return (
+    <g>
+      <defs><linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={q.y - q.h / 2} y2={q.y + q.h / 2}><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient></defs>
+      <path d={pathOf({ w: q.w + 2 * r, h: q.h, r })} transform={`translate(${mix(q.x - q.w - 2 * r, q.x - r, v)} ${q.y})`} fill={`url(#${id})`} />
     </g>
   );
 };
@@ -140,7 +155,7 @@ export const Says: FC<{ f: number; says: Say[]; form: Form; film: Film }> = ({ f
         const ats = Array.isArray(s.in) ? s.in : null, first = ats ? ats[0]! : (s.in as number);
         if (s.own || f < first || f >= s.out) return null;
         const colour = s.color === "quiet" ? film.look.quiet ?? tint(form.fill, film.look.ink, 0.62) : c(s.color ?? "ink");
-        const go = s.go === "cut" ? 0 : leave(f, s.out - GO, GO);
+        const go = s.go === "cut" || s.out >= film.frames ? 0 : leave(f, s.out - GO, GO);
         const lines = place(film, s, form);
         if (s.how === "type") return <Typed key={n} f={f} edits={[{ at: first, type: s.say }]} x={lines[0]!.x} y={lines[0]!.y} side={s.side} style={lines[0]!.st} color={colour} />;
         let w = 0;
@@ -157,6 +172,20 @@ export const Says: FC<{ f: number; says: Say[]; form: Form; film: Film }> = ({ f
           });
         });
         return s.go === "up" ? <g key={n} opacity={1 - go} transform={`translate(0 ${-go * s.size * 0.5})`}>{body}</g> : go > 0 ? <Focus key={n} t={1 - go} px={s.size * 0.1}>{body}</Focus> : <g key={n}>{body}</g>;
+      })}
+    </>
+  );
+};
+
+/** A state that goes on being written: "Sent", then "Sent to spam." The words that were there stay where they are, each new one sharpens on its frame in `ats`. x is the left edge. */
+export const Grow: FC<{ f: number; text: string; x: number; y: number; ats: number[]; from: number; to: number; style: Style; color?: string }> = ({ f, text, x, y, ats, from, to, style, color = "ink" }) => {
+  const { look, face } = useWorld(), words = text.split(" ");
+  if (f < from || f >= to) return null;
+  return (
+    <>
+      {words.map((w, n) => {
+        const at = words.slice(0, n).join(" ").length + (n ? 1 : 0), on = ats[Math.min(n, ats.length - 1)]!, hide = [...text].map((_, i) => i).filter((i) => i < at || i >= at + w.length);
+        return f < on ? null : <Focus key={n} t={soft(f, on - 1, ARRIVE) * (1 - leave(f, to - GO, GO))} px={style.size * 0.12}><Type f={f} text={text} x={x} y={y} align="l" {...style} font={style.font ?? face} fill={colourIn(look)(color)} hide={hide} /></Focus>;
       })}
     </>
   );
@@ -242,16 +271,17 @@ export const textAt = (f: number, edits: Edit[], base = "", seed = 1) => typedAt
 /** A line that a hand writes, corrects or fills in. `base` is there from the start; edits type, erase, or put the caret somewhere. Letters behind the caret glide aside. */
 export const Typed: FC<{ f: number; edits: Edit[]; base?: string; x: number; y: number; side?: "l" | "c" | "r"; style: Style; color?: string; caret?: string | null; seed?: number; caretFrom?: number; caretTo?: number; paint?: (i: number, ch: string, id: number) => string | undefined }> = ({ f, edits, base = "", x, y, side = "l", style, color = "ink", caret = "live", seed = 1, caretFrom = 0, caretTo = 1e9, paint }) => {
   const { look, face } = useWorld(), c = colourIn(look), st = { font: face, ...style }, keys = keysOf(edits, seed);
+  const slot = (g: number) => (caret ? style.size * 0.07 * soft(g, caretFrom, 8) * (1 - soft(g, caretTo, 8)) : 0); // a caret inside a word needs a little room of its own
   const pose = (g: number) => {
     const s = typedAt(g, keys, base), text = s.cells.map((q) => q.ch).join("");
     const pos = new Map<number, number>(); let cx = x;
     if (text.trim()) {
       const l = layout(text, st), left = startX(l, x, side, false);
-      l.glyphs.forEach((q) => pos.set(s.cells[q.i]!.id, left + q.x));
+      l.glyphs.forEach((q) => pos.set(s.cells[q.i]!.id, left + q.x + (q.i >= s.at && s.at > 0 ? slot(g) : 0)));
       const before = l.glyphs.filter((q) => q.i < s.at), b = before[before.length - 1], air = style.size * 0.08, spaces = b ? s.at - 1 - b.i : s.at;
       cx = (b ? left + b.x1 + air : left + l.x0 - air) + spaces * style.size * 0.24;
       const after = l.glyphs.find((q) => q.i >= s.at);
-      if (b && after && !spaces) cx = left + (b.x1 + after.x0) / 2;
+      if (b && after && !spaces) cx = left + (b.x1 + after.x0 + slot(g)) / 2;
     }
     return { s, text, pos, cx };
   };
