@@ -151,7 +151,7 @@ floods: [{ at: 200, to: "dark", from: "you", len: 18, back: 226 }];    // or how
 | `letterOf(say, type, index).tip`, `lockup({ at, end })` | the dot in an i or a full stop; the last scene |
 
 - A `say` leaves with 7 frames of fade before `out`; `exit: 0` and `out` at the end of the film for what stays.
-- A dot in a ring that flies with it: `bound: { loaf: "ring" }`, or it stretches more than the ring.
+- A dot in a ring that flies with it: `bound: { loaf: "ring" }`, or it stretches more than the ring. `flex: 0` keeps a fast dot round.
 - With a voice: `const w = cues(words)` from `words.json`; `w(3)` are the word frames of line 3. Hang every event on a word, not on a number, and keep them in one object `F`. A new cut of the voice then moves the film by itself.
 - Dots and lines are in world coordinates, sentences stand on the frame (`world: true` takes them along). `camera` returns the world point in the middle and the zoom; to keep a point P in place while zooming by s: `x: P.x + (540 - P.x) / s`, the same for y with 960.
 - `draw` alone means the line is not there before its first entry. One that is there from the start and leaves later: `[[-1, 0, 0, 1], [90, 110, 1, 1]]`.
