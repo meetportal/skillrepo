@@ -70,7 +70,7 @@ export const PosterType: FC<{ film: Film; f: number; i: number; w: Words; paint:
       <Type f={f} text={w.text} x={w.x * U} y={w.y * U} size={w.size} wght={w.wght ?? 600} wdth={w.wdth} track={w.track ?? (w.size > 200 ? -0.045 : -0.02)} pairs={w.pairs}
         font={film.face} align={w.align ?? "l"} fill={paint(w.fill)}
         in={{ at: w.at ?? first, kind: w.in === "cut" ? "none" : w.in === "letter" ? "letter" : "word", step: w.in === "letter" ? 1.5 : 3, rise: w.size > 200 ? 0.14 : 0.3 }}
-        out={out < film.frames ? { at: out, len: 5 } : undefined} />
+        out={out < film.frames ? { at: out, len: 5, kind: film.posters.some((q) => q.at === out && q.len === 0) ? "cut" : "fade" } : undefined} />
     </g>
   );
   const mask = w.mask ? find(w.mask) : undefined;
