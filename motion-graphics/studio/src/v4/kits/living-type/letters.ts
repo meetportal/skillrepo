@@ -212,6 +212,18 @@ export const fitRow = (text: string, look: Look, width: number, o: { open?: numb
   return { row, per, look: { ...look, track }, ok: Math.abs(track - (look.track ?? 0)) < 0.03 };
 };
 
+/** A row that opens a gap of `gap` px after letter `after`, right under (or over) the place `at` in the frame, while its outer edges stay on x and x + width.
+ *  For something that falls through a word, or a letter that is let in. gap 0 gives the closed word. ok is false when the letters cannot make that much room there. */
+export const holeRow = (text: string, look: Look, x: number, width: number, o: { after: number; at: number; gap: number; stem?: number }): Fitted => {
+  const n = [...text].length, make = (v: number) => fitRow(text, look, width, { stem: o.stem, open: Array.from({ length: n }, (_, i) => (i <= o.after ? v : 1)), per: (i) => (i === o.after ? { gap: o.gap } : {}) });
+  const mid = (q: Fitted) => { const g = q.row.glyphs, k = g.findIndex((c) => c.i > o.after); return (g[k - 1]!.x1 + g[k]!.x0) / 2 + x - q.row.x0; };
+  if (o.gap <= 0) return fitRow(text, look, width, { stem: o.stem });
+  let lo = 0.02, hi = 50;
+  for (let i = 0; i < 16; i++) { const m = Math.sqrt(lo * hi); if (mid(make(m)) < o.at) lo = m; else hi = m; }
+  const fit = make(Math.sqrt(lo * hi));
+  return { ...fit, ok: fit.ok && Math.abs(mid(fit) - o.at) < 4 };
+};
+
 export type BlockRow = { text: string; /** share of the height, 1 is normal */ h?: number; /** share of the width for each letter */ open?: number[]; fill?: string; /** stem of its own in px */ stem?: number };
 export type Placed = Fitted & { text: string; x: number; y: number; h: number; fill?: string; n: number };
 /** A justified block of capitals. The four outer edges stay on the box whatever the rows and letters trade among themselves. */

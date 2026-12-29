@@ -131,6 +131,17 @@ export const Stop: FC<{ x: number; y: number; look: Look; fill: string; s?: numb
   return <path d={g.d} fill={fill} transform={`translate(${x} ${y}) rotate(${rot}) scale(${s}) translate(${-(g.x0 + g.x1) / 2} ${-(g.y0 + g.y1) / 2})`} />;
 };
 
+export type Seat = { row: Row; i: number; x: number; y: number; align?: Align };
+/** One letter that two words share stays while the words change: it goes from its place in the first to its place in the second and is redrawn on the way.
+ *  Hide it in both words while t is between 0 and 1. Works for different letters too, then one flows into the other. */
+export const Carry: FC<{ from: Seat; to: Seat; t: number; fill: string }> = ({ from, to, t, fill }) => {
+  const g = (s: Seat) => ({ g: s.row.glyphs.find((q) => q.i === s.i)!, x: startOf(s.row, s.x, s.align) }), a = g(from), b = g(to);
+  const v = (p: number | undefined, q: number | undefined, d: number) => mix(p ?? d, q ?? d, t), A = a.g.look, B = b.g.look;
+  const look: Look = { face: A.face, size: mix(A.size, B.size, t), wght: v(A.wght, B.wght, 400), wdth: v(A.wdth, B.wdth, 100), slnt: v(A.slnt, B.slnt, 0) };
+  const d = a.g.ch === b.g.ch ? shapeOf(a.g.ch, look).d : morphPath(shapeOf(a.g.ch, look).d, shapeOf(b.g.ch, look).d, t);
+  return <path d={d} fill={fill} transform={`translate(${mix(a.x + a.g.x, b.x + b.g.x, t)} ${mix(from.y, to.y, t)})`} />;
+};
+
 /** Several rows with shared outer edges, from packBlock. Capitals only. `name` keeps the report readable. */
 export const Block: FC<{ f: number; rows: BlockRow[]; box: { x: number; y: number; w: number; h: number }; look: Omit<Look, "size">; fill: string; gap?: number; stem?: number; act?: (row: number, i: number, ch: string) => Act | undefined; ink?: (row: number, i: number, ch: string) => string | undefined; name?: string; set?: boolean }> = (p) => (
   <>
