@@ -36,7 +36,7 @@ Examples, each with `STORYBOARD.md` and `sheet.jpg` in its `reels` folder and it
 | Sentence | one left edge at x 84, first baseline y 500, two lines, three only if the lines are short; or below the shapes, first baseline near y 1190; or centred on 540 in the whole film, never both |
 | Axis of the shapes | y 900 to 980; a road or floor 58 px lower |
 | Air | 40 px between a word and any shape; a word inside a shape has the same air left and right |
-| Lines | 8 px, fine 6, strong 14; the same at every zoom |
+| Lines | 8 px, fine 6, strong 14; the same at every zoom (a thick line that plays an object: divide by the zoom) |
 | Dots | party 50 to 64 radius, message 24 to 30, crowd 14 to 22, resting never under 9; made small on purpose 13 to 16 |
 | Rings | 230 to 320 radius when a ring is the picture, weight 8 |
 | Arrival of a dot | `land`, 12 frames; small move `soft` 14; journey `hand` or `pen` 20 to 36, across a changing landscape with the camera up to 70; gravity `fall` 12 to 18 |
@@ -152,7 +152,7 @@ floods: [{ at: 200, to: "dark", from: "you", len: 18, back: 222 }];    // "you" 
 | `between(a, b, gap)`, `sag(p, q, depth)`, `pluck(path, f, at, amp, where)`, `ripple(..)`, `knock(..)` | lines that hold, hang, hum, answer like water, give at one place; `where` is t from 0 to 1, `atX(path, x)` finds it |
 | `rod({ x, y, a, len, bow })`, `seesaw({ x, y, tilt })`, `toss({ at, len, from, to })` | from `kits/dot-and-line/rod` |
 | `floods: [{ at, to, how: "wipe", angle, len }]` | 0 runs to the right, 90 down, 180 to the left |
-| a path | `[x, y][]`, made by `line arc circle spline wave loop polyline join fromD`; `to` of a wire key and the first argument of `wire` may also be a function of the frame |
+| a path | `[x, y][]`, any number of points, or made by `line arc circle spline wave loop polyline join fromD`; `to` of a wire key and the first argument of `wire` may also be a function of the frame. Wire keys and dot keys also take `w`, `o`, `accent` (1 is the accent colour) and `tone` (1 is the ground) |
 | `letterOf(say, type, index).tip`, `lockup({ at, end })` | the dot in an i or a full stop; the last scene |
 
 - A `say` leaves with 7 frames of fade before `out`; `exit: 0` and `out` at the end of the film for what stays.

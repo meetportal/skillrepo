@@ -94,7 +94,12 @@ export const Play: FC<PlayProps> = ({ score, under, over, frame, at }) => {
   const world = `translate(540 960) scale(${v.s}) translate(${-v.x} ${-v.y})`;
   const names = Object.keys(score.dots), front = score.front ?? [], wires = Object.keys(score.wires ?? {});
   const drawDot = (name: string, c: Inks) => <Disc key={name} q={dotAt(score, name, f)} before={f > 0 ? dotAt(score, name, f - 1) : undefined} after={dotAt(score, name, f + 1)} like={score.bound?.[name] ? dotAt(score, score.bound[name]!, f).r : undefined} c={c} />;
-  const drawWire = (name: string, c: Inks) => <Stroke key={name} q={score.wires![name]!(f)} c={c} />;
+  const drawWire = (name: string, c: Inks) => {
+    const w = score.wires![name]!(f), q = g.flood;
+    // the line that swells into the ground comes back thin inside it, unless the film gives its weight itself
+    if (q?.how === "swell" && q.line === name && score.wires![name]!(q.at + 1).w > score.wires![name]!(q.at - 1).w * 0.9) return <Stroke key={name} q={{ ...w, w: w.w * lin(g.t, 0.3, 0.7) }} c={c} />;
+    return <Stroke key={name} q={w} c={c} />;
+  };
   const scene = (c: Inks, skip?: string) => (
     <>
       <g transform={world}>

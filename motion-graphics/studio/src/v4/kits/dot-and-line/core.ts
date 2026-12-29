@@ -261,6 +261,7 @@ export const curl = (a: Path, b: Path, t: number, hold = 0.5): Path => {
 };
 /** Point t (0 to 1) of a line: place, direction in degrees, and the normal, which points up on a line that runs to the right. */
 export const onPath = (p: Path, t: number) => {
+  if (p.length !== N) p = polyline(p);
   const s = clamp(t) * (N - 1), i = Math.min(N - 2, Math.floor(s)), a = p[i]!, b = p[i + 1]!;
   const lo = p[Math.max(0, i - 1)]!, hi = p[Math.min(N - 1, i + 2)]!, d = Math.hypot(hi[0] - lo[0], hi[1] - lo[1]) || 1, ux = (hi[0] - lo[0]) / d, uy = (hi[1] - lo[1]) / d;
   return { x: mix(a[0], b[0], s - i), y: mix(a[1], b[1], s - i), a: (Math.atan2(uy, ux) * 360) / TAU, nx: uy, ny: -ux };
@@ -299,7 +300,7 @@ export type WireKey = { at: number; len?: number; ease?: Ease; to?: Path | Fn<Pa
  *  [[0, 30, 0, 1]] draws it, a later [90, 110, 1, 1] takes it away from the back, [90, 110, 0, 0] pulls it in again. `begin` is the point it grows from, 0 without it. */
 export const wire = (start: Path | Fn<Path>, keys: WireKey[] = [], o: { draw?: [number, number, number, number][]; begin?: number; w?: number; o?: number; accent?: number; tone?: number; pen?: Ease; cap?: "round" | "butt" } = {}): WireFn => {
   const sorted = [...keys].sort((a, b) => a.at - b.at);
-  const at = (p: Path | Fn<Path>, f: number) => (typeof p === "function" ? p(f) : p);
+  const at = (p: Path | Fn<Path>, f: number) => { const q = typeof p === "function" ? p(f) : p; return q.length === N ? q : polyline(q); };
   const shape = sorted.filter((k) => k.to), froms = new Map<number, Path>();
   const path = (i: number, f: number): Path => {
     while (i >= 0 && f < shape[i]!.at) i--;
@@ -524,7 +525,7 @@ export type Side = "light" | "dark";
 export type Flood = { at: number; to: Side; len?: number } & (
   | { /** a dot grows over the whole frame. The dot is hidden from `at` on and grows back at `back` */ how?: "open"; from: string | P; back?: number }
   | { /** the old ground shrinks into a dot of the film and is that dot from then on */ how: "close"; into: string }
-  | { /** a line of the film grows thick to both sides until it is the ground. A line that is not straight must run past the frame at both ends. Let its weight go to 0 at `at` and grow again: the new line appears in the middle of the old one */ how: "swell"; line: string }
+  | { /** a line of the film grows thick to both sides until it is the ground. A line that is not straight must run past the frame at both ends. The new line appears by itself in the middle of the old one */ how: "swell"; line: string }
   | { /** a straight edge runs across. angle 0 moves to the right, 90 down */ how: "wipe"; angle?: number }
   | { /** the new ground lies on one side of a line that moves as you like: a point of it and its direction in degrees; the new ground is on its right hand. Until `until`; then the frame belongs to `then` */ how: "half"; edge: Fn<P & { a: number }>; until: number; then: Side; /** a line of the film that lies on the edge: it is drawn on the old side only, so the edge stays one clean line */ rim?: string; /** from and to frame: the edge is that line itself, with every bend and swing it makes. The line must run past the frame at both ends */ hug?: [number, number]; /** the new ground is only a band this wide along the line: a line that becomes a wall or a road. The far side stays straight, with `parallel` it follows the line */ thick?: Fn<number>; parallel?: boolean }
 );
