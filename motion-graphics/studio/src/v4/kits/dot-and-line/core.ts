@@ -465,6 +465,7 @@ export type Side = "light" | "dark";
 export type Flood = { at: number; to: Side; len?: number } & (
   | { /** a dot grows over the whole frame. The dot is hidden from `at` on and grows back at `back` */ how?: "open"; from: string | P; back?: number }
   | { /** the old ground shrinks into a dot of the film and is that dot from then on */ how: "close"; into: string }
+  | { /** a straight line of the film grows thick until it is the ground. Let its weight go to 0 at `at` and grow again: the new line appears in the middle of the old one */ how: "swell"; line: string }
   | { /** a straight edge runs across. angle 0 moves to the right, 90 down */ how: "wipe"; angle?: number }
   | { /** the new ground lies on one side of a line that moves as you like: a point of it and its direction in degrees; the new ground is on its right hand. Until `until`; then the frame belongs to `then` */ how: "half"; edge: Fn<P & { a: number }>; until: number; then: Side; /** a line of the film that lies on the edge: it is drawn on the old side only, so the edge stays one clean line */ rim?: string; /** from and to frame: the edge is that line itself, with every bend and swing it makes. The line must run past the frame at both ends */ hug?: [number, number] }
 );
