@@ -1,7 +1,7 @@
 import { FC } from "react";
 import { useCurrentFrame } from "remotion";
 import { Body, clamp, Control, drop, Focus, formIn, inkWidth, leave, lin, mix, move, Part, pathOf, Scene, settle, Sign, soft, styleOf, tint, Type, Typed } from "../kits/one-control";
-import { BELOW, EDITS, film, T } from "./film";
+import { EDITS, film, T } from "./film";
 
 const st = (size: number) => styleOf(film, { size });
 const { body, ink, ground } = film.look;
@@ -22,7 +22,6 @@ export const OkMatDabao: FC = () => {
   const isMain = f >= T.main && f < T.reply, dColor = f < T.drain ? QUIET : tint(QUIET, ink, soft(f, T.drain, 12));
   return (
     <Scene f={f} film={film}>
-      {f >= T.reply && f < T.reply + 8 && <path d={pathOf({ w: 900, h: 660, r: 116 })} transform={`translate(540 ${BELOW + 820})`} fill={FLUSH} opacity={1 - lin(f, T.reply, T.reply + 8)} />}
       <Control f={f} film={film} form={isMain ? { ...card, fill: tint(body, FLUSH, flush) } : undefined} kind={isMain && flush > 0.995 ? "flat" : "raised"}>
         {(q) => (
           <>
@@ -37,7 +36,7 @@ export const OkMatDabao: FC = () => {
           </>
         )}
       </Control>
-      {isMain && flush > 0 && <path d={pathOf({ w: card.w - 3, h: card.h - 3, r: card.r })} transform={`translate(${card.x} ${card.y})`} fill="none" stroke={PALE} strokeWidth={3} opacity={0.42 * flush} />}
+      {isMain && flush > 0 && <path d={pathOf({ w: card.w - 3, h: card.h - 3, r: card.r })} transform={`translate(${card.x} ${card.y})`} fill="none" stroke={PALE} strokeWidth={3} opacity={0.42 * flush * card.o} />}
       {f >= T.split && f < T.reply + 4 && <><Control f={f} film={film} name="up" /><Control f={f} film={film} name="low" /></>}
       <Control f={f} film={film} name="btn">
         {(b) => (
@@ -62,15 +61,15 @@ export const OkMatDabao: FC = () => {
       {/* the domain: three times, then once, then the only thing left */}
       {f >= T.details + 9 && f < T.reply && [675, 825, 975].map((y, i) => {
         const a = T.details + 11 + 6 * i, t = soft(f, a, 12);
-        const out = i === 1 ? 0 : lin(f, T.one + 2, T.one + 11);
+        const out = i === 1 ? 0 : lin(f, T.one + 4, T.one + 11);
         if (f < a || out >= 1) return null;
         // three lines close up behind the middle one; the outer two are gone before they touch it
         const x = mix(733.5, 540, gone), y0 = mix(y + (1 - t) * 22, 825, i === 1 ? 1 : one), base = i === 1 ? card.y : y0, yy = f < T.leave ? y0 : mix(mix(825, base, gone), card.y + mix(40, -226, away), big);
-        return <g key={i} opacity={1 - out}><Focus t={t * (1 - leave(f, T.reply - 5, 5))}><Word f={f} text="yourbrand.co" x={x} y={yy} size={mix(mix(62, 88, gone), mix(124, 62, away), big)} fill={big > 0 ? tint(ink, PALE, turn) : ink} /></Focus></g>;
+        return <g key={i} opacity={1 - out}><Focus t={t * (1 - leave(f, T.reply - 7, 5))}><Word f={f} text="yourbrand.co" x={x} y={yy} size={mix(mix(62, 88, gone), mix(124, 62, away), big)} fill={big > 0 ? tint(ink, PALE, turn) : ink} /></Focus></g>;
       })}
-      {f >= T.lift && f < T.split + 2 && <Focus t={1 - leave(f, T.split - 3, 5)}><Word f={f} text="Cold email" x={mix(303.5, 540, gone)} y={mix(675, 520, gone)} size={mix(62, 116, gone)} /></Focus>}
+      {f >= T.lift && f < T.split + 2 && <Focus t={1 - leave(f, T.split - 3, 5)}><Word f={f} text="Cold email" x={mix(303.5, 540, gone)} y={mix(675, 490, gone)} size={mix(62, 116, gone)} /></Focus>}
       <Part f={f} from={T.main + 8} to={T.flush + 1}><Word f={f} text="Main domain" x={540} y={card.y - 92} size={62} fill={QUIET} /></Part>
-      <Part f={f} from={T.flush + 6} to={T.reply}>{["Haath mat", "lagao."].map((w, i) => <Word key={w} f={f} text={w} x={540} y={card.y + 56 + (i - 0.5) * 176} size={180} fill={tint(ink, PALE, turn)} />)}</Part>
+      <Part f={f} from={T.flush + 6} to={T.reply - 2}>{["Haath mat", "lagao."].map((w, i) => <Word key={w} f={f} text={w} x={540} y={card.y + 56 + (i - 0.5) * 159} size={162} fill={tint(ink, PALE, turn)} />)}</Part>
     </Scene>
   );
 };
