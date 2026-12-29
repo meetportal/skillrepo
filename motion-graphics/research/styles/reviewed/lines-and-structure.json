@@ -1,0 +1,3292 @@
+{
+ "family": "lines-and-structure",
+ "note": "Reviewed from sheets of frames and stills. near_twin names a similar style in another family. taste is null where no picture existed.",
+ "styles": [
+  {
+   "slug": "dot-protagonist",
+   "name": "The dot does everything",
+   "device": "One dot hops or rolls along an empty line and leaves one letter at every landing, then stays as part of the mark.",
+   "look": "One flat ground, white or black, dot and letters in the same single colour, round geometric sans, at most one thin accent line.",
+   "pattern": "Dot alone; it hops once on the spot; each further landing sets a letter; the last hop is higher; the dot stays as the point of a letter or jumps above the name and a thin arc closes round it.",
+   "rhythm": "One hop every 8 to 12 frames, dot stretches in the air and is round at rest, name complete within 3 s, then at least 2 s still.",
+   "fits": "Small cause with big effect, simplicity, launches, teasers",
+   "complexity": 2,
+   "existing_skill": null,
+   "added": false,
+   "status": "keep",
+   "rank": 1,
+   "described_from": "film",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": null,
+   "best": "22a3cf138f",
+   "links": [
+    {
+     "id": "22a3cf138f",
+     "url": "https://jp.pinterest.com/pin/806144402087410369/",
+     "platform": "Pinterest",
+     "title": "Logitech Logo Animation",
+     "duration": 4.8,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "A white dot hops across black, stretches as it jumps and leaves one letter at every landing, until it stays as the point on the last letter.",
+     "moved_from": "mark-to-name"
+    },
+    {
+     "id": "1f82e79801",
+     "url": "https://in.pinterest.com/pin/binary-logo-animation--26247610316708117/",
+     "platform": "Pinterest",
+     "title": "Binary Logo Animation",
+     "duration": 9.6,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "A dark dot rolls along the name and sets its letters, jumps up above it, and a thin green arc with a small ring closes round it.",
+     "moved_from": "orbit"
+    },
+    {
+     "id": "fd84776106",
+     "url": "https://www.youtube.com/watch?v=zxvKGZfYmns",
+     "platform": "YouTube",
+     "title": "1965 Animated Short : The Dot and the Line",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "213c3fe2a8",
+     "url": "https://www.behance.net/gallery/155788637/Dotz",
+     "platform": "Behance",
+     "title": "Dotz",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "065f4190b5",
+     "url": "https://www.youtube.com/watch?v=XM62dplIJgQ",
+     "platform": "YouTube",
+     "title": "The Dot Animation",
+     "duration": 90.2,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "A school film with a blue dot that becomes a stick figure, with software watermark.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/545498573614356238/",
+     "platform": "Pinterest",
+     "title": "Animated Font Dot To Letter"
+    }
+   ]
+  },
+  {
+   "slug": "shape-kit-film",
+   "name": "Shape kit from the mark",
+   "device": "The few simple shapes inside the logo do every job in the film: they are colour chips, counters, dots on a map, a pattern and the ground.",
+   "look": "Off-white, black and sand grounds by turns, two or three strong flat colours, circles, half circles, pills and squares, one small sans.",
+   "pattern": "Logo; the view goes into its shapes; shapes stand in a row as colours; a short sentence; shapes form a grid or a row of beads that shows a fact; the frame divides into fields with one word each; wall of discs; one dot alone; logo.",
+   "rhythm": "Cards of 2 to 4 s, a text card between two shape cards, each change of form 12 to 20 frames, about 60 s in the film seen, works in 20 to 30 s.",
+   "fits": "Company story, launch of a new look, facts about a firm without photos.",
+   "complexity": 2,
+   "existing_skill": null,
+   "added": true,
+   "status": "keep",
+   "rank": 2,
+   "described_from": "film",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": null,
+   "best": "6830380686",
+   "links": [
+    {
+     "id": "6830380686",
+     "url": "https://www.youtube.com/watch?v=d1MINa9JJDk",
+     "platform": "YouTube",
+     "title": "Livingbridge Brand Launch | Buff Motion",
+     "duration": 60.1,
+     "verdict": "match",
+     "taste": 9,
+     "seen": "Circle, half circle, pill and square from the mark do every job: colour chips, a grid of dots, a row of beads, quarters with one word each, a wall of discs, a night sky; short text cards stand between them and the logo closes.",
+     "moved_from": "shape-match-cut"
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.youtube.com/watch?v=1gyj8kgFdm4",
+     "platform": "YouTube",
+     "title": "N9 STUDIO LOGO - YouTube"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=oWol8q7hVy0",
+     "platform": "YouTube",
+     "title": "Bito Robotics - Brand Film - YouTube"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=ZoTFhsWVfuE",
+     "platform": "YouTube",
+     "title": "Geometric Love Circles - YouTube"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=5gm_EfWuULg",
+     "platform": "YouTube",
+     "title": "Xbox ~ Motion Brand Identity - YouTube"
+    }
+   ]
+  },
+  {
+   "slug": "one-line-drawing",
+   "name": "One unbroken line drawing",
+   "device": "One thin line draws a simple figure, runs out of it and becomes the next figure; the old one disappears as fast as the new one grows.",
+   "look": "White ground, one hairline in black or blue, no fill, no second colour, a lot of empty space.",
+   "pattern": "Loose line; first object closes and is named; the line unravels and becomes the second; then the third; the last drawing is the logo.",
+   "rhythm": "About 3 to 4 s per figure, drawing never quite stops, short rest when a figure is complete, may close as a loop.",
+   "fits": "Care, craft, services in three parts, calm explanations",
+   "complexity": 2,
+   "existing_skill": null,
+   "added": false,
+   "status": "keep",
+   "rank": 3,
+   "described_from": "film",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": null,
+   "best": "0b9ac96eb3",
+   "links": [
+    {
+     "id": "0b9ac96eb3",
+     "url": "https://www.pinterest.com/pin/647955465138810690/",
+     "platform": "Pinterest",
+     "title": "One Line Animation [Video]",
+     "duration": 21.9,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "One thin black line on white draws two faces and a hand, runs out of the drawing and becomes the next face, never more than one line at a time.",
+     "moved_from": "line-leads-film"
+    },
+    {
+     "id": "1910018d1f",
+     "url": "https://www.pinterest.com/pin/184366178471155446/",
+     "platform": "Pinterest",
+     "title": "Illustrations and Animations Created With a Single Continuous Line",
+     "duration": 9.0,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "A room with a reading woman, chair, fan and door in one blue line; she gets up and moves the fan while the line never breaks.",
+     "moved_from": null
+    },
+    {
+     "id": "934388fd75",
+     "url": "https://www.youtube.com/watch?v=chdmeJxEZmw",
+     "platform": "YouTube",
+     "title": "animation of continuous drawing of the word relax in one line. linear video",
+     "duration": 10.0,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "A thin black line comes in from the left and writes the word relax in one go.",
+     "moved_from": null
+    },
+    {
+     "id": "f377fc37b4",
+     "url": "https://vimeo.com/75567885",
+     "platform": "Vimeo",
+     "title": "Animation (one-line-drawing) City Portal; short version",
+     "duration": 37,
+     "verdict": "still",
+     "taste": 6,
+     "seen": "A wardrobe and two dress stands drawn in what looks like one black line; motion not seen.",
+     "moved_from": null
+    },
+    {
+     "id": "6b8380e97d",
+     "url": "https://vimeo.com/334222870",
+     "platform": "Vimeo",
+     "title": "Man Walking Continuous Line 2D Animation",
+     "duration": 6,
+     "verdict": "still",
+     "taste": 4,
+     "seen": "A walking man in one line on green screen; motion not seen.",
+     "moved_from": null
+    },
+    {
+     "id": "68c68e6c3c",
+     "url": "https://www.behance.net/gallery/219739369/Moving-Nature",
+     "platform": "Behance",
+     "title": "Moving Nature",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "fbc9dacde0",
+     "url": "https://www.pinterest.com/pin/self-drawing-animation-of-single-line-drawing-of-two-swans--112730796947978640/",
+     "platform": "Pinterest",
+     "title": "Self drawing animation of single line drawing of two swans",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "aa730d3464",
+     "url": "https://in.pinterest.com/pin/860891285055422374/",
+     "platform": "Pinterest",
+     "title": "animated continuous single line drawing of music notes and treble clef, abstract melody sheet music line art animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "2c4dec03c9",
+     "url": "https://www.youtube.com/watch?v=XU3jwFbg79w",
+     "platform": "YouTube",
+     "title": "IKEA, Together [Motion Graphics]",
+     "duration": 60.0,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "A flat cartoon film with people and rooms.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "stripe-shutter",
+   "name": "Stripes open and close",
+   "device": "Upright slats across the whole frame turn one after another like a blind; their back carries the other ground and the next sentence.",
+   "look": "Black side with white capitals, white side with black capitals, one heavy sans set large, soft shade on the slats while they turn.",
+   "pattern": "Dark frame; slats turn and a first word stands on white; the view goes close to the cut letters; the next wave brings a sentence on black; two or three more turns; last turn leaves the name alone.",
+   "rhythm": "Wave of 15 to 25 frames across the frame, each sentence rests 1.5 to 2 s, slats clearly wide so that nothing flickers.",
+   "fits": "Reveal, opening, premiere, exhibition, a new season",
+   "complexity": 1,
+   "existing_skill": null,
+   "added": false,
+   "status": "keep",
+   "rank": 4,
+   "described_from": "film",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": null,
+   "best": "36a2760242",
+   "links": [
+    {
+     "id": "36a2760242",
+     "url": "https://ru.pinterest.com/pin/62346776088011618/",
+     "platform": "Pinterest",
+     "title": "Easy Transition with Vertical Blinds [Video]",
+     "duration": 29.7,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "Upright slats across the whole frame turn one after another from left to right; one side is black with white capitals, the other white with black capitals, so each wave brings the next sentence.",
+     "moved_from": null
+    },
+    {
+     "id": "faa54c7cf2",
+     "url": "https://jp.pinterest.com/pin/the-man-with-the-golden-arm-1955-title-sequence-youtube--556194622738054886/",
+     "platform": "Pinterest",
+     "title": "The Man with the Golden Arm (1955) title sequence",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "08b3f3109f",
+     "url": "https://www.behance.net/gallery/195090583/Statik-Motion-Design?tracking_source=search_projects%7Cstatik",
+     "platform": "Behance",
+     "title": "Statik - Motion Design",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "11c135e8e8",
+     "url": "https://www.pinterest.com/pin/stripes-dynamic-animation--871446596633132438/",
+     "platform": "Pinterest",
+     "title": "Stripes Dynamic Animation",
+     "duration": 3.7,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Coloured streaks and small shapes rush in and cut a word on dark grey.",
+     "moved_from": null
+    },
+    {
+     "id": "0140e60feb",
+     "url": "https://www.youtube.com/watch?v=C7T9iqqTOSU",
+     "platform": "YouTube",
+     "title": "✨Minimal Metallic Stripes Reveal - Clean 3D Corporate Intro Animation \"E695\"",
+     "duration": 6.0,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Gold 3D pieces fly together to a logo.",
+     "moved_from": null
+    },
+    {
+     "id": "04061adbe2",
+     "url": "https://www.youtube.com/watch?v=fvUQdAsKgKs",
+     "platform": "YouTube",
+     "title": "Minimal Metallic Stripes Reveals",
+     "duration": 60.2,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A seller shows seven shiny logo intros.",
+     "moved_from": null
+    },
+    {
+     "id": "b95cb11a8c",
+     "url": "https://www.pinterest.com/pin/930415604259228102/",
+     "platform": "Pinterest",
+     "title": "Curtains Transitions Animation",
+     "duration": 22.1,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Curtains open on a stock landscape.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://in.pinterest.com/pin/blind-effect-vertical-blinds-transition--8303580552531374/",
+     "platform": "Pinterest",
+     "title": "Blind Effect Vertical Blinds Transition"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/665899494946228185/",
+     "platform": "Pinterest",
+     "title": "Simple Vertical Blinds Transition"
+    },
+    {
+     "url": "https://uk.pinterest.com/pin/material-design-blinds-transition--810155420443760784/",
+     "platform": "Pinterest",
+     "title": "Material Design Blinds Transition"
+    }
+   ]
+  },
+  {
+   "slug": "shape-match-cut",
+   "name": "Same shape, new thing",
+   "device": "The thing in the middle is swapped at every beat while its outline stays in the same place and size; the ground may change with it.",
+   "look": "One centred round or square thing per picture, plain or flat grounds, no type or one tiny caption.",
+   "pattern": "Slow first pair so the rule is clear; a run of quick pairs; one surprise; the last shape is the logo in the same spot.",
+   "rhythm": "Each thing 15 to 30 frames, the swap sits exactly on a hard cut or on the landing of a bounce, neighbours close in brightness, longer hold on the last.",
+   "fits": "Range, everyday life, one idea seen everywhere",
+   "complexity": 2,
+   "existing_skill": null,
+   "added": false,
+   "status": "keep",
+   "rank": 5,
+   "described_from": "film",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": "objects/shape-match-cut (kept here)",
+   "best": "5647da67de",
+   "links": [
+    {
+     "id": "3bf285a82c",
+     "url": "https://www.pinterest.com/pin/balls-gif--545146729872417524/",
+     "platform": "Pinterest",
+     "title": "Balls [gif]",
+     "duration": 3.8,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "One ball bounces in the same spot; at every landing it becomes another sports ball and the flat ground changes colour.",
+     "moved_from": "ball-on-a-track"
+    },
+    {
+     "id": "5647da67de",
+     "url": "https://www.youtube.com/shorts/nUOEI8cJaTI",
+     "platform": "YouTube",
+     "title": "Mass MOCA match cut stopmotion",
+     "duration": 11.1,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "Jumping cuts in a museum: tiles, portraits, a window, lamps, a fire bowl, a circle and a triangle each take the same place in the middle.",
+     "moved_from": "one-place-cuts"
+    },
+    {
+     "id": "3c05db099f",
+     "url": "https://vimeo.com/36777982",
+     "platform": "Vimeo",
+     "title": "Crops",
+     "duration": 207,
+     "verdict": "still",
+     "taste": 8,
+     "seen": "A round field seen from the air fills a square on black exactly; motion not seen.",
+     "moved_from": null
+    },
+    {
+     "id": "4d1cd9b283",
+     "url": "https://vimeo.com/35661853",
+     "platform": "Vimeo",
+     "title": "Graphic Match-Cutting Film",
+     "duration": 75,
+     "verdict": "still",
+     "taste": 5,
+     "seen": "A candle flame in front of a dark profile, black and white; motion not seen.",
+     "moved_from": null
+    },
+    {
+     "id": "c640b13a05",
+     "url": "https://in.pinterest.com/pin/match-cuts-in-2024--61431982419003730/",
+     "platform": "Pinterest",
+     "title": "Match Cuts",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "colour-panels",
+   "name": "Opening panels",
+   "device": "Three upright colour panels share the frame like an accordion: one opens wide while the others shrink to slim bars, then the next takes the room.",
+   "look": "Three flat grounds, for example white, black and one accent, heavy condensed or tight sans, small number, one picture per panel.",
+   "pattern": "All three panels side by side with a short word each; the first opens and its word grows to full width; the second pushes it to a slim bar; the third does the same; all return to equal width with the name.",
+   "rhythm": "Opening in 15 to 20 frames with a soft landing, 2 to 3 s rest per open panel, word and picture arrive while the panel still moves.",
+   "fits": "Offers, features, event news, bold short copy",
+   "complexity": 1,
+   "existing_skill": null,
+   "added": false,
+   "status": "keep",
+   "rank": 6,
+   "described_from": "film",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": "grounds/sliding-sheets",
+   "best": "8b4ca6812c",
+   "links": [
+    {
+     "id": "8b4ca6812c",
+     "url": "https://in.pinterest.com/pin/817684876138726362/",
+     "platform": "Pinterest",
+     "title": "Animated slides [Video]",
+     "duration": 10.0,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "Three upright panels in white, black and pink stand side by side; one opens wide with number, film and huge word while the other two shrink to slim bars, then the next one opens.",
+     "moved_from": null
+    },
+    {
+     "id": "fb1865e546",
+     "url": "https://vimeo.com/17276348",
+     "platform": "Vimeo",
+     "title": "Program: Mondrian animation [2010]",
+     "duration": 15,
+     "verdict": "still",
+     "taste": 5,
+     "seen": "A Mondrian picture of red, blue, yellow and white fields with black bars; motion not seen.",
+     "moved_from": null
+    },
+    {
+     "id": "09e2668a2a",
+     "url": "https://www.behance.net/gallery/106119441/Google-Chrome-Enterprise-2020?locale=en_US",
+     "platform": "Behance",
+     "title": "Google Chrome Enterprise 2020 - ILLO Studio",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "334dbf3d0b",
+     "url": "https://dribbble.com/shots/14983778-Typography-transition",
+     "platform": "Dribbble",
+     "title": "Typography transition by ILLO",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "551502ec54",
+     "url": "https://fr.pinterest.com/pin/649855421251326580/",
+     "platform": "Pinterest",
+     "title": "Colorful Shape Opener and Transition Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "b8cb15fa12",
+     "url": "https://id.pinterest.com/pin/motion-graphics-color-transitions--594264113361730787/",
+     "platform": "Pinterest",
+     "title": "Motion Graphics Color Transitions",
+     "duration": 7.4,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Neon rays, a purple ring and a drawn eye on black; loud and no panels.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/316096467595191676/",
+     "platform": "Pinterest",
+     "title": "Expanding Flex Cards"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/437764026285543410/",
+     "platform": "Pinterest",
+     "title": "A responsive horizontal accordion that makes use of CSS3 transitions and transforms"
+    }
+   ]
+  },
+  {
+   "slug": "brand-specimen",
+   "name": "Brand specimen",
+   "device": "The parts of a brand are laid out one at a time like samples: a dot, a grid, guide lines, one huge letter, the weights, the name.",
+   "look": "White ground, black only, one brief moment of colour, one sans in extreme sizes, tiny labels at the edges of the frame.",
+   "pattern": "One dot; the dot ends a short line of text; dots form a circle; guide lines measure a curve; one letter fills the frame; rows of letters; list of weights; the name with its spacing marks; empty circle.",
+   "rhythm": "Hard cuts and quick moves, 1 to 3 s per card, tiny card next to a full-frame card, long quiet start and end.",
+   "fits": "New look, new typeface, precise and calm brands, showing care for detail.",
+   "complexity": 2,
+   "existing_skill": null,
+   "added": true,
+   "status": "keep",
+   "rank": 7,
+   "described_from": "film",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": null,
+   "best": "9f35ab12dd",
+   "links": [
+    {
+     "id": "9f35ab12dd",
+     "url": "https://www.youtube.com/watch?v=k3d_xeVxEOE",
+     "platform": "YouTube",
+     "title": "Refreshed.",
+     "duration": 110.0,
+     "verdict": "match",
+     "taste": 9,
+     "seen": "On white, a single dot, a circle of dots, guide lines on a curve, huge letters, a list of weights and the finished name follow one another with tiny labels at the edges.",
+     "moved_from": "living-logo"
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.youtube.com/watch?v=wIBYOATA5pU",
+     "platform": "YouTube",
+     "title": "Galaxy Dynamic Visual Identity System Design Film - YouTube"
+    },
+    {
+     "url": "https://m.youtube.com/shorts/GYDny_8AFSo",
+     "platform": "YouTube",
+     "title": "YouTube"
+    },
+    {
+     "url": "https://x.com/Wincent_co/status/2105302129875231209",
+     "platform": "X",
+     "title": "Wincent on X: A new look. The same Wincent. New website. New identity. A logo rebuilt on a grid"
+    }
+   ]
+  },
+  {
+   "slug": "shape-morph-chain",
+   "name": "One shape becomes the next",
+   "device": "One single shape becomes the next shape at a clear moment, such as the landing of a bounce, and nothing else is in the frame.",
+   "look": "White or flat ground, one thin outline or one solid shape, a new colour for each state, a small shadow on the floor.",
+   "pattern": "Circle; it becomes a sign; the sign becomes a thing; the thing becomes a letter; the letter opens into the logo.",
+   "rhythm": "About one second per state, change within 3 to 5 frames at the contact, even pace, closes as a loop.",
+   "fits": "Many functions in one product, change, transformation",
+   "complexity": 2,
+   "existing_skill": "motion-one-shape",
+   "added": false,
+   "status": "keep",
+   "rank": 8,
+   "described_from": "film",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": null,
+   "best": "e53e93024d",
+   "links": [
+    {
+     "id": "e53e93024d",
+     "url": "https://www.pinterest.com/pin/453878468694056447/",
+     "platform": "Pinterest",
+     "title": "Simple Looping Motion Graphics: Circle Triangle Square Shapes Loader",
+     "duration": 2.9,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "One thin outline bounces on white: a red triangle, at the next landing a blue square, then a yellow circle, with a small shadow that shrinks as it rises.",
+     "moved_from": null
+    },
+    {
+     "id": "fa6fcbb846",
+     "url": "https://vimeo.com/214073061",
+     "platform": "Vimeo",
+     "title": "Motion Graphics: Morphing Shapes",
+     "duration": 18,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "A cartoon drink cup with face and arms.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/morphing-shapes-reanimated-gif--655062708334522211/",
+     "platform": "Pinterest",
+     "title": "Morphing Shapes - Re-Animated GIF"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/squarecircle-dance-morph-in-2023--372884044178728799/",
+     "platform": "Pinterest",
+     "title": "Pinterest (square and circle dance morph)"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/morphing-animation-idea--66709638221864721/",
+     "platform": "Pinterest",
+     "title": "Morphing Animation Idea"
+    }
+   ]
+  },
+  {
+   "slug": "line-leads-film",
+   "name": "One line leads the film",
+   "device": "A single line with a round head runs through the film; the view follows it, and what the text says is what the line does next.",
+   "look": "Cream or pale ground, one strong dark line, two flat colours that fill what the line closes, short text above.",
+   "pattern": "The head starts and leaves a loose line; it loops and wanders; it closes a circle, which fills; it runs straight on and builds a square, which fills; the view pulls back on the whole drawing; the line goes on to the name.",
+   "rhythm": "The line moves almost all the time, 3 to 4 s per station, view slightly behind the head, one pull-back as rest.",
+   "fits": "A path, a process, connection, before to after, brand story",
+   "complexity": 2,
+   "existing_skill": null,
+   "added": false,
+   "status": "keep",
+   "rank": 9,
+   "described_from": "film",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": null,
+   "best": "7e604b9fcd",
+   "links": [
+    {
+     "id": "7e604b9fcd",
+     "url": "https://www.youtube.com/shorts/xHV-iONP3oA",
+     "platform": "YouTube",
+     "title": "A Line Is Just a Dot That Went for a Walk (Paul Klee)",
+     "duration": 37.3,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "One black line with a round head runs over a cream page, makes loops, closes into a circle that fills orange and a square that fills blue, while the view follows it and captions run above.",
+     "moved_from": "dot-protagonist"
+    },
+    {
+     "id": "b5f5000d56",
+     "url": "https://vimeo.com/161151522",
+     "platform": "Vimeo",
+     "title": "BEAUTY OF LINE -PILOT",
+     "duration": 53,
+     "verdict": "still",
+     "taste": 7,
+     "seen": "Left half a vapour trail in blue sky, right half a hand with a pen on white: one straight line runs through both; motion not seen.",
+     "moved_from": null
+    },
+    {
+     "id": "6c1f9c471d",
+     "url": "https://vimeo.com/107131403",
+     "platform": "Vimeo",
+     "title": "TSB Campaign: 'Mortgages'",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "24ed282b1f",
+     "url": "https://vimeo.com/417670458",
+     "platform": "Vimeo",
+     "title": "Adidas - Orlando City - Nani - Golazo Project - Line Animation",
+     "duration": 7,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "A crayon-like football scene on green; no leading line.",
+     "moved_from": null
+    },
+    {
+     "id": "c48bae3bf3",
+     "url": "https://vimeo.com/18228425",
+     "platform": "Vimeo",
+     "title": "Book Trailer - Just Line Around, Children's book, stop motion animation",
+     "duration": 183,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A printed book pulled from a dark bag.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.youtube.com/watch?v=uW1D_KOtSto",
+     "platform": "YouTube",
+     "title": "C2 Commercial - \"Lines\" - YouTube"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=QSvuMMWtmPg",
+     "platform": "YouTube",
+     "title": "One Continuous Line - YouTube"
+    }
+   ]
+  },
+  {
+   "slug": "name-to-initials",
+   "name": "Name closes to its initials",
+   "device": "The full name stands still, then its middle letters go and the outer ones close up to a short mark as the ground flips.",
+   "look": "Pale grey and black, one heavy tight sans in capitals, nothing else.",
+   "pattern": "Full name at rest; a short pause; letters leave from the middle while the ends move in; two letters stand together on the other ground; optional way back to the full name.",
+   "rhythm": "1.5 to 2 s rest, closing in 8 to 12 frames, ground changes on the last frame of the move, 1 s rest.",
+   "fits": "Endings, short names, new mark for an old name.",
+   "complexity": 1,
+   "existing_skill": null,
+   "added": true,
+   "status": "keep",
+   "rank": 10,
+   "described_from": "film",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": "type/acronym-unfold",
+   "best": "4e277fa803",
+   "links": [
+    {
+     "id": "4e277fa803",
+     "url": "https://fr.pinterest.com/pin/551831760582555396/",
+     "platform": "Pinterest",
+     "title": "Dynamic Logos for Feral Sphere",
+     "duration": 2.6,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "A heavy black name in capitals rests on pale grey, its middle letters vanish as the ends close up, and two mirrored letters stand white on black.",
+     "moved_from": "living-logo"
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://in.pinterest.com/pin/monogram-logo-animation--4644405859403280/",
+     "platform": "Pinterest",
+     "title": "Monogram Logo Animation"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/776378423308744851/",
+     "platform": "Pinterest",
+     "title": "BRANDING"
+    }
+   ]
+  },
+  {
+   "slug": "quarter-turn-tiles",
+   "name": "Turning tiles",
+   "device": "A fixed grid of equal square tiles never moves; the tiles turn over or change their inner shape in place, in a wave, and the whole pattern becomes another.",
+   "look": "Two to four flat colours, exact grid as one square block with air round it, only squares, circles and triangles.",
+   "pattern": "Pattern at rest; one tile changes; a diagonal wave takes all tiles; the second pattern rests; a second wave brings the colours back or leaves only the tiles of the mark.",
+   "rhythm": "Each tile 10 to 15 frames, wave across the grid in 1 to 2 s, 1 s rest on each pattern, closes as a loop.",
+   "fits": "Modular systems, identity, culture, architecture, loops",
+   "complexity": 2,
+   "existing_skill": null,
+   "added": false,
+   "status": "keep",
+   "rank": 11,
+   "described_from": "film",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": null,
+   "best": "2c7b71554a",
+   "links": [
+    {
+     "id": "2c7b71554a",
+     "url": "https://www.pinterest.com/pin/528469337504035890/",
+     "platform": "Pinterest",
+     "title": "Flippin Squares",
+     "duration": 1.9,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "A chessboard of cream squares on navy; a wave runs diagonally across and every square turns over in place, thin as a line for a moment, in a loop.",
+     "moved_from": null
+    },
+    {
+     "id": "ee9a719a4e",
+     "url": "https://www.pinterest.com/pin/geometric-shapes-infinity-transform-loop-by-juno--6192518228826495/",
+     "platform": "Pinterest",
+     "title": "Geometric Shapes Infinity Transform Loop",
+     "duration": 1.5,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "Four square tiles stand together on black; in each a circle, square or triangle shrinks, turns or grows until the colours have changed places, then all go back.",
+     "moved_from": "shape-morph-chain"
+    },
+    {
+     "id": "1ca0d6f753",
+     "url": "https://www.youtube.com/watch?v=mA_m1W_Y27g",
+     "platform": "YouTube",
+     "title": "Animated truchet tiles",
+     "duration": 11.6,
+     "verdict": "match",
+     "taste": 4,
+     "seen": "A pattern of arcs and bars covers the frame; a diagonal wave turns the tiles and changes the colour, in loud pink, green and yellow with 3D depth.",
+     "moved_from": null
+    },
+    {
+     "id": "a212cf2b0b",
+     "url": "https://www.pinterest.com/pin/307300374585004984/",
+     "platform": "Pinterest",
+     "title": "Geometric Animation by Kapitza [Video]",
+     "duration": 32.0,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "A wall of eight square cells, each with its own simple loop of dots, stripes, circles or bars; loud colours, filmed from a screen.",
+     "moved_from": "shape-morph-chain"
+    },
+    {
+     "id": "46a715cb7c",
+     "url": "https://www.pinterest.com/pin/geometric-pattern-loop-circles-squares-animation-modernist-abstract-background-bauhaus-design-style--112730796963882944/",
+     "platform": "Pinterest",
+     "title": "Geometric pattern loop. Circles, squares animation. Modernist abstract background. Bauhaus Design style.",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "f177b52942",
+     "url": "https://vimeo.com/481574932",
+     "platform": "Vimeo",
+     "title": "Animated Truchet tiles movie",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "d73d96f3b8",
+     "url": "https://www.pinterest.com/pin/adaptive-rugs-tile-spin-the-curse-of-truchets-tiles--264445809359141955/",
+     "platform": "Pinterest",
+     "title": "Adaptive Rugs & Tile Spin: The Curse of Truchet's Tiles",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "ff06b2311d",
+     "url": "https://www.youtube.com/watch?v=2cZAD7rJx5I",
+     "platform": "YouTube",
+     "title": "Pink on the Kitchen Tiles (Love Got Everywhere)",
+     "duration": 146.5,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "An illustrated song film with tablecloths and hands.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/54676582963856761/",
+     "platform": "Pinterest",
+     "title": "More tiles"
+    }
+   ]
+  },
+  {
+   "slug": "line-icon-chain",
+   "name": "Icons through a ring",
+   "device": "One line icon at a time does its small action, shrinks to a plain ring, and the next icon opens out of the same ring.",
+   "look": "One muted dark ground, icons in one light line weight, one small accent fill, always centred and small.",
+   "pattern": "Ring; it opens to the first object, which acts once; back to the ring; second object; third object; the ring stays and becomes part of the mark.",
+   "rhythm": "About 2 to 2.5 s per icon: 8 frames to open, one action, 8 frames to close; the ring holds only a moment.",
+   "fits": "Three services or steps, explaining a process, quiet loops.",
+   "complexity": 2,
+   "existing_skill": null,
+   "added": true,
+   "status": "keep",
+   "rank": 12,
+   "described_from": "film",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": "interface/icon-changes-state",
+   "best": "7fbe41f033",
+   "links": [
+    {
+     "id": "7fbe41f033",
+     "url": "https://www.pinterest.com/pin/shape-layer-circle-morphs-animation--328551735290349272/",
+     "platform": "Pinterest",
+     "title": "Linked together some choice moments from a project a few months back",
+     "duration": 7.7,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "One green line icon on slate at a time: a pen, a megaphone, a hat with a waving hand; each shrinks to a small ring and the next one opens out of the ring.",
+     "moved_from": "shape-morph-chain"
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/morphing-icons--12666442693780015/",
+     "platform": "Pinterest",
+     "title": "Morphing Icons"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/485896247286722130/",
+     "platform": "Pinterest",
+     "title": "Material Icon Morph Animation"
+    },
+    {
+     "url": "https://no.pinterest.com/pin/380061656077791185/",
+     "platform": "Pinterest",
+     "title": "Morphing"
+    }
+   ]
+  },
+  {
+   "slug": "orbit",
+   "name": "Small things in orbit",
+   "device": "One small dot, later a few, circles a still centre at an even pace, and the centre answers once per turn.",
+   "look": "One plain ground, disc and dot in one colour, no path or a very thin one, a soft ring as answer.",
+   "pattern": "Word alone; the first disc comes round; others join; the pace slows and one stops at the front; all are drawn in and the mark remains.",
+   "rhythm": "One turn in 2 s for a short loop, slower with words in the centre, constant speed, one soft pulse per turn.",
+   "fits": "Services round one centre, integrations, team, ecosystem",
+   "complexity": 1,
+   "existing_skill": null,
+   "added": false,
+   "status": "keep",
+   "rank": 13,
+   "described_from": "film",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": null,
+   "best": "3919ec3ce9",
+   "links": [
+    {
+     "id": "3919ec3ce9",
+     "url": "https://www.pinterest.com/pin/177751516528022141/",
+     "platform": "Pinterest",
+     "title": "Motion Graphics Design - Orbit",
+     "duration": 1.8,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "One small white dot circles a white disc on plain blue at an even pace; the disc sends out a soft ring once per turn.",
+     "moved_from": null
+    },
+    {
+     "id": "ebc9810692",
+     "url": "https://ar.pinterest.com/pin/382243087125935634/",
+     "platform": "Pinterest",
+     "title": "Motion Graphics Design One",
+     "duration": 8.8,
+     "verdict": "match",
+     "taste": 4,
+     "seen": "Dotted rings on navy with coloured discs circling a red centre and small labels hanging on them; busy.",
+     "moved_from": null
+    },
+    {
+     "id": "9624e7c81c",
+     "url": "https://dribbble.com/shots/18572782-Orbit-Pre-loader-Logo-Animation",
+     "platform": "Dribbble",
+     "title": "Orbit - Pre-loader Logo Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "464dfb6cd3",
+     "url": "https://dribbble.com/shots/1672303-Orbiting-Loading-Indicator",
+     "platform": "Dribbble",
+     "title": "Orbiting Loading Indicator",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "82a9a4c04e",
+     "url": "https://dribbble.com/shots/20379137-Community-Growth-Platform-Logo-Animation",
+     "platform": "Dribbble",
+     "title": "Community Growth Platform (Logo Animation)",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/vector-minimalistic-spiral-loop-logo--239816748898678481/",
+     "platform": "Pinterest",
+     "title": "Vector Minimalistic Spiral Loop Logo"
+    }
+   ]
+  },
+  {
+   "slug": "concentric-rings",
+   "name": "Rings from one centre",
+   "device": "Fixed rings round one centre; a dark part turns in every ring with a small delay, so one sweep runs from the centre to the edge.",
+   "look": "Black and white or two tones, hairline rings with solid parts, clean edges, centre may sit off the middle.",
+   "pattern": "Dot; the first ring; more rings with a small delay; they turn against each other or line up; all fall back into the centre and the mark is left.",
+   "rhythm": "One sweep in 1 to 2 s, rings a frame or two apart, constant motion, closes as a loop, stands still for the mark.",
+   "fits": "Reach, focus, signal, community, growing out of one core",
+   "complexity": 1,
+   "existing_skill": null,
+   "added": false,
+   "status": "keep",
+   "rank": 14,
+   "described_from": "film",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": null,
+   "best": "8caeccc5d2",
+   "links": [
+    {
+     "id": "8caeccc5d2",
+     "url": "https://www.pinterest.com/pin/791507703232573999/",
+     "platform": "Pinterest",
+     "title": "animation animated black and white processing perfect loop GIF",
+     "duration": 1.2,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "Thin black rings on white round one centre; a black crescent in each ring turns a little later than the one before, so a sweeping shadow runs through them, in a loop.",
+     "moved_from": "line-pattern-loop"
+    },
+    {
+     "id": "fea6a7af3a",
+     "url": "https://www.pinterest.com/pin/loop-fun-motion-graphics-design--462956036677159047/",
+     "platform": "Pinterest",
+     "title": "Loop Fun - Motion Graphics Design",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "2333bda730",
+     "url": "https://dribbble.com/shots/24307993-Circle-animation-loop-in-Cavalry",
+     "platform": "Dribbble",
+     "title": "Circle animation loop in Cavalry",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "9cc125e2b9",
+     "url": "https://www.pinterest.com/pin/456271005985143399/",
+     "platform": "Pinterest",
+     "title": "Create an Elegant Concentric Rings Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "f853f00bc8",
+     "url": "https://uk.pinterest.com/pin/577516352201845990/",
+     "platform": "Pinterest",
+     "title": "Abstract Yellow Background Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "58f11e48e6",
+     "url": "https://vimeo.com/275431627",
+     "platform": "Vimeo",
+     "title": "Circles",
+     "duration": 64,
+     "verdict": "wrong",
+     "taste": 6,
+     "seen": "A flat pattern of flowers and small bees, all made of circles; no rings round one centre.",
+     "moved_from": null
+    },
+    {
+     "id": "06ed0ee31f",
+     "url": "https://vimeo.com/180051516",
+     "platform": "Vimeo",
+     "title": "Tree Rings Loop",
+     "duration": 63,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A photo-like cut tree trunk with growth rings.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://in.pinterest.com/pin/754282637585369811/",
+     "platform": "Pinterest",
+     "title": "Trippy Black and White Ring Animation"
+    },
+    {
+     "url": "https://in.pinterest.com/pin/circles-rings-logo-animation--826340231604555913/",
+     "platform": "Pinterest",
+     "title": "Circles Rings Logo Animation"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/714383559611777284/",
+     "platform": "Pinterest",
+     "title": "Loopable Seamless Cyclic Animated Background Video with Expanding Circles"
+    }
+   ]
+  },
+  {
+   "slug": "split-screen-halves",
+   "name": "Two halves that answer",
+   "device": "A straight middle line divides the frame, and the two shots fit so exactly that body, movement or horizon runs on from one half into the other.",
+   "look": "Two shots with the same framing, size and light, thin or no line, text only at the end.",
+   "pattern": "Two halves that seem to be one picture; the same movement carries on in another place; pairs change together; one pair where a person changes; the halves become one real picture; name.",
+   "rhythm": "Pairs of 1 to 3 s, both sides cut on the same frame, or one turn of the head as hidden cut.",
+   "fits": "Two people, distance, before and after, craft and result",
+   "complexity": 2,
+   "existing_skill": "motion-versus-split",
+   "added": false,
+   "status": "keep",
+   "rank": 15,
+   "described_from": "film",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": "editorial/two-column-compare",
+   "best": "e1f53735b7",
+   "links": [
+    {
+     "id": "c26ab5ddb6",
+     "url": "https://www.pinterest.com/pin/404127766542900472/",
+     "platform": "Pinterest",
+     "title": "This Interactive Split-Screen Film From Converse Is a Valentine's Ad You Can Actually Stand",
+     "duration": 3.0,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "Two halves of two faces join to one face on a straight middle line, both turn away and back at the same time and come back changed.",
+     "moved_from": null
+    },
+    {
+     "id": "e1f53735b7",
+     "url": "https://www.youtube.com/watch?v=pcXTnyCmQbg",
+     "platform": "YouTube",
+     "title": "Nike - You Can't Stop Us (2020)",
+     "duration": 90.2,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "Two sports shots always share the frame on a middle line, and body, movement or horizon runs on from one half into the other.",
+     "moved_from": null
+    },
+    {
+     "id": "219f9402f1",
+     "url": "https://www.pinterest.com/pin/502784745874607632/",
+     "platform": "Pinterest",
+     "title": "GoToMeeting\"Split-Screen\" Commercial",
+     "duration": 67.6,
+     "verdict": "partly",
+     "taste": 3,
+     "seen": "An advert with two or more pictures side by side on black, showing two people in the same meeting; dated and busy.",
+     "moved_from": null
+    },
+    {
+     "id": "0382806df3",
+     "url": "https://vimeo.com/260581309",
+     "platform": "Vimeo",
+     "title": "Diptych",
+     "duration": 257,
+     "verdict": "still",
+     "taste": 5,
+     "seen": "The same woman stands twice, side by side, on empty white; motion not seen.",
+     "moved_from": null
+    },
+    {
+     "id": "6785b8ffd1",
+     "url": "https://www.pinterest.com/pin/508414245430784598/",
+     "platform": "Pinterest",
+     "title": "Radiolab 'Symmetry'",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "82bfc53edc",
+     "url": "https://www.pinterest.com/pin/for-eyes_video--2744449762632285/",
+     "platform": "Pinterest",
+     "title": "Young's \"Side by Side\" (dir cut)",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "two-circles-meet",
+   "name": "Two circles meet",
+   "device": "Two discs move towards and through each other; the overlap has its own colour, and the meeting changes the ground.",
+   "look": "Black and white grounds by turns, two strong colours with fine grain, a third tone where they cross.",
+   "pattern": "One circle with a word; the second enters; they touch and stop; they overlap and the shared field holds a new word; they become one mark.",
+   "rhythm": "Slow glide of about 1 s, crossing in 6 to 8 frames, ground opens from the point of contact, then rest.",
+   "fits": "Partnership, collaboration, common ground, merger",
+   "complexity": 1,
+   "existing_skill": null,
+   "added": false,
+   "status": "keep",
+   "rank": 16,
+   "described_from": "film",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": "editorial/overlap-circles (same idea; keep only one of the two)",
+   "best": "465b67ca71",
+   "links": [
+    {
+     "id": "465b67ca71",
+     "url": "https://www.pinterest.com/pin/848084173561914076/",
+     "platform": "Pinterest",
+     "title": "Circles Collision",
+     "duration": 2.6,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "A violet and a pink disc circle and cross each other, the overlap has its own tone, and at each meeting two large circles open the ground from black to white and back.",
+     "moved_from": null
+    },
+    {
+     "id": "926c139f55",
+     "url": "https://www.pinterest.com/pin/circles-collision-motion-graphics--1337074889149946/",
+     "platform": "Pinterest",
+     "title": "Circles Collision Motion Graphics",
+     "duration": 2.6,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "The same loop as the other pin: two grainy discs cross, the overlap has its own tone and the ground flips between black and white.",
+     "moved_from": null
+    },
+    {
+     "id": "968421cf16",
+     "url": "https://www.behance.net/gallery/49448721/Mastercard-Logo-Animation",
+     "platform": "Behance",
+     "title": "Mastercard Logo Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "bc8fcff16f",
+     "url": "https://www.youtube.com/watch?v=LRG_YovB7-8",
+     "platform": "YouTube",
+     "title": "Puppet animation reel (2023)",
+     "duration": 63.7,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "A cartoon puppet reel.",
+     "moved_from": null
+    },
+    {
+     "id": "8eee448728",
+     "url": "https://www.youtube.com/watch?v=kO16xWUhFH4",
+     "platform": "YouTube",
+     "title": "Motion Graphics Slate",
+     "duration": 13.2,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "A home-made 3D title with fire and spheres.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/mastercard-logo-animation--1266706138593507/",
+     "platform": "Pinterest",
+     "title": "Mastercard Logo Animation"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/mastercard-logo-animation--745345807089010917/",
+     "platform": "Pinterest",
+     "title": "Mastercard - Logo Animation"
+    }
+   ]
+  },
+  {
+   "slug": "mark-to-name",
+   "name": "The mark makes way for the name",
+   "device": "The symbol lands alone in the centre, moves aside while it gets smaller, and the name comes out beside it.",
+   "look": "One plain ground, mark and name in one colour, one accent at most.",
+   "pattern": "Two or three short cards of copy; everything clears; the mark lands in the centre; it slides and the letters follow; the address appears and all is still.",
+   "rhythm": "Symbol 1 s in the centre, move in 12 to 20 frames, name complete half a second later, rest for more than half of the film.",
+   "fits": "Endings, brand stings, short announcements",
+   "complexity": 1,
+   "existing_skill": null,
+   "added": false,
+   "status": "keep",
+   "rank": 17,
+   "described_from": "film",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": null,
+   "best": "20c2ec6ec9",
+   "links": [
+    {
+     "id": "20c2ec6ec9",
+     "url": "https://www.pinterest.com/pin/201606520809674167/",
+     "platform": "Pinterest",
+     "title": "Nexus Logo Animation Design - Wordmark Logo Motion Design ideas",
+     "duration": 4.1,
+     "verdict": "match",
+     "taste": 5,
+     "seen": "A blue cross turns in, small squares spread round it, the whole mark shrinks to the left and the name comes out beside it.",
+     "moved_from": null
+    },
+    {
+     "id": "a0fed36d0c",
+     "url": "https://www.youtube.com/watch?v=jYmomMt-01U",
+     "platform": "YouTube",
+     "title": "Puto Studio / Brand Identity / Motion Graphics / Promotion",
+     "duration": 34.8,
+     "verdict": "partly",
+     "taste": 5,
+     "seen": "A studio reel; near the end the round head of the mark stands alone, the letters come out beside it and slide back behind it.",
+     "moved_from": "logo-construction"
+    },
+    {
+     "id": "c8b6771b03",
+     "url": "https://www.pinterest.com/pin/asos-logo-reveals-and-brandmark-animations--32791903530413672/",
+     "platform": "Pinterest",
+     "title": "ASOS Logo Reveals and Brandmark Animations",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "07dec5a5cb",
+     "url": "https://dribbble.com/shots/6466069-FWD-us-Logo-Reveal-Animation",
+     "platform": "Dribbble",
+     "title": "FWD.us Logo Reveal Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "cfe5611377",
+     "url": "https://x.com/visualsbywlroo/status/1593938712890834944?lang=en",
+     "platform": "X",
+     "title": "Commissioned logo animation for Devert",
+     "duration": 5.0,
+     "verdict": "wrong",
+     "taste": 5,
+     "seen": "A white wordmark comes up in slices on black, with a small line and arrow below it; there is no symbol.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://ar.pinterest.com/pin/701506079490752580/",
+     "platform": "Pinterest",
+     "title": "Esfera - Logo Reveal Animation"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/477170523042457769/",
+     "platform": "Pinterest",
+     "title": "Collection of Logo Animations 22 - Plure Motion"
+    }
+   ]
+  },
+  {
+   "slug": "dots-regroup",
+   "name": "Dots regroup",
+   "device": "The same set of dots leaves one figure, scatters for a moment and settles as the next figure or word.",
+   "look": "Black or near-black ground, dots in one colour and slightly different sizes, figure centred with wide margins.",
+   "pattern": "Dots stand as a ring; they loosen and settle as a square; two or three more signs; they fall into the strokes of a word or gather into one dot.",
+   "rhythm": "About 1 s per figure in the loop seen, 1.5 to 2 s with meaning: scatter 10 to 14 frames, soft settling, real rest.",
+   "fits": "Many parts become one, data, teams, order out of disorder.",
+   "complexity": 2,
+   "existing_skill": null,
+   "added": true,
+   "status": "keep",
+   "rank": 18,
+   "described_from": "film",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": null,
+   "best": "a5b83be5ac",
+   "links": [
+    {
+     "id": "a5b83be5ac",
+     "url": "https://www.pinterest.com/pin/557531628852622767/",
+     "platform": "Pinterest",
+     "title": "DOT GIF",
+     "duration": 5.0,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "Several hundred white dots on black form a ring, then a square, a star, a cross, three waves and the ring again; between the figures they scatter briefly.",
+     "moved_from": "dot-protagonist"
+    },
+    {
+     "id": "cda7631416",
+     "url": "https://www.youtube.com/watch?v=kMeN4cYw1wo",
+     "platform": "YouTube",
+     "title": "Design: Connecting the Dots in 25 Seconds (animation - motion graphics)",
+     "duration": 25.4,
+     "verdict": "partly",
+     "taste": 6,
+     "seen": "Lime dots wander over a faint grid of grey dots, drop down and become the cut strokes of the word DESIGN; no lines join them.",
+     "moved_from": "connect-the-dots"
+    },
+    {
+     "id": "0dd3f6f4f6",
+     "url": "https://www.pinterest.com/pin/animated-grid--447404544204649294/",
+     "platform": "Pinterest",
+     "title": "Animated Grid",
+     "duration": 2.8,
+     "verdict": "partly",
+     "taste": 6,
+     "seen": "Small white points on black pop up one by one into two tight groups, then slide apart into an even grid.",
+     "moved_from": "dividing-frame"
+    },
+    {
+     "id": "f7ada31392",
+     "url": "https://www.pinterest.com/pin/sweat-drips-balls--668854982180794554/",
+     "platform": "Pinterest",
+     "title": "Ball Drop Looping Animation #GIF",
+     "duration": 1.6,
+     "verdict": "partly",
+     "taste": 5,
+     "seen": "Cyan dots on white burst outwards, gather into one dot, fall and burst again; no track and no sign is formed.",
+     "moved_from": "ball-on-a-track"
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://in.pinterest.com/pin/animate--12666442696116439/",
+     "platform": "Pinterest",
+     "title": "Dotted arrow on black background"
+    },
+    {
+     "url": "https://it.pinterest.com/pin/352054895897036604/",
+     "platform": "Pinterest",
+     "title": "By beesandbombs"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=BDwiUiitUbQ",
+     "platform": "YouTube",
+     "title": "Google Logo Animation"
+    }
+   ]
+  },
+  {
+   "slug": "dot-grid-display",
+   "name": "Dot grid that speaks",
+   "device": "A grid of small rings never moves; only their filling changes, so waves, words and signs travel through it.",
+   "look": "Dark ground, thin empty rings, filled dots in one light colour, wide margin.",
+   "pattern": "Even grid; a soft wave passes; a word stands in the dots; it is wiped into a sign; the grid shrinks to the few dots of the logo.",
+   "rhythm": "2 s per picture, wave of 15 to 20 frames between pictures, full stop on each.",
+   "fits": "Data, signals, technology, a short announcement",
+   "complexity": 2,
+   "existing_skill": null,
+   "added": false,
+   "status": "keep",
+   "rank": 19,
+   "described_from": "film",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": null,
+   "best": "0f2ba384a3",
+   "links": [
+    {
+     "id": "0f2ba384a3",
+     "url": "https://www.youtube.com/watch?v=RN35EPT0ojQ",
+     "platform": "YouTube",
+     "title": "Free Stock Videos – abstract animated grid of green circles and dots on black background 2D",
+     "duration": 30.0,
+     "verdict": "match",
+     "taste": 5,
+     "seen": "A fixed grid of small rings on black; a diagonal wave fills them with light green and empties them again, without end.",
+     "moved_from": null
+    },
+    {
+     "id": "3668981157",
+     "url": "https://www.youtube.com/watch?v=s94PscZJ5EE",
+     "platform": "YouTube",
+     "title": "BREAKFAST - Flip-Discs (Flipdots) Display",
+     "duration": 81.3,
+     "verdict": "partly",
+     "taste": 5,
+     "seen": "A film about a wall of flip discs: words, waves and rings appear in a fixed grid of discs, between shots of the hardware.",
+     "moved_from": null
+    },
+    {
+     "id": "853c62a8ae",
+     "url": "https://dribbble.com/shots/4079684-Dot-Grid",
+     "platform": "Dribbble",
+     "title": "Dot Grid",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "12c37f94dd",
+     "url": "https://www.pinterest.com/pin/motion-graphics-arrow-dots-design--57983913945960289/",
+     "platform": "Pinterest",
+     "title": "Motion Graphics: Arrow Dots Design",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "67bc910f99",
+     "url": "https://www.youtube.com/watch?v=IDlRdw-Td14",
+     "platform": "YouTube",
+     "title": "Minimal Dots Logo - After Effects Project",
+     "duration": 6.0,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Rays with dots burst round a stock logo; no grid.",
+     "moved_from": null
+    },
+    {
+     "id": "0fe08d4fe9",
+     "url": "https://www.youtube.com/watch?v=3gYL6UpKDuM",
+     "platform": "YouTube",
+     "title": "Grid Glitch Logo — Free Minimal Grid Reveal (Ae, Pr)",
+     "duration": 38.0,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Preview of a template shop with its own adverts between the logos.",
+     "moved_from": null
+    },
+    {
+     "id": "bb0d4cd6e4",
+     "url": "https://www.youtube.com/watch?v=62d1Lwq2XIE",
+     "platform": "YouTube",
+     "title": "Abstract Corporate Dots with Particles Loop Background",
+     "duration": 10.0,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Loose grey dots drift on white, a stock particle background.",
+     "moved_from": null
+    },
+    {
+     "id": "ebac376997",
+     "url": "https://vimeo.com/14384410",
+     "platform": "Vimeo",
+     "title": "Animated Dot Matrix Display",
+     "duration": 41,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Screen recording of a circuit design program.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/15410823721491627/",
+     "platform": "Pinterest",
+     "title": "Kinetic Typography_halftone Tutorial"
+    }
+   ]
+  },
+  {
+   "slug": "line-pattern-loop",
+   "name": "Lines that loop",
+   "device": "Two or three fields of even lines slide, grow or turn slowly over each other, and broad patterns appear only where they overlap.",
+   "look": "White ground, black lines of one weight, plain squares with a thin edge, no text.",
+   "pattern": "Still pattern; slow shift; a form shows inside the lines; the form dissolves; the first picture is back; one short line of type on top at most.",
+   "rhythm": "One full cycle in about 15 s, constant slow speed, start and end picture are the same.",
+   "fits": "Mood pieces, waiting screens, music, culture, stage and social backgrounds",
+   "complexity": 2,
+   "existing_skill": null,
+   "added": false,
+   "status": "keep",
+   "rank": 20,
+   "described_from": "film",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": null,
+   "best": "06786c0cf0",
+   "links": [
+    {
+     "id": "28b3d18df0",
+     "url": "https://www.youtube.com/watch?v=WQwAD7_BHKs",
+     "platform": "YouTube",
+     "title": "Moiré Patterns - Scaling Lines",
+     "duration": 30.0,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "Three squares of even black lines grow and shrink over one another; broad dark bands wander where they overlap, in a perfect loop.",
+     "moved_from": null
+    },
+    {
+     "id": "06786c0cf0",
+     "url": "https://www.youtube.com/watch?v=Oat6r-CYebg",
+     "platform": "YouTube",
+     "title": "Moiré Patterns - Rotating Lines",
+     "duration": 30.0,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "Two squares of even lines turn slowly over a still one, and fine patterns appear in the overlaps.",
+     "moved_from": null
+    },
+    {
+     "id": "2802b72b22",
+     "url": "https://www.pinterest.com/pin/miss-you-abstract-optical-artwork--270990102568427186/",
+     "platform": "Pinterest",
+     "title": "Miss You - Abstract Optical Artwork",
+     "duration": 4.1,
+     "verdict": "partly",
+     "taste": 5,
+     "seen": "Warped black and white line fields with the words MISS YOU stacked over them; restless and flickering.",
+     "moved_from": null
+    },
+    {
+     "id": "41bd07e143",
+     "url": "https://vimeo.com/687810096",
+     "platform": "Vimeo",
+     "title": "TILES",
+     "duration": 114,
+     "verdict": "still",
+     "taste": 6,
+     "seen": "White dashes in columns on black form broad waves; motion not seen.",
+     "moved_from": "quarter-turn-tiles"
+    },
+    {
+     "id": "2e1ab3dca2",
+     "url": "https://www.pinterest.com/pin/199284352249310318/",
+     "platform": "Pinterest",
+     "title": "Best Animated GIFs: Moire Optical Illusion Art",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "49ac17944f",
+     "url": "https://www.pinterest.com/pin/loop-wave-optical-art-gif-by-xponentialdesign--950963277536458559/",
+     "platform": "Pinterest",
+     "title": "Loop Wave Optical Art GIF by Xponentialdesign",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "b77a4ecdf8",
+     "url": "https://www.youtube.com/watch?v=B5d0BihmcG0",
+     "platform": "YouTube",
+     "title": "Minimalist Lines Motion Background | Loop | Screensaver",
+     "duration": 20.0,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "Loose thin rays and dots turn at random on white; no even pattern.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/328270260342430010/",
+     "platform": "Pinterest",
+     "title": "Moire Pattern Animation: Black and White Rectangles on White Background"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/290341507236335688/",
+     "platform": "Pinterest",
+     "title": "Circular Moiré Slit Animation"
+    }
+   ]
+  },
+  {
+   "slug": "ball-on-a-track",
+   "name": "Ball on a line track",
+   "device": "A ball rolls in one place in a diagonal groove; the track runs past below it, and pattern and width change from section to section.",
+   "look": "Pale grey ground, white track before the ball and coloured track after it, few flat colours, soft shade.",
+   "pattern": "White track and plain ball; the ball starts to colour the track; each new pattern stands for one word; the track grows wide once and the ball with it; back to white and the name.",
+   "rhythm": "Constant roll, one pattern per half second in the loop seen, 1.5 to 2 s with words; closes as a loop.",
+   "fits": "Process that runs by itself, flow, automation, step by step",
+   "complexity": 2,
+   "existing_skill": "motion-chain-reaction",
+   "added": false,
+   "status": "keep",
+   "rank": 21,
+   "described_from": "film",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": null,
+   "best": "a7b76ac17e",
+   "links": [
+    {
+     "id": "a7b76ac17e",
+     "url": "https://www.pinterest.com/pin/325174035570918924/",
+     "platform": "Pinterest",
+     "title": "Ball Rolling Forever - Motion Design Animation",
+     "duration": 2.1,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "A ball rolls for ever in the middle of a diagonal groove on grey; the track it leaves behind changes pattern and width, and the ball takes the pattern on.",
+     "moved_from": null
+    },
+    {
+     "id": "b73d31a4c4",
+     "url": "https://dribbble.com/shots/17773219-Infinitely-moving-ball",
+     "platform": "Dribbble",
+     "title": "Infinitely moving ball.",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "ae3bbd4c42",
+     "url": "https://www.pinterest.com/pin/856809897839622384/",
+     "platform": "Pinterest",
+     "title": "Rolling Ball Loop 01 on Vimeo",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "498f579506",
+     "url": "https://www.youtube.com/shorts/SWoq-PvRqXg",
+     "platform": "YouTube",
+     "title": "Satisfying Ball Roll Loop",
+     "duration": 15.0,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A yellow 3D sphere with purple balls rolling in its grooves, drawn like a cartoon.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://ca.pinterest.com/pin/infinite-ball-rolling-motion-graphics-with-blender-40--505599495684083888/",
+     "platform": "Pinterest",
+     "title": "Infinite ball rolling - Motion graphics with blender 4.0"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/65935582031957122/",
+     "platform": "Pinterest",
+     "title": "Steel Marble Track with Looping"
+    }
+   ]
+  },
+  {
+   "slug": "stroke-draw-logo",
+   "name": "Logo drawn by its own strokes",
+   "device": "Round-ended strokes run along the form and write the mark; when the ends stop, the mark is complete.",
+   "look": "One ground, one line weight, no ornament, name set small below.",
+   "pattern": "One end of a stroke appears; the strokes run along the form; the ends meet; fill or weight arrives; name and address.",
+   "rhythm": "Strokes start within the first second, two or three run at the same time, done after 1.5 to 2 s, then rest for the second half.",
+   "fits": "Brand openings and endings, rebrand, a signature moment",
+   "complexity": 1,
+   "existing_skill": null,
+   "added": false,
+   "status": "keep",
+   "rank": 22,
+   "described_from": "film",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": null,
+   "best": "c3bd649f6f",
+   "links": [
+    {
+     "id": "c3bd649f6f",
+     "url": "https://www.pinterest.com/pin/am-folding-logo-animation--1029705902286408194/",
+     "platform": "Pinterest",
+     "title": "AM Folding Logo Animation",
+     "duration": 3.6,
+     "verdict": "match",
+     "taste": 5,
+     "seen": "Green triangles unfold until they fill the ground, while the round ends of a pale stroke run on and draw the two letters of the mark.",
+     "moved_from": "fold-unfold"
+    },
+    {
+     "id": "641dee9cd3",
+     "url": "https://www.pinterest.com/pin/364017582367098742/",
+     "platform": "Pinterest",
+     "title": "After Effects : Minimalistic Logo Animation",
+     "duration": 18.0,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "On dark grey a few short arcs run round and close to a disc or ring that holds the logo; three stock logos one after the other.",
+     "moved_from": null
+    },
+    {
+     "id": "303c938c41",
+     "url": "https://vimeo.com/1212021014",
+     "platform": "Vimeo",
+     "title": "Brand Identity Animation",
+     "duration": 11,
+     "verdict": "still",
+     "taste": 4,
+     "seen": "A bird of thin lines and points beside a name on a green and black gradient; motion not seen.",
+     "moved_from": null
+    },
+    {
+     "id": "ffd8acc033",
+     "url": "https://www.youtube.com/watch?v=sVIVmH-bQ7s",
+     "platform": "YouTube",
+     "title": "3D Seber Logo Text Animation Motion Graphics",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "40ce7bc0dc",
+     "url": "https://www.pinterest.com/pin/671177150720584357/",
+     "platform": "Pinterest",
+     "title": "Logo Reveal with Stroke Outline Effect",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "e523aff112",
+     "url": "https://dribbble.com/shots/15485713-Line-Stroke-Logo-Animation",
+     "platform": "Dribbble",
+     "title": "Line Stroke Logo Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "dc862e9d57",
+     "url": "https://vimeo.com/528347181",
+     "platform": "Vimeo",
+     "title": "Vision Distribution Animated Logo",
+     "duration": 12,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A glowing blue metal logo.",
+     "moved_from": null
+    },
+    {
+     "id": "dae3bf690d",
+     "url": "https://www.youtube.com/watch?v=nMHHT-2zKpI",
+     "platform": "YouTube",
+     "title": "Top After Effects Projects: Stroke Logo Reveal + Free Font",
+     "duration": 12.1,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Stock logos with light beams.",
+     "moved_from": null
+    },
+    {
+     "id": "1427fd0884",
+     "url": "https://www.youtube.com/watch?v=ewjqmqoSe9o",
+     "platform": "YouTube",
+     "title": "Minimal Logo For Motion | After Effects Logo Stings - Envato elements",
+     "duration": 6.0,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Stock logo in front of a light flare.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/logo-animation-motion-graphics-after-effects-brand-reel--11962755257808133/",
+     "platform": "Pinterest",
+     "title": "Logo animation, Motion Graphics, After Effects, Brand reel"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/the-glint--23010648071424845/",
+     "platform": "Pinterest",
+     "title": "The Glint - Motion Graphics Animation"
+    }
+   ]
+  },
+  {
+   "slug": "shape-window",
+   "name": "Shape as a window",
+   "device": "A picture first fills the frame, then is seen only through one simple cut-out shape or numeral in a dark ground, and goes on moving inside it.",
+   "look": "Black or solid ground, one cut-out in the middle, one calm moving picture inside, small name beside it.",
+   "pattern": "Full picture; the ground closes until only the shape is open; the picture inside moves on; the shape shows two or three further views; the shape stays as the mark.",
+   "rhythm": "Closing in about 1 s, 3 to 5 s per view, the shape itself stands still.",
+   "fits": "Travel, places, food, fashion, products, showing only what counts",
+   "complexity": 2,
+   "existing_skill": null,
+   "added": false,
+   "status": "keep",
+   "rank": 23,
+   "described_from": "film",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": "grounds/type-window",
+   "best": "0abb882b5a",
+   "links": [
+    {
+     "id": "0abb882b5a",
+     "url": "https://www.youtube.com/watch?v=kopX2LQ5K14",
+     "platform": "YouTube",
+     "title": "BBC Two Window on the World Ident - Zoetrope (2007)",
+     "duration": 30.0,
+     "verdict": "match",
+     "taste": 5,
+     "seen": "A model city is first seen full frame, then only through the numeral 2 cut out of black, while the picture inside keeps moving.",
+     "moved_from": null
+    },
+    {
+     "id": "4d42075439",
+     "url": "https://dribbble.com/shots/16027561-Bubbly-Text-Callouts-and-Photo-Masks",
+     "platform": "Dribbble",
+     "title": "Bubbly Text Callouts and Photo Masks",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "82a0f318cf",
+     "url": "https://www.behance.net/gallery/103001019/Rebranding-C-A?locale=en_US",
+     "platform": "Behance",
+     "title": "Rebranding C&A",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "5c7af5bdda",
+     "url": "https://www.pinterest.com/pin/419468152775448283/",
+     "platform": "Pinterest",
+     "title": "Elastic Circle Slideshow",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "8710c18861",
+     "url": "https://uk.pinterest.com/pin/812055376596337875/",
+     "platform": "Pinterest",
+     "title": "Circle web motion",
+     "duration": 1.8,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "A table of small loading signs on dark grey.",
+     "moved_from": null
+    },
+    {
+     "id": "49cceba412",
+     "url": "https://www.youtube.com/watch?v=PvsjtAMPyH8",
+     "platform": "YouTube",
+     "title": "829 -  Shape Geometry cartoon Logo Reveal stings intro animation",
+     "duration": 7.3,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Stock logo opener with cartoon shapes.",
+     "moved_from": null
+    },
+    {
+     "id": "80900a3aaf",
+     "url": "https://mx.pinterest.com/pin/circle-mask-transition--390757705184065330/",
+     "platform": "Pinterest",
+     "title": "Circle mask transition",
+     "duration": 52.3,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Phone recording of an editing app.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.youtube.com/watch?v=8-9orYxAAts",
+     "platform": "YouTube",
+     "title": "A Spor Channel Identity"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=8IMLMHL3TpM",
+     "platform": "YouTube",
+     "title": "Channel One Logo ident - YouTube"
+    }
+   ]
+  },
+  {
+   "slug": "logo-construction",
+   "name": "Logo from its construction",
+   "device": "Guide lines, circles and measures arrive first, the mark grows out of their crossings and the guides leave.",
+   "look": "White or deep single-colour ground, hairline guides, one solid shape, very small measures.",
+   "pattern": "One guide line; circles and axes cross; parts of the form fill; guides retract one by one; the mark stands alone with its name.",
+   "rhythm": "Guides 8 to 10 frames each, one breath when all are there, quick clearing, 2 to 3 s rest.",
+   "fits": "Precision, design care, new brand identity, architecture",
+   "complexity": 2,
+   "existing_skill": null,
+   "added": false,
+   "status": "thin",
+   "rank": 24,
+   "described_from": "idea",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": null,
+   "best": null,
+   "links": [
+    {
+     "id": "e2f8267309",
+     "url": "https://vimeo.com/1018810478",
+     "platform": "Vimeo",
+     "title": "Valor Logo Construction Animation",
+     "duration": 16,
+     "verdict": "still",
+     "taste": 7,
+     "seen": "White angular letters on black with dashed guide lines and small square points on their corners; motion not seen.",
+     "moved_from": null
+    },
+    {
+     "id": "4d71551ff1",
+     "url": "https://vimeo.com/202671955",
+     "platform": "Vimeo",
+     "title": "How to Build the iOS Icon Grid",
+     "duration": 47,
+     "verdict": "still",
+     "taste": 6,
+     "seen": "Blue circles, axes and diagonals form the grid of a rounded app icon on black; motion not seen.",
+     "moved_from": null
+    },
+    {
+     "id": "860516235f",
+     "url": "https://dribbble.com/shots/3323719-Animated-Logomark-Construction",
+     "platform": "Dribbble",
+     "title": "Animated Logomark Construction",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "290c48f6ed",
+     "url": "https://www.pinterest.com/pin/521221356879760541/",
+     "platform": "Pinterest",
+     "title": "Leaves logo design based on golden ratio grids & animation [Video]",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "e8fc692d22",
+     "url": "https://www.youtube.com/watch?v=93lnjfBxp0U",
+     "platform": "YouTube",
+     "title": "Construction Logo Animation | Intro | Saavi Studios",
+     "duration": 14.1,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "3D cranes build metal letters.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://in.pinterest.com/pin/logo-construction-lines--535506211945505296/",
+     "platform": "Pinterest",
+     "title": "Logo construction lines"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/613826624200720253/",
+     "platform": "Pinterest",
+     "title": "Clean Logo Reveal // After Effects"
+    }
+   ]
+  },
+  {
+   "slug": "product-quiet-type",
+   "name": "One product, few words",
+   "device": "One calm product shot at a time changes by a small turn or a change of light, and a few small words sit in the empty part.",
+   "look": "Seamless studio ground matched to the product, soft light, small sans or serif.",
+   "pattern": "Detail; whole product with a word; one touch or turn; second detail with a second word; whole product and name.",
+   "rhythm": "Shots of 3 to 4 s, slow push-in, straight cuts, type fades in within 10 frames and stays.",
+   "fits": "Objects with good form, beauty, home, food, hardware",
+   "complexity": 2,
+   "existing_skill": null,
+   "added": false,
+   "status": "thin",
+   "rank": 25,
+   "described_from": "idea",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": "grounds/photo-quiet-type",
+   "best": null,
+   "links": [
+    {
+     "id": "553243294b",
+     "url": "https://www.pinterest.com/pin/elemis-rose-micro-serum-product-films-video--857935797790220826/",
+     "platform": "Pinterest",
+     "title": "Elemis Rose Micro Serum Product Films",
+     "duration": 20.6,
+     "verdict": "partly",
+     "taste": 6,
+     "seen": "Three calm pink shots of a serum: bottles in a row turning slowly, a bubble in close-up, serum running over a lying bottle; no added type.",
+     "moved_from": null
+    },
+    {
+     "id": "a73c8d7629",
+     "url": "https://www.youtube.com/watch?v=i2kdjC0o08o",
+     "platform": "YouTube",
+     "title": "MUJI Chair Commercial",
+     "duration": 30.1,
+     "verdict": "partly",
+     "taste": 5,
+     "seen": "A young woman in a wood and in a room, a wooden chair returns in several shots and stands alone at the end; no type.",
+     "moved_from": null
+    },
+    {
+     "id": "6e60cfa4af",
+     "url": "https://www.pinterest.com/pin/headphones-motion-banner-advertisement-video--730849845773240057/",
+     "platform": "Pinterest",
+     "title": "Headphones motion banner advertisement",
+     "duration": 11.1,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "A headphone lands on pale grey and brush lettering, two labels and an order button come and go; the product stays still but the type is loud.",
+     "moved_from": null
+    },
+    {
+     "id": "e5787b0b0d",
+     "url": "https://vimeo.com/882427144",
+     "platform": "Vimeo",
+     "title": "Across",
+     "duration": 42,
+     "verdict": "still",
+     "taste": 8,
+     "seen": "Two slim lamps lie diagonally on black, one white word between them; motion not seen.",
+     "moved_from": null
+    },
+    {
+     "id": "375ac156f1",
+     "url": "https://vimeo.com/1095947835",
+     "platform": "Vimeo",
+     "title": "Luxury Product Reveal: Minimalist CGI Animation",
+     "duration": 13,
+     "verdict": "still",
+     "taste": 6,
+     "seen": "A white carton stands in soft green light with leaf shadows; motion not seen.",
+     "moved_from": null
+    },
+    {
+     "id": "2531ed19a7",
+     "url": "https://www.youtube.com/watch?v=tNfr4HL3Ufo",
+     "platform": "YouTube",
+     "title": "「MUJI」 Pleasant, somehow MOVIE 1",
+     "duration": 60.1,
+     "verdict": "wrong",
+     "taste": 5,
+     "seen": "Quiet documentary shots of people cleaning around the world, the name only at the end; no product.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://in.pinterest.com/pin/headphone-3d-product-animation--924293523510965294/",
+     "platform": "Pinterest",
+     "title": "Headphone 3D Product Animation"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/729794314664855592/",
+     "platform": "Pinterest",
+     "title": "Sleek Atmospheric Premium Wireless Headphones"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=FEbxpuhZCHg",
+     "platform": "YouTube",
+     "title": "Case"
+    }
+   ]
+  },
+  {
+   "slug": "living-logo",
+   "name": "Logo as a living system",
+   "device": "The mark is a container with rules: it stretches, opens, repeats and holds content, and stays recognisable.",
+   "look": "Brand ground, one mark, two or three plain states, one typeface.",
+   "pattern": "Mark at rest; it stretches to hold a word; it frames a picture; it repeats as a pattern; it returns to the first form with the name.",
+   "rhythm": "Each state 1.5 to 2 s, changes 14 to 18 frames, final rest 3 s.",
+   "fits": "Rebrand, identity launch, festivals, institutions, product families",
+   "complexity": 2,
+   "existing_skill": null,
+   "added": false,
+   "status": "thin",
+   "rank": 26,
+   "described_from": "idea",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": null,
+   "best": null,
+   "links": [
+    {
+     "id": "04e029869a",
+     "url": "https://x.com/logos_ai/status/1963475215104536970",
+     "platform": "X",
+     "title": "logos.ai on X: \"A rebrand where Form Follows Feeling. @wearemotto gave Studio DADO a new identity ...\"",
+     "duration": 20.1,
+     "verdict": "partly",
+     "taste": 7,
+     "seen": "A board of fixed cells in brown, green and cream; in one cell the round letters of the mark turn into each other and into the full logo, other cells turn like slim bars to new pictures.",
+     "moved_from": null
+    },
+    {
+     "id": "d15a5be35d",
+     "url": "https://vimeo.com/108765350",
+     "platform": "Vimeo",
+     "title": "Visit Nordkyn dynamic identity",
+     "duration": 180,
+     "verdict": "still",
+     "taste": 6,
+     "seen": "A green faceted stone below a short name and slogan on white; motion not seen.",
+     "moved_from": null
+    },
+    {
+     "id": "d66546056e",
+     "url": "https://www.behance.net/gallery/235430847/Moove-Brand-Identity-for-Creative-Studio?locale=en_US",
+     "platform": "Behance",
+     "title": "Moove Brand Identity for Creative Studio",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "04dc808735",
+     "url": "https://www.behance.net/gallery/75869927/LPO",
+     "platform": "Behance",
+     "title": "LPO",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "137281e32f",
+     "url": "https://www.youtube.com/watch?v=0x5mf8BUJZY",
+     "platform": "YouTube",
+     "title": "Smart City Digital City Video",
+     "duration": 14.8,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "City at night with a glowing digital globe and flying icons.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.youtube.com/watch?v=2NryBGzI-cc",
+     "platform": "YouTube",
+     "title": "4DX Flexible Logo - YouTube"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=yJAf_CRx6QM",
+     "platform": "YouTube",
+     "title": "Vertex AI Identity Reveal"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=UWTfMHzKT10",
+     "platform": "YouTube",
+     "title": "Our New Identity - YouTube"
+    }
+   ]
+  },
+  {
+   "slug": "connect-the-dots",
+   "name": "Points get connected",
+   "device": "Separate points are joined one after another by straight thin lines until a figure can be read.",
+   "look": "Empty ground, small points, hairlines, one accent line, tiny labels.",
+   "pattern": "Single points with single words; the first line joins two; more lines follow; the camera pulls back and a clear figure stands; the figure is the mark.",
+   "rhythm": "Slow start, each line faster than the last, then a long hold on the whole figure.",
+   "fits": "Networks, teams, partners, putting the parts together",
+   "complexity": 2,
+   "existing_skill": null,
+   "added": false,
+   "status": "thin",
+   "rank": 27,
+   "described_from": "idea",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": null,
+   "best": null,
+   "links": [
+    {
+     "id": "9f215f5ea7",
+     "url": "https://www.youtube.com/watch?v=nEkehWHj6pg",
+     "platform": "YouTube",
+     "title": "Dot MotionGraphics",
+     "duration": 34.1,
+     "verdict": "partly",
+     "taste": 5,
+     "seen": "Black dots on white are joined by thin lines into two crossed squares; later four discs on a cross of lines turn to name skills.",
+     "moved_from": "dot-grid-display"
+    },
+    {
+     "id": "429425f96d",
+     "url": "https://www.behance.net/gallery/98717365/Connect-The-Dots-Animation",
+     "platform": "Behance",
+     "title": "Connect The Dots",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "1e5fa0ed10",
+     "url": "https://www.pinterest.com/pin/511791945158119690/",
+     "platform": "Pinterest",
+     "title": "Network Animation Connected Dots on White Background",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "ecc318b471",
+     "url": "https://www.behance.net/gallery/168744677/ADCC-2022?locale=en_US",
+     "platform": "Behance",
+     "title": "ADCC 2022 - Baillat Studio",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "9126b0849f",
+     "url": "https://www.youtube.com/watch?v=Cz8aIrH_kb8",
+     "platform": "YouTube",
+     "title": "2D Animation for Product Marketing (Minimal) | Motion Graphics",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/810155420444065609/",
+     "platform": "Pinterest",
+     "title": "Dots & Lines Logo Reveal"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/993325261576466224/",
+     "platform": "Pinterest",
+     "title": "Galaxy header aesthetic"
+    }
+   ]
+  },
+  {
+   "slug": "elastic-string",
+   "name": "The string that gives",
+   "device": "A taut line behaves like a string: something pulls it, it bends, and the release does the work.",
+   "look": "Plain ground, one line from edge to edge, words standing on or hanging from it.",
+   "pattern": "Tight line and a word; a weight bends it; more weight, more bend; release throws the words into a new line; the string rests as an underline.",
+   "rhythm": "Slow bend of 1 to 2 s, release in 4 to 6 frames, one damped swing, then still.",
+   "fits": "Tension and relief, pressure, flexibility, balance",
+   "complexity": 2,
+   "existing_skill": null,
+   "added": false,
+   "status": "thin",
+   "rank": 28,
+   "described_from": "idea",
+   "twin_of": null,
+   "drop_reason": null,
+   "near_twin": null,
+   "best": null,
+   "links": [
+    {
+     "id": "12a5dcbad2",
+     "url": "https://www.youtube.com/watch?v=mO4Dk841M-o",
+     "platform": "YouTube",
+     "title": "Minimal Logo",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "0b34985707",
+     "url": "https://www.pinterest.com/pin/four-strings--415738609324890065/",
+     "platform": "Pinterest",
+     "title": "Four Strings",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "b27c0454bb",
+     "url": "https://dribbble.com/shots/5547298-A-band-of-rubber-bands-2D-Animation",
+     "platform": "Dribbble",
+     "title": "A band of rubber bands - 2D Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "4278507073",
+     "url": "https://www.pinterest.com/pin/780178335440581518/",
+     "platform": "Pinterest",
+     "title": "Pinterest",
+     "duration": 12.7,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "A realistic 3D loop: a rubber band between two cork posts twists round a dark cylinder.",
+     "moved_from": null
+    },
+    {
+     "id": "d77abc3ae2",
+     "url": "https://www.youtube.com/watch?v=Bgh4ZTGySZY",
+     "platform": "YouTube",
+     "title": "Minimal Dynamic Logo",
+     "duration": 12.9,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Stock logo opener: a thin line drops, becomes a small ring and the logo turns up; no line under tension.",
+     "moved_from": null
+    },
+    {
+     "id": "c3aa8c626e",
+     "url": "https://www.youtube.com/watch?v=NFzaZzAxr6k",
+     "platform": "YouTube",
+     "title": "Flat Minimal Logo Reveal",
+     "duration": 7.3,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Stock logo opener with rings, sparks and confetti shapes.",
+     "moved_from": null
+    },
+    {
+     "id": "35655b705b",
+     "url": "https://www.youtube.com/watch?v=Mv-PLLI4HME",
+     "platform": "YouTube",
+     "title": "Top After Effects Projects: Minimal Shape Logo + Free Font",
+     "duration": 13.2,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Stock logo opener with dots, thin arcs and rings on red and violet.",
+     "moved_from": null
+    },
+    {
+     "id": "d1b317b0db",
+     "url": "https://www.youtube.com/watch?v=-HZMBr_vnYw",
+     "platform": "YouTube",
+     "title": "Amazing Google Doodle LES PAUL",
+     "duration": 51.1,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Screen recording of a guitar doodle whose strings light up under the cursor.",
+     "moved_from": null
+    },
+    {
+     "id": "76673d2e2d",
+     "url": "https://vimeo.com/22708562",
+     "platform": "Vimeo",
+     "title": "STR-1 Plucked String",
+     "duration": 76,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "A photo of a keyboard workstation.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://in.pinterest.com/pin/412079434625963601/",
+     "platform": "Pinterest",
+     "title": "Drop in logo from string."
+    },
+    {
+     "url": "https://dk.pinterest.com/pin/598064025553418560/",
+     "platform": "Pinterest",
+     "title": "Create a Dynamic Rope in After Effects using Springy FX"
+    }
+   ]
+  },
+  {
+   "slug": "sound-line",
+   "name": "A line that listens",
+   "device": "A flat line rises and falls exactly with a voice or a tone, and goes flat when it is quiet.",
+   "look": "Dark or pale ground, one line or a short row of bars, one sentence of small type.",
+   "pattern": "Silence, flat line; a voice moves it; the key word makes the largest swing; silence again; the shape freezes and becomes the mark.",
+   "rhythm": "Led by the recording; at least one full second of true flat line.",
+   "fits": "Voice messages, podcast, listening, music, testimonials",
+   "complexity": 1,
+   "existing_skill": null,
+   "added": false,
+   "status": "drop",
+   "rank": null,
+   "described_from": "idea",
+   "twin_of": "interface/voice-to-text",
+   "drop_reason": "Too close to voice-to-text in the family interface; only stock clips and a software demo were found.",
+   "near_twin": null,
+   "best": null,
+   "links": [
+    {
+     "id": "76c4422f81",
+     "url": "https://www.pinterest.com/pin/201606520804120173/",
+     "platform": "Pinterest",
+     "title": "Siri Wave Animation for Navigation or Opening Page",
+     "duration": 5.3,
+     "verdict": "partly",
+     "taste": 3,
+     "seen": "Two drawn phones, each with a small moving voice wave; a software demo.",
+     "moved_from": null
+    },
+    {
+     "id": "e9d4981bce",
+     "url": "https://www.pinterest.com/pin/animation-audio-wave-drawing-2d-in-2024--924856473462818254/",
+     "platform": "Pinterest",
+     "title": "Animation Drawing of Audio Wave",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "c1c0af6828",
+     "url": "https://www.behance.net/gallery/22017729/RU-TV-Rebranding",
+     "platform": "Behance",
+     "title": "RU TV Rebranding",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "f93b33099b",
+     "url": "https://dribbble.com/shots/4342305-Voice-Assistant",
+     "platform": "Dribbble",
+     "title": "Voice Assistant",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "915247f74b",
+     "url": "https://www.pinterest.com/pin/1048001775791189417/",
+     "platform": "Pinterest",
+     "title": "Minimalist Audio Wave Abstract",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "c21cc571c3",
+     "url": "https://www.youtube.com/watch?v=cnjJ9XFMNVM",
+     "platform": "YouTube",
+     "title": "Creative Listening Animation and Motion Graphic Reel",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "5bb0ad19b5",
+     "url": "https://www.pinterest.com/pin/576460821096847678/",
+     "platform": "Pinterest",
+     "title": "[Video] Line Simulating High Volatility Sound on Black and Green Backgrounds",
+     "duration": 11.0,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Stock clip with watermark: one swinging line on black and on green screen.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "drawn-line-on-footage",
+   "name": "Drawn line on real footage",
+   "device": "A simple drawn line reacts to what is in a calm shot: it circles, underlines, traces or completes something real.",
+   "look": "Quiet live footage or photos, one white or accent stroke, one short handwritten or sans line.",
+   "pattern": "Bare shot; the line traces one thing; second shot, the line adds what is missing; third shot, it joins two things; the line leaves the picture and signs as the logo.",
+   "rhythm": "Shots of 3 to 4 s, each line drawn in under a second, then left alone.",
+   "fits": "People, places, food, craft, showing what others do not see",
+   "complexity": 2,
+   "existing_skill": null,
+   "added": false,
+   "status": "drop",
+   "rank": null,
+   "described_from": "idea",
+   "twin_of": null,
+   "drop_reason": "Needs good live footage under every line; the films seen are cartoons or tests far from the taste.",
+   "near_twin": null,
+   "best": null,
+   "links": [
+    {
+     "id": "5dd0e0b9a0",
+     "url": "https://www.youtube.com/watch?v=DcX50WG1OcI",
+     "platform": "YouTube",
+     "title": "Hand Drawn/Live Action Animation Test",
+     "duration": 3.6,
+     "verdict": "partly",
+     "taste": 2,
+     "seen": "A scribbled figure climbs about in a shaky shot of a stairwell, a short test.",
+     "moved_from": null
+    },
+    {
+     "id": "9ea9d2e1be",
+     "url": "https://www.behance.net/gallery/192876419/Mixed-Media-Animation-on-live-action-footage?locale=en_US",
+     "platform": "Behance",
+     "title": "Mixed Media - Animation on live action footage",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "bbc1217521",
+     "url": "https://in.pinterest.com/pin/random-hackscool-things--323907398192383306/",
+     "platform": "Pinterest",
+     "title": "Ballet Rotoscope Animation by EUPHRATES",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "5483df9f52",
+     "url": "https://www.pinterest.com/pin/126241595779885235/",
+     "platform": "Pinterest",
+     "title": "Hand Drawn Rotoscoping Gifs and Other Animation Experiments",
+     "duration": 3.0,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "Rough ink drawings of a woman moving, frame by frame on paper; no footage under them.",
+     "moved_from": null
+    },
+    {
+     "id": "29ef6a4bd5",
+     "url": "https://www.youtube.com/watch?v=q8r0CwGbT3o",
+     "platform": "YouTube",
+     "title": "🎨 Line Art Video by GROWJE | Smooth • Minimal • Aesthetic ✨",
+     "duration": 20.3,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Line cartoon of a cricket match with a red virus as ball.",
+     "moved_from": null
+    },
+    {
+     "id": "d5370751e2",
+     "url": "https://vimeo.com/6831214",
+     "platform": "Vimeo",
+     "title": "rotoscope animation",
+     "duration": 79,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A blurred pen on paper; nothing drawn over footage.",
+     "moved_from": null
+    },
+    {
+     "id": "81a84ff336",
+     "url": "https://www.youtube.com/watch?v=nxl8bKhFcOI",
+     "platform": "YouTube",
+     "title": "Hand-drawn 2D Animation for Live-Action Film 2018",
+     "duration": 62.8,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Making-of a cartoon raccoon put into live action.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "primitives-build-wordmark",
+   "name": "Shapes build the word",
+   "device": "Circles, squares, bars and triangles move in as plain shapes and together turn out to be letters.",
+   "look": "Flat ground, two or three solid colours, no outlines, no texture.",
+   "pattern": "Three shapes act alone; they line up; gaps close and the word can be read; the word changes to one tight weight; name and address.",
+   "rhythm": "One shape every 6 to 8 frames, reading moment held 1.5 s, final hold 2 to 3 s.",
+   "fits": "Brand names, building blocks, design, education",
+   "complexity": 2,
+   "existing_skill": null,
+   "added": false,
+   "status": "drop",
+   "rank": null,
+   "described_from": "idea",
+   "twin_of": "type/modular-build",
+   "drop_reason": "Twin of modular-build in the family type. Two good stills are kept here as hints for it.",
+   "near_twin": null,
+   "best": null,
+   "links": [
+    {
+     "id": "247edb9b3f",
+     "url": "https://vimeo.com/45956478",
+     "platform": "Vimeo",
+     "title": "SHIFT",
+     "duration": 27,
+     "verdict": "still",
+     "taste": 8,
+     "seen": "The word SHIFT half built from red, orange and cream bars and arcs on navy; motion not seen.",
+     "moved_from": "shape-morph-chain"
+    },
+    {
+     "id": "bb3fc19e52",
+     "url": "https://vimeo.com/112332464",
+     "platform": "Vimeo",
+     "title": "BUCK - Logo Animation",
+     "duration": 16,
+     "verdict": "still",
+     "taste": 6,
+     "seen": "A square, circles, bars and an arc in primary colours stand together on violet; motion not seen.",
+     "moved_from": null
+    },
+    {
+     "id": "597e20fecf",
+     "url": "https://www.pinterest.com/pin/719661215424567556/",
+     "platform": "Pinterest",
+     "title": "Shapes Rhythm Flash Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "aabb8acab8",
+     "url": "https://www.youtube.com/watch?v=Eun8HIByxt8",
+     "platform": "YouTube",
+     "title": "Portfolio 2022 (Graphic Design & Motion graphic Portfolio showreel #Portfolio #2022",
+     "duration": 115.9,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A portfolio reel with phones and product cards.",
+     "moved_from": null
+    },
+    {
+     "id": "f3860653f6",
+     "url": "https://www.pinterest.com/pin/552535448029177886/",
+     "platform": "Pinterest",
+     "title": "Transform Your Logos with Morphing Effects",
+     "duration": 433.6,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Software lesson with adverts for templates.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "iris-dot-transition",
+   "name": "Dot becomes the next ground",
+   "device": "Every change happens because a dot grows until it is the whole ground, or a ground shrinks until it is a dot.",
+   "look": "Two flat grounds that take turns, centred type, no other effects.",
+   "pattern": "Word with a full stop; the stop opens the next ground; new word is already there; the ground closes to a point elsewhere; the last point is the dot in the address.",
+   "rhythm": "Opening in 6 to 13 frames, cards of 1 to 2 s, never more than one ground change in a second.",
+   "fits": "Short statements, launches, question and answer in few words",
+   "complexity": 1,
+   "existing_skill": null,
+   "added": false,
+   "status": "drop",
+   "rank": null,
+   "described_from": "idea",
+   "twin_of": "grounds/dot-flood",
+   "drop_reason": "Twin of dot-flood in the family grounds, which has the same growing dot as change of ground; all three films seen here were wrong.",
+   "near_twin": null,
+   "best": null,
+   "links": [
+    {
+     "id": "14a8e152c4",
+     "url": "https://vimeo.com/306781177",
+     "platform": "Vimeo",
+     "title": "Circle Reveal Intro",
+     "duration": 7,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A glowing disc over an ornate pattern of dots in red and orange.",
+     "moved_from": null
+    },
+    {
+     "id": "769330a318",
+     "url": "https://www.pinterest.com/pin/572449802638984325/",
+     "platform": "Pinterest",
+     "title": "Liquid Circle Transition",
+     "duration": 3.3,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Loud liquid rings and splashes in many colours.",
+     "moved_from": null
+    },
+    {
+     "id": "4af396fb2f",
+     "url": "https://in.pinterest.com/pin/round-white-wipe-expands-from-the-corner--1084030572885433009/",
+     "platform": "Pinterest",
+     "title": "Round White Wipe Expands From The Corner",
+     "duration": 9.0,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "White liquid blobs on green screen with a shop watermark.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "dividing-frame",
+   "name": "The frame divides itself",
+   "device": "The frame splits into rows and cells again and again; every cell is composed at all times.",
+   "look": "Swiss flat fields, two grounds and one accent, one word or small shape per cell.",
+   "pattern": "One field, one word; it splits in two; in four; the cells change sizes and give one of them the room; all close again to one field with the name.",
+   "rhythm": "One division every 1 to 1.5 s, 15 frames each, cells follow 5 frames apart.",
+   "fits": "Many from one, product range, organisation, programmes",
+   "complexity": 2,
+   "existing_skill": null,
+   "added": false,
+   "status": "drop",
+   "rank": null,
+   "described_from": "idea",
+   "twin_of": "editorial/grid-reflow",
+   "drop_reason": "Too close to grid-reflow in the family editorial and to the skill motion-swiss-grid; only stills were seen.",
+   "near_twin": null,
+   "best": null,
+   "links": [
+    {
+     "id": "1501202c99",
+     "url": "https://vimeo.com/1155272998",
+     "platform": "Vimeo",
+     "title": "4-LiveRamp-Case-Study-Grid-Animation-Fast-Fast",
+     "duration": 17,
+     "verdict": "still",
+     "taste": 7,
+     "seen": "White hairlines divide a square on dark grey into uneven rows, columns and diagonals; motion not seen.",
+     "moved_from": null
+    },
+    {
+     "id": "8e4029e328",
+     "url": "https://vimeo.com/762203599",
+     "platform": "Vimeo",
+     "title": "F1818 - Modular Grid - 1920x1080.mp4",
+     "duration": 15,
+     "verdict": "still",
+     "taste": 6,
+     "seen": "Coloured text cards with cut corners in a white grid; motion not seen.",
+     "moved_from": null
+    },
+    {
+     "id": "79c1d99dff",
+     "url": "https://www.pinterest.com/pin/473159504599645885/",
+     "platform": "Pinterest",
+     "title": "Pinterest",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "43ec2e3ea9",
+     "url": "https://www.behance.net/gallery/91822711/FOX-ENTERTAINMENT-BRAND-IDENTITY?locale=en_US",
+     "platform": "Behance",
+     "title": "FOX ENTERTAINMENT BRAND IDENTITY",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "195413dab2",
+     "url": "https://www.youtube.com/watch?v=-398Ob-_S5o",
+     "platform": "YouTube",
+     "title": "Smooth Text Animation in Premiere Pro",
+     "duration": 139.5,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Screen recording of editing software.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "gravity-stack",
+   "name": "Blocks fall and balance",
+   "device": "Plain blocks drop, land with weight, lean and find balance; what they build is the statement.",
+   "look": "Warm flat ground, four or five solid shapes, words printed on or beside the blocks.",
+   "pattern": "One block lands; a second; one is wrong and everything leans; one small piece sets it right; the stack is the logo or holds the name.",
+   "rhythm": "One landing per second, one small overshoot, long tense hold during the lean, 2 s of true rest.",
+   "fits": "Foundation, balance, order of steps, what holds things up",
+   "complexity": 2,
+   "existing_skill": "motion-tower-stack",
+   "added": false,
+   "status": "drop",
+   "rank": null,
+   "described_from": "idea",
+   "twin_of": "motion-tower-stack",
+   "drop_reason": "The repo already has this device in motion-tower-stack; the one good film shows it only in passing.",
+   "near_twin": null,
+   "best": null,
+   "links": [
+    {
+     "id": "512b6d26e4",
+     "url": "https://www.pinterest.com/pin/falling-shapes-by-illo--745345807061643367/",
+     "platform": "Pinterest",
+     "title": "Falling Shapes by ILLO",
+     "duration": 4.1,
+     "verdict": "partly",
+     "taste": 7,
+     "seen": "Orange disc, blue hexagon, yellow bar and grey square stand on pale grey, tip and fall, land in a tall pile and return; a grey disc shows hidden patterns where it covers them.",
+     "moved_from": null
+    },
+    {
+     "id": "2b2b9ec446",
+     "url": "https://www.pinterest.com/pin/cool-falling-shapes-stacked-thing--879046421016107508/",
+     "platform": "Pinterest",
+     "title": "Cool Falling Shapes Stacked Thing",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "7fde3a668d",
+     "url": "https://dribbble.com/shots/24636567-Balancing-Five-2D-Animation",
+     "platform": "Dribbble",
+     "title": "Balancing Five 2D Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "d358f2c1f0",
+     "url": "https://www.behance.net/gallery/128436525/Motion-Design-Gravity",
+     "platform": "Behance",
+     "title": "Motion Design Gravity",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "b54aa2900c",
+     "url": "https://www.youtube.com/watch?v=kDjyIvM-rKo",
+     "platform": "YouTube",
+     "title": "Simple Kinetic Opening — Sleek Geometric Motion (Ae, Pr, Dr, FCPX)",
+     "duration": 26.7,
+     "verdict": "wrong",
+     "taste": 5,
+     "seen": "Template preview with watermark: small text on calm panels that split and slide, a pill that shrinks to a dot, a logo.",
+     "moved_from": null
+    },
+    {
+     "id": "e833266fc3",
+     "url": "https://www.youtube.com/watch?v=yF2Uo9QFjZk",
+     "platform": "YouTube",
+     "title": "Minimal Kinetic Opener — Crisp Geometric Motion (Ae, Pr, Dr, FCPX)",
+     "duration": 49.2,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "Template shop preview with watermark and adverts; the clips themselves show small text on calm cream, orange and black panels.",
+     "moved_from": null
+    },
+    {
+     "id": "03cbb57b48",
+     "url": "https://www.youtube.com/watch?v=nZEvqUsWGj8",
+     "platform": "YouTube",
+     "title": "Minimal Kinetic Opener — Clean Geometric Flow (Ae, Pr, Dr, FCPX)",
+     "duration": 51.0,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "The same template preview as another link, with watermark and adverts.",
+     "moved_from": null
+    },
+    {
+     "id": "0c43a1dfb3",
+     "url": "https://www.youtube.com/watch?v=wPnohSQBNlk",
+     "platform": "YouTube",
+     "title": "Motion Design Reel",
+     "duration": 38.8,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A mixed showreel with cartoons, hands and logos.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "fold-unfold",
+   "name": "Strip that folds",
+   "device": "A flat strip or sheet folds along straight edges into new outlines, with only a darker tone for its back side.",
+   "look": "One ground, one coloured strip in two tones, no paper texture, small type.",
+   "pattern": "Strip runs in; first fold gives a corner; more folds give a sign; it unfolds to a card with one word; the last fold is the logo.",
+   "rhythm": "One fold every 10 to 14 frames in a chain, 1 s rest at each readable form.",
+   "fits": "Flexible service, letters and mail, packaging, new identity",
+   "complexity": 2,
+   "existing_skill": null,
+   "added": false,
+   "status": "drop",
+   "rank": null,
+   "described_from": "idea",
+   "twin_of": "objects/origami-fold",
+   "drop_reason": "Twin of origami-fold in the family objects; no film seen shows a flat strip that folds.",
+   "near_twin": null,
+   "best": null,
+   "links": [
+    {
+     "id": "25092cf300",
+     "url": "https://vimeo.com/125804381",
+     "platform": "Vimeo",
+     "title": "Motion Origami loop",
+     "duration": 17,
+     "verdict": "still",
+     "taste": 4,
+     "seen": "One white paper crane on dark grey; motion not seen.",
+     "moved_from": null
+    },
+    {
+     "id": "a652326028",
+     "url": "https://dribbble.com/shots/3443280-Fold-animation",
+     "platform": "Dribbble",
+     "title": "Fold animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "b7286acea7",
+     "url": "https://www.pinterest.com/pin/unfolding-folding-cube-animation-gif--416090453083929070/",
+     "platform": "Pinterest",
+     "title": "Unfolding / folding cube Animation GIF",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "portrait-quiet-type",
+   "name": "A person and one quiet line",
+   "device": "A person holds almost still, and the picture changes only through one line of type or a small look or breath.",
+   "look": "Plain wall or soft daylight, muted clothes, one small line of type in the free space or behind the head.",
+   "pattern": "Person looks away; first words; look into the lens; second words; a small change of expression; name of the brand on the same shot.",
+   "rhythm": "One to three long shots of 5 to 8 s, words 2 s apart, silence is allowed.",
+   "fits": "Trust, founders, customers, hiring, health, honest statements",
+   "complexity": 1,
+   "existing_skill": null,
+   "added": false,
+   "status": "drop",
+   "rank": null,
+   "described_from": "idea",
+   "twin_of": "grounds/photo-quiet-type",
+   "drop_reason": "Close twin of photo-quiet-type in the family grounds, needs a filmed person, and no film seen shows it.",
+   "near_twin": null,
+   "best": null,
+   "links": [
+    {
+     "id": "47a67e6d56",
+     "url": "https://vimeo.com/334155777",
+     "platform": "Vimeo",
+     "title": "Portrait, 1973",
+     "duration": 164,
+     "verdict": "still",
+     "taste": 4,
+     "seen": "Black and white portrait of a person in a beret looking into the lens, no type; motion not seen.",
+     "moved_from": null
+    },
+    {
+     "id": "10e224f403",
+     "url": "https://www.pinterest.com/pin/dont-blink-cinemagraph-animated-gif--128071183123678698/",
+     "platform": "Pinterest",
+     "title": "don't blink (cinemagraph, animated gif)",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "d6d3c29a69",
+     "url": "https://vimeo.com/345534773",
+     "platform": "Vimeo",
+     "title": "Uncaptured",
+     "duration": 900,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "A dark film poster with a bearded profile and trees.",
+     "moved_from": null
+    },
+    {
+     "id": "97d3415232",
+     "url": "https://vimeo.com/92421658",
+     "platform": "Vimeo",
+     "title": "Still Movement",
+     "duration": 398,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Two black and white street photos side by side.",
+     "moved_from": null
+    },
+    {
+     "id": "4f9a8b5dae",
+     "url": "https://vimeo.com/437972373",
+     "platform": "Vimeo",
+     "title": "motion portraits",
+     "duration": 1811,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Framed baby photos as title of a documentary.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "one-place-cuts",
+   "name": "All in the same place",
+   "device": "Things swap in one fixed place by hard cuts on a beat, while everything round them stands still.",
+   "look": "One ground, one centred object or photo card, one fixed word that all of them explain.",
+   "pattern": "Fixed word and first object; steady swaps; the pace doubles; sudden stop on one object; the word changes and the logo takes the same place.",
+   "rhythm": "Swaps every 12 to 15 frames, one burst at 6, stop for 1.5 s; similar brightness from card to card.",
+   "fits": "Collections, variety, menus, portfolios, seasonal ranges",
+   "complexity": 1,
+   "existing_skill": null,
+   "added": false,
+   "status": "drop",
+   "rank": null,
+   "described_from": "idea",
+   "twin_of": "shape-match-cut",
+   "drop_reason": "Twin of shape-match-cut: both are hard cuts in one fixed place. Its one good film moved there.",
+   "near_twin": null,
+   "best": null,
+   "links": [
+    {
+     "id": "70fedb24b2",
+     "url": "https://uk.pinterest.com/pin/1065875436805240454/",
+     "platform": "Pinterest",
+     "title": "Video idea: Match cut",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "b715ef865c",
+     "url": "https://www.youtube.com/watch?v=wPJT16xqxdA",
+     "platform": "YouTube",
+     "title": "The Satisfaction in a Graphic Match Cut",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "cd31ef29ae",
+     "url": "https://www.pinterest.com/pin/554153929148484134/",
+     "platform": "Pinterest",
+     "title": "Replacement animation experiments on Vimeo",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit or the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "569611cb8a",
+     "url": "https://www.youtube.com/watch?v=ojBJUPfnlSU",
+     "platform": "YouTube",
+     "title": "🚀 6 Minimal & Professional Title Animations for Your Brand | Motion Graphics",
+     "duration": 19.9,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A list of text effects with one name on black.",
+     "moved_from": null
+    },
+    {
+     "id": "88ce57c064",
+     "url": "https://www.youtube.com/watch?v=Prye5W1-qCk",
+     "platform": "YouTube",
+     "title": "Minimal Brand Unfold | Clean and Modern Motion Graphics",
+     "duration": 9.2,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A shiny 3D logo from a template shop.",
+     "moved_from": null
+    },
+    {
+     "id": "d82cb88e07",
+     "url": "https://vimeo.com/401809005",
+     "platform": "Vimeo",
+     "title": "Montagem ritmica Match Cut parte 1",
+     "duration": 1522,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "A lesson with clips from feature films.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  }
+ ]
+}

@@ -1,0 +1,4058 @@
+{
+ "family": "type",
+ "styles": [
+  {
+   "slug": "small-line-and-shapes",
+   "name": "Small line, moving shapes",
+   "device": "One small sentence at a time stands in the middle of an empty field, and a few dots, circles and thin lines around it act out what it says and carry the film to the next sentence.",
+   "look": "Two quiet grounds, light and near-black, tiny to small sans in the centre, shapes in the text colour, at most one accent; very large margins.",
+   "pattern": "A single dot or line on an empty field; the first short line fades in word by word; shapes gather around it and show the thought; the last shape becomes the first shape of the next scene; ground turns dark at the turning point; one word alone and large; shapes close up into the name.",
+   "rhythm": "One thought every 3 to 5 s, words 3 to 5 frames apart, shapes in constant calm movement and always joined from scene to scene, one empty beat before the turn.",
+   "fits": "Company belief, how we work, brand introduction, explaining an abstract idea without pictures.",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "1d3a6e6c19",
+     "url": "https://www.youtube.com/watch?v=LcGPI2tV2yY",
+     "platform": "YouTube",
+     "title": "Apple Ad - Intention",
+     "duration": 91.0,
+     "verdict": "match",
+     "taste": 9,
+     "seen": "A very small sentence stands in the middle of a pale or dark field while thin lines and black dots around it play out what it says.",
+     "moved_from": "changing-last-word"
+    },
+    {
+     "id": "17a70278ba",
+     "url": "https://www.youtube.com/watch?v=qK4Re_ArS3Q",
+     "platform": "YouTube",
+     "title": "Apple Motion Graphics | Vietnam Production House | SOGA Motion",
+     "duration": 90.9,
+     "verdict": "match",
+     "taste": 9,
+     "seen": "The same film as another link of this style: tiny centred sentence with lines and dots acting around it.",
+     "moved_from": "ticker-bands"
+    },
+    {
+     "id": "20ffa3a42b",
+     "url": "https://www.youtube.com/watch?v=FPhg_ZjrPtU",
+     "platform": "YouTube",
+     "title": "Company Introduction Video - What a Story",
+     "duration": 93.8,
+     "verdict": "match",
+     "taste": 9,
+     "seen": "Company film in two tones: a small centred line, one word shown large, and dots, circles and lines that illustrate each phrase.",
+     "moved_from": "word-acts-itself"
+    },
+    {
+     "id": "c15956bdbd",
+     "url": "https://www.youtube.com/watch?v=u68Q9hyMz4U",
+     "platform": "YouTube",
+     "title": "Minimalist Motion Graphics - The Power of Compound Interest",
+     "duration": 30.0,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "One dot travels through black and white scenes and becomes a chart, a calendar and a clock while a small line of text states each thought.",
+     "moved_from": "modular-build"
+    },
+    {
+     "id": "959e3d9374",
+     "url": "https://www.youtube.com/watch?v=EfCkoqafS8k",
+     "platform": "YouTube",
+     "title": "Fresco Brand Launch Promo | Buff Motion",
+     "duration": 43.9,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "Brand film with one short line per picture on flat cream, green, pink and orange; circles, half circles and a thin line move around the words, with a few round photo cut-outs.",
+     "moved_from": "same-letters-new-word"
+    },
+    {
+     "id": "7d69c0a63c",
+     "url": "https://www.youtube.com/watch?v=yJLkX_HTXIw",
+     "platform": "YouTube",
+     "title": "Minimalist Motion Graphics",
+     "duration": 30.1,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "Small serif lines on light grey and black with thin rings, dots on strings and short strokes moving around them; many small ornaments and a corner mark.",
+     "moved_from": "type-on-path"
+    },
+    {
+     "id": "dcb2bc932d",
+     "url": "https://www.youtube.com/watch?v=Bx1il3Is0po",
+     "platform": "YouTube",
+     "title": "Apple-Style Minimalist Motion Graphics Animation | ZEISS Brand Community Video",
+     "duration": 77.0,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "Dots, rings and thin lines on white, then black, become a map, a network and an eye, with short lines of text and one blue; wordless in places.",
+     "moved_from": "weight-wave"
+    },
+    {
+     "id": "260584cb79",
+     "url": "https://www.youtube.com/watch?v=QBTfJqwNIdQ",
+     "platform": "YouTube",
+     "title": "Stay in Motion - Minimal Shape Animation",
+     "duration": 25.0,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "Very short lines on flat colour fields with small geometric shapes; the field splits, rotates and closes to a name.",
+     "moved_from": "sentence-erasure"
+    }
+   ],
+   "added": true,
+   "status": "keep",
+   "rank": 1,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "best": "1d3a6e6c19",
+   "to_check": []
+  },
+  {
+   "slug": "word-acts-itself",
+   "name": "The word acts itself",
+   "device": "A word performs its own meaning with nothing but its letters: one letter leaves, waits, grows or ducks.",
+   "look": "One plain sans, black on white or reversed, or one flat colour per word; one word per picture and nothing else.",
+   "pattern": "Plain word is read first; one letter or stroke does the act the word names; rest on the result; six to ten such words form one line of thought; a small dot or a hard cut leads to the next; last act belongs to the name.",
+   "rhythm": "Word readable for 12 to 18 frames before it acts, act 10 to 20 frames, rest 20.",
+   "fits": "Witty statements, teaching a feeling, a list of verbs.",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "5f3973b990",
+     "url": "https://www.youtube.com/watch?v=J59n8FsoRLE",
+     "platform": "YouTube",
+     "title": "Word as Image - YouTube",
+     "duration": 175.0,
+     "verdict": "match",
+     "taste": 9,
+     "seen": "One word per picture, black on white and reversed, each with one witty act such as a letter falling in gravity or a stroke turning into a price curve.",
+     "moved_from": null
+    },
+    {
+     "id": "bba52bee72",
+     "url": "https://www.pinterest.com/pin/63894888451437440/",
+     "platform": "Pinterest",
+     "title": "16 Clever Typographic Animations That Visualize The Meanings Of Different Words",
+     "duration": 1.8,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "The word TICK turns into TACK on white because one stroke swings like a pendulum in place of the vowel.",
+     "moved_from": null
+    },
+    {
+     "id": "ff0cd5e50d",
+     "url": "https://www.youtube.com/watch?v=qjXI1CTAcNY",
+     "platform": "YouTube",
+     "title": "Word as Image - YouTube",
+     "duration": 232.2,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "One black word per white picture acts its meaning: a door opens, an o explodes, letters stack into a house.",
+     "moved_from": null
+    },
+    {
+     "id": "bfca3fcf79",
+     "url": "https://www.youtube.com/watch?v=Kt8vGm8_ekQ",
+     "platform": "YouTube",
+     "title": "Emotions - A kinetic typography",
+     "duration": 44.3,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "One feeling per flat colour ground, each word acting its meaning with its letters: a smiling curve, a broken word, a trembling one; a small dot leads from word to word.",
+     "moved_from": "weight-wave"
+    },
+    {
+     "id": "e6c77b929a",
+     "url": "https://www.youtube.com/watch?v=P9aYlm3nul8",
+     "platform": "YouTube",
+     "title": "Kinetic typography \"inspired by Word As Image\"2013 - YouTube",
+     "duration": 363.1,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "Words act themselves in black and white: a keyhole turns in lock, letters burst for fireworks, the last letters of sleep nod off; uneven finish.",
+     "moved_from": null
+    },
+    {
+     "id": "92c226a8a5",
+     "url": "https://www.behance.net/gallery/62664607/Type-in-Motion",
+     "platform": "Behance",
+     "title": "Type in Motion - Mindaugas Dudenas",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "3911e268bd",
+     "url": "https://dribbble.com/shots/14048003-gravity-animation",
+     "platform": "Dribbble",
+     "title": "gravity animation by sheyisax on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    }
+   ],
+   "status": "keep",
+   "rank": 2,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "5f3973b990",
+   "to_check": []
+  },
+  {
+   "slug": "single-word-run",
+   "name": "One word per card",
+   "device": "Hard cuts replace one or two centred words with the next, and the sentence exists only in time; sudden changes of size and ground give the stress.",
+   "look": "One heavy sans, small on near-black for most cards, a white card or a very large word for the stress, no ornament.",
+   "pattern": "Short announcement; run of small quick words; one word suddenly huge; ground flips to white for an aside; second run; a single product or object picture; last short line; name.",
+   "rhythm": "Runs of 8 to 14 frame cards, then one card of 1.5 s; cuts sit on a pulse.",
+   "fits": "Manifesto, teaser, launch line, a hook without a voice.",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "dd9a60f216",
+     "url": "https://www.pinterest.com/pin/521502831844520713/",
+     "platform": "Pinterest",
+     "title": "Apple - Don't Blink",
+     "duration": 118.8,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "White words on near-black change one at a time, small and suddenly huge, with a few product pictures between them.",
+     "moved_from": null
+    },
+    {
+     "id": "ebca5533f4",
+     "url": "https://www.pinterest.com/pin/247486942002904457/",
+     "platform": "Pinterest",
+     "title": "Don't Blink - Apple Motion Graphics Design",
+     "duration": 6.9,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "One or two words at a time on hard black and white grounds, tiny words next to larger ones, ending on a product picture.",
+     "moved_from": null
+    },
+    {
+     "id": "8749f890e5",
+     "url": "https://www.pinterest.com/pin/typography-animation-dynamic-visual-rhythm--345018021453383271/",
+     "platform": "Pinterest",
+     "title": "Typography Animation - Dynamic Visual Rhythm",
+     "duration": 6.2,
+     "verdict": "partly",
+     "taste": 5,
+     "seen": "Heavy capitals build a sentence word by word on hard black and white grounds, with one word running past in rainbow colours.",
+     "moved_from": "face-shuffle"
+    },
+    {
+     "id": "e38b2b8a23",
+     "url": "https://www.youtube.com/watch?v=QuhVqLVzpA8",
+     "platform": "YouTube",
+     "title": "Introduction [Stomp Typography]",
+     "duration": 30.0,
+     "verdict": "partly",
+     "taste": 5,
+     "seen": "Fast short text cards in light blue and white, mostly one word each, mixed with several other type tricks and two product photos.",
+     "moved_from": "letter-morph"
+    },
+    {
+     "id": "aacc0b1c53",
+     "url": "https://www.youtube.com/watch?v=HM_O0A4Xeb4",
+     "platform": "YouTube",
+     "title": "Stomp Kinetic Typography | Bold Text Animation & Motion Graphics Showcase",
+     "duration": 29.0,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "Single white words change quickly on a dark starry ground with two white cards and a logo at the end.",
+     "moved_from": "same-letters-new-word"
+    },
+    {
+     "id": "112a19bbf4",
+     "url": "https://vimeo.com/279386036",
+     "platform": "Vimeo",
+     "title": "Stake brand launch video",
+     "duration": 54,
+     "verdict": "still",
+     "taste": 6,
+     "seen": "Still: a flag built from rows of dollar signs, white on black; no single-word card visible.",
+     "moved_from": null
+    },
+    {
+     "id": "43fbe0cbd7",
+     "url": "https://vimeo.com/131212666",
+     "platform": "Vimeo",
+     "title": "Gauloises Blondes \"Text film\" / Commercial (1997)",
+     "duration": 91,
+     "verdict": "still",
+     "taste": 2,
+     "seen": "Still: only a brand logo over blue smoke; the text part is not visible.",
+     "moved_from": null
+    },
+    {
+     "id": "a93761e4a5",
+     "url": "https://www.behance.net/gallery/190395563/Livingbridge-Brand-Launch-Video",
+     "platform": "Behance",
+     "title": "Livingbridge Brand Launch Video :: Behance",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "2de9588d46",
+     "url": "https://ca.pinterest.com/pin/nike-ads-kinetic-typography--449515606571633507/",
+     "platform": "Pinterest",
+     "title": "Nike Ads Kinetic Typography",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "6ed4d5b53f",
+     "url": "https://www.youtube.com/watch?v=jZZfldHNBx8",
+     "platform": "YouTube",
+     "title": "FREE Text Animations Pack for Premiere Pro & AE (10 Included!)",
+     "duration": 141.3,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Advert for a text animation pack followed by a software recording.",
+     "moved_from": null
+    }
+   ],
+   "status": "keep",
+   "rank": 3,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "dd9a60f216",
+   "to_check": []
+  },
+  {
+   "slug": "type-on-path",
+   "name": "Text on a path",
+   "device": "Text travels along a circle or curve and turns with it, and the film resolves when the turning stops and the word reads straight.",
+   "look": "Small sans on thin rings or curves around one or two large words, light ground, one or two flat colours, lots of air.",
+   "pattern": "Ring of small text turns slowly; a large word inside turns with it; a second ring joins against the direction; the parts pass over each other; both slow down and line up so the word reads; rest; small line below; name.",
+   "rhythm": "Slow even turning for 3 s, a longer brake with a soft landing, 1.5 s of rest; one change of path every 4 s.",
+   "fits": "Cycles, always on, journeys, routines that come round again.",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "9a15c28373",
+     "url": "https://in.pinterest.com/pin/typologic-font-in-motion-rotating-circle-design--660340364149457817/",
+     "platform": "Pinterest",
+     "title": "Typologic Font in Motion: Rotating Circle Design",
+     "duration": 4.5,
+     "verdict": "match",
+     "taste": 9,
+     "seen": "Two circles with a ring of small text turn on cream, each carrying half of an orange and green word, and stop when the word reads straight.",
+     "moved_from": null
+    },
+    {
+     "id": "a4c0c8a693",
+     "url": "https://es.pinterest.com/pin/140526450877412406/",
+     "platform": "Pinterest",
+     "title": "Kinetic Typography",
+     "duration": 10.0,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "Letters of a name travel along a winding double curve on white; the curve swells and tightens, and one run of the name sits on small coloured tiles.",
+     "moved_from": null
+    },
+    {
+     "id": "3721c1e48d",
+     "url": "https://www.pinterest.com/pin/kinetic-posters-dynamic-typography-design--441915782190394035/",
+     "platform": "Pinterest",
+     "title": "Kinetic Posters - Dynamic Typography Design",
+     "duration": 2.2,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "Two words repeat along many concentric rings that turn slowly and fill the black frame.",
+     "moved_from": null
+    },
+    {
+     "id": "60e7f32ba3",
+     "url": "https://www.youtube.com/watch?v=YQVoiecKY2A",
+     "platform": "YouTube",
+     "title": "Circular Text Typography Animation (After Effects)",
+     "duration": 10.0,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "Three nested rings of text turn on black, tilted and in red and white with a 3D look.",
+     "moved_from": "weight-wave"
+    },
+    {
+     "id": "08ff91bbbb",
+     "url": "https://dribbble.com/shots/6761815-Figma-Text-on-Path-Concept",
+     "platform": "Dribbble",
+     "title": "Figma Text on Path Concept by Dakoda Johnson on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "5b8962e7ad",
+     "url": "https://www.behance.net/gallery/69674423/SPACE-TYPE-GENERATOR-_vcylinder",
+     "platform": "Behance",
+     "title": "SPACE TYPE GENERATOR: _v.cylinder - Kiel Mutschelknaus",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "c8e20b66f5",
+     "url": "https://vimeo.com/420238601",
+     "platform": "Vimeo",
+     "title": "Kinetic Typography. Spiral on Vimeo",
+     "duration": 13,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "Still: one twisted word in black and white on red, a 3D twist and not text on a path.",
+     "moved_from": null
+    }
+   ],
+   "status": "keep",
+   "rank": 4,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "9a15c28373",
+   "to_check": []
+  },
+  {
+   "slug": "justified-block",
+   "name": "The packed block",
+   "device": "Stacked lines form one tight block with flush edges, and the lines trade height: one word swells tall while the others flatten to make room.",
+   "look": "Very heavy condensed capitals drawn to stretch in height, one ink plus one accent line, on one pale flat ground.",
+   "pattern": "Block stands balanced; first word swells and the last is pressed flat; they trade places; middle line rides up and down; a word changes while it is flat; all lines even out; name as a one-line block.",
+   "rhythm": "Trade in 10 to 14 frames, then 0.8 to 1 s of rest, on a steady pulse.",
+   "fits": "Slogans, posters, line-ups, priorities.",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "7d2b3338f8",
+     "url": "https://www.pinterest.com/pin/stretch-that-type--311452130477753145/",
+     "platform": "Pinterest",
+     "title": "Stretch that type…",
+     "duration": 4.9,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "Three stacked lines form one tight block in blue and orange on pale pink; the heights trade places, so one word swells while the other shrinks and the edges stay flush.",
+     "moved_from": "stretched-letter"
+    },
+    {
+     "id": "c25004ac42",
+     "url": "https://www.youtube.com/watch?v=-9WS0Nrg57Y",
+     "platform": "YouTube",
+     "title": "Video Services | Motion Graphics | Kinetic Typography  | MaxxPace Solutions",
+     "duration": 15.6,
+     "verdict": "match",
+     "taste": 4,
+     "seen": "Words in black and yellow lock into tight blocks of mixed sizes, and older words turn sideways to make room; rough finish and a crowded contact card.",
+     "moved_from": "same-letters-new-word"
+    },
+    {
+     "id": "eabb816e92",
+     "url": "https://www.youtube.com/watch?v=A0CKFb24MJ8",
+     "platform": "YouTube",
+     "title": "Kinetic Typography Video | Cinthya Studios",
+     "duration": 23.4,
+     "verdict": "partly",
+     "taste": 3,
+     "seen": "White word blocks of mixed sizes on black, some filled with footage, ending on a cartoon logo.",
+     "moved_from": "same-letters-new-word"
+    },
+    {
+     "id": "5bd232d5a9",
+     "url": "https://vimeo.com/20534171",
+     "platform": "Vimeo",
+     "title": "Conan O'Brien Kinetic Typography",
+     "duration": 165,
+     "verdict": "still",
+     "taste": 4,
+     "seen": "Still: three slab-serif lines packed flush into one block, but modelled in 3D.",
+     "moved_from": null
+    },
+    {
+     "id": "39a10e629f",
+     "url": "https://www.behance.net/gallery/99172621/Adidas-Wordmark-Animations",
+     "platform": "Behance",
+     "title": "Adidas - Wordmark Animations - Jeroen Krielaars",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "72d3e88571",
+     "url": "https://www.behance.net/gallery/74637655/The-Mill-Identity?locale=en_US",
+     "platform": "Behance",
+     "title": "The Mill Identity - UnderConsideration LLC",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "94abc7eb60",
+     "url": "https://www.youtube.com/watch?v=o_l3NiAtoKo",
+     "platform": "YouTube",
+     "title": "GEOMETRIC MOTION GRAPHIC // ANIMATION",
+     "duration": 45.0,
+     "verdict": "wrong",
+     "taste": 6,
+     "seen": "Flat circles, lines and squares change into each other on navy, orange and cream; no words.",
+     "moved_from": null
+    },
+    {
+     "id": "9908c0759f",
+     "url": "https://vimeo.com/64749554",
+     "platform": "Vimeo",
+     "title": "Holstee Manifesto Stop Motion",
+     "duration": 191,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Still: photographed letters on a turning record.",
+     "moved_from": null
+    }
+   ],
+   "status": "keep",
+   "rank": 5,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "7d2b3338f8",
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/1144688430287639035/",
+     "platform": "Pinterest",
+     "title": "Motion Posters: Motion Graphics Typography Design"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/252905335313181995/",
+     "platform": "Pinterest",
+     "title": "Create dynamic and edgy text animations with AE Typography"
+    }
+   ]
+  },
+  {
+   "slug": "sentence-erasure",
+   "name": "What stays",
+   "device": "A text block is covered word group by word group by soft dark blots, and the few words left free form the real sentence.",
+   "look": "Small centred serif text on cream, blots in one deep ink colour with soft edges, wide empty margins.",
+   "pattern": "Full paragraph is readable; blots grow over the first words; more lines are covered; four or five words stay free and read as one short sentence; blots drift a little; they fade and the free words close up; name.",
+   "rhythm": "Reading time of 3 to 4 s, blots 4 to 6 frames apart, 2 s of rest on the remaining sentence, slow close-up.",
+   "fits": "Simplicity, honesty, less is more, editing and focus.",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "1d1dea161a",
+     "url": "https://www.pinterest.com/pin/274860383505093007/",
+     "platform": "Pinterest",
+     "title": "M🫧tion",
+     "duration": 1.5,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "A serif text on cream is covered by soft dark ink blots; only the four words of one short sentence stay readable, and the blots drift along the lines.",
+     "moved_from": null
+    },
+    {
+     "id": "7ad2c984ac",
+     "url": "https://www.behance.net/gallery/171914455/SP-Invisivel",
+     "platform": "Behance",
+     "title": "SP Invisível :: Behance",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "10ada1195f",
+     "url": "https://www.behance.net/gallery/190407589/AGRIPPA",
+     "platform": "Behance",
+     "title": "AGRIPPA - Dimitra Makraki",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "4bcd4cafa0",
+     "url": "https://www.youtube.com/watch?v=mP4gKvVS9JI",
+     "platform": "YouTube",
+     "title": "Luxury Logo Animation | Minimal Motion Design Showcase",
+     "duration": 4.0,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "A winged mark flies in on white and a serif name fades in below.",
+     "moved_from": null
+    },
+    {
+     "id": "4ebf97dc92",
+     "url": "https://vimeo.com/121086832",
+     "platform": "Vimeo",
+     "title": "A GOOD DAY TO DIE HARD",
+     "duration": 141,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Still: film scene with a title.",
+     "moved_from": null
+    },
+    {
+     "id": "b07c7c060c",
+     "url": "https://vimeo.com/129687788",
+     "platform": "Vimeo",
+     "title": "Falling Lessons: Erasure One",
+     "duration": 142,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Still: live-action scene of a person reading.",
+     "moved_from": null
+    }
+   ],
+   "status": "keep",
+   "rank": 6,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "1d1dea161a",
+   "to_check": [
+    {
+     "url": "https://www.youtube.com/watch?v=8PUtXEZIpiQ",
+     "platform": "YouTube",
+     "title": "Blackout Poetry"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=LS32Tyu5Y8Q",
+     "platform": "YouTube",
+     "title": "Blackout Poetry - YouTube"
+    }
+   ]
+  },
+  {
+   "slug": "punctuation-actor",
+   "name": "The punctuation mark acts",
+   "device": "A full stop, comma, question or exclamation mark is the actor: it splits, ducks, opens or changes into the object the sentence is about and ends as the mark again.",
+   "look": "One oversized mark in the middle of an empty light or flat coloured ground, one or two colours, hardly any text.",
+   "pattern": "The mark stands alone; it moves for the first time and becomes a dot or an object; three or four objects follow, each keeping one dot or stroke of the mark; a short sentence arrives and needs a mark; the mark returns to its place; it lands as the point in the address.",
+   "rhythm": "Mark rests 1 s, changes in 10 to 14 frames with a small overshoot, each object is readable for 1 to 1.5 s.",
+   "fits": "Pauses, decisions, language and writing products, addresses with a point.",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "10a0b762ac",
+     "url": "https://www.pinterest.com/pin/google-question-mark--945826359216001961/",
+     "platform": "Pinterest",
+     "title": "Google Question Mark",
+     "duration": 3.8,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "A question mark in four colours on white breaks into four dots that dance in a row and close up into the mark again.",
+     "moved_from": null
+    },
+    {
+     "id": "50b93ef1c7",
+     "url": "https://www.youtube.com/watch?v=Q_ROGVLc4TA",
+     "platform": "YouTube",
+     "title": "\"Comma\" motion graphics",
+     "duration": 25.4,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "A black dot becomes the centre of a record, coffee in a cup, a sun and a key on a keyboard, and ends as a comma, the sign for a pause; soft shadows, almost no text.",
+     "moved_from": "type-on-path"
+    },
+    {
+     "id": "c893a36f8c",
+     "url": "https://www.pinterest.com/pin/benton-sans-bold-exclamation-mark-animation--413064597071578719/",
+     "platform": "Pinterest",
+     "title": "Benton Sans Bold Exclamation Mark Animation",
+     "duration": 1.8,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "A blue exclamation mark on orange ducks down, opens into a book and shuts into the mark again.",
+     "moved_from": null
+    },
+    {
+     "id": "6ef64b901b",
+     "url": "https://www.behance.net/gallery/186428141/ad(-)-XR-Advertising?locale=en_US",
+     "platform": "Behance",
+     "title": "ad( ) : XR Advertising :: Behance",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "de6e4c4a3f",
+     "url": "https://dribbble.com/shots/1474736-Quotation-Marks-2",
+     "platform": "Dribbble",
+     "title": "Quotation Marks 2 by Nico Hagenburger on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "4c25af6e8d",
+     "url": "https://dribbble.com/shots/1856679-Logo-D-query-exclamation",
+     "platform": "Dribbble",
+     "title": "Logo „D+query+exclamation“ by dudenas on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    }
+   ],
+   "status": "keep",
+   "rank": 7,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "10a0b762ac",
+   "to_check": []
+  },
+  {
+   "slug": "echo-stack",
+   "name": "Echo stack",
+   "device": "Each word of a line carries a vertical stack of its own copies that opens and closes one word after another, while one clean row stays readable.",
+   "look": "White sans capitals on black or the reverse, five or more rows, copies squeezed flat towards the closed end, no other colour needed.",
+   "pattern": "One line alone; the first word unfolds copies above, the next below; stacks open and close in sequence across the line; one full wall of text; everything folds back into the line; the line changes a word; name as the last row.",
+   "rhythm": "Unfold in about 0.6 s, words a few frames apart, an even wave for 3 s, quick collapse, 1 s of rest.",
+   "fits": "Repetition, insistence, many attempts and one that counts.",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "815e318988",
+     "url": "https://ru.pinterest.com/pin/119767671325525801/",
+     "platform": "Pinterest",
+     "title": "Stake on Behance",
+     "duration": 4.8,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "Two words alternate across a black frame; each carries a vertical stack of copies that opens and closes in sequence, squeezed flat at one end, and one clean row stays readable.",
+     "moved_from": null
+    },
+    {
+     "id": "47e502ba97",
+     "url": "https://in.pinterest.com/pin/347551296266167820/",
+     "platform": "Pinterest",
+     "title": "MONDAY KINETIC TYPOGRAPHY ANIMATION",
+     "duration": 2.6,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "One condensed word and its mirror image move up and down with red and blue trails of copies.",
+     "moved_from": null
+    },
+    {
+     "id": "374444aac2",
+     "url": "https://www.pinterest.com/pin/kinetic-typography-case-study-01-on-behance-in-2021--14707136274734947/",
+     "platform": "Pinterest",
+     "title": "Kinetic Typography Case Study 01",
+     "duration": 2.5,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "Seven stacked rows of one word on wrinkled paper, distorted by a ripple from the centre.",
+     "moved_from": null
+    },
+    {
+     "id": "722f45d26d",
+     "url": "https://jp.pinterest.com/pin/131237776637014347/",
+     "platform": "Pinterest",
+     "title": "Kinetic typography motion graphics",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "f913af47e2",
+     "url": "https://www.youtube.com/watch?v=D6qSuI5Kwxo",
+     "platform": "YouTube",
+     "title": "Echo Motion kinetic typography animation",
+     "duration": 163.6,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Two seconds of a trailing outlined word, then a software screen recording.",
+     "moved_from": null
+    },
+    {
+     "id": "2190f203d8",
+     "url": "https://www.youtube.com/watch?v=zyjjYR_ohds",
+     "platform": "YouTube",
+     "title": "Top After Effects Projects: Kinetic Typography Pack + Free Font",
+     "duration": 131.2,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Preview of a template pack with a new black and white type effect every few seconds.",
+     "moved_from": null
+    },
+    {
+     "id": "4d4d4e4013",
+     "url": "https://www.youtube.com/watch?v=FrIOfAGy9Bc",
+     "platform": "YouTube",
+     "title": "Ui Sound Effects Pack For Video Editing 🧪|| 100% Copyright Free",
+     "duration": 36.0,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Preview of a sound pack: glowing blue titles on a dark background.",
+     "moved_from": null
+    },
+    {
+     "id": "67326a1e0a",
+     "url": "https://www.youtube.com/watch?v=OxhedIzbpIA",
+     "platform": "YouTube",
+     "title": "Expressive Typography: “Echo”",
+     "duration": 682.5,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Screen recording of layout software with one word on a page.",
+     "moved_from": null
+    }
+   ],
+   "status": "keep",
+   "rank": 8,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "815e318988",
+   "to_check": [
+    {
+     "url": "https://in.pinterest.com/pin/repetitive-typography-animation--387239267971929246/",
+     "platform": "Pinterest",
+     "title": "Repetitive Typography Animation"
+    },
+    {
+     "url": "https://id.pinterest.com/pin/309411436908753105/",
+     "platform": "Pinterest",
+     "title": "Stacked Repeated Text Animation"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/structure-kinetic-typography-poster-video-in-2023--500673683588522186/",
+     "platform": "Pinterest",
+     "title": "Structure Kinetic Typography Poster"
+    }
+   ]
+  },
+  {
+   "slug": "width-accordion",
+   "name": "Width accordion",
+   "device": "Letters change their width inside a line of fixed length: one opens wide while its neighbours are squeezed narrow.",
+   "look": "Three or four rows of capitals filling the frame edge to edge, one variable-width face, solid or line-drawn, one ink on one flat ground.",
+   "pattern": "Rows stand evenly set; one letter in each row opens very wide and the others give way; the open place jumps to another letter, at a different place in every row; short rest; the open letters line up for one picture; all widths even out into the name.",
+   "rhythm": "A change about every 0.7 s with a hold after it, rows a few frames out of step, one long rest before the end.",
+   "fits": "Flexibility, making room, one thing getting the attention.",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "34bc15dcd4",
+     "url": "https://www.pinterest.com/pin/821414419573608214/",
+     "platform": "Pinterest",
+     "title": "Motion Posters: Motion Graphics Typography Design",
+     "duration": 2.0,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "Four words of equal width on black; in each row one letter after another opens wide while the others give way, in solid and outline versions.",
+     "moved_from": "justified-block"
+    },
+    {
+     "id": "6c7af649de",
+     "url": "https://es.pinterest.com/pin/this-awesome-typeface-stretches-like-a-rubber-band--193725221462615924/",
+     "platform": "Pinterest",
+     "title": "This Awesome Typeface Stretches Like a Rubber Band",
+     "duration": 2.7,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "Four rows of double-line blue capitals fill the white frame edge to edge; letters take turns opening very wide and closing.",
+     "moved_from": null
+    },
+    {
+     "id": "6e249fb0d1",
+     "url": "https://www.youtube.com/watch?v=0bcBywcEGog",
+     "platform": "YouTube",
+     "title": "Flexible font family by Art Grootfontein - YouTube",
+     "duration": 37.0,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "Typeface film in pink, navy and cream: words change width and height, with a slider and cursor at the start; the middle turns into busy poster samples.",
+     "moved_from": null
+    },
+    {
+     "id": "9a79b61def",
+     "url": "https://dribbble.com/shots/24288309-Animating-Variable-Font-Skia",
+     "platform": "Dribbble",
+     "title": "Animating Variable Font Skia by Tom DeForest on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "23421741c4",
+     "url": "https://in.pinterest.com/pin/animation-for-adidas-in-collaboration-with-mckl-to-introduce-adineue-chop-the-brand-new-adidas-variable-typeface--1125266656888960683/",
+     "platform": "Pinterest",
+     "title": "Animation for Adidas in collaboration with MCKL to introduce Adineue CHOP, the brand new Adidas variab…",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "53d8b4d2e9",
+     "url": "https://www.behance.net/gallery/112708379/Canal-Brasil-Custom-Font?locale=en_US",
+     "platform": "Behance",
+     "title": "Canal Brasil Custom Font :: Behance",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "66461c3fb8",
+     "url": "https://www.behance.net/gallery/155596015/Spaten-a-brand-story-in-a-variable-font",
+     "platform": "Behance",
+     "title": "Spaten: a brand story in a variable font - Fabio Haag Type",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "d9c03de847",
+     "url": "https://www.youtube.com/watch?v=zJIgPIOk6nI",
+     "platform": "YouTube",
+     "title": "Smooth Text Animation in After Effects | Text Reveal Animation | Title Animation",
+     "duration": 82.8,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Software tutorial.",
+     "moved_from": null
+    },
+    {
+     "id": "429b8add40",
+     "url": "https://www.youtube.com/watch?v=q1BY5bEOnnE",
+     "platform": "YouTube",
+     "title": "Scrolling Text Animation in After Effects | Rolling Text Animation",
+     "duration": 130.7,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Software tutorial.",
+     "moved_from": null
+    }
+   ],
+   "status": "keep",
+   "rank": 9,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "34bc15dcd4",
+   "to_check": []
+  },
+  {
+   "slug": "giant-crop-pan",
+   "name": "Too big for the frame",
+   "device": "A finished type poster becomes a space: the view glides so close that strokes turn into abstract shapes, passes tilted lines, and pulls back to the whole layout.",
+   "look": "Black grotesque on white, very large and very small sizes overlapping in one layout, no colour or one accent.",
+   "pattern": "Whole poster for a moment; push in until one stroke fills the frame; slow glide to a second line; turn along a tilted line; small text gets its own rest; giant letters slide in again; pull back to the full poster; name.",
+   "rhythm": "Slow even glides of 3 to 4 s, one quick pull back of 14 frames, rest of 2 s.",
+   "fits": "Confidence, curiosity, fashion and culture tone, a short strong name.",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "419739c15c",
+     "url": "https://www.pinterest.com/pin/89509111340889417/",
+     "platform": "Pinterest",
+     "title": "Moving Identity Typography Poster Design [Video]",
+     "duration": 18.1,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "A black and white event poster becomes a space: the view glides so close that single strokes fill the frame, passes tilted lines of text, then returns to the whole poster.",
+     "moved_from": "justified-block"
+    },
+    {
+     "id": "c725b31373",
+     "url": "https://vimeo.com/329070432",
+     "platform": "Vimeo",
+     "title": "Policestudio's Grostexte Animated Type Specimen",
+     "duration": 91,
+     "verdict": "still",
+     "taste": 4,
+     "seen": "Still: a rounded grotesque name on yellow with a drawn explosion; no crop visible.",
+     "moved_from": null
+    },
+    {
+     "id": "a368077367",
+     "url": "https://www.pinterest.com/pin/153052087325292894/",
+     "platform": "Pinterest",
+     "title": "Motion Typography Experiments with Tusker Grotesk",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "d214295632",
+     "url": "https://www.pinterest.com/pin/84020349281669014/",
+     "platform": "Pinterest",
+     "title": "Netflix Stranger Things Main Title",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "83c679c7b5",
+     "url": "https://dribbble.com/shots/5816458-Kinetic-Type-Close-Up",
+     "platform": "Dribbble",
+     "title": "Kinetic Type Close Up by 𝔅𝔢𝔰𝔱𝔖𝔢𝔯𝔳𝔢𝔡𝔅𝔬𝔩𝔡 on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "a2ee8b3d9d",
+     "url": "https://www.behance.net/gallery/139126885/Motion-Motion-Festival-2022?locale=en_US",
+     "platform": "Behance",
+     "title": "Motion Motion Festival 2022 - Mélina Poiré",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "e21439c599",
+     "url": "https://vimeo.com/372245346",
+     "platform": "Vimeo",
+     "title": "Conan O'Brien's Farewell Speech by Jacob Gilbreath.",
+     "duration": 165,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Still: a wall of many 3D lettering blocks.",
+     "moved_from": null
+    }
+   ],
+   "status": "keep",
+   "rank": 10,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "419739c15c",
+   "to_check": [
+    {
+     "url": "https://es.pinterest.com/pin/379780181097112070/",
+     "platform": "Pinterest",
+     "title": "Motion — Are.na"
+    },
+    {
+     "url": "https://mx.pinterest.com/pin/670403094567131712/",
+     "platform": "Pinterest",
+     "title": "Kinetic Typography Poster Animated"
+    },
+    {
+     "url": "https://in.pinterest.com/pin/423479171235029443/",
+     "platform": "Pinterest",
+     "title": "Kinetic Typography Experiments [Video]"
+    }
+   ]
+  },
+  {
+   "slug": "wave-line",
+   "name": "Line on a wave",
+   "device": "The letters of a line ride a slow wave, tilt with its slope and calm down to a straight line.",
+   "look": "One line of light capitals across the full width on a flat dark ground, letters crisp, parts of strokes drawing back on the way down if the face allows it.",
+   "pattern": "Straight line; wave enters from one side; three rows ride out of step; wave grows with the key word; it calms; name lies flat with one last small swell.",
+   "rhythm": "Wave length about 3 s, slow rise and fall, a full stop at least twice.",
+   "fits": "Mood, music, sea and air, unrest that turns to calm.",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "81d773b68a",
+     "url": "https://www.pinterest.com/pin/wave-after-wave-by-animography--75083518776634607/",
+     "platform": "Pinterest",
+     "title": "Wave After Wave Typography Animation by Animography",
+     "duration": 4.8,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "One thin white line of capitals on black rides a slow wave from end to end, and strokes of the letters retract on the way down.",
+     "moved_from": null
+    },
+    {
+     "id": "4de5c45bdd",
+     "url": "https://vimeo.com/83177492",
+     "platform": "Vimeo",
+     "title": "Kinetic typography - Be Water my Friend",
+     "duration": 25,
+     "verdict": "still",
+     "taste": 7,
+     "seen": "Still: a short white line on pale turquoise above three thin wavy lines.",
+     "moved_from": null
+    },
+    {
+     "id": "0e59d5b5a0",
+     "url": "https://www.youtube.com/watch?v=kKhZ6wetNWE",
+     "platform": "YouTube",
+     "title": "Abstract Wave Background Full HD",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "9c45c53aba",
+     "url": "https://ru.pinterest.com/pin/218002438209109150/",
+     "platform": "Pinterest",
+     "title": "Monday Morning Design - Wavy Typography",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "0ef5feea93",
+     "url": "https://www.pinterest.com/pin/306455949640592927/",
+     "platform": "Pinterest",
+     "title": "Wavy Typography",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "61b7aef2dc",
+     "url": "https://dribbble.com/shots/3084796-Animated-waves-with-AE-text-layers",
+     "platform": "Dribbble",
+     "title": "Animated waves with AE text layers by Fremox on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "c387cb3a91",
+     "url": "https://vimeo.com/397917709",
+     "platform": "Vimeo",
+     "title": "K - Radiant Typography on Vimeo",
+     "duration": 20,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Still: one letter in rainbow lines.",
+     "moved_from": null
+    },
+    {
+     "id": "7a86770eef",
+     "url": "https://www.youtube.com/watch?v=Zj3tZRvCCqU",
+     "platform": "YouTube",
+     "title": "Simple Wave – Animated Backgrounds, Video & Image Pack",
+     "duration": 30.6,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Shop preview of line patterns.",
+     "moved_from": null
+    },
+    {
+     "id": "7950779894",
+     "url": "https://www.youtube.com/watch?v=krDoV8ur4L4",
+     "platform": "YouTube",
+     "title": "White Waves - Background",
+     "duration": 15.0,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Stock background of white cloth-like folds.",
+     "moved_from": null
+    },
+    {
+     "id": "696f66e00b",
+     "url": "https://www.youtube.com/watch?v=xPe2O8pQCwE",
+     "platform": "YouTube",
+     "title": "Motion Graphics - Abstract Waves",
+     "duration": 18.0,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Watermarked stock background.",
+     "moved_from": null
+    },
+    {
+     "id": "fb536b4d91",
+     "url": "https://www.youtube.com/watch?v=PZQehP6cwOg",
+     "platform": "YouTube",
+     "title": "Net Lines Motion Graphics Background",
+     "duration": 60.0,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Stock background with a net of lines.",
+     "moved_from": null
+    }
+   ],
+   "status": "keep",
+   "rank": 11,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "81d773b68a",
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/674062269223007975/",
+     "platform": "Pinterest",
+     "title": "Blurry Wavy Text Animation"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/638737159647164250/",
+     "platform": "Pinterest",
+     "title": "CSS Wave Effect On Text"
+    }
+   ]
+  },
+  {
+   "slug": "paragraph-light-up",
+   "name": "The paragraph lights up",
+   "device": "A full paragraph stands in pale grey and the words turn dark in reading order.",
+   "look": "One text block, dim and full ink of the same colour, serif or bold sans, on dark or white; the words being spoken may carry the accent.",
+   "pattern": "Pale paragraph is already there; light runs along with the voice; pause at a key phrase; rest of the text; everything but the key phrase goes pale again; name takes its place.",
+   "rhythm": "Reading speed, about 3 words a second, two real pauses, one or two paragraphs only.",
+   "fits": "Voice-led manifesto, mission, letter to customers.",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "c5bce8b1f0",
+     "url": "https://www.youtube.com/watch?v=sOSCuf0gli0",
+     "platform": "YouTube",
+     "title": "The Raven by Edgar Allan Poe",
+     "duration": 511.7,
+     "verdict": "match",
+     "taste": 5,
+     "seen": "A poem stands as a dim serif block beside old engravings and its lines light up in reading order, the current words in gold.",
+     "moved_from": null
+    },
+    {
+     "id": "ac2b983b7c",
+     "url": "https://x.com/jh3yy/status/1780795754405101676?lang=en",
+     "platform": "X",
+     "title": "jhey ʕ•ᴥ•ʔ on X: \"CSS text reveal on scroll 📜 <span style=\"--start: 210; --end: 280;\">details</span> span { animation: reveal; animation-timeline: --section; animation-range: contain calc(var(--start) * 1px) contain calc(var(--end) * 1px); } @​keyframes reveal { 0% { opacity: 0.2; }} https://t.co/IAD8hkwIma\" / X",
+     "duration": 37.9,
+     "verdict": "partly",
+     "taste": 7,
+     "seen": "Screen recording of a web page that shows the device cleanly: a bold paragraph in pale grey turns to full ink word by word, first on dark, then on white.",
+     "moved_from": null
+    },
+    {
+     "id": "90ac4fea75",
+     "url": "https://www.youtube.com/watch?v=_MgGN1Lkj3c",
+     "platform": "YouTube",
+     "title": "Professional Tech Logo Animation | Intellisane AI Motion Graphics Showcase",
+     "duration": 10.3,
+     "verdict": "partly",
+     "taste": 6,
+     "seen": "A dim product name on black is lit letter by letter by a small point of light that travels along it.",
+     "moved_from": "sentence-erasure"
+    },
+    {
+     "id": "7a082fe3df",
+     "url": "https://vimeo.com/32417401",
+     "platform": "Vimeo",
+     "title": "Kinetic Captioning Sample Video 1",
+     "duration": 278,
+     "verdict": "still",
+     "taste": 3,
+     "seen": "Still: small white title lines on black; no lit paragraph visible.",
+     "moved_from": null
+    },
+    {
+     "id": "730dcab1b1",
+     "url": "https://www.pinterest.com/pin/gsap-text-hightlight-on-scroll--1106196727216656905/",
+     "platform": "Pinterest",
+     "title": "GSAP Text Hightlight on Scroll",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "d10d352243",
+     "url": "https://x.com/jh3yy/status/1751486244520182106",
+     "platform": "X",
+     "title": "jhey ʕ•ᴥ•ʔ on X: \"CSS Trick 📜 You can trigger text highlights on scroll with scroll-driven animations 😎 mark { animation: highlight; animation-timeline: view(); } @keyframes highlight { to { --lit: 1; }} mark span { background-position: calc(var(--lit) * -110%) 0; transition: backgr… / X",
+     "duration": 36.1,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Screen recording of a documentation page with coloured highlights.",
+     "moved_from": null
+    },
+    {
+     "id": "a475f55ebd",
+     "url": "https://vimeo.com/201863382",
+     "platform": "Vimeo",
+     "title": "Goudy & Syracuse: The Tale of a Typeface Found",
+     "duration": 208,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Still: documentary with a person beside a title.",
+     "moved_from": null
+    },
+    {
+     "id": "d5f10bf7be",
+     "url": "https://www.youtube.com/watch?v=vl8gDdITqJI",
+     "platform": "YouTube",
+     "title": "ProParagraph Corporate V2 - Professional Description Titles for Final Cut Pro - Pixel Film Studios",
+     "duration": 105.7,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Preview and tutorial for a title pack.",
+     "moved_from": null
+    }
+   ],
+   "status": "keep",
+   "rank": 12,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "c5bce8b1f0",
+   "to_check": [
+    {
+     "url": "https://x.com/jh3yy/status/1780792727258419256",
+     "platform": "X",
+     "title": "jhey on X: \"The CSS Trick for this text reveal on scroll?\""
+    },
+    {
+     "url": "https://www.pinterest.com/pin/wordplay-text-reveal--1107252258366366230/",
+     "platform": "Pinterest",
+     "title": "WordPlay Text Reveal"
+    }
+   ]
+  },
+  {
+   "slug": "weight-wave",
+   "name": "Weight wave",
+   "device": "The boldness of one word swells from hairline to very fat and thins out again while the skeleton of the letters stays in place; in a line of type the swell can travel from letter to letter.",
+   "look": "One large word in a variable face, script or grotesque, one strong colour on one dark or light flat ground.",
+   "pattern": "Word stands at medium weight; it thins to a hairline; it swells until the letters almost touch; back to medium; a second line takes the swell from letter to letter; the key word keeps the weight; name settles at medium.",
+   "rhythm": "One full swell takes about 1.5 to 2 s with soft ends, then 1 s of rest; four or five long cards.",
+   "fits": "Emphasis, growing confidence, a brand voice that can be quiet or loud.",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "92e9dddfbb",
+     "url": "https://mx.pinterest.com/pin/script-lettering-animation-by-joan-quirs--179088522671026602/",
+     "platform": "Pinterest",
+     "title": "Script Lettering Animation",
+     "duration": 3.5,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "One tall pink script word on navy goes from hairline to very fat and back, its skeleton fixed.",
+     "moved_from": "written-by-hand"
+    },
+    {
+     "id": "4c93046763",
+     "url": "https://vimeo.com/916112424",
+     "platform": "Vimeo",
+     "title": "Zunburk Font (Arabic Variable Font)",
+     "duration": 55,
+     "verdict": "still",
+     "taste": 4,
+     "seen": "Still: Arabic word in green, one letter shown as an outline with points.",
+     "moved_from": null
+    },
+    {
+     "id": "ca83b4fa23",
+     "url": "https://www.pinterest.com/pin/803822233481919842/",
+     "platform": "Pinterest",
+     "title": "Adineue CHOP is an octagonal athletic sans, built as a variable font in a wide range of widths and weights - from CrazyLight…",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "96d0e2b818",
+     "url": "https://in.pinterest.com/pin/breath-free-variable-display-font--328270260356732483/",
+     "platform": "Pinterest",
+     "title": "Breath - Free Variable Display Font",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "5481e2c7b3",
+     "url": "https://dribbble.com/shots/19900951-Weights-Variable-Font-Animation",
+     "platform": "Dribbble",
+     "title": "Weights",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "39547e7797",
+     "url": "https://vimeo.com/196360452",
+     "platform": "Vimeo",
+     "title": "Zeitung Variable Font (Automatic Optical Size and Automatic Glyph Substitution)",
+     "duration": 32,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Still: screenshot of a font web page with dials.",
+     "moved_from": null
+    },
+    {
+     "id": "e35841a869",
+     "url": "https://www.youtube.com/watch?v=lge2SIEQ92s",
+     "platform": "YouTube",
+     "title": "Gradient Deep Glow Typography — Emotional Statement Reel (Ae, Pr)",
+     "duration": 69.5,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Advert for a template shop with neon glow words.",
+     "moved_from": null
+    },
+    {
+     "id": "ca6d92c34f",
+     "url": "https://www.youtube.com/watch?v=aWZUS59HVsQ",
+     "platform": "YouTube",
+     "title": "Variable Font Kinetic Type Animation",
+     "duration": 702.7,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Tutorial with software screens and film clips.",
+     "moved_from": null
+    }
+   ],
+   "status": "keep",
+   "rank": 13,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "92e9dddfbb",
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/450148925278476311/",
+     "platform": "Pinterest",
+     "title": "Kinetic type animation [Video]"
+    },
+    {
+     "url": "https://id.pinterest.com/pin/853572935660800970/",
+     "platform": "Pinterest",
+     "title": "Weight 4 U Kinetic Typography Animation by Bone Slim"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=MLMzzRPJjLg",
+     "platform": "YouTube",
+     "title": "Aldera Variable Font Teaser - YouTube"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=XqGdlOxC2wM",
+     "platform": "YouTube",
+     "title": "Forestory — Variable font overview - YouTube"
+    }
+   ]
+  },
+  {
+   "slug": "word-opens-window",
+   "name": "The word opens a window",
+   "device": "The letters of one short word slide apart and the gap between them becomes a window with a photo or film, then close again.",
+   "look": "Very bold capitals on one dark or light flat ground, the window exactly as tall as the letters, one row or three staggered rows of the same word.",
+   "pattern": "Word stands closed; a gap opens and shows the first picture; pictures change inside the gap; the word closes; a second word opens at another place; three rows open together; all close and the name remains.",
+   "rhythm": "Opening 10 to 12 frames, two to four pictures of about half a second each, closing 8 frames, closed word rests 1 s.",
+   "fits": "Places, products, events, a promise with proof behind it, inside views.",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "cc2e99d951",
+     "url": "https://in.pinterest.com/pin/803822233532668666/",
+     "platform": "Pinterest",
+     "title": "Kinetic Typography Experiment",
+     "duration": 3.6,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "The short word IN repeats in three rows on dark grey; the gap between its two letters opens into a photo window, the photos change, and the gap closes.",
+     "moved_from": "letter-grid"
+    }
+   ],
+   "added": true,
+   "status": "keep",
+   "rank": 14,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "best": "cc2e99d951",
+   "to_check": [
+    {
+     "url": "https://ph.pinterest.com/pin/820429257159685396/",
+     "platform": "Pinterest",
+     "title": "Four Word Typography Animation"
+    }
+   ]
+  },
+  {
+   "slug": "sliced-type",
+   "name": "Sliced word",
+   "device": "A word is cut into horizontal strips that slide out of line and back, so it breaks and joins, or joins as the next word.",
+   "look": "Bold sans in white on black or two flat colours, two to six clean strips, straight bars as the only ornament.",
+   "pattern": "Bars or a cut line cross the frame; strips of a word come in out of line and join; rest; strips shift and break it; they close as the next word; one large word with a single cut; name closes from two halves.",
+   "rhythm": "Shift 8 frames, gap open 1.2 s, close 8, four cycles.",
+   "fits": "Split opinions, what lies between the lines, two sides of a thing.",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "7068509d28",
+     "url": "https://www.youtube.com/watch?v=aj6aBuC1Lb8",
+     "platform": "YouTube",
+     "title": "Saul Bass: Psycho (1960) title sequence - YouTube",
+     "duration": 184.5,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "Classic film titles: white names on black are cut into thin strips that slide out of line, then join; grey bars sweep in between.",
+     "moved_from": null
+    },
+    {
+     "id": "c532c21ea8",
+     "url": "https://www.pinterest.com/pin/787707791054628300/",
+     "platform": "Pinterest",
+     "title": "Split in Half Text Animation",
+     "duration": 5.0,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "Web menu in which the word under the pointer is split by a line and its halves shift sideways.",
+     "moved_from": null
+    },
+    {
+     "id": "ccd9698fcf",
+     "url": "https://www.pinterest.com/pin/478226054155738068/",
+     "platform": "Pinterest",
+     "title": "Slice and Dice: Animated Type Teaser",
+     "duration": 2.3,
+     "verdict": "partly",
+     "taste": 3,
+     "seen": "Slanted letters assemble from flying strips with neon lines and jagged shapes; busy.",
+     "moved_from": null
+    },
+    {
+     "id": "619ae1b2ad",
+     "url": "https://www.behance.net/gallery/21340793/Experimental-Typography",
+     "platform": "Behance",
+     "title": "Experimental Typography - Steph Kew",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "b1d1918e81",
+     "url": "https://www.pinterest.com/pin/520236194432161837/",
+     "platform": "Pinterest",
+     "title": "Slize It Up by vincenzo lodigiani - Dribbble",
+     "duration": 2.4,
+     "verdict": "wrong",
+     "taste": 6,
+     "seen": "A black circle is cut into a triangle by quick strokes and becomes round again; no type.",
+     "moved_from": null
+    },
+    {
+     "id": "2afb152c26",
+     "url": "https://vimeo.com/26278283",
+     "platform": "Vimeo",
+     "title": "A History Of The Title Sequence",
+     "duration": 131,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Still: photographed compass and pencil on paper.",
+     "moved_from": null
+    },
+    {
+     "id": "425c583391",
+     "url": "https://www.youtube.com/watch?v=CMqw9usH8-8",
+     "platform": "YouTube",
+     "title": "Motion Graphic | Collage",
+     "duration": 68.1,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Dark photo collage.",
+     "moved_from": null
+    }
+   ],
+   "status": "keep",
+   "rank": 15,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "7068509d28",
+   "to_check": [
+    {
+     "url": "https://in.pinterest.com/pin/465207836500416003/",
+     "platform": "Pinterest",
+     "title": "Break Into Two Smaller Letters Typography"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/558727897524639552/",
+     "platform": "Pinterest",
+     "title": "KINETIX"
+    }
+   ]
+  },
+  {
+   "slug": "soft-focus-words",
+   "name": "Out of the blur",
+   "device": "A line stands blurred and sharpness travels along it, word by word or inside a small moving bracket, as if the eye finds the words.",
+   "look": "Small white sans on one quiet flat ground, centred, a thin bracket or no marker at all.",
+   "pattern": "First words sharpen; sentence completes and holds; previous sentence loses focus while the new one gains it; key word alone; name comes into focus last.",
+   "rhythm": "Words 4 to 6 frames apart, 18 frames each, cards of 3 s, slow and even.",
+   "fits": "Premium product, reassurance, a thought that becomes clear.",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "1de6e71805",
+     "url": "https://www.pinterest.com/pin/scan-text-coming-into-focus-animation--413768284499802351/",
+     "platform": "Pinterest",
+     "title": "Scan Text Coming into Focus Animation",
+     "duration": 4.2,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "A tiny line on green is blurred except inside a small bracket that slides along it, so each part comes into focus in turn.",
+     "moved_from": null
+    },
+    {
+     "id": "5fd6a5a416",
+     "url": "https://x.com/georgecartridge/status/1938365312157544860",
+     "platform": "X",
+     "title": "George on X: \"Been asked how I built this arc/dia browser inspired onboarding from @browsercompany - so here’s a quick breakdown 👇\" / X",
+     "duration": 12.0,
+     "verdict": "partly",
+     "taste": 6,
+     "seen": "Desktop recording in which a pink and orange panel opens and a short line comes out of blur to sharp.",
+     "moved_from": null
+    },
+    {
+     "id": "6fc9259804",
+     "url": "https://www.behance.net/gallery/256769735/REPORT-Brand-Identity",
+     "platform": "Behance",
+     "title": "REPORT - Brand Identity :: Behance",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "4b32479542",
+     "url": "https://www.behance.net/gallery/92786681/First-Light-Film-Festival",
+     "platform": "Behance",
+     "title": "First Light Film Festival© - FRASER SCOTT",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "0d50401be5",
+     "url": "https://www.youtube.com/watch?v=i3hqkj5dDE0",
+     "platform": "YouTube",
+     "title": "Abstract Minimal Liquid Background  Stock Motion Graphics",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "e304258228",
+     "url": "https://www.pinterest.com/pin/1005991635537543806/",
+     "platform": "Pinterest",
+     "title": "Blurred ads motion",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "13a5418984",
+     "url": "https://jp.pinterest.com/pin/867998528228740958/",
+     "platform": "Pinterest",
+     "title": "Focus Drift",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "b015738b06",
+     "url": "https://www.youtube.com/watch?v=XzTCntGgNJU",
+     "platform": "YouTube",
+     "title": "Blue total blur color abstract - HD animated background #153",
+     "duration": 120.0,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Stock background of blue blur without words.",
+     "moved_from": null
+    },
+    {
+     "id": "7a1576e570",
+     "url": "https://www.youtube.com/watch?v=PShhk9fAE1o",
+     "platform": "YouTube",
+     "title": "background flowing abstract grey and white blurred waves graphic motion design video animation ultr",
+     "duration": 30.0,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Stock background of white folds without words.",
+     "moved_from": null
+    },
+    {
+     "id": "7d497edd4d",
+     "url": "https://www.youtube.com/watch?v=Kv8zBcXBfYY",
+     "platform": "YouTube",
+     "title": "4K Blue Abstract Diagonal Blur Background 10s | Smooth Minimal Motion Loop",
+     "duration": 10.0,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Stock background of blue stripes without words.",
+     "moved_from": null
+    },
+    {
+     "id": "410e54f3da",
+     "url": "https://www.youtube.com/watch?v=ftOTCFMpSWA",
+     "platform": "YouTube",
+     "title": "Particles Blue Bokeh Dust Abstract Light Motion Titles Cinematic Background Loop 4K",
+     "duration": 12.0,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Stock background of blue particles.",
+     "moved_from": null
+    }
+   ],
+   "status": "keep",
+   "rank": 16,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "1de6e71805",
+   "to_check": [
+    {
+     "url": "https://x.com/jh3yy/status/1815172630107869308",
+     "platform": "X",
+     "title": "jhey on X: \"CSS scroll to unblur text\""
+    },
+    {
+     "url": "https://x.com/codrops/status/1782763119313375588",
+     "platform": "X",
+     "title": "Codrops on X: \"Today we have some blurry text reveal animations for you!\""
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=0Bgo-KrwdAw",
+     "platform": "YouTube",
+     "title": "Gattaca title sequence HD - YouTube"
+    }
+   ]
+  },
+  {
+   "slug": "faces-by-meaning",
+   "name": "Faces cast by meaning",
+   "device": "Each word of a sentence arrives in the typeface that fits its meaning, hard words upright and heavy, soft words in serif italic.",
+   "look": "Cream ground, near-black ink, one grotesque plus one high-contrast italic plus one condensed face, matched x-heights.",
+   "pattern": "Plain opening words; first word in a contrasting face; sentence completes as a mixed line; two or three more sentences with new casting; last line in one face only; name.",
+   "rhythm": "Words 5 frames apart, each sentence rests 1 to 1.5 s, 6 to 8 sentences.",
+   "fits": "Brand statement, values, opinions with a human tone.",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "c455f03687",
+     "url": "https://vimeo.com/236234600",
+     "platform": "Vimeo",
+     "title": "New York in Five Fonts",
+     "duration": 60,
+     "verdict": "still",
+     "taste": 7,
+     "seen": "Still: a five-word title, each word in a clearly different typeface, white on black, reading as one lock-up.",
+     "moved_from": "face-shuffle"
+    },
+    {
+     "id": "4dc128c770",
+     "url": "https://vimeo.com/90617850",
+     "platform": "Vimeo",
+     "title": "Target - Akzidenz Grotesk Animated",
+     "duration": 60,
+     "verdict": "still",
+     "taste": 6,
+     "seen": "Still: a condensed face in bold and light on red; one family only, so the casting by meaning is not shown.",
+     "moved_from": null
+    },
+    {
+     "id": "5305aca552",
+     "url": "https://vimeo.com/121503482",
+     "platform": "Vimeo",
+     "title": "The Kings Speech - Kinetic Typography",
+     "duration": 149,
+     "verdict": "still",
+     "taste": 3,
+     "seen": "Still: paragraph in one sans with single words in bold italic on a dull brown ground.",
+     "moved_from": null
+    },
+    {
+     "id": "5527e279f7",
+     "url": "https://www.behance.net/gallery/219219873/KIKI-Identity-Design-System?locale=en_US",
+     "platform": "Behance",
+     "title": "KIKI, Identity & Design System :: Behance",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "3f12134148",
+     "url": "https://www.pinterest.com/pin/111041947058893607/",
+     "platform": "Pinterest",
+     "title": "Different Fonts in Black and White",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "9255969e12",
+     "url": "https://www.behance.net/gallery/23685855/Kinetic-Typography-Kids-App-Teaser?locale=en_US",
+     "platform": "Behance",
+     "title": "Kinetic Typography- Kids App Teaser - Antara Bhargava",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "aa59ec17e9",
+     "url": "https://vimeo.com/5150835",
+     "platform": "Vimeo",
+     "title": "Angels And Rascalls (Typographic Dada Poem)",
+     "duration": 44,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Still: rough brush letters on paper scraps.",
+     "moved_from": null
+    },
+    {
+     "id": "8e6d485980",
+     "url": "https://www.youtube.com/watch?v=A92_B_mnO-I",
+     "platform": "YouTube",
+     "title": "Great Ideas | Spec Ad | Post-it (2020)",
+     "duration": 68.7,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Live-action film of people writing at desks.",
+     "moved_from": null
+    },
+    {
+     "id": "bf9570d188",
+     "url": "https://www.youtube.com/watch?v=HCkgL4WKKH8",
+     "platform": "YouTube",
+     "title": "Motion Graphics Showreel 2023",
+     "duration": 36.2,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Showreel of flat cartoon characters and landscapes.",
+     "moved_from": null
+    },
+    {
+     "id": "b0357ec45e",
+     "url": "https://www.youtube.com/watch?v=efWyiiy7nyg",
+     "platform": "YouTube",
+     "title": "WHO AM I? - Creative Self Introduction 🐚",
+     "duration": 88.5,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Personal live-action video with subtitles.",
+     "moved_from": null
+    },
+    {
+     "id": "9837cfd9ac",
+     "url": "https://www.youtube.com/watch?v=dR12qtWzNjI",
+     "platform": "YouTube",
+     "title": "Ghost BFF 1x4 & 2x5 | Possession Remastered",
+     "duration": 39.3,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Scenes from a drama series.",
+     "moved_from": null
+    }
+   ],
+   "status": "thin",
+   "rank": 17,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "to_check": [
+    {
+     "url": "https://www.youtube.com/watch?v=Qn1jS2tMl8A",
+     "platform": "YouTube",
+     "title": "Kinetic Typography Brand Manifesto"
+    },
+    {
+     "url": "https://in.pinterest.com/pin/334040497384142134/",
+     "platform": "Pinterest",
+     "title": "Kinetic Typography [Video]"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=udGwSYxwMfw",
+     "platform": "YouTube",
+     "title": "Kinetic Type Series® - Typefaces are like sneakers"
+    }
+   ]
+  },
+  {
+   "slug": "masked-line-rise",
+   "name": "Lines rise from an edge",
+   "device": "Whole lines slide up out of an invisible edge at their own baseline and leave upward through the same edge.",
+   "look": "Large left-aligned sans, tight leading, plain ground, no fades at all.",
+   "pattern": "Two-line opening rises line by line; lines leave up as the next pair comes; one three-line statement; one single huge word; address rises alone.",
+   "rhythm": "Lines 3 to 5 frames apart, 14 frames each, cards of 2 to 2.5 s.",
+   "fits": "Calm launch, company statement, any voiced text.",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "871d5bf90b",
+     "url": "https://x.com/eduardbodak/status/1976211780809490525",
+     "platform": "X",
+     "title": "Eduard Bodak on X: \"The Intro Animation on the Future Three studio site. It’s basically a mix between @greensock & CSS. I’m using here GSAP to animate the loader to autoAlpha: 0 after the Lottie Animation is finished and call other functions based on that. After the Lottie Animation is finished… / X",
+     "duration": 5.9,
+     "verdict": "partly",
+     "taste": 7,
+     "seen": "Recording of a studio site: mark and name come out of invisible edges on white, leave the same way, then the large name rises beside a drink can.",
+     "moved_from": null
+    },
+    {
+     "id": "ba90e8e438",
+     "url": "https://dribbble.com/shots/5488119-Text-Reveal-on-Scroll",
+     "platform": "Dribbble",
+     "title": "Text Reveal on Scroll by Nathan Riley for Unseen Studio® on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "391f277e0a",
+     "url": "https://in.pinterest.com/pin/mask-text-reveal-animation-in-2024--477944579220572550/",
+     "platform": "Pinterest",
+     "title": "Mask Text Reveal Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "eb9ca93370",
+     "url": "https://dribbble.com/shots/9817260-Text-reveal-animation",
+     "platform": "Dribbble",
+     "title": "Text reveal animation by Rhea Mamatsashvili on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "56bb03ffdd",
+     "url": "https://dribbble.com/shots/3998778-CSS-Masked-Text-Reveal",
+     "platform": "Dribbble",
+     "title": "CSS Masked Text Reveal by James Bosworth on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "5655228eb7",
+     "url": "https://www.youtube.com/watch?v=VUh1A0_v6fU",
+     "platform": "YouTube",
+     "title": "Elegant Line Slideshow",
+     "duration": 60.1,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Template slide show of photos cut by diagonal lines.",
+     "moved_from": null
+    },
+    {
+     "id": "05ef578dc4",
+     "url": "https://www.youtube.com/watch?v=jzNgoE0-BdA",
+     "platform": "YouTube",
+     "title": "Elegant Radial Logo",
+     "duration": 22.9,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Template preview of shiny logos.",
+     "moved_from": null
+    },
+    {
+     "id": "c8845ea69e",
+     "url": "https://www.youtube.com/watch?v=QiRdVDYuJGQ",
+     "platform": "YouTube",
+     "title": "Define Edges",
+     "duration": 75.2,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Template preview with 3D blocks and photos.",
+     "moved_from": null
+    },
+    {
+     "id": "220beb21d3",
+     "url": "https://www.youtube.com/watch?v=lEnvmni7w9g",
+     "platform": "YouTube",
+     "title": "AI Animation",
+     "duration": 70.9,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Stick-figure cartoon.",
+     "moved_from": null
+    },
+    {
+     "id": "ac0501526a",
+     "url": "https://www.youtube.com/watch?v=vPuBzoQX99g",
+     "platform": "YouTube",
+     "title": "Icon SHINE Effect in Davinci Resolve",
+     "duration": 68.0,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Software tutorial.",
+     "moved_from": null
+    }
+   ],
+   "status": "thin",
+   "rank": 18,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/text-reveal-animation--305611524731842245/",
+     "platform": "Pinterest",
+     "title": "Text Reveal Animation"
+    },
+    {
+     "url": "https://kr.pinterest.com/pin/290060032276310996/",
+     "platform": "Pinterest",
+     "title": "Episode 2"
+    },
+    {
+     "url": "https://x.com/lukas_margerie/status/1859954823980019977",
+     "platform": "X",
+     "title": "Lukas Margerie on X: \"A challenging text scroll animation I built in @framer yesterday.\""
+    }
+   ]
+  },
+  {
+   "slug": "changing-last-word",
+   "name": "The last word changes",
+   "device": "A sentence stands still and only one slot in it rolls to a new word again and again.",
+   "look": "Two-line left-aligned statement, fixed part in ink, changing word in the accent.",
+   "pattern": "Sentence with first word; four or five changes; one odd or funny word; slot stays empty for a beat; right word lands; fixed part leaves and the name takes the slot.",
+   "rhythm": "Change every 0.8 to 1 s with a 10 frame roll, empty beat of 1 s.",
+   "fits": "Audience lists, many uses of one product, promises.",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "07f13246fb",
+     "url": "https://in.pinterest.com/pin/176836722868407523/",
+     "platform": "Pinterest",
+     "title": "Rolling Text Animation",
+     "duration": 5.1,
+     "verdict": "partly",
+     "taste": 6,
+     "seen": "One black condensed word on pale blue whose letters roll upward one after another in a fixed slot and land as the same word again.",
+     "moved_from": null
+    },
+    {
+     "id": "3afa9dba7d",
+     "url": "https://www.behance.net/gallery/137558387/TelenorYettel",
+     "platform": "Behance",
+     "title": "Telenor/Yettel :: Behance",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "7db95c2199",
+     "url": "https://dribbble.com/shots/1662412-Animated-Tagline-Switcher",
+     "platform": "Dribbble",
+     "title": "Animated Tagline Switcher by WebDesignCrowd on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "2c6a98f54c",
+     "url": "https://dribbble.com/shots/25760173-Discogs-changing-text-animation",
+     "platform": "Dribbble",
+     "title": "Discogs® changing text animation by Goran Kamenov on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "010afc03b0",
+     "url": "https://www.youtube.com/watch?v=WVPEpeWw78Y",
+     "platform": "YouTube",
+     "title": "NEW Movimënt Logo - Rebranding 2019",
+     "duration": 34.2,
+     "verdict": "wrong",
+     "taste": 6,
+     "seen": "A logo is explained on white: the name is typed, two letters are pulled out, trimmed and joined into a yellow mark.",
+     "moved_from": null
+    },
+    {
+     "id": "8c6dd12a1a",
+     "url": "https://www.youtube.com/watch?v=NKYZPl7CPus",
+     "platform": "YouTube",
+     "title": "Brand manifesto",
+     "duration": 92.3,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Live footage of trains, buses and streets with a few white words and a line drawn on top.",
+     "moved_from": null
+    },
+    {
+     "id": "aee897c164",
+     "url": "https://vimeo.com/809044044",
+     "platform": "Vimeo",
+     "title": "Motion Design Showreel 2023 - Superbeing",
+     "duration": 86,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Still: loud coloured showreel title with a cartoon figure.",
+     "moved_from": null
+    }
+   ],
+   "status": "thin",
+   "rank": 19,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "to_check": [
+    {
+     "url": "https://x.com/jh3yy/status/1699091477316489459",
+     "platform": "X",
+     "title": "jhey on X: \"Future CSS && UI Tip! You could use View Transitions to create those word carousel-type effects\""
+    },
+    {
+     "url": "https://www.pinterest.com/pin/1071645673850515024/",
+     "platform": "Pinterest",
+     "title": "Rolling typo animation"
+    }
+   ]
+  },
+  {
+   "slug": "letter-morph",
+   "name": "Letter into letter",
+   "device": "The outline of one letter tilts and flows smoothly into the next, and a new ground colour floods in behind it, so one form spells the word in time.",
+   "look": "One large white glyph in the centre, solid and simple, on a flat deep colour that changes with each letter.",
+   "pattern": "First letter rests; it flows to the second and third; the word is spelled; it is shown whole once in small; the glyph becomes the initial; name.",
+   "rhythm": "Change 12 to 16 frames, rest 12 to 18, no wobble after landing.",
+   "fits": "Short names, initials, change and continuity, alphabet films.",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "45981b835f",
+     "url": "https://www.pinterest.com/pin/657384876883799824/",
+     "platform": "Pinterest",
+     "title": "A B C Morphing Animation",
+     "duration": 3.7,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "One white letter tilts and flows into the next, A to B to C, while a new ground colour floods in behind it.",
+     "moved_from": null
+    },
+    {
+     "id": "bb78d0bbd7",
+     "url": "https://dribbble.com/shots/4242200-Letters-Morphing",
+     "platform": "Dribbble",
+     "title": "Letters Morphing by Giovanni Tagliente on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "8c1a694ff7",
+     "url": "https://dribbble.com/shots/14112034-morphing-letters",
+     "platform": "Dribbble",
+     "title": "morphing letters by Mirko Zorić on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "e803e6b75e",
+     "url": "https://www.pinterest.com/pin/abcd-letter-morph-by-monique-aimee-for-closercloser-on-dribbble--70509550404542911/",
+     "platform": "Pinterest",
+     "title": "ABCD Letter Morph by Monique Aimee",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "33fb105dd5",
+     "url": "https://www.pinterest.com/pin/467248530066275171/",
+     "platform": "Pinterest",
+     "title": "Polygonal Alphabet on Behance",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "c8df72ab5e",
+     "url": "https://www.youtube.com/watch?v=vHMHmdEjv3s",
+     "platform": "YouTube",
+     "title": "Logo animation ideas for 2025",
+     "duration": 126.8,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Compilation of brand logo animations.",
+     "moved_from": null
+    },
+    {
+     "id": "771d030c18",
+     "url": "https://vimeo.com/34613976",
+     "platform": "Vimeo",
+     "title": "Buchstabengewitter by Ingo Italic",
+     "duration": 506,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Still: a disc of blue light lines on concrete.",
+     "moved_from": null
+    },
+    {
+     "id": "26a10ba248",
+     "url": "https://www.youtube.com/watch?v=v_JrfPqN42w",
+     "platform": "YouTube",
+     "title": "Liquid Alphabet Animated Letter A Green Screen Typography",
+     "duration": 59.5,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Green-screen clips of single letters forming from liquid.",
+     "moved_from": null
+    }
+   ],
+   "status": "keep",
+   "rank": 20,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "45981b835f",
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/morphong-type-gif--277604764523607099/",
+     "platform": "Pinterest",
+     "title": "Morphong type gif"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/450500768978649335/",
+     "platform": "Pinterest",
+     "title": "Type Morph"
+    }
+   ]
+  },
+  {
+   "slug": "word-wheel",
+   "name": "Word wheel",
+   "device": "A vertical list of words turns step by step, and only the word in the middle is in full ink.",
+   "look": "Large list, neighbours pale and smaller, fixed small word or mark at the left of the middle line.",
+   "pattern": "Wheel starts slowly; steps through six to eight words; runs fast; slows with weight; stops on the key word; the list empties and the name stands in the middle.",
+   "rhythm": "Steps of 8 frames with 12 of rest, one fast run of 1 s, long final brake.",
+   "fits": "Services, choices, cities, roles, picking the one that fits.",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "a9944c30d8",
+     "url": "https://www.youtube.com/watch?v=Hbj6WMhVByQ",
+     "platform": "YouTube",
+     "title": "@vaylenshq Brand Launch | Buff Motion",
+     "duration": 72.0,
+     "verdict": "partly",
+     "taste": 7,
+     "seen": "Launch film that mixes small text, photos and blue cards; one passage shows a short vertical list with the middle word lit and a dot beside it.",
+     "moved_from": "sentence-erasure"
+    },
+    {
+     "id": "9b64c13cf3",
+     "url": "https://dribbble.com/shots/20830919-2D-Animated-Typography-Cylinder",
+     "platform": "Dribbble",
+     "title": "2D Animated Typography (Cylinder) by Asma Farooq on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "8b6f614493",
+     "url": "https://dribbble.com/shots/18890100-Webflow-Rotating-Text",
+     "platform": "Dribbble",
+     "title": "Webflow Rotating Text by Devan Hare on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "c08345e4ba",
+     "url": "https://www.pinterest.com/pin/vertically-scrolling-text-effect--663084745166136668/",
+     "platform": "Pinterest",
+     "title": "Vertically Scrolling Text Effect",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "814a08fb81",
+     "url": "https://www.pinterest.com/pin/vertical-text-infinite-scroll-animation--1107252258359529445/",
+     "platform": "Pinterest",
+     "title": "Vertical Text Infinite Scroll Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "656d019b53",
+     "url": "https://www.pinterest.com/pin/inline-ticker-text--486459197264853595/",
+     "platform": "Pinterest",
+     "title": "Inline Ticker Text",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "b4352fe024",
+     "url": "https://vimeo.com/291423505",
+     "platform": "Vimeo",
+     "title": "SPACE TYPE GENERATOR v.cylinder : Variations Demo",
+     "duration": 163,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Still: software window with a text cylinder.",
+     "moved_from": null
+    },
+    {
+     "id": "62c2c06ac5",
+     "url": "https://www.youtube.com/watch?v=sFB51vNyqeA",
+     "platform": "YouTube",
+     "title": "Create An Easy SCROLLING Text Effect On CapCut In Seconds",
+     "duration": 45.9,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Software tutorial; the opening and last frames show a year list with the middle line lit.",
+     "moved_from": null
+    },
+    {
+     "id": "c66f8ce4f7",
+     "url": "https://www.youtube.com/watch?v=S8D0TzU-02E",
+     "platform": "YouTube",
+     "title": "SCROLLING TIMELINE Animation in Premiere Pro",
+     "duration": 124.4,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Software tutorial; only the first moment shows rolling years.",
+     "moved_from": null
+    },
+    {
+     "id": "c197ecc03d",
+     "url": "https://www.youtube.com/watch?v=XM461HUXH_8",
+     "platform": "YouTube",
+     "title": "Text SFX Pack for Video Editors  Free Sound Effects for Text Animation.",
+     "duration": 14.4,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Advert for a sound pack.",
+     "moved_from": null
+    }
+   ],
+   "status": "thin",
+   "rank": 21,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "to_check": [
+    {
+     "url": "https://x.com/mxkaske/status/1931015898241867939",
+     "platform": "X",
+     "title": "Maximilian Kaske on X: \"A different way to select an item from a list. Meet the WheelPicker component.\""
+    },
+    {
+     "url": "https://www.pinterest.com/pin/650348002413847737/",
+     "platform": "Pinterest",
+     "title": "Collapse and Expand Text on Scroll #WebDesign #CodeMyUI"
+    }
+   ]
+  },
+  {
+   "slug": "through-the-letter",
+   "name": "Through the letter",
+   "device": "The view moves into the opening or stroke of a letter, and its colour becomes the ground of the next word.",
+   "look": "Two flat grounds that swap at every passage, very bold round letters.",
+   "pattern": "Word rests; slow push towards an opening; passage fills the frame; next word is already there; four or five passages; last one opens on the name.",
+   "rhythm": "Cards of 2.5 s, push starts almost unseen and ends quickly, clean rest after each.",
+   "fits": "Going deeper, one thing leading to another, continuous stories.",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "6828a49907",
+     "url": "https://www.pinterest.com/pin/zoom-animation-by-danny-groenen--52776626877060740/",
+     "platform": "Pinterest",
+     "title": "Zoom Animation by Danny Groenen",
+     "duration": 6.5,
+     "verdict": "partly",
+     "taste": 7,
+     "seen": "A small white magnifier on green grows until the view passes through its ring into a checked field, then pulls back out; an icon, not a letter.",
+     "moved_from": null
+    },
+    {
+     "id": "8deeaec35a",
+     "url": "https://x.com/jh3yy/status/1702790661911494765",
+     "platform": "X",
+     "title": "jhey ʕ•ᴥ•ʔ on X: \"Future CSS Tip! 🍏 You can create that Apple style blow out text effect with CSS scroll-driven animations ⚡️ No JavaScript! The trick is to animate SVG text along the z-axis using 3D transforms 👀 .word { animation: blow-out both ease-in; animation-timeline: --section; 👈 … / X",
+     "duration": 32.6,
+     "verdict": "partly",
+     "taste": 6,
+     "seen": "Browser recording: a black name on white grows past the frame and gives way to a dark page with a paragraph.",
+     "moved_from": null
+    },
+    {
+     "id": "9853ba5295",
+     "url": "https://www.pinterest.com/pin/act-logo-campaign-acronym-identity-animation-gif--197032552439620146/",
+     "platform": "Pinterest",
+     "title": "ACT Logo Campaign Acronym Identity Animation GIF",
+     "duration": 0.7,
+     "verdict": "partly",
+     "taste": 5,
+     "seen": "A three-letter campaign badge on flat colour grounds; near the end its purple fills the frame and the view pulls back out of a giant C to the whole badge; no word unfolds.",
+     "moved_from": "acronym-unfold"
+    },
+    {
+     "id": "68a3159a49",
+     "url": "https://x.com/leo114119/status/2130079506761461937",
+     "platform": "X",
+     "title": "LeoChenX on X: \"Create a single, self-contained HTML file that renders a 64-second, 60fps, seamlessly looping pure-code typographic animation titled \"The Word Was Code\" — zero external images, zero vector fill shapes, zero external fonts or assets. EVERY single visual element in the scene must be d… / X",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "13ff767f0e",
+     "url": "https://dribbble.com/shots/3124333-Zoom-Letter-Orly-Sud",
+     "platform": "Dribbble",
+     "title": "Zoom Letter Orly - Sud by Tomáš Kopecký on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "c5d950a68d",
+     "url": "https://www.youtube.com/watch?v=m3mJsFGhb0A",
+     "platform": "YouTube",
+     "title": "Infinite Zoom for Arabic Alphabet, using Endless Paper, with the famous song! - YouTube",
+     "duration": 244.1,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A hand zooms through letters on a tablet, with a presenter at the start.",
+     "moved_from": null
+    }
+   ],
+   "status": "thin",
+   "rank": 22,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/373376625363069029/",
+     "platform": "Pinterest",
+     "title": "Animated O Logo Design by Drake"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/461267186857004376/",
+     "platform": "Pinterest",
+     "title": "Kinetic Typography Motion Graphics [Video]"
+    }
+   ]
+  },
+  {
+   "slug": "same-letters-new-word",
+   "name": "Same letters, new word",
+   "device": "The letters of one word slide to new places and spell the next word, and no letter is ever added from outside.",
+   "look": "One line of heavy capitals or lowercase, ink on one ground, unused letters go pale.",
+   "pattern": "Source word rests; letters leave and close up to a new word; four to six words in a small story; a wrong word becomes the right one; all letters return as the name.",
+   "rhythm": "Slides of 10 frames, each word rests 0.7 to 0.9 s, name rests 3 s.",
+   "fits": "Names with hidden words, transformation, a clever brand signature.",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "7e892509cc",
+     "url": "https://dribbble.com/shots/4236497-Anagraph-animated-logo",
+     "platform": "Dribbble",
+     "title": "Anagraph animated logo by Pierrick Boffy on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "e0eb6a6232",
+     "url": "https://www.pinterest.com/pin/510806782738608272/",
+     "platform": "Pinterest",
+     "title": "Illustration and Motion Design for ANAGRAM MUSIC VIDEO",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "66c88f2903",
+     "url": "https://dribbble.com/shots/1410215-Anagram-animated-type",
+     "platform": "Dribbble",
+     "title": "Anagram (animated type) by nicolas lichtle on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "aa8719ecba",
+     "url": "https://dribbble.com/shots/1887405-Anagram-text-animation",
+     "platform": "Dribbble",
+     "title": "Anagram text animation by Andreas Larsen on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "2001aae96c",
+     "url": "https://www.behance.net/gallery/62091707/Anagram-Animation-Limes",
+     "platform": "Behance",
+     "title": "Anagram Animation: Limes - Abbey Gustafson",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "3524324b1d",
+     "url": "https://www.youtube.com/watch?v=7eLqD4cmdgk",
+     "platform": "YouTube",
+     "title": "How The Meta Logo Was Made - from Facebook logo - Intro Animation",
+     "duration": 54.4,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "A mechanical arm takes one logo apart and builds another from it.",
+     "moved_from": null
+    }
+   ],
+   "status": "thin",
+   "rank": 23,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "to_check": [
+    {
+     "url": "https://www.youtube.com/watch?v=3y6DnlyCK8A",
+     "platform": "YouTube",
+     "title": "Anagram animation - YouTube"
+    },
+    {
+     "url": "https://br.pinterest.com/pin/354658539400447005/",
+     "platform": "Pinterest",
+     "title": "Letter Animation"
+    }
+   ]
+  },
+  {
+   "slug": "modular-build",
+   "name": "Letters from parts",
+   "device": "Plain bars, dots and rounded parts grow, swing and lock together until they are a letter.",
+   "look": "Two or three simple parts per letter on one flat strong ground, no shadows, visible pivot points allowed.",
+   "pattern": "A dot marks the place; a bar grows from it; a second bar swings round the pivot and drops into position; the letter rests; more letters follow faster; whole word; parts lock into the name.",
+   "rhythm": "Quarter turns of 10 frames on a pulse, pattern 1 s, word rests 1.5 s.",
+   "fits": "Systems, building, design and architecture, a new identity.",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "eee42f9e03",
+     "url": "https://www.pinterest.com/pin/letter-l-36-days-of-type-project--573434965063860534/",
+     "platform": "Pinterest",
+     "title": "Letter L GIF - 36 Days of Type Project by Dair Biroli",
+     "duration": 4.8,
+     "verdict": "match",
+     "taste": 5,
+     "seen": "Two rounded bars build the letter L on red: one grows upright, the other swings from the top down to the foot; it carries a wood texture and editor-like handles.",
+     "moved_from": null
+    },
+    {
+     "id": "5a804fc861",
+     "url": "https://www.pinterest.com/pin/animated-font-dot-to-letter-by-nanmulti--602215781440080699/",
+     "platform": "Pinterest",
+     "title": "Animated Font Dot To Letter by nanmulti",
+     "duration": 8.6,
+     "verdict": "partly",
+     "taste": 6,
+     "seen": "Thin letters grow out of rows of small dots on black, first a word, then a whole alphabet; later over photos.",
+     "moved_from": "punctuation-actor"
+    },
+    {
+     "id": "5dccac5ac1",
+     "url": "https://vimeo.com/294559863",
+     "platform": "Vimeo",
+     "title": "Utopian - Animated Typeface",
+     "duration": 29,
+     "verdict": "still",
+     "taste": 5,
+     "seen": "Still: a word in letters made of plain coloured parts inside a striped block pattern.",
+     "moved_from": null
+    },
+    {
+     "id": "8ae74c71c9",
+     "url": "https://vimeo.com/221546685",
+     "platform": "Vimeo",
+     "title": "Morse Code",
+     "duration": 22,
+     "verdict": "still",
+     "taste": 5,
+     "seen": "Still: a title whose letters are made of rounded dashes and dots on dark blue.",
+     "moved_from": "same-letters-new-word"
+    },
+    {
+     "id": "3cab4a5ebd",
+     "url": "https://www.pinterest.com/pin/31947478604415511/",
+     "platform": "Pinterest",
+     "title": "Letter B ♥ GIF",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "a4ffcd54d0",
+     "url": "https://dribbble.com/shots/6056175-Shapes-and-Letters-animated",
+     "platform": "Dribbble",
+     "title": "Shapes and Letters (animated) by Mosak Design on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "3cb560f07f",
+     "url": "https://www.behance.net/gallery/103382527/Strikt-animated-variable-typeface-free-font",
+     "platform": "Behance",
+     "title": "Strikt — animated variable typeface",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "f7508ab9ff",
+     "url": "https://dribbble.com/shots/25597370-Marand-modular-typeface",
+     "platform": "Dribbble",
+     "title": "Marand, modular typeface by Andrés Torres on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "9af1ad3e75",
+     "url": "https://www.youtube.com/watch?v=PkeAWH8PXmI",
+     "platform": "YouTube",
+     "title": "Liquid Alphabet Letter S - Organic Goo Typography Animation",
+     "duration": 24.1,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Green-screen clips of liquid numerals.",
+     "moved_from": null
+    },
+    {
+     "id": "423f2f1aba",
+     "url": "https://www.youtube.com/watch?v=JCaKyeL392M",
+     "platform": "YouTube",
+     "title": "Motion Graphics showreel / After Effects",
+     "duration": 65.2,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Showreel with coloured rings, a walking cartoon and drawn fire.",
+     "moved_from": null
+    }
+   ],
+   "status": "keep",
+   "rank": 24,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "eee42f9e03",
+   "to_check": [
+    {
+     "url": "https://es.pinterest.com/pin/sergi-llambrich--1080512135576516843/",
+     "platform": "Pinterest",
+     "title": "MOD Font - A Modular Monospaced Typeface"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/36-days-of-type-k-by-oi--17732992276406735/",
+     "platform": "Pinterest",
+     "title": "36 days of type K by Oi!"
+    },
+    {
+     "url": "https://fr.pinterest.com/pin/367395282100425581/",
+     "platform": "Pinterest",
+     "title": "36 days of type"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/428686458305538679/",
+     "platform": "Pinterest",
+     "title": "Abstract compositions [Video]"
+    }
+   ]
+  },
+  {
+   "slug": "tracking-breath",
+   "name": "Wide title, stroke by stroke",
+   "device": "The letters of one word stand very far apart across the frame and come in stroke by stroke, so the word can only be read at the end.",
+   "look": "Plain light strokes spread over the full width near the top, small quiet text in the middle, dark and nearly empty ground.",
+   "pattern": "Empty ground; one upright stroke; small line of text in the middle; more strokes left and right, still unreadable; text goes on changing; the missing strokes arrive and the word is there; long rest; the letters close to their true spacing as the name.",
+   "rhythm": "A stroke every 1 to 2 s, slow fades, no quick move except one snap at the end, 2 s of rest.",
+   "fits": "Cinematic opening, anticipation, coming together or letting go.",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "db4f36597f",
+     "url": "https://www.youtube.com/watch?v=7BYzzast0jw",
+     "platform": "YouTube",
+     "title": "Alien (1979) OPENING TITLES (FULL HD) - YouTube",
+     "duration": 116.3,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "Slow film titles over a dark planet: at the top, single strokes appear very far apart one by one and begin to form a word, while small names change in the middle.",
+     "moved_from": null
+    },
+    {
+     "id": "315d76185a",
+     "url": "https://www.pinterest.com/pin/474285404487644804/",
+     "platform": "Pinterest",
+     "title": "Alien: Isolation Title Sequence",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "d8f5b3fca1",
+     "url": "https://www.behance.net/gallery/26593187/Book-of-Mormon-Title-Sequence?locale=en_US",
+     "platform": "Behance",
+     "title": "Book of Mormon Title Sequence - Mark Peterson",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "6798554fac",
+     "url": "https://www.pinterest.com/pin/alien-title-sequence--119767671314523693/",
+     "platform": "Pinterest",
+     "title": "Alien Title Sequence",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "2fc5079f0a",
+     "url": "https://dribbble.com/shots/10077321-Talk-Kerning-To-Me",
+     "platform": "Dribbble",
+     "title": "Talk Kerning To Me by Alex Parker on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "08e405d188",
+     "url": "https://www.youtube.com/watch?v=q8bPmFyog4k",
+     "platform": "YouTube",
+     "title": "Visual Furniture Product Promo",
+     "duration": 35.5,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Template preview with furniture photos and many small ornaments.",
+     "moved_from": null
+    },
+    {
+     "id": "226c1cda42",
+     "url": "https://www.youtube.com/watch?v=sN0gV0vlF1I",
+     "platform": "YouTube",
+     "title": "Photo to Video AI: Bring Any Photo to Life | Adobe Firefly",
+     "duration": 58.4,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Product tutorial with interface close-ups.",
+     "moved_from": null
+    },
+    {
+     "id": "4849fc3b6d",
+     "url": "https://in.pinterest.com/pin/animated-text-spacing--366128644713128973/",
+     "platform": "Pinterest",
+     "title": "Animated Text Spacing",
+     "duration": 636.8,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Presenter talking to the camera.",
+     "moved_from": null
+    },
+    {
+     "id": "83235fb6d4",
+     "url": "https://www.youtube.com/watch?v=HtasfXOIzqY",
+     "platform": "YouTube",
+     "title": "SMOOTH Sliding TEXT ANIMATION In Davinci Resolve",
+     "duration": 48.1,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Software tutorial.",
+     "moved_from": null
+    },
+    {
+     "id": "aa1219ee84",
+     "url": "https://www.youtube.com/watch?v=ly3wjwmc3Rk",
+     "platform": "YouTube",
+     "title": "Stomp and Breath - Royalty Free Music (By Romull)",
+     "duration": 84.5,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Recording of music software.",
+     "moved_from": null
+    },
+    {
+     "id": "b41d91bb56",
+     "url": "https://www.youtube.com/watch?v=LIOZpc5LgzY",
+     "platform": "YouTube",
+     "title": "Word by Word Text Animation In DaVinci Resolve (QUICK and EASY!)",
+     "duration": 102.0,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Software tutorial.",
+     "moved_from": null
+    }
+   ],
+   "status": "keep",
+   "rank": 25,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "db4f36597f",
+   "to_check": [
+    {
+     "url": "https://www.youtube.com/watch?v=vdDRcPIh6n0",
+     "platform": "YouTube",
+     "title": "Five Quarters of the Orange - Opening Title Sequence - YouTube"
+    }
+   ]
+  },
+  {
+   "slug": "face-shuffle",
+   "name": "One word, many faces",
+   "device": "One word stays in place and runs through many typefaces by hard cuts until it stops in the right one.",
+   "look": "Single centred word, ink on white, optical size and baseline matched across a dozen faces.",
+   "pattern": "Word in a neutral face; changes start slowly; they speed up; sudden stop on the chosen face; short line below explains the choice; name in the same face.",
+   "rhythm": "Changes from 12 frames down to 3, then a full stop of 2 s; done twice at most.",
+   "fits": "Rebrand, finding a voice, many kinds of people and one brand.",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "fa4230b51d",
+     "url": "https://www.youtube.com/watch?v=BC8igAUcupc",
+     "platform": "YouTube",
+     "title": "Opening Titles - Enter the Void - YouTube",
+     "duration": 49.4,
+     "verdict": "partly",
+     "taste": 3,
+     "seen": "Film titles on black that change hard between name cards, some in loud display faces; later frames show footage.",
+     "moved_from": null
+    },
+    {
+     "id": "04b7ba7c81",
+     "url": "https://www.pinterest.com/pin/opening-credits-typography-from-enter-the-void--797559415271000531/",
+     "platform": "Pinterest",
+     "title": "Enter The Void Opening Credits Typography",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "68c2640a2e",
+     "url": "https://www.behance.net/gallery/129809299/IH-Studio-Rebrand-and-Custom-Type?locale=en_US",
+     "platform": "Behance",
+     "title": "IH Studio Rebrand and Custom Type :: Behance",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "fcb5492f1f",
+     "url": "https://in.pinterest.com/pin/animated-gif-find-share-on-giphy--37014028165817994/",
+     "platform": "Pinterest",
+     "title": "Animated GIF - Find & Share on GIPHY",
+     "duration": 5.0,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Small cartoon figures and animals on turquoise; no type.",
+     "moved_from": null
+    },
+    {
+     "id": "1b4bccdb4b",
+     "url": "https://www.youtube.com/watch?v=-EE0W5Lg738",
+     "platform": "YouTube",
+     "title": "Motion Graphic Opening",
+     "duration": 15.0,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Layered paper-cut style wheels and clouds that open on a company logo.",
+     "moved_from": null
+    },
+    {
+     "id": "268cb210ca",
+     "url": "https://www.youtube.com/watch?v=aj_XwMd6laU",
+     "platform": "YouTube",
+     "title": "The Secret To Word by Word Fade In (Davinci Resolve)",
+     "duration": 139.3,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "A presenter and a software tutorial.",
+     "moved_from": null
+    }
+   ],
+   "status": "thin",
+   "rank": 26,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/24066179244841430/",
+     "platform": "Pinterest",
+     "title": "Typography Animation GIF by Matthew Butler"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/437341813814232142/",
+     "platform": "Pinterest",
+     "title": "Animated font"
+    },
+    {
+     "url": "https://es.pinterest.com/pin/42080577754735450/",
+     "platform": "Pinterest",
+     "title": "Funky and Creative GIF"
+    }
+   ]
+  },
+  {
+   "slug": "written-by-hand",
+   "name": "Written by hand",
+   "device": "One continuous stroke writes a script word, and the pace of the hand gives it feeling.",
+   "look": "Monoline or brush script in one colour beside small plain sans text, large empty ground.",
+   "pattern": "Small plain line; stroke writes the answering word; pause in mid-word; underline swings out of the last letter; plain text again; signature-like name.",
+   "rhythm": "Writing 1 to 1.8 s per word with slow and quick parts, rest 1.5 s.",
+   "fits": "Personal tone, thanks, founders' notes, hospitality, a warm closing.",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "9da6dc08a3",
+     "url": "https://www.youtube.com/watch?v=LGcSpcCRrBw",
+     "platform": "YouTube",
+     "title": "Hand Lettering - Animated Typeface",
+     "duration": 70.5,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "Promotion for an animated script font: brush words write themselves over photos and paper, then a software screen.",
+     "moved_from": null
+    },
+    {
+     "id": "789bd9d39b",
+     "url": "https://www.pinterest.com/pin/hello-animation-inspired-by-apples-screen-saver--432134526753699815/",
+     "platform": "Pinterest",
+     "title": "Hello Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "f2e81ab6ce",
+     "url": "https://dribbble.com/shots/14005714-Handwriting-Text-Animation-Trim-Path-After-Effects",
+     "platform": "Dribbble",
+     "title": "Handwriting Text Animation Trim Path After Effects by Saptarshi Prakash on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "a033d4cf0e",
+     "url": "https://www.youtube.com/watch?v=XVf_ko5KQaI",
+     "platform": "YouTube",
+     "title": "Apple iMac Screensaver - Hello (4K version) - YouTube",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "51984913dc",
+     "url": "https://www.behance.net/gallery/37736341/Calligraphy-writing-Animated-Gifs",
+     "platform": "Behance",
+     "title": "Calligraphy writing - Animated Gif's - Oleksandr Kontariev",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "55023cb09a",
+     "url": "https://www.youtube.com/watch?v=SEeOcI3finM",
+     "platform": "YouTube",
+     "title": "Product Explainer Video | 2d Brand Animation | Smooth Infographic | Graphite Work",
+     "duration": 90.0,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Product explainer with shoes, labels and a phone.",
+     "moved_from": null
+    },
+    {
+     "id": "08d9641d2a",
+     "url": "https://www.youtube.com/watch?v=0ZxgpUiLpyw",
+     "platform": "YouTube",
+     "title": "25 creative logo animation | 25 best motion logos trend(2025)",
+     "duration": 124.6,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Compilation of logo animations.",
+     "moved_from": null
+    },
+    {
+     "id": "f7cb00848e",
+     "url": "https://nz.pinterest.com/pin/822258844511459013/",
+     "platform": "Pinterest",
+     "title": "Ever and Ever Calligraphy Loop [Video]",
+     "duration": 3.1,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Real footage of a hand painting one letter on a wooden tag.",
+     "moved_from": null
+    },
+    {
+     "id": "ab3f137916",
+     "url": "https://www.youtube.com/watch?v=xsTTAySEbH8",
+     "platform": "YouTube",
+     "title": "CoralCG text animation reel",
+     "duration": 37.8,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Software demo of textured and 3D text over blurred lights.",
+     "moved_from": null
+    }
+   ],
+   "status": "thin",
+   "rank": 27,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "to_check": [
+    {
+     "url": "https://www.youtube.com/watch?v=kjt3uIkU5Xs",
+     "platform": "YouTube",
+     "title": "Hello from Apple Macintosh 1986, in 2023 [4K] - YouTube"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/animated-continuous-single-line-drawing-of-handwritten-word-hello-line-art-animation--112730796945930366/",
+     "platform": "Pinterest",
+     "title": "animated continuous single line drawing of handwritten word HELLO, line art animation"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=HDRrnbfB8is",
+     "platform": "YouTube",
+     "title": "\"Hello\""
+    }
+   ]
+  },
+  {
+   "slug": "ticker-bands",
+   "name": "Ticker bands",
+   "device": "Rows of running words move sideways in opposite directions, and one row stops to deliver the message.",
+   "look": "Full-height bands in two flat colours, one bold face, one size per band.",
+   "pattern": "One band runs; more bands join against its direction; speeds differ; all brake together and one phrase aligns in the middle; bands run off; name on an empty ground.",
+   "rhythm": "Constant travel, two braking moments of 1 s, then 1.5 s of rest.",
+   "fits": "Events, abundance, news, a list too long to read and its point.",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "0f648f1355",
+     "url": "https://dribbble.com/shots/18479725-NEW-FEATURE-The-scrolling-marquee",
+     "platform": "Dribbble",
+     "title": "NEW FEATURE: The scrolling marquee by Tobias van Schneider ▲▲▲ on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "9a506c28dd",
+     "url": "https://www.pinterest.com/pin/114067803046939406/",
+     "platform": "Pinterest",
+     "title": "Scrolling Letters Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "4c23888847",
+     "url": "https://www.pinterest.com/pin/friday-party-led-text-scrolling--112730796962318700/",
+     "platform": "Pinterest",
+     "title": "Friday party led text scrolling",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "a6cdb2a9e1",
+     "url": "https://www.pinterest.com/pin/colorful-onscroll-text-animation--78461218502029342/",
+     "platform": "Pinterest",
+     "title": "Colorful On-Scroll Text Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "9531285bd9",
+     "url": "https://www.behance.net/gallery/164722073/Attix-Brand-Identity",
+     "platform": "Behance",
+     "title": "Attix",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "cff6bb1fe9",
+     "url": "https://www.youtube.com/watch?v=0MKXJTCEsdA",
+     "platform": "YouTube",
+     "title": "20 Essential Text Animations for After Effects | Free Download",
+     "duration": 90.0,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Preview of a preset pack, one numbered effect after another.",
+     "moved_from": null
+    },
+    {
+     "id": "f3c66a05da",
+     "url": "https://www.youtube.com/watch?v=ohnsL3gubkw",
+     "platform": "YouTube",
+     "title": "Music note timeline animation",
+     "duration": 10.0,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "3D music notes with flares.",
+     "moved_from": null
+    }
+   ],
+   "status": "thin",
+   "rank": 28,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/136163588726900553/",
+     "platform": "Pinterest",
+     "title": "Kinetic Typography Animated Type [Video]"
+    },
+    {
+     "url": "https://mx.pinterest.com/pin/371687775515445936",
+     "platform": "Pinterest",
+     "title": "Modern Kinetic Typography Animation Design"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/9007268000683244/",
+     "platform": "Pinterest",
+     "title": "Fun Kinetic Typography Animation"
+    }
+   ]
+  },
+  {
+   "slug": "stretched-letter",
+   "name": "The stretched letter",
+   "device": "One stroke of one letter is pulled long and pushes, leads or connects the rest of the line.",
+   "look": "Heavy sans with straight strokes, wide frame use, one accent on the pulled stroke if at all.",
+   "pattern": "Word lands; a stroke pulls out to the edge; next word hangs on its end; stroke runs down to a second line; snaps back; name with one slightly long letter.",
+   "rhythm": "Pull 18 frames with a long soft end, rest 20 frames, four or five pulls.",
+   "fits": "Distance, speed, waiting, going the extra mile, connection.",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "829c612ebf",
+     "url": "https://www.youtube.com/watch?v=4U6atrckOiA",
+     "platform": "YouTube",
+     "title": "KINETIC TYPOGRAPHY| STRETCH TEXT | AFTER EFFECTS | NO PLUGIN USED",
+     "duration": 3.0,
+     "verdict": "match",
+     "taste": 5,
+     "seen": "On beige, the arms of an E and a T enter as very long bars from both sides and shrink back until the whole word stands small in the middle.",
+     "moved_from": null
+    },
+    {
+     "id": "3ce626482d",
+     "url": "https://www.pinterest.com/pin/256071928799747506/",
+     "platform": "Pinterest",
+     "title": "STRETCH by Mat Voyce on Dribbble",
+     "duration": 2.9,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "A bevelled, coloured word on black whose letters grow tall and short in a wave.",
+     "moved_from": null
+    },
+    {
+     "id": "8478f9734b",
+     "url": "https://www.behance.net/gallery/239424261/Broaden-Brand-Identity-for-a-Purpose-Led-Film-Studio",
+     "platform": "Behance",
+     "title": "Broaden — Brand Identity for a Purpose-Led Film Studio - Thomas Birch",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "eb25b092c6",
+     "url": "https://www.behance.net/gallery/242247541/ACEAC?locale=en_US",
+     "platform": "Behance",
+     "title": "ACEAC :: Behance",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "bcfdd12f4c",
+     "url": "https://dribbble.com/shots/17462102-Jello-Stretchy-Variable-Font-Effect",
+     "platform": "Dribbble",
+     "title": "Jello Stretchy Variable Font Effect by Pete Barr on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "9aa2de6ac6",
+     "url": "https://www.behance.net/gallery/250743939/Papaton-Logo-Design",
+     "platform": "Behance",
+     "title": "Papaton Logo Design :: Behance",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "4dec39c41c",
+     "url": "https://www.youtube.com/watch?v=E_7g2gKwNNg",
+     "platform": "YouTube",
+     "title": "Stretch Text | Stretched | After Effects | Typography | Animation",
+     "duration": 10.0,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A red word with a mirror reflection slides in and then stands still.",
+     "moved_from": null
+    },
+    {
+     "id": "f9464bf244",
+     "url": "https://www.youtube.com/watch?v=IWUcyyZxUko",
+     "platform": "YouTube",
+     "title": "Design your typography minimalist logo for 10 bucks !!!",
+     "duration": 14.7,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Slide show of logo designs.",
+     "moved_from": null
+    },
+    {
+     "id": "133413d468",
+     "url": "https://www.youtube.com/watch?v=UhIV0t4kq4Y",
+     "platform": "YouTube",
+     "title": "After Effects | Action Letter Animation",
+     "duration": 16.5,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Logo clips with particles, a cartoon desk and light streaks.",
+     "moved_from": null
+    }
+   ],
+   "status": "drop",
+   "rank": null,
+   "described_from": "film",
+   "drop_reason": "Twin: the two better films of stretching letters keep the line length fixed and belong to width-accordion; the one film here only pulls two bars into a word.",
+   "twin_of": "width-accordion",
+   "added": false,
+   "best": "829c612ebf",
+   "to_check": []
+  },
+  {
+   "slug": "outline-to-fill",
+   "name": "Outline to solid",
+   "device": "Words stand as thin outlines and turn solid one by one as they become true.",
+   "look": "Large outlined capitals on a flat ground, fill in the same ink, one word in the accent.",
+   "pattern": "Three outlined lines draw on; first fills from below; second fills; third stays hollow for a beat; it fills with the turning point; outlines drop away and the name stays solid.",
+   "rhythm": "Draw 1 s, fill 14 frames each, long wait before the last.",
+   "fits": "Promise kept, progress, checklist, before and after in words.",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "3b8d2a422a",
+     "url": "https://dribbble.com/shots/23702610-Scroll-Text-Outline-Effect-Animation",
+     "platform": "Dribbble",
+     "title": "Scroll Text Outline Effect Animation by Mahalakshmi Karmegam on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "d6fb33e7cb",
+     "url": "https://www.behance.net/gallery/186220879/FX-Networks-Motion-Rebrand-2023?locale=en_US",
+     "platform": "Behance",
+     "title": "FX Networks - Motion Rebrand 2023 :: Behance",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "95f1e498aa",
+     "url": "https://dribbble.com/shots/14525663--Text-Fill-Animation-Adobe-XD",
+     "platform": "Dribbble",
+     "title": "✒️Text Fill Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "91709c808f",
+     "url": "https://dribbble.com/shots/5934417-Lovelo-To-loop-or-not-to-loop",
+     "platform": "Dribbble",
+     "title": "Lovelo - To loop or not to loop by Animography on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "a966a095d0",
+     "url": "https://www.pinterest.com/pin/day-0736-g-animography-lovelo-typeface-for-after-effects--12666442693737762/",
+     "platform": "Pinterest",
+     "title": "Day 07/36 - G Animography Lovelo Typeface for After Effects",
+     "duration": 24.0,
+     "verdict": "wrong",
+     "taste": 6,
+     "seen": "A thin outlined G on black with white dots running round its contour; it never turns solid.",
+     "moved_from": null
+    },
+    {
+     "id": "44daaab86b",
+     "url": "https://www.youtube.com/watch?v=xnsxllY5VPw",
+     "platform": "YouTube",
+     "title": "White neon lights wall background vj loop | No Copyright Video | No Copyright Stock Video",
+     "duration": 6.7,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Stock loop of neon tubes.",
+     "moved_from": null
+    },
+    {
+     "id": "a8e275518c",
+     "url": "https://www.pinterest.com/pin/1029142952355412229/",
+     "platform": "Pinterest",
+     "title": "Kinetic Typography Animation: Chalo [Video]",
+     "duration": 15.0,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Fast flight through a dark 3D room full of coloured words and shapes.",
+     "moved_from": null
+    },
+    {
+     "id": "2fd3caed7f",
+     "url": "https://www.youtube.com/watch?v=yYgQwIQyRgA",
+     "platform": "YouTube",
+     "title": "Business Outline Icons",
+     "duration": 45.1,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Shop preview of an icon set.",
+     "moved_from": null
+    },
+    {
+     "id": "5833ad7f68",
+     "url": "https://www.youtube.com/watch?v=-VCxTi8sJ-s",
+     "platform": "YouTube",
+     "title": "Smooth Text Animation in After Effects",
+     "duration": 55.5,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Software tutorial.",
+     "moved_from": null
+    }
+   ],
+   "status": "drop",
+   "rank": null,
+   "described_from": "idea",
+   "drop_reason": "Nothing usable was found; the only good film keeps its outline and never fills. Works as one beat inside echo-stack, not as a whole film.",
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "to_check": []
+  },
+  {
+   "slug": "letters-with-weight",
+   "name": "Letters with weight",
+   "device": "Letters behave like flat cut-outs with mass: they drop, lean on each other, tip over and come to rest.",
+   "look": "Heavy flat letters, frame edge as the floor, plain ground, no shadows.",
+   "pattern": "Letters drop into a readable word; one leans and tips; the row topples; they lie as a heap for a beat; next word drops on top or sweeps them out; name stands upright.",
+   "rhythm": "Falls of 10 to 14 frames with one small bounce, rests of 1 s, no endless shaking.",
+   "fits": "Overload, collapse and recovery, playful brands, too much of something.",
+   "complexity": 3,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "726748f4f2",
+     "url": "https://vimeo.com/62239211",
+     "platform": "Vimeo",
+     "title": "Big Data kinetic typography",
+     "duration": 80,
+     "verdict": "still",
+     "taste": 4,
+     "seen": "Still: many small letter tiles piled up from the bottom of the frame.",
+     "moved_from": null
+    },
+    {
+     "id": "ef81ff6c50",
+     "url": "https://dribbble.com/shots/6151573-Bouncing-Text-Animation",
+     "platform": "Dribbble",
+     "title": "Bouncing Text Animation by Aidar Robin on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "5e7184e6ec",
+     "url": "https://www.pinterest.com/pin/1107252258429972306/",
+     "platform": "Pinterest",
+     "title": "Falling Text with Gravity (Physics2D)",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "6044c404ca",
+     "url": "https://dribbble.com/shots/21287245-Flashform-Falling-Letters-animation",
+     "platform": "Dribbble",
+     "title": "Flashform — Falling Letters animation by Leonid Kostetskyi on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "79e5e9986a",
+     "url": "https://www.pinterest.com/pin/500603314824612453/",
+     "platform": "Pinterest",
+     "title": "Generative Typography Experiment with Box2D Physics Framework",
+     "duration": 12.4,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "Hundreds of tiny letters swarm and pack into one large E; a particle crowd, not letters with weight.",
+     "moved_from": null
+    },
+    {
+     "id": "6de293f029",
+     "url": "https://www.youtube.com/watch?v=PwwshNmqqO4",
+     "platform": "YouTube",
+     "title": "Fire Alphabet Animated Molten Typography Burning Letter & Number Pack",
+     "duration": 3.4,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Watermarked shop preview of burning letters.",
+     "moved_from": null
+    },
+    {
+     "id": "8104589376",
+     "url": "https://www.youtube.com/watch?v=jq-msTTl-ik",
+     "platform": "YouTube",
+     "title": "Fire Alphabet Animated Molten Letters Burning Typography Pack",
+     "duration": 3.3,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Watermarked shop preview of burning letters.",
+     "moved_from": null
+    },
+    {
+     "id": "fcb36b550a",
+     "url": "https://www.youtube.com/watch?v=PDBK_ErRDxM",
+     "platform": "YouTube",
+     "title": "Fire Alphabet Animated Molten Typeface Burning Letter Pack",
+     "duration": 3.4,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Watermarked shop preview of burning letters.",
+     "moved_from": null
+    }
+   ],
+   "status": "drop",
+   "rank": null,
+   "described_from": "idea",
+   "drop_reason": "Needs a physics simulation, complexity 3; what the pictures show are particle crowds and burning letters, not calm type.",
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "to_check": []
+  },
+  {
+   "slug": "letter-grid",
+   "name": "Letter grid",
+   "device": "Letters sit in equal cells and change or slide place, so words appear along rows and columns.",
+   "look": "Even grid of single letters over the whole frame, pale letters, active word in ink or accent.",
+   "pattern": "Grid of quiet letters; one row lights as a word; letters slide in rows and columns; a second word crosses the first; all other cells empty; name stays in its cells.",
+   "rhythm": "Moves on a strict pulse of 0.5 s, words rest 1 to 1.5 s.",
+   "fits": "Systems, order, hidden messages, event and culture identities.",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "34aa7557ee",
+     "url": "https://www.youtube.com/watch?v=PYFofhVo0rY",
+     "platform": "YouTube",
+     "title": "Bitcount Grid Double (variable font) — Animated ISO basic Latin alphabet",
+     "duration": 52.5,
+     "verdict": "partly",
+     "taste": 5,
+     "seen": "A full frame grid of one dot-matrix letter changes to the next letter in a diagonal sweep, a new colour each time; no words appear.",
+     "moved_from": null
+    },
+    {
+     "id": "4e32aae525",
+     "url": "https://www.pinterest.com/pin/541628292683466994/",
+     "platform": "Pinterest",
+     "title": "Kinetic Typography v.2: The Word Shift in White",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "492a738c49",
+     "url": "https://www.behance.net/gallery/129051691/Planet-Lem-Visual-Identity",
+     "platform": "Behance",
+     "title": "Planet Lem Visual Identity :: Behance",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "7cbaa35c7d",
+     "url": "https://dribbble.com/shots/14001324-World-of-Shapes-Grid-Animation",
+     "platform": "Dribbble",
+     "title": "World of Shapes Grid Animation by Zhenya Rynzhuk on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "bb6e065f1d",
+     "url": "https://www.behance.net/gallery/174796591/Dynamic-brand-identity-GATE-SHELVES",
+     "platform": "Behance",
+     "title": "Dynamic brand identity",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "0e1844a7bc",
+     "url": "https://www.youtube.com/watch?v=96uas0A8A54",
+     "platform": "YouTube",
+     "title": "Impossible Grid Typography  - Daniël Maarleveld",
+     "duration": 35.2,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "White wire-grid numerals turn in space with a small caption below.",
+     "moved_from": null
+    },
+    {
+     "id": "7d3cc573fd",
+     "url": "https://www.youtube.com/watch?v=Tg0gQDJHIIs",
+     "platform": "YouTube",
+     "title": "A letter logo | 100 World Best Minimal Logo | Modern | Retro | Fancy | Circle | Feminine | Vintage",
+     "duration": 35.2,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Slide show of finished letter logos.",
+     "moved_from": null
+    },
+    {
+     "id": "4a85ad54c4",
+     "url": "https://vimeo.com/255599201",
+     "platform": "Vimeo",
+     "title": "DOGA Case Movie",
+     "duration": 88,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Still: four floating letters in front of a person in fog.",
+     "moved_from": null
+    }
+   ],
+   "status": "drop",
+   "rank": null,
+   "described_from": "idea",
+   "drop_reason": "Fills the frame with letters, against one idea and a lot of air; the only film seen shows coloured dot-matrix letters and no words.",
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "to_check": []
+  },
+  {
+   "slug": "hinge-fold",
+   "name": "Folded lines",
+   "device": "Lines or panels of type turn on a shared edge like folded card and show the next words on the other side.",
+   "look": "Flat colour panels with one tone darker on the turning side, bold type set to the panel width.",
+   "pattern": "One panel with a line; it folds down to a second; strip of three panels zigzags open; closes to one; turns over to the key word; name on the last panel.",
+   "rhythm": "Fold 14 frames with a soft stop, 1 s of rest per panel, no perspective drama.",
+   "fits": "Two sides, unfolding a plan, turning things around, print brands.",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "2280473629",
+     "url": "https://vimeo.com/85380947",
+     "platform": "Vimeo",
+     "title": "FOLT An animated font on Vimeo",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the film could not be fetched.",
+     "moved_from": null
+    },
+    {
+     "id": "22518955b7",
+     "url": "https://www.behance.net/gallery/98260129/SIMPLEX",
+     "platform": "Behance",
+     "title": "SIMPLEX :: Behance",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "c3522f423e",
+     "url": "https://www.behance.net/gallery/65455465/Foldero?locale=en_US",
+     "platform": "Behance",
+     "title": "Foldero - Laura Losapio",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "4b999ce994",
+     "url": "https://www.behance.net/gallery/6775557/Fold-Font-animated-typeface",
+     "platform": "Behance",
+     "title": "Fold Font",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "cef254e8dc",
+     "url": "https://www.pinterest.com/pin/3d-paper-fold-text-effect-in-pure-css--432345632972629409/",
+     "platform": "Pinterest",
+     "title": "3D Paper Fold Text Effect in Pure CSS",
+     "duration": 4.2,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "Pale letters with a fixed crease type themselves in and out in a browser; nothing turns on a hinge.",
+     "moved_from": null
+    },
+    {
+     "id": "d6f2089825",
+     "url": "https://www.youtube.com/watch?v=2QzXAuRw5iM",
+     "platform": "YouTube",
+     "title": "The Fold Logo Reveal",
+     "duration": 10.1,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "A thin line jumps around and draws a letter F above a shop name.",
+     "moved_from": null
+    },
+    {
+     "id": "73594ec2c3",
+     "url": "https://vimeo.com/106874248",
+     "platform": "Vimeo",
+     "title": "Enfold on Vimeo",
+     "duration": 28,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Still: glowing 3D strips form letters in an orange space.",
+     "moved_from": null
+    },
+    {
+     "id": "4dc43d2d53",
+     "url": "https://www.youtube.com/watch?v=YgRlEQ9oSOk",
+     "platform": "YouTube",
+     "title": "Explainer Video sample || Motion Graphics || After Effects",
+     "duration": 22.7,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Explainer with an orange text block, packaging and cartoon people.",
+     "moved_from": null
+    },
+    {
+     "id": "4f7551ee8d",
+     "url": "https://www.youtube.com/watch?v=hQfU3Mp9818",
+     "platform": "YouTube",
+     "title": "after effects project / Mosaic Fold Opener / Elegant Minimal Logo 4 / from videohive",
+     "duration": 21.1,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Watermarked template preview with yellow tilted text strips on dark blue.",
+     "moved_from": null
+    },
+    {
+     "id": "7fcae3af98",
+     "url": "https://www.youtube.com/watch?v=dzWYP6Lh_aQ",
+     "platform": "YouTube",
+     "title": "Arrow Graph",
+     "duration": 32.6,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Stock clip of coloured arrows over dark charts.",
+     "moved_from": null
+    },
+    {
+     "id": "72264e4ecc",
+     "url": "https://www.youtube.com/watch?v=1M-3ozxzjKg",
+     "platform": "YouTube",
+     "title": "27578221 clean 3d folding logo reveal",
+     "duration": 36.0,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Template preview with glossy logos on textured backgrounds.",
+     "moved_from": null
+    }
+   ],
+   "status": "drop",
+   "rank": null,
+   "described_from": "idea",
+   "drop_reason": "No picture shows type turning on a shared edge without 3D or template gloss; to work it needs perspective and shading, which the taste rules out.",
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "to_check": []
+  },
+  {
+   "slug": "acronym-unfold",
+   "name": "Initials unfold",
+   "device": "A few initials move apart, full words grow out of them, and everything folds back to the initials.",
+   "look": "Initials in heavy weight, grown letters in light weight or paler ink, one line or stacked lines.",
+   "pattern": "Initials stand close; first unfolds into its word; the others follow; the full line rests; it folds to other initials or a new reading; short name remains.",
+   "rhythm": "Unfold 14 frames per word, full line rests 2 s, fold 10 frames.",
+   "fits": "Explaining an abbreviation, company names, short and long version of a promise.",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "id": "05c6deedfc",
+     "url": "https://www.behance.net/gallery/76659949/ATP-Identity-System-and-Web-Design",
+     "platform": "Behance",
+     "title": "ATP, Identity System and Web Design - Natasha Jen",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "1ac89eff7b",
+     "url": "https://dribbble.com/shots/16897421-Responsive-Logo-Animation-for-Wyshbox",
+     "platform": "Dribbble",
+     "title": "Responsive Logo Animation for Wyshbox by Soong for String and Key on Dribbble",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "bda832d215",
+     "url": "https://www.behance.net/gallery/194769225/Brand-New-Logo-and-Identity",
+     "platform": "Behance",
+     "title": "Brand New Logo and Identity :: Behance",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "1d2870a307",
+     "url": "https://www.behance.net/gallery/66000341/First-Round-Identity?locale=en_US",
+     "platform": "Behance",
+     "title": "First Round Identity - UnderConsideration LLC",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "5387f5a34c",
+     "url": "https://www.behance.net/gallery/83053815/CPT-Branding-Web-Design",
+     "platform": "Behance",
+     "title": "CPT",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refused the visit.",
+     "moved_from": null
+    },
+    {
+     "id": "b52a77fcdb",
+     "url": "https://www.youtube.com/watch?v=N8Shh0mo8vw",
+     "platform": "YouTube",
+     "title": "2025 Motion graphics showreel",
+     "duration": 46.5,
+     "verdict": "wrong",
+     "taste": 5,
+     "seen": "Showreel cut from many jobs: interface panels, gradients, phones and short text cards; no initials unfold.",
+     "moved_from": null
+    },
+    {
+     "id": "3b7e7b3be4",
+     "url": "https://www.youtube.com/watch?v=hszNZTElIzE",
+     "platform": "YouTube",
+     "title": "Motion Design Showreel 2025 – Bohdan Martovskyi",
+     "duration": 35.0,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "Showreel cut with app screens, photos, 3D scenes and logos; one frame has a warped headline.",
+     "moved_from": null
+    },
+    {
+     "id": "8c5b0c9d59",
+     "url": "https://www.youtube.com/watch?v=Rx3T0ImPnl0",
+     "platform": "YouTube",
+     "title": "Motion-Design ShowReel | 2025",
+     "duration": 34.1,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Showreel cut with dashboards, circuits, footage and code screens.",
+     "moved_from": null
+    },
+    {
+     "id": "440e1e9f93",
+     "url": "https://www.youtube.com/watch?v=jkPVT55GAOo",
+     "platform": "YouTube",
+     "title": "Motion Design Showreel 2023 | Denis Gimaev",
+     "duration": 40.0,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Showreel of 3D objects, characters and dark product renders.",
+     "moved_from": null
+    }
+   ],
+   "status": "drop",
+   "rank": null,
+   "described_from": "idea",
+   "drop_reason": "One small gag that suits a logo ending, not a whole film; no picture shows it.",
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "to_check": []
+  }
+ ]
+}

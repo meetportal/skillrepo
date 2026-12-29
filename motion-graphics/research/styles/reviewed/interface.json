@@ -1,0 +1,3465 @@
+{
+ "family": "interface",
+ "styles": [
+  {
+   "slug": "cursor-edits-the-word",
+   "name": "Cursor edits the word",
+   "device": "A design-tool cursor selects the one word on screen and every tug on its handles (squeeze, bend, tilt, swap) gives the word its next meaning.",
+   "look": "Off-white or soft gradient ground, one heavy grotesque word, hairline selection box with square handles, one accent for the full stop.",
+   "pattern": "Word stands alone; cursor enters and draws the box; three to five edits, each one a new word or shape; cursor lets go and the box vanishes; the last word turns into the name; address gets selected.",
+   "rhythm": "Edits every 0.8 to 1.2 s, each with a 10 frame landing; one pause of 2 s after the box is gone; end card 3 s.",
+   "fits": "Craft, copywriting, design services, making something clearer or shorter.",
+   "complexity": 2,
+   "existing_skill": null,
+   "described_from": "idea",
+   "status": "thin",
+   "rank": 1,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "aabcd7d2bf",
+     "url": "https://vimeo.com/116536755",
+     "platform": "Vimeo",
+     "title": "The Text Box - Typography Animation",
+     "duration": 70,
+     "verdict": "still",
+     "taste": 6,
+     "seen": "Hand-lettered words on white, tilted inside four green corner marks with a small cursor beside them.",
+     "moved_from": null
+    },
+    {
+     "id": "d2cd98d208",
+     "url": "https://www.behance.net/gallery/64007861/GintoGX-Interactive-Specimen",
+     "platform": "Behance",
+     "title": "GintoGX",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "e90f2a0492",
+     "url": "https://www.behance.net/gallery/204038733/Never-Sit-Still-Motion-Branding?locale=en_US",
+     "platform": "Behance",
+     "title": "Never Sit Still - Motion Branding",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "c2047ce202",
+     "url": "https://dribbble.com/shots/6097515",
+     "platform": "Dribbble",
+     "title": "Reload Project Hero Cursor Interaction",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "58f95f17a1",
+     "url": "https://www.pinterest.com/pin/127719339431303303/",
+     "platform": "Pinterest",
+     "title": "Cursor Animation [Video]",
+     "duration": 21.8,
+     "verdict": "wrong",
+     "taste": 5,
+     "seen": "A violet dot with a thin ring wanders over the resting words Hover Cursor and grows outside them; the word is never edited.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/1071645673850515024/",
+     "platform": "Pinterest",
+     "title": "Rolling typo animation"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/274860383505093007/",
+     "platform": "Pinterest",
+     "title": "Motion pin (found by cursor, text box, selection)"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Ssrqg8IJ9Po",
+     "platform": "YouTube",
+     "title": "Kinetic Typography Animation - \"Words\""
+    }
+   ]
+  },
+  {
+   "slug": "shape-shifting-pill",
+   "name": "Shape-shifting pill",
+   "device": "One rounded form never leaves its place; it widens, splits off a small twin, squares up, grows into a card and shrinks again, with new content in every form.",
+   "look": "Plain white or pale ground with a black pill, or pale blue with a white field; tiny crisp type and one small icon inside, one live colour (green, red or blue).",
+   "pattern": "Surroundings fade until only the pill is left; it widens for one line; closes; splits off a twin; becomes a square with one sign; a long bar with a moving wave; a card with controls; shrinks to the small pill, which opens into the name.",
+   "rhythm": "About 1 s per state with the empty small pill as a short rest between two states; content comes in blurred and sharpens after the shape has landed.",
+   "fits": "Live status, several features of one product, compact updates.",
+   "complexity": 2,
+   "existing_skill": null,
+   "described_from": "film",
+   "status": "keep",
+   "rank": 2,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "6c9a4c4af2",
+   "links": [
+    {
+     "id": "6c9a4c4af2",
+     "url": "https://br.pinterest.com/pin/611152611973309866/",
+     "platform": "Pinterest",
+     "title": "Apple Dynamic Island Animation",
+     "duration": 15.1,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "A phone fades to plain white until one black pill is left; it widens, splits off a small twin, becomes a square, a recorder and a player and shrinks again.",
+     "moved_from": null
+    },
+    {
+     "id": "4c90f21023",
+     "url": "https://www.pinterest.com/pin/364721269846081046/",
+     "platform": "Pinterest",
+     "title": "Search Field Animation Demo",
+     "duration": 9.9,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "On pale blue a small white field widens as a word is typed, the word fills up as a blue pill, the field grows to a result card and shrinks back.",
+     "moved_from": "filter-to-one"
+    },
+    {
+     "id": "fbe1ee7a33",
+     "url": "https://x.com/Apple/status/1575796649418493956",
+     "platform": "X",
+     "title": "Apple on X: Introducing Dynamic Island on iPhone 14 Pro",
+     "duration": 15.0,
+     "verdict": "partly",
+     "taste": 7,
+     "seen": "Black and violet phone film; the pill is outlined by light, opens to a call and closes, but most shots show the phone itself.",
+     "moved_from": null
+    },
+    {
+     "id": "98a2fa4d51",
+     "url": "https://www.youtube.com/watch?v=NbMsm1-hgS8",
+     "platform": "YouTube",
+     "title": "iPhone 14 Pro Dynamic Island UI Animations—Compilation",
+     "duration": 105.3,
+     "verdict": "partly",
+     "taste": 6,
+     "seen": "Phone film excerpts; in the second half a black pill at the top of a phone widens, becomes a square and opens to a call card.",
+     "moved_from": null
+    },
+    {
+     "id": "d24d7127de",
+     "url": "https://dribbble.com/shots/19579812-Dynamic-Island-Demo",
+     "platform": "Dribbble",
+     "title": "Dynamic Island Demo",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "466b8a496f",
+     "url": "https://www.pinterest.com/pin/dynamic-island-group-call-animation--763078730632222818/",
+     "platform": "Pinterest",
+     "title": "Dynamic Island - Group call animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "prompt-box",
+   "name": "The prompt box",
+   "device": "A plain request is typed into one rounded field and sent, and the whole frame becomes the answer.",
+   "look": "Two or three flat grounds in turn (navy, one bright colour, off-white; or near black and off-white), one small field with a round send button, then very large heavy type.",
+   "pattern": "Empty field and caret; the line is typed; cursor sends it; hard change of ground and the same line fills the frame; four to six simple cards, each one promise with one small device; a second field may return in the middle; last line; logo with a pill button.",
+   "rhythm": "Typing about 3 s, then a card every 2 to 3 s; calm field pictures against full-frame words; logo held 3 s.",
+   "fits": "AI features, assistants, from question to result.",
+   "complexity": 1,
+   "existing_skill": null,
+   "described_from": "film",
+   "status": "keep",
+   "rank": 3,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "71464b05de",
+   "links": [
+    {
+     "id": "71464b05de",
+     "url": "https://www.youtube.com/watch?v=ZTacpaAD1ac",
+     "platform": "YouTube",
+     "title": "Voom's own launch film, made with Voom from one prompt",
+     "duration": 30.1,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "A line is typed into one white field on navy and sent; the same line fills a yellow frame, and simple cards for each promise follow to the logo.",
+     "moved_from": null
+    },
+    {
+     "id": "fb691b6f9d",
+     "url": "https://x.com/mosaic_so/status/2041927342201958616",
+     "platform": "X",
+     "title": "Introducing @motion_so, a video agent built by Mosaic for tasteful motion design",
+     "duration": 124.5,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "Dark and off-white cards in turn: a request typed into a small field, then single words, ticks, a marked word and simple panels as answers.",
+     "moved_from": null
+    },
+    {
+     "id": "b1a938d988",
+     "url": "https://www.pinterest.com/pin/682365781088100167/",
+     "platform": "Pinterest",
+     "title": "Tactile search input UI animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "708d437864",
+     "url": "https://www.behance.net/gallery/200872925/Launch-video-for-Chat-GPT-extension?locale=en_US",
+     "platform": "Behance",
+     "title": "Launch video for Chat GPT extension",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "6eff5e1a43",
+     "url": "https://www.behance.net/gallery/238415159/Miranda-AI-SaaS-Product-Launch-Promo-Video?locale=en_US",
+     "platform": "Behance",
+     "title": "Miranda AI — SaaS Product Launch Promo Video",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "4f1b4eeb2d",
+     "url": "https://www.youtube.com/watch?v=9M0AUfp0yng",
+     "platform": "YouTube",
+     "title": "Make a VOX-Style News Animation in After Effects | Cinematic Motion Graphics",
+     "duration": 15.0,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "A news collage with cut-out photos and disaster footage.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "multiplayer-cursors",
+   "name": "Many cursors, one line",
+   "device": "One cursor asks for help at a small piece of work, and other cursors come in from the edges, each dropping a part that moves it towards done.",
+   "look": "One flat strong ground, one small white bar in the exact centre, black cursors and one black speech bubble, brought objects as darker tints of the ground.",
+   "pattern": "Bar alone at nothing done; first cursor arrives; bubble asks for help; cursor leaves; parts are carried in one after another from different corners; the bar pulses and its ring fills with each; ring closes and becomes a tick; long rest; name.",
+   "rhythm": "Arrival 1 s, bubble held 2 s, then one helper about every 0.6 s, tick, still for 2 s; about 9 s in the film seen, so two rounds fill 20 s.",
+   "fits": "Teamwork, review rounds, agencies and clients, collaboration products.",
+   "complexity": 2,
+   "existing_skill": null,
+   "described_from": "film",
+   "status": "keep",
+   "rank": 4,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "3a7cd2fdf7",
+   "links": [
+    {
+     "id": "3a7cd2fdf7",
+     "url": "https://in.pinterest.com/pin/290763719712818371/",
+     "platform": "Pinterest",
+     "title": "Collaboration. Many tech products have it - But each works in a different way. [Video]",
+     "duration": 9.0,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "Flat green ground, one small white project bar; a cursor asks for help, others bring a chart, a picture and a text, the ring fills and becomes a tick.",
+     "moved_from": null
+    },
+    {
+     "id": "092978ce8b",
+     "url": "https://www.behance.net/gallery/230981571/Motion-Array-Brand-Promo",
+     "platform": "Behance",
+     "title": "Motion Array Brand Promo",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "34a1e8544c",
+     "url": "https://in.pinterest.com/pin/585045807878314146/",
+     "platform": "Pinterest",
+     "title": "Live Cursors for Framer [Video] in 2025",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "04fde39256",
+     "url": "https://dribbble.com/shots/19663016-Grab-your-teammates-attention-in-Figma",
+     "platform": "Dribbble",
+     "title": "Grab your teammates' attention in Figma",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "fa515c6b37",
+     "url": "https://www.youtube.com/shorts/NKuphTzrh-Q",
+     "platform": "YouTube",
+     "title": "Live Cursors let you see every move your team makes in real time for ultimate #collaboration! 🚀",
+     "duration": 73.0,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A narrated how-to with a real desk, settings pages and a drawing program.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://x.com/ctnicholasdev/status/2018354238867591321",
+     "platform": "X",
+     "title": "Interactive article: How to animate multiplayer cursors"
+    },
+    {
+     "url": "https://x.com/BeziHQ/status/1588606390301765634",
+     "platform": "X",
+     "title": "Bezel 3D multiplayer cursors"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/cursormouse-visual-styles-and-animations-video-in-2024--937452478673889101/",
+     "platform": "Pinterest",
+     "title": "Cursor/mouse visual styles and animations"
+    }
+   ]
+  },
+  {
+   "slug": "icon-changes-state",
+   "name": "One icon, many states",
+   "device": "One flat black form turns into the next sign through a single clean change, with a short word card between the signs.",
+   "look": "Soft white ground, black only, or one accent in a round button; the sign is small in a very empty frame, words in small wide-spaced capitals.",
+   "pattern": "First word; dot appears; dot becomes a sign; sign breaks into bars or lines; second word; lines become a graph; graph shrinks to two joined dots; one dot; grid of dots; closing words; name.",
+   "rhythm": "Sign about 1 s with a change of 10 to 14 frames, word cards 1.5 s, empty ground for a moment before a new thought.",
+   "fits": "Feature lists in verbs, player controls, simple instructions.",
+   "complexity": 1,
+   "existing_skill": null,
+   "described_from": "film",
+   "status": "keep",
+   "rank": 5,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "28da7348e4",
+   "links": [
+    {
+     "id": "28da7348e4",
+     "url": "https://www.youtube.com/watch?v=wwZml7uljL8",
+     "platform": "YouTube",
+     "title": "Motion Graphics Explainer Video - Think Ideas | MotionCue",
+     "duration": 67.9,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "A black dot on soft white becomes a bulb, bars, a line graph, two linked dots and a dot grid, with short wide-spaced words in between.",
+     "moved_from": null
+    },
+    {
+     "id": "4422ee1d19",
+     "url": "https://www.pinterest.com/pin/719801952923688847/",
+     "platform": "Pinterest",
+     "title": "Play/Pause Button Animation Concept",
+     "duration": 5.0,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "A round orange play button turns to a black pause button while thin orange routes draw on a pale map, then it turns back.",
+     "moved_from": null
+    },
+    {
+     "id": "38ba1cc6c1",
+     "url": "https://www.pinterest.com/pin/392728029984037512/",
+     "platform": "Pinterest",
+     "title": "Hamburger Icon to Close Animation",
+     "duration": 5.7,
+     "verdict": "match",
+     "taste": 5,
+     "seen": "A thick white arrow of three lines on violet folds into a cross and back.",
+     "moved_from": null
+    },
+    {
+     "id": "25f8b99a2b",
+     "url": "https://vimeo.com/144987964",
+     "platform": "Vimeo",
+     "title": "SPAN 2015: Animated System Icons",
+     "duration": 57,
+     "verdict": "still",
+     "taste": 6,
+     "seen": "White type on a red gradient with three small flat icons in the middle line.",
+     "moved_from": null
+    },
+    {
+     "id": "8a22178e4e",
+     "url": "https://vimeo.com/111913883",
+     "platform": "Vimeo",
+     "title": "PLAY / PAUSE Morph Animation",
+     "duration": 24,
+     "verdict": "still",
+     "taste": 3,
+     "seen": "A phone screen filmed by hand with a ring and a half-turned play sign beside a finger.",
+     "moved_from": null
+    },
+    {
+     "id": "70218a1e11",
+     "url": "https://dribbble.com/shots/1996378-Menu-Close-transition-animation",
+     "platform": "Dribbble",
+     "title": "Menu/Close transition animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "d9b86039cc",
+     "url": "https://dribbble.com/shots/11035826-Menu-Icon-to-Close-Icon-Animation",
+     "platform": "Dribbble",
+     "title": "Menu Icon to Close Icon Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "1572e0ca94",
+     "url": "https://www.youtube.com/watch?v=B88_L_-XgCU",
+     "platform": "YouTube",
+     "title": "Animated Social Media Icons Background | Floating Apps 4K | Tech Video Backdrop | Background Bazaar",
+     "duration": 8.0,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Shiny 3D social media badges flying through a blue and pink space.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "wheel-picker",
+   "name": "Wheel picker",
+   "device": "One part of a standing line opens into a small wheel, rolls to another value and closes again, so the line reads differently.",
+   "look": "Pale grey or white ground, one line in one weight between two hairlines, neighbours above and below in grey tiles or fading, one accent on the confirmed choice.",
+   "pattern": "Line at rest; the changeable part opens up and down like flaps; it rolls one step, then several; stops; flaps fold away; the choice gets a coloured field; next round with another word; the last choice is the name.",
+   "rhythm": "Open 8 frames, first step slow, then a fast roll with soft stop, fold 8 frames, choice held 1.5 s; about 5 s a round.",
+   "fits": "Audiences, use cases, choosing a time, flexible products.",
+   "complexity": 1,
+   "existing_skill": null,
+   "described_from": "film",
+   "status": "keep",
+   "rank": 6,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "3bac6d13b4",
+   "links": [
+    {
+     "id": "3bac6d13b4",
+     "url": "https://www.pinterest.com/pin/525936062707751694/",
+     "platform": "Pinterest",
+     "title": "Flat Timepicker [Animation]",
+     "duration": 5.2,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "Large grey digits between two thin lines; the last pair opens into a small wheel, rolls to a new number, folds shut and turns green.",
+     "moved_from": null
+    },
+    {
+     "id": "78e80bc4b5",
+     "url": "https://x.com/mxkaske/status/1931015898241867939",
+     "platform": "X",
+     "title": "A different way to select an item from a list. Meet the WheelPicker component.",
+     "duration": 8.5,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "One line of small type on white whose last word is a little wheel; it rolls between three endings by drag and by arrow keys and is confirmed.",
+     "moved_from": null
+    },
+    {
+     "id": "6e694e6ece",
+     "url": "https://dribbble.com/shots/2229656-Day-068-Date-Picker-Scroll",
+     "platform": "Dribbble",
+     "title": "Day 068 - Date Picker Scroll",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "50b9be5ab8",
+     "url": "https://www.pinterest.com/pin/day-68-date-picker-scroll--468937379929905936/",
+     "platform": "Pinterest",
+     "title": "Day 68 - Date Picker Scroll",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "1d7a227209",
+     "url": "https://dribbble.com/shots/7151729-Scrolling-Date-Picker",
+     "platform": "Dribbble",
+     "title": "Scrolling Date Picker",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "d98231a775",
+     "url": "https://www.youtube.com/watch?v=947FIN1KZnA",
+     "platform": "YouTube",
+     "title": "#33 Fast Minimal Logo",
+     "duration": 14.0,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A template preview of a logo badge with small flying squares.",
+     "moved_from": null
+    },
+    {
+     "id": "1abd61aa86",
+     "url": "https://www.youtube.com/watch?v=mxdpl1u6fWY",
+     "platform": "YouTube",
+     "title": "SCROLLING TIMELINE Animation in After Effects",
+     "duration": 108.0,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A software tutorial about scrolling years.",
+     "moved_from": null
+    },
+    {
+     "id": "72d8928f94",
+     "url": "https://www.youtube.com/watch?v=_-M5epHTtQk",
+     "platform": "YouTube",
+     "title": "#60 Minimal Rotating Shapes Logo",
+     "duration": 14.0,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A template preview of a round logo badge.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "caret-types-and-deletes",
+   "name": "Type, delete, retype",
+   "device": "The first part of a statement stands while a caret types an ending, deletes it back and types another.",
+   "look": "Black ground with white type, or one white ruled card on black with monospaced type; a thin caret, no window.",
+   "pattern": "Fixed line and caret; first ending typed; pause; deleted back to the shared words; second ending; third; then a longer thought; everything deleted but one word, which becomes the name.",
+   "rhythm": "Uneven human typing, slower at word ends and full stops; deleting twice as fast; the caret blinks only when typing rests; an ending about every 4 s.",
+   "fits": "Honest statements, copywriting, positioning, founder voice.",
+   "complexity": 1,
+   "existing_skill": null,
+   "described_from": "film",
+   "status": "keep",
+   "rank": 7,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "c1ed0b72b6",
+   "links": [
+    {
+     "id": "c1ed0b72b6",
+     "url": "https://www.pinterest.com/pin/576953402307855246/",
+     "platform": "Pinterest",
+     "title": "Animated Typewriter Text Effect",
+     "duration": 13.8,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "A fixed name in white on black; below it a caret types a role, deletes back to the first letters and types another.",
+     "moved_from": null
+    },
+    {
+     "id": "1936c5924f",
+     "url": "https://x.com/mattgperry/status/1948012473317285963",
+     "platform": "X",
+     "title": "Introducing Motion+ Typewriter",
+     "duration": 40.6,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "A caret types short sentences in monospaced type on one white ruled card on black, deletes them and types the next.",
+     "moved_from": null
+    },
+    {
+     "id": "0f16f27c07",
+     "url": "https://dribbble.com/shots/14964922-Typing-Figma-Smart-Animate",
+     "platform": "Dribbble",
+     "title": "Typing - Figma Smart Animate",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "4da5642ffe",
+     "url": "https://dribbble.com/shots/2966101-Typing-Text-Animation",
+     "platform": "Dribbble",
+     "title": "Typing Text Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "125749b3b9",
+     "url": "https://www.pinterest.com/pin/703687510516677495/",
+     "platform": "Pinterest",
+     "title": "Auto Write Animated Text And Typing Effect",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "7526e8f164",
+     "url": "https://www.pinterest.com/pin/514114113703991387/",
+     "platform": "Pinterest",
+     "title": "Console Style Text Animation With Randomised Cursor",
+     "duration": 14.6,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "White capitals typed over each other on black until the lines overlap and cannot be read.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "calm-control-close-up",
+   "name": "Calm close-up of one control",
+   "device": "The camera sits so near one control that it fills the frame; only that control moves, and each cut goes to the next detail.",
+   "look": "Huge crops of simple rounded parts on plain white, black or one colour, one lit sign per picture, no labels to read; or one row or button alone in a soft glow.",
+   "pattern": "One wide view of the whole; cut near to a sign that lights; a dot turns into a square; a wave runs; a ring empties; a button is pressed; short line of type between; pull back to see many states together; name.",
+   "rhythm": "Hard cuts every 2 to 4 s with one movement inside each picture and hardly any camera travel.",
+   "fits": "Premium software, craft, quality, quiet feature films.",
+   "complexity": 3,
+   "existing_skill": "motion-ui-cards",
+   "described_from": "film",
+   "status": "keep",
+   "rank": 8,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "84290a9622",
+   "links": [
+    {
+     "id": "84290a9622",
+     "url": "https://x.com/chan_k/status/1570795751764295682",
+     "platform": "X",
+     "title": "The new project I designed arrives today - the Dynamic Island",
+     "duration": 58.0,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "Very near crops of one black pill on plain colours: a red dot, a sound wave, a timer ring, a struck-out bell, each cut to the next detail.",
+     "moved_from": "shape-shifting-pill"
+    },
+    {
+     "id": "1d8aba4397",
+     "url": "https://in.pinterest.com/pin/1008595279057793902/",
+     "platform": "Pinterest",
+     "title": "SaaS Commercial Animation — Eye-Catching Promo",
+     "duration": 10.4,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "A short line on white, then very near crops of one table row, one choice bar and one button, each pressed by a hand cursor; some wider tilted screens between.",
+     "moved_from": "panels-around-a-line"
+    },
+    {
+     "id": "fcfd1dbfe8",
+     "url": "https://vimeo.com/1232852408",
+     "platform": "Vimeo",
+     "title": "Notion AI Meeting Notes",
+     "duration": 47,
+     "verdict": "still",
+     "taste": 7,
+     "seen": "Only the end card is visible: logo, one bold line and small text on a very soft peach and blue glow.",
+     "moved_from": null
+    },
+    {
+     "id": "7160607745",
+     "url": "https://vimeo.com/1184819398",
+     "platform": "Vimeo",
+     "title": "Unily Glass — AI Workplace Platform Product Launch Video",
+     "duration": 64,
+     "verdict": "still",
+     "taste": 6,
+     "seen": "A tilted web page seen from close by, one part sharp and the edges soft, on a pale violet ground.",
+     "moved_from": null
+    },
+    {
+     "id": "10028912a1",
+     "url": "https://vimeo.com/1154265869",
+     "platform": "Vimeo",
+     "title": "App UI Showcase SaaS Explainer Video Interface Animation analytics frame - Statspresso",
+     "duration": 36,
+     "verdict": "still",
+     "taste": 4,
+     "seen": "Only the closing logo on a pale blue ground is visible, so the still says nothing about the device.",
+     "moved_from": null
+    },
+    {
+     "id": "66c70fc936",
+     "url": "https://www.pinterest.com/pin/ui-interface-motion--476044623136223848/",
+     "platform": "Pinterest",
+     "title": "Ui interface motion",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "10557106ed",
+     "url": "https://www.pinterest.com/pin/saas-ui-animation-product-video-inspiration-for-treedi--669136457180158959/",
+     "platform": "Pinterest",
+     "title": "SaaS UI Animation & Product Video Inspiration for Treedi",
+     "duration": 9.0,
+     "verdict": "wrong",
+     "taste": 5,
+     "seen": "One line of white type changes word by word on black above a phone that rises half into the frame; no close-up of a control.",
+     "moved_from": null
+    },
+    {
+     "id": "ca96941d2c",
+     "url": "https://www.youtube.com/watch?v=FlDVDvzCmn0",
+     "platform": "YouTube",
+     "title": "Introducing Linear Initiatives - YouTube",
+     "duration": 254.3,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A title card and then a screen recording of a project table with the speaker in a corner circle.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "one-button-film",
+   "name": "One button does it all",
+   "device": "One round or pill button stays in the middle for the whole film and shows every step by changing its colour, sign and outline.",
+   "look": "Dark blue-grey or plain ground, one flat circle or pill, thick white sign, grey at rest, blue while busy, green when done.",
+   "pattern": "Button waits with a plus; something is brought to it and it grows and takes colour; it lets go into a thin ring; the ring fills; it closes into a tick; the tick turns back into the plus; each round brings another word; the last tick opens into the name.",
+   "rhythm": "Approach 1 s, change 8 to 10 frames, ring 1.5 s, tick held 1 s; about 6 s a round, three rounds.",
+   "fits": "Sign-up, simple offers, one-step products, calls to action.",
+   "complexity": 1,
+   "existing_skill": null,
+   "described_from": "film",
+   "status": "keep",
+   "rank": 9,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "a7ddfcab20",
+   "links": [
+    {
+     "id": "a7ddfcab20",
+     "url": "https://www.pinterest.com/pin/527976756308159627/",
+     "platform": "Pinterest",
+     "title": "Drag & Drop",
+     "duration": 7.2,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "One grey circle with a plus on a dark ground; a small card is dragged onto it, it turns blue, becomes a filling ring, then a green tick, then the plus again.",
+     "moved_from": "drag-into-the-gap"
+    },
+    {
+     "id": "c5b78bc4d1",
+     "url": "https://dribbble.com/shots/1955437-Button-Loading-Animation",
+     "platform": "Dribbble",
+     "title": "Button Loading Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "3840dce366",
+     "url": "https://www.pinterest.com/pin/288723026090651715/",
+     "platform": "Pinterest",
+     "title": "Button with success/error states",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "5e6cc572be",
+     "url": "https://dribbble.com/shots/3218147-button-with-loading-animation",
+     "platform": "Dribbble",
+     "title": "button with loading animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "bf66a2839d",
+     "url": "https://x.com/eduardbodak/status/1935263712111174066",
+     "platform": "X",
+     "title": "A button inside a form element",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "ea02de013d",
+     "url": "https://www.pinterest.com/pin/345862446367103874/",
+     "platform": "Pinterest",
+     "title": "Submit Button with Loading Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "c5c390fd5e",
+     "url": "https://www.youtube.com/watch?v=EhIDiQw87aQ",
+     "platform": "YouTube",
+     "title": "BUS Animated Button Design, Button Converts into Loading Circle with Success Tick",
+     "duration": 6.7,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "A red button shrinks to a ring, fills and becomes a green tick, but it is a stock preview with a watermark across it.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/558939003751191672/",
+     "platform": "Pinterest",
+     "title": "Loading Motion for Submit Button"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/design--716987203183567731/",
+     "platform": "Pinterest",
+     "title": "Submit Button Micro-Interaction"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=AQOY0lNwFG0",
+     "platform": "YouTube",
+     "title": "Loading Button Micro Interaction in Flinto for Mac"
+    }
+   ]
+  },
+  {
+   "slug": "dotted-form-speaks",
+   "name": "One dotted form speaks",
+   "device": "One fine dotted form stays through the whole film and becomes ball, ring, wave and ball again, once for each thing the line says.",
+   "look": "Cream ground with a soft shade at the edges, thin grey dots, one bold black sans line with a single violet word, small white label tags.",
+   "pattern": "Ball fades up; name of the product; ball opens into a ring for the main claim; ring dissolves into a wave with one word, then another; ball with small tags around it and one spoken line in a card; three small cards for uses; small ball over the logo and a pill.",
+   "rhythm": "About 3 s a shape, slow continuous breathing, shape changes through a soft blur of 0.5 s, logo held 4 s.",
+   "fits": "Voice, sound, assistants, anything without a visible product.",
+   "complexity": 3,
+   "existing_skill": null,
+   "described_from": "film",
+   "status": "keep",
+   "rank": 10,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": true,
+   "best": "fdde7a6c86",
+   "links": [
+    {
+     "id": "fdde7a6c86",
+     "url": "https://www.youtube.com/watch?v=qI-Xh_OXvDU",
+     "platform": "YouTube",
+     "title": "Sonora v4 — AI Voice Model Launch Video | WREDD",
+     "duration": 24.5,
+     "verdict": "match",
+     "taste": 8,
+     "seen": "Cream ground; one fine dotted form is a ball, a ring, a wave and a ball again while one short line at a time names a quality, then logo and pill.",
+     "moved_from": "voice-to-text"
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.youtube.com/shorts/Jmq7RZ9E1vo",
+     "platform": "YouTube",
+     "title": "Thinking Orbs: free open source orb animations for your AI app"
+    },
+    {
+     "url": "https://es.pinterest.com/pin/578501514665633772/",
+     "platform": "Pinterest",
+     "title": "Voice Assistant Motion Effect"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/765260161723697435/",
+     "platform": "Pinterest",
+     "title": "Strategy, Design & Development Studio"
+    }
+   ]
+  },
+  {
+   "slug": "tick-the-list",
+   "name": "Tick the list",
+   "device": "A box is ticked and the stroke of the tick runs on as a line through the words, which turn pale.",
+   "look": "White card on light grey or plain white, large sans rows, thin boxes or rings, one turquoise accent.",
+   "pattern": "Rows with open boxes; first tick, line runs through; second; one row is ticked, thought over and opened again; the rest follow quickly; one last open row waits; its tick becomes the name.",
+   "rhythm": "Tick and line together 10 to 14 frames, 1 s of rest, faster in the middle, a pause of more than 1 s before the last.",
+   "fits": "Process, what is included, onboarding, day plan, being done.",
+   "complexity": 1,
+   "existing_skill": null,
+   "described_from": "film",
+   "status": "keep",
+   "rank": 11,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "7998fa1305",
+   "links": [
+    {
+     "id": "7998fa1305",
+     "url": "https://www.pinterest.com/pin/313352086597552490/",
+     "platform": "Pinterest",
+     "title": "Strike Off ToDo List Animation",
+     "duration": 5.6,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "A white card with three tasks; a box is ticked, the tick runs on as a line through the words, which go pale; another is undone.",
+     "moved_from": null
+    },
+    {
+     "id": "b6942705eb",
+     "url": "https://www.pinterest.com/pin/interactive-todo-list-animation-freebie--619033911260629675/",
+     "platform": "Pinterest",
+     "title": "To-do List Animation (FREEBIE)",
+     "duration": 4.4,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "One line on white with an open ring; the ring becomes a tick, a thin line crosses the words and they go pale.",
+     "moved_from": null
+    },
+    {
+     "id": "311a6f1fb3",
+     "url": "https://dribbble.com/shots/4950969-To-do-Checkbox-InVision-Studio",
+     "platform": "Dribbble",
+     "title": "To-do Checkbox - InVision Studio",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "eb56294f57",
+     "url": "https://dribbble.com/shots/6606849-Todo-Check-Mark",
+     "platform": "Dribbble",
+     "title": "Todo Check Mark",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "d4aa204cd9",
+     "url": "https://dribbble.com/shots/6145365-Complete-Task-Animation",
+     "platform": "Dribbble",
+     "title": "Complete Task Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "a6a5b2859b",
+     "url": "https://dribbble.com/shots/10629617-Simple-checklist-animation",
+     "platform": "Dribbble",
+     "title": "Simple checklist animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "bd47db3158",
+     "url": "https://www.youtube.com/watch?v=C7OQHIpDlvA",
+     "platform": "YouTube",
+     "title": "The Wait  - 1 Minute Short Film | Award Winning",
+     "duration": 60.0,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A live-action short film about a man waiting at a microwave and drumming.",
+     "moved_from": null
+    },
+    {
+     "id": "6ace69d078",
+     "url": "https://www.youtube.com/watch?v=dbp_H8w8Qag",
+     "platform": "YouTube",
+     "title": "Tick Mark  Check Mark Chroma key effect  Green screen animation",
+     "duration": 24.0,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Stock tick and cross signs on a green screen.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "one-long-scroll",
+   "name": "One long scroll",
+   "device": "One page is scrolled without a cut and layers pass at different speeds: huge words slowly, a sheet over them faster.",
+   "look": "Warm light grey ground, very heavy tight black capitals across the full width, one white sheet with small text as the contrast.",
+   "pattern": "Three huge words; the next line pushes up from below; a white sheet rises over the words, unfolds and is read; it leaves at the top while the words finish their sentence; next station; the foot of the page is the name.",
+   "rhythm": "One continuous glide with slow-downs instead of stops; sheet in view 3 to 4 s; about 5 s a station.",
+   "fits": "Stories, manifestos, website launches, from problem to answer.",
+   "complexity": 2,
+   "existing_skill": null,
+   "described_from": "film",
+   "status": "keep",
+   "rank": 12,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "af3e776386",
+   "links": [
+    {
+     "id": "af3e776386",
+     "url": "https://www.pinterest.com/pin/299559812739482108/",
+     "platform": "Pinterest",
+     "title": "Scroll Animations Web Design [Video]",
+     "duration": 5.4,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "One page scrolls inside a frame: huge black words move slowly while a white letter passes over them faster, unfolds and leaves.",
+     "moved_from": null
+    },
+    {
+     "id": "a986bddf05",
+     "url": "https://www.pinterest.com/pin/245305510937679210/",
+     "platform": "Pinterest",
+     "title": "Website Scrolling Animation - GIF",
+     "duration": 3.5,
+     "verdict": "partly",
+     "taste": 3,
+     "seen": "Two bright drawn page sections, a rocket and a city, slide past inside a frame and back.",
+     "moved_from": null
+    },
+    {
+     "id": "133c9eb47b",
+     "url": "https://dribbble.com/shots/3917904-Landing-Page-Scroll-Animation",
+     "platform": "Dribbble",
+     "title": "Landing Page: Scroll Animation.",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "f79fa13b71",
+     "url": "https://dribbble.com/shots/11109334-M-Editorial-Website-Scroll-Animation",
+     "platform": "Dribbble",
+     "title": "M. Editorial Website Scroll Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "1a575e9d80",
+     "url": "https://dribbble.com/shots/7001197-Scroll-Animation",
+     "platform": "Dribbble",
+     "title": "Scroll Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "5d05031f20",
+     "url": "https://id.pinterest.com/pin/88946161388127493/",
+     "platform": "Pinterest",
+     "title": "A+WQ/ Young Lab Full Page Story Scroll Animation",
+     "duration": 6.5,
+     "verdict": "wrong",
+     "taste": 6,
+     "seen": "A red page with elegant serif words slides apart, a green scribble draws itself, the page comes back; a loading change, no scroll.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.youtube.com/watch?v=ERdqHk69bCY",
+     "platform": "YouTube",
+     "title": "Minimalist Homepage with Scroll Text Animation"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=lWhzHtUwuZs",
+     "platform": "YouTube",
+     "title": "Full Page Website Scroll Animation for Dribbble"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/magnifying-glass-scrolling-loop-animation--240942648805332849/",
+     "platform": "Pinterest",
+     "title": "Magnifying Glass Scrolling Loop Animation"
+    }
+   ]
+  },
+  {
+   "slug": "card-opens-into-scene",
+   "name": "Card opens into the next scene",
+   "device": "A small card is tapped, grows to fill the frame and is the next scene; that scene holds the next card.",
+   "look": "Two alternating grounds, one rounded card with a word or object, corners straighten as it fills the frame.",
+   "pattern": "Card in the middle; tap; it grows and its word moves up as headline; a new card appears within; three or four levels; the last closes back down step by step to the first card, which now shows the name.",
+   "rhythm": "Growth 16 to 20 frames, scene 1.5 to 2 s, closing run at 8 frames a step.",
+   "fits": "Product tours, chapters, detail on demand, stories in layers.",
+   "complexity": 2,
+   "existing_skill": null,
+   "described_from": "idea",
+   "status": "thin",
+   "rank": 13,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "00827ae001",
+     "url": "https://www.pinterest.com/pin/95771929558876536/",
+     "platform": "Pinterest",
+     "title": "AVSC. Card Transition",
+     "duration": 8.8,
+     "verdict": "partly",
+     "taste": 5,
+     "seen": "In a white phone app a small tile is tapped, becomes the head of a full page, and the page closes back to the tiles.",
+     "moved_from": null
+    },
+    {
+     "id": "e49083c80a",
+     "url": "https://www.pinterest.com/pin/expanding-card-page-transition-effect--387309636701029294/",
+     "platform": "Pinterest",
+     "title": "Expanding card page transition effect",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "7ca3b6c15f",
+     "url": "https://dribbble.com/shots/3462397-Card-Expansion",
+     "platform": "Dribbble",
+     "title": "Card Expansion",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "ee62aa3cf1",
+     "url": "https://dribbble.com/shots/1893589-Material-design-card-animation",
+     "platform": "Dribbble",
+     "title": "Material design card animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "852b654845",
+     "url": "https://www.pinterest.com/pin/760545455796062595/",
+     "platform": "Pinterest",
+     "title": "Card Expansion Effect with SVG clipPath",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "6e09f0a79f",
+     "url": "https://x.com/ersadwork/status/1835641255763570736",
+     "platform": "X",
+     "title": "X post: \"Smooth opening animation, card details, and hover effects...\"",
+     "duration": 8.1,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "A finance dashboard fades in and the view zooms to one of its panels; no card becomes the next scene.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/197947346105949244/",
+     "platform": "Pinterest",
+     "title": "Kanban Card - Transition"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/484488872417838518/",
+     "platform": "Pinterest",
+     "title": "Expanding Card Using Material Design"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/pinterest--273171533633979412/",
+     "platform": "Pinterest",
+     "title": "Expanding Cards"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/552535448033296682/",
+     "platform": "Pinterest",
+     "title": "Card Wipe Transition With Motion Graphic Scenes"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=K2HgLyGZ9r4",
+     "platform": "YouTube",
+     "title": "This Scroll Animation Orbits Cards on an Arc Until One of Them Snaps and Goes Fullscreen"
+    }
+   ]
+  },
+  {
+   "slug": "drag-into-the-gap",
+   "name": "Drag into the gap",
+   "device": "A sentence has an empty dotted slot; blocks are dragged over it, wrong ones spring back and the right one clicks in.",
+   "look": "Pale ground, large sentence in medium weight, words as rounded pills with a very soft shadow, accent only on the right pill.",
+   "pattern": "Sentence with a hole; pill one dragged, does not fit, returns; pill two, same; the right pill drops in and the line closes up around it; the sentence repeats with a new gap; last gap takes the brand name.",
+   "rhythm": "Each try 1.5 s, return snap 8 frames, the right fit is held 1.5 s; two sentences and an ending.",
+   "fits": "Finding the right fit, positioning, onboarding steps, choosing one tool.",
+   "complexity": 2,
+   "existing_skill": null,
+   "described_from": "idea",
+   "status": "thin",
+   "rank": 14,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "4a36fc8970",
+     "url": "https://dribbble.com/shots/21043355-Drag-and-drop-chips-animation",
+     "platform": "Dribbble",
+     "title": "Drag and drop chips animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "79ae9917fb",
+     "url": "https://dribbble.com/shots/1899044-Drag-Drop-Animation",
+     "platform": "Dribbble",
+     "title": "Drag & Drop Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "918fb59a6a",
+     "url": "https://dribbble.com/shots/5490583-Drag-And-Drop-Card-And-Column-Animation",
+     "platform": "Dribbble",
+     "title": "Drag And Drop Card And Column Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "01b2689a4c",
+     "url": "https://dribbble.com/shots/1420656-Drag-and-Drop-CSS-animation",
+     "platform": "Dribbble",
+     "title": "Drag and Drop CSS animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "e721eb5aff",
+     "url": "https://www.pinterest.com/pin/314970567682168044/",
+     "platform": "Pinterest",
+     "title": "Drag & Drop Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "66631f5047",
+     "url": "https://www.youtube.com/watch?v=k5IsAU4GexU",
+     "platform": "YouTube",
+     "title": "FREE 500 Text Animation Presets Pack for Premiere Pro",
+     "duration": 91.6,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "An advert for editing presets with a screen recording of the editing program.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/4574037102676741/",
+     "platform": "Pinterest",
+     "title": "Simple Drag and Drop Interaction"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/file-uploader-drag-drop-animation-ui-ux-file-uploader-graphic-design-effects-2024--834151162268792304/",
+     "platform": "Pinterest",
+     "title": "File Uploader (Drag & Drop Animation)"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/575264552427265534/",
+     "platform": "Pinterest",
+     "title": "Untitled pin (found by drag and drop word pill)"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=BKFf5Ssepr0",
+     "platform": "YouTube",
+     "title": "Drag and Drop Words"
+    }
+   ]
+  },
+  {
+   "slug": "command-palette",
+   "name": "Command palette",
+   "device": "A small menu opens, a few letters are typed, the list shrinks to the right row, and the choice opens the next list.",
+   "look": "One white panel on a plain violet or dark ground, one text size, thin grey icons, the active row only slightly tinted.",
+   "pattern": "Empty ground; panel appears; letters typed and rows drop out; row chosen; its name moves into the field and a new list comes; typed again; panel gets shorter; chosen; panel gone, empty ground; name.",
+   "rhythm": "Very quick: a whole round in 2 to 3 s, panel in and out in a few frames; give the final row 1.5 s.",
+   "fits": "Speed, power users, many options and one right action.",
+   "complexity": 2,
+   "existing_skill": null,
+   "described_from": "film",
+   "status": "keep",
+   "rank": 15,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "e144b4f9bd",
+   "links": [
+    {
+     "id": "e144b4f9bd",
+     "url": "https://x.com/retool/status/1603077367928221696",
+     "platform": "X",
+     "title": "Introducing the Command Palette: a faster way to search and navigate to everything you need in Retool",
+     "duration": 5.1,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "One white menu panel on a violet ground; letters are typed, the rows shrink to fewer, a choice opens the next list, the panel leaves.",
+     "moved_from": null
+    },
+    {
+     "id": "a2b318e316",
+     "url": "https://www.youtube.com/watch?v=GCuykKF2OM4",
+     "platform": "YouTube",
+     "title": "AI Motion Prompt: Floating Dynamic Island Navbar & Command Palette Mockup",
+     "duration": 10.0,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "A glass pill opens to four icons and then to a menu with a glowing row, over dark 3D waves and sparks.",
+     "moved_from": null
+    },
+    {
+     "id": "23df216b66",
+     "url": "https://dribbble.com/shots/15696322-Quick-Search-Animation",
+     "platform": "Dribbble",
+     "title": "Quick Search Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "7dfed1fa1c",
+     "url": "https://x.com/emilkowalski/status/1498659355377344514?lang=en",
+     "platform": "X",
+     "title": "I had a ton of fun building the command menu @Compound",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "32322e4992",
+     "url": "https://www.youtube.com/shorts/6EC7VW3okcg",
+     "platform": "YouTube",
+     "title": "cmdk - React command palette",
+     "duration": 27.7,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "A captioned dark clip about a code library with a scrolling web page in a frame.",
+     "moved_from": null
+    },
+    {
+     "id": "135a3fde52",
+     "url": "https://www.youtube.com/watch?v=iZz8cQzp13I",
+     "platform": "YouTube",
+     "title": "Streak command palette",
+     "duration": 114.2,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A screen recording of a mail program with a command menu and the speaker in a corner circle.",
+     "moved_from": null
+    },
+    {
+     "id": "adee5ed904",
+     "url": "https://www.youtube.com/watch?v=CqfhlMizZy4",
+     "platform": "YouTube",
+     "title": "⚡️ The Command Palette",
+     "duration": 80.7,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Old television footage followed by a screen recording of an admin page.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://x.com/raunofreiberg/status/1556632380923863040",
+     "platform": "X",
+     "title": "Finally shipping cmd-K, a fast, composable, unstyled command menu"
+    },
+    {
+     "url": "https://x.com/korablev/status/1872952295560003643",
+     "platform": "X",
+     "title": "Copy code directly from the Command Menu"
+    }
+   ]
+  },
+  {
+   "slug": "panels-around-a-line",
+   "name": "Panels around a line",
+   "device": "One centred line holds the picture while small interface panels drift in around it and show what it says.",
+   "look": "Very pale blue or white ground with a soft rose or blue glow, one medium-weight line, white panels with large radius and soft blur in depth.",
+   "pattern": "Line over faint old panels; they clear away; second line with one screen beside it; single panel with one setting; a wide moment with many panels around the line; one card near; short word beside a panel; app tile with button; logo.",
+   "rhythm": "About 2.5 to 3 s a picture, panels a few frames apart, one busy picture between quiet ones, logo held 3 s.",
+   "fits": "SaaS launches, feature overview, product hero for a website.",
+   "complexity": 2,
+   "existing_skill": "motion-ui-cards",
+   "described_from": "film",
+   "status": "keep",
+   "rank": 16,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "c6121754cb",
+   "links": [
+    {
+     "id": "c6121754cb",
+     "url": "https://www.youtube.com/watch?v=VwxpmC4zhqo",
+     "platform": "YouTube",
+     "title": "Best Motion Graphics Product Launch Video for Banking App | ConversBank",
+     "duration": 44.0,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "Calm blue and white grounds with one centred line, app panels and buttons floating around it, some phones in depth, logo at the end.",
+     "moved_from": "card-opens-into-scene"
+    },
+    {
+     "id": "fc3e03c83b",
+     "url": "https://ru.pinterest.com/pin/288934132366350327/",
+     "platform": "Pinterest",
+     "title": "SaaS Website Motion Graphics",
+     "duration": 20.1,
+     "verdict": "partly",
+     "taste": 6,
+     "seen": "Quick white and blue cards with one short line, then an app panel with one detail lifting out, a stock drawing, single words and a dark page.",
+     "moved_from": null
+    },
+    {
+     "id": "1b10e3f3f5",
+     "url": "https://vimeo.com/1204075462",
+     "platform": "Vimeo",
+     "title": "SaaS Promo Video",
+     "duration": 62,
+     "verdict": "still",
+     "taste": 6,
+     "seen": "One bold line on dark green, a bar below it and three file cards piled at slight angles.",
+     "moved_from": null
+    },
+    {
+     "id": "c63f980a88",
+     "url": "https://vimeo.com/1223791299",
+     "platform": "Vimeo",
+     "title": "Modern AI SaaS Explainer Video with UI Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "794c79595b",
+     "url": "https://dribbble.com/shots/20393775-AI-SaaS-page-hero-loop-animation",
+     "platform": "Dribbble",
+     "title": "AI SaaS page + hero loop animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "cfb06bc0cd",
+     "url": "https://vimeo.com/1148407756",
+     "platform": "Vimeo",
+     "title": "SaaS Demo Video for AI Automation Platform",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "392f5d2621",
+     "url": "https://www.youtube.com/watch?v=0qdPcFDLwP0",
+     "platform": "YouTube",
+     "title": "[Motion Graphic] GATE",
+     "duration": 20.0,
+     "verdict": "wrong",
+     "taste": 6,
+     "seen": "Lime and black flat scenes: a candle, a compass, a zip, falling blocks and a door opening on a landscape; no panels and no line of type.",
+     "moved_from": null
+    },
+    {
+     "id": "d23cfac3e2",
+     "url": "https://www.youtube.com/watch?v=IAif0PHgtzQ",
+     "platform": "YouTube",
+     "title": "Glow Text Animation",
+     "duration": 22.0,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "An advert for a text tool: slanted yellow glowing words on dark blue and a tilted window.",
+     "moved_from": null
+    },
+    {
+     "id": "f4bea7620a",
+     "url": "https://www.youtube.com/watch?v=EG4KHwZut0o",
+     "platform": "YouTube",
+     "title": "Animated Explainer Video for Solar Power / After Effects Motion Graphics / Minimalist",
+     "duration": 65.6,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "A drawn explainer about solar power with houses and charts.",
+     "moved_from": null
+    },
+    {
+     "id": "ef3a495c3c",
+     "url": "https://www.youtube.com/watch?v=g_bA9nCHbQA",
+     "platform": "YouTube",
+     "title": "Abstract Bars | Motion Background Animation HD | No Copyright Videos.",
+     "duration": 10.0,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Glowing blue vertical bars as a background loop.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/saas-landing-page-design-system-animation-video--983895849820623707/",
+     "platform": "Pinterest",
+     "title": "SaaS Landing Page & Design System Animation"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Zdl1A0EdWe8",
+     "platform": "YouTube",
+     "title": "Membership AI Launch Video"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=N8CTI5k_90w",
+     "platform": "YouTube",
+     "title": "SaaS Motion Design Showreel 2026"
+    }
+   ]
+  },
+  {
+   "slug": "window-as-stage",
+   "name": "Window as a stage",
+   "device": "An empty flat window opens like a blind, is filled block by block, and shrinks away to a point that starts the next one.",
+   "look": "One flat pastel ground, one thick simple window with a dark bar and three small dots, pale grey blocks, no real product.",
+   "pattern": "Bar appears and the window unrolls; one block, then lines, then three small blocks; the dots light up; it rests; it shrinks, tips over and becomes a point; the point opens the next window with a word; the last window grows to full frame with the name.",
+   "rhythm": "The film seen does one round in 2.5 s; for words use 3 to 4 s a window with 1 s of rest.",
+   "fits": "Too many tabs, clarity, browser products, web studios.",
+   "complexity": 2,
+   "existing_skill": "motion-retro-desktop",
+   "described_from": "film",
+   "status": "keep",
+   "rank": 17,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "ec48aac780",
+   "links": [
+    {
+     "id": "ec48aac780",
+     "url": "https://www.pinterest.com/pin/345299496402545391/",
+     "platform": "Pinterest",
+     "title": "Browser animation",
+     "duration": 2.5,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "One flat browser window on mint green unrolls, fills with grey blocks one by one, gets its three dots, then shrinks and tumbles to a point.",
+     "moved_from": null
+    },
+    {
+     "id": "645eb6c2ed",
+     "url": "https://dribbble.com/shots/2160183-Flat-Browser-Animation",
+     "platform": "Dribbble",
+     "title": "Flat Browser - Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "720c0e5727",
+     "url": "https://dribbble.com/shots/1442811-Computer-Browser-Animation-GIF",
+     "platform": "Dribbble",
+     "title": "Computer Browser Animation (GIF)",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "36b3aaa27b",
+     "url": "https://vimeo.com/359637882",
+     "platform": "Vimeo",
+     "title": "Web Unleashed 2019: Front-End Developer Conference Titles",
+     "duration": 183,
+     "verdict": "wrong",
+     "taste": 5,
+     "seen": "One still: heavy textured shapes and wide pink letters in a grid layout; no windows.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/754001162603245710/",
+     "platform": "Pinterest",
+     "title": "Minimalist kinetic typography"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/229050331035606105/",
+     "platform": "Pinterest",
+     "title": "Untitled pin (found by browser window, typography)"
+    }
+   ]
+  },
+  {
+   "slug": "code-makes-room",
+   "name": "Code makes room",
+   "device": "One line in a block of text is marked, the lines around it glide apart, and new words fade into the gap, so before turns into after in place.",
+   "look": "Near-black card, one monospaced size in quiet syntax colours, one tinted bar behind the changed words, a two-part progress bar with Before and After.",
+   "pattern": "Lines fade in from the top; the weak line is marked; lines part and shift to new places; new words fade in and are marked; the bar moves to After; long rest; for plain text do the same with a sentence; last remaining line is the name.",
+   "rhythm": "Read 2 s, mark 1 s, glide 0.6 to 0.8 s, then 5 s of rest on the result; two or three changes in 20 s.",
+   "fits": "Developer tools, small change with large effect, better wording, release notes.",
+   "complexity": 1,
+   "existing_skill": null,
+   "described_from": "film",
+   "status": "keep",
+   "rank": 18,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": true,
+   "best": "81c8eb7503",
+   "links": [
+    {
+     "id": "81c8eb7503",
+     "url": "https://x.com/delba_oliveira/status/1805625109446525126?lang=en",
+     "platform": "X",
+     "title": "I often get asked how I make code animations.",
+     "duration": 10.1,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "Dark code card: one line is marked, the other lines glide apart, new code fades into the gap, and a small bar below runs from Before to After.",
+     "moved_from": "code-and-result"
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://x.com/asidorenko_/status/1695707146116026810",
+     "platform": "X",
+     "title": "The code transition is a magic move animation between two slides"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=mjw3X6bPIpA",
+     "platform": "YouTube",
+     "title": "The Magic Behind Shiki Magic Move"
+    }
+   ]
+  },
+  {
+   "slug": "voice-to-text",
+   "name": "Voice becomes text",
+   "device": "A row of bars moves with a voice, then flattens and settles into the written line.",
+   "look": "Dark or pale plain ground, thin rounded bars in the accent, text in one large weight.",
+   "pattern": "Record dot; bars rise with the first phrase; bars turn to words from the left; filler words are struck out and close up; second phrase, cleaner; bars flatten to a line; line becomes the underline of the name.",
+   "rhythm": "Bars follow the voice, words 2 frames behind it, clean-up 0.8 s, rest 1.5 s.",
+   "fits": "Dictation, assistants, podcasts, spoken quotes.",
+   "complexity": 2,
+   "existing_skill": null,
+   "described_from": "idea",
+   "status": "thin",
+   "rank": 19,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "c22e73b1b6",
+     "url": "https://www.pinterest.com/pin/1084874997771799172/",
+     "platform": "Pinterest",
+     "title": "Animated Voice Message UI Design with Play Button, Audio Waveform White Background",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "5eef0bf299",
+     "url": "https://br.pinterest.com/pin/963559282802852924/",
+     "platform": "Pinterest",
+     "title": "Voice recording widget",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "0cd1b16110",
+     "url": "https://dribbble.com/shots/6119063-Speech-To-Text-Animation",
+     "platform": "Dribbble",
+     "title": "Speech To Text Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "bf2ee4ccae",
+     "url": "https://dribbble.com/shots/11646051-Voice-Notes-with-live-transcribe-Watch-app",
+     "platform": "Dribbble",
+     "title": "Voice Notes with live transcribe - Watch app",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "cc94eee53b",
+     "url": "https://dribbble.com/shots/20869413-iMessage-speech-to-text-animation",
+     "platform": "Dribbble",
+     "title": "iMessage speech-to-text animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "a602ef9265",
+     "url": "https://www.youtube.com/watch?v=aSte18D2_YE",
+     "platform": "YouTube",
+     "title": "Top SaaS Marketing Video Example | NeuraFlow",
+     "duration": 20.0,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "Dark blue glowing product film with 3D panels, a chat passage and a star; no voice bars and a studio watermark.",
+     "moved_from": null
+    },
+    {
+     "id": "d04df1ea43",
+     "url": "https://www.youtube.com/watch?v=LUuAVH5_zb4",
+     "platform": "YouTube",
+     "title": "Fireflies Talk: say it instead of typing it - YouTube",
+     "duration": 136.6,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "A narrated set-up guide with program windows and short title cards.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/238268636515491001/",
+     "platform": "Pinterest",
+     "title": "Voice Record"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/animated-microphone-with-audio-waveform-voice-recording-visualization--592504894772625125/",
+     "platform": "Pinterest",
+     "title": "Animated Microphone with Audio Waveform Voice Recording Visualization"
+    },
+    {
+     "url": "https://x.com/shadcn/status/2114972098515096036",
+     "platform": "X",
+     "title": "A voice-to-text dictation app, with live transcription and edits"
+    },
+    {
+     "url": "https://www.youtube.com/shorts/wdUfK5ySvmw",
+     "platform": "YouTube",
+     "title": "Turn your voice into written content with ElevenAI"
+    }
+   ]
+  },
+  {
+   "slug": "hover-list",
+   "name": "Hover list",
+   "device": "A pointer travels down a list of names; the touched one lights up and its picture opens beside it, then closes for the next.",
+   "look": "Black ground, names in dim grey, the active one white, one bright flat-coloured photo at a time as the only colour.",
+   "pattern": "List rests in the dark; pointer reaches a name; picture turns and grows in; pointer moves on, picture folds away and the next opens; four or five names; back to one; its picture stays and grows; name.",
+   "rhythm": "A little under 1 s per name, picture in 8 to 10 frames and out faster; set the list much larger than in the film seen.",
+   "fits": "Services, menus, work overview, values, product range.",
+   "complexity": 1,
+   "existing_skill": null,
+   "described_from": "film",
+   "status": "keep",
+   "rank": 20,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "535de1a685",
+   "links": [
+    {
+     "id": "535de1a685",
+     "url": "https://id.pinterest.com/pin/57843176449876146/",
+     "platform": "Pinterest",
+     "title": "Image Reveal Hover Effects",
+     "duration": 3.9,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "Small grey names on black; the one under the pointer turns white and a bright photo opens beside it, then closes for the next.",
+     "moved_from": null
+    },
+    {
+     "id": "f89a9af706",
+     "url": "https://x.com/jh3yy/status/1843831102513000768",
+     "platform": "X",
+     "title": "sliding hover tip effect with CSS :has() and anchor positioning ✨",
+     "duration": 28.4,
+     "verdict": "partly",
+     "taste": 5,
+     "seen": "A row of thin icons on white with one label pill that slides along with the pointer; browser recording with settings shown in between.",
+     "moved_from": null
+    },
+    {
+     "id": "1d68dac92d",
+     "url": "https://dribbble.com/shots/27380053-Hover-Image-Mask-Effect-Framer-Portfolio-Interaction",
+     "platform": "Dribbble",
+     "title": "Hover Image Mask Effect",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "76caa47b69",
+     "url": "https://www.youtube.com/watch?v=1TTSWWobIQE",
+     "platform": "YouTube",
+     "title": "Modern User Interface Sound Effects (Copyright Free)",
+     "duration": 64.4,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Sound effect demo with numbers on white and red blocks.",
+     "moved_from": null
+    },
+    {
+     "id": "519e3db5b1",
+     "url": "https://vimeo.com/111038630",
+     "platform": "Vimeo",
+     "title": "Quick clip showing Hover to Reveal functionality in RedCart",
+     "duration": 13,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "One still: a photo shop page with a grid of portraits.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.youtube.com/watch?v=Z6Fh5_PDd9s",
+     "platform": "YouTube",
+     "title": "Image Reveal On Hover"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=t8wbStKfJSk",
+     "platform": "YouTube",
+     "title": "Hover Menu Animation with images"
+    }
+   ]
+  },
+  {
+   "slug": "notification-pile",
+   "name": "Notification pile",
+   "device": "Banners drop in one on another faster and faster until a single tap folds the whole pile into one.",
+   "look": "Soft plain ground, no phone, rounded banners with one short line each, icons as plain colour squares.",
+   "pattern": "One banner, almost polite; second; then a run that stacks to the top edge; hold; one tap and they fold into one card; it reads the calm line; it slides away and the name remains.",
+   "rhythm": "1 s between the first two, then down to 5 frames, 1 s of stillness at the peak, fold in 14 frames.",
+   "fits": "Overload and relief, summaries, focus tools, inbox products.",
+   "complexity": 1,
+   "existing_skill": "motion-lock-screen",
+   "described_from": "idea",
+   "status": "thin",
+   "rank": 21,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "603a413534",
+     "url": "https://dribbble.com/shots/4649283-Tinker-Notification-Bell",
+     "platform": "Dribbble",
+     "title": "Tinker Notification Bell",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "5c528b977f",
+     "url": "https://www.youtube.com/watch?v=7TYqlXiYvIQ",
+     "platform": "YouTube",
+     "title": "Email Notification Counting Up(Motion Graphics) - YouTube",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "9e96a19d25",
+     "url": "https://www.pinterest.com/pin/481885228898367683/",
+     "platform": "Pinterest",
+     "title": "Motion Graphics — Notifications",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "38a38ac2b1",
+     "url": "https://dribbble.com/shots/11161987-Notifications-stack-on-Figma",
+     "platform": "Dribbble",
+     "title": "Notifications stack on Figma",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "a735f57eac",
+     "url": "https://www.pinterest.com/pin/227009637443958323/",
+     "platform": "Pinterest",
+     "title": "Notification Animation Design",
+     "duration": 2.1,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "One yellow speech bubble with a red badge collapses to a line and pops up again; nothing piles up.",
+     "moved_from": null
+    },
+    {
+     "id": "d86fb00cca",
+     "url": "https://x.com/gunnarthedev/status/2041655952592584706",
+     "platform": "X",
+     "title": "Sonner Native is soon getting a major upgrade — stacking toasts",
+     "duration": 30.6,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "A recording of a phone settings page while short messages stack at the edge.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/423408802492688343/",
+     "platform": "Pinterest",
+     "title": "Apple-Style Notification Animation - After Effects"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=efkbKK4j6kY",
+     "platform": "YouTube",
+     "title": "Stacking Notifications with animation"
+    }
+   ]
+  },
+  {
+   "slug": "comment-pins",
+   "name": "Comment pins",
+   "device": "A cursor drops small comment boxes onto a picture or strip, a note is typed in each, and the notes gather around the work.",
+   "look": "Near black ground, one picture in the middle, dark rounded comment boxes, large white outlined cursor, blue only for pins and a send button.",
+   "pattern": "Tab row and cursor; strip of work; Introducing; cursor clicks and a box opens near; note typed and sent; a pin stays; second note spans a longer part; something is marked by hand; three notes sit round one picture; name.",
+   "rhythm": "2 to 3 s a picture, near views while typing, wide views to show the pins, logo 2 s.",
+   "fits": "Feedback, design reviews, agencies, humour about clients.",
+   "complexity": 2,
+   "existing_skill": null,
+   "described_from": "film",
+   "status": "keep",
+   "rank": 22,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "b4c195c756",
+   "links": [
+    {
+     "id": "b4c195c756",
+     "url": "https://x.com/morphic/status/2115453527267131653",
+     "platform": "X",
+     "title": "Morphic on X: \"Introducing Comments on Morphic Compose. Review your edit right on the timeline...\"",
+     "duration": 38.0,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "Black ground, large white cursor; comment boxes open on a film strip, words are typed, then notes gather around one picture and the logo ends it.",
+     "moved_from": null
+    },
+    {
+     "id": "699bae8b54",
+     "url": "https://dribbble.com/shots/1867201-Commenting-UI-Interaction-Demo",
+     "platform": "Dribbble",
+     "title": "Commenting UI Interaction Demo",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "4ddb68a882",
+     "url": "https://www.youtube.com/watch?v=tkw5uRpDWtg",
+     "platform": "YouTube",
+     "title": "markup io intro video - YouTube",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "2221ea88dc",
+     "url": "https://dribbble.com/shots/4024686-Writing-a-Comment-Animation",
+     "platform": "Dribbble",
+     "title": "Writing a Comment Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "f60b36efab",
+     "url": "https://dribbble.com/shots/11432469-Ruttl-Teaser-Video",
+     "platform": "Dribbble",
+     "title": "Ruttl Teaser Video",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "15d91e0bdf",
+     "url": "https://x.com/tldraw/status/2118312687512047816",
+     "platform": "X",
+     "title": "tldraw on X: \"You can now leave a comment straight from the right-click menu.\"",
+     "duration": 22.1,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A screen recording of a drawing tool, first the old and then the new way to add a comment.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.youtube.com/watch?v=aesGJqtdnD8",
+     "platform": "YouTube",
+     "title": "New Feature: Frase Commenting System"
+    },
+    {
+     "url": "https://x.com/WesRoth/status/2115254726014972075",
+     "platform": "X",
+     "title": "Cursor has added Annotate to Design Mode"
+    }
+   ]
+  },
+  {
+   "slug": "one-big-toggle",
+   "name": "One big toggle",
+   "device": "One large switch in the middle is flipped and the whole picture, inside and around it, turns to its opposite.",
+   "look": "Two grounds in strict opposition, violet night and orange day in the film seen; for this taste use two flat colours and leave out the landscape.",
+   "pattern": "Switch rests on the first side; knob crosses and shadow, ground and content turn with it; rest; back; a few pairs of words; a hesitation half way; it stays on the good side; knob becomes the dot in the name.",
+   "rhythm": "State held about 1.6 s, crossing 10 to 12 frames, at most two ground changes in a second, final state 3 s.",
+   "fits": "Before and after, on or off choices, simple switching offers.",
+   "complexity": 1,
+   "existing_skill": null,
+   "described_from": "film",
+   "status": "keep",
+   "rank": 23,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "64ff009aad",
+   "links": [
+    {
+     "id": "64ff009aad",
+     "url": "https://www.pinterest.com/pin/animated-daynight-toggle-switch-by-howard-pinsky--842032461561229232/",
+     "platform": "Pinterest",
+     "title": "Day/Night Toggle Switch Animation - Micro-Interaction Design",
+     "duration": 3.5,
+     "verdict": "match",
+     "taste": 5,
+     "seen": "A big switch in the middle; its knob crosses and the whole picture turns from violet night to orange day. The landscape is more drawn than the taste wants.",
+     "moved_from": null
+    },
+    {
+     "id": "4f48211e8c",
+     "url": "https://www.behance.net/gallery/117179659/Day-And-Night-Toggle-Switch-GIF-Animation?locale=en_US",
+     "platform": "Behance",
+     "title": "Day And Night Toggle Switch GIF Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "2c10f4d68a",
+     "url": "https://www.tiktok.com/@janm_ux/video/7489378111251942678",
+     "platform": "TikTok",
+     "title": "Animating toggle switcher in @phasecommunity",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "99894e73a7",
+     "url": "https://dribbble.com/shots/4733163-On-Off-Switch-Animation",
+     "platform": "Dribbble",
+     "title": "On/Off Switch Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "13343fade1",
+     "url": "https://dribbble.com/shots/3825183-On-Off-Toggle-Interaction",
+     "platform": "Dribbble",
+     "title": "On/Off Toggle Interaction",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "28242f4b5f",
+     "url": "https://www.pinterest.com/pin/light-dark-mode-toggle-switcher-by--402368547978894146/",
+     "platform": "Pinterest",
+     "title": "Light / Dark Mode Toggle Switcher",
+     "duration": 0.1,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "A small switch with a sun on white; the picture never changes.",
+     "moved_from": null
+    },
+    {
+     "id": "6ce8b51da6",
+     "url": "https://www.youtube.com/watch?v=EIYmAd-ZSPA",
+     "platform": "YouTube",
+     "title": "Typography Slide Deck — Movie-Style Text Slide Reel (Ae, Pr, Dr, FCPX)",
+     "duration": 60.4,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "A template shop reel with watermarked plant drawings and fire.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.youtube.com/watch?v=kkwUOW7LOPk",
+     "platform": "YouTube",
+     "title": "Dark Mode Toggle UI Animation"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=JzmeMu3X2hM",
+     "platform": "YouTube",
+     "title": "Toggle Switch Design"
+    }
+   ]
+  },
+  {
+   "slug": "wire-the-nodes",
+   "name": "Wire the nodes",
+   "device": "A cursor pulls a cable from one small card to the next and a signal runs down the line each time a joint closes.",
+   "look": "Pale ground with a faint dot pattern, three or four cards with one word each, thin curved lines, one accent dot as the signal.",
+   "pattern": "One card alone; cable pulled out and dangling; second card arrives and takes it; dot travels; a third and fourth join; camera eases back to show the whole path; dot arrives at the last card, which is the brand.",
+   "rhythm": "One joint each 2 s, dot travel 0.7 s, final run through all cards in 2 s without a cut.",
+   "fits": "Automation, integrations, workflows, how it works.",
+   "complexity": 2,
+   "existing_skill": null,
+   "described_from": "idea",
+   "status": "thin",
+   "rank": 24,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "0ea5a94e6a",
+     "url": "https://it.pinterest.com/pin/352336370871097078/",
+     "platform": "Pinterest",
+     "title": "2D Network Node Animation",
+     "duration": 5.0,
+     "verdict": "partly",
+     "taste": 5,
+     "seen": "Blue and red dots on white burst out and are joined by thin lines, then fall back to one point; no cable is pulled and no cards.",
+     "moved_from": null
+    },
+    {
+     "id": "73703a265a",
+     "url": "https://x.com/ltx_io/status/2052429654942973953",
+     "platform": "X",
+     "title": "Introducing Flows A node-based canvas inside LTX Studio",
+     "duration": 40.9,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "Between scenes of a man with a boulder, dark panels joined by violet curves appear with a word on top.",
+     "moved_from": null
+    },
+    {
+     "id": "8e5f92af9a",
+     "url": "https://vimeo.com/47876966",
+     "platform": "Vimeo",
+     "title": "Zapier - Integrate your apps!",
+     "duration": 81,
+     "verdict": "still",
+     "taste": 5,
+     "seen": "One still: an app tile and the words plus you equals awesome on an orange ground; no wires visible.",
+     "moved_from": null
+    },
+    {
+     "id": "066419bdf9",
+     "url": "https://x.com/mrunfiltered_x/status/1975051621848797480",
+     "platform": "X",
+     "title": "Visual Canvas: Drag nodes onto a responsive canvas, connect them like a flowchart, and preview in real-time.",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "abd75b69fe",
+     "url": "https://www.youtube.com/watch?v=q0syD41IFas",
+     "platform": "YouTube",
+     "title": "3d animation reel 22-23",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "ee10966043",
+     "url": "https://dribbble.com/shots/23093446-Automation-Workflow-Builder",
+     "platform": "Dribbble",
+     "title": "Automation Workflow Builder",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "5be101ecf4",
+     "url": "https://x.com/n8n_io/status/1935351988218167766",
+     "platform": "X",
+     "title": "Complex workflow? Break it down into sub-workflows for better performance and easier re-use.",
+     "duration": 16.9,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A tilted recording of a crowded automation program.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/598978819169803386/",
+     "platform": "Pinterest",
+     "title": "Appmixer: Connect your anything."
+    },
+    {
+     "url": "https://www.pinterest.com/pin/800022321345563152/",
+     "platform": "Pinterest",
+     "title": "Automations software design"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=HRGhZc6yqMo",
+     "platform": "YouTube",
+     "title": "Connection Effects in Vyuh Node Flow"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=BmG36o3S61c",
+     "platform": "YouTube",
+     "title": "Introducing Scenario Nodes"
+    }
+   ]
+  },
+  {
+   "slug": "card-deck-shuffle",
+   "name": "Card deck shuffle",
+   "device": "The front card of a small stack is swiped aside, tilts slightly, slips behind, and the next one steps forward.",
+   "look": "White or very pale ground, three cards shown by thin edges below the front one, one picture or line per card, three small dots as counter.",
+   "pattern": "Deck lands; front card read; swiped; next steps forward; swiped; a quick run back through the stack; one card stays, comes forward alone and carries the name.",
+   "rhythm": "Card about 1 s in the film seen, 1.5 s with text; swipe 12 to 14 frames.",
+   "fits": "Tips, testimonials without names, features, reasons.",
+   "complexity": 1,
+   "existing_skill": "motion-trading-cards",
+   "described_from": "film",
+   "status": "keep",
+   "rank": 25,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "f4dd12f8e4",
+   "links": [
+    {
+     "id": "f4dd12f8e4",
+     "url": "https://www.pinterest.com/pin/card-stack-swipe-microinteraction-by-mahima-mahajan-on-dribbble--407435097551860347/",
+     "platform": "Pinterest",
+     "title": "Card Stack Swipe Micro-Interaction",
+     "duration": 7.9,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "A stack of three recipe cards on a white screen; the front card is swiped aside, tilts, goes behind and the next steps forward.",
+     "moved_from": null
+    },
+    {
+     "id": "0cdb3340b1",
+     "url": "https://dribbble.com/shots/3805859-Card-stack-UI-interaction",
+     "platform": "Dribbble",
+     "title": "Card stack UI interaction",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "a892f6b6e7",
+     "url": "https://www.pinterest.com/pin/375065475197076010/",
+     "platform": "Pinterest",
+     "title": "Card Stack Animation - 2",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "2e089635fd",
+     "url": "https://dribbble.com/shots/12202960-Interaction-27-The-Card-Stack-Manager",
+     "platform": "Dribbble",
+     "title": "Interaction #27. The Card Stack Manager",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "049d3611b7",
+     "url": "https://www.youtube.com/watch?v=GRN0BeTZ1AY",
+     "platform": "YouTube",
+     "title": "Slide Puzzle",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "a309bb58df",
+     "url": "https://www.pinterest.com/pin/card-stack-with-multiple-reveal-animation--413768284499802295/",
+     "platform": "Pinterest",
+     "title": "Card Stack with multiple reveal animation",
+     "duration": 7.8,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "A web demo in which small photo stacks fan out into rows under the pointer; no deck is worked through.",
+     "moved_from": null
+    },
+    {
+     "id": "ea739dd1db",
+     "url": "https://www.youtube.com/watch?v=Qz67drZbwkA",
+     "platform": "YouTube",
+     "title": "Mystical tarot cards animation | Tarot Card | Animation | Motion Graphics | 2024",
+     "duration": 38.6,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Ornate golden symbols and turning tarot cards on black.",
+     "moved_from": null
+    },
+    {
+     "id": "c2ed4806b8",
+     "url": "https://www.youtube.com/watch?v=ni5ahRDyloU",
+     "platform": "YouTube",
+     "title": "Intro Card Reel 2017",
+     "duration": 81.7,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "A reel of loud logo intros with neon, glitch and metal letters.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.youtube.com/watch?v=T9KCxdkb4h0",
+     "platform": "YouTube",
+     "title": "Interactive Stack of Cards You Can Shuffle By Swiping In Figma"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=FW0VdAYF8ro",
+     "platform": "YouTube",
+     "title": "This 3D Sticky Card Stack Just Peels Off One by One"
+    }
+   ]
+  },
+  {
+   "slug": "slider-in-charge",
+   "name": "Slider in charge",
+   "device": "A slider is dragged and the word above follows its value live in weight, width, size or spacing.",
+   "look": "Plain ground, one variable sans word, a thin track with a round knob in the accent, no numbers.",
+   "pattern": "Thin word at zero; slow drag and it gains weight; back a little; a second slider changes width; overdone and comic at the far end; settles at just right; the track shortens to underline the name.",
+   "rhythm": "Continuous moves of 1.5 to 2 s with soft stops, one fast sweep, few hard cuts.",
+   "fits": "Control, balance, dosage, pricing by use, finding the right level.",
+   "complexity": 1,
+   "existing_skill": null,
+   "described_from": "idea",
+   "status": "thin",
+   "rank": 26,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "01d185b6f7",
+     "url": "https://www.pinterest.com/pin/74168725107970942/",
+     "platform": "Pinterest",
+     "title": "Happy Rating Slider",
+     "duration": 3.3,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "A yellow bar fills on white and the stars above it light up with it, then confetti; the picture obeys the bar but it is no word.",
+     "moved_from": null
+    },
+    {
+     "id": "004c80fdf7",
+     "url": "https://dribbble.com/shots/7897516-Variable-font-animation",
+     "platform": "Dribbble",
+     "title": "Variable font animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "82cd775fb8",
+     "url": "https://www.pinterest.com/pin/71-variable-font-animation--1107252258364671315/",
+     "platform": "Pinterest",
+     "title": "Variable Font Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "064da39627",
+     "url": "https://dribbble.com/shots/5399732-Volume-control",
+     "platform": "Dribbble",
+     "title": "Volume control",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "505e8de469",
+     "url": "https://dribbble.com/shots/4701377-Volume-slider-interaction",
+     "platform": "Dribbble",
+     "title": "Audio player volume control interaction",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "9b400baaf5",
+     "url": "https://www.youtube.com/watch?v=fJeOXrCCRZ0",
+     "platform": "YouTube",
+     "title": "Motion Graphics Product Slide sow in After effects",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "a0145dfd00",
+     "url": "https://dribbble.com/shots/15005195-Compression-Animated-Typeface",
+     "platform": "Dribbble",
+     "title": "Compression - Animated Typeface",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "f8414b91b7",
+     "url": "https://www.youtube.com/watch?v=Ac4-CDOa3zs",
+     "platform": "YouTube",
+     "title": "Carousel Animation After Effects | Dynamic Profile Card & Image Slideshow Animations",
+     "duration": 24.1,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A template preview with rows and a ball of portrait cards.",
+     "moved_from": null
+    },
+    {
+     "id": "a2ca309041",
+     "url": "https://www.youtube.com/watch?v=y5AOeuMIxrI",
+     "platform": "YouTube",
+     "title": "Custom Web Design -  Motion Graphic Scroll Using Slider Revolution Plugin",
+     "duration": 19.1,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A recording of a web page with a phone and green text boxes.",
+     "moved_from": null
+    },
+    {
+     "id": "8d29f71eb8",
+     "url": "https://www.youtube.com/watch?v=zLfFHDU2T-4",
+     "platform": "YouTube",
+     "title": "Simple Glossy Slider Logo - Apple Motion - After Effects Project Files - Videohive",
+     "duration": 29.4,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "A template shop logo preview with glass bars and light flares.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/gifs--603975000066341411/",
+     "platform": "Pinterest",
+     "title": "Slider UI - Micro Interaction Design"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/91760911138429165/",
+     "platform": "Pinterest",
+     "title": "RangeSliderComponent for Framer Library"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=aWZUS59HVsQ",
+     "platform": "YouTube",
+     "title": "Variable Font Kinetic Type Animation"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=VEJB31Kk8x8",
+     "platform": "YouTube",
+     "title": "Flexible Variable Font"
+    }
+   ]
+  },
+  {
+   "slug": "wireframe-fills-in",
+   "name": "Wireframe fills in",
+   "device": "Grey boxes find their places and are then filled one by one until the finished screen or poster stands there.",
+   "look": "White ground, pale grey blocks with even radius, then real type and one accent colour come in.",
+   "pattern": "One grey box; it divides into a layout; blocks shift into order; headline fills; picture block fills; button gets the colour; all rests as one design; everything but the headline leaves; name.",
+   "rhythm": "Blocks 5 frames apart, 1 s order check, fills 0.6 s each, finished layout 2 s.",
+   "fits": "Web design, templates, planning, from idea to finished.",
+   "complexity": 2,
+   "existing_skill": null,
+   "described_from": "idea",
+   "status": "thin",
+   "rank": 27,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "ffdc1b5133",
+     "url": "https://in.pinterest.com/pin/920493611353328674/",
+     "platform": "Pinterest",
+     "title": "pisces design on Instagram: \"From a simple wireframe to a polished UI/UX design! Watch the transformation unfold...\" [Video]",
+     "duration": 6.4,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "A grey phone wireframe is wiped from right to left into the finished brown shop screen.",
+     "moved_from": null
+    },
+    {
+     "id": "9f2423ccad",
+     "url": "https://de.pinterest.com/pin/wireframe-to-ui-design-with-smooth-transitions--959196420616476718/",
+     "platform": "Pinterest",
+     "title": "Wireframe to UI Design with Smooth Transitions",
+     "duration": 7.1,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "A scribbled page plan blurs for a moment and becomes the finished web page, twice.",
+     "moved_from": null
+    },
+    {
+     "id": "685b8ec049",
+     "url": "https://dribbble.com/shots/21032796-Qamarero-Wireframes-to-UI-animation",
+     "platform": "Dribbble",
+     "title": "Qamarero — Wireframes to UI animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "d7698ac800",
+     "url": "https://dribbble.com/shots/1999440-Preload-Wireframe",
+     "platform": "Dribbble",
+     "title": "Preload Wireframe",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "2bfe4e8734",
+     "url": "https://www.pinterest.com/pin/95771929554118074/",
+     "platform": "Pinterest",
+     "title": "Wireframe Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "6e4f3faa5e",
+     "url": "https://www.behance.net/gallery/37820527/Wireframe-Design-Deployment-(Gif-Animation)",
+     "platform": "Behance",
+     "title": "Wireframe-Design-Deployment (Gif Animation)",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "3e014e8ed0",
+     "url": "https://www.youtube.com/watch?v=D1yBndzgQbg",
+     "platform": "YouTube",
+     "title": "Maya Motion Graphics, Type animation.",
+     "duration": 6.6,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Loud 3D letters over a street picture in false colours.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/542261611392051870/",
+     "platform": "Pinterest",
+     "title": "Wireframe animation"
+    },
+    {
+     "url": "https://x.com/motiondotdev/status/2032820543880081741",
+     "platform": "X",
+     "title": "New Motion+ example: Skeleton"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Xxi-MI3k8o8",
+     "platform": "YouTube",
+     "title": "Create wireframe and add skeleton animation in figma"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=cytP1Lo8NW4",
+     "platform": "YouTube",
+     "title": "cursor-swarm.js: Multi-Cursor Page Build Animation"
+    }
+   ]
+  },
+  {
+   "slug": "drag-the-divider",
+   "name": "Drag the divider",
+   "device": "A thin line with a round handle is dragged over one picture and changes grey into colour along a clean edge.",
+   "look": "The same full-frame picture twice in exact register, one white hairline with a round handle and two small arrows.",
+   "pattern": "Picture split in the middle; drag to one side, grey; to the other, colour; back to the middle; next picture; same move faster; third; last one stays in the good state; handle becomes the dot in the name.",
+   "rhythm": "About 7 s a picture in the film seen, better 3 to 4 s; each drag 1 s with a soft stop at both ends.",
+   "fits": "Redesign, clean-up, before and after, editing services.",
+   "complexity": 1,
+   "existing_skill": "motion-versus-split",
+   "described_from": "film",
+   "status": "keep",
+   "rank": 28,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "1f5c821f49",
+   "links": [
+    {
+     "id": "1f5c821f49",
+     "url": "https://ru.pinterest.com/pin/623959723433905839/",
+     "platform": "Pinterest",
+     "title": "Comparison Slider Animation in Figma",
+     "duration": 21.5,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "Three full-frame photos, each split by a thin white line with a round handle that is dragged between grey and colour.",
+     "moved_from": null
+    },
+    {
+     "id": "07ce211398",
+     "url": "https://www.pinterest.com/pin/before-and-after-video-comparison-slider-animation-using-html5--322781498282380678/",
+     "platform": "Pinterest",
+     "title": "Before And After Video Comparison Slider Animation Using HTML5",
+     "duration": 5.5,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "A lake picture in two colourings with a straight edge that follows the pointer from side to side, in a plain web demo.",
+     "moved_from": null
+    },
+    {
+     "id": "111ffd4c85",
+     "url": "https://x.com/eyupyusufa/status/2051382859236069437",
+     "platform": "X",
+     "title": "X post: \"...you can drag a slider to compare the before and after, live.\"",
+     "duration": 29.8,
+     "verdict": "partly",
+     "taste": 3,
+     "seen": "A picture library app; for some moments a white line is dragged across a portrait between photo and drawing.",
+     "moved_from": null
+    },
+    {
+     "id": "d6a6ed48d3",
+     "url": "https://dribbble.com/shots/13912067-Before-After-Slider-Appivo-old-vs-new-process",
+     "platform": "Dribbble",
+     "title": "Before/After Slider - Appivo old vs new process",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "a2f6cc44fb",
+     "url": "https://dribbble.com/shots/13476909-Remodelmate-Before-After",
+     "platform": "Dribbble",
+     "title": "Remodelmate Before/After",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "ac8bdf6ae5",
+     "url": "https://www.youtube.com/watch?v=IJ-UzmU6OCA&xstg=CAMSBhUDzO3xHw%3D%3D",
+     "platform": "YouTube",
+     "title": "Introducing Before After. Compare anything, beautifully. - YouTube",
+     "duration": 1210.8,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Two people talking in a video call and a glimpse of an app window.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/723250021398340031/",
+     "platform": "Pinterest",
+     "title": "Image Comparison Slide Using jQuery and CSS"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/502081058466500385/",
+     "platform": "Pinterest",
+     "title": "Before and After Slider"
+    }
+   ]
+  },
+  {
+   "slug": "bubbles-only-chat",
+   "name": "Two bubbles, empty ground",
+   "device": "A dialogue is told with nothing but two kinds of bubbles and typing dots on an empty ground.",
+   "look": "One flat ground, grey and accent bubbles, large type, never more than three bubbles in the picture.",
+   "pattern": "Dots; first question; short answer; dots that start and stop; an awkward long bubble; a one-word reply; the bubble with the promise grows; it becomes the ground for the name.",
+   "rhythm": "Dots 0.6 to 1.2 s, bubbles rise in 10 frames, reading time plus 0.4 s, one long silence for the joke.",
+   "fits": "Dialogue, objections, support, dry humour.",
+   "complexity": 1,
+   "existing_skill": "motion-chat-story",
+   "described_from": "idea",
+   "status": "thin",
+   "rank": 29,
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "31f2bea775",
+     "url": "https://www.pinterest.com/pin/check-out-this-cool-typing-status-animation--10133167902810705/",
+     "platform": "Pinterest",
+     "title": "Check out this cool Typing Status animation",
+     "duration": 1.4,
+     "verdict": "partly",
+     "taste": 7,
+     "seen": "One pale pill with three blue dots that rise and fade in turn on white; the typing sign alone, no dialogue.",
+     "moved_from": null
+    },
+    {
+     "id": "5fa947f59a",
+     "url": "https://www.pinterest.com/pin/chat-animation--405394403971150112/",
+     "platform": "Pinterest",
+     "title": "Chat Animation",
+     "duration": 2.1,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "A small teal chat window in which two short replies pop in; a dialogue, but inside an app frame and with tiny text.",
+     "moved_from": null
+    },
+    {
+     "id": "ad1522280e",
+     "url": "https://mx.pinterest.com/pin/957789045754384934/",
+     "platform": "Pinterest",
+     "title": "Chat motion concept",
+     "duration": 11.7,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "A white phone chat with blank green and grey bubbles rising one by one; a dialogue sign without words, inside a phone.",
+     "moved_from": "prompt-box"
+    },
+    {
+     "id": "9a1e8623ab",
+     "url": "https://dribbble.com/shots/3987561-Tribe-Typing-Indicator-Animation",
+     "platform": "Dribbble",
+     "title": "Tribe — Typing Indicator Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "35923fc232",
+     "url": "https://dribbble.com/shots/3454486-Chat-Bubble-Animation",
+     "platform": "Dribbble",
+     "title": "Chat Bubble Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "ef34b6fc88",
+     "url": "https://dribbble.com/shots/10759295-Interaction-chat-send-message-animation",
+     "platform": "Dribbble",
+     "title": "Interaction - chat \"send message\" animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "97eecab0cf",
+     "url": "https://vimeo.com/429821610",
+     "platform": "Vimeo",
+     "title": "UI Motion design - messaging system",
+     "duration": 9,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "One still: a phone wireframe with a pale warning bar between grey text lines; no chat bubbles.",
+     "moved_from": null
+    },
+    {
+     "id": "9a5c1df109",
+     "url": "https://www.youtube.com/watch?v=2mRlUWNIPzo",
+     "platform": "YouTube",
+     "title": "Welcome - animation",
+     "duration": 10.1,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "A gold ornamental frame draws itself around the word Welcome on black.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/text-message-bubble-animation--10203536644617334/",
+     "platform": "Pinterest",
+     "title": "Text Message Bubble Animation Tutorial"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=-WftH3OUdT8",
+     "platform": "YouTube",
+     "title": "Text Message Effect"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=Hv8dMWBl6nI",
+     "platform": "YouTube",
+     "title": "Apple style text message bubbles in After Effects"
+    }
+   ]
+  },
+  {
+   "slug": "filter-to-one",
+   "name": "Filter down to one",
+   "device": "A screen full of words is narrowed by each typed letter or tapped filter until a single one is left.",
+   "look": "White ground, words in an even grid or list, one small filter field, those that drop out go pale and then close the gap.",
+   "pattern": "Full field of words; first letter typed, half go; second, a handful; the rest slide together; one word remains and moves to the centre; it grows; becomes the promise and then the name.",
+   "rhythm": "Full field 1.5 s, each filter step 0.8 s with a soft regroup, last word held 2 s.",
+   "fits": "Focus, choosing, search, recruiting, cutting through noise.",
+   "complexity": 2,
+   "existing_skill": "motion-search-bar",
+   "described_from": "idea",
+   "status": "drop",
+   "rank": null,
+   "drop_reason": "Twin: typing that narrows a list to one row is what the best command-palette film already shows, and the repo has motion-search-bar.",
+   "twin_of": "command-palette",
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "41c2b44db1",
+     "url": "https://dribbble.com/shots/7245897-Filter-Interaction",
+     "platform": "Dribbble",
+     "title": "Filter Interaction",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "7aa2c2198a",
+     "url": "https://dribbble.com/shots/3465279-Search-Bar-With-Autocomplete",
+     "platform": "Dribbble",
+     "title": "Search Bar With Autocomplete",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "ef853c3fe0",
+     "url": "https://x.com/raindrop_io/status/1283305541708767239",
+     "platform": "X",
+     "title": "Search as you type support!",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "be710d1236",
+     "url": "https://pt.pinterest.com/pin/479703797813961425/",
+     "platform": "Pinterest",
+     "title": "Search Input Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "fb67f1d992",
+     "url": "https://dribbble.com/shots/2761885-Results-Filter-Animation",
+     "platform": "Dribbble",
+     "title": "Results Filter Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "code-and-result",
+   "name": "Code and result",
+   "device": "A short value is changed on one half of the frame and the shape on the other half obeys at once.",
+   "look": "Two calm halves, one line of monospaced text and one flat shape or word, a single accent shared by the value and the shape.",
+   "pattern": "Shape at default; value changed, corner rounds; another, colour turns; another, space opens; one wrong value and quick undo; the final value makes the shape the logo; halves merge into one ground.",
+   "rhythm": "One change each 1.2 s, answer within 3 frames, wrong value held 0.6 s.",
+   "fits": "Developer tools, precision, small changes with visible effect.",
+   "complexity": 2,
+   "existing_skill": null,
+   "described_from": "idea",
+   "status": "drop",
+   "rank": null,
+   "drop_reason": "No film shows it: the seen links are talking heads, a player concept and a code card that works differently. The film-backed form of the idea is code-makes-room.",
+   "twin_of": "code-makes-room",
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "f355fc1639",
+     "url": "https://www.pinterest.com/pin/245798092159744378/",
+     "platform": "Pinterest",
+     "title": "Lovisdotio/motion2code: Skills for coding agents:",
+     "duration": 4.0,
+     "verdict": "wrong",
+     "taste": 5,
+     "seen": "A colourful player concept with a turning disc of flat shapes and a list that turns into text lines; no value is changed.",
+     "moved_from": null
+    },
+    {
+     "id": "4a45de0b6d",
+     "url": "https://x.com/GabriellaHach/status/2118018231013175616",
+     "platform": "X",
+     "title": "We built what you wished Figma could be.",
+     "duration": 106.8,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "People speaking to camera, serif slogans beside painted flowers and views of an app.",
+     "moved_from": null
+    },
+    {
+     "id": "d8e32c500a",
+     "url": "https://vimeo.com/135709157",
+     "platform": "Vimeo",
+     "title": "Webflow: Design websites. Don't code them.",
+     "duration": 93,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "One still: a man at a desk in front of a large yellow shop page.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "segmented-switch",
+   "name": "Segmented switch",
+   "device": "A small bar with two to four labels stays put; its thumb slides and the picture above changes with it.",
+   "look": "Neutral ground, one grey bar with a white thumb, a single object or line above, content moves the same way as the thumb.",
+   "pattern": "Bar and first view; thumb slides, second view; third view; quick return to compare; thumb stretches over all labels; bar becomes one pill with the name.",
+   "rhythm": "View 1.5 to 2 s, slide 12 frames, one quick back and forth of 0.5 s each.",
+   "fits": "Plans, modes, monthly or yearly, one product for several people.",
+   "complexity": 1,
+   "existing_skill": null,
+   "described_from": "idea",
+   "status": "drop",
+   "rank": null,
+   "drop_reason": "Twin of the big toggle: one thumb slides and the picture changes. The only film seen shows bare controls and no picture that answers.",
+   "twin_of": "one-big-toggle",
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "e97202508e",
+     "url": "https://www.pinterest.com/pin/ui-animation--886505507888389912/",
+     "platform": "Pinterest",
+     "title": "TTSegmentedControl: Elegant, Customizable iOS Component",
+     "duration": 16.1,
+     "verdict": "partly",
+     "taste": 3,
+     "seen": "A phone page with several choice bars whose coloured thumb slides under the pointer; nothing else changes.",
+     "moved_from": null
+    },
+    {
+     "id": "34d4510982",
+     "url": "https://dribbble.com/shots/976474-Animated-sliding-tab-bar",
+     "platform": "Dribbble",
+     "title": "Animated sliding tab bar",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "6a2d30de5e",
+     "url": "https://dribbble.com/shots/3140009-Tab-Switch-Animation",
+     "platform": "Dribbble",
+     "title": "Tab Switch Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "9eb7f485bb",
+     "url": "https://www.pinterest.com/pin/484488872418358917/",
+     "platform": "Pinterest",
+     "title": "CSS Animated Segmented Control With Sliding Effect",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "5951bf77fc",
+     "url": "https://dribbble.com/shots/15136796-Tab-bar-slide-animation-in-Figma",
+     "platform": "Dribbble",
+     "title": "Tab bar slide animation in Figma",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "ef96518dea",
+     "url": "https://dribbble.com/shots/2473987-Navbar-Segmented-Controls-Animation",
+     "platform": "Dribbble",
+     "title": "Navbar Segmented Controls Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "f2792f0e69",
+     "url": "https://www.youtube.com/watch?v=-Yqo3vhbEuo",
+     "platform": "YouTube",
+     "title": "ONYX AI Matte v2.5 — Auto Tracking, 5 Pipeline Modes & Multi-Object Segmentation | OFX Plugin",
+     "duration": 31.6,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "An advert for a masking tool with program recordings.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "form-as-sentence",
+   "name": "Form that reads as a sentence",
+   "device": "Blank fields in a sentence fill in one by one and the finished form is the message.",
+   "look": "Pale ground, large sentence with underlined blanks, answers in the accent, caret jumps from field to field.",
+   "pattern": "Sentence with three blanks; first filled by typing; second from a small menu; third is left blank a moment too long; filled; send button presses; the form closes up to a clean line; name.",
+   "rhythm": "Field 1 to 1.5 s, jump 6 frames, held blank 1 s, complete sentence 2 s.",
+   "fits": "Lead forms, personal offers, simple sign-up, tell us what you need.",
+   "complexity": 1,
+   "existing_skill": null,
+   "described_from": "idea",
+   "status": "drop",
+   "rank": null,
+   "drop_reason": "Twin of typing in place: fields filled by a caret. The only fitting film is an ordinary form, and no sentence form was seen.",
+   "twin_of": "caret-types-and-deletes",
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "7b9cac7e11",
+     "url": "https://www.pinterest.com/pin/animated-signup-form-with-shrinking-input-labels--318770479865611204/",
+     "platform": "Pinterest",
+     "title": "Animated Signup Form with Shrinking Input Labels",
+     "duration": 9.6,
+     "verdict": "partly",
+     "taste": 5,
+     "seen": "Dark grey ground, two thin lines with labels that shrink as a name is typed, then an outlined button fills white; a form, not a sentence.",
+     "moved_from": null
+    },
+    {
+     "id": "c8ecb29d69",
+     "url": "https://dribbble.com/shots/4882258-Natural-Language-Form-Input",
+     "platform": "Dribbble",
+     "title": "Natural Language Form Input",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "48ca8174b0",
+     "url": "https://dribbble.com/shots/23686321-Microinteraction-Animation-Text-Field-Input",
+     "platform": "Dribbble",
+     "title": "Microinteraction Animation - Text Field Input",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "2c9dd6e922",
+     "url": "https://www.pinterest.com/pin/338684834447629704/",
+     "platform": "Pinterest",
+     "title": "Natural Language Form with Custom Input Elements",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "a0d857e444",
+     "url": "https://dribbble.com/shots/12084114-Interactive-form-UI-animation",
+     "platform": "Dribbble",
+     "title": "Interactive form UI animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "3447f91d0f",
+     "url": "https://www.youtube.com/watch?v=lHloiXN6mcQ",
+     "platform": "YouTube",
+     "title": "Motion Graphics Portfolio (name removed)",
+     "duration": 65.0,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "A personal showreel with slides, cartoon pictures and clips.",
+     "moved_from": null
+    },
+    {
+     "id": "30ca0f2303",
+     "url": "https://www.pinterest.com/pin/input-field-placeholder-to-label-transition--382383824616740647/",
+     "platform": "Pinterest",
+     "title": "Input Field Placeholder to Label Transition",
+     "duration": 5.0,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A web form in script type on violet; two fields are typed in and the labels slide up.",
+     "moved_from": null
+    },
+    {
+     "id": "3771c90d40",
+     "url": "https://www.youtube.com/watch?v=AGKxWhfQFvQ",
+     "platform": "YouTube",
+     "title": "Motion graphics and video-content production",
+     "duration": 30.4,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "A reel of stage shows, particles and concert screens.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "one-line-loader",
+   "name": "One line loads",
+   "device": "A thin bar or ring fills through the whole film and the words around it react to how far it is.",
+   "look": "Very empty ground, one hairline track, accent fill, one short line of small type beneath.",
+   "pattern": "Track appears with a word; fill starts; words change at each quarter; it sticks just before the end; a dry line about waiting; it finishes in one go; the full bar becomes the underline of the name.",
+   "rhythm": "Even slow fill of 10 to 15 s, words every 2 to 3 s, stop of 1.5 s, finish in 10 frames.",
+   "fits": "Patience, preparation, countdown to launch, progress.",
+   "complexity": 1,
+   "existing_skill": "motion-loading-screen",
+   "described_from": "idea",
+   "status": "drop",
+   "rank": null,
+   "drop_reason": "The repo already has motion-loading-screen for this device, and every film seen was a personal portfolio reel.",
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "b89d4509ab",
+     "url": "https://dribbble.com/shots/3010005-Progress-bar-micro-interaction",
+     "platform": "Dribbble",
+     "title": "Progress bar micro interaction",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "13682a3416",
+     "url": "https://dribbble.com/shots/801531-Loading-bar-animated",
+     "platform": "Dribbble",
+     "title": "Loading bar (animated)",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "b3960fb9f3",
+     "url": "https://in.pinterest.com/pin/loading-bar-animation-0100-on-black-background--605804587413432822/",
+     "platform": "Pinterest",
+     "title": "Loading Bar Animation 0-100 on Black Background",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the address could not be opened or holds no video.",
+     "moved_from": null
+    },
+    {
+     "id": "c6abe46f0e",
+     "url": "https://dribbble.com/shots/22393402-Counter-Loading-Animation-Figma",
+     "platform": "Dribbble",
+     "title": "Counter-Loading Animation Figma",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "f5e960d7b1",
+     "url": "https://www.behance.net/gallery/66879333/Loader-Animation",
+     "platform": "Behance",
+     "title": "Loader Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "7ad57ca941",
+     "url": "https://dribbble.com/shots/24735118-Download-Progress-Animation",
+     "platform": "Dribbble",
+     "title": "Download Progress Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the site refuses automated visits.",
+     "moved_from": null
+    },
+    {
+     "id": "e08e39c0de",
+     "url": "https://www.youtube.com/watch?v=LgU7yuPqdao",
+     "platform": "YouTube",
+     "title": "CV Motion Graphic | Portfolio | After Effect cc 2020",
+     "duration": 37.4,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "An animated curriculum with outlined words, a timeline and skill rings; no single loading line.",
+     "moved_from": null
+    },
+    {
+     "id": "c44bbaf14b",
+     "url": "https://www.youtube.com/watch?v=JwyNWrxmfnU",
+     "platform": "YouTube",
+     "title": "Short motion graphics portfolio | Self introduction video | After effect",
+     "duration": 20.0,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A personal introduction in pastel colours with software badges and posters.",
+     "moved_from": null
+    },
+    {
+     "id": "ee08f6d86f",
+     "url": "https://www.youtube.com/watch?v=qH-ik_XVius",
+     "platform": "YouTube",
+     "title": "Motion Graphic Portfolio -2022",
+     "duration": 77.1,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "A portfolio reel with cartoon people, logos and scooters.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  }
+ ],
+ "strays": [
+  {
+   "id": "392f5d2621",
+   "suggested_family": "lines-and-structure",
+   "note": "Lime and black flat objects, each turning into the next picture; elegant, no interface."
+  },
+  {
+   "id": "28da7348e4",
+   "suggested_family": "lines-and-structure",
+   "note": "Kept here as icon-changes-state; may also serve one dot or shape as actor."
+  },
+  {
+   "id": "5d05031f20",
+   "suggested_family": "editorial",
+   "note": "Red serif page that slides apart and comes back."
+  }
+ ]
+}
