@@ -1,0 +1,16 @@
+{
+ "title": "Pehla din",
+ "language": "hinglish",
+ "voice_name": "Sanket",
+ "source": "whole sentences of reel 73, see voice-cut.json",
+ "lines": [
+  {"text": "Gym ke pehle din... sabse bhaari weight uthaoge?"},
+  {"text": "Nahi na."},
+  {"text": "Toh naye inbox se, pehle hi din, poori list ko email kyun?"},
+  {"text": "Seedha spam."},
+  {"text": "Warm-up matlab, thoda aaj. Thoda zyada kal."},
+  {"text": "Kuch hafte baad... wahi email. Seedha inbox mein."},
+  {"text": "Mailinfra yeh warm-up khud chalata hai."},
+  {"text": "Free mein start karo. Paise tab, jab kaam kare."}
+ ]
+}
