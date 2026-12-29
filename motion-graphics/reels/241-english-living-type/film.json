@@ -3,7 +3,7 @@
  "comp": "LivingTypeVolume",
  "entry": "src/v4/reel241/entry.ts",
  "frames": 840,
- "rest_from": 768,
+ "rest_from": 764,
  "grounds": [
   [
    "loud",
@@ -569,7 +569,7 @@
    "db": -30
   },
   {
-   "f": 765,
+   "f": 762,
    "s": "glass",
    "note": "C5",
    "db": -29
@@ -591,6 +591,176 @@
    "s": "glass",
    "note": "C5",
    "db": -36
+  }
+ ],
+ "texts": [
+  {
+   "say": "except the filter.",
+   "in": 207,
+   "out": 257,
+   "size": 128,
+   "box": [
+    98,
+    864,
+    774,
+    984
+   ]
+  },
+  {
+   "say": "can I ask you something?",
+   "in": 324,
+   "out": 460,
+   "size": 88,
+   "box": [
+    98,
+    557,
+    856,
+    639
+   ]
+  },
+  {
+   "say": "go on.",
+   "in": 405,
+   "out": 460,
+   "size": 300,
+   "box": [
+    274,
+    822,
+    982,
+    1024
+   ]
+  },
+  {
+   "say": "Cold email",
+   "in": 468,
+   "out": 560,
+   "size": 128,
+   "box": [
+    98,
+    588,
+    537,
+    681
+   ]
+  },
+  {
+   "say": "works at",
+   "in": 477,
+   "out": 560,
+   "size": 128,
+   "box": [
+    98,
+    739,
+    466,
+    831
+   ]
+  },
+  {
+   "say": "this volume.",
+   "in": 486,
+   "out": 560,
+   "size": 156,
+   "box": [
+    98,
+    870,
+    841,
+    982
+   ]
+  },
+  {
+   "say": "From separate domains,",
+   "in": 567,
+   "out": 675,
+   "size": 90,
+   "box": [
+    98,
+    448,
+    982,
+    531
+   ]
+  },
+  {
+   "say": "a few emails,",
+   "in": 585,
+   "out": 677,
+   "size": 150,
+   "box": [
+    98,
+    572,
+    982,
+    694
+   ]
+  },
+  {
+   "say": "a little louder",
+   "in": 603,
+   "out": 679,
+   "size": 150,
+   "box": [
+    98,
+    745,
+    982,
+    854
+   ]
+  },
+  {
+   "say": "each day.",
+   "in": 621,
+   "out": 681,
+   "size": 220,
+   "box": [
+    98,
+    914,
+    982,
+    1117
+   ]
+  },
+  {
+   "say": "Mailinfra.",
+   "in": 684,
+   "out": 840,
+   "size": 204,
+   "box": [
+    98,
+    643,
+    982,
+    792
+   ]
+  },
+  {
+   "say": "sets the volume.",
+   "in": 702,
+   "out": 745,
+   "size": 124,
+   "box": [
+    98,
+    846,
+    982,
+    936
+   ]
+  },
+  {
+   "say": "Start free at mailinfra.co",
+   "in": 747,
+   "out": 840,
+   "size": 88,
+   "box": [
+    98,
+    850,
+    982,
+    915
+   ]
+  },
+  {
+   "say": "Pay only when it works.",
+   "in": 762,
+   "out": 840,
+   "size": 88,
+   "box": [
+    98,
+    961,
+    982,
+    1043
+   ]
   }
  ]
 }

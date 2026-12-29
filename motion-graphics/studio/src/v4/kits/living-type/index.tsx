@@ -137,7 +137,7 @@ export const Stop: FC<{ x: number; y: number; look: Look; fill: string; s?: numb
 export const Block: FC<{ f: number; rows: BlockRow[]; box: { x: number; y: number; w: number; h: number }; look: Omit<Look, "size">; fill: string; gap?: number; stem?: number; act?: (row: number, i: number, ch: string) => Act | undefined; ink?: (row: number, i: number, ch: string) => string | undefined; name?: string; set?: boolean; spread?: number; touch?: boolean }> = (p) => (
   <>
     {packBlock(p.rows, p.box, p.look, { gap: p.gap, stem: p.stem }).map((r) => (
-      <Word key={r.n} f={p.f} text={r.text} row={r.row} size={r.look.size} face={p.look.face} x={r.x} y={r.y} align="l" fill={r.fill ?? p.fill} act={p.act && ((i, ch) => p.act!(r.n, i, ch))} ink={p.ink && ((i, ch) => p.ink!(r.n, i, ch))} block={p.name ?? "block"} edge={p.act ? undefined : [p.box.x, p.box.x + p.box.w]} loose={r.ok ? undefined : Math.round(((r.look.track ?? 0) - (p.look.track ?? 0)) * 1000) / 1000} set={p.set} spread={p.spread} touch={p.touch} />
+      <Word key={r.n} f={p.f} text={r.text} row={r.row} size={r.look.size} face={p.look.face} x={r.x} y={r.y} align="l" fill={r.fill ?? p.fill} act={p.act && ((i, ch) => p.act!(r.n, i, ch))} ink={p.ink && ((i, ch) => p.ink!(r.n, i, ch))} block={p.name ?? "block"} edge={p.act || p.touch ? undefined : [p.box.x, p.box.x + p.box.w]} loose={r.ok ? undefined : Math.round(((r.look.track ?? 0) - (p.look.track ?? 0)) * 1000) / 1000} set={p.set} spread={p.spread} touch={p.touch} />
     ))}
   </>
 );

@@ -24,7 +24,7 @@ const speck = dotOf(setRow(NOBODY, hush), NOBODY.length - 1, L, NY, "l");
 /** Ink on every side at the second shout; at the third it closes everything but one hole. */
 const RUN = 15, WALL = T.loud[2]! + 17;
 const Shout: FC<{ f: number }> = ({ f }) => {
-  const come = T.rows.map((at, n) => (n ? soft(f, at, 9) : 1)), now = soft(f, T.trade, 11);
+  const come = T.rows.map((at, n) => (n ? (f < at ? 0 : mix([1, 0.62, 0.78, 0.96][n]!, 1, soft(f, at, 8))) : 1)), now = soft(f, T.trade, 11);
   const a = soft(f, T.loud[0]!, 11), b = soft(f, T.loud[1]!, 11), c = hand(f, T.loud[2]! - 3, WALL);
   // rows are as high as they can be; every new one takes its room below and pushes the others up
   const h = [mix(200, 330, soft(f, 1, 12)), 250, 250, 250].map((v, n) => mix(v, n === 3 ? 474 : 178, now) * (n === 0 ? mix(1, 250 / 330, come[1]! * (1 - now)) : 1) * come[n]!);
@@ -32,7 +32,7 @@ const Shout: FC<{ f: number }> = ({ f }) => {
   const live = h.filter((v) => v > 6), gap = mix(20, 10, a), sum = live.reduce((s, v) => s + v, 0) + gap * (live.length - 1);
   const g = a * 60, box = { x: 70 - g * 1.6, y: 785 - sum / 2 - g * 2.2, w: 940 + g * 3.2, h: sum + g * 4.4 };
   const rows = ROWS.slice(0, live.length).map((text, n) => ({ text, h: h[n]! / 250 }));
-  const stem = mix(mix(62, 78, now), 96, a), look = { face: "roboto" as const, track: -0.012 };
+  const stem = mix(mix(62, 78, now), 96, a), look = { face: "roboto" as const, track: -0.012, pairs: { EV: 0.02 } };
   const o = packBlock(rows, box, look, { gap, stem }).find((r) => r.text === "BODY");
   const hole = f >= T.loud[1]! && o ? counterOf(o.row, 1, o.x, o.y, "l") : null;
   // louder: nearer and fatter at once, round the hole of the O
@@ -69,7 +69,7 @@ const Nobody: FC<{ f: number }> = ({ f }) => (
 /* ---- 3: the wall was the ink of an i ---- */
 const Quieter: FC<{ f: number }> = ({ f }) => {
   const t = hand(f, T.quieter - 4, T.quieter + 28), out = T.ask - 6;
-  const look: Look = { ...small, size: 150, wght: f < T.quieter + 34 ? mix(1000, 190, hand(f, T.quieter + 6, T.quieter + 32)) : vol(f, 0, 190, out), wdth: 100 };
+  const look: Look = { ...small, size: 150, wght: f < T.quieter + 34 ? mix(1000, 300, hand(f, T.quieter + 6, T.quieter + 32)) : vol(f, 0, 300, out), wdth: 100 };
   const row = setRow("quieter.", look), i = inkOf(row, 2, L, NY, "l"), s = Math.pow(34, 1 - t);
   const px = i.cx, py = NY - row.xh / 2;
   return (
@@ -82,7 +82,7 @@ const Quieter: FC<{ f: number }> = ({ f }) => {
 };
 
 /* ---- 4: question, silence, answer ---- */
-const ask: Look = { ...small, size: 80, wght: 340 };
+const ask: Look = { ...small, size: 88, wght: 360 };
 const go: Look = { face: "roboto", size: 300, wght: 560, wdth: 104, track: -0.02 };
 /** Every letter grows heavy on its final seat, nobody is pushed. */
 const goRow = setRow("go on.", go);
@@ -119,7 +119,7 @@ const Cold: FC<{ f: number }> = ({ f }) => {
 };
 
 /* ---- 6: the block again, with air ---- */
-const STEPS: [string, number, number, number][] = [["From separate domains,", 90, 260, 512], ["a few emails,", 150, 340, 680], ["a little louder", 150, 480, 852], ["each day.", 220, 680, 1070]];
+const STEPS: [string, number, number, number][] = [["From separate domains,", 90, 310, 512], ["a few emails,", 150, 340, 680], ["a little louder", 150, 480, 852], ["each day.", 220, 680, 1070]];
 const Steps: FC<{ f: number }> = ({ f }) => (
   <Scene name="steps">
     {STEPS.map(([text, size, wght, y], n) => {
