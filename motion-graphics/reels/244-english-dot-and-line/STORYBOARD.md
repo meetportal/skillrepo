@@ -12,11 +12,11 @@ No voice. Motif: a call of two notes, D and A, which stays open. The missing D c
 | 110 to 146 | You followed up. | the same again, a little shorter, a little smaller |
 | 150 to 188 | More nothing. | the view draws back: more of it |
 | 194 to 264 | Just bumping this up. | the dot jumps and bumps the sentence up, three times, until it is out of the frame |
-| 272 to 310 | So that's a no. | the dot goes flat: a minus |
+| 272 to 310 | So that’s a no. | the dot goes flat: a minus |
 | 314 to 368 | A no would be an answer. | the minus pulls itself together again |
-| 372 to 414 | So where did it go? | the camera goes up to look |
+| 372 to 414 | Where did it go? | the camera goes up to look |
 | 446 to 490 | They never got it. | both hellos and the bumped sentence hang under a line like balloons under a ceiling. Behind it an empty ring |
-| 494 to 562 | We set it up so they do. | the line draws away, the first hello floats into the ring and fills it; it opens as the light ground |
+| 494 to 562 | We make sure they get it. | the line draws away, the first hello floats into the ring and fills it; it opens as the light ground |
 | 562 to 624 | | you again, same place as in the first frame. Silence, no bed |
 | 624 to 670 | | **signature:** the first dot with a colour comes down and settles on you |
 | 670 to 722 | Re: / There it is. | the two dots are the colon |

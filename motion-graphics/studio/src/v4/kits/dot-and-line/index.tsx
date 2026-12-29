@@ -2,7 +2,7 @@
 import { FC, ReactNode, useId } from "react";
 import { AbsoluteFill, interpolateColors, useCurrentFrame } from "remotion";
 import { layout, startX, Style } from "../gradient-flow/type";
-import { clamp, Dot, dotAt, Film, Flood, groundAt, leave, lin, mix, neck, Path, rowsOf, Say, soft, toScreen, View, viewOf, Wire } from "./core";
+import { clamp, Dot, dotAt, Film, Flood, groundAt, inkOf, leave, lin, mix, neck, Path, rowsOf, Say, soft, toScreen, View, viewOf, Wire } from "./core";
 
 export * from "./core";
 
@@ -56,9 +56,9 @@ export const Sentence: FC<{ f: number; q: Say; type: Style; c: Inks }> = ({ f, q
   const first = Array.isArray(q.at) ? q.at[0]! : q.at;
   if (f < first || f >= q.out) return null;
   const gone = q.exit === 0 ? 0 : leave(f, q.out - (q.exit ?? 7), q.exit ?? 7), kind = q.kind ?? "up", fill = shade(c, q);
-  const push = q.move?.(f);
+  const push = q.move?.(f), b = push?.rot ? inkOf(q, type) : null, tilt = b ? ` rotate(${n2(push!.rot!)} ${n2((b.x0 + b.x1) / 2)} ${n2((b.y0 + b.y1) / 2)})` : "";
   return (
-    <g fill={fill} opacity={1 - gone} transform={push ? `translate(${n2(push.x)} ${n2(push.y)})` : undefined}>
+    <g fill={fill} opacity={1 - gone} transform={push ? `translate(${n2(push.x)} ${n2(push.y)})${tilt}` : undefined}>
       {rowsOf(q, type).map((r, n) => {
         const l = layout(r.text, r.style), left = startX(l, q.x, q.align ?? "c");
         return l.glyphs.map((g) => {
