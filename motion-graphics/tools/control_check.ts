@@ -15,7 +15,7 @@ const { film } = await import(file);
 const bad: string[] = [], note: string[] = [], c = colourIn(film.look);
 const view = Array.from({ length: film.frames }, (_, f) => frameOf(film, f));
 const first = (s: any) => (Array.isArray(s.in) ? s.in[0] : s.in), box = (f: number, s: any) => {
-  const { form, lens: [lx, ly, z] } = view[f]!, l = place(film, s, form);
+  const { lens: [lx, ly, z] } = view[f]!, form = s.within ? frameOf(film, f, s.within).form : view[f]!.form, l = place(film, s, form);
   const b = [Math.min(...l.map((q: any) => q.x0)), Math.min(...l.map((q: any) => q.y0)), Math.max(...l.map((q: any) => q.x1)), Math.max(...l.map((q: any) => q.y1))] as [number, number, number, number];
   return { form, z, b, on: [540 + (b[0] - lx) * z, 960 + (b[1] - ly) * z, 540 + (b[2] - lx) * z, 960 + (b[3] - ly) * z].map(Math.round) as [number, number, number, number] };
 };

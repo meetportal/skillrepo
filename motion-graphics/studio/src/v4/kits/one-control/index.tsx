@@ -2,8 +2,8 @@ import { createContext, FC, ReactNode, useContext, useId } from "react";
 import { AbsoluteFill } from "remotion";
 import { layout, startX, Style, Type } from "../gradient-flow/type";
 import { chance, clamp, knob, leave, lin, mix, pressed, roll, soft, spring } from "./ease";
-import { colourIn, drop, Edit, Film, keysOf, Look, place, Say, styleOf } from "./film";
-import { Form, formAt, joinOf, lensAt, light, pathOf, stretchOf, tint } from "./form";
+import { colourIn, drop, Edit, Film, formIn, keysOf, Look, place, Say, styleOf } from "./film";
+import { Form, joinOf, lensAt, light, pathOf, stretchOf, tint } from "./form";
 
 export * from "./ease";
 export * from "./form";
@@ -104,9 +104,9 @@ export const Body: FC<BodyProps> = ({ form: q, kind = "raised", fill, press = 0,
 /** How far the control is pushed in at a frame. */
 export const pressAt = (f: number, film: Pick<Film, "presses">) => (film.presses ?? []).reduce((m, p) => { const v = pressed(f, p.at, p.hold); return Math.abs(v) > Math.abs(m) ? v : m; }, 0);
 
-/** The one control: the form of this frame, its press, its words. `children` draws more into it, in world coordinates. */
-export const Control: FC<{ f: number; film: Film; kind?: BodyProps["kind"]; form?: Form; d?: string; under?: (form: Form) => ReactNode; children?: (form: Form) => ReactNode; says?: Say[] }> = ({ f, film, kind, form, d, under, children, says }) => {
-  const q = form ?? formAt(f, film.forms, colourIn(film.look)), p = pressAt(f, film), id = useId();
+/** The one control: the form of this frame, its press, its words. `children` draws more into it, in world coordinates. `name` draws a form of `film.more` instead, with its own words. */
+export const Control: FC<{ f: number; film: Film; kind?: BodyProps["kind"]; name?: string; form?: Form; d?: string; under?: (form: Form) => ReactNode; children?: (form: Form) => ReactNode; says?: Say[] }> = ({ f, film, kind, name, form, d, under, children, says }) => {
+  const q = form ?? formIn(film, f, name), p = name ? 0 : pressAt(f, film), id = useId();
   const depth = film.presses?.find((k) => f >= k.at - 3 && f <= k.at + (k.hold ?? 2) + 12)?.depth ?? 0.035;
   if (q.o <= 0.001) return null;
   return (
@@ -115,7 +115,7 @@ export const Control: FC<{ f: number; film: Film; kind?: BodyProps["kind"]; form
       <defs><clipPath id={id}>{d ? <path d={d} /> : <path d={pathOf(q)} transform={`translate(${q.x} ${q.y})`} />}</clipPath></defs>
       <g clipPath={`url(#${id})`}>
         {under?.(q)}
-        <Says f={f} says={says ?? film.says} form={q} film={film} />
+        <Says f={f} says={says ?? film.says.filter((s) => s.within === name)} form={q} film={film} />
         {children?.(q)}
       </g>
     </g>
@@ -255,11 +255,10 @@ export const Typed: FC<{ f: number; edits: Edit[]; base?: string; x: number; y: 
     }
     return { s, text, pos, cx };
   };
-  const now = pose(f), past = [f - 1, f - 2].map(pose), l = now.text.trim() ? layout(now.text, st) : null;
-  // How far a letter lags behind its place. A letter that is new shares the lag of the one before it, so nothing overlaps.
-  const lag = (id: number) => { const v = now.pos.get(id); if (v === undefined) return undefined; const q = past.map((p) => p.pos.get(id)); return q.every((n) => n === undefined) ? undefined : q.reduce<number>((m, n) => m + ((n ?? v) - v) / 3, 0); };
-  const lags = now.s.cells.map((q) => lag(q.id));
-  const lagAt = (i: number) => { for (let k = i; k >= 0; k--) if (lags[k] !== undefined) return lags[k]!; return 0; };
+  // Letters make room just before a key lands and close up just after one is erased, so nothing ever overlaps.
+  const now = pose(f), count = now.s.cells.length, ahead = [f + 1, f + 2].map(pose), behind = [f - 1, f - 2].map(pose), l = now.text.trim() ? layout(now.text, st) : null;
+  const near = behind.some((p) => p.s.cells.length > count) ? behind : ahead.some((p) => p.s.cells.length < count) ? [] : ahead;
+  const lagAt = (i: number) => { const id = now.s.cells[i]?.id, v = id === undefined ? undefined : now.pos.get(id); return v === undefined ? 0 : near.reduce((m, p) => m + ((p.pos.get(id!) ?? v) - v) / 3, 0); };
   const idle = f - now.s.last, on = idle < 14 || Math.floor((idle - 14) / 15) % 2 === 1, h = style.size * 0.98;
   return (
     <g>

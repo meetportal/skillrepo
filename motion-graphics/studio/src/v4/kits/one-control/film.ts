@@ -25,6 +25,8 @@ export type Say = {
   size: number; wght?: number; track?: number; lead?: number;
   /** from the centre of the form, or from its left or right edge with `side` */
   dx?: number; dy?: number; side?: "l" | "c" | "r";
+  /** count dy from the top or bottom edge instead of the middle: for a card that grows while its words stand still */
+  edge?: "t" | "m" | "b";
   /** ink, live, on, quiet or a colour of its own */
   color?: string;
   /** focus: sharpens in place. rise: comes up a third of its height. type: a caret writes it. cut: is there. */
@@ -38,13 +40,18 @@ export type Say = {
   pairs?: Record<string, number>;
   /** drawn by the film itself (Typed, Wheel, own part): only measured, not drawn */
   own?: boolean;
+  /** the name of another form in `film.more` that holds these words */
+  within?: string;
 };
 export type Press = { at: number; hold?: number; depth?: number };
 export type Sound = { f: number; s: string; db?: number; note?: string; to?: string; len?: number; pan?: number; room?: number };
 export type Bed = { from: number; to: number; chord: string[]; db?: number; bright?: number; fade?: number; fall?: number };
 export type Film = {
   id: string; frames: number; rest_from: number; face: string; look: Look;
-  forms: FormKey[]; says: Say[]; presses?: Press[]; lens?: LensKey[];
+  forms: FormKey[];
+  /** further forms that came out of the control, by name: a card behind it, a part split off */
+  more?: Record<string, FormKey[]>;
+  says: Say[]; presses?: Press[]; lens?: LensKey[];
   grounds: [string, number][]; bed: Bed[]; sounds: Sound[]; fx_db?: number; bed_db?: number;
   /** track of the film's type: em at normal size */
   track?: number;
@@ -69,11 +76,22 @@ export const place = (film: Film, s: Say, form: Form) => {
   const st = styleOf(film, s), lines = s.say.split("\n"), lead = (s.lead ?? 1.12) * s.size;
   const align = s.side ?? "c", ax = form.x + (align === "l" ? -form.w / 2 : align === "r" ? form.w / 2 : 0) + (s.dx ?? 0);
   return lines.map((text, i) => {
-    const l = layout(text, st), y = form.y + (s.dy ?? 0) + (i - (lines.length - 1) / 2) * lead + drop(text, st), left = startX(l, ax, align);
+    const l = layout(text, st), y = form.y + (s.edge === "t" ? -form.h / 2 : s.edge === "b" ? form.h / 2 : 0) + (s.dy ?? 0) + (i - (lines.length - 1) / 2) * lead + drop(text, st), left = startX(l, ax, align);
     return { text, st, x: ax, y, align, x0: left + l.x0, x1: left + l.x1, y0: y + l.top, y1: y + l.bottom };
   });
 };
-export const frameOf = (film: Film, f: number) => ({ form: formAt(f, film.forms, colourIn(film.look)), lens: lensAt(f, film.lens) });
+export const formIn = (film: Film, f: number, name?: string): Form => {
+  const keys = name ? film.more?.[name] : film.forms;
+  if (!keys) throw new Error(`film.more has no form called "${name}"`);
+  return formAt(f, keys, colourIn(film.look));
+};
+export const frameOf = (film: Film, f: number, name?: string) => ({ form: formIn(film, f, name), lens: lensAt(f, film.lens) });
+/** Ink box of one letter of a line, for a camera that goes to it. `i` counts letters and spaces from 0. */
+export const letterOf = (l: ReturnType<typeof place>[number], i: number) => {
+  const all = layout(l.text, l.st), left = startX(all, l.x, l.align), g = all.glyphs.find((q) => q.i === i);
+  if (!g) throw new Error(`no letter ${i} in "${l.text}"`);
+  return { x: left + (g.x0 + g.x1) / 2, y: l.y + (g.y0 + g.y1) / 2, x0: left + g.x0, x1: left + g.x1, w: g.x1 - g.x0, h: g.y1 - g.y0 };
+};
 
 export type Edit = { at: number; type?: string; erase?: number; /** put the caret before this letter, counted from the start */ to?: number; /** frames per letter, 2.6 when left out */ pace?: number };
 /** The frame of every key of a typed line, uneven like a hand: slower after a space and a stop, quick inside a word. Use the frames for the sound. */
