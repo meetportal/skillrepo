@@ -39,16 +39,16 @@ Example: `reels/243-english-dot-and-line` (voice; storyboard, `sheet.jpg`, code 
 | Lines | 8 px, fine 6, strong 14; the same at every zoom |
 | Dots | party 50 to 64 radius, message 24 to 30, crowd 14 to 22, resting never under 9; made small on purpose 13 to 16 |
 | Rings | 230 to 320 radius when a ring is the picture, weight 8 |
-| Arrival of a dot | `land`, 12 frames; small move `soft` 14; journey `hand` or `pen` 20 to 36; gravity `fall` 12 to 18 |
+| Arrival of a dot | `land`, 12 frames; small move `soft` 14; journey `hand` or `pen` 20 to 36, across a changing landscape with the camera up to 70; gravity `fall` 12 to 18 |
 | Hop | 26 to 46 px high, 6 up and 6 down |
 | Line | drawn in 14 to 26 frames, curl 15 to 30, taken back in 14 |
 | Knock | dent 30 to 46 px, still after 26 frames |
 | Camera | at most 3 moves, 26 to 30 frames, zoom 0.8 to 1.6; plan the radius for the zoomed frame: r 84 at 1.6 is a third of the width |
 | Words | 1 frame before they are spoken; without a voice 3 to 4 frames apart; leave 3 frames before the next sentence |
-| Rest | from its first word a silent sentence stays 10 frames plus 6 per word; one that comes word by word stays at least 8 after its last word, better 15; 15 to 25 empty frames before the turn |
+| Rest | from its first word a silent sentence stays 10 frames plus 6 per word; one that comes word by word stays at least 8 after its last word, better 15; 15 to 25 frames without a word before the turn, the shapes may stand |
 | End | name complete 5 to 8 s before the end if a voice reads the offer, the last text in place at least 75 frames (`rest_from`: the frame at which the last new words are there; what moves later does not count) |
 | Ground changes | at least 45 frames apart, at most 4 in a film |
-| One scene of 5 to 10 s | two or three sentences, two devices, one ground change or none, the last words in place for a third of the length; no name needed: the last picture is the end |
+| One scene of 5 to 10 s | two or three sentences, two devices, one ground change or none, the last words in place for a third of the length; no name needed: the last picture is the end, with one small meant movement in its last 20 frames, or the check calls it frozen |
 
 ## From a line of copy to a picture
 
@@ -134,13 +134,13 @@ const you = dot({ x: 142, y: 962, r: 0 }, [
 ]);
 const road = wire(line([-120, 1020], [1200, 1020]), [{ at: 40, len: 26, how: "curl", to: circle(540, 962, 236) }], { w: 8, draw: [[0, 20, 0, 1]] });
 say("Between you\nand them,", { at: [174, 185, 190, 195], out: 262, x: 84, y: 500, align: "l" });      // one frame per word
-floods: [{ at: 200, to: "dark", from: "you", len: 18, back: 226 }];    // or how: "close" | "wipe" | "half"
+floods: [{ at: 200, to: "dark", from: "you", len: 18, back: 222 }];    // "you" becomes the ground and grows again at `back`; without `back` it is gone. Or how: "close" | "wipe" | "half"
 ```
 
 | Call | Gives |
 |---|---|
 | `steps(start, [[frame, length, value, "hand"], ...])` | a number that moves from value to value |
-| `along(wire, t, r)`, `ride(path, t, r)`, `onPath(path, t)` | place on a line, t from 0 to 1; with r the dot lies on top |
+| `along(wire, t, r)`, `ride(path, t, r)`, `onPath(path, t)` | place on a line `{ x, y }`, t from 0 to 1; with r the dot lies on top. `atX(path, x)` gives t, `touching(r1, r2)` the distance of two dots that touch on a floor |
 | `hop([p, q, ...], { at, len, h, rest })`, `drop({ at, from, y, len, bounce, n })` | flight and fall; `.hits` are the contact frames |
 | `orbit({ x, y, r, period, phase, at, stop, end })`, `swing({ x, y, length, angle, at })` | angles in degrees, 0 right, -90 up |
 | `shelf({ from, to, y, loads: [{ x, w }] })` | `.path(f)` for a wire, `.on(f, x, r)` for a dot; `press(from, to)` is a weight |
@@ -154,6 +154,7 @@ floods: [{ at: 200, to: "dark", from: "you", len: 18, back: 226 }];    // or how
 - A dot in a ring that flies with it: `bound: { loaf: "ring" }`, or it stretches more than the ring. `flex: 0` keeps a fast dot round.
 - With a voice: `const w = cues(words)` from `words.json`; `w(3)` are the word frames of line 3. Hang every event on a word, not on a number, and keep them in one object `F`. A new cut of the voice then moves the film by itself.
 - Dots and lines are in world coordinates, sentences stand on the frame (`world: true` takes them along). `camera` returns the world point in the middle and the zoom; to keep a point P in place while zooming by s: `x: P.x + (540 - P.x) / s`, the same for y with 960.
+- `draw: [[from frame, to frame, tail, head], ...]`: `tail` and `head` are the two ends of the visible part, 0 to 1 along the line, reached at `to frame`. `[0, 20, 0, 1]` draws it, `[90, 110, 1, 1]` rubs it out from the start, `[90, 110, 0, 0]` pulls it back in.
 - `draw` alone means the line is not there before its first entry. One that is there from the start and leaves later: `[[-1, 0, 0, 1], [90, 110, 1, 1]]`.
 - A line that has to reach the frame edges runs at least 200 px past them, also when it turns.
 - `ring` is a weight on the frame, 0 is a full disc.

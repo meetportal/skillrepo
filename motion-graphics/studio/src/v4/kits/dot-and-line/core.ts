@@ -149,17 +149,22 @@ export const arc = (x: number, y: number, r: number, from: number, to: number, r
   polyline(Array.from({ length: 721 }, (_, i) => { const a = (mix(from, to, i / 720) * TAU) / 360; return [x + r * Math.cos(a), y + ry * Math.sin(a)] as const; }));
 /** Full circle that begins and ends at `start` degrees. */
 export const circle = (x: number, y: number, r: number, start = -90, ry = r): Path => arc(x, y, r, start, start + 360, ry);
-/** A soft curve through the given points. */
+/** A soft curve through the given points, however unevenly they lie: no dents, no loops between them. */
 export const spline = (pts: Pair[]): Path => {
-  const out: Pair[] = [], at = (i: number) => pts[clamp(i, 0, pts.length - 1)]!;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const [p0, p1, p2, p3] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+  const n = pts.length, out: Pair[] = [];
+  const far = (a: Pair, b: Pair): Pair => [2 * a[0] - b[0], 2 * a[1] - b[1]];
+  const all = [far(pts[0]!, pts[1]!), ...pts, far(pts[n - 1]!, pts[n - 2]!)];
+  for (let i = 1; i < n; i++) {
+    const p = [all[i - 1]!, all[i]!, all[i + 1]!, all[i + 2]!], t = [0];
+    for (let k = 1; k < 4; k++) t.push(t[k - 1]! + Math.max(1e-3, Math.sqrt(Math.hypot(p[k]![0] - p[k - 1]![0], p[k]![1] - p[k - 1]![1]))));
+    const go = (a: Pair, b: Pair, ta: number, tb: number, u: number): Pair => { const q = (u - ta) / (tb - ta); return [mix(a[0], b[0], q), mix(a[1], b[1], q)]; };
     for (let k = 0; k < 60; k++) {
-      const t = k / 60, h = (n: 0 | 1) => 0.5 * (2 * p1[n] + (p2[n] - p0[n]) * t + (2 * p0[n] - 5 * p1[n] + 4 * p2[n] - p3[n]) * t * t + (3 * p1[n] - p0[n] - 3 * p2[n] + p3[n]) * t ** 3);
-      out.push([h(0), h(1)]);
+      const u = mix(t[1]!, t[2]!, k / 60);
+      const a1 = go(p[0]!, p[1]!, t[0]!, t[1]!, u), a2 = go(p[1]!, p[2]!, t[1]!, t[2]!, u), a3 = go(p[2]!, p[3]!, t[2]!, t[3]!, u);
+      out.push(go(go(a1, a2, t[0]!, t[2]!, u), go(a2, a3, t[1]!, t[3]!, u), t[1]!, t[2]!, u));
     }
   }
-  return polyline([...out, at(pts.length - 1)]);
+  return polyline([...out, pts[n - 1]!]);
 };
 /** A wave from a to b with `n` full swings, still at both ends. */
 export const wave = (a: Pair, b: Pair, height: number, n = 3, phase = 0): Path => {
@@ -252,6 +257,14 @@ export const onPath = (p: Path, t: number) => {
 };
 /** Centre of a dot of radius r that lies on the line instead of being pierced by it. `side` -1 hangs it below. */
 export const ride = (p: Path, t: number, r: number, w = 8, side = 1): P => { const q = onPath(p, t), d = (r + w / 2) * side; return { x: q.x + q.nx * d, y: q.y + q.ny * d }; };
+/** Which t of a line lies over the given x, for a line that runs from left to right. */
+export const atX = (p: Path, x: number) => {
+  let a = 0, b = 1;
+  for (let i = 0; i < 24; i++) { const m = (a + b) / 2; if (onPath(p, m).x < x) a = m; else b = m; }
+  return (a + b) / 2;
+};
+/** How far apart the centres of two dots are along a floor when they touch. */
+export const touching = (r1: number, r2: number) => 2 * Math.sqrt(r1 * r2);
 /** Keeps a value moving from key to key: [frame it starts, frames it takes, value]. For a dot's place on a line, a gap, a radius. */
 export const steps = (start: number, keys: [at: number, len: number, to: number, ease?: Ease][]): Fn<number> => (f) => {
   let v = start;
