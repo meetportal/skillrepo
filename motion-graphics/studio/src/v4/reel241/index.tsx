@@ -1,18 +1,20 @@
 import { FC } from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { Block, counterOf, dotOf, fitRow, Flood, Ground, hand, hop, inkOf, lin, Look, mix, morphPath, packBlock, Scene, setRow, shapeOf, soft, Stage, Stop, Word } from "../kits/living-type";
+import { Block, counterOf, dotOf, fitRow, Flood, Ground, hand, inkOf, lin, Look, mix, morphPath, packBlock, Scene, setRow, shapeOf, soft, Stage, Stop, swell, Word } from "../kits/living-type";
 import { FRAMES, T } from "./timing";
 
 const LOUD = "#FF5C8A", QUIET = "#F9E3E6", INK = "#38091F", HOT = "#D81B60";
 const L = 98, W = 884;
 const small: Look = { face: "roboto", size: 92, wght: 330, wdth: 100, track: -0.004 };
+/** The light cut sets its word spaces tight: open them a little. */
+const airy = (size: number) => (_: number, ch: string) => (ch === " " ? { gap: size * 0.05 } : undefined);
 /** Volume of a quiet word: up from the hairline, down to it again. */
 const vol = (f: number, at: number, w: number, until = 9999, len = 14) => mix(100, w, soft(f, at, len) * (1 - hand(f, until - 11, until - 2)));
 const seen = (f: number, at: number, until = 9999) => lin(f, at - 1, at + 3) * (1 - lin(f, until - 3, until));
 const Quiet: FC<{ f: number; at: number; until?: number; text: string; y: number; look: Look; x?: number; align?: "l" | "c" | "r"; fill?: string; dot?: string; row?: ReturnType<typeof setRow> }> = ({ f, at, until, text, y, look, x = L, align = "l", fill = INK, dot, row }) =>
   f < at || (until && f >= until) ? null : (
     <g opacity={seen(f, at, until)}>
-      <Word f={f} text={text} row={row} {...look} wght={vol(f, at, look.wght!, until)} x={x} y={y} align={align} fill={fill} ink={dot ? (_, c) => (c === "." ? dot : undefined) : undefined} />
+      <Word f={f} text={text} row={row} per={airy(look.size)} {...look} wght={vol(f, at, look.wght!, until)} x={x} y={y} align={align} fill={fill} ink={dot ? (_, c) => (c === "." ? dot : undefined) : undefined} />
     </g>
   );
 
@@ -20,7 +22,7 @@ const Quiet: FC<{ f: number; at: number; until?: number; text: string; y: number
 const ROWS = ["EMAIL", "EVERY", "BODY", "NOW"];
 const hush: Look = { ...small, size: 128, wght: 400 };
 const NOBODY = "nobody heard.", NY = 800;
-const speck = dotOf(setRow(NOBODY, hush), NOBODY.length - 1, L, NY, "l");
+const speck = dotOf(setRow(NOBODY, hush, airy(hush.size)), NOBODY.length - 1, L, NY, "l");
 /** Ink on every side at the second shout; at the third it closes everything but one hole. */
 const RUN = 15, WALL = T.loud[2]! + 17;
 const Shout: FC<{ f: number }> = ({ f }) => {
@@ -60,9 +62,9 @@ const place = (d: string, dx: number, dy: number, s: number) => d.replace(/([MLQ
 /* ---- 2: what came of it ---- */
 const Nobody: FC<{ f: number }> = ({ f }) => (
   <Scene name="nobody">
-    <Word f={f} text={NOBODY} {...hush} x={L} y={NY} align="l" fill={LOUD} in={{ at: [T.nobody, T.nobody + 9], kind: "fade" }} hide={[NOBODY.length - 1]} />
-    <Word f={f} text={NOBODY} {...hush} x={L} y={NY} align="l" fill={LOUD} hide={[...NOBODY.slice(0, -1)].map((_, i) => i)} set />
-    <Word f={f} text="except the filter." {...hush} x={L} y={NY + 156} align="l" fill={LOUD} in={{ at: T.except, kind: "fade" }} />
+    <Word f={f} text={NOBODY} {...hush} per={airy(hush.size)} x={L} y={NY} align="l" fill={LOUD} in={{ at: [T.nobody, T.nobody + 9], kind: "fade" }} hide={[NOBODY.length - 1]} />
+    <Word f={f} text={NOBODY} {...hush} per={airy(hush.size)} x={L} y={NY} align="l" fill={LOUD} hide={[...NOBODY.slice(0, -1)].map((_, i) => i)} set />
+    <Word f={f} text="except the filter." {...hush} per={airy(hush.size)} x={L} y={NY + 156} align="l" fill={LOUD} in={{ at: T.except, kind: "fade" }} />
   </Scene>
 );
 
@@ -86,8 +88,8 @@ const Quieter: FC<{ f: number }> = ({ f }) => {
 
 /* ---- 4: question, silence, answer ---- */
 const QUESTION = "can I ask you something?";
-const askLook: Look = { ...small, size: 88, wght: 380 };
-const ask = setRow(QUESTION, askLook);
+const askLook: Look = { ...small, size: 96, wght: 420 };
+const ask = setRow(QUESTION, askLook, airy(askLook.size));
 const go: Look = { face: "roboto", size: 340, wght: 620, track: -0.02 };
 const goFit = fitRow("go on.", go, W), goRow = goFit.row, GY = 1010;
 /** Every letter grows heavy on its final seat, nobody is pushed. */
@@ -98,7 +100,7 @@ const seat = (now: typeof goRow, end: typeof goRow): typeof goRow => {
 const Ask: FC<{ f: number }> = ({ f }) => (
   <Scene name="ask">
     <g opacity={1 - lin(f, T.askOut - 3, T.askOut)}>
-      <Word f={f} text={QUESTION} row={f > T.askOut - 12 ? seat(setRow(QUESTION, { ...askLook, wght: vol(f, 0, 380, T.askOut) }), ask) : ask} {...askLook} x={L} y={600} align="l" fill={INK} in={{ at: [0, 6, 12, 18, 27].map((d) => T.ask + d), kind: "fade" }} dot={() => ({ o: f >= DOT[0]! + 16 ? 1 : 0 })} />
+      <Word f={f} text={QUESTION} row={f > T.askOut - 12 ? seat(setRow(QUESTION, { ...askLook, wght: vol(f, 0, 420, T.askOut) }, airy(askLook.size)), ask) : ask} {...askLook} x={L} y={600} align="l" fill={INK} in={{ at: [0, 6, 12, 18, 27].map((d) => T.ask + d), kind: "fade" }} dot={() => ({ o: f >= DOT[0]! + 16 ? 1 : 0 })} />
       {f >= T.answer && (
         <Word f={f} text="go on." {...go} x={L} y={GY} align="l" fill={HOT} in={{ at: [T.answer, T.answer + 9], kind: "fade" }} hide={[5]}
           row={seat(setRow("go on.", goFit.look, (i) => ({ ...goFit.per(i, ""), wght: vol(f, T.answer + (i > 2 ? 9 : 0), 620, T.askOut) })), goRow)} />
@@ -108,7 +110,7 @@ const Ask: FC<{ f: number }> = ({ f }) => (
 );
 
 /* ---- 5: this volume, no, this ---- */
-const say: Look = { ...small, size: 140, wght: 360, track: -0.012 };
+const say: Look = { ...small, size: 140, wght: 360, track: -0.012, pairs: { "e.": 0.03 } };
 const VY = [610, 774];
 /** The word comes up to its line as it gets smaller, so the three lines end evenly spaced. */
 const volY = (f: number) => mix(1022, 938, hand(f, T.down, T.down + 29));
@@ -149,7 +151,7 @@ const Steps: FC<{ f: number }> = ({ f }) => (
 /* ---- 7: the name ---- */
 const NAME = "Mailinfra.", NSIZE = 204, NAMEY = 760;
 /** It comes in too loud and is turned down while the line under it says so. */
-const nameRow = (f: number) => { const t = hand(f, T.sets, T.sets + 16); return fitRow(NAME, { face: "roboto", size: NSIZE, wght: mix(840, 600, t), track: mix(0.03, -0.02, t) }, W).row; };
+const nameRow = (f: number) => { const t = hand(f, T.sets, T.sets + 16); return fitRow(NAME, { face: "roboto", size: NSIZE, wght: mix(840, 600, t) + 150 * swell(f, 800, 16), track: mix(0.03, -0.02, t) }, W).row; };
 /** A quiet row as wide as the name. */
 const Under: FC<{ f: number; at: number; until?: number; text: string; y: number; size: number; wght: number }> = ({ f, at, until, text, y, size, wght }) =>
   f < at || (until && f >= until) ? null : (
@@ -157,7 +159,7 @@ const Under: FC<{ f: number; at: number; until?: number; text: string; y: number
   );
 const Name: FC<{ f: number }> = ({ f }) => (
   <Scene name="name">
-    <Word f={f} text={NAME} row={nameRow(f)} face="roboto" size={NSIZE} x={L} y={NAMEY} align="l" fill={QUIET} dot={(i) => (i === 9 ? { fill: INK, dy: hop(f, 814, 12, 30).dy } : undefined)} />
+    <Word f={f} text={NAME} row={nameRow(f)} face="roboto" size={NSIZE} x={L} y={NAMEY} align="l" fill={QUIET} dot={(i) => (i === 9 ? { fill: INK } : undefined)} />
     <Under f={f} at={T.sets} until={T.start - 1} text="sets the volume." y={908} size={124} wght={400} />
     <Under f={f} at={T.start} text="Start free at mailinfra.co" y={934} size={90} wght={600} />
     <Quiet f={f} at={T.pay} text="Pay only when it works." y={1064} look={{ ...small, size: 82, wght: 440 }} fill={QUIET} />

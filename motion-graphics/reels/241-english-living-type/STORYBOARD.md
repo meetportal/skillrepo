@@ -4,19 +4,19 @@
 
 **Script on screen.** EMAIL EVERYBODY NOW / nobody heard. / except the filter. / quieter. / can I ask you something? / go on. / Cold email works at this volume. / From separate domains, a few emails, a little louder each day. / Mailinfra sets the volume. / Start free at mailinfra.co. Pay only when it works.
 
-**Look.** Roboto Flex. The ground is one hue and its strength is the volume too: hot pink `#FF5C8A` while it shouts, blush `#F9E3E6` when it is quiet. Ink plum `#38091F`. Accent `#D81B60` for the answer and the stop of the name.
+**Look.** Roboto Flex. The ground is the volume too: hot pink `#FF5C8A` while it shouts, blush `#F9E3E6` when it is quiet, crimson `#D81B60` when the answer has the floor. Ink plum `#38091F`.
 
-**Movement.** Loud half: slams, on the beat, rows take room from each other. Quiet half: nothing travels. Words come up from hairline and go back to it, like a volume control.
+**Movement.** Loud half: slams on the beat, rows take room from each other. Quiet half: words come up from hairline and go back to it, like a volume control. Only the full stop travels: it leaves every sentence last and is first at the next.
 
-**Sound.** Pulse 100 (18 frames). Low toms and thuds, louder three times, then nothing. A three note question on glass, a long rest, the answer. The same notes set the name.
+**Sound.** Pulse 100 (18 frames). Toms and thuds, louder three times, then almost nothing. A question on five notes, a long rest, the answer.
 
 | Frames | Picture |
 |---|---|
 | 0 to 107 | the packed block builds row by row; NOW takes the room of the others |
 | 108 to 160 | louder, three times: the block bursts the margin, the ink closes, one speck of ground is left. **Signature** |
-| 161 to 260 | the speck is the full stop of "nobody heard."; "except the filter." |
-| 261 to 323 | the wall was ink of a letter: it shrinks and thins to "quieter." |
-| 324 to 459 | a small question, silence, "go on." |
-| 460 to 560 | "Cold email works at this volume."; volume forgets itself for a moment |
-| 561 to 680 | the block again, with air: four rows of one width, each a little louder |
-| 681 to 840 | Mailinfra, the offer |
+| 161 to 256 | the speck is the full stop of "nobody heard."; "except the filter." |
+| 257 to 317 | the wall was the ink of an i: it shrinks and thins to "quieter." |
+| 324 to 452 | a small question, silence, "go on." |
+| 459 to 565 | "Cold email works at this volume."; the last word comes in shouting and turns itself down |
+| 567 to 691 | the block again, inside its margins, every row and every day a step louder |
+| 692 to 840 | the stop floods the ground; Mailinfra comes in too loud and is turned down; address, offer, one last breath of weight |
