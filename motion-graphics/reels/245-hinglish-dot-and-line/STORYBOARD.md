@@ -1,9 +1,9 @@
 # 245 dot-and-line, "The filter speaks"
 
 Thought: the spam filter introduces itself, politely, and explains whom it lets through. It never argues; it only tips.
-**One line for the whole film, and it is the speaker.** It opens with a bow and closes with the same bow. The accent, green, exists only for what has been delivered.
+**One line for the whole film, and it is the speaker.** It opens with a bow and closes with the same bow. The accent, cobalt `#2C54E8`, exists only for what has been delivered.
 
-Voice: track 74 (Guddu), whole sentences, left out: main domain, papers. Type: Onest 74, three big words. Grounds: oxblood `#34121D` first, plaster `#F4DCD2` after the turn. The sentence stands under the line, never above it.
+Voice: track 74 (Guddu), whole sentences, left out: main domain, papers. Type: Onest 74, three big words. Grounds: umber `#2A2113` first, haldi yellow `#F4DB8C` after the turn. The sentence stands under the line, never above it.
 
 | Frames | Words | What happens |
 |---|---|---|
