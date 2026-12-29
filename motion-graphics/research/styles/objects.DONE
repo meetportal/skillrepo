@@ -1,0 +1,21 @@
+family: objects
+styles: 32
+links: 167 (4 to 6 a style, at least two platforms each)
+  Pinterest: 66
+  Dribbble: 55
+  Vimeo: 25
+  YouTube: 10
+  Behance: 6
+  X: 2
+  TikTok: 2
+  LinkedIn: 1
+  Instagram: 0 (about 55 searches gave only profile pages, never a single post)
+Pinterest and Instagram share: 40 percent, all Pinterest
+strays: 12
+styles left out for lack of fitting links: Pictures in the sentence (rebus-line), Swing tag (swing-tag), Drawer slides out (drawer-slide), Label tape (label-maker)
+
+Every address was found word for word in raw search results by script. No film was opened.
+Many matches rest on the title alone or are marked "loose match" in "why".
+Weakest evidence: lettered-balls, desktop-still-life, letter-swap, ticket-tear, knolling, word-from-things, shape-match-cut, card-fan, looking-eyes.
+Author names were taken out of titles where the search gave them, because the repo is public.
+existing_skill "motion-word-objects" (letter-swap) is on branch feat/motion-word-objects, not yet on main.
