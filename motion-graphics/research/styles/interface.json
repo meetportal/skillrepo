@@ -35,6 +35,12 @@
      "platform": "Behance",
      "title": "GintoGX",
      "why": "Weak: interactive specimen; each word's weight changes by its distance to the mouse position"
+    },
+    {
+     "url": "https://dribbble.com/shots/6097515",
+     "platform": "Dribbble",
+     "title": "Reload Project Hero Cursor Interaction",
+     "why": "Weak: search text says a cursor changes size and rotates; no word about a text box"
     }
    ]
   },
@@ -74,16 +80,10 @@
      "why": "Title: collaboration, many tech products have it, each works in a different way; video"
     },
     {
-     "url": "https://www.youtube.com/watch?v=cytP1Lo8NW4",
-     "platform": "YouTube",
-     "title": "cursor-swarm.js: Multi-Cursor Page Build Animation",
-     "why": "Title: multi-cursor page build animation"
-    },
-    {
-     "url": "https://x.com/Forhanvv/status/2119057590701482282",
-     "platform": "X",
-     "title": "Ever seen a website reveal itself through hundreds of colourful cursors?!",
-     "why": "Hundreds of colourful cursors swarm the screen and reveal webpages piece by piece; may be busy, no name tags mentioned"
+     "url": "https://dribbble.com/shots/19663016-Grab-your-teammates-attention-in-Figma",
+     "platform": "Dribbble",
+     "title": "Grab your teammates' attention in Figma",
+     "why": "A message bubble opens at your cursor, which teammates can see"
     }
    ]
   },
@@ -393,12 +393,6 @@
    "existing_skill": null,
    "links": [
     {
-     "url": "https://dribbble.com/shots/5610085-Image-Reveal-Hover-Effects",
-     "platform": "Dribbble",
-     "title": "Image Reveal Hover Effects",
-     "why": "A set of link hover effects that reveal a thumbnail in different creative ways"
-    },
-    {
      "url": "https://id.pinterest.com/pin/57843176449876146/",
      "platform": "Pinterest",
      "title": "Image Reveal Hover Effects",
@@ -421,12 +415,6 @@
      "platform": "X",
      "title": "sliding hover tip effect with CSS :has() and anchor positioning ✨",
      "why": "Sliding hover tip that moves with the hovered list item"
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=19EvZe728_I",
-     "platform": "YouTube",
-     "title": "Learn How to Add an Image On Hover and Mouse Follow Interaction in Webflow",
-     "why": "Tutorial, last resort: image appears when hovering text and follows the mouse"
     }
    ]
   },
@@ -448,16 +436,16 @@
      "why": "Launch post of a node-based canvas: create any visual generation workflow, then run it"
     },
     {
+     "url": "https://it.pinterest.com/pin/352336370871097078/",
+     "platform": "Pinterest",
+     "title": "2D Network Node Animation",
+     "why": "Title says 2D network node animation; search text names animated nodes and connections"
+    },
+    {
      "url": "https://dribbble.com/shots/23093446-Automation-Workflow-Builder",
      "platform": "Dribbble",
      "title": "Automation Workflow Builder",
      "why": "Users drag and drop their desired nodes from a wide range of nodes; motion not stated"
-    },
-    {
-     "url": "https://www.pinterest.com/pin/crft-automation-flow-canvas--240731542571907329/",
-     "platform": "Pinterest",
-     "title": "Cloud security dashboard inspiration",
-     "why": "Flowchart interface with nodes and a list of categories; motion not stated, may be a still"
     },
     {
      "url": "https://x.com/n8n_io/status/1935351988218167766",
@@ -466,16 +454,16 @@
      "why": "Select a set of connected nodes, convert to sub-workflow, watch magic happen"
     },
     {
-     "url": "https://x.com/sumistudio_ai/status/2116081036186817016",
-     "platform": "X",
-     "title": "How to use the canvas in Sumi Studio",
-     "why": "Click the plus on the side of a node and drag it to the next one; a how-to"
-    },
-    {
      "url": "https://x.com/mrunfiltered_x/status/1975051621848797480",
      "platform": "X",
      "title": "Visual Canvas: Drag nodes onto a responsive canvas, connect them like a flowchart, and preview in real-time.",
      "why": "Title: drag nodes onto a canvas, connect them like a flowchart"
+    },
+    {
+     "url": "https://vimeo.com/47876966",
+     "platform": "Vimeo",
+     "title": "Zapier - Integrate your apps!",
+     "why": "Automatically integrate your favourite applications; nodes or cables not mentioned"
     }
    ]
   },
@@ -540,6 +528,12 @@
      "why": "Post text: \"Multiple toasts will stack with depth, scale down to show layers behind, and expand on tap\""
     },
     {
+     "url": "https://www.youtube.com/watch?v=7TYqlXiYvIQ",
+     "platform": "YouTube",
+     "title": "Email Notification Counting Up(Motion Graphics) - YouTube",
+     "why": "Search text: an email icon pops up with notifications counting up; a pile is not stated"
+    },
+    {
      "url": "https://www.pinterest.com/pin/227009637443958323/",
      "platform": "Pinterest",
      "title": "Notification Animation Design",
@@ -550,12 +544,6 @@
      "platform": "Pinterest",
      "title": "Motion Graphics — Notifications",
      "why": "Title says motion graphics, notifications; stacking is not mentioned"
-    },
-    {
-     "url": "https://x.com/jqueryscript/status/1965287434369020098",
-     "platform": "X",
-     "title": "Toast-queue: stackable toast notifications for web applications",
-     "why": "Post text: \"expand all toasts with a click or collapse them into a neat stack\" (a code library post)"
     },
     {
      "url": "https://dribbble.com/shots/4649283-Tinker-Notification-Bell",
@@ -693,6 +681,12 @@
      "why": "Title says light / dark mode toggle switcher"
     },
     {
+     "url": "https://www.tiktok.com/@janm_ux/video/7489378111251942678",
+     "platform": "TikTok",
+     "title": "Animating toggle switcher in @phasecommunity",
+     "why": "Title says animating toggle switcher; may partly show the tool"
+    },
+    {
      "url": "https://www.pinterest.com/pin/animated-daynight-toggle-switch-by-howard-pinsky--842032461561229232/",
      "platform": "Pinterest",
      "title": "Day/Night Toggle Switch Animation - Micro-Interaction Design",
@@ -703,12 +697,6 @@
      "platform": "Behance",
      "title": "Day And Night Toggle Switch GIF Animation",
      "why": "Search text: looping 2D flat design GIF of a toggle switch"
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=kkwUOW7LOPk",
-     "platform": "YouTube",
-     "title": "Dark Mode Toggle UI Animation",
-     "why": "Title says dark mode toggle UI animation; may be a how-to"
     }
    ]
   },
@@ -730,16 +718,22 @@
      "why": "Search text: a control that moves from 0 to 400 drives the typeface; a slider on screen is not stated"
     },
     {
+     "url": "https://www.pinterest.com/pin/71-variable-font-animation--1107252258364671315/",
+     "platform": "Pinterest",
+     "title": "Variable Font Animation",
+     "why": "Title says variable font animation; a slider on screen is not stated"
+    },
+    {
+     "url": "https://dribbble.com/shots/7897516-Variable-font-animation",
+     "platform": "Dribbble",
+     "title": "Variable font animation",
+     "why": "Title says variable font animation; a slider on screen is not stated"
+    },
+    {
      "url": "https://www.pinterest.com/pin/74168725107970942/",
      "platform": "Pinterest",
      "title": "Happy Rating Slider",
      "why": "Title says happy rating slider; motion is not stated"
-    },
-    {
-     "url": "https://www.pinterest.com/pin/831125306221750103/",
-     "platform": "Pinterest",
-     "title": "Smiley Rating Slider Design",
-     "why": "Search text: smiley rating slider rebuilt in HTML and CSS"
     },
     {
      "url": "https://dribbble.com/shots/5399732-Volume-control",
@@ -752,12 +746,6 @@
      "platform": "Dribbble",
      "title": "Audio player volume control interaction",
      "why": "Search text: the volume slider takes focus on hover, the time slider shifts out of view"
-    },
-    {
-     "url": "https://x.com/samselikoff/status/1754622772288847880",
-     "platform": "X",
-     "title": "New video: \"Elastic Radix Slider\"",
-     "why": "Post text: \"add a rubber band effect to a Slider\" (code walkthrough)"
     }
    ]
   },
@@ -1087,7 +1075,7 @@
     {
      "url": "https://x.com/nasm423/status/1795133452016054401",
      "platform": "X",
-     "title": "Nate Smith on X: \"Little weekend prototype: iMessage style card stack...\"",
+     "title": "Little weekend prototype: iMessage style card stack...",
      "why": "Title: \"iMessage style card stack\"; search text on a card flicked to the back versus one pulled forward"
     },
     {
@@ -1367,6 +1355,12 @@
      "why": "Search text: begins with windows, scrollbars and browser tabs, then reshapes and remixes them into new forms"
     },
     {
+     "url": "https://www.behance.net/gallery/107237695/90s-UX-interface-Motion-design",
+     "platform": "Behance",
+     "title": "90s UX interface",
+     "why": "Search text: motion video built around an old-computer interface, content presented as retro windows"
+    },
+    {
      "url": "https://www.pinterest.com/pin/345299496402545391/",
      "platform": "Pinterest",
      "title": "Browser animation",
@@ -1540,6 +1534,73 @@
    ]
   }
  ],
- "strays": [],
+ "strays": [
+  {
+   "url": "https://vimeo.com/1194693697",
+   "platform": "Vimeo",
+   "suggested_family": "interface",
+   "note": "Notion - Organize the Chaos: search text says concept video with smooth UI animation and clean transitions"
+  },
+  {
+   "url": "https://vimeo.com/1190240539",
+   "platform": "Vimeo",
+   "suggested_family": "interface",
+   "note": "Booking platform promo: search text says UI animation, light tones, minimal design"
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=cqUgMrqNsog",
+   "platform": "YouTube",
+   "suggested_family": "interface",
+   "note": "Introducing the new Linear, product film"
+  },
+  {
+   "url": "https://x.com/SahajGarg6/status/1840759592353226960",
+   "platform": "X",
+   "suggested_family": "interface",
+   "note": "Wispr Flow launch post, spare for voice-to-text"
+  },
+  {
+   "url": "https://www.pinterest.com/pin/185210603412122910/",
+   "platform": "Pinterest",
+   "suggested_family": "interface",
+   "note": "Card Pile Interaction, spare for card-deck-shuffle"
+  },
+  {
+   "url": "https://vimeo.com/861210480",
+   "platform": "Vimeo",
+   "suggested_family": "lines-and-structure",
+   "note": "BRAND FILM / FRONTIFY: search text mentions branding abstractions and UI-like sound"
+  },
+  {
+   "url": "https://vimeo.com/354848909",
+   "platform": "Vimeo",
+   "suggested_family": "type",
+   "note": "Adidas Variable Fonts Animation: type changing width and weight"
+  },
+  {
+   "url": "https://dribbble.com/shots/19900951-Weights-Variable-Font-Animation",
+   "platform": "Dribbble",
+   "suggested_family": "type",
+   "note": "Variable font weights, hairline to black"
+  },
+  {
+   "url": "https://vimeo.com/306221161",
+   "platform": "Vimeo",
+   "suggested_family": "type",
+   "note": "Your Type Here: self-aware typographic animation"
+  },
+  {
+   "url": "https://x.com/flxrnc/status/2108242454105251921",
+   "platform": "X",
+   "suggested_family": "lines-and-structure",
+   "note": "14 second loop, one shape through several states"
+  },
+  {
+   "url": "https://www.behance.net/gallery/215064387/Immersy-Motion-Identity?locale=en_US",
+   "platform": "Behance",
+   "suggested_family": "lines-and-structure",
+   "note": "Motion identity with fluid, spring-like movement"
+  }
+ ],
  "not_found": []
 }

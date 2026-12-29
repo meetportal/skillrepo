@@ -1,0 +1,19 @@
+family: interface
+styles: 32
+links: 186
+strays: 11
+
+links per platform
+- Dribbble: 67
+- Pinterest: 62
+- X: 21
+- Vimeo: 14
+- YouTube: 12
+- Behance: 9
+- TikTok: 1
+- Instagram: 0 (the search returned only profiles, never single posts)
+- LinkedIn: 0 (profiles only)
+
+All links are candidates from search text. No video was opened or seen.
+Weakest matches, look at these first: cursor-edits-the-word, code-and-result, slider-in-charge, window-as-stage, notification-pile, form-as-sentence.
+Artist credits were cut from titles because the repo is public.
