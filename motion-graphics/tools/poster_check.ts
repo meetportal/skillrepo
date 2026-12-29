@@ -9,7 +9,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { Film, Words } from "../studio/src/v4/kits/shape-posters/film";
 import { COLS, extent, inside, isDisc, ROWS, U } from "../studio/src/v4/kits/shape-posters/form";
-import { change, stateAt } from "../studio/src/v4/kits/shape-posters/solve";
+import { change, State, stateAt } from "../studio/src/v4/kits/shape-posters/solve";
 import { layout, startX } from "../studio/src/v4/kits/gradient-flow/type";
 import "../studio/src/v4/kits/shape-posters/faces";
 
@@ -36,11 +36,11 @@ film.posters.forEach((p, i) => {
   if (!st.settled) { say(`is left at ${next} before its shapes stand at ${p.at + total}`); }
   rests.push(f);
   const region = st.exchange && st.items.find((q) => q.id === st.exchange!.region), at = region ? st.items.indexOf(region) : -1;
-  const seen = (x: number, y: number): string => {
+  const seenIn = (st: State, region: State["items"][number] | undefined, at: number) => (x: number, y: number): string => {
     const swap = region && inside(region.form, x, y);
     for (let k = st.items.length - 1; k >= 0; k--) if (inside(st.items[k]!.form, x, y)) { const c = st.items[k]!.fill; return swap && k > at ? st.exchange!.swap[c] ?? c : c; }
     return st.ground;
-  };
+  }, seen = seenIn(st, region, at);
   const W = 90, H = 160, px = Array.from({ length: W * H }, (_, k) => seen(((k % W) + 0.5) / 10, (Math.floor(k / W) + 0.5) / 10));
   // type that stays on from the poster before belongs to this picture too
   const shown = film.posters.slice(0, i + 1).flatMap((q, k) => (q.type ?? []).filter((w) => (k === i ? w.out ?? next : w.out ?? 0) > p.at + total));
@@ -96,12 +96,15 @@ film.posters.forEach((p, i) => {
     if (!w.set && (box[0] < 70 || box[2] > 1010 || box[1] < 270 || box[3] > 1300)) say(`"${w.text}" leaves the safe area: ${box.join(", ")}`);
     const words = w.text.split(" ").length, stay = out - first;
     if (Array.isArray(w.at) ? out - last < 8 : stay < 10 + 6 * words) say(`"${w.text}" stays ${stay} frames${Array.isArray(w.at) ? `, ${out - last} after its last word` : `, needs ${10 + 6 * words}`}`);
+    // a word that leaves early is measured against what stood behind it, not against the last frame
+    const then = Math.min(out, next) - 1, was = then < f ? stateAt(film, then) : st;
+    const window = was.exchange && was.items.find((q) => q.id === was.exchange!.region), behind = seenIn(was, window, window ? was.items.indexOf(window) : -1);
     let low = 99, where = "";
     for (let x = 0; x <= 40; x++) for (let y = 0; y <= 10; y++) {
       const X = (box[0] + ((box[2] - box[0]) * x) / 40) / U, Y = (box[1] + ((box[3] - box[1]) * y) / 10) / U;
       if (X < 0 || X > COLS || Y < 0 || Y > ROWS) continue;
-      const swap = region && inside(region.form, X, Y), c = swap ? st.exchange!.swap[w.fill] ?? w.fill : w.fill, g = seen(X, Y);
-      if (w.mask && !st.items.some((q) => q.id === w.mask && inside(q.form, X, Y))) continue;
+      const swap = window && inside(window.form, X, Y), c = swap ? was.exchange!.swap[w.fill] ?? w.fill : w.fill, g = behind(X, Y);
+      if (w.mask && !was.items.some((q) => q.id === w.mask && inside(q.form, X, Y))) continue;
       const v = contrast(film.palette[c]!, film.palette[g]!);
       if (v < low) { low = v; where = `${c} on ${g}`; }
     }

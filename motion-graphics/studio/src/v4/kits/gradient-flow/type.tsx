@@ -47,6 +47,7 @@ export const layout = (text: string, s: Style): Line => {
     const gap = (s.track ?? -0.02) * s.size + (s.pairs?.[ch + next] ?? 0) * s.size;
     const g = face.glyphs[ch];
     if (!g) {
+      if (ch === "\n") throw new Error(`"${text.replace("\n", "/")}": one entry is one line, write a second one with its own baseline`);
       if (ch !== " ") throw new Error(`no outline for "${ch}" in "${text}"; add it to CHARS in tools/type_outlines.py`);
       x += at(face.space) * u + gap;
       return;

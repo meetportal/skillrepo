@@ -21,12 +21,14 @@ export type Words = {
   /** a set piece that may run off the frame; not checked for the safe area */
   set?: boolean;
 };
-/** A shape moves inside its poster. `to` may be a function of the shape and its place among the chosen ones. */
+/** A shape moves inside its poster. In `to` x and y are the shape's CENTRE, turn is degrees round it. `to` may be a function of the shape and its place among the chosen ones. */
 export type Act = {
   /** an id, a list, or "x*" for all ids that start with x */
   id: string | string[];
   at: number; len?: number; step?: number; ease?: EaseName;
-  to: Partial<Shape> | ((s: Shape, i: number) => Partial<Shape>);
+  to?: Partial<Shape> | ((s: Shape, i: number) => Partial<Shape>);
+  /** falls or swings round a point of the poster: a block tips over its lower corner, a sheet round its nail. Degrees, plus is clockwise */
+  tip?: { over: [number, number]; turn: number };
 };
 /** The part two shapes share, in its own colour. */
 export type Overlap = { a: string; b: string; fill: string };

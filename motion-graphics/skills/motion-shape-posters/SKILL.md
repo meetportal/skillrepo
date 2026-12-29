@@ -9,7 +9,7 @@ description: Make a bold flat film (1080x1920, 30 fps, 18 to 28 s) in Remotion w
 
 A film is **one data file**, `film.ts`: posters as lists of shapes and words. A solver finds how poster A becomes poster B. You write the resting pictures and their frames; you decide only the changes that matter.
 
-Example: `reels/246-english-shape-posters` (voice, discs on two fields; code `studio/src/v4/reel246/film.ts`). Starter: `studio/src/v4/starter-shape-posters/` (ten seconds, every part once). Kit: `studio/src/v4/kits/shape-posters/`.
+Example: `reels/246-english-shape-posters` (voice, discs on two fields; code `studio/src/v4/reel246/film.ts`). Starter: `studio/src/v4/starter-shape-posters/` (eleven seconds, every part once). Kit: `studio/src/v4/kits/shape-posters/`.
 
 ## When, and when not
 
@@ -40,7 +40,7 @@ Example: `reels/246-english-shape-posters` (voice, discs on two fields; code `st
 | Slam | 8 frames, `fall`, the word appears by `in: "cut"` on the contact frame |
 | Rest | nothing moves for at least 20 frames before the next change; a voiceless line stays 10 frames plus 6 a word |
 | Hard cuts (`len: 0`) | at most one or two, for a joke or a jump in time |
-| Quiet type | 72 to 100 px, weight 600 | 
+| Quiet type | 72 to 116 px, weight 600 |
 | Huge type | 160 to 350 px, weight 600 to 700, tracking -0.045 em by default |
 
 ## From a line of copy to a poster
@@ -117,8 +117,10 @@ export const film: Film = {
 - Builders: `disc(id, cx, cy, r, fill)`, `ring(id, cx, cy, r, hole, fill)`, `half(id, cx, cy, r, side, fill)`, `quarter(id, cx, cy, r, corner, fill)` (cx, cy is the centre of the whole circle), `square(id, x, y, s, fill)`, `bar(id, x, y, w, h, fill, round?)`, `leaf(id, x, y, s, "tl" | "tr", fill)` (x, y is the top left corner), `grid(id, cols, rows, fn)`, `share(id, weights, x, y, width, fills, gap)`, `zoomed(shapes, k, from, to)`, `gate(id, x, y, r, side, fill)`, `unbitten(gate, side)`.
 - Shape extras: `from` (id, ids, `"x*"`, `"ground"`, `"left" "right" "top" "bottom"`, `"point"`), `delay`, `spin` (quarter turns), `melt` (copies that flow instead of cut pieces).
 - Poster: `at`, `len`, `stagger`, `order` (left right top bottom near far diagonal list), `path` (straight grid grid-y arc), `ease` (swing soft glide hand fall in linear), `ground`, `groundFrom`, `leave: { id: side }`, `overlaps`, `exchange`, `still`.
-- Words: `at` one frame or one per word, `out`, `in` (rise letter cut), `big`, `mask` (seen only inside a shape), `rides` (travels with a shape; x, y is for the shape's place before its acts), `pairs` (kerning), `set` (may leave the safe area). A line with its own `out` may stay on over several posters.
-- What the solver does without help: same id continues; the rest is matched by colour, distance and size; spare shapes split off or merge into the nearest of the same colour, or use the nearest edge. Name `from` for everything the viewer should follow, and `leave` for everything that should go.
+- **Acts** (`acts` in a poster): `{ id, at, len, ease, step, to }`. `at` is a film frame, `id` one, several or `"x*"`, `step` the frames between them. In `to`, x and y are the shape's **centre** (builders of blocks take the top left corner), `h`, `w`, `r`, `turn`, `fill` can change too; `to: (s, i) => ({ y: s.y + 2 })` moves from where it is. `tip: { over: [x, y], turn: 90 }` tips a block over its corner or swings a sheet round a nail. A series of acts on one shape runs in order.
+- Words: one entry is **one line**, y is the baseline, the next line sits 1.05 to 1.15 x size lower; first baseline of a huge word at 3.6 (200 px) to 4.3 (290 px). `at` one frame or one per word, `out`, `in` (rise letter cut), `big`, `mask` (seen only inside a shape), `rides` (travels with a shape; x, y is for the shape's place before its acts), `pairs` (kerning), `set` (may leave the safe area). A line with its own `out` may stay on over several posters.
+- What the solver does without help: same id continues; the rest is matched by colour, distance and size; spare shapes split off or merge into the nearest of the same colour, or use the nearest edge. Name `from` for everything the viewer should follow, and `leave` for everything that should go. For a new ground name `groundFrom`, `from: "ground"` or a block that covers it; without a name the new colour rises from the bottom.
+- Cut pieces that wait for a `delay` show their cut: use `melt: true` for them. When many merge into a few, list all shapes of one colour, then all of the other, not in pairs.
 - Later in the list is on top. A shape that comes or goes stays between its neighbours in the list: put a floor last and things sink behind it.
 
 ## Type and colour
@@ -132,7 +134,7 @@ export const film: Film = {
 
 - Voice first. `tools/voice_lines.py` cuts whole lines from recorded tracks (`"tempo": 1.05` speeds a speaker up a little), `tools/voice_onsets.py` gives word starts from the waveform; copy them into `at`.
 - The shapes land on words: all on "all", the last disc on "tomorrow".
-- One dry sound per contact, tuned to one key; a row of contacts climbs a scale. Heavy things get `deep` plus `thud`. Take bed and effects away after the slam. `events(film)` in the kit lists contact frames.
+- One dry sound per contact, tuned to one key; a row of contacts climbs a scale. Heavy things get `deep` plus `thud`. Take bed and effects away after the slam. In `film.json`: `"sounds": [{"f": 114, "s": "thud", "note": "G1", "db": -16, "pan": -0.3}]` with s one of tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat (air, drag, draw, stretch take `len` in frames), -10 a slam, -22 a clear event, -34 a detail; `"bed": [{"from": 0, "to": 240, "chord": ["G2", "D3", "A3"], "db": -37, "bright": 0.34, "fade": 14, "fall": 30}]`. `events(film)` in the kit lists contact frames.
 - Without a voice choose 96 to 112 beats a minute and put every contact on it; the change starts before the beat so that it lands on it.
 
 ## Steps
@@ -162,6 +164,8 @@ tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <id> <file name> [
 .venv/bin/python tools/flow_check.py reels/<id>/film.json out/v4/<id>_draft.mp4 --flat && .venv/bin/python tools/flashes.py out/v4/<id>_draft.mp4
 ```
 
+A `draft` is half size and silent. `flow_check.py --flat` allows an end that stands still, add `--scene` for a film under 10 s. For work outside `reels/`: copy the starter folder, rename the composition in `entry.ts`, set `id` and `frames` in `film.ts`.
+
 Own drawing beside the kit: `index.tsx` exports `Film: FC<{ f: number }>` that returns `<Posters film={film} f={f} under={...} over={...}>...</Posters>`; the sheet tool uses it.
 
 ## Traps
@@ -173,7 +177,7 @@ Own drawing beside the kit: `index.tsx` exports `Film: FC<{ f: number }>` that r
 - Falling shapes through a line of type: let the type go first, or arrive when the last one has landed.
 - A disc made `from` the same parent as a tiny one starts as a cloud. Give the tiny one `from: "point"` and a `delay`.
 - Four things change at once: ground, floor, shapes, type. Clear the type first, move one edge, then the shapes.
-- `poster_check.ts` measures the last frame of a poster. Something still moving there is skipped, look yourself.
+- `rest` and `poster_check.ts` take the last frame of a poster. If acts run to the end, give the sheet tool frames by hand and look yourself; moving shapes are not measured.
 - The end card is the poster people rework most. Bring the film's main form to it at the largest size of the film and let the name stand clear of it.
 
 ## Not email: three films

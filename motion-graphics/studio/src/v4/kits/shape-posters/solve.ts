@@ -130,6 +130,11 @@ export const standing = (p: Poster, f: number): Seen[] => {
       const cur = now.get(s.id)!;
       const target = { ...cur.shape, ...(typeof a.to === "function" ? a.to(cur.shape, i) : a.to) };
       const t = run(a.ease, f, at, len), done = f >= at + len;
+      if (a.tip) {
+        const [px, py] = a.tip.over, w = ((a.tip.turn * t) / 180) * Math.PI, dx = cur.shape.x - px, dy = cur.shape.y - py;
+        now.set(s.id, { shape: { ...cur.shape, x: px + dx * Math.cos(w) - dy * Math.sin(w), y: py + dx * Math.sin(w) + dy * Math.cos(w), turn: cur.shape.turn + a.tip.turn * t }, busy: !done });
+        return;
+      }
       const turned = target.fill !== cur.shape.fill;
       now.set(s.id, {
         shape: { ...target, ...(done ? {} : mixForm(cur.shape, target, t)), fill: done ? target.fill : cur.shape.fill },
@@ -230,7 +235,9 @@ export const solve = (a: Poster, b: Poster): Move[] => {
     return o === "left" ? p.x : o === "right" ? -p.x : o === "top" ? p.y : o === "bottom" ? -p.y : o === "diagonal" ? p.x + p.y
       : o === "near" ? Math.hypot(p.x - 4.5, p.y - 8) : o === "far" ? -Math.hypot(p.x - 4.5, p.y - 8) : moves.indexOf(m);
   };
-  const free = moves.filter((m) => !m.ground);
+  // what is never seen on the way does not use up a place in the stagger
+  const away = (q: Form) => { const e = extent(q); return e.x1 <= 0 || e.x0 >= COLS || e.y1 <= 0 || e.y0 >= ROWS; };
+  const free = moves.filter((m) => !m.ground && !(away(m.from) && away(m.to)));
   const ranks = [...new Set(free.map((m) => Math.round(c(m) * 20) / 20))].sort((p, q) => p - q);
   for (const m of free) m.delay = ranks.indexOf(Math.round(c(m) * 20) / 20) * (b.stagger ?? 0) + (B.find((t) => t.id === m.id)?.delay ?? 0);
   return moves;
