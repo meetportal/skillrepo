@@ -24,7 +24,7 @@ Examples: `reels/240-english-living-type` (voice; waiting, three dots), `reels/2
 5. **One film, one trick that returns.** Something small from the first second comes back changed at the turn and builds the name at the end. In reel 240: dots of "sending...", dots of someone typing, the stop of "reply.", the dots of the name.
 6. **One family, two grounds, one ink per ground, one accent.** The accent waits for the moment it stands for.
 7. **Contrast of size.** Within any five seconds one picture must be at least three times as tall as another. All words at column width and equal height is the commonest fault of a first draft.
-8. **Letters are solid.** No grey, no fades of large words. They come by cut (`in` kind `cut` for words, `type` letter after letter), weight, width or movement. The kinds `word`, `letter` and `fade` fade for 4 frames: quiet lines only.
+8. **Letters are solid.** No grey, no fades of large words. They come by cut (`in` kind `cut` for words, `type` letter after letter, or `solid` with `floor` and `rise` 1.2: up from behind the baseline), weight, width or movement. The kinds `word`, `letter` and `fade` fade for 4 frames: quiet lines only.
 9. **Things turn into the next thing.** Name what stands at the end of a line and what it could be in the next: a shared letter, the ink of a stem, a counter, a stop. Two hard cuts in a film at most.
 10. **The end is the calmest picture**, in place for 75 frames, with one small sign of life. If something failed early (a word that never loads), let the name do it, and finish.
 
@@ -88,6 +88,11 @@ Use each once in a film. Not two films in a row with the same three. "Taken" mea
 | Shared letters stay, the word changes | one becomes the other | 14 to 18 | `Carry`, taken 242 |
 | Ink runs over the edges | too loud | 3 bursts | `spread`, taken 241 |
 | Counter or stop becomes the next ground | release, look closer | 14 to 16 | `Flood`, `counterOf` |
+| One word turned down letter by letter | from loud to normal, calming | 17 a letter, 2 apart | `blendRow`, taken 241 |
+| Zoom out of a wall of ink that was a letter | the end of noise, perspective | 32 | scale 34 to 1 round `inkOf`, taken 241 |
+| Words come up and go down in weight only | a volume control, breath | 14 up, 9 down | `wght` with `seatRow` |
+| One letter for each day | time, a programme | 7 a letter, on the voice | `fitRow` with `per`, accent on today, taken 242 |
+| A row pushes the others up | support, strength, stacking | 4 in, 11 push | `standRow` on each row, taken 242 |
 | Letter into letter | change of mind | 12, 16 with `via="stop"` | `Morph`, `into` inside a word |
 | Letters from parts | set up, build | 4 a part, 3 to 5 a letter | `PartWord`, `growIn` |
 | Tap, duck, topple, hop, nudge | impatience, shy, tired, joy, push | see `acts.ts` | `wait` `duck` `topple` `hop` `nudge` in `act` |
@@ -113,7 +118,7 @@ Not to be used, they belong to the references: letters breaking up under gravity
 
 - `science` Science Gothic (wght 100 to 900, wdth 50 to 200): technical, square dots, widest range, best for width and blocks with few letters. `roboto` Roboto Flex (100 to 1000, 25 to 151): neutral, best for packed blocks. `google` Google Sans Flex (1 to 1000, 25 to 151): round, friendly, thinnest hairline, best for weight. Slant -10 to 0 in all three.
 - Another open licence variable face: files and licence into `studio/public/fonts`, then `tools/living_outlines.py` (it prints the largest error against the real font; stay under 9), then a line in `FACES` and `FaceName` in `letters.ts`. It needs a width axis that at least doubles the width.
-- Two films do not share a face or a palette. Ground: a tinted neutral or one strong flat colour, never `#FFFFFF`. Ink: nearly black in a hue. Used: warm grey and near black with green; hot pink and blush with plum; powder blue and oxblood with coral.
+- Two films do not share a face or a palette. Ground: a tinted neutral or one strong flat colour, never `#FFFFFF`. Ink: nearly black in a hue. Used: warm grey and near black with green; hot pink and blush with plum; powder blue and chocolate with coral.
 - Look at every key word at full size. `pairs` corrects single pairs: `{ "y.": 0.03 }`.
 
 ## Kit
@@ -191,6 +196,8 @@ Honest times on 4 cores: twenty stills 20 s, probe 25 to 40 s, draft of 28 s in 
 - **Something falls into a gap that is not under it.** Use `holeRow` and look at the frame of contact at full size. If `ok` is false, make the word with the hole smaller or move the text above.
 - **Slanted letters placed by their ink edge** are spaced wrongly: move letters by `glyph.x`, not `glyph.x0`.
 - **Morphing letters that share nothing** makes blobs. Snap to a stop in place, then travel, then open.
+- **A thin word under a heavy one** needs its width: below about 110 px of height `standRow` runs out of axis and spaces.
+- **Falling words that pass other words** collide for three or four frames that nobody plans. Step through every fall.
 - **Two baselines too close**: y and p against d and l. Leave 10 px or overlap by plan.
 - A wave that is too fast trembles. A row whose text changes length jumps: keep the look of the old row at t 0.
 - **Black weights close up**: in Google Sans Flex the dot of the i sticks to the stem from about 900 on, `fi`, `rt`, `ft`, `zy` touch; pairs of 0.014 to 0.05 and `track` 0.014 help, and rows under an i need 70 px of air.
