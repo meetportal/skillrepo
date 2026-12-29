@@ -90,7 +90,7 @@ cd ..
 ffmpeg -i raw.mp4 -i mix.wav -map 0:v -map 1:a -c:v libx264 -preset slow -crf 13 -maxrate 9M -bufsize 18M -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart film.mp4
 ```
 
-First time: `bun install` in `studio/`, and `python3 -m venv .venv && .venv/bin/pip install numpy scipy pillow pyloudnorm`.
+First time: `bun install` in `studio/`, and `python3 -m venv .venv && .venv/bin/pip install numpy scipy pillow pyloudnorm fonttools brotli`.
 
 ## The kit in one minute
 
