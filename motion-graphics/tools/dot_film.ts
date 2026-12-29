@@ -91,8 +91,10 @@ for (let f = 0; f < score.frames; f++) {
     if (f < a || f >= s.out - (s.exit ?? 7) + 3) return;
     seen++;
     if (f === a) change = Math.max(change, 9);
+    if (s.move && f > 0) { const m = s.move(f), n = s.move(f - 1); change = Math.max(change, Math.hypot(m.x - n.x, m.y - n.y)); }
     if (s.touch || s.set || covered) return;
     let b = boxes[i]!;
+    if (s.move) { const m = s.move(f); b = { x0: b.x0 + m.x, y0: b.y0 + m.y, x1: b.x1 + m.x, y1: b.y1 + m.y }; }
     if (s.world) { const p = toScreen(v, { x: b.x0, y: b.y0 }), q = toScreen(v, { x: b.x1, y: b.y1 }); b = { x0: p.x, y0: p.y, x1: q.x, y1: q.y }; }
     const gap = (x: number, y: number) => Math.hypot(Math.max(b.x0 - x, 0, x - b.x1), Math.max(b.y0 - y, 0, y - b.y1));
     for (const [n, d] of live) {

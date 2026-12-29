@@ -401,6 +401,8 @@ export type Say = {
   kind?: "up" | "fade" | "cut" | "none";
   /** moves with the camera instead of standing on the frame */
   world?: boolean;
+  /** the sentence is a thing that gets pushed: its offset from x, y at every frame, in the units it stands in (world or frame) */
+  move?: Fn<P>;
   /** 0 ink, 1 accent; 0 ink, 1 ground */
   accent?: number; tone?: number;
   /** letters not drawn, by index in the text, because a dot or a line plays them */

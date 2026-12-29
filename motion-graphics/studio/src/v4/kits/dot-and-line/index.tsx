@@ -56,8 +56,9 @@ export const Sentence: FC<{ f: number; q: Say; type: Style; c: Inks }> = ({ f, q
   const first = Array.isArray(q.at) ? q.at[0]! : q.at;
   if (f < first || f >= q.out) return null;
   const gone = q.exit === 0 ? 0 : leave(f, q.out - (q.exit ?? 7), q.exit ?? 7), kind = q.kind ?? "up", fill = shade(c, q);
+  const push = q.move?.(f);
   return (
-    <g fill={fill} opacity={1 - gone}>
+    <g fill={fill} opacity={1 - gone} transform={push ? `translate(${n2(push.x)} ${n2(push.y)})` : undefined}>
       {rowsOf(q, type).map((r, n) => {
         const l = layout(r.text, r.style), left = startX(l, q.x, q.align ?? "c");
         return l.glyphs.map((g) => {
