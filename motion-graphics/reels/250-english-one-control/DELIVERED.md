@@ -16,6 +16,6 @@ Weak:
 - What the product does is said in one line at the end only.
 - The sound was only measured, nobody heard it.
 
-For the kit, see ENGINE-ISSUES.md: `Shed`, `joinAll`, `Wheel base`, `Control lift`, last-frame fix, `GRAIN`.
+Now in the kit: `Shed`, `joinAll`, `Wheel base`, `Control lift`, last-frame fix, `GRAIN`.
 
 Commands: `bun ../tools/control_check.ts src/v4/reel250/film.ts` (from `studio`), then `tools/flow_sound.py` and `GRAIN=3 tools/flow_render.sh src/v4/reel250/entry.ts OneControl250 840 250-english-one-control one-control-v2-english`.
