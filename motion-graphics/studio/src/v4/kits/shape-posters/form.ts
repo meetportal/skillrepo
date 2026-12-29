@@ -118,3 +118,17 @@ export const extent = (f: Form) => {
   const a = (f.turn * Math.PI) / 180, C = Math.abs(Math.cos(a)), S = Math.abs(Math.sin(a)), w = f.w * C + f.h * S, h = f.w * S + f.h * C;
   return { x0: f.x - w / 2, y0: f.y - h / 2, x1: f.x + w / 2, y1: f.y + h / 2 };
 };
+/** The same picture nearer or further: the point `from` (units) comes to stand at `to`, everything k times as large. A camera for a whole poster. */
+export const zoomed = <T extends Shape>(shapes: T[], k: number, from: [number, number], to: [number, number]): T[] =>
+  shapes.map((s) => ({ ...s, x: to[0] + (s.x - from[0]) * k, y: to[1] + (s.y - from[1]) * k, w: s.w * k, h: s.h * k, r: s.r.map((r) => r * k) as Corners }));
+/** An opening in the wall of a block: half a disc in the colour of the ground, `side` is the way into the block. x, y is the middle of the opening on
+ *  the wall. It reaches a hair over the wall so that no line of the block is left. */
+export const gate = (id: string, x: number, y: number, r: number, side: Side, fill: string): Shape => {
+  const h = half(id, x, y, r, side, fill), k = 0.02;
+  return { ...h, x: h.x + (side === "right" ? -k : side === "left" ? k : 0), y: h.y + (side === "bottom" ? -k : side === "top" ? k : 0) };
+};
+/** The same opening still outside the wall, ground on ground and so unseen: put it into the poster and let an act move it to `gate`. The wall is bitten open. */
+export const unbitten = (g: Shape, side: Side): Shape => {
+  const d = Math.min(g.w, g.h) + 0.04;
+  return { ...g, x: g.x + (side === "right" ? -d : side === "left" ? d : 0), y: g.y + (side === "bottom" ? -d : side === "top" ? d : 0) };
+};

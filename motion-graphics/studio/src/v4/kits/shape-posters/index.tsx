@@ -21,11 +21,11 @@ const painter = (palette: Record<string, string>, swap?: Record<string, string>)
 };
 
 /** One flat shape. A sweep lets a second colour cross it behind a straight edge. */
-export const Draw: FC<{ form: Form; fill: string; sweep?: { fill: string; t: number; angle: number }; seam?: boolean }> = ({ form, fill, sweep, seam }) => {
+export const Draw: FC<{ form: Form; fill: string; sweep?: { fill: string; t: number; angle: number }; seam?: number }> = ({ form, fill, sweep, seam }) => {
   const id = useSafeId();
   if (form.w <= 0.002 || form.h <= 0.002) return null;
   const d = pathOf(form), place = placeOf(form);
-  const path = (c: string) => <path d={d} transform={place} fill={c} fillRule="evenodd" stroke={seam ? c : undefined} strokeWidth={seam ? 1.2 : undefined} />;
+  const path = (c: string) => <path d={d} transform={place} fill={c} fillRule="evenodd" stroke={seam ? c : undefined} strokeWidth={seam} />;
   if (!sweep || sweep.t <= 0) return path(fill);
   const e = extent(form), R = (Math.hypot(e.x1 - e.x0, e.y1 - e.y0) / 2) * U + 2, line = 2 * R * sweep.t - R;
   const turn = `translate(${form.x * U} ${form.y * U}) rotate(${sweep.angle})`;
@@ -40,9 +40,9 @@ export const Draw: FC<{ form: Form; fill: string; sweep?: { fill: string; t: num
   );
 };
 /** Everything inside, seen only within the form. */
-export const Within: FC<{ form: Form; children: ReactNode }> = ({ form, children }) => {
+export const Within: FC<{ form: Form | Form[]; children: ReactNode }> = ({ form, children }) => {
   const id = useSafeId();
-  return <><clipPath id={id}><path d={pathOf(form)} transform={placeOf(form)} clipRule="evenodd" /></clipPath><g clipPath={`url(#${id})`}>{children}</g></>;
+  return <><clipPath id={id}>{[form].flat().map((q, k) => <path key={k} d={pathOf(q)} transform={placeOf(q)} clipRule="evenodd" />)}</clipPath><g clipPath={`url(#${id})`}>{children}</g></>;
 };
 
 /** Frames in which a line of type appears and has to leave. */
@@ -60,7 +60,8 @@ export const inkOf = (film: Film, w: Words) => {
 export const PosterType: FC<{ film: Film; f: number; i: number; w: Words; paint: Paint; state: State }> = ({ film, f, i, w, paint, state }) => {
   const { first, out } = whenOf(film, i, w);
   if (f < first || f >= out + 5) return null;
-  const find = (id: string) => state.items.find((q) => q.id === id || q.was === id)?.form;
+  // while a shape is still in pieces there is nothing to ride on
+  const find = (id: string) => { const all = state.items.filter((q) => q.id === id || q.was === id); return all.length === 1 ? all[0]!.form : undefined; };
   let dx = 0, dy = 0;
   if (w.rides) {
     const home = film.posters[i]!.shapes.find((s) => s.id === w.rides), now = find(w.rides);
@@ -74,8 +75,8 @@ export const PosterType: FC<{ film: Film; f: number; i: number; w: Words; paint:
         out={out < film.frames ? { at: out, len: 5, kind: film.posters.some((q) => q.at === out && q.len === 0) ? "cut" : "fade" } : undefined} />
     </g>
   );
-  const mask = w.mask ? find(w.mask) : undefined;
-  return mask ? <Within form={mask}>{type}</Within> : type;
+  const mask = w.mask ? state.items.filter((q) => q.id === w.mask || q.was === w.mask).map((q) => q.form) : [];
+  return mask.length ? <Within form={mask}>{type}</Within> : type;
 };
 
 const Pieces: FC<{ items: Item[]; paint: Paint; skip?: string }> = ({ items, paint, skip }) => (

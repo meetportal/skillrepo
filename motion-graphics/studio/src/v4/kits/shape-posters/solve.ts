@@ -5,7 +5,7 @@ import { run } from "./motion";
 /** One piece on its way from poster to poster. `was` and `id` are the old and the new shape it belongs to. */
 export type Move = { key: string; was?: string; id?: string; from: Form; to: Form; fill: string; fillTo: string; z0: number; z1: number; ground?: "grows" | "shrinks"; delay: number };
 /** What is drawn in one frame, bottom first. `sweep` is a new colour crossing the shape. */
-export type Item = { key: string; id?: string; was?: string; form: Form; fill: string; sweep?: { fill: string; t: number; angle: number }; /** a cut piece: drawn a hair larger so that no seam shows */ seam?: boolean; /** an act is still moving it */ busy?: boolean };
+export type Item = { key: string; id?: string; was?: string; form: Form; fill: string; sweep?: { fill: string; t: number; angle: number }; /** a cut piece: px of its own colour round it, so that no seam shows */ seam?: number; /** an act is still moving it */ busy?: boolean };
 
 const area = (f: Form) => Math.max(0.01, f.w * f.h);
 const off = (f: Form, side: string): Form => {
@@ -13,6 +13,16 @@ const off = (f: Form, side: string): Form => {
   return side === "left" ? { ...f, x: f.x - e.x1 - 0.1 } : side === "right" ? { ...f, x: f.x + COLS - e.x0 + 0.1 }
     : side === "top" ? { ...f, y: f.y - e.y1 - 0.1 } : side === "bottom" ? { ...f, y: f.y + ROWS - e.y0 + 0.1 }
     : side === "stay" ? f : { ...f, w: 0, h: 0, r: [0, 0, 0, 0] };
+};
+/** Off the frame as one block: everything that goes the same way at the same time keeps its distances. */
+const offTogether = (forms: Form[], side: string): Form[] => {
+  const to = forms.map((f) => off(f, side));
+  if (side === "point") return to;
+  const x = side === "left" || side === "right", d = to.map((t, i) => (x ? t.x - forms[i]!.x : t.y - forms[i]!.y));
+  // what already stands outside the frame does not decide how far, or which way, the others go
+  const out = forms.map((f) => { const e = extent(f); return e.x1 <= 0 || e.x0 >= COLS || e.y1 <= 0 || e.y0 >= ROWS; });
+  const far = d.filter((_, i) => !out[i]).reduce((p, q) => (Math.abs(q) > Math.abs(p) ? q : p), 0);
+  return forms.map((f) => (x ? { ...f, x: f.x + far } : { ...f, y: f.y + far }));
 };
 const nearestEdge = (f: Form) => {
   const d: [string, number][] = [["left", f.x], ["right", COLS - f.x], ["top", f.y], ["bottom", ROWS - f.y]];
@@ -158,7 +168,7 @@ export const solve = (a: Poster, b: Poster): Move[] => {
     if (t.from === undefined) return;
     for (const q of Array.isArray(t.from) ? t.from : [t.from]) {
       if (q === "ground") push({ id: t.id, from: FRAME, to: t, fill: a.ground, fillTo: fillB.get(t.id)!, z0: -1, z1: z, ground: "shrinks" });
-      else if (EDGES.includes(q)) push({ id: t.id, from: off(t, q), to: t, fill: fillB.get(t.id)!, fillTo: fillB.get(t.id)!, z0: z, z1: z });
+      else if (EDGES.includes(q)) push({ id: t.id, from: offTogether([t, ...B.filter((o) => o !== t && o.from === q && (o.delay ?? 0) === (t.delay ?? 0))], q)[0]!, to: t, fill: fillB.get(t.id)!, fillTo: fillB.get(t.id)!, z0: z, z1: z });
       else {
         const hit = pick(A, q);
         if (!hit.length) throw new Error(`poster "${b.name}": shape "${t.id}" comes from "${q}", which is not in poster "${a.name}"`);
@@ -168,9 +178,13 @@ export const solve = (a: Poster, b: Poster): Move[] => {
     }
   });
   if (b.groundFrom && !byId.has(b.groundFrom)) throw new Error(`poster "${b.name}": groundFrom "${b.groundFrom}" is not in poster "${a.name}"`);
-  for (const [q, side] of Object.entries(b.leave ?? {})) for (const s of pick(A, q)) if (!usedA.has(s.id)) {
-    push({ was: s.id, from: s, to: off(s, side), fill: fillA.get(s.id)!, fillTo: fillA.get(s.id)!, z0: A.indexOf(s), z1: A.indexOf(s) });
-    usedA.add(s.id);
+  for (const side of new Set(Object.values(b.leave ?? {}))) {
+    const go = [...new Set(Object.entries(b.leave!).filter((e) => e[1] === side).flatMap(([q]) => pick(A, q)))].filter((q) => !usedA.has(q.id));
+    offTogether(go, side).forEach((to, i) => {
+      const s = go[i]!, z = A.indexOf(s);
+      push({ was: s.id, from: s, to, fill: fillA.get(s.id)!, fillTo: fillA.get(s.id)!, z0: z, z1: z });
+      usedA.add(s.id);
+    });
   }
   for (const t of B) { const s = byId.get(t.id); if (s && !usedA.has(s.id) && !usedB.has(t.id)) link(s, t); }
   const cost = (s: Shape, t: Shape) => Math.hypot(s.x - t.x, s.y - t.y) + 1.2 * Math.abs(Math.log(area(s) / area(t))) + (fillA.get(s.id) === fillB.get(t.id) ? 0 : 5) + (isDisc(s) === isDisc(t) ? 0 : 1.5);
@@ -204,8 +218,10 @@ export const solve = (a: Poster, b: Poster): Move[] => {
   }
   // whoever comes or goes keeps its place between its neighbours: what lay under the floor sinks behind the floor
   const place = (z: number, now: "z0" | "z1", then: "z0" | "z1") => {
-    const under = moves.filter((m) => m.was && m.id && !m.ground && m[now] < z).sort((p, q) => q[now] - p[now])[0];
-    return under ? under[then] + 0.25 : -0.25;
+    const stay = moves.filter((m) => m.was && m.id && !m.ground).sort((p, q) => p[now] - q[now]);
+    const under = stay.filter((m) => m[now] < z).pop(), over = stay.find((m) => m[now] > z);
+    const low = under ? under[then] + 0.25 : -0.25;
+    return over ? Math.min(low, over[then] - 0.25) : low;
   };
   for (const m of moves) if (!m.ground) { if (m.was && !m.id) m.z1 = place(m.z0, "z0", "z1"); else if (m.id && !m.was) m.z0 = place(m.z1, "z1", "z0"); }
   const c = (m: Move) => {
@@ -242,9 +258,12 @@ export const stateAt = (film: Film, f: number): State => {
   const a = film.posters[i - 1]!, len = b.len ?? 20, keep = !!a.exchange && a.exchange.region === b.exchange?.region;
   const items = moves.map((m) => {
     const at = b.at + m.delay, t = run(b.ease, f, at, len), done = f >= at + len;
-    const one = done && m.id && !m.ground ? rest.find((s) => s.shape.id === m.id) : undefined;
-    const alone = one && moves.filter((q) => q.id === m.id).length === 1;
-    let form = mixForm(m.from, m.to, t), dx = m.to.x - m.from.x, dy = m.to.y - m.from.y;
+    const here = m.id && !m.ground ? rest.find((s) => s.shape.id === m.id) : undefined;
+    const single = !!here && moves.filter((q) => q.id === m.id).length === 1;
+    const one = done ? here : undefined, alone = one && single;
+    // an act that starts while its shape is still on the way moves the goal, so the two run into each other without a jump
+    const to = single && here && m.to.turn === 0 && here.shape.turn === 0 ? { ...m.to, x: here.shape.x, y: here.shape.y, w: here.shape.w, h: here.shape.h, r: here.shape.r, hole: here.shape.hole } : m.to;
+    let form = mixForm(m.from, to, t), dx = to.x - m.from.x, dy = to.y - m.from.y;
     if (b.path === "grid" || b.path === "grid-y") {
       const first = run(b.ease, f, at, len * 0.62), last = run(b.ease, f, at + len * 0.38, len * 0.62);
       form = b.path === "grid" ? { ...form, x: m.from.x + dx * first, y: m.from.y + dy * last } : { ...form, x: m.from.x + dx * last, y: m.from.y + dy * first };
@@ -253,7 +272,8 @@ export const stateAt = (film: Film, f: number): State => {
       form = { ...form, x: form.x - dy * s, y: form.y + dx * s };
     } else if (b.ease === "fall" && !m.ground) form = { ...form, x: m.from.x + dx * Math.sqrt(t) };
     const angle = Math.hypot(dx, dy) < 0.05 ? -90 : (Math.atan2(dy, dx) * 180) / Math.PI;
-    const seam = moves.some((q) => q !== m && ((t < 0.3 && q.was === m.was && !!m.was) || (t > 0.7 && q.id === m.id && !!m.id)));
+    const joins = (k: "was" | "id") => !!m[k] && moves.some((q) => q !== m && q[k] === m[k]);
+    const seam = t < 0.3 && joins("was") ? 1.2 : t > 0.7 && joins("id") ? 1.2 + 40 * (1 - t) : undefined;
     const item: Item = alone ? { ...real(one!), key: m.key, was: m.was, fill: one!.busy || one!.shape.fill !== b.shapes.find((s) => s.id === m.id)!.fill ? one!.shape.fill : m.fillTo }
       : { key: m.key, id: m.id, was: m.was, form, seam, fill: t >= 1 ? m.fillTo : m.fill, sweep: m.fill !== m.fillTo && t < 1 ? { fill: m.fillTo, t, angle } : undefined };
     return { item, z: m.ground === "grows" ? (b.groundOver ? 500 : -0.5) : b.groundOver && !m.was ? 1000 + m.z1 : t < 0.5 ? m.z0 : m.z1 };

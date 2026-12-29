@@ -1,7 +1,7 @@
 import { bar, disc, Film, grid, Shape } from "../kits/shape-posters/data";
 
 /** Two jars, same marbles. The jars are two fields, the marbles are discs, the filter is a panel that shuts. */
-const D = 1.5, R = D / 2, FLOOR = 13.5, HANG = 6.75, TOP = 6, LINE = 7;
+const D = 1.5, R = D / 2, FLOOR = 13.5, HANG = 6.75, TOP = 6, LINE = 6.9;
 /** fifteen marbles of one jar, 3 across and 5 high; n runs from the bottom row up */
 const jar = (id: string, x: number, bottom: number, from?: string): Shape[] =>
   Array.from({ length: 15 }, (_, n) => ({ ...disc(`${id}${n}`, x + R + (n % 3) * D, bottom - R - Math.floor(n / 3) * D, R, "tang"), ...(from ? { from } : {}) }));
@@ -14,7 +14,7 @@ const fourfold = (id: string, parent: string, cols: number, rows: number): Shape
 /** thirty marbles in one second: each comes as a streak, hits the pile and is a marble again */
 const HAIL = Array.from({ length: 30 }, (_, k) => {
   const row = Math.floor(k / 6), lane = ([[2, 5, 0, 3, 1, 4], [4, 1, 5, 2, 0, 3], [0, 3, 5, 1, 4, 2], [3, 0, 4, 2, 5, 1], [1, 4, 2, 0, 3, 5]][row]!)[k % 6]!;
-  return { id: `s${k}`, lane, floor: FLOOR - row * D, long: [5.2, 6.4, 4.4, 5.8, 7][k % 5]!, at: Math.round(391 + k * 1.36) };
+  return { id: `s${k}`, lane, floor: FLOOR - row * D, long: [5.2, 6.4, 4.4, 5.8, 7][k % 5]!, at: Math.round(385 + k * 1.2) };
 });
 
 /** the same fifteen as five days: one, two, three, four, five */
@@ -64,7 +64,7 @@ export const film: Film = {
       type: [
         { text: "A spam filter", x: 0.6, y: 2.95, size: 72, fill: "cream", at: [270, 278, 288], out: 370 },
         { text: "doesn\u2019t care", x: 0.6, y: 3.6, size: 72, fill: "cream", at: [302, 324], out: 370 },
-        { text: "how many.", x: 0.6, y: 5.35, size: 190, fill: "cream", at: [333, 339], out: 370 },
+        { text: "how many.", x: 0.6, y: 5.1, size: 190, fill: "cream", at: [333, 339], out: 370 },
       ],
     },
     {
@@ -93,25 +93,24 @@ export const film: Film = {
       ],
     },
     {
-      name: "spam", at: 437, len: 8, ease: "fall", ground: "pink", leave: { "s*": "bottom" },
-      shapes: [bar("panel", 0, 0, 9, 16, "ox"), bar("floor", 0, FLOOR, 9, 2.5, "ox"), { ...disc("stop", 7.96, 9.04, 0.41, "tang"), from: "point", delay: 9 }],
-      type: [{ text: "Spam", x: 0.6, y: 9.45, size: 322, fill: "cream", at: 445, big: true, in: "cut" }],
+      name: "spam", at: 438, len: 8, ease: "fall", ground: "pink", leave: { "s*": "bottom" },
+      shapes: [bar("panel", 0, 0, 9, 16, "ox"), bar("floor", 0, FLOOR, 9, 2.5, "ox"), { ...disc("stop", 7.96, 9.04, 0.41, "tang"), from: "s22" }],
+      type: [{ text: "Spam", x: 0.6, y: 9.45, size: 322, fill: "cream", at: 446, big: true, in: "cut" }],
     },
     {
-      // a hard cut to something that was never moving
+      // a hard cut back to the other jar, exactly as we left it; it fills up a row a day and nobody minds
       name: "the boring jar", at: 478, len: 0, ground: "pink",
-      shapes: [FIELD, ...jar("b", 4.5, FLOOR), FL, FR],
+      shapes: [FIELD, ...jar("b", 4.5, HANG).map((s, n) => (n < 6 ? { ...s, y: FLOOR - R - Math.floor(n / 3) * D } : s)), FL, FR],
+      acts: [2, 3, 4].map((row, i) => ({ id: [0, 1, 2].map((c) => `b${row * 3 + c}`), at: 480 + i * 18, len: 15, ease: "fall" as const, to: { y: FLOOR - R - row * D } })),
       type: [
-        { text: "Meanwhile,", x: 0.6, y: 4.58, size: 72, fill: "ox", at: 478, in: "cut" },
-        { text: "the boring", x: 5.1, y: 4.58, size: 72, fill: "cream", at: [502, 509], out: 560 },
-        { text: "jar.", x: 5.1, y: 5.3, size: 72, fill: "cream", at: 520, out: 560 },
-        { text: "Being", x: 5.1, y: 4.58, size: 72, fill: "cream", at: 566 },
-        { text: "trusted.", x: 5.1, y: 5.3, size: 72, fill: "cream", at: 578 },
+        { text: "Meanwhile,", x: 0.6, y: 4.2, size: 72, fill: "ox", at: 478, in: "cut", out: 558 },
+        { text: "Being", x: 5.1, y: 4.2, size: 110, fill: "cream", at: 566, out: 594 },
+        { text: "trusted.", x: 5.1, y: 5.25, size: 110, fill: "cream", at: 578, out: 594 },
       ],
     },
     {
       // the same fifteen marbles, dealt again: one more every day
-      name: "patience", at: 598, len: 13, ground: "cream", groundFrom: "field", leave: { "b*": "bottom" },
+      name: "patience", at: 598, len: 13, ground: "pink", leave: { "b*": "bottom", field: "right" },
       shapes: [...STAIR.map(({ c, k }) => ({ ...disc(`d${c}_${k}`, 0.9 + c * 1.8, FLOOR - 0.9 - k * 1.8, 0.9, "tang"), from: "bottom", delay: 6 + c * 8 })),
         { ...bar("floor", 0, FLOOR, 9, 2.5, "ox"), from: ["floorL", "floorR"] }],
       type: [
@@ -121,11 +120,11 @@ export const film: Film = {
     },
     {
       // the top marble grows and comes to rest; it lets one small marble go, the stop in the address
-      name: "mailinfra", at: 660, len: 20, ground: "cream", leave: { "d*": "bottom" },
-      shapes: [{ ...disc("great", 6.55, LINE - 5.2, 5.2, "tang"), from: "d4_4" }, bar("floor", 0, LINE, 9, 16 - LINE, "pink"), { ...disc("last", 6.55, 5.8, 0.2, "tang"), from: "d4_4" }],
-      acts: [{ id: "last", at: 715, len: 15, ease: "fall", to: { y: 9.25 } }],
+      name: "mailinfra", at: 660, len: 20, ground: "pink", leave: { "d*": "bottom", floor: "bottom" },
+      shapes: [{ ...disc("great", 6.55, LINE - 5.2, 5.2, "tang"), from: "d4_4" }, { ...bar("line", 0, LINE, 9, 16 - LINE, "cream"), from: "bottom" }, { ...disc("last", 6.55, 5.8, 0.21, "tang"), from: "point", delay: 20 }],
+      acts: [{ id: "last", at: 715, len: 15, ease: "fall", to: { y: 9.24 } }],
       type: [
-        { text: "Start free at", x: 0.6, y: 8.05, size: 82, fill: "ox", at: [674, 688, 701] },
+        { text: "Start free at", x: 0.6, y: 8.0, size: 82, fill: "ox", at: [674, 688, 701] },
         { text: "Mailinfra", x: 0.6, y: 9.45, size: 168, fill: "ox", at: 706, pairs: { ra: 0.015 } },
         { text: "co", x: 6.84, y: 9.45, size: 168, fill: "ox", at: 734 },
         { text: "Only pay when it works.", x: 0.6, y: 10.6, size: 82, fill: "ox", at: 757 },

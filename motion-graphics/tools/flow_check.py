@@ -1,6 +1,6 @@
 """Check a motion-gradient-flow film: reading time, text size, safe area, digits, rests, and with a render also brightness changes and stillness at the end.
 
-.venv/bin/python tools/flow_check.py reels/<id>/film.json [out/v4/<id>.mp4] [--scene]     --scene: one scene under 10 s
+.venv/bin/python tools/flow_check.py reels/<id>/film.json [out/v4/<id>.mp4] [--scene] [--flat]     --scene: one scene under 10 s; --flat: posters, the last picture may stand still
 
 Reading time: a text needs 10 frames plus 6 per word. A line that appears word by word with the voice may be shorter: give "last", the frame its
 last word appears, and it needs 8 frames after that. "set": true marks a set piece that may run off the frame."""
@@ -12,7 +12,8 @@ import sys
 import numpy as np
 
 short = "--scene" in sys.argv
-sys.argv = [q for q in sys.argv if q != "--scene"]
+flat = "--flat" in sys.argv
+sys.argv = [q for q in sys.argv if q not in ("--scene", "--flat")]
 film = json.loads(pathlib.Path(sys.argv[1]).read_text())
 bad, note = [], []
 for x in film["texts"]:
@@ -62,7 +63,7 @@ if len(sys.argv) > 2:
     d = np.abs(np.diff(v, axis=0)).mean((1, 2))
     if d[:12].max() < .15:
         bad.append("nothing moves in the first 0.4 s")
-    if d[-20:].max() < .01:
+    if not flat and d[-20:].max() < .01:
         bad.append("the last frames are frozen")
     print(f"frames that hardly change: {100 * (d < .35).mean():.0f} %")
 print("\n".join(["NOTE " + q for q in note] + ["FAULT " + q for q in bad]) or "clean")
