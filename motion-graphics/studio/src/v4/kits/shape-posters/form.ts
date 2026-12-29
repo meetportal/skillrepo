@@ -1,0 +1,112 @@
+/** Every shape is a rectangle with four corner radii. One curve turns any of them into any other and it stays a clean shape on the way. */
+export const U = 120, COLS = 9, ROWS = 16;
+
+export type Corners = [tl: number, tr: number, br: number, bl: number];
+/** x, y is the centre. Everything in units of 120 px, turn in degrees, hole as a share of the size. */
+export type Form = { x: number; y: number; w: number; h: number; r: Corners; turn: number; hole?: number };
+export type Shape = Form & {
+  id: string;
+  /** palette key */
+  fill: string;
+  /** parent in the poster before: an id, several ids (merge), "ground", an edge ("left", "right", "top", "bottom") or "point" (grows in place) */
+  from?: string | string[];
+  /** force this many quarter turns on the way, minus turns left */
+  spin?: number;
+};
+export type Side = "top" | "right" | "bottom" | "left";
+export type Corner = "tl" | "tr" | "br" | "bl";
+
+const make = (id: string, x: number, y: number, w: number, h: number, r: Corners, fill: string): Shape => ({ id, x, y, w, h, r, turn: 0, fill });
+
+export const disc = (id: string, cx: number, cy: number, r: number, fill: string) => make(id, cx, cy, 2 * r, 2 * r, [r, r, r, r], fill);
+export const ring = (id: string, cx: number, cy: number, r: number, hole: number, fill: string): Shape => ({ ...disc(id, cx, cy, r, fill), hole });
+/** Half a disc. cx, cy is the centre of the whole circle, side is the half that is kept. */
+export const half = (id: string, cx: number, cy: number, r: number, side: Side, fill: string) =>
+  side === "top" ? make(id, cx, cy - r / 2, 2 * r, r, [r, r, 0, 0], fill)
+  : side === "bottom" ? make(id, cx, cy + r / 2, 2 * r, r, [0, 0, r, r], fill)
+  : side === "left" ? make(id, cx - r / 2, cy, r, 2 * r, [r, 0, 0, r], fill)
+  : make(id, cx + r / 2, cy, r, 2 * r, [0, r, r, 0], fill);
+/** A quarter disc. cx, cy is the centre of the whole circle, corner is the quarter that is kept. */
+export const quarter = (id: string, cx: number, cy: number, r: number, corner: Corner, fill: string) => {
+  const i = ["tl", "tr", "br", "bl"].indexOf(corner);
+  return make(id, cx + (i === 1 || i === 2 ? r : -r) / 2, cy + (i >= 2 ? r : -r) / 2, r, r, [0, 1, 2, 3].map((k) => (k === i ? r : 0)) as Corners, fill);
+};
+/** Top left corner and size. */
+export const bar = (id: string, x: number, y: number, w: number, h: number, fill: string, round = false) => {
+  const r = round ? Math.min(w, h) / 2 : 0;
+  return make(id, x + w / 2, y + h / 2, w, h, [r, r, r, r], fill);
+};
+export const square = (id: string, x: number, y: number, s: number, fill: string) => bar(id, x, y, s, s, fill);
+/** Two opposite corners round: "tl" rounds top left and bottom right, "tr" the other two. x, y is the top left corner. */
+export const leaf = (id: string, x: number, y: number, s: number, axis: "tl" | "tr", fill: string) =>
+  make(id, x + s / 2, y + s / 2, s, s, axis === "tl" ? [s, 0, s, 0] : [0, s, 0, s], fill);
+/** A pattern: fn gets column, row and the id and returns a shape, or null for a gap. */
+export const grid = (id: string, cols: number, rows: number, fn: (c: number, r: number, id: string) => Shape | null): Shape[] =>
+  Array.from({ length: cols * rows }, (_, i) => fn(i % cols, Math.floor(i / cols), `${id}${i % cols}_${Math.floor(i / cols)}`)).filter((s): s is Shape => !!s);
+/** A row of discs that share one width: when one weight grows, the others give way. */
+export const share = (id: string, weights: number[], x: number, y: number, width: number, fills: string[], gap = 0): Shape[] => {
+  const sum = weights.reduce((a, b) => a + b, 0), room = width - gap * (weights.length - 1);
+  let at = x;
+  return weights.map((w, i) => {
+    const r = (room * w) / sum / 2;
+    const s = disc(`${id}${i}`, at + r, y, r, fills[i % fills.length]!);
+    at += 2 * r + gap;
+    return s;
+  });
+};
+
+const frame: Form = { x: COLS / 2, y: ROWS / 2, w: COLS, h: ROWS, r: [0, 0, 0, 0], turn: 0 };
+export const FRAME = frame;
+/** Whole quarter turns taken into the corners, so that turn is 0 where possible. */
+export const bake = <T extends Form>(f: T): T => {
+  const k = Math.round(f.turn / 90);
+  if (Math.abs(f.turn - k * 90) > 0.01) return f;
+  const n = ((k % 4) + 4) % 4;
+  const r = [0, 1, 2, 3].map((i) => f.r[(i - n + 4) % 4]!) as Corners;
+  return { ...f, turn: 0, r, w: n % 2 ? f.h : f.w, h: n % 2 ? f.w : f.h };
+};
+export const isDisc = (f: Form) => Math.abs(f.w - f.h) < 0.01 && f.r.every((r) => r > f.w / 2 - 0.01);
+/** The same shape, grown from its place until nothing of the frame is left. Discs stay discs, everything else becomes the frame. */
+export const cover = (f: Form): Form => {
+  if (!isDisc(f)) return { ...frame, hole: 0 };
+  const r = Math.hypot(Math.max(f.x, COLS - f.x), Math.max(f.y, ROWS - f.y)) * 1.02;
+  return { x: f.x, y: f.y, w: 2 * r, h: 2 * r, r: [r, r, r, r], turn: 0, hole: 0 };
+};
+export const mixForm = (a: Form, b: Form, t: number, u = t): Form => {
+  const m = (p: number, q: number, k: number) => p + (q - p) * k;
+  return {
+    x: m(a.x, b.x, t), y: m(a.y, b.y, u), w: m(a.w, b.w, t), h: m(a.h, b.h, t), turn: m(a.turn, b.turn, t),
+    r: a.r.map((r, i) => m(r, b.r[i]!, t)) as Corners, hole: m(a.hole ?? 0, b.hole ?? 0, t),
+  };
+};
+const outline = (w: number, h: number, c: number[]) => {
+  const k = Math.min(1, w / (c[0]! + c[1]! || 1e-9), w / (c[2]! + c[3]! || 1e-9), h / (c[0]! + c[3]! || 1e-9), h / (c[1]! + c[2]! || 1e-9));
+  const [a, b, d, e] = c.map((r) => Math.max(0, r) * k) as Corners, X = w / 2, Y = h / 2;
+  const q = (r: number, x: number, y: number) => (r > 0.01 ? `A${r} ${r} 0 0 1 ${x} ${y}` : `L${x} ${y}`);
+  return `M${a - X} ${-Y}L${X - b} ${-Y}${q(b, X, b - Y)}L${X} ${Y - d}${q(d, X - d, Y)}L${e - X} ${Y}${q(e, -X, Y - e)}L${-X} ${a - Y}${q(a, a - X, -Y)}Z`;
+};
+/** Path in px round the shape's own centre. Draw with fillRule="evenodd" and `placeOf`. */
+export const pathOf = (f: Form) => {
+  const w = Math.max(0, f.w) * U, h = Math.max(0, f.h) * U, r = f.r.map((q) => q * U);
+  const k = f.hole ?? 0;
+  return outline(w, h, r) + (k > 0.002 ? outline(w * k, h * k, r.map((q) => q * k)) : "");
+};
+export const placeOf = (f: Form) => `translate(${f.x * U} ${f.y * U})${f.turn ? ` rotate(${f.turn})` : ""}`;
+/** Is the point (units) inside the shape? */
+export const inside = (f: Form, px: number, py: number) => {
+  const a = (-f.turn * Math.PI) / 180, dx = px - f.x, dy = py - f.y;
+  const x = dx * Math.cos(a) - dy * Math.sin(a), y = dx * Math.sin(a) + dy * Math.cos(a);
+  const hit = (w: number, h: number, c: number[]) => {
+    if (Math.abs(x) > w / 2 || Math.abs(y) > h / 2) return false;
+    const r = Math.min(c[y < 0 ? (x < 0 ? 0 : 1) : x < 0 ? 3 : 2]!, w, h);
+    const ix = Math.abs(x) - (w / 2 - r), iy = Math.abs(y) - (h / 2 - r);
+    return ix <= 0 || iy <= 0 || ix * ix + iy * iy <= r * r;
+  };
+  const k = f.hole ?? 0;
+  return hit(f.w, f.h, f.r) && !(k > 0.002 && hit(f.w * k, f.h * k, f.r.map((q) => q * k)));
+};
+/** Box on the page, quarter turns counted. */
+export const extent = (f: Form) => {
+  const odd = Math.abs(Math.round(f.turn / 90)) % 2 === 1, w = odd ? f.h : f.w, h = odd ? f.w : f.h;
+  return { x0: f.x - w / 2, y0: f.y - h / 2, x1: f.x + w / 2, y1: f.y + h / 2 };
+};

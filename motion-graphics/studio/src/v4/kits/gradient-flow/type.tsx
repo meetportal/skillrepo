@@ -8,6 +8,8 @@ import instrumentItalic from "./instrument-italic.json";
 type Glyph = { o: string; p: number[][]; a: number[] };
 type Face = { upm: number; cap: number; xh: number; wght: number[]; wdth: number[] | null; space: number[]; glyphs: Record<string, Glyph>; kern: Record<string, number[]> };
 const FACES = { instrument: [instrument, instrumentItalic], hanken: [hanken, hankenItalic] } as unknown as Record<string, [Face, Face]>;
+/** Another family from tools/type_outlines.py. Without an italic file the upright one answers for both. */
+export const addFace = (name: string, upright: unknown, italic: unknown = upright) => { FACES[name] = [upright, italic] as [Face, Face]; };
 
 export type Style = {
   size: number;
@@ -18,7 +20,8 @@ export type Style = {
   italic?: boolean;
   /** in em; -0.02 for quiet lines, -0.035 to -0.045 for key words */
   track?: number;
-  font?: "instrument" | "hanken";
+  /** instrument, hanken, or a name given to addFace */
+  font?: string;
   /** extra space in em after a pair, for kerning by eye: { "rd": -0.01 } */
   pairs?: Record<string, number>;
 };

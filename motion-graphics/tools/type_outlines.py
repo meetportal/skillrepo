@@ -18,6 +18,7 @@ p = argparse.ArgumentParser()
 p.add_argument("font", type=pathlib.Path)
 p.add_argument("--wght", type=float, nargs=2, default=[400, 700])
 p.add_argument("--wdth", type=float, nargs=2)
+p.add_argument("--pin", nargs="*", default=[], help="fix other axes, for example opsz=60")
 p.add_argument("--out", type=pathlib.Path, required=True)
 a = p.parse_args()
 
@@ -26,7 +27,7 @@ corners = list(itertools.product(a.wdth or [None], a.wght))
 sources = []
 for wdth, wght in corners:
     font = TTFont(a.font)
-    loc = {"wght": wght, **({"wdth": wdth} if wdth else {})}
+    loc = {"wght": wght, **{k: float(v) for k, v in (q.split("=") for q in a.pin)}, **({"wdth": wdth} if wdth else {})}
     font = instancer.instantiateVariableFont(font, loc, overlap=False)
     font.flavor = None
     tmp = pathlib.Path(f"/tmp/_type_{wdth}_{wght}.ttf")
