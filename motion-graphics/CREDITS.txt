@@ -35,6 +35,10 @@ MOTION-GRADIENT-FLOW (reels 232 and 233)
 - Instrument Sans and Hanken Grotesk, SIL Open Font License 1.1 (studio/public/fonts/flow-*, npm @fontsource-variable); the outline files in studio/src/v4/kits/gradient-flow are made from them
 - Voice: lines cut from the recorded tracks of reels 69, 99 and 123 (Brian); all sounds and the bed are made by tools/flow_sound.py
 
+MOTION-DOT-AND-LINE (reels 243 to 245)
+- Figtree, Outfit and Onest, SIL Open Font License 1.1 (studio/public/fonts/dot-*, npm @fontsource-variable); the outline files in studio/src/v4/kits/dot-and-line are made from them
+- Voice: lines cut from the recorded tracks of reels 78 and 87 (Brian) and 74 (Guddu); all sounds and beds are made by tools/flow_sound.py
+
 SCANS AND SKIES (drive films, skill gps-reroute; fetched by tools/drive_setup.py, not stored here)
 - Ground, wall, wood and roof scans and sky panoramas from Poly Haven, https://polyhaven.com, CC0 1.0
 - Overpass, Archivo Narrow, Barlow Condensed, League Gothic, Anton, Geist, SIL Open Font License 1.1 (npm @fontsource)

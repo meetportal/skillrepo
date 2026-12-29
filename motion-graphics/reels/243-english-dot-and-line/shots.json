@@ -1,0 +1,62 @@
+[
+ {
+  "id": "ring",
+  "from": 0,
+  "to": 65,
+  "what": "ring"
+ },
+ {
+  "id": "someone",
+  "from": 66,
+  "to": 173,
+  "what": "someone"
+ },
+ {
+  "id": "filter",
+  "from": 174,
+  "to": 263,
+  "what": "filter"
+ },
+ {
+  "id": "pitch",
+  "from": 264,
+  "to": 326,
+  "what": "pitch"
+ },
+ {
+  "id": "check",
+  "from": 327,
+  "to": 399,
+  "what": "check"
+ },
+ {
+  "id": "badge",
+  "from": 400,
+  "to": 469,
+  "what": "badge"
+ },
+ {
+  "id": "email",
+  "from": 470,
+  "to": 524,
+  "what": "email"
+ },
+ {
+  "id": "road",
+  "from": 525,
+  "to": 603,
+  "what": "road"
+ },
+ {
+  "id": "name",
+  "from": 604,
+  "to": 643,
+  "what": "name"
+ },
+ {
+  "id": "offer",
+  "from": 644,
+  "to": 839,
+  "what": "offer"
+ }
+]

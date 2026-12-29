@@ -2,7 +2,7 @@
 import { FC, ReactNode, useId } from "react";
 import { AbsoluteFill, interpolateColors, useCurrentFrame } from "remotion";
 import { layout, startX, Style } from "../gradient-flow/type";
-import { clamp, Dot, dotAt, Film, Flood, groundAt, leave, lin, mix, neck, Path, rowsOf, Say, soft, toScreen, View, viewOf, Wire } from "./core";
+import { clamp, Dot, dotAt, Film, Flood, groundAt, inkOf, leave, lin, mix, neck, Path, rowsOf, Say, soft, toScreen, View, viewOf, Wire } from "./core";
 
 export * from "./core";
 export { aim, bows, rod, seesaw, toss } from "./rod";
@@ -38,11 +38,11 @@ export const Stroke: FC<{ q: Pick<Wire, "path"> & Partial<Wire>; c: Inks; color?
 };
 
 /** A disc or a ring. `before` and `after` are the frames around it: a fast dot stretches along its way, and is round where it lands or turns. */
-export const Disc: FC<{ q: Dot; before?: Dot; after?: Dot; c: Inks; color?: string }> = ({ q, before, after = q, c, color }) => {
+export const Disc: FC<{ q: Dot; before?: Dot; after?: Dot; c: Inks; color?: string; /** stretch like a dot of this radius */ like?: number }> = ({ q, before, after = q, c, color, like }) => {
   if (q.r < 0.15 || q.o <= 0.003) return null;
   const vx = before ? q.x - before.x : 0, vy = before ? q.y - before.y : 0, wx = after.x - q.x, wy = after.y - q.y;
   const v = vx * wx + vy * wy > 0 ? Math.min(Math.hypot(vx, vy), Math.hypot(wx, wy)) : 0;
-  const k = 1 + Math.min(0.32, Math.max(0, v / q.r - 0.35) * 0.11) * q.flex, dir = v > 0.01 && k > 1 ? (Math.atan2(vy, vx) * 180) / Math.PI : 0;
+  const k = 1 + Math.min(0.32, Math.max(0, v / (like || q.r) - 0.35) * 0.11) * q.flex, dir = v > 0.01 && k > 1 ? (Math.atan2(vy, vx) * 180) / Math.PI : 0;
   const fill = color ?? shade(c, q), w = mix(Math.min(q.r, q.ring / c.s), q.r, clamp(q.fill));
   const ring = q.ring > 0.05 && w < q.r - 0.05;
   return (
@@ -57,8 +57,9 @@ export const Sentence: FC<{ f: number; q: Say; type: Style; c: Inks }> = ({ f, q
   const first = Array.isArray(q.at) ? q.at[0]! : q.at;
   if (f < first || f >= q.out) return null;
   const gone = q.exit === 0 ? 0 : leave(f, q.out - (q.exit ?? 7), q.exit ?? 7), kind = q.kind ?? "up", fill = shade(c, q);
+  const push = q.move?.(f), b = push?.rot ? inkOf(q, type) : null, tilt = b ? ` rotate(${n2(push!.rot!)} ${n2((b.x0 + b.x1) / 2)} ${n2((b.y0 + b.y1) / 2)})` : "";
   return (
-    <g fill={fill} opacity={1 - gone}>
+    <g fill={fill} opacity={1 - gone} transform={push ? `translate(${n2(push.x)} ${n2(push.y)})${tilt}` : undefined}>
       {rowsOf(q, type).map((r, n) => {
         const l = layout(r.text, r.style), left = startX(l, q.x, q.align ?? "c");
         return l.glyphs.map((g) => {
@@ -92,7 +93,7 @@ export const Play: FC<PlayProps> = ({ score, under, over, frame, at }) => {
   const inks = (side: "light" | "dark"): Inks => ({ ...score[side], accent: score.accent, s: v.s });
   const world = `translate(540 960) scale(${v.s}) translate(${-v.x} ${-v.y})`;
   const names = Object.keys(score.dots), front = score.front ?? [], wires = Object.keys(score.wires ?? {});
-  const drawDot = (name: string, c: Inks) => <Disc key={name} q={dotAt(score, name, f)} before={f > 0 ? dotAt(score, name, f - 1) : undefined} after={dotAt(score, name, f + 1)} c={c} />;
+  const drawDot = (name: string, c: Inks) => <Disc key={name} q={dotAt(score, name, f)} before={f > 0 ? dotAt(score, name, f - 1) : undefined} after={dotAt(score, name, f + 1)} like={score.bound?.[name] ? dotAt(score, score.bound[name]!, f).r : undefined} c={c} />;
   const drawWire = (name: string, c: Inks) => <Stroke key={name} q={score.wires![name]!(f)} c={c} />;
   const scene = (c: Inks, skip?: string) => (
     <>
@@ -119,9 +120,9 @@ export const Play: FC<PlayProps> = ({ score, under, over, frame, at }) => {
     if (q.how === "half") {
       const e = q.edge(f), p = toScreen(v, e), rim = q.rim ? score.wires?.[q.rim] : undefined;
       if (rim && q.hug && f >= q.hug[0] && f < q.hug[1]) {
-        const pts = rim(f).path.map(([x, y]) => toScreen(v, { x, y })), a = pts[0]!, b = pts[pts.length - 1]!, d = Math.hypot(b.x - a.x, b.y - a.y) || 1, nx = (-(b.y - a.y) / d) * 4000, ny = ((b.x - a.x) / d) * 4000;
+        const pts = rim(f).path.map(([x, y]) => toScreen(v, { x, y })), a = pts[0]!, b = pts[pts.length - 1]!, d = Math.hypot(b.x - a.x, b.y - a.y) || 1, deep = q.thick ? q.thick(f) * v.s : 4000, nx = (-(b.y - a.y) / d) * deep, ny = ((b.x - a.x) / d) * deep;
         shape = <path d={`M${[...pts, { x: b.x + nx, y: b.y + ny }, { x: a.x + nx, y: a.y + ny }].map((o) => `${n2(o.x)} ${n2(o.y)}`).join("L")}Z`} />;
-      } else shape = <rect x={-4000} y={0} width={8000} height={4000} transform={`translate(${n2(p.x)} ${n2(p.y)}) rotate(${n2(e.a)})`} />;
+      } else shape = <rect x={-4000} y={0} width={8000} height={q.thick ? Math.max(0, q.thick(f) * v.s) : 4000} transform={`translate(${n2(p.x)} ${n2(p.y)}) rotate(${n2(e.a)})`} />;
     } else if (q.how === "wipe") {
       const a = q.angle ?? 0, r = (a * Math.PI) / 180, w = Math.abs(1080 * Math.cos(r)) + Math.abs(1920 * Math.sin(r)), t = g.t * g.t * (3 - 2 * g.t);
       shape = <rect x={-w / 2 - 4000} y={-3000} width={4000 + t * w} height={6000} transform={`translate(540 960) rotate(${a})`} />;

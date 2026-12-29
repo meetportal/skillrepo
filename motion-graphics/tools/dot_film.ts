@@ -19,6 +19,7 @@ const tell = (level: "FAULT" | "NOTE", f: number, text: string) => {
   if (last && f - last.b <= 2) last.b = f; else list.push({ a: f, b: f, level, text });
   found.set(text, list);
 };
+const SHORT = new Map<string, number>();
 const words = (t: string) => t.trim().split(/\s+/).length;
 const firstOf = (at: number | number[]) => (Array.isArray(at) ? at[0]! : at);
 const flat = (t: string) => t.replace(/\n/g, " ");
@@ -35,6 +36,8 @@ if (sizes.size > 4) tell("NOTE", 0, `${sizes.size} type sizes in the film, three
 const floods = [...(score.floods ?? [])].sort((a, b) => a.at - b.at);
 const endOf = (q: (typeof floods)[number]) => (q.how === "half" ? q.until : q.at + (q.len ?? 18));
 floods.forEach((q, i) => { const n = floods[i + 1]; if (n && endOf(q) > n.at) tell("FAULT", n.at, "a ground change starts before the last one is finished"); });
+
+floods.forEach((q) => { if ((q.how ?? "open") === "open" && "from" in q && typeof q.from === "string" && q.back === undefined) tell("NOTE", q.at, `dot ${q.from} becomes the ground and never comes back; give the flood \`back\` if it should`); });
 
 const dots = Object.keys(score.dots), wires = Object.keys(score.wires ?? {});
 const boxes = score.says.map((s) => inkOf(s, score.type));
@@ -64,6 +67,13 @@ for (let f = 0; f < score.frames; f++) {
       if (d.o > 0.03 && d.o < 0.35 && d.o === q.o) tell("NOTE", f, `dot ${n} rests half transparent, use tone`);
     } else change = Math.max(change, r);
   }
+  const on = [...live].filter(([, d]) => !hides(d) && d.tone < 0.8 && inside(d.X, d.Y, d.r * v.s));
+  if (!covered) on.forEach(([n, d], i) => on.slice(i + 1).forEach(([m, e]) => {
+    const far = Math.hypot(d.X - e.X, d.Y - e.Y), a = d.r * v.s, b = e.r * v.s;
+    if (far >= a + b - 3 || far <= Math.abs(a - b) + 1 || score.skins?.some(([p, q]) => (p === n && q === m) || (p === m && q === n))) return;
+    const text = `dots ${n} and ${m} cut into each other`;
+    SHORT.set(text, 5); tell("NOTE", f, text);
+  }));
   if (accents > 1) tell("FAULT", f, "more than one dot in the accent colour");
   let resting = 0;
   for (const n of wires) {
@@ -84,15 +94,24 @@ for (let f = 0; f < score.frames; f++) {
     } else if (vis) change = Math.max(change, 9);
     if (w.w < 4 && w.w > 0.3 && q && q.w === w.w) tell("NOTE", f, `line ${n} rests at ${w.w} px, 5 is the thinnest that survives a phone`);
   }
-  if (resting > 3) tell("NOTE", f, `${resting} lines at rest: is this becoming a diagram?`);
-  if (seen > 12) tell("NOTE", f, `${seen} shapes in the frame: is the number the thought?`);
+  if (!covered) for (const [n, d] of on) for (const [m, w] of lines) {
+    if (!w.o || w.tone > 0.8 || d.fill < 0.5) continue;
+    const lo = Math.min(w.tail, w.head), hi = Math.max(w.tail, w.head), r = d.r * v.s;
+    let near = Infinity;
+    for (let k = 0; k <= 120; k++) { const p = toScreen(v, onPath(w.path, lo + ((hi - lo) * k) / 120)); near = Math.min(near, Math.hypot(p.x - d.X, p.y - d.Y)); }
+    if (near < r - 8 && near > r * 0.4 && r > 12) { const text = `dot ${n} covers a part of line ${m} without lying on it`; SHORT.set(text, 15); tell("NOTE", f, text); }
+  }
+  if (resting > 3) tell("NOTE", f, "more than three lines at rest: is this becoming a diagram?");
+  if (seen > 12) tell("NOTE", f, "more than twelve shapes in the frame: is the number the thought?");
   score.says.forEach((s, i) => {
     const a = firstOf(s.at), name = `"${flat(s.text)}"`;
     if (f < a || f >= s.out - (s.exit ?? 7) + 3) return;
     seen++;
     if (f === a) change = Math.max(change, 9);
+    if (s.move && f > 0) { const m = s.move(f), n = s.move(f - 1); change = Math.max(change, Math.hypot(m.x - n.x, m.y - n.y)); }
     if (s.touch || s.set || covered) return;
     let b = boxes[i]!;
+    if (s.move) { const m = s.move(f); b = { x0: b.x0 + m.x, y0: b.y0 + m.y, x1: b.x1 + m.x, y1: b.y1 + m.y }; }
     if (s.world) { const p = toScreen(v, { x: b.x0, y: b.y0 }), q = toScreen(v, { x: b.x1, y: b.y1 }); b = { x0: p.x, y0: p.y, x1: q.x, y1: q.y }; }
     const gap = (x: number, y: number) => Math.hypot(Math.max(b.x0 - x, 0, x - b.x1), Math.max(b.y0 - y, 0, y - b.y1));
     for (const [n, d] of live) {
@@ -142,7 +161,7 @@ const out = {
 };
 mkdirSync(path.dirname(path.resolve(args[1]!)), { recursive: true });
 writeFileSync(args[1]!, JSON.stringify(out, null, 1) + "\n");
-const all = [...found.values()].flat().sort((a, b) => a.a - b.a), faults = all.filter((q) => q.level === "FAULT");
+const all = [...found.values()].flat().filter((q) => q.b - q.a >= (SHORT.get(q.text) ?? 0)).sort((a, b) => a.a - b.a), faults = all.filter((q) => q.level === "FAULT");
 for (const q of all) console.log(`${q.level} ${q.a}${q.b > q.a ? "-" + q.b : ""}: ${q.text}`);
 console.log(`${args[1]}: ${frames} frames, ${score.says.length} texts, ${dots.length} dots, ${wires.length} lines, ${sounds.length} sounds, ${faults.length} faults`);
 process.exit(faults.length ? 1 : 0);
