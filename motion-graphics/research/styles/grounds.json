@@ -1,0 +1,1761 @@
+{
+ "family": "grounds",
+ "styles": [
+  {
+   "slug": "gradient-tide",
+   "name": "Gradient tide and white cards",
+   "device": "A soft two-colour gradient field never stops moving, and hard switches to plain white cards mark each new thought.",
+   "look": "One saturated colour sinking into near black, white geometric sans, key word bold italic; white cards carry the same type in the dark colour.",
+   "pattern": "Gradient with a small opening phrase; key word lands large; switch to white for the turn; gradient returns warmer or lighter; one long scene with a single object; white card with the logo.",
+   "rhythm": "Phrase cards of 1 to 2 s, one scene of 5 to 6 s, the field drifts slowly under everything and is never reset at a cut.",
+   "fits": "Brand statements, a promise, a calm service offer",
+   "complexity": 2,
+   "existing_skill": "motion-gradient-flow",
+   "skill_note": "motion-gradient-flow: on its own branch, not yet on main",
+   "links": [
+    {
+     "url": "https://www.pinterest.com/pin/386183736779103517/",
+     "platform": "Pinterest",
+     "title": "Hello Gradient Animation",
+     "why": "title says \"Gradient Animation\"; summary: the word hello in pink, blue and green on white, pastel colours"
+    },
+    {
+     "url": "https://se.pinterest.com/pin/1051942425488181774/",
+     "platform": "Pinterest",
+     "title": "New gradient animation :) Had so much fun with this one. 1,2 or 3? #motiondesign #brandsinmotion #aftereffects #brandes…",
+     "why": "title says \"New gradient animation\" with motiondesign and brandsinmotion tags"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/776730267034283233/",
+     "platform": "Pinterest",
+     "title": "Blue or Pink? Playing around with gradients. Any guesses how this was made? 🌈 #motiondesign #brandsinmotion #aftereff…",
+     "why": "title says \"Blue or Pink? Playing around with gradients\", motiondesign tag"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/49187820926968720/",
+     "platform": "Pinterest",
+     "title": "Gebo - Motion for branding",
+     "why": "title says \"Motion for branding\"; summary: tagged Gradient Animation and Flowing Motion"
+    },
+    {
+     "url": "https://vimeo.com/284819181",
+     "platform": "Vimeo",
+     "title": "Gradient Loop",
+     "why": "title says \"Gradient Loop\"; content not described"
+    },
+    {
+     "url": "https://www.behance.net/gallery/121430545/uncave",
+     "platform": "Behance",
+     "title": "uncave",
+     "why": "summary: identity with motion work, the gradient's movement against black creates a hypnotic effect"
+    }
+   ]
+  },
+  {
+   "slug": "grain-poster",
+   "name": "Grainy poster",
+   "device": "The type is locked like a printed poster while a grainy colour cloud behind it slides from one corner to another and changes the mood of the same words.",
+   "look": "Off-white or deep single ground, one or two colour clouds with visible coarse grain, one tight heavy grotesque set large and left.",
+   "pattern": "Poster stands with one line; the cloud crosses and one word is exchanged; crosses back, second exchange; colour gathers behind the last word; all colour leaves but a small patch behind the name.",
+   "rhythm": "Three or four posters of 4 to 6 s, colour glides 1.5 s and rests, words exchange in 8 frames.",
+   "fits": "Event notice, new collection, attitude line, music or culture",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://www.pinterest.com/pin/652881277246707063/",
+     "platform": "Pinterest",
+     "title": "06-ANIMATED Gradients Poster Design",
+     "why": "title says \"ANIMATED Gradients Poster Design\"; grain not mentioned; may be a design pack"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/821414419573608214/",
+     "platform": "Pinterest",
+     "title": "Motion Posters: Motion Graphics Typography Design",
+     "why": "title says \"Motion Posters ... Typography\"; gradient not mentioned"
+    },
+    {
+     "url": "https://vimeo.com/494317769",
+     "platform": "Vimeo",
+     "title": "Animated Poster — Distractions",
+     "why": "title says \"Animated Poster\"; summary: colours printed, scanned back in at 1200 dpi and animated"
+    },
+    {
+     "url": "https://vimeo.com/184570608",
+     "platform": "Vimeo",
+     "title": "CURIOSITAS - an animated poster in Risomotion",
+     "why": "title says \"animated poster in Risomotion\" (summary: Risograph)"
+    }
+   ]
+  },
+  {
+   "slug": "travelling-orb",
+   "name": "Travelling orb",
+   "device": "One blurred ball of light moves behind the words, and only the word it reaches is lit.",
+   "look": "Near-black or pale ground, a single soft ball in the accent colour, light sans in low-contrast grey that turns full strength near the ball.",
+   "pattern": "Dark sentence with a dim glow; ball passes word by word; it swells behind the key word; drops to the bottom like a sunrise; shrinks to the dot or mark in the logo.",
+   "rhythm": "One continuous shot, 0.7 s per stop with soft landings, 2 s rest on the key word.",
+   "fits": "One long sentence, guidance, focus, assistants and AI products",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://www.pinterest.com/pin/573997915030213338/",
+     "platform": "Pinterest",
+     "title": "Glowing circle animation that loops and flows. [Video]",
+     "why": "title says \"Glowing circle animation that loops and flows\" and \"[Video]\""
+    },
+    {
+     "url": "https://www.pinterest.com/pin/182466222399496764/",
+     "platform": "Pinterest",
+     "title": "Head of Product Design & Design Engineer, Copenhagen [Video]",
+     "why": "title says \"[Video]\"; summary: AI orb design for emotion animation, tags \"Glowing Animation\" and \"Rotating Orb\""
+    },
+    {
+     "url": "https://vimeo.com/76131886",
+     "platform": "Vimeo",
+     "title": "Galaxy Orb",
+     "why": "summary: \"A pulsating orb\""
+    },
+    {
+     "url": "https://www.behance.net/gallery/172313285/AI-Bubble-Animation",
+     "platform": "Behance",
+     "title": "AI Bubble Animation",
+     "why": "title says \"AI Bubble Animation\"; summary: Siri-like animated bubble with a smoky look"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/354728908125096285/",
+     "platform": "Pinterest",
+     "title": "Colorful Glowing Orbs Animation",
+     "why": "title says \"Colorful Glowing Orbs Animation\""
+    },
+    {
+     "url": "https://ru.pinterest.com/pin/586875395189080977/",
+     "platform": "Pinterest",
+     "title": "Glow-der Animation",
+     "why": "title says \"Glow-der Animation\", found with the query glowing gradient orb"
+    }
+   ]
+  },
+  {
+   "slug": "aura-rings",
+   "name": "Aura rings",
+   "device": "Wide soft rings of colour open outward from one word, and every ring that leaves brings the next ground tone.",
+   "look": "Two or three neighbouring tones blended in circles, small centred word, plenty of air, no hard edge anywhere.",
+   "pattern": "Small word on a flat ground; first ring opens; word is replaced as the ring passes it; rings slow down and widen; last ring closes inward to a point that becomes the mark.",
+   "rhythm": "One ring every 2.5 s like breathing, each word rests for a full breath.",
+   "fits": "Wellbeing, sound, reach, warm-up, signal",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://www.pinterest.com/pin/breathing-animation--129689664263696958/",
+     "platform": "Pinterest",
+     "title": "Breathing Animation",
+     "why": "title says \"Breathing Animation\"; summary: circular graphic with the text \"breathe in\" inside"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/694539573839042420/",
+     "platform": "Pinterest",
+     "title": "Ripple animation gif",
+     "why": "title says \"Ripple animation gif\", found with the query concentric circles gradient"
+    },
+    {
+     "url": "https://vimeo.com/756141145",
+     "platform": "Vimeo",
+     "title": "Abode Worldwide radiating circles on Vimeo",
+     "why": "title says \"radiating circles\""
+    },
+    {
+     "url": "https://dribbble.com/shots/2072692-Fanout-Pulse",
+     "platform": "Dribbble",
+     "title": "Fanout Pulse",
+     "why": "title says \"Pulse\"; summary: masked radial gradient that scales to make the pulse"
+    },
+    {
+     "url": "https://dribbble.com/shots/1710378-Animated-Circle-Pulse",
+     "platform": "Dribbble",
+     "title": "Animated Circle Pulse",
+     "why": "title says \"Animated Circle Pulse\""
+    }
+   ]
+  },
+  {
+   "slug": "sky-clock",
+   "name": "Sky clock",
+   "device": "The whole ground is one sky gradient, and its slow run through a day is the clock of the story.",
+   "look": "Vertical blend of two or three sky tones, thin horizon if needed, light sans that turns from white to ink as it gets bright.",
+   "pattern": "Before dawn, one quiet problem line; first light and the turn; full day with the key word; warm evening with the result; night with the logo as the only bright thing.",
+   "rhythm": "Four phases of 5 s blended without cuts, one phrase per phase, changes only at the phase borders.",
+   "fits": "A day with the product, patience, before and after, travel",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://www.pinterest.com/pin/98094098124560100/",
+     "platform": "Pinterest",
+     "title": "Day And Night",
+     "why": "title says \"Day And Night\", found with the query sky gradient animation"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/39054721757845386/",
+     "platform": "Pinterest",
+     "title": "Day and Night Cycle",
+     "why": "title says \"Day and Night Cycle\""
+    },
+    {
+     "url": "https://ru.pinterest.com/pin/421508846376367723/",
+     "platform": "Pinterest",
+     "title": "Day/Night - Aesthetic Motion Graphics Animation",
+     "why": "title says \"Day/Night - Aesthetic Motion Graphics Animation\""
+    },
+    {
+     "url": "https://vimeo.com/1180229786",
+     "platform": "Vimeo",
+     "title": "Base44",
+     "why": "summary: moves from night into a clean gradient-based system language as a minimal timelapse"
+    },
+    {
+     "url": "https://dribbble.com/shots/14364262-Day-Night-SVG-animation",
+     "platform": "Dribbble",
+     "title": "Day Night SVG animation",
+     "why": "title says \"Day Night SVG animation\"; summary: smooth day/night changing"
+    }
+   ]
+  },
+  {
+   "slug": "gradient-bars",
+   "name": "Gradient bars",
+   "device": "The ground is cut into straight bars, each with the same gradient, and shifting the bars against each other builds tension, opens a gap for a word and closes again.",
+   "look": "Eight to twelve equal bars from deep to light in one hue, white or ink sans in a clear zone between them.",
+   "pattern": "Bars stand at rest; they slide in sequence and a gap opens with a word; bars turn from upright to level; bars press together until flat colour; one bar stays and carries the name.",
+   "rhythm": "Bar moves of 14 to 20 frames with 1 to 2 frames stagger, 1.5 s rest after each.",
+   "fits": "Technology, energy, order from many parts, sound, data without charts",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://www.pinterest.com/pin/colored-motion-lines-bars-slowly-in-2022--112730796928713063/",
+     "platform": "Pinterest",
+     "title": "Colored Motion Lines Bars Slowly in 2022",
+     "why": "title says \"Colored Motion Lines Bars Slowly\"; may be a stock clip"
+    },
+    {
+     "url": "https://vimeo.com/315781345",
+     "platform": "Vimeo",
+     "title": "Netflix Original Series Identity 2019",
+     "why": "summary: colours become \"vivid graphic lines of light that band together into a vibrant color spectrum\""
+    },
+    {
+     "url": "https://www.behance.net/gallery/140377097/Polaroid-Motion-Identity?locale=en_US",
+     "platform": "Behance",
+     "title": "Polaroid Motion Identity - Woodwork Amsterdam",
+     "why": "title says \"Motion Identity\"; summary: 1980s Polaroid \"patterns and striping\", with noise and aberration effects"
+    },
+    {
+     "url": "https://vimeo.com/344134811",
+     "platform": "Vimeo",
+     "title": "Netflix Originals Film Identity 2019",
+     "why": "summary: brand colours become animated lines of light that merge into a spectrum forming the logo"
+    },
+    {
+     "url": "https://vimeo.com/75203164",
+     "platform": "Vimeo",
+     "title": "STRIPES",
+     "why": "title says \"STRIPES\"; content unclear in the summary (possibly a facade projection of black and white bands)"
+    },
+    {
+     "url": "https://vimeo.com/365996306",
+     "platform": "Vimeo",
+     "title": "Parallel Stripes",
+     "why": "title says \"Parallel Stripes\"; content not described"
+    }
+   ]
+  },
+  {
+   "slug": "halftone-field",
+   "name": "Halftone field",
+   "device": "A regular field of dots changes only its dot sizes, so tones, a shape and at last a word swell out of the ground and sink back.",
+   "look": "Two flat colours, one dot grid, one heavy sans; no greys, all shades come from dot size.",
+   "pattern": "Even small dots; a slow swell passes through; dots grow into a large simple form; they close into solid colour with a word cut out; back to one single dot, the mark.",
+   "rhythm": "Waves of 2 s, form holds 1.5 s, one fast close of 12 frames as the accent.",
+   "fits": "Print, music, many small things becoming one, reach, community",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://www.behance.net/gallery/223988797/Dither-Halftone-Effect-2D-Animation",
+     "platform": "Behance",
+     "title": "Dither & Halftone Effect // 2D Animation",
+     "why": "title says \"Halftone Effect // 2D Animation\"; summary: minimal animations of flowers, a spinning coin and the Earth"
+    },
+    {
+     "url": "https://www.behance.net/gallery/56285039/2017-MCP-Exhibition-BORDERLESS",
+     "platform": "Behance",
+     "title": "2017 MCP Exhibition - BORDERLESS",
+     "why": "summary: identity of small halftone dots that merge into one form; came up for a motion search, movement not stated"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/dots-120--634303928740157604/",
+     "platform": "Pinterest",
+     "title": "Dribbble - Dots 12.0",
+     "why": "summary: dots and circles animation, looping gifs, motion design; halftone not stated"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/dot-gif-on-behance--285204588881798920/",
+     "platform": "Pinterest",
+     "title": "DOT GIF",
+     "why": "summary: looping gifs created using a simple dot; halftone not stated"
+    },
+    {
+     "url": "https://vimeo.com/152762003",
+     "platform": "Vimeo",
+     "title": "New York Times Magazine: Logo Animation",
+     "why": "summary: a digital halftone, a living field of dots sharpened into the masthead"
+    },
+    {
+     "url": "https://www.behance.net/gallery/172723325/Niklaus-Troxler-Motion-Tribute?locale=en_US",
+     "platform": "Behance",
+     "title": "Niklaus Troxler Motion Tribute - Dase Boogie",
+     "why": "summary: a black and white gradient animation controls the size of the dots"
+    }
+   ]
+  },
+  {
+   "slug": "dither-field",
+   "name": "Dither field",
+   "device": "A gradient made of hard square points crawls in coarse steps behind smooth, perfectly clean type.",
+   "look": "Two colours only, visible pixel pattern, small mono or neutral sans, large quiet margins.",
+   "pattern": "Plain ground with a small line; pattern rises from the bottom edge; it surrounds a word and leaves it a clear box; pattern thins out; logo with a narrow band of pattern beneath.",
+   "rhythm": "Pattern moves at 10 to 12 steps per second while type moves smoothly; cards of 2 to 3 s.",
+   "fits": "Developer tools, AI, archives, a technical product with charm",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://www.pinterest.com/pin/271482683774044412/",
+     "platform": "Pinterest",
+     "title": "Dither.gif",
+     "why": "title says \"Dither.gif\""
+    },
+    {
+     "url": "https://in.pinterest.com/pin/631770653972215585/",
+     "platform": "Pinterest",
+     "title": "Realtime Dithered Spheres Pixel Art Animation",
+     "why": "title says \"Dithered Spheres ... Animation\""
+    },
+    {
+     "url": "https://no.pinterest.com/pin/112730796955192925/",
+     "platform": "Pinterest",
+     "title": "Dither Radial Wave Black And White Square Pixel Repetitive Animation 1",
+     "why": "title says \"Dither Radial Wave Black And White ... Animation\"; may be a stock clip"
+    },
+    {
+     "url": "https://vimeo.com/661750090",
+     "platform": "Vimeo",
+     "title": "Genuary22 02B2 on Vimeo",
+     "why": "summary: dithering applied to gradient stripes, a shifting gradient texture"
+    },
+    {
+     "url": "https://vimeo.com/661760758",
+     "platform": "Vimeo",
+     "title": "Genuary22 02C on Vimeo",
+     "why": "summary: a Genuary 2022 piece with dithering on animated gradient textures (summary does not say which of the two)"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=DOQEbQ0GgdE",
+     "platform": "YouTube",
+     "title": "Ordered Dithering Animation - YouTube",
+     "why": "title says \"Ordered Dithering Animation\""
+    }
+   ]
+  },
+  {
+   "slug": "light-bar",
+   "name": "Light bar",
+   "device": "A narrow beam sweeps across a dark ground, and words exist only while they are in it.",
+   "look": "Near black, one white or warm beam with soft edges, tight bold sans.",
+   "pattern": "Dark frame with a thin line of light; pass one shows a word; pass two shows its opposite; the beam stops on the key word and widens; full light, ink logo on a bright ground.",
+   "rhythm": "Sweeps of 25 to 40 frames, 10 dark frames between, final widening 20 frames and 3 s hold.",
+   "fits": "Finding, checking, hidden problem, teaser before a launch",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://www.pinterest.com/pin/85216617940557090/",
+     "platform": "Pinterest",
+     "title": "Графический дизайн",
+     "why": "summary: black and white words on a black ground with lines passing through; light not stated"
+    },
+    {
+     "url": "https://www.behance.net/gallery/21304747/HBO-IDENT-LIGHT-BEAMS?locale=en_US",
+     "platform": "Behance",
+     "title": "HBO IDENT - LIGHT BEAMS - Carbon Moves",
+     "why": "title says \"LIGHT BEAMS\"; summary: beams across a dark environment light the outlines of the letters"
+    },
+    {
+     "url": "https://www.behance.net/gallery/122701597/LUCH?locale=en_US",
+     "platform": "Behance",
+     "title": "LUCH",
+     "why": "summary: an abstract beam of light highlights the most important things on the screen, dark tones"
+    },
+    {
+     "url": "https://vimeo.com/88586116",
+     "platform": "Vimeo",
+     "title": "Projection Mapping laser-cut letters - integrated with moving lights",
+     "why": "title says \"letters - integrated with moving lights\"; summary: lights play across the letters and cast shadows"
+    },
+    {
+     "url": "https://vimeo.com/509554166",
+     "platform": "Vimeo",
+     "title": "Quest Red Ident - Swinging Light",
+     "why": "title says \"Ident - Swinging Light\""
+    }
+   ],
+   "link_match": "weak: beams on letters are stated for some, not all"
+  },
+  {
+   "slug": "fluted-glass",
+   "name": "Fluted glass pane",
+   "device": "A ribbed glass pane slides over the picture, breaks a word into upright strips and lets it become whole again on the other side.",
+   "look": "A soft colour field behind, clear vertical ribs, one large bold word, small sharp type outside the glass.",
+   "pattern": "Colour strips nobody can read; pane moves off and the word is whole; pane comes back over the next word; pane narrows to a column; narrow pane rests beside the sharp logo.",
+   "rhythm": "Pane travels 20 to 30 frames, 1.5 s readable rest after each, no other movement.",
+   "fits": "Clarity, confusion to order, architecture, studio identity, new look",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://vimeo.com/782258010",
+     "platform": "Vimeo",
+     "title": "5 Action - Rebrand - \"Glass\" Ident",
+     "why": "title says \"Rebrand - Glass Ident\"; ribs not stated"
+    },
+    {
+     "url": "https://vimeo.com/226146871",
+     "platform": "Vimeo",
+     "title": "Studiocanal Ident",
+     "why": "summary: ident made by projecting films through a glass installation; ribs not stated"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/333899759904168874/",
+     "platform": "Pinterest",
+     "title": "Glass abstract animated shapes vol.2",
+     "why": "title says \"Glass abstract animated shapes\"; ribs not stated"
+    },
+    {
+     "url": "https://vimeo.com/836987497",
+     "platform": "Vimeo",
+     "title": "Fluted Glass WebGL shader effect",
+     "why": "title says \"Fluted Glass\"; summary: showcase of a WebGL effect made for Owls Department"
+    },
+    {
+     "url": "https://www.behance.net/gallery/172952719/Fluted-Glass-Distortion-Owls-Department-Lab",
+     "platform": "Behance",
+     "title": "Fluted Glass Distortion, Owls Department Lab",
+     "why": "title says \"Fluted Glass Distortion\"; summary: shader distorts camera images like peering through fluted glass"
+    },
+    {
+     "url": "https://www.behance.net/gallery/258739967/SaaS-Explainer-Video-UI-Motion-Graphics",
+     "platform": "Behance",
+     "title": "SaaS Explainer Video",
+     "why": "summary: explainer video combining purple-to-coral fluted glass gradients with kinetic typography"
+    }
+   ],
+   "link_match": "weak: mostly glass idents and shader demos"
+  },
+  {
+   "slug": "frosted-pane",
+   "name": "Frosted pane",
+   "device": "A frosted panel glides over a lively ground, and wherever it stops it makes a calm place to read.",
+   "look": "Colourful soft shapes behind, one milky panel with a fine bright edge, ink or white sans on it.",
+   "pattern": "Ground alone; panel enters with the first phrase; it moves and changes its shape for the next phrase; ground shapes slide beneath and change its tint; panel shrinks to a pill with the address.",
+   "rhythm": "One panel, four stops of 3 s, moves of 18 to 24 frames with soft landing.",
+   "fits": "Software, privacy, calm in a noisy day, feature in one line",
+   "complexity": 2,
+   "existing_skill": "motion-glass-ui",
+   "skill_note": "motion-glass-ui: frosted card as product scene; close device, much busier film",
+   "links": [
+    {
+     "url": "https://vimeo.com/1122849985",
+     "platform": "Vimeo",
+     "title": "Yahoo - Rebranding motion design",
+     "why": "title says \"motion design\"; summary: visual universe inspired by glassmorphism"
+    },
+    {
+     "url": "https://vimeo.com/239145513",
+     "platform": "Vimeo",
+     "title": "FROSTED GLASS EXPERIMENT",
+     "why": "title says \"FROSTED GLASS\"; summary: 3D render of frosted glass with moving light edges"
+    },
+    {
+     "url": "https://x.com/murad_ux/status/2131242860725084161",
+     "platform": "X",
+     "title": "(designer) on X: \"Liquid glass, but make it calm ✨ An 8-second motion study of a glass UI kit: soft blur, springy clicks and zero neon. #UIdesign #glassmorphism #motiondesign\" / X",
+     "why": "title says \"8-second motion study of a glass UI kit: soft blur\" and \"calm\""
+    },
+    {
+     "url": "https://www.pinterest.com/pin/322570392066245454/",
+     "platform": "Pinterest",
+     "title": "Animated Glassmorphism",
+     "why": "title says \"Animated Glassmorphism\""
+    },
+    {
+     "url": "https://www.pinterest.com/pin/530369293624696102/",
+     "platform": "Pinterest",
+     "title": "Frosted Glass Icon Animation",
+     "why": "title says \"Frosted Glass ... Animation\" (icon, small format)"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/frosted-glass-icon-animation-by-forever-d-for-queble-on-dribbble--604537949976559670/",
+     "platform": "Pinterest",
+     "title": "Frosted Glass Icon Animation",
+     "why": "title says \"Frosted Glass Icon Animation\""
+    }
+   ]
+  },
+  {
+   "slug": "focus-pull",
+   "name": "Focus pull",
+   "device": "Nothing moves but the focus: one word gets sharp while the other melts into soft shape.",
+   "look": "One flat ground, two or three words at different sizes in one frame, strong optical blur, no colour effects.",
+   "pattern": "Soft shapes; first word comes into focus; focus goes back to a small far word; back to the front, the word has changed; everything soft but the logo.",
+   "rhythm": "Each pull 14 to 20 frames, sharp hold of 1.5 s, one long blur before the end.",
+   "fits": "What matters and what does not, attention, clarity, optics, coaching",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://www.pinterest.com/pin/scan-text-coming-into-focus-animation--413768284499802351/",
+     "platform": "Pinterest",
+     "title": "Scan Text Coming into Focus Animation",
+     "why": "title says \"Text Coming into Focus Animation\"; summary: blurry text comes into focus when a viewfinder moves over it"
+    },
+    {
+     "url": "https://dribbble.com/shots/6101266-text-focus-animations",
+     "platform": "Dribbble",
+     "title": "text focus animations",
+     "why": "title says \"text focus animations\""
+    },
+    {
+     "url": "https://vimeo.com/646800085",
+     "platform": "Vimeo",
+     "title": "Neon Blur & Sharpen Animation",
+     "why": "title says \"Blur & Sharpen Animation\"; summary: glowing shape with blur rising and falling (a shape, not type)"
+    },
+    {
+     "url": "https://www.behance.net/gallery/256769735/REPORT-Brand-Identity",
+     "platform": "Behance",
+     "title": "REPORT - Brand Identity",
+     "why": "summary: letter O replaced by a blurred circle; blur and focus, movement and stillness run through the identity (motion not stated)"
+    },
+    {
+     "url": "https://jp.pinterest.com/pin/867998528228740958/",
+     "platform": "Pinterest",
+     "title": "Focus Drift",
+     "why": "summary: the word FOCUS in bold letters with red gradient, tagged out of focus and motion blur (motion not stated)"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/274860383505093007/",
+     "platform": "Pinterest",
+     "title": "M🫧tion",
+     "why": "summary: blurred text on a light background, tagged motion typography"
+    }
+   ]
+  },
+  {
+   "slug": "clear-lens",
+   "name": "Clear lens",
+   "device": "A flat clear lens travels across small text, bends and enlarges what lies beneath, and stops on the word that counts.",
+   "look": "Pale ground, a paragraph or word row in grey, one round or drop-shaped lens with a fine rim, true refraction at the edge.",
+   "pattern": "Quiet block of small words; lens enters and glides along; it stops, the key word grows inside; lens slips to a second word that answers; lens becomes the o or the dot of the mark.",
+   "rhythm": "One continuous glide with three stops of 1.5 s, quick push between stops, slow final settle.",
+   "fits": "Finding the detail, research, product with one clear difference",
+   "complexity": 2,
+   "existing_skill": null,
+   "skill_note": "motion-glass-words: glass over type, but 3D, dark and loud",
+   "links": [
+    {
+     "url": "https://vimeo.com/1099275462",
+     "platform": "Vimeo",
+     "title": "Apple’s liquid glass… but on typography",
+     "why": "title says \"liquid glass… but on typography\"; summary: type poster idea (also links a tutorial)"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/applestyle-liquid-glass-animation--403424079143732639/",
+     "platform": "Pinterest",
+     "title": "Apple-Style Liquid Glass Animation",
+     "why": "title says \"Liquid Glass Animation\""
+    },
+    {
+     "url": "https://www.pinterest.com/pin/apples-liquid-glass-animation--558939003777478232/",
+     "platform": "Pinterest",
+     "title": "Apple's Liquid Glass Animation",
+     "why": "title says \"Liquid Glass Animation\"; summary: logo animation inspired by Liquid Glass"
+    },
+    {
+     "url": "https://dribbble.com/shots/27011322-Apple-Liquid-Glass-UI-Animation",
+     "platform": "Dribbble",
+     "title": "Apple Liquid Glass UI Animation",
+     "why": "title says \"Liquid Glass UI Animation\""
+    },
+    {
+     "url": "https://dribbble.com/shots/6076039-Magnifying-glass-animation",
+     "platform": "Dribbble",
+     "title": "Magnifying glass animation",
+     "why": "title says \"Magnifying glass animation\"; summary: glass shows parts of the layer underneath, ends with full view"
+    },
+    {
+     "url": "https://www.behance.net/gallery/130498257/YOU-Projected-Typography",
+     "platform": "Behance",
+     "title": "YOU - Projected Typography",
+     "why": "summary: light projected through prisms and laser cut letters in water, refraction without digital effects"
+    }
+   ]
+  },
+  {
+   "slug": "window-light",
+   "name": "Window light",
+   "device": "Light from a window or through leaves moves across a plain wall and brings time and warmth to motionless type.",
+   "look": "Cream or grey wall, soft shadow of frame, blinds or leaves, small ink serif or sans that looks printed on the wall.",
+   "pattern": "Wall in shade with one line; light patch slides in over it; leaves stir and the line changes in the shadow; blinds tilt and the wall fills with light; logo in the brightest patch.",
+   "rhythm": "Very slow, three or four phrases of 4 s, exchange happens under a shadow and never as a cut.",
+   "fits": "Home, craft, hotels, food, calm mornings, trust",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://www.behance.net/gallery/101793527/Architectural-Type-Studies-Light-Shadow",
+     "platform": "Behance",
+     "title": "Architectural Type Studies: Light + Shadow",
+     "why": "title says \"Type Studies: Light + Shadow\"; motion not stated"
+    },
+    {
+     "url": "https://vimeo.com/152405375",
+     "platform": "Vimeo",
+     "title": "What Light (Through Yonder Window Breaks)",
+     "why": "title says \"Light (Through Yonder Window Breaks)\"; summary: short film in which a patch of sunlight cast by a bedroom window breaks free and finds a new shape"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/sunlight-and-tree-shadows-on-yellow-wall-movement-of-tree-shadows-on-the-wall--814940495097514954/",
+     "platform": "Pinterest",
+     "title": "Sunlight and Tree Shadows on Yellow Wall",
+     "why": "title says \"Sunlight and Tree Shadows on Yellow Wall\"; summary: movement of tree shadows on a sunlit yellow wall (may be a stock clip)"
+    },
+    {
+     "url": "https://vimeo.com/312473887",
+     "platform": "Vimeo",
+     "title": "Hearing Shadows trailer",
+     "why": "title says \"Shadows\"; summary: films made in a domestic setting about how light from outside comes in and lights the ordinary"
+    },
+    {
+     "url": "https://vimeo.com/209101903",
+     "platform": "Vimeo",
+     "title": "Shanytboat Sunny Window (Loop) on Vimeo",
+     "why": "title says \"Sunny Window (Loop)\""
+    },
+    {
+     "url": "https://www.pinterest.com/pin/513551163731164955/",
+     "platform": "Pinterest",
+     "title": "能沈澱寧靜心靈的 Cinemagraph 插畫作品",
+     "why": "title says \"Cinemagraph\"; summary: GIF, tree shadows on the interior wall beside a window"
+    }
+   ]
+  },
+  {
+   "slug": "white-relief",
+   "name": "White relief",
+   "device": "Raised or pressed letters have the same colour as the ground and can only be read when the light moves and gives them a shadow.",
+   "look": "One material tone in white or a single colour, no outlines, large simple letters, one soft directional light.",
+   "pattern": "Empty white frame; light comes in low and a word shows; light turns and shadows swing round; letters sink flush and others rise; one accent colour fills the pressed mark.",
+   "rhythm": "Light moves 40 to 60 frames, letters rise in 14, each word rests 1.5 s.",
+   "fits": "Quality, packaging, quiet luxury, something that was there all the time",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://www.behance.net/gallery/6387565/Shadow-Typography",
+     "platform": "Behance",
+     "title": "Shadow Typography",
+     "why": "title says \"Shadow Typography\"; white and motion not stated"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=vRMqbl3fQQg",
+     "platform": "YouTube",
+     "title": "Logo Shadow Ident",
+     "why": "title says \"Logo Shadow Ident\""
+    },
+    {
+     "url": "https://in.pinterest.com/pin/white-shadow-circle-animation-background-white-3d-animation-seamless-loop-motion-graphic-animationwhite-circle-backgr--112730796955254163/",
+     "platform": "Pinterest",
+     "title": "White shadow circle animation background, white 3D animation seamless loop motion graphic animation,white circle backgr…",
+     "why": "title says \"White shadow circle animation\" and \"white 3D animation seamless loop\" (may be a stock clip)"
+    },
+    {
+     "url": "https://vimeo.com/57825377",
+     "platform": "Vimeo",
+     "title": "paper trace on Vimeo",
+     "why": "summary: folded paper field is pressed and released, a shadow made through form rather than light (white colour not stated)"
+    },
+    {
+     "url": "https://vimeo.com/212579605",
+     "platform": "Vimeo",
+     "title": "ALPHASHADOWS on Vimeo",
+     "why": "summary: each letter and number is visualised through its shadow"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/1056938606302968327/",
+     "platform": "Pinterest",
+     "title": "Trend Hub 3D Title Animation With Shadows On A White Background in 2025",
+     "why": "title says \"Title Animation With Shadows On A White Background\" (may be a template)"
+    }
+   ],
+   "link_match": "weak: shadow and paper type; white on white is not stated"
+  },
+  {
+   "slug": "spotlight-find",
+   "name": "Spotlight find",
+   "device": "One round spot of light looks across a dark ground and finds one word after another.",
+   "look": "Deep dark ground with barely visible type, one hard or slightly soft circle in white or warm yellow, words change to ink inside it.",
+   "pattern": "Small spot wanders; finds a word; darts to the next and opens a little; misses once and comes back; opens to full light with the logo.",
+   "rhythm": "Quick 8 to 12 frame moves, stops of 1 to 1.5 s, one deliberate empty stop.",
+   "fits": "Search, hidden problem, choice of one from many, reveal of a name",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://www.youtube.com/watch?v=8-87k1hPkbc",
+     "platform": "YouTube",
+     "title": "Text Reveal Animation with a Single Light",
+     "why": "title says \"Text Reveal Animation with a Single Light\"; may be a tutorial"
+    },
+    {
+     "url": "https://dribbble.com/shots/16782093-Flash-Light-Text-Effect",
+     "platform": "Dribbble",
+     "title": "Flash Light Text Effect",
+     "why": "title says \"Flash Light Text Effect\""
+    },
+    {
+     "url": "https://www.behance.net/gallery/66585505/Medusa-Film-Logo-Animation",
+     "platform": "Behance",
+     "title": "Medusa Film — Logo Animation - Ditroit Studio",
+     "why": "title says \"Logo Animation\"; summary: a moving light beam reveals what is in the shade"
+    },
+    {
+     "url": "https://dribbble.com/shots/20500208-Spotlight-Figma-Animation",
+     "platform": "Dribbble",
+     "title": "Spotlight Figma Animation",
+     "why": "title says \"Spotlight\" and \"Animation\""
+    },
+    {
+     "url": "https://vimeo.com/806580210",
+     "platform": "Vimeo",
+     "title": "CoMotion 2023 Title Sequence: Into the Spotlight",
+     "why": "title says \"Title Sequence: Into the Spotlight\"; summary: identity influenced by the history of light"
+    },
+    {
+     "url": "https://dribbble.com/shots/551770-Animated-spotlight-effect-in-the-Website-Header",
+     "platform": "Dribbble",
+     "title": "Animated spotlight effect in the Website Header",
+     "why": "title says \"Animated spotlight effect\"; summary: spotlight highlights theatre shows"
+    }
+   ],
+   "link_match": "weak: partly web demos"
+  },
+  {
+   "slug": "light-switch",
+   "name": "Light switch",
+   "device": "A click turns the whole film from dark to light, and the same line says the opposite in the other state.",
+   "look": "Two exactly inverted grounds, one typeface, fixed layout, a small switch or only the click as cause.",
+   "pattern": "Dark: the bad version; click; light: one word differs; click back twice with new pairs; last click stays light with the logo in place of the switch.",
+   "rhythm": "2.5 to 3 s per state, never more than two flips in a second, last state 4 s.",
+   "fits": "Before and after, myth and truth, problem and fix, dark mode news",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://vimeo.com/1207878099",
+     "platform": "Vimeo",
+     "title": "Black White Switching",
+     "why": "title says \"Black White Switching\""
+    },
+    {
+     "url": "https://vimeo.com/410237852",
+     "platform": "Vimeo",
+     "title": "03 cred dark mode to light mode",
+     "why": "title says \"dark mode to light mode\""
+    },
+    {
+     "url": "https://www.pinterest.com/pin/daynight-toggle-switch-animation-microinteraction-design--777363585695508567/",
+     "platform": "Pinterest",
+     "title": "Day/Night Toggle Switch Animation - Micro-Interaction Design",
+     "why": "title says \"Day/Night Toggle Switch Animation\"; summary: seamless transition from day to night"
+    },
+    {
+     "url": "https://dribbble.com/shots/7073901-Dark-mode-switch-animation-for-CONNECTIVE",
+     "platform": "Dribbble",
+     "title": "Dark mode switch animation for CONNECTIVE",
+     "why": "title says \"Dark mode switch animation\""
+    },
+    {
+     "url": "https://dribbble.com/shots/4612163-Dark-Mode-Animation",
+     "platform": "Dribbble",
+     "title": "Dark Mode Animation",
+     "why": "title says \"Dark Mode Animation\""
+    },
+    {
+     "url": "https://vimeo.com/64810889",
+     "platform": "Vimeo",
+     "title": "Lightswitch",
+     "why": "title says \"Lightswitch\"; summary: animated short film about a switch"
+    }
+   ]
+  },
+  {
+   "slug": "eclipse",
+   "name": "Eclipse",
+   "device": "A dark disc moves in front of a light, and the thin rim that remains draws the mark or lights the word.",
+   "look": "Black ground, one warm or cold light, soft corona, very small wide-set type.",
+   "pattern": "Bright disc with one word; the dark disc slides over it; only a rim and a second word in its glow; rim breaks open to a bright point; point widens to a pale ground with the logo.",
+   "rhythm": "One slow event over 12 to 15 s, two short phrases, bright ending 4 s.",
+   "fits": "Teaser, launch date, quiet drama, name reveal",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://dribbble.com/shots/3757200-Eclipse-Loader",
+     "platform": "Dribbble",
+     "title": "Eclipse Loader",
+     "why": "title says \"Eclipse Loader\"; summary: draws on the motion of a solar eclipse, shared as video"
+    },
+    {
+     "url": "https://in.pinterest.com/pin/animated-sun-solar-eclipse-gif--291608144636597533/",
+     "platform": "Pinterest",
+     "title": "Animated sun solar eclipse gif",
+     "why": "title says \"Animated sun solar eclipse gif\""
+    },
+    {
+     "url": "https://vimeo.com/375862698",
+     "platform": "Vimeo",
+     "title": "Eclipse",
+     "why": "title says \"Eclipse\"; summary: abstract animation about opposites, sun, moon, light and dark, with a circle as central element"
+    },
+    {
+     "url": "https://id.pinterest.com/pin/922393567464857971/",
+     "platform": "Pinterest",
+     "title": "Eclipse gif",
+     "why": "title says \"Eclipse gif\"; summary: dark disc with a glowing halo and rays"
+    },
+    {
+     "url": "https://www.behance.net/gallery/163799067/ECLIPSE-In-camera-VFX-Motion-Stills",
+     "platform": "Behance",
+     "title": "ECLIPSE",
+     "why": "address says \"ECLIPSE In-camera VFX Motion\"; summary: animated lighting and optical effects, tagged branding"
+    },
+    {
+     "url": "https://vimeo.com/508418347",
+     "platform": "Vimeo",
+     "title": "CORONA - BLACK HOLE SUN, teaser",
+     "why": "title says \"CORONA - BLACK HOLE SUN\"; summary: light installation recreating the corona of a solar eclipse"
+    }
+   ]
+  },
+  {
+   "slug": "slide-projector",
+   "name": "Slide projector",
+   "device": "Each click of an old projector throws a new picture or a colour field with a few words onto a plain wall.",
+   "look": "Warm wall, slightly soft rounded slide frame, faded photo or flat colour, small serif caption.",
+   "pattern": "Empty lit frame; click, picture with a short line; click, colour with one word; one slide sticks for the joke; last slide is blank and the logo stands in its light.",
+   "rhythm": "2 s per slide, 4 to 6 dark frames between, one longer slide in the middle.",
+   "fits": "Looking back, founder story, year in review, case told in pictures",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://vimeo.com/17414491",
+     "platform": "Vimeo",
+     "title": "Carousel Projection Sequence",
+     "why": "title says \"Carousel Projection Sequence\"; summary: digital recreation of a carousel projector sequence"
+    },
+    {
+     "url": "https://vimeo.com/73243594",
+     "platform": "Vimeo",
+     "title": "Mad Men - Kodak Carousel",
+     "why": "title says \"Kodak Carousel\""
+    },
+    {
+     "url": "https://vimeo.com/113467542",
+     "platform": "Vimeo",
+     "title": "The Carousel, 1952-1987",
+     "why": "title says \"The Carousel\"; summary: tagged slide projector, Kodak, vacation"
+    },
+    {
+     "url": "https://dribbble.com/shots/17208080-The-Rail-Park-Website",
+     "platform": "Dribbble",
+     "title": "The Rail Park Website",
+     "why": "summary: website that includes slide projector transitions among its effects"
+    },
+    {
+     "url": "https://vimeo.com/828838933",
+     "platform": "Vimeo",
+     "title": "Carousel No. 1 (Desire Is Structured Like A Montage) [2023] Excerpt at Smack Mellon 2023",
+     "why": "title says \"Carousel No. 1\"; summary: 81 35mm slides in a looping carousel projector"
+    },
+    {
+     "url": "https://vimeo.com/143231146",
+     "platform": "Vimeo",
+     "title": "Slide Movie",
+     "why": "title says \"Slide Movie\", found in a search for 35mm slide projector installations"
+    }
+   ],
+   "link_match": "weak: mostly filmed projectors and art pieces"
+  },
+  {
+   "slug": "inverting-edge",
+   "name": "Inverting edge",
+   "device": "One straight border between two grounds wanders through the frame, and all type turns to the opposite colour exactly where the border passes.",
+   "look": "Two flat colours, one heavy sans, border level, upright or diagonal, nothing else.",
+   "pattern": "One colour with a word; border enters and halves the word; it stops with two words, one on each side; it tips to a slope; it drives through and leaves a full ground with the logo.",
+   "rhythm": "Border moves 16 to 24 frames, rests 1.5 s at each stop, one fast full pass.",
+   "fits": "Two sides, turning point, choice, contrast, day and night",
+   "complexity": 1,
+   "existing_skill": null,
+   "skill_note": "motion-versus-split: a fixed split as contest; another film",
+   "links": [
+    {
+     "url": "https://www.behance.net/gallery/87781367/Motion-Design-Kinetic-Typography",
+     "platform": "Behance",
+     "title": "Motion Design",
+     "why": "summary: looping kinetic typography with a black and white requirement; inversion not stated"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/nike-logo-animation-video-in-2024--357121445469650071/",
+     "platform": "Pinterest",
+     "title": "Nike Logo Animation in Black and White [Video]",
+     "why": "title says \"Nike Logo Animation in Black and White [Video]\"; type changing at a border not stated"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/255086766370377734/",
+     "platform": "Pinterest",
+     "title": "Experiments In Processing.",
+     "why": "summary: sketch \"Seeking equilibrium\", two overlapping circles on a split background, one side dark and the other light (shapes, not type)"
+    },
+    {
+     "url": "https://vimeo.com/111239049",
+     "platform": "Vimeo",
+     "title": "Black/White/Text, 1980",
+     "why": "title says \"Black/White/Text\"; summary: video inversion produces alternating black and white rectangles"
+    },
+    {
+     "url": "https://at.pinterest.com/pin/160370436717840199/",
+     "platform": "Pinterest",
+     "title": "36 Days of Type 2018",
+     "why": "summary: typography animations in black and white with overlays and lines"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/89509111340889417/",
+     "platform": "Pinterest",
+     "title": "Moving Identity Typography Poster Design [Video]",
+     "why": "title says \"Moving ... Typography ... [Video]\"; summary: combines black and white words"
+    }
+   ],
+   "link_match": "weak: black and white type; the moving border is not stated"
+  },
+  {
+   "slug": "dot-flood",
+   "name": "Dot flood",
+   "device": "A dot acts in the sentence, then grows to fill the frame and is the ground of the next card, where a new dot waits.",
+   "look": "Two grounds that take turns, one accent for the dot, centred geometric sans.",
+   "pattern": "Dot as full stop; it floods the frame; the next phrase holds a dot as i-dot or o; floods again; the last flood runs backwards into the dot of the logo.",
+   "rhythm": "Flood 8 to 14 frames, cards 1.5 to 2.5 s, one flood held back for a beat.",
+   "fits": "Chain of reasons, start, spread, a name with a dot",
+   "complexity": 1,
+   "existing_skill": null,
+   "skill_note": "motion-one-shape: a shape that morphs; related, no flooding ground",
+   "links": [
+    {
+     "url": "https://www.pinterest.com/pin/349380883590048929/",
+     "platform": "Pinterest",
+     "title": "Dot, Line and Circle Motion Graphics Animation",
+     "why": "title says \"Dot, Line and Circle Motion Graphics\"; summary: minimal, black background"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/dots-dynamic-scale--3518505949791304/",
+     "platform": "Pinterest",
+     "title": "Elegant Geometric Animation",
+     "why": "address says \"dots dynamic scale\"; summary: minimal dots with smooth transitions"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/colorful-circle-transition-animation--1120622319750926388/",
+     "platform": "Pinterest",
+     "title": "Colorful Circle Transition Animation",
+     "why": "title says \"Circle Transition Animation\"; summary: 2D motion graphic (may be a template)"
+    },
+    {
+     "url": "https://vimeo.com/214776615",
+     "platform": "Vimeo",
+     "title": "Tiny Dot - Design and animation",
+     "why": "title says \"Tiny Dot - Design and animation\""
+    },
+    {
+     "url": "https://www.behance.net/gallery/90870519/Ordinary-Folk",
+     "platform": "Behance",
+     "title": "Ordinary Folk",
+     "why": "summary: studio identity built on an \"ordinary dot\" that comes alive through motion"
+    },
+    {
+     "url": "https://dribbble.com/shots/1972218-Zappdesigntemplates-expanding-circle-transition-iOS",
+     "platform": "Dribbble",
+     "title": "Zappdesigntemplates \"expanding circle\" transition iOS",
+     "why": "title says \"expanding circle\" transition"
+    }
+   ]
+  },
+  {
+   "slug": "colour-cards",
+   "name": "Colour cards",
+   "device": "Each phrase owns a flat colour card, and the hard cut from colour to colour is the only movement.",
+   "look": "Four to six matched flat colours, one typeface in one or two sizes, always the same position.",
+   "pattern": "Card with a question; three quick cards with one word each; a quiet neutral card; two paired cards; logo card in the first colour.",
+   "rhythm": "Runs of 12 to 20 frames on a pulse with neighbouring brightness, then a card of 2 s; no strobing.",
+   "fits": "List of values, line-up, campaign line, music-led spot",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://www.youtube.com/watch?v=Qn1jS2tMl8A",
+     "platform": "YouTube",
+     "title": "Kinetic Typography Brand Manifesto",
+     "why": "title says \"Kinetic Typography Brand Manifesto\"; the same search's summary mentions a 41 s agency film of just words, rhythm and one vermilion accent, probably this one; changing colour frames not stated"
+    },
+    {
+     "url": "https://vimeo.com/1233294777",
+     "platform": "Vimeo",
+     "title": "Mistral AI - Manifesto",
+     "why": "summary: manifesto film with \"rapid cuts\" and kinetic type moving from one phrase to another; flat colours not stated"
+    },
+    {
+     "url": "https://www.behance.net/gallery/168338905/Dandelion-Films-Manifesto?locale=en_US",
+     "platform": "Behance",
+     "title": "Dandelion Films",
+     "why": "address says \"Manifesto\"; summary: manifesto film in the brand's blue, pink and green; one word per frame not stated"
+    },
+    {
+     "url": "https://www.behance.net/gallery/115728947/Tinder-kinetic-type-2020-isnt-cancelled?locale=en_US",
+     "platform": "Behance",
+     "title": "Tinder kinetic type",
+     "why": "summary: \"colorful and dynamic motion design and type animation\" in the brand's graphic codes and colors, reacting to the music beats"
+    },
+    {
+     "url": "https://dribbble.com/shots/15503315-Typography-animation",
+     "platform": "Dribbble",
+     "title": "Typography animation ✨",
+     "why": "title says \"Typography animation\"; summary: studio focused on colorful motion"
+    },
+    {
+     "url": "https://in.pinterest.com/pin/blastup-branding-illustrative-slogan-animation-in-2025--961377851709016551/",
+     "platform": "Pinterest",
+     "title": "BlastUP - Branding. Illustrative Slogan Animation in 2025",
+     "why": "summary: bold colors, catchy taglines, each frame styled like a poster; also mentions hand-drawn characters, so may be too illustrated"
+    }
+   ],
+   "link_match": "weak: manifestos and bold type; one colour per phrase is not stated"
+  },
+  {
+   "slug": "sliding-sheets",
+   "name": "Sliding sheets",
+   "device": "Flat coloured sheets slide in from the edges and lie on each other, and the edges that stay visible build the next layout.",
+   "look": "Matte flat sheets with a very fine shadow, three colours, large sans on the top sheet, old words cut off by the new edge.",
+   "pattern": "One sheet with a word; second sheet from the side covers half; third from below leaves two strips; sheets are drawn away in reverse; ground sheet with the logo.",
+   "rhythm": "Sheet in 14 to 18 frames, soft stop, 1.2 to 2 s rest, leaving run is twice as fast.",
+   "fits": "Steps, offers, services, agenda, portfolio",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://www.pinterest.com/pin/314266880246707355/",
+     "platform": "Pinterest",
+     "title": "Multi-Layer Page Reveal Effects",
+     "why": "title says \"Multi-Layer Page Reveal Effects\"; summary: page transition built from stacked layers (web demo)"
+    },
+    {
+     "url": "https://www.behance.net/gallery/138112891/Sesimi",
+     "platform": "Behance",
+     "title": "Sesimi",
+     "why": "summary: motion system with transitions based on the brand patterns and a set of panels for text (sliding not stated)"
+    },
+    {
+     "url": "https://vimeo.com/140805787",
+     "platform": "Vimeo",
+     "title": "Channel 4 Rebrand",
+     "why": "summary: idents rebuilt the colour blocks into a system that is \"playful, surprising, ever changing and colourful\""
+    },
+    {
+     "url": "https://vimeo.com/104490644",
+     "platform": "Vimeo",
+     "title": "CIELO - REBRAND 2014 Reel",
+     "why": "summary: graphic package centred on flat design and smooth animation"
+    },
+    {
+     "url": "https://vimeo.com/160724415",
+     "platform": "Vimeo",
+     "title": "AXN Channel International Rebrand 2015",
+     "why": "summary: grid layout, backgrounds combined with differently coloured shapes"
+    },
+    {
+     "url": "https://www.behance.net/gallery/61861107/Premier-League-TV-Experience",
+     "platform": "Behance",
+     "title": "Premier League TV Experience - DixonBaxi -",
+     "why": "summary: motion system where coloured blocks, tables and score cards move across the screen"
+    }
+   ],
+   "link_match": "weak: rebrands with colour blocks; the sliding is mostly not stated"
+  },
+  {
+   "slug": "unfolding-paper",
+   "name": "Unfolding paper",
+   "device": "One sheet opens fold by fold, and each opened panel shows the next part of the sentence.",
+   "look": "Light paper with soft crease shadows, one ink colour and one spot colour on the back, plain book type.",
+   "pattern": "Small folded square with one word; opens to the side with the second; opens down with the third; full sheet with the whole sentence; folds together to the shape of the mark.",
+   "rhythm": "A fold every 2 to 2.5 s, 14 to 18 frames each, whole sheet rests 3 s.",
+   "fits": "Letter, invitation, map, offer in parts, mail topics",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://in.pinterest.com/pin/1064186586964130615/",
+     "platform": "Pinterest",
+     "title": "Paper Fold Animation in Seconds",
+     "why": "title says \"Paper Fold Animation\"; may be a tutorial"
+    },
+    {
+     "url": "https://www.behance.net/gallery/11724755/UNFOLD-paper?locale=en_US",
+     "platform": "Behance",
+     "title": "UNFOLD paper",
+     "why": "title says \"UNFOLD paper\"; motion not stated"
+    },
+    {
+     "url": "https://www.behance.net/gallery/173070229/LEXUS-PAPER-ANIMATION-(DIR-CUT)",
+     "platform": "Behance",
+     "title": "LEXUS - PAPER ANIMATION (DIR CUT) - Parallel Studio",
+     "why": "summary: three TV spots with a \"typographic paper invitation\", in one of them it opens to greet the client"
+    },
+    {
+     "url": "https://vimeo.com/106874248",
+     "platform": "Vimeo",
+     "title": "Enfold on Vimeo",
+     "why": "summary: typographic series where \"each letter is folded twice as if wrapped around a cube\""
+    },
+    {
+     "url": "https://www.pinterest.com/pin/create-elite-graphic-on-instagram-paper-unfold-animation-subscribe-to-our-youtube-channel-createelitegraphics-for-more-tutorials-motiongraphics-motiond--78531587246993877/",
+     "platform": "Pinterest",
+     "title": "Create Elite Graphic on Instagram: \"Paper Unfold animation. Subscribe to our YouTube channel @create.elite.graphics for more Tutorials. #motiongraphics #motiond…",
+     "why": "title says \"Paper Unfold animation\"; the account also makes tutorials"
+    },
+    {
+     "url": "https://dribbble.com/shots/3459882-AM-Folding-Logo-Animation",
+     "platform": "Dribbble",
+     "title": "AM Folding Logo Animation",
+     "why": "title says \"Folding Logo Animation\""
+    }
+   ],
+   "link_match": "weak: folding is stated, words on the sheet mostly not"
+  },
+  {
+   "slug": "cut-paper-layers",
+   "name": "Cut paper layers",
+   "device": "Holes open in one paper layer after another, and the eye goes deeper until it reaches the word at the bottom.",
+   "look": "Five to seven layers of one colour from light to deep, soft real shadows, simple hole shape, one white word.",
+   "pattern": "Closed sheet; a hole opens; the next layers open inside it; word on the deepest layer; layers slide so the hole takes the shape of the mark.",
+   "rhythm": "Layers 4 to 6 frames apart, 20 frames each, two depth moves with 2.5 s rest.",
+   "fits": "Depth, core, getting to the point, seasonal greeting, nature",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://vimeo.com/215194761",
+     "platform": "Vimeo",
+     "title": "Picturehouse Cinemas",
+     "why": "summary: paper-cut ident shot entirely in stop motion with thousands of paper assets"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/strictlypaper-on-instagram-link-in-bio-paper-craft-stop-motion-animation-advertisement-for-epidemic-sound-by-toddy_watt--176414510393099118/",
+     "platform": "Pinterest",
+     "title": "Strictly Paper Art on Instagram: \"(Link in bio) Paper Craft Stop Motion Animation Advertisement for Epidemic Sound  Be sure to check out the behi…",
+     "why": "title says \"Paper Craft Stop Motion Animation Advertisement\""
+    },
+    {
+     "url": "https://es.pinterest.com/pin/47147127335833368/",
+     "platform": "Pinterest",
+     "title": "PaperCut Stop Motion - YouTube",
+     "why": "title says \"PaperCut Stop Motion\""
+    },
+    {
+     "url": "https://uk.pinterest.com/pin/654710864561454673/",
+     "platform": "Pinterest",
+     "title": "Stop Motion Animation Paper Cut - YouTube",
+     "why": "title says \"Stop Motion Animation Paper Cut\""
+    },
+    {
+     "url": "https://www.behance.net/gallery/68942785/CUT-CUT-an-abstract-stop-motion-animation",
+     "platform": "Behance",
+     "title": "CUT&CUT: an abstract stop-motion animation",
+     "why": "title says \"abstract stop-motion animation\"; came up for a paper cut layers search"
+    },
+    {
+     "url": "https://www.behance.net/gallery/134591987/Toyota-Stories-of-Better-A-Paper-Stop-Motion?locale=en_US",
+     "platform": "Behance",
+     "title": "Toyota - 'Stories of Better' - A Paper Stop Motion - Papersmith Studio",
+     "why": "title says \"A Paper Stop Motion\"; brand film, layers not stated"
+    }
+   ]
+  },
+  {
+   "slug": "print-boil",
+   "name": "Printed boil",
+   "device": "Every card looks like a set of fresh prints of the same sheet, so grain, ink and edges change on twos while the layout stands still.",
+   "look": "One or two spot inks on uncoated stock, slight misprint, heavy grotesque or wood type.",
+   "pattern": "Bare paper; the word printed faintly, then full; second ink adds a shape; new sheet with the next word; clean last print with the logo.",
+   "rhythm": "New print every 2 to 4 frames under steady type, cards of 1.5 to 2.5 s, texture calms at the end.",
+   "fits": "Craft, music, independent shops, posters, statement with character",
+   "complexity": 2,
+   "existing_skill": null,
+   "skill_note": "motion-raw: simulated press in a filmed desk scene; this stays flat",
+   "links": [
+    {
+     "url": "https://www.pinterest.com/pin/julia-schimautz-on-instagram-frames-printed-at-dtanstudio-risoanimation-2danimation-printart-animatedvideo-expe--564638872046964288/",
+     "platform": "Pinterest",
+     "title": "2d animation",
+     "why": "address and summary: frames printed at a riso studio, tagged #risoanimation #printart #animatedvideo"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/355854808086692103/",
+     "platform": "Pinterest",
+     "title": "Animation",
+     "why": "summary: stop motion, riso printing each frame, with texture and misregistration"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/julia-schimautz-on-instagram-animation-for-netflixs-tudum-happy-fall-thank-you-to-ben-the-team-3-printed-at-dtanstudio--60939401203800143/",
+     "platform": "Pinterest",
+     "title": "(artist) on Instagram: \"Animation for Netflix’s Tudum. Happy Fall 🍂💗 Thank you to Ben & the team <3 Printed at \" in 2025",
+     "why": "title says animation for Netflix's Tudum, printed at a print studio"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/julia-schimautz-on-instagram-animation-for-figma-blog-shortcut-the-making-of-the-figma-pattern-library-printed-at-dtanstudio-x--195906652534087152/",
+     "platform": "Pinterest",
+     "title": "(artist) on Instagram: \"Animation for @figma blog Shortcut: 'The Making of the Figma Pattern Library' 💜 Printed at  x\"",
+     "why": "title says animation for the Figma blog, printed at a print studio"
+    },
+    {
+     "url": "https://vimeo.com/833258814",
+     "platform": "Vimeo",
+     "title": "RISO animations",
+     "why": "summary: frames are printed, scanned and reassembled into motion; misregistration and texture are part of the appeal"
+    },
+    {
+     "url": "https://vimeo.com/351678382",
+     "platform": "Vimeo",
+     "title": "Kaleidoscoping",
+     "why": "summary: made by printing out each frame of animation using a Riso printer"
+    }
+   ]
+  },
+  {
+   "slug": "ink-bleed",
+   "name": "Ink bleed",
+   "device": "A drop of ink spreads through wet paper, and its edge writes, covers or frees the words.",
+   "look": "White absorbent paper, one ink, feathered edge, quiet serif or light sans.",
+   "pattern": "Clean paper with a tiny line; drop lands and spreads behind it; line turns white as the ink passes; ink covers all; it draws back into the mark on clean paper.",
+   "rhythm": "Fast first contact, then slow spread over 2 to 3 s, three drops in the film.",
+   "fits": "Writing, story, influence, tea, cosmetics, publishing",
+   "complexity": 3,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://www.pinterest.com/pin/554294666611767054/",
+     "platform": "Pinterest",
+     "title": "CCTV - Ink",
+     "why": "title says \"Ink\" for a broadcaster; came up for an ink spreading title search"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/httpsisinglassdesignblogspotcom202004suminagashivideohtml--354799276900520321/",
+     "platform": "Pinterest",
+     "title": "https://isinglassdesign.blogspot.com/2020/04/suminagashi-video.html",
+     "why": "title names a suminagashi video; summary: sumi ink floated on water"
+    },
+    {
+     "url": "https://vimeo.com/210230082",
+     "platform": "Vimeo",
+     "title": "Ink under paper",
+     "why": "title says \"Ink under paper\"; came up for an ink bleed typography search"
+    },
+    {
+     "url": "https://vimeo.com/192907562",
+     "platform": "Vimeo",
+     "title": "Ink under paper - prototype",
+     "why": "title says \"Ink under paper - prototype\""
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=rSfaJfEBp-o",
+     "platform": "YouTube",
+     "title": "Title Sequence for The Ink Writer",
+     "why": "title says title sequence with ink as subject; bleeding not stated"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=5ndjyMEDmNQ",
+     "platform": "YouTube",
+     "title": "Watercolor Title Sequence - YouTube",
+     "why": "title says \"Watercolor Title Sequence\"; close relative of ink bleed"
+    }
+   ]
+  },
+  {
+   "slug": "photo-quiet-type",
+   "name": "Photo with one quiet line",
+   "device": "A nearly still full-frame picture carries the mood, and one small line changes on it like a thought.",
+   "look": "One tone world for all pictures, large calm area in the photo, small white sans or serif, no box behind it.",
+   "pattern": "Wide picture with half a sentence; the other half arrives; closer picture with one word; empty picture without words; last picture with a small logo.",
+   "rhythm": "3 to 5 s per picture, slow drift of at most 3 percent, straight cuts or long blends.",
+   "fits": "Travel, places, people at work, trust, seasonal mood film",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://mx.pinterest.com/pin/842806517808882814/",
+     "platform": "Pinterest",
+     "title": "Typography title",
+     "why": "summary: title card for a film called \"The Faroes\" over a rocky coastline with a winding road; may be a still"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/543809723744763088/",
+     "platform": "Pinterest",
+     "title": "Lost at Sea Cinemagraph GIF - HolidayPirates Travel",
+     "why": "title says \"Cinemagraph GIF\"; summary: a sailboat on water with the words \"lost at sea\" above it"
+    },
+    {
+     "url": "https://vimeo.com/1154315165",
+     "platform": "Vimeo",
+     "title": "Hospitality Brand Film",
+     "why": "title says \"Brand Film\"; summary: a retreat shown through coastline, architecture and \"interior quietness\"; type not mentioned"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/aesthetic-video-nature-quote--53832158040907375/",
+     "platform": "Pinterest",
+     "title": "Aesthetic video nature quote",
+     "why": "title says \"Aesthetic video nature quote\""
+    },
+    {
+     "url": "https://au.pinterest.com/pin/1029354058601746805/",
+     "platform": "Pinterest",
+     "title": "Aesthetic video quotes",
+     "why": "title says \"Aesthetic video quotes\"; came up for a calm landscape with one line of text"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/563231497170395341/",
+     "platform": "Pinterest",
+     "title": "Where the Sea Meets the Sky🌊",
+     "why": "title names sea and sky; came up for ocean video with text overlay; text not stated"
+    }
+   ],
+   "link_match": "weak: some may be stills"
+  },
+  {
+   "slug": "type-window",
+   "name": "Type as window",
+   "device": "The word is a hole in a flat ground, and the picture lives only inside its letters until one letter opens to the full frame.",
+   "look": "Flat ground in one colour, extremely heavy tight type, one footage or gradient inside, small line outside.",
+   "pattern": "Flat ground with slivers of picture; letters widen to a word; the picture inside changes with the next word; push through a letter into the full picture; ground closes round the logo shape.",
+   "rhythm": "2 to 3 s per word, one push of 20 to 25 frames, picture inside moves slowly.",
+   "fits": "Place names, collections, a word with many meanings, title",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://www.pinterest.com/pin/dynamic-typography-opener-video-window-video-in-2022--906279124990086166/",
+     "platform": "Pinterest",
+     "title": "Dynamic Typography Opener Video Window [Video]",
+     "why": "title says \"Dynamic Typography Opener Video Window [Video]\"; may be a template"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/532761830905062035/",
+     "platform": "Pinterest",
+     "title": "Title Inside Photo",
+     "why": "title says \"Title Inside Photo\"; motion not stated"
+    },
+    {
+     "url": "https://www.behance.net/gallery/53122489/HBO-Branding-and-Motion-Graphics?locale=en_US",
+     "platform": "Behance",
+     "title": "HBO Branding and Motion Graphics",
+     "why": "summary: \"strategic footage pieces that wrap the logo and footage mortises\"; closest hit, footage inside the letters not stated outright"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/on-scroll-text-mask-effect-for-framer-video-in-2024--1023372715320472138/",
+     "platform": "Pinterest",
+     "title": "On scroll text mask effect for Framer [Video]",
+     "why": "title says \"text mask effect\" and \"[Video]\"; a web effect, so only a reference for the device"
+    },
+    {
+     "url": "https://www.behance.net/gallery/76813679/TV3-Sport",
+     "platform": "Behance",
+     "title": "TV3 Sport",
+     "why": "summary: imagery or bold type can sit inside the shards or cut out over them; windows are shards, not clearly letters"
+    }
+   ],
+   "link_match": "weak: footage inside letters is only partly stated"
+  },
+  {
+   "slug": "type-behind-subject",
+   "name": "Type behind the subject",
+   "device": "A huge word slides through the space between a person or product and the background, so the photo gets depth without a camera move.",
+   "look": "Cut-out subject on a plain or softly toned ground, word nearly frame wide, one accent.",
+   "pattern": "Subject alone; word rises behind it; word travels and is exchanged behind the subject; subject steps aside or scales and frees the word; logo behind the product.",
+   "rhythm": "Word moves 16 to 24 frames, 2 s rest, no more than four words.",
+   "fits": "Product launch, portrait, sports, fashion, speaker announcement",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://vimeo.com/116550639",
+     "platform": "Vimeo",
+     "title": "ZEE STUDIO // CHANNEL IDENTITY PACKAGE",
+     "why": "summary: a diagonal use of type invades the screen and interacts with the footage"
+    },
+    {
+     "url": "https://ru.pinterest.com/pin/1032309545844868052/",
+     "platform": "Pinterest",
+     "title": "Fashion",
+     "why": "summary: large bold \"Nike AIR\" text repeated across the background, with a person in a blue and white outfit; movement not stated, may be a still"
+    },
+    {
+     "url": "https://www.behance.net/gallery/26720577/Time-Magazine-Cover-Cinemagraph",
+     "platform": "Behance",
+     "title": "Time Magazine Cover Cinemagraph",
+     "why": "title says \"Magazine Cover Cinemagraph\"; person in front of the masthead not stated"
+    },
+    {
+     "url": "https://vimeo.com/51986960",
+     "platform": "Vimeo",
+     "title": "Viv Magazine Motion Feature on Vimeo",
+     "why": "summary: a \"motion cover for Viv magazine\"; person in front of the masthead not stated"
+    },
+    {
+     "url": "https://vimeo.com/191285029",
+     "platform": "Vimeo",
+     "title": "DISORDERLY Motion Mag Issue #1 Cover",
+     "why": "title says \"Motion Mag ... Cover\"; summary: \"video disguised as a magazine\" with looping footage; overlap not stated"
+    },
+    {
+     "url": "https://www.behance.net/gallery/79808905/Fashion-kinetic-poster-vol-01",
+     "platform": "Behance",
+     "title": "Fashion kinetic poster — vol. 01",
+     "why": "summary: combines fashion photography, poster design and kinetic typography; type behind the model not stated"
+    }
+   ],
+   "link_match": "weak: moving covers; the overlap is not stated"
+  },
+  {
+   "slug": "pattern-wall",
+   "name": "Pattern wall",
+   "device": "One brand shape repeats to a full-frame pattern, the pattern shifts by one step at a time, and removing repeats leaves the mark.",
+   "look": "Two or three flat colours, one simple shape on a strict grid, word in an empty field of the grid.",
+   "pattern": "Single shape; it doubles until the frame is full; rows shift and open a field for a word; the pattern changes scale; all go but one, which is the logo.",
+   "rhythm": "Steps of 10 to 14 frames with 1 frame stagger, rest of 1 s, scale change once.",
+   "fits": "New identity, many users, packaging, network, event branding",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://id.pinterest.com/pin/363384263711239048/",
+     "platform": "Pinterest",
+     "title": "Ovo Animated Brand Identity. Love this style? Find talented animators via the link in our bio ✨",
+     "why": "title says \"Animated Brand Identity\"; summary: kinetic identity system; pattern not stated"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/794815034279567003/",
+     "platform": "Pinterest",
+     "title": "Geometric_Animation in 2025",
+     "why": "title says \"Geometric_Animation\"; came up for a repeating brand pattern search"
+    },
+    {
+     "url": "https://vimeo.com/1128965946",
+     "platform": "Vimeo",
+     "title": "Gol's animation system - patterns",
+     "why": "title says \"animation system - patterns\"; summary: animation system for a whole brand identity"
+    },
+    {
+     "url": "https://vimeo.com/50944341",
+     "platform": "Vimeo",
+     "title": "tv asahi generative logo animation",
+     "why": "title says \"generative logo animation\"; summary: on-screen identity that is never repeated"
+    },
+    {
+     "url": "https://www.behance.net/gallery/129646541/X-The-Moonshot-Factory",
+     "platform": "Behance",
+     "title": "X - The Moonshot Factory",
+     "why": "summary: work included an animated pattern for the ten-year anniversary"
+    },
+    {
+     "url": "https://www.behance.net/gallery/169853345/Tech-motion-system",
+     "platform": "Behance",
+     "title": "Tech motion system - ILLO Studio",
+     "why": "summary: modular motion language from grid-based shapes and outlines"
+    }
+   ]
+  },
+  {
+   "slug": "overprint",
+   "name": "Overprint",
+   "device": "Two or three see-through flat shapes glide over each other, and the word appears in the new colour where they meet.",
+   "look": "White or cream ground, two clear inks that multiply to a dark third, large simple shapes, heavy sans.",
+   "pattern": "One shape with a word; second shape with another; they slide together and a third word stands in the overlap; shapes part and meet in a new arrangement; overlap is the logo.",
+   "rhythm": "Glide of 25 to 35 frames, 2 s rest at each meeting, three meetings.",
+   "fits": "Partnership, two needs one answer, mix of skills, merger",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://www.behance.net/gallery/168340935/Representation",
+     "platform": "Behance",
+     "title": "Representation",
+     "why": "summary: transparent layers, mainly on lettering, make new colours where shapes stack; animated"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/33777065945362422/",
+     "platform": "Pinterest",
+     "title": "Color mixing Overlapping Shapes - YouTube",
+     "why": "title says \"Color mixing Overlapping Shapes\" and names YouTube as source"
+    },
+    {
+     "url": "https://dribbble.com/shots/10033658-Circles-App-Logo-Animation",
+     "platform": "Dribbble",
+     "title": "Circles App Logo Animation",
+     "why": "title says \"Circles App Logo Animation\"; summary: overlapping coloured circles, tagged overlap"
+    },
+    {
+     "url": "https://ar.pinterest.com/pin/487373990940290125/",
+     "platform": "Pinterest",
+     "title": "Mastercard Logo Animation",
+     "why": "title says \"Mastercard Logo Animation\"; summary: built around the overlapping red and orange circles"
+    },
+    {
+     "url": "https://vimeo.com/76374378",
+     "platform": "Vimeo",
+     "title": "A24 Films Motion Graphic",
+     "why": "summary: rectangles, triangles and circles intersect; a comment praises the translucent, slightly misregistered projected shapes"
+    },
+    {
+     "url": "https://vimeo.com/175451904",
+     "platform": "Vimeo",
+     "title": "Mastercard - Logo Animation",
+     "why": "summary: series of animations around the overlapping red and yellow circles"
+    }
+   ]
+  }
+ ],
+ "strays": [
+  {
+   "slug": "mosaic-ground",
+   "name": "Mosaic ground",
+   "device": "The ground is a grid of large flat squares, and squares change shade one after another in a wave that clears room for the next word.",
+   "look": "Four to six shades of one hue, big tiles, white or ink sans aligned to the tile edges.",
+   "pattern": "Quiet tiles in near-equal tones; a wave of lighter tiles; tiles go plain under the first word; the grid gets coarser with each phrase; four tiles, then one with the logo.",
+   "rhythm": "Wave of 15 to 20 frames, rest 1.5 s, one coarsening step per phrase.",
+   "fits": "Systems, teams, growth, platforms, many inboxes or places",
+   "complexity": 2,
+   "existing_skill": null,
+   "note": "spare style of this family, left out to keep 32",
+   "links": [
+    {
+     "url": "https://www.pinterest.com/pin/220183869258486582/",
+     "platform": "Pinterest",
+     "title": "9 Squares Collaborative GIF Project: 4 Colors in 3 Seconds",
+     "why": "title says \"9 Squares ... 4 Colors in 3 Seconds\"; summary: nine animated squares in one GIF"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/412360909621017159/",
+     "platform": "Pinterest",
+     "title": "Geometric Animations Grid Pattern GIF",
+     "why": "title says \"Grid Pattern GIF\"; summary: pink and yellow squares on black"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/animated-background-of-colored-squares--112730796947979660/",
+     "platform": "Pinterest",
+     "title": "Animated background of colored squares.",
+     "why": "title says \"Animated background of colored squares\"; may be a stock clip"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/295267319346916397/",
+     "platform": "Pinterest",
+     "title": "Colorful Motion Graphics Design",
+     "why": "summary: orange circle surrounded by multicoloured squares"
+    },
+    {
+     "url": "https://www.behance.net/gallery/173553361/9-Squares-Animation?locale=en_US",
+     "platform": "Behance",
+     "title": "9 Squares Animation",
+     "why": "title says \"9 Squares Animation\""
+    },
+    {
+     "url": "https://www.behance.net/gallery/164722073/Attix-Brand-Identity",
+     "platform": "Behance",
+     "title": "Attix",
+     "why": "summary: grid of coloured bars whose rows and columns change over time in the animation"
+    }
+   ]
+  },
+  {
+   "slug": "water-light",
+   "name": "Water light",
+   "device": "Ripples or moving light nets run over a flat colour, and each drop that lands changes the word.",
+   "look": "One clear blue, green or sand tone, soft light lines, plain centred sans that stays sharp above the surface.",
+   "pattern": "Still surface; a drop, a ring, first word; rings meet and the second word sits where they cross; surface calms; mirror-flat field with the logo.",
+   "rhythm": "A drop every 2.5 to 3 s, rings fade in 2 s, last 3 s nearly still.",
+   "fits": "Clean, calm, wellness, influence, small cause and large effect",
+   "complexity": 2,
+   "existing_skill": null,
+   "note": "spare style of this family, left out to keep 32",
+   "links": [
+    {
+     "url": "https://www.pinterest.com/pin/103371753925611317/",
+     "platform": "Pinterest",
+     "title": "Looping Caustics",
+     "why": "title says \"Looping Caustics\"; summary: looping water light texture"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/475903885620428111/",
+     "platform": "Pinterest",
+     "title": "Underwater Caustics Animation",
+     "why": "title says \"Underwater Caustics Animation\"; may be a stock clip"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/281826889177768660/",
+     "platform": "Pinterest",
+     "title": "Interactive water projection - lightripples",
+     "why": "title says \"water projection - lightripples\""
+    },
+    {
+     "url": "https://vimeo.com/81099424",
+     "platform": "Vimeo",
+     "title": "Delta Phi, 2012",
+     "why": "summary: installation based on caustics, the way light refracts on water"
+    },
+    {
+     "url": "https://dribbble.com/shots/15060783-Logo-Animation-Navarasam",
+     "platform": "Dribbble",
+     "title": "Logo Animation - Navarasam",
+     "why": "summary: water ripple effect for a logo animation"
+    }
+   ]
+  },
+  {
+   "slug": "silk-ground",
+   "name": "Silk ground",
+   "device": "One cloth of colour moves in slow folds behind or over the words, and the folds hide and free them.",
+   "look": "One hue in light and shade, matte fabric, small white serif or light sans in the calm area.",
+   "pattern": "Cloth at rest with one word; a slow wave passes and exchanges the word; the cloth is drawn aside to a plain ground; key word alone; cloth returns as a thin ribbon under the name.",
+   "rhythm": "One wave every 4 s, no cuts for the first 12 s, ending held 3 s.",
+   "fits": "Beauty, hospitality, fashion, comfort, premium service",
+   "complexity": 3,
+   "existing_skill": null,
+   "note": "spare style of this family, left out to keep 32",
+   "links": [
+    {
+     "url": "https://in.pinterest.com/pin/flying-fabric--602075043969814071/",
+     "platform": "Pinterest",
+     "title": "Flying Fabric",
+     "why": "title says \"Flying Fabric\", found with the query silk fabric waving animation; motion not stated"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/red-ribbon-animation-corporate-video--288371182407518000/",
+     "platform": "Pinterest",
+     "title": "Red Ribbon Animation: Corporate Video",
+     "why": "title says \"Red Ribbon Animation\"; summary: red ribbons flying around a building"
+    },
+    {
+     "url": "https://jp.pinterest.com/pin/367536019596308208/",
+     "platform": "Pinterest",
+     "title": "Scarf animation",
+     "why": "title says \"Scarf animation\""
+    },
+    {
+     "url": "https://vimeo.com/225678620",
+     "platform": "Vimeo",
+     "title": "Flowing Silk",
+     "why": "title says \"Flowing Silk\""
+    },
+    {
+     "url": "https://vimeo.com/314743965",
+     "platform": "Vimeo",
+     "title": "Cloth 3D loop animation",
+     "why": "title says \"Cloth 3D loop animation\""
+    },
+    {
+     "url": "https://vimeo.com/686195960",
+     "platform": "Vimeo",
+     "title": "CreateMe Technologies",
+     "why": "summary: brand film built from abstract fabric animations and fabric simulations"
+    }
+   ]
+  },
+  {
+   "slug": "torn-paper",
+   "name": "Clean tear",
+   "device": "A strip is torn out of the ground, and what lies beneath is the honest or better version.",
+   "look": "Two paper colours, narrow white torn edge, one bold sans, no tape, stickers or collage.",
+   "pattern": "Whole sheet with a claim; a level tear opens a strip with one word; strip widens; upper sheet is pulled away; calm lower sheet with the logo.",
+   "rhythm": "Tear in 10 to 14 frames with small steps, 2 s to read, three tears at most.",
+   "fits": "Truth behind the claim, discount, news, breaking a habit",
+   "complexity": 2,
+   "existing_skill": null,
+   "note": "spare style of this family, left out to keep 32",
+   "links": [
+    {
+     "url": "https://vimeo.com/5017705",
+     "platform": "Vimeo",
+     "title": "Wamsutta on Vimeo",
+     "why": "summary: stop motion for a brand showing, asked to look like paper ripping and revealing"
+    },
+    {
+     "url": "https://vimeo.com/995078844",
+     "platform": "Vimeo",
+     "title": "Success Academy",
+     "why": "summary: torn paper and cut-out shapes in a scrapbook look with a stop motion style"
+    },
+    {
+     "url": "https://vimeo.com/83074799",
+     "platform": "Vimeo",
+     "title": "The Acceptance",
+     "why": "summary: a torn paper animation, a journey from dark to light with cuts and tears"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/321585229634653270/",
+     "platform": "Pinterest",
+     "title": "Ripping Paper Stop Motion",
+     "why": "title says \"Ripping Paper Stop Motion\"; may be a beginner exercise"
+    }
+   ]
+  }
+ ],
+ "not_found": [
+  {
+   "slug": "slow-hue-drift",
+   "name": "Slow hue drift",
+   "note": "only hour-long colour screens turned up, no film"
+  },
+  {
+   "slug": "foil-sheen",
+   "name": "Foil sheen",
+   "note": "only wallpapers and stock-like clips"
+  },
+  {
+   "slug": "macro-texture",
+   "name": "Macro materials",
+   "note": "only skin care close-ups and craft films"
+  },
+  {
+   "slug": "fogged-glass",
+   "name": "Fogged glass",
+   "note": "only drawings on real windows, no film with type"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+family: grounds
+styles: 35 (added 3)
+keep: 14
+thin: 15
+drop: 6
+
+links: 230
+match: 18
+partly: 20
+still: 25
+unseen: 84
+wrong: 83
+
+to_check: 74
+moved links: 17
+
+taste is null for unseen links
+scout links that were never in the picture index: 8 (pins of kept or thin styles are in to_check)
