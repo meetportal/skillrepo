@@ -67,9 +67,10 @@ export const cut = (whole: Form, cols: number, rows: number): Form[] | null => {
   });
 };
 /** Which piece of the whole belongs to which of the parts. Falls back to full copies lying on each other, which look the same. */
-const pieces = (whole: Form, parts: Form[]): Form[] => {
+const pieces = (whole: Form, parts: Form[], melt = false): Form[] => {
   const n = parts.length;
   if (n === 1) return [whole];
+  if (melt) return parts.map(() => ({ ...whole }));
   const xs = parts.map((p) => p.x), ys = parts.map((p) => p.y);
   const sx = Math.max(...xs) - Math.min(...xs) + 0.01, sy = Math.max(...ys) - Math.min(...ys) + 0.01;
   let best: Form[] | null = null, low = Infinity;
@@ -185,8 +186,11 @@ export const solve = (a: Poster, b: Poster): Move[] => {
     else push({ was: s.id, from: s, to: off(s, nearestEdge(s)), fill: fillA.get(s.id)!, fillTo: fillA.get(s.id)!, z0: A.indexOf(s), z1: A.indexOf(s) });
   }
   const starts = new Map<string, Form>(), ends = new Map<string, Form>();
-  for (const [id, list] of kids) pieces(byId.get(id)!, list).forEach((p, i) => starts.set(`${id}>${list[i]!.id}`, p));
-  for (const [id, list] of merges) pieces(B.find((t) => t.id === id)!, list).forEach((p, i) => ends.set(`${list[i]!.id}>${id}`, p));
+  for (const [id, list] of kids) pieces(byId.get(id)!, list, list.some((t) => t.melt)).forEach((p, i) => starts.set(`${id}>${list[i]!.id}`, p));
+  for (const [id, list] of merges) {
+    const t = B.find((q) => q.id === id)!;
+    pieces(t, list, t.melt).forEach((p, i) => ends.set(`${list[i]!.id}>${id}`, p));
+  }
   for (const [id, list] of kids) for (const t of list) {
     const k = `${id}>${t.id}`;
     push({ was: id, id: t.id, from: starts.get(k)!, to: ends.get(k)!, fill: fillA.get(id)!, fillTo: fillB.get(t.id)!, z0: A.findIndex((s) => s.id === id), z1: B.indexOf(t), spin: t.spin });
@@ -204,7 +208,7 @@ export const solve = (a: Poster, b: Poster): Move[] => {
   };
   const free = moves.filter((m) => !m.ground);
   const ranks = [...new Set(free.map((m) => Math.round(c(m) * 20) / 20))].sort((p, q) => p - q);
-  for (const m of free) m.delay = ranks.indexOf(Math.round(c(m) * 20) / 20) * (b.stagger ?? 0);
+  for (const m of free) m.delay = ranks.indexOf(Math.round(c(m) * 20) / 20) * (b.stagger ?? 0) + (B.find((t) => t.id === m.id)?.delay ?? 0);
   return moves;
 };
 

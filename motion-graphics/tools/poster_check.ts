@@ -42,9 +42,11 @@ film.posters.forEach((p, i) => {
     return st.ground;
   };
   const W = 90, H = 160, px = Array.from({ length: W * H }, (_, k) => seen(((k % W) + 0.5) / 10, (Math.floor(k / W) + 0.5) / 10));
-  const used = new Set([...px, ...(p.type ?? []).map((w) => w.fill)]);
+  // type that stays on from the poster before belongs to this picture too
+  const shown = film.posters.slice(0, i + 1).flatMap((q, k) => (q.type ?? []).filter((w) => (k === i ? w.out ?? next : w.out ?? 0) > p.at + total));
+  const used = new Set([...px, ...shown.map((w) => w.fill)]);
   if (used.size > 4) say(`${used.size} colours, at most 4`);
-  if (used.size < 2 && !(p.type ?? []).length) say("an empty poster");
+  if (used.size < 2 && !shown.length) say("an empty poster");
   // the part that is not ground: the most common colour counts as empty
   const count = new Map<string, number>(); px.forEach((c) => count.set(c, (count.get(c) ?? 0) + 1));
   const empty = [...count].sort((a, b) => b[1] - a[1])[0]![0];
@@ -55,10 +57,10 @@ film.posters.forEach((p, i) => {
     if (c === px[(H - 1 - y) * W + x]) sameV++;
     if (c !== empty) { n++; mx += x; my += y; }
   });
-  const mirror = same / px.length, typeLeft = (p.type ?? []).some((w) => (w.align ?? "l") !== "c");
+  const mirror = same / px.length, typeLeft = shown.some((w) => (w.align ?? "l") !== "c");
   if (n && mirror > 0.985 && !typeLeft && !p.still) say(`mirror symmetrical (${(100 * mirror).toFixed(0)} %); move something or mark it still: true, once in a film`);
   if (n) {
-    const cx = mx / n / W, cy = my / n / H, typeMass = (p.type ?? []).map((w) => { const b = ink(w); return [(b[0] + b[2]) / 2160, (b[1] + b[3]) / 3840, ((b[2] - b[0]) * (b[3] - b[1])) / 14400]; });
+    const cx = mx / n / W, cy = my / n / H, typeMass = shown.map((w) => { const b = ink(w); return [(b[0] + b[2]) / 2160, (b[1] + b[3]) / 3840, ((b[2] - b[0]) * (b[3] - b[1])) / 14400]; });
     const m = n / (W * H) * 144, all = m + typeMass.reduce((s, t) => s + t[2]!, 0);
     const bx = (cx * m + typeMass.reduce((s, t) => s + t[0]! * t[2]!, 0)) / all, by = (cy * m + typeMass.reduce((s, t) => s + t[1]! * t[2]!, 0)) / all;
     if (Math.abs(bx - 0.5) > 0.24 || Math.abs(by - 0.5) > 0.27) hint(`the weight sits far out at ${bx.toFixed(2)}, ${by.toFixed(2)} of the frame; is something holding the other side?`);

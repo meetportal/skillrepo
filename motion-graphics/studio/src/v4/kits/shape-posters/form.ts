@@ -12,6 +12,10 @@ export type Shape = Form & {
   from?: string | string[];
   /** force this many quarter turns on the way, minus turns left */
   spin?: number;
+  /** extra frames before this shape starts, on top of the poster's stagger */
+  delay?: number;
+  /** split or merge as copies that flow apart or together, not as cut pieces */
+  melt?: boolean;
 };
 export type Side = "top" | "right" | "bottom" | "left";
 export type Corner = "tl" | "tr" | "br" | "bl";

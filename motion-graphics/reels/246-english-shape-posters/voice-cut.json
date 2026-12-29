@@ -1,0 +1,11 @@
+{"voice": "Brian", "lead": 0.2, "lines": [
+ ["125-english-marble-jar", 0.02, 2.25, 0.17],
+ ["125-english-marble-jar", 2.7, 4.8, 0.24],
+ ["125-english-marble-jar", 5.26, 8.4, 0.2],
+ ["125-english-marble-jar", 8.8, 12.78, 0.09],
+ ["125-english-marble-jar", 13.22, 15.3, 1.1],
+ ["125-english-marble-jar", 22.7, 26.7, 0.22],
+ ["125-english-marble-jar", 29.3, 31.2, 0.2],
+ ["125-english-marble-jar", 38.04, 40.72, 0.02],
+ ["69-english-lock-screen", 42.42, 44.05, 0]
+]}
