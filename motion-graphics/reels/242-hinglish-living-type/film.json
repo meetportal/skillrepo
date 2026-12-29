@@ -3,7 +3,7 @@
  "comp": "LivingTypeGym",
  "entry": "src/v4/reel242/entry.ts",
  "frames": 840,
- "rest_from": 796,
+ "rest_from": 764,
  "grounds": [
   [
    "blue",
@@ -380,7 +380,7 @@
    "pan": -0.3
   },
   {
-   "f": 631,
+   "f": 630,
    "s": "tap",
    "db": -27,
    "note": "F4",
@@ -406,13 +406,13 @@
    "note": "A3"
   },
   {
-   "f": 782,
+   "f": 764,
    "s": "glass",
    "db": -21,
    "note": "F5"
   },
   {
-   "f": 782,
+   "f": 764,
    "s": "stretch",
    "db": -29,
    "note": "F3",
@@ -672,7 +672,7 @@
   },
   {
    "say": "mailinfra",
-   "in": 623,
+   "in": 626,
    "out": 840,
    "size": 232,
    "box": [
@@ -723,13 +723,13 @@
   },
   {
    "say": "mailinfra.co",
-   "in": 782,
+   "in": 764,
    "out": 840,
    "size": 128,
    "box": [
     90,
     1061,
-    763,
+    759,
     1161
    ]
   }
