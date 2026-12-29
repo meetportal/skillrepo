@@ -1,0 +1,14 @@
+family: type
+styles: 34 (added 2)
+status keep: 19
+status thin: 9
+status drop: 6
+links: 277
+verdict match: 39
+verdict partly: 23
+verdict still: 13
+verdict unseen: 105
+verdict wrong: 97
+moved to another style: 27
+to_check: 54
+note: taste is null for unseen links; scout links not in the index: 0
