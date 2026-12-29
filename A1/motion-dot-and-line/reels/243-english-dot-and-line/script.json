@@ -1,0 +1,13 @@
+{
+ "title": "The road between two people",
+ "language": "english",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "voice_name": "Brian",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "script": "This is an inbox. On the other side of it is someone you'd love to work with. Between you and them, a filter. Before anyone reads your pitch, it checks who sent it. So we built the part it checks. You write the email. We look after the road it takes. Mailinfra. Start free at mailinfra.co. And you don't pay until it works.",
+ "source": "cut from the recorded tracks of reels 78 and 87, see voice-cut.json"
+}

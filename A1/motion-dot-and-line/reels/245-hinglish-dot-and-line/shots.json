@@ -1,0 +1,68 @@
+[
+ {
+  "id": "bow",
+  "from": 0,
+  "to": 33,
+  "what": "the line bows"
+ },
+ {
+  "id": "barrier",
+  "from": 33,
+  "to": 82,
+  "what": "it lies down, one dot is tipped off"
+ },
+ {
+  "id": "reading",
+  "from": 82,
+  "to": 170,
+  "what": "the line runs under the words"
+ },
+ {
+  "id": "sender",
+  "from": 170,
+  "to": 268,
+  "what": "it leans in, then looks at the sender"
+ },
+ {
+  "id": "pour",
+  "from": 268,
+  "to": 380,
+  "what": "twenty-four dots fill the line"
+ },
+ {
+  "id": "spam",
+  "from": 380,
+  "to": 424,
+  "what": "the line tips"
+ },
+ {
+  "id": "sorry",
+  "from": 424,
+  "to": 472,
+  "what": "one more, late"
+ },
+ {
+  "id": "domains",
+  "from": 472,
+  "to": 526,
+  "what": "the line becomes the ground, one ring becomes three"
+ },
+ {
+  "id": "warmup",
+  "from": 526,
+  "to": 592,
+  "what": "they fill and send, one each"
+ },
+ {
+  "id": "inbox",
+  "from": 592,
+  "to": 645,
+  "what": "three dots become the points and the full stop"
+ },
+ {
+  "id": "end",
+  "from": 645,
+  "to": 840,
+  "what": "brand"
+ }
+]

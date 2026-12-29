@@ -1,0 +1,13 @@
+{
+ "title": "The filter speaks",
+ "language": "hinglish",
+ "voice_id": "EYuRJHRGEiUhUtCLc33A",
+ "voice_name": "Guddu",
+ "model_id": "eleven_v4",
+ "voice_settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "script": "Namaste. Main hoon spam filter. Log sochte hain main unka email padhta hoon. Sach bataun? Pehle main bhejne wale ko dekhta hoon. Naya domain, aur itne saare emails ek saath? Spam. Sorry, boss. Alag sending domains. Aaram se warm-up kiye hue. Jao, inbox mein. Yeh sab Mailinfra set karta hai. Paise tab, jab kaam kare.",
+ "source": "cut from the recorded track of reel 74, see voice-cut.json"
+}
