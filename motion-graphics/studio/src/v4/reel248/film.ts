@@ -99,8 +99,8 @@ export const film: Film = {
       name: "invoices", at: 115, len: 17, ground: "chalk", leave: { big: "top", n: "top", ne: "top", e: "top", w: "top", s: "bottom", sw: "bottom", se: "bottom", e2: "bottom" },
       shapes: [...near([office, mouth], 6.4), ...[0, 1, 2].map((i) => ({ ...disc(`m${i}`, 6.95, 12.5 + i * 2.2, 0.95, "leaf"), from: "bottom" }))],
       acts: [
-        ...[[0, 121, 2.95, 3.65, 2.25], [1, 144, 6.45, 6.45, 2.25], [2, 173, 2.75, 8.75, 1.85]].flatMap(([i, at, x, y, r]) => [
-          { id: `m${i}`, at: at!, len: 6, ease: "in" as const, to: { y: 10.7 } }, { id: `m${i}`, at: at! + 6, len: 18, to: size(x!, y!, r!) },
+        ...[[0, 120, 2.95, 3.65, 2.25], [1, 144, 6.45, 6.45, 2.25], [2, 173, 2.75, 8.75, 1.85]].flatMap(([i, at, x, y, r]) => [
+          { id: `m${i}`, at: at!, len: 6, ease: "in" as const, to: { y: 10.7 } }, { id: `m${i}`, at: at! + 6, len: 15, to: size(x!, y!, r!) },
         ]),
         { id: "m1", at: 126, len: 14, to: { y: 12.5 } }, { id: "m2", at: 128, len: 14, to: { y: 14.7 } }, { id: "m2", at: 149, len: 14, to: { y: 12.5 } },
       ],
@@ -108,7 +108,7 @@ export const film: Film = {
         { text: "Invoices", x: 2.95, y: 3.88, size: 84, fill: "chalk", align: "c", at: 135 },
         { text: "Client ke", x: 6.45, y: 6.3, size: 84, fill: "chalk", align: "c", at: [160, 166] },
         { text: "mails", x: 6.45, y: 7.1, size: 84, fill: "chalk", align: "c", at: 170 },
-        { text: "Hiring", x: 2.75, y: 8.98, size: 84, fill: "chalk", align: "c", at: 188 },
+        { text: "Hiring", x: 2.75, y: 8.98, size: 84, fill: "chalk", align: "c", at: 189 },
       ],
     },
     {
