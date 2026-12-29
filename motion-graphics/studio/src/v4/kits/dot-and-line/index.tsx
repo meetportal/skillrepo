@@ -42,7 +42,7 @@ export const Disc: FC<{ q: Dot; before?: Dot; after?: Dot; c: Inks; color?: stri
   if (q.r < 0.15 || q.o <= 0.003) return null;
   const vx = before ? q.x - before.x : 0, vy = before ? q.y - before.y : 0, wx = after.x - q.x, wy = after.y - q.y;
   const v = vx * wx + vy * wy > 0 ? Math.min(Math.hypot(vx, vy), Math.hypot(wx, wy)) : 0;
-  const k = 1 + Math.min(0.32, Math.max(0, v / q.r - 0.35) * 0.11), dir = v > 0.01 && k > 1 ? (Math.atan2(vy, vx) * 180) / Math.PI : 0;
+  const k = 1 + Math.min(0.32, Math.max(0, v / q.r - 0.35) * 0.11) * q.flex, dir = v > 0.01 && k > 1 ? (Math.atan2(vy, vx) * 180) / Math.PI : 0;
   const fill = color ?? shade(c, q), w = mix(Math.min(q.r, q.ring / c.s), q.r, clamp(q.fill));
   const ring = q.ring > 0.05 && w < q.r - 0.05;
   return (

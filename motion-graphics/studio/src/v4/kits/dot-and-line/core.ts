@@ -56,9 +56,11 @@ export type Dot = {
   tone: number;
   /** extra stretch, 1 is round; fast dots stretch by themselves */
   sx: number; sy: number; rot: number;
+  /** how much a fast dot stretches by itself: 1 as usual, 0 stays round */
+  flex: number;
 };
 export type DotFn = Fn<Dot>;
-const DOT: Dot = { x: 540, y: 820, r: 24, ring: 0, fill: 1, o: 1, accent: 0, tone: 0, sx: 1, sy: 1, rot: 0 };
+const DOT: Dot = { x: 540, y: 820, r: 24, ring: 0, fill: 1, o: 1, accent: 0, tone: 0, sx: 1, sy: 1, rot: 0, flex: 1 };
 type Moves = { [K in keyof Dot]?: number | Fn<number> };
 export type DotKey = Moves & {
   at: number; len?: number; ease?: Ease;

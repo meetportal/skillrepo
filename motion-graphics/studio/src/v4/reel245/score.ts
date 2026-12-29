@@ -4,25 +4,27 @@ import { aim, bows, rod, seesaw, toss } from "../kits/dot-and-line/rod";
 
 /** The filter speaks. One line for the whole film: it bows, lies down as the barrier, pretends to read, looks at the sender, tips the spam out, pulls itself away for the good ones and bows again. */
 const FRAMES = 840;
-const type = { font: "onest", size: 74, wght: 500, track: -0.022 };
+const type = { font: "onest", size: 84, wght: 500, track: -0.022 };
 const W = 14, L = 880, MID = 540, LOW = 1000;
 const w = cues(words);
 const at = (n: number, k = 0) => w(n)[k]!;
 
 const F = {
-  lie: at(1, 2) - 4, first: at(1, 3) + 2, read: at(2), up: at(3) - 6, sender: at(3, 1), look: at(4, 2) - 2, touch: at(4, 5) + 1,
+  lie: at(1, 2) - 4, first: at(1, 3) + 2, read: at(2), up: at(3) - 6, email: at(4) - 6, look: at(4, 2) - 4, touch: at(4, 5) + 1,
   fall: at(5) - 2, turn: at(5) + 20, pour: at(5, 2) - 2, spam: at(6), sorry: at(7), tip: at(7, 1) + 5, swell: at(8) - 6, part: at(8) + 2, warm: at(9),
-  jao: at(10), inbox: at(11), mein: at(11, 1), down: at(12) - 16, name: at(12, 2), free: at(12, 5) + 14, offer: at(13), works: at(13, 3) - 2,
+  jao: at(10), inbox: at(11), mein: at(11, 1), down: at(12) - 16, name: at(12, 2), free: at(12, 5) + 12, offer: at(13), works: at(13, 3) - 2,
 };
 
 // ---- the reading: the line lies under each word while it is spoken
-const ROW = [700, 850], UNDER = 46;
+const ROW = [700, 846], UNDER = 46, EYE = 180;
 const read = [say("Log sochte hain main", { at: w(2, 0, 4), out: F.up - 2, y: ROW[0] }), say("unka email padhta hoon.", { at: w(2, 4), out: F.up - 2, y: ROW[1] })];
-const spans = read.flatMap((s, r) => {
-  let i = 0;
-  return s.text.split(" ").map((q) => { const a = letterOf(s, type, i), b = letterOf(s, type, i + q.length - 1); i += q.length + 1; return { x: a.x0, len: b.x1 - a.x0, y: ROW[r]! + UNDER }; });
-});
-const readAt = w(2).map((f) => f - 1);
+const [r0, r1] = [letterOf(read[0]!, type, 0).x0, letterOf(read[1]!, type, 0).x0];
+const ends = [letterOf(read[0]!, type, read[0]!.text.length - 1).x1, letterOf(read[1]!, type, "unka email padhta".length - 1).x1];
+const back = at(2, 4) - 5;
+const eye: [number, number, number, number, "glide" | "pen" | "hand"][] = [
+  [F.read - 9, 13, r0, ROW[0]! + UNDER, "glide"], [F.read + 5, back - F.read - 6, ends[0]! - EYE, ROW[0]! + UNDER, "pen"],
+  [back, 9, r1, ROW[1]! + UNDER, "hand"], [back + 9, at(2, 7) - back - 6, ends[1]! - EYE, ROW[1]! + UNDER, "pen"],
+];
 
 // ---- the word the good ones fall into
 const inbox: Say = say("inbox", { at: F.jao + 6, out: F.name, size: 330, wght: 600, track: -0.035, x: 520, y: 1200, kind: "fade", world: true, bare: [0], touch: true, exit: 1 });
@@ -32,32 +34,32 @@ const land: P[] = [LI.tip, { x: (LB.x0 + LB.x1) / 2 + 4, y: bowl - r }, { x: (LO
 const HOMES = row(3, (land[0]!.x + land[2]!.x) / 2, 420, (land[2]!.x - land[0]!.x) / 2);
 
 // ---- the end stands one frame height below
-const DEEP = 1300, STAND = { x: MID - 44, y: 560 + DEEP };
+const DEEP = 1300, STAND = { x: MID + 44, y: 560 + DEEP };
 
 // ---- the line
-const SENDER = { x: 262, y: 500, r: 132 }, FOOT = { x: MID, y: LOW }, MAIL = { x: 850, y: 520 };
+const SENDER = { x: 330, y: 500, r: 140 }, FOOT = { x: MID, y: LOW };
 const wide = 1700, left = MID - wide / 2;
 const T: [number, number][] = [[F.lie, 13], [F.fall, 17]];
 const x = steps(MID, [
-  [T[0]![0], T[0]![1], left, "fall"], ...spans.map((s, i) => [i ? readAt[i]! : F.read - 9, i ? 9 : 14, s.x, "glide"] as [number, number, number, "glide"]),
-  [F.up, 16, FOOT.x, "glide"], [F.fall + 7, 10, left + wide, "hand"], [F.turn, 0, left], [F.jao - 1, 15, 985, "hand"], [F.down + 8, 18, STAND.x, "hand"],
+  [T[0]![0], T[0]![1], left, "fall"], ...eye.map(([f, n, X, , e]) => [f, n, X, e] as [number, number, number, typeof e]),
+  [F.up, 16, FOOT.x, "glide"], [F.fall + 9, 9, left + wide, "hand"], [F.turn, 0, left], [F.jao - 1, 15, 985, "hand"], [F.down + 8, 18, STAND.x, "hand"],
 ]);
 const y = steps(LOW, [
-  [T[0]![0], T[0]![1], L, "fall"], ...spans.map((s, i) => [i ? readAt[i]! : F.read - 9, i ? 9 : 14, s.y, "glide"] as [number, number, number, "glide"]),
-  [F.up, 16, FOOT.y, "glide"], [T[1]![0], T[1]![1], L, "fall"], [F.jao + 8, 14, 1200, "hand"], [F.down - 1, 19, STAND.y, "hand"],
+  [T[0]![0], T[0]![1], L, "fall"], ...eye.map(([f, n, , Y, e]) => [f, n, Y, e] as [number, number, number, typeof e]),
+  [F.up, 16, FOOT.y, "glide"], [T[1]![0], T[1]![1], L, "fall"], [F.jao + 8, 14, 1200, "hand"], [F.down - 1, 19, STAND.y, "hand"], [F.free, 16, STAND.y + 84, "hand"],
 ]);
-const toSender = aim(FOOT, SENDER), toMail = aim(FOOT, MAIL), reach = Math.hypot(SENDER.x - FOOT.x, SENDER.y - FOOT.y) - SENDER.r - W / 2 - 2;
+const toSender = aim(FOOT, SENDER), reach = Math.hypot(SENDER.x - FOOT.x, SENDER.y - FOOT.y) - SENDER.r - W / 2 - 2;
 const a = steps(-90, [
-  [T[0]![0], T[0]![1], 0, "fall"], [F.up, 16, -90, "glide"], [F.sender + 10, 18, toMail, "hand"], [F.look, F.touch - F.look, toSender, "hand"],
+  [T[0]![0], T[0]![1], 0, "fall"], [F.up, 16, -90, "glide"], [F.email + 7, 15, -66, "hand"], [F.look, F.touch - F.look, toSender, "hand"],
   [T[1]![0], T[1]![1], -180, "fall"], [F.turn, 0, 0], [F.jao + 9, 17, -90, "hand"],
 ]);
 const len = steps(560, [
-  [T[0]![0], T[0]![1], wide, "fall"], ...spans.map((s, i) => [i ? readAt[i]! : F.read - 9, i ? 9 : 14, s.len, "glide"] as [number, number, number, "glide"]),
-  [F.up, 16, 390, "glide"], [F.look, F.touch - F.look, reach, "hand"], [F.fall + 7, 10, wide, "hand"], [F.jao - 1, 17, 470, "hand"], [F.down, 20, 230, "hand"],
+  [T[0]![0], T[0]![1], wide, "fall"], [F.read - 9, 13, EYE, "glide"],
+  [F.up, 16, 390, "glide"], [F.look, F.touch - F.look, reach, "hand"], [F.fall + 9, 9, wide, "hand"], [F.jao - 1, 17, 470, "hand"], [F.down, 20, 230, "hand"],
 ]);
-const bow = bows([3, 13, 5, 14, 104], [at(3) - 1, 8, 4, 9, 34], [F.mein - 4, 12, 5, 12, -84], [F.works, 13, 6, 14, 84]);
+const bow = bows([3, 13, 5, 14, 104], [at(3) - 1, 8, 4, 9, 34], [F.mein - 4, 12, 5, 12, -84], [F.works, 13, 6, 14, -84]);
 
-const tilt = steps(0, [[F.spam - 1, 8, 11, "hand"], [F.spam + 34, 10, 0, "hand"], [F.tip, 8, -8, "hand"], [F.swell - 9, 9, 0, "hand"]]);
+const tilt = steps(0, [[F.first + 9, 3, -7, "even"], [F.first + 13, 12, 0, "soft"], [F.spam - 1, 8, 11, "hand"], [F.spam + 34, 10, 0, "hand"], [F.tip, 8, -8, "hand"], [F.swell - 9, 9, 0, "hand"]]);
 const plank = seesaw({ x: MID, y: L, tilt, w: W });
 const body = rod({ x, y, a, len, bow });
 const me = wire((f) => {
@@ -68,29 +70,28 @@ const me = wire((f) => {
 }, [{ at: F.swell, len: 0, w: 0 }, { at: F.swell + 9, len: 12, w: W, ease: "soft" }], { w: W });
 
 // ---- the sender: a disc, seen through it is hollow; later three, and they fill slowly
-const RING = { x: MID, y: 420, r: 112 }, SMALL = 86;
-const source = dot({ ...SENDER, r: 0 }, [
-  { at: F.sender, len: 12, r: SENDER.r, ease: "land" },
+const RING = { x: MID, y: 420, r: 112 }, SMALL = 94;
+const source = dot({ ...SENDER, x: -190 }, [
+  { at: F.look - 2, len: F.touch - F.look, x: SENDER.x, ease: "hand" },
   { at: F.touch, len: 16, ring: W, ease: "soft" },
   { at: F.touch, len: 4, x: SENDER.x - 9, y: SENDER.y - 8 }, { at: F.touch + 4, len: 9, x: SENDER.x, y: SENDER.y },
-  { at: F.fall + 2, len: 22, ease: "hand", x: RING.x, y: RING.y, r: RING.r },
+  { at: F.fall, len: 19, ease: "hand", x: RING.x, y: RING.y, r: RING.r },
   { at: F.part, len: 20, ease: "hand", x: HOMES[1]!.x, r: SMALL },
-  { at: F.warm + 10, len: 34, ring: 0, ease: "hand" },
+  { at: F.warm + 10, len: 34, ring: 0, ease: "pen" }, { at: F.jao + 3, len: 17, y: -160, ease: "hand" },
 ]);
 const side = (i: number): DotFn => dot({ ...RING, r: 0, ring: W }, [
   { at: F.part, len: 0, r: RING.r },
   { at: F.part, len: 22, ease: "hand", x: HOMES[i]!.x, r: SMALL },
-  { at: F.warm + i * 10, len: 34, ring: 0, ease: "hand" },
+  { at: F.warm + i * 10, len: 34, ring: 0, ease: "pen" }, { at: F.jao + 3 + (i ? 2 : -2), len: 17, y: -160, ease: "hand" },
 ]);
 
 // ---- emails
-const first = toss({ at: F.first - 14, len: 14, from: { x: 540, y: -60 }, to: { x: 600, y: L - W / 2 - 26 }, lift: 0 });
-const off = hop([{ x: 600, y: L - W / 2 - 26 }, { x: 1130, y: L - W / 2 - 60 }], { at: F.first, len: 25, h: 250 });
-const letter = dot({ x: 540, y: -60, r: 26 }, [{ at: 0, len: 0, on: first }, { at: F.first, len: 0, on: off }, { at: F.first + 27, len: 0, r: 0 }]);
-const mail = dot({ ...SENDER, r: 0 }, [
-  { at: F.sender + 9, len: 6, r: 26 }, { at: F.sender + 9, len: 20, ease: "hand", arc: 150, x: MAIL.x, y: MAIL.y },
-  { at: F.look + 4, len: 22, ease: "fall", x: MAIL.x + 60, y: 2000 }, { at: F.look + 27, len: 0, r: 0 },
-]);
+const first = toss({ at: F.first - 14, len: 14, from: { x: 540, y: -60 }, to: { x: 600, y: L - W / 2 - 26 }, lift: 0, bounce: 14, after: 6 });
+const FLICK = F.first + 9;
+const off = toss({ at: FLICK, len: 9, from: { x: 600, y: L - W / 2 - 26 }, to: { x: 1150, y: 470 }, lift: 0 });
+const letter = dot({ x: 540, y: -60, r: 26 }, [{ at: 0, len: 0, on: first }, { at: FLICK, len: 0, on: off }, { at: FLICK + 10, len: 0, r: 0 }]);
+const pass = hop([{ x: -40, y: 560 }, { x: 1130, y: 560 }], { at: F.email, len: 24, h: 190 });
+const mail = dot({ x: -40, y: 560, r: 26 }, [{ at: 0, len: 0, on: pass }, { at: F.email + 25, len: 0, r: 0 }]);
 
 // all at once: twenty-four that fill the line from edge to edge, exactly
 const N = 24, GAP = 1080 / N, R = GAP / 2 - 0.5;
@@ -103,14 +104,14 @@ const slide = (f: number, t0: number, g = 1.75) => (f <= t0 ? 0 : (g * (f - t0) 
 const crowd = many("c", N, (i) => {
   const u = (i + 0.5) * GAP - 540, t0 = crowdAt(i), fly = toss({ at: t0, len: flight(i), from: { x: RING.x, y: RING.y }, to: plank.on(0, u, R), lift: 0.3, bounce: 20 });
   return dot({ ...RING, r: 0 }, [
-    { at: t0, len: 5, r: R }, { at: t0, len: 0, on: fly },
+    { at: 0, len: 0, flex: 0.45 }, { at: t0, len: 5, r: R }, { at: t0, len: 0, on: fly },
     { at: F.spam - 1, len: 0, on: (f) => plank.on(f, u + slide(f, goes(i), PULL), R) }, { at: F.spam + 43, len: 0, r: 0 },
   ]);
 });
 const lastDrop = toss({ at: F.sorry - 15, len: 15, from: { x: RING.x, y: RING.y }, to: plank.on(0, 0, R), lift: 0.05, bounce: 26, after: 9 });
 const last = dot({ ...RING, r: 0 }, [
   { at: F.sorry - 15, len: 5, r: R }, { at: F.sorry - 15, len: 0, on: lastDrop },
-  { at: F.tip, len: 0, on: (f) => plank.on(f, -slide(f, F.tip + 1, 1.9), R) }, { at: F.tip + 27, len: 0, r: 0 },
+  { at: F.tip, len: 0, on: (f) => plank.on(f, -slide(f, F.tip + 1, 2.7), R) }, { at: F.tip + 27, len: 0, r: 0 },
 ]);
 
 // one each, evenly
@@ -119,11 +120,11 @@ const tail = (i: number) => { let f = F.jao - 1; while (x(f) < HOMES[i]!.x + 4) 
 const G = 2.1, fallLen = (i: number) => Math.round(Math.sqrt((2 * (land[i]!.y - onLine)) / G));
 const drops = [0, 1, 2].map((i) => toss({ at: SENT[i]!, len: 14, from: HOMES[i]!, to: { x: HOMES[i]!.x, y: onLine }, lift: 0, bounce: 16 }));
 const ins = [0, 1, 2].map((i) => toss({ at: tail(i), len: fallLen(i), from: { x: HOMES[i]!.x, y: onLine }, to: land[i]!, lift: 0, bounce: i ? 16 : 0, after: 7 }));
-const REST = { x: STAND.x + 88, y: STAND.y - r };
+const REST = { x: STAND.x - 88, y: STAND.y - r };
 const good = (i: number): DotFn => dot({ ...HOMES[i]!, r: 0 }, [
   { at: SENT[i]!, len: 0, r }, { at: SENT[i]!, len: 0, on: drops[i]! }, { at: tail(i), len: 0, on: ins[i]! },
-  { at: ins[i]!.hit, len: 4, accent: 1 },
-  ...(i === 2 ? [{ at: F.down + 2, len: 0, on: toss({ at: F.down + 2, len: 26, from: land[2]!, to: REST, lift: 1.1, bounce: 22, after: 9 }) }] : []),
+  { at: tail(i), len: 4, accent: 1 },
+  ...(i === 2 ? [{ at: F.down - 3, len: 0, on: toss({ at: F.down - 3, len: 27, from: land[2]!, to: REST, lift: 1.1, bounce: 22, after: 9 }) }, { at: F.free, len: 16, y: REST.y + 84, ease: "hand" }] : []),
 ]);
 
 const view = { x: steps(540, [[F.part, 22, HOMES[1]!.x, "hand"], [F.jao - 4, 18, 540, "hand"]]), y: steps(960, [[F.down, 24, 960 + DEEP, "hand"]]) };
@@ -140,31 +141,31 @@ export const score = film({
     say("Main hoon\nspam filter.", { at: w(1), out: F.read - 4, y: SAY }),
     ...read,
     say("Sach bataun?", { at: w(3), out: at(4) - 2, y: SAY }),
-    say("Pehle main bhejne\nwale ko dekhta hoon.", { at: w(4), out: F.fall + 1, y: SAY }),
+    say("Pehle main bhejne wale\nko dekhta hoon.", { at: w(4), out: F.fall + 1, y: SAY }),
     say("Naya domain,", { at: w(5, 0, 2), out: at(5, 2) - 1, y: SAY }),
     say("aur itne saare emails\nek saath?", { at: w(5, 2), out: F.spam - 1, y: SAY }),
     say("Spam.", { at: F.spam, out: F.sorry - 2, y: 1230, size: 210, wght: 600, track: -0.04, kind: "cut" }),
     say("Sorry, boss.", { at: w(7), out: F.swell + 1, y: SAY }),
     say("Alag sending\ndomains.", { at: w(8).map((f) => Math.max(f, F.swell + 11)), out: F.warm - 2, y: SAY }),
-    say("Aaram se\nwarm-up kiye hue.", { at: w(9), out: F.jao - 3, y: SAY }),
-    say("Jao,", { at: F.jao, out: F.name, x: (HOMES[0]!.x + HOMES[1]!.x) / 2 - 16, y: 950, world: true, touch: true, exit: 1 }),
+    say("Aaram se warm-up\nkiye hue.", { at: w(9), out: F.jao - 3, y: SAY }),
+    say("Jao,", { at: F.jao, out: F.name, x: letterOf(inbox, type, 1).x0, align: "l", y: 944, world: true, touch: true, exit: 1 }),
     inbox,
     say("mein.", { at: F.mein, out: F.name, x: letterOf(inbox, type, 4).x1, align: "r", y: 1296, world: true, touch: true, exit: 1 }),
-    say("Yeh sab", { at: F.down + 2, kind: "cut", step: 0, out: F.free - 2, y: 692 + DEEP, world: true }),
+    say("Yeh sab", { at: w(12, 0, 2), out: F.free - 2, y: 692 }),
     say("Mailinfra", { at: F.name, out: FRAMES, exit: 0, y: 900, size: 210, wght: 600, track: -0.04, touch: true, step: 0 }),
     say("set karta hai.", { at: w(12, 3), out: F.free - 2, y: 1015 }),
-    say("Free mein start karo:\nmailinfra.co", { at: [0, 2, 4, 6, 9].map((k) => F.free + k), out: FRAMES, exit: 0, y: 1015, size: 66 }),
-    say("Paise tab, jab kaam kare.", { at: F.offer - 1, step: 2, out: FRAMES, exit: 0, y: 1210, size: 66 }),
+    say("mailinfra.co", { at: F.free, out: FRAMES, exit: 0, y: 1056, size: 108 }),
+    say("Free mein start karo.", { at: F.free + 7, step: 2, out: FRAMES, exit: 0, y: 1186, size: 66 }),
+    say("Paise tab, jab kaam kare.", { at: F.offer - 1, step: 2, out: FRAMES, exit: 0, y: 1268, size: 66 }),
   ],
   dots: { source, left: side(0), right: side(2), letter, mail, ...crowd, last, g0: good(0), g1: good(1), g2: good(2) },
   front: ["g0", "g1", "g2"],
   wires: { me },
   allow: [
     [F.turn, F.turn, "the resting line changes its ends, nothing to see"],
-    [readAt[4]!, readAt[4]! + 10, "the reading line runs back to the next row"],
+    [back, back + 10, "the reading line runs back to the next row"],
     [F.pour, F.spam + 40, "the number is the thought"],
-    [F.look, F.look + 26, "the email that nobody looked at falls past the sentence"],
-    [ins[0]!.hit, F.name, "the accent means delivered, and three are"],
+    [F.jao, F.name + 40, "the accent means delivered, and three are"],
   ],
   // F minor for the filter, A flat major once the good ones come
   sounds: [
@@ -172,12 +173,11 @@ export const score = film({
     { f: 21, s: "stretch", note: "C3", to: "F3", len: 13, db: -31 },
     { f: F.lie + 1, s: "air", len: 16, db: -34 },
     { f: F.lie + 13, s: "deep", note: "F2", db: -14 }, { f: F.lie + 13, s: "tap", note: "F3", db: -21 },
-    { f: F.first, s: "pluck", note: "C4", db: -19 },
+    { f: F.first, s: "tap", note: "C4", db: -20 }, { f: F.first + 6, s: "tap", note: "C4", db: -29 }, { f: F.first + 9, s: "pluck", note: "F3", db: -18 },
     // reading: a dry tick per word
-    ...readAt.map((f, i) => ({ f: f + 2, s: "tick", note: i % 4 ? "C4" : "F4", db: -31 })),
+    { f: F.read + 5, s: "drag", len: back - F.read - 8, db: -35 }, { f: back + 7, s: "tick", note: "F4", db: -29 }, { f: back + 10, s: "drag", len: at(2, 7) - back - 8, db: -35 }, { f: at(2, 7) + 3, s: "tick", note: "C4", db: -28 },
     { f: F.up, s: "stretch", note: "F3", to: "C4", len: 14, db: -31 },
-    { f: F.sender + 2, s: "deep", note: "C2", db: -20 }, { f: F.sender + 2, s: "tap", note: "C3", db: -22 },
-    { f: F.sender + 10, s: "pop", note: "C5", db: -27 },
+    { f: F.email + 12, s: "air", len: 24, db: -29 }, { f: F.email + 2, s: "pop", note: "C5", db: -28 },
     { f: F.look + 10, s: "air", len: 20, db: -36 },
     { f: F.touch, s: "glass", note: "G4", db: -20 }, { f: F.touch, s: "tap", note: "C4", db: -22 },
     { f: F.fall + 17, s: "deep", note: "F2", db: -15 }, { f: F.fall + 17, s: "tap", note: "F3", db: -22 },
@@ -198,7 +198,7 @@ export const score = film({
     ...ins.map((d, i) => ({ f: d.hit, s: "glass", note: ["G#4", "C5", "D#5"][i], db: -18 + i })), ...ins.map((d, i) => ({ f: d.hit, s: "tap", note: ["G#3", "C4", "D#4"][i], db: -23 })),
     { f: F.mein - 4, s: "stretch", note: "D#4", to: "G#3", len: 12, db: -31 },
     { f: F.down + 10, s: "air", len: 22, db: -34 },
-    { f: F.down + 28, s: "tap", note: "D#4", db: -21 }, { f: F.down + 28, s: "glass", note: "G#4", db: -25 },
+    { f: F.down + 24, s: "tap", note: "D#4", db: -21 }, { f: F.down + 24, s: "glass", note: "G#4", db: -25 },
     { f: F.name, s: "deep", note: "G#1", db: -19 },
     { f: F.works, s: "stretch", note: "D#4", to: "G#3", len: 13, db: -31 }, { f: F.works + 19, s: "stretch", note: "G#3", to: "D#4", len: 13, db: -33 },
     { f: F.works + 32, s: "glass", note: "G#4", db: -24 }, { f: F.works + 32, s: "glass", note: "D#5", db: -30 },
