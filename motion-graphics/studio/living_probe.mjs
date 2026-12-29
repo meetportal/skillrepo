@@ -9,7 +9,7 @@ const [entry, comp, out, range] = process.argv.slice(2);
 if (!entry || !comp || !out) { console.error("usage: node living_probe.mjs <entry.ts> <CompositionId> <out.json> [from-to]"); process.exit(1); }
 const chromiumOptions = { gl: "angle" }, inputProps = { probe: true };
 const ex = process.env.REMOTION_BROWSER ? { browserExecutable: process.env.REMOTION_BROWSER, chromeMode: "chrome-for-testing" } : {};
-const serveUrl = await bundle({ entryPoint: path.resolve(entry), publicDir: path.resolve("public") });
+const serveUrl = await bundle({ entryPoint: path.resolve(entry), publicDir: path.resolve(process.env.PUBLIC_DIR ?? "public") });
 const seen = new Map(), errors = [];
 let frames = 0;
 const part = async (k, n) => {
