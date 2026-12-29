@@ -1,0 +1,13 @@
+{
+ "frames": 480,
+ "rest_from": 460,
+ "grounds": [["paper", 0], ["hot", 316]],
+ "spoken": {},
+ "bed": [{"from": 0, "to": 480, "chord": ["D2", "A2", "E3"], "db": -36, "bright": 0.25}],
+ "sounds": [
+  {"f": 10, "s": "tick", "db": -24, "note": "A4"},
+  {"f": 124, "s": "thud", "db": -20, "note": "D2"},
+  {"f": 302, "s": "tap", "db": -20, "note": "D4"},
+  {"f": 439, "s": "deep", "db": -16, "note": "D2"}
+ ]
+}
