@@ -68,7 +68,8 @@ film.posters.forEach((p, i) => {
   }
   if (p.still) hint("marked still (symmetrical on purpose)");
   const pattern = st.items.length > 8;
-  for (const q of st.items) {
+  const still = st.items.filter((q) => !q.busy);
+  for (const q of still) {
     const e = extent(q.form), w = e.x1 - e.x0, h = e.y1 - e.y0;
     if (w <= 0.01 || h <= 0.01 || (w >= COLS && h >= ROWS)) continue;
     const outside = [-e.x0 / w, (e.x1 - COLS) / w, -e.y0 / h, (e.y1 - ROWS) / h];
@@ -78,11 +79,11 @@ film.posters.forEach((p, i) => {
     air.forEach((a, k) => { if (a > 0.01 && a < 0.25) say(`${q.id} is only ${Math.round(a * U)} px from the ${["left", "right", "top", "bottom"][k]} edge`); });
     if (!pattern && isDisc(q.form) && air.some((a) => Math.abs(a) < 0.01)) hint(`${q.id} just touches the frame edge`);
   }
-  for (let a = 0; a < st.items.length; a++) for (let b = a + 1; b < st.items.length; b++) {
-    const A = st.items[a]!.form, B = st.items[b]!.form, ea = extent(A), eb = extent(B);
+  for (let a = 0; a < still.length; a++) for (let b = a + 1; b < still.length; b++) {
+    const A = still[a]!.form, B = still[b]!.form, ea = extent(A), eb = extent(B);
     const gap = isDisc(A) && isDisc(B) ? Math.hypot(A.x - B.x, A.y - B.y) - (A.w + B.w) / 2
       : Math.max(eb.x0 - ea.x1, ea.x0 - eb.x1, eb.y0 - ea.y1, ea.y0 - eb.y1);
-    if (gap > 0.005 && gap < 0.09) say(`${st.items[a]!.id} and ${st.items[b]!.id} are ${(gap * U).toFixed(1)} px apart: touch, or leave 11 px and more`);
+    if (gap > 0.005 && gap < 0.09) say(`${still[a]!.id} and ${still[b]!.id} are ${(gap * U).toFixed(1)} px apart: touch, or leave 11 px and more`);
   }
   const sizes = new Set<number>();
   for (const w of p.type ?? []) {

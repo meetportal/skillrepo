@@ -5,7 +5,7 @@ import { run } from "./motion";
 /** One piece on its way from poster to poster. `was` and `id` are the old and the new shape it belongs to. */
 export type Move = { key: string; was?: string; id?: string; from: Form; to: Form; fill: string; fillTo: string; z0: number; z1: number; ground?: "grows" | "shrinks"; delay: number };
 /** What is drawn in one frame, bottom first. `sweep` is a new colour crossing the shape. */
-export type Item = { key: string; id?: string; was?: string; form: Form; fill: string; sweep?: { fill: string; t: number; angle: number }; /** a cut piece: drawn a hair larger so that no seam shows */ seam?: boolean };
+export type Item = { key: string; id?: string; was?: string; form: Form; fill: string; sweep?: { fill: string; t: number; angle: number }; /** a cut piece: drawn a hair larger so that no seam shows */ seam?: boolean; /** an act is still moving it */ busy?: boolean };
 
 const area = (f: Form) => Math.max(0.01, f.w * f.h);
 const off = (f: Form, side: string): Form => {
@@ -201,6 +201,12 @@ export const solve = (a: Poster, b: Poster): Move[] => {
   } else if (a.ground !== b.ground && b.len !== 0 && !moves.some((m) => m.ground === "shrinks")) {
     push({ from: { ...FRAME, y: ROWS + 0.05, h: 0.1 }, to: FRAME, fill: b.ground, fillTo: b.ground, z0: -0.5, z1: -0.5, ground: "grows" });
   }
+  // whoever comes or goes keeps its place between its neighbours: what lay under the floor sinks behind the floor
+  const place = (z: number, now: "z0" | "z1", then: "z0" | "z1") => {
+    const under = moves.filter((m) => m.was && m.id && !m.ground && m[now] < z).sort((p, q) => q[now] - p[now])[0];
+    return under ? under[then] + 0.25 : -0.25;
+  };
+  for (const m of moves) if (!m.ground) { if (m.was && !m.id) m.z1 = place(m.z0, "z0", "z1"); else if (m.id && !m.was) m.z0 = place(m.z1, "z1", "z0"); }
   const c = (m: Move) => {
     const p = m.from, o = b.order ?? "list";
     return o === "left" ? p.x : o === "right" ? -p.x : o === "top" ? p.y : o === "bottom" ? -p.y : o === "diagonal" ? p.x + p.y
@@ -230,7 +236,7 @@ export const stateAt = (film: Film, f: number): State => {
   film.posters.forEach((p, k) => { if (f >= p.at) i = k; });
   const b = film.posters[i]!, { moves, total } = change(film, i);
   const rest = standing(b, f);
-  const real = (s: Seen, k = s.shape.id): Item => ({ key: k, id: s.shape.id, form: s.shape, fill: s.shape.fill, sweep: s.sweep });
+  const real = (s: Seen, k = s.shape.id): Item => ({ key: k, id: s.shape.id, form: s.shape, fill: s.shape.fill, sweep: s.sweep, busy: s.busy });
   if (!moves.length || f >= b.at + total) return { i, poster: b, ground: b.ground, items: rest.map((s) => real(s)), exchange: b.exchange, settled: true };
   const a = film.posters[i - 1]!, len = b.len ?? 20, keep = !!a.exchange && a.exchange.region === b.exchange?.region;
   const items = moves.map((m) => {
@@ -244,7 +250,7 @@ export const stateAt = (film: Film, f: number): State => {
     } else if (b.path === "arc") {
       const s = Math.sin(Math.PI * t) * 0.22;
       form = { ...form, x: form.x - dy * s, y: form.y + dx * s };
-    } else if (b.ease === "fall") form = { ...form, x: m.from.x + dx * Math.sqrt(t) };
+    } else if (b.ease === "fall" && !m.ground) form = { ...form, x: m.from.x + dx * Math.sqrt(t) };
     const angle = Math.hypot(dx, dy) < 0.05 ? -90 : (Math.atan2(dy, dx) * 180) / Math.PI;
     const seam = moves.some((q) => q !== m && ((t < 0.3 && q.was === m.was && !!m.was) || (t > 0.7 && q.id === m.id && !!m.id)));
     const item: Item = alone ? { ...real(one!), key: m.key, was: m.was, fill: one!.busy || one!.shape.fill !== b.shapes.find((s) => s.id === m.id)!.fill ? one!.shape.fill : m.fillTo }

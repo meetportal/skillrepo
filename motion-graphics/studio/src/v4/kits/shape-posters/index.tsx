@@ -83,7 +83,7 @@ const Pieces: FC<{ items: Item[]; paint: Paint; skip?: string }> = ({ items, pai
 /** Plays a film from its data: posters, the changes between them, acts, exchange, overlaps, type. `under` is drawn above the ground, `children` above the shapes and below the type, `over` on top. */
 export const Posters: FC<{ film: Film; f: number; under?: ReactNode; over?: ReactNode; children?: ReactNode }> = ({ film, f, under, over, children }) => {
   const state = stateAt(film, f), paint = painter(film.palette);
-  const words = (p: Paint) => film.posters.map((q, i) => (i > state.i || i < state.i - 1 ? null : (q.type ?? []).map((w, k) => <PosterType key={`${i}.${k}`} film={film} f={f} i={i} w={w} paint={p} state={state} />)));
+  const words = (p: Paint) => film.posters.map((q, i) => (i > state.i ? null : (q.type ?? []).map((w, k) => i < state.i - 1 && (w.out ?? 0) + 5 <= f ? null : <PosterType key={`${i}.${k}`} film={film} f={f} i={i} w={w} paint={p} state={state} />)));
   const region = state.exchange && state.items.find((q) => q.id === state.exchange!.region);
   const above = region ? state.items.slice(state.items.indexOf(region) + 1) : [];
   const swap = region ? painter(film.palette, state.exchange!.swap) : paint;
