@@ -68,7 +68,8 @@ def main() -> None:
         "shots": [{"id": "1_hook", "word": 0, "offset": -6}, {"id": "end", "word": -1, "offset": -6}],
         "cues": [{"word": 0, "offset": -2, "name": "pop", "db": -24}],
     }
-    (reel_dir / "beats.json").write_text(json.dumps(beats, indent=1) + "\n")
+    if not (dest / "film.ts").exists():
+        (reel_dir / "beats.json").write_text(json.dumps(beats, indent=1) + "\n")
     print(f"created studio/src/v4/reel{number} (from reel {args.src}, composition {args.comp}) and reels/{args.id}")
     needs = sorted({m for path in dest.rglob("*.ts*") for m in re.findall(rf"public/vo/{re.escape(args.id)}/([a-z_]+\.json)", path.read_text())} - {"words.json"})
     if "bars.json" in needs:
@@ -76,6 +77,9 @@ def main() -> None:
     for extra in needs:
         if extra != "bars.json":
             print(f"this style also reads {extra} from studio/public/vo/{args.id}; see the reference reel for how it was made")
+    if (dest / "film.ts").exists():
+        print(f"next: fill studio/src/v4/reel{number}/film.ts, look with tools/poster_sheet.tsx, check with tools/poster_check.ts --write reels/{args.id}/film.json; the skill has the rest")
+        return
     print("next: write the script, voice it, rewrite the beats in timing.ts and index.tsx, fill beats.json, then run tools/beats.py and tools/build.sh")
 
 

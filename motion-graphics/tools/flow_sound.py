@@ -94,6 +94,8 @@ p.add_argument("--out", type=pathlib.Path, required=True)
 p.add_argument("--voice", type=pathlib.Path)
 a = p.parse_args()
 film = json.loads(a.film.read_text())
+if not (film.get("sounds") or film.get("bed") or a.voice):
+    raise SystemExit(f"{a.film} has no sounds, no bed and no voice yet: write them into it first")
 N = int(film["frames"] / FPS * R)
 dry, wet, bed = np.zeros((N + 3 * R, 2)), np.zeros((N + 3 * R, 2)), np.zeros((N + 3 * R, 2))
 for c in film["sounds"]:
