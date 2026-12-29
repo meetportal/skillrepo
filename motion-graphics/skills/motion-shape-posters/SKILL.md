@@ -134,7 +134,7 @@ export const film: Film = {
 - Numbers are words ("ninety"): both checks call digits a fault. For a subject that lives by a figure pass `--digits`.
 - Look at every huge word at full size. Set `pairs` where it needs it: `{ ra: 0.015, Pa: 0.015, Al: 0.012 }` in Schibsted.
 - Type stands on ground or on one shape, not across an edge, except in an `exchange`.
-- Palette: name what the main form is, give it the loudest colour, then a ground that vibrates a little against it, a near black in the family of the loud colour and a light. Starts nobody has used: ink `#12343B`, paper `#F3EADB`, crust `#E2703A`, butter `#F4C95D`; aubergine `#2C1338`, lilac `#C9B6F2`, lime `#C8E24A`, chalk `#F5F3EA`. Contrast 4.5 for small type, 3 for huge.
+- Palette: name what the main form is, give it the loudest colour, then a ground that vibrates a little against it, a near black in the family of the loud colour and a light. Starts nobody has used: ink `#12343B`, paper `#F3EADB`, crust `#E2703A`, butter `#F4C95D`; ink blue `#16264A`, sky `#BFD9EE`, clay `#C4492B`, sand `#F1E6D2`. Used up: oxblood, pink, tangerine (246), night green, lilac, lime (247), leaf, turmeric, brick (248). Contrast 4.5 for small type, 3 for huge.
 
 ## Voice and sound
 

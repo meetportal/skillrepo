@@ -18,4 +18,4 @@ Delivered: yes. `shape-posters-v2-english.mp4`, 26.0 s, 780 frames, 1080x1920, 3
 - The word stands on the same line in all posters. The wall needs that, but it costs surprise in the first seven seconds.
 - The sound was measured, never heard.
 
-**For the harvest.** `Wall`, `Hang`, `Sheet`, `diamond`, `shift`, `groundOver` with `leave: "stay"`, `cover` for quarters and doors, overlaps that follow a change. See ENGINE-ISSUES.md. Build: `studio/src/v4/reel247/build.sh`.
+**For the harvest.** `Wall`, `Hang`, `Sheet`, `diamond`, `shift`, `groundOver` with `leave: "stay"`, `cover` for quarters and doors, overlaps that follow a change. Build: `studio/src/v4/reel247/build.sh`.

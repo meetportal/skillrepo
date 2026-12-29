@@ -4,7 +4,7 @@ Delivered: yes, as `shape-posters-v3-hinglish.mp4`.
 
 - 28.0 s, 840 frames, 1080x1920, 30 fps, H.264 yuv420p bt709. Normal copy 3.5 MB (AAC 192k), Drive copy 6.59 MB (AAC 96k).
 - Sound -14.1 LUFS, true peak -2.6 dB after encoding, bed 18 dB and effects 15 dB under the voice. Measured only, nobody has listened to it.
-- Built on the lead's kit. New general parts are in the kit folder, see ENGINE-ISSUES.md. Sounds: `studio/src/v4/reel248/sounds.py` writes them into `film.json` after `poster_check.ts --write`.
+- Built on the lead's kit. New general parts are in the kit folder. Sounds: `studio/src/v4/reel248/sounds.py` writes them into `film.json` after `poster_check.ts --write`.
 
 **Critics** (a fresh one each round): 7.6, 7.6, 7.8, 7.8. The aim of 8.5 was not reached within four rounds. After the fourth mark the points it ranked were worked in once more (the jam clears from the door, the offices slide out of one another, two hard knocks, the old office recognisable again, the disc finds an open door at the end). That last version was checked by the maker only and has no mark of its own.
 
