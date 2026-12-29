@@ -1,7 +1,7 @@
 import { FC } from "react";
 import { useCurrentFrame } from "remotion";
-import { clamp, Control, Dots, drop, Gauge, Grow, hand, layout, lin, mix, Part, Scene, Sign, soft, startX, styleOf, tint, Typed, Type } from "../kits/one-control";
-import { ADDRESS, DX, EDITS, END, film, LINE, S, T } from "./film";
+import { Bloom, clamp, Control, Dots, drop, Grow, hand, layout, lin, mix, Part, Scene, Sign, soft, startX, styleOf, tint, Typed, Type } from "../kits/one-control";
+import { ADDRESS, DX, EDITS, END, film, HEAT, LINE, S, T } from "./film";
 import { letterOf } from "../kits/one-control";
 
 const { look } = film;
@@ -16,7 +16,7 @@ export const Closer: FC = () => {
   return (
     <Scene f={f} film={film}>
       {f >= T.open - 1 && <Control f={f} film={film} name="field" />}
-      <Control f={f} film={film} under={(q) => f < T.warm + 30 && <Gauge form={q} v={heat} fill={tint("#FFD2A6", look.live, heat)} />}>
+      <Control f={f} film={film} under={(q) => f < T.warm + 30 && <Bloom form={q} x={HEAT.x} y={HEAT.y} v={heat} fill={tint("#FFD2A6", look.live, heat)} />}>
         {(q) => {
           const left = q.x - q.w / 2 + 92, base = q.y + drop("Sent", st), tick = q.x + q.w / 2 - 92 - 44;
           // the tick of "all fine" folds into the full stop of "Sent to spam.", and that stop flies on into the address

@@ -116,6 +116,18 @@ export const Gauge: FC<{ form: Form; v: number; fill?: string }> = ({ form: q, v
   );
 };
 
+/** A colour that spreads through the control from one point, `v` 0 to 1: from the word that was changed, from the button that was pressed. For `under`. */
+export const Bloom: FC<{ form: Form; x: number; y: number; v: number; fill?: string }> = ({ form: q, x, y, v, fill = "live" }) => {
+  const id = useId(), { look } = useWorld(), [a, b] = sheen(colourIn(look)(fill)), R = Math.hypot(Math.abs(x - q.x) + q.w / 2, Math.abs(y - q.y) + q.h / 2);
+  if (v <= 0) return null;
+  return (
+    <g>
+      <defs><linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={q.y - q.h / 2} y2={q.y + q.h / 2}><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient></defs>
+      <circle cx={x} cy={y} r={R * 1.02 * v} fill={`url(#${id})`} />
+    </g>
+  );
+};
+
 /** How far the control is pushed in at a frame. */
 export const pressAt = (f: number, film: Pick<Film, "presses">) => (film.presses ?? []).reduce((m, p) => { const v = pressed(f, p.at, p.hold); return Math.abs(v) > Math.abs(m) ? v : m; }, 0);
 
