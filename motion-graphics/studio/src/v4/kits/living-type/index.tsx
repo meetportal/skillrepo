@@ -37,6 +37,8 @@ export type WordProps = Look & {
   floor?: boolean | number;
   /** hides everything above the cap line */
   roof?: boolean;
+  /** ink runs out of the letters by this many px on every side, past what the weight axis can do, until counters and gaps close; needs one `fill` */
+  spread?: number;
   /** letters may touch here on purpose: the check does not complain */
   touch?: boolean;
   /** a picture, not a text to be read: the check does not ask for reading time or safe area */
@@ -118,7 +120,7 @@ export const Word: FC<WordProps & { block?: string; edge?: [number, number]; loo
     return <path key={g.i} data-i={g.i} d={g.d} fill={fill} opacity={a} transform={pin} />;
   });
   return (
-    <g ref={ref} transform={`translate(${left} ${y - (p.out?.kind === "up" ? outT * row.size * 0.5 : 0)})`} fill={p.fill} opacity={1 - outT}>
+    <g ref={ref} transform={`translate(${left} ${y - (p.out?.kind === "up" ? outT * row.size * 0.5 : 0)})`} fill={p.fill} {...(p.spread ? { stroke: p.fill, strokeWidth: 2 * p.spread, strokeLinejoin: "round" as const } : {})} opacity={1 - outT}>
       {(clip || p.roof) && <clipPath id={id}><rect x={-4000} y={p.roof ? -row.cap * 1.02 : -6000} width={9000} height={(p.roof ? row.cap * 1.02 : 6000) + (clip ? low : 4000)} /></clipPath>}
       <g clipPath={clip || p.roof ? `url(#${id})` : undefined}>{body}</g>
     </g>
@@ -132,10 +134,10 @@ export const Stop: FC<{ x: number; y: number; look: Look; fill: string; s?: numb
 };
 
 /** Several rows with shared outer edges, from packBlock. Capitals only. `name` keeps the report readable. */
-export const Block: FC<{ f: number; rows: BlockRow[]; box: { x: number; y: number; w: number; h: number }; look: Omit<Look, "size">; fill: string; gap?: number; stem?: number; act?: (row: number, i: number, ch: string) => Act | undefined; ink?: (row: number, i: number, ch: string) => string | undefined; name?: string; set?: boolean }> = (p) => (
+export const Block: FC<{ f: number; rows: BlockRow[]; box: { x: number; y: number; w: number; h: number }; look: Omit<Look, "size">; fill: string; gap?: number; stem?: number; act?: (row: number, i: number, ch: string) => Act | undefined; ink?: (row: number, i: number, ch: string) => string | undefined; name?: string; set?: boolean; spread?: number; touch?: boolean }> = (p) => (
   <>
     {packBlock(p.rows, p.box, p.look, { gap: p.gap, stem: p.stem }).map((r) => (
-      <Word key={r.n} f={p.f} text={r.text} row={r.row} size={r.look.size} face={p.look.face} x={r.x} y={r.y} align="l" fill={r.fill ?? p.fill} act={p.act && ((i, ch) => p.act!(r.n, i, ch))} ink={p.ink && ((i, ch) => p.ink!(r.n, i, ch))} block={p.name ?? "block"} edge={p.act ? undefined : [p.box.x, p.box.x + p.box.w]} loose={r.ok ? undefined : Math.round(((r.look.track ?? 0) - (p.look.track ?? 0)) * 1000) / 1000} set={p.set} />
+      <Word key={r.n} f={p.f} text={r.text} row={r.row} size={r.look.size} face={p.look.face} x={r.x} y={r.y} align="l" fill={r.fill ?? p.fill} act={p.act && ((i, ch) => p.act!(r.n, i, ch))} ink={p.ink && ((i, ch) => p.ink!(r.n, i, ch))} block={p.name ?? "block"} edge={p.act ? undefined : [p.box.x, p.box.x + p.box.w]} loose={r.ok ? undefined : Math.round(((r.look.track ?? 0) - (p.look.track ?? 0)) * 1000) / 1000} set={p.set} spread={p.spread} touch={p.touch} />
     ))}
   </>
 );
@@ -150,6 +152,17 @@ export const Morph: FC<{ f: number; from: string; to: string; t: number; x: numb
   return <g ref={ref} transform={`translate(${x} ${y})`} fill={fill}><path data-i={0} d={d} transform={`rotate(${rot * Math.sin(Math.PI * clamp(t))})`} /></g>;
 };
 const shiftPath = (d: string, dx: number) => d.replace(/([MLQC])([^MLQCZ]*)/g, (_, op: string, v: string) => op + v.trim().split(/[ ,]+/).map((q, i) => (i % 2 ? q : (Number(q) + dx).toFixed(2))).join(" "));
+
+/** The hole of a letter (o, d, e ...) as a loose shape in the frame, for a counter that lives on when its letter is gone. */
+export const counterOf = (row: Row, i: number, x: number, y: number, align: Align = "c") => {
+  const g = row.glyphs.find((q) => q.i === i)!, rings = g.d.split("Z").filter(Boolean).map((q) => q + "Z");
+  const box = (q: string) => { const v = flatten(q, 48)[0]!, xs = v.map((n) => n[0]), ys = v.map((n) => n[1]); return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) }; };
+  const all = rings.map((d) => ({ d, b: box(d) })).sort((a, b) => (b.b.x1 - b.b.x0) * (b.b.y1 - b.b.y0) - (a.b.x1 - a.b.x0) * (a.b.y1 - a.b.y0));
+  const h = all[1];
+  if (!h) throw new Error(`counterOf: "${g.ch}" has no counter`);
+  const dx = startOf(row, x, align) + g.x;
+  return { d: h.d, dx, dy: y, cx: dx + (h.b.x0 + h.b.x1) / 2, cy: y + (h.b.y0 + h.b.y1) / 2 };
+};
 
 /** Flat ground. Changes on the frame, no fade. */
 export const Ground: FC<{ f: number; cuts: [number, string][] }> = ({ f, cuts }) => <div style={{ position: "absolute", inset: 0, background: cuts.filter(([at]) => f >= at).pop()?.[1] ?? cuts[0]![1] }} />;
