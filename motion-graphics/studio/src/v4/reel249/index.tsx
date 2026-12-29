@@ -38,8 +38,8 @@ export const Closer: FC = () => {
                   paint={(_i, ch, id) => (id >= 12 ? tint(look.live, look.ink, clamp(heat * 6)) : ch === "." && f < T.dive + 11 ? "none" : undefined)} />
               </Part>
 
-              <Grow f={f} text="Sent to inbox" style={st} x={left} y={base} ats={[T.back + 4, T.inbox + 12, T.inbox + 16]} from={T.back + 4} to={T.open + 2} />
-              {f >= T.back + 13 && f < T.open + 2 && <Sign f={f} x={b.x} y={b.y} w={b.w} size={92} states={[{ at: 0, sign: "tick" }, { at: T.inbox + 7, sign: "dot", len: 14 }]} draw={lin(f, T.back + 13, T.back + 20)} />}
+              <Grow f={f} text="Sent to inbox" style={st} x={left} y={base} ats={[T.back + 4, T.inbox + 12, T.inbox + 16]} from={T.back + 4} to={T.open + 1} />
+              {f >= T.back + 13 && f < T.open + 1 && <Sign f={f} x={b.x} y={b.y} w={b.w} size={92} states={[{ at: 0, sign: "tick" }, { at: T.inbox + 7, sign: "dot", len: 14 }]} draw={lin(f, T.back + 13, T.back + 20)} />}
               {f >= T.open + 12 && <Sign f={f} x={q.x + q.w / 2 - END.pad - 40 + 14 * hand(f, T.start - 2, T.start + 4) * (1 - soft(f, T.start + 5, 12))} y={q.y - q.h / 2 + 116} size={104} w={0.13} states={[{ at: 0, sign: "right" }]} draw={lin(f, T.open + 12, T.open + 20)} color="on" />}
             </>
           );

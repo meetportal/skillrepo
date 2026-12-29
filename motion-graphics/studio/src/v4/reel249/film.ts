@@ -5,9 +5,9 @@ import { keysOf, Edit } from "../kits/one-control/film";
 export const T = { up: 2, tick: 46, closer: 82, spam: 133, dive: 183, read: 200, there: 230, past: 252, cut: 268, real: 312, press: 374, caret: 396, type: 434, only: 462, warm: 502, back: 536, inbox: 564, far: 612, open: 668, start: 700, pay: 764, end: 840 };
 const face = "onest", M = { face };
 export const Y = 820;
-export const S = { state: 124, address: 95, label: 46, name: 140, offer: 112, fine: 56 };
+export const S = { state: 124, address: 95, label: 46, name: 146, offer: 98, fine: 56 };
 export const ADDRESS = { say: "you@yourbrand.co", in: T.dive + 4, out: T.cut, size: S.address, wght: 560, own: true, loose: true, last: T.dive + 4 };
-const far = 0.42, base = { x: 540, y: Y, w: 980, h: 300, r: 150, fill: "body", o: 1 };
+const far = 0.42, base = { x: 540, y: Y, w: 980, h: 344, r: 150, fill: "body", o: 1 };
 const film0 = { face } as Film;
 export const LINE = place(film0, ADDRESS, base)[0]!;
 export const AT = letterOf(LINE, 3), D0 = letterOf(LINE, 4), D1 = letterOf(LINE, 15);
@@ -18,7 +18,7 @@ export const NEW = "yourbrand-mail.co";
 const nw = hug(M, { say: NEW, size: S.address, wght: 560 }, 0), nx = DX + nw / 2;
 /** the middle of the new letters, where the warmth starts */
 export const HEAT = { x: DX + hug(M, { say: "yourbrand-m", size: S.address, wght: 560 }, 0) + 10, y: Y };
-const DULL = "#E3E3D9";
+const DULL = "#DCDDD2";
 const AIR = 92, NEAR = 1.3;
 /** a view in which the point x, y stands at the optical centre of the frame, 820 from the top */
 const on = (x: number, y: number, s: number): [number, number, number] => [x, y + 140 / s, s];
@@ -36,8 +36,8 @@ export const film: Film = {
     { at: T.tick - 6, w: sent + 2 * AIR + 130, len: 16 },
     { at: T.spam, w: spam, len: 18 },
     // the news lands: the control sinks and goes dull until the fix
-    { at: T.spam + 8, fill: DULL, lift: 0.3, len: 14 },
-    { at: T.dive, w: base.w, h: 232, len: 16 },
+    { at: T.spam + 8, y: Y + 26, fill: DULL, lift: 0.12, len: 14 },
+    { at: T.dive, y: Y, w: base.w, h: 232, len: 16 },
     { at: T.read, h: base.h, len: 24 },
     // the control closes round the domain while its edges are out of sight
     { at: T.cut, x: dx, w: dw + 2 * AIR - 20, h: 232, curve: "cut" },
@@ -46,18 +46,18 @@ export const film: Film = {
     { at: T.type, x: nx, w: nw + 2 * AIR - 20, fill: "body", lift: 1, len: 26 },
     { at: T.only - 5, y: Y - 52, h: 322, len: 16 },
     { at: T.warm + 30, fill: "live", curve: "cut" },
-    { at: T.back, x: nx, y: Y, w: sent + 2 * AIR + 130, h: 232, r: "full", len: 18 },
-    { at: T.inbox + 7, w: inbox, lift: 1.4, len: 18 },
-    { at: T.far, y: Y - 128, lift: 1, len: 20 },
-    { at: T.open, y: END.top + 116, w: END.w, h: 232, r: END.r, len: 20 },
+    { at: T.back, x: nx, y: Y + 22, w: sent + 2 * AIR + 130, h: 232, r: "full", lift: 0.6, len: 18 },
+    { at: T.inbox + 7, y: Y, w: inbox, lift: 1.5, len: 18 },
+    { at: T.far, x: nx + 562 - inbox / 2, y: Y - 128, lift: 1, len: 20 },
+    { at: T.open, x: nx, y: END.top + 116, w: END.w, h: 232, r: END.r, len: 20 },
     { at: T.pay - 6, y: END.top + END.h / 2, h: END.h, len: 18 },
   ],
   more: {
     field: [
       // the reply: another voice, so another colour and the other side
-      { at: 0, x: nx - inbox / 2 + 160, y: Y - 96, w: 250, h: 232, r: "full", fill: "body", o: 0 },
+      { at: 0, x: nx - 60, y: Y - 104, w: 250, h: 232, r: "full", fill: "body", o: 0 },
       { at: T.far + 7, o: 1, curve: "cut" },
-      { at: T.far + 8, y: Y + 128, w: 320, len: 20 },
+      { at: T.far + 8, x: nx - 562 + 160, y: Y + 128, w: 320, len: 20 },
       { at: T.open, x: nx, y: END.top + 232 + END.gap + END.h / 2, w: END.w, h: END.h, r: END.r, len: 20 },
       { at: T.pay - 6, y: END.top + END.h * 1.5 + END.gap, len: 18 },
     ],
@@ -66,7 +66,7 @@ export const film: Film = {
     { say: "Sent", in: 0, out: T.spam + 3, size: S.state, side: "l", dx: AIR, how: "cut", go: "cut" },
     { say: "Sent to spam.", in: [T.spam + 3, T.spam + 5, T.spam + 8], out: T.dive + 1, size: S.state, side: "l", dx: AIR, own: true },
     ADDRESS,
-    { say: "Your real domain", in: [T.real + 8, T.real + 16, T.real + 24], out: T.press + 2, size: S.label, wght: 520, side: "l", dx: AIR - 10, dy: -74, color: "#566159" },
+    { say: "Your real domain", in: [T.real + 8, T.real + 16, T.real + 24], out: T.press + 2, size: S.label, wght: 520, side: "l", dx: AIR - 10, dy: -74 },
     { say: "At risk", in: T.real + 40, out: T.press + 2, size: S.label, wght: 620, side: "r", dx: 10 - AIR, dy: -74, row: "Your real domain" },
     { say: "yourbrand.co", in: T.cut + 22, out: T.real + 2, size: S.address, wght: 560, side: "l", dx: AIR - 10, own: true },
     { say: "yourbrand.co", in: T.real + 12, out: T.press + 5, size: S.address, wght: 560, side: "l", dx: AIR - 10, dy: 52, own: true },
@@ -74,10 +74,10 @@ export const film: Film = {
     { say: "Only for sending", in: [T.only, T.only + 9, T.only + 17], out: T.back + 2, size: S.label, wght: 520, side: "l", dx: AIR - 10, dy: -74, color: "ink" },
     { say: "Warmed up", in: [T.warm + 4, T.warm + 14], out: T.back + 2, size: S.label, wght: 620, side: "r", dx: 10 - AIR, dy: -74, color: "ink", row: "Only for sending" },
     { say: "Sent", in: T.back + 4, out: T.inbox + 2, size: S.state, side: "l", dx: AIR, go: "cut", own: true },
-    { say: "Sent to inbox.", in: [T.inbox + 2, T.inbox + 12, T.inbox + 16], out: T.open + 2, size: S.state, side: "l", dx: AIR, own: true },
+    { say: "Sent to inbox.", in: [T.inbox + 2, T.inbox + 12, T.inbox + 16], out: T.open + 1, size: S.state, side: "l", dx: AIR, own: true },
     { say: "Set up by", in: T.open + 4, out: T.end, size: 52, wght: 520, side: "l", dx: END.pad, dy: 88, edge: "t", color: "quiet", within: "field" },
     { say: "Mailinfra.co", in: T.open + 5, out: T.end, size: S.name, wght: 640, side: "l", dx: END.pad, dy: 202, edge: "t", within: "field" },
-    { say: "Start free", in: [T.open + 6, T.open + 26], out: T.end, size: S.offer, wght: 620, side: "l", dx: END.pad, dy: 116, edge: "t", color: "on" },
+    { say: "Start free", in: [T.open + 2, T.open + 26], out: T.end, size: S.offer, wght: 620, side: "l", dx: END.pad, dy: 116, edge: "t", color: "on" },
     { say: "Only pay when it works.", in: [T.pay, T.pay + 11, T.pay + 21, T.pay + 26, T.pay + 30], out: T.end, size: S.fine, wght: 540, side: "l", dx: END.pad, dy: 232, edge: "t", color: "on" },
   ],
   presses: [{ at: T.press, depth: 0.03 }, { at: T.start + 2, depth: 0.03 }],
@@ -128,7 +128,7 @@ export const film: Film = {
     { f: T.back + 14, s: "tick", note: "A4", db: -27 },
     { f: T.inbox + 9, s: "air", len: 20, db: -33 },
     { f: T.inbox + 19, s: "pluck", note: "A4", db: -24 },
-    { f: T.far + 9, s: "tap", note: "D4", db: -27 },
+    { f: T.far + 13, s: "tap", note: "D4", db: -25 },
     { f: T.open + 9, s: "tap", note: "D3", db: -24 },
     { f: T.start + 2, s: "click", db: -21 }, { f: T.pay - 1, s: "tap", note: "A3", db: -27 }, { f: T.pay + 36, s: "glass", note: "D5", db: -26 },
   ],

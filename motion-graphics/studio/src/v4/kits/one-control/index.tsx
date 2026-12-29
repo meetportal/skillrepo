@@ -304,7 +304,7 @@ export const textAt = (f: number, edits: Edit[], base = "", seed = 1) => typedAt
 /** A line that a hand writes, corrects or fills in. `base` is there from the start; edits type, erase, or put the caret somewhere. Letters behind the caret glide aside. */
 export const Typed: FC<{ f: number; edits: Edit[]; base?: string; x: number; y: number; side?: "l" | "c" | "r"; style: Style; color?: string; caret?: string | null; seed?: number; caretFrom?: number; caretTo?: number; paint?: (i: number, ch: string, id: number) => string | undefined }> = ({ f, edits, base = "", x, y, side = "l", style, color = "ink", caret = "live", seed = 1, caretFrom = 0, caretTo = 1e9, paint }) => {
   const { look, face } = useWorld(), c = colourIn(look), st = { font: face, ...style }, keys = keysOf(edits, seed);
-  const slot = (g: number) => (caret ? style.size * 0.11 * soft(g, caretFrom, 8) * (1 - soft(g, caretTo, 8)) : 0); // a caret inside a word needs a little room of its own
+  const slot = (g: number) => (caret ? style.size * 0.02 * soft(g, caretFrom, 8) * (1 - soft(g, caretTo, 8)) : 0); // a caret inside a word takes next to no room, or its blinking leaves a hole
   const pose = (g: number) => {
     const s = typedAt(g, keys, base), text = s.cells.map((q) => q.ch).join("");
     const pos = new Map<number, number>(); let cx = x;
@@ -326,7 +326,7 @@ export const Typed: FC<{ f: number; edits: Edit[]; base?: string; x: number; y: 
   return (
     <g>
       {l?.glyphs.map((q) => { const id = now.s.cells[q.i]!.id; return <path key={id} d={q.d} fill={c(paint?.(q.i, q.ch, id) ?? color)} transform={`translate(${now.pos.get(id)! + lagAt(q.i)} ${y})`} />; })}
-      {caret && f >= caretFrom && f < caretTo && on && <rect x={now.cx + lagAt(now.s.at - 1) - style.size * 0.028} y={y - h * 0.83} width={style.size * 0.056} height={h} rx={style.size * 0.028} fill={c(caret)} />}
+      {caret && f >= caretFrom && f < caretTo && on && <rect x={now.cx + lagAt(now.s.at - 1) - style.size * 0.022} y={y - h * 0.83} width={style.size * 0.044} height={h} rx={style.size * 0.028} fill={c(caret)} />}
     </g>
   );
 };
