@@ -35,8 +35,9 @@ export type WordProps = Omit<Look, "size"> & {
   row?: Row;
   /** set the row as if it said this (longer) text, so nothing moves when the rest arrives */
   as?: string;
-  /** cut: whole words on their frames. type: letter after letter, solid. word, letter: rise with a 4 frame fade, quiet lines only. fade: 4 frames */
-  in?: { at: number | number[]; kind?: "cut" | "type" | "word" | "letter" | "fade"; step?: number; rise?: number };
+  /** cut: whole words on their frames. type: letter after letter, solid. word, letter: rise with a 4 frame fade, quiet lines only. fade: 4 frames.
+   *  solid: full colour from the first frame: with `floor` and rise 1.2 letters come up from behind the baseline */
+  in?: { at: number | number[]; kind?: "cut" | "type" | "word" | "letter" | "fade"; step?: number; rise?: number; solid?: boolean };
   out?: { at: number; kind?: "cut" | "fade" | "up"; len?: number };
   /** hides everything under the baseline (round letters keep their overshoot), for ducking, sinking and rising letters; a number moves that edge */
   floor?: boolean | number;
@@ -108,7 +109,7 @@ export const Word: FC<WordProps & { block?: string; edge?: [number, number]; loo
       const w = wordNo(g.i), step = p.in.step ?? (kind === "letter" || kind === "type" ? 1.5 : 3);
       const at = (Array.isArray(p.in.at) ? p.in.at[Math.min(kind === "letter" || kind === "type" ? g.i : w, p.in.at.length - 1)]! : p.in.at + (kind === "letter" || kind === "type" ? g.i * step : kind === "word" ? w * step : 0));
       if (f < at) return null;
-      if (kind !== "cut" && kind !== "type") o = lin(f, at - 1, at + 4);
+      if (kind !== "cut" && kind !== "type" && !p.in.solid) o = lin(f, at - 1, at + 4);
       if (kind === "word" || kind === "letter") dy = (1 - soft(f, at, 12)) * (p.in.rise ?? 0.3) * row.size;
     }
     const m = p.act?.(g.i, g.ch) ?? {}, a = o * (m.o ?? 1);
