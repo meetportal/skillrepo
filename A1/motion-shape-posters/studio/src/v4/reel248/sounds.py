@@ -1,0 +1,43 @@
+"""Bed and sounds of reel 248 into its film.json. .venv/bin/python studio/src/v4/reel248/sounds.py
+Key D: minor sixth and fourth while one office carries everything, major once the town has many."""
+import json
+import pathlib
+p = pathlib.Path(__file__).resolve().parents[4] / "reels/248-hinglish-shape-posters/film.json"
+film = json.loads(p.read_text())
+s = []
+a = lambda f, k, db, **q: s.append({"f": f, "s": k, "db": db, **q})
+# the streets open, down to the one office, its door
+a(8, "drag", -34, len=18); a(62, "air", -29, len=18); a(82, "tap", -23, note="D4")
+# three leave by the door, one per word: the motif, D F# A
+for f, n, pan in [(127, "D5", -.2), (150, "F#5", .2), (179, "A5", -.2)]:
+    a(f, "pop", -26, note=n, pan=pan); a(f + 9, "pluck", -25, note=n, pan=pan)
+a(218, "air", -30, len=16); a(226, "deep", -19, note="D2")
+a(284, "air", -27, len=20)
+for k in range(4): a(286 + 3 * k, "tick", -33 + k, note="D4", pan=[.5, -.5, .4, -.4][k])
+# the queue closes, step by step away from the door, always a little louder
+for d in range(0, 14): a(317 + round(d * 2.2), "tick" if d % 2 else "tap", -30 + d * .45, note="D4", pan=(-.3 if d % 2 else .3))
+a(349, "thud", -14, note="D2", room=.02); a(349, "rim", -23, room=.02)
+a(386, "air", -30, len=16)
+# knock, knock
+a(415, "tom", -19, note="A2"); a(437, "tom", -23, note="A2"); a(438, "drag", -30, len=14)
+a(455, "air", -26, len=14)
+scale = ["D4", "E4", "F#4", "A4", "B4", "D5", "E5", "F#5", "A5", "B5", "D6", "A5"]
+for k, (f, n) in enumerate(zip([462, 466, 472, 473, 477, 483, 487, 490, 494, 497, 499, 501], scale)): a(f + 6, "pluck", -29, note=n, pan=.3 if k % 2 else -.3)
+for k, n in enumerate(["D5", "F#5", "A5"]): a(533 + 8 * k, "pop", -24, note=n, pan=[-.4, .3, 0][k])
+a(575, "air", -27, len=22); a(583, "thud", -26, note="D2")
+a(623, "pop", -24, note="D4"); a(634, "deep", -26, note="D2")
+a(666, "thud", -23, note="D2")
+for f, n, pan in [(671, "A3", -.5), (674, "D4", .5), (679, "F#4", 0), (681, "A3", -.5), (684, "D4", .5), (689, "F#4", -.1)]: a(f, "tap", -25, note=n, pan=pan)
+a(717, "tap", -30, note="A4"); a(741, "glass", -24, note="D5"); a(741, "pluck", -28, note="A5")
+a(776, "tick", -34, note="D4", pan=-.6)
+a(818, "tap", -26, note="D4"); a(820, "glass", -29, note="D5"); a(820, "pluck", -31, note="A4")
+film["sounds"] = sorted(s, key=lambda q: q["f"])
+film["bed"] = [
+    {"from": 0, "to": 224, "chord": ["D2", "A2", "D3", "F#3"], "db": -37, "bright": .28},
+    {"from": 206, "to": 347, "chord": ["Bb1", "F2", "D3"], "db": -36, "bright": .34, "fall": 3},
+    {"from": 380, "to": 462, "chord": ["G1", "D2"], "db": -38, "bright": .22, "fall": 24},
+    {"from": 446, "to": 590, "chord": ["G2", "D3", "A3", "B3"], "db": -37, "bright": .28},
+    {"from": 566, "to": 686, "chord": ["B1", "F#2", "D3"], "db": -37, "bright": .26},
+    {"from": 660, "to": 840, "chord": ["D2", "A2", "E3", "F#3"], "db": -36, "bright": .3},
+]
+p.write_text(json.dumps(film, indent=1) + "\n")
