@@ -111,7 +111,7 @@ const Ask: FC<{ f: number }> = ({ f }) => (
 const say: Look = { ...small, size: 140, wght: 360, track: -0.012 };
 const VY = [610, 774];
 /** The word comes up to its line as it gets smaller, so the three lines end evenly spaced. */
-const volY = (f: number) => mix(1000, 938, hand(f, T.down, T.down + 29));
+const volY = (f: number) => mix(1022, 938, hand(f, T.down, T.down + 29));
 const VOLUME = "volume.";
 /** Fills the measure when it comes, then every letter turns itself down to the volume of the sentence. */
 const LOUDEST: Look = { ...say, size: 262, wght: 900, track: 0.004 };
@@ -131,9 +131,9 @@ const Cold: FC<{ f: number }> = ({ f }) => (
 );
 
 /* ---- 6: the block again, inside its margins: louder each day ---- */
-const STEPS: [string, number, number, number][] = [["From separate domains,", 92, 380, 336], ["a few emails,", 142, 380, 468], ["a little louder", 134, 420, 600], ["each", 350, 300, 888], ["day.", 405, 300, 1200]];
+const STEPS: [string, number, number, number][] = [["From separate domains,", 92, 340, 336], ["a few emails,", 138, 430, 468], ["a little louder", 134, 540, 600], ["each", 350, 560, 888], ["day.", 405, 560, 1200]];
 /** One step up on every beat, only in weight: the edges hold. */
-const louder = (f: number) => 300 + T.days.reduce((s, at, n) => s + [110, 130, 150, 190][n]! * soft(f, at, 9), 0);
+const louder = (f: number) => 560 + T.days.reduce((s, at, n) => s + [70, 90, 110, 140][n]! * soft(f, at, 9), 0);
 const step = (f: number, n: number) => {
   const [text, size, wght] = STEPS[n]!, big = n > 2;
   return fitRow(text, { face: "roboto", size, wght: vol(f, T.steps[n]!, big ? louder(f) : wght), track: big ? -0.02 : -0.008 }, W).row;
@@ -159,8 +159,8 @@ const Name: FC<{ f: number }> = ({ f }) => (
   <Scene name="name">
     <Word f={f} text={NAME} row={nameRow(f)} face="roboto" size={NSIZE} x={L} y={NAMEY} align="l" fill={QUIET} dot={(i) => (i === 9 ? { fill: INK, dy: hop(f, 814, 12, 30).dy } : undefined)} />
     <Under f={f} at={T.sets} until={T.start - 1} text="sets the volume." y={908} size={124} wght={400} />
-    <Under f={f} at={T.start} text="Start free at mailinfra.co" y={892} size={90} wght={600} />
-    <Quiet f={f} at={T.pay} text="Pay only when it works." y={1016} look={{ ...small, size: 82, wght: 440 }} fill={QUIET} />
+    <Under f={f} at={T.start} text="Start free at mailinfra.co" y={934} size={90} wght={600} />
+    <Quiet f={f} at={T.pay} text="Pay only when it works." y={1064} look={{ ...small, size: 82, wght: 440 }} fill={QUIET} />
   </Scene>
 );
 
