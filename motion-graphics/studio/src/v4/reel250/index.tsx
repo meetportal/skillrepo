@@ -26,7 +26,7 @@ const beadsAt = (f: number, q: Form): Bead[] => {
   if (f < T.sent + 22) return wall(f, { ...q, y: Y, h: 372 });
   // Pressed again, the whole row pushes out and is held back, a little less each time.
   if (f < T.no + 4) return T.refuse.flatMap((at, k) => {
-    const u = (f - at + 1) / 9, up = u > 0 && u < 1 ? Math.sin(Math.PI * Math.pow(u, 0.75)) * (104 - 18 * k) : 0;
+    const u = (f - at + 1) / 12, up = u > 0 && u < 1 ? Math.sin(Math.PI * Math.pow(u, 0.75)) * (112 - 40 * k) : 0;
     return up < 1 ? [] : Array.from({ length: 7 }, (_, i) => ({ x: q.x + (i - 3) * (q.w - q.h * 0.72) / 6.6, y: q.y - q.h / 2 + R + 8 - up, r: R * 0.86 }));
   });
   if (f < T.fold) return [];
@@ -56,7 +56,6 @@ export const OneControl: FC = () => {
   const point = { x: mix(one2.x, dot.x, go), y: mix(one2.y, dot.y, go) - 60 * Math.sin(Math.PI * go), r: mix(one2.w / 2 + 760 * back, dot.w / 2, go) };
   return (
     <Scene f={f} film={film} ground={dark < 0.5 ? tint(look.ground, DUSK, dark * 2) : tint(DUSK, NIGHT, dark * 2 - 1)}>
-      {f >= T.free + 10 && <g transform={`translate(540 ${free.y}) scale(${1 - 0.035 * nudge}) translate(-540 ${-free.y})`}><Control f={f} film={film} name="free" /></g>}
       <Shed form={q} beads={beadsAt(f, q)} reach={76}>
         {(d) => (
           <Control f={f} film={film} form={q} d={hangFree ? joinAll(q, [free], 40) : d} lift={1 - 0.85 * dead}
@@ -64,7 +63,7 @@ export const OneControl: FC = () => {
             under={() => (
               <>
                 <linearGradient id="flood" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={q.y - q.h / 2} y2={q.y + q.h / 2}><stop offset="0" stopColor={tint(look.live, "#FFFFFF", 0.16)} /><stop offset="1" stopColor={tint(look.live, "#000000", 0.028)} /></linearGradient>
-                {f >= T.land - 2 && f < T.reply + 22 && <circle cx={540} cy={mix(q.y - q.h / 2 - 50, q.y, soft(f, T.land - 2, 10))} r={68 + 610 * Math.pow(lin(f, T.land - 1, T.land + 13), 1.7)} fill="url(#flood)" opacity={1 - lin(f, T.reply + 14, T.reply + 22)} />}
+                {f >= T.land - 5 && f < T.reply + 22 && <circle cx={540} cy={f < T.land - 2 ? beadsAt(f, q)[0]!.y : mix(q.y - q.h / 2 - 50, q.y, soft(f, T.land - 2, 10))} r={68 + 610 * Math.pow(lin(f, T.land - 1, T.land + 13), 1.7)} fill="url(#flood)" opacity={1 - lin(f, T.reply + 14, T.reply + 22)} />}
                 {f >= T.calm - 5 && <circle cx={point.x} cy={point.y} r={point.r} fill={point.r > 60 ? "url(#flood)" : look.live} opacity={lin(f, T.calm - 5, T.calm)} />}
               </>
             )}>
@@ -89,6 +88,7 @@ export const OneControl: FC = () => {
           </Control>
         )}
       </Shed>
+      {f >= T.free + 10 && <g transform={`translate(540 ${free.y}) scale(${1 - 0.035 * nudge}) translate(-540 ${-free.y})`}><Control f={f} film={film} name="free" /></g>}
     </Scene>
   );
 };

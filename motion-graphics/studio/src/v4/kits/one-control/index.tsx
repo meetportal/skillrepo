@@ -129,7 +129,7 @@ export const Shed: FC<{ form: Form; beads: Bead[]; reach?: number; to?: string; 
   const { look, view: v } = useWorld(), c = colourIn(look);
   const gap = (b: Bead) => Math.hypot(Math.max(0, Math.abs(b.x - form.x) - form.w / 2 + form.r), Math.max(0, Math.abs(b.y - form.y) - form.h / 2 + form.r)) - form.r - b.r;
   const asForm = (b: Bead): Form => ({ x: b.x, y: b.y, w: 2 * b.r, h: 2 * b.r, r: b.r, fill: form.fill, o: 1 });
-  const seen = beads.filter((b) => b.r > 0.5 && b.y + b.r > v.y0 - 60 && b.y - b.r < v.y1 + 60), near = seen.filter((b) => gap(b) < reach * 0.5 && gap(b) > -2 * b.r - 6), free = seen.filter((b) => gap(b) >= 0);
+  const seen = beads.filter((b) => b.r > 0.5 && b.y + b.r > v.y0 - 60 && b.y - b.r < v.y1 + 60), near = seen.filter((b) => gap(b) < reach * 0.5 && gap(b) > -2 * b.r - 6), free = seen.filter((b) => gap(b) >= reach * 0.5);
   return (
     <g>
       {free.map((b, i) => <Body key={i} form={asForm(b)} fill={tint(form.fill, c(to), clamp(b.t ?? 0))} lift={0.7} />)}
@@ -156,7 +156,7 @@ export const Says: FC<{ f: number; says: Say[]; form: Form; film: Film }> = ({ f
         const ats = Array.isArray(s.in) ? s.in : null, first = ats ? ats[0]! : (s.in as number);
         if (s.own || f < first || f >= s.out) return null;
         const colour = s.color === "quiet" ? film.look.quiet ?? tint(form.fill, film.look.ink, 0.62) : c(s.color ?? "ink");
-        const go = s.go === "cut" ? 0 : leave(f, s.out - GO, GO);
+        const go = s.go === "cut" || s.out >= film.frames ? 0 : leave(f, s.out - GO, GO);
         const lines = place(film, s, form);
         if (s.how === "type") return <Typed key={n} f={f} edits={[{ at: first, type: s.say }]} x={lines[0]!.x} y={lines[0]!.y} side={s.side} style={lines[0]!.st} color={colour} />;
         let w = 0;

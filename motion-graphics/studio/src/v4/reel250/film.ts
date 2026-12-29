@@ -2,13 +2,13 @@ import { Film, hug, inkWidth, styleOf } from "../kits/one-control/film";
 
 /* The send button that learns patience. A pulse of 16 frames; every contact stands on it or on its half. */
 export const T = {
-  press: 8, go: 16, sent: 40, read: 80, spam: 120, again: 152, refuse: [168, 176, 184], no: 192, open: 232, stops: [248, 264, 280], fold: 312,
+  press: 8, go: 16, sent: 40, read: 80, spam: 120, again: 152, refuse: [168, 180], no: 192, open: 232, stops: [248, 264, 280], fold: 312,
   few: 328, drops: [336, 352, 368], enough: 384, tue: 424, tueGo: 440, wed: 456, wedGo: 472, thu: 488, thuGo: 504, sun: 536, off: 568, land: 604,
-  reply: 610, calm: 660, name: 706, free: 738, pay: 756, nudge: 788, end: 840,
+  reply: 610, calm: 655, name: 706, free: 738, pay: 756, nudge: 788, end: 840,
 };
 const face = "figtree", M = { face };
 export const Y = 820;
-export const S = { all: 176, line: 106, no: 150, send: 150, day: 122, reply: 164, name: 146, free: 104, pay: 70 };
+export const S = { all: 176, line: 106, no: 150, send: 150, day: 122, reply: 164, name: 146, free: 104, pay: 64 };
 const W = (say: string, size: number, air: number) => hug(M, { say, size }, air);
 const width = (say: string, size: number) => inkWidth(say, styleOf(M, { size }));
 /** a space of the typeface at this size, from ink to ink */
@@ -18,7 +18,7 @@ const sent = width("Sent to everyone.", S.line), read = width("Read by no one.",
 export const SENDW = pair("Send", "a few", S.send), PAD = 104;
 export const GROW = 0.13;
 const day = (k: number) => ({ w: 800 + 90 * k, h: 236 + 52 * k });
-export const STACK = { w: 900, name: { y: 648, h: 340 }, free: { y: 950, h: 200 }, pay: { y: 1008, h: 316 } };
+export const STACK = { w: 900, name: { y: 648, h: 340 }, free: { y: 962, h: 204 }, pay: { y: 1016, h: 312 } };
 const MUTE = "#E3BC4B";
 
 /* The drops. All: a wall. Few: one at a time. Each day a little more. */
@@ -38,9 +38,8 @@ export const film: Film = {
     { at: T.spam, w: W("All in spam.", S.line, 80), h: 212, fill: MUTE, len: 18 },
     { at: T.again, w: 960, h: 372, fill: "body", len: 16 },
     // it draws back from the finger, a little more each time
-    { at: T.refuse[0]!, w: 880, h: 336, len: 8 },
-    { at: T.refuse[1]!, w: 800, h: 300, len: 8 },
-    { at: T.refuse[2]!, w: 720, h: 264, len: 8 },
+    { at: T.refuse[0]!, w: 860, h: 326, len: 12 },
+    { at: T.refuse[1]!, w: 750, h: 278, len: 12 },
     { at: T.no, w: W("No.", S.no, 92), h: 264, len: 16 },
     { at: T.open, w: SENDW + 2 * PAD, h: 640, r: 150, len: 20 },
     { at: T.fold, h: 300, r: "full", len: 18 },

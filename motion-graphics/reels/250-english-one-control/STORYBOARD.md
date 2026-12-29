@@ -10,7 +10,7 @@ Words, in order: Send all. Sent to everyone. Read by no one. All in spam. Send a
 |---|---|
 | 0 to 40 | A very large button. One press, held; the whole list bursts out of its upper edge as a wall |
 | 40 to 152 | "Sent to everyone." rolls to "Read by no one."; then a switched-off button: "All in spam." |
-| 152 to 232 | "Send all" again. Three impatient presses: the row pushes out and is held back. "No." Then silence |
+| 152 to 232 | "Send all" again. Two impatient presses: the row pushes out and is held back. "No." Then silence |
 | 232 to 328 | The button opens into a wheel: all, most, some, a few. Every step slower |
 | 328 to 390 | **Signature:** three drops swell, hang, let go, one breath apart, and take the live colour |
 | 384 to 536 | "Enough for today." One night. Then one press a day: three drops, five, eight |
