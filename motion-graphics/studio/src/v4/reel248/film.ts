@@ -42,7 +42,6 @@ const BIG = near([office, mouth]);
 /** small offices: centre, side of the mouth, frame of arrival */
 const S = 2;
 type Small = [x: number, y: number, side: "top" | "right" | "bottom" | "left", late: number];
-const FIRST = 5;
 const SMALL: Small[] = [
   [7.5, 4, "bottom", 40], [1.5, 7, "bottom", 27], [4.5, 7, "bottom", 22], [7.5, 7, "bottom", 36],
   [1.5, 10, "top", 17], [4.5, 10, "top", 7], [7.5, 10, "top", 31], [1.5, 13, "bottom", 46], [4.5, 13, "bottom", 43], [7.5, 13, "bottom", 49],
@@ -52,26 +51,26 @@ const DIR = { top: [0, -1], right: [1, 0], bottom: [0, 1], left: [-1, 0] } as co
 const small = SMALL.flatMap(([x, y, side, late], i): Shape[] => {
   const [dx, dy] = DIR[side], mx = x + (dx * S) / 2, my = y + (dy * S) / 2, back = ({ top: "bottom", bottom: "top", left: "right", right: "left" } as const)[side];
   return [
-    { ...bar(`o${i}`, x - S / 2, y - S / 2, S, S, "haldi"), from: i === FIRST ? PO : "point", delay: late },
-    i === FIRST ? { ...disc(`h${i}`, mx, my, 0.5, "leaf"), from: "inv", delay: late } : { ...unbitten(gate(`h${i}`, mx, my, 0.5, back, "leaf"), back), from: "point", delay: late },
+    { ...bar(`o${i}`, x - S / 2, y - S / 2, S, S, "haldi"), from: "point", delay: late },
+    { ...unbitten(gate(`h${i}`, mx, my, 0.5, back, "leaf"), back), from: "point", delay: late },
   ];
 });
+/** the old office is pushed out to the left with the whole jam round it; what stood off the right edge stays there */
+const PUSHED = Object.fromEntries([...near(full), ...near(wall), ...near([office, mouth]), disc("inv", 6.95, 7.3, 1.15, "leaf")].map((s) => [s.id, s.x - s.w / 2 >= 9 ? "right" : "left"] as const));
 /** the few that go out today: from which office, on which frame, which way down the lane */
 const TODAY: [number, number, number][] = [[1, 525, 1], [0, 531, -1], [8, 537, -1]];
 const few = TODAY.map(([i]) => { const [x, y] = SMALL[i]!; return { ...disc(`v${i}`, x, y + 0.85, 0.001, "brick"), from: "point" }; });
-const bites = small.filter((s) => s.id.startsWith("h") && s.id !== `h${FIRST}`).map((s) => {
+const bites = small.filter((s) => s.id.startsWith("h")).map((s) => {
   const [x, y, side, late] = SMALL[Number(s.id.slice(1))]!, back = ({ top: "bottom", bottom: "top", left: "right", right: "left" } as const)[side];
-  return { id: s.id, at: 446 + late + 10, len: 10, to: { x: gate("", x + DIR[side][0], y + DIR[side][1], 0.5, back, "leaf").x, y: gate("", x + DIR[side][0], y + DIR[side][1], 0.5, back, "leaf").y } };
+  return { id: s.id, at: 449 + late + 10, len: 10, to: { x: gate("", x + DIR[side][0], y + DIR[side][1], 0.5, back, "leaf").x, y: gate("", x + DIR[side][0], y + DIR[side][1], 0.5, back, "leaf").y } };
 });
-/** the wall of traffic falls away to the side it stands on */
-const away = Object.fromEntries(near(wall).map((s) => [s.id, s.x < 1.2 ? "left" : s.y < 4.5 ? "top" : s.y > 13.7 ? "bottom" : "right"] as const));
 const size = (x: number, y: number, r: number): Partial<Shape> => ({ x, y, w: 2 * r, h: 2 * r, r: R(r) });
 
 /** a fresh sheet of paper: the ground from here to the end */
 const ENDS: [string, Shape, "left" | "top" | "bottom"][] = [
   ["g1", gate("g1", 6.1, 3.15, 0.5, "left", "chalk"), "left"], ["g3", gate("g3", 7.6, 11.3, 0.5, "bottom", "chalk"), "bottom"], ["g2", gate("g2", 3.75, 13.8, 0.5, "top", "chalk"), "top"],
 ];
-const SHEET = bar("sheet", 0, 0, 9, 16, "chalk");
+const SHEET = bar("sheet", -0.1, -0.1, 9.2, 16.2, "chalk");
 
 export const film: Film = {
   id: "248-hinglish-shape-posters",
@@ -90,9 +89,9 @@ export const film: Film = {
       shapes: [...near(town), BIG[0]!, { ...unbitten(BIG[1]!, "bottom"), from: "point" }],
       acts: [{ id: "mouth", at: 76, len: 12, to: { y: BIG[1]!.y } }],
       type: [
-        { text: "Aapka", x: 1.8, y: 7.4, size: 84, fill: "leaf", at: 75 },
-        { text: "ek hi", x: 1.8, y: 9.5, size: 300, wght: 700, fill: "leaf", big: true, at: [90, 95] },
-        { text: "post office.", x: 1.8, y: 10.6, size: 84, fill: "leaf", at: [101, 107] },
+        { text: "Aapka", x: 1.8, y: 7.15, size: 84, fill: "leaf", at: 75 },
+        { text: "ek hi", x: 1.798, y: 9.7, in: "cut", size: 380, wght: 700, fill: "leaf", big: true, at: [90, 95] },
+        { text: "post office.", x: 1.8, y: 10.65, size: 84, fill: "leaf", at: [100, 105] },
       ],
     },
     {
@@ -116,7 +115,7 @@ export const film: Film = {
       shapes: [...near([office, mouth], 6.4), { ...disc("cold", 6.1, 3.6, 5, "brick"), from: "top" }],
       type: [
         { text: "Phir aapne", x: 2.5, y: 2.95, size: 84, fill: "chalk", at: [222, 230] },
-        { text: "cold", x: 2.45, y: 4.4, size: 200, wght: 700, fill: "chalk", at: 238 }, { text: "email", x: 2.45, y: 5.75, size: 200, wght: 700, fill: "chalk", at: 247 },
+        { text: "cold", x: 2.500, y: 4.4, size: 200, wght: 700, fill: "chalk", at: 238 }, { text: "email", x: 2.500, y: 5.75, size: 200, wght: 700, fill: "chalk", at: 247 },
         { text: "shuru kiya.", x: 2.5, y: 6.75, size: 84, fill: "chalk", at: [256, 263] },
       ],
     },
@@ -136,58 +135,59 @@ export const film: Film = {
     },
     {
       name: "bhi nahi", at: 378, len: 20, ground: "leaf",
-      shapes: [...near(full), ...near(wall), ...near([office, { ...mouth, fill: "brick" }]), { ...disc("inv", 6.95, 7.15, 0.85, "leaf"), from: "right" }],
+      shapes: [...near(full), ...near(wall), ...near([office, { ...mouth, fill: "brick" }]), { ...disc("inv", 6.95, 9.9, 1.15, "leaf"), from: "right" }],
       acts: [
-        { id: "inv", at: 404, len: 10, ease: "in", to: { y: 6.5 } }, { id: "inv", at: 414, len: 12, ease: "soft", to: { y: 6.95 } },
-        { id: "inv", at: 430, len: 7, ease: "in", to: { y: 6.5 } }, { id: "inv", at: 437, len: 8, ease: "soft", to: { y: 6.62 } },
+        { id: "inv", at: 403, len: 11, ease: "in", to: { y: 6.8 } }, { id: "inv", at: 414, len: 13, ease: "soft", to: { y: 8.7 } },
+        { id: "inv", at: 427, len: 9, ease: "in", to: { y: 6.8 } }, { id: "inv", at: 436, len: 9, ease: "soft", to: { y: 7.3 } },
       ],
       type: [
-        { text: "Ab invoices", x: 1.8, y: 8.9, size: 96, fill: "leaf", out: 441, at: [388, 394] },
-        { text: "bhi nahi", x: 1.8, y: 9.8, size: 96, fill: "leaf", out: 441, at: [411, 415] },
-        { text: "nikal rahe.", x: 1.8, y: 10.7, size: 96, fill: "leaf", out: 441, at: [421, 428] },
+        { text: "Ab invoices", x: 1.8, y: 8.5, size: 84, fill: "leaf", at: [388, 394], out: 444 },
+        { text: "bhi nahi", x: 1.8, y: 9.3, size: 84, fill: "leaf", at: [411, 415], out: 444 },
+        { text: "nikal rahe.", x: 1.8, y: 10.1, size: 84, fill: "leaf", at: [421, 428], out: 444 },
       ],
     },
     {
-      name: "naye", at: 446, len: 16, ground: "leaf", leave: { mouth: "top", ...away, ...Object.fromEntries(TOWN.map(([id]) => [id, "point"])) },
+      name: "naye", at: 449, len: 17, ground: "leaf", leave: PUSHED,
       shapes: [...small, ...few],
       type: [
         { text: "Naye", x: 0.6, y: 3.2, size: 104, fill: "chalk", at: 478, out: 526 },
         { text: "chhote", x: 0.6, y: 4.2, size: 104, fill: "chalk", at: 488, out: 526 },
-        { text: "post office.", x: 0.6, y: 5.2, size: 104, fill: "chalk", at: [505, 511], out: 526 },
+        { text: "post office.", x: 0.6, y: 5.2, size: 104, fill: "chalk", at: [505, 510], out: 526 },
         { text: "Roz thodi", x: 0.6, y: 3.2, size: 104, fill: "chalk", at: [531, 539] },
-        { text: "gaadiyan.", x: 0.6, y: 4.2, size: 104, fill: "chalk", at: 545 },
+        { text: "gaadiyan.", x: 0.6, y: 4.2, size: 104, fill: "chalk", at: 543 },
       ],
       acts: [...bites, ...TODAY.flatMap(([i, at, way]) => { const [x, y] = SMALL[i]!; return [
-        { id: `v${i}`, at, len: 7, to: size(x, y + 0.85, 0.36) }, { id: `v${i}`, at: at + 6, len: 9, ease: "hand" as const, to: { y: y + 1.5 } },
+        { id: `v${i}`, at, len: 7, to: size(x, y + 0.85, 0.46) }, { id: `v${i}`, at: at + 6, len: 9, ease: "hand" as const, to: { y: y + 1.5 } },
         { id: `v${i}`, at: at + 13, len: 44, ease: "hand" as const, to: { x: x + way * 11 } },
       ]; })],
     },
     {
-      name: "purana", at: 562, len: 22, ground: "leaf", leave: { "o*": "bottom", "h*": "bottom", "v*": "bottom" },
-      shapes: [SHEET, bar(PO, -1, -3, 11, 11.3, "haldi"), gate("mouth", 6.75, 8.3, 1.75, "top", "chalk"), disc("one", 6.75, 8.3, 1.4, "leaf")].map((s) => ({ ...s, from: "top" })),
-      acts: [{ id: "one", at: 622, len: 30, ease: "glide", to: { y: 10.9 } }],
+      name: "purana", at: 567, len: 22, ground: "leaf", leave: { "o*": "bottom", "h*": "bottom", "v*": "bottom" },
+      shapes: [SHEET, bar(PO, -1, -3, 11, 11.3, "haldi"), gate("mouth", 6.75, 8.3, 1.95, "top", "chalk"), disc("one", 6.75, 8.3, 1.72, "leaf")].map((s) => ({ ...s, from: "top" })),
+      acts: [{ id: "one", at: 616, len: 28, ease: "glide", to: { y: 10.45 } }],
       type: [
-        { text: "Purana", x: 0.7, y: 3.6, size: 104, fill: "leaf", at: 577, out: 609 }, { text: "post office?", x: 0.7, y: 4.6, size: 104, fill: "leaf", at: [592, 597], out: 609 },
-        { text: "Sirf", x: 0.7, y: 3.6, size: 104, fill: "leaf", at: 616 }, { text: "zaroori", x: 0.66, y: 5.2, size: 200, wght: 700, fill: "leaf", at: 630 }, { text: "kaam.", x: 0.66, y: 6.7, size: 200, wght: 700, fill: "leaf", at: 641 },
+        { text: "Purana", x: 0.7, y: 3.6, size: 104, fill: "leaf", at: 581, out: 611 }, { text: "post office?", x: 0.7, y: 4.6, size: 104, fill: "leaf", at: [592, 596], out: 611 },
+        { text: "Sirf", x: 0.7, y: 3.6, size: 104, fill: "leaf", at: 616 }, { text: "zaroori", x: 0.702, y: 5.2, size: 200, wght: 700, fill: "leaf", at: 630 }, { text: "kaam.", x: 0.702, y: 6.7, size: 200, wght: 700, fill: "leaf", at: 641 },
+        { text: "Invoices", x: 6.75, y: 10.68, size: 84, fill: "chalk", align: "c", at: 636 },
       ],
     },
     {
       name: "mailinfra", at: 658, len: 20, ground: "leaf", leave: { po: "top", mouth: "top" },
       shapes: [
         SHEET, { ...bar("name", -3, 5, 15, 5.7, "leaf"), from: "one" },
-        { ...bar("a", -3, -3, 6, 7.4, "leaf"), from: "left", delay: 10 }, { ...bar("c", 6.7, -3, 5, 7.4, "leaf"), from: "right", delay: 14 }, { ...bar("b", 3.6, -3, 2.5, 4.3, "leaf"), from: "top", delay: 68 }, { ...bar("o1", 3.6, 1.9, 2.5, 2.5, "haldi"), from: "top", delay: 68 },
-        { ...bar("d", -3, 11.3, 4.9, 8, "leaf"), from: "left", delay: 24 }, { ...bar("old", 5.6, 11.3, 6, 8, "haldi"), from: "right", delay: 78 }, { ...bar("o2", 2.5, 11.3, 2.5, 2.5, "haldi"), from: "bottom", delay: 82 }, { ...bar("e", 2.5, 14.4, 2.5, 5, "leaf"), from: "bottom", delay: 82 },
-        ...ENDS.map(([id, g, side]) => ({ ...unbitten({ ...g, id }, side), from: { left: "top", bottom: "right", top: "bottom" }[side], delay: { left: 18, bottom: 28, top: 32 }[side] })),
-        { ...disc("t1", 5.85, 3.15, 0.2, "brick"), from: "point", delay: 48 },
+        { ...bar("a", -3, -3, 6, 7.4, "leaf"), from: "left", delay: 6 }, { ...bar("c", 6.7, -3, 5, 7.4, "leaf"), from: "right", delay: 9 }, { ...bar("b", 3.6, -3, 2.5, 4.3, "leaf"), from: "top", delay: 14 }, { ...bar("o1", 3.6, 1.9, 2.5, 2.5, "haldi"), from: "top", delay: 14 },
+        { ...bar("d", -3, 11.3, 4.9, 8, "leaf"), from: "left", delay: 18 }, { ...bar("old", 5.6, 11.3, 6, 8, "haldi"), from: "right", delay: 22 }, { ...bar("o2", 2.5, 11.3, 2.5, 2.5, "haldi"), from: "bottom", delay: 27 }, { ...bar("e", 2.5, 14.4, 2.5, 5, "leaf"), from: "bottom", delay: 27 },
+        ...ENDS.map(([id, g, side]) => ({ ...unbitten({ ...g, id }, side), from: { left: "top", bottom: "right", top: "bottom" }[side], delay: { left: 14, bottom: 22, top: 27 }[side] })),
+        { ...disc("t1", 5.85, 3.15, 0.2, "brick"), from: "point", delay: 56 },
       ],
       acts: [
-        ...ENDS.map(([id, g], i) => ({ id, at: 712 + i * 3, len: 10, to: { x: g.x, y: g.y } })),
-        { id: "t1", at: 756, len: 12, ease: "hand", to: { x: 6.4 } }, { id: "t1", at: 767, len: 18, ease: "hand", to: { y: 4.7 } }, { id: "t1", at: 785, len: 54, ease: "hand", to: { x: 3.3 } },
+        ...ENDS.map(([id, g], i) => ({ id, at: 708 + i * 3, len: 10, to: { x: g.x, y: g.y } })),
+        { id: "t1", at: 756, len: 12, ease: "hand", to: { x: 6.4 } }, { id: "t1", at: 767, len: 18, ease: "hand", to: { y: 4.7 } }, { id: "t1", at: 785, len: 42, ease: "hand", to: { x: 3.3 } },
       ],
       type: [
-        { text: "Yeh shehar", x: 0.6, y: 6.5, size: 72, fill: "chalk", at: [666, 674], out: 732 },
+        { text: "Yeh shehar", x: 0.6, y: 6.45, size: 84, fill: "chalk", at: [666, 674], out: 732 },
         { text: "Mailinfra", x: 0.6, y: 8.1, size: 176, wght: 700, track: -0.03, fill: "chalk", at: 697 },
-        { text: "basata hai.", x: 0.6, y: 9.1, size: 72, fill: "chalk", at: [706, 712], out: 732 },
+        { text: "basata hai.", x: 0.6, y: 9.15, size: 84, fill: "chalk", at: [706, 712], out: 732 },
         { text: ".co", x: 6.3, y: 8.1, size: 176, wght: 700, track: -0.03, fill: "haldi", at: 738 },
         { text: "Free mein start karo.", x: 0.6, y: 9.15, size: 84, fill: "chalk", at: 740 },
         { text: "Paise tab, jab kaam kare.", x: 0.6, y: 10.05, size: 84, fill: "chalk", at: 752 },

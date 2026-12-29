@@ -19,8 +19,9 @@ const offTogether = (forms: Form[], side: string): Form[] => {
   const to = forms.map((f) => off(f, side));
   if (side === "point") return to;
   const x = side === "left" || side === "right", d = to.map((t, i) => (x ? t.x - forms[i]!.x : t.y - forms[i]!.y));
-  // what already stands outside the frame does not decide how far, or which way, the others go
-  const out = forms.map((f) => { const e = extent(f); return e.x1 <= 0 || e.x0 >= COLS || e.y1 <= 0 || e.y0 >= ROWS; });
+  // what already stands beyond that edge, or passes beside the frame, does not decide how far, or which way, the others go
+  const out = forms.map((f) => { const e = extent(f); const beside = x ? e.y1 <= 0 || e.y0 >= ROWS : e.x1 <= 0 || e.x0 >= COLS;
+    return beside || (side === "left" ? e.x1 <= 0 : side === "right" ? e.x0 >= COLS : side === "top" ? e.y1 <= 0 : e.y0 >= ROWS); });
   const far = d.filter((_, i) => !out[i]).reduce((p, q) => (Math.abs(q) > Math.abs(p) ? q : p), 0);
   return forms.map((f) => (x ? { ...f, x: f.x + far } : { ...f, y: f.y + far }));
 };
