@@ -45,7 +45,7 @@ export type Say = {
   /** the name of another form in `film.more` that holds these words */
   within?: string;
 };
-export type Press = { at: number; hold?: number; depth?: number; /** the name of a form in `film.more` that is pressed instead of the control */ on?: string };
+export type Press = { at: number; hold?: number; depth?: number; /** the name of a form in `film.more` that is pressed instead of the control */ within?: string };
 export type Sound = { f: number; s: string; db?: number; note?: string; to?: string; len?: number; pan?: number; room?: number };
 export type Bed = { from: number; to: number; chord: string[]; db?: number; bright?: number; fade?: number; fall?: number };
 export type Film = {

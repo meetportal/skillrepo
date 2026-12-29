@@ -51,7 +51,7 @@ view.forEach((v, f) => {
   if (d > 3) { moving.push(f); run++; longest = Math.max(longest, run); } else run = 0;
 });
 if (longest > 45) bad.push(`the form or the camera moves for ${longest} frames without a rest`);
-film.forms.slice(1).forEach((k: any, i: number) => { const n = film.forms[i + 2]; if (n && n.at - k.at < 10) note.push(`forms at ${k.at} and ${n.at} are ${n.at - k.at} frames apart: the first is never seen`); });
+film.forms.slice(1).forEach((k: any, i: number) => { const n = film.forms[i + 2]; if (n && k.w !== undefined && n.w !== undefined && k.curve !== "cut" && n.at - k.at < 10) note.push(`forms at ${k.at} and ${n.at} are ${n.at - k.at} frames apart: the first is never seen`); });
 (film.presses ?? []).forEach((p: any) => { if (!film.sounds.some((s: any) => Math.abs(s.f - p.at) <= 1)) bad.push(`the press at ${p.at} has no sound`); });
 film.sounds.forEach((s: any) => { if (!Number.isInteger(s.f) || s.f < 0 || s.f >= film.frames) bad.push(`sound ${s.s} on frame ${s.f}`); });
 if (starter) note.push("starter: no film.json written");

@@ -135,7 +135,7 @@ export const Bloom: FC<{ form: Form; x: number; y: number; v: number; fill?: str
 /** How far the control is pushed in at a frame. */
 export const pressAt = (f: number, film: Pick<Film, "presses">, name?: string) => pushOf(f, film, name).p;
 const pushOf = (f: number, film: Pick<Film, "presses">, name?: string) =>
-  (film.presses ?? []).filter((k) => k.on === name).reduce((m, k) => { const p = pressed(f, k.at, k.hold); return Math.abs(p) > Math.abs(m.p) ? { p, depth: k.depth ?? 0.035 } : m; }, { p: 0, depth: 0.035 });
+  (film.presses ?? []).filter((k) => k.within === name).reduce((m, k) => { const p = pressed(f, k.at, k.hold); return Math.abs(p) > Math.abs(m.p) ? { p, depth: k.depth ?? 0.035 } : m; }, { p: 0, depth: 0.035 });
 
 /** The one control: the form of this frame, its press, its words. `children` draws more into it, in world coordinates. `name` draws a form of `film.more` instead, with its own words. */
 export const Control: FC<{ f: number; film: Film; kind?: BodyProps["kind"]; name?: string; form?: Form; d?: string; lift?: number; under?: (form: Form) => ReactNode; children?: (form: Form) => ReactNode; says?: Say[] }> = ({ f, film, kind, name, form, d, lift, under, children, says }) => {
@@ -276,6 +276,19 @@ export const Wheel: FC<{ f: number; x: number; y: number; items: string[]; stops
   );
 };
 
+/** Labels in a row or a column and one live thumb that moves under them: the words stay, the choice wanders. `stops` as for a wheel. A label takes the colour `on` while the thumb is under it. */
+export const Choice: FC<{ f: number; x: number; y: number; w: number; h: number; items: string[]; stops: Stop[]; start?: number; style: Style; column?: boolean; well?: boolean; gap?: number }> = ({ f, x, y, w, h, items, stops, start = 0, style, column, well = true, gap = 10 }) => {
+  const { look, face } = useWorld(), st = { font: face, ...style }, n = items.length, p = stops.reduce((v, s) => mix(v, s.to, spring(f, s.at, s.len ?? 16, 0.015)), start);
+  const cw = column ? w : w / n, ch = column ? h / n : h, at = (i: number) => (column ? [x, y + (i - (n - 1) / 2) * ch] : [x + (i - (n - 1) / 2) * cw, y]) as [number, number], [tx, ty] = at(p);
+  return (
+    <g>
+      {well && <Body form={{ x, y, w, h, r: Math.min(cw, ch) / 2 }} kind="well" />}
+      <Body form={{ x: tx, y: ty, w: cw - 2 * gap, h: ch - 2 * gap, r: Math.min(cw, ch) / 2 - gap }} fill="live" lift={0.35} />
+      {items.map((t, i) => { const [cx, cy] = at(i); return <Type key={i} f={f} text={t} x={cx} y={cy + drop(items.join(""), st)} {...st} fill={tint(look.ink, look.on, clamp(1.6 - 2 * Math.abs(i - p)))} />; })}
+    </g>
+  );
+};
+
 /** A ring that fills from the top. The unfilled part stays as a faint track. */
 export const Ring: FC<{ x: number; y: number; r: number; v: number; w?: number; color?: string; track?: number; from?: number }> = ({ x, y, r, v, w = 14, color = "live", track = 0.13, from = 0 }) => {
   const { look } = useWorld(), c = colourIn(look)(color), L = 2 * Math.PI * r;
@@ -394,4 +407,3 @@ export const Dots: FC<{ f: number; x: number; y: number; mode?: "typing" | "step
   );
 };
 export { chance };
-export const styleIn = styleOf;
