@@ -14,6 +14,14 @@ const off = (f: Form, side: string): Form => {
     : side === "top" ? { ...f, y: f.y - e.y1 - 0.1 } : side === "bottom" ? { ...f, y: f.y + ROWS - e.y0 + 0.1 }
     : { ...f, w: 0, h: 0, r: [0, 0, 0, 0] };
 };
+/** Off the frame as one block: everything that goes the same way at the same time keeps its distances. */
+const offTogether = (forms: Form[], side: string): Form[] => {
+  const to = forms.map((f) => off(f, side));
+  if (side === "point") return to;
+  const x = side === "left" || side === "right", d = to.map((t, i) => (x ? t.x - forms[i]!.x : t.y - forms[i]!.y));
+  const far = d.reduce((p, q) => (Math.abs(q) > Math.abs(p) ? q : p), 0);
+  return forms.map((f) => (x ? { ...f, x: f.x + far } : { ...f, y: f.y + far }));
+};
 const nearestEdge = (f: Form) => {
   const d: [string, number][] = [["left", f.x], ["right", COLS - f.x], ["top", f.y], ["bottom", ROWS - f.y]];
   return d.sort((a, b) => a[1] - b[1])[0]![0];
@@ -157,7 +165,7 @@ export const solve = (a: Poster, b: Poster): Move[] => {
     if (t.from === undefined) return;
     for (const q of Array.isArray(t.from) ? t.from : [t.from]) {
       if (q === "ground") push({ id: t.id, from: FRAME, to: t, fill: a.ground, fillTo: fillB.get(t.id)!, z0: -1, z1: z, ground: "shrinks" });
-      else if (EDGES.includes(q)) push({ id: t.id, from: off(t, q), to: t, fill: fillB.get(t.id)!, fillTo: fillB.get(t.id)!, z0: z, z1: z });
+      else if (EDGES.includes(q)) push({ id: t.id, from: offTogether([t, ...B.filter((o) => o !== t && o.from === q && (o.delay ?? 0) === (t.delay ?? 0))], q)[0]!, to: t, fill: fillB.get(t.id)!, fillTo: fillB.get(t.id)!, z0: z, z1: z });
       else {
         const hit = pick(A, q);
         if (!hit.length) throw new Error(`poster "${b.name}": shape "${t.id}" comes from "${q}", which is not in poster "${a.name}"`);
@@ -167,9 +175,13 @@ export const solve = (a: Poster, b: Poster): Move[] => {
     }
   });
   if (b.groundFrom && !byId.has(b.groundFrom)) throw new Error(`poster "${b.name}": groundFrom "${b.groundFrom}" is not in poster "${a.name}"`);
-  for (const [q, side] of Object.entries(b.leave ?? {})) for (const s of pick(A, q)) if (!usedA.has(s.id)) {
-    push({ was: s.id, from: s, to: off(s, side), fill: fillA.get(s.id)!, fillTo: fillA.get(s.id)!, z0: A.indexOf(s), z1: A.indexOf(s) });
-    usedA.add(s.id);
+  for (const side of new Set(Object.values(b.leave ?? {}))) {
+    const go = [...new Set(Object.entries(b.leave!).filter((e) => e[1] === side).flatMap(([q]) => pick(A, q)))].filter((q) => !usedA.has(q.id));
+    offTogether(go, side).forEach((to, i) => {
+      const s = go[i]!, z = A.indexOf(s);
+      push({ was: s.id, from: s, to, fill: fillA.get(s.id)!, fillTo: fillA.get(s.id)!, z0: z, z1: z });
+      usedA.add(s.id);
+    });
   }
   for (const t of B) { const s = byId.get(t.id); if (s && !usedA.has(s.id) && !usedB.has(t.id)) link(s, t); }
   const cost = (s: Shape, t: Shape) => Math.hypot(s.x - t.x, s.y - t.y) + 1.2 * Math.abs(Math.log(area(s) / area(t))) + (fillA.get(s.id) === fillB.get(t.id) ? 0 : 5) + (isDisc(s) === isDisc(t) ? 0 : 1.5);
@@ -203,8 +215,10 @@ export const solve = (a: Poster, b: Poster): Move[] => {
   }
   // whoever comes or goes keeps its place between its neighbours: what lay under the floor sinks behind the floor
   const place = (z: number, now: "z0" | "z1", then: "z0" | "z1") => {
-    const under = moves.filter((m) => m.was && m.id && !m.ground && m[now] < z).sort((p, q) => q[now] - p[now])[0];
-    return under ? under[then] + 0.25 : -0.25;
+    const stay = moves.filter((m) => m.was && m.id && !m.ground).sort((p, q) => p[now] - q[now]);
+    const under = stay.filter((m) => m[now] < z).pop(), over = stay.find((m) => m[now] > z);
+    const low = under ? under[then] + 0.25 : -0.25;
+    return over ? Math.min(low, over[then] - 0.25) : low;
   };
   for (const m of moves) if (!m.ground) { if (m.was && !m.id) m.z1 = place(m.z0, "z0", "z1"); else if (m.id && !m.was) m.z0 = place(m.z1, "z1", "z0"); }
   const c = (m: Move) => {
