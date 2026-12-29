@@ -1,0 +1,49 @@
+{
+ "title": "Words only matter if they arrive",
+ "language": "english",
+ "voice_name": "Brian",
+ "voice_id": "nPczCjzI2devNBz1zQrb",
+ "source": "cut from recorded tracks 123-english-swiss-grid and 222-english-lock-screen by cut_voice.py; nothing new was generated",
+ "tempo": 1.07,
+ "lines": [
+  {
+   "text": "Most cold email advice is about words."
+  },
+  {
+   "text": "Shorter. Friendlier. Add a joke."
+  },
+  {
+   "text": "Fine."
+  },
+  {
+   "text": "But the words only matter if they arrive."
+  },
+  {
+   "text": "So start with the part nobody makes posters about."
+  },
+  {
+   "text": "Where it's sent from."
+  },
+  {
+   "text": "Not your main domain."
+  },
+  {
+   "text": "A quiet one."
+  },
+  {
+   "text": "Warmed up before it says anything."
+  },
+  {
+   "text": "Then write whatever you like."
+  },
+  {
+   "text": "Mailinfra sets it up."
+  },
+  {
+   "text": "Start free at mailinfra.co"
+  },
+  {
+   "text": "Only pay when it works."
+  }
+ ]
+}

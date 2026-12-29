@@ -27,7 +27,7 @@ def source_reel(number: str) -> tuple[pathlib.Path, str]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Start a new reel in the style of an existing one")
-    parser.add_argument("--from", dest="src", required=True, help="reference reel number, for example 16, or a starter name: bento-grid, clay-stopmotion, comic-page, evidence-board, fable-book, gps-reroute, infinite-zoom, instruction-manual, launch-film, lock-screen, marble-jar, metro-map, neon-sign, newsprint, one-shape, pixel-quest, pocket-pet, receipt-printer, recipe, red-pen, search-bar, shadow-puppets, shell-game, slot-machine, sorting-line, split-flap, sports-broadcast, stained-glass, stock-ticker, tier-list, time-freeze, tower-stack, type-tunnel, vital-signs, warmup-calendar, weather-map, word-guess, xray-scanner")
+    parser.add_argument("--from", dest="src", required=True, help="reference reel number, for example 16, or a starter name: bento-grid, clay-stopmotion, comic-page, evidence-board, fable-book, gps-reroute, infinite-zoom, instruction-manual, launch-film, lock-screen, marble-jar, metro-map, neon-sign, newsprint, one-shape, pixel-quest, pocket-pet, receipt-printer, recipe, red-pen, search-bar, shadow-puppets, shell-game, slot-machine, sorting-line, split-flap, sports-broadcast, stained-glass, stock-ticker, tier-list, time-freeze, tower-stack, type-tunnel, vital-signs, warmup-calendar, weather-map, word-guess, word-objects, xray-scanner")
     parser.add_argument("--id", required=True, help="new reel id, for example 20-english-warmup-collage")
     parser.add_argument("--comp", required=True, help="Remotion composition id, for example WarmupCollage")
     args = parser.parse_args()
@@ -50,8 +50,8 @@ def main() -> None:
             path.write_text(text)
         comp = re.findall(r"export const ([A-Za-z0-9]+): React\.FC", (dest / "index.tsx").read_text())[-1]
         (dest / "entry.ts").write_text(f'import {{ registerRoot }} from "remotion";\nimport {{ single }} from "../single";\nimport {{ {comp} }} from ".";\nimport {{ DURATION }} from "./timing";\n\nregisterRoot(single("{comp}", {comp} as never, DURATION));\n')
-    old_comp = re.search(r'single\("([A-Za-z0-9]+)"', (dest / "entry.ts").read_text()).group(1)
-    for path in dest.rglob("*.ts*"):
+    old_comp = re.search(r'(?:single\("|filmRoot\()([A-Za-z0-9]+)', (dest / "entry.ts").read_text()).group(1)
+    for path in [*dest.rglob("*.ts*"), *dest.glob("film.json")]:
         text = path.read_text()
         text = text.replace(src_id, args.id).replace(old_comp, args.comp)
         path.write_text(text)

@@ -9,7 +9,7 @@ description: Make elegant typographic reels (1080x1920, 30 fps) in Remotion wher
 
 Every card holds one thought: a word, a thing, or a word with one thing in it. The thing does one small physical action, and that action says what the word says. Nothing else is on the card. The viewer smiles because they understood it themselves, so never explain the joke.
 
-Starter: `studio/src/v4/starter-word-objects/` (five seconds, three cards). Full film: `studio/src/v4/reel230/`. A second film with a voice, its own palette and other objects (pencil, postmark, dial, radiator) is reel 231, once its branch is merged; it also shows letters that change weight and real motion blur. Kit: `studio/src/v4/kits/word-objects.tsx`.
+Starter: `studio/src/v4/starter-word-objects/` (five seconds, three cards). Full film: `studio/src/v4/reel230/`. A second film with a voice, its own palette and other objects (pencil, postmark, dial, radiator) is `studio/src/v4/reel231/`. It was drawn before the kit was ready and runs on its own small code, so take ideas from it and structure from reel 230; it also shows letters that change weight and real motion blur. Kit: `studio/src/v4/kits/word-objects.tsx`.
 
 ## The taste, in numbers
 
@@ -44,7 +44,7 @@ The best objects come back. In reel 230 the bell on "Hi" rings unanswered at the
 
 ## Devices
 
-Do not use one twice the same way in a film, and do not reuse one that a film for the same client already has (reel 230 used those marked *).
+Do not use one twice the same way in a film, and do not reuse one that a film for the same client already has (reel 230 used those marked *; reel 231 a word on a pencil that is sharpened, a smiling line, a jack in the box as the dot of the j, a letter that rolls in, a postmark, a glass dome, a dial, a radiator).
 
 | Device | Fits | How | Frames |
 |---|---|---|---|
@@ -68,14 +68,12 @@ Do not use one twice the same way in a film, and do not reuse one that a film fo
 | Word sags under weight | too much, volume | y offset by a bell curve round one letter | 18 |
 | Crowd thins to one | focus, you | wall of one word empties row by row | 26 |
 
-More, with sources and build notes: `research/taste/FILMS.md` and `STUDY.md`, where they are in the repo.
-
 ## Steps
 
 1. **Copy** (20 min). One thought, about 35 to 45 words without a voice, no digits, no invented results. Offer lines: "Start free." and "Pay only when it works." on two lines, never "pay once".
-2. **Film file.** Copy the starter folder to `studio/src/v4/reel<NN>/`, rename the component in `index.tsx` and `entry.ts` and set `reel` in `film.json`. In `film.json` give each card `id`, `beats`, `ground`, `say` and the frames in `on` at which things happen. Picture, sound and check all read these numbers, so never write one twice. Reading time: a card needs 8 frames plus 7 per word, the last card at least 90. Run the check on the data alone and fix this now (`--short` for tests under 18 s).
+2. **Film file.** `python3 tools/new_reel.py --from word-objects --id <NN>-english-<slug> --comp <Name>` copies the starter to `studio/src/v4/reel<NN>/` and makes `reels/<id>/`. In `film.json` give each card `id`, `beats`, `ground`, `say` and the frames in `on` at which things happen. Picture, sound and check all read these numbers, so never write one twice. Reading time: a card needs 8 frames plus 7 per word, the last card at least 90. Run the check on the data alone and fix this now (`--short` for tests under 18 s).
 3. **Three posters.** Build the hook, the signature moment and the end first and look at them at full size. If one would not hang on a wall, change the idea, not the effects.
-4. **Objects.** Draw flat things in SVG. Render tactile ones with `tools/word_objects_blender.py` (`pip install bpy`), then `tools/word_objects_pack.py <png folder> studio/public/word-objects`. Seen straight from above, light top left, soft shadow to the lower right. Two to five per film.
+4. **Objects.** Draw flat things in SVG. Render tactile ones with `tools/word_objects_blender.py` (`pip install bpy`), then `tools/word_objects_pack.py <png folder> studio/public/word-objects`. Other letters or faces: `tools/word_glyphs.py`. Seen straight from above, light top left, soft shadow to the lower right. Two to five per film.
 5. **Cards.** One component per card, `({f, len})`. Set words with `setWord`, place their ink with `at`, draw with `Type`.
 6. **Sound.** Write `reels/<id>/cues.json`, make the mix.
 7. **Look.** Contact sheet at 5 pictures a second, every transition at full size, every key word for kerning. Give the sheet to a fresh reviewer who has not seen the copy and ask what the film says and where it breaks. Fix the top five. Again on the finished film.
@@ -92,7 +90,7 @@ cd ..
 ffmpeg -i raw.mp4 -i mix.wav -map 0:v -map 1:a -c:v libx264 -preset slow -crf 13 -maxrate 9M -bufsize 18M -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart film.mp4
 ```
 
-First time: `npm install --legacy-peer-deps` in `studio/`, and `python3 -m venv .venv && .venv/bin/pip install numpy scipy pillow pyloudnorm`.
+First time: `bun install` in `studio/`, and `python3 -m venv .venv && .venv/bin/pip install numpy scipy pillow pyloudnorm`.
 
 ## The kit in one minute
 
@@ -106,7 +104,7 @@ First time: `npm install --legacy-peer-deps` in `studio/`, and `python3 -m venv 
 
 ## Sound
 
-No music. A felt pulse and one soft low note per bar carry the film; every event has one small dry sound in D, at the moment of contact. Mute the bed where the film holds its breath: the opening, the signature moment, before the answer. The last chord is the first full chord of the film. Sounds: `bell button key tick thud tap tok paper flap stamp lift peel pop ring slide wood strike flame latch hinge air glow mallet chord`. In a run of letters, sound the first, one or two in between and the last. With a voice: `"beat": false`, effects 15 dB under the words.
+No music. A felt pulse and one soft low note per bar carry the film; every event has one small dry sound in D, at the moment of contact. Mute the bed where the film holds its breath: the opening, the signature moment, before the answer. The last chord is the first full chord of the film. Sounds: `bell button key tick thud tap tok paper flap stamp lift peel pop ring slide wood strike flame latch hinge air glow mallet chord`. In a run of letters, sound the first, one or two in between and the last. With a voice: `"beat": false`, use the sound tool for the effects only and mix the voice over them with `tools/mix.py`, effects 15 dB under the words.
 
 ## Other subjects it suits
 

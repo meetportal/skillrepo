@@ -1,0 +1,457 @@
+[
+ {
+  "text": "Most",
+  "start": 0.1,
+  "end": 0.399,
+  "line": "advice",
+  "frame": 3
+ },
+ {
+  "text": "cold",
+  "start": 0.474,
+  "end": 0.698,
+  "line": "advice",
+  "frame": 14
+ },
+ {
+  "text": "email",
+  "start": 0.773,
+  "end": 1.072,
+  "line": "advice",
+  "frame": 23
+ },
+ {
+  "text": "advice",
+  "start": 1.147,
+  "end": 1.521,
+  "line": "advice",
+  "frame": 34
+ },
+ {
+  "text": "is",
+  "start": 1.595,
+  "end": 1.67,
+  "line": "advice",
+  "frame": 48
+ },
+ {
+  "text": "about",
+  "start": 1.82,
+  "end": 1.969,
+  "line": "advice",
+  "frame": 55
+ },
+ {
+  "text": "words.",
+  "start": 2.044,
+  "end": 2.623,
+  "line": "advice",
+  "frame": 61
+ },
+ {
+  "text": "Shorter.",
+  "start": 2.989,
+  "end": 3.602,
+  "line": "shorter",
+  "frame": 90
+ },
+ {
+  "text": "Friendlier.",
+  "start": 4.304,
+  "end": 4.861,
+  "line": "friendlier",
+  "frame": 129
+ },
+ {
+  "text": "Add",
+  "start": 5.364,
+  "end": 5.439,
+  "line": "joke",
+  "frame": 161
+ },
+ {
+  "text": "a",
+  "start": 5.476,
+  "end": 5.513,
+  "line": "joke",
+  "frame": 164
+ },
+ {
+  "text": "joke.",
+  "start": 5.588,
+  "end": 6.089,
+  "line": "joke",
+  "frame": 168
+ },
+ {
+  "text": "Fine.",
+  "start": 6.38,
+  "end": 7.03,
+  "line": "fine",
+  "frame": 191
+ },
+ {
+  "text": "But",
+  "start": 7.267,
+  "end": 7.392,
+  "line": "arrive",
+  "frame": 218
+ },
+ {
+  "text": "the",
+  "start": 7.467,
+  "end": 7.541,
+  "line": "arrive",
+  "frame": 224
+ },
+ {
+  "text": "words",
+  "start": 7.728,
+  "end": 7.915,
+  "line": "arrive",
+  "frame": 232
+ },
+ {
+  "text": "only",
+  "start": 8.065,
+  "end": 8.289,
+  "line": "arrive",
+  "frame": 242
+ },
+ {
+  "text": "matter",
+  "start": 8.364,
+  "end": 8.738,
+  "line": "arrive",
+  "frame": 251
+ },
+ {
+  "text": "if",
+  "start": 8.812,
+  "end": 8.887,
+  "line": "arrive",
+  "frame": 264
+ },
+ {
+  "text": "they",
+  "start": 8.962,
+  "end": 9.037,
+  "line": "arrive",
+  "frame": 269
+ },
+ {
+  "text": "arrive.",
+  "start": 9.149,
+  "end": 9.64,
+  "line": "arrive",
+  "frame": 274
+ },
+ {
+  "text": "So",
+  "start": 9.981,
+  "end": 10.13,
+  "line": "posters",
+  "frame": 299
+ },
+ {
+  "text": "start",
+  "start": 10.28,
+  "end": 10.504,
+  "line": "posters",
+  "frame": 308
+ },
+ {
+  "text": "with",
+  "start": 10.541,
+  "end": 10.579,
+  "line": "posters",
+  "frame": 316
+ },
+ {
+  "text": "the",
+  "start": 10.654,
+  "end": 10.728,
+  "line": "posters",
+  "frame": 320
+ },
+ {
+  "text": "part",
+  "start": 10.803,
+  "end": 11.027,
+  "line": "posters",
+  "frame": 324
+ },
+ {
+  "text": "nobody",
+  "start": 11.177,
+  "end": 11.476,
+  "line": "posters",
+  "frame": 335
+ },
+ {
+  "text": "makes",
+  "start": 11.551,
+  "end": 11.775,
+  "line": "posters",
+  "frame": 347
+ },
+ {
+  "text": "posters",
+  "start": 11.887,
+  "end": 12.074,
+  "line": "posters",
+  "frame": 357
+ },
+ {
+  "text": "about.",
+  "start": 12.149,
+  "end": 12.555,
+  "line": "posters",
+  "frame": 364
+ },
+ {
+  "text": "Where",
+  "start": 12.705,
+  "end": 12.929,
+  "line": "from",
+  "frame": 381
+ },
+ {
+  "text": "it's",
+  "start": 13.004,
+  "end": 13.153,
+  "line": "from",
+  "frame": 390
+ },
+ {
+  "text": "sent",
+  "start": 13.303,
+  "end": 13.452,
+  "line": "from",
+  "frame": 399
+ },
+ {
+  "text": "from.",
+  "start": 13.602,
+  "end": 13.878,
+  "line": "from",
+  "frame": 408
+ },
+ {
+  "text": "Not",
+  "start": 14.175,
+  "end": 14.399,
+  "line": "main",
+  "frame": 425
+ },
+ {
+  "text": "your",
+  "start": 14.474,
+  "end": 14.624,
+  "line": "main",
+  "frame": 434
+ },
+ {
+  "text": "main",
+  "start": 14.736,
+  "end": 14.848,
+  "line": "main",
+  "frame": 442
+ },
+ {
+  "text": "domain.",
+  "start": 14.923,
+  "end": 15.447,
+  "line": "main",
+  "frame": 448
+ },
+ {
+  "text": "A",
+  "start": 15.744,
+  "end": 15.818,
+  "line": "quiet",
+  "frame": 472
+ },
+ {
+  "text": "quiet",
+  "start": 15.893,
+  "end": 16.192,
+  "line": "quiet",
+  "frame": 477
+ },
+ {
+  "text": "one,",
+  "start": 16.342,
+  "end": 16.649,
+  "line": "quiet",
+  "frame": 490
+ },
+ {
+  "text": "Warmed",
+  "start": 17.033,
+  "end": 17.332,
+  "line": "warm",
+  "frame": 511
+ },
+ {
+  "text": "up",
+  "start": 17.407,
+  "end": 17.482,
+  "line": "warm",
+  "frame": 522
+ },
+ {
+  "text": "before",
+  "start": 17.556,
+  "end": 17.781,
+  "line": "warm",
+  "frame": 527
+ },
+ {
+  "text": "it",
+  "start": 17.855,
+  "end": 17.93,
+  "line": "warm",
+  "frame": 536
+ },
+ {
+  "text": "says",
+  "start": 18.042,
+  "end": 18.155,
+  "line": "warm",
+  "frame": 541
+ },
+ {
+  "text": "anything.",
+  "start": 18.379,
+  "end": 18.724,
+  "line": "warm",
+  "frame": 551
+ },
+ {
+  "text": "Then",
+  "start": 19.169,
+  "end": 19.393,
+  "line": "write",
+  "frame": 575
+ },
+ {
+  "text": "write",
+  "start": 19.468,
+  "end": 19.692,
+  "line": "write",
+  "frame": 584
+ },
+ {
+  "text": "whatever",
+  "start": 19.879,
+  "end": 20.066,
+  "line": "write",
+  "frame": 596
+ },
+ {
+  "text": "you",
+  "start": 20.141,
+  "end": 20.216,
+  "line": "write",
+  "frame": 604
+ },
+ {
+  "text": "like.",
+  "start": 20.29,
+  "end": 20.713,
+  "line": "write",
+  "frame": 609
+ },
+ {
+  "text": "Mailinfra",
+  "start": 21.257,
+  "end": 21.93,
+  "line": "brand",
+  "frame": 638
+ },
+ {
+  "text": "sets",
+  "start": 22.004,
+  "end": 22.229,
+  "line": "brand",
+  "frame": 660
+ },
+ {
+  "text": "it",
+  "start": 22.266,
+  "end": 22.303,
+  "line": "brand",
+  "frame": 668
+ },
+ {
+  "text": "up.",
+  "start": 22.378,
+  "end": 22.701,
+  "line": "brand",
+  "frame": 671
+ },
+ {
+  "text": "Start",
+  "start": 22.847,
+  "end": 23.146,
+  "line": "start",
+  "frame": 685
+ },
+ {
+  "text": "free",
+  "start": 23.296,
+  "end": 23.67,
+  "line": "start",
+  "frame": 699
+ },
+ {
+  "text": "at",
+  "start": 23.745,
+  "end": 23.894,
+  "line": "start",
+  "frame": 712
+ },
+ {
+  "text": "mailinfra.co",
+  "start": 23.969,
+  "end": 25.301,
+  "line": "start",
+  "frame": 719
+ },
+ {
+  "text": "Only",
+  "start": 25.521,
+  "end": 25.746,
+  "line": "pay",
+  "frame": 766
+ },
+ {
+  "text": "pay",
+  "start": 25.895,
+  "end": 26.12,
+  "line": "pay",
+  "frame": 777
+ },
+ {
+  "text": "when",
+  "start": 26.194,
+  "end": 26.269,
+  "line": "pay",
+  "frame": 786
+ },
+ {
+  "text": "it",
+  "start": 26.344,
+  "end": 26.419,
+  "line": "pay",
+  "frame": 790
+ },
+ {
+  "text": "works.",
+  "start": 26.493,
+  "end": 26.995,
+  "line": "pay",
+  "frame": 795
+ }
+]

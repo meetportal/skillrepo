@@ -46,3 +46,7 @@ PHOTO SCANS (reels 222 and 223, all CC0 1.0, fetched by tools/phone_assets.py, n
 WORD OBJECTS (skill motion-word-objects, reel 230)
 - Archivo, Instrument Serif, Bodoni Moda, Alfa Slab One, Pixelify Sans, Anton, JetBrains Mono: SIL Open Font License 1.1; Permanent Marker: Apache License 2.0 (npm @fontsource, licences in studio/public/word-objects/licences)
 - Bell, slot, tin, level and match are modelled and rendered by tools/word_objects_blender.py; fingerprint by tools/word_objects_print.py (it is generated, nobody's finger); all sounds synthesised by tools/word_objects_sound.py
+
+WORD OBJECTS (skill motion-word-objects, reel 231)
+- Inter Tight and Newsreader, SIL Open Font License 1.1 (outlines in studio/src/v4/reel231/glyphs.json, licences in studio/public/word-objects/licences)
+- All objects and sounds are made by the code of the reel; the voice is cut from tracks already in this repo
