@@ -1,5 +1,5 @@
 import words from "../../../public/vo/243-english-dot-and-line/words.json";
-import { arc, circle, clamp, cues, dot, ease, film, letterOf, line, lockup, mix, Path, pluck, ride, say, spell, steps, wire } from "../kits/dot-and-line/core";
+import { arc, circle, clamp, cues, dent, dot, ease, film, hop, inkOf, knock, letterOf, line, lockup, mix, Path, ride, say, spell, steps, wire } from "../kits/dot-and-line/core";
 
 /** The road between two people. One line for the whole film: it is the inbox, the filter, the road, and at the end the l between the two dots of the name. */
 const FRAMES = 840;
@@ -7,57 +7,59 @@ const type = { font: "figtree", size: 68, wght: 500, track: -0.018 };
 const w = cues(words);
 const at = (n: number, k = 0) => w(n)[k]!;
 const LEFT = 84;
-const R = 58, r = 28, X = 664, YOU = LEFT + R, THEM = 1010 - R, ROAD = 980, AXIS = ROAD - 4 - R;
+const R = 58, r = 28, X = 664, YOU = LEFT + R, THEM = 1080 - LEFT - R, ROAD = 1020, AXIS = ROAD - 4 - R;
 
 const F = {
-  filter: at(3, 1), send: at(4), hit: at(4) + 17, again: at(4, 4) + 3, go: at(5) - 2, shrink: at(5, 2), drop: at(5) + 9,
-  push: at(6) + 1, email: at(7, 3), fall: at(8, 1) - 2, land: at(8, 1) + 12, roll: at(8, 4), arrive: at(8, 6) + 22, name: at(9), nod: at(11, 6) - 2,
+  filter: at(3, 1), send: at(4), hit: at(4) + 17, again: at(4, 4) + 3, go: at(5) - 2, shrink: at(5, 2), drop: at(5, 4) + 16,
+  back: at(6) - 3, draw: at(6, 2) - 6, reach: at(6, 6) - 5, email: at(7, 3), fall: at(8, 1) - 2, land: at(8, 1) + 12, roll: at(8, 4), arrive: at(8, 6) + 22, name: at(9), works: at(11, 6) - 5,
 };
-const CHECK = 246, BIG = 268, SMALL = 13;
+const CHECK = 246, HALO = 236, SMALL = 13, HUB = LEFT + HALO, WHERE = 0.5 + (R + 4) / 2600;
 const RING = [540, AXIS, 236] as const;
 
 // the line as a stiff rod: where its middle is and how it leans. -90 stands, 0 lies.
-const rodX = steps(X, [[F.go, 24, CHECK, "hand"], [F.push, 14, X, "land"]]);
+const rodX = steps(X, [[F.go, 24, CHECK, "hand"], [F.back, 18, X, "glide"]]);
 const lean = (f: number) => {
   const t = ease("fall", f, F.fall, F.land - F.fall), b = clamp((f - F.land) / 9);
-  const loom = steps(0, [[F.go + 14, 26, -5, "hand"], [F.push - 2, 10, 0, "soft"]])(f);
+  const loom = steps(0, [[F.go + 14, 26, -5, "hand"], [F.back, 12, 0, "soft"]])(f);
   return -90 + loom + 90 * t - (f > F.land ? 3.2 * Math.sin(Math.PI * b) : 0);
 };
 const rod = (f: number): Path => {
   const a = (lean(f) * Math.PI) / 180, l = 1300, x = rodX(f);
   let p = line([x - l * Math.cos(a), ROAD - l * Math.sin(a)], [x + l * Math.cos(a), ROAD + l * Math.sin(a)]);
-  if (f >= F.hit && f < F.again) p = pluck(p, f, F.hit, 32, 0.52);
-  if (f >= F.again && f < F.go) p = pluck(p, f, F.again, 18, 0.52, 6);
-  if (f >= F.push && f < F.fall) p = pluck(p, f, F.push + 12, 9, 0.5, 6);
+  if (f >= F.hit && f < F.again) p = knock(p, f, F.hit, -46, WHERE);
+  if (f >= F.again && f < F.go) p = knock(p, f, F.again, -30, WHERE);
+  // the wall reaches out, touches the new ring once, and is satisfied
+  if (f >= F.reach && f < F.fall) p = dent(p, WHERE, (X - HUB - HALO - 12) * steps(0, [[F.reach, 9, 1, "hand"], [F.reach + 13, 14, 0, "glide"]])(f), 0.17);
   return p;
 };
 
 const end = lockup({
-  at: F.name, end: FRAMES, x: LEFT, align: "l", y: 850, size: 256, small: 68, hide: [3], bare: [2, 4], letters: spell(F.name + 14, 3, 2),
+  at: F.name, end: FRAMES, x: LEFT, align: "l", y: 850, size: 232, small: 68, hide: [3], bare: [2, 4], letters: spell(F.name + 14, 3, 2),
   addressAt: w(10), offer: "You don't pay until it works.", offerAt: [0, 2, 4, 6, 8, 10].map((k) => at(11, 1) - 4 + k),
 });
 const name = end[0]!, i1 = letterOf(name, type, 2).tip, i2 = letterOf(name, type, 4).tip, l = letterOf(name, type, 3);
+const stop = { x: inkOf(name, type).x1 + 34, y: 850 - 19 };
+const home = hop([stop, i2], { at: F.works, len: 17, h: 190 });
 const lx = (l.x0 + l.x1) / 2;
-
-const nod = (f: number, y: number) => [{ at: f, len: 6, y: y - 26 }, { at: f + 6, len: 6, y, ease: "fall" as const }];
 
 const you = dot({ x: YOU, y: AXIS, r: 0 }, [
   { at: at(2, 1), len: 12, r: R, ease: "land" },
   { at: F.shrink, len: 22, ease: "hand", r: SMALL, x: LEFT + SMALL },
-  { at: F.push, len: 14, ease: "land", r: BIG, x: LEFT + BIG },
+  { at: F.back + 2, len: 18, ease: "glide", x: HUB, r: 30 },
+  { at: F.draw + 16, len: 12, ease: "land", r: R },
   { at: at(7) - 14, len: 24, ease: "hand", r: R, x: YOU },
   { at: F.land, len: 4, y: AXIS - 18 }, { at: F.land + 4, len: 5, y: AXIS, ease: "fall" },
   { at: F.name - 4, len: 22, ease: "hand", arc: 120, x: i1.x, y: i1.y }, { at: F.name + 2, len: 20, ease: "hand", r: i1.r },
-  ...nod(F.nod + 15, i1.y),
 ]);
-const them = dot({ x: THEM, y: AXIS, r: 0 }, [
+const them = dot({ x: THEM, y: AXIS, r: 0, ring: 10 }, [
   { at: at(1, 7), len: 12, r: R, ease: "land" },
   { at: at(1, 9), len: 6, y: AXIS - 46 }, { at: at(1, 9) + 6, len: 6, y: AXIS, ease: "fall" },
   { at: at(2, 3), len: 5, r: R * 1.16 }, { at: at(2, 3) + 5, len: 9, r: R },
   { at: F.land + 1, len: 5, y: AXIS - 26 }, { at: F.land + 6, len: 6, y: AXIS, ease: "fall" },
-  { at: F.arrive + 8, len: 0, accent: 1 }, { at: F.arrive, len: 5, y: AXIS - 34 }, { at: F.arrive + 5, len: 7, y: AXIS, ease: "fall" },
-  { at: F.name - 4, len: 22, ease: "hand", arc: -120, x: i2.x, y: i2.y }, { at: F.name + 2, len: 20, ease: "hand", r: i2.r },
-  ...nod(F.nod, i2.y),
+  { at: F.arrive + 9, len: 0, accent: 1, ring: 0 }, { at: F.arrive, len: 5, y: AXIS - 34 }, { at: F.arrive + 5, len: 7, y: AXIS, ease: "fall" },
+  // it waits behind the name like a full stop, and takes its place on the i when it works
+  { at: F.name - 2, len: 20, ease: "hand", arc: 60, x: stop.x, y: stop.y }, { at: F.name + 2, len: 18, ease: "hand", r: 19 },
+  { at: F.works, len: 0, on: home }, { at: F.works + 6, len: 10, r: i2.r },
 ]);
 const first = dot({ x: YOU, y: AXIS, r: 0, accent: 1 }, [
   { at: F.send, len: 6, r },
@@ -80,19 +82,19 @@ const mail = dot({ x: YOU, y: AXIS, r: 0, accent: 1 }, [
 const read = dot({ x: THEM - R - r + 4, y: SIT, r: 0, accent: 1 }, [
   { at: F.arrive, len: 0, r },
   { at: F.arrive, len: 8, ease: "soft", on: (f) => ({ x: THEM, y: them(f).y }), r: R },
-  { at: F.arrive + 8, len: 0, r: 0 },
+  { at: F.arrive + 9, len: 0, r: 0 },
 ]);
 
 // what lies in the inbox: three small dots that fall into the bowl before it closes, and out of it when it springs open
 const SWAP = at(2) - 20;
 const road = wire(line([-120, 900], [1200, 900]), [
-  { at: -14, len: 32, ease: "hand", how: "curl", to: arc(540, 930, 330, -90, -450) },
+  { at: -14, len: 32, ease: "hand", how: "curl", to: arc(540, 970, 316, -90, -450) },
   { at: at(1) - 2, len: 26, ease: "hand", to: arc(...RING, -90, -450) },
   { at: SWAP, len: 0, to: circle(...RING, 0) },
   { at: F.filter - 2, len: 15, ease: "soft", how: "curl", to: rod },
   { at: F.name - 2, len: 22, ease: "hand", how: "curl", to: line([lx, l.y1], [lx, l.y0]), w: l.x1 - l.x0 },
 ], { w: 8, cap: "butt" });
-const seat = (k: number) => (f: number) => { const q = road(f), d = k * 0.0355 * (330 / Math.min(330, f < 40 ? 330 : (road(f).path[0]![1] < AXIS ? AXIS - road(f).path[0]![1] : RING[2]))); return f < SWAP ? ride(q.path, 0.5 + d, 22) : ride(q.path, 0.25 - d, 22, 8, -1); };
+const seat = (k: number) => (f: number) => { const q = road(f), d = k * 0.0355 * (316 / Math.min(316, f < 40 ? 316 : (road(f).path[0]![1] < AXIS ? AXIS - road(f).path[0]![1] : RING[2]))); return f < SWAP ? ride(q.path, 0.5 + d, 22) : ride(q.path, 0.25 - d, 22, 8, -1); };
 const letter = (k: number, n: number) => dot({ x: 540 + k * 90, y: 150 - n * 190, r: 22 }, [
   { at: -9 + n * 3, len: 20, ease: "fall", on: seat(k) },
   { at: F.filter - 3, len: 19 + n, ease: "fall", x: 540 + k * 60, y: 2000 },
@@ -104,7 +106,7 @@ export const score = film({
   light: { ground: "#F2EEE5", ink: "#15233D" }, dark: { ground: "#15233D", ink: "#F2EEE5" }, accent: "#FF6B4A", start: "light",
   type,
   floods: [{
-    at: F.filter + 2, how: "half", rim: "road", to: "dark", then: "light", until: F.name + 14,
+    at: F.filter + 2, how: "half", rim: "road", hug: [F.filter + 14, F.name - 6], to: "dark", then: "light", until: F.name + 14,
     edge: (f) => ({
       x: f < F.go ? mix(1100, X, ease("fall", f, F.filter + 2, 12)) : rodX(f),
       y: ROAD + 1000 * ease("fall", f, F.name - 6, 20), a: lean(f),
@@ -128,8 +130,10 @@ export const score = film({
   front: ["you", "them", "read"],
   wires: {
     road,
+    // the part it checks: one clean ring round you, drawn while it is said, taken in when the wall has seen it
+    halo: wire((f) => circle(you(f).x, AXIS, f < at(7) - 14 ? HALO : mix(HALO, R - 4, ease("hand", f, at(7) - 14, 22)), 0), [], { w: 8, draw: [[F.draw, F.draw + 24, 0, 1], [at(7) + 8, at(7) + 8, 1, 1]] }),
   },
-  allow: [[F.filter - 3, F.filter + 1, "the ring springs open"], [F.push - 1, F.push + 8, "the wall is pushed off the first word"]],
+  allow: [[F.filter - 3, F.filter + 1, "the ring springs open"], [F.back, F.back + 14, "the wall leaves the first word"]],
   sounds: [
     { f: 0, s: "draw", note: "A3", to: "D4", len: 17, db: -27 },
     ...[11, 14, 17].map((f, i) => ({ f, s: "tap", note: ["D4", "F#4", "A4"][i], db: -24 })),
@@ -150,9 +154,10 @@ export const score = film({
     { f: F.drop, s: "stretch", note: "B4", to: "B3", len: 17, db: -31 },
     { f: F.drop + 26, s: "tick", note: "B3", db: -31 },
     { f: F.shrink, s: "stretch", note: "F#4", to: "B2", len: 20, db: -28 },
-    { f: F.push, s: "stretch", note: "G2", to: "G3", len: 10, db: -26 },
-    { f: F.push + 9, s: "deep", note: "G2", db: -14 },
-    { f: F.push + 12, s: "pluck", note: "D3", db: -20 },
+    { f: F.draw, s: "draw", note: "G3", to: "D4", len: 24, db: -26 },
+    { f: F.draw + 24, s: "glass", note: "G4", db: -21 },
+    { f: F.reach + 9, s: "tap", note: "D4", db: -20 },
+    { f: F.reach + 9, s: "glass", note: "B4", db: -28 },
     { f: F.email, s: "pop", note: "D5", db: -24 },
     { f: F.fall + 5, s: "air", len: 14, db: -33 },
     { f: F.land, s: "deep", note: "D2", db: -11 },
@@ -163,14 +168,14 @@ export const score = film({
     { f: F.arrive, s: "glass", note: "D5", db: -18 },
     { f: F.name - 2, s: "stretch", note: "D3", to: "D4", len: 20, db: -30 },
     { f: F.name + 17, s: "tap", note: "D4", db: -22 },
-    { f: F.name + 19, s: "tap", note: "A4", db: -23 },
-    { f: F.nod + 12, s: "tap", note: "A4", db: -23 },
-    { f: F.nod + 27, s: "tap", note: "D4", db: -22 },
+    { f: F.name + 18, s: "tap", note: "A4", db: -25 },
+    { f: F.works, s: "pop", note: "A4", db: -26 },
+    { f: F.works + 17, s: "glass", note: "D5", db: -17 }, { f: F.works + 17, s: "tap", note: "D4", db: -21 },
   ],
   bed: [
     { from: 0, to: F.filter + 14, chord: ["D2", "A2", "F#3"], db: -36, fall: 8 },
-    { from: F.filter + 10, to: F.push, chord: ["B1", "F#2", "D3"], db: -37, bright: 0.2 },
-    { from: F.push - 10, to: F.land, chord: ["G2", "D3", "B3"], db: -36 },
+    { from: F.filter + 10, to: F.draw, chord: ["B1", "F#2", "D3"], db: -37, bright: 0.2 },
+    { from: F.draw - 10, to: F.land, chord: ["G2", "D3", "B3"], db: -36 },
     { from: F.land - 4, to: F.name + 10, chord: ["D2", "A2", "E3", "F#3"], db: -34 },
     { from: F.name - 10, to: FRAMES, chord: ["D2", "A2", "D3", "F#3"], db: -35, fall: 40 },
   ],

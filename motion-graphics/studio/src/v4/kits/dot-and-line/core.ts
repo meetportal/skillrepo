@@ -320,6 +320,12 @@ export const dent = (p: Path, where: number, amp: number, wide = 0.3): Path => p
   return [x + q.nx * h, y + q.ny * h];
 });
 
+/** Something hits the line at one place: a dent as deep as `amp` that swings out within about 20 frames, the rest of the line stays still. For long lines and walls, where `pluck` would bend everything a little. */
+export const knock = (p: Path, f: number, at: number, amp = 40, where = 0.5, wide = 0.14, period = 8): Path => {
+  const u = f - at;
+  return u <= 0 || u > 26 ? p : dent(p, where, amp * Math.sin((TAU * u) / period) * Math.exp(-u / 6) * (1 - lin(u, 18, 26)), wide);
+};
+
 // ---------------------------------------------------------------- forces
 export type Motion = Fn<P> & { hits: number[]; end: number };
 const motion = (fn: Fn<P>, hits: number[], end: number): Motion => Object.assign(fn, { hits: hits.map(Math.round), end: Math.round(end) });
@@ -460,7 +466,7 @@ export type Flood = { at: number; to: Side; len?: number } & (
   | { /** a dot grows over the whole frame. The dot is hidden from `at` on and grows back at `back` */ how?: "open"; from: string | P; back?: number }
   | { /** the old ground shrinks into a dot of the film and is that dot from then on */ how: "close"; into: string }
   | { /** a straight edge runs across. angle 0 moves to the right, 90 down */ how: "wipe"; angle?: number }
-  | { /** the new ground lies on one side of a line that moves as you like: a point of it and its direction in degrees; the new ground is on its right hand. Until `until`; then the frame belongs to `then` */ how: "half"; edge: Fn<P & { a: number }>; until: number; then: Side; /** a line of the film that lies on the edge: it is drawn on the old side only, so the edge stays one clean line */ rim?: string }
+  | { /** the new ground lies on one side of a line that moves as you like: a point of it and its direction in degrees; the new ground is on its right hand. Until `until`; then the frame belongs to `then` */ how: "half"; edge: Fn<P & { a: number }>; until: number; then: Side; /** a line of the film that lies on the edge: it is drawn on the old side only, so the edge stays one clean line */ rim?: string; /** from and to frame: the edge is that line itself, with every bend and swing it makes. The line must run past the frame at both ends */ hug?: [number, number] }
 );
 export type View = { x: number; y: number; s: number };
 /** A camera that trails something softly: `lag` frames behind, `lead` frames ahead of it. */

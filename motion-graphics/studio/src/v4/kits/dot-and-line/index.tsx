@@ -116,8 +116,11 @@ export const Play: FC<PlayProps> = ({ score, under, over, frame, at }) => {
     const cover = (x: number, y: number) => Math.max(...[[0, 0], [1080, 0], [0, 1920], [1080, 1920]].map(([a, b]) => Math.hypot(a! - x, b! - y))) + 8;
     tint = next.ground;
     if (q.how === "half") {
-      const e = q.edge(f), p = toScreen(v, e);
-      shape = <rect x={-4000} y={0} width={8000} height={4000} transform={`translate(${n2(p.x)} ${n2(p.y)}) rotate(${n2(e.a)})`} />;
+      const e = q.edge(f), p = toScreen(v, e), rim = q.rim ? score.wires?.[q.rim] : undefined;
+      if (rim && q.hug && f >= q.hug[0] && f < q.hug[1]) {
+        const pts = rim(f).path.map(([x, y]) => toScreen(v, { x, y })), a = pts[0]!, b = pts[pts.length - 1]!, d = Math.hypot(b.x - a.x, b.y - a.y) || 1, nx = (-(b.y - a.y) / d) * 4000, ny = ((b.x - a.x) / d) * 4000;
+        shape = <path d={`M${[...pts, { x: b.x + nx, y: b.y + ny }, { x: a.x + nx, y: a.y + ny }].map((o) => `${n2(o.x)} ${n2(o.y)}`).join("L")}Z`} />;
+      } else shape = <rect x={-4000} y={0} width={8000} height={4000} transform={`translate(${n2(p.x)} ${n2(p.y)}) rotate(${n2(e.a)})`} />;
     } else if (q.how === "wipe") {
       const a = q.angle ?? 0, r = (a * Math.PI) / 180, w = Math.abs(1080 * Math.cos(r)) + Math.abs(1920 * Math.sin(r)), t = g.t * g.t * (3 - 2 * g.t);
       shape = <rect x={-w / 2 - 4000} y={-3000} width={4000 + t * w} height={6000} transform={`translate(540 960) rotate(${a})`} />;
