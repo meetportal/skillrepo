@@ -36,7 +36,7 @@ Examples, each with `STORYBOARD.md` and `sheet.jpg` in its `reels` folder and it
 | Sentence | one left edge at x 84, first baseline y 500, two lines, three only if the lines are short; or below the shapes, first baseline near y 1190; or centred on 540 in the whole film, never both |
 | Axis of the shapes | y 900 to 980; a road or floor 58 px lower |
 | Air | 40 px between a word and any shape; a word inside a shape has the same air left and right |
-| Lines | 8 px, fine 6, strong 14; the same at every zoom (a thick line that plays an object: divide by the zoom) |
+| Lines | 8 px, fine 6, strong 14; the same at every zoom (so where something lies on a line while the camera is close, half the weight counts divided by the zoom, `ride(path, t, r, 8 / s)`; the same for a thick line that plays an object) |
 | Dots | party 50 to 64 radius, message 24 to 30, crowd 14 to 22, resting never under 9; made small on purpose 13 to 16 |
 | Rings | 230 to 320 radius when a ring is the picture, weight 8 |
 | Arrival of a dot | `land`, 12 frames; small move `soft` 14; journey `hand` or `pen` 20 to 36, across a changing landscape with the camera up to 70; gravity `fall` 12 to 18 |
@@ -195,12 +195,12 @@ montage /tmp/s/*.jpg -tile 12x -geometry 160x+4+4 -background '#888' /tmp/sheet.
 .venv/bin/python tools/flow_sound.py reels/300-english-my-film/film.json --out out/v4/300-english-my-film_mix.wav [--voice studio/public/vo/300-english-my-film/vo.wav]
 FLAT=1 tools/flow_render.sh src/v4/reel300/entry.ts MyFilm <frames> 300-english-my-film my-film-v1 [draft]     # the final needs the mix
 .venv/bin/python tools/flashes.py out/v4/300-english-my-film_draft.mp4        # must list none
-.venv/bin/python tools/qa.py --shots shots.json --out /tmp/qa out/v4/300-english-my-film_draft.mp4       # shots.json: [{"id": "a", "from": 0, "to": 65, "what": "ring"}, ...]; look at pops and judder
+.venv/bin/python tools/qa.py --shots shots.json --out /tmp/qa out/v4/300-english-my-film_draft.mp4       # shots.json: [{"id": "a", "from": 0, "to": 65, "what": "ring"}, ...]; only pops and judder count here; its unsafe frames are lines that run off the frame on purpose
 ```
 
 Order: score, `flow_sound.py`, then the draft; with a mix it is also written as `<id>_draft-sound.mp4`. Without a voice put the screen words into `script.json`. Names of sounds: head of `tools/flow_sound.py`.
 
-`dot_film.ts` walks through every frame: jumps, shape on sentence, sentence on sentence, sizes, digits, two accents, dots that cut into each other, too many lines, empty frames, sounds without movement. FAULT must go, or be allowed with a reason: `allow: [[230, 234, "the ring springs open"]]`. A NOTE is a question.
+`dot_film.ts` walks through every frame: jumps, shape on sentence, sentence on sentence, sizes, digits, two accents, dots that cut into each other, too many lines, empty frames, sounds without movement. FAULT must go, or be allowed with a reason: `allow: [[230, 234, "the ring springs open"]]`. A NOTE is a question. `flow_check.py` lists strong brightness changes for information; only its FAULT lines count.
 
 Honest times on 4 cores without a graphics card: test under a second, sheet of 50 stills 20 to 45 s, draft 30 to 60 s, final with both copies 1 to 2 minutes. A film takes one to three hours, nearly all of it looking.
 
