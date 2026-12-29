@@ -1,0 +1,50 @@
+[
+ {
+  "id": "far",
+  "from": 0,
+  "to": 81,
+  "what": "Sent, seen from far"
+ },
+ {
+  "id": "spam",
+  "from": 82,
+  "to": 182,
+  "what": "Sent to spam"
+ },
+ {
+  "id": "dive",
+  "from": 183,
+  "to": 299,
+  "what": "into the at sign"
+ },
+ {
+  "id": "domain",
+  "from": 300,
+  "to": 433,
+  "what": "real domain, at risk"
+ },
+ {
+  "id": "change",
+  "from": 434,
+  "to": 535,
+  "what": "-mail, warmed up"
+ },
+ {
+  "id": "inbox",
+  "from": 536,
+  "to": 611,
+  "what": "Sent to inbox"
+ },
+ {
+  "id": "reply",
+  "from": 612,
+  "to": 667,
+  "what": "someone is typing"
+ },
+ {
+  "id": "end",
+  "from": 668,
+  "to": 839,
+  "what": "offer and name"
+ }
+]
