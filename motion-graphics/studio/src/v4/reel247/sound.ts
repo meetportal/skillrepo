@@ -12,7 +12,7 @@ add(4, "air", "D4", -31, { len: 8, pan: -0.4 });
 ["D4", "F#4", "A4"].forEach((n, i) => add(T.send + 6 + i * 2, "tick", n, -30, { pan: 0.3 - i * 0.3 })); add(T.send + 5, "air", "D4", -30, { len: 12 });
 add(T.cold + 4, "air", "D4", -29, { len: 10, pan: 0.4 }); add(T.cold + 3, "draw", "A3", -31, { len: 16, to: "E3" });
 add(T.mail + 6, "tap", "A3", -27);
-["F#4", "A4", "B4"].forEach((n, i) => add(T.from + 11 + i * 3, "tick", n, -31, { pan: 0.3 - i * 0.15 }));
+["F#4", "A4", "B4"].forEach((n, i) => add(T.from + 12 + i * 3, "tick", n, -31, { pan: 0.3 - i * 0.15 }));
 add(T.home + 5, "air", "D4", -27, { len: 12, pan: -0.3 });
 // the pulse: runs with the posters, stops when the wall is to be read
 const pulse = (from: number, to: number, step: number) => { for (let f = from, i = 0; f < to - 2; f = from + ++i * step) if (i % 2) add(Math.round(f), "rim", "D4", -33, { pan: 0.15 }); else add(Math.round(f), "hat", "D4", -39, { pan: -0.15 }); };
@@ -46,7 +46,7 @@ const bed = [
   { from: T.mail - 6, to: T.home + 20, chord: ["G2", "D3", "A3"], db: -36, bright: 0.28 },
   { from: T.home, to: T.fall, chord: ["D2", "A2", "F#3"], db: -35, bright: 0.3, fall: 6 },
   { from: T.slide + 6, to: T.off + 12, chord: ["G2", "D3", "B3"], db: -35, bright: 0.3, fade: 24, fall: 3 },
-  { from: T.end + 4, to: 784, chord: ["D2", "A2", "F#3", "D4"], db: -34, bright: 0.32, fade: 20, fall: 24 },
+  { from: T.end + 4, to: 780, chord: ["D2", "A2", "F#3", "D4"], db: -34, bright: 0.32, fade: 20, fall: 24 },
 ];
 const file = process.argv[2]!, film = JSON.parse(readFileSync(file, "utf8"));
 writeFileSync(file, JSON.stringify({ ...film, bed, sounds: out.sort((a, b) => a.f - b.f) }, null, 1) + "\n");

@@ -1,4 +1,4 @@
-import { bar, diamond, disc, Film, quarter, Shape, Words } from "../kits/shape-posters/data";
+import { bar, diamond, disc, Film, Shape, Words } from "../kits/shape-posters/data";
 
 /** A series of posters, one word each. Hung side by side they are one sentence, and one of them has to go.
  *  dark = home, lilac = the cold side, lime = the light that is on, white = paper. */
@@ -15,12 +15,12 @@ const house = (id: string, x: number, w: number, eaves: number, fill: string, d:
 ];
 const HOME = { w: 8.6, eaves: 11.2, door: { x: 5.7, w: 2.1, h: 5, fill: "lime" } };
 /** the run gets shorter from poster to poster, then "home." breathes */
-export const T = { send: 40, cold: 82, mail: 122, from: 160, home: 198, wall: 304, fall: 378, slide: 432, into: 492, off: 576, end: 634 };
+export const T = { send: 40, cold: 82, mail: 122, from: 160, home: 198, wall: 304, fall: 368, slide: 422, into: 482, off: 566, end: 630 };
 export const LIGHTS = [T.end + 58, T.end + 94];
 
 export const film: Film = {
   id: "247-english-shape-posters",
-  frames: 784,
+  frames: 780,
   face: "host",
   palette: { dark: "#0B3B3C", lilac: "#C3B1F5", lime: "#DDF247", white: "#F4F5EF", wall: "#D8DCCF" },
   posters: [
@@ -63,8 +63,8 @@ export const film: Film = {
       // the seal goes into the corner and pushes the rings out, one after the other
       name: "from", at: T.from, len: 15, ground: "lilac", leave: { lid: "top", letter: "bottom", flap: "bottom" },
       shapes: [
-        ...([[10.7, "dark"], [7.6, "white"], [5, "dark"]] as const).map(([r, c], i) => ({ ...quarter(`f${4 - i}`, 0, 16, r, "tr", c), shift: [-r, r] as [number, number], delay: 8 - i * 3 })),
-        { ...quarter("f1", 0, 16, 2.9, "tr", "lime"), from: "seal" },
+        ...([[10.7, "dark"], [7.6, "white"], [5, "dark"]] as const).map(([r, c], i) => ({ ...disc(`f${4 - i}`, 0, 16, r, c), from: "point", delay: 9 - i * 3 })),
+        { ...disc("f1", 0, 16, 2.9, "lime"), from: "seal" },
       ],
       type: [word("from", "dark", T.from + 8)],
     },
@@ -75,8 +75,8 @@ export const film: Film = {
       type: [word("home.", "dark", T.home + 9), small("Your main domain.", 5.05, "dark", T.home + 30), small("Where the invoices live.", 5.8, "dark", T.home + 55)],
     },
     {
-      name: "next door", at: T.into - 60, len: 0, ground: "lime",
-      shapes: [...house("h", -6.1, HOME.w, HOME.eaves, "dark", HOME.door), ...house("n", 3.7, 7.2, 12.1, "lilac", { x: 2.6, w: 2, h: 4.9, fill: "lime" })],
+      name: "next door", at: T.into - 60, len: 0, ground: "lilac",
+      shapes: [...house("h", -6.1, HOME.w, HOME.eaves, "dark", HOME.door), ...house("n", 3.7, 7.2, 12.1, "white", { x: 2.6, w: 2, h: 4.9, fill: "lime" })],
       acts: [
         { id: "ndoor", at: T.off, len: 2, to: { fill: "dark" } }, { id: "ndoor", at: T.off + 5, len: 2, to: { fill: "lime" } },
         { id: "ndoor", at: T.off + 11, len: 2, to: { fill: "dark" } },
@@ -87,15 +87,15 @@ export const film: Film = {
       // in through the dark door: the same street at night
       name: "mailinfra", at: T.end, len: 18, ground: "dark", groundFrom: "ndoor", groundOver: true, leave: { "*": "stay" },
       shapes: [
-        ...house("h", -2.1, 4, 11.2, "white", { x: 2.55, w: 1, h: 4.1, fill: "lime" }),
-        ...house("a", 2.8, 2.5, 11.6, "lilac", { x: 0.8, w: 0.9, h: 3.7, fill: "dark" }),
-        ...house("b", 5.65, 4.4, 10.9, "lilac", { x: 1.5, w: 1.25, h: 4.7, fill: "dark" }),
+        ...house("h", -2.1, 4, 11.2, "lilac", { x: 2.55, w: 1, h: 4.1, fill: "lime" }),
+        ...house("a", 2.8, 2.5, 11.6, "white", { x: 0.8, w: 0.9, h: 3.7, fill: "dark" }),
+        ...house("b", 5.65, 4.4, 10.9, "white", { x: 1.5, w: 1.25, h: 4.7, fill: "dark" }),
       ].map((s) => ({ ...s, shift: [0, 8] as [number, number], delay: 7 + "hab".indexOf(s.id[0]!) * 4 })),
       // the small one opens at once, the big one takes its time
       acts: [["adoor", LIGHTS[0]], ["bdoor", LIGHTS[1]]].map(([id, at]) => ({ id: id as string, at: at as number, len: 3, to: { fill: "lime" } })),
       type: [
-        word("Mailinfra", "white", T.end + 10, { size: 256 }), small("builds the house next door.", 4.95, "white", T.end + 20),
-        small("Start free at mailinfra.co", 6.4, "lime", T.end + 34, { size: 82 }), small("Pay only when it works.", 7.15, "white", T.end + 46),
+        word("Mailinfra", "white", T.end + 10, { size: 256 }), small("builds the house next door.", 4.95, "white", T.end + 20, { size: 64 }),
+        small("Start free at mailinfra.co", 6.4, "lime", T.end + 34, { size: 88 }), small("Pay only when it works.", 7.15, "white", T.end + 46, { size: 64 }),
       ],
     },
   ],
