@@ -1,0 +1,8 @@
+{
+ "title": "Living type: waiting",
+ "language": "english",
+ "voice_name": "Jade",
+ "source": "whole sentences from reel 144, see voice-cut.json",
+ "lines": ["Sending...", "Still sending...", "Waiting for replies that never load.", "Everything went out from your main domain.", "At once.", "So the filter put it in spam.", "Separate sending domains for cold email.", "A little each day.", "You have a reply.", "Mailinfra does the loading for you.", "Start free at mailinfra.co."],
+ "screen_only": "Pay only when it works."
+}
