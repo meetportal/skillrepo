@@ -64,7 +64,7 @@ export const Sentence: FC<{ f: number; q: Say; type: Style; c: Inks }> = ({ f, q
           const index = r.char + g.i;
           if (q.hide?.includes(index)) return null;
           const word = r.first + (r.text.slice(0, g.i).match(/ /g) ?? []).length;
-          const at = Array.isArray(q.at) ? q.at[Math.min(word, q.at.length - 1)]! : q.at + word * (q.step ?? 3);
+          const at = q.letters ? q.letters(index) : Array.isArray(q.at) ? q.at[Math.min(word, q.at.length - 1)]! : q.at + word * (q.step ?? 3);
           if (f < at) return null;
           const o = kind === "up" || kind === "fade" ? lin(f, at - 1, at + 5) : 1, dy = kind === "up" ? (1 - soft(f, at, 12)) * 0.26 * r.style.size : 0;
           return <path key={`${n}-${g.i}`} d={q.bare?.includes(index) ? bare(g.d) : g.d} opacity={o} transform={`translate(${n2(left + g.x)} ${n2(r.y + dy)})`} />;

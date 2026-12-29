@@ -395,6 +395,8 @@ export type Say = {
   hide?: number[];
   /** i and j drawn without their dot, by index in the text; a dot of the film lands there (`letterOf(...).tip`) */
   bare?: number[];
+  /** the frame of every letter, by index in the text, instead of `at` per word; `spell` makes one */
+  letters?: (index: number) => number;
   /** leading in em, 1.2 */
   lead?: number;
   /** a shape may touch this sentence on purpose */
@@ -403,6 +405,10 @@ export type Say = {
   set?: boolean;
   exit?: number;
 } & Partial<Style>;
+/** Letters appear outwards from one of them, `step` frames apart: for a name that grows round a dot or a line that is already there. */
+export const spell = (at: number, from = 0, step = 2) => (index: number) => at + Math.abs(index - from) * step;
+/** Word frames of a voice track: `const w = cues(words)`, then `w(3)` is the list for line 3, `w(3, 1, 4)` its words 1 to 3. `early` frames before the voice. */
+export const cues = (words: { start: number; line: number }[], early = 1) => (n: number, from = 0, to?: number): number[] => words.filter((q) => q.line === n).slice(from, to).map((q) => Math.max(0, Math.round(q.start * 30) - early));
 /** One sentence. y is the first baseline, "\n" breaks the line. */
 export const say = (text: string, o: Omit<Say, "text" | "x" | "y"> & { x?: number; y?: number }): Say => ({ x: 540, y: 560, ...o, text });
 export type Row = { text: string; first: number; char: number; y: number; style: Style };
@@ -433,12 +439,12 @@ export const letterOf = (s: Say, type: Style, index: number) => {
   return { ...box, tip };
 };
 /** Name, address and offer for the last scene, one after another. The three stand still once they are there. */
-export const lockup = (o: { at: number; end: number; name?: string; address?: string; offer?: string; x?: number; y?: number; size?: number; small?: number; steps?: [number, number]; hide?: number[]; bare?: number[] }): Say[] => {
+export const lockup = (o: { at: number; end: number; name?: string; address?: string; offer?: string; x?: number; y?: number; size?: number; small?: number; steps?: [number, number]; hide?: number[]; bare?: number[]; letters?: Say["letters"]; nameOnly?: Partial<Say>; addressAt?: number[]; offerAt?: number[] }): Say[] => {
   const x = o.x ?? 540, y = o.y ?? 830, size = o.size ?? 168, small = o.small ?? 64, [a, b] = o.steps ?? [22, 44];
   return [
-    { text: o.name ?? "Mailinfra", at: o.at, out: o.end, x, y, size, wght: 600, track: -0.035, hide: o.hide, bare: o.bare, touch: true },
-    ...(o.address === "" ? [] : [{ text: o.address ?? "Start free at mailinfra.co", at: o.at + a, out: o.end, x, y: y + size * 0.95, size: small, step: 2 }]),
-    ...(o.offer === "" ? [] : [{ text: o.offer ?? "Pay only when it works.", at: o.at + b, out: o.end, x, y: y + size * 0.95 + small * 1.5, size: small, step: 2, tone: 0.3 }]),
+    { text: o.name ?? "Mailinfra", at: o.at, out: o.end, exit: 0, x, y, size, wght: 600, track: -0.035, hide: o.hide, bare: o.bare, letters: o.letters, touch: true, ...o.nameOnly },
+    ...(o.address === "" ? [] : [{ text: o.address ?? "Start free at mailinfra.co", at: o.addressAt ?? o.at + a, out: o.end, exit: 0, x, y: y + size * 0.95, size: small, step: 2 }]),
+    ...(o.offer === "" ? [] : [{ text: o.offer ?? "Pay only when it works.", at: o.offerAt ?? o.at + b, out: o.end, exit: 0, x, y: y + size * 0.95 + small * 1.5, size: small, step: 2, tone: 0.3 }]),
   ];
 };
 

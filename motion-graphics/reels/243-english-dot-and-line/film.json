@@ -1,0 +1,182 @@
+{
+ "frames": 840,
+ "rest_from": 765,
+ "texts": [
+  {
+   "say": "This is an inbox.",
+   "in": 10,
+   "out": 64,
+   "size": 68,
+   "box": [
+    316,
+    451,
+    771,
+    501
+   ],
+   "last": 43
+  },
+  {
+   "say": "On the other side of it is",
+   "in": 67,
+   "out": 114,
+   "size": 68,
+   "box": [
+    188,
+    451,
+    892,
+    501
+   ],
+   "last": 105
+  },
+  {
+   "say": "someone you'd love to work with.",
+   "in": 114,
+   "out": 175,
+   "size": 68,
+   "box": [
+    247,
+    411,
+    833,
+    543
+   ],
+   "last": 155
+  },
+  {
+   "say": "Between you and them,",
+   "in": 178,
+   "out": 269,
+   "size": 68,
+   "box": [
+    84,
+    452,
+    463,
+    589
+   ],
+   "last": 202
+  },
+  {
+   "say": "a filter.",
+   "in": 244,
+   "out": 269,
+   "size": 68,
+   "box": [
+    660,
+    451,
+    856,
+    501
+   ],
+   "last": 245
+  },
+  {
+   "say": "Before anyone reads your pitch,",
+   "in": 272,
+   "out": 336,
+   "size": 68,
+   "box": [
+    84,
+    451,
+    571,
+    596
+   ],
+   "last": 313
+  },
+  {
+   "say": "it checks who sent it.",
+   "in": 347,
+   "out": 401,
+   "size": 68,
+   "box": [
+    430,
+    451,
+    770,
+    583
+   ],
+   "last": 363
+  },
+  {
+   "say": "So we built the part it checks.",
+   "in": 405,
+   "out": 464,
+   "size": 68,
+   "box": [
+    430,
+    451,
+    955,
+    595
+   ],
+   "last": 443
+  },
+  {
+   "say": "You write the email.",
+   "in": 481,
+   "out": 533,
+   "size": 68,
+   "box": [
+    84,
+    451,
+    365,
+    583
+   ],
+   "last": 501
+  },
+  {
+   "say": "We look after the road it takes.",
+   "in": 535,
+   "out": 616,
+   "size": 68,
+   "box": [
+    84,
+    451,
+    571,
+    583
+   ],
+   "last": 571
+  },
+  {
+   "say": "Mailinfra",
+   "in": 619,
+   "out": 840,
+   "size": 196,
+   "box": [
+    191,
+    707,
+    889,
+    852
+   ]
+  },
+  {
+   "say": "Start free at mailinfra.co",
+   "in": 660,
+   "out": 840,
+   "size": 68,
+   "box": [
+    186,
+    987,
+    894,
+    1037
+   ],
+   "last": 698
+  },
+  {
+   "say": "You don't pay until it works.",
+   "in": 749,
+   "out": 840,
+   "size": 68,
+   "box": [
+    141,
+    1089,
+    948,
+    1153
+   ],
+   "last": 759
+  }
+ ],
+ "grounds": [
+  [
+   "light",
+   0
+  ]
+ ],
+ "bed": [],
+ "sounds": []
+}
