@@ -74,7 +74,7 @@ export const film: Film = {
     { say: "Details", in: T.err1 + 8, out: T.close1 + 2, size: 56, edge: "b", dy: -115, dx: -28, own: true },
     { say: "Invoice", in: T.details + 18, out: T.leave + 2, size: 62, side: "l", dx: 74, own: true },
     { say: "yourbrand.co", in: T.details + 12, out: T.split, size: 62, side: "r", dx: -73, own: true },
-    { say: "Error", in: 437, out: T.lift, size: 44, dx: -91, dy: 128, own: true },
+    { say: "Error", in: 437, out: T.lift, size: 44, dx: 194, dy: 128, own: true },
     { say: "Cold email", in: T.leave + 8, out: T.split + 2, last: 488, size: 116, within: btn, own: true },
     { say: DOMAINS[0], in: T.split + 8, out: T.main + 24, size: 74, loose: true, within: "up" },
     { say: DOMAINS[1], in: T.split + 5, out: T.reply - 1, size: 74, loose: true, within: btn },
