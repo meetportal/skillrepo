@@ -1,6 +1,7 @@
 import { FC } from "react";
 import { AbsoluteFill, interpolateColors, useCurrentFrame } from "remotion";
-import { clamp, dotOf, fall, fitRow, glide, Ground, hand, inkOf, keepStem, leave, lin, Look, mix, Scene, setRow, soft, Stage, startOf, Stop, stemOf, Word, zoomTo } from "../kits/living-type";
+import { dotOf, fall, fitRow, glide, Ground, hand, holeRow, inkOf, clamp, leave, lin, Look, mix, Scene, setRow, soft, Stage, Stop, stemOf, Word, zoomTo } from "../kits/living-type";
+import { Carry } from "../kits/living-type/carry";
 import { FRAMES, T } from "./timing";
 
 const PAPER = "#DDDAD1", INK = "#17181A", DARK = "#17181A", PALE = "#E9E7E0", GREEN = "#12B76A";
@@ -15,7 +16,8 @@ const SENDING = "sending...";
 const sending = fitRow(SENDING, base, W - 60, { stem: STEM });
 const dots = [7, 8, 9].map((i) => dotOf(sending.row, i, L, Y, "l"));
 const stopLook: Look = { ...sending.look, ...sending.per(8, "."), size: base.size };
-const PITCH = dots[1]!.x - dots[0]!.x, COLS = Math.floor((dots[0]!.x - L) / PITCH), LINE = 118;
+/** The grid starts on the margin of the type and runs through the first dot. */
+const COLS = Math.round((dots[0]!.x - dots[0]!.r - L) / (dots[1]!.x - dots[0]!.x)), PITCH = (dots[0]!.x - dots[0]!.r - L) / COLS, LINE = 118;
 /** Every dot of the picture in the order it is typed. */
 const field = (() => {
   const x0 = dots[0]!.x - COLS * PITCH, out: { x: number; y: number; row: number; col: number }[] = [];
@@ -36,7 +38,7 @@ const Sending: FC<{ f: number }> = ({ f }) => {
       {field.map((d, n) => {
         if (n < 3 ? f < loop[n]! : f < born[n]!) return null;
         const drop = fall(f, GO + (10 - d.row) * 0.45 + (d.col % 4) * 0.6, 3000, { g: 13 }).dy ?? 0;
-        return d.y + drop > 1960 ? null : <Stop key={n} x={f < 16 && n < 3 ? dotOf(now, 7 + n, L, Y, "l").x : d.x} y={d.y + drop} look={stopLook} fill={INK} />;
+        return d.y + drop > 1960 ? null : <Stop key={n} x={f < 16 && n < 3 ? dotOf(now, 7, L, Y, "l").x + n * PITCH : d.x} y={d.y + drop} look={stopLook} fill={INK} />;
       })}
     </Scene>
   );
@@ -96,28 +98,22 @@ const Everything: FC<{ f: number }> = ({ f }) => {
 
 /* ---- 5: spam ---- */
 const Spam: FC<{ f: number }> = ({ f }) => {
-  const y1 = 520, y2 = 716, y3 = 936, top: Look = { ...base, size: 150 }, mid: Look = { ...base, size: 190 }, big: Look = { ...base, size: 254 };
-  const a = fitRow("so the filter", top, W, { stem: 25 }), b = { row: setRow("put it in", keepStem({ ...mid, wdth: 104 }, 31)) };
-  const open = soft(f, 352, 7) * (1 - hand(f, 375, 382));
-  const it = inkOf(b.row, 4, L, y2, "l"), t = inkOf(b.row, 5, L, y2, "l"), hole = (it.x0 + t.x1) / 2, w = t.x1 - it.x0;
-  /** The gap stands exactly under the word: share the width left and right of it. */
-  const word = (v: number) => fitRow("spam", big, W, { stem: 54, open: [v, v, 1, 1], per: (i) => (i === 1 ? { gap: open * (w + 56) } : {}) });
-  let lo = 0.1, hi = 40;
-  for (let i = 0; i < 16; i++) {
-    const m = (lo + hi) / 2, r = word(m).row, s = startOf(r, L, "l");
-    if ((r.glyphs[1]!.x1 + r.glyphs[2]!.x0) / 2 + s < hole) lo = m; else hi = m;
-  }
-  const { row } = word((lo + hi) / 2);
+  const y1 = 500, y2 = 612, y3 = 850, big: Look = { ...base, size: 336 }, line = setRow("put it in", small);
+  const it = inkOf(line, 4, L, y2, "l"), t = inkOf(line, 5, L, y2, "l"), w = t.x1 - it.x0, at = (it.x0 + t.x1) / 2;
+  // the small word falls out of its sentence and pushes the big one apart; the gap stands exactly under it
+  const open = soft(f, 351, 7) * (1 - hand(f, 375, 382));
+  const word = (o: number) => o > 0.002 ? holeRow("spam", big, L, W, { after: 0, at, gap: o * (w + 44), stem: 62 }).row : fitRow("spam", big, W, { stem: 62 }).row;
+  const row = word(open);
+  const down = (fall(f, 347, y3 - y2, { g: 5 }).dy ?? 0) + 200 * leave(f, 373, 6);
   // the view goes into the ink of the p until ink is the ground
-  const dive = Math.pow(lin(f, 380, T.separate), 1.5), inside = inkOf(row, 1, L, y3, "l");
-  const down = (fall(f, 349, y3 - y2, { g: 7 }).dy ?? 0) + 330 * leave(f, 373, 6);
+  const dive = Math.pow(lin(f, 380, T.separate), 1.5), p = inkOf(row, 1, L, y3, "l");
   return (
     <Scene name="spam">
-      <g transform={dive > 0 ? zoomTo(dive, inside.x0 + 27, y3 - 70, 1, 120, 540, 960) : undefined}>
-      <Word f={f} text="so the filter" row={a.row} {...top} x={L} y={y1} align="l" fill={INK} in={{ at: [308, 312, 323] }} />
-      <Word f={f} text="put it in" row={b.row} {...mid} x={L} y={y2} align="l" fill={INK} hide={[4, 5]} in={{ at: [331, 336, 341] }} />
-      <Word f={f} text="put it in" row={b.row} {...mid} x={L} y={y2} align="l" fill={INK} hide={[0, 1, 2, 7, 8]} touch in={{ at: [331, 336, 341] }} floor={y3 - y2} set act={() => ({ dy: down, dx: -21 * hand(f, 350, 358) })} />
-      {f >= 344 && <Word f={f} text="spam" row={row} {...big} x={L} y={y3} align="l" fill={INK} set={dive > 0} />}
+      <g transform={dive > 0 ? zoomTo(dive, p.x0 + 31, y3 - 80, 1, 120, 540, 960) : undefined}>
+        <Word f={f} text="so the filter" {...small} x={L} y={y1} align="l" fill={INK} in={{ at: [308, 312, 323] }} />
+        <Word f={f} text="put it in" row={line} {...small} x={L} y={y2} align="l" fill={INK} hide={[4, 5]} in={{ at: [331, 336, 341] }} />
+        <Word f={f} text="it" {...small} x={it.x0} y={y2} align="l" fill={INK} in={{ at: 336 }} floor={y3 - y2} set act={() => ({ dy: down })} />
+        {f >= 344 && <Word f={f} text="spam" row={row} {...big} x={L} y={y3} align="l" fill={INK} set={dive > 0} />}
       </g>
     </Scene>
   );
@@ -134,7 +130,8 @@ const Separate: FC<{ f: number }> = ({ f }) => {
     <Scene name="separate">
       {f < 399 ? <Word f={f} text="separate" row={whole.row} {...a} x={L} y={Y} align="l" fill={PALE} />
         : <>
-            <Word f={f} text="sepa" row={up.row} {...a} x={L} y={mix(Y, 446, t) - off} align="l" fill={PALE} />
+            <Word f={f} text="sepa" row={up.row} {...a} x={L} y={mix(Y, 446, t) - off} align="l" fill={PALE} hide={f >= 466 ? [3] : []} />
+            {f >= 466 && <Carry f={f} a={{ row: up.row, x: L, y: 446 }} b={{ row: setRow("a little each", small), x: L, y: 337 }} pairs={[{ from: 3, to: 0, t: hand(f, 466, 477) }]} fill={PALE} />}
             <Word f={f} text="rate" row={low.row} {...b} x={L + W} y={mix(Y, 886, t) + off} align="r" fill={PALE} />
           </>}
       <Word f={f} text="sending domains" {...small} x={L} y={1086 + off} align="l" fill={PALE} in={{ at: [405, 415] }} />
@@ -150,7 +147,7 @@ const dayRow = (n: number, w: number) => { const [size, , stem] = DAYS[n]!; retu
 const lastDay = dayRow(3, W);
 const Day: FC<{ f: number }> = ({ f }) => (
   <Scene name="day">
-    <Word f={f} text="a little each" {...small} x={L} y={337} align="l" fill={PALE} in={{ at: [477, 480, 489] }} out={{ at: 533 }} />
+    <Word f={f} text="a little each" {...small} x={L} y={337} align="l" fill={PALE} in={{ at: [476, 480, 489] }} out={{ at: 533 }} />
     {DAYS.map(([size, w, , y], n) => {
       const at = 500 + n * 5;
       if (f < at || f >= (n < 3 ? 533 + n * 2 : MELT)) return null;
@@ -161,7 +158,7 @@ const Day: FC<{ f: number }> = ({ f }) => (
 
 /* ---- 8: three dots, a reply ---- */
 const RS = 420, RY = Y + 84, RSTEM = 66;
-const rl: Look = { ...base, size: RS, pairs: { "y.": 0.03, ly: 0.012 } };
+const rl: Look = { ...base, size: RS, pairs: { "y.": 0.055, ly: 0.012 } };
 /** The word draws itself out from t 0 to 1 and pushes the dots in front of it. */
 const replyAt = (t: number) => { const size = mix(230, RS, t); return fitRow("reply.", { ...rl, size }, mix(540, W, t), { stem: mix(44, RSTEM, t) }).row; };
 const reply = replyAt(1), seat = dotOf(reply, 5, L, RY, "l");
@@ -169,7 +166,7 @@ const bigStop: Look = { ...reply.glyphs[5]!.look }, STEP = seat.r * 2 + 30, C = 
 const TAKE = 612;
 /** Each letter of the last day snaps to a square where it stands; the three squares go to the middle and turn green one by one. */
 const Reply: FC<{ f: number }> = ({ f }) => {
-  const away = [0, 590, 585], t = soft(f, T.reply, 13), row = replyAt(t), now = dotOf(row, 5, L, RY, "l"), x0 = Math.max(C - STEP, now.x);
+  const away = [0, 590, 585], t = soft(f, T.reply, 9), row = replyAt(t), now = dotOf(row, 5, L, RY, "l"), x0 = Math.max(C - STEP, now.x);
   return (
     <Scene name="reply">
       <Word f={f} text="you have a" {...small} x={L} y={RY - 370} align="l" fill={PALE} in={{ at: [573, 578, 583] }} />
@@ -182,8 +179,7 @@ const Reply: FC<{ f: number }> = ({ f }) => {
         const hop = (q: number) => { const u = lin(f, q, q + 9); return -52 * 4 * u * (1 - u); };
         const m = n ? hand(f, away[n]!, away[n]! + 7) : 0;
         if (m >= 1) return null;
-        const bump = n === 0 ? 1 + 0.12 * (soft(f, 597, 4) * (1 - soft(f, 600, 8))) : 1;
-        return <Stop key={n} x={mix(home.x, x0 + STEP * (n - m), go)} y={mix(home.y, seat.y, go) + hop(lit) + 0 - 70 * 4 * m * (1 - m)} look={bigStop} fill={f >= lit ? GREEN : PALE} s={bump} />;
+        return <Stop key={n} x={mix(home.x, x0 + STEP * (n - m), go)} y={mix(home.y, seat.y, go) + hop(lit) + 0 - 70 * 4 * m * (1 - m)} look={bigStop} fill={f >= lit ? GREEN : PALE} />;
       })}
     </Scene>
   );
@@ -192,12 +188,12 @@ const Reply: FC<{ f: number }> = ({ f }) => {
 /* ---- 9, 10: the name ---- */
 const nameLook: Look = { ...base, size: 156, wght: 560 };
 const nameStop: Look = { ...nameLook, wght: 700, wdth: 110 };
-const end: Look = { ...small, wdth: 72, size: 80 };
+const end: Look = { ...small, size: 80, wdth: 80 };
 const Name: FC<{ f: number }> = ({ f }) => {
   const t = glide(f, T.address, 18), text = "Mailinfra.co", short = "Mailinfra.";
   // what "load" could not do: the weight goes through to the end
   const p = 10.5 * hand(f, 648, 679), heavy = (i: number) => mix(130, 620, clamp(p - i)), size = mix(nameLook.size, 142, t);
-  const a = fitRow(short, nameLook, W, { per: (i) => ({ wght: heavy(i) }) });
+  const a = fitRow(short, nameLook, W, { per: (i) => ({ wght: i === 9 ? 700 : heavy(i) }) });
   const full = fitRow(text, { ...nameLook, size: 142 }, W, { per: () => ({ wght: 620 }) });
   const look = (i: number) => { const p = a.per(Math.min(i, 9), "")!, q = full.per(i, "")!; return { size, wdth: mix(p.wdth!, q.wdth!, t), wght: i === 9 ? 700 : i > 9 ? mix(100, 620, soft(f, 746 + (i - 10) * 3, 10)) : heavy(i), track: mix(a.look.track!, full.look.track!, t) }; };
   const now = t > 0 ? text : short, row = setRow(now, { ...nameLook, size }, look);
@@ -214,10 +210,10 @@ const Name: FC<{ f: number }> = ({ f }) => {
         dot={() => ({ o: 0 })} />
       {seats.map((q, k) => f >= at[k]! && <Stop key={k} x={q.x} y={q.y + life(k)} look={nameStop} fill={GREEN} s={mix(1, 0.91, t)} />)}
       {n >= 0 && from && <Stop x={mix(from.x, seats[n]!.x, u)} y={mix(from.y, seats[n]!.y, u) - (n === 0 ? 190 : n === 1 ? 70 : 170) * 4 * u * (1 - u)} look={nameStop} fill={GREEN} s={n === 0 ? mix(2.6, 1, u) : 1} />}
-      <Word f={f} text="does the loading" {...end} x={L} y={Y + 150} align="l" fill={INK} in={{ at: [645, 651, 655] }} out={{ at: 689 }} />
-      <Word f={f} text="for you." {...end} x={L} y={Y + 262} align="l" fill={INK} in={{ at: [667, 673] }} out={{ at: 689 }} />
-      <Word f={f} text="Start free." {...end} size={136} wght={560} x={L} y={Y + 200} align="l" fill={INK} in={{ at: [694, 705] }} />
-      <Word f={f} text="Pay only when it works." {...end} x={L} y={Y + 318} align="l" fill={INK} in={{ at: 716 }} />
+      <Word f={f} text="does the loading" {...end} x={L} y={Y + 182} align="l" fill={INK} in={{ at: [645, 651, 655] }} out={{ at: 689 }} />
+      <Word f={f} text="for you." {...end} x={L} y={Y + 284} align="l" fill={INK} in={{ at: [667, 673] }} out={{ at: 689 }} />
+      <Word f={f} text="Start free." {...end} x={L} y={Y + 182} align="l" fill={INK} in={{ at: [694, 705] }} />
+      <Word f={f} text="Pay only when it works." {...end} x={L} y={Y + 284} align="l" fill={INK} in={{ at: 716 }} />
     </Scene>
   );
 };

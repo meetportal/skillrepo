@@ -159,7 +159,9 @@ export const splitDot = (ch: string, d: string): { dot: string; rest: string } =
 };
 
 /** Width of an upright stem in px: what the eye reads as boldness. */
-export const stemOf = (l: Look): number => {
+const stems = memo<number>(60000);
+export const stemOf = (l: Look): number => stems(id({ ...l, size: 1000, slnt: 0 }), () => stemAt({ ...l, size: 1000 })) * (l.size / 1000);
+const stemAt = (l: Look): number => {
   const f = faceOf(l), g = f.glyphs["l"]!, k = corners({ ...l, slnt: 0 });
   // the l may have a foot: measure it half way up
   const y = f.xh * 0.5, xs: number[] = [];
