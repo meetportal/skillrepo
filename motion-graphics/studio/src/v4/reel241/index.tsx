@@ -1,6 +1,6 @@
 import { FC } from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { Block, counterOf, dotOf, fitRow, Ground, hand, inkOf, lin, Look, mix, morphPath, packBlock, Scene, setRow, shapeOf, soft, Stage, swell, wave, Word } from "../kits/living-type";
+import { Block, counterOf, dotOf, fitRow, Ground, hand, inkOf, lin, Look, mix, morphPath, packBlock, Scene, setRow, shapeOf, soft, Stage, Stop, wave, Word } from "../kits/living-type";
 import { FRAMES, T } from "./timing";
 
 const LOUD = "#FF5C8A", QUIET = "#F9E3E6", INK = "#38091F", HOT = "#D81B60";
@@ -67,88 +67,112 @@ const Nobody: FC<{ f: number }> = ({ f }) => (
 );
 
 /* ---- 3: the wall was the ink of an i ---- */
+const QY = 1130, R = L + W;
+const soft3: Look = { ...small, size: 150, wght: 300 };
+const quieter = setRow("quieter.", soft3);
 const Quieter: FC<{ f: number }> = ({ f }) => {
   const t = hand(f, T.quieter - 4, T.quieter + 28), out = T.ask - 6;
-  const look: Look = { ...small, size: 150, wght: f < T.quieter + 34 ? mix(1000, 300, hand(f, T.quieter + 6, T.quieter + 32)) : vol(f, 0, 300, out), wdth: 100 };
-  const row = setRow("quieter.", look), i = inkOf(row, 2, L, NY, "l"), s = Math.pow(34, 1 - t);
-  const px = i.cx, py = NY - row.xh / 2;
+  const look: Look = { ...soft3, wght: f < T.quieter + 34 ? mix(1000, 300, hand(f, T.quieter + 6, T.quieter + 32)) : vol(f, 0, 300, out) };
+  const row = setRow("quieter.", look), i = inkOf(row, 2, R, QY, "r"), s = Math.pow(34, 1 - t), u = 1 - Math.pow(1 - t, 2);
+  const px = i.cx, py = QY - row.xh / 2;
   return (
     <Scene name="quieter">
-      <g opacity={1 - lin(f, out - 5, out)} transform={`translate(${mix(540, px, 1 - Math.pow(1 - t, 2))} ${mix(960, py, 1 - Math.pow(1 - t, 2))}) scale(${s}) translate(${-px} ${-py})`}>
-        <Word f={f} text="quieter." row={row} {...look} x={L} y={NY} align="l" fill={INK} set={t < 1} />
+      <g opacity={1 - lin(f, out - 5, out)} transform={`translate(${mix(540, px, u)} ${mix(960, py, u)}) scale(${s}) translate(${-px} ${-py})`}>
+        <Word f={f} text="quieter." row={row} {...look} x={R} y={QY} align="r" fill={INK} set={t < 1} hide={f >= T.quieter + 34 ? [7] : []} />
       </g>
     </Scene>
   );
 };
 
 /* ---- 4: question, silence, answer ---- */
-const ask: Look = { ...small, size: 88, wght: 360 };
-const go: Look = { face: "roboto", size: 300, wght: 560, wdth: 104, track: -0.02 };
+const QUESTION = "can I ask you something?";
+const askLook: Look = { ...small, size: 104, wght: 380 };
+const ask = fitRow(QUESTION, askLook, W).row;
+const go: Look = { face: "roboto", size: 372, wght: 600, track: -0.02 };
+const goFit = fitRow("go on.", go, W), goRow = goFit.row, GY = 1010;
 /** Every letter grows heavy on its final seat, nobody is pushed. */
-const goRow = setRow("go on.", go);
 const seat = (now: typeof goRow, end: typeof goRow): typeof goRow => {
   const glyphs = now.glyphs.map((g, n) => { const e = end.glyphs[n]!, d = (e.x0 + e.x1 - g.x0 - g.x1) / 2; return { ...g, x: g.x + d, x0: g.x0 + d, x1: g.x1 + d }; });
   return { ...end, glyphs };
 };
 const Ask: FC<{ f: number }> = ({ f }) => (
   <Scene name="ask">
-    <g opacity={1 - lin(f, 455, 460)}>
-      <Word f={f} text="can I ask you something?" {...ask} x={L} y={620} align="l" fill={INK} in={{ at: [0, 6, 12, 18, 27].map((d) => T.ask + d), kind: "fade" }} />
+    <g opacity={1 - lin(f, T.askOut - 5, T.askOut)}>
+      <Word f={f} text={QUESTION} row={ask} {...askLook} x={L} y={600} align="l" fill={INK} in={{ at: [0, 6, 12, 18, 27].map((d) => T.ask + d), kind: "fade" }} dot={() => ({ o: f >= DOT[0]! + 16 ? 1 : 0 })} />
+      {f >= T.answer && (
+        <Word f={f} text="go on." {...go} x={L} y={GY} align="l" fill={HOT} in={{ at: [T.answer, T.answer + 9], kind: "fade" }} hide={[5]}
+          row={seat(setRow("go on.", goFit.look, (i) => ({ ...goFit.per(i, ""), wght: vol(f, T.answer + (i > 2 ? 9 : 0), 600) })), goRow)} />
+      )}
     </g>
-    {f >= T.answer && f < 460 && (
-      <g opacity={1 - lin(f, 455, 460)}>
-        <Word f={f} text="go on." {...go} x={L + W} y={960} align="r" fill={HOT} in={{ at: [T.answer, T.answer + 9], kind: "fade" }}
-          row={seat(setRow("go on.", go, (i) => ({ wght: vol(f, T.answer + (i > 2 ? 9 : 0), 560) })), goRow)} />
-      </g>
-    )}
   </Scene>
 );
 
-/* ---- 5: this volume ---- */
-const say: Look = { ...small, size: 128, wght: 340, track: -0.012 };
-const Cold: FC<{ f: number }> = ({ f }) => {
-  const up = (i: number) => swell(f, T.again + i * 1.5, 14, 5), out = 560;
-  return (
-    <Scene name="cold">
-      <Quiet f={f} at={T.cold} until={out} text="Cold email" y={680} look={say} />
-      <Quiet f={f} at={T.cold + 9} until={out} text="works at" y={830} look={say} />
-      <Quiet f={f} at={T.cold + 18} until={out} text="this volume." y={980} look={say}
-        row={f >= T.again && f < T.again + 36 ? setRow("this volume.", say, (i) => (i > 4 && i < 11 ? { wght: mix(340, 1000, up(i - 5)), size: mix(128, 156, up(i - 5)) } : undefined)) : undefined} />
-    </Scene>
-  );
-};
+/* ---- 5: this volume, no, this ---- */
+const say: Look = { ...small, size: 140, wght: 360, track: -0.012 };
+const VY = [650, 814, 978];
+const VOLUME = "this volume.";
+const volume = (f: number) => setRow(VOLUME, { ...say, wght: vol(f, T.cold + 18, 360, T.coldOut) }, (i) => { const k = 1 - hand(f, T.down + (i - 5) * 1.5, T.down + 14 + (i - 5) * 1.5); return i > 4 && i < 11 && k > 0 ? { wght: mix(360, 1000, k), size: mix(140, 176, k) } : undefined; });
+const Cold: FC<{ f: number }> = ({ f }) => (
+  <Scene name="cold">
+    <Quiet f={f} at={T.cold} until={T.coldOut} text="Cold email" y={VY[0]!} look={say} />
+    <Quiet f={f} at={T.cold + 9} until={T.coldOut} text="works at" y={VY[1]!} look={say} />
+    {f >= T.cold + 18 && <g opacity={seen(f, T.cold + 18, T.coldOut)}><Word f={f} text={VOLUME} row={volume(f)} {...say} x={L} y={VY[2]!} align="l" fill={INK} hide={[11]} /></g>}
+  </Scene>
+);
 
-/* ---- 6: the block again, with air ---- */
-const STEPS: [string, number, number, number][] = [["From separate domains,", 90, 310, 512], ["a few emails,", 150, 340, 680], ["a little louder", 150, 480, 852], ["each day.", 220, 680, 1070]];
+/* ---- 6: the block again, inside its margins: louder each day ---- */
+const STEPS: [string, number, number, number][] = [["From separate domains,", 92, 380, 336], ["a few emails,", 142, 380, 468], ["a little louder", 134, 420, 600], ["each", 350, 300, 888], ["day.", 415, 300, 1200]];
+/** One step up on every beat, only in weight: the edges hold. */
+const louder = (f: number) => 300 + T.days.reduce((s, at, n) => s + [150, 170, 230][n]! * soft(f, at, 9), 0);
+const step = (f: number, n: number) => {
+  const [text, size, wght] = STEPS[n]!, big = n > 2;
+  return fitRow(text, { face: "roboto", size, wght: vol(f, T.steps[n]!, big ? louder(f) : wght, T.stepsOut), track: big ? -0.02 : -0.008 }, W).row;
+};
 const Steps: FC<{ f: number }> = ({ f }) => (
   <Scene name="steps">
-    {STEPS.map(([text, size, wght, y], n) => {
-      const at = T.steps[n]!, until = 681 - (3 - n) * 2;
-      if (f < at || f >= until) return null;
-      const { row } = fitRow(text, { face: "roboto", size, wght: vol(f, at, wght, until), track: -0.008 }, W);
-      return <g key={text} opacity={seen(f, at, until)}><Word f={f} text={text} row={row} face="roboto" size={size} x={L} y={y} align="l" fill={INK} /></g>;
-    })}
+    {STEPS.map(([text, size, , y], n) => f < T.steps[n]! || f >= T.stepsOut ? null : (
+      <g key={text} opacity={seen(f, T.steps[n]!, T.stepsOut)}><Word f={f} text={text} row={step(f, n)} face="roboto" size={size} x={L} y={y} align="l" fill={INK} hide={n === 4 ? [3] : []} /></g>
+    ))}
   </Scene>
 );
 
 /* ---- 7: the name ---- */
-const NAME = "Mailinfra.", NSIZE = 204;
+const NAME = "Mailinfra.", NSIZE = 204, NAMEY = 760;
+const nameRow = (f: number) => {
+  const pos = mix(-4, 14, hand(f, 794, 830)), base = vol(f, T.name, 600);
+  return fitRow(NAME, { face: "roboto", size: NSIZE, wght: base, track: -0.02 }, W, { per: (i) => ({ wght: mix(base, 820, wave(i, pos, 3.4)) }) }).row;
+};
 /** A quiet row as wide as the name. */
 const Under: FC<{ f: number; at: number; until?: number; text: string; y: number; size: number; wght: number }> = ({ f, at, until, text, y, size, wght }) =>
   f < at || (until && f >= until) ? null : (
     <g opacity={seen(f, at, until)}><Word f={f} text={text} row={fitRow(text, { face: "roboto", size, wght: vol(f, at, wght, until) }, W).row} face="roboto" size={size} x={L} y={y} align="l" fill={INK} /></g>
   );
-const Name: FC<{ f: number }> = ({ f }) => {
-  const pos = mix(-4, 14, hand(f, 794, 830)), base = vol(f, T.name, 600);
-  const { row } = fitRow(NAME, { face: "roboto", size: NSIZE, wght: base, track: -0.02 }, W, { per: (i) => ({ wght: mix(base, 820, wave(i, pos, 3.4)) }) });
-  return (
-    <Scene name="name">
-      <g opacity={seen(f, T.name)}><Word f={f} text={NAME} row={row} face="roboto" size={NSIZE} x={L} y={790} align="l" fill={INK} ink={(i) => (i === 9 ? HOT : undefined)} /></g>
-      <Under f={f} at={T.sets} until={T.start - 2} text="sets the volume." y={934} size={124} wght={380} />
-      <Under f={f} at={T.start} text="Start free at mailinfra.co" y={914} size={88} wght={430} />
-      <Under f={f} at={T.pay} text="Pay only when it works." y={1024} size={88} wght={300} />
-    </Scene>
-  );
+const Name: FC<{ f: number }> = ({ f }) => (
+  <Scene name="name">
+    <g opacity={seen(f, T.name)}><Word f={f} text={NAME} row={nameRow(f)} face="roboto" size={NSIZE} x={L} y={NAMEY} align="l" fill={INK} hide={[9]} /></g>
+    <Under f={f} at={T.sets} until={T.start - 1} text="sets the volume." y={908} size={124} wght={380} />
+    <Under f={f} at={T.start} text="Start free at mailinfra.co" y={892} size={90} wght={560} />
+    <Under f={f} at={T.pay} text="Pay only when it works." y={1024} size={90} wght={360} />
+  </Scene>
+);
+
+/* ---- the stop: it leaves every sentence last and is first at the next ---- */
+const DOT = [T.ask - 12, T.askOut - 6, T.coldOut - 7, T.stepsOut - 8];
+type Seat = { x: number; y: number; r: number };
+const mixSeat = (a: Seat, b: Seat, t: number): Seat => ({ x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), r: mix(a.r, b.r, t) });
+const one: Look = { face: "roboto", size: 300, wght: 600 };
+const oneR = dotOf(setRow(".", one), 0, 0, 0).r;
+const Thread: FC<{ f: number }> = ({ f }) => {
+  let s: Seat, fill = HOT;
+  if (f < T.quieter + 34 || (f >= DOT[0]! + 16 && f < T.answer + 9)) return null;
+  if (f < T.answer) { s = mixSeat(dotOf(quieter, 7, R, QY, "r"), dotOf(ask, QUESTION.length - 1, L, 600, "l"), hand(f, DOT[0]!, DOT[0]! + 16)); fill = INK; }
+  else {
+    s = dotOf(goRow, 5, L, GY, "l"); s = { ...s, r: s.r * soft(f, T.answer + 9, 10) };
+    if (f >= DOT[1]!) s = mixSeat(s, dotOf(volume(Math.max(f, T.cold + 32) < T.coldOut - 9 ? Math.max(f, T.cold + 32) : T.coldOut - 10), 11, L, VY[2]!, "l"), hand(f, DOT[1]!, DOT[1]! + 18));
+    if (f >= DOT[2]!) s = mixSeat(s, dotOf(step(Math.min(Math.max(f, T.steps[4]! + 14), T.stepsOut - 10), 4), 3, L, STEPS[4]![3], "l"), hand(f, DOT[2]!, DOT[2]! + 20));
+    if (f >= DOT[3]!) s = mixSeat(s, dotOf(nameRow(Math.max(f, T.name + 14)), 9, L, NAMEY, "l"), hand(f, DOT[3]!, DOT[3]! + 18));
+  }
+  return <Stop x={s.x} y={s.y} look={one} s={s.r / oneR} fill={fill} />;
 };
 
 export const Film: FC = () => {
@@ -160,10 +184,11 @@ export const Film: FC = () => {
         {f < WALL && <Shout f={f} />}
         {f >= WALL && f < T.quieter - 4 && <Nobody f={f} />}
         {f >= T.quieter - 4 && f < T.ask - 6 && <Quieter f={f} />}
-        {f >= T.ask && f < 460 && <Ask f={f} />}
-        {f >= T.cold && f < 560 && <Cold f={f} />}
-        {f >= T.steps[0]! && f < 681 && <Steps f={f} />}
+        {f >= T.ask && f < T.askOut && <Ask f={f} />}
+        {f >= T.cold && f < T.coldOut && <Cold f={f} />}
+        {f >= T.steps[0]! && f < T.stepsOut && <Steps f={f} />}
         {f >= T.name && <Name f={f} />}
+        <Thread f={f} />
       </Stage>
     </AbsoluteFill>
   );
