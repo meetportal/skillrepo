@@ -61,15 +61,17 @@ export const OkMatDabao: FC = () => {
       {/* the domain: three times, then once, then the only thing left */}
       {f >= T.details + 9 && f < T.reply && [675, 825, 975].map((y, i) => {
         const a = T.details + 11 + 6 * i, t = soft(f, a, 12);
-        const out = i === 1 ? 0 : lin(f, T.one + 4, T.one + 11);
+        const out = i === 1 ? 0 : lin(f, T.one + 2, T.one + 8);
         if (f < a || out >= 1) return null;
         // three lines close up behind the middle one; the outer two are gone before they touch it
         const x = mix(733.5, 540, gone), y0 = mix(y + (1 - t) * 22, 825, i === 1 ? 1 : one), base = i === 1 ? card.y : y0, yy = f < T.leave ? y0 : mix(mix(825, base, gone), card.y + mix(40, -226, away), big);
-        return <g key={i} opacity={1 - out}><Focus t={t * (1 - leave(f, T.reply - 7, 5))}><Word f={f} text="yourbrand.co" x={x} y={yy} size={mix(mix(62, 88, gone), mix(124, 62, away), big)} fill={big > 0 ? tint(ink, PALE, turn) : ink} /></Focus></g>;
+        return <g key={i} opacity={1 - out}><Focus t={t * (1 - leave(f, T.reply - 5, 5))}><Word f={f} text="yourbrand.co" x={x} y={yy} size={mix(mix(62, 88, gone), mix(124, 62, away), big)} fill={big > 0 ? tint(ink, PALE, turn) : ink} /></Focus></g>;
       })}
       {f >= T.lift && f < T.split + 2 && <Focus t={1 - leave(f, T.split - 3, 5)}><Word f={f} text="Cold email" x={mix(303.5, 540, gone)} y={mix(675, 490, gone)} size={mix(62, 116, gone)} /></Focus>}
+      {/* the old answer, once more, now with its reason above it */}
+      <Part f={f} from={437} to={T.lift}><Word f={f} text="Error" x={734} y={953} size={44} /></Part>
       <Part f={f} from={T.main + 8} to={T.flush + 1}><Word f={f} text="Main domain" x={540} y={card.y - 92} size={62} fill={QUIET} /></Part>
-      <Part f={f} from={T.flush + 6} to={T.reply - 2}>{["Haath mat", "lagao."].map((w, i) => <Word key={w} f={f} text={w} x={540} y={card.y + 56 + (i - 0.5) * 159} size={162} fill={tint(ink, PALE, turn)} />)}</Part>
+      <Part f={f} from={T.flush + 6} to={T.reply}>{["Haath mat", "lagao."].map((w, i) => <Word key={w} f={f} text={w} x={540} y={card.y + 56 + (i - 0.5) * 159} size={162} fill={tint(ink, PALE, turn)} />)}</Part>
     </Scene>
   );
 };

@@ -174,7 +174,7 @@ const ARRIVE = 9, GO = 5;
 export const Focus: FC<{ t: number; px?: number; children: ReactNode }> = ({ t, px = 14, children }) => {
   const id = useId(), { view: v } = useWorld(), b = (1 - t) * px;
   if (t <= 0) return null;
-  return <g opacity={clamp(t * 1.5)}>{b > 0.35 && <filter id={id} filterUnits="userSpaceOnUse" x={v.x0} y={v.y0} width={v.x1 - v.x0} height={v.y1 - v.y0}><feGaussianBlur stdDeviation={b} /></filter>}<g filter={b > 0.35 ? `url(#${id})` : undefined}>{children}</g></g>;
+  return <g opacity={clamp(t * 1.5)}>{/* always there: a filter that is new on the page can miss its first frame, and what it blurs is not drawn */}<filter id={id} filterUnits="userSpaceOnUse" x={v.x0} y={v.y0} width={v.x1 - v.x0} height={v.y1 - v.y0}><feGaussianBlur stdDeviation={Math.max(b, 0.01)} /></filter><g filter={b > 0.35 ? `url(#${id})` : undefined}>{children}</g></g>;
 };
 /** Anything drawn into the control, for as long as it is there: sharpens from `from`, is gone at `to`. Give it the frames of the words beside it. */
 export const Part: FC<{ f: number; from: number; to: number; px?: number; children: ReactNode }> = ({ f, from, to, px, children }) =>
@@ -204,7 +204,7 @@ export const Says: FC<{ f: number; says: Say[]; form: Form; film: Film }> = ({ f
             return s.how === "rise" ? <g key={`${i}-${k}`} opacity={lin(f, a - 1, a + 4)}>{el}</g> : <Focus key={`${i}-${k}`} t={t} px={s.size * 0.12}>{el}</Focus>;
           });
         });
-        return s.go === "up" ? <g key={n} opacity={1 - go} transform={`translate(0 ${-go * s.size * 0.5})`}>{body}</g> : go > 0 ? <Focus key={n} t={1 - go} px={s.size * 0.1}>{body}</Focus> : <g key={n}>{body}</g>;
+        return s.go === "up" ? <g key={n} opacity={1 - go} transform={`translate(0 ${-go * s.size * 0.5})`}>{body}</g> : <Focus key={n} t={1 - go} px={s.size * 0.1}>{body}</Focus>;
       })}
     </>
   );
