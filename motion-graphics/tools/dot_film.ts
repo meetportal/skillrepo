@@ -2,7 +2,7 @@
  *
  *   bun tools/dot_film.ts studio/src/v4/<reel>/score.ts reels/<id>/film.json [--scene]
  *
- * --scene: a single scene under 10 s, no length rule. FAULT must be fixed or be allowed in the score with `allow: [[from, to, "why"]]`. NOTE is worth a look. */
+ * --scene: a single scene of 5 to 10 s, no length rule. FAULT must be fixed or be allowed in the score with `allow: [[from, to, "why"]]`. NOTE is worth a look. */
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { Dot, dotAt, Film, groundAt, inkOf, onPath, styleOf, toScreen, viewOf, Wire } from "../studio/src/v4/kits/dot-and-line/core";

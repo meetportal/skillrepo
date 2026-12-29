@@ -122,8 +122,8 @@ Taken by the client's references, never use: polygons turning round a sentence, 
 
 ## Other subjects, worked out
 
-- **A sleep clinic, "You do not fall asleep. You are let go."** You are a dot hanging on a thread from the top edge. Each line of the day pulls the thread shorter ("one more message": a small tug). The thread is let down, slower each time, until the dot touches a horizon and the line gives a little. The ground floods dark out of the dot. The horizon becomes the bar under the clinic's name.
 - **A bakery, "We bake a few good loaves. When they are gone, they are gone. Come early tomorrow."** (made in ten seconds as a test) Full dots are loaves, empty rings are people, the line is the shelf and gives under every weight. The rings come, each lands round a loaf and leaves with it, the shelf straightens. One ring comes too late, hops along the empty shelf, finds nothing and waits. The ground wipes to night and back; the accent loaf rolls in under the ring that waited.
+- **A piano teacher for grown-ups, "You may play slowly. And wrong. The tune will come to you."** (test) The accent is you, the line is the tune, every hollow in it is a note. You drop into one, rest, hop to the next, and it goes flat behind you. Then you land beside the hollow, a semitone off, and lie there. Silence. The hollow comes over and takes you in, and the line grows into the ground you lie in.
 - **A bank, "No is also an answer. We say it within a day."** A dot knocks at a wall. In other places: silence, the wall grows. Here the wall leans over at once, touches the dot, and a second, lower way opens. Dry end: the dot is through before the sentence is.
 
 ## Film format
@@ -152,18 +152,20 @@ floods: [{ at: 200, to: "dark", from: "you", len: 18, back: 222 }];    // "you" 
 | `between(a, b, gap)`, `sag(p, q, depth)`, `pluck(path, f, at, amp)`, `knock(path, f, at, amp, where)` | lines that hold, hang, hum, give |
 | `rod({ x, y, a, len, bow })`, `seesaw({ x, y, tilt })`, `toss({ at, len, from, to })` | from `kits/dot-and-line/rod` |
 | `floods: [{ at, to, how: "wipe", angle, len }]` | 0 runs to the right, 90 down, 180 to the left |
+| a path | `[x, y][]`, made by `line arc circle spline wave loop polyline join fromD`; `to` of a wire key and the first argument of `wire` may also be a function of the frame |
 | `letterOf(say, type, index).tip`, `lockup({ at, end })` | the dot in an i or a full stop; the last scene |
 
 - A `say` leaves with 7 frames of fade before `out`; `exit: 0` and `out` at the end of the film for what stays.
 - A dot in a ring that flies with it: `bound: { loaf: "ring" }`, or it stretches more than the ring. `flex: 0` keeps a fast dot round.
 - With a voice: `const w = cues(words)` from `words.json`; `w(3)` are the word frames of line 3. Hang every event on a word, not on a number, and keep them in one object `F`. A new cut of the voice then moves the film by itself.
 - Dots and lines are in world coordinates, sentences stand on the frame (`world: true` takes them along). `camera` returns the world point in the middle and the zoom; to keep a point P in place while zooming by s: `x: P.x + (540 - P.x) / s`, the same for y with 960.
+- A line that becomes a wall, a road or the ground below: `{ at: 239, how: "half", to: "dark", rim: "road", hug: [239, 620], thick: steps(0, [[239, 10, 252, "land"]]), edge: (f) => ({ x: 540, y: 1020, a: 0 }), until: 620, then: "light" }`. The new ground lies on the right hand of the line's direction (`a` in degrees: 0 below, -90 to the right of an upright line). `edge` counts only outside `hug`. Without `thick` it reaches to the end of the frame; `parallel: true` lets the far side follow a bent line.
 - `draw: [[from frame, to frame, tail, head], ...]`: `tail` and `head` are the two ends of the visible part, 0 to 1 along the line, reached at `to frame`. `[0, 20, 0, 1]` draws it, `[90, 110, 1, 1]` rubs it out from the start, `[90, 110, 0, 0]` pulls it back in.
 - `draw` alone means the line is not there before its first entry. One that is there from the start and leaves later: `[[-1, 0, 0, 1], [90, 110, 1, 1]]`.
 - A line that has to reach the frame edges runs at least 200 px past them, also when it turns.
 - `ring` is a weight on the frame, 0 is a full disc.
 - `ease: "land"` overshoots by 5 percent; for sizes and places, never for lines that must meet.
-- Drawing of your own: `<Play score={score} under={(f, c) => ...} over={...} frame={...} />`; `c` has `ink`, `ground`, `accent` and the zoom `s`, already inverted inside a flood.
+- Drawing of your own: `<Play score={score} under={(f, c) => ...} over={...} frame={...} />`; `under` and `over` in world coordinates, `frame` on the frame; `c` has `ink`, `ground`, `accent` and the zoom `s`, already inverted inside a flood.
 - Typefaces in the kit: `figtree`, `outfit`, `onest`, weights 300 to 800, all with round dots. Another: `tools/type_outlines.py`, then `addFace("name", json)` from `kits/gradient-flow/type`. Check that its full stop is round. Use ’ and not '.
 
 ## Sound
@@ -185,7 +187,7 @@ cd motion-graphics
 python3 -m venv .venv && .venv/bin/pip install numpy scipy pillow opencv-python-headless fonttools brotli uharfbuzz
 export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux64/chrome)      # only where no browser can be downloaded
 .venv/bin/python tools/new_reel.py --from dot-and-line --id 300-english-my-film --comp MyFilm
-bun tools/dot_film.ts studio/src/v4/reel300/score.ts reels/300-english-my-film/film.json          # test; --scene for a scene under 10 s
+bun tools/dot_film.ts studio/src/v4/reel300/score.ts reels/300-english-my-film/film.json          # test; --scene for a scene of 5 to 10 s
 (cd studio && JOBS=4 SCALE=0.3 node stills.mjs src/v4/reel300/entry.ts MyFilm /tmp/s $(seq -s, 0 15 700))
 # much faster with a small public folder: mkdir -p /tmp/pub && cp -r studio/public/fonts /tmp/pub, then PUBLIC=/tmp/pub in front of node
 montage /tmp/s/*.jpg -tile 12x -geometry 160x+4+4 -background '#888' /tmp/sheet.png
@@ -195,7 +197,7 @@ FLAT=1 tools/flow_render.sh src/v4/reel300/entry.ts MyFilm <frames> 300-english-
 .venv/bin/python tools/flashes.py out/v4/300-english-my-film_draft.mp4        # must list none
 ```
 
-Order: score, `flow_sound.py`, then the draft; with a mix it is also written as `<id>_draft-sound.mp4`. Names of sounds: head of `tools/flow_sound.py`.
+Order: score, `flow_sound.py`, then the draft; with a mix it is also written as `<id>_draft-sound.mp4`. Without a voice put the screen words into `script.json`. Names of sounds: head of `tools/flow_sound.py`.
 
 `dot_film.ts` walks through every frame: jumps, shape on sentence, sentence on sentence, sizes, digits, two accents, dots that cut into each other, too many lines, empty frames, sounds without movement. FAULT must go, or be allowed with a reason: `allow: [[230, 234, "the ring springs open"]]`. A NOTE is a question.
 

@@ -121,7 +121,7 @@ export const Play: FC<PlayProps> = ({ score, under, over, frame, at }) => {
       const e = q.edge(f), p = toScreen(v, e), rim = q.rim ? score.wires?.[q.rim] : undefined;
       if (rim && q.hug && f >= q.hug[0] && f < q.hug[1]) {
         const pts = rim(f).path.map(([x, y]) => toScreen(v, { x, y })), a = pts[0]!, b = pts[pts.length - 1]!, d = Math.hypot(b.x - a.x, b.y - a.y) || 1, deep = q.thick ? q.thick(f) * v.s : 4000, nx = (-(b.y - a.y) / d) * deep, ny = ((b.x - a.x) / d) * deep;
-        shape = <path d={`M${[...pts, { x: b.x + nx, y: b.y + ny }, { x: a.x + nx, y: a.y + ny }].map((o) => `${n2(o.x)} ${n2(o.y)}`).join("L")}Z`} />;
+        shape = <path d={`M${[...pts, ...(q.parallel ? [...pts].reverse() : [b, a]).map((o) => ({ x: o.x + nx, y: o.y + ny }))].map((o) => `${n2(o.x)} ${n2(o.y)}`).join("L")}Z`} />;
       } else shape = <rect x={-4000} y={0} width={8000} height={q.thick ? Math.max(0, q.thick(f) * v.s) : 4000} transform={`translate(${n2(p.x)} ${n2(p.y)}) rotate(${n2(e.a)})`} />;
     } else if (q.how === "wipe") {
       const a = q.angle ?? 0, r = (a * Math.PI) / 180, w = Math.abs(1080 * Math.cos(r)) + Math.abs(1920 * Math.sin(r)), t = g.t * g.t * (3 - 2 * g.t);
@@ -130,7 +130,9 @@ export const Play: FC<PlayProps> = ({ score, under, over, frame, at }) => {
       const l = score.wires![q.line]!, pts = l(f).path.map(([x, y]) => toScreen(v, { x, y })), a = pts[0]!, b = pts[pts.length - 1]!, deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI, m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
       const n = [-Math.sin((deg * Math.PI) / 180), Math.cos((deg * Math.PI) / 180)] as const, w0 = l(q.at - 1).w / 2, t = g.t, e = t * t * (1.7 - 0.7 * t);
       const side = (k: 1 | -1) => mix(w0, Math.max(...[[0, 0], [1080, 0], [0, 1920], [1080, 1920]].map(([x, y]) => k * ((x! - m.x) * n[0] + (y! - m.y) * n[1]))) + 8, e);
-      shape = <rect x={-4000} width={8000} y={-side(-1)} height={side(-1) + side(1)} transform={`translate(${n2(m.x)} ${n2(m.y)}) rotate(${n2(deg)})`} />;
+      const bent = Math.max(...pts.map((p) => Math.abs((p.x - a.x) * n[0] + (p.y - a.y) * n[1]))) > 2, off = Math.max(...pts.map((p) => Math.abs((p.x - m.x) * n[0] + (p.y - m.y) * n[1])));
+      const far = (k: 1 | -1) => side(k) + off * e, both = [...pts.map((p) => ({ x: p.x + n[0] * far(1), y: p.y + n[1] * far(1) })), ...[...pts].reverse().map((p) => ({ x: p.x - n[0] * far(-1), y: p.y - n[1] * far(-1) }))];
+      shape = bent ? <path d={`M${both.map((p) => `${n2(p.x)} ${n2(p.y)}`).join("L")}Z`} /> : <rect x={-4000} width={8000} y={-side(-1)} height={side(-1) + side(1)} transform={`translate(${n2(m.x)} ${n2(m.y)}) rotate(${n2(deg)})`} />;
       tint = blend(shade(base, l(q.at - 1)), next.ground, lin(t, 0, 0.45));
       next = { ...next, ground: tint };
     } else if (q.how === "close") {
