@@ -24,8 +24,8 @@ export type Look = {
   /** kerning by eye in em, after a pair: { "rt": 0.01 } */
   pairs?: Record<string, number>;
 };
-/** What one letter may have of its own. `gap` is extra space after it in px, `dy` lifts its baseline without telling the neighbours. */
-export type Own = Partial<Look> & { gap?: number };
+/** What one letter may have of its own. `gap` is extra space after it in px, `into` lets the letter flow into another one by `t` (0 to 1) while the word stands: spacing goes along. */
+export type Own = Partial<Look> & { gap?: number; into?: string; t?: number };
 export type Per = (i: number, ch: string) => Own | undefined;
 export type Ink = { ch: string; i: number; x: number; adv: number; d: string; x0: number; x1: number; y0: number; y1: number; look: Look };
 export type Row = { text: string; glyphs: Ink[]; width: number; x0: number; x1: number; top: number; bottom: number; cap: number; xh: number; size: number };
@@ -96,8 +96,8 @@ export const shapeOf = (ch: string, l: Look): Shape => shapes(ch + id(l), () => 
 const rows = memo<Row>(3000);
 /** One line of type: exact outlines, ink edges and spacing. x runs from 0, the baseline is y 0. Letters with a look of their own push their neighbours. */
 export const setRow = (text: string, look: Look, per?: Per): Row => {
-  const own = [...text].map((ch, i) => ({ ...look, ...(per?.(i, ch) ?? {}) }) as Look & { gap?: number });
-  return rows(text + "#" + look.track + JSON.stringify(look.pairs ?? 0) + own.map((l) => id(l) + "," + (l.gap ?? 0) + "," + l.track).join(";"), () => {
+  const own = [...text].map((ch, i) => ({ ...look, ...(per?.(i, ch) ?? {}) }) as Look & Own);
+  return rows(text + "#" + look.track + JSON.stringify(look.pairs ?? 0) + own.map((l) => id(l) + "," + (l.gap ?? 0) + "," + l.track + "," + (l.t ? `${l.into}${l.t.toFixed(4)}` : "")).join(";"), () => {
     const glyphs: Ink[] = [];
     let x = 0;
     const all = [...text];
@@ -106,7 +106,11 @@ export const setRow = (text: string, look: Look, per?: Per): Row => {
       const kern = faceOf(l).kern[ch + next];
       const gap = (((l.track ?? 0) + (n.track ?? 0)) / 2 + (look.pairs?.[ch + next] ?? 0)) * size + (l.gap ?? 0) + (kern ? ((at(kern, corners(l)) + at(kern, corners(n))) / 2 / 1000) * size : 0);
       if (ch === " ") { x += (at(faceOf(l).space, corners(l)) / 1000) * l.size + gap; return; }
-      const s = shapeOf(ch, l);
+      let s = shapeOf(ch, l);
+      if (l.into && l.t) {
+        const e = shapeOf(l.into, l), t = l.t, v = (a: number, b: number) => mix(a, b, t);
+        s = { d: morphPath(s.d, e.d, t), x0: v(s.x0, e.x0), x1: v(s.x1, e.x1), y0: v(s.y0, e.y0), y1: v(s.y1, e.y1), adv: v(s.adv, e.adv) };
+      }
       glyphs.push({ ch, i, x, adv: s.adv, d: s.d, x0: x + s.x0, x1: x + s.x1, y0: s.y0, y1: s.y1, look: l });
       x += s.adv + gap;
     });
@@ -143,6 +147,15 @@ export const dotOf = (r: Row, i: number, x: number, y: number, align: Align = "c
   parts.sort((a, c) => ("ij".includes(g.ch) ? a.y0 - c.y0 : c.y1 - a.y1));
   const q = parts[0]!, s = startOf(r, x, align) + g.x;
   return { x: s + (q.x0 + q.x1) / 2, y: y + (q.y0 + q.y1) / 2, r: (q.y1 - q.y0) / 2 };
+};
+
+/** The outline of an i, j, ! or ? in two pieces, its dot and the rest. Other letters have no dot; a full stop is all dot. */
+export const splitDot = (ch: string, d: string): { dot: string; rest: string } => {
+  if (ch === ".") return { dot: d, rest: "" };
+  if (!"ij!?:".includes(ch)) return { dot: "", rest: d };
+  const rings = d.split("Z").filter(Boolean).map((q) => q + "Z"), low = (q: string) => { const y = flatten(q, 24)[0]!.map((v) => v[1]); return (Math.min(...y) + Math.max(...y)) / 2; };
+  rings.sort((a, b) => ("ij".includes(ch) ? low(a) - low(b) : low(b) - low(a)));
+  return { dot: rings[0]!, rest: rings.slice(1).join("") };
 };
 
 /** Width of an upright stem in px: what the eye reads as boldness. */

@@ -2,7 +2,7 @@ import { createContext, FC, Fragment, ReactNode, useContext, useId, useLayoutEff
 import { getInputProps } from "remotion";
 import { clamp, glide, leave, lin, mix, soft } from "../gradient-flow/ease";
 import type { Act } from "./acts";
-import { Align, axisRange, BlockRow, flatten, Look, morphPath, packBlock, Per, Row, setRow, shapeOf, startOf, stemOf } from "./letters";
+import { Align, axisRange, BlockRow, flatten, Look, morphPath, packBlock, Per, Row, setRow, shapeOf, splitDot, startOf, stemOf } from "./letters";
 
 export * from "../gradient-flow/ease";
 export { Camera, Smear, Stage } from "../gradient-flow";
@@ -23,6 +23,8 @@ export type WordProps = Look & {
   act?: (i: number, ch: string) => Act | undefined;
   /** another colour for single letters */
   ink?: (i: number, ch: string) => string | undefined;
+  /** the dot of an i or j and the full stop as an actor: own colour, own move, o 0 hides it */
+  dot?: (i: number, ch: string) => { fill?: string; dx?: number; dy?: number; o?: number } | undefined;
   /** letters that keep their place but are not drawn */
   hide?: number[];
   /** a row that is set already, from fitRow or setRow; then size and axes here are not used */
@@ -102,7 +104,18 @@ export const Word: FC<WordProps & { block?: string; edge?: [number, number]; loo
     const m = p.act?.(g.i, g.ch) ?? {}, a = o * (m.o ?? 1);
     if (a <= 0.004) return null;
     const px = mix(g.x0, g.x1, m.px ?? 0.5), py = mix(0, g.y0, m.py ?? 0);
-    return <path key={g.i} data-i={g.i} d={g.d} fill={p.ink?.(g.i, g.ch)} opacity={a} transform={`translate(${px + (m.dx ?? 0)} ${py + dy + (m.dy ?? 0)}) rotate(${m.rot ?? 0}) scale(${m.s ?? 1}) translate(${g.x - px} ${-py})`} />;
+    const pin = `translate(${px + (m.dx ?? 0)} ${py + dy + (m.dy ?? 0)}) rotate(${m.rot ?? 0}) scale(${m.s ?? 1}) translate(${g.x - px} ${-py})`, fill = p.ink?.(g.i, g.ch);
+    const dot = "ij.!?:".includes(g.ch) ? p.dot?.(g.i, g.ch) : undefined;
+    if (dot) {
+      const part = splitDot(g.ch, g.d);
+      return (
+        <g key={g.i} opacity={a} transform={pin}>
+          {part.rest && <path data-i={g.i} d={part.rest} fill={fill} />}
+          {(dot.o ?? 1) > 0.004 && <path data-i={part.rest ? undefined : g.i} d={part.dot} fill={dot.fill ?? fill} opacity={dot.o ?? 1} transform={`translate(${dot.dx ?? 0} ${dot.dy ?? 0})`} />}
+        </g>
+      );
+    }
+    return <path key={g.i} data-i={g.i} d={g.d} fill={fill} opacity={a} transform={pin} />;
   });
   return (
     <g ref={ref} transform={`translate(${left} ${y - (p.out?.kind === "up" ? outT * row.size * 0.5 : 0)})`} fill={p.fill} opacity={1 - outT}>
@@ -110,6 +123,12 @@ export const Word: FC<WordProps & { block?: string; edge?: [number, number]; loo
       <g clipPath={clip || p.roof ? `url(#${id})` : undefined}>{body}</g>
     </g>
   );
+};
+
+/** A full stop on its own, centred on x, y: for stops that travel. Same look as the word it comes from. */
+export const Stop: FC<{ x: number; y: number; look: Look; fill: string; s?: number; rot?: number }> = ({ x, y, look, fill, s = 1, rot = 0 }) => {
+  const g = shapeOf(".", look);
+  return <path d={g.d} fill={fill} transform={`translate(${x} ${y}) rotate(${rot}) scale(${s}) translate(${-(g.x0 + g.x1) / 2} ${-(g.y0 + g.y1) / 2})`} />;
 };
 
 /** Several rows with shared outer edges, from packBlock. Capitals only. `name` keeps the report readable. */
