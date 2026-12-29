@@ -45,9 +45,11 @@ export type Poster = {
   ground: string;
   /** id of the old shape that grows until it is the new ground */
   groundFrom?: string;
+  /** the growing ground lies over the old shapes and swallows them, the new shapes come on top of it */
+  groundOver?: boolean;
   shapes: Shape[];
-  /** old shapes that leave the frame instead of merging */
-  leave?: Record<string, "left" | "right" | "top" | "bottom" | "point">;
+  /** old shapes that leave the frame instead of merging; "stay" waits in place to be covered by groundOver */
+  leave?: Record<string, "left" | "right" | "top" | "bottom" | "point" | "stay">;
   type?: Words[];
   acts?: Act[];
   overlaps?: Overlap[];

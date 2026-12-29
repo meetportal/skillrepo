@@ -12,7 +12,7 @@ const off = (f: Form, side: string): Form => {
   const e = extent(f);
   return side === "left" ? { ...f, x: f.x - e.x1 - 0.1 } : side === "right" ? { ...f, x: f.x + COLS - e.x0 + 0.1 }
     : side === "top" ? { ...f, y: f.y - e.y1 - 0.1 } : side === "bottom" ? { ...f, y: f.y + ROWS - e.y0 + 0.1 }
-    : { ...f, w: 0, h: 0, r: [0, 0, 0, 0] };
+    : side === "stay" ? f : { ...f, w: 0, h: 0, r: [0, 0, 0, 0] };
 };
 /** Off the frame as one block: everything that goes the same way at the same time keeps its distances. */
 const offTogether = (forms: Form[], side: string): Form[] => {
@@ -165,6 +165,7 @@ export const solve = (a: Poster, b: Poster): Move[] => {
   };
   const EDGES = ["left", "right", "top", "bottom", "point"];
   B.forEach((t, z) => {
+    if (t.shift) { push({ id: t.id, from: { ...t, x: t.x + t.shift[0], y: t.y + t.shift[1] }, to: t, fill: fillB.get(t.id)!, fillTo: fillB.get(t.id)!, z0: z, z1: z }); usedB.add(t.id); return; }
     if (t.from === undefined) return;
     for (const q of Array.isArray(t.from) ? t.from : [t.from]) {
       if (q === "ground") push({ id: t.id, from: FRAME, to: t, fill: a.ground, fillTo: fillB.get(t.id)!, z0: -1, z1: z, ground: "shrinks" });
@@ -276,7 +277,7 @@ export const stateAt = (film: Film, f: number): State => {
     const seam = t < 0.3 && joins("was") ? 1.2 : t > 0.7 && joins("id") ? 1.2 + 40 * (1 - t) : undefined;
     const item: Item = alone ? { ...real(one!), key: m.key, was: m.was, fill: one!.busy || one!.shape.fill !== b.shapes.find((s) => s.id === m.id)!.fill ? one!.shape.fill : m.fillTo }
       : { key: m.key, id: m.id, was: m.was, form, seam, fill: t >= 1 ? m.fillTo : m.fill, sweep: m.fill !== m.fillTo && t < 1 ? { fill: m.fillTo, t, angle } : undefined };
-    return { item, z: m.ground === "grows" ? -0.5 : t < 0.5 ? m.z0 : m.z1 };
+    return { item, z: m.ground === "grows" ? (b.groundOver ? 500 : -0.5) : b.groundOver && !m.was ? 1000 + m.z1 : t < 0.5 ? m.z0 : m.z1 };
   });
   const under = moves.some((m) => m.ground === "shrinks");
   return { i, poster: b, ground: under ? b.ground : a.ground, items: items.sort((p, q) => p.z - q.z).map((q) => q.item), exchange: keep ? b.exchange : undefined, settled: false };

@@ -1,7 +1,8 @@
-import { FC, ReactNode, useId } from "react";
+import { FC, Fragment, ReactNode, useId } from "react";
 import { layout, startX, Type } from "../gradient-flow/type";
 import "./faces";
 import type { Film, Words } from "./film";
+import { soft } from "./motion";
 import { extent, Form, pathOf, placeOf, U } from "./form";
 import { change, Item, State, stateAt } from "./solve";
 
@@ -82,7 +83,12 @@ const Pieces: FC<{ items: Item[]; paint: Paint; skip?: string }> = ({ items, pai
   <>{items.map((q) => (skip && q.id === skip ? null : <Draw key={q.key} form={q.form} fill={paint(q.fill)} seam={q.seam} sweep={q.sweep && { ...q.sweep, fill: paint(q.sweep.fill) }} />))}</>
 );
 /** Plays a film from its data: posters, the changes between them, acts, exchange, overlaps, type. `under` is drawn above the ground, `children` above the shapes and below the type, `over` on top. */
-export const Posters: FC<{ film: Film; f: number; under?: ReactNode; over?: ReactNode; children?: ReactNode }> = ({ film, f, under, over, children }) => {
+type PostersProps = { film: Film; f: number; under?: ReactNode; over?: ReactNode; children?: ReactNode };
+export const Posters: FC<PostersProps> = (p) => (
+  <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}><Sheet {...p} /></svg>
+);
+/** One frame of the film as a group, to stand inside another drawing: a printed sheet on a wall, a page, a card. */
+export const Sheet: FC<PostersProps> = ({ film, f, under, over, children }) => {
   const state = stateAt(film, f), paint = painter(film.palette);
   const words = (p: Paint) => film.posters.map((q, i) => (i > state.i ? null : (q.type ?? []).map((w, k) => i < state.i - 1 && (w.out ?? 0) + 5 <= f ? null : <PosterType key={`${i}.${k}`} film={film} f={f} i={i} w={w} paint={p} state={state} />)));
   const region = state.exchange && state.items.find((q) => q.id === state.exchange!.region);
@@ -93,19 +99,51 @@ export const Posters: FC<{ film: Film; f: number; under?: ReactNode; over?: Reac
     ...(state.poster.overlaps ?? []).map((o, n) => ({ o, k: "id" as const, key: `b${n}` })),
     ...(before?.overlaps ?? []).map((o, n) => ({ o, k: "was" as const, key: `a${n}` })),
   ];
+  // the shared part lies directly on the upper one of its two shapes, so whatever is higher still covers it. In a change its colour rises or sinks behind a level edge.
+  const { total } = change(film, state.i), t = total ? (f - state.poster.at) / total : 1;
+  const shared = overlaps.flatMap(({ o, k, key }) => {
+    const all = (id: string) => state.items.map((q, n) => ({ q, n })).filter(({ q }) => q[k] === id), show = k === "id" ? soft(t, 0, 0.45) : 1 - soft(t, 0.4, 0.5);
+    return all(o.a).flatMap((a) => all(o.b).map((b) => ({ key: `${key}${a.q.key}${b.q.key}`, z: Math.max(a.n, b.n), a: a.q.form, b: b.q.form, fill: o.fill, show })));
+  });
+  const level = (b: Form, show: number): Form => { const e = extent(b), h = (e.y1 - e.y0) * show; return { x: b.x, y: e.y1 - h / 2, w: e.x1 - e.x0 + 0.1, h: h + (show >= 1 ? 0.2 : 0), r: [0, 0, 0, 0], turn: 0 }; };
   return (
-    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+    <>
       <rect width={1080} height={1920} fill={paint(state.ground)} />
       {under}
-      <Pieces items={state.items} paint={paint} />
-      {overlaps.map(({ o, k, key }) => {
-        const a = state.items.find((q) => q[k] === o.a), b = state.items.find((q) => q[k] === o.b);
-        return a && b ? <Within key={key} form={a.form}><Draw form={b.form} fill={paint(o.fill)} /></Within> : null;
-      })}
+      {state.items.map((q, n) => (
+        <Fragment key={q.key}>
+          <Pieces items={[q]} paint={paint} />
+          {shared.filter((s) => s.z === n).map(({ key, a, b, fill, show }) => show > 0.001 && <Within key={key} form={level(b, show)}><Within form={a}><Draw form={b} fill={paint(fill)} seam={1.2} /></Within></Within>)}
+        </Fragment>
+      ))}
       {children}
       {words(paint)}
       {region && <Within form={region.form}><Draw form={region.form} fill={paint(region.fill)} /><Pieces items={above} paint={swap} />{words(swap)}</Within>}
       {over}
+    </>
+  );
+};
+
+export type Hang = { /** film frame that is printed on the sheet */ show: number; /** top left corner and width on the wall, px */ x: number; y: number; w: number; /** swing in degrees round the nail; pin is its place on the sheet, 0 to 1 */ turn?: number; pin?: [number, number] };
+/** The posters of a film as sheets on a wall. `into` names a sheet, `near` 1 stands so close that this sheet is the frame, 0 sees the whole wall.
+ *  The view pulls back round one fixed point and with an even feeling of speed, so near = 1 is exactly the running film. */
+export const Wall: FC<{ film: Film; hangs: Hang[]; into: number; near: number; fill: string }> = ({ film, hangs, into, near, fill }) => {
+  const id = useSafeId(), h = hangs[into]!, S = 1080 / h.w, s = Math.exp(Math.log(S) * near), k = (s - 1) / (S - 1);
+  return (
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+      <clipPath id={id}><rect width={1080} height={1920} /></clipPath>
+      <rect width={1080} height={1920} fill={film.palette[fill]} />
+      <g transform={`translate(${-h.x * S * k} ${-h.y * S * k}) scale(${s})`}>
+        {hangs.map((q, n) => {
+          const z = q.w / 1080, [px, py] = q.pin ?? [0.5, 0];
+          if (q.y > 1920 && !q.turn) return null;
+          return (
+            <g key={n} transform={`translate(${q.x} ${q.y})${q.turn ? ` rotate(${q.turn} ${px * q.w} ${(py * q.w * 16) / 9})` : ""} scale(${z})`}>
+              <g clipPath={`url(#${id})`}><Sheet film={film} f={q.show} /></g>
+            </g>
+          );
+        })}
+      </g>
     </svg>
   );
 };
