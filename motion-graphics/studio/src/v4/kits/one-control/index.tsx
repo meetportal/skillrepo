@@ -102,16 +102,16 @@ export const Body: FC<BodyProps> = ({ form: q, kind = "raised", fill, press = 0,
 };
 
 /** How far the control is pushed in at a frame. */
-export const pressAt = (f: number, film: Pick<Film, "presses">) => (film.presses ?? []).reduce((m, p) => { const v = pressed(f, p.at, p.hold); return Math.abs(v) > Math.abs(m) ? v : m; }, 0);
+export const pressAt = (f: number, film: Pick<Film, "presses">, on?: string) => (film.presses ?? []).filter((p) => p.on === on).reduce((m, p) => { const v = pressed(f, p.at, p.hold); return Math.abs(v) > Math.abs(m) ? v : m; }, 0);
 
 /** The one control: the form of this frame, its press, its words. `children` draws more into it, in world coordinates. `name` draws a form of `film.more` instead, with its own words. */
-export const Control: FC<{ f: number; film: Film; kind?: BodyProps["kind"]; name?: string; form?: Form; d?: string; under?: (form: Form) => ReactNode; children?: (form: Form) => ReactNode; says?: Say[] }> = ({ f, film, kind, name, form, d, under, children, says }) => {
-  const q = form ?? formIn(film, f, name), p = name ? 0 : pressAt(f, film), id = useId();
-  const depth = film.presses?.find((k) => f >= k.at - 3 && f <= k.at + (k.hold ?? 2) + 12)?.depth ?? 0.035;
+export const Control: FC<{ f: number; film: Film; kind?: BodyProps["kind"]; name?: string; form?: Form; d?: string; lift?: number; under?: (form: Form) => ReactNode; children?: (form: Form) => ReactNode; says?: Say[] }> = ({ f, film, kind, name, form, d, lift, under, children, says }) => {
+  const q = form ?? formIn(film, f, name), p = pressAt(f, film, name), id = useId();
+  const depth = film.presses?.find((k) => k.on === name && f >= k.at - 3 && f <= k.at + (k.hold ?? 2) + 12)?.depth ?? 0.035;
   if (q.o <= 0.001) return null;
   return (
     <g transform={`translate(${q.x} ${q.y}) scale(${1 - depth * p}) translate(${-q.x} ${-q.y})`} opacity={q.o}>
-      <Body form={q} kind={kind} press={Math.max(0, p)} d={d} />
+      <Body form={q} kind={kind} press={Math.max(0, p)} d={d} lift={lift} />
       <defs><clipPath id={id}>{d ? <path d={d} /> : <path d={pathOf(q)} transform={`translate(${q.x} ${q.y})`} />}</clipPath></defs>
       <g clipPath={`url(#${id})`}>
         {under?.(q)}

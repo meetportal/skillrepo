@@ -1,0 +1,320 @@
+[
+ {
+  "text": "Cold",
+  "start": 0.25,
+  "end": 0.568,
+  "line": 0
+ },
+ {
+  "text": "email",
+  "start": 0.647,
+  "end": 0.968,
+  "line": 0
+ },
+ {
+  "text": "bheji.",
+  "start": 1.048,
+  "end": 1.528,
+  "line": 0
+ },
+ {
+  "text": "error.",
+  "start": 2.229,
+  "end": 2.691,
+  "line": 1
+ },
+ {
+  "text": "OK",
+  "start": 3.122,
+  "end": 3.442,
+  "line": 2
+ },
+ {
+  "text": "dabaya.",
+  "start": 3.522,
+  "end": 4.087,
+  "line": 2
+ },
+ {
+  "text": "Phir",
+  "start": 4.503,
+  "end": 4.744,
+  "line": 3
+ },
+ {
+  "text": "se",
+  "start": 4.784,
+  "end": 4.904,
+  "line": 3
+ },
+ {
+  "text": "error.",
+  "start": 4.984,
+  "end": 5.468,
+  "line": 3
+ },
+ {
+  "text": "Phir",
+  "start": 5.803,
+  "end": 6.043,
+  "line": 4
+ },
+ {
+  "text": "OK.",
+  "start": 6.203,
+  "end": 6.771,
+  "line": 4
+ },
+ {
+  "text": "Phir",
+  "start": 7.14,
+  "end": 7.381,
+  "line": 5
+ },
+ {
+  "text": "error.",
+  "start": 7.54,
+  "end": 8.035,
+  "line": 5
+ },
+ {
+  "text": "Ruko.",
+  "start": 8.664,
+  "end": 9.261,
+  "line": 6
+ },
+ {
+  "text": "OK",
+  "start": 9.874,
+  "end": 10.194,
+  "line": 7
+ },
+ {
+  "text": "mat",
+  "start": 10.274,
+  "end": 10.354,
+  "line": 7
+ },
+ {
+  "text": "dabao.",
+  "start": 10.395,
+  "end": 10.841,
+  "line": 7
+ },
+ {
+  "text": "Details",
+  "start": 11.357,
+  "end": 11.756,
+  "line": 8
+ },
+ {
+  "text": "kholo.",
+  "start": 11.836,
+  "end": 12.217,
+  "line": 8
+ },
+ {
+  "text": "Sab",
+  "start": 13.049,
+  "end": 13.288,
+  "line": 9
+ },
+ {
+  "text": "kuch",
+  "start": 13.329,
+  "end": 13.609,
+  "line": 9
+ },
+ {
+  "text": "ek",
+  "start": 13.689,
+  "end": 13.928,
+  "line": 9
+ },
+ {
+  "text": "hi",
+  "start": 13.969,
+  "end": 14.008,
+  "line": 9
+ },
+ {
+  "text": "domain",
+  "start": 14.089,
+  "end": 14.409,
+  "line": 9
+ },
+ {
+  "text": "se",
+  "start": 14.489,
+  "end": 14.569,
+  "line": 9
+ },
+ {
+  "text": "jaa",
+  "start": 14.609,
+  "end": 14.729,
+  "line": 9
+ },
+ {
+  "text": "raha",
+  "start": 14.809,
+  "end": 14.969,
+  "line": 9
+ },
+ {
+  "text": "hai.",
+  "start": 15.049,
+  "end": 15.346,
+  "line": 9
+ },
+ {
+  "text": "Cold",
+  "start": 15.848,
+  "end": 16.128,
+  "line": 10
+ },
+ {
+  "text": "email",
+  "start": 16.168,
+  "end": 16.488,
+  "line": 10
+ },
+ {
+  "text": "ke",
+  "start": 16.527,
+  "end": 16.607,
+  "line": 10
+ },
+ {
+  "text": "liye",
+  "start": 16.648,
+  "end": 16.967,
+  "line": 10
+ },
+ {
+  "text": "alag",
+  "start": 17.047,
+  "end": 17.288,
+  "line": 10
+ },
+ {
+  "text": "domains,",
+  "start": 17.367,
+  "end": 18.059,
+  "line": 10
+ },
+ {
+  "text": "Aur",
+  "start": 18.684,
+  "end": 18.843,
+  "line": 11
+ },
+ {
+  "text": "main",
+  "start": 18.924,
+  "end": 19.163,
+  "line": 11
+ },
+ {
+  "text": "domain?",
+  "start": 19.404,
+  "end": 19.63,
+  "line": 11
+ },
+ {
+  "text": "Usko",
+  "start": 19.994,
+  "end": 20.314,
+  "line": 12
+ },
+ {
+  "text": "haath",
+  "start": 20.394,
+  "end": 20.633,
+  "line": 12
+ },
+ {
+  "text": "mat",
+  "start": 20.714,
+  "end": 20.874,
+  "line": 12
+ },
+ {
+  "text": "lagao.",
+  "start": 20.954,
+  "end": 21.34,
+  "line": 12
+ },
+ {
+  "text": "Reply",
+  "start": 21.921,
+  "end": 22.241,
+  "line": 13
+ },
+ {
+  "text": "aaya",
+  "start": 22.401,
+  "end": 22.641,
+  "line": 13
+ },
+ {
+  "text": "hai!",
+  "start": 22.721,
+  "end": 23.128,
+  "line": 13
+ },
+ {
+  "text": "Free",
+  "start": 23.825,
+  "end": 24.065,
+  "line": 14
+ },
+ {
+  "text": "mein",
+  "start": 24.145,
+  "end": 24.225,
+  "line": 14
+ },
+ {
+  "text": "start",
+  "start": 24.305,
+  "end": 24.544,
+  "line": 14
+ },
+ {
+  "text": "karo.",
+  "start": 24.625,
+  "end": 25.03,
+  "line": 14
+ },
+ {
+  "text": "Paise",
+  "start": 25.258,
+  "end": 25.617,
+  "line": 15
+ },
+ {
+  "text": "tab,",
+  "start": 25.698,
+  "end": 26.258,
+  "line": 15
+ },
+ {
+  "text": "jab",
+  "start": 26.338,
+  "end": 26.498,
+  "line": 15
+ },
+ {
+  "text": "kaam",
+  "start": 26.578,
+  "end": 26.818,
+  "line": 15
+ },
+ {
+  "text": "kare.",
+  "start": 26.898,
+  "end": 27.319,
+  "line": 15
+ }
+]
