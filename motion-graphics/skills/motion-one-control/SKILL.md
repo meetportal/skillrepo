@@ -72,11 +72,11 @@ Use each once. Not two films in a row with the same three.
 
 | Device | Says | Frames | Kit |
 |---|---|---|---|
-| Press that does not give | no, refusal, habit | 3 down, 11 back, 3 times | `presses` with small `depth`, a shake of 26 px that dies in 24 frames |
+| Press that does not give | no, refusal, habit | 3 down, 11 back, 3 times | `presses` with small `depth`; then `refuse` added to the x of the form |
 | Close to a circle, ring fills, tick is written | done, saved, checked | 18, 30, 8 | `forms w = h`, `Ring`, `Sign draw` |
 | Tick folds into the full stop | fine, but | 14 | `Sign` states tick to dot, moved to the last letter (`fold` in `reel249/index.tsx`) |
 | A word is added to a state | the whole truth | 18 | `Grow` |
-| Wheel rolls to a word | choose, less, days go by | 14 to 30 | `Wheel`, `clicksOf` for the ticks; `base` when it stands in a line |
+| Wheel rolls to a word | choose, less, days go by | 14 to 30 | `Wheel`, `clicksOf` for the ticks; `base` when it stands in a line; one value more at each end than is used |
 | Switch turns over | on, off, allow | 10 | `Toggle` |
 | Slider is drawn down | less, calmer | 18 to 24 | `Slider` with `hand` |
 | Thumb moves under labels | this, not that | 16 | `Choice` |
@@ -89,6 +89,7 @@ Use each once. Not two films in a row with the same three.
 | Heat spreads from a place | warm, ready | 29 | `Bloom` in `under` |
 | It fills from the left | takes time, nearly | 30 to 60 | `Gauge` in `under`; reads as loading, so only for that |
 | Sinks, goes flush, rises | dead, do not touch, alive | 14 | `lift` 0 to 1.5 in `forms` with a duller `fill` |
+| The ground goes to dusk and back behind it | a night passes, time | 20 each way | `Scene ground` with `tint` through a middle colour; once |
 | Splits in two, joins again | and, share, separate | 20 | `Pair`, or `joinAll` with `Control d` |
 | Second bubble slides out from under it | someone else speaks | 20 | `film.more`, drawn before `Control` |
 | Light runs round the edge once | sealed, armed | 36 | `Outline`; once in a film, best near the end |
@@ -143,6 +144,7 @@ cd ..
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft     # out/v4/<NN>_draft.mp4, half size, no sound
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>           # out/v4/final/, with sound, two copies
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
+.venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4         # same sources: any frame that differs was drawn without something
 ffmpeg -i out/v4/<NN>_draft.mp4 -t 7 -vf "fps=6,scale=230:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg
 ```
 
@@ -170,6 +172,8 @@ Put `film.frames` into `flow_render.sh`; `entry.ts` reads it by itself. Exit cod
 - A form below about 260 by 230 is neither circle nor pill. Make it round or clearly wider.
 - Split forms share one fall of light and get their own when they are free. Hand over when the neck has just broken.
 - The end card that could belong to any app. Let the two blocks be things the viewer already knows from the film.
+- **A word gone for one frame.** A filter, mask or gradient that is new on the page can miss its first frame. Keep it mounted from the start and change its value (`Focus` does); compare draft and final with `dropouts.py`, `flashes.py` does not see it.
+- Steps in the soft shadow on a strong plain ground: `GRAIN=3` before `flow_render.sh`.
 - A render piece can hang; `flow_render.sh` stops it and tries once more. Do not start two renders on one machine.
 - Numbers in the copy are refused by `flow_check`. If the subject needs a time or a price, write it as words.
 
