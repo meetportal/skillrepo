@@ -128,7 +128,9 @@ export const joinOf = (A: Form, B: Form, reach: number) => {
   const v = new Float64Array((nx + 1) * (ny + 1));
   for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
     const p = da(x0 + i * c, y0 + j * c), q = db(x0 + i * c, y0 + j * c), h = Math.max(k - Math.abs(p - q), 0) / k;
-    v[j * (nx + 1) + i] = Math.min(p, q) - (h * h * k) / 4;
+    // the neck fills the waist, it never swells the pair beyond its own bounds
+    const yy = y0 + j * c, xx = x0 + i * c;
+    v[j * (nx + 1) + i] = Math.max(Math.min(p, q) - (h * h * k) / 4, yy - y1 + pad, y0 + pad - yy, xx - x1 + pad, x0 + pad - xx);
   }
   return contour(v, nx, ny, x0, y0, c);
 };

@@ -74,7 +74,7 @@ export const Body: FC<BodyProps> = ({ form: q, kind = "raised", fill, press = 0,
         <g transform={at}>
           <path d={path} fill={col} />
           <g clipPath={`url(#${id}c)`}>
-            <path d={path} fill="none" stroke={tint(col, "#000000", 0.62)} strokeOpacity={dark ? 0.6 : 0.3} strokeWidth={12 * k} filter={`url(#${id}i)`} transform={`translate(0 ${4 * k})`} />
+            <path d={path} fill="none" stroke={tint(col, "#000000", 0.62)} strokeOpacity={dark ? 0.6 : 0.2} strokeWidth={12 * k} filter={`url(#${id}i)`} transform={`translate(0 ${4 * k})`} />
             <path d={path} fill="none" stroke={tint(col, "#000000", 0.7)} strokeOpacity={0.16} strokeWidth={2.4} />
           </g>
         </g>

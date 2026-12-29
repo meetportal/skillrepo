@@ -1,14 +1,181 @@
 ---
 name: motion-one-control
-description: Make a calm, exact film (1080x1920, 30 fps, 18 to 28 s) in Remotion in which one interface control (a pill, field, switch, slider, wheel, ring or card) stays in the middle of the frame and tells the whole story by changing its form, its words and its state. First working version, see ENGINE-READY.md.
+description: Make a calm, exact brand film (1080x1920, 30 fps, 18 to 28 s) in Remotion in which one interface control, drawn by us, stays in the middle of the frame and tells the whole story by changing its form, its words and its state. A pill, button, field, switch, slider, wheel, ring, choice or card with real material (continuous corners, inner light, hairline, contact shadow) and the feel of the best interfaces (press, delay, release, settle). Words live in the control; no cursor, no finger, no headline, no fake app. Use for one button film, UI micro interaction film, morphing pill, shape-shifting button, toggle, wheel picker, prompt box, typing field, close-up of a control, product promise told by a single control, with a voice or with designed sound only.
 ---
 
 # motion-one-control
 
-Read `ENGINE-PLAN.md` for the look, the film file and the parts, `ENGINE-READY.md` for commands. Rules that already hold:
+> `motion-brief`, `motion-voice`, `motion-sound` and `motion-review` hold. `motion-build` holds except where this file differs: here empty space is wanted, there is no world, and one thing carries the film.
 
-- The control is the film. If a word stands outside it, or something appears that did not split off from it, it is another skill.
-- Order of every change: contact, press (3 frames), content leaves (gone 2 frames after the form starts), form moves (there after about 9 frames, at rest after 18), content sharpens from 5 frames after the start.
-- An empty control for 4 to 6 frames between two states is right. Longer looks broken.
-- One live colour, only on what is true, active or pressed.
-- A form rests at least 24 frames before its next change; three quick changes in a row are allowed once.
+Examples: `reels/249-english-one-control` (voice, the camera goes nearer to one address), `reels/250-english-one-control` (no voice, a send button that learns patience), `reels/251-hinglish-one-control` (voice, one live button wanders through every scene). Starter: `studio/src/v4/starter-one-control/` (a bedside lamp, 16 s). Kit: `studio/src/v4/kits/one-control/`; look at every part on one sheet with `gallery.ts` (Commands).
+
+## When to use, and when not
+
+- Yes: a promise that is an act (send, wait, choose, switch off, allow), a before and after of a state, a habit, a refusal, a product whose value is that something quietly works.
+- No: showing a real product's screens (`motion-ui-cards`), a list of features (`motion-bento-grid`), a glossy object that morphs with a headline above it (`motion-one-shape`), words that act with no object (`motion-kinetic-type`), a cursor that edits large words (`motion-gradient-flow`), a search with results (`motion-search-bar`).
+- Test: cover the control with your hand. If the film still tells something, it is the wrong skill.
+
+## The look, as rules
+
+1. **One control.** It is on screen from the first to the last frame. A second thing may appear only if it came out of the first (split, drop, reply, card behind it).
+2. **The words are in it.** Nothing is written on the ground.
+3. **At least 70 percent bare ground**, except when the camera is so near that the control *is* the ground. The ground is one flat colour. No pattern, no gradient, no glow.
+4. **Material, not decoration.** `Body` gives the corner, the light, the hairline and two shadows. Add nothing. State is material too: bad news sinks and goes dull, a dead button lies flush, good news stands higher (`lift`).
+5. **One live colour** and it means one thing: true, active, fixed, came back. It appears for the first time on the turn of the story. Never on the problem and on the cure.
+6. **Nobody presses.** The control reacts as if pressed. No finger, no cursor, no ripple.
+7. **Like no known product.** No system fonts, no platform blue or green, no status bar, no familiar icon set. Signs come from `Sign`.
+
+| Thing | Value |
+|---|---|
+| Control at rest | 560 to 960 wide, 200 to 340 high as a pill; card 880 to 940 by 500 to 900, r 96 to 116; tiny state 180 to 330 wide |
+| Centre | x 540, y 820 on screen (the app covers the bottom third) |
+| Air | ends of a pill 0.4 to 0.45 of its height; card 74 to 92; words never nearer than 0.2 of their size to an edge |
+| Key words | 110 to 180 px, weight 600 to 640; whole-frame words 200 to 320 once |
+| Labels | 46 to 60 px on screen, weight 520; only one size of label in the film. Smallest text 44 |
+| Text sizes in one picture | two, three at most, each at least 1.8 times the next |
+| Colours | ground, body, ink, live. Body and ground differ clearly in light; words 4.5 to 1 or better |
+| Blocks that stand together | same width, one gap of 22 to 28 |
+
+## Motion: the order of every change
+
+1. **Contact** on frame `at`: 3 frames down, 2 held, 11 back with a 12 percent swing (`presses`).
+2. **Words go**: gone 1 or 2 frames after the form starts (`out: T.x + 1` or `+ 2`; when the form gets much smaller use `out: T.x`).
+3. **The form moves** (`move`, 16 to 20 frames): it is there after half of them, 2 percent past, at rest at the end.
+4. **Words come** into the form as it lands: `in: T.x + 5` when it grows, `T.x + 7` when it closes.
+5. **Rest.** 24 frames at least before the next change; silent words 10 frames plus 6 per word; spoken ones 8 after the last word. One run of three quick changes per film.
+
+- The control is empty for 4 to 6 frames in a change, never longer. Better: carry one thing across, such as the full stop, a dot, the first word (`Grow`).
+- `glide` and `settle` for cards as wide as the frame and for the camera, `hand` for a long dive. No bounce, no wobble, nothing loops for ever.
+- The camera moves only with a reason: nearer means "look", back means "and so". At most eight moves, zoom at least 1.8 times or do not bother.
+
+## From a line of copy to a picture
+
+1. Write the story as states of one control: *what does it say, how does it lie, what happens to it.* Six to ten states.
+2. For each line ask in this order, stop at the first that works: **(a)** the control changes state (sinks, warms, locks, wakes); **(b)** it changes form (closes, opens, divides); **(c)** its words are changed in place (typed, rolled, one word added); **(d)** the camera shows less or more of it; **(e)** only new words.
+3. The picture must be understood without the voice. Say it with a label in the control if it is not ("At risk").
+4. Bring the first state back near the end, changed in one thing. "Sent to spam." and "Sent to inbox."
+5. Read the screen words alone, in order. Then listen to the lines alone.
+
+| Line | Bad | Good |
+|---|---|---|
+| "It landed in spam." | a red badge with an icon | "Sent" and a tick; nearer, the tick folds into the stop of "Sent to spam." and the pill sinks into the ground |
+| "Send fewer." | a chart, a counter | "Send all" opens into a wheel that slows down on "a few" |
+| "Not today." | a calendar | the button is pressed three times and does not give; it shrinks to "No." |
+| "It is only for sending." | a second box with an arrow | a caret goes into the middle of the address and types "-mail"; the field makes room |
+| "It gets warm." | a thermometer, a progress bar | the colour spreads from the letters that were changed (`Bloom`) |
+| "Somebody answers." | an envelope flies in | a pale bubble with three dots slides out from under the message |
+| "Do not touch that one." | a warning sign | its button sinks until it is flush: there is nothing left to press |
+
+## Devices
+
+Use each once. Not two films in a row with the same three.
+
+| Device | Says | Frames | Kit |
+|---|---|---|---|
+| Press that does not give | no, refusal, habit | 3 down, 11 back, 3 times | `presses` with small `depth`, a shake of 26 px that dies in 24 frames |
+| Close to a circle, ring fills, tick is written | done, saved, checked | 18, 30, 8 | `forms w = h`, `Ring`, `Sign draw` |
+| Tick folds into the full stop | fine, but | 14 | `Sign` states tick to dot, moved to the last letter (`fold` in `reel249/index.tsx`) |
+| A word is added to a state | the whole truth | 18 | `Grow` |
+| Wheel rolls to a word | choose, less, days go by | 14 to 30 | `Wheel`, `clicksOf` for the ticks; `base` when it stands in a line |
+| Switch turns over | on, off, allow | 10 | `Toggle` |
+| Slider is drawn down | less, calmer | 18 to 24 | `Slider` with `hand` |
+| Thumb moves under labels | this, not that | 16 | `Choice` |
+| Colour gets up and lies down elsewhere | the other answer | 16 | a live form in `film.more` under words of the card, `reel251` |
+| Caret goes into a word and types | change one thing | 2.6 to 3.4 a key | `Typed` with `edits`, `keysOf` |
+| Dive into one sign, past it, out | look here | 32 in, 20 rest, 45 out | `lens`, `letterOf`, `curve: "hand"` |
+| Form closes round one word while its edges are out of sight | only this is left | cut | a `forms` key with `curve: "cut"` during the dive |
+| Drops leave the edge | send, one by one, or a flood | 12 swell, 7 go | `Shed`, `Bead` |
+| A drop falls back in | an answer | 26 fall, 14 spread | `Shed`, then `Bloom` |
+| Heat spreads from a place | warm, ready | 29 | `Bloom` in `under` |
+| It fills from the left | takes time, nearly | 30 to 60 | `Gauge` in `under`; reads as loading, so only for that |
+| Sinks, goes flush, rises | dead, do not touch, alive | 14 | `lift` 0 to 1.5 in `forms` with a duller `fill` |
+| Splits in two, joins again | and, share, separate | 20 | `Pair`, or `joinAll` with `Control d` |
+| Second bubble slides out from under it | someone else speaks | 20 | `film.more`, drawn before `Control` |
+| Light runs round the edge once | sealed, armed | 36 | `Outline`; once in a film, best near the end |
+
+Taken by the example films, do not repeat as a signature: the dive into an at sign with "Sent to spam. / Sent to inbox." (249); the send button that says no, three drops, weekdays (250); colour that leaves OK for "Details", the flush button (251). Taken palettes: celadon, ivory, orange; butter, aubergine, lilac; ink blue, paper, acid yellow. From the references, never rebuild: a black pill that widens round a call, sun and moon in a switch, a search field with a send button and a hard change to full-frame type, an outline of many colours on black.
+
+## Six structures
+
+1. **Nearer.** One thing seen from far, near, nearest; changed there; seen from far again (249).
+2. **It learns.** The control does the wrong thing at once, refuses, is set lower, does it well every day (250).
+3. **The wrong button.** The same dialog three times, bigger each time; the right answer was small beside it (251).
+4. **One switch, two worlds.** Off for a third of the film; every word is about off. One flip; the same words, one letter or word changed.
+5. **The slow ring.** One thing that takes its time. It fills through the whole film while short states come and go inside it; the last percent is the rest.
+6. **The form.** A field asks, somebody types an honest answer, deletes it, types a better one. The last answer is the brand line.
+
+## Colour, type, sound
+
+- Choose the ground first, from the subject, a colour with a name (celadon, butter, clay, ink blue). Pale body on a mid ground, or a very dark body on a light one. Then the live colour: the one that is missing.
+- `on` is the ink on the live colour: usually the ink itself, white on orange or lilac is too weak.
+- One typeface for the film, one that is good in small interface sizes: `onest` (open, technical), `figtree` (round, friendly), `schibsted` (dry, narrow, long lines), or `instrument` and `hanken` from gradient-flow. Large words are set tighter by `styleOf`. Look at each key word at full size and set `pairs`.
+- Every press, landing, key and wheel step has one small dry sound on its frame, in one key. `tap` for a landing, `click` for a press, `key` for typing, `tick` for a wheel, `pluck` or `glass` for the one good thing. Names in `tools/flow_sound.py`. The bed changes chord on the turn and is away for the refusal.
+
+## Steps
+
+1. States on paper, copy, then the voice: `tools/voice_lines.py` cuts whole lines from recorded tracks; word starts from the waveform, not from the word list. Without a voice: a pulse of 14 to 18 frames, contacts on it.
+2. `new_reel.py` copies the starter. Put every frame into `T` in `film.ts` and use the same names for forms, words, camera and sounds.
+3. Four stills at full size: first frame, turn, signature, end. If you would not hang them up, start again here.
+4. Fill `film.ts`; run the check after every change, it takes a second. `index.tsx` holds only what `Control` cannot draw from data.
+5. Draft, sheet of 6 frames a second, every change frame by frame. Then a fresh critic with stills, sheets and the rules above. Expect three rounds.
+6. Final, both checks on the finished file, both copies.
+
+Honest times on 4 cores without a graphics card: 12 stills at full size 25 s, a draft of 28 s film 45 s, final with both copies 2 to 3 minutes. A film 1 to 2 hours, most of it in changes of a few frames.
+
+## Commands
+
+```bash
+cd motion-graphics
+(cd studio && bun install)
+python3 -m venv .venv && .venv/bin/pip install -q numpy scipy pillow opencv-python-headless fonttools brotli uharfbuzz
+export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome | head -1)   # your own Chrome or Chromium elsewhere
+
+# every part of the kit on one sheet
+(cd studio && SCALE=1 node stills.mjs src/v4/kits/one-control/gallery.ts OneControlGallery /tmp/g 70)
+# new film
+.venv/bin/python tools/new_reel.py --from one-control --id <NN>-english-<slug> --comp <Comp>
+cd studio
+bun ../tools/control_check.ts src/v4/reel<NN>/film.ts         # words in the form, contrast, sizes, rests; writes reels/<id>/film.json
+JOBS=4 SCALE=0.5 node stills.mjs src/v4/reel<NN>/entry.ts <Comp> /tmp/s 0,30,60,90
+cd ..
+.venv/bin/python tools/flow_check.py reels/<id>/film.json [film.mp4] [--scene]         # reading time, digits, safe area, ending; --scene for one scene under 10 s
+.venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<NN>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
+tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft     # out/v4/<NN>_draft.mp4, half size, no sound
+tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>           # out/v4/final/, with sound, two copies
+.venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
+ffmpeg -i out/v4/<NN>_draft.mp4 -t 7 -vf "fps=6,scale=230:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg
+```
+
+Put `film.frames` into `flow_render.sh`; `entry.ts` reads it by itself. Exit code 1 of a check means a line that starts with FAULT.
+
+## How the kit thinks
+
+- `film.forms` is a list of keys. A key names only what changes: `{ at, x, y, w, h, r, fill, lift, o, len, curve }`. x, y is the centre. `r: "full"` is a pill and stays one until a number is given; give the card its number. Moves may overlap, nothing jumps. `curve`: `move` (default), `settle`, `glide`, `soft`, `hand`, `cut`.
+- `film.says`: `{ say, in, out, size }` and `wght color side dx dy edge row how go last loose own within lead track pairs`. `dx` counts from the centre, or inwards from an edge with `side: "l"` (positive) and `"r"` (negative). `edge: "t"` holds words still while a card grows. A list for `in` gives every word its frame. `own: true`: your part draws it, the check measures it. `color`: `ink on live quiet` or a hex value.
+- `hug(film, say, air)` is the width a form needs. `row` puts two texts on one baseline. `letterOf(place(film, say, form)[0], i)` finds a letter for the camera or a flying dot.
+- `film.more` holds further forms by name, `<Control name="card">` draws one with its own says (`within: "card"`) and presses (`within`). Order in the JSX is the order in depth.
+- Inside `Control`, `under={(q) => ..}` is behind the words, `children` is a function of the form of this frame. Wrap content in `<Part f from to>` with the same frames as the words beside it. For the last scene `to={film.frames + 9}`, or it fades in the last frames.
+- `film.lens`: `{ at, v: [x, y, zoom], len, curve }`; x, y is the world point in the middle of the frame. To hold a point at y 820 use `y + 140 / zoom`.
+
+## Checks and traps
+
+- Run `control_check` first: "air" faults mean the words come before the form is wide enough or leave after it closes.
+- **Two texts in one row** hang on different baselines, because words sit on their own optical middle. Use `row`, in a wheel `base`.
+- **A caret between letters** that blinks must not take up room; `Typed` handles it. Type `-mail` at one point, not over the whole word.
+- **A sign that waits for its word**: a full stop far to the right of "Sent to" looks like a mistake. Start the form 2 or 3 frames before the word, not 15.
+- **A dark flash of emptiness** when a small state follows a wide one. Carry a dot, or let the next words come 3 frames after the start.
+- **Live colour on the problem.** Tempting, and it ruins the turn.
+- A mask or gradient in world units on an element that has its own transform is displaced; put the transform on a group inside.
+- Very near, the upper and lower edge show as stripes: make the form higher during the dive (300 to 350 at zoom 7).
+- A form below about 260 by 230 is neither circle nor pill. Make it round or clearly wider.
+- Split forms share one fall of light and get their own when they are free. Hand over when the neck has just broken.
+- The end card that could belong to any app. Let the two blocks be things the viewer already knows from the film.
+- A render piece can hang; `flow_render.sh` stops it and tries once more. Do not start two renders on one machine.
+- Numbers in the copy are refused by `flow_check`. If the subject needs a time or a price, write it as words.
+
+## Other subjects
+
+- **A clinic, "We call back."** A pill "Leave a message" is pressed and closes to a circle. The ring takes its time while small states pass: "Heard." "Read." "By a doctor." At the full ring it does not tick, it swells once: "Calling." Ground clay, body cream, live deep teal.
+- **A library card, "Quiet, please."** A slider with the word "Loud". It is drawn down, and with it the size and weight of the word, the shadow and the sound of the film. At the end the knob lies flush and one label is left: "Read." Ground dusty rose, body near white, live bottle green.
+- **A bank's promise, "Off means off."** One switch. Off, and the pill says "Card frozen." Something presses, the switch does not give, twice. Then it is turned on by its owner, one flip, and the ground stays as it was: only the word changes, "Yours." Ground slate, body bone, live saffron.
+- Also: a museum's opening hours on a wheel, a train that is late and says so, a hearing aid, a smart lock, an apology with a field that is rewritten three times, a farewell to a feature.
