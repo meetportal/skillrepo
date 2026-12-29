@@ -38,12 +38,14 @@ export type Say = {
   /** words that run through the edge on purpose: the check leaves them alone */
   loose?: boolean;
   pairs?: Record<string, number>;
+  /** stand on the baseline these words would have: for two texts in one row */
+  row?: string;
   /** drawn by the film itself (Typed, Wheel, own part): only measured, not drawn */
   own?: boolean;
   /** the name of another form in `film.more` that holds these words */
   within?: string;
 };
-export type Press = { at: number; hold?: number; depth?: number; /** a form of `film.more` instead of the control */ within?: string };
+export type Press = { at: number; hold?: number; depth?: number; /** the name of a form in `film.more` that is pressed instead of the control */ on?: string };
 export type Sound = { f: number; s: string; db?: number; note?: string; to?: string; len?: number; pan?: number; room?: number };
 export type Bed = { from: number; to: number; chord: string[]; db?: number; bright?: number; fade?: number; fall?: number };
 export type Film = {
@@ -76,7 +78,7 @@ export const place = (film: Film, s: Say, form: Form) => {
   const st = styleOf(film, s), lines = s.say.split("\n"), lead = (s.lead ?? 1.12) * s.size;
   const align = s.side ?? "c", ax = form.x + (align === "l" ? -form.w / 2 : align === "r" ? form.w / 2 : 0) + (s.dx ?? 0);
   return lines.map((text, i) => {
-    const l = layout(text, st), y = form.y + (s.edge === "t" ? -form.h / 2 : s.edge === "b" ? form.h / 2 : 0) + (s.dy ?? 0) + (i - (lines.length - 1) / 2) * lead + drop(text, st), left = startX(l, ax, align);
+    const l = layout(text, st), y = form.y + (s.edge === "t" ? -form.h / 2 : s.edge === "b" ? form.h / 2 : 0) + (s.dy ?? 0) + (i - (lines.length - 1) / 2) * lead + drop(s.row ?? text, st), left = startX(l, ax, align);
     return { text, st, x: ax, y, align, x0: left + l.x0, x1: left + l.x1, y0: y + l.top, y1: y + l.bottom };
   });
 };

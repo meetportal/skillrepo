@@ -5,7 +5,7 @@ One control for the whole film. The camera is the actor: every "Closer" is a rea
 
 Voice (Brian, cut from track 99, last line from track 69): From up here, it looks fine. Closer. It's in the spam folder. Closer... There. After the at sign. That's your real domain. Change that one thing. A domain that's only for sending. Warmed up. It's in the inbox. Someone's typing. Start free at mailinfra.co. Only pay when it works.
 
-Words on screen, in order: Sent. Sent to spam. you@yourbrand.co. Your real domain: yourbrand.co. Only for sending: yourbrand-mail.co. Warmed up. Sent. Sent to inbox. (three dots) Set up by Mailinfra.co. Start free. Only pay when it works.
+Words on screen, in order: Sent. Sent to spam. you@yourbrand.co. Your real domain, at risk: yourbrand.co. Only for sending: yourbrand-mail.co. Warmed up. Sent. Sent to inbox. (a reply is typed: three dots) Start free. Only pay when it works. Set up by Mailinfra.co.
 
 | Frames | Picture |
 |---|---|
@@ -13,8 +13,8 @@ Words on screen, in order: Sent. Sent to spam. you@yourbrand.co. Your real domai
 | 82 to 183 | nearer; the pill opens, the tick folds into the full stop: "Sent to spam." |
 | 183 to 300 | signature: the stop flies into the address, which stands whole for a moment; then a long dive until one @ fills the frame, a rest, on past it along the letters, and out again: only what stands after it is left |
 | 300 to 434 | a label opens the control and names it; a press, the label goes, a caret |
-| 434 to 536 | "-mail" is typed into the middle, the first orange of the film; then the warmth runs through the whole control |
-| 536 to 668 | far again: "Sent" and a tick; near again: "Sent to inbox."; far: the stop stays and becomes the middle one of three dots |
-| 668 to 840 | the pill divides into two blocks: Set up by Mailinfra.co, and Start free, which opens once more for the terms |
+| 434 to 536 | "-mail" is typed into the middle, the first orange of the film; then warmth spreads from the new letters through the whole control |
+| 536 to 668 | far again: "Sent" and a tick; near again: "Sent to inbox."; then a second, pale bubble comes out from under it: someone is typing |
+| 668 to 840 | message and reply become the last two blocks: Start free, which opens once more for the terms, and Set up by Mailinfra.co |
 
 Palette: celadon ground `#C6D2C3`, ivory body `#FBFAF4`, green-black ink `#17201B`, one live orange `#FF6426` that belongs to the fix alone. Typeface Onest.

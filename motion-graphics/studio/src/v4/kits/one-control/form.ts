@@ -61,7 +61,7 @@ const corner = ({ w, h, r }: Shape) => {
   const q = clamp(r, 0.01, Math.min(w, h) / 2);
   // A pill has no room on its short side, so its long side may only take a little: 1.5 there looks like a barrel.
   const roomA = clamp((w / 2 / q - 1) * 2), roomB = clamp((h / 2 / q - 1) * 2);
-  const a = Math.min(w / 2, q * (1 + roomA * mix(0.14, 0.5, roomB))), b = Math.min(h / 2, q * (1 + roomB * mix(0.14, 0.5, roomA)));
+  const a = Math.min(w / 2, q * (1 + roomA * mix(0.05, 0.5, roomB))), b = Math.min(h / 2, q * (1 + roomB * mix(0.05, 0.5, roomA)));
   const e = clamp((0.2929 * q) / Math.sqrt(a * b), 0.02, 0.2929);
   return { a, b, n: Math.log(0.5) / Math.log(1 - e) };
 };

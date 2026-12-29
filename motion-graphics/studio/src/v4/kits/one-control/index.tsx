@@ -61,7 +61,7 @@ export const Body: FC<BodyProps> = ({ form: q, kind = "raised", fill, press = 0,
   const col = c(fill ?? q.fill ?? (kind === "well" ? look.well ?? tint(look.body, look.ink, 0.09) : "body"));
   const path = d ?? pathOf(q), at = d ? undefined : `translate(${q.x} ${q.y})`;
   const L = light(col), dark = L < 0.55, pale = clamp((L - 0.6) / 0.35), u = clamp(Math.min(q.w, q.h) / 200, 0.12, 1.25) * lift * (1 - 0.62 * clamp(press));
-  const shade = tint(look.ground, "#000000", light(look.ground) < 0.4 ? 0.85 : 0.72), R = useRegion(q, 40 + 150 * u);
+  const shade = tint(look.ground, "#0C0E12", light(look.ground) < 0.4 ? 0.9 : 0.84), R = useRegion(q, 40 + 150 * u);
   if (!R.seen || o <= 0) return null;
   const y0 = d ? q.y - q.h / 2 : -q.h / 2, y1 = d ? q.y + q.h / 2 : q.h / 2;
   const clip = <clipPath id={id + "c"}><path d={path} /></clipPath>;
@@ -116,14 +116,18 @@ export const Gauge: FC<{ form: Form; v: number; fill?: string }> = ({ form: q, v
   );
 };
 
-/** A colour that spreads through the control from one point, `v` 0 to 1: from the word that was changed, from the button that was pressed. For `under`. */
+/** Soft at the front, like heat in the material. A colour that spreads through the control from one point, `v` 0 to 1: from the word that was changed, from the button that was pressed. For `under`. */
 export const Bloom: FC<{ form: Form; x: number; y: number; v: number; fill?: string }> = ({ form: q, x, y, v, fill = "live" }) => {
-  const id = useId(), { look } = useWorld(), [a, b] = sheen(colourIn(look)(fill)), R = Math.hypot(Math.abs(x - q.x) + q.w / 2, Math.abs(y - q.y) + q.h / 2);
+  const id = useId(), { look } = useWorld(), [a, b] = sheen(colourIn(look)(fill)), R = Math.hypot(Math.abs(x - q.x) + q.w / 2, Math.abs(y - q.y) + q.h / 2), r = (R * v) / 0.42;
   if (v <= 0) return null;
   return (
     <g>
-      <defs><linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={q.y - q.h / 2} y2={q.y + q.h / 2}><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient></defs>
-      <circle cx={x} cy={y} r={R * 1.02 * v} fill={`url(#${id})`} />
+      <defs>
+        <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={q.y - q.h / 2} y2={q.y + q.h / 2}><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient>
+        <radialGradient id={id + "r"} gradientUnits="userSpaceOnUse" cx={x} cy={y} r={r}>{[0, 0.2, 0.4, 0.6, 0.8, 1].map((t) => <stop key={t} offset={0.42 + 0.58 * t} stopColor="#fff" stopOpacity={1 - t * t * (3 - 2 * t)} />)}</radialGradient>
+        <mask id={id + "m"} maskUnits="userSpaceOnUse" x={q.x - q.w / 2 - 9} y={q.y - q.h / 2 - 9} width={q.w + 18} height={q.h + 18}><circle cx={x} cy={y} r={r} fill={`url(#${id}r)`} /></mask>
+      </defs>
+      <g mask={`url(#${id}m)`}><rect x={q.x - q.w / 2} y={q.y - q.h / 2} width={q.w} height={q.h} fill={`url(#${id})`} /></g>
     </g>
   );
 };
@@ -131,7 +135,7 @@ export const Bloom: FC<{ form: Form; x: number; y: number; v: number; fill?: str
 /** How far the control is pushed in at a frame. */
 export const pressAt = (f: number, film: Pick<Film, "presses">, name?: string) => pushOf(f, film, name).p;
 const pushOf = (f: number, film: Pick<Film, "presses">, name?: string) =>
-  (film.presses ?? []).filter((k) => k.within === name).reduce((m, k) => { const p = pressed(f, k.at, k.hold); return Math.abs(p) > Math.abs(m.p) ? { p, depth: k.depth ?? 0.035 } : m; }, { p: 0, depth: 0.035 });
+  (film.presses ?? []).filter((k) => k.on === name).reduce((m, k) => { const p = pressed(f, k.at, k.hold); return Math.abs(p) > Math.abs(m.p) ? { p, depth: k.depth ?? 0.035 } : m; }, { p: 0, depth: 0.035 });
 
 /** The one control: the form of this frame, its press, its words. `children` draws more into it, in world coordinates. `name` draws a form of `film.more` instead, with its own words. */
 export const Control: FC<{ f: number; film: Film; kind?: BodyProps["kind"]; name?: string; form?: Form; d?: string; lift?: number; under?: (form: Form) => ReactNode; children?: (form: Form) => ReactNode; says?: Say[] }> = ({ f, film, kind, name, form, d, lift, under, children, says }) => {
@@ -300,7 +304,7 @@ export const textAt = (f: number, edits: Edit[], base = "", seed = 1) => typedAt
 /** A line that a hand writes, corrects or fills in. `base` is there from the start; edits type, erase, or put the caret somewhere. Letters behind the caret glide aside. */
 export const Typed: FC<{ f: number; edits: Edit[]; base?: string; x: number; y: number; side?: "l" | "c" | "r"; style: Style; color?: string; caret?: string | null; seed?: number; caretFrom?: number; caretTo?: number; paint?: (i: number, ch: string, id: number) => string | undefined }> = ({ f, edits, base = "", x, y, side = "l", style, color = "ink", caret = "live", seed = 1, caretFrom = 0, caretTo = 1e9, paint }) => {
   const { look, face } = useWorld(), c = colourIn(look), st = { font: face, ...style }, keys = keysOf(edits, seed);
-  const slot = (g: number) => (caret ? style.size * 0.07 * soft(g, caretFrom, 8) * (1 - soft(g, caretTo, 8)) : 0); // a caret inside a word needs a little room of its own
+  const slot = (g: number) => (caret ? style.size * 0.11 * soft(g, caretFrom, 8) * (1 - soft(g, caretTo, 8)) : 0); // a caret inside a word needs a little room of its own
   const pose = (g: number) => {
     const s = typedAt(g, keys, base), text = s.cells.map((q) => q.ch).join("");
     const pos = new Map<number, number>(); let cx = x;
@@ -315,9 +319,9 @@ export const Typed: FC<{ f: number; edits: Edit[]; base?: string; x: number; y: 
     return { s, text, pos, cx };
   };
   // Letters make room just before a key lands and close up just after one is erased, so nothing ever overlaps.
-  const now = pose(f), count = now.s.cells.length, ahead = [f + 1, f + 2].map(pose), behind = [f - 1, f - 2].map(pose), l = now.text.trim() ? layout(now.text, st) : null;
+  const now = pose(f), count = now.s.cells.length, ahead = [f + 1].map(pose), behind = [f - 1, f - 2].map(pose), l = now.text.trim() ? layout(now.text, st) : null;
   const near = behind.some((p) => p.s.cells.length > count) ? behind : ahead.some((p) => p.s.cells.length < count) ? [] : ahead;
-  const lagAt = (i: number) => { const id = now.s.cells[i]?.id, v = id === undefined ? undefined : now.pos.get(id); return v === undefined ? 0 : near.reduce((m, p) => m + ((p.pos.get(id!) ?? v) - v) / 3, 0); };
+  const lagAt = (i: number) => { const id = now.s.cells[i]?.id, v = id === undefined ? undefined : now.pos.get(id); return v === undefined ? 0 : near.reduce((m, p) => m + ((p.pos.get(id!) ?? v) - v) / (near.length + 1), 0); };
   const idle = f - now.s.last, on = idle < 14 || keys.some((k) => k.f > f && k.f - f < 14) || Math.floor((idle - 14) / 15) % 2 === 1, h = style.size * 0.98;
   return (
     <g>

@@ -7,7 +7,7 @@ const face = "onest", M = { face };
 export const Y = 820;
 export const S = { state: 124, address: 95, label: 46, name: 140, offer: 112, fine: 56 };
 export const ADDRESS = { say: "you@yourbrand.co", in: T.dive + 4, out: T.cut, size: S.address, wght: 560, own: true, loose: true, last: T.dive + 4 };
-const far = 0.58, base = { x: 540, y: Y, w: 1000, h: 300, r: 150, fill: "body", o: 1 };
+const far = 0.42, base = { x: 540, y: Y, w: 980, h: 300, r: 150, fill: "body", o: 1 };
 const film0 = { face } as Film;
 export const LINE = place(film0, ADDRESS, base)[0]!;
 export const AT = letterOf(LINE, 3), D0 = letterOf(LINE, 4), D1 = letterOf(LINE, 15);
@@ -48,15 +48,18 @@ export const film: Film = {
     { at: T.warm + 30, fill: "live", curve: "cut" },
     { at: T.back, x: nx, y: Y, w: sent + 2 * AIR + 130, h: 232, r: "full", len: 18 },
     { at: T.inbox + 7, w: inbox, lift: 1.4, len: 18 },
-    { at: T.far, w: 268, lift: 1, len: 18 },
-    { at: T.open, y: END.top + END.h + END.gap + 116, w: END.w, h: 232, r: END.r, len: 20 },
-    { at: T.pay - 6, y: END.top + END.h * 1.5 + END.gap, h: END.h, len: 18 },
+    { at: T.far, y: Y - 128, lift: 1, len: 20 },
+    { at: T.open, y: END.top + 116, w: END.w, h: 232, r: END.r, len: 20 },
+    { at: T.pay - 6, y: END.top + END.h / 2, h: END.h, len: 18 },
   ],
   more: {
     field: [
-      { at: 0, x: nx, y: Y, w: 268, h: 232, r: "full", fill: "body", o: 0 },
-      { at: T.open - 1, o: 1, curve: "cut" },
-      { at: T.open, y: END.top + END.h / 2, w: END.w, h: END.h, r: END.r, len: 20 },
+      // the reply: another voice, so another colour and the other side
+      { at: 0, x: nx - inbox / 2 + 160, y: Y - 96, w: 250, h: 232, r: "full", fill: "body", o: 0 },
+      { at: T.far + 7, o: 1, curve: "cut" },
+      { at: T.far + 8, y: Y + 128, w: 320, len: 20 },
+      { at: T.open, x: nx, y: END.top + 232 + END.gap + END.h / 2, w: END.w, h: END.h, r: END.r, len: 20 },
+      { at: T.pay - 6, y: END.top + END.h * 1.5 + END.gap, len: 18 },
     ],
   },
   says: [
@@ -64,14 +67,14 @@ export const film: Film = {
     { say: "Sent to spam.", in: [T.spam + 3, T.spam + 5, T.spam + 8], out: T.dive + 1, size: S.state, side: "l", dx: AIR, own: true },
     ADDRESS,
     { say: "Your real domain", in: [T.real + 8, T.real + 16, T.real + 24], out: T.press + 2, size: S.label, wght: 520, side: "l", dx: AIR - 10, dy: -74, color: "#566159" },
-    { say: "At risk", in: T.real + 40, out: T.press + 2, size: S.label, wght: 620, side: "r", dx: 10 - AIR, dy: -74 },
+    { say: "At risk", in: T.real + 40, out: T.press + 2, size: S.label, wght: 620, side: "r", dx: 10 - AIR, dy: -74, row: "Your real domain" },
     { say: "yourbrand.co", in: T.cut + 22, out: T.real + 2, size: S.address, wght: 560, side: "l", dx: AIR - 10, own: true },
     { say: "yourbrand.co", in: T.real + 12, out: T.press + 5, size: S.address, wght: 560, side: "l", dx: AIR - 10, dy: 52, own: true },
     { say: NEW, in: T.only + 5, out: T.back + 2, size: S.address, wght: 560, side: "l", dx: AIR - 10, dy: 52, own: true },
     { say: "Only for sending", in: [T.only, T.only + 9, T.only + 17], out: T.back + 2, size: S.label, wght: 520, side: "l", dx: AIR - 10, dy: -74, color: "ink" },
-    { say: "Warmed up", in: [T.warm + 4, T.warm + 14], out: T.back + 2, size: S.label, wght: 620, side: "r", dx: 10 - AIR, dy: -74, color: "ink" },
+    { say: "Warmed up", in: [T.warm + 4, T.warm + 14], out: T.back + 2, size: S.label, wght: 620, side: "r", dx: 10 - AIR, dy: -74, color: "ink", row: "Only for sending" },
     { say: "Sent", in: T.back + 4, out: T.inbox + 2, size: S.state, side: "l", dx: AIR, go: "cut", own: true },
-    { say: "Sent to inbox.", in: [T.inbox + 2, T.inbox + 12, T.inbox + 16], out: T.far + 1, size: S.state, side: "l", dx: AIR, own: true },
+    { say: "Sent to inbox.", in: [T.inbox + 2, T.inbox + 12, T.inbox + 16], out: T.open + 2, size: S.state, side: "l", dx: AIR, own: true },
     { say: "Set up by", in: T.open + 4, out: T.end, size: 52, wght: 520, side: "l", dx: END.pad, dy: 88, edge: "t", color: "quiet", within: "field" },
     { say: "Mailinfra.co", in: T.open + 5, out: T.end, size: S.name, wght: 640, side: "l", dx: END.pad, dy: 202, edge: "t", within: "field" },
     { say: "Start free", in: [T.open + 6, T.open + 26], out: T.end, size: S.offer, wght: 620, side: "l", dx: END.pad, dy: 116, edge: "t", color: "on" },
@@ -84,7 +87,7 @@ export const film: Film = {
     { at: T.closer, v: on(540, Y, 0.88), len: 26 },
     { at: T.spam + 4, v: on(540, Y, 1.02), len: 14 },
     { at: T.dive - 2, v: on(540, Y, 1), len: 16 },
-    { at: T.read, v: [AT.x, AT.y + 8, 7.4], len: 32, curve: "hand" },
+    { at: T.read, v: [AT.x, AT.y + 18, 7.4], len: 32, curve: "hand" },
     // past the at sign along the letters, and only then out again
     { at: T.past, v: [D0.x0 + 250, Y + 20, 4.6], len: 24, curve: "hand" },
     { at: T.cut + 2, v: on(dx, Y - 10, NEAR), len: 30, curve: "hand" },
@@ -93,7 +96,7 @@ export const film: Film = {
     { at: T.type + 8, v: on(nx, Y - 20, 1), len: 32, curve: "hand" },
     { at: T.back, v: on(nx, Y, far), len: 24 },
     { at: T.inbox, v: on(nx, Y, 1), len: 24 },
-    { at: T.far, v: on(nx, Y, 0.62), len: 24 },
+    { at: T.far, v: on(nx, Y, 0.8), len: 24 },
     { at: T.open, v: on(nx, END.top + END.h + END.gap / 2, 0.96), len: 24 },
     { at: T.start + 6, v: on(nx, END.top + END.h + END.gap / 2, 1.03), len: 134, curve: "hand" },
   ],

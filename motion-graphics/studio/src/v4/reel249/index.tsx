@@ -15,13 +15,17 @@ export const Closer: FC = () => {
   const heat = hand(f, T.warm, T.warm + 29);
   return (
     <Scene f={f} film={film}>
-      {f >= T.open - 1 && <Control f={f} film={film} name="field" />}
-      <Control f={f} film={film} under={(q) => f < T.warm + 30 && <Bloom form={q} x={HEAT.x} y={HEAT.y} v={heat} fill={tint("#FFD2A6", look.live, heat)} />}>
+      {f >= T.far + 7 && (
+        <Control f={f} film={film} name="field">
+          {(q) => <Part f={f} from={T.far + 16} to={T.open + 3}><Dots f={f} from={T.far + 18} x={q.x} y={q.y + 10} r={21} /></Part>}
+        </Control>
+      )}
+      <Control f={f} film={film} under={(q) => f < T.warm + 30 && <Bloom form={q} x={HEAT.x} y={HEAT.y} v={heat} />}>
         {(q) => {
           const left = q.x - q.w / 2 + 92, base = q.y + drop("Sent", st), tick = q.x + q.w / 2 - 92 - 44;
           // the tick of "all fine" folds into the full stop of "Sent to spam.", and that stop flies on into the address
           const fold = (at: number, dot: typeof SPAM) => { const go = soft(f, at, 14); return { x: Math.min(mix(tick, startX(dot.l, left, "l") + dot.dx, go), q.x + q.w / 2 - 70), y: mix(q.y + 2, base - dot.r, go), w: mix(0.15, (2 * dot.r) / 92, go) }; };
-          const a = fold(T.spam, SPAM), b = fold(T.inbox + 7, INBOX), fly = soft(f, T.dive, 11), home = soft(f, T.far, 12);
+          const a = fold(T.spam, SPAM), b = fold(T.inbox + 7, INBOX), fly = soft(f, T.dive, 11);
           return (
             <>
               {f >= T.tick && f < T.dive && <Sign f={f} x={a.x} y={a.y} w={a.w} size={92} states={[{ at: 0, sign: "tick" }, { at: T.spam, sign: "dot", len: 14 }]} draw={lin(f, T.tick, T.tick + 8)} />}
@@ -34,13 +38,8 @@ export const Closer: FC = () => {
                   paint={(_i, ch, id) => (id >= 12 ? tint(look.live, look.ink, clamp(heat * 6)) : ch === "." && f < T.dive + 11 ? "none" : undefined)} />
               </Part>
 
-              <Grow f={f} text="Sent to inbox" style={st} x={left} y={base} ats={[T.back + 4, T.inbox + 12, T.inbox + 16]} from={T.back + 4} to={T.far + 1} />
-              {f >= T.back + 13 && f < T.far && <Sign f={f} x={b.x} y={b.y} w={b.w} size={92} states={[{ at: 0, sign: "tick" }, { at: T.inbox + 7, sign: "dot", len: 14 }]} draw={lin(f, T.back + 13, T.back + 20)} />}
-              {/* the full stop stays behind and becomes the middle one of three */}
-              {f >= T.far && f < T.far + 13 && <circle cx={mix(Math.min(left + INBOX.dx - INBOX.l.x0, q.x + q.w / 2 - 70), q.x, home)} cy={mix(base - INBOX.r, q.y + 8, home)} r={mix(INBOX.r, 19, home)} fill={look.ink} opacity={mix(1, 0.35, lin(f, T.far + 6, T.far + 12))} />}
-              {f >= T.far + 13 && <Part f={f} from={0} to={T.open + 3}><Dots f={f} from={T.far + 14} x={q.x} y={q.y + 8} r={19} color="on" /></Part>}
-              {f < T.far + 13 && f >= T.far + 6 && [-1, 1].map((k) => <circle key={k} cx={q.x + k * 58.9} cy={q.y + 8} r={19} fill={look.ink} opacity={0.35 * clamp((f - T.far - 6) / 6)} />)}
-
+              <Grow f={f} text="Sent to inbox" style={st} x={left} y={base} ats={[T.back + 4, T.inbox + 12, T.inbox + 16]} from={T.back + 4} to={T.open + 2} />
+              {f >= T.back + 13 && f < T.open + 2 && <Sign f={f} x={b.x} y={b.y} w={b.w} size={92} states={[{ at: 0, sign: "tick" }, { at: T.inbox + 7, sign: "dot", len: 14 }]} draw={lin(f, T.back + 13, T.back + 20)} />}
               {f >= T.open + 12 && <Sign f={f} x={q.x + q.w / 2 - END.pad - 40 + 14 * hand(f, T.start - 2, T.start + 4) * (1 - soft(f, T.start + 5, 12))} y={q.y - q.h / 2 + 116} size={104} w={0.13} states={[{ at: 0, sign: "right" }]} draw={lin(f, T.open + 12, T.open + 20)} color="on" />}
             </>
           );
