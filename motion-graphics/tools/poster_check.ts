@@ -74,7 +74,7 @@ film.posters.forEach((p, i) => {
     if (w <= 0.01 || h <= 0.01 || (w >= COLS && h >= ROWS)) continue;
     const outside = [-e.x0 / w, (e.x1 - COLS) / w, -e.y0 / h, (e.y1 - ROWS) / h];
     if (outside.some((o) => o >= 0.999)) continue;
-    outside.forEach((o, k) => { if (o > 0.004 && o < 0.15) say(`${q.id} is cropped by only ${(100 * o).toFixed(0)} % at the ${["left", "right", "top", "bottom"][k]}; crop with courage or keep clear`); });
+    outside.forEach((o, k) => { if (o > 0.004 && o < 0.15 && o * (k < 2 ? w : h) > 0.06 && o * (k < 2 ? w : h) < 0.6) say(`${q.id} is cropped by only ${(100 * o).toFixed(0)} % at the ${["left", "right", "top", "bottom"][k]}; crop with courage or keep clear`); });
     const air = [e.x0, COLS - e.x1, e.y0, ROWS - e.y1];
     air.forEach((a, k) => { if (a > 0.01 && a < 0.25) say(`${q.id} is only ${Math.round(a * U)} px from the ${["left", "right", "top", "bottom"][k]} edge`); });
     if (!pattern && isDisc(q.form) && air.some((a) => Math.abs(a) < 0.01)) hint(`${q.id} just touches the frame edge`);
