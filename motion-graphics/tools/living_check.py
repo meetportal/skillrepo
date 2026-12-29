@@ -56,7 +56,7 @@ for key, fr in runs.items():
             if w.get("edge"):
                 e = max(abs(w["g"][0][1] - w["edge"][0]), abs(w["g"][-1][3] - w["edge"][1]))
                 if e > 1.5:
-                    say("FAULT", f"{name} misses its outer edge by {e:.0f} px", f)
+                    say("FAULT", f"{name} misses its outer edge", f)
             if w.get("loose") and abs(w["loose"]) > .08:
                 say("FAULT", f"{name} is spaced out or squeezed, the width axis is at its end: fewer rows, a wider face or a milder h", f)
         elif w.get("loose") and abs(w["loose"]) > .06:

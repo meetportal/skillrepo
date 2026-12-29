@@ -90,7 +90,7 @@ const Press: FC<{ f: number }> = ({ f }) => {
   const above = clamp(fall(f, 424, 700, { g: 6, bounce: 0 }).dy ?? 0, 0, 700) - 700;
   return (
     <Scene name="press">
-      <Word f={f} text="hold" row={under.row} size={under.size} x={260} y={foot} align="l" fill={INK} />
+      <Word f={f} text="hold" in={{ at: 424, kind: "rise", step: 1 }} row={under.row} size={under.size} x={260} y={foot} align="l" fill={INK} />
       <Word f={f} text="tons" row={fitRow("tons", { face: "roboto", size: 330 }, 720, { stem: 86 }).row} size={330} x={180} y={foot - h - 24 + (f < hit ? above : 0)} align="l" fill={INK} />
     </Scene>
   );

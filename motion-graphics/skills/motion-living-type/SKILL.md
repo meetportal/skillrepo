@@ -5,7 +5,7 @@ description: Make a kinetic typography film (1080x1920, 30 fps, 18 to 28 s, or o
 
 # motion-living-type
 
-> `motion-brief`, `motion-voice`, `motion-sound` and `motion-review` hold. `motion-build` holds except where this file differs: here empty space is wanted, there is no world and no object, and depth comes only from size.
+> `motion-brief`, `motion-voice`, `motion-sound` and `motion-review` hold for their method; brand, offer and music bed in them belong to one client, leave them out for anybody else. You can work from this file alone. `motion-build` holds except where this file differs: here empty space is wanted, there is no world and no object, and depth comes only from size.
 
 Examples: `reels/240-english-living-type` (voice; waiting, three dots), `reels/241-english-living-type` (no voice; loud and quiet), `reels/242-hinglish-living-type` (voice; the first day at the gym). Starter: `studio/src/v4/starter-living-type/` shows every part once. Kit: `studio/src/v4/kits/living-type/` (`letters.ts` sets rows, `acts.ts` moves, `index.tsx` draws, `carry.tsx` shared letters and pressed words, `moves.tsx` blends, seats and the travelling stop, `parts.tsx` letters from bars and bowls; everything comes from the one import `"../kits/living-type"`).
 
@@ -24,7 +24,7 @@ Examples: `reels/240-english-living-type` (voice; waiting, three dots), `reels/2
 5. **One film, one trick that returns.** Something small from the first second comes back changed at the turn and builds the name at the end. In reel 240: dots of "sending...", dots of someone typing, the stop of "reply.", the dots of the name.
 6. **One family, two grounds, one ink per ground, one accent.** The accent waits for the moment it stands for.
 7. **Contrast of size.** Within any five seconds one picture must be at least three times as tall as another. All words at column width and equal height is the commonest fault of a first draft.
-8. **Letters are solid.** No grey, no fades of large words. They come by cut (`in` kind `cut` for words, `type` letter after letter, or `solid` with `floor` and `rise` 1.2: up from behind the baseline), weight, width or movement. The kinds `word`, `letter` and `fade` fade for 4 frames: quiet lines only.
+8. **Letters are solid.** No grey, no fades of large words. They come by cut (`in` kind `cut` for words, `type` letter after letter, `rise` letters up from behind the baseline), weight, width or movement. The kinds `word`, `letter` and `fade` fade for 4 frames: quiet lines only.
 9. **Things turn into the next thing.** Name what stands at the end of a line and what it could be in the next: a shared letter, the ink of a stem, a counter, a stop. Two hard cuts in a film at most.
 10. **The end is the calmest picture**, in place for 75 frames (a third of the length in a short scene), with one small sign of life. If something failed early (a word that never loads), let the name do it, and finish.
 
@@ -132,21 +132,22 @@ const { row, ok } = fitRow("waiting", look, 888, { open: [1, mix(1, 7, t), 1, 1,
 <Word f={f} text="wait" {...look} x={540} y={810} fill={INK} per={(i) => ({ wght: mix(200, 900, wave(i, pos, 3.6)) })} act={(i) => (i === 3 ? leaveRow(f, 40, 900) : undefined)} />
 ```
 
-Rows (each gives `{ row, look, per, ok }`, `setRow` only the row; `ok` false: the width axis is at its end, letters are being spaced):
+Rows. `fitRow`, `standRow`, `holeRow` give `{ row, look, per, ok }`, take `.row` for a `Word`; `ok` false: the width axis is at its end, letters are being spaced. `setRow`, `blendRow`, `seatRow` give the row itself:
 
 - `setRow(text, look, per?)` a line as it is. `fitRow(text, look, width, { open, stem, per })` to a width: it finds `wdth` itself (the one in the look is ignored), with `stem` also `wght`. `standRow(text, look without size, width, height, stem)` to a height, measured on the l, about 0.73 of the font size: also gives `size` and `h`.
-- `holeRow(text, look, x, width, { after, at, gap, stem })` opens a gap after letter `after` with its middle on `at`. `blendRow(a, b, (i) => t)` takes one fitted row into another letter by letter. `seatRow(now, end)` lets weight come up on the final seats, nobody is pushed. `Block f rows={[{ text, h, open, fill }]} box={{ x, y, w, h }} look stem gap fill` for capitals.
+- `holeRow(text, look, x, width, { after, at, gap, stem })` opens a gap after letter `after` with its middle on `at`. `blendRow(a, b, (i) => t)` takes what two `fitRow` calls of the same text gave and goes from one to the other letter by letter. `seatRow(now, end)`, two rows, lets weight come up on the final seats, nobody is pushed. `Block f rows={[{ text, h, open, fill }]} box={{ x, y, w, h }} look stem gap fill` for capitals.
 - **Letters are counted from 0 with spaces**: the stop of "It travels." is 10.
 
 Drawing and moving:
 
-- `Word`: `text` and a `row`, or `text` and a look with `size`. `align="l"` puts the left ink edge on x, `c` the middle (default), `r` the right edge. `in={{ at, kind, step }}`: `at` is a frame, or a list, one frame for each word (for each letter with `type` and `letter`); `step` is 3 frames between words, 1.5 between letters. `out={{ at, kind, len }}` cuts unless told `fade` or `up`. `hide` letters by index; `as` keeps room for a longer text; `floor` hides what is under the baseline, a number moves that edge; `roof`; `ink={(i, ch) => colour}`; `spread`; `set` (picture, not to be read), `touch` (overlap is meant).
+- `Word`: `text` and a `row`, or `text` and a look with `size`. `align="l"` puts the left ink edge on x, `c` the middle (default), `r` the right edge. `in={{ at, kind, step }}`: `at` is a frame, or a list, one frame for each word (for each letter with `type`, `rise` and `letter`); `step` is 3 frames between words, 1.5 between letters. `out={{ at, kind, len }}` cuts unless told `fade` or `up`. `hide` letters by index; `as` keeps room for a longer text; `floor` hides what is under the baseline, a number puts that edge so many px lower (descenders need 0.27 of the size); `roof`; `ink={(i, ch) => colour}`; `spread`; `set` (picture, not to be read), `touch` (overlap is meant).
 - `dot={(i, ch) => ({ fill, dx, dy, o })}` is asked for every i, j, ! and stop. `o: 0` for all hides them all; test `i` for one.
 - In `act`: `leaveRow arrive wait lean duck fall drop hop nudge topple` for one letter, `pullOut` and `pullIn(f, at, i, n, dist)` for a row like coupled carriages, `landAt(f, hit, dist)` touches down exactly on `hit`, `both(...)` joins. Times: `soft(f, at, length)`, `glide(f, at, length)`, `leave(f, at, length)`, but `hand(f, from, to)` and `lin(f, from, to)`.
 - `inkOf(row, i, x, y, align)` gives `x0 x1 y0 y1 cx cy w h` of a letter, `dotOf` with the same arguments `x y r` of a stop or i dot, `counterOf` `d dx dy cx cy` of a hole: the next thing starts there.
 - `Stop x y r look fill`: one stop, r as `dotOf` gives it. `TravellingStop f look fill min seats` takes it through the film: `seats={[{ at: 0, seat: dotOf(a, 5, x, y, "l") }, { at: 80, len: 16, arc: 90, seat: dotOf(b, 7, x, y, "l") }]}`; seats may be computed again in every frame when a row moves. Hide the stop in the words, and look whether its way crosses a letter.
-- `Carry f a={{ row, x, y }} b={{ row, x, y }} pairs={[{ from: 1, to: 0, t }]} fill`: x is the left ink edge; hide those letters in both words until t is 1. `Thin f at row letters x y fill` lets letters nobody needs lose their weight.
+- `Carry f a={{ row, x, y }} b={{ row, x, y }} pairs={[{ from: 1, to: 0, t }]} fill`: x is the left ink edge; hide those letters in both words until t is 1. A pair may also have `arc` (px it is lifted on its way, negative goes below: give letters that pass each other opposite signs), `tx` (its own timing sideways), `into` and `m` (turns into another letter). `dot` colours the dot of a carried i. `Thin f at row letters x y fill` lets letters nobody needs lose their weight.
 - `Flood f at x y r color len`: from radius r over the frame in len frames (16); it stays as the new ground, so nothing else has to be cut, and what follows is drawn as its children or after it. Draw the same word outside and inside in two inks. To light a counter first, fill `counterOf(...).d` with the accent under `translate(dx dy)`.
+- Everything stands in one SVG of 1080 by 1920: any part may stand in a `<g transform=...>`, for a zoom use `zoomTo(t, x, y, from, to)` as its transform. A whole `Block` may be scaled like that.
 - `Scene name="..."` round each picture: the check reports by that name. `Stage`, `Camera`, `Ground`, `zoomTo`, `track` belong to the same import.
 
 ## Voice and sound
@@ -187,7 +188,7 @@ tools/flow_render.sh src/v4/reel<NN>/entry.ts <Name> <frames> <id> <file name>
 .venv/bin/python tools/living_outlines.py studio/public/fonts/<file>.woff2 --axis wdth=50,100,200 --axis wght=100,400,900 --out studio/src/v4/kits/living-type/<name>.json
 ```
 
-`film.json` (new_reel puts one there): `{"frames": 840, "rest_from": 757, "grounds": [["paper", 0], ["dark", 385]], "spoken": {"for replies": 140}, "bed": [], "sounds": []}`. `spoken` gives the frame of a text's last word, so it may leave 8 frames later; `--write` adds `texts`. `rest_from` is when the last information is in place, `grounds` the frame on which a new ground has half the frame (needed for the count only). Sounds, one line each: `{"f": 124, "s": "thud", "db": -20, "note": "D2"}`; names and fields: head of `tools/flow_sound.py`. `f` is where the sound starts; only `air` has its middle there.
+`film.json` (new_reel puts one there): `{"frames": 840, "rest_from": 757, "grounds": [["paper", 0], ["dark", 385]], "spoken": {"for replies": 140}, "bed": [], "sounds": []}`. `spoken` gives the frame of a text's last word, so it may leave 8 frames later; `--write` adds `texts`. `rest_from`, written by hand, is when the last information is in place, `grounds` the frame on which a new ground has half the frame (needed for the count only). Sounds, one line each: `{"f": 124, "s": "thud", "db": -20, "note": "D2"}`; names and fields: head of `tools/flow_sound.py`. `f` is where the sound starts; only `air` has its middle there.
 
 `--scene` is for a short scene; without it the check asks for 540 to 840 frames. A "No target with given id" from the probe while it closes its browsers is harmless if it says how many words it saw. Two words that lie on each other under a `Flood` are not reported.
 

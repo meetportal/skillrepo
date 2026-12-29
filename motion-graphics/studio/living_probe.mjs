@@ -6,7 +6,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 // the renderer complains about container memory on every call: not our concern
-for (const k of ["log", "warn", "error"]) { const say = console[k]; console[k] = (...a) => (/differing memory|Memory reported by|--memory flag|lower amount of memory/.test(String(a[0])) ? undefined : say(...a)); }
+for (const k of ["log", "warn", "error"]) { const say = console[k]; console[k] = (...a) => (/differing memory|Memory reported by|--memory flag|lower amount of memory|Unable to close browser tab/.test(String(a[0])) ? undefined : say(...a)); }
 const [entry, comp, out, range] = process.argv.slice(2);
 if (!entry || !comp || !out) { console.error("usage: node living_probe.mjs <entry.ts> <CompositionId> <out.json> [from-to]"); process.exit(1); }
 const chromiumOptions = { gl: "angle" }, inputProps = { probe: true };

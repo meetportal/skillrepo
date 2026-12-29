@@ -35,11 +35,11 @@ export type WordProps = Omit<Look, "size"> & {
   row?: Row;
   /** set the row as if it said this (longer) text, so nothing moves when the rest arrives */
   as?: string;
-  /** cut: whole words on their frames. type: letter after letter, solid. word, letter: rise with a 4 frame fade, quiet lines only. fade: 4 frames.
+  /** cut: whole words on their frames. type: letter after letter, solid. rise: letter after letter comes up solid from behind the baseline. word, letter: rise with a 4 frame fade, quiet lines only. fade: 4 frames.
    *  solid: full colour from the first frame: with `floor` and rise 1.2 letters come up from behind the baseline */
-  in?: { at: number | number[]; kind?: "cut" | "type" | "word" | "letter" | "fade"; step?: number; rise?: number; solid?: boolean };
+  in?: { at: number | number[]; kind?: "cut" | "type" | "rise" | "word" | "letter" | "fade"; step?: number; rise?: number; solid?: boolean };
   out?: { at: number; kind?: "cut" | "fade" | "up"; len?: number };
-  /** hides everything under the baseline (round letters keep their overshoot), for ducking, sinking and rising letters; a number moves that edge */
+  /** hides everything under the baseline; a number is the distance of that edge below the baseline in px (descenders need 0.27 of the size) (round letters keep their overshoot), for ducking, sinking and rising letters; a number moves that edge */
   floor?: boolean | number;
   /** hides everything above the cap line */
   roof?: boolean;
@@ -61,6 +61,7 @@ const useProbe = (p: { f: number; text: string; fill: string; set?: boolean; tou
   useLayoutEffect(() => {
     if (!on || !ref.current) return;
     const svg = ref.current.ownerSVGElement!, back = svg.getScreenCTM()!.inverse();
+    const E = back.multiply((ref.current.parentNode as SVGGElement).getScreenCTM()!), edge = p.edge?.map((v) => Math.round((E.a * v + E.e) * 10) / 10);
     let o = 1;
     for (let e: Element | null = ref.current; e && e !== svg.parentElement; e = e.parentElement) o *= Number(getComputedStyle(e).opacity);
     const seen = [...ref.current.querySelectorAll<SVGPathElement>("path[data-i]")].map((q) => {
@@ -84,7 +85,7 @@ const useProbe = (p: { f: number; text: string; fill: string; set?: boolean; tou
       const hit = q.rings.some((r) => r.some(([x, y]) => inside(x, y, a.rings))) || a.rings.some((r) => r.some(([x, y]) => inside(x, y, q.rings)));
       return Math.round((hit ? -1 : 1) * Math.sqrt(best) * 10) / 10;
     });
-    console.log("LT " + JSON.stringify({ f: p.f, text: p.text, scene, fill: p.fill, set: p.set, touch: p.touch, edge: p.edge, block: p.block, loose: p.loose, stuck: stuck.length ? stuck : undefined, gaps, g: seen.map((q) => [q.l.ch, ...q.b.map((v) => Math.round(v * 10) / 10), Math.round(q.l.size * q.k), Math.round(q.l.stem * q.k * 10) / 10, Math.round(q.o * 100) / 100, q.l.i]) }));
+    console.log("LT " + JSON.stringify({ f: p.f, text: p.text, scene, fill: p.fill, set: p.set, touch: p.touch, edge: p.edge && edge, block: p.block, loose: p.loose, stuck: stuck.length ? stuck : undefined, gaps, g: seen.map((q) => [q.l.ch, ...q.b.map((v) => Math.round(v * 10) / 10), Math.round(q.l.size * q.k), Math.round(q.l.stem * q.k * 10) / 10, Math.round(q.o * 100) / 100, q.l.i]) }));
   });
   return ref;
 };
@@ -101,16 +102,18 @@ export const Word: FC<WordProps & { block?: string; edge?: [number, number]; loo
   if (outT >= 1) return null;
   const chars = [...text], wordNo = (i: number) => chars.slice(0, i).filter((c) => c === " ").length;
   const kind = p.in?.kind ?? "cut";
-  const clip = p.floor !== undefined && p.floor !== false, low = typeof p.floor === "number" ? p.floor : row.size * 0.016;
+  const letters = kind === "letter" || kind === "type" || kind === "rise";
+  const last = !p.in ? 0 : Array.isArray(p.in.at) ? Math.max(...p.in.at) : p.in.at + n * (p.in.step ?? 1.5), rising = kind === "rise" && f < last + 13;
+  const clip = rising || (p.floor !== undefined && p.floor !== false), low = typeof p.floor === "number" ? p.floor : rising && !p.floor ? row.size * 0.27 : row.size * 0.016;
   const body = row.glyphs.map((g) => {
     if (g.i >= n || p.hide?.includes(g.i)) return null;
     let o = 1, dy = 0;
     if (p.in) {
-      const w = wordNo(g.i), step = p.in.step ?? (kind === "letter" || kind === "type" ? 1.5 : 3);
-      const at = (Array.isArray(p.in.at) ? p.in.at[Math.min(kind === "letter" || kind === "type" ? g.i : w, p.in.at.length - 1)]! : p.in.at + (kind === "letter" || kind === "type" ? g.i * step : kind === "word" ? w * step : 0));
+      const w = wordNo(g.i), step = p.in.step ?? (letters ? 1.5 : 3);
+      const at = (Array.isArray(p.in.at) ? p.in.at[Math.min(letters ? g.i : w, p.in.at.length - 1)]! : p.in.at + (letters ? g.i * step : kind === "word" ? w * step : 0));
       if (f < at) return null;
-      if (kind !== "cut" && kind !== "type" && !p.in.solid) o = lin(f, at - 1, at + 4);
-      if (kind === "word" || kind === "letter") dy = (1 - soft(f, at, 12)) * (p.in.rise ?? 0.3) * row.size;
+      if (kind !== "cut" && kind !== "type" && kind !== "rise" && !p.in.solid) o = lin(f, at - 1, at + 4);
+      if (kind === "word" || kind === "letter" || kind === "rise") dy = (1 - soft(f, at, 12)) * (p.in.rise ?? (kind === "rise" ? 1.15 : 0.3)) * row.size;
     }
     const m = p.act?.(g.i, g.ch) ?? {}, a = o * (m.o ?? 1);
     if (a <= 0.004) return null;

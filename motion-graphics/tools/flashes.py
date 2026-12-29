@@ -1,6 +1,7 @@
 import subprocess,sys,numpy as np
 f=sys.argv[1]; w,h=108,192
 b=subprocess.run(["ffmpeg","-v","error","-threads","4","-i",f,"-vf",f"scale={w}:{h}:flags=area,format=gray","-f","rawvideo","-"],capture_output=True).stdout
+if not b: sys.exit(f"no frames read from {f}")
 a=np.frombuffer(b,np.uint8).reshape(-1,h,w).astype(float)
 def d(x,y): return np.abs(x-y).mean((1,2))
 prev=d(a[1:-1],a[:-2]); nxt=d(a[1:-1],a[2:]); skip=d(a[2:],a[:-2])

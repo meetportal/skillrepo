@@ -3,7 +3,7 @@ import { openBrowser, renderStill, selectComposition } from "@remotion/renderer"
 import { rm } from "node:fs/promises";
 import path from "node:path";
 // the renderer complains about container memory on every call: not our concern
-for (const k of ["log", "warn", "error"]) { const say = console[k]; console[k] = (...a) => (/differing memory|Memory reported by|--memory flag|lower amount of memory/.test(String(a[0])) ? undefined : say(...a)); }
+for (const k of ["log", "warn", "error"]) { const say = console[k]; console[k] = (...a) => (/differing memory|Memory reported by|--memory flag|lower amount of memory|Unable to close browser tab/.test(String(a[0])) ? undefined : say(...a)); }
 const [entry, comp, outDir, ...frames] = process.argv.slice(2);
 const queue = frames.flatMap((f) => f.split(",")).map(Number);
 if (!entry || !comp || !outDir || queue.length === 0 || queue.some((f) => !Number.isInteger(f))) {
