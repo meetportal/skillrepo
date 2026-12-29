@@ -1,0 +1,546 @@
+{
+ "family": "interface",
+ "styles": [
+  {
+   "slug": "notification-pile",
+   "name": "Notification pile",
+   "device": "Banners drop in one on another faster and faster until a single tap folds the whole pile into one.",
+   "look": "Soft plain ground, no phone, rounded banners with one short line each, icons as plain colour squares.",
+   "pattern": "One banner, almost polite; second; then a run that stacks to the top edge; hold; one tap and they fold into one card; it reads the calm line; it slides away and the name remains.",
+   "rhythm": "1 s between the first two, then down to 5 frames, 1 s of stillness at the peak, fold in 14 frames.",
+   "fits": "Overload and relief, summaries, focus tools, inbox products.",
+   "complexity": 1,
+   "existing_skill": "motion-lock-screen",
+   "links": [
+    {
+     "url": "https://dribbble.com/shots/11161987-Notifications-stack-on-Figma",
+     "platform": "Dribbble",
+     "title": "Notifications stack on Figma by Pedro Alexandria",
+     "why": "Search text: \"micro interaction for a notifications stack\""
+    },
+    {
+     "url": "https://x.com/gunnarthedev/status/2041655952592584706",
+     "platform": "X",
+     "title": "Sonner Native is soon getting a major upgrade — stacking toasts",
+     "why": "Post text: \"Multiple toasts will stack with depth, scale down to show layers behind, and expand on tap\""
+    },
+    {
+     "url": "https://www.pinterest.com/pin/227009637443958323/",
+     "platform": "Pinterest",
+     "title": "Notification Animation Design by Michiel Kloppenburg",
+     "why": "Title says notification animation; stacking is not mentioned"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/481885228898367683/",
+     "platform": "Pinterest",
+     "title": "Motion Graphics — Notifications by Scott Minor",
+     "why": "Title says motion graphics, notifications; stacking is not mentioned"
+    },
+    {
+     "url": "https://x.com/jqueryscript/status/1965287434369020098",
+     "platform": "X",
+     "title": "Toast-queue: stackable toast notifications for web applications",
+     "why": "Post text: \"expand all toasts with a click or collapse them into a neat stack\" (a code library post)"
+    },
+    {
+     "url": "https://dribbble.com/shots/4649283-Tinker-Notification-Bell",
+     "platform": "Dribbble",
+     "title": "Tinker Notification Bell by Shakuro",
+     "why": "Search text: rethink the way \"notifications stack up naturally and light-heartedly\"; title is about a bell"
+    }
+   ]
+  },
+  {
+   "slug": "shape-shifting-pill",
+   "name": "Shape-shifting pill",
+   "device": "One pill never leaves the centre; it widens, splits, grows into a card and shrinks to a dot, with new content in every form.",
+   "look": "Light ground and a black pill, or the reverse, small crisp type inside, one accent for the live state.",
+   "pattern": "Dot; opens to a pill with one word; widens into a line; grows into a card with one control; splits off a small twin and takes it back; shrinks to a dot; dot opens into the name.",
+   "rhythm": "Shape change 12 to 16 frames with content fading in after, 1 to 1.5 s per state, one 2 s card.",
+   "fits": "Live status, several features of one product, compact updates.",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://x.com/Apple/status/1575796649418493956",
+     "platform": "X",
+     "title": "Apple on X: Introducing Dynamic Island on iPhone 14 Pro",
+     "why": "Post text: \"shape-shifting\", consolidating notifications, alerts and activities in one place"
+    },
+    {
+     "url": "https://x.com/chan_k/status/1570795751764295682",
+     "platform": "X",
+     "title": "The new project I designed arrives today - the Dynamic Island",
+     "why": "Post text: \"living, elastic bubble that can fluidly shape shift into different alerts\""
+    },
+    {
+     "url": "https://www.pinterest.com/pin/dynamic-island-group-call-animation--763078730632222818/",
+     "platform": "Pinterest",
+     "title": "Dynamic Island - Group call animation",
+     "why": "Title says dynamic island group call animation"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=NbMsm1-hgS8",
+     "platform": "YouTube",
+     "title": "iPhone 14 Pro Dynamic Island UI Animations—Compilation",
+     "why": "Search text: all the animations of the new Dynamic Island from Apple's keynote in one video"
+    },
+    {
+     "url": "https://dribbble.com/shots/19579812-Dynamic-Island-Demo",
+     "platform": "Dribbble",
+     "title": "Dynamic Island Demo by Juan Carlos for Rive",
+     "why": "Search text: hitboxes activate different animations depending on where you touch"
+    },
+    {
+     "url": "https://br.pinterest.com/pin/611152611973309866/",
+     "platform": "Pinterest",
+     "title": "Apple Dynamic Island Animation",
+     "why": "Title says Apple Dynamic Island animation"
+    }
+   ]
+  },
+  {
+   "slug": "bubbles-only-chat",
+   "name": "Two bubbles, empty ground",
+   "device": "A dialogue is told with nothing but two kinds of bubbles and typing dots on an empty ground.",
+   "look": "One flat ground, grey and accent bubbles, large type, never more than three bubbles in the picture.",
+   "pattern": "Dots; first question; short answer; dots that start and stop; an awkward long bubble; a one-word reply; the bubble with the promise grows; it becomes the ground for the name.",
+   "rhythm": "Dots 0.6 to 1.2 s, bubbles rise in 10 frames, reading time plus 0.4 s, one long silence for the joke.",
+   "fits": "Dialogue, objections, support, dry humour.",
+   "complexity": 1,
+   "existing_skill": "motion-chat-story",
+   "links": [
+    {
+     "url": "https://dribbble.com/shots/3454486-Chat-Bubble-Animation",
+     "platform": "Dribbble",
+     "title": "Chat Bubble Animation by Jonathan Berkey",
+     "why": "Title says chat bubble animation"
+    },
+    {
+     "url": "https://dribbble.com/shots/3987561-Tribe-Typing-Indicator-Animation",
+     "platform": "Dribbble",
+     "title": "Tribe — Typing Indicator Animation by Mark Lamb",
+     "why": "Title says typing indicator animation"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/check-out-this-cool-typing-status-animation--10133167902810705/",
+     "platform": "Pinterest",
+     "title": "Check out this cool Typing Status animation",
+     "why": "Search text: three blue dots on a white background, typing status animation"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/chat-animation--405394403971150112/",
+     "platform": "Pinterest",
+     "title": "Chat Animation",
+     "why": "Title says chat animation"
+    },
+    {
+     "url": "https://vimeo.com/429821610",
+     "platform": "Vimeo",
+     "title": "UI Motion design - messaging system",
+     "why": "Title says UI motion design, messaging system"
+    },
+    {
+     "url": "https://dribbble.com/shots/10759295-Interaction-chat-send-message-animation",
+     "platform": "Dribbble",
+     "title": "Interaction - chat \"send message\" animation by Daniele De Santis",
+     "why": "Search text: \"Study for a basic send message animation for a mobile chat\""
+    }
+   ]
+  },
+  {
+   "slug": "one-big-toggle",
+   "name": "One big toggle",
+   "device": "A single huge switch is flipped and each flip turns the ground, the word and the mood of the whole picture.",
+   "look": "Two grounds in strict opposition, one oversized switch, one word beside or inside it.",
+   "pattern": "Switch off with the problem word; flip, light ground and the opposite word; back again; a few quick pairs; the knob hesitates half way; it goes on for good; knob rolls out and becomes the dot in the name.",
+   "rhythm": "Pairs of 1 s cards, at most two ground changes in a second, hesitation 1 s, final state 3 s.",
+   "fits": "Before and after, on or off choices, simple switching offers.",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://dribbble.com/shots/3825183-On-Off-Toggle-Interaction",
+     "platform": "Dribbble",
+     "title": "On/Off Toggle Interaction by Ryan Duffy",
+     "why": "Search text: \"a little playful pulling like animation\" on a toggle"
+    },
+    {
+     "url": "https://dribbble.com/shots/4733163-On-Off-Switch-Animation",
+     "platform": "Dribbble",
+     "title": "On/Off Switch Animation by Alisher Satybaldin",
+     "why": "Title says on/off switch animation"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/light-dark-mode-toggle-switcher-by--402368547978894146/",
+     "platform": "Pinterest",
+     "title": "Light / Dark Mode Toggle Switcher by Илья Бабушкин",
+     "why": "Title says light / dark mode toggle switcher"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/animated-daynight-toggle-switch-by-howard-pinsky--842032461561229232/",
+     "platform": "Pinterest",
+     "title": "Day/Night Toggle Switch Animation - Micro-Interaction Design",
+     "why": "Search text: animated day to night toggle switch, \"seamless transition from day to night\""
+    },
+    {
+     "url": "https://www.behance.net/gallery/117179659/Day-And-Night-Toggle-Switch-GIF-Animation?locale=en_US",
+     "platform": "Behance",
+     "title": "Day And Night Toggle Switch GIF Animation - Sašo Goričar",
+     "why": "Search text: looping 2D flat design GIF of a toggle switch"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=kkwUOW7LOPk",
+     "platform": "YouTube",
+     "title": "Dark Mode Toggle UI Animation",
+     "why": "Title says dark mode toggle UI animation; may be a how-to"
+    }
+   ]
+  },
+  {
+   "slug": "slider-in-charge",
+   "name": "Slider in charge",
+   "device": "A slider is dragged and the word above follows its value live in weight, width, size or spacing.",
+   "look": "Plain ground, one variable sans word, a thin track with a round knob in the accent, no numbers.",
+   "pattern": "Thin word at zero; slow drag and it gains weight; back a little; a second slider changes width; overdone and comic at the far end; settles at just right; the track shortens to underline the name.",
+   "rhythm": "Continuous moves of 1.5 to 2 s with soft stops, one fast sweep, few hard cuts.",
+   "fits": "Control, balance, dosage, pricing by use, finding the right level.",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://dribbble.com/shots/15005195-Compression-Animated-Typeface",
+     "platform": "Dribbble",
+     "title": "Compression - Animated Typeface by Animography",
+     "why": "Search text: a control that moves from 0 to 400 drives the typeface; a slider on screen is not stated"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/74168725107970942/",
+     "platform": "Pinterest",
+     "title": "Happy Rating Slider",
+     "why": "Title says happy rating slider; motion is not stated"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/831125306221750103/",
+     "platform": "Pinterest",
+     "title": "Smiley Rating Slider Design",
+     "why": "Search text: smiley rating slider rebuilt in HTML and CSS"
+    },
+    {
+     "url": "https://dribbble.com/shots/5399732-Volume-control",
+     "platform": "Dribbble",
+     "title": "Volume control by Sébastien Robaszkiewicz",
+     "why": "Title says volume control; motion is not stated in the title"
+    },
+    {
+     "url": "https://dribbble.com/shots/4701377-Volume-slider-interaction",
+     "platform": "Dribbble",
+     "title": "Audio player volume control interaction by Nicole Boettcher",
+     "why": "Search text: the volume slider takes focus on hover, the time slider shifts out of view"
+    },
+    {
+     "url": "https://x.com/samselikoff/status/1754622772288847880",
+     "platform": "X",
+     "title": "New video: \"Elastic Radix Slider\"",
+     "why": "Post text: \"add a rubber band effect to a Slider\" (code walkthrough)"
+    }
+   ]
+  },
+  {
+   "slug": "wheel-picker",
+   "name": "Wheel picker",
+   "device": "A wheel of words rolls past a fixed line, slows and stops on one that finishes the sentence.",
+   "look": "Pale ground, one steady phrase, a column of words fading to grey above and below, the chosen one in ink.",
+   "pattern": "Phrase stands with the wheel at rest; a flick, words roll and stop; phrase reads one way; flick again, another reading; a third overshoots by one and drops back; the last stop is the brand.",
+   "rhythm": "Spin 0.8 to 1.2 s with a long slow-down, stop held 1 s, three or four spins.",
+   "fits": "Audiences, use cases, choosing a time, flexible products.",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://x.com/mxkaske/status/1931015898241867939",
+     "platform": "X",
+     "title": "A different way to select an item from a list. Meet the WheelPicker component.",
+     "why": "Post text: \"A different way to select an item from a list\", named WheelPicker"
+    },
+    {
+     "url": "https://dribbble.com/shots/7151729-Scrolling-Date-Picker",
+     "platform": "Dribbble",
+     "title": "Scrolling Date Picker by Ryda Rashid",
+     "why": "Title says scrolling date picker"
+    },
+    {
+     "url": "https://dribbble.com/shots/2229656-Day-068-Date-Picker-Scroll",
+     "platform": "Dribbble",
+     "title": "Day 068 - Date Picker Scroll by Paul Flavius Nechita",
+     "why": "Title says date picker scroll"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/day-68-date-picker-scroll--468937379929905936/",
+     "platform": "Pinterest",
+     "title": "Day 68 - Date Picker Scroll",
+     "why": "Title says date picker scroll"
+    },
+    {
+     "url": "https://in.pinterest.com/pin/176836722868407523/",
+     "platform": "Pinterest",
+     "title": "Rolling Text Animation",
+     "why": "Title says rolling text animation"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/525936062707751694/",
+     "platform": "Pinterest",
+     "title": "Flat Timepicker [Animation] designed by Kunihiko Nakata",
+     "why": "Title says flat timepicker, animation"
+    }
+   ]
+  },
+  {
+   "slug": "tick-the-list",
+   "name": "Tick the list",
+   "device": "Rows are ticked one after another and each tick changes its own line, until only one is left open.",
+   "look": "White ground, four or five big rows, round boxes, tick in the accent, done rows go grey.",
+   "pattern": "List lands with all boxes empty; first tick; second; one row deletes itself as unneeded; two at once; the last box waits; it is ticked and becomes a full accent ground with the name.",
+   "rhythm": "Tick 6 frames, 0.8 s between, pause of 1.2 s before the last.",
+   "fits": "Process, what is included, onboarding, day plan, being done.",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://dribbble.com/shots/10629617-Simple-checklist-animation",
+     "platform": "Dribbble",
+     "title": "Simple checklist animation by Milan Raring",
+     "why": "Title says simple checklist animation"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/313352086597552490/",
+     "platform": "Pinterest",
+     "title": "Strike Off ToDo List Animation",
+     "why": "Title says strike off to-do list animation"
+    },
+    {
+     "url": "https://dribbble.com/shots/6145365-Complete-Task-Animation",
+     "platform": "Dribbble",
+     "title": "Complete Task Animation by Alex Muench for Doist",
+     "why": "Search text: tap a checkbox, \"satisfying and subtle complete animation\""
+    },
+    {
+     "url": "https://www.pinterest.com/pin/interactive-todo-list-animation-freebie--619033911260629675/",
+     "platform": "Pinterest",
+     "title": "To-do List Animation (FREEBIE) by Jardson Almeida",
+     "why": "Title says to-do list animation; also offers its source file"
+    },
+    {
+     "url": "https://dribbble.com/shots/4950969-To-do-Checkbox-InVision-Studio",
+     "platform": "Dribbble",
+     "title": "To-do Checkbox - InVision Studio by Jordan Simpson",
+     "why": "Search text: \"A simple to-do checkbox with a subtle animation on check\""
+    },
+    {
+     "url": "https://dribbble.com/shots/6606849-Todo-Check-Mark",
+     "platform": "Dribbble",
+     "title": "Todo Check Mark by Arda Arican",
+     "why": "Search text: idea of a completed animation for a to-do check mark"
+    }
+   ]
+  },
+  {
+   "slug": "segmented-switch",
+   "name": "Segmented switch",
+   "device": "A small bar with two to four labels stays put; its thumb slides and the picture above changes with it.",
+   "look": "Neutral ground, one grey bar with a white thumb, a single object or line above, content moves the same way as the thumb.",
+   "pattern": "Bar and first view; thumb slides, second view; third view; quick return to compare; thumb stretches over all labels; bar becomes one pill with the name.",
+   "rhythm": "View 1.5 to 2 s, slide 12 frames, one quick back and forth of 0.5 s each.",
+   "fits": "Plans, modes, monthly or yearly, one product for several people.",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://dribbble.com/shots/2473987-Navbar-Segmented-Controls-Animation",
+     "platform": "Dribbble",
+     "title": "Navbar Segmented Controls Animation by Jardson Almeida",
+     "why": "Search text: tap or drag switches between round-trip, one-way and multi-city tabs"
+    },
+    {
+     "url": "https://dribbble.com/shots/3140009-Tab-Switch-Animation",
+     "platform": "Dribbble",
+     "title": "Tab Switch Animation by Dennis Snellenberg",
+     "why": "Title says tab switch animation"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/484488872418358917/",
+     "platform": "Pinterest",
+     "title": "CSS Animated Segmented Control With Sliding Effect",
+     "why": "Title says animated segmented control with sliding effect"
+    },
+    {
+     "url": "https://dribbble.com/shots/976474-Animated-sliding-tab-bar",
+     "platform": "Dribbble",
+     "title": "Animated sliding tab bar by Virgil Pana",
+     "why": "Title says animated sliding tab bar"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/ui-animation--886505507888389912/",
+     "platform": "Pinterest",
+     "title": "TTSegmentedControl: Elegant, Customizable iOS Component",
+     "why": "Search text: \"elegant, animated and customizable segmented control for iOS\""
+    },
+    {
+     "url": "https://dribbble.com/shots/15136796-Tab-bar-slide-animation-in-Figma",
+     "platform": "Dribbble",
+     "title": "Tab bar slide animation in Figma by Kofi",
+     "why": "Title says tab bar slide animation"
+    }
+   ]
+  },
+  {
+   "slug": "form-as-sentence",
+   "name": "Form that reads as a sentence",
+   "device": "Blank fields in a sentence fill in one by one and the finished form is the message.",
+   "look": "Pale ground, large sentence with underlined blanks, answers in the accent, caret jumps from field to field.",
+   "pattern": "Sentence with three blanks; first filled by typing; second from a small menu; third is left blank a moment too long; filled; send button presses; the form closes up to a clean line; name.",
+   "rhythm": "Field 1 to 1.5 s, jump 6 frames, held blank 1 s, complete sentence 2 s.",
+   "fits": "Lead forms, personal offers, simple sign-up, tell us what you need.",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://dribbble.com/shots/4882258-Natural-Language-Form-Input",
+     "platform": "Dribbble",
+     "title": "Natural Language Form Input by projekt202",
+     "why": "Title says natural language form input; motion is not stated in the title"
+    },
+    {
+     "url": "https://dribbble.com/shots/23686321-Microinteraction-Animation-Text-Field-Input",
+     "platform": "Dribbble",
+     "title": "Microinteraction Animation - Text Field Input by Yarosalv Makovetskyi",
+     "why": "Title says microinteraction animation, text field input"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/animated-signup-form-with-shrinking-input-labels--318770479865611204/",
+     "platform": "Pinterest",
+     "title": "Animated Signup Form with Shrinking Input Labels",
+     "why": "Search text: on click the label shrinks and hovers over the field"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/338684834447629704/",
+     "platform": "Pinterest",
+     "title": "Natural Language Form with Custom Input Elements",
+     "why": "Search text: experimental form with fields as natural-language sentences; motion is not stated"
+    },
+    {
+     "url": "https://dribbble.com/shots/12084114-Interactive-form-UI-animation",
+     "platform": "Dribbble",
+     "title": "Interactive form UI animation by Sergi Arevalo for Justinmind",
+     "why": "Title says interactive form UI animation; made by a prototyping tool"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/input-field-placeholder-to-label-transition--382383824616740647/",
+     "platform": "Pinterest",
+     "title": "Input Field Placeholder to Label Transition",
+     "why": "Title says input field placeholder to label transition"
+    }
+   ]
+  },
+  {
+   "slug": "one-line-loader",
+   "name": "One line loads",
+   "device": "A thin bar or ring fills through the whole film and the words around it react to how far it is.",
+   "look": "Very empty ground, one hairline track, accent fill, one short line of small type beneath.",
+   "pattern": "Track appears with a word; fill starts; words change at each quarter; it sticks just before the end; a dry line about waiting; it finishes in one go; the full bar becomes the underline of the name.",
+   "rhythm": "Even slow fill of 10 to 15 s, words every 2 to 3 s, stop of 1.5 s, finish in 10 frames.",
+   "fits": "Patience, preparation, countdown to launch, progress.",
+   "complexity": 1,
+   "existing_skill": "motion-loading-screen",
+   "links": [
+    {
+     "url": "https://in.pinterest.com/pin/loading-bar-animation-0100-on-black-background--605804587413432822/",
+     "platform": "Pinterest",
+     "title": "Loading Bar Animation 0-100 on Black Background",
+     "why": "Title says loading bar animation 0-100 on black"
+    },
+    {
+     "url": "https://dribbble.com/shots/3010005-Progress-bar-micro-interaction",
+     "platform": "Dribbble",
+     "title": "Progress bar micro interaction by Chris Plosaj",
+     "why": "Title says progress bar micro interaction"
+    },
+    {
+     "url": "https://dribbble.com/shots/22393402-Counter-Loading-Animation-Figma",
+     "platform": "Dribbble",
+     "title": "Counter-Loading Animation Figma by Juned Shaikh",
+     "why": "Search text: counter from 1 to 100, green tick at 100"
+    },
+    {
+     "url": "https://dribbble.com/shots/801531-Loading-bar-animated",
+     "platform": "Dribbble",
+     "title": "Loading bar (animated) by Jared Katamani",
+     "why": "Title says loading bar, animated"
+    },
+    {
+     "url": "https://www.behance.net/gallery/66879333/Loader-Animation",
+     "platform": "Behance",
+     "title": "Loader Animation - Priel Hackim",
+     "why": "Title says loader animation; a line is not stated"
+    },
+    {
+     "url": "https://dribbble.com/shots/24735118-Download-Progress-Animation",
+     "platform": "Dribbble",
+     "title": "Download Progress Animation by ProtoPie",
+     "why": "Search text: tap to download, fills as it progresses, resolves into a check icon"
+    }
+   ]
+  },
+  {
+   "slug": "icon-changes-state",
+   "name": "One icon, many states",
+   "device": "One flat icon turns into the next through a single clean line or shape change, each with one word.",
+   "look": "Two grounds, thick single-weight icon in the centre, one word under it, no boxes.",
+   "pattern": "Icon draws itself; press and it becomes its opposite; four to six changes, each a verb; one goes wrong and flicks back; the last icon becomes the brand mark; name beside it.",
+   "rhythm": "Change 10 to 14 frames, 0.7 s rest, a faster middle run, 2.5 s ending.",
+   "fits": "Feature lists in verbs, player controls, simple instructions.",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://vimeo.com/111913883",
+     "platform": "Vimeo",
+     "title": "PLAY / PAUSE Morph Animation",
+     "why": "Title says play / pause morph animation"
+    },
+    {
+     "url": "https://dribbble.com/shots/1996378-Menu-Close-transition-animation",
+     "platform": "Dribbble",
+     "title": "Menu/Close transition animation by Tom Graham for Fueled",
+     "why": "Search text: \"transitioning between the two icons when a menu opens and closes\""
+    },
+    {
+     "url": "https://www.pinterest.com/pin/719801952923688847/",
+     "platform": "Pinterest",
+     "title": "Play/Pause Button Animation Concept",
+     "why": "Title says play/pause button animation concept"
+    },
+    {
+     "url": "https://vimeo.com/144987964",
+     "platform": "Vimeo",
+     "title": "SPAN 2015: Animated System Icons",
+     "why": "Search text: Google's system icons animated with the Material Design team"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/392728029984037512/",
+     "platform": "Pinterest",
+     "title": "Hamburger Icon to Close Animation",
+     "why": "Title says hamburger icon to close animation"
+    },
+    {
+     "url": "https://dribbble.com/shots/11035826-Menu-Icon-to-Close-Icon-Animation",
+     "platform": "Dribbble",
+     "title": "Menu Icon to Close Icon Animation by Joe Schettini",
+     "why": "Title says menu icon to close icon animation"
+    }
+   ]
+  }
+ ],
+ "strays": [],
+ "not_found": []
+}
