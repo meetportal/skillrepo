@@ -7,7 +7,7 @@ description: Make a quiet, witty film (1080x1920, 30 fps, 18 to 28 s, or one sce
 
 > `motion-brief`, `motion-voice`, `motion-sound` and `motion-review` hold. `motion-build` holds except where this file differs: here empty space is wanted, nothing has texture or shadow, and the film has no hard cut.
 
-Example: `reels/243-english-dot-and-line` (voice; storyboard, `sheet.jpg`, code in `studio/src/v4/reel243/score.ts`). Starter: `studio/src/v4/starter-dot-and-line/score.ts`, most parts once in one chain; learn the format there, do not imitate its scenes. Kit: `studio/src/v4/kits/dot-and-line/` (`core.ts` holds the pure parts, `rod.ts` the stiff line and throws, also pure, `index.tsx` draws; a score imports from the first two only).
+Examples, each with `STORYBOARD.md` and `sheet.jpg` in its `reels` folder and its code in `score.ts`: `reel243` the thing between (voice), `reel244` no answer (designed sound), `reel245` the filter speaks (Hinglish voice). Starter: `studio/src/v4/starter-dot-and-line/score.ts`, most parts once in one chain; learn the format there, do not imitate its scenes. Kit: `studio/src/v4/kits/dot-and-line/` (`core.ts` holds the pure parts, `rod.ts` the stiff line and throws, also pure, `index.tsx` draws; a score imports from the first two only).
 
 ## When to use, and when not
 
@@ -95,14 +95,17 @@ Use a device once per film. Marked ones are taken by an example film: use the pa
 | Dot hops from place to place | step by step, days | 12 a hop, rest 4 | `hop` and its `hits` |
 | Dot floods the frame | everything changes, inside it | 18 | flood `open`, `from` |
 | Frame closes into one dot | what is left, focus | 20 | flood `close`, `into` |
-| Two dots stick and part | same origin, goodbye | 10 | `skins`, `neck` |
+| Small dot buds off a large one (244) | sent, said | 10 | `skins`, `neck` |
 | A loop in the line | detour, second thoughts | 24 | `loop`, `along` |
 | A dot becomes a full stop or the point of an i (243) | it works, it is complete | 17 to 20 | `letterOf`, `hop`, `bare`, `toWorld` |
-| Sentence is pushed, bumped out, found again | the words are a thing too | 6 to 10 a push | `move` on `say` |
-| Dot goes flat, is a dash, comes back | no, minus, pause | 10 | hide the dot, round `wire` from half a pixel to its length while `w` falls from the diameter |
+| Sentence is pushed, bumped out, found again (244) | the words are a thing too | 6 to 10 a push | `move` on `say` |
+| Dot goes flat, is a dash, comes back (244) | no, minus, pause | 10 | hide the dot, round `wire` from half a pixel to its length while `w` falls from the diameter |
 | Line lies across, dots collect, it tips | judgement, balance lost | 16, 11 degrees are enough | `seesaw`, `steps` |
 | Line bows, leans, turns to something | greeting, attention; it is a line and stays one | 12 down, 8 rest, 14 up | `rod`, `bows`, `aim` |
 | Dot is thrown to a place | delivery | 14 to 18 | `toss` and its `hit` |
+| Dot stands on tiptoe, ducks before it sends (244) | hope, effort; no face needed | 34; 11 | `tiptoe`, `crouch` |
+| Camera goes up and finds what was sent (244) | the reveal, the reason | 34 | `camera`, everything that left is still there |
+| Two dots are the colon of a word (244) | reply, introduction | 18 | `colonOf`, `hide` |
 | Line grows thick until it is the ground | calm takes over | 18 | flood `swell`, `line` |
 
 Taken by the client's references, never use: polygons turning round a sentence, dust bursting out of a large word, a hill of dots tipping over, a world map, a dot grid that parts, a row of swinging balls, a line that closes a filled circle and then a filled square, a dot hopping out the letters of a name, numbered points joined to letters, a disc with a satellite and a pulse.
@@ -110,8 +113,8 @@ Taken by the client's references, never use: polygons turning round a sentence, 
 ## Six ways to build the film
 
 1. **The thing between** (243): two parties, an obstacle, the same obstacle as the way.
-2. **The unanswered dot**: one actor, repetition, silence, one small arrival.
-3. **The line that talks**: one line is the narrator; dots come to it and are let through or not.
+2. **The unanswered dot** (244): one actor, repetition, silence, one small arrival.
+3. **The line that talks** (245): one line is the narrator; dots come to it and are let through or not.
 4. **One day, then the next**: the same short movement five times, each time a little more; the last one lands.
 5. **Closer**: a dot is a ring is a room; each zoom answers the question before.
 6. **Both sides**: a horizon; what happens above comes back below, turned round.
@@ -187,7 +190,7 @@ bun tools/dot_film.ts studio/src/v4/reel300/score.ts reels/300-english-my-film/f
 montage /tmp/s/*.jpg -tile 12x -geometry 160x+4+4 -background '#888' /tmp/sheet.png
 .venv/bin/python tools/flow_check.py reels/300-english-my-film/film.json [out/v4/film.mp4] [--scene]
 .venv/bin/python tools/flow_sound.py reels/300-english-my-film/film.json --out out/v4/300-english-my-film_mix.wav [--voice studio/public/vo/300-english-my-film/vo.wav]
-tools/flow_render.sh src/v4/reel300/entry.ts MyFilm <frames> 300-english-my-film my-film-v1 [draft]     # the final needs the mix
+FLAT=1 tools/flow_render.sh src/v4/reel300/entry.ts MyFilm <frames> 300-english-my-film my-film-v1 [draft]     # the final needs the mix
 .venv/bin/python tools/flashes.py out/v4/300-english-my-film_draft.mp4        # must list none
 ```
 
@@ -199,6 +202,8 @@ Honest times on 4 cores without a graphics card: test under a second, sheet of 5
 
 ## Traps
 
+- **A barrier that slides away needs somebody behind it**, and that is a new sign to explain. Let the barrier become the somebody, or the way.
+- The reveal in the middle is where critics lost all three films. Show the product as one touch with one visible answer, and give it a third of the time you planned.
 - **Ring with a few dots at the bottom looks like a face or a bowling ball** when there are three. Take four or one. Two dots and a slanted line read as a percent sign: pass quickly or keep one dot away.
 - **A soft bulge that reaches out of a wall** looks like a body, not like a check. Let a fine line reach.
 - A colour that blends from ink to accent goes through brown. Let the accent dot grow over the other one, then hand over with `len: 0`.

@@ -106,6 +106,16 @@ export const dot = (start: Partial<Dot>, keys: DotKey[] = []): DotFn => {
   };
   return (f) => Object.fromEntries(names.map((p) => [p, value(p, by[p].length - 1, f)])) as Dot;
 };
+/** Keys: the dot stands on tiptoe to look, its foot stays where it is. `y` is its centre at rest, down again after `hold` frames. */
+export const tiptoe = (at: number, r: number, y: number, hold = 16): DotKey[] => [
+  { at, len: 10, ease: "hand", sy: 1.13, sx: 0.95, y: y - r * 0.13 },
+  { at: at + hold, len: 8, ease: "hand", sy: 1, sx: 1, y },
+];
+/** Keys: the dot ducks for six frames and lets go at `at`: before it jumps, throws or sends something. */
+export const crouch = (at: number, r: number, y: number): DotKey[] => [
+  { at: at - 6, len: 6, ease: "hand", sy: 0.88, sx: 1.06, y: y + r * 0.06 },
+  { at, len: 5, sy: 1, sx: 1, y },
+];
 /** A family of dots: name0, name1 ... */
 export const many = (name: string, n: number, make: (i: number) => DotFn): Record<string, DotFn> => Object.fromEntries(Array.from({ length: n }, (_, i) => [name + i, make(i)]));
 /** One dot becomes many: they start inside `from`, unseen, and go to their places one after another. More keys per dot with `then`. */
@@ -485,6 +495,8 @@ export const letterOf = (s: Say, type: Style, index: number) => {
   }
   return { ...box, tip };
 };
+/** The two dots of a colon in a sentence, so that two dots of the film can be it (hide the letter). */
+export const colonOf = (s: Say, type: Style, index: number) => { const b = letterOf(s, type, index), r = (b.x1 - b.x0) / 2, x = (b.x0 + b.x1) / 2; return { r, up: { x, y: b.y0 + r }, low: { x, y: b.y1 - r } }; };
 /** Name, address and offer for the last scene, one after another. The three stand still once they are there. */
 export const lockup = (o: { at: number; end: number; name?: string; address?: string; offer?: string; x?: number; y?: number; size?: number; small?: number; steps?: [number, number]; hide?: number[]; bare?: number[]; letters?: Say["letters"]; nameOnly?: Partial<Say>; addressAt?: number[]; offerAt?: number[]; align?: "c" | "l" }): Say[] => {
   const x = o.x ?? 540, y = o.y ?? 830, size = o.size ?? 168, small = o.small ?? 64, [a, b] = o.steps ?? [22, 44];
