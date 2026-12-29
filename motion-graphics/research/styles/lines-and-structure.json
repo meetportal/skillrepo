@@ -14,6 +14,12 @@
       "existing_skill": null,
       "links": [
         {
+          "url": "https://vimeo.com/18228425",
+          "platform": "Vimeo",
+          "title": "Book Trailer - Just Line Around, Children's book, stop motion animation",
+          "why": "Text: an ordinary horizontal line discovers that it does not always have to lie flat. Stop motion for a book, so a half fit."
+        },
+        {
           "url": "https://vimeo.com/161151522",
           "platform": "Vimeo",
           "title": "BEAUTY OF LINE -PILOT",
@@ -30,12 +36,6 @@
           "platform": "Vimeo",
           "title": "TSB Campaign: 'Mortgages'",
           "why": "Half fit: bank campaign described as hand crafted 2D line animation; one leading line is not stated."
-        },
-        {
-          "url": "https://vimeo.com/9145991",
-          "platform": "Vimeo",
-          "title": "Line- Movie",
-          "why": "Half fit: life told as one line from birth to death, but a full-CG student film."
         },
         {
           "url": "https://www.pinterest.com/pin/647955465138810690/",
@@ -155,6 +155,18 @@
       "existing_skill": null,
       "links": [
         {
+          "url": "https://vimeo.com/14384410",
+          "platform": "Vimeo",
+          "title": "Animated Dot Matrix Display",
+          "why": "Title names an animated dot matrix display; no more detail."
+        },
+        {
+          "url": "https://dribbble.com/shots/4079684-Dot-Grid",
+          "platform": "Dribbble",
+          "title": "Dot Grid",
+          "why": "Text: made after grid animations by a motion designer; words in the grid are not mentioned."
+        },
+        {
           "url": "https://www.pinterest.com/pin/animated-font-dot-to-letter-by-nanmulti--602215781440080699/",
           "platform": "Pinterest",
           "title": "Animated Font Dot To Letter",
@@ -165,12 +177,6 @@
           "platform": "Pinterest",
           "title": "Motion Graphics: Arrow Dots Design",
           "why": "Title points to an arrow sign made of dots in motion graphics."
-        },
-        {
-          "url": "https://ru.pinterest.com/pin/667869819745587103/",
-          "platform": "Pinterest",
-          "title": "Seamless Halftone Dots Motion Background",
-          "why": "Halftone dots in motion, seamless; a stock background, no words or signs mentioned."
         },
         {
           "url": "https://www.youtube.com/watch?v=s94PscZJ5EE",
@@ -296,12 +302,6 @@
           "why": "Title names an animated logomark construction; a first logo animation exercise."
         },
         {
-          "url": "https://dribbble.com/shots/3764349-Logo-Design-Construction-Animation-Speed-Art-Tutorial",
-          "platform": "Dribbble",
-          "title": "Logo Design Construction & Animation Speed Art Tutorial",
-          "why": "Logo construction and animation, but as a speed art recording."
-        },
-        {
           "url": "https://vimeo.com/202671955",
           "platform": "Vimeo",
           "title": "How to Build the iOS Icon Grid",
@@ -327,6 +327,18 @@
       "existing_skill": null,
       "links": [
         {
+          "url": "https://www.pinterest.com/pin/780178335440581518/",
+          "platform": "Pinterest",
+          "title": "Pinterest",
+          "why": "Text: looping animation of elastic being stretched and twisted. Linked to a CGI artist, so maybe not flat."
+        },
+        {
+          "url": "https://dribbble.com/shots/5547298-A-band-of-rubber-bands-2D-Animation",
+          "platform": "Dribbble",
+          "title": "A band of rubber bands - 2D Animation",
+          "why": "2D animation of rubber bands; the search text mentions stretching and strumming."
+        },
+        {
           "url": "https://www.pinterest.com/pin/four-strings--415738609324890065/",
           "platform": "Pinterest",
           "title": "Four Strings",
@@ -343,12 +355,6 @@
           "platform": "YouTube",
           "title": "Amazing Google Doodle LES PAUL",
           "why": "Half fit: interactive logo with guitar strings that can be strummed."
-        },
-        {
-          "url": "https://www.pinterest.com/pin/string-theory-gif-looping-1080-ericaofanderson--4503668372187675/",
-          "platform": "Pinterest",
-          "title": "String Theory. GIF looping 1080",
-          "why": "Title only: a looping string GIF; pull and snap back are not stated."
         }
       ]
     },
@@ -1019,10 +1025,10 @@
           "why": "Surfaced for stripe and blind transitions; the title says curtains, slats are not stated."
         },
         {
-          "url": "https://www.pinterest.com/pin/395331673510515129/",
+          "url": "https://ru.pinterest.com/pin/62346776088011618/",
           "platform": "Pinterest",
-          "title": "Pin on jQuery Plugins",
-          "why": "Text: striped image gallery with smooth transitions like an accordion slider. A web effect."
+          "title": "Easy Transition with Vertical Blinds [Video]",
+          "why": "Title names a transition with vertical blinds, marked as video; may be a how-to."
         }
       ]
     },
@@ -1162,6 +1168,55 @@
       ]
     },
     {
+      "slug": "orbit",
+      "name": "Small things in orbit",
+      "device": "A few small discs circle a word or mark at an even pace; the centre stays still and decides who comes in.",
+      "look": "Quiet ground, thin or invisible paths, four to six equal discs, one word in the middle.",
+      "pattern": "Word alone; the first disc comes round; others join; the pace slows and one stops at the front; all are drawn in and the mark remains.",
+      "rhythm": "One turn in 6 to 8 s, constant speed, soft stop, arrivals half a second apart.",
+      "fits": "Services round one centre, integrations, team, ecosystem",
+      "complexity": 1,
+      "existing_skill": null,
+      "links": [
+        {
+          "url": "https://www.pinterest.com/pin/177751516528022141/",
+          "platform": "Pinterest",
+          "title": "Motion Graphics Design - Orbit",
+          "why": "Title names orbit as the subject of a motion graphics piece."
+        },
+        {
+          "url": "https://dribbble.com/shots/18572782-Orbit-Pre-loader-Logo-Animation",
+          "platform": "Dribbble",
+          "title": "Orbit - Pre-loader Logo Animation",
+          "why": "Title names a logo animation for a brand called Orbit; discs round a centre are not stated."
+        },
+        {
+          "url": "https://dribbble.com/shots/1672303-Orbiting-Loading-Indicator",
+          "platform": "Dribbble",
+          "title": "Orbiting Loading Indicator",
+          "why": "Text: single-orbit and slower versions; the orbit echoes the app icon. A loader, not a film."
+        },
+        {
+          "url": "https://in.pinterest.com/pin/binary-logo-animation--26247610316708117/",
+          "platform": "Pinterest",
+          "title": "Binary Logo Animation",
+          "why": "Text says circles and dots orbit around the logo."
+        },
+        {
+          "url": "https://ar.pinterest.com/pin/382243087125935634/",
+          "platform": "Pinterest",
+          "title": "Motion Graphics Design One",
+          "why": "Circles and dots on a black background; related tag is electron orbit animation."
+        },
+        {
+          "url": "https://dribbble.com/shots/20379137-Community-Growth-Platform-Logo-Animation",
+          "platform": "Dribbble",
+          "title": "Community Growth Platform (Logo Animation)",
+          "why": "Logo animation for a tool named Orbit; the movement itself is not described."
+        }
+      ]
+    },
+    {
       "slug": "line-pattern-loop",
       "name": "Lines that loop",
       "device": "Sets of even lines shift, turn or bend against each other and return exactly to where they began.",
@@ -1222,6 +1277,12 @@
       "existing_skill": null,
       "links": [
         {
+          "url": "https://x.com/logos_ai/status/1963475215104536970",
+          "platform": "X",
+          "title": "logos.ai on X: \"A rebrand where Form Follows Feeling. @wearemotto gave Studio DADO a new identity ...\"",
+          "why": "Text: dice-inspired grid system and a refreshed logo; movement is not stated."
+        },
+        {
           "url": "https://www.behance.net/gallery/75869927/LPO",
           "platform": "Behance",
           "title": "LPO",
@@ -1250,12 +1311,6 @@
           "platform": "Pinterest",
           "title": "Dynamic Logos for Feral Sphere",
           "why": "Title says dynamic logos; movement is not described."
-        },
-        {
-          "url": "https://www.pinterest.com/pin/178877416446668224/",
-          "platform": "Pinterest",
-          "title": "IFest Visual Identity by Maat Studio",
-          "why": "Visual identity tagged with logo animations; flexibility is not stated."
         }
       ]
     },
@@ -1270,6 +1325,12 @@
       "complexity": 1,
       "existing_skill": null,
       "links": [
+        {
+          "url": "https://dribbble.com/shots/19700580-Logo-Animation-for-Video-Creation-Software",
+          "platform": "Dribbble",
+          "title": "Logo Animation for Video Creation Software",
+          "why": "Text: circles unite to form the final logo icon, the text then reveals. Closest wording to the style."
+        },
         {
           "url": "https://dribbble.com/shots/6466069-FWD-us-Logo-Reveal-Animation",
           "platform": "Dribbble",
@@ -1395,88 +1456,45 @@
       ]
     },
     {
-      "slug": "line-icon-chain",
-      "name": "Icon into icon",
-      "device": "A thin line icon redraws itself into the next with the same stroke weight and the same number of ends.",
-      "look": "One ground, one icon in the centre, one word below.",
-      "pattern": "First icon and word; strokes move to the next; four or five more; the last icon is the mark.",
-      "rhythm": "Change in 14 frames, 1 s rest, even pace with one longer hold.",
-      "fits": "Service lists, features, benefits, quick overview",
+      "slug": "one-place-cuts",
+      "name": "All in the same place",
+      "device": "Things swap in one fixed place by hard cuts on a beat, while everything round them stands still.",
+      "look": "One ground, one centred object or photo card, one fixed word that all of them explain.",
+      "pattern": "Fixed word and first object; steady swaps; the pace doubles; sudden stop on one object; the word changes and the logo takes the same place.",
+      "rhythm": "Swaps every 12 to 15 frames, one burst at 6, stop for 1.5 s; similar brightness from card to card.",
+      "fits": "Collections, variety, menus, portfolios, seasonal ranges",
       "complexity": 1,
       "existing_skill": null,
       "links": [
         {
-          "url": "https://dribbble.com/shots/7024719-Icon-Morphing-Animation",
-          "platform": "Dribbble",
-          "title": "Icon Morphing Animation (Shakuro)",
-          "why": "Title names an icon morphing animation."
-        },
-        {
-          "url": "https://dribbble.com/shots/3278099-Material-icons-Morphing-animation",
-          "platform": "Dribbble",
-          "title": "Material icons Morphing animation",
-          "why": "Title names icons that morph."
-        },
-        {
-          "url": "https://www.pinterest.com/pin/328551735291132039/",
-          "platform": "Pinterest",
-          "title": "Morphing Icons Animation - Web",
-          "why": "Title names morphing icons; line style is not stated."
-        },
-        {
-          "url": "https://www.pinterest.com/pin/113575221848072775/",
-          "platform": "Pinterest",
-          "title": "Icon Loop Animation 20180309",
-          "why": "Title names an icon loop; morphing from one to the next is not stated."
-        }
-      ]
-    },
-    {
-      "slug": "cinemagraph-one-motion",
-      "name": "Still picture, one motion",
-      "device": "A photo stands still except for one small thing that moves for ever.",
-      "look": "One well composed photo, muted colours, one small line of type.",
-      "pattern": "Still picture; the eye finds the motion; first words; second words; the motion stops for the name.",
-      "rhythm": "Seamless loop of 3 to 5 s, one or two pictures in the whole film.",
-      "fits": "Mood, hotels, food, fashion, calm product moments",
-      "complexity": 2,
-      "existing_skill": null,
-      "links": [
-        {
-          "url": "https://vimeo.com/209880416",
+          "url": "https://vimeo.com/401809005",
           "platform": "Vimeo",
-          "title": "Cinemagraph - Coffee & Book",
-          "why": "Coffee and a book, where only the coffee moves."
+          "title": "Montagem ritmica Match Cut parte 1",
+          "why": "Title: rhythmic montage with match cuts, in Portuguese; no more detail."
         },
         {
-          "url": "https://vimeo.com/177592940",
-          "platform": "Vimeo",
-          "title": "Jack Daniel’s Tennessee Fire Cinemagraphs",
-          "why": "Brand cinemagraphs composited from separately shot layers; the scene includes sparks."
-        },
-        {
-          "url": "https://www.pinterest.com/pin/47639708527789844/",
+          "url": "https://www.pinterest.com/pin/554153929148484134/",
           "platform": "Pinterest",
-          "title": "Cinemagraph with subtle motion",
-          "why": "Title says cinemagraph with subtle motion."
+          "title": "Replacement animation experiments on Vimeo",
+          "why": "Text: three experiments in replacement animation, one thing swapped for the next. Centred framing is not stated."
         },
         {
-          "url": "https://www.pinterest.com/pin/captivating-cinemagraph-subtle-and-repeated-movement-in-a-still-image--628181848029879906/",
-          "platform": "Pinterest",
-          "title": "Captivating Cinemagraph: Subtle and Repeated Movement in a Still Image",
-          "why": "Title describes one subtle, repeated movement in a still image."
+          "url": "https://www.youtube.com/watch?v=wPJT16xqxdA",
+          "platform": "YouTube",
+          "title": "The Satisfaction in a Graphic Match Cut",
+          "why": "Title is about graphic match cuts, shots that look alike cut together. May be a commentary video."
         },
         {
-          "url": "https://www.pinterest.com/pin/534521049515830547/",
-          "platform": "Pinterest",
-          "title": "SKETCH",
-          "why": "Hair collection shown as cinemagraphs of styled models making small movements."
+          "url": "https://www.youtube.com/shorts/nUOEI8cJaTI",
+          "platform": "YouTube",
+          "title": "Mass MOCA match cut stopmotion",
+          "why": "Match-cut stop motion made in a museum; centring is not stated."
         },
         {
-          "url": "https://www.pinterest.com/pin/352899320782962393/",
+          "url": "https://uk.pinterest.com/pin/1065875436805240454/",
           "platform": "Pinterest",
-          "title": "Cinemagraph DESSANGE Valence",
-          "why": "Salon cinemagraph tagged hair in motion."
+          "title": "Video idea: Match cut",
+          "why": "Titled as a match-cut video idea; objects and centring are not described."
         }
       ]
     }
@@ -1565,10 +1583,81 @@
       "title": "Squarespace Circle Loop",
       "why": "Title says a circle loop made for a brand.",
       "family": "objects"
+    },
+    {
+      "url": "https://vimeo.com/209880416",
+      "platform": "Vimeo",
+      "title": "Cinemagraph - Coffee & Book",
+      "why": "Coffee and a book, where only the coffee moves.",
+      "family": "lines-and-structure, spare style cinemagraph-one-motion"
+    },
+    {
+      "url": "https://vimeo.com/177592940",
+      "platform": "Vimeo",
+      "title": "Jack Daniel’s Tennessee Fire Cinemagraphs",
+      "why": "Brand cinemagraphs composited from separately shot layers; the scene includes sparks.",
+      "family": "lines-and-structure, spare style cinemagraph-one-motion"
+    },
+    {
+      "url": "https://www.pinterest.com/pin/47639708527789844/",
+      "platform": "Pinterest",
+      "title": "Cinemagraph with subtle motion",
+      "why": "Title says cinemagraph with subtle motion.",
+      "family": "lines-and-structure, spare style cinemagraph-one-motion"
+    },
+    {
+      "url": "https://www.pinterest.com/pin/captivating-cinemagraph-subtle-and-repeated-movement-in-a-still-image--628181848029879906/",
+      "platform": "Pinterest",
+      "title": "Captivating Cinemagraph: Subtle and Repeated Movement in a Still Image",
+      "why": "Title describes one subtle, repeated movement in a still image.",
+      "family": "lines-and-structure, spare style cinemagraph-one-motion"
+    },
+    {
+      "url": "https://www.pinterest.com/pin/534521049515830547/",
+      "platform": "Pinterest",
+      "title": "SKETCH",
+      "why": "Hair collection shown as cinemagraphs of styled models making small movements.",
+      "family": "lines-and-structure, spare style cinemagraph-one-motion"
+    },
+    {
+      "url": "https://www.pinterest.com/pin/352899320782962393/",
+      "platform": "Pinterest",
+      "title": "Cinemagraph DESSANGE Valence",
+      "why": "Salon cinemagraph tagged hair in motion.",
+      "family": "lines-and-structure, spare style cinemagraph-one-motion"
+    },
+    {
+      "url": "https://dribbble.com/shots/7024719-Icon-Morphing-Animation",
+      "platform": "Dribbble",
+      "title": "Icon Morphing Animation (Shakuro)",
+      "why": "Title names an icon morphing animation.",
+      "family": "lines-and-structure, spare style line-icon-chain"
+    },
+    {
+      "url": "https://dribbble.com/shots/3278099-Material-icons-Morphing-animation",
+      "platform": "Dribbble",
+      "title": "Material icons Morphing animation",
+      "why": "Title names icons that morph.",
+      "family": "lines-and-structure, spare style line-icon-chain"
+    },
+    {
+      "url": "https://www.pinterest.com/pin/328551735291132039/",
+      "platform": "Pinterest",
+      "title": "Morphing Icons Animation - Web",
+      "why": "Title names morphing icons; line style is not stated.",
+      "family": "lines-and-structure, spare style line-icon-chain"
+    },
+    {
+      "url": "https://www.pinterest.com/pin/113575221848072775/",
+      "platform": "Pinterest",
+      "title": "Icon Loop Animation 20180309",
+      "why": "Title names an icon loop; morphing from one to the next is not stated.",
+      "family": "lines-and-structure, spare style line-icon-chain"
     }
   ],
   "not_found": [
-    "orbit: only 3 usable links, left out",
-    "one-place-cuts: only 3 usable links, left out"
+    "arrow-guide (one arrow leads the film): no usable link",
+    "thin-callouts (leader lines on a product): no usable link",
+    "corner-brackets (viewfinder corners lock on): one link only, not listed"
   ]
 }
