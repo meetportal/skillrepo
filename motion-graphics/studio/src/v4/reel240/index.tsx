@@ -25,15 +25,17 @@ const field = (() => {
 const born = field.map((_, n) => (n < 3 ? 0 : T.still + 3 + 50 * Math.pow((n - 2) / field.length, 1 / 2.7)));
 const GO = 111;
 const Sending: FC<{ f: number }> = ({ f }) => {
+  // opening: the word draws itself out, as waiting does
+  const now = f < 16 ? fitRow(SENDING, base, mix(500, W - 60, soft(f, 1, 14)), { stem: STEM }).row : sending.row;
   const loop = f < 30 ? [0, 6, 13] : [30, 37, 44];
   return (
     <Scene name="sending">
       {f >= T.still && f < T.waiting && <Word f={f} text="still" x={L} y={Y - 178} {...sending.look} row={setRow("still", sending.look, sending.per)} align="l" fill={INK} />}
-      <Word f={f} text="sending" as={SENDING} out={{ at: T.waiting }} row={sending.row} {...sending.look} x={L} y={Y} align="l" fill={INK} />
+      <Word f={f} text="sending" as={SENDING} out={{ at: T.waiting }} row={now} {...sending.look} x={L} y={Y} align="l" fill={INK} />
       {field.map((d, n) => {
         if (n < 3 ? f < loop[n]! : f < born[n]!) return null;
         const drop = fall(f, GO + (10 - d.row) * 0.45 + (d.col % 4) * 0.6, 3000, { g: 13 }).dy ?? 0;
-        return d.y + drop > 1960 ? null : <Stop key={n} x={d.x} y={d.y + drop} look={stopLook} fill={INK} />;
+        return d.y + drop > 1960 ? null : <Stop key={n} x={f < 16 && n < 3 ? dotOf(now, 7 + n, L, Y, "l").x : d.x} y={d.y + drop} look={stopLook} fill={INK} />;
       })}
     </Scene>
   );
@@ -80,7 +82,7 @@ const EDGE = 1080;
 const Everything: FC<{ f: number }> = ({ f }) => {
   const go = (i: number) => leave(f, 262 + (9 - i) * 0.3, 6);
   const hit = 269, back = 18 * Math.exp(-(f - hit) / 9) * (f >= hit ? 1 : 0) * Math.sin(Math.min(1, (f - hit) / 10) * Math.PI);
-  const mixLook = (i: number) => { const a = calm.per(i, "")!, t = go(i); return { wdth: mix(a.wdth!, 50, t), wght: mix(a.wght!, tight.wght!, t), track: mix(calm.look.track!, tight.track!, t) }; };
+  const mixLook = (i: number) => { const a = calm.per(i, "")!, t = go(i); return { slnt: -10 * hand(f, 238, 260) * (1 - hand(f, 266, 276)), wdth: mix(a.wdth!, 50, t), wght: mix(a.wght!, tight.wght!, t), track: mix(calm.look.track!, tight.track!, t) }; };
   const row = setRow("everything", all, mixLook);
   const a0 = startOf(calm.row, L, "l"), b0 = EDGE - jam.x1, r0 = startOf(row, L, "l");
   return (
@@ -193,7 +195,7 @@ const Name: FC<{ f: number }> = ({ f }) => {
   const n = at.findIndex((q) => f < q);
   const from = n === 0 ? { ...seat } : seats[n - 1], start = n <= 0 ? TAKE + 5 : at[n - 1]!;
   const u = n < 0 ? 1 : lin(f, start, at[n]!);
-  const life = (k: number) => { const v = lin(f, 800 + k * 5, 810 + k * 5); return -9 * 4 * v * (1 - v); };
+  const life = (k: number) => { const v = lin(f, 812 + k * 6, 823 + k * 6); return -14 * 4 * v * (1 - v); };
   return (
     <Scene name="name">
       <Word f={f} text={now} row={row} {...nameLook} x={L} y={Y} align="l" fill={INK}
