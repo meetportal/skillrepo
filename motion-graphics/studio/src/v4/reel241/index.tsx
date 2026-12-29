@@ -121,7 +121,7 @@ const Cold: FC<{ f: number }> = ({ f }) => (
 );
 
 /* ---- 6: the block again, inside its margins: louder each day ---- */
-const STEPS: [string, number, number, number][] = [["From separate domains,", 92, 380, 336], ["a few emails,", 142, 380, 468], ["a little louder", 134, 420, 600], ["each", 350, 300, 888], ["day.", 415, 300, 1200]];
+const STEPS: [string, number, number, number][] = [["From separate domains,", 92, 380, 336], ["a few emails,", 142, 380, 468], ["a little louder", 134, 420, 600], ["each", 350, 300, 888], ["day.", 405, 300, 1200]];
 /** One step up on every beat, only in weight: the edges hold. */
 const louder = (f: number) => 300 + T.days.reduce((s, at, n) => s + [150, 170, 230][n]! * soft(f, at, 9), 0);
 const step = (f: number, n: number) => {
@@ -172,6 +172,7 @@ const Thread: FC<{ f: number }> = ({ f }) => {
     if (f >= DOT[2]!) s = mixSeat(s, dotOf(step(Math.min(Math.max(f, T.steps[4]! + 14), T.stepsOut - 10), 4), 3, L, STEPS[4]![3], "l"), hand(f, DOT[2]!, DOT[2]! + 20));
     if (f >= DOT[3]!) s = mixSeat(s, dotOf(nameRow(Math.max(f, T.name + 14)), 9, L, NAMEY, "l"), hand(f, DOT[3]!, DOT[3]! + 18));
   }
+  s = { ...s, r: Math.max(s.r, fill === HOT ? 13 * soft(f, T.answer + 9, 10) : 0) }; // on its way it must stay visible
   return <Stop x={s.x} y={s.y} look={one} s={s.r / oneR} fill={fill} />;
 };
 
