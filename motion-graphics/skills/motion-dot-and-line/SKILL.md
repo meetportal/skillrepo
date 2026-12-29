@@ -7,7 +7,7 @@ description: Make a quiet, witty film (1080x1920, 30 fps, 18 to 28 s, or one sce
 
 > `motion-brief`, `motion-voice`, `motion-sound` and `motion-review` hold. `motion-build` holds except where this file differs: here empty space is wanted, nothing has texture or shadow, and the film has no hard cut.
 
-Example: `reels/243-english-dot-and-line` (voice; storyboard, `sheet.jpg`, code in `studio/src/v4/reel243/score.ts`). Starter: `studio/src/v4/starter-dot-and-line/score.ts`, most parts once in one chain; learn the format there, do not imitate its scenes. Kit: `studio/src/v4/kits/dot-and-line/` (`core.ts` is pure, `index.tsx` draws).
+Example: `reels/243-english-dot-and-line` (voice; storyboard, `sheet.jpg`, code in `studio/src/v4/reel243/score.ts`). Starter: `studio/src/v4/starter-dot-and-line/score.ts`, most parts once in one chain; learn the format there, do not imitate its scenes. Kit: `studio/src/v4/kits/dot-and-line/` (`core.ts` holds the pure parts, `rod.ts` the stiff line and throws, also pure, `index.tsx` draws; a score imports from the first two only).
 
 ## When to use, and when not
 
@@ -43,10 +43,12 @@ Example: `reels/243-english-dot-and-line` (voice; storyboard, `sheet.jpg`, code 
 | Hop | 26 to 46 px high, 6 up and 6 down |
 | Line | drawn in 14 to 26 frames, curl 15 to 30, taken back in 14 |
 | Knock | dent 30 to 46 px, still after 26 frames |
-| Camera | at most 3 moves, 26 to 30 frames, zoom 0.8 to 1.6 |
+| Camera | at most 3 moves, 26 to 30 frames, zoom 0.8 to 1.6; plan the radius for the zoomed frame: r 84 at 1.6 is a third of the width |
 | Words | 1 frame before they are spoken; without a voice 3 to 4 frames apart; leave 3 frames before the next sentence |
-| Rest | a silent sentence 10 frames plus 6 per word, a spoken one 8 after its last word; 15 to 25 empty frames before the turn |
-| End | name complete 5 to 8 s before the end if a voice reads the offer, the last text in place at least 75 frames |
+| Rest | from its first word a silent sentence stays 10 frames plus 6 per word; one that comes word by word stays at least 8 after its last word, better 15; 15 to 25 empty frames before the turn |
+| End | name complete 5 to 8 s before the end if a voice reads the offer, the last text in place at least 75 frames (`rest_from`: the frame at which the last new words are there; what moves later does not count) |
+| Ground changes | at least 45 frames apart, at most 4 in a film |
+| One scene of 5 to 10 s | two or three sentences, two devices, one ground change or none, the last words in place for a third of the length; no name needed: the last picture is the end |
 
 ## From a line of copy to a picture
 
@@ -81,7 +83,7 @@ Use a device once per film. Marked ones are taken by an example film: use the pa
 | Dot rolls or rides on a line | journey, progress | 24 to 40 | `along`, `ride`, `steps` |
 | Line becomes a hill, a step, a valley | effort, a hurdle | 24 | `spline`, `morph` |
 | Line answers a landing | contact, a reply, weight | 24 | `pluck` |
-| Thread sags under a dot and holds | trust, load, patience | 16 | `sag`, `land` |
+| Thread or shelf gives under weights and comes back | trust, load, stock, patience | 16 | one: `sag`, `land`; several that come and go: `shelf`, `press` |
 | One splits into a few | share, spread, team | 18 and 3 apart | `split`, `row`, `ringOf` |
 | Many go into one | collect, decide, focus | 12 and 2 apart | `gather`, `skins` |
 | One circles another, slows and stops | attention, waiting, routine | period 60 to 90 | `orbit` with `stop`, `end` |
@@ -117,7 +119,7 @@ Taken by the client's references, never use: polygons turning round a sentence, 
 ## Other subjects, worked out
 
 - **A sleep clinic, "You do not fall asleep. You are let go."** You are a dot hanging on a thread from the top edge. Each line of the day pulls the thread shorter ("one more message": a small tug). The thread is let down, slower each time, until the dot touches a horizon and the line gives a little. The ground floods dark out of the dot. The horizon becomes the bar under the clinic's name.
-- **Hiring, "We read every one."** Seven dots stand in a row on a line. The accent goes from one to the next, rests at each for the same time, also at the last, where a viewer expects it to hurry. The last one gets a hop. The row closes up and is the full stop of "every one."
+- **A bakery, "We bake a few good loaves. When they are gone, they are gone. Come early tomorrow."** (made in ten seconds as a test) Full dots are loaves, empty rings are people, the line is the shelf and gives under every weight. The rings come, each lands round a loaf and leaves with it, the shelf straightens. One ring comes too late, hops along the empty shelf, finds nothing and waits. The ground wipes to night and back; the accent loaf rolls in under the ring that waited.
 - **A bank, "No is also an answer. We say it within a day."** A dot knocks at a wall. In other places: silence, the wall grows. Here the wall leans over at once, touches the dot, and a second, lower way opens. Dry end: the dot is through before the sentence is.
 
 ## Film format
@@ -135,6 +137,21 @@ say("Between you\nand them,", { at: [174, 185, 190, 195], out: 262, x: 84, y: 50
 floods: [{ at: 200, to: "dark", from: "you", len: 18, back: 226 }];    // or how: "close" | "wipe" | "half"
 ```
 
+| Call | Gives |
+|---|---|
+| `steps(start, [[frame, length, value, "hand"], ...])` | a number that moves from value to value |
+| `along(wire, t, r)`, `ride(path, t, r)`, `onPath(path, t)` | place on a line, t from 0 to 1; with r the dot lies on top |
+| `hop([p, q, ...], { at, len, h, rest })`, `drop({ at, from, y, len, bounce, n })` | flight and fall; `.hits` are the contact frames |
+| `orbit({ x, y, r, period, phase, at, stop, end })`, `swing({ x, y, length, angle, at })` | angles in degrees, 0 right, -90 up |
+| `shelf({ from, to, y, loads: [{ x, w }] })` | `.path(f)` for a wire, `.on(f, x, r)` for a dot; `press(from, to)` is a weight |
+| `split("kid", places, { at, from, r, then })`, `gather(i, { at, into })` | many dots `kid0`, `kid1` ...; the keys that send them home |
+| `between(a, b, gap)`, `sag(p, q, depth)`, `pluck(path, f, at, amp)`, `knock(path, f, at, amp, where)` | lines that hold, hang, hum, give |
+| `rod({ x, y, a, len, bow })`, `seesaw({ x, y, tilt })`, `toss({ at, len, from, to })` | from `kits/dot-and-line/rod` |
+| `floods: [{ at, to, how: "wipe", angle, len }]` | 0 runs to the right, 90 down, 180 to the left |
+| `letterOf(say, type, index).tip`, `lockup({ at, end })` | the dot in an i or a full stop; the last scene |
+
+- A `say` leaves with 7 frames of fade before `out`; `exit: 0` and `out` at the end of the film for what stays.
+- A dot in a ring that flies with it: `bound: { loaf: "ring" }`, or it stretches more than the ring.
 - With a voice: `const w = cues(words)` from `words.json`; `w(3)` are the word frames of line 3. Hang every event on a word, not on a number, and keep them in one object `F`. A new cut of the voice then moves the film by itself.
 - Dots and lines are in world coordinates, sentences stand on the frame (`world: true` takes them along). `camera` returns the world point in the middle and the zoom; to keep a point P in place while zooming by s: `x: P.x + (540 - P.x) / s`, the same for y with 960.
 - `draw` alone means the line is not there before its first entry. One that is there from the start and leaves later: `[[-1, 0, 0, 1], [90, 110, 1, 1]]`.
@@ -173,9 +190,9 @@ tools/flow_render.sh src/v4/reel300/entry.ts MyFilm <frames> 300-english-my-film
 .venv/bin/python tools/flashes.py out/v4/300-english-my-film_draft.mp4        # must list none
 ```
 
-`script.json` and `beats.json` that `new_reel.py` writes belong to other tools; fill the script, delete the beats. Names of sounds: head of `tools/flow_sound.py`.
+Order: score, `flow_sound.py`, then the draft; with a mix it is also written as `<id>_draft-sound.mp4`. Names of sounds: head of `tools/flow_sound.py`.
 
-`dot_film.ts` walks through every frame: jumps, shape on sentence, sentence on sentence, sizes, digits, two accents, too many lines, empty frames, sounds without movement. FAULT must go, or be allowed with a reason: `allow: [[230, 234, "the ring springs open"]]`. A NOTE is a question.
+`dot_film.ts` walks through every frame: jumps, shape on sentence, sentence on sentence, sizes, digits, two accents, dots that cut into each other, too many lines, empty frames, sounds without movement. FAULT must go, or be allowed with a reason: `allow: [[230, 234, "the ring springs open"]]`. A NOTE is a question.
 
 Honest times on 4 cores without a graphics card: test under a second, sheet of 50 stills 20 to 45 s, draft 30 to 60 s, final with both copies 1 to 2 minutes. A film takes one to three hours, nearly all of it looking.
 

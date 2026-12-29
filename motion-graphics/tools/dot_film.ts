@@ -19,6 +19,7 @@ const tell = (level: "FAULT" | "NOTE", f: number, text: string) => {
   if (last && f - last.b <= 2) last.b = f; else list.push({ a: f, b: f, level, text });
   found.set(text, list);
 };
+const SHORT = new Set<string>();
 const words = (t: string) => t.trim().split(/\s+/).length;
 const firstOf = (at: number | number[]) => (Array.isArray(at) ? at[0]! : at);
 const flat = (t: string) => t.replace(/\n/g, " ");
@@ -64,6 +65,13 @@ for (let f = 0; f < score.frames; f++) {
       if (d.o > 0.03 && d.o < 0.35 && d.o === q.o) tell("NOTE", f, `dot ${n} rests half transparent, use tone`);
     } else change = Math.max(change, r);
   }
+  const on = [...live].filter(([, d]) => !hides(d) && d.tone < 0.8 && inside(d.X, d.Y, d.r * v.s));
+  if (!covered) on.forEach(([n, d], i) => on.slice(i + 1).forEach(([m, e]) => {
+    const far = Math.hypot(d.X - e.X, d.Y - e.Y), a = d.r * v.s, b = e.r * v.s;
+    if (far >= a + b - 3 || far <= Math.abs(a - b) + 1 || score.skins?.some(([p, q]) => (p === n && q === m) || (p === m && q === n))) return;
+    const text = `dots ${n} and ${m} cut into each other`;
+    SHORT.add(text); tell("NOTE", f, text);
+  }));
   if (accents > 1) tell("FAULT", f, "more than one dot in the accent colour");
   let resting = 0;
   for (const n of wires) {
@@ -144,7 +152,7 @@ const out = {
 };
 mkdirSync(path.dirname(path.resolve(args[1]!)), { recursive: true });
 writeFileSync(args[1]!, JSON.stringify(out, null, 1) + "\n");
-const all = [...found.values()].flat().sort((a, b) => a.a - b.a), faults = all.filter((q) => q.level === "FAULT");
+const all = [...found.values()].flat().filter((q) => !SHORT.has(q.text) || q.b - q.a >= 5).sort((a, b) => a.a - b.a), faults = all.filter((q) => q.level === "FAULT");
 for (const q of all) console.log(`${q.level} ${q.a}${q.b > q.a ? "-" + q.b : ""}: ${q.text}`);
 console.log(`${args[1]}: ${frames} frames, ${score.says.length} texts, ${dots.length} dots, ${wires.length} lines, ${sounds.length} sounds, ${faults.length} faults`);
 process.exit(faults.length ? 1 : 0);

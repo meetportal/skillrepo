@@ -38,11 +38,11 @@ export const Stroke: FC<{ q: Pick<Wire, "path"> & Partial<Wire>; c: Inks; color?
 };
 
 /** A disc or a ring. `before` and `after` are the frames around it: a fast dot stretches along its way, and is round where it lands or turns. */
-export const Disc: FC<{ q: Dot; before?: Dot; after?: Dot; c: Inks; color?: string }> = ({ q, before, after = q, c, color }) => {
+export const Disc: FC<{ q: Dot; before?: Dot; after?: Dot; c: Inks; color?: string; /** stretch like a dot of this radius */ like?: number }> = ({ q, before, after = q, c, color, like }) => {
   if (q.r < 0.15 || q.o <= 0.003) return null;
   const vx = before ? q.x - before.x : 0, vy = before ? q.y - before.y : 0, wx = after.x - q.x, wy = after.y - q.y;
   const v = vx * wx + vy * wy > 0 ? Math.min(Math.hypot(vx, vy), Math.hypot(wx, wy)) : 0;
-  const k = 1 + Math.min(0.32, Math.max(0, v / q.r - 0.35) * 0.11), dir = v > 0.01 && k > 1 ? (Math.atan2(vy, vx) * 180) / Math.PI : 0;
+  const k = 1 + Math.min(0.32, Math.max(0, v / (like || q.r) - 0.35) * 0.11), dir = v > 0.01 && k > 1 ? (Math.atan2(vy, vx) * 180) / Math.PI : 0;
   const fill = color ?? shade(c, q), w = mix(Math.min(q.r, q.ring / c.s), q.r, clamp(q.fill));
   const ring = q.ring > 0.05 && w < q.r - 0.05;
   return (
@@ -93,7 +93,7 @@ export const Play: FC<PlayProps> = ({ score, under, over, frame, at }) => {
   const inks = (side: "light" | "dark"): Inks => ({ ...score[side], accent: score.accent, s: v.s });
   const world = `translate(540 960) scale(${v.s}) translate(${-v.x} ${-v.y})`;
   const names = Object.keys(score.dots), front = score.front ?? [], wires = Object.keys(score.wires ?? {});
-  const drawDot = (name: string, c: Inks) => <Disc key={name} q={dotAt(score, name, f)} before={f > 0 ? dotAt(score, name, f - 1) : undefined} after={dotAt(score, name, f + 1)} c={c} />;
+  const drawDot = (name: string, c: Inks) => <Disc key={name} q={dotAt(score, name, f)} before={f > 0 ? dotAt(score, name, f - 1) : undefined} after={dotAt(score, name, f + 1)} like={score.bound?.[name] ? dotAt(score, score.bound[name]!, f).r : undefined} c={c} />;
   const drawWire = (name: string, c: Inks) => <Stroke key={name} q={score.wires![name]!(f)} c={c} />;
   const scene = (c: Inks, skip?: string) => (
     <>

@@ -304,6 +304,24 @@ export const between = (a: DotFn, b: DotFn, gap = 0): Fn<Path> => (f) => {
 };
 /** A thread that hangs between two points, `drop` pixels deep in the middle. */
 export const sag = (a: Pair, b: Pair, drop: number): Path => polyline(Array.from({ length: 121 }, (_, i) => { const t = i / 120; return [mix(a[0], b[0], t), mix(a[1], b[1], t) + drop * 4 * t * (1 - t)] as const; }));
+/** A thread or shelf between two points at height y that gives under every weight on it, wherever it lies, and comes back when it is taken away.
+ *  `loads`: where each one is and how heavy (0 to 1) at every frame; `press(from, to)` makes a weight that lands and leaves. `path` goes into a `wire`, `on(f, x, r)` is the centre of a dot of radius r that lies on it at x. */
+export const shelf = (o: { from: number; to: number; y: number; give?: number; w?: number; loads: { x: number | Fn<number>; w: Fn<number> }[] }) => {
+  const L = o.from, R = o.to, y = (f: number, x: number) => o.loads.reduce((s, q) => {
+    const a = clamp(typeof q.x === "function" ? q.x(f) : q.x, L + 1, R - 1), h = clamp(x < a ? (x - L) / (a - L) : (R - x) / (R - a));
+    return s + (o.give ?? 46) * q.w(f) * ((4 * (a - L) * (R - a)) / (R - L) ** 2) * Math.sin((Math.PI / 2) * h);
+  }, o.y);
+  return {
+    y,
+    path: (f: number): Path => polyline(Array.from({ length: 121 }, (_, i) => { const x = mix(L, R, i / 120); return [x, y(f, x)] as const; })),
+    on: (f: number, x: number, r: number): P => ({ x, y: y(f, x) - r - (o.w ?? 8) / 2 }),
+  };
+};
+/** A weight that lands at `from`, swings once, and is gone at `to`. */
+export const press = (from: number, to = Infinity, w = 1): Fn<number> => {
+  const on = (f: number, at: number) => (f < at ? 0 : 1 - Math.exp(-(f - at) / 5) * Math.cos((Math.PI * (f - at)) / 6));
+  return (f) => w * (on(f, from) - on(f, to));
+};
 /** The line answers a touch at frame `at`: it is pushed `amp` pixels along its normal at the point `where` and swings out. Still after about 24 frames. */
 export const pluck = (p: Path, f: number, at: number, amp = 26, where = 0.5, period = 7): Path => {
   const u = f - at;
@@ -484,7 +502,7 @@ export const follow = (target: Fn<P>, o: { lag?: number; lead?: number; s?: numb
 export type Tone = { ground: string; ink: string };
 export type Film = {
   frames: number;
-  /** when the last information is in place */
+  /** the frame at which the last new words are in place; what moves later does not count */
   rest_from: number;
   light: Tone; dark: Tone; accent: string; start: Side;
   type: Style;
@@ -494,6 +512,8 @@ export type Film = {
   wires?: Record<string, WireFn>;
   /** pairs of dots with a skin between them while they are close: [name, name, reach] */
   skins?: [string, string, number?][];
+  /** a dot that sits in another one and flies with it stretches like it: { inner: "outer" } */
+  bound?: Record<string, string>;
   /** names that lie above the words and the other shapes, in order */
   front?: string[];
   camera?: Fn<View>;

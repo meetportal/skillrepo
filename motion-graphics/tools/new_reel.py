@@ -76,6 +76,10 @@ def main() -> None:
     for extra in needs:
         if extra != "bars.json":
             print(f"this style also reads {extra} from studio/public/vo/{args.id}; see the reference reel for how it was made")
+    if args.src == "dot-and-line":
+        (reel_dir / "beats.json").unlink()
+        print(f"next: rewrite studio/src/v4/reel{number}/score.ts, test it with: bun tools/dot_film.ts studio/src/v4/reel{number}/score.ts reels/{args.id}/film.json   (skills/motion-dot-and-line/SKILL.md)")
+        return
     print("next: write the script, voice it, rewrite the beats in timing.ts and index.tsx, fill beats.json, then run tools/beats.py and tools/build.sh")
 
 
