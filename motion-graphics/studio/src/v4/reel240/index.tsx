@@ -112,7 +112,7 @@ const Spam: FC<{ f: number }> = ({ f }) => {
       <g transform={dive > 0 ? zoomTo(dive, p.x0 + 31, y3 - 80, 1, 120, 540, 960) : undefined}>
         <Word f={f} text="so the filter" {...small} x={L} y={y1} align="l" fill={INK} in={{ at: [308, 312, 323] }} />
         <Word f={f} text="put it in" row={line} {...small} x={L} y={y2} align="l" fill={INK} hide={[4, 5]} in={{ at: [331, 336, 341] }} />
-        <Word f={f} text="it" {...small} x={it.x0} y={y2} align="l" fill={INK} in={{ at: 336 }} floor={y3 - y2} set act={() => ({ dy: down })} />
+        {f < 379 && <Word f={f} text="it" {...small} x={it.x0} y={y2} align="l" fill={INK} in={{ at: 336 }} floor={y3 - y2} set act={() => ({ dy: down })} />}
         {f >= 344 && <Word f={f} text="spam" row={row} {...big} x={L} y={y3} align="l" fill={INK} set={dive > 0} />}
       </g>
     </Scene>

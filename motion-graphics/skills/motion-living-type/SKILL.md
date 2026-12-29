@@ -26,7 +26,7 @@ Examples: `reels/240-english-living-type` (voice; waiting, three dots), `reels/2
 7. **Contrast of size.** Within any five seconds one picture must be at least three times as tall as another. All words at column width and equal height is the commonest fault of a first draft.
 8. **Letters are solid.** No grey, no fades of large words. They come by cut, weight, width or movement. A 4 frame fade is for quiet lines only.
 9. **Things turn into the next thing.** Name what stands at the end of a line and what it could be in the next: a shared letter, the ink of a stem, a counter, a stop. Two hard cuts in a film at most.
-10. **The end is the calmest picture**, in place for 75 frames, with one small sign of life.
+10. **The end is the calmest picture**, in place for 75 frames, with one small sign of life. If something failed early (a word that never loads), let the name do it, and finish.
 
 ## Numbers
 
@@ -58,7 +58,7 @@ Examples: `reels/240-english-living-type` (voice; waiting, three dots), `reels/2
 | "never load" | a progress bar | "load" fills with weight from the left and stops before the d |
 | "It went to spam" | an envelope in a bin | the word opens, "it" falls out of the sentence into the gap and is gone |
 | "Separate" | two boxes | the word parts in the middle and each half grows as wide as the whole was |
-| "Everything at once" | many copies of the word | it leans while the sentence goes on, then jams against the edge of the frame |
+| "Everything went out. At once." | many copies of the word | it leans further with each word, is gone in six frames, and two tiny words stay in an empty frame |
 | "Too heavy" | a dumb-bell | a black word lands on a thin one and presses it flat |
 | "Nobody heard" | a crossed ear | a wall of ink with one speck of ground left: the speck is the full stop of the tiny sentence |
 
@@ -75,11 +75,11 @@ Use each once in a film. Not two films in a row with the same three. "Taken" mea
 | Packed block, rows trade height | priorities, shouting, taking room | 12 to 14, rest 20 | `Block`, taken 241 |
 | Letters trade width in a block | attention jumps | 12, rows 3 apart | `Block` with `open` |
 | Lean, then bolt | impatience, all at once | 40 lean, 7 run | `slnt` in the look, `leave` |
-| Hole: a word opens and something falls through | swallowed, lost | 8 open, 9 fall, 7 close | `holeRow`, `fall`, `floor` |
+| Hole: a small word falls out of its sentence and pushes a big one apart | swallowed, lost | 9 fall, 7 open, rest 14, 6 sink, 7 close | `holeRow`, `fall`, `floor`, taken 240 |
 | Dive into the ink of a stem | into the dark, consequence | 11 | `zoomTo` on a point inside the stem |
 | Word parts into two rows | separate, apart | 20 | two `fitRow` on one `glide` |
 | Steps: the same word, each time larger | day by day, growth | 5 to 6 a step | `fitRow`, fixed `stem` per step |
-| Letters snap into stops | words become signal | 4 a letter | `morphPath`, `Stop`, taken 240 |
+| Letters snap into stops | words become signal | 3 a letter, 4 apart | scale the letter to 0.42, then `Stop`, taken 240 |
 | Three dots become one stop | waiting is over | 7 each | `Stop`, `hand`, taken 240 |
 | A stop sets the dots of the name | brand ending | 8 to 9 a hop | `dotOf`, `Word` `dot` |
 | Pressed flat, standing up | load, strength | 10 to 14 | `standRow`, taken 242 |
@@ -168,11 +168,13 @@ Honest times on 4 cores: twenty stills 20 s, probe 25 to 40 s, draft of 28 s in 
 
 ## Traps
 
-- **A jam looks like a kerning fault.** Overlapping letters never read as pressure. Squeeze to the narrowest width, keep the gaps, crop hard at the frame edge.
+- **A jam looks like a kerning fault.** Letters squeezed against the edge were called a layout error by four critics in a row, overlapping or not. Let the word leave and let the empty frame say it.
+- **Swap by scale, not by morph, when speed matters**: a letter that shrinks for three frames and becomes a stop reads clean, a morph of four frames does not.
+- **Two builds of the same entry at once** (stills and probe side by side) can hang. Run them one after the other.
 - **The axis ends quietly.** `fitRow` goes on with tracking. Watch `ok` and the check: too tall, too bold or too many letters.
 - **Something falls into a gap that is not under it.** Use `holeRow` and look at the frame of contact at full size. If `ok` is false, make the word with the hole smaller or move the text above.
 - **Slanted letters placed by their ink edge** are spaced wrongly: move letters by `glyph.x`, not `glyph.x0`.
-- **Morphing letters that share nothing** makes blobs for four frames. Snap to a stop in place, then travel, then open.
+- **Morphing letters that share nothing** makes blobs. Snap to a stop in place, then travel, then open.
 - **Two baselines too close**: y and p against d and l. Leave 10 px or overlap by plan.
 - A wave that is too fast trembles. A row whose text changes length jumps: keep the look of the old row at t 0.
 - Hairlines under 4 px vanish in the small copy.
