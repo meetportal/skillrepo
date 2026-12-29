@@ -55,13 +55,15 @@ for key, fr in runs.items():
     path = collections.defaultdict(dict)
     for f in frames:
         for g in fr[f]["g"]:
-            path[(g[8], g[0])][f] = g[1]
+            path[(g[8], g[0])][f] = (g[1], g[5])
     for (i, ch), xs in path.items():
         for f in sorted(xs):
             q = [xs.get(f + k) for k in range(4)]
             if None in q:
                 continue
-            d = [b - a for a, b in zip(q, q[1:])]
+            if max(v[1] for v in q) > 1.04 * min(v[1] for v in q):      # it grows or the view goes in
+                continue
+            d = [b[0] - a[0] for a, b in zip(q, q[1:])]
             if min(map(abs, d)) > 1.5 and d[0] * d[1] < 0 and d[1] * d[2] < 0:
                 say("FAULT", f"{name} letter {ch} trembles", f)
     if any(w.get("set") for w in fr.values()):

@@ -9,6 +9,7 @@ export { Camera, Smear, Stage } from "../gradient-flow";
 export * from "./letters";
 export * from "./acts";
 export * from "./parts";
+export * from "./carry";
 
 export type WordProps = Look & {
   f: number;

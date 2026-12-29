@@ -1,6 +1,5 @@
 import { FC, Fragment } from "react";
 import { Word } from ".";
-import type { Act } from "./acts";
 import { mix } from "../gradient-flow/ease";
 import { Look, Per, fitRow, Fitted, Row, inkOf, FACES } from "./letters";
 
@@ -27,4 +26,3 @@ export const Carry: FC<{ f: number; a: { row: Row; x: number; y: number }; b: { 
     })}
   </Fragment>
 );
-export type { Act };
