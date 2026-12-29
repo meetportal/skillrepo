@@ -1,0 +1,21 @@
+family: editorial
+styles: 32
+links: 183 (4 to 6 per style, at least two platforms each)
+reserve styles in strays: 3 with 15 links, not counted above
+
+links per platform:
+- Pinterest: 62
+- Vimeo: 51
+- Dribbble: 26
+- Behance: 21
+- YouTube: 17
+- YouTube Shorts: 4
+- X: 2
+- Instagram: 0 (the search returns only profile pages there, never a single post)
+- TikTok, LinkedIn: 0 (almost only tutorials, or nothing that fits)
+
+Every address was checked by script against the raw search results: copied exactly, a single post, none used twice.
+No link was opened. All are candidates, not seen. Names of private makers were cut from titles.
+
+Weakest link sets, look here first: word-equation, headline-rewrite, highlighter-paragraph, fill-the-blank (mostly web effects),
+long-column-scroll (film credits), dictionary-entry, blackout-text, two-column-compare, callout-annotations.
