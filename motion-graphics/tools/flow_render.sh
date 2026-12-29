@@ -11,10 +11,17 @@ raw="$out/${id}_$([ "$mode" = draft ] && echo draft || echo final).mp4"
 if [ "$mode" != encode ]; then
 if [ "$mode" = draft ]; then set_=(--scale=0.5 --image-format=jpeg --crf=14); else set_=(--image-format=png --crf=5); fi
 cd "$root/studio"
+# A piece that hangs is stopped and rendered once more: up to 3 s a frame is slow but alive.
+piece() {
+  for try in 1 2; do
+    timeout -k 5 $((90 + ($3 - $2 + 1) * 3)) bunx remotion render "$entry" "$comp" "$out/${id}_$mode$1.mp4" --frames=$2-$3 --gl=angle --concurrency=2 --muted --log=error --timeout=120000 "${set_[@]}" ${bx[@]+"${bx[@]}"} > "$out/${id}_$mode$1.log" 2>&1 && return 0
+  done
+  echo "piece $1 failed, see $out/${id}_$mode$1.log" >&2; return 1
+}
 pids=(); parts=3; step=$(( (n + parts - 1) / parts )); : > "$out/${id}_$mode.txt"
 for ((k = 0; k < parts; k++)); do
   a=$((k * step)); b=$((a + step - 1)); [ $b -ge $n ] && b=$((n - 1))
-  bunx remotion render "$entry" "$comp" "$out/${id}_$mode$k.mp4" --frames=$a-$b --gl=angle --concurrency=2 --muted --log=error --timeout=120000 "${set_[@]}" ${bx[@]+"${bx[@]}"} > "$out/${id}_$mode$k.log" 2>&1 &
+  piece "$k" "$a" "$b" &
   pids+=($!); echo "file '${id}_$mode$k.mp4'" >> "$out/${id}_$mode.txt"
 done
 for p in "${pids[@]}"; do wait "$p"; done
