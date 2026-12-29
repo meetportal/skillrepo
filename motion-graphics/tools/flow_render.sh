@@ -11,11 +11,23 @@ raw="$out/${id}_$([ "$mode" = draft ] && echo draft || echo final).mp4"
 if [ "$mode" != encode ]; then
 if [ "$mode" = draft ]; then set_=(--scale=0.5 --image-format=jpeg --crf=14); else set_=(--image-format=png --crf=5); fi
 cd "$root/studio"
-pids=(); parts=3; step=$(( (n + parts - 1) / parts )); : > "$out/${id}_$mode.txt"
+# One bundle for all pieces: three at once fight over the same cache and one of them may hang. It stays in out/ and is written over next time.
+site="$out/${id}_site"
+timeout 240 bunx remotion bundle "$entry" --out-dir="$site" --concurrency=2 --log=error > "$out/${id}_bundle.log" 2>&1
+parts=3; step=$(( (n + parts - 1) / parts )); : > "$out/${id}_$mode.txt"
+# A piece that hangs is stopped and tried once more.
+limit=$(( 90 + step * 2 ))
+piece() {
+  for try in 1 2; do
+    timeout -k 5 "$limit" bunx remotion render "$site" "$comp" "$out/${id}_$mode$1.mp4" --frames="$2-$3" --gl=angle --concurrency=2 --muted --log=error --timeout=120000 "${set_[@]}" ${bx[@]+"${bx[@]}"} > "$out/${id}_$mode$1.log" 2>&1 && return 0
+    echo "piece $1 failed or hung, try $try" >&2
+  done
+  return 1
+}
+pids=()
 for ((k = 0; k < parts; k++)); do
   a=$((k * step)); b=$((a + step - 1)); [ $b -ge $n ] && b=$((n - 1))
-  bunx remotion render "$entry" "$comp" "$out/${id}_$mode$k.mp4" --frames=$a-$b --gl=angle --concurrency=2 --muted --log=error --timeout=120000 "${set_[@]}" ${bx[@]+"${bx[@]}"} > "$out/${id}_$mode$k.log" 2>&1 &
-  pids+=($!); echo "file '${id}_$mode$k.mp4'" >> "$out/${id}_$mode.txt"
+  piece $k $a $b & pids+=($!); echo "file '${id}_$mode$k.mp4'" >> "$out/${id}_$mode.txt"
 done
 for p in "${pids[@]}"; do wait "$p"; done
 ffmpeg -v error -y -f concat -safe 0 -i "$out/${id}_$mode.txt" -c copy "$raw"
