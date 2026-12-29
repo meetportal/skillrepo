@@ -13,40 +13,40 @@
    "existing_skill": null,
    "links": [
     {
+     "url": "https://in.pinterest.com/pin/breath-free-variable-display-font--328270260356732483/",
+     "platform": "Pinterest",
+     "title": "Breath - Free Variable Display Font",
+     "why": "Variable font that 'communicates the way of breathing' with seven states; could be a font showcase, motion not stated."
+    },
+    {
      "url": "https://www.pinterest.com/pin/803822233481919842/",
      "platform": "Pinterest",
      "title": "Adineue CHOP is an octagonal athletic sans, built as a variable font in a wide range of widths and weights - from CrazyLight…",
      "why": "Variable font running from CrazyLight to UltraBlack, tied to an Adidas type animation. Loose: wave not stated, pin may be a still."
     },
     {
-     "url": "https://x.com/stephenahannon/status/1796571601582112991",
-     "platform": "X",
-     "title": "Stephen Hannon on X: \"The way this typeface transitions between it's different weights is super nice! The typeface is Therma by Astrae Studio. https://t.co/qN5LOgMbYo\" / X",
-     "why": "Post praises how the typeface Therma transitions between its different weights. A per-letter wave is not stated."
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=jj3r-ojxrdw",
-     "platform": "YouTube",
-     "title": "Variable Font Animation - Preview - YouTube",
-     "why": "Title says variable font animation preview. Loose: weight axis and wave not named."
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=qdI0pYIt35U",
-     "platform": "YouTube",
-     "title": "Variable Font Animation - Kinetic Typography",
-     "why": "Title says variable font animation, kinetic typography. Loose: axis not named, could be a tutorial."
-    },
-    {
-     "url": "https://www.youtube.com/shorts/PvQROBVFEQk",
-     "platform": "YouTube",
-     "title": "This Kinetic Typography Uses Variable Fonts in Real Time",
-     "why": "Title says kinetic typography with variable fonts in real time. Loose: axis not named."
-    },
-    {
-     "url": "https://dribbble.com/shots/7897516-Variable-font-animation",
+     "url": "https://dribbble.com/shots/19900951-Weights-Variable-Font-Animation",
      "platform": "Dribbble",
-     "title": "Variable font animation by Elvin Tsang on Dribbble",
-     "why": "Variable font animation made in Drawbot with FS Meridian. Loose: axis not named."
+     "title": "Weights",
+     "why": "Variable font animated across its weights, 'from Hairline to Black'. Wave through the letters not stated."
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=aWZUS59HVsQ",
+     "platform": "YouTube",
+     "title": "Variable Font Kinetic Type Animation",
+     "why": "Title names variable font and kinetic type animation; weight axis not stated."
+    },
+    {
+     "url": "https://vimeo.com/196360452",
+     "platform": "Vimeo",
+     "title": "Zeitung Variable Font (Automatic Optical Size and Automatic Glyph Substitution)",
+     "why": "Foundry video: changing the weight of the font changes glyph shapes. A demo, no wave stated."
+    },
+    {
+     "url": "https://vimeo.com/916112424",
+     "platform": "Vimeo",
+     "title": "Zunburk Font (Arabic Variable Font)",
+     "why": "Variable font video, 'Weight Axis: ranging from thin to bold'. Arabic script."
     }
    ]
   },
@@ -62,40 +62,40 @@
    "existing_skill": null,
    "links": [
     {
+     "url": "https://es.pinterest.com/pin/this-awesome-typeface-stretches-like-a-rubber-band--193725221462615924/",
+     "platform": "Pinterest",
+     "title": "This Awesome Typeface Stretches Like a Rubber Band",
+     "why": "Extendable typeface 'stretched horizontally like a rubber band'; may be an article image, motion not stated."
+    },
+    {
      "url": "https://in.pinterest.com/pin/animation-for-adidas-in-collaboration-with-mckl-to-introduce-adineue-chop-the-brand-new-adidas-variable-typeface--1125266656888960683/",
      "platform": "Pinterest",
      "title": "Animation for Adidas in collaboration with MCKL to introduce Adineue CHOP, the brand new Adidas variab…",
      "why": "Same Adidas variable typeface project as the Vimeo link; face has a wide range of widths. Accordion move not stated."
     },
     {
-     "url": "https://vimeo.com/354848909",
-     "platform": "Vimeo",
-     "title": "Adidas Variable Fonts Animation",
-     "why": "Animation introducing Adineue CHOP, a variable font from XX-narrow to XX-wide. Neighbour-squeeze at fixed line length not stated."
-    },
-    {
-     "url": "https://www.behance.net/gallery/73946835/Anybody-Open-Source-Variable-Font",
-     "platform": "Behance",
-     "title": "Anybody - Open Source Variable Font :: Behance",
-     "why": "Axes weight, width, slant, with a CSS keyframe animation cycling through them. Loose: typeface project."
-    },
-    {
-     "url": "https://www.behance.net/gallery/69765217/Fixture-A-kinetic-type-specimen",
-     "platform": "Behance",
-     "title": "Fixture: A kinetic type specimen :: Behance",
-     "why": "Kinetic type specimen, four widths from Ultra Compressed to Expanded. Loose: move not described."
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=XqGdlOxC2wM",
+     "url": "https://www.youtube.com/watch?v=0bcBywcEGog",
      "platform": "YouTube",
-     "title": "Forestory — Variable font overview - YouTube",
-     "why": "Overview of a variable font with Width and Weight axes. Loose: may be a font walkthrough."
+     "title": "Flexible font family by Art Grootfontein - YouTube",
+     "why": "Variable family with width and height axes, by its description made for kinetic typography."
     },
     {
-     "url": "https://vimeo.com/572060744",
-     "platform": "Vimeo",
-     "title": "Helvetica Now Variable",
-     "why": "Variable font covering many widths and weights, pitched for typographic animations. Loose: width move not described."
+     "url": "https://dribbble.com/shots/24288309-Animating-Variable-Font-Skia",
+     "platform": "Dribbble",
+     "title": "Animating Variable Font Skia by Tom DeForest on Dribbble",
+     "why": "'I can animate a variable font's width across a series of frames' - direct match for the width axis."
+    },
+    {
+     "url": "https://www.behance.net/gallery/112708379/Canal-Brasil-Custom-Font?locale=en_US",
+     "platform": "Behance",
+     "title": "Canal Brasil Custom Font :: Behance",
+     "why": "TV channel's all-caps variable display face with width and expression axes; letters flow between keyframes."
+    },
+    {
+     "url": "https://www.behance.net/gallery/155596015/Spaten-a-brand-story-in-a-variable-font",
+     "platform": "Behance",
+     "title": "Spaten: a brand story in a variable font - Fabio Haag Type",
+     "why": "Brand variable font whose width slider moves between traditional and contemporary looks; motion not stated."
     }
    ]
   },
@@ -111,6 +111,12 @@
    "existing_skill": null,
    "links": [
     {
+     "url": "https://ca.pinterest.com/pin/nike-ads-kinetic-typography--449515606571633507/",
+     "platform": "Pinterest",
+     "title": "Nike Ads Kinetic Typography",
+     "why": "2D kinetic typography piece for a Nike ad with voice-over and music; pace not stated."
+    },
+    {
      "url": "https://www.pinterest.com/pin/521502831844520713/",
      "platform": "Pinterest",
      "title": "Apple - Don't Blink",
@@ -123,28 +129,22 @@
      "why": "Words 'Don't Blink', Apple themed motion graphics, white letters on black. May be the same film as the first pin."
     },
     {
-     "url": "https://www.pinterest.com/pin/kinetic-typography-intro-dont-blink--883972233085694020/",
-     "platform": "Pinterest",
-     "title": "Kinetic Typography Intro - Don't Blink",
-     "why": "Video intro inspired by Apple's Don't Blink campaign, kinetic typography."
-    },
-    {
-     "url": "https://vimeo.com/410878167",
+     "url": "https://vimeo.com/279386036",
      "platform": "Vimeo",
-     "title": "FOUR KITES (Similar to Apple Don't Blink)",
-     "why": "Title says similar to Apple Don't Blink; a shipping client's spot drawing on that ad."
+     "title": "Stake brand launch video",
+     "why": "Finished launch film: 'punchy, snappy, type-driven', edited tightly to jazzy drums."
     },
     {
-     "url": "https://vimeo.com/586569688",
+     "url": "https://vimeo.com/131212666",
      "platform": "Vimeo",
-     "title": "Apple",
-     "why": "Came up for Apple Don't Blink; summary mentions an upload named 'Apple - Don't Blink.mp4', probably this one. Not certain."
+     "title": "Gauloises Blondes \"Text film\" / Commercial (1997)",
+     "why": "Text-only cinema commercial, Cannes Lion winner; word-by-word pace not stated."
     },
     {
-     "url": "https://www.youtube.com/watch?v=oLVW61D6zhk",
-     "platform": "YouTube",
-     "title": "Kinetic Typography Intro - Try Not To Blink - YouTube",
-     "why": "Title says kinetic typography intro, Try Not To Blink; one of the Don't Blink inspired results. May be a template."
+     "url": "https://www.behance.net/gallery/190395563/Livingbridge-Brand-Launch-Video",
+     "platform": "Behance",
+     "title": "Livingbridge Brand Launch Video :: Behance",
+     "why": "Kinetic type piece that launched a new logo, colours and fonts; one word at a time not stated."
     }
    ]
   },
@@ -159,6 +159,24 @@
    "complexity": 1,
    "existing_skill": null,
    "links": [
+    {
+     "url": "https://www.pinterest.com/pin/111041947058893607/",
+     "platform": "Pinterest",
+     "title": "Different Fonts in Black and White",
+     "why": "Title says different fonts; summary: three different types of font, animated. Meaning per word not stated."
+    },
+    {
+     "url": "https://vimeo.com/90617850",
+     "platform": "Vimeo",
+     "title": "Target - Akzidenz Grotesk Animated",
+     "why": "Loose: animated grotesque that can be 'mixed with other styles to create surprising combinations' in words or sentences."
+    },
+    {
+     "url": "https://www.behance.net/gallery/23685855/Kinetic-Typography-Kids-App-Teaser?locale=en_US",
+     "platform": "Behance",
+     "title": "Kinetic Typography- Kids App Teaser - Antara Bhargava",
+     "why": "Loose: kinetic typography teaser with custom type, 'every letter is slightly different from the other'."
+    },
     {
      "url": "https://www.behance.net/gallery/219219873/KIKI-Identity-Design-System?locale=en_US",
      "platform": "Behance",
@@ -176,18 +194,6 @@
      "platform": "Vimeo",
      "title": "Angels And Rascalls (Typographic Dada Poem)",
      "why": "Dada poem translated to typographic animation. Very loose: mixed typefaces are only a guess."
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=aJMUq8VtyM0",
-     "platform": "YouTube",
-     "title": "Expressive Typography Project by Yewon Shin - YouTube",
-     "why": "Found for typefaces matched to word meaning; expressive typography. Very loose: mixed faces not stated."
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=ONXiRXm-Tig",
-     "platform": "YouTube",
-     "title": "Typography Word Animation Using Antonyms",
-     "why": "Opposite words given opposite visual language, type alone. Loose: mixed typefaces not stated."
     }
    ]
   },
@@ -203,10 +209,28 @@
    "existing_skill": null,
    "links": [
     {
+     "url": "https://www.pinterest.com/pin/typography-animation-dynamic-visual-rhythm--345018021453383271/",
+     "platform": "Pinterest",
+     "title": "Typography Animation - Dynamic Visual Rhythm",
+     "why": "Animated GIF of the word 'Hey' set in different fonts. Direct hit."
+    },
+    {
+     "url": "https://in.pinterest.com/pin/animated-gif-find-share-on-giphy--37014028165817994/",
+     "platform": "Pinterest",
+     "title": "Animated GIF - Find & Share on GIPHY",
+     "why": "One word written in different font styles in a series; titled animated GIF."
+    },
+    {
      "url": "https://www.pinterest.com/pin/opening-credits-typography-from-enter-the-void--797559415271000531/",
      "platform": "Pinterest",
      "title": "Enter The Void Opening Credits Typography",
      "why": "Same titles: eclectic typography, names fired to a machine gun beat. Loose: credits rather than one word; may be a still."
+    },
+    {
+     "url": "https://www.behance.net/gallery/129809299/IH-Studio-Rebrand-and-Custom-Type?locale=en_US",
+     "platform": "Behance",
+     "title": "IH Studio Rebrand and Custom Type :: Behance",
+     "why": "Logo as a set of 8+ variants from a variable typeface, with motion versions. Also mentions a glitch pattern."
     },
     {
      "url": "https://www.youtube.com/watch?v=BC8igAUcupc",
@@ -240,6 +264,12 @@
      "why": "Title says mask text reveal animation. Loose: could be a tutorial."
     },
     {
+     "url": "https://dribbble.com/shots/5488119-Text-Reveal-on-Scroll",
+     "platform": "Dribbble",
+     "title": "Text Reveal on Scroll by Nathan Riley for Unseen Studio® on Dribbble",
+     "why": "Studio motion idea for a text reveal on scroll; mask and direction not stated. Web interaction, not a film."
+    },
+    {
      "url": "https://x.com/eduardbodak/status/1976211780809490525",
      "platform": "X",
      "title": "Eduard Bodak on X: \"The Intro Animation on the Future Three studio site. It’s basically a mix between @greensock & CSS. I’m using here GSAP to animate the loader to autoAlpha: 0 after the Lottie Animation is finished and call other functions based on that. After the Lottie Animation is finished… / X",
@@ -250,12 +280,6 @@
      "platform": "Dribbble",
      "title": "CSS Masked Text Reveal by James Bosworth on Dribbble",
      "why": "Title says masked text reveal. Line by line rise not stated."
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=3rOFJSeOlXk",
-     "platform": "YouTube",
-     "title": "Masked Text Reveal // UC Motion // Tilda - YouTube",
-     "why": "Title says masked text reveal. Loose: direction not stated, may be a web builder demo."
     },
     {
      "url": "https://dribbble.com/shots/9817260-Text-reveal-animation",
@@ -283,34 +307,34 @@
      "why": "Text starts blurry and comes into focus as a viewfinder passes over it. Scan, not word by word."
     },
     {
-     "url": "https://in.pinterest.com/pin/appleinspired-typography-motion-in-2025--637329784806195132/",
+     "url": "https://jp.pinterest.com/pin/867998528228740958/",
      "platform": "Pinterest",
-     "title": "Apple-Inspired Typography Motion",
-     "why": "Apple-inspired typography motion with fade and scale animations. Loose: blur not named."
+     "title": "Focus Drift",
+     "why": "Loose: only the title points to focus moving; found with 'blurry type motion poster focus'."
     },
     {
-     "url": "https://x.com/jh3yy/status/1815172630107869308",
-     "platform": "X",
-     "title": "jhey ʕ•ᴥ•ʔ on X: \"CSS scroll to unblur text ✨ .word { --start: calc(var(--i) * var(--pxPerWord)); --end: calc((var(--i) + 1) * var(--pxPerWord)); animation: fx; animation-timeline: --section; animation-range: var(--start) var(--end); } @keyframes fx { 0% { filter: blur(20px); opacity: 0; }}\" / X",
-     "why": "'Scroll to unblur text', word by word from blur(20px) and opacity 0. Web demo."
+     "url": "https://www.pinterest.com/pin/1005991635537543806/",
+     "platform": "Pinterest",
+     "title": "Blurred ads motion",
+     "why": "Loose: title names blur and motion in ads; text-only not stated."
     },
     {
-     "url": "https://x.com/jh3yy/status/1800966415765151773",
-     "platform": "X",
-     "title": "jhey ʕ•ᴥ•ʔ on X: \"CSS blurred text reveal on scroll 📜 .character { animation: drop; animation-timeline: --section; animation-range: var(--start) var(--end); } @keyframes drop { 0% { filter: blur(10px); translate: 0 -75%; } } Inspo: @daylightco\" / X",
-     "why": "'Blurred text reveal', from blur(10px) to sharp, per character with a small drop. Web demo."
+     "url": "https://www.behance.net/gallery/92786681/First-Light-Film-Festival",
+     "platform": "Behance",
+     "title": "First Light Film Festival© - FRASER SCOTT",
+     "why": "Festival identity with blurred typography and subtle blurry nuances; motion and sharpening not stated."
+    },
+    {
+     "url": "https://www.behance.net/gallery/256769735/REPORT-Brand-Identity",
+     "platform": "Behance",
+     "title": "REPORT - Brand Identity :: Behance",
+     "why": "'Blur and focus, movement and stillness' run through the identity; blurred O in the wordmark."
     },
     {
      "url": "https://x.com/georgecartridge/status/1938365312157544860",
      "platform": "X",
      "title": "George on X: \"Been asked how I built this arc/dia browser inspired onboarding from @browsercompany - so here’s a quick breakdown 👇\" / X",
      "why": "Each character rotates, blurs and fades in with a slight stagger. Letters rather than words."
-    },
-    {
-     "url": "https://x.com/alex_barashkov/status/2047309188569666010",
-     "platform": "X",
-     "title": "Alex Barashkov on X: \"Get beautiful text animations. We built a hand-crafted collection of text animations and wrapped them as a SKILL for your AI agent. Use it with Remotion, Motion, GSAP, WAAPI, or any animation library. It comes with clear animation specs - pacing, curves, transitions - so y… / X",
-     "why": "Collection of text animations including one named soft-blur-in. Loose: several effects in one post."
     }
    ]
   },
@@ -326,6 +350,12 @@
    "existing_skill": null,
    "links": [
     {
+     "url": "https://in.pinterest.com/pin/animated-text-spacing--366128644713128973/",
+     "platform": "Pinterest",
+     "title": "Animated Text Spacing",
+     "why": "Title names animated text spacing; no further description. Could be a tutorial or demo."
+    },
+    {
      "url": "https://www.pinterest.com/pin/alien-title-sequence--119767671314523693/",
      "platform": "Pinterest",
      "title": "Alien Title Sequence",
@@ -338,53 +368,22 @@
      "why": "Title sequence found for expanding letters and Alien titles. Loose: movement of spacing not stated."
     },
     {
+     "url": "https://www.behance.net/gallery/26593187/Book-of-Mormon-Title-Sequence?locale=en_US",
+     "platform": "Behance",
+     "title": "Book of Mormon Title Sequence - Mark Peterson",
+     "why": "Tracking starts very wide, past both frame edges, then drops from 100 to 0 within a second. Direct hit, but fast."
+    },
+    {
+     "url": "https://dribbble.com/shots/10077321-Talk-Kerning-To-Me",
+     "platform": "Dribbble",
+     "title": "Talk Kerning To Me by Alex Parker on Dribbble",
+     "why": "Tagged animation, kerning, lettering, typography. Movement of the spacing not described."
+    },
+    {
      "url": "https://www.youtube.com/watch?v=7BYzzast0jw",
      "platform": "YouTube",
      "title": "Alien (1979) OPENING TITLES (FULL HD) - YouTube",
      "why": "Title appears bit by bit in far-apart letters across the screen. Loose: letters are placed wide; spacing itself does not move."
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=ycf35KaHkWA",
-     "platform": "YouTube",
-     "title": "Animated Text Spacing",
-     "why": "Title names animated text spacing. Could be a tutorial."
-    }
-   ]
-  },
-  {
-   "slug": "tiny-to-huge",
-   "name": "Tiny, then huge",
-   "device": "Contrast of scale: a tiny word stands alone, then the next word fills the frame edge to edge.",
-   "look": "One tight grotesque, two sizes only with a factor of about ten, two grounds.",
-   "pattern": "Tiny word in emptiness; huge word fills the frame; tiny aside in a corner; huge word again, cropped; middle size used only for the ending with the name.",
-   "rhythm": "Tiny cards 1.5 s, huge cards 0.6 to 1 s, every arrival within 8 frames.",
-   "fits": "Bold claim with dry humour, problem and size of the problem.",
-   "complexity": 1,
-   "existing_skill": null,
-   "links": [
-    {
-     "url": "https://www.pinterest.com/pin/motion-design-kinetic-typography-experiments--608197124656585085/",
-     "platform": "Pinterest",
-     "title": "Motion Design: Kinetic Typography Experiments",
-     "why": "Found for big and small type scale contrast. Very loose: words do not name the scale jump."
-    },
-    {
-     "url": "https://www.pinterest.com/pin/kinetic-typography-animation-with-scale-wipe-in-adobe-after-effects--931471135412648487/",
-     "platform": "Pinterest",
-     "title": "Kinetic Typography Animation with Scale Wipe in Adobe After Effects",
-     "why": "Title names a scale wipe. Loose: tiny-to-huge not stated, could be a tutorial."
-    },
-    {
-     "url": "https://x.com/jh3yy/status/1702790661911494765",
-     "platform": "X",
-     "title": "jhey ʕ•ᴥ•ʔ on X: \"Future CSS Tip! 🍏 You can create that Apple style blow out text effect with CSS scroll-driven animations ⚡️ No JavaScript! The trick is to animate SVG text along the z-axis using 3D transforms 👀 .word { animation: blow-out both ease-in; animation-timeline: --section; 👈 … / X",
-     "why": "'Apple style blow out text effect', words scale up along the z-axis. Web demo."
-    },
-    {
-     "url": "https://vimeo.com/1149369423",
-     "platform": "Vimeo",
-     "title": "Modern SaaS Promotional Video with Motion Graphics",
-     "why": "Kinetic typography, dynamic transitions, strong hierarchy. Very loose: size jump not stated, may show interface."
     }
    ]
   },
@@ -400,22 +399,22 @@
    "existing_skill": null,
    "links": [
     {
-     "url": "https://ph.pinterest.com/pin/820429257159685396/",
+     "url": "https://ru.pinterest.com/pin/119767671325525801/",
      "platform": "Pinterest",
-     "title": "Four Word Typography Animation",
-     "why": "Probably the result described as words that stretch and loop, stacked in a cube-like arrangement. Not certain."
+     "title": "Stake on Behance",
+     "why": "'NEVER SETTLE' repeated many times, white on black, in a staggered pattern; tagged kinetic typography. Direct hit."
     },
     {
-     "url": "https://in.pinterest.com/pin/854487729280255121/",
+     "url": "https://www.pinterest.com/pin/kinetic-typography-case-study-01-on-behance-in-2021--14707136274734947/",
      "platform": "Pinterest",
-     "title": "Kinetic typography animation",
-     "why": "Probably the pin described as one word repeated many times, white on black, in several directions. Not certain."
+     "title": "Kinetic Typography Case Study 01",
+     "why": "Probably the pin described as 'RIPPLE' repeated vertically, black and white. From a kinetic typography case study."
     },
     {
-     "url": "https://www.pinterest.com/pin/animated-stereotype-text-repeated-word-generalized-belief-looped-hd-font-animation-on-white-and-replaceable--112730796965824178/",
+     "url": "https://jp.pinterest.com/pin/131237776637014347/",
      "platform": "Pinterest",
-     "title": "Animated stereotype text. Repeated word. Generalized belief. Looped HD font animation on white and replaceable …",
-     "why": "Title says repeated word, looped font animation. Stock clip."
+     "title": "Kinetic typography motion graphics",
+     "why": "Probably the pin described as bold white text on orange, repeated vertically and horizontally into a pattern."
     },
     {
      "url": "https://www.youtube.com/watch?v=OxhedIzbpIA",
@@ -428,6 +427,12 @@
      "platform": "YouTube",
      "title": "Echo Motion kinetic typography animation",
      "why": "Title names echo motion kinetic typography. Could be a tutorial; trail rather than stack possible."
+    },
+    {
+     "url": "https://in.pinterest.com/pin/347551296266167820/",
+     "platform": "Pinterest",
+     "title": "MONDAY KINETIC TYPOGRAPHY ANIMATION",
+     "why": "'MONDAY' repeated twice in bold white with a red and blue gradient on black. Short stack only."
     }
    ]
   },
@@ -443,10 +448,10 @@
    "existing_skill": null,
    "links": [
     {
-     "url": "https://www.pinterest.com/pin/black-friday-sale-infinite-scroll-or-scrolling-marquee-text-animation-with-copy-space-suitable-for-black-friday-promotion-background-or-others-campaign--112730796962106197/",
+     "url": "https://www.pinterest.com/pin/friday-party-led-text-scrolling--112730796962318700/",
      "platform": "Pinterest",
-     "title": "Black Friday Sale infinite scroll or scrolling marquee text Animation with copy space. Suitable for Black f…",
-     "why": "Title says infinite scroll, scrolling marquee text animation. Stock clip."
+     "title": "Friday party led text scrolling",
+     "why": "Title names scrolling LED text. Looks like a stock clip; one line, opposite directions not mentioned."
     },
     {
      "url": "https://www.pinterest.com/pin/colorful-onscroll-text-animation--78461218502029342/",
@@ -465,6 +470,12 @@
      "platform": "Dribbble",
      "title": "NEW FEATURE: The scrolling marquee by Tobias van Schneider ▲▲▲ on Dribbble",
      "why": "Title says scrolling marquee, a feature launch for a site builder. Opposite directions not stated."
+    },
+    {
+     "url": "https://www.behance.net/gallery/164722073/Attix-Brand-Identity",
+     "platform": "Behance",
+     "title": "Attix",
+     "why": "Loose: identity on a grid of bars, with fast, eased text animation. Running rows not mentioned."
     }
    ]
   },
@@ -510,10 +521,10 @@
      "why": "Vortex variant winds a line of type around a central point. Generator tool with rendered loops; cylinder look can feel 3D."
     },
     {
-     "url": "https://dribbble.com/shots/15499208-Terraforming-Layout-for-Animating-SVG-Text-on-a-Path",
+     "url": "https://dribbble.com/shots/6761815-Figma-Text-on-Path-Concept",
      "platform": "Dribbble",
-     "title": "Terraforming: Layout for Animating SVG Text on a Path by Manoela Ilic on Dribbble",
-     "why": "Title says animating SVG text on a path, on scroll. Web demo."
+     "title": "Figma Text on Path Concept by Dakoda Johnson on Dribbble",
+     "why": "Text on a vector path, prototype finished in After Effects. May show interface."
     }
    ]
   },
@@ -529,40 +540,40 @@
    "existing_skill": null,
    "links": [
     {
-     "url": "https://www.pinterest.com/pin/250231323016084584/",
-     "platform": "Pinterest",
-     "title": "Rotating Words with CSS Animations",
-     "why": "Summary: \"have some kind of sentence and to rotate a part of it\". Web demo, not a film."
-    },
-    {
      "url": "https://in.pinterest.com/pin/176836722868407523/",
      "platform": "Pinterest",
      "title": "Rolling Text Animation",
      "why": "Summary: characters roll vertically as they change, smooth flipping effect. No word about a fixed sentence."
     },
     {
-     "url": "https://www.pinterest.com/pin/391250286359720243/",
-     "platform": "Pinterest",
-     "title": "CSS Animated Headlines",
-     "why": "Summary: animated headlines with interchangeable words that replace one another. Web demo."
+     "url": "https://vimeo.com/809044044",
+     "platform": "Vimeo",
+     "title": "Motion Design Showreel 2023 - Superbeing",
+     "why": "Reel text runs as repeated We are lines: directors, designers, animators, then studio name. Seen in the description, not confirmed on screen."
     },
     {
-     "url": "https://x.com/jh3yy/status/1699091477316489459",
-     "platform": "X",
-     "title": "jhey ʕ•ᴥ•ʔ on X: \"Future CSS && UI Tip! ⚡️ You could use View Transitions to create those word carousel-type effects 😍 span:nth-of-type(2) { view-transition-name: swap; } ::view-transition-old(swap) { animation-name: slide-down; } ::view-transition-new(swap) { animation-name: slide-up; } … / X",
-     "why": "Title: \"word carousel-type effects\", old word slides down, new slides up; summary: swaps the accent word. Web demo."
+     "url": "https://www.youtube.com/watch?v=NKYZPl7CPus",
+     "platform": "YouTube",
+     "title": "Brand manifesto",
+     "why": "On-screen line reads: Every step of the way, we are… Driven by Efficiency. Changing word likely, not stated."
     },
     {
-     "url": "https://x.com/learnframer/status/1872553416062595487",
-     "platform": "X",
-     "title": "Framer University on X: \"23 / Staggered Text Cycle Component for Framer https://t.co/igHhWQyLQH\" / X",
-     "why": "Summary: cycles through different words or phrases with a staggered transition. Fixed sentence not mentioned; component promo."
-    },
-    {
-     "url": "https://dribbble.com/shots/14375440-Rotate-text-animation",
+     "url": "https://dribbble.com/shots/25760173-Discogs-changing-text-animation",
      "platform": "Dribbble",
-     "title": "Rotate text animation by HUO on Dribbble",
-     "why": "Loose: title says \"Rotate text animation\"; may mean rotation, not word swap."
+     "title": "Discogs® changing text animation by Goran Kamenov on Dribbble",
+     "why": "Title says changing text animation, text swaps in place. App concept; fixed sentence not stated."
+    },
+    {
+     "url": "https://dribbble.com/shots/1662412-Animated-Tagline-Switcher",
+     "platform": "Dribbble",
+     "title": "Animated Tagline Switcher by WebDesignCrowd on Dribbble",
+     "why": "Rotating tagline with five changes: fade, flips, slide, bounce. Good match, but a web demo."
+    },
+    {
+     "url": "https://www.behance.net/gallery/137558387/TelenorYettel",
+     "platform": "Behance",
+     "title": "Telenor/Yettel :: Behance",
+     "why": "Animated TV ad for a rebrand: several versions of goodbye, then a series of hellos. Loose: greetings change, no fixed sentence."
     }
    ]
   },
@@ -602,16 +613,16 @@
      "why": "Title: \"Anagram text animation\"."
     },
     {
-     "url": "https://dribbble.com/shots/1410215-Anagram-animated-type",
-     "platform": "Dribbble",
-     "title": "Anagram (animated type) by nicolas lichtle on Dribbble",
-     "why": "Title: \"Anagram (animated type)\". Summary calls it an animated typeface, so letter swapping is not certain."
-    },
-    {
      "url": "https://dribbble.com/shots/4236497-Anagraph-animated-logo",
      "platform": "Dribbble",
      "title": "Anagraph animated logo by Pierrick Boffy on Dribbble",
      "why": "Summary: \"anagram plays with letters to transform a word in another one\"; ends in a bird symbol."
+    },
+    {
+     "url": "https://dribbble.com/shots/1410215-Anagram-animated-type",
+     "platform": "Dribbble",
+     "title": "Anagram (animated type) by nicolas lichtle on Dribbble",
+     "why": "Title: \"Anagram (animated type)\". Summary calls it an animated typeface, so letter swapping is not certain."
     }
    ]
   },
@@ -627,28 +638,40 @@
    "existing_skill": null,
    "links": [
     {
-     "url": "https://in.pinterest.com/pin/690176711626628660/",
+     "url": "https://www.pinterest.com/pin/stretch-that-type--311452130477753145/",
      "platform": "Pinterest",
-     "title": "Kinetic Typography Stretch, Warp, Glitch, Distort (2)",
-     "why": "Title names stretch, but also warp and glitch. May lead to a template tool; loose."
+     "title": "Stretch that type…",
+     "why": "Described as a bash at animated stretching type. Strong."
+    },
+    {
+     "url": "https://www.pinterest.com/pin/256071928799747506/",
+     "platform": "Pinterest",
+     "title": "STRETCH by Mat Voyce on Dribbble",
+     "why": "Word STRETCH as animated type, tagged stretch, loop, motion. Strong."
+    },
+    {
+     "url": "https://www.behance.net/gallery/250743939/Papaton-Logo-Design",
+     "platform": "Behance",
+     "title": "Papaton Logo Design :: Behance",
+     "why": "Animation studio wordmark: letters stretch, twist, compress and spring into motion. Strong."
+    },
+    {
+     "url": "https://www.behance.net/gallery/242247541/ACEAC?locale=en_US",
+     "platform": "Behance",
+     "title": "ACEAC :: Behance",
+     "why": "Dance festival identity: letterforms choreographed to stretch, tilt and vibrate, variable font. Strong."
+    },
+    {
+     "url": "https://www.behance.net/gallery/239424261/Broaden-Brand-Identity-for-a-Purpose-Led-Film-Studio",
+     "platform": "Behance",
+     "title": "Broaden — Brand Identity for a Purpose-Led Film Studio - Thomas Birch",
+     "why": "Extended wordmark and motion type that open and widen like a frame. Good; single letter not named."
     },
     {
      "url": "https://dribbble.com/shots/17462102-Jello-Stretchy-Variable-Font-Effect",
      "platform": "Dribbble",
      "title": "Jello Stretchy Variable Font Effect by Pete Barr on Dribbble",
      "why": "Title \"Stretchy Variable Font Effect\"; summary: looping, tagged kinetic typography."
-    },
-    {
-     "url": "https://dribbble.com/shots/16461795-FLEXIBLE-Animation-demo-2",
-     "platform": "Dribbble",
-     "title": "FLEXIBLE Animation demo - 2 by Groofontein on Dribbble",
-     "why": "Summary: typeface whose letter height and width adjust, developed with animation in mind. Font demo."
-    },
-    {
-     "url": "https://www.behance.net/gallery/164337407/Adventr?locale=en_US",
-     "platform": "Behance",
-     "title": "Adventr :: Behance",
-     "why": "Summary: identity with a moving variable logotype and stretched elements. Also uses photography."
     }
    ]
   },
@@ -662,7 +685,38 @@
    "fits": "Going deeper, one thing leading to another, continuous stories.",
    "complexity": 2,
    "existing_skill": null,
-   "links": []
+   "links": [
+    {
+     "url": "https://www.pinterest.com/pin/zoom-animation-by-danny-groenen--52776626877060740/",
+     "platform": "Pinterest",
+     "title": "Zoom Animation by Danny Groenen",
+     "why": "Dribbble zoom animation tagged motion graphics and text animation. Loose: letters not confirmed."
+    },
+    {
+     "url": "https://x.com/leo114119/status/2130079506761461937",
+     "platform": "X",
+     "title": "LeoChenX on X: \"Create a single, self-contained HTML file that renders a 64-second, 60fps, seamlessly looping pure-code typographic animation titled \"The Word Was Code\" — zero external images, zero vector fill shapes, zero external fonts or assets. EVERY single visual element in the scene must be d… / X",
+     "why": "Looping typographic film: camera zooms endlessly through a portal in the centre of each layer. Portal is a circle, not named as a letter."
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=m3mJsFGhb0A",
+     "platform": "YouTube",
+     "title": "Infinite Zoom for Arabic Alphabet, using Endless Paper, with the famous song! - YouTube",
+     "why": "Infinite zoom out from letter to letter of the alphabet. Hand-drawn with ornaments; zooms out, not in."
+    },
+    {
+     "url": "https://x.com/jh3yy/status/1702790661911494765",
+     "platform": "X",
+     "title": "jhey ʕ•ᴥ•ʔ on X: \"Future CSS Tip! 🍏 You can create that Apple style blow out text effect with CSS scroll-driven animations ⚡️ No JavaScript! The trick is to animate SVG text along the z-axis using 3D transforms 👀 .word { animation: blow-out both ease-in; animation-timeline: --section; 👈 … / X",
+     "why": "Title: \"Apple style blow out text\", moved along the z-axis; summary: text covers the viewport and merges into next section."
+    },
+    {
+     "url": "https://dribbble.com/shots/3124333-Zoom-Letter-Orly-Sud",
+     "platform": "Dribbble",
+     "title": "Zoom Letter Orly - Sud by Tomáš Kopecký on Dribbble",
+     "why": "Title says zoom letter. Loose: result gives no detail on motion, may be a still."
+    }
+   ]
   },
   {
    "slug": "outline-to-fill",
@@ -676,16 +730,28 @@
    "existing_skill": null,
    "links": [
     {
+     "url": "https://www.pinterest.com/pin/day-0736-g-animography-lovelo-typeface-for-after-effects--12666442693737762/",
+     "platform": "Pinterest",
+     "title": "Day 07/36 - G Animography Lovelo Typeface for After Effects",
+     "why": "36 days of type letter from outline strokes. Loose: outline yes, fill not stated. Same typeface as the Dribbble link."
+    },
+    {
      "url": "https://www.pinterest.com/pin/1029142952355412229/",
      "platform": "Pinterest",
      "title": "Kinetic Typography Animation: Chalo [Video]",
      "why": "Summary: word \"chalo\" in red and black with an orange outline. Outline yes, fill change not stated; loose."
     },
     {
-     "url": "https://in.pinterest.com/pin/127508233175974312/",
-     "platform": "Pinterest",
-     "title": "Pin on CSS(3)/HTML(5)/JQuery",
-     "why": "Summary: text fill effect on hover, fill follows the cursor direction. Web demo; loose."
+     "url": "https://www.behance.net/gallery/186220879/FX-Networks-Motion-Rebrand-2023?locale=en_US",
+     "platform": "Behance",
+     "title": "FX Networks - Motion Rebrand 2023 :: Behance",
+     "why": "Text names a stroke to fill animation style, a repeated motif for show logos. Strong."
+    },
+    {
+     "url": "https://dribbble.com/shots/5934417-Lovelo-To-loop-or-not-to-loop",
+     "platform": "Dribbble",
+     "title": "Lovelo - To loop or not to loop by Animography on Dribbble",
+     "why": "Loop of an animated typeface with strokes running along letter outlines; filled shape optional. Turning solid not stated."
     },
     {
      "url": "https://dribbble.com/shots/14525663--Text-Fill-Animation-Adobe-XD",
@@ -698,12 +764,6 @@
      "platform": "Dribbble",
      "title": "Scroll Text Outline Effect Animation by Mahalakshmi Karmegam on Dribbble",
      "why": "Title: \"Scroll Text Outline Effect Animation\". Fill not stated."
-    },
-    {
-     "url": "https://vimeo.com/311231172",
-     "platform": "Vimeo",
-     "title": "Lovelo - Animated Typeface",
-     "why": "Summary: animated strokes along the letter outlines, with an option to show the original filled shape. Product video."
     }
    ]
   },
@@ -725,16 +785,10 @@
      "why": "Title: \"Text Hightlight on Scroll\". Web demo."
     },
     {
-     "url": "https://x.com/jh3yy/status/1692586829961187741",
-     "platform": "X",
-     "title": "jhey ʕ•ᴥ•ʔ on X: \"Future CSS Tip! 🔮 You can create responsive animated text reveals with CSS scroll-driven animations 🔥 section { /* The red element in the video */ view-timeline-name: --section; } p { animation: fill both linear; animation-timeline: --section; animation-range: cover; }… / X",
-     "why": "Title: animated text reveals, p { animation: fill }; summary: each word fills in turn. Web demo."
-    },
-    {
-     "url": "https://x.com/jh3yy/status/1780792727258419256",
-     "platform": "X",
-     "title": "jhey ʕ•ᴥ•ʔ on X: \"The CSS Trick for this text reveal on scroll? ✨ Combine position: sticky with scroll animation. Split the text into words. Use a \"Pixel per character\" value to calculate the start and end scroll position for each word 🤙 https://t.co/4nRK7b1IdD\" / X",
-     "why": "Title: text reveal on scroll, text split into words, each with its own start and end. Web demo."
+     "url": "https://www.youtube.com/watch?v=sOSCuf0gli0",
+     "platform": "YouTube",
+     "title": "The Raven by Edgar Allan Poe",
+     "why": "Full text on screen, each word lights up as it is read, one stanza per page. Exact match."
     },
     {
      "url": "https://x.com/jh3yy/status/1780795754405101676?lang=en",
@@ -747,25 +801,18 @@
      "platform": "X",
      "title": "jhey ʕ•ᴥ•ʔ on X: \"CSS Trick 📜 You can trigger text highlights on scroll with scroll-driven animations 😎 mark { animation: highlight; animation-timeline: view(); } @keyframes highlight { to { --lit: 1; }} mark span { background-position: calc(var(--lit) * -110%) 0; transition: backgr… / X",
      "why": "Title: \"trigger text highlights on scroll\". Marker highlight, not grey to solid."
-    }
-   ]
-  },
-  {
-   "slug": "strike-and-correct",
-   "name": "Struck and corrected",
-   "device": "A line crosses out the wrong word and a better one takes its place in the same sentence.",
-   "look": "Plain sentence in one sans on paper-white, strike and new word in one accent.",
-   "pattern": "Sentence as people usually say it; strike; new word arrives above or in place; second and third correction; a clean version is set without marks; name.",
-   "rhythm": "Read 1.2 s, strike 5 frames, pause 10, new word 10, rest 1 s.",
-   "fits": "Myths, positioning against habits, honest tone, better promises.",
-   "complexity": 1,
-   "existing_skill": "motion-red-pen",
-   "links": [
+    },
     {
-     "url": "https://dribbble.com/shots/25207062-SVG-Strikethrough-Animation",
-     "platform": "Dribbble",
-     "title": "SVG Strikethrough Animation by Alex Schemagin on Dribbble",
-     "why": "Title: \"SVG Strikethrough Animation\"; summary: promotional animation. Replacement word not stated."
+     "url": "https://vimeo.com/201863382",
+     "platform": "Vimeo",
+     "title": "Goudy & Syracuse: The Tale of a Typeface Found",
+     "why": "Comment praises zooms on words as they are spoken. Loose: zoom rather than lighting up."
+    },
+    {
+     "url": "https://vimeo.com/32417401",
+     "platform": "Vimeo",
+     "title": "Kinetic Captioning Sample Video 1",
+     "why": "Captions kept in perfect time with the spoken audio. Loose: pale paragraph not stated."
     }
    ]
   },
@@ -781,28 +828,22 @@
    "existing_skill": null,
    "links": [
     {
+     "url": "https://www.pinterest.com/pin/500603314824612453/",
+     "platform": "Pinterest",
+     "title": "Generative Typography Experiment with Box2D Physics Framework",
+     "why": "Type experiment made with a 2D physics engine (Box2D in Processing); falling and piling likely, not stated."
+    },
+    {
      "url": "https://www.pinterest.com/pin/1107252258429972306/",
      "platform": "Pinterest",
      "title": "Falling Text with Gravity (Physics2D)",
      "why": "Title: \"Falling Text with Gravity\"; summary: letters and words fall, tagged physics2d, falling, gravity. Web demo."
     },
     {
-     "url": "https://www.pinterest.com/pin/falling-text-animation-javascript--917608492814488799/",
-     "platform": "Pinterest",
-     "title": "Create a Stunning Falling Text Animation with JavaScript",
-     "why": "Title: \"Falling Text Animation\"; summary: text split into single words. Web demo with source code."
-    },
-    {
      "url": "https://dribbble.com/shots/21287245-Flashform-Falling-Letters-animation",
      "platform": "Dribbble",
      "title": "Flashform — Falling Letters animation by Leonid Kostetskyi on Dribbble",
      "why": "Title: \"Falling Letters animation\"; tags in summary: physics, mouse, typography."
-    },
-    {
-     "url": "https://vimeo.com/108119111",
-     "platform": "Vimeo",
-     "title": "Animated Letters - Oswald Gravity Package on Vimeo",
-     "why": "Summary: letters drop, hit the ground and bounce slightly. It is an After Effects project file promo."
     },
     {
      "url": "https://vimeo.com/62239211",
@@ -830,22 +871,40 @@
    "existing_skill": null,
    "links": [
     {
+     "url": "https://www.pinterest.com/pin/478226054155738068/",
+     "platform": "Pinterest",
+     "title": "Slice and Dice: Animated Type Teaser",
+     "why": "Animated typeface teaser named Slice and Dice. Slicing comes from the title only."
+    },
+    {
+     "url": "https://www.pinterest.com/pin/520236194432161837/",
+     "platform": "Pinterest",
+     "title": "Slize It Up by vincenzo lodigiani - Dribbble",
+     "why": "Title plays on slice, tagged motion graphics. Loose: letters not confirmed."
+    },
+    {
      "url": "https://www.pinterest.com/pin/787707791054628300/",
      "platform": "Pinterest",
      "title": "Split in Half Text Animation",
      "why": "Title: \"Split in Half Text Animation\"; summary: text splits in half on hover, as a menu. Web demo."
     },
     {
-     "url": "https://www.pinterest.com/pin/426434658448323947/",
-     "platform": "Pinterest",
-     "title": "Text Animation: Sliced Letters in Illustrator",
-     "why": "Title: \"Text Animation: Sliced Letters\"; summary: each letter sliced with the knife tool."
+     "url": "https://www.youtube.com/watch?v=aj6aBuC1Lb8",
+     "platform": "YouTube",
+     "title": "Saul Bass: Psycho (1960) title sequence - YouTube",
+     "why": "Psycho titles; another search result describes their cut and shifted lettering. Classic reference, strong."
     },
     {
-     "url": "https://vimeo.com/281168349",
+     "url": "https://vimeo.com/26278283",
      "platform": "Vimeo",
-     "title": "Kinetic Typography: Cut",
-     "why": "Loose: title says \"Cut\"; summary only says a series of animated descriptive words."
+     "title": "A History Of The Title Sequence",
+     "why": "Summary points to the cut and shifted characters of the Psycho title as a reference. Only one passage of the film."
+    },
+    {
+     "url": "https://www.behance.net/gallery/21340793/Experimental-Typography",
+     "platform": "Behance",
+     "title": "Experimental Typography - Steph Kew",
+     "why": "Letters split into three segments that re-form in another order. Loose: motion is not stated, may be still."
     }
    ]
   },
@@ -867,10 +926,10 @@
      "why": "Title: \"Vertically Scrolling Text Effect\". Active centre word not stated; summary calls it a web tutorial."
     },
     {
-     "url": "https://www.pinterest.com/pin/395331673540432348/",
+     "url": "https://www.pinterest.com/pin/vertical-text-infinite-scroll-animation--1107252258359529445/",
      "platform": "Pinterest",
-     "title": "Infinite Text List Scroller - jQuery Vertical Loop",
-     "why": "Title: \"Infinite Text List Scroller\", \"Vertical Loop\"; summary: list scrolls endlessly in the vertical. Web plugin demo."
+     "title": "Vertical Text Infinite Scroll Animation",
+     "why": "Title says vertical text, infinite scroll. Loose: active centre word not stated, web demo."
     },
     {
      "url": "https://www.pinterest.com/pin/inline-ticker-text--486459197264853595/",
@@ -885,16 +944,16 @@
      "why": "Title: \"Cylinder\"; summary: 2D animating type cylinder. List with active word not stated."
     },
     {
-     "url": "https://dribbble.com/shots/24844054-Text-Scroll-Animation",
-     "platform": "Dribbble",
-     "title": "Text Scroll Animation by Joana N. 🕸 on Dribbble",
-     "why": "Title: \"Text Scroll Animation\"; loose, wheel or list not stated."
-    },
-    {
      "url": "https://vimeo.com/291423505",
      "platform": "Vimeo",
      "title": "SPACE TYPE GENERATOR v.cylinder : Variations Demo",
      "why": "Title: \"v.cylinder\"; summary: kinetic type wrapped on a rotating cylinder. No active centre word stated."
+    },
+    {
+     "url": "https://dribbble.com/shots/18890100-Webflow-Rotating-Text",
+     "platform": "Dribbble",
+     "title": "Webflow Rotating Text by Devan Hare on Dribbble",
+     "why": "Rolodex of rotating text for a list of core values. Good match, but a web demo."
     }
    ]
   },
@@ -910,40 +969,40 @@
    "existing_skill": null,
    "links": [
     {
-     "url": "https://www.pinterest.com/pin/bienvenue-bienvenue-welcome-wattpad-wpad--420101471484318011/",
+     "url": "https://mx.pinterest.com/pin/script-lettering-animation-by-joan-quirs--179088522671026602/",
      "platform": "Pinterest",
-     "title": "Whats Up Hello GIF by Make it Move - Find & Share on GIPHY",
-     "why": "Summary: handwritten lettering on teal, related tags \"Lettering Animation\" and \"Animated Handwriting\"."
+     "title": "Script Lettering Animation",
+     "why": "Script lettering animation; the same title on Dribbble is tagged write on, motion. Strong."
     },
     {
-     "url": "https://www.pinterest.com/pin/514888169882893021/",
+     "url": "https://nz.pinterest.com/pin/822258844511459013/",
      "platform": "Pinterest",
-     "title": "23 Amazingly Gorgeous Calligraphy GIFs To Feast Your Eyes On",
-     "why": "Title: \"Calligraphy GIFs\"; summary: GIFs show the pen stroke. A collection of filmed writing, not motion design."
+     "title": "Ever and Ever Calligraphy Loop [Video]",
+     "why": "Calligraphy loop with letters written over and over again. Strong."
     },
     {
-     "url": "https://www.pinterest.com/pin/81909286954846713/",
+     "url": "https://www.pinterest.com/pin/hello-animation-inspired-by-apples-screen-saver--432134526753699815/",
      "platform": "Pinterest",
-     "title": "30 Inspiring Animated Hand Lettering GIFs",
-     "why": "Title: \"Animated Hand Lettering GIFs\". Links to a collection, not one piece."
+     "title": "Hello Animation",
+     "why": "Word hello, orange on yellow, inspired by Apple's screen saver. Good; writing itself not spelled out."
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=XVf_ko5KQaI",
+     "platform": "YouTube",
+     "title": "Apple iMac Screensaver - Hello (4K version) - YouTube",
+     "why": "iMac hello screensaver, the known script word. Summary does not describe the motion."
+    },
+    {
+     "url": "https://www.behance.net/gallery/37736341/Calligraphy-writing-Animated-Gifs",
+     "platform": "Behance",
+     "title": "Calligraphy writing - Animated Gif's - Oleksandr Kontariev",
+     "why": "Title says calligraphy writing as animated GIFs. One maker's project with several GIFs."
     },
     {
      "url": "https://dribbble.com/shots/14005714-Handwriting-Text-Animation-Trim-Path-After-Effects",
      "platform": "Dribbble",
      "title": "Handwriting Text Animation Trim Path After Effects by Saptarshi Prakash on Dribbble",
      "why": "Title: \"Handwriting Text Animation Trim Path\", i.e. text drawn along its path."
-    },
-    {
-     "url": "https://dribbble.com/shots/3877125-Lettering-Animation",
-     "platform": "Dribbble",
-     "title": "Lettering Animation by Ramotion on Dribbble",
-     "why": "Title: \"Lettering Animation\", found for write-on script. Script not stated."
-    },
-    {
-     "url": "https://vimeo.com/160365754",
-     "platform": "Vimeo",
-     "title": "Write Out: A Scribe's Haiku #3 on Vimeo",
-     "why": "Title \"Write Out\"; summary: series described as animated calligraphy."
     }
    ]
   },
@@ -959,6 +1018,12 @@
    "existing_skill": null,
    "links": [
     {
+     "url": "https://www.pinterest.com/pin/306455949640592927/",
+     "platform": "Pinterest",
+     "title": "Wavy Typography",
+     "why": "Title names wavy typography, linked to Dribbble. Motion not confirmed."
+    },
+    {
      "url": "https://www.pinterest.com/pin/wave-after-wave-by-animography--75083518776634607/",
      "platform": "Pinterest",
      "title": "Wave After Wave Typography Animation by Animography",
@@ -971,22 +1036,22 @@
      "why": "Title says wavy typography; words do not confirm it moves."
     },
     {
-     "url": "https://www.pinterest.com/pin/674062269223007975/",
-     "platform": "Pinterest",
-     "title": "Blurry Wavy Text Animation",
-     "why": "Title says wavy text animation; blur is also present, may be a how-to."
+     "url": "https://vimeo.com/397917709",
+     "platform": "Vimeo",
+     "title": "K - Radiant Typography on Vimeo",
+     "why": "A letter K animated by wave frequency oscillation along its strokes. One letter, not a line of text."
+    },
+    {
+     "url": "https://dribbble.com/shots/3084796-Animated-waves-with-AE-text-layers",
+     "platform": "Dribbble",
+     "title": "Animated waves with AE text layers by Fremox on Dribbble",
+     "why": "Text and glyph technique gives a wavy surface to an illustrated sea. Glyphs draw the wave, not a readable line."
     },
     {
      "url": "https://vimeo.com/83177492",
      "platform": "Vimeo",
      "title": "Kinetic typography - Be Water my Friend",
      "why": "Kinetic typography on a water quote; loose, words do not confirm a wave motion."
-    },
-    {
-     "url": "https://dribbble.com/shots/23548435-kinetic-Liquid-Text-Animation",
-     "platform": "Dribbble",
-     "title": "kinetic Liquid Text Animation by Majharul Islam on Dribbble",
-     "why": "Title says liquid kinetic text; loose, water-like rather than a clear wave line."
     }
    ]
   },
@@ -1014,28 +1079,28 @@
      "why": "Title says word shift, white on black kinetic typography; loose, no grid named."
     },
     {
-     "url": "https://www.behance.net/gallery/188422943/Open-House-Roma-2023?locale=en_US",
+     "url": "https://www.behance.net/gallery/174796591/Dynamic-brand-identity-GATE-SHELVES",
      "platform": "Behance",
-     "title": "Open House Roma 2023 - Studio Mistaker",
-     "why": "Summary: mathematical grid with type that moves freely inside it."
+     "title": "Dynamic brand identity",
+     "why": "Identity with 'shift of the typography in different directions along the grid' - close match."
     },
     {
-     "url": "https://vimeo.com/1051564821",
+     "url": "https://www.behance.net/gallery/129051691/Planet-Lem-Visual-Identity",
+     "platform": "Behance",
+     "title": "Planet Lem Visual Identity :: Behance",
+     "why": "'Modular grid combined with geometric typography forms a system', described as variable and animated."
+    },
+    {
+     "url": "https://vimeo.com/255599201",
      "platform": "Vimeo",
-     "title": "TYPOGRAPHY GRID",
-     "why": "Title names a typography grid; no more detail in the result."
+     "title": "DOGA Case Movie",
+     "why": "Four letters without a focal point; logo adapts to all formats and is constantly in motion. Grid not stated."
     },
     {
-     "url": "https://www.youtube.com/watch?v=YMp2FechQ1I",
-     "platform": "YouTube",
-     "title": "typographic grids.mov",
-     "why": "Title and summary: research about typographic grids, animated."
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=96uas0A8A54",
-     "platform": "YouTube",
-     "title": "Impossible Grid Typography - Daniël Maarleveld - YouTube",
-     "why": "Grid typography, letters built on a grid as an optical illusion; loose, sliding not mentioned."
+     "url": "https://dribbble.com/shots/14001324-World-of-Shapes-Grid-Animation",
+     "platform": "Dribbble",
+     "title": "World of Shapes Grid Animation by Zhenya Rynzhuk on Dribbble",
+     "why": "Typography layout experiments 'animated in the form of an interactive grid'; may contain shapes too."
     }
    ]
   },
@@ -1149,6 +1214,12 @@
    "existing_skill": null,
    "links": [
     {
+     "url": "https://www.pinterest.com/pin/84020349281669014/",
+     "platform": "Pinterest",
+     "title": "Netflix Stranger Things Main Title",
+     "why": "Loose: result only names the title. That it pans over cropped letters is general knowledge, not in the result."
+    },
+    {
      "url": "https://www.pinterest.com/pin/153052087325292894/",
      "platform": "Pinterest",
      "title": "Motion Typography Experiments with Tusker Grotesk",
@@ -1167,16 +1238,16 @@
      "why": "Summary: virtual camera moves through a dense composition of typefaces; type larger than frame not stated."
     },
     {
+     "url": "https://vimeo.com/329070432",
+     "platform": "Vimeo",
+     "title": "Policestudio's Grostexte Animated Type Specimen",
+     "why": "Loose: animated specimen of a neo-grotesque in six styles. Crop and pan not mentioned."
+    },
+    {
      "url": "https://www.behance.net/gallery/139126885/Motion-Motion-Festival-2022?locale=en_US",
      "platform": "Behance",
      "title": "Motion Motion Festival 2022 - Mélina Poiré",
      "why": "Summary: trailer with a big and bold universe focused on typography; loose, no crop or pan named."
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=5yecpr-k7cY",
-     "platform": "YouTube",
-     "title": "Type Specimen Animation - Playfair Display - YouTube",
-     "why": "Title: type specimen animation showing one typeface; loose, crop not mentioned."
     }
    ]
   },
@@ -1196,6 +1267,18 @@
      "platform": "Pinterest",
      "title": "3D Paper Fold Text Effect in Pure CSS",
      "why": "Title: paper fold text; loose, a code experiment and motion is not confirmed."
+    },
+    {
+     "url": "https://vimeo.com/85380947",
+     "platform": "Vimeo",
+     "title": "FOLT An animated font on Vimeo",
+     "why": "Letters made of transparent paper, photographed and animated. The name suggests folding; hinge movement not stated."
+    },
+    {
+     "url": "https://www.behance.net/gallery/98260129/SIMPLEX",
+     "platform": "Behance",
+     "title": "SIMPLEX :: Behance",
+     "why": "Scalable, origami-style logotype with motion."
     },
     {
      "url": "https://vimeo.com/106874248",
@@ -1229,10 +1312,22 @@
    "existing_skill": null,
    "links": [
     {
-     "url": "https://www.pinterest.com/pin/pulp-fiction-kinetic-typography-animation--82401868157650805/",
+     "url": "https://www.pinterest.com/pin/89509111340889417/",
      "platform": "Pinterest",
-     "title": "Pulp Fiction Kinetic Typography Animation",
-     "why": "Film scene as dynamic text; loose, the result words do not mention a packed block."
+     "title": "Moving Identity Typography Poster Design [Video]",
+     "why": "Loose: video of a moving typography poster built from words; tight block not stated."
+    },
+    {
+     "url": "https://www.pinterest.com/pin/821414419573608214/",
+     "platform": "Pinterest",
+     "title": "Motion Posters: Motion Graphics Typography Design",
+     "why": "Loose: motion poster, black and white type; words of different size or a block not stated."
+    },
+    {
+     "url": "https://vimeo.com/64749554",
+     "platform": "Vimeo",
+     "title": "Holstee Manifesto Stop Motion",
+     "why": "Typographic stop motion of a manifesto; packing into one block is likely but not stated."
     },
     {
      "url": "https://vimeo.com/20534171",
@@ -1251,18 +1346,6 @@
      "platform": "Behance",
      "title": "The Mill Identity - UnderConsideration LLC",
      "why": "Summary: animated logo rearranges the wordmark into a stacked configuration; resizing not stated."
-    },
-    {
-     "url": "https://vimeo.com/15412319",
-     "platform": "Vimeo",
-     "title": "Stephen Fry Kinetic Typography - Language",
-     "why": "Summary: words arranged to fill the shape of the word 'language'; loose, packed but not a rectangle."
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=HoDJhlaX0LA",
-     "platform": "YouTube",
-     "title": "Pulp Fiction Typography By Jarratt Moody - YouTube",
-     "why": "Film dialogue as kinetic typography; loose, the result words do not mention a packed block."
     }
    ]
   },
@@ -1278,16 +1361,16 @@
    "existing_skill": null,
    "links": [
     {
+     "url": "https://www.pinterest.com/pin/google-question-mark--945826359216001961/",
+     "platform": "Pinterest",
+     "title": "Google Question Mark",
+     "why": "Small question mark animation built around a morphing dots transition."
+    },
+    {
      "url": "https://www.pinterest.com/pin/benton-sans-bold-exclamation-mark-animation--413064597071578719/",
      "platform": "Pinterest",
      "title": "Benton Sans Bold Exclamation Mark Animation",
      "why": "Title: animation of an exclamation mark in a typeface."
-    },
-    {
-     "url": "https://www.pinterest.com/pin/739434832602482831/",
-     "platform": "Pinterest",
-     "title": "Question Mark Animation GIF - QuestionMark Animation",
-     "why": "Title: question mark animation; loose, a single sign as gif."
     },
     {
      "url": "https://www.pinterest.com/pin/animated-font-dot-to-letter-by-nanmulti--602215781440080699/",
@@ -1296,16 +1379,22 @@
      "why": "Title: dot turns into letter; loose, a dot and not clearly a full stop."
     },
     {
-     "url": "https://vimeo.com/69712853",
-     "platform": "Vimeo",
-     "title": "Punctuation Mark Campaign sur Vimeo",
-     "why": "Title: punctuation mark campaign; one summary mentions comma, parentheses, question and exclamation marks."
+     "url": "https://dribbble.com/shots/1856679-Logo-D-query-exclamation",
+     "platform": "Dribbble",
+     "title": "Logo „D+query+exclamation“ by dudenas on Dribbble",
+     "why": "Question mark, exclamation mark and letter D in one logo, with a simple animation."
     },
     {
-     "url": "https://vimeo.com/252335988",
-     "platform": "Vimeo",
-     "title": "BBC Bitesize - Commas In Lists",
-     "why": "Summary: short designed and animated film about commas; educational, may contain illustration."
+     "url": "https://dribbble.com/shots/1474736-Quotation-Marks-2",
+     "platform": "Dribbble",
+     "title": "Quotation Marks 2 by Nico Hagenburger on Dribbble",
+     "why": "Golden quotation marks animate when a site switches language. Web piece, not a film."
+    },
+    {
+     "url": "https://www.behance.net/gallery/186428141/ad(-)-XR-Advertising?locale=en_US",
+     "platform": "Behance",
+     "title": "ad( ) : XR Advertising :: Behance",
+     "why": "Brackets sit in the name ad( ); text speaks of a breathing visual identity. Motion not confirmed."
     }
    ]
   },
@@ -1370,22 +1459,28 @@
    "existing_skill": null,
    "links": [
     {
-     "url": "https://www.youtube.com/watch?v=5HbwnPoL4IY",
-     "platform": "YouTube",
-     "title": "Newspaper Blackout in 20 seconds - YouTube",
-     "why": "Summary: time-lapse of a newspaper blackout poem being made; hand-made on paper, not motion design."
+     "url": "https://www.pinterest.com/pin/274860383505093007/",
+     "platform": "Pinterest",
+     "title": "M🫧tion",
+     "why": "Loose: described as a GIF with a blurred, faded sentence. Fading, not clearly words removed."
     },
     {
-     "url": "https://www.youtube.com/watch?v=WVPcj_97rXY",
-     "platform": "YouTube",
-     "title": "Blackout Poetry: A 30-Second Time Lapse Edit - YouTube",
-     "why": "Title: time-lapse of a blackout poem; hand-made, not motion design."
+     "url": "https://vimeo.com/129687788",
+     "platform": "Vimeo",
+     "title": "Falling Lessons: Erasure One",
+     "why": "Short film made from an erasure poem, about losing someone to Alzheimer's. Likely has filmed images; on-screen text not confirmed."
     },
     {
-     "url": "https://www.youtube.com/watch?v=XqB9kXzJ0UA",
-     "platform": "YouTube",
-     "title": "Blackout Poet - YouTube",
-     "why": "Summary: poems written by obscuring unneeded words in newspapers; live footage, loose on form."
+     "url": "https://vimeo.com/121086832",
+     "platform": "Vimeo",
+     "title": "A GOOD DAY TO DIE HARD",
+     "why": "Main titles use the visual language of redacted CIA documents, with fragmented graphic titles. Film footage likely."
+    },
+    {
+     "url": "https://www.behance.net/gallery/171914455/SP-Invisivel",
+     "platform": "Behance",
+     "title": "SP Invisível :: Behance",
+     "why": "Brand manifesto based on blackout poetry: most words blacked out, the rest form a phrase. Motion graphics credited."
     },
     {
      "url": "https://www.behance.net/gallery/190407589/AGRIPPA",
@@ -1407,6 +1502,30 @@
    "existing_skill": null,
    "links": [
     {
+     "url": "https://www.pinterest.com/pin/act-logo-campaign-acronym-identity-animation-gif--197032552439620146/",
+     "platform": "Pinterest",
+     "title": "ACT Logo Campaign Acronym Identity Animation GIF",
+     "why": "Animated GIF of an ACT logo whose letters stand for 'Ask Care Tell'."
+    },
+    {
+     "url": "https://dribbble.com/shots/16897421-Responsive-Logo-Animation-for-Wyshbox",
+     "platform": "Dribbble",
+     "title": "Responsive Logo Animation for Wyshbox by Soong for String and Key on Dribbble",
+     "why": "Responsive logo animation from primary to secondary version. Not said that initials open into words."
+    },
+    {
+     "url": "https://www.behance.net/gallery/83053815/CPT-Branding-Web-Design",
+     "platform": "Behance",
+     "title": "CPT",
+     "why": "Variable system built on the acronym (Center for Philosophical Technologies), static and animated. Unfolding to full name not mentioned."
+    },
+    {
+     "url": "https://www.behance.net/gallery/76659949/ATP-Identity-System-and-Web-Design",
+     "platform": "Behance",
+     "title": "ATP, Identity System and Web Design - Natasha Jen",
+     "why": "ATP keeps the full name's spacing, leaving room for the missing letters. Strong idea, but motion not mentioned."
+    },
+    {
      "url": "https://www.behance.net/gallery/66000341/First-Round-Identity?locale=en_US",
      "platform": "Behance",
      "title": "First Round Identity - UnderConsideration LLC",
@@ -1417,29 +1536,60 @@
      "platform": "Behance",
      "title": "Brand New Logo and Identity :: Behance",
      "why": "Summary: monogram reuses B and N from the wordmark, with monogram animations."
-    },
-    {
-     "url": "https://dribbble.com/shots/18324997-Nurun-Logo-animation",
-     "platform": "Dribbble",
-     "title": "Nurun - Logo animation by Riham on Dribbble",
-     "why": "Summary: wordmark goes from wide to narrow to zero; loose, closes but not to initials."
-    },
-    {
-     "url": "https://dribbble.com/shots/1573872-Monogram-Animation",
-     "platform": "Dribbble",
-     "title": "Monogram Animation by Jonah Stuart",
-     "why": "Title: monogram animation for a personal site; loose, expansion to a name not stated."
-    },
-    {
-     "url": "https://www.youtube.com/watch?v=e8khu-Xdqww",
-     "platform": "YouTube",
-     "title": "\"Acronym\" Intro Animation - YouTube",
-     "why": "Title: Acronym intro animation, a pitch for a channel; loose, unfolding not stated."
     }
    ]
   }
  ],
  "strays": [
+  {
+   "url": "https://www.youtube.com/watch?v=_9ZZhPXdZyc",
+   "platform": "YouTube",
+   "title": "Text Outline to Fill animation in Davinci Resolve - YouTube",
+   "style": "outline-to-fill (tutorial, reserve)",
+   "why": "Title names the exact effect, but it is a tutorial, so kept out of the main list."
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=UziXTgMpdhk",
+   "platform": "YouTube",
+   "title": "1 Minute Trick in After Effects - Rotating Text Wheel (typography) - YouTube",
+   "style": "word-wheel (tutorial, reserve)",
+   "why": "Title names a rotating text wheel, but it is a tutorial."
+  },
+  {
+   "url": "https://dribbble.com/shots/18789177-Infinite-Typography-Loop",
+   "platform": "Dribbble",
+   "title": "Infinite Typography Loop by Anastasiia Malai on Dribbble",
+   "style": "stretched or distorted type loop",
+   "why": "Black and white kinetic loop, called an experiment with distorted typography."
+  },
+  {
+   "url": "https://vimeo.com/352998077",
+   "platform": "Vimeo",
+   "title": "Vinila Typeface Motion — 1 min.",
+   "style": "typeface specimen film",
+   "why": "One-minute motion piece for a typeface."
+  },
+  {
+   "url": "https://www.pinterest.com/pin/motion--518265869628626268/",
+   "platform": "Pinterest",
+   "title": "Mailchimp x DIA Kinetic Identity Case Study Loop",
+   "style": "kinetic identity, device not stated",
+   "why": "Loop from a finished kinetic identity by a type-led studio."
+  },
+  {
+   "url": "https://www.pinterest.com/pin/661395895248774257/",
+   "platform": "Pinterest",
+   "title": "A-Trak — DIA — Brand, Design & Typographic Kinesis",
+   "style": "kinetic identity, device not stated",
+   "why": "Typographic identity system in motion for a music act."
+  },
+  {
+   "url": "https://www.behance.net/gallery/119424403/36-Days-of-type-2021",
+   "platform": "Behance",
+   "title": "36 Days of type 2021 :: Behance",
+   "style": "face-shuffle / letter-morph",
+   "why": "234 letters and 40 numbers animated by morphing between variants of the same character."
+  },
   {
    "url": "https://www.pinterest.com/pin/694539573827080267/",
    "platform": "Pinterest",
@@ -1504,5 +1654,8 @@
    "why": "Title: rolling type animation."
   }
  ],
- "not_found": []
+ "not_found": [
+  "Tiny, then huge",
+  "Struck and corrected"
+ ]
 }
