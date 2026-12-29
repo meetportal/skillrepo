@@ -1,0 +1,3262 @@
+{
+ "family": "editorial",
+ "styles": [
+  {
+   "slug": "hero-counter",
+   "name": "Hero counter",
+   "device": "One number stands in the middle and its digits roll upwards in their own columns, each at another moment, until all have come to rest.",
+   "look": "Near-white or warm grey ground, one row of evenly spaced figures, thin and coloured or black on small pale tiles, nothing else but at most one small pill or label.",
+   "pattern": "1 zeros in a row, still. 2 the digits start to roll, the last one first. 3 they pass each other half cut off by the edge of their column. 4 they stop, the slow ones last. 5 a long rest on the final value. 6 its meaning appears in one short line. 7 a small second step of the last digits. 8 the name in the same row.",
+   "rhythm": "In the films one roll takes about 3 to 4 seconds and the value rests for 1.5 to 2; planned here as 60 to 90 frames of rolling, 45 of rest, two numbers at most.",
+   "fits": "Milestones, results, savings, time won, scale of a problem.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "keep",
+   "rank": 1,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "dd2c9182c5",
+   "links": [
+    {
+     "id": "2c59d7567e",
+     "url": "https://www.pinterest.com/pin/odometer-countup--1107252258359074808/",
+     "platform": "Pinterest",
+     "title": "Odometer Count-Up",
+     "duration": 14.3,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "One sum of money on warm grey rolls upwards digit by digit in small pale tiles, with a small pill above it.",
+     "moved_from": null
+    },
+    {
+     "id": "dd2c9182c5",
+     "url": "https://www.pinterest.com/pin/143130094395722598/",
+     "platform": "Pinterest",
+     "title": "Animated Number Counter",
+     "duration": 12.2,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "Four thin pink figures on near-white roll from 0000 to 2018, rest, and roll back.",
+     "moved_from": null
+    },
+    {
+     "id": "c81d1d5395",
+     "url": "https://www.youtube.com/watch?v=dTLAQQj3_Ys",
+     "platform": "YouTube",
+     "title": "Loading effect - Normal Version 1",
+     "duration": 5.1,
+     "verdict": "partly",
+     "taste": 5,
+     "seen": "A white ring closes on black while the figure in its middle counts from 0% to 99%; the ring leads, not the number.",
+     "moved_from": null
+    },
+    {
+     "id": "fa2ed55db0",
+     "url": "https://www.behance.net/gallery/25430373/Numbers-Animation",
+     "platform": "Behance",
+     "title": "Numbers Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "7a0727dafd",
+     "url": "https://dribbble.com/shots/1214929-Counter-Gif-Ae-Freebie",
+     "platform": "Dribbble",
+     "title": "Counter Gif - Ae Freebie",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "a8e3ee628f",
+     "url": "https://dribbble.com/shots/5486566-Simple-Animated-Number-Counter",
+     "platform": "Dribbble",
+     "title": "Simple Animated Number Counter",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "681c4f643f",
+     "url": "https://www.pinterest.com/pin/798474208906369589/",
+     "platform": "Pinterest",
+     "title": "Odometer number counter",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "62bf187b66",
+     "url": "https://www.youtube.com/watch?v=l3HuAYXyOTo",
+     "platform": "YouTube",
+     "title": "Introducing Figma Motion: Your canvas now has a timeline",
+     "duration": 68.1,
+     "verdict": "wrong",
+     "taste": 5,
+     "seen": "Launch film of a design program: panels, cursors, a phone and icons on flat colours; no counter.",
+     "moved_from": null
+    },
+    {
+     "id": "102e618a6b",
+     "url": "https://www.youtube.com/watch?v=xY-m1wzr1fI",
+     "platform": "YouTube",
+     "title": "crush edit ft copines @RGBucketList",
+     "duration": 40.2,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Cartoon characters in a classroom and on a bicycle.",
+     "moved_from": null
+    },
+    {
+     "id": "f87e237003",
+     "url": "https://www.youtube.com/watch?v=Hgg7M3kSqyE",
+     "platform": "YouTube",
+     "title": "4k Video | Technology Looped Background | No Copyright Loop Background Video",
+     "duration": 58.1,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Flight through a glowing tunnel of circuits, a background loop.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "fill-the-blank",
+   "name": "Fill the blank",
+   "device": "A sentence stands still and one coloured word in it slides out while the next slides in; the rest of the line closes up to the new width.",
+   "look": "Black or one plain ground, one bold slab or grotesque in white, a single line in the middle, only the changing word in a bright accent.",
+   "pattern": "1 the sentence with its first word. 2 the word slides away, the next comes, the end of the line moves over. 3 to 6 further words, short and long in turn so the line visibly breathes. 7 the line breaks into two and goes on. 8 the slot stays empty for a moment. 9 the last word is the name.",
+   "rhythm": "Planned, the frames seen are too far apart to time it: a word rests for 30 to 45 frames, the exchange takes 10 to 12 with old and new visible together; all else stays still.",
+   "fits": "Made for everyone, many uses, audiences, one tool for all jobs.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "keep",
+   "rank": 2,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": "type/changing-last-word",
+   "added": false,
+   "best": "4dd840756d",
+   "links": [
+    {
+     "id": "4dd840756d",
+     "url": "https://x.com/jh3yy/status/1699091477316489459",
+     "platform": "X",
+     "title": "on X: \"Future CSS && UI Tip! ⚡️ You could use View Transitions to create those word carousel-type effects 😍 span:nth-of-type(2) { view-transition-name: swap; } ::view-transition-old(swap) { animation-name: slide-down; } ::view-transition-new(swap) { animation-name: slide-up; } … / X",
+     "duration": 38.0,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "A white sentence on black stands still while one lime word in it slides to the next, and the rest of the line closes up or breaks anew.",
+     "moved_from": null
+    },
+    {
+     "id": "69cd3d1f25",
+     "url": "https://www.pinterest.com/pin/391250286359720243/",
+     "platform": "Pinterest",
+     "title": "CSS Animated Headlines",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "9cf35bf7c8",
+     "url": "https://dribbble.com/shots/14375440-Rotate-text-animation",
+     "platform": "Dribbble",
+     "title": "Rotate text animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "a169a74807",
+     "url": "https://x.com/learnframer/status/1872553416062595487",
+     "platform": "X",
+     "title": "Framer University on X: \"23 / Staggered Text Cycle Component for Framer https://t.co/igHhWQyLQH\" / X",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "6741749cda",
+     "url": "https://in.pinterest.com/pin/text-shake-change-effect-for-framer-video--1023372715327713401/",
+     "platform": "Pinterest",
+     "title": "Text Shake & Change Effect for Framer [Video]",
+     "duration": 39.3,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "Single words change with a short blur on white, then a screen recording of a design program.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/250231323016084584/",
+     "platform": "Pinterest",
+     "title": "Rotating Words with CSS Animations"
+    },
+    {
+     "url": "https://in.pinterest.com/pin/283656476506302398/",
+     "platform": "Pinterest",
+     "title": "CSS Animated Headlines"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/359865826472543790/",
+     "platform": "Pinterest",
+     "title": "Text Swap Animation"
+    }
+   ]
+  },
+  {
+   "slug": "captioned-photo-pages",
+   "name": "Captioned photo pages",
+   "device": "A page in two halves scrolls from station to station: a large photograph and its name on one side, a loose column of small ones on the other; the name fades out when the page moves and in when it rests.",
+   "look": "One half in a quiet tint that changes with each station, one half white, one large colour portrait, small black and white pictures of different sizes, a light serif name that overlaps the edge of the photograph, tiny margin type.",
+   "pattern": "1 the first portrait with its name and three small pictures. 2 the name fades, the page moves up. 3 the second portrait stops at the same place, the tint has changed, the name arrives. 4 the third station. 5 a quick run back past all of them. 6 rest on the first, or on an empty tinted half with the brand name set like a caption.",
+   "rhythm": "In the film three stations and the way back take 6 seconds; for reading give each station 50 to 60 frames of rest and 20 to 25 of travel, name 8 frames after the stop.",
+   "fits": "Craft, places, people at work, fashion and interiors, portfolio.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "keep",
+   "rank": 3,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "80fc5292e4",
+   "links": [
+    {
+     "id": "80fc5292e4",
+     "url": "https://www.pinterest.com/pin/320318592243337997/",
+     "platform": "Pinterest",
+     "title": "Fashion Editorials Scroll Animation",
+     "duration": 6.1,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "A split editorial page scrolls: a large portrait on a tinted half, small black and white photographs on a white half, and the serif name fades out and in with each new portrait.",
+     "moved_from": null
+    },
+    {
+     "id": "a64361f6a7",
+     "url": "https://www.pinterest.com/pin/this-hypnotic-image-gallery-has-dynamic-layout-transitions--703124560605427241/",
+     "platform": "Pinterest",
+     "title": "This Hypnotic Image Gallery Has Dynamic Layout Transitions",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "fb7e43843e",
+     "url": "https://dribbble.com/shots/3210960-Fashion-Lookbook",
+     "platform": "Dribbble",
+     "title": "Fashion Lookbook",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "2f4ebd2d1b",
+     "url": "https://vimeo.com/36696356",
+     "platform": "Vimeo",
+     "title": "MEGA Magazine: Miss Print on Vimeo",
+     "duration": 107,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Still of heavy white capitals on a loud kaleidoscope pattern.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://es.pinterest.com/pin/391391023894392492/",
+     "platform": "Pinterest",
+     "title": "Pinned Scroll Animation [Video]"
+    },
+    {
+     "url": "https://ru.pinterest.com/pin/431219733077753705/",
+     "platform": "Pinterest",
+     "title": "M. Editorial Website Slider Animation"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/article-page-photo-grid-with-horizontal-scroll--153615037281731764/",
+     "platform": "Pinterest",
+     "title": "Horizontal scroll"
+    }
+   ]
+  },
+  {
+   "slug": "step-by-step-rail",
+   "name": "Step by step on a rail",
+   "device": "A line with three marks fills from left to right, and each mark changes the moment the fill arrives: the number turns into a tick or the outlined circle fills with the accent.",
+   "look": "One flat pale or mid-tone ground, a thin line or a thick rounded rail, three equal circles with a number or a thin line sign, one spaced word below each, one accent.",
+   "pattern": "1 the empty rail with its three marks. 2 the first mark fills with a small swell. 3 the fill runs on, second mark. 4 third mark. 5 the complete row rests. 6 optional: the camera goes to one mark whose sign plays its step. 7 the rail runs on and becomes the line under the name.",
+   "rhythm": "Fill between marks 14 to 20 frames, mark change 8, rest 20 to 60 depending on the words; three steps, four at most.",
+   "fits": "How it works, onboarding, ordering, a method.",
+   "complexity": 1,
+   "existing_skill": "motion-launch-film",
+   "status": "keep",
+   "rank": 4,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "f206abd0d2",
+   "links": [
+    {
+     "id": "f206abd0d2",
+     "url": "https://www.pinterest.com/pin/24769866676614790/",
+     "platform": "Pinterest",
+     "title": "Onboarding Progress Steps",
+     "duration": 5.5,
+     "verdict": "match",
+     "taste": 7,
+     "seen": "Three outlined circles with thin signs and one word each, joined by a line on pale grey; they fill with red one after another.",
+     "moved_from": null
+    },
+    {
+     "id": "2459855032",
+     "url": "https://www.pinterest.com/pin/91057223711640803/",
+     "platform": "Pinterest",
+     "title": "Onboarding Progress Bar",
+     "duration": 10.1,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "A thick rail on turquoise fills from left to right; each number on it turns into a tick when the fill arrives.",
+     "moved_from": null
+    },
+    {
+     "id": "de267a2527",
+     "url": "https://www.pinterest.com/pin/226094843780455263/",
+     "platform": "Pinterest",
+     "title": "Order Progress Bar with Animation Steps #WebDesign",
+     "duration": 12.5,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "Web demo: a rail with five marks fills on click, the text card below changes and a small parcel is packed above it.",
+     "moved_from": null
+    },
+    {
+     "id": "e8a7950157",
+     "url": "https://dribbble.com/shots/7110342-Next-steps-Walkthrough-micro-animation",
+     "platform": "Dribbble",
+     "title": "Next steps / Walkthrough micro animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "652ac8843b",
+     "url": "https://www.behance.net/gallery/200183861/UX-MotionMicro-interacoes-Itau?locale=en_US",
+     "platform": "Behance",
+     "title": "UX Motion/Micro interações: Itaú",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "3568557b98",
+     "url": "https://vimeo.com/266355066",
+     "platform": "Vimeo",
+     "title": "Instacart - How it Works",
+     "duration": 35,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Still of an illustrated hand with a shopping bag.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "one-line-chart",
+   "name": "One line chart",
+   "device": "A single line draws from left to right without a break; only its newest stretch is bright, the past goes dim behind it, and the last point sets off one accent.",
+   "look": "One dark quiet ground, a thin white tip on a dimmer line, a faint fill below, hardly visible vertical rules, one bright accent at the end.",
+   "pattern": "1 the empty ground, a tiny start. 2 a flat stretch. 3 the first climb, a small dip. 4 a long steady climb with one or two short captions. 5 the last steep rise. 6 the accent column lights up under the tip. 7 rest. 8 the accent becomes the ground of the name.",
+   "rhythm": "The film draws for about 7 seconds at an even pace, camera still, and rests for the last 2 to 3; no cuts.",
+   "fits": "Growth stories, recovery, patience, before and after a decision.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "keep",
+   "rank": 5,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "587863ae8b",
+   "links": [
+    {
+     "id": "587863ae8b",
+     "url": "https://www.pinterest.com/pin/growing-line-graph-animation-video--285345326383057578/",
+     "platform": "Pinterest",
+     "title": "Minimalist Line Graph Animation",
+     "duration": 10.0,
+     "verdict": "match",
+     "taste": 6,
+     "seen": "One line draws from left to right on dark blue, its newest stretch white and the older part dim, until a turquoise column lights up at the end.",
+     "moved_from": null
+    },
+    {
+     "id": "10db78685b",
+     "url": "https://www.pinterest.com/pin/522769469219446938/",
+     "platform": "Pinterest",
+     "title": "Graph Animation for Data Visualization",
+     "duration": 5.8,
+     "verdict": "partly",
+     "taste": 5,
+     "seen": "A line chart on a soft blue and rose gradient: nine white dots jump from zero to their values one after another and pull the line and small figures along.",
+     "moved_from": "dots-as-people"
+    },
+    {
+     "id": "1eb46aeba1",
+     "url": "https://mx.pinterest.com/pin/487936940902916467/",
+     "platform": "Pinterest",
+     "title": "Animated Chart",
+     "duration": 3.2,
+     "verdict": "partly",
+     "taste": 5,
+     "seen": "On dark purple a dot opens into a flat row of dots, then three orange lines rise from left to right; three lines and no text.",
+     "moved_from": null
+    },
+    {
+     "id": "7d189bed42",
+     "url": "https://www.youtube.com/watch?v=R9Q4rdrkXtU",
+     "platform": "YouTube",
+     "title": "Cinematic Motion Graphics Animation in After Effects",
+     "duration": 13.1,
+     "verdict": "partly",
+     "taste": 1,
+     "seen": "Neon yellow line through three glowing signs on a black card with a glowing contour pattern.",
+     "moved_from": null
+    },
+    {
+     "id": "0da2fcba28",
+     "url": "https://ar.pinterest.com/pin/667306869812208408/",
+     "platform": "Pinterest",
+     "title": "Line chart graph animation.",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "93d4a3627d",
+     "url": "https://www.pinterest.com/pin/growing-line-graph-animation-in-2024--887138826587224310/",
+     "platform": "Pinterest",
+     "title": "Growing Line Graph Animation with Elegant Design",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "f9b47d45e5",
+     "url": "https://dribbble.com/shots/3516093-Line-Graph",
+     "platform": "Dribbble",
+     "title": "Line Graph",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "88e3f3fd92",
+     "url": "https://vimeo.com/32913529",
+     "platform": "Vimeo",
+     "title": "Out of Work: Long term Unemployment in the US, 1967-2011 on Vimeo",
+     "duration": 133,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Still of an office chart with a grey gradient and a yellow marked axis, before the line starts.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/animated-chart--235242780522516357/",
+     "platform": "Pinterest",
+     "title": "Animated Chart by Daan De Deckere"
+    },
+    {
+     "url": "https://fi.pinterest.com/pin/413909022027631051/",
+     "platform": "Pinterest",
+     "title": "The Expressions Express - Cool Motion Graph Design"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/643170390575880001/",
+     "platform": "Pinterest",
+     "title": "190723_Kakaobank_Infographic"
+    }
+   ]
+  },
+  {
+   "slug": "card-carousel",
+   "name": "Card carousel",
+   "device": "A row of equal flat cards moves sideways one step at a time; the front card gives way by getting a little smaller before it leaves, and its pale neighbours move up.",
+   "look": "One flat colour ground, plain white cards, the neighbours as pale transparent shapes, no shadows beyond a darker strip of the ground.",
+   "pattern": "1 the first card rises. 2 step, next card. 3 to 5 further steps, the row gets a little quicker. 6 a long glide past several cards. 7 it lands on the accent card. 8 that card grows to fill the frame and holds the name.",
+   "rhythm": "The studies take about 2.5 seconds per loop: press 6 frames, step 12 to 14; for reading give each card 35 to 50 frames of rest.",
+   "fits": "Product range, services, templates, a set of tips.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "keep",
+   "rank": 6,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "803fdef1d7",
+   "links": [
+    {
+     "id": "803fdef1d7",
+     "url": "https://es.pinterest.com/pin/cards-swipe-animation--1266706121797491/",
+     "platform": "Pinterest",
+     "title": "Swipe Animation Designs: 4 Iterations for Your Next Project",
+     "duration": 2.6,
+     "verdict": "match",
+     "taste": 5,
+     "seen": "Four small studies side by side: white cards on flat colour, the front card shrinks, steps sideways and its pale neighbours move up.",
+     "moved_from": null
+    },
+    {
+     "id": "7cffcbfd6e",
+     "url": "https://www.pinterest.com/pin/destination-cards--972425744537313571/",
+     "platform": "Pinterest",
+     "title": "Destination Cards",
+     "duration": 8.2,
+     "verdict": "partly",
+     "taste": 7,
+     "seen": "One dark photo card at a time on white with a soft coloured glow; the front card drops away and the next comes from a small stack, not from a row.",
+     "moved_from": null
+    },
+    {
+     "id": "07bab30af2",
+     "url": "https://ar.pinterest.com/pin/668784613434892990/",
+     "platform": "Pinterest",
+     "title": "Swipe card animation",
+     "duration": 13.9,
+     "verdict": "partly",
+     "taste": 5,
+     "seen": "Plain green cards in a phone frame are thrown left or right from a stack, with a smiling or sad face; a stack, not a row.",
+     "moved_from": null
+    },
+    {
+     "id": "93a1de066a",
+     "url": "https://www.pinterest.com/pin/569494315358799228/",
+     "platform": "Pinterest",
+     "title": "Swipe Card Animation for Motion Graphics Design",
+     "duration": 13.9,
+     "verdict": "partly",
+     "taste": 5,
+     "seen": "The same film as the other swipe card pin: green cards thrown left or right from a stack.",
+     "moved_from": null
+    },
+    {
+     "id": "add7fc0245",
+     "url": "https://in.pinterest.com/pin/iphone-card-swipe-animation-concept--108086459801955672/",
+     "platform": "Pinterest",
+     "title": "IPhone Card Swipe Animation Concept",
+     "duration": 7.7,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "Phone mock-up in which two photo cards swipe sideways, then one opens into an article.",
+     "moved_from": null
+    },
+    {
+     "id": "030705773b",
+     "url": "https://www.behance.net/gallery/35399467/Fresh-food-Fresh-swipe-design-animation-concept",
+     "platform": "Behance",
+     "title": "Fresh food — Fresh swipe",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "993320a16e",
+     "url": "https://www.youtube.com/watch?v=vXcSRTFi50w",
+     "platform": "YouTube",
+     "title": "Cinematic Rotating Cards – Carousel Gallery Cards Opener (Ae, Pr, Dr, FCPX)",
+     "duration": 55.9,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Watermarked template shop preview with purple three-dimensional photo cards.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/583849539191243974/",
+     "platform": "Pinterest",
+     "title": "In this Vertical Card Slider, there are five minimal cards with profile image, username, user profession, and a follow b…"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/316096467595865214/",
+     "platform": "Pinterest",
+     "title": "Pure CSS Card Carousel - Coding Animation"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/303500462382505207/",
+     "platform": "Pinterest",
+     "title": "How To Make an Animated Pull Slider Card"
+    }
+   ]
+  },
+  {
+   "slug": "highlight-match-cut",
+   "name": "Marked word match cut",
+   "device": "One marked word stays fixed in the middle of the frame while everything around it, page, paragraph, typeface and paper, changes by hard cut.",
+   "look": "White or grey paper, black running text in changing faces that goes soft towards the edges, one flat marker colour behind the middle word; one dark version with the word in the accent.",
+   "pattern": "1 a page close up, one word marked. 2 cut: another page, another face, the mark at the same place. 3 a run of further pages, the word stays or changes by one step of a sentence. 4 the dark page. 5 a slow one, read in full. 6 all text around the word goes, the word stays alone. 7 it gives way to the name at the same place.",
+   "rhythm": "Planned, the frames seen are too far apart to time it: runs of 6 to 10 frames per page on the same brightness, then one page of 45 to 60; the mark never moves by a pixel, the page pushes in by 2 to 3 percent.",
+   "fits": "One claim seen from many sides, press and proof, a single key word, launches",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "keep",
+   "rank": 7,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": true,
+   "best": "e6c5bfc320",
+   "links": [
+    {
+     "id": "e6c5bfc320",
+     "url": "https://www.youtube.com/watch?v=HqZchrfjooc",
+     "platform": "YouTube",
+     "title": "Match Cut Intro Creator | Text & Logo Opener",
+     "duration": 33.0,
+     "verdict": "match",
+     "taste": 5,
+     "seen": "Preview of a text opener, no watermark seen: one marked word stays in the middle while page, typeface and paper around it change; blurred edges, black type on grey, a dark version with green type.",
+     "moved_from": "highlighter-paragraph"
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.youtube.com/shorts/kRyRtqxwdUQ",
+     "platform": "YouTube Shorts",
+     "title": "Text Match Cut Animation #TextMatchCut #PaperAnimator #AnimationMagic - YouTube"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=PUGh-WKWuJ4",
+     "platform": "YouTube",
+     "title": "Match Cut text Effect using Paper Animator AI\" #matchcut #shortfeed #shorts - YouTube"
+    }
+   ]
+  },
+  {
+   "slug": "long-column-scroll",
+   "name": "Long column",
+   "device": "One narrow centred column of type moves upwards at an even speed and fades at the top and bottom edge of its window.",
+   "look": "Black ground, small white condensed capitals in two sizes, wide empty sides, groups separated by air.",
+   "pattern": "1 the first line comes up from below. 2 the column runs. 3 a gap in the column gives an empty frame. 4 the pace drops at the key line. 5 the column runs on. 6 it stops on the name.",
+   "rhythm": "Even speed without a cut, a group stays readable for about 5 to 6 seconds in the film; for a short film larger type, about one line per 25 frames, one slow-down and a soft stop over 40.",
+   "fits": "Thank you to customers, a poem-like brand text, lists of names or places.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "keep",
+   "rank": 8,
+   "described_from": "film",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": "a6cd347d0b",
+   "links": [
+    {
+     "id": "a6cd347d0b",
+     "url": "https://www.youtube.com/watch?v=yJjcsI2RF4c",
+     "platform": "YouTube",
+     "title": "Arabana Film End Credits - YouTube",
+     "duration": 76.0,
+     "verdict": "match",
+     "taste": 5,
+     "seen": "One narrow centred column of small white capitals moves up on black and fades at the top and bottom edge.",
+     "moved_from": null
+    },
+    {
+     "id": "9393382835",
+     "url": "https://www.youtube.com/watch?v=UKRIUiyF0N4",
+     "platform": "YouTube",
+     "title": "Star Wars original opening crawl - 1977 - YouTube",
+     "duration": 96.2,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "Yellow text runs up in steep perspective into black space; the column moves, but it is tilted and set in a space opera look.",
+     "moved_from": null
+    },
+    {
+     "id": "2b87ff91ac",
+     "url": "https://vimeo.com/319595180",
+     "platform": "Vimeo",
+     "title": "Happy Film End Credits",
+     "duration": 276,
+     "verdict": "still",
+     "taste": 7,
+     "seen": "Still: narrow white credits on black whose letters have run together to a heavy mass at the top.",
+     "moved_from": null
+    },
+    {
+     "id": "0e936d01e5",
+     "url": "https://dribbble.com/shots/24844054-Text-Scroll-Animation",
+     "platform": "Dribbble",
+     "title": "Text Scroll Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "c5df492234",
+     "url": "https://www.youtube.com/watch?v=CrL-lNtN140",
+     "platform": "YouTube",
+     "title": "Contact - End Credits - YouTube",
+     "duration": 478.0,
+     "verdict": "wrong",
+     "taste": 5,
+     "seen": "Single white names in a small serif fade in and out in the middle of black; no moving column.",
+     "moved_from": null
+    },
+    {
+     "id": "62b6bfe6d7",
+     "url": "https://vimeo.com/63843773",
+     "platform": "Vimeo",
+     "title": "Lord Of The Rings Ending Credits",
+     "duration": 210,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Still of an old map drawing with red names.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "big-numeral-list",
+   "name": "Big numeral list",
+   "device": "A huge numeral owns the frame and changes from card to card; the point itself is set small beside it.",
+   "look": "Two grounds that alternate from point to point, numerals cropped by the frame, one line of small text, accent on the numeral only.",
+   "pattern": "1 title card that says how many points. 2 numeral 1 with its line. 3 to 6 next numerals, each in another corner and crop. 7 the last numeral stands small and alone. 8 the name.",
+   "rhythm": "Each point 50 to 70 frames, numeral in 8 frames, text 6 frames later; the last point gets double time.",
+   "fits": "Rules, tips, reasons, mistakes, principles.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "thin",
+   "rank": 9,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "e21a31efb9",
+     "url": "https://www.pinterest.com/pin/329185053991692974/",
+     "platform": "Pinterest",
+     "title": "Flat Design Motion graphic - countdown",
+     "duration": 15.0,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "Countdown from 10 to 0, one bold numeral per flat colour ground, each with another small effect; no points beside the numerals.",
+     "moved_from": null
+    },
+    {
+     "id": "e6bde25605",
+     "url": "https://vimeo.com/304626830",
+     "platform": "Vimeo",
+     "title": "Dieter Rams' 10 Principles of Good Design",
+     "duration": 232,
+     "verdict": "still",
+     "taste": 8,
+     "seen": "Still: a very large pale 1 on light grey with \"Good design is innovative.\" in black across it.",
+     "moved_from": null
+    },
+    {
+     "id": "a63b48cc57",
+     "url": "https://www.behance.net/gallery/48451175/Typography-Manual-Part-1",
+     "platform": "Behance",
+     "title": "Typography Manual Part 1 :: Behance",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "d760c72420",
+     "url": "https://www.behance.net/gallery/85917430/Numbers-Animations",
+     "platform": "Behance",
+     "title": "Numbers Animations",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "73daa91951",
+     "url": "https://ru.pinterest.com/pin/934074778953857434/",
+     "platform": "Pinterest",
+     "title": "Number GIFs with Gradients and Shadows",
+     "duration": 1.0,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "A glossy three-dimensional 8 turns on a purple gradient; no list and no text.",
+     "moved_from": null
+    },
+    {
+     "id": "67cd0cbd33",
+     "url": "https://www.pinterest.com/pin/funky-animated-numbers--825003225465115610/",
+     "platform": "Pinterest",
+     "title": "Funky Animated Numbers",
+     "duration": 1.4,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "Six white numerals in a grid fold away and rebuild with little flying shapes on black; a numeral set, no list.",
+     "moved_from": null
+    },
+    {
+     "id": "9780e782df",
+     "url": "https://www.youtube.com/watch?v=c84FAcES7lI",
+     "platform": "YouTube",
+     "title": "Infographic Sound Pack | Royalty Free Sound",
+     "duration": 23.6,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "One unchanging card with a loudspeaker sign, a sound pack.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.youtube.com/watch?v=fjVF5ciBwVY",
+     "platform": "YouTube",
+     "title": "10 principles of good design by Dieter Rams - YouTube"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=nuZ8159VEpE",
+     "platform": "YouTube",
+     "title": "Ten Principles for Good Design By Dieter Rams - YouTube"
+    },
+    {
+     "url": "https://www.youtube.com/shorts/hfn6Js29Lmk",
+     "platform": "YouTube Shorts",
+     "title": "Ten Principles of Good Design - YouTube"
+    }
+   ]
+  },
+  {
+   "slug": "quote-line-by-line",
+   "name": "Quote, line by line",
+   "device": "One quotation is set complete in its final place and revealed line by line; the opening quote mark arrives alone first and the closing one ends the film.",
+   "look": "One calm ground, a large italic serif or medium grotesque, oversized quote marks in the accent, the source small below.",
+   "pattern": "1 the opening mark alone. 2 the lines rise in one after another, the finished ones dim a little. 3 the key phrase comes back to full strength. 4 the closing mark lands. 5 the source line. 6 the name.",
+   "rhythm": "A line every 25 to 40 frames in reading speed, a full second of rest before the source; no cuts at all.",
+   "fits": "Customer words, founder quotes, a line from a review, a principle.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "thin",
+   "rank": 10,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "3a936724ab",
+     "url": "https://www.youtube.com/watch?v=RCMNfQUYBlw",
+     "platform": "YouTube",
+     "title": "Motivation Quotes Motion Graphics",
+     "duration": 25.4,
+     "verdict": "partly",
+     "taste": 3,
+     "seen": "Five short quotations build line by line and end with their author, but each with a clip-art picture in loud colours.",
+     "moved_from": null
+    },
+    {
+     "id": "47f16975b9",
+     "url": "https://www.youtube.com/watch?v=cn0Xd7K89B0",
+     "platform": "YouTube",
+     "title": "Quote Motion Graphics - After Effects",
+     "duration": 12.4,
+     "verdict": "partly",
+     "taste": 2,
+     "seen": "A quotation typed in a grey box, then blurred, turning phrases with little signs on dark blue.",
+     "moved_from": null
+    },
+    {
+     "id": "6491d83f00",
+     "url": "https://vimeo.com/392722745",
+     "platform": "Vimeo",
+     "title": "M-Q: Rams on 21st Century",
+     "duration": 37,
+     "verdict": "still",
+     "taste": 8,
+     "seen": "Still: a name and a subject in heavy black, blue and yellow type on warm grey paper with one speckled square and tiny margin notes.",
+     "moved_from": null
+    },
+    {
+     "id": "01301103c7",
+     "url": "https://vimeo.com/15412319",
+     "platform": "Vimeo",
+     "title": "Stephen Fry Kinetic Typography - Language",
+     "duration": 394,
+     "verdict": "still",
+     "taste": 3,
+     "seen": "Still: a word filled with tiny words between large quote marks, grey gradient.",
+     "moved_from": null
+    },
+    {
+     "id": "938a30f360",
+     "url": "https://www.behance.net/gallery/87781367/Motion-Design-Kinetic-Typography?locale=en_US",
+     "platform": "Behance",
+     "title": "Motion Design",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "7bf271c502",
+     "url": "https://www.behance.net/gallery/62054133/Type-Motion-Graphic-Quotes-in-Motion?locale=en_US",
+     "platform": "Behance",
+     "title": "Type Motion Graphic - Quotes in Motion",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "57322d9bcd",
+     "url": "https://www.behance.net/gallery/69452843/Motion-Type-Research",
+     "platform": "Behance",
+     "title": "Motion Type Research",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "a49678debb",
+     "url": "https://www.youtube.com/watch?v=n-u6xjZj_ww",
+     "platform": "YouTube",
+     "title": "[typography edit, relatable typography, text animation reel, motivational typography, ]",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "0c2515d226",
+     "url": "https://vimeo.com/9052006",
+     "platform": "Vimeo",
+     "title": "Coach Carter - Our Deepest Fear (Motion Typography)",
+     "duration": 46,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Still of words stacked and turned in white and yellow on dark red.",
+     "moved_from": null
+    },
+    {
+     "id": "322a7305b1",
+     "url": "https://www.youtube.com/watch?v=2S5uGTkxIY4",
+     "platform": "YouTube",
+     "title": "Quotes Explainer Motion Graphic",
+     "duration": 32.0,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Cartoon trees, a cup, a superhero and shaking hands with greetings.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://mx.pinterest.com/pin/452330356341214072/",
+     "platform": "Pinterest",
+     "title": "Motion Design Text Animation by Fabio Spagnoli"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/14636767535448207/",
+     "platform": "Pinterest",
+     "title": "Kinetic font"
+    }
+   ]
+  },
+  {
+   "slug": "dots-as-people",
+   "name": "Dots as people",
+   "device": "A field of equal dots stands for people or cases; the dots change colour or walk into groups, and every grouping is one statement.",
+   "look": "Off-white or near-black ground, small flat dots in one grey, one accent, one line of text above or below.",
+   "pattern": "1 one dot: this is one customer. 2 a hundred dots. 3 a share of them takes the accent. 4 the groups move apart. 5 only one group stays. 6 the dots gather into a mark or a line. 7 the name.",
+   "rhythm": "Each arrangement rests 60 to 75 frames; the walk takes 24 to 30 with small offsets, never a swarm.",
+   "fits": "Survey results, shares, who is affected, one in ten statements.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "thin",
+   "rank": 11,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "d147541c56",
+     "url": "https://www.pinterest.com/pin/240027855118668233/",
+     "platform": "Pinterest",
+     "title": "Data Dots 1",
+     "duration": 9.7,
+     "verdict": "partly",
+     "taste": 8,
+     "seen": "One blue dot on light grey, rings of tiny dots gather round it, then it opens into an even field of blue dots; no text and no groups that mean something.",
+     "moved_from": null
+    },
+    {
+     "id": "5bcc39f8a3",
+     "url": "https://www.youtube.com/watch?v=QFrqTFRy-LU",
+     "platform": "YouTube",
+     "title": "If The World Were 100 People",
+     "duration": 147.6,
+     "verdict": "partly",
+     "taste": 3,
+     "seen": "One hundred grey figures walk into groups by sex, continent, age and language; the idea is right, the look is a three-dimensional crowd with maps and clouds.",
+     "moved_from": null
+    },
+    {
+     "id": "994b1f3514",
+     "url": "https://dribbble.com/shots/17790868-Animated-Matrix-Chart-49-Days-of-Charts",
+     "platform": "Dribbble",
+     "title": "Animated Matrix Chart",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "7799b210f9",
+     "url": "https://vimeo.com/130468614",
+     "platform": "Vimeo",
+     "title": "World Population",
+     "duration": 346,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Still of a photographic globe with a title.",
+     "moved_from": null
+    },
+    {
+     "id": "03110fe307",
+     "url": "https://www.youtube.com/shorts/KE8Krt5spt8",
+     "platform": "YouTube Shorts",
+     "title": "f the World Were 100 People 🌍 This beautiful data visualization simplifies global population - YouTube",
+     "duration": 8.0,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "An infographic with a map and coloured rows that never changes.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://cl.pinterest.com/pin/564146290839946438/",
+     "platform": "Pinterest",
+     "title": "Data Dots Motion Graphics Design"
+    },
+    {
+     "url": "https://no.pinterest.com/pin/551198441919503749/",
+     "platform": "Pinterest",
+     "title": "Information Animation - Data lines and paths [Video]"
+    }
+   ]
+  },
+  {
+   "slug": "bars-that-argue",
+   "name": "Bars that argue",
+   "device": "A few flat bars are the whole picture; one bar grows past the others and carries the message, and the bars later become the layout of the text.",
+   "look": "Pale ground, grey bars and one accent bar, small labels sitting directly on the bars, no axes, no legend.",
+   "pattern": "1 the question in one line. 2 grey bars rise. 3 the accent bar rises, stops level with them, then goes on. 4 its label. 5 the camera moves in until the accent bar is the ground. 6 the conclusion stands on it. 7 the name.",
+   "rhythm": "Bars take 14 to 18 frames each, 3 apart; the accent bar takes 40; 60 frames of rest on the finished chart.",
+   "fits": "Results against the average, growth, cost comparison, survey findings.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "thin",
+   "rank": 12,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "e171ad151a",
+     "url": "https://www.pinterest.com/pin/141441244537292019/",
+     "platform": "Pinterest",
+     "title": "Statistic Animation",
+     "duration": 2.7,
+     "verdict": "partly",
+     "taste": 6,
+     "seen": "Five pastel bars rise in turn on a drawn base line inside a thin outlined card; no bar is singled out and there is no text.",
+     "moved_from": null
+    },
+    {
+     "id": "eba5708264",
+     "url": "https://co.pinterest.com/pin/96616354497281898/",
+     "platform": "Pinterest",
+     "title": "Infographic Animation",
+     "duration": 3.9,
+     "verdict": "partly",
+     "taste": 6,
+     "seen": "A dot draws a base line on flat blue, six thin white bars rise and settle against paler full-height bars; no bar carries a message.",
+     "moved_from": null
+    },
+    {
+     "id": "58371830fb",
+     "url": "https://www.pinterest.com/pin/130745195419929976/",
+     "platform": "Pinterest",
+     "title": "Animated bar chart",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "45f858bfe1",
+     "url": "https://dribbble.com/shots/22842969-Rising-Bar-Chart",
+     "platform": "Dribbble",
+     "title": "Rising Bar Chart",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "8afb0bb8c4",
+     "url": "https://www.youtube.com/watch?v=i-dwTuumiPA",
+     "platform": "YouTube",
+     "title": "GPT-6.3 Astra made this entire video",
+     "duration": 76.3,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "Software launch film: a red car, a piano, a robot gripper, chat boxes and a few typed lines on white; no bars.",
+     "moved_from": null
+    },
+    {
+     "id": "0f28be4a31",
+     "url": "https://vimeo.com/216063207",
+     "platform": "Vimeo",
+     "title": "Animated Infographic Video - Laundry By The Numbers - Xeros",
+     "duration": 67,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Still of a busy blue infographic with a skyline, a pie chart and five lines of figures.",
+     "moved_from": null
+    },
+    {
+     "id": "7412239aef",
+     "url": "https://www.youtube.com/watch?v=MriKTQVUCyA",
+     "platform": "YouTube",
+     "title": "Minimal Line Graph Bar Illustration Animation | Green Screen",
+     "duration": 7.0,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Three outlined bars on a green screen; after the first moment nothing changes.",
+     "moved_from": null
+    },
+    {
+     "id": "c9f705341e",
+     "url": "https://www.youtube.com/watch?v=KemCoj7_Zk0",
+     "platform": "YouTube",
+     "title": "Animated Bar Chart Motion Graphic",
+     "duration": 5.0,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Rainbow gradient bars on a green screen, a stock overlay.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://cz.pinterest.com/pin/24277285508649118/",
+     "platform": "Pinterest",
+     "title": "Stats (GIF)"
+    },
+    {
+     "url": "https://kr.pinterest.com/pin/344525440265341900/",
+     "platform": "Pinterest",
+     "title": "Infographic-dribble for Motion Design Animation"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/animation-design-gif-by-ettrics--862157922424330047/",
+     "platform": "Pinterest",
+     "title": "Animation Design GIF by Ettrics"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/393290979944210440/",
+     "platform": "Pinterest",
+     "title": "Motion graphic design data visualization gif"
+    }
+   ]
+  },
+  {
+   "slug": "poster-series",
+   "name": "Poster series",
+   "device": "Each beat is a finished typographic poster with its own composition; the posters replace each other by hard cut and only colour and typeface hold them together.",
+   "look": "Two grounds and one accent across all posters, one display face, extreme changes of size, one flat shape per poster at most.",
+   "pattern": "1 a poster with a tiny word. 2 a poster with a cropped giant word. 3 a diagonal or stacked one. 4 one with only a shape. 5 a quick pass through all of them. 6 the quietest poster carries the name.",
+   "rhythm": "Posters 24 to 40 frames each, inside them one small move; one run at 6 frames per poster.",
+   "fits": "Events, campaigns, cultural brands, a theme with several sides.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "thin",
+   "rank": 13,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "75ba160f0e",
+     "url": "https://vimeo.com/146313596",
+     "platform": "Vimeo",
+     "title": "FEVR x SWISSTED",
+     "duration": 90,
+     "verdict": "still",
+     "taste": 7,
+     "seen": "Still: eight flat geometric poster patterns around \"swissted\" in a tight black grotesque on white.",
+     "moved_from": "grid-reflow"
+    },
+    {
+     "id": "0f69a37c7f",
+     "url": "https://www.behance.net/gallery/68423093/MOTION-POSTER-SERIES",
+     "platform": "Behance",
+     "title": "MOTION POSTER SERIES",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "e9ebefa2a8",
+     "url": "https://www.behance.net/gallery/92101921/Moving-Posters-Collection",
+     "platform": "Behance",
+     "title": "Moving Posters Collection :: Behance",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "5c7215ef07",
+     "url": "https://www.behance.net/gallery/69295813/Moving-Posters",
+     "platform": "Behance",
+     "title": "Moving Posters",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "865d5d6dff",
+     "url": "https://es.pinterest.com/pin/888194357744790424/",
+     "platform": "Pinterest",
+     "title": "Kinetic Motion Posters",
+     "duration": 4.8,
+     "verdict": "wrong",
+     "taste": 6,
+     "seen": "One single poster: a tower of stacked words in white, turquoise and green twists from one sentence to the next; no series.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/89509111340889417/",
+     "platform": "Pinterest",
+     "title": "Moving Identity Typography Poster Design [Video]"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/1144688430287639035/",
+     "platform": "Pinterest",
+     "title": "Motion Posters: Motion Graphics Typography Design"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/821414419573608214/",
+     "platform": "Pinterest",
+     "title": "Motion Posters: Motion Graphics Typography Design"
+    },
+    {
+     "url": "https://in.pinterest.com/pin/642748178085932338/",
+     "platform": "Pinterest",
+     "title": "Made of Two - Posters on Behance"
+    }
+   ]
+  },
+  {
+   "slug": "growing-checklist",
+   "name": "Growing checklist",
+   "device": "A list grows from the top and keeps everything already said; each new line arrives unticked and is ticked before the next one comes.",
+   "look": "White or pale ground, one grotesque in one size, thin circles or squares for the ticks, done lines turn grey, the tick in the accent.",
+   "pattern": "1 the heading. 2 the first line, tick. 3 to 6 more lines, the list moves up to stay centred. 7 one line refuses its tick for a moment, then gets it. 8 the list folds into one line. 9 the name.",
+   "rhythm": "A line every 30 to 40 frames, tick 6 frames; the pause before the last tick is three times as long.",
+   "fits": "What is included, what we take care of, being ready to start, onboarding.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "thin",
+   "rank": 14,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": "interface/tick-the-list",
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "d1f1cf3b18",
+     "url": "https://www.pinterest.com/pin/todo-list-animation-freebie--619033911260629675/",
+     "platform": "Pinterest",
+     "title": "Interactive To-Do List Animation (FREEBIE)",
+     "duration": 4.4,
+     "verdict": "partly",
+     "taste": 6,
+     "seen": "One line on white: the circle turns into a tick, a turquoise line runs through the words and they go pale. One line only, no list.",
+     "moved_from": null
+    },
+    {
+     "id": "c570cf347b",
+     "url": "https://www.pinterest.com/pin/512566001337874082/",
+     "platform": "Pinterest",
+     "title": "Strike Off ToDo List Animation",
+     "duration": 5.6,
+     "verdict": "partly",
+     "taste": 5,
+     "seen": "A small white card with three tasks; a cursor ticks them and a turquoise line runs through the words. The list does not grow.",
+     "moved_from": null
+    },
+    {
+     "id": "8e264c09e7",
+     "url": "https://dribbble.com/shots/1436984-ToDo-list-animation",
+     "platform": "Dribbble",
+     "title": "ToDo list animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "3031f5664f",
+     "url": "https://www.pinterest.com/pin/html-css--251146116718762310/",
+     "platform": "Pinterest",
+     "title": "100dayscss #027 To-do list Animated Checkmark UI SVG Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "eda73f4b8e",
+     "url": "https://dribbble.com/shots/1919697-Checklist-Animation",
+     "platform": "Dribbble",
+     "title": "Checklist Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "3268abbd67",
+     "url": "https://vimeo.com/679291338",
+     "platform": "Vimeo",
+     "title": "Royal Home Flooring Carpet Pre-Installation Checklist Motion Graphics on Vimeo",
+     "duration": 120,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Still of four glossy coloured blobs on white; no list.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/simple-checklist-animation--564990715764797748/",
+     "platform": "Pinterest",
+     "title": "Simple checklist animation"
+    }
+   ]
+  },
+  {
+   "slug": "question-then-answer",
+   "name": "Question, then answer",
+   "device": "A question stands alone in one half of the frame and waits; the answer arrives in the other half on the other ground.",
+   "look": "Two grounds, one for asking and one for answering, light weight for questions and heavy weight for answers, accent on the full stop.",
+   "pattern": "1 question, small, alone. 2 wait. 3 the answer in one or two words, very large. 4 second pair. 5 third pair with a longer wait. 6 the last question has no answer but the name.",
+   "rhythm": "Question 40 frames, wait 20 to 30, answer in 6 frames and held 40; the waits get longer.",
+   "fits": "FAQ, objections, first contact, explaining who we are.",
+   "complexity": 1,
+   "existing_skill": "motion-myth-or-fact",
+   "status": "thin",
+   "rank": 15,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "6b8469f7e5",
+     "url": "https://www.youtube.com/watch?v=nnsSUqgkDwU",
+     "platform": "YouTube",
+     "title": "Parisian Love - YouTube",
+     "duration": 52.0,
+     "verdict": "partly",
+     "taste": 6,
+     "seen": "A whole love story told by typed searches and the result pages that answer them, close-ups on white, last line small and grey.",
+     "moved_from": null
+    },
+    {
+     "id": "26e5039be9",
+     "url": "https://vimeo.com/375673142",
+     "platform": "Vimeo",
+     "title": "Kinetic Typography Q&A",
+     "duration": 482,
+     "verdict": "still",
+     "taste": 2,
+     "seen": "Still of a title in a white hexagon on light blue; the title only.",
+     "moved_from": null
+    },
+    {
+     "id": "26cec688eb",
+     "url": "https://www.pinterest.com/pin/question-turns-into-answer--116812184079611761/",
+     "platform": "Pinterest",
+     "title": "Question turns into answer in motion graphics",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "4a767d5ca5",
+     "url": "https://in.pinterest.com/pin/question-animation--9499849192598475/",
+     "platform": "Pinterest",
+     "title": "Question animation",
+     "duration": 3.0,
+     "verdict": "wrong",
+     "taste": 6,
+     "seen": "A dark question mark on white whose dot runs round it and leaves a ring of dots; one sign, no question and no answer.",
+     "moved_from": null
+    },
+    {
+     "id": "eddfe1a3b8",
+     "url": "https://vimeo.com/278386858",
+     "platform": "Vimeo",
+     "title": "Just the FAQS",
+     "duration": 108,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Still of a programme logo over a rocket in the sky.",
+     "moved_from": null
+    },
+    {
+     "id": "82f5d24443",
+     "url": "https://vimeo.com/668473480",
+     "platform": "Vimeo",
+     "title": "National University of Singapore — NUS - OpenCerts",
+     "duration": 238,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Still of an illustrated orange sign with a pointing hand.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.youtube.com/watch?v=bb8j70PeGyg",
+     "platform": "YouTube",
+     "title": "Text Animation Commercial - Insite - YouTube"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/kinetic-typography-animation-sonoly--537476536796559374/",
+     "platform": "Pinterest",
+     "title": "Kinetic Typography Animation - SONOLY"
+    }
+   ]
+  },
+  {
+   "slug": "open-letter",
+   "name": "Open letter",
+   "device": "A letter to a named kind of reader is written on the frame line by line, from the greeting to the signature.",
+   "look": "Paper white, text set like a real letter in one serif or typewriter-like face, flush left, wide margins, the signature as the only drawn line.",
+   "pattern": "1 Dear and the reader. 2 the first line. 3 the lines come at speaking pace, the page moves up. 4 a one-word paragraph. 5 the closing formula. 6 the signature draws. 7 the name below it.",
+   "rhythm": "A line every 35 to 50 frames, longer at each paragraph; the signature takes 30.",
+   "fits": "Apology, thanks, price change, a founder's promise, year end.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "thin",
+   "rank": 16,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "5bc4b01085",
+     "url": "https://www.youtube.com/watch?v=zhPklt9nYas",
+     "platform": "YouTube",
+     "title": "Google Chrome Dear Sophie - YouTube",
+     "duration": 91.2,
+     "verdict": "partly",
+     "taste": 5,
+     "seen": "\"Dear Sophie,\" and further lines are typed into a mail window; in between family photographs, films and browser pages fill the picture.",
+     "moved_from": null
+    },
+    {
+     "id": "153d16d02f",
+     "url": "https://www.youtube.com/watch?v=bKJWq368BkI",
+     "platform": "YouTube",
+     "title": "Google Chrome : Dear 彩音（あやね） - YouTube",
+     "duration": 60.1,
+     "verdict": "partly",
+     "taste": 5,
+     "seen": "Japanese version: a letter to a child typed into a mail window, between family films and web pages, ending on white with one small line.",
+     "moved_from": null
+    },
+    {
+     "id": "722d80f2c8",
+     "url": "https://www.pinterest.com/pin/802766702328113954/",
+     "platform": "Pinterest",
+     "title": "A letter to my dear love / Send This Video To Someone You Love",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "8b6f52cc2f",
+     "url": "https://vimeo.com/36748041",
+     "platform": "Vimeo",
+     "title": "Dear Love // a stop motion love letter",
+     "duration": 313,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Still of a word laid with string beside a cup of coffee.",
+     "moved_from": null
+    },
+    {
+     "id": "f010fa5fcb",
+     "url": "https://www.youtube.com/watch?v=lJ6UCDYYNB0",
+     "platform": "YouTube",
+     "title": "KJ Brand Identity | Logo Motion Design | After Effects Edit",
+     "duration": 12.0,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "A two-letter logo traced as relief on white, then on black.",
+     "moved_from": null
+    },
+    {
+     "id": "ba3670b87d",
+     "url": "https://www.youtube.com/watch?v=AWF9KmZcTb4",
+     "platform": "YouTube",
+     "title": "Motion Graphics in Neon style",
+     "duration": 26.0,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Blue network globe and brain with bullet lists.",
+     "moved_from": null
+    },
+    {
+     "id": "96736bbeea",
+     "url": "https://vimeo.com/1056619122",
+     "platform": "Vimeo",
+     "title": "Dear Canada...",
+     "duration": 455,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Still of red script over maple leaves.",
+     "moved_from": null
+    },
+    {
+     "id": "2a0a2c1083",
+     "url": "https://vimeo.com/246983302",
+     "platform": "Vimeo",
+     "title": "DEAR SATAN",
+     "duration": 382,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Still of a cartoon devil who reads a letter.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "highlighter-paragraph",
+   "name": "Highlighter in the paragraph",
+   "device": "A full paragraph is on the page and a marker stroke runs along the words that count; the camera moves from one marked phrase to the next.",
+   "look": "Paper white, a book serif in a full column, one flat highlighter colour behind the type, nothing else.",
+   "pattern": "1 the whole page, too much to read. 2 move in, first stroke. 3 travel, second stroke. 4 third stroke over the key phrase, held. 5 pull back, the three marks read as one sentence. 6 the name under the last line.",
+   "rhythm": "Strokes 12 to 18 frames, travel 24, 45 frames of rest on each mark.",
+   "fits": "Research findings, press coverage, terms made clear, reviews.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "thin",
+   "rank": 17,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "8b03b71802",
+     "url": "https://www.pinterest.com/pin/highlight-reveal-effect--1107252258358272417/",
+     "platform": "Pinterest",
+     "title": "Highlight Reveal Effect",
+     "duration": 2.8,
+     "verdict": "partly",
+     "taste": 6,
+     "seen": "Two lime bars wipe across and leave a heavy two-line headline, first on white, then over dark water; marker bars, but no paragraph to read.",
+     "moved_from": null
+    },
+    {
+     "id": "c295787336",
+     "url": "https://vimeo.com/92931686",
+     "platform": "Vimeo",
+     "title": "TrueColours by STABILO",
+     "duration": 85,
+     "verdict": "still",
+     "taste": 5,
+     "seen": "Still: a page of terms and conditions with green and yellow marker lines and a drawn yellow marker beside it.",
+     "moved_from": null
+    },
+    {
+     "id": "df724656f4",
+     "url": "https://vimeo.com/30023467",
+     "platform": "Vimeo",
+     "title": "Highlighter Animation",
+     "duration": 52,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Still of a business program with a form, a software lesson.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/gsap-text-hightlight-on-scroll--1106196727216656905/",
+     "platform": "Pinterest",
+     "title": "GSAP Text Hightlight on Scroll"
+    }
+   ]
+  },
+  {
+   "slug": "magazine-spread",
+   "name": "Magazine spread",
+   "device": "The camera moves flat across the pages of one printed issue: each page slides in from the edge as the last one leaves, and the page number counts on.",
+   "look": "Paper white and one tinted page, a high-contrast serif for headlines, small grotesque columns, a thin rule and a folio, one accent colour.",
+   "pattern": "1 the cover with name and one line. 2 slide to a spread with a huge headline across the fold. 3 a page with one short column and a drop cap. 4 a page with nothing but a pull quote. 5 a page with one flat object. 6 the back cover with name and address.",
+   "rhythm": "Pages rest 60 to 80 frames, slides take 18 with a long soft landing; one page is held twice as long as the rest.",
+   "fits": "Brand stories, thought pieces, reports, a founder's view.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "thin",
+   "rank": 18,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "08f94389aa",
+     "url": "https://www.pinterest.com/pin/244883298473461575/",
+     "platform": "Pinterest",
+     "title": "Fashion Editorials Scroll Animation",
+     "duration": 6.1,
+     "verdict": "partly",
+     "taste": 7,
+     "seen": "The same film as the photo page pin: an editorial page in two halves scrolls upwards; no spreads, folios or columns of text.",
+     "moved_from": null
+    },
+    {
+     "id": "65d66c6ea2",
+     "url": "https://www.behance.net/gallery/190058811/ANIMA-Magazine-Issue-One",
+     "platform": "Behance",
+     "title": "ANIMA Magazine - Issue One :: Behance",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "51ec856603",
+     "url": "https://dribbble.com/shots/4044652-Hero-Magazine-Home-Page-Concept-Animation",
+     "platform": "Dribbble",
+     "title": "Hero Magazine Home Page Concept Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "e2d3de89be",
+     "url": "https://www.pinterest.com/pin/33636328453002294/",
+     "platform": "Pinterest",
+     "title": "Page Flip Layout Design Codrops",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "f189471a5e",
+     "url": "https://vimeo.com/96045444",
+     "platform": "Vimeo",
+     "title": "Wired Magazine Typographic Animation 22.06 sur Vimeo",
+     "duration": 24,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Still of letters made of many orange and pink stripes; no page layout.",
+     "moved_from": null
+    },
+    {
+     "id": "87d46ac458",
+     "url": "https://www.youtube.com/watch?v=5aCdZz_Zj4s",
+     "platform": "YouTube",
+     "title": "Motion Graphics Portfolio (2022) || Showreel || Graphics Portfolio",
+     "duration": 80.0,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Portfolio reel with cartoons, program icons and food posters.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://in.pinterest.com/pin/482025966387900720/",
+     "platform": "Pinterest",
+     "title": "689186b4d34aa865928734.gif"
+    },
+    {
+     "url": "https://es.pinterest.com/pin/755127062565295952/",
+     "platform": "Pinterest",
+     "title": "INONICA MAGAZINE - ISSUE 02"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=jmwi_Fh33Ik",
+     "platform": "YouTube",
+     "title": "Magazine Page Turn"
+    }
+   ]
+  },
+  {
+   "slug": "caption-is-the-film",
+   "name": "The caption is the film",
+   "device": "A spoken voice drives everything: each word lights up on the frame it is said, in one fixed text block.",
+   "look": "One plain ground, one large grotesque in sentence case, unspoken words faint, spoken ones full, the key word in the accent.",
+   "pattern": "1 the first phrase faint, then lit by the voice. 2 the block changes at each breath. 3 one word stands alone when the voice stresses it. 4 a silence with an empty frame. 5 the last sentence. 6 the name.",
+   "rhythm": "Follows the speaker exactly; blocks of 4 to 9 words, 6 frames between blocks, silences kept.",
+   "fits": "Voice notes, podcast cuts, founder messages, customer interviews.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "thin",
+   "rank": 19,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "a510fc699a",
+     "url": "https://www.pinterest.com/pin/350436414758308089/",
+     "platform": "Pinterest",
+     "title": "MBMBaM - A whole lemon [Kinetic Typography]",
+     "duration": 36.8,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "Phrases in heavy black type change size and place on yellow, with a lemon, a rucksack and cartoon drawings between them; no fixed text block.",
+     "moved_from": null
+    },
+    {
+     "id": "6f19b99d80",
+     "url": "https://www.youtube.com/watch?v=oVhjAA8unlA",
+     "platform": "YouTube",
+     "title": "Animated subtitles & captions with text animation reels",
+     "duration": 42.3,
+     "verdict": "partly",
+     "taste": 2,
+     "seen": "A sales sample for captions: the spoken word lights up in a small subtitle line, over a talking person and stock pictures.",
+     "moved_from": null
+    },
+    {
+     "id": "89f964f44a",
+     "url": "https://vimeo.com/102459643",
+     "platform": "Vimeo",
+     "title": "Animated Typography: Words (Radio Lab) on Vimeo",
+     "duration": 12,
+     "verdict": "still",
+     "taste": 5,
+     "seen": "Still: \"What do WORDS do for us?\" in white and grey on a textured dark ground.",
+     "moved_from": null
+    },
+    {
+     "id": "d6da192807",
+     "url": "https://vimeo.com/33376763",
+     "platform": "Vimeo",
+     "title": "Dr. Martin Luther King, Jr. I Have A Dream Kinetic Typography on Vimeo",
+     "duration": 160,
+     "verdict": "still",
+     "taste": 5,
+     "seen": "Still: \"With this faith,\" in a black display face on empty white.",
+     "moved_from": null
+    },
+    {
+     "id": "b9e10e5f5b",
+     "url": "https://www.pinterest.com/pin/kinetic-typography-a-voiceover-explainer-ad-typography-ad-kinetic-explainer-voice--680465824935602850/",
+     "platform": "Pinterest",
+     "title": "Captivating Kinetic Typography Explainer",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "c6c43e1dfc",
+     "url": "https://www.behance.net/gallery/76558657/Saul-Bass-On-Making-Money-vs-Quality-Work-Kinetic-Type?locale=en_US",
+     "platform": "Behance",
+     "title": "Saul Bass: On Making Money vs Quality Work Kinetic Type :: Behance",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "4c2ebeb05f",
+     "url": "https://www.behance.net/gallery/88362473/Painless-Podcasting-Kinetic-Typography-video",
+     "platform": "Behance",
+     "title": "Painless Podcasting Kinetic Typography video",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.youtube.com/watch?v=s0WLxyblQNg",
+     "platform": "YouTube",
+     "title": "Interview Kinetic Typography - YouTube"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=WSZJl3hgJVE",
+     "platform": "YouTube",
+     "title": "Gandhi Interview Kinetic Typography"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=-7a2a8NCOsI",
+     "platform": "YouTube",
+     "title": "Kinetic Typography - Duncan Trussell Podcast - YouTube"
+    }
+   ]
+  },
+  {
+   "slug": "grid-reflow",
+   "name": "Grid reflow",
+   "device": "One fixed set of blocks and lines never leaves the frame; on each beat the same parts slide and stretch along a hidden grid into the next layout.",
+   "look": "Off-white ground with one near-black alternate, one tight grotesque set flush left, a single accent block.",
+   "pattern": "1 the first layout stands complete. 2 the headline shrinks into a corner and a block takes its place. 3 to 5 three more layouts from the same parts, one line of copy each. 6 all parts line up on one edge. 7 the accent block becomes the plate behind the name.",
+   "rhythm": "Layouts rest 45 to 60 frames; the move between them takes 12 to 16 with all parts starting within 4 frames; no cuts until the end.",
+   "fits": "One system with several uses, reorganising a team, a brand that wants to look precise.",
+   "complexity": 2,
+   "existing_skill": "motion-swiss-grid",
+   "status": "thin",
+   "rank": 20,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "ee8b692a98",
+     "url": "https://www.behance.net/gallery/171947101/LAYOUT-A-Motion-Design-Series",
+     "platform": "Behance",
+     "title": "LAYOUT : A Motion Design Series - obapt .ae",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "44eb1567f5",
+     "url": "https://www.pinterest.com/pin/58898707620552515/",
+     "platform": "Pinterest",
+     "title": "Captivating Motion Typography Inspired",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "d44b6703bc",
+     "url": "https://dribbble.com/shots/5349904-Good-Design-Grid-Motion-Poster",
+     "platform": "Dribbble",
+     "title": "Good Design Grid Motion Poster",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "d6c9b3599a",
+     "url": "https://www.pinterest.com/pin/565764771931471962/",
+     "platform": "Pinterest",
+     "title": "Animated Posters: Swiss Design brought to Life",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/227361481166686858/",
+     "platform": "Pinterest",
+     "title": "Swiss Style in Motion: Animation in International Typographic Style"
+    }
+   ]
+  },
+  {
+   "slug": "manifesto-cards",
+   "name": "Manifesto cards",
+   "device": "A chain of short declarations, one per full-frame card with hard cuts; repeated sentence openings stay in the same place so only the ends change.",
+   "look": "Two grounds that switch, one confident grotesque in one size, no objects, accent used on a single card.",
+   "pattern": "1 We believe, alone. 2 a run of four short lines. 3 a dark card with a refusal. 4 a second run, quicker. 5 one word fills the frame. 6 a quiet card. 7 the name.",
+   "rhythm": "Runs of 18 to 24 frames per card, then one card of 60 to 75; two runs and two breaths.",
+   "fits": "Brand values, launches, hiring, a change of direction.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "thin",
+   "rank": 21,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "0fadc3cc1c",
+     "url": "https://vimeo.com/290449538",
+     "platform": "Vimeo",
+     "title": "Zippy Brand Manifest on Vimeo",
+     "duration": 60,
+     "verdict": "still",
+     "taste": 5,
+     "seen": "Still: a red logo box and one spaced line of thin red capitals on cream.",
+     "moved_from": null
+    },
+    {
+     "id": "beb150c352",
+     "url": "https://www.pinterest.com/pin/355643701828149941/",
+     "platform": "Pinterest",
+     "title": "School of Motion: Manifesto Video Unveiling New Brand",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "8a0ac15ca3",
+     "url": "https://www.youtube.com/watch?v=vTNhZzDg7Eo",
+     "platform": "YouTube",
+     "title": "Holstee Manifesto Kinetic Typography in Deutsch - YouTube",
+     "duration": 98.0,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "The manifesto text grows into one large turning cloud of slab serif words with a wandering camera; no cards.",
+     "moved_from": null
+    },
+    {
+     "id": "a76bd81725",
+     "url": "https://vimeo.com/873349652",
+     "platform": "Vimeo",
+     "title": "Brand Manifesto Video",
+     "duration": 80,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Still of a flock of birds joined by lines.",
+     "moved_from": null
+    },
+    {
+     "id": "203c5226bf",
+     "url": "https://vimeo.com/641714309",
+     "platform": "Vimeo",
+     "title": "Terrasmart Brand Manifesto 2021 on Vimeo",
+     "duration": 128,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Still of a mountain landscape at sunrise.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.youtube.com/watch?v=Qn1jS2tMl8A",
+     "platform": "YouTube",
+     "title": "Kinetic Typography Brand Manifesto"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=TDC7eVrkduY",
+     "platform": "YouTube",
+     "title": "Kinetic Typography Brand Video"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=vVmbi7rLzGY",
+     "platform": "YouTube",
+     "title": "Nike Kinetic Type - YouTube"
+    }
+   ]
+  },
+  {
+   "slug": "callout-annotations",
+   "name": "Callouts",
+   "device": "One thing stands still in the middle and thin lines grow out of it to small labels, one after the other.",
+   "look": "Quiet ground, one large flat object, product or word, hairlines with a dot at the start, small labels aligned to two margins.",
+   "pattern": "1 the object alone. 2 the first line and label. 3 to 5 more labels, left and right in turn. 6 all lines draw back except one. 7 move in on that detail. 8 the name as the last label.",
+   "rhythm": "Line 10 frames, label 6 later, 35 to 45 frames to read; the object never moves until the move-in.",
+   "fits": "What is inside, features, anatomy of a good email, craft details.",
+   "complexity": 2,
+   "existing_skill": "motion-exploded-view",
+   "status": "thin",
+   "rank": 22,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "334f24e0c5",
+     "url": "https://vimeo.com/62030419",
+     "platform": "Vimeo",
+     "title": "Typefaces: An Animated Infographic Guide",
+     "duration": 165,
+     "verdict": "still",
+     "taste": 6,
+     "seen": "Still: \"Typefaces\" in a black serif on white, a small red tag hangs from one letter; no callout lines visible.",
+     "moved_from": null
+    },
+    {
+     "id": "87efaf5f9e",
+     "url": "https://vimeo.com/163095572",
+     "platform": "Vimeo",
+     "title": "Strawberry Anatomy on Vimeo",
+     "duration": 10,
+     "verdict": "still",
+     "taste": 5,
+     "seen": "Still: one flat strawberry in the middle of a pink ground, no lines or labels in this frame.",
+     "moved_from": null
+    },
+    {
+     "id": "cfab1e432d",
+     "url": "https://www.youtube.com/watch?v=AhVtyysjawY",
+     "platform": "YouTube",
+     "title": "Free Minimal Animated Callouts - Creative Callout Titles (Ae, Pr, Dr, FCPX)",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "f49393a6c7",
+     "url": "https://pt.pinterest.com/pin/721068590394224872/",
+     "platform": "Pinterest",
+     "title": "Internal parts of TWS",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "3d06b5d7d2",
+     "url": "https://www.youtube.com/watch?v=9AvyJtmkM0A",
+     "platform": "YouTube",
+     "title": "green screen text callout (no copyright)#short",
+     "duration": 9.0,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "One white line grows out of a dot and bends on a green screen; an overlay without object or label.",
+     "moved_from": null
+    },
+    {
+     "id": "98958ac9a2",
+     "url": "https://www.youtube.com/watch?v=twK5gQJ3uF8",
+     "platform": "YouTube",
+     "title": "Free Minimal Callouts Titles — 15 Animated Callout Kit (Ae, Pr, Dr, FCPX)",
+     "duration": 76.1,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Watermarked template shop preview with fifteen callout designs and adverts.",
+     "moved_from": null
+    },
+    {
+     "id": "33385f0d8e",
+     "url": "https://www.youtube.com/watch?v=n_St_cvtYRw",
+     "platform": "YouTube",
+     "title": "Minimal Callouts Titles - Free 15 Animated Callout Pack (Ae, Pr, Dr, FCPX)",
+     "duration": 80.3,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "The same watermarked callout template preview with another advert.",
+     "moved_from": null
+    },
+    {
+     "id": "8a3d469627",
+     "url": "https://www.youtube.com/watch?v=s8kg_SU1jBo",
+     "platform": "YouTube",
+     "title": "The Anatomy of Type - YouTube",
+     "duration": 429.8,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "A person talks to the camera in a room for the whole first minute.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "sliding-timeline",
+   "name": "Sliding timeline",
+   "device": "A horizontal line runs through all pictures and the camera moves along it from date to date, stopping at each mark.",
+   "look": "Pale ground, one thin line, big years in a light or medium grotesque, one small line of text per stop, accent on today's mark.",
+   "pattern": "1 the first year. 2 travel, stop, one fact. 3 to 5 further stops with growing distance. 6 a long empty stretch passes quickly. 7 today, in the accent. 8 the line goes on past it, the name.",
+   "rhythm": "Travel 20 to 30 frames, stops 45 to 60; the years roll while the camera moves.",
+   "fits": "Company history, roadmap, anniversary, how a project went.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "thin",
+   "rank": 23,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "a107d0f05b",
+     "url": "https://vimeo.com/70437548",
+     "platform": "Vimeo",
+     "title": "Company Timeline Animation",
+     "duration": 73,
+     "verdict": "still",
+     "taste": 4,
+     "seen": "Still: a year above a thin ruler line with a grey picture card and a cursor on turquoise.",
+     "moved_from": null
+    },
+    {
+     "id": "07a53b27e3",
+     "url": "https://vimeo.com/3076371",
+     "platform": "Vimeo",
+     "title": "Cisco Corporate Timeline Animation",
+     "duration": 68,
+     "verdict": "still",
+     "taste": 2,
+     "seen": "Still: a year, facts and small pictures in green light on black.",
+     "moved_from": null
+    },
+    {
+     "id": "274679ab8d",
+     "url": "https://www.pinterest.com/pin/831828993644404086/",
+     "platform": "Pinterest",
+     "title": "Company Timeline Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "b6b32eded5",
+     "url": "https://www.pinterest.com/pin/820992207072789959/",
+     "platform": "Pinterest",
+     "title": "Tatrabanka Timeline - Financial History Motion Graphics",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "acd0b08bc1",
+     "url": "https://dribbble.com/shots/3788684-Horizontal-Timeline",
+     "platform": "Dribbble",
+     "title": "Horizontal Timeline",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "666a225dd3",
+     "url": "https://www.pinterest.com/pin/637822366006225645/",
+     "platform": "Pinterest",
+     "title": "History Timeline",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "e492e900c4",
+     "url": "https://www.youtube.com/watch?v=UkToR7sH1Hk",
+     "platform": "YouTube",
+     "title": "Create Scrolling TIMELINE YEAR Animation in Premiere Pro",
+     "duration": 137.6,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Lesson recorded in an editing program.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://www.pinterest.com/pin/341851427971593087/",
+     "platform": "Pinterest",
+     "title": "Responsive Timeline Animation for Web Designers"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/80994493284676936/",
+     "platform": "Pinterest",
+     "title": "Timelines Inspiration"
+    },
+    {
+     "url": "https://in.pinterest.com/pin/803329652322984067/",
+     "platform": "Pinterest",
+     "title": "Cronologia della storia"
+    }
+   ]
+  },
+  {
+   "slug": "blackout-text",
+   "name": "Blackout text",
+   "device": "A page of text loses its words until only a few are left, and those few, in their old places, say the message.",
+   "look": "Paper ground, small serif text that covers the frame, either solid bars or a simple fade to the ground, the remaining words in full ink.",
+   "pattern": "1 the dense page. 2 the first words go in blocks. 3 more go, row by row. 4 the last five words stand scattered. 5 they are read in order. 6 they slide together into one line. 7 the name.",
+   "rhythm": "Removal in 5 to 7 waves of 10 frames each; 70 frames of rest on the scattered words.",
+   "fits": "Less is more, cutting costs or clutter, simple contracts, focus.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "thin",
+   "rank": 24,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": "type/sentence-erasure",
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "4d2ff5393f",
+     "url": "https://www.youtube.com/watch?v=bQ68QXpI1cQ",
+     "platform": "YouTube",
+     "title": "Blackout Poetry - YouTube",
+     "duration": 56.5,
+     "verdict": "partly",
+     "taste": 2,
+     "seen": "A presenter explains, then hands black out lines in a printed article with a marker; the device is real, the film is a lesson.",
+     "moved_from": null
+    },
+    {
+     "id": "09154c2bf5",
+     "url": "https://www.pinterest.com/pin/blackout-poetry--287737863672729773/",
+     "platform": "Pinterest",
+     "title": "blackout Poetry",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "8017b701c6",
+     "url": "https://www.youtube.com/watch?v=WVPcj_97rXY",
+     "platform": "YouTube",
+     "title": "Blackout Poetry: A 30-Second Time Lapse Edit - YouTube",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "c8c9c46246",
+     "url": "https://www.youtube.com/watch?v=U5D0MEK1Vmk",
+     "platform": "YouTube",
+     "title": "TYPOGRAPHY BY ZLIMDESIGNS",
+     "duration": 49.4,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "Song words pile up to tight blocks of white capitals on flat colours; text is added, not removed.",
+     "moved_from": null
+    },
+    {
+     "id": "6e143f5f0c",
+     "url": "https://vimeo.com/257807323",
+     "platform": "Vimeo",
+     "title": "Wandrers Nachtlied (Wanderer's Nightsong)",
+     "duration": 87,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Still of a portrait painting patched with pieces of a photographed face.",
+     "moved_from": null
+    },
+    {
+     "id": "4bd5ac7457",
+     "url": "https://www.youtube.com/watch?v=vePQu1NgQiI",
+     "platform": "YouTube",
+     "title": "Cinematic Typography Edit ✨🔥 | Smooth Text Animation | Aesthetic Video Edit",
+     "duration": 24.7,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Scattered lyric-style words over cat and cartoon pictures.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://m.youtube.com/watch?v=m7FsFqDx8u4",
+     "platform": "YouTube",
+     "title": "YouTube"
+    },
+    {
+     "url": "https://www.youtube.com/shorts/oQKC6lyVzoM",
+     "platform": "YouTube Shorts",
+     "title": "Blackout Poetry Artwork"
+    }
+   ]
+  },
+  {
+   "slug": "dictionary-entry",
+   "name": "Dictionary entry",
+   "device": "One word is presented like an entry in a dictionary; syllables, sound, word class and meaning arrive in that order, and the meaning is then corrected by the brand.",
+   "look": "Paper white, heavy serif headword, italic word class, small grotesque or serif meaning set in a hanging indent, one accent.",
+   "pattern": "1 the headword. 2 it opens into syllables, the phonetics appear. 3 noun. 4 meaning one, the expected one. 5 meaning two, ours. 6 the example sentence. 7 the headword gives way to the name.",
+   "rhythm": "One element every 20 to 30 frames, meaning two after a pause of 30; one single layout for the whole film.",
+   "fits": "Explaining a new term, naming, redefining a tired word.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "thin",
+   "rank": 25,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "cc81480623",
+     "url": "https://vimeo.com/742674031",
+     "platform": "Vimeo",
+     "title": "TV Dictionary - Line of Duty",
+     "duration": 97,
+     "verdict": "still",
+     "taste": 2,
+     "seen": "Still of a programme title in white capitals on black; nothing of a dictionary entry visible.",
+     "moved_from": null
+    },
+    {
+     "id": "c3a22820ca",
+     "url": "https://vimeo.com/585767188",
+     "platform": "Vimeo",
+     "title": "TV Dictionary - FRIENDS",
+     "duration": 195,
+     "verdict": "still",
+     "taste": 1,
+     "seen": "Still of a television series title over a purple door; nothing of a dictionary entry visible.",
+     "moved_from": null
+    },
+    {
+     "id": "d2cbe8ab94",
+     "url": "https://www.youtube.com/watch?v=FaWp7Vh3gSo",
+     "platform": "YouTube",
+     "title": "Using a Dictionary | English Grammar & Composition Grade 3 | Periwinkle",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "000ac67bff",
+     "url": "https://www.behance.net/gallery/144838835/The-Augmented-Dictionary-of-Typography",
+     "platform": "Behance",
+     "title": "The Augmented Dictionary of Typography",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "9592443623",
+     "url": "https://www.youtube.com/watch?v=P4g1_g0ESOk",
+     "platform": "YouTube",
+     "title": "Project 15 : App UI Promo Video In Adobe After Effects ~ Motion Graphics",
+     "duration": 23.0,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "App advert with turning phones, short texts and pale blue grounds; no word entry.",
+     "moved_from": null
+    },
+    {
+     "id": "3dde976185",
+     "url": "https://www.youtube.com/shorts/_pQZdLAPqE4",
+     "platform": "YouTube Shorts",
+     "title": "Word of the Day: Trope - YouTube",
+     "duration": 62.6,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "A person explains a word to the camera, the word sits in a green box.",
+     "moved_from": null
+    },
+    {
+     "id": "d8d6d81de2",
+     "url": "https://vimeo.com/480848132",
+     "platform": "Vimeo",
+     "title": "Definitions: Hoax (Film for 5-11 year olds) on Vimeo",
+     "duration": 20,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Still of two pupils in a library with a subtitle.",
+     "moved_from": null
+    },
+    {
+     "id": "2ffeddf5a6",
+     "url": "https://www.youtube.com/shorts/y_3ywA00KL8",
+     "platform": "YouTube Shorts",
+     "title": "Word of the Day: Curio - YouTube",
+     "duration": 63.5,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "A person explains a word to the camera, the word sits in a green box.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "spec-table",
+   "name": "Spec table",
+   "device": "A plain table of labels and values fills row by row between hairlines; then one row is picked, the others step back and it opens up.",
+   "look": "White or near-black ground, small precise grotesque with tabular figures, hairlines across the full width, accent for the picked row.",
+   "pattern": "1 the name of the thing. 2 hairlines draw, rows fill. 3 the complete table rests. 4 a bar runs down and stops at one row. 5 this row grows to a full-frame number. 6 back to the table, second row. 7 the last row is the address.",
+   "rhythm": "Rows 4 frames apart in one sweep of 40, then 60 of rest; opening a row takes 16.",
+   "fits": "Prices, specifications, services, results by the numbers.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "thin",
+   "rank": 26,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "b43fddf1be",
+     "url": "https://vimeo.com/29808186",
+     "platform": "Vimeo",
+     "title": "leaderboard animation test",
+     "duration": 15,
+     "verdict": "still",
+     "taste": 2,
+     "seen": "Still of a sports results table with medals, flags and glowing lines.",
+     "moved_from": null
+    },
+    {
+     "id": "ffc1bef037",
+     "url": "https://in.pinterest.com/pin/table-row-hover--90986854944240136/",
+     "platform": "Pinterest",
+     "title": "Table Row Hover",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "041d6a09e0",
+     "url": "https://dribbble.com/shots/6223665-Data-Table-UX-UI-Contextual-Actions",
+     "platform": "Dribbble",
+     "title": "Data Table UX/UI",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "3942e0b475",
+     "url": "https://www.pinterest.com/pin/847802698579529225/",
+     "platform": "Pinterest",
+     "title": "Departures Board",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "521c3686fc",
+     "url": "https://www.youtube.com/watch?v=TXuagUTjf4c",
+     "platform": "YouTube",
+     "title": "Product commercial 3D Animation (Designer Table Lamp)",
+     "duration": 16.0,
+     "verdict": "wrong",
+     "taste": 5,
+     "seen": "Calm rendered film of a table lamp in a living room; no table of values.",
+     "moved_from": null
+    },
+    {
+     "id": "c495ae03c6",
+     "url": "https://vimeo.com/1026581549",
+     "platform": "Vimeo",
+     "title": "43 - Animated Table",
+     "duration": 63,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "Still of a blue table, the piece of furniture, on orange.",
+     "moved_from": null
+    },
+    {
+     "id": "26cea4a588",
+     "url": "https://www.pinterest.com/pin/353814114451699673/",
+     "platform": "Pinterest",
+     "title": "Table animation - Hover reveals table contents in full width",
+     "duration": 28.8,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Data table of a program on dark blue, operated with a cursor and menus.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "word-equation",
+   "name": "Word equation",
+   "device": "Words or small signs stand between plus, minus and equals; the terms slide together and the result takes their place.",
+   "look": "Pale ground, heavy grotesque, flat simple signs as terms, operators in the accent.",
+   "pattern": "1 the first term. 2 plus and the second term. 3 equals, and a wait. 4 the result, larger. 5 a second sum with a minus. 6 the result of both becomes the third sum. 7 its answer is the name.",
+   "rhythm": "A term every 18 to 24 frames, 25 frames of waiting after equals, 45 on the result.",
+   "fits": "Partnerships, bundles, what makes it work, less effort for more.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "thin",
+   "rank": 27,
+   "described_from": "idea",
+   "drop_reason": null,
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "4f10927f7e",
+     "url": "https://www.pinterest.com/pin/1058416349928990758/",
+     "platform": "Pinterest",
+     "title": "Simple Motion of Plus, Minus, Multiply and Divide Icons",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "48b004a300",
+     "url": "https://dribbble.com/shots/16607688-Mathematics-Symbol-Animation",
+     "platform": "Dribbble",
+     "title": "Mathematics Symbol Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "4a26e8cb36",
+     "url": "https://dribbble.com/shots/3056658-Interaction-of-Math-Symbols",
+     "platform": "Dribbble",
+     "title": "Interaction of Math Symbols",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "a8997695e8",
+     "url": "https://dribbble.com/shots/4296484-Basic-Math",
+     "platform": "Dribbble",
+     "title": "Basic Math",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "dafc4c514c",
+     "url": "https://vimeo.com/124156317",
+     "platform": "Vimeo",
+     "title": "1+1",
+     "duration": 25,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Still of a collage of odd cut-out figures on white.",
+     "moved_from": null
+    },
+    {
+     "id": "690d56c763",
+     "url": "https://www.youtube.com/watch?v=c02D55h5ScQ",
+     "platform": "YouTube",
+     "title": "Motion Graphics Animation | Map Animation",
+     "duration": 49.9,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Flight from the globe to a desert with place labels.",
+     "moved_from": null
+    },
+    {
+     "id": "aea6e13e6d",
+     "url": "https://www.youtube.com/watch?v=gs8D1YiTcc4",
+     "platform": "YouTube",
+     "title": "Simple Logo Reveal",
+     "duration": 49.5,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Watermarked template preview of a logo built from slices.",
+     "moved_from": null
+    },
+    {
+     "id": "854084f541",
+     "url": "https://www.youtube.com/watch?v=cd0OrhDsuTk",
+     "platform": "YouTube",
+     "title": "Top After Effects Projects: Science Chalk Hand Drawing Pack + Free Font",
+     "duration": 17.8,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Chalk formulas flying on black, a template preview.",
+     "moved_from": null
+    },
+    {
+     "id": "4cb187beee",
+     "url": "https://www.youtube.com/watch?v=oF_vISi1o9k",
+     "platform": "YouTube",
+     "title": "Typography Video Promo",
+     "duration": 55.2,
+     "verdict": "wrong",
+     "taste": 1,
+     "seen": "Company advert with words in many typefaces on yellow.",
+     "moved_from": null
+    }
+   ],
+   "to_check": [
+    {
+     "url": "https://kr.pinterest.com/pin/242772236157769959/",
+     "platform": "Pinterest",
+     "title": "Simple Motion of Plus, Minus, Multiply and Divide Icons"
+    }
+   ]
+  },
+  {
+   "slug": "two-column-compare",
+   "name": "Two quiet columns",
+   "device": "Two columns share the frame and fill row by row, left then right; at the end the dividing line moves and gives the whole frame to one side.",
+   "look": "One ground with a thin divider or two flat grounds, same type on both sides, left in grey, right in full ink, one accent.",
+   "pattern": "1 the two headings. 2 row one, left then right. 3 to 5 further rows, each with fewer words. 6 a pause on both full columns. 7 the divider travels, the left column goes. 8 the remaining side becomes the end card.",
+   "rhythm": "Left entry, 12 frames later the right one, 40 frames of rest per row; the divider takes 20.",
+   "fits": "Old way and new way, before and after, with and without.",
+   "complexity": 1,
+   "existing_skill": "motion-versus-split",
+   "status": "drop",
+   "rank": null,
+   "described_from": "idea",
+   "drop_reason": "The repo already has this device in motion-versus-split (rows on both sides, a divider that sweeps across). No seen film shows the quiet text version.",
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "949e368161",
+     "url": "https://www.pinterest.com/pin/322781498282380678/",
+     "platform": "Pinterest",
+     "title": "Before and after comparison",
+     "duration": 5.5,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "One lake photograph in two colour moods, a hard edge moves across it with the cursor; a divider, but no columns and no text.",
+     "moved_from": null
+    },
+    {
+     "id": "01e84de3ca",
+     "url": "https://vimeo.com/25477490",
+     "platform": "Vimeo",
+     "title": "Futura vs Garamond - A modern classic. Typography animation",
+     "duration": 78,
+     "verdict": "still",
+     "taste": 5,
+     "seen": "Still: an almost empty mint ground with parts of two dark blue signs at the edges.",
+     "moved_from": null
+    },
+    {
+     "id": "cf68a47c24",
+     "url": "https://dribbble.com/shots/10908798-BEFORE-AFTER-Module",
+     "platform": "Dribbble",
+     "title": "BEFORE/AFTER Module",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "3595f9d1b2",
+     "url": "https://www.pinterest.com/pin/936045103813878141/",
+     "platform": "Pinterest",
+     "title": "We’re just laying out the facts✋🏼🤭 #usvsthem #functional #healthandwellbeing",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "e9e33b3320",
+     "url": "https://www.youtube.com/watch?v=RJlIAnGv0LU",
+     "platform": "YouTube",
+     "title": "Old way vs New Way - YouTube",
+     "duration": 809.0,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "A person talks to the camera after two title pictures.",
+     "moved_from": null
+    },
+    {
+     "id": "e80ab01c7e",
+     "url": "https://in.pinterest.com/pin/634163191325749626/",
+     "platform": "Pinterest",
+     "title": "Before Vs After",
+     "duration": 15.7,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Two versions of a talking person with loud effects above an editing timeline.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "headline-rewrite",
+   "name": "Headline rewrite",
+   "device": "One headline stays in the frame and gets edited: a word is struck out, deleted and set anew until the sentence is right.",
+   "look": "Pale ground, one large headline, a caret or a clean rule as the only tool, removed words in grey, the new word in the accent.",
+   "pattern": "1 the usual claim. 2 one word is struck out. 3 a first replacement, also struck out. 4 the honest word. 5 the line closes up and is centred again. 6 half of the sentence is deleted, it gets better. 7 the name.",
+   "rhythm": "Strike 8 frames, gap 10, new word 12, 35 frames to read; one long doubt before the last change.",
+   "fits": "Plain language, new positioning, correcting a common belief.",
+   "complexity": 1,
+   "existing_skill": "motion-red-pen",
+   "status": "drop",
+   "rank": null,
+   "described_from": "idea",
+   "drop_reason": "Twin of \"caret-types-and-deletes\" in the family interface, and motion-red-pen already corrects lines on a page. No film shows it.",
+   "twin_of": "interface/caret-types-and-deletes",
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "48a0362cbb",
+     "url": "https://dribbble.com/shots/5059917-Punchline-example",
+     "platform": "Dribbble",
+     "title": "Punchline example",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "4bba2b6d19",
+     "url": "https://dribbble.com/shots/25207062-SVG-Strikethrough-Animation",
+     "platform": "Dribbble",
+     "title": "SVG Strikethrough Animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "9e236c9fd4",
+     "url": "https://vimeo.com/19974262",
+     "platform": "Vimeo",
+     "title": "Telling Lies",
+     "duration": 252,
+     "verdict": "wrong",
+     "taste": 4,
+     "seen": "Still of a two-colour word mark on black; no editing of a line.",
+     "moved_from": null
+    },
+    {
+     "id": "3698db5f33",
+     "url": "https://vimeo.com/259657841",
+     "platform": "Vimeo",
+     "title": "visual essay about oerdr in flim",
+     "duration": 5621,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Still of an editing program with a person in an interview.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "true-scale",
+   "name": "True scale",
+   "device": "Two things are drawn to the same scale; to show the second one, the camera has to pull back until the first is a dot.",
+   "look": "One ground, flat circles or squares, one grey and one accent, a tiny label that keeps its size.",
+   "pattern": "1 a circle fills the frame. 2 its label. 3 the camera pulls back, it becomes small. 4 the edge of a far larger one enters. 5 it fills the frame. 6 pull back once more. 7 both side by side with the sentence. 8 the name.",
+   "rhythm": "Pull-backs 40 to 60 frames with a soft end, 45 frames of rest at each size.",
+   "fits": "How large a problem or a market is, small cause and large effect, savings.",
+   "complexity": 2,
+   "existing_skill": "motion-infinite-zoom",
+   "status": "drop",
+   "rank": null,
+   "described_from": "idea",
+   "drop_reason": "Every film seen needs illustrated or rendered worlds to work, far from the taste; the pull-back itself is already in motion-infinite-zoom.",
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "956e5a7e16",
+     "url": "https://www.youtube.com/watch?v=MFsqerfhyzM",
+     "platform": "YouTube",
+     "title": "Universe Size Comparison: Smallest to Largest (Inspired by Kurzgesagt) - YouTube",
+     "duration": 740.0,
+     "verdict": "partly",
+     "taste": 4,
+     "seen": "Things from the smallest particle upwards stand side by side with a ruler at the edge, each shrinks when the next comes; glossy space illustrations.",
+     "moved_from": null
+    },
+    {
+     "id": "3a6d91fe70",
+     "url": "https://www.youtube.com/watch?v=QgUj09K7vx4",
+     "platform": "YouTube",
+     "title": "True Scale of a Billion and Trillion Dollars compared - YouTube",
+     "duration": 163.7,
+     "verdict": "partly",
+     "taste": 2,
+     "seen": "Rendered stacks of money on a table and a pallet in a hall, camera flight from small to large.",
+     "moved_from": null
+    },
+    {
+     "id": "6c75a9ae18",
+     "url": "https://www.youtube.com/shorts/TkfAnpYoM4E",
+     "platform": "YouTube Shorts",
+     "title": "Million, Billion & Trillion: A Visual Comparison - YouTube",
+     "duration": 39.9,
+     "verdict": "partly",
+     "taste": 2,
+     "seen": "Cartoon figures beside a growing pile of cars, large outlined captions.",
+     "moved_from": null
+    },
+    {
+     "id": "09f5843432",
+     "url": "https://www.pinterest.com/pin/727120302330410631/",
+     "platform": "Pinterest",
+     "title": "A Million vs A Billion: Visual Comparison",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "e395e2401a",
+     "url": "https://dribbble.com/shots/17791479-Animated-Proportional-Symbol-Map-49-Days-of-Charts",
+     "platform": "Dribbble",
+     "title": "Animated Proportional Symbol Map",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "ae70cb849b",
+     "url": "https://www.pinterest.com/pin/how-big-is-one-trillion-dollars--741757001134819810/",
+     "platform": "Pinterest",
+     "title": "How BIG Is One Trillion Dollars?",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "24eb710311",
+     "url": "https://www.youtube.com/watch?v=TmWRGCaeyQM",
+     "platform": "YouTube",
+     "title": "Best AI SaaS Product Launch Video | Moonlake",
+     "duration": 20.7,
+     "verdict": "wrong",
+     "taste": 6,
+     "seen": "Brand film: a letter on dotted guide lines grows into the word mark, then colour chips, type specimen and applications in black, white and violet; no size comparison.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "overlap-circles",
+   "name": "Overlap",
+   "device": "Two circles with one word each move towards each other; where they overlap a third colour and the message appear.",
+   "look": "Pale ground, two flat circles, the overlap in the accent, one word per area.",
+   "pattern": "1 the left circle and its word. 2 the right one. 3 they drift, almost touch, wait. 4 they overlap, the shared area takes colour. 5 the word in it. 6 the camera moves into the overlap. 7 the name on this colour.",
+   "rhythm": "Slow approach of 50 frames, 20 frames of wait, 16 for the overlap, long rest.",
+   "fits": "Two teams, two needs met, niche positioning, partnership.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "drop",
+   "rank": null,
+   "described_from": "idea",
+   "drop_reason": "Twin of \"two-circles-meet\" in the family lines-and-structure: same two circles, same overlap as message. The only picture here is a hand drawing in a notebook.",
+   "twin_of": "lines-and-structure/two-circles-meet",
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "c0bf4fd197",
+     "url": "https://www.behance.net/gallery/106920405/VENN-Brand-Development",
+     "platform": "Behance",
+     "title": "VENN",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "8952cc21fe",
+     "url": "https://dribbble.com/shots/907962--gif-Understandit-Venn-diagram-animation",
+     "platform": "Dribbble",
+     "title": "[gif] Understandit Venn diagram animation",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "a35b07a1de",
+     "url": "https://www.pinterest.com/pin/venn-diagram-animation-three-circle-round-infographic-grow-or-success-profit-diagram-concept-available-in-4k-fullhd-and-hd--112730796946344971/",
+     "platform": "Pinterest",
+     "title": "Venn diagram animation. three circle round infographic. Grow or success profit diagram concept. Available in 4K FullHD and HD…",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "246ead9435",
+     "url": "https://www.behance.net/gallery/108847865/Syntellis-Animated-Assets/modules/623623867",
+     "platform": "Behance",
+     "title": "Venn diagram hoops overlap to show optimization (6)",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "273172b705",
+     "url": "https://dribbble.com/shots/2336484-Animated-Venn-Diagram",
+     "platform": "Dribbble",
+     "title": "Animated Venn Diagram",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "1244463926",
+     "url": "https://vimeo.com/1076176338",
+     "platform": "Vimeo",
+     "title": "Pi Day 3/14/2017 - Venn Piagram",
+     "duration": 173,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Still of a hand colouring a drawing in a notebook.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "flow-diagram",
+   "name": "Flow diagram",
+   "device": "Boxes and connecting lines build themselves in reading order while the camera follows the newest one; one small dot then travels the finished path.",
+   "look": "Pale ground, outlined rounded boxes with one or two words, thin lines with right angles, a dot in the accent.",
+   "pattern": "1 one box. 2 the line leaves it, the second box. 3 a fork with yes and no. 4 one branch ends. 5 the other goes on. 6 pull back, the whole diagram. 7 the dot runs through it. 8 the last box is the name.",
+   "rhythm": "Box 10 frames, line 14, 30 of rest; the run of the dot takes 60.",
+   "fits": "Process, automation, how an order travels, decision help.",
+   "complexity": 2,
+   "existing_skill": null,
+   "status": "drop",
+   "rank": null,
+   "described_from": "idea",
+   "drop_reason": "Close to \"wire-the-nodes\" in the family interface: small cards joined by lines and a signal that runs along them. Both pictures seen are cartoons.",
+   "twin_of": "interface/wire-the-nodes",
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "4354fce986",
+     "url": "https://vimeo.com/127533391",
+     "platform": "Vimeo",
+     "title": "Flow Chart on Vimeo",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "bf8a328de6",
+     "url": "https://vimeo.com/524311107",
+     "platform": "Vimeo",
+     "title": "Process Mining",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "e975289b05",
+     "url": "https://www.pinterest.com/pin/flow-chart--639651953341110388/",
+     "platform": "Pinterest",
+     "title": "Arrow flowchart",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "9254ddad4e",
+     "url": "https://vimeo.com/517871061",
+     "platform": "Vimeo",
+     "title": "Minimal Explainer Video / Motion graphics",
+     "duration": 65,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Still of three illustrated bowls of food with \"sort & filter\".",
+     "moved_from": null
+    },
+    {
+     "id": "58cac93b77",
+     "url": "https://vimeo.com/822883527",
+     "platform": "Vimeo",
+     "title": "MYOB Workflow Animated Explainer",
+     "duration": 28,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Still of a cartoon builder in front of a town.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  },
+  {
+   "slug": "chapter-cards",
+   "name": "Chapter cards",
+   "device": "The film is divided by numbered title cards; the card always has the same layout, and the short scene between two cards has only one picture.",
+   "look": "Near-black or tinted cards with small centred type and a chapter number, scenes on the second ground, a serif with a small grotesque.",
+   "pattern": "1 a prologue card. 2 chapter one, title. 3 its scene, one line or object. 4 chapter two and scene. 5 chapter three, only the card. 6 epilogue, one sentence. 7 the name in the layout of the cards.",
+   "rhythm": "Cards 40 to 50 frames, scenes 70 to 100; slow fades of 10 frames or straight cuts.",
+   "fits": "Case studies, a story of a customer, longer arguments, company portrait.",
+   "complexity": 1,
+   "existing_skill": null,
+   "status": "drop",
+   "rank": null,
+   "described_from": "idea",
+   "drop_reason": "Its device is only a repeated title layout, the scenes between would need another style; poster-series and manifesto-cards cover full-frame cards. Every picture seen is wrong.",
+   "twin_of": null,
+   "added": false,
+   "best": null,
+   "links": [
+    {
+     "id": "4cfd340b3c",
+     "url": "https://www.behance.net/gallery/60002953/Movie-typography?locale=en_US",
+     "platform": "Behance",
+     "title": "Movie typography",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "5e5ce65394",
+     "url": "https://www.behance.net/gallery/88121461/Here-Come-The-Videofreex-Documentary-Graphics-Package",
+     "platform": "Behance",
+     "title": "“Here Come The Videofreex” Documentary Graphics Package",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "ee11692b7d",
+     "url": "https://vimeo.com/826907984",
+     "platform": "Vimeo",
+     "title": "BEEF Title Card Stringout",
+     "duration": null,
+     "verdict": "unseen",
+     "taste": null,
+     "seen": "No picture: the page refused the visit or the video could not be loaded.",
+     "moved_from": null
+    },
+    {
+     "id": "c224839faf",
+     "url": "https://vimeo.com/150169007",
+     "platform": "Vimeo",
+     "title": "Wes Anderson Inspired Title Cards",
+     "duration": 281,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Still of hands at a typewriter on a full desk.",
+     "moved_from": null
+    },
+    {
+     "id": "132919307b",
+     "url": "https://vimeo.com/93393430",
+     "platform": "Vimeo",
+     "title": "Design Matters: The Documentary (Title Sequence) on Vimeo",
+     "duration": 90,
+     "verdict": "wrong",
+     "taste": 3,
+     "seen": "Still of a dark computer desktop with a login box; no chapter card.",
+     "moved_from": null
+    },
+    {
+     "id": "cbbb9633ab",
+     "url": "https://www.youtube.com/watch?v=vIvmiekRkIE",
+     "platform": "YouTube",
+     "title": "Nike Sneaker Logo Animation  Dynamic 3D Motion Graphics Showcase",
+     "duration": 9.3,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A turquoise shoe multiplies into a spiral and turns into a shoe logo.",
+     "moved_from": null
+    },
+    {
+     "id": "d81886846a",
+     "url": "https://www.youtube.com/watch?v=CW2H-rt7tsk",
+     "platform": "YouTube",
+     "title": "Your Brand, Your Story – 3D Logo Animation by @SHAKIFGFX",
+     "duration": 15.1,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "Golden three-dimensional feather logo with camera flights.",
+     "moved_from": null
+    },
+    {
+     "id": "3fcd4d2e0b",
+     "url": "https://www.youtube.com/watch?v=9GDk6biCR-E",
+     "platform": "YouTube",
+     "title": "Title Cards in Movies - YouTube",
+     "duration": 221.9,
+     "verdict": "wrong",
+     "taste": 2,
+     "seen": "A compilation of title shots from many old feature films, each in another design.",
+     "moved_from": null
+    },
+    {
+     "id": "10cc2966d0",
+     "url": "https://www.youtube.com/watch?v=Y9sWwmGDUzY",
+     "platform": "YouTube",
+     "title": "Abstract tech minimal geometric squares and lines motion graphic background. Motion 3D waves",
+     "duration": 15.2,
+     "verdict": "wrong",
+     "taste": 0,
+     "seen": "Red and orange folded background that hardly changes.",
+     "moved_from": null
+    }
+   ],
+   "to_check": []
+  }
+ ]
+}

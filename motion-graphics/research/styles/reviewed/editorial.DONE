@@ -1,0 +1,6 @@
+Styles: 33 (keep 8, thin 19, drop 6)
+Links: 209 (match 10, partly 31, still 18, unseen 79, wrong 71)
+To check: 49
+Added styles: 1 (highlight-match-cut)
+Taste is null for unseen links.
+Ten links of the scout file are missing in index.json, so they have no verdict: 4 on Pinterest or YouTube are in to_check, 1 more belongs to a dropped style, 5 are on sites that cannot be opened.
