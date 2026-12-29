@@ -13,21 +13,22 @@ const house = (id: string, x: number, w: number, eaves: number, fill: string, d:
   bar(`${id}body`, x, eaves, w, 16 - eaves, fill),
   { ...bar(`${id}door`, x + d.x, 16 - d.h, d.w, d.h, d.fill), r: [d.w / 2, d.w / 2, 0, 0] },
 ];
-const HOME = { w: 8.6, eaves: 11.4, door: { x: 5.5, w: 1.9, h: 3.3, fill: "lime" } };
-/** beat = 18 frames, 100 to the minute */
-export const T = { send: 54, cold: 99, mail: 153, from: 198, home: 243, wall: 351, fall: 435, slide: 489, into: 564, off: 658, end: 704 };
+const HOME = { w: 8.6, eaves: 11.2, door: { x: 5.7, w: 2.1, h: 5, fill: "lime" } };
+/** the run gets shorter from poster to poster, then "home." breathes */
+export const T = { send: 40, cold: 82, mail: 122, from: 160, home: 198, wall: 306, fall: 390, slide: 444, into: 512, off: 596, end: 654 };
+export const LIGHTS = [T.end + 60, T.end + 122];
 
 export const film: Film = {
   id: "247-english-shape-posters",
-  frames: 840,
+  frames: 800,
   face: "host",
-  palette: { dark: "#0B3B3C", lilac: "#C3B1F5", lime: "#DDF247", white: "#F4F5EF" },
+  palette: { dark: "#0B3B3C", lilac: "#C3B1F5", lime: "#DDF247", white: "#F4F5EF", wall: "#D8DCCF" },
   posters: [
     {
       name: "never", at: 0, ground: "lime",
-      shapes: [disc("no", 6.3, 12.2, 5.4, "dark"), bar("shut", -8.8, 11.2, 8.2, 2, "lime")],
-      acts: [{ id: "shut", at: 0, len: 13, to: { x: 6.3 } }],
-      type: [word("never", "dark", 0, { in: "cut" })],
+      shapes: [disc("no", 5.6, 12.5, 5, "dark"), bar("shut", -6.8, 11.55, 6, 1.9, "lime")],
+      acts: [{ id: "shut", at: 0, len: 13, to: { x: 5.6 } }],
+      type: [word("never", "dark", 0, { in: "cut", size: 390 })],
     },
     {
       // the bar comes apart lengthwise and flies
@@ -40,22 +41,21 @@ export const film: Film = {
       type: [word("send", "white", T.send + 10)],
     },
     {
-      name: "cold", at: T.cold, len: 20, ground: "lilac", leave: { s1: "left" },
+      name: "cold", at: T.cold, len: 20, ground: "lilac", leave: { s1: "left", s2: "left" },
       shapes: [
-        { ...bar("sea", 0, 8.5, 9, 7.5, "dark"), from: "ground" },
-        { ...diamond("peak", 3.05, 10.1, 2.75, "white"), from: "s2" },
-        { ...diamond("berg", 5.75, 12.3, 5.4, "white"), from: "s3" },
+        { ...bar("sea", 0, 8.9, 9, 7.1, "dark"), from: "ground" },
+        { ...diamond("berg", 5.9, 12.1, 5.6, "white"), from: "s3" },
       ],
-      overlaps: [{ a: "sea", b: "berg", fill: "lilac" }, { a: "sea", b: "peak", fill: "lilac" }],
+      overlaps: [{ a: "sea", b: "berg", fill: "lilac" }],
       type: [word("cold", "dark", T.cold + 12)],
     },
     {
       name: "mail", at: T.mail, len: 18, ground: "dark", groundFrom: "sea",
       shapes: [
-        { ...bar("letter", 0.6, 6.6, 11.8, 11.4, "white"), from: "berg" },
-        { ...diamond("flap", 6.5, 6.6, 5.9, "lilac"), from: "peak" },
+        { ...bar("letter", 0.6, 6.6, 11.8, 11.4, "white"), from: "berg", melt: true },
+        { ...diamond("flap", 6.5, 6.6, 5.9, "lilac"), from: "berg", melt: true },
         { ...bar("lid", 0, 0, 9, 6.6, "dark"), from: "top" },
-        { ...disc("seal", 6.5, 12.1, 1.4, "lime"), from: "point", delay: 9 },
+        { ...disc("seal", 6.5, 11.9, 1.8, "lime"), from: "point", delay: 9 },
       ],
       type: [word("mail", "white", T.mail + 10)],
     },
@@ -74,27 +74,27 @@ export const film: Film = {
       type: [word("home.", "dark", T.home + 16), small("Your main domain.", 5.05, "dark", T.home + 32), small("Where the invoices live.", 5.8, "dark", T.home + 58)],
     },
     {
-      name: "next door", at: T.into - 63, len: 0, ground: "lime",
-      shapes: [...house("h", -5.2, HOME.w, HOME.eaves, "dark", HOME.door), ...house("n", 4.7, 6.8, 12.3, "lilac", { x: 1.45, w: 1.7, h: 2.7, fill: "lime" })],
+      name: "next door", at: T.into - 60, len: 0, ground: "lime",
+      shapes: [...house("h", -6.2, HOME.w, HOME.eaves, "dark", HOME.door), ...house("n", 4.1, 7.2, 12.1, "lilac", { x: 2.6, w: 2, h: 4.9, fill: "lime" })],
       acts: [
         { id: "ndoor", at: T.off, len: 2, to: { fill: "dark" } }, { id: "ndoor", at: T.off + 5, len: 2, to: { fill: "lime" } },
         { id: "ndoor", at: T.off + 11, len: 2, to: { fill: "dark" } },
       ],
-      type: [word("next", "dark", T.into - 63, { in: "cut" }), word("door.", "dark", T.into - 63, { in: "cut", y: LINE + 1.85 }), small("A separate domain.", 6.95, "dark", T.into + 25), small("Where the trouble stays.", 7.7, "dark", T.into + 52)],
+      type: [word("next", "dark", T.into - 60, { in: "cut" }), word("door.", "dark", T.into - 60, { in: "cut", y: LINE + 1.8 }), small("A separate domain.", 6.8, "dark", T.into + 25), small("Where the trouble stays.", 7.5, "dark", T.into + 50)],
     },
     {
       // in through the dark door: the same street at night
       name: "mailinfra", at: T.end, len: 18, ground: "dark", groundFrom: "ndoor", groundOver: true, leave: { "*": "stay" },
       shapes: [
-        ...house("h", -1.1, 4.4, 12.4, "white", { x: 2.45, w: 0.95, h: 1.8, fill: "lime" }),
-        ...house("a", 3.7, 1.75, 13.6, "lilac", { x: 0.55, w: 0.65, h: 1.2, fill: "dark" }),
-        ...house("b", 5.65, 1.75, 13.0, "lilac", { x: 0.55, w: 0.65, h: 1.2, fill: "dark" }),
-        ...house("c", 7.95, 1.75, 13.8, "lilac", { x: 0.55, w: 0.65, h: 1.2, fill: "dark" }),
-      ].map((s) => ({ ...s, shift: [0, 6.6] as [number, number], delay: 7 + "habc".indexOf(s.id[0]!) * 3 })),
-      acts: [["adoor", 762], ["bdoor", 774], ["cdoor", 820]].map(([id, at]) => ({ id: id as string, at: at as number, len: 3, to: { fill: "lime" } })),
+        ...house("h", -2, 4, 11.2, "white", { x: 2.35, w: 1, h: 4.1, fill: "lime" }),
+        ...house("a", 3, 2.6, 11.6, "lilac", { x: 0.85, w: 0.9, h: 3.7, fill: "dark" }),
+        ...house("b", 5.95, 4.4, 10.9, "lilac", { x: 1.55, w: 1.25, h: 4.7, fill: "dark" }),
+      ].map((s) => ({ ...s, shift: [0, 8] as [number, number], delay: 7 + "hab".indexOf(s.id[0]!) * 4 })),
+      // the small one opens at once, the big one takes its time
+      acts: [["adoor", LIGHTS[0]], ["bdoor", LIGHTS[1]]].map(([id, at]) => ({ id: id as string, at: at as number, len: 3, to: { fill: "lime" } })),
       type: [
-        word("Mailinfra", "white", T.end + 10, { size: 256 }), small("builds the house next door.", 5.05, "white", T.end + 20),
-        small("Start free at mailinfra.co", 7.35, "lime", T.end + 36, { size: 82 }), small("Pay only when it works.", 8.15, "white", T.end + 46),
+        word("Mailinfra", "white", T.end + 10, { size: 256 }), small("builds the house next door.", 4.95, "white", T.end + 20),
+        small("Start free at mailinfra.co", 6.4, "lime", T.end + 34, { size: 82 }), small("Pay only when it works.", 7.15, "white", T.end + 46),
       ],
     },
   ],
