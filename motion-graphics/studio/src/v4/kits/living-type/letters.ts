@@ -215,6 +215,17 @@ export const fitRow = (text: string, look: Look, width: number, o: { open?: numb
   return { row: { ...row, loose }, per, look: { ...look, track }, ok: Math.abs(loose) < 0.03 };
 };
 
+/** The sizes between which a word can fill `width` by its width axis alone: [smallest, largest]. Beyond them fitRow has to space or squeeze. */
+export const sizeRange = (text: string, look: Omit<Look, "size">, width: number, stem?: number): [number, number] => {
+  const [lo, hi] = axisRange({ ...look, size: 1 }, "wdth");
+  const ends = [hi, lo].map((wdth) => {
+    let size = 200;
+    for (let i = 0; i < 12; i++) { const l = { ...look, size, wdth }, r = setRow(text, stem ? keepStem(l, stem) : l); size *= width / (r.x1 - r.x0); }
+    return Math.round(size);
+  });
+  return [ends[0]!, ends[1]!];
+};
+
 /** A row that opens a gap of `gap` px after letter `after`, right under (or over) the place `at` in the frame, while its outer edges stay on x and x + width.
  *  For something that falls through a word, or a letter that is let in. gap 0 gives the closed word. ok is false when the letters cannot make that much room there. */
 export const holeRow = (text: string, look: Look, x: number, width: number, o: { after: number; at: number; gap: number; stem?: number }): Fitted => {

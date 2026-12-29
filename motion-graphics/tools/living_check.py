@@ -37,6 +37,8 @@ for key, fr in runs.items():
     frames = sorted(fr)
     for f in frames:
         w = fr[f]
+        if w.get("stuck"):
+            say("NOTE", f"{name}: the dot of {'/'.join(w['stuck'])} sticks to its stem, use less weight", f)
         if w.get("block"):
             blocks[(key[0], w["block"], f)].append(w)
             if w.get("edge"):
@@ -98,6 +100,20 @@ for key, fr in runs.items():
     if last_word is not None:
         x["last"] = last_word
     texts.append(x)
+# two different words that lie on each other
+byframe = collections.defaultdict(list)
+for key, fr in runs.items():
+    for f, w in fr.items():
+        if not w.get("set") and not w.get("touch"):
+            byframe[f].append((key, [g for g in w["g"] if g[7] > .5]))
+for f, ws in byframe.items():
+    for n, (ka, a) in enumerate(ws):
+        for kb, b in ws[n + 1:]:
+            for p in a:
+                for q in b:
+                    x, y = min(p[3], q[3]) - max(p[1], q[1]), min(p[4], q[4]) - max(p[2], q[2])
+                    if x > 0 and y > 0 and x * y > .15 * min((p[3] - p[1]) * (p[4] - p[2]), (q[3] - q[1]) * (q[4] - q[2])):
+                        say("NOTE", f"'{ka[2]}' and '{kb[2]}' lie on each other", f)
 for (scene, block, f), ws in blocks.items():
     for w in ws:
         st = [g[6] for g in w["g"] if g[6]]

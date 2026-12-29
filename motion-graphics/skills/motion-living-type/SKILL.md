@@ -7,7 +7,7 @@ description: Make a kinetic typography film (1080x1920, 30 fps, 18 to 28 s, or o
 
 > `motion-brief`, `motion-voice`, `motion-sound` and `motion-review` hold. `motion-build` holds except where this file differs: here empty space is wanted, there is no world and no object, and depth comes only from size.
 
-Examples: `reels/240-english-living-type` (voice; waiting, three dots), `reels/241-english-living-type` (no voice; loud and quiet), `reels/242-hinglish-living-type` (voice; the first day at the gym). Starter: `studio/src/v4/starter-living-type/` shows every part once. Kit: `studio/src/v4/kits/living-type/` (`letters.ts` sets rows, `acts.ts` moves, `index.tsx` draws, `carry.tsx` shared letters and pressed words, `parts.tsx` letters from bars and bowls).
+Examples: `reels/240-english-living-type` (voice; waiting, three dots), `reels/241-english-living-type` (no voice; loud and quiet), `reels/242-hinglish-living-type` (voice; the first day at the gym). Starter: `studio/src/v4/starter-living-type/` shows every part once. Kit: `studio/src/v4/kits/living-type/` (`letters.ts` sets rows, `acts.ts` moves, `index.tsx` draws, `carry.tsx` shared letters and pressed words, `moves.tsx` blends, seats and the travelling stop, `parts.tsx` letters from bars and bowls; everything comes from the one import `"../kits/living-type"`).
 
 ## When to use, and when not
 
@@ -24,7 +24,7 @@ Examples: `reels/240-english-living-type` (voice; waiting, three dots), `reels/2
 5. **One film, one trick that returns.** Something small from the first second comes back changed at the turn and builds the name at the end. In reel 240: dots of "sending...", dots of someone typing, the stop of "reply.", the dots of the name.
 6. **One family, two grounds, one ink per ground, one accent.** The accent waits for the moment it stands for.
 7. **Contrast of size.** Within any five seconds one picture must be at least three times as tall as another. All words at column width and equal height is the commonest fault of a first draft.
-8. **Letters are solid.** No grey, no fades of large words. They come by cut, weight, width or movement. A 4 frame fade is for quiet lines only.
+8. **Letters are solid.** No grey, no fades of large words. They come by cut (`in` kind `cut` for words, `type` letter after letter), weight, width or movement. The kinds `word`, `letter` and `fade` fade for 4 frames: quiet lines only.
 9. **Things turn into the next thing.** Name what stands at the end of a line and what it could be in the next: a shared letter, the ink of a stem, a counter, a stop. Two hard cuts in a film at most.
 10. **The end is the calmest picture**, in place for 75 frames, with one small sign of life. If something failed early (a word that never loads), let the name do it, and finish.
 
@@ -41,7 +41,9 @@ Examples: `reels/240-english-living-type` (voice; waiting, three dots), `reels/2
 | Weight | hairline to black in 12 to 30 frames; a wave moves at most one letter in three frames, `spread` 3 or more |
 | Fall | `g` 2.6 heavy and slow, 7 quick, 13 a whole page dropping; contact at `fallHit` |
 | Rest | silent text 10 frames plus 6 per word; spoken text 8 frames after its last word |
-| Ground changes | 2 to 4, never more than two strong changes in a second |
+| Ground changes | 2 to 4 between the two grounds, one in a short scene, never more than two strong changes in a second |
+| First and last | something moves before frame 12; the small sign of life falls into the last 20 frames |
+| Short scene, 5 to 12 s | three to five pictures, one trick, the last information in place for a third of the length; check with `--scene` |
 
 ## From a line of copy to a picture
 
@@ -125,10 +127,15 @@ const { row, ok } = fitRow("waiting", look, 888, { open: [1, mix(1, 7, t), 1, 1,
 <Word f={f} text="wait" {...look} x={540} y={810} fill={INK} per={(i) => ({ wght: mix(200, 900, wave(i, pos, 3.6)) })} act={(i) => (i === 3 ? leaveRow(f, 40, 900) : undefined)} />
 ```
 
-- `setRow` sets a line, `fitRow` to a width, `holeRow` with a gap under a given x, `standRow` to a height, `packBlock` / `Block` as a block. All give `row`; `ok` false means the width axis is at its end and the letters are being spaced instead: change size, stem or word.
-- `Word`: `row` or a look; `in`, `out` (kinds `cut fade up`, in also `word letter`); `hide`; `as` (room for a longer text); `floor` (hides what is under the baseline, a number moves that edge), `roof`; `dot` (dot of i, j and stops as an actor); `set` (picture, not to be read), `touch` (overlap is meant).
-- `startOf`, `inkOf`, `dotOf`, `counterOf` tell where ink is, so that the next thing can start there. `stemOf` and `keepStem` measure and hold the colour of the type.
-- `Scene name="..."` round each picture: the check reports by that name. `Stage`, `Camera`, `Ground`, `Flood`, `zoomTo`, `track` and the curves come from the same import.
+- `setRow` sets a line, `fitRow` to a width, `holeRow` with a gap under a given x, `standRow` to a height, `packBlock` / `Block` as a block. All but `setRow` give `{ row, look, per, ok }`; `ok` false means the width axis is at its end and the letters are being spaced instead: change size, stem or word. `fitRow` finds `wdth` itself (the one in the look is ignored) and with `stem` also `wght`.
+- `blendRow(a, b, (i) => t)` takes one fitted row into another letter by letter. `seatRow(now, end)` lets weight come up on the final seats, nobody is pushed.
+- `Word`: a `row` (then no `size` is needed) or a look with `size`; `align="l"` puts the left ink edge on x, `c` the middle, `r` the right edge; `in`, `out`; `hide`; `as` (room for a longer text); `floor` (hides what is under the baseline, a number moves that edge), `roof`; `dot` (dot of i, j and stops as an actor); `spread`; `set` (picture, not to be read), `touch` (overlap is meant).
+- Moves in `act`: `leaveRow arrive wait lean duck fall drop hop nudge topple`, joined by `both`; `landAt(f, hit, dist)` touches down exactly on frame `hit`. Times: `soft(f, at, length)`, `glide(f, at, length)`, `leave(f, at, length)`, but `hand(f, from, to)` and `lin(f, from, to)`.
+- `inkOf(row, i, x, y, align)` gives `x0 x1 y0 y1 cx cy w h` of a letter, `dotOf` gives `x y r` of a stop or i dot, `counterOf` gives `d dx dy cx cy` of a hole: the next thing starts there. `stemOf` and `keepStem` measure and hold the colour of the type.
+- `Stop` draws one stop; `TravellingStop` takes it through the film: `seats={[{ at: 0, seat: dotOf(a, 5, x, y, "l") }, { at: 80, len: 16, arc: 90, seat: dotOf(b, 7, x, y, "l") }]}`; hide the stop in the words with `dot={() => ({ o: 0 })}`.
+- `Carry f a={{ row, x, y }} b={{ row, x, y }} pairs={[{ from: 1, to: 0, t }]} fill`: x is the left ink edge; hide those letters in both words until t is 1. `Thin` lets letters nobody needs lose their weight.
+- `Flood f at x y r color len`: from radius r over the frame in len frames; its children stand on the new ground and are seen only through it. Draw the same word outside and inside in two inks. To light a counter first, fill `counterOf(...).d` with the accent under `translate(dx dy)`.
+- `Scene name="..."` round each picture: the check reports by that name. `Stage`, `Camera`, `Ground`, `zoomTo`, `track` belong to the same import.
 
 ## Voice and sound
 
@@ -143,24 +150,34 @@ cd motion-graphics
 (cd studio && bun install)
 python3 -m venv .venv && .venv/bin/pip install numpy scipy pillow opencv-python-headless fonttools brotli uharfbuzz
 export REMOTION_BROWSER=/opt/pw-browsers/chromium-*/chrome-linux64/chrome     # write the real path, not the star
-# 1 copy, voice, frame list; three stills that would hang on a wall
-python3 tools/new_reel.py --from living-type --id <NN>-english-<slug> --comp <Name>
+mkdir -p /tmp/pub && cp -r studio/public/fonts /tmp/pub/ && export PUBLIC_DIR=/tmp/pub     # all this skill needs of 690 MB
+# look at the starter once, then make your own reel from it
 (cd studio && JOBS=4 SCALE=0.5 node stills.mjs src/v4/starter-living-type/entry.ts StarterLivingType /tmp/s 24,88,135,165,200,250,300,315,350,396,440)
+python3 tools/new_reel.py --from living-type --id <NN>-english-<slug> --comp <Name>
+# which sizes can a word have in the column? face, width, stem in px (0: any), words
+(cd studio && bun living_sizes.ts science 888 40 waiting load)
+# 1 three stills of your reel that would hang on a wall, then scene by scene
+(cd studio && JOBS=4 SCALE=0.5 node stills.mjs src/v4/reel<NN>/entry.ts <Name> /tmp/s <frame,frame,frame>)
 montage /tmp/s/*.jpg -tile 8x -geometry 216x+4+4 /tmp/sheet.png
 # 2 every letter in every frame, 25 to 40 s, then the faults
-(cd studio && node living_probe.mjs src/v4/starter-living-type/entry.ts StarterLivingType /tmp/probe.json)
-.venv/bin/python tools/living_check.py /tmp/probe.json [reels/<id>/film.json --write]
-# 3 sound, draft, looks, final with both copies
+(cd studio && node living_probe.mjs src/v4/reel<NN>/entry.ts <Name> /tmp/probe.json)
+.venv/bin/python tools/living_check.py /tmp/probe.json reels/<id>/film.json --write
+# 3 sound, draft (silent, half size), checks, sheet, draft with sound
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<id>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
-tools/flow_render.sh src/v4/<reel>/entry.ts <Comp> <frames> <id> <file name> draft
+tools/flow_render.sh src/v4/reel<NN>/entry.ts <Name> <frames> <id> <file name> draft
 .venv/bin/python tools/flow_check.py reels/<id>/film.json out/v4/<id>_draft.mp4 [--scene]
-.venv/bin/python tools/flashes.py out/v4/<id>_draft.mp4
-tools/flow_render.sh src/v4/<reel>/entry.ts <Comp> <frames> <id> <file name>
+.venv/bin/python tools/flashes.py out/v4/<id>_draft.mp4     # flashes must be []; the rest is only information
+ffmpeg -y -i out/v4/<id>_draft.mp4 -t 14 -vf "fps=6,scale=180:-1,tile=12x7:padding=4" -frames:v 1 /tmp/sheet.jpg
+ffmpeg -y -i out/v4/<id>_draft.mp4 -i out/v4/<id>_mix.wav -c:v copy -c:a aac -shortest /tmp/draft.mp4
+# 4 final with both copies, in out/v4/final
+tools/flow_render.sh src/v4/reel<NN>/entry.ts <Name> <frames> <id> <file name>
 # another typeface
 .venv/bin/python tools/living_outlines.py studio/public/fonts/<file>.woff2 --axis wdth=50,100,200 --axis wght=100,400,900 --out studio/src/v4/kits/living-type/<name>.json
 ```
 
-`film.json` before the check: `{"frames": 840, "rest_from": 757, "grounds": [["paper", 0], ["dark", 385]], "spoken": {"for replies": 140}, "bed": [], "sounds": []}`. `spoken` gives the frame of a text's last word, so it may leave 8 frames later; `--write` adds `texts`. `rest_from` is when the last information is in place. Sounds: head of `tools/flow_sound.py`.
+`film.json` (new_reel puts one there): `{"frames": 840, "rest_from": 757, "grounds": [["paper", 0], ["dark", 385]], "spoken": {"for replies": 140}, "bed": [], "sounds": []}`. `spoken` gives the frame of a text's last word, so it may leave 8 frames later; `--write` adds `texts`. `rest_from` is when the last information is in place. Sounds, one line each: `{"f": 124, "s": "thud", "db": -20, "note": "D2"}`; names and fields: head of `tools/flow_sound.py`.
+
+The probe does not see `Stop`, shapes of your own, or letters marked `touch`. Look at those yourself.
 
 After the draft: a sheet at 6 frames a second, every transition frame by frame, then a fresh critic who sees only sheet, stills and the rules above. Expect three rounds.
 
@@ -170,12 +187,13 @@ Honest times on 4 cores: twenty stills 20 s, probe 25 to 40 s, draft of 28 s in 
 
 - **A jam looks like a kerning fault.** Letters squeezed against the edge were called a layout error by four critics in a row, overlapping or not. Let the word leave and let the empty frame say it.
 - **Swap by scale, not by morph, when speed matters**: a letter that shrinks for three frames and becomes a stop reads clean, a morph of four frames does not.
-- **Two builds of the same entry at once** (stills and probe side by side) can hang. Run them one after the other.
 - **The axis ends quietly.** `fitRow` goes on with tracking. Watch `ok` and the check: too tall, too bold or too many letters.
 - **Something falls into a gap that is not under it.** Use `holeRow` and look at the frame of contact at full size. If `ok` is false, make the word with the hole smaller or move the text above.
 - **Slanted letters placed by their ink edge** are spaced wrongly: move letters by `glyph.x`, not `glyph.x0`.
 - **Morphing letters that share nothing** makes blobs. Snap to a stop in place, then travel, then open.
 - **Two baselines too close**: y and p against d and l. Leave 10 px or overlap by plan.
 - A wave that is too fast trembles. A row whose text changes length jumps: keep the look of the old row at t 0.
+- **Black weights close up**: in Google Sans Flex the dot of the i sticks to the stem from about 900 on, `fi`, `rt`, `ft`, `zy` touch; pairs of 0.014 to 0.05 and `track` 0.014 help, and rows under an i need 70 px of air.
+- One heavy thing at a time: stills, probe and render side by side can hang or kill each other's browser.
 - Hairlines under 4 px vanish in the small copy.
 - Texts under the acting word that swap three times at the same place turn it into a headline with captions. Let the act carry one of them.

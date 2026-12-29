@@ -63,6 +63,17 @@ def main() -> None:
     script.update(VOICES[language] if script.get("language") != language else {})
     script.update({"title": f"{args.comp} ({language})", "language": language, "script": "Write the script here, at most 50 words."})
     (reel_dir / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=1) + "\n")
+    film = code / "film.json"
+    if film.exists():      # type films: one film.json instead of beats, no template for the end
+        (dest / "film.json").unlink(missing_ok=True)
+        (reel_dir / "film.json").write_text(film.read_text())
+        for path in dest.rglob("*.ts*"):
+            path.write_text(re.sub(r"\bStarter\b", "Film", path.read_text()))
+        skill = src_id.replace("starter-", "motion-")
+        print(f"created studio/src/v4/reel{number} (from {src_id}, composition {args.comp}) and reels/{args.id}")
+        print(f"next, as in skills/{skill}/SKILL.md: set the number of frames in studio/src/v4/reel{number}/entry.ts and in reels/{args.id}/film.json, throw away the scenes you do not need, "
+              "write grounds, spoken, bed and sounds into film.json. script.json is only needed if a voice is recorded")
+        return
     beats = {
         "end_len": 132,
         "shots": [{"id": "1_hook", "word": 0, "offset": -6}, {"id": "end", "word": -1, "offset": -6}],
