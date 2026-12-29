@@ -74,10 +74,17 @@ export const bake = <T extends Form>(f: T): T => {
   return { ...f, turn: 0, r, w: n % 2 ? f.h : f.w, h: n % 2 ? f.w : f.h };
 };
 export const isDisc = (f: Form) => Math.abs(f.w - f.h) < 0.01 && f.r.every((r) => r > f.w / 2 - 0.01);
-/** The same shape, grown from its place until nothing of the frame is left. Discs stay discs, everything else becomes the frame. */
-export const cover = (f: Form): Form => {
-  if (!isDisc(f)) return { ...frame, hole: 0 };
-  const r = Math.hypot(Math.max(f.x, COLS - f.x), Math.max(f.y, ROWS - f.y)) * 1.02;
+/** The same shape, grown from its place until nothing of the frame is left. Discs and quarters keep their form, everything else becomes the frame and a little more, so that no sliver stays at the edge while it lands. */
+export const cover = (shape: Form): Form => {
+  const f = bake(shape), k = f.r.findIndex((r) => r > 0.01), one = !f.turn && Math.abs(f.w - f.h) < 0.01 && f.r.filter((r) => r > 0.01).length === 1 && f.r[k]! > f.w - 0.01;
+  const far = (x: number, y: number) => Math.hypot(Math.max(x, COLS - x), Math.max(y, ROWS - y)) * 1.06;
+  if (one) {
+    const sx = k === 1 || k === 2 ? 1 : -1, sy = k >= 2 ? 1 : -1, cx = f.x - (sx * f.w) / 2, cy = f.y - (sy * f.h) / 2;
+    // only from a corner of the frame does a quarter reach everything
+    if ((sx > 0 ? cx <= 0.01 : cx >= COLS - 0.01) && (sy > 0 ? cy <= 0.01 : cy >= ROWS - 0.01)) { const r = far(cx, cy); return { x: cx + (sx * r) / 2, y: cy + (sy * r) / 2, w: r, h: r, r: f.r.map((v) => (v > 0.01 ? r : 0)) as Corners, turn: 0, hole: 0 }; }
+  }
+  if (!isDisc(f)) return { ...frame, w: COLS + 1.2, h: ROWS + 1.2, hole: 0 };
+  const r = far(f.x, f.y);
   return { x: f.x, y: f.y, w: 2 * r, h: 2 * r, r: [r, r, r, r], turn: 0, hole: 0 };
 };
 export const mixForm = (a: Form, b: Form, t: number, u = t): Form => {

@@ -102,7 +102,7 @@ export const Sheet: FC<PostersProps> = ({ film, f, under, over, children }) => {
   // the shared part lies directly on the upper one of its two shapes, so whatever is higher still covers it. In a change its colour rises or sinks behind a level edge.
   const { total } = change(film, state.i), t = total ? (f - state.poster.at) / total : 1;
   const shared = overlaps.flatMap(({ o, k, key }) => {
-    const all = (id: string) => state.items.map((q, n) => ({ q, n })).filter(({ q }) => q[k] === id), show = k === "id" ? soft(t, 0, 0.45) : 1 - soft(t, 0.4, 0.5);
+    const all = (id: string) => state.items.map((q, n) => ({ q, n })).filter(({ q }) => q[k] === id), show = k === "id" ? soft(t, 0, 0.45) : 1 - soft(t, 0, 0.5);
     return all(o.a).flatMap((a) => all(o.b).map((b) => ({ key: `${key}${a.q.key}${b.q.key}`, z: Math.max(a.n, b.n), a: a.q.form, b: b.q.form, fill: o.fill, show })));
   });
   const level = (b: Form, show: number): Form => { const e = extent(b), h = (e.y1 - e.y0) * show; return { x: b.x, y: e.y1 - h / 2, w: e.x1 - e.x0 + 0.1, h: h + (show >= 1 ? 0.2 : 0), r: [0, 0, 0, 0], turn: 0 }; };
