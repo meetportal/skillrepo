@@ -29,14 +29,14 @@
    "last": 105
   },
   {
-   "say": "someone you'd love to work with.",
+   "say": "someone you’d love to work with.",
    "in": 114,
    "out": 171,
    "size": 68,
    "box": [
     84,
-    451,
-    669,
+    452,
+    668,
     583
    ],
    "last": 155
@@ -60,9 +60,9 @@
    "out": 268,
    "size": 68,
    "box": [
-    563,
+    565,
     451,
-    760,
+    762,
     501
    ],
    "last": 244
@@ -75,8 +75,8 @@
    "box": [
     84,
     451,
-    507,
-    677
+    474,
+    678
    ],
    "last": 311
   },
@@ -158,14 +158,14 @@
    "last": 688
   },
   {
-   "say": "You don't pay until it works.",
+   "say": "You don’t pay until it works.",
    "in": 738,
    "out": 840,
    "size": 68,
    "box": [
     84,
     1123,
-    890,
+    889,
     1187
    ],
    "last": 748
@@ -262,7 +262,13 @@
    "db": -24
   },
   {
-   "f": 18,
+   "f": 20,
+   "s": "tap",
+   "note": "D5",
+   "db": -24
+  },
+  {
+   "f": 21,
    "s": "glass",
    "note": "D4",
    "db": -28
@@ -409,6 +415,20 @@
    "f": 441,
    "s": "glass",
    "note": "B4",
+   "db": -26
+  },
+  {
+   "f": 449,
+   "s": "stretch",
+   "note": "D3",
+   "to": "G3",
+   "len": 10,
+   "db": -28
+  },
+  {
+   "f": 560,
+   "s": "tick",
+   "note": "D4",
    "db": -28
   },
   {
