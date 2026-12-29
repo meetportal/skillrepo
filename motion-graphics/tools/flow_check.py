@@ -1,6 +1,6 @@
 """Check a motion-gradient-flow film: reading time, text size, safe area, digits, rests, and with a render also brightness changes and stillness at the end.
 
-.venv/bin/python tools/flow_check.py reels/<id>/film.json [out/v4/<id>.mp4] [--scene] [--flat]     --scene: one scene or a film under 18 s; --flat: posters, the last picture may stand still
+.venv/bin/python tools/flow_check.py reels/<id>/film.json [out/v4/<id>.mp4] [--scene] [--flat] [--digits]     --scene: one scene or a film under 18 s; --flat: posters, the last picture may stand still
 
 Reading time: a text needs 10 frames plus 6 per word. A line that appears word by word with the voice may be shorter: give "last", the frame its
 last word appears, and it needs 8 frames after that. "set": true marks a set piece that may run off the frame."""
@@ -12,14 +12,14 @@ import sys
 import numpy as np
 
 short = "--scene" in sys.argv
-flat = "--flat" in sys.argv
-sys.argv = [q for q in sys.argv if q not in ("--scene", "--flat")]
+flat, digits = "--flat" in sys.argv, "--digits" in sys.argv
+sys.argv = [q for q in sys.argv if q not in ("--scene", "--flat", "--digits")]
 film = json.loads(pathlib.Path(sys.argv[1]).read_text())
 bad, note = [], []
 for x in film["texts"]:
     say, stay = x["say"], x["out"] - x["in"]
     x0, y0, x1, y1 = x["box"]
-    if any(c.isdigit() for c in say):
+    if any(c.isdigit() for c in say) and not digits:
         bad.append(f"digit in '{say}'")
     if not x.get("set") and (x0 < 70 or x1 > 1010 or y0 < 270 or y1 > 1300):
         bad.append(f"'{say}' leaves the safe area: {x['box']}")

@@ -117,7 +117,8 @@ const facing = (from: Form, to: Form, spin?: number): [Form, Form] => {
   return [a, best];
 };
 
-const pick = (shapes: Shape[], id: string | string[]) => shapes.filter((s) => (Array.isArray(id) ? id : [id]).some((q) => (q.endsWith("*") ? s.id.startsWith(q.slice(0, -1)) : q === s.id)));
+/** Shapes by id, in the order in which the ids are given; "x*" in the order of the poster's list. */
+const pick = (shapes: Shape[], id: string | string[]) => [...new Set([id].flat().flatMap((q) => shapes.filter((s) => (q.endsWith("*") ? s.id.startsWith(q.slice(0, -1)) : q === s.id))))];
 
 type Seen = { shape: Shape; sweep?: Item["sweep"]; busy: boolean };
 /** The shapes of a poster in frame f with its acts, once it stands. */

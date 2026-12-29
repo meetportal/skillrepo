@@ -1,10 +1,10 @@
 /** Checks the posters of a motion-shape-posters film as flat pictures, before anything is rendered.
  *
- *   bun tools/poster_check.ts studio/src/v4/reel<NN>/film.ts [--write reels/<id>/film.json]
+ *   bun tools/poster_check.ts studio/src/v4/reel<NN>/film.ts [--write reels/<id>/film.json] [--digits]
  *
  * Every poster is measured in its last frame: balance, symmetry, crops, slivers of air, contrast of the type, sizes, safe area, digits,
  * reading time, difference to the poster before. --write puts frames, texts, grounds and rest_from into film.json for flow_check.py and
- * flow_sound.py and leaves "bed" and "sounds" as they are. The last line lists the rest frames, ready for stills.mjs. */
+ * flow_sound.py and leaves "bed" and "sounds" as they are. --digits allows figures in the type, which films for this brand never have. The last line lists the rest frames, ready for stills.mjs. */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { Film, Words } from "../studio/src/v4/kits/shape-posters/film";
@@ -92,7 +92,7 @@ film.posters.forEach((p, i) => {
     if (w.big) bigs++;
     if (w.size < 44) say(`"${w.text}" is ${w.size} px, at least 44`);
     if (w.size > 200 && !w.big) hint(`"${w.text}" is ${w.size} px but not marked big`);
-    if (/\d/.test(w.text)) say(`digit in "${w.text}"`);
+    if (/\d/.test(w.text) && !process.argv.includes("--digits")) say(`digit in "${w.text}"`);
     if (!w.set && (box[0] < 70 || box[2] > 1010 || box[1] < 270 || box[3] > 1300)) say(`"${w.text}" leaves the safe area: ${box.join(", ")}`);
     const words = w.text.split(" ").length, stay = out - first;
     if (Array.isArray(w.at) ? out - last < 8 : stay < 10 + 6 * words) say(`"${w.text}" stays ${stay} frames${Array.isArray(w.at) ? `, ${out - last} after its last word` : `, needs ${10 + 6 * words}`}`);
