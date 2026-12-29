@@ -52,8 +52,10 @@ view.forEach((v, f) => {
 });
 if (longest > 45) bad.push(`the form or the camera moves for ${longest} frames without a rest`);
 film.forms.slice(1).forEach((k: any, i: number) => { const n = film.forms[i + 2]; if (n && k.w !== undefined && n.w !== undefined && k.curve !== "cut" && n.at - k.at < 10) note.push(`forms at ${k.at} and ${n.at} are ${n.at - k.at} frames apart: the first is never seen`); });
-(film.presses ?? []).forEach((p: any) => { if (!film.sounds.some((s: any) => Math.abs(s.f - p.at) <= 1)) bad.push(`the press at ${p.at} has no sound`); });
+(film.presses ?? []).forEach((p: any) => { if (!film.sounds.some((s: any) => Math.abs(s.f - p.at) <= 2)) bad.push(`the press at ${p.at} has no sound`); });
 film.sounds.forEach((s: any) => { if (!Number.isInteger(s.f) || s.f < 0 || s.f >= film.frames) bad.push(`sound ${s.s} on frame ${s.f}`); });
+const early = (f: number) => f >= -2 && f <= 9;
+if (!moving.some((f) => f <= 12) && !(film.presses ?? []).some((p: any) => early(p.at)) && !film.says.some((s: any) => first(s) > 0 && early(first(s)))) note.push("no form, press or word moves in the first 12 frames: the film must start with a movement");
 if (starter) note.push("starter: no film.json written");
 else {
   const out = path.join(root, "reels", film.id); mkdirSync(out, { recursive: true });
