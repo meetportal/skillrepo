@@ -3,7 +3,7 @@ import { AbsoluteFill } from "remotion";
 import { layout, startX, Style, Type } from "../gradient-flow/type";
 import { chance, clamp, knob, leave, lin, mix, pressed, roll, soft, spring } from "./ease";
 import { colourIn, drop, Edit, Film, formIn, keysOf, Look, place, Say, styleOf } from "./film";
-import { Form, joinOf, lensAt, light, pathOf, stretchOf, tint } from "./form";
+import { Form, joinAll, joinOf, lensAt, light, pathOf, stretchOf, tint } from "./form";
 
 export * from "./ease";
 export * from "./form";
@@ -132,19 +132,35 @@ export const Bloom: FC<{ form: Form; x: number; y: number; v: number; fill?: str
 export const pressAt = (f: number, film: Pick<Film, "presses">) => (film.presses ?? []).reduce((m, p) => { const v = pressed(f, p.at, p.hold); return Math.abs(v) > Math.abs(m) ? v : m; }, 0);
 
 /** The one control: the form of this frame, its press, its words. `children` draws more into it, in world coordinates. `name` draws a form of `film.more` instead, with its own words. */
-export const Control: FC<{ f: number; film: Film; kind?: BodyProps["kind"]; name?: string; form?: Form; d?: string; under?: (form: Form) => ReactNode; children?: (form: Form) => ReactNode; says?: Say[] }> = ({ f, film, kind, name, form, d, under, children, says }) => {
+export const Control: FC<{ f: number; film: Film; kind?: BodyProps["kind"]; name?: string; form?: Form; d?: string; lift?: number; under?: (form: Form) => ReactNode; children?: (form: Form) => ReactNode; says?: Say[] }> = ({ f, film, kind, name, form, d, lift, under, children, says }) => {
   const q = form ?? formIn(film, f, name), p = name ? 0 : pressAt(f, film), id = useId();
   const depth = film.presses?.find((k) => f >= k.at - 3 && f <= k.at + (k.hold ?? 2) + 12)?.depth ?? 0.035;
   if (q.o <= 0.001) return null;
   return (
     <g transform={`translate(${q.x} ${q.y}) scale(${1 - depth * p}) translate(${-q.x} ${-q.y})`} opacity={q.o}>
-      <Body form={q} kind={kind} press={Math.max(0, p)} d={d} />
+      <Body form={q} kind={kind} press={Math.max(0, p)} d={d} lift={lift} />
       <defs><clipPath id={id}>{d ? <path d={d} /> : <path d={pathOf(q)} transform={`translate(${q.x} ${q.y})`} />}</clipPath></defs>
       <g clipPath={`url(#${id})`}>
         {under?.(q)}
         <Says f={f} says={says ?? film.says.filter((s) => s.within === name)} form={q} film={film} />
         {children?.(q)}
       </g>
+    </g>
+  );
+};
+
+export type Bead = { x: number; y: number; r: number; /** how far it has taken the second colour, 0 to 1 */ t?: number };
+/** Drops that leave the control or come home to it. Those within `reach` hang on it by a neck and share its outline, the free ones are drawn beside it.
+ *  Draw the control with the outline it hands over: `<Shed form={q} beads={..}>{(d) => <Control f film form={q} d={d} />}</Shed>`. */
+export const Shed: FC<{ form: Form; beads: Bead[]; reach?: number; to?: string; children: (d?: string) => ReactNode }> = ({ form, beads, reach = 70, to = "live", children }) => {
+  const { look, view: v } = useWorld(), c = colourIn(look);
+  const gap = (b: Bead) => Math.hypot(Math.max(0, Math.abs(b.x - form.x) - form.w / 2 + form.r), Math.max(0, Math.abs(b.y - form.y) - form.h / 2 + form.r)) - form.r - b.r;
+  const asForm = (b: Bead): Form => ({ x: b.x, y: b.y, w: 2 * b.r, h: 2 * b.r, r: b.r, fill: form.fill, o: 1 });
+  const seen = beads.filter((b) => b.r > 0.5 && b.y + b.r > v.y0 - 60 && b.y - b.r < v.y1 + 60), near = seen.filter((b) => gap(b) < reach * 0.5 && gap(b) > -2 * b.r - 6), free = seen.filter((b) => gap(b) >= 0);
+  return (
+    <g>
+      {free.map((b, i) => <Body key={i} form={asForm(b)} fill={tint(form.fill, c(to), clamp(b.t ?? 0))} lift={0.7} />)}
+      {children(near.length ? joinAll(form, near.map(asForm), reach) : undefined)}
     </g>
   );
 };
