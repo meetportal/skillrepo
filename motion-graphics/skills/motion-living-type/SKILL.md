@@ -1,15 +1,179 @@
 ---
 name: motion-living-type
-description: Make a film (1080x1920, 30 fps) in Remotion in which the letters act and nothing else is on screen.
+description: Make a kinetic typography film (1080x1920, 30 fps, 18 to 28 s, or one short scene) in Remotion in which the letters themselves act and nothing else is on screen. Words get heavier, wider, taller, lean, wait, load, fall, share a letter or turn into full stops, redrawn in every frame by the axes of a variable font and never stretched. Use for "type only", "the words act", "living type", "variable font animation", word as image, packed or justified blocks, weight waves, width accordions, letter morphs, punctuation as actor, for statements, launches, manifestos and explainers of one idea, with a voice or with designed sound only.
 ---
 
-# motion-living-type (first version, grows while the films are made)
+# motion-living-type
 
-Kit `studio/src/v4/kits/living-type/`, starter `studio/src/v4/starter-living-type/` (shows every part once). Parts and names: `ENGINE-PLAN.md`.
+> `motion-brief`, `motion-voice`, `motion-sound` and `motion-review` hold. `motion-build` holds except where this file differs: here empty space is wanted, there is no world and no object, and depth comes only from size.
 
-- A letter is **redrawn** through `per` (weight, width, slant, size; neighbours give way) or **moved** through `act` (neighbours stay). Never scale a letter in one direction.
-- One family, one ink, at most one accent. The word is read first (12 to 18 frames), then it acts (10 to 20), then it rests.
-- Same colour of type in every width: `keepStem(look, stemOf(first))`, or `stem` in `fitRow` and `Block`.
-- A wave travels at most one letter in three frames, `spread` 3 or more, otherwise it flickers.
-- `Block`: `h` between 0.7 and 2 for rows of four letters in `roboto` or `google`; wider letters need `science`. If the check says "spaced out", the axis is at its end.
-- `fallHit` gives the frame for the sound of a landing.
+Examples: `reels/240-english-living-type` (voice; waiting, three dots), `reels/241-english-living-type` (no voice; loud and quiet), `reels/242-hinglish-living-type` (voice; the first day at the gym). Starter: `studio/src/v4/starter-living-type/` shows every part once. Kit: `studio/src/v4/kits/living-type/` (`letters.ts` sets rows, `acts.ts` moves, `index.tsx` draws, `carry.tsx` shared letters and pressed words, `parts.tsx` letters from bars and bowls).
+
+## When to use, and when not
+
+- Yes: one thought in 20 to 45 words, in which at least six words can be performed. A turn: too much and little, wait and arrive, closed and open.
+- No: figures, lists of features, an interface, a product that has to be seen. A cursor, a line and a soft gradient: `motion-gradient-flow`. A new typeface and an object on every card: `motion-word-objects`. Loud captions on every beat: `motion-kinetic-type`. Flying through words in depth: `motion-type-tunnel`. A grid with rules and numbers: `motion-swiss-grid`.
+- Test: a still from the middle shows letters, one ground, nothing else, and you can say what the letters are doing.
+
+## The rules
+
+1. **Only letters and punctuation.** No icon, line, box, cursor, shadow, gradient, texture. If you miss an object, you have not found the word yet.
+2. **Redrawn, never stretched.** A letter changes through weight, width, slant and one uniform size. Stems keep their width when the letter gets wider. Scaling in one direction is a fault.
+3. **The word does what it means, once.** Read (12 to 18 frames), act (10 to 20), rest. A second act on the same word only if the sentence turns.
+4. **The neighbours notice.** When one letter opens, the others give way and the outer edge stays. That is what makes type look alive.
+5. **One film, one trick that returns.** Something small from the first second comes back changed at the turn and builds the name at the end. In reel 240: dots of "sending...", dots of someone typing, the stop of "reply.", the dots of the name.
+6. **One family, two grounds, one ink per ground, one accent.** The accent waits for the moment it stands for.
+7. **Contrast of size.** Within any five seconds one picture must be at least three times as tall as another. All words at column width and equal height is the commonest fault of a first draft.
+8. **Letters are solid.** No grey, no fades of large words. They come by cut, weight, width or movement. A 4 frame fade is for quiet lines only.
+9. **Things turn into the next thing.** Name what stands at the end of a line and what it could be in the next: a shared letter, the ink of a stem, a counter, a stop. Two hard cuts in a film at most.
+10. **The end is the calmest picture**, in place for 75 frames, with one small sign of life.
+
+## Numbers
+
+| Thing | Value |
+|---|---|
+| Column | left x 96, width 888; left aligned unless one word stands alone |
+| Quiet line | 80 to 92 px, weight 430 to 500, line spacing 1.22 |
+| Acting word | 150 to 560 px; fits the column with `fitRow`; optical middle near y 820, block between y 300 and 1290 |
+| Stem | choose it in px, about 0.2 of the x-height for a normal word, 0.3 for a loud one, 0.03 for a hairline; keep it through width changes |
+| Voice | a word appears 0 to 2 frames before it is spoken; the act starts on the word that names it |
+| Curves | `soft` 9 to 14 frames for arrivals, `hand` 8 to 14 for changes that must be seen starting and stopping, `glide` 18 to 22 for size and place, `leave` 5 to 7 for exits |
+| Weight | hairline to black in 12 to 30 frames; a wave moves at most one letter in three frames, `spread` 3 or more |
+| Fall | `g` 2.6 heavy and slow, 7 quick, 13 a whole page dropping; contact at `fallHit` |
+| Rest | silent text 10 frames plus 6 per word; spoken text 8 frames after its last word |
+| Ground changes | 2 to 4, never more than two strong changes in a second |
+
+## From a line of copy to a picture
+
+1. Write the thought in eight to twelve short lines. Read only the screen words aloud.
+2. In each line underline the word that could be done with the hands. Those lines get a picture, the others a quiet line.
+3. Ask what the word does, in this order, and take the first that is plain: **weight** (load, warm, strong, loud), **width** (open, yawn, patience, more), **height** (press, stand, shout), **slant** (impatient, about to go), **spacing** (separate, crowd, alone), **place** (fall, leave, arrive), **a missing letter**, **punctuation** (not yet, done, really?).
+4. Look for accidents in the letters: a short word with three letters can become three dots; "spam" and "warm-up" share p, a, m; "Mailinfra" has two i and takes a stop. The best moments come from here. Write both words under each other and look for a quarter of an hour.
+5. Chain: draw the end of each line and the start of the next on the same sheet.
+
+| Line | Bad | Good |
+|---|---|---|
+| "Still sending..." | a spinner | the dots do not stop: line after line until the frame is full |
+| "Waiting" | a clock, letters bobbing up and down | the a yawns wide open, the n catches it, the others are squeezed |
+| "never load" | a progress bar | "load" fills with weight from the left and stops before the d |
+| "It went to spam" | an envelope in a bin | the word opens, "it" falls out of the sentence into the gap and is gone |
+| "Separate" | two boxes | the word parts in the middle and each half grows as wide as the whole was |
+| "Everything at once" | many copies of the word | it leans while the sentence goes on, then jams against the edge of the frame |
+| "Too heavy" | a dumb-bell | a black word lands on a thin one and presses it flat |
+| "Nobody heard" | a crossed ear | a wall of ink with one speck of ground left: the speck is the full stop of the tiny sentence |
+
+## Devices
+
+Use each once in a film. Not two films in a row with the same three. "Taken" means a sample film is built on it: use the part, find another picture.
+
+| Device | Says | Frames | Kit |
+|---|---|---|---|
+| Dots that go on | not yet, still | 6 to 7 a dot, then faster and faster | `Stop`, `dotOf`, taken 240 |
+| Yawn: one letter opens, the row stays | boredom, patience, room for one | 8 open, 7 back | `fitRow` with `open` and `stem` |
+| Weight fills a word and sticks, or goes through | load, almost, finished | 12 to 30 | `fitRow` with `per` for `wght`, taken 240 |
+| Wave of weight | passing on, one by one | 40 to 50 a word | `wave`, `fitRow` |
+| Packed block, rows trade height | priorities, shouting, taking room | 12 to 14, rest 20 | `Block`, taken 241 |
+| Letters trade width in a block | attention jumps | 12, rows 3 apart | `Block` with `open` |
+| Lean, then bolt | impatience, all at once | 40 lean, 7 run | `slnt` in the look, `leave` |
+| Hole: a word opens and something falls through | swallowed, lost | 8 open, 9 fall, 7 close | `holeRow`, `fall`, `floor` |
+| Dive into the ink of a stem | into the dark, consequence | 11 | `zoomTo` on a point inside the stem |
+| Word parts into two rows | separate, apart | 20 | two `fitRow` on one `glide` |
+| Steps: the same word, each time larger | day by day, growth | 5 to 6 a step | `fitRow`, fixed `stem` per step |
+| Letters snap into stops | words become signal | 4 a letter | `morphPath`, `Stop`, taken 240 |
+| Three dots become one stop | waiting is over | 7 each | `Stop`, `hand`, taken 240 |
+| A stop sets the dots of the name | brand ending | 8 to 9 a hop | `dotOf`, `Word` `dot` |
+| Pressed flat, standing up | load, strength | 10 to 14 | `standRow`, taken 242 |
+| Shared letters stay, the word changes | one becomes the other | 14 to 18 | `Carry`, taken 242 |
+| Ink runs over the edges | too loud | 3 bursts | `spread`, taken 241 |
+| Counter or stop becomes the next ground | release, look closer | 14 to 16 | `Flood`, `counterOf` |
+| Letter into letter | change of mind | 12, 16 with `via="stop"` | `Morph`, `into` inside a word |
+| Letters from parts | set up, build | 4 a part, 3 to 5 a letter | `PartWord`, `growIn` |
+| Tap, duck, topple, hop, nudge | impatience, shy, tired, joy, push | see `acts.ts` | `wait` `duck` `topple` `hop` `nudge` in `act` |
+
+Not to be used, they belong to the references: letters breaking up under gravity, a crescent row for "horizon", a burning fuse on an i, robbers' letters with a gun, an O closed by a ball that rolls through it.
+
+## Six structures
+
+1. **One sign through the film** (240): small sign, too many of it, alone, resolved, name.
+2. **Two states** (241): loud half, empty frame, quiet half; the same words return in the other state.
+3. **Training** (242): one property of the font is the subject; it grows by days and carries the end.
+4. **One word**: the same word for the whole film, its letters say everything ("patience" and six ways to lose it).
+5. **Changing one letter**: each line differs from the last by one or two letters, which walk (`Carry`).
+6. **The block edits itself**: one full block; rows swap words, grow, empty, until one row is left, the name.
+
+## Other subjects
+
+- **A bakery that opens at five**: "still dark" as a hairline; "rise" gains weight and height row by row; "crust" gets its stem, the inside stays light; the o of "open" is the next ground.
+- **A physiotherapist**: "stiff" with no space between letters; "stretch" opens letter by letter while the edge stays; "ouch" ducks; "easy" stands on a slant and straightens; the name breathes once.
+- **A savings app**: "later" keeps sliding to the right edge; "a little" stands five times, each wider; "a little" and "later" share l, t, e: they walk over; the stop under "done." is the first coin and stays a stop.
+
+## Type and colour
+
+- `science` Science Gothic (wght 100 to 900, wdth 50 to 200): technical, square dots, widest range, best for width and blocks with few letters. `roboto` Roboto Flex (100 to 1000, 25 to 151): neutral, best for packed blocks. `google` Google Sans Flex (1 to 1000, 25 to 151): round, friendly, thinnest hairline, best for weight. Slant -10 to 0 in all three.
+- Another open licence variable face: files and licence into `studio/public/fonts`, then `tools/living_outlines.py` (it prints the largest error against the real font; stay under 9), then a line in `FACES` and `FaceName` in `letters.ts`. It needs a width axis that at least doubles the width.
+- Two films do not share a face or a palette. Ground: a tinted neutral or one strong flat colour, never `#FFFFFF`. Ink: nearly black in a hue. Used: warm grey and near black with green; hot pink and blush with plum; powder blue and oxblood with coral.
+- Look at every key word at full size. `pairs` corrects single pairs: `{ "y.": 0.03 }`.
+
+## Kit
+
+```tsx
+const look: Look = { face: "science", size: 236, wght: 500, wdth: 112, track: -0.012 };
+// one letter opens, the ink stays 888 px wide, every stem 40 px
+const { row, ok } = fitRow("waiting", look, 888, { open: [1, mix(1, 7, t), 1, 1, 1, 1, 1], stem: 40 });
+<Word f={f} text="waiting" row={row} {...look} x={96} y={810} align="l" fill={INK} />
+// per: redrawn, neighbours give way.  act: moved, neighbours stay.
+<Word f={f} text="wait" {...look} x={540} y={810} fill={INK} per={(i) => ({ wght: mix(200, 900, wave(i, pos, 3.6)) })} act={(i) => (i === 3 ? leaveRow(f, 40, 900) : undefined)} />
+```
+
+- `setRow` sets a line, `fitRow` to a width, `holeRow` with a gap under a given x, `standRow` to a height, `packBlock` / `Block` as a block. All give `row`; `ok` false means the width axis is at its end and the letters are being spaced instead: change size, stem or word.
+- `Word`: `row` or a look; `in`, `out` (kinds `cut fade up`, in also `word letter`); `hide`; `as` (room for a longer text); `floor` (hides what is under the baseline, a number moves that edge), `roof`; `dot` (dot of i, j and stops as an actor); `set` (picture, not to be read), `touch` (overlap is meant).
+- `startOf`, `inkOf`, `dotOf`, `counterOf` tell where ink is, so that the next thing can start there. `stemOf` and `keepStem` measure and hold the colour of the type.
+- `Scene name="..."` round each picture: the check reports by that name. `Stage`, `Camera`, `Ground`, `Flood`, `zoomTo`, `track` and the curves come from the same import.
+
+## Voice and sound
+
+- Voice first. Without a key, `tools/voice_lines.py` cuts whole sentences from recorded tracks of one speaker; take word starts from the waveform. Leave the longest silence before the turn and put one small act into it.
+- A contact sounds on its frame, small and dry, in one key: `tick` for a dot, `key` for a row of letters, `deep` or `thud` for weight, `stretch` with `to` for width, `draw` for weight that fills, `glass` for the accent. One motif of three notes returns: on one pitch while nothing is solved, rising at the end. No sound where the joke is that nothing happens.
+- Without a voice choose a pulse of 90 to 110 and put acts on it. `flow_sound.py` prints the levels.
+
+## Steps and commands
+
+```bash
+cd motion-graphics
+(cd studio && bun install)
+python3 -m venv .venv && .venv/bin/pip install numpy scipy pillow opencv-python-headless fonttools brotli uharfbuzz
+export REMOTION_BROWSER=/opt/pw-browsers/chromium-*/chrome-linux64/chrome     # write the real path, not the star
+# 1 copy, voice, frame list; three stills that would hang on a wall
+python3 tools/new_reel.py --from living-type --id <NN>-english-<slug> --comp <Name>
+(cd studio && JOBS=4 SCALE=0.5 node stills.mjs src/v4/starter-living-type/entry.ts StarterLivingType /tmp/s 24,88,135,165,200,250,300,315)
+montage /tmp/s/*.jpg -tile 8x -geometry 216x+4+4 /tmp/sheet.png
+# 2 every letter in every frame, 25 to 40 s, then the faults
+(cd studio && node living_probe.mjs src/v4/starter-living-type/entry.ts StarterLivingType /tmp/probe.json)
+.venv/bin/python tools/living_check.py /tmp/probe.json [reels/<id>/film.json --write]
+# 3 sound, draft, looks, final with both copies
+.venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<id>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
+tools/flow_render.sh src/v4/<reel>/entry.ts <Comp> <frames> <id> <file name> draft
+.venv/bin/python tools/flow_check.py reels/<id>/film.json out/v4/<id>_draft.mp4 [--scene]
+.venv/bin/python tools/flashes.py out/v4/<id>_draft.mp4
+tools/flow_render.sh src/v4/<reel>/entry.ts <Comp> <frames> <id> <file name>
+# another typeface
+.venv/bin/python tools/living_outlines.py studio/public/fonts/<file>.woff2 --axis wdth=50,100,200 --axis wght=100,400,900 --out studio/src/v4/kits/living-type/<name>.json
+```
+
+`film.json` before the check: `{"frames": 840, "rest_from": 757, "grounds": [["paper", 0], ["dark", 385]], "spoken": {"for replies": 140}, "bed": [], "sounds": []}`. `spoken` gives the frame of a text's last word, so it may leave 8 frames later; `--write` adds `texts`. `rest_from` is when the last information is in place. Sounds: head of `tools/flow_sound.py`.
+
+After the draft: a sheet at 6 frames a second, every transition frame by frame, then a fresh critic who sees only sheet, stills and the rules above. Expect three rounds.
+
+Honest times on 4 cores: twenty stills 20 s, probe 25 to 40 s, draft of 28 s in 20 s, final with both copies 2 minutes. A film takes one to three hours, nearly all of it looking.
+
+## Traps
+
+- **A jam looks like a kerning fault.** Overlapping letters never read as pressure. Squeeze to the narrowest width, keep the gaps, crop hard at the frame edge.
+- **The axis ends quietly.** `fitRow` goes on with tracking. Watch `ok` and the check: too tall, too bold or too many letters.
+- **Something falls into a gap that is not under it.** Use `holeRow` and look at the frame of contact at full size. If `ok` is false, make the word with the hole smaller or move the text above.
+- **Slanted letters placed by their ink edge** are spaced wrongly: move letters by `glyph.x`, not `glyph.x0`.
+- **Morphing letters that share nothing** makes blobs for four frames. Snap to a stop in place, then travel, then open.
+- **Two baselines too close**: y and p against d and l. Leave 10 px or overlap by plan.
+- A wave that is too fast trembles. A row whose text changes length jumps: keep the look of the old row at t 0.
+- Hairlines under 4 px vanish in the small copy.
+- Texts under the acting word that swap three times at the same place turn it into a headline with captions. Let the act carry one of them.
