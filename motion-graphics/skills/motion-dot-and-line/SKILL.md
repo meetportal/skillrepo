@@ -96,6 +96,12 @@ Use a device once per film. Marked ones are taken by an example film: use the pa
 | Two dots stick and part | same origin, goodbye | 10 | `skins`, `neck` |
 | A loop in the line | detour, second thoughts | 24 | `loop`, `along` |
 | A dot becomes a full stop or the point of an i (243) | it works, it is complete | 17 to 20 | `letterOf`, `hop`, `bare`, `toWorld` |
+| Sentence is pushed, bumped out, found again | the words are a thing too | 6 to 10 a push | `move` on `say` |
+| Dot goes flat, is a dash, comes back | no, minus, pause | 10 | hide the dot, round `wire` from half a pixel to its length while `w` falls from the diameter |
+| Line lies across, dots collect, it tips | judgement, balance lost | 16, 11 degrees are enough | `seesaw`, `steps` |
+| Line bows, leans, turns to something | greeting, attention; it is a line and stays one | 12 down, 8 rest, 14 up | `rod`, `bows`, `aim` |
+| Dot is thrown to a place | delivery | 14 to 18 | `toss` and its `hit` |
+| Line grows thick until it is the ground | calm takes over | 18 | flood `swell`, `line` |
 
 Taken by the client's references, never use: polygons turning round a sentence, dust bursting out of a large word, a hill of dots tipping over, a world map, a dot grid that parts, a row of swinging balls, a line that closes a filled circle and then a filled square, a dot hopping out the letters of a name, numbered points joined to letters, a disc with a satellite and a pulse.
 
@@ -131,6 +137,7 @@ floods: [{ at: 200, to: "dark", from: "you", len: 18, back: 226 }];    // or how
 
 - With a voice: `const w = cues(words)` from `words.json`; `w(3)` are the word frames of line 3. Hang every event on a word, not on a number, and keep them in one object `F`. A new cut of the voice then moves the film by itself.
 - Dots and lines are in world coordinates, sentences stand on the frame (`world: true` takes them along). `camera` returns the world point in the middle and the zoom; to keep a point P in place while zooming by s: `x: P.x + (540 - P.x) / s`, the same for y with 960.
+- `draw` alone means the line is not there before its first entry. One that is there from the start and leaves later: `[[-1, 0, 0, 1], [90, 110, 1, 1]]`.
 - A line that has to reach the frame edges runs at least 200 px past them, also when it turns.
 - `ring` is a weight on the frame, 0 is a full disc.
 - `ease: "land"` overshoots by 5 percent; for sizes and places, never for lines that must meet.
@@ -158,6 +165,7 @@ export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux64/chrom
 .venv/bin/python tools/new_reel.py --from dot-and-line --id 300-english-my-film --comp MyFilm
 bun tools/dot_film.ts studio/src/v4/reel300/score.ts reels/300-english-my-film/film.json          # test; --scene for a scene under 10 s
 (cd studio && JOBS=4 SCALE=0.3 node stills.mjs src/v4/reel300/entry.ts MyFilm /tmp/s $(seq -s, 0 15 700))
+# much faster with a small public folder: mkdir -p /tmp/pub && cp -r studio/public/fonts /tmp/pub, then PUBLIC=/tmp/pub in front of node
 montage /tmp/s/*.jpg -tile 12x -geometry 160x+4+4 -background '#888' /tmp/sheet.png
 .venv/bin/python tools/flow_check.py reels/300-english-my-film/film.json [out/v4/film.mp4] [--scene]
 .venv/bin/python tools/flow_sound.py reels/300-english-my-film/film.json --out out/v4/300-english-my-film_mix.wav [--voice studio/public/vo/300-english-my-film/vo.wav]
