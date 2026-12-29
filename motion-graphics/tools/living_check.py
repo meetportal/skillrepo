@@ -45,6 +45,8 @@ for key, fr in runs.items():
                     say("FAULT", f"{name} misses its outer edge by {e:.0f} px", f)
             if w.get("loose") and abs(w["loose"]) > .08:
                 say("FAULT", f"{name} is spaced out or squeezed, the width axis is at its end: fewer rows, a wider face or a milder h", f)
+        elif w.get("loose") and abs(w["loose"]) > .06:
+            say("NOTE", f"{name} is {'spaced out' if w['loose'] > 0 else 'squeezed'} by tracking, the width axis is at its end: change size, stem or word", f)
         now = {g[8]: g for g in w["g"]}
         was = {g[8]: g for g in fr[f - 1]["g"]} if f - 1 in fr else {}
         if not w.get("touch"):

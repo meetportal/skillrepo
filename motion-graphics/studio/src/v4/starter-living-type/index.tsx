@@ -1,8 +1,8 @@
 import { FC } from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { arrive, Block, both, dotOf, drop, fallHit, fitRow, Flood, glide, Ground, growIn, hand, hop, keepStem, leaveRow, Look, mix, Morph, nudge, PartWord, Scene, setRow, soft, Stage, stemOf, swell, track, wait, wave, Word } from "../kits/living-type";
+import { arrive, Block, both, Carry, clamp, dotOf, drop, fall, fallHit, fitRow, Flood, glide, Ground, growIn, hand, holeRow, hop, inkOf, keepStem, leave, leaveRow, Look, mix, Morph, nudge, PartWord, Scene, setRow, soft, Stage, standRow, stemOf, swell, track, wait, wave, Word } from "../kits/living-type";
 
-/** Eleven seconds that show each part of the kit once. Change the face, the two colours and the words first. */
+/** Sixteen seconds that show each part of the kit once. Change the face, the two colours and the words first. */
 const PAPER = "#EFE9DC", INK = "#1B1A2E", HOT = "#F0532D";
 const key: Look = { face: "roboto", size: 250, wght: 640, wdth: 90, track: -0.012 };
 const line: Look = { face: "roboto", size: 84, wght: 500, wdth: 100, track: -0.008 };
@@ -60,13 +60,49 @@ const Now: FC<{ f: number }> = ({ f }) => {
   );
 };
 
+/** 330: a small word falls out of its sentence, the big one opens right under it and closes again. */
+const Hole: FC<{ f: number }> = ({ f }) => {
+  const say: Look = { ...line, size: 93 }, top = setRow("please let it in", say), a = inkOf(top, 11, 90, 640, "l"), b = inkOf(top, 12, 90, 640, "l"), at = (a.x0 + b.x1) / 2;
+  const open = soft(f, 340, 7) * (1 - hand(f, 364, 371)), big: Look = { face: "roboto", size: 330, track: -0.01 };
+  const { row } = holeRow("room", big, 90, 900, { after: 1, at, gap: open * (b.x1 - a.x0 + 60), stem: 46 });
+  return (
+    <Scene name="hole">
+      <Word f={f} text="please let it in" {...say} x={90} y={640} align="l" fill={INK} hide={[11, 12]} />
+      <Word f={f} text="room" row={row} {...big} x={90} y={900} align="l" fill={INK} />
+      <Word f={f} text="it" {...say} x={a.x0} y={640} align="l" fill={HOT} floor={260} set act={() => ({ dy: (fall(f, 336, 260, { g: 5 }).dy ?? 0) + 160 * leave(f, 361, 6) })} />
+    </Scene>
+  );
+};
+/** 378: two words share letters. The s drops out, p, a and m walk over and are redrawn on the way. */
+const Share: FC<{ f: number }> = ({ f }) => {
+  const a = fitRow("steam", { face: "roboto", size: 300 }, 900, { stem: 60 }).row, b = fitRow("team", { face: "roboto", size: 400 }, 900, { stem: 60 }).row, go = f >= 392;
+  return (
+    <Scene name="share">
+      <Word f={f} text="steam" row={a} size={300} x={90} y={Y} align="l" fill={INK} hide={go ? [1, 2, 3, 4] : []} act={(i) => (i === 0 ? fall(f, 390, 1300, { g: 6 }) : undefined)} set={go} />
+      {go && <Carry f={f} a={{ row: a, x: 90, y: Y }} b={{ row: b, x: 90, y: Y + 60 }} pairs={[1, 2, 3, 4].map((i) => ({ from: i, to: i - 1, t: soft(f, 392 + i * 2, 14) }))} fill={INK} />}
+    </Scene>
+  );
+};
+/** 424: a load comes down, the word under it is pressed flat and stands up again: always as wide, always the same stem. */
+const Press: FC<{ f: number }> = ({ f }) => {
+  const hit = fallHit(424, 700, 6), t = soft(f, hit, 7) * (1 - hand(f, 452, 466)), h = mix(250, 184, t), foot = 1000;
+  const under = standRow("hold", { face: "roboto" }, 560, h, 26);
+  const above = clamp(fall(f, 424, 700, { g: 6, bounce: 0 }).dy ?? 0, 0, 700) - 700;
+  return (
+    <Scene name="press">
+      <Word f={f} text="hold" row={under.row} size={under.size} x={260} y={foot} align="l" fill={INK} />
+      <Word f={f} text="tons" row={fitRow("tons", { face: "roboto", size: 330 }, 720, { stem: 86 }).row} size={330} x={180} y={foot - h - 24 + (f < hit ? above : 0)} align="l" fill={INK} />
+    </Scene>
+  );
+};
+
 export const Starter: FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill>
       <Ground f={f} cuts={[[0, PAPER]]} />
       <Stage>
-        {f < 60 ? <Wait f={f} /> : f < 114 ? <Wave f={f} /> : f < 176 ? <Pack f={f} /> : f < 222 ? <Built f={f} /> : f < 264 ? <Flow f={f} /> : <Now f={f} />}
+        {f < 60 ? <Wait f={f} /> : f < 114 ? <Wave f={f} /> : f < 176 ? <Pack f={f} /> : f < 222 ? <Built f={f} /> : f < 264 ? <Flow f={f} /> : f < 330 ? <Now f={f} /> : f < 378 ? <Hole f={f} /> : f < 424 ? <Share f={f} /> : <Press f={f} />}
       </Stage>
     </AbsoluteFill>
   );

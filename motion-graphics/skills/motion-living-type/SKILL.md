@@ -145,7 +145,7 @@ python3 -m venv .venv && .venv/bin/pip install numpy scipy pillow opencv-python-
 export REMOTION_BROWSER=/opt/pw-browsers/chromium-*/chrome-linux64/chrome     # write the real path, not the star
 # 1 copy, voice, frame list; three stills that would hang on a wall
 python3 tools/new_reel.py --from living-type --id <NN>-english-<slug> --comp <Name>
-(cd studio && JOBS=4 SCALE=0.5 node stills.mjs src/v4/starter-living-type/entry.ts StarterLivingType /tmp/s 24,88,135,165,200,250,300,315)
+(cd studio && JOBS=4 SCALE=0.5 node stills.mjs src/v4/starter-living-type/entry.ts StarterLivingType /tmp/s 24,88,135,165,200,250,300,315,350,396,440)
 montage /tmp/s/*.jpg -tile 8x -geometry 216x+4+4 /tmp/sheet.png
 # 2 every letter in every frame, 25 to 40 s, then the faults
 (cd studio && node living_probe.mjs src/v4/starter-living-type/entry.ts StarterLivingType /tmp/probe.json)

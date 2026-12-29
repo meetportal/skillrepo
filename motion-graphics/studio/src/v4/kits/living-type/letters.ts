@@ -28,7 +28,7 @@ export type Look = {
 export type Own = Partial<Look> & { gap?: number; into?: string; t?: number };
 export type Per = (i: number, ch: string) => Own | undefined;
 export type Ink = { ch: string; i: number; x: number; adv: number; d: string; x0: number; x1: number; y0: number; y1: number; look: Look };
-export type Row = { text: string; glyphs: Ink[]; width: number; x0: number; x1: number; top: number; bottom: number; cap: number; xh: number; size: number };
+export type Row = { text: string; glyphs: Ink[]; width: number; x0: number; x1: number; top: number; bottom: number; cap: number; xh: number; size: number; /** set by fitRow: tracking in em it had to add because the width axis was at its end */ loose?: number };
 
 export const faceOf = (l: Look) => FACES[l.face ?? "roboto"]!;
 export const axisRange = (l: Look, tag: "wght" | "wdth" | "slnt"): [number, number] => {
@@ -211,7 +211,8 @@ export const fitRow = (text: string, look: Look, width: number, o: { open?: numb
     track += (width - wide(row)) / n / look.size;
     [row, per] = make((a + b) / 2, track);
   }
-  return { row, per, look: { ...look, track }, ok: Math.abs(track - (look.track ?? 0)) < 0.03 };
+  const loose = Math.round((track - (look.track ?? 0)) * 1000) / 1000;
+  return { row: { ...row, loose }, per, look: { ...look, track }, ok: Math.abs(loose) < 0.03 };
 };
 
 /** A row that opens a gap of `gap` px after letter `after`, right under (or over) the place `at` in the frame, while its outer edges stay on x and x + width.

@@ -88,7 +88,7 @@ export const Word: FC<WordProps & { block?: string; edge?: [number, number]; loo
   const row = p.row ?? setRow(p.as ?? text, p, p.per);
   const left = startOf(row, x, p.align ?? "c");
   const n = [...text].length;
-  const ref = useProbe({ f, text, fill: p.fill, set: p.set, touch: p.touch, block: p.block, edge: p.edge, loose: p.loose, letters: row.glyphs.map((g) => ({ ch: g.ch, i: g.i, size: g.look.size, stem: (getInputProps() as { probe?: boolean }).probe ? stemOf(g.look) : 0, key: "" })) });
+  const ref = useProbe({ f, text, fill: p.fill, set: p.set, touch: p.touch, block: p.block, edge: p.edge, loose: p.loose ?? row.loose, letters: row.glyphs.map((g) => ({ ch: g.ch, i: g.i, size: g.look.size, stem: (getInputProps() as { probe?: boolean }).probe ? stemOf(g.look) : 0, key: "" })) });
   const outT = p.out ? (p.out.kind === "cut" || !p.out.kind ? (f >= p.out.at ? 1 : 0) : leave(f, p.out.at, p.out.len ?? 7)) : 0;
   if (outT >= 1) return null;
   const chars = [...text], wordNo = (i: number) => chars.slice(0, i).filter((c) => c === " ").length;
