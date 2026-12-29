@@ -1,9 +1,11 @@
 import { clamp, glide, hand, lin, mix, move, settle, soft } from "./ease";
 
 /** x, y is the centre. r is the corner radius; "full" makes a pill or a circle. */
-export type Form = { x: number; y: number; w: number; h: number; r: number; fill: string; o: number };
+export type Form = { x: number; y: number; w: number; h: number; r: number; fill: string; o: number;
+  /** how far it stands off the ground: 1 at rest, 0.3 sunk or switched off, 1.5 raised */
+  lift?: number };
 export type Curve = "move" | "settle" | "glide" | "soft" | "hand" | "cut";
-export type FormKey = { at: number; x?: number; y?: number; w?: number; h?: number; r?: number | "full"; fill?: string; o?: number; len?: number; curve?: Curve };
+export type FormKey = { at: number; x?: number; y?: number; w?: number; h?: number; r?: number | "full"; fill?: string; o?: number; lift?: number; len?: number; curve?: Curve };
 
 const CURVE: Record<Curve, (f: number, at: number, len?: number) => number> = {
   move, settle, glide, soft, hand: (f, at, len = 20) => hand(f, at, at + len), cut: (f, at) => (f >= at ? 1 : 0),
@@ -39,7 +41,7 @@ export const formAt = (f: number, keys: FormKey[], colour: (name: string) => str
   const rad = (r: number | "full" | undefined, w: number, h: number) => (r === "full" || r === undefined ? Math.min(w, h) / 2 : Math.min(r, w / 2, h / 2));
   let rule: number | "full" = k0.r ?? "full";
   let to = { x: k0.x ?? 540, y: k0.y ?? 820, w: k0.w ?? 600, h: k0.h ?? 180 };
-  let cur: Form = { ...to, r: rad(rule, to.w, to.h), fill: colour(k0.fill ?? "body"), o: k0.o ?? 1 };
+  let cur: Form = { ...to, r: rad(rule, to.w, to.h), fill: colour(k0.fill ?? "body"), o: k0.o ?? 1, lift: k0.lift ?? 1 };
   for (const k of keys.slice(1)) {
     if (f < k.at) break;
     const t = curveOf(k, f);
@@ -47,7 +49,7 @@ export const formAt = (f: number, keys: FormKey[], colour: (name: string) => str
     rule = k.r ?? rule;
     cur = {
       x: mix(cur.x, to.x, t), y: mix(cur.y, to.y, t), w: Math.max(2, mix(cur.w, to.w, t)), h: Math.max(2, mix(cur.h, to.h, t)),
-      r: Math.max(0, mix(cur.r, rad(rule, to.w, to.h), t)), fill: k.fill ? tint(cur.fill, colour(k.fill), clamp(t)) : cur.fill, o: k.o === undefined ? cur.o : mix(cur.o, k.o, clamp(t)),
+      r: Math.max(0, mix(cur.r, rad(rule, to.w, to.h), t)), fill: k.fill ? tint(cur.fill, colour(k.fill), clamp(t)) : cur.fill, o: k.o === undefined ? cur.o : mix(cur.o, k.o, clamp(t)), lift: k.lift === undefined ? cur.lift : mix(cur.lift ?? 1, k.lift, clamp(t)),
     };
   }
   return cur;
@@ -173,7 +175,7 @@ export const joinAll = (A: Form, parts: Form[], reach: number) => {
   }
   return contour(v, nx, ny, x0, y0, c);
 };
-export const between = (a: Form, b: Form, t: number): Form => ({ x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), w: mix(a.w, b.w, t), h: mix(a.h, b.h, t), r: mix(a.r, b.r, t), fill: tint(a.fill, b.fill, clamp(t)), o: mix(a.o, b.o, clamp(t)) });
+export const between = (a: Form, b: Form, t: number): Form => ({ x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), w: mix(a.w, b.w, t), h: mix(a.h, b.h, t), r: mix(a.r, b.r, t), fill: tint(a.fill, b.fill, clamp(t)), o: mix(a.o, b.o, clamp(t)), lift: mix(a.lift ?? 1, b.lift ?? 1, clamp(t)) });
 
 export type LensKey = { at: number; v: [number, number, number]; len?: number; curve?: Curve };
 /** The camera: world point in the middle of the frame, and zoom. Zooms are even to the eye and run round one still point. */

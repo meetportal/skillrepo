@@ -24,7 +24,8 @@ const texts = film.says.map((s: any) => {
   if (z <= a) { bad.push(`${name} is never on screen`); return null; }
   let tight = Infinity, tightAt = 0;
   // the last five frames it is already leaving, the first four it is still sharpening
-  for (let f = Math.min(a + 4, z - 1); f < Math.max(a + 5, z - 5); f++) {
+  const whole = Array.isArray(s.in) ? s.in[s.in.length - 1] : a; // word by word: measured once the line is complete
+  for (let f = Math.min(whole + 4, z - 1); f < Math.max(a + 5, z - 5); f++) {
     const { form: q, b } = box(Math.min(f, film.frames - 1), s);
     const air = Math.min(b[0] - q.x + q.w / 2, q.x + q.w / 2 - b[2], b[1] - q.y + q.h / 2, q.y + q.h / 2 - b[3]);
     if (air < tight) { tight = air; tightAt = f; }

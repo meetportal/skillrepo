@@ -129,16 +129,17 @@ export const Bloom: FC<{ form: Form; x: number; y: number; v: number; fill?: str
 };
 
 /** How far the control is pushed in at a frame. */
-export const pressAt = (f: number, film: Pick<Film, "presses">) => (film.presses ?? []).reduce((m, p) => { const v = pressed(f, p.at, p.hold); return Math.abs(v) > Math.abs(m) ? v : m; }, 0);
+export const pressAt = (f: number, film: Pick<Film, "presses">, name?: string) => pushOf(f, film, name).p;
+const pushOf = (f: number, film: Pick<Film, "presses">, name?: string) =>
+  (film.presses ?? []).filter((k) => k.within === name).reduce((m, k) => { const p = pressed(f, k.at, k.hold); return Math.abs(p) > Math.abs(m.p) ? { p, depth: k.depth ?? 0.035 } : m; }, { p: 0, depth: 0.035 });
 
 /** The one control: the form of this frame, its press, its words. `children` draws more into it, in world coordinates. `name` draws a form of `film.more` instead, with its own words. */
 export const Control: FC<{ f: number; film: Film; kind?: BodyProps["kind"]; name?: string; form?: Form; d?: string; lift?: number; under?: (form: Form) => ReactNode; children?: (form: Form) => ReactNode; says?: Say[] }> = ({ f, film, kind, name, form, d, lift, under, children, says }) => {
-  const q = form ?? formIn(film, f, name), p = name ? 0 : pressAt(f, film), id = useId();
-  const depth = film.presses?.find((k) => f >= k.at - 3 && f <= k.at + (k.hold ?? 2) + 12)?.depth ?? 0.035;
+  const q = form ?? formIn(film, f, name), { p, depth } = pushOf(f, film, name), id = useId();
   if (q.o <= 0.001) return null;
   return (
     <g transform={`translate(${q.x} ${q.y}) scale(${1 - depth * p}) translate(${-q.x} ${-q.y})`} opacity={q.o}>
-      <Body form={q} kind={kind} press={Math.max(0, p)} d={d} lift={lift} />
+      <Body form={q} kind={kind} press={Math.max(0, p)} d={d} lift={lift ?? q.lift} />
       <defs><clipPath id={id}>{d ? <path d={d} /> : <path d={pathOf(q)} transform={`translate(${q.x} ${q.y})`} />}</clipPath></defs>
       <g clipPath={`url(#${id})`}>
         {under?.(q)}
@@ -317,7 +318,7 @@ export const Typed: FC<{ f: number; edits: Edit[]; base?: string; x: number; y: 
   const now = pose(f), count = now.s.cells.length, ahead = [f + 1, f + 2].map(pose), behind = [f - 1, f - 2].map(pose), l = now.text.trim() ? layout(now.text, st) : null;
   const near = behind.some((p) => p.s.cells.length > count) ? behind : ahead.some((p) => p.s.cells.length < count) ? [] : ahead;
   const lagAt = (i: number) => { const id = now.s.cells[i]?.id, v = id === undefined ? undefined : now.pos.get(id); return v === undefined ? 0 : near.reduce((m, p) => m + ((p.pos.get(id!) ?? v) - v) / 3, 0); };
-  const idle = f - now.s.last, on = idle < 14 || Math.floor((idle - 14) / 15) % 2 === 1, h = style.size * 0.98;
+  const idle = f - now.s.last, on = idle < 14 || keys.some((k) => k.f > f && k.f - f < 14) || Math.floor((idle - 14) / 15) % 2 === 1, h = style.size * 0.98;
   return (
     <g>
       {l?.glyphs.map((q) => { const id = now.s.cells[q.i]!.id; return <path key={id} d={q.d} fill={c(paint?.(q.i, q.ch, id) ?? color)} transform={`translate(${now.pos.get(id)! + lagAt(q.i)} ${y})`} />; })}
