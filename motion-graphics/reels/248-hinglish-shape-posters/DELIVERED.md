@@ -15,4 +15,4 @@ Delivered: yes, as `shape-posters-v3-hinglish.mp4`.
 - The last sentence is on screen about 20 frames before it is spoken, so that the end card stands long enough.
 - "Roz thodi gaadiyan" is short, a second and a half; small brick discs on green are the lowest contrast in the film.
 - On screen "Ab bhi nahi nikal rahe" stands beside a disc labelled "Invoices", the voice says "Ab invoices bhi nahi nikal rahe". On purpose, but it is a difference.
-- The film of machine B was not on its branch yet, so it was compared with film A only.
+- Compared with film A by its posters and with film B by its storyboard only: different palette, typeface, idea and signature moment. Both B and C use dark green, B as night, C as the town.
