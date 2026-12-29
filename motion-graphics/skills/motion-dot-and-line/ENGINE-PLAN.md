@@ -63,4 +63,4 @@ export const score = film({
 | Lead shape | the line between two dots, horizontal and vertical journeys | one dot and its silence; circles, echo, waiting | one straight line that speaks; dots come to it |
 | Type (in the kit) | Figtree | Outfit | Onest |
 | Grounds, accent | warm chalk and deep ink blue, coral dot | your choice, not blue, not coral | your choice, not blue, not coral, not B's |
-Film A keeps: the road drawn between two dots, the road as at sign, line curling into a ring as gate. Do not use these.
+Film A is finished, see `reels/243-english-dot-and-line/STORYBOARD.md` and `sheet.jpg`. It keeps: a ring that springs open into a wall, a wall that falls and is the road, a fine line that reaches over to the sender, a ring filled by the email, a coral full stop that jumps onto the i. Do not use these.

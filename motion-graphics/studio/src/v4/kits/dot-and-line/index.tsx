@@ -5,6 +5,7 @@ import { layout, startX, Style } from "../gradient-flow/type";
 import { clamp, Dot, dotAt, Film, Flood, groundAt, inkOf, leave, lin, mix, neck, Path, rowsOf, Say, soft, toScreen, View, viewOf, Wire } from "./core";
 
 export * from "./core";
+export { aim, bows, rod, seesaw, toss } from "./rod";
 
 export type Inks = { ink: string; ground: string; accent: string; s: number };
 const blend = (a: string, b: string, t: number) => (t <= 0 ? a : t >= 1 ? b : interpolateColors(t, [0, 1], [a, b]));
@@ -37,11 +38,11 @@ export const Stroke: FC<{ q: Pick<Wire, "path"> & Partial<Wire>; c: Inks; color?
 };
 
 /** A disc or a ring. `before` and `after` are the frames around it: a fast dot stretches along its way, and is round where it lands or turns. */
-export const Disc: FC<{ q: Dot; before?: Dot; after?: Dot; c: Inks; color?: string }> = ({ q, before, after = q, c, color }) => {
+export const Disc: FC<{ q: Dot; before?: Dot; after?: Dot; c: Inks; color?: string; /** stretch like a dot of this radius */ like?: number }> = ({ q, before, after = q, c, color, like }) => {
   if (q.r < 0.15 || q.o <= 0.003) return null;
   const vx = before ? q.x - before.x : 0, vy = before ? q.y - before.y : 0, wx = after.x - q.x, wy = after.y - q.y;
   const v = vx * wx + vy * wy > 0 ? Math.min(Math.hypot(vx, vy), Math.hypot(wx, wy)) : 0;
-  const k = 1 + Math.min(0.32, Math.max(0, v / q.r - 0.35) * 0.11), dir = v > 0.01 && k > 1 ? (Math.atan2(vy, vx) * 180) / Math.PI : 0;
+  const k = 1 + Math.min(0.32, Math.max(0, v / (like || q.r) - 0.35) * 0.11) * q.flex, dir = v > 0.01 && k > 1 ? (Math.atan2(vy, vx) * 180) / Math.PI : 0;
   const fill = color ?? shade(c, q), w = mix(Math.min(q.r, q.ring / c.s), q.r, clamp(q.fill));
   const ring = q.ring > 0.05 && w < q.r - 0.05;
   return (
@@ -92,7 +93,7 @@ export const Play: FC<PlayProps> = ({ score, under, over, frame, at }) => {
   const inks = (side: "light" | "dark"): Inks => ({ ...score[side], accent: score.accent, s: v.s });
   const world = `translate(540 960) scale(${v.s}) translate(${-v.x} ${-v.y})`;
   const names = Object.keys(score.dots), front = score.front ?? [], wires = Object.keys(score.wires ?? {});
-  const drawDot = (name: string, c: Inks) => <Disc key={name} q={dotAt(score, name, f)} before={f > 0 ? dotAt(score, name, f - 1) : undefined} after={dotAt(score, name, f + 1)} c={c} />;
+  const drawDot = (name: string, c: Inks) => <Disc key={name} q={dotAt(score, name, f)} before={f > 0 ? dotAt(score, name, f - 1) : undefined} after={dotAt(score, name, f + 1)} like={score.bound?.[name] ? dotAt(score, score.bound[name]!, f).r : undefined} c={c} />;
   const drawWire = (name: string, c: Inks) => <Stroke key={name} q={score.wires![name]!(f)} c={c} />;
   const scene = (c: Inks, skip?: string) => (
     <>
@@ -125,6 +126,13 @@ export const Play: FC<PlayProps> = ({ score, under, over, frame, at }) => {
     } else if (q.how === "wipe") {
       const a = q.angle ?? 0, r = (a * Math.PI) / 180, w = Math.abs(1080 * Math.cos(r)) + Math.abs(1920 * Math.sin(r)), t = g.t * g.t * (3 - 2 * g.t);
       shape = <rect x={-w / 2 - 4000} y={-3000} width={4000 + t * w} height={6000} transform={`translate(540 960) rotate(${a})`} />;
+    } else if (q.how === "swell") {
+      const l = score.wires![q.line]!, pts = l(f).path.map(([x, y]) => toScreen(v, { x, y })), a = pts[0]!, b = pts[pts.length - 1]!, deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI, m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      const n = [-Math.sin((deg * Math.PI) / 180), Math.cos((deg * Math.PI) / 180)] as const, w0 = l(q.at - 1).w / 2, t = g.t, e = t * t * (1.7 - 0.7 * t);
+      const side = (k: 1 | -1) => mix(w0, Math.max(...[[0, 0], [1080, 0], [0, 1920], [1080, 1920]].map(([x, y]) => k * ((x! - m.x) * n[0] + (y! - m.y) * n[1]))) + 8, e);
+      shape = <rect x={-4000} width={8000} y={-side(-1)} height={side(-1) + side(1)} transform={`translate(${n2(m.x)} ${n2(m.y)}) rotate(${n2(deg)})`} />;
+      tint = blend(shade(base, l(q.at - 1)), next.ground, lin(t, 0, 0.45));
+      next = { ...next, ground: tint };
     } else if (q.how === "close") {
       const d = score.dots[q.into]!(f), p = toScreen(v, d), t = soft(f, q.at, q.len ?? 18), r = mix(cover(p.x, p.y), d.r * v.s, t);
       const old = blend(base.ground, shade(next, d), lin(g.t, 0.35, 0.9));

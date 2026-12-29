@@ -56,9 +56,11 @@ export type Dot = {
   tone: number;
   /** extra stretch, 1 is round; fast dots stretch by themselves */
   sx: number; sy: number; rot: number;
+  /** how much a fast dot stretches by itself: 1 as usual, 0 stays round */
+  flex: number;
 };
 export type DotFn = Fn<Dot>;
-const DOT: Dot = { x: 540, y: 820, r: 24, ring: 0, fill: 1, o: 1, accent: 0, tone: 0, sx: 1, sy: 1, rot: 0 };
+const DOT: Dot = { x: 540, y: 820, r: 24, ring: 0, fill: 1, o: 1, accent: 0, tone: 0, sx: 1, sy: 1, rot: 0, flex: 1 };
 type Moves = { [K in keyof Dot]?: number | Fn<number> };
 export type DotKey = Moves & {
   at: number; len?: number; ease?: Ease;
@@ -147,17 +149,22 @@ export const arc = (x: number, y: number, r: number, from: number, to: number, r
   polyline(Array.from({ length: 721 }, (_, i) => { const a = (mix(from, to, i / 720) * TAU) / 360; return [x + r * Math.cos(a), y + ry * Math.sin(a)] as const; }));
 /** Full circle that begins and ends at `start` degrees. */
 export const circle = (x: number, y: number, r: number, start = -90, ry = r): Path => arc(x, y, r, start, start + 360, ry);
-/** A soft curve through the given points. */
+/** A soft curve through the given points, however unevenly they lie: no dents, no loops between them. */
 export const spline = (pts: Pair[]): Path => {
-  const out: Pair[] = [], at = (i: number) => pts[clamp(i, 0, pts.length - 1)]!;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const [p0, p1, p2, p3] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+  const n = pts.length, out: Pair[] = [];
+  const far = (a: Pair, b: Pair): Pair => [2 * a[0] - b[0], 2 * a[1] - b[1]];
+  const all = [far(pts[0]!, pts[1]!), ...pts, far(pts[n - 1]!, pts[n - 2]!)];
+  for (let i = 1; i < n; i++) {
+    const p = [all[i - 1]!, all[i]!, all[i + 1]!, all[i + 2]!], t = [0];
+    for (let k = 1; k < 4; k++) t.push(t[k - 1]! + Math.max(1e-3, Math.sqrt(Math.hypot(p[k]![0] - p[k - 1]![0], p[k]![1] - p[k - 1]![1]))));
+    const go = (a: Pair, b: Pair, ta: number, tb: number, u: number): Pair => { const q = (u - ta) / (tb - ta); return [mix(a[0], b[0], q), mix(a[1], b[1], q)]; };
     for (let k = 0; k < 60; k++) {
-      const t = k / 60, h = (n: 0 | 1) => 0.5 * (2 * p1[n] + (p2[n] - p0[n]) * t + (2 * p0[n] - 5 * p1[n] + 4 * p2[n] - p3[n]) * t * t + (3 * p1[n] - p0[n] - 3 * p2[n] + p3[n]) * t ** 3);
-      out.push([h(0), h(1)]);
+      const u = mix(t[1]!, t[2]!, k / 60);
+      const a1 = go(p[0]!, p[1]!, t[0]!, t[1]!, u), a2 = go(p[1]!, p[2]!, t[1]!, t[2]!, u), a3 = go(p[2]!, p[3]!, t[2]!, t[3]!, u);
+      out.push(go(go(a1, a2, t[0]!, t[2]!, u), go(a2, a3, t[1]!, t[3]!, u), t[1]!, t[2]!, u));
     }
   }
-  return polyline([...out, at(pts.length - 1)]);
+  return polyline([...out, pts[n - 1]!]);
 };
 /** A wave from a to b with `n` full swings, still at both ends. */
 export const wave = (a: Pair, b: Pair, height: number, n = 3, phase = 0): Path => {
@@ -250,6 +257,14 @@ export const onPath = (p: Path, t: number) => {
 };
 /** Centre of a dot of radius r that lies on the line instead of being pierced by it. `side` -1 hangs it below. */
 export const ride = (p: Path, t: number, r: number, w = 8, side = 1): P => { const q = onPath(p, t), d = (r + w / 2) * side; return { x: q.x + q.nx * d, y: q.y + q.ny * d }; };
+/** Which t of a line lies over the given x, for a line that runs from left to right. */
+export const atX = (p: Path, x: number) => {
+  let a = 0, b = 1;
+  for (let i = 0; i < 24; i++) { const m = (a + b) / 2; if (onPath(p, m).x < x) a = m; else b = m; }
+  return (a + b) / 2;
+};
+/** How far apart the centres of two dots are along a floor when they touch. */
+export const touching = (r1: number, r2: number) => 2 * Math.sqrt(r1 * r2);
 /** Keeps a value moving from key to key: [frame it starts, frames it takes, value]. For a dot's place on a line, a gap, a radius. */
 export const steps = (start: number, keys: [at: number, len: number, to: number, ease?: Ease][]): Fn<number> => (f) => {
   let v = start;
@@ -304,6 +319,24 @@ export const between = (a: DotFn, b: DotFn, gap = 0): Fn<Path> => (f) => {
 };
 /** A thread that hangs between two points, `drop` pixels deep in the middle. */
 export const sag = (a: Pair, b: Pair, drop: number): Path => polyline(Array.from({ length: 121 }, (_, i) => { const t = i / 120; return [mix(a[0], b[0], t), mix(a[1], b[1], t) + drop * 4 * t * (1 - t)] as const; }));
+/** A thread or shelf between two points at height y that gives under every weight on it, wherever it lies, and comes back when it is taken away.
+ *  `loads`: where each one is and how heavy (0 to 1) at every frame; `press(from, to)` makes a weight that lands and leaves. `path` goes into a `wire`, `on(f, x, r)` is the centre of a dot of radius r that lies on it at x. */
+export const shelf = (o: { from: number; to: number; y: number; give?: number; w?: number; loads: { x: number | Fn<number>; w: Fn<number> }[] }) => {
+  const L = o.from, R = o.to, y = (f: number, x: number) => o.loads.reduce((s, q) => {
+    const a = clamp(typeof q.x === "function" ? q.x(f) : q.x, L + 1, R - 1), h = clamp(x < a ? (x - L) / (a - L) : (R - x) / (R - a));
+    return s + (o.give ?? 46) * q.w(f) * ((4 * (a - L) * (R - a)) / (R - L) ** 2) * Math.sin((Math.PI / 2) * h);
+  }, o.y);
+  return {
+    y,
+    path: (f: number): Path => polyline(Array.from({ length: 121 }, (_, i) => { const x = mix(L, R, i / 120); return [x, y(f, x)] as const; })),
+    on: (f: number, x: number, r: number): P => ({ x, y: y(f, x) - r - (o.w ?? 8) / 2 }),
+  };
+};
+/** A weight that lands at `from`, swings once, and is gone at `to`. */
+export const press = (from: number, to = Infinity, w = 1): Fn<number> => {
+  const on = (f: number, at: number) => (f < at ? 0 : 1 - Math.exp(-(f - at) / 5) * Math.cos((Math.PI * (f - at)) / 6));
+  return (f) => w * (on(f, from) - on(f, to));
+};
 /** The line answers a touch at frame `at`: it is pushed `amp` pixels along its normal at the point `where` and swings out. Still after about 24 frames. */
 export const pluck = (p: Path, f: number, at: number, amp = 26, where = 0.5, period = 7): Path => {
   const u = f - at;
@@ -467,6 +500,7 @@ export type Side = "light" | "dark";
 export type Flood = { at: number; to: Side; len?: number } & (
   | { /** a dot grows over the whole frame. The dot is hidden from `at` on and grows back at `back` */ how?: "open"; from: string | P; back?: number }
   | { /** the old ground shrinks into a dot of the film and is that dot from then on */ how: "close"; into: string }
+  | { /** a straight line of the film grows thick until it is the ground. Let its weight go to 0 at `at` and grow again: the new line appears in the middle of the old one */ how: "swell"; line: string }
   | { /** a straight edge runs across. angle 0 moves to the right, 90 down */ how: "wipe"; angle?: number }
   | { /** the new ground lies on one side of a line that moves as you like: a point of it and its direction in degrees; the new ground is on its right hand. Until `until`; then the frame belongs to `then` */ how: "half"; edge: Fn<P & { a: number }>; until: number; then: Side; /** a line of the film that lies on the edge: it is drawn on the old side only, so the edge stays one clean line */ rim?: string; /** from and to frame: the edge is that line itself, with every bend and swing it makes. The line must run past the frame at both ends */ hug?: [number, number]; /** the new ground is only a band this wide along the line: a line that becomes a wall or a road. The far side stays straight */ thick?: Fn<number> }
 );
@@ -483,7 +517,7 @@ export const follow = (target: Fn<P>, o: { lag?: number; lead?: number; s?: numb
 export type Tone = { ground: string; ink: string };
 export type Film = {
   frames: number;
-  /** when the last information is in place */
+  /** the frame at which the last new words are in place; what moves later does not count */
   rest_from: number;
   light: Tone; dark: Tone; accent: string; start: Side;
   type: Style;
@@ -493,6 +527,8 @@ export type Film = {
   wires?: Record<string, WireFn>;
   /** pairs of dots with a skin between them while they are close: [name, name, reach] */
   skins?: [string, string, number?][];
+  /** a dot that sits in another one and flies with it stretches like it: { inner: "outer" } */
+  bound?: Record<string, string>;
   /** names that lie above the words and the other shapes, in order */
   front?: string[];
   camera?: Fn<View>;

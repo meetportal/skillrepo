@@ -21,5 +21,7 @@ tools/flow_render.sh src/v4/reel244/entry.ts DotAndLineB <frames> 244-english-do
 - Type: B `font: "outfit"`, C `font: "onest"`, weights 300 to 800. Another face: `tools/type_outlines.py`, then `addFace`.
 - A dot whose key says `on: fn` stays with that function. `len: 0` is a hand-over at one place: only when both sides agree.
 - Dots are in world coordinates, sentences on the frame (`world: true` to carry them along). `toWorld(view, tip)` when a dot lands on a letter and the camera is not at home.
-- Film A ends like this, so do not: the two i-dots of the name are its two dots and the l between them is its line.
+- New since the first push, nothing renamed: `knock` (a local dent that swings out), `cues(words)` (word frames from the voice), `spell` (letters appear outwards from one), `inkOf`, on a `half` flood `rim`, `hug` and `thick` (a line of the film grows into a wall, band or horizon), `lockup({align: "l", offerAt, addressAt, letters})`. A dot that goes from `ring: 0` to `ring: 8` empties from the middle.
+- Film A ends with a line that becomes the l and a full stop that jumps onto the i. Find another ending.
+- What four critics said about film A, so you need not hear it again: one left edge for words and shapes; equal air on both sides of a word in a box; 40 px between a word and any shape; no picture held for five seconds without a change of scale; every turn of the story needs a visible cause; the product moment must show a yes.
 - Something missing: write it into the kit in general form and tell me in `reels/<id>/ENGINE-ISSUES.md`.
