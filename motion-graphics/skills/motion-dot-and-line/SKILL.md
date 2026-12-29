@@ -19,7 +19,7 @@ Examples, each with `STORYBOARD.md` and `sheet.jpg` in its `reels` folder and it
 ## The look, as rules
 
 1. **One sentence, one event.** While a sentence stands, one thing happens to the shapes, and it is what the sentence says.
-2. **The shapes are the big thing.** The sentence is 64 to 76 px (never under 52), weight 500, the same size and the same place in the whole film. Only the name at the end is large.
+2. **The shapes are the big thing.** The sentence is 64 to 76 px (never under 52), weight 500, the same size and the same place in the whole film, above the shapes or below them. Large are only the name at the end and at most two words that are an event ("Spam.", "Re:").
 3. **Two grounds, tinted, never pure white or black.** The ink of one is the ground of the other. The dark one appears as a wall, a flood or a road, for a reason.
 4. **One accent, on one dot, with one meaning.** Say it in a sentence: "coral is the email". When another dot turns coral, it has received the email.
 5. **Everything keeps its identity.** A dot that is "you" stays "you". Tell two parties apart by form (full dot, empty ring), not by colour.
@@ -33,7 +33,7 @@ Examples, each with `STORYBOARD.md` and `sheet.jpg` in its `reels` folder and it
 
 | Thing | Value |
 |---|---|
-| Sentence | one left edge at x 84, first baseline y 500, two lines, three only if the lines are short; or centred on 540 in the whole film, never both |
+| Sentence | one left edge at x 84, first baseline y 500, two lines, three only if the lines are short; or below the shapes, first baseline near y 1190; or centred on 540 in the whole film, never both |
 | Axis of the shapes | y 900 to 980; a road or floor 58 px lower |
 | Air | 40 px between a word and any shape; a word inside a shape has the same air left and right |
 | Lines | 8 px, fine 6, strong 14; the same at every zoom |
@@ -82,7 +82,7 @@ Use a device once per film. Marked ones are taken by an example film: use the pa
 | Dot knocks, the wall gives a little | refused, tried | 26 | `knock`, `ease: "fall"` in, `soft` back |
 | Dot rolls or rides on a line | journey, progress | 24 to 40 | `along`, `ride`, `steps` |
 | Line becomes a hill, a step, a valley | effort, a hurdle | 24 | `spline`, `morph` |
-| Line answers a landing | contact, a reply, weight | 24 | `pluck` |
+| Line answers a landing | contact, a reply, weight | 24 | `pluck` the whole line, `ripple` runs outwards, `knock` one place |
 | Thread or shelf gives under weights and comes back | trust, load, stock, patience | 16 | one: `sag`, `land`; several that come and go: `shelf`, `press` |
 | One splits into a few | share, spread, team | 18 and 3 apart | `split`, `row`, `ringOf` |
 | Many go into one | collect, decide, focus | 12 and 2 apart | `gather`, `skins` |
@@ -145,11 +145,11 @@ floods: [{ at: 200, to: "dark", from: "you", len: 18, back: 222 }];    // "you" 
 |---|---|
 | `steps(start, [[frame, length, value, "hand"], ...])` | a number that moves from value to value |
 | `along(wire, t, r)`, `ride(path, t, r)`, `onPath(path, t)` | place on a line `{ x, y }`, t from 0 to 1; with r the dot lies on top. `atX(path, x)` gives t, `touching(r1, r2)` the distance of two dots that touch on a floor |
-| `hop([p, q, ...], { at, len, h, rest })`, `drop({ at, from, y, len, bounce, n })` | flight and fall; `.hits` are the contact frames |
+| `hop([p, q, ...], { at, len, h, rest })`, `drop({ at, from, y, len, bounce, n })` | flight and fall; `h` may be a list and a place a function of the frame; `.hits` are the contact frames |
 | `orbit({ x, y, r, period, phase, at, stop, end })`, `swing({ x, y, length, angle, at })` | angles in degrees, 0 right, -90 up |
-| `shelf({ from, to, y, loads: [{ x, w }] })` | `.path(f)` for a wire, `.on(f, x, r)` for a dot; `press(from, to)` is a weight |
+| `shelf({ from: -240, to: 1320, y: 980, loads: [{ x: 540, w: press(20, 90) }] })` | from, to are x; `x` may be a function of the frame; `.path(f)` for a wire, `.on(f, x, r)` for a dot |
 | `split("kid", places, { at, from, r, then })`, `gather(i, { at, into })` | many dots `kid0`, `kid1` ...; the keys that send them home |
-| `between(a, b, gap)`, `sag(p, q, depth)`, `pluck(path, f, at, amp)`, `knock(path, f, at, amp, where)` | lines that hold, hang, hum, give |
+| `between(a, b, gap)`, `sag(p, q, depth)`, `pluck(path, f, at, amp, where)`, `ripple(..)`, `knock(..)` | lines that hold, hang, hum, answer like water, give at one place; `where` is t from 0 to 1, `atX(path, x)` finds it |
 | `rod({ x, y, a, len, bow })`, `seesaw({ x, y, tilt })`, `toss({ at, len, from, to })` | from `kits/dot-and-line/rod` |
 | `floods: [{ at, to, how: "wipe", angle, len }]` | 0 runs to the right, 90 down, 180 to the left |
 | a path | `[x, y][]`, made by `line arc circle spline wave loop polyline join fromD`; `to` of a wire key and the first argument of `wire` may also be a function of the frame |
@@ -195,6 +195,7 @@ montage /tmp/s/*.jpg -tile 12x -geometry 160x+4+4 -background '#888' /tmp/sheet.
 .venv/bin/python tools/flow_sound.py reels/300-english-my-film/film.json --out out/v4/300-english-my-film_mix.wav [--voice studio/public/vo/300-english-my-film/vo.wav]
 FLAT=1 tools/flow_render.sh src/v4/reel300/entry.ts MyFilm <frames> 300-english-my-film my-film-v1 [draft]     # the final needs the mix
 .venv/bin/python tools/flashes.py out/v4/300-english-my-film_draft.mp4        # must list none
+.venv/bin/python tools/qa.py --shots shots.json --out /tmp/qa out/v4/300-english-my-film_draft.mp4       # shots.json: [{"id": "a", "from": 0, "to": 65, "what": "ring"}, ...]; look at pops and judder
 ```
 
 Order: score, `flow_sound.py`, then the draft; with a mix it is also written as `<id>_draft-sound.mp4`. Without a voice put the screen words into `script.json`. Names of sounds: head of `tools/flow_sound.py`.

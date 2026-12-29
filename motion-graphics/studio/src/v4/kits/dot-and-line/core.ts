@@ -330,7 +330,7 @@ export const between = (a: DotFn, b: DotFn, gap = 0): Fn<Path> => (f) => {
 /** A thread that hangs between two points, `drop` pixels deep in the middle. */
 export const sag = (a: Pair, b: Pair, drop: number): Path => polyline(Array.from({ length: 121 }, (_, i) => { const t = i / 120; return [mix(a[0], b[0], t), mix(a[1], b[1], t) + drop * 4 * t * (1 - t)] as const; }));
 /** A thread or shelf between two points at height y that gives under every weight on it, wherever it lies, and comes back when it is taken away.
- *  `loads`: where each one is and how heavy (0 to 1) at every frame; `press(from, to)` makes a weight that lands and leaves. `path` goes into a `wire`, `on(f, x, r)` is the centre of a dot of radius r that lies on it at x. */
+ *  `loads`: where each one is and how heavy (0 to 1) at every frame; `press(from, to)` makes a weight that lands and leaves. `from`, `to` and `y` are numbers, not points. `path` goes into a `wire`, `on(f, x, r)` is the centre of a dot of radius r that lies on it at x. */
 export const shelf = (o: { from: number; to: number; y: number; give?: number; w?: number; loads: { x: number | Fn<number>; w: Fn<number> }[] }) => {
   const L = o.from, R = o.to, y = (f: number, x: number) => o.loads.reduce((s, q) => {
     const a = clamp(typeof q.x === "function" ? q.x(f) : q.x, L + 1, R - 1), h = clamp(x < a ? (x - L) / (a - L) : (R - x) / (R - a));
@@ -363,6 +363,18 @@ export const dent = (p: Path, where: number, amp: number, wide = 0.3): Path => p
   return [x + q.nx * h, y + q.ny * h];
 });
 
+/** A touch at `where` that runs away along the line to both sides, as on water: `speed` is the part of the length per frame, `wide` the length of the wave, both as parts of the line. */
+export const ripple = (p: Path, f: number, at: number, amp = 26, where = 0.5, o: { speed?: number; wide?: number; calm?: number } = {}): Path => {
+  const u = f - at, speed = o.speed ?? 0.022, wide = o.wide ?? 0.09, calm = o.calm ?? 12;
+  if (u <= 0 || u > calm * 5) return p;
+  const k = amp * Math.exp(-u / calm) * (1 - lin(u, calm * 3.5, calm * 5)) * lin(u, 0, 2);
+  return p.map(([x, y], i) => {
+    const e = wide * 0.4, d = Math.hypot(i / (N - 1) - where, e) - e, front = speed * u;      // rounded at the source, or the line has a crease there
+    if (d > front + wide) return [x, y];
+    const q = onPath(p, i / (N - 1)), edge = clamp((front + wide - d) / wide), h = k * edge * edge * (3 - 2 * edge) * Math.cos((TAU * (d - front)) / (2 * wide));
+    return [x - q.nx * h, y - q.ny * h];
+  });
+};
 /** Something hits the line at one place: a dent as deep as `amp` that swings out within about 20 frames, the rest of the line stays still. For long lines and walls, where `pluck` would bend everything a little. */
 export const knock = (p: Path, f: number, at: number, amp = 40, where = 0.5, wide = 0.14, period = 8): Path => {
   const u = f - at;
@@ -385,13 +397,13 @@ export const drop = (o: { at: number; from: P; y: number; len?: number; bounce?:
     return { x, y: o.y };
   }, hits, end);
 };
-/** Jumps from place to place, `len` frames each, `h` pixels high, `rest` frames on every place. `hits` are the landings. */
-export const hop = (places: P[], o: { at: number; len?: number; h?: number; rest?: number }): Motion => {
+/** Jumps from place to place, `len` frames each, `h` pixels high (a list for leaps of different height), `rest` frames on every place. A place may be a function of the frame, for a line that moves. `hits` are the landings. */
+export const hop = (places: (P | Fn<P>)[], o: { at: number; len?: number; h?: number | number[]; rest?: number }): Motion => {
   const len = o.len ?? 12, rest = o.rest ?? 0, one = len + rest;
   return motion((f) => {
     const s = clamp((f - o.at) / one, 0, places.length - 1), i = Math.min(places.length - 2, Math.floor(s)), t = clamp(((s - i) * one) / len);
-    const a = places[i]!, b = places[i + 1]!;
-    return { x: mix(a.x, b.x, t), y: mix(a.y, b.y, t) - (o.h ?? 120) * 4 * t * (1 - t) };
+    const get = (p: P | Fn<P>) => (typeof p === "function" ? p(f) : p), a = get(places[i]!), b = get(places[i + 1]!), h = Array.isArray(o.h) ? o.h[i] ?? 120 : o.h ?? 120;
+    return { x: mix(a.x, b.x, t), y: mix(a.y, b.y, t) - h * 4 * t * (1 - t) };
   }, places.slice(1).map((_, i) => o.at + i * one + len), o.at + (places.length - 1) * one - rest);
 };
 /** Round a centre at an even pace. `period` frames a turn, negative goes the other way. With `stop` it slows down over `ramp` frames and stands at `end` degrees. */

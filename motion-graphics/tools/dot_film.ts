@@ -29,7 +29,8 @@ for (const s of score.says) {
   if (Array.isArray(s.at) && s.at.length !== n) tell("FAULT", a, `${name} has ${n} words but ${s.at.length} frames`);
   if (Array.isArray(s.at) && s.at.some((v, i) => i && v < s.at[i - 1 as never]!)) tell("FAULT", a, `${name}: word frames go backwards`);
   if (st.size < 52) tell("FAULT", a, `${name} is ${st.size} px, 52 is the smallest`);
-  if (!s.set && s.text.split("\n").length > 2) tell("NOTE", a, `${name} runs over more than two lines`);
+  const box = inkOf(s, score.type), rows = s.text.split("\n").length;
+  if (!s.set && (rows > 3 || (rows === 3 && box.x1 - box.x0 > 480))) tell("NOTE", a, `${name} runs over ${rows} lines and is ${Math.round(box.x1 - box.x0)} px wide; three lines only if they are short`);
 }
 const sizes = new Set(score.says.map((s) => styleOf(s, score.type).size));
 if (sizes.size > 4) tell("NOTE", 0, `${sizes.size} type sizes in the film, three are plenty`);
