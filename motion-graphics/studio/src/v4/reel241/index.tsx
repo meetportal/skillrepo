@@ -1,6 +1,6 @@
 import { FC } from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { Block, counterOf, dotOf, fitRow, Flood, Ground, hand, inkOf, lin, Look, mix, morphPath, packBlock, Scene, setRow, shapeOf, soft, Stage, Stop, Word } from "../kits/living-type";
+import { Block, counterOf, dotOf, fitRow, Flood, Ground, hand, hop, inkOf, lin, Look, mix, morphPath, packBlock, Scene, setRow, shapeOf, soft, Stage, Stop, Word } from "../kits/living-type";
 import { FRAMES, T } from "./timing";
 
 const LOUD = "#FF5C8A", QUIET = "#F9E3E6", INK = "#38091F", HOT = "#D81B60";
@@ -139,7 +139,7 @@ const Steps: FC<{ f: number }> = ({ f }) => (
 /* ---- 7: the name ---- */
 const NAME = "Mailinfra.", NSIZE = 204, NAMEY = 760;
 /** It comes in too loud and is turned down while the line under it says so. */
-const nameRow = (f: number) => fitRow(NAME, { face: "roboto", size: NSIZE, wght: mix(1000, 600, hand(f, T.sets, T.sets + 16)), track: -0.02 }, W).row;
+const nameRow = (f: number) => { const t = hand(f, T.sets, T.sets + 16); return fitRow(NAME, { face: "roboto", size: NSIZE, wght: mix(920, 600, t), track: mix(0.012, -0.02, t) }, W).row; };
 /** A quiet row as wide as the name. */
 const Under: FC<{ f: number; at: number; until?: number; text: string; y: number; size: number; wght: number }> = ({ f, at, until, text, y, size, wght }) =>
   f < at || (until && f >= until) ? null : (
@@ -147,7 +147,7 @@ const Under: FC<{ f: number; at: number; until?: number; text: string; y: number
   );
 const Name: FC<{ f: number }> = ({ f }) => (
   <Scene name="name">
-    <Word f={f} text={NAME} row={nameRow(f)} face="roboto" size={NSIZE} x={L} y={NAMEY} align="l" fill={QUIET} dot={(i) => (i === 9 ? { fill: INK } : undefined)} />
+    <Word f={f} text={NAME} row={nameRow(f)} face="roboto" size={NSIZE} x={L} y={NAMEY} align="l" fill={QUIET} dot={(i) => (i === 9 ? { fill: INK, dy: hop(f, 800, 12, 26).dy } : undefined)} />
     <Under f={f} at={T.sets} until={T.start - 1} text="sets the volume." y={908} size={124} wght={400} />
     <Under f={f} at={T.start} text="Start free at mailinfra.co" y={892} size={90} wght={600} />
     <Quiet f={f} at={T.pay} text="Pay only when it works." y={1008} look={{ ...small, size: 68, wght: 420 }} fill={QUIET} />
@@ -169,7 +169,8 @@ const Thread: FC<{ f: number }> = ({ f }) => {
     if (f >= DOT[1]!) s = mixSeat(s, dotOf(volume(Math.max(f, T.cold + 32) < T.coldOut - 9 ? Math.max(f, T.cold + 32) : T.coldOut - 10), 11, L, VY[2]!, "l"), hand(f, DOT[1]!, DOT[1]! + 18));
     if (f >= DOT[2]!) s = mixSeat(s, dotOf(step(Math.max(f, T.steps[4]! + 14), 4), 3, L, STEPS[4]![3], "l"), hand(f, DOT[2]!, DOT[2]! + 20));
   }
-  s = { ...s, r: Math.max(s.r, fill === HOT ? 13 * soft(f, T.answer + 9, 10) : 0) }; // on its way it must stay visible
+  const more = Math.max(0, (fill === HOT ? 13 * soft(f, T.answer + 9, 10) : 0) - s.r); // on its way it must stay visible, with its foot on the line
+  s = { x: s.x + more, y: s.y - more, r: s.r + more };
   // the answer gets as loud as the shout was, and this time it is wanted
   if (f >= T.flood) return <Flood f={f} at={T.flood} x={s.x} y={s.y} r={s.r} color={HOT} len={13}><Name f={f} /></Flood>;
   return <Stop x={s.x} y={s.y} look={one} s={s.r / oneR} fill={fill} />;
