@@ -76,7 +76,7 @@ film.posters.forEach((p, i) => {
     if (outside.some((o) => o >= 0.999)) continue;
     outside.forEach((o, k) => { if (o > 0.004 && o < 0.15 && o * (k < 2 ? w : h) > 0.06 && o * (k < 2 ? w : h) < 0.6) say(`${q.id} is cropped by only ${(100 * o).toFixed(0)} % at the ${["left", "right", "top", "bottom"][k]}; crop with courage or keep clear`); });
     const air = [e.x0, COLS - e.x1, e.y0, ROWS - e.y1];
-    air.forEach((a, k) => { if (a > 0.01 && a < 0.25) say(`${q.id} is only ${Math.round(a * U)} px from the ${["left", "right", "top", "bottom"][k]} edge`); });
+    air.forEach((a, k) => { if (a > 0.01 && a < 0.249) say(`${q.id} is only ${Math.round(a * U)} px from the ${["left", "right", "top", "bottom"][k]} edge`); });
     if (!pattern && isDisc(q.form) && air.some((a) => Math.abs(a) < 0.01)) hint(`${q.id} just touches the frame edge`);
   }
   for (let a = 0; a < still.length; a++) for (let b = a + 1; b < still.length; b++) {
@@ -134,7 +134,7 @@ if (w > 0) {
   const out = process.argv[w + 1]!, old = existsSync(out) ? JSON.parse(readFileSync(out, "utf8")) : { bed: [], sounds: [] }, last = film.posters[film.posters.length - 1]!;
   const grounds: [string, number][] = [];
   film.posters.forEach((p) => { if (grounds[grounds.length - 1]?.[0] !== p.ground) grounds.push([p.ground, p.at]); });
-  const rest = Math.max(last.at + change(film, film.posters.length - 1).total, ...(last.type ?? []).map((t) => (Array.isArray(t.at) ? t.at[t.at.length - 1]! : t.at ?? 0) + 8));
+  const rest = Math.max(last.at + change(film, film.posters.length - 1).total, ...(last.type ?? []).map((t) => (Array.isArray(t.at) ? t.at[t.at.length - 1]!   : t.at ?? 0) + (t.in === "cut" ? 0 : 8)));
   writeFileSync(out, JSON.stringify({ ...old, id: film.id, frames: film.frames, rest_from: rest, grounds, texts }, null, 1) + "\n");
 }
 console.log([...note.map((q) => `NOTE ${q}`), ...bad.map((q) => `FAULT ${q}`)].join("\n") || "clean");

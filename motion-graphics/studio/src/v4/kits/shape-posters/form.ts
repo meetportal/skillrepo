@@ -43,9 +43,9 @@ export const quarter = (id: string, cx: number, cy: number, r: number, corner: C
   const i = ["tl", "tr", "br", "bl"].indexOf(corner);
   return make(id, cx + (i === 1 || i === 2 ? r : -r) / 2, cy + (i >= 2 ? r : -r) / 2, r, r, [0, 1, 2, 3].map((k) => (k === i ? r : 0)) as Corners, fill);
 };
-/** Top left corner and size. */
-export const bar = (id: string, x: number, y: number, w: number, h: number, fill: string, round = false) => {
-  const r = round ? Math.min(w, h) / 2 : 0;
+/** Top left corner and size. round: true for a capsule, or the radius of the corners. */
+export const bar = (id: string, x: number, y: number, w: number, h: number, fill: string, round: boolean | number = false) => {
+  const r = typeof round === "number" ? Math.min(round, w / 2, h / 2) : round ? Math.min(w, h) / 2 : 0;
   return make(id, x + w / 2, y + h / 2, w, h, [r, r, r, r], fill);
 };
 export const square = (id: string, x: number, y: number, s: number, fill: string) => bar(id, x, y, s, s, fill);

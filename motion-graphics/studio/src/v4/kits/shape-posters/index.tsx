@@ -3,7 +3,7 @@ import { layout, startX, Type } from "../gradient-flow/type";
 import "./faces";
 import type { Film, Words } from "./film";
 import { soft } from "./motion";
-import { extent, Form, pathOf, placeOf, U } from "./form";
+import { extent, Form, isDisc, pathOf, placeOf, U } from "./form";
 import { change, Item, standing, State, stateAt } from "./solve";
 
 export * from "./data";
@@ -23,8 +23,9 @@ const painter = (palette: Record<string, string>, swap?: Record<string, string>)
 export const Draw: FC<{ form: Form; fill: string; sweep?: { fill: string; t: number; angle: number }; seam?: number }> = ({ form, fill, sweep, seam }) => {
   const id = useSafeId();
   if (form.w <= 0.002 || form.h <= 0.002) return null;
-  const d = pathOf(form), place = placeOf(form);
-  const path = (c: string) => <path d={d} transform={place} fill={c} fillRule="evenodd" stroke={seam ? c : undefined} strokeWidth={seam} />;
+  // straight edges get a hair of their own colour, so that two tiles that share one show no line between them
+  const d = pathOf(form), place = placeOf(form), rim = seam ?? (isDisc(form) ? undefined : 0.8);
+  const path = (c: string) => <path d={d} transform={place} fill={c} fillRule="evenodd" stroke={rim ? c : undefined} strokeWidth={rim} />;
   if (!sweep || sweep.t <= 0) return path(fill);
   const e = extent(form), R = (Math.hypot(e.x1 - e.x0, e.y1 - e.y0) / 2) * U + 2, line = 2 * R * sweep.t - R;
   const turn = `translate(${form.x * U} ${form.y * U}) rotate(${sweep.angle})`;
