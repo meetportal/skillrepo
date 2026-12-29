@@ -5,6 +5,7 @@ import { layout, startX, Style } from "../gradient-flow/type";
 import { clamp, Dot, dotAt, Film, Flood, groundAt, leave, lin, mix, neck, Path, rowsOf, Say, soft, toScreen, View, viewOf, Wire } from "./core";
 
 export * from "./core";
+export { aim, bows, rod, seesaw, toss } from "./rod";
 
 export type Inks = { ink: string; ground: string; accent: string; s: number };
 const blend = (a: string, b: string, t: number) => (t <= 0 ? a : t >= 1 ? b : interpolateColors(t, [0, 1], [a, b]));
@@ -56,8 +57,9 @@ export const Sentence: FC<{ f: number; q: Say; type: Style; c: Inks }> = ({ f, q
   const first = Array.isArray(q.at) ? q.at[0]! : q.at;
   if (f < first || f >= q.out) return null;
   const gone = q.exit === 0 ? 0 : leave(f, q.out - (q.exit ?? 7), q.exit ?? 7), kind = q.kind ?? "up", fill = shade(c, q);
+  const push = q.move?.(f);
   return (
-    <g fill={fill} opacity={1 - gone}>
+    <g fill={fill} opacity={1 - gone} transform={push ? `translate(${n2(push.x)} ${n2(push.y)})` : undefined}>
       {rowsOf(q, type).map((r, n) => {
         const l = layout(r.text, r.style), left = startX(l, q.x, q.align ?? "c");
         return l.glyphs.map((g) => {
@@ -124,6 +126,13 @@ export const Play: FC<PlayProps> = ({ score, under, over, frame, at }) => {
     } else if (q.how === "wipe") {
       const a = q.angle ?? 0, r = (a * Math.PI) / 180, w = Math.abs(1080 * Math.cos(r)) + Math.abs(1920 * Math.sin(r)), t = g.t * g.t * (3 - 2 * g.t);
       shape = <rect x={-w / 2 - 4000} y={-3000} width={4000 + t * w} height={6000} transform={`translate(540 960) rotate(${a})`} />;
+    } else if (q.how === "swell") {
+      const l = score.wires![q.line]!, pts = l(f).path.map(([x, y]) => toScreen(v, { x, y })), a = pts[0]!, b = pts[pts.length - 1]!, deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI, m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+      const n = [-Math.sin((deg * Math.PI) / 180), Math.cos((deg * Math.PI) / 180)] as const, w0 = l(q.at - 1).w / 2, t = g.t, e = t * t * (1.7 - 0.7 * t);
+      const side = (k: 1 | -1) => mix(w0, Math.max(...[[0, 0], [1080, 0], [0, 1920], [1080, 1920]].map(([x, y]) => k * ((x! - m.x) * n[0] + (y! - m.y) * n[1]))) + 8, e);
+      shape = <rect x={-4000} width={8000} y={-side(-1)} height={side(-1) + side(1)} transform={`translate(${n2(m.x)} ${n2(m.y)}) rotate(${n2(deg)})`} />;
+      tint = blend(shade(base, l(q.at - 1)), next.ground, lin(t, 0, 0.45));
+      next = { ...next, ground: tint };
     } else if (q.how === "close") {
       const d = score.dots[q.into]!(f), p = toScreen(v, d), t = soft(f, q.at, q.len ?? 18), r = mix(cover(p.x, p.y), d.r * v.s, t);
       const old = blend(base.ground, shade(next, d), lin(g.t, 0.35, 0.9));
