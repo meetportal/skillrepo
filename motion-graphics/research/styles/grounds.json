@@ -1,0 +1,450 @@
+{
+ "family": "grounds",
+ "styles": [
+  {
+   "slug": "gradient-tide",
+   "name": "Gradient tide and white cards",
+   "device": "A soft two-colour gradient field never stops moving, and hard switches to plain white cards mark each new thought.",
+   "look": "One saturated colour sinking into near black, white geometric sans, key word bold italic; white cards carry the same type in the dark colour.",
+   "pattern": "Gradient with a small opening phrase; key word lands large; switch to white for the turn; gradient returns warmer or lighter; one long scene with a single object; white card with the logo.",
+   "rhythm": "Phrase cards of 1 to 2 s, one scene of 5 to 6 s, the field drifts slowly under everything and is never reset at a cut.",
+   "fits": "Brand statements, a promise, a calm service offer",
+   "complexity": 2,
+   "existing_skill": "motion-gradient-flow",
+   "skill_note": "motion-gradient-flow: on its own branch, not yet on main",
+   "links": [
+    {
+     "url": "https://www.pinterest.com/pin/386183736779103517/",
+     "platform": "Pinterest",
+     "title": "Hello Gradient Animation",
+     "why": "title says \"Gradient Animation\"; summary: the word hello in pink, blue and green on white, pastel colours"
+    },
+    {
+     "url": "https://se.pinterest.com/pin/1051942425488181774/",
+     "platform": "Pinterest",
+     "title": "New gradient animation :) Had so much fun with this one. 1,2 or 3? #motiondesign #brandsinmotion #aftereffects #brandes…",
+     "why": "title says \"New gradient animation\" with motiondesign and brandsinmotion tags"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/776730267034283233/",
+     "platform": "Pinterest",
+     "title": "Blue or Pink? Playing around with gradients. Any guesses how this was made? 🌈 #motiondesign #brandsinmotion #aftereff…",
+     "why": "title says \"Blue or Pink? Playing around with gradients\", motiondesign tag"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/49187820926968720/",
+     "platform": "Pinterest",
+     "title": "Gebo - Motion for branding",
+     "why": "title says \"Motion for branding\"; summary: tagged Gradient Animation and Flowing Motion"
+    },
+    {
+     "url": "https://vimeo.com/284819181",
+     "platform": "Vimeo",
+     "title": "Gradient Loop",
+     "why": "title says \"Gradient Loop\"; content not described"
+    },
+    {
+     "url": "https://www.behance.net/gallery/121430545/uncave",
+     "platform": "Behance",
+     "title": "uncave :: Behance",
+     "why": "summary: identity with motion work, the gradient's movement against black creates a hypnotic effect"
+    }
+   ]
+  },
+  {
+   "slug": "grain-poster",
+   "name": "Grainy poster",
+   "device": "The type is locked like a printed poster while a grainy colour cloud behind it slides from one corner to another and changes the mood of the same words.",
+   "look": "Off-white or deep single ground, one or two colour clouds with visible coarse grain, one tight heavy grotesque set large and left.",
+   "pattern": "Poster stands with one line; the cloud crosses and one word is exchanged; crosses back, second exchange; colour gathers behind the last word; all colour leaves but a small patch behind the name.",
+   "rhythm": "Three or four posters of 4 to 6 s, colour glides 1.5 s and rests, words exchange in 8 frames.",
+   "fits": "Event notice, new collection, attitude line, music or culture",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://www.pinterest.com/pin/652881277246707063/",
+     "platform": "Pinterest",
+     "title": "06-ANIMATED Gradients Poster Design",
+     "why": "title says \"ANIMATED Gradients Poster Design\"; grain not mentioned; may be a design pack"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/399272323220544240/",
+     "platform": "Pinterest",
+     "title": "Better Animated Grain Texture",
+     "why": "title says \"Animated Grain Texture\"; may be a tutorial"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/821414419573608214/",
+     "platform": "Pinterest",
+     "title": "Motion Posters: Motion Graphics Typography Design",
+     "why": "title says \"Motion Posters ... Typography\"; gradient not mentioned"
+    },
+    {
+     "url": "https://vimeo.com/494317769",
+     "platform": "Vimeo",
+     "title": "Animated Poster — Distractions",
+     "why": "title says \"Animated Poster\"; summary: colours printed, scanned back in at 1200 dpi and animated"
+    },
+    {
+     "url": "https://vimeo.com/184570608",
+     "platform": "Vimeo",
+     "title": "CURIOSITAS - an animated poster in Risomotion",
+     "why": "title says \"animated poster in Risomotion\" (summary: Risograph)"
+    }
+   ]
+  },
+  {
+   "slug": "travelling-orb",
+   "name": "Travelling orb",
+   "device": "One blurred ball of light moves behind the words, and only the word it reaches is lit.",
+   "look": "Near-black or pale ground, a single soft ball in the accent colour, light sans in low-contrast grey that turns full strength near the ball.",
+   "pattern": "Dark sentence with a dim glow; ball passes word by word; it swells behind the key word; drops to the bottom like a sunrise; shrinks to the dot or mark in the logo.",
+   "rhythm": "One continuous shot, 0.7 s per stop with soft landings, 2 s rest on the key word.",
+   "fits": "One long sentence, guidance, focus, assistants and AI products",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://www.pinterest.com/pin/354728908125096285/",
+     "platform": "Pinterest",
+     "title": "Colorful Glowing Orbs Animation",
+     "why": "title says \"Colorful Glowing Orbs Animation\""
+    },
+    {
+     "url": "https://ru.pinterest.com/pin/586875395189080977/",
+     "platform": "Pinterest",
+     "title": "Glow-der Animation by Breton Brander",
+     "why": "title says \"Glow-der Animation\", found with the query glowing gradient orb"
+    },
+    {
+     "url": "https://es.pinterest.com/pin/578501514665633772/",
+     "platform": "Pinterest",
+     "title": "Voice Assistant Motion Effect",
+     "why": "title says \"Motion Effect\", found with the query gradient orb blurred circle glow; orb not in title"
+    },
+    {
+     "url": "https://se.pinterest.com/pin/66146688275166780/",
+     "platform": "Pinterest",
+     "title": "Colorful glowing sphere",
+     "why": "title says \"Colorful glowing sphere\"; motion not stated"
+    },
+    {
+     "url": "https://www.behance.net/gallery/150801627/Gradient-Spheres-Animated-Still",
+     "platform": "Behance",
+     "title": "Gradient Spheres Animated & Still - Irene Demetri",
+     "why": "title says \"Gradient Spheres Animated\"; summary: collection of animated and still backgrounds"
+    }
+   ]
+  },
+  {
+   "slug": "aura-rings",
+   "name": "Aura rings",
+   "device": "Wide soft rings of colour open outward from one word, and every ring that leaves brings the next ground tone.",
+   "look": "Two or three neighbouring tones blended in circles, small centred word, plenty of air, no hard edge anywhere.",
+   "pattern": "Small word on a flat ground; first ring opens; word is replaced as the ring passes it; rings slow down and widen; last ring closes inward to a point that becomes the mark.",
+   "rhythm": "One ring every 2.5 s like breathing, each word rests for a full breath.",
+   "fits": "Wellbeing, sound, reach, warm-up, signal",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://www.pinterest.com/pin/breathing-animation--129689664263696958/",
+     "platform": "Pinterest",
+     "title": "Breathing Animation",
+     "why": "title says \"Breathing Animation\"; summary: circular graphic with the text \"breathe in\" inside"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/694539573839042420/",
+     "platform": "Pinterest",
+     "title": "Ripple animation gif",
+     "why": "title says \"Ripple animation gif\", found with the query concentric circles gradient"
+    },
+    {
+     "url": "https://vimeo.com/756141145",
+     "platform": "Vimeo",
+     "title": "Abode Worldwide radiating circles on Vimeo",
+     "why": "title says \"radiating circles\""
+    },
+    {
+     "url": "https://dribbble.com/shots/2072692-Fanout-Pulse",
+     "platform": "Dribbble",
+     "title": "Fanout Pulse (Dribbble)",
+     "why": "title says \"Pulse\"; summary: masked radial gradient that scales to make the pulse"
+    },
+    {
+     "url": "https://dribbble.com/shots/1710378-Animated-Circle-Pulse",
+     "platform": "Dribbble",
+     "title": "Animated Circle Pulse (Dribbble)",
+     "why": "title says \"Animated Circle Pulse\""
+    }
+   ]
+  },
+  {
+   "slug": "sky-clock",
+   "name": "Sky clock",
+   "device": "The whole ground is one sky gradient, and its slow run through a day is the clock of the story.",
+   "look": "Vertical blend of two or three sky tones, thin horizon if needed, light sans that turns from white to ink as it gets bright.",
+   "pattern": "Before dawn, one quiet problem line; first light and the turn; full day with the key word; warm evening with the result; night with the logo as the only bright thing.",
+   "rhythm": "Four phases of 5 s blended without cuts, one phrase per phase, changes only at the phase borders.",
+   "fits": "A day with the product, patience, before and after, travel",
+   "complexity": 1,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://www.pinterest.com/pin/98094098124560100/",
+     "platform": "Pinterest",
+     "title": "Day And Night",
+     "why": "title says \"Day And Night\", found with the query sky gradient animation"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/39054721757845386/",
+     "platform": "Pinterest",
+     "title": "Day and Night Cycle by Ryan Sael",
+     "why": "title says \"Day and Night Cycle\""
+    },
+    {
+     "url": "https://ru.pinterest.com/pin/421508846376367723/",
+     "platform": "Pinterest",
+     "title": "Day/Night - Aesthetic Motion Graphics Animation",
+     "why": "title says \"Day/Night - Aesthetic Motion Graphics Animation\""
+    },
+    {
+     "url": "https://www.pinterest.com/pin/day-and-night-cycle-animation-by-christoph-ono--837739968202845814/",
+     "platform": "Pinterest",
+     "title": "Root Driving Hours 2 Animation",
+     "why": "address says \"day-and-night-cycle-animation\""
+    },
+    {
+     "url": "https://vimeo.com/1180229786",
+     "platform": "Vimeo",
+     "title": "Base44",
+     "why": "summary: moves from night into a clean gradient-based system language as a minimal timelapse"
+    },
+    {
+     "url": "https://dribbble.com/shots/14364262-Day-Night-SVG-animation",
+     "platform": "Dribbble",
+     "title": "Day Night SVG animation (Dribbble)",
+     "why": "title says \"Day Night SVG animation\"; summary: smooth day/night changing"
+    }
+   ]
+  },
+  {
+   "slug": "gradient-bars",
+   "name": "Gradient bars",
+   "device": "The ground is cut into straight bars, each with the same gradient, and shifting the bars against each other builds tension, opens a gap for a word and closes again.",
+   "look": "Eight to twelve equal bars from deep to light in one hue, white or ink sans in a clear zone between them.",
+   "pattern": "Bars stand at rest; they slide in sequence and a gap opens with a word; bars turn from upright to level; bars press together until flat colour; one bar stays and carries the name.",
+   "rhythm": "Bar moves of 14 to 20 frames with 1 to 2 frames stagger, 1.5 s rest after each.",
+   "fits": "Technology, energy, order from many parts, sound, data without charts",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://www.pinterest.com/pin/124552745936649568/",
+     "platform": "Pinterest",
+     "title": "Vibrant Motion Design Animation",
+     "why": "title says \"Vibrant Motion Design Animation\", found with the query gradient stripes bars; stripes not in title"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/9710955435156745/",
+     "platform": "Pinterest",
+     "title": "For Your Processing",
+     "why": "found with the query colorful stripes animation gif lines moving; title does not name stripes"
+    },
+    {
+     "url": "https://vimeo.com/344134811",
+     "platform": "Vimeo",
+     "title": "Netflix Originals Film Identity 2019",
+     "why": "summary: brand colours become animated lines of light that merge into a spectrum forming the logo"
+    },
+    {
+     "url": "https://vimeo.com/75203164",
+     "platform": "Vimeo",
+     "title": "STRIPES",
+     "why": "title says \"STRIPES\"; content unclear in the summary (possibly a facade projection of black and white bands)"
+    },
+    {
+     "url": "https://vimeo.com/365996306",
+     "platform": "Vimeo",
+     "title": "Parallel Stripes",
+     "why": "title says \"Parallel Stripes\"; content not described"
+    }
+   ]
+  },
+  {
+   "slug": "halftone-field",
+   "name": "Halftone field",
+   "device": "A regular field of dots changes only its dot sizes, so tones, a shape and at last a word swell out of the ground and sink back.",
+   "look": "Two flat colours, one dot grid, one heavy sans; no greys, all shades come from dot size.",
+   "pattern": "Even small dots; a slow swell passes through; dots grow into a large simple form; they close into solid colour with a word cut out; back to one single dot, the mark.",
+   "rhythm": "Waves of 2 s, form holds 1.5 s, one fast close of 12 frames as the accent.",
+   "fits": "Print, music, many small things becoming one, reach, community",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://www.pinterest.com/pin/dots-120--634303928740157604/",
+     "platform": "Pinterest",
+     "title": "Dribbble - Dots 12.0 by Mark Pearson",
+     "why": "summary: dots and circles animation, looping gifs, motion design; halftone not stated"
+    },
+    {
+     "url": "https://www.pinterest.com/pin/dot-gif-on-behance--285204588881798920/",
+     "platform": "Pinterest",
+     "title": "DOT GIF on Behance",
+     "why": "summary: looping gifs created using a simple dot; halftone not stated"
+    },
+    {
+     "url": "https://vimeo.com/152762003",
+     "platform": "Vimeo",
+     "title": "New York Times Magazine: Logo Animation",
+     "why": "summary: a digital halftone, a living field of dots sharpened into the masthead"
+    },
+    {
+     "url": "https://vimeo.com/136872861",
+     "platform": "Vimeo",
+     "title": "Dot logo animation",
+     "why": "title says \"Dot logo animation\"; summary: made for the launch of a college identity"
+    },
+    {
+     "url": "https://www.behance.net/gallery/172723325/Niklaus-Troxler-Motion-Tribute?locale=en_US",
+     "platform": "Behance",
+     "title": "Niklaus Troxler Motion Tribute - Dase Boogie",
+     "why": "summary: a black and white gradient animation controls the size of the dots"
+    }
+   ]
+  },
+  {
+   "slug": "dither-field",
+   "name": "Dither field",
+   "device": "A gradient made of hard square points crawls in coarse steps behind smooth, perfectly clean type.",
+   "look": "Two colours only, visible pixel pattern, small mono or neutral sans, large quiet margins.",
+   "pattern": "Plain ground with a small line; pattern rises from the bottom edge; it surrounds a word and leaves it a clear box; pattern thins out; logo with a narrow band of pattern beneath.",
+   "rhythm": "Pattern moves at 10 to 12 steps per second while type moves smoothly; cards of 2 to 3 s.",
+   "fits": "Developer tools, AI, archives, a technical product with charm",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://www.pinterest.com/pin/271482683774044412/",
+     "platform": "Pinterest",
+     "title": "Dither.gif",
+     "why": "title says \"Dither.gif\""
+    },
+    {
+     "url": "https://in.pinterest.com/pin/631770653972215585/",
+     "platform": "Pinterest",
+     "title": "Realtime Dithered Spheres Pixel Art Animation",
+     "why": "title says \"Dithered Spheres ... Animation\""
+    },
+    {
+     "url": "https://no.pinterest.com/pin/112730796955192925/",
+     "platform": "Pinterest",
+     "title": "Dither Radial Wave Black And White Square Pixel Repetitive Animation 1",
+     "why": "title says \"Dither Radial Wave Black And White ... Animation\"; may be a stock clip"
+    },
+    {
+     "url": "https://vimeo.com/661750090",
+     "platform": "Vimeo",
+     "title": "Genuary22 02B2 on Vimeo",
+     "why": "summary: dithering applied to gradient stripes, a shifting gradient texture"
+    },
+    {
+     "url": "https://vimeo.com/661760758",
+     "platform": "Vimeo",
+     "title": "Genuary22 02C on Vimeo",
+     "why": "summary: a Genuary 2022 piece with dithering on animated gradient textures (summary does not say which of the two)"
+    },
+    {
+     "url": "https://www.youtube.com/watch?v=DOQEbQ0GgdE",
+     "platform": "YouTube",
+     "title": "Ordered Dithering Animation - YouTube",
+     "why": "title says \"Ordered Dithering Animation\""
+    }
+   ]
+  },
+  {
+   "slug": "light-bar",
+   "name": "Light bar",
+   "device": "A narrow beam sweeps across a dark ground, and words exist only while they are in it.",
+   "look": "Near black, one white or warm beam with soft edges, tight bold sans.",
+   "pattern": "Dark frame with a thin line of light; pass one shows a word; pass two shows its opposite; the beam stops on the key word and widens; full light, ink logo on a bright ground.",
+   "rhythm": "Sweeps of 25 to 40 frames, 10 dark frames between, final widening 20 frames and 3 s hold.",
+   "fits": "Finding, checking, hidden problem, teaser before a launch",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://www.pinterest.com/pin/85216617940557090/",
+     "platform": "Pinterest",
+     "title": "Графический дизайн",
+     "why": "summary: black and white words on a black ground with lines passing through; light not stated"
+    },
+    {
+     "url": "https://www.behance.net/gallery/21304747/HBO-IDENT-LIGHT-BEAMS?locale=en_US",
+     "platform": "Behance",
+     "title": "HBO IDENT - LIGHT BEAMS - Carbon Moves",
+     "why": "title says \"LIGHT BEAMS\"; summary: beams across a dark environment light the outlines of the letters"
+    },
+    {
+     "url": "https://www.behance.net/gallery/122701597/LUCH?locale=en_US",
+     "platform": "Behance",
+     "title": "LUCH :: Behance",
+     "why": "summary: an abstract beam of light highlights the most important things on the screen, dark tones"
+    },
+    {
+     "url": "https://vimeo.com/88586116",
+     "platform": "Vimeo",
+     "title": "Projection Mapping laser-cut letters - integrated with moving lights",
+     "why": "title says \"letters - integrated with moving lights\"; summary: lights play across the letters and cast shadows"
+    },
+    {
+     "url": "https://vimeo.com/509554166",
+     "platform": "Vimeo",
+     "title": "Quest Red Ident - Swinging Light",
+     "why": "title says \"Ident - Swinging Light\""
+    }
+   ]
+  },
+  {
+   "slug": "fluted-glass",
+   "name": "Fluted glass pane",
+   "device": "A ribbed glass pane slides over the picture, breaks a word into upright strips and lets it become whole again on the other side.",
+   "look": "A soft colour field behind, clear vertical ribs, one large bold word, small sharp type outside the glass.",
+   "pattern": "Colour strips nobody can read; pane moves off and the word is whole; pane comes back over the next word; pane narrows to a column; narrow pane rests beside the sharp logo.",
+   "rhythm": "Pane travels 20 to 30 frames, 1.5 s readable rest after each, no other movement.",
+   "fits": "Clarity, confusion to order, architecture, studio identity, new look",
+   "complexity": 2,
+   "existing_skill": null,
+   "links": [
+    {
+     "url": "https://vimeo.com/836987497",
+     "platform": "Vimeo",
+     "title": "Fluted Glass WebGL shader effect",
+     "why": "title says \"Fluted Glass\"; summary: showcase of a WebGL effect made for Owls Department"
+    },
+    {
+     "url": "https://www.behance.net/gallery/172952719/Fluted-Glass-Distortion-Owls-Department-Lab",
+     "platform": "Behance",
+     "title": "Fluted Glass Distortion, Owls Department Lab :: Behance",
+     "why": "title says \"Fluted Glass Distortion\"; summary: shader distorts camera images like peering through fluted glass"
+    },
+    {
+     "url": "https://www.behance.net/gallery/258739967/SaaS-Explainer-Video-UI-Motion-Graphics",
+     "platform": "Behance",
+     "title": "SaaS Explainer Video",
+     "why": "summary: explainer video combining purple-to-coral fluted glass gradients with kinetic typography"
+    },
+    {
+     "url": "https://www.behance.net/gallery/226359895/Glass-Commerce",
+     "platform": "Behance",
+     "title": "Glass Commerce :: Behance",
+     "why": "summary: identity with a Fresnel lens pattern that refracts colourful background gradients (radial rings, not straight ribs; motion not stated)"
+    }
+   ]
+  }
+ ],
+ "strays": [],
+ "not_found": []
+}
