@@ -113,7 +113,7 @@ export const Sheet: FC<PostersProps> = ({ film, f, under, over, children }) => {
       {state.items.map((q, n) => (
         <Fragment key={q.key}>
           <Pieces items={[q]} paint={paint} />
-          {shared.filter((s) => s.z === n).map(({ key, a, b, fill, show }) => show > 0.001 && <Within key={key} form={level(b, show)}><Within form={a}><Draw form={b} fill={paint(fill)} seam /></Within></Within>)}
+          {shared.filter((s) => s.z === n).map(({ key, a, b, fill, show }) => show > 0.001 && <Within key={key} form={level(b, show)}><Within form={a}><Draw form={b} fill={paint(fill)} seam={1.2} /></Within></Within>)}
         </Fragment>
       ))}
       {children}
