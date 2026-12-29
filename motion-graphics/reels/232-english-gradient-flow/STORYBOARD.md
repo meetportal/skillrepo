@@ -1,4 +1,4 @@
-# 232 gradient-flow, film A: "Then write whatever you like."
+# 232 gradient-flow, "Then write whatever you like."
 
 Thought: everyone polishes the words, nobody looks at where the email is sent from. Once that is right, write what you want.
 Two actors: a cursor that edits, and the full stop, the only thing in apricot. Pine field, near-white card.

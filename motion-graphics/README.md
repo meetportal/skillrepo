@@ -93,7 +93,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-movie-trailer/SKILL.md` | skill 87: a cinematic movie trailer with big title cards, full-frame film shots, theatre marquees and a closing poster |
 | `skills/motion-kite-fight/SKILL.md` | skill 88: a Sankranti rooftop kite fight at golden hour with illustrated kites, manjha spools, terraces and a painted wall call to action |
 | `skills/motion-raw/SKILL.md` | skill 89: raw print: clean plates run through a bad press, then the pages laid, thrown, burned and dealt on a real-looking desk in window light, with room for real photos |
-| `skills/motion-gradient-flow/SKILL.md` | skill 91: an elegant brand film in large, perfectly set words: a slow living gradient field against clean white cards, a cursor that directs, one full stop that carries the thought from scene to scene (reel 232) |
+| `skills/motion-gradient-flow/SKILL.md` | skill 91: an elegant brand film in large, perfectly set words: a slow living gradient field against clean white cards, a cursor that directs, one full stop that carries the thought from scene to scene |
 | `skills/motion-brief/SKILL.md` | process: the idea, structure, hook and script |
 | `skills/motion-voice/SKILL.md` | process: approved voices, takes, timing |
 | `skills/motion-sound/SKILL.md` | process: a bed cut to the reel, sound cues, the mix |
@@ -299,6 +299,8 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `65-hinglish-desktop-fix` | Hinglish | motion-retro-desktop | rework of 19 on its voice-over: errors everywhere, then setup sorted |
 | `225-english-raw-print` | English | motion-raw | is your domain burning, on the voice-over of reel 20: the print falls apart with the domain, then comes back into register |
 | `226-english-desk-print` | English | motion-raw | the pages of 225 thrown, burned, piled and dealt on a real-looking desk, filmed like a phone clip |
+| `232-english-gradient-flow` | English | motion-gradient-flow | a cursor edits the words, then follows the full stop to where they are sent from; voice cut from earlier recordings |
+| `233-english-gradient-flow` | English | motion-gradient-flow | knock, knock: a stranger at the door until the setup is done; no voice |
 
 ## v2 (current)
 
@@ -397,7 +399,7 @@ EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel65/entry.ts MUSIC=studio/publi
 
 Every `motion-*` skill can make new reels with a different idea. The steps are the same for all of them; the skill tells you which scenes and components to use.
 
-1. Start from the style's reference reel (any of 05 to 65) or its starter (`bento-grid`, `clay-stopmotion`, `comic-page`, `evidence-board`, `fable-book`, `gps-reroute`, `infinite-zoom`, `instruction-manual`, `launch-film`, `lock-screen`, `marble-jar`, `metro-map`, `neon-sign`, `newsprint`, `one-shape`, `pixel-quest`, `pocket-pet`, `receipt-printer`, `recipe`, `red-pen`, `search-bar`, `shadow-puppets`, `shell-game`, `slot-machine`, `sorting-line`, `split-flap`, `sports-broadcast`, `stained-glass`, `stock-ticker`, `tier-list`, `time-freeze`, `tower-stack`, `type-tunnel`, `vital-signs`, `warmup-calendar`, `weather-map`, `word-guess`, `xray-scanner`). This copies its code and gives the new reel its own id and composition (to copy a video someone likes instead, follow `skills/motion-replicate/SKILL.md`):
+1. Start from the style's reference reel (any of 05 to 65) or its starter (`bento-grid`, `clay-stopmotion`, `comic-page`, `evidence-board`, `fable-book`, `gps-reroute`, `gradient-flow`, `infinite-zoom`, `instruction-manual`, `launch-film`, `lock-screen`, `marble-jar`, `metro-map`, `neon-sign`, `newsprint`, `one-shape`, `pixel-quest`, `pocket-pet`, `receipt-printer`, `recipe`, `red-pen`, `search-bar`, `shadow-puppets`, `shell-game`, `slot-machine`, `sorting-line`, `split-flap`, `sports-broadcast`, `stained-glass`, `stock-ticker`, `tier-list`, `time-freeze`, `tower-stack`, `type-tunnel`, `vital-signs`, `warmup-calendar`, `weather-map`, `word-guess`, `xray-scanner`). This copies its code and gives the new reel its own id and composition (to copy a video someone likes instead, follow `skills/motion-replicate/SKILL.md`):
    ```bash
    python3 tools/new_reel.py --from 16 --id 22-english-warmup-collage --comp WarmupCollage
    python3 tools/new_reel.py --from split-flap --id 22-english-delivery-board --comp DeliveryBoard

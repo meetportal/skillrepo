@@ -7,7 +7,7 @@ description: Make an elegant brand film (1080x1920, 30 fps, 18 to 28 s) in Remot
 
 > `motion-brief`, `motion-voice`, `motion-sound` and `motion-review` hold. `motion-build` holds except where this file differs: here empty space is wanted, a soft gradient field is wanted, there is no physical world, and the film ends on a designed brand lock-up.
 
-Examples: `reels/232-english-gradient-flow` (voice, one long space, pine and apricot) and, if merged, `reels/233-english-gradient-flow` (no voice). Starter: `studio/src/v4/starter-gradient-flow/`. Commands: `ENGINE-READY.md` beside this file.
+Examples: `reels/232-english-gradient-flow` (voice, one long space, pine and apricot) and `reels/233-english-gradient-flow` (no voice, electric blue; it was cut before the kit was ready and runs on its own small code, so take ideas from it and structure from reel 232). Starter: `studio/src/v4/starter-gradient-flow/`. Kit: `studio/src/v4/kits/gradient-flow/` (`index.tsx` parts, `ease.ts` curves, `type.tsx` outlines, `field.tsx` ground). Commands: below.
 
 ## When to use, and when not
 
@@ -109,12 +109,38 @@ Taken by the client's references, never repeat: a bin that eats labels, an eye t
 
 1. Thought and copy; voice; frame list in `timing.ts`.
 2. Three or four stills at full size: opening, signature moment, a card, the end. If they would not hang on a wall, redesign now.
-3. Copy the starter to `studio/src/v4/reel<NN>/`, change the composition id and the frame count in `entry.ts`, build scene by scene, a sheet of stills after each.
+3. `python3 tools/new_reel.py --from gradient-flow --id <NN>-english-<slug> --comp <Name>` copies the starter to `studio/src/v4/reel<NN>/`. Set the frame count in `entry.ts`, build scene by scene, a sheet of stills after each.
 4. `reels/<id>/film.json`: every text with its frames and box, grounds, bed, sounds. Run `flow_check.py` and `flow_sound.py`.
 5. Draft: `tools/flow_render.sh <entry> <Comp> <frames> <id> <name> draft`. Look at a sheet of 4 to 6 frames a second and at every transition. Run `flashes.py`.
 6. A fresh critic with stills, sheet and the nine rules above. Fix. Final render with the same script, critic again.
 
 Honest times on 4 cores without a graphics card: twenty stills 20 s with JOBS=4, 35 s with JOBS=2, draft about 2 minutes, final with both copies about 7. A film takes 1 to 3 hours, most of it looking and moving things by a few frames.
+
+## Commands and kit notes
+
+```bash
+cd motion-graphics
+(cd studio && bun install)
+python3 -m venv .venv && .venv/bin/pip install numpy scipy pillow opencv-python-headless fonttools brotli uharfbuzz
+export REMOTION_BROWSER=/opt/pw-browsers/chromium-*/chrome-linux64/chrome     # write the real path, not the star
+
+# stills, about 0.3 s each after the bundle
+(cd studio && JOBS=4 SCALE=0.5 node stills.mjs src/v4/starter-gradient-flow/entry.ts StarterGradientFlow /tmp/s 0,30,60,90,120)
+# check, sound, picture
+.venv/bin/python tools/flow_check.py reels/<id>/film.json [film.mp4]
+.venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<id>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
+tools/flow_render.sh src/v4/<reel>/entry.ts <Comp> <frames> <id> <file name> [draft]      # needs out/v4/<id>_mix.wav for the final
+# sheets
+montage /tmp/s/*.jpg -tile 8x -geometry 216x+4+4 /tmp/sheet.png
+ffmpeg -i out/v4/<id>_draft.mp4 -t 7 -vf "fps=6,scale=230:-1,tile=11x4" -frames:v 1 /tmp/sheet.png
+.venv/bin/python tools/flashes.py out/v4/<id>_draft.mp4     # must list no flashes
+```
+
+- Type is outlines, not browser text: `layout()` gives exact ink edges, `Type` draws, `boxOf()` measures a selection box, `stopOf()` gives the full stop as a loose dot.
+- `Field` takes `t` (position on the drift): add `glide()` terms to hurry it before a change. `lift` darkens or brightens, `warm` with `sun` puts a glow into it.
+- `Field` is a canvas, not SVG: it stands beside `Stage`, never inside. To open a box into the field, put `Field` into an `AbsoluteFill` with `clipPath: inset(top right bottom left)` mixed from the box to -40 px, one `Stage` below, one above. Run past the frame edge: `glide` has a long tail and leaves a hairline.
+- The outlines hold western European letters, quotes and dashes. A missing sign stops the render with its name.
+- `film.json`: `{"frames":600,"rest_from":520,"texts":[{"say":"We draw less.","in":2,"out":56,"size":96,"box":[128,480,720,881]}],"grounds":[["card",0],["field",60]],"bed":[],"sounds":[]}`. `rest_from` is when the last information is in place, `last` on a text is when its last spoken word appears. No digits in `say`, `size` 44 or more. Sounds and bed: see the head of `tools/flow_sound.py`.
 
 ## Traps
 
@@ -125,9 +151,9 @@ Honest times on 4 cores without a graphics card: twenty stills 20 s with JOBS=4,
 - An italic word bent on a curve looks broken; bend upright letters, seven or more of them.
 - Everything on the voice's beat and nothing between: let the actor fill a pause.
 - **Colour and peak on the delivery file.** Compare a patch of the finished film with the still: the renderer writes bt601, and relabelling it as bt709 turned every green teal. Measure true peak after the AAC encode, not on the mix. `flow_render.sh` handles both; look anyway.
+- Text measured in the browser before its font is loaded is spaced wrongly on the first frame of each tab, so it shows up at random. Outlines avoid this; with browser text render nothing until the face is ready.
 - Banding shows in the small copy first, in the darkest third. Keep the grain, use `aq-mode=3`.
 - A cursor that covers the word it clicks: click beside the text. A ripple through letters looks like a scratch: rings go behind type or away.
-
 - Two arrivals at once at the end. Order: address, then name, then offer. The critic of reel 232 could not see its best idea until everything else waited.
 - A warm glow left under the brand card turns to mud and steals the accent. Let it fade before the name comes.
 - A layer that changes from clipped to whole in one frame reads as a swap. Fade the hidden half in over 6 frames.

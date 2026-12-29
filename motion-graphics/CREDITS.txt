@@ -31,7 +31,7 @@ FONTS AND ICONS
 - Playfair Display and UnifrakturMaguntia, SIL Open Font License 1.1 (studio/public/fonts/news-*, newsprint skill)
 - Lucide mail and other icons, ISC (studio/public/logos/ISC-Lucide.txt)
 
-MOTION-GRADIENT-FLOW (reel 232)
+MOTION-GRADIENT-FLOW (reels 232 and 233)
 - Instrument Sans and Hanken Grotesk, SIL Open Font License 1.1 (studio/public/fonts/flow-*, npm @fontsource-variable); the outline files in studio/src/v4/kits/gradient-flow are made from them
 - Voice: lines cut from the recorded tracks of reels 69, 99 and 123 (Brian); all sounds and the bed are made by tools/flow_sound.py
 
