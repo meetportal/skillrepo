@@ -14,7 +14,7 @@ const never = (f: number): Partial<Hang> => {
   const t = f - T.fall, home = slot(0);
   if (t <= 0) return {};
   const down = fall(f, T.fall + HANGS, LANDS - HANGS), tip = soft(f, T.fall + LANDS, 9);
-  return { y: home.y + down * (1660 - home.y), turn: 14 * (1 - Math.exp(-t / 11) * Math.cos(t / 4.2)) - 6 * tip, x: home.x + 10 * down };
+  return { y: home.y + down * (1660 - home.y), turn: 12 * (1 - Math.exp(-t / 11) * Math.cos(t / 4.2)) - 5 * tip, x: home.x + 10 * down };
 };
 export const Film: FC<{ f: number }> = ({ f }) => {
   if (f < T.wall || f >= T.into + 24) return <Posters film={film} f={f} />;
