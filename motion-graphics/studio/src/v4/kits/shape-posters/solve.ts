@@ -257,9 +257,12 @@ export const stateAt = (film: Film, f: number): State => {
   const a = film.posters[i - 1]!, len = b.len ?? 20, keep = !!a.exchange && a.exchange.region === b.exchange?.region;
   const items = moves.map((m) => {
     const at = b.at + m.delay, t = run(b.ease, f, at, len), done = f >= at + len;
-    const one = done && m.id && !m.ground ? rest.find((s) => s.shape.id === m.id) : undefined;
-    const alone = one && moves.filter((q) => q.id === m.id).length === 1;
-    let form = mixForm(m.from, m.to, t), dx = m.to.x - m.from.x, dy = m.to.y - m.from.y;
+    const here = m.id && !m.ground ? rest.find((s) => s.shape.id === m.id) : undefined;
+    const single = !!here && moves.filter((q) => q.id === m.id).length === 1;
+    const one = done ? here : undefined, alone = one && single;
+    // an act that starts while its shape is still on the way moves the goal, so the two run into each other without a jump
+    const to = single && here && m.to.turn === 0 && here.shape.turn === 0 ? { ...m.to, x: here.shape.x, y: here.shape.y, w: here.shape.w, h: here.shape.h, r: here.shape.r, hole: here.shape.hole } : m.to;
+    let form = mixForm(m.from, to, t), dx = to.x - m.from.x, dy = to.y - m.from.y;
     if (b.path === "grid" || b.path === "grid-y") {
       const first = run(b.ease, f, at, len * 0.62), last = run(b.ease, f, at + len * 0.38, len * 0.62);
       form = b.path === "grid" ? { ...form, x: m.from.x + dx * first, y: m.from.y + dy * last } : { ...form, x: m.from.x + dx * last, y: m.from.y + dy * first };

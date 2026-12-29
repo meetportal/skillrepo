@@ -26,3 +26,13 @@ tools/flow_render.sh src/v4/reel247/entry.ts ShapePostersB <frames> <id> <file n
 - `spin: 1` or `-1` forces a quarter turn. `len: 0` is a hard cut. `events(film)` in the kit gives contact frames for the sound.
 - `exchange`: shapes should stand clear of the edge at the start and the end of that poster.
 - Missing something? Write it in the kit folder in general form and name it in `reels/<id>/ENGINE-ISSUES.md`.
+
+## Changes since, please merge `claude/shape-posters` before your final render
+
+- Lead's film 246 is delivered; C's parts (`zoomed`, `gate`, `unbitten`, `tempo`) are in this branch.
+- **An act that starts while its shape is still on the way no longer jumps.** Film C: disc `m0` jumped from the block to the middle at frame 131 to 132, with this version it travels.
+- `tools/flow_render.sh` bundles once and restarts a piece that hangs (one of mine hung for seven minutes). A final now takes about two minutes.
+- `poster_check.ts` ignores shapes that are still moving in the last frame, and finds acts without a shape.
+- `flow_check.py --flat` allows a last picture that stands still.
+- Shapes leaving or entering by the same side at the same time move as one block; they stay in their layer (put a floor last and things sink behind it). Text with its own `out` may stay over several posters. `delay`, `melt` on shapes. `tools/voice_onsets.py`.
+- `SKILL.md` is complete: read "The look", "Traps", "Devices". Taken by 246: two fields with marbles, hail, the stair of discs, the stop that falls out of a large disc.
