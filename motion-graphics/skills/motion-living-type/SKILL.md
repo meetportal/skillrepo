@@ -119,7 +119,7 @@ Not to be used, they belong to the references: letters breaking up under gravity
 - `science` Science Gothic (wght 100 to 900, wdth 50 to 200): technical, square dots, widest range, best for width and blocks with few letters. `roboto` Roboto Flex (100 to 1000, 25 to 151): neutral, best for packed blocks. `google` Google Sans Flex (1 to 1000, 25 to 151): round, friendly, thinnest hairline, best for weight. Slant -10 to 0 in all three.
 - Another open licence variable face: files and licence into `studio/public/fonts`, then `tools/living_outlines.py` (it prints the largest error against the real font; stay under 9), then a line in `FACES` and `FaceName` in `letters.ts`. It needs a width axis that at least doubles the width.
 - Two films do not share a face or a palette. Ground: a tinted neutral or one strong flat colour, never `#FFFFFF`. Ink: nearly black in a hue. Used: warm grey and near black with green; hot pink and blush with plum; powder blue and chocolate with coral.
-- Look at every key word at full size. `pairs` corrects single pairs: `{ "y.": 0.03 }`.
+- Look at every key word at full size. `pairs`, a field of the look, corrects single pairs: `{ "y.": 0.03 }`.
 
 ## Kit
 
@@ -140,12 +140,12 @@ Rows. `fitRow`, `standRow`, `holeRow` give `{ row, look, per, ok }`, take `.row`
 
 Drawing and moving:
 
-- `Word`: `text` and a `row`, or `text` and a look with `size`. `align="l"` puts the left ink edge on x, `c` the middle (default), `r` the right edge. `in={{ at, kind, step }}`: `at` is a frame, or a list, one frame for each word (for each letter with `type`, `rise` and `letter`); `step` is 3 frames between words, 1.5 between letters. `out={{ at, kind, len }}` cuts unless told `fade` or `up`. `hide` letters by index; `as` keeps room for a longer text; `floor` hides what is under the baseline, a number puts that edge so many px lower (descenders need 0.27 of the size); `roof`; `ink={(i, ch) => colour}`; `spread`; `set` (picture, not to be read), `touch` (overlap is meant).
+- `Word`: `text` and a `row`, or `text` and a look with `size`. `align="l"` puts the left ink edge on x, `c` the middle (default), `r` the right edge. `in={{ at, kind, step }}`: `at` is a frame, or a list, one frame for each word (for each letter with `type`, `rise` and `letter`); `step` is 3 frames between words, 1.5 between letters. After its own frame a letter needs 12 frames to settle with `rise`, `letter` and `word` (standing by eye after 8), none with `cut` and `type`: the last one plus 8 is your `rest_from`. `out={{ at, kind, len }}` cuts unless told `fade` or `up`. `hide` letters by index; `as` keeps room for a longer text; `floor` hides what is under the baseline, a number puts that edge so many px lower (descenders need 0.27 of the size); `roof`; `ink={(i, ch) => colour}`; `spread`; `set` (picture, not to be read), `touch` (overlap is meant).
 - `dot={(i, ch) => ({ fill, dx, dy, o })}` is asked for every i, j, ! and stop. `o: 0` for all hides them all; test `i` for one.
 - In `act`: `leaveRow arrive wait lean duck fall drop hop nudge topple` for one letter, `pullOut` and `pullIn(f, at, i, n, dist)` for a row like coupled carriages, `landAt(f, hit, dist)` touches down exactly on `hit`, `both(...)` joins. Times: `soft(f, at, length)`, `glide(f, at, length)`, `leave(f, at, length)`, but `hand(f, from, to)` and `lin(f, from, to)`.
 - `inkOf(row, i, x, y, align)` gives `x0 x1 y0 y1 cx cy w h` of a letter, `dotOf` with the same arguments `x y r` of a stop or i dot, `counterOf` `d dx dy cx cy` of a hole: the next thing starts there.
 - `Stop x y r look fill`: one stop, r as `dotOf` gives it. `TravellingStop f look fill min seats` takes it through the film: `seats={[{ at: 0, seat: dotOf(a, 5, x, y, "l") }, { at: 80, len: 16, arc: 90, seat: dotOf(b, 7, x, y, "l") }]}`; seats may be computed again in every frame when a row moves. Hide the stop in the words, and look whether its way crosses a letter.
-- `Carry f a={{ row, x, y }} b={{ row, x, y }} pairs={[{ from: 1, to: 0, t }]} fill`: x is the left ink edge; hide those letters in both words until t is 1. A pair may also have `arc` (px it is lifted on its way, negative goes below: give letters that pass each other opposite signs), `tx` (its own timing sideways), `into` and `m` (turns into another letter). `dot` colours the dot of a carried i. `Thin f at row letters x y fill` lets letters nobody needs lose their weight.
+- `Carry f a={{ row, x, y }} b={{ row, x, y }} pairs={[{ from: 1, to: 0, t }]} fill`: x is the left ink edge; hide those letters in both words until t is 1. A pair may also have `arc` (px it is lifted on its way, negative goes below: give letters that pass each other opposite signs), `tx` (its own timing sideways), `m` (letters that differ flow into each other along with `t`; `m`, 0 to 1, gives that its own timing). `dot` colours the dot of a carried i. `Thin f at row letters x y fill len` lets letters nobody needs lose their weight where they stand; they are gone after `len` frames (8). x is again the left ink edge.
 - `Flood f at x y r color len`: from radius r over the frame in len frames (16); it stays as the new ground, so nothing else has to be cut, and what follows is drawn as its children or after it. Draw the same word outside and inside in two inks. To light a counter first, fill `counterOf(...).d` with the accent under `translate(dx dy)`.
 - Everything stands in one SVG of 1080 by 1920: any part may stand in a `<g transform=...>`, for a zoom use `zoomTo(t, x, y, from, to)` as its transform. A whole `Block` may be scaled like that.
 - `Scene name="..."` round each picture: the check reports by that name. `Stage`, `Camera`, `Ground`, `zoomTo`, `track` belong to the same import.
@@ -162,7 +162,7 @@ Drawing and moving:
 cd motion-graphics
 (cd studio && bun install)
 python3 -m venv .venv && .venv/bin/pip install numpy scipy pillow opencv-python-headless fonttools brotli uharfbuzz
-export REMOTION_BROWSER=/opt/pw-browsers/chromium-*/chrome-linux64/chrome     # write the real path, not the star
+export REMOTION_BROWSER=/opt/pw-browsers/chromium-*/chrome-linux64/chrome     # write the real path, not the star; set both exports again in every new shell
 mkdir -p /tmp/pub && cp -r studio/public/fonts /tmp/pub/ && export PUBLIC_DIR=/tmp/pub     # all this skill needs of 690 MB
 # look at the starter once, then make your own reel from it
 (cd studio && JOBS=4 SCALE=0.5 node stills.mjs src/v4/starter-living-type/entry.ts StarterLivingType /tmp/starter 24,88,135,165,200,250,300,315,350,396,440)
@@ -192,7 +192,7 @@ tools/flow_render.sh src/v4/reel<NN>/entry.ts <Name> <frames> <id> <file name>
 
 `--scene` is for a short scene; without it the check asks for 540 to 840 frames. A "No target with given id" from the probe while it closes its browsers is harmless if it says how many words it saw. Two words that lie on each other under a `Flood` are not reported.
 
-The probe does not see `Stop`, shapes of your own, or letters marked `touch`. Look at those yourself.
+The probe does not see `Stop`, shapes of your own, letters marked `touch` or letters on their way in a `Carry`, and two words are only compared by their boxes: step through every crossing. Reading time is counted for each `Scene`: a word that goes on into a second `Scene` starts again, mark it `set` there. A word inside a `Flood` that is still small shows as notches: let it start a few frames later or grow with `zoomTo`.
 
 After the draft: a sheet at 6 frames a second, every transition frame by frame, then a fresh critic who sees only sheet, stills and the rules above. Expect three rounds.
 

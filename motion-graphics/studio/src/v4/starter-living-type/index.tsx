@@ -73,7 +73,7 @@ const Hole: FC<{ f: number }> = ({ f }) => {
     </Scene>
   );
 };
-/** 378: two words share letters. The s drops out, p, a and m walk over and are redrawn on the way. */
+/** 378: two words share letters. The s drops out, t, e, a and m walk over and are redrawn on the way. Letters that differ would flow into each other. */
 const Share: FC<{ f: number }> = ({ f }) => {
   const a = fitRow("steam", { face: "roboto", size: 300 }, 900, { stem: 60 }).row, b = fitRow("team", { face: "roboto", size: 400 }, 900, { stem: 60 }).row, go = f >= 392;
   return (
