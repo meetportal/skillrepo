@@ -109,14 +109,24 @@ const Ask: FC<{ f: number }> = ({ f }) => (
 
 /* ---- 5: this volume, no, this ---- */
 const say: Look = { ...small, size: 140, wght: 360, track: -0.012 };
-const VY = [650, 814, 978];
-const VOLUME = "this volume.";
-const volume = (f: number) => setRow(VOLUME, { ...say, wght: vol(f, T.cold + 18, 360, T.coldOut) }, (i) => { const k = 1 - hand(f, T.down + (i - 5) * 1.5, T.down + 14 + (i - 5) * 1.5); return i > 4 && i < 11 && k > 0 ? { wght: mix(360, 1000, k), size: mix(140, 176, k) } : undefined; });
+const VY = [610, 774];
+/** The word comes up to its line as it gets smaller, so the three lines end evenly spaced. */
+const volY = (f: number) => mix(1000, 938, hand(f, T.down, T.down + 29));
+const VOLUME = "volume.";
+/** Fills the measure when it comes, then every letter turns itself down to the volume of the sentence. */
+const LOUDEST: Look = { ...say, size: 262, wght: 900, track: 0.004 };
+const full = fitRow(VOLUME, LOUDEST, W);
+const volume = (f: number) => setRow(VOLUME, { ...say, wght: vol(f, T.cold + 18, 360, T.coldOut) }, (i) => {
+  const k = 1 - hand(f, T.down + i * 2, T.down + 17 + i * 2);
+  if (k <= 0) return undefined;
+  const a = full.per(i, "")!, up = soft(f, T.cold + 17, 7);
+  return { wght: mix(360, mix(420, 900, up), k), size: mix(say.size, a.size!, k), wdth: mix(100, a.wdth!, k), track: mix(say.track!, full.look.track!, k) };
+});
 const Cold: FC<{ f: number }> = ({ f }) => (
   <Scene name="cold">
     <Quiet f={f} at={T.cold} until={T.coldOut} text="Cold email" y={VY[0]!} look={say} />
-    <Quiet f={f} at={T.cold + 9} until={T.coldOut} text="works at" y={VY[1]!} look={say} />
-    {f >= T.cold + 18 && <g opacity={seen(f, T.cold + 18, T.coldOut)}><Word f={f} text={VOLUME} row={volume(f)} {...say} x={L} y={VY[2]!} align="l" fill={INK} hide={[11]} /></g>}
+    <Quiet f={f} at={T.cold + 9} until={T.coldOut} text="works at this" y={VY[1]!} look={say} />
+    {f >= T.cold + 18 && <g opacity={seen(f, T.cold + 18, T.coldOut)}><Word f={f} text={VOLUME} row={volume(f)} {...say} x={L} y={volY(f)} align="l" fill={INK} hide={[6]} /></g>}
   </Scene>
 );
 
@@ -139,7 +149,7 @@ const Steps: FC<{ f: number }> = ({ f }) => (
 /* ---- 7: the name ---- */
 const NAME = "Mailinfra.", NSIZE = 204, NAMEY = 760;
 /** It comes in too loud and is turned down while the line under it says so. */
-const nameRow = (f: number) => { const t = hand(f, T.sets, T.sets + 16); return fitRow(NAME, { face: "roboto", size: NSIZE, wght: mix(920, 600, t), track: mix(0.012, -0.02, t) }, W).row; };
+const nameRow = (f: number) => { const t = hand(f, T.sets, T.sets + 16); return fitRow(NAME, { face: "roboto", size: NSIZE, wght: mix(840, 600, t), track: mix(0.03, -0.02, t) }, W).row; };
 /** A quiet row as wide as the name. */
 const Under: FC<{ f: number; at: number; until?: number; text: string; y: number; size: number; wght: number }> = ({ f, at, until, text, y, size, wght }) =>
   f < at || (until && f >= until) ? null : (
@@ -147,10 +157,10 @@ const Under: FC<{ f: number; at: number; until?: number; text: string; y: number
   );
 const Name: FC<{ f: number }> = ({ f }) => (
   <Scene name="name">
-    <Word f={f} text={NAME} row={nameRow(f)} face="roboto" size={NSIZE} x={L} y={NAMEY} align="l" fill={QUIET} dot={(i) => (i === 9 ? { fill: INK, dy: hop(f, 800, 12, 26).dy } : undefined)} />
+    <Word f={f} text={NAME} row={nameRow(f)} face="roboto" size={NSIZE} x={L} y={NAMEY} align="l" fill={QUIET} dot={(i) => (i === 9 ? { fill: INK, dy: hop(f, 814, 12, 30).dy } : undefined)} />
     <Under f={f} at={T.sets} until={T.start - 1} text="sets the volume." y={908} size={124} wght={400} />
     <Under f={f} at={T.start} text="Start free at mailinfra.co" y={892} size={90} wght={600} />
-    <Quiet f={f} at={T.pay} text="Pay only when it works." y={1008} look={{ ...small, size: 68, wght: 420 }} fill={QUIET} />
+    <Quiet f={f} at={T.pay} text="Pay only when it works." y={1016} look={{ ...small, size: 82, wght: 440 }} fill={QUIET} />
   </Scene>
 );
 
@@ -166,7 +176,7 @@ const Thread: FC<{ f: number }> = ({ f }) => {
   if (f < T.answer) { s = mixSeat(dotOf(quieter, 7, R, QY, "r"), dotOf(ask, QUESTION.length - 1, L, 600, "l"), hand(f, DOT[0]!, DOT[0]! + 16)); fill = INK; }
   else {
     s = dotOf(goRow, 5, L, GY, "l"); s = { ...s, r: s.r * soft(f, T.answer + 9, 10) };
-    if (f >= DOT[1]!) s = mixSeat(s, dotOf(volume(Math.max(f, T.cold + 32) < T.coldOut - 9 ? Math.max(f, T.cold + 32) : T.coldOut - 10), 11, L, VY[2]!, "l"), hand(f, DOT[1]!, DOT[1]! + 18));
+    if (f >= DOT[1]!) s = mixSeat(s, dotOf(volume(Math.min(Math.max(f, T.cold + 32), T.coldOut - 14)), 6, L, volY(f), "l"), hand(f, DOT[1]!, DOT[1]! + 18));
     if (f >= DOT[2]!) s = mixSeat(s, dotOf(step(Math.max(f, T.steps[4]! + 14), 4), 3, L, STEPS[4]![3], "l"), hand(f, DOT[2]!, DOT[2]! + 20));
   }
   const more = Math.max(0, (fill === HOT ? 13 * soft(f, T.answer + 9, 10) : 0) - s.r); // on its way it must stay visible, with its foot on the line
