@@ -1,0 +1,335 @@
+import { createContext, FC, ReactNode, useContext, useId } from "react";
+import { AbsoluteFill } from "remotion";
+import { layout, startX, Style, Type } from "../gradient-flow/type";
+import { chance, clamp, knob, leave, lin, mix, pressed, roll, soft, spring } from "./ease";
+import { colourIn, drop, Edit, Film, keysOf, Look, place, Say, styleOf } from "./film";
+import { Form, formAt, joinOf, lensAt, light, pathOf, stretchOf, tint } from "./form";
+
+export * from "./ease";
+export * from "./form";
+export * from "./film";
+export { layout, startX, Type } from "../gradient-flow/type";
+export type { Style } from "../gradient-flow/type";
+
+type World = { look: Look; face: string; track?: number; view: { x0: number; y0: number; x1: number; y1: number }; zoom: number };
+const World = createContext<World | null>(null);
+/** Look, typeface and the part of the world that can be seen. */
+export const useWorld = () => { const w = useContext(World); if (!w) throw new Error("put this part inside Scene"); return w; };
+
+/** Ground and camera. Everything of the film goes inside. `ground` and `lens` may be driven by hand. */
+export const Scene: FC<{ f: number; film: Film; ground?: string; lens?: [number, number, number]; children: ReactNode }> = ({ f, film, ground, lens, children }) => {
+  const [x, y, s] = lens ?? lensAt(f, film.lens);
+  const view = { x0: x - 540 / s, y0: y - 960 / s, x1: x + 540 / s, y1: y + 960 / s };
+  return (
+    <World.Provider value={{ look: film.look, face: film.face, track: film.track, view, zoom: s }}>
+      <AbsoluteFill style={{ background: ground ?? film.look.ground, overflow: "hidden" }}>
+        <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+          <g transform={`translate(540 960) scale(${s}) translate(${-x} ${-y})`}>{children}</g>
+        </svg>
+      </AbsoluteFill>
+    </World.Provider>
+  );
+};
+
+/** The bounds a filter may use: the thing itself plus `pad`, but never more than what the camera sees. */
+const useRegion = (f: { x: number; y: number; w: number; h: number }, pad: number) => {
+  const { view: v } = useWorld(), m = pad;
+  const x0 = Math.max(f.x - f.w / 2 - pad, v.x0 - m), y0 = Math.max(f.y - f.h / 2 - pad, v.y0 - m), x1 = Math.min(f.x + f.w / 2 + pad, v.x1 + m), y1 = Math.min(f.y + f.h / 2 + pad, v.y1 + m);
+  return { x: x0, y: y0, width: Math.max(1, x1 - x0), height: Math.max(1, y1 - y0), seen: x1 > x0 && y1 > y0 };
+};
+
+export type BodyProps = {
+  form: Pick<Form, "x" | "y" | "w" | "h" | "r"> & Partial<Form>;
+  /** raised: stands on the ground. well: cut in. flat: no light at all. */
+  kind?: "raised" | "well" | "flat";
+  fill?: string;
+  /** 0 at rest, 1 pushed in */
+  press?: number;
+  /** how far it stands off the ground, 1 for a control, 0.3 to 0.5 for a small part on it */
+  lift?: number;
+  /** an outline of its own, for joined forms; world coordinates, x y w h stay the bounds */
+  d?: string;
+  o?: number;
+  children?: ReactNode;
+};
+/** One surface with its material: contact shadow, wide shadow, a fill that falls off by a breath, inner light on the upper edge, one hairline. */
+export const Body: FC<BodyProps> = ({ form: q, kind = "raised", fill, press = 0, lift = 1, d, o = 1, children }) => {
+  const id = useId(), { look } = useWorld(), c = colourIn(look);
+  const col = c(fill ?? q.fill ?? (kind === "well" ? look.well ?? tint(look.body, look.ink, 0.09) : "body"));
+  const path = d ?? pathOf(q), at = d ? undefined : `translate(${q.x} ${q.y})`;
+  const L = light(col), dark = L < 0.55, u = clamp(Math.min(q.w, q.h) / 200, 0.12, 1.25) * lift * (1 - 0.62 * clamp(press));
+  const shade = tint(look.ground, "#000000", light(look.ground) < 0.4 ? 0.85 : 0.72), R = useRegion(q, 40 + 150 * u);
+  if (!R.seen || o <= 0) return null;
+  const y0 = d ? q.y - q.h / 2 : -q.h / 2, y1 = d ? q.y + q.h / 2 : q.h / 2;
+  const clip = <clipPath id={id + "c"}><path d={path} /></clipPath>;
+  if (kind === "flat") return <g opacity={o}><g transform={at}><path d={path} fill={col} /></g>{children}</g>;
+  if (kind === "well") {
+    const k = clamp(Math.min(q.w, q.h) / 100, 0.15, 1);
+    return (
+      <g opacity={o}>
+        <defs>{clip}<filter id={id + "i"} filterUnits="userSpaceOnUse" x={-q.w / 2 - 40} y={-q.h / 2 - 40} width={q.w + 80} height={q.h + 80}><feGaussianBlur stdDeviation={6 * k} /></filter></defs>
+        <g transform={at}>
+          <path d={path} fill={col} />
+          <g clipPath={`url(#${id}c)`}>
+            <path d={path} fill="none" stroke={tint(col, "#000000", 0.62)} strokeOpacity={dark ? 0.6 : 0.3} strokeWidth={12 * k} filter={`url(#${id}i)`} transform={`translate(0 ${4 * k})`} />
+            <path d={path} fill="none" stroke={tint(col, "#000000", 0.7)} strokeOpacity={0.16} strokeWidth={2.4} />
+          </g>
+        </g>
+        {children}
+      </g>
+    );
+  }
+  return (
+    <g opacity={o}>
+      <defs>
+        {clip}
+        <filter id={id + "s"} filterUnits="userSpaceOnUse" x={R.x - (d ? 0 : q.x)} y={R.y - (d ? 0 : q.y)} width={R.width} height={R.height + 60}><feGaussianBlur stdDeviation={34 * u} /></filter>
+        <filter id={id + "t"} filterUnits="userSpaceOnUse" x={R.x - (d ? 0 : q.x)} y={R.y - (d ? 0 : q.y)} width={R.width} height={R.height + 60}><feGaussianBlur stdDeviation={5 * u} /></filter>
+        <linearGradient id={id + "f"} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={y0} y2={y1}><stop offset="0" stopColor={tint(col, "#FFFFFF", dark ? 0.07 : 0.16)} /><stop offset="1" stopColor={tint(col, "#000000", dark ? 0.1 : 0.028)} /></linearGradient>
+        <linearGradient id={id + "l"} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={y0} y2={mix(y0, y1, 0.6)}><stop offset="0" stopColor="#FFFFFF" stopOpacity={(dark ? 0.34 : 0.95) * (1 - 0.5 * clamp(press))} /><stop offset="1" stopColor="#FFFFFF" stopOpacity={dark ? 0.05 : 0} /></linearGradient>
+      </defs>
+      <g transform={at}>
+        <path d={path} fill={shade} opacity={0.2 * Math.min(1, 0.4 + lift)} filter={`url(#${id}s)`} transform={`translate(0 ${26 * u})`} />
+        <path d={path} fill={shade} opacity={0.3} filter={`url(#${id}t)`} transform={`translate(0 ${5 * u})`} />
+        <path d={path} fill={`url(#${id}f)`} />
+        <path d={path} fill="none" stroke={tint(col, "#000000", 0.75)} strokeOpacity={dark ? 0.5 : 0.13} strokeWidth={1.6} />
+        <path d={path} fill="none" stroke={`url(#${id}l)`} strokeWidth={5} clipPath={`url(#${id}c)`} />
+        {press > 0 && <path d={path} fill="#000000" opacity={0.055 * clamp(press)} />}
+      </g>
+      {children}
+    </g>
+  );
+};
+
+/** How far the control is pushed in at a frame. */
+export const pressAt = (f: number, film: Pick<Film, "presses">) => (film.presses ?? []).reduce((m, p) => { const v = pressed(f, p.at, p.hold); return Math.abs(v) > Math.abs(m) ? v : m; }, 0);
+
+/** The one control: the form of this frame, its press, its words. `children` draws more into it, in world coordinates. */
+export const Control: FC<{ f: number; film: Film; kind?: BodyProps["kind"]; form?: Form; d?: string; under?: (form: Form) => ReactNode; children?: (form: Form) => ReactNode; says?: Say[] }> = ({ f, film, kind, form, d, under, children, says }) => {
+  const q = form ?? formAt(f, film.forms, colourIn(film.look)), p = pressAt(f, film), id = useId();
+  const depth = film.presses?.find((k) => f >= k.at - 3 && f <= k.at + (k.hold ?? 2) + 12)?.depth ?? 0.035;
+  if (q.o <= 0.001) return null;
+  return (
+    <g transform={`translate(${q.x} ${q.y}) scale(${1 - depth * p}) translate(${-q.x} ${-q.y})`} opacity={q.o}>
+      <Body form={q} kind={kind} press={Math.max(0, p)} d={d} />
+      <defs><clipPath id={id}>{d ? <path d={d} /> : <path d={pathOf(q)} transform={`translate(${q.x} ${q.y})`} />}</clipPath></defs>
+      <g clipPath={`url(#${id})`}>
+        {under?.(q)}
+        <Says f={f} says={says ?? film.says} form={q} film={film} />
+        {children?.(q)}
+      </g>
+    </g>
+  );
+};
+
+const ARRIVE = 9, GO = 5;
+export const Focus: FC<{ t: number; px?: number; children: ReactNode }> = ({ t, px = 14, children }) => {
+  const id = useId(), { view: v } = useWorld(), b = (1 - t) * px;
+  if (t <= 0) return null;
+  return <g opacity={clamp(t * 1.5)}>{b > 0.35 && <filter id={id} filterUnits="userSpaceOnUse" x={v.x0} y={v.y0} width={v.x1 - v.x0} height={v.y1 - v.y0}><feGaussianBlur stdDeviation={b} /></filter>}<g filter={b > 0.35 ? `url(#${id})` : undefined}>{children}</g></g>;
+};
+/** Anything drawn into the control, for as long as it is there: sharpens from `from`, is gone at `to`. Give it the frames of the words beside it. */
+export const Part: FC<{ f: number; from: number; to: number; px?: number; children: ReactNode }> = ({ f, from, to, px, children }) =>
+  f < from || f >= to ? null : <Focus t={soft(f, from - 1, ARRIVE) * (1 - leave(f, to - GO, GO))} px={px}>{children}</Focus>;
+/** The words of the control. They sharpen as the form lands and are gone before it leaves. */
+export const Says: FC<{ f: number; says: Say[]; form: Form; film: Film }> = ({ f, says, form, film }) => {
+  const c = colourIn(film.look);
+  return (
+    <>
+      {says.map((s, n) => {
+        const ats = Array.isArray(s.in) ? s.in : null, first = ats ? ats[0]! : (s.in as number);
+        if (s.own || f < first || f >= s.out) return null;
+        const colour = s.color === "quiet" ? film.look.quiet ?? tint(form.fill, film.look.ink, 0.62) : c(s.color ?? "ink");
+        const go = s.go === "cut" ? 0 : leave(f, s.out - GO, GO);
+        const lines = place(film, s, form);
+        if (s.how === "type") return <Typed key={n} f={f} edits={[{ at: first, type: s.say }]} x={lines[0]!.x} y={lines[0]!.y} side={s.side} style={lines[0]!.st} color={colour} />;
+        let w = 0;
+        const body = lines.map((l, i) => {
+          const from = w; w += l.text.split(" ").length;
+          const words = l.text.split(" ");
+          return words.map((_, k) => {
+            const a = ats ? ats[Math.min(from + k, ats.length - 1)]! : first;
+            const t = s.how === "cut" ? 1 : soft(f, a - 1, ARRIVE);
+            if (f < a) return null;
+            const start = words.slice(0, k).join(" ").length + (k ? 1 : 0), hide = [...l.text].map((_, j) => j).filter((j) => j < start || j >= start + words[k]!.length);
+            const el = <Type key={`${i}-${k}`} f={f} text={l.text} x={l.x} y={l.y + (s.how === "rise" ? (1 - soft(f, a, 12)) * 0.32 * s.size : 0)} align={l.align} {...l.st} fill={colour} hide={hide} />;
+            return s.how === "rise" ? <g key={`${i}-${k}`} opacity={lin(f, a - 1, a + 4)}>{el}</g> : <Focus key={`${i}-${k}`} t={t} px={s.size * 0.12}>{el}</Focus>;
+          });
+        });
+        return s.go === "up" ? <g key={n} opacity={1 - go} transform={`translate(0 ${-go * s.size * 0.5})`}>{body}</g> : go > 0 ? <Focus key={n} t={1 - go} px={s.size * 0.1}>{body}</Focus> : <g key={n}>{body}</g>;
+      })}
+    </>
+  );
+};
+
+/** Two forms in one skin. While they are near each other a neck joins them; drive x and w to split or merge. */
+export const Pair: FC<{ a: Form; b: Form; k?: number; press?: number; fill?: string; children?: ReactNode }> = ({ a, b, k = 90, press, fill, children }) => {
+  const x0 = Math.min(a.x - a.w / 2, b.x - b.w / 2), x1 = Math.max(a.x + a.w / 2, b.x + b.w / 2), y0 = Math.min(a.y - a.h / 2, b.y - b.h / 2), y1 = Math.max(a.y + a.h / 2, b.y + b.h / 2);
+  return <Body form={{ x: (x0 + x1) / 2, y: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0, r: Math.min(a.h, b.h) / 2, fill: fill ?? a.fill }} d={joinOf(a, b, k)} press={press}>{children}</Body>;
+};
+
+/** A switch. `flips` are the frames it turns over; it starts off, or on with `start`. The knob stretches while it travels. */
+export const Toggle: FC<{ f: number; x: number; y: number; w: number; h?: number; flips: number[]; start?: 0 | 1; live?: string; children?: (v: number) => ReactNode }> = ({ f, x, y, w, h = w * 0.56, flips, start = 0, live = "live", children }) => {
+  const { look } = useWorld();
+  const v = toggleAt(f, flips, start), go = flips.reduce((m, a) => m + (knob(f + 1, a) - knob(f - 1, a)), 0), gap = h * 0.08, k = h - 2 * gap, ww = k * (1 + 0.55 * clamp(go, 0, 0.6));
+  const off = look.well ?? tint(look.body, look.ink, 0.2), kx = mix(x - w / 2 + gap + ww / 2, x + w / 2 - gap - ww / 2, v);
+  return (
+    <g>
+      <Body form={{ x, y, w, h, r: h / 2 }} kind="well" fill={tint(off, colourIn(look)(live), clamp(v))} />
+      <Body form={{ x: kx, y, w: ww, h: k, r: k / 2 }} fill={light(look.body) > 0.6 ? look.body : "#F4F2EE"} lift={0.45}>{children?.(v)}</Body>
+    </g>
+  );
+};
+export const toggleAt = (f: number, flips: number[], start: 0 | 1 = 0) => flips.reduce((v, a, i) => mix(v, (start + i + 1) % 2, knob(f, a)), start as number);
+
+/** A slider: cut-in track, live fill, knob. `v` 0 to 1 comes from the film. */
+export const Slider: FC<{ x: number; y: number; w: number; v: number; h?: number; r?: number; fill?: string; press?: number }> = ({ x, y, w, v, h = 26, r = 46, fill = "live", press = 0 }) => {
+  const { look } = useWorld(), kx = x - w / 2 + r + (w - 2 * r) * v, fw = Math.max(h, kx - (x - w / 2));
+  return (
+    <g>
+      <Body form={{ x, y, w, h, r: h / 2 }} kind="well" />
+      <Body form={{ x: x - w / 2 + fw / 2, y, w: fw, h, r: h / 2 }} kind="flat" fill={fill} />
+      <Body form={{ x: kx, y, w: 2 * r * (1 + 0.1 * press), h: 2 * r * (1 + 0.1 * press), r: r * 1.1 }} fill={light(look.body) > 0.6 ? look.body : "#F4F2EE"} lift={0.6} />
+    </g>
+  );
+};
+
+export type Stop = { at: number; to: number; len?: number };
+export const wheelAt = (f: number, stops: Stop[], start = 0) => stops.reduce((p, s) => mix(p, s.to, roll(f, s.at, s.len)), start);
+/** The frames on which a value passes the middle, for one tick each. */
+export const clicksOf = (stops: Stop[], start = 0) => { const out: number[] = []; const end = Math.max(...stops.map((s) => s.at + (s.len ?? 26))); for (let f = 1; f <= end; f++) if (Math.round(wheelAt(f, stops, start)) !== Math.round(wheelAt(f - 1, stops, start))) out.push(f); return out; };
+/** A wheel of words. Values lie on a drum: neighbours are flatter and paler. `open` 0 shows only the chosen one. x is the centre, or the left edge with align "l". */
+export const Wheel: FC<{ f: number; x: number; y: number; items: string[]; stops: Stop[]; start?: number; row?: number; open?: number; style: Style; color?: string; pick?: string; align?: "c" | "l" | "r" }> = ({ f, x, y, items, stops, start = 0, row, open = 1, style, color = "ink", pick, align = "c" }) => {
+  const { look, face } = useWorld(), c = colourIn(look), st = { font: face, ...style }, p = wheelAt(f, stops, start), h = row ?? style.size * 1.35, step = 0.42, R = h / Math.sin(step);
+  return (
+    <g>
+      {items.map((t, i) => {
+        const a = (i - p) * step;
+        if (Math.abs(a) > 1.45) return null;
+        const near = 1 - clamp(Math.abs(i - p)), o = mix(near, Math.pow(Math.cos(a), 2) * (0.24 + 0.76 * near), open);
+        if (o < 0.01) return null;
+        return <g key={i} transform={`translate(${x} ${y + Math.sin(a) * R * mix(0.72, 1, open)}) scale(${mix(1, 0.94, 1 - near)} ${Math.cos(a)})`} opacity={o}><Type f={f} text={t} x={0} y={drop(t, st)} align={align} {...st} fill={pick ? tint(c(color), c(pick), near) : c(color)} /></g>;
+      })}
+    </g>
+  );
+};
+
+/** A ring that fills from the top. The unfilled part stays as a faint track. */
+export const Ring: FC<{ x: number; y: number; r: number; v: number; w?: number; color?: string; track?: number; from?: number }> = ({ x, y, r, v, w = 14, color = "live", track = 0.13, from = 0 }) => {
+  const { look } = useWorld(), c = colourIn(look)(color), L = 2 * Math.PI * r;
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${-90 + 360 * from})`} fill="none" strokeWidth={w}>
+      {track > 0 && <circle r={r} stroke={look.ink} strokeOpacity={track} />}
+      {v > 0.002 && <circle r={r} stroke={c} strokeLinecap="round" strokeDasharray={v >= 0.999 ? undefined : `${L * v} ${L}`} />}
+    </g>
+  );
+};
+
+type Cell = { ch: string; id: number };
+const typedAt = (f: number, keys: ReturnType<typeof keysOf>, base: string) => {
+  let cells: Cell[] = [...base].map((ch, id) => ({ ch, id })), at = cells.length, id = cells.length, last = -99;
+  for (const k of keys) {
+    if (k.f > f) break;
+    if (k.do === "to") at = k.to;
+    else if (k.do === "type") { cells = [...cells.slice(0, at), { ch: k.ch, id: id++ }, ...cells.slice(at)]; at++; }
+    else if (at > 0) { cells = [...cells.slice(0, at - 1), ...cells.slice(at)]; at--; }
+    last = k.f;
+  }
+  return { cells, at, last };
+};
+/** What stands in the field at a frame. */
+export const textAt = (f: number, edits: Edit[], base = "", seed = 1) => typedAt(f, keysOf(edits, seed), base).cells.map((c) => c.ch).join("");
+/** A line that a hand writes, corrects or fills in. `base` is there from the start; edits type, erase, or put the caret somewhere. Letters behind the caret glide aside. */
+export const Typed: FC<{ f: number; edits: Edit[]; base?: string; x: number; y: number; side?: "l" | "c" | "r"; style: Style; color?: string; caret?: string | null; seed?: number; caretFrom?: number; caretTo?: number; paint?: (i: number, ch: string, id: number) => string | undefined }> = ({ f, edits, base = "", x, y, side = "l", style, color = "ink", caret = "live", seed = 1, caretFrom = 0, caretTo = 1e9, paint }) => {
+  const { look, face } = useWorld(), c = colourIn(look), st = { font: face, ...style }, keys = keysOf(edits, seed);
+  const pose = (g: number) => {
+    const s = typedAt(g, keys, base), text = s.cells.map((q) => q.ch).join("");
+    const pos = new Map<number, number>(); let cx = x;
+    if (text.trim()) {
+      const l = layout(text, st), left = startX(l, x, side, false);
+      l.glyphs.forEach((q) => pos.set(s.cells[q.i]!.id, left + q.x));
+      const before = l.glyphs.filter((q) => q.i < s.at), b = before[before.length - 1], air = style.size * 0.08, spaces = b ? s.at - 1 - b.i : s.at;
+      cx = (b ? left + b.x1 + air : left + l.x0 - air) + spaces * style.size * 0.24;
+      const after = l.glyphs.find((q) => q.i >= s.at);
+      if (b && after && !spaces) cx = left + (b.x1 + after.x0) / 2;
+    }
+    return { s, text, pos, cx };
+  };
+  const now = pose(f), past = [f - 1, f - 2].map(pose), l = now.text.trim() ? layout(now.text, st) : null;
+  // How far a letter lags behind its place. A letter that is new shares the lag of the one before it, so nothing overlaps.
+  const lag = (id: number) => { const v = now.pos.get(id); if (v === undefined) return undefined; const q = past.map((p) => p.pos.get(id)); return q.every((n) => n === undefined) ? undefined : q.reduce<number>((m, n) => m + ((n ?? v) - v) / 3, 0); };
+  const lags = now.s.cells.map((q) => lag(q.id));
+  const lagAt = (i: number) => { for (let k = i; k >= 0; k--) if (lags[k] !== undefined) return lags[k]!; return 0; };
+  const idle = f - now.s.last, on = idle < 14 || Math.floor((idle - 14) / 15) % 2 === 1, h = style.size * 0.98;
+  return (
+    <g>
+      {l?.glyphs.map((q) => { const id = now.s.cells[q.i]!.id; return <path key={id} d={q.d} fill={c(paint?.(q.i, q.ch, id) ?? color)} transform={`translate(${now.pos.get(id)! + lagAt(q.i)} ${y})`} />; })}
+      {caret && f >= caretFrom && f < caretTo && on && <rect x={now.cx + lagAt(now.s.at - 1) - style.size * 0.028} y={y - h * 0.83} width={style.size * 0.056} height={h} rx={style.size * 0.028} fill={c(caret)} />}
+    </g>
+  );
+};
+
+/* Signs are three pen strokes in a box from -1 to 1. A sign that needs fewer folds the rest onto its first stroke. */
+const SIGNS = {
+  tick: [[[-0.62, 0.05], [-0.2, 0.47], [0.62, -0.42]]],
+  cross: [[[-0.5, -0.5], [0.5, 0.5]], [[0.5, -0.5], [-0.5, 0.5]]],
+  plus: [[[-0.62, 0], [0.62, 0]], [[0, -0.62], [0, 0.62]]],
+  minus: [[[-0.62, 0], [0.62, 0]]],
+  up: [[[-0.5, -0.12], [0, -0.62], [0.5, -0.12]], [[0, -0.6], [0, 0.64]]],
+  right: [[[0.12, -0.5], [0.62, 0], [0.12, 0.5]], [[0.6, 0], [-0.64, 0]]],
+  down: [[[-0.5, 0.12], [0, 0.62], [0.5, 0.12]], [[0, 0.6], [0, -0.64]]],
+  chevron: [[[-0.24, -0.5], [0.26, 0], [-0.24, 0.5]]],
+  fold: [[[-0.5, -0.24], [0, 0.26], [0.5, -0.24]]],
+  bang: [[[0, -0.64], [0, 0.16]], [[0, 0.6], [0, 0.601]]],
+  pause: [[[-0.27, -0.5], [-0.27, 0.5]], [[0.27, -0.5], [0.27, 0.5]]],
+  dots: [[[-0.6, 0], [-0.599, 0]], [[0, 0], [0.001, 0]], [[0.6, 0], [0.601, 0]]],
+  dot: [[[0, 0], [0.001, 0]]],
+  lines: [[[-0.6, -0.42], [0.6, -0.42]], [[-0.6, 0], [0.6, 0]], [[-0.6, 0.42], [0.2, 0.42]]],
+} satisfies Record<string, number[][][]>;
+export type SignName = keyof typeof SIGNS;
+const strokes = (n: SignName) => {
+  const s = SIGNS[n] as number[][][];
+  return [0, 1, 2].map((i) => {
+    const p = s[i] ?? s[0]!, L = [0];
+    for (let k = 1; k < p.length; k++) L.push(L[k - 1]! + Math.hypot(p[k]![0]! - p[k - 1]![0]!, p[k]![1]! - p[k - 1]![1]!));
+    const all = L[L.length - 1]!;
+    return Array.from({ length: 25 }, (_, q) => { const d = (q / 24) * all; let k = 1; while (k < p.length - 1 && L[k]! < d) k++; const t = (d - L[k - 1]!) / Math.max(1e-6, L[k]! - L[k - 1]!); return [mix(p[k - 1]![0]!, p[k]![0]!, t), mix(p[k - 1]![1]!, p[k]![1]!, t)] as const; });
+  });
+};
+/** One pen sign that turns into the next. `draw` 0 to 1 writes it at an even speed instead. `turn` in degrees. */
+export const Sign: FC<{ f: number; x: number; y: number; size: number; states: { at: number; sign: SignName; len?: number }[]; color?: string; w?: number; draw?: number; turn?: number; o?: number }> = ({ f, x, y, size, states, color = "ink", w = 0.15, draw = 1, turn = 0, o = 1 }) => {
+  const { look } = useWorld();
+  let cur = strokes(states[0]!.sign).map((s) => s.map((p) => [...p] as number[]));
+  for (const k of states.slice(1)) { if (f < k.at) break; const t = spring(f, k.at, k.len ?? 12, 0.03), to = strokes(k.sign); cur = cur.map((s, i) => s.map((p, q) => [mix(p[0]!, to[i]![q]![0], t), mix(p[1]!, to[i]![q]![1], t)])); }
+  const r = size / 2, n = Math.max(1, Math.round(draw * 24 * 8) / 8);
+  if (draw <= 0 || o <= 0) return null;
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${turn})`} opacity={o} fill="none" stroke={colourIn(look)(color)} strokeWidth={size * w} strokeLinecap="round" strokeLinejoin="round">
+      {cur.map((s, i) => { const m = Math.floor(n), p = s.slice(0, m + 1); if (m < 24) { const a = s[m]!, b = s[m + 1]!; p.push([mix(a[0]!, b[0]!, n - m), mix(a[1]!, b[1]!, n - m)]); } return <path key={i} d={"M" + p.map((q) => `${(q[0]! * r).toFixed(2)} ${(q[1]! * r).toFixed(2)}`).join("L")} />; })}
+    </g>
+  );
+};
+
+/** Light that runs round the edge of a form, `from` to `to` in turns from the top middle. Once in a film. */
+export const Outline: FC<{ form: Form; from: number; to: number; w?: number; color?: string; out?: number }> = ({ form, from, to, w = 6, color = "live", out = 0 }) => {
+  const { look } = useWorld(), s = { w: form.w + 2 * out, h: form.h + 2 * out, r: form.r + out };
+  if (to - from < 0.002) return null;
+  return <path d={to - from >= 0.999 ? pathOf(s) : stretchOf(s, from, to)} transform={`translate(${form.x} ${form.y})`} fill="none" stroke={colourIn(look)(color)} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />;
+};
+
+/** typing: three dots that breathe one after the other. steps: `n` dots, the first `v` of them live, the newest lands with weight. */
+export const Dots: FC<{ f: number; x: number; y: number; mode?: "typing" | "steps"; r?: number; gap?: number; n?: number; on?: number[]; color?: string; from?: number }> = ({ f, x, y, mode = "typing", r = 14, gap = r * 3.1, n = 3, on = [], color = "ink", from = 0 }) => {
+  const { look } = useWorld(), c = colourIn(look);
+  return (
+    <g>
+      {Array.from({ length: n }, (_, i) => {
+        const cx = x + (i - (n - 1) / 2) * gap;
+        if (mode === "typing") { const p = (((f - from) / 30 - i * 0.16) % 1.2 + 1.2) % 1.2, v = p < 0.6 && f >= from ? Math.sin((p / 0.6) * Math.PI) : 0; return <circle key={i} cx={cx} cy={y - v * r * 0.75} r={r} fill={c(color)} opacity={0.35 + 0.65 * v} />; }
+        const at = on[i], t = at === undefined || f < at ? 0 : spring(f, at, 12, 0.06);
+        return <g key={i}><circle cx={cx} cy={y} r={r * 0.62} fill={look.ink} opacity={0.18 * (1 - clamp(t))} />{t > 0 && <circle cx={cx} cy={y} r={r * t} fill={c("live")} />}</g>;
+      })}
+    </g>
+  );
+};
+export { chance };
+export const styleIn = styleOf;
