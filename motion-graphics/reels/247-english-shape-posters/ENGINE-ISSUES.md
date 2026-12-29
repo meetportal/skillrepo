@@ -9,5 +9,5 @@ Nothing blocks. Fixed or added in the kit folder, all in general form, old films
 - Overlaps: the shared colour popped on and off in one frame during changes and only one of several merging pieces had it; it now rises and sinks behind a level edge, on all pieces. It is also drawn directly on the upper shape instead of above everything, so a third shape can lie on it.
 - `cover` (a shape grows into the ground): a quarter in a corner of the frame stays a quarter, a door stays a door, a block grows 72 px past the frame. Before, a thin line of the old ground stood at the edge for the last frames.
 - `flow_render.sh`: `CRF=` and `DRIVE_MB=` from outside. Flat films need few bits, the normal copy came out smaller than the Drive copy.
-- Two houses on one wall sheet: give sheets whole pixels (width 306, height 544), otherwise a grey hairline shows at their lower edge.
+- Sheets on a wall: give them whole pixels (width 306, height 544), otherwise a grey hairline shows at their lower edge.
 - `flow_check.py` wants 45 frames between grounds. A run of quick posters needs 36; the brightness test covers the rest.
