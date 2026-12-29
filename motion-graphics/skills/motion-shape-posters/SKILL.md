@@ -82,6 +82,8 @@ Each once per film. "Kit" is what to write in `film.ts`.
 | Discs trade width | attention, budget | 16 | `share("s", weights, ...)` in two posters |
 | Floors change sides | two worlds | rest | two fields and two floor bars in swapped colours |
 | Full stop is a shape | the end of the argument | 8 to 15 | a small `disc` beside a word without its stop |
+| Nearer, further | from the plan to one block and back | 18 to 24 | `zoomed(shapes, k, from, to)`, same ids in both posters |
+| A wall opens | a way out, a door | 10 | `gate(id, x, y, r, side, ground)`, before the act: `unbitten(gate, side)` |
 | Hard cut to stillness | meanwhile, dry | 0 | `len: 0`; type out on the same frame is cut with it |
 
 Taken by reel 246, do not repeat: two fields with marbles, hail that becomes a pile, the stair of fifteen, the stop that falls out of a large disc.
@@ -112,10 +114,10 @@ export const film: Film = {
 };
 ```
 
-- Builders: `disc(id, cx, cy, r, fill)`, `ring(id, cx, cy, r, hole, fill)`, `half(id, cx, cy, r, side, fill)`, `quarter(id, cx, cy, r, corner, fill)` (cx, cy is the centre of the whole circle), `square(id, x, y, s, fill)`, `bar(id, x, y, w, h, fill, round?)`, `leaf(id, x, y, s, "tl" | "tr", fill)` (x, y is the top left corner), `grid(id, cols, rows, fn)`, `share(id, weights, x, y, width, fills, gap)`.
+- Builders: `disc(id, cx, cy, r, fill)`, `ring(id, cx, cy, r, hole, fill)`, `half(id, cx, cy, r, side, fill)`, `quarter(id, cx, cy, r, corner, fill)` (cx, cy is the centre of the whole circle), `square(id, x, y, s, fill)`, `bar(id, x, y, w, h, fill, round?)`, `leaf(id, x, y, s, "tl" | "tr", fill)` (x, y is the top left corner), `grid(id, cols, rows, fn)`, `share(id, weights, x, y, width, fills, gap)`, `zoomed(shapes, k, from, to)`, `gate(id, x, y, r, side, fill)`, `unbitten(gate, side)`.
 - Shape extras: `from` (id, ids, `"x*"`, `"ground"`, `"left" "right" "top" "bottom"`, `"point"`), `delay`, `spin` (quarter turns), `melt` (copies that flow instead of cut pieces).
 - Poster: `at`, `len`, `stagger`, `order` (left right top bottom near far diagonal list), `path` (straight grid grid-y arc), `ease` (swing soft glide hand fall in linear), `ground`, `groundFrom`, `leave: { id: side }`, `overlaps`, `exchange`, `still`.
-- Words: `at` one frame or one per word, `out`, `in` (rise letter cut), `big`, `mask` (seen only inside a shape), `rides` (travels with a shape), `pairs` (kerning), `set` (may leave the safe area). A line with its own `out` may stay on over several posters.
+- Words: `at` one frame or one per word, `out`, `in` (rise letter cut), `big`, `mask` (seen only inside a shape), `rides` (travels with a shape; x, y is for the shape's place before its acts), `pairs` (kerning), `set` (may leave the safe area). A line with its own `out` may stay on over several posters.
 - What the solver does without help: same id continues; the rest is matched by colour, distance and size; spare shapes split off or merge into the nearest of the same colour, or use the nearest edge. Name `from` for everything the viewer should follow, and `leave` for everything that should go.
 - Later in the list is on top. A shape that comes or goes stays between its neighbours in the list: put a floor last and things sink behind it.
 
@@ -128,7 +130,7 @@ export const film: Film = {
 
 ## Voice and sound
 
-- Voice first. `tools/voice_lines.py` cuts whole lines from recorded tracks, `tools/voice_onsets.py` gives word starts from the waveform; copy them into `at`.
+- Voice first. `tools/voice_lines.py` cuts whole lines from recorded tracks (`"tempo": 1.05` speeds a speaker up a little), `tools/voice_onsets.py` gives word starts from the waveform; copy them into `at`.
 - The shapes land on words: all on "all", the last disc on "tomorrow".
 - One dry sound per contact, tuned to one key; a row of contacts climbs a scale. Heavy things get `deep` plus `thud`. Take bed and effects away after the slam. `events(film)` in the kit lists contact frames.
 - Without a voice choose 96 to 112 beats a minute and put every contact on it; the change starts before the beat so that it lands on it.
@@ -157,7 +159,7 @@ bun tools/poster_check.ts studio/src/v4/starter-shape-posters/film.ts [--write r
 .venv/bin/python tools/voice_onsets.py studio/public/vo/<id>
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<id>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <id> <file name> [draft]
-.venv/bin/python tools/flow_check.py reels/<id>/film.json out/v4/<id>_draft.mp4 && .venv/bin/python tools/flashes.py out/v4/<id>_draft.mp4
+.venv/bin/python tools/flow_check.py reels/<id>/film.json out/v4/<id>_draft.mp4 --flat && .venv/bin/python tools/flashes.py out/v4/<id>_draft.mp4
 ```
 
 Own drawing beside the kit: `index.tsx` exports `Film: FC<{ f: number }>` that returns `<Posters film={film} f={f} under={...} over={...}>...</Posters>`; the sheet tool uses it.
