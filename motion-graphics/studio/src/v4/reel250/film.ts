@@ -8,14 +8,13 @@ export const T = {
 };
 const face = "figtree", M = { face };
 export const Y = 820;
-export const S = { all: 176, line: 98, no: 150, send: 150, day: 122, reply: 164, name: 146, free: 104, pay: 64 };
+export const S = { all: 176, line: 106, no: 150, send: 150, day: 122, reply: 164, name: 146, free: 104, pay: 70 };
 const W = (say: string, size: number, air: number) => hug(M, { say, size }, air);
 const width = (say: string, size: number) => inkWidth(say, styleOf(M, { size }));
 /** a space of the typeface at this size, from ink to ink */
 export const SPACE = 0.27;
 const pair = (a: string, b: string, size: number) => width(a, size) + SPACE * size + width(b, size);
-const sent = pair("Sent to", "everyone.", S.line), read = pair("Read by", "no one.", S.line);
-export const LEFT = 540 - sent / 2;
+const sent = width("Sent to everyone.", S.line), read = width("Read by no one.", S.line);
 export const SENDW = pair("Send", "a few", S.send), PAD = 104;
 export const GROW = 0.13;
 const day = (k: number) => ({ w: 800 + 90 * k, h: 236 + 52 * k });
@@ -65,18 +64,18 @@ export const film: Film = {
   },
   says: [
     { say: "Send all", in: 0, out: T.sent + 3, size: S.all, how: "cut" },
-    { say: "Sent to everyone.", in: T.sent + 5, out: T.read + 4, size: S.line, own: true },
+    { say: "Sent to everyone.", in: T.sent + 7, out: T.read + 4, size: S.line, own: true },
     { say: "Read by no one.", in: T.read + 8, out: T.spam + 2, size: S.line, own: true },
-    { say: "All in spam.", in: T.spam + 5, out: T.again + 2, size: S.line, dx: -9, color: "on", how: "rise" },
-    { say: "Send all", in: T.again + 5, out: T.no + 2, size: S.all },
-    { say: "No.", in: T.no + 5, out: T.open + 2, size: S.no, dx: -14 },
+    { say: "All in spam.", in: T.spam + 6, out: T.again + 2, size: S.line, dx: -9, color: "on", how: "rise" },
+    { say: "Send all", in: T.again + 7, out: T.no + 2, size: S.all },
+    { say: "No.", in: T.no + 7, out: T.open + 2, size: S.no, dx: -14 },
     { say: "Send a few", in: T.stops[2]! + 18, out: T.enough + 2, size: S.send, own: true },
-    { say: "Enough for today.", in: T.enough + 5, out: T.tue + 3, size: S.line, dx: -9, go: "up" },
+    { say: "Enough for today.", in: T.enough + 6, out: T.tue + 3, size: S.line, dx: -9, go: "up" },
     { say: "Tuesday", in: T.tue + 5, out: T.wed + 5, size: S.day, own: true },
     { say: "Wednesday", in: T.wed + 9, out: T.thu + 5, size: S.day, own: true },
     { say: "Thursday", in: T.thu + 9, out: T.sun + 5, size: S.day, own: true },
     { say: "Sunday.", in: T.sun + 16, out: T.reply + 2, size: S.day, own: true, color: "on" },
-    { say: "Someone\nreplied.", in: T.reply + 5, out: T.calm + 2, size: S.reply, lead: 1.06, color: "on" },
+    { say: "Someone\nreplied.", in: T.reply + 7, out: T.calm + 2, size: S.reply, lead: 1.06, color: "on" },
     { say: "Patience,\nbuilt in.", in: T.calm + 8, out: T.name + 2, size: S.reply, lead: 1.06, own: true },
     { say: "Mailinfra.co", in: T.name + 11, out: T.end, size: S.name, own: true, dy: -40 },
     { say: "The setup for cold email.", in: T.name + 22, out: T.end, size: S.pay, wght: 560, dy: 78 },

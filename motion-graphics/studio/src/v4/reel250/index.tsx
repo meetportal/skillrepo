@@ -5,7 +5,7 @@ import { DAYS, film, GROW, PAD, S, SENDW, SPACE, STACK, STEP, T, WALL, Y } from 
 
 const { look } = film, col = colourIn(look);
 const line = styleOf(film, { size: S.line }), big = styleOf(film, { size: S.send }), dayst = styleOf(film, { size: S.day });
-const R = 46, NIGHT = "#6A3B62", DUSK = "#E08C74";
+const R = 46, NIGHT = "#80507C", DUSK = "#E08C74";
 const PATIENCE = film.says.find((s) => s.say.startsWith("Patience"))!, NAME = film.says.find((s) => s.say === "Mailinfra.co")!;
 
 /** the whole list at once: a wall, row behind row, straight out of the frame */
@@ -44,8 +44,6 @@ export const OneControl: FC = () => {
   const dead = f >= T.spam && f < T.again + 8 ? soft(f, T.spam, 14) * (1 - soft(f, T.again, 8)) : f >= T.off && f < T.reply + 8 ? soft(f, T.off, 10) * (1 - soft(f, T.reply, 8)) : 0;
   const opened = move(f, T.open, 18) * (1 - move(f, T.fold, 16));
   const x2 = q.x - q.w / 2 + PAD + inkWidth("Send", big) + SPACE * S.send;
-  const w1 = mix(inkWidth("Sent to", line), inkWidth("Read by", line), move(f, T.read, 14));
-  const left = q.x - (q.w - 160) / 2;
   const free = formIn(film, f, "free");
   // The offer is given out like the letters: one, then the next. Each hangs on the one before by a neck until it is clear of it.
   const hangFree = f >= T.free && f < T.free + 10, nudge = pressed(f, T.nudge, 2);
@@ -66,15 +64,14 @@ export const OneControl: FC = () => {
             under={() => (
               <>
                 <linearGradient id="flood" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={q.y - q.h / 2} y2={q.y + q.h / 2}><stop offset="0" stopColor={tint(look.live, "#FFFFFF", 0.16)} /><stop offset="1" stopColor={tint(look.live, "#000000", 0.028)} /></linearGradient>
-                {f >= T.land - 2 && f < T.reply + 22 && <circle cx={540} cy={q.y - q.h / 2 - 20} r={64 + 640 * Math.pow(lin(f, T.land - 1, T.land + 12), 1.1)} fill="url(#flood)" opacity={1 - lin(f, T.reply + 14, T.reply + 22)} />}
+                {f >= T.land - 2 && f < T.reply + 22 && <circle cx={540} cy={mix(q.y - q.h / 2 - 50, q.y, soft(f, T.land - 2, 10))} r={68 + 610 * Math.pow(lin(f, T.land - 1, T.land + 13), 1.7)} fill="url(#flood)" opacity={1 - lin(f, T.reply + 14, T.reply + 22)} />}
                 {f >= T.calm - 5 && <circle cx={point.x} cy={point.y} r={point.r} fill={point.r > 60 ? "url(#flood)" : look.live} opacity={lin(f, T.calm - 5, T.calm)} />}
               </>
             )}>
             {() => (
               <>
-                <Part f={f} from={T.sent + 5} to={T.spam + 2}>
-                  <Wheel f={f} x={left} y={q.y} align="l" items={["Sent to", "Read by"]} stops={[{ at: T.read, to: 1, len: 18 }]} open={0} base="Sent to" row={176} style={line} />
-                  <Wheel f={f} x={left + w1 + SPACE * S.line} y={q.y} align="l" items={["everyone.", "no one."]} stops={[{ at: T.read + 4, to: 1, len: 20 }]} open={0} base="Sent to" row={176} style={line} />
+                <Part f={f} from={T.sent + 7} to={T.spam + 2}>
+                  <Wheel f={f} x={q.x - 9} y={q.y} items={["Sent to everyone.", "Read by no one."]} stops={[{ at: T.read, to: 1, len: 20 }]} open={0} base="Sent to" row={210} style={line} />
                 </Part>
                 <Part f={f} from={T.open + 5} to={T.enough + 2}>
                   <Type f={f} text="Send" x={q.x - q.w / 2 + PAD} y={q.y + drop("Send", big)} align="l" {...big} fill={look.ink} />
