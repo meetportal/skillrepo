@@ -10,6 +10,8 @@ export type Shape = Form & {
   fill: string;
   /** parent in the poster before: an id, several ids (merge), "ground", an edge ("left", "right", "top", "bottom") or "point" (grows in place) */
   from?: string | string[];
+  /** arrives from its own place moved by this much, units; give all parts of a thing the same and it arrives in one piece. Goes before `from` */
+  shift?: [number, number];
   /** force this many quarter turns on the way, minus turns left */
   spin?: number;
   /** extra frames before this shape starts, on top of the poster's stagger */
@@ -44,6 +46,8 @@ export const square = (id: string, x: number, y: number, s: number, fill: string
 /** Two opposite corners round: "tl" rounds top left and bottom right, "tr" the other two. x, y is the top left corner. */
 export const leaf = (id: string, x: number, y: number, s: number, axis: "tl" | "tr", fill: string) =>
   make(id, x + s / 2, y + s / 2, s, s, axis === "tl" ? [s, 0, s, 0] : [0, s, 0, s], fill);
+/** A square standing on its corner. cx, cy is the centre, h the distance from the centre to each corner: a gable, a flap, a crystal. */
+export const diamond = (id: string, cx: number, cy: number, h: number, fill: string): Shape => ({ ...make(id, cx, cy, h * Math.SQRT2, h * Math.SQRT2, [0, 0, 0, 0], fill), turn: 45 });
 /** A pattern: fn gets column, row and the id and returns a shape, or null for a gap. */
 export const grid = (id: string, cols: number, rows: number, fn: (c: number, r: number, id: string) => Shape | null): Shape[] =>
   Array.from({ length: cols * rows }, (_, i) => fn(i % cols, Math.floor(i / cols), `${id}${i % cols}_${Math.floor(i / cols)}`)).filter((s): s is Shape => !!s);
@@ -109,8 +113,8 @@ export const inside = (f: Form, px: number, py: number) => {
   const k = f.hole ?? 0;
   return hit(f.w, f.h, f.r) && !(k > 0.002 && hit(f.w * k, f.h * k, f.r.map((q) => q * k)));
 };
-/** Box on the page, quarter turns counted. */
+/** Box on the page, any turn counted (round corners ignored between the quarters). */
 export const extent = (f: Form) => {
-  const odd = Math.abs(Math.round(f.turn / 90)) % 2 === 1, w = odd ? f.h : f.w, h = odd ? f.w : f.h;
+  const a = (f.turn * Math.PI) / 180, C = Math.abs(Math.cos(a)), S = Math.abs(Math.sin(a)), w = f.w * C + f.h * S, h = f.w * S + f.h * C;
   return { x0: f.x - w / 2, y0: f.y - h / 2, x1: f.x + w / 2, y1: f.y + h / 2 };
 };
