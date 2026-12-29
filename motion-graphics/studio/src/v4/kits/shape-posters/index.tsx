@@ -3,11 +3,10 @@ import { layout, startX, Type } from "../gradient-flow/type";
 import "./faces";
 import type { Film, Words } from "./film";
 import { soft } from "./motion";
-import { extent, Form, pathOf, placeOf, U } from "./form";
-import { change, Item, State, stateAt } from "./solve";
+import { extent, Form, isDisc, pathOf, placeOf, U } from "./form";
+import { change, Item, standing, State, stateAt } from "./solve";
 
-export * from "./film";
-export * from "./form";
+export * from "./data";
 export * from "./motion";
 export * from "./solve";
 export { layout, startX, Type } from "../gradient-flow/type";
@@ -24,8 +23,9 @@ const painter = (palette: Record<string, string>, swap?: Record<string, string>)
 export const Draw: FC<{ form: Form; fill: string; sweep?: { fill: string; t: number; angle: number }; seam?: number }> = ({ form, fill, sweep, seam }) => {
   const id = useSafeId();
   if (form.w <= 0.002 || form.h <= 0.002) return null;
-  const d = pathOf(form), place = placeOf(form);
-  const path = (c: string) => <path d={d} transform={place} fill={c} fillRule="evenodd" stroke={seam ? c : undefined} strokeWidth={seam} />;
+  // straight edges get a hair of their own colour, so that two tiles that share one show no line between them
+  const d = pathOf(form), place = placeOf(form), rim = seam ?? (isDisc(form) ? undefined : 0.8);
+  const path = (c: string) => <path d={d} transform={place} fill={c} fillRule="evenodd" stroke={rim ? c : undefined} strokeWidth={rim} />;
   if (!sweep || sweep.t <= 0) return path(fill);
   const e = extent(form), R = (Math.hypot(e.x1 - e.x0, e.y1 - e.y0) / 2) * U + 2, line = 2 * R * sweep.t - R;
   const turn = `translate(${form.x * U} ${form.y * U}) rotate(${sweep.angle})`;
@@ -64,7 +64,7 @@ export const PosterType: FC<{ film: Film; f: number; i: number; w: Words; paint:
   const find = (id: string) => { const all = state.items.filter((q) => q.id === id || q.was === id); return all.length === 1 ? all[0]!.form : undefined; };
   let dx = 0, dy = 0;
   if (w.rides) {
-    const home = film.posters[i]!.shapes.find((s) => s.id === w.rides), now = find(w.rides);
+    const home = standing(film.posters[i]!, Infinity).find((s) => s.shape.id === w.rides)?.shape, now = find(w.rides);
     if (home && now) { dx = (now.x - home.x) * U; dy = (now.y - home.y) * U; }
   }
   const type = (

@@ -19,8 +19,9 @@ const offTogether = (forms: Form[], side: string): Form[] => {
   const to = forms.map((f) => off(f, side));
   if (side === "point") return to;
   const x = side === "left" || side === "right", d = to.map((t, i) => (x ? t.x - forms[i]!.x : t.y - forms[i]!.y));
-  // what already stands outside the frame does not decide how far, or which way, the others go
-  const out = forms.map((f) => { const e = extent(f); return e.x1 <= 0 || e.x0 >= COLS || e.y1 <= 0 || e.y0 >= ROWS; });
+  // what already stands beyond that edge, or passes beside the frame, does not decide how far, or which way, the others go
+  const out = forms.map((f) => { const e = extent(f); const beside = x ? e.y1 <= 0 || e.y0 >= ROWS : e.x1 <= 0 || e.x0 >= COLS;
+    return beside || (side === "left" ? e.x1 <= 0 : side === "right" ? e.x0 >= COLS : side === "top" ? e.y1 <= 0 : e.y0 >= ROWS); });
   const far = d.filter((_, i) => !out[i]).reduce((p, q) => (Math.abs(q) > Math.abs(p) ? q : p), 0);
   return forms.map((f) => (x ? { ...f, x: f.x + far } : { ...f, y: f.y + far }));
 };
@@ -116,7 +117,8 @@ const facing = (from: Form, to: Form, spin?: number): [Form, Form] => {
   return [a, best];
 };
 
-const pick = (shapes: Shape[], id: string | string[]) => shapes.filter((s) => (Array.isArray(id) ? id : [id]).some((q) => (q.endsWith("*") ? s.id.startsWith(q.slice(0, -1)) : q === s.id)));
+/** Shapes by id, in the order in which the ids are given; "x*" in the order of the poster's list. */
+const pick = (shapes: Shape[], id: string | string[]) => [...new Set([id].flat().flatMap((q) => shapes.filter((s) => (q.endsWith("*") ? s.id.startsWith(q.slice(0, -1)) : q === s.id))))];
 
 type Seen = { shape: Shape; sweep?: Item["sweep"]; busy: boolean };
 /** The shapes of a poster in frame f with its acts, once it stands. */
@@ -127,8 +129,16 @@ export const standing = (p: Poster, f: number): Seen[] => {
       const at = a.at + i * (a.step ?? 0), len = a.len ?? 14;
       if (f <= at) return;
       const cur = now.get(s.id)!;
-      const target = { ...cur.shape, ...(typeof a.to === "function" ? a.to(cur.shape, i) : a.to) };
+      const { r: round, ...rest } = (typeof a.to === "function" ? a.to(cur.shape, i) : a.to) ?? {};
+      const target: Shape = { ...cur.shape, ...rest };
+      if (typeof round === "number") { target.r = [round, round, round, round]; if (isDisc(cur.shape)) target.w = target.h = 2 * round; }
+      else if (round) target.r = round;
       const t = run(a.ease, f, at, len), done = f >= at + len;
+      if (a.tip) {
+        const [px, py] = a.tip.over, w = ((a.tip.turn * t) / 180) * Math.PI, dx = cur.shape.x - px, dy = cur.shape.y - py;
+        now.set(s.id, { shape: { ...cur.shape, x: px + dx * Math.cos(w) - dy * Math.sin(w), y: py + dx * Math.sin(w) + dy * Math.cos(w), turn: cur.shape.turn + a.tip.turn * t }, busy: !done });
+        return;
+      }
       const turned = target.fill !== cur.shape.fill;
       now.set(s.id, {
         shape: { ...target, ...(done ? {} : mixForm(cur.shape, target, t)), fill: done ? target.fill : cur.shape.fill },
@@ -144,6 +154,7 @@ const swapped = (s: Shape, all: Shape[], x?: Exchange) => {
   return region && s.id !== region.id && all.indexOf(s) > all.indexOf(region) && inside(region, s.x, s.y) ? x.swap[s.fill] ?? s.fill : s.fill;
 };
 
+const EDGES = ["left", "right", "top", "bottom", "point"];
 /** Everything that has to move to turn poster a (as it stands) into poster b. */
 export const solve = (a: Poster, b: Poster): Move[] => {
   const A = standing(a, b.at).map((s) => s.shape), B = b.shapes;
@@ -152,7 +163,7 @@ export const solve = (a: Poster, b: Poster): Move[] => {
   const fillB = new Map(B.map((s) => [s.id, keep ? s.fill : swapped(s, B, b.exchange)]));
   const byId = new Map(A.map((s) => [s.id, s]));
   const kids = new Map<string, Shape[]>(), merges = new Map<string, Shape[]>(), moves: Move[] = [];
-  const usedA = new Set<string>(b.groundFrom ? [b.groundFrom] : []), usedB = new Set<string>();
+  const usedA = new Set<string>(b.groundFrom && !EDGES.includes(b.groundFrom) ? [b.groundFrom] : []), usedB = new Set<string>();
   const link = (s: Shape, t: Shape) => {
     kids.set(s.id, [...(kids.get(s.id) ?? []), t]);
     merges.set(t.id, [...(merges.get(t.id) ?? []), s]);
@@ -162,7 +173,6 @@ export const solve = (a: Poster, b: Poster): Move[] => {
     const [from, to] = m.ground ? [m.from, m.to] : facing(m.from, m.to, m.spin);
     moves.push({ ...m, key: `${m.was ?? "new"}>${m.id ?? "out"}`, from, to, delay: 0 });
   };
-  const EDGES = ["left", "right", "top", "bottom", "point"];
   B.forEach((t, z) => {
     if (t.shift) { push({ id: t.id, from: { ...t, x: t.x + t.shift[0], y: t.y + t.shift[1] }, to: t, fill: fillB.get(t.id)!, fillTo: fillB.get(t.id)!, z0: z, z1: z }); usedB.add(t.id); return; }
     if (t.from === undefined) return;
@@ -177,7 +187,7 @@ export const solve = (a: Poster, b: Poster): Move[] => {
       usedB.add(t.id);
     }
   });
-  if (b.groundFrom && !byId.has(b.groundFrom)) throw new Error(`poster "${b.name}": groundFrom "${b.groundFrom}" is not in poster "${a.name}"`);
+  if (b.groundFrom && !EDGES.includes(b.groundFrom) && !byId.has(b.groundFrom)) throw new Error(`poster "${b.name}": groundFrom "${b.groundFrom}" is not in poster "${a.name}"`);
   for (const side of new Set(Object.values(b.leave ?? {}))) {
     const go = [...new Set(Object.entries(b.leave!).filter((e) => e[1] === side).flatMap(([q]) => pick(A, q)))].filter((q) => !usedA.has(q.id));
     offTogether(go, side).forEach((to, i) => {
@@ -210,11 +220,12 @@ export const solve = (a: Poster, b: Poster): Move[] => {
     const k = `${id}>${t.id}`;
     push({ was: id, id: t.id, from: starts.get(k)!, to: ends.get(k)!, fill: fillA.get(id)!, fillTo: fillB.get(t.id)!, z0: A.findIndex((s) => s.id === id), z1: B.indexOf(t), spin: t.spin });
   }
-  if (b.groundFrom) {
+  if (b.groundFrom && !EDGES.includes(b.groundFrom)) {
     const s = byId.get(b.groundFrom)!;
     push({ was: s.id, from: s, to: cover(s), fill: fillA.get(s.id)!, fillTo: b.ground, z0: -0.5, z1: -0.5, ground: "grows" });
   } else if (a.ground !== b.ground && b.len !== 0 && !moves.some((m) => m.ground === "shrinks")) {
-    push({ from: { ...FRAME, y: ROWS + 0.05, h: 0.1 }, to: FRAME, fill: b.ground, fillTo: b.ground, z0: -0.5, z1: -0.5, ground: "grows" });
+    const e = b.groundFrom ?? "bottom";
+    push({ from: e === "left" || e === "right" ? { ...FRAME, x: e === "left" ? 0 : COLS, w: 0 } : e === "point" ? { ...FRAME, w: 0, h: 0 } : { ...FRAME, y: e === "top" ? 0 : ROWS, h: 0 }, to: FRAME, fill: b.ground, fillTo: b.ground, z0: -0.5, z1: -0.5, ground: "grows" });
   }
   // whoever comes or goes keeps its place between its neighbours: what lay under the floor sinks behind the floor
   const place = (z: number, now: "z0" | "z1", then: "z0" | "z1") => {
@@ -229,7 +240,9 @@ export const solve = (a: Poster, b: Poster): Move[] => {
     return o === "left" ? p.x : o === "right" ? -p.x : o === "top" ? p.y : o === "bottom" ? -p.y : o === "diagonal" ? p.x + p.y
       : o === "near" ? Math.hypot(p.x - 4.5, p.y - 8) : o === "far" ? -Math.hypot(p.x - 4.5, p.y - 8) : moves.indexOf(m);
   };
-  const free = moves.filter((m) => !m.ground);
+  // what is never seen on the way does not use up a place in the stagger
+  const away = (q: Form) => { const e = extent(q); return e.x1 <= 0 || e.x0 >= COLS || e.y1 <= 0 || e.y0 >= ROWS; };
+  const free = moves.filter((m) => !m.ground && !(away(m.from) && away(m.to)));
   const ranks = [...new Set(free.map((m) => Math.round(c(m) * 20) / 20))].sort((p, q) => p - q);
   for (const m of free) m.delay = ranks.indexOf(Math.round(c(m) * 20) / 20) * (b.stagger ?? 0) + (B.find((t) => t.id === m.id)?.delay ?? 0);
   return moves;
@@ -271,7 +284,7 @@ export const stateAt = (film: Film, f: number): State => {
       const s = Math.sin(Math.PI * t) * 0.22;
       form = { ...form, x: form.x - dy * s, y: form.y + dx * s };
     } else if (b.ease === "fall" && !m.ground) form = { ...form, x: m.from.x + dx * Math.sqrt(t) };
-    const angle = Math.hypot(dx, dy) < 0.05 ? -90 : (Math.atan2(dy, dx) * 180) / Math.PI;
+    const angle = b.shapes.find((s) => s.id === m.id)?.sweep ?? (Math.hypot(dx, dy) < 0.05 ? -90 : (Math.atan2(dy, dx) * 180) / Math.PI);
     const joins = (k: "was" | "id") => !!m[k] && moves.some((q) => q !== m && q[k] === m[k]);
     const seam = t < 0.3 && joins("was") ? 1.2 : t > 0.7 && joins("id") ? 1.2 + 40 * (1 - t) : undefined;
     const item: Item = alone ? { ...real(one!), key: m.key, was: m.was, fill: one!.busy || one!.shape.fill !== b.shapes.find((s) => s.id === m.id)!.fill ? one!.shape.fill : m.fillTo }

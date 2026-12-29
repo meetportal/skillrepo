@@ -14,6 +14,8 @@ export type Shape = Form & {
   shift?: [number, number];
   /** force this many quarter turns on the way, minus turns left */
   spin?: number;
+  /** direction in degrees in which a new colour crosses this shape, -90 is upwards; default: the way it travels */
+  sweep?: number;
   /** extra frames before this shape starts, on top of the poster's stagger */
   delay?: number;
   /** split or merge as copies that flow apart or together, not as cut pieces */
@@ -25,7 +27,11 @@ export type Corner = "tl" | "tr" | "br" | "bl";
 const make = (id: string, x: number, y: number, w: number, h: number, r: Corners, fill: string): Shape => ({ id, x, y, w, h, r, turn: 0, fill });
 
 export const disc = (id: string, cx: number, cy: number, r: number, fill: string) => make(id, cx, cy, 2 * r, 2 * r, [r, r, r, r], fill);
-export const ring = (id: string, cx: number, cy: number, r: number, hole: number, fill: string): Shape => ({ ...disc(id, cx, cy, r, fill), hole });
+/** hole is a share of r between 0 and 1, not units. */
+export const ring = (id: string, cx: number, cy: number, r: number, hole: number, fill: string): Shape => {
+  if (hole < 0 || hole >= 1) throw new Error(`ring "${id}": hole is a share of the radius between 0 and 1, not ${hole} units`);
+  return { ...disc(id, cx, cy, r, fill), hole };
+};
 /** Half a disc. cx, cy is the centre of the whole circle, side is the half that is kept. */
 export const half = (id: string, cx: number, cy: number, r: number, side: Side, fill: string) =>
   side === "top" ? make(id, cx, cy - r / 2, 2 * r, r, [r, r, 0, 0], fill)
@@ -37,9 +43,9 @@ export const quarter = (id: string, cx: number, cy: number, r: number, corner: C
   const i = ["tl", "tr", "br", "bl"].indexOf(corner);
   return make(id, cx + (i === 1 || i === 2 ? r : -r) / 2, cy + (i >= 2 ? r : -r) / 2, r, r, [0, 1, 2, 3].map((k) => (k === i ? r : 0)) as Corners, fill);
 };
-/** Top left corner and size. */
-export const bar = (id: string, x: number, y: number, w: number, h: number, fill: string, round = false) => {
-  const r = round ? Math.min(w, h) / 2 : 0;
+/** Top left corner and size. round: true for a capsule, or the radius of the corners. */
+export const bar = (id: string, x: number, y: number, w: number, h: number, fill: string, round: boolean | number = false) => {
+  const r = typeof round === "number" ? Math.min(round, w / 2, h / 2) : round ? Math.min(w, h) / 2 : 0;
   return make(id, x + w / 2, y + h / 2, w, h, [r, r, r, r], fill);
 };
 export const square = (id: string, x: number, y: number, s: number, fill: string) => bar(id, x, y, s, s, fill);

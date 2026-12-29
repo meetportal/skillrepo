@@ -19,19 +19,18 @@ for d in range(0, 14): a(317 + round(d * 2.2), "tick" if d % 2 else "tap", -30 +
 a(349, "thud", -14, note="D2", room=.02); a(349, "rim", -23, room=.02)
 a(386, "air", -30, len=16)
 # knock, knock
-a(414, "tom", -19, note="A2"); a(440, "tom", -23, note="A2")
-a(451, "air", -25, len=16); a(458, "tap", -22, note="D4")
-late = [40, 27, 23, 36, 19, 0, 31, 46, 43, 49, 55, 52, 58]
+a(415, "tom", -19, note="A2"); a(437, "tom", -23, note="A2"); a(438, "drag", -30, len=14)
+a(455, "air", -26, len=14)
 scale = ["D4", "E4", "F#4", "A4", "B4", "D5", "E5", "F#5", "A5", "B5", "D6", "A5"]
-for f, n in zip(sorted(late)[1:], scale): a(446 + f + 7, "pluck", -29, note=n, pan=.3 if f % 2 else -.3)
-for k, n in enumerate(["D5", "F#5", "A5", "F#5", "D5"]): a(534 + 6 * k, "pop", -25, note=n, pan=[-.4, .3, .4, 0, -.3][k])
-a(570, "air", -27, len=22); a(578, "thud", -26, note="D2")
-a(612, "pop", -24, note="D4"); a(621, "deep", -25, note="D2")
+for k, (f, n) in enumerate(zip([462, 466, 472, 473, 477, 483, 487, 490, 494, 497, 499, 501], scale)): a(f + 6, "pluck", -29, note=n, pan=.3 if k % 2 else -.3)
+for k, n in enumerate(["D5", "F#5", "A5"]): a(533 + 8 * k, "pop", -24, note=n, pan=[-.4, .3, 0][k])
+a(575, "air", -27, len=22); a(583, "thud", -26, note="D2")
+a(623, "pop", -24, note="D4"); a(634, "deep", -26, note="D2")
 a(666, "thud", -23, note="D2")
-for f, n, pan in [(678, "A3", -.5), (682, "D4", .5), (688, "F#4", 0), (693, "A3", -.5), (698, "D4", .5), (702, "F#4", -.1)]: a(f, "tap", -25, note=n, pan=pan)
-a(721, "tap", -30, note="A4"); a(741, "glass", -24, note="D5"); a(741, "pluck", -28, note="A5")
-a(766, "pop", -30, note="D5", pan=.2); a(784, "tick", -33, note="D4", pan=.2); a(790, "pop", -31, note="F#5", pan=-.1)
-a(822, "glass", -29, note="D5"); a(822, "pluck", -31, note="A4")
+for f, n, pan in [(671, "A3", -.5), (674, "D4", .5), (679, "F#4", 0), (681, "A3", -.5), (684, "D4", .5), (689, "F#4", -.1)]: a(f, "tap", -25, note=n, pan=pan)
+a(717, "tap", -30, note="A4"); a(741, "glass", -24, note="D5"); a(741, "pluck", -28, note="A5")
+a(776, "tick", -34, note="D4", pan=-.6)
+a(818, "tap", -26, note="D4"); a(820, "glass", -29, note="D5"); a(820, "pluck", -31, note="A4")
 film["sounds"] = sorted(s, key=lambda q: q["f"])
 film["bed"] = [
     {"from": 0, "to": 224, "chord": ["D2", "A2", "D3", "F#3"], "db": -37, "bright": .28},

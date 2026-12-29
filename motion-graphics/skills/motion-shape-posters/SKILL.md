@@ -9,7 +9,7 @@ description: Make a bold flat film (1080x1920, 30 fps, 18 to 28 s) in Remotion w
 
 A film is **one data file**, `film.ts`: posters as lists of shapes and words. A solver finds how poster A becomes poster B. You write the resting pictures and their frames; you decide only the changes that matter.
 
-Example: `reels/246-english-shape-posters` (voice, discs on two fields; code `studio/src/v4/reel246/film.ts`). Starter: `studio/src/v4/starter-shape-posters/` (ten seconds, every part once). Kit: `studio/src/v4/kits/shape-posters/`.
+Examples: `reels/246-english-shape-posters` (voice, discs on two fields), `reels/247-english-shape-posters` (no voice, a series that hangs on a wall and is one sentence), `reels/248-hinglish-shape-posters` (voice, a town map of blocks and discs). Code in `studio/src/v4/reel246`, `reel247`, `reel248`, always `film.ts`. Starter: `studio/src/v4/starter-shape-posters/` (eleven seconds, every part once). Kit: `studio/src/v4/kits/shape-posters/`.
 
 ## When, and when not
 
@@ -26,7 +26,7 @@ Example: `reels/246-english-shape-posters` (voice, discs on two fields; code `st
 5. **Tension.** Weight sits off centre and something small or empty holds it. A mirror symmetrical poster at most once per film (`still: true`).
 6. **Two sizes of type in a poster, three at most**, all left aligned on one margin (x 0.6 units is 72 px). Huge words: one to four in a film, at 160 px and more.
 7. **A colour means one thing.** In 246 orange is always the marbles, whatever the ground does.
-8. **The shapes say the line.** Cover the words: does the poster still say "too many", "a few each day", "shut"? If it would suit another sentence too, start again.
+8. **The shapes say the line.** Cover the words: does the poster still say "too many", "a few each day", "shut"? If it would suit another sentence too, start again. A thing may appear (a jar, a house) if it is built from two or three of the film's own plain forms and the story needs it; no fourth detail.
 
 ## Numbers
 
@@ -40,7 +40,7 @@ Example: `reels/246-english-shape-posters` (voice, discs on two fields; code `st
 | Slam | 8 frames, `fall`, the word appears by `in: "cut"` on the contact frame |
 | Rest | nothing moves for at least 20 frames before the next change; a voiceless line stays 10 frames plus 6 a word |
 | Hard cuts (`len: 0`) | at most one or two, for a joke or a jump in time |
-| Quiet type | 72 to 100 px, weight 600 | 
+| Quiet type | 72 to 116 px, weight 600 |
 | Huge type | 160 to 350 px, weight 600 to 700, tracking -0.045 em by default |
 
 ## From a line of copy to a poster
@@ -84,15 +84,19 @@ Each once per film. "Kit" is what to write in `film.ts`.
 | Full stop is a shape | the end of the argument | 8 to 15 | a small `disc` beside a word without its stop |
 | Nearer, further | from the plan to one block and back | 18 to 24 | `zoomed(shapes, k, from, to)`, same ids in both posters |
 | A wall opens | a way out, a door | 10 | `gate(id, x, y, r, side, ground)`, before the act: `unbitten(gate, side)` |
+| The series on a wall | these belong together, one of them is wrong | 24 to 26 for the view | `Wall`, `Hang` in `index.tsx`, see `reel247/index.tsx`; a sheet falls or slides away |
+| One block unfolds into many | growth, sharing the work | 10 a block, 4 apart | `unfold(ids, places, parent, at)`, all stand at the first place |
+| Things close up until solid | jam, full, no air | 30 | discs on a grid grow from r 0.4 to touching, then turn into squares of the same cells |
+| Word inside the form | this thing is that | arrives with it | `rides`; x, y belong to the place where the shape comes to rest |
 | Hard cut to stillness | meanwhile, dry | 0 | `len: 0`; type out on the same frame is cut with it |
 
-Taken by reel 246, do not repeat: two fields with marbles, hail that becomes a pile, the stair of fifteen, the stop that falls out of a large disc.
+Taken, do not repeat. 246: two fields with marbles, hail that becomes a pile, the stair of fifteen, the stop that falls out of a large disc. 247: a no entry disc, quarters that fly, ice and envelope, six posters on a wall, the one that falls, houses with a light. 248: streets between blocks, the bite in the wall as a door, the jam that turns solid, offices that slide out of each other.
 
 ## Structures for a film
 
 1. **Same things, two fates**: A and B side by side, A fails, back to B, B grows (246).
-2. **Series**: five to seven unrelated posters, one short word each, one sentence; the same shape kit in all.
-3. **Zoom ladder**: each poster is a detail of the one before, the ground is always the last shape.
+2. **Series**: five to seven posters, one short word each at the same place and size, one sentence; shown together once, then one of them changes the sentence (247).
+3. **Plan and detail**: the whole seen from above, one part of it large, back to the whole, which has changed meanwhile (248).
 4. **Count down**: a full pattern loses shapes until the one that matters is left.
 5. **Assembly**: loose pieces in each poster, in the last one they are the mark.
 6. **Loop**: the last poster is the first with one thing changed.
@@ -114,16 +118,20 @@ export const film: Film = {
 };
 ```
 
-- Builders: `disc(id, cx, cy, r, fill)`, `ring(id, cx, cy, r, hole, fill)`, `half(id, cx, cy, r, side, fill)`, `quarter(id, cx, cy, r, corner, fill)` (cx, cy is the centre of the whole circle), `square(id, x, y, s, fill)`, `bar(id, x, y, w, h, fill, round?)`, `leaf(id, x, y, s, "tl" | "tr", fill)` (x, y is the top left corner), `grid(id, cols, rows, fn)`, `share(id, weights, x, y, width, fills, gap)`, `zoomed(shapes, k, from, to)`, `gate(id, x, y, r, side, fill)`, `unbitten(gate, side)`.
-- Shape extras: `from` (id, ids, `"x*"`, `"ground"`, `"left" "right" "top" "bottom"`, `"point"`), `delay`, `spin` (quarter turns), `melt` (copies that flow instead of cut pieces).
+- Builders: `disc(id, cx, cy, r, fill)`, `ring(id, cx, cy, r, hole, fill)` (hole is a share of r, 0 to 1), `half(id, cx, cy, r, side, fill)`, `quarter(id, cx, cy, r, corner, fill)` (cx, cy is the centre of the whole circle; corner `tl` is its top left piece, round towards the top left), `square(id, x, y, s, fill)`, `bar(id, x, y, w, h, fill, round?)` (`true` is a capsule, a number the corner radius), `leaf(id, x, y, s, "tl" | "tr", fill)` (x, y is the top left corner), `grid(id, cols, rows, fn)`, `share(id, weights, x, y, width, fills, gap)`, `zoomed(shapes, k, from, to)`, `gate(id, x, y, r, side, fill)`, `unbitten(gate, side)`.
+- More builders: `diamond(id, cx, cy, h, fill)` (a square on its corner, h from centre to corner), `unfold(ids, places, parent, at)` (returns acts).
+- Shape extras: `shift: [dx, dy]` (starts that many units away from its place, `[0, 10]` is ten lower; parts of one thing with the same shift and no `from` arrive as one), `sweep` (direction in degrees in which a new colour crosses it), `from` (id, ids, `"x*"`, `"ground"`, `"left" "right" "top" "bottom"`, `"point"`), `delay`, `spin` (quarter turns), `melt` (copies that flow instead of cut pieces).
 - Poster: `at`, `len`, `stagger`, `order` (left right top bottom near far diagonal list), `path` (straight grid grid-y arc), `ease` (swing soft glide hand fall in linear), `ground`, `groundFrom`, `leave: { id: side }`, `overlaps`, `exchange`, `still`.
-- Words: `at` one frame or one per word, `out`, `in` (rise letter cut), `big`, `mask` (seen only inside a shape), `rides` (travels with a shape; x, y is for the shape's place before its acts), `pairs` (kerning), `set` (may leave the safe area). A line with its own `out` may stay on over several posters.
-- What the solver does without help: same id continues; the rest is matched by colour, distance and size; spare shapes split off or merge into the nearest of the same colour, or use the nearest edge. Name `from` for everything the viewer should follow, and `leave` for everything that should go.
+- **Acts** (`acts` in a poster): `{ id, at, len, ease, step, to }`. `at` is a film frame, `id` one, several or `"x*"`, `step` the frames between them in the order of your ids. `len: 1` switches a colour without a sweep, right for small dots. In `to`, x and y are the shape's **centre** (builders of blocks take the top left corner), `w`, `h`, `r`, `hole`, `turn`, `fill` can change too, `r: 4.5` grows a disc; `to: (s, i) => ({ y: s.y + 2 })` moves from where it is; `turn` is absolute, in degrees, clockwise round the shape's centre, so `(s) => ({ turn: s.turn + 90 })` is a quarter on. `tip: { over: [x, y], turn: 90 }` tips a block over its corner or swings a sheet round a nail. A series of acts on one shape runs in order.
+- Words: one entry is **one line**, y is the baseline, the next line sits 1.05 to 1.15 x size lower; first baseline of a huge word at 3.6 (200 px) to 4.3 (290 px). `at` one frame or one per word, `out`, `in` (rise letter cut), `big`, `mask` (seen only inside a shape), `rides` (travels with a shape; x, y belong to the place where the shape comes to rest, acts included), `pairs` (kerning), `set` (may leave the safe area). A line with its own `out` may stay on over several posters.
+- What the solver does without help: same id continues; the rest is matched by colour, distance and size; spare shapes split off or merge into the nearest of the same colour, or use the nearest edge. A hole or a mark that sits on another shape gets `from: "point"` and a `delay` of 4 to 10. Patterns of 1500 shapes are fine. Name `from` for everything the viewer should follow, and `leave` for everything that should go. For a new ground name `groundFrom`, `from: "ground"` or a block that covers it; `groundFrom` also takes an edge (`"top"`); without a name the new colour rises from the bottom. A flood runs beneath all shapes; to swallow the old poster add `groundOver: true` and `leave: { "*": "stay" }`, and give shapes that must be seen on top of it new ids.
+- Cut pieces that wait for a `delay` show their cut: use `melt: true` for them. When many merge into a few, list all shapes of one colour, then all of the other, not in pairs.
 - Later in the list is on top. A shape that comes or goes stays between its neighbours in the list: put a floor last and things sink behind it.
 
 ## Type and colour
 
-- One grotesque for the film: Schibsted Grotesk (warm, sturdy), Host Grotesk (clean, wide), Bricolage Grotesque (characterful, also has `wdth` 75 to 100). Another one: `tools/type_outlines.py`, licence into `studio/public/fonts`, `addFace` in `kits/shape-posters/faces.ts`.
+- One grotesque for the film, `face` in `film.ts`: `schibsted` (warm, sturdy, weight 400 to 900), `host` (clean, wide, 300 to 800), `bricolage` (characterful, 300 to 800, also `wdth` 75 to 100). Another one: `tools/type_outlines.py`, licence into `studio/public/fonts`, `addFace` in `kits/shape-posters/faces.ts`.
+- Numbers are words ("ninety"): both checks call digits a fault. For a subject that lives by a figure pass `--digits`.
 - Look at every huge word at full size. Set `pairs` where it needs it: `{ ra: 0.015, Pa: 0.015, Al: 0.012 }` in Schibsted.
 - Type stands on ground or on one shape, not across an edge, except in an `exchange`.
 - Palette: name what the main form is, give it the loudest colour, then a ground that vibrates a little against it, a near black in the family of the loud colour and a light. Starts nobody has used: ink `#12343B`, paper `#F3EADB`, crust `#E2703A`, butter `#F4C95D`; aubergine `#2C1338`, lilac `#C9B6F2`, lime `#C8E24A`, chalk `#F5F3EA`. Contrast 4.5 for small type, 3 for huge.
@@ -132,7 +140,7 @@ export const film: Film = {
 
 - Voice first. `tools/voice_lines.py` cuts whole lines from recorded tracks (`"tempo": 1.05` speeds a speaker up a little), `tools/voice_onsets.py` gives word starts from the waveform; copy them into `at`.
 - The shapes land on words: all on "all", the last disc on "tomorrow".
-- One dry sound per contact, tuned to one key; a row of contacts climbs a scale. Heavy things get `deep` plus `thud`. Take bed and effects away after the slam. `events(film)` in the kit lists contact frames.
+- One dry sound per contact, tuned to one key; a row of contacts climbs a scale. Heavy things get `deep` plus `thud`. Take bed and effects away after the slam. In `film.json`: `"sounds": [{"f": 114, "s": "thud", "note": "G1", "db": -16, "pan": -0.3}]` with s one of tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat (air, drag, draw, stretch take `len` in frames), -10 a slam, -22 a clear event, -34 a detail; `"bed": [{"from": 0, "to": 240, "chord": ["G2", "D3", "A3"], "db": -37, "bright": 0.34, "fade": 14, "fall": 30}]` (`fade` frames in, `fall` frames out, 3 is a sudden stop; `bright` 0.3 dull to 0.45 open). `events(film)` in the kit lists contact frames.
 - Without a voice choose 96 to 112 beats a minute and put every contact on it; the change starts before the beat so that it lands on it.
 
 ## Steps
@@ -140,7 +148,7 @@ export const film: Film = {
 1. Thought, copy, voice. Write the posters as a list of sentences: "fifteen discs, all on the floor, left".
 2. `python3 tools/new_reel.py --from shape-posters --id <NN>-english-<slug> --comp <Name>`. Fill `film.ts` with resting posters only. `poster_sheet.tsx ... rest`. Redesign until each one hangs on the wall.
 3. Add `from`, `leave`, `acts`, words from the voice. Look at every change with step 2.
-4. `poster_check.ts --write`, then sounds and bed into `film.json`, `flow_sound.py`.
+4. `poster_check.ts --write` makes `film.json` and keeps the `sounds` and `bed` you write into it by hand; then `flow_sound.py`.
 5. A fresh critic with sheets and rules only. Fix. Draft, `flashes.py`, `flow_check.py`, final.
 
 Times on 4 cores: a sheet 2 s, draft 1 minute, final with both copies 3 to 4. A film takes one to three hours, nearly all of it choosing pictures.
@@ -162,6 +170,8 @@ tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <id> <file name> [
 .venv/bin/python tools/flow_check.py reels/<id>/film.json out/v4/<id>_draft.mp4 --flat && .venv/bin/python tools/flashes.py out/v4/<id>_draft.mp4
 ```
 
+A `draft` is half size and silent. `flow_check.py --flat` allows an end that stands still (last word 75 frames before the end); `--flat --scene` is for films under 18 s (25 frames, any length). A word counts as read 8 frames after it appears. For work outside `reels/`: copy the starter folder, rename the composition in `entry.ts` (the component in `index.tsx` may keep its name), set `id` and `frames` in `film.ts`; `--write` makes a new `film.json` wherever you point it.
+
 Own drawing beside the kit: `index.tsx` exports `Film: FC<{ f: number }>` that returns `<Posters film={film} f={f} under={...} over={...}>...</Posters>`; the sheet tool uses it.
 
 ## Traps
@@ -171,9 +181,11 @@ Own drawing beside the kit: `index.tsx` exports `Film: FC<{ f: number }>` that r
 - Two different sentences on the same picture: "many" and "fast" may not rest as the same tidy pattern.
 - The action below y 13.5 is hidden by the app. Build a floor there and let things stand on it.
 - Falling shapes through a line of type: let the type go first, or arrive when the last one has landed.
+- A shape in the colour of the ground that waits for its entry still covers what passes beneath. Keep it at size nought (`from: "point"` with a `delay`) until its frame.
+- A run of quick posters under 45 frames each gets a fault from `flow_check.py` about grounds; look at its brightness list instead, no more than two strong changes in a second.
 - A disc made `from` the same parent as a tiny one starts as a cloud. Give the tiny one `from: "point"` and a `delay`.
-- Four things change at once: ground, floor, shapes, type. Clear the type first, move one edge, then the shapes.
-- `poster_check.ts` measures the last frame of a poster. Something still moving there is skipped, look yourself.
+- Four things change at once: ground, floor, shapes, type. Clear the type first (`out` 5 to 8 frames before the next `at` when an edge or a shape crosses it), move one edge, then the shapes.
+- `rest` and `poster_check.ts` take the last frame of a poster. If acts run to the end, give the sheet tool frames by hand (`54,114,170`) and look yourself; moving shapes are not measured.
 - The end card is the poster people rework most. Bring the film's main form to it at the largest size of the film and let the name stand clear of it.
 
 ## Not email: three films

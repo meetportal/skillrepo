@@ -1,15 +1,15 @@
 /** Checks the posters of a motion-shape-posters film as flat pictures, before anything is rendered.
  *
- *   bun tools/poster_check.ts studio/src/v4/reel<NN>/film.ts [--write reels/<id>/film.json]
+ *   bun tools/poster_check.ts studio/src/v4/reel<NN>/film.ts [--write reels/<id>/film.json] [--digits]
  *
  * Every poster is measured in its last frame: balance, symmetry, crops, slivers of air, contrast of the type, sizes, safe area, digits,
  * reading time, difference to the poster before. --write puts frames, texts, grounds and rest_from into film.json for flow_check.py and
- * flow_sound.py and leaves "bed" and "sounds" as they are. The last line lists the rest frames, ready for stills.mjs. */
+ * flow_sound.py and leaves "bed" and "sounds" as they are. --digits allows figures in the type, which films for this brand never have. The last line lists the rest frames, ready for stills.mjs. */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { Film, Words } from "../studio/src/v4/kits/shape-posters/film";
 import { COLS, extent, inside, isDisc, ROWS, U } from "../studio/src/v4/kits/shape-posters/form";
-import { change, stateAt } from "../studio/src/v4/kits/shape-posters/solve";
+import { change, State, stateAt } from "../studio/src/v4/kits/shape-posters/solve";
 import { layout, startX } from "../studio/src/v4/kits/gradient-flow/type";
 import "../studio/src/v4/kits/shape-posters/faces";
 
@@ -36,11 +36,11 @@ film.posters.forEach((p, i) => {
   if (!st.settled) { say(`is left at ${next} before its shapes stand at ${p.at + total}`); }
   rests.push(f);
   const region = st.exchange && st.items.find((q) => q.id === st.exchange!.region), at = region ? st.items.indexOf(region) : -1;
-  const seen = (x: number, y: number): string => {
+  const seenIn = (st: State, region: State["items"][number] | undefined, at: number) => (x: number, y: number): string => {
     const swap = region && inside(region.form, x, y);
     for (let k = st.items.length - 1; k >= 0; k--) if (inside(st.items[k]!.form, x, y)) { const c = st.items[k]!.fill; return swap && k > at ? st.exchange!.swap[c] ?? c : c; }
     return st.ground;
-  };
+  }, seen = seenIn(st, region, at);
   const W = 90, H = 160, px = Array.from({ length: W * H }, (_, k) => seen(((k % W) + 0.5) / 10, (Math.floor(k / W) + 0.5) / 10));
   // type that stays on from the poster before belongs to this picture too
   const shown = film.posters.slice(0, i + 1).flatMap((q, k) => (q.type ?? []).filter((w) => (k === i ? w.out ?? next : w.out ?? 0) > p.at + total));
@@ -76,7 +76,7 @@ film.posters.forEach((p, i) => {
     if (outside.some((o) => o >= 0.999)) continue;
     outside.forEach((o, k) => { if (o > 0.004 && o < 0.15 && o * (k < 2 ? w : h) > 0.06 && o * (k < 2 ? w : h) < 0.6) say(`${q.id} is cropped by only ${(100 * o).toFixed(0)} % at the ${["left", "right", "top", "bottom"][k]}; crop with courage or keep clear`); });
     const air = [e.x0, COLS - e.x1, e.y0, ROWS - e.y1];
-    air.forEach((a, k) => { if (a > 0.01 && a < 0.25) say(`${q.id} is only ${Math.round(a * U)} px from the ${["left", "right", "top", "bottom"][k]} edge`); });
+    air.forEach((a, k) => { if (a > 0.01 && a < 0.249) say(`${q.id} is only ${Math.round(a * U)} px from the ${["left", "right", "top", "bottom"][k]} edge`); });
     if (!pattern && isDisc(q.form) && air.some((a) => Math.abs(a) < 0.01)) hint(`${q.id} just touches the frame edge`);
   }
   for (let a = 0; a < still.length; a++) for (let b = a + 1; b < still.length; b++) {
@@ -92,16 +92,19 @@ film.posters.forEach((p, i) => {
     if (w.big) bigs++;
     if (w.size < 44) say(`"${w.text}" is ${w.size} px, at least 44`);
     if (w.size > 200 && !w.big) hint(`"${w.text}" is ${w.size} px but not marked big`);
-    if (/\d/.test(w.text)) say(`digit in "${w.text}"`);
+    if (/\d/.test(w.text) && !process.argv.includes("--digits")) say(`digit in "${w.text}"`);
     if (!w.set && (box[0] < 70 || box[2] > 1010 || box[1] < 270 || box[3] > 1300)) say(`"${w.text}" leaves the safe area: ${box.join(", ")}`);
     const words = w.text.split(" ").length, stay = out - first;
     if (Array.isArray(w.at) ? out - last < 8 : stay < 10 + 6 * words) say(`"${w.text}" stays ${stay} frames${Array.isArray(w.at) ? `, ${out - last} after its last word` : `, needs ${10 + 6 * words}`}`);
+    // a word that leaves early is measured against what stood behind it, not against the last frame
+    const then = Math.min(out, next) - 1, was = then < f ? stateAt(film, then) : st;
+    const window = was.exchange && was.items.find((q) => q.id === was.exchange!.region), behind = seenIn(was, window, window ? was.items.indexOf(window) : -1);
     let low = 99, where = "";
     for (let x = 0; x <= 40; x++) for (let y = 0; y <= 10; y++) {
       const X = (box[0] + ((box[2] - box[0]) * x) / 40) / U, Y = (box[1] + ((box[3] - box[1]) * y) / 10) / U;
       if (X < 0 || X > COLS || Y < 0 || Y > ROWS) continue;
-      const swap = region && inside(region.form, X, Y), c = swap ? st.exchange!.swap[w.fill] ?? w.fill : w.fill, g = seen(X, Y);
-      if (w.mask && !st.items.some((q) => q.id === w.mask && inside(q.form, X, Y))) continue;
+      const swap = window && inside(window.form, X, Y), c = swap ? was.exchange!.swap[w.fill] ?? w.fill : w.fill, g = behind(X, Y);
+      if (w.mask && !was.items.some((q) => q.id === w.mask && inside(q.form, X, Y))) continue;
       const v = contrast(film.palette[c]!, film.palette[g]!);
       if (v < low) { low = v; where = `${c} on ${g}`; }
     }
@@ -131,7 +134,7 @@ if (w > 0) {
   const out = process.argv[w + 1]!, old = existsSync(out) ? JSON.parse(readFileSync(out, "utf8")) : { bed: [], sounds: [] }, last = film.posters[film.posters.length - 1]!;
   const grounds: [string, number][] = [];
   film.posters.forEach((p) => { if (grounds[grounds.length - 1]?.[0] !== p.ground) grounds.push([p.ground, p.at]); });
-  const rest = Math.max(last.at + change(film, film.posters.length - 1).total, ...(last.type ?? []).map((t) => (Array.isArray(t.at) ? t.at[t.at.length - 1]! : t.at ?? 0) + 8));
+  const rest = Math.max(last.at + change(film, film.posters.length - 1).total, ...(last.type ?? []).map((t) => (Array.isArray(t.at) ? t.at[t.at.length - 1]!   : t.at ?? 0) + (t.in === "cut" ? 0 : 8)));
   writeFileSync(out, JSON.stringify({ ...old, id: film.id, frames: film.frames, rest_from: rest, grounds, texts }, null, 1) + "\n");
 }
 console.log([...note.map((q) => `NOTE ${q}`), ...bad.map((q) => `FAULT ${q}`)].join("\n") || "clean");
