@@ -44,21 +44,23 @@ const S = 2;
 type Small = [x: number, y: number, side: "top" | "right" | "bottom" | "left", late: number];
 const SMALL: Small[] = [
   [7.5, 4, "bottom", 40], [1.5, 7, "bottom", 27], [4.5, 7, "bottom", 22], [7.5, 7, "bottom", 36],
-  [1.5, 10, "top", 17], [4.5, 10, "top", 7], [7.5, 10, "top", 31], [1.5, 13, "bottom", 46], [4.5, 13, "bottom", 43], [7.5, 13, "bottom", 49],
+  [1.5, 10, "top", 17], [4.5, 10, "top", 4], [7.5, 10, "top", 31], [1.5, 13, "bottom", 46], [4.5, 13, "bottom", 43], [7.5, 13, "bottom", 49],
   [1.5, 16, "top", 55], [4.5, 16, "top", 52], [7.5, 16, "top", 58],
 ];
 const DIR = { top: [0, -1], right: [1, 0], bottom: [0, 1], left: [-1, 0] } as const;
 const small = SMALL.flatMap(([x, y, side, late], i): Shape[] => {
   const [dx, dy] = DIR[side], mx = x + (dx * S) / 2, my = y + (dy * S) / 2, back = ({ top: "bottom", bottom: "top", left: "right", right: "left" } as const)[side];
   return [
-    { ...bar(`o${i}`, x - S / 2, y - S / 2, S, S, "haldi"), from: "point", delay: late },
+    { ...bar(`o${i}`, x - S / 2, y - S / 2, S, S, "haldi"), from: i === 5 ? "right" : "point", delay: late },
     { ...unbitten(gate(`h${i}`, mx, my, 0.5, back, "leaf"), back), from: "point", delay: late },
   ];
 });
+/** the street on the far side of the old office, so that the closed box has a right wall too */
+const RIM = bar("rim", 10.36, 2.2, 2.36, 16, "brick");
 /** the old office is pushed out to the left with the whole jam round it; what stood off the right edge stays there */
-const PUSHED = Object.fromEntries([...near(full), ...near(wall), ...near([office, mouth]), disc("inv", 6.95, 7.3, 1.15, "leaf")].map((s) => [s.id, s.x - s.w / 2 >= 9 ? "right" : "left"] as const));
+const PUSHED = Object.fromEntries([{ ...RIM, x: 5 }, ...near(full), ...near(wall), ...near([office, mouth]), disc("inv", 6.95, 7.3, 1.15, "leaf")].map((s) => [s.id, s.x - s.w / 2 >= 9 ? "right" : "left"] as const));
 /** the few that go out today: from which office, on which frame, which way down the lane */
-const TODAY: [number, number, number][] = [[1, 525, 1], [0, 531, -1], [8, 537, -1]];
+const TODAY: [number, number, number][] = [[1, 527, 1], [0, 527, -1], [8, 527, -1]];
 const few = TODAY.map(([i]) => { const [x, y] = SMALL[i]!; return { ...disc(`v${i}`, x, y + 0.85, 0.001, "brick"), from: "point" }; });
 const bites = small.filter((s) => s.id.startsWith("h")).map((s) => {
   const [x, y, side, late] = SMALL[Number(s.id.slice(1))]!, back = ({ top: "bottom", bottom: "top", left: "right", right: "left" } as const)[side];
@@ -86,12 +88,12 @@ export const film: Film = {
     },
     {
       name: "ek hi", at: 54, len: 24, ground: "chalk",
-      shapes: [...near(town), BIG[0]!, { ...unbitten(BIG[1]!, "bottom"), from: "point" }],
+      shapes: [{ ...BIG[0]!, sweep: -90 }, { ...unbitten(BIG[1]!, "bottom"), from: "point" }, ...near(town)],
       acts: [{ id: "mouth", at: 76, len: 12, to: { y: BIG[1]!.y } }],
       type: [
-        { text: "Aapka", x: 1.8, y: 7.15, size: 84, fill: "leaf", at: 75 },
-        { text: "ek hi", x: 1.798, y: 9.7, in: "cut", size: 380, wght: 700, fill: "leaf", big: true, at: [90, 95] },
-        { text: "post office.", x: 1.8, y: 10.65, size: 84, fill: "leaf", at: [100, 105] },
+        { rides: PO, text: "Aapka", x: 1.8, y: 7.15, size: 84, fill: "leaf", at: 75 },
+        { rides: PO, text: "ek hi", x: 1.798, y: 9.7, in: "cut", size: 380, wght: 700, fill: "leaf", big: true, at: [90, 95] },
+        { rides: PO, text: "post office.", x: 1.8, y: 10.65, size: 84, fill: "leaf", at: [100, 105] },
       ],
     },
     {
@@ -104,19 +106,19 @@ export const film: Film = {
         { id: "m1", at: 126, len: 14, to: { y: 12.5 } }, { id: "m2", at: 128, len: 14, to: { y: 14.7 } }, { id: "m2", at: 149, len: 14, to: { y: 12.5 } },
       ],
       type: [
-        { text: "Invoices", x: 2.95, y: 3.88, size: 84, fill: "chalk", align: "c", at: 135 },
-        { text: "Client ke", x: 6.45, y: 6.3, size: 84, fill: "chalk", align: "c", at: [160, 166] },
-        { text: "mails", x: 6.45, y: 7.1, size: 84, fill: "chalk", align: "c", at: 170 },
-        { text: "Hiring", x: 2.75, y: 8.98, size: 84, fill: "chalk", align: "c", at: 189 },
+        { rides: "m0", text: "Invoices", x: 2.95, y: 3.88, size: 84, fill: "chalk", align: "c", at: 130 },
+        { rides: "m1", text: "Client ke", x: 6.45, y: 6.3, size: 84, fill: "chalk", align: "c", at: [157, 166] },
+        { rides: "m1", text: "mails", x: 6.45, y: 7.1, size: 84, fill: "chalk", align: "c", at: 170 },
+        { rides: "m2", text: "Hiring", x: 2.75, y: 8.98, size: 84, fill: "chalk", align: "c", at: 189 },
       ],
     },
     {
       name: "cold email", at: 212, len: 22, ground: "chalk", leave: { m0: "left", m1: "right", m2: "left" },
       shapes: [...near([office, mouth], 6.4), { ...disc("cold", 6.1, 3.6, 5, "brick"), from: "top" }],
       type: [
-        { text: "Phir aapne", x: 2.5, y: 2.95, size: 84, fill: "chalk", at: [222, 230] },
-        { text: "cold", x: 2.500, y: 4.4, size: 200, wght: 700, fill: "chalk", at: 238 }, { text: "email", x: 2.500, y: 5.75, size: 200, wght: 700, fill: "chalk", at: 247 },
-        { text: "shuru kiya.", x: 2.5, y: 6.75, size: 84, fill: "chalk", at: [256, 263] },
+        { rides: "cold", text: "Phir aapne", x: 2.5, y: 2.95, size: 84, fill: "chalk", at: [222, 230] },
+        { rides: "cold", text: "cold", x: 2.500, y: 4.4, size: 200, wght: 700, fill: "chalk", at: 238 }, { rides: "cold", text: "email", x: 2.500, y: 5.75, size: 200, wght: 700, fill: "chalk", at: 247 },
+        { rides: "cold", text: "shuru kiya.", x: 2.5, y: 6.75, size: 84, fill: "chalk", at: [256, 263] },
       ],
     },
     {
@@ -131,19 +133,19 @@ export const film: Film = {
     {
       name: "jam", at: 344, len: 5, stagger: 0.17, ground: "chalk",
       shapes: [...full, office, { ...mouth, fill: "brick" }, ...wall],
-      type: [{ text: "Jam.", x: 0.62, y: 5.8, size: 380, wght: 800, fill: "chalk", big: true, at: 349, in: "cut" }],
+      type: [{ text: "Jam.", x: 0.62, y: 5.8, size: 380, wght: 800, fill: "chalk", big: true, out: 374, at: 349, in: "cut" }],
     },
     {
       name: "bhi nahi", at: 378, len: 20, ground: "leaf",
-      shapes: [...near(full), ...near(wall), ...near([office, { ...mouth, fill: "brick" }]), { ...disc("inv", 6.95, 9.9, 1.15, "leaf"), from: "right" }],
+      shapes: [...near(full), ...near(wall), RIM, ...near([office, { ...mouth, fill: "brick" }]), { ...disc("inv", 6.95, 9.7, 1.3, "leaf"), from: "point", delay: 6 }],
       acts: [
-        { id: "inv", at: 403, len: 11, ease: "in", to: { y: 6.8 } }, { id: "inv", at: 414, len: 13, ease: "soft", to: { y: 8.7 } },
-        { id: "inv", at: 427, len: 9, ease: "in", to: { y: 6.8 } }, { id: "inv", at: 436, len: 9, ease: "soft", to: { y: 7.3 } },
+        { id: "inv", at: 404, len: 11, ease: "in", to: { y: 6.905 } }, { id: "inv", at: 415, len: 12, ease: "soft", to: { y: 8.5 } },
+        { id: "inv", at: 427, len: 10, ease: "in", to: { y: 6.905 } }, { id: "inv", at: 437, len: 5, ease: "soft", to: { y: 7.1 } }, { id: "inv", at: 442, len: 5, ease: "in", to: { y: 6.905 } },
       ],
       type: [
-        { text: "Ab invoices", x: 1.8, y: 8.5, size: 84, fill: "leaf", at: [388, 394], out: 444 },
-        { text: "bhi nahi", x: 1.8, y: 9.3, size: 84, fill: "leaf", at: [411, 415], out: 444 },
-        { text: "nikal rahe.", x: 1.8, y: 10.1, size: 84, fill: "leaf", at: [421, 428], out: 444 },
+        { text: "Ab bhi nahi", x: 1.8, y: 8.2, size: 84, fill: "leaf", at: [388, 411, 415], out: 444 },
+        { text: "nikal rahe.", x: 1.8, y: 9.0, size: 84, fill: "leaf", at: [421, 428], out: 444 },
+        { rides: "inv", text: "Invoices", x: 6.95, y: 7.09, size: 66, fill: "chalk", align: "c", at: 396 },
       ],
     },
     {
@@ -153,11 +155,11 @@ export const film: Film = {
         { text: "Naye", x: 0.6, y: 3.2, size: 104, fill: "chalk", at: 478, out: 526 },
         { text: "chhote", x: 0.6, y: 4.2, size: 104, fill: "chalk", at: 488, out: 526 },
         { text: "post office.", x: 0.6, y: 5.2, size: 104, fill: "chalk", at: [505, 510], out: 526 },
-        { text: "Roz thodi", x: 0.6, y: 3.2, size: 104, fill: "chalk", at: [531, 539] },
-        { text: "gaadiyan.", x: 0.6, y: 4.2, size: 104, fill: "chalk", at: 543 },
+        { text: "Roz thodi", x: 0.6, y: 3.2, size: 104, fill: "chalk", at: [531, 539], out: 563 },
+        { text: "gaadiyan.", x: 0.6, y: 4.2, size: 104, fill: "chalk", at: 543, out: 563 },
       ],
       acts: [...bites, ...TODAY.flatMap(([i, at, way]) => { const [x, y] = SMALL[i]!; return [
-        { id: `v${i}`, at, len: 7, to: size(x, y + 0.85, 0.46) }, { id: `v${i}`, at: at + 6, len: 9, ease: "hand" as const, to: { y: y + 1.5 } },
+        { id: `v${i}`, at, len: 7, to: size(x, y + 0.85, 0.4) }, { id: `v${i}`, at: at + 6, len: 9, ease: "hand" as const, to: { y: y + 1.5 } },
         { id: `v${i}`, at: at + 13, len: 44, ease: "hand" as const, to: { x: x + way * 11 } },
       ]; })],
     },
@@ -166,9 +168,9 @@ export const film: Film = {
       shapes: [SHEET, bar(PO, -1, -3, 11, 11.3, "haldi"), gate("mouth", 6.75, 8.3, 1.95, "top", "chalk"), disc("one", 6.75, 8.3, 1.72, "leaf")].map((s) => ({ ...s, from: "top" })),
       acts: [{ id: "one", at: 616, len: 28, ease: "glide", to: { y: 10.45 } }],
       type: [
-        { text: "Purana", x: 0.7, y: 3.6, size: 104, fill: "leaf", at: 581, out: 611 }, { text: "post office?", x: 0.7, y: 4.6, size: 104, fill: "leaf", at: [592, 596], out: 611 },
-        { text: "Sirf", x: 0.7, y: 3.6, size: 104, fill: "leaf", at: 616 }, { text: "zaroori", x: 0.702, y: 5.2, size: 200, wght: 700, fill: "leaf", at: 630 }, { text: "kaam.", x: 0.702, y: 6.7, size: 200, wght: 700, fill: "leaf", at: 641 },
-        { text: "Invoices", x: 6.75, y: 10.68, size: 84, fill: "chalk", align: "c", at: 636 },
+        { text: "Purana", x: 0.7, y: 3.35, size: 104, fill: "leaf", at: 581, out: 611 }, { text: "post office?", x: 0.7, y: 4.35, size: 104, fill: "leaf", at: [592, 596], out: 611 },
+        { rides: PO, text: "Sirf", x: 0.7, y: 3.35, size: 104, fill: "leaf", at: 616 }, { rides: PO, text: "zaroori", x: 0.702, y: 4.85, size: 200, wght: 700, fill: "leaf", at: 630 }, { rides: PO, text: "kaam.", x: 0.702, y: 6.25, size: 200, wght: 700, fill: "leaf", at: 641 },
+        { rides: "one", out: 654, text: "Invoices", x: 6.75, y: 10.68, size: 84, fill: "chalk", align: "c", at: 636 },
       ],
     },
     {
@@ -185,7 +187,7 @@ export const film: Film = {
         { id: "t1", at: 756, len: 12, ease: "hand", to: { x: 6.4 } }, { id: "t1", at: 767, len: 18, ease: "hand", to: { y: 4.7 } }, { id: "t1", at: 785, len: 42, ease: "hand", to: { x: 3.3 } },
       ],
       type: [
-        { text: "Yeh shehar", x: 0.6, y: 6.45, size: 84, fill: "chalk", at: [666, 674], out: 732 },
+        { text: "Yeh shehar", x: 0.6, y: 6.45, size: 84, fill: "chalk", at: [670, 675], out: 732 },
         { text: "Mailinfra", x: 0.6, y: 8.1, size: 176, wght: 700, track: -0.03, fill: "chalk", at: 697 },
         { text: "basata hai.", x: 0.6, y: 9.15, size: 84, fill: "chalk", at: [706, 712], out: 732 },
         { text: ".co", x: 6.3, y: 8.1, size: 176, wght: 700, track: -0.03, fill: "haldi", at: 738 },

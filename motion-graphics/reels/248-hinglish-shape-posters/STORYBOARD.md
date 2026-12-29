@@ -18,7 +18,7 @@
 | 212 to 277 | Phir aapne cold email shuru kiya. | A brick disc nine times the size of the door hangs above it |
 | 277 to 344 | Poori list, ek hi din mein. | Back up to the map: all streets fill |
 | 344 to 378 | Jam. | No air left |
-| 378 to 449 | Ab invoices bhi nahi nikal rahe. | The second poster again, walled in; one green disc knocks twice |
+| 378 to 449 | Ab invoices bhi nahi nikal rahe. | The second poster again, walled in; the invoice knocks twice at the shut door |
 | 449 to 567 | Toh naye chhote post office bane. Roz thodi gaadiyan. | The old office is pushed out with the whole jam round it. Small offices, one door each; three discs go down the lanes |
 | 567 to 658 | Aur purana post office? Sirf zaroori kaam. | The old office again, wide open; one disc leaves, and it is the invoice |
 | 658 to 840 | Yeh shehar Mailinfra basata hai ... | That disc becomes the block with the name, the town settles round it |

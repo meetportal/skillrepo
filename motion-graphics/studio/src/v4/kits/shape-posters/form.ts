@@ -12,6 +12,8 @@ export type Shape = Form & {
   from?: string | string[];
   /** force this many quarter turns on the way, minus turns left */
   spin?: number;
+  /** direction in degrees in which a new colour crosses this shape, -90 is upwards; default: the way it travels */
+  sweep?: number;
   /** extra frames before this shape starts, on top of the poster's stagger */
   delay?: number;
   /** split or merge as copies that flow apart or together, not as cut pieces */

@@ -3,7 +3,7 @@ import { layout, startX, Type } from "../gradient-flow/type";
 import "./faces";
 import type { Film, Words } from "./film";
 import { extent, Form, pathOf, placeOf, U } from "./form";
-import { change, Item, State, stateAt } from "./solve";
+import { change, Item, standing, State, stateAt } from "./solve";
 
 export * from "./film";
 export * from "./form";
@@ -63,7 +63,7 @@ export const PosterType: FC<{ film: Film; f: number; i: number; w: Words; paint:
   const find = (id: string) => { const all = state.items.filter((q) => q.id === id || q.was === id); return all.length === 1 ? all[0]!.form : undefined; };
   let dx = 0, dy = 0;
   if (w.rides) {
-    const home = film.posters[i]!.shapes.find((s) => s.id === w.rides), now = find(w.rides);
+    const home = standing(film.posters[i]!, Infinity).find((s) => s.shape.id === w.rides)?.shape, now = find(w.rides);
     if (home && now) { dx = (now.x - home.x) * U; dy = (now.y - home.y) * U; }
   }
   const type = (

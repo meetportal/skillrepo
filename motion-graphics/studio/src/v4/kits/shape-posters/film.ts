@@ -16,7 +16,7 @@ export type Words = {
   big?: boolean;
   /** seen only inside this shape */
   mask?: string;
-  /** travels with this shape */
+  /** travels with this shape, through acts and changes; x, y is its place when the shape has come to rest */
   rides?: string;
   /** a set piece that may run off the frame; not checked for the safe area */
   set?: boolean;
