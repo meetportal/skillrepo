@@ -3,6 +3,7 @@
 #   tools/flow_render.sh <entry.ts, from studio> <Comp> <frames> <reel id> <file name> [draft]
 # draft: half size, no copies. encode: only write the two copies again from the finished render. Needs REMOTION_BROWSER on machines without a downloadable browser. Finished pieces are kept until the film is joined.
 set -euo pipefail
+exec < /dev/null   # ffmpeg reads keys from the terminal otherwise, also in the background
 entry="$1" comp="$2" n="$3" id="$4" name="$5" mode="${6:-final}"
 root="$(cd "$(dirname "$0")/.." && pwd)"
 out="$root/out/v4"; mkdir -p "$out/final"

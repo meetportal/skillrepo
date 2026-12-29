@@ -23,7 +23,7 @@ export const Gallery: FC = () => {
       <Body form={q}><Grow f={f} text="Sent to all." x={q.x - 160} y={q.y + 18} ats={[0, 30, 40]} from={0} to={200} style={st(58)} /></Body>{name(R, 370, "Grow")}
       <Body form={box(L, 590)}><Toggle f={f} x={L} y={590} w={170} flips={[66]} /></Body>{name(L, 590, "Toggle")}
       <Body form={box(R, 590)}><Slider x={R} y={590} w={330} v={0.2 + 0.6 * v} r={34} h={20} /></Body>{name(R, 590, "Slider")}
-      <Control f={f} film={film} form={box(L, 810, 420, 170, 56)} says={[]}>{() => <Wheel f={f} x={L} y={810} items={["never", "rarely", "often"]} stops={[{ at: 52, to: 1, len: 26 }]} row={64} style={st(54)} pick="live" />}</Control>{name(L, 810, "Wheel")}
+      <Control f={f} film={film} form={box(L, 810, 420, 170, 56)} says={[]}>{() => <Wheel f={f} x={L} y={810} items={["never", "rarely", "often"]} stops={[{ at: 52, to: 1, len: 26 }]} row={64} tall={170} style={st(54)} pick="live" />}</Control>{name(L, 810, "Wheel")}
       <Choice f={f} x={R} y={810} w={420} h={130} items={["Day", "Week"]} stops={[{ at: 64, to: 1 }]} style={st(48)} />{name(R, 810, "Choice")}
       <Body form={box(L, 1030)}><Ring x={L - 90} y={1030} r={42} w={11} v={v} /><Dots f={f} x={L + 90} y={1034} r={12} /></Body>{name(L, 1030, "Ring, Dots")}
       <Body form={box(R, 1030)}><Typed f={f} base="name.co" edits={[{ at: 40, to: 4 }, { at: 56, type: "-app", pace: 4 }]} x={R - 160} y={1048} style={st(56)} /></Body>{name(R, 1030, "Typed")}

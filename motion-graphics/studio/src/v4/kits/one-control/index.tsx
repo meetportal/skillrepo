@@ -104,6 +104,11 @@ export const Body: FC<BodyProps> = ({ form: q, kind = "raised", fill, press = 0,
   );
 };
 
+/** The light on the upper edge, for a colour laid over the control, so that nothing changes when the form takes the colour itself. */
+const Rim: FC<{ form: Form; col: string }> = ({ form: q, col }) => {
+  const id = useId(), L = light(col), o = L < 0.55 ? 0.34 : mix(0.4, 0.95, clamp((L - 0.6) / 0.35)), y0 = -q.h / 2;
+  return <g transform={`translate(${q.x} ${q.y})`}><defs><linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={y0} y2={mix(y0, -y0, 0.6)}><stop offset="0" stopColor="#FFFFFF" stopOpacity={o} /><stop offset="1" stopColor="#FFFFFF" stopOpacity={L < 0.55 ? 0.05 : 0} /></linearGradient><clipPath id={id + "c"}><path d={pathOf(q)} /></clipPath></defs><path d={pathOf(q)} fill="none" stroke={`url(#${id})`} strokeWidth={5} clipPath={`url(#${id}c)`} /></g>;
+};
 /** The control filling from the left with a colour, `v` 0 to 1, with a round front. Put it into `under`; at 1 let the form itself take the colour with a `cut` key. */
 export const Gauge: FC<{ form: Form; v: number; fill?: string }> = ({ form: q, v, fill = "live" }) => {
   const id = useId(), { look } = useWorld(), [a, b] = sheen(colourIn(look)(fill)), r = Math.min(q.r, q.h / 2);
@@ -127,7 +132,7 @@ export const Bloom: FC<{ form: Form; x: number; y: number; v: number; fill?: str
         <radialGradient id={id + "r"} gradientUnits="userSpaceOnUse" cx={x} cy={y} r={r}>{[0, 0.2, 0.4, 0.6, 0.8, 1].map((t) => <stop key={t} offset={0.42 + 0.58 * t} stopColor="#fff" stopOpacity={1 - t * t * (3 - 2 * t)} />)}</radialGradient>
         <mask id={id + "m"} maskUnits="userSpaceOnUse" x={q.x - q.w / 2 - 9} y={q.y - q.h / 2 - 9} width={q.w + 18} height={q.h + 18}><circle cx={x} cy={y} r={r} fill={`url(#${id}r)`} /></mask>
       </defs>
-      <g mask={`url(#${id}m)`}><rect x={q.x - q.w / 2} y={q.y - q.h / 2} width={q.w} height={q.h} fill={`url(#${id})`} /></g>
+      <g mask={`url(#${id}m)`}><rect x={q.x - q.w / 2} y={q.y - q.h / 2} width={q.w} height={q.h} fill={`url(#${id})`} /><Rim form={q} col={colourIn(look)(fill)} /></g>
     </g>
   );
 };
@@ -154,14 +159,16 @@ export const Control: FC<{ f: number; film: Film; kind?: BodyProps["kind"]; name
   );
 };
 
-export type Bead = { x: number; y: number; r: number; /** how far it has taken the second colour, 0 to 1 */ t?: number };
+export type Bead = { x: number; y: number; r: number; /** sides, for a slab instead of a drop; r is then the corner */ w?: number; h?: number; /** how far it has taken the second colour, 0 to 1 */ t?: number };
 /** Drops that leave the control or come home to it. Those within `reach` hang on it by a neck and share its outline, the free ones are drawn beside it.
  *  Draw the control with the outline it hands over: `<Shed form={q} beads={..}>{(d) => <Control f film form={q} d={d} />}</Shed>`. */
 export const Shed: FC<{ form: Form; beads: Bead[]; reach?: number; to?: string; children: (d?: string) => ReactNode }> = ({ form, beads, reach = 70, to = "live", children }) => {
   const { look, view: v } = useWorld(), c = colourIn(look);
-  const gap = (b: Bead) => Math.hypot(Math.max(0, Math.abs(b.x - form.x) - form.w / 2 + form.r), Math.max(0, Math.abs(b.y - form.y) - form.h / 2 + form.r)) - form.r - b.r;
-  const asForm = (b: Bead): Form => ({ x: b.x, y: b.y, w: 2 * b.r, h: 2 * b.r, r: b.r, fill: form.fill, o: 1 });
-  const seen = beads.filter((b) => b.r > 0.5 && b.y + b.r > v.y0 - 60 && b.y - b.r < v.y1 + 60), near = seen.filter((b) => gap(b) < reach * 0.5 && gap(b) > -2 * b.r - 6), free = seen.filter((b) => gap(b) >= reach * 0.5);
+  const hw = (b: Bead) => (b.w ?? 2 * b.r) / 2, hh = (b: Bead) => (b.h ?? 2 * b.r) / 2;
+  // from edge to edge, between the straight cores of both
+  const gap = (b: Bead) => Math.hypot(Math.max(0, Math.abs(b.x - form.x) - form.w / 2 + form.r - hw(b) + b.r), Math.max(0, Math.abs(b.y - form.y) - form.h / 2 + form.r - hh(b) + b.r)) - form.r - b.r;
+  const asForm = (b: Bead): Form => ({ x: b.x, y: b.y, w: b.w ?? 2 * b.r, h: b.h ?? 2 * b.r, r: b.r, fill: form.fill, o: 1 });
+  const seen = beads.filter((b) => b.r > 0.5 && b.y + hh(b) > v.y0 - 60 && b.y - hh(b) < v.y1 + 60), near = seen.filter((b) => gap(b) < reach * 0.5 && gap(b) > -2 * Math.max(hw(b), hh(b)) - 6), free = seen.filter((b) => gap(b) >= reach * 0.5);
   return (
     <g>
       {free.map((b, i) => <Body key={i} form={asForm(b)} fill={tint(form.fill, c(to), clamp(b.t ?? 0))} lift={0.7} />)}
@@ -275,10 +282,12 @@ export const wheelAt = (f: number, stops: Stop[], start = 0) => stops.reduce((p,
 /** The frames on which a value passes the middle, for one tick each. */
 export const clicksOf = (stops: Stop[], start = 0) => { const out: number[] = []; const end = Math.max(...stops.map((s) => s.at + (s.len ?? 26))); for (let f = 1; f <= end; f++) if (Math.round(wheelAt(f, stops, start)) !== Math.round(wheelAt(f - 1, stops, start))) out.push(f); return out; };
 /** A wheel of words. Values lie on a drum: neighbours are flatter and paler. `open` 0 shows only the chosen one. x is the centre, or the left edge with align "l". */
-export const Wheel: FC<{ f: number; x: number; y: number; items: string[]; stops: Stop[]; start?: number; row?: number; open?: number; style: Style; color?: string; pick?: string; align?: "c" | "l" | "r"; /** all values stand on the baseline of this text, for a wheel inside a line */ base?: string }> = ({ f, x, y, items, stops, start = 0, row, open = 1, style, color = "ink", pick, align = "c", base }) => {
+export const Wheel: FC<{ f: number; x: number; y: number; items: string[]; stops: Stop[]; start?: number; row?: number; open?: number; style: Style; color?: string; pick?: string; align?: "c" | "l" | "r"; /** all values stand on the baseline of this text, for a wheel inside a line */ base?: string; /** height of the window: values fade out at its ends, for a wheel under a label */ tall?: number }> = ({ f, x, y, items, stops, start = 0, row, open = 1, style, color = "ink", pick, align = "c", base, tall }) => {
+  const id = useId(), { view: v } = useWorld();
   const { look, face } = useWorld(), c = colourIn(look), st = { font: face, ...style }, p = wheelAt(f, stops, start), h = row ?? style.size * 1.35, step = 0.42, R = h / Math.sin(step);
   return (
-    <g>
+    <g mask={tall ? `url(#${id})` : undefined}>
+      {tall && <><linearGradient id={id + "f"} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={y - tall / 2} y2={y + tall / 2}><stop offset="0" stopColor="#fff" stopOpacity={0} /><stop offset="0.24" stopColor="#fff" /><stop offset="0.76" stopColor="#fff" /><stop offset="1" stopColor="#fff" stopOpacity={0} /></linearGradient><mask id={id} maskUnits="userSpaceOnUse" x={v.x0} y={y - tall / 2} width={v.x1 - v.x0} height={tall}><rect x={v.x0} y={y - tall / 2} width={v.x1 - v.x0} height={tall} fill={`url(#${id}f)`} /></mask></>}
       {items.map((t, i) => {
         const a = (i - p) * step;
         if (Math.abs(a) > 1.45) return null;
