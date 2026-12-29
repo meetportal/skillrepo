@@ -1,6 +1,6 @@
 import { registerRoot } from "remotion";
 import { single } from "../single";
-import { Starter } from ".";
+import { StarterOneControl } from ".";
 import { film } from "./film";
 
-registerRoot(single("StarterOneControl", Starter as never, film.frames));
+registerRoot(single("StarterOneControl", StarterOneControl as never, film.frames));

@@ -11,10 +11,11 @@ raw="$out/${id}_$([ "$mode" = draft ] && echo draft || echo final).mp4"
 if [ "$mode" != encode ]; then
 if [ "$mode" = draft ]; then set_=(--scale=0.5 --image-format=jpeg --crf=14); else set_=(--image-format=png --crf=5); fi
 cd "$root/studio"
-# A piece that hangs is stopped and rendered once more: up to 3 s a frame is slow but alive.
+# A piece that hangs is stopped and rendered again, and a piece counts only with all its frames: up to 1.5 s a frame is slow but alive.
 piece() {
-  for try in 1 2; do
-    timeout -k 5 $((90 + ($3 - $2 + 1) * 3)) bunx remotion render "$bundle" "$comp" "$out/${id}_$mode$1.mp4" --frames=$2-$3 --gl=angle --concurrency=2 --muted --log=error --timeout=120000 "${set_[@]}" ${bx[@]+"${bx[@]}"} > "$out/${id}_$mode$1.log" 2>&1 && return 0
+  for try in 1 2 3; do
+    timeout -k 5 $((60 + ($3 - $2 + 1) * 3 / 2)) bunx remotion render "$bundle" "$comp" "$out/${id}_$mode$1.mp4" --frames=$2-$3 --gl=angle --concurrency=2 --muted --log=error --timeout=120000 "${set_[@]}" ${bx[@]+"${bx[@]}"} > "$out/${id}_$mode$1.log" 2>&1 || true
+    [ "$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 "$out/${id}_$mode$1.mp4" 2>/dev/null | tr -d ,)" = $(($3 - $2 + 1)) ] && return 0
   done
   echo "piece $1 failed, see $out/${id}_$mode$1.log" >&2; return 1
 }
@@ -28,7 +29,7 @@ for ((k = 0; k < parts; k++)); do
   piece "$k" "$a" "$b" &
   pids+=($!); echo "file '${id}_$mode$k.mp4'" >> "$out/${id}_$mode.txt"
 done
-for p in "${pids[@]}"; do wait "$p"; done
+for p in "${pids[@]}"; do wait "$p" || exit 1; done
 ffmpeg -v error -y -f concat -safe 0 -i "$out/${id}_$mode.txt" -c copy "$raw"
 fi
 [ "$mode" = draft ] && { echo "$raw"; exit; }

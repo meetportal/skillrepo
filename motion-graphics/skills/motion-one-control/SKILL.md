@@ -30,7 +30,7 @@ Examples: `reels/249-english-one-control` (voice, the camera goes nearer to one 
 | Control at rest | 560 to 960 wide, 200 to 340 high as a pill; card 880 to 940 by 500 to 900, r 96 to 116; tiny state 180 to 330 wide |
 | Centre | x 540, y 820 on screen (the app covers the bottom third) |
 | Air | ends of a pill 0.4 to 0.45 of its height; card 74 to 92; words never nearer than 0.2 of their size to an edge |
-| Key words | 110 to 180 px, weight 600 to 640; whole-frame words 200 to 320 once |
+| Key words | one or two words 110 to 180 px, a line of three or more 84 to 104, weight 600 to 640; whole-frame words 200 to 320 once |
 | Labels | 46 to 60 px on screen, weight 520; only one size of label in the film. Smallest text 44 |
 | Text sizes in one picture | two, three at most, each at least 1.8 times the next |
 | Colours | ground, body, ink, live. Body and ground differ clearly in light; words 4.5 to 1 or better |
@@ -42,15 +42,15 @@ Examples: `reels/249-english-one-control` (voice, the camera goes nearer to one 
 2. **Words go**: gone 1 or 2 frames after the form starts (`out: T.x + 1` or `+ 2`; when the form gets much smaller use `out: T.x`).
 3. **The form moves** (`move`, 16 to 20 frames): it is there after half of them, 2 percent past, at rest at the end.
 4. **Words come** into the form as it lands: `in: T.x + 5` when it grows, `T.x + 7` when it closes.
-5. **Rest.** 24 frames at least before the next change; silent words 10 frames plus 6 per word; spoken ones 8 after the last word. One run of three quick changes per film.
+5. **Rest.** 24 frames at least before the next change; silent words 10 frames plus 6 per word, whichever is longer; spoken ones 8 after the last word. One run of three quick changes per film.
 
 - The control is empty for 4 to 6 frames in a change, never longer. Better: carry one thing across, such as the full stop, a dot, the first word (`Grow`).
-- `glide` and `settle` for cards as wide as the frame and for the camera, `hand` for a long dive. No bounce, no wobble, nothing loops for ever.
+- `glide` and `settle` for cards as wide as the frame and for the camera, `hand` for a long dive. No bounce, no wobble, nothing loops for ever. One tiny sign of life in the last 20 frames all the same (a caret, a camera that drifts 1 percent, a last press): the check refuses a frozen end.
 - The camera moves only with a reason: nearer means "look", back means "and so". At most eight moves, zoom at least 1.8 times or do not bother.
 
 ## From a line of copy to a picture
 
-1. Write the story as states of one control: *what does it say, how does it lie, what happens to it.* Six to ten states.
+1. Write the story as states of one control: *what does it say, how does it lie, what happens to it.* Six to ten states for 18 to 28 s, three or four for ten seconds.
 2. For each line ask in this order, stop at the first that works: **(a)** the control changes state (sinks, warms, locks, wakes); **(b)** it changes form (closes, opens, divides); **(c)** its words are changed in place (typed, rolled, one word added); **(d)** the camera shows less or more of it; **(e)** only new words.
 3. The picture must be understood without the voice. Say it with a label in the control if it is not ("At risk").
 4. Bring the first state back near the end, changed in one thing. "Sent to spam." and "Sent to inbox."
@@ -91,6 +91,8 @@ Use each once. Not two films in a row with the same three.
 | Sinks, goes flush, rises | dead, do not touch, alive | 14 | `lift` 0 to 1.5 in `forms` with a duller `fill` |
 | The ground goes to dusk and back behind it | a night passes, time | 20 each way | `Scene ground` with `tint` through a middle colour; once |
 | Splits in two, joins again | and, share, separate | 20 | `Pair`, or `joinAll` with `Control d` |
+| The full stop leaves its word, travels, comes home changed | somebody, a trace, a visitor | 10 to 60 | text without its stop, a circle at `stopOf` or `letterOf`, `along` |
+| A line shrinks into the head of the card | now more precisely | 18 | `Carry` |
 | Second bubble slides out from under it | someone else speaks | 20 | `film.more`, drawn before `Control` |
 | Light runs round the edge once | sealed, armed | 36 | `Outline`; once in a film, best near the end |
 
@@ -115,13 +117,13 @@ Taken by the example films, do not repeat as a signature: the dive into an at si
 ## Steps
 
 1. States on paper, copy, then the voice: `tools/voice_lines.py` cuts whole lines from recorded tracks; word starts from the waveform, not from the word list. Without a voice: a pulse of 14 to 18 frames, contacts on it.
-2. `new_reel.py` copies the starter. Put every frame into `T` in `film.ts` and use the same names for forms, words, camera and sounds.
+2. `new_reel.py` copies the starter and gives component and composition your name. Put every frame into `T` in `film.ts` and use the same names for forms, words, camera and sounds.
 3. Four stills at full size: first frame, turn, signature, end. If you would not hang them up, start again here.
 4. Fill `film.ts`; run the check after every change, it takes a second. `index.tsx` holds only what `Control` cannot draw from data.
 5. Draft, sheet of 6 frames a second, every change frame by frame. Then a fresh critic with stills, sheets and the rules above. Expect three rounds.
 6. Final, both checks on the finished file, both copies.
 
-Honest times on 4 cores without a graphics card: 12 stills at full size 25 s, a draft of 28 s film 45 s, final with both copies 2 to 3 minutes. A film 1 to 2 hours, most of it in changes of a few frames.
+Honest times on 4 cores without a graphics card: 12 stills at full size 25 s, a draft of a 28 s film 40 to 60 s, final with both copies 2 to 3 minutes. A film 1 to 2 hours, most of it in changes of a few frames.
 
 ## Commands
 
@@ -139,13 +141,15 @@ cd studio
 bun ../tools/control_check.ts src/v4/reel<NN>/film.ts         # words in the form, contrast, sizes, rests; writes reels/<id>/film.json
 JOBS=4 SCALE=0.5 node stills.mjs src/v4/reel<NN>/entry.ts <Comp> /tmp/s 0,30,60,90
 cd ..
-.venv/bin/python tools/flow_check.py reels/<id>/film.json [film.mp4] [--scene]         # reading time, digits, safe area, ending; --scene for one scene under 10 s
+.venv/bin/python tools/flow_check.py reels/<id>/film.json [film.mp4] [--scene]         # reading time, digits, safe area, ending; --scene for ten seconds or less: no lower limit, but the last information must stand for a third of the length
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<NN>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft     # out/v4/<NN>_draft.mp4, half size, no sound
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>           # out/v4/final/, with sound, two copies
+# after a change of sound only: the same line with `encode` at the end
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
 .venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4         # same sources: any frame that differs was drawn without something
-ffmpeg -i out/v4/<NN>_draft.mp4 -t 7 -vf "fps=6,scale=230:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg
+ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=230:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg       # 7 seconds a sheet, then -ss 7, 14, 21
+# a sheet from a final needs scale=230:-1:in_color_matrix=bt709, otherwise its colours are wrong in the sheet, not in the film
 ```
 
 Put `film.frames` into `flow_render.sh`; `entry.ts` reads it by itself. Exit code 1 of a check means a line that starts with FAULT.
@@ -153,11 +157,39 @@ Put `film.frames` into `flow_render.sh`; `entry.ts` reads it by itself. Exit cod
 ## How the kit thinks
 
 - `film.forms` is a list of keys. A key names only what changes: `{ at, x, y, w, h, r, fill, lift, o, len, curve }`. x, y is the centre. `r: "full"` is a pill and stays one until a number is given; give the card its number. Moves may overlap, nothing jumps. `curve`: `move` (default), `settle`, `glide`, `soft`, `hand`, `cut`.
-- `film.says`: `{ say, in, out, size }` and `wght color side dx dy edge row how go last loose own within lead track pairs`. `dx` counts from the centre, or inwards from an edge with `side: "l"` (positive) and `"r"` (negative). `edge: "t"` holds words still while a card grows. A list for `in` gives every word its frame. `own: true`: your part draws it, the check measures it. `color`: `ink on live quiet` or a hex value.
+- `film.says`: `{ say, in, out, size }` and `wght color side dx dy edge row how go last loose own within lead track pairs`. `dx` counts from the centre, or inwards from an edge with `side: "l"` (positive) and `"r"` (negative). `edge: "t"` holds words still while a card grows. A list for `in` gives every word its frame. `own: true`: you draw it with a part or with `Type` at `place(film, say, form)[0]`, the check measures it. `color`: `ink on live quiet` or a hex value.
 - `hug(film, say, air)` is the width a form needs. `row` puts two texts on one baseline. `letterOf(place(film, say, form)[0], i)` finds a letter for the camera or a flying dot.
 - `film.more` holds further forms by name, `<Control name="card">` draws one with its own says (`within: "card"`) and presses (`within`). Order in the JSX is the order in depth.
 - Inside `Control`, `under={(q) => ..}` is behind the words, `children` is a function of the form of this frame. Wrap content in `<Part f from to>` with the same frames as the words beside it. For the last scene `to={film.frames + 9}`, or it fades in the last frames.
 - `film.lens`: `{ at, v: [x, y, zoom], len, curve }`; x, y is the world point in the middle of the frame. To hold a point at y 820 use `y + 140 / zoom`.
+
+## Parts and their props
+
+All take `f` unless marked. `style` is `styleOf(film, { size, wght })`. y is the optical middle, except in `Typed`, `Grow` and `Type`, where it is the baseline: `y + drop(text, style)`.
+
+| Part | Props |
+|---|---|
+| `Scene` | `film`, `ground` (to change it by hand), `lens` |
+| `Control` | `film name form d lift kind under children says`; `form` when you move it yourself (`{ ...form, x: form.x + refuse(f, at) }`) |
+| `Body` (no f) | `form kind="raised, well, flat" fill press lift d o` |
+| `Part` | `from to px`; content that sharpens in and is gone at `to` |
+| `Grow` | `text ats from to x y style`; x is the left edge |
+| `Carry` | `text from to t style`; from and to are `{ x, y, size }`, x the left edge |
+| `Typed` | `base edits x y side style caretFrom caretTo paint`; edits `{ at, type }`, `{ at, erase }`, `{ at, to }` with `pace`; frames from `keysOf(edits)` |
+| `Wheel` | `items stops start row open style pick align base`; stops `{ at, to, len }`, `to` is an index; `row` the distance of two values; `open` 0 hides the neighbours; ticks from `clicksOf(stops)`; the form clips it: draw it inside `Control` |
+| `Choice` | `x y w h items stops start style column well` |
+| `Toggle` | `x y w h flips start`; `toggleAt` gives its value for other things that turn with it |
+| `Slider` (no f) | `x y w v h r fill press` |
+| `Ring` (no f) | `x y r v w color track` |
+| `Sign` | `x y size states draw turn w color`; states `{ at, sign, len }` |
+| `Dots` | `x y mode="typing"` with `from`, or `mode="steps"` with `n` and `on` (a frame for each) |
+| `Bloom` (no f) | `form x y v`, in `under`; when `v` is 1 give the form a key `{ at, fill: "live", curve: "cut" }` |
+| `Gauge` (no f) | `form v`, in `under`; finish like `Bloom` |
+| `Pair` (no f) | `a b k`; start b inside a |
+| `Shed` (no f) | `form beads reach to`; beads `{ x, y, r, t }`; children get the outline: `{(d) => <Control f film form d />}` |
+| `Outline` (no f) | `form from to w out` |
+
+Helpers: `move settle soft hand leave lin mix spring refuse roll` (all `(f, at, len)` except `hand` and `lin`, which take `(f, from, to)`), `hug`, `place`, `letterOf`, `stopOf(text, style, x, y, align)` for the full stop as a loose dot, `along(points, t)` for a dot that travels, `tint(a, b, t)`, `formIn(film, f, name)`.
 
 ## Checks and traps
 

@@ -8,7 +8,7 @@ import { Form, joinAll, joinOf, lensAt, light, pathOf, stretchOf, tint } from ".
 export * from "./ease";
 export * from "./form";
 export * from "./film";
-export { layout, startX, Type } from "../gradient-flow/type";
+export { layout, startX, stopOf, Type } from "../gradient-flow/type";
 export type { Style } from "../gradient-flow/type";
 
 type World = { look: Look; face: string; track?: number; view: { x0: number; y0: number; x1: number; y1: number }; zoom: number };
@@ -222,6 +222,20 @@ export const Grow: FC<{ f: number; text: string; x: number; y: number; ats: numb
       })}
     </>
   );
+};
+
+export type Spot = { x: number; y: number; size: number };
+/** A line that goes from one place and size to another, such as from the middle of a pill into the head of a card. x is its left edge, y its optical middle; `t` 0 to 1 comes from `move`. */
+export const Carry: FC<{ f: number; text: string; from: Spot; to: Spot; t: number; style: Style; color?: string; hide?: number[] }> = ({ f, text, from, to, t, style, color = "ink", hide }) => {
+  const { look, face } = useWorld(), st = { font: face, ...style, size: from.size };
+  return <g transform={`translate(${mix(from.x, to.x, t)} ${mix(from.y, to.y, t)}) scale(${mix(1, to.size / from.size, t)})`}><Type f={f} text={text} x={0} y={drop(text, st)} align="l" {...st} fill={colourIn(look)(color)} hide={hide} /></g>;
+};
+/** The point `t` (0 to 1) of the way along a chain of points, at an even speed: for a dot that travels. Curves: give enough points. */
+export const along = (p: [number, number][], t: number): [number, number] => {
+  const d = p.slice(1).map((q, i) => Math.hypot(q[0] - p[i]![0], q[1] - p[i]![1])); let left = clamp(t) * d.reduce((a, b) => a + b, 0), i = 0;
+  while (i < d.length - 1 && left > d[i]!) left -= d[i++]!;
+  const u = d[i] ? left / d[i]! : 0;
+  return [mix(p[i]![0], p[i + 1]![0], u), mix(p[i]![1], p[i + 1]![1], u)];
 };
 
 /** Two forms in one skin. While they are near each other a neck joins them; drive x and w to split or merge. */

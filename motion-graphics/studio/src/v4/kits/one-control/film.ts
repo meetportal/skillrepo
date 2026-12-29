@@ -40,7 +40,7 @@ export type Say = {
   pairs?: Record<string, number>;
   /** stand on the baseline these words would have: for two texts in one row */
   row?: string;
-  /** drawn by the film itself (Typed, Wheel, own part): only measured, not drawn */
+  /** drawn by the film itself, with Typed, Wheel, Grow, Carry, or Type at `place(film, say, form)[0]`: here it is only measured */
   own?: boolean;
   /** the name of another form in `film.more` that holds these words */
   within?: string;

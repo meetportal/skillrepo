@@ -7,7 +7,7 @@ const WORDS = ["cold", "bright", "warm", "candle", "off"];
 const EDITS: Edit[] = [{ at: T.field + 10, type: "ten more pages" }];
 export const typing = keysOf(EDITS); // give each key its sound
 
-export const Starter: FC = () => {
+export const StarterOneControl: FC = () => {
   const f = useCurrentFrame(), form = formAt(f, film.forms, colourIn(film.look));
   // The send button leaves the field, waits beside it and comes home.
   const away = move(f, T.split, 20) * (1 - move(f, T.wait, 20)), split = f >= T.split && f < T.wait + 20;
