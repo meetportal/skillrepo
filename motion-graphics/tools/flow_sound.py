@@ -3,6 +3,7 @@
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<id>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
 
 film.json holds "frames", "bed": [{"from", "to", "chord": ["D2","A2","E3"], "db", "bright"}] and
+optional "squeeze": 1 (soft hold of loud parts, lower is stronger) and
 "sounds": [{"f": frame of contact, "s": name, "db", "note", "len" (frames), "to" (note), "pan"}]
 Names: tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat. Level -20 is a clear event, -30 a detail.
 Every sound starts on its frame; air is centred on it. Master: -14 LUFS, true peak under -1 dB."""
@@ -138,6 +139,9 @@ if a.voice:
     on = level > .02
     db = lambda q: 10 * np.log10((q ** 2).mean() + 1e-12)
     print(f"voice {db(v[on]):.1f} dB, bed under it {db((bed * duck[:, None])[on]):.1f}, effects under it {db((fx * (.45 + .55 * duck)[:, None])[on]):.1f}")
+if film.get("squeeze"):  # a film with very loud and very quiet parts: hold the peaks so that the whole reaches -14 LUFS
+    lv = np.sqrt(np.convolve((out ** 2).mean(1), np.ones(2400) / 2400, "same")) + 1e-9
+    out *= np.minimum(1, (film["squeeze"] * np.sqrt((out ** 2).mean()) / lv) ** .5)[:, None]
 out[: int(.004 * R)] *= np.linspace(0, 1, int(.004 * R))[:, None]
 out[-int(.4 * R):] *= np.linspace(1, 0, int(.4 * R))[:, None] ** 1.5
 
