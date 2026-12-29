@@ -1,6 +1,6 @@
 import { FC } from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { drop, fall, fitRow, glide, Ground, hand, inkOf, leave, lin, Look, mix, Scene, setRow, soft, Stage, wave, Word, zoomTo } from "../kits/living-type";
+import { drop, fall, fitRow, glide, Ground, hand, inkOf, leave, lin, Look, mix, Row, Scene, setRow, soft, Stage, wave, Word, zoomTo } from "../kits/living-type";
 import { Carry, standRow } from "../kits/living-type/carry";
 import { T } from "./timing";
 
@@ -69,7 +69,7 @@ const Spam: FC<{ f: number }> = ({ f }) => {
       <Word f={f} text="seedha" x={L} y={Y0} {...quiet} align="l" fill={BLUE} in={up(T.seedha - 1)} out={{ at: T.warm - 15, kind: "fade", len: 6 }} />
       <clipPath id="slot"><rect x={0} y={Y0 + 30} width={1080} height={1500} /></clipPath>
       <g clipPath="url(#slot)">
-        <Word f={f} text="spam" row={SPAM.row} size={SPAM.size} {...G} x={L} y={FLOOR + (m.dy ?? 0)} align="l" fill={BLUE} />
+        <Word f={f} text="spam" row={SPAM.row} size={SPAM.size} {...G} x={L} y={FLOOR + (m.dy ?? 0)} align="l" fill={BLUE} in={{ at: T.spam - 4 }} />
       </g>
     </Scene>
   );
@@ -77,7 +77,7 @@ const Spam: FC<{ f: number }> = ({ f }) => {
 
 /** 334: spam lends three letters. 384: one letter for each day, the outer edges stay. */
 const LEN = 11;
-const WY = 860, WS = 336, DAYS = [190, 280, 380, 490, 600, 710, 820], REST = 84;
+const WY = 860, WS = 336, DAYS = [220, 330, 430, 530, 630, 725, 820], REST = 84;
 const week = (f: number) => {
   const full = (i: number) => soft(f, 491 + (6 - i), 9);
   return fitRow("warm-up", { ...G, size: WS, wght: REST, track: 0 }, W, { per: (i) => { const v = mix(mix(REST, DAYS[i]!, soft(f, T.days[i]!, 7)), 770, full(i)); return { wght: v, track: 0.022 * lin(v, 300, 900) }; } });
@@ -98,18 +98,18 @@ const Week: FC<{ f: number }> = ({ f }) => {
       <Word f={f} text="warm-up" row={w.row} size={WS} {...G} x={L} y={WY} align="l" fill={BLUE} hide={done ? undefined : [1, 3, 6]}
         in={done ? undefined : { at: [T.warm, 0, T.warm + 3, 0, T.warm + 11, T.warm + 14, 0], kind: "letter", rise: 0.2 }} act={f > T.light - 6 ? (i) => ({ dx: i < 4 ? bar(f).left : i > 4 ? bar(f).right : 0 }) : undefined} ink={(i) => (i === today ? TODAY : undefined)} />
       <Word f={f} text="thoda aaj." x={L} y={WY + 250} {...quiet} align="l" fill={BLUE} in={up([T.aaj, T.today])} out={{ at: T.zyada - 8, kind: "fade", len: 6 }} />
-      <Word f={f} text="thoda zyada kal." x={L} y={WY + 250} {...quiet} align="l" fill={BLUE} in={{ ...up(T.zyada), step: 0 }} out={{ at: T.kuch - 9, kind: "fade", len: 7 }} />
+      <Word f={f} text="thoda zyada kal." x={L} y={WY + 250} {...quiet} align="l" fill={BLUE} in={{ ...up(T.zyada), step: 0 }} out={{ at: 463, kind: "fade", len: 7 }} />
       <Word f={f} text="kuch hafte baad" x={L} y={WY + 250} {...quiet} align="l" fill={BLUE} in={{ ...up(T.kuch), step: 0 }} out={{ at: T.light - 8, kind: "fade", len: 4 }} />
     </Scene>
   );
 };
 
 /** 531: the opening again. The thin word comes in under the load, gets strong and lifts it. */
-const FLAT = 112, H = [250, 226, 226], DOT = 70; // the dot of the i is taller than its row
+const FLAT = 112, H = [250, 236, 232], DOT = 70; // the dot of the i is taller than its row
 const stack = (f: number) => {
   const grow = (at: number, full: number, gap: number) => {
     // comes in flat and thin, waits a moment, then pushes
-    const flat = soft(f, at - 3, 6), h = FLAT * flat + (full - FLAT) * hand(f, at + 3, at + 14), own = Math.max(FLAT, h);
+    const flat = soft(f, at - 4, 5), h = FLAT * flat + (full - FLAT) * hand(f, at + 3, at + 14), own = Math.max(FLAT, h);
     return { h, own, wght: mix(70, 940, lin(own, FLAT, full)), room: h + gap * flat };
   };
   const a = grow(T.seedha2, H[1]!, GAP), b = grow(T.inbox, H[2]!, DOT);
@@ -118,6 +118,15 @@ const stack = (f: number) => {
   const seedha = { ...row("seedha", a), y: FLOOR - b.room + Math.max(0, FLAT - a.h) };
   return { a, b, inbox, seedha, email: { ...load("email", H[0]!), y: FLOOR - a.room - b.room } };
 };
+/** Letters nobody needs any more lose their weight where they stand and are gone. */
+const Lose: FC<{ f: number; at: number; row: Row; from: number; to: number; x: number; y: number }> = ({ f, at, row, from, to, x, y }) => (
+  <>
+    {f < at + 8 && row.glyphs.filter((g) => g.i >= from && g.i <= to).map((g) => {
+      const b = inkOf(row, g.i, x, y, "l"), look = { ...g.look, wght: mix(g.look.wght ?? 400, 1, soft(f, at - 1, 8)) }, w = setRow(g.ch, look);
+      return <Word key={g.i} f={f} text={g.ch} row={w} size={look.size} {...G} x={b.cx - (w.x1 - w.x0) / 2} y={y} align="l" fill={CHOC} act={() => ({ o: 1 - lin(f, at + 5, at + 8) })} set touch />;
+    })}
+  </>
+);
 const Lift: FC<{ f: number }> = ({ f }) => {
   const s = stack(f), off = T.name - 9;
   const away = { at: off - 5, kind: "fade" as const, len: 5 };
@@ -125,12 +134,15 @@ const Lift: FC<{ f: number }> = ({ f }) => {
   const seen = (y: number) => <clipPath id={`fl${y}`}><rect x={0} y={-200} width={1080} height={y + 200} /></clipPath>;
   return (
     <Scene name="lift">
+      {key && <Lose f={f} at={off - 5} row={s.email.row} from={0} to={0} x={L} y={s.email.y} />}
+      {key && <Lose f={f} at={off - 5} row={s.seedha.row} from={0} to={5} x={L} y={s.seedha.y} />}
+      {key && <Lose f={f} at={off - 5} row={s.inbox.row} from={2} to={4} x={L} y={s.inbox.y} />}
       {seen(FLOOR + 4)}
       <Word f={f} text="wahi" x={L} y={s.email.y - H[0]! - 44} {...quiet} align="l" fill={CHOC} in={up(T.wahi)} out={away} />
-      <Word f={f} text="email" row={s.email.row} size={s.email.size} {...G} x={L} y={s.email.y + (e.dy ?? 0)} align="l" fill={CHOC} hide={key ? [1, 2, 3, 4] : undefined} out={away} touch />
+      <Word f={f} text="email" row={s.email.row} size={s.email.size} {...G} x={L} y={s.email.y + (e.dy ?? 0)} align="l" fill={CHOC} hide={key ? [0, 1, 2, 3, 4] : undefined} touch />
       <g clipPath={`url(#fl${FLOOR + 4})`}>
-        {s.a.h > 1 && <Word f={f} text="seedha" row={s.seedha.row} size={s.seedha.size} {...G} x={L} y={s.seedha.y} align="l" fill={CHOC} out={away} touch />}
-        {s.b.h > 1 && <Word f={f} text="inbox" row={s.inbox.row} size={s.inbox.size} {...G} x={L} y={s.inbox.y} align="l" fill={CHOC} hide={key ? [0, 1] : undefined} out={away} touch />}
+        {s.a.h > 1 && !key && <Word f={f} text="seedha" row={s.seedha.row} size={s.seedha.size} {...G} x={L} y={s.seedha.y} align="l" fill={CHOC} touch />}
+        {s.b.h > 1 && <Word f={f} text="inbox" row={s.inbox.row} size={s.inbox.size} {...G} x={L} y={s.inbox.y} align="l" fill={CHOC} hide={key ? [0, 1, 2, 3, 4] : undefined} touch />}
       </g>
     </Scene>
   );
@@ -141,22 +153,21 @@ const NY = 790, NS = 232;
 /** The swell stands on each letter for the same time. */
 const swellAt = (f: number) => mix(-3.5, 11.5, lin(f, 654, 702));
 const name = (f: number) => {
-  const M = hand(f, T.name - 9, T.name - 3);
-  return fitRow("mailinfra", { ...G, size: NS, wght: 640, track: -0.008 }, W, { per: (i) => ({ wght: mix(640, 1000, wave(i, swellAt(f), 3)), ...(i === 0 ? { into: "M", t: M } : {}) }) });
+  const M = f >= T.name - 6 ? 1 : 0;
+  return fitRow("mailinfra", { ...G, size: NS, wght: 640, track: -0.008 }, W, { per: (i) => ({ wght: mix(mix(640, 1000, wave(i, swellAt(f), 3)), 70, hand(f, T.free - 2, T.free + 14) * (1 - soft(f, T.paise + (i ?? 0) * 1.5, 14))), ...(i === 0 ? { into: "M", t: M } : {}) }) });
 };
 const Name: FC<{ f: number }> = ({ f }) => {
   const off = T.name - 9, s = stack(off - 6), n = name(f), done = f >= off + 29, go = (d: number) => glide(f, off + d, 20);
-  const pos = swellAt(f), hot = Math.round(pos);
   return (
     <Scene name="name">
-      {!done && <Carry f={f} fill={CHOC} a={{ row: s.email.row, x: L, y: s.email.y }} b={{ row: n.row, x: L, y: NY }} pairs={[1, 2, 3, 4].map((q, k) => ({ from: q, to: k, t: go(k * 0.7), into: k ? undefined : "M", m: hand(f, T.name - 9, T.name - 3) }))} />}
-      {!done && <Carry f={f} fill={CHOC} a={{ row: s.inbox.row, x: L, y: s.inbox.y }} b={{ row: n.row, x: L, y: NY }} pairs={[0, 1].map((q) => ({ from: q, to: q + 4, t: go(9), tx: glide(f, off, 17) }))} />}
+      {!done && <Carry f={f} fill={CHOC} a={{ row: s.email.row, x: L, y: s.email.y }} b={{ row: n.row, x: L, y: NY }} pairs={[1, 2, 3, 4].map((q, k) => ({ from: q, to: k, t: go(k * 0.7), into: k ? undefined : "M", m: f >= T.name - 6 ? 1 : 0 }))} />}
+      {!done && <Carry f={f} fill={CHOC} a={{ row: s.inbox.row, x: L, y: s.inbox.y }} b={{ row: n.row, x: L, y: NY }} pairs={[0, 1].map((q) => ({ from: q, to: q + 4, t: go(7), tx: glide(f, off, 17) }))} />}
       <Word f={f} text="mailinfra" row={n.row} size={NS} {...G} x={L} y={NY} align="l" fill={CHOC} hide={done ? undefined : [0, 1, 2, 3, 4, 5]}
-        in={done ? undefined : { at: [0, 0, 0, 0, 0, 0, off + 14, off + 16, off + 18], kind: "letter", rise: 0.25 }} ink={(i) => (i === hot ? TODAY : undefined)} />
+        in={done ? undefined : { at: [0, 0, 0, 0, 0, 0, off + 14, off + 16, off + 18], kind: "letter", rise: 0.25 }} />
       <Word f={f} text="warm-up khud chalata hai." x={L} y={NY + 150} {...quiet} size={76} align="l" fill={CHOC} in={{ ...up(T.khud), step: 0 }} out={{ at: T.free - 7, kind: "fade", len: 6 }} />
-      <Word f={f} text="free mein start karo." x={L} y={NY + 150} {...quiet} size={76} align="l" fill={CHOC} in={{ ...up(T.free), step: 0 }} />
-      <Word f={f} text="paise tab, jab kaam kare." x={L} y={NY + 250} {...quiet} size={76} align="l" fill={CHOC} in={{ ...up(T.paise), step: 0 }} />
-      {f >= T.address && <Word f={f} text="mailinfra.co" x={L} y={NY + 440} {...quiet} size={128} wght={mix(120, 760, soft(f, T.address, 16))} align="l" fill={CHOC} />}
+      <Word f={f} text="free mein start karo." x={L} y={NY + 150} {...quiet} size={76} align="l" fill={CHOC} in={{ ...up(T.free), step: 0 }} out={{ at: T.paise - 9, kind: "fade", len: 6 }} />
+      <Word f={f} text="paise tab, jab kaam kare." x={L} y={NY + 150} {...quiet} size={76} align="l" fill={CHOC} in={{ ...up(T.paise), step: 0 }} />
+      {f >= T.address && <Word f={f} text="mailinfra.co" x={L} y={NY + 370} {...quiet} size={128} wght={mix(120, 760, soft(f, T.address, 16))} align="l" fill={CHOC} />}
     </Scene>
   );
 };
@@ -170,7 +181,7 @@ export const Film: FC = () => {
       <Stage>
         {f < T.nahi ? <Gym f={f} /> : f < 144 ? <No f={f} /> : f < T.dark ? <List f={f} /> : f < MOVE ? <Spam f={f} /> : f < T.light + LEN ? <Week f={f} /> : null}
         {f >= T.light - 6 && f < T.light + LEN && <rect x={b.x0} y={b.y0} width={b.x1 - b.x0} height={b.y1 - b.y0} fill={BLUE} />}
-        {f >= T.light + LEN && f < T.name - 9 + 7 && <Lift f={f} />}
+        {f >= T.light + LEN && f < T.name - 6 && <Lift f={f} />}
         {f >= T.name - 14 && <Name f={f} />}
       </Stage>
     </AbsoluteFill>
