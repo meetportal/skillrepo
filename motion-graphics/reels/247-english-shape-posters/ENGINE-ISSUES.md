@@ -1,6 +1,6 @@
 # Engine notes from film B (247)
 
-Nothing blocks. Fixed or added in the kit folder, all in general form, old films unchanged:
+Nothing blocks. Fixed or added in the kit folder, all in general form. Reels 246 and 248 were looked at every 20th frame on the merged kit and play as before; `cover` lets their floods finish a few frames earlier:
 
 - `Wall`, `Hang`, `Sheet` (`index.tsx`): frames of the film as printed sheets on a wall, a view that pulls back from one sheet to all or goes into one, sheets that swing round a nail. `Posters` is now a frame round `Sheet`.
 - `diamond` (`form.ts`): a square on its corner, for gables, flaps, crystals. `extent` counts any turn, not only quarters.
