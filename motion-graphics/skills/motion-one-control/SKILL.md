@@ -5,7 +5,7 @@ description: Make a calm, exact brand film (1080x1920, 30 fps, 18 to 28 s) in Re
 
 # motion-one-control
 
-> `motion-brief`, `motion-voice`, `motion-sound` and `motion-review` hold. `motion-build` holds except where this file differs: here empty space is wanted, there is no world, and one thing carries the film.
+> This file is enough to make the film. Behind it stand `motion-brief`, `motion-voice`, `motion-sound` and `motion-review`, for questions it does not answer. Where `motion-build` differs, this file wins: empty space is wanted, there is no world, one thing carries the film.
 
 Examples: `reels/249-english-one-control` (voice, the camera goes nearer to one address), `reels/250-english-one-control` (no voice, a send button that learns patience), `reels/251-hinglish-one-control` (voice, one live button wanders through every scene). Starter: `studio/src/v4/starter-one-control/` (a bedside lamp, 16 s). Kit: `studio/src/v4/kits/one-control/`; look at every part on one sheet with `gallery.ts` (Commands).
 
@@ -90,7 +90,7 @@ Use each once. Not two films in a row with the same three.
 | It fills from the left | takes time, nearly | 30 to 60 | `Gauge` in `under`; reads as loading, so only for that |
 | Sinks, goes flush, rises | dead, do not touch, alive | 14 | `lift` 0 to 1.5 in `forms` with a duller `fill` |
 | The ground goes to dusk and back behind it | a night passes, time | 20 each way | `<Scene ground={tint(look.ground, dusk, t)}>` with your own `t`; through a middle colour if the hues are far apart; write the change into `grounds` for the check; once |
-| Splits in two, joins again | and, share, separate | 20 | `Pair`, or `joinAll` with `Control d` |
+| Splits in two, joins again | and, share, separate | 20 | `Twin` when both have words, `Pair` when not |
 | The full stop leaves its word, travels, comes home changed | somebody, a trace, a visitor | 10 to 60 | text without its stop, a circle at `stopOf` or `letterOf`, `along` |
 | A line shrinks into the head of the card | now more precisely | 18 | `Carry` |
 | Second bubble slides out from under it | someone else speaks | 20 | `film.more`, drawn before `Control` |
@@ -149,7 +149,7 @@ setsid nohup tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> 
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
 .venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4         # same sources: any frame that differs was drawn without something
 ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=230:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg       # 7 seconds a sheet, then -ss 7, 14, 21
-# a sheet from a final needs scale=230:-1:in_color_matrix=bt709, otherwise its colours are wrong in the sheet, not in the film
+# a sheet from a final needs scale=230:-1:in_color_matrix=bt709,format=rgb24, otherwise its colours are wrong in the sheet, not in the film
 ```
 
 Put `film.frames` into `flow_render.sh`; `entry.ts` reads it by itself. Exit code 1 of a check means a line that starts with FAULT.
@@ -160,8 +160,8 @@ Put `film.frames` into `flow_render.sh`; `entry.ts` reads it by itself. Exit cod
 - `film.says`: `{ say, in, out, size }` and `wght color side dx dy edge row how go last loose own within lead track pairs`. `dx` counts from the centre, or inwards from an edge with `side: "l"` (positive) and `"r"` (negative). `edge: "t"` or `"b"` counts `dy` from the upper or lower edge, so words stand still while a card grows. A list for `in` gives every word its frame. `own: true`: you draw it with a part or with `Type` at `place(film, say, form)[0]`, the check measures it. `color`: `ink on live quiet` or a hex value.
 - `hug(film, say, air)` is the width a form needs. `row: "Your real domain"` puts a text on the baseline that these other words have. `letterOf(place(film, say, form)[0], i)` finds a letter for the camera or a flying dot.
 - The rest of a film: `rest_from` (frame of the last information), `grounds: [["butter", 0]]` (name and frame of every change of ground), `bed: [{ from, to, chord: ["D2", "A2", "E3"], db: -36, fade: 30 }]`, `sounds: [{ f, s: "tap", note: "D4", db: -22 }]` with `len` for `air draw drag stretch` and `to` for a second note. Every press needs a sound within 2 frames. A clear event -20, a detail -28, `air` -31; `pluck` and `glass` ring longer, give them 6 less than a `tap`; `flow_sound.py` prints how far all of it lies under the voice, 15 dB is right.
-- `film.more` holds further forms by name, `<Control name="card">` draws one with its own says (`within: "card"`) and presses (`within`). Order in the JSX is the order in depth.
-- Inside `Control`, `under={(q) => ..}` is behind the words, `children` is a function of the form of this frame. Wrap content in `<Part f from to>` with the same frames as the words beside it. For the last scene `to={film.frames + 9}`, or it fades in the last frames.
+- `film.more` holds further forms by name, each a list of keys like `forms`: `more: { card: [{ at: 0, .. }] }`; `<Control name="card">` draws one with its own says (`within: "card"`) and presses (`within`). Order in the JSX is the order in depth.
+- Inside `Control`, `under={(q) => ..}` is behind the words, `children` is a function of the form of this frame. Wrap content in `<Part f from to>` with the same frames as the words beside it. What stands there on the first frame needs `how: "cut"` in a say or `from={-9}` in a `Part`, or it is still blurred; in the last scene `to={film.frames + 9}`, or it fades. The check sees only `says`: give the words and labels of your own parts a say with `own: true`, or an overlap goes unseen.
 - `film.lens`: `{ at, v: [x, y, zoom], len, curve }`; x, y is the world point in the middle of the frame. To hold a point at y 820 use `y + 140 / zoom`.
 
 ## Parts and their props
@@ -179,14 +179,15 @@ All take `f` unless marked. `style` is `styleOf(film, { size, wght })`. y is the
 | `Typed` | `base edits x y side style caretFrom caretTo paint`; edits `{ at, type }`, `{ at, erase }`, `{ at, to }` with `pace`; frames from `keysOf(edits)`; `caret={null}` with `{ at, to: 0 }, { at, type: "g" }` puts a letter in front of a word |
 | `Wheel` | `items stops start row open style pick align base tall`; stops `{ at, to, len }`, `to` is an index; `row` the distance of two values; `open` 0 hides the neighbours at rest, not while it rolls; `tall` is a window with soft ends, needed when a label stands above; `align` as `side`, x is then that edge; `base` is the text of the line the wheel stands in, its baseline is used; ticks from `clicksOf(stops)`; the form clips it: draw it inside `Control` |
 | `Choice` | `x y w h items stops start style column well` |
-| `Toggle` | `x y w h flips start`; `toggleAt` gives its value for other things that turn with it |
+| `Toggle` | `x y w h flips start live`; `live="ink"` when on is the bad state; `toggleAt` gives its value for other things that turn with it |
 | `Slider` (no f) | `x y w v h r fill press` |
 | `Ring` (no f) | `x y r v w color track` |
 | `Sign` | `x y size states draw turn w color`; states `{ at, sign, len }` |
 | `Dots` | `x y mode="typing"` with `from`, or `mode="steps"` with `n` and `on` (a frame for each) |
 | `Bloom` (no f) | `form x y v`, in `under`; when `v` is 1 give the form a key `{ at, fill: "live", curve: "cut" }` |
 | `Gauge` (no f) | `form v`, in `under`; finish like `Bloom` |
-| `Pair` (no f) | `a b k`; start b inside a |
+| `Pair` (no f) | `a b k`; start b inside a. The neck breaks at a gap of half of `k` |
+| `Twin` | `film name reach`; the control and one form of `film.more`, both with their says; draw it instead of `Control`; words of the form that goes back must leave before the join |
 | `Shed` (no f) | `form beads reach to`; beads `{ x, y, r, t }`, with `w, h` a slab; children get the outline: `{(d) => <Control f film form d />}` |
 | `Outline` (no f) | `form from to w out` |
 

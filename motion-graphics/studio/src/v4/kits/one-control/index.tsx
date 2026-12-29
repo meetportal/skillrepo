@@ -251,6 +251,15 @@ export const Pair: FC<{ a: Form; b: Form; k?: number; press?: number; fill?: str
   return <Body form={{ x: (x0 + x1) / 2, y: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0, r: Math.min(a.h, b.h) / 2, fill: fill ?? a.fill }} d={joinOf(a, b, k)} press={press}>{children}</Body>;
 };
 
+/** The control and a second form of `film.more`, each with its own words, that part and join again. Near each other they share one outline with a neck; clear of each other they are two controls. */
+export const Twin: FC<{ f: number; film: Film; name: string; reach?: number }> = ({ f, film, name, reach = 90 }) => {
+  const a = formIn(film, f), b = formIn(film, f, name);
+  const dx = Math.abs(a.x - b.x) - (a.w + b.w) / 2, dy = Math.abs(a.y - b.y) - (a.h + b.h) / 2;
+  if (b.o <= 0.001) return <Control f={f} film={film} />;
+  if (Math.max(dx, dy) > reach / 2) return <><Control f={f} film={film} name={name} /><Control f={f} film={film} /></>;
+  return <Control f={f} film={film} d={joinAll(a, [b], reach)}>{() => <Says f={f} says={film.says.filter((s) => s.within === name)} form={b} film={film} />}</Control>;
+};
+
 /** A switch. `flips` are the frames it turns over; it starts off, or on with `start`. The knob stretches while it travels. */
 export const Toggle: FC<{ f: number; x: number; y: number; w: number; h?: number; flips: number[]; start?: 0 | 1; live?: string; children?: (v: number) => ReactNode }> = ({ f, x, y, w, h = w * 0.56, flips, start = 0, live = "live", children }) => {
   const { look } = useWorld();
