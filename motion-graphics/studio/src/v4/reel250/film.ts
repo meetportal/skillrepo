@@ -36,6 +36,10 @@ export const film: Film = {
     { at: T.read + 7, w: read + 160, len: 18 },
     { at: T.spam, w: W("All in spam.", S.line, 80), h: 212, fill: MUTE, len: 18 },
     { at: T.again, w: 960, h: 372, fill: "body", len: 16 },
+    // it draws back from the finger, a little more each time
+    { at: T.refuse[0], w: 880, h: 336, len: 8 },
+    { at: T.refuse[1], w: 800, h: 300, len: 8 },
+    { at: T.refuse[2], w: 720, h: 264, len: 8 },
     { at: T.no, w: W("No.", S.no, 66), h: 176, len: 16 },
     { at: T.open, w: SENDW + 2 * PAD, h: 640, r: 150, len: 20 },
     { at: T.fold, h: 300, r: "full", len: 18 },
@@ -46,7 +50,7 @@ export const film: Film = {
     { at: T.sun, w: W("Sunday.", S.day, 96), h: 252, fill: MUTE, len: 20 },
     { at: T.reply, w: W("Someone replied.", S.line, 88), h: 244, fill: "live", len: 18 },
     { at: T.calm, w: W("Patience, built in.", S.line, 84), h: 228, fill: "body", len: 20 },
-    { at: T.name, y: STACK.name.y, w: STACK.w, h: STACK.name.h, r: 104, len: 20 },
+    { at: T.name, y: STACK.name.y, w: STACK.w, h: STACK.name.h, r: "full", len: 20 },
   ],
   more: {
     free: [
@@ -81,10 +85,10 @@ export const film: Film = {
   ],
   presses: [
     { at: T.press, hold: T.go - T.press, depth: 0.05 },
-    ...T.refuse.map((at) => ({ at, hold: 0, depth: 0.012 })),
+    ...T.refuse.map((at) => ({ at, hold: 0, depth: 0.022 })),
     { at: T.few, hold: 3, depth: 0.045 },
     { at: T.tueGo, depth: 0.04 }, { at: T.wedGo, depth: 0.04 }, { at: T.thuGo, depth: 0.04 },
-    { at: T.sunNo, hold: 0, depth: 0.012 },
+    { at: T.sunNo, hold: 0, depth: 0.022 },
     { at: T.land, hold: 1, depth: 0.035 },
   ],
   lens: [{ at: 0, v: [540, 960, 1] }],

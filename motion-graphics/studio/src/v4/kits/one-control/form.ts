@@ -163,13 +163,15 @@ export const joinAll = (A: Form, parts: Form[], reach: number) => {
   const x0 = Math.min(...box.map((q) => q.x - q.w / 2)) - pad, x1 = Math.max(...box.map((q) => q.x + q.w / 2)) + pad, y0 = Math.min(...box.map((q) => q.y - q.h / 2)) - pad, y1 = Math.max(...box.map((q) => q.y + q.h / 2)) + pad;
   const c = Math.max(4, Math.max(x1 - x0, y1 - y0) / 240), nx = Math.ceil((x1 - x0) / c), ny = Math.ceil((y1 - y0) / c), da = far(A), v = new Float64Array((nx + 1) * (ny + 1));
   for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
-    const x = x0 + i * c, y = y0 + j * c, base = da(x, y); let m = base;
+    const x = x0 + i * c, y = y0 + j * c, base = da(x, y); let m = 1e9, near = 1e9, kn = 0.01; // the parts first, with hardly a neck between them, then all of them on the form
     for (const { B, k, d } of all) {
       if (Math.abs(x - B.x) > B.w / 2 + k + 40) continue;
-      const q = d(x, y), h = Math.max(k - Math.abs(base - q), 0) / k;
-      m = Math.min(m, Math.min(base, q) - (h * h * k) / 4);
+      const q = d(x, y), h = Math.max(20 - Math.abs(m - q), 0) / 20;
+      m = Math.min(m, q) - h * h * 5;
+      if (q < near) { near = q; kn = k; }
     }
-    v[j * (nx + 1) + i] = m;
+    const h = Math.max(kn - Math.abs(base - m), 0) / kn;
+    v[j * (nx + 1) + i] = Math.min(base, m) - (h * h * kn) / 4;
   }
   return contour(v, nx, ny, x0, y0, c);
 };

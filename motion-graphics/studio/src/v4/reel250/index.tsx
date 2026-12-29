@@ -50,19 +50,19 @@ export const OneControl: FC = () => {
         {(d) => (
           <Control f={f} film={film} form={q} d={hangFree ? joinAll(q, [free], 40) : d} lift={1 - 0.85 * dead}
             // the drop brings its colour: it runs through the control from the place where it landed
-            under={() => f >= T.land - 2 && f < T.reply + 16 && <circle cx={540} cy={q.y - q.h / 2 - 20} r={64 + 620 * soft(f, T.land - 1, 15)} fill={look.live} />}>
+            under={() => f >= T.land - 2 && f < T.reply + 16 && <circle cx={540} cy={q.y - q.h / 2 - 20} r={64 + 620 * Math.pow(lin(f, T.land - 1, T.land + 13), 1.3)} fill={look.live} />}>
             {() => (
               <>
                 <Part f={f} from={T.sent + 5} to={T.spam + 2}>
-                  <Wheel f={f} x={left} y={q.y} align="l" items={["Sent to", "Read by"]} stops={[{ at: T.read, to: 1, len: 18 }]} open={0} row={120} style={line} />
-                  <Wheel f={f} x={left + w1 + SPACE * S.line} y={q.y} align="l" items={["everyone.", "no one."]} stops={[{ at: T.read + 4, to: 1, len: 20 }]} open={0} row={120} style={line} />
+                  <Wheel f={f} x={left} y={q.y} align="l" items={["Sent to", "Read by"]} stops={[{ at: T.read, to: 1, len: 18 }]} open={0} base="Sent to" row={120} style={line} />
+                  <Wheel f={f} x={left + w1 + SPACE * S.line} y={q.y} align="l" items={["everyone.", "no one."]} stops={[{ at: T.read + 4, to: 1, len: 20 }]} open={0} base="Sent to" row={120} style={line} />
                 </Part>
                 <Part f={f} from={T.open + 5} to={T.enough + 2}>
                   <Type f={f} text="Send" x={q.x - q.w / 2 + PAD} y={q.y + drop("Send", big)} align="l" {...big} fill={look.ink} />
-                  <Wheel f={f} x={x2} y={q.y} align="l" items={["all", "most", "some", "a few", "one"]} stops={[{ at: T.stops[0]!, to: 1, len: 14 }, { at: T.stops[1]!, to: 2, len: 14 }, { at: T.stops[2]!, to: 3, len: 24 }]} open={opened} row={196} style={big} pick="live" />
+                  <Wheel f={f} x={x2} y={q.y} align="l" items={["all", "most", "some", "a few", "one"]} stops={[{ at: T.stops[0]!, to: 1, len: 14 }, { at: T.stops[1]!, to: 2, len: 14 }, { at: T.stops[2]!, to: 3, len: 24 }]} open={opened} row={196} base="Send" style={big} pick="live" />
                 </Part>
                 <Part f={f} from={T.tue + 5} to={T.reply + 2}>
-                  <Wheel f={f} x={q.x} y={q.y} items={["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday."]} stops={[{ at: T.wed, to: 1, len: 14 }, { at: T.thu, to: 2, len: 14 }, { at: T.sun, to: 5, len: 26 }]} open={0} row={170} style={dayst} color={tint(look.ink, look.on, dead)} />
+                  <Wheel f={f} x={q.x} y={q.y} items={["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday."]} stops={[{ at: T.wed, to: 1, len: 14 }, { at: T.thu, to: 2, len: 14 }, { at: T.sun, to: 5, len: 26 }]} open={0} row={170} base="Wednesday" style={dayst} color={tint(look.ink, look.on, dead)} />
                 </Part>
               </>
             )}
