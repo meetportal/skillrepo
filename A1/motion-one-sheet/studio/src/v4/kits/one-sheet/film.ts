@@ -76,7 +76,7 @@ export const solve = (track: Track, f: number, over?: Partial<Pose>): Solved => 
   const held = Math.min(1, Math.abs(Math.sin((pose.turn * Math.PI) / 180)) * 2.2 + Math.abs(Math.sin((pose.tip * Math.PI) / 180)) * 2.2);
   const t = raw.map((v, j) => (v < 0.94 ? v : raw.reduce((w, u, k) => (k > j && u > 0 && model.facets.some((q) => q.moves[j] && q.moves[k] && q.edge.includes(k)) ? mix(w, 1, hand(u, 0, 0.12)) : w), mix(v, 1, held))))
     // and a crease that is open but not quite flat gives way when an earlier fold across it moves
-    .map((v, k) => (v <= 0 || v > 0.05 ? v : raw.reduce((w, u, j) => (j < k && u > 0.02 && model.facets.some((q) => q.moves[j] && q.moves[k]) ? w * (1 - hand(u, 0.02, 0.06)) : w, v)));
+    .map((v, k) => (v <= 0 || v > 0.05 ? v : raw.reduce((w, u, j) => (j < k && u > 0.02 && model.facets.some((q) => q.moves[j] && q.moves[k]) ? w * (1 - hand(u, 0.02, 0.06)) : w, v))));
   const rad = Math.PI / 180, ct = Math.cos(pose.turn * rad), st = Math.sin(pose.turn * rad), cp = Math.cos(pose.tip * rad), sp = Math.sin(pose.tip * rad), cr = Math.cos(pose.rot * rad), sr = Math.sin(pose.rot * rad);
   const tilt = (p: P3): P3 => {
     const x = (p[0] - pose.on[0]) * pose.s, y = (p[1] - pose.on[1]) * pose.s, z = p[2] * pose.s;
