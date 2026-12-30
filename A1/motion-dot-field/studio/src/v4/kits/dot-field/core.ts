@@ -1,6 +1,7 @@
 /** motion-dot-field, the pure part. A frame is a list of dots; every picture is a Layout; the film is a list of turns from layout to layout.
  *  No React, no memory between frames: the same frame number always gives the same dots. tools/dot_check.ts runs this file too. */
 import { chance, clamp, glide, hand, land, lin, mix, settle, soft } from "./ease";
+export * from "./ease";
 import { layout as setType, startX, Style } from "./type";
 
 /** c is a colour name of `look` or a hex value. h: hole, 0 full dot, 0.8 thin ring. v and c2: a second colour that swells inside, 0 to 1. */
@@ -130,6 +131,27 @@ export const wordShape = (text: string, p: Lettering = {}): Shape => {
   } };
   shapes.set(key, s);
   return s;
+};
+/** The round part of a letter that stands alone: the dot of an i or j, a full stop. index counts in the text. Lets a followed dot take that place; draw the word without it: keep(word(..), disc(x, y, r + 6), true). */
+export const letterDot = (text: string, index: number, p: Lettering) => {
+  const { line, x: ox, y: oy } = setWord(text, p), g = line.glyphs.find((q) => q.i === index);
+  if (!g || !/[ij.:!?,]/.test(g.ch)) throw new Error(`letter ${index} of "${text}" is "${text[index] ?? ""}", it has no dot: count from 0`);
+  const c = flatten(g.d).map((q) => ({ x0: Math.min(...q.map((v) => v[0])), x1: Math.max(...q.map((v) => v[0])), y0: Math.min(...q.map((v) => v[1])), y1: Math.max(...q.map((v) => v[1])) })).sort((a, b) => a.y0 - b.y0)[0]!;
+  return { x: ox + g.x + (c.x0 + c.x1) / 2, y: oy + (c.y0 + c.y1) / 2, r: (c.x1 - c.x0) / 2 };
+};
+/** The closed inside of a letter such as a, p, o, e, d: its middle and the largest circle in it. */
+export const counterOf = (text: string, index: number, p: Lettering) => {
+  const { line, x: ox, y: oy } = setWord(text, p), g = line.glyphs.find((q) => q.i === index), s = wordShape(text, p);
+  if (!g) throw new Error(`no letter ${index} in "${text}"`);
+  const n = 64, w = (g.x1 - g.x0) / n, h = (line.bottom - line.top) / n, at = (i: number, j: number): [number, number] => [ox + g.x0 + (i + 0.5) * w, oy + line.top + (j + 0.5) * h];
+  const open = new Uint8Array(n * n), stack: number[] = [];
+  const go = (i: number, j: number) => { if (i < 0 || j < 0 || i >= n || j >= n || open[j * n + i] || s.sd(...at(i, j)) > 0) return; open[j * n + i] = 1; stack.push(j * n + i); };
+  for (let k = 0; k < n; k++) { go(k, 0); go(k, n - 1); go(0, k); go(n - 1, k); }
+  while (stack.length) { const q = stack.pop()!, i = q % n, j = (q - i) / n; go(i + 1, j); go(i - 1, j); go(i, j + 1); go(i, j - 1); }
+  let best = { x: 0, y: 0, r: 0 };
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const [x, y] = at(i, j), d = -s.sd(x, y); if (!open[j * n + i] && d > best.r) best = { x, y, r: d }; }
+  if (!best.r) throw new Error(`the ${g.ch} has no closed inside`);
+  return best;
 };
 const flatten = (d: string): [number, number][][] => {
   const out: [number, number][][] = [];
@@ -295,8 +317,8 @@ export type StarKey = { at: number; len?: number; curve?: Curve; bend?: number; 
 export type Star = { near?: [number, number]; i?: number; keys: StarKey[]; late?: number };
 /** Small smooth type. y is the baseline. in: one frame, or one for each word. cut: stands from its first frame. set: may leave the safe area. over: dots may pass behind it. last: frame of its last spoken word. */
 export type Say = { say: string; in: number | number[]; out: number; x?: number; y: number; size: number; align?: "c" | "l" | "r"; wght?: number; color?: string; track?: number; last?: number; cut?: boolean; set?: boolean; over?: boolean };
-/** What must be readable in the dots, for the check: the word, its lettering, and the frames from which and until which it stands. ink "ground": the word is what the dots leave open. */
-export type Read = { word: string; p: Lettering; from: number; to: number; ink?: "dot" | "ground"; last?: number };
+/** What must be readable in the dots, for the check: the word, its lettering, and the frames from which and until which it stands. ink "ground": the word is what the dots leave open. intact: up to this frame its letters are whole, when something happens to them later. */
+export type Read = { word: string; p: Lettering; from: number; to: number; ink?: "dot" | "ground"; last?: number; intact?: number };
 export type Look = { ground: string; dot: string; accent: string; [name: string]: string };
 export type Film = {
   id: string; frames: number; rest_from: number; face: string; look: Look; dots: number; start: Layout; turns: Turn[];
@@ -369,9 +391,11 @@ const planOf = (film: Film): Plan => {
   });
   return plan;
 };
-export const mixDot = (a: Dot, b: Dot, t: number): Dot => {
-  if (t <= 0) return a;
-  if (t >= 1) return b;
+const plainly = (d: Dot): Dot => (d.c2 && (d.v ?? 0) >= 0.99 ? { ...d, c: d.c2, c2: undefined, v: undefined } : d); // a dot whose second colour has filled it simply has that colour
+export const mixDot = (from: Dot, to: Dot, t: number): Dot => {
+  if (t <= 0) return from;
+  if (t >= 1) return to;
+  const a = plainly(from), b = plainly(to);
   const d: Dot = { x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), r: Math.max(0, mix(a.r, b.r, t)), c: a.c, h: mix(a.h ?? 0, b.h ?? 0, t) };
   if ((a.c ?? "dot") !== (b.c ?? "dot")) { d.c2 = b.c ?? "dot"; d.v = t; }
   else if (a.c2 || b.c2) { d.c2 = b.c2 ?? a.c2; d.v = mix(a.c2 === d.c2 ? a.v ?? 0 : 0, b.c2 === d.c2 ? b.v ?? 0 : 0, t); }

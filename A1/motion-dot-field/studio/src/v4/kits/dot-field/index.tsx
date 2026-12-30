@@ -4,7 +4,6 @@ import { Dot, dotsAt, Film, lensAt, Look, lookAt, Say } from "./core";
 import { Type } from "./type";
 
 export * from "./core";
-export * from "./ease";
 export { addFace, Type } from "./type";
 
 export const ink = (look: Look, c?: string) => (c ? look[c] ?? c : look.dot);

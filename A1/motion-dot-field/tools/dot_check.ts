@@ -11,7 +11,7 @@ const file = process.argv[2];
 if (!file) { console.error("usage: bun ../tools/dot_check.ts src/v4/reel<NN>/film.ts"); process.exit(1); }
 const film: Film = (await import(path.resolve(file))).film;
 const bad: string[] = [], note: string[] = [], S = 0.25;
-const onScreen = (f: number) => { const [x, y, z] = lensAt(film, f); return dotsAt(film, f).filter((d) => d.r > 0.25).map((d) => ({ ...d, x: 540 + (d.x - x) * z, y: 960 + (d.y - y) * z, r: d.r * z })); };
+const onScreen = (f: number, all = true) => { const [x, y, z] = lensAt(film, f); return dotsAt(film, f).slice(0, all ? undefined : film.dots).filter((d) => d.r > 0.25).map((d) => ({ ...d, x: 540 + (d.x - x) * z, y: 960 + (d.y - y) * z, r: d.r * z })); };
 
 type Img = { w: number; h: number; v: Float32Array };
 const blur = (a: Img): Img => { // 3 by 3, twice: an eye at arm's length
@@ -32,19 +32,20 @@ const ABC = [..."abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"], twins =
 for (const r of film.reads ?? []) {
   if (r.to <= r.from) bad.push(`"${r.word}" stands from ${r.from} to ${r.to}`);
   let low = 1, lowAt = "", shown = 0;
-  for (const f of [...new Set([r.from, Math.round((r.from + r.to) / 2), r.to - 1])]) {
-    const all = onScreen(f), [lx, ly, z] = lensAt(film, f), set = setWord(r.word, r.p);
+  for (const f of [...new Set([r.from, Math.round((r.from + (r.intact ?? r.to)) / 2), (r.intact ?? r.to) - 1])]) {
+    const all = onScreen(f), mass = onScreen(f, false), [lx, ly, z] = lensAt(film, f), set = setWord(r.word, r.p);
     for (const g of set.line.glyphs) {
       if (/[.,:'’!?-]/.test(g.ch)) continue;
       const m = 14 * z, X = (x: number) => 540 + (x - lx) * z, Y = (y: number) => 960 + (y - ly) * z;
       const x0 = X(set.x + g.x0) - m, x1 = X(set.x + g.x1) + m, y0 = Y(set.y + set.line.top) - m, y1 = Y(set.y + set.line.bottom) + m, w = Math.max(4, Math.round((x1 - x0) * S)), h = Math.max(4, Math.round((y1 - y0) * S));
-      const near = all.filter((d) => d.x > x0 - d.r && d.x < x1 + d.r && d.y > y0 - d.r && d.y < y1 + d.r), got = draw(near, x0, y0, w, h);
-      if (r.ink === "ground") got.v = got.v.map((v) => 1 - v);
+      const pic = (list: typeof all) => { const g = draw(list.filter((d) => d.x > x0 - d.r && d.x < x1 + d.r && d.y > y0 - d.r && d.y < y1 + d.r), x0, y0, w, h); return r.ink === "ground" ? { ...g, v: g.v.map((v) => 1 - v) } : g; };
+      // a followed dot may complete a letter (the dot of an i) or only sit in it (in the bowl of a p): the better reading counts
+      const gots = film.star?.length ? [pic(all), pic(mass)] : [pic(all)];
       const like = (ch: string) => {
         const s = wordShape(ch, { font: set.style.font, wght: set.style.wght, wdth: set.style.wdth, size: set.style.size, x: 0, y: 0, align: "l" }), own = setWord(ch, { ...r.p, width: undefined, size: set.style.size, x: 0, y: 0, align: "l" });
         const v = new Float32Array(w * h);
         for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const wx = lx + (x0 + (x + 0.5) / S - 540) / z, wy = ly + (y0 + (y + 0.5) / S - 960) / z; v[y * w + x] = Math.min(1, Math.max(0, 0.5 + s.sd(wx - set.x - g.x0, wy - set.y + own.y) * S * z)); }
-        return alike(got, blur({ w, h, v }));
+        const t = blur({ w, h, v }); return Math.max(...gots.map((q) => alike(q, t)));
       };
       const me = like(g.ch), same = twins.find((t) => t.includes(g.ch)) ?? g.ch;
       const [rival, best] = ABC.filter((c) => !same.includes(c)).map((c) => [c, like(c)] as const).reduce((a, b) => (b[1] > a[1] ? b : a));
