@@ -118,7 +118,7 @@ export const lit = (s: LightState): ((x: number, y: number) => number) => {
     };
   }
   if (kind === "window") {
-    const back = s.dir > 90, slope = Math.tan((s.dir * Math.PI) / 180), cols = s.light.cols ?? 1, rows = s.light.rows ?? 1, bar = s.light.bar ?? 26, slats = s.light.slats ?? 0;
+    const room = b * clamp((s.w * s.h) / 540000, 0, 1.2), back = s.dir > 90, slope = Math.tan((s.dir * Math.PI) / 180), cols = s.light.cols ?? 1, rows = s.light.rows ?? 1, bar = s.light.bar ?? 26, slats = s.light.slats ?? 0;
     const pane = (at: number, size: number, n: number, gap: number, p: number, open = 1) => {
       let v = 0; const step = (size + gap) / n, len = step - gap;
       for (let i = 0; i < n; i++) { const m = -size / 2 + i * step + len / 2, hw = (len / 2) * open; v += S((at - m + hw) / p) - S((at - m - hw) / p); }
@@ -128,7 +128,7 @@ export const lit = (s: LightState): ((x: number, y: number) => number) => {
       const u = x - lx, v = y - ly - slope * u, t = clamp((back ? -u : u) / s.w + 0.5, 0, 1.3), p = Math.max(1.5, mix(s.soft, s.far, t));
       let e = pane(u, s.w, cols, bar, p);
       if (e > 0.0004) e *= pane(v, s.h, rows, bar, p) * (slats ? pane(v, s.h, slats, 0, p, clamp(s.tilt, 0, 1) * 0.9 + 0.02) : 1); else e = 0;
-      return (1 - b) * e + b * ff / (u * u + (y - ly) ** 2 + ff) * (slats ? 0.3 + 0.7 * s.tilt : 1);
+      return (1 - b) * e + room * ff / (u * u + (y - ly) ** 2 + ff) * (slats ? 0.3 + 0.7 * s.tilt : 1);
     };
   }
   // slit: a line of light on the edge between wall and floor; what lies below it is lit at a flat angle
