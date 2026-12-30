@@ -33,7 +33,7 @@ Examples: `reels/252-english-one-sheet` (a safety card whose pleat rewrites its 
 | Panels | equal, or on one row height; every later form uses the same creases if it can (252: rows of 240, letter folds on rows) |
 | Margins | 55 to 65 of 760, the same left and right; type hangs left on the open sheet, centred on the letter |
 | Key words | 120 to 230 px on screen, one line to a panel; second size at most 0.8 of it or clearly less than half |
-| Smallest text | 44 on screen; 40 on the sheet times `s` |
+| Smallest text | 44 on screen (size times `s` times zoom) |
 | Baseline in a panel | cap height centred: panel middle plus 0.35 of the size |
 | Contrast | ink on paper and ink on back 4.5 to 1 or better |
 
@@ -53,7 +53,6 @@ Examples: `reels/252-english-one-sheet` (a safety card whose pleat rewrites its 
 2. For each line ask, and stop at the first that works: **(a)** a fold hides or shows exactly the word that changes; **(b)** the sheet does what the line says (shuts, tears, leaves, comes back, is refused); **(c)** the back says the opposite of the front; **(d)** the form becomes the thing (letter, ticket, plane); **(e)** only the next panel.
 3. Look for a sentence that is right in two states: "Take one at a time" and "Take all of them, one at a time". This is the strongest thing the sheet can do; build the film round it.
 4. Plant early, pay late: small print that is read in the close-up, a torn edge that returns on the flap.
-5. Read the screen words alone, in order of the check's list.
 
 | Line | Bad | Good |
 |---|---|---|
@@ -63,7 +62,6 @@ Examples: `reels/252-english-one-sheet` (a safety card whose pleat rewrites its 
 | "Somebody answered." | a second letter | the same letter goes out, the field is empty for ten frames, it comes back with one word on the flap |
 | "Trust takes time." | a progress bar | the same stamp, once a day, in a row that fills the slip |
 | "Read the terms." | a scroll of small text | it opens, and opens, and opens; the last panel says "That is all." |
-| "Not this one." | a cross | it is folded once more and lies there smaller |
 
 ## Devices
 
@@ -83,13 +81,15 @@ Use each once. The signature needs one of the first four.
 | Turned over | the other side of it | 16 to 22 | pose `turn: 180`, words `side: "back"` |
 | Panel swings out from behind | and one more thing | 15 to 17 | open a fold while `turn` is 180 |
 | Stamp | decided, day done | falls 5, lies 6, lifts 6 | `Stamp` and `how: "stamp"` |
+| One stamp goes along a row | day after day | 14 to 18 a print | `Stamper` with `hits` |
+| Twice as large each time | a little more, trusted | 16 each | `halves(w, h, 3)` |
 | Page turns with a curl | next, another day | 18 to 24 | `page(x, h)`, `bend` |
 | Card rises out of the envelope | what is really in it | 18 to 24 | `envelope(w, h)`, `between` |
 | Flap only | sealed, a secret | 12 | the fold `flap` or `top` |
 | Becomes a plane and goes | sent, light, free | 40 fold, 40 to 50 fly | `plane(w, h)`, `flight` |
 | Goes, empty field, comes back | the answer | 13, 10, 28 | pose `y: -900` with `fall`; `drift` in `live` |
 | Lets itself fall | thrown away, arrived | 26 to 34 | `drift` |
-| A corner lifts | there is something under it | 8 up, 9 down | a fold of its own with `to: 0.1` |
+| A corner lifts | something is under it | 8 up, 9 down | a small fold with `to: 0.1` |
 | Close to the small print | the joke | 26 in | `lens`, zoom 2.5 to 3.5 |
 
 Taken by the example films, do not repeat as a signature: the sentence rewritten by a pleat with a perforation that says "Brace." and "Yes." on a flap (252). Taken palettes: sea teal, cream, life vest orange (252); terracotta, cream, bottle green (starter). From the references, never rebuild: white envelope with green lining and an invitation, a dark band folded to a sign with an orange corner, a yellow ticket out of a blue slot, a white plane with two trails on blue.
@@ -116,12 +116,11 @@ Put a track with word times into `studio/public/vo/<id>/` (`vo.wav`, `words.json
 
 ## Steps
 
-1. Words on real paper, folded. Then sizes: row height, sheet, which side.
-2. Voice cut, word starts. Write all frames into `T` in `film.ts`.
-3. `new_reel.py`, forms and moves, `sheet_check`. Then words, then poses, then sounds.
-4. Four stills at full size: first frame, turn, signature, end. Would you hang them up?
-5. Draft, sheet of 6 frames a second, every fold frame by frame; a fresh critic with stills and the rules above. Expect three rounds.
-6. Final, checks on the finished file, both copies.
+1. Words on real paper, folded; row height, sheet, sides. Voice cut, word starts; all frames into `T` in `film.ts`.
+2. `new_reel.py`, forms and moves, `sheet_check`. Then words, then poses, then sounds.
+3. Four stills at full size: first frame, turn, signature, end. Would you hang them up?
+4. Draft, sheet of 6 frames a second, every fold frame by frame; a fresh critic with stills and the rules above. Expect three rounds.
+5. Final, checks on the finished file, both copies.
 
 Honest times on 4 cores without a graphics card: check 1 s, 12 stills 15 s, a draft of 28 s film 40 s, final with both copies 2 minutes. A film one to two hours, most of it words and frames.
 
@@ -181,6 +180,7 @@ export const film: Film = {
 <Scene film={film} f={f}><Sheet film={film} f={f} /></Scene>
 <Sheet film={film} f={f}>{(s) => <Stamp film={film} s={s} f={f} at={120} x={380} y={600} w={420} h={180} rot={-6} />}</Sheet>
 <Sheet film={film} f={f} between={{ fold: "left", node: <Sheet film={film} f={f} name="note" shadow={0.4} /> }} />
+<Sheet film={film} f={f}>{(s) => <Stamper film={film} s={s} f={f} hits={[{ at: 90, x: 200, y: 300 }, { at: 106, x: 560, y: 300 }]} w={260} h={140} />}</Sheet>
 <Words film={film} f={f} text="Mailinfra" y={1180} size={120} at={500} color="paper" />
 ```
 | Form | Folds, in order | Notes |
@@ -190,13 +190,15 @@ export const film: Film = {
 | `pleat(w, y0, y1)` | `back tuck` | one move; the band from y0 to y1 disappears |
 | `gate(w, h)` | `left right` | meet in the middle |
 | `quarter(w, h)` | `across down` | |
+| `halves(w, h, n)` | `low mid leaf` | 1, 2, 4, 8 fields, opened last first |
 | `letter(w, h, { side, flap, over })` | `sideL sideR cornerL cornerR pocket flap` | sheet 1.4 to 1.7 times as high as wide; `letterBox(w, h, same)` gives `on`, `w`, `h` |
 | `envelope(w, h)` | `left right bottom top` | returns `{ outline, folds, on, at, w, h }` |
 | `plane(w, h)` | `cl cr dl dr half wing wing2` | flying: all 1, wings 0.5, then `flight` |
 | `page(x, h, { bend, from })` | `page` | turns about the upright line x |
 
 Two halves: `const [a, b] = cut(rect(W, H), { y: 340 }, { holes: 28, r: 7 })`, one `outline` each in `more`, both with the pose the whole had, `show` from the frame of the tear. `live: (f, rest) => (f < at ? {} : tearOff(f, at, rest, [W, 340], { to: [80, -1300] }))`; the corner is the last hole that holds. `shift(folds, dx, dy)` moves a ready form to a half.
-Others: `drift(f, at, len, rest, high)`, `flight(points, f, at, len)` with points `{ x, y, s, roll, lift }` in world pixels, `tap(f, at, px)` for `lift`, `spotOf(film, f, [x, y], name)` world place of a sheet point, `solve(film, f)`, `tint(a, b, t)`, all curves as `(f, at, len)`.
+A stamped block with a word in it: a mark `{ kind: "path", d: slab(x, y, w, h, rot, { r, line }), how: "stamp", in }` and a say with `on: "<colour of the block>"` for the contrast check; `wear: 0` for even ink. `over: true` on a say printed across creases on purpose. `fit(text, width, max, { font, wght })` gives the size for a width.
+Others: `blend(poseA, poseB, t)` to hand a `live` motion over without a jump, `drift(f, at, len, rest, high)`, `flight(points, f, at, len)` with points `{ x, y, s, roll, lift }` in world pixels, `tap(f, at, px)` for `lift`, `spotOf(film, f, [x, y], name)` world place of a sheet point, `solve(film, f)`, `tint(a, b, t)`, all curves as `(f, at, len)`.
 
 ## Checks and traps
 
@@ -208,8 +210,7 @@ Others: `drift(f, at, len, rest, high)`, `flight(points, f, at, len)` with point
 - Holes: paper that is folded away behind them shows its back colour. Cover them with discs of ground colour (`reel252/index.tsx`).
 - `letter` and `card` show the *back* outside. Pick the back colour for the end of the film.
 - Text on the back is mirrored for you with `turn`; with `tip: 180` it stands on its head.
-- A ground shadow needs `lift`; a sheet that flies without it looks glued.
-- Two `Stamp` prints on one place fight; move the second by a third of its height or let the first be under a fold.
+- A sheet that flies without `lift` has no shadow of its own and looks glued.
 - Steps in the shadow on a strong ground: `GRAIN=3` before `flow_render.sh`.
 - Digits are refused by `flow_check`: write numbers as words.
 
@@ -218,4 +219,3 @@ Others: `drift(f, at, len, rest, high)`, `flight(points, f, at, len)` with point
 - **A choir, "One voice is missing."** A programme with four panels: soprano, alto, tenor, and an empty one. It shuts to a square; the empty panel is now the cover. The other side: "Tuesdays, the old school." Moss, cream, pale pink; Literata.
 - **A repair cafe, "Do not throw it away."** A form is crossed by a fold, folded small, dropped. It lies there; a corner lifts. Opened again, the folds have joined "Throw" and "it to us". Slate, bone, mustard; Aleo.
 - **A night train, "Sleep through the border."** A ticket with a stub. The stub is torn by nobody at a quiet moment; the longer half turns over and is a bed sheet with one word, "Good morning." Plum, ivory, brass; Besley.
-- Also: a will read to a family, a museum that opens one more hour, a peace treaty with a pleat, a recipe with one step too many, a vote.

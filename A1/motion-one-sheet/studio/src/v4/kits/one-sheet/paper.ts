@@ -210,6 +210,12 @@ export const quarter = (w: number, h: number): Fold[] => [
   { name: "across", line: [[0, h / 2], [w, h / 2]], side: [w / 2, h], dir: "under" },
   { name: "down", line: [[w / 2, 0], [w / 2, h]], side: [w, h / 4], dir: "under" },
 ];
+/** Halved `n` times, 1 to 3: `low` (lower half up behind), `mid` (again), `leaf` (right half behind the left). Closed it shows the first field; opened one after the other, last first, it is twice as large each time: 1, 2, 4, 8 fields. Seen from behind (turn 180) it opens to the whole back at once. */
+export const halves = (w: number, h: number, n = 3): Fold[] => ([
+  { name: "low", line: [[0, h / 2], [w, h / 2]], side: [w / 2, h], dir: "under" },
+  { name: "mid", line: [[0, h / 4], [w, h / 4]], side: [w / 2, h / 2 - 1], dir: "under" },
+  { name: "leaf", line: [[w / 2, 0], [w / 2, h]], side: [w, h / 8], dir: "under" },
+] as Fold[]).slice(0, n);
 /** A pleat that swallows the band from y0 to y1: `tuck` and `back`, always moved together. What was under the band closes up to what was above it. */
 export const pleat = (w: number, y0: number, y1: number): Fold[] => { const m = (y0 + y1) / 2; return [
   { name: "back", line: [[0, m], [w, m]], side: [w / 2, y1 + 9999], dir: "over" },

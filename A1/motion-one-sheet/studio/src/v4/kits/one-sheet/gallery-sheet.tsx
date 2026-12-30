@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { Film, Fold, Look, Mark, Move, P2, PoseKey, Say, Scene, Sheet, SheetSpec, Stamp, card, cut, envelope, flight, gate, letter, letterBox, page, plane, pleat, quarter, tearOff, ticket, zigzag } from ".";
+import { Film, Fold, Look, Mark, Move, P2, PoseKey, Say, Scene, Sheet, SheetSpec, Stamp, card, cut, envelope, flight, gate, letter, letterBox, halves, page, plane, pleat, tearOff, ticket, zigzag } from ".";
 
 const look: Look = { ground: "#D9A441", paper: "#F6F0E2", back: "#1F6F78", ink: "#17353B", spot: "#C8452F", font: "aleo" };
 const film = (sheet: SheetSpec, folds: Fold[], moves: Move[], poses: PoseKey[], says: Say[], marks: Mark[] = [], more?: Film["more"]): Film => ({ id: "gallery", frames: 120, look, sheet, forms: { a: folds }, acts: [{ at: 0, form: "a" }], moves, poses, says, marks, more, rest_from: 0, grounds: [[look.ground, 0]], bed: [], sounds: [] });
@@ -13,7 +13,7 @@ const cells: [string, Film, ((f: number, m: Film) => ReactNode)?][] = [
   ["card", film({ w, h }, card(w, h), [run("p1", 0, 60), run("p2", 60, 60)], [{ at: 0 }], [text(), text("folds", 420), text("up.", 680)])],
   ["zigzag", film({ w, h }, zigzag(w, h, 4), [{ ...run("z1"), fold: ["z1", "z2", "z3"] }], [{ at: 0 }], [text(), text("like", 330), text("a map", 530), text("opens", 730)])],
   ["gate", film({ w, h }, gate(w, h), [run("left"), run("right")], [{ at: 0 }], [text("Inside", 420)])],
-  ["quarter", film({ w, h }, quarter(w, h), [run("across", 0, 60), run("down", 60, 60)], [{ at: 0 }], [text("Quarter", 420)])],
+  ["halves", film({ w, h }, halves(w, h), [run("low", 0, 40), run("mid", 40, 40), run("leaf", 80, 40)], [{ at: 0 }], [text("One", 120), text("Halves", 540)])],
   ["pleat", film({ w, h }, pleat(w, 200, 600), [{ ...run("tuck"), fold: ["tuck", "back"] }], [{ at: 0 }], [text("Send", 140), text("all of it", 340), text("today", 540), text("a few", 740)])],
   ["letter", film({ w, h: 1000 }, letter(w, 1000), [{ ...run("sideL", 0, 30), fold: ["sideL", "sideR"] }, { ...run("cornerL", 30, 30), fold: ["cornerL", "cornerR"] }, run("pocket", 60, 30), run("flap", 90, 30)], [{ at: 0, on: LB.on }], [text("Letter", 500), { say: "To you", x: w / 2, y: LB.on[1] + 24, size: 60, seen: ["sideL", "sideR", "cornerL", "cornerR", "pocket"], set: true }])],
   ["envelope", film({ w: E1.w, h: E1.h, outline: E1.outline }, E1.folds, [{ ...run("left", -9, 1), fold: ["left", "right", "bottom"] }, run("top", 60, 50)], [{ at: 0, on: E1.on, y: 900 }], [{ ...text("Hello", 110), x: 280, within: "note" }], [], { note: { sheet: { w: 560, h: 370 }, forms: { a: [] }, acts: [{ at: 0, form: "a" }], moves: [], poses: [{ at: 0, x: 540, y: 700 }, { at: 0, y: 905, len: 60 }] } }), (f, m) => <Sheet film={m} f={f} between={{ fold: "left", node: <Sheet film={m} f={f} name="note" shadow={0.5} /> }} />],
