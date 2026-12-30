@@ -61,12 +61,13 @@ const { look, cast } = film;
 if (contrast(look.ink, look.ground) < 7) bad.push(`ink on ground ${contrast(look.ink, look.ground).toFixed(1)}, needs 7`);
 if (contrast(look.pale, look.ground) < 1.5) bad.push(`pale on ground ${contrast(look.pale, look.ground).toFixed(1)}, needs 1.5`);
 for (const w of Object.keys(cast)) { if (contrast(cast[w].color, look.ground) < 3) bad.push(`colour of ${w} on ground ${contrast(cast[w].color, look.ground).toFixed(1)}, needs 3`); if (contrast(cast[w].on ?? look.ground, cast[w].color) < 3.4) bad.push(`words on the colour of ${w} ${contrast(cast[w].on ?? look.ground, cast[w].color).toFixed(1)}, needs 3.4: set "on"`); }
+for (const h of film.hours ?? []) { if (contrast(h.ink, h.ground) < 7) bad.push(`hour at ${h.at}: ink on ground ${contrast(h.ink, h.ground).toFixed(1)}, needs 7`); for (const w of Object.keys(cast)) { const c = contrast(h.cast?.[w] ?? cast[w].color, h.ground); if (c < 3) bad.push(`hour at ${h.at}: colour of ${w} on ground ${c.toFixed(1)}, needs 3`); } }
 const hops = new Map<string, number>(); g.sceneOf(film).spans.forEach((s: any[]) => s.forEach((q) => { if (q.enter === "hop") hops.set(`${Math.round(q.from)}`, (hops.get(`${Math.round(q.from)}`) ?? 0) + 1); }));
 [...hops].filter(([, n]) => n > 14).forEach(([f, n]) => note.push(`${n} letters change their line at once at frame ${f}: look at it frame by frame, or put the words in lines of their own`));
 if (!play.done.some((d: any) => d.at <= 10)) note.push("nothing is edited in the first 10 frames");
 const sounds = [...play.auto.filter((s: any) => s.f >= 0 && s.f < N), ...(film.sounds ?? [])].sort((a: any, b: any) => a.f - b.f);
 sounds.forEach((s: any) => { if (!Number.isInteger(s.f) || s.f < 0 || s.f >= N) bad.push(`sound ${s.s} on frame ${s.f}`); });
-if (!starter) { const out = path.join(root, "reels", film.id); mkdirSync(out, { recursive: true }); writeFileSync(path.join(out, "film.json"), JSON.stringify({ frames: N, rest_from: film.rest_from, texts: texts.sort((a, b) => a.in - b.in), grounds: [["ground", 0]], bed: film.bed ?? [], sounds, fx_db: film.fx_db, bed_db: film.bed_db }, null, 1) + "\n"); }
+if (!starter) { const out = path.join(root, "reels", film.id); mkdirSync(out, { recursive: true }); writeFileSync(path.join(out, "film.json"), JSON.stringify({ frames: N, rest_from: film.rest_from, texts: texts.sort((a, b) => a.in - b.in), grounds: [["ground", 0], ...(film.hours ?? []).map((h: any, i: number) => [`hour ${i + 1}`, h.at])], bed: film.bed ?? [], sounds, fx_db: film.fx_db, bed_db: film.bed_db }, null, 1) + "\n"); }
 const end = play.done.reduce((v: number, d: any) => Math.max(v, d.end), 0);
 console.log(`${film.edits.length} edits, ${texts.length} texts, ${sounds.length} sounds, last edit ends at ${Math.round(end)} of ${N}`);
 console.log([...note.map((n) => "NOTE " + n), ...bad.map((b) => "FAULT " + b)].join("\n") || "clean");

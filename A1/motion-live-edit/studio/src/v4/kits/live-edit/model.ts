@@ -18,6 +18,10 @@ export type Person = {
   note?: string; db?: number;
   /** ink on the flag and the notes. Default: the ground */
   on?: string;
+  /** writes and puts without a caret or a name: a machine, a result, the world */
+  ghost?: boolean;
+  /** frames until this person's letters are ink; Infinity: they keep the colour. Default: look.dry */
+  dry?: number;
 };
 export type Para = { id: string; say: string; size?: number; wght?: number; font?: string; italic?: boolean; align?: "l" | "c" | "r"; tone?: "ink" | "pale" | "color"; by?: string; gap?: number; lead?: number; track?: number; /** its own column width, counted from look.x */ width?: number };
 export type Look = {
@@ -32,6 +36,8 @@ export type Look = {
   dry?: number;
   /** highlighter; default: a tint of the person's colour */
   mark?: string;
+  /** selection; default: a tint of the person's colour */
+  sel?: string;
 };
 export type Act = Place & {
   at: number; by?: string;
@@ -57,7 +63,10 @@ export type Act = Place & {
 };
 export type View = { at: number; /** frame on which the words are looked up and measured; default: when the camera arrives */ when?: number; to?: "all" | Words | [number, number]; follow?: string; zoom?: number; len?: number; y?: number; nth?: number; line?: string; curve?: "glide" | "cut" };
 export type Sound = { f: number; s: string; db?: number; note?: string; len?: number; to?: string; pan?: number };
+/** Another hour: from frame `at` new flat colours come in behind one straight edge (from below, or `from`), and every letter it crosses changes with it, so the text stays readable. `cast` gives people another colour. */
+export type Hour = { at: number; len?: number; from?: "b" | "t" | "l" | "r"; ground: string; ink: string; pale: string; mark?: string; sel?: string; cast?: Record<string, string> };
 export type Film = {
+  hours?: Hour[];
   id: string; frames: number; rest_from: number; look: Look; cast: Record<string, Person>;
   text: Para[]; edits: Act[]; view?: View[]; sounds?: Sound[]; bed?: unknown[]; fx_db?: number; bed_db?: number; voice?: boolean;
 };
@@ -149,6 +158,12 @@ export const compile = (film: Film): Play => {
     return p;
   };
   const insert = (p: { para: string; left: number | null }, ids: number[]) => { const q = now.find((v) => v.id === p.para)!; q.ids.splice(p.left === null ? 0 : q.ids.indexOf(p.left) + 1, 0, ...ids); };
+  /** somebody who rests at the end of a line stays at its end when another one adds to it */
+  const append = (who: string, p: { para: string; left: number | null }, last: number, f: number) => {
+    const ids = now.find((v) => v.id === p.para)!.ids; if (ids[ids.length - 1] !== last) return;
+    for (const w of Object.keys(pos)) { const q = pos[w]!; if (w !== who && q.para === p.para && q.left === p.left && ![...busy[w]!, ...quietly[w]!].some(([a, b]) => f >= a && f <= b)) caretTo(w, p.para, last, f, true); }
+  };
+  const writing: Record<string, number> = {};
   const letGo = (who: string, f: number) => { const s = held[who]; if (s) { s.to = f; held[who] = undefined; } };
 
   type Op = { f: number; n: number; run: () => void };
@@ -164,6 +179,7 @@ export const compile = (film: Film): Play => {
     if (main.length !== 1) throw new Error(`edit at ${a.at}: exactly one thing per edit, found ${verbs.join(", ") || "none"}`);
     const verb = main[0]!, entry: Done = { act, at: a.at, end: a.at, by: a.by, what: verb, said: "", ids: [], stand: "" };
     done.push(entry);
+    if (a.by && ["type", "erase", "cut", "put", "select", "open", "split", "drag", "click", "enter"].includes(verb)) on(a.at, () => { writing[a.by!] = act; });
     const save = () => before.push({ act, now: copy(), marks: marks.length });
     const finish = (f: number) => { entry.end = Math.max(entry.end, f); entry.stand = stand(); };
     const typeAt = (who: string, text: string, from = a.at) => {
@@ -176,13 +192,14 @@ export const compile = (film: Film): Play => {
           const s = held[who];
           if (s) { const l = s.ids[0]!, p = now.find((q) => q.ids.includes(l)); if (p) { const j = p.ids.indexOf(l); const left = j > 0 ? p.ids[j - 1]! : null; remove(s.ids, k.f); caretTo(who, p.id, left, k.f); } letGo(who, k.f); }
         }
+        if (writing[who] !== act) throw new Error(`${who} is still typing "${text}" (from ${from} to ${Math.ceil(ks[ks.length - 1]!.f)}) when the edit at ${film.edits[writing[who]!]!.at} begins`);
         const p = pos[who]!;
         if (k.ch === "<") {
           if (p.left === null) throw new Error(`edit at ${a.at}: a backspace with nothing before the caret`);
           rest.clear(); remove([p.left], k.f); spent.pop(); entry.ids = entry.ids.filter((q) => q !== p.left);
         } else {
           const [id] = add(k.ch, who, act, i);
-          insert(p, [id!]); entry.ids.push(id!); spent.push(id!);
+          insert(p, [id!]); append(who, p, id!, k.f); entry.ids.push(id!); spent.push(id!);
           rest.clear();
           let r = ""; for (let j = i + 1; j < all.length && !/[ \n<]/.test(all[j]!); j++) r += all[j];
           let whole = ""; for (let j = i + 1; j < all.length; j++) whole = all[j] === "<" ? whole.slice(0, -1) : whole + all[j];
@@ -238,10 +255,10 @@ export const compile = (film: Film): Play => {
     else if (verb === "cut") on(a.at, () => { save(); const r = find(a.cut!, a, a.at); const left = r.i > 0 ? r.para.ids[r.i - 1]! : null; entry.ids = r.ids; if (a.by) { letGo(a.by, a.at); } remove(r.ids, a.at);
       const p = r.para.ids, at = left === null ? 0 : p.indexOf(left) + 1; if ((at === 0 || chars[p[at - 1]!]!.ch === " ") && (at >= p.length || /[ .,]/.test(chars[p[at]!]!.ch)) && p.length) { const sp = at < p.length && chars[p[at]!]!.ch === " " ? p[at]! : at > 0 ? p[at - 1]! : undefined; if (sp !== undefined && chars[sp]!.ch === " ") remove([sp], a.at); }
       if (a.by) { const i = left === null ? -1 : r.para.ids.indexOf(left); caretTo(a.by, r.para.id, i >= 0 ? left : r.para.ids[Math.min(at, r.para.ids.length) - 2] ?? null, a.at, true); key(a.at, a.by, 1); }
-      entry.said = a.cut!; snap(a.at, "bulk", a.len ?? 16); finish(a.at); });
+      if (r.para.ids.every((i) => /[ \n]/.test(chars[i]!.ch))) remove(r.para.ids, a.at); entry.said = a.cut!; snap(a.at, "bulk", a.len ?? 16); finish(a.at); });
     else if (verb === "meet") on(a.at, () => { const ids: number[][] = []; for (let k = 1; ; k++) { try { ids.push(find(a.meet!, { at: a.at, nth: k }, a.at).ids); } catch { break; } } if (ids.length < 2) throw new Error(`edit at ${a.at}: "${a.meet}" must stand in the text twice to meet`); const len = a.len ?? 20; meets.push({ ids, f: a.at, until: a.until ?? Infinity, len }); entry.said = a.meet!; auto.push({ f: a.at + Math.round(len * 0.45), s: "tap", note: "D4", db: -22 }); finish(a.at + len); });
     else if (verb === "send") { const len = a.len ?? 14; on(a.at, () => { save(); const r = find(a.send!, a, a.at); entry.ids = r.ids; entry.said = a.send!; flights.push({ ids: new Set(r.ids), f: a.at, len, side: a.from === "l" ? -1 : 1, out: true }); auto.push({ f: a.at + 2, s: "air", len: 12, db: -30 }); on(a.at + len, () => { remove(r.ids, a.at + len); snap(a.at + len, "bulk", 14); finish(a.at + len); }); ops.sort((x, y) => x.f - y.f || x.n - y.n); }); }
-    else if (verb === "put") { const who = need(a); on(a.at, () => { save(); const s = held[who]; let p: { para: string; left: number | null }; if (s && a.after === undefined && a.before === undefined) { const q = now.find((v) => v.ids.includes(s.ids[0]!))!, j = q.ids.indexOf(s.ids[0]!); p = { para: q.id, left: j > 0 ? q.ids[j - 1]! : null }; remove(s.ids, a.at); } else p = place(a, who, a.at); letGo(who, a.at); const ids = add(a.put!, who, act); insert(p, ids); entry.ids = ids; entry.said = a.put!; caretTo(who, p.para, ids[ids.length - 1]!, a.at, true); if (a.from) carets[who]![carets[who]!.length - 1]!.quiet = true; if (a.from) flights.push({ ids: new Set(ids), f: a.at, len: 18, side: a.from === "l" ? -1 : 1, out: false }); auto.push({ f: a.at + (a.from ? 7 : 0), s: a.from ? "thud" : "tap", note: film.cast[who]!.note ?? "D4", db: a.from ? -20 : -24 }); snap(a.at, "bulk", a.len ?? 14); finish(a.at); }); }
+    else if (verb === "put") { const who = need(a); on(a.at, () => { save(); const s = held[who]; let p: { para: string; left: number | null }; if (s && a.after === undefined && a.before === undefined) { const q = now.find((v) => v.ids.includes(s.ids[0]!))!, j = q.ids.indexOf(s.ids[0]!); p = { para: q.id, left: j > 0 ? q.ids[j - 1]! : null }; remove(s.ids, a.at); } else p = place(a, who, a.at); letGo(who, a.at); const ids = add(a.put!, who, act); insert(p, ids); append(who, p, ids[ids.length - 1]!, a.at); entry.ids = ids; entry.said = a.put!; caretTo(who, p.para, ids[ids.length - 1]!, a.at, true); if (a.from) carets[who]![carets[who]!.length - 1]!.quiet = true; if (a.from) flights.push({ ids: new Set(ids), f: a.at, len: 18, side: a.from === "l" ? -1 : 1, out: false }); auto.push({ f: a.at + (a.from ? 7 : 0), s: a.from ? "thud" : "tap", note: film.cast[who]!.note ?? "D4", db: a.from ? -20 : -24 }); snap(a.at, "bulk", a.len ?? 14); finish(a.at); }); }
     else if (verb === "select") { const who = need(a); on(a.at, () => { letGo(who, a.at); if (a.select === null) { finish(a.at); return; } const r = find(a.select!, a, a.at), len = a.len ?? Math.round(Math.min(20, 8 + r.ids.length * 0.5)); const s: Sel = { by: who, ids: r.ids, from: a.at, len, to: Infinity }; sels.push(s); held[who] = s; entry.ids = r.ids; entry.said = a.select!; show(who, { f: a.at, until: a.at + len, kind: "sweep", ids: r.ids }); caretTo(who, r.para.id, r.ids[r.ids.length - 1]!, a.at + len, true); auto.push({ f: a.at, s: "click", db: -29 }, { f: a.at + 1, s: "drag", len, db: -37 }); finish(a.at + len); }); }
     else if (verb === "drag") { const who = need(a); on(a.at, () => { save(); const r = find(a.drag!, { at: a.at, nth: a.nth }, a.at), len = a.len ?? 22; letGo(who, a.at + len);
       const home = now.find((q) => q.id === r.para.id)!, g = new Set(r.ids);

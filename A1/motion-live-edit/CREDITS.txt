@@ -1,5 +1,5 @@
 FONTS, all SIL Open Font License 1.1, licence texts in studio/public/fonts
-- Newsreader and Newsreader Italic, Literata, Rethink Sans (edit-*)
+- Newsreader and Newsreader Italic, Literata, Rethink Sans, Bricolage Grotesque (edit-*)
 The outline files (.json) in studio/src/v4/kits/live-edit are made from these fonts with tools/type_outlines.py.
 
 SOUND

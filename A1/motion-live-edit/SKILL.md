@@ -7,7 +7,7 @@ description: Make a calm, witty brand film (1080x1920, 30 fps, 18 to 28 s) in Re
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it; their cut lists, word times, notes, sheets and code are. Other skills named in this text live in `motion-graphics/skills/` of this repository and are not needed.
 
-Examples: `reels/256-english-live-edit` (voice; two people, two alignments, one sentence). Starter: `studio/src/v4/starter-live-edit/` (an apology, 20 s). Kit: `studio/src/v4/kits/live-edit/`; every edit on one sheet with `gallery.ts` (Commands).
+Examples: `reels/256-english-live-edit` (voice; two people, two margins, one sentence), `reels/257-hinglish-live-edit` (voice; one person at night, and a world that answers). Starter: `studio/src/v4/starter-live-edit/` (an apology, 20 s). Kit: `studio/src/v4/kits/live-edit/`; every edit on one sheet with `gallery.ts` (Commands).
 
 ## When to use, and when not
 
@@ -88,9 +88,11 @@ Use each once. Not two films in a row with the same three.
 | Note under the words | somebody reads along; the joke | 7 to open, rest 23 | `note`, `add` |
 | Two carets in one word | agreement | 3 to 5 a key, both at once | two `type` at one place: the right half starts a frame earlier |
 | Two hands, two margins | two people, two sides | - | a paragraph with `align: "r"` |
+| An answer that comes back | it cannot be taken back | 6 empty, then at once | `put` by a `ghost`, after an `erase` of the same words |
+| The hour changes | later; before and after | 32 to 38 | `hours` |
 | Undo | he takes it back, literally | 16 | `undo: 1` |
 | Full stop for an exclamation mark | character, the last word | 6, 7 | `enter`, `erase: 1`, `type: "."` |
-| Close-up of a word that is changed | the time, the point | 20 in, 24 out | `view` with `when` |
+| Close-up of the word that is changed | the time, the point | 20 in, 24 out | `view` with `when` |
 | Somebody leaves | done; alone | 6 | `leave` |
 
 Taken by the example films, do not repeat as a signature: half words on two margins, `sent.` and `bounced.`, "Wrong window.", two equal sentences that lie down on each other, the brand written by two carets, the exclamation mark taken back (256). Taken palettes: shell pink, maroon, vermilion, bottle green (256); sage, forest, rust, blue (starter). From the references, never rebuild: a chosen word in a filled box on a red gradient; a white ruled card on black that is typed and emptied; one helper bubble at a small bar with cursors that bring parts; soft blots over a centred serif paragraph.
@@ -148,8 +150,9 @@ A change of sound only: run `flow_sound.py`, then the render line with `encode` 
 
 `film`: `id frames rest_from` (frame of the last information, at least 75 before the end), `look cast text edits view`, then `sounds bed fx_db bed_db`.
 
-- `look`: `ground ink pale font size wght`, and `lead track pairs x width align gap noteSize mark dry`. Fonts: `newsreader` (300 to 700, elegant, has a true italic), `literata` (300 to 800, sturdy, warm), `rethink` (400 to 800, a clear sans). Colours are `#rrggbb`.
-- `cast`: `{ me: { name, color, hand, flag, side, edge, note, db, on } }`. `name: ""` is a hand without a name, good for time that passes. `flag`: `"active"`, `"always"`, `"never"` or spans of frames. The flag looks for a free side itself; `side` fixes it. `edge` is where the pointer comes from. `note` and `db` are pitch and level of the keys, `on` the ink on the flag.
+- `look`: `ground ink pale font size wght`, and `lead track pairs x width align gap noteSize mark sel dry`. Fonts: `newsreader` (300 to 700, elegant, has a true italic), `literata` (300 to 800, sturdy, warm), `rethink` (400 to 800, a clear sans), `bricolage` (a sans with character, good when bold and large). Colours are `#rrggbb`.
+- `cast`: `{ me: { name, color, hand, flag, side, edge, note, db, on } }`. `name: ""` is a hand without a name, good for time that passes. `flag`: `"active"`, `"always"`, `"never"` or spans of frames. The flag looks for a free side itself; `side` fixes it. `edge` is where the pointer comes from. `note` and `db` are pitch and level of the keys, `on` the ink on the flag. `ghost: true` writes and puts without caret and name: a machine, an answer from outside, the world; `dry` for one person, `Infinity` never dries.
+- `hours`: another set of flat colours comes in behind one straight edge, for night and morning: `hours: [{ at: 540, len: 38, from: "b", ground: "#CFE4EC", ink: "#2A1812", pale: "#93A3A8", cast: { me: "#B24A08" } }]`; at most two in a film.
 - `text`: the lines that stand at frame 0, `{ id, say }` with `size wght font italic align tone gap lead track width` where a line differs. `text` may be one half word.
 - `edits`: `{ at, by, <one verb> }`. **Words are found as they stand on that frame**; `line: "id"` and `nth: 2` narrow the search, `"#id"` is a whole line, a space finds `\n` too.
 

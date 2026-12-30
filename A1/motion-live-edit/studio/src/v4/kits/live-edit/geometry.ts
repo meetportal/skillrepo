@@ -59,7 +59,7 @@ export const sceneOf = (film: Film): Scene => {
   });
   const spans: Span[][] = chars.map(() => []);
   layouts.forEach((l, k) => {
-    const s = snaps[k]!, before = layouts[k - 1];
+    const s = snaps[k]!, before = layouts[k - 1], grows = !!before && l.spots.size > before.spots.size;
     for (const row of l.rows) row.ids.forEach((i, j) => {
       const sp = l.spots.get(i)!, was = before?.spots.get(i), list = spans[i]!, cur = list[list.length - 1], carried = s.carry?.ids.has(i);
       if (was && cur && cur.to === Infinity && carried) { cur.deltas.push({ t: s.f, len: s.len, dx: sp.x - was.x, dy: sp.y - was.y, key: false }); cur.lift = { t: s.f, len: s.len, dx: sp.x - was.x, dy: sp.y - was.y }; cur.row = sp.row; cur.para = sp.para; return; }
@@ -67,7 +67,8 @@ export const sceneOf = (film: Film): Scene => {
       if (was && cur && cur.to === Infinity && !hop) {
         if (Math.abs(sp.x - was.x) > 0.01 || Math.abs(sp.y - was.y) > 0.01) {
           const flat = Math.abs(sp.y - was.y) < 0.01, key = s.kind === "key" && flat;
-          cur.deltas.push({ t: s.f, len: key ? s.len : s.kind === "key" ? 11 : Math.max(s.len, 14), dx: sp.x - was.x, dy: sp.y - was.y, key: s.kind === "key" });
+          // letters behind a caret that writes step aside just before the new letter is there
+          cur.deltas.push({ t: key && grows ? s.f - 1.5 : s.f, len: key ? (grows ? 3.5 : s.len) : s.kind === "key" ? 11 : Math.max(s.len, 14), dx: sp.x - was.x, dy: sp.y - was.y, key: s.kind === "key" });
         }
         cur.row = sp.row; cur.para = sp.para;
         return;
@@ -108,7 +109,7 @@ export const lettersAt = (film: Film, f: number): Now[] => {
       if (f < s.from || f >= s.to + fade) continue;
       let o = s.enter === "start" ? 1 : s.enter === "key" ? lin(f, s.from - 1.2, s.from + 1) : s.enter === "word" ? lin(f, s.from, s.from + 7) : lin(f, s.from + 1, s.from + 8), dx = 0;
       if (s.enter === "hop") dx = -(1 - settle(f, s.from, 12)) * s.size * 0.32;
-      if (f >= s.to) { o *= s.exit === "key" ? 0.5 * (1 - lin(f, s.to, s.to + 1)) : 1 - lin(f, s.to, s.to + fade); if (s.exit === "hop") dx = leave(f, s.to, 7) * s.size * 0.5; }
+      if (f >= s.to - (s.exit === "key" ? 2 : 0)) { o *= 1 - (s.exit === "key" ? lin(f, s.to - 2, s.to) : lin(f, s.to, s.to + fade)); if (s.exit === "hop") dx = leave(f, s.to, 7) * s.size * 0.5; }
       for (const v of flights) if (v.ids.has(id)) {
         if (v.out) { const t = lin(f, v.f, v.f + v.len); dx += v.side * 1150 * t * t * (1.4 * t - 0.4); if (f >= s.to) o = 0; }
         else { const t = f - v.f, hit = 7; o = 1; dx += v.side * (t < hit ? 1150 * (1 - Math.max(0, t) / hit) : s.size * 0.34 * Math.sin((Math.PI * Math.min(11, t - hit)) / 11) * Math.exp(-(t - hit) / 9)); }
@@ -158,7 +159,7 @@ export const caretAt = (film: Film, who: string, f: number) => {
   /** how far the lines beside an empty one still are from their place */
   const lag = (now: Layout, r: number) => { for (const i of [now.rows[r - 1]?.ids[0], now.rows[r + 1]?.ids[0]]) { if (i === undefined) continue; const p = letterAt(film, i, f); if (p?.live) return p.y - now.spots.get(i)!.y; } return 0; };
   const spot = (i: number) => {
-    const q = keys[i]!, { now } = layoutAt(film, f), base = (() => { if (q.left !== null && play.chars[q.left]!.ch !== "\n") { const p = letterAt(film, q.left, f); if (p && p.live) return { x: p.x + p.adv, y: p.y, size: p.size }; }
+    const q = keys[i]!, { now } = layoutAt(film, f), base = (() => { if (q.left !== null && play.chars[q.left]!.ch !== "\n") { const p = letterAt(film, q.left, f); const row = p && now.rows.find((v) => v.ids.includes(q.left!)), ends = row?.ids[row.ids.length - 1] === q.left && play.chars[q.left]!.ch !== " "; /* at the end of a line a little air after the last sign */ if (p && p.live) return { x: p.x + p.adv + (ends ? p.size * 0.045 : 0), y: p.y, size: p.size }; }
       if (q.left !== null) { const r = now.rows.findIndex((v) => v.ids.includes(q.left!)), n = now.rows[r + 1]; if (n) return { x: n.x0, y: n.y, size: n.size }; }
       const h = now.heads.get(q.para); if (!h) return null; const first = now.rows.find((r) => r.para === q.para)!.ids[0]; const l = first !== undefined ? letterAt(film, first, f) : undefined; return l ? { x: l.x, y: l.y, size: l.size } : { x: h.x, y: h.y + lag(now, now.rows.findIndex((r) => r.para === q.para)), size: h.size }; })();
     return base;
@@ -263,7 +264,7 @@ export type Tone = { pale: number; hide: number; tint?: string; tintT: number };
 export const toneOf = (film: Film, marks: Mark[], id: number, para: string, f: number): Tone => {
   const p = compile(film).paras[para]!; let pale = p.tone === "pale" ? 1 : 0, hide = 0, color: string | undefined, tt = 0;
   if (p.tone === "color" && p.by) { color = film.cast[p.by]!.color; tt = 1; }
-  const c = compile(film).chars[id]!, dry = film.look.dry ?? 40, w = c.by ? film.cast[c.by] : undefined;
+  const c = compile(film).chars[id]!, w = c.by ? film.cast[c.by] : undefined, dry = w?.dry ?? film.look.dry ?? 40;
   if (w && dry > 0 && !color) { const b = sceneOf(film).spans[id]![0]?.from ?? 0; color = w.color; tt = 1 - lin(f, b + dry * 0.35, b + dry); }
   for (const m of marks) { if (m.kind !== "pale" && m.kind !== "light" && m.kind !== "hide" && m.kind !== "tint") continue; const i = m.ids.indexOf(id); if (i < 0) continue; const s = m.starts[i]!; const t = m.kind === "tint" ? lin(f, s, s + 8) : settle(f, s, m.kind === "light" ? 8 : 14); const back = m.to === Infinity ? 0 : settle(f, m.to, 12); if (m.kind === "tint") { if (f >= s) { const own = t * (1 - back); if (own >= tt) { color = m.by ? film.cast[m.by]!.color : color; tt = own; } } } else { const k = t * (1 - back); pale = mix(pale, m.kind === "light" ? 0 : 1, m.kind === "hide" ? 0 : k); hide = mix(hide, m.kind === "hide" ? 1 : 0, k); } }
   return { pale, hide, tint: color, tintT: tt };

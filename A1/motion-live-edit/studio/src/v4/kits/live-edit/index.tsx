@@ -1,9 +1,9 @@
 import type { FC, ReactNode } from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { clamp, contrast, leave, lin, mix, settle, tint } from "./ease";
+import { clamp, contrast, leave, lin, mix, settle, stroke, tint } from "./ease";
 import { type FaceStyle, glyph, kern, measure, metrics } from "./face";
 import { cameraAt, caretAt, flagAt, flagBox, flagStyle, lettersAt, notesAt, type NoteNow, pointerAt, rowsOf, selsAt, styleIn, toneOf } from "./geometry";
-import { compile, type Film, type Mark } from "./model";
+import { compile, type Film, type Hour, type Mark } from "./model";
 export * from "./ease";
 export * from "./face";
 export * from "./geometry";
@@ -64,7 +64,7 @@ export const Page: FC<PageProps> = ({ film, f, under, over, hide, move }) => {
     {under?.(q)}
     {marks.map((m, i) => (m.kind === "mark" ? <Stroke key={i} film={film} f={f} mark={m} kind="mark" /> : null))}
     {selsAt(film, f).map((s, i) => { const c = cast[s.by]!.color; return <g key={i} opacity={s.o}>
-      {s.rows.map((r, j) => <rect key={j} x={r.x0 - r.size * 0.03} y={r.y - r.size * 0.86} width={Math.max(0, r.x1 - r.x0 + r.size * 0.06)} height={r.size * 1.16} fill={tint(look.ground, c, 0.3)} />)}
+      {s.rows.map((r, j) => <rect key={j} x={r.x0 - r.size * 0.03} y={r.y - r.size * 0.86} width={Math.max(0, r.x1 - r.x0 + r.size * 0.06)} height={r.size * 1.16} fill={look.sel ?? tint(look.ground, c, 0.3)} />)}
       {[s.rows[0], s.rows[s.rows.length - 1]].map((r, j) => (r ? <g key={`h${j}`} fill={c}><rect x={(j ? r.x1 + r.size * 0.03 : r.x0 - r.size * 0.03) - r.size * 0.02} y={r.y - r.size * 0.86} width={r.size * 0.04} height={r.size * 1.16} /><circle cx={j ? r.x1 + r.size * 0.03 : r.x0 - r.size * 0.03} cy={j ? r.y + r.size * 0.3 : r.y - r.size * 0.86} r={r.size * 0.075} /></g> : null))}
     </g>; })}
     {letters.map((l, i) => {
@@ -76,8 +76,9 @@ export const Page: FC<PageProps> = ({ film, f, under, over, hide, move }) => {
     {marks.map((m, i) => (m.kind === "strike" || m.kind === "blot" ? <Stroke key={i} film={film} f={f} mark={m} kind={m.kind} /> : null))}
     {notes.map((n) => { const p = cast[n.data.by]!, end = n.data.keys[n.data.keys.length - 1]!.f; return <Note key={n.data.id} n={n} color={p.color} ink={p.on ?? look.ground} caret={f < end + 14 && f < n.data.to} />; })}
     {over?.(q)}
-    {who.map((w) => { const c = caretAt(film, w, f), p = cast[w]!, writing = notes.some((n) => n.data.by === w && f < n.data.keys[n.data.keys.length - 1]!.f + 14); if (!c || writing) return null; return <Caret key={w} x={c.x} y={c.y} size={c.size} color={p.color} o={c.o} />; })}
+    {who.map((w) => { if (cast[w]!.ghost) return null; const c = caretAt(film, w, f), p = cast[w]!, writing = notes.some((n) => n.data.by === w && f < n.data.keys[n.data.keys.length - 1]!.f + 14); if (!c || writing) return null; return <Caret key={w} x={c.x} y={c.y} size={c.size} color={p.color} o={c.o} />; })}
     {who.map((w) => {
+      if (cast[w]!.ghost) return null;
       const p = cast[w]!, pt = pointerAt(film, w, f), c = caretAt(film, w, f), { t, side } = flagAt(film, w, f), st = flagStyle(film, cam.z), ink = p.on ?? look.ground;
       const writing = notes.some((n) => n.data.by === w && f < n.data.to), alone = !c || c.room < 0.5 || c.quiet || play.sels.some((v) => v.by === w && f >= v.from && f < v.to);
       const box = c && flagBox(film, w, c, cam.z, side), foot = c && box ? (side === "right" ? undefined : `${side.startsWith("over") ? "b" : "t"}${side.endsWith("left") ? "r" : "l"}` as "bl") : undefined;
@@ -89,9 +90,22 @@ export const Page: FC<PageProps> = ({ film, f, under, over, hide, move }) => {
     })}
   </g>;
 };
+const dressed = new WeakMap<Film, Map<Hour, Film>>();
+/** The same film in the colours of another hour. */
+export const filmIn = (film: Film, h: Hour): Film => {
+  let m = dressed.get(film); if (!m) dressed.set(film, (m = new Map()));
+  let q = m.get(h);
+  if (!q) m.set(h, (q = { ...film, hours: undefined, look: { ...film.look, ground: h.ground, ink: h.ink, pale: h.pale, mark: h.mark, sel: h.sel }, cast: Object.fromEntries(Object.entries(film.cast).map(([k, p]) => [k, { ...p, color: h.cast?.[k] ?? p.color }])) }));
+  return q;
+};
+/** The part of the frame an hour has reached: x, y, width, height. */
+export const hourAt = (h: Hour, f: number): [number, number, number, number] => {
+  const t = stroke(f, h.at, h.at + (h.len ?? 34)), w = 1080 * t, k = 1920 * t;
+  return h.from === "t" ? [0, 0, 1080, k] : h.from === "l" ? [0, 0, w, 1920] : h.from === "r" ? [1080 - w, 0, w, 1920] : [0, 1920 - k, 1080, k];
+};
 /** The whole film from its data. `front` is drawn in screen pixels over everything. */
 export const LiveEdit: FC<Omit<PageProps, "f"> & { front?: (q: Draw) => ReactNode; ground?: string }> = ({ front, ground, ...p }) => {
-  const f = useCurrentFrame();
-  return <AbsoluteFill style={{ backgroundColor: ground ?? p.film.look.ground }}><svg width={1080} height={1920} viewBox="0 0 1080 1920"><Page {...p} f={f} />{front?.({ film: p.film, f, z: 1 })}</svg></AbsoluteFill>;
+  const f = useCurrentFrame(), hours = p.film.hours ?? [], full = hours.reduce((n, h, i) => (f >= h.at + (h.len ?? 34) ? i : n), -1), base = full < 0 ? p.film : filmIn(p.film, hours[full]!);
+  return <AbsoluteFill style={{ backgroundColor: ground ?? base.look.ground }}><svg width={1080} height={1920} viewBox="0 0 1080 1920"><Page {...p} film={base} f={f} />{hours.slice(full + 1).map((h, i) => { if (f < h.at) return null; const [x, y, w, k] = hourAt(h, f), id = `hour${i}`; return <g key={id}><clipPath id={id}><rect x={x} y={y} width={w} height={k} /></clipPath><g clipPath={`url(#${id})`}><rect width={1080} height={1920} fill={h.ground} /><Page {...p} film={filmIn(p.film, h)} f={f} /></g></g>; })}{front?.({ film: p.film, f, z: 1 })}</svg></AbsoluteFill>;
 };
 export { contrast, kern, leave };
