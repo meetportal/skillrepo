@@ -34,15 +34,15 @@
    "say": "Your email.",
    "in": 90,
    "out": 356,
-   "size": 98,
+   "size": 120,
    "box": [
     92,
-    606,
-    540,
-    684
+    583,
+    632,
+    679
    ],
-   "lit": 246,
-   "contrast": 5.3
+   "lit": 204,
+   "contrast": 5.2
   },
   {
    "say": "Billing",
@@ -55,8 +55,8 @@
     453,
     897
    ],
-   "lit": 200,
-   "contrast": 5.2
+   "lit": 158,
+   "contrast": 4.9
   },
   {
    "say": "Support",
@@ -69,8 +69,8 @@
     592,
     1069
    ],
-   "lit": 177,
-   "contrast": 4.8
+   "lit": 135,
+   "contrast": 4.6
   },
   {
    "say": "Cold outreach",
@@ -84,7 +84,7 @@
     1210
    ],
    "lit": 145,
-   "contrast": 4.5
+   "contrast": 4.6
   },
   {
    "say": "Billing",
@@ -131,7 +131,7 @@
   {
    "say": "Cold outreach",
    "in": 403,
-   "out": 620,
+   "out": 624,
    "size": 156,
    "box": [
     92,
@@ -139,13 +139,13 @@
     989,
     866
    ],
-   "lit": 203,
-   "contrast": 5.3
+   "lit": 207,
+   "contrast": 5.2
   },
   {
    "say": "on its own wires.",
    "in": 487,
-   "out": 592,
+   "out": 586,
    "size": 104,
    "box": [
     189,
@@ -153,12 +153,26 @@
     903,
     1043
    ],
-   "lit": 96,
+   "lit": 90,
+   "contrast": 5.5
+  },
+  {
+   "say": "One trips.",
+   "in": 586,
+   "out": 624,
+   "size": 104,
+   "box": [
+    336,
+    969,
+    756,
+    1065
+   ],
+   "lit": 29,
    "contrast": 5.5
   },
   {
    "say": "Billing",
-   "in": 626,
+   "in": 622,
    "out": 704,
    "size": 156,
    "box": [
@@ -167,7 +181,7 @@
     453,
     897
    ],
-   "lit": 69,
+   "lit": 73,
    "contrast": 5.4
   },
   {
@@ -182,7 +196,7 @@
     1039
    ],
    "lit": 37,
-   "contrast": 5.4
+   "contrast": 5.5
   },
   {
    "say": "Mailinfra",
@@ -196,7 +210,7 @@
     816
    ],
    "lit": 127,
-   "contrast": 4.9
+   "contrast": 4.6
   },
   {
    "say": "Start free at mailinfra.co",

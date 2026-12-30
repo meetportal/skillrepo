@@ -163,7 +163,7 @@ export const paint = (film: Film, f: number, ctx: CanvasRenderingContext2D) => {
     }
   }
   // The lamps themselves: light that goes straight to the eye. Kept as "paint" with its own light: L = alb * light + emit.
-  const { emit } = b, glass = [0.085, 0.1, 0.13], glow: [number, number] = [H, 0];
+  const { emit } = b, glass = [0.125, 0.1, 0.075], glow: [number, number] = [H, 0];
   const shine = (o: number, y: number, rgb: readonly number[], e: number, a: number) => {
     if (y < glow[0]) glow[0] = y; if (y > glow[1]) glow[1] = y;
     for (let c = 0; c < 3; c++) { alb[o * 3 + c] = alb[o * 3 + c]! * (1 - a) + glass[c]! * a; emit[o * 3 + c] = emit[o * 3 + c]! + rgb[c]! * e * a; }
