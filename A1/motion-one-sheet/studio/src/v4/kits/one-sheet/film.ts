@@ -68,7 +68,9 @@ const FAR = 3800, L: P3 = [-0.36, -0.58, 0.73];
 /** Everything about one sheet on one frame: panels from the lowest to the highest, with the shadows between them. */
 export const solve = (track: Track, f: number, over?: Partial<Pose>): Solved => {
   const act = actAt(track, f), model = modelAt(track, act);
-  const t = model.folds.map((q) => { const v = foldAt(track, f, q.name, act); return Math.abs(v) < 1e-4 ? 0 : v; });
+  const raw = model.folds.map((q) => { const v = foldAt(track, f, q.name, act); return Math.abs(v) < 1e-4 ? 0 : v; });
+  // a fold that runs across an earlier one presses it flat
+  const t = raw.map((v, j) => (v < 0.94 ? v : raw.reduce((w, u, k) => (k > j && u > 0 && model.facets.some((q) => q.moves[j] && q.moves[k] && q.edge.includes(k)) ? mix(w, 1, hand(u, 0, 0.12)) : w), v)));
   const pose = { ...poseAt(track.poses, f, track.sheet.w, track.sheet.h), ...over };
   const rad = Math.PI / 180, ct = Math.cos(pose.turn * rad), st = Math.sin(pose.turn * rad), cp = Math.cos(pose.tip * rad), sp = Math.sin(pose.tip * rad), cr = Math.cos(pose.rot * rad), sr = Math.sin(pose.rot * rad);
   const tilt = (p: P3): P3 => {
