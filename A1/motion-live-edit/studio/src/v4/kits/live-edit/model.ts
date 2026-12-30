@@ -77,7 +77,7 @@ export type Sel = { by: string; ids: number[]; from: number; len: number; to: nu
 export type CaretKey = { f: number; para: string; left: number | null; jump: boolean; /** set by the pointer: nobody writes there yet */ quiet?: boolean };
 export type NoteKey = { f: number; say: string };
 export type NoteData = { id: string; by: string; on: number[]; from: number; to: number; keys: NoteKey[]; full: string; under: boolean; x?: number };
-export type Point = { f: number; until: number; kind: "at" | "sweep" | "carry" | "free"; ids: number[]; xy?: [number, number]; end?: boolean };
+export type Point = { f: number; until: number; kind: "at" | "sweep" | "carry" | "free"; ids: number[]; xy?: [number, number]; end?: boolean; tag?: boolean };
 export type Flight = { ids: Set<number>; f: number; len: number; side: 1 | -1; out: boolean };
 export type Meet = { ids: number[][]; f: number; until: number; len: number };
 export type Done = { act: number; at: number; end: number; by?: string; what: string; said: string; ids: number[]; stand: string };
@@ -126,8 +126,8 @@ export const compile = (film: Film): Play => {
   const stand = () => now.map((p) => flat(str(p.ids))).join(" / ");
   const pos: Record<string, { para: string; left: number | null } | undefined> = {}, held: Record<string, Sel | undefined> = {};
   const before: { act: number; now: typeof now; marks: number }[] = [];
-  const find = (words: Words, a: Act, frame: number) => {
-    let nth = a.nth ?? 1;
+  const find = (said: Words, a: Act, frame: number) => {
+    const words = flat(said); let nth = a.nth ?? 1;
     if (words.startsWith("#")) { const p = now.find((q) => q.id === words.slice(1)); if (p) return { para: p, i: 0, ids: [...p.ids] }; }
     for (const p of now) {
       if (a.line && p.id !== a.line) continue;
@@ -211,7 +211,7 @@ export const compile = (film: Film): Play => {
         if (i === ks.length - 1) finish(k.f);
       }));
     };
-    const show = (who: string, p: Point) => { const l = points[who]!; l.push(p); };
+    const show = (who: string, p: Point) => { const l = points[who]!; l.push(a.tag === false ? { ...p, tag: false } : p); };
 
     if (verb === "type") { const who = need(a); on(a.at, () => { save(); if (!held[who]) { const p = place(a, who, a.at); caretTo(who, p.para, p.left, a.at - 0.01, true); } else if (!pos[who]) caretTo(who, now[0]!.id, null, a.at - 0.01, true); }); typeAt(who, a.type!); }
     else if (verb === "open" || verb === "split") {

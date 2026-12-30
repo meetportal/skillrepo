@@ -14,6 +14,10 @@ const { film } = await import(file);
 const bad: string[] = [], note: string[] = [];
 let play: any;
 try { play = compile(film); g.sceneOf(film); } catch (e) { console.log("FAULT " + (e as Error).message); process.exit(1); }
+const oneOf = (v: unknown, all: unknown[], what: string) => { if (v !== undefined && !all.includes(v)) bad.push(`${what} is ${JSON.stringify(v)}, may be ${all.map((q) => JSON.stringify(q)).join(", ")}`); };
+for (const [w, p] of Object.entries(film.cast) as [string, any][]) { oneOf(p.edge, ["l", "r"], `cast.${w}.edge`); oneOf(p.side, ["right", "over", "under", "over left", "under left"], `cast.${w}.side`); if (typeof p.hand !== "number") oneOf(p.hand, ["quick", "calm", "slow"], `cast.${w}.hand`); if (!Array.isArray(p.flag)) oneOf(p.flag, ["active", "always", "never"], `cast.${w}.flag`); }
+for (const p of [film.look, ...film.text, ...film.edits] as any[]) { oneOf(p.align, ["l", "c", "r"], `align of ${JSON.stringify(p.id ?? p.open ?? p.split ?? "look")}`); if (p.gap > 6) bad.push(`gap ${p.gap}: it is a share of the type size, 0.35 is usual`); if (p.lead > 3) bad.push(`lead ${p.lead}: it is a share of the type size, 1.2 is usual`); if (Math.abs(p.track ?? 0) > 0.3) bad.push(`track ${p.track}: it is a share of the type size, -0.02 is usual`); }
+if (film.look.noteSize < 20) bad.push(`noteSize ${film.look.noteSize}: it is in pixels, 60 to 80 is usual`);
 const N = film.frames, str = (ids: number[]) => ids.map((i) => play.chars[i].ch).join("").replace(/\n/g, " "), words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 const boxAt = (ids: number[], f: number) => { const r = g.rowsOf(film, ids, f); if (!r.length) return null; const b = [Math.min(...r.map((q: any) => q.x0)), Math.min(...r.map((q: any) => q.y - q.size * 0.7)), Math.max(...r.map((q: any) => q.x1)), Math.max(...r.map((q: any) => q.y + q.size * 0.05))]; return { on: g.onScreen(film, f, b).map(Math.round) as number[], size: Math.round(Math.max(...r.map((q: any) => q.size)) * g.cameraAt(film, f).z) }; };
 /** first frame on which one of these letters leaves the text, is covered or is struck */

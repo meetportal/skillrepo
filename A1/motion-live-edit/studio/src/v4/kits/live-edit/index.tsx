@@ -85,7 +85,7 @@ export const Page: FC<PageProps> = ({ film, f, under, over, hide, move }) => {
       return <g key={w}>
         {box && t > 0 && !writing && !alone ? <Flag box={box} text={p.name} style={st} color={p.color} ink={ink} t={t * (1 - (pt?.o ?? 0) * 0.999)} foot={foot} /> : null}
         {pt ? <Pointer x={pt.x} y={pt.y} color={p.color} ground={look.ground} o={pt.o} down={pt.down} s={small * 1.15} /> : null}
-        {pt && p.name && p.flag !== "never" && pt.coming > 0.01 ? <Flag box={[pt.x + 46 * small, pt.y + 60 * small, pt.x + 46 * small + measure(p.name, st).width + st.size * 0.8, pt.y + 60 * small + st.size * 1.34]} text={p.name} style={st} color={p.color} ink={ink} t={pt.coming * pt.o} foot="tl" /> : null}
+        {pt && p.name && p.flag !== "never" && (!Array.isArray(p.flag) || p.flag.some(([a, b]) => f >= a && f <= b)) && pt.coming > 0.01 ? <Flag box={[pt.x + 46 * small, pt.y + 60 * small, pt.x + 46 * small + measure(p.name, st).width + st.size * 0.8, pt.y + 60 * small + st.size * 1.34]} text={p.name} style={st} color={p.color} ink={ink} t={pt.coming * pt.o} foot="tl" /> : null}
       </g>;
     })}
   </g>;

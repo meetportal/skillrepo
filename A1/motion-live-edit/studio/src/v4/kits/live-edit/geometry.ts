@@ -127,6 +127,7 @@ const layoutAt = (film: Film, f: number) => { const l = sceneOf(film).layouts; l
 /** The paragraphs as they stand on frame f. */
 export const stateAt = (film: Film, f: number) => { const p = compile(film), { k } = layoutAt(film, f); return p.snaps[k]!.paras.map((q) => ({ id: q.id, say: q.ids.map((i) => p.chars[i]!.ch).join(""), ids: q.ids })); };
 export const findIds = (film: Film, f: number, words: string, o: { nth?: number; line?: string } = {}) => {
+  words = words.replace(/\n/g, " ");
   const all = stateAt(film, f); let nth = o.nth ?? 1;
   if (words === "all") return all.flatMap((p) => p.ids);
   for (const p of all) { if (o.line && o.line !== p.id) continue; if (words === "#" + p.id) return p.ids; const say = p.say.replace(/\n/g, " "); for (let i = say.indexOf(words); i >= 0; i = say.indexOf(words, i + 1)) if (--nth === 0) return p.ids.slice(i, i + words.length); }
@@ -187,7 +188,7 @@ const spotFor = (film: Film, p: Point, f: number): [number, number] => {
 export const pointerAt = (film: Film, who: string, f: number) => {
   const play = compile(film), l = play.points[who]!, edge = film.cast[who]!.edge ?? "r", TRAVEL = 20, IDLE = 20;
   if (!l.length) return null;
-  const aside = (p: Point): [number, number] => { if (p.kind === "free") return p.xy!; const [x, y] = spotFor(film, p, Math.max(f, p.until)), z = film.look.size; return [clamp(x + z * 0.42, 0, 1080), y + z * 0.75]; };
+  const aside = (p: Point): [number, number] => { if (p.kind === "free") return p.xy!; const [x, y] = spotFor(film, p, Math.max(f, p.until)), z = film.look.size, cam = cameraAt(film, Math.max(f, p.until)), edge = cam.x + 460 / cam.z; return [Math.min(x + z * 0.42, Math.max(x, edge)), y + z * 0.75]; };
   for (let i = 0; i < l.length; i++) {
     const p = l[i]!, next = l[i + 1], gap = next ? next.f - p.until : Infinity;
     const start = p.f - (i > 0 && p.f - l[i - 1]!.until < IDLE + TRAVEL ? Math.min(TRAVEL, Math.max(6, p.f - l[i - 1]!.until - 2)) : TRAVEL);
@@ -198,12 +199,12 @@ export const pointerAt = (film: Film, who: string, f: number) => {
     if (f < p.f) {
       const linked = i > 0 && p.f - l[i - 1]!.until < IDLE + TRAVEL, from: [number, number] = linked ? aside(l[i - 1]!) : [goal[0] + (edge === "r" ? 1 : -1) * 260, goal[1] + 330];
       const t = reach(f, start, p.f), bow = Math.sin(Math.PI * t) * 0.09, dx = goal[0] - from[0], dy = goal[1] - from[1];
-      return { x: from[0] + dx * t - dy * bow, y: from[1] + dy * t + dx * bow, o: linked ? 1 : lin(f, start, start + 6), down: 0, coming: linked ? 0 : settle(f, start + 1, 7) };
+      return { x: from[0] + dx * t - dy * bow, y: from[1] + dy * t + dx * bow, o: linked ? 1 : lin(f, start, start + 6), down: 0, coming: linked || p.tag === false ? 0 : settle(f, start + 1, 7) };
     }
     const off = aside(p), t = glide(f, p.until + 3, 16);
     const gone = gap < IDLE + TRAVEL ? 0 : lin(f, p.until + IDLE - 8, p.until + IDLE);
     if (gone >= 1) return null;
-    return { x: mix(goal[0], off[0], t), y: mix(goal[1], off[1], t), o: 1 - gone, down: p.kind === "free" ? 0 : lin(f, p.f - 2, p.f) * (1 - lin(f, p.until, p.until + 4)), coming: p.f - start === TRAVEL && !(i > 0 && p.f - l[i - 1]!.until < IDLE + TRAVEL) ? 1 - lin(f, p.f, p.f + 6) : 0 };
+    return { x: mix(goal[0], off[0], t), y: mix(goal[1], off[1], t), o: 1 - gone, down: p.kind === "free" ? 0 : lin(f, p.f - 2, p.f) * (1 - lin(f, p.until, p.until + 4)), coming: p.tag !== false && p.f - start === TRAVEL && !(i > 0 && p.f - l[i - 1]!.until < IDLE + TRAVEL) ? 1 - lin(f, p.f, p.f + 6) : 0 };
   }
   return null;
 };
