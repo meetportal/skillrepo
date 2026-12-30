@@ -32,12 +32,12 @@ Examples: `reels/258-english-soft-light` (one lamp for everything goes out; five
 |---|---|
 | Key word | one or two words 190 to 260 px, `wght` 260 to 300; three lines of a list 150 to 160 |
 | Second line | 100 to 125 px, `wght` 300; smallest 74 px, `wght` 330, `lift` 14 |
-| `lift` | 26 to 30 for 200 px and more, 20 to 24 for 120 to 160, 10 to 14 with several lamps (many long shadows look like dirt) |
+| `lift` (half of it under a `cone` or where the lamp is more than twice `z` away) | 26 to 30 for 200 px and more, 20 to 24 for 120 to 160, 10 to 14 with several lamps (many long shadows look like dirt) |
 | Lamp | disc `r` 40 to 46 alone, 24 to 26 in a row; `z` 380 to 520 for reading, 200 to 260 for a small pool |
 | `eye` | 1.7 to 2.1 in a night room, 1.2 to 1.4 in a pale one |
 | `ambient` | night 0.035 to 0.06, real black 0.007 for a second, eyes used to the dark 0.08, day 0.10 to 0.14 |
 | Contrast | 3 to 1 or better on every letter, measured by the check from the light on it |
-| Place | text inside x 70 to 1010 and y 270 to 1300, optical centre y 820; lamps between y 420 and 620 |
+| Place | text inside x 70 to 1010 and y 270 to 1300, optical centre y 820; hanging lamps between y 420 and 620 |
 
 ## From a line of copy to a picture
 
@@ -80,7 +80,7 @@ Use each once in a film.
 | Slats close or open | not now; let it in | 20 to 26 | `slats: 14`, key `tilt` |
 | Shadows turn and lengthen | morning to evening | 90 and more | `day(t)` for `dir k long`, or keys with `dir` |
 | A word on the glass | written outside, falls into the room | stays | `as: "shade"`, `by` |
-| Beam has the shape of a word | addressed, exact | focus 20 | `as: "cast"`, `by`, `focus` |
+| Beam has the shape of a word | addressed, exact | focus 20 | `as: "cast"`, `by`, `focus: [{ at: 60, v: 18 }, { at: 62, v: 0, len: 22 }]`; the word takes the place of the pool; turn other lamps down to 0.6 |
 | Slit opens under a door | someone is there, a chance | 5 | `kind: "slit"`, `how: "led"` |
 | Spot finds a word | this one, chosen | 30 | `kind: "cone"` with keys for `x` |
 | A window writes the word, or takes it | only true in the light | 20 to 40 | `as: "ink"`, `within: "<window>"`, key `h` from 14 to full; one low window for every line (`h` up to 1.3 of the letter size; above 0.9 the whole word is there). In a tall window let each word `grow` when the light is there |
@@ -126,7 +126,7 @@ cd A1/motion-soft-light        # from the root of the repository
 python3 -m venv .venv && .venv/bin/pip install -q numpy scipy pillow opencv-python-headless fonttools brotli uharfbuzz
 export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome | head -1)   # your own Chrome or Chromium elsewhere; without it Remotion fetches its own
 
-# every part of the kit
+# every part of the kit: f0000.jpg and so on, in the order of ITEMS in the file
 (cd studio && SCALE=0.4 node stills.mjs src/v4/kits/soft-light/gallery.tsx SoftLightGallery /tmp/g 0,1,2,3,4,5,6,7,8,9,10,11)
 # new film; the id is <number>-english-<slug> or <number>-hinglish-<slug>, two or three digits
 .venv/bin/python tools/new_reel.py --from soft-light --id <NN>-english-<slug> --comp <Comp>
@@ -137,6 +137,7 @@ cd ..
 .venv/bin/python tools/flow_check.py reels/<id>/film.json [film.mp4] [--scene]     # reading time, digits, length, ending; --scene for ten seconds or less
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<NN>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft     # out/v4/<NN>_draft.mp4, half size, no sound
+ffmpeg -y -i out/v4/<NN>_draft.mp4 -i out/v4/<NN>_mix.wav -c:v copy -shortest out/v4/<NN>_listen.mp4
 setsid nohup tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> > /tmp/render.log 2>&1 &    # out/v4/final/, two copies with sound
 # after a change of sound only: the same line with `encode` at the end
 .venv/bin/python tools/band_check.py out/v4/final/<file name>-drive.mp4      # steps and dirt in the soft light after the encoder
@@ -167,7 +168,7 @@ export const film: Film = {
 | kind | Keys | Fixed |
 |---|---|---|
 | `disc` | `x y z r k`; eclipse: `cover coverY` place of the cover, `coverR` its size, all in radii of the disc (away 9 or ±2.2; size 1; 0.85 in the middle leaves a ring) | `cord`, `swing`, `seen: false` hides the source |
-| `cone` | `x y` of the lamp, mostly above the words, `z`, `aim` 90 is down, `spread`, `soft` in degrees | |
+| `cone` | `x y` of the lamp, `z`, `aim` 90 shines down, 270 up, `spread`, `soft` in degrees. The pool begins `coneReach(z, spread)` px away from the lamp (z 230, spread 64: 368), so the lamp stands far outside the words, often outside the frame: y = word y - 1.4 x that | |
 | `window` | `x y w h` of the patch (x, y its middle), `dir` slants the patch and turns all shadows, the way the light travels: 0 to 80 to the right and down, 100 to 180 to the left and down; `soft` and `far` edges, `tilt`, `long` shadow per px of lift | `cols rows bar slats`; `bar` is px and stays when the patch gets small |
 | `slit` | `x y w`, `r` thickness, `z` how far it reaches over the floor | |
 
@@ -175,13 +176,13 @@ All: `k` or `tint` (hex), `in` and `out` (frames in which it hangs there, lit or
 
 **Swing.** `{ at, dx, period, half, phase, hook }`: `phase: 90` lets go at the side, 0 is pushed from rest; `half` frames until half is left, 0 never stops. A list adds pushes.
 
-**Words.** `say in out x y size`, and `wght track pairs align lead lift color hide moves last loose dim`. x, y is the optical middle (with `align: "l"` the left edge). "\n" makes lines; a list instead: give every word `level: "Billing"` (any word of the list) and equal steps of y, so the baselines are evenly apart. `in` may be a list, one frame per word. `hide: [5]` leaves out signs by index, `moves: [{ at, dx, dy, len, curve }]` moves the line, `last` is the frame of the last spoken word. `as`: `raised` (default), `ink`, `cast`, `shade`; `cast` and `shade` need `by: "<light>"`, an `ink` word may live `within: "<window>"`. `how` and `go`: `light` (there, waits for light), `grow`, `focus`, `fade`. It takes 5 to 16 frames after `in`; leaving happens in the 9 to 12 frames before `out`. A word whose `out` is the end of the film stays.
+**Words.** `say in out x y size`, and `wght track pairs align lead` (line step as a multiple of the size, 1.16) `lift color hide moves last loose dim`. x, y is the optical middle (with `align: "l"` the left edge). "\n" makes lines; a list instead: give every word `level: "Billing"` (any word of the list) and equal steps of y, so the baselines are evenly apart. `in` may be a list, one frame per word. `hide: [5]` leaves out signs by index, `moves: [{ at, dx, dy, len, curve }]` moves the line, `last` is the frame of the last spoken word. `as`: `raised` (default), `ink`, `cast`, `shade`; `cast` and `shade` need `by: "<light>"`, an `ink` word may live `within: "<window>"`. `how` and `go`: `light` (there, waits for light), `grow`, `focus`, `fade`. It takes 5 to 16 frames after `in`; leaving happens in the 9 to 12 frames before `out`. A word whose `out` is the end of the film stays.
 
 **Room.** `wall face ink dark ambient eye` as keys. `rest_from` is the frame of the last information; from there to the end it takes 75 frames, with `--scene` a third of the film. **Lens**, rarely: `lens: [{ at, x, y, zoom, len }]`, x, y is the point in the middle of the picture; without it 540, 960, 1.
 
 **Sounds** `{ f, s, note, db, len, to, pan }`: `tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat`; `len` in frames for `air drag draw stretch`, `air` is centred on `f`; `to` a second note. A clear event -20, a detail -28. **Bed** `{ from, to, chord, db, fade, fall }`, two or three notes, -36. **grounds** is only read by the check: name and frame of every change of wall colour.
 
-**Helpers** from `kits/soft-light/film`: `dotOf(film, word, i)` middle and radius of the dot of the letter i (index in `say`, from 0, spaces count), `stopOf(film, word)`, `letterOf(film, word, i)` (`cx cy x0 x1 y0 y1`), `luxAt(film, f, x, y, "face")`; from `kits/soft-light/light`: `day(t)`, `kelvin`, `coverShare`. `film` may be `{ face }` for the first three. `index.tsx` stays `<Room f film />`; children of `Room` are an svg layer on top, for what light cannot say.
+**Helpers** from `kits/soft-light/film`: `dotOf(film, word, i)` middle and radius of the dot of the letter i (index in `say`, from 0, spaces count), `stopOf(film, word)`, `letterOf(film, word, i)` (`cx cy x0 x1 y0 y1`), `luxAt(film, f, x, y, "face")`; from `kits/soft-light/light`: `day(t)`, `kelvin`, `coverShare`, `coneReach(z, spread)`. `film` may be `{ face }` for the first three. `index.tsx` stays `<Room f film />`; children of `Room` are an svg layer on top, for what light cannot say.
 
 ```ts
 const name: Word = { say: "Maılınfra", in: 90, out: 300, x: 540, y: 740, size: 218, wght: 290, lift: 26, how: "grow" };

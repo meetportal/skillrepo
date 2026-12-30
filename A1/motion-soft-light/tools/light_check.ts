@@ -37,6 +37,10 @@ const texts = film.words.map((w: any) => {
   for (let f = a; f < z; f++) { const r = read(f), k = r[Math.floor(r.length * 0.12)]!, ok = k.c >= need && k.on > 0.12; best = Math.max(best, k.c); run = ok ? run + 1 : 0; good = Math.max(good, run); }
   const words = w.say.split(/\s+/).length, want = Array.isArray(w.in) ? 8 : 10 + 4 * words;
   if (!w.dim && good < want) bad.push(`${name(w)} is well lit for ${good} frames in a row, needs ${want} (best contrast of its weakest letters ${best.toFixed(1)}, wanted ${need}): more light on it, a darker wall, a paler face, or give the light time`);
+  // Readable in the light that is left in the room, but no lamp ever finds it: mostly a lamp that stands wrong
+  const c0 = K.boxOf(K.place(film, w, a)), cx = (c0[0] + c0[2]) / 2, cy = (c0[1] + c0[3]) / 2; let best0 = 0, burn = 0;
+  for (let f = a; f < z; f += 3) { let sum = 0; for (const s of K.statesAt(film, f)) if (s.p > 0.2) { burn++; sum += L.lit(s)(cx, cy) * s.p; } best0 = Math.max(best0, sum); }
+  if (as !== "cast" && burn > 4 && best0 < 0.14) note.push(`no lamp reaches ${name(w)}: it is only seen in the light of the room`);
   const m = Math.max(a, z - 8), box = screen(K.boxOf(K.place(film, w, m)), m);
   if (!w.loose && (box[0]! < 70 || box[2]! > 1010 || box[1]! < 270 || box[3]! > 1300)) bad.push(`${name(w)} leaves the safe area (x 70 to 1010, y 270 to 1300): ${box.join(" ")}`);
   return { say: w.say.replaceAll("\n", " ").replaceAll("ı", "i"), in: a, out: w.out >= film.frames ? film.frames : w.out, size: Math.round(w.size * K.lensAt(film, m).zoom), box, ...(w.last !== undefined ? { last: w.last } : Array.isArray(w.in) ? { last: w.in[w.in.length - 1] } : {}), ...(w.loose ? { set: true } : {}), lit: good, contrast: +best.toFixed(1) };

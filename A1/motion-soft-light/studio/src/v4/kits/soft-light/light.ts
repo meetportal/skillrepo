@@ -146,6 +146,8 @@ export const shadowOf = (s: LightState, x: number, y: number, h: number) => {
   const lx = s.light.kind === "slit" ? clamp(x, s.x - s.w / 2, s.x + s.w / 2) : s.x, k = h / Math.max(20, s.z - h);
   return { dx: (x - lx) * k, dy: (y - s.y) * k, blur: 0.8 + s.r * k };
 };
+/** How far from a cone lamp its pool begins on the wall; the light is best at 1.1 to 1.7 times this distance. */
+export const coneReach = (z: number, spread: number) => z / Math.tan((Math.min(160, spread) * Math.PI) / 360);
 /** A day in one number: 0 midnight, 0.25 sunrise, 0.5 noon, 0.75 sunset. Values for the key of a window and for the room. */
 export const day = (t: number) => {
   const a = t * 2 * Math.PI, up = -Math.cos(a), high = clamp(up), dawn = clamp(1 - Math.abs(up) / 0.45);

@@ -87,7 +87,7 @@ export const paint = (film: Film, f: number, ctx: CanvasRenderingContext2D) => {
       for (let j = 0; j < QH; j++) { const y = (j * 4 - 2 - 960) / Z + lens.y; for (let i = 0; i < QW; i++) { const x = (i * 4 - 2 - 540) / Z + lens.x, o = j * QW + i; b.q[o] = b.q[o]! * (1 - share) + share * bo * 360000 / ((x - cx) ** 2 + (y - cy) ** 2 + 360000); } }
     }
     for (const { w, ls } of shown) {
-      const raised = (w.as ?? "raised") === "raised", shade = w.as === "shade" && w.by === s.light.name;
+      const raised = (w.as ?? "raised") === "raised" && share < 0.5, shade = w.as === "shade" && w.by === s.light.name;
       if (!raised && !shade) continue;
       const box = boxOf(ls.map((l) => l.l)), up = Math.max(...ls.map((l) => l.up)), soft = ls.reduce((a, l) => a + l.blur, 0) / ls.length, lift = (w.lift ?? 24) * up;
       if (lift < 0.5 && raised) continue;
@@ -98,9 +98,9 @@ export const paint = (film: Film, f: number, ctx: CanvasRenderingContext2D) => {
         continue;
       }
       let reach = 0; for (const x of [box[0], box[2]]) for (const y of [box[1], box[3]]) { const q = shadowOf(s, x, y, lift); reach = Math.max(reach, Math.hypot(q.dx, q.dy)); }
-      // The body of a letter throws one closed shadow: copies 2 px apart, in a few bands that get softer with their distance from the wall.
+      // The body of a letter throws one closed shadow: copies little more than 1 px apart, in a few bands that get softer with their distance from the wall.
       // The bands overlap and are all equally dark, or their borders would show
-      const N = Math.max(1, Math.min(5, Math.ceil(reach / 14))), kind = s.light.kind, sub = Math.max(2, Math.min(28, Math.ceil((1.6 * reach) / N / 2)));
+      const N = Math.max(1, Math.min(5, Math.ceil(reach / 14))), kind = s.light.kind, sub = Math.max(2, Math.min(44, Math.ceil((1.6 * reach) / N / 1.2)));
       const mx = (box[0] + box[2]) / 2, my = (box[1] + box[3]) / 2;
       for (let j = 1; j <= N; j++) {
         const at1 = Array.from({ length: sub + 1 }, (_, n) => (lift * Math.max(0, j - 1.6 + (1.6 * n) / sub)) / N).map((h) => (l: Letter): [number, number, number, number, number] => {
