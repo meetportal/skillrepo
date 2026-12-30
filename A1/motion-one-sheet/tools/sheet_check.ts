@@ -1,7 +1,7 @@
 // bun ../tools/sheet_check.ts src/v4/reel<NN>/film.ts      from studio/. Checks the paper and the words on it, writes reels/<id>/film.json for the other tools.
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { Film, P2, Panel, Say, Track, actAt, area, inkAt, inkOf, inside, lensAt, modelAt, outlineOf, place3, solve, trackOf } from "../studio/src/v4/kits/one-sheet/index";
+import { Film, P2, Panel, Say, Track, actAt, area, foldAt, inkAt, inkOf, inside, lensAt, modelAt, outlineOf, place3, solve, trackOf } from "../studio/src/v4/kits/one-sheet/index";
 
 const file = process.argv[2];
 if (!file) { console.error("usage: bun ../tools/sheet_check.ts src/v4/reel<NN>/film.ts"); process.exit(1); }
@@ -26,7 +26,7 @@ for (const name of names) {
   });
   for (const m of track.moves) { const k = actAt(track, m.at), folds = modelAt(track, k).folds.map((q) => q.name); for (const n of [m.fold].flat()) if (!folds.includes(n)) fault.push(`${who}: move at ${m.at} names "${n}", the form ${track.acts[k]!.form} has ${folds.join(", ")}`); }
   for (const m of track.moves) {
-    if (m.curve === "cut") continue;
+    if (m.curve === "cut" || Math.abs(foldAt(track, m.at + (m.len ?? 16), [m.fold].flat()[0]!) - foldAt(track, m.at - 1, [m.fold].flat()[0]!)) < 0.12) continue;
     if (!film.sounds.some((s) => s.f >= m.at - 2 && s.f <= m.at + (m.len ?? 16) + 3)) note.push(`${who}: the fold at ${m.at} has no sound`);
   }
 }

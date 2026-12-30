@@ -74,7 +74,7 @@ export const solve = (track: Track, f: number, over?: Partial<Pose>): Solved => 
   const raw = model.folds.map((q) => { const v = foldAt(track, f, q.name, act); return Math.abs(v) < 1e-4 ? 0 : v; });
   // a fold that runs across an earlier one presses it flat, and so do the fingers that turn the sheet
   const held = Math.min(1, Math.abs(Math.sin((pose.turn * Math.PI) / 180)) * 2.2 + Math.abs(Math.sin((pose.tip * Math.PI) / 180)) * 2.2);
-  const t = raw.map((v, j) => (v < 0.94 ? v : held > 0 ? mix(v, 1, held) : raw.reduce((w, u, k) => (k > j && u > 0 && model.facets.some((q) => q.moves[j] && q.moves[k] && q.edge.includes(k)) ? mix(w, 1, hand(u, 0, 0.12)) : w), v)));
+  const t = raw.map((v, j) => (v < 0.94 ? v : raw.reduce((w, u, k) => (k > j && u > 0 && model.facets.some((q) => q.moves[j] && q.moves[k] && q.edge.includes(k)) ? mix(w, 1, hand(u, 0, 0.12)) : w), mix(v, 1, held))));
   const rad = Math.PI / 180, ct = Math.cos(pose.turn * rad), st = Math.sin(pose.turn * rad), cp = Math.cos(pose.tip * rad), sp = Math.sin(pose.tip * rad), cr = Math.cos(pose.rot * rad), sr = Math.sin(pose.rot * rad);
   const tilt = (p: P3): P3 => {
     const x = (p[0] - pose.on[0]) * pose.s, y = (p[1] - pose.on[1]) * pose.s, z = p[2] * pose.s;
