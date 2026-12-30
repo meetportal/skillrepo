@@ -206,7 +206,7 @@ export const compile = (film: Film): Play => {
         let from: Para | undefined;
         if (verb === "split") {
           const r = a.after !== undefined ? find(a.after, a, a.at) : find(a.before!, a, a.at), k = r.i + (a.after !== undefined ? r.ids.length : 0), at = now.indexOf(r.para);
-          from = paras[r.para.id]; const tail = r.para.ids.splice(k); while (tail.length && chars[tail[0]!]!.ch === " ") tail.shift();
+          from = paras[r.para.id]; const tail = r.para.ids.splice(k); while (tail.length && chars[tail[0]!]!.ch === " ") tail.shift(); while (r.para.ids.length && chars[r.para.ids[r.para.ids.length - 1]!]!.ch === " ") { const gone = r.para.ids[r.para.ids.length - 1]!; remove([gone], a.at); }
           now.splice(at + 1, 0, { id, ids: tail }); entry.ids = tail;
           for (const w of Object.keys(pos)) { const q = pos[w]!; if (q.left !== null && tail.includes(q.left)) { q.para = id; const l = carets[w]!; l.push({ ...l[l.length - 1]!, f: a.at, para: id, jump: true }); } }
           if (who) caretTo(who, id, null, a.at, true);

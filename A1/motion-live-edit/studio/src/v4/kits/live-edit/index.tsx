@@ -17,7 +17,7 @@ export const Letters: FC<{ text: string; x: number; y: number; style: FaceStyle;
 /** The writing mark: a bar with a small foot, as high as the letters. */
 export const Caret: FC<{ x: number; y: number; size: number; color: string; o?: number }> = ({ x, y, size, color, o = 1 }) => {
   const w = Math.max(5, size * 0.052);
-  return <rect x={x - w / 2 + size * 0.012} y={y - size * 0.79} width={w} height={size * 1.02} rx={w / 2} fill={color} opacity={o} />;
+  return <rect x={x - w / 2 + size * 0.034} y={y - size * 0.79} width={w} height={size * 1.02} rx={w / 2} fill={color} opacity={o} />;
 };
 /** The hand: a leaf with its tip at x, y. It is pressed a little when it works. */
 export const Pointer: FC<{ x: number; y: number; color: string; ground: string; o?: number; down?: number; s?: number }> = ({ x, y, color, ground, o = 1, down = 0, s = 1 }) =>

@@ -108,7 +108,7 @@ export const lettersAt = (film: Film, f: number): Now[] => {
       if (f < s.from || f >= s.to + fade) continue;
       let o = s.enter === "start" ? 1 : s.enter === "key" ? lin(f, s.from - 1.2, s.from + 1) : s.enter === "word" ? lin(f, s.from, s.from + 7) : lin(f, s.from + 1, s.from + 8), dx = 0;
       if (s.enter === "hop") dx = -(1 - settle(f, s.from, 12)) * s.size * 0.32;
-      if (f >= s.to) { o *= 1 - lin(f, s.to, s.to + fade); if (s.exit === "hop") dx = leave(f, s.to, 7) * s.size * 0.5; }
+      if (f >= s.to) { o *= s.exit === "key" ? 0.5 * (1 - lin(f, s.to, s.to + 1)) : 1 - lin(f, s.to, s.to + fade); if (s.exit === "hop") dx = leave(f, s.to, 7) * s.size * 0.5; }
       for (const v of flights) if (v.ids.has(id)) {
         if (v.out) { const t = lin(f, v.f, v.f + v.len); dx += v.side * 1150 * t * t * (1.4 * t - 0.4); if (f >= s.to) o = 0; }
         else { const t = f - v.f, hit = 7; o = 1; dx += v.side * (t < hit ? 1150 * (1 - Math.max(0, t) / hit) : s.size * 0.34 * Math.sin((Math.PI * Math.min(11, t - hit)) / 11) * Math.exp(-(t - hit) / 9)); }
@@ -179,8 +179,8 @@ const spotFor = (film: Film, p: Point, f: number): [number, number] => {
   if (p.kind === "free") return p.xy!;
   if (p.kind === "carry") { const a = letterAt(film, p.ids[0]!, f)!, b = letterAt(film, p.ids[p.ids.length - 1]!, f)!; return [mix(a.x, b.x + b.adv, 0.6), a.y - a.size * 0.05]; }
   const up = p.kind === "sweep" ? stroke(f, p.f, p.until) : p.end ? 1 : 0, n = p.ids.length - 1, a = letterAt(film, p.ids[Math.round(Math.max(0, Math.min(n, n * up)))]!, f)!;
-  if (p.kind === "sweep") { const r = rowsOf(film, p.ids, f, Math.max(0.001, up)), l = r[r.length - 1]; if (l) return [l.x1, l.y - l.size * 0.2]; }
-  return [a.x + (p.end ? a.adv : 0), a.y - a.size * 0.2];
+  if (p.kind === "sweep") { const r = rowsOf(film, p.ids, f, Math.max(0.001, up)), l = r[r.length - 1]; if (l) return [l.x1, l.y + l.size * 0.02]; }
+  return [a.x + (p.end ? a.adv : 0), a.y + a.size * 0.02];
 };
 /** Pointer on frame f: it comes, does its work, steps aside, and leaves if nothing follows within a second. */
 export const pointerAt = (film: Film, who: string, f: number) => {
@@ -230,7 +230,7 @@ export const flagSpans = (film: Film, who: string): FlagSpan[] => {
     return { from, to, side };
   }));
 };
-export const flagStyle = (film: Film, z: number): FaceStyle => ({ ...styleIn(film, undefined, true), size: Math.max(20, 54 / Math.max(0.6, z)) });
+export const flagStyle = (film: Film, z: number): FaceStyle => ({ ...styleIn(film, undefined, true), size: Math.max(20, 58 / Math.max(0.6, z)) });
 export const flagBox = (film: Film, who: string, c: { x: number; y: number; size: number }, z: number, side: Side): Box => {
   const st = flagStyle(film, z), w = measure(film.cast[who]!.name || "a", st).width + st.size * 0.8, h = st.size * 1.34;
   const flip = side.endsWith("left"), x = side === "right" ? c.x + c.size * 0.16 : flip ? c.x - w + c.size * 0.04 : c.x - c.size * 0.014, y = side === "right" ? c.y - c.size * 0.34 - h / 2 : side.startsWith("over") ? c.y - c.size * 0.79 - h : c.y + c.size * 0.23;
