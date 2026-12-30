@@ -22,7 +22,7 @@ Examples: `reels/254-english-dot-field` (voice; a nature film, the dots travel; 
 3. **One idea per picture**, and the rest of the frame is bare or a quiet field of small dots.
 4. **One accent and one creature.** The accent belongs to the dot that is followed, or to what it did. It is never a decoration of a word.
 5. **Two flat colours besides**: ground and dot. When they change places, dots do it (flood), once in the film.
-6. **Words from dots are pictures.** One word, 860 to 900 wide, at most three or four in a film. Everything else that is read is small smooth type in the empty part, one size, one place.
+6. **Words from dots are pictures.** One word, 860 to 900 wide, at most three or four in a film. Everything else that is read is small smooth type in the empty part: centred above a landscape, or set left like a sign on a still grid, never both in one film.
 7. **Not a display.** No black panel, no letters of 5 by 7 dots, no scrolling, no glowing pixels.
 
 | Thing | Value |
@@ -99,7 +99,7 @@ Use each once in a film.
 | The word lacks one dot; the last one hops into its place | complete, welcome | 14 | `letterDot`, `keep(word, disc(..), true)`, `star` with `bend` |
 | One goes out | loss, nobody noticed | 8 | `star` with `r: 0`, then `home: true` later |
 
-Taken by the example film, do not repeat as a signature: the sun behind the plain, **All**, the ring that searches, the closing bowl of the p, large ones on the plain that stand together under the name, the flock that rises into the name, the reply that becomes the dot of the i (254); the train that winds through the frame, carriages knocked into **spam**, three trains on time, the name in a time table (255). Taken palettes: petrol, shell, persimmon; marigold, ink, rail blue. From the references, never rebuild: a white swarm on black that runs through signs, a fine dotted ball over a line of black type, a dark wall of flip dots, print inks that overlap.
+Taken by the example film, do not repeat as a signature: the sun behind the plain, **All**, the ring that searches, the closing bowl of the p, large ones on the plain that stand together under the name, the flock that rises into the name, the reply that becomes the dot of the i (254); the train that winds through the frame, carriages knocked into **spam**, three trains on time, the invoice on its own line, the time table (255). Taken palettes: petrol, shell, persimmon; marigold, ink, rail blue. From the references, never rebuild: a white swarm on black that runs through signs, a fine dotted ball over a line of black type, a dark wall of flip dots, print inks that overlap.
 
 ## Six structures
 
@@ -150,6 +150,7 @@ tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> d
 .venv/bin/python tools/shimmer.py out/v4/<NN>_draft.mp4 ; .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
 setsid nohup tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> > /tmp/render.log 2>&1 &    # out/v4/final/, with sound, two copies; `encode` at the end of the line when only the sound has changed
 .venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4        # needs both, from the same sources
+.venv/bin/python tools/qa.py out/v4/final/<file name>.mp4 --shots reels/<id>/shots.json --out out/qa      # shots: [{ "id": "1_open", "from": 0, "to": 69 }, ..]; size, sound, jumps, stills of every cut
 ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=230:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg      # 7 seconds a sheet, then -ss 7, 14, 21; ten seconds in one: -t 10, tile=10x6
 ```
 
@@ -215,6 +216,8 @@ A source is `(x, y, f) => 0..1`; angle 0 runs to the right, 90 down. Defaults: w
 - **The mass covers the line.** Start the field below the type: `live(field, (d) => ({ ...d, r: d.r * soft(d.y, 540, 120) }))` fades it in from y 540 on; do not cut a box into it. The type stays on the glass: when the camera goes nearer, look where the horizon goes.
 - **The accent is everywhere** by the middle of the film, and then says nothing.
 - **Pretty and empty.** Waves for their own sake. Every movement needs a cause one can name.
+- **An LED sign after all.** Letters in a still grid whose strokes fall between two columns get a grey edge of half swollen dots. `snap_word.ts`, gap 20, full dots.
+- **A gap in a bend.** While a train drives round a corner its blocks are cut like wedges; let it come to rest with the gaps on straight track.
 - **Rings that hum.** Ripples every 12 frames shimmer, every 20 do not.
 - Two renders at once on one machine: one of them hangs.
 

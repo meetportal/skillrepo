@@ -6,4 +6,4 @@
 - Checks on the finished file: words read letter by letter at 270 px (weakest 0.93 of 1), no single frame flashes, no shimmer at 270 and 360 px, no strong change of brightness, reading times, safe area, no digits, draft and final alike frame by frame. Word times come from the waveform; some onsets are marked uncertain by the tool.
 - Voice: whole sentences of track 143 only; the breath in "Aur yeh... spam yard" is shortened.
 - Weak: while a carriage goes round a bend it is cut like a wedge for a few frames; most lines stand in the same place, top left; that a line means a domain is said more than shown.
-- For the harvest: `convoy.ts` and `tools/snap_word.ts`, see `ENGINE-ISSUES.md`.
+- Its parts `board`, `convoy`, `rail`, `roomFor` and `tools/snap_word.ts` are in the kit now.
