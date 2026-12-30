@@ -9,9 +9,10 @@ export const T = {
 
 // ---- the words that lamps belong to
 const wire: Word = { say: "One wıre", in: 0, out: T.up + 8, x: 540, y: 700, size: 254, wght: 260, lift: 30, go: "grow" };
-const row = (say: string, at: number, y: number, more: Partial<Word> = {}): Word => ({ say, in: at, out: T.own - 8, x: 104, align: "l", y, size: 156, wght: 300, lift: 22, how: "grow", go: "fade", ...more });
+const row = (say: string, at: number, y: number, more: Partial<Word> = {}): Word => ({ say, in: at, out: T.off + 22, x: 92, align: "l", y, size: 156, wght: 300, lift: 22, level: "Billing", how: "grow", go: "light", ...more });
 // the last load is the one that gets wires of its own: the same word rises to the middle and stays
-const cold = row("Cold outreach", T.cold, 1154, { out: T.brand + 4, go: "grow", moves: [{ at: T.own - 14, dy: -344, len: 34 }] });
+const dead = { how: "fade" as const, go: "fade" as const, out: T.own - 4 };
+const cold = row("Cold outreach", T.every - 6, 1154, { how: "fade", out: T.brand + 4, go: "grow", moves: [{ at: T.own - 14, dy: -344, len: 34 }] });
 const brand: Word = { say: "Maılınfra", in: T.brand + 6, out: T.end, x: 540, y: 740, size: 218, wght: 290, lift: 26, how: "grow" };
 const d0 = dotOf({ face }, wire, 5), m1 = dotOf({ face }, brand, 2), m2 = dotOf({ face }, brand, 4);
 
@@ -26,7 +27,7 @@ const own: Light[] = X.map((x, i) => {
       { at: T.own + i * 5, y: Y[i]!, len: 30, curve: "glide" },
       ...(to ? [{ at: T.brand - 2 + (i === 3 ? 4 : 0), x: to.x, y: to.y, r: to.r * 1.5, z: 380, len: 26 }] : [{ at: T.brand - 6 + i, y: -140, len: 16, curve: "fall" as const }]),
     ],
-    power: [{ at: LIT[i]!, to: 1, len: 30 }, ...(i === 2 ? [{ at: T.trips, to: 0, how: "trip" as const }] : []), ...(to ? [] : [{ at: T.brand - 4, to: 0, how: "dimmer" as const, len: 14 }])],
+    power: [{ at: LIT[i]!, to: 1, len: 30 }, ...(i === 2 ? [{ at: T.trips, to: 0, how: "trip" as const }] : []), ...(to ? [] : [{ at: T.brand - 10, to: 0, how: "dimmer" as const, len: 10 }])],
     swing: to ? { at: T.brand + 10 + i * 3, dx: 24, period: i === 1 ? 88 : 100, half: 90 } : { at: T.own + 20 + i * 5, dx: 9, period: 70, half: 26 },
   };
 });
@@ -37,7 +38,7 @@ export const film: Film = {
     { at: 0, wall: "#6B3527", face: "#FFF0DA", dark: "#3A4A70", ambient: 0.035, eye: 1.9 },
     { at: T.off, ambient: 0.007, len: 16 },
     // the eye gets used to the dark
-    { at: T.lights - 14, ambient: 0.13, eye: 2.4, len: 40 },
+    { at: T.lights - 8, ambient: 0.085, eye: 2.4, len: 24 },
     { at: T.each, ambient: 0.06, eye: 1.9, len: 40 },
   ],
   lights: [
@@ -47,26 +48,27 @@ export const film: Film = {
         { at: 0, x: d0.x, y: d0.y, z: 400, r: d0.r * 1.5, k: 2850 },
         { at: T.up, x: 860, y: 450, r: 42, z: 500, len: 28 },
         // every new load pulls at the cord
-        { at: T.billing, y: 474, len: 12, curve: "soft" }, { at: T.support, y: 500, len: 12, curve: "soft" }, { at: T.cold, y: 544, len: 14, curve: "soft" },
+        { at: T.billing, y: 482, curve: "sag" }, { at: T.support, y: 528, curve: "sag" }, { at: T.cold, y: 604, len: 40, curve: "sag" },
         { at: T.lights + 40, y: -160, len: 22, curve: "fall" },
       ],
       power: [
-        { at: 0, to: 1, how: "cut" }, { at: T.billing, to: 0.9, how: "dimmer", len: 12 }, { at: T.support, to: 0.76, how: "dimmer", len: 12 }, { at: T.cold, to: 0.44, how: "dimmer", len: 16 },
-        { at: T.until - 16, to: 0.44, how: "flicker" }, { at: T.off, to: 0, len: 22 },
+        { at: 0, to: 1, how: "cut" }, { at: T.billing, to: 0.84, how: "dimmer", len: 9 }, { at: T.support, to: 0.66, how: "dimmer", len: 9 }, { at: T.cold, to: 0.42, how: "dimmer", len: 11 },
+        { at: T.until - 16, to: 0.42, how: "flicker" }, { at: T.off, to: 0, len: 22 },
       ],
-      swing: [{ at: 0, dx: 120, phase: 90, period: 64, half: 26 }, { at: T.billing, dx: 26, period: 66, half: 40 }, { at: T.support, dx: 34, period: 66, half: 40 }, { at: T.cold, dx: 64, period: 72, half: 60 }],
+      swing: [{ at: 0, dx: 120, phase: 90, period: 64, half: 26 }, { at: T.billing, dx: 26, period: 66, half: 40 }, { at: T.support, dx: 34, period: 66, half: 40 }, { at: T.cold, dx: 60, period: 72, half: 26 }],
     },
     ...own,
   ],
   words: [
     wire,
     { say: "for everything.", in: 0, out: T.up + 8, x: 540, y: 960, size: 122, wght: 300, lift: 22, go: "grow" },
-    { say: "Your email.", in: T.email + 10, out: T.off + 18, x: 104, align: "l", y: 640, size: 112, wght: 290, lift: 26, how: "grow", go: "light" },
-    row("Billing", T.billing, 806), row("Support", T.support, 980),
-    { say: "Lights out.", in: T.off + 20, out: T.own - 8, last: T.every + 8, x: 104, align: "l", y: 616, size: 150, wght: 290, lift: 26, go: "fade" },
+    { say: "Your email.", in: T.email + 10, out: T.off + 22, x: 92, align: "l", y: 640, size: 112, wght: 290, lift: 26, how: "grow", go: "light" },
+    row("Billing", T.billing, 806), row("Support", T.support, 980), row("Cold outreach", T.cold, 1154),
+    row("Billing", T.every - 8, 806, dead), row("Support", T.every - 7, 980, dead),
+    { say: "Lights out.", in: T.lights - 2, out: T.own - 8, x: 92, align: "l", y: 604, size: 166, wght: 290, lift: 26, how: "fade", go: "fade" },
     cold,
     { say: "on its own wires.", in: T.circuits - 6, out: T.trips - 4, x: 540, y: 1010, size: 104, lift: 20, how: "grow", go: "grow" },
-    { say: "Nobody noticed.", in: T.never, out: T.brand - 2, x: 540, y: 1010, size: 104, lift: 20, how: "grow", go: "grow" },
+    { say: "Billing never noticed.", in: T.never, out: T.brand - 2, x: 540, y: 1010, size: 104, lift: 20, how: "grow", go: "grow" },
     brand,
     { say: "Start free at mailinfra.co", in: T.wires + 6, out: T.end, x: 540, y: 990, size: 74, wght: 330, lift: 14, how: "grow" },
     { say: "Only pay when it works.", in: T.pay - 12, out: T.end, x: 540, y: 1100, size: 74, wght: 330, lift: 14, how: "grow" },

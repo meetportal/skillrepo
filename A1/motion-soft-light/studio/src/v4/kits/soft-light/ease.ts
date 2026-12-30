@@ -21,9 +21,11 @@ export const hand = (f: number, a: number, b: number) => {
 export const fall = (f: number, at: number, len = 10) => Math.pow(lin(f, at, at + len), 2);
 /** Steady, repeatable chance. */
 export const chance = (n: number, seed = 1) => { const v = Math.sin(n * 127.1 + seed * 311.7) * 43758.5453; return v - Math.floor(v); };
-export type Curve = "hand" | "soft" | "glide" | "even" | "fall" | "cut";
+/** A lamp that takes a load: past the place, back a little, still. */
+export const sag = (f: number, at: number, len = 30) => { const t = clamp((f - at) / len); return t >= 1 ? 1 : 1 - Math.exp(-5.2 * t) * Math.cos(9.4 * t) * (1 - t * t); };
+export type Curve = "hand" | "soft" | "glide" | "even" | "fall" | "sag" | "cut";
 export const curve = (c: Curve, f: number, at: number, len: number) =>
-  c === "cut" ? (f >= at ? 1 : 0) : f <= at ? 0 : c === "soft" ? soft(f, at, len) : c === "glide" ? glide(f, at, len) : c === "even" ? lin(f, at, at + len) : c === "fall" ? fall(f, at, len) : hand(f, at, at + len);
+  c === "cut" ? (f >= at ? 1 : 0) : f <= at ? 0 : c === "soft" ? soft(f, at, len) : c === "glide" ? glide(f, at, len) : c === "even" ? lin(f, at, at + len) : c === "fall" ? fall(f, at, len) : c === "sag" ? sag(f, at, len) : hand(f, at, at + len);
 /** Values over keys that name only what changes. Moves may overlap: each one starts from where the last one is. */
 export const keyed = <K extends { at: number; len?: number; curve?: Curve }>(f: number, keys: K[], len0 = 24): K => {
   const cur = { ...keys[0]! } as Record<string, unknown>;
