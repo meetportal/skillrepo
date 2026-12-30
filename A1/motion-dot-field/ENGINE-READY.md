@@ -26,3 +26,8 @@ Learned while building:
 - A followed dot is taken out of the mass. Give it back with `{ at, home: true }`, or it leaves a hole.
 - Keep a clear box for the smooth type: `keep(field, minus(all, box(..)))`.
 - Typeface for 255: Overpass is already there (`face: "overpass"`).
+
+Added since (names above unchanged): `SKILL.md` is there, read it. `band()` a leader with a band of dots that follows its path; turn option `under: true` (dots sink and come up elsewhere: from a word to a flood); star option `twin: true` (no hole in a dense field); letters now have a dot on every corner and an even filling; `counterOf`, `letterDot`; `intact` in `reads`.
+Taken by 254 as finished: one leader alone, then seven bands that travel, close ranks and become the name. Keep 255's blocks standing or stepping, not flowing.
+
+Changed after the first blind test, look at these when you merge: `says.in` as one number now brings the whole line at once (a list still brings word by word); a say with `out: film.frames` stands to the last frame; a star key with `len: 0` holds from its own frame; `hand(f, from, to)` refuses `to < from`; in every turn a dot whose place is wanted again stays where it is; `word(.., { strokes: 3 })`; `release()` lets single dots go at a beat; the draft gets the mix as `<NN>_draft_sound.mp4`.

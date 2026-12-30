@@ -1,4 +1,5 @@
 import subprocess,sys,numpy as np
+if len(sys.argv)<2: raise SystemExit('usage: flashes.py film.mp4   lists single frames that differ from both neighbours; [] is right')
 f=sys.argv[1]; w,h=108,192
 b=subprocess.run(["ffmpeg","-v","error","-threads","4","-i",f,"-vf",f"scale={w}:{h}:flags=area,format=gray","-f","rawvideo","-"],capture_output=True).stdout
 a=np.frombuffer(b,np.uint8).reshape(-1,h,w).astype(float)

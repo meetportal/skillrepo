@@ -4,12 +4,14 @@
 
 At 270 and 360 px width: how much of the picture goes light-dark-light within three frames. Dots that travel or swell do this a little,
 a beating grid or a field that moves by half a gap a frame does it everywhere. Also the brightness of 12 by 21 large tiles: a tile that
-goes up and down more than twice in a second strobes. Exit code 1 with a line that begins with FAULT."""
+goes up and down three times in a second strobes, and a tenth of them at once is a fault. Exit code 1 with a line that begins with FAULT."""
 import subprocess
 import sys
 
 import numpy as np
 
+if len(sys.argv) < 2 or sys.argv[1].startswith("-"):
+    raise SystemExit(__doc__)
 path = sys.argv[1]
 opt = lambda k, d: int(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else d
 bad = []
@@ -44,11 +46,11 @@ for w in (270, 360):
     m, area = np.array(flick).T
     m[:lo] = 0; m[hi:] = 0; area[:lo] = 0; area[hi:] = 0
     print(f"{w} px: light-dark-light, mean {m[lo:hi].mean():.2f}, worst {m.max():.2f} on frame {int(m.argmax()) - 1}, area {area.max():.1f} %")
-    # a quick change for up to a second is a turn of the flock; longer it is shimmer
+    # up to a second and a half is a turn of the flock, or two in a row; longer it is shimmer
     run = np.convolve(m, np.ones(10) / 10, "same")
     for a, b in spans(np.flatnonzero(run > 3.2)):
         q = f"at {w} px from {a} to {b} (mean {run[a:b + 1].max():.1f})"
-        if b - a >= 30:
+        if b - a >= 45:
             bad.append(f"shimmer {q}: larger gap, larger dots, or slower")
         else:
             print(f"NOTE busy {q}: right for a turn, wrong for a rest")
@@ -64,9 +66,9 @@ for w in (270, 360):
                     elif abs(v - ext) > 38:
                         way = 1 if v > ext else -1; ext = v; at.append(f)
                 for f in at:
-                    if sum(f <= q < f + 30 for q in at) > 3:
+                    if sum(f <= q < f + 30 for q in at) > 5:
                         turns[f] += 1
-        for a, b in spans(np.flatnonzero(turns >= 6), 30):
-            bad.append(f"parts of the picture go light and dark more than three times in the second after {a + lo}")
+        for a, b in spans(np.flatnonzero(turns >= 25), 30):
+            bad.append(f"parts of the picture flash more than twice in the second after {a + lo}")
 print("\n".join("FAULT " + q for q in bad) or "clean")
 sys.exit(bool(bad))

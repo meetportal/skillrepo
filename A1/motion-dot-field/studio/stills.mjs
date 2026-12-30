@@ -1,7 +1,10 @@
 import { bundle } from "@remotion/bundler";
 import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
 import { rm } from "node:fs/promises";
+import { readdirSync } from "node:fs";
 import path from "node:path";
+// a Chrome that is already here is used; otherwise Remotion downloads its own
+if (!process.env.REMOTION_BROWSER) try { const d = readdirSync("/opt/pw-browsers").find((q) => /^chromium-\d+$/.test(q)); if (d) process.env.REMOTION_BROWSER = `/opt/pw-browsers/${d}/${readdirSync(`/opt/pw-browsers/${d}`).find((q) => q.startsWith("chrome-linux"))}/chrome`; } catch {}
 const [entry, comp, outDir, ...frames] = process.argv.slice(2);
 const queue = frames.flatMap((f) => f.split(",")).map(Number);
 if (!entry || !comp || !outDir || queue.length === 0 || queue.some((f) => !Number.isInteger(f))) {

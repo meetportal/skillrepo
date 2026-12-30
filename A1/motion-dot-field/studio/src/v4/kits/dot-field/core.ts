@@ -55,6 +55,25 @@ export const crowd = ({ n, x = 540, y = 820, gap, dot = gap * 0.3, loose = 0.22,
   }
   return still(all.sort((a, b) => a[2] - b[2]).slice(0, n).map(([px, py]) => ({ x: x + px, y: y + py, r: dot, c })), gap, "crowd");
 };
+/** A leader and an even band of small dots behind it that goes exactly where the leader went: a team, a queue on the move, a train of anything.
+ *  head: where the leader is on a frame (x); path: the way as y of x; n rows of `rows` dots follow. The band runs to the left of the head, `back: 1` to the right. */
+export const band = ({ head, path, n = 40, rows: k = 3, gap = 23, dot = gap * 0.34, lead = 40, air = 11, back = -1, c }: { head: (f: number) => number; path: (x: number, f: number) => number; n?: number; rows?: number; gap?: number; dot?: number; lead?: Num; air?: number; back?: 1 | -1; c?: string }): Layout => ({
+  n: 1 + n * k, gap, name: "band", at: (i, f) => {
+    const h = head(f), r = num(lead, f);
+    if (i === 0) return { x: h, y: path(h, f), r, c };
+    const row = ((i - 1) % k) - (k - 1) / 2, x = h + back * (r + air + gap + (Math.floor((i - 1) / k) + (((i - 1) % k) % 2 ? 0 : 0.5)) * gap * 1.05);
+    return { x, y: path(x, f) + row * gap * 0.9, r: dot, c };
+  },
+});
+/** One, a gap, one: from `head` a dot leaves every `beat` frames and goes on alone at `pace` pixels a frame, for `run` pixels. at: the first leaves; until: none leaves after this frame.
+ *  Patience, a dose, a drip. With a negative pace they come in. Sound: a tick on at + n * beat. */
+export const release = ({ head, y, at, until = 1e9, beat = 25, pace = 5.2, run = 1100, dot = 13, c }: { head: (f: number) => number; y: number | ((x: number, f: number) => number); at: number; until?: number; beat?: number; pace?: number; run?: number; dot?: Num; c?: string }): Layout => {
+  const n = Math.ceil(run / Math.abs(pace * beat)) + 1;
+  return { n, gap: Math.abs(pace * beat), name: "release", at: (i, f) => {
+    const born = at + (Math.floor((f - at) / beat) - i) * beat, on = born >= at && born <= until, x = on ? head(born) + pace * (f - born) : head(f);
+    return { x, y: typeof y === "number" ? y : y(x, f), r: on && Math.abs(x - head(born)) < run ? num(dot, f) * lin(f, born, born + 5) : 0, c };
+  } };
+};
 /** Several layouts as one. */
 export const join = (...ls: Layout[]): Layout => {
   const from: [Layout, number][] = ls.flatMap((l) => Array.from({ length: l.n }, (_, i) => [l, i] as [Layout, number]));
@@ -189,38 +208,52 @@ const edt = (on: Uint8Array, w: number, h: number, to: number) => {
   return g;
 };
 
-/** Dots in rows that follow the edge of a shape inwards: clean edges with few dots. `dot` is the radius, `gap` the distance of two dots. */
-export const inside = (s: Shape, { gap, dot = gap * 0.42, c, way = "edge" }: { gap: number; dot?: number; c?: string; way?: "edge" | "grid" }): Layout => {
+/** way "rough" leaves out the evening, for counting. Dots on the edge of a shape, on every corner, and evenly inside it: clean edges with few dots. `dot` is the radius, `gap` the distance of two dots. */
+export const inside = (s: Shape, { gap, dot = gap * 0.42, c, way = "edge" }: { gap: number; dot?: number; c?: string; way?: "edge" | "grid" | "rough" }): Layout => {
   const [x0, y0, x1, y1] = s.box, out: Dot[] = [], cell = gap, bins = new Map<number, Dot[]>();
   const bin = (x: number, y: number) => Math.floor((x - x0) / cell + 9) * 4096 + Math.floor((y - y0) / cell + 9);
   const free = (x: number, y: number, d: number) => {
     for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (const q of bins.get(bin(x + a * cell, y + b * cell)) ?? []) if (Math.hypot(q.x - x, q.y - y) < d) return false;
     return true;
   };
-  const put = (x: number, y: number) => { const d = { x, y, r: dot, c }; out.push(d); const k = bin(x, y); bins.set(k, [...(bins.get(k) ?? []), d]); };
+  const put = (x: number, y: number) => { const d = { x, y, r: dot, c }; out.push(d); const k = bin(x, y), l = bins.get(k); if (l) l.push(d); else bins.set(k, [d]); };
   if (way === "grid") {
     const g = gap * 0.866;
     for (let r = 0, y = y0 + dot; y <= y1; r++, y = y0 + dot + r * g) for (let x = x0 + dot + (r % 2 ? gap / 2 : 0); x <= x1; x += gap) if (s.sd(x, y) >= dot * 0.8) put(x, y);
     return still(out, gap, "inside");
   }
-  for (let level = dot * 0.9, k = 0; k < 400; k++, level += gap * 0.9) {
-    const lines = contours(s, level, Math.min(gap / 3, 4));
-    if (!lines.length) break;
-    for (const line of lines) {
-      const at = [0];
-      for (let i = 1; i < line.length; i++) at.push(at[i - 1]! + Math.hypot(line[i]![0] - line[i - 1]![0], line[i]![1] - line[i - 1]![1]));
-      const len = at[at.length - 1]!, n = Math.max(1, Math.round(len / gap));
-      // begin at a corner when there is one: corners make a letter
-      for (let i = 0, j = 0; i < n; i++) {
-        const t = (i / n) * len;
-        while (j < at.length - 2 && at[j + 1]! < t) j++;
-        const u = (t - at[j]!) / (at[j + 1]! - at[j]! || 1), x = mix(line[j]![0], line[j + 1]?.[0] ?? line[j]![0], u), y = mix(line[j]![1], line[j + 1]?.[1] ?? line[j]![1], u);
-        if (free(x, y, gap * 0.8)) put(x, y);
+  // the edge: a dot on every corner, the rest evenly between
+  for (const line of contours(s, dot * 0.9, Math.min(gap / 3, 4))) {
+    const at = [0];
+    for (let i = 1; i < line.length; i++) at.push(at[i - 1]! + Math.hypot(line[i]![0] - line[i - 1]![0], line[i]![1] - line[i - 1]![1]));
+    const len = at[at.length - 1]!, on = (t: number): [number, number] => { const q = ((t % len) + len) % len; let j = 0; while (j < at.length - 2 && at[j + 1]! < q) j++; const u = (q - at[j]!) / (at[j + 1]! - at[j]! || 1); return [mix(line[j]![0], line[j + 1]![0], u), mix(line[j]![1], line[j + 1]![1], u)]; };
+    const m = Math.max(8, Math.round(len / (gap / 6))), w = gap * 0.45, bend = Array.from({ length: m }, (_, i) => { const t = (i / m) * len, [px, py] = on(t - w), [qx, qy] = on(t), [rx, ry] = on(t + w); return Math.abs(Math.atan2((qx - px) * (ry - qy) - (qy - py) * (rx - qx), (qx - px) * (rx - qx) + (qy - py) * (ry - qy))); });
+    const corners = bend.map((v, i) => [v, i] as const).filter(([v, i]) => v > 0.75 && [-3, -2, -1, 1, 2, 3].every((d) => { const q = bend[(i + d + m) % m]!; return d < 0 ? q < v : q <= v; })).map(([, i]) => (i / m) * len);
+    if (!corners.length) corners.push(0);
+    corners.forEach((c0, k) => { const span = (k + 1 < corners.length ? corners[k + 1]! : corners[0]! + len) - c0, n = Math.max(1, Math.round(span / gap)); for (let i = 0; i < n; i++) { const [x, y] = on(c0 + (i / n) * span); if (free(x, y, gap * 0.74)) put(x, y); } });
+  }
+  // the inside: filled, then pushed apart until every dot has the same room, so that no seams run through the strokes
+  const fixed = out.length, step = gap / 4, sx: number[] = [], sy: number[] = [];
+  for (let y = y0 + step / 2; y < y1; y += step) for (let x = x0 + step / 2; x < x1; x += step) if (s.sd(x, y) > 0) { sx.push(x); sy.push(y); }
+  const hole = () => { for (let i = 0; i < sx.length; i++) if (s.sd(sx[i]!, sy[i]!) >= dot * 0.9 && free(sx[i]!, sy[i]!, gap * 0.8)) put(sx[i]!, sy[i]!); };
+  const rebin = () => { bins.clear(); for (const d of out) { const k = bin(d.x, d.y), l = bins.get(k); if (l) l.push(d); else bins.set(k, [d]); } };
+  hole();
+  for (let round = 0; round < (way === "rough" ? 0 : 3); round++) {
+    for (let it = 0; it < 14; it++) {
+      const id = new Map(out.map((d, i) => [d, i])), ax = new Float64Array(out.length), ay = new Float64Array(out.length), an = new Float64Array(out.length);
+      for (let i = 0; i < sx.length; i++) {
+        const x = sx[i]!, y = sy[i]!; let best = Infinity, d0: Dot | undefined;
+        for (let p = -1; p <= 1; p++) for (let q = -1; q <= 1; q++) for (const d of bins.get(bin(x + p * cell, y + q * cell)) ?? []) { const e = (d.x - x) ** 2 + (d.y - y) ** 2; if (e < best) { best = e; d0 = d; } }
+        if (d0) { const k = id.get(d0)!; ax[k]! += x; ay[k]! += y; an[k]! += 1; }
       }
+      for (let k = fixed; k < out.length; k++) if (an[k]) { const d = out[k]!, x = ax[k]! / an[k]!, y = ay[k]! / an[k]!; if (s.sd(x, y) >= dot * 0.9) { d.x = x; d.y = y; } }
+      rebin();
+    }
+    if (round < 2) { // too close: one goes; too wide: one comes
+      for (let k = out.length - 1; k >= fixed; k--) { const d = out[k]!, l = bins.get(bin(d.x, d.y))!; l.splice(l.indexOf(d), 1); if (free(d.x, d.y, gap * 0.78)) l.push(d); else out.splice(k, 1); }
+      hole();
     }
   }
-  // what is left open in the middle of a stroke
-  for (let y = y0; y <= y1; y += gap / 7) for (let x = x0; x <= x1; x += gap / 7) if (s.sd(x, y) >= dot * 0.8 && free(x, y, gap * 0.86)) put(x, y);
   return still(out, gap, "inside");
 };
 /** Closed lines on which sd equals `level`, each started at its sharpest corner. */
@@ -259,12 +292,27 @@ const contours = (s: Shape, level: number, step: number) => {
   }
   return lines;
 };
-/** A word made of dots that follow its outline. Give `width` (or `size`) and `gap`; or `dots`, and the gap is found that uses about that many. */
-export const word = (text: string, p: Lettering & { gap?: number; dots?: number; dot?: number; c?: string; fill?: number }): Layout => {
-  const { gap, dots, dot, c, fill = 0.43, ...set } = p, s = wordShape(text, set);
+const letters = new Map<string, Dot[]>();
+/** One letter with its baseline at 0, 0: the same letter always gets the same dots. */
+const letterDots = (ch: string, style: Style, gap: number, dot: number, rough = false) => {
+  const key = (rough ? "~" : "") + ch + JSON.stringify(style) + gap + "/" + dot, hit = letters.get(key);
+  if (hit) return hit;
+  const own = setWord(ch, { ...style, x: 0, y: 0, align: "l" }), g = own.line.glyphs[0]!;
+  const list = dotsOf(inside(wordShape(ch, { ...style, x: 0, y: 0, align: "l" }), { gap, dot, way: rough ? "rough" : "edge" })).map((d) => ({ ...d, x: d.x + g.x0, y: d.y - own.y }));
+  letters.set(key, list);
+  return list;
+};
+/** A word made of dots that follow its outline. Give `width` (or `size`) and `gap`; or `dots`, and the gap is found that uses about that many; or `strokes`, the number of rows in an upright stroke (3 or 4): the cleanest letters for a name. */
+export const word = (text: string, p: Lettering & { gap?: number; dots?: number; strokes?: number; dot?: number; c?: string; fill?: number }): Layout => {
+  const { gap, dots, strokes, dot, c, fill = 0.43, ...set } = p, w = setWord(text, set);
+  const make = (q: number, rough = false) => still(w.line.glyphs.flatMap((l) => letterDots(l.ch, w.style, q, dot ?? q * fill, rough).map((d) => ({ ...d, x: d.x + w.x + l.x, y: d.y + w.y, c }))), q);
   let g = gap ?? 12;
-  if (!gap && dots) for (let lo = 6, hi = 60, k = 0; k < 12; k++) { g = (lo + hi) / 2; if (inside(s, { gap: g, dot: g * fill }).n > dots) lo = g; else hi = g; if (k === 11) g = hi; }
-  return { ...inside(s, { gap: g, dot: dot ?? g * fill, c }), gap: g, name: `word ${text}` };
+  if (!gap && strokes) { const l = setType("l", w.style); let m = 0; const q = wordShape("l", { ...w.style, x: 0, y: 0, align: "c" }); for (let x = -l.x1; x < l.x1; x += 0.25) m = Math.max(m, q.sd(x, 0)); g = (2 * m) / (1.8 * fill + (strokes - 1) * 0.9); }
+  if (!gap && !strokes && dots) {
+    for (let lo = 6, hi = 60, k = 0; k < 8; k++) { g = (lo + hi) / 2; if (make(g, true).n > dots) lo = g; else hi = g; if (k === 7) g = hi; }
+    for (let k = 0; k < 6 && make(g).n > dots; k++) g *= 1.01;
+  }
+  return { ...make(g), name: `word ${text}` };
 };
 
 // ------------------------------------------------------------------ sources: what makes the dots of a still grid swell
@@ -310,12 +358,13 @@ export type Curve = "glide" | "soft" | "hand" | "settle" | "land";
 export const curveAt = (c: Curve, t: number) => (c === "hand" ? hand(t, 0, 1) : c === "soft" ? soft(t * 14, 0, 14) : c === "glide" ? glide(t * 22, 0, 22) : c === "land" ? land(t * 12, 0, 12) : settle(t * 22, 0, 22));
 export type Order = "all" | "left" | "right" | "up" | "down" | "out" | "in" | "chance" | ((d: Dot, i: number) => number);
 /** at: first dot leaves. len: way of one dot; 0 is a cut, for the frame on which a flood becomes the ground (same frame as in `looks`). spread: frames between first and last departure. bend: how far the way bows, as a share of its length.
- *  own: dots keep their number instead of taking the shortest way (only for layouts whose dots mean the same thing, such as two grids of one size). */
-export type Turn = { at: number; to: Layout; len?: number; spread?: number; order?: Order; bend?: number; curve?: Curve; about?: [number, number]; own?: boolean };
+ *  own: dots keep their number instead of taking the shortest way (only for layouts whose dots mean the same thing, such as two grids of one size).
+ *  under: dots do not travel, they sink into the ground where they are and come up in the new place. For a word that gives way to a field. A function says it for some of the dots, by their new place. */
+export type Turn = { at: number; to: Layout; len?: number; spread?: number; order?: Order; bend?: number; curve?: Curve; about?: [number, number]; own?: boolean; under?: boolean | ((to: Dot) => boolean) };
 export type StarKey = { at: number; len?: number; curve?: Curve; bend?: number; x?: number; y?: number; r?: number; c?: string; h?: number; home?: boolean; to?: (f: number) => Partial<Dot> };
-/** One dot that is followed. near: the dot of `start` nearest to this point. It belongs to the mass until its first key, and again after a key with home: true. */
-export type Star = { near?: [number, number]; i?: number; keys: StarKey[]; late?: number };
-/** Small smooth type. y is the baseline. in: one frame, or one for each word. cut: stands from its first frame. set: may leave the safe area. over: dots may pass behind it. last: frame of its last spoken word. */
+/** One dot that is followed. near: the dot of `start` nearest to this point. It belongs to the mass until its first key, and again after a key with home: true. twin: the mass keeps a dot in its place, so that a dense field shows no hole. */
+export type Star = { near?: [number, number]; i?: number; keys: StarKey[]; twin?: boolean };
+/** Small smooth type. y is the baseline. in: one frame for the whole line, or a list with one for each word. out at film.frames or later: stands to the last frame. cut: stands from its first frame. set: may leave the safe area. over: dots may pass behind it. last: frame of its last spoken word. */
 export type Say = { say: string; in: number | number[]; out: number; x?: number; y: number; size: number; align?: "c" | "l" | "r"; wght?: number; color?: string; track?: number; last?: number; cut?: boolean; set?: boolean; over?: boolean };
 /** What must be readable in the dots, for the check: the word, its lettering, and the frames from which and until which it stands. ink "ground": the word is what the dots leave open. intact: up to this frame its letters are whole, when something happens to them later. */
 export type Read = { word: string; p: Lettering; from: number; to: number; ink?: "dot" | "ground"; last?: number; intact?: number };
@@ -334,9 +383,14 @@ export const fit = (l: Layout, n: number): Layout => {
   const more = n - l.n;
   return { ...l, n, at: (i, f) => l.at(i < l.n ? i : Math.floor(((i - l.n + 0.5) * l.n) / more) % l.n, f) };
 };
-/** For every dot of a its place in b (equal count): both sets are halved again and again along the longer side, then neighbours swap while that shortens the ways. Ways stay short and do not cross. */
+/** For every dot of a its place in b (equal count). Dots whose place is wanted again stay. For the others both sets are halved again and again along the longer side, then neighbours swap while that shortens the ways. Ways stay short and do not cross. */
 export const assign = (a: Dot[], b: Dot[]): Int32Array => {
-  const n = a.length, to = new Int32Array(n), ia = Int32Array.from(a.keys()), ib = Int32Array.from(b.keys());
+  const n = a.length, to = new Int32Array(n), key = (d: Dot) => `${Math.round(d.x)},${Math.round(d.y)}`;
+  // a place that is there before and after keeps its dot: what need not move stays
+  const here = new Map<string, number[]>(), rest: number[] = [], done_ = new Uint8Array(n);
+  a.forEach((d, i) => { const l = here.get(key(d)); if (l) l.push(i); else here.set(key(d), [i]); });
+  b.forEach((d, j) => { const i = here.get(key(d))?.pop(); if (i === undefined) rest.push(j); else { to[i] = j; done_[i] = 1; } });
+  const ia = Int32Array.from(a.keys()).filter((i) => !done_[i]), ib = Int32Array.from(rest);
   const span = (d: Dot[], ix: Int32Array, k: "x" | "y") => { let lo = Infinity, hi = -Infinity; for (const i of ix) { lo = Math.min(lo, d[i]![k]); hi = Math.max(hi, d[i]![k]); } return hi - lo; };
   const cut = (p: Int32Array, q: Int32Array) => {
     if (p.length === 1) { to[p[0]!] = q[0]!; return; }
@@ -345,13 +399,13 @@ export const assign = (a: Dot[], b: Dot[]): Int32Array => {
     const m = p.length >> 1;
     cut(p.slice(0, m), q.slice(0, m)); cut(p.slice(m), q.slice(m));
   };
-  if (n) cut(ia, ib);
+  if (ia.length) cut(ia, ib);
   const cost = (i: number, j: number) => (a[i]!.x - b[j]!.x) ** 2 + (a[i]!.y - b[j]!.y) ** 2;
   const near = neighbours(a, 10);
   for (let pass = 0; pass < 8; pass++) {
     let done = 0;
-    for (let i = 0; i < n; i++) for (const j of near[i]!) {
-      if (cost(i, to[j]!) + cost(j, to[i]!) < cost(i, to[i]!) + cost(j, to[j]!) - 1e-6) { const t = to[i]!; to[i] = to[j]!; to[j] = t; done++; }
+    for (let i = 0; i < n; i++) if (!done_[i]) for (const j of near[i]!) {
+      if (!done_[j] && cost(i, to[j]!) + cost(j, to[i]!) < cost(i, to[i]!) + cost(j, to[j]!) - 1e-6) { const t = to[i]!; to[i] = to[j]!; to[j] = t; done++; }
     }
     if (!done) break;
   }
@@ -368,7 +422,7 @@ const neighbours = (a: Dot[], k: number): number[][] => {
   });
 };
 
-type Step = { turn: Turn; layout: Layout; place: Int32Array; wait: Float32Array; end: number };
+type Step = { turn: Turn; layout: Layout; place: Int32Array; wait: Float32Array; rise?: Float32Array; sink?: Uint8Array; end: number };
 type Plan = { first: Layout; steps: Step[]; stars: number[] };
 const plans = new WeakMap<Film, Plan>();
 const planOf = (film: Film): Plan => {
@@ -380,9 +434,14 @@ const planOf = (film: Film): Plan => {
     const layout = fit(turn.to, film.dots), len = turn.len ?? 24, spread = len === 0 ? 0 : turn.spread ?? 10, from = massAt(plan, turn.at, film.dots), end = turn.at + len + spread;
     const place = turn.own ? Int32Array.from({ length: film.dots }, (_, i) => i) : assign(from, dotsOf(layout, end));
     const o = turn.order ?? "out", [cx, cy] = turn.about ?? [540, 820];
-    const key = from.map((d, i) => typeof o === "function" ? o(d, i) : o === "left" ? d.x : o === "right" ? -d.x : o === "up" ? -d.y : o === "down" ? d.y : o === "out" ? Math.hypot(d.x - cx, d.y - cy) : o === "in" ? -Math.hypot(d.x - cx, d.y - cy) : o === "chance" ? chance(i, 5) : 0);
-    const lo = Math.min(...key), hi = Math.max(...key);
-    plan.steps.push({ turn, layout, place, end, wait: Float32Array.from(key, (k) => (hi > lo ? ((k - lo) / (hi - lo)) * spread : 0)) });
+    const measure = (list: Dot[]) => list.map((d, i) => typeof o === "function" ? o(d, i) : o === "left" ? d.x : o === "right" ? -d.x : o === "up" ? -d.y : o === "down" ? d.y : o === "out" ? Math.hypot(d.x - cx, d.y - cy) : o === "in" ? -Math.hypot(d.x - cx, d.y - cy) : o === "chance" ? chance(i, 5) : 0);
+    const key = measure(from), there = turn.under ? Array.from(place, (q) => layout.at(q, end)) : [], goal = measure(there), under = turn.under;
+    const sink = Uint8Array.from(there, (d) => (typeof under === "function" ? (under(d) ? 1 : 0) : 1));
+    let lo = Infinity, hi = -Infinity;
+    for (const k of [...key, ...goal]) { lo = Math.min(lo, k); hi = Math.max(hi, k); }
+    const wait = (k: number) => (hi > lo ? ((k - lo) / (hi - lo)) * spread : 0);
+    const rise = under ? Float32Array.from(goal, wait) : undefined;
+    plan.steps.push({ turn, layout, place, end, rise, sink, wait: Float32Array.from(key, (k, i) => (rise && sink[i] ? Math.min(wait(k), rise[i]!) : wait(k))) });
   }
   plan.stars = (film.star ?? []).map((s) => {
     if (s.i !== undefined) return s.i;
@@ -410,7 +469,9 @@ const massAt = (plan: Plan, f: number, n: number): Dot[] => {
     for (const s of more) {
       const raw = clamp((f - s.turn.at - s.wait[i]!) / Math.max(1e-6, s.turn.len ?? 24));
       if (raw <= 0) continue;
-      const b = s.layout.at(s.place[i]!, f), t = curveAt(s.turn.curve ?? "settle", raw), way = mixDot(d, b, t), bow = (s.turn.bend ?? 0) * Math.sin(Math.PI * clamp(t));
+      const b = s.layout.at(s.place[i]!, f);
+      if (s.sink?.[i]) { const up = clamp((f - s.turn.at - s.rise![i]!) / Math.max(1e-6, s.turn.len ?? 24)); d = raw < 0.5 ? { ...d, r: d.r * (1 - 2 * raw) } : { ...b, r: b.r * Math.max(0, 2 * up - 1) }; continue; }
+      const t = curveAt(s.turn.curve ?? "settle", raw), way = mixDot(d, b, t), bow = (s.turn.bend ?? 0) * Math.sin(Math.PI * clamp(t));
       if (bow) { way.x += -(b.y - d.y) * bow; way.y += (b.x - d.x) * bow; }
       d = way;
     }
@@ -429,11 +490,11 @@ export const dotsAt = (film: Film, f: number): Dot[] => {
     for (const key of s.keys) {
       if (f < key.at) break;
       const to = key.home ? all[id]! : { ...d, c2: undefined, v: undefined, ...(key.x !== undefined && { x: key.x }), ...(key.y !== undefined && { y: key.y }), ...(key.r !== undefined && { r: key.r }), ...(key.c !== undefined && { c: key.c }), ...(key.h !== undefined && { h: key.h }), ...(key.to?.(f) ?? {}) };
-      const t = curveAt(key.curve ?? "settle", clamp((f - key.at) / Math.max(1, key.len ?? 18))), was = d;
+      const t = curveAt(key.curve ?? "settle", key.len === 0 ? 1 : clamp((f - key.at) / (key.len ?? 18))), was = d;
       d = mixDot(d, to, t);
       if (key.bend && t < 1) { const bow = key.bend * Math.sin(Math.PI * clamp(t)); d = { ...d, x: d.x - (to.y - was.y) * bow, y: d.y + (to.x - was.x) * bow }; }
     }
-    mass[id] = { x: 0, y: 0, r: 0 };
+    if (!s.twin) mass[id] = { x: 0, y: 0, r: 0 };
     stars.push(d);
   });
   return [...mass, ...stars];
@@ -444,7 +505,7 @@ export const lookAt = (film: Film, f: number): Look => (film.looks ?? []).reduce
 export const lensAt = (film: Film, f: number): [number, number, number] => {
   const keys = film.lens ?? [];
   let v: [number, number, number] = keys[0]?.v ?? [540, 960, 1];
-  for (const k of keys.slice(1)) { if (f < k.at) break; const t = curveAt(k.curve ?? "hand", clamp((f - k.at) / (k.len ?? 30))); v = [mix(v[0], k.v[0], t), mix(v[1], k.v[1], t), Math.exp(mix(Math.log(v[2]), Math.log(k.v[2]), t))]; }
+  for (const k of keys.slice(1)) { if (f < k.at) break; const t = curveAt(k.curve ?? "hand", k.len === 0 ? 1 : clamp((f - k.at) / (k.len ?? 30))); v = [mix(v[0], k.v[0], t), mix(v[1], k.v[1], t), Math.exp(mix(Math.log(v[2]), Math.log(k.v[2]), t))]; }
   return v;
 };
 /** The mass makes room round a point: dots inside `r` are pushed to its edge, those behind less. Use in live() or film.last. */

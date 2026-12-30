@@ -4,7 +4,7 @@
  *  Also: smallest dots, dots under the smooth type, contrast, digits, the fineness of still grids, sounds near the turns. */
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { Dot, dotsAt, dotsOf, Film, lensAt, lookAt, setWord, wordShape } from "../studio/src/v4/kits/dot-field/core";
+import { Dot, dotsAt, dotsOf, Film, lensAt, lookAt, setWord, starAt, wordShape } from "../studio/src/v4/kits/dot-field/core";
 import { layout, startX } from "../studio/src/v4/kits/dot-field/type";
 
 const file = process.argv[2];
@@ -70,7 +70,7 @@ const texts = (film.says ?? []).map((s) => {
   const b = [x + l.x0, s.y + l.top, x + l.x1, s.y + l.bottom].map(Math.round) as [number, number, number, number], mid = Math.round((first + 14 + s.out - 6) / 2);
   if (!s.over) for (const f of [...new Set([Math.min(first + 12, s.out - 8), mid, s.out - 8])]) {
     const hit = onScreen(f).filter((d) => d.x + d.r > b[0] - 8 && d.x - d.r < b[2] + 8 && d.y + d.r > b[1] - 8 && d.y - d.r < b[3] + 8);
-    if (hit.length) { bad.push(`"${s.say}", frame ${f}: ${hit.length} dots in the line, first at ${Math.round(hit[0]!.x)}, ${Math.round(hit[0]!.y)}`); break; }
+    if (hit.length) { bad.push(`"${s.say}", frame ${f}: ${hit.length} dots lie in the line; the first is at ${Math.round(hit[0]!.x)}, ${Math.round(hit[0]!.y)} on the screen with radius ${hit[0]!.r.toFixed(0)} (${hit[0]!.r > 18 ? "a followed or large dot" : "the field: let it end below the type"})`); break; }
   }
   const color = s.color ? lookAt(film, mid)[s.color] ?? s.color : lookAt(film, mid).dot;
   if (contrast(color, lookAt(film, mid).ground) < (s.size >= 60 ? 3 : 4.5)) bad.push(`"${s.say}": contrast ${contrast(color, lookAt(film, mid).ground).toFixed(1)}`);
@@ -79,6 +79,8 @@ const texts = (film.says ?? []).map((s) => {
 });
 for (const r of film.reads ?? []) { const s = setWord(r.word, r.p), l = s.line, [lx, ly, z] = lensAt(film, r.from), X = (x: number) => Math.round(540 + (x - lx) * z), Y = (y: number) => Math.round(960 + (y - ly) * z); texts.push({ say: r.word, in: r.from, out: r.to, size: Math.round(s.style.size * z), box: [X(s.x + l.x0), Y(s.y + l.top), X(s.x + l.x1), Y(s.y + l.bottom)], ...(r.last === undefined ? {} : { last: r.last }) }); }
 texts.sort((a, b) => a.in - b.in);
+// the first frame is a finished picture: a followed dot that starts there has to be there
+(film.star ?? []).forEach((s, k) => { const a = s.keys[0]; if (a && a.at <= 0 && a.r !== 0 && !a.to && !(starAt(film, 0, k).r > 1)) bad.push(`star ${k} is not to be seen on frame 0: give its first key len: 0`); });
 // still grids: too fine a gap beats against the pixels of a phone
 for (const [name, l, f] of [["start", film.start, 0] as const, ...film.turns.map((t, k) => [`turn ${k} at ${t.at}`, t.to, t.at + (t.len ?? 24) + (t.spread ?? 10)] as const)]) {
   const z = lensAt(film, Math.min(f, film.frames - 1))[2], gap = (l.gap ?? 99) * z;

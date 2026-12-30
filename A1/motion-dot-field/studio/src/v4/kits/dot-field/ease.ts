@@ -14,6 +14,7 @@ export const glide = decay(0.8, 22);
 export const leave = (f: number, at: number, len = 7) => Math.pow(lin(f, at, at + len), 3);
 /** Starts and ends at rest. Hands, drags, camera moves with a start you should see. */
 export const hand = (f: number, a: number, b: number) => {
+  if (b < a) throw new Error(`hand(f, ${a}, ${b}): the second and third number are the frames of start and end, not start and length`);
   const t = lin(f, a, b);
   return t * t * t * (t * (6 * t - 15) + 10);
 };

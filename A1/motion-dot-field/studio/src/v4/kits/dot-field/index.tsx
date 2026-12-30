@@ -36,7 +36,7 @@ export const Field: FC<{ f: number; film: Film }> = ({ f, film }) => <Dots dots=
 export const Line: FC<{ f: number; film: Film; say: Say }> = ({ f, film, say: s }) =>
   f >= s.out || f < (Array.isArray(s.in) ? s.in[0]! : s.in) ? null : (
     <Type f={f} text={s.say} x={s.x ?? 540} y={s.y} align={s.align ?? "c"} fill={ink(lookAt(film, f), s.color)} font={film.face} size={s.size} wght={s.wght ?? 600} track={s.track ?? -0.015}
-      in={s.cut ? { at: 0, kind: "none" } : { at: s.in, kind: "word", rise: 0.22, step: 2 }} out={{ at: Math.min(s.out - 6, film.frames + 9), len: 6 }} />
+      in={s.cut ? { at: 0, kind: "none" } : { at: s.in, kind: "word", rise: 0.22, step: 0 }} out={{ at: s.out >= film.frames ? 1e9 : s.out - 6, len: 6 }} />
   );
 export const Says: FC<{ f: number; film: Film }> = ({ f, film }) => <>{(film.says ?? []).map((s, i) => <Line key={i} f={f} film={film} say={s} />)}</>;
 /** The whole film: ground, camera, dots, type. */
