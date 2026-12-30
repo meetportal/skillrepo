@@ -8,6 +8,7 @@ export * from "./ease";
 export * from "./film";
 export * from "./paper";
 export * from "./type";
+export * from "./stamper";
 
 const line = (q: P2[]) => "M" + q.map((p) => `${p[0].toFixed(2)} ${p[1].toFixed(2)}`).join("L") + "Z";
 /** outlines that all turn the same way, so that overlaps do not become holes */
@@ -40,7 +41,7 @@ const Shade: FC<{ id: string; d: string; box: P2[]; blur: number; o: number; col
 
 /** Small gaps of a stamp: the paper shows through the ink. Drawn in paper colour, so they are seen on ink only. */
 const gaps = (ink: Ink, seed: number): Ink["segs"] => {
-  const [x0, y0, x1, y1] = ink.box, w = x1 - x0, h = y1 - y0, out: Ink["segs"] = [], n = Math.min(260, Math.round((w * h) / 900));
+  const [x0, y0, x1, y1] = ink.box, w = x1 - x0, h = y1 - y0, out: Ink["segs"] = [], n = Math.min(260, Math.round(((w * h) / 900) * (ink.print.wear ?? 1)));
   for (let i = 0; i < n; i++) {
     const u = chance(i, seed), v = chance(i, seed + 1), thin = Math.pow(clamp(0.25 + 0.75 * (0.5 + 0.5 * Math.sin(u * 5 + seed) * Math.cos(v * 4 + seed * 2))), 2);
     const r = (0.6 + 2.6 * chance(i, seed + 2)) * thin + 0.3, x = x0 + u * w, y = y0 + v * h, e = 0.6 + chance(i, seed + 3);

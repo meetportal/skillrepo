@@ -39,7 +39,7 @@ const at = (name: string | undefined, f: number) => { const k = `${name}|${f}`; 
 const samples = (s: Say) => inkOf(film, s).glyphs!.flatMap(({ box: [a, b, c, d] }) => [[a, b], [c, b], [a, d], [c, d], [(a + c) / 2, (b + d) / 2]].map(([x, y]): P2 => [x! * 0.98 + ((a + c) / 2) * 0.02, y! * 0.98 + ((b + d) / 2) * 0.02]));
 for (const s of film.says) {
   const ink = inkOf(film, s), pts = samples(s), col = s.color ? (s.color.startsWith("#") ? s.color : (look as never as Record<string, string>)[s.color] ?? look.ink) : ink.side === "front" ? look.ink : look.onBack ?? look.paper;
-  const c = ratio(col, ink.side === "front" ? look.paper : look.back);
+  const c = ratio(col, s.on ?? (ink.side === "front" ? look.paper : look.back));
   if (!s.set && c < 4.5) fault.push(`"${s.say}" has a contrast of ${c.toFixed(1)}, needs 4.5`);
   const runs: { a: number; b: number; box: number[]; size: number }[] = [];
   let best = 0;
@@ -66,9 +66,11 @@ for (const s of film.says) {
   }
   if (!s.set) {
     if (!runs.some((r) => r.b - r.a > 5)) fault.push(`"${s.say}" can never be read whole (at best ${Math.round(best * 100)} % of it)`);
-    trackOf(film, s.within).acts.forEach((a, k) => { const track = trackOf(film, s.within), model = modelAt(track, k); const hit = ink.glyphs!.some((g) => { const [x0, y0, x1, y1] = g.box, cs: P2[] = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]; return new Set(cs.map((p) => model.facets.findIndex((q) => inside(q.poly, p)))).size > 1; }); if (hit && runs.some((r) => r.b >= a.at && r.a < (track.acts[k + 1]?.at ?? film.frames))) (k ? note : fault).push(`"${s.say}" lies across a crease of ${a.form}`); });
+    trackOf(film, s.within).acts.forEach((a, k) => { const track = trackOf(film, s.within), model = modelAt(track, k); const hit = ink.glyphs!.some((g) => { const [x0, y0, x1, y1] = g.box, cs: P2[] = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]; return new Set(cs.map((p) => model.facets.findIndex((q) => inside(q.poly, p)))).size > 1; }); if (hit && runs.some((r) => r.b >= a.at && r.a < (track.acts[k + 1]?.at ?? film.frames))) (k || s.over ? note : fault).push(`"${s.say}" lies across a crease of ${a.form}`); });
   }
-  for (const r of runs) if (r.b - r.a > 5) texts.push({ say: s.say.replace(/\n/g, " "), in: r.a, out: r.b + 1, box: r.box, size: r.size, ...(s.set ? { set: true } : {}), ...(s.last !== undefined && s.last >= r.a && s.last <= r.b ? { last: s.last } : {}) });
+  // passing by again (the sheet folds up, the camera comes back) counts only if the words were never read before
+  const need = 10 + 6 * s.say.split(/\s+/).length, firstRead = runs.findIndex((r) => r.b - r.a + 1 >= need);
+  for (const [i, r] of runs.entries()) if (r.b - r.a > 5 && !(firstRead >= 0 && i !== firstRead && r.b - r.a + 1 < need)) texts.push({ say: s.say.replace(/\n/g, " "), in: r.a, out: r.b + 1, box: r.box, size: r.size, ...(s.set ? { set: true } : {}), ...(s.last !== undefined && s.last >= r.a && s.last <= r.b ? { last: s.last } : {}) });
   if (s.how === "stamp" && !film.sounds.some((q) => Math.abs(q.f - s.in!) <= 2)) fault.push(`the stamp "${s.say}" at ${s.in} has no sound`);
 }
 for (const s of film.sounds) if (s.f < 0 || s.f >= film.frames) fault.push(`sound ${s.s} at ${s.f} lies outside the film`);
