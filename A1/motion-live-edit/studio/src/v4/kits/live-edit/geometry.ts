@@ -18,7 +18,7 @@ export const styleIn = (film: Film, p?: Para, note = false): FaceStyle => ({
 });
 const wrap = (text: string, s: FaceStyle, width: number) => {
   const out: string[] = [""];
-  for (const w of text.split(" ")) { const l = out[out.length - 1]!, t = l ? l + " " + w : w; if (l && measure(t, s).width > width) out.push(w); else out[out.length - 1] = t; }
+  for (const [k, part] of text.split("\n").entries()) { if (k) out.push(""); for (const w of part.split(" ")) { const l = out[out.length - 1]!, t = l ? l + " " + w : w; if (l && measure(t, s).width > width) out.push(w); else out[out.length - 1] = t; } }
   return out;
 };
 export const wrapNote = wrap;
@@ -33,7 +33,7 @@ export const sceneOf = (film: Film): Scene => {
     const spots: Layout["spots"] = new Map(), rows: Row[] = [], heads: Layout["heads"] = new Map();
     let y = 0, first = true, bottom = 0;
     for (const p of s.paras) {
-      const o = paras[p.id]!, st = styles.get(p.id)!, lead = (o.lead ?? look.lead ?? 1.24) * st.size, align = o.align ?? look.align ?? "l", m = metrics(st);
+      const o = paras[p.id]!, st = styles.get(p.id)!, lead = (o.lead ?? look.lead ?? 1.24) * st.size, align = o.align ?? look.align ?? "l", m = metrics(st), W = o.width ?? look.width ?? 900;
       y += first ? m.cap : (o.gap ?? look.gap ?? 0.35) * st.size + lead; first = false;
       // break into rows; what is still being typed counts as if it stood there already, so nothing jumps up and down again
       const lines: number[][] = [[]]; let x = 0, soon = 0, word: number[] = [], ww = 0, lastCh = "";
@@ -76,7 +76,9 @@ export const sceneOf = (film: Film): Scene => {
       // a new letter starts with the same lag as the letter beside it
       const mates = [row.ids[j - 1], row.ids[j + 1]].map((q) => (q === undefined ? undefined : spans[q]![spans[q]!.length - 1])).filter((q) => q && q.to === Infinity && q.from < s.f && before);
       const mate = hop ? undefined : mates[0] ?? mates[1];
-      const deltas = mate ? mate.deltas.filter((d) => d.t + d.len > s.f) : [];
+      // the first letter of a new line moves up and down with the line above it, or below
+      const near = mate || hop || !before ? undefined : [l.rows[sp.row - 1], l.rows[sp.row + 1]].flatMap((r) => (r?.ids[0] === undefined ? [] : [spans[r.ids[0]]![spans[r.ids[0]]!.length - 1]])).find((q) => q && q.to === Infinity && q.from < s.f);
+      const deltas = mate ? mate.deltas.filter((d) => d.t + d.len > s.f) : near ? near.deltas.filter((d) => d.t + d.len > s.f && d.t < s.f).map((d) => ({ ...d, dx: 0 })) : [];
       list.push({ from: s.f, to: Infinity, x: sp.x - deltas.reduce((v, d) => v + d.dx, 0), y: sp.y - deltas.reduce((v, d) => v + d.dy, 0), deltas: [...deltas], adv: sp.adv, row: sp.row, para: sp.para, size: sp.size, enter: k === 0 ? "start" : hop ? "hop" : s.kind === "key" ? "key" : "word", exit: "end" });
     });
     if (before) for (const i of before.spots.keys()) if (!l.spots.has(i)) { const c = spans[i]![spans[i]!.length - 1]!; c.to = s.f; c.exit = s.kind === "key" ? "key" : "word"; }
@@ -98,15 +100,19 @@ const placeOf = (s: Span, f: number) => {
 export const letterAt = (film: Film, id: number, f: number) => { const sc = sceneOf(film), s = spanAt(sc.spans[id]!, f) ?? sc.spans[id]![0]; if (!s) return undefined; const p = placeOf(s, Math.min(f, s.to)); return { ...p, adv: s.adv, size: s.size, row: s.row, live: f < s.to }; };
 
 export const lettersAt = (film: Film, f: number): Now[] => {
-  const sc = sceneOf(film), { chars } = compile(film), out: Now[] = [];
+  const sc = sceneOf(film), { chars, flights } = compile(film), out: Now[] = [];
   sc.spans.forEach((list, id) => {
     const ch = chars[id]!.ch; if (ch === " " || ch === "\n") return;
     for (const s of list) {
-      const fade = s.exit === "hop" ? 5 : s.exit === "word" ? 6 : 2;
+      const fade = s.exit === "hop" ? 5 : s.exit === "word" ? 4 : 2;
       if (f < s.from || f >= s.to + fade) continue;
       let o = s.enter === "start" ? 1 : s.enter === "key" ? lin(f, s.from - 1.2, s.from + 1) : s.enter === "word" ? lin(f, s.from, s.from + 7) : lin(f, s.from + 1, s.from + 8), dx = 0;
       if (s.enter === "hop") dx = -(1 - settle(f, s.from, 12)) * s.size * 0.32;
       if (f >= s.to) { o *= 1 - lin(f, s.to, s.to + fade); if (s.exit === "hop") dx = leave(f, s.to, 7) * s.size * 0.5; }
+      for (const v of flights) if (v.ids.has(id)) {
+        if (v.out) { const t = lin(f, v.f, v.f + v.len); dx += v.side * 1150 * t * t * (1.4 * t - 0.4); if (f >= s.to) o = 0; }
+        else { const t = f - v.f, hit = 7; o = 1; dx += v.side * (t < hit ? 1150 * (1 - Math.max(0, t) / hit) : s.size * 0.34 * Math.sin((Math.PI * Math.min(11, t - hit)) / 11) * Math.exp(-(t - hit) / 9)); }
+      }
       const st = sc.styles.get(s.para)!, p = placeOf(s, Math.min(f, s.to + (s.exit === "hop" ? 0 : 0)));
       const t = s.lift ? Math.sin(Math.PI * lin(f, s.lift.t, s.lift.t + s.lift.len)) : 0;
       out.push({ id, ch, x: p.x + dx, y: p.y, adv: s.adv, row: s.row, para: s.para, size: s.size, o, scale: 1 + 0.05 * t, style: st, glyph: glyph(ch, st), live: f < s.to });
@@ -147,10 +153,12 @@ export const caretAt = (film: Film, who: string, f: number) => {
   const play = compile(film), keys = play.carets[who]!; let k = -1;
   while (k + 1 < keys.length && keys[k + 1]!.f <= f) k++;
   if (k < 0) return null;
+  /** how far the lines beside an empty one still are from their place */
+  const lag = (now: Layout, r: number) => { for (const i of [now.rows[r - 1]?.ids[0], now.rows[r + 1]?.ids[0]]) { if (i === undefined) continue; const p = letterAt(film, i, f); if (p?.live) return p.y - now.spots.get(i)!.y; } return 0; };
   const spot = (i: number) => {
     const q = keys[i]!, { now } = layoutAt(film, f), base = (() => { if (q.left !== null && play.chars[q.left]!.ch !== "\n") { const p = letterAt(film, q.left, f); if (p && p.live) return { x: p.x + p.adv, y: p.y, size: p.size }; }
       if (q.left !== null) { const r = now.rows.findIndex((v) => v.ids.includes(q.left!)), n = now.rows[r + 1]; if (n) return { x: n.x0, y: n.y, size: n.size }; }
-      const h = now.heads.get(q.para); if (!h) return null; const first = now.rows.find((r) => r.para === q.para)!.ids[0]; const l = first !== undefined ? letterAt(film, first, f) : undefined; return l ? { x: l.x, y: l.y, size: l.size } : { x: h.x, y: h.y, size: h.size }; })();
+      const h = now.heads.get(q.para); if (!h) return null; const first = now.rows.find((r) => r.para === q.para)!.ids[0]; const l = first !== undefined ? letterAt(film, first, f) : undefined; return l ? { x: l.x, y: l.y, size: l.size } : { x: h.x, y: h.y + lag(now, now.rows.findIndex((r) => r.para === q.para)), size: h.size }; })();
     return base;
   };
   const cur = spot(k); if (!cur) return null;
@@ -196,7 +204,9 @@ export const pointerAt = (film: Film, who: string, f: number) => {
   }
   return null;
 };
-type FlagSpan = { from: number; to: number; side: "over" | "right" | "under" };
+export type Side = "right" | "over" | "under" | "over left" | "under left";
+const SIDES: Side[] = ["right", "over", "under", "over left", "under left"];
+type FlagSpan = { from: number; to: number; side: Side };
 const flagCache = new WeakMap<Film, Record<string, FlagSpan[]>>();
 /** When a name is shown, and on which side of the caret: the side that covers the fewest letters while it stands. */
 export const flagSpans = (film: Film, who: string): FlagSpan[] => {
@@ -206,28 +216,28 @@ export const flagSpans = (film: Film, who: string): FlagSpan[] => {
   const c = film.cast[who]!, play = compile(film), rule = c.flag ?? "active", none: FlagSpan[] = [];
   if (!c.name || rule === "never") return (all[who] = none);
   const raw: [number, number][] = rule === "always" ? play.seen[who]!.map(([a, b]) => [a, Math.min(b, film.frames)]) : Array.isArray(rule) ? rule.map((r) => [...r] as [number, number])
-    : [...play.busy[who]!].map(([a, b]) => [a, b + 26] as [number, number]).sort((p, q) => p[0] - q[0]).reduce<[number, number][]>((l, s) => { const p = l[l.length - 1]; if (p && s[0] - p[1] < 6) p[1] = Math.max(p[1], s[1]); else l.push([...s]); return l; }, []);
+    : [...play.busy[who]!].map(([a, b]) => [a, b + 26] as [number, number]).sort((p, q) => p[0] - q[0]).reduce<[number, number][]>((l, s) => { const p = l[l.length - 1]; const away = play.carets[who]!.some((k, i, all) => i > 0 && Math.abs(k.f - s[0]) < 1.5 && all[i - 1]!.para !== k.para); if (p && s[0] - p[1] < 6 && !away) p[1] = Math.max(p[1], s[1]); else { if (p && away) p[1] = Math.min(p[1], s[0] - 5); l.push([...s]); } return l; }, []);
   return (all[who] = raw.map(([from, to]) => {
     if (c.side) return { from, to, side: c.side };
-    const cost = { right: 0, over: 0, under: 0 };
+    const cost = Object.fromEntries(SIDES.map((q, i) => [q, i * 0.5])) as Record<Side, number>;
     for (let f = Math.max(0, Math.round(from) + 3); f < Math.min(to, film.frames); f += 3) {
       const k = caretAt(film, who, f); if (!k) continue; const l = lettersAt(film, f), z = cameraAt(film, f).z, near = others.flatMap((w) => { const g = flagAt(film, w, f), p = caretAt(film, w, f); return p && g.t > 0.3 ? [flagBox(film, w, p, z, g.side)] : []; });
-      for (const side of ["right", "over", "under"] as const) { const [x0, y0, x1, y1] = flagBox(film, who, k, z, side); cost[side] += l.reduce((n, q) => n + (q.x + q.glyph.x1 > x0 && q.x + q.glyph.x0 < x1 && q.y + q.glyph.y1 > y0 && q.y + q.glyph.y0 < y1 ? 1 : 0), 0) + (onScreen(film, f, [x0, y0, x1, y1])[2] > 1050 ? 3 : 0) + near.filter((b) => b[2] > x0 && b[0] < x1 && b[3] > y0 && b[1] < y1).length * 4; }
+      for (const side of SIDES) { const [x0, y0, x1, y1] = flagBox(film, who, k, z, side); cost[side] += l.reduce((n, q) => n + (q.x + q.glyph.x1 > x0 && q.x + q.glyph.x0 < x1 && q.y + q.glyph.y1 > y0 && q.y + q.glyph.y0 < y1 ? 1 : 0), 0) + ((b) => (b[2] > 1064 || b[0] < 16 ? 9 : 0))(onScreen(film, f, [x0, y0, x1, y1])) + near.filter((b) => b[2] > x0 && b[0] < x1 && b[3] > y0 && b[1] < y1).length * 4; }
     }
-    const side = (["right", "over", "under"] as const).reduce((m, q) => (cost[q] < cost[m] ? q : m), "right" as FlagSpan["side"]);
+    const side = SIDES.reduce((m, q) => (cost[q] < cost[m] ? q : m), "right" as Side);
     return { from, to, side };
   }));
 };
-export const flagStyle = (film: Film, z: number): FaceStyle => ({ ...styleIn(film, undefined, true), size: Math.max(20, 46 / Math.max(0.6, z)) });
-export const flagBox = (film: Film, who: string, c: { x: number; y: number; size: number }, z: number, side: FlagSpan["side"]): Box => {
-  const st = flagStyle(film, z), w = measure(film.cast[who]!.name || "a", st).width + st.size * 0.8, h = st.size * 1.34, edge = (film.look.x ?? 90) + (film.look.width ?? 900) + 60;
-  const flip = side !== "right" && c.x + w > edge, x = side === "right" ? c.x + c.size * 0.16 : flip ? c.x - w + c.size * 0.04 : c.x - c.size * 0.014, y = side === "right" ? c.y - c.size * 0.34 - h / 2 : side === "over" ? c.y - c.size * 0.79 - h : c.y + c.size * 0.23;
+export const flagStyle = (film: Film, z: number): FaceStyle => ({ ...styleIn(film, undefined, true), size: Math.max(20, 54 / Math.max(0.6, z)) });
+export const flagBox = (film: Film, who: string, c: { x: number; y: number; size: number }, z: number, side: Side): Box => {
+  const st = flagStyle(film, z), w = measure(film.cast[who]!.name || "a", st).width + st.size * 0.8, h = st.size * 1.34;
+  const flip = side.endsWith("left"), x = side === "right" ? c.x + c.size * 0.16 : flip ? c.x - w + c.size * 0.04 : c.x - c.size * 0.014, y = side === "right" ? c.y - c.size * 0.34 - h / 2 : side.startsWith("over") ? c.y - c.size * 0.79 - h : c.y + c.size * 0.23;
   return [x, y, x + w, y + h];
 };
 /** The name on frame f: how far it is open, and its side. */
-export const flagAt = (film: Film, who: string, f: number): { t: number; side: FlagSpan["side"] } => {
+export const flagAt = (film: Film, who: string, f: number): { t: number; side: Side } => {
   const play = compile(film), inRoom = play.seen[who]!.reduce((v, [a, b]) => Math.max(v, lin(f, a - 1, a + 5) * (1 - lin(f, b - 2, b + 3))), 0);
-  let best = { t: 0, side: "over" as FlagSpan["side"] };
+  let best = { t: 0, side: "over" as Side };
   for (const s of flagSpans(film, who)) { const t = inRoom * settle(f, s.from, 9) * (1 - leave(f, s.to, 6)); if (t > best.t) best = { t, side: s.side }; }
   return best;
 };
@@ -272,8 +282,9 @@ export const cameraAt = (film: Film, f: number): { x: number; y: number; z: numb
       const z = v.zoom ?? Math.min(1, 980 / Math.max(tall, 1)); return { x: X + W / 2, y: mid + (960 - toY) / z, z };
     }
     const at = v.when ?? (v.at === -1e4 ? 0 : v.at + (v.len ?? 24)), b = boxOf(film, at, v.to, { nth: v.nth, line: v.line }), z = v.zoom ?? Math.min(v.to === "all" ? 1.2 : 3.2, 900 / Math.max(1, b[2] - b[0]), (v.to === "all" ? 1000 : 760) / Math.max(1, b[3] - b[1]));
-    // text set to the left keeps its left margin on the screen, whatever the zoom
-    if ((film.look.align ?? "l") === "l" && Math.abs(b[0] - X) < film.look.size * 0.2 && (b[2] - b[0]) * z < 960) return { x: X + 456 / z, y: (b[1] + b[3]) / 2 + (960 - toY) / z, z };
+    // text that stands at the left or right margin keeps it on the screen, whatever the zoom
+    const side = Math.abs(b[0] - X) < film.look.size * 0.2 ? 1 : Math.abs(b[2] - X - W) < film.look.size * 0.2 ? -1 : 0;
+    if (side && (b[2] - b[0]) * z < 960) return { x: side > 0 ? X + 456 / z : X + W - 456 / z, y: (b[1] + b[3]) / 2 + (960 - toY) / z, z };
     return { x: (b[0] + b[2]) / 2, y: (b[1] + b[3]) / 2 + (960 - toY) / z, z };
   };
   let cur = goal(views[0]!);
