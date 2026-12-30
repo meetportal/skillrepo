@@ -1,0 +1,66 @@
+{
+ "voice": "Hinglish voice of track 163",
+ "lead": 0.12,
+ "lines": [
+  [
+   "163-hinglish-terminal",
+   0.0,
+   1.38,
+   0.033
+  ],
+  [
+   "163-hinglish-terminal",
+   3.95,
+   7.3,
+   0.917
+  ],
+  [
+   "163-hinglish-terminal",
+   15.85,
+   17.84,
+   1.277
+  ],
+  [
+   "163-hinglish-terminal",
+   21.5,
+   23.6,
+   1.233
+  ],
+  [
+   "163-hinglish-terminal",
+   26.74,
+   29.22,
+   0.287
+  ],
+  [
+   "163-hinglish-terminal",
+   33.84,
+   35.58,
+   0.227
+  ],
+  [
+   "163-hinglish-terminal",
+   39.87,
+   41.08,
+   0.857
+  ],
+  [
+   "163-hinglish-terminal",
+   43.16,
+   44.42,
+   0.107
+  ],
+  [
+   "163-hinglish-terminal",
+   44.5,
+   47.17,
+   0.063
+  ],
+  [
+   "163-hinglish-terminal",
+   47.2,
+   50.7,
+   0.6
+  ]
+ ]
+}
