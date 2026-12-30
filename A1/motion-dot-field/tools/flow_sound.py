@@ -1,4 +1,4 @@
-"""Sound for motion-gradient-flow: small tuned sounds, a tonal bed and the mix, all made here.
+"""Sound for motion-dot-field: small tuned sounds, a tonal bed and the mix, all made here.
 
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<id>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
 

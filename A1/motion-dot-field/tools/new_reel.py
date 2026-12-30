@@ -27,7 +27,7 @@ def source_reel(number: str) -> tuple[pathlib.Path, str]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Start a new reel in the style of an existing one")
-    parser.add_argument("--from", dest="src", required=True, help="starter or example to begin from: one-control, or the number of an example film")
+    parser.add_argument("--from", dest="src", required=True, help="starter or example to begin from: dot-field, or the number of an example film")
     parser.add_argument("--id", required=True, help="new reel id, for example 20-english-warmup-collage")
     parser.add_argument("--comp", required=True, help="Remotion composition id, for example WarmupCollage")
     args = parser.parse_args()
@@ -71,16 +71,14 @@ def main() -> None:
     (reel_dir / "beats.json").write_text(json.dumps(beats, indent=1) + "\n")
     print(f"created studio/src/v4/reel{number} (from reel {args.src}, composition {args.comp}) and reels/{args.id}")
     needs = sorted({m for path in dest.rglob("*.ts*") for m in re.findall(rf"public/vo/{re.escape(args.id)}/([a-z_]+\.json)", path.read_text())} - {"words.json"})
-    if "bars.json" in needs:
-        print(f"this style also reads bars.json: after voicing run .venv/bin/python tools/vo_bars.py {args.id}")
     for extra in needs:
         if extra != "bars.json":
             print(f"this style also reads {extra} from studio/public/vo/{args.id}; see the reference reel for how it was made")
     if (dest / "film.ts").exists():
         (reel_dir / "beats.json").unlink()
-        print("next: write the states and frames into film.ts, run tools/control_check.ts on it, then stills; see the skill of this style")
+        print("next: write layouts, turns and frames into film.ts, run tools/dot_check.ts on it, then stills; see the skill of this style")
         return
-    print("next: write the script, voice it, rewrite the beats in timing.ts and index.tsx, fill beats.json, then run tools/beats.py and tools/build.sh")
+    print("next: write the script and the film file")
 
 
 if __name__ == "__main__":
