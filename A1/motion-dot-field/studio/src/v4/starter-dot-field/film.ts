@@ -1,12 +1,12 @@
-import { ball, box, closed, drift, Film, grid, keep, lightSource, live, minus, most, ripple, swell, textSource, turnTo, waveSource, word } from "../kits/dot-field/core";
+import { ball, closed, drift, Film, grid, lightSource, live, most, ripple, soft, swell, textSource, times, turnTo, waveSource, word } from "../kits/dot-field/core";
 
 const face = "rethink", GAP = 32;
 export const T = { drop: 14, rain: 62, field: 124, night: 150, calm: 214, flood: 226, day: 244, ball: 246, sleep: 306, stop: 324 };
 
 /** The still grid: a drop falls on it, later a wave crosses it and becomes a word, then all dots swell until they close. */
 const field = grid({ cols: 36, rows: 72, gap: GAP, kind: "offset", dot: 3.4 });
-const quiet = keep(field, minus(box(540, 960, 1300, 2200), box(540, 470, 900, 150)));   // a clear box for the smooth line
-const rainy = swell(quiet, most(ripple({ at: T.drop, x: 540, y: 900 }), ripple({ at: T.drop + 20, x: 250, y: 1300 }), ripple({ at: T.drop + 32, x: 820, y: 620 })), { max: 12 });
+const quiet = live(field, (d) => ({ ...d, r: d.r * soft(d.y, 540, 120) }));                 // the field begins softly below the line: no box is cut into it
+const rainy = swell(quiet, times((_, y) => soft(y, 540, 120), most(ripple({ at: T.drop, x: 540, y: 900 }), ripple({ at: T.drop + 20, x: 250, y: 1300 }), ripple({ at: T.drop + 32, x: 820, y: 620 }))), { max: 12 });
 const NIGHT = { font: face, width: 900, y: 820, wght: 800 };
 const night = swell(field, turnTo(waveSource({ angle: 90, length: 700, period: 70 }), textSource("hush", { ...NIGHT, soft: 30 }), T.night, 14), { min: 3.4, max: 14 });
 const flooded = swell(field, lightSource({ x: 540, y: 820, r: (f) => Math.max(0, f - T.flood) ** 2 * 5.4, soft: 420 }), { max: closed(GAP) + 1 });

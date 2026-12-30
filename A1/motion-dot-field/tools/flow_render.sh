@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # Render a dot-field film in three pieces side by side (one browser alone leaves most of the machine idle), join them, add the mix, write both copies.
 #   tools/flow_render.sh <entry.ts, from studio> <Comp> <frames> <reel id> <file name> [draft]
-# draft: half size, no copies. encode: only write the two copies again from the finished render. Needs REMOTION_BROWSER on machines without a downloadable browser. Finished pieces are kept until the film is joined.
+# draft: half size, no copies; with the mix beside it as <id>_draft_sound.mp4 if there is one. encode: only write the two copies again from the finished render. Needs REMOTION_BROWSER on machines without a downloadable browser. Finished pieces are kept until the film is joined.
 set -euo pipefail
 exec < /dev/null   # ffmpeg reads keys from the terminal otherwise, also in the background
 entry="$1" comp="$2" n="$3" id="$4" name="$5" mode="${6:-final}"
 root="$(cd "$(dirname "$0")/.." && pwd)"
 out="$root/out/v4"; mkdir -p "$out/final"
+[ -n "${REMOTION_BROWSER:-}" ] || REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1 || true)
 bx=(); [ -n "${REMOTION_BROWSER:-}" ] && bx=(--browser-executable "$REMOTION_BROWSER" --chrome-mode chrome-for-testing)
 raw="$out/${id}_$([ "$mode" = draft ] && echo draft || echo final).mp4"
 if [ "$mode" != encode ]; then
@@ -33,7 +34,7 @@ done
 for p in "${pids[@]}"; do wait "$p" || exit 1; done
 ffmpeg -nostdin -v error -y -f concat -safe 0 -i "$out/${id}_$mode.txt" -c copy "$raw"
 fi
-[ "$mode" = draft ] && { echo "$raw"; exit; }
+if [ "$mode" = draft ]; then echo "$raw"; [ -f "$out/${id}_mix.wav" ] && ffmpeg -nostdin -v error -y -i "$raw" -i "$out/${id}_mix.wav" -c:v copy -c:a aac -b:a 160k -shortest "$out/${id}_draft_sound.mp4" && echo "$out/${id}_draft_sound.mp4"; exit 0; fi
 col=(-pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart)
 # The renderer writes the older bt601 matrix without saying so. Convert, do not just relabel, or every green turns teal.
 vf="scale=in_color_matrix=bt601:out_color_matrix=bt709:in_range=tv:out_range=tv:flags=accurate_rnd+full_chroma_int:sws_dither=ed"

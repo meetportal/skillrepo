@@ -60,7 +60,8 @@ Example: `reels/254-english-dot-field` (voice, a nature film about a flock; code
 | "It lands in spam." | red dots, a bin | the word **spam**, with the one in the open bowl of the p; the bowl closes |
 | "The next morning." | the ground fades to a light colour | dots swell from one place until they touch and are the day |
 | "They go separately." | arrows, coloured groups | one leader comes alone, its small ones in an even band behind it; the camera goes back and there are seven, each on its own way |
-| "Somebody answers." | a tick, a heart | from the other side comes one dot, alone, and stops in front of the first |
+| "Slowly." | everything in slow motion | in front of each leader single dots go out: one, a gap, one |
+| "Somebody answers." | a tick, a heart | on the way they went, one comes back, in the accent; the others get small |
 | "Nobody noticed." | dots shake their heads | one dot goes out in a field of two thousand; hold |
 | "It adds up." | a bar chart | one dot a beat falls into the grid; after twelve the eye sees a form |
 
@@ -83,6 +84,9 @@ Use each once in a film.
 | Wind, breath, sea | time, patience | 70 to 100 a period | `waveSource` |
 | Knock: one ring runs out | contact, news, a drop | 30 | `ripple` |
 | One leader with its band alone; the camera goes back and there are seven | separate, calm, each on its way | 34 | `band`, `lens`, later heads started one after another |
+| One, a gap, one: single dots leave the band at a steady beat | patience, the right dose, a drip | 25 a beat | `release` in front of a `band` |
+| One comes back on the same way, in the accent | an answer | 34 | `star` with `to`, the others get smaller |
+| The lines close up into a block, and the name is what stays of it | together | 26 + 16 | a turn to a fine `grid`, then to `word` in its place |
 | The bands close ranks | together, order | 28 | the same bands, `path` and `head` mixed to a block |
 | One crowd parts into groups | plan, teams | 30 + 10 | a turn from `crowd` to a `join` of crowds, `order: "right"` |
 | The mass makes room | respect, danger, privacy | 14 | `avoid` in `live` or `film.last` |
@@ -93,7 +97,7 @@ Use each once in a film.
 | The word lacks one dot; the last one hops into its place | complete, welcome | 14 | `letterDot`, `keep(word, disc(..), true)`, `star` with `bend` |
 | One goes out | loss, nobody noticed | 8 | `star` with `r: 0`, then `home: true` later |
 
-Taken by the example film, do not repeat as a signature: the sun behind the plain, **All**, the ring that searches, the closing bowl of the p, bands behind leaders that close ranks, the reply that becomes the dot of the i (254). Taken palettes: petrol, shell, persimmon. From the references, never rebuild: a white swarm on black that runs through signs, a fine dotted ball over a line of black type, a dark wall of flip dots, print inks that overlap.
+Taken by the example film, do not repeat as a signature: the sun behind the plain, **All**, the ring that searches, the closing bowl of the p, leaders that send one dot at a time, the block that becomes the name, the reply that becomes the dot of the i (254). Taken palettes: petrol, shell, persimmon. From the references, never rebuild: a white swarm on black that runs through signs, a fine dotted ball over a line of black type, a dark wall of flip dots, print inks that overlap.
 
 ## Six structures
 
@@ -152,7 +156,7 @@ A line that begins with FAULT has to go; NOTE is for your eye.
 ## How the kit thinks
 
 - A dot is `{ x, y, r, c, h, c2, v }`: colour name of `look` or hex, `h` a hole (0.7 is a ring), `c2` a second colour that swells inside by `v`.
-- A **layout** is `{ n, at(i, f) }`. `film.start` is the first, `film.turns` leads to the next: `{ at, to, len: 24, spread: 10, order: "out", about: [x, y], bend: 0.08, curve }`. `order`: `left right up down out in all chance` or your function of a dot. A layout with fewer dots than `film.dots` is filled up with dots that lie exactly under others; with more it is an error. The ways are found by the kit, short and without crossing. `own: true` keeps each dot on its number: for two states of the same grid. `under: true`: dots sink where they are and come up in the new place; the only clean way from a word to a flood or to a field with nearly nothing in it.
+- A **layout** is `{ n, at(i, f) }`. `film.start` is the first, `film.turns` leads to the next: `{ at, to, len: 24, spread: 10, order: "out", about: [x, y], bend: 0.08, curve }`. `order`: `left right up down out in all chance` or your function of a dot. A layout with fewer dots than `film.dots` is filled up with dots that lie exactly under others; with more it is an error. The ways are found by the kit, short and without crossing. `own: true` keeps each dot on its number: for two states of the same grid. `under: true`: dots sink where they are and come up in the new place (or `under: (to) => to.y > 1300` for some of them); the only clean way from a word to a flood or to a field with nearly nothing in it.
 - `film.star` is a list of followed dots: `{ near: [x, y], keys: [{ at, x, y, r, c, len, curve, bend }] }`. A key names only what changes. `to: (f) => ({ y: .. })` with `len: 0` for a motion of your own, `home: true` gives the dot back to the mass. While it is followed, the mass lacks it; `twin: true` leaves a dot in its place, needed in a dense field.
 - **Flood**: turn to a grid that is swollen by a growing `lightSource` up to `closed(gap) + 1`. On frame D, when the frame is full, `looks: [{ at: D, look }]` with ground and dot changed over, and `{ at: D, to: the grid with dot 0.1, len: 0 }`. Same D twice. Give followed dots back before. The turn into the flood takes `under: true`, `order: "out"` and `about` the point where it begins.
 - `film.lens`: `{ at, v: [x, y, zoom], len, curve }`, x, y is the point in the middle of the frame. Smooth type stays on the glass.
@@ -170,6 +174,7 @@ word("Late", { font: "redhat", width: 880, y: 820, wght: 800, gap: 13 })   // or
 inside(minus(disc(540, 820, 300), box(540, 820, 80, 700)), { gap: 20 })     // any flat form; way: "grid" for a plain honeycomb
 crowd({ n: 400, x: 540, y: 900, gap: 32, dot: 9, wide: 1.2 })
 band({ head: (f) => 200 + f * 2.4, path: (x) => 820 + 24 * Math.sin(x / 150), n: 40, rows: 3, gap: 23, lead: 40 })
+release({ head: (f) => 240, y: 820, at: 20, beat: 25, pace: 5.2, dot: 13 })        // dots leave one by one
 ring({ r: 260, rows: 3, gap: 22 })      ball({ n: 1500, r: 290, dot: 6.5 })
 rows([{ n: 48, x: 120, y: 700, cols: 12, gap: 34 }, { n: 48, x: 120, y: 900, cols: 12, gap: 34, h: 0.7 }])
 join(a, b)      keep(field, disc(540, 820, 300), true)      placed(a, { x: (f) => f * 2, scale: 1.2 })

@@ -302,12 +302,13 @@ const letterDots = (ch: string, style: Style, gap: number, dot: number, rough = 
   letters.set(key, list);
   return list;
 };
-/** A word made of dots that follow its outline. Give `width` (or `size`) and `gap`; or `dots`, and the gap is found that uses about that many. */
-export const word = (text: string, p: Lettering & { gap?: number; dots?: number; dot?: number; c?: string; fill?: number }): Layout => {
-  const { gap, dots, dot, c, fill = 0.43, ...set } = p, w = setWord(text, set);
+/** A word made of dots that follow its outline. Give `width` (or `size`) and `gap`; or `dots`, and the gap is found that uses about that many; or `strokes`, the number of rows in an upright stroke (3 or 4): the cleanest letters for a name. */
+export const word = (text: string, p: Lettering & { gap?: number; dots?: number; strokes?: number; dot?: number; c?: string; fill?: number }): Layout => {
+  const { gap, dots, strokes, dot, c, fill = 0.43, ...set } = p, w = setWord(text, set);
   const make = (q: number, rough = false) => still(w.line.glyphs.flatMap((l) => letterDots(l.ch, w.style, q, dot ?? q * fill, rough).map((d) => ({ ...d, x: d.x + w.x + l.x, y: d.y + w.y, c }))), q);
   let g = gap ?? 12;
-  if (!gap && dots) {
+  if (!gap && strokes) { const l = setType("l", w.style); let m = 0; const q = wordShape("l", { ...w.style, x: 0, y: 0, align: "c" }); for (let x = -l.x1; x < l.x1; x += 0.25) m = Math.max(m, q.sd(x, 0)); g = (2 * m) / (1.8 * fill + (strokes - 1) * 0.9); }
+  if (!gap && !strokes && dots) {
     for (let lo = 6, hi = 60, k = 0; k < 8; k++) { g = (lo + hi) / 2; if (make(g, true).n > dots) lo = g; else hi = g; if (k === 7) g = hi; }
     for (let k = 0; k < 6 && make(g).n > dots; k++) g *= 1.01;
   }
@@ -363,7 +364,7 @@ export type Turn = { at: number; to: Layout; len?: number; spread?: number; orde
 export type StarKey = { at: number; len?: number; curve?: Curve; bend?: number; x?: number; y?: number; r?: number; c?: string; h?: number; home?: boolean; to?: (f: number) => Partial<Dot> };
 /** One dot that is followed. near: the dot of `start` nearest to this point. It belongs to the mass until its first key, and again after a key with home: true. twin: the mass keeps a dot in its place, so that a dense field shows no hole. */
 export type Star = { near?: [number, number]; i?: number; keys: StarKey[]; twin?: boolean };
-/** Small smooth type. y is the baseline. in: one frame, or one for each word. cut: stands from its first frame. set: may leave the safe area. over: dots may pass behind it. last: frame of its last spoken word. */
+/** Small smooth type. y is the baseline. in: one frame for the whole line, or a list with one for each word. out at film.frames or later: stands to the last frame. cut: stands from its first frame. set: may leave the safe area. over: dots may pass behind it. last: frame of its last spoken word. */
 export type Say = { say: string; in: number | number[]; out: number; x?: number; y: number; size: number; align?: "c" | "l" | "r"; wght?: number; color?: string; track?: number; last?: number; cut?: boolean; set?: boolean; over?: boolean };
 /** What must be readable in the dots, for the check: the word, its lettering, and the frames from which and until which it stands. ink "ground": the word is what the dots leave open. intact: up to this frame its letters are whole, when something happens to them later. */
 export type Read = { word: string; p: Lettering; from: number; to: number; ink?: "dot" | "ground"; last?: number; intact?: number };
@@ -382,9 +383,14 @@ export const fit = (l: Layout, n: number): Layout => {
   const more = n - l.n;
   return { ...l, n, at: (i, f) => l.at(i < l.n ? i : Math.floor(((i - l.n + 0.5) * l.n) / more) % l.n, f) };
 };
-/** For every dot of a its place in b (equal count): both sets are halved again and again along the longer side, then neighbours swap while that shortens the ways. Ways stay short and do not cross. */
+/** For every dot of a its place in b (equal count). Dots whose place is wanted again stay. For the others both sets are halved again and again along the longer side, then neighbours swap while that shortens the ways. Ways stay short and do not cross. */
 export const assign = (a: Dot[], b: Dot[]): Int32Array => {
-  const n = a.length, to = new Int32Array(n), ia = Int32Array.from(a.keys()), ib = Int32Array.from(b.keys());
+  const n = a.length, to = new Int32Array(n), key = (d: Dot) => `${Math.round(d.x)},${Math.round(d.y)}`;
+  // a place that is there before and after keeps its dot: what need not move stays
+  const here = new Map<string, number[]>(), rest: number[] = [], done_ = new Uint8Array(n);
+  a.forEach((d, i) => { const l = here.get(key(d)); if (l) l.push(i); else here.set(key(d), [i]); });
+  b.forEach((d, j) => { const i = here.get(key(d))?.pop(); if (i === undefined) rest.push(j); else { to[i] = j; done_[i] = 1; } });
+  const ia = Int32Array.from(a.keys()).filter((i) => !done_[i]), ib = Int32Array.from(rest);
   const span = (d: Dot[], ix: Int32Array, k: "x" | "y") => { let lo = Infinity, hi = -Infinity; for (const i of ix) { lo = Math.min(lo, d[i]![k]); hi = Math.max(hi, d[i]![k]); } return hi - lo; };
   const cut = (p: Int32Array, q: Int32Array) => {
     if (p.length === 1) { to[p[0]!] = q[0]!; return; }
@@ -393,13 +399,13 @@ export const assign = (a: Dot[], b: Dot[]): Int32Array => {
     const m = p.length >> 1;
     cut(p.slice(0, m), q.slice(0, m)); cut(p.slice(m), q.slice(m));
   };
-  if (n) cut(ia, ib);
+  if (ia.length) cut(ia, ib);
   const cost = (i: number, j: number) => (a[i]!.x - b[j]!.x) ** 2 + (a[i]!.y - b[j]!.y) ** 2;
   const near = neighbours(a, 10);
   for (let pass = 0; pass < 8; pass++) {
     let done = 0;
-    for (let i = 0; i < n; i++) for (const j of near[i]!) {
-      if (cost(i, to[j]!) + cost(j, to[i]!) < cost(i, to[i]!) + cost(j, to[j]!) - 1e-6) { const t = to[i]!; to[i] = to[j]!; to[j] = t; done++; }
+    for (let i = 0; i < n; i++) if (!done_[i]) for (const j of near[i]!) {
+      if (!done_[j] && cost(i, to[j]!) + cost(j, to[i]!) < cost(i, to[i]!) + cost(j, to[j]!) - 1e-6) { const t = to[i]!; to[i] = to[j]!; to[j] = t; done++; }
     }
     if (!done) break;
   }
@@ -484,7 +490,7 @@ export const dotsAt = (film: Film, f: number): Dot[] => {
     for (const key of s.keys) {
       if (f < key.at) break;
       const to = key.home ? all[id]! : { ...d, c2: undefined, v: undefined, ...(key.x !== undefined && { x: key.x }), ...(key.y !== undefined && { y: key.y }), ...(key.r !== undefined && { r: key.r }), ...(key.c !== undefined && { c: key.c }), ...(key.h !== undefined && { h: key.h }), ...(key.to?.(f) ?? {}) };
-      const t = curveAt(key.curve ?? "settle", clamp((f - key.at) / Math.max(1, key.len ?? 18))), was = d;
+      const t = curveAt(key.curve ?? "settle", key.len === 0 ? 1 : clamp((f - key.at) / (key.len ?? 18))), was = d;
       d = mixDot(d, to, t);
       if (key.bend && t < 1) { const bow = key.bend * Math.sin(Math.PI * clamp(t)); d = { ...d, x: d.x - (to.y - was.y) * bow, y: d.y + (to.x - was.x) * bow }; }
     }
@@ -499,7 +505,7 @@ export const lookAt = (film: Film, f: number): Look => (film.looks ?? []).reduce
 export const lensAt = (film: Film, f: number): [number, number, number] => {
   const keys = film.lens ?? [];
   let v: [number, number, number] = keys[0]?.v ?? [540, 960, 1];
-  for (const k of keys.slice(1)) { if (f < k.at) break; const t = curveAt(k.curve ?? "hand", clamp((f - k.at) / (k.len ?? 30))); v = [mix(v[0], k.v[0], t), mix(v[1], k.v[1], t), Math.exp(mix(Math.log(v[2]), Math.log(k.v[2]), t))]; }
+  for (const k of keys.slice(1)) { if (f < k.at) break; const t = curveAt(k.curve ?? "hand", k.len === 0 ? 1 : clamp((f - k.at) / (k.len ?? 30))); v = [mix(v[0], k.v[0], t), mix(v[1], k.v[1], t), Math.exp(mix(Math.log(v[2]), Math.log(k.v[2]), t))]; }
   return v;
 };
 /** The mass makes room round a point: dots inside `r` are pushed to its edge, those behind less. Use in live() or film.last. */
