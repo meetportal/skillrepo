@@ -226,7 +226,7 @@ export const flagSpans = (film: Film, who: string): FlagSpan[] => {
     const cost = Object.fromEntries(SIDES.map((q, i) => [q, i * 0.5])) as Record<Side, number>;
     for (let f = Math.max(0, Math.round(from) + 3); f < Math.min(to, film.frames); f += 3) {
       const k = caretAt(film, who, f); if (!k) continue; const l = lettersAt(film, f), z = cameraAt(film, f).z, near = others.flatMap((w) => { const g = flagAt(film, w, f), p = caretAt(film, w, f); return p && g.t > 0.3 ? [flagBox(film, w, p, z, g.side)] : []; });
-      for (const side of SIDES) { const [x0, y0, x1, y1] = flagBox(film, who, k, z, side); cost[side] += l.reduce((n, q) => n + (q.x + q.glyph.x1 > x0 && q.x + q.glyph.x0 < x1 && q.y + q.glyph.y1 > y0 && q.y + q.glyph.y0 < y1 ? 1 : 0), 0) + ((b) => (b[2] > 1064 || b[0] < 16 ? 9 : 0))(onScreen(film, f, [x0, y0, x1, y1])) + near.filter((b) => b[2] > x0 && b[0] < x1 && b[3] > y0 && b[1] < y1).length * 4; }
+      for (const side of SIDES) { const [x0, y0, x1, y1] = flagBox(film, who, k, z, side); cost[side] += l.reduce((n, q) => n + (q.x + q.glyph.x1 > x0 && q.x + q.glyph.x0 < x1 && q.y + q.glyph.y1 > y0 && q.y + q.glyph.y0 < y1 ? 1 : 0), 0) + ((b) => (b[2] > 1064 || b[0] < 16 ? 18 : 0))(onScreen(film, f, [x0, y0, x1, y1])) + near.filter((b) => b[2] > x0 && b[0] < x1 && b[3] > y0 && b[1] < y1).length * 4; }
     }
     const side = SIDES.reduce((m, q) => (cost[q] < cost[m] ? q : m), "right" as Side);
     return { from, to, side };

@@ -34,7 +34,7 @@ Examples: `reels/256-english-live-edit` (voice; two people, two margins, one sen
 | Column | `x` 90, `width` 900; the longest row about 0.9 of it; break rows by sense with `\n` |
 | Notes | `noteSize` 58 to 80 px (0.5 to 0.7 of the text), one to five words |
 | Colours | ground, ink, pale, one or two people. Ink on ground 7 to 1, a person on ground 3 to 1, pale 1.5 to 2.2 |
-| Middle | y 800 on screen: the app covers the bottom third |
+| Middle | y 800 on screen: the app covers the bottom third. What is read stands inside x 70 to 1010, y 270 to 1300 |
 
 ## Motion
 
@@ -47,7 +47,7 @@ Examples: `reels/256-english-live-edit` (voice; two people, two margins, one sen
 - The first frame is a half written word with carets in it; a key falls before frame 6. In the last second and a half one small correction is allowed, then a clean picture for at least 30 frames in which only a caret blinks or a person leaves about 18 frames before the end: `flow_check` refuses a frozen end.
 - Nothing bounces but what is thrown (`send`, `put` with `from`).
 
-- **Ten seconds:** one person or one and a half, five to eight edits, three camera moves, no `hours`. The last information stands for a third of the film (`flow_check --scene` asks for it). One word that changes one letter is enough.
+- **Ten seconds:** one person or one and a half, five to eight edits, at most two or three camera moves, no `hours`; set the text in short rows (600 to 700 px) so that the view can be near from the start. The last information stands for a third of the film (`flow_check --scene` asks for it). One word that changes one letter is enough.
 
 ## From a line of copy to a picture
 
@@ -142,7 +142,7 @@ tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> d
 .venv/bin/python tools/flow_check.py reels/<id>/film.json out/v4/<NN>_draft.mp4 [--scene]     # --scene for ten seconds or less
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
 ffmpeg -i out/v4/<NN>_draft.mp4 -i out/v4/<NN>_mix.wav -c:v copy -c:a aac -shortest /tmp/draft_sound.mp4      # the draft with its sound
-ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=170:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg      # 7 seconds a sheet, then -ss 7, 14, 21
+ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=170:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg      # 7 seconds a sheet, then -ss 7, 14, 21; ten seconds on one: without -ss and -t, tile=12x5
 setsid nohup tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> > /tmp/render.log 2>&1 &    # out/v4/final/, with sound, two copies
 .venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4            # same sources: any frame that differs was drawn without something
 ```
@@ -151,11 +151,11 @@ A change of sound only: run `flow_sound.py`, then the render line with `encode` 
 
 ## The film file
 
-`film`: `id frames rest_from` (frame of the last information, at least 75 before the end), `look cast text edits view`, then `sounds bed fx_db bed_db`.
+`film`: `id frames rest_from` (frame on which the last new words begin, at least 75 before the end), `look cast text edits view`, then `sounds bed fx_db bed_db`.
 
 - `look`: `ground ink pale font size wght`, and `lead track pairs x width align gap noteSize mark sel dry`. Fonts: `newsreader` (300 to 700, elegant, has a true italic), `literata` (300 to 800, sturdy, warm), `rethink` (400 to 800, a clear sans), `bricolage` (a sans with character, good when bold and large). Colours are `#rrggbb`.
   `lead`, `gap` and `track` are shares of the type size (1.2, 0.35, -0.02); `size`, `noteSize`, `x`, `width` are pixels; `dry` is frames.
-- `cast`: `{ me: { name, color, hand, flag, side, edge, note, db, on } }`. `name: ""` is a hand without a name, good for time that passes. `flag`: `"active"`, `"always"`, `"never"` or spans of frames. The flag looks for a free side itself; `side` fixes it. `edge` `"l"` or `"r"` is where the pointer comes from. `note` and `db` are pitch and level of the keys, `on` the ink on the flag. `ghost: true` writes and puts without caret and name: a machine, an answer from outside, the world; `dry` for one person, `Infinity` never dries.
+- `cast`: `{ me: { name, color, hand, flag, side, edge, note, db, on } }`. `name: ""` is a hand without a name, good for time that passes. `flag`: `"active"`, `"always"`, `"never"` or spans of frames. The flag looks for a free side itself; `side` fixes it: `"right" "over" "under" "over left" "under left"`. `edge` `"l"` or `"r"` is where the pointer comes from. `note` and `db` are pitch and level of the keys, `on` the ink on the flag. `ghost: true` writes and puts without caret and name: a machine, an answer from outside, the world; `dry` for one person, `Infinity` never dries.
 - `hours`: another set of flat colours comes in behind one straight edge, for night and morning: `hours: [{ at: 540, len: 38, from: "b", ground: "#CFE4EC", ink: "#2A1812", pale: "#93A3A8", cast: { me: "#B24A08" } }]`; at most two in a film.
 - `text`: the lines that stand at frame 0, `{ id, say }` with `size wght font italic align tone gap lead track width` where a line differs. `text` may be one half word.
 - `edits`: `{ at, by, <one verb> }`. **Words are found as they stand on that frame**; `line: "id"` and `nth: 2` narrow the search, `"#id"` is a whole line, `\n` counts as a space.
@@ -172,7 +172,7 @@ A change of sound only: run `flow_sound.py`, then the render line with `encode` 
 | `open` | `open: "b", after: "a", type: "Again."`: `after` and `before` are line ids here; look of the line as in `text`; the first key falls 7 frames later |
 | `split`, `join`, `drop` | `split: "b", before: "after"`; `join: "b"` to the line above; `drop: "b"` takes the whole line away |
 | `strike`, `mark` | `strike: "today", len: 14`, the pointer draws it |
-| `pale`, `hide`, `light`, `tint` | `pale: "#a", len: 1`; `by` is needed only for `tint`; `"*"` is everything; `ats: [frames]` a frame for each word; the latest wins |
+| `pale`, `hide`, `light`, `tint` | `pale: "#a", len: 1`; `by` is needed only for `tint`; `"*"` is everything; `ats: [frames]` a frame for each word; `len` is the time from the first word to the last, 1 for all at once; the latest wins, so `light: "*"` also lights what was pale before: light line by line |
 | `keep`, `blot` | `keep: "Sorry.\|again.", len: 34`: the rest is covered; `how: "pale"` or `"hide"` instead |
 | `clear` | `clear: "words"` or `"*"` lifts strikes, marks, covers and tones |
 | `note`, `add` | `note: "Busy?", on: "busy", id: "n", out: 140`; `add: "\nReally?", to: "n"`; `under: false` puts it above, where you must leave room |
@@ -181,7 +181,7 @@ A change of sound only: run `flow_sound.py`, then the render line with `encode` 
 | `click`, `enter`, `leave`, `goto` | `click: "free"` pointer sets the caret; `enter: true, after: "free"` caret alone, also at a negative frame; `leave: true`; `goto: [700, 300], len: 20` the pointer is there at `at` (world of the text, as in `view`) and waits `len` frames |
 
 - Any edit may have `tag: false`: the name is not shown for it, neither at the caret nor at the pointer, useful when two people write close together.
-- `view`: `{ at, to, zoom, len, y, when }`. `to`: words, `"#id"`, `"all"`, or `[x, y]` in the world of the text (column 90 to 990, first line at y 0). `when` is the frame on which the words are measured, needed when they are not yet there. `follow: "me"` keeps a caret in the middle. `curve: "cut"` jumps. Without `zoom` it fits.
+- `view`: `{ at, to, zoom, len, y, when }`. `to`: words, `"#id"`, `"all"`, or `[x, y]`, the point that comes to the middle of the screen, in the world of the text (column 90 to 990, first line at y 0, so x is 540 for the whole column). `when` is the frame on which the words are measured, needed when they are not yet there. `follow: "me"` keeps a caret in the middle. `curve: "cut"` jumps. Without `zoom` it fits.
 - `sounds`: keys, clicks, notes, drops are made from the edits. Add only what is yours: `{ f: 500, s: "glass", note: "D4", db: -30 }`; names: `tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat`; `len` in frames for `air drag draw stretch`. `bed`: `[{ from: 0, to: 600, chord: ["D2", "A2", "F3"], db: -38, fade: 24 }]`. Under a voice `fx_db: 14`; `flow_sound.py` prints how far the effects lie under it, 13 to 16 dB is right.
 
 ## Your own drawing
@@ -203,6 +203,7 @@ Another typeface: put the font and its licence into `studio/public/fonts`, run `
 - **Empty for half a second** between two close-ups. Let the next caret be there, or key the first letter while the old word leaves.
 - **Two flags at one place.** Let one person leave, or type 26 frames later: a flag stays that long.
 - **A caret through a word at rest**, after a word is changed in its middle: `leave` 10 frames after the last key.
+- **Back from a close-up**: `light` each line by itself while the camera returns, `pale` again what was pale.
 - **Too much text.** Seven rows are not read on a phone. `hide` and go near.
 - **Words not found**: a stop, a comma or a backspace changed them. The error prints the text as it stands.
 - **A line jumps up and down** when a word is replaced by a shorter one: use `\n`, or lines of their own.

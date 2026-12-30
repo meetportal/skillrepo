@@ -2,7 +2,7 @@ import type { FC, ReactNode } from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { clamp, contrast, leave, lin, mix, settle, stroke, tint } from "./ease";
 import { type FaceStyle, glyph, kern, measure, metrics } from "./face";
-import { cameraAt, caretAt, flagAt, flagBox, flagStyle, lettersAt, notesAt, type NoteNow, pointerAt, rowsOf, selsAt, styleIn, toneOf } from "./geometry";
+import { cameraAt, caretAt, flagAt, flagBox, flagStyle, lettersAt, notesAt, type NoteNow, pointerAt, rowsOf, selsAt, styleIn, toneOf, letterAt, sceneOf } from "./geometry";
 import { compile, type Film, type Hour, type Mark } from "./model";
 export * from "./ease";
 export * from "./face";
@@ -44,7 +44,8 @@ export const Note: FC<{ n: NoteNow; color: string; ink: string; caret?: boolean 
 };
 /** Highlighter, strike or cover over some letters, `t` 0 to 1 drawn. Follows the letters. */
 export const Stroke: FC<{ film: Film; f: number; mark: Mark; kind: "strike" | "mark" | "blot" }> = ({ film, f, mark: m, kind }) => {
-  const by = m.by ? film.cast[m.by]!.color : film.look.ink, o = m.to === Infinity ? 1 : 1 - lin(f, m.to, m.to + 8); if (o <= 0) return null;
+  const by = m.by ? film.cast[m.by]!.color : film.look.ink, one = letterAt(film, m.ids[0]!, f), gone = one ? toneOf(film, compile(film).marks, m.ids[0]!, compile(film).paras[sceneOf(film).spans[m.ids[0]!]![0]!.para]!.id, f).hide : 0;
+  const o = (m.to === Infinity ? 1 : 1 - lin(f, m.to, m.to + 8)) * (1 - gone); if (o <= 0) return null;
   if (kind === "blot") {
     const words: number[][] = []; m.ids.forEach((id, i) => { if (compile(film).chars[id]!.ch === " ") return; const l = words[words.length - 1]; if (l && m.starts[i] === m.starts[i - 1] && m.ids[i - 1] === l[l.length - 1]) l.push(id); else words.push([id]); });
     const start = new Map(m.ids.map((id, i) => [id, m.starts[i]!]));
