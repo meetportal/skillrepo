@@ -20,7 +20,7 @@ const texts = film.words.map((w: any) => {
   if (z <= a) { bad.push(`${name(w)} is never on screen`); return null; }
   if ((as === "cast" || as === "shade") && !film.lights.some((l: any) => l.name === w.by)) bad.push(`${name(w)}: "by" names no light`);
   // how well every letter is seen, frame by frame
-  const read = (f: number) => K.place(film, w, f).filter((l: any) => !w.hide?.includes(l.i) && !/[.,'’]/.test(l.ch)).map((l: any) => {
+  const read = (f: number) => { const part = K.withinOf(film, w, f); return K.place(film, w, f).filter((l: any) => !w.hide?.includes(l.i) && !/[.,'’]/.test(l.ch)).map((l: any) => {
     const x = (l.x0 + l.x1) / 2, y = (l.y0 + l.y1) / 2, s = K.showOf(w, l, f, film.frames), wall = K.luxAt(film, f, x, y, "wall");
     let on = as === "ink" ? K.luxAt(film, f, x, y, w.color ?? "ink") : K.luxAt(film, f, x, y, w.color ?? "face");
     if (as === "cast") {
@@ -30,8 +30,8 @@ const texts = film.words.map((w: any) => {
       return { c: s.v < 0.9 || s.blur > w.size * 0.05 ? 1 : ratio(lum(1), lum(0)), on: lum(1) };
     }
     if (as === "shade") { const q = K.lightAt(film, f, w.by), e = L.lit(q)(x, y) * q.p; const all = K.lightOn(film, f, x, y)[1] / K.roomAt(film, f).eye; on = wall * Math.max(0.03, 1 - (e * 0.94 * q.rgb[1]) / Math.max(all, 0.001)); }
-    return { c: s.v < 0.9 || s.blur > w.size * 0.05 ? 1 : ratio(on, wall), on: Math.max(on, wall) };
-  }).sort((p: any, q: any) => p.c - q.c);
+    return { c: s.v < 0.9 || s.blur > w.size * 0.05 || (part && part(x, y) < 0.7) ? 1 : ratio(on, wall), on: Math.max(on, wall) };
+  }).sort((p: any, q: any) => p.c - q.c); };
   let good = 0, run = 0, best = 0;
   const big = w.size * K.lensAt(film, z - 1).zoom >= 90, need = big ? 3 : 4.5;
   for (let f = a; f < z; f++) { const r = read(f), k = r[Math.floor(r.length * 0.12)]!, ok = k.c >= need && k.on > 0.12; best = Math.max(best, k.c); run = ok ? run + 1 : 0; good = Math.max(good, run); }
@@ -43,7 +43,7 @@ const texts = film.words.map((w: any) => {
 });
 film.words.forEach((w: any, i: number) => film.words.slice(i + 1).forEach((v: any) => {
   for (let f = Math.max(first(w), first(v)) + 3; f < Math.min(w.out, v.out, film.frames) - 4; f += 2) {
-    const p = K.boxOf(K.place(film, w, f)), q = K.boxOf(K.place(film, v, f));
+    const p = K.boxOf(K.place(film, w, f).filter((l: any) => !w.hide?.includes(l.i))), q = K.boxOf(K.place(film, v, f).filter((l: any) => !v.hide?.includes(l.i)));
     if (Math.min(p[2], q[2]) - Math.max(p[0], q[0]) > 4 && Math.min(p[3], q[3]) - Math.max(p[1], q[1]) > 4) { bad.push(`${name(w)} and ${name(v)} lie on each other at frame ${f}`); return; }
   }
 }));
