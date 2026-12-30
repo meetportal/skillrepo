@@ -1,9 +1,9 @@
-import { band, box, closed, counterOf, disc, Dot, Film, grid, hand, inside, join, keep, Layout, letterDot, lin, live, mix, settle, still, track, union, word, wordShape } from "../kits/dot-field/core";
+import { band, box, closed, counterOf, disc, Dot, Film, grid, hand, inside, join, keep, Layout, letterDot, lin, live, mix, release, settle, still, union, word } from "../kits/dot-field/core";
 
 const face = "redhat", GAP = 32, H = 1130;                    // H: the horizon
 export const T = {
-  young: 72, hop: 108, hop2: 126, send: 154, all: 206, plain: 240, rush: 352, shut: 378, spam: 386, close: 413, dawn: 425, day: 446,
-  herd: 447, apart: 509, slow: 553, reply: 588, stir: 636, home: 649, name: 673, dot: 712, end: 738, wink: 806,
+  young: 72, hop: 108, hop2: 126, send: 154, all: 206, plain: 240, rush: 345, shut: 376, spam: 384, close: 410, dawn: 426, day: 447,
+  herd: 447, apart: 509, slow: 553, reply: 588, stir: 628, home: 646, name: 672, dot: 710, end: 738, wink: 806,
 };
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (v: number) => { const t = clamp(v); return t * t * (3 - 2 * t); };
@@ -28,32 +28,45 @@ const dawn: Layout = live(land_(sunrise), (d, _, f) => { const q = front(d, f); 
 const ALL = { font: face, wght: 800, width: 880, y: 810 };
 
 // ---- the ring that looks for the one that rushes
-const MEET: [number, number] = [560, 1010];
-const ring = (f: number) => track(f, [
-  { at: 0, v: [250, 1010, 165] }, { at: 264, v: [590, 1190, 165], len: 24, ease: "hand" }, { at: 302, v: [500, 850, 165], len: 24, ease: "hand" }, { at: 334, v: [...MEET, 165], len: 18, ease: "hand" }, { at: T.shut, v: [...MEET, 62], len: 12, ease: "soft" },
-]) as [number, number, number];
+const MEET: [number, number] = [470, 1040];
+/** It goes its round slowly and evenly, stops dead when something fidgets, and is there first. */
+const ring = (f: number): [number, number, number] => {
+  const w = lin(f, T.plain, 312), stop = w - 0.1 * w ** 8, go = settle(f, T.rush, 16), a = 2.75 - 2.9 * stop;
+  return [mix(500 + 270 * Math.cos(a), MEET[0], go), mix(1140 + 190 * Math.sin(a), MEET[1], go), mix(165, 62, settle(f, T.shut, 12))];
+};
 const watched = land_((x, y, f) => {
   const [cx, cy, r] = ring(f), d = Math.abs(Math.hypot(x - cx, y - cy) - r);
   return Math.max(4.2 * smooth((y - 600) / 150), 15.5 * smooth(1.25 - d / 48));
 });
 const SPAM = { font: face, wght: 800, width: 880, y: 840 }, bowl = counterOf("spam", 1, SPAM);
-const spam = word("spam", { ...SPAM, gap: 13.5 }), shut = inside(union(wordShape("spam", SPAM), disc(bowl.x, bowl.y, bowl.r + 14)), { gap: 13.5 });
+/** The word, and the dots that will fill the bowl of its p: they are there from the start, with no size. No other letter moves. */
+const letters = word("spam", { ...SPAM, gap: 13.5 }), plug = inside(disc(bowl.x, bowl.y, bowl.r - 1), { gap: 13.5 });
+const spam = join(letters, live(plug, (d, _, f) => { const q = Math.hypot(d.x - bowl.x, d.y - bowl.y) / bowl.r; return { ...d, r: d.r * settle(f, T.close + 5 * (1 - q), 7) }; }));
 
-// ---- day: the bowl that has closed grows until it is the ground
-const flood = land_((x, y, f) => (f < T.dawn ? 0 : FULL * smooth((lin(f, T.dawn - 2, T.day) ** 1.3 * 1700 - Math.hypot(x - bowl.x, y - bowl.y)) / 420)));
-/** One domain and its mail: a leader, and behind it an even band of three rows that goes exactly where the leader went. All stop when somebody answers. */
-const LANES = [{ y: 690, x: 600 }, { y: 860, x: 700 }, { y: 1030, x: 640 }, { y: 1200, x: 880 }, { y: 1370, x: 500 }, { y: 1540, x: 760 }, { y: 1710, x: 430 }].map((l, k) => ({ ...l, at: k === 2 ? T.day - 4 : T.apart - 6 + [15, 0, 0, 5, 9, 7, 12][k]! }));
-const gone = (f: number) => { const e = T.reply + 34, q = Math.min(f, e); return q > T.reply + 6 ? 2.7 * (q - ((q - T.reply - 6) ** 2) / 56) : 2.7 * q; };
-const lead = (k: number, f: number) => { const l = LANES[k]!; return l.x + gone(f) - gone(900) - 1150 * (1 - settle(f, l.at, 38)); };
-const path = (k: number, x: number) => LANES[k]!.y + 24 * Math.sin(x / 150 + k * 1.7);
-const close_ = (f: number) => hand(f, T.home - 4, T.home + 24);            // at the end all of them close ranks
-const bands = join(...LANES.map((_, k) => band({
-  n: 44, gap: 23, lead: (f) => mix(40, 36, close_(f)), head: (f) => mix(lead(k, f), 960, close_(f)), path: (x, f) => mix(path(k, x), 930 + (k - 3) * 112, close_(f)),
-})));
-const NAME = { font: face, wght: 800, width: 900, y: 800 }, tittle = letterDot("Mailinfra", 4, NAME), other = letterDot("Mailinfra", 2, NAME);
-const name = join(keep(word("Mailinfra", { ...NAME, gap: 10.5, fill: 0.47 }), union(disc(tittle.x, tittle.y, tittle.r + 5), disc(other.x, other.y, other.r + 5)), true), still([other], 99));
-/** The open inbox again, by day, under the name: the dots the name does not need. */
-const shore = live(keep(field, box(540, 1660, 1300, 560)), (d, _, f) => ({ ...d, r: 3 + 3.6 * smooth((d.y - 1380) / 420) * (0.5 + 0.5 * Math.sin((d.y - 1380) / 52 - f / 15 + Math.sin(d.x / 210 + f / 40))) }));
+// ---- day: the second sunrise, and this one does not stop
+const sun2 = (f: number) => lin(f, T.dawn - 1, T.day) ** 1.25 * 2250;
+const flood = land_((x, y, f) => (f < T.dawn ? 0 : FULL * smooth((sun2(f) - Math.hypot(x - 540, y - 2010)) / 360)));
+/** Seven of them. Behind each what it still has to send, three rows, waiting; in front what it sends: one, a gap, one. */
+const PACE = 5.2, BEAT = 25;
+const LANES = [[690, 400], [865, 330], [1040, 460], [1215, 270], [1390, 420], [1565, 340], [1740, 450]].map(([y, x]) => ({ y: y!, x: x! }));
+const HERO = 1;
+const came = (k: number) => (k === HERO ? T.day - 3 : T.apart - 6 + [32, 0, 8, 24, 16, 40, 48][k]!);
+const lead = (k: number, f: number) => LANES[k]!.x - 60 + (f - T.day) * 0.45 - 1000 * (1 - settle(f, came(k), 34)) - (k === HERO ? 20 * nudge(f) : 0);
+const nudge = (f: number) => (f < T.stir ? 0 : Math.exp(-(f - T.stir) / 7) * Math.sin(Math.min(Math.PI, (f - T.stir) / 4)));
+const hush = (k: number, f: number) => (k === HERO ? 1 : 1 - 0.62 * hand(f, T.reply + 2, T.reply + 26));      // the others step back for the answer
+const LAST = T.reply - 8;                                                                                      // the hero waits after this one
+const sent = (k: number) => release({ head: (f) => lead(k, f) + 14, y: LANES[k]!.y, at: came(k) + 20 + ((k * 7) % 5) * 5, until: k === HERO ? LAST : 1e9, beat: BEAT, pace: PACE, dot: (f) => 13 * hush(k, f) });
+const lanes = join(...LANES.flatMap((l, k) => [sent(k), band({ n: 26, gap: 24, dot: 7.4, lead: (f) => 40 * hush(k, f), head: (f) => lead(k, f), path: () => l.y })]));
+const bands = live(lanes, (d, _, f) => { const k = LANES.findIndex((l) => Math.abs(l.y - d.y) < 60); return d.r < 10 && d.r > 0 && d.x < lead(k, f) ? { ...d, r: 7.4 * hush(k, f) } : d; });
+// ---- together: the lines close up into one block, and the name is what stays of it
+const NAME = { font: face, wght: 800, width: 850, y: 800 }, tittle = letterDot("Mailinfra", 4, NAME), other = letterDot("Mailinfra", 2, NAME), GN = 10.4;
+const solid = join(keep(word("Mailinfra", { ...NAME, gap: GN, fill: 0.45 }), union(disc(tittle.x, tittle.y, tittle.r + 5), disc(other.x, other.y, other.r + 5)), true), still([other], 99));
+const name = live(solid, (d, _, f) => ({ ...d, r: d.r * (d.r < 9 ? 1 + 0.16 * hand(f, T.name + 14, T.name + 30) : 1) }));        // the dots close up once they stand
+const block = grid({ cols: 84, rows: 18, gap: GN * 0.98, kind: "offset", y: 812, dot: 4.3 });
+/** The open inbox again, by day, under the name; it comes up when the name stands. */
+const shore = live(keep(field, box(540, 1660, 1300, 560)), (d, _, f) => ({ ...d, r: lin(f - (1920 - d.y) / 24, T.name + 14, T.name + 34) * (3 + 2.8 * smooth((d.y - 1380) / 420) * (0.5 + 0.5 * Math.sin((d.y - 1380) / 52 - f / 15 + Math.sin(d.x / 210 + f / 40)))) }));
+const low = (d: Dot) => d.y > 1350;
+
 const hop = (f: number, at: number, up: number, len = 15) => (f > at && f < at + len ? 4 * up * lin(f, at, at + len) * (1 - lin(f, at, at + len)) : 0);
 
 export const film: Film = {
@@ -63,53 +76,51 @@ export const film: Film = {
   start: dawn,
   turns: [
     { at: T.all, to: word("All", { ...ALL, dots: 2560, c: "accent", fill: 0.47 }), len: 13, spread: 0, order: "all" },          // every dot on the same frame: that is the line
-    { at: T.plain, to: watched, len: 22, spread: 8, order: "out", about: [540, 900] },
+    { at: T.plain, to: watched, len: 14, spread: 14, order: "out", about: [330, 830], under: true },
     { at: T.spam, to: spam, len: 15, spread: 5, order: "out", about: MEET },
-    { at: T.close, to: shut, len: 7, spread: 0 },
-    { at: T.dawn, to: flood, len: 8, spread: 10, under: true, order: "out", about: [bowl.x, bowl.y] },
-    { at: T.day, to: bands, len: 0 },                                     // the day begins empty; the bands come in by themselves
-    { at: T.name, to: join(name, shore), len: 24, spread: 3, order: "all" },
+    { at: T.dawn, to: flood, len: 8, spread: 13, order: "out", about: [540, 2010], under: true },
+    { at: T.day, to: bands, len: 0 },                                     // the day begins empty; they come in by themselves
+    { at: T.home, to: join(block, shore), len: 22, spread: 4, order: "all", under: low },
+    { at: T.name, to: join(name, shore), len: 16, spread: 0, order: "all", under: low },
   ],
   star: [
     { near: [540, H + 10], twin: true, keys: [
       { at: T.young, x: 540, y: H - 40, r: 40, c: "accent", len: 14, curve: "land" },
       { at: T.hop, to: (f) => ({ y: H - 40 - hop(f, T.hop, 150) - hop(f, T.hop2, 90, 12) }), len: 0 },
       { at: T.all, home: true, len: 13 },
-      { at: T.plain + 8, x: 930, y: 1330, r: 21, c: "accent", len: 16 },
-      { at: 292, x: 900, y: 760, len: 12 }, { at: 326, x: 230, y: 1540, len: 14 },
-      { at: T.rush, x: MEET[0], y: MEET[1], len: 12, curve: "soft" },
+      { at: T.plain + 6, x: 850, y: 800, r: 21, c: "accent", len: 16 },
+      { at: 284, to: (f) => ({ y: 800 - hop(f, 284, 54, 12) - hop(f, 298, 40, 11) - hop(f, 326, 30, 10) }), len: 0 },
+      { at: T.rush, x: MEET[0], y: MEET[1], len: 13, curve: "soft" },
       { at: T.spam, x: bowl.x, y: bowl.y, r: bowl.r * 0.6, len: 15 },
-      { at: T.close, r: 0, len: 6, curve: "hand" },
+      { at: T.close, r: 0, len: 7, curve: "hand" },
       { at: T.dawn, home: true, len: 0 },
     ] },
-    { near: [1080, 860], twin: true, keys: [
-      { at: T.reply, x: 1320, y: 860, r: 40, c: "accent", len: 0 },
-      { at: T.reply + 1, to: (f) => { const x = lead(1, 900) + 98 + 300 * (1 - lin(f, T.reply + 4, T.reply + 34)); return { x, y: path(1, lead(1, 900)) - hop(f, T.reply + 4, 80, 15) - hop(f, T.reply + 19, 44, 13) }; }, len: 0 },
-      { at: T.home - 2, x: 975, y: 515, r: 28, len: 16, curve: "soft" },
-      { at: T.dot, x: tittle.x, y: tittle.y, r: tittle.r, len: 14, bend: 0.45, curve: "hand" },
-      { at: T.wink, to: (f) => ({ y: tittle.y - hop(f, T.wink, 46, 16) }), len: 0 },
+    { near: [540, 865], twin: true, keys: [                                // one of his own comes back, on the way it went
+      { at: T.reply - 2, to: (f) => ({ x: mix(1130, lead(HERO, f) + 20 * nudge(f) + 62, lin(f, T.reply - 2, T.stir)), y: 865 - 50 * (1 - hand(f, T.stir - 11, T.stir)), r: 21, c: "accent" }), len: 0 },
+      { at: T.home, x: tittle.x, y: 640, r: tittle.r, len: 22, curve: "glide" },
+      { at: T.dot, y: tittle.y, len: 10, curve: "land" },
+      { at: T.wink, to: (f) => ({ y: tittle.y - hop(f, T.wink, 60, 16) }), len: 0 },
     ] },
   ],
-  lens: [{ at: 0, v: [540, 960, 1] }, { at: T.young - 4, v: [540, 1050, 1.3], len: 44 }, { at: T.all, v: [540, 960, 1], len: 13 }, { at: T.day, v: [330, 1010, 2], len: 0 }, { at: T.day + 1, v: [390, 1010, 2], len: 62, curve: "hand" }, { at: T.apart - 4, v: [540, 960, 1], len: 34 }, { at: T.reply + 2, v: [770, 840, 1.6], len: 40 }, { at: T.home - 4, v: [540, 960, 1], len: 28 }],
-  // one small nod, and it runs back through his own band
-  last: (d, i, f) => (f > T.stir && f < T.home && Math.abs(d.y - 860) < 75 ? { ...d, y: d.y - 13 * smooth(1 - Math.abs(lead(1, f) - d.x - (f - T.stir - 6) * 34) / 170) } : d),
+  lens: [{ at: 0, v: [540, 960, 1] }, { at: T.young - 4, v: [540, 1005, 1.24], len: 44 }, { at: T.all, v: [540, 960, 1], len: 13 }, { at: T.day, v: [400, 865, 2], len: 0 }, { at: T.apart - 6, v: [540, 960, 1], len: 34 }, { at: T.reply - 4, v: [590, 840, 1.75], len: 32 }, { at: T.home - 6, v: [540, 960, 1], len: 28 }],
   says: [
     { say: "Dawn on", in: 0, out: 68, y: 470, size: 112, cut: true }, { say: "the open inbox.", in: 0, out: 68, y: 590, size: 112, cut: true },
     { say: "A young domain,", in: 72, out: 147, y: 470, size: 112 }, { say: "eager to be seen.", in: 109, out: 147, y: 590, size: 112 },
     { say: "He sends to", in: 148, out: T.all, y: 470, size: 112 }, { say: "the whole list.", in: 166, out: T.all, y: 590, size: 112 },
     { say: "at once.", in: [213, 220], out: T.plain, y: 1240, size: 112 },
-    { say: "The spam filter", in: 271, out: T.shut, y: 410, size: 112 }, { say: "is always watching.", in: 298, out: T.shut, y: 530, size: 112 },
+    { say: "The spam filter", in: 271, out: 336, y: 410, size: 112 }, { say: "is always watching.", in: 298, out: 336, y: 530, size: 112 },
+    { say: "for the one", in: 337, out: T.shut, y: 410, size: 112 }, { say: "that rushes.", in: 337, out: T.shut, y: 530, size: 112 },
     { say: "The older ones", in: T.day + 4, out: 505, y: 440, size: 112 }, { say: "know better.", in: 459, out: 505, y: 560, size: 112 },
     { say: "Separate domains.", in: 511, out: 551, y: 470, size: 112 },
-    { say: "Slowly.", in: T.slow, out: T.reply, y: 470, size: 112 },
-    { say: "A reply.", in: 592, out: 630, y: 470, size: 112 },
-    { say: "Remarkable.", in: 632, out: 657, y: 470, size: 112 },
-    { say: "keeps the herd together.", in: 696, out: 736, y: 1040, size: 76 },
+    { say: "Slowly.", in: T.slow, out: T.reply, y: 470, size: 112, cut: true },
+    { say: "A reply.", in: 592, out: 634, y: 470, size: 112 },
+    { say: "Remarkable.", in: 636, out: 662, y: 470, size: 112, cut: true },
+    { say: "keeps the herd together.", in: 690, out: 736, y: 1040, size: 76 },
     { say: "Start free at mailinfra.co", in: T.end + 2, out: 840, y: 1040, size: 76 },
-    { say: "Pay only when it works.", in: 758, out: 840, y: 1140, size: 60 },
+    { say: "Pay only when it works.", in: 758, out: 840, y: 1140, size: 76 },
   ],
   reads: [
-    { word: "All", p: ALL, from: T.all + 13, to: T.plain }, { word: "spam", p: SPAM, from: T.spam + 20, to: T.dawn, intact: T.close },
+    { word: "All", p: ALL, from: T.all + 13, to: T.plain }, { word: "spam", p: SPAM, from: T.spam + 20, to: T.dawn, intact: T.close + 1 },
     { word: "Mailinfra", p: NAME, from: T.dot + 14, to: 840 },
   ],
   bed: [
@@ -120,11 +131,12 @@ export const film: Film = {
     { f: 2, s: "air", len: 40, db: -34 }, { f: T.young + 7, s: "pluck", note: "A4", db: -28 }, { f: T.hop + 15, s: "tap", note: "D5", db: -24 }, { f: T.hop2 + 12, s: "tap", note: "D5", db: -27 },
     { f: T.send + 2, s: "draw", note: "D4", to: "A4", len: 34, db: -29 }, { f: T.all + 7, s: "deep", note: "D2", db: -17 },
     { f: T.plain + 8, s: "air", len: 24, db: -31 },
-    { f: 297, s: "tick", note: "D5", db: -28 }, { f: 332, s: "tick", note: "D5", db: -28 }, { f: T.rush + 6, s: "tap", note: "D5", db: -23 },
+    { f: 296, s: "tap", note: "D5", db: -29 }, { f: 309, s: "tap", note: "D5", db: -30 }, { f: 336, s: "tap", note: "D5", db: -31 }, { f: T.rush + 8, s: "tap", note: "D5", db: -23 },
     { f: T.shut + 5, s: "rim", db: -22 }, { f: T.spam + 13, s: "tom", note: "D3", db: -20 }, { f: T.close + 5, s: "thud", note: "D2", db: -17 },
-    { f: T.dawn + 12, s: "air", len: 34, db: -28 }, { f: T.herd + 14, s: "tap", note: "D3", db: -27 },
-    { f: T.apart + 20, s: "tap", note: "A3", db: -28 }, { f: T.apart + 25, s: "tap", note: "D4", db: -29 }, { f: T.apart + 30, s: "tap", note: "F#4", db: -30 },
-    { f: T.reply + 19, s: "tap", note: "D5", db: -27 }, { f: T.reply + 33, s: "pluck", note: "A4", db: -26 }, { f: T.stir + 1, s: "glass", note: "D5", db: -29 },
-    { f: T.home + 12, s: "tap", note: "A3", db: -27 }, { f: T.name + 14, s: "tap", note: "D3", db: -24 }, { f: T.dot + 12, s: "pluck", note: "D5", db: -24 }, { f: T.wink + 16, s: "tap", note: "D5", db: -29 },
+    { f: T.dawn + 12, s: "air", len: 34, db: -28 },
+    ...[0, 1, 2, 3, 4].map((n) => ({ f: T.day + 17 + n * BEAT, s: "tick", note: "A3", db: -27 - n * 0.8 })),       // one, a gap, one
+    { f: T.apart + 12, s: "tap", note: "D3", db: -29 }, { f: T.apart + 28, s: "tap", note: "A3", db: -30 },
+    { f: T.stir, s: "pluck", note: "D5", db: -23 },
+    { f: T.home + 18, s: "tap", note: "A2", db: -24 }, { f: T.name + 9, s: "tap", note: "D3", db: -22 }, { f: T.dot + 6, s: "pluck", note: "A4", db: -24 }, { f: T.wink + 16, s: "tap", note: "D5", db: -29 },
   ],
 };

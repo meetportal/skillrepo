@@ -65,6 +65,15 @@ export const band = ({ head, path, n = 40, rows: k = 3, gap = 23, dot = gap * 0.
     return { x, y: path(x, f) + row * gap * 0.9, r: dot, c };
   },
 });
+/** One, a gap, one: from `head` a dot leaves every `beat` frames and goes on alone at `pace` pixels a frame, for `run` pixels. at: the first leaves; until: none leaves after this frame.
+ *  Patience, a dose, a drip. With a negative pace they come in. Sound: a tick on at + n * beat. */
+export const release = ({ head, y, at, until = 1e9, beat = 25, pace = 5.2, run = 1100, dot = 13, c }: { head: (f: number) => number; y: number | ((x: number, f: number) => number); at: number; until?: number; beat?: number; pace?: number; run?: number; dot?: Num; c?: string }): Layout => {
+  const n = Math.ceil(run / Math.abs(pace * beat)) + 1;
+  return { n, gap: Math.abs(pace * beat), name: "release", at: (i, f) => {
+    const born = at + (Math.floor((f - at) / beat) - i) * beat, on = born >= at && born <= until, x = on ? head(born) + pace * (f - born) : head(f);
+    return { x, y: typeof y === "number" ? y : y(x, f), r: on && Math.abs(x - head(born)) < run ? num(dot, f) * lin(f, born, born + 5) : 0, c };
+  } };
+};
 /** Several layouts as one. */
 export const join = (...ls: Layout[]): Layout => {
   const from: [Layout, number][] = ls.flatMap((l) => Array.from({ length: l.n }, (_, i) => [l, i] as [Layout, number]));
@@ -349,8 +358,8 @@ export const curveAt = (c: Curve, t: number) => (c === "hand" ? hand(t, 0, 1) : 
 export type Order = "all" | "left" | "right" | "up" | "down" | "out" | "in" | "chance" | ((d: Dot, i: number) => number);
 /** at: first dot leaves. len: way of one dot; 0 is a cut, for the frame on which a flood becomes the ground (same frame as in `looks`). spread: frames between first and last departure. bend: how far the way bows, as a share of its length.
  *  own: dots keep their number instead of taking the shortest way (only for layouts whose dots mean the same thing, such as two grids of one size).
- *  under: dots do not travel, they sink into the ground where they are and come up in the new place. For a word that gives way to a field. */
-export type Turn = { at: number; to: Layout; len?: number; spread?: number; order?: Order; bend?: number; curve?: Curve; about?: [number, number]; own?: boolean; under?: boolean };
+ *  under: dots do not travel, they sink into the ground where they are and come up in the new place. For a word that gives way to a field. A function says it for some of the dots, by their new place. */
+export type Turn = { at: number; to: Layout; len?: number; spread?: number; order?: Order; bend?: number; curve?: Curve; about?: [number, number]; own?: boolean; under?: boolean | ((to: Dot) => boolean) };
 export type StarKey = { at: number; len?: number; curve?: Curve; bend?: number; x?: number; y?: number; r?: number; c?: string; h?: number; home?: boolean; to?: (f: number) => Partial<Dot> };
 /** One dot that is followed. near: the dot of `start` nearest to this point. It belongs to the mass until its first key, and again after a key with home: true. twin: the mass keeps a dot in its place, so that a dense field shows no hole. */
 export type Star = { near?: [number, number]; i?: number; keys: StarKey[]; twin?: boolean };
@@ -407,7 +416,7 @@ const neighbours = (a: Dot[], k: number): number[][] => {
   });
 };
 
-type Step = { turn: Turn; layout: Layout; place: Int32Array; wait: Float32Array; rise?: Float32Array; end: number };
+type Step = { turn: Turn; layout: Layout; place: Int32Array; wait: Float32Array; rise?: Float32Array; sink?: Uint8Array; end: number };
 type Plan = { first: Layout; steps: Step[]; stars: number[] };
 const plans = new WeakMap<Film, Plan>();
 const planOf = (film: Film): Plan => {
@@ -420,12 +429,13 @@ const planOf = (film: Film): Plan => {
     const place = turn.own ? Int32Array.from({ length: film.dots }, (_, i) => i) : assign(from, dotsOf(layout, end));
     const o = turn.order ?? "out", [cx, cy] = turn.about ?? [540, 820];
     const measure = (list: Dot[]) => list.map((d, i) => typeof o === "function" ? o(d, i) : o === "left" ? d.x : o === "right" ? -d.x : o === "up" ? -d.y : o === "down" ? d.y : o === "out" ? Math.hypot(d.x - cx, d.y - cy) : o === "in" ? -Math.hypot(d.x - cx, d.y - cy) : o === "chance" ? chance(i, 5) : 0);
-    const key = measure(from), goal = turn.under ? measure(Array.from(place, (q) => layout.at(q, end))) : [];
+    const key = measure(from), there = turn.under ? Array.from(place, (q) => layout.at(q, end)) : [], goal = measure(there), under = turn.under;
+    const sink = Uint8Array.from(there, (d) => (typeof under === "function" ? (under(d) ? 1 : 0) : 1));
     let lo = Infinity, hi = -Infinity;
     for (const k of [...key, ...goal]) { lo = Math.min(lo, k); hi = Math.max(hi, k); }
     const wait = (k: number) => (hi > lo ? ((k - lo) / (hi - lo)) * spread : 0);
-    const rise = turn.under ? Float32Array.from(goal, wait) : undefined;
-    plan.steps.push({ turn, layout, place, end, rise, wait: Float32Array.from(key, (k, i) => (rise ? Math.min(wait(k), rise[i]!) : wait(k))) });
+    const rise = under ? Float32Array.from(goal, wait) : undefined;
+    plan.steps.push({ turn, layout, place, end, rise, sink, wait: Float32Array.from(key, (k, i) => (rise && sink[i] ? Math.min(wait(k), rise[i]!) : wait(k))) });
   }
   plan.stars = (film.star ?? []).map((s) => {
     if (s.i !== undefined) return s.i;
@@ -454,7 +464,7 @@ const massAt = (plan: Plan, f: number, n: number): Dot[] => {
       const raw = clamp((f - s.turn.at - s.wait[i]!) / Math.max(1e-6, s.turn.len ?? 24));
       if (raw <= 0) continue;
       const b = s.layout.at(s.place[i]!, f);
-      if (s.turn.under) { const up = clamp((f - s.turn.at - s.rise![i]!) / Math.max(1e-6, s.turn.len ?? 24)); d = raw < 0.5 ? { ...d, r: d.r * (1 - 2 * raw) } : { ...b, r: b.r * Math.max(0, 2 * up - 1) }; continue; }
+      if (s.sink?.[i]) { const up = clamp((f - s.turn.at - s.rise![i]!) / Math.max(1e-6, s.turn.len ?? 24)); d = raw < 0.5 ? { ...d, r: d.r * (1 - 2 * raw) } : { ...b, r: b.r * Math.max(0, 2 * up - 1) }; continue; }
       const t = curveAt(s.turn.curve ?? "settle", raw), way = mixDot(d, b, t), bow = (s.turn.bend ?? 0) * Math.sin(Math.PI * clamp(t));
       if (bow) { way.x += -(b.y - d.y) * bow; way.y += (b.x - d.x) * bow; }
       d = way;
