@@ -7,7 +7,7 @@ const dot = dotOf({ face }, night, 6);
 
 /** A library that closes: every light of the kit once, 19 seconds. Data only. */
 export const film: Film = {
-  id: "starter-soft-light", frames: 570, rest_from: 500, face,
+  id: "starter-soft-light", frames: 570, rest_from: 490, face,
   room: [
     { at: 0, wall: "#6E6068", face: "#FFF6E6", ink: "#1D2226", dark: "#22304F", ambient: 0.05, eye: 1.7 },
     { at: T.sun, wall: "#B9B4A8", dark: "#5A6070", ambient: 0.12, eye: 1.3, len: 30 }, { at: T.slit, wall: "#54484F", dark: "#22304F", ambient: 0.05, eye: 1.7, len: 20 },
