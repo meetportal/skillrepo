@@ -216,11 +216,14 @@ export const halves = (w: number, h: number, n = 3): Fold[] => ([
   { name: "mid", line: [[0, h / 4], [w, h / 4]], side: [w / 2, h / 2 - 1], dir: "under" },
   { name: "leaf", line: [[w / 2, 0], [w / 2, h]], side: [w, h / 8], dir: "under" },
 ] as Fold[]).slice(0, n);
-/** A pleat that swallows the band from y0 to y1: `tuck` and `back`, always moved together. What was under the band closes up to what was above it. */
-export const pleat = (w: number, y0: number, y1: number): Fold[] => { const m = (y0 + y1) / 2; return [
-  { name: "back", line: [[0, m], [w, m]], side: [w / 2, y1 + 9999], dir: "over" },
-  { name: "tuck", line: [[0, y0], [w, y0]], side: [w / 2, y0 + 1], dir: "under", carry: ["back"] },
-]; };
+/** A pleat that swallows the band from y0 to y1: `tuck` and `back`, always moved together. What was under the band closes up to what was above it. `upright`: the band runs from x0 to x1 and w is the height of the sheet. */
+export const pleat = (w: number, y0: number, y1: number, way: "level" | "upright" = "level"): Fold[] => {
+  const m = (y0 + y1) / 2, p = (along: number, at: number): P2 => (way === "level" ? [along, at] : [at, along]);
+  return [
+    { name: "back", line: [p(0, m), p(w, m)], side: p(w / 2, y1 + 9999), dir: "over" },
+    { name: "tuck", line: [p(0, y0), p(w, y0)], side: p(w / 2, y0 + 1), dir: "under", carry: ["back"] },
+  ];
+};
 /** A letter that is its own envelope. `side` width folded in left and right, `flap` its length as a share of the closed width, `over` 1 lets the pocket end exactly at the flap's crease. Folds in order: `sideL`, `sideR`, `cornerL`, `cornerR` (the top becomes a point), `pocket`, `flap`. Best on a sheet 1.4 to 1.7 times as high as wide; size and middle of the closed letter come from `letterBox(w, h)`. The outside shows the back colour; turn it (turn: 180) for a plain front to write on. */
 export const letter = (w: number, h: number, o: { side?: number; flap?: number; over?: number } = {}): Fold[] => {
   const s = o.side ?? w * 0.1, W = w - 2 * s, top = W * (o.flap ?? 0.47), y1 = top + ((h - top) / 2) * (o.over ?? 1.012), inset = Math.min(W * 0.44, top * 0.95);

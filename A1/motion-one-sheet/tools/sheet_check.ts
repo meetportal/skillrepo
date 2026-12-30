@@ -30,6 +30,12 @@ for (const name of names) {
     if (!film.sounds.some((s) => s.f >= m.at - 2 && s.f <= m.at + (m.len ?? 16) + 3)) note.push(`${who}: the fold at ${m.at} has no sound`);
   }
 }
+// prints that lie beside the paper, line distances given in pixels
+for (const p of [...film.says, ...(film.marks ?? [])]) {
+  try { inkOf(film, p); } catch (e) { fault.push((e as Error).message + ". With `side: \"back\"` x runs over the whole flat width"); }
+  if ("say" in p && (p.lead ?? 1) > 4) fault.push(`"${p.say}": lead is a multiple of the size (1.1), not pixels`);
+}
+if (fault.some((q) => q.startsWith("no paper"))) { console.log(fault.map((q) => "FAULT " + q).join("\n")); process.exit(1); }
 // 2. the words: when can they really be read
 const lum = (c: string) => { const v = [1, 3, 5].map((i) => { const x = parseInt(c.slice(i, i + 2), 16) / 255; return x <= 0.04 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * v[0]! + 0.7152 * v[1]! + 0.0722 * v[2]!; };
 const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x! + 0.05) / (y! + 0.05); };

@@ -1,6 +1,6 @@
 import { Film, letter, letterBox, pleat } from "../kits/one-sheet";
 
-/** A library card, sixteen seconds: a pleat takes two lines away, the sheet becomes a letter and is stamped. */
+/** A library card, eighteen seconds: a pleat takes two lines away, the sheet becomes a letter and is stamped. */
 const W = 820, H = 1320;
 const T = { open: 34, tuck: 132, flat: 236, sides: 266, corners: 280, pocket: 294, flap: 312, turn: 336, stamp: 364, end: 540 };
 const box = letterBox(W, H), all = ["sideL", "sideR", "cornerL", "cornerR", "pocket", "flap"];

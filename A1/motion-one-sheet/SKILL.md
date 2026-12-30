@@ -28,7 +28,7 @@ Examples: `reels/252-english-one-sheet` (a safety card whose pleat rewrites its 
 | Thing | Value |
 |---|---|
 | Sheet on screen | 730 to 960 px wide at rest; a closed card 900 by 400, an open one up to 760 by 1100 |
-| Sheet in its own pixels | 720 to 860 wide; scale `s` 0.8 to 1.4 |
+| Sheet in its own pixels | 720 to 860 wide, a level one up to 1200; scale `s` 0.8 to 1.5; only the size on screen counts |
 | Centre | x 540, y 820 (the app covers the bottom third) |
 | Panels | equal, or on one row height; every later form uses the same creases if it can (252: rows of 240, letter folds on rows) |
 | Margins | 55 to 65 of 760, the same left and right; type hangs left on the open sheet, centred on the letter |
@@ -41,10 +41,11 @@ Examples: `reels/252-english-one-sheet` (a safety card whose pleat rewrites its 
 
 - A fold: 13 to 17 frames, a big one 18 to 22, a slow and meant one 32 to 44 with `curve: "hand"`. Lifted fast to upright, then the air holds it. Closed, the crease springs back 3 percent; opened, it keeps 2.
 - Several folds of one form follow each other by 5 to 8 frames; earlier folds must be nearly done when a later one runs across them. A pleat is two folds in one move.
-- The sheet slides so that what is visible stays centred: a pose key with `on` (the sheet point that sits at x, y) on the same frame as the fold, 4 to 6 frames longer.
+- The sheet slides so that what is visible stays centred: a pose key with `on` (the sheet point that sits at x, y) on the same frame as the fold, 4 to 6 frames longer. When it also grows, start `s` 8 frames later in a key of its own; keys for different values may overlap.
 - Rest: 24 frames after each opening; silent words 10 frames plus 6 per word. One run of quick folds per film (four in 40 frames, 252 from 506).
 - A fall: 26 to 34 frames with `drift`. A turn: 16 to 22. Leaving: 12 to 15 with `curve: "fall"`. No wobble, nothing hovers for ever, except a plane.
 - The camera moves twice or three times: to small print, to one word. It may crop large words only when the small one is the point.
+- Ten seconds hold one fold that matters, one stamp or turn, and about 15 words.
 - First 12 frames: the sheet arrives, or a corner lifts. Last 20: a panel breathes and lies down (`to: 0.07`, then back), a tap, a crease that settles.
 
 ## From a line of copy to a picture
@@ -108,7 +109,7 @@ Taken by the example films, do not repeat as a signature: the sentence rewritten
 - Ground first: a strong flat colour with a name (sea teal, terracotta, plum, moss, slate). Paper warm and near white. The back is the ground's opposite and the brightest thing. Ink is a very dark tone of the ground, never black.
 - One face for the film. `besley` (Clarendon, sure of itself), `literata` (book, calm), `aleo` (slab, friendly). Weight 600 to 700. Large words are tightened by the kit; look at each at full size and set `pairs: { "Yo": -0.03 }`.
 - Another face: `tools/type_outlines.py` makes the outline file from a variable woff2; add it with `addFace("name", json)`, licence into `studio/public/fonts`.
-- Sound is only paper: `sheet` while a panel is in the air (starts 1 frame after the move), `crease` when it closes (2 to 4 frames before the move ends), `pat` when the whole thing lies down, `tear`, `stamp` with `ink` 7 frames later. Give the creases notes of one chord that climbs; the bed changes chord on the turn and is away for the joke. No voice: folds on a pulse of 16 to 18 frames, a motif of three creases that returns, a rest before the turn.
+- Sound is only paper: `sheet` while a panel is in the air (starts 1 frame after the move), `crease` when it closes (2 to 4 frames before the move ends), `pat` when the whole thing lies down, `tear`, `stamp` with `ink` 7 frames later. Give the creases notes of one chord that climbs; the bed changes chord on the turn and is away for the joke; about -36 dB under a voice, -43 without one. No voice: folds on a pulse of 16 to 18 frames, a motif of three creases that returns, a rest before the turn.
 
 ## Voice
 
@@ -130,7 +131,7 @@ Honest times on 4 cores without a graphics card: check 1 s, 12 stills 15 s, a dr
 cd A1/motion-one-sheet        # from the root of the repository
 (cd studio && bun install)
 python3 -m venv .venv && .venv/bin/pip install -q numpy scipy pillow opencv-python-headless fonttools brotli uharfbuzz
-export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1)   # empty is fine: Remotion fetches its own
+export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1)   # again in every new shell; empty: Remotion fetches its own
 
 # every form on one sheet
 (cd studio && SCALE=0.8 node stills.mjs src/v4/kits/one-sheet/gallery.ts OneSheetGallery /tmp/g 20,60,110)
@@ -147,7 +148,7 @@ tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>  
 # after a change of sound only: the same line with `encode` at the end
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
 .venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4
-ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=170:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg
+ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=170:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg   # from a final: scale=170:-1:in_color_matrix=bt709,format=rgb24
 ```
 Exit code 1 of a check means a line that starts with FAULT.
 
@@ -169,7 +170,7 @@ export const film: Film = {
 - **Fold**: `{ name, line: [[x, y], [x, y]], side: [x, y], dir }`. The line lies on the sheet *as folded so far*; `side` is any point on the part that moves; `dir` `over` towards us, `under` behind. More: `only: [x0, y0, x1, y1]` one layer, by its place on the flat sheet; `carry: ["back"]` takes panels along whole; `bend` degrees of curl; `max` angle that counts as closed; `quiet` no hairline; `free` stands in the air (planes).
 - **Moves**: `to` 1 closed, 0 open, 0.5 upright. `curve`: `lift` (default), `hand`, `glide`, `soft`, `fall`, `cut`. `flat: true` no springing back. The first move of a closed film: `at: 0, curve: "cut"`. Open in the reverse order, or all in one move.
 - **Poses** name only what changes: `x y on rot s lift tip turn len curve`. The default curve is `glide`. `live: (f, rest) => ({ ... })` for motions that keys cannot say; return `{}` outside their frames.
-- **says**: `x`, `y` in sheet pixels, `y` is the baseline of the first line (`\n` and `lead` for more). `side: "back"` as read after `turn: 180`. `seen: ["pocket", "flap"]`: x, y are meant on the sheet as it lies when these folds are closed; the kit finds the panel, the side and the direction. `in`, `out`, `how: "stamp" | "write"`, `rot`, `color` (a name of `look` or hex), `last` (frame of the last spoken word), `set: true` (may be cut or tiny), `within: "stub"`.
+- **says**: `x`, `y` in sheet pixels, `y` is the baseline of the first line (`\n` for more, `lead` their distance as a multiple of `size`, 1.1). `side: "back"` as read after `turn: 180`. `seen: ["pocket", "flap"]`: x, y are meant on the sheet as it lies when these folds are closed; the kit finds the panel, the side and the direction; with `side: "back"` x is measured from the right edge of the flat sheet. It prints on one panel; a word over the edge of a pleat is printed twice, once for each panel, both `set: true`. `in`, `out`, `how: "stamp" | "write"`, `rot`, `color` (a name of `look` or hex), `last` (frame of the last spoken word), `set: true` (may be cut or tiny, not checked), `within: "stub"`.
 - **marks**: `rule x y w h`, `box x y w h r line`, `ring x y r line`, `disc x y r`, `holes from to r gap`, `path d x y s`; same extras as says.
 - **more**: further sheets by name, each `{ show: [from, to], sheet, forms, acts, moves, poses, live }`. Draw each with `<Sheet name="stub">`; order in the JSX is depth.
 - **lens**: `{ at, v: [x, y, zoom], len, curve }`; x, y is the world point in the middle of the picture.
@@ -187,7 +188,7 @@ export const film: Film = {
 |---|---|---|
 | `card(w, h, n, dir)` | `p1` lowest .. | under: the top panel is the cover; over: its back is |
 | `zigzag(w, h, n)` | `z3 z2 z1` | one move for all |
-| `pleat(w, y0, y1)` | `back tuck` | one move; the band from y0 to y1 disappears |
+| `pleat(w, y0, y1)` | `back tuck` | one move; the band from y0 to y1 disappears; `pleat(H, x0, x1, "upright")` takes a piece out of one line ("Ten minutes or" becomes "Tenor") |
 | `gate(w, h)` | `left right` | meet in the middle |
 | `quarter(w, h)` | `across down` | |
 | `halves(w, h, n)` | `low mid leaf` | 1, 2, 4, 8 fields, opened last first |
@@ -197,7 +198,7 @@ export const film: Film = {
 | `page(x, h, { bend, from })` | `page` | turns about the upright line x |
 
 Two halves: `const [a, b] = cut(rect(W, H), { y: 340 }, { holes: 28, r: 7 })`, one `outline` each in `more`, both with the pose the whole had, `show` from the frame of the tear. `live: (f, rest) => (f < at ? {} : tearOff(f, at, rest, [W, 340], { to: [80, -1300] }))`; the corner is the last hole that holds. `shift(folds, dx, dy)` moves a ready form to a half.
-A stamped block with a word in it: a mark `{ kind: "path", d: slab(x, y, w, h, rot, { r, line }), how: "stamp", in }` and a say with `on: "<colour of the block>"` for the contrast check; `wear: 0` for even ink. `over: true` on a say printed across creases on purpose. `fit(text, width, max, { font, wght })` gives the size for a width.
+A stamped block with a word in it: a mark `{ kind: "path", d: slab(x, y, w, h, rot, { r, line }), how: "stamp", in }` and a say with `on: "<colour of the block>"` for the contrast check; `wear: 0` for even ink. `over: true` on a say printed across creases on purpose; it must still be readable whole once. `fit(text, width, max, { font, wght })` gives the size for a width.
 Others: `blend(poseA, poseB, t)` to hand a `live` motion over without a jump, `drift(f, at, len, rest, high)`, `flight(points, f, at, len)` with points `{ x, y, s, roll, lift }` in world pixels, `tap(f, at, px)` for `lift`, `spotOf(film, f, [x, y], name)` world place of a sheet point, `solve(film, f)`, `tint(a, b, t)`, all curves as `(f, at, len)`.
 
 ## Checks and traps
@@ -216,6 +217,6 @@ Others: `blend(poseA, poseB, t)` to hand a `live` motion over without a jump, `d
 
 ## Other subjects
 
-- **A choir, "One voice is missing."** A programme with four panels: soprano, alto, tenor, and an empty one. It shuts to a square; the empty panel is now the cover. The other side: "Tuesdays, the old school." Moss, cream, pale pink; Literata.
+- **A village pool, "Closed for winter."** A notice of four rows: Closed / until the water / is warm / again. A pleat takes the middle: "Closed again." Opened once more by the first sun, it turns over: "In." Moss, cream, pale pink; Literata.
 - **A repair cafe, "Do not throw it away."** A form is crossed by a fold, folded small, dropped. It lies there; a corner lifts. Opened again, the folds have joined "Throw" and "it to us". Slate, bone, mustard; Aleo.
 - **A night train, "Sleep through the border."** A ticket with a stub. The stub is torn by nobody at a quiet moment; the longer half turns over and is a bed sheet with one word, "Good morning." Plum, ivory, brass; Besley.
