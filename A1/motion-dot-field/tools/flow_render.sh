@@ -23,7 +23,7 @@ piece() {
 }
 # One bundle for all pieces: three bundlers at once on one cache can hang. Pieces of an earlier run must not be joined in.
 rm -f "${out:?}/${id:?}_$mode"[012].mp4 "$raw"
-bundle="${out:?}/${id:?}_bundle"; trap 'rm -rf "${bundle:?}"' EXIT
+bundle="${out:?}/${id:?}_bundle"; rm -rf "${bundle:?}"; trap 'rm -rf "${bundle:?}"' EXIT
 node bundle.mjs "$entry" "$bundle" > "$out/${id}_bundle.log" 2>&1 || { cat "$out/${id}_bundle.log" >&2; exit 1; }
 pids=(); parts=3; step=$(( (n + parts - 1) / parts )); : > "$out/${id}_$mode.txt"
 for ((k = 0; k < parts; k++)); do
