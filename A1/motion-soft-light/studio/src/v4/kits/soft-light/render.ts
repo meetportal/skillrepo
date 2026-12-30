@@ -98,17 +98,18 @@ export const paint = (film: Film, f: number, ctx: CanvasRenderingContext2D) => {
         continue;
       }
       let reach = 0; for (const x of [box[0], box[2]]) for (const y of [box[1], box[3]]) { const q = shadowOf(s, x, y, lift); reach = Math.max(reach, Math.hypot(q.dx, q.dy)); }
-      // The body of a letter throws one closed shadow: copies 2 px apart, in a few bands that get softer with their distance from the wall
-      const N = Math.max(1, Math.min(5, Math.ceil(reach / 14))), kind = s.light.kind, sub = Math.max(2, Math.min(18, Math.ceil(reach / N / 2)));
+      // The body of a letter throws one closed shadow: copies 2 px apart, in a few bands that get softer with their distance from the wall.
+      // The bands overlap and are all equally dark, or their borders would show
+      const N = Math.max(1, Math.min(5, Math.ceil(reach / 14))), kind = s.light.kind, sub = Math.max(2, Math.min(28, Math.ceil((1.6 * reach) / N / 2)));
       const mx = (box[0] + box[2]) / 2, my = (box[1] + box[3]) / 2;
       for (let j = 1; j <= N; j++) {
-        const at1 = Array.from({ length: sub + 1 }, (_, n) => (lift * (j - 1 + n / sub)) / N).map((h) => (l: Letter): [number, number, number, number, number] => {
+        const at1 = Array.from({ length: sub + 1 }, (_, n) => (lift * Math.max(0, j - 1.6 + (1.6 * n) / sub)) / N).map((h) => (l: Letter): [number, number, number, number, number] => {
           if (kind === "disc" || kind === "cone") { const g = s.z / Math.max(20, s.z - h); return [hz * g, 0, hz * g, hox + s.x * (1 - g) * hz, hoy + s.y * (1 - g) * hz]; }
           const q = shadowOf(s, (l.x0 + l.x1) / 2, (l.y0 + l.y1) / 2, h);
           return [hz, 0, hz, hox + q.dx * hz, hoy + q.dy * hz];
         });
-        const blur = shadowOf(s, mx, my, (lift * (j - 0.3)) / N).blur, fade = 1 - 0.16 * ((j - 1) / N);
-        stamp(b, ls, at1, ((blur + soft) * hz) * 0.6, (i, v) => { v *= fade; if (v > occ[i]!) occ[i] = v; }, at);
+        const blur = shadowOf(s, mx, my, (lift * (j - 0.3)) / N).blur;
+        stamp(b, ls, at1, ((blur + soft) * hz) * 0.6, (i, v) => { if (v > occ[i]!) occ[i] = v; }, at);
       }
     }
     const [r, g, bl] = s.rgb.map((v) => v * s.p) as [number, number, number], q = b.q;

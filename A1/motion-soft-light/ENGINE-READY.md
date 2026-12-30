@@ -22,3 +22,5 @@ Names are as in `ENGINE-PLAN.md`. Learned while building:
 - A warm lamp on a green or blue wall goes olive. Warm or neutral walls stay clean.
 - Contrast near a lamp falls because the wall is bright too: a darker wall helps more than more light.
 - Lead film (258) uses: hanging lamps on cords, brick wall, night blue dark, face `jost`. Please use the window, the day and another face and wall.
+
+Later: shadows no longer show bands (merge `render.ts`), a later key may name a value for the first time, `light_check` finds one frame jumps and the safe area.

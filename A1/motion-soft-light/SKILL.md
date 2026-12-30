@@ -25,7 +25,8 @@ Examples: `reels/258-english-soft-light` (one lamp for everything goes out; five
 4. **The light does the acting.** Before you move a word, ask whether the light can move instead.
 5. **Dark is a colour.** Warm lamp, cool rest (`dark`), never black, except for a second in which it is meant.
 6. **At least 60 percent of the frame is only wall.**
-7. **Light changes slowly, switches change at once.** A lamp that glides takes 24 to 40 frames, a day at least 60, a switch 1 to 3.
+7. **The first 12 frames move**: a swing, a patch on its way, a dimmer.
+8. **Light changes slowly, switches change at once.** A lamp that glides takes 24 to 40 frames, a day at least 60, a switch 1 to 3.
 
 | Thing | Value |
 |---|---|
@@ -82,7 +83,7 @@ Use each once in a film.
 | Beam has the shape of a word | addressed, exact | focus 20 | `as: "cast"`, `by`, `focus` |
 | Slit opens under a door | someone is there, a chance | 5 | `kind: "slit"`, `how: "led"` |
 | Spot finds a word | this one, chosen | 30 | `kind: "cone"` with keys for `x` |
-| A window writes the word, or takes it | only true in the light | 20 to 40 | `as: "ink"`, `within: "<window>"`, key `h` from 14 to full |
+| A window writes the word, or takes it | only true in the light | 20 to 40 | `as: "ink"`, `within: "<window>"`, key `h` from 14 to full; one low window for every line (`h` up to 1.3 of the letter size; above 0.9 the whole word is there). In a tall window let each word `grow` when the light is there |
 | Out of the blur, letter by letter | understanding, waking | 14 a letter, 1.2 apart | `how: "focus"`, `step` |
 | All loses focus but one word | only this counts | 20 | `focus: [{ at: 0, v: 0 }, { at: 80, v: 14 }]` on the others |
 | Letters come out of the wall | something begins to matter | 16 | `how: "grow"` |
@@ -102,7 +103,7 @@ Taken by the example films, do not repeat as a signature: the lamp as the dot of
 
 ## Colour, type, sound
 
-- The wall is the palette. Under a lamp (`k` 2700) warm or neutral walls stay clean: brick `#6B3527`, plum `#4A3B45`, clay. Green and blue walls go olive under a warm lamp: give them `k` 4500 and more. For windows a pale wall `#D8CDB8` with painted letters.
+- The wall is the palette. Under a lamp (`k` 2700) warm or neutral walls stay clean: brick `#6B3527`, plum `#4A3B45`, clay. Green and blue walls go olive under a warm lamp: give them `k` 5000 and more and let `face` be the warm thing. For windows a pale wall `#D8CDB8` with painted letters.
 - `face` is the paint of raised letters, a warm white. `dark` tints what no lamp reaches; choose it opposite to the lamp. One accent at most: `color` on one word.
 - One typeface: `jost` (geometric, round dots, made for lamps), `newsreader` (light serif, morning, letters), `albert` (plain, modern). Light weights are safe because the letters have thickness. Another one: `tools/type_outlines.py`, then `addFace`.
 - Sound: a switch is a `click`, a cord a soft `tick`, a lamp that comes up a quiet `pluck`, a lamp that dies `click` and `deep` together, a glide `air`. The bed stops with the light and comes back on another chord.
@@ -110,7 +111,7 @@ Taken by the example films, do not repeat as a signature: the lamp as the dot of
 ## Steps
 
 1. States, copy, then the voice: `tools/voice_lines.py` cuts whole lines from recorded tracks, `tools/voice_onsets.py` gives the word starts. Without a voice: a slow pulse, one change every 45 to 70 frames.
-2. `new_reel.py` copies the starter with all its scenes: replace `T`, `room`, `lights`, `words`, `bed` and `sounds` in `film.ts` with your own; `index.tsx` and `entry.ts` stay. Put every frame into `T` in `film.ts` and use the names for lights, words, room and sounds.
+2. `new_reel.py` copies the starter with all its scenes: replace `T`, `room`, `lights`, `words`, `bed` and `sounds` in `film.ts` with your own; `index.tsx` and `entry.ts` stay; `reels/<id>/script.json` is a note for the voice, without one ignore it. Put every frame into `T` in `film.ts` and use the names for lights, words, room and sounds.
 3. Three stills at full size: first, turn, end. The wall colour is right or wrong here, not later.
 4. `light_check.ts` after every change (one second). Then the draft and a sheet of 6 frames a second.
 5. A fresh critic with stills, sheets and the rules above. Then the final, `band_check.py` on the Drive copy.
@@ -140,7 +141,7 @@ setsid nohup tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> 
 # after a change of sound only: the same line with `encode` at the end
 .venv/bin/python tools/band_check.py out/v4/final/<file name>-drive.mp4      # steps and dirt in the soft light after the encoder
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
-ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=180:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg       # 7 seconds a sheet, then -ss 7, 14, 21
+ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=180:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg       # 7 seconds a sheet, then -ss 7, 14, 21; ten seconds: -t 10 and tile=10x6
 ```
 
 A line that starts with FAULT means exit code 1. A voice goes into `studio/public/vo/<id>/` as `vo.wav`; `voice_lines.py reels/<id>/voice-cut.json --out studio/public/vo/<id>` makes it from recorded tracks that lie in folders of the same kind.
@@ -159,7 +160,7 @@ export const film: Film = {
 };
 ```
 
-**Keys** name only what changes. `at` is the start, `len` the frames, `curve`: `hand` (default), `glide` and `soft` (quick, long landing), `sag` (takes a load), `fall` (gone upwards), `even`, `cut`. In one key all values move together; two keys may overlap.
+**Keys** name only what changes. `at` is the start, `len` the frames, `curve`: `hand` (default), `glide` and `soft` (most of the way in the first third, long landing), `sag` (takes a load), `fall` (gone upwards), `even`, `cut`. In one key all values move together; two keys may overlap.
 
 **Lights.** `name kind keys power`, and:
 
@@ -167,16 +168,16 @@ export const film: Film = {
 |---|---|---|
 | `disc` | `x y z r k`; eclipse: `cover coverY` place of the cover, `coverR` its size, all in radii of the disc (away 9 or ±2.2; size 1; 0.85 in the middle leaves a ring) | `cord`, `swing`, `seen: false` hides the source |
 | `cone` | `x y` of the lamp, mostly above the words, `z`, `aim` 90 is down, `spread`, `soft` in degrees | |
-| `window` | `x y w h` of the patch, `dir` the way the light travels: 0 to 80 to the right and down, 100 to 180 to the left and down; `soft` and `far` edges, `tilt`, `long` shadow per px of lift | `cols rows bar slats` |
+| `window` | `x y w h` of the patch (x, y its middle), `dir` slants the patch and turns all shadows, the way the light travels: 0 to 80 to the right and down, 100 to 180 to the left and down; `soft` and `far` edges, `tilt`, `long` shadow per px of lift | `cols rows bar slats`; `bar` is px and stays when the patch gets small |
 | `slit` | `x y w`, `r` thickness, `z` how far it reaches over the floor | |
 
 All: `k` or `tint` (hex), `in` and `out` (frames in which it hangs there, lit or not), `gain` when several burn, `bounce` (0.1, what the room gives back). `power`: `{ at, to, how, len }` with `tungsten` (default; up 20, down 26 with afterglow), `dimmer`, `led`, `cut`, `flicker`, `trip`. The first key is usually `{ at: 0, to: 1, how: "cut" }`. A lamp that is not named in `power` before frame f is off.
 
 **Swing.** `{ at, dx, period, half, phase, hook }`: `phase: 90` lets go at the side, 0 is pushed from rest; `half` frames until half is left, 0 never stops. A list adds pushes.
 
-**Words.** `say in out x y size`, and `wght track pairs align lead lift color hide moves last loose dim`. x, y is the optical middle (with `align: "l"` the left edge). "\n" makes lines; a list instead: give every word `level: "Billing"` (any word of the list) and equal steps of y, so the baselines are evenly apart. `in` may be a list, one frame per word. `hide: [5]` leaves out signs by index, `moves: [{ at, dx, dy, len, curve }]` moves the line, `last` is the frame of the last spoken word. `as`: `raised` (default), `ink`, `cast`, `shade`; `cast` and `shade` need `by: "<light>"`, an `ink` word may live `within: "<window>"`. `how` and `go`: `light` (there, waits for light), `grow`, `focus`, `fade`. A word whose `out` is the end of the film stays.
+**Words.** `say in out x y size`, and `wght track pairs align lead lift color hide moves last loose dim`. x, y is the optical middle (with `align: "l"` the left edge). "\n" makes lines; a list instead: give every word `level: "Billing"` (any word of the list) and equal steps of y, so the baselines are evenly apart. `in` may be a list, one frame per word. `hide: [5]` leaves out signs by index, `moves: [{ at, dx, dy, len, curve }]` moves the line, `last` is the frame of the last spoken word. `as`: `raised` (default), `ink`, `cast`, `shade`; `cast` and `shade` need `by: "<light>"`, an `ink` word may live `within: "<window>"`. `how` and `go`: `light` (there, waits for light), `grow`, `focus`, `fade`. It takes 5 to 16 frames after `in`; leaving happens in the 9 to 12 frames before `out`. A word whose `out` is the end of the film stays.
 
-**Room.** `wall face ink dark ambient eye` as keys. **Lens**, rarely: `lens: [{ at, x, y, zoom, len }]`, x, y is the point in the middle of the picture; without it 540, 960, 1.
+**Room.** `wall face ink dark ambient eye` as keys. `rest_from` is the frame of the last information; from there to the end it takes 75 frames, with `--scene` a third of the film. **Lens**, rarely: `lens: [{ at, x, y, zoom, len }]`, x, y is the point in the middle of the picture; without it 540, 960, 1.
 
 **Sounds** `{ f, s, note, db, len, to, pan }`: `tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat`; `len` in frames for `air drag draw stretch`, `air` is centred on `f`; `to` a second note. A clear event -20, a detail -28. **Bed** `{ from, to, chord, db, fade, fall }`, two or three notes, -36. **grounds** is only read by the check: name and frame of every change of wall colour.
 
