@@ -88,7 +88,7 @@ export const sceneOf = (film: Film): Scene => {
   return scene;
 };
 
-export type Now = { id: number; ch: string; x: number; y: number; adv: number; row: number; para: string; size: number; o: number; scale: number; style: FaceStyle; glyph: Drawn; live: boolean };
+export type Now = { id: number; ch: string; x: number; y: number; adv: number; row: number; para: string; size: number; o: number; scale: number; /** on its way to its double, or lying on it */ meets: boolean; style: FaceStyle; glyph: Drawn; live: boolean };
 const spanAt = (s: Span[], f: number) => { for (let i = s.length - 1; i >= 0; i--) if (f >= s[i]!.from) return s[i]!; return undefined; };
 const placeOf = (s: Span, f: number) => {
   let x = s.x, y = s.y;
@@ -100,7 +100,7 @@ const placeOf = (s: Span, f: number) => {
 export const letterAt = (film: Film, id: number, f: number) => { const sc = sceneOf(film), s = spanAt(sc.spans[id]!, f) ?? sc.spans[id]![0]; if (!s) return undefined; const p = placeOf(s, Math.min(f, s.to)); return { ...p, adv: s.adv, size: s.size, row: s.row, live: f < s.to }; };
 
 export const lettersAt = (film: Film, f: number): Now[] => {
-  const sc = sceneOf(film), { chars, flights } = compile(film), out: Now[] = [];
+  const sc = sceneOf(film), { chars, flights, meets } = compile(film), out: Now[] = [];
   sc.spans.forEach((list, id) => {
     const ch = chars[id]!.ch; if (ch === " " || ch === "\n") return;
     for (const s of list) {
@@ -113,9 +113,11 @@ export const lettersAt = (film: Film, f: number): Now[] => {
         if (v.out) { const t = lin(f, v.f, v.f + v.len); dx += v.side * 1150 * t * t * (1.4 * t - 0.4); if (f >= s.to) o = 0; }
         else { const t = f - v.f, hit = 7; o = 1; dx += v.side * (t < hit ? 1150 * (1 - Math.max(0, t) / hit) : s.size * 0.34 * Math.sin((Math.PI * Math.min(11, t - hit)) / 11) * Math.exp(-(t - hit) / 9)); }
       }
+      let dy = 0, met = false;
+      for (const v of meets) { const k = v.ids.findIndex((g) => g.includes(id)); if (k < 0) continue; const t = glide(f, v.f, v.len) - glide(f, v.until, v.len); if (t <= 0) continue; met = true; const j = v.ids[k]!.indexOf(id), all = v.ids.map((g) => letterAt(film, g[j]!, f)!), me = all[k]!; dx += t * (all.reduce((q, w) => q + w.x, 0) / all.length - me.x); dy += t * (all.reduce((q, w) => q + w.y, 0) / all.length - me.y); if (k > 0 && t > 0.995) o = 0; }
       const st = sc.styles.get(s.para)!, p = placeOf(s, Math.min(f, s.to + (s.exit === "hop" ? 0 : 0)));
       const t = s.lift ? Math.sin(Math.PI * lin(f, s.lift.t, s.lift.t + s.lift.len)) : 0;
-      out.push({ id, ch, x: p.x + dx, y: p.y, adv: s.adv, row: s.row, para: s.para, size: s.size, o, scale: 1 + 0.05 * t, style: st, glyph: glyph(ch, st), live: f < s.to });
+      out.push({ id, ch, x: p.x + dx, y: p.y + dy, meets: met, adv: s.adv, row: s.row, para: s.para, size: s.size, o, scale: 1 + 0.05 * t, style: st, glyph: glyph(ch, st), live: f < s.to });
     }
   });
   return out;
@@ -165,7 +167,7 @@ export const caretAt = (film: Film, who: string, f: number) => {
   const q = keys[k]!, old = k > 0 && !q.jump ? spot(k - 1) : null;
   let { x, y } = cur;
   if (old && Math.abs(old.y - cur.y) < 2) x = mix(old.x, cur.x, settle(f, q.f - 0.5, 2.5));
-  const last = q.f, busy = play.busy[who]!.some(([a, b]) => f >= a - 2 && f <= b + 12), idle = f - last;
+  const last = q.f, busy = [...play.busy[who]!, ...play.quietly[who]!].some(([a, b]) => f >= a - 2 && f <= b + 12), idle = f - last;
   const beat = (idle - 16) % 34, blink = busy || idle < 16 ? 1 : beat < 14 ? 1 - lin(beat, 0, 2.5) : lin(beat, 14, 16.5);
   const room = play.seen[who]!.reduce((v, [a, b]) => Math.max(v, lin(f, a - 1, a + 2) * (1 - lin(f, b, b + 6))), 0);
   const held = play.sels.some((s) => s.by === who && f >= s.from && f < s.to);

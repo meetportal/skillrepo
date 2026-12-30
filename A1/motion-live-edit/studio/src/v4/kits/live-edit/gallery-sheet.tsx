@@ -26,14 +26,17 @@ export const cells: [string, Film][] = [
   cell("tint", "Yours and mine", [{ at: 40, by: "a", tint: "Yours" }, { at: 40, by: "b", tint: "mine" }]),
   cell("two people", "Bread wine", [{ at: 40, by: "a", type: " and", after: "Bread" }, { at: 44, by: "b", type: " for all", line: "x" }]),
   cell("undo", "Keep it", [{ at: 20, by: "a", cut: "Keep" }, { at: 66, by: "a", undo: 1 }]),
+  cell("send, put from", "Letter sent.", [{ at: 20, send: "sent." }, { at: 64, by: "a", put: "back.", from: "r", line: "x" }]),
+  cell("meet", "", [{ at: 56, meet: "Tea", until: 110, len: 24 }], { text: [{ id: "x", say: "Tea" }, { id: "y", say: "Tea", align: "r", width: 700 }] }),
+  cell("hide", "One word only", [{ at: 60, hide: "One word" }]),
   cell("camera on words", "Everything but the light is off", [], { view: [{ at: 0, to: "all" }, { at: 40, to: "light", zoom: 2.2 }] }),
 ];
 export const LiveEditGallery: FC = () => {
-  const f = useCurrentFrame(), W = 360, H = 320;
+  const f = useCurrentFrame(), W = 360, H = 274;
   return <AbsoluteFill style={{ backgroundColor: "#E4E1D3" }}><svg width={1080} height={1920}>
     {cells.map(([label, film], i) => <g key={label} transform={`translate(${(i % 3) * W} ${Math.floor(i / 3) * H})`}>
       <clipPath id={`c${i}`}><rect width={W} height={H} /></clipPath>
-      <g clipPath={`url(#c${i})`}><g transform="translate(18 -118) scale(0.315)"><Page film={film} f={f} /></g></g>
+      <g clipPath={`url(#c${i})`}><g transform="translate(18 -130) scale(0.315)"><Page film={film} f={f} /></g></g>
       <rect width={W} height={50} fill="#E4E1D3" />
       <rect x={0.5} y={0.5} width={W - 1} height={H - 1} fill="none" stroke="#B2B1A4" />
       <Letters text={label} x={20} y={36} style={{ ...styleIn(film), size: 22, wght: 600 }} fill="#26313A" />

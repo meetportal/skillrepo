@@ -83,6 +83,7 @@ Use each once. Not two films in a row with the same three.
 | What stays | the true sentence was always in it | 4 a word, rest 40 | `keep: "words\|words"` |
 | Lights up in reading order | listen | with the voice, `ats` | `pale: "*"`, then `light` |
 | Same words, then the difference | compare | 8 each, rest 24 | `pale`, `light`, `tint` |
+| Two become one | the same, agreement | 20 in, rest 10, 20 out | `meet: "Cold email", until: 609` |
 | Sent away, comes back changed | rejection, answer | 13 out, 6 empty, 7 in | `send`, `put` with `from` |
 | Note under the words | somebody reads along; the joke | 7 to open, rest 23 | `note`, `add` |
 | Two carets in one word | agreement | 3 to 5 a key, both at once | two `type` at one place: the right half starts a frame earlier |
@@ -92,7 +93,7 @@ Use each once. Not two films in a row with the same three.
 | Close-up of a word that is changed | the time, the point | 20 in, 24 out | `view` with `when` |
 | Somebody leaves | done; alone | 6 | `leave` |
 
-Taken by the example films, do not repeat as a signature: half words on two margins, `sent.` and `bounced.`, "Wrong window.", the brand written by two carets, the exclamation mark taken back (256). Taken palettes: shell pink, maroon, vermilion, bottle green (256); sage, forest, rust, blue (starter). From the references, never rebuild: a chosen word in a filled box on a red gradient; a white ruled card on black that is typed and emptied; one helper bubble at a small bar with cursors that bring parts; soft blots over a centred serif paragraph.
+Taken by the example films, do not repeat as a signature: half words on two margins, `sent.` and `bounced.`, "Wrong window.", two equal sentences that lie down on each other, the brand written by two carets, the exclamation mark taken back (256). Taken palettes: shell pink, maroon, vermilion, bottle green (256); sage, forest, rust, blue (starter). From the references, never rebuild: a chosen word in a filled box on a red gradient; a white ruled card on black that is typed and emptied; one helper bubble at a small bar with cursors that bring parts; soft blots over a centred serif paragraph.
 
 ## Six structures
 
@@ -168,9 +169,11 @@ A change of sound only: run `flow_sound.py`, then the render line with `encode` 
 | `keep`, `blot` | `keep: "Sorry.\|again.", len: 34`: the rest is covered; `how: "pale"` or `"hide"` instead |
 | `clear` | `clear: "words"` or `"*"` lifts strikes, marks, covers and tones |
 | `note`, `add` | `note: "Busy?", on: "busy", id: "n", out: 140`; `add: "\nReally?", to: "n"`; `under: false` puts it above, where you must leave room |
+| `meet` | `meet: "Tea", until: 90, len: 20`: every place where the word stands glides onto one spot; the words must be set alike; hide the rest |
 | `undo` | `undo: 1`: the last edit of anybody goes back |
 | `click`, `enter`, `leave`, `goto` | `click: "free"` pointer sets the caret; `enter: true, after: "free"` caret alone, also at a negative frame; `leave: true`; `goto: [700, 900], len: 20` the pointer waits there |
 
+- Any edit may have `tag: false`: the name is not shown for it, useful when two people write close together.
 - `view`: `{ at, to, zoom, len, y, when }`. `to`: words, `"#id"`, `"all"`, or `[x, y]` in the world of the text (column 90 to 990, first line at y 0). `when` is the frame on which the words are measured, needed when they are not yet there. `follow: "me"` keeps a caret in the middle. `curve: "cut"` jumps. Without `zoom` it fits.
 - `sounds`: keys, clicks, notes, drops are made from the edits. Add only what is yours: `{ f: 500, s: "glass", note: "D4", db: -30 }`; names in `tools/flow_sound.py`. `bed`: `[{ from: 0, to: 600, chord: ["D2", "A2", "F3"], db: -38, fade: 24 }]`. Under a voice `fx_db: 14`; `flow_sound.py` prints how far the effects lie under it, 13 to 16 dB is right.
 

@@ -40,7 +40,7 @@ play.snaps[0].paras.forEach((p: any) => { if (play.paras[p.id].tone !== "pale") 
 for (const d of play.done) {
   const a = film.edits[d.act];
   if (["type", "open", "split", "put"].includes(d.what) && d.ids.length) text(str(d.ids), d.ids, d.at, d.end, d.what !== "put");
-  if ((d.at < 0 && d.what !== "enter") || d.end > N) bad.push(`edit at ${d.at} (${d.what}) runs to ${Math.round(d.end)}, the film has ${N} frames`);
+  if ((d.at < 0 && !["enter", "hide", "pale"].includes(d.what)) || d.end > N) bad.push(`edit at ${d.at} (${d.what}) runs to ${Math.round(d.end)}, the film has ${N} frames`);
   if (!quiet) console.log(`${String(Math.round(d.at)).padStart(4)} to ${String(Math.round(d.end)).padEnd(4)} ${(d.by ?? "-").padEnd(8)} ${d.what.padEnd(7)} ${JSON.stringify(d.said).slice(0, 44).padEnd(34)} = ${d.stand}`);
   if (a.by && d.what === "select" && a.select && !film.edits.some((b: any) => b.by === a.by && b.at > a.at)) note.push(`the selection at ${a.at} is never let go`);
 }
@@ -49,7 +49,7 @@ for (const n of play.notes) { const end = n.keys[n.keys.length - 1].f, out = Mat
 const run = new Map<string, { n: number; f: number }>(), told = new Set<string>();
 const hit = (key: string, f: number, max: number, say: string) => { const r = run.get(key); const n = r && r.f === f - 2 ? r.n + 1 : 1; run.set(key, { n, f }); if (n * 2 > max && !told.has(key)) { told.add(key); (key.startsWith("name") ? note : bad).push(`${say} from frame ${f - n * 2 + 2}`); } };
 for (let f = 0; f < N; f += 2) {
-  const l = g.lettersAt(film, f).filter((q: any) => q.o > 0.5 && q.live && q.scale === 1 && g.toneOf(film, play.marks, q.id, q.para, f).hide < 0.5), z = g.cameraAt(film, f).z;
+  const l = g.lettersAt(film, f).filter((q: any) => q.o > 0.5 && q.live && !q.meets && q.scale === 1 && g.toneOf(film, play.marks, q.id, q.para, f).hide < 0.5), z = g.cameraAt(film, f).z;
   const cross = (q: any, b: number[]) => q.x + q.glyph.x1 > b[0]! + 2 && q.x + q.glyph.x0 < b[2]! - 2 && q.y + q.glyph.y1 > b[1]! + 2 && q.y + q.glyph.y0 < b[3]! - 2;
   const rows = new Map<number, any[]>(); l.forEach((q: any) => rows.set(q.row, [...(rows.get(q.row) ?? []), q]));
   const ks = [...rows.keys()].sort((a, b) => a - b);
