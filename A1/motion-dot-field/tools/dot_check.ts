@@ -67,8 +67,8 @@ for (const l of [film.look, ...(film.looks ?? []).map((k) => k.look)]) {
 }
 const texts = (film.says ?? []).map((s) => {
   const first = Array.isArray(s.in) ? s.in[0]! : s.in, style = { font: film.face, size: s.size, wght: s.wght ?? 600, track: s.track ?? -0.015 }, l = layout(s.say, style), x = startX(l, s.x ?? 540, s.align ?? "c");
-  const b = [x + l.x0, s.y + l.top, x + l.x1, s.y + l.bottom].map(Math.round) as [number, number, number, number], mid = Math.round((first + 14 + s.out - 6) / 2);
-  if (!s.over) for (const f of [...new Set([Math.min(first + 12, s.out - 8), mid, s.out - 8])]) {
+  const b = [x + l.x0, s.y + l.top, x + l.x1, s.y + l.bottom].map(Math.round) as [number, number, number, number], mid = Math.round(((Array.isArray(s.in) ? s.in[s.in.length - 1]! : first) + 14 + s.out - 6) / 2);
+  if (!s.over) for (const f of [...new Set([Math.min((Array.isArray(s.in) ? s.in[s.in.length - 1]! : first) + 8, s.out - 8), mid, s.out - 8])]) {
     const hit = onScreen(f).filter((d) => d.x + d.r > b[0] - 8 && d.x - d.r < b[2] + 8 && d.y + d.r > b[1] - 8 && d.y - d.r < b[3] + 8);
     if (hit.length) { bad.push(`"${s.say}", frame ${f}: ${hit.length} dots lie in the line; the first is at ${Math.round(hit[0]!.x)}, ${Math.round(hit[0]!.y)} on the screen with radius ${hit[0]!.r.toFixed(0)} (${hit[0]!.r > 18 ? "a followed or large dot" : "the field: let it end below the type"})`); break; }
   }
