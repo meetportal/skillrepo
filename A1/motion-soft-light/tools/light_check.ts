@@ -23,7 +23,12 @@ const texts = film.words.map((w: any) => {
   const read = (f: number) => K.place(film, w, f).filter((l: any) => !w.hide?.includes(l.i) && !/[.,'’]/.test(l.ch)).map((l: any) => {
     const x = (l.x0 + l.x1) / 2, y = (l.y0 + l.y1) / 2, s = K.showOf(w, l, f, film.frames), wall = K.luxAt(film, f, x, y, "wall");
     let on = as === "ink" ? K.luxAt(film, f, x, y, w.color ?? "ink") : K.luxAt(film, f, x, y, w.color ?? "face");
-    if (as === "cast") { const q = K.lightAt(film, f, w.by); on = wall + L.tone(q.p * K.roomAt(film, f).eye * 0.2126 * K.roomAt(film, f).wall[0] * q.rgb[0] + 0.0001) ; on = Math.max(on, wall + 0.6 * q.p * K.roomAt(film, f).wall[1]); }
+    if (as === "cast") {
+      // the light has the shape of the word: round it there is only what the other lights and the room give
+      const q = K.lightAt(film, f, w.by), r = K.roomAt(film, f), e = L.lit(q)(x, y) * q.p, all = K.lightOn(film, f, x, y).map((v: number, c: number) => Math.max(0, v - e * q.rgb[c] * r.eye));
+      const lum = (extra: number) => [0.2126, 0.7152, 0.0722].reduce((n, k, c) => n + k * L.tone((all[c] + extra * q.p * q.rgb[c] * r.eye) * r.wall[c]), 0);
+      return { c: s.v < 0.9 || s.blur > w.size * 0.05 ? 1 : ratio(lum(1), lum(0)), on: lum(1) };
+    }
     if (as === "shade") { const q = K.lightAt(film, f, w.by), e = L.lit(q)(x, y) * q.p; const all = K.lightOn(film, f, x, y)[1] / K.roomAt(film, f).eye; on = wall * Math.max(0.03, 1 - (e * 0.94 * q.rgb[1]) / Math.max(all, 0.001)); }
     return { c: s.v < 0.9 || s.blur > w.size * 0.05 ? 1 : ratio(on, wall), on: Math.max(on, wall) };
   }).sort((p: any, q: any) => p.c - q.c);
