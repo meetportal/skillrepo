@@ -49,10 +49,10 @@ Examples: `reels/258-english-soft-light` (one lamp for everything goes out; five
 | Line | Bad | Good |
 |---|---|---|
 | "One thing carries it all." | a glowing network | one lamp hangs as the dot of the i in "wire" and still swings |
-| "It is too much." | a red warning | with every word that is added the lamp sinks a little and gets dimmer |
+| "It is too much." | a red warning | with every word that is added the lamp drops a line and gets dimmer |
 | "Lights out." | cut to black, white text | the wire goes orange, then black; the eye gets used to it and the same words stand there, dead |
 | "Slowly." | a progress bar | five lamps warm up 11 frames apart, each 30 frames long |
-| "One fails, nobody notices." | a cross on an icon | one lamp clicks off; the word under it stays readable, its neighbours light it |
+| "One fails, nobody notices." | a cross on an icon | one small lamp of a row clicks off; the row moves up and out of the way, and a big lamp on a cord of its own calmly lights "Billing" |
 | "By seven it is all done." | a clock | the patch of the window has reached the last word |
 | "Not now." | a crossed bell | the slats close until the word is gone |
 | "Somebody is still there." | a silhouette | a slit of light under a door, and a word on the floor in front of it |
@@ -65,7 +65,7 @@ Use each once in a film.
 |---|---|---|---|
 | Lamp swings to rest, all shadows with it | unsteady, it all hangs on this | 60 to 90 | `swing: { at: 0, dx: 120, phase: 90, period: 64, half: 26 }` |
 | Lamp is the dot of an i, or the full stop | this is the point; brand | 26 to arrive | `dotOf`, `stopOf`; the word is written with "ı" |
-| Load: the lamp sinks and dims with each word | too much on one | 30 each | key with `curve: "sag"`, `power` with `dimmer` |
+| Load: each word pulls the lamp a step down the list, 150 to 180 px, and dims it; its light finds the next word | too much on one | 32 each | key with `curve: "sag"`, `power` with `dimmer` |
 | Knock: a second push | something hit it | 40 | a list in `swing` |
 | Flicker | it will not hold | 16 | `how: "flicker"`, once in a film |
 | Goes out and glows on | the end of something | 22 to 26 | `{ at, to: 0 }` (tungsten) |

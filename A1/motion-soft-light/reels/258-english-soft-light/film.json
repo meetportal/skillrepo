@@ -5,7 +5,7 @@
   {
    "say": "One wire",
    "in": 0,
-   "out": 88,
+   "out": 86,
    "size": 254,
    "box": [
     85,
@@ -13,13 +13,13 @@
     995,
     783
    ],
-   "lit": 84,
+   "lit": 82,
    "contrast": 4.5
   },
   {
    "say": "for everything.",
    "in": 0,
-   "out": 88,
+   "out": 86,
    "size": 122,
    "box": [
     186,
@@ -27,21 +27,21 @@
     910,
     1026
    ],
-   "lit": 84,
+   "lit": 82,
    "contrast": 5.3
   },
   {
    "say": "Your email.",
-   "in": 90,
+   "in": 83,
    "out": 356,
    "size": 120,
    "box": [
     92,
-    583,
+    565,
     632,
-    679
+    661
    ],
-   "lit": 204,
+   "lit": 211,
    "contrast": 5.2
   },
   {
@@ -172,7 +172,7 @@
   },
   {
    "say": "Billing",
-   "in": 622,
+   "in": 623,
    "out": 704,
    "size": 156,
    "box": [
@@ -181,7 +181,7 @@
     453,
     897
    ],
-   "lit": 73,
+   "lit": 72,
    "contrast": 5.4
   },
   {
@@ -196,11 +196,11 @@
     1039
    ],
    "lit": 37,
-   "contrast": 5.5
+   "contrast": 5.2
   },
   {
    "say": "Mailinfra",
-   "in": 708,
+   "in": 703,
    "out": 840,
    "size": 218,
    "box": [
@@ -209,8 +209,8 @@
     903,
     816
    ],
-   "lit": 127,
-   "contrast": 4.6
+   "lit": 132,
+   "contrast": 5.3
   },
   {
    "say": "Start free at mailinfra.co",
@@ -389,6 +389,12 @@
    "f": 596,
    "s": "click",
    "db": -19
+  },
+  {
+   "f": 632,
+   "s": "tap",
+   "note": "C3",
+   "db": -23
   },
   {
    "f": 702,

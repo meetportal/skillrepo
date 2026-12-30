@@ -163,7 +163,7 @@ export const paint = (film: Film, f: number, ctx: CanvasRenderingContext2D) => {
     }
   }
   // The lamps themselves: light that goes straight to the eye. Kept as "paint" with its own light: L = alb * light + emit.
-  const { emit } = b, glass = [0.125, 0.1, 0.075], glow: [number, number] = [H, 0];
+  const { emit } = b, glass = [0.05, 0.043, 0.038], glow: [number, number] = [H, 0];
   const shine = (o: number, y: number, rgb: readonly number[], e: number, a: number) => {
     if (y < glow[0]) glow[0] = y; if (y > glow[1]) glow[1] = y;
     for (let c = 0; c < 3; c++) { alb[o * 3 + c] = alb[o * 3 + c]! * (1 - a) + glass[c]! * a; emit[o * 3 + c] = emit[o * 3 + c]! + rgb[c]! * e * a; }
@@ -175,7 +175,7 @@ export const paint = (film: Film, f: number, ctx: CanvasRenderingContext2D) => {
       const X = s.x * Z + ox, Y = s.y * Z + oy, R = s.r * Z, CX = X + s.cover * R, CY = Y + s.coverY * R, CR = s.coverR * R;
       if (s.light.cord) {
         const HX = s.hookX * Z + ox, HY = s.hookY * Z + oy, len = Math.hypot(X - HX, Y - HY), hw = 1.5 * Math.max(1, Math.sqrt(Z)), pale = 0.2126 * w0 + 0.7152 * w1 + 0.0722 * w2 > 0.2;
-        for (let y = 0; y < Math.min(H, Y - R + 1); y++) { const cx = HX + ((X - HX) * (y + 0.5 - HY)) / (Y - HY), slant = len / Math.max(1, Y - HY); for (let x = Math.max(0, Math.floor(cx - 5)); x < Math.min(W, cx + 6); x++) { const a = clamp(hw + 0.5 - Math.abs(x + 0.5 - cx) / slant); if (a > 0) { const t = (y * W + x) * 3; for (let c = 0; c < 3; c++) alb[t + c] = alb[t + c]! * (1 - a) + a * (pale ? room.ink[c]! : room.face[c]! * 0.55); face[y * W + x] = Math.max(face[y * W + x]!, a); } } }
+        for (let y = 0; y < Math.min(H, Y - R + 1); y++) { const cx = HX + ((X - HX) * (y + 0.5 - HY)) / (Y - HY), slant = len / Math.max(1, Y - HY); for (let x = Math.max(0, Math.floor(cx - 5)); x < Math.min(W, cx + 6); x++) { const a = clamp(hw + 0.5 - Math.abs(x + 0.5 - cx) / slant); if (a > 0) { const t = (y * W + x) * 3; for (let c = 0; c < 3; c++) alb[t + c] = alb[t + c]! * (1 - a) + a * (pale ? room.ink[c]! : room.face[c]! * (0.3 + 0.25 * Math.min(1, s.heat * 3))); face[y * W + x] = Math.max(face[y * W + x]!, a); } } }
       }
       for (let y = Math.max(0, Math.floor(Y - R - 2)); y < Math.min(H, Y + R + 2); y++) for (let x = Math.max(0, Math.floor(X - R - 2)); x < Math.min(W, X + R + 2); x++) {
         const d = Math.hypot(x + 0.5 - X, y + 0.5 - Y), edge = Math.max(1, R * 0.045);
