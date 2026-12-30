@@ -73,6 +73,7 @@ Use each once in a film.
 | Lamps warm up one after the other | with patience | 11 apart, 30 each | several lights, `gain` about 0.6 each |
 | One trips | a failure that does not matter | 4 | `how: "trip"` |
 | Eclipse | something moves in front of it | 34 to 120 | `cover` from -2.2 to 0; at 0 it is dark |
+| Ring stays, and is an o | the darkest moment, a sign | rest 30 | `cover: 0`, `coverR: 0.88`; place from `letterOf`, that letter in `hide` |
 | Crescent stays | nearly gone, only a little | rest 30 | `cover: 0.35` |
 | Patch crosses the wall | time passes, it reaches you | 60 and more, `even` | `window` key with `x` |
 | Slats close or open | not now; let it in | 20 to 26 | `slats: 14`, key `tilt` |
@@ -109,7 +110,7 @@ Taken by the example films, do not repeat as a signature: the lamp as the dot of
 ## Steps
 
 1. States, copy, then the voice: `tools/voice_lines.py` cuts whole lines from recorded tracks, `tools/voice_onsets.py` gives the word starts. Without a voice: a slow pulse, one change every 45 to 70 frames.
-2. `new_reel.py`; put every frame into `T` in `film.ts` and use the names for lights, words, room and sounds.
+2. `new_reel.py` copies the starter with all its scenes: replace `T`, `room`, `lights`, `words`, `bed` and `sounds` in `film.ts` with your own; `index.tsx` and `entry.ts` stay. Put every frame into `T` in `film.ts` and use the names for lights, words, room and sounds.
 3. Three stills at full size: first, turn, end. The wall colour is right or wrong here, not later.
 4. `light_check.ts` after every change (one second). Then the draft and a sheet of 6 frames a second.
 5. A fresh critic with stills, sheets and the rules above. Then the final, `band_check.py` on the Drive copy.
@@ -164,7 +165,7 @@ export const film: Film = {
 
 | kind | Keys | Fixed |
 |---|---|---|
-| `disc` | `x y z r k`, eclipse: `cover coverY` (its place in radii, 9 is away) `coverR` | `cord`, `swing`, `seen: false` hides the source |
+| `disc` | `x y z r k`; eclipse: `cover coverY` place of the cover, `coverR` its size, all in radii of the disc (away 9 or ±2.2; size 1; 0.85 in the middle leaves a ring) | `cord`, `swing`, `seen: false` hides the source |
 | `cone` | `x y` of the lamp, mostly above the words, `z`, `aim` 90 is down, `spread`, `soft` in degrees | |
 | `window` | `x y w h` of the patch, `dir` the way the light travels: 0 to 80 to the right and down, 100 to 180 to the left and down; `soft` and `far` edges, `tilt`, `long` shadow per px of lift | `cols rows bar slats` |
 | `slit` | `x y w`, `r` thickness, `z` how far it reaches over the floor | |
@@ -173,13 +174,13 @@ All: `k` or `tint` (hex), `in` and `out` (frames in which it hangs there, lit or
 
 **Swing.** `{ at, dx, period, half, phase, hook }`: `phase: 90` lets go at the side, 0 is pushed from rest; `half` frames until half is left, 0 never stops. A list adds pushes.
 
-**Words.** `say in out x y size`, and `wght track pairs align lead lift color hide moves last loose dim`. x, y is the optical middle (with `align: "l"` the left edge). "\n" makes lines; a list instead: give every word `level: "Billing"` (any word of the list) and equal steps of y, so the baselines are evenly apart. `in` may be a list, one frame per word. `as`: `raised` (default), `ink`, `cast`, `shade`; `cast` and `shade` need `by: "<light>"`, an `ink` word may live `within: "<window>"`. `how` and `go`: `light` (there, waits for light), `grow`, `focus`, `fade`. A word whose `out` is the end of the film stays.
+**Words.** `say in out x y size`, and `wght track pairs align lead lift color hide moves last loose dim`. x, y is the optical middle (with `align: "l"` the left edge). "\n" makes lines; a list instead: give every word `level: "Billing"` (any word of the list) and equal steps of y, so the baselines are evenly apart. `in` may be a list, one frame per word. `hide: [5]` leaves out signs by index, `moves: [{ at, dx, dy, len, curve }]` moves the line, `last` is the frame of the last spoken word. `as`: `raised` (default), `ink`, `cast`, `shade`; `cast` and `shade` need `by: "<light>"`, an `ink` word may live `within: "<window>"`. `how` and `go`: `light` (there, waits for light), `grow`, `focus`, `fade`. A word whose `out` is the end of the film stays.
 
 **Room.** `wall face ink dark ambient eye` as keys. **Lens**, rarely: `lens: [{ at, x, y, zoom, len }]`, x, y is the point in the middle of the picture; without it 540, 960, 1.
 
-**Sounds** `{ f, s, note, db, len, to, pan }`: names in `tools/flow_sound.py`. **grounds** is only read by the check: name and frame of every change of wall colour.
+**Sounds** `{ f, s, note, db, len, to, pan }`: `tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat`; `len` in frames for `air drag draw stretch`, `air` is centred on `f`; `to` a second note. A clear event -20, a detail -28. **Bed** `{ from, to, chord, db, fade, fall }`, two or three notes, -36. **grounds** is only read by the check: name and frame of every change of wall colour.
 
-**Helpers** from `kits/soft-light/film`: `dotOf(film, word, i)` middle and radius of the dot of the letter i (index in `say`, from 0, spaces count), `stopOf(film, word)`, `letterOf(film, word, i)`, `luxAt(film, f, x, y, "face")`; from `kits/soft-light/light`: `day(t)`, `kelvin`, `coverShare`. `film` may be `{ face }` for the first three. `index.tsx` stays `<Room f film />`; children of `Room` are an svg layer on top, for what light cannot say.
+**Helpers** from `kits/soft-light/film`: `dotOf(film, word, i)` middle and radius of the dot of the letter i (index in `say`, from 0, spaces count), `stopOf(film, word)`, `letterOf(film, word, i)` (`cx cy x0 x1 y0 y1`), `luxAt(film, f, x, y, "face")`; from `kits/soft-light/light`: `day(t)`, `kelvin`, `coverShare`. `film` may be `{ face }` for the first three. `index.tsx` stays `<Room f film />`; children of `Room` are an svg layer on top, for what light cannot say.
 
 ```ts
 const name: Word = { say: "Maılınfra", in: 90, out: 300, x: 540, y: 740, size: 218, wght: 290, lift: 26, how: "grow" };

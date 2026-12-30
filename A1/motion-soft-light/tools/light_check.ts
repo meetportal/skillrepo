@@ -37,8 +37,8 @@ const texts = film.words.map((w: any) => {
   for (let f = a; f < z; f++) { const r = read(f), k = r[Math.floor(r.length * 0.12)]!, ok = k.c >= need && k.on > 0.12; best = Math.max(best, k.c); run = ok ? run + 1 : 0; good = Math.max(good, run); }
   const words = w.say.split(/\s+/).length, want = Array.isArray(w.in) ? 8 : 10 + 4 * words;
   if (!w.dim && good < want) bad.push(`${name(w)} is well lit for ${good} frames in a row, needs ${want} (best contrast of its weakest letters ${best.toFixed(1)}, wanted ${need}): more light on it, a darker wall, a paler face, or give the light time`);
-  const m = Math.max(a, z - 8), box = screen(K.boxOf(K.place(film, w, m)), m), seen = L.powerAt;
-  void seen;
+  const m = Math.max(a, z - 8), box = screen(K.boxOf(K.place(film, w, m)), m);
+  if (!w.loose && (box[0]! < 70 || box[2]! > 1010 || box[1]! < 270 || box[3]! > 1300)) bad.push(`${name(w)} leaves the safe area (x 70 to 1010, y 270 to 1300): ${box.join(" ")}`);
   return { say: w.say.replaceAll("\n", " ").replaceAll("ı", "i"), in: a, out: w.out >= film.frames ? film.frames : w.out, size: Math.round(w.size * K.lensAt(film, m).zoom), box, ...(w.last !== undefined ? { last: w.last } : Array.isArray(w.in) ? { last: w.in[w.in.length - 1] } : {}), ...(w.loose ? { set: true } : {}), lit: good, contrast: +best.toFixed(1) };
 });
 film.words.forEach((w: any, i: number) => film.words.slice(i + 1).forEach((v: any) => {
@@ -55,6 +55,8 @@ film.words.forEach((w: any) => { let hid = 0, at = 0; for (let f = Math.max(0, f
 // Brightness of the whole wall, for strobing
 const grid = [[180, 300], [540, 300], [900, 300], [180, 820], [540, 820], [900, 820], [180, 1400], [540, 1400], [900, 1400]];
 const mean = Array.from({ length: film.frames }, (_, f) => grid.reduce((s, [x, y]) => s + Math.pow(K.luxAt(film, f, x!, y!), 1 / 2.2), 0) / grid.length);
+mean.forEach((v, f) => { if (!Number.isFinite(v)) bad.push(`no light can be computed at frame ${f}: a value is missing or not a number`); });
+for (let f = 1; f + 1 < mean.length; f++) if (Math.abs(mean[f]! - mean[f - 1]!) > 0.08 && Math.abs(mean[f]! - mean[f + 1]!) > 0.08 && Math.abs(mean[f + 1]! - mean[f - 1]!) < 0.03) bad.push(`the light jumps for one frame at ${f}`);
 const turns: number[] = []; for (let f = 0; f + 5 < mean.length; f++) if (Math.abs(mean[f + 5]! - mean[f]!) > 0.13) { turns.push(f + 2); f += 9; }
 turns.forEach((t, i) => { if (turns[i + 2] !== undefined && turns[i + 2]! - t < 30) bad.push(`three strong changes of light between ${t} and ${turns[i + 2]}`); });
 if (film.lights.reduce((n: number, l: any) => n + l.power.filter((p: any) => p.how === "flicker").length, 0) > 1) bad.push("more than one flicker in the film");

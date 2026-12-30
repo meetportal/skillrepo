@@ -14,7 +14,7 @@
     642
    ],
    "lit": 65,
-   "contrast": 6.1
+   "contrast": 6.4
   },
   {
    "say": "ke saat",
@@ -28,7 +28,7 @@
     902
    ],
    "lit": 65,
-   "contrast": 4.2
+   "contrast": 4.3
   },
   {
    "say": "baje.",
@@ -42,49 +42,49 @@
     1221
    ],
    "lit": 65,
-   "contrast": 5
+   "contrast": 5.2
   },
   {
    "say": "Cold campaign",
    "in": 82,
    "out": 173,
-   "size": 130,
+   "size": 126,
    "box": [
     142,
-    502,
-    992,
-    629
+    504,
+    966,
+    627
    ],
    "lit": 89,
-   "contrast": 9
+   "contrast": 10.3
   },
   {
    "say": "Company",
    "in": 72,
    "out": 173,
-   "size": 188,
+   "size": 180,
    "box": [
     142,
-    742,
-    944,
-    925
+    746,
+    911,
+    921
    ],
    "lit": 39,
-   "contrast": 9
+   "contrast": 10.3
   },
   {
    "say": "domain se.",
    "in": 72,
    "out": 173,
-   "size": 188,
+   "size": 180,
    "box": [
     142,
-    1014,
-    995,
-    1156
+    1017,
+    961,
+    1154
    ],
    "lit": 25,
-   "contrast": 9
+   "contrast": 10.3
   },
   {
    "say": "Reply",
@@ -97,8 +97,8 @@
     858,
     716
    ],
-   "lit": 72,
-   "contrast": 5.1
+   "lit": 70,
+   "contrast": 5
   },
   {
    "say": "nahi.",
@@ -107,97 +107,97 @@
    "size": 342,
    "box": [
     839,
-    883,
+    897,
     1561,
-    1141
+    1155
    ],
    "set": true,
-   "lit": 62,
+   "lit": 61,
    "contrast": 5.2
   },
   {
    "say": "Apne",
    "in": 290,
    "out": 360,
-   "size": 224,
+   "size": 214,
    "box": [
     142,
-    462,
-    663,
-    674
+    466,
+    641,
+    669
    ],
-   "lit": 59,
-   "contrast": 8.8
+   "lit": 60,
+   "contrast": 9.5
   },
   {
    "say": "alag",
    "in": 302,
    "out": 360,
-   "size": 224,
+   "size": 214,
    "box": [
     602,
-    754,
-    973,
-    972
+    758,
+    958,
+    967
    ],
-   "lit": 50,
-   "contrast": 8.8
+   "lit": 51,
+   "contrast": 9.6
   },
   {
    "say": "domains.",
    "in": 318,
    "out": 360,
-   "size": 224,
+   "size": 214,
    "box": [
     142,
-    998,
-    991,
-    1168
+    1002,
+    955,
+    1165
    ],
-   "lit": 29,
-   "contrast": 8.8
+   "lit": 31,
+   "contrast": 9.5
   },
   {
    "say": "Warm-up.",
    "in": 361,
    "out": 470,
-   "size": 194,
+   "size": 186,
    "box": [
     142,
-    472,
-    957,
-    656
+    476,
+    924,
+    652
    ],
-   "lit": 82,
-   "contrast": 8.9
+   "lit": 97,
+   "contrast": 9.7
   },
   {
    "say": "Roz thoda",
    "in": 361,
    "out": 470,
-   "size": 194,
+   "size": 186,
    "box": [
     142,
-    747,
-    990,
-    895
+    751,
+    957,
+    892
    ],
-   "lit": 66,
-   "contrast": 8.9
+   "lit": 49,
+   "contrast": 9.7
   },
   {
    "say": "thoda.",
    "in": 361,
    "out": 470,
-   "size": 194,
+   "size": 186,
    "box": [
     142,
-    1017,
-    660,
-    1165
+    1021,
+    639,
+    1162
    ],
-   "lit": 55,
-   "contrast": 8.9
+   "lit": 30,
+   "contrast": 9.7
   },
   {
    "say": "Subah",
@@ -211,7 +211,7 @@
     642
    ],
    "lit": 63,
-   "contrast": 9.3
+   "contrast": 10.2
   },
   {
    "say": "ke saat",
@@ -225,7 +225,7 @@
     902
    ],
    "lit": 64,
-   "contrast": 9.3
+   "contrast": 10.2
   },
   {
    "say": "baje.",
@@ -239,7 +239,7 @@
     1221
    ],
    "lit": 64,
-   "contrast": 9.3
+   "contrast": 10.2
   },
   {
    "say": "Reply",
@@ -253,20 +253,20 @@
     715
    ],
    "lit": 85,
-   "contrast": 9.2
+   "contrast": 9.9
   },
   {
    "say": "aaya.",
-   "in": 551,
+   "in": 547,
    "out": 626,
    "size": 377,
    "box": [
     81,
-    777,
+    791,
     899,
-    1061
+    1075
    ],
-   "lit": 61,
+   "lit": 65,
    "contrast": 7.4
   },
   {
@@ -281,64 +281,64 @@
     1222
    ],
    "lit": 46,
-   "contrast": 8
+   "contrast": 8.4
   },
   {
    "say": "Mailinfra.co",
    "in": 646,
    "out": 840,
-   "size": 164,
+   "size": 174,
    "box": [
-    142,
-    488,
+    93,
+    719,
     989,
-    612
+    850
    ],
    "lit": 192,
-   "contrast": 9.4
+   "contrast": 10.3
   },
   {
    "say": "Mailinfra.co",
    "in": 700,
    "out": 840,
-   "size": 164,
+   "size": 174,
    "box": [
-    142,
-    488,
+    93,
+    719,
     989,
-    612
+    850
    ],
    "last": 704,
    "lit": 130,
-   "contrast": 9.3
+   "contrast": 10.3
   },
   {
    "say": "Free mein start karo.",
    "in": 699,
-   "out": 840,
-   "size": 78,
+   "out": 828,
+   "size": 80,
    "box": [
-    142,
-    795,
-    855,
-    853
+    120,
+    902,
+    852,
+    962
    ],
-   "lit": 138,
-   "contrast": 9.4
+   "lit": 121,
+   "contrast": 10.2
   },
   {
    "say": "Paise tab, jab kaam kare.",
    "in": 747,
-   "out": 840,
-   "size": 78,
+   "out": 824,
+   "size": 79,
    "box": [
-    142,
-    1065,
-    988,
-    1141
+    132,
+    1119,
+    989,
+    1196
    ],
-   "lit": 90,
-   "contrast": 9.3
+   "lit": 69,
+   "contrast": 10.1
   }
  ],
  "grounds": [
@@ -483,46 +483,76 @@
    "db": -33
   },
   {
-   "f": 366,
+   "f": 361,
    "s": "pluck",
    "note": "D3",
-   "db": -30
+   "db": -31
+  },
+  {
+   "f": 369,
+   "s": "pluck",
+   "note": "F3",
+   "db": -30.6
   },
   {
    "f": 377,
    "s": "pluck",
-   "note": "F3",
-   "db": -29.5
-  },
-  {
-   "f": 388,
-   "s": "pluck",
    "note": "G3",
-   "db": -29
+   "db": -30.2
   },
   {
-   "f": 399,
+   "f": 385,
    "s": "pluck",
    "note": "A3",
-   "db": -28.5
+   "db": -29.8
   },
   {
-   "f": 410,
+   "f": 393,
    "s": "pluck",
    "note": "C4",
-   "db": -28
+   "db": -29.4
   },
   {
-   "f": 421,
+   "f": 400,
    "s": "pluck",
-   "note": "D4",
-   "db": -27.5
+   "note": "F3",
+   "db": -31
+  },
+  {
+   "f": 408,
+   "s": "pluck",
+   "note": "G3",
+   "db": -30.6
+  },
+  {
+   "f": 416,
+   "s": "pluck",
+   "note": "A3",
+   "db": -30.2
+  },
+  {
+   "f": 424,
+   "s": "pluck",
+   "note": "C4",
+   "db": -29.8
   },
   {
    "f": 432,
    "s": "pluck",
+   "note": "D4",
+   "db": -29.4
+  },
+  {
+   "f": 440,
+   "s": "pluck",
    "note": "F4",
-   "db": -27
+   "db": -31
+  },
+  {
+   "f": 448,
+   "s": "pluck",
+   "note": "G4",
+   "db": -30.6
   },
   {
    "f": 474,
@@ -579,10 +609,16 @@
    "db": -25
   },
   {
-   "f": 812,
+   "f": 810,
+   "s": "drag",
+   "len": 13,
+   "db": -33
+  },
+  {
+   "f": 816,
    "s": "glass",
    "note": "D5",
-   "db": -31
+   "db": -29
   }
  ]
 }

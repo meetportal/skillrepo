@@ -31,10 +31,10 @@ export type Film = {
 };
 export type RoomState = { wall: Rgb; face: Rgb; ink: Rgb; dark: Rgb; ambient: number; eye: number };
 export const roomAt = (film: Film, f: number): RoomState => {
-  const k = keyed(f, film.room, 40), d = linear(k.dark ?? "#1B2438"), y = 0.2126 * d[0] + 0.7152 * d[1] + 0.0722 * d[2];
+  const k = keyed(f, [{ wall: "#8A8F96", face: "#F4EEE2", ink: "#1C1A1E", dark: "#1B2438", ambient: 0.05, eye: 1, ...film.room[0]! }, ...film.room.slice(1)], 40), d = linear(k.dark ?? "#1B2438"), y = 0.2126 * d[0] + 0.7152 * d[1] + 0.0722 * d[2];
   return { wall: linear(k.wall ?? "#8A8F96"), face: linear(k.face ?? "#F4EEE2"), ink: linear(k.ink ?? "#1C1A1E"), dark: d.map((v) => v / y) as Rgb, ambient: k.ambient ?? 0.05, eye: k.eye ?? 1 };
 };
-export const lensAt = (film: Film, f: number) => { const k = film.lens ? keyed(f, film.lens, 30) : { at: 0 } as LensKey; return { x: k.x ?? 540, y: k.y ?? 960, zoom: k.zoom ?? 1 }; };
+export const lensAt = (film: Film, f: number) => { const k = film.lens ? keyed(f, [{ x: 540, y: 960, zoom: 1, ...film.lens[0]! }, ...film.lens.slice(1)], 30) : { at: 0 } as LensKey; return { x: k.x ?? 540, y: k.y ?? 960, zoom: k.zoom ?? 1 }; };
 export const lightAt = (film: Film, f: number, name: string) => {
   const l = film.lights.find((q) => q.name === name);
   if (!l) throw new Error(`film.lights has no light called "${name}"`);
@@ -95,7 +95,7 @@ export const onScreen = (w: Word, f: number) => f >= first(w) - 1 && f < w.out;
 /** Share of an ink word that is seen at a point when it lives `within` a window. */
 export const withinOf = (film: Film, w: Word, f: number): ((x: number, y: number) => number) | null => {
   if (!w.within) return null;
-  const s = lightAt(film, f, w.within), on = clamp(s.p * 4);
+  const s = lightAt(film, f, w.within), on = clamp(s.p * 4) * clamp((s.h - 12) / 18);
   const open = clamp((s.h / w.size - 0.62) / 0.25) * (s.light.slats ? clamp((s.tilt - 0.18) / 0.25) : 1) * on;
   if (open >= 1) return null;
   const e = lit({ ...s, light: { ...s.light, bounce: 0 } });

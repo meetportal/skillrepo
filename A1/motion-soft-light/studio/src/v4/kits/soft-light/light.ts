@@ -83,7 +83,8 @@ const BASE = { x: 540, y: 820, z: 300, r: 40, k: 2700, cover: 9, coverY: 0, cove
 /** Whether the lamp hangs in the room at frame f. */
 export const here = (l: Light, f: number) => f >= (l.in ?? -1e9) && f < (l.out ?? 1e9);
 export const stateOf = (light: Light, f: number): LightState => {
-  const k = keyed(f, light.keys, 30), s = { ...BASE, ...k };
+  // what the first key leaves out starts from BASE, so a later key may name it for the first time
+  const k = keyed(f, [{ ...BASE, ...light.keys[0]! }, ...light.keys.slice(1)], 30), s = { ...BASE, ...k };
   const heat = here(light, f) ? powerAt(f, light.power) : 0;
   const share = light.kind === "disc" ? coverShare(Math.hypot(s.cover, s.coverY), s.coverR) : 1;
   const sw = light.swing ? (Array.isArray(light.swing) ? light.swing : [light.swing]) : [];
