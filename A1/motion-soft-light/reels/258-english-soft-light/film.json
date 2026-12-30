@@ -1,0 +1,424 @@
+{
+ "frames": 840,
+ "rest_from": 764,
+ "texts": [
+  {
+   "say": "One wire",
+   "in": 0,
+   "out": 86,
+   "size": 254,
+   "box": [
+    85,
+    598,
+    995,
+    783
+   ],
+   "lit": 82,
+   "contrast": 4.5
+  },
+  {
+   "say": "for everything.",
+   "in": 0,
+   "out": 86,
+   "size": 122,
+   "box": [
+    186,
+    901,
+    910,
+    1026
+   ],
+   "lit": 82,
+   "contrast": 5.3
+  },
+  {
+   "say": "Your email.",
+   "in": 83,
+   "out": 356,
+   "size": 120,
+   "box": [
+    92,
+    565,
+    632,
+    661
+   ],
+   "lit": 211,
+   "contrast": 5.2
+  },
+  {
+   "say": "Billing",
+   "in": 136,
+   "out": 356,
+   "size": 156,
+   "box": [
+    92,
+    739,
+    453,
+    897
+   ],
+   "lit": 158,
+   "contrast": 4.9
+  },
+  {
+   "say": "Support",
+   "in": 159,
+   "out": 356,
+   "size": 156,
+   "box": [
+    92,
+    924,
+    592,
+    1069
+   ],
+   "lit": 135,
+   "contrast": 4.6
+  },
+  {
+   "say": "Cold outreach",
+   "in": 191,
+   "out": 356,
+   "size": 156,
+   "box": [
+    92,
+    1087,
+    989,
+    1210
+   ],
+   "lit": 145,
+   "contrast": 4.6
+  },
+  {
+   "say": "Billing",
+   "in": 401,
+   "out": 442,
+   "size": 156,
+   "box": [
+    92,
+    739,
+    453,
+    897
+   ],
+   "lit": 23,
+   "contrast": 4.5
+  },
+  {
+   "say": "Support",
+   "in": 402,
+   "out": 442,
+   "size": 156,
+   "box": [
+    92,
+    924,
+    592,
+    1069
+   ],
+   "lit": 22,
+   "contrast": 4.5
+  },
+  {
+   "say": "Lights out.",
+   "in": 378,
+   "out": 438,
+   "size": 166,
+   "box": [
+    92,
+    530,
+    759,
+    698
+   ],
+   "lit": 42,
+   "contrast": 4.5
+  },
+  {
+   "say": "Cold outreach",
+   "in": 403,
+   "out": 624,
+   "size": 156,
+   "box": [
+    92,
+    743,
+    989,
+    866
+   ],
+   "lit": 207,
+   "contrast": 5.2
+  },
+  {
+   "say": "on its own wires.",
+   "in": 487,
+   "out": 586,
+   "size": 104,
+   "box": [
+    189,
+    968,
+    903,
+    1043
+   ],
+   "lit": 90,
+   "contrast": 5.5
+  },
+  {
+   "say": "One trips.",
+   "in": 586,
+   "out": 624,
+   "size": 104,
+   "box": [
+    336,
+    969,
+    756,
+    1065
+   ],
+   "lit": 29,
+   "contrast": 5.5
+  },
+  {
+   "say": "Billing",
+   "in": 623,
+   "out": 704,
+   "size": 156,
+   "box": [
+    92,
+    739,
+    453,
+    897
+   ],
+   "lit": 72,
+   "contrast": 5.4
+  },
+  {
+   "say": "never noticed.",
+   "in": 658,
+   "out": 704,
+   "size": 156,
+   "box": [
+    92,
+    913,
+    988,
+    1039
+   ],
+   "lit": 37,
+   "contrast": 5.2
+  },
+  {
+   "say": "Mailinfra",
+   "in": 703,
+   "out": 840,
+   "size": 218,
+   "box": [
+    177,
+    642,
+    903,
+    816
+   ],
+   "lit": 132,
+   "contrast": 5.3
+  },
+  {
+   "say": "Start free at mailinfra.co",
+   "in": 739,
+   "out": 840,
+   "size": 72,
+   "box": [
+    177,
+    956,
+    903,
+    1014
+   ],
+   "lit": 96,
+   "contrast": 4.9
+  },
+  {
+   "say": "Only pay when it works.",
+   "in": 764,
+   "out": 840,
+   "size": 72,
+   "box": [
+    181,
+    1066,
+    908,
+    1138
+   ],
+   "lit": 71,
+   "contrast": 5.3
+  }
+ ],
+ "grounds": [
+  [
+   "brick",
+   0
+  ]
+ ],
+ "bed": [
+  {
+   "from": 0,
+   "to": 340,
+   "chord": [
+    "A1",
+    "E2",
+    "C3"
+   ],
+   "db": -37,
+   "fade": 24,
+   "fall": 10
+  },
+  {
+   "from": 410,
+   "to": 712,
+   "chord": [
+    "F1",
+    "C2",
+    "A2"
+   ],
+   "db": -40,
+   "fade": 50,
+   "fall": 40
+  },
+  {
+   "from": 692,
+   "to": 840,
+   "chord": [
+    "C2",
+    "G2",
+    "E3"
+   ],
+   "db": -36,
+   "fade": 30
+  }
+ ],
+ "sounds": [
+  {
+   "f": 1,
+   "s": "tick",
+   "note": "A3",
+   "db": -30
+  },
+  {
+   "f": 80,
+   "s": "air",
+   "len": 26,
+   "db": -33
+  },
+  {
+   "f": 136,
+   "s": "tap",
+   "note": "A3",
+   "db": -23
+  },
+  {
+   "f": 159,
+   "s": "tap",
+   "note": "G3",
+   "db": -23
+  },
+  {
+   "f": 191,
+   "s": "thud",
+   "note": "E2",
+   "db": -21
+  },
+  {
+   "f": 291,
+   "s": "tick",
+   "note": "E4",
+   "db": -25
+  },
+  {
+   "f": 298,
+   "s": "tick",
+   "note": "E4",
+   "db": -22
+  },
+  {
+   "f": 307,
+   "s": "tick",
+   "note": "D4",
+   "db": -21
+  },
+  {
+   "f": 312,
+   "s": "tick",
+   "note": "E4",
+   "db": -25
+  },
+  {
+   "f": 334,
+   "s": "click",
+   "db": -18
+  },
+  {
+   "f": 335,
+   "s": "deep",
+   "note": "A1",
+   "db": -20
+  },
+  {
+   "f": 516,
+   "s": "pluck",
+   "note": "C4",
+   "db": -28,
+   "pan": -0.6
+  },
+  {
+   "f": 527,
+   "s": "pluck",
+   "note": "E4",
+   "db": -28,
+   "pan": -0.3
+  },
+  {
+   "f": 538,
+   "s": "pluck",
+   "note": "G4",
+   "db": -28,
+   "pan": 0
+  },
+  {
+   "f": 549,
+   "s": "pluck",
+   "note": "A4",
+   "db": -28,
+   "pan": 0.3
+  },
+  {
+   "f": 560,
+   "s": "pluck",
+   "note": "C5",
+   "db": -28,
+   "pan": 0.6
+  },
+  {
+   "f": 596,
+   "s": "click",
+   "db": -19
+  },
+  {
+   "f": 632,
+   "s": "tap",
+   "note": "C3",
+   "db": -23
+  },
+  {
+   "f": 702,
+   "s": "air",
+   "len": 26,
+   "db": -33
+  },
+  {
+   "f": 726,
+   "s": "tap",
+   "note": "C4",
+   "db": -24
+  },
+  {
+   "f": 730,
+   "s": "tap",
+   "note": "G4",
+   "db": -25
+  },
+  {
+   "f": 764,
+   "s": "tick",
+   "note": "C4",
+   "db": -29
+  }
+ ]
+}
