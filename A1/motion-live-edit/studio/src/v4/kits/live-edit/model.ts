@@ -57,6 +57,8 @@ export type Act = Place & {
   /** frame for each word of a light, pale or blot, from the voice */
   ats?: number[];
   note?: string; on?: Words; out?: number; id?: string; add?: string; to?: string; under?: boolean; x?: number;
+  /** drop and cut: gone on the frame, as if by a key, instead of fading */
+  crisp?: boolean;
   undo?: number; click?: Words; goto?: [number, number]; enter?: true; leave?: true;
   /** look of a paragraph made by open or split */
   size?: number; wght?: number; font?: string; italic?: boolean; align?: "l" | "c" | "r"; tone?: "ink" | "pale" | "color"; gap?: number; lead?: number; track?: number; width?: number;
@@ -71,7 +73,7 @@ export type Film = {
   text: Para[]; edits: Act[]; view?: View[]; sounds?: Sound[]; bed?: unknown[]; fx_db?: number; bed_db?: number; voice?: boolean;
 };
 
-export type Snap = { f: number; paras: { id: string; ids: number[] }[]; kind: "start" | "key" | "bulk"; len: number; rest: Map<number, { word: string; all: string }>; rooms: { id: number; px: string }[]; carry?: { ids: Set<number>; len: number } };
+export type Snap = { f: number; paras: { id: string; ids: number[] }[]; kind: "start" | "key" | "bulk"; crisp?: boolean; len: number; rest: Map<number, { word: string; all: string }>; rooms: { id: number; px: string }[]; carry?: { ids: Set<number>; len: number } };
 export type Mark = { kind: "strike" | "mark" | "blot" | "pale" | "hide" | "light" | "tint"; ids: number[]; starts: number[]; by?: string; to: number; act: number };
 export type Sel = { by: string; ids: number[]; from: number; len: number; to: number };
 export type CaretKey = { f: number; para: string; left: number | null; jump: boolean; /** set by the pointer: nobody writes there yet */ quiet?: boolean };
@@ -239,7 +241,7 @@ export const compile = (film: Film): Play => {
       if (a.type !== undefined) typeAt(need(a), a.type, a.at + 7);
     }
     else if (verb === "join") on(a.at, () => { save(); const p = line(a.join!, a), i = now.indexOf(p); if (i < 1) throw new Error(`edit at ${a.at}: nothing before "${a.join}" to join it to`); const q = now[i - 1]!; const s = add(" ", a.by, act); const left = q.ids[q.ids.length - 1] ?? null; q.ids.push(...(q.ids.length && p.ids.length ? s : []), ...p.ids); now.splice(i, 1); for (const w of Object.keys(pos)) if (pos[w]!.para === p.id) caretTo(w, q.id, pos[w]!.left ?? left, a.at); if (a.by) key(a.at, a.by, 1); snap(a.at, "bulk", a.len ?? 18); finish(a.at); });
-    else if (verb === "drop") on(a.at, () => { save(); const p = line(a.drop!, a); const i = now.indexOf(p); for (const w of Object.keys(pos)) if (pos[w]!.para === p.id) { const q = now[i - 1] ?? now[i + 1]!; caretTo(w, q.id, q.ids[q.ids.length - 1] ?? null, a.at); } now.splice(i, 1); if (a.by) key(a.at, a.by, 1); snap(a.at, "bulk", a.len ?? 20); finish(a.at); });
+    else if (verb === "drop") on(a.at, () => { save(); const p = line(a.drop!, a); const i = now.indexOf(p); for (const w of Object.keys(pos)) if (pos[w]!.para === p.id) { const q = now[i - 1] ?? now[i + 1]!; caretTo(w, q.id, q.ids[q.ids.length - 1] ?? null, a.at); } now.splice(i, 1); if (a.by) key(a.at, a.by, 1); snap(a.at, "bulk", a.len ?? 20); snaps[snaps.length - 1]!.crisp = a.crisp; finish(a.at); });
     else if (verb === "erase") {
       const who = need(a), pace = a.pace ?? paceOf(film.cast[who]) * 0.62;
       const many = typeof a.erase === "number" ? a.erase : [...a.erase!].length;
@@ -255,7 +257,7 @@ export const compile = (film: Film): Play => {
     else if (verb === "cut") on(a.at, () => { save(); const r = find(a.cut!, a, a.at); const left = r.i > 0 ? r.para.ids[r.i - 1]! : null; entry.ids = r.ids; if (a.by) { letGo(a.by, a.at); } remove(r.ids, a.at);
       const p = r.para.ids, at = left === null ? 0 : p.indexOf(left) + 1; if ((at === 0 || chars[p[at - 1]!]!.ch === " ") && (at >= p.length || /[ .,]/.test(chars[p[at]!]!.ch)) && p.length) { const sp = at < p.length && chars[p[at]!]!.ch === " " ? p[at]! : at > 0 ? p[at - 1]! : undefined; if (sp !== undefined && chars[sp]!.ch === " ") remove([sp], a.at); }
       if (a.by) { const i = left === null ? -1 : r.para.ids.indexOf(left); caretTo(a.by, r.para.id, i >= 0 ? left : r.para.ids[Math.min(at, r.para.ids.length) - 2] ?? null, a.at, true); key(a.at, a.by, 1); }
-      if (r.para.ids.every((i) => /[ \n]/.test(chars[i]!.ch))) remove(r.para.ids, a.at); entry.said = a.cut!; snap(a.at, "bulk", a.len ?? 16); finish(a.at); });
+      if (r.para.ids.every((i) => /[ \n]/.test(chars[i]!.ch))) remove(r.para.ids, a.at); entry.said = a.cut!; snap(a.at, "bulk", a.len ?? 16); snaps[snaps.length - 1]!.crisp = a.crisp; finish(a.at); });
     else if (verb === "meet") on(a.at, () => { const ids: number[][] = []; for (let k = 1; ; k++) { try { ids.push(find(a.meet!, { at: a.at, nth: k }, a.at).ids); } catch { break; } } if (ids.length < 2) throw new Error(`edit at ${a.at}: "${a.meet}" must stand in the text twice to meet`); const len = a.len ?? 20; meets.push({ ids, f: a.at, until: a.until ?? Infinity, len }); entry.said = a.meet!; auto.push({ f: a.at + Math.round(len * 0.45), s: "tap", note: "D4", db: -22 }); finish(a.at + len); });
     else if (verb === "send") { const len = a.len ?? 14; on(a.at, () => { save(); const r = find(a.send!, a, a.at); entry.ids = r.ids; entry.said = a.send!; flights.push({ ids: new Set(r.ids), f: a.at, len, side: a.from === "l" ? -1 : 1, out: true }); auto.push({ f: a.at + 2, s: "air", len: 12, db: -30 }); on(a.at + len, () => { remove(r.ids, a.at + len); snap(a.at + len, "bulk", 14); finish(a.at + len); }); ops.sort((x, y) => x.f - y.f || x.n - y.n); }); }
     else if (verb === "put") { const who = need(a); on(a.at, () => { save(); const s = held[who]; let p: { para: string; left: number | null }; if (s && a.after === undefined && a.before === undefined) { const q = now.find((v) => v.ids.includes(s.ids[0]!))!, j = q.ids.indexOf(s.ids[0]!); p = { para: q.id, left: j > 0 ? q.ids[j - 1]! : null }; remove(s.ids, a.at); } else p = place(a, who, a.at); letGo(who, a.at); const ids = add(a.put!, who, act); insert(p, ids); append(who, p, ids[ids.length - 1]!, a.at); entry.ids = ids; entry.said = a.put!; caretTo(who, p.para, ids[ids.length - 1]!, a.at, true); if (a.from) carets[who]![carets[who]!.length - 1]!.quiet = true; if (a.from) flights.push({ ids: new Set(ids), f: a.at, len: 18, side: a.from === "l" ? -1 : 1, out: false }); auto.push({ f: a.at + (a.from ? 7 : 0), s: a.from ? "thud" : "tap", note: film.cast[who]!.note ?? "D4", db: a.from ? -20 : -24 }); snap(a.at, "bulk", a.len ?? 14); finish(a.at); }); }

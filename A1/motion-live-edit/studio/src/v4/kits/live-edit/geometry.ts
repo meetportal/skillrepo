@@ -82,7 +82,7 @@ export const sceneOf = (film: Film): Scene => {
       const deltas = mate ? mate.deltas.filter((d) => d.t + d.len > s.f) : near ? near.deltas.filter((d) => d.t + d.len > s.f && d.t < s.f).map((d) => ({ ...d, dx: 0 })) : [];
       list.push({ from: s.f, to: Infinity, x: sp.x - deltas.reduce((v, d) => v + d.dx, 0), y: sp.y - deltas.reduce((v, d) => v + d.dy, 0), deltas: [...deltas], adv: sp.adv, row: sp.row, para: sp.para, size: sp.size, enter: k === 0 ? "start" : hop ? "hop" : s.kind === "key" ? "key" : "word", exit: "end" });
     });
-    if (before) for (const i of before.spots.keys()) if (!l.spots.has(i)) { const c = spans[i]![spans[i]!.length - 1]!; c.to = s.f; c.exit = s.kind === "key" ? "key" : "word"; }
+    if (before) for (const i of before.spots.keys()) if (!l.spots.has(i)) { const c = spans[i]![spans[i]!.length - 1]!; c.to = s.f; c.exit = s.kind === "key" || s.crisp ? "key" : "word"; }
   });
   const scene = { film, layouts, spans, styles, notes };
   scenes.set(film, scene);
@@ -175,7 +175,7 @@ export const caretAt = (film: Film, who: string, f: number) => {
   const held = play.sels.some((s) => s.by === who && f >= s.from && f < s.to);
   return { x, y, size: cur.size, o: room * (held || q.quiet ? 0 : blink), room, quiet: q.quiet ?? false, idle: busy ? 0 : idle };
 };
-export const selsAt = (film: Film, f: number) => compile(film).sels.filter((s) => f >= s.from && f < s.to + 5).map((s) => ({ by: s.by, o: 1 - lin(f, s.to, s.to + 5), done: f >= s.from + s.len, rows: rowsOf(film, s.ids, f, stroke(f, s.from, s.from + s.len)) }));
+export const selsAt = (film: Film, f: number) => compile(film).sels.filter((s) => f >= s.from && f < s.to + 5).map((s) => ({ by: s.by, o: 1 - lin(f, s.to, s.to + 5), done: f >= s.from + s.len, rows: rowsOf(film, s.ids, f, Math.ceil(stroke(f, s.from, s.from + s.len) * s.ids.length) / s.ids.length) }));
 
 const spotFor = (film: Film, p: Point, f: number): [number, number] => {
   if (p.kind === "free") return p.xy!;

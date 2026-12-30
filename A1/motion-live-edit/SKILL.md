@@ -97,16 +97,17 @@ Use each once. Not two films in a row with the same three.
 | Close-up of the word that is changed | the time, the point | 20 in, 24 out | `view` with `when` |
 | Somebody leaves | done; alone | 6 | `leave` |
 
-Taken by the example films, do not repeat as a signature: half words on two margins, `sent.` and `bounced.`, "Wrong window.", two equal sentences that lie down on each other, the brand written by two carets, the exclamation mark taken back (256). Taken palettes: shell pink, maroon, vermilion, bottle green (256); sage, forest, rust, blue (starter). From the references, never rebuild: a chosen word in a filled box on a red gradient; a white ruled card on black that is typed and emptied; one helper bubble at a small bar with cursors that bring parts; soft blots over a centred serif paragraph.
+Taken by the example films, do not repeat as a signature: half words on two margins, `sent.` and `bounced.`, "Wrong window.", two equal sentences that lie down on each other, the brand written by two carets, the exclamation mark taken back (256); results that are deleted and fall in again, a sentence begun by him and finished by nobody, morning as an edge, a whole plan replaced by one word (257). Taken palettes: shell pink, maroon, vermilion, bottle green (256); night brown, morning sky, marigold, coral (257); sage, forest, rust, blue (starter). From the references, never rebuild: a chosen word in a filled box on a red gradient; a white ruled card on black that is typed and emptied; one helper bubble at a small bar with cursors that bring parts; soft blots over a centred serif paragraph.
 
-## Six structures
+## Seven structures
 
 1. **Until it is true.** One sentence, rewritten four to six times. The last version is shorter than the first.
 2. **Two hands.** Same first words, two endings, a week of consequences, one sentence again (256).
 3. **What stays.** A full, polite paragraph; everything but four words is covered; those are the message.
 4. **The reader.** One writes, the other only leaves notes. The notes get shorter; the last is one word.
 5. **The blank.** A line with one place that is filled again and again; in the end it stays empty, or the brand fits.
-6. **The list.** Lines are opened, struck and moved; the order at the end is the story.
+6. **The answer.** One writer and a world that replies under his text. The replies can be deleted, they return; only when a word of the text itself changes do they leave (257).
+7. **The list.** Lines are opened, struck and moved; the order at the end is the story.
 
 ## Steps
 
@@ -170,7 +171,7 @@ A change of sound only: run `flow_sound.py`, then the render line with `encode` 
 | `cut` | `cut: "Really"`: gone, with its space |
 | `drag` | `drag: "never", before: "late", len: 24` |
 | `open` | `open: "b", after: "a", type: "Again."`: `after` and `before` are line ids here; look of the line as in `text`; the first key falls 7 frames later |
-| `split`, `join`, `drop` | `split: "b", before: "after"`; `join: "b"` to the line above; `drop: "b"` takes the whole line away |
+| `split`, `join`, `drop` | `split: "b", before: "after"`; `join: "b"` to the line above; `drop: "b"` takes the whole line away. `cut` and `drop` take `crisp: true`: gone on the frame, for what a person deletes; without it the words fade, for what leaves by itself |
 | `strike`, `mark` | `strike: "today", len: 14`, the pointer draws it |
 | `pale`, `hide`, `light`, `tint` | `pale: "#a", len: 1`; `by` is needed only for `tint`; `"*"` is everything; `ats: [frames]` a frame for each word; `len` is the time from the first word to the last, 1 for all at once; the latest wins, so `light: "*"` also lights what was pale before: light line by line |
 | `keep`, `blot` | `keep: "Sorry.\|again.", len: 34`: the rest is covered; `how: "pale"` or `"hide"` instead |
@@ -204,6 +205,7 @@ Another typeface: put the font and its licence into `studio/public/fonts`, run `
 - **Two flags at one place.** Let one person leave, or type 26 frames later: a flag stays that long.
 - **A caret through a word at rest**, after a word is changed in its middle: `leave` 10 frames after the last key.
 - **Back from a close-up**: `light` each line by itself while the camera returns, `pale` again what was pale.
+- **Results in the colour of the writer**: give what the world says its own person, `ghost`, `dry: Infinity`, a colour of its own.
 - **Too much text.** Seven rows are not read on a phone. `hide` and go near.
 - **Words not found**: a stop, a comma or a backspace changed them. The error prints the text as it stands.
 - **A line jumps up and down** when a word is replaced by a shorter one: use `\n`, or lines of their own.
