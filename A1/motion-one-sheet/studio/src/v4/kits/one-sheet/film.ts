@@ -107,9 +107,15 @@ export const solve = (track: Track, f: number, over?: Partial<Pose>): Solved => 
   const faced = ct * cp < 0;
   const free = model.folds.some((q, k) => q.free && t[k]! > 0.08 && t[k]! < 0.92) || (model.folds.some((q) => q.free) && Math.abs(ct * cp) < 0.97);
   if (free) {
-    const deep = (s: Panel) => s.space.reduce((sum, p) => sum + tilt(p)[2], 0) / s.space.length;
-    const list = faces(faced ? flip(pile(model, t)) : pile(model, t)).map((q) => panels.get(q.id)!);
-    list.map((s, i) => ({ s, z: deep(s) + i * 0.4 })).sort((a, b) => a.z - b.z).forEach(({ s }) => layers.push({ panel: s }));
+    // panels that share the standing folds are one stiff board: boards go by depth, the layers of a board by the order of folding
+    const stiff = model.folds.map((q) => !q.free), order = faces(pile(model, t.map((v, k) => (stiff[k] ? v : 0)))), boards = new Map<string, Panel[]>();
+    for (const q of order) { const key = q.moves.map((v, k) => (stiff[k] ? "" : v ? 1 : 0)).join(""); boards.set(key, [...(boards.get(key) ?? []), panels.get(q.id)!]); }
+    [...boards.values()].map((list) => {
+      const one = list[0]!, odd = one.q.moves.filter((v, k) => v && stiff[k] && t[k]! > 0.5).length % 2 === 1;
+      let sum = 0, all = 0;
+      for (const p of list) { const a = Math.abs(area(p.q.poly)); all += a; sum += (a * p.space.reduce((z, v) => z + tilt(v)[2], 0)) / p.space.length; }
+      return { list: one.back === odd ? list : [...list].reverse(), z: sum / all };
+    }).sort((a, b) => a.z - b.z).forEach(({ list }) => list.forEach((panel) => layers.push({ panel })));
   } else draw(faced ? flip(pile(model, t)) : pile(model, t));
   return { model, t, pose, layers, panels: [...panels.values()], view, tilt };
 };
