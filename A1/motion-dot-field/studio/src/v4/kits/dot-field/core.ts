@@ -55,6 +55,16 @@ export const crowd = ({ n, x = 540, y = 820, gap, dot = gap * 0.3, loose = 0.22,
   }
   return still(all.sort((a, b) => a[2] - b[2]).slice(0, n).map(([px, py]) => ({ x: x + px, y: y + py, r: dot, c })), gap, "crowd");
 };
+/** A leader and an even band of small dots behind it that goes exactly where the leader went: a team, a queue on the move, a train of anything.
+ *  head: where the leader is on a frame (x); path: the way as y of x; n rows of `rows` dots follow. The band runs to the left of the head, `back: 1` to the right. */
+export const band = ({ head, path, n = 40, rows: k = 3, gap = 23, dot = gap * 0.34, lead = 40, air = 11, back = -1, c }: { head: (f: number) => number; path: (x: number, f: number) => number; n?: number; rows?: number; gap?: number; dot?: number; lead?: Num; air?: number; back?: 1 | -1; c?: string }): Layout => ({
+  n: 1 + n * k, gap, name: "band", at: (i, f) => {
+    const h = head(f), r = num(lead, f);
+    if (i === 0) return { x: h, y: path(h, f), r, c };
+    const row = ((i - 1) % k) - (k - 1) / 2, x = h + back * (r + air + gap + (Math.floor((i - 1) / k) + (((i - 1) % k) % 2 ? 0 : 0.5)) * gap * 1.05);
+    return { x, y: path(x, f) + row * gap * 0.9, r: dot, c };
+  },
+});
 /** Several layouts as one. */
 export const join = (...ls: Layout[]): Layout => {
   const from: [Layout, number][] = ls.flatMap((l) => Array.from({ length: l.n }, (_, i) => [l, i] as [Layout, number]));

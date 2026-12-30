@@ -41,6 +41,7 @@ Example: `reels/254-english-dot-field` (voice, a nature film about a flock; code
 - `spread: 0` means all at once. Keep it for the one line that says so.
 - **Rest.** A word stands 24 frames after its last dot has landed, or 10 frames plus 6 for each word if that is longer. A flock at rest breathes with `drift` of 2 to 4 px; a word does not move at all.
 - **Swelling** in the grid takes 12 to 20 frames; a wave travels 500 to 700 px long with a period of 70 to 100 frames. Nothing pulses in time with the voice.
+- **What travels, travels**: at 2 to 3 px a frame a thing goes slowly, under 1 it stands still and looks like a mistake.
 - **The followed dot** has manners: quick and straight (12 frames) when it rushes, 34 to 40 when it is calm. It hops with weight (12 to 15 frames up and down), at most twice.
 - **Camera.** At most two moves in: nearer when one matters among many, zoom 1.3 to 1.7, 40 frames, and back during the next turn so that nobody notices.
 - The first frame is a finished picture in which something already moves. The last picture still has a slow wave, a drift or one last hop 20 frames before the end.
@@ -57,8 +58,8 @@ Example: `reels/254-english-dot-field` (voice, a nature film about a flock; code
 | "He sends to the whole list. All at once." | dots fly out like fireworks | his colour runs over the whole plain; then every dot leaves on the same frame and they are **All** |
 | "The filter is watching." | an eye, a shield | a ring of swollen dots wanders over the quiet field and is always where the quick one was |
 | "It lands in spam." | red dots, a bin | the word **spam**, with the one in the open bowl of the p; the bowl closes |
-| "The next morning." | the ground fades to a light colour | the dots at the horizon swell until they touch and are the day |
-| "They go separately." | arrows, coloured groups | one herd parts into six, each behind a leader, and goes on |
+| "The next morning." | the ground fades to a light colour | dots swell from one place until they touch and are the day |
+| "They go separately." | arrows, coloured groups | one leader comes alone, its small ones in an even band behind it; the camera goes back and there are seven, each on its own way |
 | "Somebody answers." | a tick, a heart | from the other side comes one dot, alone, and stops in front of the first |
 | "Nobody noticed." | dots shake their heads | one dot goes out in a field of two thousand; hold |
 | "It adds up." | a bar chart | one dot a beat falls into the grid; after twelve the eye sees a form |
@@ -76,12 +77,14 @@ Use each once in a film.
 | A ring of swollen dots searches | control, attention | 24 a way | a radius from the distance to a circle, its place from `track` |
 | The ring closes | caught, found | 12 | the same, smaller `r` |
 | The bowl of a letter closes over a dot | gone, in dry words | 7 | `counterOf`, then a turn to `inside(union(wordShape(..), disc(..)))` |
-| Flood: dots swell until they are the ground | morning, turn, too much | 18 to 24 | `closed`, `looks`, a turn with `len: 0` |
+| Flood: dots swell until they are the ground | morning, turn, too much | 18 to 24 | `closed`, `looks`, a turn with `under`, then one with `len: 0` |
 | A word stands up out of the grid | the grid speaks, notice | 14 | `swell` with `textSource`, `turnTo` |
 | A wave crosses and leaves another word | change of mind, next | 20 | `turnTo(a, b, at, len, sweep(..))` |
 | Wind, breath, sea | time, patience | 70 to 100 a period | `waveSource` |
 | Knock: one ring runs out | contact, news, a drop | 30 | `ripple` |
-| One crowd parts into groups with leaders | separate, plan, teams | 30 + 10 | a turn from `crowd` to a `join` of groups, `order: "right"` |
+| One leader with its band alone; the camera goes back and there are seven | separate, calm, each on its way | 34 | `band`, `lens`, later heads started one after another |
+| The bands close ranks | together, order | 28 | the same bands, `path` and `head` mixed to a block |
+| One crowd parts into groups | plan, teams | 30 + 10 | a turn from `crowd` to a `join` of crowds, `order: "right"` |
 | The mass makes room | respect, danger, privacy | 14 | `avoid` in `live` or `film.last` |
 | Rings that fill one after the other | seats, days, done | 4 each | `rows` or `grid` with `h`, `swell` with `ring` |
 | Blocks that queue and move up | waiting, order | 16 a step | `rows` in `live` |
@@ -90,7 +93,7 @@ Use each once in a film.
 | The word lacks one dot; the last one hops into its place | complete, welcome | 14 | `letterDot`, `keep(word, disc(..), true)`, `star` with `bend` |
 | One goes out | loss, nobody noticed | 8 | `star` with `r: 0`, then `home: true` later |
 
-Taken by the example film, do not repeat as a signature: the sun behind the plain, **All**, the ring that searches, the closing bowl of the p, herds with leaders, the reply that becomes the dot of the i (254). Taken palettes: petrol, shell, persimmon. From the references, never rebuild: a white swarm on black that runs through signs, a fine dotted ball over a line of black type, a dark wall of flip dots, print inks that overlap.
+Taken by the example film, do not repeat as a signature: the sun behind the plain, **All**, the ring that searches, the closing bowl of the p, bands behind leaders that close ranks, the reply that becomes the dot of the i (254). Taken palettes: petrol, shell, persimmon. From the references, never rebuild: a white swarm on black that runs through signs, a fine dotted ball over a line of black type, a dark wall of flip dots, print inks that overlap.
 
 ## Six structures
 
@@ -149,9 +152,9 @@ A line that begins with FAULT has to go; NOTE is for your eye.
 ## How the kit thinks
 
 - A dot is `{ x, y, r, c, h, c2, v }`: colour name of `look` or hex, `h` a hole (0.7 is a ring), `c2` a second colour that swells inside by `v`.
-- A **layout** is `{ n, at(i, f) }`. `film.start` is the first, `film.turns` leads to the next: `{ at, to, len: 24, spread: 10, order: "out", about: [x, y], bend: 0.08, curve }`. `order`: `left right up down out in all chance` or your function of a dot. A layout with fewer dots than `film.dots` is filled up with dots that lie exactly under others; with more it is an error. The ways are found by the kit, short and without crossing. `own: true` keeps each dot on its number: for two states of the same grid.
-- `film.star` is a list of followed dots: `{ near: [x, y], keys: [{ at, x, y, r, c, len, curve, bend }] }`. A key names only what changes. `to: (f) => ({ y: .. })` with `len: 0` for a motion of your own, `home: true` gives the dot back to the mass. While it is followed, the mass lacks it.
-- **Flood**: turn to a grid that is swollen by a growing `lightSource` up to `closed(gap) + 1`. On frame D, when the frame is full, `looks: [{ at: D, look }]` with ground and dot changed over, and `{ at: D, to: the grid with dot 0.1, len: 0 }`. Same D twice. Give followed dots back before.
+- A **layout** is `{ n, at(i, f) }`. `film.start` is the first, `film.turns` leads to the next: `{ at, to, len: 24, spread: 10, order: "out", about: [x, y], bend: 0.08, curve }`. `order`: `left right up down out in all chance` or your function of a dot. A layout with fewer dots than `film.dots` is filled up with dots that lie exactly under others; with more it is an error. The ways are found by the kit, short and without crossing. `own: true` keeps each dot on its number: for two states of the same grid. `under: true`: dots sink where they are and come up in the new place; the only clean way from a word to a flood or to a field with nearly nothing in it.
+- `film.star` is a list of followed dots: `{ near: [x, y], keys: [{ at, x, y, r, c, len, curve, bend }] }`. A key names only what changes. `to: (f) => ({ y: .. })` with `len: 0` for a motion of your own, `home: true` gives the dot back to the mass. While it is followed, the mass lacks it; `twin: true` leaves a dot in its place, needed in a dense field.
+- **Flood**: turn to a grid that is swollen by a growing `lightSource` up to `closed(gap) + 1`. On frame D, when the frame is full, `looks: [{ at: D, look }]` with ground and dot changed over, and `{ at: D, to: the grid with dot 0.1, len: 0 }`. Same D twice. Give followed dots back before. The turn into the flood takes `under: true`, `order: "out"` and `about` the point where it begins.
 - `film.lens`: `{ at, v: [x, y, zoom], len, curve }`, x, y is the point in the middle of the frame. Smooth type stays on the glass.
 - `film.says`: `{ say, in, out, y, size }`, y is the baseline, `in` a frame or a list with one for each word, `cut: true` stands from the first frame, `x align color wght last over`.
 - `film.reads`: every word made of dots, `{ word, p, from, to }` with the same lettering `p` as in `word()` or `textSource()`; the check needs it. `ink: "ground"` when the dots leave the word open; `intact` when something happens to a letter later.
@@ -166,6 +169,7 @@ grid({ cols: 36, rows: 72, gap: 32, kind: "offset", dot: 3.4 })       // the who
 word("Late", { font: "redhat", width: 880, y: 820, wght: 800, gap: 13 })   // or dots: 2400 instead of gap
 inside(minus(disc(540, 820, 300), box(540, 820, 80, 700)), { gap: 20 })     // any flat form; way: "grid" for a plain honeycomb
 crowd({ n: 400, x: 540, y: 900, gap: 32, dot: 9, wide: 1.2 })
+band({ head: (f) => 200 + f * 2.4, path: (x) => 820 + 24 * Math.sin(x / 150), n: 40, rows: 3, gap: 23, lead: 40 })
 ring({ r: 260, rows: 3, gap: 22 })      ball({ n: 1500, r: 290, dot: 6.5 })
 rows([{ n: 48, x: 120, y: 700, cols: 12, gap: 34 }, { n: 48, x: 120, y: 900, cols: 12, gap: 34, h: 0.7 }])
 join(a, b)      keep(field, disc(540, 820, 300), true)      placed(a, { x: (f) => f * 2, scale: 1.2 })
@@ -185,6 +189,8 @@ Sources join with `most times flip scaled turnTo`; shapes are `disc box pill pol
 - **A word that reads on your screen and not on the phone.** `dot_check` compares each letter at 270 px with the alphabet. Under 0.72 make the word larger or the gap smaller, not the dots fatter.
 - **A flash of one frame at the flood**: `looks` and the turn with `len: 0` are not on the same frame. `flashes.py` finds it.
 - **A hole in the flood**: a followed dot was not given back.
+- **A torn curtain.** A word that turns into a field pulls its dots through the frame. Use `under`.
+- **Letters come in one by one** in a centred line and hang to the left while it grows. Bring the whole line on its first word; a list for `in` only when the words are far apart in time.
 - **A swarm.** `chance`, long `spread` and a bend above 0.15 together. Take away two of them.
 - **Beating.** A grid with a gap under 18 px on the screen, or a whole grid that slides. Let the dots swell instead of moving the grid.
 - **The mass covers the line.** Start the field below the type (radius 0 above a horizon), do not cut a box into it.

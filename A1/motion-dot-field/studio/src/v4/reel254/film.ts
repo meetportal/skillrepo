@@ -1,4 +1,4 @@
-import { box, closed, counterOf, disc, Dot, Film, grid, hand, inside, join, keep, Layout, letterDot, lin, live, mix, settle, still, track, union, word, wordShape } from "../kits/dot-field/core";
+import { band, box, closed, counterOf, disc, Dot, Film, grid, hand, inside, join, keep, Layout, letterDot, lin, live, mix, settle, still, track, union, word, wordShape } from "../kits/dot-field/core";
 
 const face = "redhat", GAP = 32, H = 1130;                    // H: the horizon
 export const T = {
@@ -42,17 +42,14 @@ const spam = word("spam", { ...SPAM, gap: 13.5 }), shut = inside(union(wordShape
 // ---- day: the bowl that has closed grows until it is the ground
 const flood = land_((x, y, f) => (f < T.dawn ? 0 : FULL * smooth((lin(f, T.dawn - 2, T.day) ** 1.3 * 1700 - Math.hypot(x - bowl.x, y - bowl.y)) / 420)));
 /** One domain and its mail: a leader, and behind it an even band of three rows that goes exactly where the leader went. All stop when somebody answers. */
-const STEP = 23, LONG = 44;
 const LANES = [{ y: 690, x: 600 }, { y: 860, x: 700 }, { y: 1030, x: 640 }, { y: 1200, x: 880 }, { y: 1370, x: 500 }, { y: 1540, x: 760 }, { y: 1710, x: 430 }].map((l, k) => ({ ...l, at: k === 2 ? T.day - 4 : T.apart - 6 + [15, 0, 0, 5, 9, 7, 12][k]! }));
 const gone = (f: number) => { const e = T.reply + 34, q = Math.min(f, e); return q > T.reply + 6 ? 2.7 * (q - ((q - T.reply - 6) ** 2) / 56) : 2.7 * q; };
 const lead = (k: number, f: number) => { const l = LANES[k]!; return l.x + gone(f) - gone(900) - 1150 * (1 - settle(f, l.at, 38)); };
 const path = (k: number, x: number) => LANES[k]!.y + 24 * Math.sin(x / 150 + k * 1.7);
 const close_ = (f: number) => hand(f, T.home - 4, T.home + 24);            // at the end all of them close ranks
-const bands: Layout = { n: LANES.length * (1 + LONG * 3), gap: STEP, name: "bands", at: (i, f) => {
-  const k = Math.floor(i / (1 + LONG * 3)), j = (i % (1 + LONG * 3)) - 1, t = close_(f), y0 = 930 + (k - 3) * 112;
-  const head = mix(lead(k, f), 960, t), row = (j % 3) - 1, x = j < 0 ? head : head - 74 - (Math.floor(j / 3) + (row ? 0.5 : 0)) * STEP * 1.05;
-  return { x, y: mix(path(k, x), y0, t) + (j < 0 ? 0 : row * STEP * 0.9), r: j < 0 ? mix(40, 36, t) : 7.8 };
-} };
+const bands = join(...LANES.map((_, k) => band({
+  n: 44, gap: 23, lead: (f) => mix(40, 36, close_(f)), head: (f) => mix(lead(k, f), 960, close_(f)), path: (x, f) => mix(path(k, x), 930 + (k - 3) * 112, close_(f)),
+})));
 const NAME = { font: face, wght: 800, width: 900, y: 800 }, tittle = letterDot("Mailinfra", 4, NAME), other = letterDot("Mailinfra", 2, NAME);
 const name = join(keep(word("Mailinfra", { ...NAME, gap: 10.5, fill: 0.47 }), union(disc(tittle.x, tittle.y, tittle.r + 5), disc(other.x, other.y, other.r + 5)), true), still([other], 99));
 /** The open inbox again, by day, under the name: the dots the name does not need. */
