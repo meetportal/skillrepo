@@ -1,0 +1,66 @@
+{
+ "voice": "track 146",
+ "lead": 0.267,
+ "lines": [
+  [
+   "146-hinglish-kirana-ledger",
+   1.52,
+   2.62,
+   0.333
+  ],
+  [
+   "146-hinglish-kirana-ledger",
+   3.24,
+   7.24,
+   0.433
+  ],
+  [
+   "146-hinglish-kirana-ledger",
+   9.65,
+   10.5,
+   0.467
+  ],
+  [
+   "146-hinglish-kirana-ledger",
+   11.46,
+   13.49,
+   1.033
+  ],
+  [
+   "146-hinglish-kirana-ledger",
+   22.35,
+   24.02,
+   0.133
+  ],
+  [
+   "146-hinglish-kirana-ledger",
+   24.585,
+   26.91,
+   0.333
+  ],
+  [
+   "146-hinglish-kirana-ledger",
+   27.46,
+   30.12,
+   0.767
+  ],
+  [
+   "146-hinglish-kirana-ledger",
+   33.13,
+   35.05,
+   0.433
+  ],
+  [
+   "146-hinglish-kirana-ledger",
+   35.66,
+   37.56,
+   0.133
+  ],
+  [
+   "146-hinglish-kirana-ledger",
+   37.975,
+   41.21,
+   1.1
+  ]
+ ]
+}
