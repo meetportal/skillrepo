@@ -50,5 +50,8 @@ export const slab = (cx: number, cy: number, w: number, h: number, rot = 0, o: {
   const r = o.r ?? 16;
   return one(w, h, r, 1) + (o.line ? one(w - 2 * o.line, h - 2 * o.line, Math.max(1, r - o.line), -1) : "");
 };
-/** The size at which a line of type is `w` wide, never above `max`: rows of one width. */
-export const fit = (text: string, w: number, max: number, st: { font: string; wght?: number; track?: number }) => { const l = layout(text, { size: 100, wght: 600, track: -0.03, ...st }); return Math.min(max, (100 * w) / (l.x1 - l.x0)); };
+/** The size at which a line of type is `w` wide, never above `max`: rows of one width. Uses the same letter spacing as `says`. */
+export const fit = (text: string, w: number, max: number, st: { font: string; wght?: number; track?: number }) => {
+  const at = (track: number) => { const l = layout(text, { size: 100, wght: 600, ...st, track: st.track ?? track }); return (100 * w) / (l.x1 - l.x0); };
+  return Math.min(max, at(-0.03) > 110 ? at(-0.03) : Math.min(110, at(-0.015)));
+};
