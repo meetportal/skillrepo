@@ -77,7 +77,9 @@ export const stopOf = (film: { face: string; track?: number }, w: Word) => { con
 
 const first = (w: Word) => (Array.isArray(w.in) ? w.in[0]! : w.in);
 /** How a letter is there at frame f: v how much, blur in px, up how far it stands off the wall (0 to 1). */
-export const showOf = (w: Word, l: { i: number; word: number }, f: number, n: number) => {
+export const showOf = (w0: Word, l: { i: number; word: number }, f: number, frames: number) => {
+  // what is there at the end of the film stays
+  const w = w0.out >= frames ? { ...w0, out: 1e9 } : w0;
   const at = Array.isArray(w.in) ? w.in[Math.min(l.word, w.in.length - 1)]! : w.in, how = w.how ?? "light", go = w.go ?? (how === "focus" ? "fade" : how);
   let v = f >= at ? 1 : 0, blur = 0, up = 1;
   if (how === "focus") { const a = at + (Array.isArray(w.in) ? 0 : l.i * (w.step ?? 1.2)), t = curve("soft", f, a - 1, 14); v = Math.min(1, t * 1.3); blur = (1 - t) * w.size * 0.16; }

@@ -1,6 +1,6 @@
 {
- "frames": 850,
- "rest_from": 780,
+ "frames": 840,
+ "rest_from": 764,
  "texts": [
   {
    "say": "One wire",
@@ -41,7 +41,7 @@
     608,
     676
    ],
-   "lit": 239,
+   "lit": 237,
    "contrast": 5.2
   },
   {
@@ -55,7 +55,7 @@
     465,
     897
    ],
-   "lit": 202,
+   "lit": 200,
    "contrast": 5.4
   },
   {
@@ -69,22 +69,8 @@
     604,
     1062
    ],
-   "lit": 179,
+   "lit": 177,
    "contrast": 5.4
-  },
-  {
-   "say": "Cold outreach",
-   "in": 191,
-   "out": 432,
-   "size": 156,
-   "box": [
-    104,
-    1083,
-    1001,
-    1206
-   ],
-   "lit": 146,
-   "contrast": 5.3
   },
   {
    "say": "Lights out.",
@@ -98,21 +84,21 @@
     701
    ],
    "last": 417,
-   "lit": 47,
+   "lit": 42,
    "contrast": 5.4
   },
   {
-   "say": "cold email",
-   "in": 434,
+   "say": "Cold outreach",
+   "in": 191,
    "out": 706,
-   "size": 196,
+   "size": 156,
    "box": [
-    140,
-    711,
-    940,
-    866
+    104,
+    739,
+    1001,
+    862
    ],
-   "lit": 263,
+   "lit": 319,
    "contrast": 5.5
   },
   {
@@ -146,7 +132,7 @@
   {
    "say": "Mailinfra",
    "in": 708,
-   "out": 850,
+   "out": 840,
    "size": 218,
    "box": [
     177,
@@ -154,13 +140,13 @@
     903,
     816
    ],
-   "lit": 133,
+   "lit": 127,
    "contrast": 5
   },
   {
    "say": "Start free at mailinfra.co",
    "in": 739,
-   "out": 850,
+   "out": 840,
    "size": 74,
    "box": [
     167,
@@ -168,13 +154,13 @@
     913,
     1015
    ],
-   "lit": 102,
+   "lit": 96,
    "contrast": 5.1
   },
   {
    "say": "Only pay when it works.",
-   "in": 776,
-   "out": 850,
+   "in": 764,
+   "out": 840,
    "size": 74,
    "box": [
     174,
@@ -182,7 +168,7 @@
     921,
     1139
    ],
-   "lit": 65,
+   "lit": 71,
    "contrast": 5.4
   }
  ],
@@ -219,7 +205,7 @@
   },
   {
    "from": 692,
-   "to": 850,
+   "to": 840,
    "chord": [
     "C2",
     "G2",
@@ -342,7 +328,7 @@
    "db": -25
   },
   {
-   "f": 776,
+   "f": 764,
    "s": "tick",
    "note": "C4",
    "db": -29

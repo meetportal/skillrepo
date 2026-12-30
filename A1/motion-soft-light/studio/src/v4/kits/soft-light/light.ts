@@ -25,7 +25,7 @@ export type Light = {
   name: string; kind: "disc" | "cone" | "window" | "slit";
   keys: LightKey[]; power: PowerKey[];
   /** disc: a hairline from the hook down to it */ cord?: boolean;
-  swing?: Swing;
+  /** one push, or a list: every later one is added, so a lamp can be knocked again */ swing?: Swing | Swing[];
   /** window: panes and the width of the bars between them; slats of a blind */ cols?: number; rows?: number; bar?: number; slats?: number;
   /** share of its light the room throws back on the whole wall, 0.1 */ bounce?: number;
   /** disc: false hides the source itself, only what it does is seen */ seen?: boolean;
@@ -77,7 +77,7 @@ export const coverShare = (d: number, R = 1) => {
 };
 
 /** Angle of a pendulum, in shares of its reach. */
-export const swingAt = (f: number, s: Swing) => (f < s.at && (s.phase ?? 0) === 0 ? 0 : Math.sin((2 * Math.PI * (f - s.at)) / (s.period ?? 96) + ((s.phase ?? 0) * Math.PI) / 180) * (s.half === 0 ? 1 : Math.pow(0.5, Math.max(0, f - s.at) / (s.half ?? 70))));
+export const swingAt = (f: number, s: Swing) => (f < s.at ? ((s.phase ?? 0) === 0 ? 0 : Math.sin(((s.phase ?? 0) * Math.PI) / 180)) : Math.sin((2 * Math.PI * (f - s.at)) / (s.period ?? 96) + ((s.phase ?? 0) * Math.PI) / 180) * (s.half === 0 ? 1 : Math.pow(0.5, Math.max(0, f - s.at) / (s.half ?? 70))));
 
 const BASE = { x: 540, y: 820, z: 300, r: 40, k: 2700, cover: 9, coverY: 0, coverR: 1, aim: 90, spread: 90, soft: 8, w: 600, h: 900, dir: 28, far: 60, tilt: 1, long: 1.3 };
 /** Whether the lamp hangs in the room at frame f. */
@@ -86,9 +86,10 @@ export const stateOf = (light: Light, f: number): LightState => {
   const k = keyed(f, light.keys, 30), s = { ...BASE, ...k };
   const heat = here(light, f) ? powerAt(f, light.power) : 0;
   const share = light.kind === "disc" ? coverShare(Math.hypot(s.cover, s.coverY), s.coverR) : 1;
-  const hookY = light.swing?.hook ?? -260, hookX = s.x;
-  if (light.swing) {
-    const L = s.y - hookY, a = Math.asin(clamp(light.swing.dx / L, -1, 1)) * swingAt(f, light.swing);
+  const sw = light.swing ? (Array.isArray(light.swing) ? light.swing : [light.swing]) : [];
+  const hookY = sw[0]?.hook ?? -260, hookX = s.x;
+  if (sw.length) {
+    const L = s.y - hookY, a = sw.reduce((v, w) => v + Math.asin(clamp(w.dx / L, -1, 1)) * swingAt(f, w), 0);
     s.x = hookX + L * Math.sin(a); s.y = hookY + L * Math.cos(a);
   }
   // A lamp that is turned down gets redder: the wire is cooler.
