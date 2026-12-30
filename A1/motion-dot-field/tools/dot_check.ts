@@ -51,7 +51,7 @@ for (const r of film.reads ?? []) {
       const [rival, best] = ABC.filter((c) => !same.includes(c)).map((c) => [c, like(c)] as const).reduce((a, b) => (b[1] > a[1] ? b : a));
       shown++;
       if (me < low) { low = me; lowAt = `${g.ch} on ${f}`; }
-      if (me < 0.72) bad.push(`"${r.word}", frame ${f}: the ${g.ch} is hard to read (${me.toFixed(2)} of 1)`);
+      if (me < 0.72) bad.push(`"${r.word}", frame ${f}: the ${g.ch} is hard to read: ${me.toFixed(3)}, needs 0.72. A larger word or a smaller gap, not fatter dots`);
       else if (best > me) bad.push(`"${r.word}", frame ${f}: the ${g.ch} looks more like ${rival} (${best.toFixed(2)} to ${me.toFixed(2)})`);
       else if (me - best < 0.03) note.push(`"${r.word}", frame ${f}: the ${g.ch} is close to ${rival}`);
     }
