@@ -7,7 +7,7 @@ description: Make a calm, exact brand film (1080x1920, 30 fps, 18 to 28 s) in Re
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, word times, notes, sheets and code are.
 
-Examples: `reels/252-english-one-sheet` (a safety card whose pleat rewrites its own sentence, then a letter that is answered), `reels/253-hinglish-one-sheet`. Starter: `studio/src/v4/starter-one-sheet/` (a library card, 18 s). Kit: `studio/src/v4/kits/one-sheet/`; every form on one sheet: `gallery.ts` (Commands).
+Examples: `reels/252-english-one-sheet` (a safety card whose pleat rewrites its own sentence, then a letter that is answered), `reels/253-hinglish-one-sheet` (an account slip folded to an eighth: how far it is open is how much is asked). Starter: `studio/src/v4/starter-one-sheet/` (a library card, 18 s). Kit: `studio/src/v4/kits/one-sheet/`; every form on one sheet: `gallery.ts` (Commands).
 
 ## When to use, and when not
 
@@ -93,13 +93,13 @@ Use each once. The signature needs one of the first four.
 | A corner lifts | something is under it | 8 up, 9 down | a small fold with `to: 0.1` |
 | Close to the small print | the joke | 26 in | `lens`, zoom 2.5 to 3.5 |
 
-Taken by the example films, do not repeat as a signature: the sentence rewritten by a pleat with a perforation that says "Brace." and "Yes." on a flap (252). Taken palettes: sea teal, cream, life vest orange (252); terracotta, cream, bottle green (starter). From the references, never rebuild: white envelope with green lining and an invitation, a dark band folded to a sign with an orange corner, a yellow ticket out of a blue slot, a white plane with two trails on blue.
+Taken by the example films, do not repeat as a signature: the sentence rewritten by a pleat with a perforation that says "Brace." and "Yes." on a flap (252); a slip that opens one, two, four, eight fields with a small stamp in each new one (253). Taken palettes: sea teal, cream, life vest orange (252); turmeric, pale paper, jamun, rani pink (253); terracotta, cream, bottle green (starter). From the references, never rebuild: white envelope with green lining and an invitation, a dark band folded to a sign with an orange corner, a yellow ticket out of a blue slot, a white plane with two trails on blue.
 
 ## Six structures
 
 1. **The card knew.** The cover says the end; the film opens, goes wrong, shuts on the cover; then the hidden half (252).
 2. **Longer and longer.** It keeps opening. Every panel makes it worse, the last one is short.
-3. **Day by day.** One slip, one stamp a day in the same place of the frame; it is refused, folded, opened again.
+3. **Day by day.** One slip, one stamp a day in the same place of the frame; it is refused, folded, opened again a little wider (253).
 4. **Front and back.** Two sentences, one on each side; the sheet is turned four times, faster each time, then stays.
 5. **Torn in two.** One half goes through trouble, the other lies still. In the end the still one is the interesting one.
 6. **What it becomes.** Form, letter, plane: the same words end up on the outside, and only then make sense.
@@ -205,13 +205,13 @@ Others: `blend(poseA, poseB, t)` to hand a `live` motion over without a jump, `d
 
 - "tears": a fold runs across one that is still moving. Start it later, or finish the first sooner (`len` 9). "form changes": open everything 13 frames before the act.
 - The list "when each word can be read" is the film as a reader gets it. Read it aloud.
-- **An old crease through a key word** looks like a strike-through. Put all forms on the same rows, words between them.
+- **An old crease through a key word** looks like a strike-through. Put all forms on the same rows, words between them; `look.crease: 0.4` makes creases fainter when a word must run over them (`over: true`).
 - **The wrong sentence comes back** when the sheet has to be flat for the next form. Turn it first and fold from the back.
 - **A word seen too early** kills the joke: give it an `in` while its side is hidden.
 - Holes: paper that is folded away behind them shows its back colour. Cover them with discs of ground colour (`reel252/index.tsx`).
 - `letter` and `card` show the *back* outside. Pick the back colour for the end of the film.
-- Text on the back is mirrored for you with `turn`; with `tip: 180` it stands on its head.
-- A sheet that flies without `lift` has no shadow of its own and looks glued.
+- **Three quiet cards in a row** (253, 338 to 462): each new panel must also change the shape of the sheet.
+- Text on the back is mirrored for you with `turn`; with `tip: 180` it stands on its head. A sheet that flies needs `lift` for its shadow.
 - Steps in the shadow on a strong ground: `GRAIN=3` before `flow_render.sh`.
 - Digits are refused by `flow_check`: write numbers as words.
 
