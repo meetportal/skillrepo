@@ -5,7 +5,7 @@ import { Film, Fold, Hit, Mark, P2, Say, fit, slab } from "../kits/one-sheet";
 const W = 800, H = 1200, CW = W / 2, RH = H / 4, C: P2 = [CW / 2, RH / 2];
 export const T = {
   guest: 53, day: 99, ask: 140, mana: 189, shut: 217, spam: 238, list: 265, no1: 299, no: 322, who: 338, alag: 380,
-  domain: 416, two: 463, s1: 482, s2: 500, four: 509, s3: 534, s4: 544, s5: 553, near: 562, reply: 608, far: 643,
+  domain: 416, two: 463, s1: 480, s2: 495, four: 509, s3: 534, s4: 544, s5: 553, near: 562, reply: 608, far: 643,
   fold: 654, brand: 671, free: 709, pay: 752, mail: 765, shut2: 803, last: 824, end: 840,
 };
 const JAMUN = "#43163F", PAPER = "#FBF0E4", HALDI = "#E9A92E", RANI = "#C2185B";
@@ -36,15 +36,15 @@ const strip = (say: string, x: number, y: number, size: number, o: Partial<Say>)
 /** a row over the whole width of the sheet, on the inside */
 const row = (say: string, n: number, o: Partial<Say>, max = 250): Say => { const size = fit(say, W - 88, max, st); return { say, x: 44, y: n * RH + RH / 2 + size * 0.3, size, align: "l", side: "back", over: true, ...o }; };
 
-/** the page of the khaata: five times a little, and one empty field */
+/** the page of the khaata: every day a little, and one empty field */
 const days: [number, number, number, number, number, number][] = [
   [T.s1, 0, 1, 3, -6, 2], [T.s2, 1, 1, -4, 6, -4], [T.s3, 0, 2, -5, 4, 0], [T.s4, 1, 2, 2, -8, 6], [T.s5, 0, 3, 4, 2, -4],
 ];
 export const DAYS: Hit[] = days.map(([at, c, r, rot, dx, dy]) => ({ at, x: cell(c, r)[0] + dx, y: cell(c, r)[1] + dy, rot }));
-const MX = 416;
-export const MANA: Hit[] = [{ at: T.mana, x: W - MX, y: 3 * RH - 6, rot: 7, hold: 2 }];
+const MX = 400;
+export const MANA: Hit[] = [{ at: T.mana, x: W - MX, y: 3 * RH - 134, rot: -5, hold: 2 }];
 const LAST = cell(1, 3);
-export const SPAM: Hit[] = [{ at: T.no1, x: LAST[0] - 14, y: LAST[1], rot: -6, hold: 3 }];
+export const SPAM: Hit[] = [{ at: T.no1, x: LAST[0] - 6, y: LAST[1], rot: -6, hold: 3 }];
 export const REPLY: Hit[] = [{ at: T.reply, x: LAST[0], y: LAST[1], rot: -5, hold: 3 }];
 export const MAIL: Hit[] = [{ at: T.mail, x: CW, y: 446, rot: 0, hold: 4 }];
 const PAY = fit("jab kaam kare.", W - 104, 120, st);
@@ -86,7 +86,7 @@ export const film: Film = {
     { at: T.alag, tip: 0, len: 17 },
     { at: T.domain - 3, on: [CW, RH / 2], s: 1.2, y: 790, len: 18 },
     { at: T.two, on: [CW, RH], len: 18 },
-    { at: T.four, on: [CW, 800], s: 1.24, len: 22 },
+    { at: T.four, on: [CW, 826], s: 1.24, len: 22 },
     { at: T.far, ...FULL, len: 18 },
     { at: T.fold + 15, ...CLOSED, len: 18 },
     { at: T.brand, turn: 540, len: 17 },
@@ -96,7 +96,7 @@ export const film: Film = {
   ],
   lens: [
     { at: 0, v: [540, 820, 1] },
-    { at: T.near, v: [778, 1108, 1.8], len: 32, curve: "hand" },
+    { at: T.near, v: [800, 1000, 1.95], len: 32, curve: "hand" },
     { at: T.far, v: [540, 820, 1], len: 18 },
   ],
   says: [
@@ -104,14 +104,14 @@ export const film: Film = {
     strip("Naya grahak.", 44, 192, fit("Naya grahak.", W - 88, 150, st), { align: "l", out: 200 }),
     behind("Pehla", 44, 226, 262, { align: "l", out: 200 }), behind("din.", 44, 500, 262, { align: "l", out: 200 }),
     row("Poora", 0, {}), row("saamaan", 1, {}), row("udhaar", 2, {}), { ...row("do.", 3, {}), size: 186, y: 3 * RH + 208 },
-    { say: "Mana.", x: MX, y: MANA[0]!.y + 58, size: 200, side: "back", how: "stamp", in: T.mana, rot: -7, color: "ink", on: HALDI, over: true },
+    { say: "Mana.", x: MX, y: MANA[0]!.y + 62, size: 214, side: "back", how: "stamp", in: T.mana, rot: -5, color: "ink", on: HALDI, over: true },
     ...cover("Spam filter", "ka khaata.", 0, { in: 60, out: EARLY + 8 }),
     row("Poori", 1, { in: 240, out: EARLY, side: "front" }), row("email", 2, { in: 240, out: EARLY, side: "front" }), { ...row("list.", 3, { in: 240, out: EARLY, side: "front" }), size: 186, y: 3 * RH + 208 },
-    { say: "Spam.", x: LAST[0] - 14, y: LAST[1] + 30, size: 100, how: "stamp", in: T.no1, out: EARLY, rot: -6, color: "paper", on: JAMUN },
+    { say: "Spam.", x: LAST[0] - 6, y: LAST[1] + 36, size: 118, how: "stamp", in: T.no1, out: EARLY, rot: -6, color: "paper", on: JAMUN },
     ...cover("Samajhdaar", "grahak?", 1, { in: T.no + 13, out: T.alag + 14, rot: 180 }),
     ...cover("Alag", "khaata.", 0, { in: T.alag - 4 }),
     ...cover("Alag", "domain.", 1, { in: T.alag + 21, out: 668 }),
-    ...DAYS.map((d): Say => ({ say: "thoda", x: d.x, y: d.y + 24, size: 88, how: "stamp", in: d.at, rot: d.rot, out: LATE })),
+    ...DAYS.map((d, i): Say => ({ say: i % 2 ? "thoda" : "roz", x: d.x, y: d.y + 24, size: i % 2 ? 88 : 96, how: "stamp", in: d.at, rot: d.rot, out: LATE })),
     { say: "Reply.", x: LAST[0], y: LAST[1] + 31, size: 98, how: "stamp", in: T.reply, out: LATE, rot: -5, color: "paper", on: RANI },
     ...cover("Mailinfra", "ka khaata.", 1, { in: 675 }),
     strip("Free mein", 44, 138, 118, { align: "l", in: LATE + 8, out: T.mail + 5 }), strip("start karo.", 44, 254, 118, { align: "l", in: LATE + 8, out: T.mail + 5 }),
@@ -120,8 +120,8 @@ export const film: Film = {
     behind("mailinfra.co", CW, MAIL[0]!.y + 34, 102, { how: "stamp", in: T.mail, color: "paper", on: JAMUN }),
   ],
   marks: [
-    { kind: "path", d: slab(MX, MANA[0]!.y, 640, 268, -7), side: "back", how: "stamp", in: T.mana, wear: 0.4, color: "ground" },
-    { kind: "path", d: slab(LAST[0] - 14, LAST[1], 344, 186, -6), how: "stamp", in: T.no1, out: EARLY, wear: 0.4 },
+    { kind: "path", d: slab(MX, MANA[0]!.y, 730, 284, -5), side: "back", how: "stamp", in: T.mana, wear: 0.15, color: "ground" },
+    { kind: "path", d: slab(LAST[0] - 6, LAST[1], 380, 208, -6), how: "stamp", in: T.no1, out: EARLY, wear: 0.4 },
     ...DAYS.map((d): Mark => ({ kind: "path", d: slab(d.x, d.y, 316, 160, d.rot, { line: 7, r: 20 }), how: "stamp", in: d.at, out: LATE })),
     { kind: "path", d: slab(LAST[0], LAST[1], 340, 176, -5), how: "stamp", in: T.reply, out: LATE, wear: 0.4, color: "spot" },
     { kind: "path", d: slab(CW, 4 * RH - MAIL[0]!.y, 712, 196), how: "stamp", in: T.mail, wear: 0.25 },

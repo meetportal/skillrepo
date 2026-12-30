@@ -5,7 +5,7 @@ import { P2 } from "./paper";
 import { layout } from "./type";
 
 /** One block that goes from place to place and stamps in each: a row of prints in one gesture. */
-export type Hit = { at: number; /** middle of the print, sheet pixels */ x: number; y: number; rot?: number; hold?: number };
+export type Hit = { at: number; /** middle of the print, sheet pixels */ x: number; y: number; /** degrees as you see it, also on the back */ rot?: number; hold?: number };
 const REACH = 16;
 /** Place and height of the block on frame f. It comes from `from` (px away), falls in 4, rests, and swings on to the next place; between two places it rises only as far as the time allows. */
 export const stamperAt = (hits: Hit[], f: number, high = 420) => {
