@@ -49,8 +49,10 @@ const gaps = (ink: Ink, seed: number): Ink["segs"] => {
   }
   return out;
 };
-/** a hair larger than the panel, so that ink runs on over a crease without a seam; the next panel covers the rest */
-const wider = (q: P2[], by = 1.1): P2[] => { const c = [q.reduce((s, p) => s + p[0], 0) / q.length, q.reduce((s, p) => s + p[1], 0) / q.length]; return q.map((p) => { const x = p[0] - c[0]!, y = p[1] - c[1]!, k = (v: number) => Math.max(-1, Math.min(1, v / 4)); return [p[0] + k(x) * by, p[1] + k(y) * by]; }); };
+/** a hair larger than the panel at its creases, so that ink runs on without a seam; outer edges and holes stay exact */
+const wider = (q: P2[], edge: number[], by = 1.1): P2[] => { const c = [q.reduce((s, p) => s + p[0], 0) / q.length, q.reduce((s, p) => s + p[1], 0) / q.length], k = (v: number) => Math.max(-1, Math.min(1, v / 4)); return q.map((p, i) => (edge[i] === -1 && edge[(i + q.length - 1) % q.length] === -1 ? p : [p[0] + k(p[0] - c[0]!) * by, p[1] + k(p[1] - c[1]!) * by])); };
+/** the inner edges of a panel, to close the hairline between two panels */
+const seams = (q: P2[], edge: number[]) => q.map((a, i) => { const b = q[(i + 1) % q.length]!; return edge[i] === -1 ? "" : `M${a[0].toFixed(2)} ${a[1].toFixed(2)}L${b[0].toFixed(2)} ${b[1].toFixed(2)}`; }).join("");
 /** what is stamped later lies over what is there; marks of the same frame lie under its words */
 const later = (p: { how?: string; in?: number }) => (p.how === "stamp" ? p.in ?? 0 : -1);
 const meets = (a: number[], b: number[]) => a[0]! < b[2]! && b[0]! < a[2]! && a[1]! < b[3]! && b[1]! < a[3]!;
@@ -87,8 +89,9 @@ export const Sheet: FC<{
     const crease = tint(fill, p.back ? "#000000" : look.ink, 0.2);
     return (
       <g key={i}>
-        <path d={d} fill={fill} stroke={fill} strokeWidth={0.9} strokeLinejoin="round" />
-        {here.length || old.length ? <clipPath id={cid}><path d={line(wider(p.poly))} /></clipPath> : null}
+        <path d={d} fill={fill} />
+        <path d={seams(p.poly, p.q.edge)} stroke={fill} strokeWidth={0.9} strokeLinecap="round" />
+        {here.length || old.length ? <clipPath id={cid}><path d={line(wider(p.poly, p.q.edge))} /></clipPath> : null}
         <g clipPath={here.length || old.length ? `url(#${cid})` : undefined}>
           {old.map(([a, b], j) => <path key={j} d={`M${p.at(a!).join(" ")}L${p.at(b!).join(" ")}`} stroke={crease} opacity={look.crease ?? 1} strokeWidth={1.4} />)}
           {here.map((k, j) => {

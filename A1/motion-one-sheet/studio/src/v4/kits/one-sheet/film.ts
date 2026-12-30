@@ -6,20 +6,28 @@ export type Look = { ground: string; paper: string; back: string; ink: string; s
 export type Pose = { x: number; y: number; on: P2; rot: number; s: number; /** height above the ground, px */ lift: number; tip: number; turn: number };
 export type PoseKey = Partial<Pose> & { at: number; len?: number; curve?: Curve };
 export type Move = { at: number; fold: string | string[]; to: number; len?: number; curve?: Curve; /** no springing back of the crease */ flat?: boolean };
-type Print = { side?: "front" | "back"; /** x and y are meant on the sheet as it lies when only these folds are closed */ seen?: string[]; in?: number; out?: number; how?: "print" | "stamp" | "write"; /** stamps: how much paper shows through the ink, 1 normal, 0 even */ wear?: number; color?: string; /** name of the sheet it is printed on; the main one if missing */ within?: string };
-export type Say = Print & { say: string; x: number; /** baseline of the first line */ y: number; size: number; align?: "l" | "c" | "r"; wght?: number; track?: number; lead?: number; rot?: number; pairs?: Record<string, number>; font?: string; /** decoration: may be cut, folded, small */ set?: boolean; /** printed across creases on purpose, read when the sheet is open */ over?: boolean; /** hex colour of a printed slab it stands on, for the contrast check */ on?: string; /** frame the last word is spoken */ last?: number };
+type Print = { /** degrees, about the start of a line of type, the middle of a mark */ rot?: number; side?: "front" | "back"; /** x and y are meant on the sheet as it lies when only these folds are closed */ seen?: string[]; in?: number; out?: number; how?: "print" | "stamp" | "write"; /** stamps: how much paper shows through the ink, 1 normal, 0 even */ wear?: number; color?: string; /** name of the sheet it is printed on; the main one if missing */ within?: string };
+export type Say = Print & { say: string; x: number; /** baseline of the first line */ y: number; size: number; align?: "l" | "c" | "r"; wght?: number; track?: number; lead?: number; pairs?: Record<string, number>; font?: string; /** decoration: may be cut, folded, small */ set?: boolean; /** printed across creases on purpose, read when the sheet is open */ over?: boolean; /** hex colour of a printed slab it stands on, for the contrast check */ on?: string; /** frame the last word is spoken */ last?: number };
 export type Mark = Print & ({ kind: "rule"; x: number; y: number; w: number; h: number } | { kind: "box"; x: number; y: number; w: number; h: number; r?: number; line?: number } | { kind: "ring"; x: number; y: number; r: number; line?: number } | { kind: "disc"; x: number; y: number; r: number } | { kind: "holes"; from: P2; to: P2; r?: number; gap?: number } | { kind: "path"; d: string; x?: number; y?: number; s?: number });
 export type SheetSpec = { w: number; h: number; outline?: P2[] };
 export type Track = { /** frames from .. to (not included) in which this sheet is there; always, if missing */ show?: [number, number]; sheet: SheetSpec; forms: Record<string, Fold[]>; acts: { at: number; form: string }[]; moves: Move[]; poses: PoseKey[]; /** a motion that keys cannot say (flight, drift, tearOff); its values win over poses. Return {} outside its frames */ live?: (f: number, rest: Pose) => Partial<Pose> };
+/** a sheet that never folds needs only `sheet` and `poses` */
+export type FlatTrack = Omit<Track, "forms" | "acts" | "moves"> & Partial<Pick<Track, "forms" | "acts" | "moves">>;
 export type Film = Track & {
   id: string; frames: number; look: Look; says: Say[]; marks?: Mark[];
   /** further sheets by name, each with its own forms, moves and poses: a card in an envelope, the torn half of a ticket */
-  more?: Record<string, Track>;
+  more?: Record<string, FlatTrack>;
   lens?: { at: number; v: [number, number, number]; len?: number; curve?: Curve }[];
   rest_from: number; grounds: [string, number][]; bed: unknown[]; sounds: { f: number; s: string; [k: string]: unknown }[];
 };
 
-export const trackOf = (film: Film, name?: string): Track => (name ? film.more![name]! : film);
+export const trackOf = (film: Film, name?: string): Track => {
+  if (!name) return film;
+  const t = film.more?.[name];
+  if (!t) throw new Error(`no sheet called "${name}" in film.more`);
+  t.forms ??= { flat: [] }; t.acts ??= [{ at: 0, form: Object.keys(t.forms)[0]! }]; t.moves ??= [];
+  return t as Track;
+};
 export const outlineOf = (s: SheetSpec) => (s.outline ??= rect(s.w, s.h));
 
 /** All values of a list of keys at frame f; a key names only what changes. */
@@ -171,8 +179,10 @@ export const inkOf = (film: Film, p: Say | Mark): Ink => {
     const segs = glyphs.flatMap((g) => g.segs);
     ink = { segs, box: boxOf(segs), side, print: p, glyphs };
   } else {
+    const r = ((p.rot ?? 0) * Math.PI) / 180, [x, y] = p.kind === "rule" || p.kind === "box" ? [p.x + p.w / 2, p.y + p.h / 2] : p.kind === "holes" ? p.from : [p.x ?? 0, p.y ?? 0];
+    const about: Mat = [Math.cos(r), Math.sin(r), -Math.sin(r), Math.cos(r), x - x * Math.cos(r) + y * Math.sin(r), y - x * Math.sin(r) - y * Math.cos(r)];
     const own: Mat = p.kind === "path" ? [p.s ?? 1, 0, 0, p.s ?? 1, p.x ?? 0, p.y ?? 0] : [1, 0, 0, 1, 0, 0];
-    const segs = parse(markPath(p), mul(m, own));
+    const segs = parse(markPath(p), mul(m, mul(about, own)));
     ink = { segs, box: boxOf(segs), side, print: p };
   }
   store.set(p, ink);

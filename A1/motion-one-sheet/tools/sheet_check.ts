@@ -30,6 +30,7 @@ for (const name of names) {
     if (!film.sounds.some((s) => s.f >= m.at - 2 && s.f <= m.at + (m.len ?? 16) + 3)) note.push(`${who}: the fold at ${m.at} has no sound`);
   }
 }
+for (const [n, t] of Object.entries(film.more ?? {})) for (const k of ["says", "marks"]) if (k in t) fault.push(`${k} inside more.${n} are not drawn: put them into the film's own ${k} with within: "${n}"`);
 // prints that lie beside the paper, line distances given in pixels
 for (const p of [...film.says, ...(film.marks ?? [])]) {
   try { inkOf(film, p); } catch (e) { fault.push((e as Error).message + ". With `side: \"back\"` x runs over the whole flat width"); }

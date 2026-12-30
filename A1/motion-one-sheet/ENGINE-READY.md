@@ -1,3 +1,0 @@
-# Engine ready
-Kit `studio/src/v4/kits/one-sheet/`, starter `studio/src/v4/starter-one-sheet/`, gallery, `tools/sheet_check.ts`: all run. Commands and names: `SKILL.md`. Copy the starter with `new_reel.py`, then change `film.ts`.
-Film A (lead) uses: a pleat that rewrites its sentence (signature), one tear along a perforation, a letter that is sent and comes back; face `besley`, sea teal ground, cream paper, orange back. B: other signature (stamps day by day, gate, page, ticket stub), face `literata`, other palette. Names stay; props may be added. Report problems in `reels/253-hinglish-one-sheet/ENGINE-ISSUES.md`.
