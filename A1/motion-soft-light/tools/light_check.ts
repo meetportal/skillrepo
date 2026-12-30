@@ -26,7 +26,7 @@ const texts = film.words.map((w: any) => {
     if (as === "cast") {
       // the light has the shape of the word: round it there is only what the other lights and the room give
       const q = K.lightAt(film, f, w.by), r = K.roomAt(film, f), e = L.lit(q)(x, y) * q.p, all = K.lightOn(film, f, x, y).map((v: number, c: number) => Math.max(0, v - e * q.rgb[c] * r.eye));
-      const lum = (extra: number) => [0.2126, 0.7152, 0.0722].reduce((n, k, c) => n + k * L.tone((all[c] + extra * q.p * q.rgb[c] * r.eye) * r.wall[c]), 0);
+      const lum = (extra: number) => [0.2126, 0.7152, 0.0722].reduce((n, k, c) => n + k * L.tone((all[c] + 2.6 * extra * q.p * q.rgb[c] * r.eye) * r.wall[c]), 0);
       return { c: s.v < 0.9 || s.blur > w.size * 0.05 ? 1 : ratio(lum(1), lum(0)), on: lum(1) };
     }
     if (as === "shade") { const q = K.lightAt(film, f, w.by), e = L.lit(q)(x, y) * q.p; const all = K.lightOn(film, f, x, y)[1] / K.roomAt(film, f).eye; on = wall * Math.max(0.03, 1 - (e * 0.94 * q.rgb[1]) / Math.max(all, 0.001)); }

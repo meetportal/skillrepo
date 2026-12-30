@@ -111,6 +111,7 @@
     1378,
     1041
    ],
+   "set": true,
    "lit": 61,
    "contrast": 4.8
   },
@@ -266,7 +267,7 @@
     974
    ],
    "lit": 58,
-   "contrast": 5.4
+   "contrast": 7.5
   },
   {
    "say": "Kab call karein?",
@@ -303,12 +304,12 @@
    "size": 86,
    "box": [
     142,
-    741,
+    719,
     896,
-    906
+    881
    ],
    "lit": 129,
-   "contrast": 9.2
+   "contrast": 8.5
   },
   {
    "say": "Paise tab, jab kaam kare.",

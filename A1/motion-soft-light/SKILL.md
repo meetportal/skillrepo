@@ -9,7 +9,7 @@ description: Make a calm, photographic brand film (1080x1920, 30 fps, 18 to 28 s
 
 > A film is one data file: a wall, lights, words. The kit works out what is lit. You do not draw shadows, glows or gradients: you put a lamp somewhere and look.
 
-Examples: `reels/258-english-soft-light` (one lamp for everything goes out; five small ones come up; voice)@@B@@. Starter: `studio/src/v4/starter-soft-light/` (a library closes, 19 s, every kind of light once). Every part as a small film of its own: `studio/src/v4/kits/soft-light/gallery.tsx`.
+Examples: `reels/258-english-soft-light` (one lamp for everything goes out; five small ones come up; voice), `reels/259-hinglish-soft-light` (the same wall on two mornings, window light; voice). Starter: `studio/src/v4/starter-soft-light/` (a library closes, 19 s, every kind of light once). Every part as a small film of its own: `studio/src/v4/kits/soft-light/gallery.tsx`.
 
 ## When to use, and when not
 
@@ -87,13 +87,13 @@ Use each once in a film.
 | Exchange in the dark | something else is true now | under 20 | `go: "light"` and a new word while the lamp is out |
 | The word travels, the light waits | taken out of the list | 34 | `moves` |
 
-Taken by the example films, do not repeat as a signature: the lamp as the dot of an i, five lamps in a row over one word, a list that loads a lamp until it goes out (258)@@BT@@. Taken palettes: brick, cream, night blue@@BP@@. From the references, never rebuild: a word "eclipse" with a lens flare, a coloured ball that talks, a sun and moon switch, a paragraph that writes itself out of a blur on black.
+Taken by the example films, do not repeat as a signature: the lamp as the dot of an i, five lamps in a row over one word, a list that loads a lamp until it goes out (258); one window for every line, a word that is a shadow and then is made of light, seven notches of light that uncover a line (259). Taken palettes: brick, cream, night blue; lime plaster, indigo, marigold. From the references, never rebuild: a word "eclipse" with a lens flare, a coloured ball that talks, a sun and moon switch, a paragraph that writes itself out of a blur on black.
 
 ## Six structures
 
 1. **One lamp too few.** It carries everything, goes out, several take over (258).
 2. **The patch arrives.** A window patch crosses the wall for the whole film; the words stand still and are true only while they are lit.
-3. **Two mornings.** The same wall and the same light twice; one word is different.@@BS@@
+3. **Two mornings.** The same wall and the same light twice; one word is different. (259)
 4. **The dimmer.** A bright, loud wall is turned down until one thing is left to read.
 5. **The cover.** Something slides over the light for two thirds of the film; at the darkest point the turn; it slides on.
 6. **Left on.** Night, a slit under a door. It opens a little with every line. The last line stands in the doorway light.
@@ -113,7 +113,7 @@ Taken by the example films, do not repeat as a signature: the lamp as the dot of
 4. `light_check.ts` after every change (one second). Then the draft and a sheet of 6 frames a second.
 5. A fresh critic with stills, sheets and the rules above. Then the final, `band_check.py` on the Drive copy.
 
-Honest times on 4 cores without a graphics card: 12 stills at half size 15 s, a draft of 28 s about 80 s, the final with both copies @@FIN@@. A film 1 to 2 hours.
+Honest times on 4 cores without a graphics card: 12 stills at half size 15 s, a draft of 28 s about 80 s, the final with both copies 4 minutes. A film 1 to 2 hours.
 
 ## Commands
 

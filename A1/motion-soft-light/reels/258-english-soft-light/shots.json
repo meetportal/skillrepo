@@ -1,0 +1,1 @@
+[{"id":"1_wire","from":0,"to":86},{"id":"2_load","from":86,"to":272},{"id":"3_out","from":272,"to":440},{"id":"4_own","from":440,"to":596},{"id":"5_trip","from":596,"to":702},{"id":"end","from":702,"to":840}]
