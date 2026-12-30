@@ -33,6 +33,8 @@ export const poseAt = (keys: PoseKey[], f: number, w = 0, h = 0): Pose => {
   });
   return cur;
 };
+/** From one pose into another, 0 to 1: to hand over from a `live` motion to the resting pose without a jump. */
+export const blend = (a: Pose, b: Pose, t: number): Pose => ({ x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), on: [mix(a.on[0], b.on[0], t), mix(a.on[1], b.on[1], t)], rot: mix(a.rot, b.rot, t), s: mix(a.s, b.s, t), lift: mix(a.lift, b.lift, t), tip: mix(a.tip, b.tip, t), turn: mix(a.turn, b.turn, t) });
 export const lensAt = (film: Film, f: number): [number, number, number] => {
   let v: [number, number, number] = [540, 820, 1];
   film.lens?.forEach((k, i) => { if (i && f < k.at) return; const t = i ? CURVES[k.curve ?? "glide"](f, k.at, k.len ?? 26) : 1; v = [mix(v[0], k.v[0], t), mix(v[1], k.v[1], t), v[2] * Math.pow(k.v[2] / v[2], t)]; });
@@ -68,10 +70,13 @@ const FAR = 3800, L: P3 = [-0.36, -0.58, 0.73];
 /** Everything about one sheet on one frame: panels from the lowest to the highest, with the shadows between them. */
 export const solve = (track: Track, f: number, over?: Partial<Pose>): Solved => {
   const act = actAt(track, f), model = modelAt(track, act);
-  const raw = model.folds.map((q) => { const v = foldAt(track, f, q.name, act); return Math.abs(v) < 1e-4 ? 0 : v; });
-  // a fold that runs across an earlier one presses it flat
-  const t = raw.map((v, j) => (v < 0.94 ? v : raw.reduce((w, u, k) => (k > j && u > 0 && model.facets.some((q) => q.moves[j] && q.moves[k] && q.edge.includes(k)) ? mix(w, 1, hand(u, 0, 0.12)) : w), v)));
   const rest = poseAt(track.poses, f, track.sheet.w, track.sheet.h), pose = { ...rest, ...track.live?.(f, rest), ...over };
+  const raw = model.folds.map((q) => { const v = foldAt(track, f, q.name, act); return Math.abs(v) < 1e-4 ? 0 : v; });
+  // a fold that runs across an earlier one presses it flat, and so do the fingers that turn the sheet
+  const held = Math.min(1, Math.abs(Math.sin((pose.turn * Math.PI) / 180)) * 2.2 + Math.abs(Math.sin((pose.tip * Math.PI) / 180)) * 2.2);
+  const t = raw.map((v, j) => (v < 0.94 ? v : raw.reduce((w, u, k) => (k > j && u > 0 && model.facets.some((q) => q.moves[j] && q.moves[k] && q.edge.includes(k)) ? mix(w, 1, hand(u, 0, 0.12)) : w), mix(v, 1, held))))
+    // and a crease that is open but not quite flat gives way when an earlier fold across it moves
+    .map((v, k) => (v <= 0 || v > 0.05 ? v : raw.reduce((w, u, j) => (j < k && u > 0.02 && model.facets.some((q) => q.moves[j] && q.moves[k]) ? w * (1 - hand(u, 0.02, 0.06)) : w, v))));
   const rad = Math.PI / 180, ct = Math.cos(pose.turn * rad), st = Math.sin(pose.turn * rad), cp = Math.cos(pose.tip * rad), sp = Math.sin(pose.tip * rad), cr = Math.cos(pose.rot * rad), sr = Math.sin(pose.rot * rad);
   const tilt = (p: P3): P3 => {
     const x = (p[0] - pose.on[0]) * pose.s, y = (p[1] - pose.on[1]) * pose.s, z = p[2] * pose.s;
@@ -146,7 +151,7 @@ export const inkOf = (film: Film, p: Say | Mark): Ink => {
     const forms = Object.entries(track.forms).filter(([, folds]) => p.seen!.every((n) => folds.some((q) => q.name === n)));
     const spot: P2 = apply(m, "say" in p ? [p.x, p.y - p.size * 0.35] : p.kind === "holes" ? p.from : p.kind === "rule" || p.kind === "box" ? [p.x + p.w / 2, p.y + p.h / 2] : [p.x ?? 0, p.y ?? 0]);
     let found: { map: Mat } | null = null;
-    for (const [, folds] of forms) { found = seenAt(crease(outlineOf(track.sheet), folds), p.seen, spot[0], spot[1]); if (found) break; }
+    for (const [, folds] of forms) { found = seenAt(crease(outlineOf(track.sheet), folds), p.seen, spot[0], spot[1], p.side === "back"); if (found) break; }
     if (!found) throw new Error(`no paper at ${spot.map(Math.round).join(", ")} when ${p.seen.join(", ")} are closed ("${"say" in p ? p.say : p.kind}")`);
     const inv = invert(found.map), k = m;
     m = [inv[0] * k[0] + inv[2] * k[1], inv[1] * k[0] + inv[3] * k[1], inv[0] * k[2] + inv[2] * k[3], inv[1] * k[2] + inv[3] * k[3], inv[0] * k[4] + inv[2] * k[5] + inv[4], inv[1] * k[4] + inv[3] * k[5] + inv[5]];

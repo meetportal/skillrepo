@@ -143,9 +143,9 @@ export const pile = (m: Model, t: number[]): Pile => {
 export const faces = (p: Pile): Facet[] => ("flat" in p ? p.flat : [...faces(p.low), ...faces(p.high)]);
 
 /** The panel you see at x, y of the folded plane when only the named folds are closed, and its map. For writing on a folded sheet. */
-export const seenAt = (m: Model, closed: string[], x: number, y: number) => {
+export const seenAt = (m: Model, closed: string[], x: number, y: number, behind = false) => {
   const t = m.folds.map((q) => (closed.includes(q.name) ? 1 : 0));
-  const list = faces(pile(m, t));
+  const list = faces(behind ? flip(pile(m, t)) : pile(m, t));
   for (let i = list.length - 1; i >= 0; i--) {
     const q = list[i]!;
     let map: Mat = [1, 0, 0, 1, 0, 0];
