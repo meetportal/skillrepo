@@ -49,6 +49,8 @@ const gaps = (ink: Ink, seed: number): Ink["segs"] => {
   }
   return out;
 };
+/** a hair larger than the panel, so that ink runs on over a crease without a seam; the next panel covers the rest */
+const wider = (q: P2[], by = 1.1): P2[] => { const c = [q.reduce((s, p) => s + p[0], 0) / q.length, q.reduce((s, p) => s + p[1], 0) / q.length]; return q.map((p) => { const x = p[0] - c[0]!, y = p[1] - c[1]!, l = Math.hypot(x, y) || 1; return [p[0] + (x / l) * by, p[1] + (y / l) * by]; }); };
 const meets = (a: number[], b: number[]) => a[0]! < b[2]! && b[0]! < a[2]! && a[1]! < b[3]! && b[1]! < a[3]!;
 const span = (q: P2[]) => [Math.min(...q.map((p) => p[0])), Math.min(...q.map((p) => p[1])), Math.max(...q.map((p) => p[0])), Math.max(...q.map((p) => p[1]))];
 
@@ -84,7 +86,7 @@ export const Sheet: FC<{
     return (
       <g key={i}>
         <path d={d} fill={fill} stroke={fill} strokeWidth={0.9} strokeLinejoin="round" />
-        {here.length || old.length ? <clipPath id={cid}><path d={d} /></clipPath> : null}
+        {here.length || old.length ? <clipPath id={cid}><path d={line(wider(p.poly))} /></clipPath> : null}
         <g clipPath={here.length || old.length ? `url(#${cid})` : undefined}>
           {old.map(([a, b], j) => <path key={j} d={`M${p.at(a!).join(" ")}L${p.at(b!).join(" ")}`} stroke={crease} opacity={look.crease ?? 1} strokeWidth={1.4} />)}
           {here.map((k, j) => {
