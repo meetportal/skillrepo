@@ -74,7 +74,7 @@ export const layout = (text: string, s: Style): Line => {
 /** Where to start a line so that its ink sits centred (or left, right) on x. Closing punctuation hangs outside the centre. */
 export const startX = (l: Line, x: number, align: "c" | "l" | "r" = "c", hang = true) => {
   const last = l.glyphs[l.glyphs.length - 1]!;
-  const end = hang && ".,".includes(last.ch) && l.glyphs.length > 1 ? l.glyphs[l.glyphs.length - 2]!.x1 + (last.x1 - last.x0) * 0.5 : l.x1;
+  const end = hang && ".,".includes(last.ch) && l.glyphs.length > 1 ? (l.glyphs[l.glyphs.length - 2]!.x1 + last.x1) / 2 : l.x1;
   return align === "l" ? x - l.x0 : align === "r" ? x - l.x1 : x - (l.x0 + end) / 2;
 };
 

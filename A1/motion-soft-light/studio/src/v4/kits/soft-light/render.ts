@@ -42,17 +42,17 @@ const blurBox = (a: Float32Array, t: Float32Array, w: number, h: number, sigma: 
 type Lens = { x: number; y: number; zoom: number };
 type Shown = { l: Letter; v: number; blur: number; up: number };
 /** Letters into the half-size canvas under one transform, read back, blurred, handed to `put` for every pixel that has something. */
-const stamp = (b: Buf, ls: Shown[], m: (l: Letter) => [number, number, number, number, number], sigma: number, put: (i: number, v: number) => void, area: number[]) => {
+const stamp = (b: Buf, ls: Shown[], m: ((l: Letter) => [number, number, number, number, number])[], sigma: number, put: (i: number, v: number) => void, area: number[]) => {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-  const c = b.half, at = ls.map(({ l }) => m(l));
-  ls.forEach(({ l }, n) => { const [a, sh, d, e, g] = at[n]!; for (const X of [l.x0, l.x1]) for (const Y of [l.y0, l.y1]) { const x = a * X + e, y = sh * X + d * Y + g; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } });
+  const c = b.half;
+  for (const q of m) ls.forEach(({ l }) => { const [a, sh, d, e, g] = q(l); for (const X of [l.x0, l.x1]) for (const Y of [l.y0, l.y1]) { const x = a * X + e, y = sh * X + d * Y + g; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } });
   const pad = Math.ceil(sigma * 3 + 2);
   x0 = Math.max(0, Math.floor(x0 - pad)); y0 = Math.max(0, Math.floor(y0 - pad)); x1 = Math.min(HW, Math.ceil(x1 + pad)); y1 = Math.min(HH, Math.ceil(y1 + pad));
   const w = x1 - x0, h = y1 - y0;
   if (w <= 0 || h <= 0) return;
   area[0] = Math.min(area[0]!, x0); area[1] = Math.min(area[1]!, y0); area[2] = Math.max(area[2]!, x1); area[3] = Math.max(area[3]!, y1);
   c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(x0, y0, w, h);
-  ls.forEach(({ l, v }, n) => { if (v < 0.004) return; const [a, sh, d, e, g] = at[n]!; c.globalAlpha = v; c.setTransform(a, sh, 0, d, a * l.x + e, sh * l.x + d * l.y + g); c.fill(pathOf(l.d)); });
+  for (const q of m) ls.forEach(({ l, v }) => { if (v < 0.004) return; const [a, sh, d, e, g] = q(l); c.globalAlpha = v; c.setTransform(a, sh, 0, d, a * l.x + e, sh * l.x + d * l.y + g); c.fill(pathOf(l.d)); });
   const px = c.getImageData(x0, y0, w, h).data, s = b.t1;
   for (let i = 0, n = w * h; i < n; i++) s[i] = px[i * 4 + 3]! / 255;
   blurBox(s, b.t2, w, h, sigma);
@@ -94,20 +94,21 @@ export const paint = (film: Film, f: number, ctx: CanvasRenderingContext2D) => {
       if (!any) { occ.fill(0); any = true; }
       if (shade) {
         const m = (box[0] + box[2]) / 2, blur = shadowOf(s, m, (box[1] + box[3]) / 2, w.lift ?? 40).blur;
-        stamp(b, ls, () => [hz, slope * hz, hz, hox, hoy - slope * m * hz], ((blur + soft) * hz) * 0.6, (i, v) => { if (v > occ[i]!) occ[i] = v; }, at);
+        stamp(b, ls, [() => [hz, slope * hz, hz, hox, hoy - slope * m * hz]], ((blur + soft) * hz) * 0.6, (i, v) => { if (v > occ[i]!) occ[i] = v; }, at);
         continue;
       }
       let reach = 0; for (const x of [box[0], box[2]]) for (const y of [box[1], box[3]]) { const q = shadowOf(s, x, y, lift); reach = Math.max(reach, Math.hypot(q.dx, q.dy)); }
-      const N = Math.max(2, Math.min(16, Math.ceil(reach / (w.size * 0.045 + 2))));
+      // The body of a letter throws one closed shadow: copies 2 px apart, in a few bands that get softer with their distance from the wall
+      const N = Math.max(1, Math.min(5, Math.ceil(reach / 14))), kind = s.light.kind, sub = Math.max(2, Math.min(18, Math.ceil(reach / N / 2)));
+      const mx = (box[0] + box[2]) / 2, my = (box[1] + box[3]) / 2;
       for (let j = 1; j <= N; j++) {
-        const h = (lift * j) / N, blur = shadowOf(s, (box[0] + box[2]) / 2, (box[1] + box[3]) / 2, h).blur, kind = s.light.kind;
-        const fade = 1 - 0.25 * (j / N);
-        const grow = s.z / Math.max(20, s.z - h);
-        stamp(b, ls, (l) => {
-          if (kind === "disc" || kind === "cone") return [hz * grow, 0, hz * grow, hox + s.x * (1 - grow) * hz, hoy + s.y * (1 - grow) * hz];
+        const at1 = Array.from({ length: sub + 1 }, (_, n) => (lift * (j - 1 + n / sub)) / N).map((h) => (l: Letter): [number, number, number, number, number] => {
+          if (kind === "disc" || kind === "cone") { const g = s.z / Math.max(20, s.z - h); return [hz * g, 0, hz * g, hox + s.x * (1 - g) * hz, hoy + s.y * (1 - g) * hz]; }
           const q = shadowOf(s, (l.x0 + l.x1) / 2, (l.y0 + l.y1) / 2, h);
           return [hz, 0, hz, hox + q.dx * hz, hoy + q.dy * hz];
-        }, ((blur + soft) * hz) * 0.6, (i, v) => { v *= fade; if (v > occ[i]!) occ[i] = v; }, at);
+        });
+        const blur = shadowOf(s, mx, my, (lift * (j - 0.3)) / N).blur, fade = 1 - 0.16 * ((j - 1) / N);
+        stamp(b, ls, at1, ((blur + soft) * hz) * 0.6, (i, v) => { v *= fade; if (v > occ[i]!) occ[i] = v; }, at);
       }
     }
     const [r, g, bl] = s.rgb.map((v) => v * s.p) as [number, number, number], q = b.q;
@@ -127,7 +128,7 @@ export const paint = (film: Film, f: number, ctx: CanvasRenderingContext2D) => {
     const more = clear();
     for (const { ls } of casts) {
       const m = (() => { const x = boxOf(ls.map((l) => l.l)); return (x[0] + x[2]) / 2; })(), soft = ls.reduce((a, l) => a + l.blur, 0) / ls.length;
-      stamp(b, ls, () => [hz, slope * hz, hz, hox, hoy - slope * m * hz], (soft + 1.2) * hz * 0.6, (i, v) => { i *= 3; D[i] = D[i]! - v * r; D[i + 1] = D[i + 1]! - v * g; D[i + 2] = D[i + 2]! - v * bl; }, more);
+      stamp(b, ls, [() => [hz, slope * hz, hz, hox, hoy - slope * m * hz]], (soft + 1.2) * hz * 0.6, (i, v) => { i *= 3; v *= 2.6; D[i] = D[i]! - v * r; D[i + 1] = D[i + 1]! - v * g; D[i + 2] = D[i + 2]! - v * bl; }, more);
     }
     if (casts.length) grow(more);
   });
@@ -162,14 +163,14 @@ export const paint = (film: Film, f: number, ctx: CanvasRenderingContext2D) => {
     }
   }
   // The lamps themselves: light that goes straight to the eye. Kept as "paint" with its own light: L = alb * light + emit.
-  const { emit } = b, glass = room.face.map((v) => v * 0.12), glow: [number, number] = [H, 0];
+  const { emit } = b, glass = [0.085, 0.1, 0.13], glow: [number, number] = [H, 0];
   const shine = (o: number, y: number, rgb: readonly number[], e: number, a: number) => {
     if (y < glow[0]) glow[0] = y; if (y > glow[1]) glow[1] = y;
     for (let c = 0; c < 3; c++) { alb[o * 3 + c] = alb[o * 3 + c]! * (1 - a) + glass[c]! * a; emit[o * 3 + c] = emit[o * 3 + c]! + rgb[c]! * e * a; }
   };
   for (const s of all) {
     if (!here(s.light, f)) continue;
-    const kind = s.light.kind, e = s.heat * 7;
+    const kind = s.light.kind, e = s.heat * 3, white = s.heat * s.heat * 1.7, hot = s.rgb.map((v) => v + white / Math.max(0.001, e));
     if (kind === "disc" && s.light.seen !== false && (s.light.cord || s.heat > 0.0005)) {
       const X = s.x * Z + ox, Y = s.y * Z + oy, R = s.r * Z, CX = X + s.cover * R, CY = Y + s.coverY * R, CR = s.coverR * R;
       if (s.light.cord) {
@@ -183,14 +184,14 @@ export const paint = (film: Film, f: number, ctx: CanvasRenderingContext2D) => {
         if (!s.light.cord) a *= clamp(s.heat * 12);
         if (s.cover < 8) a *= clamp((Math.hypot(x + 0.5 - CX, y + 0.5 - CY) - CR) / Math.max(1, edge * 0.6) + 0.5);
         const q = e * (0.72 + 0.28 * Math.sqrt(Math.max(0, 1 - (d / R) ** 2)));
-        shine(y * W + x, y, s.rgb, q, a);
+        shine(y * W + x, y, hot, q, a);
       }
     }
     if (kind === "slit" && s.heat > 0.0005) {
       const X0 = (s.x - s.w / 2) * Z + ox, X1 = (s.x + s.w / 2) * Z + ox, Y = s.y * Z + oy, R = (s.r / 2) * Z;
       for (let y = Math.max(0, Math.floor(Y - R - 2)); y < Math.min(H, Y + R + 2); y++) for (let x = Math.max(0, Math.floor(X0 - 2)); x < Math.min(W, X1 + 2); x++) {
         const a = clamp(s.heat * 12) * clamp(R - Math.abs(y + 0.5 - Y) + 0.5) * clamp((x + 0.5 - X0) / 3 + 0.5) * clamp((X1 - x - 0.5) / 3 + 0.5);
-        if (a > 0) shine(y * W + x, y, s.rgb, e, a);
+        if (a > 0) shine(y * W + x, y, hot, e, a);
       }
     }
   }

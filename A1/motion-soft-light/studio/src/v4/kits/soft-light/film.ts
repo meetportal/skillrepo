@@ -7,7 +7,7 @@ export type RoomKey = { at: number; len?: number; curve?: Curve; /** paint of th
 export type FocusKey = { at: number; /** blur in px */ v: number; len?: number; curve?: Curve };
 export type Word = {
   say: string; /** first frame, or one for every word */ in: number | number[]; out: number;
-  /** centre (or edge, with `align`) and optical middle of the line */ x: number; y: number; size: number; wght?: number; track?: number; pairs?: Record<string, number>; align?: "l" | "c" | "r"; lead?: number;
+  /** centre (or edge, with `align`) and optical middle of the line */ x: number; y: number; size: number; wght?: number; track?: number; pairs?: Record<string, number>; align?: "l" | "c" | "r"; lead?: number; /** stand on the baseline these other words would have: for lists, so that the lines are evenly apart */ level?: string;
   /** raised letters with a shadow, paint on the wall, light in the shape of the word, or its shadow in a light */ as?: "raised" | "ink" | "cast" | "shade";
   /** raised: px off the wall. shade: px of the letters off the wall, makes them soft */ lift?: number;
   /** cast and shade: the light that carries it */ by?: string;
@@ -54,7 +54,7 @@ export const place = (film: { face: string; track?: number }, w: Word, f = 0): L
   for (const m of w.moves ?? []) { const t = curve(m.curve ?? "hand", f, m.at, m.len ?? 24); dx += (m.dx ?? 0) * t; dy += (m.dy ?? 0) * t; }
   let word = 0, base = 0;
   lines.forEach((text, n) => {
-    const l = layout(text, st), left = startX(l, w.x, w.align ?? "c") + dx, y = w.y + dy + (n - (lines.length - 1) / 2) * lead + drop(text, st);
+    const l = layout(text, st), left = startX(l, w.x, w.align ?? "c") + dx, y = w.y + dy + (n - (lines.length - 1) / 2) * lead + drop(w.level ?? text, st);
     for (const g of l.glyphs) out.push({ ch: g.ch, i: base + g.i, word: word + (text.slice(0, g.i).match(/ /g) ?? []).length, d: g.d, x: left + g.x, y, x0: left + g.x0, x1: left + g.x1, y0: y + g.y0, y1: y + g.y1 });
     word += (text.match(/ /g) ?? []).length + 1; base += text.length + 1;
   });

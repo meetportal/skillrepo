@@ -22,9 +22,9 @@
    "out": 88,
    "size": 122,
    "box": [
-    191,
+    186,
     901,
-    915,
+    910,
     1026
    ],
    "lit": 84,
@@ -32,74 +32,115 @@
   },
   {
    "say": "Your email.",
-   "in": 100,
-   "out": 352,
-   "size": 112,
+   "in": 90,
+   "out": 356,
+   "size": 98,
    "box": [
-    104,
-    587,
-    608,
-    676
+    92,
+    606,
+    540,
+    684
    ],
-   "lit": 237,
-   "contrast": 5.2
+   "lit": 246,
+   "contrast": 5.3
   },
   {
    "say": "Billing",
    "in": 136,
-   "out": 432,
+   "out": 356,
    "size": 156,
    "box": [
-    104,
+    92,
     739,
-    465,
+    453,
     897
    ],
    "lit": 200,
-   "contrast": 5.4
+   "contrast": 5.2
   },
   {
    "say": "Support",
    "in": 159,
-   "out": 432,
+   "out": 356,
    "size": 156,
    "box": [
-    104,
-    917,
-    604,
-    1062
+    92,
+    924,
+    592,
+    1069
    ],
    "lit": 177,
-   "contrast": 5.4
-  },
-  {
-   "say": "Lights out.",
-   "in": 354,
-   "out": 432,
-   "size": 150,
-   "box": [
-    104,
-    549,
-    711,
-    701
-   ],
-   "last": 417,
-   "lit": 42,
-   "contrast": 5.4
+   "contrast": 4.8
   },
   {
    "say": "Cold outreach",
    "in": 191,
-   "out": 706,
+   "out": 356,
    "size": 156,
    "box": [
-    104,
-    739,
-    1001,
-    862
+    92,
+    1087,
+    989,
+    1210
    ],
-   "lit": 319,
-   "contrast": 5.5
+   "lit": 145,
+   "contrast": 4.5
+  },
+  {
+   "say": "Billing",
+   "in": 401,
+   "out": 442,
+   "size": 156,
+   "box": [
+    92,
+    739,
+    453,
+    897
+   ],
+   "lit": 23,
+   "contrast": 4.5
+  },
+  {
+   "say": "Support",
+   "in": 402,
+   "out": 442,
+   "size": 156,
+   "box": [
+    92,
+    924,
+    592,
+    1069
+   ],
+   "lit": 22,
+   "contrast": 4.5
+  },
+  {
+   "say": "Lights out.",
+   "in": 378,
+   "out": 438,
+   "size": 166,
+   "box": [
+    92,
+    530,
+    759,
+    698
+   ],
+   "lit": 42,
+   "contrast": 4.5
+  },
+  {
+   "say": "Cold outreach",
+   "in": 403,
+   "out": 620,
+   "size": 156,
+   "box": [
+    92,
+    743,
+    989,
+    866
+   ],
+   "lit": 203,
+   "contrast": 5.3
   },
   {
    "say": "on its own wires.",
@@ -107,26 +148,40 @@
    "out": 592,
    "size": 104,
    "box": [
-    191,
-    967,
-    909,
+    189,
+    968,
+    903,
     1043
    ],
    "lit": 96,
    "contrast": 5.5
   },
   {
-   "say": "Nobody noticed.",
-   "in": 640,
-   "out": 700,
-   "size": 104,
+   "say": "Billing",
+   "in": 626,
+   "out": 704,
+   "size": 156,
    "box": [
-    188,
-    963,
-    915,
-    1067
+    92,
+    739,
+    453,
+    897
    ],
-   "lit": 51,
+   "lit": 69,
+   "contrast": 5.4
+  },
+  {
+   "say": "never noticed.",
+   "in": 658,
+   "out": 704,
+   "size": 156,
+   "box": [
+    92,
+    913,
+    988,
+    1039
+   ],
+   "lit": 37,
    "contrast": 5.4
   },
   {
@@ -141,35 +196,35 @@
     816
    ],
    "lit": 127,
-   "contrast": 5
+   "contrast": 4.9
   },
   {
    "say": "Start free at mailinfra.co",
    "in": 739,
    "out": 840,
-   "size": 74,
+   "size": 72,
    "box": [
-    167,
-    955,
-    913,
-    1015
+    177,
+    956,
+    903,
+    1014
    ],
    "lit": 96,
-   "contrast": 5.1
+   "contrast": 4.9
   },
   {
    "say": "Only pay when it works.",
    "in": 764,
    "out": 840,
-   "size": 74,
+   "size": 72,
    "box": [
-    174,
-    1065,
-    921,
-    1139
+    181,
+    1066,
+    908,
+    1138
    ],
    "lit": 71,
-   "contrast": 5.4
+   "contrast": 5.3
   }
  ],
  "grounds": [
@@ -257,6 +312,18 @@
    "s": "tick",
    "note": "E4",
    "db": -22
+  },
+  {
+   "f": 307,
+   "s": "tick",
+   "note": "D4",
+   "db": -21
+  },
+  {
+   "f": 312,
+   "s": "tick",
+   "note": "E4",
+   "db": -25
   },
   {
    "f": 334,
