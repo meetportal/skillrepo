@@ -1,5 +1,6 @@
 /** Exact outlines. One glyph at a time, so that a text can be taken apart and put together letter by letter. */
 import { clamp } from "./ease";
+import bricolage from "./bricolage.json";
 import literata from "./literata.json";
 import newsreader from "./newsreader.json";
 import newsreaderItalic from "./newsreader-italic.json";
@@ -7,7 +8,7 @@ import rethink from "./rethink.json";
 
 type Glyph = { o: string; p: number[][]; a: number[] };
 type Face = { upm: number; cap: number; xh: number; wght: number[]; space: number[]; glyphs: Record<string, Glyph>; kern: Record<string, number[]> };
-const FACES = { newsreader: [newsreader, newsreaderItalic], literata: [literata, literata], rethink: [rethink, rethink] } as unknown as Record<string, [Face, Face]>;
+const FACES = { newsreader: [newsreader, newsreaderItalic], literata: [literata, literata], rethink: [rethink, rethink], bricolage: [bricolage, bricolage] } as unknown as Record<string, [Face, Face]>;
 /** Add a face made by tools/type_outlines.py under a name of its own. */
 export const addFace = (name: string, upright: unknown, italic: unknown = upright) => { FACES[name] = [upright as Face, italic as Face]; };
 

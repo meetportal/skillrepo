@@ -1,0 +1,296 @@
+[
+ {
+  "text": "Raat",
+  "start": 0.12,
+  "end": 0.438,
+  "line": 0
+ },
+ {
+  "text": "ke",
+  "start": 0.518,
+  "end": 0.598,
+  "line": 0
+ },
+ {
+  "text": "do",
+  "start": 0.838,
+  "end": 0.918,
+  "line": 0
+ },
+ {
+  "text": "baje.",
+  "start": 0.998,
+  "end": 1.739,
+  "line": 0
+ },
+ {
+  "text": "Plan",
+  "start": 1.993,
+  "end": 2.313,
+  "line": 1
+ },
+ {
+  "text": "simple",
+  "start": 2.353,
+  "end": 2.633,
+  "line": 1
+ },
+ {
+  "text": "tha:",
+  "start": 2.714,
+  "end": 3.354,
+  "line": 1
+ },
+ {
+  "text": "poori",
+  "start": 3.393,
+  "end": 3.713,
+  "line": 1
+ },
+ {
+  "text": "list",
+  "start": 3.754,
+  "end": 3.993,
+  "line": 1
+ },
+ {
+  "text": "pe",
+  "start": 4.034,
+  "end": 4.313,
+  "line": 1
+ },
+ {
+  "text": "cold",
+  "start": 4.354,
+  "end": 4.553,
+  "line": 1
+ },
+ {
+  "text": "email.",
+  "start": 4.633,
+  "end": 5.194,
+  "line": 1
+ },
+ {
+  "text": "Bounce.",
+  "start": 6.263,
+  "end": 7.223,
+  "line": 2
+ },
+ {
+  "text": "Spam.",
+  "start": 7.303,
+  "end": 8.123,
+  "line": 2
+ },
+ {
+  "text": "Ab",
+  "start": 9.52,
+  "end": 9.759,
+  "line": 3
+ },
+ {
+  "text": "invoices",
+  "start": 9.8,
+  "end": 10.32,
+  "line": 3
+ },
+ {
+  "text": "bhi",
+  "start": 10.4,
+  "end": 10.479,
+  "line": 3
+ },
+ {
+  "text": "nahi",
+  "start": 10.52,
+  "end": 10.68,
+  "line": 3
+ },
+ {
+  "text": "ja",
+  "start": 10.72,
+  "end": 10.84,
+  "line": 3
+ },
+ {
+  "text": "rahe.",
+  "start": 10.88,
+  "end": 11.5,
+  "line": 3
+ },
+ {
+  "text": "Cold",
+  "start": 12.851,
+  "end": 13.171,
+  "line": 4
+ },
+ {
+  "text": "email",
+  "start": 13.25,
+  "end": 13.491,
+  "line": 4
+ },
+ {
+  "text": "ke",
+  "start": 13.57,
+  "end": 13.65,
+  "line": 4
+ },
+ {
+  "text": "liye",
+  "start": 13.73,
+  "end": 14.051,
+  "line": 4
+ },
+ {
+  "text": "alag",
+  "start": 14.13,
+  "end": 14.29,
+  "line": 4
+ },
+ {
+  "text": "domains.",
+  "start": 14.37,
+  "end": 15.25,
+  "line": 4
+ },
+ {
+  "text": "Roz",
+  "start": 15.649,
+  "end": 16.049,
+  "line": 5
+ },
+ {
+  "text": "thode",
+  "start": 16.128,
+  "end": 16.448,
+  "line": 5
+ },
+ {
+  "text": "emails.",
+  "start": 16.529,
+  "end": 17.282,
+  "line": 5
+ },
+ {
+  "text": "Do",
+  "start": 18.02,
+  "end": 18.181,
+  "line": 6
+ },
+ {
+  "text": "hafte",
+  "start": 18.261,
+  "end": 18.501,
+  "line": 6
+ },
+ {
+  "text": "baad,",
+  "start": 18.581,
+  "end": 19.14,
+  "line": 6
+ },
+ {
+  "text": "reply",
+  "start": 20.169,
+  "end": 20.489,
+  "line": 7
+ },
+ {
+  "text": "aaya.",
+  "start": 20.569,
+  "end": 21.327,
+  "line": 7
+ },
+ {
+  "text": "Yeh",
+  "start": 21.512,
+  "end": 21.753,
+  "line": 8
+ },
+ {
+  "text": "poora",
+  "start": 21.793,
+  "end": 22.072,
+  "line": 8
+ },
+ {
+  "text": "setup",
+  "start": 22.152,
+  "end": 22.633,
+  "line": 8
+ },
+ {
+  "text": "Mailinfra",
+  "start": 22.712,
+  "end": 23.193,
+  "line": 8
+ },
+ {
+  "text": "karta",
+  "start": 23.272,
+  "end": 23.553,
+  "line": 8
+ },
+ {
+  "text": "hai.",
+  "start": 23.592,
+  "end": 24.104,
+  "line": 8
+ },
+ {
+  "text": "Free",
+  "start": 24.25,
+  "end": 24.49,
+  "line": 9
+ },
+ {
+  "text": "mein",
+  "start": 24.53,
+  "end": 24.65,
+  "line": 9
+ },
+ {
+  "text": "start",
+  "start": 24.809,
+  "end": 24.969,
+  "line": 9
+ },
+ {
+  "text": "karo.",
+  "start": 25.077,
+  "end": 25.61,
+  "line": 9
+ },
+ {
+  "text": "Paise",
+  "start": 25.65,
+  "end": 26.01,
+  "line": 9
+ },
+ {
+  "text": "tab,",
+  "start": 26.09,
+  "end": 26.57,
+  "line": 9
+ },
+ {
+  "text": "jab",
+  "start": 26.69,
+  "end": 26.809,
+  "line": 9
+ },
+ {
+  "text": "kaam",
+  "start": 26.89,
+  "end": 27.05,
+  "line": 9
+ },
+ {
+  "text": "kare.",
+  "start": 27.13,
+  "end": 27.61,
+  "line": 9
+ }
+]

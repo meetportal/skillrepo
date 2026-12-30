@@ -18,6 +18,8 @@ export type Person = {
   note?: string; db?: number;
   /** ink on the flag and the notes. Default: the ground */
   on?: string;
+  /** writes and puts without a caret or a name: a machine, a result, the world */
+  ghost?: boolean;
 };
 export type Para = { id: string; say: string; size?: number; wght?: number; font?: string; italic?: boolean; align?: "l" | "c" | "r"; tone?: "ink" | "pale" | "color"; by?: string; gap?: number; lead?: number; track?: number };
 export type Look = {
@@ -32,6 +34,8 @@ export type Look = {
   dry?: number;
   /** highlighter; default: a tint of the person's colour */
   mark?: string;
+  /** selection; default: a tint of the person's colour */
+  sel?: string;
 };
 export type Act = Place & {
   at: number; by?: string;
@@ -49,7 +53,10 @@ export type Act = Place & {
 };
 export type View = { at: number; /** frame on which the words are looked up and measured; default: when the camera arrives */ when?: number; to?: "all" | Words | [number, number]; follow?: string; zoom?: number; len?: number; y?: number; nth?: number; line?: string; curve?: "glide" | "cut" };
 export type Sound = { f: number; s: string; db?: number; note?: string; len?: number; to?: string; pan?: number };
+/** Another hour: from frame `at` new flat colours come in behind one straight edge (from below, or `from`), and every letter it crosses changes with it, so the text stays readable. `cast` gives people another colour. */
+export type Hour = { at: number; len?: number; from?: "b" | "t" | "l" | "r"; ground: string; ink: string; pale: string; mark?: string; sel?: string; cast?: Record<string, string> };
 export type Film = {
+  hours?: Hour[];
   id: string; frames: number; rest_from: number; look: Look; cast: Record<string, Person>;
   text: Para[]; edits: Act[]; view?: View[]; sounds?: Sound[]; bed?: unknown[]; fx_db?: number; bed_db?: number; voice?: boolean;
 };
