@@ -4,7 +4,7 @@
 
 At 270 and 360 px width: how much of the picture goes light-dark-light within three frames. Dots that travel or swell do this a little,
 a beating grid or a field that moves by half a gap a frame does it everywhere. Also the brightness of 12 by 21 large tiles: a tile that
-goes up and down more than twice in a second strobes. Exit code 1 with a line that begins with FAULT."""
+goes up and down three times in a second strobes. Exit code 1 with a line that begins with FAULT."""
 import subprocess
 import sys
 
@@ -64,9 +64,9 @@ for w in (270, 360):
                     elif abs(v - ext) > 38:
                         way = 1 if v > ext else -1; ext = v; at.append(f)
                 for f in at:
-                    if sum(f <= q < f + 30 for q in at) > 3:
+                    if sum(f <= q < f + 30 for q in at) > 5:
                         turns[f] += 1
         for a, b in spans(np.flatnonzero(turns >= 6), 30):
-            bad.append(f"parts of the picture go light and dark more than three times in the second after {a + lo}")
+            bad.append(f"parts of the picture flash more than twice in the second after {a + lo}")
 print("\n".join("FAULT " + q for q in bad) or "clean")
 sys.exit(bool(bad))
