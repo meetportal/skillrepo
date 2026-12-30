@@ -97,7 +97,7 @@ export const film: Film = {
     { at: 0, v: [540, 820, 1] },
     { at: T.mana - 16, v: [540, 830, 1.17], len: 20 },
     { at: T.shut - 6, v: [540, 820, 1], len: 16 },
-    { at: T.list + 22, v: [540, 830, 1.15], len: 20 },
+    { at: T.list + 22, v: [540, 834, 1.14], len: 20 },
     { at: T.no, v: [540, 820, 1], len: 16 },
     { at: T.near, v: [770, 1158, 1.85], len: 32, curve: "hand" },
     { at: T.far, v: [540, 820, 1], len: 18 },
@@ -119,7 +119,7 @@ export const film: Film = {
     ...cover("Mailinfra", "ka khaata.", 1, { in: 675 }),
     strip("Free mein", 44, 138, 118, { align: "l", in: LATE + 8 }), strip("start karo.", 44, 254, 118, { align: "l", in: LATE + 8 }),
     behind("Paise tab,", 44, 142, PAY, { align: "l", in: LATE + 8 }), behind("jab kaam kare.", 44, 142 + PAY * 1.12, PAY, { align: "l", in: LATE + 8 }),
-    behind("mailinfra.co", CW, MAIL[0]!.y + 36, 109, { how: "stamp", in: T.mail, color: "paper", on: JAMUN }),
+    behind("mailinfra.co", CW, MAIL[0]!.y + 34, 102, { how: "stamp", in: T.mail, color: "paper", on: JAMUN }),
   ],
   marks: [
     { kind: "path", d: slab(MX, MANA[0]!.y, 380, 196, -6), side: "back", how: "stamp", in: T.mana, wear: 0.4, color: "paper" },
