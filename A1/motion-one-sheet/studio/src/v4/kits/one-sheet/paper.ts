@@ -192,6 +192,8 @@ export const cut = (outline: P2[], at: { y: number } | { x: number }, o: { holes
 };
 
 /* ---------- forms ---------- */
+/** The same folds on another place of the sheet: for a form that uses only a part, or a half made by `cut` (halves keep the coordinates of the whole). */
+export const shift = (folds: Fold[], dx: number, dy: number): Fold[] => folds.map((q) => ({ ...q, line: q.line.map((p) => [p[0] + dx, p[1] + dy]) as [P2, P2], side: [q.side[0] + dx, q.side[1] + dy], only: q.only && [q.only[0] + dx, q.only[1] + dy, q.only[2] + dx, q.only[3] + dy] }));
 /** Leaflet: equal panels one above the other, rolled up from below. Folds `p1` (lowest) .. ; closed it is one panel high. under (default): the top panel stays the cover. over: the back shows. */
 export const card = (w: number, h: number, n = 3, dir: "over" | "under" = "under"): Fold[] => Array.from({ length: n - 1 }, (_, i) => { const y = (h * (n - 1 - i)) / n; return { name: `p${i + 1}`, line: [[0, y], [w, y]], side: [w / 2, h], dir } as Fold; });
 /** Zigzag: panels one above the other that open like a map. Closed only the first panel shows, all others lie behind it. Move the folds together. */
@@ -213,12 +215,12 @@ export const pleat = (w: number, y0: number, y1: number): Fold[] => { const m = 
 ]; };
 /** A letter that is its own envelope. Folds in order: `sideL`, `sideR`, `cornerL`, `cornerR` (the top becomes a point), `pocket`, `flap`. Best on a sheet 1.4 to 1.7 times as high as wide; size and middle of the closed letter come from `letterBox(w, h)`. The outside shows the back colour; turn it (turn: 180) for a plain front to write on. */
 export const letter = (w: number, h: number, o: { side?: number; flap?: number } = {}): Fold[] => {
-  const s = o.side ?? w * 0.1, W = w - 2 * s, top = W * (o.flap ?? 0.47), y1 = top + ((h - top) / 2) * 1.012;
+  const s = o.side ?? w * 0.1, W = w - 2 * s, top = W * (o.flap ?? 0.47), y1 = top + ((h - top) / 2) * 1.012, inset = Math.min(W * 0.44, top * 0.95);
   return [
     { name: "sideL", line: [[s, 0], [s, h]], side: [0, h / 2], dir: "over" },
     { name: "sideR", line: [[w - s, 0], [w - s, h]], side: [w, h / 2], dir: "over" },
-    { name: "cornerL", line: [[s, top], [w / 2 - W * 0.06, 0]], side: [s, 0], dir: "over" },
-    { name: "cornerR", line: [[w - s, top], [w / 2 + W * 0.06, 0]], side: [w - s, 0], dir: "over" },
+    { name: "cornerL", line: [[s, top], [s + inset, 0]], side: [s, 0], dir: "over" },
+    { name: "cornerR", line: [[w - s, top], [w - s - inset, 0]], side: [w - s, 0], dir: "over" },
     { name: "pocket", line: [[0, y1], [w, y1]], side: [w / 2, h], dir: "over" },
     { name: "flap", line: [[0, top], [w, top]], side: [w / 2, 0], dir: "over" },
   ];

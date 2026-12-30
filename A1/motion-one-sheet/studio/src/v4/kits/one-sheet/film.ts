@@ -10,7 +10,7 @@ type Print = { side?: "front" | "back"; /** x and y are meant on the sheet as it
 export type Say = Print & { say: string; x: number; /** baseline of the first line */ y: number; size: number; align?: "l" | "c" | "r"; wght?: number; track?: number; lead?: number; rot?: number; pairs?: Record<string, number>; font?: string; /** decoration: may be cut, folded, small */ set?: boolean; /** frame the last word is spoken */ last?: number };
 export type Mark = Print & ({ kind: "rule"; x: number; y: number; w: number; h: number } | { kind: "box"; x: number; y: number; w: number; h: number; r?: number; line?: number } | { kind: "ring"; x: number; y: number; r: number; line?: number } | { kind: "disc"; x: number; y: number; r: number } | { kind: "holes"; from: P2; to: P2; r?: number; gap?: number } | { kind: "path"; d: string; x?: number; y?: number; s?: number });
 export type SheetSpec = { w: number; h: number; outline?: P2[] };
-export type Track = { sheet: SheetSpec; forms: Record<string, Fold[]>; acts: { at: number; form: string }[]; moves: Move[]; poses: PoseKey[] };
+export type Track = { /** frames from .. to (not included) in which this sheet is there; always, if missing */ show?: [number, number]; sheet: SheetSpec; forms: Record<string, Fold[]>; acts: { at: number; form: string }[]; moves: Move[]; poses: PoseKey[]; /** a motion that keys cannot say (flight, drift, tearOff); its values win over poses. Return {} outside its frames */ live?: (f: number, rest: Pose) => Partial<Pose> };
 export type Film = Track & {
   id: string; frames: number; look: Look; says: Say[]; marks?: Mark[];
   /** further sheets by name, each with its own forms, moves and poses: a card in an envelope, the torn half of a ticket */
@@ -56,7 +56,7 @@ export const foldAt = (t: Track, f: number, name: string, act = actAt(t, f)): nu
   };
   // the paper is pressed flat just before it takes another form
   const v = value(list.length - 1, f);
-  return v < 0.05 ? v * (1 - hand(f, end - 9, 8)) : v;
+  return v < 0.05 && end < Infinity ? v * (1 - hand(f, end - 9, 8)) : v;
 };
 export const modelAt = (t: Track, act: number): Model => crease(outlineOf(t.sheet), t.forms[t.acts[act]!.form]!);
 
@@ -71,7 +71,7 @@ export const solve = (track: Track, f: number, over?: Partial<Pose>): Solved => 
   const raw = model.folds.map((q) => { const v = foldAt(track, f, q.name, act); return Math.abs(v) < 1e-4 ? 0 : v; });
   // a fold that runs across an earlier one presses it flat
   const t = raw.map((v, j) => (v < 0.94 ? v : raw.reduce((w, u, k) => (k > j && u > 0 && model.facets.some((q) => q.moves[j] && q.moves[k] && q.edge.includes(k)) ? mix(w, 1, hand(u, 0, 0.12)) : w), v)));
-  const pose = { ...poseAt(track.poses, f, track.sheet.w, track.sheet.h), ...over };
+  const rest = poseAt(track.poses, f, track.sheet.w, track.sheet.h), pose = { ...rest, ...track.live?.(f, rest), ...over };
   const rad = Math.PI / 180, ct = Math.cos(pose.turn * rad), st = Math.sin(pose.turn * rad), cp = Math.cos(pose.tip * rad), sp = Math.sin(pose.tip * rad), cr = Math.cos(pose.rot * rad), sr = Math.sin(pose.rot * rad);
   const tilt = (p: P3): P3 => {
     const x = (p[0] - pose.on[0]) * pose.s, y = (p[1] - pose.on[1]) * pose.s, z = p[2] * pose.s;

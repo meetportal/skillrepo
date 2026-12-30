@@ -66,6 +66,7 @@ export const Sheet: FC<{
   children?: (s: Solved) => ReactNode;
 }> = ({ film, f, name, pose: over, between, shadow = 1, children }) => {
   const track = trackOf(film, name), s = solve(track, f, over), look = film.look, id = "sh" + useId().replace(/[^a-z0-9]/gi, "");
+  if (track.show && (f < track.show[0] || f >= track.show[1])) return null;
   const prints = [...(film.marks ?? []), ...film.says].filter((p) => p.within === name && inkAt(p, f) > 0).map((p) => inkOf(film, p));
   const ground = tint(groundAt(film, f), "#000000", 0.78), act = actAt(track, f);
   // creases that have ever been used stay
@@ -159,12 +160,12 @@ export const flight = (points: { x: number; y: number; s?: number; roll?: number
   return { x: q.x, y: q.y, s: q.s, turn: q.roll, tip: 0, lift: q.lift, rot: (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI - nose };
 };
 /** The lower half of a ticket is torn off: `at` is the first hole that gives, five frames later it is free and falls. `corner` is the sheet point it hangs on last, `mid` the middle of the half; add to its resting pose: `pose={tearOff(f, at, rest, corner)}`. */
-export const tearOff = (f: number, at: number, rest: Pose, corner: P2, o: { way?: 1 | -1; len?: number; hold?: number } = {}): Partial<Pose> => {
+export const tearOff = (f: number, at: number, rest: Pose, corner: P2, o: { way?: 1 | -1; len?: number; hold?: number; to?: P2 } = {}): Partial<Pose> => {
   const way = o.way ?? 1, free = at + 7 + (o.hold ?? 0), open = 9 * hand(f, at, 7), drop = Math.pow(Math.max(0, f - free) / (o.len ?? 16), 2);
   const deg = way * (open + drop * 26), r = ((rest.rot + deg) * Math.PI) / 180, r0 = (rest.rot * Math.PI) / 180;
   const v = [(corner[0] - rest.on[0]) * rest.s, (corner[1] - rest.on[1]) * rest.s];
   const hx = rest.x + v[0]! * Math.cos(r0) - v[1]! * Math.sin(r0), hy = rest.y + v[0]! * Math.sin(r0) + v[1]! * Math.cos(r0);
-  return { on: corner, x: hx - way * drop * 60, y: hy + 5 * hand(f, at, 7) + drop * 900, rot: rest.rot + deg, lift: 40 * lin(f, at, free) };
+  return { on: corner, x: hx + drop * (o.to?.[0] ?? -way * 60), y: hy + 5 * hand(f, at, 7) + drop * (o.to?.[1] ?? 900), rot: rest.rot + deg, lift: 40 * lin(f, at, free) };
 };
 /** A sheet that is let go: it falls and sways out to both sides, slower and slower. Add to a pose: `{ ...pose, ...drift(f, at, len, pose) }` ends exactly on the pose. */
 export const drift = (f: number, at: number, len: number, to: Pose, high = 1300): Partial<Pose> => {

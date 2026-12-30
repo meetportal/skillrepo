@@ -1,13 +1,12 @@
 {"voice": "Brian", "lead": 0.2, "lines": [
- ["140-english-safety-card", 0.0, 2.12, 0.28],
- ["140-english-safety-card", 2.62, 4.06, 0.28],
+ ["140-english-safety-card", 0.0, 2.12, 0.34],
  ["140-english-safety-card", 4.52, 7.44, 0.3],
  ["140-english-safety-card", 7.92, 9.46, 0.42],
  ["140-english-safety-card", 14.86, 15.62, 0.5],
  ["140-english-safety-card", 19.72, 22.92, 0.36],
  ["140-english-safety-card", 23.38, 26.4, 0.4],
- ["140-english-safety-card", 31.66, 32.34, 0.95],
+ ["140-english-safety-card", 31.66, 32.34, 0.9],
  ["140-english-safety-card", 32.52, 33.72, 0.4],
  ["140-english-safety-card", 34.24, 36.5, 0.22],
  ["140-english-safety-card", 36.8, 39.42, 0.16],
- ["221-english-gps-reroute", 25.8, 27.5, 0.7]]}
+ ["221-english-gps-reroute", 25.8, 27.5, 0.5]]}

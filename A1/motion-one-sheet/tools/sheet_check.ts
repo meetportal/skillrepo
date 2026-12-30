@@ -44,7 +44,8 @@ for (const s of film.says) {
   const runs: { a: number; b: number; box: number[]; size: number }[] = [];
   let best = 0;
   for (let f = 0; f < film.frames; f++) {
-    if (inkAt(s, f) < 0.95) continue;
+    const show = trackOf(film, s.within).show;
+    if (inkAt(s, f) < 0.95 || (show && (f < show[0] || f >= show[1]))) continue;
     const v = at(s.within, f), order = v.layers.flatMap((l) => ("panel" in l ? [l.panel] : [])), home = (p: P2) => order.find((q: Panel) => inside(q.q.poly, p));
     const [lx, ly, z] = lensAt(film, f), scr: P2[] = [];
     let seen = 0, flat = 1;
@@ -61,7 +62,7 @@ for (const s of film.says) {
     const xs = scr.map((p) => p[0]), ys = scr.map((p) => p[1]), box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)].map(Math.round);
     if (!s.set && (box[2]! < 0 || box[0]! > 1080 || box[3]! < 0 || box[1]! > 1920)) continue;
     const last = runs[runs.length - 1], size = Math.round(s.size * v.pose.s * z);
-    if (last && last.b === f - 1) { last.b = f; if (f - last.a < 20 || size > last.size) { last.box = box; last.size = size; } } else runs.push({ a: f, b: f, box, size });
+    if (last && last.b === f - 1) { last.b = f; const free = (q: number[]) => Math.min(q[0]! - 70, 1010 - q[2]!, q[1]! - 270, 1300 - q[3]!); if (free(box) > Math.min(0, free(last.box))) last.box = box; last.size = Math.max(last.size, size); } else runs.push({ a: f, b: f, box, size });
   }
   if (!s.set) {
     if (!runs.some((r) => r.b - r.a > 5)) fault.push(`"${s.say}" can never be read whole (at best ${Math.round(best * 100)} % of it)`);
