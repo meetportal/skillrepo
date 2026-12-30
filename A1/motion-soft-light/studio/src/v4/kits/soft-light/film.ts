@@ -95,7 +95,7 @@ export const onScreen = (w: Word, f: number) => f >= first(w) - 1 && f < w.out;
 /** Share of an ink word that is seen at a point when it lives `within` a window. */
 export const withinOf = (film: Film, w: Word, f: number): ((x: number, y: number) => number) | null => {
   if (!w.within) return null;
-  const s = lightAt(film, f, w.within), on = clamp(s.p * 4);
+  const s = lightAt(film, f, w.within), on = clamp(s.p * 4) * clamp((s.h - 12) / 18);
   const open = clamp((s.h / w.size - 0.62) / 0.25) * (s.light.slats ? clamp((s.tilt - 0.18) / 0.25) : 1) * on;
   if (open >= 1) return null;
   const e = lit({ ...s, light: { ...s.light, bounce: 0 } });
