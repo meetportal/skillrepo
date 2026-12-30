@@ -1,6 +1,6 @@
 """Build a voice track from lines already recorded for other reels, one speaker, without voicing anything again.
 
-.venv/bin/python tools/voice_lines.py reels/<id>/voice-cut.json --out studio/public/vo/<id>
+.venv/bin/python tools/voice_lines.py reels/<id>/voice-cut.json --out studio/public/vo/<id> [--source <folder with recorded tracks>]
 voice-cut.json: {"voice": "Brian", "lead": 0.2, "lines": [["123-english-swiss-grid", 0.0, 2.75, 0.3], ...]}   [from reel, from second, to second, pause after]
 Every span is snapped to the quietest moment within 60 ms, every source is brought to the same speech level, cuts have 5 ms fades,
 and pauses carry the quiet room of the recording instead of digital silence."""
@@ -15,8 +15,9 @@ import numpy as np
 p = argparse.ArgumentParser()
 p.add_argument("plan", type=pathlib.Path)
 p.add_argument("--out", type=pathlib.Path, required=True)
+p.add_argument("--source", type=pathlib.Path, help="folder that holds the recorded tracks, <reel>/vo.wav and <reel>/words.json")
 a = p.parse_args()
-VO = pathlib.Path(__file__).resolve().parent.parent / "studio/public/vo"
+VO = a.source or pathlib.Path(__file__).resolve().parent.parent / "studio/public/vo"
 R = 48000
 plan = json.loads(a.plan.read_text())
 cache = {}

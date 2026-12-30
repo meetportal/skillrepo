@@ -1,0 +1,19 @@
+{
+ "voice": "Brian",
+ "lead": 0.18,
+ "lines": [
+  ["159-english-versus-split", 0.02, 0.95, 0.28],
+  ["159-english-versus-split", 2.38, 3.36, 0.4],
+  ["159-english-versus-split", 5.64, 7.74, 0.36],
+  ["159-english-versus-split", 9.97, 12.85, 0.42],
+  ["159-english-versus-split", 20.73, 21.42, 0.3],
+  ["159-english-versus-split", 21.9, 24.15, 0.38],
+  ["159-english-versus-split", 27.34, 27.98, 0.3],
+  ["159-english-versus-split", 28.4, 30.93, 0.6],
+  ["159-english-versus-split", 31.42, 33.13, 0.5],
+  ["159-english-versus-split", 33.69, 34.55, 0.25],
+  ["159-english-versus-split", 34.88, 35.7, 0.62],
+  ["159-english-versus-split", 38.76, 41.48, 0.16],
+  ["69-english-lock-screen", 42.42, 44.05, 0]
+ ]
+}

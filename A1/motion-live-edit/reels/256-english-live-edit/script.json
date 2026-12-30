@@ -1,15 +1,7 @@
 {
- "title": "LiveEdit256 (english)",
+ "title": "Same Monday (english)",
  "language": "english",
- "voice_id": "nPczCjzI2devNBz1zQrb",
  "voice_name": "Brian (ElevenLabs premade)",
- "language_code": "en",
- "voice_settings": {
-  "stability": 0.5,
-  "similarity_boost": 0.8,
-  "style": 0.3,
-  "speed": 1.0
- },
- "model_id": "eleven_v4",
- "script": "Write the script here, at most 50 words."
+ "note": "cut from track 159, closing line from track 69; every spoken number is left out",
+ "script": "Two founders. Same Monday. Cold emails from the company domain. From a separate domain that's been warming up for weeks. Wednesday. Left side's invoices start bouncing. Friday. Left side is googling how to get out of spam. Right side is booking calls. Same effort. Different setup. Start free at mailinfra.co. Only pay when it works."
 }
