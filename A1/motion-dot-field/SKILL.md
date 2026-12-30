@@ -7,7 +7,7 @@ description: Make a graphic film (1080x1920, 30 fps, 18 to 28 s, or a scene of 5
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it; their word times, notes, sheets and code are. To put a voice in, save it as `studio/public/vo/<id>/vo.wav` with `words.json` (a list of `{ text, start, end, line }` in seconds) beside it. The other skills named here live in `motion-graphics/skills/` and `A1/` of this repository and are not needed.
 
-Example: `reels/254-english-dot-field` (voice, a nature film about a flock; code in `studio/src/v4/reel254/film.ts`). Starter: `studio/src/v4/starter-dot-field/film.ts` (rain at night, 14 s, most parts once; its pictures are examples of parts, not a model of rhythm): read it before anything else. Kit: `studio/src/v4/kits/dot-field/`; every layout on one sheet with `gallery.ts` (Commands).
+Examples: `reels/254-english-dot-field` (voice; a nature film, the dots travel; code in `studio/src/v4/reel254/film.ts`) and `reels/255-hinglish-dot-field` (voice; a station announcement, no dot ever leaves its place; `studio/src/v4/reel255/film.ts`). Starter: `studio/src/v4/starter-dot-field/film.ts` (rain at night, 14 s, most parts once; its pictures are examples of parts, not a model of rhythm): read it before anything else. Kit: `studio/src/v4/kits/dot-field/`; every layout on one sheet with `gallery.ts` (Commands).
 
 ## When to use, and when not
 
@@ -27,9 +27,9 @@ Example: `reels/254-english-dot-field` (voice, a nature film about a flock; code
 
 | Thing | Value |
 |---|---|
-| Still grid | `offset`, gap 28 to 40, resting dots 3 to 4.5 radius, largest `closed(gap)`; 2,000 to 2,800 dots fill the frame |
+| Still grid | as a landscape `offset`, gap 28 to 40, resting dots 3 to 4.5; when it speaks and drives `square`, gap 20 to 24, resting 2.8. `grid({ gap })` without cols and rows fills the frame: 2,500 dots at gap 32, 5,600 at 20; `film.dots` is its `n` |
 | Word by the flock | gap 10 to 15, weight 800, dots of 0.43 to 0.48 of the gap; three to nine letters |
-| Word in the still grid | x height at least 9 gaps, strokes 2 gaps: four or five letters at gap 32, `soft` about one gap |
+| Word in the still grid | x height at least 7 gaps, strokes 2: across the frame four letters at gap 28 (30 at most), five at gap 20; a thin l or i fails first. Largest dot 0.44 of the gap (only a flood goes to `closed(gap)`), `soft` 0.8 to 1 gap; `snap_word.ts` puts the strokes on the columns |
 | Crowd, herd, block | gap 24 to 34, dots 7 to 10; a leader or a followed dot 20 to 40 |
 | Smooth type | 96 to 116 px, weight 600, two short lines at most, first baseline 410 to 490; the small line at the end 52 or more |
 | Mass on the screen | centre near y 820, may run off the frame below and at the sides |
@@ -63,7 +63,6 @@ Example: `reels/254-english-dot-field` (voice, a nature film about a flock; code
 | "Slowly." | everything in slow motion | from one large dot single small ones go out: one, a gap, one; all else stands |
 | "Somebody answers." | a tick, a heart | the last one that went out turns into the accent and comes back; the others are gone |
 | "Nobody noticed." | dots shake their heads | one dot goes out in a field of two thousand; hold |
-| "It adds up." | a bar chart | one dot a beat falls into the grid; after twelve the eye sees a form |
 
 ## Devices
 
@@ -78,13 +77,13 @@ Use each once in a film.
 | A ring of swollen dots searches | control, attention | 24 a way | a radius from the distance to a circle, its place from `track` |
 | The ring closes | caught, found | 12 | the same, smaller `r` |
 | The bowl of a letter closes over a dot | gone, in dry words | 7 | `counterOf`, then a turn to `inside(union(wordShape(..), disc(..)))` |
-| Flood: dots swell until they are the ground | morning, turn, too much | 18 to 24 | `closed`, `looks`, a turn with `under`, then one with `len: 0` |
+| Flood: dots swell until they are the ground | morning, turn, too much | 18 to 24 | `flood`, `looks`, a turn with `len: 0` |
+| A dot passes and the word stands behind it | somebody writes, swims, sweeps | 40 to 70 | the word times `soft(x, dotX(f) + 10, 110)`, `dotX` the place of the star |
 | A word stands up out of the grid | the grid speaks, notice | 14 | `swell` with `textSource`, `turnTo` |
 | A wave crosses and leaves another word | change of mind, next | 20 | `turnTo(a, b, at, len, sweep(..))` |
 | Wind, breath, sea | time, patience | 70 to 100 a period | `waveSource` |
 | Knock: one ring runs out | contact, news, a drop | 30 | `ripple` |
 | Large ones walk over the plain, near ones larger, each on its way | grown up, calm, separate | 34 in, then slow | a `star` each with `to`, the field makes room by its radius |
-| They come together on the horizon | together, order | 45 | the same functions, mixed to a row |
 | A leader and its band go through the frame | a team, a train of anything | long | `band` |
 | One, a gap, one: single dots leave at a steady beat | patience, the right dose, a drip | 25 a beat | `release` |
 | One goes out, turns into the accent, comes back on the same way | an answer | 34 | `star` with `to`, `c2` and `v`; the others get out of the picture |
@@ -93,19 +92,20 @@ Use each once in a film.
 | One crowd parts into groups | plan, teams | 30 + 10 | a turn from `crowd` to a `join` of crowds, `order: "right"` |
 | The mass makes room | respect, danger, privacy | 14 | up to 60 px `avoid` in `live`; for a larger room make the dots there small by their distance |
 | Rings that fill one after the other | seats, days, done | 4 each | `rows` or `grid` with `h`, `swell` with `ring` |
-| Blocks that queue and move up | waiting, order | 16 a step | `rows` in `live` |
-| A stirring goes through the resting mass | they noticed | 30 | `film.last` with `ripple` on `r` and `y` |
+| Blocks drive along a track through the still grid, turn corners, are hooked on, stop on one frame | traffic, load, order, on time | 16 to 170 | `convoy`, `rail`, in a `board` |
+| Letters drain to empty rings | over, nobody there | 6 each | `h` in a state of `board` |
+| Rings from a mouth, and back again | an announcement, its answer | every 20 or slower | `ripple` in `board` |
 | A ball that turns | the whole, the world, everyone | long | `ball` |
 | The word lacks one dot; the last one hops into its place | complete, welcome | 14 | `letterDot`, `keep(word, disc(..), true)`, `star` with `bend` |
 | One goes out | loss, nobody noticed | 8 | `star` with `r: 0`, then `home: true` later |
 
-Taken by the example film, do not repeat as a signature: the sun behind the plain, **All**, the ring that searches, the closing bowl of the p, large ones on the plain that stand together under the name, the flock that rises into the name, the reply that becomes the dot of the i (254). Taken palettes: petrol, shell, persimmon. From the references, never rebuild: a white swarm on black that runs through signs, a fine dotted ball over a line of black type, a dark wall of flip dots, print inks that overlap.
+Taken by the example film, do not repeat as a signature: the sun behind the plain, **All**, the ring that searches, the closing bowl of the p, large ones on the plain that stand together under the name, the flock that rises into the name, the reply that becomes the dot of the i (254); the train that winds through the frame, carriages knocked into **spam**, three trains on time, the name in a time table (255). Taken palettes: petrol, shell, persimmon; marigold, ink, rail blue. From the references, never rebuild: a white swarm on black that runs through signs, a fine dotted ball over a line of black type, a dark wall of flip dots, print inks that overlap.
 
 ## Six structures
 
 1. **Night and day.** A place in the first half, a flood, the same place by day in which it is done right (254).
 2. **One among many.** One dot from the first to the last frame; the mass answers it in every scene; at the end it is part of something.
-3. **The field that speaks.** The grid never moves. Three to five words rise and sink in it, waves between them; the only dot that travels is the punch line.
+3. **The field that speaks.** The grid never moves. Blocks, words and waves run through it, one state after the other behind a front (255).
 4. **Too many.** Each picture has twice as many dots as the one before until the frame is closed. Then one.
 5. **The shuffle.** One crowd stands in four orders (by age, by use, by who came back, by nothing) and the last order is the point.
 6. **The long arrival.** One dot after another comes in through the whole film; words pass above; at the end one sees what they were building.
@@ -140,16 +140,16 @@ python3 -m venv .venv && .venv/bin/pip install -q numpy scipy pillow opencv-pyth
 # new film
 .venv/bin/python tools/new_reel.py --from dot-field --id <NN>-english-<slug> --comp <Comp>
 cd studio
-bun ../tools/dot_check.ts src/v4/reel<NN>/film.ts              # words readable, dots in the type, contrast, sizes; writes reels/<id>/film.json
+bun ../tools/dot_check.ts src/v4/reel<NN>/film.ts              # words readable, dots in the type, contrast, sizes; writes reels/<id>/film.json, so a check of the starter makes a folder you can delete
 JOBS=4 SCALE=0.5 node stills.mjs src/v4/reel<NN>/entry.ts <Comp> /tmp/s 0,30,60,90
+bun ../tools/snap_word.ts late 400 74 800 20 overpass 800      # word, size, left edge, middle, gap: a Lettering whose strokes lie on the columns of a still grid
 cd ..
 .venv/bin/python tools/flow_check.py reels/<id>/film.json [film.mp4] [--scene]      # reading time, digits, safe area, ending; --scene for 14 s or less: `rest_from` then has to lie in the first two thirds
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<NN>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft     # out/v4/<NN>_draft.mp4, half size; run flow_sound first and <NN>_draft_sound.mp4 lies beside it
 .venv/bin/python tools/shimmer.py out/v4/<NN>_draft.mp4 ; .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
-setsid nohup tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> > /tmp/render.log 2>&1 &    # out/v4/final/, with sound, two copies
-# after a change of sound only: the same line with `encode` at the end
-.venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4
+setsid nohup tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> > /tmp/render.log 2>&1 &    # out/v4/final/, with sound, two copies; `encode` at the end of the line when only the sound has changed
+.venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4        # needs both, from the same sources
 ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=230:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg      # 7 seconds a sheet, then -ss 7, 14, 21; ten seconds in one: -t 10, tile=10x6
 ```
 
@@ -159,13 +159,26 @@ A line that begins with FAULT has to go; NOTE is for your eye.
 
 - A dot is `{ x, y, r, c, h, c2, v }`: colour name of `look` or hex, `h` a hole (0.7 is a ring), `c2` a second colour that swells inside by `v`.
 - A **layout** is `{ n, at(i, f) }`. `film.start` is the first, `film.turns` leads to the next: `{ at, to, len: 24, spread: 10, order: "out", about: [x, y], bend: 0.08, curve }`. `order`: `left right up down out in all chance` or your function of a dot. A layout with fewer dots than `film.dots` is filled up with dots that lie exactly under others; with more it is an error. The ways are found by the kit, short and without crossing. `own: true` keeps each dot on its number: for two states of the same grid. `under: true`: dots sink where they are and come up in the new place (or `under: (to) => to.y > 1300` for some of them); the only clean way from a word to a flood or to a field with nearly nothing in it.
-- `film.star` is a list of followed dots: `{ near: [x, y], keys: [{ at, x, y, r, c, len, curve, bend }] }`. A key names only what changes. `to: (f) => ({ y: .. })` with `len: 0` for a motion of your own, `len: 0` holds at once: use it for a dot that is there from frame 0. `home: true` gives the dot back to the mass. While it is followed, the mass lacks it; `twin: true` leaves a dot in its place, needed in a dense field. Several are fine (`star: PLACES.map(([x, y], k) => ({ near: [x, y], twin: true, keys: [..] }))`, up to about twenty); write where each one is as one function `(k, f) => ({ x, y, r })` and use it for the star and for the room in the field.
-- **Flood**: turn to a grid that is swollen by a growing `lightSource` up to `closed(gap) + 1`. On frame D, when the frame is full, `looks: [{ at: D, look }]` with ground and dot changed over, and `{ at: D, to: the grid with dot 0.1, len: 0 }`. Same D twice. Give followed dots back before. The turn into the flood takes `under: true`, `order: "out"` and `about` the point where it begins.
+- `film.star` is a list of followed dots: `{ near: [x, y], keys: [{ at, x, y, r, c, len, curve, bend }] }`. A key names only what changes. `to: (f) => ({ y: .. })` with `len: 0` for a motion of your own, `len: 0` holds at once: use it for a dot that is there from frame 0. `home: true` lets it fly to where its dot is in the mass now; in a still grid that is the place it came from, so to end elsewhere use a last key with `r: 0`, and a second star to come back. `f` is always the frame of the film. While it is followed, the mass lacks it; `twin: true` leaves a dot in its place, needed in a dense field. Several are fine (`star: PLACES.map(([x, y], k) => ({ near: [x, y], twin: true, keys: [..] }))`, up to about twenty); write where each one is as one function `(k, f) => ({ x, y, r })` and use it for the star and for the room in the field.
+- **Flood**: `flood(gridLayout, { at, len: 22, x, y })` round the grid that stands there; a word in it stays until the front comes. On D = at + len: `looks: [{ at: D, look }]` with ground and dot changed over, and a turn `{ at: D, to: the next field, len: 0 }`, whose dots begin at 0 and grow (`r * lin(f, D, D + 12)`). Same D twice. Give followed dots back before D. If a word of the flock stands before it: first `{ at, to: flood(grid({ gap: 32, kind: "offset", dot: 0 }), { at, .. }), len: 8, spread: 12, order: "out", about: [x, y], under: true }`.
 - `film.lens`: `{ at, v: [x, y, zoom], len, curve }`, x, y is the point in the middle of the frame. Smooth type stays on the glass.
 - `film.says`: `{ say, in, out, y, size }`, y is the baseline, `in` a frame for the whole line or a list with one for each word, `out: film.frames` stands to the last frame, `cut: true` stands from the first frame, `x align color wght last over`.
 - `film.reads` (may be empty, like `turns`): every word made of dots, `{ word, p, from, to }` with the same lettering `p` as in `word()` or `textSource()`; the check needs it. `ink: "ground"` when the dots leave the word open; `intact` when something happens to a letter later.
 - `film.last` is a function on every dot after everything else: `(d, i, f) => d`.
 - `rest_from` is the frame of the last information. `bed: [{ from, to, chord: ["D2", "A2", "F3"], db: -36, fade: 30 }]`, `sounds: [{ f, s: "tap", note: "D4", db: -22 }]`, names in `tools/flow_sound.py`.
+
+**The still grid as a stage.** When no dot is to leave its place, do not use `turns`: tell the film as states of one grid, each taking over behind a front. A state gives size, colour and hole of the dot at x, y; `turns: []`.
+
+```ts
+import { board, convoy, over, rail, roomFor } from "../kits/dot-field/convoy";
+const path: [number, number][] = [[-300, 700], [980, 700], [980, 900], [-300, 900]];      // right angles; edges of a block between two columns
+const train = convoy({ path, wide: 140, cars: [{ len: 220 }, { len: 220, c: "accent" }], head: (f) => 14 * f });   // len, gap, c, push(f), on(f)
+const says = [..], room = roomFor(says, face);                                              // the grid makes room for the type while it stands
+start: live(board(grid({ cols: 54, rows: 96, gap: 20, dot: 2.8 }), [
+  { at: 0, state: (x, y, f) => over({ r: 2.8 }, train(x, y, f, 2.8, 9)) },                  // the largest wins
+  { at: 90, by: sweep({ at: 90, len: 16 }), state: (x, y, f) => ({ r: 2.8 + 6.2 * letters(x, y, f) }) },   // letters = textSource(..)
+]), (d, _, f) => ({ ...d, r: d.r * (1 - room(d.x, d.y, f)) })),
+```
 
 ## Parts, one line each
 
@@ -186,29 +199,27 @@ swell(field, waveSource({ angle: 90, length: 700, period: 80 }), { min: 3, max: 
 swell(field, turnTo(sourceA, sourceB, 120, 20, sweep({ at: 120, len: 20, angle: 0 })), { min: 3, max: 14 })
 swell(field, most(ripple({ at: 30, x: 540, y: 820 }), lightSource({ x: (f) => 200 + f * 4, y: 700, r: 150 })), { min: 3, max: 15 })
 swell(seats, shapeSource(box(300, 820, 500, 900), 40), { max: 14, ring: 0.72 })        // empty rings that fill
-const p = counterOf("open", 0, lettering), i = letterDot("wait", 2, lettering);         // the inside of a letter; the dot of an i; both { x, y, r }
+const p = counterOf("open", 0, lettering), i = letterDot("wait", 2, lettering);         // the inside of a letter; the dot of an i; both { x, y, r }; letterBox("cold", 2, lettering) gives { x0, y0, x1, y1 }
 ```
 
-Sources join with `most times flip scaled turnTo`; shapes are `disc box pill polygon union minus wordShape`. For a surface of your own: `live(field, (d, i, f) => ({ ...d, r: myRadius(d.x, d.y, f) }))`, a dot under 0.25 is not drawn. Curves, 0 to 1: `soft(f, at, len) glide(f, at, len) settle(f, at, len) land(f, at, len)`, but `hand(f, from, to) lin(f, from, to)`; `mix(a, b, t)`; `track(f, [{ at, v: [x, y], len, ease }])` for a place that goes from key to key. Components, only for something the data cannot say: `<Stage f film>` draws all; `<Scene> <Field> <Says> <Dots dots look>` are its pieces.
+A source is `(x, y, f) => 0..1`; angle 0 runs to the right, 90 down. Defaults: wave length 520, period 90; ripple speed 26, width 130 px; light soft 90; sweep len 20, soft 160. **Water** is two waves, `times(waveSource({ angle: 78, length: 620 }), waveSource({ angle: 118, length: 800 }))`; one alone gives stripes. Sources join with `most times flip scaled turnTo`; shapes are `disc box pill polygon union minus wordShape`. For a surface of your own: `live(field, (d, i, f) => ({ ...d, r: myRadius(d.x, d.y, f) }))`, a dot under 0.25 is not drawn. Curves, 0 to 1: `soft(f, at, len) glide(f, at, len) settle(f, at, len) land(f, at, len)`, but `hand(f, from, to) lin(f, from, to)`; `mix(a, b, t)`; `track(f, [{ at, v: [x, y], len, ease }])` for a place that goes from key to key. Components, only for something the data cannot say: `<Stage f film>` draws all; `<Scene> <Field> <Says> <Dots dots look>` are its pieces.
 
 ## Checks and traps
 
 - **A word that reads on your screen and not on the phone.** `dot_check` compares each letter at 270 px with the alphabet. Under 0.72 make the word larger or the gap smaller, not the dots fatter.
-- **A flash of one frame at the flood**: `looks` and the turn with `len: 0` are not on the same frame. `flashes.py` finds it.
-- **A hole in the flood**: a followed dot was not given back.
+- **A flash of one frame at the flood**: `looks` and the turn with `len: 0` are not on the same frame; `flashes.py` finds it. A hole in it: a followed dot was not given back.
 - **A torn curtain.** A word that turns into a field pulls its dots through the frame. Use `under`.
 - **Letters come in one by one** in a centred line and hang to the left while it grows. Bring the whole line on its first word; lines of a pair 6 to 20 frames apart; a list for `in` only when the words are far apart in time.
 - **A swarm.** `chance`, long `spread` and a bend above 0.15 together. Take away two of them.
 - **Beating.** A grid with a gap under 18 px on the screen, or a whole grid that slides. Let the dots swell instead of moving the grid.
 - **The mass covers the line.** Start the field below the type: `live(field, (d) => ({ ...d, r: d.r * soft(d.y, 540, 120) }))` fades it in from y 540 on; do not cut a box into it. The type stays on the glass: when the camera goes nearer, look where the horizon goes.
 - **The accent is everywhere** by the middle of the film, and then says nothing.
-- **Dots under 2.6 px radius** crumble in the compression. In a field at rest 3 or more.
 - **Pretty and empty.** Waves for their own sake. Every movement needs a cause one can name.
+- **Rings that hum.** Ripples every 12 frames shimmer, every 20 do not.
 - Two renders at once on one machine: one of them hangs.
 
 ## Other subjects
 
 - **A blood donation service, "Someone like you."** The mass is a town: two thousand quiet dots, bone on dark bottle green. One goes out; nobody notices. A knock runs out from it; here and there one swells, far apart. They come, not many, twelve, and stand around the gap. It comes back. "It takes twelve strangers."
-- **A swimming bath in winter, "Still open."** A still grid as water, mist on ink blue, long slow waves. A wave leaves **cold**, the next one **not in here**. One dot swims a length, turns at the edge with a small ring, swims back. Structure 3.
+- **A swimming bath in winter, "Not in here."** Mist on ink blue, **cold** in the still grid. One dot stands on the l, hops, dives into the o: from there the flood, warm cream. It swims a length, turns, and writes **open** behind it. Structure 3.
 - **A school choir, "We need basses."** A crowd in four rows, butter on aubergine. When it sings, a swell goes through it and there is a gap at the lower left, every time. The word **ah** with a hole in the a. One late dot hurries in along the edge. The swell is whole.
-- Also: a census, a queue that moves by itself, bees and a meadow, an orchestra tuning, the last train, a vote, sleep.

@@ -18,10 +18,10 @@ export const still = (dots: Dot[], gap?: number, name?: string): Layout => ({ n:
 /** All dots of a layout on a frame. */
 export const dotsOf = (l: Layout, f = 0) => Array.from({ length: l.n }, (_, i) => l.at(i, f));
 
-export type GridProps = { cols: number; rows: number; gap: number; x?: number; y?: number; dot?: number; kind?: "square" | "offset"; c?: string };
-/** A regular field, centred on x, y. `offset` moves every second row by half a gap and closes the rows (honeycomb): the calmer of the two. */
-export const grid = ({ cols, rows, gap, x = 540, y = 960, dot = gap * 0.22, kind = "square", c }: GridProps): Layout => {
-  const out: Dot[] = [], dy = kind === "offset" ? gap * 0.8660254 : gap;
+export type GridProps = { cols?: number; rows?: number; gap: number; x?: number; y?: number; dot?: number; kind?: "square" | "offset"; c?: string };
+/** A regular field, centred on x, y. Without cols and rows it fills the frame and a little more. `offset` moves every second row by half a gap and closes the rows (honeycomb): the calmer of the two. */
+export const grid = ({ gap, x = 540, y = 960, dot = gap * 0.22, kind = "square", c, ...size }: GridProps): Layout => {
+  const out: Dot[] = [], dy = kind === "offset" ? gap * 0.8660254 : gap, cols = size.cols ?? Math.ceil(1140 / gap), rows = size.rows ?? Math.ceil(1980 / dy);
   for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++)
     out.push({ x: x + (k - (cols - 1) / 2 + (kind === "offset" ? (r % 2 ? 0.25 : -0.25) : 0)) * gap, y: y + (r - (rows - 1) / 2) * dy, r: dot, c });
   return still(out, gap, "grid");
@@ -157,6 +157,12 @@ export const letterDot = (text: string, index: number, p: Lettering) => {
   if (!g || !/[ij.:!?,]/.test(g.ch)) throw new Error(`letter ${index} of "${text}" is "${text[index] ?? ""}", it has no dot: count from 0`);
   const c = flatten(g.d).map((q) => ({ x0: Math.min(...q.map((v) => v[0])), x1: Math.max(...q.map((v) => v[0])), y0: Math.min(...q.map((v) => v[1])), y1: Math.max(...q.map((v) => v[1])) })).sort((a, b) => a.y0 - b.y0)[0]!;
   return { x: ox + g.x + (c.x0 + c.x1) / 2, y: oy + (c.y0 + c.y1) / 2, r: (c.x1 - c.x0) / 2 };
+};
+/** The box of one letter as it stands on the screen: { x0, y0, x1, y1 }. For a dot that stands on it or passes behind it. */
+export const letterBox = (text: string, index: number, p: Lettering) => {
+  const { line, x, y } = setWord(text, p), g = line.glyphs.find((q) => q.i === index);
+  if (!g) throw new Error(`no letter ${index} in "${text}": count from 0`);
+  return { x0: x + g.x0, y0: y + g.y0, x1: x + g.x1, y1: y + g.y1 };
 };
 /** The closed inside of a letter such as a, p, o, e, d: its middle and the largest circle in it. */
 export const counterOf = (text: string, index: number, p: Lettering) => {
@@ -519,5 +525,10 @@ export const avoid = (d: Dot, x: number, y: number, r: number, soft_ = 1.6): Dot
 export const drift = (px: number, period = 120): ((d: Dot, i: number, f: number) => Dot) => (d, i, f) => ({
   ...d, x: d.x + px * Math.sin((f / period + d.y / 900) * 2 * Math.PI), y: d.y + px * 0.6 * Math.cos((f / period + d.x / 700) * 2 * Math.PI),
 });
+/** The dots of a grid swell from x, y until the frame is closed, on frame at + len. What stands in the grid stays until the front reaches it. On the frame at + len put `looks` and a turn with len: 0. */
+export const flood = (l: Layout, { at, len = 22, x = 540, y = 820, kind = "offset", soft: q = 380 }: { at: number; len?: number; x?: number; y?: number; kind?: "square" | "offset"; soft?: number }): Layout => {
+  const top = closed(l.gap ?? 32, kind) + 1, far = Math.max(...[-40, 1120].flatMap((a) => [-40, 1960].map((b) => Math.hypot(a - x, b - y)))) + q;
+  return live(l, (d, _, f) => { if (f <= at) return d; const t = clamp((lin(f, at, at + len) ** 1.4 * far - Math.hypot(d.x - x, d.y - y)) / q); return { ...d, r: Math.max(d.r, top * t * t * (3 - 2 * t)) }; });
+};
 /** Radius at which the dots of a grid just close into a solid: 0.58 of the gap for offset, 0.71 for square. A flood uses a little more. */
 export const closed = (gap: number, kind: "square" | "offset" = "offset") => gap * (kind === "offset" ? 0.6 : 0.73);

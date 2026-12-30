@@ -39,8 +39,8 @@ def main() -> None:
     code, src_id = source_reel(args.src)
     dest = ROOT / "studio" / "src" / "v4" / f"reel{number}"
     reel_dir = ROOT / "reels" / args.id
-    if dest.exists() or reel_dir.exists():
-        raise SystemExit(f"reel {number} already exists")
+    if dest.exists():
+        raise SystemExit(f"studio/src/v4/reel{number} already exists")
 
     shutil.copytree(code, dest)
     version = code.parent.name
@@ -56,13 +56,14 @@ def main() -> None:
         text = text.replace(src_id, args.id).replace(old_comp, args.comp)
         path.write_text(text)
 
-    reel_dir.mkdir(parents=True)
+    reel_dir.mkdir(parents=True, exist_ok=True)   # a storyboard or a voice cut may be there already
     script_src = code / "script.json" if src_id.startswith("starter-") else ROOT / "reels" / src_id / "script.json"
     script = json.loads(script_src.read_text())
     (dest / "script.json").unlink(missing_ok=True)
     script.update(VOICES[language] if script.get("language") != language else {})
     script.update({"title": f"{args.comp} ({language})", "language": language, "script": "Write the script here, at most 50 words."})
-    (reel_dir / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=1) + "\n")
+    if not (reel_dir / "script.json").exists():
+        (reel_dir / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=1) + "\n")
     beats = {
         "end_len": 132,
         "shots": [{"id": "1_hook", "word": 0, "offset": -6}, {"id": "end", "word": -1, "offset": -6}],
