@@ -11,3 +11,4 @@ Faults and wishes:
 - A caret that stood in an empty line stays in front of what somebody else `put`s there; one needs `enter` with `line` after it. Perhaps a caret at the end of a line should stay at its end.
 - `cut` of all words of a line of several rows leaves its line breaks; use `drop`.
 - The person has a colour in the `dry` letters even when `ghost`; wanted, please keep.
+- `lettersAt`: a deleted letter stood one whole frame under the first letter typed over it. Changed on this branch: it is half gone on the frame of the key.

@@ -14,7 +14,7 @@ Voice (cut from track 163, whole phrases): Raat ke do baje. Plan simple tha: poo
 | 441 to 525 | "Poori list ko" becomes "Roz thode"; "Bounce. Spam." leave by themselves |
 | 526 to 650 | he types "Do hafte baad," and waits; morning rises from below as one straight edge, each letter changes as it is crossed; the same nobody finishes the sentence: "reply aaya." |
 | 651 to 720 | the whole plan is selected and one word is typed over it: Mailinfra.co |
-| 721 to 840 | the offer under it; the caret goes out: he sleeps |
+| 721 to 840 | the offer under it; the caret goes out, and night comes down over the finished page: he sleeps, it goes on working. The last picture is the ground of the first |
 
 Palette: night brown `#2A1812` and morning sky `#CFE4EC`, which change places; marigold `#FFB126` for the hand; coral `#FF8C78` for what comes back. Typeface Bricolage Grotesque.
 Different from film 256: one writer, no names, no notes, no days; night to morning; grotesque instead of serif.

@@ -106,7 +106,7 @@ export const lettersAt = (film: Film, f: number): Now[] => {
       if (f < s.from || f >= s.to + fade) continue;
       let o = s.enter === "start" ? 1 : s.enter === "key" ? lin(f, s.from - 1.2, s.from + 1) : s.enter === "word" ? lin(f, s.from, s.from + 7) : lin(f, s.from + 1, s.from + 8), dx = 0;
       if (s.enter === "hop") dx = -(1 - settle(f, s.from, 12)) * s.size * 0.32;
-      if (f >= s.to) { o *= 1 - lin(f, s.to, s.to + fade); if (s.exit === "hop") dx = leave(f, s.to, 7) * s.size * 0.5; }
+      if (f >= s.to) { o *= 1 - (s.exit === "key" ? lin(f, s.to - 1, s.to + 1) : lin(f, s.to, s.to + fade)); if (s.exit === "hop") dx = leave(f, s.to, 7) * s.size * 0.5; }
       const st = sc.styles.get(s.para)!, p = placeOf(s, Math.min(f, s.to + (s.exit === "hop" ? 0 : 0)));
       const t = s.lift ? Math.sin(Math.PI * lin(f, s.lift.t, s.lift.t + s.lift.len)) : 0;
       out.push({ id, ch, x: p.x + dx, y: p.y, adv: s.adv, row: s.row, para: s.para, size: s.size, o, scale: 1 + 0.05 * t, style: st, glyph: glyph(ch, st), live: f < s.to });

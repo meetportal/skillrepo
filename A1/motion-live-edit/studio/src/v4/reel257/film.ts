@@ -9,7 +9,9 @@ export const film: Film = {
     world: { name: "", color: "#FF8C78", ghost: true, note: "C3" },
   },
   // the morning after two weeks: the same two colours, changed over
-  hours: [{ at: 562, len: 40, ground: "#CFE4EC", ink: "#2A1812", pale: "#93A3A8", sel: "#FFB126", cast: { me: "#B24A08", world: "#B24A08" } }],
+  hours: [{ at: 562, len: 40, ground: "#CFE4EC", ink: "#2A1812", pale: "#93A3A8", sel: "#FFB126", cast: { me: "#B24A08", world: "#B24A08" } },
+    // and the light goes out: he sleeps, it goes on working
+    { at: 802, len: 28, from: "t", ground: "#2A1812", ink: "#CFE4EC", pale: "#7E7470", cast: { me: "#FFB126", world: "#FF8C78" } }],
   text: [{ id: "hour", say: "Raat ke\n", size: 84, wght: 600, lead: 1.02 }],
   edits: [
     { at: 0, by: "me", enter: true, line: "hour" },
@@ -25,6 +27,7 @@ export const film: Film = {
     { at: 223, by: "me", enter: true, line: "out" },
     { at: 243, by: "me", erase: "Bounce. Spam.", pace: 1.1 },
     { at: 266, by: "world", put: "Bounce.", line: "out" },
+    { at: 267, by: "me", enter: true, line: "out" },
     { at: 273, by: "world", put: "\nSpam.", line: "out" },
     { at: 274, by: "me", enter: true, line: "out" },
     { at: 293, by: "world", put: "\nInvoice bhi.", line: "out" },
@@ -49,13 +52,12 @@ export const film: Film = {
     { at: 681, drop: "later" },
     { at: 725, by: "me", open: "free", after: "plan", type: "Free mein start karo.", size: 60, wght: 520, gap: 0.7, end: 746 },
     { at: 748, by: "me", open: "pay", after: "free", type: "Paise tab, jab kaam kare.", size: 60, wght: 520, gap: 0.08, end: 766 },
-    // the caret goes out: he sleeps
-    { at: 827, by: "me", leave: true },
+    { at: 798, by: "me", leave: true },
   ],
   view: [
     { at: 0, to: "#hour", when: 30, zoom: 2.7, y: 780 },
     { at: 46, to: "#plan", when: 175, zoom: 1, y: 760, len: 30 },
-    { at: 172, to: "#out", when: 320, zoom: 1.68, y: 800, len: 24 },
+    { at: 172, to: "#out", when: 320, zoom: 1.5, y: 790, len: 24 },
     { at: 366, to: "main", when: 384, zoom: 2.1, len: 26, y: 760 },
     { at: 436, to: "Poori list ko", when: 455, zoom: 1.4, y: 620, len: 24 },
     { at: 494, to: "#plan", when: 505, zoom: 1, y: 640, len: 26 },
@@ -69,6 +71,7 @@ export const film: Film = {
     { f: 266, s: "thud", note: "A2", db: -26 }, { f: 273, s: "thud", note: "E2", db: -24 },
     { f: 293, s: "thud", note: "C3", db: -25 }, { f: 354, s: "thud", note: "C3", db: -23 },
     { f: 582, s: "air", len: 44, db: -34 },
+    { f: 798, s: "click", db: -26 }, { f: 816, s: "air", len: 30, db: -36 }, { f: 830, s: "deep", note: "A1", db: -30 },
     { f: 603, s: "glass", note: "A4", db: -30 }, { f: 709, s: "glass", note: "E4", db: -33 },
   ],
   bed: [
