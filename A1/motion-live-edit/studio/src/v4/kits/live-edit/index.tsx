@@ -21,7 +21,7 @@ export const Caret: FC<{ x: number; y: number; size: number; color: string; o?: 
 };
 /** The hand: a leaf with its tip at x, y. It is pressed a little when it works. */
 export const Pointer: FC<{ x: number; y: number; color: string; ground: string; o?: number; down?: number; s?: number }> = ({ x, y, color, ground, o = 1, down = 0, s = 1 }) =>
-  <g transform={`translate(${x} ${y}) scale(${s * (1 - 0.1 * down)})`} opacity={o}><path d="M0 0C24 7 48 20 62 38C48 42 40 48 36 62C18 50 6 26 0 0Z" fill={color} stroke={ground} strokeWidth={5} strokeLinejoin="round" paintOrder="stroke" /></g>;
+  <g transform={`translate(${x} ${y}) scale(${s * (1 - 0.1 * down)})`} opacity={o}><path d="M3 1L64 27Q69 30 64 33L40 41L31 66Q28 71 25 66L0 4Q-1 -1 3 1Z" fill={color} stroke={ground} strokeWidth={5} strokeLinejoin="round" paintOrder="stroke" /></g>;
 /** A name on a small slab. `box` from flagBox, `t` 0 to 1 opens it from the caret, `foot` is the sharp corner. */
 export const Flag: FC<{ box: [number, number, number, number]; text: string; style: FaceStyle; color: string; ink: string; t: number; foot?: "tl" | "tr" | "bl" | "br" }> = ({ box: [x0, y0, x1, y1], text, style, color, ink, t, foot }) => {
   if (t <= 0.01) return null;
@@ -81,7 +81,7 @@ export const Page: FC<PageProps> = ({ film, f, under, over, hide, move }) => {
       if (cast[w]!.ghost) return null;
       const p = cast[w]!, pt = pointerAt(film, w, f), c = caretAt(film, w, f), { t, side } = flagAt(film, w, f), st = flagStyle(film, cam.z), ink = p.on ?? look.ground;
       const writing = notes.some((n) => n.data.by === w && f < n.data.to), alone = !c || c.room < 0.5 || c.quiet || play.sels.some((v) => v.by === w && f >= v.from && f < v.to);
-      const box = c && flagBox(film, w, c, cam.z, side), foot = c && box ? (side === "right" ? undefined : `${side === "over" ? "b" : "t"}${box[0] < c.x - c.size * 0.05 ? "r" : "l"}` as "bl") : undefined;
+      const box = c && flagBox(film, w, c, cam.z, side), foot = c && box ? (side === "right" ? undefined : `${side.startsWith("over") ? "b" : "t"}${side.endsWith("left") ? "r" : "l"}` as "bl") : undefined;
       return <g key={w}>
         {box && t > 0 && !writing && !alone ? <Flag box={box} text={p.name} style={st} color={p.color} ink={ink} t={t * (1 - (pt?.o ?? 0) * 0.999)} foot={foot} /> : null}
         {pt ? <Pointer x={pt.x} y={pt.y} color={p.color} ground={look.ground} o={pt.o} down={pt.down} s={small * 1.15} /> : null}
