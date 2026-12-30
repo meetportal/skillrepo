@@ -51,6 +51,8 @@ const gaps = (ink: Ink, seed: number): Ink["segs"] => {
 };
 /** a hair larger than the panel, so that ink runs on over a crease without a seam; the next panel covers the rest */
 const wider = (q: P2[], by = 1.1): P2[] => { const c = [q.reduce((s, p) => s + p[0], 0) / q.length, q.reduce((s, p) => s + p[1], 0) / q.length]; return q.map((p) => { const x = p[0] - c[0]!, y = p[1] - c[1]!, k = (v: number) => Math.max(-1, Math.min(1, v / 4)); return [p[0] + k(x) * by, p[1] + k(y) * by]; }); };
+/** what is stamped later lies over what is there; marks of the same frame lie under its words */
+const later = (p: { how?: string; in?: number }) => (p.how === "stamp" ? p.in ?? 0 : -1);
 const meets = (a: number[], b: number[]) => a[0]! < b[2]! && b[0]! < a[2]! && a[1]! < b[3]! && b[1]! < a[3]!;
 const span = (q: P2[]) => [Math.min(...q.map((p) => p[0])), Math.min(...q.map((p) => p[1])), Math.max(...q.map((p) => p[0])), Math.max(...q.map((p) => p[1]))];
 
@@ -70,7 +72,7 @@ export const Sheet: FC<{
 }> = ({ film, f, name, pose: over, between, shadow = 1, children }) => {
   const track = trackOf(film, name), s = solve(track, f, over), look = film.look, id = "sh" + useId().replace(/[^a-z0-9]/gi, "");
   if (track.show && (f < track.show[0] || f >= track.show[1])) return null;
-  const prints = [...(film.marks ?? []), ...film.says].filter((p) => p.within === name && inkAt(p, f) > 0).map((p) => inkOf(film, p));
+  const prints = [...(film.marks ?? []), ...film.says].filter((p) => p.within === name && inkAt(p, f) > 0).sort((a, b) => later(a) - later(b)).map((p) => inkOf(film, p));
   const ground = tint(groundAt(film, f), "#000000", 0.78), act = actAt(track, f);
   // creases that have ever been used stay
   const used = s.model.folds.map((q, k) => s.t[k]! > 0.005 || track.moves.some((m) => m.at <= f && (m.fold === q.name || (Array.isArray(m.fold) && m.fold.includes(q.name))) && m.at >= (act ? track.acts[act]!.at : -1e9) && m.to > 0));
@@ -92,7 +94,7 @@ export const Sheet: FC<{
           {here.map((k, j) => {
             const c = colorOf(film, k.print.color, side), o = inkAt(k.print, f), stamp = k.print.how === "stamp";
             if (k.print.how === "write" && k.glyphs) return <g key={j} fill={c} opacity={o}>{k.glyphs.map((g, n) => { const a = k.print.in! + n * 1.5; return f < a ? null : <path key={n} d={trace(g.segs, p.at)} opacity={lin(f, a - 1, a + 2)} />; })}</g>;
-            return <g key={j} opacity={o}><path d={trace(k.segs, p.at)} fill={c} fillRule="nonzero" opacity={stamp ? 0.93 : 1} />{stamp ? <path d={trace(gaps(k, k.print.in ?? 3), p.at)} fill={fill} opacity={0.72} /> : null}</g>;
+            return <g key={j} opacity={o}><path d={trace(k.segs, p.at)} fill={c} fillRule="nonzero" opacity={stamp ? 1 - 0.07 * (k.print.wear ?? 1) : 1} />{stamp ? <path d={trace(gaps(k, k.print.in ?? 3), p.at)} fill={fill} opacity={0.72} /> : null}</g>;
           })}
         </g>
         {p.q.poly.map((_, j) => { const k = p.q.edge[j]!; if (k < 0 || !used[k] || s.model.folds[k]!.quiet) return null; const a = p.poly[j]!, b = p.poly[(j + 1) % p.poly.length]!; return <path key={"e" + j} d={`M${a.join(" ")}L${b.join(" ")}`} stroke={crease} opacity={look.crease ?? 1} strokeWidth={1.4} strokeLinecap="round" />; })}
