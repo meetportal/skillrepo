@@ -51,6 +51,8 @@ const gaps = (ink: Ink, seed: number): Ink["segs"] => {
 };
 /** a hair larger than the panel, so that ink runs on over a crease without a seam; the next panel covers the rest */
 const wider = (q: P2[], by = 1.1): P2[] => { const c = [q.reduce((s, p) => s + p[0], 0) / q.length, q.reduce((s, p) => s + p[1], 0) / q.length]; return q.map((p) => { const x = p[0] - c[0]!, y = p[1] - c[1]!, l = Math.hypot(x, y) || 1; return [p[0] + (x / l) * by, p[1] + (y / l) * by]; }); };
+/** what is stamped later lies over what is there; marks of the same frame lie under its words */
+const later = (p: { how?: string; in?: number }) => (p.how === "stamp" ? p.in ?? 0 : -1);
 const meets = (a: number[], b: number[]) => a[0]! < b[2]! && b[0]! < a[2]! && a[1]! < b[3]! && b[1]! < a[3]!;
 const span = (q: P2[]) => [Math.min(...q.map((p) => p[0])), Math.min(...q.map((p) => p[1])), Math.max(...q.map((p) => p[0])), Math.max(...q.map((p) => p[1]))];
 
@@ -70,7 +72,7 @@ export const Sheet: FC<{
 }> = ({ film, f, name, pose: over, between, shadow = 1, children }) => {
   const track = trackOf(film, name), s = solve(track, f, over), look = film.look, id = "sh" + useId().replace(/[^a-z0-9]/gi, "");
   if (track.show && (f < track.show[0] || f >= track.show[1])) return null;
-  const prints = [...(film.marks ?? []), ...film.says].filter((p) => p.within === name && inkAt(p, f) > 0).map((p) => inkOf(film, p));
+  const prints = [...(film.marks ?? []), ...film.says].filter((p) => p.within === name && inkAt(p, f) > 0).sort((a, b) => later(a) - later(b)).map((p) => inkOf(film, p));
   const ground = tint(groundAt(film, f), "#000000", 0.78), act = actAt(track, f);
   // creases that have ever been used stay
   const used = s.model.folds.map((q, k) => s.t[k]! > 0.005 || track.moves.some((m) => m.at <= f && (m.fold === q.name || (Array.isArray(m.fold) && m.fold.includes(q.name))) && m.at >= (act ? track.acts[act]!.at : -1e9) && m.to > 0));

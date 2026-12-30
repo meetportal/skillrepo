@@ -5,16 +5,16 @@ import { DAYS, MAIL, MANA, REPLY, SPAM, T, film } from "./film";
 
 export const LalaJiKaKhaata: FC = () => {
   const f = useCurrentFrame();
-  const knock = tap(f, T.last, 30);
+  const knock = tap(f, T.last, 14);
   return (
     <Scene film={film} f={f}>
       <Sheet film={film} f={f} pose={knock ? { lift: knock } : undefined}>
         {(s) => (
           <>
-            <Stamper film={film} s={s} f={f} hits={MANA} w={380} h={196} from={[800, 1300]} />
-            <Stamper film={film} s={s} f={f} hits={SPAM} w={328} h={172} from={[800, 1300]} />
+            <Stamper film={film} s={s} f={f} hits={MANA} w={640} h={268} from={[800, 1300]} />
+            <Stamper film={film} s={s} f={f} hits={SPAM} w={344} h={186} from={[800, 1300]} />
             <Stamper film={film} s={s} f={f} hits={DAYS} w={316} h={160} />
-            <Stamper film={film} s={s} f={f} hits={REPLY} w={340} h={176} from={[900, -300]} color={film.look.spot} />
+            <Stamper film={film} s={s} f={f} hits={REPLY} w={340} h={176} from={[1500, -500]} color={film.look.spot} />
             <Stamper film={film} s={s} f={f} hits={MAIL} w={712} h={196} from={[400, 1200]} />
           </>
         )}
