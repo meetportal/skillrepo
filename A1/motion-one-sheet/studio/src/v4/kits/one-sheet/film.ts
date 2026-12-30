@@ -2,7 +2,7 @@ import { CURVES, Curve, clamp, hand, leave, mix } from "./ease";
 import { Facet, Fold, Mat, Model, P2, P3, Pile, apply, area, crease, faces, flip, invert, pile, place3, rect, seenAt } from "./paper";
 import { layout, startX } from "./type";
 
-export type Look = { ground: string; paper: string; back: string; ink: string; spot?: string; font: string; /** ink on the back; paper colour if not given */ onBack?: string; tool?: string; toolDark?: string; wght?: number };
+export type Look = { ground: string; paper: string; back: string; ink: string; spot?: string; font: string; /** ink on the back; paper colour if not given */ onBack?: string; tool?: string; toolDark?: string; /** strength of the crease lines, 1 */ crease?: number; wght?: number };
 export type Pose = { x: number; y: number; on: P2; rot: number; s: number; /** height above the ground, px */ lift: number; tip: number; turn: number };
 export type PoseKey = Partial<Pose> & { at: number; len?: number; curve?: Curve };
 export type Move = { at: number; fold: string | string[]; to: number; len?: number; curve?: Curve; /** no springing back of the crease */ flat?: boolean };

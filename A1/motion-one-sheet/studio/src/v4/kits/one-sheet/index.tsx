@@ -86,14 +86,14 @@ export const Sheet: FC<{
         <path d={d} fill={fill} stroke={fill} strokeWidth={0.9} strokeLinejoin="round" />
         {here.length || old.length ? <clipPath id={cid}><path d={d} /></clipPath> : null}
         <g clipPath={here.length || old.length ? `url(#${cid})` : undefined}>
-          {old.map(([a, b], j) => <path key={j} d={`M${p.at(a!).join(" ")}L${p.at(b!).join(" ")}`} stroke={crease} strokeWidth={1.4} />)}
+          {old.map(([a, b], j) => <path key={j} d={`M${p.at(a!).join(" ")}L${p.at(b!).join(" ")}`} stroke={crease} opacity={look.crease ?? 1} strokeWidth={1.4} />)}
           {here.map((k, j) => {
             const c = colorOf(film, k.print.color, side), o = inkAt(k.print, f), stamp = k.print.how === "stamp";
             if (k.print.how === "write" && k.glyphs) return <g key={j} fill={c} opacity={o}>{k.glyphs.map((g, n) => { const a = k.print.in! + n * 1.5; return f < a ? null : <path key={n} d={trace(g.segs, p.at)} opacity={lin(f, a - 1, a + 2)} />; })}</g>;
             return <g key={j} opacity={o}><path d={trace(k.segs, p.at)} fill={c} fillRule="nonzero" opacity={stamp ? 0.93 : 1} />{stamp ? <path d={trace(gaps(k, k.print.in ?? 3), p.at)} fill={fill} opacity={0.72} /> : null}</g>;
           })}
         </g>
-        {p.q.poly.map((_, j) => { const k = p.q.edge[j]!; if (k < 0 || !used[k] || s.model.folds[k]!.quiet) return null; const a = p.poly[j]!, b = p.poly[(j + 1) % p.poly.length]!; return <path key={"e" + j} d={`M${a.join(" ")}L${b.join(" ")}`} stroke={crease} strokeWidth={1.4} strokeLinecap="round" />; })}
+        {p.q.poly.map((_, j) => { const k = p.q.edge[j]!; if (k < 0 || !used[k] || s.model.folds[k]!.quiet) return null; const a = p.poly[j]!, b = p.poly[(j + 1) % p.poly.length]!; return <path key={"e" + j} d={`M${a.join(" ")}L${b.join(" ")}`} stroke={crease} opacity={look.crease ?? 1} strokeWidth={1.4} strokeLinecap="round" />; })}
       </g>
     );
   };
