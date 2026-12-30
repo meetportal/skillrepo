@@ -11,7 +11,7 @@ Everything hangs on one lamp. It is loaded with one thing too many and goes out.
 | 260 to 334 | It'll hold. Until it doesn't. | One flicker. Then the wire goes out and glows on |
 | 334 to 432 | Lights out. Everywhere. | Black. "Lights out." comes up as the eye gets used to it; on "Everywhere" the dead words around it |
 | 440 to 595 | Cold email on its own circuits. Each one brought up slowly, | Five unlit lamps come down over "Cold outreach", which has risen to the middle, and warm up one after the other |
-| 596 to 700 | One trips? The rest of the building never notices. | The middle one goes out with a click. The word stays readable. "Billing never noticed." |
+| 596 to 700 | One trips? The rest of the building never notices. | The middle one goes out with a click. The word stays readable. Then "Billing" stands where it stood in the list, lit: "never noticed." |
 | 702 to 850 | Mailinfra wires it for you. Only pay when it works. | Three lamps leave, two come down and are the dots of the name; they sway to the end. "Start free at mailinfra.co" / "Only pay when it works." |
 
 Voice: `voice-cut.json`, whole sentences of one take of the speaker, the last line from another. "Hiring" and three lines are left out.
