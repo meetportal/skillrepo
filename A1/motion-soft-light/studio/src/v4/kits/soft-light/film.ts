@@ -2,6 +2,7 @@ import { clamp, Curve, curve, keyed, lin, linear } from "./ease";
 import { layout, startX, Style } from "./type";
 import { Light, lit, LightState, Rgb, stateOf, tone } from "./light";
 
+export type { Light, LightKey, PowerKey, Swing } from "./light";
 export type RoomKey = { at: number; len?: number; curve?: Curve; /** paint of the wall */ wall?: string; /** paint of raised letters */ face?: string; /** painted letters */ ink?: string; /** colour of the light that is left when all lamps are out */ dark?: string; /** how much of it, 0.02 to 0.5 */ ambient?: number; /** the eye: 1; more when it gets used to the dark */ eye?: number };
 export type FocusKey = { at: number; /** blur in px */ v: number; len?: number; curve?: Curve };
 export type Word = {
@@ -89,9 +90,11 @@ export const showOf = (w: Word, l: { i: number; word: number }, f: number, n: nu
 };
 export const onScreen = (w: Word, f: number) => f >= first(w) - 1 && f < w.out;
 export const statesAt = (film: Film, f: number): LightState[] => film.lights.map((l) => stateOf(l, f));
+/** The light that is left in a dark room is not flat: more on the upper half, less in the corners. */
+export const sky = (x: number, y: number) => 1.18 - 0.85 * (((x - 540) / 1500) ** 2 * 1.6 + ((y - 760) / 1500) ** 2);
 /** Light that arrives at a point of the wall, as linear colour, without shadows of letters. */
 export const lightOn = (film: Film, f: number, x: number, y: number): Rgb => {
-  const r = roomAt(film, f), sum: Rgb = r.dark.map((v) => v * r.ambient) as Rgb;
+  const r = roomAt(film, f), sum: Rgb = r.dark.map((v) => v * r.ambient * sky(x, y)) as Rgb;
   for (const s of statesAt(film, f)) if (s.p > 0.0005) { const e = lit(s)(x, y) * s.p; for (let c = 0; c < 3; c++) sum[c]! += e * s.rgb[c]!; }
   return sum.map((v) => v * r.eye) as Rgb;
 };

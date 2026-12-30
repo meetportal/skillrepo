@@ -1,0 +1,87 @@
+import { dotOf, Film, Light, Word } from "../kits/soft-light/film";
+
+const face = "jost";
+/** Frames of the spoken words, from the waveform (tools/voice_onsets.py). */
+export const T = {
+  wire: 64, up: 80, email: 90, billing: 136, support: 159, cold: 191, hold: 272, until: 307, off: 334,
+  lights: 380, every: 409, own: 440, circuits: 493, each: 516, trips: 596, never: 640, brand: 702, wires: 733, pay: 776, end: 850,
+};
+
+// ---- the words that lamps belong to
+const wire: Word = { say: "One wıre", in: 0, out: T.up + 8, x: 540, y: 700, size: 254, wght: 260, lift: 30, go: "grow" };
+const cold: Word = { say: "cold email", in: T.own - 6, out: T.brand + 4, x: 540, y: 800, size: 196, wght: 290, lift: 24, how: "grow", go: "grow" };
+const brand: Word = { say: "Maılınfra", in: T.brand + 6, out: T.end, x: 540, y: 740, size: 218, wght: 290, lift: 26, how: "grow" };
+const d0 = dotOf({ face }, wire, 5), m1 = dotOf({ face }, brand, 2), m2 = dotOf({ face }, brand, 4);
+
+// ---- five lamps, each on its own wire; two of them end as the dots of the name
+const X = [150, 345, 540, 735, 930], Y = [560, 520, 548, 512, 556], LIT = [T.each, T.each + 11, T.each + 22, T.each + 33, T.each + 44];
+const own: Light[] = X.map((x, i) => {
+  const to = i === 1 ? m1 : i === 3 ? m2 : null;
+  return {
+    name: `own${i}`, kind: "disc", cord: true, in: T.own, gain: 0.62,
+    keys: [
+      { at: 0, x, y: -120, z: 215, r: 25, k: 2750 },
+      { at: T.own + i * 5, y: Y[i]!, len: 30, curve: "glide" },
+      ...(to ? [{ at: T.brand - 2 + (i === 3 ? 4 : 0), x: to.x, y: to.y, r: to.r * 1.5, z: 380, len: 26 }] : [{ at: T.brand - 6 + i, y: -140, len: 16, curve: "fall" as const }]),
+    ],
+    power: [{ at: LIT[i]!, to: 1, len: 30 }, ...(i === 2 ? [{ at: T.trips, to: 0, how: "trip" as const }] : []), ...(to ? [] : [{ at: T.brand - 4, to: 0, how: "dimmer" as const, len: 14 }])],
+    swing: to ? { at: T.brand + 10 + i * 3, dx: 15, period: i === 1 ? 88 : 100, half: 90 } : { at: T.own + 20 + i * 5, dx: 9, period: 70, half: 26 },
+  };
+});
+
+const row = (say: string, at: number, y: number): Word => ({ say, in: at, out: T.own - 8, x: 104, align: "l", y, size: 156, wght: 300, lift: 22, how: "grow", go: "fade" });
+export const film: Film = {
+  id: "258-english-soft-light", frames: T.end, rest_from: 780, face,
+  room: [
+    { at: 0, wall: "#6B3527", face: "#FFF0DA", dark: "#3A4A70", ambient: 0.035, eye: 1.9 },
+    // the eye gets used to the dark
+    { at: T.lights - 14, ambient: 0.13, eye: 2.4, len: 40 },
+    { at: T.each, ambient: 0.06, eye: 1.9, len: 40 },
+  ],
+  lights: [
+    {
+      name: "one", kind: "disc", cord: true, out: T.own - 4,
+      keys: [
+        { at: 0, x: d0.x, y: d0.y, z: 400, r: d0.r * 1.5, k: 2850 },
+        { at: T.up, x: 860, y: 450, r: 42, z: 500, len: 28 },
+        // every new load pulls at the cord
+        { at: T.billing, y: 474, len: 12, curve: "soft" }, { at: T.support, y: 500, len: 12, curve: "soft" }, { at: T.cold, y: 544, len: 14, curve: "soft" },
+        { at: T.lights + 40, y: -160, len: 22, curve: "fall" },
+      ],
+      power: [
+        { at: 0, to: 1, how: "cut" }, { at: T.billing, to: 0.9, how: "dimmer", len: 12 }, { at: T.support, to: 0.76, how: "dimmer", len: 12 }, { at: T.cold, to: 0.44, how: "dimmer", len: 16 },
+        { at: T.until - 16, to: 0.44, how: "flicker" }, { at: T.off, to: 0, len: 22 },
+      ],
+      swing: { at: 0, dx: 120, phase: 90, period: 64, half: 26 },
+    },
+    ...own,
+  ],
+  words: [
+    wire,
+    { say: "for everything.", in: 0, out: T.up + 8, x: 540, y: 960, size: 122, wght: 300, lift: 22, go: "grow" },
+    { say: "Your email.", in: T.email + 10, out: T.off + 18, x: 104, align: "l", y: 640, size: 112, wght: 290, lift: 26, how: "grow", go: "light" },
+    row("Billing", T.billing, 806), row("Support", T.support, 980), row("Cold outreach", T.cold, 1154),
+    { say: "Lights out.", in: T.off + 20, out: T.own - 8, last: T.every + 8, x: 104, align: "l", y: 616, size: 150, wght: 290, lift: 26, go: "fade" },
+    cold,
+    { say: "on its own wires.", in: T.circuits - 6, out: T.trips - 4, x: 540, y: 1010, size: 104, lift: 20, how: "grow", go: "grow" },
+    { say: "Nobody noticed.", in: T.never, out: T.brand - 2, x: 540, y: 1010, size: 104, lift: 20, how: "grow", go: "grow" },
+    brand,
+    { say: "Start free at mailinfra.co", in: T.wires + 6, out: T.end, x: 540, y: 990, size: 74, wght: 330, lift: 14, how: "grow" },
+    { say: "Only pay when it works.", in: T.pay, out: T.end, x: 540, y: 1100, size: 74, wght: 330, lift: 14, how: "grow" },
+  ],
+  grounds: [["brick", 0]],
+  bed: [
+    { from: 0, to: T.off + 6, chord: ["A1", "E2", "C3"], db: -37, fade: 24, fall: 10 },
+    { from: T.lights + 30, to: T.brand + 10, chord: ["F1", "C2", "A2"], db: -40, fade: 50, fall: 40 },
+    { from: T.brand - 10, to: T.end, chord: ["C2", "G2", "E3"], db: -36, fade: 30 },
+  ],
+  sounds: [
+    { f: 1, s: "tick", note: "A3", db: -30 }, { f: T.up, s: "air", len: 26, db: -33 },
+    { f: T.billing, s: "tap", note: "A3", db: -23 }, { f: T.support, s: "tap", note: "G3", db: -23 }, { f: T.cold, s: "thud", note: "E2", db: -21 },
+    { f: T.until - 16, s: "tick", note: "E4", db: -25 }, { f: T.until - 9, s: "tick", note: "E4", db: -22 },
+    { f: T.off, s: "click", db: -18 }, { f: T.off + 1, s: "deep", note: "A1", db: -20 },
+    ...LIT.map((f, i) => ({ f, s: "pluck", note: ["C4", "E4", "G4", "A4", "C5"][i]!, db: -28, pan: (i - 2) * 0.3 })),
+    { f: T.trips, s: "click", db: -19 }, { f: T.brand, s: "air", len: 26, db: -33 }, { f: T.brand + 24, s: "tap", note: "C4", db: -24 }, { f: T.brand + 28, s: "tap", note: "G4", db: -25 },
+    { f: T.pay, s: "tick", note: "C4", db: -29 },
+  ],
+};

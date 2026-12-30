@@ -1,5 +1,5 @@
 import { clamp, linear } from "./ease";
-import { boxOf, Film, lensAt, onScreen, place, roomAt, showOf, statesAt, Word, Letter } from "./film";
+import { boxOf, Film, lensAt, onScreen, place, roomAt, showOf, sky, statesAt, Word, Letter } from "./film";
 import { here, lit, LightState, shadowOf, tone } from "./light";
 
 const W = 1080, H = 1920, HW = 540, HH = 960, QW = 272, QH = 482;
@@ -70,7 +70,7 @@ export const paint = (film: Film, f: number, ctx: CanvasRenderingContext2D) => {
   // screen = world * Z + offset; the half-size canvas has half of both
   const ox = 540 - lens.x * Z, oy = 960 - lens.y * Z, hz = Z / 2, hox = ox / 2, hoy = oy / 2;
   const { S, U } = b;
-  for (let i = 0; i < S.length; i += 3) for (let c = 0; c < 3; c++) S[i + c] = U[i + c] = room.dark[c]! * room.ambient;
+  for (let y = 0, i = 0; y < HH; y++) for (let x = 0; x < HW; x++) { const v = room.ambient * Math.max(0.2, sky((x - hox) / hz, (y - hoy) / hz)); for (let c = 0; c < 3; c++, i++) S[i] = U[i] = room.dark[c]! * v; }
   states.forEach((s, n) => {
     const occ = (b.occ[n] ??= new Float32Array(HW * HH)); let any = false;
     const casts = shown.filter((q) => q.w.as === "cast" && q.w.by === s.light.name);
@@ -181,7 +181,7 @@ export const paint = (film: Film, f: number, ctx: CanvasRenderingContext2D) => {
       }
     }
   }
-  const glass = room.face.map((v) => v * 0.35);
+  const glass = room.face.map((v) => v * 0.2);
   emit.forEach((v, o) => { for (let c = 0; c < 3; c++) alb[o * 3 + c] = alb[o * 3 + c]! * (1 - v[3]) + glass[c]! * v[3]; });
   const d = b.img.data, eye = room.eye, gr = (film.grain ?? 1) * 1.1, sc = TN / TM;
   for (let y = 0; y < H; y++) {
