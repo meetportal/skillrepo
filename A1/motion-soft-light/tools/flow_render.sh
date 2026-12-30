@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Render a gradient-flow film in three pieces side by side (one browser alone leaves most of the machine idle), join them, add the mix, write both copies.
+# Render a soft-light film in three pieces side by side (one browser alone leaves most of the machine idle), join them, add the mix, write both copies.
 #   tools/flow_render.sh <entry.ts, from studio> <Comp> <frames> <reel id> <file name> [draft]
 # draft: half size, no copies. encode: only write the two copies again from the finished render. Needs REMOTION_BROWSER on machines without a downloadable browser. Finished pieces are kept until the film is joined.
 set -euo pipefail

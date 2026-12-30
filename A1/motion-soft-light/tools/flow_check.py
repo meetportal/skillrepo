@@ -1,4 +1,4 @@
-"""Check a motion-gradient-flow film: reading time, text size, safe area, digits, rests, and with a render also brightness changes and stillness at the end.
+"""Check a motion-soft-light film: reading time, text size, safe area, digits, rests, and with a render also brightness changes and stillness at the end.
 
 .venv/bin/python tools/flow_check.py reels/<id>/film.json [out/v4/<id>.mp4] [--scene]     --scene: one scene under 10 s
 
