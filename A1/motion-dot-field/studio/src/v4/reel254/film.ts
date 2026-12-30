@@ -47,11 +47,11 @@ const LANES = [{ y: 690, x: 600 }, { y: 860, x: 700 }, { y: 1030, x: 640 }, { y:
 const gone = (f: number) => { const e = T.reply + 34, q = Math.min(f, e); return q > T.reply + 6 ? 2.7 * (q - ((q - T.reply - 6) ** 2) / 56) : 2.7 * q; };
 const lead = (k: number, f: number) => { const l = LANES[k]!; return l.x + gone(f) - gone(900) - 1150 * (1 - settle(f, l.at, 38)); };
 const path = (k: number, x: number) => LANES[k]!.y + 24 * Math.sin(x / 150 + k * 1.7);
-const close_ = (f: number) => settle(f, T.home, 24);            // at the end all of them close ranks
+const close_ = (f: number) => hand(f, T.home - 4, T.home + 24);            // at the end all of them close ranks
 const bands: Layout = { n: LANES.length * (1 + LONG * 3), gap: STEP, name: "bands", at: (i, f) => {
-  const k = Math.floor(i / (1 + LONG * 3)), j = (i % (1 + LONG * 3)) - 1, t = close_(f), y0 = 800 + (k - 3) * 62;
-  const head = mix(lead(k, f), 960, t), row = (j % 3) - 1, x = j < 0 ? head : head - mix(74, 58, t) - (Math.floor(j / 3) + (row ? 0.5 : 0)) * STEP * 1.05;
-  return { x, y: mix(path(k, x), y0, t) + (j < 0 ? 0 : row * STEP * 0.9), r: j < 0 ? mix(40, 27, t) : 7.8 };
+  const k = Math.floor(i / (1 + LONG * 3)), j = (i % (1 + LONG * 3)) - 1, t = close_(f), y0 = 930 + (k - 3) * 112;
+  const head = mix(lead(k, f), 960, t), row = (j % 3) - 1, x = j < 0 ? head : head - 74 - (Math.floor(j / 3) + (row ? 0.5 : 0)) * STEP * 1.05;
+  return { x, y: mix(path(k, x), y0, t) + (j < 0 ? 0 : row * STEP * 0.9), r: j < 0 ? mix(40, 36, t) : 7.8 };
 } };
 const NAME = { font: face, wght: 800, width: 900, y: 800 }, tittle = letterDot("Mailinfra", 4, NAME), other = letterDot("Mailinfra", 2, NAME);
 const name = join(keep(word("Mailinfra", { ...NAME, gap: 10.5, fill: 0.47 }), union(disc(tittle.x, tittle.y, tittle.r + 5), disc(other.x, other.y, other.r + 5)), true), still([other], 99));
@@ -88,12 +88,12 @@ export const film: Film = {
     { near: [1080, 860], twin: true, keys: [
       { at: T.reply, x: 1320, y: 860, r: 40, c: "accent", len: 0 },
       { at: T.reply + 1, to: (f) => { const x = lead(1, 900) + 98 + 300 * (1 - lin(f, T.reply + 4, T.reply + 34)); return { x, y: path(1, lead(1, 900)) - hop(f, T.reply + 4, 80, 15) - hop(f, T.reply + 19, 44, 13) }; }, len: 0 },
-      { at: T.home - 2, x: 1000, y: 590, r: 26, len: 16, curve: "soft" },
+      { at: T.home - 2, x: 975, y: 515, r: 28, len: 16, curve: "soft" },
       { at: T.dot, x: tittle.x, y: tittle.y, r: tittle.r, len: 14, bend: 0.45, curve: "hand" },
       { at: T.wink, to: (f) => ({ y: tittle.y - hop(f, T.wink, 46, 16) }), len: 0 },
     ] },
   ],
-  lens: [{ at: 0, v: [540, 960, 1] }, { at: T.young - 4, v: [540, 1050, 1.3], len: 44 }, { at: T.all, v: [540, 960, 1], len: 13 }, { at: T.day, v: [330, 1010, 2], len: 0 }, { at: T.day + 1, v: [390, 1010, 2], len: 62, curve: "hand" }, { at: T.apart - 4, v: [540, 960, 1], len: 34 }, { at: T.reply + 2, v: [770, 840, 1.6], len: 40 }, { at: T.home - 4, v: [540, 960, 1], len: 34 }],
+  lens: [{ at: 0, v: [540, 960, 1] }, { at: T.young - 4, v: [540, 1050, 1.3], len: 44 }, { at: T.all, v: [540, 960, 1], len: 13 }, { at: T.day, v: [330, 1010, 2], len: 0 }, { at: T.day + 1, v: [390, 1010, 2], len: 62, curve: "hand" }, { at: T.apart - 4, v: [540, 960, 1], len: 34 }, { at: T.reply + 2, v: [770, 840, 1.6], len: 40 }, { at: T.home - 4, v: [540, 960, 1], len: 28 }],
   // one small nod, and it runs back through his own band
   last: (d, i, f) => (f > T.stir && f < T.home && Math.abs(d.y - 860) < 75 ? { ...d, y: d.y - 13 * smooth(1 - Math.abs(lead(1, f) - d.x - (f - T.stir - 6) * 34) / 170) } : d),
   says: [
