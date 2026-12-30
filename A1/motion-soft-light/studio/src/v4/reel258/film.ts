@@ -12,7 +12,7 @@ const wire: Word = { say: "One wıre", in: 0, out: T.up + 8, x: 540, y: 700, siz
 const row = (say: string, at: number, y: number, more: Partial<Word> = {}): Word => ({ say, in: at, out: T.off + 22, x: 92, align: "l", y, size: 156, wght: 300, lift: 22, level: "Billing", how: "grow", go: "light", ...more });
 // the last load is the one that gets wires of its own: the same word rises to the middle and stays
 const dead = { how: "fade" as const, go: "fade" as const, out: T.own - 4 };
-const cold = row("Cold outreach", T.every - 6, 1154, { how: "fade", out: T.brand + 4, go: "grow", moves: [{ at: T.own - 14, dy: -344, len: 34 }] });
+const cold = row("Cold outreach", T.every - 6, 1154, { how: "fade", lift: 13, out: T.brand + 4, go: "grow", moves: [{ at: T.own - 14, dy: -344, len: 34 }] });
 const brand: Word = { say: "Maılınfra", in: T.brand + 6, out: T.end, x: 540, y: 740, size: 218, wght: 290, lift: 26, how: "grow" };
 const d0 = dotOf({ face }, wire, 5), m1 = dotOf({ face }, brand, 2), m2 = dotOf({ face }, brand, 4);
 
@@ -67,8 +67,8 @@ export const film: Film = {
     row("Billing", T.every - 8, 806, dead), row("Support", T.every - 7, 980, dead),
     { say: "Lights out.", in: T.lights - 2, out: T.own - 8, x: 92, align: "l", y: 604, size: 166, wght: 290, lift: 26, how: "fade", go: "fade" },
     cold,
-    { say: "on its own wires.", in: T.circuits - 6, out: T.trips - 4, x: 540, y: 1010, size: 104, lift: 20, how: "grow", go: "grow" },
-    { say: "Billing never noticed.", in: T.never, out: T.brand - 2, x: 540, y: 1010, size: 104, lift: 20, how: "grow", go: "grow" },
+    { say: "on its own wires.", in: T.circuits - 6, out: T.trips - 4, x: 540, y: 1010, size: 103.5, lift: 11, how: "grow", go: "grow" },
+    { say: "Billing never noticed.", in: T.never, out: T.brand - 2, x: 540, y: 1010, size: 103.5, lift: 11, how: "grow", go: "grow" },
     brand,
     { say: "Start free at mailinfra.co", in: T.wires + 6, out: T.end, x: 540, y: 990, size: 74, wght: 330, lift: 14, how: "grow" },
     { say: "Only pay when it works.", in: T.pay - 12, out: T.end, x: 540, y: 1100, size: 74, wght: 330, lift: 14, how: "grow" },
