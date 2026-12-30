@@ -60,7 +60,7 @@ for (const s of film.says) {
     best = Math.max(best, share);
     if (share < 0.97 || flat < 0.86) continue;
     const xs = scr.map((p) => p[0]), ys = scr.map((p) => p[1]), box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)].map(Math.round);
-    if (!s.set && (box[2]! < 0 || box[0]! > 1080 || box[3]! < 0 || box[1]! > 1920)) continue;
+    if (!s.set && (box[0]! < 0 || box[2]! > 1080 || box[1]! < 0 || box[3]! > 1920)) continue; // cropped by the camera or on its way: not readable
     const last = runs[runs.length - 1], size = Math.round(s.size * v.pose.s * z);
     if (last && last.b === f - 1) { last.b = f; const free = (q: number[]) => Math.min(q[0]! - 70, 1010 - q[2]!, q[1]! - 270, 1300 - q[3]!); if (free(box) > Math.min(0, free(last.box))) last.box = box; last.size = Math.max(last.size, size); } else runs.push({ a: f, b: f, box, size });
   }

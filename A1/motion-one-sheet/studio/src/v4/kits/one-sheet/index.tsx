@@ -92,7 +92,7 @@ export const Sheet: FC<{
             return <g key={j} opacity={o}><path d={trace(k.segs, p.at)} fill={c} fillRule="nonzero" opacity={stamp ? 0.93 : 1} />{stamp ? <path d={trace(gaps(k, k.print.in ?? 3), p.at)} fill={fill} opacity={0.72} /> : null}</g>;
           })}
         </g>
-        {p.q.poly.map((_, j) => { const k = p.q.edge[j]!; if (k < 0 || !used[k]) return null; const a = p.poly[j]!, b = p.poly[(j + 1) % p.poly.length]!; return <path key={"e" + j} d={`M${a.join(" ")}L${b.join(" ")}`} stroke={crease} strokeWidth={1.4} strokeLinecap="round" />; })}
+        {p.q.poly.map((_, j) => { const k = p.q.edge[j]!; if (k < 0 || !used[k] || s.model.folds[k]!.quiet) return null; const a = p.poly[j]!, b = p.poly[(j + 1) % p.poly.length]!; return <path key={"e" + j} d={`M${a.join(" ")}L${b.join(" ")}`} stroke={crease} strokeWidth={1.4} strokeLinecap="round" />; })}
       </g>
     );
   };
