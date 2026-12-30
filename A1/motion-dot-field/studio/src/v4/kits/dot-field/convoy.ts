@@ -77,5 +77,5 @@ export const roomFor = (says: Say[], face: string, pad = 26): Source => {
       return { x0: x + g[0]!.x0 - pad, x1: x + g[g.length - 1]!.x1 + pad, y0: s.y - s.size * 0.76 - 12, y1: s.y + s.size * 0.24 + 12, at, out: s.out };
     });
   });
-  return (x, y, f) => boxes.reduce((v, b) => (v >= 1 || x < b.x0 || x > b.x1 || y < b.y0 || y > b.y1 || f < b.at - 4 || f > b.out + 4 ? v : Math.max(v, lin(f, b.at - 4, b.at + 1) * (1 - lin(f, b.out - 1, b.out + 4)))), 0);
+  return (x, y, f) => boxes.reduce((v, b) => (v >= 1 || x < b.x0 || x > b.x1 || y < b.y0 || y > b.y1 || f < b.at - 2 || f > b.out + 4 ? v : Math.max(v, lin(f, b.at - 2, b.at + 2) * (1 - lin(f, b.out - 1, b.out + 3)))), 0);
 };
