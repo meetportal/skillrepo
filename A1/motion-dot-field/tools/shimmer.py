@@ -10,6 +10,8 @@ import sys
 
 import numpy as np
 
+if len(sys.argv) < 2 or sys.argv[1].startswith("-"):
+    raise SystemExit(__doc__)
 path = sys.argv[1]
 opt = lambda k, d: int(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else d
 bad = []
