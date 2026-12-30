@@ -69,7 +69,7 @@ export const Page: FC<PageProps> = ({ film, f, under, over, hide, move }) => {
     </g>; })}
     {letters.map((l, i) => {
       if (hide?.(l.id, l.ch)) return null;
-      const t = toneOf(film, marks, l.id, l.para, f), m = move?.(l.id); let fill = look.ink; if (t.tint) fill = tint(fill, t.tint, t.tintT); if (t.pale > 0) fill = tint(fill, look.pale, t.pale);
+      const t = toneOf(film, marks, l.id, l.para, f), m = move?.(l.id); let fill = look.ink; if (t.tint) fill = tint(fill, t.tint, t.tintT); if (t.pale > 0) fill = tint(fill, look.pale, t.pale); if (t.hide > 0) fill = tint(fill, look.ground, t.hide); if (t.hide >= 0.99) return null;
       const o = l.o * (m?.o ?? 1); if (o <= 0.004) return null;
       return <path key={`${l.id}-${l.live ? 0 : i}`} d={l.glyph.d} fill={m?.fill ?? fill} opacity={o} transform={`translate(${l.x + (m?.dx ?? 0)} ${l.y + (m?.dy ?? 0)})${l.scale !== 1 ? ` scale(${l.scale})` : ""}`} />;
     })}

@@ -28,6 +28,8 @@ export type Look = {
   /** space between paragraphs as a share of the size */
   gap?: number;
   noteSize?: number;
+  /** frames until typed letters have dried from the writer's colour to ink. Default 40, 0 for none */
+  dry?: number;
   /** highlighter; default: a tint of the person's colour */
   mark?: string;
 };
@@ -37,7 +39,7 @@ export type Act = Place & {
   erase?: number | Words; cut?: Words; put?: string; select?: Words | null; len?: number;
   open?: string; split?: string; join?: string; drop?: string;
   drag?: Words;
-  strike?: Words; mark?: Words; blot?: Words; pale?: Words; light?: Words; tint?: Words; clear?: Words; keep?: Words; how?: "blot" | "pale";
+  strike?: Words; mark?: Words; blot?: Words; pale?: Words; hide?: Words; light?: Words; tint?: Words; clear?: Words; keep?: Words; how?: "blot" | "pale" | "hide";
   /** frame for each word of a light, pale or blot, from the voice */
   ats?: number[];
   note?: string; on?: Words; out?: number; id?: string; add?: string; to?: string; under?: boolean; x?: number;
@@ -45,7 +47,7 @@ export type Act = Place & {
   /** look of a paragraph made by open or split */
   size?: number; wght?: number; font?: string; italic?: boolean; align?: "l" | "c" | "r"; tone?: "ink" | "pale" | "color"; gap?: number; lead?: number; track?: number;
 };
-export type View = { at: number; to?: "all" | Words | [number, number]; follow?: string; zoom?: number; len?: number; y?: number; nth?: number; line?: string; curve?: "glide" | "cut" };
+export type View = { at: number; /** frame on which the words are looked up and measured; default: when the camera arrives */ when?: number; to?: "all" | Words | [number, number]; follow?: string; zoom?: number; len?: number; y?: number; nth?: number; line?: string; curve?: "glide" | "cut" };
 export type Sound = { f: number; s: string; db?: number; note?: string; len?: number; to?: string; pan?: number };
 export type Film = {
   id: string; frames: number; rest_from: number; look: Look; cast: Record<string, Person>;
@@ -53,7 +55,7 @@ export type Film = {
 };
 
 export type Snap = { f: number; paras: { id: string; ids: number[] }[]; kind: "start" | "key" | "bulk"; len: number; rest: Map<number, { word: string; all: string }>; rooms: { id: number; px: string }[]; carry?: { ids: Set<number>; len: number } };
-export type Mark = { kind: "strike" | "mark" | "blot" | "pale" | "light" | "tint"; ids: number[]; starts: number[]; by?: string; to: number; act: number };
+export type Mark = { kind: "strike" | "mark" | "blot" | "pale" | "hide" | "light" | "tint"; ids: number[]; starts: number[]; by?: string; to: number; act: number };
 export type Sel = { by: string; ids: number[]; from: number; len: number; to: number };
 export type CaretKey = { f: number; para: string; left: number | null; jump: boolean; /** set by the pointer: nobody writes there yet */ quiet?: boolean };
 export type NoteKey = { f: number; say: string };
@@ -74,7 +76,7 @@ export const typing = (text: string, at: number, o: { pace?: number; end?: numbe
   all.forEach((ch, i) => {
     const prev = all[i - 1] ?? "";
     if (ch === "|") { t += 9; return; }
-    const first = i > 0 && prev === " " && ch !== " " && ch !== "<";
+    const first = i > 0 && /[ \n]/.test(prev) && !/[ \n<]/.test(ch);
     if (first || i === 0) { if (i > 0) word++; const w = o.words?.[word]; if (w !== undefined) t = Math.max(t, w - at); }
     out.push({ f: t, ch });
     if (ch === "<") t += pace * (all[i + 1] === "<" ? 0.75 : 1.9);
@@ -101,7 +103,8 @@ export const compile = (film: Film): Play => {
   const snap = (f: number, kind: Snap["kind"], len: number, carry?: Snap["carry"]) => { snaps.push({ f, paras: copy(), kind, len, rest: new Map(rest), rooms: [...rooms], carry }); };
   snap(-1e4, "start", 1);
   const str = (ids: number[]) => ids.map((i) => chars[i]!.ch).join("");
-  const stand = () => now.map((p) => str(p.ids)).join(" / ");
+  const flat = (t: string) => t.replace(/\n/g, " ");
+  const stand = () => now.map((p) => flat(str(p.ids))).join(" / ");
   const pos: Record<string, { para: string; left: number | null } | undefined> = {}, held: Record<string, Sel | undefined> = {};
   const before: { act: number; now: typeof now; marks: number }[] = [];
   const find = (words: Words, a: Act, frame: number) => {
@@ -109,7 +112,7 @@ export const compile = (film: Film): Play => {
     if (words.startsWith("#")) { const p = now.find((q) => q.id === words.slice(1)); if (p) return { para: p, i: 0, ids: [...p.ids] }; }
     for (const p of now) {
       if (a.line && p.id !== a.line) continue;
-      const s = str(p.ids);
+      const s = flat(str(p.ids));
       for (let i = s.indexOf(words); i >= 0; i = s.indexOf(words, i + 1)) if (--nth === 0) return { para: p, i, ids: p.ids.slice(i, i + [...words].length) };
     }
     throw new Error(`edit at ${a.at}: "${words}"${a.nth ? ` (number ${a.nth})` : ""}${a.line ? ` in line "${a.line}"` : ""} is not in the text at frame ${Math.round(frame)}. The text: ${stand()}`);
@@ -137,7 +140,6 @@ export const compile = (film: Film): Play => {
   };
   const insert = (p: { para: string; left: number | null }, ids: number[]) => { const q = now.find((v) => v.id === p.para)!; q.ids.splice(p.left === null ? 0 : q.ids.indexOf(p.left) + 1, 0, ...ids); };
   const letGo = (who: string, f: number) => { const s = held[who]; if (s) { s.to = f; held[who] = undefined; } };
-  const wordsOf = (ids: number[]) => { const out: number[][] = [[]]; for (const i of ids) { if (chars[i]!.ch === " ") out.push([]); else out[out.length - 1]!.push(i); } return out.filter((w) => w.length); };
 
   type Op = { f: number; n: number; run: () => void };
   const ops: Op[] = [];
@@ -147,7 +149,7 @@ export const compile = (film: Film): Play => {
   const key = (f: number, who: string, soft = 0, i = 0) => auto.push({ f: Math.round(f), s: "key", note: film.cast[who]!.note ?? "D4", db: Math.round(((film.cast[who]!.db ?? -29) + soft + 3 * chance(i, 5)) * 10) / 10 });
 
   film.edits.forEach((a, act) => {
-    const verbs = (["type", "erase", "cut", "put", "select", "open", "split", "join", "drop", "drag", "strike", "mark", "blot", "pale", "light", "tint", "clear", "keep", "note", "add", "undo", "click", "goto", "enter", "leave"] as const).filter((v) => a[v] !== undefined);
+    const verbs = (["type", "erase", "cut", "put", "select", "open", "split", "join", "drop", "drag", "strike", "mark", "blot", "pale", "hide", "light", "tint", "clear", "keep", "note", "add", "undo", "click", "goto", "enter", "leave"] as const).filter((v) => a[v] !== undefined);
     const main = verbs.filter((v) => !(v === "type" && (verbs.includes("open") || verbs.includes("split"))));
     if (main.length !== 1) throw new Error(`edit at ${a.at}: exactly one thing per edit, found ${verbs.join(", ") || "none"}`);
     const verb = main[0]!, entry: Done = { act, at: a.at, end: a.at, by: a.by, what: verb, said: "", ids: [], stand: "" };
@@ -172,9 +174,9 @@ export const compile = (film: Film): Play => {
           const [id] = add(k.ch, who, act, i);
           insert(p, [id!]); entry.ids.push(id!); spent.push(id!);
           rest.clear();
-          let r = ""; for (let j = i + 1; j < all.length && all[j] !== " " && all[j] !== "<"; j++) r += all[j];
+          let r = ""; for (let j = i + 1; j < all.length && !/[ \n<]/.test(all[j]!); j++) r += all[j];
           let whole = ""; for (let j = i + 1; j < all.length; j++) whole = all[j] === "<" ? whole.slice(0, -1) : whole + all[j];
-          if (whole) rest.set(id!, { word: k.ch === " " ? "" : r, all: whole });
+          if (whole) rest.set(id!, { word: /[ \n]/.test(k.ch) ? "" : r, all: whole.split("\n")[0]! });
           caretTo(who, p.para, id!, k.f);
         }
         key(k.f, who, k.ch === "<" ? 2 : k.ch === " " ? -3 : 0, i);
@@ -196,6 +198,7 @@ export const compile = (film: Film): Play => {
           const r = a.after !== undefined ? find(a.after, a, a.at) : find(a.before!, a, a.at), k = r.i + (a.after !== undefined ? r.ids.length : 0), at = now.indexOf(r.para);
           from = paras[r.para.id]; const tail = r.para.ids.splice(k); while (tail.length && chars[tail[0]!]!.ch === " ") tail.shift();
           now.splice(at + 1, 0, { id, ids: tail }); entry.ids = tail;
+          for (const w of Object.keys(pos)) { const q = pos[w]!; if (q.left !== null && tail.includes(q.left)) { q.para = id; const l = carets[w]!; l.push({ ...l[l.length - 1]!, f: a.at, para: id, jump: true }); } }
           if (who) caretTo(who, id, null, a.at, true);
         } else {
           const at = a.before !== undefined ? now.indexOf(line(a.before, a)) : a.after !== undefined ? now.indexOf(line(a.after, a)) + 1 : now.length;
@@ -206,7 +209,7 @@ export const compile = (film: Film): Play => {
         if (who) key(a.at, who, 1);
         snap(a.at, "bulk", a.len ?? 18); finish(a.at);
       });
-      if (a.type !== undefined) typeAt(need(a), a.type, a.at + 3);
+      if (a.type !== undefined) typeAt(need(a), a.type, a.at + 7);
     }
     else if (verb === "join") on(a.at, () => { save(); const p = line(a.join!, a), i = now.indexOf(p); if (i < 1) throw new Error(`edit at ${a.at}: nothing before "${a.join}" to join it to`); const q = now[i - 1]!; const s = add(" ", a.by, act); const left = q.ids[q.ids.length - 1] ?? null; q.ids.push(...(q.ids.length && p.ids.length ? s : []), ...p.ids); now.splice(i, 1); for (const w of Object.keys(pos)) if (pos[w]!.para === p.id) caretTo(w, q.id, pos[w]!.left ?? left, a.at); if (a.by) key(a.at, a.by, 1); snap(a.at, "bulk", a.len ?? 18); finish(a.at); });
     else if (verb === "drop") on(a.at, () => { save(); const p = line(a.drop!, a); const i = now.indexOf(p); for (const w of Object.keys(pos)) if (pos[w]!.para === p.id) { const q = now[i - 1] ?? now[i + 1]!; caretTo(w, q.id, q.ids[q.ids.length - 1] ?? null, a.at); } now.splice(i, 1); if (a.by) key(a.at, a.by, 1); snap(a.at, "bulk", a.len ?? 20); finish(a.at); });
@@ -236,7 +239,7 @@ export const compile = (film: Film): Play => {
       const at = to.left === null ? 0 : q.ids.indexOf(to.left) + 1, prev = at > 0 ? chars[q.ids[at - 1]!]!.ch : " ";
       const alone = q.ids.length === 0; q.ids.splice(at, 0, ...(alone ? r.ids : prev === " " ? [...r.ids, space] : [space, ...r.ids]));
       entry.ids = r.ids; entry.said = a.drag!; show(who, { f: a.at, until: a.at + len, kind: "carry", ids: r.ids }); caretTo(who, q.id, r.ids[r.ids.length - 1]!, a.at, true); carets[who]![carets[who]!.length - 1]!.quiet = true; auto.push({ f: a.at, s: "click", db: -28 }, { f: a.at + len, s: "tap", note: film.cast[who]!.note ?? "D4", db: -23 }); snap(a.at, "bulk", len, { ids: g, len }); finish(a.at + len); }); }
-    else if (["strike", "mark", "blot", "pale", "light", "tint", "keep"].includes(verb)) on(a.at, () => {
+    else if (["strike", "mark", "blot", "pale", "hide", "light", "tint", "keep"].includes(verb)) on(a.at, () => {
       save();
       const kind = (verb === "keep" ? a.how ?? "blot" : verb) as Mark["kind"], said = (a as Record<string, unknown>)[verb] as string;
       let ids: number[];
@@ -245,7 +248,7 @@ export const compile = (film: Film): Play => {
       const len = a.len ?? (kind === "strike" || kind === "mark" ? Math.round(Math.min(18, 8 + ids.length * 0.4)) : kind === "tint" ? 1 : 24);
       let starts: number[];
       if (kind === "strike" || kind === "mark" || kind === "tint") starts = ids.map((_, i) => a.at + (len * i) / ids.length);
-      else { const para = new Map(now.flatMap((p) => p.ids.map((i) => [i, p.id] as const))); let w = -1, prev = " ", last = "", lastId = -2; const word = ids.map((i) => { const ch = chars[i]!.ch, pid = para.get(i)!; if (ch !== " " && (prev === " " || pid !== last || (kind === "blot" && i !== lastId && !ids.includes(lastId)))) w++; prev = ch; last = pid; lastId = i; return Math.max(0, w); }); starts = word.map((v) => a.ats ? a.ats[Math.min(v, a.ats.length - 1)]! : a.at + (len * v) / Math.max(1, w)); }
+      else { const para = new Map(now.flatMap((p) => p.ids.map((i) => [i, p.id] as const))); let w = -1, prev = " ", last = "", lastId = -2; const word = ids.map((i) => { const ch = chars[i]!.ch, pid = para.get(i)!; if (!/[ \n]/.test(ch) && (/[ \n]/.test(prev) || pid !== last || (kind === "blot" && i !== lastId && !ids.includes(lastId)))) w++; prev = ch; last = pid; lastId = i; return Math.max(0, w); }); starts = word.map((v) => a.ats ? a.ats[Math.min(v, a.ats.length - 1)]! : a.at + (len * v) / Math.max(1, w)); }
       marks.push({ kind, ids, starts, by: a.by, to: Infinity, act });
       entry.ids = ids; entry.said = said; const end = Math.max(...starts);
       if (a.by && (verb === "strike" || verb === "mark")) show(a.by, { f: a.at, until: a.at + len, kind: "sweep", ids });
@@ -276,8 +279,10 @@ export const compile = (film: Film): Play => {
     else if (verb === "goto") { const who = need(a); on(a.at, () => { show(who, { f: a.at, until: a.at + (a.len ?? 0), kind: "free", ids: [], xy: a.goto }); finish(a.at); }); }
     else if (verb === "enter") { const who = need(a); on(a.at, () => { letGo(who, a.at); if (a.after !== undefined || a.before !== undefined || a.line !== undefined || !pos[who]) { const p = place(a, who, a.at); caretTo(who, p.para, p.left, a.at, true); } busy[who]!.push([a.at, a.at + 10]); finish(a.at); }); }
     else if (verb === "leave") { const who = need(a); on(a.at, () => { letGo(who, a.at); finish(a.at); }); }
+    // whoever comes back only to point has no caret in the text
+    if (a.by && ["note", "add", "strike", "mark"].includes(verb)) { const l = seen[a.by]!, last = l[l.length - 1], who = a.by; if (!last || last[1] <= a.at) on(a.at, () => { const c = carets[who]!, k = c[c.length - 1]; if (k) c.push({ ...k, f: a.at, jump: true, quiet: true }); }); }
     // who is in the room
-    if (a.by) { const l = seen[a.by]!; if (verb === "leave") { const last = l[l.length - 1]; if (last) last[1] = a.at; } else if (!["pale", "light", "tint", "blot", "keep"].includes(verb)) { const last = l[l.length - 1]; if (!last || last[1] <= a.at) l.push([film.edits[act]!.at, Infinity]); } }
+    if (a.by && verb !== "drop" && verb !== "join") { const l = seen[a.by]!; if (verb === "leave") { const last = l[l.length - 1]; if (last) last[1] = a.at; } else if (!["pale", "hide", "light", "tint", "blot", "keep"].includes(verb)) { const last = l[l.length - 1]; if (!last || last[1] <= a.at) l.push([film.edits[act]!.at, Infinity]); } }
   });
   ops.sort((x, y) => x.f - y.f || x.n - y.n);
   // ops may add ops of later frames (a note that closes), so the list is walked by index

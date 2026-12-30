@@ -38,14 +38,14 @@ export const sceneOf = (film: Film): Scene => {
       // break into rows; what is still being typed counts as if it stood there already, so nothing jumps up and down again
       const lines: number[][] = [[]]; let x = 0, soon = 0, word: number[] = [], ww = 0, lastCh = "";
       const flush = () => { if (!word.length) return; const live = word.find((i) => s.rest.has(i)), more = live === undefined ? undefined : s.rest.get(live), full = ww + (more ? measure(more.word, st).width : 0); if (lines[lines.length - 1]!.length && x + soon + full > W + 0.5) { lines.push([]); x = 0; soon = 0; } lines[lines.length - 1]!.push(...word); x += ww; if (more) soon = measure(more.all, st).width; word = []; ww = 0; };
-      for (const i of p.ids) { const ch = chars[i]!.ch, a = glyph(ch, st).adv + (lastCh ? kern(lastCh, ch, st) : 0); if (ch === " ") { flush(); lines[lines.length - 1]!.push(i); x += a; const more = s.rest.get(i); if (more) soon = measure(more.all, st).width; } else { word.push(i); ww += a; } lastCh = ch; }
+      for (const i of p.ids) { const ch = chars[i]!.ch, a = glyph(ch, st).adv + (lastCh ? kern(lastCh, ch, st) : 0); if (ch === "\n") { flush(); lines[lines.length - 1]!.push(i); lines.push([]); x = 0; soon = 0; } else if (ch === " ") { flush(); lines[lines.length - 1]!.push(i); x += a; const more = s.rest.get(i); if (more) soon = measure(more.all, st).width; } else { word.push(i); ww += a; } lastCh = ch; }
       flush();
       let extra = 0;
       lines.forEach((ids, r) => {
         if (r) y += lead + extra; extra = 0;
         let cx = 0, prev = ""; const at: [number, number, number][] = [];
         for (const i of ids) { const ch = chars[i]!.ch, g = glyph(ch, st); cx += prev ? kern(prev, ch, st) : 0; at.push([i, cx, g.adv]); cx += g.adv; prev = ch; }
-        let ink = cx; for (let k = ids.length - 1; k >= 0 && chars[ids[k]!]!.ch === " "; k--) ink = at[k]![1];
+        let ink = cx; for (let k = ids.length - 1; k >= 0 && /[ \n]/.test(chars[ids[k]!]!.ch); k--) ink = at[k]![1];
         const x0 = align === "l" ? X : align === "r" ? X + W - ink : X + (W - ink) / 2;
         const row = rows.length; rows.push({ y, x0, x1: x0 + ink, size: st.size, para: p.id, ids });
         if (r === 0) heads.set(p.id, { x: x0, y, size: st.size });
@@ -67,7 +67,7 @@ export const sceneOf = (film: Film): Scene => {
       if (was && cur && cur.to === Infinity && !hop) {
         if (Math.abs(sp.x - was.x) > 0.01 || Math.abs(sp.y - was.y) > 0.01) {
           const flat = Math.abs(sp.y - was.y) < 0.01, key = s.kind === "key" && flat;
-          cur.deltas.push({ t: s.f, len: key ? s.len : Math.max(s.len, 14), dx: sp.x - was.x, dy: sp.y - was.y, key });
+          cur.deltas.push({ t: s.f, len: key ? s.len : s.kind === "key" ? 11 : Math.max(s.len, 14), dx: sp.x - was.x, dy: sp.y - was.y, key: s.kind === "key" });
         }
         cur.row = sp.row; cur.para = sp.para;
         return;
@@ -100,7 +100,7 @@ export const letterAt = (film: Film, id: number, f: number) => { const sc = scen
 export const lettersAt = (film: Film, f: number): Now[] => {
   const sc = sceneOf(film), { chars } = compile(film), out: Now[] = [];
   sc.spans.forEach((list, id) => {
-    const ch = chars[id]!.ch; if (ch === " ") return;
+    const ch = chars[id]!.ch; if (ch === " " || ch === "\n") return;
     for (const s of list) {
       const fade = s.exit === "hop" ? 5 : s.exit === "word" ? 6 : 2;
       if (f < s.from || f >= s.to + fade) continue;
@@ -120,7 +120,7 @@ export const stateAt = (film: Film, f: number) => { const p = compile(film), { k
 export const findIds = (film: Film, f: number, words: string, o: { nth?: number; line?: string } = {}) => {
   const all = stateAt(film, f); let nth = o.nth ?? 1;
   if (words === "all") return all.flatMap((p) => p.ids);
-  for (const p of all) { if (o.line && o.line !== p.id) continue; if (words === "#" + p.id) return p.ids; for (let i = p.say.indexOf(words); i >= 0; i = p.say.indexOf(words, i + 1)) if (--nth === 0) return p.ids.slice(i, i + words.length); }
+  for (const p of all) { if (o.line && o.line !== p.id) continue; if (words === "#" + p.id) return p.ids; const say = p.say.replace(/\n/g, " "); for (let i = say.indexOf(words); i >= 0; i = say.indexOf(words, i + 1)) if (--nth === 0) return p.ids.slice(i, i + words.length); }
   throw new Error(`"${words}" is not in the text at frame ${f}: ${all.map((p) => p.say).join(" / ")}`);
 };
 /** Rectangles, one for each row, round some letters. `upto` 0 to 1 takes only the first part. Follows the letters while they move. */
@@ -148,7 +148,8 @@ export const caretAt = (film: Film, who: string, f: number) => {
   while (k + 1 < keys.length && keys[k + 1]!.f <= f) k++;
   if (k < 0) return null;
   const spot = (i: number) => {
-    const q = keys[i]!, { now } = layoutAt(film, f), base = (() => { if (q.left !== null) { const p = letterAt(film, q.left, f); if (p && p.live) return { x: p.x + p.adv, y: p.y, size: p.size }; }
+    const q = keys[i]!, { now } = layoutAt(film, f), base = (() => { if (q.left !== null && play.chars[q.left]!.ch !== "\n") { const p = letterAt(film, q.left, f); if (p && p.live) return { x: p.x + p.adv, y: p.y, size: p.size }; }
+      if (q.left !== null) { const r = now.rows.findIndex((v) => v.ids.includes(q.left!)), n = now.rows[r + 1]; if (n) return { x: n.x0, y: n.y, size: n.size }; }
       const h = now.heads.get(q.para); if (!h) return null; const first = now.rows.find((r) => r.para === q.para)!.ids[0]; const l = first !== undefined ? letterAt(film, first, f) : undefined; return l ? { x: l.x, y: l.y, size: l.size } : { x: h.x, y: h.y, size: h.size }; })();
     return base;
   };
@@ -201,16 +202,17 @@ const flagCache = new WeakMap<Film, Record<string, FlagSpan[]>>();
 export const flagSpans = (film: Film, who: string): FlagSpan[] => {
   let all = flagCache.get(film); if (!all) flagCache.set(film, (all = {}));
   if (all[who]) return all[who];
+  const names = Object.keys(film.cast), others = names.slice(0, names.indexOf(who)); others.forEach((w) => flagSpans(film, w));
   const c = film.cast[who]!, play = compile(film), rule = c.flag ?? "active", none: FlagSpan[] = [];
   if (!c.name || rule === "never") return (all[who] = none);
   const raw: [number, number][] = rule === "always" ? play.seen[who]!.map(([a, b]) => [a, Math.min(b, film.frames)]) : Array.isArray(rule) ? rule.map((r) => [...r] as [number, number])
-    : [...play.busy[who]!, ].map(([a, b]) => [a, b + 26] as [number, number]).sort((p, q) => p[0] - q[0]).reduce<[number, number][]>((l, s) => { const p = l[l.length - 1]; if (p && s[0] - p[1] < 24) p[1] = Math.max(p[1], s[1]); else l.push([...s]); return l; }, []);
+    : [...play.busy[who]!].map(([a, b]) => [a, b + 26] as [number, number]).sort((p, q) => p[0] - q[0]).reduce<[number, number][]>((l, s) => { const p = l[l.length - 1]; if (p && s[0] - p[1] < 6) p[1] = Math.max(p[1], s[1]); else l.push([...s]); return l; }, []);
   return (all[who] = raw.map(([from, to]) => {
     if (c.side) return { from, to, side: c.side };
     const cost = { right: 0, over: 0, under: 0 };
     for (let f = Math.max(0, Math.round(from) + 3); f < Math.min(to, film.frames); f += 3) {
-      const k = caretAt(film, who, f); if (!k) continue; const l = lettersAt(film, f), z = cameraAt(film, f).z;
-      for (const side of ["right", "over", "under"] as const) { const [x0, y0, x1, y1] = flagBox(film, who, k, z, side); cost[side] += l.reduce((n, q) => n + (q.x + q.glyph.x1 > x0 && q.x + q.glyph.x0 < x1 && q.y + q.glyph.y1 > y0 && q.y + q.glyph.y0 < y1 ? 1 : 0), 0) + (onScreen(film, f, [x0, y0, x1, y1])[2] > 1050 ? 3 : 0); }
+      const k = caretAt(film, who, f); if (!k) continue; const l = lettersAt(film, f), z = cameraAt(film, f).z, near = others.flatMap((w) => { const g = flagAt(film, w, f), p = caretAt(film, w, f); return p && g.t > 0.3 ? [flagBox(film, w, p, z, g.side)] : []; });
+      for (const side of ["right", "over", "under"] as const) { const [x0, y0, x1, y1] = flagBox(film, who, k, z, side); cost[side] += l.reduce((n, q) => n + (q.x + q.glyph.x1 > x0 && q.x + q.glyph.x0 < x1 && q.y + q.glyph.y1 > y0 && q.y + q.glyph.y0 < y1 ? 1 : 0), 0) + (onScreen(film, f, [x0, y0, x1, y1])[2] > 1050 ? 3 : 0) + near.filter((b) => b[2] > x0 && b[0] < x1 && b[3] > y0 && b[1] < y1).length * 4; }
     }
     const side = (["right", "over", "under"] as const).reduce((m, q) => (cost[q] < cost[m] ? q : m), "right" as FlagSpan["side"]);
     return { from, to, side };
@@ -238,19 +240,21 @@ export const notesAt = (film: Film, f: number): NoteNow[] => sceneOf(film).notes
   const shown = wrap(say, st, Math.min(W, 820) - st.size * 1.2);
   const inner = d.keys.reduce((w, k, i) => { const v = Math.max(...wrap(k.say, st, Math.min(W, 820) - st.size * 1.2).map((l) => measure(l, st).width)), p = i ? Math.max(...wrap(d.keys[i - 1]!.say, st, Math.min(W, 820) - st.size * 1.2).map((l) => measure(l, st).width)) : 0; return w + (v - p) * settle(f, k.f - 1, 6); }, 0);
   const deep = d.keys.reduce((h, k, i) => { const v = wrap(k.say, st, Math.min(W, 820) - st.size * 1.2).length, p = i ? wrap(d.keys[i - 1]!.say, st, Math.min(W, 820) - st.size * 1.2).length : 1; return h + (v - p) * glide(f, k.f - 1, 10); }, 1);
-  const rows = rowsOf(film, d.on, f), r = rows[rows.length - 1] ?? { x0: X, x1: X, y: 0, size: film.look.size, row: 0 };
+  const rows = rowsOf(film, d.on, Math.min(f, d.to - 0.01)), r = rows[rows.length - 1] ?? { x0: X, x1: X, y: 0, size: film.look.size, row: 0 };
   const mid = d.x ?? (r.x0 + r.x1) / 2, w = Math.max(st.size * 1.5, inner + st.size * 1.2), h = deep * st.size * 1.2 + st.size * 0.72;
   const x = clamp(mid - Math.min(n.w * 0.3, 180), X, Math.max(X, X + W - n.w));
   return { data: d, x, y: d.under ? r.y + r.size * 0.46 : r.y - r.size * 0.95 - h, w, h, tail: clamp(mid, x + st.size * 0.6, x + Math.max(st.size * 0.6, w - st.size * 0.6)), o: 1 - lin(f, d.to, d.to + 6), grow: settle(f, d.from, 10), lines: shown, style: st, pad: n.pad };
 });
 
-export type Tone = { pale: number; tint?: string; tintT: number };
+export type Tone = { pale: number; hide: number; tint?: string; tintT: number };
 /** pale and light are answered per letter by the latest stroke that has reached it */
 export const toneOf = (film: Film, marks: Mark[], id: number, para: string, f: number): Tone => {
-  const p = compile(film).paras[para]!; let pale = p.tone === "pale" ? 1 : 0, color: string | undefined, tt = 0;
+  const p = compile(film).paras[para]!; let pale = p.tone === "pale" ? 1 : 0, hide = 0, color: string | undefined, tt = 0;
   if (p.tone === "color" && p.by) { color = film.cast[p.by]!.color; tt = 1; }
-  for (const m of marks) { if (m.kind !== "pale" && m.kind !== "light" && m.kind !== "tint") continue; const i = m.ids.indexOf(id); if (i < 0) continue; const s = m.starts[i]!; const t = m.kind === "tint" ? lin(f, s, s + 8) : settle(f, s, m.kind === "light" ? 8 : 14); const back = m.to === Infinity ? 0 : settle(f, m.to, 12); if (m.kind === "tint") { color = m.by ? film.cast[m.by]!.color : color; tt = t * (1 - back); } else pale = mix(pale, m.kind === "pale" ? 1 : 0, t * (1 - back)); }
-  return { pale, tint: color, tintT: tt };
+  const c = compile(film).chars[id]!, dry = film.look.dry ?? 40, w = c.by ? film.cast[c.by] : undefined;
+  if (w && dry > 0 && !color) { const b = sceneOf(film).spans[id]![0]?.from ?? 0; color = w.color; tt = 1 - lin(f, b + dry * 0.35, b + dry); }
+  for (const m of marks) { if (m.kind !== "pale" && m.kind !== "light" && m.kind !== "hide" && m.kind !== "tint") continue; const i = m.ids.indexOf(id); if (i < 0) continue; const s = m.starts[i]!; const t = m.kind === "tint" ? lin(f, s, s + 8) : settle(f, s, m.kind === "light" ? 8 : 14); const back = m.to === Infinity ? 0 : settle(f, m.to, 12); if (m.kind === "tint") { if (f >= s) { const own = t * (1 - back); if (own >= tt) { color = m.by ? film.cast[m.by]!.color : color; tt = own; } } } else { const k = t * (1 - back); pale = mix(pale, m.kind === "light" ? 0 : 1, m.kind === "hide" ? 0 : k); hide = mix(hide, m.kind === "hide" ? 1 : 0, k); } }
+  return { pale, hide, tint: color, tintT: tt };
 };
 
 /** Camera: the point of the text in the middle of the frame, and the zoom. */
@@ -262,12 +266,14 @@ export const cameraAt = (film: Film, f: number): { x: number; y: number; z: numb
     const toY = v.y ?? Y;
     if (v.follow) { const z = v.zoom ?? 1.8; let x = 0, y = 0, n = 0; for (let k = -14; k <= 14; k++) { const g = Math.max(f, v.at) + k, c = caretAt(film, v.follow, g); if (!c) continue; const w = 1 + Math.cos((Math.PI * k) / 15); x += c.x * w; y += (c.y - c.size * 0.3) * w; n += w; } const half = 540 / z; return { x: clamp(x / Math.max(n, 1e-6), Math.min(540, X - 90 + half), Math.max(540, X + W + 90 - half)), y: y / Math.max(n, 1e-6) + (960 - toY) / z, z }; }
     if (Array.isArray(v.to)) { const z = v.zoom ?? 1; return { x: v.to[0], y: v.to[1] + (960 - toY) / z, z }; }
-    if (!v.to || v.to === "all") {
+    if (!v.to || (v.to === "all" && v.when === undefined)) {
       // stays with the text as it grows: the same moves as the letters
       let mid = 0, tall = 0; sc.layouts.forEach((l, k) => { const p = sc.layouts[k - 1], c = (l.top + l.bottom) / 2, h = l.bottom - l.top; const t = k ? glide(f, l.f, play.snaps[k]!.kind === "key" ? 20 : 24) : 1; mid += (c - (p ? (p.top + p.bottom) / 2 : 0)) * t; tall += (h - (p ? p.bottom - p.top : 0)) * t; });
       const z = v.zoom ?? Math.min(1, 980 / Math.max(tall, 1)); return { x: X + W / 2, y: mid + (960 - toY) / z, z };
     }
-    const at = v.at === -1e4 ? 0 : v.at + (v.len ?? 24), b = boxOf(film, at, v.to, { nth: v.nth, line: v.line }), z = v.zoom ?? Math.min(3.2, 900 / Math.max(1, b[2] - b[0]), 760 / Math.max(1, b[3] - b[1]));
+    const at = v.when ?? (v.at === -1e4 ? 0 : v.at + (v.len ?? 24)), b = boxOf(film, at, v.to, { nth: v.nth, line: v.line }), z = v.zoom ?? Math.min(v.to === "all" ? 1.2 : 3.2, 900 / Math.max(1, b[2] - b[0]), (v.to === "all" ? 1000 : 760) / Math.max(1, b[3] - b[1]));
+    // text set to the left keeps its left margin on the screen, whatever the zoom
+    if ((film.look.align ?? "l") === "l" && Math.abs(b[0] - X) < film.look.size * 0.2 && (b[2] - b[0]) * z < 960) return { x: X + 456 / z, y: (b[1] + b[3]) / 2 + (960 - toY) / z, z };
     return { x: (b[0] + b[2]) / 2, y: (b[1] + b[3]) / 2 + (960 - toY) / z, z };
   };
   let cur = goal(views[0]!);

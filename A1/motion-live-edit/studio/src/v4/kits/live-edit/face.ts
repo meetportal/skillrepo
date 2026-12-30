@@ -26,7 +26,7 @@ export const glyph = (ch: string, s: FaceStyle): Drawn => {
   if (hit) return hit;
   const { face, at, u } = faceOf(s), extra = (s.track ?? 0) * s.size, g = face.glyphs[ch];
   let out: Drawn;
-  if (ch === " ") out = { d: "", adv: at(face.space) * u + extra, x0: 0, x1: 0, y0: 0, y1: 0 };
+  if (ch === " " || ch === "\n") out = { d: "", adv: ch === " " ? at(face.space) * u + extra : 0, x0: 0, x1: 0, y0: 0, y1: 0 };
   else {
     if (!g) throw new Error(`no outline for "${ch}" in ${s.font}; add it to CHARS in tools/type_outlines.py`);
     let d = "", n = 0, x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;

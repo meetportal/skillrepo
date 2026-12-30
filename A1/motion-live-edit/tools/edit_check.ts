@@ -14,18 +14,18 @@ const { film } = await import(file);
 const bad: string[] = [], note: string[] = [];
 let play: any;
 try { play = compile(film); g.sceneOf(film); } catch (e) { console.log("FAULT " + (e as Error).message); process.exit(1); }
-const N = film.frames, str = (ids: number[]) => ids.map((i) => play.chars[i].ch).join(""), words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
+const N = film.frames, str = (ids: number[]) => ids.map((i) => play.chars[i].ch).join("").replace(/\n/g, " "), words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 const boxAt = (ids: number[], f: number) => { const r = g.rowsOf(film, ids, f); if (!r.length) return null; const b = [Math.min(...r.map((q: any) => q.x0)), Math.min(...r.map((q: any) => q.y - q.size * 0.7)), Math.max(...r.map((q: any) => q.x1)), Math.max(...r.map((q: any) => q.y + q.size * 0.05))]; return { on: g.onScreen(film, f, b).map(Math.round) as number[], size: Math.round(Math.max(...r.map((q: any) => q.size)) * g.cameraAt(film, f).z) }; };
 /** first frame on which one of these letters leaves the text, is covered or is struck */
 const goneAt = (ids: number[], from: number) => {
   let out = N; const sp = g.sceneOf(film).spans;
-  for (const i of ids) { if (play.chars[i].ch === " ") continue; for (const s of sp[i]) if (s.to > from && s.to < out && s.exit !== "hop") out = s.to; }
+  for (const i of ids) { if (/[ \n]/.test(play.chars[i].ch)) continue; for (const s of sp[i]) if (s.to > from && s.to < out && s.exit !== "hop") out = s.to; }
   for (const m of play.marks) if (m.kind === "blot") m.ids.forEach((i: number, k: number) => { if (ids.includes(i) && m.starts[k] > from) out = Math.min(out, m.starts[k]); });
   return Math.round(out);
 };
 const texts: any[] = [];
 const text = (say: string, ids: number[], a: number, last: number, typed: boolean) => {
-  if (!say.trim() || a >= N) return;
+  say = say.trim(); if (!say || a >= N) return;
   const out = goneAt(ids, last), read = Math.min(out - 1, Math.max(last, Math.min(out - 1, last + 20))), b = boxAt(ids, Math.min(N - 1, Math.round(read)));
   if (!b) return;
   if (/\d/.test(say)) bad.push(`digit in "${say}"`);
@@ -40,8 +40,8 @@ play.snaps[0].paras.forEach((p: any) => { if (play.paras[p.id].tone !== "pale") 
 for (const d of play.done) {
   const a = film.edits[d.act];
   if (["type", "open", "split", "put"].includes(d.what) && d.ids.length) text(str(d.ids), d.ids, d.at, d.end, d.what !== "put");
-  if (d.at < 0 || d.end > N) bad.push(`edit at ${d.at} (${d.what}) runs to ${Math.round(d.end)}, the film has ${N} frames`);
-  if (!quiet) console.log(`${String(Math.round(d.at)).padStart(4)} to ${String(Math.round(d.end)).padEnd(4)} ${(d.by ?? "-").padEnd(8)} ${d.what.padEnd(7)} ${JSON.stringify(d.said).padEnd(34)} = ${d.stand}`);
+  if ((d.at < 0 && d.what !== "enter") || d.end > N) bad.push(`edit at ${d.at} (${d.what}) runs to ${Math.round(d.end)}, the film has ${N} frames`);
+  if (!quiet) console.log(`${String(Math.round(d.at)).padStart(4)} to ${String(Math.round(d.end)).padEnd(4)} ${(d.by ?? "-").padEnd(8)} ${d.what.padEnd(7)} ${JSON.stringify(d.said).slice(0, 44).padEnd(34)} = ${d.stand}`);
   if (a.by && d.what === "select" && a.select && !film.edits.some((b: any) => b.by === a.by && b.at > a.at)) note.push(`the selection at ${a.at} is never let go`);
 }
 for (const n of play.notes) { const end = n.keys[n.keys.length - 1].f, out = Math.min(N, n.to); if (out - end < 8 + 3 * words(n.full)) bad.push(`note "${n.full}" stands ${Math.round(out - end)} frames after its last letter, needs ${8 + 3 * words(n.full)}`); if (/\d/.test(n.full)) bad.push(`digit in note "${n.full}"`); const f = Math.min(N - 1, Math.round(end + 6)), q = g.notesAt(film, f).find((v: any) => v.data.id === n.id), z = g.cameraAt(film, f).z; if (q) { const b = g.onScreen(film, f, [q.x, q.y, q.x + q.w, q.y + q.h]).map(Math.round); if (b[0] < 40 || b[2] > 1040 || b[1] < 200 || b[3] > 1340) bad.push(`note "${n.full}" leaves the picture: ${b.join(" ")}`); if (q.style.size * z < 44) bad.push(`note "${n.full}" is ${Math.round(q.style.size * z)} px`); texts.push({ say: n.full, in: Math.round(n.from), out: Math.round(out), size: Math.round(q.style.size * z), box: b, last: Math.round(end), set: true }); } }
