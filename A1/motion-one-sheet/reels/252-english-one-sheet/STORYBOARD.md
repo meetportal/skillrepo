@@ -12,10 +12,10 @@
 | 183 to 236 | It shuts by itself. The cover said it all along: spam. |
 | 236 to 289 | Down to the perforation. Small print: "Brace." Nothing happens for a second |
 | 289 to 360 | The rip. The address leaves in safety, "Cold email" stays |
-| 370 to 479 | **Signature.** The bad sentence is opened once more; a slow pleat swallows two lines and lets two others out: "Cold email a few each day." |
-| 479 to 545 | The same sheet folds itself into a letter and is gone. Empty field |
+| 362 to 493 | **Signature.** The bad sentence is opened once more; a pleat swallows two lines; then, in small steps, two others come out: "Cold email a few each day." |
+| 493 to 553 | Turned over, the same sheet folds itself into a letter from its orange side and is gone. Empty field |
 | 551 to 602 | It comes back down: "Yes." on the flap |
-| 602 to 838 | Turned over: Mailinfra. Two more panels swing out from behind for the offer. A last tap |
+| 602 to 840 | Turned over and folded once more: Mailinfra. Two panels swing out for the offer; the last one folds back, name and address stay |
 
 **Palette.** Sea teal ground, cream paper, life vest orange on the back, one dark ink. **Face.** Besley, one weight.
 **Sound.** Only paper: air, crease, pat, rip; creases climb D F A, chords D minor, B flat, F major. The only silence is after "Brace."
