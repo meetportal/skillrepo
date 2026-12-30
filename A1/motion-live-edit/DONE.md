@@ -17,3 +17,5 @@ Weak
 - `undo` takes back the last edits of everybody, not of one person.
 - Two people who type into the same row at once move each other's letters; readable, but look at it.
 - Sound was measured, never heard.
+
+The kit was improved after delivery (caret a little further from the letter, letters step aside earlier): a new render of film 256 differs from the delivered file by a few pixels around the carets. Compared side by side at six frames, nothing got worse.

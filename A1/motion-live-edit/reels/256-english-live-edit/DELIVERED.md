@@ -10,3 +10,5 @@ Weak
 - The names on the flags are small on a phone.
 - The voice line about the endings is two parts of longer sentences ("cold emails from the company domain", "from a separate domain that's been warming up for weeks"), cut out because the spoken numbers had to go. Each part was spoken in one piece.
 - The sound was measured, not heard.
+
+The kit was improved after delivery (caret a little further from the letter, letters step aside earlier): a new render of film 256 differs from the delivered file by a few pixels around the carets. Compared side by side at six frames, nothing got worse.
