@@ -16,12 +16,12 @@ const none = (r: number): State => ({ r });
 
 // ---- one: the announcement, rings from a speaker
 const MOUTH: [number, number] = [830, 1390];
-const calls = [-15, 3, 22, 42].map((at) => ripple({ at, x: MOUTH[0], y: MOUTH[1], speed: 27, width: 84, reach: 2100 }));
+const calls = [-13, 20, 52].map((at) => ripple({ at, x: MOUTH[0], y: MOUTH[1], speed: 27, width: 84, reach: 2100 }));
 const speaker = (x: number, y: number, f: number, m: [number, number], r: number) => clamp(0.5 + (r - Math.hypot(x - m[0], y - m[1])) / 30);
 const beat = (f: number, ats: number[]) => Math.max(0, ...ats.map((a) => (f < a ? 0 : Math.exp(-(f - a) / 5) * Math.min(1, (f - a + 1) / 2))));
 const announce = (x: number, y: number, f: number): State => {
   const min = slot(y, 280, 880), call = Math.max(...calls.map((c) => c(x, y, f)));
-  return none(Math.max(mix(min, min ? 8.2 : 0, call), FULL * speaker(x, y, f, MOUTH, 84 + 22 * beat(f, [3, 22, 42]))));
+  return none(Math.max(mix(min, min ? 8.2 : 0, call), FULL * speaker(x, y, f, MOUTH, 84 + 22 * beat(f, [3, 20]))));
 };
 
 // ---- two: one train on one line, far too long
@@ -40,8 +40,8 @@ const blueA = hook(T.hook, 1080), blueB = hook(T.hook2, 900);
 const depart = (x: number, y: number, f: number): State => { const m = slot(y, 280, 580); return over(train(x, y, f, m, FULL), blueA(x, y, f, m, FULL), blueB(x, y, f, m, FULL)); };
 
 // ---- three: the last carriages roll into the yard and are the word
-export const SPAM = { font: face, wght: 800, width: 936, x: 540, y: 780 };
-const set = setWord("spam", SPAM), letters = textSource("spam", { ...SPAM, soft: 20 });
+export const SPAM = { font: face, wght: 890, size: 394, x: 70, y: 780, align: "l" as const, pairs: { sp: -0.0457, pa: -0.0051, am: -0.0356 } };
+const set = setWord("spam", SPAM), letters = textSource("spam", { ...SPAM, soft: 16 });
 const boxes = set.line.glyphs.map((g) => [set.x + g.x0, set.y - set.line.xh * 1.02, set.x + g.x1, set.y + 4] as const);
 const cars = [[20, 600, 240, 740], [260, 600, 480, 740], [500, 600, 700, 740], [720, 600, 1060, 740]] as const;
 const cut = (k: number) => T.spam + k * 4;
@@ -84,8 +84,8 @@ const three = (x: number, y: number, f: number): State => {
 };
 
 // ---- five: the answer comes back the way the announcement went out
-export const REPLY = { font: face, wght: 800, width: 936, x: 540, y: 768 };
-const HERE: [number, number] = [970, 890], says = textSource("Reply", { ...REPLY, soft: 20 });
+export const REPLY = { font: face, wght: 890, size: 378, x: 80, y: 766, align: "l" as const, pairs: { Re: -0.0159, ep: -0.0529, pl: -0.0635, ly: -0.0635 } };
+const HERE: [number, number] = [970, 890], says = textSource("Reply", { ...REPLY, soft: 16 });
 const echo = [T.reply, T.reply + 10, T.reply + 20].map((at) => ripple({ at, x: HERE[0], y: HERE[1], speed: 34, width: 96, reach: 2300 }));
 const answer = (x: number, y: number, f: number): State => {
   const quiet = y > 1040 && y < 1200, call = Math.max(...echo.map((e) => e(x, y, f)));
@@ -97,8 +97,8 @@ const answer = (x: number, y: number, f: number): State => {
 const LINES = Array.from({ length: 14 }, (_, k) => 670 + k * 100), SPEED = 6;
 const plan = LINES.map((y, k) => convoy({ path: [[-3000, y], [3000, y]], wide: 60, soft: 24, cars: Array.from({ length: 9 }, () => ({ len: 220, gap: 380 })), head: (f) => 3000 + 1560 + ((k * 160) % 600) + (f - T.table) * SPEED }));
 const table = (x: number, y: number, f: number): State => { const m = slot(y, 280, 600); return y < 612 ? none(m) : over(...plan.map((p) => p(x, y, f, m, FULL))); };
-export const MAIL = { font: face, wght: 800, size: 424, x: L - 4, y: 428, align: "l" as const }, INFRA = { ...MAIL, y: 770 };
-const mail = textSource("Mail", { ...MAIL, soft: 20 }), infra = textSource("infra", { ...INFRA, soft: 20 });
+export const MAIL = { font: face, wght: 830, size: 426, x: 78, y: 430, align: "l" as const, pairs: { Ma: -0.0329, il: 0.0282 } }, INFRA = { ...MAIL, x: 76, y: 770, pairs: { in: -0.0094, nf: 0.0141, fr: -0.0141, ra: -0.0047 } };
+const mail = textSource("Mail", { ...MAIL, soft: 16 }), infra = textSource("infra", { ...INFRA, soft: 16 });
 const HOME = 1390, last = convoy({ path: [[-600, HOME], [2400, HOME]], wide: 100, cars: small.map((c) => ({ ...c, c: "accent" })), head: (f) => 600 + mix(-40, EDGE, f >= T.works ? 1 : hand(f, T.url, T.works + 14) / hand(T.works, T.url, T.works + 14)) });
 const name = (x: number, y: number, f: number): State => {
   if (y > 1280) return over(...plan.map((p, k) => (LINES[k]! > 1480 ? p(x, y, f, LOW, FULL) : none(LOW))), { r: Math.max(line(x, y, f, HOME, 0, T.name + 10, 20), stop(x, y, f, HOME, T.name + 8, [T.works])), c: "accent" }, last(x, y, f, LOW, FULL));
