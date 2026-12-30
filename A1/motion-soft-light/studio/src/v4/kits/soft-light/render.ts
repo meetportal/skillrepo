@@ -1,5 +1,5 @@
 import { clamp, linear } from "./ease";
-import { boxOf, Film, lensAt, onScreen, place, roomAt, showOf, sky, statesAt, Word, Letter } from "./film";
+import { boxOf, Film, lensAt, onScreen, place, roomAt, showOf, sky, statesAt, withinOf, Word, Letter } from "./film";
 import { here, lit, LightState, shadowOf, tone } from "./light";
 
 const W = 1080, H = 1920, HW = 540, HH = 960, QW = 272, QH = 482;
@@ -148,8 +148,11 @@ export const paint = (film: Film, f: number, ctx: CanvasRenderingContext2D) => {
     c.filter = "none";
     const px = c.getImageData(x0, y0, bw, bh).data, up = Math.max(...ls.map((l) => l.up));
     const pt = w.color ? linear(w.color) : as === "ink" ? room.ink : (room.face.map((v, i) => room.wall[i]! + (v - room.wall[i]!) * up) as [number, number, number]);
+    const part = withinOf(film, w, f);
     for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
-      const i = (y * bw + x) * 4 + 3, a = px[i]! / 255;
+      const i = (y * bw + x) * 4 + 3;
+      let a = px[i]! / 255;
+      if (part && a >= 0.003) a *= part((x0 + x - ox) / Z, (y0 + y - oy) / Z);
       if (a < 0.003) continue;
       let k = 1;
       if (as === "raised" && main && x > 1 && y > 1 && x < bw - 2 && y < bh - 2) {

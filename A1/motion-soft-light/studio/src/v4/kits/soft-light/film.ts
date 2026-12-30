@@ -11,6 +11,7 @@ export type Word = {
   /** raised letters with a shadow, paint on the wall, light in the shape of the word, or its shadow in a light */ as?: "raised" | "ink" | "cast" | "shade";
   /** raised: px off the wall. shade: px of the letters off the wall, makes them soft */ lift?: number;
   /** cast and shade: the light that carries it */ by?: string;
+  /** ink: the paint is only there where this window light falls, so an opening window writes the word and a closing one takes it. Once the window is wide open the ends that lie outside are there too */ within?: string;
   color?: string;
   /** light: it is simply there and waits for light. focus: out of the blur, letter by letter. grow: comes out of the wall. fade: paint that dries in. */ how?: "light" | "focus" | "grow" | "fade";
   /** frames between two letters when it comes into focus, 1.2 */ step?: number;
@@ -91,6 +92,15 @@ export const showOf = (w0: Word, l: { i: number; word: number }, f: number, fram
   return { v: clamp(v), blur, up };
 };
 export const onScreen = (w: Word, f: number) => f >= first(w) - 1 && f < w.out;
+/** Share of an ink word that is seen at a point when it lives `within` a window. */
+export const withinOf = (film: Film, w: Word, f: number): ((x: number, y: number) => number) | null => {
+  if (!w.within) return null;
+  const s = lightAt(film, f, w.within), on = clamp(s.p * 4);
+  const open = clamp((s.h / w.size - 0.62) / 0.25) * (s.light.slats ? clamp((s.tilt - 0.18) / 0.25) : 1) * on;
+  if (open >= 1) return null;
+  const e = lit({ ...s, light: { ...s.light, bounce: 0 } });
+  return (x, y) => Math.max(open, clamp(e(x, y) * 1.5) * on);
+};
 export const statesAt = (film: Film, f: number): LightState[] => film.lights.map((l) => stateOf(l, f));
 /** The light that is left in a dark room is not flat: more on the upper half, less in the corners. */
 export const sky = (x: number, y: number) => 1.18 - 0.85 * (((x - 540) / 1500) ** 2 * 1.6 + ((y - 760) / 1500) ** 2);

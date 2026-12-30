@@ -81,6 +81,7 @@ Use each once in a film.
 | Beam has the shape of a word | addressed, exact | focus 20 | `as: "cast"`, `by`, `focus` |
 | Slit opens under a door | someone is there, a chance | 5 | `kind: "slit"`, `how: "led"` |
 | Spot finds a word | this one, chosen | 30 | `kind: "cone"` with keys for `x` |
+| A window writes the word, or takes it | only true in the light | 20 to 40 | `as: "ink"`, `within: "<window>"`, key `h` from 14 to full |
 | Out of the blur, letter by letter | understanding, waking | 14 a letter, 1.2 apart | `how: "focus"`, `step` |
 | All loses focus but one word | only this counts | 20 | `focus: [{ at: 0, v: 0 }, { at: 80, v: 14 }]` on the others |
 | Letters come out of the wall | something begins to matter | 16 | `how: "grow"` |
@@ -172,7 +173,7 @@ All: `k` or `tint` (hex), `in` and `out` (frames in which it hangs there, lit or
 
 **Swing.** `{ at, dx, period, half, phase, hook }`: `phase: 90` lets go at the side, 0 is pushed from rest; `half` frames until half is left, 0 never stops. A list adds pushes.
 
-**Words.** `say in out x y size`, and `wght track pairs align lead lift color hide moves last loose dim`. x, y is the optical middle (with `align: "l"` the left edge). "\n" makes lines; a list instead: give every word `level: "Billing"` (any word of the list) and equal steps of y, so the baselines are evenly apart. `in` may be a list, one frame per word. `as`: `raised`, `ink`, `cast`, `shade`. `how` and `go`: `light` (there, waits for light), `grow`, `focus`, `fade`. A word whose `out` is the end of the film stays.
+**Words.** `say in out x y size`, and `wght track pairs align lead lift color hide moves last loose dim`. x, y is the optical middle (with `align: "l"` the left edge). "\n" makes lines; a list instead: give every word `level: "Billing"` (any word of the list) and equal steps of y, so the baselines are evenly apart. `in` may be a list, one frame per word. `as`: `raised` (default), `ink`, `cast`, `shade`; `cast` and `shade` need `by: "<light>"`, an `ink` word may live `within: "<window>"`. `how` and `go`: `light` (there, waits for light), `grow`, `focus`, `fade`. A word whose `out` is the end of the film stays.
 
 **Room.** `wall face ink dark ambient eye` as keys. **Lens**, rarely: `lens: [{ at, x, y, zoom, len }]`, x, y is the point in the middle of the picture; without it 540, 960, 1.
 
