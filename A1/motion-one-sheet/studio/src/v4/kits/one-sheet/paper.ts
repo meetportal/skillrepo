@@ -21,6 +21,8 @@ export type Fold = {
   max?: number;
   /** panels may stand in the air in any view: sort by depth, not by layer (planes) */
   free?: boolean;
+  /** no hairline is drawn: the crease lies on a perforation */
+  quiet?: boolean;
 };
 /** a b c d e f of an SVG matrix, sheet to folded plane */
 export type Mat = [number, number, number, number, number, number];
@@ -213,9 +215,9 @@ export const pleat = (w: number, y0: number, y1: number): Fold[] => { const m = 
   { name: "back", line: [[0, m], [w, m]], side: [w / 2, y1 + 9999], dir: "over" },
   { name: "tuck", line: [[0, y0], [w, y0]], side: [w / 2, y0 + 1], dir: "under", carry: ["back"] },
 ]; };
-/** A letter that is its own envelope. Folds in order: `sideL`, `sideR`, `cornerL`, `cornerR` (the top becomes a point), `pocket`, `flap`. Best on a sheet 1.4 to 1.7 times as high as wide; size and middle of the closed letter come from `letterBox(w, h)`. The outside shows the back colour; turn it (turn: 180) for a plain front to write on. */
-export const letter = (w: number, h: number, o: { side?: number; flap?: number } = {}): Fold[] => {
-  const s = o.side ?? w * 0.1, W = w - 2 * s, top = W * (o.flap ?? 0.47), y1 = top + ((h - top) / 2) * 1.012, inset = Math.min(W * 0.44, top * 0.95);
+/** A letter that is its own envelope. `side` width folded in left and right, `flap` its length as a share of the closed width, `over` 1 lets the pocket end exactly at the flap's crease. Folds in order: `sideL`, `sideR`, `cornerL`, `cornerR` (the top becomes a point), `pocket`, `flap`. Best on a sheet 1.4 to 1.7 times as high as wide; size and middle of the closed letter come from `letterBox(w, h)`. The outside shows the back colour; turn it (turn: 180) for a plain front to write on. */
+export const letter = (w: number, h: number, o: { side?: number; flap?: number; over?: number } = {}): Fold[] => {
+  const s = o.side ?? w * 0.1, W = w - 2 * s, top = W * (o.flap ?? 0.47), y1 = top + ((h - top) / 2) * (o.over ?? 1.012), inset = Math.min(W * 0.44, top * 0.95);
   return [
     { name: "sideL", line: [[s, 0], [s, h]], side: [0, h / 2], dir: "over" },
     { name: "sideR", line: [[w - s, 0], [w - s, h]], side: [w, h / 2], dir: "over" },
@@ -226,7 +228,7 @@ export const letter = (w: number, h: number, o: { side?: number; flap?: number }
   ];
 };
 /** Middle and size of the closed letter, in sheet pixels: use the middle as `on` of its pose. */
-export const letterBox = (w: number, h: number, o: { side?: number; flap?: number } = {}) => { const f = letter(w, h, o), top = f[5]!.line[0][1], low = f[4]!.line[0][1], s = f[0]!.line[0][0]; return { on: [w / 2, (top + low) / 2] as P2, w: w - 2 * s, h: low - top }; };
+export const letterBox = (w: number, h: number, o: { side?: number; flap?: number; over?: number } = {}) => { const f = letter(w, h, o), top = f[5]!.line[0][1], low = f[4]!.line[0][1], s = f[0]!.line[0][0]; return { on: [w / 2, (top + low) / 2] as P2, w: w - 2 * s, h: low - top }; };
 /** A cut envelope blank: the middle is w by h and starts at `at`; four flaps stand out from it. Use its `outline` as the sheet, its `folds` as the form: `left`, `right`, `bottom`, `top`. A card can sit in it (`between`, fold "left"). */
 export const envelope = (w: number, h: number) => {
   const t = h * 0.6, b = h * 0.66, s = Math.min(w * 0.44, h * 0.62), c = 0.07;
