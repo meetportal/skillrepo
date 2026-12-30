@@ -1,0 +1,8 @@
+# motion-one-sheet: done
+**Holds.** `SKILL.md` (221 lines, every path, tool, part, form, sound and prop in it checked by script; its code example compiles), kit with 10 ready forms, tear, stamp, stamper, curled page, envelope with a card, plane in flight, three faces, starter, gallery, `tools/sheet_check.ts` (paper whole, folds in order, when each word can really be read), two example films.
+**Films.** 252: critics 7.9, 8.0, 8.2, 8.3. 253: 7.6 four times. 8.5 was not reached by either; both were changed after their last mark. Both render on the final kit: 253 the same on every frame, 252 with a hair of difference at the perforation in ten frames.
+**Blind tests, two.** Both testers finished a ten second film with sound in about seven minutes of work without opening the kit source; their own marks 7.5 and 8.
+- One, a choir looks for a tenor. Stumbled on: upright pleat (now `pleat(.., "upright")`), x on the back, `lead` in pixels (now a FAULT), bed too loud without a voice, a crash for words beside the paper (now a FAULT).
+- Two, a bakery moves over the street. Stumbled on: further sheets without folds (now allowed), words written inside `more` (now a FAULT), `rot` on marks (now works), how the whole gives way to its halves, pale edges in torn holes (fixed).
+**Clean copy**, folder alone, Remotion's own browser: install, types, `new_reel.py`, stills, 24 frame draft, checks and sound all run.
+**Weak.** Sound was only measured, never heard. Words that must run over a crease or the edge of a pleat need handwork. The stamp block is plain. The lower third stays empty by rule, and critics mention it each time.
