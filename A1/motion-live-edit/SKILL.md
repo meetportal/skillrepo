@@ -190,11 +190,11 @@ A change of sound only: run `flow_sound.py`, then the render line with `encode` 
 
 ```tsx
 <LiveEdit film={film}
-  over={({ f }) => { const [x0, , x1, y1] = boxOf(film, f, "late"); return <rect x={x0} y={y1 + 14} width={x1 - x0} height={6} fill="#B5410F" />; }}
+  over={({ f }) => { if (f < 160) return null; const [x0, , x1, y1] = boxOf(film, f, "late"); return <rect x={x0} y={y1 + 14} width={x1 - x0} height={6} fill="#B5410F" />; }}
   move={(id) => (id === 3 ? { dy: -20 } : undefined)} />
 ```
 
-From `../kits/live-edit`: `boxOf(film, f, words)`, `letterAt(film, id, f)`, `findIds(film, f, words)`, `stateAt(film, f)`, `onScreen(film, f, box)`, `cameraAt(film, f)`, `caretAt(film, who, f)`, `measure(text, style)`, `styleIn(film)`; eases `settle glide leave reach stroke lin mix`; `tint contrast`; parts `Letters Caret Pointer Flag Note Stroke Page`. `boxOf` stops with an error on frames where the words are not there: ask for the frame first. One line of type: `<Letters text="Ana" x={90} y={400} style={styleIn(film)} fill="#26313A" align="l" />`.
+From `../kits/live-edit`: `boxOf(film, f, words)`, `letterAt(film, id, f)`, `findIds(film, f, words)`, `stateAt(film, f)`, `onScreen(film, f, box)`, `cameraAt(film, f)`, `caretAt(film, who, f)`, `measure(text, style)`, `styleIn(film)`; eases `settle glide leave reach stroke lin mix`; `tint contrast`; parts `Letters Caret Pointer Flag Note Stroke Page`. `boxOf` stops with an error on frames where the words are not there: ask for the frame first, as here. One line of type: `<Letters text="Ana" x={90} y={400} style={styleIn(film)} fill="#26313A" align="l" />`.
 
 Another typeface: put the font and its licence into `studio/public/fonts`, run `tools/type_outlines.py`, add the file to `FACES` in `face.ts`.
 
