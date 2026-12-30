@@ -83,6 +83,8 @@ Use each once in a film.
 | Beam has the shape of a word | addressed, exact | focus 20 | `as: "cast"`, `by`, `focus: [{ at: 60, v: 18 }, { at: 62, v: 0, len: 22 }]`; the word takes the place of the pool; turn other lamps down to 0.6 |
 | Slit opens under a door | someone is there, a chance | 5 | `kind: "slit"`, `how: "led"` |
 | Spot finds a word | this one, chosen | 30 | `kind: "cone"` with keys for `x` |
+| Too much light at once: the words bleach away | exposed, overdone | 10 | `room` key `eye: 14`, `curve: "fall"`, on a pale wall with `ink` |
+| Several windows, one sun | separate, each its own | 13 each | several `window` lights with the same `dir` and `k`, key `h` 9 to 246 |
 | A window writes the word, or takes it | only true in the light | 20 to 40 | `as: "ink"`, `within: "<window>"`, key `h` from 14 to full; one low window for every line (`h` up to 1.3 of the letter size; above 0.9 the whole word is there). In a tall window let each word `grow` when the light is there |
 | Out of the blur, letter by letter | understanding, waking | 14 a letter, 1.2 apart | `how: "focus"`, `step` |
 | All loses focus but one word | only this counts | 20 | `focus: [{ at: 0, v: 0 }, { at: 80, v: 14 }]` on the others |
@@ -161,7 +163,7 @@ export const film: Film = {
 };
 ```
 
-**Keys** name only what changes. `at` is the start, `len` the frames, `curve`: `hand` (default), `glide` and `soft` (most of the way in the first third, long landing), `sag` (takes a load), `fall` (gone upwards), `even`, `cut`. In one key all values move together; two keys may overlap.
+**Keys** name only what changes. `at` is the start, `len` the frames, `curve`: `hand` (default), `glide` and `soft` (most of the way in the first third, long landing), `sag` (takes a load), `fall` (gone upwards), `even`, `cut`. In one key all values move together; two keys may overlap; keys stand in order of time.
 
 **Lights.** `name kind keys power`, and:
 
@@ -194,8 +196,9 @@ const d = dotOf({ face: "jost" }, name, 2);        // lamp key: { at: 80, x: d.x
 - **"is well lit for n frames"** counts frames in a row in which nearly all letters have contrast. Widen the light (`z`), darken the wall, or move the lamp nearer to the weak side. More power does not help near the lamp: wall and letter both get bright.
 - **Lamp in front of a word**: it covers letters. Put it above, or make it a dot.
 - **Shade is pale**: `ambient` above 0.13.
+- **Pale raised letters in a window patch** reach only 2.5 to 1. On pale walls paint them: dark `ink` in the patch gives 8 to 1.
 - **Muddy shadows** with several lamps: `lift` 10 to 14, or `z` larger.
-- **Steps in the dark** after encoding: keep `flow_render.sh` as it is (still noise, bits for the dark). Long fades below 5 percent light are the worst case; make them shorter than 20 frames.
+- **Steps in the dark** after encoding: keep `flow_render.sh` as it is (still noise, bits for the dark). On a pale wall put `GRAIN=4` before the command (the default is 2). Long fades below 5 percent light are the worst case; make them shorter than 20 frames.
 - **A blackout that is only dim**: `ambient: 0.007` for the first second, then let the eye come back.
 - **Words that fade out before the light does.** Let the light take them: `go: "light"` and `out` after it is dark.
 - **Two sources by accident**: a window in the lamp's scene. The check notes it.

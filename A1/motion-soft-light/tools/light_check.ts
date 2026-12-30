@@ -67,6 +67,10 @@ if (film.lights.reduce((n: number, l: any) => n + l.power.filter((p: any) => p.h
 const kinds = Array.from({ length: film.frames }, (_, f) => new Set(film.lights.filter((l: any) => L.stateOf(l, f).p > 0.08).map((l: any) => l.kind)).size), two = kinds.filter((k) => k > 1).length;
 if (two > 24) note.push(`two kinds of light burn at once for ${two} frames: one source is the rule`);
 film.lights.forEach((l: any) => l.power.forEach((p: any) => { if (p.at > 0 && p.at < film.frames && ["cut", "led", "trip", "flicker"].includes(p.how) && !film.sounds.some((s: any) => Math.abs(s.f - p.at) <= 2)) bad.push(`the switch of "${l.name}" at ${p.at} has no sound`); }));
+const order = (name: string, keys: any[] = []) => keys.forEach((k, i) => { if (i && k.at < keys[i - 1].at) bad.push(`${name}: the key at ${k.at} stands after the one at ${keys[i - 1].at}; keys must be in order of time`); });
+order("room", film.room); order("lens", film.lens);
+film.lights.forEach((l: any) => { order(`light "${l.name}"`, l.keys); order(`power of "${l.name}"`, l.power); });
+film.words.forEach((w: any) => { order(`focus of ${name(w)}`, w.focus); order(`moves of ${name(w)}`, w.moves); });
 film.sounds.forEach((s: any) => { if (!Number.isInteger(s.f) || s.f < 0 || s.f >= film.frames) bad.push(`sound ${s.s} on frame ${s.f}`); });
 const early = Array.from({ length: 12 }, (_, f) => film.lights.reduce((d: number, l: any) => { const p = L.stateOf(l, f), q = L.stateOf(l, f + 1); return d + (p.p + q.p > 0.02 ? Math.abs(p.x - q.x) + Math.abs(p.y - q.y) + 60 * Math.abs(p.p - q.p) + Math.abs(p.cover - q.cover) * 20 + Math.abs(p.dir - q.dir) * 4 : 0); }, 0));
 if (Math.max(...early) < 0.4 && !film.words.some((w: any) => first(w) > 0 && first(w) < 10)) note.push("no light moves in the first 12 frames: the film must start with a movement");
