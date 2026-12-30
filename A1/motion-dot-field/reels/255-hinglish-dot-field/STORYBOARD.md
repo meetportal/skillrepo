@@ -10,16 +10,16 @@
 
 | Frames | Picture |
 |---|---|
-| 0 | A speaker of dots; every spoken group of words sends a ring across the platform |
-| 55 | A train comes in on one line, turns, turns again, and fills the frame |
-| 201 | Two blue carriages are hooked on; the jolt runs forward through the whole train |
-| 288 | The line empties from below. Four blocks are left, roll into the yard, and are knocked one by one into **spam**. The m is the invoice. **Signature** |
+| 0 | A speaker of dots; rings run out over the platform |
+| 55 | A train comes in on one winding line and fills it, row after row |
+| 201 | Two blue carriages are hooked on behind; the jolt runs forward through the whole train |
+| 286 | The front is gone. The points change: the line down is taken away, a branch lies there. The last carriages turn into it and are knocked one by one into **spam**. The m is the invoice. **Signature** |
 | 406 | The letters drain to empty rings, the m last. Silence |
-| 427 | One column of dots wipes the frame and leaves four platforms, one of them blue |
-| 464 | Three small trains, a line for each, all at the platform on the same frame |
-| 585 | The invoice comes in alone, on its own line |
-| 614 | The ring of the first picture comes back from the platform and leaves **Reply** |
-| 650 | The frame is a time table |
-| 684 | The name stands in it. Below, trains go on running; the blue one arrives on "kaam kare" |
+| 427 | One column of dots wipes the frame and leaves three platforms under the sign Inbox |
+| 464 | Three small trains, each from its own place on its own line, all at the platform on the same frame |
+| 585 | The invoice comes in alone, on its own line. No voice |
+| 614 | The rings of the first picture come back from the platform and leave **Reply** |
+| 650 | Trains on seven lines; on "table" they stand in columns |
+| 684 | The name. Below it the invoice train arrives on "kaam" |
 
 **Kept apart from 254.** No flock, no flood, no centred type, no dawn; that film travels, this one stands still.

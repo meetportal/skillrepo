@@ -119,9 +119,11 @@ const table = (x: number, y: number, f: number): State => (y < 612 ? none(LOW) :
 export const MAIL = { font: face, wght: 830, size: 426, x: 78, y: 430, align: "l" as const, pairs: { Ma: -0.0329, il: -0.0187 } }, INFRA = { ...MAIL, x: 76, y: 770, pairs: { in: -0.0094, nf: 0.0141, fr: -0.0141, ra: -0.0047 } };
 const mail = textSource("Mail", { ...MAIL, soft: 16 }), infra = textSource("infra", { ...INFRA, soft: 16 });
 const HOME = 1370, last = convoy({ path: [[-600, HOME], [2400, HOME]], wide: 140, cars: small.map((c) => ({ ...c, c: "accent" })), head: (f) => 600 + mix(-40, EDGE, f >= T.works ? 1 : hand(f, T.url, T.works + 14) / hand(T.works, T.url, T.works + 14)) });
+/** The last movement: something small comes back along the line. */
+const answered = (x: number, y: number, f: number) => (f > T.works + 6 && Math.abs(y - HOME) < 10 && x < 620 ? 3.4 * Math.max(0, 1 - Math.abs(x - 660 + (f - T.works - 6) * 26) / 90) : 0);
 const name = (x: number, y: number, f: number): State => {
   const edge = LOW * Math.max(ease((210 - y) / 130), ease((y - 1250) / 120));
-  if (y > 1250) return over(none(edge), { r: Math.max(line(x, y, f, HOME, 0, T.name + 10, 20), stop(x, y, f, HOME, T.name + 8, [T.works])), c: "accent" }, last(x, y, f, edge, FULL));
+  if (y > 1250) return over(none(edge), { r: Math.max(line(x, y, f, HOME, 0, T.name + 10, 20) + answered(x, y, f), stop(x, y, f, HOME, T.name + 8, [T.works])), c: "accent" }, last(x, y, f, edge, FULL));
   if (y > 960) return none(0);
   return none(Math.max(edge, FULL * Math.max(mail(x, y, f), infra(x, y, f))));
 };
@@ -181,6 +183,6 @@ export const film: Film = {
     { f: T.dock, s: "tap", note: "D4", db: -20 }, { f: T.dock, s: "tap", note: "F#4", db: -23 }, { f: T.dock, s: "tap", note: "A4", db: -23 }, { f: T.home, s: "pluck", note: "D5", db: -22 },
     { f: T.reply, s: "pluck", note: "D4", db: -24 }, { f: T.reply + 13, s: "pluck", note: "A4", db: -22 },
     { f: T.table + 7, s: "air", len: 18, db: -29 }, ...[0, 8, 16, 24].map((d) => ({ f: T.table + 5 + d, s: "tick", note: "D4", db: -29 })), { f: T.name + 10, s: "tap", note: "D3", db: -20 },
-    { f: T.url - 24, s: "tap", note: "A3", db: -26 }, { f: T.works, s: "pluck", note: "D5", db: -25 },
+    { f: T.url - 24, s: "tap", note: "A3", db: -26 }, { f: T.works, s: "pluck", note: "D5", db: -25 }, { f: T.works + 9, s: "tick", note: "A4", db: -29 },
   ],
 };
