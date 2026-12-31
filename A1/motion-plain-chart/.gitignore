@@ -1,0 +1,6 @@
+.venv/
+out/
+node_modules/
+__pycache__/
+studio/public/vo/*/vo.wav
+reels/starter-plain-chart/
