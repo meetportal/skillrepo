@@ -3,7 +3,7 @@ import { AbsoluteFill } from "remotion";
 import { chance, clamp, tint } from "./ease";
 import { Film, Look, moved, Seen, seen, view } from "./film";
 
-export * from "./curve"; export * from "./ease"; export * from "./film"; export * from "./hands"; export * from "./pen"; export * from "./shapes";
+export * from "./curve"; export * from "./ease"; export * from "./film"; export * from "./hands"; export * from "./pen"; export * from "./shapes"; export * from "./meander";
 
 const TONES = 14;
 export const inkOf = (look: Look, ink = "ink"): [string, string] => {
