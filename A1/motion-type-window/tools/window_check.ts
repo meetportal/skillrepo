@@ -1,10 +1,10 @@
 // Checks the data of a motion-type-window film without drawing it, and writes reels/<id>/film.json for flow_check.py and flow_sound.py.
 //   cd studio && bun ../tools/window_check.ts src/v4/reel<NN>/film.ts        exit code 1 when a line starts with FAULT
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { H, W, colorsOf, contrast, cutState, groundAt, layout, lineOf, onScreen, passLen, passScenes, passTarget, sceneOf, sheetAt, sizeOf, standsOn, startX, value, view, type Film } from "../studio/src/v4/kits/type-window/film";
 
-const file = process.argv[2];
+const given = process.argv[2], file = given && !existsSync(given) && existsSync(given + "x") ? given + "x" : given;   // film.tsx when film.ts is not there
 if (!file) { console.error("usage: bun ../tools/window_check.ts src/v4/reel<NN>/film.ts   (from studio)"); process.exit(1); }
 const film = (await import(path.resolve(file))).film as Film;
 const bad: string[] = [], note: string[] = [];

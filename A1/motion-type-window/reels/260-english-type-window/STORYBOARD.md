@@ -8,11 +8,11 @@
 
 | Frames | Picture | Voice |
 |---|---|---|
-| 0 to 116 | EMAIL drops towards the black sheet with SPAM and stops 14 px above it | Pause. This email is about to hit spam. |
-| 116 to 346 | The view goes up; three sheets come out from behind the email, one on each word | Now look behind it. Invoices. Offer letters. Support replies. All following it, from the same domain. |
-| 346 to 398 | **Signature:** black rises out of SPAM through all four words, one surface | (silence) |
-| 398 to 438 | The film itself runs back | So let's go back a little. |
-| 446 to 564 | SPAM drops away; EMAIL gets its own water, then warms letter by letter; the old words stay green on a sheet below | Give this one its own domain. Warm it up. |
-| 564 to 644 | The water runs. Two sheets close over the email: IN / BOX, and it is seen through them | Play. Inbox. |
-| 644 to 712 | Through the O, into an empty field | And behind it ... nothing to worry about. |
-| 712 to 840 | The empty field was the inside of the last a of Mailinfra. The sheet lifts: two waters, side by side | Start free at mailinfra.co |
+| 0 to 116 | EMAIL drops towards the black sheet with SPAM and stops 14 px above it: "This cold / EMAIL / is about to hit / SPAM" | Pause. This email is about to hit spam. |
+| 116 to 332 | The view goes up; three sheets come out from behind the email, one on each word; over them "all from one domain" | Now look behind it. Invoices. Offer letters. Support replies. All following it, from the same domain. |
+| 332 to 381 | **Signature:** black rises out of SPAM through all four words, one surface | (silence) |
+| 381 to 421 | The film itself runs back | So let's go back a little. |
+| 430 to 549 | SPAM drops away; the old words part from EMAIL, which gets a water of its own and is warmed from below: "Mailinfra gives / EMAIL / its own domain and warms it up" | Give this one its own domain. Warm it up. |
+| 549 to 625 | The water runs. Two sheets close over the email: IN / BOX, and it is seen through them | Play. Inbox. |
+| 625 to 704 | Through the O, into an empty field | And behind it ... nothing to worry about. |
+| 704 to 840 | The empty field was the inside of the last a of Mailinfra. The sheet lifts: two waters side by side, cold email and everything else | Start free at mailinfra.co |

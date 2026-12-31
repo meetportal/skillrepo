@@ -205,6 +205,7 @@ export const cutState = (film: Film, scene: SceneSpec, c: CutSpec, g: number, sk
 
 /** Size of a say: given, or found from its width. */
 export const sizeOf = (film: Film, q: SaySpec) => {
+  if (q.size && q.w) throw new Error(`"${q.say}": size and w are both given; w finds the size by itself, leave one out`);
   if (q.size) return q.size;
   if (!q.w) throw new Error(`"${q.say}" needs size or w`);
   return Math.min(...q.say.split("\n").map((t) => fill(t, { w: q.w, font: q.font ?? film.look.font, wght: q.wght ?? 800, wdth: q.wdth, track: q.track, pairs: q.pairs }).style.size));

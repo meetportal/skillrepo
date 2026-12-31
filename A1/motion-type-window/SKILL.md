@@ -42,7 +42,7 @@ Example: `reels/260-english-type-window` (an email stopped a hair above SPAM; ev
 ## Type
 
 `mona` (grotesque, 75 to 125 wide, sure and plain), `anybody` (50 to 150 wide, squarish: the tallest words), `rubik` (round corners, warm, one width). One face for a film, weight 900 in windows, 700 to 800 in small lines. Capitals make the best windows: no holes above and below. Lower case for a name and for a quiet word.
-Give `w` alone and the height follows; give `w` and `h` and the letters get wider or narrower until both fit. The check tells the height that works when the face ends first. Look at each word at full size: `pairs: { "LA": 0.01 }` opens a gap that closes, `track` for all. Another face: `tools/type_outlines.py`, then `addFace("name", json)` from `kits/type-window`, licence into `studio/public/fonts`.
+Give `w` alone and the height follows (five capitals 940 wide: `mona` 200 to 330 high, `anybody` up to about 500); give `w` and `h` and the letters get wider or narrower until both fit. The check tells the height that works when the face ends first. Look at each word at full size: `pairs: { "LA": 0.01 }` opens a gap that closes, `track` for all. Another face: `tools/type_outlines.py`, then `addFace("name", json)` from `kits/type-window`, licence into `studio/public/fonts`.
 
 ## Motion
 
@@ -110,6 +110,8 @@ Taken by the example films, do not repeat as a signature: black that rises from 
 5. **Two sources.** Two words, two worlds, one above the other. They swap, mix by mistake, are set apart.
 6. **From outside.** Everything happens in one flat colour; the last move draws back and it was the inside of a letter of the name.
 
+Ten seconds hold one world, one pass, one word that changes, three pictures of 90, 90 and 120 frames; the last information stands from frame 200.
+
 ## Colour and sound
 
 - Sheet first: one light, strong colour with a name; the steps behind it lighter. World two to three tones darker than you think: light tones of the world eat the edge of the letter. Ink very dark, a cousin of the world. The second world is the opposite of the first (green and burnt orange, navy and rust).
@@ -142,12 +144,12 @@ export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome
 cd studio
 bunx tsc -p .
 bun ../tools/window_check.ts src/v4/reel<NN>/film.ts          # word fits, colours, passes, when each word can be read; writes reels/<id>/film.json
-SCALE=0.5 node stills.mjs src/v4/reel<NN>/entry.ts <Comp> /tmp/s 0,30,60,90
+SCALE=0.5 node stills.mjs src/v4/reel<NN>/entry.ts <Comp> /tmp/s<NN> 0,30,60,90          # its line about memory is harmless
 cd ..
-.venv/bin/python tools/window_read.py src/v4/reel<NN>/entry.ts <Comp> 40,130             # on drawn frames: does the word read from its silhouette
+.venv/bin/python tools/window_read.py src/v4/reel<NN>/entry.ts <Comp> 40,130             # on drawn frames at rest (not in the middle of a turn): does the word read from its silhouette
 .venv/bin/python tools/flow_check.py reels/<id>/film.json [film.mp4] [--scene]          # reading time, digits, safe area, ending; --scene for ten seconds or less
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<NN>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
-tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft        # out/v4/<NN>_draft.mp4, half size, no sound
+tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft        # out/v4/<NN>_draft.mp4, half size, with the mix if it is there
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>              # out/v4/final/, with sound, two copies
 # after a change of sound only: the same line with `encode` at the end
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
@@ -190,7 +192,7 @@ All frames are film frames. Pixels are those of the frame. Colours are `#RRGGBB`
 | `own` | `draw(t, f)` gives SVG in frame pixels; `t` follows `rate`, `f` is the film frame; name every large colour in `colors`, only those are checked | `{ kind: "own", colors: ["#12355B"], draw: (t) => <rect width={1080} height={1920} fill="#12355B" /> }`. Rename the file to `film.tsx` and add `import React from "react"`; the check takes `film.tsx` too |
 
 - **scenes**: shown from `from` to before `to`; scenes overlap only during a pass. `ground` a colour or the name of a world. `colors: [{ at, color, len }]` changes a flat ground. `lens: [{ at, x, y, z, len }]`: point x, y stands in the middle (540, 960 is home), z times as large.
-- **cuts**: `x` centre of the ink (`align: "l"` or `"r"`: that edge), `y` baseline. `in`, `out`, `how: "blind" | "cut"` for coming, `shut` for going, `from: "down" | "up" | "left" | "right"`, `each`, `len`. `keys` for `x y s rot`; `s` and `rot` turn about (x, y). `turns: [{ at, world, each: 3, len: 14, only: [0, 1] }]`. `open: [{ at, after: 1, by: 300, len: 16 }, { at, after: 1, by: 0 }]`, the parts share the way, so a full word (940) loses its ends beyond the frame: right for a moment, else start with `w` 940 minus `by`. `pin: "l"` holds the left part, `world` another picture in the gap. `letters: [{ at, n: [2], dx, dy }]`. `last` frame of the last spoken word. `set: true`: meant to be cropped or covered, not checked. Letters count from 0, spaces left out.
+- **cuts**: `x` centre of the ink (`align: "l"` or `"r"`: that edge), `y` baseline. `in`, `out`, `how: "blind" | "cut"` for coming, `shut` for going, `from: "down" | "up" | "left" | "right"`, `each`, `len`. `keys` for `x y s rot`; `s` and `rot` turn about (x, y). `turns: [{ at, world, each: 3, len: 14, only: [0, 1] }]`. `open: [{ at, after: 1, by: 300, len: 16 }, { at, after: 1, by: 0 }]`: `after: 1` is behind the second letter; each half moves `by` / 2, and with 70 px of margin all above 140 cuts the outer letters: right for a moment, else start with `w` 940 minus `by`. The gap is as high as the capitals, from `y` minus cap height to `y`; what a world shows there must lie in that band. `pin: "l"` holds the left part, `world` another picture in the gap. `letters: [{ at, n: [2], dx, dy }]`. `last` frame of the last spoken word. `set: true`: meant to be cropped or covered, not checked. Letters count from 0, spaces left out.
 - **Shapes**: `shape: "disc" | "box" | "arch" | "play" | "pause"` or `{ path }` (centre x 0, lower edge y 0) with `w` and `h`; `y` is the lower edge.
 - **sheets**: back to front; a cut or say with `on: "<id>"` is printed on it and moves with it. Write everything as it lies at home (`box`); `keys` give the place of its upper left corner: `{ id: "front", color, box: [0, 560, 1080, 1500], keys: [{ at: 0, y: 1950, len: 0 }, { at: 90, y: 560, len: 18, curve: "fall" }] }`. `box` is x, y, width, height. A sheet that comes up from below needs a height far beyond the frame, or its lower end shows; one that lifts to show what is under it ends exactly at 1920: `box: [0, 0, 1080, 1920], keys: [{ at: 90, y: -540, len: 24 }]`. `r` rounds the corners.
 - **says**: `size`, or `w` for the ink width wanted; `x` left edge (or `align`), `y` baseline of the first line, `set: true` as for cuts, `\n` for more, `lead`, `words` one frame a word, `out` (fades 6 frames), `how: "cut"`, `color`, `keys`, `on`.
@@ -205,7 +207,7 @@ Parts for own code: `<Windows film={film} f={f} mask={mask}>{svg on top}</Window
 - **"stands only 2.1 to 1 off its sheet"**: darken that colour of the world, not the sheet.
 - **"cannot be 940 wide and 400 high"**: take the height the check gives, or a face with a wider axis (`anybody`).
 - **"it would jump"**: the next scene stands on another colour than the one flown into.
-- A sheet that shows too early: with a `lens` that looks up, parked sheets come into the picture. Park them further away and bring them near with a `len: 0` key.
+- A sheet that shows too early: with a `lens` that looks up, parked sheets come into the picture. Park them further away and bring them near with a `len: 0` key. In a pass, sheets beside the frame are left out.
 - Something is still there after a run back: it was there at picture `to`. Something is gone: its `in` lay in the stretch that was taken back.
 - **A window over a world of its own colour** (ground is a world) is no window: put the word on a sheet.
 - Five edges in one letter look like camouflage: larger `band`, fewer colours.
