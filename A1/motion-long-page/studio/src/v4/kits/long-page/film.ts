@@ -99,6 +99,15 @@ export const prepare = (film: Film): Ready => {
       if (Array.isArray(a.carry)) for (const id of a.carry) if (!blocks.has(id)) throw new Error(`move at ${a.at}, carry: there is no block "${id}"; there are ${[...blocks].join(", ")}`);
       const come = pairs.filter((p) => !p.a && part(p.b!.block)).sort((p, q) => read(p.b!) - read(q.b!)), left = new Set<(typeof pairs)[number]>();
       for (const p of pairs.filter((q) => !q.b && part(q.a!.block)).sort((p, q) => read(p.a!) - read(q.a!))) { const q = come.find((c) => !left.has(c) && c.b!.key === p.a!.key); if (!q) continue; left.add(q); p.b = q.b; mine.set(q.b!.uid, p.key); }
+      // inside one line of the new place nobody crosses: what came from the left stands left
+      const rows = new Map<number, typeof pairs>(); for (const p of pairs) if (p.a && p.b && p.a.block !== p.b.block) rows.set(p.b.y, [...(rows.get(p.b.y) ?? []), p]);
+      const side = (w: Word) => Math.round(w.x / 60) * 1e5 + w.y;
+      for (const row of rows.values()) {
+        const first = [...row].sort((u, v) => u.b!.x - v.b!.x)[0]!.b!.key, lead = row.filter((p) => p.b!.key === first).map((p) => p.a!).sort((u, v) => side(u) - side(v));
+        // the words of a phrase stay together: each follows the first word it stood behind
+        const place = (w: Word) => { const k = lead.findIndex((q) => q.block === w.block && w.n >= q.n && w.n - q.n < 6 && !lead.some((o) => o !== q && o.n > q.n && o.n <= w.n)); return k < 0 ? side(w) + 1e3 : k; };
+        for (const key of new Set(row.map((p) => p.b!.key))) { const same = row.filter((p) => p.b!.key === key), to2 = same.map((p) => p.b!).sort((u, v) => u.x - v.x); same.sort((u, v) => place(u.a!) - place(v.a!)).forEach((p, i) => { p.b = to2[i]!; mine.set(to2[i]!.uid, p.key); }); }
+      }
       for (const q of left) pairs.splice(pairs.indexOf(q), 1);
     }
     keyOf.set(to, mine);
@@ -217,8 +226,8 @@ export const poses = (film: Film, f: number): WordPose[] => {
   if (!t || f >= t.end) { const s = stateAt(r, f), names = r.keyOf.get(s)!; for (const w of s.words) push(names.get(w.uid)!, w, w.x, w.y, w.k, 1, t?.tone && !r.keyOf.get(t.from)!.has(w.uid) ? undefined : undefined); return out; }
   const len = t.end - t.at - t.each * 12 - (t.rolls ? 24 : 0);
   const order = new Map<string, number>(); let n = 0; t.pairs.forEach((p) => { if (!p.a || !p.b || Math.abs(p.a.x - p.b.x) + Math.abs(p.a.y - p.b.y) + Math.abs(p.a.k - p.b.k) > 0.01) order.set(p.key, n++); });
-  // words carried to one line go as one group, the lowest group first, so that nobody runs into the one before
-  const flock = t.pairs.filter((p) => p.a && p.b && p.a.block !== p.b.block), of = (p: Track["pairs"][number]) => `${p.b!.block}|${p.b!.line}`;
+  // words carried to one height go as one group, the lowest group first, so that nobody runs into the one before
+  const flock = t.pairs.filter((p) => p.a && p.b && p.a.block !== p.b.block), of = (p: Track["pairs"][number]) => `${Math.round(p.b!.y)}`;
   if (flock.length) {
     const low = new Map<string, number>(); for (const p of flock) low.set(of(p), Math.max(low.get(of(p)) ?? -Infinity, p.a!.y * 100 + p.a!.x));
     const rank = [...low.entries()].sort((a, b) => b[1] - a[1]).map(([k]) => k); order.clear(); n = Math.max(2, rank.length);
@@ -231,8 +240,8 @@ export const poses = (film: Film, f: number): WordPose[] => {
       // a word that changes its line does not cross the text: it leaves on one side and comes in on the other
       if (far) { const h = lin(f, at, at + len * 0.4), g = lin(f, at + len * 0.35, at + len * 0.8); if (h < 1) push(p.key, p.a, p.a.x, p.a.y, p.a.k, 1 - h); if (g > 0) push(p.key, p.b, p.b.x + (1 - soft(g)) * p.b.size * 0.4, p.b.y, p.b.k, clamp(g * 3)); }
       else if (t.edge && p.a.block !== p.b.block) {
-        const g = boxOf(t.to, t.edge.band), kk = Math.exp(mix(Math.log(p.a.k * p.a.size), Math.log(p.b.k * p.b.size), e)), y = mix(p.a.y, p.b.y, e), mid = y - (p.b.cap * kk) / p.b.size / 2, deep = Math.min(mid - g.y0, g.y1 - mid) / kk;
-        push(p.key, p.b, mix(p.a.x, p.b.x, e), y, kk / p.b.size, 1, undefined, undefined, tint(toneOf(film.look, t.edge.outside), toneOf(film.look, t.edge.inside), lin(deep, -0.35, 0.35)));
+        const g = boxOf(t.to, t.edge.band), ex = ease("glide", f, at, len * 0.62) /* first into the lane, then down */, kk = Math.exp(mix(Math.log(p.a.k * p.a.size), Math.log(p.b.k * p.b.size), ex)), y = mix(p.a.y, p.b.y, e), mid = y - (p.b.cap * kk) / p.b.size / 2, deep = Math.min(mid - g.y0, g.y1 - mid) / kk;
+        push(p.key, p.b, mix(p.a.x, p.b.x, ex), y, kk / p.b.size, 1, undefined, undefined, tint(toneOf(film.look, t.edge.outside), toneOf(film.look, t.edge.inside), lin(deep, -0.35, 0.35)));
       }
       else { const kk = Math.exp(mix(Math.log(p.a.k * p.a.size), Math.log(p.b.k * p.b.size), e)); push(p.key, p.b, mix(p.a.x, p.b.x, e), mix(p.a.y, p.b.y, e), kk / p.b.size, 1, undefined, undefined, p.a.tone === p.b.tone ? undefined : tint(toneOf(film.look, p.a.tone), toneOf(film.look, p.b.tone), lin(e, 0.15, 0.6))); }
     } else if (t.rolls) {

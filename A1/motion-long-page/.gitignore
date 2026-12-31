@@ -5,3 +5,4 @@ studio/public/vo/*/vo.wav
 reels/starter-long-page/
 studio/public/vo/*
 !studio/public/vo/*-long-page/
+__pycache__/
