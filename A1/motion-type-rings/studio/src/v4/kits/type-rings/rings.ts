@@ -126,7 +126,7 @@ export const stateOf = <T extends { name: string }>(film: Film, f: number, name:
   return s as never;
 };
 
-export type Word = { i: number; say: string; angle: number; line: Line; color?: string };
+export type Word = { i: number; say: string; angle: number; line: Line; color?: string; keep?: number };
 export type Setting = { words: Word[]; sign: 1 | -1; seps: { angle: number; line: Line }[]; extra: number; begin: number; mid: number };
 export const styleOf = (film: Film, r: { size: number; font?: string; wght?: number; wdth?: number; track?: number; pairs?: Record<string, number> }): Style =>
   ({ size: r.size, font: r.font ?? film.look.font, wght: r.wght ?? film.look.wght, wdth: r.wdth ?? film.look.wdth, track: r.track ?? -0.005, pairs: r.pairs });
@@ -151,7 +151,7 @@ export const settingOf = (film: Film, r: Ring): Setting => {
   const out: Setting = { words: [], seps: [], sign: r.read === "bottom" || r.read === "left" ? -1 : 1, extra: 0, begin: -180, mid: trueRadius(r, lines[0]!) };
   const col = (it: Item) => (typeof it === "string" ? undefined : it.color);
   if ((r.spread ?? "even") === "even" || !round(r)) {
-    out.words = flow.map(({ i, it }, k) => ({ i, say: sayOf(it), angle: (360 * k) / flow.length, line: lines[k]!, color: col(it) }));
+    out.words = flow.map(({ i, it }, k) => ({ i, say: sayOf(it), angle: (360 * k) / flow.length, line: lines[k]!, color: col(it), keep: typeof it === "string" ? undefined : it.keep }));
     out.begin = -180 / flow.length;
   } else {
     const sep = r.sep ? layout(r.sep, st) : null, gap = (r.gap ?? (r.sep ? 0.3 : 0.6)) * r.size;
@@ -165,7 +165,7 @@ export const settingOf = (film: Film, r: Ring): Setting => {
     const half = (lines[0]!.x1 - lines[0]!.x0 + (lines[0]!.glyphs.length - 1) * out.extra) / 2;
     flow.forEach(({ i, it }, k) => {
       const l = lines[k]!, w = ink(l) + (l.glyphs.length - 1) * out.extra;
-      out.words.push({ i, say: sayOf(it), angle: (x + w / 2 - half) / out.mid / DEG, line: l, color: col(it) });
+      out.words.push({ i, say: sayOf(it), angle: (x + w / 2 - half) / out.mid / DEG, line: l, color: col(it), keep: typeof it === "string" ? undefined : it.keep });
       x += w;
       const g = between + (sep ? 2 : 1) * out.extra * (sep ? 1 : 2);
       if (sep) out.seps.push({ angle: (x + g / 2 - half) / out.mid / DEG, line: sep });
@@ -257,7 +257,7 @@ export const drawRing = (film: Film, f: number, name: string): Drawn[] => {
   s.words.forEach((w, k) => {
     const d = Math.abs(off(w.angle + r.rot * s.sign)), lit = clamp(1.25 - (d / step) * 2);
     const own = w.color ? inkOf(film, w.color) : r.color;
-    one(w.line, w.angle, r.quiet ? tint(r.quiet, own, lit) : own, lit, `w${k}`, w);
+    one(w.line, w.angle, r.quiet && !(w.keep !== undefined && f >= w.keep) ? tint(r.quiet, own, lit) : own, lit, `w${k}`, w);
   });
   s.seps.forEach((w, k) => one(w.line, w.angle, r.quiet ?? r.color, 0, `s${k}`));
   return out;
