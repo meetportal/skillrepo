@@ -81,8 +81,8 @@ export type Say = {
   also?: string[];
   /** frames it takes to come; bars 14, others 10 */
   len?: number;
-  /** "back" (default, not for along and cut): it sinks into its line, from above or below. "cut": it is simply gone */
-  bye?: "back" | "cut";
+  /** "back" (default, not for along and cut): it sinks into its line, from above or below. "down": each row sinks behind its own baseline, for a text under a word in the line. "cut": it is simply gone */
+  bye?: "back" | "down" | "cut";
   byeLen?: number;
   color?: string;
   wght?: number;
@@ -137,7 +137,7 @@ const smooth = new WeakMap<object, Map<string, Float64Array>>();
 export const hear = (voice: Voice | undefined, who: string, band: "loud" | "low" | "mid" | "high", t: number, calm = 1): number => {
   const track = voice?.tracks[who];
   if (!voice) return 0;
-  if (!track) throw new Error(`voice.json has no speaker "${who}"; there are ${Object.keys(voice.tracks).join(", ")}`);
+  if (!track) return 0; // tools/line_check.ts says so
   let m = smooth.get(track); if (!m) smooth.set(track, (m = new Map()));
   const read = (q: number) => {
     const key = `${band}${q}`; let v = m!.get(key);

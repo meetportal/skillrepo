@@ -24,6 +24,7 @@ try {
   }
   for (const n of names) film.lines[n]!.keys.forEach((k, i, all) => { if (i && k.at < all[i - 1]!.at) fault.push(`line ${n}: key at ${k.at} stands behind the one at ${all[i - 1]!.at}; write them in order`); });
   if (film.voice && film.voice.frames < film.rest_from - 30) note.push(`voice.json ends at ${film.voice.frames}, the film at ${film.frames}`);
+  for (const n of names) if (film.voice && !film.voice.tracks[whoOf(film, n)]) { const m = `line ${n} listens to speaker "${whoOf(film, n)}", voice.json has ${Object.keys(film.voice.tracks).join(", ")}`; film.voice.words.length ? fault.push(m) : note.push(`${m}: run flow_sound.py, then voice_data.py --mix with one file for each speaker, then this again`); }
   // 2. the line: no jumps, alive while its speaker speaks
   for (const n of names) {
     const cuts = film.lines[n]!.keys.filter((k) => k.curve === "cut").map((k) => k.at), jump: number[] = [], dead: number[] = [], hard: number[] = [];
@@ -49,7 +50,7 @@ try {
       const b = blockOf(film, s, f), [x0, y0, x1, y1] = b.box;
       if (s.how !== "along" && !s.over && !s.set) for (const n of names) {
         const l = lineAt(film, n, f); if (l.op < 0.05 || l.to <= l.from || (l.up > 1 || l.down > 1)) continue;
-        const gaps = gapsOf(film, n, f), t = l.w / 2 + 3;
+        const gaps = gapsOf(film, n, f), t = l.w / 2 + (l.form.floor < 0.5 ? 16 : 3);
         if (l.pts.some((p) => { const tall = p.h * l.amp * 1.5, way = film.lines[n]!.grow ?? "both", h = l.bars > 0.5 ? (way === "both" ? tall / 2 : way === "up" ? 0 : tall) : l.swell * p.h, up = l.bars > 0.5 ? (way === "both" ? tall / 2 : way === "up" ? tall : 0) : l.swell * p.h; return p.s >= l.from * l.length - 1 && p.s <= l.to * l.length + 1 && p.x > x0 && p.x < x1 && p.y + h + t > y0 && p.y - up - t < y1 && !gaps.some(([a, c, d, e]) => p.x > a && p.x < c && p.y > d && p.y < e) && b.glyphs.some((g) => { const k = b.size / g.adv > 0 ? b.size / b.lines[0]!.size : 1; return p.x > g.gx + (g.x0 - g.x) * k - 2 && p.x < g.gx + (g.x1 - g.x) * k + 2 && p.y + h + t > g.gy + g.y0 * k && p.y - up - t < g.gy + g.y1 * k; }); })) { hit.push(f); break; }
       }
       const mid = (x0 + x1) / 2, my = (y0 + y1) / 2; let back = groundAt(film, f);

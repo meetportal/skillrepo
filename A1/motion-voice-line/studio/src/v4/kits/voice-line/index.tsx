@@ -22,11 +22,11 @@ export const Scene: FC<{ film: Film; f: number; children?: ReactNode }> = ({ fil
 /** Fields, then lines, then words: the usual order. Put the parts yourself for another. */
 export const Everything: FC<{ film: Film; f: number }> = ({ film, f }) => <>{Object.keys(film.lines).map((n) => <Field key={n} film={film} f={f} name={n} />)}{Object.keys(film.lines).map((n) => <VoiceLine key={n} film={film} f={f} name={n} />)}<Says film={film} f={f} /></>;
 
-/** The flat field under a line (inside it, when it is a ring). While a line curls up, the field below sinks away and what the line holds stays. */
+/** The flat field under a line (inside it, when it is a ring). While a line curls up, the field below sinks away and the form fills up from its bottom. */
 export const Field: FC<{ film: Film; f: number; name: string }> = ({ film, f, name }) => {
   const l = lineAt(film, name, f); if (!l.field || l.fieldOp < 0.004) return null;
-  const sunk = l.form.floor, a = l.pts[0]!, b = l.pts[N - 1]!, low = (1 - sunk) * 1500;
-  return <g opacity={l.fieldOp} fill={l.field}>{sunk < 1 ? <path d={`${trace(l.pts)}Z`} /> : null}{sunk > 0.004 ? <path d={sunk < 1 ? `M-60 ${n1(Math.max(...l.pts.map((p) => p.y)) - 2 + low)}H1140V2100H-60Z` : `${trace(l.pts)}L${n1(b.x)} 2100L${n1(a.x)} 2100Z`} /> : null}</g>;
+  const sunk = l.form.floor, a = l.pts[0]!, b = l.pts[N - 1]!, low = (1 - sunk) * 1500, ys = l.pts.map((p) => p.y), bot = Math.max(...ys), top = Math.min(...ys), full = soft(1 - sunk, 0.3, 0.7), id = `f${name}${f}`;
+  return <g opacity={l.fieldOp} fill={l.field}>{sunk < 1 && full > 0 ? <><clipPath id={id}><rect x={-600} width={2300} y={n1(bot - (bot - top) * full)} height={2000} /></clipPath><path d={`${trace(l.pts)}Z`} clipPath={full < 1 ? `url(#${id})` : undefined} /></> : null}{sunk > 0.004 ? <path d={sunk < 1 ? `M-60 ${n1(bot - 2 + low)}H1140V2100H-60Z` : `${trace(l.pts)}L${n1(b.x)} 2100L${n1(a.x)} 2100Z`} /> : null}</g>;
 };
 
 /** One voice: a line, a row of bars, or anything between, on any form. */
@@ -90,6 +90,10 @@ const Bars: FC<{ film: Film; f: number; s: Say; b: Block }> = ({ film, f, s, b }
 export const Words: FC<{ film: Film; f: number; s: Say }> = ({ film, f, s }) => {
   const id = useId().replace(/[^a-z0-9]/gi, ""); if (f < s.in || f >= s.out) return null;
   const b = blockOf(film, s, f), how = s.how ?? "cut", k = scaleOf(b);
+  if (s.bye === "down" && f >= s.out - byeOf(s) && how !== "along") {
+    const t = 1 - hereAt({ ...s, starts: undefined, in: -999 }, f), rows = [...new Set(b.glyphs.map((g) => g.gy))];
+    return <>{rows.map((y, i) => <g key={i}><clipPath id={`${id}${i}`}><rect x={-100} y={n1(y - b.size)} width={1300} height={n1(b.size * 1.24)} /></clipPath><g clipPath={`url(#${id}${i})`}><g transform={`translate(0 ${n1(t * b.size * 1.25)})`}><Letters b={b} at={(g) => (g.gy === y ? `translate(${n1(g.gx)} ${n1(g.gy)})` : null)} /></g></g></g>)}</>;
+  }
   // every word that is not made of the line goes back into it the same way: down into it from above, up into it from below
   if (byeOf(s) && f >= s.out - byeOf(s) && (how === "spoken" || how === "ride" || how === "rise")) {
     const l = lineAt(film, lineOf(film, s), f), mid = yAt(l, (b.box[0] + b.box[2]) / 2), above = (b.box[1] + b.box[3]) / 2 < mid, t = 1 - hereAt({ ...s, starts: undefined, in: -999 }, f), go = above ? mid - b.box[1] + 40 : mid - b.box[3] - 40, end = above ? -400 : 2400;
