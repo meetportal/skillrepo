@@ -1,4 +1,5 @@
 import { clamp, ease, lin, mix, soft, tint, CURVES, type Curve } from "./ease";
+import { signs } from "./type";
 import { boxOf, findIn, layoutPage, type Block, type Box, type Laid, type Look, type Override, type PageSpec, type Tone, type Word } from "./page";
 
 export type On = string | string[];
@@ -241,7 +242,11 @@ export const lines = (film: Film, f: number, ps: WordPose[]): LinePose[] => {
       const e = soft(lin(f, l.at + i * l.each, l.at + i * l.each + l.len)), g = Math.pow(lin(f, l.off, l.off + 7), 1.6), a = x0 + (x1 - x0) * g, b = x0 + (x1 - x0) * e, wt = l.weight ?? size * (l.kind === "box" ? 0.035 : 0.055), color = toneOf(film.look, l.tone), alpha = Math.min(...row.map((q) => q.alpha));
       if (b <= a) return;
       const cap = p.word.cap * p.k;
-      if (l.kind === "rule") out.push({ kind: "rule", x: a, y: y + size * 0.15, w: b - a, h: wt, color, alpha });
+      if (l.kind === "rule") {
+        // the line leaves room for tails that come down through it
+        const top = size * 0.15, tails = row.flatMap((q) => q.word.pieces.flatMap((c) => signs(c.text, c.style).signs.filter((g) => (g.y1 + c.dy) * q.k > top * 0.8).map((g) => [q.x + (c.dx + g.x0) * q.k - size * 0.035, q.x + (c.dx + g.x1) * q.k + size * 0.035] as const))).sort((m, n) => m[0] - n[0]);
+        let from = a; for (const [m, n] of [...tails, [b, b] as const]) { const end = Math.min(m, b); if (end - from > size * 0.05) out.push({ kind: "rule", x: from, y: y + top, w: end - from, h: wt, color, alpha }); from = Math.max(from, n); }
+      }
       else if (l.kind === "strike") out.push({ kind: "strike", x: a - size * 0.06, y: y - cap * 0.36 - wt / 2, w: b - a + size * 0.12, h: wt, color, alpha });
       else if (l.kind === "field") out.push({ kind: "field", x: a - size * 0.12, y: y - cap - size * 0.16, w: b - a + size * 0.24, h: cap + size * 0.36, color, alpha });
       else out.push({ kind: "box", x: x0 - size * 0.22, y: y - cap - size * 0.26, w: (x1 - x0 + size * 0.44), h: cap + size * 0.52, color, alpha, stroke: wt });

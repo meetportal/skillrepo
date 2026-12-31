@@ -32,7 +32,7 @@ export type Head = Place & Text & { kind: "head"; align?: Set; /** true: the wid
 export type Para = Place & Text & { kind: "para"; set?: Set; /** first line of every paragraph but the first, in em (1.2) */ indent?: number; /** rows between paragraphs, takes the place of the indent */ air?: number; /** allowed breaks: ["im-por-tant"] */ hyphens?: string[]; /** first letter over so many lines (2 to 5) */ drop?: number; dropTone?: Tone; /** a sign that stands left of the text ("a", "^*^") */ label?: string; /** the whole text is set in by so many em (1.2 with a label) */ hang?: number; /** the text runs through so many columns inside the span */ columns?: number };
 export type Block =
   | Head | Para
-  | (Place & Text & { kind: "quote"; by?: string; rules?: boolean })
+  | (Place & Text & { kind: "quote"; by?: string; /** rows between the text and `by` (5) */ byGap?: number; rules?: boolean })
   | (Place & Text & { kind: "note"; mark?: string; /** false: no line above; a number: its share of the span (0.3) */ rule?: boolean | number; /** em from the mark to the text (0.72) */ hang?: number; hyphens?: string[] })
   | (Place & Text & { kind: "margin"; /** "body/word": stands on the baseline of that word */ beside: string; set?: Set; label?: string; hang?: number; hyphens?: string[] })
   | (Place & { kind: "entry"; word: string; /** head size; true width with `fit` */ size?: number; fit?: boolean; parts?: string; sound?: string; cls?: string; senses: string[]; labels?: string[]; example?: string; text?: number; lead?: number; hyphens?: string[] })
@@ -221,11 +221,11 @@ const expand = (b: Block, spec: PageSpec, look: Look): Simple[] => {
     case "head": case "para": case "rule": case "band": case "shape": return [b];
     case "quote": {
       const size = b.size ?? 96;
-      const { kind: _k, by, rules, id, row, gap, under, ...text } = b;
+      const { kind: _k, by, byGap, rules, id, row, gap, under, ...text } = b;
       return [
         ...(rules === false ? [] : [{ ...P, id: `${id}.over`, kind: "rule", row, gap, under, weight: 4 } as Simple]),
         { set: "left", cut: 0.8, size, lead: b.lead ?? Math.round((size * 1.12) / spec.row), ...text, id, kind: "para", ...(rules === false ? { row, gap, under } : { gap: 5 }) } as Simple,
-        ...(by ? [{ ...P, id: `${id}.by`, kind: "para", text: by, size: Math.max(28, size * 0.34), set: "left", gap: 4 } as Simple] : []),
+        ...(by ? [{ ...P, id: `${id}.by`, kind: "para", text: by, size: Math.max(28, size * 0.34), set: "left", gap: byGap ?? 5, clear: true } as Simple] : []),
         ...(rules === false ? [] : [{ ...P, id: `${id}.below`, kind: "rule", gap: 5, weight: 4 } as Simple]),
       ];
     }
