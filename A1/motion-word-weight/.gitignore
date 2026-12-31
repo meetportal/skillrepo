@@ -1,0 +1,7 @@
+.venv/
+out/
+node_modules/
+studio/public/vo/*/vo.wav
+reels/starter-word-weight/
+studio/public/vo/*
+!studio/public/vo/*-word-weight/
