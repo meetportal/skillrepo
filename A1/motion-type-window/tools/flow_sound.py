@@ -5,7 +5,7 @@
 film.json holds "frames", "bed": [{"from", "to", "chord": ["D2","A2","E3"], "db", "bright"}] and
 "sounds": [{"f": frame of contact, "s": name, "db", "note", "len" (frames), "to" (note), "pan"}]
 Names: tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat, and for windows: swell (a word opens) part shut (letters, sheets) slab (a sheet lands) through (the view goes through a letter)
-back (time runs back) stop go (time of the world) wash (water) drop. Level -20 is a clear event, -30 a detail.
+back (time runs back) stop go (time of the world) wash (water) drop snap (a string is cut). Level -20 is a clear event, -30 a detail.
 Every sound starts on its frame; air is centred on it. Master: -14 LUFS, true peak under -1 dB."""
 import argparse
 import json
@@ -109,6 +109,8 @@ def make(c):
         x = t(.42); y = np.sin(2 * np.pi * np.cumsum(f * (1 - .6 * np.exp(-x * 13))) / R) * np.sin(np.pi * np.clip(x / .42, 0, 1) ** .45) ** 1.3 + .3 * norm(noise(.42, 900, 4000)) * np.exp(-x * 160)
     elif s == "wash":   # water that rises or runs through
         x = np.linspace(0, 1, int(n * R)); y = norm(noise(n, 160, 900)) * np.sin(np.pi * x) ** 1.4 * (.75 + .25 * np.sin(2 * np.pi * 1.7 * x * n)) + .3 * norm(noise(n, 1200, 4200)) * np.sin(np.pi * x ** 1.5) ** 3
+    elif s == "snap":   # a tight string is cut: a hard click, the string answers and is gone
+        x = t(.5); y = .8 * norm(noise(.5, 2200, 11000)) * np.exp(-x * 330) + np.sin(2 * np.pi * np.cumsum(f * (1 - .16 * (1 - np.exp(-x * 14)))) / R) * np.exp(-x * 19) + .35 * np.sin(4.02 * np.pi * f * x) * np.exp(-x * 34)
     elif s == "drop":
         x = t(.16); y = np.sin(2 * np.pi * np.cumsum(f * 2 * (1 + 1.1 * x / .16)) / R) * np.exp(-x * 32)
     else:

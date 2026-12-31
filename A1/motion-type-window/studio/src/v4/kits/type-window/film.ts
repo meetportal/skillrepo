@@ -48,14 +48,17 @@ export type CutSpec = {
   /** another world comes into the letters, one after the other */
   turns?: { at: number; world: string; from?: Side; each?: number; len?: number; only?: number[] }[];
   keys?: PoseKey[];
-  /** the letters part after letter `after` (from 0) by `by` px; the gap is a window on `world`. by 0 closes. pin: which part stands still */
-  open?: (Key & { after: number; by: number; world?: string; pin?: "l" | "c" | "r" })[];
+  /** top: the window ends flat or in an arch. side: wall left standing between letter and window, px. The letters part after letter `after` (from 0) by `by` px; the gap is a window on `world`. by 0 closes. rise: how far the window climbs above the capitals, px. pin: which part stands still */
+  open?: (Key & { after: number; by: number; rise?: number; side?: number; top?: "flat" | "arch"; world?: string; pin?: "l" | "c" | "r" })[];
+  /** the word is cut in two along a line (scene pixels, left end first) and the halves slip along it by `slip` px and stand `gap` px apart. slip 0, gap 0 heals it */
+  slice?: Slice[];
   letters?: (Key & { n: number[]; dx?: number; dy?: number })[];
   /** a set piece: may be cropped, covered or short; not checked for reading */
   set?: boolean;
   /** frame of the last spoken word, when the word stands with the voice */
   last?: number;
 };
+export type Slice = Key & { line: [[number, number], [number, number]]; slip?: number; gap?: number };
 export type Side = "down" | "up" | "left" | "right";
 export type SaySpec = {
   /** size in px, or w: the ink width the longest line shall have */
@@ -70,6 +73,8 @@ export type Pass = { at: number; len?: number; from: string; cut: string; letter
   back?: boolean };
 /** The scene with the letter, and the scene inside it. */
 export const passScenes = (p: Pass) => (p.back ? { outer: p.to, inner: p.from } : { outer: p.from, inner: p.to });
+/** A sheet with everything on it is cut along a line (screen pixels) and its halves leave across it; scene `to` lies behind. `from` ends at + len, `to` begins at `at`. */
+export type Split = { at: number; len?: number; from: string; to: string; line: [[number, number], [number, number]]; curve?: Curve; slip?: number };
 /** The film itself runs back: in `len` frames from picture `from` to picture `to`. After it the film goes on from picture `to`; keys between them are forgotten. */
 export type Rewind = { at: number; len: number; from: number; to: number };
 export type Sound = { f: number; s: string; note?: string; db?: number; len?: number; to?: string; pan?: number; room?: number };
@@ -77,7 +82,7 @@ export type Film = {
   id: string; frames: number;
   look: { font: string; wght?: number; track?: number; ink: string };
   worlds: Record<string, WorldSpec>;
-  scenes: SceneSpec[]; passes?: Pass[]; rewind?: Rewind[];
+  scenes: SceneSpec[]; passes?: Pass[]; rewind?: Rewind[]; splits?: Split[];
   rest_from: number;
   bed?: { from: number; to: number; chord: string[]; db?: number; bright?: number; fade?: number; fall?: number }[];
   sounds?: Sound[]; fx_db?: number; bed_db?: number;
@@ -129,7 +134,7 @@ export const worldTime = (film: Film, name: string, f: number) => {
 };
 
 export type Mat = { x: number; y: number; s: number; rot: number };               // p -> (x, y) + s * turn(p)
-export type CutState = { spec: CutSpec; m: Mat; line: Line | null; short: number; letters: { d: string; x: number; dx: number; dy: number; box: Box; open: number }[]; panes: { box: Box; world: string; gap: number }[]; turns: { world: string; from: Side; t: number[] }[]; flat: string | null };
+export type CutState = { spec: CutSpec; m: Mat; line: Line | null; short: number; letters: { d: string; x: number; dx: number; dy: number; box: Box; open: number }[]; panes: { box: Box; world: string; gap: number; side?: number; arch?: boolean }[]; turns: { world: string; from: Side; t: number[] }[]; flat: string | null; slice: { line: [[number, number], [number, number]]; dx: number; dy: number } | null };
 
 const shapeOf = (s: Shape, w: number, h: number): string => {
   const x = w / 2, r = Math.min(w, h) / 2;
@@ -168,6 +173,8 @@ export const sheetAt = (scene: SceneSpec, s: SheetSpec, g: number, skip: [number
   return [x + d.dx, y + d.dy, w, h];
 };
 
+/** Way of the upper half of something cut along a line: `slip` along it, `gap` off it. The lower half goes the opposite way. */
+export const apart = ([a, b]: Slice["line"], slip: number, gap: number) => { const n = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / n, uy = (b[1] - a[1]) / n; return { dx: (ux * slip + uy * gap) / 2, dy: (uy * slip - ux * gap) / 2 }; };
 /** Everything about one cut at picture g, before the lens. null while it is not there. */
 export const cutState = (film: Film, scene: SceneSpec, c: CutSpec, g: number, skip: [number, number][] = []): CutState | null => {
   if (!shown(c.in, c.out ?? 1e9, g, skip)) return null;
@@ -182,7 +189,7 @@ export const cutState = (film: Film, scene: SceneSpec, c: CutSpec, g: number, sk
     if (after < 0 || after >= n - 1) throw new Error(`cut "${c.id}": open after ${after}, there are letters 0 to ${n - 1}`);
     const gap = value(ks, "by", 0, g, skip, "soft"), pin = ks[0]!.pin ?? "c", l = pin === "l" ? 0 : pin === "r" ? 1 : 0.5;
     for (let i = 0; i < n; i++) push_[i]! += i <= after ? -gap * l : gap * (1 - l);
-    if (gap > 0.5) panes.push({ gap, world: ks.find((k) => k.world)?.world ?? c.world, box: [after, 0, 0, 0] });
+    if (gap > 0.5) panes.push({ gap, arch: ks.some((k) => k.top === "arch"), side: ks.find((k) => k.side !== undefined)?.side, world: ks.find((k) => k.world)?.world ?? c.world, box: [after, value(ks, "rise", 0, g, skip, "soft"), 0, 0] });
   }
   const out = glyphs.map((p, i) => {
     let open = 1;
@@ -192,15 +199,17 @@ export const cutState = (film: Film, scene: SceneSpec, c: CutSpec, g: number, sk
     return { ...p, dx, dy, open };
   });
   for (const p of panes) {
-    const a = out[p.box[0]]!, b = out[p.box[0] + 1]!, was = b.box[0] - (a.box[0] + a.box[2]), side = Math.max(6, Math.min(was, (line?.cap ?? 0) * 0.06));
+    const a = out[p.box[0]]!, b = out[p.box[0] + 1]!, was = b.box[0] - (a.box[0] + a.box[2]), side = p.side !== undefined ? Math.min(p.side, p.gap / 2) : Math.max(6, Math.min(was, (line?.cap ?? 0) * 0.06));
     const x0 = a.box[0] + a.box[2] + a.dx + side, x1 = b.box[0] + b.dx - side;
-    p.box = [x0, -(line?.cap ?? 0), Math.max(0, x1 - x0), line?.cap ?? 0];
+    const up = p.box[1]; p.box = [x0, -(line?.cap ?? 0) - up, Math.max(0, x1 - x0), (line?.cap ?? 0) + up];
   }
   const turns = (c.turns ?? []).filter((t) => g >= t.at && !gone(t.at, skip)).sort((a, b) => a.at - b.at).map((t) => {
     const order = t.only ?? out.map((_, i) => i);
     return { world: t.world, from: t.from ?? "down", t: out.map((_, i) => (order.includes(i) ? CURVES.glide(g, t.at + order.indexOf(i) * (t.each ?? 3), t.len ?? 14) : 0)) };
   });
-  return { spec: c, m: { x, y, s, rot }, line, short, letters: out, panes, turns, flat: c.world.startsWith("#") ? c.world : null };
+  const sl = c.slice?.filter((k) => k.at <= g && !gone(k.at, skip)).at(-1);
+  const slice = sl ? { line: sl.line, ...apart(sl.line, value(c.slice, "slip", 0, g, skip, "soft"), value(c.slice, "gap", 0, g, skip, "soft")) } : null;
+  return { spec: c, m: { x, y, s, rot }, line, short, letters: out, panes, turns, flat: c.world.startsWith("#") ? c.world : null, slice };
 };
 
 /** Size of a say: given, or found from its width. */
@@ -247,6 +256,13 @@ export const passAt = (film: Film, p: Pass, f: number, skip: [number, number][] 
   return { e, lens: { x: t.x, y: t.y, z, cx, cy } as Lens, next: { cx, cy: cy + 140 * u * (1 - e), u }, rot: turnBack, done: f >= p.at + passLen(p) };
 };
 
+/** The split that is under way at picture g, and how far its halves have gone (px off the line). */
+export const splitAt = (film: Film, g: number, skip: [number, number][] = []) => {
+  const p = film.splits?.find((q) => g >= q.at && g < q.at + (q.len ?? 16) && !gone(q.at, skip));
+  if (!p) return null;
+  const e = CURVES[p.curve ?? "fall"](g, p.at, p.len ?? 16);
+  return { split: p, scene: sceneOf(film, p.from), ...apart(p.line, (p.slip ?? 0) * e, e * 2300) };
+};
 export type Shown = { scene: SceneSpec; lens: Lens; rot: number; inside?: { pass: Pass; next: { cx: number; cy: number; u: number } } };
 /** What stands on the screen at film frame f. */
 export const view = (film: Film, f: number) => {
