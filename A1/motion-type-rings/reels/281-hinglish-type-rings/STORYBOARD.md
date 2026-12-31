@@ -6,12 +6,12 @@
 
 | Frames | Picture |
 |---|---|
-| 0 to 100 | Close to the hub of a navy wheel: Cold email. Jua? comes round below it. Then two arcs swing in above: Ek domain, poori list, |
-| 100 to 284 | Out to the rim. The wheel runs and stops: spam. One notch: phir se. Again: blocked. phir se. invoice / bhi gaya. The next word is always already in sight. |
-| 284 to 374 | **The wheel seen whole.** Spam, phir se, blocked, phir se, all the way round. In the hub: Kismat / pe nahi. |
-| 374 to 415 | **Signature.** Old wheel rolls off to the right along the floor, a new one rolls in behind it and its words come upright as it stops: Nayi machine. |
-| 415 to 541 | Into the new hub. Three rings line up one after the other: teen alag domains, roz thoda warm-up, safe limits. |
-| 541 to 676 | The new wheel spins: every word on it is inbox. It lands on inbox. Once more: reply. |
-| 676 to 840 | The wheel says Mailinfra, shrinks, rolls along the floor, leaves the name behind it and stops as its last o. Free mein start karo. Paise tab, jab kaam kare. |
+| 0 to 106 | Close to the hub of a navy wheel: Cold email. Jua? comes round below it. Then two arcs swing in above: Ek domain, poori list, |
+| 106 to 284 | Out to the rim. The wheel runs and stops: spam. One notch: phir se. Again: blocked. phir se. invoice / bhi gaya. The next word is always already in sight. |
+| 284 to 370 | **The wheel seen whole.** The same bad words all the way round. In the hub: Asli khiladi. Kismat pe nahi. It tries once more, falls back, leans away. |
+| 370 to 416 | **Signature.** A new wheel rolls in along the floor and shoves the old one out; its words come upright as it stops: Nayi machine. |
+| 416 to 548 | Into the new hub. One domain parts into three. "roz" grows along one arc. A red ring comes in, the largest roz swells against it and stays inside. |
+| 548 to 681 | The ring opens to the edge of the wheel. One word at a time, on an even beat: inbox, inbox, inbox. Then reply, aa gaya. |
+| 681 to 840 | The wheel says Mailinfra, shrinks, rolls along the floor, leaves the name behind it and is its last o. Free mein start karo. Paise tab, jab kaam kare: the o hops once. |
 
 **Palette.** Coral ground with a deeper floor, navy wheel, ice blue wheel. **Type.** Familjen Grotesk. No lever, no reels, no coins, no pointer, no numbers. **Against film 280:** level spokes at the right instead of a still centre, two wheels as bodies with weight instead of sentences that close.
