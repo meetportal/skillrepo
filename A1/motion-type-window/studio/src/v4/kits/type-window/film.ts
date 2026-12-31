@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
 import { CURVES, clamp, contrast, distance, hand, lin, mix, push, type Curve } from "./ease";
-import { holeIn, type Box } from "./holes";
+import { holeIn, rings, type Box } from "./holes";
 import { fill, layout, startX, type Line, type Style } from "./type";
 
 /** One change of one or more values. Only what changes is named; keys for different values may overlap. */
 type Key = { at: number; len?: number; curve?: Curve };
-export type PoseKey = Key & { x?: number; y?: number; s?: number; rot?: number };
+/** w, h and round only for shapes: a window grows, shrinks, turns into a dot */
+export type PoseKey = Key & { x?: number; y?: number; s?: number; rot?: number; w?: number; h?: number; round?: number };
 export type LensKey = Key & { x?: number; y?: number; z?: number };
 /** Time of a world: 1 runs, 0 stands, -4 runs back four times as fast. */
 export type RateKey = { at: number; to: number; len?: number };
@@ -33,6 +34,8 @@ export type CutSpec = {
   id: string;
   /** the word, or a shape instead of it */
   say?: string; shape?: Shape;
+  /** corners of a box, lower corners of an arch: 0 square to 1 round. An arch with w = h and round 1 is a disc */
+  round?: number;
   /** centre of the ink (or with align the left or right ink edge) and the baseline; for a shape its lower edge */
   x: number; y: number; align?: "c" | "l" | "r";
   /** ink width and cap height; both: the letter width follows */
@@ -138,8 +141,9 @@ export const worldTime = (film: Film, name: string, f: number) => {
 export type Mat = { x: number; y: number; s: number; rot: number };               // p -> (x, y) + s * turn(p)
 export type CutState = { spec: CutSpec; m: Mat; line: Line | null; short: number; letters: { d: string; x: number; dx: number; dy: number; box: Box; open: number }[]; panes: { box: Box; world: string; gap: number; side?: number; arch?: boolean }[]; turns: { world: string; from: Side; t: number[] }[]; flat: string | null; slice: { line: [[number, number], [number, number]]; dx: number; dy: number } | null };
 
-const shapeOf = (s: Shape, w: number, h: number): string => {
+const shapeOf = (s: Shape, w: number, h: number, round = 0): string => {
   const x = w / 2, r = Math.min(w, h) / 2;
+  if (round > 0 && (s === "box" || s === "arch")) { const t = s === "arch" ? r : r * round, b = r * round, k = 0.4477; return `M${-x} ${-b}L${-x} ${-h + t}C${-x} ${-h + t * k} ${-x + t * k} ${-h} ${-x + t} ${-h}L${x - t} ${-h}C${x - t * k} ${-h} ${x} ${-h + t * k} ${x} ${-h + t}L${x} ${-b}C${x} ${-b * k} ${x - b * k} 0 ${x - b} 0L${-x + b} 0C${-x + b * k} 0 ${-x} ${-b * k} ${-x} ${-b}Z`; }
   if (typeof s === "object") return s.path;
   if (s === "disc") return `M${-x} ${-h / 2}C${-x} ${-h / 2 - h * 0.2761} ${-w * 0.2761} ${-h} 0 ${-h}C${w * 0.2761} ${-h} ${x} ${-h / 2 - h * 0.2761} ${x} ${-h / 2}C${x} ${-h / 2 + h * 0.2761} ${w * 0.2761} 0 0 0C${-w * 0.2761} 0 ${-x} ${-h / 2 + h * 0.2761} ${-x} ${-h / 2}Z`;
   if (s === "arch") return `M${-x} 0L${-x} ${-h + r}C${-x} ${-h + r * 0.4477} ${-r * 0.5523} ${-h} 0 ${-h}C${r * 0.5523} ${-h} ${x} ${-h + r * 0.4477} ${x} ${-h + r}L${x} 0Z`;
@@ -182,8 +186,9 @@ export const cutState = (film: Film, scene: SceneSpec, c: CutSpec, g: number, sk
   if (!shown(c.in, c.out ?? 1e9, g, skip)) return null;
   const { line, short } = lineOf(film, c), d = sheetShift(scene, c.on, g, skip);
   const x = value(c.keys, "x", c.x, g, skip) + d.dx, y = value(c.keys, "y", c.y, g, skip) + d.dy, s = value(c.keys, "s", 1, g, skip), rot = value(c.keys, "rot", 0, g, skip);
-  const shift = line ? startX(line, 0, c.align ?? "c") : c.align === "l" ? c.w! / 2 : c.align === "r" ? -c.w! / 2 : 0;
-  const glyphs = line ? line.glyphs.map((p) => ({ d: p.d, x: p.x + shift, box: [p.x0 + shift, Math.min(p.y0, -line.cap), p.x1 - p.x0, Math.max(p.y1, 0) - Math.min(p.y0, -line.cap)] as Box })) : [{ d: shapeOf(c.shape!, c.w!, c.h!), x: shift, box: [shift - c.w! / 2, -c.h!, c.w!, c.h!] as Box }];
+  const cw = c.w === undefined ? 0 : value(c.keys, "w", c.w, g, skip), ch = c.h === undefined ? 0 : value(c.keys, "h", c.h, g, skip);
+  const shift = line ? startX(line, 0, c.align ?? "c") : c.align === "l" ? cw / 2 : c.align === "r" ? -cw / 2 : 0;
+  const glyphs = line ? line.glyphs.map((p) => ({ d: p.d, x: p.x + shift, box: [p.x0 + shift, Math.min(p.y0, -line.cap), p.x1 - p.x0, Math.max(p.y1, 0) - Math.min(p.y0, -line.cap)] as Box })) : [{ d: shapeOf(c.shape!, cw, ch, value(c.keys, "round", c.round ?? 0, g, skip)), x: shift, box: [shift - cw / 2, -ch, cw, ch] as Box }];
   const n = glyphs.length, each = c.each ?? 2, len = c.len ?? 10;
   const panes: CutState["panes"] = [], push_ = new Array<number>(n).fill(0);
   for (const after of new Set((c.open ?? []).map((o) => o.after))) {
@@ -221,6 +226,13 @@ export const sizeOf = (film: Film, q: SaySpec) => {
   if (q.size) return q.size;
   if (!q.w) throw new Error(`"${q.say}" needs size or w`);
   return Math.min(...q.say.split("\n").map((t) => fill(t, { w: q.w, font: q.font ?? film.look.font, wght: q.wght ?? 800, wdth: q.wdth, track: q.track, pairs: q.pairs }).style.size));
+};
+/** The dot of an i or j as a thing of its own: centre, size and the top of the stem, on the frame when the word stands with its ink centre at x and its baseline at y. Set the word with "ı" and draw the dot yourself. */
+export const dotOf = (line: Line, n: number, x: number, y: number) => {
+  const g = line.glyphs[n], parts = (g ? rings(g.d) : []).map((r) => ({ x0: Math.min(...r.map((p) => p[0])), x1: Math.max(...r.map((p) => p[0])), y0: Math.min(...r.map((p) => p[1])), y1: Math.max(...r.map((p) => p[1])) })).sort((a, b) => a.y0 - b.y0);
+  if (!g || parts.length < 2) throw new Error(`letter ${n} has no dot`);
+  const d = parts[0]!, x0 = startX(line, x) + g.x;
+  return { x: x0 + (d.x0 + d.x1) / 2, y: y + (d.y0 + d.y1) / 2, w: d.x1 - d.x0, h: d.y1 - d.y0, stem: y + parts[1]!.y0 };
 };
 /** What a scene stands on at picture g: the front sheet that covers the whole frame, else the ground. */
 export const standsOn = (scene: SceneSpec, g: number, skip: [number, number][] = []) => {

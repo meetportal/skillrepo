@@ -2,7 +2,7 @@ import React from "react";
 import type { Film, SceneSpec } from "../film";
 
 // Every part that the starter does not show, one picture of 60 frames each. The line of data beside each cut is made to be copied.
-const S = "#F2C46D", D = "#1F2A44", names = ["stripes", "blend", "thread", "shapes", "arch", "slice", "splits", "change places", "level of a world", "letters step, shut", "own, a sheet lifts"];
+const S = "#F2C46D", D = "#1F2A44", names = ["stripes", "blend", "thread", "shapes", "arch", "slice", "splits", "change places", "level of a world", "letters step, shut", "own, a sheet lifts", "a window becomes a dot"];
 const at = (i: number) => i * 60;
 const scene = (i: number, more: Omit<SceneSpec, "id" | "from" | "to" | "ground"> & { ground?: string }): SceneSpec => ({ id: `s${i}`, from: at(i), to: at(i + 1), ground: S, ...more, says: [{ say: names[i]!, x: 70, y: 420, size: 60, in: at(i) }, ...(more.says ?? [])] });
 
@@ -29,6 +29,7 @@ export const film: Film = {
     scene(8, { cuts: [{ id: "a", say: "WARM", x: 540, y: 960, w: 940, world: "cold", in: at(8), how: "cut" }] }),
     scene(9, { cuts: [{ id: "a", say: "STEPS", x: 540, y: 960, w: 940, world: "stripes", in: at(9), how: "cut", letters: [{ at: at(9) + 8, n: [2], dy: 120, len: 10 }, { at: at(9) + 30, n: [2], dy: 0, len: 10 }, { at: at(9) + 40, n: [4], show: 0, len: 10 }] }] }),
     scene(10, { ground: "dots", says: [], sheets: [{ id: "lid", color: S, box: [0, 0, 1080, 1920], keys: [{ at: at(10) + 16, y: -540, len: 24 }] }], cuts: [{ id: "a", say: "UNDER", x: 540, y: 1240, w: 940, world: "dots", on: "lid", in: at(10), how: "cut" }] }),
+    scene(11, { cuts: [{ id: "a", shape: "arch", x: 540, y: 1000, w: 420, h: 440, world: "hill", in: at(11), how: "cut", keys: [{ at: at(11) + 18, y: 800, w: 60, h: 60, round: 1, len: 18 }] }] }),
   ],
   splits: [{ at: at(6), len: 16, from: "s5", to: "s6", line: [[0, 920], [1080, 780]], slip: 60 }],
   rest_from: names.length * 60 - 80, bed: [], sounds: [],

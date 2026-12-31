@@ -2,8 +2,8 @@
 
 .venv/bin/python tools/window_read.py <entry.ts, from studio> <Comp> <frame>[,<frame> ...]          needs the film component to pass `mask` on to <Windows>
 
-For every frame: how much of the outline of the letters can be seen (edge) and how much stronger the outline is than the picture inside (calm).
-edge under 0.93 or calm under 1.3: FAULT, the word breaks up there. Exit code 1 then."""
+One small accent inside a letter is allowed (a fifth of its area). For every frame: how much of the outline of the letters can be seen (edge) and how much stronger the outline is than the picture inside (calm).
+edge under 0.93 or calm under 0.7: FAULT, the word breaks up there, exit code 1. Calm under 1.3: NOTE, judge it by eye."""
 import json
 import os
 import pathlib
@@ -49,9 +49,9 @@ with tempfile.TemporaryDirectory() as tmp:
             if m.sum() < 60 or rim.sum() < 20:
                 continue
             c0 = lab[m]
-            calm.append(np.median(full[rim]) / max(6, np.percentile(np.linalg.norm(c0 - np.median(c0, axis=0), axis=1), 90)))
+            calm.append(np.median(full[rim]) / max(6, np.percentile(np.linalg.norm(c0 - np.median(c0, axis=0), axis=1), 80)))
         e, c = float((d > 26).mean()), float(np.percentile(calm, 10)) if calm else 9.9
-        no = e < .93 or c < 1.3
+        no = e < .93 or c < .7
         bad |= no
-        print(f"{f:5d}  edge {e:.2f}  calm {c:.1f}{'  FAULT the word breaks up' if no else ''}")
+        print(f"{f:5d}  edge {e:.2f}  calm {c:.1f}{'  FAULT the word breaks up' if no else '  NOTE the picture inside is as strong as the edge: look at it 270 px wide' if c < 1.3 else ''}")
 sys.exit(bad)

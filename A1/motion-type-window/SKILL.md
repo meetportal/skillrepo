@@ -97,6 +97,7 @@ Use each once. The signature needs one of the first six.
 | The gap climbs as an arched window | room of its own | 14 | `open` with `rise`, `top: "arch"` |
 | A line runs from word to word | connected, a string, a road | 30 to 60 | `threads` of a world |
 | A shape is the window | sign, door, sun | as a word | `shape: "arch"` and others |
+| The window shrinks to a dot | that was all, wait | 18 | `keys` with `w h round` |
 | Type behind type | what it is made of | slow | world `rows` |
 | Colour crosses the word | mood turns | 60 to 90 | world `blend` |
 | Letter steps out | the odd one | 10 | `letters: [{ at, n: [2], dy: 40 }]` |
@@ -142,8 +143,8 @@ cd <this folder>              # the one that holds SKILL.md; every command start
 python3 -m venv .venv && .venv/bin/pip install -q numpy scipy pillow opencv-python-headless fonttools brotli uharfbuzz
 export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1)   # again in every new shell; empty: Remotion fetches its own
 
-# the gallery: stripes, blend, thread, shapes, arch, slice, splits, change places, level, letters, own world; 60 frames each
-(cd studio && SCALE=0.4 node stills.mjs src/v4/kits/type-window/gallery/entry.tsx WindowGallery /tmp/g 30,140,265,365,475)
+# the gallery: stripes, blend, thread, shapes, arch, slice, splits, change places, level, letters, own world, a window becomes a dot; 60 frames each
+(cd studio && SCALE=0.4 node stills.mjs src/v4/kits/type-window/gallery/entry.tsx WindowGallery /tmp/g 30,140,265,365,475,695)
 # new film
 .venv/bin/python tools/new_reel.py --from type-window --id <NN>-english-<slug> --comp <Comp>
 cd studio
@@ -198,14 +199,14 @@ All frames are film frames. Pixels are those of the frame. Colours are `#RRGGBB`
 
 - **scenes**: shown from `from` to before `to`; scenes overlap only during a pass. `ground` a colour or the name of a world. `colors: [{ at, color, len }]` changes a flat ground. `lens: [{ at, x, y, z, len }]`: point x, y stands in the middle (540, 960 is home), z times as large.
 - **cuts**: `x` centre of the ink (`align: "l"` or `"r"`: that edge), `y` baseline. `in`, `out`, `how: "blind" | "cut"` for coming, `shut` for going, `from: "down" | "up" | "left" | "right"`, `each`, `len`. `keys` for `x y s rot`; `s` and `rot` turn about (x, y). `turns: [{ at, world, each: 3, len: 14, only: [0, 1] }]`. `open: [{ at, after: 1, by: 300, len: 16 }, { at, after: 1, by: 0 }]`: `after: 1` is behind the second letter; each half moves `by` / 2, and with 70 px of margin all above 140 cuts the outer letters: right for a moment, else start with `w` 940 minus `by`. The gap is as high as the capitals, from `y` minus cap height to `y`; what a world shows there must lie in that band. `pin: "l"` holds the left part, `world` another picture in the gap; `rise: 300` lets the window climb above the capitals, `top: "arch"` rounds it, `side: 20` leaves wall beside the letters, below 0 it grows over the place of a letter that is shut. `slice: [{ at, len, line: [[0, 900], [1080, 760]], slip: 60, gap: 24 }]` cuts the word along a line of the scene, left end first; give several words the same line (type `CutLine`). `letters: [{ at, n: [2], dx, dy, show }]`, `show: 0` shuts these letters, 1 opens them. `last` frame of the last spoken word. `set: true`: meant to be cropped or covered, not checked. Letters count from 0, spaces left out.
-- **Shapes**: `shape: "disc" | "box" | "arch" | "play" | "pause"` or `{ path }` with `w` and `h`: the path in real pixels (not scaled), centre x 0, lower edge y 0, `w` and `h` its true size; a shape that stands on the lower edge of the frame needs `y` 300 further down, or its foot shows in a pass or split; `y` is the lower edge.
+- **Shapes**: `shape: "disc" | "box" | "arch" | "play" | "pause"`, `round` 0 to 1 for the corners, `keys` also for `w h round` (an arch that ends with w = h and `round: 1` is a dot), or `{ path }` with `w` and `h`: the path in real pixels (not scaled), centre x 0, lower edge y 0, `w` and `h` its true size; a shape that stands on the lower edge of the frame needs `y` 300 further down, or its foot shows in a pass or split; `y` is the lower edge.
 - **sheets**: back to front; a cut or say with `on: "<id>"` is printed on it and moves with it. Write everything as it lies at home (`box`); `keys` give the place of its upper left corner: `{ id: "front", color, box: [0, 560, 1080, 1500], keys: [{ at: 0, y: 1950, len: 0 }, { at: 90, y: 560, len: 18, curve: "fall" }] }`. `box` is x, y, width, height. A sheet that comes up from below needs a height far beyond the frame, or its lower end shows; one that lifts to show what is under it ends exactly at 1920: `box: [0, 0, 1080, 1920], keys: [{ at: 90, y: -540, len: 24 }]`. `r` rounds the corners.
 - **says**: `size`, or `w` for the ink width wanted; `x` left edge (or `align`), `y` baseline of the first line, `set: true` as for cuts, `\n` for more, `lead`, `words` one frame a word, `out` (fades 6 frames), `how: "cut"`, `color`, `keys`, `on`.
 - **passes**: `from` ends where the pass ends, `to` begins where it starts; both see the whole pass. The new scene stands on the colour that is flown into: the sheet for `counter`, the world for `stroke` (then `ground: "sea"`). To lift a sheet later, give the new scene `ground: "sea"` and a sheet of the flown colour that covers the frame. `back: true`: `from` is the scene we are in, `cut` and `letter` are in `to`, and `from` stands on the sheet of that word.
 - **splits**: `[{ at, len: 16, from: "a", to: "b", line: [[0, 900], [1080, 760]], slip: 60 }]`, `from` ends and `to` begins at `at`; the halves of the wall leave across the line. It goes on well from a `slice` on the same line.
 - **rewind**: `from` is normally `at`; keys between `to` and the end of the run are forgotten, so the film goes on from picture `to`.
 
-Parts for own code: `<Windows film={film} f={f} mask={mask}>{svg on top}</Windows>`; `<World film={film} name="sea" f={f} />` inside an `<svg>`; `cutAt(film, "dawn", f)` gives `x0 y0 x1 y1`, `letters` (boxes on the screen) or null; `fill("Mailinfra", { w: 940, font: "mona" }).line.glyphs[3].x1` places inside a line; `contrast(a, b)`, `tint(a, b, t)`, `worldTime(film, "sea", f)`.
+Parts for own code: `<Windows film={film} f={f} mask={mask}>{svg on top}</Windows>`; `<World film={film} name="sea" f={f} />` inside an `<svg>`; `cutAt(film, "dawn", f)` gives `x0 y0 x1 y1`, `letters` (boxes on the screen) or null; `fill("Mailinfra", { w: 940, font: "mona" }).line.glyphs[3].x1` places inside a line; `dotOf(line, 4, 540, 880)` the dot of an i as a thing of its own (set the word with "ı", as in 261); `contrast(a, b)`, `tint(a, b, t)`, `worldTime(film, "sea", f)`.
 
 ## Checks and traps
 
