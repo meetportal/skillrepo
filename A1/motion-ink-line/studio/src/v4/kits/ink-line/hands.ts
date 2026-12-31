@@ -141,8 +141,9 @@ export const missing = (say: string, hand: HandName) => [...new Set([...(hand ==
 export type Word = { text: string; line: Line; x0: number; x1: number };
 /** A text as the way of the pen, one entry a word, base line at y 0, first letter at x 0, capitals `size` high. */
 export const handwrite = (say: string, hand: HandName, size: number, track = 0): Word[] => {
-  const H = HANDS[hand], k = size / H.cap, no = missing(say, hand);
-  if (!H) throw new Error(`hand "${hand}" does not exist. Use letter, note or caps.`);
+  const H = HANDS[hand];
+  if (!H) throw new Error(`hand "${hand}" does not exist. Use letter, note or caps. (fit(text, width, hand), widthOf(text, hand, size))`);
+  const k = size / H.cap, no = missing(say, hand);
   if (no.length) throw new Error(`the hand "${hand}" cannot write ${no.join(" ")} in "${say}". Digits are written as words.`);
   const out: Word[] = [];
   let pen = 0;

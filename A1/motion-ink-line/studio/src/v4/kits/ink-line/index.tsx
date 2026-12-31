@@ -15,6 +15,7 @@ export const inkOf = (look: Look, ink = "ink"): [string, string] => {
 };
 /** Draws one line with its width, its tones and its dry places. */
 export const paint = (c: CanvasRenderingContext2D, v: Seen, wet: string, dry: string, paper: string, drying = 40, fresh = true) => {
+  const light = (c0: string) => parseInt(c0.slice(1, 3), 16) + 2 * parseInt(c0.slice(3, 5), 16) + parseInt(c0.slice(5, 7), 16), shine = light(paper) > light(wet) ? tint(wet, paper, 0.55) : tint(wet, "#ffffff", 0.6);
   const i0 = Math.ceil(v.from), i1 = Math.floor(v.to), pts: number[] = [];
   const at = (q: number) => { const i = Math.floor(q), u = q - i, j = Math.min(i + 1, v.x.length - 1), g = v.up[j] ? 0 : u; return { x: v.x[i]! + (v.x[j]! - v.x[i]!) * g, y: v.y[i]! + (v.y[j]! - v.y[i]!) * g, w: v.w[i]! + (v.w[j]! - v.w[i]!) * g, h: v.h[i]!, i }; };
   if (v.from < i0) pts.push(v.from); for (let i = i0; i <= i1; i++) pts.push(i); if (v.to > i1) pts.push(v.to);
@@ -51,7 +52,7 @@ export const paint = (c: CanvasRenderingContext2D, v: Seen, wet: string, dry: st
     a = b + 1;
   }
   // light on wet ink, gone after a third of a second
-  if (fresh) for (let k = 1; k < P.length; k++) { const p = P[k]!, q = P[k - 1]!, age = v.age[p.i]!; if (age < 10 && p.w > 7 && !jump(k)) { const r = p.w * 0.2, g = p.h; c.strokeStyle = tint(wet, paper, 0.55); c.globalAlpha = 0.5 * (1 - age / 10) * clamp((p.w - 7) / 9); c.lineWidth = p.w * 0.11; c.beginPath(); c.moveTo(q.x + Math.sin(g) * r, q.y - Math.cos(g) * r); c.lineTo(p.x + Math.sin(g) * r, p.y - Math.cos(g) * r); c.stroke(); } }
+  if (fresh) for (let k = 1; k < P.length; k++) { const p = P[k]!, q = P[k - 1]!, age = v.age[p.i]!; if (age < 10 && p.w > 7 && !jump(k)) { const r = p.w * 0.2, g = p.h; c.strokeStyle = shine; c.globalAlpha = 0.5 * (1 - age / 10) * clamp((p.w - 7) / 9); c.lineWidth = p.w * 0.11; c.beginPath(); c.moveTo(q.x + Math.sin(g) * r, q.y - Math.cos(g) * r); c.lineTo(p.x + Math.sin(g) * r, p.y - Math.cos(g) * r); c.stroke(); } }
   c.globalAlpha = 1;
 };
 /** All marks of a film, or some of them, on a transparent ground. */

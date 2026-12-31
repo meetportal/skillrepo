@@ -141,7 +141,7 @@ export const seen = (film: Film, id: string, f: number): Seen | null => {
     const A = k ? evenOf(list[k - 1]!, target(list[k - 1]!), list[k - 1]!.match) : evenOf(m, () => s), B = evenOf(b, target(b), b.match), t = (CURVES[b.curve ?? (b.how === "pull" ? "hand" : "glide")])(f, b.at, len);
     if (t >= 1) { const e = target(b)(), q = e.x.length; return cut({ ...e, age: new Array(q).fill(f - b.at - len * 0.6), from: 0, to: q - 1 }, m, f, e.t); }
     const q = morph(A, B, t, b.how ?? "glide"), c = q.x.length, h = q.x.map((_, i) => { const j = Math.max(1, i); return Math.atan2(q.y[j]! - q.y[j - 1]!, q.x[j]! - q.x[j - 1]!); });
-    return { ...q, up: q.w.map((v, i) => i > 0 && v < 0.4), h, age: new Array(c).fill(mix(30, 6, Math.sin(Math.PI * t))), slow: new Array(c).fill(0.4), dry: new Array(c).fill(0), from: 0, to: c - 1 };
+    return { ...q, up: q.w.map((v, i) => i > 0 && v < 0.4), h, age: new Array(c).fill(mix(34, len * 0.4, t)), slow: new Array(c).fill(0.4), dry: new Array(c).fill(0), from: 0, to: c - 1 };
   }
   let to = n - 1; if (f < r.end) { let a = 0, b = n - 1; while (b - a > 1) { const c = (a + b) >> 1; if (r.when[c]! <= f) a = c; else b = c; } const u = clamp((f - r.when[a]!) / (r.when[b]! - r.when[a]! || 1)); to = s.up[b] ? a : a + u; }
   return cut({ x: s.x, y: s.y, w: s.w, up: s.up, h: s.h, slow: s.slow, dry: s.dry, age: r.when.map((v) => f - v), from: 0, to }, m, f, s.t);

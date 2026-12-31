@@ -3,7 +3,7 @@ import { bar, circle, envelope, Film, fit, gate, Mark, openLetter, shareAt, widt
 /** Word starts from the voice, in frames. */
 const T = {
   once: -9, very: 27, letter: 47, round: 56, out: 74, gate: 89, front: 100, domain: 112, gone: 106, others: 132, fast: 218, hm: 246, back: 270,
-  no: 291, o: 299, stop: 369, road: 402, own: 440, each: 492, morning: 548, sun: 556, came: 589, go: 602,
+  no: 291, o: 299, stop: 369, road: 402, own: 440, each: 492, morning: 548, sun: 556, came: 589, go: 600,
   houses: 630, name: 660, start: 701, co: 741, pay: 746, fold: 796, end: 840,
 };
 /** Every picture has its own place on the one sheet: `P(x, y)` takes a point as seen on screen to its place in the world. */
@@ -49,7 +49,7 @@ export const film: Film = {
     { id: "level", from: "road", draw: "M -90 1430 C 90 1430 40 1090 240 1090 L 850 1090 C 1050 1090 1010 1465 1190 1465", ...D.p(0, 0), s: D.k, weight: 18 * D.k, at: T.morning, len: 24, curve: "even" },
     { id: "again", draw: gate(500 * D.k, 790 * D.k), ...D.p(540, 1085), at: T.morning + 4, len: 20, weight: 150, ...BRUSH, back: { at: T.came + 13, len: 16 } },
     { id: "reply", draw: envelope(820, 560, 0.28), ...D.p(540, 1010), s: D.k, weight: 18 * D.k, ink: "second", at: 520, len: 20, cover: true, move: [{ at: 521, len: 1, curve: "cut", y: D.p(540, 760).y, s: 0.01 }, { at: T.came - 4, len: 22, curve: "glide", y: D.p(540, 1010).y, s: 1 }] },
-    { id: "goon", write: "Yes, go on.", ...D.p(536, 1190), size: 152, weight: 14 * D.k * D.k, hand: "note", pen: "brush", ink: "second", at: T.go, len: 15 },
+    { id: "goon", write: "Yes, go on.", ...D.p(536, 1190), size: 152 * D.k, weight: 14 * D.k, hand: "note", pen: "brush", ink: "second", at: T.go, len: 13 },
     { id: "row", draw: ROW, ...E.p(0, 0), s: E.k, weight: 18 * E.k, at: T.houses, len: 22, curve: "even", out: T.name + 18, becomes: [{ write: "M", align: "l", ...E.p(540 - W0 / 2, 760), size: NAME * E.k, at: T.name, len: 18, how: "glide", weight: 14 * E.k, match: [[shareAt({ draw: ROW, waver: 0 }, LOOK, 249), 0.01], [shareAt({ draw: ROW, waver: 0 }, LOOK, 831), 0.97]] }] },
     // from here on the pen writes: the M is there already
     { id: "name", ...NAMED, weight: 14 * E.k, at: T.name + 12, len: 26, shows: T.name + 18, move: [{ at: T.co - 6, len: 14, x: E.p(540 - CO / 2, 0).x }] },
@@ -79,7 +79,7 @@ export const film: Film = {
     { f: 368, s: "pat", note: "D3", db: -24 },
     { f: 427, s: "pluck", note: "D4", db: -26 }, { f: 451, s: "pluck", note: "F4", db: -26 }, { f: 474, s: "pluck", note: "Bb4", db: -26 },
     { f: T.each - 1, s: "tick", note: "D4", db: -26 }, { f: T.each + 13, s: "tick", note: "F4", db: -26 }, { f: T.each + 25, s: "tick", note: "Bb4", db: -26 },
-    { f: T.morning + 13, s: "thud", note: "D3", db: -20 }, { f: T.morning + 24, s: "thud", note: "A2", db: -19 }, { f: T.came + 1, s: "sheet", len: 16, db: -24 }, { f: T.came + 14, s: "pat", note: "G3", db: -20 }, { f: T.go + 15, s: "dot", note: "D4", db: -20 },
+    { f: T.morning + 13, s: "thud", note: "D3", db: -20 }, { f: T.morning + 24, s: "thud", note: "A2", db: -19 }, { f: T.came + 1, s: "sheet", len: 16, db: -24 }, { f: T.came + 14, s: "pat", note: "G3", db: -20 }, { f: T.go + 13, s: "dot", note: "D4", db: -20 },
     { f: T.houses + 12, s: "pluck", note: "D4", db: -28 }, { f: T.houses + 17, s: "pluck", note: "F#4", db: -28 }, { f: T.name + 4, s: "air", len: 16, db: -32 }, { f: T.name + 17, s: "glass", note: "A4", db: -27 },
     { f: T.pay + 26, s: "dot", note: "A4", db: -24 }, { f: T.fold + 2, s: "sheet", len: 10, db: -20 }, { f: T.fold + 9, s: "crease", note: "D4", db: -14 }, { f: T.fold + 11, s: "pluck", note: "D4", db: -20 },
   ],

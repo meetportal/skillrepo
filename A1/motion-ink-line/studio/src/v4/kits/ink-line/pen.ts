@@ -56,6 +56,6 @@ export const stroke = (l: Line, pen: PenName, weight: number, unit: number, dryB
   let mean = 0; for (const s of speed) mean += s / n;
   for (let i = 1; i < n; i++) t[i] = t[i - 1]! + (l.up[i] ? step[i]! * 0.42 / mean + unit * 0.28 : step[i]! / speed[i]!);
   const cost = t[n - 1] || 1, amount = dryBrush ?? P.dry;
-  const dry = speed.map((s, i) => clamp(amount * (clamp((s - 0.72) / 0.6) * 0.75 + 0.25 * clamp(run[i]! / (unit * 9)))));
+  const dry = speed.map((s, i) => clamp(amount * clamp((whole[i]! / weight - 3) / 5) * (clamp((s - 0.72) / 0.6) * 0.75 + 0.25 * clamp(run[i]! / (unit * 9)))));
   return { ...l, w, h, dry, slow: speed.map((s) => clamp(1.25 - s)), t: t.map((v) => v / cost), len: step.reduce((a, b) => a + b, 0), cost };
 };
