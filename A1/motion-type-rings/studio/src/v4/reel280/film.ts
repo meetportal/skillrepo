@@ -7,6 +7,9 @@ export const T = {
 };
 const look = { ground: "#C6B8EC", ink: "#0F3A2E", quiet: "#A797D6", accent: "#FF7A33", pale: "#F1EBFF", dim: "#34594C", font: "archivo", wght: 760, wdth: 100 };
 
+/** The filter comes in three steps: frame, radius that is left. */
+const STEP: [number, number][] = [[136, 1070], [147, 690], [159, 296]];
+
 // first half: rings that grow by the same factor
 const R = [360, 466, 604, 782, 1012, 1310], S = [62, 80, 104, 135, 175, 226];
 const openers = ["hi there", "quick question", "just circling back", "did you see this?", "one more thing", "hello again"];
@@ -18,8 +21,8 @@ const spam: Ring[] = R.map((r, i) => ({ name: `s${i}`, r, size: S[i]!, items: ["
 export const AT: Record<"A" | "B" | "C", XY> = { A: [-215, -430], B: [215, 0], C: [-215, 430] };
 const small = (name: string, items: string[]): Ring => ({ name, at: AT.A, r: 248, size: 62, items, spread: "fill", part: 0, gap: 0.34, wght: 680, reads: name === "a" ? "run" : false });
 const a = { ...small("a", ["a few", "emails", "today,", "a few more", "tomorrow,", "and so on,"]), at: AT.A };
-const b = { ...small("b", ["a few", "this week,", "a few more", "next week,", "and so on,"]), at: AT.B };
-const c = { ...small("c", ["a few", "this month,", "a few more", "next month,", "and so on,"]), at: AT.C };
+const b = { ...small("b", ["a few", "emails", "today,", "a few more", "tomorrow,", "and so on,"]), at: AT.B };
+const c = { ...small("c", ["a few", "emails", "today,", "a few more", "tomorrow,", "and so on,"]), at: AT.C };
 const upTo = (r: Ring, i: number) => partAfter({ look }, r, i);
 
 // the name: three round dots are left open for the three discs
@@ -27,14 +30,20 @@ const Z = 0.98, C: XY = [540, 850], size = 174, base = 800;
 const world = (x: number, y: number): XY => [(x - C[0]) / Z, (y - C[1]) / Z];
 const line = layout("mailinfra.co", { size, font: look.font, wght: look.wght, wdth: 100, track: -0.03 }), x0 = startX(line, 540);
 const dot = (i: number, up: number): XY => { const g = line.glyphs[i]!; return world(x0 + (g.x0 + g.x1) / 2, base - up); };
-const DOT = 18.5, ROW: XY[] = [world(404, 990), world(540, 990), world(676, 990)], DOTS: XY[] = [dot(2, 126 - 16.5), dot(4, 126 - 16.5), dot(9, 15.5)];
+const DOT = 17, ROW: XY[] = [world(404, 850), world(540, 850), world(676, 850)], DOTS: XY[] = [dot(2, 118), dot(4, 118), dot(9, 15.5)];
+
+const goSize = fitSize({ look }, "Go on.", 900, { wght: 820, track: -0.035 }), go = layout("Go on.", { size: goSize, font: look.font, wght: 820, wdth: 100, track: -0.035 });
+const goAll = (go.x0 + go.x1) / 2, goWord = (go.x0 + go.glyphs[3]!.x1) / 2, goW = go.glyphs[3]!.x1 - go.x0, GO = { x: 540 + (goWord - goAll) * Z, base: 936, y: 0 };
+GO.y = GO.base + (1530 - Math.min((goW * goW) / (8 * 1530), go.cap * 0.6) * 0.5) * Z;   // the flat word hangs a little lower than its ring
+const inGo = (i: number, up: number): XY => { const g = go.glyphs[i]!; return world(540 + ((g.x0 + g.x1) / 2 - goAll) * Z, GO.base - up * Z); };
+const stop = go.glyphs[4]!, INGO: [XY, number][] = [[inGo(1, go.xh / 2), go.xh * 0.4], [inGo(2, go.xh / 2), go.xh * 0.4], [inGo(4, (stop.x1 - stop.x0) / 2), (stop.x1 - stop.x0) / 2]];
 
 export const film: Film = {
   id: "280-english-type-rings", frames: T.end, look,
   rings: [...loud, ...spam, a, b, c,
-    { name: "answer", r: 1530, size: fitSize({ look }, "Go on.", 900, { wght: 820, track: -0.035 }), items: ["Go on."], at: world(540, 2290), flat: true, wght: 820, track: -0.035, show: [T.wide + 20, T.off + 12] },
+    { name: "answer", r: 1530, size: goSize, items: ["Go on"], at: world(GO.x, GO.y), flat: true, wght: 820, track: -0.035, show: [T.wide + 20, T.off + 12] },
     { name: "quietly", r: 346, size: 66, items: ["do not disturb"], at: [0, 1500], part: 0, spread: "run", show: [T.level - 12, 500] },
-    { name: "post", r: 244, size: 64, items: ["thank you", "see you on Monday", "invoice attached"], sep: "·", spread: "fill", at: [0, 1500], reads: false, show: [T.off, T.end] },
+    { name: "post", r: 690, size: 108, items: ["thank you", "see you on Monday", "invoice attached", "happy birthday"], sep: "·", spread: "fill", at: [0, 1500], reads: false, show: [T.off, T.end] },
   ],
   discs: [
     { name: "core", r: 300, color: "pale", z: 6.5 },
@@ -42,7 +51,7 @@ export const film: Film = {
     { name: "B", r: 0, color: "ink", at: [0, 0], z: 2.1, show: [T.send - 6, T.end] },
     { name: "C", r: 0, color: "ink", at: [0, 0], z: 2, show: [T.dom - 6, T.end] },
   ],
-  covers: [{ name: "iris", r0: 1500, r1: 3000, hole: [0, 0], color: "ink", show: [T.iris - 2, T.open + 14] }],
+  covers: [{ name: "iris", r0: 1500, r1: 3000, hole: [0, 0], color: "ink", show: [130, T.open + 14] }],
   turns: [
     ...R.flatMap((_, i) => { const d = spins[i]!, v = d * (6.5 - i * 0.6), w = d * (10 - i * 0.9), stop = 17 + i * 3; return [
       { at: 0, ring: `l${i}`, speed: d * 0.7, len: 6 }, { at: 6, ring: `l${i}`, curve: "even" as const, len: 42 }, { at: 48, ring: `l${i}`, speed: v, len: 70 },
@@ -53,17 +62,19 @@ export const film: Film = {
     { at: T.today + 2, ring: "a", to: "today,", len: 30, curve: "hand" },
     { at: T.more, ring: "a", to: "tomorrow,", len: 28, curve: "hand" },
     { at: T.a, ring: "a", to: "and so on,", len: 14 },
-    { at: 300, ring: "b", to: "next week,", curve: "cut" }, { at: T.b, ring: "b", to: "and so on,", len: 14 },
-    { at: 300, ring: "c", to: 3, curve: "cut" }, { at: T.c, ring: "c", to: "and so on,", len: 14 },
+    { at: 300, ring: "b", to: "tomorrow,", curve: "cut" }, { at: T.b, ring: "b", to: "and so on,", len: 14 },
+    { at: 300, ring: "c", to: "tomorrow,", curve: "cut" }, { at: T.c, ring: "c", to: "and so on,", len: 14 },
+    { at: T.b + 16, ring: "a", by: -34, len: 14, curve: "soft" },
+    { at: T.c + 16, ring: "c", by: 96, len: 18, curve: "soft" }, { at: T.c + 16, ring: "b", by: -96, len: 18, curve: "soft" }, { at: T.c + 16, ring: "a", by: 96, len: 18, curve: "soft" },
     { at: T.wide, ring: "answer", by: -62, curve: "cut", len: 1 }, { at: T.reply - 9, ring: "answer", to: 0, len: 26, curve: "glide" }, { at: T.off - 2, ring: "answer", by: 62, len: 14, curve: "fall" },
-    { at: T.off, ring: "post", by: -58, curve: "even", len: T.end - T.off },
+    { at: T.off, ring: "post", by: -30, curve: "even", len: T.end - T.off },
   ],
   changes: [
     ...R.slice(1).map((_, i) => ({ at: 6 + i * 7, ring: `l${i + 1}`, part: 1, len: 13, curve: "soft" as const })),
-    { at: T.iris - 2, ring: "iris", r0: 296, len: 13, curve: "soft" },
-    ...R.map((_, i) => ({ at: T.iris + 3 - i, ring: `s${i}`, color: "ground", quiet: "ground", len: 2, curve: "even" as const })),
+    ...STEP.map(([at, r0]) => ({ at, ring: "iris", r0, len: 8, curve: "soft" as const })),
+    ...R.map((r, i) => ({ at: STEP.find(([, r0]) => r0 < r)![0] + 2, ring: `s${i}`, color: "ground", quiet: "ground", len: 1, curve: "cut" as const })),
     ...R.map((_, i) => ({ at: T.stop - 14 + i * 3, ring: `s${i}`, quiet: "dim", len: 14, curve: "hand" as const })),
-    { at: T.hurt - 1, ring: "core", pos: [54, 62], len: 7, curve: "soft" }, { at: T.hurt, ring: "s0", pos: [20, 24], len: 8, curve: "soft" }, { at: T.stop, ring: "iris", r0: 200, len: 1, curve: "cut" },
+    { at: T.hurt - 1, ring: "core", pos: [92, 104], len: 6, curve: "soft" }, { at: T.hurt, ring: "s0", pos: [34, 38], len: 7, curve: "soft" }, { at: T.hurt - 2, ring: "iris", r0: 120, len: 1, curve: "cut" },
     { at: T.open, ring: "iris", r0: 1600, len: 18, curve: "glide" },
     // one becomes three
     { at: T.open + 8, ring: "core", pos: [0, 1500], len: 30 },
@@ -72,22 +83,22 @@ export const film: Film = {
     { at: T.send - 6, ring: "A", pos: AT.A, len: 18 }, { at: T.send - 6, ring: "B", pos: AT.B, len: 18 }, { at: T.dom - 4, ring: "C", pos: AT.C, len: 18 },
     // small rounds
     { at: T.today - 1, ring: "a", part: upTo(a, 0), len: 5, curve: "even" }, { at: T.today + 2, ring: "a", part: upTo(a, 2), len: 30, curve: "hand" }, { at: T.more, ring: "a", part: upTo(a, 4), len: 28, curve: "hand" },
-    { at: T.rest + 10, ring: "b", part: upTo(b, 3), len: 1, curve: "cut" }, { at: T.rest + 10, ring: "c", part: upTo(c, 3), len: 1, curve: "cut" },
+    { at: T.rest + 10, ring: "b", part: upTo(b, 4), len: 1, curve: "cut" }, { at: T.rest + 10, ring: "c", part: upTo(c, 4), len: 1, curve: "cut" },
     { at: T.a + 3, ring: "a", part: 1, len: 13, curve: "even" }, { at: T.b + 3, ring: "b", part: 1, len: 13, curve: "even" }, { at: T.c + 3, ring: "c", part: 1, len: 13, curve: "even" },
     { at: T.a + 16, ring: "A", color: "accent", len: 1, curve: "cut" }, { at: T.b + 16, ring: "B", color: "accent", len: 1, curve: "cut" }, { at: T.c + 16, ring: "C", color: "accent", len: 1, curve: "cut" },
     { at: T.level - 9, ring: "quietly", part: 1, len: 13, curve: "even" },
     // the three rounds become three dots that wait for an answer
     ...(["A", "C", "B"] as const).flatMap((w, i) => [
       { at: T.wide + i * 3, ring: w, pos: ROW[i]!, r: 36 / Z, len: 20 }, { at: T.wide + i * 3, ring: w.toLowerCase(), pos: ROW[i]!, r: 36, size: 9, len: 20 }, { at: T.wide + i * 3 + 9, ring: w.toLowerCase(), alpha: 0, len: 4, curve: "even" as const },
-      { at: T.reply - 8 + i * 5, ring: w, r: 46 / Z, len: 5, curve: "soft" as const }, { at: T.reply - 3 + i * 5, ring: w, r: 36 / Z, len: 7, curve: "soft" as const },
+      { at: T.reply - 9 + i * 5, ring: w, r: 46 / Z, len: 4, curve: "soft" as const }, { at: T.reply - 5 + i * 5, ring: w, r: 36 / Z, len: 4, curve: "soft" as const },
+      { at: T.reply + 9 + i * 2, ring: w, pos: INGO[i]![0], r: INGO[i]![1], len: 10, curve: "soft" as const },
       { at: T.off + 1 + i * 3, ring: w, pos: DOTS[i]!, r: DOT / Z, len: 22 },
     ]),
-    { at: T.off, ring: ["core", "post"], pos: world(540, 1700), len: 34 }, { at: T.off - 1, ring: "core", r: 208, len: 1, curve: "cut" },
+    { at: T.off, ring: ["core", "post"], pos: world(540, 2110), len: 36 }, { at: T.off - 1, ring: "core", r: 600, len: 1, curve: "cut" },
   ],
   views: [
     { at: 0, on: [0, 0], to: [540, 820], zoom: 1 },
     { at: T.iris - 4, on: [0, 0], to: [540, 1000], zoom: 1, len: 24 },
-    { at: 198, on: [0, 0], to: [540, 900], zoom: 1.36, len: 30, curve: "hand" },
     { at: T.open + 2, on: [0, 0], to: [540, 800], zoom: 1.05, len: 26 },
     { at: 312, on: AT.A, to: [540, 840], zoom: 1.78, len: 24 },
     { at: T.rest - 4, on: [0, 1500], to: [540, 900], zoom: 1.2, len: 30 },
@@ -103,10 +114,10 @@ export const film: Film = {
     { say: "sending", x: 0, y: 30, size: 84, in: T.send - 2, out: 318, with: "B", color: "ground", grow: 215 },
     { say: "domains", x: 0, y: 30, size: 84, in: T.dom - 2, out: 318, with: "C", color: "ground", grow: 215 },
     ...(["A", "B", "C"] as const).map((w, i) => ({ say: "sending\ndomain", x: 0, y: -8, size: 74, in: 318, set: i > 0, out: [T.a, T.b, T.c][i]! + 16, with: w, color: "ground", grow: 215 })),
-    ...(["A", "B", "C"] as const).map((w, i) => ({ say: "sending\ndomain", x: 0, y: -8, size: 74, in: [T.a, T.b, T.c][i]! + 16, out: T.wide + [0, 6, 3][i]! + 5, with: w, grow: 215, set: true })),
-    { say: "main\ndomain", x: 0, y: -6, size: 54, in: T.off, with: "core", grow: 208, set: true },
-    { say: "First reply:", x: 540, y: 480, size: 84, in: T.reply, out: T.off, how: "rise", leave: "rise" },
-    { say: "Start free.", x: 540, y: 990, size: 92, in: T.free + 4, how: "rise" },
+    ...(["A", "B", "C"] as const).map((w, i) => ({ say: "closed.", x: 0, y: 30, size: 92, in: [T.a, T.b, T.c][i]! + 16, out: T.wide + [0, 6, 3][i]! + 5, with: w, grow: 215, set: true })),
+    { say: "main\ndomain", x: 0, y: -330, size: 128, in: T.off, with: "core", grow: 600, set: true },
+    { say: "First reply:", x: 540, y: 610, size: 84, in: T.reply, out: T.off, how: "rise", leave: "rise" },
+    { say: "Start free.", x: 540, y: 990, size: 92, in: T.name - 2, how: "rise" },
     { say: "Pay when it works.", x: 540, y: 1110, size: 92, in: T.pay, how: "rise" },
   ],
   rest_from: T.name + 20, grounds: [[look.ground, 0]],
@@ -120,7 +131,7 @@ export const film: Film = {
   sounds: [
     { f: 0, s: "whirr", len: 40, note: "B2", db: -30 }, ...["B3", "D4", "F#4", "A4", "B4"].map((note, i) => ({ f: 14 + i * 7, s: "notch", note, db: -24, pan: i % 2 ? 0.3 : -0.3 })),
     { f: 52, s: "wheel", len: 103, rate: 6, end: 34, note: "F#4", db: -27 }, { f: 52, s: "whirr", len: 116, note: "B2", db: -30 },
-    { f: 155, s: "wheel", len: 28, rate: 34, end: 4, note: "F#4", db: -25 }, { f: 160, s: "air", len: 16, db: -20 }, { f: 167, s: "deep", note: "B1", db: -12 },
+    { f: 155, s: "wheel", len: 28, rate: 34, end: 4, note: "F#4", db: -25 }, { f: 138, s: "thud", note: "B1", db: -20 }, { f: 149, s: "thud", note: "B1", db: -17 }, { f: 161, s: "deep", note: "B1", db: -10 },
     ...["F#4", "D4", "B3", "A3"].map((note, i) => ({ f: 171 + i * 3, s: "notch", note, db: -20 + i })),
     { f: T.hurt, s: "thud", note: "C2", db: -8 }, { f: T.hurt + 1, s: "rim", db: -24 }, { f: T.open + 4, s: "air", len: 18, db: -23 },
     { f: T.sep - 4, s: "pop", note: "D4", db: -20 }, { f: T.send - 4, s: "pop", note: "F#4", db: -20, pan: 0.3 }, { f: T.dom - 4, s: "pop", note: "A4", db: -20, pan: -0.2 },
@@ -128,7 +139,8 @@ export const film: Film = {
     { f: T.level + 13, s: "pluck", note: "D3", db: -20 },
     ...[[T.a, "D4"], [T.b, "F#4"], [T.c, "A4"]].flatMap(([f, note]) => [{ f: (f as number) + 3, s: "wheel", len: 12, rate: 14, end: 24, note: "A4", db: -30 }, { f: (f as number) + 16, s: "lock", note, db: -13 }]),
     ...["A4", "A4", "A4"].map((note, i) => ({ f: T.reply - 8 + i * 5, s: "pop", note, db: -25 })),
-    { f: T.reply - 6, s: "whirr", len: 24, note: "D3", db: -24 }, { f: T.reply + 13, s: "lock", note: "D3", db: -12 }, { f: T.reply + 15, s: "glass", note: "D5", db: -22 },
+    { f: T.b + 18, s: "wheel", len: 10, rate: 16, end: 6, note: "F#4", db: -30 }, { f: T.c + 18, s: "wheel", len: 16, rate: 22, end: 5, note: "A4", db: -25 },
+    { f: T.reply - 6, s: "whirr", len: 24, note: "D3", db: -24 }, { f: T.reply + 14, s: "lock", note: "D3", db: -12 }, { f: T.reply + 15, s: "glass", note: "D5", db: -22 },
     { f: T.level - 9, s: "wheel", len: 13, rate: 18, end: 14, note: "D4", db: -32 },
     { f: T.off + 17, s: "tap", note: "A4", db: -20 }, { f: T.off + 20, s: "tap", note: "D5", db: -20 }, { f: T.off + 23, s: "tap", note: "F#5", db: -18 },
     { f: T.pay + 2, s: "pluck", note: "A3", db: -22 }, { f: 824, s: "lock", note: "D4", db: -19 },

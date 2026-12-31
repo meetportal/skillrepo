@@ -30,7 +30,8 @@ Example: `reels/280-english-type-rings` (six rings round one disc, shut by an ir
 | Centre | x 540, y 820 to 900; for a column of words on top y 1000 |
 | Word at the reading place | 100 to 220 px on screen; round: at most 60 degrees of its ring, 75 is the limit (`ring_check`) |
 | Level word in the centre | 100 to 150 px, inside 0.8 of the disc's width |
-| Whole ring to be read as one sentence | 60 px and more on screen, 35 to 50 letters |
+| Whole ring to be read as one sentence | 60 px and more on screen, 35 to 50 letters, `reads: "run"`, never the only place of an important word |
+| Safe area | what must be read lies in x 70 to 1010, y 270 to 1300 (`GUIDES=1` before `node stills.mjs` draws it); forms may leave it |
 | Texture ring | 58 px and more on screen; under 1.5 rounds a second |
 | Free space between rings | 0.35 to 0.6 of the size of the inner one |
 | Ring round a disc | baseline 1.15 times the radius of the disc |
@@ -44,7 +45,7 @@ Example: `reels/280-english-type-rings` (six rings round one disc, shut by an ir
 - **Setting a ring** (`part`): turn and `part` with the same start, length and curve (`hand`, 26 to 32 frames), so the letters appear under one fixed point like type under a pen. The last piece that closes: 13 frames, `even`, then the lock.
 - **Running**: `speed` over 20 to 40 frames, `even`, then `brake` for 17 to 45. 5 to 8 degrees a frame is too fast to read and does not flicker; the kit draws a streak. A brake needs the way it naturally runs: `ring_check` says which length fits.
 - **View**: 22 to 30 frames, 5 to 7 moves in 28 s. Go closer for one ring, further away each time one more is complete.
-- **Rest**: 24 frames after a sentence has lined up; a word alone 10 frames plus 6. After a run of quick pictures one of 40 frames in which nothing turns.
+- **Rest**: 24 frames after a sentence has lined up; any text needs 10 frames plus 6 per word (`flow_check`). After a run of quick pictures one of 40 frames in which nothing turns.
 - First 12 frames: a ring is already turning or being set. Last 60: one very large quiet ring goes on evenly (0.1 degree a frame) under the resting name.
 
 ## From a line of copy to a picture
@@ -128,7 +129,7 @@ export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome
 .venv/bin/python tools/new_reel.py --from type-rings --id <NN>-english-<slug> --comp <Comp>
 cd studio
 bun ../tools/ring_check.ts src/v4/reel<NN>/film.ts            # what can be read, from when to when; writes reels/<id>/film.json
-SCALE=0.5 node stills.mjs src/v4/reel<NN>/entry.ts <Comp> /tmp/s 0,30,60,90
+SCALE=0.5 node stills.mjs src/v4/reel<NN>/entry.ts <Comp> /tmp/s 0,30,60,90        # GUIDES=1 before it: safe area and centre
 cd ..
 .venv/bin/python tools/flow_check.py reels/<id>/film.json [film.mp4] [--scene]      # reading time, digits, safe area, ending; --scene for ten seconds or less
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<NN>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
@@ -154,9 +155,10 @@ export const film: Film = {
   rest_from: 460, grounds: [["#CFD673", 0]], bed: [], sounds: [{ f: 48, s: "notch", note: "D5", db: -20 }],
 };
 ```
-- **ring**: `r` radius of the baseline; `size`; `items`, words or `{ say, color }`; `spread` `even` (default, equal angles), `run` (equal gaps, `gap` in em), `fill` (letterspaced until it closes); `copies` a number or `"fit"`; `sep: "·"`; `part` 0 to 1; `open` 0 to 1; `read` `top bottom` or, with `set: "spoke"`, `right left`; `align: "out"` for spokes that end next to the outer ring; `at` its own centre; `color`, `quiet` names of `look` or hex; `wght wdth track font pairs`; `bent` bends the letters, for size over a quarter of r; `reads: false` for texture, `"run"` for a sentence read round with the voice; `show: [from, to]`; `z`.
+- **ring**: `r` radius of the baseline; `size`; `items`, words or `{ say, color }`; `spread` `even` (default, equal angles), `run` (equal gaps, `gap` in em), `fill` (letterspaced until it closes); `copies` a number or `"fit"`; `sep: "·"`; `part` 0 to 1; `open` 0 to 1; `read` `top bottom` or, with `set: "spoke"`, `right left`; `align: "out"` for spokes that end on one circle (`r` stays the inner edge, the longest word sets the outer); `at` its own centre; `color`, `quiet` names of `look` or hex; `wght wdth track font pairs`; `bent` bends the letters, for size over a quarter of r; `reads: false` for texture, `"run"` for a sentence read round with the voice; `show: [from, to]`; `z`.
 - **turns**: `{ at, ring, to, len, curve }`. `to` a word, its index, or degrees for discs, bands, hands, covers. The shortest way unless `dir: 1` (clockwise) or `-1`; `full: 1` one more round. `ring: ["a", "b"], lag: 4` for several. `by` degrees instead of `to`. Curves `click` (default) `glide hand soft even fall cut`; running: `{ speed: 6, len: 30 }`, then `{ curve: "even", len: 40 }`, then `{ curve: "brake", to, len: 40 }`, each starting on the frame the one before ends.
 - **changes**: `{ at, ring, len, curve }` with any of `r size part open alpha w from r0 r1 hole pos color quiet`. Works for every part by its name; the default curve is `glide`, 18 frames.
+- **rest_from**: the frame from which nothing new comes; you state it, the check counts from it (75 frames, with `--scene` a third of the film). **grounds** `[[colour, from frame]]`, 45 frames apart. **show** is a hard cut; to come softly a part starts with `alpha: 0` and a change to 1.
 - **bands** `{ name, r, w, from, part, cap }`, **ticks** `{ name, r, n, len, w, every: { n, len, w } }`, **hands** `{ name, r0, r1, w, dot, trace: { r, w } }`, **covers** `{ name, r0, r1, hole: [from, to] }`, **discs** `{ name, r }`. Order: discs 0, ticks 1, bands 2, rings 3, hands 4, covers 5, world words 6; `z` overrules.
 - **views**: `{ at, on, to, zoom, rot, len, curve }`: the world point `on` (or the reading place of a ring, by name) comes to the screen point `to`.
 - **says**: `x`, `y` on the screen, `y` the baseline of the first line (`\n` for more, `lead` their distance as a multiple of `size`), `align` `c l r`, `in`, `out`, `how` and `leave` `cut rise fade`. `on: "world"`: in world pixels, moves with the view. `with: "disc"`: lies on that part, x and y from its centre, turns, goes and grows with it (`grow` the radius at which it has its true size). `last`: frame of the last spoken word. `set: true`: may be small or cut, not checked.
@@ -168,7 +170,7 @@ export const film: Film = {
 <Scene film={film} f={f} under={<circle r={400} />} over={<Name f={f} />}><circle r={9} /></Scene>   // own things: under and children in the world, over on the screen
 <Parts film={film} f={f} only={["a", "b"]} />                       // some parts again, inside an <svg>
 ```
-Helpers in `film.ts`: `steps(ring, words, at, every, len)`, `spin(ring, { at, speed, up, hold, brake, to })`, `lineUp({ ring: word }, at, { len, lag, against })` for `turns`; `fitRing(film, items, { size, copies, sep })` the radius on which a text closes; `fitSize(film, word, width)`; `partAfter(film, ring, i)`; `placeOf(film, f, ring, word)` a screen point; `layout(text, { size, font, wght, track })` letters with exact edges, `startX(line, 540)` where to begin; `arc(r, from, to)` a path; `rotOf`, `stateOf`, `eyeOf`, `readAt` for own drawings.
+Helpers in `film.ts`: `steps(ring, words, at, every, len)`, `spin(ring, { at, speed, up, hold, brake, to })`, `lineUp({ ring: word }, at, { len, lag, against })` for `turns`; `fitRing(film, items, { size, copies, sep })` the radius on which a text closes; `fitSize(film, word, width)`; `outside(film, ring)` the `r` of the next spoke ring, one word space further out; `partAfter(film, ring, i)`; `placeOf(film, f, ring, word)` a screen point; `layout(text, { size, font, wght, track })` letters with exact edges, `startX(line, 540)` where to begin; `arc(r, from, to)` a path; `rotOf`, `stateOf`, `eyeOf`, `readAt` for own drawings.
 
 ## Checks and traps
 

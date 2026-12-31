@@ -1,5 +1,5 @@
 import { FC, ReactNode } from "react";
-import { AbsoluteFill } from "remotion";
+import { AbsoluteFill, getInputProps } from "remotion";
 import { clamp, leave, lin, soft } from "./ease";
 import type { Band, Cover, Disc, Film, Hand, Ring, Say, Ticks } from "./film";
 import { DEG, drawRing, eyeOf, indexOf, inkOf, rotOf, stateOf, styleOf } from "./rings";
@@ -24,7 +24,7 @@ const Smear: FC<P & { name: string; r: number; size: number; children: (turn: nu
   const now = rotOf(film, f, name), was = rotOf(film, f - 0.45, name), px = Math.abs(now - was) * DEG * r * eyeOf(film, f).zoom;
   const n = px > size * eyeOf(film, f).zoom * 0.16 ? Math.min(26, 2 + Math.ceil(px / Math.max(3, size * eyeOf(film, f).zoom * 0.03))) : 1;
   if (n === 1 || indexOf(film).parts.get(name)!.turns.some((t) => t.curve === "cut" && f >= t.at && f < t.at + 1)) return <>{children(0)}</>;
-  return <>{Array.from({ length: n }, (_, i) => <g key={i} opacity={Math.min(1, 1.7 / n)}>{children((was - now) * (i / (n - 1)))}</g>)}</>;
+  return <>{Array.from({ length: n }, (_, i) => <g key={i} fillOpacity={Math.min(1, 1.7 / n)} strokeOpacity={Math.min(1, 1.7 / n)}>{children((was - now) * (i / (n - 1)))}</g>)}</>;
 };
 
 export const RingOf: FC<P & { name: string }> = ({ film, f, name }) => {
@@ -96,6 +96,8 @@ export const DiscOf: FC<P & { name: string }> = ({ film, f, name }) => {
   return d.on && d.r > 0.05 ? <circle cx={d.at[0]} cy={d.at[1]} r={d.r} fill={d.color} opacity={d.alpha} /> : null;
 };
 
+/** Largest radius a disc has while a word lies on it. */
+const largest = (film: Film, name: string, from: number, to: number) => Math.max(1, stateOf<Disc>(film, from, name).r, ...indexOf(film).parts.get(name)!.changes.filter((c) => c.r !== undefined && c.at < to && c.at + (c.len ?? 18) > from).map((c) => c.r!));
 /** One level word or line of `says`. y is the baseline of the first line. */
 export const SayOf: FC<P & { say: Say }> = ({ film, f, say: s }) => {
   if (f < s.in || f >= (s.out ?? film.frames)) return null;
@@ -105,7 +107,7 @@ export const SayOf: FC<P & { say: Say }> = ({ film, f, say: s }) => {
   const id = `say${(s.say + s.in).replace(/[^a-z0-9]/gi, "")}${Math.round(s.y + 2000)}`, moves = come < 0.9995 || go > 0;
   const base = s.with ? stateOf<{ name: string; r?: number }>(film, f, s.with) : null;
   if (base && !base.on) return null;
-  const full = base?.kind === "disc" ? Math.max(1, ...[(indexOf(film).parts.get(s.with!)!.part.r as number) ?? 1, ...indexOf(film).parts.get(s.with!)!.changes.map((c) => c.r ?? 0)]) : 1;
+  const full = base?.kind === "disc" ? largest(film, s.with!, s.in, out) : 1;
   const k = base?.kind === "disc" && s.grow !== false ? base.r! / (s.grow || full) : 1;
   return (
     <g opacity={o < 0.999 ? o : undefined} transform={base ? `translate(${base.at[0]} ${base.at[1]}) rotate(${base.rot})${k !== 1 ? ` scale(${k})` : ""}` : undefined}>
@@ -139,6 +141,7 @@ export const Scene: FC<P & { children?: ReactNode; under?: ReactNode; over?: Rea
         <g transform={`${e.rot ? `rotate(${e.rot} 540 820) ` : ""}translate(${e.b[0].toFixed(3)} ${e.b[1].toFixed(3)}) scale(${e.zoom.toFixed(6)})`}>{under}<Parts film={film} f={f} />{children}</g>
         {(film.says ?? []).map((s, i) => (s.on === "world" || s.with ? null : <SayOf key={i} film={film} f={f} say={s} />))}
         {over}
+        {getInputProps().guides ? <g fill="none" stroke="#FF00AA" strokeWidth={3}><rect x={70} y={270} width={940} height={1030} /><path d="M500 820H580M540 780V860" /></g> : null}
       </svg>
     </AbsoluteFill>
   );

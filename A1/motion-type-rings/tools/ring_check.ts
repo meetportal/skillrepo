@@ -26,8 +26,9 @@ for (const r of film.rings ?? []) {
     const { say, from, at } = run, stay = f - from;
     if (r.reads !== false && stay >= 5) {
       texts.push({ say, in: from, out: f, box: at.box.map(Math.round), size: Math.round(at.size), ring: r.name });
-      if (Math.abs(at.tilt) > 1.2) bad.push(`"${say}" on ${r.name} stands ${at.tilt.toFixed(1)} degrees off level at ${run.f}; turn it with "to", not with "by"`);
-      if (at.arc > 75) bad.push(`"${say}" on ${r.name} is bent over ${at.arc.toFixed(0)} degrees at ${run.f}: larger r, smaller size, or flat: true (up to 60 reads at once, 75 is the limit)`);
+      if (Math.abs(at.tilt) > 1.2 && Math.abs(eyeOf(film, run.f).rot) > 0.5) note.push(`"${say}" on ${r.name} is read at ${run.f} while the view is tilted ${eyeOf(film, run.f).rot.toFixed(0)} degrees; if that is not meant, rot: 0`);
+      else if (Math.abs(at.tilt) > 1.2) bad.push(`"${say}" on ${r.name} stands ${at.tilt.toFixed(1)} degrees off level at ${run.f}; turn it with "to", not with "by"`);
+      if (at.arc > 75 && r.reads !== "run") bad.push(`"${say}" on ${r.name} is bent over ${at.arc.toFixed(0)} degrees at ${run.f}: larger r, smaller size, or flat: true (up to 60 reads at once, 75 is the limit); a sentence that is meant to be read round the ring gets reads: "run"`);
       const c = contrast(stateOf<Ring>(film, run.f, r.name).color, onDisc(run.f, (at.box[0] + at.box[2]) / 2, (at.box[1] + at.box[3]) / 2));
       if (c < 4.5) bad.push(`"${say}" on ${r.name}: contrast ${c.toFixed(1)} at ${run.f}, needs 4.5`);
     }
@@ -59,7 +60,7 @@ for (let f = 0; f < film.frames; f += 5) {
     const a = on[i]!, b = on[j]!, k = `${a.name}|${b.name}`;
     if (seen.has(k) || a.at[0] !== b.at[0] || a.at[1] !== b.at[1]) continue;
     const [a0, a1] = span(a), [b0, b1] = span(b);
-    if (a0 < b1 - 2 && b0 < a1 - 2) { seen.add(k); bad.push(`rings ${a.name} (${Math.round(a0)} to ${Math.round(a1)}) and ${b.name} (${Math.round(b0)} to ${Math.round(b1)}) lie over each other at ${f}`); }
+    if (a0 < b1 - 2 && b0 < a1 - 2) { seen.add(k); bad.push(`rings ${a.name} (${Math.round(a0)} to ${Math.round(a1)}) and ${b.name} (${Math.round(b0)} to ${Math.round(b1)}) lie over each other at ${f}; the outer one needs r ${Math.ceil(a0 < b0 ? b.r + a1 - b0 + 0.35 * a.size : a.r + b1 - a0 + 0.35 * b.size)}${a.set === "spoke" ? " (or r: outside(film, ring))" : ""}`); }
   }
   for (const r of on) if (r.set === "spoke" && !seen.has(r.name)) {
     const n = r.items.length * Number(r.copies ?? 1), need = n * r.size * 0.92, have = 2 * Math.PI * r.r;

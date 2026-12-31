@@ -54,7 +54,7 @@ export type Say = {
   on?: "screen" | "world";
   /** name of a disc, band, hand: the word lies on it, goes and turns with it, grows with a disc; x, y are then measured from its centre */
   with?: string;
-  /** with a disc: the radius at which the word has its true size (default its largest), or false: never scaled */
+  /** with a disc: the radius at which the word has its true size (default its largest while the word is there), or false: never scaled */
   grow?: number | false;
   color?: string; wght?: number; wdth?: number; track?: number; font?: string; pairs?: Record<string, number>; lead?: number; last?: number; set?: boolean; z?: number;
 };
