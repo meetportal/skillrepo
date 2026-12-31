@@ -10,7 +10,7 @@ export * from "./things";
 export * from "./type";
 
 type Colours = Record<Role, string>;
-const coloursOf = (film: Film, t: ThingDef, ground: string): Colours => {
+export const coloursOf = (film: Film, t: ThingDef, ground: string): Colours => {
   const k = film.look, body = colorOf(film, t.body, "paper"), mark = colorOf(film, t.mark, "a"), dark = colorOf(film, t.dark, k.dark ? "dark" : "ink"), paper = k.paper;
   const shade = tint(k.ink, k.ground, 0.4);
   return { body, lo: tint(body, shade, 0.2), hi: tint(body, "#ffffff", 0.3), mark, marklo: tint(mark, shade, 0.24), dark, paper, paperlo: tint(paper, shade, 0.2), ground };

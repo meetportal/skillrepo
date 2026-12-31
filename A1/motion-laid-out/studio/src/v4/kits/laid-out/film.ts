@@ -66,7 +66,7 @@ const cellGap = (film: Film): [[number, number], number] => { const c = film.gri
 const px = (s: Span, c: [number, number], g: number): [number, number] => [s[0] * c[0] + (s[0] - 1) * g, s[1] * c[1] + (s[1] - 1) * g];
 const thingOf = (film: Film, id: string) => { const t = film.things[id]; if (!t) throw new Error(`no thing "${id}" in things: ${Object.keys(film.things).join(", ")}`); if (!t.kind && t.word === undefined) throw new Error(`thing "${id}" needs a kind or a word`); if (t.kind) kindOf(t.kind); return t; };
 /** things with print are drawn anew at any size; others keep their form and are turned as a whole */
-export const carriesPrint = (t: Thing) => t.word !== undefined || !!t.say || ["sign", "card", "tile", "sticker", "seal", "tag", "ticket"].includes(t.kind ?? "");
+export const carriesPrint = (t: Thing) => t.word !== undefined || !!t.say || ["sign", "card", "tile", "sticker", "seal", "tag", "ticket", "laptop", "phone", "bill", "mailer", "folder"].includes(t.kind ?? "");
 /** while the home size of a thing is looked up, lays are only tried out and not kept */
 let probing = 0;
 const need = (film: Film, id: string): Need => {
