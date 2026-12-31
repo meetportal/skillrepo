@@ -42,6 +42,8 @@ export type Body = {
   bounce?: number; grip?: number;
   /** "outline" (default): the true edges of the letters, which can catch on each other. "box": a smooth block from baseline to cap height, for words that must slide or stand in stacks */
   solid?: "outline" | "box";
+  /** with solid "box": px of air kept above the letters, so that what lies on them does not melt into them; default look.air */
+  air?: number;
   /** falls so that it touches something on frame `land`; `from` px above its place; `side` px per frame, `spin` degrees per frame */
   drop?: { land: number; from: number; side?: number; spin?: number };
   in?: number;
@@ -67,7 +69,7 @@ export type Beam = Common & {
   foot?: { h?: number; /** reaches down to the top of this body or support */ on?: string; w?: number; kind?: "wedge" | "post" | "dot"; color?: string };
   /** where it is held, px from its middle */ pivot?: number;
   limit?: number; /** pull back to level: 0 none, 1 firm */ stiff?: number; /** 1 calms in one swing, 0.2 swings long */ calm?: number;
-  solid?: "outline" | "box"; weight?: number; /** cannot move before an act `free` */ locked?: boolean; set?: boolean; rot?: number;
+  solid?: "outline" | "box"; air?: number; weight?: number; /** cannot move before an act `free` */ locked?: boolean; set?: boolean; rot?: number;
 };
 export type CordEnd = "c" | "l" | "r" | number;
 export type Cord = Common & { kind: "cord"; /** a point; `above`: straight over the knot at this y; or another body */ from: P2 | { above: number } | { body: string; at?: CordEnd }; body: string; /** c middle, l and r near the ends, or px from the middle */ at?: CordEnd; line?: number; length?: number; /** longer than the way between its ends on frame 0: hangs loose first, takes hold later */ slack?: number };
@@ -83,7 +85,7 @@ export type Film = {
   id: string; frames: number;
   /** px per frame per frame; 7 heavy and quick, 4 large and slow */
   gravity?: number;
-  look: { ground: string; ink: string; support: string; accent: string; paper: string; font: string; wght?: number; wdth?: number; track?: number };
+  look: { ground: string; ink: string; support: string; accent: string; paper: string; font: string; wght?: number; wdth?: number; track?: number; /** px of air above every word with solid "box" */ air?: number };
   bodies: Body[]; supports: Support[]; texts?: Text[];
   lens?: Lens[]; /** colour, frame, and over how many frames it comes (18; 1 is a cut) */ grounds: [string, number, number?][];
   tempo?: [number, number][];
@@ -143,7 +145,7 @@ export const styleOf = (film: Film, b: Wordish): Style => {
   if (Math.abs(got - b.width) > 2) throw new Error(`"${b.say}" at size ${b.size} cannot be ${b.width} wide (${Math.round(got)} is the nearest); change size, or leave size out`);
   return { ...st, wdth: lo };
 };
-const boxed = (s: Shape): Shape => ({ ...s, polys: [[[s.x0, s.base - s.cap], [s.x1, s.base - s.cap], [s.x1, s.base], [s.x0, s.base]]] });
+const boxed = (s: Shape, air: number): Shape => ({ ...s, polys: [[[s.x0, s.base - s.cap - air], [s.x1, s.base - s.cap - air], [s.x1, s.base], [s.x0, s.base]]] });
 const shapes = new Map<string, Shape>();
 const wordShape = (film: Film, b: Wordish): Shape => {
   if (b.say!.includes("\n")) {
@@ -179,17 +181,17 @@ export const lineOf = (s: Bowl | Bin): P2[] => {
   if (s.kind === "bin") { const t = s.taper ?? 0; return [[-w, -h], [-w + t, h], [w - t, h], [w, -h]]; }
   return Array.from({ length: 33 }, (_, i): P2 => { const a = Math.PI - (i / 32) * Math.PI; return [w * Math.cos(a), -h + 2 * h * Math.sin(a)]; });
 };
-const keyOf = (film: Film, b: object) => { const { acts, drop, x, y, on, id, color, weight, ...rest } = b as Record<string, unknown>; return film.look.font + film.look.wght + film.look.wdth + film.look.track + JSON.stringify(rest); };
+const keyOf = (film: Film, b: object) => { const { acts, drop, x, y, on, id, color, weight, ...rest } = b as Record<string, unknown>; return film.look.font + film.look.wght + film.look.wdth + film.look.track + (film.look.air ?? 0) + JSON.stringify(rest); };
 /** the form of a body or solid support round its own origin */
 export const shapeOf = (film: Film, b: Body | Support): Shape => {
   const key = keyOf(film, b), hit = shapes.get(key);
   if (hit) return hit;
   let s: Shape;
-  if ("say" in b && b.say) { s = wordShape(film, b); if (b.solid === "box") s = boxed(s); else if (b.solid && b.solid !== "outline") throw new Error(`"${b.id}": solid is "outline" or "box"`); }
+  if ("say" in b && b.say) { s = wordShape(film, b); if (b.solid === "box") s = boxed(s, b.air ?? film.look.air ?? 0); else if (b.solid && b.solid !== "outline") throw new Error(`"${b.id}": solid is "outline" or "box"`); }
   else if ("disc" in b && b.disc) s = round(b.disc);
   else if ("block" in b && b.block) s = boxShape(b.block[0], b.block[1], b.r);
   else if ("kind" in b && (b.kind === "ledge" || b.kind === "beam")) s = boxShape(b.w ?? 800, b.h ?? 24, "r" in b ? b.r : 0);
-  else if ("kind" in b && b.kind === "floor") s = boxShape(8000, 2000);
+  else if ("kind" in b && b.kind === "floor") s = boxShape(40000, 12000);
   else if ("kind" in b && (b.kind === "bowl" || b.kind === "bin")) { const l = b.line ?? 14; s = { d: "", polys: bandOf(lineOf(b), l), x0: -b.w / 2, x1: b.w / 2, y0: -b.h / 2, y1: b.h / 2, base: b.h / 2, cap: b.h, size: b.h }; }
   else throw new Error(`"${b.id}" needs one of say, disc, block`);
   shapes.set(key, s);
@@ -198,7 +200,7 @@ export const shapeOf = (film: Film, b: Body | Support): Shape => {
 /** origin of a support at rest */
 export const homeOf = (film: Film, s: Support): [number, number, number] => {
   if (s.kind === "cord" || s.kind === "pool") return [0, 0, 0];
-  if (s.kind === "floor") return [540, s.y + 1000, 0];
+  if (s.kind === "floor") return [540, s.y + 6000, 0];
   const q = shapeOf(film, s);
   return s.kind === "beam" ? [s.x, s.y + q.cap / 2, s.rot ?? 0] : [s.x, s.y + q.cap / 2, s.kind === "ledge" ? s.rot ?? 0 : 0];
 };
@@ -212,7 +214,7 @@ export const settle = (up: Shape, x: number, rot: number, low: P2[][], who = "")
     for (const p of u) { const y = ray(p[0], l, true); if (y < Infinity) best = Math.min(best, y - p[1]); }
     for (const p of l) { const y = ray(p[0], u, false); if (y > -Infinity) best = Math.min(best, p[1] - y); }
   }
-  if (best === Infinity) throw new Error(`"${who}" is not above what it should lie on: check x`);
+  if (best === Infinity) throw new Error(`"${who}" is not above the thing it should lie on: their x do not overlap`);
   return best;
 };
 
@@ -276,4 +278,4 @@ export const footOf = (film: Film, s: Beam, home = homes(film)): number => {
 };
 export const isWord = (film: Film, id: string) => film.bodies.some((b) => b.id === id && b.say);
 /** changes when anything changes that the physics depends on */
-export const keyOfFilm = (film: Film) => { const t = JSON.stringify([film.bodies, film.supports, film.gravity, film.tempo, film.wishes, film.takes, film.seed, film.frames, film.look.font, film.look.wght, film.look.wdth, film.look.track], (k, v) => (k === "color" || k === "under" || k === "sound" || k === "set" ? undefined : v)); let h = 5381; for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); };
+export const keyOfFilm = (film: Film) => { const t = JSON.stringify([film.bodies, film.supports, film.gravity, film.tempo, film.wishes, film.takes, film.seed, film.frames, film.look.font, film.look.wght, film.look.wdth, film.look.track, film.look.air], (k, v) => (k === "color" || k === "under" || k === "sound" || k === "set" ? undefined : v)); let h = 5381; for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); };

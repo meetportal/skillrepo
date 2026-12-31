@@ -3,7 +3,7 @@
 .venv/bin/python tools/flow_check.py reels/<id>/film.json [out/v4/<id>.mp4] [--scene]     --scene: one scene under 10 s
 
 Reading time: a text needs 10 frames plus 6 per word. A line that appears word by word with the voice may be shorter: give "last", the frame its
-last word appears, and it needs 8 frames after that. "set": true marks a set piece that may run off the frame."""
+last word appears, and it needs 8 frames after that. "set": true marks a set piece that may run off the frame and need not be read."""
 import json
 import pathlib
 import subprocess
@@ -28,7 +28,7 @@ for x in film["texts"]:
     if "last" in x:
         if x["out"] - x["last"] < 8:
             bad.append(f"'{say}' leaves {x['out'] - x['last']} frames after its last word, needs 8")
-    elif stay < need:
+    elif stay < need and not x.get("set"):
         bad.append(f"'{say}' stays {stay} frames, needs {need}")
     if stay > 200 and x["out"] < film["frames"]:
         note.append(f"'{say}' stays {stay} frames")

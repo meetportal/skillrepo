@@ -72,21 +72,21 @@
    "f": 14.6,
    "s": "thud",
    "note": "D4",
-   "db": -26.4,
-   "pan": -0.02,
+   "db": -25.9,
+   "pan": 0.01,
    "who": "one on push"
   },
   {
    "auto": true,
-   "f": 70,
+   "f": 69.8,
    "s": "wood",
    "note": "D4",
-   "db": -16.3,
-   "pan": 0.51,
+   "db": -12.1,
+   "pan": 0.05,
    "who": "push on beam"
   },
   {
-   "f": 99,
+   "f": 96,
    "s": "drag",
    "len": 22,
    "db": -38
@@ -103,17 +103,15 @@
    "s": "thud",
    "note": "D4",
    "db": -11,
-   "pan": 0.46,
+   "pan": 0.02,
    "who": "list on push"
   },
   {
-   "auto": true,
-   "f": 147.1,
-   "s": "knock",
-   "note": "F4",
-   "db": -35.3,
-   "pan": 0.04,
-   "who": "reputation on push"
+   "f": 171,
+   "s": "creak",
+   "note": "A3",
+   "len": 14,
+   "db": -28
   },
   {
    "f": 205,
@@ -124,39 +122,21 @@
   },
   {
    "auto": true,
-   "f": 254,
+   "f": 255.8,
    "s": "plunge",
-   "note": "D2",
+   "note": "A2",
    "db": -11,
-   "pan": 0.34,
+   "pan": 0.47,
    "who": "list on spam"
   },
   {
    "auto": true,
-   "f": 271,
-   "s": "knock",
+   "f": 260.8,
+   "s": "plunge",
    "note": "D4",
-   "db": -11,
-   "pan": 0.6,
-   "who": "list on again"
-  },
-  {
-   "auto": true,
-   "f": 275,
-   "s": "thud",
-   "note": "D2",
-   "db": -13,
-   "pan": 0.6,
-   "who": "list on ground"
-  },
-  {
-   "auto": true,
-   "f": 282.8,
-   "s": "thud",
-   "note": "D3",
-   "db": -16.6,
-   "pan": 0.6,
-   "who": "list on brand"
+   "db": -19,
+   "pan": 0.28,
+   "who": "push on spam"
   },
   {
    "f": 294,
@@ -167,11 +147,11 @@
   },
   {
    "auto": true,
-   "f": 332,
+   "f": 328.3,
    "s": "plunge",
    "note": "F4",
-   "db": -19.9,
-   "pan": -0.45,
+   "db": -20.3,
+   "pan": -0.43,
    "who": "reputation on spam"
   },
   {
@@ -183,20 +163,20 @@
   },
   {
    "auto": true,
-   "f": 421.3,
+   "f": 419.8,
    "s": "plunge",
    "note": "D4",
-   "db": -20,
-   "pan": -0.33,
+   "db": -21.7,
+   "pan": -0.2,
    "who": "invoices on spam"
   },
   {
    "auto": true,
-   "f": 510.9,
+   "f": 483.9,
    "s": "thud",
-   "note": "F3",
+   "note": "A3",
    "db": -11,
-   "pan": -0.03,
+   "pan": 0.21,
    "who": "cold0 on post"
   },
   {
@@ -204,314 +184,301 @@
    "f": 542,
    "s": "wood",
    "note": "F4",
-   "db": -22.3,
-   "pan": -0.21,
+   "db": -23.3,
+   "pan": -0.2,
    "who": "mon on cold"
   },
   {
    "auto": true,
-   "f": 556,
+   "f": 555,
    "s": "wood",
    "note": "F4",
-   "db": -22.1,
+   "db": -23.2,
    "pan": 0.15,
    "who": "tue on cold"
   },
   {
    "auto": true,
-   "f": 570,
+   "f": 568,
    "s": "wood",
    "note": "F4",
-   "db": -22.2,
-   "pan": 0.5,
+   "db": -23.3,
+   "pan": 0.51,
    "who": "wed on cold"
   },
   {
    "auto": true,
-   "f": 686.6,
+   "f": 612.9,
+   "s": "wood",
+   "note": "D4",
+   "db": -14.8,
+   "pan": -0.2,
+   "who": "invoices2 on beam"
+  },
+  {
+   "auto": true,
+   "f": 628,
    "s": "knock",
    "note": "F4",
-   "db": -25.6,
-   "pan": 0.21,
+   "db": -16.1,
+   "pan": -0.2,
+   "who": "reputation2 on invoices2"
+  },
+  {
+   "auto": true,
+   "f": 668,
+   "s": "knock",
+   "note": "F4",
+   "db": -29.3,
+   "pan": 0.34,
+   "who": "reply on wed"
+  },
+  {
+   "auto": true,
+   "f": 668,
+   "s": "knock",
+   "note": "F4",
+   "db": -25.5,
+   "pan": 0.14,
    "who": "reply on tue"
   },
   {
-   "f": 795,
+   "f": 800,
    "s": "slide",
    "len": 14,
    "db": -34
   },
   {
    "auto": true,
-   "f": 809.6,
-   "s": "knock",
-   "note": "D4",
-   "db": -22.8,
-   "pan": -0.33,
-   "who": "brand on again"
+   "f": 817.1,
+   "s": "thud",
+   "note": "D3",
+   "db": -11,
+   "pan": -0.23,
+   "who": "again on brand"
   }
  ],
  "texts": [
   {
-   "say": "SPAM",
+   "say": "PUSH",
    "in": 0,
-   "out": 480,
-   "size": 243,
+   "out": 16,
+   "size": 149,
    "box": [
-    -1173,
-    1182,
-    -439,
-    1356
+    549,
+    755,
+    981,
+    861
    ],
-   "set": true
+   "body": "push"
   },
   {
    "say": "SPAM",
    "in": 0,
-   "out": 480,
-   "size": 243,
+   "out": 716,
+   "size": 269,
    "box": [
-    -250,
-    1182,
-    485,
-    1356
-   ],
-   "set": true
-  },
-  {
-   "say": "SPAM",
-   "in": 0,
-   "out": 480,
-   "size": 243,
-   "box": [
-    674,
-    1182,
-    1408,
-    1356
+    195,
+    1339,
+    1005,
+    1530
    ],
    "set": true
   },
   {
    "say": "ONE",
-   "in": 20,
+   "in": 25,
    "out": 44,
-   "size": 175,
+   "size": 165,
    "box": [
-    126,
-    716,
-    521,
-    844
+    146,
+    722,
+    518,
+    842
    ],
    "body": "one"
   },
   {
-   "say": "MAIN DOMAIN",
-   "in": 101,
-   "out": 225,
-   "size": 151,
-   "box": [
-    86,
-    934,
-    995,
-    1050
-   ],
-   "body": "beam"
-  },
-  {
    "say": "INVOICES",
-   "in": 151,
-   "out": 224,
-   "size": 104,
+   "in": 95,
+   "out": 151,
+   "size": 90,
    "box": [
-    106,
-    832,
-    539,
-    911
+    139,
+    1016,
+    511,
+    1081
    ],
    "body": "invoices"
   },
   {
-   "say": "PUSH",
-   "in": 158,
-   "out": 226,
-   "size": 149,
+   "say": "MAIN DOMAIN",
+   "in": 95,
+   "out": 152,
+   "size": 132,
    "box": [
-    569,
-    805,
-    1003,
-    916
+    137,
+    1084,
+    942,
+    1180
    ],
-   "body": "push"
+   "body": "beam"
   },
   {
    "say": "REPUTATION",
-   "in": 158,
-   "out": 224,
-   "size": 79,
+   "in": 96,
+   "out": 151,
+   "size": 68,
    "box": [
-    135,
-    778,
-    568,
-    838
+    139,
+    963,
+    511,
+    1012
    ],
    "body": "reputation"
   },
   {
    "say": "THE WHOLE LIST",
-   "in": 161,
-   "out": 226,
-   "size": 110,
+   "in": 159,
+   "out": 221,
+   "size": 148,
    "box": [
-    569,
-    427,
-    1006,
-    814
+    520,
+    388,
+    1008,
+    911
    ],
    "body": "list"
   },
   {
    "say": "COLD EMAIL",
-   "in": 512,
-   "out": 532,
-   "size": 177,
+   "in": 485,
+   "out": 498,
+   "size": 98,
    "box": [
-    72,
-    887,
+    486,
+    517,
     1008,
-    1014
+    587
    ],
    "body": "cold0",
    "set": true
   },
   {
    "say": "COLD EMAIL",
-   "in": 532,
+   "in": 521,
    "out": 589,
-   "size": 177,
+   "size": 175,
    "box": [
     72,
-    887,
+    1141,
     1008,
-    1014
+    1267
    ],
-   "body": "cold"
-  },
-  {
-   "say": "TUE",
-   "in": 557,
-   "out": 589,
-   "size": 122,
-   "box": [
-    407,
-    805,
-    674,
-    892
-   ],
-   "body": "tue"
-  },
-  {
-   "say": "INVOICES",
-   "in": 656,
-   "out": 691,
-   "size": 62,
-   "box": [
-    230,
-    346,
-    485,
-    390
-   ],
-   "body": "invoices2",
+   "body": "cold",
    "set": true
-  },
-  {
-   "say": "REPUTATION",
-   "in": 656,
-   "out": 691,
-   "size": 47,
-   "box": [
-    230,
-    314,
-    485,
-    347
-   ],
-   "body": "reputation2",
-   "set": true
-  },
-  {
-   "say": "MAIN DOMAIN",
-   "in": 657,
-   "out": 691,
-   "size": 92,
-   "box": [
-    81,
-    388,
-    633,
-    453
-   ],
-   "body": "main"
   },
   {
    "say": "MON",
-   "in": 660,
-   "out": 691,
-   "size": 72,
+   "in": 543,
+   "out": 569,
+   "size": 125,
    "box": [
-    457,
-    1028,
-    614,
-    1080
+    70,
+    1047,
+    349,
+    1136
    ],
    "body": "mon"
   },
   {
-   "say": "WED",
-   "in": 661,
-   "out": 691,
-   "size": 72,
+   "say": "TUE",
+   "in": 556,
+   "out": 589,
+   "size": 125,
    "box": [
-    832,
-    1030,
-    989,
-    1080
+    401,
+    1048,
+    680,
+    1137
+   ],
+   "body": "tue"
+  },
+  {
+   "say": "WED",
+   "in": 569,
+   "out": 589,
+   "size": 125,
+   "box": [
+    720,
+    1049,
+    999,
+    1136
    ],
    "body": "wed"
   },
   {
-   "say": "REPLY",
-   "in": 667,
-   "out": 672,
-   "size": 89,
+   "say": "INVOICES",
+   "in": 614,
+   "out": 691,
+   "size": 70,
    "box": [
-    604,
-    327,
-    846,
-    403
+    73,
+    987,
+    362,
+    1037
+   ],
+   "body": "invoices2"
+  },
+  {
+   "say": "REPUTATION",
+   "in": 629,
+   "out": 691,
+   "size": 53,
+   "box": [
+    73,
+    945,
+    362,
+    982
+   ],
+   "body": "reputation2"
+  },
+  {
+   "say": "REPLY",
+   "in": 669,
+   "out": 691,
+   "size": 101,
+   "box": [
+    612,
+    430,
+    882,
+    500
    ],
    "body": "reply"
   },
   {
    "say": "Start free.",
-   "in": 688,
+   "in": 700,
    "out": 840,
-   "size": 118,
+   "size": 174,
    "box": [
-    235,
-    904,
-    722,
-    992
+    76,
+    606,
+    806,
+    736
    ],
-   "last": 701
+   "last": 703
   },
   {
    "say": "MAILINFRA",
-   "in": 717,
-   "out": 840,
-   "size": 160,
+   "in": 713,
+   "out": 786,
+   "size": 191,
    "box": [
-    245,
-    747,
-    1020,
-    857
+    76,
+    429,
+    1004,
+    560
    ],
    "body": "brand"
   },
@@ -519,36 +486,36 @@
    "say": "mailinfra.co",
    "in": 722,
    "out": 840,
-   "size": 118,
+   "size": 174,
    "box": [
-    235,
-    1037,
-    824,
-    1125
+    76,
+    786,
+    946,
+    916
    ]
   },
   {
    "say": "Pay only when it works.",
    "in": 764,
    "out": 840,
-   "size": 62,
+   "size": 64,
    "box": [
-    235,
-    1197,
-    827,
-    1255
+    326,
+    1153,
+    949,
+    1213
    ]
   },
   {
    "say": "ONE PUSH",
-   "in": 811,
+   "in": 818,
    "out": 840,
-   "size": 50,
+   "size": 81,
    "box": [
-    101,
-    771,
-    245,
-    857
+    74,
+    705,
+    309,
+    846
    ],
    "body": "again"
   }

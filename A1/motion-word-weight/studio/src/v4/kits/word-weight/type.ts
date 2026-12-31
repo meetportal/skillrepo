@@ -46,7 +46,7 @@ export const layout = (text: string, s: Style): Line => {
     const g = face.glyphs[ch];
     if (!g) {
       if (ch !== " ") throw new Error(`no outline for "${ch}" in "${text}"; add it to CHARS in tools/type_outlines.py`);
-      x += at(face.space) * u + gap;
+      x += (at(face.space) * u) + gap + 0.06 * s.size; // heavy caps need a wider space than the face has
       return;
     }
     let d = "", n = 0, x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
