@@ -162,7 +162,7 @@ const run = (film: Film, all: Body[], vary: Vary, shift: Record<string, number>)
           const p = poseOf(r), word = r.def as Body;
           [...rigs.values()].filter((q) => q.id.startsWith(r.id + ".")).forEach((q, i) => {
             const at = turn(letterOf(film, word, i), p[2]), w = { x: (p[0] + at[0]) / S, y: (p[1] + at[1]) / S };
-            q.from = now; q.b.setTransform(w, p[2] * DEG); q.b.setLinearVelocity(body.getLinearVelocityFromWorldPoint(w)); q.b.setAngularVelocity(body.getAngularVelocity()); q.b.setActive(true); q.b.setAwake(true); q.mark = Math.floor(now);
+            q.from = now; q.b.setTransform(w, p[2] * DEG); q.b.setLinearVelocity(body.getLinearVelocityFromWorldPoint(w)); q.b.setAngularVelocity(body.getAngularVelocity()); q.b.setActive(true); q.b.setAwake(true); q.mark = Math.floor(now); q.track[q.track.length - 1] = poseOf(q);
           });
           body.setActive(false); r.end = now;
         }
