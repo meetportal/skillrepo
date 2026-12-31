@@ -80,7 +80,7 @@ Use each once. The signature needs one of the first five.
 | Floats, the other stays down | light and heavy | 60 | `weight: 0.4`, pool act `level`, `under` |
 | The level drains, a base is there | what really carries it | 40 | pool act `level`, body with `in` |
 | Ledge gives way under it | the ground is gone | 20 | ledge act `free`, `spin` |
-| Letters fall one by one and stand | built, day by day | 5 apart | `letters: { each: 5 }` |
+| Letters fall one by one and stand | built, day by day | 5 apart | `letters: { each: 5 }`; letters of different `load` are bodies of their own |
 | Word breaks where it lands | fragile, reputation | 20 | act `break` |
 | Hop into the bin, lid shuts | finished with | lid 7, hop 34 | bin, `fly` with `turns`, act `lid` |
 | Rolls into the bowl | collected | 30 to 45 | `disc`, bowl |
@@ -102,9 +102,9 @@ Taken by the example films, do not repeat as a signature: a beam MAIN DOMAIN tha
 ## Colour, type, sound
 
 - Ground a clear light or dark tone with a name; ink very dark of another hue; accent warm; posts in between. The ground may change once, on the turn.
-- `archivo` (wide and narrow by `wdth` 75 to 125: a word can fit any slab), `rubik` (round corners, friendly), `gabarito` (soft, geometric). 278 uses Archivo, 279 Rubik, the starter Gabarito; any of them is free for a new film. Another face: `tools/type_outlines.py` makes the outline file from a variable woff2; add it with `addFace("name", json)`, licence into `studio/public/fonts`. Two films do not share a face.
+- `archivo` (wide and narrow by `wdth` 75 to 125: a word can fit any slab), `rubik` (round corners, friendly), `gabarito` (soft, geometric). 278 uses Archivo, 279 Rubik, the starter Gabarito; any may be used again, but two films for the same client do not share one. Another face: `tools/type_outlines.py` makes the outline file from a variable woff2; add it with `addFace("name", json)`, licence into `studio/public/fonts`.
 - Digits are refused by the check: write numbers as words.
-- `weigh.ts` turns every contact into a sound: `wood` on a beam, `thud` heavy, `knock` light, `plunge` into a level; pitch by weight, level by strength, side by place. Change one with `sound: { s, note, db }` on the body or `sound: false`; all with `hits_db`; the scale with `notes`, heaviest first. Add by hand in `sounds`: `creak` before something gives way, `snap` for a cord, `slide` for a push, `drag` for a cord that runs. Bed about -38 dB under a voice, -46 without. Leave a gap after the last fall.
+- `weigh.ts` turns every contact into a sound: `wood` on a beam, `thud` heavy, `knock` light, `plunge` into a level; pitch by weight, level by strength, side by place; a cut cord is a `snap`, a lid a `knock`. Change one with `sound: { s, note, db }` on the body or `sound: false`; all with `hits_db`; the scale with `notes`, heaviest first. Add by hand in `sounds`: `creak` before something gives way, `slide` for a push, `drag` for a cord that runs. Bed about -38 dB under a voice, -46 without. Leave a gap after the last fall. With contacts only the mix ends near -18 LUFS instead of -14: single hits have no more loudness in them, do not force it.
 
 ## Voice
 
@@ -142,9 +142,9 @@ tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> d
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>              # out/v4/final/, with sound, two copies
 # after a change of sound only: weigh, flow_sound, then the same line with `encode` at the end
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
-.venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4
+.venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4      # needs both
 ffmpeg -y -i out/v4/<NN>_draft.mp4 -i out/v4/<NN>_mix.wav -c:v copy -c:a aac out/v4/<NN>_listen.mp4      # draft with sound
-ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=170:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg
+ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=170:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg     # ten seconds: -t 10 and tile=10x6
 ```
 Exit code 1 of a check means a line that starts with FAULT. After every change of `film.ts` run `weigh.ts` again; the render refuses an old `motion.json`.
 
@@ -166,7 +166,7 @@ export const film: Film = {
   bed: [{ from: 0, to: 300, chord: ["D2", "A2", "F3"], db: -46 }], sounds: [{ f: 118, s: "creak", len: 20, db: -24 }], rest_from: 200,
 };
 ```
-**Bodies.** `say`, `disc: r` or `block: [w, h]`; `size`, or `width` alone (size follows), or both (`archivo`: the width axis follows). `\n` needs `width`: every line is set to it. `on: "id"` puts it exactly on a body or support as that lies on frame 0; if the thing under it moves or arrives later, give `y`. `solid: "box"` for all that slides or stacks: true outlines catch on each other. `grip` 0 ice to 1 rubber (0.55), `bounce` (0.04), `layer` (different layers pass each other), `through: ["id"]` (passes in front of these supports), `in`, `set: true` (no reading text: not checked).
+**Bodies.** `say`, `disc: r` or `block: [w, h]`; `size`, or `width` alone (size follows), or both (`archivo`: the width axis follows, about 0.75 to 1.3 of the normal width; a FAULT names the range). `\n` needs `width`: every line is set to it. `on: "id"` puts it exactly on a body or support as that lies on frame 0; if the thing under it moves or arrives later, give `y`. What stands on nothing on frame 0 hangs still until its first act. `solid: "box"` for all that slides or stacks: true outlines catch on each other. `grip` 0 ice to 1 rubber (0.55), `bounce` (0.04; up to 0.3 for small things, a slab stays at 0.04), `layer` (different layers pass each other), `through: ["id"]` (passes in front of these supports), `in`, `set: true` (no reading text: not checked).
 **Heavy.** `weight` is the material: a word twice as large is four times as heavy at the same `weight`. `load: 3` instead sets the whole, whatever the size; 1 is a word of 400 by 100 px. `weigh.ts` prints the load of every body and every turn of a beam (frame: degrees, plus is right side down).
 **Colours** are names of `look` or hex.
 
@@ -184,16 +184,16 @@ export const film: Film = {
 | ledge | `{ kind: "ledge", id: "a", x: 540, y: 900, w: 800, h: 26, leg: 2000, legW: 40 }` | `carry`, `free`, `push`, `spin`, `gone` |
 | floor | `{ kind: "floor", id: "f", y: 1300, color: "paper" }` | `carry`, `gone` |
 | beam | `{ kind: "beam", id: "b", say: "MAIN DOMAIN", solid: "box", width: 936, x: 540, y: 900, foot: { kind: "post", on: "f", w: 40 }, limit: 20, stiff: 0.6, calm: 0.45 }`; foot `wedge`, `post`, `dot` with `h` or `on`; `locked: true` until an act `free` | `limit`, `stiff` (with `len`), `lock`, `free`, `gone` |
-| cord | `{ kind: "cord", id: "c", from: { above: -100 }, body: "work", at: "l" }`; `from` also `[x, y]` or `{ body: "id" }`; `at` c, l, r or px; `slack: 200` hangs loose first; `line` 5 to 13 | `pay` (px down, minus up), `length`, `cut`, `carry` |
+| cord | `{ kind: "cord", id: "c", from: { above: -100 }, body: "work", at: "l" }`; `from` also `[x, y]` or `{ body: "id", at: "l" }` (from the foot of that word at the same place, for a ladder); `at` c, l, r or px; `slack: 200` hangs loose first; `line` 5 to 13 | `pay` (px down, minus up), `length`, `cut`, `carry` |
 | bowl | `{ kind: "bowl", id: "o", x: 540, y: 800, w: 560, h: 260, line: 14 }` | `carry`, `free`, `gone` |
-| bin | `{ kind: "bin", id: "n", x: 540, y: 860, w: 460, h: 460, lid: true, taper: 40 }` | `lid` (degrees), `carry` |
+| bin | `{ kind: "bin", id: "n", x: 540, y: 860, w: 460, h: 460, lid: true, front: "accent", taper: 40 }`; `lid: 105` is open at the start; a shut lid carries what lands on it; `front` hides the inside, a text over it is the label | `lid` (degrees), `carry` |
 | pool | `{ kind: "pool", id: "p", x: 540, y: 1300, w: 3000, color: "ink", under: "paper", thick: 1 }`; without `under` it hides what is in it, `"tint"` lets it shimmer through; two pools side by side are two grounds; `in` | `level` (world y, with `len`) |
 
 - `wishes: [{ body: "work", touch: "pool", at: 256 }]`: the takes look for it; give the act that starts it `vary: 6`, or move it by the difference the report prints. `{ body, at, in: [x0, y0, x1, y1] }` for a place, `{ body, at, rot: 12 }` upright enough to read, `{ body: "beam", at, tilt: 15 }` for a beam. Without a wish or a `rest` one take is enough.
 - `tempo: [[0, 1], [384, 1], [390, 0.15], [420, 0.15], [426, 1]]`: speed of the physics; camera and texts go on.
 - `lens`: `{ at, v: [x, y, zoom], len, curve }` puts world point x, y on screen at 540, 820; or `{ at, follow: "id", axis: "y", zoom: 1, len: 12 }`. Curves: `glide` (default), `hand`, `soft`, `fall`, `lin`, `cut`.
 - `rest_from`: frame of the last new information. At least 75 frames before the end, in a film of ten seconds a third of it.
-- `texts`: `in` (0 or less: there from the start), `out`, `at: [frames of each word]`, `last`, `align`, `with: "id"` rides on a pool or body.
+- `texts`: `in` (0 or less: there from the start), `out`, `at: [frames of each word]`, `last`, `align`, one line each (no `\n`), `with: "id"` rides on a pool or body.
 
 ```tsx
 <Scene film={film} motion={motion} f={f}><World film={film} motion={motion} f={f} /><Texts film={film} f={f} motion={motion} /></Scene>
@@ -206,7 +206,9 @@ const [x, y, rot] = poseOf(motion, "work", f);                                  
 - `weigh.ts` prints how far each `rest` had to be corrected. Under 26 px and 4 degrees nobody sees it. More is a FAULT: move the start, not the rest.
 - **A beam will not shed its load.** Friction holds up to about `atan(sqrt(grip * 0.75))`: 0.05 slides at 11 degrees, 0.3 at 25, 0.7 at 36. Lower `grip` on the frame it should go, set `stiff` near 0, open `limit`.
 - **A beam shall come level.** Load times distance from the post, equal on both sides; trim one `load` by the tilt that `weigh.ts` prints. `limit: 9`, `calm: 0.9`, `grip: 0.9`, `solid: "box"` keep the words on it (starter).
+- **What lands on a tilted beam slides** 20 to 50 px downhill. Let it, and give the `rest` the place where the report says it lies, or let the beam come level before the next one lands. `stiff` 0.15 tips to the limit under a small difference, 0.5 only a few degrees, 1.2 hardly.
 - **It comes too early or late.** Shift the act that lets it go by the difference in the report. Falls add up: fix the first contact first, later ones move with it.
+- **Two cords of one word** get the same `pay` on frames at most 3 apart, or it swings.
 - **Everything hops when something heavy lands.** `limit: 0.5` until then, beam `weight: 5`.
 - **What falls out of the frame is not seen.** Read x of the splash in `motion.json` (`hits`) and send the camera there before.
 - **A body under the level hits the floor or the brand.** Give it `gone` once it is under, or the brand `in` after that.

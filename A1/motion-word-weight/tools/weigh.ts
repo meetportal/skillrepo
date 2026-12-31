@@ -81,6 +81,13 @@ for (const h of heard) {
   sounds.push({ auto: true, f: Number(h.f.toFixed(1)), s: isPool ? "plunge" : once ? own.s : "kind" in into && into.kind === "beam" ? "wood" : m > 0.9 ? "thud" : "knock", note: once ? own.note ?? note : note, db: Number((once && own.db !== undefined ? own.db : db).toFixed(1)), pan: Number(pan.toFixed(2)), who: `${h.a} on ${h.b}` });
 }
 
+// what is cut or shut is heard too, if the film has no sound of its own there
+const quiet = (f: number) => !film.sounds.some((s) => Math.abs(s.f - f) < 4) && !sounds.some((s) => s.by && Math.abs((s.f as number) - f) < 2);
+for (const s of film.supports) for (const a of s.acts ?? []) {
+  if (a.cut && quiet(a.at)) sounds.push({ auto: true, by: true, f: a.at, s: "snap", note: "D4", db: -22, who: `${s.id} is cut` });
+  if (a.lid === 0 && quiet(a.at + (a.len ?? 8))) sounds.push({ auto: true, by: true, f: a.at + (a.len ?? 8) - 1, s: "knock", note: "A3", db: -20, who: `lid of ${s.id}` });
+}
+
 // ---- what is read
 const lum = (c: string) => { const v = [1, 3, 5].map((i) => { const q = parseInt(c.slice(i, i + 2), 16) / 255; return q <= 0.03928 ? q / 12.92 : Math.pow((q + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0]! + 0.7152 * v[1]! + 0.0722 * v[2]!; };
 const contrast = (a: string, b: string) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
@@ -89,6 +96,7 @@ const screenBox = (q: string, f: number) => {
   const s = shapeOf(film, def(q)), p = poseOf(motion, q, f), [lx, ly, z] = lensAt(film, motion, f), c = [[s.x0, s.y0], [s.x1, s.y0], [s.x1, s.y1], [s.x0, s.y1]].map((v) => { const r = turn(v as [number, number], p[2]); return [540 + (r[0] + p[0] - lx) * z, 820 + (r[1] + p[1] - ly) * z]; });
   return [Math.min(...c.map((v) => v[0]!)), Math.min(...c.map((v) => v[1]!)), Math.max(...c.map((v) => v[0]!)), Math.max(...c.map((v) => v[1]!))].map(Math.round);
 };
+const also: string[] = [];
 const words = [...film.bodies.filter((b) => b.say && !b.letters), ...film.supports.filter((s) => s.kind === "beam" && s.say)];
 for (const w of words) {
   // runs of frames in which it is upright, calm, in the picture and not under a level
@@ -110,7 +118,11 @@ for (const w of words) {
   const best = runs.sort((a, b) => worth(b) - worth(a))[0];
   if (!best) { if (!w.set) faults.push(`"${w.say}" can never be read: give it a calm upright place in the picture, or set: true`); continue; }
   const mid = Math.floor((best[0] + best[1]) / 2), z = lensAt(film, motion, mid)[2], size = shapeOf(film, w).size * z;
+  const more = runs.filter((r) => r !== best && r[1] - r[0] >= 12).sort((a, b) => a[0] - b[0]);
+  if (more.length) also.push(`${w.say!.replace(/\n/g, " ")}: ${more.map((r) => `${r[0]} to ${r[1]}`).join(", ")}`);
   texts.push({ say: w.say!.replace(/\n/g, " "), in: best[0], out: best[1], size: Math.round(size), box: screenBox(w.id, mid), body: w.id, ...(w.set ? { set: true } : {}) });
+  const box = screenBox(w.id, mid);
+  if (!w.set && (box[0]! < 70 || box[2]! > 1010 || box[1]! < 270 || box[3]! > 1300)) notes.push(`"${w.say!.replace(/\n/g, " ")}" is outside the reading area (x 70 to 1010, y 270 to 1300) on ${mid}: ${box.join(", ")}; flow_check will refuse it`);
   const col = "kind" in w ? colorOf(film, w.color, film.look.support) : bodyColor(film, w, mid), c = contrast(col, groundAt(film, mid));
   if (c < 3 && !w.set) faults.push(`"${w.say}" on the ground has a contrast of ${c.toFixed(1)}, needs 3`);
 }
@@ -121,6 +133,8 @@ for (const t of film.texts ?? []) {
 texts.sort((a, b) => (a.in as number) - (b.in as number));
 console.log("when each word can be read:");
 for (const t of texts) console.log(`  ${String(t.in).padStart(4)} to ${String(t.out).padStart(4)}  ${t.say}  (${t.size} px)`);
+
+if (also.length) console.log("also there, calm and upright:\n  " + also.join("\n  "));
 
 // ---- bodies: neighbours, creeping, end
 for (const [a, b, x, y] of motion.touch) if (y - x > 30 && isWord(film, a) && isWord(film, b)) {

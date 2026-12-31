@@ -1,4 +1,4 @@
-import { Curve } from "./ease";
+import { CURVES, Curve } from "./ease";
 import { Style, layout } from "./type";
 
 export type P2 = [number, number];
@@ -74,9 +74,9 @@ export type Beam = Common & {
   solid?: "outline" | "box"; air?: number; weight?: number; /** cannot move before an act `free` */ locked?: boolean; set?: boolean; rot?: number;
 };
 export type CordEnd = "c" | "l" | "r" | number;
-export type Cord = Common & { kind: "cord"; /** a point; `above`: straight over the knot at this y; or another body */ from: P2 | { above: number } | { body: string; at?: CordEnd }; body: string; /** c middle, l and r near the ends, or px from the middle */ at?: CordEnd; line?: number; length?: number; /** longer than the way between its ends on frame 0: hangs loose first, takes hold later */ slack?: number };
+export type Cord = Common & { kind: "cord"; /** a point; `above`: straight over the knot at this y; or another body, tied at its `at` */ from: P2 | { above: number } | { body: string; at?: CordEnd }; body: string; /** c middle, l and r near the ends, or px from the middle */ at?: CordEnd; line?: number; length?: number; /** longer than the way between its ends on frame 0: hangs loose first, takes hold later */ slack?: number };
 export type Bowl = Common & { kind: "bowl"; x: number; y: number; w: number; h: number; line?: number };
-export type Bin = Common & { kind: "bin"; x: number; y: number; w: number; h: number; line?: number; lid?: boolean; /** px the foot is narrower on each side */ taper?: number };
+export type Bin = Common & { kind: "bin"; x: number; y: number; w: number; h: number; line?: number; /** true: shut at the start; a number: open so many degrees at the start. A shut lid carries what lands on it */ lid?: boolean | number; /** a filled front in this colour hides what is inside; a text over it is the label */ front?: string; /** px the foot is narrower on each side */ taper?: number };
 export type Pool = Common & { kind: "pool"; x?: number; y: number; w?: number; h?: number; /** colour of what is under the level; default hidden */ under?: string; /** 1 like water, 3 like honey */ thick?: number };
 export type Support = Ledge | Floor | Beam | Cord | Bowl | Bin | Pool;
 export type Text = { say: string; x: number; y: number; size: number; in: number; out?: number; last?: number; at?: number[]; align?: "l" | "c" | "r"; color?: string; wght?: number; wdth?: number; track?: number; set?: boolean; how?: "rise" | "cut"; /** goes with a pool (its level) or a body (place and tilt); x and y are meant as it is on frame 0 */ with?: string };
@@ -144,7 +144,7 @@ export const styleOf = (film: Film, b: Wordish): Style => {
   let lo = 75, hi = 125;
   for (let i = 0; i < 18; i++) { const m = (lo + hi) / 2; if (w({ ...st, wdth: m }) < b.width) lo = m; else hi = m; }
   const got = w({ ...st, wdth: lo });
-  if (Math.abs(got - b.width) > 2) throw new Error(`"${b.say}" at size ${b.size} cannot be ${b.width} wide (${Math.round(got)} is the nearest); change size, or leave size out`);
+  if (Math.abs(got - b.width) > 2) throw new Error(`"${b.say}" at size ${b.size} cannot be ${b.width} wide: between ${Math.round(w({ ...st, wdth: 75 }))} and ${Math.round(w({ ...st, wdth: 125 }))} is possible${film.look.font === "archivo" ? "" : " (only archivo has a width axis)"}; change size, or leave size out`);
   return { ...st, wdth: lo };
 };
 const boxed = (s: Shape, air: number): Shape => ({ ...s, polys: [[[s.x0, s.base - s.cap - air], [s.x1, s.base - s.cap - air], [s.x1, s.base], [s.x0, s.base]]] });
@@ -199,6 +199,8 @@ export const shapeOf = (film: Film, b: Body | Support): Shape => {
   shapes.set(key, s);
   return s;
 };
+/** angle of the lid on frame f, 0 is shut */
+export const lidAt = (b: Bin, f: number) => { let a = typeof b.lid === "number" ? b.lid : 0; b.acts?.forEach((q) => { if (q.lid !== undefined) a += (q.lid - a) * CURVES[q.curve ?? "glide"](f, q.at, q.len ?? 8); }); return a; };
 /** origin of a support at rest */
 export const homeOf = (film: Film, s: Support): [number, number, number] => {
   if (s.kind === "cord" || s.kind === "pool") return [0, 0, 0];

@@ -1,7 +1,7 @@
 import { FC, ReactNode, useId } from "react";
 import { AbsoluteFill } from "remotion";
 import { CURVES, hand, lin, mix, soft, tint } from "./ease";
-import { Bin, Body, Bowl, Cord, Film, Motion, P2, Pool, Pose, Support, Text, expand, footAt, footOf, homes, keyOfFilm, lineOf, shapeOf, styleOf, tieAt, turn } from "./film";
+import { Bin, Body, Bowl, Cord, Film, Motion, P2, Pool, Pose, Support, Text, expand, footAt, footOf, homes, keyOfFilm, lidAt, lineOf, shapeOf, styleOf, tieAt, turn } from "./film";
 import { layout, startX } from "./type";
 export * from "./ease";
 export * from "./film";
@@ -9,7 +9,7 @@ export * from "./type";
 
 /** a name of look, or hex */
 export const colorOf = (film: Film, c: string | undefined, other: string) => { const k = film.look as unknown as Record<string, string>; return !c ? other : c.startsWith("#") ? c : k[c] ?? other; };
-export const groundAt = (film: Film, f: number) => { let g = film.grounds[0]![0]; film.grounds.forEach(([c, at, len], i) => { if (i && f >= at) g = tint(g, c, len === 1 ? 1 : hand(f, at, len ?? 18)); }); return colorOf(film, g, g); };
+export const groundAt = (film: Film, f: number) => { const hex = (c: string) => colorOf(film, c, c); let g = hex(film.grounds[0]![0]); film.grounds.forEach(([c, at, len], i) => { if (i && f >= at) g = tint(g, hex(c), len === 1 ? 1 : hand(f, at, len ?? 18)); }); return g; };
 
 const known = new WeakMap<Film, { bodies: Body[]; home: Record<string, Pose> }>();
 const allOf = (film: Film) => { let k = known.get(film); if (!k) { const bodies = expand(film); k = { bodies, home: homes(film, bodies) }; known.set(film, k); } return k; };
@@ -105,6 +105,7 @@ export const World: FC<{ film: Film; motion: Motion; f: number; skip?: string[];
       {solid.map((s) => <g key={s.id} transform={put(poseOf(motion, s.id, f))}>{form(s, supportColor(film, s))}</g>)}
       {inside.map((b) => <g key={b.id} transform={put(poseOf(motion, b.id, f))}>{form(b, bodyColor(film, b, f))}</g>)}
       {shade}
+      {solid.map((d) => (d.kind === "bin" && d.front ? <g key={"f" + d.id} transform={put(poseOf(motion, d.id, f))}><path d={"M" + lines(lineOf(d)) + "Z"} fill={colorOf(film, d.front, film.look.ground)} />{form(d, supportColor(film, d))}</g> : null))}
       {pools.map((p) => {
         const top = surfaceOf(film, motion, p, f), bottom = p.y + (p.h ?? 4000), x0 = top[0]![0], x1 = top[top.length - 1]![0], d = `M${lines(top)}L${x1} ${bottom}L${x0} ${bottom}Z`, col = supportColor(film, p);
         return <g key={p.id}><path d={d} fill={col} />{p.under ? <g clipPath={`url(#${id}${p.id})`}><clipPath id={id + p.id}><path d={d} /></clipPath>{inside.map((b) => <g key={b.id} transform={put(poseOf(motion, b.id, f))}><path d={shapeOf(film, b).d} fill={p.under === "tint" ? tint(bodyColor(film, b, f), col, 0.72) : colorOf(film, p.under, col)} /></g>)}</g> : null}</g>;
@@ -119,7 +120,6 @@ const Foot: FC<{ film: Film; s: Extract<Support, { kind: "beam" }>; home: Record
   if (k.kind === "dot") return <circle cx={x} cy={y + h / 2} r={h / 2} fill={c} />;
   return <path d={`M${x} ${y}L${x + w / 2} ${y + h}L${x - w / 2} ${y + h}Z`} fill={c} />;
 };
-export const lidAt = (b: Bin, f: number) => { let a = 0; b.acts?.forEach((q) => { if (q.lid !== undefined) a += (q.lid - a) * CURVES[q.curve ?? "glide"](f, q.at, q.len ?? 8); }); return a; };
 const Lid: FC<{ bin: Bin; f: number; color: string }> = ({ bin, f, color }) => { const l = bin.line ?? 14; return <g transform={`translate(${-bin.w / 2} ${-bin.h / 2 - l * 1.3}) rotate(${-lidAt(bin, f)})`}><path d={`M${-l} 0H${bin.w + l}`} stroke={color} strokeWidth={l} strokeLinecap="round" /></g>; };
 const CordLine: FC<{ film: Film; motion: Motion; c: Cord; f: number }> = ({ film, motion, c, f }) => {
   const t = motion.tracks[c.id], all = allOf(film).bodies, b = all.find((q) => q.id === c.body) ?? film.supports.find((q) => q.id === c.body)!;
@@ -148,5 +148,5 @@ const rideOf = (film: Film, motion: Motion | undefined, t: Text, f: number) => {
 export const Words: FC<{ film: Film; f: number; t: Text }> = ({ film, f, t }) => {
   if (f < t.in || (t.out !== undefined && f >= t.out + (t.how === "cut" ? 0 : 5))) return null;
   const st = styleOf(film, t), l = layout(t.say, st), left = startX(l, t.x, t.align ?? "c"), word = (i: number) => (t.say.slice(0, i).match(/ /g) ?? []).length;
-  return <g transform={`translate(${left} ${t.y})`} fill={colorOf(film, t.color, film.look.ink)} opacity={t.out === undefined ? 1 : 1 - lin(f, t.out, t.out + 5)}>{l.glyphs.map((g) => { const a = t.at ? t.at[Math.min(word(g.i), t.at.length - 1)]! : t.in + word(g.i) * 3; return f < a ? null : <path key={g.i} d={g.d} opacity={t.how === "cut" || a <= 0 ? 1 : lin(f, a - 1, a + 3)} transform={`translate(${g.x} ${t.how === "cut" || a <= 0 ? 0 : (1 - soft(f, a, 10)) * t.size * 0.22})`} />; })}</g>;
+  return <g transform={`translate(${left} ${t.y})`} fill={colorOf(film, t.color, film.look.ink)} opacity={t.out === undefined ? 1 : 1 - lin(f, t.out, t.out + 5)}>{l.glyphs.map((g) => { const a = t.at ? t.at[Math.min(word(g.i), t.at.length - 1)]! : t.in <= 0 ? t.in : t.in + word(g.i) * 3; return f < a ? null : <path key={g.i} d={g.d} opacity={t.how === "cut" || a <= 0 ? 1 : lin(f, a - 1, a + 3)} transform={`translate(${g.x} ${t.how === "cut" || a <= 0 ? 0 : (1 - soft(f, a, 10)) * t.size * 0.22})`} />; })}</g>;
 };

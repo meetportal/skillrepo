@@ -15,6 +15,8 @@ def load(p):
     return np.frombuffer(raw, np.uint8).reshape(-1, H, W).astype(np.int16)
 
 
+if len(sys.argv) != 3:
+    raise SystemExit("usage: dropouts.py <draft.mp4> <final.mp4>: it compares two renders of one film")
 a, b = load(sys.argv[1]), load(sys.argv[2])
 if len(a) != len(b):
     raise SystemExit(f"{len(a)} and {len(b)} frames: not the same film")

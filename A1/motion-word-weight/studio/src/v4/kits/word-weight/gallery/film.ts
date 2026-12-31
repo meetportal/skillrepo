@@ -15,6 +15,7 @@ export const film: Film = {
     // 2: a bin with a lid takes three words; f 180 to 270
     { id: "old", say: "OLD", size: 100, x: at(2) - 400, y: 1320, color: "accent", acts: [{ at: 205, fly: { x: at(2) - 60, y: 1190, turns: 1 }, len: 34 }] },
     { id: "bad", say: "BAD", size: 100, x: at(2) + 400, y: 1320, acts: [{ at: 215, fly: { x: at(2) + 60, y: 1080, turns: -1 }, len: 34 }] },
+    { id: "last", say: "NEW", size: 100, x: at(2), y: 816, color: "accent", drop: { land: 268, from: 700 } },
     // 3: a mobile, one word hangs from another; f 270 to 360
     { id: "big", say: "BIG", size: 260, x: at(3), y: 640, acts: [{ at: 292, push: [9, 0] }] },
     { id: "small", say: "small", size: 150, x: at(3), y: 1000, color: "accent" },
@@ -33,7 +34,7 @@ export const film: Film = {
   supports: [
     { kind: "ledge", id: "l0", x: at(0), y: 1000, w: 1000, h: 24 },
     { kind: "ledge", id: "l1", x: at(1), y: 1000, w: 1000, h: 24, leg: 2400 },
-    { kind: "bin", id: "bin", x: at(2), y: 860, w: 460, h: 460, line: 20, lid: true, taper: 40, acts: [{ at: 192, lid: 105, len: 7 }, { at: 256, lid: 0, len: 7 }] },
+    { kind: "bin", id: "bin", x: at(2), y: 860, w: 460, h: 460, line: 20, lid: true, front: "paper", taper: 40, acts: [{ at: 192, lid: 105, len: 7 }, { at: 256, lid: 0, len: 7 }] },
     { kind: "floor", id: "f", y: 1320, color: "paper" },
     { kind: "cord", id: "c1", from: { above: -200 }, body: "big" },
     { kind: "cord", id: "c2", from: { body: "big" }, body: "small" },
@@ -41,9 +42,9 @@ export const film: Film = {
     { kind: "pool", id: "sea", x: at(6), y: 1330, w: 1100, color: "accent", under: "paper", acts: [{ at: 548, level: 900, len: 60 }] },
     { kind: "beam", id: "b7", x: at(7), y: 900, w: 900, h: 26, foot: { kind: "dot", h: 90 }, limit: 16 },
   ],
-  texts: [{ say: "hangs on", x: at(3), y: 1250, size: 60, in: 280, out: 350 }, { say: "moves along", x: at(5), y: 640, size: 60, in: 452, with: "sure" }],
+  texts: [{ say: "hangs on", x: at(3), y: 1250, size: 60, in: 280, out: 350 }, { say: "goes", x: at(2), y: 1120, size: 110, in: 0 }, { say: "moves along", x: at(5), y: 640, size: 60, in: 452, with: "sure" }],
   tempo: [[0, 1], [384, 1], [390, 0.15], [420, 0.15], [426, 1]],
   lens: [0, 1, 2, 3, 4, 5, 6, 7].map((n) => ({ at: n * 90, v: [at(n), 820, 1] as [number, number, number], len: n ? 12 : undefined })),
-  grounds: [["ground", 0]],
+  grounds: [["ground", 0], ["paper", 360], ["ground", 450]],
   bed: [], sounds: [{ f: 192, s: "click", db: -24 }], rest_from: 600,
 };

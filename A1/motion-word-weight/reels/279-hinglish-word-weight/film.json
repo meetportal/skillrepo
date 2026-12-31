@@ -201,6 +201,15 @@
    "who": "dom on pan"
   },
   {
+   "auto": true,
+   "by": true,
+   "f": 216,
+   "s": "snap",
+   "note": "D4",
+   "db": -22,
+   "who": "l0 is cut"
+  },
+  {
    "f": 248,
    "s": "creak",
    "note": "G2",
@@ -212,6 +221,15 @@
    "s": "slide",
    "len": 14,
    "db": -27
+  },
+  {
+   "auto": true,
+   "by": true,
+   "f": 298,
+   "s": "snap",
+   "note": "D4",
+   "db": -22,
+   "who": "tow is cut"
   },
   {
    "auto": true,
@@ -337,6 +355,15 @@
    "to": "Ab3",
    "len": 18,
    "db": -33
+  },
+  {
+   "auto": true,
+   "by": true,
+   "f": 674,
+   "s": "snap",
+   "note": "D4",
+   "db": -22,
+   "who": "pull is cut"
   },
   {
    "f": 714,
