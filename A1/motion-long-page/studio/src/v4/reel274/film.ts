@@ -96,7 +96,7 @@ export const film: Film = {
     { at: 508, do: "reset", on: "new", text: "you@|**get**|yourbrand.co", len: 16 },
     { at: 508, do: "ink", on: "new/get", to: WARM, len: 1 },
     { at: 0, do: "set", on: "warm", how: "words", frames: [556, 573, 580, 585, 589, 601] },
-    { at: 550, do: "draw", on: "heat", len: 62, curve: "run" },
+    { at: 550, do: "draw", on: "heat", len: 62 },
     { at: 617, do: "move", how: "lines", len: 13, to: { note: { row: NOTE_ROW }, head: { text: "Where\nit’s sent\nfrom.^*^" }, aside: { gone: true }, one: { gone: true }, short: { gone: true }, friend: { gone: true }, joke: { gone: true }, answer: { gone: true }, two: { gone: true }, fine: { gone: true }, pull: { gone: true }, three: { gone: true }, label: { text: "At last, a poster" }, like: { gone: false } } },
     { at: 668, do: "move", len: 1, to: { by: { gone: false }, brand: { gone: false }, free: { gone: false }, pay: { gone: false }, last: { gone: false } } },
     { at: 636, do: "draw", on: "like.rule", len: 11 },
