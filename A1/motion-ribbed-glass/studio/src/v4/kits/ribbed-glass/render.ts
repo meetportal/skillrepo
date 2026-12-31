@@ -1,5 +1,5 @@
 import { clamp, linear } from "./ease";
-import { facetAt, Film, Form, formAt, lensesAt, linesOf, panesAt, roomAt, slipOf, Word, wordAt } from "./film";
+import { facetAt, Film, Form, formAt, lensesAt, linesOf, panesAt, roomAt, sightOf, slipOf, Word, wordAt } from "./film";
 import { hit, opticOf } from "./optics";
 import { ribSpeed } from "./speed";
 
@@ -13,7 +13,7 @@ const LUT = (() => { const t = new Float32Array(4097); for (let i = 0; i <= 4096
 const NOISE = (() => { const t = new Float32Array(N); for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i++) { const v = 52.9829189 * ((0.06711056 * x + 0.00583715 * y) % 1); t[i] = v - Math.floor(v); } return t; })();
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
-type Layer = { far: number; rgb: [number, number, number]; a: number; box: [number, number, number, number]; slip: Float32Array | null; facet: { a: number; b: number } | null; at: (x: number, y: number) => number; sharp?: (x: number, y: number) => number; reach: number };
+type Layer = { far: number; rgb: [number, number, number]; a: number; box: [number, number, number, number]; slip: Float32Array | null; facet: { a: number; b: number } | null; at: (x: number, y: number) => number; sharp?: (x: number, y: number) => number; reach: number; sight?: ReturnType<typeof sightOf> };
 const slipTable = (s: Form["slip"], f: number) => { if (!s?.length) return null; const t = new Float32Array(121); for (let n = -60; n <= 60; n++) t[n + 60] = slipOf(s, n, f); return t; };
 
 /** Distance to the edge of a form, negative inside. */
@@ -51,7 +51,7 @@ const wordLayer = (film: Film, w: Word, f: number): Layer | null => {
     return (x: number, y: number) => { x -= x0; y -= y0; if (x < -1 || y < -1 || x > w0 || y > h0) return 0; const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j;
     if (u < 1e-3 && v < 1e-3) return get(i, j); return (get(i, j) * (1 - u) + get(i + 1, j) * u) * (1 - v) + (get(i, j + 1) * (1 - u) + get(i + 1, j + 1) * u) * v; }; };
   const at = read(m), sharp = blur ? read(clear) : at;
-  return { far: q.far, rgb: linear(q.color), a: q.a, box: [x0, y0, x1, y1], slip: slipTable(w.slip, f), facet: facetAt(w.facet, f), at, sharp, reach: 1 };
+  return { far: q.far, rgb: linear(q.color), a: q.a, box: [x0, y0, x1, y1], slip: slipTable(w.slip, f), facet: facetAt(w.facet, f), at, sharp, reach: 1, sight: sightOf(film, w, f) };
 };
 
 const scene = (film: Film, f: number) => {
@@ -97,6 +97,7 @@ const scene = (film: Film, f: number) => {
         if (n === 1) a = look(sx, sy); else { for (let k = 0; k < n; k++) { const o = (k + 0.5) / n - 0.5; a += look(sx + gx * o, sy + gy * o); } a /= n; }
         if (L.facet && a > 0) { const u = rib > -9999 ? q.u[i]! : L.facet.b - L.facet.a > 1 ? 0 : 9, e = 0.05; a *= rib > -9999 ? clamp((u - L.facet.a) / e + (L.facet.a <= -1 ? 1 : 0.5)) * clamp((L.facet.b - u) / e + (L.facet.b >= 1 ? 1 : 0.5)) : u === 9 ? 0 : 1; }
       }
+      if (L.sight && a > 0) a *= L.sight(x, y, sx);
       if (a <= 0.0005) continue;
       a *= L.a; q.r[i] = q.r[i]! + (r - q.r[i]!) * a; q.g[i] = q.g[i]! + (g - q.g[i]!) * a; q.b[i] = q.b[i]! + (b - q.b[i]!) * a;
     }

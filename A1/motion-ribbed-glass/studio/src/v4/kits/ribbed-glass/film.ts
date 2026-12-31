@@ -6,7 +6,7 @@ type Key = { at: number; len?: number; curve?: Curve };
 export type RoomKey = Key & { ground?: string; ink?: string };
 export type FormKey = Key & { x?: number; y?: number; r?: number; w?: number; h?: number; rot?: number; /** px over which the edge fades */ soft?: number; far?: number; color?: string; a?: number };
 export type WordKey = Key & { x?: number; y?: number; /** scale about its middle */ s?: number; far?: number; color?: string; a?: number };
-export type PaneKey = Key & { x?: number; y?: number; w?: number; h?: number; rib?: number; angle?: number; open?: number; power?: number; light?: number };
+export type PaneKey = Key & { x?: number; y?: number; w?: number; h?: number; rib?: number; angle?: number; open?: number; power?: number; light?: number; /** strength of the tint, 0 to 1; without it that of the pane counts */ stain?: number };
 export type LensKey = Key & { x?: number; y?: number; r?: number; mag?: number };
 /** The picture in each rib slides by itself. `from` px at the start, `to` px at the end, one rib after the other. */
 export type Slip = { at: number; from?: number; to?: number; step?: number; len?: number; order?: "left" | "right" | "middle" | "loose"; curve?: Curve };
@@ -19,7 +19,10 @@ export type Word = Omit<Style, "font"> & {
   far?: number; color?: string; keys?: WordKey[]; how?: How; go?: How; slip?: Slip[]; facet?: FacetKey[];
   /** printed on this pane: always crisp, x and y count from the middle of the pane */ on?: string;
   /** in front of all glass */ front?: boolean;
-  /** frame of the last spoken word */ last?: number; /** may run off the frame */ loose?: boolean; /** is never meant to be whole */ tease?: boolean;
+  /** frame of the last spoken word */ last?: number; /** may run off the frame */ loose?: boolean;
+  /** seen only inside this lens: the lens finds the word and takes it away again */ through?: string;
+  /** seen only left or right of the middle of this lens: two words on one place change along the lens as it glides over them */ side?: { lens: string; keep: "left" | "right"; /** px: moves that border to the right (or, below 0, to the left) of the middle of the lens */ by?: number };
+  /** is never meant to be whole */ tease?: boolean;
 };
 export type Pane = { name: string; in?: number; out?: number; profile?: PaneState["profile"]; hinge?: "left" | "right"; /** the ribs stay where they are on the screen while the edges move */ still?: boolean; edge?: string; tint?: string; stain?: number; keys: PaneKey[] };
 export type Lens = { name: string; in?: number; out?: number; clears?: boolean; edge?: string; keys: LensKey[] };
@@ -31,7 +34,7 @@ export type Film = {
 const full = <K extends Key>(f: number, base: object, keys: K[]) => keyed(f, [{ ...base, ...(keys[0] ?? { at: 0 }), at: 0 } as K, ...keys.slice(1)]);
 const here = (q: { in?: number; out?: number }, f: number) => f >= (q.in ?? 0) && f < (q.out ?? Infinity);
 export const roomAt = (film: Film, f: number) => full(f, { ground: "#DDDDDD", ink: "#111111" }, film.room) as unknown as { ground: string; ink: string };
-export const paneAtFrame = (p: Pane, f: number): PaneState => ({ ...full(f, { x: 540, y: 960, w: 1200, h: 2040, rib: 60, angle: 0, open: 0, power: 1, light: 0.8 }, p.keys), profile: p.profile ?? "flute", hinge: p.hinge ?? "left", still: p.still ?? false, edge: p.edge ?? "#FFFFFF", tint: p.tint ?? "#FFFFFF", stain: p.stain ?? 0, name: p.name }) as PaneState;
+export const paneAtFrame = (p: Pane, f: number): PaneState => ({ ...full(f, { x: 540, y: 960, w: 1200, h: 2040, rib: 60, angle: 0, open: 0, power: 1, light: 0.8, stain: p.stain ?? 0 }, p.keys), profile: p.profile ?? "flute", hinge: p.hinge ?? "left", still: p.still ?? false, edge: p.edge ?? "#FFFFFF", tint: p.tint ?? "#FFFFFF", name: p.name }) as PaneState;
 export const panesAt = (film: Film, f: number) => film.panes.filter((p) => here(p, f)).map((p) => paneAtFrame(p, f)).filter((p) => p.w > 1 && p.h > 1 && p.open < 88);
 export const lensesAt = (film: Film, f: number): LensState[] => (film.lenses ?? []).filter((l) => here(l, f)).map((l) => ({ ...full(f, { x: 540, y: 820, r: 180, mag: 1.5 }, l.keys), name: l.name, clears: l.clears ?? true, edge: l.edge ?? "#FFFFFF" }) as LensState).filter((l) => l.r > 2);
 export const formAt = (q: Form, f: number) => full(f, { x: 540, y: 820, r: 100, w: 200, h: 200, rot: 0, soft: 2, far: 60, color: "#888888", a: 1 }, q.keys) as unknown as Required<Omit<FormKey, "len" | "curve">>;
@@ -72,16 +75,25 @@ export const boxOf = (film: Film, w: Word, f: number) => {
   const q = wordAt(film, w, f), ls = linesOf(film, w);
   return [q.x + q.s * Math.min(...ls.map((o) => o.x + o.l.x0)), q.y + q.s * Math.min(...ls.map((o) => o.y + o.l.top)), q.x + q.s * Math.max(...ls.map((o) => o.x + o.l.x1)), q.y + q.s * Math.max(...ls.map((o) => o.y + o.l.bottom))] as [number, number, number, number];
 };
+/** May a word with `through` or `side` be seen here? x, y on the screen, px the picture point that is shown there. A lens that is gone keeps the side it left on. */
+export const sightOf = (film: Film, w: Pick<Word, "through" | "side">, f: number): ((x: number, y: number, px: number) => number) | null => {
+  if (!w.through && !w.side) return null;
+  const all = film.lenses ?? [], find = (n: string) => { const q = all.find((l) => l.name === n); if (!q) throw new Error(`there is no lens "${n}"`); return q; };
+  const a = w.through ? lensesAt(film, f).find((l) => l.name === w.through) ?? null : null, q = w.side ? find(w.side.lens) : null;
+  if (w.through) find(w.through);
+  const edge = q ? (full(clamp(f, q.in ?? 0, (q.out ?? film.frames) - 1), { x: 540 }, q.keys) as unknown as { x: number }).x + (w.side!.by ?? 0) : 0, sign = w.side?.keep === "left" ? -1 : 1;
+  return (x, y, px) => (w.through ? (a ? clamp(a.r - Math.hypot(x - a.x, y - a.y)) : 0) : 1) * (q ? clamp(sign * (px - edge) + 0.5) : 1);
+};
 /** How broken a word is at frame f. `off`: the furthest that any part of it stands from its place, in px. `whole`: may be called whole (under 1.6 px). */
 export const breakOf = (film: Film, w: Word, f: number) => {
   const q = wordAt(film, w, f);
   if (!q.shown || q.a < 0.02) return { off: 999, whole: false, part: 0, a: 0 };
   if (w.on || w.front) return { off: 0, whole: q.a > 0.92, part: 1, a: q.a };
-  const [x0, y0, x1, y1] = boxOf(film, w, f), at = opticOf(panesAt(film, f), lensesAt(film, f)), h = hit(), fac = facetAt(w.facet, f);
+  const [x0, y0, x1, y1] = boxOf(film, w, f), at = opticOf(panesAt(film, f), lensesAt(film, f)), h = hit(), fac = facetAt(w.facet, f), sight = sightOf(film, w, f);
   let off = 0, good = 0, n = 0;
   for (let i = 0; i < 72; i++) for (const v of [0.2, 0.5, 0.8]) {
     const x = mix(x0, x1, (i + 0.5) / 72), y = mix(y0, y1, v); at(x, y, h);
-    const lens = h.on && h.rib === -9999, d = Math.hypot(h.dx * q.far + (lens ? 0 : h.bx - x), h.dy * q.far + (lens ? 0 : h.by - y)) + (h.rib > -9999 ? Math.abs(slipOf(w.slip, h.rib, f)) : 0) + (fac && h.on && (h.u < fac.a || h.u > fac.b) ? 99 : 0);
+    const lens = h.on && h.rib === -9999, d = Math.hypot(h.dx * q.far + (lens ? 0 : h.bx - x), h.dy * q.far + (lens ? 0 : h.by - y)) + (h.rib > -9999 ? Math.abs(slipOf(w.slip, h.rib, f)) : 0) + (fac && h.on && (h.u < fac.a || h.u > fac.b) ? 99 : 0) + (sight && sight(x, y, x) < 0.5 ? 99 : 0);
     n++; if (d < 1.6) good++; off = Math.max(off, d);
   }
   return { off, whole: off < 1.6 && q.a > 0.92, part: good / n, a: q.a };

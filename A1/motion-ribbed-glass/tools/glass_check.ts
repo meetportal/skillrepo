@@ -22,9 +22,9 @@ const stop = () => { console.log([...note.map((n) => "NOTE " + n), ...bad.map((b
 const CURVES = ["hand", "glide", "soft", "sag", "fall", "even", "cut"];
 const KEYS: Record<string, string[]> = {
   film: ["id", "frames", "rest_from", "face", "room", "forms", "words", "panes", "lenses", "grounds", "bed", "sounds", "fx_db", "bed_db"],
-  room: ["ground", "ink"], pane: ["name", "in", "out", "profile", "hinge", "still", "edge", "tint", "stain", "keys"], paneKey: ["x", "y", "w", "h", "rib", "angle", "open", "power", "light"],
+  room: ["ground", "ink"], pane: ["name", "in", "out", "profile", "hinge", "still", "edge", "tint", "stain", "keys"], paneKey: ["x", "y", "w", "h", "rib", "angle", "open", "power", "light", "stain"],
   lens: ["name", "in", "out", "clears", "edge", "keys"], lensKey: ["x", "y", "r", "mag"], form: ["name", "kind", "in", "out", "keys", "line", "round", "slip", "facet", "front", "within"], formKey: ["x", "y", "r", "w", "h", "rot", "soft", "far", "color", "a"],
-  word: ["say", "in", "out", "x", "y", "size", "wght", "wdth", "track", "pairs", "font", "align", "lead", "far", "color", "keys", "how", "go", "slip", "facet", "on", "front", "last", "loose", "tease"], wordKey: ["x", "y", "s", "far", "color", "a"],
+  word: ["say", "in", "out", "x", "y", "size", "wght", "wdth", "track", "pairs", "font", "align", "lead", "far", "color", "keys", "how", "go", "slip", "facet", "on", "front", "last", "loose", "tease", "through", "side"], wordKey: ["x", "y", "s", "far", "color", "a"],
   slip: ["at", "from", "to", "step", "len", "order", "curve"], facet: ["a", "b"],
 };
 const only = (where: string, o: any, kind: string) => { for (const k of Object.keys(o)) if (!KEYS[kind]!.includes(k)) bad.push(`${where}: there is no "${k}"; it can have ${KEYS[kind]!.join(" ")}`); };
@@ -50,6 +50,8 @@ const slips = (w: string, s: any) => s?.forEach((k: any) => { only(`${w}, slip`,
 film.words.forEach((q: any) => {
   const w = name(q); only(w, q, "word"); for (const n of ["say", "in", "out", "x", "y", "size"]) if (q[n] === undefined) bad.push(`${w}: ${n} is missing`);
   frame(`${w}, in`, q.in); frame(`${w}, out`, q.out); hexy(`${w}, color`, q.color); oneOf(`${w}, how`, q.how, ["condense", "cut", "fade"]); oneOf(`${w}, go`, q.go, ["condense", "cut", "fade"]); oneOf(`${w}, align`, q.align, ["c", "l", "r"]);
+  for (const n of [q.through, q.side?.lens]) if (n !== undefined && !(film.lenses ?? []).some((l: any) => l.name === n)) bad.push(`${w}: "${n}" names no lens`); oneOf(`${w}, side keep`, q.side?.keep, ["left", "right"]);
+  if ((q.through || q.side) && (q.on || q.front)) bad.push(`${w}: through and side need a word behind the glass, not one with on or front`);
   if (q.keys) keys(w, q.keys, "wordKey"); slips(w, q.slip); if (q.facet) keys(`${w}, facet`, q.facet, "facet"); if (q.on && !film.panes.some((p: any) => p.name === q.on)) bad.push(`${w}: on "${q.on}" names no pane`);
   try { T.layout(String(q.say).split("\n")[0], K.styleOf(film, q)); } catch (e: any) { bad.push(e.message); }
 });
@@ -81,7 +83,7 @@ const texts = film.words.map((w: any) => {
     cs.sort((p, q) => p - q); if (cs.length) con = Math.min(con, cs[Math.floor(cs.length * 0.1)]!);
   }
   // measured on the last readable frame on which the word stands still: one that leaves together with its sheet is not at fault
-  let mid = Math.min(z - 1, from < 0 ? m0 : from + best - 1); if (from >= 0) for (let f = mid; f > from; f--) { const p = K.boxOf(film, w, f), q = K.boxOf(film, w, f - 1); if (p.every((v: number, i: number) => Math.abs(v - q[i]!) < 0.6)) { mid = f; break; } }
+  let mid = Math.min(z - 1, from < 0 ? m0 : from + best - 1); if (from >= 0) for (let f = mid; f > from; f--) { const p = K.boxOf(film, w, f), q = K.boxOf(film, w, f - 1); if (p[3]! > 0 && p[1]! < 1920 && p.every((v: number, i: number) => Math.abs(v - q[i]!) < 0.6)) { mid = f; break; } }
   const box = K.boxOf(film, w, mid).map(Math.round), size = Math.round(w.size * K.wordAt(film, w, mid).s), need = size >= 90 ? 3 : 4.5;
   if (!w.tease && con < need) bad.push(`${name(w)} has contrast ${con.toFixed(1)} where it is weakest, needs ${need}: another colour, or move the form behind it`);
   if (!w.loose && !w.tease && (box[0]! < 70 || box[2]! > 1010 || box[1]! < 270 || box[3]! > 1300)) bad.push(`${name(w)} leaves the safe area (x 70 to 1010, y 270 to 1300): ${box.join(" ")}`);
@@ -98,7 +100,7 @@ const texts = film.words.map((w: any) => {
 film.words.forEach((w: any, i: number) => film.words.slice(i + 1).forEach((v: any) => {
   if (w.facet && v.facet) return;
   let n = 0, at = 0; for (let f = Math.max(w.in, v.in); f < Math.min(w.out, v.out, film.frames); f++) { const p = K.boxOf(film, w, f), q = K.boxOf(film, v, f); if (Math.min(p[2], q[2]) - Math.max(p[0], q[0]) > 4 && Math.min(p[3], q[3]) - Math.max(p[1], q[1]) > 4 && K.wordAt(film, w, f).a > 0.5 && K.wordAt(film, v, f).a > 0.5 && !(w.slip || v.slip)) { n++; at = f; } }
-  if (n > 5) bad.push(`${name(w)} and ${name(v)} lie on each other for ${n} frames, last at ${at}`);
+  if (n > 5 && !((w.side || w.through) && (v.side || v.through)) && !(w.through && v.front)) bad.push(`${name(w)} and ${name(v)} lie on each other for ${n} frames, last at ${at}`);
 }));
 // ribs
 let fast = 0, fastAt = 0; for (let f = 0; f < film.frames; f++) { const v = R.ribSpeed(film, f); if (v > fast) { fast = v; fastAt = f; } }
