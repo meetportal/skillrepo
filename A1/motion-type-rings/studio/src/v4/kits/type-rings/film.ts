@@ -58,6 +58,8 @@ export type Say = {
   /** with a disc: the radius at which the word has its true size (default its largest while the word is there), or false: never scaled */
   grow?: number | false;
   color?: string; wght?: number; wdth?: number; track?: number; font?: string; pairs?: Record<string, number>; lead?: number; last?: number; set?: boolean; z?: number;
+  /** colour under the word, for the contrast check, when it lies on a drawing of your own */
+  ground?: string;
 };
 export type Film = {
   id: string; frames: number; look: Look;

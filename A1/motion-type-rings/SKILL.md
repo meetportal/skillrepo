@@ -7,7 +7,7 @@ description: Make a calm, exact brand film (1080x1920, 30 fps, 18 to 28 s) in Re
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, word times, notes, sheets and code are.
 
-Example: `reels/280-english-type-rings` (six rings round one disc, shut by an iris; then three small rings that close, wait as three dots, and are the round parts of the answer and of the name). Starter: `studio/src/v4/starter-type-rings/` (when to eat a pear, 18 s, every part once). Kit: `studio/src/v4/kits/type-rings/`.
+Examples: `reels/280-english-type-rings` (six rings round one disc, shut by an iris; then three small rings that close, wait as three dots, and are the round parts of the answer and of the name), `reels/281-hinglish-type-rings` (one wheel of spokes that is spun again and again and has no good word on it; so the wheel is changed, and the new one rolls into the name). Starter: `studio/src/v4/starter-type-rings/` (when to eat a pear, 18 s, every part once). Kit: `studio/src/v4/kits/type-rings/`.
 
 ## When to use, and when not
 
@@ -84,17 +84,22 @@ Example: `reels/280-english-type-rings` (six rings round one disc, shut by an ir
 | From ring to ring | closer to the point | 24 | views `on: "ring name"` |
 | Further away each time | it adds up | 24 | views with a smaller `zoom` after each closing |
 | Something comes round | the answer | 30 | ring with one word, turn `to: 0, dir: 1` |
+| A wheel rolls | gone, replaced, on its way | 34 to 50 | `roll(["wheel", "rim"], { at, len, from, to, r })` gives `turns` and `changes`; draw the floor in `under` |
+| One word keeps its colour | this one stays with us | from its frame on | item `{ say, color, keep: frame }` |
 | Disc fills the frame | new chapter | 16 | disc, change `r` to 1300 |
 | Circles become dots | the name | 22 | discs, changes `pos` and `r` |
 
-## Six structures
+## Seven structures
 
 1. **One centre, three centres.** Too much round one thing; it stops; the same divided and done in small rounds (280).
 2. **Not yet.** One wheel, one notch at a time, and the word everyone waits for; it runs past it once.
 3. **The wrong word.** A sentence of three spoke rings is right but for one word. That ring is tried word by word, faster, until it fits.
 4. **Towards the middle.** The view goes from the outermost ring inwards; each ring is a shorter reason; the centre is one word.
-5. **A day.** One ring is the day and is set while the film runs; what is left open at the end is the point.
-6. **Unrolled.** A ring too large and too quick to read opens, and the plain sentence was there all the time.
+5. **Another wheel.** The same wheel gives the same bad words however it is spun; seen whole there is no other word on it; a new wheel comes (281).
+6. **A day.** One ring is the day and is set while the film runs; what is left open at the end is the point.
+7. **Unrolled.** A ring too large and too quick to read opens, and the plain sentence was there all the time.
+
+Taken by the example films, do not repeat as a signature: rings that shrink to three dots, an answer and the dots of the name; "just circling back" and "do not disturb" on a ring (280); a wheel that is shoved off by another; a wheel that uncovers the name and stays as its last letter (281). Taken palettes: lilac, bottle green, tangerine (280); coral, navy, ice blue (281); pear yellow, aubergine (starter).
 
 ## Colour, type, sound
 
@@ -155,13 +160,13 @@ export const film: Film = {
   rest_from: 460, grounds: [["#CFD673", 0]], bed: [], sounds: [{ f: 48, s: "notch", note: "D5", db: -20 }],
 };
 ```
-- **ring**: `r` radius of the baseline; `size`; `items`, words or `{ say, color }`; `spread` `even` (default, equal angles), `run` (equal gaps, `gap` in em), `fill` (letterspaced until it closes); `copies` a number or `"fit"`; `sep: "·"`; `part` 0 to 1; `open` 0 to 1; `read` `top bottom` or, with `set: "spoke"`, `right left`; `align: "out"` for spokes that end on one circle (`r` stays the inner edge, the longest word sets the outer); `at` its own centre; `color`, `quiet` names of `look` or hex; `wght wdth track font pairs`; `bent` bends the letters, for size over a quarter of r; `reads: false` for texture, `"run"` for a sentence read round with the voice; `show: [from, to]`; `z`.
+- **ring**: `r` radius of the baseline; `size`; `items`, words or `{ say, color, keep }` (`keep`: the frame from which the word has its colour everywhere on the ring); `spread` `even` (default, equal angles), `run` (equal gaps, `gap` in em), `fill` (letterspaced until it closes); `copies` a number or `"fit"`; `sep: "·"`; `part` 0 to 1; `open` 0 to 1; `read` `top bottom` or, with `set: "spoke"`, `right left`; `align: "out"` for spokes that end on one circle (`r` stays the inner edge, the longest word sets the outer); `at` its own centre; `color`, `quiet` names of `look` or hex; `wght wdth track font pairs`; `bent` bends the letters, for size over a quarter of r; `reads: false` for texture, `"run"` for a sentence read round with the voice; `show: [from, to]`; `z`.
 - **turns**: `{ at, ring, to, len, curve }`. `to` a word, its index, or degrees for discs, bands, hands, covers. The shortest way unless `dir: 1` (clockwise) or `-1`; `full: 1` one more round. `ring: ["a", "b"], lag: 4` for several. `by` degrees instead of `to`. Curves `click` (default) `glide hand soft even fall cut`; running: `{ speed: 6, len: 30 }`, then `{ curve: "even", len: 40 }`, then `{ curve: "brake", to, len: 40 }`, each starting on the frame the one before ends.
 - **changes**: `{ at, ring, len, curve }` with any of `r size part open alpha w from r0 r1 hole pos color quiet`. Works for every part by its name; the default curve is `glide`, 18 frames.
 - **rest_from**: the frame from which nothing new comes; you state it, the check counts from it (75 frames; with `--scene` a third of the film, so 100 of 300). **grounds** `[[colour, from frame]]`, 45 frames apart. **show** is a hard cut; to come softly a part starts with `alpha: 0` and a change to 1.
 - **bands** `{ name, r, w, from, part, cap }` (`open` lays it flat too), **ticks** `{ name, r, n, len, w, every: { n, len, w } }`, **hands** `{ name, r0, r1, w, dot, trace: { r, w } }`, **covers** `{ name, r0, r1, hole: [from, to] }`, **discs** `{ name, r }`. Order: discs 0, ticks 1, bands 2, rings 3, hands 4, covers 5, world words 6; `z` overrules.
 - **views**: `{ at, on, to, zoom, rot, len, curve }`: the world point `on` (or the reading place of a ring, by name) comes to the screen point `to`.
-- **says**: `x`, `y` on the screen, `y` the baseline of the first line (`\n` for more, `lead` their distance as a multiple of `size`), `align` `c l r`, `in`, `out`, `how` and `leave` `cut rise fade`. `on: "world"`: in world pixels, moves with the view. `with: "disc"`: lies on that part, x and y from its centre, turns, goes and grows with it (`grow` the radius at which it has its true size). `last`: frame of the last spoken word. `set: true`: may be small or cut, not checked.
+- **says**: `x`, `y` on the screen, `y` the baseline of the first line (`\n` for more, `lead` their distance as a multiple of `size`), `align` `c l r`, `in`, `out`, `how` and `leave` `cut rise fade`. `on: "world"`: in world pixels, moves with the view. `with: "disc"`: lies on that part, x and y from its centre, turns, goes and grows with it (`grow` the radius at which it has its true size). `last`: frame of the last spoken word. `set: true`: may be small or cut, not checked. `ground`: the colour under it when that is a drawing of your own.
 
 ## Parts, one line each
 

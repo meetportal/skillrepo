@@ -341,6 +341,12 @@ export const spin = (ring: string, o: { at: number; speed: number; up?: number; 
   const up = o.up ?? 10;
   return [...(up ? [{ at: o.at, ring, by: (o.speed * up) / 2, len: up, curve: "start" as const }] : []), { at: o.at + up, ring, by: o.speed * o.hold, len: o.hold, curve: "even" as const }, { at: o.at + up + o.hold, ring, to: o.to, len: o.brake, curve: "brake" as const }];
 };
+/** A wheel as a body: disc, rings and words of one centre roll along a floor. Turns by the way they go, so nothing slides.
+ *  `const r = roll(["wheel", "rim"], { at: 60, len: 40, from: [0, 0], to: [2000, 0], r: 700 })`, then `turns: [...r.turns]`, `changes: [...r.changes]`. r: the radius that touches the floor. */
+export const roll = (names: string[], o: { at: number; len: number; from: XY; to: XY; r: number; curve?: "glide" | "hand" | "soft" | "even" | "fall" }): { turns: Turn[]; changes: Change[] } => {
+  const curve = o.curve ?? "hand";
+  return { turns: names.map((ring) => ({ at: o.at, ring, by: (o.to[0] - o.from[0]) / o.r / DEG, len: o.len, curve })), changes: names.map((ring) => ({ at: o.at, ring, pos: o.to, len: o.len, curve })) };
+};
 /** Screen point of a word on its ring at a frame, for sounds and for things that start there. */
 export const placeOf = (film: Film, f: number, name: string, word: string | number): XY => {
   const r = stateOf<Ring>(film, f, name), s = settingOf(film, r), w = s.words.find((q) => q.i === word || q.say === word);

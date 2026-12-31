@@ -56,11 +56,14 @@ const seen = new Set<string>();
 for (let f = 0; f < film.frames; f += 5) {
   const on = (film.rings ?? []).map((r) => stateOf<Ring>(film, f, r.name)).filter((r) => r.on && r.alpha > 0.3 && (r.open ?? 0) < 0.02 && (r.part ?? 1) > 0.05);
   const span = (r: Ring): [number, number] => { const s = settingOf(film, r), l = s.words.map((w) => w.line); if (r.set === "spoke") { const w = Math.max(...l.map((q) => q.x1 - q.x0)); return r.read === "left" ? [r.r, r.r + w] : [r.r, r.r + w]; } const up = Math.max(...l.map((q) => -q.top)), dn = Math.max(0, ...l.map((q) => q.bottom)) * 0.4; return r.read === "bottom" ? [r.r - up, r.r + dn] : [r.r - dn, r.r + up]; };
+  // short rings may share a radius as long as their words stand at different angles
+  const arcs = (r: Ring & { rot?: number }): [number, number][] => { const s = settingOf(film, r), side = r.set === "spoke" ? { top: 0, right: 90, bottom: 180, left: 270 }[r.read ?? "right"] : r.read === "bottom" ? 180 : 0; return s.words.map((w) => [side + w.angle * s.sign + (r.rot ?? 0), r.set === "spoke" ? ((r.size * 0.4) / r.r) * 57.3 : ((w.line.x1 - w.line.x0 + (w.line.glyphs.length - 1) * s.extra) / 2 / s.mid) * 57.3]); };
+  const meet = (a: Ring, b: Ring) => arcs(a).some(([x, p]) => arcs(b).some(([y, q]) => Math.abs(((((x - y) % 360) + 540) % 360) - 180) < p + q));
   for (let i = 0; i < on.length; i++) for (let j = i + 1; j < on.length; j++) {
     const a = on[i]!, b = on[j]!, k = `${a.name}|${b.name}`;
     if (seen.has(k) || a.at[0] !== b.at[0] || a.at[1] !== b.at[1]) continue;
     const [a0, a1] = span(a), [b0, b1] = span(b);
-    if (a0 < b1 - 2 && b0 < a1 - 2) { seen.add(k); bad.push(`rings ${a.name} (${Math.round(a0)} to ${Math.round(a1)}) and ${b.name} (${Math.round(b0)} to ${Math.round(b1)}) lie over each other at ${f}; the outer one needs r ${Math.ceil(a0 < b0 ? b.r + a1 - b0 + 0.35 * a.size : a.r + b1 - a0 + 0.35 * b.size)}${a.set === "spoke" ? " (or r: outside(film, ring))" : ""}`); }
+    if (a0 < b1 - 2 && b0 < a1 - 2 && meet(a, b)) { seen.add(k); bad.push(`rings ${a.name} (${Math.round(a0)} to ${Math.round(a1)}) and ${b.name} (${Math.round(b0)} to ${Math.round(b1)}) lie over each other at ${f}; the outer one needs r ${Math.ceil(a0 < b0 ? b.r + a1 - b0 + 0.35 * a.size : a.r + b1 - a0 + 0.35 * b.size)}${a.set === "spoke" ? " (or r: outside(film, ring))" : ""}`); }
   }
   for (const r of on) if (r.set === "spoke" && !seen.has(r.name)) {
     const n = r.items.length * Number(r.copies ?? 1), need = n * r.size * 0.92, have = 2 * Math.PI * r.r;
@@ -97,8 +100,8 @@ for (const s0 of film.says ?? []) {
   rows.forEach((row, i) => { const l = layout(row, st), x = startX(l, s.x, s.align ?? "c"), y = s.y + i * (s.lead ?? 1.06) * s.size; box[0] = Math.min(box[0]!, x + l.x0); box[2] = Math.max(box[2]!, x + l.x1); box[1] = Math.min(box[1]!, y + l.top); box[3] = Math.max(box[3]!, y + l.bottom); });
   const b = [box[0]! * e.zoom + e.b[0], box[1]! * e.zoom + e.b[1], box[2]! * e.zoom + e.b[0], box[3]! * e.zoom + e.b[1]];
   texts.push({ say: rows.join(" "), in: s.in, out: s.out ?? film.frames, box: b.map(Math.round), size: Math.round(s.size * e.zoom), ...(s.last !== undefined ? { last: s.last } : {}), ...(s.set ? { set: true } : {}) });
-  const c = contrast(inkOf(film, s.color), onDisc(f, (b[0]! + b[2]!) / 2, (b[1]! + b[3]!) / 2));
-  if (c < (s.size * e.zoom >= 72 ? 3 : 4.5) && !s.set) bad.push(`"${rows.join(" ")}": contrast ${c.toFixed(1)} of ${inkOf(film, s.color)} on ${onDisc(f, (b[0]! + b[2]!) / 2, (b[1]! + b[3]!) / 2)} at ${f}, needs ${s.size * e.zoom >= 72 ? 3 : 4.5}`);
+  const under = s.ground ? inkOf(film, s.ground) : onDisc(f, (b[0]! + b[2]!) / 2, (b[1]! + b[3]!) / 2), c = contrast(inkOf(film, s.color), under);
+  if (c < (s.size * e.zoom >= 72 ? 3 : 4.5) && !s.set) bad.push(`"${rows.join(" ")}": contrast ${c.toFixed(1)} of ${inkOf(film, s.color)} on ${under} at ${f}, needs ${s.size * e.zoom >= 72 ? 3 : 4.5}`);
 }
 {   // something has to happen in the first 0.4 s
   const look = (f: number) => JSON.stringify([[...indexOf(film).parts.keys()].map((n) => { const p = stateOf<Record<string, unknown> & { name: string }>(film, f, n); return p.on ? [n, +p.rot.toFixed(1), p.at, p.r, p.part, p.open, p.alpha, p.size, p.hole, p.r0, p.color] : n; }), eyeOf(film, f), (film.says ?? []).map((s) => f >= s.in + (s.how === "rise" ? 6 : 0))]);
