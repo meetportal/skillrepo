@@ -2,7 +2,7 @@
  *  Writes motion.json beside film.ts and reels/<id>/film.json for the sound and the checks. Lines that start with FAULT must go. */
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { Film, Motion, expand, isWord, keyOfFilm, shapeOf, styleOf, turn } from "../studio/src/v4/kits/word-weight/film";
+import { Film, Motion, expand, inkOf, isWord, keyOfFilm, shapeOf, styleOf, turn, weightOf } from "../studio/src/v4/kits/word-weight/film";
 import { bodyColor, colorOf, groundAt, isThere, lensAt, levelOf, poseOf } from "../studio/src/v4/kits/word-weight";
 import { layout, startX } from "../studio/src/v4/kits/word-weight/type";
 import { Job, Take, aim, weigh } from "../studio/src/v4/kits/word-weight/sim";
@@ -11,7 +11,7 @@ import os from "node:os";
 declare const self: { onmessage: (e: { data: { file: string; jobs: Job[]; shift: Record<string, number> } }) => void; postMessage: (v: unknown) => void };
 if (process.env.WEIGH_WORKER) {
   self.onmessage = async (e) => { const { film } = (await import(e.data.file)) as { film: Film }; self.postMessage(e.data.jobs.map((j) => aim(film, j, e.data.shift))); };
-} else await main();
+} else await main().catch((e: Error) => { console.log(/^["`]|circle|outline|typeface|nothing is called|letters|foot/.test(e.message) ? "FAULT " + e.message : e.stack); process.exit(1); });
 
 async function main() {
 
@@ -50,6 +50,15 @@ const motion: Motion = best.motion;
 writeFileSync(path.join(path.dirname(path.resolve(file)), "motion.json"), JSON.stringify(motion));
 best.report.forEach((q) => console.log("  " + q));
 faults.push(...best.faults);
+
+// ---- who is heavy, how the beams stood
+console.log("weight (1 is a word of 400 by 100 px): " + film.bodies.map((b) => `${b.id} ${((inkOf(film, b) / 40000) * weightOf(film, b)).toFixed(1)}`).join(", "));
+for (const s of film.supports) if (s.kind === "beam") {
+  const a = Array.from({ length: film.frames }, (_, f) => (isThere(motion, s.id, f) ? poseOf(motion, s.id, f)[2] : 0)), turns: string[] = [];
+  let was = a[0]!;
+  for (let f = 1; f < film.frames - 1; f++) { const peak = (a[f]! - a[f - 1]!) * (a[f + 1]! - a[f]!) <= 0 && Math.abs(a[f]! - was) > 1; if (peak) { turns.push(`${f}: ${a[f]!.toFixed(1)}`); was = a[f]!; } }
+  if (turns.length) console.log(`tilt of ${s.id} (frame: degrees, plus is right side down): ${turns.join(", ")}, end ${a[film.frames - 1]!.toFixed(1)}`);
+}
 
 // ---- what is heard
 const all = expand(film), def = (q: string) => all.find((b) => b.id === q) ?? film.supports.find((s) => s.id === q)!;

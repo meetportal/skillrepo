@@ -21,7 +21,7 @@ for x in film["texts"]:
     if any(c.isdigit() for c in say):
         bad.append(f"digit in '{say}'")
     if not x.get("set") and (x0 < 70 or x1 > 1010 or y0 < 270 or y1 > 1300):
-        bad.append(f"'{say}' leaves the safe area: {x['box']}")
+        bad.append(f"'{say}' leaves the safe area (x 70 to 1010, y 270 to 1300): {x['box']}")
     if x["size"] < 44:
         bad.append(f"'{say}' is {x['size']} px")
     need = 10 + 6 * len(say.split())
@@ -33,7 +33,7 @@ for x in film["texts"]:
     if stay > 200 and x["out"] < film["frames"]:
         note.append(f"'{say}' stays {stay} frames")
 if film["frames"] - film["rest_from"] < (film["frames"] // 3 if short else 75):
-    bad.append(f"last information arrives {film['frames'] - film['rest_from']} frames before the end, needs {film['frames'] // 3 if short else 75}")
+    bad.append(f"rest_from (frame of the last new information) is {film['frames'] - film['rest_from']} frames before the end, needs {film['frames'] // 3 if short else 75}")
 if not short and not 540 <= film["frames"] <= 840:
     bad.append(f"length {film['frames']} frames, wanted 540 to 840")
 g = film["grounds"]
@@ -63,7 +63,7 @@ if len(sys.argv) > 2:
     if d[:12].max() < .15:
         bad.append("nothing moves in the first 0.4 s")
     if d[-20:].max() < .01:
-        bad.append("the last frames are frozen")
+        bad.append("the last frames are frozen: in the last 20 frames something small must still settle, or the camera drift by a percent")
     print(f"frames that hardly change: {100 * (d < .35).mean():.0f} %")
 print("\n".join(["NOTE " + q for q in note] + ["FAULT " + q for q in bad]) or "clean")
 sys.exit(bool(bad))

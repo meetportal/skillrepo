@@ -2,7 +2,7 @@
 import * as pl from "planck";
 import { quickDecomp, makeCCW } from "poly-decomp-es";
 import { CURVES, chance, lin, hand } from "./ease";
-import { Act, Beam, Body, Cord, Film, Hit, Motion, P2, Pool, Pose, Shape, Support, expand, findIn, homes, keyOfFilm, letterOf, settle, shapeOf, footAt, tieAt, turn } from "./film";
+import { Act, Beam, Body, Cord, Film, Hit, Motion, P2, Pool, Pose, Shape, Support, expand, findIn, homes, keyOfFilm, letterOf, settle, shapeOf, weightOf, footAt, tieAt, turn } from "./film";
 
 const S = 200, SUB = 8, DT = 1 / (30 * SUB), DEG = Math.PI / 180;
 pl.Settings.linearSlop = 0.001;
@@ -53,7 +53,7 @@ const run = (film: Film, all: Body[], vary: Vary, shift: Record<string, number>)
     const shape = shapeOf(film, d), solid = "kind" in d && d.kind !== "beam", h = home[d.id]!;
     const acts = (d.acts ?? []).map((a) => ({ ...a, at: a.at + (a.vary ? gene() * a.vary : 0), push: a.push && ([a.push[0] * (1 + gene() * 0.05), a.push[1] * (1 + gene() * 0.05)] as P2) }));
     const b = world.createBody({ type: solid ? (acts.some((a) => a.carry || a.free) ? "kinematic" : "static") : "dynamic", position: { x: h[0] / S, y: h[1] / S }, angle: h[2] * DEG, angularDamping: 0.35, bullet: false });
-    const w = "weight" in d ? d.weight ?? 1 : 1, body = !("kind" in d);
+    const w = "kind" in d ? ("weight" in d ? d.weight ?? 1 : 1) : weightOf(film, d), body = !("kind" in d);
     const def = { density: Math.max(0.01, w), friction: body ? (d as Body).grip ?? 0.55 : 0.75, restitution: body ? (d as Body).bounce ?? 0.04 : 0, filterGroupIndex: (body && (d as Body).through?.length) || all.some((q) => q.through?.includes(d.id)) ? -1 : 0, filterCategoryBits: body ? 1 << ((d as Body).layer ?? 0) : 1 << 14, filterMaskBits: body ? ((d as Body).layer ? (1 << (d as Body).layer!) | 1 | (1 << 14) : 0xffff) : 0xffff };
     if (shape.round) b.createFixture({ ...def, shape: new pl.Circle(shape.round / S) });
     else for (const q of convex(shape)) b.createFixture({ ...def, shape: new pl.Polygon(q.map((p) => ({ x: p[0] / S, y: p[1] / S }))) });
@@ -102,7 +102,8 @@ const run = (film: Film, all: Body[], vary: Vary, shift: Record<string, number>)
     const last = touching.get(key) ?? -99;
     // what only lies there and is woken makes no sound
     const lies = now - last > 5 && j < 2.2 * Math.min(a.b.getMass() || Infinity, b.b.getMass() || Infinity) * G * DT;
-    if (now - last > 5 && !lies) {
+    const slow = (r: Rig) => { const v = r.b.getLinearVelocity(); return (Math.hypot(v.x, v.y) * S) / 30 < 0.8 && now > r.from + 1; };
+    if (now - last > 5 && !lies && !(first.has(key) && slow(a) && slow(b))) {
       const m = c.getWorldManifold(null), p = m?.points[0];
       const up = "kind" in a.def ? b : "kind" in b.def ? a : a.b.getWorldCenter().y < b.b.getWorldCenter().y ? a : b, low = up === a ? b : a;
       live.set(key, { f: now, a: up.id, b: low.id, j, x: p ? p.x * S : 540, y: p ? p.y * S : 820 }); hits.push(live.get(key)!);
@@ -198,7 +199,7 @@ const run = (film: Film, all: Body[], vary: Vary, shift: Record<string, number>)
     for (const r of rigs.values()) {
       const b = r.b;
       if (!b.isDynamic() || !b.isActive()) continue;
-      const pooled = pools.length > 0 && (() => { const c = b.getPosition(), far = Math.hypot(r.shape.x1 - r.shape.x0, r.shape.y1 - r.shape.y0) / S; return pools.filter((p) => c.y + far > levelAt(p, now) / S && Math.abs(c.x - (p.x ?? 540) / S) < (p.w ?? 1e6) / S / 2 + far); })();
+      const pooled = pools.length > 0 && (() => { const c = b.getPosition(), far = Math.hypot(r.shape.x1 - r.shape.x0, r.shape.y1 - r.shape.y0) / S; return pools.filter((p) => now >= (p.in ?? 0) && c.y + far > levelAt(p, now) / S && Math.abs(c.x - (p.x ?? 540) / S) < (p.w ?? 1e6) / S / 2 + far); })();
       if (!b.isAwake() && !(pooled && pooled.some((p) => p.acts?.length))) continue;
       if (kindOf(r.def) === "beam") {
         const d = r.def as Beam, top = limitAt(d, now) * DEG;
@@ -247,6 +248,7 @@ const run = (film: Film, all: Body[], vary: Vary, shift: Record<string, number>)
   for (const w of film.wishes ?? []) {
     const k = w.weight ?? 1;
     if (w.touch) { const at = first.get(w.body < w.touch ? `${w.body}|${w.touch}` : `${w.touch}|${w.body}`) ?? first.get(`${w.body}|${w.touch}`); cost += k * (at === undefined ? 400 : Math.abs(at - w.at) * 10); report.push(`wish: ${w.body} touches ${w.touch} on ${w.at}, does on ${at === undefined ? "never" : at.toFixed(1)}`); if (at === undefined || Math.abs(at - w.at) > 3) faults.push(`"${w.body}" touches "${w.touch}" ${at === undefined ? "never" : `on ${at.toFixed(0)}`}, wanted ${w.at}: change what lets it go, or give that act \`vary: 6\``); }
+    if (w.tilt !== undefined) { const got = rig(w.body).track[w.at]![2], d = Math.abs(got - w.tilt); cost += k * d * 10; report.push(`wish: ${w.body} on ${w.at} at ${w.tilt} degrees, is at ${got.toFixed(1)}`); if (d > 3) faults.push(`"${w.body}" is at ${got.toFixed(1)} degrees on ${w.at}, wanted ${w.tilt}`); }
     if (w.in) { const p = rig(w.body).track[w.at]!, [x0, y0, x1, y1] = w.in, d = Math.max(0, x0 - p[0], p[0] - x1) + Math.max(0, y0 - p[1], p[1] - y1); cost += k * d; report.push(`wish: ${w.body} on ${w.at} is at ${p[0].toFixed(0)}, ${p[1].toFixed(0)}`); if (d > 20) faults.push(`"${w.body}" on ${w.at} is at ${p[0].toFixed(0)}, ${p[1].toFixed(0)}, outside its box`); }
   }
   for (const w of film.wishes ?? []) if (w.rot !== undefined) { const p = rig(w.body).track[w.at]!, r = Math.abs((((p[2] + 180) % 360) + 360) % 360 - 180), d = Math.max(0, r - w.rot); cost += (w.weight ?? 1) * d * 4; report.push(`wish: ${w.body} on ${w.at} is tilted ${r.toFixed(0)} degrees`); if (d > 3) faults.push(`"${w.body}" on ${w.at} is tilted ${r.toFixed(0)} degrees, wanted at most ${w.rot}`); }
