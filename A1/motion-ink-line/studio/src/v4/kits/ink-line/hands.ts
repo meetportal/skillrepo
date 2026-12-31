@@ -141,7 +141,7 @@ export const missing = (say: string, hand: HandName) => [...new Set([...(hand ==
 /** `main`: samples up to the end of the last letter, before bars and dots. */
 export type Word = { text: string; line: Line; x0: number; x1: number; main: number };
 /** A text as the way of the pen, one entry a word, base line at y 0, first letter at x 0, capitals `size` high. */
-export const handwrite = (say: string, hand: HandName, size: number, track = 0): Word[] => {
+export const handwrite = (say: string, hand: HandName, size: number, track = 0, space?: number): Word[] => {
   const H = HANDS[hand];
   if (!H) throw new Error(`hand "${hand}" does not exist. Use letter, note or caps. (fit(text, width, hand), widthOf(text, hand, size))`);
   const k = size / H.cap, no = missing(say, hand);
@@ -184,7 +184,7 @@ export const handwrite = (say: string, hand: HandName, size: number, track = 0):
     const flat: Line = chain(...lines), line: Line = { x: flat.x.map((v, i) => (v + flat.y[i]! * H.slant) * k), y: flat.y.map((v) => -v * k), up: flat.up };
     const xs = line.x;
     out.push({ text, line, x0: Math.min(...xs), x1: Math.max(...xs), main: lines[0]!.x.length });
-    pen = exit + (H.space + track) * H.wide;
+    pen = exit + ((space ?? H.space) + track) * H.wide;
   }
   return out;
 };

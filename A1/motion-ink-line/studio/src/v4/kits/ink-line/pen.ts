@@ -22,7 +22,7 @@ const both = (v: number[], up: boolean[], step: number[], reach: number) => {
 /**
  * @param unit about the height of a small letter in px, or a sixth of a form: the measure for how far pressure and speed reach
  */
-export const stroke = (l: Line, pen: PenName, weight: number, unit: number, dryBrush?: number): Stroke => {
+export const stroke = (l: Line, pen: PenName, weight: number, unit: number, dryBrush?: number, blunt?: "start" | "end" | "both"): Stroke => {
   const P = PENS[pen], n = l.x.length;
   if (!P) throw new Error(`pen "${pen}" does not exist. Use ${Object.keys(PENS).join(", ")}.`);
   const step = new Array<number>(n).fill(0), h = new Array<number>(n).fill(0);
@@ -39,6 +39,7 @@ export const stroke = (l: Line, pen: PenName, weight: number, unit: number, dryB
   let d = 0; for (let i = 0; i < n; i++) { d = l.up[i] || !i ? 0 : d + step[i]!; ends[i] = d; run[i] = d; }
   d = 0; for (let i = n - 1; i >= 0; i--) { d = i === n - 1 || l.up[i + 1] ? 0 : d + step[i + 1]!; ends[i] = Math.min(ends[i]!, d); }
   const whole = run.slice(); for (let i = n - 2; i >= 0; i--) if (!l.up[i + 1]) whole[i] = whole[i + 1]!;
+  let first = n - 1, last = 0; for (let i = 1; i < n; i++) if (l.up[i]) { first = Math.min(first, i - 1); last = i; } // samples of the first and the last stroke
   // the hand: slow in curves (one third power law), slow at the ends of a stroke
   const speed = both(bend.map((k, i) => clamp(Math.pow(1.6 / (k * unit + 0.55), 1 / 3), 0.35, 1.5) * (0.4 + 0.6 * clamp(ends[i]! / (unit * 0.5)))), l.up, step, unit * 0.08);
   const press = both(h.map((a) => P.angle === undefined ? Math.pow(clamp(Math.sin(a) * 1.08), P.press) : Math.abs(Math.sin(a + (P.angle * Math.PI) / 180))), l.up, step, unit * (P.angle === undefined ? 0.13 : 0.03));
@@ -47,7 +48,9 @@ export const stroke = (l: Line, pen: PenName, weight: number, unit: number, dryB
     if (pen === "brush") v *= 1.12 - 0.24 * clamp(speed[i]! - 0.4);
     if (pen === "line") v *= 0.86 + 0.34 * clamp(1.25 - speed[i]!);
     if (pen === "round") v = 0.92 + 0.16 * p - 0.1 * clamp(speed[i]! - 0.6);
-    const e = clamp(ends[i]! / (weight * 0.9) + 0.02);
+    // blunt ends do not taper, so that two marks join without a waist
+    const free = blunt === undefined ? ends[i]! : Math.min(blunt === "end" || i > first ? run[i]! : 1e9, blunt === "start" || i < last ? (whole[i]! - run[i]!) : 1e9);
+    const e = clamp(free / (weight * 0.9) + 0.02);
     // a dot: set down, not drawn
     if (whole[i]! < weight * 0.9) return weight * 1.12;
     return Math.max(1.2, weight * v * (0.5 + 0.5 * Math.sqrt(e)));

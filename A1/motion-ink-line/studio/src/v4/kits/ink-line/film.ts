@@ -6,7 +6,7 @@ import type { Form } from "./shapes";
 
 export type Look = { paper: string; ink: string; dry: string; second?: string; secondDry?: string; hand: HandName; pen: PenName; weight?: number; drying?: number };
 type What = { write: string; draw?: undefined } | { draw: Form; write?: undefined };
-type Where = { waver?: number; x?: number; y?: number; size?: number; align?: "l" | "c" | "r"; s?: number; rot?: number; hand?: HandName; track?: number };
+type Where = { waver?: number; x?: number; y?: number; size?: number; align?: "l" | "c" | "r"; s?: number; rot?: number; hand?: HandName; track?: number; /** distance of words, in units of 1/220 of the size; default 78 for letter, 66 for note, 110 for caps */ space?: number };
 export type Become = What & Where & { at: number; len?: number; how?: "glide" | "pull" | "thread"; curve?: Curve; weight?: number; swell?: number;
   /** what turns into what: [share of the old line, share of the new line], one or more pairs, 0 to 1 along the way; `shareAt` finds them */ match?: [number, number][] };
 export type Ride = { on: string; at: number; len: number; from?: number; to?: number; up?: number; curve?: Curve; /** leans with the slope of the line: 0 level (default) to 1 */ tilt?: number };
@@ -16,6 +16,7 @@ export type Mark = What & Where & {
   /** goes on where this mark ended, without lifting */ from?: string;
   /** with `from` a word: goes on from the end of its last letter, not from the last dot or bar */ exit?: boolean;
   pen?: PenName; weight?: number; ink?: string; dryBrush?: number;
+  /** an end that does not taper, where two marks join: "start" (this one goes on from another), "end" (another one goes on from it), "both" */ blunt?: "start" | "end" | "both";
   /** the line gets thicker (or thinner) on its way: its end has `swell` times the weight of its beginning, a body, a path that comes nearer */ swell?: number;
   /** how much a drawn line trembles like a hand: 1 usual, 0 ruler. Writing has its own life. */ waver?: number;
   /** taken back along its own way */ back?: { at: number; len: number };
@@ -46,7 +47,7 @@ const outline = (w: What & Where, look: Look, label: string): { line: Line; part
   if (w.write !== undefined) {
     const hand = w.hand ?? look.hand, size = w.size ?? 200;
     if (!HANDS[hand]) throw new Error(`${label}: hand "${hand}" does not exist. Use letter, note or caps.`);
-    const ws = handwrite(w.write, hand, size, w.track), a = Math.min(...ws.map((q) => q.x0)), b = Math.max(...ws.map((q) => q.x1));
+    const ws = handwrite(w.write, hand, size, w.track, w.space), a = Math.min(...ws.map((q) => q.x0)), b = Math.max(...ws.map((q) => q.x1));
     if (w.align && !["l", "c", "r"].includes(w.align)) throw new Error(`${label}: align is "l", "c" or "r", not "${w.align}".`);
     const dx = w.align === "l" ? -a : w.align === "r" ? -b : -(a + b) / 2, parts: { text: string; i0: number; i1: number; main?: number }[] = [];
     let n = 0; for (const q of ws) { parts.push({ text: q.text, i0: n, i1: n + q.line.x.length, main: n + q.main }); n += q.line.x.length; }
@@ -82,7 +83,7 @@ export const ready = (film: Film, id: string): Ready => {
   }
   const pen = penOf(film, m), wide = m.weight ?? (m.write !== undefined && !film.look.weight ? weight : (film.look.weight ?? weight));
   if (!PENS[pen]) throw new Error(`${label}: pen "${pen}" does not exist. Use ${Object.keys(PENS).join(", ")}.`);
-  const st = swollen(stroke(line, pen, wide, unit, m.dryBrush), m.swell), natural = Math.max(5, st.cost / (m.write !== undefined ? unit * 0.95 : clamp(unit * 0.9, 26, 90)));
+  const st = swollen(stroke(line, pen, wide, unit, m.dryBrush, m.blunt), m.swell), natural = Math.max(5, st.cost / (m.write !== undefined ? unit * 0.95 : clamp(unit * 0.9, 26, 90)));
   const len = m.len ?? Math.round(natural), when = new Array<number>(st.x.length).fill(0), C = m.curve && m.curve !== "pen" ? CURVES[m.curve] : null;
   if (len < 1) throw new Error(`${label}: len ${len} is too short.`);
   if (m.beats) {
@@ -109,9 +110,9 @@ export const endOf = (film: Film, id: string): [number, number] => { const l = r
 const even = (s: Stroke, n: number, marks: [number, number][] = []) => {
   const c = [0]; for (let i = 1; i < s.x.length; i++) c.push(c[i - 1]! + Math.hypot(s.x[i]! - s.x[i - 1]!, s.y[i]! - s.y[i - 1]!));
   const all = [[0, 0], ...marks, [1, 1]] as [number, number][], bend = (u: number) => { for (let q = 1; q < all.length; q++) if (u <= all[q]![0]) return mix(all[q - 1]![1], all[q]![1], (u - all[q - 1]![0]) / (all[q]![0] - all[q - 1]![0] || 1)); return 1; };
-  const L = c[c.length - 1]! || 1, x: number[] = [], y: number[] = [], w: number[] = [];
-  for (let k = 0, i = 1; k < n; k++) { const d = L * bend(k / (n - 1)); while (i < c.length - 1 && c[i]! < d) i++; const u = clamp((d - c[i - 1]!) / (c[i]! - c[i - 1]! || 1)); x.push(mix(s.x[i - 1]!, s.x[i]!, u)); y.push(mix(s.y[i - 1]!, s.y[i]!, u)); w.push(s.up[i] && u > 0.02 && u < 0.98 ? 0 : mix(s.w[i - 1]!, s.w[i]!, u)); }
-  return { x, y, w, L };
+  const L = c[c.length - 1]! || 1, x: number[] = [], y: number[] = [], w: number[] = [], dry: number[] = [];
+  for (let k = 0, i = 1; k < n; k++) { const d = L * bend(k / (n - 1)); while (i < c.length - 1 && c[i]! < d) i++; const u = clamp((d - c[i - 1]!) / (c[i]! - c[i - 1]! || 1)); x.push(mix(s.x[i - 1]!, s.x[i]!, u)); y.push(mix(s.y[i - 1]!, s.y[i]!, u)); w.push(s.up[i] && u > 0.02 && u < 0.98 ? 0 : mix(s.w[i - 1]!, s.w[i]!, u)); dry.push(s.dry[i]!); }
+  return { x, y, w, L, dry };
 };
 /** Moving mean along the line, for a thread without knees. */
 const calmed = (v: number[], r: number) => { if (r < 1) return v; let o = v; for (let k = 0; k < 2; k++) { const s = [0]; o.forEach((q, i) => s.push(s[i]! + q)); const n = o.length; o = o.map((_, i) => { const m = Math.min(r, i, n - 1 - i); return (s[i + m + 1]! - s[i - m]!) / (2 * m + 1); }); } return o; };
@@ -147,7 +148,7 @@ export const seen = (film: Film, id: string, f: number): Seen | null => {
     const A = k ? evenOf(list[k - 1]!, target(list[k - 1]!), list[k - 1]!.match) : evenOf(m, () => s), B = evenOf(b, target(b), b.match), t = (CURVES[b.curve ?? (b.how === "pull" ? "hand" : "glide")])(f, b.at, len);
     if (t >= 1) { const e = target(b)(), q = e.x.length; return cut({ ...e, age: new Array(q).fill(f - b.at - len * 0.6), from: 0, to: q - 1 }, m, f, e.t); }
     const q = morph(A, B, t, b.how ?? "glide"), c = q.x.length, h = q.x.map((_, i) => { const j = Math.max(1, i); return Math.atan2(q.y[j]! - q.y[j - 1]!, q.x[j]! - q.x[j - 1]!); });
-    return { ...q, up: q.w.map((v, i) => i > 0 && v < 0.4), h, age: new Array(c).fill(mix(34, len * 0.4, t)), slow: new Array(c).fill(0.4), dry: new Array(c).fill(0), from: 0, to: c - 1 };
+    return { ...q, up: q.w.map((v, i) => i > 0 && v < 0.4), h, age: new Array(c).fill(mix(k ? 34 : 60, len * 0.4, t)), slow: new Array(c).fill(0.4), /* the brush fills again while the line moves, so nothing jumps */ dry: A.dry.map((v) => v * clamp(1 - t * 2.5)), from: 0, to: c - 1 };
   }
   let to = n - 1; if (f < r.end) { let a = 0, b = n - 1; while (b - a > 1) { const c = (a + b) >> 1; if (r.when[c]! <= f) a = c; else b = c; } const u = clamp((f - r.when[a]!) / (r.when[b]! - r.when[a]! || 1)); to = s.up[b] ? a : a + u; }
   return cut({ x: s.x, y: s.y, w: s.w, up: s.up, h: s.h, slow: s.slow, dry: s.dry, age: r.when.map((v) => f - v), from: 0, to }, m, f, s.t);
