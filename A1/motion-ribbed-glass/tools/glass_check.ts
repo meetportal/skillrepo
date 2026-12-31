@@ -68,7 +68,7 @@ const texts = film.words.map((w: any) => {
   if (z <= a) { bad.push(`${name(w)} is never on screen (in ${w.in}, out ${w.out})`); return null; }
   const st = Array.from({ length: z - a }, (_, i) => K.breakOf(film, w, a + i)), rib = (f: number) => Math.min(120, ...K.panesAt(film, f).map((p: any) => p.rib));
   // a word that leaves with its pane counts only while it is in the frame
-  const inside = (f: number) => { const b = K.boxOf(film, w, f); return b[2] > 0 && b[0] < 1080 && (w.loose || (b[0] >= 30 && b[2] <= 1050)); };
+  const inside = (f: number) => { const b = K.boxOf(film, w, f); return b[2] > 0 && b[0] < 1080 && b[3] > 0 && b[1] < 1700 && (w.loose || (b[0] >= 30 && b[2] <= 1050)); };
   const read = st.map((s: any, i: number) => s.a > 0.85 && (s.off < rib(a + i) * 0.3 || s.part > 0.93) && inside(a + i)), whole = st.map((s: any) => s.whole);
   let run = 0, best = 0, from = -1; read.forEach((v: boolean, i: number) => { run = v ? run + 1 : 0; if (run > best) { best = run; from = a + i - run + 1; } });
   const wf = whole.indexOf(true), broken = st.filter((s: any) => s.a > 0.3 && !s.whole).length, n = whole.filter(Boolean).length, words = w.say.split(/\s+/).length, want = 10 + 4 * words;
