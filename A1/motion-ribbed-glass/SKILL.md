@@ -9,7 +9,7 @@ description: Make a calm, exact brand film (1080x1920, 30 fps, 18 to 28 s) in Re
 
 > A film is one data file: things at a distance behind glass, panes, a lens, words. You never draw strips. You say how far away a thing is and the kit works out what each rib shows.
 
-Examples: `reels/270-english-ribbed-glass` (somebody reads the future of an email in the glass; voice), `reels/271-hinglish-ribbed-glass` (an examination by lens finds that the glass itself is the fault; voice). Starter: `studio/src/v4/starter-ribbed-glass/` (a public bath opens, 18 s, most parts once). Every part as one still: `studio/src/v4/kits/ribbed-glass/gallery.tsx`.
+Examples: `reels/270-english-ribbed-glass` (somebody reads the future of an email in the glass; voice), `reels/271-hinglish-ribbed-glass` (an examination by lens finds that the glass itself is the fault; voice). Starter: `studio/src/v4/starter-ribbed-glass/` (a public bath opens, 19 s, most parts once). Every part as one still: `studio/src/v4/kits/ribbed-glass/gallery.tsx`.
 
 ## When to use, and when not
 - Yes: something is unclear and becomes clear; a forecast, a diagnosis, a secret, privacy, waiting, a first impression that was wrong; near against far; whole against broken; one thing outside the glass and the rest behind it.
@@ -165,7 +165,7 @@ import { Film } from "../kits/ribbed-glass/film";
 export const film: Film = {
   id: "30-english-still-there", frames: 300, rest_from: 190, face: "gabarito",
   room: [{ at: 0, ground: "#D9DEC9", ink: "#263A2E" }],
-  forms: [{ name: "sun", kind: "disc", keys: [{ at: 0, x: 700, y: 1250, r: 380, far: 120, soft: 6, color: "#F07F5A" }, { at: 0, y: 1100, len: 60 }] }],
+  forms: [{ name: "sun", kind: "disc", keys: [{ at: 0, x: 700, y: 1250, r: 380, far: 120, soft: 6, color: "#F07F5A" }, { at: 0, y: 1100, len: 60 }, { at: 240, y: 1060, len: 60 }] }],
   words: [
     { say: "Anyone\nthere?", in: 0, out: 110, x: 540, y: 700, size: 230, far: 110, how: "cut", keys: [{ at: 6, far: 0, len: 30, curve: "glide" }] },
     { say: "Yes.", in: 124, out: 300, x: 540, y: 760, size: 400, far: 40, keys: [{ at: 150, far: 0, len: 26 }] },
