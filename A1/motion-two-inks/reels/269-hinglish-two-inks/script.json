@@ -1,15 +1,46 @@
 {
- "title": "TwoInksB (hinglish)",
+ "title": "Fit nahi hua",
  "language": "hinglish",
- "voice_name": "Bella (ElevenLabs premade)",
- "language_code": "hi",
- "voice_settings": {
-  "stability": 0.45,
-  "similarity_boost": 0.8,
-  "style": 0.35,
-  "speed": 1.0
- },
- "model_id": "eleven_v4",
- "script": "Write the script here, at most 50 words.",
- "voice_id": "hpp4J3VqNfWAUOO0d1Us"
+ "voice_name": "Sanket",
+ "lines": [
+  {
+   "text": "Inbox ki picture."
+  },
+  {
+   "text": "Bas puzzle poora karna hai."
+  },
+  {
+   "text": "Log pehla piece zabardasti lagate hain."
+  },
+  {
+   "text": "Main domain se, poori list."
+  },
+  {
+   "text": "Fit nahi hua."
+  },
+  {
+   "text": "Sahi tareeka?"
+  },
+  {
+   "text": "Pehla piece: alag sending domains."
+  },
+  {
+   "text": "Doosra: roz thoda warm-up."
+  },
+  {
+   "text": "Teesra: daily limit."
+  },
+  {
+   "text": "Aakhri piece... reply!"
+  },
+  {
+   "text": "Yeh puzzle Mailinfra jodta hai."
+  },
+  {
+   "text": "Free mein start karo."
+  },
+  {
+   "text": "Paise tab, jab kaam kare."
+  }
+ ]
 }
