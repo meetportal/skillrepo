@@ -79,7 +79,7 @@ export type Pool = Common & { kind: "pool"; x?: number; y: number; w?: number; h
 export type Support = Ledge | Floor | Beam | Cord | Bowl | Bin | Pool;
 export type Text = { say: string; x: number; y: number; size: number; in: number; out?: number; last?: number; at?: number[]; align?: "l" | "c" | "r"; color?: string; wght?: number; wdth?: number; track?: number; set?: boolean; how?: "rise" | "cut"; /** goes with a pool (its level) or a body (place and tilt); x and y are meant as it is on frame 0 */ with?: string };
 export type Lens = { at: number; v?: [number, number, number]; /** keep a body in the middle; `off` px beside it */ follow?: string; off?: P2; zoom?: number; axis?: "x" | "y" | "xy"; len?: number; curve?: Curve };
-export type Wish = { body: string; at: number; /** first touch with this */ touch?: string; /** its middle is in this box */ in?: [number, number, number, number]; weight?: number };
+export type Wish = { body: string; at: number; /** first touch with this */ touch?: string; /** its middle is in this box */ in?: [number, number, number, number]; /** at most so many degrees off level, to be read */ rot?: number; weight?: number };
 export type Sound = { f: number; s: string; note?: string; db?: number; len?: number; to?: string; pan?: number; room?: number };
 export type Film = {
   id: string; frames: number;
