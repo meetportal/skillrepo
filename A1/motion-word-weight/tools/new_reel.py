@@ -1,3 +1,6 @@
+"""Start a new film from the starter or from an example film.
+
+.venv/bin/python tools/new_reel.py --from word-weight --id 20-english-some-slug --comp SomeName      (--from 278 begins with an example film)"""
 import argparse
 import json
 import pathlib
@@ -5,83 +8,36 @@ import re
 import shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-VOICES = {
-    "english": {"voice_id": "nPczCjzI2devNBz1zQrb", "voice_name": "Brian (ElevenLabs premade)", "language_code": "en", "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.3, "speed": 1.0}},
-    "hinglish": {"voice_id": "hpp4J3VqNfWAUOO0d1Us", "voice_name": "Bella (ElevenLabs premade)", "language_code": "hi", "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.35, "speed": 1.0}},
-}
+V4 = ROOT / "studio/src/v4"
 
+p = argparse.ArgumentParser()
+p.add_argument("--from", dest="src", required=True, help="word-weight for the starter, or the number of an example film")
+p.add_argument("--id", required=True, help="for example 20-english-heavy-bags")
+p.add_argument("--comp", required=True, help="name of the Remotion composition, for example HeavyBags")
+a = p.parse_args()
 
-def source_reel(number: str) -> tuple[pathlib.Path, str]:
-    starter = ROOT / "studio" / "src" / "v4" / f"starter-{number}"
-    if starter.is_dir():
-        return starter, f"starter-{number}"
-    folders = sorted((ROOT / "reels").glob(f"{number}-*"))
-    if not folders:
-        raise SystemExit(f"no reels/{number}-* folder")
-    for version in ("v4", "v3", "v2"):
-        code = ROOT / "studio" / "src" / version / f"reel{number}"
-        if code.is_dir():
-            return code, folders[0].name
-    raise SystemExit(f"reel {number} has no code folder under studio/src/v2, v3 or v4")
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Start a new reel in the style of an existing one")
-    parser.add_argument("--from", dest="src", required=True, help="starter or example to begin from: word-weight, or the number of an example film")
-    parser.add_argument("--id", required=True, help="new reel id, for example 20-english-warmup-collage")
-    parser.add_argument("--comp", required=True, help="Remotion composition id, for example WarmupCollage")
-    args = parser.parse_args()
-
-    match = re.fullmatch(r"(\d{2,3})-(english|hinglish)-[a-z0-9-]+", args.id)
-    if not match:
-        raise SystemExit("id must look like 20-english-some-slug or 20-hinglish-some-slug")
-    number, language = match.group(1), match.group(2)
-    code, src_id = source_reel(args.src)
-    dest = ROOT / "studio" / "src" / "v4" / f"reel{number}"
-    reel_dir = ROOT / "reels" / args.id
-    if dest.exists() or (reel_dir / "script.json").exists():
-        raise SystemExit(f"reel {number} already exists")
-
-    shutil.copytree(code, dest)
-    version = code.parent.name
-    if version != "v4":
-        for path in dest.rglob("*.ts*"):
-            text = re.sub(r'from "\.\./(?!\.\.)([^"]+)"', rf'from "../../{version}/\1"', path.read_text())
-            path.write_text(text)
-        comp = re.findall(r"export const ([A-Za-z0-9]+): React\.FC", (dest / "index.tsx").read_text())[-1]
-        (dest / "entry.ts").write_text(f'import {{ registerRoot }} from "remotion";\nimport {{ single }} from "../single";\nimport {{ {comp} }} from ".";\nimport {{ DURATION }} from "./timing";\n\nregisterRoot(single("{comp}", {comp} as never, DURATION));\n')
-    old_comp = re.search(r'single\("([A-Za-z0-9]+)"', (dest / "entry.ts").read_text()).group(1)
-    for path in dest.rglob("*.ts*"):
-        text = path.read_text()
-        text = text.replace(src_id, args.id).replace(old_comp, args.comp)
-        path.write_text(text)
-
-    reel_dir.mkdir(parents=True, exist_ok=True)
-    script_src = code / "script.json" if src_id.startswith("starter-") else ROOT / "reels" / src_id / "script.json"
-    script = json.loads(script_src.read_text())
-    (dest / "script.json").unlink(missing_ok=True)
-    script.update(VOICES[language] if script.get("language") != language else {})
-    script.update({"title": f"{args.comp} ({language})", "language": language, "script": "Write the script here, at most 50 words."})
-    (reel_dir / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=1) + "\n")
-    beats = {
-        "end_len": 132,
-        "shots": [{"id": "1_hook", "word": 0, "offset": -6}, {"id": "end", "word": -1, "offset": -6}],
-        "cues": [{"word": 0, "offset": -2, "name": "pop", "db": -24}],
-    }
-    (reel_dir / "beats.json").write_text(json.dumps(beats, indent=1) + "\n")
-    print(f"created studio/src/v4/reel{number} (from reel {args.src}, composition {args.comp}) and reels/{args.id}")
-    needs = sorted({m for path in dest.rglob("*.ts*") for m in re.findall(rf"public/vo/{re.escape(args.id)}/([a-z_]+\.json)", path.read_text())} - {"words.json"})
-    if "bars.json" in needs:
-        print(f"this style also reads bars.json: after voicing run .venv/bin/python tools/vo_bars.py {args.id}")
-    for extra in needs:
-        if extra != "bars.json":
-            print(f"this style also reads {extra} from studio/public/vo/{args.id}; see the reference reel for how it was made")
-    if (dest / "film.ts").exists():
-        (reel_dir / "beats.json").unlink()
-        print("next: write bodies, supports and frames into film.ts, run tools/weigh.ts on it, then stills; see the skill of this style")
-        return
-    print("next: write the script, voice it, rewrite the beats in timing.ts and index.tsx, fill beats.json, then run tools/beats.py and tools/build.sh")
-
-
-if __name__ == "__main__":
-    main()
+m = re.fullmatch(r"(\d{2,3})-(english|hinglish)-[a-z0-9-]+", a.id)
+if not m:
+    raise SystemExit("id must look like 20-english-some-slug or 20-hinglish-some-slug")
+if not re.fullmatch(r"[A-Z][A-Za-z0-9]*", a.comp):
+    raise SystemExit("comp must begin with a capital and hold only letters and digits")
+code = V4 / f"starter-{a.src}"
+old = f"starter-{a.src}"
+if not code.is_dir():
+    code = V4 / f"reel{a.src}"
+    found = sorted((ROOT / "reels").glob(f"{a.src}-*"))
+    if not code.is_dir() or not found:
+        raise SystemExit(f"nothing called {a.src}; use word-weight or the number of a film in reels/")
+    old = found[0].name
+dest, reel = V4 / f"reel{m[1]}", ROOT / "reels" / a.id
+if dest.exists() or (reel / "script.json").exists():
+    raise SystemExit(f"film {m[1]} exists already")
+shutil.copytree(code, dest)
+(dest / "script.json").unlink(missing_ok=True)
+was = re.search(r'single\("([A-Za-z0-9]+)"', (dest / "entry.ts").read_text())[1]
+for f in dest.glob("*.ts*"):
+    f.write_text(f.read_text().replace(old, a.id).replace(was, a.comp))
+reel.mkdir(parents=True, exist_ok=True)
+(reel / "script.json").write_text(json.dumps({"title": a.comp, "language": m[2], "voice_name": "", "script": ""}, indent=1) + "\n")
+print(f"made studio/src/v4/{dest.name} (composition {a.comp}) and reels/{a.id}")
+print("next: write bodies, supports and frames into film.ts, run tools/weigh.ts on it, then stills; see SKILL.md")

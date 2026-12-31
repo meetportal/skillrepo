@@ -7,7 +7,7 @@ description: Make a dry, exact brand film (1080x1920, 30 fps, 18 to 28 s) in Rem
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, word times, sheets and code are.
 
-Examples: `reels/278-english-word-weight` (one push, a beam that is itself a word, a level named spam), `reels/279-hinglish-word-weight`. Starter: `studio/src/v4/starter-word-weight/` (moving house, 18 s). Every part once: `studio/src/v4/kits/word-weight/gallery/film.ts`. Kit: `studio/src/v4/kits/word-weight/`.
+Examples: `reels/278-english-word-weight` (one push, a beam that is itself a word, a level named spam), `reels/279-hinglish-word-weight` (everything on one cord, dropped, then one cord for each word). Both are the kit and `film.ts` alone. Starter: `studio/src/v4/starter-word-weight/` (moving house, 18 s). Every part once: `studio/src/v4/kits/word-weight/gallery/film.ts`. Kit: `studio/src/v4/kits/word-weight/`.
 
 ## When to use, and when not
 
@@ -22,20 +22,16 @@ Examples: `reels/278-english-word-weight` (one push, a beam that is itself a wor
 3. One ground, one ink, one accent, and a quieter tone for posts so that they do not read as letters. The accent is the thing that causes it.
 4. **Weight follows meaning.** What is heavy in the sentence is large, wide and slow to stop; what is light is small and bounces nothing.
 5. A shadow only where two things touch; the kit draws it.
-6. Things rest. A swing is over after two returns; what lies, lies still.
-7. The world is larger than the frame. The camera follows the cause, never decorates.
+6. Things rest: a swing is over after two returns, what lies, lies still. The world is larger than the frame. The camera follows the cause, never decorates.
 
 | Thing | Value |
 |---|---|
-| Key word on screen | 130 to 300 px, a slab of three lines 400 to 450 wide |
-| Second words | 80 to 125 px; smallest 44 (size times zoom) |
-| Beam | 780 to 940 wide at zoom 1, bar 24 to 30 thick, or a word with 100 to 125 cap height |
-| Post | 36 to 44 wide |
+| On screen (size times zoom) | key word 130 to 300 px, a slab 400 to 450 wide; second words 80 to 125; nothing under 44 |
+| Beam | 780 to 940 wide at zoom 1, bar 24 to 30 thick, or a word with 100 to 125 cap height; post 36 to 44 |
 | Reading area | x 70 to 1010, y 270 to 1300, checked with tails of letters |
 | Resting place | beam near y 890 to 1000, the level or floor fills the lower third |
-| Stack | neighbours in different colours, `look.air: 8` |
 | Load (`weigh.ts` prints it) | the thing that tips 5 to 8, normal 1 to 2, light things 0.2 to 0.5 |
-| Contrast | words on ground 3 to 1 or better, small ones 4.5 |
+| Colour | words on ground 3 to 1 or better, small ones 4.5; neighbours in a stack differ; `look.air: 8` |
 
 ## Motion
 
@@ -51,7 +47,7 @@ Examples: `reels/278-english-word-weight` (one push, a beam that is itself a wor
 1. Write each noun of the script on a scrap of card and ask: what carries it, what does it carry, what happens to the others when it goes?
 2. For each line, stop at the first that works: **(a)** the word itself does the verb (falls, tips, holds on, comes back level); **(b)** the support is a word of the sentence (MAIN DOMAIN is the beam); **(c)** the level or container is named, and what falls in is gone; **(d)** one thing is light where the last was heavy; **(e)** the word only stands.
 3. Look for the picture that can be repeated at the end with another result: the same push, and nothing moves.
-4. Everything that falls later stands there from the start. Name the danger early (the level is in the frame before anything falls).
+4. What falls later stands there from the start; the danger is named before anything falls.
 
 | Line | Bad | Good |
 |---|---|---|
@@ -74,21 +70,22 @@ Use each once. The signature needs one of the first five.
 | Same push, nothing moves | solid now | 20, 25 rest | `hold` on the big word, `carry` with `curve: "lin"` |
 | The beam is a word | what everything rests on | | beam with `say`, `width` |
 | A slab is let down and cut loose | decision, no way back | 30 down, 12 fall | cords `l` and `r`, `pay`, `cut` |
-| Swings on one cord | not decided | 40 to 60 | cord, `push` |
-| Word hangs from a word | depends on it | | `from: { body: "id" }` |
+| Picked up one after the other, like a train | all of it at once | 16 each | cords between the words with `slack: 92`, `pay` minus on the top one |
+| Swings on one cord | not decided | 40 to 60 | cord, `push`, or `carry` of its upper end |
+| Pulls the bystander off its shelf | it hits the others too | 30 to 45 | a loose cord from the falling word to the still one, `pay` minus |
+| Goes down as one word, comes up as another | the answer | 30 down, 32 up | cords to both, one `cut` out of the picture, the other body `in` |
 | Goes under a named level | lost, spam, forgotten | 14 fall, 45 wave | pool, a text `with` the pool |
 | Floats, the other stays down | light and heavy | 60 | `weight: 0.4`, pool act `level`, `under` |
 | The level drains, a base is there | what really carries it | 40 | pool act `level`, body with `in` |
 | Ledge gives way under it | the ground is gone | 20 | ledge act `free`, `spin` |
 | Letters fall one by one and stand | built, day by day | 5 apart | `letters: { each: 5 }`; letters of different `load` are bodies of their own |
 | Word breaks where it lands | fragile, reputation | 20 | act `break` |
-| Hop into the bin, lid shuts | finished with | lid 7, hop 34 | bin, `fly` with `turns`, act `lid` |
-| Rolls into the bowl | collected | 30 to 45 | `disc`, bowl |
+| Hop into the bin, lid shuts; roll into a bowl | finished with; collected | lid 7, hop 34 | bin, `fly` with `turns`, act `lid`; bowl, `disc` |
 | The fall stops in the air | wait | 30 slow | `tempo` |
 | Gets heavy where it lies | it adds up | 10 to 20 | act `weight` with `color` |
 | Post rises out of the level | a new, own support | 30 | ledge with `leg`, act `carry` |
 
-Taken by the example films, do not repeat as a signature: a beam MAIN DOMAIN that spills everything into SPAM, the level that drains, and the last push that does nothing (278); a block of words lifted by one cord and dropped into a pan, one cord for each word (279). Taken palettes: pale lagoon, indigo, burnt orange, apricot (278); dark olive, pale lilac, violet, tangerine (279); sand, brown, brick (starter). From the references, never rebuild: a seesaw with two riders, a glass with a straw, a blue bin with coloured balls.
+Taken by the example films, do not repeat as a signature: a beam MAIN DOMAIN that spills everything into SPAM, the level that drains, and the last push that does nothing (278); words picked up like a train on one cord, the pan and the bystander, one cord for each word, MAIL down and REPLY up, the name that holds the cords (279). Taken palettes: pale lagoon, indigo, burnt orange, apricot (278); dark olive, pale lilac, violet, tangerine (279); sand, brown, brick (starter). From the references, never rebuild: a seesaw with two riders, a glass with a straw, a blue bin with coloured balls.
 
 ## Six structures
 
@@ -96,14 +93,13 @@ Taken by the example films, do not repeat as a signature: a beam MAIN DOMAIN tha
 2. **One too many.** The load grows neatly, the last and smallest breaks it; the second time it is spread.
 3. **What weighs more?** Two words on one beam, four rounds, always the unexpected one goes down.
 4. **Rising level.** The level climbs from word to word; one floats, and that is the answer.
-5. **The mobile.** Word hangs from word; one is cut, everything finds a new balance.
+5. **One cord.** Everything hangs on it, it goes; then each on its own, one in turn (279). As a mobile: one is cut, the rest finds a new balance.
 6. **Carried home.** One word is lifted, put down, lifted, each time on a better support, at last on the brand.
 
 ## Colour, type, sound
 
 - Ground a clear light or dark tone with a name; ink very dark of another hue; accent warm; posts in between. The ground may change once, on the turn.
 - `archivo` (wide and narrow by `wdth` 75 to 125: a word can fit any slab), `rubik` (round corners, friendly), `gabarito` (soft, geometric). 278 uses Archivo, 279 Rubik, the starter Gabarito; any may be used again, but two films for the same client do not share one. Another face: `tools/type_outlines.py` makes the outline file from a variable woff2; add it with `addFace("name", json)`, licence into `studio/public/fonts`.
-- Digits are refused by the check: write numbers as words.
 - `weigh.ts` turns every contact into a sound: `wood` on a beam, `thud` heavy, `knock` light, `plunge` into a level; pitch by weight, level by strength, side by place; a cut cord is a `snap`, a lid a `knock`. Change one with `sound: { s, note, db }` on the body or `sound: false`; all with `hits_db`; the scale with `notes`, heaviest first. Add by hand in `sounds`: `creak` before something gives way, `slide` for a push, `drag` for a cord that runs. Bed about -38 dB under a voice, -46 without. Leave a gap after the last fall. With contacts only the mix ends near -18 LUFS instead of -14: single hits have no more loudness in them, do not force it.
 
 ## Voice
@@ -208,18 +204,18 @@ const [x, y, rot] = poseOf(motion, "work", f);                                  
 - **A beam shall come level.** Load times distance from the post, equal on both sides; trim one `load` by the tilt that `weigh.ts` prints. `limit: 9`, `calm: 0.9`, `grip: 0.9`, `solid: "box"` keep the words on it (starter).
 - **What lands on a tilted beam slides** 20 to 50 px downhill. Let it, and give the `rest` the place where the report says it lies, or let the beam come level before the next one lands. `stiff` 0.15 tips to the limit under a small difference, 0.5 only a few degrees, 1.2 hardly.
 - **It comes too early or late.** Shift the act that lets it go by the difference in the report. Falls add up: fix the first contact first, later ones move with it.
-- **Two cords of one word** get the same `pay` on frames at most 3 apart, or it swings.
+- **Cords.** Two cords of one word get the same `pay` at most 3 frames apart. Keep `5.8 * pay / len²` under the gravity, or it goes slack on the way down and the word is thrown on the way up. Lengths count from frame 0: if one end moves before `in`, give `length` and not `slack`. A hanging word needs `solid: "box"`, or it hangs crooked; the heavier end of a cord wins, so make the anchor heavy (`{ at, weight: 9 }`).
+- **`on` needs its support**: if that has `in`, the body needs the same `in`. `fly` replaces the speed at once: move `at` until the report shows nearly the same speed before and after.
+- **What waits outside the picture** can cross it during a camera move: look at every fifth frame of each move.
 - **Everything hops when something heavy lands.** `limit: 0.5` until then, beam `weight: 5`.
 - **What falls out of the frame is not seen.** Read x of the splash in `motion.json` (`hits`) and send the camera there before.
-- **A body under the level hits the floor or the brand.** Give it `gone` once it is under, or the brand `in` after that.
-- **Something else is in the way**: two scenes too near in the world. The contact list shows who touches whom; an unexpected name is a fault even without FAULT.
+- **Something else is in the way**: two scenes too near in the world, or a floor under the level (`gone` once it is under). An unexpected name in the contact list is a fault even without FAULT.
 - Words tilted more than 16 degrees do not count as read, and a body with `drop` is not there before it falls: what frame 0 needs stands on something or hangs on cords.
 - **"The last frames are frozen"** needs a finished film to be seen: let something small settle 8 to 20 frames before the end (a light word, a recoil with `bounce`), or drift the lens by two percent.
 - **A stack on a tilted beam topples.** Same `size` for all, `solid: "box"`, `grip: 1`, or give it back its place with `rest: { on }`; build the stack only when the beam is level.
 - A set of short words: `size` alone, or `size` with `width` (archivo); `width` alone makes each another height.
-- Capitals only, or lower case that hangs or floats: a word with p, g or y stands on its tail.
-- A supported word as wide as its beam hides the tip. Leave a tenth at each end.
-- A post in the colour of the words turns into a letter. Three pictures in a row with one beam in the middle are one picture: change the shot.
+- Digits are refused by the check: write numbers as words. Capitals only, or lower case that hangs or floats: a word with p, g or y stands on its tail.
+- A word as wide as its beam hides the tip: leave a tenth at each end. A post in the colour of the words turns into a letter; two words of one colour that touch turn into one. Three pictures in a row with one beam in the middle are one picture: change the shot.
 
 ## Other subjects
 
