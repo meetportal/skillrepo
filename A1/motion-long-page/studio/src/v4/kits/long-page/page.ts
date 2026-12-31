@@ -350,7 +350,7 @@ export const boxOf = (laid: Laid, id: string): Box => {
 /** "body" every word of a block (or of "entry.*"), "body/only matter" the first place with these words, "body/words#2" the second. Returns word ids. */
 export const findIn = (laid: Laid, sel: string): string[] => {
   const cut = sel.indexOf("/"), id = cut < 0 ? sel : sel.slice(0, cut), ids = new Set(family(laid, id));
-  if (!ids.size && !laid.boxes[id]) throw new Error(`"${sel}": there is no block "${id}"; there are ${laid.order.join(", ")}`);
+  if (!ids.size && !laid.boxes[id]) throw new Error(`"${sel}": there is no block "${id}" at this frame (a block with gone: true comes with a move; an act on it starts at that move or later); there are ${laid.order.join(", ")}`);
   const words = laid.words.filter((w) => ids.has(w.block));
   if (cut < 0) return words.map((w) => w.uid);
   let phrase = sel.slice(cut + 1), nth = 1;

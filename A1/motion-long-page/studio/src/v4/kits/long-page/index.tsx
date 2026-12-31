@@ -18,7 +18,7 @@ const wordNode = (p: WordPose, key: string) => {
     );
   }
   const inside = w.pieces.map((q, i) => <g key={i} transform={`translate(${q.dx.toFixed(3)} ${q.dy.toFixed(3)})`}>{signs(q.text, q.style).signs.map((s, j) => <path key={j} d={s.d} transform={`translate(${s.x.toFixed(3)} 0)`} />)}</g>);
-  if (p.rise !== undefined && p.rise < 1) {
+  if (p.rise !== undefined && p.rise !== 1) {
     const up = -w.size * 0.95, h = w.size * 1.24;
     return <g key={key} transform={tf} fill={p.color} opacity={p.alpha}><svg x={w.x0 - w.size} y={up} width={w.x1 - w.x0 + 2 * w.size} height={h} viewBox={`${w.x0 - w.size} ${up} ${w.x1 - w.x0 + 2 * w.size} ${h}`} overflow="hidden"><g transform={`translate(0 ${((1 - p.rise) * h).toFixed(3)})`}>{inside}</g></svg></g>;
   }
