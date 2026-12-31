@@ -1,0 +1,7 @@
+!studio/public/vo/*-type-rings/
+.venv/
+node_modules/
+out/
+reels/starter-type-rings/
+studio/public/vo/*
+studio/public/vo/*/vo.wav
