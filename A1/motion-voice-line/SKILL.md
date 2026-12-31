@@ -7,7 +7,7 @@ description: Make a calm, exact brand film (1080x1920, 30 fps, 18 to 28 s) in Re
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes are not in it (see Voice); what the line needs of them, `voice.json`, is.
 
-Example: `reels/276-english-voice-line` (a late night advice show: the silence after "nobody answers", and the answer whose light fills the frame). Starter: `studio/src/v4/starter-voice-line/` ("Is she asleep?", hummed, 18 s). Kit: `studio/src/v4/kits/voice-line/`; every part on one sheet: `gallery.ts` (Commands).
+Examples: `reels/276-english-voice-line` (a late night advice show, one line: the silence after "nobody answers", and the answer whose light fills the frame), `reels/277-hinglish-voice-line` (two friends: she is a thin wire in the air, hummed, he is a field whose edge is his recorded voice). Starter: `studio/src/v4/starter-voice-line/` ("Is she asleep?", hummed, 18 s). Kit: `studio/src/v4/kits/voice-line/`; every part on one sheet: `gallery.ts` (Commands).
 
 ## When to use, and when not
 
@@ -20,7 +20,7 @@ Example: `reels/276-english-voice-line` (a late night advice show: the silence a
 1. **One line is the voice.** It moves only while its speaker speaks. In a pause it lies still, and that is a picture.
 2. It is the edge of two flat fields, so the lower third is always in the picture. `field` gives the second.
 3. Words come out of the line, stand on it or in it, and go back into it. Nothing flies in from outside.
-4. One colour for one speaker. A second colour is a second voice, never decoration.
+4. One colour for one speaker, or one half: wire and field, right and left (277). A second colour is a second voice, never decoration.
 5. One face, one weight. No glow, no gradient, no player, no microphone, no pill with bars in it, no spectrum.
 6. The line changes its form four to seven times in a film, each time because of a word.
 
@@ -92,14 +92,18 @@ Use each once. The signature needs one of the first five.
 | A full stop falls on the line | the thought lands, something starts | 9 | `<Stop of={say} at={f} />`, a `ripples` entry with `run` where it lands |
 | Letters hop as a ripple passes | a wink, an answer | 20 | `hop: 1`, a ripple `beats: 1, wide: 74, wave: 190, run: 1500` |
 | Half in the air, half in the field | two places at once, given way to | with the voice | `under: { line: "him", color: "pale" }` on a say or a line |
+| The field rises over a word | he talks over her, it is covered | 18 | the field's line gets a higher `form`; the word has `under` |
+| The line gets thicker word by word | warming up, courage, more | 8 a word | `w` 6, 16, 34, 60 with `calm: 3, wave: 2.4` |
+| Lines lifted off an edge and laid back | things put in order | 15 each, 14 apart | `splitOff(flat(842), at, flat(560), { color: "her", w: 14 })`, later a key back to `flat(842)` |
+| She takes his wave | we laugh together, agreed | with the voice | the second line gets the first one's `who` |
 | It takes colour | gets warm, gets better | 24 | `color` |
 
-Taken by the example film, do not repeat as a signature: a cricket in the silence and, at the end, one that is answered by a ripple under the name; a full stop that falls and calls the answer; the second line that opens like an eye and floods night into morning. Taken palettes: night blue, lamp yellow, salmon (276); sage, plum, brick (starter). From the references, never rebuild: a black pill with bars and dictated text, a glowing ball with small phrases under it, thin white capitals on black that ride a wave.
+Taken by the example film, do not repeat as a signature: a cricket in the silence and, at the end, one that is answered by a ripple under the name; a full stop that falls and calls the answer; the second line that opens like an eye and floods night into morning (276); a line that stands up and drops into the field beside "spam", the first picture that returns with one word changed (277). Taken palettes: night blue, lamp yellow, salmon (276); lilac, bottle green, chilli (277); sage, plum, brick (starter). From the references, never rebuild: a black pill with bars and dictated text, a glowing ball with small phrases under it, thin white capitals on black that ride a wave.
 
 ## Six structures
 
 1. **The call.** One line speaks for the whole film. Near the end a second colour is seen for the first time (276).
-2. **Two people.** Two lines from the start, one restless, one calm. They interrupt, one gives way, they end on the same form.
+2. **Two people.** Two lines from the start, one restless, one calm. They interrupt, one gives way, they end on the same form (277).
 3. **The pause.** Three tries to say it; each time the line stops at the same place. The fourth time the word comes.
 4. **Louder and louder.** `amp` grows from picture to picture until bars fill the frame, then one whispered word.
 5. **What you hear.** The line becomes the thing each sound is: horizon, cord, ring, hill. The last form was there in the first frame.

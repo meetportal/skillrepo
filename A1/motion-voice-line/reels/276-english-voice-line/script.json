@@ -1,14 +1,6 @@
 {
- "title": "LateNight (english)",
+ "title": "Late night, first caller",
  "language": "english",
- "voice_name": "Brian (ElevenLabs premade)",
- "language_code": "en",
- "voice_settings": {
-  "stability": 0.5,
-  "similarity_boost": 0.8,
-  "style": 0.3,
-  "speed": 1.0
- },
- "model_id": "eleven_v4",
- "script": "Write the script here, at most 50 words."
+ "voice_name": "Jade",
+ "script": "You're listening to Late Night Inbox. Our first caller says nobody answers his cold emails. Let me guess. Everything goes out from your company domain. That's a one way ticket to spam. Get separate domains just for cold email. Warm them up slowly. A few a day. And leave your main domain alone. Oh, we have an update. He got a reply. This hour comes to you from Mailinfra."
 }
