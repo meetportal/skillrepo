@@ -57,6 +57,11 @@ def main() -> None:
         path.write_text(text)
 
     reel_dir.mkdir(parents=True)
+    old_voice = ROOT / "studio" / "public" / "vo" / src_id / "voice.json"
+    if old_voice.exists():   # the film runs at once; tools/voice_data.py overwrites this with its own voice
+        new_voice = ROOT / "studio" / "public" / "vo" / args.id / "voice.json"
+        new_voice.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(old_voice, new_voice)
     script_src = code / "script.json" if src_id.startswith("starter-") else ROOT / "reels" / src_id / "script.json"
     script = json.loads(script_src.read_text())
     (dest / "script.json").unlink(missing_ok=True)
@@ -75,7 +80,7 @@ def main() -> None:
         print(f"this style also reads bars.json: after voicing run .venv/bin/python tools/vo_bars.py {args.id}")
     for extra in needs:
         if extra != "bars.json":
-            print(f"this style also reads {extra} from studio/public/vo/{args.id}; see the reference reel for how it was made")
+            print(f"it still speaks with the voice of the source: {extra} in studio/public/vo/{args.id} is written by tools/voice_data.py")
     if (dest / "film.ts").exists():
         (reel_dir / "beats.json").unlink()
         print("next: write the line, words and frames into film.ts, run tools/line_check.ts on it, then stills; see the skill of this style")
