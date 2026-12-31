@@ -76,9 +76,10 @@ const ActView: FC<{ film: Film; name: string; f: number; uid: string }> = ({ fil
   const says = (film.says ?? []).filter(live).map((q) => place(film, q.act === "*" ? { ...q, act: name } : q, f)), marks = (film.marks ?? []).filter(live);
   const inside = (r: Region, on: string | undefined, below: boolean | undefined) => (on ? r.id === on : r.kind === "run" || (r.kind === "sheet" && !below));
   // what stands on the frame is drawn once for each ink, cut by all bands of that ink together: no seam inside a letter
-  const free = (ink: string, tag: string, map: (c: string) => string) => <>
-    {marks.filter((m) => !m.on).map((m, i) => <MarkIn key={"m" + i} film={film} m={m} f={f} ink={ink} st={st} name={map} />)}
-    {says.filter((p) => !(p.say.fill ?? p.say.on)).map((p, i) => <SayIn key={"s" + i} film={film} p={p} f={f} ink={p.say.color ? map(p.say.color) : ink} id={`${tag}-${i}`} name={map} />)}
+  // with an ink of its own a word is drawn whole, there is nothing to cut
+  const free = (ink: string | null, tag: string, map: (c: string) => string) => <>
+    {marks.filter((m) => !m.on && !m.color === (ink !== null)).map((m, i) => <MarkIn key={"m" + i} film={film} m={m} f={f} ink={ink ?? ""} st={st} name={map} />)}
+    {says.filter((p) => !(p.say.fill ?? p.say.on) && !(p.say.color || p.say.plate) === (ink !== null)).map((p, i) => <SayIn key={"s" + i} film={film} p={p} f={f} ink={p.say.color ? map(p.say.color) : ink ?? ""} id={`${tag}-${i}`} name={map} />)}
   </>;
   const words = (r: Region, tag: string, map: (c: string) => string) => <>
     {marks.filter((m) => inside(r, m.on, m.below)).map((m, i) => <MarkIn key={"m" + i} film={film} m={m} f={f} ink={map(r.ink)} st={st} name={map} />)}
@@ -87,6 +88,7 @@ const ActView: FC<{ film: Film; name: string; f: number; uid: string }> = ({ fil
   const flat = (tag: string, map: (c: string) => string) => <>
     {st.fills.map((q, i) => <g key={"f" + i}>{q.blend ? <><defs><linearGradient id={`${tag}-g${i}`} gradientUnits="userSpaceOnUse" x1={q.blend.p0[0]} y1={q.blend.p0[1]} x2={q.blend.p1[0]} y2={q.blend.p1[1]} spreadMethod="pad">{q.blend.colors.map((c, k, a) => <stop key={k} offset={k / Math.max(1, a.length - 1)} stopColor={c} />)}</linearGradient></defs><path d={q.path} fill={`url(#${tag}-g${i})`} /></> : <path d={q.path} fill={colorOf(film, map(q.color))} />}</g>)}
     {shared(st).map(({ ink, path }, i) => <g key={"k" + i}><clipPath id={`${tag}-k${i}`}><path d={path} /></clipPath><g clipPath={`url(#${tag}-k${i})`}>{free(map(ink), `${tag}-f${i}`, map)}</g></g>)}
+    {free(null, `${tag}-w`, map)}
     {st.regions.filter((r) => r.kind !== "sheet").map((r, i) => <g key={"r" + i}><clipPath id={`${tag}-c${i}`}><path d={r.path} /></clipPath>{r.kind === "run" ? <path d={r.path} fill={colorOf(film, map(r.color))} /> : null}<g clipPath={`url(#${tag}-c${i})`}>{words(r, `${tag}-${i}`, map)}</g></g>)}
   </>;
   return <>

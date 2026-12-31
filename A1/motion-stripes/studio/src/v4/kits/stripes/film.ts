@@ -343,7 +343,7 @@ export const place = (film: Film, q: Say, f: number): PlacedSay => {
     const line = layout(t, style), words: { from: number; to: number; at: number }[] = [];
     let from = 0;
     [...t, " "].forEach((ch, k) => { if (ch === " ") { if (k > from) { words.push({ from, to: k, at: q.words?.[count] ?? (q.words ? q.words[q.words.length - 1]! : q.in) }); count++; } from = k + 1; } });
-    lines.push({ line, x: startX(line, 0, align), y: i * lead, words });
+    lines.push({ line, x: startX(line, 0, align, !q.fill), y: i * lead, words });
   });
   if (q.words && q.words.length !== count) throw new Error(`"${q.say}": ${q.words.length} frames in words, but ${count} words`);
   const x0 = Math.min(...lines.map((l) => l.x + l.line.x0)), x1 = Math.max(...lines.map((l) => l.x + l.line.x1)), y0 = Math.min(...lines.map((l) => l.y + l.line.top)), y1 = Math.max(...lines.map((l) => l.y + l.line.bottom));

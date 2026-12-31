@@ -30,6 +30,15 @@ for (const a of film.acts) {
     if (k.curve && !CURVES[k.curve]) bad.push(`act "${a.name}": no curve "${k.curve}"; there are ${Object.keys(CURVES).join(" ")}`);
   }
 }
+// a stagger can pinch a slim band that travels between two wide ones
+for (const a of film.acts) for (const [i, k] of a.keys.entries()) {
+  if (!i || !k.len || !k.stagger) continue;
+  const old = a.keys[i - 1]!.w, sum = (w: Record<string, number>) => Object.values(w).reduce((s, v) => s + v, 0);
+  for (const id of Object.keys(k.w)) {
+    const rest = Math.min((k.w[id] ?? 0) / sum(k.w), (old[id] ?? 0) / sum(old)), low = Math.min(...Array.from({ length: k.len + 12 }, (_, f) => { const s = solve(film, a.name, k.at + f); return s.bands.find((b) => b.id === id)!.w / s.size; }));
+    if (rest > 0 && low < rest * 0.6) note.push(`act "${a.name}", key at ${k.at}: stagger pinches band "${id}" to ${(low * (a.axis === "h" ? FH : FW)).toFixed(0)} px on its way; take stagger 0`);
+  }
+}
 for (const b of film.blinds ?? []) {
   const n = b.n ?? 6, w = (b.axis === "h" ? FH : FW) / n;
   if (!b.cut && w < 80) bad.push(`blind at ${b.at}: ${n} slats are ${w.toFixed(0)} px wide, at least 80 (n ${Math.floor(w * n / 80)})`);
@@ -43,6 +52,7 @@ let was: { act: string; bands: BandAt[] } | undefined;
 const slim = new Set<string>();
 const ground: [string, number][] = [];
 let hue = "", since = 0;
+const hollow = new Map<Say, number>();
 for (let f = 0; f < N; f++) {
   const now = showing(film, f), name = now.act, st = solve(film, name, f);
   const sum = st.bands.reduce((s, b) => s + b.w, 0);
@@ -82,12 +92,15 @@ for (let f = 0; f < N; f++) {
     // how much of the ink box lies in regions where the word is drawn, and the poorest contrast there
     const size = (area[2] - area[0]) * (area[3] - area[1]);
     let shown = id ? 0 : 1, low = 21;
+    const inks = new Set<string>();
     for (const r of parts) {
       const w = Math.min(area[2], r.box[2]) - Math.max(area[0], r.box[0]), h = Math.min(area[3], r.box[3]) - Math.max(area[1], r.box[1]);
       if (w <= 0 || h <= 0) continue;
       if (id) shown += (w * h) / size;
+      if (r.ink) inks.add(r.ink);
       if ((w * h) / size > 0.04 && r.color && q.how !== "stems") low = Math.min(low, q.plate ? contrast(colorOf(film, q.plate.color), colorOf(film, q.color ?? film.look.on[q.plate.color]!)) : contrast(colorOf(film, r.color), colorOf(film, q.color ?? r.ink)));
     }
+    if (q.how === "stems" && !q.color && inks.size > 1 && hollow.set(q, (hollow.get(q) ?? 0) + 1).get(q)! > 24) once(bad, `say "${q.say}" grows out of its stems and lies on bands with different inks: give it color: "<colour of the stem bands>", or the letters come out hollow`);
     if (!id) { const w = Math.min(FW, area[2]) - Math.max(0, area[0]), h = Math.min(FH, area[3]) - Math.max(0, area[1]); shown = Math.max(0, (w * h) / size); }
     const readable = shown > 0.985 && p.size * z > 30 && p.press > 0.5, s = seen.get(q);
     if (!readable) { if (!s) seen.set(q, { n: 0, first: -1, last: -1, box, now: box, size: p.size * z, low, cut: shown }); continue; }

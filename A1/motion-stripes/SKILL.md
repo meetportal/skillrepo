@@ -39,7 +39,7 @@ Examples: `reels/272-english-stripes` (one line carries all mail until cold emai
 
 ## Motion
 
-- An edge: 13 to 16 frames, across the whole frame 16 to 20, curve `glide` (default). Two edges of one band start together; neighbours follow by 1 to 3 frames (`stagger`).
+- An edge: 13 to 16 frames, across the whole frame 16 to 20, curve `glide` (default). Two edges of one band start together; neighbours follow by 1 to 3 frames (`stagger`), but 0 when a slim band travels between two wide ones.
 - Blind: slats 10 to 12 frames each, `stagger` 2, 25 to 30 in all. Two per film: one shuts, one opens.
 - Turn by ninety degrees: 14 to 18. The word goes round with its band; the next words come when it stands.
 - Things on a band: arrive in 11 to 14 (`soft`), then drift 1 to 2 px a frame while the line runs, and stop dead when it is stuck.
@@ -122,9 +122,9 @@ Taken by the example films, do not repeat as a signature: cold email widening un
 ## Colour, type, sound
 
 - Start with the ground: a very dark or a very light tone with a name. One middle tone for the hero, one loud tone for what disturbs, one quiet opposite for the good place. Test all pairs with `contrast(a, b)`. Not red with black and white.
-- Faces with a width axis: `archivo` (62 to 125, sure of itself), `anybody` (50 to 150, square and odd), `encode` (75 to 125, friendly). Weight 800 to 900 for key words, 600 to 700 for the lines at the end. `track` -0.03 for large words, -0.01 below 100 px.
+- Faces with a width axis: `archivo` (62 to 125, sure of itself), `anybody` (50 to 150, square and odd), `encode` (75 to 125, friendly). Weight 800 to 900 for key words, 600 to 700 for the lines at the end. `track` -0.03 for large words, -0.01 below 100 px, 0 for words that get narrow in their band.
 - Another face: `tools/type_outlines.py` makes the outline file from a variable woff2 (it names its command in the first lines); then `addFace("name", json)`, licence into `studio/public/fonts`.
-- Sound: `slide` when a wide band is pushed (starts with it), `stop` when it has landed (4 frames before the key ends, the curve is nearly home), `slat` once for every slat (at + 8 + 2 a slat, falling when it shuts, rising when it opens), `run` for even motion, `gong` for the voice of the house. Others: `thud pluck tick tap glass pop air stretch`. Bed about -36 dB under a voice, away while the film is stuck; -46 without one. No voice: edges on a pulse of 15 or 18 frames, one motif of two notes, a rest before the turn.
+- Sound: `slide` when a wide band is pushed (starts with it), `stop` when it has landed (4 frames before the key ends, the curve is nearly home), `slat` once for every slat (at + 8 + 2 a slat, falling when it shuts, rising when it opens), `run` for even motion, `gong` for the voice of the house. Others: `thud pluck tick tap glass pop air stretch`. `db` is relative, the mix is brought to -14 LUFS at the end: bed about -36 under a voice, away while the film is stuck; -46 without one. No voice: edges on a pulse of 15 or 18 frames, one motif of two notes, a rest before the turn.
 
 ## Voice
 
@@ -153,19 +153,19 @@ export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome
 cd studio
 bunx tsc -p .
 bun ../tools/stripe_check.ts src/v4/reel<NN>/film.ts            # sums, slim bands, strobing, contrast, when each word can be read; writes reels/<id>/film.json
-SCALE=0.5 node stills.mjs src/v4/reel<NN>/entry.ts <Comp> /tmp/s 0,30,60,90
+SCALE=0.5 node stills.mjs src/v4/reel<NN>/entry.ts <Comp> /tmp/s<NN> 0,30,60,90      # jpg; full size: SCALE=1, FORMAT=png for exact colours
 cd ..
-.venv/bin/python tools/flow_check.py reels/<id>/film.json [film.mp4] [--scene]      # reading time, digits, safe area, ending; --scene for ten seconds or less
+.venv/bin/python tools/flow_check.py reels/<id>/film.json [out/v4/final/<file name>.mp4] [--scene]      # reading time, digits, safe area, ending; --scene for ten seconds or less
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<NN>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft        # out/v4/<NN>_draft.mp4, half size, no sound
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>              # out/v4/final/, with sound, two copies
 # after a change of sound only: the same line with `encode` at the end. dropouts compares a final with a draft of the same state: render the draft again after changes
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
 .venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4
-ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=170:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg   # from a final: scale=170:-1:in_color_matrix=bt709,format=rgb24
+ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=170:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg   # only from a file in out/v4/final: scale=170:-1:in_color_matrix=bt709,format=rgb24
 .venv/bin/python tools/flicker_test.py --quick                                              # the limits above, measured again
 ```
-Exit code 1 of a check means a line that starts with FAULT.
+Exit code 1 of a check means a line that starts with FAULT; a NOTE asks you to look at that place yourself.
 
 ## How the kit thinks: `film.ts`
 
@@ -209,7 +209,7 @@ const brand = { font: "archivo", wght: 850, track: -0.03, size: 219 };
 const up = stems("Mill", brand, 70, 640);                                  // one for each letter with an upright: M i l l
 const g = ["g0", "g1", "g2", "g3", "g4"], l = ["s0", "s1", "s2", "s3"];
 const m = intoStems(up, g, l, 200);                                        // m.w for a key at 200, m.spans for the act; bands g0 s0 g1 s1 .. g4, the s with `under`
-// the word itself: { say: "Mill", x: 70, y: 640, size: 219, how: "stems", in: 212 }
+// the word itself, in the colour of the s bands: { say: "Mill", x: 70, y: 640, size: 219, how: "stems", color: "clay", in: 212 }
 ```
 Helpers: `equal(ids, total)`, `peak(ids, open, slim, total)`, `fit(text, width, style, max)`, `widen(text, width, style)`, `inkWidth`, `stems`, `dots` (the dots of i and j), `bandAt(film, f, id)`, `contrast`, `railOf`. Your own SVG goes between `<Stripes film={film} f={f}>` and `</Stripes>`.
 
@@ -223,7 +223,10 @@ Helpers: `equal(ids, total)`, `peak(ids, open, slim, total)`, `fit(text, width, 
 - **Peek without effect**: both sides have the same ground, so `gap` must be the bright colour.
 - **Drift that shows**: a word that rests may not drift when its band has stopped.
 - **A thing on a band drifts** while the band changes its width: with `side: "mid"` by half of it, with `start` not at all if the edge before it stands.
-- `fit` returns the size; the size in its style is ignored. `reels/<id>/script.json` holds the spoken text and the speaker: write your lines into it, no tool reads it.
+- `fit("Lull", 940, { font, wght, track })` returns the size; its style needs none.
+- **The name is hollow**: a word that grows out of its stems needs `color`, the colour of the stem bands.
+- **A run ends inside the frame while it swings**: take the last point and `reach` far enough out, 1500 or more, if no other band takes the end.
+- **`rest_from`** counts words. A dot or a gap may still arrive after it, and in the last 20 frames something must. `reels/<id>/script.json` holds the spoken text and the speaker: write your lines into it, no tool reads it.
 - Digits are refused by `flow_check`: write numbers as words.
 - A deliberate upright word may leave the safe area by a few px; everything else may not.
 

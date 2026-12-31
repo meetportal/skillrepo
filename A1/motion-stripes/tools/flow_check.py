@@ -63,7 +63,7 @@ if len(sys.argv) > 2:
     if d[:12].max() < .15:
         bad.append("nothing moves in the first 0.4 s")
     if d[-20:].max() < .01:
-        bad.append("the last frames are frozen")
+        bad.append("nothing moves in the last 20 frames: let one small thing arrive there")
     print(f"frames that hardly change: {100 * (d < .35).mean():.0f} %")
 print("\n".join(["NOTE " + q for q in note] + ["FAULT " + q for q in bad]) or "clean")
 sys.exit(bool(bad))
