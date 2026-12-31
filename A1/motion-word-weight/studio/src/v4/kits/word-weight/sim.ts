@@ -251,6 +251,7 @@ const run = (film: Film, all: Body[], vary: Vary, shift: Record<string, number>)
     if (w.tilt !== undefined) { const got = rig(w.body).track[w.at]![2], d = Math.abs(got - w.tilt); cost += k * d * 10; report.push(`wish: ${w.body} on ${w.at} at ${w.tilt} degrees, is at ${got.toFixed(1)}`); if (d > 3) faults.push(`"${w.body}" is at ${got.toFixed(1)} degrees on ${w.at}, wanted ${w.tilt}`); }
     if (w.in) { const p = rig(w.body).track[w.at]!, [x0, y0, x1, y1] = w.in, d = Math.max(0, x0 - p[0], p[0] - x1) + Math.max(0, y0 - p[1], p[1] - y1); cost += k * d; report.push(`wish: ${w.body} on ${w.at} is at ${p[0].toFixed(0)}, ${p[1].toFixed(0)}`); if (d > 20) faults.push(`"${w.body}" on ${w.at} is at ${p[0].toFixed(0)}, ${p[1].toFixed(0)}, outside its box`); }
   }
+  for (const w of film.wishes ?? []) if (w.rot !== undefined) { const p = rig(w.body).track[w.at]!, r = Math.abs((((p[2] + 180) % 360) + 360) % 360 - 180), d = Math.max(0, r - w.rot); cost += (w.weight ?? 1) * d * 4; report.push(`wish: ${w.body} on ${w.at} is tilted ${r.toFixed(0)} degrees`); if (d > 3) faults.push(`"${w.body}" on ${w.at} is tilted ${r.toFixed(0)} degrees, wanted at most ${w.rot}`); }
   const n = (v: number, d: number) => Number(v.toFixed(d));
   const tracks: Motion["tracks"] = {};
   const put = (id: string, t: Pose[], a: number, end: number) => {
