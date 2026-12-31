@@ -147,7 +147,7 @@ tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>  
 .venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4
 ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=170:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg     # seven seconds; ten: -t 10, tile=12x5
 ```
-Exit code 1 of a check means a line that starts with FAULT.
+Exit code 1 of a check means a line that starts with FAULT. Stills are `f0030.jpg`; with `FORMAT=png` png. Of the two finals the plain one is for keeping, `-drive` the smaller one for sending.
 
 ## How the kit thinks: `film.ts`
 
@@ -168,13 +168,14 @@ World pixels, y down, the first picture is 0 to 1080 by 0 to 1920. A later pictu
 
 - **Mark**: `id`, `at` (may be negative) and either `write` or `draw`.
   - `write`: `x, y` base line, `align` "c" (default) "l" "r", `size` height of a capital in px, `hand`, `track`, `beats: [frame, ...]` one for each word.
-  - `draw`: a form below, any SVG path (each M lifts the pen), or points `[[x, y], ...]` that become one smooth line. `x, y` put its 0,0 there, `s` scales, `waver` 0 ruler to 2 (1). With `from` and no `x, y` it starts exactly where that mark ended; with both, the kit draws the link.
-  - Together: `with: "sheet"` fixes a mark to another (moves, turns, grows and rides with it). `cover: true` lets a closed form hide what was drawn before it, as one letter lies on another; the order of the list is the order on the paper. `ride: { on: "road", at, len, from: 0.2, to: 0.4, up: 80 }` sends it along the line of a mark: shares of its way, `up` px above. `shows: frame` keeps a mark unseen until then.
+  - `draw`: a form below, any SVG path (each M lifts the pen), or points `[[x, y], ...]` that become one smooth line. `x, y` put its 0,0 there, `s` scales, `waver` 0 ruler to 2 (1). With `from` and no `x, y` it starts exactly where that mark ended (after a `becomes`: where the new line ends; `exit: true` for a word: at its last letter, not at its last dot or bar); with both, the kit draws the link.
+  - A body or a path that comes nearer: `swell: 2`, the end twice as heavy as the beginning.
+  - Together: `with: "sheet"` fixes a mark to another (moves, turns, grows and rides with it). `cover: true` lets a closed form hide what was drawn before it, as one letter lies on another; the order of the list is the order on the paper. `ride: { on: "road", at, len, from: 0.2, to: 0.4, up: 80 }` sends it along the line of a mark: shares of its way, `up` px above; `tilt: 1` leans with the slope, else it stays level; `curve` as in `move`, default `even`. Before `at` it stands at its own `x, y`, without them at the beginning of the ride. A list of rides takes it from line to line; `move` may change `s` and `rot` meanwhile. `shows: frame` keeps a mark unseen until then.
   - Both: `len`, `rot` degrees, `pen`, `weight` px, `ink` ("ink", "second", "paper" or a colour), `dryBrush` 0 to 1, `curve` ("pen" or a curve), `wet: false` no shine, `out` frame it is cut, `set: true` not checked, `last` frame of the last spoken word.
 - **becomes**: `[{ at, len, how, write or draw, x, y, size or s, weight, curve, match }]`. `glide` moves each point the short way, for forms that are alike; `thread` turns the line like a string; `pull` straightens it first. **`match`** says which part becomes which: `match: [[shareAt({ draw: ROW }, look, 361), shareAt({ write: "Mailinfra" }, look, 1)]]` lays the part of ROW up to x 361 on the first letter. `shareAt` takes the number of letters for a text, an x for a form. A `becomes` needs its own `x, y`.
-- **move**: `[{ at, len, x, y, rot, s, curve }]` about the mark's own `x, y`; name only what changes. Several marks as one thing: `with`.
+- **move**: `[{ at, len, x, y, rot, s, curve }]` to a new `x, y`, a new `rot` in degrees, and `s` times its drawn size; turns and grows about its own `x, y`; name only what changes. Several marks as one thing: `with`.
 - **back**, **eat**: `{ at, len }`.
-- **camera**: `v: [x, y, zoom]` world point in the middle of the picture, or `pen: [dx, dy, zoom]`: goes with the nib, which stands `dx, dy` px from the middle. The key at 0 is the start; others need `len`.
+- **camera**: `v: [x, y, zoom]` world point in the middle of the picture, or `pen: [dx, dy, zoom]`: goes with the nib, which stands `dx, dy` px from the middle; with `of: "ferry"` it goes with that mark. The key at 0 is the start; others need `len`.
 - **Curves**: `even glide soft hand fall cut`.
 
 ## Forms, one line each
@@ -197,11 +198,12 @@ Others: `<InkFilm film={film} f={f}>` draws all, its children lie above; `<Ink f
 
 - The list "when each word stands written and can be read" is the film as a reader gets it. Read it aloud.
 - **Digits do not exist** in the hands: write numbers as words. Letters with accents are missing too; the check names them.
-- **A turn that looks like a bird's nest**: too different for `thread` or `pull`. A flat or wavy line into a word: `glide`, it is clean at once. Else `glide` with `match`, or give both the same path structure (`openLetter` and `envelope`), or let the camera pass in between.
+- **A turn that looks like a bird's nest**: too different for `thread` or `pull`. A flat or wavy line into a word: `glide`, half a second at most (`len` 16 to 20): in between it is a scrawl for four to six frames. Else `glide` with `match`, or give both the same path structure (`openLetter` and `envelope`), or let the camera pass in between.
 - **Zoomed out, hair lines vanish.** Draw at world scale: size and weight divided by the zoom. The check warns under 7 px.
 - **A knot of lines is not rubbish**: it must have been neat at first, or nobody knows what it was.
 - **Two pens at once** look like a plotter. One line grows at a time; small ones may overlap by a few frames.
 - **A link with a hook in it** (`from` with `x, y`): the next form begins behind the end of the last. Start it further on in the direction of travel.
+- **"the last frames are frozen"**: something must still move in the last 20 frames. Set the last small act to end 8 to 12 frames before the end, or let the camera come nearer very slowly over the whole rest (zoom 1 to 1.03, `curve: "even"`).
 - **Everything the same brown**: the newest thing must still be wet when the voice names it. Write later, not earlier.
 - **Empty lower third**: let the road come down, put the ground there, let refused things lie there. Never text.
 - Ride along a road that was drawn with houses in it climbs over the roofs: choose `from` and `to` between two houses.

@@ -9,7 +9,7 @@ type What = { write: string; draw?: undefined } | { draw: Form; write?: undefine
 type Where = { waver?: number; x?: number; y?: number; size?: number; align?: "l" | "c" | "r"; s?: number; rot?: number; hand?: HandName; track?: number };
 export type Become = What & Where & { at: number; len?: number; how?: "glide" | "pull" | "thread"; curve?: Curve; weight?: number; swell?: number;
   /** what turns into what: [share of the old line, share of the new line], one or more pairs, 0 to 1 along the way; `shareAt` finds them */ match?: [number, number][] };
-export type Ride = { on: string; at: number; len: number; from?: number; to?: number; up?: number; curve?: Curve };
+export type Ride = { on: string; at: number; len: number; from?: number; to?: number; up?: number; curve?: Curve; /** leans with the slope of the line: 0 level (default) to 1 */ tilt?: number };
 export type Mark = What & Where & {
   id: string; at: number; len?: number;
   /** first frame of each word, from the voice */ beats?: number[];
@@ -28,8 +28,8 @@ export type Mark = What & Where & {
   out?: number; wet?: boolean; curve?: "pen" | Curve;
   /** for the check */ set?: boolean; last?: number;
 };
-/** World point in the middle of the picture and zoom, or `pen`: the picture goes with the nib, offset in screen px, zoom. */
-export type CamKey = { at: number; len?: number; curve?: Curve } & ({ v: [number, number, number]; pen?: undefined } | { pen: [number, number, number]; v?: undefined });
+/** World point in the middle of the picture and zoom, or `pen`: the picture goes with the nib, offset in screen px, zoom; with `of` it goes with that mark instead of the nib. */
+export type CamKey = { at: number; len?: number; curve?: Curve } & ({ v: [number, number, number]; pen?: undefined } | { pen: [number, number, number]; of?: string; v?: undefined });
 export type Sound = { f: number; s: string; db?: number; note?: string; len?: number; to?: string; pan?: number; room?: number };
 export type Film = {
   id: string; frames: number; look: Look; marks: Mark[]; camera?: CamKey[]; rest_from: number;
@@ -72,7 +72,7 @@ export const ready = (film: Film, id: string): Ready => {
   let { line, parts, unit, weight } = outline(m, film.look, label);
   if (m.from) {
     if (film.marks.findIndex((q) => q.id === m.from) >= film.marks.indexOf(m)) throw new Error(`${label}: from "${m.from}" must be a mark that stands before it in the list.`);
-    const src = ready(film, m.from), p = src.line, e = m.exit ? (src.exit ?? p.x.length) - 1 : p.x.length - 1, ex = p.x[e]!, ey = p.y[e]!;
+    const src = ready(film, m.from), p = lineAt(film, src, m.at), e = m.exit ? (src.exit ?? p.x.length) - 1 : p.x.length - 1, ex = p.x[e]!, ey = p.y[e]!;
     if (m.x === undefined && m.y === undefined) line = place(line, ex - line.x[0]!, ey - line.y[0]!);
     else if (Math.hypot(line.x[0]! - ex, line.y[0]! - ey) > 3) {
       const link = through([{ x: ex, y: ey, dir: headingAt(p, e, -1) }, { x: line.x[0]!, y: line.y[0]!, dir: headingAt(line, 0, 1) }], 2.4), k = link.x.length;
@@ -100,6 +100,8 @@ export const ready = (film: Film, id: string): Ready => {
   all.set(id, out);
   return out;
 };
+/** The line of a mark as it lies in frame f: after a `becomes` it is the new one. */
+const lineAt = (film: Film, r: Ready, f: number): Line => { const b = (r.mark.becomes ?? []).filter((q) => q.at <= f).pop(); return b ? outline(b, film.look, `mark "${r.mark.id}", becomes at ${b.at}`).line : r.line; };
 /** Last point of a mark as it was written. */
 export const endOf = (film: Film, id: string): [number, number] => { const l = ready(film, id).line; return [l.x[l.x.length - 1]!, l.y[l.y.length - 1]!]; };
 
@@ -163,11 +165,11 @@ const wayOf = (l: Line) => { let w = ways.get(l); if (!w) { let d = 0; ways.set(
 export const moved = (film: Film, m: Mark, f: number): { x: number; y: number; rot: number; s: number; ox: number; oy: number } => {
   if (m.with) { const p = film.marks.find((q) => q.id === m.with); if (!p || p.with) throw new Error(`mark "${m.id}": with "${m.with}" must name a mark that is not itself fixed to another.`); return moved(film, p, f); }
   const b = ready(film, m.id).box, p = { x: m.x ?? (b[0] + b[2]) / 2, y: m.y ?? (b[1] + b[3]) / 2 };
-  const v = { x: p.x, y: p.y, rot: 0, s: 1 };
+  const v = { x: p.x, y: p.y, rot: m.rot ?? 0, s: 1 };
   for (const k of ["x", "y", "rot", "s"] as const) for (const q of m.move ?? []) if (q[k] !== undefined && f >= q.at) v[k] = mix(v[k], q[k]!, (CURVES[q.curve ?? "glide"])(f, q.at, q.len ?? 20));
-  const g = [m.ride ?? []].flat().filter((q) => f >= q.at).pop();
-  if (g) { const l = ready(film, g.on).line, n = l.x.length - 1, way = wayOf(l), u = mix(g.from ?? 0, g.to ?? 1, (CURVES[g.curve ?? "even"])(f, g.at, g.len)) * way[n]!; let a = 0, b = n; while (b - a > 1) { const c = (a + b) >> 1; if (way[c]! <= u) a = c; else b = c; } const t = clamp((u - way[a]!) / (way[b]! - way[a]! || 1)); v.x = mix(l.x[a]!, l.x[b]!, t); v.y = mix(l.y[a]!, l.y[b]!, t) - (g.up ?? 0); }
-  return { ...v, ox: p.x, oy: p.y };
+  const rides = [m.ride ?? []].flat(), g = rides.filter((q) => f >= q.at).pop() ?? (m.x === undefined && m.y === undefined ? rides[0] : undefined);
+  if (g) { const l = ready(film, g.on).line, n = l.x.length - 1, way = wayOf(l), u = mix(g.from ?? 0, g.to ?? 1, (CURVES[g.curve ?? "even"])(f, g.at, g.len)) * way[n]!; let a = 0, b = n; while (b - a > 1) { const c = (a + b) >> 1; if (way[c]! <= u) a = c; else b = c; } const t = clamp((u - way[a]!) / (way[b]! - way[a]! || 1)); v.x = mix(l.x[a]!, l.x[b]!, t); v.y = mix(l.y[a]!, l.y[b]!, t) - (g.up ?? 0); if (g.tilt) { const i = Math.max(0, a - 12), j = Math.min(n, a + 12); v.rot += g.tilt * ((((Math.atan2(l.y[j]! - l.y[i]!, l.x[j]! - l.x[i]!) * 180) / Math.PI + 270) % 180) - 90); } }
+  return { ...v, rot: v.rot - (m.rot ?? 0), ox: p.x, oy: p.y };
 };
 /** The nib in frame f in world px, or null while no line grows. */
 export const penAt = (film: Film, f: number): [number, number] | null => {
@@ -184,7 +186,7 @@ export const view = (film: Film, f: number): [number, number, number] => {
   for (const k of film.camera ?? []) {
     if (f < k.at) break;
     let to = k.v;
-    if (k.pen) { let x = 0, y = 0, n = 0; for (let q = -10; q <= 14; q++) { const p = penAt(film, Math.max(k.at, f + q)); if (p) { const g = Math.exp(-((q - 2) ** 2) / 60); x += p[0] * g; y += p[1] * g; n += g; } } to = [x / (n || 1) - k.pen[0] / k.pen[2], y / (n || 1) - k.pen[1] / k.pen[2], k.pen[2]]; }
+    if (k.pen) { let x = 0, y = 0, n = 0; for (let q = -10; q <= 14; q++) { const o = k.of ? film.marks.find((w) => w.id === k.of) : undefined; if (k.of && !o) throw new Error(`camera at ${k.at}: of "${k.of}" is not a mark`); const at = Math.max(k.at, f + q), w = o && moved(film, o, at), p = w ? [w.x, w.y] as const : penAt(film, at); if (p) { const g = Math.exp(-((q - 2) ** 2) / 60); x += p[0] * g; y += p[1] * g; n += g; } } to = [x / (n || 1) - k.pen[0] / k.pen[2], y / (n || 1) - k.pen[1] / k.pen[2], k.pen[2]]; }
     const t = k.len === undefined && k.at === 0 ? 1 : (CURVES[k.curve ?? "glide"] ?? glide)(f, k.at, k.len ?? 24);
     // zoom on a log scale, so that it feels even
     v = [mix(v[0], to![0], t), mix(v[1], to![1], t), Math.exp(mix(Math.log(v[2]), Math.log(to![2]), t))];

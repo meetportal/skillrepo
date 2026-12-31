@@ -56,7 +56,7 @@ for (let f = 0; f < film.frames; f++) {
   }
   // a line that turns into another one glides over the paper too
   for (const m of film.marks) for (const b of m.becomes ?? []) { const t = (f - b.at) / (b.len ?? 26); if (t > 0 && t < 1) { v += 22 * Math.sin(Math.PI * t); p = Math.max(p, 0.5); } }
-  if (busy > 3) { const q = `more than three lines are written at once around frame ${f - (f % 30)}`; if (!note.includes(q)) note.push(q); }
+  if (busy > 3) { const q = `more than three lines are written at once (first at frame ${f})`; if (!note.some((w) => w.startsWith("more than three"))) note.push(q); }
   pen.push([Math.round(v * 10) / 10, Math.round(Math.min(1, p) * 100) / 100, Math.round(x * 100) / 100]);
 }
 
