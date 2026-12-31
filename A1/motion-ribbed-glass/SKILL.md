@@ -91,7 +91,7 @@ Use each once in a film.
 | Strips come in | put together, built | 22 each | `slip: [{ at, from: -1400, to: 0 }]`, `how: "cut"` |
 | Ribs trade words | two answers in one pane | 26 | `facet` on both words, `far: 0` |
 | Ribs lie down | calm, water, a blind | 34 to 44 | pane key `angle: 90`; the whole sheet turns, so `w: 2320, h: 2320` from the start |
-| Ribs melt flat | nothing to hide | 20 to 30 | pane key `power: 0` |
+| Ribs melt flat | nothing to hide; the steps of a slanted edge become one line | 20 to 30 | pane key `power: 0, light: 0, stain: 0` |
 | Ribs get finer or broader | nervous, or calm | 30 | pane key `rib` |
 | Lens finds it | look here | 18 to 26 a way | `lenses`, `clears: true` |
 | Lens carries a word | the finding, the verdict | 20 in, 20 away | word `through: "<lens>"` |
@@ -184,7 +184,7 @@ export const film: Film = {
 
 **Words** `say in out x y size`, and `wght track pairs align lead font color far keys how go slip facet on front last loose tease through side`. x, y is the optical middle (`align: "l"`: x is the left edge); "\n" makes lines, `lead` is their step in sizes. Keys: `x y s far color a`. `how` and `go`: `condense` (default, 12 and 9 frames, out of the glass and back), `cut`, `fade` (7 and 5; for words outside the glass). A word whose `out` is the end of the film stays. `last` is the frame of its last spoken word; `front: true` lies in front of all glass; `loose: true` may run off the frame.
 
-**Through and side**: `through: "eye"` shows a word only inside the lens of that name; put the next finding at least one radius away. `side: { lens: "eye", keep: "left", by: 0 }` shows it only left of the middle of the lens, `by` px moves that border. Two lines on one place with opposite sides are rewritten by the lens as it passes; set both `align: "l"` on the same x, so that shared letters stay. Both need a word behind the glass (no `on`, no `front`).
+**Through and side**: `through: "eye"` shows a word only inside the lens of that name; put the next finding at least one radius away and set its `in` to the frame at which the lens starts. `side: { lens: "eye", keep: "left", by: 0 }` shows it only left of the middle of the lens, `by` px moves that border. Two lines on one place with opposite sides are rewritten by the lens as it passes; set both `align: "l"` on the same x, so that shared letters stay. Both need a word behind the glass (no `on`, no `front`).
 
 **Slip** `{ at, from, to, step, len, order, curve }`: px down; `order` left, right, middle, loose. A thing that stands and later falls has two: `[{ at: 0 }, { at: 168, to: 1700, step: 1.5, len: 24 }]`. Give form and word the same one and they fall as one thing. With lying ribs it slides sideways. It needs a pane.
 
@@ -209,6 +209,7 @@ The word comes `len` + 15 frames after `at` of its stems (38 with the usual `len
 ## Checks and traps
 - **"can be read for n frames"** counts frames in a row in which no part of the word stands further than 0.3 ribs from its place.
 - **Shimmer** comes from ribs that travel fast over a hard edge: `still: true`, a longer glide, or less contrast at that moment. A door cannot stand still: `power: 0.25, light: 0.4` in its key. The limit is 5 percent of the pixels at 270 px width for three frames.
+- **Empty panes behind a name** are pale and say nothing (271, 640 to 700): something must be broken in them.
 - **A pane edge that rests across a word** looks like a mistake unless half a word is the idea. The check notes it.
 - **A line written on the pane leaves with it**: its reading time ends when it touches the edge of the frame, the check counts so.
 - **The word is whole but dull**: only its form stands behind it with `far: 0` too. Give the form 30 to 60.
