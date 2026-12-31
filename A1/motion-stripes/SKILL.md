@@ -50,13 +50,14 @@ Examples: `reels/272-english-stripes` (one line carries all mail until cold emai
 
 ### What survives the phone (measured with `tools/flicker_test.py`)
 
-Encoded as a social app does it and looked at 270 px wide, chocolate on lemon:
+Encoded as a social app does it and looked at 270 px wide, the worst of three colour pairs, bands tilted by 20 degrees (upright ones that move sideways flicker less than half as much):
 
 | Bands | Rule | Because |
 |---|---|---|
 | At rest | 12 px is clean, 8 px loses a tenth of its contrast; the kit asks for 24 | room for weaker phones |
-| Several equal ones in motion | 54 px or wider | flicker 4.4 percent at 54 px, 6.5 at 36, 10 at 16 |
+| Several equal ones in motion | 54 px or wider; at 24 to 36 px never a slow drift of 2 to 5 px a frame | flicker 4.5 percent at 54 px, 7.5 at 36, 10 at 16 |
 | Speed of equal bands | at most a quarter of a period (two bands) in a frame: bands of 108 px, 54 px a frame | at half a period the eye sees them run backwards half of the time, above that always |
+| How long | above a tenth of a period a frame no longer than a second, and not over the whole frame in strong colours | every point turns light and dark more than three times a second |
 | One edge alone | any speed, tried up to 240 px a frame | nothing to mistake it for |
 
 So a row of equal bands may close or glide, but never rush past; one wide edge may cross the frame in 14 frames.
