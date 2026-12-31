@@ -11,8 +11,9 @@
 4. 214: they come back. "Wapas." Everything is knocked crooked, the glass slides off its place.
 5. 266: the only straight thing in the mess is the phone: Invoice kahan hai?
 6. 341: Ruko. 371: a ruler sweeps the desk. **Signature:** the ring alone.
-7. 416: laid again round the ring. Alag domains, three pale laptops, Roz, thoda, thoda, one envelope each.
-8. 534: the dark laptop returns to its old place; Sirf invoices.
-9. 656: Mailinfra. 706: the offer. 787: the glass lands on its ring. 817: last of all, the coin.
+7. 412: laid again round the ring. Cold email, Alag domains; the ruler that swept the desk is now the line between them and the main domain. Roz thoda thoda: one envelope each, one more, a stamp.
+8. 534: the dark laptop returns to its old place. Sirf invoices, aur kaam ki baat.
+9. 646: the words are pulled out and leave everything a little loose. 662: the name comes down and all of it snaps square.
+10. 706: the offer; 751 the card turns over. 783: last of all, the glass lands on its ring and is turned a little.
 
 **Look.** Mint-leaf green, dark green, pale mint, paper. The tea is the only warm thing. Archivo.
