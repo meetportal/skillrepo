@@ -90,7 +90,7 @@ film.shots.forEach((s, i) => {
     const lasts = [...keys].flatMap((k) => [...(r.set.get(k) ?? []), ...(r.tones.get(k) ?? [])].map((q) => q.at)).filter((f) => f <= b && f >= from - 20), first = lasts.length ? Math.min(...lasts) : a;
     texts.push({ say, in: Math.min(a, Math.max(first, from)), out: b, box, size: Math.round(size), ...(lasts.length && Math.max(...lasts) > first ? { last: Math.max(...lasts) } : {}) });
     if (box[0]! < 70 || box[2]! > 1010 || box[1]! < 270 || box[3]! > 1300) fault.push(`"${say}" stands at x ${box[0]} to ${box[2]}, y ${box[1]} to ${box[3]} at frame ${b - 1}; safe are x 70 to 1010, y 270 to 1300 (creep takes from the margin)`);
-    const band = laid.forms.filter((q) => q.kind === "band" && words[0]!.x > q.x && words[0]!.x < q.x + q.w && words[0]!.y > q.y && words[0]!.y < q.y + q.h).pop();
+    const band = laid.forms.filter((q) => q.kind === "band" && (r.draw.get(q.block)?.at ?? -1) < b - 8 && words[0]!.x > q.x && words[0]!.x < q.x + q.w && words[0]!.y > q.y && words[0]!.y < q.y + q.h).pop();
     const c = contrast(color, band ? toneOf(look, band.tone) : look.paper);
     if (c < 4.5) (size > 100 && c >= 3 ? note : fault).push(`"${say}" has a contrast of ${c.toFixed(1)}, needs 4.5 (3 from 100 px)`);
   }

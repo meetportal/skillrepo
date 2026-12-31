@@ -290,7 +290,7 @@ const expand = (b: Block, spec: PageSpec, look: Look): Simple[] => {
   }
 };
 
-export type Override = Record<string, { text?: string; col?: number; row?: number; span?: number; k?: number; tone?: Tone; gone?: boolean; without?: string[] }>;
+export type Override = Record<string, { text?: string; col?: number; row?: number; span?: number; k?: number; tone?: Tone; gone?: boolean; without?: string[]; hang?: number; size?: number }>;
 export const layoutPage = (spec: PageSpec, look: Look, blocks: Block[], over: Override = {}): Laid => {
   const u = spec.row, cw = (spec.w - 2 * spec.margin - (spec.cols - 1) * spec.gutter) / spec.cols;
   const laid: Laid = { words: [], forms: [], boxes: {}, lines: [], order: [], layers: {} };

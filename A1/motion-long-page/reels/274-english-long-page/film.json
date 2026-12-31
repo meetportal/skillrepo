@@ -1,6 +1,6 @@
 {
  "id": "274-english-long-page",
- "frames": 825,
+ "frames": 831,
  "rest_from": 742,
  "grounds": [
   [
@@ -84,7 +84,7 @@
   },
   {
    "say": "But the words only matter if they arrive.",
-   "in": 203,
+   "in": 200,
    "out": 275,
    "box": [
     90,
@@ -162,27 +162,27 @@
   {
    "say": "A quiet one, made for this.",
    "in": 500,
-   "out": 549,
+   "out": 550,
    "box": [
-    88,
-    629,
-    578,
-    789
+    78,
+    617,
+    584,
+    782
    ],
-   "size": 84,
+   "size": 87,
    "last": 541
   },
   {
    "say": "you@ get yourbrand.co",
    "in": 500,
-   "out": 549,
+   "out": 550,
    "box": [
-    90,
+    80,
     957,
-    985,
+    1005,
     1013
    ],
-   "size": 96,
+   "size": 100,
    "last": 508
   },
   {
@@ -190,12 +190,12 @@
    "in": 556,
    "out": 609,
    "box": [
-    90,
-    532,
-    950,
-    988
+    81,
+    814,
+    962,
+    1291
    ],
-   "size": 157,
+   "size": 161,
    "last": 601
   },
   {
@@ -226,7 +226,7 @@
   {
    "say": "Set up by",
    "in": 700,
-   "out": 825,
+   "out": 831,
    "box": [
     92,
     271,
@@ -238,7 +238,7 @@
   {
    "say": "Mailinfra",
    "in": 700,
-   "out": 825,
+   "out": 831,
    "box": [
     90,
     360,
@@ -250,7 +250,7 @@
   {
    "say": "Start free at mailinfra.co",
    "in": 706,
-   "out": 825,
+   "out": 831,
    "box": [
     94,
     518,
@@ -263,11 +263,11 @@
   {
    "say": "Only pay when it works",
    "in": 739,
-   "out": 825,
+   "out": 831,
    "box": [
-    201,
+    91,
     739,
-    960,
+    850,
     1275
    ],
    "size": 220,
@@ -329,7 +329,7 @@
   },
   {
    "from": 618,
-   "to": 825,
+   "to": 831,
    "chord": [
     "D2",
     "A2",
@@ -654,19 +654,19 @@
    "db": -26
   },
   {
-   "f": 794,
+   "f": 788,
    "s": "pluck",
    "note": "A5",
    "db": -29
   },
   {
-   "f": 811,
+   "f": 805,
    "s": "thud",
    "note": "D3",
    "db": -21
   },
   {
-   "f": 811,
+   "f": 805,
    "s": "glass",
    "note": "D5",
    "db": -27
