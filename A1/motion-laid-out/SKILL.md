@@ -88,7 +88,7 @@ Use each once. The signature needs one of the first six.
 | One is followed | its way through | 26 each | lens `follow: "key"` |
 | Wing by wing | it is being built | step 5 | `how: "place"`, one act a group |
 
-Taken by the example films, do not repeat as a signature: a museum with labels, a folder that swallows a heap with its label on top, a knocked exhibit and "Please touch." (264). Taken palettes: periwinkle, cream, navy, chartreuse (264); pale blue, brick, mustard (starter). From the references, never rebuild: pink things round one letter; discs that meet as a greeting; an orange sticker with a camera on cream.
+Taken by the example films, do not repeat as a signature: a museum with labels, a folder that swallows a heap with its label on top, a knocked exhibit, walls laid round it, a sign that turns to "Please touch." (264). Taken palettes: periwinkle, cream, navy, chartreuse (264); pale blue, brick, mustard (starter). From the references, never rebuild: pink things round one letter; discs that meet as a greeting; an orange sticker with a camera on cream.
 
 ## Six structures
 
@@ -133,7 +133,7 @@ export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome
 # new film; id: number, english or hinglish, a slug
 .venv/bin/python tools/new_reel.py --from laid-out --id <NN>-english-<slug> --comp <Comp>
 cd studio
-bun ../tools/lay_check.ts src/v4/reel<NN>/film.ts              # gaps, overlaps, fit of words, when each word can be read; writes reels/<id>/film.json with the landing sounds
+bunx tsc -p . && bun ../tools/lay_check.ts src/v4/reel<NN>/film.ts              # gaps, overlaps, fit of words, when each word can be read; writes reels/<id>/film.json with the landing sounds
 SCALE=0.5 node stills.mjs src/v4/reel<NN>/entry.ts <Comp> /tmp/s 0,30,60,90
 cd ..
 .venv/bin/python tools/flow_check.py reels/<id>/film.json [film.mp4] [--scene]      # reading time, digits, safe area, ending; --scene for ten seconds or less
@@ -202,6 +202,8 @@ Recipe: the silhouette first, from `rr(x, y, w, h, radius)`, `disc(cx, cy, r)`, 
 - **Nothing in the lower third.** The lay may be 10 rows high; words in the upper seven, things below.
 - **A new scene that crosses the old one**: let the camera walk on, and cut the old lay away when it is out of sight (`how: "cut"`, 30 frames after the lens starts).
 - Paper on a pale ground vanishes: ground at least 6 percent darker than `paper`, `shadow: 0.22`.
+- **Too much at the end.** Name, offer, address and a joke do not fit into one picture. Let one leave before the next comes: at most four pieces stand in the last second.
+- Two lays or two things with one name: the later one wins without a word, `bunx tsc -p .` in `studio/` finds it.
 - Digits are refused by `flow_check`: write numbers as words.
 
 ## Other subjects
