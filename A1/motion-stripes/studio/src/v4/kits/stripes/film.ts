@@ -22,7 +22,9 @@ export type Act = { name: string; axis?: "v" | "h"; bands: Band[]; keys: LayoutK
 export type Blind = { at: number; to?: string; n?: number; len?: number; stagger?: number; from?: "l" | "r" | "c" | "edges"; axis?: "v" | "h"; gap?: Ink; /** opens only so far (0 to 0.9), waits `hold` frames and shuts again */ peek?: number; hold?: number; /** only these slats turn, counted from 0; for a peek */ slats?: number[]; /** no slats, a hard cut */ cut?: boolean };
 export type Move = { at: number; x?: number; y?: number; s?: number; rot?: number; ride?: number; w?: number; h?: number; r?: number; len?: number; curve?: Curve };
 export type Sheet = { id: string; color?: Ink; swap?: Record<Ink, Ink>; act?: string; keys: Move[] };
-export type Run = { id: string; color: Ink; w: number; pts: P2[]; r?: number; act?: string; keys: { at: number; head?: number; tail?: number; len?: number; curve?: Curve }[] };
+export type Run = { id: string; color: Ink; w: number; pts: P2[]; r?: number; act?: string; keys: { at: number; head?: number; tail?: number; len?: number; curve?: Curve }[]; /** made by bundle({ swing }) */ swing?: { mid: P2[]; o: number; r: number; keys: SwingKey[] } };
+/** `to`: degrees the last leg has turned out of the first one, right is positive; `reach`: length of the last leg */
+export type SwingKey = { at: number; to?: number; reach?: number; len?: number; curve?: Curve };
 export type Say = {
   say: string; x?: number; y?: number; size?: number; align?: "c" | "l" | "r";
   /** first and last frame; without `out` it stays */
@@ -110,6 +112,18 @@ const edgesAt = (act: Act, f: number) => {
 };
 
 /** A run as points every few pixels with direction; exact arcs of radius r in its corners. */
+const offset = (P: P2[], o: number): P2[] => P.map((p, k): P2 => {
+  const d = (a: P2, c: P2): P2 => { const l = Math.hypot(c[0] - a[0], c[1] - a[1]); return [(c[0] - a[0]) / l, (c[1] - a[1]) / l]; };
+  const u = k ? d(P[k - 1]!, p) : d(p, P[1]!), v = k < P.length - 1 ? d(p, P[k + 1]!) : u, z = 1 + u[0] * v[0] + u[1] * v[1];
+  return [p[0] + ((-u[1] - v[1]) / z) * o, p[1] + ((u[0] + v[0]) / z) * o];
+});
+const swung = (q: Run, f: number): Run => {
+  if (!q.swing) return q;
+  const { mid, o, r, keys } = q.swing, [a, c, e] = mid as [P2, P2, P2], l = Math.hypot(c[0] - a[0], c[1] - a[1]), u: P2 = [(c[0] - a[0]) / l, (c[1] - a[1]) / l];
+  const deg = track(keys, "to", 0, f, "hand"), reach = track(keys, "reach", Math.hypot(e[0] - c[0], e[1] - c[1]), f, "hand"), t = (deg * Math.PI) / 180;
+  const last: P2 = [c[0] + reach * (u[0] * Math.cos(t) - u[1] * Math.sin(t)), c[1] + reach * (u[0] * Math.sin(t) + u[1] * Math.cos(t))];
+  return { ...q, pts: offset([a, c, last], o), r: r - o * Math.sign(deg) };
+};
 export type Rail = { pts: P2[]; dir: P2[]; at: number[]; length: number };
 const rails = new WeakMap<Run, Rail>();
 export const railOf = (run: Run): Rail => {
@@ -221,8 +235,8 @@ export const solve = (film: Film, name: string, f: number): State => {
     if (cut) { add(b.id + ":under", under!, "under", -far, Math.min(lo, hi)); add(b.id + ":under", under!, "under", Math.max(lo, hi), far); }
   });
   const runs: Record<string, Rail> = {};
-  for (const q of film.runs ?? []) {
-    const rail = railOf(q); runs[q.id] = rail;
+  for (const q0 of film.runs ?? []) {
+    const q = swung(q0, f), rail = railOf(q); runs[q.id] = rail;
     if ((q.act ?? film.acts[0]!.name) !== name) continue;
     const head = track(q.keys, "head", 0, f, "even") * rail.length, tail = track(q.keys, "tail", 0, f, "even") * rail.length;
     if (head - tail < 0.5 || f < (q.keys[0]?.at ?? 0)) continue;
@@ -322,19 +336,13 @@ export const equal = (ids: string[], total = FW): Record<string, number> => Obje
 /** One band wide, the others slim: the accordion. */
 export const peak = (ids: string[], open: string, slim = 72, total = FW): Record<string, number> => { if (!ids.includes(open)) throw new Error(`peak: "${open}" is not one of ${ids.join(", ")}`); return Object.fromEntries(ids.map((id) => [id, id === open ? total - slim * (ids.length - 1) : slim])); };
 /** Runs side by side round the same corners. `pts` is the middle line of the whole bundle, r the radius of that middle line. */
-export const bundle = (b: { id: string; colors: Ink[]; w: number; pts: P2[]; r: number; keys: Run["keys"]; act?: string; stagger?: number }): Run[] => b.colors.map((color, i) => {
+export const bundle = (b: { id: string; colors: Ink[]; w: number; pts: P2[]; r: number; keys: Run["keys"]; act?: string; stagger?: number; /** the leg after the corner turns; with this `pts` are the straight or bent start */ swing?: SwingKey[] }): Run[] => b.colors.map((color, i) => {
   const o = (i - (b.colors.length - 1) / 2) * b.w, P = b.pts;
-  let sum = 0;
-  const pts = P.map((p, k): P2 => {
-    const d = (a: P2, c: P2): P2 => { const l = Math.hypot(c[0] - a[0], c[1] - a[1]); return [(c[0] - a[0]) / l, (c[1] - a[1]) / l]; };
-    const u = k ? d(P[k - 1]!, p) : d(p, P[1]!), v = k < P.length - 1 ? d(p, P[k + 1]!) : u, z = 1 + u[0] * v[0] + u[1] * v[1];
-    return [p[0] + ((-u[1] - v[1]) / z) * o, p[1] + ((u[0] + v[0]) / z) * o];
-  });
-  if (P.length === 3) { const [a, c, e] = P as [P2, P2, P2]; sum = Math.sign((c[0] - a[0]) * (e[1] - c[1]) - (c[1] - a[1]) * (e[0] - c[0])); }
-  else if (P.length > 3) throw new Error("bundle: one corner (three points)");
-  const r = b.r - o * sum;
-  if (r < b.w / 2) throw new Error(`bundle "${b.id}": r ${b.r} is too small for ${b.colors.length} bands of ${b.w}; take at least ${(b.colors.length * b.w) / 2}`);
-  return { id: `${b.id}${i}`, color, w: b.w, pts, r, act: b.act, keys: b.keys.map((k) => ({ ...k, at: k.at + i * (b.stagger ?? 0) })) };
+  if (P.length > 3 || (b.swing && P.length !== 3)) throw new Error(`bundle "${b.id}": give two points, or three with one corner`);
+  const [a, c, e] = P as [P2, P2, P2], sum = e ? Math.sign((c[0] - a[0]) * (e[1] - c[1]) - (c[1] - a[1]) * (e[0] - c[0])) : 0, r = b.r - o * sum;
+  if (b.r < ((b.colors.length + 1) * b.w) / 2 - b.w / 2 + 1) throw new Error(`bundle "${b.id}": r ${b.r} is too small for ${b.colors.length} bands of ${b.w}; take more than ${(b.colors.length * b.w) / 2}`);
+  const pts = offset(P, o);
+  return { id: `${b.id}${i}`, color, w: b.w, pts, r, act: b.act, ...(b.swing ? { swing: { mid: P, o, r: b.r, keys: b.swing } } : {}), keys: b.keys.map((k) => ({ ...k, at: k.at + i * (b.stagger ?? 0) })) };
 });
 /** Bands that shrink into the stems of a word. Gives the layout `w` for bands `ground0 line0 ground1 line1 .. groundN` and the `spans` for the lines. */
 export const intoStems = (list: Stem[], grounds: string[], lines: string[], at: number, len = 16, stagger = 1): { w: Record<string, number>; spans: Span[] } => {

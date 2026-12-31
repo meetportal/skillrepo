@@ -89,6 +89,8 @@ Use each once. The signature needs one of the first five.
 | Bar across that inverts | crossed, checked | 14 | `sheets` with `swap` |
 | Sheets rise side by side | a new start | 15, 3 apart | three `sheets` with `color` |
 | Load on a track | runs, waits | 26 plus drift | say with `on`, `keys`, `plate` |
+| Straight lines swing round the corner | the same lines, another goal | 20 to 24 | `bundle` with `swing` |
+| Shutter keeps them waiting | held, they knock twice, the second time weaker | 26, then still | `blinds` with `slats`, a `sheet` of the shutter's colour in the act behind it |
 | Word runs along the bend | on its way | 30 to 40 | `on: "<run>"`, `ride` |
 | Gap runs up a band | one at a time | 30 to 70 | `marks` in the ground colour |
 | Diagonal stop | a tilt, haste | 18 | `turns` to 45 |
@@ -148,7 +150,7 @@ tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>  
 # after a change of sound only: the same line with `encode` at the end
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
 .venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4
-ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=170:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg   # from a final: scale=170:-1:in_color_matrix=bt709
+ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=170:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg   # from a final: scale=170:-1:in_color_matrix=bt709,format=rgb24
 .venv/bin/python tools/flicker_test.py --quick                                              # the limits above, measured again
 ```
 Exit code 1 of a check means a line that starts with FAULT.
@@ -176,7 +178,7 @@ export const film: Film = {
 - **shifts** `{ band, at, by, len, stagger }`: moves the `blend: ["plum", "clay"]` of one band or a list of bands along them by px.
 - **blinds** `{ at, to, n, len, stagger, from, axis, gap, peek, hold, slats, cut }`. `to` is the act on the back. `from` `l` `r` `c` `edges`. `gap` is the colour seen between slats that stand on edge. `peek` 0 to 0.9 opens so far, waits `hold` frames and shuts; `slats: [2]` moves only these. `cut: true` changes the act at once.
 - **sheets** `{ id, act, color | swap, keys: [{ at, x, y, w, h, len }] }`: a band across the others. `swap: { plum: "mint", mint: "plum" }` exchanges colours in its area.
-- **runs** `{ id, act, color, w, pts, r, keys: [{ at, head, tail, len, curve }] }`: a band along a path with round corners, `head` and `tail` 0 to 1 of its length. `...bundle({ id, act, colors, w, pts, r, keys, stagger })` lays several side by side round one corner; the runs are called id0, id1.
+- **runs** `{ id, act, color, w, pts, r, keys: [{ at, head, tail, len, curve }] }`: a band along a path with round corners, `head` and `tail` 0 to 1 of its length. `...bundle({ id, act, colors, w, pts, r, keys, stagger })` lays several side by side round one corner; the runs are called id0, id1. With `swing: [{ at, to: 90, reach: 700, len: 24 }]` and three points the leg after the corner turns like a switch: `to` degrees out of the straight, right is positive, `reach` its new length; start with three points in one line.
 - **says** `{ say, x, y, size, align, in, out, ... }`. `y` is the first baseline, `\n` makes lines, `lead` 0.98 of the size.
   - Without `on`: stands on the frame, inverts at each edge. `color` fixes the ink. `below: true`: sheets cover it.
   - `on: "<band>"` with `side` `start` `mid` `end`: `x` counts from there; in rows `y` counts from there and `x` from the left. Cut by the band, travels with it.
