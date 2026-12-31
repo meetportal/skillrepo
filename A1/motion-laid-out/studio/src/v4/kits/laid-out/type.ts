@@ -101,3 +101,5 @@ export const fitBox = (text: string, w: number, h: number, s: Omit<Style, "size"
   r = at(r.style.wdth!, track);
   return { style: r.style, line: r.line, drop: tail ? r.line.bottom : 0, miss: Math.abs(w - r.ink) < 0.6 ? 0 : w - r.ink };
 };
+/** Sizes for words that shall share one type size: the widest gets `w` px. For `size` in things, to be laid with row(.., { down: true, edge: "start" }): `const [a, b] = sizes(["The", "wing"], 900, { font: "mona", wght: 700 })` */
+export const sizes = (words: string[], w: number, s: Omit<Style, "size">): [number, number][] => { const l = words.map((t) => layout(t, { ...s, size: 1000 })), k = w / Math.max(...l.map((q) => q.x1 - q.x0)); return l.map((q) => [(q.x1 - q.x0) * k, ((q.bottom > 90 ? q.bottom : 0) - q.top) * k]); };

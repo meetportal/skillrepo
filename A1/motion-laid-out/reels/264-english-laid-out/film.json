@@ -1,0 +1,951 @@
+{
+ "id": "264-english-laid-out",
+ "frames": 840,
+ "rest_from": 732,
+ "grounds": [
+  [
+   "#8C9AF2",
+   0
+  ]
+ ],
+ "texts": [
+  {
+   "say": "The Blast",
+   "in": 52,
+   "out": 96,
+   "box": [
+    261,
+    917,
+    670,
+    993
+   ],
+   "size": 104
+  },
+  {
+   "say": "Cold email on one domain",
+   "in": 52,
+   "out": 114,
+   "box": [
+    261,
+    1039,
+    717,
+    1072
+   ],
+   "size": 44
+  },
+  {
+   "say": "Spam",
+   "in": 192,
+   "out": 285,
+   "box": [
+    230,
+    1073,
+    850,
+    1295
+   ],
+   "size": 245
+  },
+  {
+   "say": "The Blast",
+   "in": 255,
+   "out": 285,
+   "box": [
+    261,
+    921,
+    670,
+    998
+   ],
+   "size": 104
+  },
+  {
+   "say": "The",
+   "in": 308,
+   "out": 367,
+   "box": [
+    111,
+    589,
+    529,
+    783
+   ],
+   "size": 263
+  },
+  {
+   "say": "modern",
+   "in": 308,
+   "out": 368,
+   "box": [
+    100,
+    820,
+    980,
+    1014
+   ],
+   "size": 263
+  },
+  {
+   "say": "wing",
+   "in": 308,
+   "out": 369,
+   "box": [
+    111,
+    1052,
+    648,
+    1291
+   ],
+   "size": 263
+  },
+  {
+   "say": "yourbrand.com",
+   "in": 379,
+   "out": 487,
+   "box": [
+    145,
+    310,
+    935,
+    418
+   ],
+   "size": 120
+  },
+  {
+   "say": "getyourbrand.com",
+   "in": 392,
+   "out": 487,
+   "box": [
+    183,
+    661,
+    897,
+    743
+   ],
+   "size": 90
+  },
+  {
+   "say": "tryyourbrand.com",
+   "in": 400,
+   "out": 449,
+   "box": [
+    191,
+    933,
+    889,
+    1014
+   ],
+   "size": 90
+  },
+  {
+   "say": "yourbrand.co",
+   "in": 408,
+   "out": 447,
+   "box": [
+    283,
+    1205,
+    797,
+    1286
+   ],
+   "size": 90
+  },
+  {
+   "say": "tryyourbrand.com",
+   "in": 452,
+   "out": 487,
+   "box": [
+    191,
+    933,
+    889,
+    1014
+   ],
+   "size": 90
+  },
+  {
+   "say": "yourbrand.co",
+   "in": 456,
+   "out": 487,
+   "box": [
+    283,
+    1205,
+    797,
+    1286
+   ],
+   "size": 90
+  },
+  {
+   "say": "A reply",
+   "in": 559,
+   "out": 596,
+   "box": [
+    261,
+    1053,
+    570,
+    1146
+   ],
+   "size": 109
+  },
+  {
+   "say": "Please, no touching.",
+   "in": 568,
+   "out": 596,
+   "box": [
+    245,
+    364,
+    841,
+    428
+   ],
+   "size": 70
+  },
+  {
+   "say": "Cold email, its own domain",
+   "in": 612,
+   "out": 840,
+   "box": [
+    129,
+    1724,
+    595,
+    1763
+   ],
+   "size": 44
+  },
+  {
+   "say": "Please, no touching.",
+   "in": 612,
+   "out": 766,
+   "box": [
+    115,
+    906,
+    711,
+    969
+   ],
+   "size": 70
+  },
+  {
+   "say": "Mailinfra",
+   "in": 612,
+   "out": 840,
+   "box": [
+    72,
+    278,
+    1008,
+    466
+   ],
+   "size": 252
+  },
+  {
+   "say": "Start free.",
+   "in": 696,
+   "out": 840,
+   "box": [
+    147,
+    511,
+    665,
+    603
+   ],
+   "size": 124
+  },
+  {
+   "say": "Pay only when it works.",
+   "in": 696,
+   "out": 840,
+   "box": [
+    147,
+    658,
+    757,
+    717
+   ],
+   "size": 66
+  },
+  {
+   "say": "mailinfra.co",
+   "in": 732,
+   "out": 840,
+   "box": [
+    320,
+    781,
+    760,
+    845
+   ],
+   "size": 90
+  },
+  {
+   "say": "Please touch.",
+   "in": 772,
+   "out": 840,
+   "box": [
+    153,
+    916,
+    667,
+    983
+   ],
+   "size": 90
+  }
+ ],
+ "bed": [
+  {
+   "from": 0,
+   "to": 280,
+   "chord": [
+    "D2",
+    "A2",
+    "F3"
+   ],
+   "db": -38,
+   "fade": 24,
+   "fall": 14
+  },
+  {
+   "from": 284,
+   "to": 520,
+   "chord": [
+    "F2",
+    "C3",
+    "A3"
+   ],
+   "db": -39,
+   "fade": 30,
+   "fall": 16
+  },
+  {
+   "from": 590,
+   "to": 840,
+   "chord": [
+    "F2",
+    "C3",
+    "G3",
+    "A3"
+   ],
+   "db": -37,
+   "fade": 40,
+   "fall": 30
+  }
+ ],
+ "sounds": [
+  {
+   "f": 5,
+   "s": "slide",
+   "len": 10,
+   "db": -30
+  },
+  {
+   "f": 17,
+   "s": "set_paper",
+   "note": "D3",
+   "db": -24
+  },
+  {
+   "f": 56,
+   "s": "set_paper",
+   "note": "D3",
+   "db": -19,
+   "pan": 0
+  },
+  {
+   "f": 95,
+   "s": "set_paper",
+   "note": "A3",
+   "db": -22,
+   "pan": 0.49
+  },
+  {
+   "f": 97,
+   "s": "set_paper",
+   "note": "F3",
+   "db": -23,
+   "pan": 0.17
+  },
+  {
+   "f": 99,
+   "s": "set_paper",
+   "note": "C4",
+   "db": -24,
+   "pan": -0.17
+  },
+  {
+   "f": 101,
+   "s": "set_paper",
+   "note": "D4",
+   "db": -24,
+   "pan": -0.03
+  },
+  {
+   "f": 103,
+   "s": "set_paper",
+   "note": "D3",
+   "db": -24,
+   "pan": -0.32
+  },
+  {
+   "f": 105,
+   "s": "set_paper",
+   "note": "A3",
+   "db": -24,
+   "pan": -0.38
+  },
+  {
+   "f": 107,
+   "s": "set_paper",
+   "note": "F3",
+   "db": -24,
+   "pan": 0.35
+  },
+  {
+   "f": 109,
+   "s": "set_paper",
+   "note": "C4",
+   "db": -24,
+   "pan": -0.05
+  },
+  {
+   "f": 111,
+   "s": "set_paper",
+   "note": "D4",
+   "db": -24,
+   "pan": 0.16
+  },
+  {
+   "f": 113,
+   "s": "set_paper",
+   "note": "D3",
+   "db": -24,
+   "pan": 0.22
+  },
+  {
+   "f": 115,
+   "s": "set_paper",
+   "note": "A3",
+   "db": -24,
+   "pan": 0.08
+  },
+  {
+   "f": 117,
+   "s": "set_paper",
+   "note": "F3",
+   "db": -24,
+   "pan": -0.17
+  },
+  {
+   "f": 119,
+   "s": "set_paper",
+   "note": "C4",
+   "db": -24,
+   "pan": -0.46
+  },
+  {
+   "f": 121,
+   "s": "set_paper",
+   "note": "D4",
+   "db": -24,
+   "pan": 0.42
+  },
+  {
+   "f": 123,
+   "s": "set_paper",
+   "note": "D3",
+   "db": -24,
+   "pan": 0.36
+  },
+  {
+   "f": 125,
+   "s": "set_paper",
+   "note": "A3",
+   "db": -24,
+   "pan": -0.47
+  },
+  {
+   "f": 127,
+   "s": "set_paper",
+   "note": "F3",
+   "db": -24,
+   "pan": 0.44
+  },
+  {
+   "f": 129,
+   "s": "set_paper",
+   "note": "C4",
+   "db": -24,
+   "pan": 0.38
+  },
+  {
+   "f": 131,
+   "s": "set_paper",
+   "note": "D4",
+   "db": -24,
+   "pan": 0.2
+  },
+  {
+   "f": 133,
+   "s": "set_paper",
+   "note": "D3",
+   "db": -24,
+   "pan": -0.34
+  },
+  {
+   "f": 135,
+   "s": "set_paper",
+   "note": "A3",
+   "db": -24,
+   "pan": -0.2
+  },
+  {
+   "f": 137,
+   "s": "set_paper",
+   "note": "F3",
+   "db": -23,
+   "pan": -0.43
+  },
+  {
+   "f": 139,
+   "s": "set_paper",
+   "note": "C4",
+   "db": -22,
+   "pan": 0.25
+  },
+  {
+   "f": 167,
+   "s": "set_paper",
+   "note": "D4",
+   "db": -20,
+   "pan": -0.08
+  },
+  {
+   "f": 174,
+   "s": "slide",
+   "len": 18,
+   "db": -25
+  },
+  {
+   "f": 188,
+   "s": "set_paper",
+   "note": "D3",
+   "db": -21,
+   "pan": 0
+  },
+  {
+   "f": 237,
+   "s": "set_paper",
+   "note": "A3",
+   "db": -25,
+   "pan": 0
+  },
+  {
+   "f": 238,
+   "s": "set_paper",
+   "note": "F3",
+   "db": -26,
+   "pan": -0.01
+  },
+  {
+   "f": 239,
+   "s": "set_paper",
+   "note": "C4",
+   "db": -26,
+   "pan": -0.01
+  },
+  {
+   "f": 240,
+   "s": "set_paper",
+   "note": "D4",
+   "db": -26,
+   "pan": 0
+  },
+  {
+   "f": 241,
+   "s": "set_paper",
+   "note": "D3",
+   "db": -26,
+   "pan": 0
+  },
+  {
+   "f": 242,
+   "s": "set_paper",
+   "note": "A3",
+   "db": -26,
+   "pan": 0
+  },
+  {
+   "f": 243,
+   "s": "set_paper",
+   "note": "F3",
+   "db": -26,
+   "pan": 0.01
+  },
+  {
+   "f": 244,
+   "s": "set_paper",
+   "note": "C4",
+   "db": -26,
+   "pan": 0.01
+  },
+  {
+   "f": 245,
+   "s": "set_paper",
+   "note": "D4",
+   "db": -26,
+   "pan": 0.01
+  },
+  {
+   "f": 246,
+   "s": "set_paper",
+   "note": "D3",
+   "db": -26,
+   "pan": 0.01
+  },
+  {
+   "f": 247,
+   "s": "set_paper",
+   "note": "A3",
+   "db": -26,
+   "pan": -0.01
+  },
+  {
+   "f": 248,
+   "s": "set_paper",
+   "note": "F3",
+   "db": -26,
+   "pan": 0
+  },
+  {
+   "f": 249,
+   "s": "set_paper",
+   "note": "C4",
+   "db": -26,
+   "pan": 0.01
+  },
+  {
+   "f": 250,
+   "s": "set_paper",
+   "note": "D4",
+   "db": -26,
+   "pan": 0
+  },
+  {
+   "f": 251,
+   "s": "set_paper",
+   "note": "D3",
+   "db": -26,
+   "pan": 0.01
+  },
+  {
+   "f": 252,
+   "s": "set_paper",
+   "note": "A3",
+   "db": -26,
+   "pan": 0.01
+  },
+  {
+   "f": 253,
+   "s": "set_paper",
+   "note": "F3",
+   "db": -26,
+   "pan": -0.01
+  },
+  {
+   "f": 254,
+   "s": "set_paper",
+   "note": "C4",
+   "db": -26,
+   "pan": 0.01
+  },
+  {
+   "f": 255,
+   "s": "set_paper",
+   "note": "D4",
+   "db": -26,
+   "pan": 0
+  },
+  {
+   "f": 256,
+   "s": "set_paper",
+   "note": "D3",
+   "db": -26,
+   "pan": 0
+  },
+  {
+   "f": 257,
+   "s": "set_paper",
+   "note": "A3",
+   "db": -26,
+   "pan": 0
+  },
+  {
+   "f": 258,
+   "s": "set_paper",
+   "note": "F3",
+   "db": -26,
+   "pan": -0.01
+  },
+  {
+   "f": 259,
+   "s": "set_paper",
+   "note": "C4",
+   "db": -26,
+   "pan": 0
+  },
+  {
+   "f": 260,
+   "s": "set_paper",
+   "note": "D4",
+   "db": -26,
+   "pan": -0.01
+  },
+  {
+   "f": 261,
+   "s": "set_paper",
+   "note": "D3",
+   "db": -25,
+   "pan": -0.01
+  },
+  {
+   "f": 262,
+   "s": "set_paper",
+   "note": "A3",
+   "db": -24,
+   "pan": 0
+  },
+  {
+   "f": 270,
+   "s": "thud",
+   "note": "D2",
+   "db": -14
+  },
+  {
+   "f": 298,
+   "s": "air",
+   "len": 30,
+   "db": -26
+  },
+  {
+   "f": 376,
+   "s": "set_stone",
+   "note": "F3",
+   "db": -19,
+   "pan": 0
+  },
+  {
+   "f": 388,
+   "s": "set_stone",
+   "note": "C4",
+   "db": -20,
+   "pan": 0
+  },
+  {
+   "f": 396,
+   "s": "set_stone",
+   "note": "D4",
+   "db": -20,
+   "pan": 0
+  },
+  {
+   "f": 404,
+   "s": "set_stone",
+   "note": "D3",
+   "db": -20,
+   "pan": 0
+  },
+  {
+   "f": 456,
+   "s": "set_paper",
+   "note": "A3",
+   "db": -27,
+   "pan": -0.38
+  },
+  {
+   "f": 457,
+   "s": "set_paper",
+   "note": "F3",
+   "db": -28,
+   "pan": -0.08
+  },
+  {
+   "f": 458,
+   "s": "set_paper",
+   "note": "C4",
+   "db": -28,
+   "pan": 0.23
+  },
+  {
+   "f": 459,
+   "s": "set_paper",
+   "note": "D4",
+   "db": -29,
+   "pan": 0.45
+  },
+  {
+   "f": 460,
+   "s": "set_paper",
+   "note": "D3",
+   "db": -29,
+   "pan": -0.45
+  },
+  {
+   "f": 461,
+   "s": "set_paper",
+   "note": "A3",
+   "db": -28,
+   "pan": -0.23
+  },
+  {
+   "f": 462,
+   "s": "set_paper",
+   "note": "F3",
+   "db": -28,
+   "pan": 0.08
+  },
+  {
+   "f": 463,
+   "s": "set_paper",
+   "note": "C4",
+   "db": -28,
+   "pan": 0.38
+  },
+  {
+   "f": 464,
+   "s": "set_paper",
+   "note": "D4",
+   "db": -28,
+   "pan": -0.38
+  },
+  {
+   "f": 465,
+   "s": "set_paper",
+   "note": "D3",
+   "db": -28,
+   "pan": -0.08
+  },
+  {
+   "f": 466,
+   "s": "set_paper",
+   "note": "A3",
+   "db": -28,
+   "pan": 0.23
+  },
+  {
+   "f": 467,
+   "s": "set_paper",
+   "note": "F3",
+   "db": -28,
+   "pan": 0.45
+  },
+  {
+   "f": 475,
+   "s": "set_china",
+   "note": "C4",
+   "db": -19,
+   "pan": 0
+  },
+  {
+   "f": 499,
+   "s": "air",
+   "len": 28,
+   "db": -28
+  },
+  {
+   "f": 530,
+   "s": "rim",
+   "db": -18
+  },
+  {
+   "f": 531,
+   "s": "slide",
+   "len": 8,
+   "db": -24
+  },
+  {
+   "f": 560,
+   "s": "set_paper",
+   "note": "A3",
+   "db": -20
+  },
+  {
+   "f": 571,
+   "s": "set_stone",
+   "note": "D4",
+   "db": -21,
+   "pan": 0
+  },
+  {
+   "f": 606,
+   "s": "air",
+   "len": 26,
+   "db": -29
+  },
+  {
+   "f": 607,
+   "s": "set_stone",
+   "note": "D3",
+   "db": -19,
+   "pan": 0.02
+  },
+  {
+   "f": 642,
+   "s": "set_paper",
+   "note": "A3",
+   "db": -23,
+   "pan": 0.38
+  },
+  {
+   "f": 647,
+   "s": "set_paper",
+   "note": "F3",
+   "db": -22,
+   "pan": 0.38
+  },
+  {
+   "f": 652,
+   "s": "set_paper",
+   "note": "C4",
+   "db": -24,
+   "pan": 0.38
+  },
+  {
+   "f": 657,
+   "s": "set_paper",
+   "note": "D4",
+   "db": -24,
+   "pan": 0.38
+  },
+  {
+   "f": 662,
+   "s": "set_paper",
+   "note": "D3",
+   "db": -23,
+   "pan": 0.38
+  },
+  {
+   "f": 692,
+   "s": "set_paper",
+   "note": "A3",
+   "db": -19,
+   "pan": 0
+  },
+  {
+   "f": 728,
+   "s": "set_stone",
+   "note": "F3",
+   "db": -20,
+   "pan": 0
+  },
+  {
+   "f": 771,
+   "s": "air",
+   "len": 12,
+   "db": -28
+  },
+  {
+   "f": 777,
+   "s": "set_stone",
+   "note": "F3",
+   "db": -15
+  },
+  {
+   "f": 802,
+   "s": "click",
+   "db": -18
+  },
+  {
+   "f": 805,
+   "s": "rim",
+   "db": -18
+  },
+  {
+   "f": 806,
+   "s": "slide",
+   "len": 7,
+   "db": -26
+  }
+ ]
+}

@@ -30,13 +30,13 @@ const Face: FC<{ film: Film; id: string; back: boolean; ground: string; flat?: s
   return <><g transform={lie}><Art d={d.drawing!} c={c} /></g>{d.lines.map((l, i) => <g key={i} fill={colorOf(film, l.color, "ink")} transform={`translate(${l.x} ${l.y})`}>{l.line.glyphs.map((g) => <path key={g.i} d={g.d} transform={`translate(${g.x} 0)`} />)}</g>)}</>;
 };
 
-/** One thing with its shadow at a pose. Words have no shadow while they lie. */
+/** One thing with its shadow at a pose. Wide things turn over their long edge, others like a page. Words have no shadow while they lie. */
 export const Piece: FC<{ film: Film; id: string; pose: Pose; ground: string; shade: string; children?: ReactNode }> = ({ film, id, pose: p, ground, shade }) => {
   const uid = "p" + useId().replace(/[^a-z0-9]/gi, ""), t = film.things[id]!, [w, h] = homeOf(film, id), half = Math.cos(p.turn * Math.PI), back = half < 0, sx = Math.max(0.02, Math.abs(half));
-  const s = p.s * (1 + p.lift * 0.00055), up = p.lift + (1 - sx) * w * 0.3, [dx, dy, o] = shadowOf(up, p.s), op = (film.look.shadow ?? 0.2) * o;
+  const s = p.s * (1 + p.lift * 0.00055), up = p.lift + (1 - sx) * Math.min(w, h) * 0.5, [dx, dy, o] = shadowOf(up, p.s), op = (film.look.shadow ?? 0.2) * o;
   // standing on its edge: only a strip of 9 px is seen, hinged on the left side, with a long shadow
   const stand = 1 - p.flat, fx = Math.max(9 / w, p.flat), hinge = `translate(${-w / 2} 0) scale(${fx} 1) translate(${w / 2} 0)`;
-  const body = (flat?: string) => <g transform={`${stand > 0.001 ? hinge : ""} scale(${sx} 1) translate(${-w / 2} ${-h / 2})`}><Face film={film} id={id} back={back} ground={ground} flat={flat} /></g>;
+  const body = (flat?: string) => <g transform={`${stand > 0.001 ? hinge : ""} scale(${w > h * 1.05 ? `1 ${sx}` : `${sx} 1`}) translate(${-w / 2} ${-h / 2})`}><Face film={film} id={id} back={back} ground={ground} flat={flat} /></g>;
   const at = (x: number, y: number) => `translate(${x} ${y}) rotate(${p.rot}) scale(${s})`;
   const none = t.noShadow || (t.word !== undefined && up < 1), long = stand > 0.001 ? stand * w * 0.55 : 0;
   if (p.peel > 0.001) return <Peeled uid={uid} w={w} h={h} at={at} p={p} op={op} shade={shade} body={body} under={tint(film.look.paper, film.look.ink, 0.06)} sil={drawnOf(film, id).drawing!.sil} />;

@@ -66,22 +66,24 @@ const px = (s: Span, c: [number, number], g: number): [number, number] => [s[0] 
 const thingOf = (film: Film, id: string) => { const t = film.things[id]; if (!t) throw new Error(`no thing "${id}" in things: ${Object.keys(film.things).join(", ")}`); if (!t.kind && t.word === undefined) throw new Error(`thing "${id}" needs a kind or a word`); if (t.kind) kindOf(t.kind); return t; };
 /** things with print are drawn anew at any size; others keep their form and are turned as a whole */
 export const carriesPrint = (t: Thing) => t.word !== undefined || !!t.say || ["sign", "card", "tile", "sticker", "seal", "tag", "ticket"].includes(t.kind ?? "");
+/** while the home size of a thing is looked up, lays are only tried out and not kept */
+let probing = 0;
 const need = (film: Film, id: string): Need => {
   const t = thingOf(film, id);
-  return { id, turns: t.turns ?? !carriesPrint(t), get span() { const s = t.span ?? (t.kind ? kindOf(t.kind).span : undefined); if (!s) throw new Error(`the word "${id}" needs a span, for example span: [4, 1], to be laid by pack, insert, row or heap`); return s; }, size: (c, g) => { const base = t.size ?? (t.span ? px(t.span, c, g) : undefined); if (base) return base; if (t.word !== undefined) return homeOf(film, id); return px(kindOf(t.kind!).span, c, g); } };
+  return { id, turns: t.turns ?? !carriesPrint(t), get span() { const s = t.span ?? (t.kind ? kindOf(t.kind).span : undefined); if (!s) throw new Error(`the word "${id}" needs a span, for example span: [4, 1], to be laid by pack, insert, row or heap`); return s; }, size: (c, g) => { const base = t.size ?? (t.span ? px(t.span, c, g) : undefined); if (base) return base; if (!probing) return homeOf(film, id); return t.word !== undefined ? [1, 1] : px(kindOf(t.kind!).span, c, g); } };
 };
 export const layOf = (film: Film, name: string): Laid => {
   let m = lays.get(film); if (!m) lays.set(film, (m = new Map()));
   let l = m.get(name); if (l) return l;
   const make = film.lays[name]; if (!make) throw new Error(`no lay "${name}" in lays: ${Object.keys(film.lays).join(", ")}`);
-  l = make({ need: (id) => need(film, id), lay: (n) => layOf(film, n), grid: film.grid ?? {} }); m.set(name, l); return l;
+  l = make({ need: (id) => need(film, id), lay: (n) => layOf(film, n), grid: film.grid ?? {} }); if (!probing) m.set(name, l); return l;
 };
 /** Size a thing is drawn at. Order: `size`, `span`, its cells in the first grid lay, the span of its kind. */
 export const homeOf = (film: Film, id: string): [number, number] => {
   let m = homes.get(film); if (!m) homes.set(film, (m = new Map()));
   const hit = m.get(id); if (hit) return hit;
   const t = thingOf(film, id), [c, g] = cellGap(film); let r: [number, number] | undefined = t.size ?? (t.span ? px(t.span, c, g) : undefined);
-  if (!r) for (const [n, l] of Object.entries(film.lays)) { let d: Laid; try { d = l({ need: (k) => (k === id && t.word !== undefined ? { id, span: [1, 1], turns: false, size: () => [1, 1] } : need(film, k)), lay: (q) => layOf(film, q), grid: film.grid ?? {} }); } catch { continue; } void n; const s = d.kind === "grid" ? d.slots[id] : undefined; if (s) { r = [s.w, s.h]; break; } }
+  if (!r) for (const [n, l] of Object.entries(film.lays)) { let d: Laid; probing++; try { d = l({ need: (k) => (k === id && t.word !== undefined ? { id, span: [1, 1], turns: false, size: () => [1, 1] } : need(film, k)), lay: (q) => layOf(film, q), grid: film.grid ?? {} }); } catch { continue; } finally { probing--; } void n; const s = d.kind === "grid" ? d.slots[id] : undefined; if (s) { r = [s.w, s.h]; break; } }
   if (!r) { if (!t.kind) throw new Error(`the word "${id}" lies in no grid lay and has no span or size`); r = px(kindOf(t.kind).span, c, g); }
   m.set(id, r); return r;
 };
@@ -143,10 +145,10 @@ export const stepsOf = (film: Film, id: string): Step[] => {
   return m.get(id) ?? [];
 };
 const build = (film: Film) => {
-  const all = Object.keys(film.things), m = new Map<string, Step[]>(all.map((k) => [k, []])), at: Record<string, Slot | undefined> = {}, dirty = new Set<string>();
+  const all = Object.keys(film.things), m = new Map<string, Step[]>(all.map((k) => [k, []])), at: Record<string, Slot | undefined> = {}, dirty = new Set<string>(), offs: Record<string, Record<string, number>> = {};
   const acts = [...film.acts], events = [...acts.map((a) => ({ f: a.at, a })), ...(film.moves ?? []).map((v) => ({ f: v.at, v })), ...(film.sweeps ?? []).map((w) => ({ f: w.at, w }))].sort((x, y) => x.f - y.f);
   for (const e of events) {
-    if ("v" in e && e.v) { const v = e.v, ids = [v.id].flat(); ids.forEach((id, i) => { if (!m.has(id)) throw new Error(`move at ${v.at}: no thing "${id}"`); const s = v.at + i * (v.step ?? 0); m.get(id)!.push({ k: "move", at: s, end: s + (v.len ?? 12), move: v }); if (!v.back) dirty.add(id); }); continue; }
+    if ("v" in e && e.v) { const v = e.v, ids = [v.id].flat(); ids.forEach((id, i) => { if (!m.has(id)) throw new Error(`move at ${v.at}: no thing "${id}"`); const s = v.at + i * (v.step ?? 0); m.get(id)!.push({ k: "move", at: s, end: s + (v.len ?? 12), move: v }); if (!v.back) { const o = (offs[id] ??= {}); for (const k of Object.keys(ZERO) as (keyof Off)[]) if (v[k] !== undefined) o[k] = v[k]! - ZERO[k]; if (Object.entries(o).some(([k, q]) => k !== "turn" && Math.abs(q) > 1e-6)) dirty.add(id); else dirty.delete(id); } }); continue; }
     if ("w" in e && e.w) { const w = e.w; for (const id of w.ids ?? all) if (at[id] || id === w.tool) { m.get(id)!.push({ k: "sweep", at: w.at, end: w.at + (w.len ?? 24), sweep: w }); dirty.add(id); if (w.to === undefined) at[id] = undefined; } if (w.tool && !m.get(w.tool)!.some((s) => s.k === "sweep" && s.sweep === w)) m.get(w.tool)!.push({ k: "sweep", at: w.at, end: w.at + (w.len ?? 24), sweep: w }); continue; }
     const a = (e as { a: Act }).a, l = layOf(film, a.lay), how = a.how ?? "slide", len = a.len ?? LEN[how], step = a.step ?? (how === "fall" ? 3 : how === "cut" ? 0 : 2);
     const same = (p?: Slot, q?: Slot) => !!p && !!q && Math.hypot(p.x - q.x, p.y - q.y) < 0.01 && p.w === q.w && p.h === q.h && p.rot === q.rot;
@@ -163,12 +165,12 @@ const build = (film: Film) => {
       const last = Math.max(a.at, ...hits.map((h) => (h.first === Infinity ? 0 : h.first)));
       hits.forEach(({ k, first }) => put(k, Math.max(a.at, (first === Infinity ? last + 2 : first) - 1), l.slots[k], false));
     } else moved.forEach((k, i) => put(k, a.at + i * step, l.slots[k], false));
-    for (const k of all) { if (l.slots[k]) { if (!same(at[k], l.slots[k]) || dirty.has(k)) dirty.delete(k); at[k] = l.slots[k]; } else at[k] = undefined; }
+    for (const k of all) { if (l.slots[k]) { if (!same(at[k], l.slots[k]) || dirty.has(k)) { dirty.delete(k); delete offs[k]; } at[k] = l.slots[k]; } else at[k] = undefined; }
   }
   for (const v of m.values()) v.sort((x, y) => x.at - y.at);
   return m;
 };
-const ZERO = { x: 0, y: 0, rot: 0, s: 1, lift: 0, flat: 1, turn: 0, peel: 0 };
+export const ZERO = { x: 0, y: 0, rot: 0, s: 1, lift: 0, flat: 1, turn: 0, peel: 0 };
 type Off = typeof ZERO;
 const near = (from: number, to: number) => from + ((((to - from) % 360) + 540) % 360) - 180;
 const sweptCache = new WeakMap<Sweep, Map<string, { x: number; y: number; r: number }>>();

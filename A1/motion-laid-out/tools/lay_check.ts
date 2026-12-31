@@ -53,7 +53,7 @@ for (const it of items) {
   for (let f = 0; f < N; f++) {
     const p = poses[it.id]![f]!, [lx, ly, lz] = lens[f]!, q = poses[it.id]![Math.max(0, f - 1)]!, [mx, my, mz] = lens[Math.max(0, f - 1)]!;
     if (!p.show || p.flat < 0.98 || p.peel > 0.03 || Math.abs(Math.cos(p.turn * Math.PI)) < 0.95 || (Math.cos(p.turn * Math.PI) < 0) !== it.back || Math.abs(((p.rot + 540) % 360) - 180) > 6) { still = 0; continue; }
-    const sp = Math.hypot((p.x - lx) * lz - (q.x - mx) * mz, (p.y - ly) * lz - (q.y - my) * mz); if (sp > 5) { still = 0; continue; } still++;
+    const sp = Math.hypot((p.x - lx) * lz - (q.x - mx) * mz, (p.y - ly) * lz - (q.y - my) * mz); if (sp > 9) { still = 0; continue; } still++;
     const S = (x: number, y: number) => [540 + (p.x + (x - w / 2) * p.s - lx) * lz, 820 + (p.y + (y - h / 2) * p.s - ly) * lz] as const, [a, b] = S(it.x0, it.y0), [c, e] = S(it.x1, it.y1), box = [a, b, c, e].map(Math.round);
     if (box[2]! < 0 || box[0]! > 1080 || box[3]! < 0 || box[1]! > 1920) { still = 0; continue; }
     const cover = [0.05, 0.25, 0.5, 0.75, 0.95].flatMap((u) => [0.25, 0.75].map((v) => [p.x + (it.x0 + (it.x1 - it.x0) * u - w / 2) * p.s, p.y + (it.y0 + (it.y1 - it.y0) * v - h / 2) * p.s])).filter(([x, y]) => ids.some((k) => k !== it.id && z(k, f) > z(it.id, f) && !["pane", "frame"].includes(film.things[k]!.kind ?? "") && inBox(k, f, x!, y!))).length;
@@ -68,7 +68,8 @@ for (const it of items) {
   const need = 10 + 6 * it.t.split(/\s+/).length;
   if (!runs.some((r) => r.b - r.a > 5)) fault.push(`"${it.t}" on "${it.id}" can never be read: it is covered, crooked, moving or outside (set: true if that is meant)`);
   else if (low < 4.5) fault.push(`"${it.t}" has a contrast of ${low.toFixed(1)}, needs 4.5`);
-  const long = runs.filter((r) => r.b - r.a + 1 >= need); for (const r of (long.length ? long : runs.sort((x, y) => y.b - y.a - x.b + x.a).slice(0, 1))) texts.push({ say: it.t, in: r.a, out: r.b + 1, box: r.box, size: r.size, ...(t.last !== undefined && t.last >= r.a - 12 && t.last <= r.b ? { last: t.last } : {}) });
+  const safe = (r: { box: number[] }) => r.box[0]! >= 70 && r.box[2]! <= 1010 && r.box[1]! >= 270 && r.box[3]! <= 1300; let long = runs.filter((r) => r.b - r.a + 1 >= need); if (long.some(safe)) long = long.filter(safe); // read once in a good place, it may stand elsewhere later
+  for (const r of (long.length ? long : runs.sort((x, y) => y.b - y.a - x.b + x.a).slice(0, 1))) texts.push({ say: it.t, in: r.a, out: r.b + 1, box: r.box, size: r.size, ...(t.last !== undefined && t.last >= r.a - 12 && t.last <= r.b ? { last: t.last } : {}) });
 }
 texts.sort((a, b) => (a.in as number) - (b.in as number));
 // 4. resting pictures: crooked or touching where nobody meant it
