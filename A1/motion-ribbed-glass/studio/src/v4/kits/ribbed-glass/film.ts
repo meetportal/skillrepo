@@ -19,7 +19,10 @@ export type Word = Omit<Style, "font"> & {
   far?: number; color?: string; keys?: WordKey[]; how?: How; go?: How; slip?: Slip[]; facet?: FacetKey[];
   /** printed on this pane: always crisp, x and y count from the middle of the pane */ on?: string;
   /** in front of all glass */ front?: boolean;
-  /** frame of the last spoken word */ last?: number; /** may run off the frame */ loose?: boolean; /** is never meant to be whole */ tease?: boolean;
+  /** frame of the last spoken word */ last?: number; /** may run off the frame */ loose?: boolean;
+  /** seen only inside this lens: the lens finds the word and takes it away again */ through?: string;
+  /** seen only left or right of the middle of this lens: two words on one place change along the lens as it glides over them */ side?: { lens: string; keep: "left" | "right" };
+  /** is never meant to be whole */ tease?: boolean;
 };
 export type Pane = { name: string; in?: number; out?: number; profile?: PaneState["profile"]; hinge?: "left" | "right"; /** the ribs stay where they are on the screen while the edges move */ still?: boolean; edge?: string; tint?: string; stain?: number; keys: PaneKey[] };
 export type Lens = { name: string; in?: number; out?: number; clears?: boolean; edge?: string; keys: LensKey[] };
@@ -72,16 +75,25 @@ export const boxOf = (film: Film, w: Word, f: number) => {
   const q = wordAt(film, w, f), ls = linesOf(film, w);
   return [q.x + q.s * Math.min(...ls.map((o) => o.x + o.l.x0)), q.y + q.s * Math.min(...ls.map((o) => o.y + o.l.top)), q.x + q.s * Math.max(...ls.map((o) => o.x + o.l.x1)), q.y + q.s * Math.max(...ls.map((o) => o.y + o.l.bottom))] as [number, number, number, number];
 };
+/** May a word with `through` or `side` be seen here? x, y on the screen, px the picture point that is shown there. A lens that is gone keeps the side it left on. */
+export const sightOf = (film: Film, w: Pick<Word, "through" | "side">, f: number): ((x: number, y: number, px: number) => number) | null => {
+  if (!w.through && !w.side) return null;
+  const all = film.lenses ?? [], find = (n: string) => { const q = all.find((l) => l.name === n); if (!q) throw new Error(`there is no lens "${n}"`); return q; };
+  const a = w.through ? lensesAt(film, f).find((l) => l.name === w.through) ?? null : null, q = w.side ? find(w.side.lens) : null;
+  if (w.through) find(w.through);
+  const edge = q ? (full(clamp(f, q.in ?? 0, (q.out ?? film.frames) - 1), { x: 540 }, q.keys) as unknown as { x: number }).x : 0, sign = w.side?.keep === "left" ? -1 : 1;
+  return (x, y, px) => (w.through ? (a ? clamp(a.r - Math.hypot(x - a.x, y - a.y)) : 0) : 1) * (q ? clamp(sign * (px - edge) + 0.5) : 1);
+};
 /** How broken a word is at frame f. `off`: the furthest that any part of it stands from its place, in px. `whole`: may be called whole (under 1.6 px). */
 export const breakOf = (film: Film, w: Word, f: number) => {
   const q = wordAt(film, w, f);
   if (!q.shown || q.a < 0.02) return { off: 999, whole: false, part: 0, a: 0 };
   if (w.on || w.front) return { off: 0, whole: q.a > 0.92, part: 1, a: q.a };
-  const [x0, y0, x1, y1] = boxOf(film, w, f), at = opticOf(panesAt(film, f), lensesAt(film, f)), h = hit(), fac = facetAt(w.facet, f);
+  const [x0, y0, x1, y1] = boxOf(film, w, f), at = opticOf(panesAt(film, f), lensesAt(film, f)), h = hit(), fac = facetAt(w.facet, f), sight = sightOf(film, w, f);
   let off = 0, good = 0, n = 0;
   for (let i = 0; i < 72; i++) for (const v of [0.2, 0.5, 0.8]) {
     const x = mix(x0, x1, (i + 0.5) / 72), y = mix(y0, y1, v); at(x, y, h);
-    const lens = h.on && h.rib === -9999, d = Math.hypot(h.dx * q.far + (lens ? 0 : h.bx - x), h.dy * q.far + (lens ? 0 : h.by - y)) + (h.rib > -9999 ? Math.abs(slipOf(w.slip, h.rib, f)) : 0) + (fac && h.on && (h.u < fac.a || h.u > fac.b) ? 99 : 0);
+    const lens = h.on && h.rib === -9999, d = Math.hypot(h.dx * q.far + (lens ? 0 : h.bx - x), h.dy * q.far + (lens ? 0 : h.by - y)) + (h.rib > -9999 ? Math.abs(slipOf(w.slip, h.rib, f)) : 0) + (fac && h.on && (h.u < fac.a || h.u > fac.b) ? 99 : 0) + (sight && sight(x, y, x) < 0.5 ? 99 : 0);
     n++; if (d < 1.6) good++; off = Math.max(off, d);
   }
   return { off, whole: off < 1.6 && q.a > 0.92, part: good / n, a: q.a };
