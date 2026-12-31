@@ -20,3 +20,5 @@ Good ending for the skill: pane key `power: 0, light: 0` over a slanted form: th
 6. `side` also takes `by` (px): moves the border away from the middle of the lens. With `by: 112` on the new line and `by: 185` on the old one the lens (r 150) holds only new letters and the two lines never touch.
 7. Pane key `stain`: the tint can melt together with the ribs, so that the colours behind come back clean (`power: 0, light: 0, stain: 0`).
 Closing panes: four rows (864 by 210) that grow to 1152 by 502.5 on y 206, 708.5, 1211, 1713.5 are one full pane without a seam.
+8. `render.ts`: a frame with fast ribs was the mean of at most 6 moments; large edges that move at the same time (a sheet that leaves while the pane turns) then stood as 5 ghosts. Now up to 16 in the final, still 3 in a draft.
+9. Findings under a lens: leave at least a lens radius between two `through` words, or a slice of the next one hangs in the rim. Set `in` to the frame the lens starts to move.

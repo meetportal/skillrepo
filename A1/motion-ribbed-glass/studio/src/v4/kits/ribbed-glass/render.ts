@@ -116,7 +116,7 @@ const scene = (film: Film, f: number) => {
 /** `step` 2 paints every second pixel on a canvas of half the size. */
 export const paint = (film: Film, f: number, ctx: CanvasRenderingContext2D, step = 1) => {
   S = step; BW = W / S; BH = H / S; BN = BW * BH;
-  const v = ribSpeed(film, f), n = v > 0.12 ? Math.min(S > 1 ? 3 : 6, 2 + Math.ceil(v * 5)) : 1;
+  const v = ribSpeed(film, f), n = v > 0.12 ? Math.min(S > 1 ? 3 : 16, 4 + Math.ceil(v * 16)) : 1;
   let R: Float32Array, G: Float32Array, C: Float32Array;
   if (n === 1) { scene(film, f); R = B!.r; G = B!.g; C = B!.b; }
   else {
