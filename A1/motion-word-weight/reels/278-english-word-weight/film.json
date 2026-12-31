@@ -179,7 +179,7 @@
   },
   {
    "auto": true,
-   "f": 483.9,
+   "f": 476.9,
    "s": "thud",
    "note": "A3",
    "db": -11,
@@ -250,17 +250,17 @@
    "who": "reply on tue"
   },
   {
-   "f": 800,
+   "f": 796,
    "s": "slide",
    "len": 14,
    "db": -34
   },
   {
    "auto": true,
-   "f": 817.1,
+   "f": 813.1,
    "s": "thud",
    "note": "F3",
-   "db": -12.4,
+   "db": -11.9,
    "pan": -0.27,
    "who": "again on brand"
   }
@@ -286,9 +286,9 @@
    "size": 208,
    "box": [
     188,
-    1147,
+    1106,
     815,
-    1295
+    1253
    ],
    "set": true
   },
@@ -306,61 +306,61 @@
    "body": "one"
   },
   {
-   "say": "INVOICES",
-   "in": 95,
-   "out": 151,
-   "size": 90,
+   "say": "REPUTATION",
+   "in": 156,
+   "out": 236,
+   "size": 71,
    "box": [
-    139,
-    1016,
-    511,
-    1081
+    109,
+    694,
+    500,
+    758
    ],
-   "body": "invoices"
+   "body": "reputation"
   },
   {
    "say": "MAIN DOMAIN",
-   "in": 95,
-   "out": 152,
-   "size": 132,
+   "in": 156,
+   "out": 220,
+   "size": 138,
    "box": [
-    137,
-    1084,
-    942,
-    1180
+    101,
+    821,
+    946,
+    949
    ],
    "body": "beam"
   },
   {
-   "say": "REPUTATION",
-   "in": 96,
-   "out": 151,
-   "size": 68,
+   "say": "INVOICES",
+   "in": 157,
+   "out": 221,
+   "size": 94,
    "box": [
-    139,
-    963,
-    511,
-    1012
+    106,
+    750,
+    497,
+    830
    ],
-   "body": "reputation"
+   "body": "invoices"
   },
   {
    "say": "THE WHOLE LIST",
    "in": 159,
    "out": 220,
-   "size": 148,
+   "size": 133,
    "box": [
-    519,
-    388,
-    1007,
-    910
+    532,
+    278,
+    971,
+    748
    ],
    "body": "list"
   },
   {
    "say": "COLD EMAIL",
-   "in": 485,
-   "out": 498,
+   "in": 478,
+   "out": 491,
    "size": 93,
    "box": [
     511,
@@ -373,7 +373,7 @@
   },
   {
    "say": "COLD EMAIL",
-   "in": 522,
+   "in": 514,
    "out": 589,
    "size": 175,
    "box": [
@@ -467,12 +467,12 @@
    "say": "Start free.",
    "in": 700,
    "out": 840,
-   "size": 135,
+   "size": 134,
    "box": [
     296,
-    896,
-    862,
-    997
+    895,
+    856,
+    995
    ],
    "last": 703
   },
@@ -480,11 +480,11 @@
    "say": "MAILINFRA",
    "in": 710,
    "out": 840,
-   "size": 148,
+   "size": 147,
    "box": [
     296,
     759,
-    1016,
+    1008,
     860
    ],
    "body": "brand"
@@ -493,38 +493,39 @@
    "say": "mailinfra.co",
    "in": 722,
    "out": 840,
-   "size": 135,
+   "size": 134,
    "box": [
     296,
-    1036,
-    971,
-    1137
+    1033,
+    963,
+    1133
    ]
   },
   {
    "say": "Pay only when it works.",
    "in": 764,
    "out": 840,
-   "size": 68,
+   "size": 67,
    "box": [
     296,
-    1194,
-    957,
-    1257
+    1190,
+    949,
+    1252
    ]
   },
   {
    "say": "ONE PUSH",
-   "in": 818,
+   "in": 814,
    "out": 840,
-   "size": 72,
+   "size": 71,
    "box": [
-    71,
-    737,
-    278,
+    60,
+    738,
+    264,
     861
    ],
-   "body": "again"
+   "body": "again",
+   "set": true
   }
  ]
 }

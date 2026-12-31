@@ -7,15 +7,15 @@
 
 | Frames | Picture |
 |---|---|
-| 0 to 40 | A ledge. ONE slides into PUSH; PUSH hangs over the edge and tips |
-| 40 to 90 | It falls through the empty frame, one turn, and lands on a beam that is itself the words MAIN DOMAIN. Below: a level called SPAM |
-| 98 to 200 | THE WHOLE LIST, a slab, is let down on two cords and cut loose. It lands on "list". Everything hops, the beam holds |
-| 205 to 280 | **Signature.** The beam gives way. The slab slides off and goes under on "spam", PUSH after it |
-| 280 to 345 | Now the other side is heavier. REPUTATION slides off on "drops" |
-| 345 to 440 | We go close to INVOICES, which still holds on. It does not help. The empty beam comes level |
-| 448 to 588 | Another ground. A bare post; COLD EMAIL drops on it. MON, TUE, WED: it dips, comes back, is level |
-| 588 to 690 | To the side: MAIN DOMAIN, INVOICES, REPUTATION, still. Both in one picture; REPLY lands lightly |
-| 690 to 840 | Down the two posts: they stand on MAILINFRA. The offer. ONE PUSH comes again, taps, stops |
+| 0 to 42 | A ledge. ONE slides into PUSH; PUSH hangs over the edge and tips |
+| 43 to 92 | It falls through the empty frame, one turn, and lands on a beam that is itself the words MAIN DOMAIN. Below: a level called SPAM |
+| 94 to 168 | THE WHOLE LIST, a slab, is let down on two cords and cut loose. It lands on "list". The beam holds |
+| 170 to 270 | **Signature.** The beam gives a little, a little more, then all. The slab goes under on "spam", PUSH after it |
+| 272 to 340 | Now the other side is heavier. REPUTATION slides off on "drops" |
+| 340 to 436 | Close to INVOICES, which still holds on. It does not help. The empty beam comes level |
+| 440 to 590 | The level drains and leaves two separate grounds. A post rises, COLD EMAIL lands on it. MON, TUE, WED: it dips, comes back, is level |
+| 590 to 690 | Both in one picture: INVOICES and REPUTATION are back on MAIN DOMAIN; REPLY lands |
+| 690 to 840 | The grounds sink: both posts stand on MAILINFRA. The offer. ONE PUSH comes again, hits, bounces back. Nothing moves |
 
 **Palette.** Pale lagoon, deep indigo, burnt orange, apricot sand. **Face.** Archivo, black, from condensed to wide.
-**Sound.** Only contacts, by weight, in D minor, then F; a creak before each fall; silence after the invoices.
+**Sound.** Only contacts, by weight, in D minor, then F; a creak before each fall; no bed between the last fall and the turn.
