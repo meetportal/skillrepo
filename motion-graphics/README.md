@@ -93,6 +93,7 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `skills/motion-movie-trailer/SKILL.md` | skill 87: a cinematic movie trailer with big title cards, full-frame film shots, theatre marquees and a closing poster |
 | `skills/motion-kite-fight/SKILL.md` | skill 88: a Sankranti rooftop kite fight at golden hour with illustrated kites, manjha spools, terraces and a painted wall call to action |
 | `skills/motion-raw/SKILL.md` | skill 89: raw print: clean plates run through a bad press, then the pages laid, thrown, burned and dealt on a real-looking desk in window light, with room for real photos |
+| `skills/motion-gradient-flow/SKILL.md` | skill 91: an elegant brand film in large, perfectly set words: a slow living gradient field against clean white cards, a cursor that directs, one full stop that carries the thought from scene to scene |
 | `skills/motion-brief/SKILL.md` | process: the idea, structure, hook and script |
 | `skills/motion-voice/SKILL.md` | process: approved voices, takes, timing |
 | `skills/motion-sound/SKILL.md` | process: a bed cut to the reel, sound cues, the mix |
@@ -112,10 +113,13 @@ Voiced motion graphics reels (1080x1920, 30 fps, no footage) for Mail Infra, bui
 | `tools/new_reel.py` | start a new reel by copying any style's reference reel or starter under a new id and composition |
 | `tools/desk.sh` | shoots the pages of any paper style on a real-looking desk: `setup`, `print`, `check`, `render`, `finish` (engine in `desk_scene.py`, `desk_stage.py`, `desk_reel.py`; `desk_assets.py`, `desk_fire.py`, `phone_look.py`, `desk_finish.sh` for scans, flames, camera and export) |
 | `tools/raw_bed.py` | synthesises the duplicator that plays under a `motion-raw` reel instead of music |
+| `tools/type_outlines.py` | turns a variable font into outlines a film can bend, squeeze, thicken and measure |
+| `tools/voice_lines.py` | cuts a new voice track from whole lines already recorded for other reels, one speaker |
+| `tools/flow_sound.py`, `tools/flow_check.py`, `tools/flow_render.sh` | tuned small sounds with bed and mix, the check, and the render in three pieces for `motion-gradient-flow` |
 | `tools/sample_words.py` | placeholder word timings for a script, to preview a starter or a new reel before it is voiced |
 | `tools/neon.sh` | shoots a neon sign for `motion-neon-sign`: `setup`, `new`, `check`, `plates`, `film`, `finish` (engine in `neon_type.py`, `neon_scene.py`, `neon_comp.py`, `neon_sound.py`; scans in `studio/public/neon`) |
 | `tools/vo_recut.py` | a shorter cut of an existing voice-over, by word numbers, with its word timings |
-| `studio/src/v4/starter-*` | starters with placeholder timings, the quickest way into a style (`bento-grid`, `clay-stopmotion`, `comic-page`, `evidence-board`, `fable-book`, `gps-reroute`, `infinite-zoom`, `instruction-manual`, `launch-film`, `lock-screen`, `marble-jar`, `metro-map`, `neon-sign`, `newsprint`, `one-shape`, `pixel-quest`, `pocket-pet`, `receipt-printer`, `recipe`, `red-pen`, `search-bar`, `shadow-puppets`, `shell-game`, `slot-machine`, `sorting-line`, `split-flap`, `sports-broadcast`, `stained-glass`, `stock-ticker`, `tier-list`, `time-freeze`, `tower-stack`, `type-tunnel`, `vital-signs`, `warmup-calendar`, `weather-map`, `word-guess`, `xray-scanner`), each with a sample script |
+| `studio/src/v4/starter-*` | starters with placeholder timings, the quickest way into a style (`bento-grid`, `clay-stopmotion`, `comic-page`, `evidence-board`, `fable-book`, `gps-reroute`, `gradient-flow`, `infinite-zoom`, `instruction-manual`, `launch-film`, `lock-screen`, `marble-jar`, `metro-map`, `neon-sign`, `newsprint`, `one-shape`, `pixel-quest`, `pocket-pet`, `receipt-printer`, `recipe`, `red-pen`, `search-bar`, `shadow-puppets`, `shell-game`, `slot-machine`, `sorting-line`, `split-flap`, `sports-broadcast`, `stained-glass`, `stock-ticker`, `tier-list`, `time-freeze`, `tower-stack`, `type-tunnel`, `vital-signs`, `warmup-calendar`, `weather-map`, `word-guess`, `xray-scanner`), each with a sample script |
 | `tools/study.py` | study a reference video: a steady 30 fps 1080x1920 copy, labelled sheets of every frame, cuts, jumps, holds, sound hits, a breakdown to fill in (`refs/studies/<id>`) |
 | `tools/look.py` | frames of a study or a render, with a crop and a pixel grid |
 | `tools/measure.py` | an element's box, centre, size, colour and amount over frames, and the easing curve that fits its move |
@@ -295,6 +299,8 @@ python3 -I tools/music.py reels/<id>/music.json --out studio/public/music/<id> -
 | `65-hinglish-desktop-fix` | Hinglish | motion-retro-desktop | rework of 19 on its voice-over: errors everywhere, then setup sorted |
 | `225-english-raw-print` | English | motion-raw | is your domain burning, on the voice-over of reel 20: the print falls apart with the domain, then comes back into register |
 | `226-english-desk-print` | English | motion-raw | the pages of 225 thrown, burned, piled and dealt on a real-looking desk, filmed like a phone clip |
+| `232-english-gradient-flow` | English | motion-gradient-flow | a cursor edits the words, then follows the full stop to where they are sent from; voice cut from earlier recordings |
+| `233-english-gradient-flow` | English | motion-gradient-flow | knock, knock: a stranger at the door until the setup is done; no voice |
 
 ## v2 (current)
 
@@ -393,7 +399,7 @@ EXPORT_TP=-2.4 OUT=out/v4 CONC=5 ENTRY=src/v4/reel65/entry.ts MUSIC=studio/publi
 
 Every `motion-*` skill can make new reels with a different idea. The steps are the same for all of them; the skill tells you which scenes and components to use.
 
-1. Start from the style's reference reel (any of 05 to 65) or its starter (`bento-grid`, `clay-stopmotion`, `comic-page`, `evidence-board`, `fable-book`, `gps-reroute`, `infinite-zoom`, `instruction-manual`, `launch-film`, `lock-screen`, `marble-jar`, `metro-map`, `neon-sign`, `newsprint`, `one-shape`, `pixel-quest`, `pocket-pet`, `receipt-printer`, `recipe`, `red-pen`, `search-bar`, `shadow-puppets`, `shell-game`, `slot-machine`, `sorting-line`, `split-flap`, `sports-broadcast`, `stained-glass`, `stock-ticker`, `tier-list`, `time-freeze`, `tower-stack`, `type-tunnel`, `vital-signs`, `warmup-calendar`, `weather-map`, `word-guess`, `xray-scanner`). This copies its code and gives the new reel its own id and composition (to copy a video someone likes instead, follow `skills/motion-replicate/SKILL.md`):
+1. Start from the style's reference reel (any of 05 to 65) or its starter (`bento-grid`, `clay-stopmotion`, `comic-page`, `evidence-board`, `fable-book`, `gps-reroute`, `gradient-flow`, `infinite-zoom`, `instruction-manual`, `launch-film`, `lock-screen`, `marble-jar`, `metro-map`, `neon-sign`, `newsprint`, `one-shape`, `pixel-quest`, `pocket-pet`, `receipt-printer`, `recipe`, `red-pen`, `search-bar`, `shadow-puppets`, `shell-game`, `slot-machine`, `sorting-line`, `split-flap`, `sports-broadcast`, `stained-glass`, `stock-ticker`, `tier-list`, `time-freeze`, `tower-stack`, `type-tunnel`, `vital-signs`, `warmup-calendar`, `weather-map`, `word-guess`, `xray-scanner`). This copies its code and gives the new reel its own id and composition (to copy a video someone likes instead, follow `skills/motion-replicate/SKILL.md`):
    ```bash
    python3 tools/new_reel.py --from 16 --id 22-english-warmup-collage --comp WarmupCollage
    python3 tools/new_reel.py --from split-flap --id 22-english-delivery-board --comp DeliveryBoard
