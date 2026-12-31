@@ -29,9 +29,19 @@ export const Field: FC<{ film: Film; f: number; name: string }> = ({ film, f, na
   return <g opacity={l.fieldOp} fill={l.field}>{sunk < 1 && full > 0 ? <><clipPath id={id}><rect x={-600} width={2300} y={n1(bot - (bot - top) * full)} height={2000} /></clipPath><path d={`${trace(l.pts)}Z`} clipPath={full < 1 ? `url(#${id})` : undefined} /></> : null}{sunk > 0.004 ? <path d={sunk < 1 ? `M-60 ${n1(bot - 2 + low)}H1140V2100H-60Z` : `${trace(l.pts)}L${n1(b.x)} 2100L${n1(a.x)} 2100Z`} /> : null}</g>;
 };
 
+/** Draws `air` above a line and `sea` in the field under it. */
+const Shore: FC<{ film: Film; f: number; line: string; air: ReactNode; sea: ReactNode }> = ({ film, f, line, air, sea }) => {
+  const id = useId().replace(/[^a-z0-9]/gi, ""), p = lineAt(film, line, f).pts, a = p[0]!, b = p[N - 1]!, side = (y: number) => `${trace(p)}L${n1(b.x)} ${y}L${n1(a.x)} ${y}Z`;
+  return <><clipPath id={`${id}a`}><path d={side(-900)} /></clipPath><clipPath id={`${id}s`}><path d={side(2800)} /></clipPath><g clipPath={`url(#${id}a)`}>{air}</g><g clipPath={`url(#${id}s)`}>{sea}</g></>;
+};
+
 /** One voice: a line, a row of bars, or anything between, on any form. */
-export const VoiceLine: FC<{ film: Film; f: number; name: string }> = ({ film, f, name }) => {
-  const l = lineAt(film, name, f), def = film.lines[name]!; if (l.op < 0.004 || l.w < 0.05) return null;
+export const VoiceLine: FC<{ film: Film; f: number; name: string }> = (p) => {
+  const u = p.film.lines[p.name]!.under;
+  return u ? <Shore film={p.film} f={p.f} line={u.line} air={<OneLine {...p} />} sea={<OneLine {...p} tone={colorOf(p.film.look, u.color)} />} /> : <OneLine {...p} />;
+};
+const OneLine: FC<{ film: Film; f: number; name: string; tone?: string }> = ({ film, f, name, tone }) => {
+  const at = lineAt(film, name, f), l = tone ? { ...at, color: tone } : at, def = film.lines[name]!; if (l.op < 0.004 || l.w < 0.05) return null;
   // a line that floods the frame is ground: it does not open for words
   const gaps = l.up + l.down > 1 ? [] : gapsOf(film, name, f), a = Math.max(0, Math.round(l.from * (N - 1))), b = Math.min(N - 1, Math.round(l.to * (N - 1)));
   if (b - a < 1) return null;
@@ -87,9 +97,10 @@ const Bars: FC<{ film: Film; f: number; s: Say; b: Block }> = ({ film, f, s, b }
 };
 
 /** One text. */
-export const Words: FC<{ film: Film; f: number; s: Say }> = ({ film, f, s }) => {
+export const Words: FC<{ film: Film; f: number; s: Say }> = ({ film, f, s }) => s.under ? <Shore film={film} f={f} line={s.under.line} air={<OneText film={film} f={f} s={s} />} sea={<OneText film={film} f={f} s={s} tone={colorOf(film.look, s.under.color)} />} /> : <OneText film={film} f={f} s={s} />;
+const OneText: FC<{ film: Film; f: number; s: Say; tone?: string }> = ({ film, f, s, tone }) => {
   const id = useId().replace(/[^a-z0-9]/gi, ""); if (f < s.in || f >= s.out) return null;
-  const b = blockOf(film, s, f), how = s.how ?? "cut", k = scaleOf(b);
+  const block = blockOf(film, s, f), b = tone ? { ...block, color: tone } : block, how = s.how ?? "cut", k = scaleOf(b);
   if (s.bye === "down" && f >= s.out - byeOf(s) && how !== "along") {
     const t = 1 - hereAt({ ...s, starts: undefined, in: -999 }, f), rows = [...new Set(b.glyphs.map((g) => g.gy))];
     return <>{rows.map((y, i) => <g key={i}><clipPath id={`${id}${i}`}><rect x={-100} y={n1(y - b.size)} width={1300} height={n1(b.size * 1.24)} /></clipPath><g clipPath={`url(#${id}${i})`}><g transform={`translate(0 ${n1(t * b.size * 1.25)})`}><Letters b={b} at={(g) => (g.gy === y ? `translate(${n1(g.gx)} ${n1(g.gy)})` : null)} /></g></g></g>)}</>;

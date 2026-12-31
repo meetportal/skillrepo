@@ -46,7 +46,11 @@ export type Key = {
   /** 0..1 visibility of the line; use only to hide it while it lies under another */
   op?: number;
 };
+/** Another colour where it lies in the field under a line: `under: { line: "him", color: "pale" }`. The edge of the field cuts it, with the voice in it. */
+export type Under = { line: string; color: string };
 export type VoiceLineDef = {
+  /** colour of the parts that dip into the field of another line */
+  under?: Under;
   /** speaker in voice.json, default the first */
   who?: string;
   keys: Key[];
@@ -109,6 +113,8 @@ export type Say = {
   last?: number;
   /** what it stands on, for the contrast check, if not the ground */
   on?: string;
+  /** two colours, changed at the edge of a line's field */
+  under?: Under;
   /** the line may run through it on purpose */
   over?: boolean;
 };

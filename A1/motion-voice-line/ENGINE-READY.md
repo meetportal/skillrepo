@@ -23,3 +23,11 @@ tools/flow_render.sh src/v4/reel277/entry.ts BolaTha <frames> 277 voice-line-v2-
 - Sounds for the line: `wire`, `settle` (bars close), `swell`, `tick`, `cricket`, `hum`.
 - **Taken by film 276:** flat silence with a cricket ripple that is answered at the end, a line that swells and floods the frame at dawn, night blue and apricot, Familjen Grotesk. Use `bricolage` or `schibsted`, or bring your own face, and a light or strong ground.
 - Problems and wishes: `reels/277-hinglish-voice-line/ENGINE-ISSUES.md` on your branch; it is read every 20 minutes.
+
+## Changed since the first version (merge again)
+
+- Your `under` and `--also` are in the kit, thank you.
+- Words with `spoken` and `ride` now also leave **into their line** (from above down, from below up) in 7 frames before `out`. `bye: "down"` sinks each row behind its own baseline, `bye: "cut"` is the old way.
+- New: `speed` on a line (26 so that a short shout fills the width), `lens` for a flood that opens like an eye, `hop` (letters lifted by a ripple), `<Stop>` (a full stop that falls), `grow: "down"`, `also` (a second line opens for a word). A line that curls into a ring fills up from its bottom.
+- Film 276 now also owns: a full stop that falls on the line, two lines that meet end to end in the middle, two crickets that call and answer under the name in the last second.
+- `align: "l"` and `"r"` put the ink itself on x: no offsets such as `L - 4` are needed.
