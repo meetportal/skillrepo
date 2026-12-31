@@ -38,7 +38,7 @@ export const film: Film = {
     spam,
     { say: "The\nfuture.", in: T.future - 10, out: T.see - 4, x: -460, y: -300, size: 210, align: "l", lead: 0.86, wght: 700, on: "glass", how: "fade", go: "fade" },
     { say: "new\ndomains", in: T.fresh - 8, out: T.just - 4, x: 540, y: 690, size: 230, wght: 700, lead: 0.86, far: 0 },
-    { say: "just\nfor cold\nemail", in: T.just - 6, out: T.warm - 2, x: 400, y: 810, size: 170, wght: 700, lead: 310 / 170, align: "l", far: 0 },
+    { say: "just\nfor cold\nemail", in: T.just, out: T.warm - 2, x: 400, y: 810, size: 170, wght: 700, lead: 310 / 170, align: "l", far: 0 },
     { say: "slowly", in: T.warm - 2, out: T.main - 4, x: 540, y: 1080, size: 330, wght: 700, far: 90, keys: [{ at: T.warm, far: 0, len: 28, curve: "even" }] },
     { say: "main\ndomain", in: T.main + 6, out: T.safe - 3, x: 330, y: 790, size: 134, wght: 700, lead: 0.9, color: MILK, how: "fade", go: "cut" },
     { say: "safe.", in: T.safe - 3, out: T.oh - 4, x: 330, y: 790, size: 200, wght: 700, color: MILK, how: "cut", go: "fade" },
@@ -48,7 +48,7 @@ export const film: Film = {
     { say: "Only pay when it works.", in: 762, out: T.end, x: 540, y: 1220, size: 62, wght: 480, how: "fade" },
   ],
   panes: [
-    { name: "glass", still: true, hinge: "left", out: T.start + 2, keys: [{ at: 0, x: 540, y: 960, w: 1130, h: 2010, rib: 72 }, { at: T.main - 16, x: 1222, len: 32 }, { at: T.oh - 18, x: 540, len: 30 }, { at: T.oh + 12, open: 88, len: 52 }] },
+    { name: "glass", still: true, hinge: "left", out: T.start + 2, keys: [{ at: 0, x: 540, y: 960, w: 1130, h: 2010, rib: 72 }, { at: T.main - 16, x: 1222, len: 32 }, { at: T.oh - 18, x: 540, len: 30 }, { at: T.oh + 12, open: 88, power: 0.4, len: 52 }] },
     { name: "last", still: true, in: 764, keys: [{ at: 0, x: -200, y: 960, w: 216, h: 2010, rib: 72 }, { at: 770, x: 1240, len: 72 }] },
   ],
   lenses: [{ name: "lens", edge: PINE, in: T.hm + 6, out: T.warm - 4, keys: [{ at: 0, x: -240, y: 1180, r: 200, mag: 1.3 }, { at: T.hm + 6, x: 300, y: 1060, len: 26 }, { at: T.see + 6, x: 780, y: 1250, len: 24 }, { at: T.fresh - 6, x: 540, y: 1180, len: 22 }, { at: T.just - 10, x: 220, y: 500, r: 170, len: 20 }, { at: T.just + 13, y: 1120, len: 24 }, { at: T.warm - 11, x: -260, len: 13, curve: "fall" }] }],
