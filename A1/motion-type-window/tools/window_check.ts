@@ -55,6 +55,11 @@ for (const p of film.passes ?? []) try {
   const first = b.cuts.filter((q) => q.in <= p.at + 4).length; if (!first) note.push(`pass at ${p.at}: nothing is in the letter yet (right if the next picture is meant to be empty); let the next word be there from ${p.at} (in: ${p.at}, how: "cut")`);
   if (b.lens?.some((k) => k.at <= end)) note.push(`pass at ${p.at}: scene "${b.id}" moves its lens before ${end}; it is only used after the pass`);
 } catch (e) { bad.push((e as Error).message); }
+for (const p of film.splits ?? []) try {
+  if (sceneOf(film, p.from).to !== p.at) bad.push(`split at ${p.at}: scene "${p.from}" must end at ${p.at} (to: ${sceneOf(film, p.from).to})`);
+  if (sceneOf(film, p.to).from !== p.at) bad.push(`split at ${p.at}: scene "${p.to}" must begin at ${p.at}`);
+  if (p.line[0][0] > p.line[1][0]) bad.push(`split at ${p.at}: write the left end of the line first`);
+} catch (e) { bad.push((e as Error).message); }
 for (const r of film.rewind ?? []) {
   if (!(r.to < r.from && r.from <= r.at)) bad.push(`rewind at ${r.at}: needs to < from <= at`);
   if (r.from < r.at - 3) note.push(`rewind at ${r.at} begins with picture ${r.from}: it jumps unless the film stands still since then`);

@@ -63,6 +63,7 @@ export const film: Film = {
         { say: "is about to hit", set: true, x: 72, y: 1000, size: 84, color: LILAC, on: "spam", in: T.is, words: [T.is, T.about, T.to, T.hit], out: T.invoices - 4 },
         { say: "all from one domain", x: 70, y: 363 - PAN, w: 940, track: -0.004, in: T.all, words: [T.all, T.all + 3, T.all + 6, T.all + 9] },
         { say: "Mailinfra gives", x: 70, y: 474, w: 940, on: "front", in: T.its - 3, words: [T.its - 3, T.its], out: T.warm + 12 },
+        { say: "Play.", x: 70, y: 474, size: 100, on: "front", in: T.play + 3, out: T.play + 32 },
         { say: "its own domain", x: 70, y: 1016, w: 940, on: "front", in: T.its + 4, words: [T.its + 4, T.its + 7, T.its + 11], out: T.warm + 12 },
       ],
     },
@@ -77,7 +78,7 @@ export const film: Film = {
       ],
       says: [
         { say: "Start free at mailinfra.co", x: 70, y: 1396, size: URL, track: -0.004, on: "cover", in: T.free, words: [T.free, T.free + 3, T.at, T.url] },
-        { say: "Pay only when it works.", x: 71, y: 1522, size: 80, wght: 700, track: -0.004, on: "cover", in: T.url + 8 },
+        { say: "Pay only when it works.", x: 70, y: 1522, w: 940, wght: 700, on: "cover", in: T.url + 8 },
         { say: "cold email", x: 72, y: 1512, size: 64, color: L3, in: 690, set: true }, { say: "everything else", x: SPLIT + 48, y: 1512, size: 64, color: L3, in: 690, set: true },
       ] },
   ],

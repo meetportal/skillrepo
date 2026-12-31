@@ -73,7 +73,7 @@ export type Pass = { at: number; len?: number; from: string; cut: string; letter
   back?: boolean };
 /** The scene with the letter, and the scene inside it. */
 export const passScenes = (p: Pass) => (p.back ? { outer: p.to, inner: p.from } : { outer: p.from, inner: p.to });
-/** A sheet with everything on it is cut along a line (screen pixels) and its halves leave across it; scene `to` lies behind. `from` ends at + len, `to` begins at `at`. */
+/** A sheet with everything on it is cut along a line (screen pixels) and its halves leave across it; scene `to` lies behind. `from` ends and `to` begins at `at`. */
 export type Split = { at: number; len?: number; from: string; to: string; line: [[number, number], [number, number]]; curve?: Curve; slip?: number };
 /** The film itself runs back: in `len` frames from picture `from` to picture `to`. After it the film goes on from picture `to`; keys between them are forgotten. */
 export type Rewind = { at: number; len: number; from: number; to: number };
