@@ -4,7 +4,7 @@
 
 **Script** (28 s): You're listening to Late Night Inbox. Our first caller says nobody answers his cold emails. (silence) Let me guess. Everything goes out from your company domain. That's a one way ticket to spam. Get separate domains just for cold email. Warm them up slowly. A few a day. And leave your main domain alone. Oh, we have an update. He got a reply. This hour comes to you from Mailinfra. (On screen: Start free at mailinfra.co. Pay only when it works.)
 
-**Palette.** Night `#16213C`, the field under the line `#22325A`, her line coral `#FF8F5E`, words `#FFF0DC`, cold new lines `#8CA4D4`, the reply and the morning `#FFC79E`. **Face:** Familjen Grotesk 700.
+**Palette.** Night `#16213C`, the field under the line `#22325A`, her line lamp yellow `#FFCF5C`, words `#FFF0DC`, cold new lines `#8CA4D4`, the reply and the morning salmon `#FFB79C`. **Face:** Familjen Grotesk 700.
 
 | Frames | Voice | Picture |
 |---|---|---|
@@ -14,8 +14,8 @@
 | 174 | (silence) | one flat line. A cricket |
 | 215 | Let me guess. Everything ... domain | "Everything" stands on yourcompany.com, the line sags |
 | 328 | one way ticket to spam | the line tips, the words slide down it; "spam." low in the frame |
-| 410 | separate domains just for cold email | three lines come out of the one, each carries a word |
+| 410 | separate domains just for cold email | three lines come out of the one, each carries its own address |
 | 496 | Warm them up slowly. A few a day. | the cold lines take colour, swing slowly; three small hills |
 | 581 | leave your main domain alone | the only line that does not move while she speaks |
 | 650 | an update. He got a reply. | **signature:** the other line comes in from the right, meets hers, and its light floods the frame |
-| 741 | This hour comes to you from Mailinfra | the name on the line in the morning; a cricket, and one that answers |
+| 741 | This hour comes to you from Mailinfra | the name on the line in the morning; a cricket, and one that answers on a line of its own colour |

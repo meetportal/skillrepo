@@ -53,7 +53,7 @@ export const VoiceLine: FC<{ film: Film; f: number; name: string }> = ({ film, f
   const solid = l.swell > 0.05 || l.up > 0.05 || l.down > 0.05, whole = l.form.closed && a === 0 && b === N - 1 && pieces.length === 1 && !gaps.length;
   return <g opacity={l.op}>{pieces.map((p, k) => {
     if (!solid) return p.length < 2 ? null : <path key={k} d={trace(p) + (whole ? "Z" : "")} fill="none" stroke={l.color} strokeWidth={n1(l.w)} strokeLinecap="round" strokeLinejoin="round" />;
-    const side = (s: 1 | -1) => p.map((q, i) => { const ends = whole ? 1 : Math.sqrt(clamp(Math.min(q.s - p[0]!.s, p[p.length - 1]!.s - q.s) / 60 + 0.02)), h = l.w / 2 + l.swell * q.h * ends + (s > 0 ? l.up : l.down) * (l.lens > 0 ? mix(1, Math.exp(-Math.pow((q.s - l.mouth * l.length) / 300, 2)), l.lens) : 1); return { x: q.x + s * q.nx * h, y: q.y + s * q.ny * h }; });
+    const side = (s: 1 | -1) => p.map((q, i) => { const ends = whole ? 1 : Math.sqrt(clamp(Math.min(q.s - p[0]!.s, p[p.length - 1]!.s - q.s) / 60 + 0.02)), h = l.w / 2 + l.swell * q.h * ends + (s > 0 ? l.up : l.down) * (l.lens > 0 ? mix(1, Math.exp(-Math.pow((q.s - l.mouth * l.length) / 380, 2)), l.lens) : 1); return { x: q.x + s * q.nx * h, y: q.y + s * q.ny * h }; });
     return <g key={k}><path d={trace(side(1)) + trace(side(-1).reverse(), whole ? "M" : "L") + "Z"} fill={l.color} fillRule="evenodd" />{!whole && l.w > 3 && l.up < 1 && l.down < 1 ? <path d={trace([p[0]!, p[0]!]) + trace([p[p.length - 1]!, p[p.length - 1]!])} stroke={l.color} strokeWidth={n1(l.w)} strokeLinecap="round" /> : null}</g>;
   })}</g>;
 };
@@ -104,7 +104,7 @@ export const Words: FC<{ film: Film; f: number; s: Say }> = ({ film, f, s }) => 
   }
   if (how === "ride") {
     const c = s.calm ? 1 - soft(f, s.calm[0], s.calm[1]) : 1, off = s.off ?? 26;
-    const h = (x: number) => { let v = 0, base = 0, w = 0; for (const p of l.pts) { const q = Math.exp(-Math.pow((p.bx - x) / (b.size * 0.62), 2)); v += (p.y - p.by) * q; base += p.by * q; w += q; } return w < 1e-9 ? null : { v: v / w, base: base / w }; };
+    const h = (x: number) => { let v = 0, base = 0, w = 0; for (const p of l.pts) { const q = Math.exp(-Math.pow((p.bx - x) / (b.size * 0.85), 2)); v += (p.y - p.by) * q; base += p.by * q; w += q; } return w < 1e-9 ? null : { v: v / w, base: base / w }; };
     return <g fill={b.color}>{b.glyphs.map((g, i) => { const q = hereAt(s, f, g.word); if (q <= 0) return null; const mid = g.gx + (g.adv * k) / 2, a = h(mid - 14), z = h(mid + 14), m = h(mid); if (!a || !z || !m) return null; const turn = Math.atan2(z.v - a.v, 28) * c * 0.6, y = mix(g.gy, m.base - off - l.w / 2 + (g.gy - b.y), c) + m.v * c; return <path key={i} d={g.d} opacity={clamp(q * 2)} transform={`translate(${n1(mid)} ${n1(y)}) rotate(${n1((turn * 180) / Math.PI)}) translate(${n1((-g.adv * k) / 2)} 0) scale(${k.toFixed(5)})`} />; })}</g>;
   }
   // along: the baseline is the line itself
