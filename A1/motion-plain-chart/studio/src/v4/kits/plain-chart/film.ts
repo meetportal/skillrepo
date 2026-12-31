@@ -7,7 +7,7 @@ export type Point = [number, number] | [number, number, "straight"]; // "straigh
 type Timed = { at: number; len?: number; curve?: Curve };
 
 export type Look = { ground: string; ink: string; quiet: string; accent: string; font?: Style["font"]; wght?: number; track?: number; [name: string]: string | number | undefined };
-/** Which data the plot shows. Name only what changes. `follow` keeps the head of a line at `hold` (parts of the plot, 0.5 0.5 is the middle, y counted from below). */
+/** Which data the plot shows. Name only what changes. `follow` keeps the head of a line, or the top of a bar, at `hold` (parts of the plot, 0.5 0.5 is the middle, y counted from below). */
 export type View = Timed & { x?: XY; y?: XY; plot?: Box; follow?: string; hold?: XY; span?: XY; only?: "x" | "y"; calm?: number };
 /** Data value, word, and if it is not always there: [from frame, to frame]. The same value may stand twice with other frames. */
 export type Word = [number, string] | [number, string, XY];
@@ -78,6 +78,9 @@ export const lineOf = (film: Film, name: string): Line => { const l = film.lines
 /** Head of a line in data units. */
 export const headData = (film: Film, f: number, name: string): XY => { const l = lineOf(film, name), x = drawnTo(l, f); return [x, valueOf(l, x)]; };
 
+/** What a view can follow: the head of a line, or the top of a bar. */
+export const topData = (film: Film, f: number, name: string): XY => { const b = film.bars?.find((q) => q.name === name); if (!b) return headData(film, f, name); const d = barData(film, f, b); return [d.x, d.base + d.v]; };
+
 // ---------------------------------------------------------------- scale
 export type Scale = { x: XY; y: XY; plot: Box; px: (x: number) => number; py: (y: number) => number };
 const scales = new WeakMap<Film, Map<number, Scale>>();
@@ -93,7 +96,7 @@ export const scaleAt = (film: Film, f: number): Scale => {
     if (v.follow) {
       const n = v.calm ?? 6, hold = v.hold ?? [0.6, 0.5], span = v.span ?? [x[1] - x[0], y[1] - y[0]];
       let hx = 0, hy = 0, w = 0;
-      for (let k = -n; k <= n; k++) { const h = headData(film, f + k, v.follow), q = n + 1 - Math.abs(k); hx += h[0] * q; hy += h[1] * q; w += q; }
+      for (let k = -n; k <= n; k++) { const h = topData(film, f + k, v.follow), q = n + 1 - Math.abs(k); hx += h[0] * q; hy += h[1] * q; w += q; }
       hx /= w; hy /= w;
       if (v.only !== "y") { const a = hx - hold[0] * span[0]; x = [mix(x[0], a, t), mix(x[1], a + span[0], t)]; }
       if (v.only !== "x") { const a = hy - hold[1] * span[1]; y = [mix(y[0], a, t), mix(y[1], a + span[1], t)]; }
@@ -160,6 +163,19 @@ export const pile = (bars: Bar[], o: { x: number; base?: number; at: number; eve
   let foot = o.base ?? 0;
   return bars.map((b, i): Turn => { const t: Turn = { at: o.at + i * (o.every ?? 2), of: b.name, to: { x: o.x, base: foot }, len: o.len ?? 14, curve: "glide" }; foot += b.v + (o.gap ?? 0); return t; });
 };
+/** A tower that is fed from its foot: every bar slides along its own base line to x and lifts what is already there, so the tower rises straight. Gives the turns; the first of the list ends on top. Equal heights. */
+export const feed = (bars: Bar[], o: { x: number; base?: number; at: number; len?: number; slide?: number }): Turn[] => {
+  const n = bars.length, len = o.len ?? 38, slide = o.slide ?? 10, v = bars[0]?.v ?? 1, foot = o.base ?? 0, end = o.at + slide + len;
+  if (bars.some((b) => Math.abs(b.v - v) > 1e-6)) throw new Error("feed: the bars need the same v");
+  const inside = (f: number) => n * CURVES.hand(f, o.at + slide, len);                  // how many are in at frame f
+  return bars.flatMap((b, i): Turn[] => {
+    let t = o.at + slide; while (t < end && inside(t) < i + 0.02) t += 0.05;
+    const a = Math.ceil(t), stand = (f: number) => foot + Math.max(0, inside(f) - 1 - i) * v;
+    return [{ at: t - slide, of: b.name, to: { x: o.x }, len: slide, curve: "glide" }, { at: a - 5, of: b.name, to: { base: stand(a) }, len: 5, curve: "glide" }, ...Array.from({ length: Math.max(0, end - a) }, (_, k): Turn => ({ at: a + k, of: b.name, to: { base: stand(a + k + 1) }, len: 1, curve: "even" }))];
+  });
+};
+/** Range [from, to] in which the value v stands at pixel `px`, when one unit is `unit` pixels: for a view that rises with a bar. */
+export const standAt = (film: Pick<Film, "plot">, v: number, px: number, unit: number): XY => { const from = v - (film.plot[1] + film.plot[3] - px) / unit; return [from, from + film.plot[3] / unit]; };
 /** One bar cut into n equal pieces at frame `at`: same place, same sum. Send the pieces on with turns that keep v times w. Pieces: name-0 (lowest, or leftmost with way "upright") ... Put the returned bars in place of the old one. `now`: where the bar stands at that frame, if a turn has moved it. */
 export const cut = (b: Bar, n: number, at: number, now: Partial<Pick<Bar, "x" | "v" | "base" | "w">> & { way?: "level" | "upright" } = {}): Bar[] => {
   const { way, ...place } = now, q = { ...b, ...place }, up = way === "upright", v = up ? q.v : q.v / n, w = up ? q.w / n : q.w;
