@@ -55,7 +55,7 @@ type Ready = {
   laid: Laid; tracks: Track[]; keyOf: Map<Laid, Map<string, string>>; states: { at: number; laid: Laid }[];
   set: Map<string, Setting[]>; tones: Map<string, { at: number; len: number; to: Tone }[]>; off: Map<string, { at: number; len: number; how: string }[]>;
   lines: { kind: string; on: string; keys: string[]; at: number; len: number; each: number; tone: Tone; weight?: number; off: number }[];
-  draw: Map<string, { at: number; len: number; curve?: Curve }>; cams: Map<string, Cam>; follow: { act: Extract<Act, { do: "follow" }>; a: string; b: string }[]; first: Word[];
+  inks: Map<string, { at: number; len: number; to: Tone }[]>; draw: Map<string, { at: number; len: number; curve?: Curve }>; cams: Map<string, Cam>; follow: { act: Extract<Act, { do: "follow" }>; a: string; b: string }[]; first: Word[];
 };
 const ready = new WeakMap<Film, Ready>();
 const list = (o: On) => (Array.isArray(o) ? o : [o]);
@@ -67,7 +67,7 @@ export const prepare = (film: Film): Ready => {
   const old = ready.get(film); if (old) return old;
   const laid = layoutPage(film.page, film.look, film.blocks);
   const keyOf = new Map<Laid, Map<string, string>>([[laid, new Map(laid.words.map((w) => [w.uid, w.uid]))]]);
-  const r: Ready = { laid, tracks: [], keyOf, states: [{ at: -1e9, laid }], set: new Map(), tones: new Map(), off: new Map(), lines: [], draw: new Map(), cams: new Map(), follow: [], first: laid.words };
+  const r: Ready = { laid, tracks: [], keyOf, states: [{ at: -1e9, laid }], set: new Map(), tones: new Map(), off: new Map(), lines: [], inks: new Map(), draw: new Map(), cams: new Map(), follow: [], first: laid.words };
   let over: Override = {};
   const acts = [...film.acts].sort((a, b) => a.at - b.at);
   for (const a of acts) {
@@ -131,7 +131,7 @@ export const prepare = (film: Film): Ready => {
       } else if (how === "letters") { let t = a.at; const at = a.frames ? frames(k.length, a.frames, 0, "letters") : null; k.forEach((q, i) => { const w = back.get(q)!, each = a.each ?? 1; const f = at ? at(i) : t; add(r.set, q, { at: f, how, len: a.len ?? 7, each }); t = f + (w.full.length + 1) * each; }); }
       else { const at = frames(k.length, a.frames, how === "rise" || how === "cut" || how === "slide" ? 0 : a.each ?? 3, how); k.forEach((q, i) => add(r.set, q, { at: at(i), how, len: a.len ?? (how === "rise" ? 14 : how === "slide" ? 16 : 9), each: 0, from: a.from })); }
       for (const id of list(a.on)) for (const q of s.order.filter((v) => (v === id || v.startsWith(id + ".")) && s.forms.some((f) => f.block === v))) if (!r.draw.has(q)) r.draw.set(q, { at: a.at, len: 14 });
-    } else if (a.do === "ink") { const k = keys(a.on, a.at), at = frames(k.length, a.frames, a.each ?? 0, "ink"); k.forEach((q, i) => add(r.tones, q, { at: at(i), len: a.len ?? 6, to: a.to ?? "ink" })); }
+    } else if (a.do === "ink") { const s = stateAt(r, a.at), k = keys(a.on, a.at), at = frames(k.length, a.frames, a.each ?? 0, "ink"), fs = list(a.on).filter((q) => !q.includes("/")).flatMap((q) => s.forms.filter((v) => v.block === q).map((v) => v.block)); if (!k.length && !fs.length) throw new Error(`act at ${a.at}: nothing to ink at ${list(a.on).join(", ")}`); fs.forEach((q) => add(r.inks, q, { at: a.at, len: a.len ?? 6, to: a.to ?? "ink" })); k.forEach((q, i) => add(r.tones, q, { at: at(i), len: a.len ?? 6, to: a.to ?? "ink" })); }
     else if (a.do === "off") {
       if (a.what && a.what !== "words") { const l = r.lines.filter((q) => q.kind === a.what && q.on === list(a.on).join("|") && q.off > a.at).pop(); if (!l) throw new Error(`act at ${a.at}: no ${a.what} stands at these words`); l.off = a.at; }
       else keys(a.on, a.at).forEach((q, i) => add(r.off, q, { at: a.at + i * (a.each ?? 0), len: a.len ?? 6, how: a.how ?? "fade" }));
@@ -253,13 +253,13 @@ export const poses = (film: Film, f: number): WordPose[] => {
   }
   return out;
 };
-export type FormPose = { kind: string; x: number; y: number; w: number; h: number; color: string; d?: string; s?: number; line?: number; up?: boolean; drawn: number; step?: number; runs?: { x0: number; x1: number; y: number }[] };
+export type FormPose = { kind: string; x: number; y: number; w: number; h: number; color: string; d?: string; s?: number; line?: number; up?: boolean; turns?: string; drawn: number; step?: number; runs?: { x0: number; x1: number; y: number }[] };
 export const forms = (film: Film, f: number): FormPose[] => {
   const r = prepare(film), t = track(r, f), now = stateAt(r, f), e = t && f < t.end ? CURVES[t.curve](lin(f, t.at, t.at + (t.end - t.at) * 0.8)) : 1;
   return now.forms.map((q) => {
     const was = e < 1 && t ? t.from.forms.find((v) => v.block === q.block) : undefined, d = r.draw.get(q.block), sh = layerShift(film, f, q.block);
     const g = (k: "x" | "y" | "w" | "h") => (was ? mix(was[k], q[k], e) : q[k]);
-    return { kind: q.kind, x: g("x"), y: g("y") + sh, w: g("w"), h: g("h"), color: toneOf(film.look, q.tone), d: q.d, s: was?.s ? mix(was.s, q.s!, e) : q.s, line: q.line, up: q.up, step: q.step, runs: q.runs?.map((v) => ({ ...v, y: v.y + sh + (was ? g("y") - q.y : 0) })), drawn: d ? (q.kind === "rule" ? soft(lin(f, d.at, d.at + d.len)) : CURVES[q.kind === "dots" ? "run" : "hand"](lin(f, d.at, d.at + d.len))) : 1 };
+    return { kind: q.kind, x: g("x"), y: g("y") + sh, w: g("w"), h: g("h"), color: (r.inks.get(q.block) ?? []).reduce((c, v) => (f >= v.at ? tint(c, toneOf(film.look, v.to), lin(f, v.at, v.at + v.len)) : c), toneOf(film.look, q.tone)), d: q.d, s: was?.s ? mix(was.s, q.s!, e) : q.s, line: q.line, up: q.up, turns: q.turns ? toneOf(film.look, q.turns) : undefined, step: q.step, runs: q.runs?.map((v) => ({ ...v, y: v.y + sh + (was ? g("y") - q.y : 0) })), drawn: d ? (q.kind === "rule" ? soft(lin(f, d.at, d.at + d.len)) : CURVES[d.curve ?? (q.kind === "dots" ? "run" : "hand")](lin(f, d.at, d.at + d.len))) : 1 };
   });
 };
 export type LinePose = { kind: string; x: number; y: number; w: number; h: number; color: string; alpha: number; stroke?: number };

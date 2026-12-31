@@ -91,7 +91,7 @@ film.shots.forEach((s, i) => {
     texts.push({ say, in: Math.min(a, Math.max(first, from)), out: b, box, size: Math.round(size), ...(lasts.length && Math.max(...lasts) > first ? { last: Math.max(...lasts) } : {}) });
     if (box[0]! < 70 || box[2]! > 1010 || box[1]! < 270 || box[3]! > 1300) fault.push(`"${say}" stands at x ${box[0]} to ${box[2]}, y ${box[1]} to ${box[3]} at frame ${b - 1}; safe are x 70 to 1010, y 270 to 1300 (creep takes from the margin)`);
     const band = laid.forms.filter((q) => q.kind === "band" && (r.draw.get(q.block)?.at ?? -1) < b - 8 && words[0]!.x > q.x && words[0]!.x < q.x + q.w && words[0]!.y > q.y && words[0]!.y < q.y + q.h).pop();
-    const c = contrast(color, band ? toneOf(look, band.tone) : look.paper);
+    const c = contrast(band?.turns ? toneOf(look, band.turns) : color, band ? toneOf(look, band.tone) : look.paper);
     if (c < 4.5) (size > 100 && c >= 3 ? note : fault).push(`"${say}" has a contrast of ${c.toFixed(1)}, needs 4.5 (3 from 100 px)`);
   }
   }
@@ -115,7 +115,7 @@ film.shots.forEach((s, i) => { let top = 0, when = 0; for (let f = s.at + 1; f <
 for (let f = 1; f < film.frames; f++) { const a = camera(film, f - 1), b = camera(film, f); if (a.cy === b.cy && a.z === b.z) still++; }
 const ends = Math.max(0, ...texts.map((t) => t.in as number)); if (film.rest_from < ends) fault.push(`rest_from is ${film.rest_from}, but new words can be read at ${ends}`);
 for (const s of film.sounds ?? []) if (s.f < 0 || s.f >= film.frames) fault.push(`sound ${s.s} at ${s.f} lies outside the film`);
-const top = Math.max(...r.states.flatMap((s) => s.laid.order.map((id) => s.laid.boxes[id]!.y1)));
+const top = Math.max(...r.states.flatMap((s) => s.laid.words.map((w) => w.y)));
 texts.sort((a, b) => (a.in as number) - (b.in as number));
 const out = path.resolve(import.meta.dir, "../reels", film.id);
 mkdirSync(out, { recursive: true });

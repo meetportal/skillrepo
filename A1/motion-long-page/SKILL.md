@@ -74,7 +74,7 @@ Use each once. The signature needs one of the first five.
 | Footnote to the footnote | dry, and never again | 14 | `margin` or `note` with `mark: "†"`, half the size; the mark leads the camera with `follow` |
 | Headline and footnote change places | the order was wrong | 20 to 26 | act `move` with `how: "lines"`: each old line rolls up, the new one follows; what both texts share (the mark) stays |
 | Letters let into a word | almost the same, but right | 16 | joints in the word (see marks inside a text) and `reset`: you@brand.co becomes you@**get**brand.co |
-| Heat, level, tide | it fills | 40 to 60 | `band` with `grow: "up"` behind the words, act `draw` |
+| Heat, dusk, tide | it fills | 40 to 60 | `band` with `grow: "up"` and `turns`, act `draw` with `curve: "run"` |
 | Definition is corrected | not that, but this | 10 and 20 | `entry`, `strike`, then `reset` |
 | Text gets shorter, page moves up | less | 15 | `reset` of a flowing block |
 | The whole page | all of it, one thing | 20, rest 10 | shot on `["label", "foot"]` with `h: 1560` |
@@ -150,6 +150,7 @@ cd ..
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<NN>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft        # out/v4/<NN>_draft.mp4, half size, no sound
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>              # out/v4/final/, with sound, two copies
+ffmpeg -i out/v4/<NN>_draft.mp4 -i out/v4/<NN>_mix.wav -c:v copy -shortest /tmp/listen.mp4            # a draft with sound
 # after a change of sound only: the same line with `encode` at the end
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
 .venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4
@@ -180,19 +181,19 @@ export const film: Film = {
 | `head` | `{ id: "h", kind: "head", text: "Put the\nkettle on", fit: "each", lead: 4 }` (`fit: "each"`: `lead` is the space between lines in rows; else `size`, `lead`, `align`) |
 | `para` | `{ id: "b", kind: "para", span: 7, size: 40, drop: 3, hyphens: ["wa-ter"], text: "..." }`; `set: "left"`, `columns: 2`, `air: 2` between paragraphs instead of an indent, `label: "a"`, `hang: 1.2`, `caps: true` |
 | `quote` | `{ id: "q", kind: "quote", size: 160, text: "“Leave it\nalone.”", by: "Every cook", byGap: 5, rules: false }` |
-| `note` | `{ id: "n", kind: "note", mark: "*", size: 26, text: "Then turn it off." }` |
+| `note` | `{ id: "n", kind: "note", mark: "*", rule: 0.3, hang: 0.72, size: 26, text: "Then turn it off." }` |
 | `margin` | `{ id: "m", kind: "margin", beside: "b/water", col: 9, span: 4, size: 28, text: "Cold." }` |
 | `entry` | `{ id: "e", kind: "entry", word: "steep", fit: true, parts: "steep", sound: "/stiːp/", cls: "verb", senses: ["...", "..."], example: "...", text: 54, hang: 1.3 }`, parts `e.word e.parts e.sound e.cls e.a e.b e.example` |
 | `list` | `{ id: "l", kind: "list", size: 230, text: 54, rules: true, items: [{ n: "One", text: "Boil it." }] }`, parts `l.n1 l.t1 l.rule1` |
 | `letter` | `{ id: "p", kind: "letter", dear: "Dear kettle,", text: "...", close: "Yours,", sign: "M4 30 C...", signBox: [100, 40] }`, parts `p.dear p.text p.close p.sign` |
-| `index` | `{ id: "i", kind: "index", size: 112, air: 5, items: [{ t: "Invoice", to: "spam.", wait: 1 }] }`, parts `i.t1 i.to1 i.dots1`; `toTone`, `dotTone`, `dot`, `step` |
+| `index` | `{ id: "i", kind: "index", size: 112, air: 5, items: [{ t: "Invoice", to: "spam.", wait: 1 }] }`, parts `i.t1 i.to1 i.dots1` (a shot over a whole line: `on: ["i.t1", "i.to1"]`); `toTone`, `dotTone`, `dot`, `step` |
 | `folio` | `{ id: "f", kind: "folio", left: "Notes", right: "Tea", size: 26 }`, parts `f.l f.m f.r` |
-| `rule` `band` `shape` | `{ id: "r", kind: "rule", weight: 3 }`, `{ id: "g", kind: "band", around: ["n"], pad: 30, bleed: true, tone: "ink" }` (or `row`, `rows`; `grow: "up"`), `{ id: "s", kind: "shape", d: "M0 0H10V10Z", box: [10, 10], span: 2 }` |
+| `rule` `band` `shape` | `{ id: "r", kind: "rule", weight: 3 }`, `{ id: "g", kind: "band", around: ["n"], pad: 30, bleed: true, tone: "ink" }` (or `row`, `rows`; `grow: "up"`, `turns: "paper"` = what stands on it changes tone exactly on its edge; a whole page: `row: -80, rows: 900, bleed: true`), `{ id: "s", kind: "shape", d: "M0 0H10V10Z", box: [10, 10], span: 2 }` |
 
 | Act | Example |
 |---|---|
-| `set` | `{ at: 60, do: "set", on: "q", how: "words", each: 3 }`; `how`: `words letters lines rise slide cut`; `frames: [60, 66]` one for each word (for `lines` one for each line) |
-| `ink` | `{ at: 60, do: "ink", on: "b/only matter", to: "ink", each: 5 }` |
+| `set` | `{ at: 60, do: "set", on: "q", how: "words", each: 3 }`; `how`: `words letters lines rise slide cut`; `frames: [60, 66]` one for each word (for `lines` one for each line); a frame below 0: there from the start; `each: 0`: all at once |
+| `ink` | `{ at: 60, do: "ink", on: "b/only matter", to: "ink", each: 5 }`; also rules, dots, bands: `on: "i.dots1"` |
 | `rule` `strike` `field` `box` | `{ at: 80, do: "strike", on: "e.a", tone: "accent" }`; away with `{ at: 120, do: "off", on: "e.a", what: "strike" }` |
 | `off` | `{ at: 90, do: "off", on: "q", how: "lines" }`; words go; `cut`, `fade` |
 | `draw` | `{ at: 90, do: "draw", on: "p.sign", len: 28 }` |
@@ -200,7 +201,7 @@ export const film: Film = {
 | `move` | `{ at: 100, do: "move", to: { h: { text: "New" }, b: { gone: true }, n: { row: 40, k: 3 } }, len: 24, each: 1 }`; several blocks at once; `how: "fade"` or `"lines"`; also `row col span tone without`; `carry: true` or `["a", "b"]`: words that change blocks travel, `edge: { band, inside, outside }` turns their colour on the edge of a band |
 | `follow` | `{ at: 200, do: "follow", on: "h/*", to: "n/*", len: 30, x: 540, y: 640, size: 600 }`; `x y size` on the screen while it travels, `lift` and `land` its first and last frames (16), `tone`, `toTone` (keeps it after landing), `keep: true` (also stays where it was) |
 
-Component: `<Page film={film} f={f} blur={0.32} under={svgInPagePixels}>{svgInScreenPixels}</Page>`. For own drawings: `camera(film, f)` gives `{ cx, cy, z }`, `toScreen(cam, x, y)`, `boxFor(stateAt(prepare(film), f), "body/word")` the box of words in page pixels (ink left and right, capitals to baseline), `poses(film, f)`, `ease("glide", f, at, len)`, `tint(a, b, t)`.
+Component: `<Page film={film} f={f} blur={0.32} under={svgInPagePixels}>{svgInScreenPixels}</Page>`. For own drawings: `camera(film, f)` gives `{ cx, cy, z }`, `toScreen(cam, x, y)` gives `[x, y]`, `boxFor(stateAt(prepare(film), f), "body/word")` the box of words in page pixels as `{ x0, y0, x1, y1 }` (ink left and right, capitals to baseline), `poses(film, f)`, `ease("glide", f, at, len)`, `tint(a, b, t)`.
 
 ## Checks and traps
 
@@ -214,7 +215,7 @@ Component: `<Page film={film} f={f} blur={0.32} under={svgInPagePixels}>{svgInSc
 - "runs ... px in one frame": more `dip`, more frames, or shorten the page between.
 - Text in `read` that comes with the voice needs 8 frames after its last word; silent text 10 plus 6 per word.
 - **Empty lower third**: let the next block, the band or a column begin there, pale. It is a page; it goes on.
-- `flow_check` with the video finds what the data cannot: no movement in the first 0.4 s (small words are not enough; a line has to rise or the camera move) and a frozen end. Run `page_check` first: `flow_check` reads what it wrote.
+- `flow_check` with the video finds what the data cannot: no movement in the first 0.4 s (small words are not enough; a line has to rise or the camera move) and a frozen end (a recoloured full stop is too small to count). Run `page_check` first: `flow_check` reads what it wrote.
 - Digits are refused by `flow_check`: write numbers as words. Small caps have no accents in some faces; the error names the sign.
 - `boxFor` a mark (`*`) is only the mark. A shot on it alone needs `z` or a small `w`.
 
