@@ -23,7 +23,7 @@ export const film: Film = {
         { at: T.wake - 12, len: 9, amp: 0 },
         { at: T.end - 14, len: 24, form: flat(1190), amp: 34, calm: 2 },
       ],
-      ripples: [{ at: T.tick, x: 0.12, amp: 14, len: 16 }],
+      ripples: [{ at: T.tick, x: 0.12, amp: 20, len: 16, beats: 2, wide: 56, wave: 54 }],
     },
     him: {
       keys: [

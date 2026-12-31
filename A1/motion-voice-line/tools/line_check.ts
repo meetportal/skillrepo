@@ -42,6 +42,8 @@ try {
     if (hard.length) fault.push(`line ${n} flickers at ${show(hard)}: the wave moves more than 95 px in a frame; less amp, or wave 1.5`);
     if (dead.length > 12) note.push(`line ${n} lies still while ${whoOf(film, n)} speaks: ${show(dead)}. Right only if that is the point`);
   }
+  const still = (f: number) => names.every((n) => { const a = lineAt(film, n, f - 1), b = lineAt(film, n, f); return b.op < 0.02 || b.pts.every((p, i) => Math.hypot(p.x - a.pts[i]!.x, p.y - a.pts[i]!.y) < 0.4) && a.from === b.from && a.to === b.to && a.color === b.color; });
+  if (Array.from({ length: 19 }, (_, i) => film.frames - 19 + i).every(still)) note.push("no line moves in the last 20 frames: a small ripple that ends 4 to 10 frames before the end keeps the picture alive (flow_check refuses frozen frames, unless something of your own moves)");
   // 3. words: readable, not cut by a line, on their word of the voice
   const texts: Record<string, unknown>[] = [], bare = (q: string) => q.toLowerCase().replace(/[^\p{L}\p{N}']/gu, "");
   for (const s of film.says) {
@@ -59,7 +61,7 @@ try {
       if (s.under) { const edge = lineAt(film, s.under.line, f), ys = edge.pts.filter((p) => p.x > x0 && p.x < x1).map((p) => p.y); if (ys.some((y) => y > y0)) worst = Math.min(worst, ratio(b.color, groundAt(film, f))); if (ys.some((y) => y < y1)) worst = Math.min(worst, ratio(colorOf(look, s.under.color), edge.field ?? groundAt(film, f))); continue; }
       worst = Math.min(worst, ratio(b.color, s.on ? colorOf(look, s.on) : back));
     }
-    if (hit.length > 3) fault.push(`a line runs through "${s.say.replace(/\n/g, " ")}" at ${show(hit.flatMap((f) => [f, f + 1]))}; move one of them, less amp, or over: true if it is meant`);
+    if (hit.length > 2) fault.push(`a line runs through "${s.say.replace(/\n/g, " ")}" at ${show(hit.flatMap((f) => [f, f + 1]))}; move one of them, less amp, or over: true if it is meant`);
     if (!s.set && worst < 4.5) fault.push(`"${s.say}" has a contrast of ${worst.toFixed(1)}, needs 4.5`);
     if (film.voice?.words.length && !s.set) { const first = bare(s.say.split(/\s+/)[0]!), w = film.voice.words.filter((q) => bare(q.t) === first).sort((p, q) => Math.abs(p.f - s.in) - Math.abs(q.f - s.in))[0]; if (w && Math.abs(w.f - s.in) > 4 && Math.abs(w.f - s.in) < 40 && !s.starts) note.push(`"${s.say.replace(/\n/g, " ")}" comes at ${s.in}, its first word is said at ${w.f}`); }
     const boxOf = (f: number) => { const b = blockOf(film, s, f); if (s.how !== "along") return b.box.map(Math.round); const p = alongAt(film, s, f, b).filter((q) => q !== null), h = b.size * 0.5; return p.length < b.glyphs.length ? [-999, 0, 999, 0] : [Math.min(...p.map((q) => q.x)) - h, Math.min(...p.map((q) => q.y)) - h * 1.4, Math.max(...p.map((q) => q.x)) + h, Math.max(...p.map((q) => q.y)) + h * 0.4].map(Math.round); };

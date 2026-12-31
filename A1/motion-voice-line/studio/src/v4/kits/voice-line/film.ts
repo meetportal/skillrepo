@@ -58,7 +58,7 @@ export type VoiceLineDef = {
   phase?: number;
   /** bends away from another line while that one speaks */
   gives?: { to: string; px: number }[];
-  /** small authored tremble without the voice: a cricket, a knock. x 0..1 along the line, `beats` pushes in `len` frames, `run` px it travels */
+  /** small authored push without the voice. x 0..1 along the line, `beats` pushes in `len` frames, `run` px it travels. Smooth as it is; a cricket: beats 2, wide 56, wave 54 */
   ripples?: { at: number; x: number; amp?: number; len?: number; beats?: number; wide?: number; wave?: number; run?: number }[];
   /** bars: distance and width */
   pitch?: number;
@@ -125,6 +125,9 @@ export type Film = {
   grounds?: [string, number, number?][];
   rest_from: number; bed: Record<string, unknown>[]; sounds: Sound[]; fx_db?: number; bed_db?: number;
 };
+
+/** Keys of a line that lies hidden on another form and leaves it at `at`: one becomes two. More keys may follow: `keys: [...splitOff(flat(850), 330, flat(530), { color: "her" }), { at: 390, amp: 80 }]`. */
+export const splitOff = (on: Form, at: number, form: Form, rest: Omit<Key, "at" | "form" | "len" | "curve" | "op"> & { len?: number } = {}): Key[] => { const { len = 15, ...o } = rest; return [{ at: 0, form: on, ...o, op: 0 }, { at, op: 1, curve: "cut" }, { at, len, form }]; };
 
 // ---------------------------------------------------------------- the voice
 const FLAT0 = flat(900);
@@ -210,8 +213,8 @@ export const lineAt = (film: Film, name: string, f: number): Solved => {
     }
     for (const r of def.ripples ?? []) {
       const L = r.len ?? 18, t = (f - r.at) / L; if (t < 0 || t >= 1) continue;
-      const c = r.x * all + (r.run ?? 0) * t, q = (len[i]! - c) / (r.wide ?? 90), beats = r.beats ?? 3;
-      rip += (r.amp ?? 16) * Math.exp(-q * q) * Math.cos((2 * Math.PI * (len[i]! - c)) / (r.wave ?? 60)) * Math.pow(Math.sin(Math.PI * ((t * beats) % 1)), 1.5) * (r.run ? 1 - t * t : 1);
+      const c = r.x * all + (r.run ?? 0) * t, q = (len[i]! - c) / (r.wide ?? 74), beats = r.beats ?? 1;
+      rip += (r.amp ?? 16) * Math.exp(-q * q) * Math.cos((2 * Math.PI * (len[i]! - c)) / (r.wave ?? 190)) * Math.pow(Math.sin(Math.PI * ((t * beats) % 1)), 1.5) * (r.run ? 1 - t * t : 1);
     }
     let bx = p[i]![0], by = p[i]![1]; tremble.push(rip);
     for (const g of def.gives ?? []) { const o = stateOf(film, g.to, f), e = hear(film.voice, whoOf(film, g.to), "loud", f, 6), op = o.form.pts[Math.round(o.mouth * (N - 1))]!; by += Math.sign(by - op[1] || 1) * g.px * e * Math.exp(-Math.pow((bx - op[0]) / 330, 2)); }
