@@ -1,6 +1,6 @@
 ---
 name: motion-two-inks
-description: Make a flat, exact film (1080x1920, 30 fps, 18 to 28 s) in Remotion printed with two transparent inks, in which everything that matters happens where they overlap. Discs, boxes and big words glide over each other, the third colour appears and with it the word; half a word lies on each plate and is whole only in register; plates slip and snap, flood the frame, are wiped off, run out of ink. True multiply on warm stock, solid forms, one heavy face. Use for overprint, two colour print, riso or screen print look without grain, two circles meet, Venn diagram that speaks, trading circles, misregistration, colour separation, a meeting, a match, a yes, before and after, two sides that agree, with a voice or with sound only.
+description: Make a flat, exact film (1080x1920, 30 fps, 18 to 28 s, or a scene of ten) in Remotion printed with two transparent inks, in which everything that matters happens where they overlap. Discs, boxes and big words glide over each other, the third colour appears and with it the word; half a word lies on each plate and is whole only in register; plates slip and snap, flood the frame, are wiped off, run out of ink. True multiply on warm stock, solid forms, one heavy face. Use for overprint, two colour print, riso or screen print look without grain, two circles meet, Venn diagram that speaks, trading circles, misregistration, colour separation, a meeting, a match, a yes, before and after, two sides that agree, with a voice or with sound only.
 ---
 
 # motion-two-inks
@@ -22,7 +22,7 @@ Examples: `reels/268-english-two-inks` (a sender and an inbox cross all the time
 3. **The third colour is news.** Something is learned each time it appears. Keep one overlap for the film's main word.
 4. **Solid forms with razor edges.** No grain, no halftone, no shadow, no outline.
 5. **A hole is as good as a word.** Cut out of a plate it shows stock, and the other ink when that passes under it.
-6. **Out of register is a statement**, 14 to 50 px for a whole word, and it ends in register. A hairline of 5 to 8 px may stay in the last frame.
+6. **Out of register is a statement**, 14 to 50 px for a whole word, and it ends in register. A hairline in the last frame has to look meant (8 px or more), or it is a fault.
 7. Same ink over same ink stays flat: forms of one plate melt together. Use it.
 
 | Thing | Value |
@@ -33,7 +33,8 @@ Examples: `reels/268-english-two-inks` (a sender and an inbox cross all the time
 | Key word | 190 to 380 px, 800 to 930 px wide with `fit` |
 | Second size | 80 to 130 px, in `both`, never in one ink |
 | Smallest | 72 px in one ink or as a hole, 44 px in `both` |
-| Optical middle | x 540, y 820; a second form may live at y 1400 to 1800 |
+| Words | inside x 70 to 1010, y 270 to 1300 (the app covers the rest); `set: true` is exempt |
+| Optical middle | x 540, y 820; the lower third belongs to a form: a dome, a box, what waits |
 | Lines | `lead` 0.8 to 0.96 for big lowercase, 1.1 for sentences |
 
 ## Colour
@@ -42,7 +43,7 @@ Examples: `reels/268-english-two-inks` (a sender and an inbox cross all the time
 - Good pairs lie opposite or nearly so and are equally heavy: then neither wins and the overlap is a dark neutral with a tint. Warm and cool reads as two parties at once.
 - True printing often gives a muddy brown or olive. `both` sets a proofed colour: take the true one, pull it towards the cooler ink and make it darker.
 - Stock is warm and near white, `#F3EDE0` to `#F7F0E1`. A dark or strong ground is a plate that covers the frame, not another stock.
-- Not red with black and white. Taken: raspberry and fern on cream (268)@BCOL@, violet and moss (starter).
+- Not red with black and white. Taken by finished films: raspberry and fern on cream (268)@BCOL@, violet and moss (starter).
 
 ## Type
 
@@ -54,8 +55,8 @@ One heavy face for the film, weight 700 to 900, lowercase for single words, sent
 - Two plates that meet move towards each other at the same time and equally fast: 16 frames, stop 12 to 16 px short, then `snap` 6 frames on the word of the voice. This is the only overshoot in the film.
 - A flood: 20 to 24 with `hand`. Leaving: 12 to 18 with `leave`. Words leave by a wipe of 8, or on their form.
 - A form turns into the next one: same ink, new place, `x y r` in one key. Avoid removing a form and bringing the same ink in again.
-- Rest at least 24 frames after each meeting, 30 for the main word. Then the plates move on; no form hovers.
-- First 12 frames: a form is already under way over another one. Last 20: a hairline opens at one edge (key of 7 px, 18 frames, `hand`).
+- Rest at least 24 frames after each meeting, 30 for the main word. Then the plates move on; no form hovers, unless floating is what the film is about (then 12 to 20 px in 60 frames, `live`).
+- First 12 frames: a form is already under way over another one. Last 20: a word is completed, or a hairline opens at one edge (key of 7 px, 18 frames, `hand`).
 - Ten seconds hold two forms, two meetings, one shared word and about 12 words; the last information stands for a third of it.
 
 ## From a line of copy to a picture
@@ -94,13 +95,14 @@ Use each once. The signature needs one of the first five.
 | One comes out of the other | there were two | 24 | both start on one place |
 | Trading circles | more of this, less of that | 16 each | `row` in `live` |
 | Forms melt | together | 16 to 20 | same ink, one place |
-| Wall of a word | everyone, always | 4 apart | five words `cut`, `lead` by `y` |
+| Wall of a word | everyone, always | 4 apart | the same word five times, `cut`, 196 px apart |
 | Ink runs out | used up, tired | 40 | `dry` with `at` |
 | Printed with too little ink | a poor try | still | `dry` without `at` |
-| Horizon | rest, evening | 24 | box w 1080 rises under a disc |
+| Dome or horizon | who waits, who takes in | 24 to 26 | disc r 600 at y 1640, or box w 1080 |
+| Small ones land in the big one | let in, one by one | 15 to 17 | discs r 66 of a, dark as soon as they lie on b |
 | Outside only | left over | rest | word with `outside` |
 
-Taken by the example films, do not repeat as a signature: "match" in five stripes of a disc, "everyone" as a wall, "No, thanks." after a flood (268)@BDEV@; "dusk" in the overlap of a disc and a box (starter). From the references, never rebuild: two grainy balls in violet and magenta on black and white with an opening ground; four pale circles in a row under tick marks.
+Taken by the example films, do not repeat as a signature: "match" in five stripes of a disc, "everyone" as a wall, "No, thanks." after a flood, "hi." in the full overlap (268)@BDEV@; "dusk" in the overlap of a disc and a box (starter). From the references, never rebuild: two grainy balls in violet and magenta on black and white with an opening ground; four pale circles in a row under tick marks.
 
 ## Six structures
 
@@ -127,7 +129,7 @@ Put a track with word times into `studio/public/vo/<id>/` (`vo.wav`, `words.json
 4. Draft, sheet of 6 frames a second, every meeting frame by frame; a fresh critic with stills and the rules above. Expect two or three rounds.
 5. Final, checks on the finished file, both copies.
 
-Honest times on 4 cores without a graphics card: `ink_check` 4 s, 8 stills 12 s, a draft of 28 s film @DRAFT@, final with both copies @FINAL@. A film takes one to two hours, most of it words and frames.
+Honest times on 4 cores without a graphics card: `ink_check` 4 s, 8 stills 12 s, a draft of 28 s film 35 s, final with both copies 2 minutes; a scene of ten seconds takes half of that. A film takes one to two hours, most of it words and frames.
 
 ## Commands
 
@@ -151,10 +153,11 @@ tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> d
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>              # out/v4/final/, with sound, two copies; needs the mix
 # after a change of sound only: the same line with `encode` at the end
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
-.venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4
-ffmpeg -i out/v4/<NN>_draft.mp4 -vf "fps=6,scale=135:-1,tile=14x12" -frames:v 1 /tmp/sheet.jpg
+.venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4      # broken frames; draft and final must come from the same film.ts
+.venv/bin/python tools/ink_fringe.py out/v4/final/<file name>.mp4 "#stock" "#a" "#b" "#third"      # are the flat colours and the edges still clean
+ffmpeg -i out/v4/<NN>_draft.mp4 -vf "fps=6,scale=135:-1,tile=14x12" -frames:v 1 /tmp/sheet.jpg      # ten seconds: tile=12x5; from the draft, a sheet of the final shifts the colours
 ```
-Exit code 1 of a check means a line that starts with FAULT.
+Exit code 1 of a check means a line that starts with FAULT. `stills.mjs` writes `f0030.jpg` and so on; its remark about memory means nothing. `new_reel.py` makes `reels/<id>/script.json`: write the words into it, nothing reads it.
 
 ## How the kit thinks: `film.ts`
 
@@ -180,7 +183,8 @@ export const film: Film = {
 - **Shared**: `split` `letters` (default), `rows`, `columns` with `bands`, `halves`; `first` the plate of the first band; `r` or `w h round` its form, `base` the baseline below the middle; `open` 0 solid to 1 open; `keysA keysB` each plate's own way, 0 is in register. No `ink`.
 - **Limits**: `within`, `outside` with an id or a list. `wipe: { at, len, from, out, curve }`, one or a list; before `at` the thing is not there. `dry: { from, reach, rough, streaks, at, len }`, `reach` 0 to 1 of its length.
 - **set: true** a set piece that may be cropped, covered or repeated; it is not checked. **last** frame of the last spoken word for lines that build with the voice.
-- **rest_from** the frame from which nothing new has to be read. Notes are written `G4`, `F#3`; `db` -20 is a clear event, -30 a detail; `pan` -1 to 1.
+- **Type** on words and shared: `size align font wght track lead pairs`; `pairs: { oa: 0.025 }` opens a pair by that part of the size.
+- **rest_from** the frame from which nothing new has to be read: the end of the last wipe that counts, at least 75 frames before the end, in a scene of ten seconds a third of it. Notes are written `G4`, `F#3`; `db` -20 is a clear event, -30 a detail; `pan` -1 to 1.
 
 ## Parts, one line each
 
@@ -206,6 +210,8 @@ All are exported by `studio/src/v4/kits/two-inks` together with `mix`, `clamp`, 
 - A hole that crosses the edge of a form is read in two colours; keep the edge off thin strokes and out of the counters of small words.
 - Letters with a wide gap (`r t`, `a y`) make uneven stripes: `pairs`, or another word. Five letters are ideal, three to seven work.
 - A form that swells through the lower third needs its next place written first, or it jumps.
+- **The product as a slide.** Name, caption and two resting circles are the weakest seconds of every draft: the forms must go on doing what the line says.
+- **Words over the meeting point.** Leave the place where the plates meet free of type until they rest.
 - Digits are refused by `flow_check`: write numbers as words.
 
 ## Other subjects
