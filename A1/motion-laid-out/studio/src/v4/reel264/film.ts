@@ -25,7 +25,7 @@ export const film: Film = {
     spam: { word: "Spam", size: sizes(["Spam"], 620, font)[0], color: "paper" },
     the: { word: "The", size: the }, modern: { word: "modern", size: modern }, wingw: { word: "wing", size: wing },
     main: { kind: "sign", say: "yourbrand.com", body: "a", color: "paper", size: [900, 220] },
-    d1: { kind: "sign", say: [{ t: "getyourbrand.com", size: 74 }], body: "paper" }, d2: { kind: "sign", say: [{ t: "tryyourbrand.com", size: 74 }], body: "paper" }, d3: { kind: "sign", say: [{ t: "yourbrand.co", size: 74 }], body: "paper" },
+    d1: { kind: "sign", say: [{ t: "getyourbrand.com", size: 74, align: "l" }], body: "paper" }, d2: { kind: "sign", say: [{ t: "tryyourbrand.com", size: 74, align: "l" }], body: "paper" }, d3: { kind: "sign", say: [{ t: "yourbrand.co", size: 74, align: "l" }], body: "paper" },
     ...Object.fromEntries(mails.map((k, i) => [k, { kind: "envelope", body: "b" }])),
     pane: { kind: "pane", noShadow: true, size: [936, 256], over: true },
     west: { kind: "tile", size: [44, 624], body: "ink" }, east: { kind: "tile", size: [44, 624], body: "ink" }, floor: { kind: "tile", size: [936, 44], body: "ink" },
