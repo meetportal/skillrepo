@@ -336,11 +336,11 @@ export const equal = (ids: string[], total = FW): Record<string, number> => Obje
 /** One band wide, the others slim: the accordion. */
 export const peak = (ids: string[], open: string, slim = 72, total = FW): Record<string, number> => { if (!ids.includes(open)) throw new Error(`peak: "${open}" is not one of ${ids.join(", ")}`); return Object.fromEntries(ids.map((id) => [id, id === open ? total - slim * (ids.length - 1) : slim])); };
 /** Runs side by side round the same corners. `pts` is the middle line of the whole bundle, r the radius of that middle line. */
-export const bundle = (b: { id: string; colors: Ink[]; w: number; pts: P2[]; r: number; keys: Run["keys"]; act?: string; stagger?: number; /** the leg after the corner turns; with this `pts` are the straight or bent start */ swing?: SwingKey[] }): Run[] => b.colors.map((color, i) => {
-  const o = (i - (b.colors.length - 1) / 2) * b.w, P = b.pts;
+export const bundle = (b: { id: string; colors: Ink[]; w: number; /** ground between the bands */ gap?: number; pts: P2[]; r: number; keys: Run["keys"]; act?: string; stagger?: number; /** the leg after the corner turns; with this `pts` are the straight or bent start */ swing?: SwingKey[] }): Run[] => b.colors.map((color, i) => {
+  const o = (i - (b.colors.length - 1) / 2) * (b.w + (b.gap ?? 0)), P = b.pts, wide = b.colors.length * b.w + (b.colors.length - 1) * (b.gap ?? 0);
   if (P.length > 3 || (b.swing && P.length !== 3)) throw new Error(`bundle "${b.id}": give two points, or three with one corner`);
   const [a, c, e] = P as [P2, P2, P2], sum = e ? Math.sign((c[0] - a[0]) * (e[1] - c[1]) - (c[1] - a[1]) * (e[0] - c[0])) : 0, r = b.r - o * sum;
-  if (b.r < ((b.colors.length + 1) * b.w) / 2 - b.w / 2 + 1) throw new Error(`bundle "${b.id}": r ${b.r} is too small for ${b.colors.length} bands of ${b.w}; take more than ${(b.colors.length * b.w) / 2}`);
+  if (b.r <= wide / 2) throw new Error(`bundle "${b.id}": r ${b.r} is too small for ${b.colors.length} bands that are ${wide} wide together; take more than ${wide / 2}`);
   const pts = offset(P, o);
   return { id: `${b.id}${i}`, color, w: b.w, pts, r, act: b.act, ...(b.swing ? { swing: { mid: P, o, r: b.r, keys: b.swing } } : {}), keys: b.keys.map((k) => ({ ...k, at: k.at + i * (b.stagger ?? 0) })) };
 });

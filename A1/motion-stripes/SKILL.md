@@ -30,10 +30,11 @@ Examples: `reels/272-english-stripes` (one line carries all mail until cold emai
 | Band at rest | 24 px at least, with a word upright in it 150 to 190, with level words from 330 |
 | Slats | 6 to 8 of 1080, 6 to 10 of 1920; never slimmer than 80 |
 | Gap between bands that are apart | 60 to 100, all equal; the outer one may be the text margin, 70 |
+| Safe area for what is read | x 70 to 1010, y 270 to 1300; forms and set pieces run to all edges |
 | Text block | x 70 to 1010; `fit(text, 940, style)` for every line; baselines cap height plus 45 to 60 apart |
 | Key words | 200 to 400 px, a single short word up to 660 |
 | Smallest text | 60 for lines that are read, 44 is the floor |
-| Word upright in a band | size 0.8 of the band, `side: "mid"`, `x` 0.35 of the size, `rot: -90` |
+| Word upright in a band | size 0.8 of the band: `{ on: "a", side: "mid", align: "l", x: 0.345 * size, y: 1270, rot: -90 }`; with `align: "l"` the `y` is its foot |
 | Contrast | each ink 4.5 to 1 on each colour it can touch; neighbouring bands 1.3 to 1 or more |
 
 ## Motion
@@ -45,7 +46,7 @@ Examples: `reels/272-english-stripes` (one line carries all mail until cold emai
 - Rest: 10 frames plus 6 per word after the last edge has landed. The widest band rests longest.
 - Never two moves with one message. While an edge travels no word arrives, except the one it uncovers.
 - First 12 frames: an edge is already moving. Last 40: one small thing still comes in; it finishes the mark.
-- Rhythm of 28 s: three rows (50 frames each), a push, a long stop with one dry detail, then wide calm layouts.
+- Rhythm of 28 s: three rows (50 frames each), a push, a long stop with one dry detail, then wide calm layouts. Ten seconds: two rows, one push, one still moment, the name; about 12 words; `rest_from`, the frame of the last information, at 200 or earlier.
 
 ### What survives the phone (measured with `tools/flicker_test.py`)
 
@@ -77,6 +78,7 @@ Use each once. The signature needs one of the first five.
 | Bands shrink into letters | they were the name | 18 | `stems`, layout from the stems, `spans` |
 | Edge drives through a word | the same, seen from the other side | 16 | say without `on`, a layout key |
 | Bands bend round a corner | goes on, arrives | 30 | `bundle`, `runs` |
+| Shutter comes down and pushes the words before it | refused, held | 16, both with the same key | a `sheet` from `h: 0`, says with `keys` |
 | Blind shuts | that was it | 25 to 30 | `blinds`, `axis: "h"` |
 | Blind opens to a light act | new, relief | 25 to 30 | `blinds`, `axis: "v"` |
 | One slat peeks | anybody there? | 24 | `peek: 0.7, slats: [5], gap: "<bright>"` |
@@ -90,8 +92,8 @@ Use each once. The signature needs one of the first five.
 | Sheets rise side by side | a new start | 15, 3 apart | three `sheets` with `color` |
 | Load on a track | runs, waits | 26 plus drift | say with `on`, `keys`, `plate` |
 | Straight lines swing round the corner | the same lines, another goal | 20 to 24 | `bundle` with `swing` |
-| Shutter keeps them waiting | held, they knock twice, the second time weaker | 26, then still | `blinds` with `slats`, a `sheet` of the shutter's colour in the act behind it |
-| Word runs along the bend | on its way | 30 to 40 | `on: "<run>"`, `ride` |
+| It knocks | let us through | 6 up, 14 back, the second time half as far | `keys` with `start`, then `soft` |
+| Word runs along the bend and under a band | on its way, arrived | 40 | `on: "<run>"`, `ride` |
 | Gap runs up a band | one at a time | 30 to 70 | `marks` in the ground colour |
 | Diagonal stop | a tilt, haste | 18 | `turns` to 45 |
 | Blends step against each other | a valley, dusk | 14 to 20 | `blend`, `shifts` with `stagger` |
@@ -147,7 +149,7 @@ cd ..
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<NN>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft        # out/v4/<NN>_draft.mp4, half size, no sound
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>              # out/v4/final/, with sound, two copies
-# after a change of sound only: the same line with `encode` at the end
+# after a change of sound only: the same line with `encode` at the end. dropouts compares a final with a draft of the same state: render the draft again after changes
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
 .venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4
 ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=170:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg   # from a final: scale=170:-1:in_color_matrix=bt709,format=rgb24
@@ -178,14 +180,14 @@ export const film: Film = {
 - **shifts** `{ band, at, by, len, stagger }`: moves the `blend: ["plum", "clay"]` of one band or a list of bands along them by px.
 - **blinds** `{ at, to, n, len, stagger, from, axis, gap, peek, hold, slats, cut }`. `to` is the act on the back. `from` `l` `r` `c` `edges`. `gap` is the colour seen between slats that stand on edge. `peek` 0 to 0.9 opens so far, waits `hold` frames and shuts; `slats: [2]` moves only these. `cut: true` changes the act at once.
 - **sheets** `{ id, act, color | swap, keys: [{ at, x, y, w, h, len }] }`: a band across the others. `swap: { plum: "mint", mint: "plum" }` exchanges colours in its area.
-- **runs** `{ id, act, color, w, pts, r, keys: [{ at, head, tail, len, curve }] }`: a band along a path with round corners, `head` and `tail` 0 to 1 of its length. `...bundle({ id, act, colors, w, pts, r, keys, stagger })` lays several side by side round one corner; the runs are called id0, id1. With `swing: [{ at, to: 90, reach: 700, len: 24 }]` and three points the leg after the corner turns like a switch: `to` degrees out of the straight, right is positive, `reach` its new length; start with three points in one line.
+- **runs** `{ id, act, color, w, pts, r, keys: [{ at, head, tail, len, curve }] }`: a band along a path with round corners, `head` and `tail` 0 to 1 of its length. `...bundle({ id, act, colors, w, gap, pts, r, keys, stagger })` lays several side by side round one corner; the runs are called id0, id1. With `swing: [{ at, to: 90, reach: 700, len: 24 }]` and three points the leg after the corner turns like a switch: `to` degrees out of the straight, right is positive, `reach` its new length; start with three points in one line.
 - **says** `{ say, x, y, size, align, in, out, ... }`. `y` is the first baseline, `\n` makes lines, `lead` 0.98 of the size.
   - Without `on`: stands on the frame, inverts at each edge. `color` fixes the ink. `below: true`: sheets cover it.
   - `on: "<band>"` with `side` `start` `mid` `end`: `x` counts from there; in rows `y` counts from there and `x` from the left. Cut by the band, travels with it.
   - `fill: "<band>"` with `pad`: letters as wide as the band allows at this `size`; `squeeze: true` presses them flat below their narrowest cut. In rows it fits the height, `wide: 940` also the width.
   - `on: "<run>"` with `ride` in px along the run (`railOf(run).length` is its length).
-  - `how` `rise` `drop` `wipe` `cut` `edge` `stems`; `leave` the same without the last two. Default `rise` on the frame, `edge` in a band. `words: [f, f]` one frame for each word.
-  - `keys: [{ at, x, y, s, rot, ride, len, curve }]`, `rot`, `plate: { color, w, h, pad, r }`, `inks: { l: "mint" }` for single letters, `wght wdth track pairs font`, `set: true` for a set piece that need not be read, `act`.
+  - `how` `rise` `drop` `wipe` `cut` `edge` `stems`; `leave` the same without the last two. Default `rise` on the frame, `edge` in a band: nothing moves but the edges, so without an edge that uncovers it the word pops; then use `wipe` or `keys`. All go word by word, `out` is the frame at which it is gone. `words: [f, f]` one frame for each word.
+  - `keys: [{ at, x, y, s, rot, ride, len, curve }]`, one key moves only what it names, keys for different values may overlap; `rot`, `plate: { color, w, h, pad, r }`, `inks: { l: "mint" }` for single letters, `wght wdth track pairs font`, `set: true` for a set piece that need not be read, `act`.
 - **marks** `{ kind: "rect" | "disc", x, y, w, h, r, color, in, out, on, side, act, keys }`: x, y top left, for a disc its middle.
 - **lens** `[{ at, v: [x, y, zoom], len }]`: the frame point in the middle of the picture. Zoom 1 or more.
 - **act** of a say or mark: the act of its band; on the frame the one that shows at `in` (while a blind turns: its back). Write it when in doubt, `"*"` for all.
@@ -210,6 +212,8 @@ Helpers: `equal(ids, total)`, `peak(ids, open, slim, total)`, `fit(text, width, 
 - **Letters full of edges**: a word may lie on six edges only if it is 200 px or larger. Move the bands, not the word, until no edge runs along a stem.
 - **Peek without effect**: both sides have the same ground, so `gap` must be the bright colour.
 - **Drift that shows**: a word that rests may not drift when its band has stopped.
+- **A thing on a band drifts** while the band changes its width: with `side: "mid"` by half of it, with `start` not at all if the edge before it stands.
+- `fit` returns the size; the size in its style is ignored. `reels/<id>/script.json` holds the spoken text and the speaker: write your lines into it, no tool reads it.
 - Digits are refused by `flow_check`: write numbers as words.
 - A deliberate upright word may leave the safe area by a few px; everything else may not.
 

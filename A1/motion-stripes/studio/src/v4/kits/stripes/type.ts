@@ -89,7 +89,7 @@ export const widen = (text: string, width: number, s: Style): { wdth: number; ok
   return { wdth: (lo + hi) / 2, ok: true };
 };
 /** The size at which a text is exactly `width` px wide, not larger than `max`. */
-export const fit = (text: string, width: number, s: Omit<Style, "size"> = {}, max = 900) => Math.min(max, (100 * width) / inkWidth(text, { ...s, size: 100 }));
+export const fit = (text: string, width: number, s: Omit<Style, "size"> & { size?: number } = {}, max = 900) => Math.min(max, (100 * width) / inkWidth(text, { ...s, size: 100 }));
 
 /** Where to start a line so that its ink sits centred (or left, right) on x. Closing punctuation hangs outside the centre. */
 export const startX = (l: Line, x: number, align: "c" | "l" | "r" = "c", hang = true) => {
