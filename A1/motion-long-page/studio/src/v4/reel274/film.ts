@@ -33,7 +33,7 @@ export const film: Film = {
     { id: "new", kind: "para", col: 6, span: 6, gap: 4, size: 31, lead: 3, cut: 0.35, tone: "ink", wght: 520, set: "left", text: "you@|yourbrand.co" },
     { id: "warm", kind: "para", col: 2, span: 9, gap: 32, size: 41, lead: 4, cut: 0.5, tone: "paper", wght: 560, set: "left", text: "Warmed up\nbefore it says\nanything." },
     // the poster that is there when we come back up
-    { id: "like", kind: "note", under: "head", gone: true, col: 1, span: 12, gap: 8, size: 87, lead: 8, wght: 520, text: "Then write whatever you like." },
+    { id: "like", kind: "note", under: "head", gone: true, col: 1, span: 12, gap: 7, size: 87, lead: 8, wght: 520, text: "Then write whatever you like." },
     { id: "by", kind: "para", under: "like", gone: true, gap: 76, size: 60, lead: 6, wght: 520, caps: true, track: 0.05, set: "left", text: "Set up by" },
     { id: "brand", kind: "head", under: "by", gone: true, gap: 6, span: 9, fit: true, text: "Mailinfra^*^" },
     { id: "free", kind: "para", under: "brand", gone: true, gap: 7, size: 112, lead: 9, track: -0.012, wght: 520, cut: 0.4, set: "left", text: "Start free at **mailinfra.co**" },
@@ -55,7 +55,7 @@ export const film: Film = {
     { at: 452, len: 14, on: "never/Never that", w: 800, left: 205, y: 780, dip: 0.35, read: "never/Never that" },
     { at: 479, len: 20, on: "quiet", left: 110, w: 440, y: 880, dip: 0.3, read: ["quiet", "new"] },
     { at: 548, len: 17, on: "warm", left: 90, w: 860, y: 760, dip: 0.4, read: "warm" },
-    { at: 608, len: 24, on: ["head", "like"], w: 900, y: 830, dip: 1.1, read: ["label", "like/Then write whatever you like"] },
+    { at: 608, len: 24, on: ["head", "like"], w: 900, y: 838, dip: 1.1, read: ["label", "like/Then write whatever you like"] },
     { at: 672, len: 26, on: "brand", left: 90, z: 0.776, y: 410, dip: 0.2, read: ["by", "brand/Mailinfra", "free", "pay/Only pay when it works"] },
   ],
   acts: [
@@ -101,7 +101,7 @@ export const film: Film = {
     { at: 728, do: "follow", on: "brand/*", to: "pay/*", len: 18, x: 930, y: 640, size: 340, toTone: WARM, lift: 9, land: 11, keep: true },
     { at: 750, do: "ink", on: "pay/*", to: WARM, len: 1 },
     { at: 752, do: "set", on: "pay/Only pay when it works", how: "lines", each: 4, len: 11 },
-    { at: 812, do: "rule", on: "free/mailinfra.co", tone: "accent", len: 13 },
+    { at: 818, do: "rule", on: "free/mailinfra.co", tone: "accent", len: 13 },
     { at: 797, do: "ink", on: "pay/works", to: WARM, len: 4 },
   ],
   rest_from: 756,
@@ -122,6 +122,6 @@ export const film: Film = {
     { f: 410, s: "sheet", len: 15, db: -30 }, { f: 424, s: "thud", note: "A2", db: -25 }, { f: 432, s: "drag", len: 9, db: -28 }, { f: 450, s: "pluck", note: "A4", db: -28 }, { f: 460, s: "air", len: 14, db: -30 }, { f: 466, s: "tick", note: "A4", db: -26 }, { f: 480, s: "sheet", len: 18, db: -33 },
     { f: 550, s: "sheet", len: 15, db: -30 }, { f: 502, s: "drag", len: 7, db: -33 }, { f: 520, s: "tick", note: "B4", db: -28 }, { f: 552, s: "stretch", note: "G3", to: "D4", len: 54, db: -30 }, { f: 556, s: "pluck", note: "G3", db: -30 }, { f: 573, s: "pluck", note: "A3", db: -29 }, { f: 589, s: "pluck", note: "B3", db: -28 }, { f: 603, s: "pluck", note: "D4", db: -27 },
     { f: 616, s: "air", len: 22, db: -23 }, { f: 628, s: "crease", note: "D4", db: -22 }, { f: 632, s: "crease", note: "F#4", db: -22 }, { f: 636, s: "pat", note: "D3", db: -17 }, { f: 674, s: "sheet", len: 22, db: -29 }, { f: 706, s: "tick", note: "D5", db: -30 }, { f: 718, s: "tick", note: "F#5", db: -30 },
-    { f: 728, s: "pluck", note: "A5", db: -26 }, { f: 746, s: "thud", note: "D3", db: -18 }, { f: 747, s: "pluck", note: "D5", db: -24 }, { f: 798, s: "pluck", note: "F#5", db: -31 }, { f: 812, s: "drag", len: 12, db: -36 }, { f: 822, s: "glass", note: "D5", db: -30 },
+    { f: 728, s: "pluck", note: "A5", db: -26 }, { f: 746, s: "thud", note: "D3", db: -18 }, { f: 747, s: "pluck", note: "D5", db: -24 }, { f: 798, s: "pluck", note: "F#5", db: -31 }, { f: 818, s: "drag", len: 12, db: -36 }, { f: 826, s: "glass", note: "D5", db: -30 },
   ],
 };

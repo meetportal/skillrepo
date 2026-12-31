@@ -17,7 +17,7 @@
 | 304 to 357 | s.* The part nobody makes posters about. | close to the mark |
 | 353 to 413 | **signature**: the mark falls down the whole page | lands, and "Where it's sent from." is set beside it |
 | 413 to 479 | Not your main domain.† you@yourbrand.co / † Never that. | the address is struck out; a footnote to the footnote, printed smallest and seen largest |
-| 479 to 548 | A quiet one, made for this. you@yourbrand.co becomes you@getyourbrand.co | small, alone in a dark field; "get" opens a gap in the struck address and makes the new one |
+| 479 to 548 | A quiet one, made for this. you@yourbrand.co becomes you@getyourbrand.co | small, alone in a dark field; the struck address comes along, "get" opens a gap in it and the strike lets go |
 | 548 to 608 | Warmed up before it says anything. | the heat rises until the picture is vermilion |
 | 608 to 672 | At last, a poster: Where it's sent from.* / * Then write whatever you like. | the essay is still there; only the mark stays, and the footnote is set as the headline, the words as its footnote |
 | 672 to 838 | Set up by Mailinfra* / Start free at mailinfra.co / * Only pay when it works. | the mark falls once more: the small print is the good news, and the largest line |
