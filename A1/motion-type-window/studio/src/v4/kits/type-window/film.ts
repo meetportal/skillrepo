@@ -117,7 +117,7 @@ export const worldTime = (film: Film, name: string, f: number) => {
     for (let i = 1; i <= film.frames; i++) {
       const { g, skip } = when(film, i);
       const r = film.rewind?.find((q) => i >= q.at && i < q.at + q.len);
-      if (r) { const a = Math.floor(g), b = Math.min(a + 1, i - 1); c.push(mix(c[a]!, c[b]!, g - a)); continue; }
+      if (r) { const a = Math.min(Math.floor(g), i - 1), b = Math.min(a + 1, i - 1); c.push(mix(c[a]!, c[b]!, g - a)); continue; }
       let v = 1;
       for (const k of keys) if (k.at <= i && !gone(k.at, skip)) v = mix(v, k.to, k.len === 0 ? 1 : lin(i, k.at, k.at + (k.len ?? 6)));
       c.push(c[i - 1]! + v);

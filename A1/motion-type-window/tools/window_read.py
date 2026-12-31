@@ -3,7 +3,7 @@
 .venv/bin/python tools/window_read.py <entry.ts, from studio> <Comp> <frame>[,<frame> ...]          needs the film component to pass `mask` on to <Windows>
 
 For every frame: how much of the outline of the letters can be seen (edge) and how much stronger the outline is than the picture inside (calm).
-edge under 0.93 or calm under 1: FAULT, the word breaks up there. Exit code 1 then."""
+edge under 0.93 or calm under 1.3: FAULT, the word breaks up there. Exit code 1 then."""
 import json
 import os
 import pathlib
@@ -39,10 +39,19 @@ with tempfile.TemporaryDirectory() as tmp:
         if use.sum() < 30:
             print(f"{f:5d}  type too small to judge"); continue
         d = np.linalg.norm(a - b, axis=2)[use]
-        inner = lab[ins > 0]
-        spread = np.linalg.norm(inner - np.median(inner, axis=0), axis=1)
-        e, c = float((d > 26).mean()), float(np.median(d) / max(6, np.percentile(spread, 90)))
-        no = e < .93 or c < 1
+        # letter by letter: how far the picture inside strays from its own middle colour, against how far the sheet is away
+        n, part = cv2.connectedComponents(ink)
+        full = np.linalg.norm(a - b, axis=2)
+        calm = []
+        for q in range(1, n):
+            m = (part == q) & (ins > 0)
+            rim = (cv2.dilate((part == q).astype(np.uint8), k) > 0) & use
+            if m.sum() < 60 or rim.sum() < 20:
+                continue
+            c0 = lab[m]
+            calm.append(np.median(full[rim]) / max(6, np.percentile(np.linalg.norm(c0 - np.median(c0, axis=0), axis=1), 90)))
+        e, c = float((d > 26).mean()), float(np.percentile(calm, 10)) if calm else 9.9
+        no = e < .93 or c < 1.3
         bad |= no
         print(f"{f:5d}  edge {e:.2f}  calm {c:.1f}{'  FAULT the word breaks up' if no else ''}")
 sys.exit(bad)

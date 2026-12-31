@@ -28,7 +28,7 @@ export const film: Film = {
   },
   scenes: [
     { id: "now", from: 0, to: 684, ground: LILAC,
-      lens: [{ at: 20, y: 966, z: 1.02, len: 90, curve: "hand" }, { at: T.now + 8, y: 960 - PAN, z: 1, len: 30 }, { at: T.rewind + 40, y: 960, z: 1, len: 0 }],
+      lens: [{ at: 20, y: 968, z: 1.012, len: 90, curve: "hand" }, { at: T.now + 8, y: 960 - PAN, z: 1, len: 30 }, { at: T.rewind + 40, y: 960, z: 1, len: 0 }],
       sheets: [
         { id: "replies", color: L3, box: [0, R(3), 1080, 3000], keys: [{ at: 0, y: 500, len: 0 }, { at: T.replies - 8, y: R(3), len: 14, curve: "settle" }] },
         { id: "letters", color: L2, box: [0, R(2), 1080, 3000], keys: [{ at: 0, y: 500, len: 0 }, { at: T.letters - 8, y: R(2), len: 14, curve: "settle" }] },
@@ -43,7 +43,7 @@ export const film: Film = {
       cuts: [
         { id: "email", say: "EMAIL", x: 540, y: 866, w: 940, h: 320, world: "sea", on: "front", in: -30, how: "cut", keys: [{ at: 0, y: 590, len: 0 }, { at: 1, y: 866, len: 8, curve: "fall" }, { at: T.give - 8, y: 860, len: 22 }],
           turns: [{ at: T.own, world: "own", each: 3, len: 14 }, { at: T.warm, world: "warm", each: 9, len: 16 }] },
-        { id: "spam", say: "SPAM", x: 540, y: 1306, w: 940, h: 300, world: LILAC, on: "spam", in: -30, how: "cut" },
+        { id: "spam", say: "SPAM", x: 540, y: 1290, w: 940, h: 290, world: LILAC, on: "spam", in: -30, how: "cut" },
         { id: "invoices", say: "INVOICES", x: 540, y: R(1) + 203, w: 940, h: 178, world: "sea", on: "invoices", in: 0, how: "cut" },
         { id: "letters", say: "LETTERS", x: 540, y: R(2) + 203, w: 940, h: 178, world: "sea", on: "letters", in: 0, how: "cut" },
         { id: "replies", say: "REPLIES", x: 540, y: R(3) + 203, w: 940, h: 178, world: "sea", on: "replies", in: 0, how: "cut" },
@@ -53,8 +53,8 @@ export const film: Film = {
       ],
       says: [
         { say: "Pause.", x: 70, y: 470, size: 100, in: T.pause + 5, out: 36 },
-        { say: "This", x: 70, y: 470, size: 100, in: T.this, out: T.now + 4 },
-        { say: "is about to hit", x: 70, y: 976, size: 84, color: LILAC, on: "spam", in: T.is, words: [T.is, T.about, T.to, T.hit] },
+        { say: "This", x: 72, y: 470, size: 100, in: T.this, out: T.now + 4 },
+        { say: "is about to hit", last: 80, x: 72, y: 976, size: 84, color: LILAC, on: "spam", in: T.is, words: [T.is, T.about, T.to, T.hit] },
         { say: "all from one domain", x: 540, y: 338 - PAN, align: "c", size: 70, in: T.all, words: [T.all, 314, 324, T.domain], set: true },
         { say: "its own domain", x: 70, y: 1010, size: 92, on: "front", in: T.its, words: [T.its, T.own, T.dom], out: T.warm - 2 },
         { say: "Warm it up", x: 1010, y: 1010, align: "r", size: 92, on: "front", in: T.warm, words: [T.warm, 520, 526], out: T.play - 2 },

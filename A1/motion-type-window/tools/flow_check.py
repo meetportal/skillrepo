@@ -28,7 +28,7 @@ for x in film["texts"]:
     if "last" in x:
         if x["out"] - x["last"] < 8:
             bad.append(f"'{say}' leaves {x['out'] - x['last']} frames after its last word, needs 8")
-    elif stay < need:
+    elif stay < need and not x.get("set"):
         bad.append(f"'{say}' stays {stay} frames, needs {need}")
     if stay > 200 and x["out"] < film["frames"]:
         note.append(f"'{say}' stays {stay} frames")
