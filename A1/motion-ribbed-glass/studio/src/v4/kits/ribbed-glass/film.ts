@@ -12,7 +12,7 @@ export type LensKey = Key & { x?: number; y?: number; r?: number; mag?: number }
 export type Slip = { at: number; from?: number; to?: number; step?: number; len?: number; order?: "left" | "right" | "middle" | "loose"; curve?: Curve };
 /** Seen only from u = a to u = b of every rib (-1 left edge, 1 right edge). */
 export type FacetKey = Key & { a?: number; b?: number };
-export type Form = { name?: string; kind: "disc" | "slab" | "ring" | "bar"; in?: number; out?: number; keys: FormKey[]; /** thickness of a ring */ line?: number; /** corner of a slab */ round?: number; slip?: Slip[]; facet?: FacetKey[]; /** in front of all glass */ front?: boolean };
+export type Form = { name?: string; kind: "disc" | "slab" | "ring" | "bar"; in?: number; out?: number; keys: FormKey[]; /** thickness of a ring */ line?: number; /** corner of a slab */ round?: number; slip?: Slip[]; facet?: FacetKey[]; /** in front of all glass */ front?: boolean; /** seen only inside this round window, whose radius grows from r to `to` */ within?: { x: number; y: number; r: number; to?: number; at?: number; len?: number } };
 export type How = "condense" | "cut" | "fade";
 export type Word = Omit<Style, "font"> & {
   say: string; in: number; out: number; x: number; y: number; font?: string; align?: "c" | "l" | "r"; lead?: number;
@@ -108,11 +108,16 @@ export const dotOf = (film: Film, w: Word, i: number, f = w.in) => {
   const y1 = Math.min(...g.d.split("Z").filter(Boolean).map((c) => { const v = c.match(/-?[\d.]+/g)!.map(Number), ys = v.filter((_, k) => k % 2); return Math.max(...ys); })), r = (y1 - g.y0) / 2; void bare;
   return { x: q.x + q.s * (o.x + (g.x0 + g.x1) / 2), y: q.y + q.s * (o.y + g.y0 + r), r: q.s * r };
 };
-/** Forms that begin as the ribs of a pane and end as the stems of a word. Give them to `forms`; the word itself comes when they stand. */
-export const ribsToStems = (film: Film, w: Word, o: { at: number; len?: number; step?: number; color: string; to?: string; from: { x: number; y: number; w: number; h: number }; gap?: number; out?: number }): Form[] => {
-  const stems = stemsOf(film, w), n = stems.length, cw = o.from.w / n;
-  return stems.map((s, i) => ({ kind: "bar", in: o.at, out: o.out, front: true, keys: [
-    { at: 0, x: o.from.x - o.from.w / 2 + cw * (i + 0.5), y: o.from.y, w: cw - (o.gap ?? 4), h: o.from.h, color: o.color, soft: 1.2, far: 0 },
-    { at: o.at + i * (o.step ?? 1.5), x: s.x, w: s.w, len: o.len ?? 22, curve: "hand" },
-    { at: o.at + 5 + i * (o.step ?? 1.5), y: s.y, h: s.h, color: o.to ?? o.color, len: o.len ?? 22, curve: "hand" }] }) as Form);
+/** Middle and radius of the full stop that would follow the last line of a word: a disc can be that stop. */
+export const stopOf = (film: Film, w: Word, f = w.in) => {
+  const last = linesOf(film, w).at(-1)!, text = w.say.split("\n").at(-1)!, g = layout(text + ".", styleOf(film, w)).glyphs.at(-1)!, q = wordAt(film, w, f), r = ((g.x1 - g.x0) / 2) * 1.04;
+  return { x: q.x + q.s * (last.x + (g.x0 + g.x1) / 2), y: q.y + q.s * (last.y - r), r: q.s * r };
+};
+/** Forms that begin as the ribs of a pane (`from`), or as the strips of a disc (`disc`), and end as the stems of a word. Give them to `forms`; the word itself comes when they stand, about `len` + 1.5 per stem later. */
+export const ribsToStems = (film: Film, w: Word, o: { at: number; len?: number; step?: number; color: string; to?: string; from?: { x: number; y: number; w: number; h: number }; disc?: { x: number; y: number; r: number }; gap?: number; out?: number; front?: boolean }): Form[] => {
+  const stems = stemsOf(film, w), n = stems.length, d = o.disc, b = o.from ?? (d ? { x: d.x, y: d.y, w: 2 * d.r, h: 2 * d.r } : { x: 540, y: 960, w: 1080, h: 2000 }), cw = b.w / n;
+  return stems.map((s, i) => ({ name: "stem", kind: "bar", ...(d ? { within: { ...d, to: d.r * 3, at: o.at + 1, len: (o.len ?? 22) + 8 } } : {}), in: o.at, out: o.out, front: o.front ?? true, keys: [
+    { at: 0, x: b.x - b.w / 2 + cw * (i + 0.5), y: b.y, w: cw - (o.gap ?? 4), h: b.h, color: o.color, soft: 1.2, far: 0 },
+    { at: o.at, w: (cw - (o.gap ?? 4)) * 0.8, len: 9, curve: "glide" }, { at: o.at + 7 + i * (o.step ?? 1.5), x: s.x, w: s.w, len: o.len ?? 22, curve: "hand" },
+    { at: o.at + 10 + i * (o.step ?? 1.5), y: s.y, h: s.h, color: o.to ?? o.color, len: o.len ?? 22, curve: "hand" }] }) as Form);
 };

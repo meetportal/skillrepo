@@ -25,7 +25,9 @@ const formLayer = (q: Form, f: number): Layer | null => {
   const at = round
     ? (x: number, y: number) => { let d = Math.hypot(x - k.x, y - k.y) - k.r; if (q.kind === "ring") d = Math.abs(d) - line; const t = 0.5 - d / soft; return t <= 0 ? 0 : t >= 1 ? 1 : smooth(t); }
     : (x: number, y: number) => { const X = x - k.x, Y = y - k.y, ax = Math.abs(X * c + Y * s) - hw + rr, ay = Math.abs(-X * s + Y * c) - hh + rr, d = Math.hypot(Math.max(ax, 0), Math.max(ay, 0)) + Math.min(Math.max(ax, ay), 0) - rr, t = 0.5 - d / soft; return t <= 0 ? 0 : t >= 1 ? 1 : smooth(t); };
-  const m = R + soft; return { far: k.far, rgb: linear(k.color), a: k.a, box: [k.x - m, k.y - m, k.x + m, k.y + m], slip: slipTable(q.slip, f), facet: facetAt(q.facet, f), at, reach: soft };
+  const win = q.within, wr = win ? win.r + ((win.to ?? win.r) - win.r) * Math.pow(clamp((f - (win.at ?? 0)) / (win.len ?? 20)), 2) : 0;
+  const seen = win ? (x: number, y: number) => { const v = at(x, y); return v > 0 ? v * clamp(0.5 - (Math.hypot(x - win.x, y - win.y) - wr) / 1.4) : 0; } : at;
+  const m = R + soft; return { far: k.far, rgb: linear(k.color), a: k.a, box: [k.x - m, k.y - m, k.x + m, k.y + m], slip: slipTable(q.slip, f), facet: facetAt(q.facet, f), at: seen, reach: soft };
 };
 const drawWord = (film: Film, w: Word, q: ReturnType<typeof wordAt>, ctx: CanvasRenderingContext2D, z = 1) => {
   const p = q.pane; let sx = 1; if (p && p.open > 0.05) sx = Math.cos((p.open * Math.PI) / 180);

@@ -23,7 +23,7 @@ const CURVES = ["hand", "glide", "soft", "sag", "fall", "even", "cut"];
 const KEYS: Record<string, string[]> = {
   film: ["id", "frames", "rest_from", "face", "room", "forms", "words", "panes", "lenses", "grounds", "bed", "sounds", "fx_db", "bed_db"],
   room: ["ground", "ink"], pane: ["name", "in", "out", "profile", "hinge", "still", "edge", "tint", "stain", "keys"], paneKey: ["x", "y", "w", "h", "rib", "angle", "open", "power", "light"],
-  lens: ["name", "in", "out", "clears", "edge", "keys"], lensKey: ["x", "y", "r", "mag"], form: ["name", "kind", "in", "out", "keys", "line", "round", "slip", "facet", "front"], formKey: ["x", "y", "r", "w", "h", "rot", "soft", "far", "color", "a"],
+  lens: ["name", "in", "out", "clears", "edge", "keys"], lensKey: ["x", "y", "r", "mag"], form: ["name", "kind", "in", "out", "keys", "line", "round", "slip", "facet", "front", "within"], formKey: ["x", "y", "r", "w", "h", "rot", "soft", "far", "color", "a"],
   word: ["say", "in", "out", "x", "y", "size", "wght", "wdth", "track", "pairs", "font", "align", "lead", "far", "color", "keys", "how", "go", "slip", "facet", "on", "front", "last", "loose", "tease"], wordKey: ["x", "y", "s", "far", "color", "a"],
   slip: ["at", "from", "to", "step", "len", "order", "curve"], facet: ["a", "b"],
 };
@@ -61,7 +61,7 @@ if (atArg >= 0) { const f = Number(args[atArg + 1]); console.log(JSON.stringify(
 // ---- what stands behind a letter, as linear light
 const lum = (c: number[]) => 0.2126 * c[0]! + 0.7152 * c[1]! + 0.0722 * c[2]!, ratio = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 const inForm = (q: any, k: any, x: number, y: number) => { const X = x - k.x, Y = y - k.y, r = (k.rot * Math.PI) / 180, a = Math.abs(X * Math.cos(r) + Y * Math.sin(r)), b = Math.abs(-X * Math.sin(r) + Y * Math.cos(r)), d = Math.hypot(X, Y); const e = q.kind === "disc" ? d - k.r : q.kind === "ring" ? Math.abs(d - k.r) - (q.line ?? 40) / 2 : Math.max(a - k.w / 2, b - k.h / 2); return k.a * E.clamp(0.5 - e / Math.max(1.2, k.soft)); };
-const behind = (f: number, x: number, y: number, h: any, front = false) => { let c = E.linear(K.roomAt(film, f).ground); for (const q of film.forms ?? []) { if (f < (q.in ?? 0) || f >= (q.out ?? 1e9) || (front && q.front)) continue; const k = K.formAt(q, f), a = q.front ? inForm(q, k, x, y) : inForm(q, k, h.bx + h.dx * k.far, h.by + h.dy * k.far), p = E.linear(k.color); c = c.map((v: number, i: number) => v + (p[i] - v) * a) as any; } return c; };
+const behind = (f: number, x: number, y: number, h: any, front = false) => { let c = E.linear(K.roomAt(film, f).ground); for (const q of film.forms ?? []) { if (f < (q.in ?? 0) || f >= (q.out ?? 1e9) || (front && q.front) || q.name === "stem") continue; const k = K.formAt(q, f), a = q.front ? inForm(q, k, x, y) : inForm(q, k, h.bx + h.dx * k.far, h.by + h.dy * k.far), p = E.linear(k.color); c = c.map((v: number, i: number) => v + (p[i] - v) * a) as any; } return c; };
 
 const texts = film.words.map((w: any) => {
   const a = Math.max(0, w.in), z = Math.min(w.out, film.frames);
@@ -75,7 +75,7 @@ const texts = film.words.map((w: any) => {
   let con = 99; const m0 = from < 0 ? Math.floor((a + z) / 2) : from + Math.floor(best / 2);
   for (const f of [m0, Math.max(a, m0 - 10), Math.min(z - 1, m0 + 10)]) {
     const q = K.wordAt(film, w, f), at = O.opticOf(K.panesAt(film, f), K.lensesAt(film, f)), h = O.hit(), cs: number[] = [];
-    for (const o of K.linesOf(film, w)) for (const g of o.l.glyphs) { if (/[.,'’…]/.test(g.ch)) continue; const x = q.x + q.s * (o.x + (g.x0 + g.x1) / 2), y = q.y + q.s * (o.y + (g.y0 + g.y1) / 2); if (x < 0 || x > 1080 || y < 0 || y > 1920) continue; at(x, y, h); if (w.on || w.front) { h.bx = x; h.by = y; h.dx = h.dy = 0; } cs.push(ratio(lum(E.linear(q.color)), lum(behind(f, x, y, h, w.front)) * h.mul + h.add)); }
+    for (const o of K.linesOf(film, w)) for (const g of o.l.glyphs) { if (/[.,'’…]/.test(g.ch)) continue; const x = q.x + q.s * (o.x + (g.x0 + g.x1) / 2), y = q.y + q.s * (o.y + (g.y0 + g.y1) / 2); if (x < 0 || x > 1080 || y < 0 || y > 1920) continue; at(x, y, h); if (w.on || w.front) { h.bx = x; h.by = y; h.dx = h.dy = 0; } cs.push(ratio(lum(E.linear(q.color)), lum(behind(f, x, y, h, w.front)))); }
     cs.sort((p, q) => p - q); if (cs.length) con = Math.min(con, cs[Math.floor(cs.length * 0.1)]!);
   }
   const mid = Math.min(z - 1, from < 0 ? m0 : from + best - 1), box = K.boxOf(film, w, mid).map(Math.round), size = Math.round(w.size * K.wordAt(film, w, mid).s), need = size >= 90 ? 3 : 4.5;
