@@ -66,8 +66,8 @@ const swash: Record<string, Glyph> = {
   F: g("50,196>-90 36,30>-100 8,2>180 -14,22>100 + ^-8,186>70 30,212>10 140,218>14 ^20,112 96,116", "cap", "stop", undefined, 104),
   G: g("122,176! 138,206>100 94,222>180 10,96>-90 66,4>0 122,70>75 128,104! 124,-50>-92 84,-112>180 58,-80>90 150,16>42", "cap", "loop"),
   H: g("-10,196>40 18,214! 14,0! ^112,216! 110,28>-90 134,0>0 + ^10,112 112,114", "cap", "low"),
-  I: g("0,190>50 40,214>0 32,120>-92 26,30>-94 -6,2>180 -28,22>90", "cap", "stop", undefined, 40),
-  J: g("0,190>50 44,214>0 36,100>-91 34,-66>-92 0,-116>180 -26,-84>90 62,16>42", "cap", "loop"),
+  I: g("6,150>-90 0,186>85 44,220>0 62,196>-90 40,150>-100 32,40>-92 0,2>180 -30,26>90", "cap", "stop", undefined, 40),
+  J: g("6,150>-90 0,186>85 44,220>0 62,196>-90 42,120>-96 34,-66>-92 0,-116>180 -26,-84>90 62,16>42", "cap", "loop"),
   K: g("-10,196>40 18,214! 14,0! ^124,212>-150 24,96! 48,112! 92,20>-62 126,0>0", "cap", "low"),
   L: g("76,176! 92,204>100 62,222>180 34,168>-90 30,40>-100 6,2>180 2,20>30 60,4>-8 118,18>30", "cap", "low"),
   M: g("-24,30>-90 -4,2>0 64,218>70! 92,4! 156,218! 160,28>-90 184,0>0", "cap", "low"),
@@ -153,7 +153,7 @@ export const handwrite = (say: string, hand: HandName, size: number, track = 0):
       const G = H.glyphs[c]!, [m, l] = G.k.split("+"), knots = parse(m!);
       const joins = !!prev && prev.end !== "stop" && G.start !== "cap" && (H.joinTall || G.start !== "tall");
       // where this letter's own zero stands
-      if (prev) pen = joins ? exit + (H.gap[prev.end as "low"][G.start as "oval"] + track) * H.wide : exit + ((prev.end === "stop" ? H.after : prev.end === "low" ? 34 : 18) + track - (/[.,]/.test(c) ? 8 : 0) + (G.start === "oval" ? -6 : 0)) * H.wide;
+      if (prev) pen = joins ? exit + (H.gap[prev.end as "low"][G.start as "oval"] + track) * H.wide : exit + ((prev.end === "stop" ? H.after : prev.end === "low" ? 34 : 18) + track - (/[.,]/.test(c) ? -8 : 0) + (G.start === "oval" ? -6 : 0)) * H.wide;
       const put = (q: Knot): Knot => ({ ...q, x: pen + q.x * H.wide });
       if (!joins) {
         if (main.length && prev && prev.end !== "stop") main.push(...finish(prev, main[main.length - 1]!, H.wide));

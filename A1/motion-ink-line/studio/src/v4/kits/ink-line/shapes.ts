@@ -22,7 +22,7 @@ export const road = (points: [number, number][]): Form => points.map(([x, y]) =>
 /** A row of loops, as one tries a new pen. */
 export const loops = (n: number, w: number, h: number): Form => { const o: Knot[] = [k(0, 0, -30)], s = w / n; for (let i = 0; i < n; i++) o.push(k(s * (i + 0.9), -h * 0.6, -90), k(s * (i + 0.55), -h, 180), k(s * (i + 0.25), -h * 0.5, 90), k(s * (i + 0.75), 0, 0)); o.push(k(w + s * 0.5, -h * 0.35, -45)); return o; };
 /** The sweep under a name: out to the right, back under itself, and away. */
-export const flourish = (w: number): Form => [k(0, 0, 12), k(w * 0.94, -w * 0.02, -14), k(w * 0.93, -w * 0.075, 180), k(w * 0.4, w * 0.035, 172), k(w * 0.12, w * 0.085, 100), k(w * 0.2, w * 0.115, 5), k(w * 0.72, w * 0.07, -12)];
+export const flourish = (w: number): Form => [k(0, 0, 25), k(w * 0.35, -w * 0.02, -6), k(w * 0.9, -w * 0.045, -20), k(w * 0.985, -w * 0.1, -100), k(w * 0.9, -w * 0.125, 178), k(w * 0.5, w * 0.03, 160), k(w * 0.2, w * 0.1, 178), k(w * 0.13, w * 0.075, -80), k(w * 0.24, w * 0.05, 12), k(w * 0.78, w * 0.085, -10)];
 export const underline = (w: number): Form => [k(0, 0, -3), k(w * 0.5, w * 0.008, 2), k(w, -w * 0.015, -6)];
 /** Crossing out: one line, or there and back. */
 export const strike = (w: number, twice = false): Form => (twice ? [k(0, 0, -4), k(w, -w * 0.03, undefined, true), k(w * 0.04, w * 0.075, undefined, true), k(w * 1.02, w * 0.035)] : [k(0, 0, -5), k(w * 0.55, -w * 0.02, 0), k(w, -w * 0.04, -4)]);
