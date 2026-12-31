@@ -38,7 +38,7 @@ export type Act =
   | (Base & { do: "off"; /** words (default) or the line drawn at them */ what?: "words" | "rule" | "strike" | "field" | "box"; each?: number; how?: "cut" | "lines" | "fade" })
   | { at: number; do: "reset"; on: string; text: string; /** fade (default): old words go, new ones come; lines: each line rolls up behind its baseline and the new one follows in its place */ how?: "fade" | "lines"; len?: number; each?: number; tone?: Tone; curve?: Curve }
   | { at: number; do: "move"; to: Override; how?: "fade" | "lines"; len?: number; each?: number; curve?: Curve; /** words that leave one block and stand in another one afterwards travel there, matched from top to bottom, the lowest first; without it they go and come. A list names the blocks that take part: ["brick", "own"] */ carry?: boolean | string[]; /** colour of the carried words while they travel: inside and outside of a band, changed on its edge */ edge?: { band: string; inside: Tone; outside: Tone } }
-  | { at: number; do: "follow"; on: string; to: string; len: number; /** place on the screen while it travels, and size of the sign there */ x?: number; y?: number; size?: number; tone?: Tone; /** colour when it lands */ toTone?: Tone; lift?: number; land?: number; /** the sign also stays where it was */ keep?: boolean };
+  | { at: number; do: "follow"; on: string; /** may be another sign: a footnote mark that lands as a full stop */ to: string; len: number; /** place on the screen while it travels, and size of the sign there */ x?: number; y?: number; size?: number; tone?: Tone; /** colour when it lands */ toTone?: Tone; lift?: number; land?: number; /** the sign also stays where it was */ keep?: boolean };
 export type Sound = { f: number; s: string; note?: string; db?: number; len?: number; to?: string; pan?: number };
 export type Film = {
   id: string; frames: number; look: Look; page: PageSpec; blocks: Block[]; shots: Shot[]; acts: Act[];
@@ -48,7 +48,7 @@ export type Film = {
   sounds?: Sound[]; fx_db?: number; bed_db?: number;
 };
 export type Cam = { cx: number; cy: number; z: number };
-export type WordPose = { word: Word; x: number; y: number; k: number; color: string; alpha: number; /** 0 to 1: how far a rising line is up; above 1 it leaves at the top */ rise?: number; /** frames since the first letter, for letter by letter */ letters?: { t: number; each: number } };
+export type WordPose = { /** name of the word through all states of the page */ key: string; word: Word; x: number; y: number; k: number; color: string; alpha: number; /** 0 to 1: how far a rising line is up; above 1 it leaves at the top */ rise?: number; /** frames since the first letter, for letter by letter */ letters?: { t: number; each: number } };
 type Track = { rolls: boolean; at: number; end: number; each: number; curve: Curve; from: Laid; to: Laid; pairs: { a?: Word; b?: Word; key: string }[]; tone?: Tone; edge?: { band: string; inside: Tone; outside: Tone } };
 type Setting = { at: number; how: string; len: number; each: number; from?: number };
 type Ready = {
@@ -130,6 +130,9 @@ export const prepare = (film: Film): Ready => {
     else if (a.do === "rule" || a.do === "strike" || a.do === "field" || a.do === "box") r.lines.push({ kind: a.do, on: list(a.on).join("|"), keys: keys(a.on, a.at), at: a.at, len: a.len ?? 12, each: a.each ?? 6, tone: a.tone ?? "accent", weight: a.weight, off: 1e9 });
     else if (a.do === "follow") { const s1 = stateAt(r, a.at), s2 = stateAt(r, a.at + a.len); r.follow.push({ act: a, a: keyOf.get(s1)!.get(findIn(s1, a.on)[0]!)!, b: keyOf.get(s2)!.get(findIn(s2, a.to)[0]!)! }); }
   }
+  // new words of a reset are as much read as those they replace; a landed sign keeps its colour
+  for (const t of r.tracks) for (const p of t.pairs) if (p.b && !p.a) { const gone = t.pairs.find((q) => q.a && !q.b && q.a.block === p.b!.block); if (gone) (r.tones.get(gone.key) ?? []).filter((q) => q.at <= t.at).forEach((q) => add(r.tones, p.key, { ...q })); }
+  for (const { act, b } of r.follow) if (act.toTone) add(r.tones, b, { at: act.at + act.len, len: 0, to: act.toTone });
   for (const l of r.set.values()) l.sort((a, b) => a.at - b.at);
   for (const l of r.tones.values()) l.sort((a, b) => a.at - b.at);
   film.shots.forEach((s, i) => { if (i && s.at < film.shots[i - 1]!.at) throw new Error(`shots are not in order at ${s.at}`); if (s.curve && !CURVES[s.curve]) throw new Error(`shot at ${s.at}: curve "${s.curve}" does not exist; there are ${Object.keys(CURVES).join(", ")}`); });
@@ -196,7 +199,7 @@ export const poses = (film: Film, f: number): WordPose[] => {
   const r = prepare(film), t = track(r, f), out: WordPose[] = [];
   const colour = (key: string, own: Tone) => { let c = toneOf(film.look, own); for (const q of r.tones.get(key) ?? []) if (f >= q.at) c = tint(c, toneOf(film.look, q.to), lin(f, q.at, q.at + q.len)); return c; };
   const push = (key: string, w: Word, x: number, y: number, k: number, alpha: number, tone?: Tone, rise?: number, now?: string) => {
-    const p: WordPose = { word: w, x, y: y + layerShift(film, f, w.block), k, alpha, color: now ?? colour(key, tone ?? w.tone), ...(rise !== undefined && rise !== 1 ? { rise } : {}) };
+    const p: WordPose = { key, word: w, x, y: y + layerShift(film, f, w.block), k, alpha, color: now ?? colour(key, tone ?? w.tone), ...(rise !== undefined && rise !== 1 ? { rise } : {}) };
     const sets = r.set.get(key), s = sets && (sets.filter((q) => q.at <= f).pop() ?? sets[0]);
     if (s) {
       const g = f - s.at; const again = sets!.length > 1 && s !== sets![0];
@@ -253,8 +256,8 @@ export const forms = (film: Film, f: number): FormPose[] => {
 export type LinePose = { kind: string; x: number; y: number; w: number; h: number; color: string; alpha: number; stroke?: number };
 /** Rules, strikes, fields and boxes at words: they follow the words when the page is set anew. */
 export const lines = (film: Film, f: number, ps: WordPose[]): LinePose[] => {
-  const r = prepare(film), out: LinePose[] = [], s = stateAt(r, f), names = r.keyOf.get(s)!;
-  const byKey = new Map(ps.map((p) => [names.get(p.word.uid) ?? p.word.uid, p]));
+  const r = prepare(film), out: LinePose[] = [];
+  const byKey = new Map(ps.map((p) => [p.key, p]));
   for (const l of r.lines) {
     if (f < l.at || f >= l.off + 7) continue;
     const rows = new Map<number, WordPose[]>();
@@ -283,13 +286,13 @@ export const travellers = (film: Film, f: number) => {
     if (f < a.at || f >= a.at + a.len) return [];
     const find = (key: string, at: number) => { const s = stateAt(r, at), n = r.keyOf.get(s)!; return s.words.find((w) => n.get(w.uid) === key)!; };
     const A = find(ka, a.at), B = find(kb, a.at + a.len), c = camera(film, f);
-    const cEnd = camera(film, a.at + a.len), mid = (w: Word, l: number, c: Cam) => { const [x, y] = toScreen(c, w.x + ((w.x0 + w.x1) / 2) * w.k, w.y + ((w.y0 + w.y1) / 2) * w.k + l); return { x, y, s: w.pieces[0]!.style.size * w.k * c.z }; };
+    const cEnd = camera(film, a.at + a.len), mid = (w: Word, l: number, c: Cam) => { const [x, y] = toScreen(c, w.x + ((w.x0 + w.x1) / 2) * w.k, w.y + ((w.y0 + w.y1) / 2) * w.k + l); return { x, y, s: (w.y1 - w.y0) * w.k * c.z }; };
     const pa = mid(A, layerShift(film, f, A.block), c), live = mid(B, layerShift(film, f, B.block), c), rest = mid(B, layerShift(film, a.at + a.len, B.block), cEnd), lift = a.lift ?? 16, land = a.land ?? 16;
     const u = CURVES.glide(lin(f, a.at, a.at + lift)), v = CURVES.hand(lin(f, a.at + a.len - land, a.at + a.len));
     // it waits on the screen until its place comes along: aimed at where the place will stand, joined to the page only at the end
     const near = CURVES.hand(lin(f, a.at + a.len - 4, a.at + a.len)), pb = { x: mix(rest.x, live.x, near), y: mix(rest.y, live.y, near), s: mix(rest.s, live.s, near) };
-    const hold = { x: a.x ?? 540, y: a.y ?? 760, s: a.size ?? 300 };
+    const hold = { x: a.x ?? 540, y: a.y ?? 760, s: (a.size ?? 300) * ((A.y1 - A.y0) / A.pieces[0]!.style.size) };
     const m = (k: "x" | "y") => mix(mix(pa[k], hold[k], u), pb[k], v), size = Math.exp(mix(mix(Math.log(pa.s), Math.log(hold.s), u), Math.log(pb.s), v));
-    return [{ x: m("x"), y: m("y"), size, word: B, from: A, turn: 0, color: tint(toneOf(film.look, a.tone ?? "accent"), toneOf(film.look, a.toTone ?? a.tone ?? "accent"), v) }];
+    return [{ x: m("x"), y: m("y"), size, word: A.key !== B.key && v < 0.86 ? A : B, color: tint(toneOf(film.look, a.tone ?? "accent"), toneOf(film.look, a.toTone ?? a.tone ?? "accent"), v) }];
   });
 };

@@ -37,7 +37,7 @@ export type Block =
   | (Place & Text & { kind: "quote"; by?: string; /** rows between the text and `by` (5) */ byGap?: number; rules?: boolean })
   | (Place & Text & { kind: "note"; mark?: string; /** false: no line above; a number: its share of the span (0.3) */ rule?: boolean | number; /** em from the mark to the text (0.72) */ hang?: number; hyphens?: string[] })
   | (Place & Text & { kind: "margin"; /** "body/word": stands on the baseline of that word */ beside: string; set?: Set; label?: string; hang?: number; hyphens?: string[] })
-  | (Place & { kind: "entry"; word: string; /** head size; true width with `fit` */ size?: number; fit?: boolean; parts?: string; sound?: string; cls?: string; senses: string[]; labels?: string[]; example?: string; text?: number; lead?: number; hyphens?: string[] })
+  | (Place & { kind: "entry"; word: string; /** head size; true width with `fit` */ size?: number; fit?: boolean; parts?: string; sound?: string; cls?: string; senses: string[]; labels?: string[]; example?: string; text?: number; lead?: number; /** em from the label of a sense to its text (1.3) */ hang?: number; hyphens?: string[] })
   | (Place & { kind: "list"; items: { n: string; text: string }[]; size?: number; text?: number; lead?: number; /** columns the numeral takes; without it as many as the widest needs */ num?: number; air?: number; numTone?: Tone; rules?: boolean })
   | (Place & { kind: "letter"; dear: string; text: string; close?: string; /** svg path of a drawn signature, in units of `signBox` */ sign?: string; signBox?: [number, number]; size?: number; lead?: number })
   | (Place & { kind: "index"; items: Entry[]; size?: number; lead?: number; wght?: number; italic?: boolean; cut?: number; track?: number; /** rows between entries */ air?: number; toTone?: Tone; dotTone?: Tone; /** dot and distance of the dots in em (0.1, 0.36) */ dot?: number; step?: number })
@@ -249,7 +249,7 @@ const expand = (b: Block, spec: PageSpec, look: Look): Simple[] => {
         ...(b.parts ? [{ ...P, id: `${id}.parts`, kind: "para", text: b.parts, size: t, set: "left", gap: 3, clear: true } as Simple] : []),
         ...(b.sound ? [{ ...P, id: `${id}.sound`, kind: "para", text: b.sound.replace(/ /g, "~"), size: t, set: "left", gap: 3, clear: !b.parts } as Simple] : []),
         ...(b.cls ? [{ ...P, id: `${id}.cls`, kind: "para", text: b.cls, italic: true, size: t, set: "left", gap: 3, clear: !b.parts && !b.sound } as Simple] : []),
-        ...b.senses.map((s, i) => ({ ...P, id: `${id}.${lab[i]}`, kind: "para", text: s, label: b.senses.length > 1 ? `**${lab[i]}**` : undefined, hang: 1.3, size: t, lead: b.lead, set: "left", gap: 5, hyphens: b.hyphens, clear: !i && !b.parts && !b.sound && !b.cls } as Simple)),
+        ...b.senses.map((s, i) => ({ ...P, id: `${id}.${lab[i]}`, kind: "para", text: s, label: b.senses.length > 1 ? `**${lab[i]}**` : undefined, hang: b.hang ?? (b.senses.length > 1 ? 1.3 : 0), size: t, lead: b.lead, set: "left", gap: 5, hyphens: b.hyphens, clear: !i && !b.parts && !b.sound && !b.cls } as Simple)),
         ...(b.example ? [{ ...P, id: `${id}.example`, kind: "para", text: b.example, italic: true, size: t, lead: b.lead, set: "left", gap: 5 } as Simple] : []),
       ];
     }

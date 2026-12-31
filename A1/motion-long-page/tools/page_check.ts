@@ -57,8 +57,13 @@ const texts: Record<string, unknown>[] = [];
 let read = 0;
 const shown: string[] = [];
 film.shots.forEach((s, i) => {
-  const next = film.shots[i + 1], from = s.at, to = next ? next.at + Math.round((next.len ?? 24) * 0.35) : film.frames, rest = Math.min((i ? s.at + (s.len ?? 24) : 0) + 1, film.frames - 1), laid = stateAt(r, to - 1), names = r.keyOf.get(laid)!;
+  const next = film.shots[i + 1], start = s.at, stop_ = next ? next.at + Math.round((next.len ?? 24) * 0.35) : film.frames, rest = Math.min((i ? s.at + (s.len ?? 24) : 0) + 1, film.frames - 1);
+  // a text that is set anew during the stop is read twice: before and after
   for (const sel of s.read ? [s.read].flat() : []) {
+   const says = (f: number) => { const l = stateAt(r, f); try { const q = new Set(findIn(l, sel)); return l.words.filter((w) => q.has(w.uid)).map((w) => w.full).join(" "); } catch { return ""; } };
+   const edges = [start, ...r.states.map((q) => q.at).filter((f) => f >= rest + 16 && f < stop_ - 1 && says(f - 1) && says(f) !== says(f - 1)), stop_];
+   for (let part = 0; part + 1 < edges.length; part++) {
+    const from = edges[part]!, to = edges[part + 1]!, laid = stateAt(r, to - 1), names = r.keyOf.get(laid)!;
     read++;
     let ids: string[]; try { ids = findIn(laid, sel); } catch (e) { fault.push(`shot at ${s.at}, read: ${(e as Error).message}`); continue; }
     const words = laid.words.filter((w) => ids.includes(w.uid)), keys = new Set(ids.map((q) => names.get(q)!)), say = words.filter((w) => !w.cont).map((w) => w.full).join(" ");
@@ -66,7 +71,7 @@ film.shots.forEach((s, i) => {
     let best: { a: number; b: number; size: number; box: number[]; color: string } | null = null;
     const close = () => { if (a >= 0 && (!best || b - a > best.b - best.a)) best = { a, b, size, box, color }; a = -1; size = 0; };
     for (let f = from; f < to; f++) {
-      const now = stateAt(r, f), n = r.keyOf.get(now)!, ps = poses(film, f).filter((p) => keys.has(n.get(p.word.uid) ?? "") || keys.has(p.word.uid)), c = camera(film, f), c1 = camera(film, Math.max(0, f - 1));
+      const ps = poses(film, f).filter((p) => keys.has(p.key)), c = camera(film, f), c1 = camera(film, Math.max(0, f - 1));
       const some = ps.filter((p) => p.alpha > 0.9 && (p.rise ?? 1) > 0.9);
       if (some.length > last) last = some.length;
       if (some.length < words.length) { fail ||= "its words are not all there"; close(); continue; }
@@ -88,6 +93,7 @@ film.shots.forEach((s, i) => {
     const band = laid.forms.filter((q) => q.kind === "band" && words[0]!.x > q.x && words[0]!.x < q.x + q.w && words[0]!.y > q.y && words[0]!.y < q.y + q.h).pop();
     const c = contrast(color, band ? toneOf(look, band.tone) : look.paper);
     if (c < 4.5) (size > 100 && c >= 3 ? note : fault).push(`"${say}" has a contrast of ${c.toFixed(1)}, needs 4.5 (3 from 100 px)`);
+  }
   }
   // the picture at rest
   if (rest < film.frames) {

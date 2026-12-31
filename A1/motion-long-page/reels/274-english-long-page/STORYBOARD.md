@@ -20,4 +20,4 @@
 | 479 to 548 | A quiet one, made for this. you@yourbrand.co becomes you@getyourbrand.co | small, alone in a dark field; the struck address comes along, "get" opens a gap in it and the strike lets go |
 | 548 to 608 | Warmed up before it says anything. | the heat rises until the picture is vermilion |
 | 608 to 672 | At last, a poster: Where it's sent from.* / * Then write whatever you like. | the essay is still there; only the mark stays, and the footnote is set as the headline, the words as its footnote |
-| 672 to 825 | Set up by Mailinfra* / Start free at mailinfra.co / * Only pay when it works. | the mark falls once more: the small print is the good news, and the largest line |
+| 679 to 825 | Set up by Mailinfra* / Start free at mailinfra.co / * Only pay when it works. | the mark falls once more, from the name into the blue foot; the small print is the largest line; at the end the mark leaves its place and lands as the full stop: no condition left |

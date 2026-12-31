@@ -56,7 +56,7 @@ export const Page = ({ film, f, children, under, blur = 0.32 }: { film: Film; f:
           {ls.filter((l) => l.kind === "box").map((l, i) => <rect key={`b${i}`} x={l.x} y={l.y} width={l.w} height={l.h} fill="none" opacity={l.alpha} stroke={l.color} strokeWidth={l.stroke} />)}
         </g>
       </g>
-      {travellers(film, f).map((t, i) => { const q = t.word.pieces[0]!, g = signs(q.text, q.style).signs[0]!, k = t.size / q.style.size; return <path key={i} d={g.d} fill={t.color} transform={`translate(${t.x} ${t.y}) scale(${k}) translate(${-(g.x0 + g.x1) / 2} ${-(g.y0 + g.y1) / 2})`} />; })}
+      {travellers(film, f).map((t, i) => { const q = t.word.pieces[0]!, g = signs(q.text, q.style).signs[0]!, k = t.size / (g.y1 - g.y0); return <path key={i} d={g.d} fill={t.color} transform={`translate(${t.x} ${t.y}) scale(${k}) translate(${-(g.x0 + g.x1) / 2} ${-(g.y0 + g.y1) / 2})`} />; })}
       {children}
     </svg>
   );
