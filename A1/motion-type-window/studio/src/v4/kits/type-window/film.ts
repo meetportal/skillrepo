@@ -277,7 +277,9 @@ export const view = (film: Film, f: number) => {
 
 /** Box of a cut on the screen at film frame f (its ink, with parted letters), its letters' boxes and what is open. For threads, sounds and own drawings. */
 export const cutAt = (film: Film, id: string, f: number) => {
-  const v = view(film, f), c = cutOf(v.scene, id), st = cutState(film, v.scene, c, v.g, v.skip);
+  const v = view(film, f);
+  if (!v.scene.cuts.some((q) => q.id === id) && film.scenes.some((q) => q.cuts.some((k) => k.id === id))) return null;   // it belongs to another scene
+  const c = cutOf(v.scene, id), st = cutState(film, v.scene, c, v.g, v.skip);
   if (!st) return null;
   const letters = st.letters.map((l) => { const [x, y, w, h] = l.box; const ps = ([[x, y], [x + w, y], [x, y + h], [x + w, y + h]] as [number, number][]).map(([a, b]) => onScreen(v.lens, turn(st.m, [a + l.dx, b + l.dy]))); const xs = ps.map((p) => p[0]), ys = ps.map((p) => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] as const; });
   return { x0: Math.min(...letters.map((l) => l[0])), y0: Math.min(...letters.map((l) => l[1])), x1: Math.max(...letters.map((l) => l[2])), y1: Math.max(...letters.map((l) => l[3])), letters, open: Math.min(...st.letters.map((l) => l.open)), state: st, lens: v.lens };
