@@ -1,14 +1,6 @@
 {
- "title": "StripesOneLine (english)",
+ "title": "All on one line",
  "language": "english",
- "voice_name": "Brian (ElevenLabs premade)",
- "language_code": "en",
- "voice_settings": {
-  "stability": 0.5,
-  "similarity_boost": 0.8,
-  "style": 0.3,
-  "speed": 1.0
- },
- "model_id": "eleven_v4",
- "script": "Write the script here, at most 50 words."
+ "voice_name": "Brian",
+ "script": "This is a service announcement. All of your mail is running on one line. Sales. Billing. Hiring. Cold email got on this morning. It brought everyone. We are now being held at Spam. We may be here a while. Please use the new lines. Separate domains, for cold email only. Next stop, Inbox. Start free at mailinfra.co. Only pay when it works."
 }

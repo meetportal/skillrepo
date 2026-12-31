@@ -113,8 +113,9 @@ def main():
     plan = [(p, w, s) for p in PAIRS for w in WIDTHS for s in (0, *SPEEDS)]
     plan += [(p, None, v) for p in PAIRS for v in (10, 30, 60, 120, 240)]
     if opt.quick:
-        plan = [("strong", w, s) for w in (8, 12, 16, 24) for s in (0, 0.1)] + [("strong", None, 240)]
-        plan += [("strong", 36, s) for s in (0.25, 0.33, 0.5, 0.6)]
+        plan = [("strong", w, 0) for w in (8, 12, 24)] + [("strong", w, 0.1) for w in (12, 16, 24)]
+        plan += [("strong", w, 0.05) for w in (36, 54)]  # the full run found about 3.5 px per frame the hardest
+        plan += [("strong", 54, s) for s in (0.25, 0.33, 0.5, 0.6)] + [("strong", None, 240)]
     y, x = np.mgrid[0:H, 0:W].astype(np.float32)
     dist = x * np.cos(np.radians(opt.angle)) + y * np.sin(np.radians(opt.angle))
     small, clips = cv2.resize(dist, (270, 480), interpolation=cv2.INTER_AREA), []
