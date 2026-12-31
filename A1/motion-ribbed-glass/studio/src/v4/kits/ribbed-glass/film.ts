@@ -97,8 +97,10 @@ export const stemsOf = (film: Film, w: Word, f = w.in) => {
     for (const m of g.d.matchAll(/([MLQCZ])([^MLQCZ]*)/g)) { const v = m[2]!.trim().split(/\s+/).map(Number); if (m[1] === "Z") edge(sx, sy); else if (m[1] === "M") { cx = sx = v[0]!; cy = sy = v[1]!; } else if (m[1] === "L") edge(v[0]!, v[1]!); else { cx = v[v.length - 2]!; cy = v[v.length - 1]!; } }
     sides.sort((a, b) => a.x - b.x);
     // ink lies on the same side of every edge that runs the same way: the first edge from the left has it on its right
-    for (const L of sides) { if (L.up !== sides[0]!.up) continue; const R = sides.find((r) => r.up !== L.up && r.x - L.x > w.size * 0.04 && r.x - L.x < w.size * 0.3 && Math.min(r.b, L.b) - Math.max(r.a, L.a) > w.size * 0.1); if (!R) continue;
-      const a = Math.min(L.a, R.a), b = Math.max(L.b, R.b); out.push({ x: q.x + q.s * (o.x + g.x + (L.x + R.x) / 2), y: q.y + q.s * (o.y + (a + b) / 2), w: q.s * (R.x - L.x), h: q.s * (b - a), ch: g.ch }); }
+    for (const L of sides) { if (L.up !== sides[0]!.up) continue; const share = (r: typeof L) => Math.min(r.b, L.b) - Math.max(r.a, L.a), R = sides.filter((r) => r.up !== L.up && r.x - L.x > w.size * 0.04 && r.x - L.x < w.size * 0.3 && share(r) > w.size * 0.1).sort((p, q) => share(q) - share(p) || p.x - q.x)[0]; if (!R) continue;
+      const a = Math.min(L.a, R.a), b = Math.max(L.b, R.b), t = { x: q.x + q.s * (o.x + g.x + (L.x + R.x) / 2), y: q.y + q.s * (o.y + (a + b) / 2), w: q.s * (R.x - L.x), h: q.s * (b - a), ch: g.ch };
+      // some faces build a letter from parts that overlap: keep the taller of two stems in one place
+      const k = out.findIndex((p) => Math.abs(p.y - t.y) < w.size && Math.abs(p.x - t.x) < (p.w + t.w) / 2); if (k < 0) out.push(t); else if (out[k]!.h < t.h) out[k] = t; }
   }
   return out;
 };
