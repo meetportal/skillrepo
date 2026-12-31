@@ -22,6 +22,7 @@ export type Mark = What & Where & {
   /** goes along the line of another mark: from and to are shares of its way (0 to 1), `up` px above it */ ride?: { on: string; at: number; len: number; from?: number; to?: number; up?: number; curve?: Curve };
   /** fixed to another mark: moves, turns, grows and rides with it */ with?: string;
   /** the inside of a closed form hides what was drawn before it, as one letter lies on another */ cover?: boolean;
+  /** not seen before this frame, whatever is written by then */ shows?: number;
   out?: number; wet?: boolean; curve?: "pen" | Curve;
   /** for the check */ set?: boolean; last?: number;
 };
@@ -134,7 +135,7 @@ export type Seen = { x: number[]; y: number[]; w: number[]; up: boolean[]; /** f
 /** What there is of a mark in frame f, before move and camera. null: nothing. */
 export const seen = (film: Film, id: string, f: number): Seen | null => {
   const r = ready(film, id), m = r.mark, s = r.line, n = s.x.length;
-  if (f < r.when[0]! || (m.out !== undefined && f >= m.out)) return null;
+  if (f < r.when[0]! || (m.shows !== undefined && f < m.shows) || (m.out !== undefined && f >= m.out)) return null;
   const turned = (m.becomes ?? []).filter((b) => f >= b.at);
   if (turned.length) {
     const list = m.becomes!, k = turned.length - 1, b = list[k]!, len = b.len ?? 26;

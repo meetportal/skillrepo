@@ -1,4 +1,4 @@
-import { Film, fit, lineUp, Mark, road, rows, rungs, tongue, turns, widthOf } from "../kits/ink-line";
+import { Film, fit, lineUp, Mark, rows, rungs, tongue, turns, widthOf } from "../kits/ink-line";
 
 /** Word starts from the voice, in frames. */
 const T = {
@@ -21,6 +21,7 @@ const rung = (i: number) => L + EVEN[i]! - 22;         // words stand on rung i
 const say = (id: string, write: string, x: number, y: number, size: number, at: number, len: number, more: Partial<Mark> = {}): Mark => ({ id, write, x, y, size, at, len, weight: size * 0.128, dryBrush: 0.22, ...more }) as Mark;
 const COLD = 340, cw = widthOf("C", "note", COLD), old = widthOf("old", "note", COLD), cx = 540 - (cw + old + 34) / 2;
 const PX = 535 - widthOf("Poori list", "note", 215) / 2;
+const EX = 540 + widthOf("email", "note", 340) / 2 - 4;
 const SY = L - 130, SZ = 400, ask = 540 + widthOf("Seedhi", "note", SZ) / 2 - 40;
 const BX = 1720, bx = (x: number) => BX + x - 540, TOP_Y = L - 22 + 40 - 960, by = (y: number) => TOP_Y + y, PL = 60, PR = 1020, RUNGS = [570, 790, 1010, 1230, 1670, 1890];
 const post = (id: string, x: number, from: number, to: number, at: number, len: number): Mark => ({ id, draw: `M ${x} ${from} L ${x} ${to}`, at, len, pen: "round", weight: 58, dryBrush: 0.35, waver: 0.12, curve: "even" });
@@ -38,7 +39,7 @@ export const film: Film = {
     say("old", "old", cx + cw + 34, 830, COLD, T.cold + 4, 11, { align: "l" }),
     say("email", "email", 540, 1200, COLD, T.email + 2, 17),
     // the line goes on, down to the list
-    { id: "on", from: "email", draw: road([[0, 0], [70, 60], [40, 270], [-300, 440], [-690, 610], [PX - 540 - 1, L - 612 - 1200]].map(([x, y]) => [x!, y!])), pen: "round", weight: 26, dryBrush: 0.4, waver: 0, at: 86, len: T.list - 86, curve: "even", out: T.whole - 6 },
+    { id: "on", draw: [{ x: EX, y: 1186, dir: -20 }, { x: EX + 26, y: 1330, dir: 105 }, { x: 540, y: 1600, dir: 172 }, { x: 190, y: 1830, dir: 100 }, { x: 420, y: 2040, dir: 60 }, { x: PX + 6, y: L - 400 - 222, dir: 165 }], pen: "round", weight: 27, dryBrush: 0.4, waver: 0, at: 84, len: T.list - 84, curve: "even", out: T.whole - 6 },
     // the list, all in one day
     say("poori", "Poori list", 535, L - 400, 215, T.list, 24, { out: T.whole - 6 }),
     say("day", "ek din mein", 535, L - 120, 165, T.day, 17, { out: T.whole - 6 }),
