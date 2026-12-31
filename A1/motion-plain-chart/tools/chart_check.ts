@@ -74,6 +74,7 @@ for (const { s, at, kind } of all) {
   const say = s.say.replace(/\n/g, " "), last = s.words ? Math.max(...s.words) : s.last;
   const seen = (f: number) => { const k = lifeOf(s, f, 0); return k.in > 0.9 && k.out > 0.5 && (s.at || s.along || spotOf(film, f, at(f)).seen); };
   const boxAt = (f: number) => { const b = inkBox(film, f, at(f)); if (s.fixed) return b; const p = onScreen(f, [b[0], b[1]]), q = onScreen(f, [b[2], b[3]]); return [...p, ...q]; };
+  if (s.within && !s.clip && !s.set) { let n = 0, first = 0; for (const f of F) { const q = barAt(film, f, s.within); if (!seen(f) || !q.seen) continue; const b = inkBox(film, f, at(f)); if (b[0] < q.box[0] + 6 || b[2] > q.box[0] + q.box[2] - 6 || b[1] < q.box[1] || b[3] > q.box[1] + q.box[3]) { if (!n) first = f; n++; } } if (n > 6) fault.push(`"${say}" does not fit into the bar "${s.within}" for ${n} frames from ${first}: words keep their size when the view changes; smaller, an earlier out, or clip: true`); }
   let runNow: Text | null = null, whole = false; const poor = new Map<string, number>(), hit = new Map<string, number>();
   for (const f of F) {
     if (!seen(f)) { runNow = null; continue; }
@@ -121,7 +122,7 @@ for (const t of film.says) if (/\d/.test(t.say) && !film.look.source) fault.push
 
 // 5. contacts and their sound
 const events: [number, string][] = [];
-for (const b of bars) if (b.in !== undefined && b.len !== 0) events.push([b.in + (b.curve === "fall" || b.curve === "hand" ? (b.len ?? 16) : 0), `bar "${b.name}"`]);
+for (const b of bars) if (b.in !== undefined && b.len !== 0) events.push([Math.max(0, b.in) + (b.curve === "fall" || b.curve === "hand" ? (b.len ?? 16) : 0), `bar "${b.name}"`]);
 for (const n of film.notes ?? []) if (n.in !== undefined) events.push([n.in, `note "${n.say}"`]);
 for (const t of turns) events.push([t.at, `turn of "${t.of}"`]);
 const silent = events.filter(([f, w], i) => !film.sounds.some((s) => f >= s.f - 3 && f <= s.f + (s.len ?? 0) + 3) && events.findIndex(([g, v]) => v.slice(0, 6) === w.slice(0, 6) && Math.abs(g - f) <= 8) === i);

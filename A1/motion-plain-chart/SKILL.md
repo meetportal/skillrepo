@@ -83,6 +83,9 @@ Use each once. The signature needs one of the first six.
 | Level planted, reached | arrived | | `axis.y.words`, a dot at the crossing |
 | Too short a band | missed it | 6 | `ranges`, a `notes` after it |
 | Door | come in, more behind it | 26 | `turns` `{ door: 0.8 }` on a bar over another |
+| The line draws the thing | it was that all along | 40 | a dome of data under a fast head, then a wider view (a loaf, a hill, a wave) |
+| One mail leaves its column | this one arrived | 16 | `turns` to a `box` on one piece of `units` |
+| Bar falls onto the line | something arrived | 12 | `turns` `{ base }` with `fall`, the view gives way 10 px |
 | Line lies down | end of the argument | 18 to 26 | `turns` `{ rule: [x0, y0, x1, y1] }` |
 | Line closes to a ring | complete, again | 34 | `turns` `{ path: [...] }` |
 | One, one, two, two, three | a little more each day | 17 a column | `units` |
@@ -141,11 +144,11 @@ cd ..
 .venv/bin/python tools/flow_check.py reels/<id>/film.json [film.mp4] [--scene]      # reading time, digits, safe area, ending; --scene for ten seconds or less
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<NN>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft        # out/v4/<NN>_draft.mp4, half size; with a mix in place also <NN>_draft-sound.mp4
-tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>              # out/v4/final/, with sound, two copies
+tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>              # out/v4/final/<file name>.mp4 and <file name>-drive.mp4 (smaller), with sound; the name without .mp4
 # after a change of sound only: the same line with `encode` at the end
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4        # [] is good; else (frame, change before, after, across): look at the frame, under 1.5 is a small jump
-.venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4        # only when both exist
-ffmpeg -i out/v4/<NN>_draft.mp4 -vf "fps=6,scale=150:-1,tile=14x12" -frames:v 1 /tmp/sheet.jpg        # ten seconds: tile=10x6
+.venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4        # only when both exist and come from the same sources
+ffmpeg -i out/v4/<NN>_draft.mp4 -vf "fps=6,scale=150:-1,tile=14x12" -frames:v 1 /tmp/sheet.jpg        # ten seconds: tile=10x6; from a final scale=150:-1:in_color_matrix=bt709,format=rgb24, else the colours shift
 ```
 Exit code 1 of a check means a line that starts with FAULT.
 
@@ -170,12 +173,12 @@ export const film: Film = {
 ```
 - **views**: `x`, `y` are `[from, to]`; `plot` moves the plot; `follow: "tea", hold: [0.6, 0.5], span: [10, 10], only: "y", calm: 6` keeps the head of a line at a part of the plot (y from below). `curve`, the same six everywhere: `glide` takes hold at once and lands long (views, default), `soft` starts at full speed and lands long (arrivals, growing bars), `hand` slow, fast, slow (big changes), `fall` slow start and no landing, `even` constant (a line that is drawn, default there), `cut` at once. When line and view move together give both the same curve and frames, else the head runs out of the picture. The first key stands at 0 and has x and y.
 - **lines**: `curve` `smooth` (default, never above or below its data), `straight`, `step`; `"straight"` as third value makes only the way to this point straight. `draw` keys go on from one another; without `draw` the line is all there; `{ at: 0, to: 2, len: 0 }` starts it with a piece. `erase` takes it away from its start. The front of an area is an upright wall that travels with the head; for ground that is simply there use a second line without `draw`. `floor` of the area: `"frame"` (default), `"base"`, or a data value. `dash: 18`. `headOn: [[0, 232], [268, 600]]` the frames in which the head shows. `out`. x has to grow from point to point: a cliff is 0.04 wide.
-- **axis**: `color`, `size: 46`, `in`, `out`, `width: 4`; `side: "low" | "high"` is left or right for y, below or above for x; `rules: true` draws a level through the plot with its word on top; `line: false` no axis line; a word may have its frames. It is painted over areas: on dark land it needs a pale `color`.
-- **bars**: `x` is the middle, `base` 0, `curve` of growth `soft`, `out`, `show: [from, to]`, `over: true` above the lines, `tints: [["accent", 120, 10]]` changes colour. `row("over", [1, 2, 9], { x0: 1, step: 1, w: 0.75, at: 20, every: 5, len: 14, color: "quiet", colors: { 2: "accent" } })` names them over0, over1. `units("day", [1, 1, 2], { x0: 1, size: [0.62, 0.58], gap: 0.33, at: 20, every: 17, rise: 3, color: "accent" })` builds columns of equal pieces.
+- **axis**: `color`, `size: 46`, `in`, `out`, `width: 4`; `from` pixel x where the levels begin, `side: "low" | "high"` is left or right for y, below or above for x; `rules: true` draws a level through the plot with its word on top; `line: false` no axis line; a word may have its frames. It is painted over areas: on dark land it needs a pale `color`.
+- **bars**: `x` is the middle, `base` 0, `curve` of growth `soft`, `in` a frame (negative: already grown at frame 0; without `in` it is simply there), `out`, `show: [from, to]`, `over: true` above the lines, `tints: [["accent", 120, 10]]` changes colour. `row("over", [1, 2, 9], { x0: 1, step: 1, w: 0.75, at: 20, every: 5, len: 14, color: "quiet", colors: { 2: "accent" } })` names them over0, over1. `units("day", [1, 1, 2], { x0: 1, size: [0.62, 0.58], gap: 0.33, at: 20, every: 17, rise: 3, color: "accent" })` builds columns of equal pieces. To stack bars by hand give each the `base` where the one below ends.
 - **cut**: `...cut(bar, 5, 120, { way: "upright" })` in `bars` instead of the bar: pieces bar-0 to bar-4 from frame 120. If a turn moved it before, tell where it stands: `{ x: 17, base: -16, w: 8.6, v: 5.93, way: "upright" }`. Then one turn for each piece, v times w unchanged.
 - **turns**: a bar takes `{ x, v, base, w }`, `{ box: [x, y, w, h] }`, `{ door: 0.8 }`, `{ data: true }` (back to its data); a line takes `{ rule: [x0, y0, x1, y1] }`, `{ path: [[x, y], ...] }`, `{ data: true }`.
-- **says**: place by one of: `x, y` (baseline of the first line); `at: [x, y]` in data (it travels with the chart: give it an `out` before it reaches x 70), then `x`, `y` are an offset in pixels; `within: "made"` with x, y from the bar's top left corner, negative from right or bottom, `clip: true`; `over: "made"` above it; `along: "tea", from: 3, gap: 24` on a line. `align` `"l" "c" "r"`. `how` `rise` (default), `fade`, `wipe`, `drop`, `cut`. `words: [frames]` one for each word; `last` the frame of the last spoken word (shorter reading time). `flip: { by: "tea", color: "ground" }` changes its colour where that area or bar passes. `hi: { by: "accent" }`, `rot`, `lead` (times size), `track`, `pairs: { "Yo": -0.03 }`, `go: [{ at, x, y, size }]`, `fixed` (not moved by the lens), `set: true` (may be cropped, not checked), `note: true` (this one says that it is a drawing).
-- **dots** `{ data: [[72, 8]], r: 46, in: 557, over: true }` or `{ on: "tea", xs: [2, 5], frames: [16, 37], r: 24 }`, `ring: 8`, `go: [{ at, x, y, r, len }]` sends a dot to another place in the data. **ranges** `{ data: [[x, low, high], ...], color, in, draw }`. **marks** `{ kind: "level", y: 6, dash: 18 }`, `{ kind: "span", x: [6, 7] }`, in pixels `rule from to`, `disc x y r`, `ring x y r width`, `box`. **counters** `{ values: ["one", "a few"], at: [10, 50], x, y, size, align }`.
+- **says**: place by one of: `x, y` (baseline of the first line); `at: [x, y]` in data (it travels with the chart: give it an `out` before it reaches x 70), then `x`, `y` are an offset in pixels; `within: "made"` (centred, or with `align: "l"`; words keep their size when the bar gets smaller) with x, y from the bar's top left corner, negative from right or bottom, `clip: true`; `over: "made"` above it; `along: "tea", from: 3, gap: 24` on a line. `align` `"l" "c" "r"`. `how` `rise` (default), `fade`, `wipe`, `drop`, `cut`. `words: [frames]` one for each word; `last` the frame of the last spoken word (shorter reading time). `flip: { by: "tea", color: "ground" }` changes its colour where that area or bar passes. `hi: { by: "accent" }`, `rot`, `lead` (times size), `track`, `pairs: { "Yo": -0.03 }`, `go: [{ at, x, y, size }]`, `fixed` (not moved by the lens), `set: true` (may be cropped, not checked), `note: true` (this one says that it is a drawing).
+- **dots** `{ data: [[72, 8]], r: 46, in: 557, over: true }` or `{ on: "tea", xs: [2, 5], frames: [16, 37], r: 24 }`, `ring: 8`, `go: [{ at, x, y, r, len }]` sends a dot to another place in the data. **ranges** `{ data: [[x, low, high], ...], color, in, draw }`. **marks** `{ kind: "level", y: 6, dash: 18 }`, `{ kind: "span", x: [6, 7] }`, in pixels `rule from to dash`, `disc x y r`, `ring x y r width`, `box`. **counters** `{ values: ["one", "a few"], at: [10, 50], x, y, size, align }`.
 - **grounds** `[["warm", 408, 150]]`: colour, frame, length. **lens** `[{ at, v: [x, y, zoom], len }]`: pixel point in the middle of the frame.
 
 ## Parts, one line each
@@ -193,12 +196,14 @@ Order: spans, areas, ranges, levels and axis words, bars, axis lines, dots, line
 - "scale wobbles": two changes of range too near. Make them one key, or only move along.
 - "pieces are 104 %": width and height were changed in different turns.
 - "covers axis: ...": give the word frames, `[value, word, [from, to]]`.
-- **A bar that becomes the ground** leaves lines, axis and other bars on top: `over: true`, and `out` for the rest.
+- **A bar that becomes the ground** needs `over: true` to cover lines, axis and other bars. What stands on the new ground is a `marks`, `says`, `counters`, or a bar with `over: true` that comes later in the list.
 - **Two bars without a common foot**, or a foot outside the frame, cannot be compared.
 - **A view key at the frame of a turn** moves the target: finish the turn first.
 - **A flat line looks dead**: let the head creep, or let the view move along.
 - **The end stands still**: give the lower third a slow row (`units`) and the line a last small step.
 - **Too early**: a word that waits in the data (`at`) can come into the frame before its joke. Look at the frames before.
+- Two says under each other: baselines at least 1 times the size apart, else "lie on each other".
+- `flow_check` alone knows the safe area: run it right after `chart_check`.
 - Digits are refused without `look.source`.
 
 ## Other subjects
