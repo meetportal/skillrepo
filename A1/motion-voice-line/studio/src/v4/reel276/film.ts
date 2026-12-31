@@ -1,0 +1,101 @@
+import type { Film, Voice } from "../kits/voice-line";
+import { arc, flat, hill, slope } from "../kits/voice-line/forms";
+import data from "../../../public/vo/276-english-voice-line/voice.json";
+
+const voice = data as Voice;
+/** Word starts are read from the waveform by tools/voice_data.py. */
+export const T = { late: 32, night: 38, inbox: 46, first: 86, nobody: 118, hush: 174, guess: 215, every: 249, your: 286, way: 342, spam: 382, separate: 424, warm: 496, slowly: 520, few: 547, leave: 585, main: 601, alone: 619, update: 676, he: 699, reply: 715, dawn: 733, hour: 741, brand: 752, frames: 840 };
+const M = 860, L = 86;
+
+export const film: Film = {
+  id: "276-english-voice-line", frames: T.frames,
+  look: { ground: "#16213C", below: "#22325A", ink: "#FFF0DC", lamp: "#FFCF5C", cold: "#8CA4D4", dawn: "#FFB79C", dawn2: "#F8A285", night: "#16213C", band1: "#1E2C50", band2: "#293B68", band3: "#354A7E", font: "familjen", wght: 700, track: -0.035 },
+  voice,
+  lines: {
+    her: {
+      keys: [
+        { at: 0, form: flat(1150), amp: 104, w: 13, mouth: 0.62, color: "lamp", field: "below" },
+        { at: 70, len: 18, form: flat(1000), amp: 120, wave: 1.4 },
+        { at: 108, len: 14, form: flat(M), amp: 40, wave: 1, mouth: 0.5 },
+        { at: T.hush, len: 6, amp: 0 },
+        { at: 210, len: 4, amp: 90 },
+        { at: T.every - 6, len: 12, form: flat(840), amp: 26 },
+        { at: T.your, len: 30, form: arc(800, -90), amp: 14, curve: "hand" },
+        { at: 322, len: 20, form: slope(-60, 470, 1140, 1330), amp: 30 },
+        { at: 370, len: 12, form: flat(1090), curve: "fall", amp: 0 },
+        { at: 404, len: 20, form: flat(480), amp: 30 },
+        { at: T.warm - 8, len: 18, form: flat(-60), amp: 0, curve: "hand" },
+        { at: 572, len: 24, form: flat(850), amp: 0, field: "band1" },
+        { at: 640, len: 10, field: "below", form: flat(M) },
+        { at: 648, len: 4, amp: 100, mouth: 0.3 },
+        { at: 694, len: 8, amp: 16 },
+        { at: T.reply + 2, len: 8, color: "night", amp: 0 },
+        { at: T.dawn, len: 1, field: "dawn", curve: "cut" },
+        { at: T.dawn + 1, len: 22, form: flat(850), amp: 30, mouth: 0.5, calm: 1.6, field: "dawn2" },
+        { at: 806, len: 6, amp: 0 },
+      ],
+      ripples: [
+        { at: 184, x: 0.8, amp: 38, len: 12, beats: 2, wide: 52, wave: 50 }, { at: 199, x: 0.8, amp: 38, len: 12, beats: 2, wide: 52, wave: 50 },
+        { at: 810, x: 0.8, amp: 38, len: 12, beats: 2, wide: 52, wave: 50 }, { at: 824, x: 0.2, amp: 38, len: 12, beats: 2, wide: 52, wave: 50 },
+      ],
+    },
+    one: { keys: [{ at: 0, form: flat(480), w: 13, color: "lamp", op: 0, field: "none" }, { at: 418, op: 1, curve: "cut" }, { at: 418, len: 18, form: flat(740), color: "cold", field: "band1" }, { at: T.warm - 6, len: 22, form: flat(1040), amp: 60, wave: 3, calm: 3 }, { at: 506, len: 24, color: "lamp" }, { at: T.few, len: 14, amp: 0, form: hill(1040, 250, 90, 300) }, { at: 577, len: 20, form: flat(1430), amp: 70, wave: 1, calm: 1 }, { at: 638, len: 12, form: flat(2100), curve: "fall" }] },
+    two: { keys: [{ at: 0, form: flat(480), w: 13, color: "lamp", op: 0, field: "none" }, { at: 422, op: 1, curve: "cut" }, { at: 422, len: 22, form: flat(1000), color: "cold", field: "band2" }, { at: T.warm - 3, len: 22, form: flat(1200), amp: 60, wave: 3, calm: 3 }, { at: 514, len: 24, color: "lamp" }, { at: T.few + 6, len: 14, amp: 0, form: hill(1200, 540, 90, 300) }, { at: 574, len: 20, form: flat(1580), amp: 70, wave: 1, calm: 1 }, { at: 636, len: 12, form: flat(2200), curve: "fall" }] },
+    three: { keys: [{ at: 0, form: flat(480), w: 13, color: "lamp", op: 0, field: "none" }, { at: 426, op: 1, curve: "cut" }, { at: 426, len: 26, form: flat(1260), color: "cold", field: "band3" }, { at: T.warm, len: 22, form: flat(1360), amp: 60, wave: 3, calm: 3 }, { at: 522, len: 24, color: "lamp" }, { at: T.few + 12, len: 14, amp: 0, form: hill(1360, 830, 90, 300) }, { at: 571, len: 20, form: flat(1730), amp: 70, wave: 1, calm: 1 }, { at: 634, len: 12, form: flat(2300), curve: "fall" }] },
+    // the answer: not seen before 699, then all of the light there is
+    him: {
+      keys: [{ at: 0, form: flat(M), w: 13, color: "dawn", from: 1 }, { at: T.he, len: 16, from: 0.28, curve: "soft" }, { at: T.reply - 3, len: 20, up: 1100, down: 1300, from: 0, curve: "hand" }, { at: T.dawn, op: 0, curve: "cut" }],
+      ripples: [{ at: T.he, x: 1, amp: 110, len: 20, beats: 1, wide: 170, wave: 210, run: -620 }],
+    },
+  },
+  says: [],
+  grounds: [["night", 0], ["dawn", T.dawn]],
+  rest_from: 765,
+  bed: [
+    { from: 0, to: 176, chord: ["D2", "A2", "E3", "F3"], db: -37, bright: 0.22, fall: 8 },
+    { from: 212, to: 408, chord: ["A#1", "F2", "D3", "A3"], db: -37, bright: 0.22, fall: 10 },
+    { from: 408, to: 640, chord: ["G2", "D3", "A3", "A#3"], db: -38, bright: 0.24, fall: 16 },
+    { from: 646, to: 720, chord: ["A1", "E2", "D3"], db: -38, bright: 0.2, fall: 14 },
+    { from: 712, to: 806, chord: ["D2", "A2", "F#3", "A3", "E4"], db: -33, bright: 0.3, fade: 24, fall: 20 },
+  ],
+  sounds: [
+    { f: 1, s: "wire", note: "D2", db: -26 }, { f: T.night - 2, s: "settle", note: "A2", db: -30 }, { f: T.inbox - 2, s: "settle", note: "D3", db: -29 }, { f: 71, s: "air", note: "D3", len: 12, db: -40 },
+    { f: T.nobody, s: "settle", note: "F3", db: -27 }, { f: T.nobody + 14, s: "tick", note: "D5", db: -38 }, { f: 172, s: "settle", note: "D2", db: -28 },
+    { f: 184, s: "cricket", note: "D6", db: -25, pan: 0.5, room: 0.5 }, { f: 199, s: "cricket", note: "D6", db: -25, pan: 0.5, room: 0.5 },
+    { f: T.every, s: "wire", note: "A#1", db: -22 }, { f: T.your + 4, s: "stretch", note: "F2", to: "D2", len: 26, db: -32 },
+    { f: 322, s: "stretch", note: "D3", to: "A#2", len: 20, db: -30 }, { f: 364, s: "stretch", note: "A#2", to: "A#1", len: 18, db: -27 }, { f: T.spam, s: "deep", note: "A#1", db: -18 }, { f: T.spam + 2, s: "settle", note: "A#1", db: -24 },
+    { f: 418, s: "pluck", note: "G3", db: -28 }, { f: 422, s: "pluck", note: "A#3", db: -28 }, { f: 426, s: "pluck", note: "D4", db: -28 },
+    { f: T.few + 2, s: "pluck", note: "D4", db: -29 }, { f: T.few + 8, s: "pluck", note: "F4", db: -29 }, { f: T.few + 14, s: "pluck", note: "A4", db: -29 },
+    { f: 590, s: "wire", note: "G2", db: -27 }, { f: 639, s: "air", note: "D3", len: 14, db: -38 },
+    { f: T.he, s: "draw", note: "A3", to: "D4", len: 16, db: -30, pan: 0.5 }, { f: T.reply - 2, s: "swell", note: "D3", len: 44, db: -17 }, { f: T.reply + 1, s: "glass", note: "F#4", db: -24 }, { f: T.reply + 9, s: "glass", note: "A4", db: -28 },
+    { f: T.brand, s: "settle", note: "D3", db: -27 }, { f: 760, s: "tick", note: "A4", db: -36 },
+    { f: 810, s: "cricket", note: "D6", db: -25, pan: 0.5, room: 0.5 }, { f: 824, s: "cricket", note: "F#6", db: -25, pan: -0.5, room: 0.5 },
+  ],
+};
+const row = 258;
+film.says = [
+  { say: "Late\nNight\nInbox.", x: L - 8, y: 1180, size: 300, lead: row / 300, align: "l", in: -30, out: 78, how: "rise", byeLen: 9, moves: [{ at: T.late - 3, len: 7, y: 1050 }, { at: T.night - 2, len: 7, y: 1050 - row }, { at: T.inbox - 2, len: 11, y: 1050 - 2 * row - 24 }], last: T.inbox + 6, over: true },
+  { say: "First caller.", x: L, y: 900, size: 160, align: "l", in: T.first, out: 116, how: "ride", starts: [T.first, 95], off: 60, len: 6 },
+  { say: "Nobody", x: 540, y: M + 100, size: 290, in: T.nobody, out: 180, how: "bars" },
+  { say: "answers his\ncold emails.", x: 540, y: 1100, size: 116, lead: 1.02, in: 133, out: 172, how: "spoken", starts: [133, 147, 150, 157], len: 6 },
+  { say: "Let me guess.", x: L, y: M - 110, size: 140, align: "l", in: T.guess, out: T.every - 2, how: "spoken", starts: [T.guess, 220, 224], len: 6 },
+  { say: "Everything", x: 540, y: 770, size: 214, in: T.every - 1, out: 330, how: "rise", moves: [{ at: T.your, len: 30, y: 760, curve: "hand" }] },
+  { say: "yourcompany.com", x: 540, y: 1010, size: 118, in: T.your, out: 326, how: "spoken", len: 7, moves: [{ at: T.your, len: 30, y: 1060, curve: "hand" }] },
+  { say: "One way ticket", x: 0, y: 0, size: 140, in: T.way - 3, out: 384, how: "along", u: 0.1, off: 34, starts: [T.way - 3, 354, 359], len: 5, run: [{ at: T.way - 3, len: 30, u: 0.24, curve: "hand" }, { at: 364, len: 18, u: 1.1, curve: "fall" }], last: 359 },
+  { say: "spam.", x: 540, y: 1180, size: 380, in: T.spam - 1, out: 416, how: "bars", len: 9 },
+  { say: "yourcompany.com", x: L, y: 446, size: 64, align: "l", in: 424, out: T.warm - 6, how: "rise" },
+  { say: "Separate", x: L, y: 682, size: 190, align: "l", in: T.separate, out: T.warm - 4, how: "rise", line: "one" },
+  { say: "domains", x: L, y: 942, size: 190, align: "l", in: 430, out: T.warm - 2, how: "rise", line: "two" },
+  { say: "for cold email.", x: L, y: 1208, size: 128, align: "l", in: 461, out: T.warm, how: "rise", line: "three", starts: [461, 464, 472] },
+  { say: "Warm them up", x: 540, y: 480, size: 128, in: T.warm, out: T.few - 4, how: "spoken", starts: [T.warm, 506, 514], len: 6 },
+  { say: "slowly.", x: 540, y: 860, size: 300, in: T.slowly, out: T.few - 2, how: "ride", line: "one", off: 150, len: 8, last: T.slowly },
+  { say: "A few\na day.", x: L, y: 560, size: 250, lead: 0.92, align: "l", in: T.few, out: 581, how: "spoken", starts: [T.few, 552, 556, 560], len: 6 },
+  { say: "Leave", x: 540, y: 560, size: 150, in: T.leave, out: 646, how: "spoken", len: 7 },
+  { say: "yourcompany.com", x: 540, y: 800, size: 118, in: T.main - 6, out: 646, how: "rise" },
+  { say: "alone.", x: 540, y: 1060, size: 200, in: T.alone, out: 646, how: "spoken", len: 7 },
+  { say: "An update.", x: L, y: 720, size: 170, align: "l", in: T.update, out: 702, how: "ride", starts: [T.update, 682], off: 110, len: 6 },
+  { say: "a reply.", x: 540, y: M + 90, size: 280, in: T.reply - 1, out: 746, how: "bars", line: "him", color: "night", on: "dawn", len: 11 },
+  { say: "This hour comes to you from", x: 540, y: 590, size: 64, in: T.hour, out: T.frames, how: "spoken", len: 8, color: "night" },
+  { say: "Mailinfra", x: 540, y: 802, size: 232, in: T.brand - 2, out: T.frames, how: "rise", color: "night" },
+  { say: "Start free at mailinfra.co.\nPay only when it works.", x: 540, y: 1000, size: 72, lead: 1.24, in: 760, out: T.frames, how: "spoken", len: 9, color: "night" },
+];

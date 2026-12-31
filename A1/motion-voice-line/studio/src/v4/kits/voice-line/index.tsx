@@ -1,7 +1,7 @@
 import { FC, Fragment, ReactNode, useId } from "react";
 import { AbsoluteFill } from "remotion";
 import { CURVES, Curve, chance, clamp, mix, soft } from "./ease";
-import { Block, Film, Glyph, Say, Solved, blockOf, byeOf, gapsOf, groundAt, hear, hereAt, lineAt, lineOf, scaleOf, whoOf, yAt } from "./film";
+import { Block, Film, Glyph, Say, Solved, blockOf, byeOf, gapsOf, groundAt, hear, hereAt, lineAt, lineOf, ready, scaleOf, whoOf, yAt } from "./film";
 import { N } from "./forms";
 import { spansAt } from "./columns";
 
@@ -31,7 +31,8 @@ export const Field: FC<{ film: Film; f: number; name: string }> = ({ film, f, na
 /** One voice: a line, a row of bars, or anything between, on any form. */
 export const VoiceLine: FC<{ film: Film; f: number; name: string }> = ({ film, f, name }) => {
   const l = lineAt(film, name, f), def = film.lines[name]!; if (l.op < 0.004 || l.w < 0.05) return null;
-  const gaps = gapsOf(film, name, f), a = Math.max(0, Math.round(l.from * (N - 1))), b = Math.min(N - 1, Math.round(l.to * (N - 1)));
+  // a line that floods the frame is ground: it does not open for words
+  const gaps = l.up + l.down > 1 ? [] : gapsOf(film, name, f), a = Math.max(0, Math.round(l.from * (N - 1))), b = Math.min(N - 1, Math.round(l.to * (N - 1)));
   if (b - a < 1) return null;
   const cut = (x: number, y: number) => gaps.some(([x0, x1, y0, y1]) => x > x0 && x < x1 && y > y0 && y < y1);
   if (l.bars > 0.004) {
@@ -113,4 +114,4 @@ export const Words: FC<{ film: Film; f: number; s: Say }> = ({ film, f, s }) => 
 };
 const CUR = (c?: Curve) => CURVES[c ?? "glide"];
 
-export const Says: FC<{ film: Film; f: number; only?: (s: Say) => boolean }> = ({ film, f, only }) => <>{film.says.filter((s) => !only || only(s)).map((s, i) => <Fragment key={i}><Words film={film} f={f} s={s} /></Fragment>)}</>;
+export const Says: FC<{ film: Film; f: number; only?: (s: Say) => boolean }> = ({ film, f, only }) => <>{ready(film).says.filter((s) => !only || only(s)).map((s, i) => <Fragment key={i}><Words film={film} f={f} s={s} /></Fragment>)}</>;

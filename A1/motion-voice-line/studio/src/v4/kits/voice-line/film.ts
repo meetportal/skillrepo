@@ -114,6 +114,9 @@ export type Film = {
 
 // ---------------------------------------------------------------- the voice
 const FLAT0 = flat(900);
+const seen = new WeakSet<object>();
+/** What stands in the last frame stays there: it does not start to leave. */
+export const ready = (film: Film) => { if (!seen.has(film)) { seen.add(film); for (const s of film.says) if (s.out >= film.frames) s.bye ??= "cut"; } return film; };
 const START = { amp: 0, bars: 0, swell: 0, w: 10, up: 0, down: 0, mouth: 0.5, reach: 900, calm: 1, wave: 1, from: 0, to: 1, op: 1 };
 const NUMS = Object.keys(START) as (keyof typeof START)[];
 const KEYS = ["at", "len", "curve", "form", "color", "field", ...NUMS];
@@ -239,7 +242,7 @@ export const hereAt = (s: Say, f: number, word = 0, lag = 0): number => {
 export const wholeAt = (s: Say) => Math.max(s.in, ...(s.starts ?? [])) + (s.how === "cut" || !s.how ? 0 : Math.round(lenOf(s) * (s.how === "bars" ? 1.25 : 0.7)));
 /** Openings of a line for the words that stand in it, as [x0, x1, y0, y1]. */
 export const gapsOf = (film: Film, name: string, f: number): [number, number, number, number][] => film.says.flatMap((s) => {
-  if (lineOf(film, s) !== name || s.keep || !(s.how === "inline" || s.how === "bars") || f < s.in || f >= s.out) return [];
+  ready(film); if (lineOf(film, s) !== name || s.keep || !(s.how === "inline" || s.how === "bars") || f < s.in || f >= s.out) return [];
   const b = blockOf(film, s, f), [x0, , x1] = b.box, pad = b.size * 0.16, mid = (x0 + x1) / 2;
   const rows = s.how === "bars" ? Math.max(...b.glyphs.map((g) => hereAt(s, f, g.word))) : hereAt(s, f), t = s.how === "bars" ? 1 : rows, open = s.how === "bars" ? 2 + pad * rows : pad;
   if (t < 0.004) return [];

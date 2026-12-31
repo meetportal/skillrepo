@@ -1,7 +1,7 @@
 // bun ../tools/line_check.ts src/v4/reel<NN>/film.ts      from studio/. Checks the line, the voice in it and the words on it; writes reels/<id>/film.json for the other tools.
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { Film, blockOf, byeOf, colorOf, gapsOf, groundAt, hear, lineAt, lineOf, stateOf, whoOf, wholeAt, yAt } from "../studio/src/v4/kits/voice-line/index";
+import { Film, blockOf, byeOf, colorOf, gapsOf, groundAt, hear, lineAt, lineOf, ready, stateOf, whoOf, wholeAt, yAt } from "../studio/src/v4/kits/voice-line/index";
 
 const file = process.argv[2];
 if (!file) { console.error("usage: bun ../tools/line_check.ts src/v4/reel<NN>/film.ts"); process.exit(1); }
@@ -12,6 +12,7 @@ const lum = (c: string) => { const v = [1, 3, 5].map((i) => { const x = parseInt
 const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x! + 0.05) / (y! + 0.05); };
 const names = Object.keys(film.lines);
 try {
+  ready(film);
   // 1. every name and value
   for (const s of film.says) {
     for (const k of Object.keys(s)) if (!SAY.includes(k)) fault.push(`"${s.say}": there is no value "${k}"; there are ${SAY.join(" ")}`);
@@ -47,9 +48,9 @@ try {
     for (let f = Math.max(whole, s.calm ? s.calm[0] + s.calm[1] : 0); f < gone; f += step) {
       const b = blockOf(film, s, f), [x0, y0, x1, y1] = b.box;
       if (s.how !== "along" && !s.over && !s.set) for (const n of names) {
-        const l = lineAt(film, n, f); if (l.op < 0.05 || (l.up > 1 || l.down > 1)) continue;
+        const l = lineAt(film, n, f); if (l.op < 0.05 || l.to <= l.from || (l.up > 1 || l.down > 1)) continue;
         const gaps = gapsOf(film, n, f), t = l.w / 2 + 3;
-        if (l.pts.some((p) => { const h = l.bars > 0.5 ? (p.h * l.amp * 1.5) / 2 : l.swell * p.h; return p.x > x0 && p.x < x1 && p.y + h + t > y0 && p.y - h - t < y1 && !gaps.some(([a, c, d, e]) => p.x > a && p.x < c && p.y > d && p.y < e) && b.glyphs.some((g) => { const k = b.size / g.adv > 0 ? b.size / b.lines[0]!.size : 1; return p.x > g.gx + (g.x0 - g.x) * k - 2 && p.x < g.gx + (g.x1 - g.x) * k + 2 && p.y + h + t > g.gy + g.y0 * k && p.y - h - t < g.gy + g.y1 * k; }); })) { hit.push(f); break; }
+        if (l.pts.some((p) => { const h = l.bars > 0.5 ? (p.h * l.amp * 1.5) / 2 : l.swell * p.h; return p.s >= l.from * l.length - 1 && p.s <= l.to * l.length + 1 && p.x > x0 && p.x < x1 && p.y + h + t > y0 && p.y - h - t < y1 && !gaps.some(([a, c, d, e]) => p.x > a && p.x < c && p.y > d && p.y < e) && b.glyphs.some((g) => { const k = b.size / g.adv > 0 ? b.size / b.lines[0]!.size : 1; return p.x > g.gx + (g.x0 - g.x) * k - 2 && p.x < g.gx + (g.x1 - g.x) * k + 2 && p.y + h + t > g.gy + g.y0 * k && p.y - h - t < g.gy + g.y1 * k; }); })) { hit.push(f); break; }
       }
       const mid = (x0 + x1) / 2, my = (y0 + y1) / 2; let back = groundAt(film, f);
       for (const n of names) { const l = lineAt(film, n, f); if (l.op > 0.5 && l.up + l.down > 20) { const y = yAt(l, mid); if (my > y - l.up && my < y + l.down) back = l.color; } if (l.field && l.fieldOp > 0.5 && !l.form.closed && my > yAt(l, mid)) back = l.field; }
