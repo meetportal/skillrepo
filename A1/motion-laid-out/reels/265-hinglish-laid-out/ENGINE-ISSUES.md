@@ -4,3 +4,5 @@
 - Drawings worth taking into the kit, in `reel265/film.ts`: chai (fluted glass), ring, laptop, bill, wapas (printed envelope), phone.
 - Two words side by side need more than one gap to read as two words: put a thing between them or set them on two rows.
 - A word that replaces a word in the same place: let the old one leave first (an act of its own, 8 frames earlier).
+- `flow_render.sh` needs the mix from `flow_sound.py` first and fails late without it.
+- A title left in a lay off screen comes back into view when it leaves during a camera move.
