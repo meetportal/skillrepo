@@ -15,6 +15,8 @@ def load(p):
     return np.frombuffer(raw, np.uint8).reshape(-1, H, W).astype(np.int16)
 
 
+if len(sys.argv) < 3:
+    raise SystemExit("needs two renders of the same film, draft and final; skip it as long as there is only a draft")
 a, b = load(sys.argv[1]), load(sys.argv[2])
 if len(a) != len(b):
     raise SystemExit(f"{len(a)} and {len(b)} frames: not the same film")

@@ -118,7 +118,7 @@ export const lineAt = (film: Film, f: number, name: string, from?: number, to?: 
   for (let i = 0; i < d.length - 1; i++) {
     const [x0, y0] = d[i]!, [x1, y1] = d[i + 1]!; if (x1 <= a || x0 >= b) continue;
     if (l.curve === "step") { p.push([s.px(Math.min(b, x1)), s.py(y0)]); if (x1 <= b) p.push([s.px(x1), s.py(y1)]); continue; }
-    const n = l.curve === "straight" || d[i + 1]![2] ? 1 : 24;
+    const n = l.curve === "straight" || d[i + 1]![2] ? 1 : 40;
     for (let k = 1; k <= n; k++) { const x = x0 + ((x1 - x0) * k) / n; if (x > a && x < b) p.push([s.px(x), s.py(valueOf(l, x))]); }
     if (b <= x1) p.push([s.px(b), s.py(valueOf(l, b))]);
   }

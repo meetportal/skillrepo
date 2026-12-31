@@ -1,3 +1,6 @@
+"""Single frames that differ from both neighbours while the neighbours are alike: a dropout or a flash.
+
+.venv/bin/python tools/flashes.py film.mp4      prints (frame, change before, change after, change across). [] is good. Under 1.5 it is a small jump: look at the frame."""
 import subprocess,sys,numpy as np
 f=sys.argv[1]; w,h=108,192
 b=subprocess.run(["ffmpeg","-v","error","-threads","4","-i",f,"-vf",f"scale={w}:{h}:flags=area,format=gray","-f","rawvideo","-"],capture_output=True).stdout

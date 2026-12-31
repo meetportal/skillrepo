@@ -28,6 +28,7 @@ Examples: `reels/266-english-plain-chart` (a reputation climbs in steps, falls i
 | Thing | Value |
 |---|---|
 | Plot | about `[90, 300, 900, 960]`; with a title above it `[90, 600, 900, 620]` |
+| Words | stay inside x 70 to 1010, y 270 to 1300 (the app covers the rest); with words under the axis end the plot at about y 1210 |
 | Units | make one data unit 90 to 100 px in the close view: `x: [0, 10], y: [0, 10]` on that plot |
 | Line | 10 to 16 px, or `width: 0` when the area is the line; `head` 17 to 20 |
 | Axis | 4 px, words 46, at most three on y and two on x |
@@ -41,8 +42,8 @@ Examples: `reels/266-english-plain-chart` (a reputation climbs in steps, falls i
 - A line is drawn at the pace of its meaning: patient 60 to 90 frames across the frame with `even` or `glide`, a fall 14 to 22 with `fall`. The difference between the two speeds is often the whole film.
 - The view follows a fall 2 frames late and lands with the line. Overshoot of the view at most 35 px, 10 frames.
 - A bar grows in 14 to 20 frames, 5 to 26 apart; the one that matters 40 to 52 with `hand`, keyed to its words.
-- The scale changes one way at a time: 26 to 44 frames, then 40 frames of peace. At most three changes of range in a film; moving along without changing the range is free.
-- Words arrive with the voice (`words`), leave in 6 frames. The last information stands at least 75 frames.
+- The scale changes one way at a time: 26 to 44 frames, then 40 frames of peace. At most three changes of range in a film (one in ten seconds, or two when the second opens the view for the end); moving along without changing the range is free.
+- Words arrive with the voice (`words`), leave in 6 frames. `rest_from`, the frame of the last new information, lies at least 75 frames before the end, in a film of ten seconds with `--scene` a third of its length.
 - First 12 frames: the line is already on its way. Last 25: it goes on a little.
 - Ten seconds hold one line with one surprise, one change of view and about 12 words.
 
@@ -130,8 +131,8 @@ python3 -m venv .venv && .venv/bin/pip install -q numpy scipy pillow opencv-pyth
 export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1)   # again in every new shell; empty: Remotion fetches its own
 
 # every part on one sheet
-(cd studio && SCALE=0.9 node stills.mjs src/v4/kits/plain-chart/gallery.ts PlainChartGallery /tmp/g 30,64,86,150)
-# new film
+(cd studio && SCALE=0.9 node stills.mjs src/v4/kits/plain-chart/gallery.ts PlainChartGallery /tmp/g 30,64,86,150)        # writes /tmp/g/f0030.jpg ...
+# new film: makes studio/src/v4/reel<NN>/ and reels/<id>/ (script.json there is for your copy, no tool reads it)
 .venv/bin/python tools/new_reel.py --from plain-chart --id <NN>-english-<slug> --comp <Comp>
 cd studio
 bun ../tools/chart_check.ts src/v4/reel<NN>/film.ts            # honest scale, words, contrast, overlaps, sounds; writes reels/<id>/film.json
@@ -139,12 +140,12 @@ SCALE=0.5 node stills.mjs src/v4/reel<NN>/entry.ts <Comp> /tmp/s 0,30,60,90
 cd ..
 .venv/bin/python tools/flow_check.py reels/<id>/film.json [film.mp4] [--scene]      # reading time, digits, safe area, ending; --scene for ten seconds or less
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<NN>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
-tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft        # out/v4/<NN>_draft.mp4, half size, no sound
+tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft        # out/v4/<NN>_draft.mp4, half size; with a mix in place also <NN>_draft-sound.mp4
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>              # out/v4/final/, with sound, two copies
 # after a change of sound only: the same line with `encode` at the end
-.venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
-.venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4
-ffmpeg -i out/v4/<NN>_draft.mp4 -vf "fps=6,scale=150:-1,tile=14x12" -frames:v 1 /tmp/sheet.jpg
+.venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4        # [] is good; else (frame, change before, after, across): look at the frame, under 1.5 is a small jump
+.venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4        # only when both exist
+ffmpeg -i out/v4/<NN>_draft.mp4 -vf "fps=6,scale=150:-1,tile=14x12" -frames:v 1 /tmp/sheet.jpg        # ten seconds: tile=10x6
 ```
 Exit code 1 of a check means a line that starts with FAULT.
 
@@ -167,12 +168,13 @@ export const film: Film = {
   bed: [{ from: 0, to: 178, chord: ["D2", "A2", "F#3"], db: -46 }], sounds: [{ f: 178, s: "trace", line: "tea", len: 14, low: "D3", high: "D4", db: -22 }],
 };
 ```
-- **views**: `x`, `y` are `[from, to]`; `plot` moves the plot; `follow: "tea", hold: [0.6, 0.5], span: [10, 10], only: "y", calm: 6` keeps the head of a line at a part of the plot (y from below). `curve`: `glide` (default), `soft`, `hand`, `fall`, `even`, `cut`. The first key stands at 0 and has x and y.
-- **lines**: `curve` `smooth` (default, never above or below its data), `straight`, `step`; `"straight"` as third value makes only the way to this point straight. `draw` keys go on from one another; without `draw` the line is all there; `{ at: 0, to: 2, len: 0 }` starts it with a piece. `erase` takes it away from its start. `floor` of the area: `"frame"` (default), `"base"`, or a data value. `dash: 18`. `headOn: [[0, 232], [268, 600]]` the frames in which the head shows. `out`. x has to grow from point to point: a cliff is 0.04 wide.
+- **views**: `x`, `y` are `[from, to]`; `plot` moves the plot; `follow: "tea", hold: [0.6, 0.5], span: [10, 10], only: "y", calm: 6` keeps the head of a line at a part of the plot (y from below). `curve`, the same six everywhere: `glide` takes hold at once and lands long (views, default), `soft` starts at full speed and lands long (arrivals, growing bars), `hand` slow, fast, slow (big changes), `fall` slow start and no landing, `even` constant (a line that is drawn, default there), `cut` at once. When line and view move together give both the same curve and frames, else the head runs out of the picture. The first key stands at 0 and has x and y.
+- **lines**: `curve` `smooth` (default, never above or below its data), `straight`, `step`; `"straight"` as third value makes only the way to this point straight. `draw` keys go on from one another; without `draw` the line is all there; `{ at: 0, to: 2, len: 0 }` starts it with a piece. `erase` takes it away from its start. The front of an area is an upright wall that travels with the head; for ground that is simply there use a second line without `draw`. `floor` of the area: `"frame"` (default), `"base"`, or a data value. `dash: 18`. `headOn: [[0, 232], [268, 600]]` the frames in which the head shows. `out`. x has to grow from point to point: a cliff is 0.04 wide.
+- **axis**: `color`, `size: 46`, `in`, `out`, `width: 4`; `side: "low" | "high"` is left or right for y, below or above for x; `rules: true` draws a level through the plot with its word on top; `line: false` no axis line; a word may have its frames. It is painted over areas: on dark land it needs a pale `color`.
 - **bars**: `x` is the middle, `base` 0, `curve` of growth `soft`, `out`, `show: [from, to]`, `over: true` above the lines, `tints: [["accent", 120, 10]]` changes colour. `row("over", [1, 2, 9], { x0: 1, step: 1, w: 0.75, at: 20, every: 5, len: 14, color: "quiet", colors: { 2: "accent" } })` names them over0, over1. `units("day", [1, 1, 2], { x0: 1, size: [0.62, 0.58], gap: 0.33, at: 20, every: 17, rise: 3, color: "accent" })` builds columns of equal pieces.
 - **cut**: `...cut(bar, 5, 120, { way: "upright" })` in `bars` instead of the bar: pieces bar-0 to bar-4 from frame 120. If a turn moved it before, tell where it stands: `{ x: 17, base: -16, w: 8.6, v: 5.93, way: "upright" }`. Then one turn for each piece, v times w unchanged.
 - **turns**: a bar takes `{ x, v, base, w }`, `{ box: [x, y, w, h] }`, `{ door: 0.8 }`, `{ data: true }` (back to its data); a line takes `{ rule: [x0, y0, x1, y1] }`, `{ path: [[x, y], ...] }`, `{ data: true }`.
-- **says**: place by one of: `x, y` (baseline of the first line); `at: [x, y]` in data, then `x`, `y` are an offset in pixels; `within: "made"` with x, y from the bar's top left corner, negative from right or bottom, `clip: true`; `over: "made"` above it; `along: "tea", from: 3, gap: 24` on a line. `align` `"l" "c" "r"`. `how` `rise` (default), `fade`, `wipe`, `drop`, `cut`. `words: [frames]` one for each word; `last` the frame of the last spoken word (shorter reading time). `flip: { by: "tea", color: "ground" }` changes its colour where that area or bar passes. `hi: { by: "accent" }`, `rot`, `lead` (times size), `track`, `pairs: { "Yo": -0.03 }`, `go: [{ at, x, y, size }]`, `fixed` (not moved by the lens), `set: true` (may be cropped, not checked), `note: true` (this one says that it is a drawing).
+- **says**: place by one of: `x, y` (baseline of the first line); `at: [x, y]` in data (it travels with the chart: give it an `out` before it reaches x 70), then `x`, `y` are an offset in pixels; `within: "made"` with x, y from the bar's top left corner, negative from right or bottom, `clip: true`; `over: "made"` above it; `along: "tea", from: 3, gap: 24` on a line. `align` `"l" "c" "r"`. `how` `rise` (default), `fade`, `wipe`, `drop`, `cut`. `words: [frames]` one for each word; `last` the frame of the last spoken word (shorter reading time). `flip: { by: "tea", color: "ground" }` changes its colour where that area or bar passes. `hi: { by: "accent" }`, `rot`, `lead` (times size), `track`, `pairs: { "Yo": -0.03 }`, `go: [{ at, x, y, size }]`, `fixed` (not moved by the lens), `set: true` (may be cropped, not checked), `note: true` (this one says that it is a drawing).
 - **dots** `{ data: [[72, 8]], r: 46, in: 557, over: true }` or `{ on: "tea", xs: [2, 5], frames: [16, 37], r: 24 }`, `ring: 8`, `go: [{ at, x, y, r, len }]` sends a dot to another place in the data. **ranges** `{ data: [[x, low, high], ...], color, in, draw }`. **marks** `{ kind: "level", y: 6, dash: 18 }`, `{ kind: "span", x: [6, 7] }`, in pixels `rule from to`, `disc x y r`, `ring x y r width`, `box`. **counters** `{ values: ["one", "a few"], at: [10, 50], x, y, size, align }`.
 - **grounds** `[["warm", 408, 150]]`: colour, frame, length. **lens** `[{ at, v: [x, y, zoom], len }]`: pixel point in the middle of the frame.
 
