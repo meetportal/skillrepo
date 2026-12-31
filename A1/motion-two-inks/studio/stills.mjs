@@ -2,6 +2,10 @@ import { bundle } from "@remotion/bundler";
 import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
 import { rm } from "node:fs/promises";
 import path from "node:path";
+import { existsSync, readdirSync } from "node:fs";
+// Use a browser that is already on the machine before Remotion downloads its own (100 MB).
+const local = "/opt/pw-browsers";
+if (!process.env.REMOTION_BROWSER && existsSync(local)) for (const d of readdirSync(local)) for (const q of ["chrome-linux64", "chrome-linux"]) if (d.startsWith("chromium-") && existsSync(`${local}/${d}/${q}/chrome`)) process.env.REMOTION_BROWSER = `${local}/${d}/${q}/chrome`;
 const [entry, comp, outDir, ...frames] = process.argv.slice(2);
 const queue = frames.flatMap((f) => f.split(",")).map(Number);
 if (!entry || !comp || !outDir || queue.length === 0 || queue.some((f) => !Number.isInteger(f))) {

@@ -69,6 +69,12 @@ for (const it of film.items.filter((i): i is Word | Shared => i.kind === "word" 
   for (const [k, r] of long.entries()) if (!(first >= 0 && k !== first && r.b - r.a + 1 < need)) texts.push({ say: it.say.replace(/\n/g, " "), in: r.a, out: r.b + 1, box: r.box, size: r.size, low: +low.toFixed(1), ...(it.set ? { set: true } : {}), ...(it.last !== undefined && it.last >= r.a && it.last <= r.b ? { last: it.last } : {}) });
 }
 texts.sort((p, q) => (p.in as number) - (q.in as number));
+// words that run into each other: same plate, on screen together, letters over letters
+const said = film.items.filter((i): i is Word => i.kind === "word"), hit = new Set<string>();
+for (let f = 0; f < film.frames; f += 6) {
+  const on = said.filter((i) => !i.set && texts.some((t) => t.say === i.say.replace(/\n/g, " ") && f >= (t.in as number) && f < (t.out as number)) && shown(film, i, f)).map((i) => { const m = mul(plateOf(film, i.ink === "b" ? "b" : "a", f), placeOf(film, i, f)); return { i, g: typeOf(film, i).lines.flatMap(({ line, x, y }) => line.glyphs.map((q) => { const p = [apply(m, x + q.x0, y + q.y0), apply(m, x + q.x1, y + q.y1)]; return [Math.min(p[0]![0], p[1]![0]), Math.min(p[0]![1], p[1]![1]), Math.max(p[0]![0], p[1]![0]), Math.max(p[0]![1], p[1]![1])]; })) }; });
+  on.forEach((p, k) => on.slice(k + 1).forEach((q) => { const key = `${name(p.i)} and ${name(q.i)}`; if (!hit.has(key) && p.g.some((a) => q.g.some((b) => a[0]! < b[2]! && b[0]! < a[2]! && a[1]! < b[3]! && b[1]! < a[3]!))) { hit.add(key); note.push(`${key} run into each other at ${f}`); } }));
+}
 // 4. the plates: when do they meet, how much of the picture is the third colour
 const bare: Film = { ...film, items: film.items.filter((i) => i.kind !== "word" || film.items.some((q) => q.on === i.id || [q.within, q.outside].flat().includes(i.id))).map((i) => (i.kind === "word" ? { ...i, set: true } : i)) as Item[] };
 const both: number[] = [];

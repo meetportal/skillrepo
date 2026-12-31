@@ -33,7 +33,7 @@ Examples: `reels/268-english-two-inks` (a sender and an inbox cross all the time
 | Key word | 190 to 380 px, 800 to 930 px wide with `fit` |
 | Second size | 80 to 130 px, in `both`, never in one ink |
 | Smallest | 72 px in one ink or as a hole, 44 px in `both` |
-| Words | inside x 70 to 1010, y 270 to 1300 (the app covers the rest); `set: true` is exempt |
+| Words | all their ink, tails included, inside x 70 to 1010, y 270 to 1300 (the app covers the rest); `set: true` is exempt |
 | Optical middle | x 540, y 820; the lower third belongs to a form: a dome, a box, what waits |
 | Lines | `lead` 0.8 to 0.96 for big lowercase, 1.1 for sentences |
 
@@ -55,8 +55,8 @@ One heavy face for the film, weight 700 to 900, lowercase for single words, sent
 - Two plates that meet move towards each other at the same time and equally fast: 16 frames, stop 12 to 16 px short, then `snap` 6 frames on the word of the voice. This is the only overshoot in the film.
 - A flood: 20 to 24 with `hand`. Leaving: 12 to 18 with `leave`. Words leave by a wipe of 8, or on their form.
 - A form turns into the next one: same ink, new place, `x y r` in one key. Avoid removing a form and bringing the same ink in again.
-- Rest at least 24 frames after each meeting, 30 for the main word. Then the plates move on; no form hovers, unless floating is what the film is about (then 12 to 20 px in 60 frames, `live`).
-- First 12 frames: a form is already under way over another one. Last 20: a word is completed, or a hairline opens at one edge (key of 7 px, 18 frames, `hand`).
+- Words stay 10 frames plus 6 per word. Rest at least 24 frames after each meeting, 30 for the main word. Then the plates move on; no form hovers, unless floating is what the film is about (then 12 to 20 px in 60 frames, `live`).
+- First 12 frames: a form is already under way over another one. Something still moves in the last 20 frames, or `flow_check` calls the end frozen: the plates draw together to the size of a seal, or a hairline opens (key of 8 to 14 px, 18 to 30 frames, `hand`). Look at it with the draft, not with the final.
 - Ten seconds hold two forms, two meetings, one shared word and about 12 words; the last information stands for a third of it.
 
 ## From a line of copy to a picture
@@ -82,7 +82,7 @@ Use each once. The signature needs one of the first five.
 |---|---|---|---|
 | Word shared by letters | each has half | 16 and 6 | `kind: "shared", split: "letters"`, `r` |
 | Word shared by rows or halves | fits only exactly | 16 and 6 | `split: "rows"`, `bands`, or `"halves"`, `w h` |
-| Word split without a form | nearly | 8 to 20 | `shared` without `r w h`, `lap` 6 |
+| Word split without a form | nearly | 8 to 20 | `shared` without `r w h`, `lap` 0 or 6 |
 | Word only in the overlap | true for both | wipe 14 | word `ink: "both", cut: true, within: ["one", "two"]` |
 | Overlap uncovers a word | now I see it | 24 to 28 | the same without a wipe, forms move |
 | Stripes open and close | we show what we have | 12 | `shared`, key `open` |
@@ -137,7 +137,7 @@ Honest times on 4 cores without a graphics card: `ink_check` 4 s, 8 stills 12 s,
 cd A1/motion-two-inks        # from the root of the repository
 (cd studio && bun install)
 python3 -m venv .venv && .venv/bin/pip install -q numpy scipy pillow opencv-python-headless fonttools brotli uharfbuzz
-export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1)   # again in every new shell; empty: Remotion fetches its own
+# the browser: tools look in $REMOTION_BROWSER, then /opt/pw-browsers; otherwise Remotion fetches its own once (100 MB)
 
 bun tools/ink_pair.ts "#F7F0E1" "#EE4F7E" "#1E9A66" "#1D3339"      # the four colours; --list for tested pairs
 .venv/bin/python tools/new_reel.py --from two-inks --id <NN>-english-<slug> --comp <Comp>
@@ -178,9 +178,9 @@ export const film: Film = {
 ```
 - **Place.** Pixels of the frame, `x y` is the middle of a form; of a word `x` by `align` (`c` default, `l`, `r`) and `y` the baseline of its first line (`\n` for more, `lead` times `size`). `rot` degrees, `s` scale. `on: "sun"`: x y are measured from the middle of that thing and it goes along; it does not take over the size `r`. `show: [from, to]`, `to` is the first frame without it.
 - **Order.** On one plate later items lie on earlier ones, and a `cut` only cuts what stands before it in the list. Between the plates order does not matter.
-- **Keys** name only what changes: `at len curve` and any of `x y rot s r line w h round open`. `len` in frames, default 22 for `glide`. Curves: `glide` (default), `soft` arrives, `hand` rest to rest, `leave`, `snap`, `cut`. The start value stands in the item itself. `live: (f, now) => ({ x: now.x + 3 })` for what keys cannot say.
+- **Keys** name only what changes: `at len curve` and any of `x y rot s r line w h round open`. `len` in frames, default 22 for `glide`. Curves: `glide` (default), `soft` arrives, `hand` rest to rest, `leave`, `snap`, `cut`. The start value stands in the item itself. `live: (f, now) => ({ x: now.x + 3 })` for what keys cannot say; it may return any of the same values.
 - **Forms**: `disc r`; `ring r line`; `box w h round`; `half r side` (`top` is a dome; `left right bottom`); `quarter r side` (`tl tr br bl`, x y is its corner); `arch w h`; `path d` (absolute M L Q C Z round 0 0).
-- **Shared**: `split` `letters` (default), `rows`, `columns` with `bands`, `halves`; `first` the plate of the first band; `r` or `w h round` its form, `base` the baseline below the middle; `open` 0 solid to 1 open; `keysA keysB` each plate's own way, 0 is in register. No `ink`.
+- **Shared**: one form in stripes (or bands), every other one on plate a and the rest on b, each showing the letters of the other's stripes; two whole discs with one word are two discs and a word `cut` on each. `split` `letters` (default), `rows`, `columns` with `bands`, `halves`; `first` the plate of the first band; `r` or `w h round` its form, `base` the baseline below the middle (no key); `open` 0: each plate is the whole solid form, 1: its missing stripes are clear and its letters stand free; `lap` 0 a clean seam, 6 a dark thread; `keysA keysB` each plate's own way, 0 is in register. No `ink`.
 - **Limits**: `within`, `outside` with an id or a list. `wipe: { at, len, from, out, curve }`, one or a list; before `at` the thing is not there. `dry: { from, reach, rough, streaks, at, len }`, `reach` 0 to 1 of its length.
 - **set: true** a set piece that may be cropped, covered or repeated; it is not checked. **last** frame of the last spoken word for lines that build with the voice.
 - **Type** on words and shared: `size align font wght track lead pairs`; `pairs: { oa: 0.025 }` opens a pair by that part of the size.
