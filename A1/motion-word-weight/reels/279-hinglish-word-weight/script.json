@@ -1,15 +1,7 @@
 {
- "title": "WordWeight279 (hinglish)",
+ "title": "Pakda, pakda, gir gaya",
  "language": "hinglish",
- "voice_name": "Bella (ElevenLabs premade)",
- "language_code": "hi",
- "voice_settings": {
-  "stability": 0.45,
-  "similarity_boost": 0.8,
-  "style": 0.35,
-  "speed": 1.0
- },
- "model_id": "eleven_v4",
- "script": "Write the script here, at most 50 words.",
- "voice_id": "hpp4J3VqNfWAUOO0d1Us"
+ "voice_name": "Pari",
+ "source": "track 148, see voice-cut.json",
+ "script": "Ek hi domain, poori list, ek saath. Pakda... pakda... Gir gaya. Spam mein. Aur saath mein invoice bhi le gaya. Toh alag sending domains lo. Har ek apni baari pe. Main domain? Haath mat lagao. Ab dekho... pakda! Reply mil gaya! Yeh trick Mailinfra jaanta hai. Free mein start karo. Paise tab, jab kaam kare."
 }

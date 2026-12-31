@@ -7,15 +7,16 @@
 
 | Frames | Picture |
 |---|---|
-| 0 to 92 | A block of type stands on a ledge: EK DOMAIN, POORI, LIST, EK SAATH. The cord lifts it like a train: each word is picked up on its word |
-| 92 to 181 | The whole load travels and sways. pakda... pakda... A second, loose cord runs from EK DOMAIN to INVOICE, which stands quietly on its shelf |
-| 181 to 222 | The cord goes. All leaves the frame. "gir gaya." stands in the empty space; the crash is heard before it is seen |
-| 222 to 314 | The heap in a pan called SPAM. **Signature:** the pan sinks under the weight, the loose cord goes tight, INVOICE is taken off its shelf |
-| 314 to 340 | Up, through the dark ground, into the light |
-| 340 to 448 | Three cords, three times EK DOMAIN with THODE MAIL under it. One goes up after the other |
-| 448 to 528 | MAIN DOMAIN with INVOICE on it, like in a museum. A cord comes down, thinks about it, and leaves. haath mat lagao. |
-| 528 to 634 | A cord goes down out of the picture. ab dekho... Then it brings up REPLY, the largest word |
-| 634 to 840 | Up along the cord: MAILINFRA holds it. FREE MEIN START KARO falls and is held, the beam dips; PAISE TAB, JAB KAAM KARE falls and is held, the beam is level. mailinfra.co |
+| 0 to 90 | A block of type stands on the ground: EK DOMAIN, POORI, LIST, EK SAATH. One pull fails and drops back, then the cord takes line after line |
+| 90 to 181 | The ground goes. The load travels, sinks twice with a jerk: pakda... pakda... A loose cord runs from EK DOMAIN to INVOICE on its shelf |
+| 181 to 222 | The cord goes. "gir gaya." stays in the empty space |
+| 222 to 326 | The heap in a pan called SPAM. **Signature:** the pan sinks, the loose cord goes tight, INVOICE is taken off its shelf and lies down on top |
+| 326 to 354 | Up, through the dark ground, into the light |
+| 354 to 445 | A row on the ground. PEHLA, DOOSRA, TEESRA DOMAIN, each with MAIL, each taken in its turn; the ground breathes out |
+| 445 to 535 | MAIN DOMAIN with INVOICE on it. The cord comes near, stops, leaves. haath mat lagao. |
+| 535 to 634 | PEHLA DOMAIN goes down with MAIL. ab dekho... pakda! It comes back with REPLY |
+| 634 to 757 | REPLY leaves upwards, MAILINFRA comes in: it holds the cord. FREE MEIN START KARO is pulled up; PAISE TAB, JAB KAAM KARE hooks on, everything drops a little and holds |
+| 757 to 840 | mailinfra.co. The empty SPAM pan comes and waits; the load dips once, does not fall; the pan leaves |
 
 **Palette.** Dark olive and pale lilac, which change places; violet; tangerine, rust in the light half; warm cream for the invoice only. **Face.** Rubik Black.
 **Sound.** Contacts by weight, C minor, then E flat; silence after the cord goes; no bed under the fall.

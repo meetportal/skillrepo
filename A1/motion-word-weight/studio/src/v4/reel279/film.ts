@@ -12,7 +12,7 @@ const E = -800, UP = 334, D = 620, cols = [X1, X1 + 780, X1 + 1560], XM = X1 + 2
 const ups = [372, T.har, T.baari];
 /** what hangs under the name, one below the other: baselines */
 const FREE = B + 270, PAISE = B + 500, URL = B + 742, FAR = 1300;
-const hang = (id: string, a: string, b: string, at: number, len: number, slack = FAR): Film["supports"][number] => ({ kind: "cord", id, from: { body: a }, body: b, in: at, color: OLIVE, line: 7, slack, acts: [{ at, pay: -FAR, len }] });
+const hang = (id: string, a: string, b: string, at: number, len: number): Film["supports"][number] => ({ kind: "cord", id, from: { body: a }, body: b, in: at, color: OLIVE, line: 7, slack: FAR, acts: [{ at, pay: -FAR, len }] });
 
 export const film: Film = {
   id: "279-hinglish-word-weight",
@@ -41,9 +41,9 @@ export const film: Film = {
     { id: "reply", layer: 5, say: "REPLY", solid: "box", width: W, x: XR, y: E + 1440, color: RUST, in: 570, weight: 0.6, acts: [{ at: 674, gone: true }] },
     // the one who holds
     { id: "brand", layer: 6, say: "MAILINFRA", solid: "box", width: 900, x: XR, y: B, in: UP, color: OLIVE, weight: 6 },
-    { id: "free", say: "FREE MEIN\nSTART KARO", solid: "box", width: 680, gap: 20, x: XR, y: FREE + 1560, in: 655, layer: 3, color: OLIVE, weight: 0.5 },
+    { id: "free", say: "FREE MEIN\nSTART KARO", solid: "box", width: 680, gap: 20, x: XR, y: FREE + 2700, in: 650, layer: 3, color: OLIVE, weight: 0.5 },
     { id: "paise", say: "PAISE TAB,\nJAB KAAM KARE", solid: "box", width: 680, gap: 20, x: XR, y: PAISE + FAR, in: 728, color: OLIVE, weight: 0.5 },
-    { id: "url", say: "mailinfra.co", width: 900, solid: "box", x: XR, y: URL + FAR, in: 752, color: RUST, weight: 0.3 },
+    { id: "url", say: "mailinfra.co", width: 900, solid: "box", x: XR, y: URL + FAR, in: 757, color: RUST, weight: 0.3 },
   ],
   supports: [
     { kind: "ledge", id: "start", x: 540, y: G0, w: 1300, h: 1000, color: "#434A20", acts: [{ at: 88, carry: { y: G0 + 1700 }, len: 34, curve: "hand" }, { at: 124, gone: true }] },
@@ -61,13 +61,13 @@ export const film: Film = {
       { kind: "cord", id: `k${i}`, from: { body: `own${i}` }, body: `mail${i}`, in: UP, color: OLIVE, line: 7, slack: 70 },
     ]),
     { kind: "cord", id: "hand", from: { above: E - 3200 }, body: "knot", in: UP, color: OLIVE, line: 7, acts: [{ at: 448, pay: 1030, len: 30 }, { at: T.haath, pay: -90, len: 7 }, { at: 510, pay: -900, len: 24 }] },
-    { kind: "cord", id: "pull", from: { above: B - 2600 }, body: "own", in: UP, color: OLIVE, line: 7, acts: [{ at: 523, pay: 2210, len: 47 }, { at: T.got - 2, pay: -1230, len: 32 }, { at: 604, pay: 26, len: 5 }, { at: 634, pay: -5200, len: 32 }, { at: 674, cut: true }] },
+    { kind: "cord", id: "pull", from: { above: B - 2600 }, body: "own", in: UP, color: OLIVE, line: 7, acts: [{ at: 523, pay: 2210, len: 47 }, { at: T.got - 2, pay: -1230, len: 32 }, { at: 604, pay: 26, len: 5 }, { at: 632, pay: -5200, len: 36 }, { at: 674, cut: true }] },
     { kind: "cord", id: "pm", from: { body: "own" }, body: "mail", in: UP, color: OLIVE, line: 7, acts: [{ at: 569, cut: true }] },
     { kind: "cord", id: "pr", from: { body: "own" }, body: "reply", in: 570, length: 80, color: OLIVE, line: 7 },
     ...[-320, 320].map((at, i): Film["supports"][number] => ({ kind: "cord", id: `top${i}`, from: { above: B - 1600 }, body: "brand", at, in: UP, color: OLIVE, line: 9, acts: [{ at: 712, pay: 14, len: 5 }, { at: 756, pay: 40, len: 6 }, { at: 801, pay: 34, len: 6 }, { at: 811, pay: -26, len: 10 }] })),
-    { kind: "cord", id: "f", from: { body: "brand" }, body: "free", in: 655, color: OLIVE, line: 7, acts: [{ at: 684, pay: -1560, len: 31 }] },
-    hang("p", "free", "paise", 728, 30),
-    hang("u", "paise", "url", 752, 28),
+    { kind: "cord", id: "f", from: { body: "brand" }, body: "free", in: 650, color: OLIVE, line: 7, acts: [{ at: 666, pay: -2700, len: 50 }] },
+    { kind: "cord", id: "p", from: { body: "free" }, body: "paise", in: 728, color: OLIVE, line: 7, length: PAISE - FREE - 160 + FAR, acts: [{ at: 728, pay: -FAR, len: 30 }] },
+    hang("u", "paise", "url", 757, 26),
     { kind: "bowl", id: "pan2", x: XR, y: B + 1500, w: 620, h: 280, line: 18, color: OLIVE, in: 772, acts: [{ at: 773, carry: { y: B + 925 }, len: 18 }, { at: 813, carry: { y: B + 1560 }, len: 18, curve: "hand" }] },
   ],
   texts: [
@@ -86,14 +86,14 @@ export const film: Film = {
   lens: [
     { at: 0, v: [540, 830, 1] },
     { at: 60, v: [540, 500, 0.86], len: 50 },
-    { at: 112, v: [1486, 170, 0.55], len: 62, curve: "hand" },
-    { at: 201, v: [1440, 1880, 0.52], len: 22, curve: "hand" },
+    { at: 112, v: [1500, 170, 0.52], len: 62, curve: "hand" },
+    { at: 201, v: [1463, 1870, 0.49], len: 22, curve: "hand" },
     { at: 327, v: [X1, EYE, 1], len: 28, curve: "hand" },
     { at: 380, v: [cols[1]!, EYE, 1], len: 20 },
     { at: 408, v: [cols[2]!, EYE, 1], len: 20 },
     { at: 438, v: [XM, EYE, 1], len: 24 },
     { at: 534, v: [XR, EYE, 1], len: 24, curve: "hand" },
-    { at: 637, v: [XR, B + 400, 1], len: 28, curve: "hand" },
+    { at: 634, v: [XR, B + 400, 1], len: 28, curve: "hand" },
   ],
   grounds: [[OLIVE, 0], [LILAC, 342, 1]],
   bed: [
@@ -121,8 +121,8 @@ export const film: Film = {
     { f: 571, s: "pluck", note: "Eb3", db: -20 }, { f: 572, s: "thud", note: "Eb3", db: -24 },
     { f: 606, s: "thud", note: "Bb2", db: -24 }, { f: 606, s: "pluck", note: "Bb3", db: -26 },
     { f: 638, s: "draw", note: "Eb3", to: "Ab3", len: 18, db: -33 }, { f: 714, s: "thud", note: "Ab2", db: -23 }, { f: 714, s: "pluck", note: "Ab3", db: -24 },
-    { f: 757, s: "thud", note: "Ab2", db: -17 }, { f: 757, s: "creak", note: "Ab2", len: 12, db: -27 }, { f: 779, s: "pluck", note: "Eb4", db: -25 },
+    { f: 757, s: "thud", note: "Ab2", db: -17 }, { f: 757, s: "creak", note: "Ab2", len: 12, db: -27 }, { f: 782, s: "pluck", note: "Eb4", db: -25 },
     { f: 790, s: "tick", note: "C4", db: -32 }, { f: 802, s: "creak", note: "Ab2", len: 9, db: -26 }, { f: 815, s: "draw", note: "Ab2", to: "Eb2", len: 16, db: -32 },
   ],
-  rest_from: 800,
+  rest_from: 783,
 };
