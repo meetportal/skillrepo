@@ -7,7 +7,7 @@ description: Make a calm, exact brand film (1080x1920, 30 fps, 18 to 28 s) in Re
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, word times, notes, sheets and code are.
 
-Examples: `reels/264-english-laid-out` (a museum with two rooms: the heap, and a reply nobody may touch), `reels/265-hinglish-laid-out`. Starter: `studio/src/v4/starter-laid-out/` (a repair table, 20 s, every part of the kit once). All things on three pages: `gallery.ts` (Commands).
+Examples: `reels/264-english-laid-out` (a museum with two rooms: the heap, and a reply nobody may touch), `reels/265-hinglish-laid-out` (a desk, a glass of tea and the ring it leaves). Starter: `studio/src/v4/starter-laid-out/` (a repair table, 20 s, every part of the kit once). All things on three pages: `gallery.ts` (Commands).
 
 ## When to use, and when not
 
@@ -86,9 +86,13 @@ Use each once. The signature needs one of the first six.
 | Next room | another way of doing it | 28 to 30 | `rooms`, `lens`, act `cut` when out of sight |
 | The gap waits | something is missing | 20 to 40 | `without("full", ["key"])` |
 | One is followed | its way through | 26 each | lens `follow: "key"` |
+| What is left behind | something was here, it will be back | 30 of nothing else | `ring` under `glass`, a sweep whose `ids` leave the ring out |
+| They come back | sent, and refused | step 1.2 | first `out: "up"`, then the same things in a `heap`, some with a word on them |
+| Words between things | the plan speaks | step 1.4 | one `map` in which words and things share the rows |
+| Something louder on top | interrupted | 8 to 16 | one large thing, `over: true`, straight while all else is crooked |
 | Wing by wing | it is being built | step 5 | `how: "place"`, one act a group |
 
-Taken by the example films, do not repeat as a signature: a museum with labels, a folder that swallows a heap with its label on top, a knocked exhibit, walls laid round it, a sign that turns to "Please touch." (264). Taken palettes: periwinkle, cream, navy, chartreuse (264); pale blue, brick, mustard (starter). From the references, never rebuild: pink things round one letter; discs that meet as a greeting; an orange sticker with a camera on cream.
+Taken by the example films, do not repeat as a signature: a museum with labels, a folder that swallows a heap with its label on top, a knocked exhibit, walls laid round it, a sign that turns to "Please touch." (264); a tea ring that keeps the place, a phone on the mess, a ruler that sweeps the desk (265). Taken palettes: periwinkle, cream, navy, chartreuse (264); mint leaf, dark green, pale mint, tea (265); pale blue, brick, mustard (starter). From the references, never rebuild: pink things round one letter; discs that meet as a greeting; an orange sticker with a camera on cream.
 
 ## Six structures
 
