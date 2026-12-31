@@ -76,6 +76,7 @@ Examples: `reels/280-english-type-rings` (six rings round one disc, shut by an i
 | Written round | slowly, one after the other | 26 to 32 a phrase | `partAfter(film, ring, i)` and a turn `to` that word |
 | Ring closes | complete | 13 | `spread: "fill"`, change `part: 1` |
 | Ring opens to a line | plainly said, unrolled | 26 to 34 | change `open: 1`; `open: 0` rolls it up |
+| The wheel seen whole | there is no other word on it | 28 | views `on: [0, 0]` with a small `zoom` after a close run |
 | Iris | shut, stopped | 13 | cover with `hole: [0, 0]`, change `r0` |
 | Window | only this one counts | 20 | cover with `hole: [80, 100]` |
 | Hand with a trace | the time it took | 40 to 60 | hand with `trace`, turns `to` degrees |
@@ -163,6 +164,7 @@ export const film: Film = {
 - **ring**: `r` radius of the baseline; `size`; `items`, words or `{ say, color, keep }` (`keep`: the frame from which the word has its colour everywhere on the ring); `spread` `even` (default, equal angles), `run` (equal gaps, `gap` in em; the first item stands centred, so a sentence that is read at once is one item), `fill` (letterspaced until it closes); `copies` a number or `"fit"`; `sep: "·"`; `part` 0 to 1 from the first word on, with `partFrom: "middle"` to both sides of it (0.5 is the upper half); `open` 0 to 1; `read` `top bottom` or, with `set: "spoke"`, `right left`; `align: "out"` for spokes that end on one circle (`r` stays the inner edge, the longest word sets the outer); `at` its own centre; `color`, `quiet` names of `look` or hex; `wght wdth track font pairs`; `bent` bends the letters, for size over a quarter of r; `reads: false` for texture, `"run"` for a sentence read round with the voice; `show: [from, to]`; `z`.
 - **turns**: `{ at, ring, to, len, curve }`. `to` a word, its index, or degrees for discs, bands, hands, covers. The shortest way unless `dir: 1` (clockwise) or `-1`; `full: 1` one more round. `ring: ["a", "b"], lag: 4` for several. `by` degrees instead of `to`. Curves `click` (default) `glide hand soft even fall cut`; running: `{ speed: 6, len: 30 }`, then `{ curve: "even", len: 40 }`, then `{ curve: "brake", to, len: 40 }`, each starting on the frame the one before ends.
 - **changes**: `{ at, ring, len, curve }` with any of `r size part open alpha w from r0 r1 hole pos color quiet`. Works for every part by its name; the default curve is `glide`, 18 frames.
+- **voice**: `true` if a voice says the words; a word on a ring then needs 8 frames of rest.
 - **rest_from**: the frame from which nothing new comes; you state it, the check counts from it (75 frames; with `--scene` a third of the film, so 100 of 300). **grounds** `[[colour, from frame, frames it takes]]`, without the third a cut; 45 frames apart. **show** is a hard cut; to come softly a part starts with `alpha: 0` and a change to 1.
 - **bands** `{ name, r, w, from, part, cap }` (`open` lays it flat too), **ticks** `{ name, r, n, len, w, every: { n, len, w } }`, **hands** `{ name, r0, r1, w, dot, trace: { r, w } }`, **covers** `{ name, r0, r1, hole: [from, to] }`, **discs** `{ name, r }`. Order: discs 0, ticks 1, bands 2, rings 3, hands 4, covers 5, world words 6; `z` overrules.
 - **views**: `{ at, on, to, zoom, rot, len, curve }`: the world point `on` (or the reading place of a ring, by name) comes to the screen point `to`.
@@ -184,10 +186,12 @@ Helpers in `film.ts`: `steps(ring, words, at, every, len)`, `spin(ring, { at, sp
 - **The words run backwards**: a ring of the same word turns by more than a third of its distance a frame. The check says the limit.
 - **Rings touch**: descenders of the outer, ascenders of the inner. The check adds both.
 - **A fill ring looks loose**: too few copies. `copies: "fit"`, or choose r with `fitRing`.
-- **It looks like a clock** as soon as there are ticks, a hand and a full circle. Take one away.
+- **It looks like a clock** as soon as there are ticks, a hand and a full circle, or four equal words at the quarters. Take one away.
+- **It looks like a prize wheel** when a wheel has a pointer, wedges or colours in turn. One disc, one colour; the calm wheel goes one notch at a time.
 - **It looks like an activity app** with coloured arcs. Close rings with type, not with paint.
 - **The letters flicker while they are set**: `part` and turn have different curves.
 - **The end is seen at the start**: at frame 0 a wheel stands on its first word, and after a `by` on any other. Look at the first line of what `ring_check` prints.
+- A word that must grow or shrink lies on a disc of the ground's colour (`with`), and the disc changes `r`.
 - Two texts at two reading places at once: nobody reads either. 8 frames between them.
 - `with` a disc that grows from 0: start the word when the disc has a third of its size.
 - Digits are refused by `flow_check`: write numbers as words.

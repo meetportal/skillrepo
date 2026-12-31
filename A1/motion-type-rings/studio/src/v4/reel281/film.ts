@@ -28,7 +28,7 @@ const HOP = T.pay + 34;
 const OLD = ["wheel", "core", "rim"], NEW = ["wheel2", "core2", "rim2"];
 
 export const film: Film = {
-  id: "281-hinglish-type-rings", frames: T.end, look,
+  id: "281-hinglish-type-rings", frames: T.end, look, voice: true,
   discs: [
     { name: "wheel", r: R, color: "navy", show: [0, T.stand + 6] }, { name: "core", r: 200, color: "navy", show: [0, T.stand + 6] },
     { name: "wheel2", r: R, color: "ice", at: [-FAR, 0], show: [T.roll - 8, T.end] }, { name: "core2", r: 430, color: "ice", at: [-FAR, 0], show: [T.roll - 8, T.end] },
@@ -105,8 +105,8 @@ export const film: Film = {
     { say: "thoda\nwarm-up.", x: 0, y: -12, size: 118, in: T.roz - 3, out: T.safe - 2, with: "core2", grow: 175, lead: 0.92 },
     { say: "Safe\nlimits.", x: 0, y: -12, size: 146, in: T.safe - 2, out: T.out + 1, leave: "fade", with: "core2", grow: 175, lead: 0.92 },
     { say: "Mailinfra", x: 0, y: 62, size: 204, in: T.brand - 8, out: T.small + 12, how: "rise", with: "core2", grow: 430 },
-    { say: "Free mein start karo.", x: 540, y: 990, size: 78, in: T.free, how: "rise", color: "peach" },
-    { say: "Paise tab, jab kaam kare.", x: 540, y: 1106, size: 86, in: T.pay, how: "rise", color: "peach" },
+    { say: "Free mein start karo.", x: 540, y: 990, size: 78, in: T.free, how: "rise", color: "peach", ground: "floor" },
+    { say: "Paise tab, jab kaam kare.", x: 540, y: 1106, size: 86, in: T.pay, how: "rise", color: "peach", ground: "floor" },
   ],
   rest_from: T.pay + 14, grounds: [["#F47C60", 0]], bed: [
     { from: 0, to: 116, chord: ["D2", "A2", "F3"], db: -41, bright: 0.28, fade: 16, fall: 12 },

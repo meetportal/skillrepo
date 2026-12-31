@@ -44,7 +44,7 @@ const INGO: [XY, number][] = [[inGo(goL, 1, 0, goL.xh / 2), goL.xh * 0.4], [inGo
 function stopR() { const g = onL.glyphs[2]!; return (g.x1 - g.x0) / 2; }
 
 export const film: Film = {
-  id: "280-english-type-rings", frames: T.end, look,
+  id: "280-english-type-rings", frames: T.end, look, voice: true,
   rings: [...loud, ...spam, a, b, c,
     { name: "go", r: 1530, size: goSize, items: ["Go"], at: GO, flat: true, wght: 820, track: -0.035, show: [T.wide + 16, T.off + 12] },
     { name: "answer", r: RON, size: goSize, items: ["on"], at: [GO[0] - (stopW * 0.5) , GO[1]], flat: true, wght: 820, track: -0.035, show: [T.wide + 16, T.off + 12] },

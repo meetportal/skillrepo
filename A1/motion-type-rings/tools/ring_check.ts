@@ -114,6 +114,6 @@ console.log("what a viewer can read, in order:");
 for (const t of texts) console.log(`  ${String(t.in).padStart(4)} to ${String(t.out).padStart(4)}  ${t.ring ? `[${t.ring}] ` : ""}${t.say}  (${t.size} px, x ${(t.box as number[])[0]} to ${(t.box as number[])[2]}, y ${(t.box as number[])[1]} to ${(t.box as number[])[3]})`);
 const dir = path.resolve(import.meta.dir, "../reels", film.id);
 mkdirSync(dir, { recursive: true });
-writeFileSync(path.join(dir, "film.json"), JSON.stringify({ id: film.id, frames: film.frames, rest_from: film.rest_from, grounds: film.grounds.map(([c, at]) => [c, at]), texts, bed: film.bed ?? [], sounds: film.sounds ?? [], ...(film.fx_db !== undefined ? { fx_db: film.fx_db } : {}), ...(film.bed_db !== undefined ? { bed_db: film.bed_db } : {}) }, null, 1));
+writeFileSync(path.join(dir, "film.json"), JSON.stringify({ id: film.id, frames: film.frames, rest_from: film.rest_from, ...(film.voice ? { voice: true } : {}), grounds: film.grounds.map(([c, at]) => [c, at]), texts, bed: film.bed ?? [], sounds: film.sounds ?? [], ...(film.fx_db !== undefined ? { fx_db: film.fx_db } : {}), ...(film.bed_db !== undefined ? { bed_db: film.bed_db } : {}) }, null, 1));
 console.log([...note.map((q) => "NOTE " + q), ...bad.map((q) => "FAULT " + q)].join("\n") || "rings clean");
 process.exit(bad.length ? 1 : 0);

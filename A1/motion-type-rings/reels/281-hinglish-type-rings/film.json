@@ -2,6 +2,7 @@
  "id": "281-hinglish-type-rings",
  "frames": 840,
  "rest_from": 785,
+ "voice": true,
  "grounds": [
   [
    "#F47C60",

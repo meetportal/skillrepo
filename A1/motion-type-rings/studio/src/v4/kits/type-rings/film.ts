@@ -67,6 +67,8 @@ export type Film = {
   id: string; frames: number; look: Look;
   rings?: Ring[]; bands?: Band[]; ticks?: Ticks[]; hands?: Hand[]; covers?: Cover[]; discs?: Disc[];
   turns?: Turn[]; changes?: Change[]; views?: View[]; says?: Say[];
+  /** a voice says the words: a word at a reading place then needs 8 frames of rest instead of 10 plus 6 per word */
+  voice?: boolean;
   rest_from: number; /** colour, from which frame, and over how many frames it comes (default 0, a cut) */
   grounds: ([string, number] | [string, number, number])[];
   bed?: Record<string, unknown>[]; sounds?: { f: number; s: string; [k: string]: unknown }[]; fx_db?: number; bed_db?: number;

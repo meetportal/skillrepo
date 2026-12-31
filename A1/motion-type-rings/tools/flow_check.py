@@ -24,7 +24,7 @@ for x in film["texts"]:
         bad.append(f"'{say}' leaves the safe area (x 70 to 1010, y 270 to 1300): {x['box']}")
     if x["size"] < 44:
         bad.append(f"'{say}' is {x['size']} px")
-    need = 10 + 6 * len(say.split())
+    need = 8 if film.get("voice") and "ring" in x else 10 + 6 * len(say.split())
     if "last" in x:
         if x["out"] - x["last"] < 8:
             bad.append(f"'{say}' leaves {x['out'] - x['last']} frames after its last word, needs 8")
