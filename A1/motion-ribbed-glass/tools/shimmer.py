@@ -24,6 +24,6 @@ for i, s in enumerate(share):
     run = run + 1 if s > 5 else 0
     if run == 3:
         bad += 1
-        print(f"FAULT flicker from frame {i - 2}: longer glide, wider ribs, less contrast behind the glass, or still: true on the pane")
+        print(f"FAULT flicker from frame {i - 2}: more than 5 percent of the pixels. A pane that slides: still: true. A door or a pane that turns: power 0.25 and light 0.4 in the same key, 44 to 52 frames, or ribs of 96. Otherwise less contrast behind the glass")
 print("clean" if not bad else "")
 sys.exit(bool(bad))

@@ -34,7 +34,14 @@ export type Film = {
 const full = <K extends Key>(f: number, base: object, keys: K[]) => keyed(f, [{ ...base, ...(keys[0] ?? { at: 0 }), at: 0 } as K, ...keys.slice(1)]);
 const here = (q: { in?: number; out?: number }, f: number) => f >= (q.in ?? 0) && f < (q.out ?? Infinity);
 export const roomAt = (film: Film, f: number) => full(f, { ground: "#DDDDDD", ink: "#111111" }, film.room) as unknown as { ground: string; ink: string };
-export const paneAtFrame = (p: Pane, f: number): PaneState => ({ ...full(f, { x: 540, y: 960, w: 1200, h: 2040, rib: 60, angle: 0, open: 0, power: 1, light: 0.8, stain: p.stain ?? 0 }, p.keys), profile: p.profile ?? "flute", hinge: p.hinge ?? "left", still: p.still ?? false, edge: p.edge ?? "#FFFFFF", tint: p.tint ?? "#FFFFFF", name: p.name }) as PaneState;
+const paneRaw = (p: Pane, f: number): PaneState => ({ ...full(f, { x: 540, y: 960, w: 1200, h: 2040, rib: 60, angle: 0, open: 0, power: 1, light: 0.8, stain: p.stain ?? 0 }, p.keys), profile: p.profile ?? "flute", hinge: p.hinge ?? "left", still: p.still ?? false, edge: p.edge ?? "#FFFFFF", tint: p.tint ?? "#FFFFFF", name: p.name }) as PaneState;
+/** Ribs that turn run over the picture faster than any film can show them. The faster they turn, the flatter the kit makes them: they melt, and set again in the new direction. */
+export const paneAtFrame = (p: Pane, f: number): PaneState => {
+  const s = paneRaw(p, f);
+  if (!p.keys.some((k) => k.angle !== undefined && k.at > 0)) return s;
+  const v = (Math.abs(paneRaw(p, f + 0.5).angle - paneRaw(p, f - 0.5).angle) * 12.2) / s.rib, calm = 1 / (1 + (5 * v) ** 2);
+  return { ...s, power: s.power * calm, light: s.light * calm };
+};
 export const panesAt = (film: Film, f: number) => film.panes.filter((p) => here(p, f)).map((p) => paneAtFrame(p, f)).filter((p) => p.w > 1 && p.h > 1 && p.open < 88);
 export const lensesAt = (film: Film, f: number): LensState[] => (film.lenses ?? []).filter((l) => here(l, f)).map((l) => ({ ...full(f, { x: 540, y: 820, r: 180, mag: 1.5 }, l.keys), name: l.name, clears: l.clears ?? true, edge: l.edge ?? "#FFFFFF" }) as LensState).filter((l) => l.r > 2);
 export const formAt = (q: Form, f: number) => full(f, { x: 540, y: 820, r: 100, w: 200, h: 200, rot: 0, soft: 2, far: 60, color: "#888888", a: 1 }, q.keys) as unknown as Required<Omit<FormKey, "len" | "curve">>;

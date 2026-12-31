@@ -5,20 +5,18 @@ description: Make a calm, exact brand film (1080x1920, 30 fps, 18 to 28 s) in Re
 
 # motion-ribbed-glass
 
-> This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, word times, sheets and code are. Other skills named here live in `motion-graphics/skills/` or beside this folder and are not needed.
+> This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice below); their cut lists, word times, sheets and code are. Other skills named here live in `motion-graphics/skills/` or beside this folder and are not needed.
 
 > A film is one data file: things at a distance behind glass, panes, a lens, words. You never draw strips. You say how far away a thing is and the kit works out what each rib shows.
 
-Examples: `reels/270-english-ribbed-glass` (somebody reads the future of an email in the glass; voice)EXAMPLE_B. Starter: `studio/src/v4/starter-ribbed-glass/` (a public bath opens, 18 s, every part once). Every part as one still: `studio/src/v4/kits/ribbed-glass/gallery.tsx`.
+Examples: `reels/270-english-ribbed-glass` (somebody reads the future of an email in the glass; voice), `reels/271-hinglish-ribbed-glass` (an examination by lens finds that the glass itself is the fault; voice). Starter: `studio/src/v4/starter-ribbed-glass/` (a public bath opens, 18 s, most parts once). Every part as one still: `studio/src/v4/kits/ribbed-glass/gallery.tsx`.
 
 ## When to use, and when not
-
 - Yes: something is unclear and becomes clear; a forecast, a diagnosis, a secret, privacy, waiting, a first impression that was wrong; near against far; whole against broken; one thing outside the glass and the rest behind it.
 - No: glass cards over an interface (`motion-glass-ui`), letters made of glass (`motion-glass-words`), looking inside a thing (`motion-xray-scanner`), light and shadow (`motion-soft-light`), stripes that are colour themselves, a list of features, small text.
 - Test: take the glass away. If the film still says the same, it is the wrong skill. Second test: could a viewer say *why* it is broken now and whole now?
 
 ## The one number: `far`
-
 `far` is how many px the slice of a rib reaches past the rib. It is the whole language of this skill.
 
 | `far` with ribs of 72 | Looks | Says |
@@ -32,7 +30,6 @@ Examples: `reels/270-english-ribbed-glass` (somebody reads the future of an emai
 It goes with the rib: `far` 40 at `rib` 96 looks like 30 at 72. Forms stand 30 to 60 behind their word, so that they stay in strips while the word is whole: that is where the depth comes from. The voice says a word: `far` reaches 0 within 4 frames of it.
 
 ## The look, as rules
-
 1. **One pane for the whole film.** It slides, opens, leaves a gap, comes back. A second one only as a narrow strip at the end.
 2. **Behind it one word and one or two large forms.** Discs show the ribs best, their edge breaks into scales. A straight edge parallel to the ribs shows nothing.
 3. **Outside the glass everything is perfectly sharp.** Use it: what is safe, true, yours, stands outside.
@@ -44,18 +41,17 @@ It goes with the rib: `far` 40 at `rib` 96 looks like 30 at 72. Forms stand 30 t
 | Thing | Value |
 |---|---|
 | Rib | 72; quiet 84 to 96, nervous 48 to 60, never under 36 |
-| Key word | one or two words, 200 to 440 px, `wght` 640 to 760; thin letters disappear between the ribs |
+| Key word | one or two words, 200 to 440 px, `wght` 640 to 760; six letters fill the width at 270 to 300, nine at 210 to 250; thin letters disappear between the ribs |
 | Second size | 130 to 210; smallest 62, and only where no pane stands or with `on` |
 | Form | disc `r` 300 to 450 alone, 120 to 150 in a row; `soft` 2 to 6, far ones 60 and up |
 | Light on the ribs | `light` 0.8; over a dark ground 0.5 to 0.7 |
-| Lens | `r` 170 to 220, `mag` 1.3 over a pane, 1.7 to 2 over small text |
+| Lens | `r` 170 to 250, `mag` 1.3 over a pane, 1.7 to 2 over small text; two lines of 100 px fit into `r` 215 |
 | Contrast | large words 3 to 1, small 4.5 to 1, measured by the check with the form behind them |
 | Place | text inside x 70 to 1010 and y 270 to 1300, optical centre y 820; forms may run off, at best into the lower third |
 
 ## Motion
-
 - Broken to whole: 26 to 34 frames with `curve: "glide"`; "slowly" may take 28 with `even`. A quick arrival is `how: "condense"`, 12 frames, whole after 10.
-- The pane slides 30 to 34 frames, with `still: true`; without it the ribs race and flicker. Door: 44 to 52 frames, best with `power: 0.4` in the same key.
+- The pane slides 30 to 34 frames, with `still: true`; without it the ribs race and flicker. Door: 44 to 52 frames, with `power: 0.25, light: 0.4` in the same key. A pane that turns: 34 to 44 frames; the kit melts the ribs while they turn, so the word is whole for a moment in the middle.
 - Strips fall: `step` 1 to 1.5 frames from rib to rib, `len` 20 to 24 for each.
 - The lens glides 18 to 26 frames and stops; it searches past one thing before it finds the right one. It leaves with `fall` in 13 to 18.
 - One thing moves at a time: pane, or word, or form. Rest 20 frames after each word is whole.
@@ -63,7 +59,6 @@ It goes with the rib: `far` 40 at `rib` 96 looks like 30 at 72. Forms stand 30 t
 - First 12 frames: a broken word is on its way to us. Last 20: a narrow pane passes over the name, or a form breathes.
 
 ## From a line of copy to a picture
-
 1. Write the film as a list of *what is known when*. Each word gets a place on the scale of `far`, and a moment at which it arrives there.
 2. For each line stop at the first that works: **(a)** the distance changes (it comes, it goes, it never quite comes); **(b)** the glass does something (slides off, opens, turns); **(c)** the ribs do something (the strips fall, trade words, melt flat); **(d)** the lens finds it; **(e)** it stands outside the glass; **(f)** only the next word.
 3. Let something broken stand for a second before it is read, but only once or twice: a viewer who has guessed right likes the film.
@@ -80,7 +75,6 @@ It goes with the rib: `far` 40 at `rib` 96 looks like 30 at 72. Forms stand 30 t
 | "Somebody answers." | a chat bubble | something dark comes nearer, the pane opens, "Re:" |
 
 ## Devices
-
 Use each once in a film.
 
 | Device | Says | Frames | Kit |
@@ -96,10 +90,12 @@ Use each once in a film.
 | Strips fall | it falls apart, lost | 20 to 24 each | `slip: [{ at: 0 }, { at, to: 1700 }]` on form and word |
 | Strips come in | put together, built | 22 each | `slip: [{ at, from: -1400, to: 0 }]`, `how: "cut"` |
 | Ribs trade words | two answers in one pane | 26 | `facet` on both words, `far: 0` |
-| Ribs lie down | calm, water, horizon | 26 to 34 | pane key `angle: 90` |
+| Ribs lie down | calm, water, a blind | 34 to 44 | pane key `angle: 90`; the whole sheet turns, so `w: 2320, h: 2320` from the start |
 | Ribs melt flat | nothing to hide | 20 to 30 | pane key `power: 0` |
 | Ribs get finer or broader | nervous, or calm | 30 | pane key `rib` |
 | Lens finds it | look here | 18 to 26 a way | `lenses`, `clears: true` |
+| Lens carries a word | the finding, the verdict | 20 in, 20 away | word `through: "<lens>"` |
+| Lens rewrites a line | corrected, looked at again | 34 to 60 over it | two words with `side`, one `keep: "left"`, one `keep: "right"` |
 | Lens without a pane | the small print | 18 to 26 | `clears` does not matter, `mag: 1.8` |
 | Outside the glass | safe, separate, yours | stays | form with `far: 0` beside the pane |
 | Written on the glass | a chapter, a door sign | 7 in | `on: "<pane>"`, x and y from its middle |
@@ -108,36 +104,31 @@ Use each once in a film.
 | Disc in strips, strips are stems | the name comes out of the film | 45 | `ribsToStems` |
 | Narrow pane passes the name | a last look, the end lives | 60 to 72 | a second pane, `w: 216` |
 
-Taken by the example films, do not repeat as a signature: a domain disc that falls in strips, a dot that is the full stop of "Spam", a door that opens on "Re:", a disc whose strips become the name (270)TAKEN_B. Taken palettes: mint, deep pine, apricot (270)PAL_B; pale blue, navy, salmon, straw (starter). From the references, never rebuild: a pane that rests as a column beside a logo, a drop shaped lens with rainbow edges on black.
+Taken by the example films, do not repeat as a signature: a domain disc that falls in strips, a dot that is the full stop of "Spam", a door that opens on "Re:", a disc whose strips become the name (270); a pane that draws in and turns out to be the fault, two words that take each other's ribs, rows that close up to one pane and melt (271). Taken palettes: mint, deep pine, apricot (270); heather lilac, cream, indigo, vermilion (271); pale blue, navy, salmon, straw (starter). From the references, never rebuild: a pane that rests as a column beside a logo, a drop shaped lens with rainbow edges on black.
 
 ## Six structures
-
 1. **The reading.** Three questions to the glass; the first two answers are clear and bad, the third takes long and is good (270).
 2. **The pane goes.** One sentence, broken from the first frame. Something moves behind the glass, somebody guesses, the pane slides off: it says something else than you thought.
 3. **Both sides.** The pane covers one half for the whole film. What crosses the edge changes its meaning.
-4. **The examination.** The lens goes over three things: fine, fine, and then the one nobody looked at.
+4. **Two answers.** One pane, two words in its ribs. The view tips over and back, and each time the line in between makes the other one right.
 5. **The door.** We wait outside. Shapes pass behind the glass, each a little nearer. It opens for the last line.
-6. **Two answers.** One pane, two words in its ribs. The view tips over and back, each time the line in between makes the other one right.
+6. **The glass was it.** Everything is examined through the glass and found fine. Then the glass itself is looked at (271).
 
 ## Colour, type, sound
-
 - Ground first: mint `#D3E1D8`, stone, pale clay, or a strong mid tone. Ink is a very dark tone of it, not black. One warm form against it. On a dark ground the ribs show more, so use `light: 0.6` and fewer pictures.
 - Words may lie over a form of another brightness, not of the same: a dark word over a warm disc over a pale ground works broken and whole.
 - One face: `familjen` (grotesk with character, 400 to 700), `gabarito` (round, friendly, 400 to 900), `bodoni` (thick and thin; hairlines get lost when broken, size 240 and up, 640 and up). Letters with stems (l i m n h t) break best, round ones (o e c) double. Another face: `tools/type_outlines.py`, then `addFace("name", json)` in `film.ts`, licence into `studio/public/fonts`.
 - Sound: something that becomes whole is one clear `glass` note, a pane that slides a `drag`, a door a long `air` and a `glass` when it stands open, falling strips a run of `tick` down the chord and one `deep`, the lens a `draw` that bends. The bed stops where it falls apart.
 
 ## Steps
-
 1. The list of what is known when; copy; then the voice: `tools/voice_lines.py` cuts whole lines from recorded tracks, `tools/voice_onsets.py` gives the word starts. Without a voice one change every 45 to 70 frames.
 2. `new_reel.py` copies the starter with all its scenes. Replace everything in `film.ts` with your own; `index.tsx` and `entry.ts` stay; `reels/<id>/script.json` is a note for the voice, without one ignore it. Put every frame into `T`.
 3. Three stills at full size: first, turn, end. Then `glass_check.ts` after every change (one second); its table is the film as a reader gets it.
 4. Draft, `shimmer.py`, a sheet of 6 frames a second; a fresh critic with stills, sheet and the rules above.
 5. Final, checks on the finished file.
-
-Honest times on 4 cores without a graphics card: check 1 s, 12 stills at half size 15 s, a draft of 28 s about 60 s, the final with both copies FINALTIME. A film 1 to 2 hours.
+Honest times on 4 cores without a graphics card: check 1 s, 12 stills at half size 15 s, a draft of 28 s about 60 s, the final with both copies 4 to 6 minutes. A film 1 to 2 hours.
 
 ## Commands
-
 ```bash
 cd A1/motion-ribbed-glass        # from the root of the repository
 (cd studio && bun install)
@@ -145,7 +136,7 @@ python3 -m venv .venv && .venv/bin/pip install -q numpy scipy pillow opencv-pyth
 export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1)   # again in every new shell; empty: Remotion fetches its own
 
 # every part of the kit: f0000.jpg and so on, in the order of ITEMS in the file
-(cd studio && SCALE=0.4 node stills.mjs src/v4/kits/ribbed-glass/gallery.tsx RibbedGlassGallery /tmp/g 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17)
+(cd studio && SCALE=0.4 node stills.mjs src/v4/kits/ribbed-glass/gallery.tsx RibbedGlassGallery /tmp/g $(seq -s, 0 19))
 # new film; the id is <number>-english-<slug> or <number>-hinglish-<slug>, two or three digits
 .venv/bin/python tools/new_reel.py --from ribbed-glass --id <NN>-english-<slug> --comp <Comp>
 cd studio
@@ -166,13 +157,9 @@ ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=180:-1,tile=11x4" -f
 ```
 
 A line that starts with FAULT means exit code 1.
-
-## Voice
-
-`studio/public/vo/<id>/` holds `words.json` and, once you put it there, `vo.wav`. `voice_lines.py reels/<id>/voice-cut.json --out studio/public/vo/<id>` makes both from recorded tracks that lie in folders of the same kind; the examples name their tracks in `voice-cut.json`. Without a voice leave `--voice` out.
+**Voice.** `studio/public/vo/<id>/` holds `words.json` and, once you put it there, `vo.wav`. `voice_lines.py reels/<id>/voice-cut.json --out studio/public/vo/<id>` makes both from recorded tracks that lie in folders of the same kind; the examples name their tracks in `voice-cut.json`. Without a voice leave `--voice` out.
 
 ## The film file
-
 ```ts
 import { Film } from "../kits/ribbed-glass/film";
 export const film: Film = {
@@ -191,11 +178,13 @@ export const film: Film = {
 
 **Keys** name only what changes. `at` is the start, `len` the frames (24), `curve`: `hand` (default), `glide` and `soft` (most of the way in the first third), `sag` (past the place and back), `fall` (speeds up, for leaving), `even`, `cut`. In one key all values move together; two keys may overlap; keys stand in order of time. Frames are plain numbers.
 
-**Panes** `name keys`, and `in out profile hinge still edge tint stain`. Keys: `x y` middle, `w h`, `rib`, `angle` 0 upright 90 lying, `open` 0 to 88, `power` 0 to 1, `light` 0 to 1. A full pane is 1130 by 2010, so its edges are off the frame; at `x: 1700` it is gone. `profile`: `flute` (default, slices repeat), `reed` (round ribs, from `far` 36 on each slice is turned about), `split` (two flat faces). `hinge` left or right. `tint` (hex) with `stain` 0.1 to 0.4 colours the sheet. The last pane in the list lies on top; panes do not add up. A pane that is an object with edges in the picture needs `stain` 0.35, or nobody sees the sheet. Four panes of four ribs each (`w: 288`, `still: true`) close up to one without a seam.
+**Panes** `name keys`, and `in out profile hinge still edge tint stain`. Keys: `x y` middle, `w h`, `rib`, `angle` 0 upright 90 lying, `open` 0 to 88, `power` 0 to 1, `light` 0 to 1, `stain`. A full pane is 1130 by 2010, so its edges are off the frame; at `x: 1700` it is gone. One that turns is 2320 by 2320 and gone at `x: 2300`. `profile`: `flute` (default, slices repeat), `reed` (round ribs, from `far` 36 on each slice is turned about), `split` (two flat faces). `hinge` left or right. `tint` (hex) with `stain` 0.1 to 0.4 colours the sheet. The last pane in the list lies on top; panes do not add up. A pane that is an object with edges in the picture needs `stain` 0.35, or nobody sees the sheet. Four panes of four ribs each (`w: 288`, `still: true`) close up to one without a seam.
 
 **Forms** `kind keys`, and `name in out line round slip facet front within`. `disc` (`r`), `ring` (`r`, thickness `line`), `slab` (`w h rot`, corner `round`), `bar` (`w h rot`). All: `x y soft far color a`. Without `far` they stand at 60. Order is depth, words lie over all forms. `within: { x, y, r, to, at, len }` shows a form only inside a round window that grows.
 
-**Words** `say in out x y size`, and `wght track pairs align lead font color far keys how go slip facet on front last loose tease`. x, y is the optical middle (`align: "l"`: x is the left edge); "\n" makes lines, `lead` is their step in sizes. Keys: `x y s far color a`. `how` and `go`: `condense` (default, 12 and 9 frames, out of the glass and back), `cut`, `fade` (7 and 5; for words outside the glass). A word whose `out` is the end of the film stays. `last` is the frame of its last spoken word; `front: true` lies in front of all glass; `loose: true` may run off the frame.
+**Words** `say in out x y size`, and `wght track pairs align lead font color far keys how go slip facet on front last loose tease through side`. x, y is the optical middle (`align: "l"`: x is the left edge); "\n" makes lines, `lead` is their step in sizes. Keys: `x y s far color a`. `how` and `go`: `condense` (default, 12 and 9 frames, out of the glass and back), `cut`, `fade` (7 and 5; for words outside the glass). A word whose `out` is the end of the film stays. `last` is the frame of its last spoken word; `front: true` lies in front of all glass; `loose: true` may run off the frame.
+
+**Through and side**: `through: "eye"` shows a word only inside the lens of that name; put the next finding at least one radius away. `side: { lens: "eye", keep: "left", by: 0 }` shows it only left of the middle of the lens, `by` px moves that border. Two lines on one place with opposite sides are rewritten by the lens as it passes. Both need a word behind the glass (no `on`, no `front`).
 
 **Slip** `{ at, from, to, step, len, order, curve }`: px down; `order` left, right, middle, loose. A thing that stands and later falls has two: `[{ at: 0 }, { at: 168, to: 1700, step: 1.5, len: 24 }]`. Give form and word the same one and they fall as one thing. With lying ribs it slides sideways. It needs a pane.
 
@@ -218,9 +207,8 @@ The word comes `len` + 15 frames after `at` of its stems (38 with the usual `len
 `index.tsx` stays `<Glass f film />`; children of `Glass` are an svg layer on top, for what glass cannot say.
 
 ## Checks and traps
-
 - **"can be read for n frames"** counts frames in a row in which no part of the word stands further than 0.3 ribs from its place.
-- **Shimmer** comes from ribs that travel fast over a hard edge: `still: true`, a longer glide, or less contrast at that moment. The door cannot stand still; give it `power: 0.4` in its key.
+- **Shimmer** comes from ribs that travel fast over a hard edge: `still: true`, a longer glide, or less contrast at that moment. A door cannot stand still: `power: 0.25, light: 0.4` in its key. The limit is 5 percent of the pixels at 270 px width for three frames.
 - **A pane edge that rests across a word** looks like a mistake unless half a word is the idea. The check notes it.
 - **A line written on the pane leaves with it**: its reading time ends when it touches the edge of the frame, the check counts so.
 - **The word is whole but dull**: only its form stands behind it with `far: 0` too. Give the form 30 to 60.
@@ -228,13 +216,12 @@ The word comes `len` + 15 frames after `at` of its stems (38 with the usual `len
 - **Things that cross words on their way**: forms go behind, but discs that change places run through the line being read. Let the word come when they stand.
 - **Soft forms with `soft` over 200** look like a gradient from anywhere. Keep an edge you can feel.
 - **A word made of thin strokes** at `far` 60 is only grey. Heavier, larger.
-- Dark forms at the edge of a lens turn over: that is right. Do not enlarge over `mag` 2.2.
+- What lies at the rim of a lens is squeezed and turns over: that is right. A lens that leaves enlarges the next word: let it go first. Not over `mag` 2.2.
 - A word larger than the lens is never called whole although the lens reads along it: judge by eye, `tease: true`.
 - `slip` needs room: `to` at least 1920 minus the top of the thing.
 - Digits are refused by `flow_check`: write numbers as words. One render at a time.
 
 ## Other subjects
-
 - **A piano tuner, "It was never you."** Stone ground, olive ink, one coral disc. "Wrong." at `far` 45. The lens comes down over its middle: "on". It leaves; the pane melts flat (`power: 0`) and the whole line stands there: "The piano was wrong. On Friday it is right."
 - **A law office, "We will tell you when."** A dark blue door. Shapes pass, one word written on the glass: "Private." The ribs trade it for "Yours." Then the door opens on one plain line.
 - **A swimming bath in winter.** Pale blue, milk, salmon. Strips of "Monday" fall into the water; the ribs lie down and are waves; "Warm." rises out of them.

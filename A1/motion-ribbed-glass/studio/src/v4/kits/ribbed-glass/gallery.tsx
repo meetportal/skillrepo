@@ -24,6 +24,8 @@ export const ITEMS: [string, Pane[], Word[], Form[]?, Lens[]?][] = [
   ["slip", [pane({})], [word("Glass", 0, { slip: [{ at: -26, to: 700, step: 2, len: 26 }] })], [disc()]],
   ["two words in one pane", [pane({ rib: 90 })], [word("Yes", 0, { size: 400, facet: [{ at: 0, a: -1, b: 0 }] }), word("No", 0, { size: 400, facet: [{ at: 0, a: 0, b: 1 }], color: CORAL })]],
   ["lens clears", [pane({})], [word("Glass", 40)], [disc()], [{ name: "l", keys: [{ at: 0, x: 420, y: 820, r: 220, mag: 1.35 }] }]],
+  ["word only in the lens", [pane({})], [word("found", 0, { size: 120, x: 600, through: "l" }), word("Glass", 70, { y: 500 })], [disc({ far: 90 })], [{ name: "l", keys: [{ at: 0, x: 600, y: 820, r: 240, mag: 1.2 }] }]],
+  ["two words along the lens", [pane({})], [word("before", 0, { size: 200, side: { lens: "l", keep: "right" } }), word("after", 0, { size: 200, color: CORAL, side: { lens: "l", keep: "left" } })], [], [{ name: "l", keys: [{ at: 0, x: 560, y: 820, r: 170, mag: 1.2 }] }]],
   ["lens without a pane", [], [word("so small\nit is polite", 0, { size: 84, lead: 1.3 })], [disc({ color: SKY })], [{ name: "l", keys: [{ at: 0, x: 660, y: 890, r: 190, mag: 2 }] }]],
   ["printed on the pane", [pane({ y: 820, w: 860, h: 900 })], [word("Glass", 90), word("please knock", 0, { on: "p", x: 0, y: 340, size: 72 })], [disc()]],
   ["ring, slab, bar", [pane({})], [], [{ kind: "ring", line: 90, keys: [{ at: 0, x: 540, y: 560, r: 240, color: INK }] }, { kind: "slab", round: 60, keys: [{ at: 0, x: 400, y: 1200, w: 420, h: 420, rot: 20, color: CORAL }] }, { kind: "bar", keys: [{ at: 0, x: 820, y: 1200, w: 90, h: 700, color: SKY }] }]],

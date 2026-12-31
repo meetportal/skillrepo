@@ -86,7 +86,7 @@ const texts = film.words.map((w: any) => {
   let mid = Math.min(z - 1, from < 0 ? m0 : from + best - 1); if (from >= 0) for (let f = mid; f > from; f--) { const p = K.boxOf(film, w, f), q = K.boxOf(film, w, f - 1); if (p[3]! > 0 && p[1]! < 1920 && p.every((v: number, i: number) => Math.abs(v - q[i]!) < 0.6)) { mid = f; break; } }
   const box = K.boxOf(film, w, mid).map(Math.round), size = Math.round(w.size * K.wordAt(film, w, mid).s), need = size >= 90 ? 3 : 4.5;
   if (!w.tease && con < need) bad.push(`${name(w)} has contrast ${con.toFixed(1)} where it is weakest, needs ${need}: another colour, or move the form behind it`);
-  if (!w.loose && !w.tease && (box[0]! < 70 || box[2]! > 1010 || box[1]! < 270 || box[3]! > 1300)) bad.push(`${name(w)} leaves the safe area (x 70 to 1010, y 270 to 1300): ${box.join(" ")}`);
+  if (!w.loose && !w.tease && (box[0]! < 70 || box[2]! > 1010 || box[1]! < 270 || box[3]! > 1300)) bad.push(`${name(w)} leaves the safe area (x 70 to 1010, y 270 to 1300): left ${box[0]}, top ${box[1]}, right ${box[2]}, bottom ${box[3]}`);
   if (w.tease && broken < 6) note.push(`${name(w)} is a tease but is never broken: is there a pane in front of it, and is far above 20?`);
   if (!w.on && !w.front && (w.far ?? 0) > 3 && st.every((s: any) => s.off < 1.6 || s.a < 0.3)) note.push(`${name(w)} has far ${w.far}, but no glass ever stands before it`);
   if (w.slip && !Array.from({ length: z - a }, (_, i) => a + i).some((f) => K.panesAt(film, f).length)) bad.push(`${name(w)} slips, but there is no pane whose ribs could carry it`);
@@ -107,6 +107,10 @@ let fast = 0, fastAt = 0; for (let f = 0; f < film.frames; f++) { const v = R.ri
 let quick = 0; for (let f = 0; f < film.frames; f++) quick = Math.max(quick, 0) + (R.ribSpeed(film, f) > 0.6 ? 1 : 0);
 if (quick > 26) note.push(`ribs run faster than 0.6 of their width per frame in ${quick} frames (the kit blends them): longer glides, wider ribs, or still: true`);
 film.panes.forEach((p: any) => { for (let f = Math.max(0, p.in ?? 0); f < Math.min(p.out ?? film.frames, film.frames); f += 3) { const s = K.paneAtFrame(p, f); if (s.rib < 36 && s.power > 0.1) { bad.push(`pane "${p.name}" has ribs of ${s.rib.toFixed(0)} px at frame ${f}: under 36 they flicker on a phone, use 44 to 96`); break; } } });
+// a full pane that shows its corners while it turns
+film.panes.forEach((p: any) => { for (let f = Math.max(0, p.in ?? 0); f < Math.min(p.out ?? film.frames, film.frames); f += 2) { const s = K.paneAtFrame(p, f), t = (s.angle * Math.PI) / 180; if (Math.abs(Math.sin(2 * t)) < 0.05 && Math.abs(s.angle) < 80) continue; const start = K.paneAtFrame(p, p.in ?? 0); if (start.w < 1080 || start.h < 1900) break;
+  const open = [[0, 0], [1080, 0], [0, 1920], [1080, 1920]].some(([x, y]) => { const X = x! - s.x, Y = y! - s.y; return Math.abs(X * Math.cos(t) + Y * Math.sin(t)) > s.w / 2 || Math.abs(-X * Math.sin(t) + Y * Math.cos(t)) > s.h / 2; });
+  if (open && Math.abs(s.x - 540) < 200 && Math.abs(s.y - 960) < 200) { note.push(`pane "${p.name}" shows a corner or a gap at frame ${f}: a pane that turns and must fill the frame needs w: 2320, h: 2320`); break; } } });
 const glass = Array.from({ length: film.frames }, (_, f) => (K.panesAt(film, f).length + K.lensesAt(film, f).length ? 1 : 0)).reduce((a: number, b: number) => a + b, 0) / film.frames;
 if (glass < 0.6) note.push(`glass is on screen for only ${Math.round(100 * glass)} percent of the film`);
 // brightness, for strobing
@@ -121,6 +125,7 @@ if (sig(film.frames - 24) === sig(film.frames - 1)) note.push("nothing moves in 
 if (starter) note.push("starter: no film.json written");
 else { const out = path.join(root, "reels", film.id); mkdirSync(out, { recursive: true }); const { frames, rest_from, grounds, bed, sounds, fx_db, bed_db } = film; writeFileSync(path.join(out, "film.json"), JSON.stringify({ frames, rest_from, texts: texts.filter(Boolean), grounds, bed, sounds, fx_db, bed_db }, null, 1) + "\n"); }
 console.log(`fastest ribs ${fast.toFixed(2)} of a rib per frame at ${fastAt}   glass on screen ${Math.round(100 * glass)} %   strong changes of light at ${turns.join(" ") || "none"}`);
+console.log("readable: no part is further than 0.3 ribs from its place, or 93 percent is whole; whole from: first frame without any break");
 console.log("shown        readable     broken  whole from  contrast   px  text");
 texts.filter(Boolean).forEach((t: any) => console.log(`${String(t.shown[0]).padStart(4)} to ${String(t.shown[1]).padEnd(4)} ${t.tease ? "tease       " : `${String(t.in).padStart(4)} to ${String(t.out).padEnd(4)}`} ${String(t.broken).padStart(5)}  ${String(t.whole ? t.whole[0] : "never").padStart(9)}  ${String(t.contrast).padStart(8)} ${String(t.size).padStart(4)}  ${t.say}`));
 stop();
