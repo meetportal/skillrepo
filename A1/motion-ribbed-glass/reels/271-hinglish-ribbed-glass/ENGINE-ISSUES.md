@@ -16,3 +16,7 @@ New parts in the kit (`film.ts`, `render.ts`, names known to `glass_check.ts`):
 5. `glass_check.ts` does not call two such words overlapping.
 
 Good ending for the skill: pane key `power: 0, light: 0` over a slanted form: the stepped edge becomes one straight line.
+
+6. `side` also takes `by` (px): moves the border away from the middle of the lens. With `by: 112` on the new line and `by: 185` on the old one the lens (r 150) holds only new letters and the two lines never touch.
+7. Pane key `stain`: the tint can melt together with the ribs, so that the colours behind come back clean (`power: 0, light: 0, stain: 0`).
+Closing panes: four rows (864 by 210) that grow to 1152 by 502.5 on y 206, 708.5, 1211, 1713.5 are one full pane without a seam.

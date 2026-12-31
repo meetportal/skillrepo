@@ -4,7 +4,7 @@ A calm examination of an email that gets no reply. A lens goes over it: subject 
 
 **Face** Gabarito. **Palette** heather lilac, cream (the email), indigo, one vermilion (cold email, and nothing else). **Main instrument** the lens.
 **Signature** the pane that filled the frame draws in, and the email sticks out on all sides perfectly whole: the glass breaks it, not the text. **Second** cold email and invoices share the same ribs and neither can be read.
-**End** four panes from above and below close up to the glass of the first frame. The lens reads one offer line into the other, and on "kaam kare" the ribs melt: the broken edge below becomes one straight line.
+**End** the four rows of the cure come back in order, hold the name, and close up to the glass of the first frame. The lens reads one offer line into the other, and on "kaam kare" the ribs melt: the broken edge below becomes one straight line.
 
 | Frames | Voice | Picture |
 |---|---|---|
@@ -18,7 +18,7 @@ A calm examination of an email that gets no reply. A lens goes over it: subject 
 | 444 to 519 | Cold email ke liye alag domains. | The pane parts into three, each with a whole "cold email"; the main domain comes out below |
 | 520 to 579 | Main domain ko aaram do. | The pane lies down, its ribs with it, a low sun behind |
 | 580 to 640 | Dekha? Inbox. | The email again without glass; the lens finds the word and leaves it whole |
-| 641 to 726 | Mailinfra yeh sab set kar deta hai. | Four panes close up behind the name |
+| 641 to 726 | Mailinfra yeh sab set kar deta hai. | Four rows slide in behind the name and close up to one pane |
 | 727 to 840 | Free mein start karo. Paise tab, jab kaam kare. | The lens turns the first line into the second; the ribs melt |
 
 Voice: `voice-cut.json`, one speaker, one track. Left out: the greeting, the word scan (twice), "toh problem kya hai", the cure, warm-up and daily limit.

@@ -22,7 +22,7 @@ const stop = () => { console.log([...note.map((n) => "NOTE " + n), ...bad.map((b
 const CURVES = ["hand", "glide", "soft", "sag", "fall", "even", "cut"];
 const KEYS: Record<string, string[]> = {
   film: ["id", "frames", "rest_from", "face", "room", "forms", "words", "panes", "lenses", "grounds", "bed", "sounds", "fx_db", "bed_db"],
-  room: ["ground", "ink"], pane: ["name", "in", "out", "profile", "hinge", "still", "edge", "tint", "stain", "keys"], paneKey: ["x", "y", "w", "h", "rib", "angle", "open", "power", "light"],
+  room: ["ground", "ink"], pane: ["name", "in", "out", "profile", "hinge", "still", "edge", "tint", "stain", "keys"], paneKey: ["x", "y", "w", "h", "rib", "angle", "open", "power", "light", "stain"],
   lens: ["name", "in", "out", "clears", "edge", "keys"], lensKey: ["x", "y", "r", "mag"], form: ["name", "kind", "in", "out", "keys", "line", "round", "slip", "facet", "front", "within"], formKey: ["x", "y", "r", "w", "h", "rot", "soft", "far", "color", "a"],
   word: ["say", "in", "out", "x", "y", "size", "wght", "wdth", "track", "pairs", "font", "align", "lead", "far", "color", "keys", "how", "go", "slip", "facet", "on", "front", "last", "loose", "tease", "through", "side"], wordKey: ["x", "y", "s", "far", "color", "a"],
   slip: ["at", "from", "to", "step", "len", "order", "curve"], facet: ["a", "b"],
@@ -69,7 +69,9 @@ const texts = film.words.map((w: any) => {
   const a = Math.max(0, w.in), z = Math.min(w.out, film.frames);
   if (z <= a) { bad.push(`${name(w)} is never on screen (in ${w.in}, out ${w.out})`); return null; }
   const st = Array.from({ length: z - a }, (_, i) => K.breakOf(film, w, a + i)), rib = (f: number) => Math.min(120, ...K.panesAt(film, f).map((p: any) => p.rib));
-  const read = st.map((s: any, i: number) => s.a > 0.85 && (s.off < rib(a + i) * 0.3 || s.part > 0.93)), whole = st.map((s: any) => s.whole);
+  // a word that leaves with its pane counts only while it is in the frame
+  const inside = (f: number) => { const b = K.boxOf(film, w, f); return b[2] > 0 && b[0] < 1080 && b[3] > 0 && b[1] < 1700 && (w.loose || (b[0] >= 30 && b[2] <= 1050)); };
+  const read = st.map((s: any, i: number) => s.a > 0.85 && (s.off < rib(a + i) * 0.3 || s.part > 0.93) && inside(a + i)), whole = st.map((s: any) => s.whole);
   let run = 0, best = 0, from = -1; read.forEach((v: boolean, i: number) => { run = v ? run + 1 : 0; if (run > best) { best = run; from = a + i - run + 1; } });
   const wf = whole.indexOf(true), broken = st.filter((s: any) => s.a > 0.3 && !s.whole).length, n = whole.filter(Boolean).length, words = w.say.split(/\s+/).length, want = 10 + 4 * words;
   if (!w.tease && best < want) bad.push(`${name(w)} can be read for ${best} frames in a row, needs ${want}: bring far to 0 sooner, move the pane off, or let it stay (tease: true if it is never meant to be read)`);
