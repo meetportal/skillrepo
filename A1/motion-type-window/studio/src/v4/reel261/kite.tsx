@@ -11,4 +11,4 @@ export const Kite: React.FC<{ x: number; y: number; s: number; rot?: number; pla
 </g>;
 
 /** The string: a line from hand to kite that hangs through by `sag` px. */
-export const Dor: React.FC<{ a: P; b: P; sag?: number; w?: number; color?: string }> = ({ a, b, sag = 0, w = 9, color = LINE }) => <path d={`M${a[0]} ${a[1]}Q${(a[0] + b[0]) / 2 + sag * 0.3} ${(a[1] + b[1]) / 2 + sag} ${b[0]} ${b[1]}`} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" />;
+export const Dor: React.FC<{ a: P; b: P; sag?: number; w?: number; color?: string; cap?: "round" | "butt" }> = ({ a, b, sag = 0, w = 9, color = LINE, cap = "round" }) => <path d={`M${a[0]} ${a[1]}Q${(a[0] + b[0]) / 2 + sag * 0.3} ${(a[1] + b[1]) / 2 + sag} ${b[0]} ${b[1]}`} fill="none" stroke={color} strokeWidth={w} strokeLinecap={cap} />;
