@@ -81,7 +81,7 @@ export type Say = {
   also?: string[];
   /** frames it takes to come; bars 14, others 10 */
   len?: number;
-  /** goes the way it came ("back", default for bars, rise, inline) or is simply gone */
+  /** "back" (default, not for along and cut): it sinks into its line, from above or below. "cut": it is simply gone */
   bye?: "back" | "cut";
   byeLen?: number;
   color?: string;
@@ -99,6 +99,8 @@ export type Say = {
   off?: number;
   /** later places and sizes */
   moves?: { at: number; len?: number; x?: number; y?: number; size?: number; color?: string; curve?: Curve }[];
+  /** 0 to 1: letters that stand on the line are lifted by a ripple that runs under them, not by the voice (rise, spoken, cut) */
+  hop?: number;
   /** set piece: may be cut or tiny, not checked */
   set?: boolean;
   /** bars, inline: the line stays closed under the word */
@@ -175,7 +177,7 @@ export const stateOf = (film: Film, name: string, f: number): LineState => {
   });
   m.set(f, s); return s;
 };
-export type Point = { x: number; y: number; bx: number; by: number; nx: number; ny: number; s: number; h: number; push: number };
+export type Point = { x: number; y: number; bx: number; by: number; nx: number; ny: number; s: number; h: number; push: number; rip: number };
 export type Solved = LineState & { pts: Point[]; length: number };
 const solveCache = new WeakMap<object, Map<number, Solved>>();
 /** Where every point of a line is in frame f, with the voice in it. */
@@ -207,7 +209,7 @@ export const lineAt = (film: Film, name: string, f: number): Solved => {
     }
     let bx = p[i]![0], by = p[i]![1]; tremble.push(rip);
     for (const g of def.gives ?? []) { const o = stateOf(film, g.to, f), e = hear(film.voice, whoOf(film, g.to), "loud", f, 6), op = o.form.pts[Math.round(o.mouth * (N - 1))]!; by += Math.sign(by - op[1] || 1) * g.px * e * Math.exp(-Math.pow((bx - op[0]) / 330, 2)); }
-    out.push({ bx, by, x: bx, y: by, nx, ny, s: len[i]!, h, push });
+    out.push({ bx, by, x: bx, y: by, nx, ny, s: len[i]!, h, push, rip });
   }
   // a string cannot have corners: the push is rounded over some 24 px to each side
   const reach = Math.min(40, Math.floor((24 * Math.sqrt(s.wave)) / Math.max(1, all / (N - 1))));
@@ -241,7 +243,7 @@ export const alongAt = (film: Film, s: Say, f: number, b: Block): ({ x: number; 
 };
 export const scaleOf = (b: Block) => (b as Block & { k: number }).k;
 export const lineOf = (film: Film, s: Say) => s.line ?? Object.keys(film.lines)[0]!;
-const BACK: How[] = ["bars", "rise", "inline"];
+const BACK: How[] = ["bars", "rise", "inline", "spoken", "ride"];
 export const lenOf = (s: Say) => s.len ?? (s.how === "bars" ? 14 : 10);
 export const byeOf = (s: Say) => (s.bye === "cut" || (!s.bye && !BACK.includes(s.how ?? "cut")) ? 0 : s.byeLen ?? (s.how === "bars" ? 9 : 7));
 /** 0 not there, 1 whole, for one word of a say. Words with `starts` come one by one. */

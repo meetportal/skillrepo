@@ -6,7 +6,7 @@ import { Film, blockOf, byeOf, colorOf, gapsOf, groundAt, hear, lineAt, lineOf, 
 const file = process.argv[2];
 if (!file) { console.error("usage: bun ../tools/line_check.ts src/v4/reel<NN>/film.ts"); process.exit(1); }
 const film = (await import(path.resolve(file))).film as Film, look = film.look, fault: string[] = [], note: string[] = [];
-const HOWS = ["bars", "rise", "inline", "ride", "along", "spoken", "cut"], SAY = "say x y size align lead in out how line len bye byeLen color wght track font pairs starts calm u run off moves set keep last on over also".split(" ");
+const HOWS = ["bars", "rise", "inline", "ride", "along", "spoken", "cut"], SAY = "say x y size align lead in out how line len bye byeLen color wght track font pairs starts calm u run off moves set keep last on over also hop".split(" ");
 const show = (l: number[]) => { const r: string[] = []; let a = l[0]!, b = a; for (const f of [...l.slice(1), NaN]) { if (f === b + 1) { b = f; continue; } r.push(a === b ? `${a}` : `${a} to ${b}`); a = b = f; } return r.join(", "); };
 const lum = (c: string) => { const v = [1, 3, 5].map((i) => { const x = parseInt(c.slice(i, i + 2), 16) / 255; return x <= 0.04 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * v[0]! + 0.7152 * v[1]! + 0.0722 * v[2]!; };
 const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x! + 0.05) / (y! + 0.05); };

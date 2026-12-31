@@ -1,14 +1,15 @@
 import { FC, Fragment, ReactNode, useId } from "react";
 import { AbsoluteFill } from "remotion";
-import { chance, clamp, mix, soft } from "./ease";
-import { Block, Film, Glyph, Say, Solved, alongAt, blockOf, byeOf, gapsOf, groundAt, hear, hereAt, lineAt, lineOf, ready, scaleOf, whoOf, yAt } from "./film";
+import { CURVES, chance, clamp, mix, soft } from "./ease";
+import { Block, Film, Glyph, Say, Solved, alongAt, blockOf, byeOf, colorOf, gapsOf, groundAt, hear, hereAt, lineAt, lineOf, ready, scaleOf, whoOf, yAt } from "./film";
 import { N } from "./forms";
 import { spansAt } from "./columns";
+import { stopOf } from "./type";
 
 export * from "./ease";
 export * from "./forms";
 export * from "./film";
-export { addFace, layout, startX } from "./type";
+export { addFace, layout, startX, stopOf } from "./type";
 
 const n1 = (v: number) => v.toFixed(2);
 type XY = { x: number; y: number };
@@ -89,9 +90,15 @@ const Bars: FC<{ film: Film; f: number; s: Say; b: Block }> = ({ film, f, s, b }
 export const Words: FC<{ film: Film; f: number; s: Say }> = ({ film, f, s }) => {
   const id = useId().replace(/[^a-z0-9]/gi, ""); if (f < s.in || f >= s.out) return null;
   const b = blockOf(film, s, f), how = s.how ?? "cut", k = scaleOf(b);
+  // every word that is not made of the line goes back into it the same way: down into it from above, up into it from below
+  if (byeOf(s) && f >= s.out - byeOf(s) && (how === "spoken" || how === "ride" || how === "rise")) {
+    const l = lineAt(film, lineOf(film, s), f), mid = yAt(l, (b.box[0] + b.box[2]) / 2), above = (b.box[1] + b.box[3]) / 2 < mid, t = 1 - hereAt({ ...s, starts: undefined, in: -999 }, f), go = above ? mid - b.box[1] + 40 : mid - b.box[3] - 40, end = above ? -400 : 2400;
+    return <><clipPath id={id}><path d={`${trace(l.pts)}L${n1(l.pts[N - 1]!.x)} ${end}L${n1(l.pts[0]!.x)} ${end}Z`} /></clipPath><g clipPath={`url(#${id})`}><g transform={`translate(0 ${n1(go * t)})`}><Letters b={b} /></g></g></>;
+  }
+  const lift = (g: Glyph) => { if (!s.hop) return 0; const l = lineAt(film, lineOf(film, s), f), x0 = g.gx + (g.x0 - g.x) * k, x1 = g.gx + (g.x1 - g.x) * k; let v = 0; for (const p of l.pts) if (p.bx > x0 && p.bx < x1) v = Math.min(v, p.ny * p.rip); return v * s.hop; };
   if (how === "bars") return <Bars film={film} f={f} s={s} b={b} />;
-  if (how === "cut") return <Letters b={b} at={(g) => (hereAt(s, f, g.word) > 0 ? `translate(${n1(g.gx)} ${n1(g.gy)})` : null)} />;
-  if (how === "spoken") return <>{b.glyphs.map((g, i) => { const q = hereAt(s, f, g.word); return q <= 0 ? null : <path key={i} d={g.d} fill={b.color} opacity={clamp(q * 2)} transform={`translate(${n1(g.gx)} ${n1(g.gy + (1 - q) * b.size * 0.16)}) scale(${k.toFixed(5)})`} />; })}</>;
+  if (how === "cut") return <Letters b={b} at={(g) => (hereAt(s, f, g.word) > 0 ? `translate(${n1(g.gx)} ${n1(g.gy + lift(g))})` : null)} />;
+  if (how === "spoken") return <>{b.glyphs.map((g, i) => { const q = hereAt(s, f, g.word); return q <= 0 ? null : <path key={i} d={g.d} fill={b.color} opacity={clamp(q * 2)} transform={`translate(${n1(g.gx)} ${n1(g.gy + (1 - q) * b.size * 0.16 + lift(g))}) scale(${k.toFixed(5)})`} />; })}</>;
   if (how === "inline") {
     const g = gapsOf(film, lineOf(film, s), f)[0], t = hereAt(s, f), mid = (b.box[0] + b.box[2]) / 2, w = ((b.box[2] - b.box[0]) / 2 + 2) * t;
     if (!g && !s.keep && t < 0.004) return null;
@@ -100,7 +107,7 @@ export const Words: FC<{ film: Film; f: number; s: Say }> = ({ film, f, s }) => 
   const l = lineAt(film, lineOf(film, s), f);
   if (how === "rise") {
     const rows = [...new Set(b.glyphs.map((g) => g.gy))], order = b.glyphs.map((g) => rows.indexOf(g.gy) * 2 + (g.gx - b.box[0]) / Math.max(200, b.box[2] - b.box[0]) * 4);
-    return <><clipPath id={id}><path d={`${trace(l.pts)}L${n1(l.pts[N - 1]!.x)} -400L${n1(l.pts[0]!.x)} -400Z`} /></clipPath><g clipPath={`url(#${id})`} fill={b.color}>{b.glyphs.map((g, i) => { const q = hereAt(s, f, g.word, f >= s.out - byeOf(s) || s.starts ? 0 : order[i]), deep = l.pts[N >> 1]!.by - b.box[1] + 30; return q <= 0 ? null : <path key={i} d={g.d} transform={`translate(${n1(g.gx)} ${n1(g.gy + (1 - q) * deep)}) scale(${k.toFixed(5)})`} />; })}</g></>;
+    return <><clipPath id={id}><path d={`${trace(l.pts)}L${n1(l.pts[N - 1]!.x)} -400L${n1(l.pts[0]!.x)} -400Z`} /></clipPath><g clipPath={`url(#${id})`} fill={b.color}>{b.glyphs.map((g, i) => { const q = hereAt(s, f, g.word, s.starts ? 0 : order[i]), deep = l.pts[N >> 1]!.by - b.box[1] + 30; return q <= 0 ? null : <path key={i} d={g.d} transform={`translate(${n1(g.gx)} ${n1(g.gy + (1 - q) * deep + lift(g))}) scale(${k.toFixed(5)})`} />; })}</g></>;
   }
   if (how === "ride") {
     const c = s.calm ? 1 - soft(f, s.calm[0], s.calm[1]) : 1, off = s.off ?? 26;
@@ -110,6 +117,13 @@ export const Words: FC<{ film: Film; f: number; s: Say }> = ({ film, f, s }) => 
   // along: the baseline is the line itself
   const on = alongAt(film, s, f, b);
   return <g fill={b.color}>{b.glyphs.map((g, i) => { const q = hereAt(s, f, g.word), p = on[i]; return q <= 0 || !p ? null : <path key={i} d={g.d} opacity={clamp(q * 2)} transform={`translate(${n1(p.x)} ${n1(p.y)}) rotate(${n1((p.a * 180) / Math.PI)}) translate(${n1((-g.adv * k) / 2)} 0) scale(${k.toFixed(5)})`} />; })}</g>;
+};
+
+/** The full stop of a text falls on a line. Leave the stop out of the say; give the ripple of the line at `at + len`. */
+export const Stop: FC<{ film: Film; f: number; of: Say; at: number; len?: number }> = ({ film, f, of, at, len = 9 }) => {
+  if (f < of.in || f >= at + len) return null;
+  const p = stopOf(of.say, { size: of.size, font: of.font ?? film.look.font, wght: of.wght ?? film.look.wght ?? 650, track: of.track ?? film.look.track ?? (of.size > 110 ? -0.03 : -0.015) }, of.x, of.y, of.align ?? "c"), l = lineAt(film, lineOf(film, of), f), q = hereAt({ ...of, out: 1e6 }, f);
+  return <circle cx={n1(p.x)} cy={n1(mix(p.y + (1 - q) * of.size * 0.16, yAt(l, p.x) - l.w / 2 - p.r * 0.4, CURVES.fall(f, at, len)))} r={n1(p.r)} fill={colorOf(film.look, of.color)} />;
 };
 
 export const Says: FC<{ film: Film; f: number; only?: (s: Say) => boolean }> = ({ film, f, only }) => <>{ready(film).says.filter((s) => !only || only(s)).map((s, i) => <Fragment key={i}><Words film={film} f={f} s={s} /></Fragment>)}</>;
