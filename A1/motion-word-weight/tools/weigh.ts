@@ -25,7 +25,7 @@ const faults: string[] = [], notes: string[] = [];
 // ---- the plan, before anything moves
 const ids = [...film.bodies, ...film.supports].map((b) => b.id);
 ids.forEach((q, i) => { if (ids.indexOf(q) !== i) faults.push(`two things are called "${q}"`); if (/[|]/.test(q)) faults.push(`"${q}": no | in an id`); });
-const BODY = ["at", "push", "spin", "carry", "len", "curve", "then", "hold", "free", "gone", "rest", "weight", "color", "break", "vary"], OTHER: Record<string, string[]> = { cord: ["at", "cut", "pay", "length", "len", "carry", "curve", "vary"], pool: ["at", "level", "len"], bin: ["at", "lid", "len", "curve", "carry"], beam: ["at", "free", "lock", "vary", "gone", "push", "spin"], ledge: ["at", "carry", "len", "curve", "free", "gone", "vary"], bowl: ["at", "carry", "len", "curve", "free", "gone", "vary"], floor: ["at", "carry", "len", "curve", "gone"] };
+const BODY = ["at", "push", "spin", "fly", "carry", "len", "curve", "then", "hold", "free", "gone", "rest", "weight", "grip", "color", "break", "vary"], OTHER: Record<string, string[]> = { cord: ["at", "cut", "pay", "length", "len", "carry", "curve", "vary"], pool: ["at", "level", "len"], bin: ["at", "lid", "len", "curve", "carry"], beam: ["at", "stiff", "limit", "len", "free", "lock", "vary", "gone", "push", "spin"], ledge: ["at", "carry", "len", "curve", "free", "gone", "vary"], bowl: ["at", "carry", "len", "curve", "free", "gone", "vary"], floor: ["at", "carry", "len", "curve", "gone"] };
 for (const b of [...film.bodies, ...film.supports]) for (const a of b.acts ?? []) {
   const kind = "kind" in b ? b.kind : "body", ok = kind === "body" ? BODY : OTHER[kind]!;
   for (const k of Object.keys(a)) if (!ok.includes(k)) faults.push(`"${b.id}" is a ${kind}, it does not know the act "${k}"; it knows ${ok.filter((q) => q !== "at").join(", ")}`);
@@ -95,8 +95,8 @@ for (const w of words) {
   }
   const best = runs.sort((a, b) => b[1] - b[0] - (a[1] - a[0]))[0];
   if (!best) { if (!w.set) faults.push(`"${w.say}" can never be read: give it a calm upright place in the picture, or set: true`); continue; }
-  const mid = Math.floor((best[0] + best[1]) / 2), z = lensAt(film, motion, mid)[2], size = styleOf(film, w).size * z;
-  texts.push({ say: w.say, in: best[0], out: best[1], size: Math.round(size), box: screenBox(w.id, mid), body: w.id, ...(w.set ? { set: true } : {}) });
+  const mid = Math.floor((best[0] + best[1]) / 2), z = lensAt(film, motion, mid)[2], size = shapeOf(film, w).size * z;
+  texts.push({ say: w.say!.replace(/\n/g, " "), in: best[0], out: best[1], size: Math.round(size), box: screenBox(w.id, mid), body: w.id, ...(w.set ? { set: true } : {}) });
   const col = "kind" in w ? colorOf(film, w.color, film.look.support) : bodyColor(film, w, mid), c = contrast(col, groundAt(film, mid));
   if (c < 3 && !w.set) faults.push(`"${w.say}" on the ground has a contrast of ${c.toFixed(1)}, needs 3`);
 }

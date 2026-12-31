@@ -7,6 +7,8 @@ import { Act, Beam, Body, Cord, Film, Hit, Motion, P2, Pool, Pose, Shape, Suppor
 const S = 200, SUB = 8, DT = 1 / (30 * SUB), DEG = Math.PI / 180;
 pl.Settings.linearSlop = 0.001;
 pl.Settings.maxTranslation = 5;
+// limits closer together than two of these would weld the beam
+pl.Settings.angularSlop = 0.15 * (Math.PI / 180);
 
 const pieces = new Map<Shape, P2[][]>();
 /** convex parts, in px */
@@ -38,7 +40,7 @@ const run = (film: Film, all: Body[], vary: Vary, shift: Record<string, number>)
   const genes: number[] = [];
   /** small difference between takes, -1 to 1 */
   const gene = () => { const i = genes.length, r = chance(i + 1, vary.seed + 3) * 2 - 1; const v = vary.seed === 0 ? 0 : vary.from ? Math.max(-1, Math.min(1, (vary.from[i] ?? 0) + r * vary.wide)) : r; genes.push(v); return v; };
-  type Rig = { id: string; b: pl.Body; def: Body | Support; shape: Shape; mass0: number; from: number; end: number; acts: (Act & { done?: boolean; start?: Pose })[]; carry?: { a: Act; t0: number; start: Pose }; held: boolean; track: Pose[]; mark: number; lid?: number };
+  type Rig = { id: string; b: pl.Body; def: Body | Support; shape: Shape; mass0: number; from: number; end: number; acts: (Act & { done?: boolean; start?: Pose })[]; carry?: { a: Act; t0: number; start: Pose }; held: boolean; flight?: number; hinge?: pl.RevoluteJoint; track: Pose[]; mark: number; lid?: number };
   const rigs = new Map<string, Rig>();
   const kindOf = (d: Body | Support) => ("kind" in d ? d.kind : "body");
   const setPose = (r: Rig, p: Pose) => r.b.setTransform({ x: p[0] / S, y: p[1] / S }, p[2] * DEG);
@@ -60,7 +62,7 @@ const run = (film: Film, all: Body[], vary: Vary, shift: Record<string, number>)
     if ("kind" in d && d.kind === "beam") {
       const at = b.getWorldPoint({ x: (d.pivot ?? 0) / S, y: shape.cap / 2 / S });
       const lim = (d.limit ?? 24) * DEG;
-      world.createJoint(new pl.RevoluteJoint({ enableLimit: true, lowerAngle: -lim, upperAngle: lim }, ground, b, at));
+      r.hinge = world.createJoint(new pl.RevoluteJoint({ enableLimit: true, lowerAngle: -lim, upperAngle: lim }, ground, b, at)) as pl.RevoluteJoint;
       if (d.locked) { b.setType("static"); r.held = true; }
     }
     if (body && (d as Body).drop) {
@@ -98,13 +100,15 @@ const run = (film: Film, all: Body[], vary: Vary, shift: Record<string, number>)
     if (!a || !b) return;
     const key = a.id < b.id ? `${a.id}|${b.id}` : `${b.id}|${a.id}`, j = imp.normalImpulses.reduce((s, v) => s + v, 0);
     const last = touching.get(key) ?? -99;
-    if (now - last > 5) {
+    // what only lies there and is woken makes no sound
+    const lies = now - last > 5 && j < 2.2 * Math.min(a.b.getMass() || Infinity, b.b.getMass() || Infinity) * G * DT;
+    if (now - last > 5 && !lies) {
       const m = c.getWorldManifold(null), p = m?.points[0];
       const up = "kind" in a.def ? b : "kind" in b.def ? a : a.b.getWorldCenter().y < b.b.getWorldCenter().y ? a : b, low = up === a ? b : a;
       live.set(key, { f: now, a: up.id, b: low.id, j, x: p ? p.x * S : 540, y: p ? p.y * S : 820 }); hits.push(live.get(key)!);
       for (const r of [a, b]) if (lands[r.id] === undefined && now > r.from) lands[r.id] = now;
       if (!first.has(key)) first.set(key, now);
-    } else { const h = live.get(key); if (h && now - h.f < 0.6) h.j += j; }
+    } else if (!lies) { const h = live.get(key); if (h && now - h.f < 0.6) h.j += j; }
     touching.set(key, now); lastTouch.set(a.id, now); lastTouch.set(b.id, now);
   });
 
@@ -117,6 +121,8 @@ const run = (film: Film, all: Body[], vary: Vary, shift: Record<string, number>)
     }
     return [t!.x ?? cur[0], t!.y === undefined ? cur[1] : t!.y - r.shape.base, rot];
   };
+  const stiffAt = (d: Beam, f: number) => { let v = d.stiff ?? 0.6; d.acts?.forEach((a) => { if (a.stiff !== undefined) v += (a.stiff - v) * hand(f, a.at, a.len ?? 12); }); return v; };
+  const limitAt = (d: Beam, f: number) => { let v = d.limit ?? 24; d.acts?.forEach((a) => { if (a.limit !== undefined) v += (a.limit - v) * hand(f, a.at, a.len ?? 12); }); return v; };
   let cost = 0;
   const wake = () => rigs.forEach((r) => { if (r.b.isDynamic() && r.b.isActive()) r.b.setAwake(true); });
   const speedAt = (f: number) => { const k = film.tempo; if (!k) return 1; let v = k[0]![1]; k.forEach(([at, s], i) => { if (i) v += (s - v) * lin(f, k[i]![0] - Math.min(6, at - k[i - 1]![0]), at); }); return v; };
@@ -138,6 +144,18 @@ const run = (film: Film, all: Body[], vary: Vary, shift: Record<string, number>)
         if (a.lock) { body.setType("static"); r.held = true; }
         if (a.free) { const v = body.getLinearVelocity().clone(), w = body.getAngularVelocity(); body.setType("dynamic"); if (body.getMass() < 0.001) body.resetMassData(); body.setLinearVelocity(v); body.setAngularVelocity(w); r.held = false; r.carry = undefined; r.mark = Math.floor(now); wake(); }
         if (a.push || a.spin !== undefined) { if (!body.isDynamic()) body.setType("dynamic"); r.held = false; r.carry = undefined; body.setAwake(true); if (a.push) body.setLinearVelocity({ x: (a.push[0] * 30) / S, y: (a.push[1] * 30) / S }); if (a.spin !== undefined) body.setAngularVelocity((a.spin + (vary.seed ? gene() * 0.02 : 0)) * 30 * DEG); r.mark = Math.floor(now); }
+        if (a.fly) {
+          const cur = poseOf(r), T = a.len ?? 20, to = targetOf(r, a.fly, cur), turnTo = to[2] + 360 * (a.fly.turns ?? 0), v0 = body.getLinearVelocity(), was = [(v0.x * S) / 30, (v0.y * S) / 30, body.getAngularVelocity() / DEG / 30];
+          const v = [(to[0] - cur[0]) / T, (to[1] - cur[1] - (g * T * T) / 2) / T, (turnTo - cur[2]) / T], best = (-was[1]! + Math.sqrt(Math.max(0, was[1]! ** 2 + 2 * g * (to[1] - cur[1])))) / g;
+          if (!body.isDynamic()) body.setType("dynamic");
+          r.held = false; r.carry = undefined; body.setAwake(true); body.setAngularDamping(0); body.setLinearDamping(0);
+          const c = body.getLocalCenter(), w = v[2]! * 30 * DEG, arm = turn([c.x, c.y], cur[2]);
+          body.setAngularVelocity(w); body.setLinearVelocity({ x: (v[0]! * 30) / S - w * arm[1], y: (v[1]! * 30) / S + w * arm[0] });
+          r.flight = now + T; r.mark = Math.floor(now);
+          report.push(`${r.id} flies from ${now.toFixed(0)}: speed ${was.map((q) => q!.toFixed(1)).join(" ")} becomes ${v.map((q) => q!.toFixed(1)).join(" ")} (x, y, spin); no jump up or down with len ${best.toFixed(0)}`);
+        }
+        if (a.stiff !== undefined || a.limit !== undefined) wake();
+        if (a.grip !== undefined) { for (let x = body.getFixtureList(); x; x = x.getNext()) x.setFriction(a.grip); for (let c = body.getContactList(); c; c = c.next ?? null) c.contact.resetFriction(); body.setAwake(true); wake(); }
         if (a.weight !== undefined) { for (let x = body.getFixtureList(); x; x = x.getNext()) x.setDensity(Math.max(0.01, a.weight)); body.resetMassData(); wake(); }
         if (a.gone) { body.setActive(false); r.end = now; wake(); }
         if (a.break) {
@@ -183,7 +201,9 @@ const run = (film: Film, all: Body[], vary: Vary, shift: Record<string, number>)
       const pooled = pools.length > 0 && (() => { const c = b.getPosition(), far = Math.hypot(r.shape.x1 - r.shape.x0, r.shape.y1 - r.shape.y0) / S; return pools.filter((p) => c.y + far > levelAt(p, now) / S && Math.abs(c.x - (p.x ?? 540) / S) < (p.w ?? 1e6) / S / 2 + far); })();
       if (!b.isAwake() && !(pooled && pooled.some((p) => p.acts?.length))) continue;
       if (kindOf(r.def) === "beam") {
-        const d = r.def as Beam, I = b.getInertia(), w = r.shape.x1 - r.shape.x0, k = ((d.stiff ?? 0.6) * r.mass0 * G * (w / 2 / S)) / (10 * DEG), z = 2 * (d.calm ?? 0.45) * Math.sqrt(k * I + 0.01) + 0.02 * r.mass0;
+        const d = r.def as Beam, top = limitAt(d, now) * DEG;
+        if (r.hinge && Math.abs(r.hinge.getUpperLimit() - top) > 1e-6) r.hinge.setLimits(-top, top);
+        const I = b.getInertia(), w = r.shape.x1 - r.shape.x0, k = (stiffAt(d, now) * r.mass0 * G * (w / 2 / S)) / (10 * DEG), z = 2 * (d.calm ?? 0.45) * Math.sqrt(k * I + 0.01) + 0.02 * r.mass0;
         b.applyTorque(-k * (b.getAngle() - (d.rot ?? 0) * DEG) - z * b.getAngularVelocity(), true);
       }
       for (const p of pooled || []) {
@@ -211,6 +231,8 @@ const run = (film: Film, all: Body[], vary: Vary, shift: Record<string, number>)
       // what lies and hardly moves becomes quiet: no jitter, no creeping
       const v = b.getLinearVelocity(), px = (Math.hypot(v.x, v.y) * S) / 30, dg = (Math.abs(b.getAngularVelocity()) / DEG) / 30, tied = ties.some((t) => t.joint && t.body === r);
       const on = now - (lastTouch.get(r.id) ?? -9) < 0.3;
+      if (r.flight !== undefined) { if (now < r.flight) continue; r.flight = undefined; const v = b.getLinearVelocity(); b.setLinearVelocity({ x: v.x * 0.1, y: v.y * 0.4 }); b.setAngularVelocity(0); }
+      if (kindOf(r.def) === "beam") continue;
       b.setAngularDamping(tied ? 1.1 : on ? (r.shape.round ? 0.9 : px < 2.5 && dg < 0.8 ? 7 : 1.2) : 0.1);
       b.setLinearDamping(tied ? 0.55 : on && px < 1.2 && dg < 0.5 ? 5 : 0);
       if (b.getPosition().y * S > 6000) { b.setActive(false); r.end = now; }

@@ -39,7 +39,7 @@ def main() -> None:
     code, src_id = source_reel(args.src)
     dest = ROOT / "studio" / "src" / "v4" / f"reel{number}"
     reel_dir = ROOT / "reels" / args.id
-    if dest.exists() or reel_dir.exists():
+    if dest.exists() or (reel_dir / "script.json").exists():
         raise SystemExit(f"reel {number} already exists")
 
     shutil.copytree(code, dest)
@@ -56,7 +56,7 @@ def main() -> None:
         text = text.replace(src_id, args.id).replace(old_comp, args.comp)
         path.write_text(text)
 
-    reel_dir.mkdir(parents=True)
+    reel_dir.mkdir(parents=True, exist_ok=True)
     script_src = code / "script.json" if src_id.startswith("starter-") else ROOT / "reels" / src_id / "script.json"
     script = json.loads(script_src.read_text())
     (dest / "script.json").unlink(missing_ok=True)

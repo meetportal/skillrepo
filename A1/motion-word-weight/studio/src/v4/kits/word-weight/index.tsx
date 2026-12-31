@@ -1,7 +1,7 @@
 import { FC, ReactNode, useId } from "react";
 import { AbsoluteFill } from "remotion";
 import { CURVES, hand, lin, mix, soft, tint } from "./ease";
-import { Bin, Body, Bowl, Cord, Film, Motion, P2, Pool, Pose, Support, Text, expand, homes, keyOfFilm, lineOf, shapeOf, styleOf, tieAt, turn } from "./film";
+import { Bin, Body, Bowl, Cord, Film, Motion, P2, Pool, Pose, Support, Text, expand, footOf, homes, keyOfFilm, lineOf, shapeOf, styleOf, tieAt, turn } from "./film";
 import { layout, startX } from "./type";
 export * from "./ease";
 export * from "./film";
@@ -100,7 +100,7 @@ export const World: FC<{ film: Film; motion: Motion; f: number; skip?: string[];
   const inside = bodies.filter((b) => there(b.id));
   return (
     <g>
-      {solid.map((s) => s.kind === "beam" && s.foot ? <Foot key={s.id} film={film} s={s} /> : s.kind === "ledge" && s.leg ? <LedgeLeg key={s.id} film={film} s={s} p={poseOf(motion, s.id, f)} /> : null)}
+      {solid.map((s) => s.kind === "beam" && s.foot ? <Foot key={s.id} film={film} s={s} home={allOf(film).home} /> : s.kind === "ledge" && s.leg ? <LedgeLeg key={s.id} film={film} s={s} p={poseOf(motion, s.id, f)} /> : null)}
       {cords.map((c) => <CordLine key={c.id} film={film} motion={motion} c={c} f={f} />)}
       {solid.map((s) => <g key={s.id} transform={put(poseOf(motion, s.id, f))}>{form(s, supportColor(film, s))}</g>)}
       {inside.map((b) => <g key={b.id} transform={put(poseOf(motion, b.id, f))}>{form(b, bodyColor(film, b, f))}</g>)}
@@ -113,11 +113,11 @@ export const World: FC<{ film: Film; motion: Motion; f: number; skip?: string[];
   );
 };
 const LedgeLeg: FC<{ film: Film; s: Extract<Support, { kind: "ledge" }>; p: Pose }> = ({ film, s, p }) => <rect x={p[0] - (s.legW ?? s.h) / 2} y={p[1]} width={s.legW ?? s.h} height={Math.max(0, s.leg! - p[1])} fill={supportColor(film, s)} />;
-const Foot: FC<{ film: Film; s: Extract<Support, { kind: "beam" }> }> = ({ film, s }) => {
-  const q = shapeOf(film, s), x = s.x + (s.pivot ?? 0), y = s.y + q.cap, k = s.foot!, w = k.w ?? k.h * 0.9, c = colorOf(film, k.color, film.look.support);
-  if (k.kind === "post") return <rect x={x - w / 2} y={y} width={w} height={k.h} fill={c} />;
-  if (k.kind === "dot") return <circle cx={x} cy={y + k.h / 2} r={k.h / 2} fill={c} />;
-  return <path d={`M${x} ${y}L${x + w / 2} ${y + k.h}L${x - w / 2} ${y + k.h}Z`} fill={c} />;
+const Foot: FC<{ film: Film; s: Extract<Support, { kind: "beam" }>; home: Record<string, Pose> }> = ({ film, s, home }) => {
+  const q = shapeOf(film, s), x = s.x + (s.pivot ?? 0), y = s.y + q.cap, k = s.foot!, h = footOf(film, s, home), w = k.w ?? h * 0.9, c = colorOf(film, k.color, film.look.support);
+  if (k.kind === "post") return <rect x={x - w / 2} y={y} width={w} height={h} fill={c} />;
+  if (k.kind === "dot") return <circle cx={x} cy={y + h / 2} r={h / 2} fill={c} />;
+  return <path d={`M${x} ${y}L${x + w / 2} ${y + h}L${x - w / 2} ${y + h}Z`} fill={c} />;
 };
 export const lidAt = (b: Bin, f: number) => { let a = 0; b.acts?.forEach((q) => { if (q.lid !== undefined) a += (q.lid - a) * CURVES[q.curve ?? "glide"](f, q.at, q.len ?? 8); }); return a; };
 const Lid: FC<{ bin: Bin; f: number; color: string }> = ({ bin, f, color }) => { const l = bin.line ?? 14; return <g transform={`translate(${-bin.w / 2} ${-bin.h / 2 - l * 1.3}) rotate(${-lidAt(bin, f)})`}><path d={`M${-l} 0H${bin.w + l}`} stroke={color} strokeWidth={l} strokeLinecap="round" /></g>; };
@@ -134,7 +134,15 @@ const CordLine: FC<{ film: Film; motion: Motion; c: Cord; f: number }> = ({ film
 };
 
 /** Words without weight: small lines, offer. y is the baseline of the first line. They come word by word; `at` gives a frame for each word. */
-export const Texts: FC<{ film: Film; f: number }> = ({ film, f }) => <>{(film.texts ?? []).map((t, i) => <Words key={i} film={film} f={f} t={t} />)}</>;
+export const Texts: FC<{ film: Film; f: number; motion?: Motion }> = ({ film, f, motion }) => <>{(film.texts ?? []).map((t, i) => <g key={i} transform={rideOf(film, motion, t, f)}><Words film={film} f={f} t={t} /></g>)}</>;
+const rideOf = (film: Film, motion: Motion | undefined, t: Text, f: number) => {
+  if (!t.with) return undefined;
+  const p = film.supports.find((s): s is Pool => s.id === t.with && s.kind === "pool");
+  if (p) return `translate(0 ${(levelOf(p, f) - p.y).toFixed(2)})`;
+  if (!motion) throw new Error(`"${t.say}" goes with "${t.with}": <Texts> needs motion={motion}`);
+  const a = poseOf(motion, t.with, 0), b = poseOf(motion, t.with, f);
+  return `translate(${b[0]} ${b[1]}) rotate(${b[2] - a[2]}) translate(${-a[0]} ${-a[1]})`;
+};
 export const Words: FC<{ film: Film; f: number; t: Text }> = ({ film, f, t }) => {
   if (f < t.in || (t.out !== undefined && f >= t.out + 5)) return null;
   const st = styleOf(film, t), l = layout(t.say, st), left = startX(l, t.x, t.align ?? "c"), word = (i: number) => (t.say.slice(0, i).match(/ /g) ?? []).length;

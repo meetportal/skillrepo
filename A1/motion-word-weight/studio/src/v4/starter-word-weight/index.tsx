@@ -11,7 +11,7 @@ export const StarterWordWeight: FC = () => {
   return (
     <Scene film={film} motion={motion} f={f}>
       <World film={film} motion={motion} f={f} />
-      <Texts film={film} f={f} />
+      <Texts film={film} f={f} motion={motion} />
     </Scene>
   );
 };
