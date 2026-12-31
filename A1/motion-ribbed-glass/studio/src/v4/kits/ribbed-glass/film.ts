@@ -119,5 +119,5 @@ export const ribsToStems = (film: Film, w: Word, o: { at: number; len?: number; 
   return stems.map((s, i) => ({ name: "stem", kind: "bar", ...(d ? { within: { ...d, to: d.r * 3, at: o.at + 1, len: (o.len ?? 22) + 8 } } : {}), in: o.at, out: o.out, front: o.front ?? true, keys: [
     { at: 0, x: b.x - b.w / 2 + cw * (i + 0.5), y: b.y, w: cw - (o.gap ?? 4), h: b.h, color: o.color, soft: 1.2, far: 0 },
     { at: o.at, w: (cw - (o.gap ?? 4)) * 0.8, len: 9, curve: "glide" }, { at: o.at + 7 + i * (o.step ?? 1.5), x: s.x, w: s.w, len: o.len ?? 22, curve: "hand" },
-    { at: o.at + 10 + i * (o.step ?? 1.5), y: s.y, h: s.h, len: o.len ?? 22, curve: "hand" }, { at: o.at + 2 + (o.len ?? 22) + i * (o.step ?? 1.5), color: o.to ?? o.color, len: 6, curve: "even" }] }) as Form);
+    { at: o.at + 10 + i * (o.step ?? 1.5), y: s.y, h: s.h, len: o.len ?? 22, curve: "hand" }, { at: o.at + 8 + (o.len ?? 22) + i * (o.step ?? 1.5), color: o.to ?? o.color, len: 3, curve: "even" }] }) as Form);
 };
