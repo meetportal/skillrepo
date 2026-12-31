@@ -88,13 +88,14 @@ Use each once. The signature needs one of the first six.
 | Bar falls onto the line | something arrived | 12 | `turns` `{ base }` with `fall`, the view gives way 10 px |
 | Line lies down | end of the argument | 18 to 26 | `turns` `{ rule: [x0, y0, x1, y1] }` |
 | Line closes to a ring | complete, again | 34 | `turns` `{ path: [...] }` |
+| The land climbs over the name | it grows past us, on its own | 148 | a `views` key along x, the line drawn on with the same curve, says with `flip` |
 | One, one, two, two, three | a little more each day | 17 a column | `units` |
 | Steps instead of a slope | rules, prices, habits | | `curve: "step"`, `dots` on it |
 | The counter rolls words | never, sometimes, always | 14 a step | `counters` |
 | The air changes | cold, warm | 90 to 150 | `grounds` |
 | The head as a sun or full stop | here, now | 8 | `head`, or a `dots` entry with `r: 46` |
 
-Taken by the example films, do not repeat as a signature: a line that falls off a bar with the view after it to the word "That.", a bar cut in five, "Slow" walking up the line, small mails in growing columns (266); a line through the band "just right" while the phone rings (starter). Taken palettes: lilac, bottle green, tangerine, apricot (266); mustard, aubergine, brick (starter).
+Taken by the example films, do not repeat as a signature: a line that falls off a bar with the view after it to the word "That.", a bar cut in five, "Slow" walking up the line, small mails in growing columns, a hill that climbs over the name and turns its colour (266); a line through the band "just right" while the phone rings (starter). Taken palettes: lilac, bottle green, tangerine, apricot (266); mustard, aubergine, brick (starter).
 
 ## Six structures
 
@@ -177,7 +178,7 @@ export const film: Film = {
 - **bars**: `x` is the middle, `base` 0, `curve` of growth `soft`, `in` a frame (negative: already grown at frame 0; without `in` it is simply there), `out`, `show: [from, to]`, `over: true` above the lines, `tints: [["accent", 120, 10]]` changes colour. `row("over", [1, 2, 9], { x0: 1, step: 1, w: 0.75, at: 20, every: 5, len: 14, color: "quiet", colors: { 2: "accent" } })` names them over0, over1. `units("day", [1, 1, 2], { x0: 1, size: [0.62, 0.58], gap: 0.33, at: 20, every: 17, rise: 3, color: "accent" })` builds columns of equal pieces. To stack bars by hand give each the `base` where the one below ends.
 - **cut**: `...cut(bar, 5, 120, { way: "upright" })` in `bars` instead of the bar: pieces bar-0 to bar-4 from frame 120. If a turn moved it before, tell where it stands: `{ x: 17, base: -16, w: 8.6, v: 5.93, way: "upright" }`. Then one turn for each piece, v times w unchanged.
 - **turns**: a bar takes `{ x, v, base, w }`, `{ box: [x, y, w, h] }`, `{ door: 0.8 }`, `{ data: true }` (back to its data); a line takes `{ rule: [x0, y0, x1, y1] }`, `{ path: [[x, y], ...] }`, `{ data: true }`.
-- **says**: place by one of: `x, y` (baseline of the first line); `at: [x, y]` in data (it travels with the chart: give it an `out` before it reaches x 70), then `x`, `y` are an offset in pixels; `within: "made"` (centred, or with `align: "l"`; words keep their size when the bar gets smaller) with x, y from the bar's top left corner, negative from right or bottom, `clip: true`; `over: "made"` above it; `along: "tea", from: 3, gap: 24` on a line. `align` `"l" "c" "r"`. `how` `rise` (default), `fade`, `wipe`, `drop`, `cut`. `words: [frames]` one for each word; `last` the frame of the last spoken word (shorter reading time). `flip: { by: "tea", color: "ground" }` changes its colour where that area or bar passes. `hi: { by: "accent" }`, `rot`, `lead` (times size), `track`, `pairs: { "Yo": -0.03 }`, `go: [{ at, x, y, size }]`, `fixed` (not moved by the lens), `set: true` (may be cropped, not checked), `note: true` (this one says that it is a drawing).
+- **says**: place by one of: `x, y` (baseline of the first line); `at: [x, y]` in data (it travels with the chart: give it an `out` before it reaches x 70), then `x`, `y` are an offset in pixels; `within: "made"` (centred, or with `align: "l"`; words keep their size when the bar gets smaller) with x, y from the bar's top left corner, negative from right or bottom, `clip: true`; `over: "made"` above it; `along: "tea", from: 3, gap: 24` on a line. `align` `"l" "c" "r"`. `how` `rise` (default), `fade`, `wipe`, `drop`, `cut`. `words: [frames]` one for each word; `last` the frame of the last spoken word (shorter reading time). `flip: { by: "tea", color: "ground" }` changes its colour where that area or bar passes (`skip: 6` leaves the first pixels under the edge alone, so that round letters do not leave crumbs). `hi: { by: "accent" }`, `rot`, `lead` (times size), `track`, `pairs: { "Yo": -0.03 }`, `go: [{ at, x, y, size }]`, `fixed` (not moved by the lens), `set: true` (may be cropped, not checked), `note: true` (this one says that it is a drawing).
 - **dots** `{ data: [[72, 8]], r: 46, in: 557, over: true }` or `{ on: "tea", xs: [2, 5], frames: [16, 37], r: 24 }`, `ring: 8`, `go: [{ at, x, y, r, len }]` sends a dot to another place in the data. **ranges** `{ data: [[x, low, high], ...], color, in, draw }`. **marks** `{ kind: "level", y: 6, dash: 18 }`, `{ kind: "span", x: [6, 7] }`, in pixels `rule from to dash`, `disc x y r`, `ring x y r width`, `box`. **counters** `{ values: ["one", "a few"], at: [10, 50], x, y, size, align }`.
 - **grounds** `[["warm", 408, 150]]`: colour, frame, length. **lens** `[{ at, v: [x, y, zoom], len }]`: pixel point in the middle of the frame.
 
@@ -204,6 +205,7 @@ Order: spans, areas, ranges, levels and axis words, bars, axis lines, dots, line
 - **Too early**: a word that waits in the data (`at`) can come into the frame before its joke. Look at the frames before.
 - Two says under each other: baselines at least 1 times the size apart, else "lie on each other".
 - `flow_check` alone knows the safe area: run it right after `chart_check`.
+- **A frame without a word**: the browser loses something now and then. `dropouts.py` finds it; render again.
 - Digits are refused without `look.source`.
 
 ## Other subjects

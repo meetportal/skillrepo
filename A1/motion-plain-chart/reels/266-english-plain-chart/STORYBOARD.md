@@ -11,10 +11,10 @@
 | 136 to 208 | Good mail, and it climbs a little. | The land comes back; three small bars, three small steps up. |
 | 208 to 266 | One big cold blast... | One bar grows through "inbox", its words come up inside it. |
 | 266 to 332 | That. | **Signature:** the line drops off the end of the bar, the view falls after it, past "spam", past "blocked", down to a word that has been lying there. Silence. |
-| 326 to 408 | Spread it across sending domains. | The bar comes down after it, lands wide, is cut in five. Same amount, five places. |
-| 408 to 466 | Let each one warm up. | Each column is used up slowly, and trust grows under it. The air turns warm. |
-| 456 to 542 | Slow is the strategy. | The view opens: the whole film in one chart, a cliff and a long climb, "Slow" walking up it. |
-| 542 to 574 | Then a reply comes in. | The line reaches "inbox", and the head becomes a sun. |
-| 574 to 834 | Mailinfra manages it for you ... | The picture of the beginning, with the name on the land. Below, one small mail, one, one, two, two, three. At the end the line climbs a little. |
+| 326 to 408 | Spread it across sending domains. | The bar comes down after it and lands wide, "Spread it" on it. It is cut in five: same amount, five places. |
+| 408 to 466 | Let each one warm up. | In each column mail turns into trust, one after the other. The air turns warm. |
+| 456 to 542 | Slow is the strategy. | The columns close to one land, it tilts, the view opens: the whole film in one chart, a cliff and a long climb, "Slow" walking up it. |
+| 542 to 575 | Then a reply comes in. | The line has reached "inbox". The word "reply." falls on the summit as a block of mail, the view gives way. |
+| 575 to 834 | Mailinfra manages it for you ... | The block shrinks to the first of many small mails under the name. Time goes on, the land climbs over the name and turns it, letter by letter. On "works." one mail leaves its column and becomes the dot at "answered". |
 
-Taken: lilac, bottle green, tangerine, apricot; Newsreader; the fall with the view after it; a bar cut in five; a word walking up the line; columns of small squares.
+Taken: lilac, bottle green, tangerine, apricot; Newsreader; the fall with the view after it; a bar cut in five; a word walking up the line; columns of small squares; a hill that climbs over the name.

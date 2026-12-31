@@ -25,7 +25,7 @@ export type Note = Life & { on?: [string, number]; at?: XY; say: string; side?: 
 export type Say = Life & {
   say: string; x?: number; y?: number; at?: XY; within?: string; over?: string; along?: string; from?: number; gap?: number;
   size: number; align?: "l" | "c" | "r"; font?: Style["font"]; wght?: number; track?: number; pairs?: Record<string, number>; lead?: number; rot?: number;
-  color?: string; tints?: [string, number, number?][]; hi?: Record<string, string>; flip?: { by: string; color: string };
+  color?: string; tints?: [string, number, number?][]; hi?: Record<string, string>; flip?: { by: string; color: string; /** pixels under the edge that keep the old colour: round letters reach a little below their baseline */ skip?: number };
   how?: "rise" | "fade" | "cut" | "wipe" | "drop"; words?: number[]; last?: number; set?: boolean; clip?: boolean; fixed?: boolean; note?: boolean; on?: string; go?: (Timed & { x?: number; y?: number; size?: number })[];
 };
 export type Counter = Life & { values: string[]; at: number[]; len?: number; x: number; y: number; size: number; align?: "l" | "c" | "r"; color?: string; wght?: number; source?: string; font?: Style["font"] };
@@ -124,7 +124,8 @@ export const lineAt = (film: Film, f: number, name: string, from?: number, to?: 
   }
   const turns = (film.turns ?? []).filter((k) => k.of === name && f >= k.at);
   if (!turns.length) return p;
-  const N = 160, home = spaced(p, N); let q = home;
+  const back = turns[turns.length - 1]!; if ("data" in back.to && run(f, back, 24, "hand") >= 1) return p;   // back in the data: every point counts again
+  const N = 400, home = spaced(p, N); let q = home;
   for (const k of turns) { const t = run(f, k, 24, "hand"), goal = "data" in k.to ? home : "rule" in k.to ? spaced([[k.to.rule[0], k.to.rule[1]], [k.to.rule[2], k.to.rule[3]]], N) : "path" in k.to ? spaced(k.to.path, N) : null; if (!goal) throw new Error(`the line "${name}" can turn into { rule }, { path } or { data: true }`); q = q.map((c, i) => [mix(c[0], goal[i]![0], t), mix(c[1], goal[i]![1], t)]); }
   return q;
 };

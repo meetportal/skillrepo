@@ -126,7 +126,7 @@ export const Words: FC<P & { s: Say }> = ({ film, f, s }) => {
   return (
     <g>
       <g>{body((w) => (s.hi?.[w] ? colorOf(film, s.hi[w]) : c))}</g>
-      {over ? <><clipPath id={`${id}g`}><rect x={ax - 3} y={ay - 3} width={bx - ax + 6} height={by - ay + 6} /></clipPath><clipPath id={`${id}f`}><path d={over} clipPath={`url(#${id}g)`} /></clipPath><g clipPath={`url(#${id}f)`}><path d={over} fill={(film.lines ?? []).some((l) => l.name === s.flip!.by) ? colorOf(film, lineOf(film, s.flip!.by).area) : tintAt(film, (film.bars ?? []).find((b) => b.name === s.flip!.by)!, f, "quiet")} /><g>{body(() => colorOf(film, s.flip!.color))}</g></g></> : null}
+      {over ? <><clipPath id={`${id}g`}><rect x={ax - 3} y={ay - 3} width={bx - ax + 6} height={by - ay + 6} /></clipPath><clipPath id={`${id}f`}><path d={over} clipPath={`url(#${id}g)`} transform={`translate(0 ${s.flip!.skip ?? 0})`} /></clipPath><g clipPath={`url(#${id}f)`}><path d={over} fill={(film.lines ?? []).some((l) => l.name === s.flip!.by) ? colorOf(film, lineOf(film, s.flip!.by).area) : tintAt(film, (film.bars ?? []).find((b) => b.name === s.flip!.by)!, f, "quiet")} /><g>{body(() => colorOf(film, s.flip!.color))}</g></g></> : null}
     </g>
   );
 };

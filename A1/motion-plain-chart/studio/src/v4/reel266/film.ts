@@ -51,22 +51,22 @@ export const film: Film = {
   turns: [
     { at: 545, of: "reply", to: { base: 8 }, len: 12, curve: "fall" },
     { at: 575, of: "reply", to: { box: [90, 1741, 56, 56] }, len: 24, curve: "hand" },            // the reply becomes the first of the small mails
-    { at: 780, of: "day20-0-4", to: { box: [970, 390, 40, 40] }, len: 16, curve: "hand" },          // and one of them the last step
+    { at: 780, of: "day20-0-4", to: { box: [960, 380, 60, 60] }, len: 16, curve: "hand" },          // and one of them the last step
     { at: 326, of: "blast", to: LOW, len: 15, curve: "fall" },
     ...at.map((x, i): Turn => ({ at: 364, of: `blast-${i}`, to: { x, base: FLOOR, w: W, v: V }, len: 24, curve: "glide" })),
     ...at.map((x, i): Turn => ({ at: 456, of: `trust${i}`, to: { w: 2.45, base: FLOOR - 0.4, v: V + 0.4 }, len: 11, curve: "hand" })),
     { at: 0, of: "slow", to: { rule: [90, 1990, 1080, 1990] }, len: 0 }, { at: 468, of: "slow", to: { rule: [0, TOP, 1125, TOP] }, len: 0 }, { at: 469, of: "slow", to: { data: true }, len: 30, curve: "hand" },
   ],
-  dots: [{ data: [[116, 14.25]], r: 38, in: 796, over: true, go: [{ at: 788, x: 116.4, len: 60, curve: "even" }, { at: 810, r: 24, len: 24, curve: "hand" }] }],
+  dots: [{ data: [[116, 14.25]], r: 38, in: 796, over: true, go: [{ at: 788, x: 116.4, len: 60, curve: "even" }, { at: 806, r: 34, len: 24, curve: "hand" }] }],
   says: [
     { say: "Every domain", x: 90, y: 560, size: 145, align: "l", out: 84 },
     { say: "has a", x: 90, y: 740, size: 145, align: "l", in: 33, out: 84 },
-    { say: "reputation.", x: 90, y: 1010, size: 185, align: "l", in: 43, out: 84, flip: { by: "main", color: "ground" }, on: "ground" },
+    { say: "reputation.", x: 90, y: 1010, size: 185, align: "l", in: 43, out: 84, flip: { by: "main", color: "ground", skip: 6 }, on: "ground" },
     { say: "You never see it.", x: 90, y: 820, size: 116, align: "l", words: [82, 91, 100, 108], out: 138 },
     { say: "a drawing, not a measurement", x: 990, y: 1286, size: 44, align: "r", in: 84, out: 160, note: true, flip: { by: "main", color: "ground" } },
     { say: "Good mail,\nand it climbs\na little.", x: 90, y: 620, size: 104, align: "l", words: [136, 144, 166, 173, 176, 184, 187], last: 187, out: 210 },
     { say: "One\nbig\ncold\nblast", within: "blast", clip: true, x: 34, y: 150, size: 158, lead: 1.02, align: "l", last: 250, how: "cut", out: 288 },
-    { say: "That.", at: [12.98, FLOOR], x: 0, y: 0, size: 306, align: "l", in: 262, how: "cut", out: 334, flip: { by: "main", color: "ground" } },
+    { say: "That.", at: [12.98, FLOOR], x: 0, y: 0, size: 306, align: "l", in: 262, how: "cut", out: 334, flip: { by: "main", color: "ground", skip: 9 } },
     { say: "Spread it", within: "blast", y: 318, size: 178, words: [341, 352], last: 352, out: 363 },
     { say: "across\nsending domains.", x: 202, y: 380, size: 98, align: "l", words: [361, 374, 388], last: 388, out: 410 },
     { say: "Let each one\nwarm up.", x: 202, y: 380, size: 98, align: "l", words: [408, 417, 426, 434, 442], last: 442, out: 464 },
@@ -74,13 +74,13 @@ export const film: Film = {
     { say: "is the strategy.", x: 990, y: 1244, size: 92, align: "r", color: "warm", words: [490, 494, 499], out: 541 },
     { say: "Then a", x: 90, y: 463, size: 150, align: "l", words: [542, 549], last: 557, out: 575 },
     { say: "reply.", within: "reply", y: 105, size: 116, in: 540, how: "cut", last: 557, out: 575 },
-    { say: "Mailinfra", x: 90, y: 1010, size: 202, align: "l", in: 603, flip: { by: "slow", color: "warm" } },
+    { say: "Mailinfra", x: 90, y: 1010, size: 202, align: "l", in: 603, flip: { by: "slow", color: "warm", skip: 5 } },
     { say: "manages it for you.", x: 90, y: 1130, size: 84, align: "l", color: "warm", words: [631, 644, 652, 659], last: 659, out: 680 },
     { say: "Start free at mailinfra.co", x: 90, y: 1130, size: 75, align: "l", color: "warm", words: [679, 694, 707, 713] },
     { say: "Only pay when it works.", x: 90, y: 1220, size: 62, align: "l", color: "warm", words: [760, 772, 784, 791, 795], last: 796 },
     { say: "answered", x: 90, y: 383, size: 46, wght: 500, track: -0.008, align: "l", in: 734 },
   ],
-  marks: [{ kind: "rule", from: [90, 410], to: [990, 410], width: 2.4, in: 726, len: 30, color: "#8A8F73" }],
+  marks: [{ kind: "rule", from: [90, 410], to: [990, 410], width: 2.4, behind: true, in: 726, len: 30, color: "#8A8F73" }],
   rest_from: 759,
   bed: [
     { from: 0, to: 262, chord: ["D2", "A2", "F3"], db: -38, fall: 10 }, { from: 312, to: 412, chord: ["Bb1", "F2", "D3"], db: -39 },
