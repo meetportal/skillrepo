@@ -6,7 +6,7 @@ import { Film, blockOf, byeOf, colorOf, gapsOf, groundAt, hear, lineAt, lineOf, 
 const file = process.argv[2];
 if (!file) { console.error("usage: bun ../tools/line_check.ts src/v4/reel<NN>/film.ts"); process.exit(1); }
 const film = (await import(path.resolve(file))).film as Film, look = film.look, fault: string[] = [], note: string[] = [];
-const HOWS = ["bars", "rise", "inline", "ride", "along", "spoken", "cut"], SAY = "say x y size align lead in out how line len bye byeLen color wght track font pairs starts calm u run off moves set keep last on over also".split(" ");
+const HOWS = ["bars", "rise", "inline", "ride", "along", "spoken", "cut"], SAY = "say x y size align lead in out how line len bye byeLen color wght track font pairs starts calm u run off moves set keep last on over also under".split(" ");
 const show = (l: number[]) => { const r: string[] = []; let a = l[0]!, b = a; for (const f of [...l.slice(1), NaN]) { if (f === b + 1) { b = f; continue; } r.push(a === b ? `${a}` : `${a} to ${b}`); a = b = f; } return r.join(", "); };
 const lum = (c: string) => { const v = [1, 3, 5].map((i) => { const x = parseInt(c.slice(i, i + 2), 16) / 255; return x <= 0.04 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * v[0]! + 0.7152 * v[1]! + 0.0722 * v[2]!; };
 const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x! + 0.05) / (y! + 0.05); };
@@ -48,12 +48,14 @@ try {
     for (let f = Math.max(whole, s.calm ? s.calm[0] + s.calm[1] : 0); f < gone; f += step) {
       const b = blockOf(film, s, f), [x0, y0, x1, y1] = b.box;
       if (s.how !== "along" && !s.over && !s.set) for (const n of names) {
+        if (s.under?.line === n) continue;   // cut by this edge on purpose
         const l = lineAt(film, n, f); if (l.op < 0.05 || l.to <= l.from || (l.up > 1 || l.down > 1)) continue;
         const gaps = gapsOf(film, n, f), t = l.w / 2 + 3;
         if (l.pts.some((p) => { const tall = p.h * l.amp * 1.5, way = film.lines[n]!.grow ?? "both", h = l.bars > 0.5 ? (way === "both" ? tall / 2 : way === "up" ? 0 : tall) : l.swell * p.h, up = l.bars > 0.5 ? (way === "both" ? tall / 2 : way === "up" ? tall : 0) : l.swell * p.h; return p.s >= l.from * l.length - 1 && p.s <= l.to * l.length + 1 && p.x > x0 && p.x < x1 && p.y + h + t > y0 && p.y - up - t < y1 && !gaps.some(([a, c, d, e]) => p.x > a && p.x < c && p.y > d && p.y < e) && b.glyphs.some((g) => { const k = b.size / g.adv > 0 ? b.size / b.lines[0]!.size : 1; return p.x > g.gx + (g.x0 - g.x) * k - 2 && p.x < g.gx + (g.x1 - g.x) * k + 2 && p.y + h + t > g.gy + g.y0 * k && p.y - up - t < g.gy + g.y1 * k; }); })) { hit.push(f); break; }
       }
       const mid = (x0 + x1) / 2, my = (y0 + y1) / 2; let back = groundAt(film, f);
       for (const n of names) { const l = lineAt(film, n, f); if (l.op > 0.5 && l.up + l.down > 20) { const y = yAt(l, mid); if (my > y - l.up && my < y + l.down) back = l.color; } if (l.field && l.fieldOp > 0.5 && !l.form.closed && my > yAt(l, mid)) back = l.field; }
+      if (s.under) { const edge = lineAt(film, s.under.line, f), ys = edge.pts.filter((p) => p.x > x0 && p.x < x1).map((p) => p.y); if (ys.some((y) => y > y0)) worst = Math.min(worst, ratio(b.color, groundAt(film, f))); if (ys.some((y) => y < y1)) worst = Math.min(worst, ratio(colorOf(look, s.under.color), edge.field ?? groundAt(film, f))); continue; }
       worst = Math.min(worst, ratio(b.color, s.on ? colorOf(look, s.on) : back));
     }
     if (hit.length > 3) fault.push(`a line runs through "${s.say.replace(/\n/g, " ")}" at ${show(hit.flatMap((f) => [f, f + 1]))}; move one of them, less amp, or over: true if it is meant`);

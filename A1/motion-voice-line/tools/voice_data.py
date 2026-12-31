@@ -21,6 +21,7 @@ p.add_argument("folder", type=pathlib.Path, nargs="?")
 p.add_argument("--mix", nargs="*", default=[], help="one wav, or one for each speaker: a=x.wav b=y.wav")
 p.add_argument("--out", type=pathlib.Path)
 p.add_argument("--who", nargs="*", default=[])
+p.add_argument("--also", nargs="*", default=[], help="a second speaker who only hums, beside the recording: b=out/v4/<NN>_mix_hum.wav; only b before the first mix, a silent one")
 p.add_argument("--floor", type=float, default=-38, help="dB under the loud parts that count as silence")
 a = p.parse_args()
 if not a.folder and not (a.mix and a.out):
@@ -124,6 +125,15 @@ for s in speakers:
             hits.append(round(i / PER)); last = i
     t["onsets"] = hits
     out["tracks"][s] = t
+for q in a.also:   # a hummed voice next to the recorded one
+    who, _, wav = q.partition("=")
+    if not wav:
+        out["tracks"][who] = {k: [0] * len(v) if k != "onsets" else [] for k, v in out["tracks"][speakers[0]].items()}; speakers.append(who)
+        continue
+    part = pathlib.Path(wav).with_suffix(".part.json")
+    subprocess.run([sys.executable, __file__, "--mix", wav, "--out", str(part), "--floor", str(a.floor)], check=True, capture_output=True)
+    d = json.loads(part.read_text()); part.unlink()
+    out["tracks"][who] = d["tracks"]["a"]; out["frames"] = max(out["frames"], d["frames"]); speakers.append(who)
 dest = a.out or a.folder / "voice.json"
 dest.parent.mkdir(parents=True, exist_ok=True)
 dest.write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False))
