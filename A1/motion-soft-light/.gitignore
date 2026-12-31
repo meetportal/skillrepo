@@ -1,0 +1,7 @@
+.venv/
+out/
+node_modules/
+studio/public/vo/**/vo.wav
+studio/public/vo/120-*/
+studio/public/vo/222-*/
+studio/public/vo/160-*/
