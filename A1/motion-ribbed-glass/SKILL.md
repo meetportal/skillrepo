@@ -191,7 +191,7 @@ export const film: Film = {
 
 **Keys** name only what changes. `at` is the start, `len` the frames (24), `curve`: `hand` (default), `glide` and `soft` (most of the way in the first third), `sag` (past the place and back), `fall` (speeds up, for leaving), `even`, `cut`. In one key all values move together; two keys may overlap; keys stand in order of time. Frames are plain numbers.
 
-**Panes** `name keys`, and `in out profile hinge still edge tint stain`. Keys: `x y` middle, `w h`, `rib`, `angle` 0 upright 90 lying, `open` 0 to 88, `power` 0 to 1, `light` 0 to 1. A full pane is 1130 by 2010, so its edges are off the frame; at `x: 1700` it is gone. `profile`: `flute` (default, slices repeat), `reed` (round ribs, from `far` 36 on each slice is turned about), `split` (two flat faces). `hinge` left or right. `tint` (hex) with `stain` 0.1 to 0.4 colours the sheet. The last pane in the list lies on top; panes do not add up.
+**Panes** `name keys`, and `in out profile hinge still edge tint stain`. Keys: `x y` middle, `w h`, `rib`, `angle` 0 upright 90 lying, `open` 0 to 88, `power` 0 to 1, `light` 0 to 1. A full pane is 1130 by 2010, so its edges are off the frame; at `x: 1700` it is gone. `profile`: `flute` (default, slices repeat), `reed` (round ribs, from `far` 36 on each slice is turned about), `split` (two flat faces). `hinge` left or right. `tint` (hex) with `stain` 0.1 to 0.4 colours the sheet. The last pane in the list lies on top; panes do not add up. A pane that is an object with edges in the picture needs `stain` 0.35, or nobody sees the sheet. Four panes of four ribs each (`w: 288`, `still: true`) close up to one without a seam.
 
 **Forms** `kind keys`, and `name in out line round slip facet front within`. `disc` (`r`), `ring` (`r`, thickness `line`), `slab` (`w h rot`, corner `round`), `bar` (`w h rot`). All: `x y soft far color a`. Without `far` they stand at 60. Order is depth, words lie over all forms. `within: { x, y, r, to, at, len }` shows a form only inside a round window that grows.
 
@@ -199,7 +199,7 @@ export const film: Film = {
 
 **Slip** `{ at, from, to, step, len, order, curve }`: px down; `order` left, right, middle, loose. A thing that stands and later falls has two: `[{ at: 0 }, { at: 168, to: 1700, step: 1.5, len: 24 }]`. Give form and word the same one and they fall as one thing. With lying ribs it slides sideways. It needs a pane.
 
-**Facet**: the part of each rib in which a word is seen, from `a` to `b`, -1 to 1. Trade: old word `facet: [{ at: 0, a: -1, b: 1 }, { at: 90, a: 1, len: 26 }]`, new one `facet: [{ at: 0, a: -1, b: -1 }, { at: 90, b: 1, len: 26 }]`, both `far: 0`, both `cut`, the new one `in` at 90, the old one `out` at 118 or later.
+**Facet**: the part of each rib in which a word is seen, from `a` to `b`, -1 to 1. Trade: old word `facet: [{ at: 0, a: -1, b: 1 }, { at: 90, a: 1, len: 26 }]`, new one `facet: [{ at: 0, a: -1, b: -1 }, { at: 90, b: 1, len: 26 }]`, both `far: 0`, both `cut`, the new one `in` at 90, the old one `out` at 118 or later. Two words that share one pane for good: `a: -1, b: 0.01` and `a: -0.01, b: 1`; outside the pane each stays whole.
 
 **Lenses** `name keys`, and `in out clears edge`. Keys: `x y r mag`. `clears` (default true) looks through the pane as if it were not there. `edge` is the colour of the rim: on a pale ground take the ink.
 
@@ -229,6 +229,7 @@ The word comes `len` + 15 frames after `at` of its stems (38 with the usual `len
 - **Soft forms with `soft` over 200** look like a gradient from anywhere. Keep an edge you can feel.
 - **A word made of thin strokes** at `far` 60 is only grey. Heavier, larger.
 - Dark forms at the edge of a lens turn over: that is right. Do not enlarge over `mag` 2.2.
+- A word larger than the lens is never called whole although the lens reads along it: judge by eye, `tease: true`.
 - `slip` needs room: `to` at least 1920 minus the top of the thing.
 - Digits are refused by `flow_check`: write numbers as words. One render at a time.
 
