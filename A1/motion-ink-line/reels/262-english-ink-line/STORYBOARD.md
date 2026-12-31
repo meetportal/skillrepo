@@ -7,12 +7,12 @@ Paper sage, walnut ink that dries from near black to brown. Vermilion is only ev
 | Frames | Voice | Picture |
 |---|---|---|
 | 0 to 72 | Once, there was a very good letter. | "Once," is already being written, huge. "a very good letter" under it; the pen goes round the words: they are a letter. |
-| 72 to 168 | And it left through the castle's front gate, with all the others. | The picture draws back, the big letter was a small one. A gate, two strokes, "our domain" over it. The letter goes through, others behind it. |
-| 168 to 290 | So many, so fast, that the gatekeeper grew suspicious. | Letters, quicker and quicker, until it is one knot of line in the gate. It stops. In another hand, small: "Hm." |
-| 290 to 402 | Nothing from that castle, he said, shall pass. | **Signature.** The knot is taken back into the pen. The gate stands alone. One red stroke across it, an "o", a full stop: "No." |
-| 402 to 550 | So the king built small houses, down the road. From each, a few letters. | From the full stop the line goes on as a road and draws houses without lifting. From each, one letter at a time. "own domains" |
-| 550 to 640 | One morning... a letter came back. | The road runs out, only the ground is left. Waiting. A letter comes the other way, in red: "Go on." The same o. |
-| 640 to 712 | The houses were built by Mailinfra. | The line with its houses is pulled into the name: the roofs are the M. |
-| 712 to 840 | Start free at mailinfra.co. | "Start free", ".co", "Pay only when it works." Last, without a voice: the roof of the one house left over folds down, and the house is a letter. |
+| 72 to 168 | And it left through the castle's front gate, with all the others. | The picture draws back, the big letter was a small one. A gate, two strokes, "our domain" over it. The letter goes through. |
+| 134 to 270 | So many, so fast, that the gatekeeper grew suspicious. | Letters on letters, quicker and quicker, until they fall out of the gate. In another hand: "Hm." |
+| 270 to 402 | Nothing from that castle, he said, shall pass. | **Signature.** The letters are taken back into the pen. One red stroke across the gate, an "o": "No". The good letter comes back too. On "pass": the full stop. |
+| 402 to 535 | So the king built small houses, down the road. From each, a few letters. | From the full stop the line goes on as a road and draws houses without lifting. "more domains". One letter at a time; the good one from the last house. |
+| 535 to 640 | One morning... a letter came back. | It walks up to another gate, "their inbox", and in. The red pen draws an answer: "Yes, go on." |
+| 630 to 700 | The houses were built by Mailinfra. | Two roofs go up and are the M of the name. |
+| 700 to 840 | Start free at mailinfra.co. | "Start free", ".co", "Pay only when it works." Last, without a voice: the house left over folds down its roof and is a letter. The red full stop comes back as its seal. |
 
 Signature moment: the gate becomes "No.". Second: a house is an open letter.
