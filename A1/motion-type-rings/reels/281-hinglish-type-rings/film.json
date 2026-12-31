@@ -1,0 +1,307 @@
+{
+ "id": "281-hinglish-type-rings",
+ "frames": 840,
+ "rest_from": 785,
+ "grounds": [
+  [
+   "#F47C60",
+   0
+  ]
+ ],
+ "texts": [
+  {
+   "say": "Cold email",
+   "in": 0,
+   "out": 126,
+   "box": [
+    281,
+    514,
+    799,
+    855
+   ],
+   "size": 224
+  },
+  {
+   "say": "jua?",
+   "in": 28,
+   "out": 52,
+   "box": [
+    258,
+    1094,
+    769,
+    1320
+   ],
+   "size": 270,
+   "ring": "jua"
+  },
+  {
+   "say": "ek domain,",
+   "in": 72,
+   "out": 106,
+   "box": [
+    125,
+    283,
+    935,
+    513
+   ],
+   "size": 179,
+   "ring": "ek"
+  },
+  {
+   "say": "poori list,",
+   "in": 99,
+   "out": 106,
+   "box": [
+    215,
+    524,
+    832,
+    745
+   ],
+   "size": 163,
+   "ring": "poori"
+  },
+  {
+   "say": "spam.",
+   "in": 144,
+   "out": 158,
+   "box": [
+    112,
+    785,
+    610,
+    913
+   ],
+   "size": 189,
+   "ring": "rim"
+  },
+  {
+   "say": "phir se.",
+   "in": 170,
+   "out": 180,
+   "box": [
+    112,
+    751,
+    697,
+    913
+   ],
+   "size": 189,
+   "ring": "rim"
+  },
+  {
+   "say": "blocked.",
+   "in": 196,
+   "out": 211,
+   "box": [
+    112,
+    756,
+    798,
+    884
+   ],
+   "size": 189,
+   "ring": "rim"
+  },
+  {
+   "say": "phir se.",
+   "in": 223,
+   "out": 241,
+   "box": [
+    112,
+    751,
+    697,
+    913
+   ],
+   "size": 189,
+   "ring": "rim"
+  },
+  {
+   "say": "invoice",
+   "in": 256,
+   "out": 265,
+   "box": [
+    112,
+    751,
+    693,
+    884
+   ],
+   "size": 189,
+   "ring": "rim"
+  },
+  {
+   "say": "bhi gaya.",
+   "in": 276,
+   "out": 284,
+   "box": [
+    112,
+    751,
+    851,
+    915
+   ],
+   "size": 189,
+   "ring": "rim"
+  },
+  {
+   "say": "Kismat",
+   "in": 327,
+   "out": 341,
+   "box": [
+    380,
+    774,
+    700,
+    852
+   ],
+   "size": 111
+  },
+  {
+   "say": "pe nahi.",
+   "in": 341,
+   "out": 415,
+   "box": [
+    371,
+    774,
+    726,
+    870
+   ],
+   "size": 111
+  },
+  {
+   "say": "phir se.",
+   "in": 344,
+   "out": 375,
+   "box": [
+    773,
+    801,
+    945,
+    848
+   ],
+   "size": 55,
+   "ring": "rim"
+  },
+  {
+   "say": "Nayi machine.",
+   "in": 374,
+   "out": 551,
+   "box": [
+    -169,
+    749,
+    170,
+    894
+   ],
+   "size": 89
+  },
+  {
+   "say": "teen alag domains.",
+   "in": 441,
+   "out": 542,
+   "box": [
+    -17,
+    256,
+    1062,
+    516
+   ],
+   "size": 139,
+   "ring": "teen"
+  },
+  {
+   "say": "roz thoda warm-up.",
+   "in": 484,
+   "out": 542,
+   "box": [
+    89,
+    501,
+    964,
+    727
+   ],
+   "size": 111,
+   "ring": "roz"
+  },
+  {
+   "say": "safe limits.",
+   "in": 524,
+   "out": 542,
+   "box": [
+    286,
+    693,
+    778,
+    837
+   ],
+   "size": 111,
+   "ring": "safe"
+  },
+  {
+   "say": "inbox.",
+   "in": 602,
+   "out": 626,
+   "box": [
+    112,
+    751,
+    597,
+    884
+   ],
+   "size": 189,
+   "ring": "rim2"
+  },
+  {
+   "say": "reply.",
+   "in": 651,
+   "out": 676,
+   "box": [
+    112,
+    756,
+    544,
+    913
+   ],
+   "size": 189,
+   "ring": "rim2"
+  },
+  {
+   "say": "Mailinfra",
+   "in": 691,
+   "out": 739,
+   "box": [
+    379,
+    789,
+    701,
+    850
+   ],
+   "size": 86
+  },
+  {
+   "say": "reply.",
+   "in": 698,
+   "out": 727,
+   "box": [
+    773,
+    801,
+    900,
+    847
+   ],
+   "size": 55,
+   "ring": "rim2"
+  },
+  {
+   "say": "Free mein start karo.",
+   "in": 742,
+   "out": 840,
+   "box": [
+    148,
+    898,
+    945,
+    963
+   ],
+   "size": 92
+  },
+  {
+   "say": "Paise tab, jab kaam kare.",
+   "in": 771,
+   "out": 840,
+   "box": [
+    118,
+    1021,
+    972,
+    1089
+   ],
+   "size": 80
+  }
+ ],
+ "bed": [],
+ "sounds": []
+}
