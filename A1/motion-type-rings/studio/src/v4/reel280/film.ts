@@ -74,10 +74,10 @@ export const film: Film = {
     { at: T.today - 1, ring: "a", part: upTo(a, 0), len: 5, curve: "even" }, { at: T.today + 2, ring: "a", part: upTo(a, 2), len: 30, curve: "hand" }, { at: T.more, ring: "a", part: upTo(a, 4), len: 28, curve: "hand" },
     { at: T.rest + 10, ring: "b", part: upTo(b, 3), len: 1, curve: "cut" }, { at: T.rest + 10, ring: "c", part: upTo(c, 3), len: 1, curve: "cut" },
     { at: T.a + 3, ring: "a", part: 1, len: 13, curve: "even" }, { at: T.b + 3, ring: "b", part: 1, len: 13, curve: "even" }, { at: T.c + 3, ring: "c", part: 1, len: 13, curve: "even" },
-    { at: T.a + 16, ring: "A", color: "accent", len: 5, curve: "even" }, { at: T.b + 16, ring: "B", color: "accent", len: 5, curve: "even" }, { at: T.c + 16, ring: "C", color: "accent", len: 5, curve: "even" },
+    { at: T.a + 16, ring: "A", color: "accent", len: 1, curve: "cut" }, { at: T.b + 16, ring: "B", color: "accent", len: 1, curve: "cut" }, { at: T.c + 16, ring: "C", color: "accent", len: 1, curve: "cut" },
     { at: T.level - 9, ring: "quietly", part: 1, len: 13, curve: "even" },
     // the three rounds become three dots that wait for an answer
-    ...(["A", "B", "C"] as const).flatMap((w, i) => [
+    ...(["A", "C", "B"] as const).flatMap((w, i) => [
       { at: T.wide + i * 3, ring: w, pos: ROW[i]!, r: 36 / Z, len: 20 }, { at: T.wide + i * 3, ring: w.toLowerCase(), pos: ROW[i]!, r: 36, size: 9, len: 20 }, { at: T.wide + i * 3 + 9, ring: w.toLowerCase(), alpha: 0, len: 4, curve: "even" as const },
       { at: T.reply - 8 + i * 5, ring: w, r: 46 / Z, len: 5, curve: "soft" as const }, { at: T.reply - 3 + i * 5, ring: w, r: 36 / Z, len: 7, curve: "soft" as const },
       { at: T.off + 1 + i * 3, ring: w, pos: DOTS[i]!, r: DOT / Z, len: 22 },
@@ -102,8 +102,8 @@ export const film: Film = {
     { say: "separate", x: 0, y: 30, size: 84, in: T.sep - 4, out: 318, with: "A", color: "ground", grow: 215 },
     { say: "sending", x: 0, y: 30, size: 84, in: T.send - 2, out: 318, with: "B", color: "ground", grow: 215 },
     { say: "domains", x: 0, y: 30, size: 84, in: T.dom - 2, out: 318, with: "C", color: "ground", grow: 215 },
-    ...(["A", "B", "C"] as const).map((w, i) => ({ say: "sending\ndomain", x: 0, y: -8, size: 74, in: 318, set: i > 0, out: [T.a, T.b, T.c][i]! + 18, with: w, color: "ground", grow: 215 })),
-    ...(["A", "B", "C"] as const).map((w, i) => ({ say: "sending\ndomain", x: 0, y: -8, size: 74, in: [T.a, T.b, T.c][i]! + 18, out: T.wide + i * 3 + 5, with: w, grow: 215, set: true })),
+    ...(["A", "B", "C"] as const).map((w, i) => ({ say: "sending\ndomain", x: 0, y: -8, size: 74, in: 318, set: i > 0, out: [T.a, T.b, T.c][i]! + 16, with: w, color: "ground", grow: 215 })),
+    ...(["A", "B", "C"] as const).map((w, i) => ({ say: "sending\ndomain", x: 0, y: -8, size: 74, in: [T.a, T.b, T.c][i]! + 16, out: T.wide + [0, 6, 3][i]! + 5, with: w, grow: 215, set: true })),
     { say: "main\ndomain", x: 0, y: -6, size: 54, in: T.off, with: "core", grow: 208, set: true },
     { say: "First reply:", x: 540, y: 480, size: 84, in: T.reply, out: T.off, how: "rise", leave: "rise" },
     { say: "Start free.", x: 540, y: 990, size: 92, in: T.free + 4, how: "rise" },
