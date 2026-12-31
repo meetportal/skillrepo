@@ -11,10 +11,9 @@
 | 0 to 112 | Ek company ki saari emails . . . . spam. | the page comes up, the dots run over the line end, the camera runs with them |
 | 112 to 172 | Cold email . . bhi. Invoice . . bhi. Client ke replies . . bhi. | every entry leads to the same place |
 | 172 to 247 | Kya copy kharab thi? Nahi. | large question, very small answer |
-| 247 to 321 | Kya list kharab thi? Nahi. | small question, the answer fills the measure |
-| 321 to 366 | Sach yeh hai: | the dark field |
-| 366 to 457 | Sab kuch ek hi domain se jaa raha tha: | one solid block, everything in it, no paragraph |
-| 457 to 533 | **signature**: Alag domains. | every "cold email" leaves the block, holes stay behind, and lands as three paragraphs on light paper; the colour turns on the edge of the field |
-| 533 to 617 | Main domain, sirf apne kaam ke liye. | what is left closes up and has room |
-| 617 to 704 | Yeh setup . . . . Mailinfra | the dots lead somewhere else now |
-| 704 to 840 | Free start . . mailinfra.co / Paise . . . jab kaam kare. | the longest row of dots in the film stands before the money |
+| 247 to 323 | Kya list kharab thi? Nahi. | small question, the answer fills the measure |
+| 323 to 457 | Sach yeh hai: Sab kuch **ek hi domain** se jaa raha tha: | the dark field; then everything that was sent floods in, one solid block |
+| 457 to 532 | **signature**: Cold email ke liye alag domains. | every "cold email" leaves the block and lands in three columns on light paper; the colour turns on the edge of the field, and calms to ink |
+| 532 to 618 | **Main domain** sirf apne kaam ke liye: | the same place, "domain" stands where it stood; what belongs there never moved |
+| 618 to 688 | Yeh setup . . . . / . . Mailinfra | the dots that led to spam lead somewhere else now |
+| 688 to 840 | Free mein start . . mailinfra.co / Paise tab, . . . . jab kaam kare. | the longest row of dots in the film stands before the money |
