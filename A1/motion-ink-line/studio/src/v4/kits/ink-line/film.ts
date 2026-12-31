@@ -105,9 +105,9 @@ export const endOf = (film: Film, id: string): [number, number] => { const l = r
 const even = (s: Stroke, n: number, marks: [number, number][] = []) => {
   const c = [0]; for (let i = 1; i < s.x.length; i++) c.push(c[i - 1]! + Math.hypot(s.x[i]! - s.x[i - 1]!, s.y[i]! - s.y[i - 1]!));
   const all = [[0, 0], ...marks, [1, 1]] as [number, number][], bend = (u: number) => { for (let q = 1; q < all.length; q++) if (u <= all[q]![0]) return mix(all[q - 1]![1], all[q]![1], (u - all[q - 1]![0]) / (all[q]![0] - all[q - 1]![0] || 1)); return 1; };
-  const L = c[c.length - 1]! || 1, x: number[] = [], y: number[] = [], w: number[] = [];
-  for (let k = 0, i = 1; k < n; k++) { const d = L * bend(k / (n - 1)); while (i < c.length - 1 && c[i]! < d) i++; const u = clamp((d - c[i - 1]!) / (c[i]! - c[i - 1]! || 1)); x.push(mix(s.x[i - 1]!, s.x[i]!, u)); y.push(mix(s.y[i - 1]!, s.y[i]!, u)); w.push(s.up[i] && u > 0.02 && u < 0.98 ? 0 : mix(s.w[i - 1]!, s.w[i]!, u)); }
-  return { x, y, w, L };
+  const L = c[c.length - 1]! || 1, x: number[] = [], y: number[] = [], w: number[] = [], dry: number[] = [];
+  for (let k = 0, i = 1; k < n; k++) { const d = L * bend(k / (n - 1)); while (i < c.length - 1 && c[i]! < d) i++; const u = clamp((d - c[i - 1]!) / (c[i]! - c[i - 1]! || 1)); x.push(mix(s.x[i - 1]!, s.x[i]!, u)); y.push(mix(s.y[i - 1]!, s.y[i]!, u)); w.push(s.up[i] && u > 0.02 && u < 0.98 ? 0 : mix(s.w[i - 1]!, s.w[i]!, u)); dry.push(s.dry[i]!); }
+  return { x, y, w, L, dry };
 };
 /** Moving mean along the line, for a thread without knees. */
 const calmed = (v: number[], r: number) => { if (r < 1) return v; let o = v; for (let k = 0; k < 2; k++) { const s = [0]; o.forEach((q, i) => s.push(s[i]! + q)); const n = o.length; o = o.map((_, i) => { const m = Math.min(r, i, n - 1 - i); return (s[i + m + 1]! - s[i - m]!) / (2 * m + 1); }); } return o; };
@@ -143,7 +143,7 @@ export const seen = (film: Film, id: string, f: number): Seen | null => {
     const A = k ? evenOf(list[k - 1]!, target(list[k - 1]!), list[k - 1]!.match) : evenOf(m, () => s), B = evenOf(b, target(b), b.match), t = (CURVES[b.curve ?? (b.how === "pull" ? "hand" : "glide")])(f, b.at, len);
     if (t >= 1) { const e = target(b)(), q = e.x.length; return cut({ ...e, age: new Array(q).fill(f - b.at - len * 0.6), from: 0, to: q - 1 }, m, f, e.t); }
     const q = morph(A, B, t, b.how ?? "glide"), c = q.x.length, h = q.x.map((_, i) => { const j = Math.max(1, i); return Math.atan2(q.y[j]! - q.y[j - 1]!, q.x[j]! - q.x[j - 1]!); });
-    return { ...q, up: q.w.map((v, i) => i > 0 && v < 0.4), h, age: new Array(c).fill(mix(30, 6, Math.sin(Math.PI * t))), slow: new Array(c).fill(0.4), dry: new Array(c).fill(0), from: 0, to: c - 1 };
+    return { ...q, up: q.w.map((v, i) => i > 0 && v < 0.4), h, age: new Array(c).fill(mix(k ? 30 : 60, 6, Math.sin(Math.PI * t))), slow: new Array(c).fill(0.4), /* the brush fills again while the line moves, so nothing jumps */ dry: A.dry.map((v) => v * clamp(1 - t * 2.5)), from: 0, to: c - 1 };
   }
   let to = n - 1; if (f < r.end) { let a = 0, b = n - 1; while (b - a > 1) { const c = (a + b) >> 1; if (r.when[c]! <= f) a = c; else b = c; } const u = clamp((f - r.when[a]!) / (r.when[b]! - r.when[a]! || 1)); to = s.up[b] ? a : a + u; }
   return cut({ x: s.x, y: s.y, w: s.w, up: s.up, h: s.h, slow: s.slow, dry: s.dry, age: r.when.map((v) => f - v), from: 0, to }, m, f, s.t);
