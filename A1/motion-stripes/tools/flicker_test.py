@@ -98,7 +98,7 @@ def measure(ideal, seen, small, width, shifts, pair):
     # Phase step of harmonics 1, 3, 5 from frame to frame; a held frame adds copies at step + k.
     window = np.outer(np.hanning(480), np.hanning(270))
     ways, power = [0, 0], []
-    for h in (1, 3, 5):
+    for h in (h for h in (1, 3, 5) if h == 1 or h < width / 4):  # finer ones do not exist at 270 px
         z = np.tensordot(luma, window / window.sum() * np.exp(1j * np.pi * h * small / width), 2)
         step = np.angle(np.mean(z[1:] * z[:-1].conj())) / (2 * np.pi)
         power.append((np.mean(np.abs(z) ** 2), step))
@@ -137,7 +137,8 @@ def main():
             rows.append(dict(pair=name, width=width, speed=speed,
                              **measure(*clip, small, width, shifts, PAIRS[name])))
             if opt.every:
-                print(*(f"{k}={v:.2f}" if isinstance(v, float) else f"{k}={v}" for k, v in rows[-1].items()), flush=True)
+                print(*(f"{k}={v if isinstance(v, (str, int)) else round(float(v or 0), 2)}"
+                        for k, v in rows[-1].items()), flush=True)
 
     def show(label, some, keys):
         """Print and return the worst value of each key."""
