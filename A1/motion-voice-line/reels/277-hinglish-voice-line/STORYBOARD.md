@@ -16,12 +16,12 @@
 | 123 | seedha spam mein | the line stands up and drops through his field, which floods up round "spam" |
 | 160 | (gasp) | everything snaps back, his field sinks to a strip: "Kya?" |
 | 194 | main domain se bhej rahi hai na | the field is up again, "Main domain?" |
-| 262 | (silence) | nothing moves. Then, on her line: "haan." |
+| 262 | (silence) | no voice; his field only comes slowly nearer. Then, on her line: "haan." |
 | 305 | Simple hai | the field sinks, her line comes down with it and uncovers the words |
 | 336 | Alag sending domains le | her line parts into two, "Alag." stands in the space between cold email and main domain |
 | 388 | inboxes ko dheere dheere warm up kar | a hair thin line, "inbox"; with each "dheere" it gets thicker and bolder, and it moves with his voice now |
 | 472 | main toh Mailinfra use karta hoon | the edge of his voice rises through the name and turns it from green to pale |
-| 533 | setup sab wahi kar dete hain | he lifts her one line into three, one for each beat: domains, inboxes, warm-up; they come together again |
+| 533 | setup sab wahi kar dete hain | he lifts her one line into three, one for each beat: domains, inboxes, warm-up; then his field rises over all three and takes them on; what is left is one line |
 | 604 | (she hums, upward) | the first picture again, one word different: "Reply aaya!" |
 | 634 | Haha, bola tha na | **signature:** he laughs, and her line laughs in the same wave |
 | 696 | Free mein start kar | a picture of its own, both lines still in step |
