@@ -1,0 +1,116 @@
+import { Film, Item, Key, addFace, barWord, fit, layout } from "../kits/two-inks";
+import shoulders from "../kits/two-inks/shoulders.json";
+
+/** Fit nahi hua. Ink b is the picture with its stems missing, ink a is what people put into it: one huge slab, or five plain bars, one after the other. */
+addFace("shoulders", shoulders);
+const F = { font: "shoulders", wght: 900 }, K = { ...F, track: 0.004 };
+const V = {
+  picture: 24, bas: 46, poora: 68, log: 98, pehla: 111, force: 140, lagate: 158, main: 183, domain: 194, poori: 214, list: 226, fit: 251, nahi: 259, hua: 273,
+  sahi: 305, tareeka: 315, one: 338, piece: 349, alag: 365, sending: 377, domains: 388, two: 415, roz: 438, thoda: 455, warm: 467, three: 493, daily: 515, limit: 529,
+  last: 553, last2: 569, reply: 603, yeh: 658, puzzle: 667, brand: 689, jodta: 702, free: 728, start: 743, karo: 751, paise: 768, tab: 779, jab: 800, kare: 817, end: 832,
+};
+const X0 = 74, BASE = 1120, XH = 560, W = barWord("reply", { bar: 84, width: 190, gap: 22, xh: XH }), TOP = BASE - XH;
+const ox = X0 - 540, oy = BASE - 840;          // the plate turns about the middle of its word
+const cx = W.bars.map((b) => X0 + b.x);
+// the name: five of its stems are the same five bars
+const NY = 760, NS = fit("Mailinfra", 932, 600, K), name = layout("Mailinfra", { ...K, size: NS }), NX = X0 - name.x0;
+const stem = [2, 3, 4, 5, 7].map((i) => name.glyphs[i]!), sw = (name.glyphs[3]!.x1 - name.glyphs[3]!.x0), sh = name.xh;
+const sx = stem.map((g) => NX + g.x0 + sw / 2);
+const GO = V.yeh + 2, h1 = 120, h2 = [190, 262, 334];
+const big = (say: string, w: number, max = 600) => fit(say, w, max, K);
+const both = (say: string, x: number, y: number, size: number, from: number, out: number, extra: Partial<Item> = {}): Item =>
+  ({ ink: "both", kind: "word", say, align: "l", x, y, size, lead: 0.9, show: [from, out + 1], wipe: [{ at: from, len: 13 }, { at: out - 8, len: 8, out: true }], ...extra }) as Item;
+const cutAt = V.fit - 2, clear = V.sahi - 10;
+
+// "fit nahi hua.": both plates print all of it, further apart with every word
+const miss: [string, number, number, number, number, number][] = [["fit", V.fit, 80, 596, 11, 7], ["nahi", V.nahi, 150, 944, 17, 11], ["hua.", V.hua, 224, 1292, 26, 16]];
+const missed = miss.flatMap(([say, at, x, y, dx, dy]): Item[] => (["a", "b"] as const).map((ink, i) => { const e = i ? 1 : -1; return {
+  ink, kind: "word", say, align: "l", x: x + e * (dx + 90), y: y + e * dy, size: 430, set: true, show: [at - 3, clear + 14],
+  keys: [{ at: at - 3, x: x + e * dx, len: 8, curve: "soft" }, { at: clear + (i ? 2 : 0), x: e * 1300, len: 12, curve: "leave" }] } as Item; }));
+const bars: Item[] = cx.map((x, i) => {
+  const at = [V.one, V.piece, V.alag, V.sending, V.domains][i]!;
+  const k: Key[] = [{ at: at - 9, x, len: 15 }];
+  [V.roz, V.thoda, V.warm].forEach((t, j) => k.push({ at: t - 4 + i * 2, h: h2[j]!, y: BASE - h2[j]! / 2, len: 10 }));
+  k.push({ at: V.limit - 9, h: XH, y: TOP + XH / 2, len: 10, curve: "leave" });
+  k.push({ at: GO + i * 2, x: sx[i]!, y: NY - sh / 2, w: sw, h: sh, len: 24 });
+  return { id: `bar${i}`, ink: "a", kind: "box", x: 1140, y: BASE - h1 / 2, w: W.bar, h: h1, show: [at - 9, V.end], keys: k };
+});
+const FL = 1520, floorUp = V.one - 24;
+
+export const film: Film = {
+  id: "269-hinglish-two-inks",
+  frames: V.end,
+  look: { paper: "#F5EFE2", a: "#E85D2A", b: "#2C6BDD", both: "#211B36", ...K },
+  items: [
+    // 1 the picture, without its stems; every push moves it further out of place
+    { id: "key", ink: "b", kind: "box", w: 0, h: 0, x: 540, y: 1010, show: [0, cutAt], set: true, keys: [
+      { at: 0, y: 840, len: 15, curve: "soft" },
+      { at: V.pehla, x: 500, rot: -1.5, len: 8, curve: "soft" }, { at: V.force, x: 430, y: 930, rot: -4, len: 8, curve: "soft" }, { at: V.lagate + 4, x: 380, y: 1020, rot: -8, len: 9, curve: "soft" },
+      { at: V.poori - 4, x: 470, y: 1400, rot: -13, len: 20, curve: "hand" }] },
+    { ink: "b", kind: "path", d: W.rest, on: "key", x: ox, y: oy, show: [0, cutAt], set: true },
+    both("inbox ki\npicture", X0, 396, 152, 0, V.bas - 1, { wipe: [{ at: -9, len: 14 }, { at: V.bas - 9, len: 8, out: true }] }),
+    both("bas poora\nkarna hai.", X0, 396, 152, V.bas - 1, V.log + 7, { last: 90 }),
+    // 2 one slab, pushed in three times, then over everything
+    { id: "slab", ink: "a", kind: "box", x: 1640, y: 900, w: 1100, h: 1300, show: [58, cutAt], keys: [
+      { at: 60, x: 1590, len: 14 }, { at: V.log - 8, x: 1680, len: 9, curve: "soft" },
+      { at: V.log + 1, x: 1230, len: 12, curve: "leave" }, { at: V.pehla + 1, x: 1340, len: 9, curve: "soft" },
+      { at: V.force - 10, x: 940, len: 11, curve: "leave" }, { at: V.force + 2, x: 1000, len: 8, curve: "soft" },
+      { at: V.lagate - 6, x: 560, len: 11, curve: "leave" }, { at: V.poori - 4, x: 540, y: 960, w: 1500, h: 2300, len: 20, curve: "hand" }] },
+    // the word lies still and the slab uncovers it, a little more with every push
+    { ink: "a", kind: "word", say: "zabardasti", cut: true, align: "l", x: X0, y: 440, size: big("zabardasti", 932), show: [V.log, V.main - 1], last: 155, wipe: { at: V.main - 8, len: 7, out: true } },
+    { ink: "a", kind: "word", say: "main domain", cut: true, align: "l", x: X0, y: 440, size: big("main domain", 932), show: [V.main - 2, cutAt], wipe: { at: V.main - 2, len: 15 }, last: 205 },
+    { ink: "a", kind: "word", say: "poori list", cut: true, align: "l", x: X0, y: 740, size: big("poori list", 932), show: [V.poori, cutAt], wipe: { at: V.poori, len: 16 }, last: 232 },
+    // 3 it does not fit, and nobody corrects it
+    ...missed,
+    // 4 what the bars stand on, and which turn it is
+    both("sahi\ntareeka?", X0, 560, big("tareeka?", 700), V.sahi - 2, V.alag - 4, { wipe: [{ at: V.sahi - 2, len: 20, from: "top" }, { at: V.alag - 12, len: 8, out: true }], last: 322 }),
+    { id: "floor", ink: "b", kind: "box", x: 540, y: 2320, w: 1080, h: 800, show: [floorUp, V.last2 + 18], keys: [{ at: floorUp, y: FL, len: 22 }, { at: V.last2 + 5, y: 2330, len: 12, curve: "leave" }] },
+    ...([["pehla", V.one, V.two], ["doosra", V.two, V.three], ["teesra", V.three, V.last - 5], ["aakhri", V.last - 5, V.last2 + 14]] as [string, number, number][]).map(([say, at, to], i): Item =>
+      ({ ink: "b", kind: "word", say, cut: true, on: "floor", align: "l", x: X0 - 540, y: BASE + 152 - FL, size: 150, show: [at - 2, to - 1], wipe: i < 3 ? [{ at: at - 2, len: 11 }, { at: to - 9, len: 7, out: true }] : [{ at: at - 2, len: 11 }] })),
+    ...bars,
+    both("alag\ndomains", X0, 560, big("domains", 740), V.alag - 2, V.roz - 6, { last: 400, wipe: [{ at: V.alag - 2, len: 26, from: "top" }, { at: V.roz - 14, len: 8, out: true }] }),
+    both("roz thoda", X0, 484, big("roz thoda", 848 + 84), V.roz - 2, V.daily - 6, { last: 466, wipe: [{ at: V.roz - 2, len: 20 }, { at: V.daily - 14, len: 8, out: true }] }),
+    both("warm-up", X0, 696, big("warm-up", 848 + 84) * 0.8, V.warm - 2, V.daily - 6),
+    // 5 the limit is a line, and the bars stop at it
+    { id: "line", ink: "b", kind: "box", x: 540, y: TOP - 10, w: 0, h: 20, show: [V.daily - 6, V.last2], keys: [{ at: V.daily - 6, w: 932, len: 16 }, { at: V.limit + 1, y: TOP - 19, len: 3, curve: "soft" }, { at: V.limit + 4, y: TOP - 10, len: 6, curve: "soft" }, { at: V.last2 - 10, w: 0, len: 9, curve: "leave" }] },
+    both("daily limit", X0, -52, big("daily limit", 932), V.daily - 2, V.last2 - 2, { on: "line", x: X0 - 540, last: 540, wipe: [{ at: V.daily - 2, len: 18 }, { at: V.last2 - 11, len: 9, out: true }] }),
+    // 6 the last plate: the same picture as in the first frame
+    { id: "last", ink: "b", kind: "box", w: 0, h: 0, x: 1700, y: 760, rot: 5, show: [V.last2 - 6, GO + 20], set: true, keys: [
+      { at: V.last2 - 6, x: 716, y: 776, rot: 3, len: 24 }, { at: V.reply - 9, x: 552, y: 828, rot: 0, len: 9 }, { at: V.reply, x: 540, y: 840, len: 5, curve: "snap" },
+      { at: GO - 3, y: -620, len: 15, curve: "leave" }] },
+    { ink: "b", kind: "path", d: W.rest, on: "last", x: ox, y: oy, show: [V.last2 - 6, GO + 20], set: true },
+    // 7 the same five bars stand in the name
+    { id: "name", ink: "b", kind: "word", say: "Mailinfra", align: "l", x: X0, y: NY, size: NS, show: [V.brand - 6, V.end], wipe: { at: V.brand - 6, len: 14 }, last: 700 },
+    ...sx.map((x): Item => ({ ink: "b", kind: "box", cut: true, x, y: NY - (sh - 34) / 2, w: sw, h: sh - 34, show: [V.brand - 6, V.end] })),
+    both("jodta hai.", X0, 940, big("jodta hai.", 560), V.brand + 4, V.free + 4, { last: 715, wipe: [{ at: V.brand + 4, len: 10 }, { at: V.free - 3, len: 7, out: true }] }),
+    // 8 the address is only there when both plates lie right
+    { id: "left", ink: "a", kind: "box", x: -560, y: 1542, w: 1080, h: 900, show: [V.free - 8, V.end], keys: [{ at: V.free - 6, x: 540, len: 20 }, { at: V.kare - 2, y: 1526, len: 6, curve: "snap" }] },
+    { id: "right", ink: "b", kind: "box", x: 1640, y: 1526, w: 1080, h: 900, show: [V.free - 8, V.end], keys: [{ at: V.free - 6, x: 540, len: 20 }] },
+    { ink: "both", kind: "word", say: "mailinfra.co", cut: true, within: ["left", "right"], align: "l", x: X0, y: 1284, size: big("mailinfra.co", 932), show: [V.free, V.end] },
+    both("Free mein start karo.", X0, 880, big("Free mein start karo.", 932), V.free + 4, V.end + 40, { last: 755, wipe: { at: V.free + 4, len: 20 } }),
+    both("Paise tab, jab kaam kare.", X0, 1000, big("Paise tab, jab kaam kare.", 932), V.paise - 1, V.end + 40, { last: 822, wipe: { at: V.paise - 1, len: 30, curve: "hand" } }),
+  ],
+  rest_from: 757,
+  bed: [
+    { from: 0, to: 112, chord: ["A2", "E3", "C4"], db: -38 }, { from: 104, to: 246, chord: ["D2", "A2", "F3"], db: -36, fade: 12, fall: 5 },
+    { from: 312, to: 420, chord: ["F2", "C3", "A3"], db: -39 }, { from: 410, to: 500, chord: ["G2", "D3", "B3"], db: -38 }, { from: 488, to: 566, chord: ["E2", "B2", "G3"], db: -37, fall: 10 },
+    { from: V.reply, to: 672, chord: ["C2", "G2", "E3", "C4"], db: -34, fade: 5 }, { from: 660, to: 736, chord: ["F2", "C3", "A3"], db: -37 }, { from: 722, to: V.end, chord: ["C2", "G2", "E3"], db: -37 },
+  ],
+  sounds: [
+    { f: 1, s: "slide", len: 13, db: -22 }, { f: 13, s: "press", note: "A2", db: -20 }, { f: V.bas, s: "tick", note: "E4", db: -30 },
+    { f: 60, s: "slide", len: 12, db: -28, pan: 0.7 }, { f: 99, s: "slide", len: 12, db: -22, pan: 0.6 }, { f: 111, s: "press", note: "D2", db: -15, pan: 0.4 }, { f: 111, s: "thud", db: -22 },
+    { f: 131, s: "slide", len: 9, db: -21, pan: 0.5 }, { f: V.force, s: "press", note: "D2", db: -13, pan: 0.3 }, { f: V.force, s: "thud", db: -19 },
+    { f: 153, s: "slide", len: 9, db: -20, pan: 0.4 }, { f: 162, s: "press", note: "D2", db: -11 }, { f: 162, s: "thud", db: -16 },
+    { f: V.main, s: "tick", note: "A3", db: -28 }, { f: V.poori - 3, s: "slide", len: 18, db: -17 }, { f: V.poori + 12, s: "deep", note: "D2", db: -16 },
+    { f: V.fit, s: "press", note: "E3", db: -18 }, { f: V.fit + 1, s: "tap", note: "F4", db: -24 }, { f: V.nahi + 1, s: "press", note: "D3", db: -18 }, { f: V.nahi + 2, s: "tap", note: "D#4", db: -24 }, { f: V.hua, s: "press", note: "A2", db: -16 }, { f: V.hua + 2, s: "tap", note: "A#3", db: -22 },
+    { f: clear + 1, s: "peel", len: 12, db: -22 }, { f: floorUp + 2, s: "slide", len: 18, db: -27 }, { f: V.sahi, s: "tick", note: "C5", db: -31 }, { f: floorUp + 17, s: "press", note: "F2", db: -21 },
+    ...["C4", "D4", "E4", "G4", "A4"].flatMap((note, i) => { const f = [V.one, V.piece, V.alag, V.sending, V.domains][i]! + 1; return [{ f, s: "tap", note, db: -17, pan: (i - 2) * 0.2 }, { f: f - 8, s: "slide", len: 8, db: -29, pan: 0.5 }]; }),
+    ...[V.roz, V.thoda, V.warm].flatMap((f, j) => [{ f: f + 1, s: "press", note: ["G2", "A2", "B2"][j]!, db: -20 }, { f: f + 4, s: "tap", note: ["D4", "E4", "G4"][j]!, db: -25 }]),
+    { f: V.daily - 4, s: "slide", len: 14, db: -27 }, { f: V.limit - 8, s: "slide", len: 8, db: -23 }, { f: V.limit + 1, s: "tap", note: "E4", db: -12 }, { f: V.limit + 1, s: "press", note: "E2", db: -15 },
+    { f: V.last, s: "tick", note: "B4", db: -30 }, { f: V.last2 + 6, s: "peel", len: 10, db: -25 }, { f: V.last2 - 2, s: "slide", len: 19, db: -23, pan: 0.5 }, { f: V.reply - 8, s: "slide", len: 8, db: -24 },
+    { f: V.reply + 1, s: "pin", note: "C5", db: -11 }, { f: V.reply + 1, s: "press", note: "C2", db: -11 }, ...["C4", "D4", "E4", "G4", "A4", "C5"].map((note, i) => ({ f: V.reply + 3 + i * 2, s: "pluck", note, db: -20, pan: (i - 2) * 0.2 })),
+    { f: GO - 2, s: "peel", len: 13, db: -21 }, { f: GO + 2, s: "slide", len: 22, db: -24 }, ...["C4", "D4", "E4", "G4", "A4"].map((note, i) => ({ f: GO + 18 + i * 2, s: "tap", note, db: -24 })), { f: V.brand + 12, s: "press", note: "F2", db: -18 },
+    { f: V.free - 5, s: "slide", len: 17, db: -21 }, { f: V.free + 9, s: "press", note: "C2", db: -15 }, { f: V.paise, s: "tick", note: "G4", db: -30 },
+    { f: V.kare, s: "pin", note: "C5", db: -13 }, { f: V.kare, s: "press", note: "C2", db: -18 }, { f: V.kare + 1, s: "pluck", note: "E4", db: -22 },
+  ],
+};

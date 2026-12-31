@@ -3,6 +3,7 @@ import { AbsoluteFill } from "remotion";
 import { Film, Plate, actsOf, rgbs } from "./film";
 
 export * from "./ease";
+export * from "./bars";
 export * from "./film";
 export * from "./type";
 
