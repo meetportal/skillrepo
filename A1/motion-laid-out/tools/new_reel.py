@@ -78,7 +78,7 @@ def main() -> None:
             print(f"this style also reads {extra} from studio/public/vo/{args.id}; see the reference reel for how it was made")
     if (dest / "film.ts").exists():
         (reel_dir / "beats.json").unlink()
-        print("next: write the folds, words and frames into film.ts, run tools/sheet_check.ts on it, then stills; see the skill of this style")
+        print("next: write the things, lays and frames into film.ts, run tools/lay_check.ts on it, then stills; see the skill of this style")
         return
     print("next: write the script, voice it, rewrite the beats in timing.ts and index.tsx, fill beats.json, then run tools/beats.py and tools/build.sh")
 

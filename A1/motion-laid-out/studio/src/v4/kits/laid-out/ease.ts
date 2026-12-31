@@ -14,9 +14,11 @@ export const glide = (f: number, at: number, len = 22) => { const t = lin(f, at,
 export const lift = (f: number, at: number, len = 16) => { const t = lin(f, at, at + len); return t < 0.38 ? 0.46 * Math.pow(t / 0.38, 1.6) : 0.46 + 0.54 * (1 - Math.pow(1 - (t - 0.38) / 0.62, 2.1)); };
 /** Falls: slow start, no landing curve. Stamps, a stub that drops. */
 export const fall = (f: number, at: number, len = 14) => Math.pow(lin(f, at, at + len), 2.1);
-export type Curve = "lift" | "glide" | "soft" | "hand" | "fall" | "cut";
-export const CURVES: Record<Curve, (f: number, at: number, len?: number) => number> = { lift, glide, soft, hand, fall, cut: (f, at) => (f >= at ? 1 : 0) };
+export type Curve = "stop" | "lift" | "glide" | "soft" | "hand" | "fall" | "cut";
+export const CURVES: Record<Curve, (f: number, at: number, len?: number) => number> = { stop: (f, at, len) => stop(f, at, len), lift, glide, soft, hand, fall, cut: (f, at) => (f >= at ? 1 : 0) };
 /** Steady, repeatable chance. */
 export const chance = (n: number, seed = 1) => { const v = Math.sin(n * 127.1 + seed * 311.7) * 43758.5453; return v - Math.floor(v); };
 const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
 export const tint = (a: string, b: string, t: number) => "#" + hex(a).map((v, i) => Math.round(clamp(mix(v, hex(b)[i]!, t), 0, 255)).toString(16).padStart(2, "0")).join("");
+/** Pushed over a table: fast at once, friction takes the speed away evenly, then it lies still. The curve of things that have weight. */
+export const stop = (f: number, at: number, len = 13) => 1 - Math.pow(1 - lin(f, at, at + len), 2.3);

@@ -1,11 +1,11 @@
 import { clamp } from "./ease";
-import aleo from "./aleo.json";
-import besley from "./besley.json";
-import literata from "./literata.json";
+import mona from "./mona.json";
+import archivo from "./archivo.json";
+import encode from "./encode.json";
 
 type Glyph = { o: string; p: number[][]; a: number[] };
 type Face = { upm: number; cap: number; xh: number; wght: number[]; wdth: number[] | null; space: number[]; glyphs: Record<string, Glyph>; kern: Record<string, number[]> };
-const FACES = Object.fromEntries(Object.entries({ besley, literata, aleo }).map(([k, v]) => [k, [v, v]])) as unknown as Record<string, [Face, Face]>;
+const FACES = Object.fromEntries(Object.entries({ mona, archivo, encode }).map(([k, v]) => [k, [v, v]])) as unknown as Record<string, [Face, Face]>;
 /** Add a face made by tools/type_outlines.py under a name of its own. Other kits bring their typefaces this way. */
 export const addFace = (name: string, upright: unknown, italic: unknown = upright) => { FACES[name] = [upright as Face, italic as Face]; };
 
@@ -18,7 +18,7 @@ export type Style = {
   italic?: boolean;
   /** in em; -0.02 for quiet lines, -0.035 to -0.045 for key words */
   track?: number;
-  font?: "besley" | "literata" | "aleo" | (string & {});
+  font?: "mona" | "archivo" | "encode" | (string & {});
   /** extra space in em after a pair, for kerning by eye: { "rd": -0.01 } */
   pairs?: Record<string, number>;
 };
@@ -31,7 +31,7 @@ export const layout = (text: string, s: Style): Line => {
   const key = text + JSON.stringify(s);
   const hit = cache.get(key);
   if (hit) return hit;
-  const face = FACES[s.font ?? "besley"]?.[s.italic ? 1 : 0];
+  const face = FACES[s.font ?? "mona"]?.[s.italic ? 1 : 0];
   if (!face) throw new Error(`no typeface called "${s.font}"; add it with addFace`);
   const wt = clamp(((s.wght ?? 600) - face.wght[0]!) / (face.wght[1]! - face.wght[0]!));
   const wd = face.wdth ? clamp(((s.wdth ?? 100) - face.wdth[0]!) / (face.wdth[1]! - face.wdth[0]!)) : 0;
@@ -88,3 +88,16 @@ export const stopOf = (text: string, s: Style, x: number, y: number, align: "c" 
   return { x: startX(l, x, align) + (g.x0 + g.x1) / 2, y: y - r + s.size * 0.004, r };
 };
 
+
+/** Size, width and spacing of a word whose ink fills a box exactly: the highest letter touches the top, the lowest (baseline, or the tail of a g, p, y, j) the bottom, first and last ink the sides. `drop` is how far tails go below the baseline, `miss` what is left over in px (0 when it fits). */
+export const fitBox = (text: string, w: number, h: number, s: Omit<Style, "size">): { style: Style; line: Line; miss: number; drop: number } => {
+  const face = FACES[s.font ?? "mona"]![0], [lo, hi] = face.wdth ? [face.wdth[0]!, face.wdth[1]!] : [100, 100], one = layout(text, { ...s, size: 1000, wdth: 100 });
+  const tail = one.bottom > 90 ? one.bottom : 0, size = (1000 * h) / (tail - one.top), at = (wdth: number, track: number) => { const style = { ...s, size, wdth, track }, line = layout(text, style); return { style, line, ink: line.x1 - line.x0 }; };
+  const base = s.track ?? -0.02;
+  let a = lo, b = hi;
+  for (let i = 0; i < 26; i++) { const m = (a + b) / 2; if (at(m, base).ink < w) a = m; else b = m; }
+  let r = at((a + b) / 2, base);
+  const n = Math.max(1, [...text].length - 1), track = base + clamp((w - r.ink) / n / size, -0.025, 0.045);
+  r = at(r.style.wdth!, track);
+  return { style: r.style, line: r.line, drop: tail ? r.line.bottom : 0, miss: Math.abs(w - r.ink) < 0.6 ? 0 : w - r.ink };
+};

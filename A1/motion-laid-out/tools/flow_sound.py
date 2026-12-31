@@ -4,7 +4,7 @@
 
 film.json holds "frames", "bed": [{"from", "to", "chord": ["D2","A2","E3"], "db", "bright"}] and
 "sounds": [{"f": frame of contact, "s": name, "db", "note", "len" (frames), "to" (note), "pan"}]
-Names: tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat, and paper: sheet crease land pat stamp tear ink. Level -20 is a clear event, -30 a detail.
+Names: tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat, paper: sheet crease land pat stamp tear ink, and things on a table: set_paper set_wood set_metal set_china set_soft set_stone slide sweep peel. Level -20 is a clear event, -30 a detail.
 Every sound starts on its frame; air is centred on it. Master: -14 LUFS, true peak under -1 dB."""
 import argparse
 import json
@@ -96,6 +96,26 @@ def make(c):
         x = np.linspace(0, 1, int(n * R)); y = noise(n, 900, 7000) * .25 * np.sin(np.pi * x ** .7); m = max(6, int(n * 60))
         for q in range(m):
             k = int(len(x) * (q + .5) / m * .97); e = min(500, len(x) - k); y[k:k + e] += rng.uniform(.5, 1) * rng.standard_normal(e) * np.exp(-np.arange(e) / 70)
+    elif s == "set_paper":   # card on a table: air pressed out, a small flat touch
+        x = t(.16); y = norm(noise(.16, 300, 2600)) * np.exp(-x * 75) + .55 * np.sin(2 * np.pi * (f * x + 6 * (1 - np.exp(-x * 70)) / 70)) * np.exp(-x * 42)
+    elif s == "set_wood":
+        x = t(.2); y = np.sin(2 * np.pi * f * 1.5 * x) * np.exp(-x * 48) + .5 * np.sin(2 * np.pi * f * 3.9 * x) * np.exp(-x * 90) + .3 * norm(noise(.2, 900, 5000)) * np.exp(-x * 260)
+    elif s == "set_metal":
+        x = t(.5); y = .6 * np.sin(2 * np.pi * f * 2 * x) * np.exp(-x * 40) + .32 * np.sin(2 * np.pi * f * 7.1 * x) * np.exp(-x * 26) + .2 * np.sin(2 * np.pi * f * 11.3 * x) * np.exp(-x * 38) + .3 * norm(noise(.5, 2500, 9000)) * np.exp(-x * 320)
+    elif s == "set_china":
+        x = t(.5); y = .8 * np.sin(2 * np.pi * f * 2 * x) * np.exp(-x * 26) + .4 * np.sin(2 * np.pi * f * 5.4 * x) * np.exp(-x * 34) + .25 * norm(noise(.5, 1500, 7000)) * np.exp(-x * 280)
+    elif s == "set_soft":
+        x = t(.14); y = np.sin(2 * np.pi * f * x) * np.exp(-x * 60) + .4 * norm(noise(.14, 200, 1200)) * np.exp(-x * 90)
+    elif s == "set_stone":
+        x = t(.3); y = np.sin(2 * np.pi * (f * x + f * .3 * (1 - np.exp(-x * 60)) / 60)) * np.exp(-x * 30) + .4 * np.sin(2 * np.pi * f * 4.2 * x) * np.exp(-x * 110) + .35 * norm(noise(.3, 700, 4500)) * np.exp(-x * 200)
+    elif s == "slide":   # something flat pushed over the table, slower and slower
+        x = np.linspace(0, 1, int(n * R)); y = noise(n, 500, 3200) * (1 - x) ** 1.6 * np.minimum(1, x * 14) * (.8 + .2 * np.sin(2 * np.pi * 27 * x * n))
+    elif s == "sweep":   # a straight edge takes many things along
+        x = np.linspace(0, 1, int(n * R)); y = noise(n, 400, 3600) * np.sin(np.pi * x ** .8) ** 1.4 * .5; m = max(8, int(n * 34))
+        for q in range(m):
+            k = int(len(x) * (.12 + .7 * (q + rng.uniform(0, .8)) / m)); e = min(900, len(x) - k); y[k:k + e] += rng.uniform(.25, .8) * norm(rng.standard_normal(900))[:e] * np.exp(-np.arange(e) / 110)
+    elif s == "peel":
+        x = np.linspace(0, 1, int(n * R)); y = noise(n, 1200, 8000) * x ** 1.4 * (.6 + .4 * np.sign(np.sin(2 * np.pi * 46 * x * n * (1 + x)))) ; y[-int(.012 * R):] *= np.linspace(1, 0, int(.012 * R))
     elif s == "ink":   # the stamp lets go
         x = t(.09); y = norm(noise(.09, 2200, 9000)) * np.exp(-((x - .03) * 70) ** 2)
     else:
