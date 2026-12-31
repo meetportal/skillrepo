@@ -7,7 +7,7 @@ description: Make a dry, exact brand film (1080x1920, 30 fps, 18 to 28 s) in Rem
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, word times, sheets and code are.
 
-Examples: `reels/266-english-plain-chart` (a reputation climbs in steps, falls in a second and comes back slowly; one chart from the first to the last frame). Starter: `studio/src/v4/starter-plain-chart/` (the temperature of a cup of tea, 19 s, no voice). Kit: `studio/src/v4/kits/plain-chart/`; every part once, with a block to copy: `gallery-sheet.tsx` there.
+Examples: `reels/266-english-plain-chart` (a reputation climbs in steps, falls in a second and comes back slowly; one chart from the first to the last frame), `reels/267-hinglish-plain-chart` (one mad bar is caught by the spam filter, many small ones make the higher tower). Starter: `studio/src/v4/starter-plain-chart/` (the temperature of a cup of tea, 19 s, no voice). Kit: `studio/src/v4/kits/plain-chart/`; every part once, with a block to copy: `gallery-sheet.tsx` there.
 
 ## When to use, and when not
 
@@ -97,13 +97,13 @@ Use each once. The signature needs one of the first six.
 | The air changes | cold, warm | 90 to 150 | `grounds` |
 | The head as a sun or full stop | here, now | 8 | `head`, or a `dots` entry with `r: 46` |
 
-Taken by the example films, do not repeat as a signature: a line that falls off a bar with the view after it to the word "That.", a bar cut in five, "Slow" walking up the line, small mails in growing columns, a hill that climbs over the name and turns its colour (266); a line through the band "just right" while the phone rings (starter). Taken palettes: lilac, bottle green, tangerine, apricot (266); mustard, aubergine, brick (starter).
+Taken by the example films, do not repeat as a signature: a line that falls off a bar with the view after it to the word "That.", a bar cut in five, "Slow" walking up the line, small mails in growing columns, a hill that climbs over the name and turns its colour (266); a bar as a lift for its words, caught by a slab that comes in from the side, small runs that slide into one tower, a name that rises run by run (267); a line through the band "just right" while the phone rings (starter). Taken palettes: lilac, bottle green, tangerine, apricot (266); indigo, coral, shell, soft lilac (267); mustard, aubergine, brick (starter).
 
 ## Six structures
 
 1. **Cliff and way back.** Small steps, one greed, the fall, the long climb; the view opens at the end (266).
 2. **The missed moment.** A line passes the good band while nobody looks (starter).
-3. **One mad bar.** Many equal bars; one breaks the scale and flattens the others; they win in the sum.
+3. **One mad bar.** One bar breaks the scale and is stopped; many equal small ones follow; piled up they stand higher (267).
 4. **Expected and real.** A straight dashed line and what happened. They meet once, by accident.
 5. **Wider and wider.** The same curve, each time with a longer axis: a day, a year, a life. Each range turns the meaning round.
 6. **The timeline that goes on.** One level line, stops with one word each; the last stop is empty and the line goes on.
