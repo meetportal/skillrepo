@@ -28,6 +28,8 @@ export type Ring = Part & {
   sep?: string;
   /** 0 to 1: how much of the ring is set, letter by letter from its beginning. 1 is closed */
   part?: number;
+  /** middle: `part` is set from the first word outwards to both sides, so 0.5 is a clean upper half (default start) */
+  partFrom?: "start" | "middle";
   /** 0 a ring, 1 a straight line through the reading place */
   open?: number;
   /** colour of everything that is not at the reading place; leave out for one colour */
@@ -65,6 +67,7 @@ export type Film = {
   id: string; frames: number; look: Look;
   rings?: Ring[]; bands?: Band[]; ticks?: Ticks[]; hands?: Hand[]; covers?: Cover[]; discs?: Disc[];
   turns?: Turn[]; changes?: Change[]; views?: View[]; says?: Say[];
-  rest_from: number; grounds: [string, number][];
+  rest_from: number; /** colour, from which frame, and over how many frames it comes (default 0, a cut) */
+  grounds: ([string, number] | [string, number, number])[];
   bed?: Record<string, unknown>[]; sounds?: { f: number; s: string; [k: string]: unknown }[]; fx_db?: number; bed_db?: number;
 };

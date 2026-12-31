@@ -2,7 +2,7 @@
  *  bun ../tools/ring_check.ts src/v4/reel<NN>/film.ts      from studio; writes reels/<id>/film.json; exit code 1 if a line starts with FAULT */
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { Film, Reading, Ring, eyeOf, indexOf, inkOf, layout, readAt, rotOf, settingOf, startX, stateOf, styleOf, toScreen } from "../studio/src/v4/kits/type-rings";
+import { Film, Reading, Ring, eyeOf, groundOf, indexOf, inkOf, layout, readAt, rotOf, settingOf, startX, stateOf, styleOf, toScreen } from "../studio/src/v4/kits/type-rings";
 
 const file = process.argv[2];
 if (!file) { console.error("usage: bun ../tools/ring_check.ts src/v4/reel<NN>/film.ts"); process.exit(1); }
@@ -12,7 +12,7 @@ const texts: Record<string, unknown>[] = [];
 const lum = (h: string) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0]! + 0.7152 * c[1]! + 0.0722 * c[2]!; };
 const contrast = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x! + 0.05) / (y! + 0.05); };
 const groundAt = (f: number) => {   // the ground, or the disc that covers the middle of the picture
-  let g = [...film.grounds].reverse().find(([, at]) => f >= at)?.[0] ?? film.look.ground;
+  let g = groundOf(film, f);
   for (const d of film.discs ?? []) { const s = stateOf<{ name: string; r: number }>(film, f, d.name); if (s.on && s.alpha > 0.9 && s.r * eyeOf(film, f).zoom > 1000) g = s.color; }
   return g.startsWith("#") ? g : inkOf(film, g);
 };
@@ -107,13 +107,13 @@ for (const s0 of film.says ?? []) {
 }
 {   // something has to happen in the first 0.4 s
   const look = (f: number) => JSON.stringify([[...indexOf(film).parts.keys()].map((n) => { const p = stateOf<Record<string, unknown> & { name: string }>(film, f, n); return p.on ? [n, +p.rot.toFixed(1), p.at, p.r, p.part, p.open, p.alpha, p.size, p.hole, p.r0, p.color] : n; }), eyeOf(film, f), (film.says ?? []).map((s) => f >= s.in + (s.how === "rise" ? 6 : 0))]);
-  if (look(0) === look(11)) bad.push("nothing moves in the first 12 frames");
+  if (look(0) === look(11)) bad.push("nothing moves in the first 12 frames; for a wheel: { at: 0, ring, by: -24, len: 1, curve: \"cut\" }, { at: 1, ring, to: 0, len: 12 }");
 }
 texts.sort((a, b) => (a.in as number) - (b.in as number));
 console.log("what a viewer can read, in order:");
 for (const t of texts) console.log(`  ${String(t.in).padStart(4)} to ${String(t.out).padStart(4)}  ${t.ring ? `[${t.ring}] ` : ""}${t.say}  (${t.size} px, x ${(t.box as number[])[0]} to ${(t.box as number[])[2]}, y ${(t.box as number[])[1]} to ${(t.box as number[])[3]})`);
 const dir = path.resolve(import.meta.dir, "../reels", film.id);
 mkdirSync(dir, { recursive: true });
-writeFileSync(path.join(dir, "film.json"), JSON.stringify({ id: film.id, frames: film.frames, rest_from: film.rest_from, grounds: film.grounds, texts, bed: film.bed ?? [], sounds: film.sounds ?? [], ...(film.fx_db !== undefined ? { fx_db: film.fx_db } : {}), ...(film.bed_db !== undefined ? { bed_db: film.bed_db } : {}) }, null, 1));
+writeFileSync(path.join(dir, "film.json"), JSON.stringify({ id: film.id, frames: film.frames, rest_from: film.rest_from, grounds: film.grounds.map(([c, at]) => [c, at]), texts, bed: film.bed ?? [], sounds: film.sounds ?? [], ...(film.fx_db !== undefined ? { fx_db: film.fx_db } : {}), ...(film.bed_db !== undefined ? { bed_db: film.bed_db } : {}) }, null, 1));
 console.log([...note.map((q) => "NOTE " + q), ...bad.map((q) => "FAULT " + q)].join("\n") || "rings clean");
 process.exit(bad.length ? 1 : 0);

@@ -2,7 +2,7 @@ import { FC, ReactNode } from "react";
 import { AbsoluteFill, getInputProps } from "remotion";
 import { clamp, leave, lin, soft } from "./ease";
 import type { Band, Cover, Disc, Film, Hand, Ring, Say, Ticks } from "./film";
-import { DEG, drawRing, eyeOf, indexOf, inkOf, rotOf, stateOf, styleOf } from "./rings";
+import { DEG, drawRing, eyeOf, groundOf, indexOf, inkOf, rotOf, stateOf, styleOf } from "./rings";
 import { layout, startX } from "./type";
 
 export * from "./ease";
@@ -134,9 +134,9 @@ export const Parts: FC<P & { only?: string[] }> = ({ film, f, only }) => {
 
 /** The whole picture: ground, everything seen through the view, then the level words of the screen. `under` lies in the world below all parts, `children` in the world above them, `over` on the screen. */
 export const Scene: FC<P & { children?: ReactNode; under?: ReactNode; over?: ReactNode }> = ({ film, f, children, under, over }) => {
-  const e = eyeOf(film, f), ground = [...film.grounds].reverse().find(([, at]) => f >= at)?.[0] ?? film.look.ground;
+  const e = eyeOf(film, f);
   return (
-    <AbsoluteFill style={{ background: ground.startsWith("#") ? ground : inkOf(film, ground) }}>
+    <AbsoluteFill style={{ background: groundOf(film, f) }}>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", overflow: "hidden" }}>
         <g transform={`${e.rot ? `rotate(${e.rot} 540 820) ` : ""}translate(${e.b[0].toFixed(3)} ${e.b[1].toFixed(3)}) scale(${e.zoom.toFixed(6)})`}>{under}<Parts film={film} f={f} />{children}</g>
         {(film.says ?? []).map((s, i) => (s.on === "world" || s.with ? null : <SayOf key={i} film={film} f={f} say={s} />))}

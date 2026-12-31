@@ -100,10 +100,16 @@ export const rotOf = (film: Film, f: number, name: string) => {
   return r;
 };
 
+/** Colour of the ground at frame f. */
+export const groundOf = (film: Film, f: number) => {
+  let c = inkOf(film, film.look.ground);
+  for (const [to, at, len] of film.grounds) if (f >= at) c = len ? tint(c, inkOf(film, to), clamp((f - at) / len)) : inkOf(film, to);
+  return c;
+};
 export const inkOf = (film: Film, c: string | undefined, or = "ink") => { const k = c ?? or; return k.startsWith("#") ? k : (film.look as unknown as Record<string, string>)[k] ?? (() => { throw new Error(`no colour called "${k}" in look`); })(); };
 const NUM = ["r", "size", "part", "open", "alpha", "w", "from", "r0", "r1"] as const;
 /** A part as it stands at frame f: all changes applied, colours as hex, `on` false when it is not shown. */
-export const stateOf = <T extends { name: string }>(film: Film, f: number, name: string): T & { rot: number; on: boolean; kind: Kind; at: XY; alpha: number; color: string } => {
+export const stateOf = <T extends { name: string } = { name: string; r: number; size: number; part: number; open: number; w: number }>(film: Film, f: number, name: string): T & { rot: number; on: boolean; kind: Kind; at: XY; alpha: number; color: string } => {
   const e = indexOf(film).parts.get(name);
   if (!e) throw new Error(`no part called "${name}"`);
   const s: Record<string, unknown> = { alpha: 1, ...e.part, kind: e.kind, at: e.part.at ?? [0, 0], rot: rotOf(film, f, name) };
@@ -215,7 +221,7 @@ export const drawRing = (film: Film, f: number, name: string): Drawn[] => {
   const end = 360 * r.part;
   const one = (line: Line, angle: number, color: string, lit: number, key: string, word?: Word) => {
     const a0 = angle + r.rot * s.sign, bent = r.bent ?? false;
-    const inPart = (ga: number) => r.part >= 0.9999 || mod(ga - s.begin, 360) < end;
+    const inPart = (ga: number) => r.part >= 0.9999 || (r.partFrom === "middle" ? Math.abs(off(ga)) < end / 2 : mod(ga - s.begin, 360) < end);
     const c = (line.x0 + line.x1) / 2;
     if (!round(r)) {
       if (!inPart(angle)) return;
@@ -245,7 +251,7 @@ export const drawRing = (film: Film, f: number, name: string): Drawn[] => {
       return [p[0] + x * Math.cos(a) - y * Math.sin(a), p[1] + x * Math.sin(a) + y * Math.cos(a)];
     };
     if (still) {
-      const k = `${name}|${r.r.toFixed(3)}|${r.size.toFixed(3)}|${key}|${whole ? 1 : r.part.toFixed(4)}`;
+      const k = `${name}|${r.r.toFixed(3)}|${r.size.toFixed(3)}|${key}|${whole ? 1 : r.part.toFixed(4)}${r.partFrom ?? ""}`;
       let d = paths.get(k);
       if (d === undefined) { d = build(0); if (paths.size > 3000) paths.clear(); paths.set(k, d); }
       if (d) out.push({ key, d, turn: a0 * s.sign, color, lit, word });
@@ -310,7 +316,7 @@ export const readAt = (film: Film, f: number, name: string): Reading | null => {
   const p0 = toScreen(eye, readPoint(film, f, name)), e1 = eyeOf(film, f + 1), p1 = toScreen(e1, readPoint(film, f + 1, name));
   const speed = Math.abs(rotOf(film, f + 1, name) - r.rot) * DEG * (r.r + (round(r) ? 0 : 200)) * eye.zoom + Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) + Math.abs(e1.zoom / eye.zoom - 1) * 300;
   const l = best.word!.line, inset = (l.x1 - l.x0 + (l.glyphs.length - 1) * s.extra) / 2 / s.mid / DEG;
-  return { say: best.word!.say, off: o, tilt: (r.open > 0.99 ? 0 : o * s.sign) + eye.rot, speed, size: r.size * eye.zoom, box, lit: best.lit, whole: r.part >= 0.9999 || (mod(best.word!.angle - inset - s.begin, 360) < 360 * r.part && mod(best.word!.angle + inset - s.begin, 360) < 360 * r.part), arc: round(r) && !r.flat && r.open < 0.5 ? 2 * inset : 0 };
+  return { say: best.word!.say, off: o, tilt: (r.open > 0.99 ? 0 : o * s.sign) + eye.rot, speed, size: r.size * eye.zoom, box, lit: best.lit, whole: r.part >= 0.9999 || (r.partFrom === "middle" ? Math.abs(off(best.word!.angle)) + inset < 180 * r.part : mod(best.word!.angle - inset - s.begin, 360) < 360 * r.part && mod(best.word!.angle + inset - s.begin, 360) < 360 * r.part), arc: round(r) && !r.flat && r.open < 0.5 ? 2 * inset : 0 };
 };
 
 // ---- small helpers for film.ts -------------------------------------------------------------------------------------------------------------
