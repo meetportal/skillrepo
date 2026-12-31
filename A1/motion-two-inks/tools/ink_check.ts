@@ -59,7 +59,8 @@ for (const it of film.items.filter((i): i is Word | Shared => i.kind === "word" 
     const acts = pull(f), vs = edge.map(([x0, y0, x1, y1]) => { const p = apply(m, x0!, y0!), q = apply(m, x1!, y1!); return C[inkAt(acts, p[0], p[1])]![inkAt(acts, q[0], q[1])]!; });
     const share = vs.filter((v) => v >= 2.4).length / vs.length;
     if (share > best) { best = share; bestAt = f; }
-    if (share < 0.93) continue;
+    const pa = plateOf(film, "a", f), pb = plateOf(film, "b", f), slip = it.kind === "word" && it.ink === "both" ? Math.hypot(pa[4] - pb[4], pa[5] - pb[5]) : 0;
+    if (share < (slip > 3 ? 0.55 : 0.93)) continue; // out of register each edge is double: the overlap still carries the word
     low = Math.min(low, [...vs].sort((p, q) => p - q)[Math.floor(vs.length * 0.1)]!);
     const last = runs[runs.length - 1], size = Math.round(it.size * s), b = box.map(Math.round), free = (q: number[]) => Math.min(q[0]! - 70, 1010 - q[2]!, q[1]! - 270, 1300 - q[3]!);
     if (last && last.b >= f - 2) { last.b = f; if (free(b) > Math.min(0, free(last.box))) last.box = b; last.size = Math.max(last.size, size); } else runs.push({ a: f, b: f, box: b, size });

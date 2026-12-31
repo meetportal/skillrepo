@@ -16,10 +16,10 @@ export const film: Film = {
       { at: 14, x: 551, y: 603, len: 4, curve: "soft" }, { at: 18, x: 540, y: 610, len: 12 }, { at: 34, x: 551, y: 603, len: 4, curve: "soft" }, { at: 38, x: 540, y: 610, len: 12 },
       { at: V.left - 9, x: 705, y: 500, s: 0.86, len: 16, curve: "soft" }, { at: V.right - 2, x: 680, y: Y, s: 1, r: 440, len: 26 },
       { at: V.one - 11, x: 800, y: 1600, r: G, len: 24 }, { at: V.sends + 26, x: 540, y: Y, r: 450, len: 34, curve: "hand" },
-      { at: V.fresh - 10, y: 2060, r: 600, len: 26 }, { at: V.few - 12, x: 860, y: 1170, r: R, len: 24 }, { at: 512, x: 830, y: Y, len: 18 }] },
+      { at: V.fresh - 12, y: 2060, r: 600, len: 22 }, { at: V.few - 12, x: 860, y: 1170, r: R, len: 24 }, { at: 512, x: 830, y: Y, len: 18 }] },
     { ink: "b", kind: "word", say: "inbox", cut: true, on: "inbox", y: 56, size: fit("inbox", 590, 600, K), show: [0, 124], wipe: { at: V.right - 5, len: 8, out: true } },
     { ink: "b", kind: "word", say: "is swiping", cut: true, on: "inbox", y: 184, size: 104, show: [V.swiping - 12, 84], wipe: [{ at: V.swiping - 12, len: 14 }, { at: V.left - 9, len: 7, out: true }] },
-    { ink: "b", kind: "word", say: "no,\nthanks.", cut: true, on: "inbox", x: -10, y: -20, size: 206, show: [V.gone - 2, V.fresh + 10] },
+    { ink: "b", kind: "word", say: "no,\nthanks.", cut: true, on: "inbox", x: -10, y: -20, size: 206, show: [V.gone - 2, V.fresh + 14] },
     // 2 left
     { ink: "a", kind: "disc", x: 540, y: 1240, r: 120, show: [0, 34], keys: [{ at: 0, y: 1090, len: 9, curve: "soft" }, { at: 14, x: -180, y: 1170, len: 16, curve: "soft" }] },
     { ink: "a", kind: "disc", x: 540, y: 2060, r: 120, show: [18, 54], keys: [{ at: 19, y: 1090, len: 13, curve: "soft" }, { at: 34, x: -180, y: 1170, len: 16, curve: "soft" }] },
@@ -27,7 +27,7 @@ export const film: Film = {
     { ink: "a", kind: "word", say: "spam", cut: true, on: "first", y: 64, size: 206, show: [V.left - 1, 124], wipe: { at: V.left - 1, len: 11 } },
     // 3 right
     { id: "second", ink: "a", kind: "disc", x: -460, y: Y, r: 440, show: [V.right - 6, V.every + 1], keys: [{ at: V.right - 4, x: 400, len: 26 }, { at: V.one - 11, x: 430, y: 640, r: 375, len: 22 }, { at: V.sends, x: 540, y: 900, r: 1480, len: 22, curve: "hand" }] },
-    { ink: "both", kind: "word", say: "trusted", cut: true, within: "second", x: 540, y: 864, size: fit("trusted", 500, 400, K), show: [V.right + 14, V.one - 8], wipe: { at: V.right + 14, len: 16 } },
+    { ink: "both", kind: "word", say: "trusted", cut: true, within: "second", x: 540, y: 864, size: fit("trusted", 470, 400, K), show: [V.right + 14, V.one - 8], wipe: { at: V.right + 14, len: 16 } },
     // 4 one, then everyone
     { ink: "a", kind: "word", say: "one\ndomain", cut: true, on: "second", y: -20, size: 180, show: [V.one - 2, V.sends + 8], wipe: { at: V.one - 2, len: 12 } },
     { id: "flood", ink: "a", kind: "disc", x: 540, y: 900, r: 1480, show: [V.every + 1, V.swipe + 20], keys: [{ at: V.swipe, x: -2000, len: 18, curve: "leave" }] },
@@ -35,10 +35,10 @@ export const film: Film = {
     { ink: "a", kind: "word", say: "on day one", cut: true, on: "flood", y: 336, size: fit("on day one", 930, 600, K), show: [V.day - 2, V.swipe + 20], wipe: { at: V.day - 2, len: 18 } },
     // 5 one disc more with each word, and the last word lies across all three
     ...[V.fresh, V.sending, V.domains].map((at, i) => ({
-      id: `new${i}`, ink: "a" as const, kind: "disc" as const, x: 245 + 295 * i, y: 880, r: 0, show: [at - 8, 531] as [number, number],
-      keys: [{ at: at - 8, r: 175, len: 14, curve: "soft" as const }, { at: V.few - 12, x: -24, y: 1170, r: i === 1 ? R : 165, len: 24 }, { at: V.then, x: 90, len: 14 }, { at: V.then + 16, x: 210, len: 14 }, { at: 512, x: 250, y: Y, len: 18 }],
+      id: `new${i}`, ink: "a" as const, kind: "disc" as const, x: 245 + 295 * i, y: 880, r: 0, show: [at - (i ? 8 : 1), 531] as [number, number],
+      keys: [{ at: at - (i ? 8 : 1), r: 175, len: 14, curve: "soft" as const }, { at: V.few - 12, x: -24, y: 1170, r: i === 1 ? R : 165, len: 24 }, { at: V.then, x: 90, len: 14 }, { at: V.then + 16, x: 210, len: 14 }, { at: 512, x: 250, y: Y, len: 18 }],
     })),
-    { ink: "b", kind: "word", say: "new sending", x: 540, y: 620, size: fit("new sending", 900, 400, K), show: [V.fresh - 2, V.few - 4], wipe: [{ at: V.fresh - 2, len: 20 }, { at: V.few - 15, len: 7, out: true }] },
+    { ink: "both", kind: "word", say: "new sending", x: 540, y: 620, size: fit("new sending", 900, 400, K), show: [V.fresh - 2, V.few - 4], wipe: [{ at: V.fresh - 2, len: 20 }, { at: V.few - 15, len: 7, out: true }] },
     { ink: "b", kind: "word", say: "domains", x: 540, y: 955, size: fit("domains", 850, 400, K), show: [V.domains - 2, V.few - 2], wipe: [{ at: V.domains - 2, len: 12 }, { at: V.few - 13, len: 7, out: true }] },
     { ink: "both", kind: "word", say: "just for cold email", x: 540, y: 1190, size: 112, show: [V.just - 4, V.few - 1], wipe: [{ at: V.just - 4, len: 14 }, { at: V.few - 10, len: 7, out: true }] },
     // 6 a sliver of overlap, then more: how far they cover each other is how far they trust
@@ -54,9 +54,9 @@ export const film: Film = {
     { ink: "both", kind: "word", say: "hi.", cut: true, x: 520, y: 1010, size: 380, show: [V.hi, V.brand] },
     // 9 the plates part, each keeps its "hi."; the name comes into register
     ...(["a", "b"] as const).map((ink, i) => ({ id: ["sender", "reader"][i]!, ink, kind: "disc" as const, x: 540, y: Y, r: R, show: [V.brand, V.end] as [number, number],
-      keys: [{ at: V.brand, x: [160, 920][i]!, r: 900, len: 24 }, { at: V.start - 8, x: [110, 970][i]!, len: 24 }, { at: V.again, x: 540, y: 810, r: 512, len: 30 }] })),
+      keys: [{ at: V.brand, x: [160, 920][i]!, r: 900, len: 24 }, { at: V.start - 8, x: [100, 980][i]!, len: 44 }, { at: V.again, x: 540, y: 810, r: 512, len: 30 }] })),
     { ink: "both", kind: "word", say: "hi.", cut: true, x: 520, y: 1010, size: 380, show: [V.brand, V.brand + 8], wipe: { at: V.brand - 1, len: 6, out: true, from: "right", curve: "soft" }, set: true },
-    { ink: "both", kind: "word", say: "Mailinfra", cut: true, x: 540, y: 810, size: fit("Mailinfra", 880, 500, K), show: [V.brand + 9, V.start - 1], wipe: [{ at: V.brand + 9, len: 10 }, { at: V.start - 9, len: 8, out: true }] },
+    { ink: "both", kind: "word", say: "Mailinfra", cut: true, x: 540, y: 810, size: fit("Mailinfra", 830, 500, K), show: [V.brand + 9, V.start - 1], wipe: [{ at: V.brand + 9, len: 10 }, { at: V.start - 9, len: 8, out: true }] },
     { ink: "both", kind: "word", say: "sets up the profile.", cut: true, x: 540, y: 950, size: 98, show: [V.sets - 2, V.start - 1], wipe: [{ at: V.sets - 2, len: 20 }, { at: V.start - 9, len: 8, out: true }] },
     { ink: "both", kind: "word", say: "start free", cut: true, x: 540, y: 590, size: 112, show: [V.start - 1, V.end], wipe: { at: V.start - 1, len: 10 } },
     { ink: "both", kind: "word", say: "mailinfra.co", cut: true, x: 540, y: 800, size: fit("mailinfra.co", 810, 500, K), show: [V.start + 6, V.end], wipe: { at: V.start + 6, len: 13 } },
