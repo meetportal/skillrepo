@@ -115,12 +115,12 @@ const scene = (film: Film, f: number) => {
 /** `step` 2 paints every second pixel on a canvas of half the size. */
 export const paint = (film: Film, f: number, ctx: CanvasRenderingContext2D, step = 1) => {
   S = step; BW = W / S; BH = H / S; BN = BW * BH;
-  const v = ribSpeed(film, f), n = v > 0.12 ? Math.min(S > 1 ? 3 : 6, 2 + Math.ceil(v * 5)) : 1;
+  const v = ribSpeed(film, f), n = v > 0.12 ? Math.min(S > 1 ? 4 : 8, 2 + Math.ceil(v * 5)) : 1, open = v > 0.45 ? 0.8 + Math.min(1, (v - 0.45) * 2) : 0.8;
   let R: Float32Array, G: Float32Array, C: Float32Array;
   if (n === 1) { scene(film, f); R = B!.r; G = B!.g; C = B!.b; }
   else {
     acc ??= new Float32Array(3 * N); acc.fill(0);
-    for (let k = 0; k < n; k++) { scene(film, f + ((k + 0.5) / n - 0.5) * 0.8); const { r, g, b } = B!; for (let i = 0; i < BN; i++) { acc[i]! += r[i]! / n; acc[N + i]! += g[i]! / n; acc[2 * N + i]! += b[i]! / n; } }
+    for (let k = 0; k < n; k++) { scene(film, f + ((k + 0.5) / n - 0.5) * open); const { r, g, b } = B!; for (let i = 0; i < BN; i++) { acc[i]! += r[i]! / n; acc[N + i]! += g[i]! / n; acc[2 * N + i]! += b[i]! / n; } }
     R = acc.subarray(0, N); G = acc.subarray(N, 2 * N); C = acc.subarray(2 * N);
   }
   const img = ctx.createImageData(BW, BH), d = new Uint32Array(img.data.buffer);
