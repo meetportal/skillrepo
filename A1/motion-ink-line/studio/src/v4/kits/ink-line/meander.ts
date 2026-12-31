@@ -7,7 +7,7 @@ import { Form } from "./shapes";
  * `ys`: height of every row; a row begins and ends half way to its neighbours, at the side (x 0 or `w`), so two pieces join without a seam.
  * `rows(ys, w)` round bends; `writing`: how high each row ripples like quick handwriting (px, 0 smooth); `signs`: a row of at signs of this radius, joined, so that a list is a list of addresses; `head`: ends as a head, `[x, y]` where the nose is.
  * `rungs(ys, w)`: the same way with level rows. The sides run where the posts will stand.
- *   { id: "snake", draw: rows(YS, 860), x: 110, y: 0, becomes: [{ at: 300, len: 24, draw: rungs(EVEN, 860), x: 110, y: 0, match: lineUp(rows(YS, 860), rungs(EVEN, 860), turns(YS, 860), turns(EVEN, 860)) }] }
+ *   { id: "snake", at: 10, len: 80, waver: 0, draw: rows(YS, 860), x: 110, y: 0, becomes: [{ at: 300, len: 24, draw: rungs(EVEN, 860), x: 110, y: 0, match: lineUp(rows(YS, 860), rungs(EVEN, 860), turns(YS, 860), turns(EVEN, 860)) }] }
  */
 export type MeanderOptions = { from?: number; count?: number; writing?: number[]; signs?: number[]; head?: [number, number] };
 /** An at sign in one go: the small round, then the large one about it. Radius 1, heading in degrees, y down. */

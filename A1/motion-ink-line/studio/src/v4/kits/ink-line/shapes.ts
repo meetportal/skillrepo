@@ -38,4 +38,4 @@ export const arrow = (w: number): Form => [k(0, 0, -8), k(w, 0, 8, true), k(w * 
 /** A ladder: up one side, down the other, then the rungs from the bottom. Foot at y 0, middle at x 0. */
 export const ladder = (w: number, h: number, n: number): Form => { let d = `M ${-w / 2} 0 L ${-w / 2} ${-h} M ${w / 2} ${-h} L ${w / 2} 0`; for (let i = 0; i < n; i++) { const y = n1((-h * (i + 0.7)) / (n + 0.4)); d += ` M ${-w / 2} ${y} L ${w / 2} ${y}`; } return d; };
 /** Waves that die out to the right: a snake, a voice, a doubt that ends. */
-export const calm = (w: number, h: number, n: number): Form => { const o: Knot[] = []; for (let i = 0; i <= n * 2; i++) { const u = i / (n * 2); o.push(k(w * u, ((i % 2 ? -1 : 1) * h * Math.pow(1 - u, 1.3)) / 2)); } return o; };
+export const calm = (w: number, h: number, n: number): Form => { const o: Knot[] = []; for (let i = 0; i <= n * 2; i++) { const u = i / (n * 2); o.push(k(w * u, ((i % 2 ? -1 : 1) * h * Math.pow(1 - u, 1.3)) / 2, i ? 0 : -58)); } return o; };

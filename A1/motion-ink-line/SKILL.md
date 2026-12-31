@@ -7,7 +7,7 @@ description: Make a brand film (1080x1920, 30 fps, 18 to 28 s) in Remotion in wh
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, word times, notes, sheets and code are.
 
-Examples: `reels/262-english-ink-line` (a gate of two strokes gets one more and is the N of "No."; the roofs of two houses are the M of the name). Starter: `studio/src/v4/starter-ink-line/` (the way home, 18 s). Kit: `studio/src/v4/kits/ink-line/`; every hand, pen and form on one sheet: `gallery.ts` (Commands).
+Examples: `reels/262-english-ink-line` (a gate of two strokes gets one more and is the N of "No."; the roofs of two houses are the M of the name), `reels/263-hinglish-ink-line` (one line is a list, then a snake; the same bends laid level are the rungs of a ladder). Starter: `studio/src/v4/starter-ink-line/` (the way home, 18 s). Kit: `studio/src/v4/kits/ink-line/`; every hand, pen and form on one sheet: `gallery.ts` (Commands).
 
 ## When to use, and when not
 
@@ -83,6 +83,9 @@ Use each once. The signature needs one of the first five.
 | Ground rises | morning, an idea | 24 | a line with a half circle in it |
 | Big thing was small | think again | 24 to 28 | camera zoom 1 to 0.3, next form drawn at world scale |
 | Loops, trying the pen | a nervous start | 24 to 40 | `loops(n, w, h)` |
+| Snake or ladder | the same way, gone otherwise | 24 to 30 | `rows(ys, w)` becomes `rungs(ys, w)` with `lineUp` |
+| Body that swells | it was no list, it is alive | 30 to 50 | `swell: 3` on a long line, `pen: "round"`, `dryBrush: 0.5` |
+| Rows of quick writing | many, the same, no text | 60 to 80 | `rows(ys, w, { writing: [14, 14, 14] })` or `{ signs }` |
 | Waves that calm down | trust, it settles | 40 to 60 | `calm(w, h, n)` |
 | Up or down | the same way, twice | 40 | `ladder(w, h, n)`, `wave(w, h, n)` |
 | Heap | too many of them | 60 to 90 for 15 to 20 | an `envelope` each with `cover`, shorter and shorter `len` |
@@ -90,7 +93,7 @@ Use each once. The signature needs one of the first five.
 | Comes through the gate | an answer | 22 | `move` from `s: 0.01` to 1, `cover: true` |
 | Flourish under the name | signed | 26 to 34 | `flourish(w)`, `underline(w)` |
 
-Taken by the example films, do not repeat as a signature: a gate that becomes "No.", roofs that become an M, a house that folds into a letter (262). Taken palettes: pale sage, walnut, vermilion (262); warm cream, petrol, burnt orange (starter). From the references, never rebuild: a dark blue mark written on grained white paper with close shots of the tip; one orange brush word on grey, written and unwritten; a teal ground with a triangular mark drawn by its strokes; a pencil on brown paper.
+Taken by the example films, do not repeat as a signature: a gate that becomes "No.", roofs that become an M, a house that folds into a letter (262); a snake that is laid level as a ladder, a hook of a question mark taken back so that a full stop is left (263). Taken palettes: pale sage, walnut, vermilion (262); lilac, aubergine, orange (263); warm cream, petrol, burnt orange (starter). From the references, never rebuild: a dark blue mark written on grained white paper with close shots of the tip; one orange brush word on grey, written and unwritten; a teal ground with a triangular mark drawn by its strokes; a pencil on brown paper.
 
 ## Six structures
 
@@ -98,7 +101,7 @@ Taken by the example films, do not repeat as a signature: a gate that becomes "N
 2. **Never lifted.** One line from the first letter to the name; the camera travels with it.
 3. **Two hands.** One writes, the other corrects in its own ink. In the end they write one word together.
 4. **The draft.** The same sentence three times: written, crossed out, better. Each time shorter.
-5. **Up and down.** One way, drawn twice: once it is a fall, once a climb.
+5. **Up and down.** One way, drawn twice: once it is a fall, once a climb (263).
 6. **Signature.** Fragments that seem to be loose strokes; the last one shows that they were a name all the time.
 
 ## Colour, type, sound
@@ -130,8 +133,8 @@ cd A1/motion-ink-line        # from the root of the repository
 python3 -m venv .venv && .venv/bin/pip install -q numpy scipy pillow opencv-python-headless
 export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1)   # again in every new shell; empty: Remotion fetches its own
 
-# every hand, pen and form on one sheet
-(cd studio && SCALE=0.8 node stills.mjs src/v4/kits/ink-line/gallery.ts InkLineGallery /tmp/g 118)
+# every hand, pen and form on one sheet (118), and what turns into what on a second (160, 185, 238)
+(cd studio && SCALE=0.8 node stills.mjs src/v4/kits/ink-line/gallery.ts InkLineGallery /tmp/g 118,160,185,238)
 # new film: a copy of the starter; <NN> is a number of two or three digits, the same everywhere
 .venv/bin/python tools/new_reel.py --from ink-line --id <NN>-english-<slug> --comp <Comp>
 cd studio
@@ -171,7 +174,7 @@ World pixels, y down, the first picture is 0 to 1080 by 0 to 1920. A later pictu
   - `draw`: a form below, any SVG path (each M lifts the pen), or points `[[x, y], ...]` that become one smooth line. `x, y` put its 0,0 there, `s` scales, `waver` 0 ruler to 2 (1). With `from` and no `x, y` it starts exactly where that mark ended (after a `becomes`: where the new line ends; `exit: true` for a word: at its last letter, not at its last dot or bar); with both, the kit draws the link.
   - A body or a path that comes nearer: `swell: 2`, the end twice as heavy as the beginning.
   - Together: `with: "sheet"` fixes a mark to another (moves, turns, grows and rides with it). `cover: true` lets a closed form hide what was drawn before it, as one letter lies on another; the order of the list is the order on the paper. `ride: { on: "road", at, len, from: 0.2, to: 0.4, up: 80 }` sends it along the line of a mark: shares of its way, `up` px above; `tilt: 1` leans with the slope, else it stays level; `curve` as in `move`, default `even`. Before `at` it stands at its own `x, y`, without them at the beginning of the ride. A list of rides takes it from line to line; `move` may change `s` and `rot` meanwhile. `shows: frame` keeps a mark unseen until then.
-  - Both: `len`, `rot` degrees, `pen`, `weight` px, `ink` ("ink", "second", "paper" or a colour), `dryBrush` 0 to 1, `curve` ("pen" or a curve), `wet: false` no shine, `out` frame it is cut, `set: true` not checked, `last` frame of the last spoken word.
+  - Both: `len`, `rot` degrees, `space` (distance of words), `blunt` "start" "end" "both" (no taper where two marks join), `pen`, `weight` px, `ink` ("ink", "second", "paper", a colour, or wet and dry as "#1E0A33/#7C62AA": forms that dry paler stay behind the words), `dryBrush` 0 to 1, `curve` ("pen" or a curve), `wet: false` no shine, `out` frame it is cut, `set: true` not checked, `last` frame of the last spoken word.
 - **becomes**: `[{ at, len, how, write or draw, x, y, size or s, weight, curve, match }]`. `glide` moves each point the short way, for forms that are alike; `thread` turns the line like a string; `pull` straightens it first. **`match`** says which part becomes which: `match: [[shareAt({ draw: ROW }, look, 361), shareAt({ write: "Mailinfra" }, look, 1)]]` lays the part of ROW up to x 361 on the first letter. `shareAt` takes the number of letters for a text, an x for a form. A `becomes` needs its own `x, y`.
 - **move**: `[{ at, len, x, y, rot, s, curve }]` to a new `x, y`, a new `rot` in degrees, and `s` times its drawn size; turns and grows about its own `x, y`; name only what changes. Several marks as one thing: `with`.
 - **back**, **eat**: `{ at, len }`.
@@ -188,6 +191,8 @@ World pixels, y down, the first picture is 0 to 1080 by 0 to 1920. A later pictu
 | `road([[x, y], ...])` | first point | any smooth way |
 | `circle(rx, ry)`, `spiral(r, n)`, `scribble(w, h, n, seed)` | middle | |
 | `loops(n, w, h)`, `wave(w, h, n)`, `calm(w, h, n)` | left | |
+| `rows(ys, w, { from, count, writing, signs, head })`, `rungs(ys, w)` | left, y as in `ys` | one line from side to side; `lineUp(before, after, turns(ys, w), turns(ys2, w))` gives the `match` |
+| `signs(n, r, gap)`, `tongue(l)` | left | at signs of radius r, `gap` from middle to middle; a flick and its fork |
 | `ladder(w, h, rungs)` | foot, middle | |
 | `strike(w, twice)`, `underline(w)`, `flourish(w)`, `tick(w)`, `arrow(w)`, `cross(w, h)` | left (`cross` middle) | |
 
@@ -201,6 +206,7 @@ Others: `<InkFilm film={film} f={f}>` draws all, its children lie above; `<Ink f
 - **A turn that looks like a bird's nest**: too different for `thread` or `pull`. A flat or wavy line into a word: `glide`, half a second at most (`len` 16 to 20): in between it is a scrawl for four to six frames. Else `glide` with `match`, or give both the same path structure (`openLetter` and `envelope`), or let the camera pass in between.
 - **Zoomed out, hair lines vanish.** Draw at world scale: size and weight divided by the zoom. The check warns under 7 px.
 - **A knot of lines is not rubbish**: it must have been neat at first, or nobody knows what it was.
+- **Posts, rungs, bodies** get thin and broken with `brush` when they run up or level: `pen: "round"` with `dryBrush` 0.35 to 0.6.
 - **Two pens at once** look like a plotter. One line grows at a time; small ones may overlap by a few frames.
 - **A link with a hook in it** (`from` with `x, y`): the next form begins behind the end of the last. Start it further on in the direction of travel.
 - **"the last frames are frozen"**: something must still move in the last 20 frames. Set the last small act to end 8 to 12 frames before the end, or let the camera come nearer very slowly over the whole rest (zoom 1 to 1.03, `curve: "even"`).

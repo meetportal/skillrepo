@@ -1,7 +1,7 @@
-!studio/public/vo/*-ink-line/
 .venv/
-node_modules/
 out/
+node_modules/
 reels/starter-ink-line/
 studio/public/vo/*
+!studio/public/vo/*-ink-line/
 studio/public/vo/*/vo.wav
