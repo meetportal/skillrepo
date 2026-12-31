@@ -129,6 +129,9 @@ export const jolt = (base: string, at: [number, number], opt: { power?: number; 
   return { ...b, kind: "heap", slots, cells: undefined };
 };
 
+/** A lay with some things put elsewhere by hand, added to their place: `nudge("mess", { cup: { x: -120, y: 80, rot: 12 } })`. Unlike a move it stays when the next act comes. */
+export const nudge = (base: string, by: Record<string, { x?: number; y?: number; rot?: number }>): Lay => (c) => { const b = c.lay(base); for (const k of Object.keys(by)) if (!b.slots[k]) throw new Error(`nudge: "${k}" is not in "${base}"`); return { ...b, kind: "heap", cells: undefined, slots: Object.fromEntries(Object.entries(b.slots).map(([k, s]) => { const q = by[k]; return [k, q ? { ...s, x: s.x + (q.x ?? 0), y: s.y + (q.y ?? 0), rot: s.rot + (q.rot ?? 0) } : s]; })) }; };
+
 /* ---------- letters out of things: 5 cells high, strokes one cell wide ---------- */
 const ABC: Record<string, string[]> = Object.fromEntries(`A 111 101 111 101 101|B 110 101 110 101 111|C 111 100 100 100 111|D 110 101 101 101 110|E 111 100 111 100 111|F 111 100 111 100 100|G 1111 1000 1011 1001 1111|H 101 101 111 101 101|I 1 1 1 1 1|J 001 001 001 101 111|K 101 101 110 101 101|L 100 100 100 100 111|M 11111 10101 10101 10101 10101|N 1111 1001 1001 1001 1001|O 111 101 101 101 111|P 111 101 111 100 100|Q 1110 1010 1010 1010 1111|R 111 101 110 101 101|S 111 100 111 001 111|T 111 010 010 010 010|U 101 101 101 101 111|V 101 101 101 101 010|W 10101 10101 10101 10101 11111|X 101 101 010 101 101|Y 101 101 111 010 010|Z 111 001 010 100 111|! 1 1 1 0 1|? 111 001 011 000 010|. 0 0 0 0 1|+ 000 010 111 010 000`.split("|").map((v) => { const [k, ...r] = v.split(" "); return [k!, r]; }));
 /** Things gather into letters. Long things (a pencil, a ruler, a key) become the strokes, one cell things fill the corners. Up to four letters; `cell` is worked out from `w`. Things that are not needed stay out. */
