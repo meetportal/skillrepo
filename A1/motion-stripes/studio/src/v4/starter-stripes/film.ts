@@ -3,7 +3,7 @@ import { Film, Style, bundle, intoStems, peak, stems } from "../kits/stripes";
 // A film for a maker of window blinds, 18 s, no voice. Every part of the kit stands in it once.
 const font = "encode", wght = 850;
 const NAME = "Halflight", brand: Style = { font, wght, wdth: 88, size: 196, track: -0.02 };
-const T = { sun: 34, slim: 74, shut: 112, peek: 166, dark: 206, rows: 252, turn: 300, lanes: 352, end: 430 };
+const T = { sun: 34, slim: 74, shut: 112, peek: 166, dark: 206, rows: 252, turn: 300, lanes: 352, end: 414 };
 const uprights = stems(NAME, brand, 540, 840, "c"), lines = uprights.map((_, i) => `s${i}`), grounds = [...uprights.map((_, i) => `g${i}`), "g" + uprights.length];
 const mark = intoStems(uprights, grounds, lines, T.end + 6, 18, 1);
 const wide: Record<string, number> = {};
@@ -28,13 +28,15 @@ export const film: Film = {
   says: [
     { say: "sun", fill: "light", pad: 60, y: 900, size: 330, in: 0, out: T.shut + 40 },
     { say: "Not yet.", x: 90, y: 860, size: 210, in: T.shut + 26, out: T.dark, act: "night" },
-    { say: "Better.", on: "b", side: "mid", x: 540, y: 60, size: 230, in: T.rows, out: T.lanes },
+    { say: "Better.", on: "b", side: "mid", x: 500, y: 60, size: 220, in: T.rows, out: T.lanes },
     { say: "in lanes", on: "ray1", ride: 900, keys: [{ at: T.lanes + 4, ride: 2150, len: 40, curve: "brake" }], size: 86, in: T.lanes + 4, out: T.end },
     { say: NAME, act: "name", x: 540, y: 840, align: "c", size: brand.size, wdth: brand.wdth, track: brand.track, how: "stems", color: "sun", in: T.end + 18 },
     { say: "Blinds, made to measure.", act: "name", x: 540, y: 960, align: "c", size: 60, wght: 600, track: 0, in: T.end + 34 },
   ],
-  marks: [{ kind: "disc", x: 540, y: 1360, r: 0, color: "sun", act: "night", in: T.shut + 40, out: T.dark, keys: [{ at: T.shut + 40, r: 60, len: 12 }] }],
-  rest_from: T.end + 46,
+  marks: [{ kind: "disc", x: 540, y: 1360, r: 0, color: "sun", act: "night", in: T.shut + 40, out: T.dark, keys: [{ at: T.shut + 40, r: 60, len: 12 }] },
+    // the last small thing: the sun comes up below the name
+    { kind: "disc", x: 540, y: 2000, r: 60, color: "sun", act: "name", in: 500, keys: [{ at: 500, y: 1360, len: 38, curve: "brake" }] }],
+  rest_from: T.end + 34,
   bed: [{ from: 0, to: 240, chord: ["D2", "A2", "F#3"], db: -46 }, { from: 230, to: 540, chord: ["G2", "D3", "B3"], db: -46 }],
   sounds: [
     { f: 4, s: "slide", note: "D3", len: 16, db: -22 }, { f: T.sun, s: "slide", note: "A3", len: 20, db: -20 }, { f: T.sun + 18, s: "stop", note: "D3", db: -20 }, { f: T.slim + 13, s: "stop", note: "A3", db: -24 },
