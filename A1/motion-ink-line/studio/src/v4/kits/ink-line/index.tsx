@@ -10,6 +10,8 @@ export const inkOf = (look: Look, ink = "ink"): [string, string] => {
   if (ink === "ink") return [look.ink, look.dry];
   if (ink === "second") { if (!look.second) throw new Error('ink "second" needs look.second'); return [look.second, look.secondDry ?? look.second]; }
   if (ink === "paper") return [look.paper, look.paper];
+  // "#1E0A33/#7559A3": wet and dry of one mark, for forms that shall lie back behind the writing
+  if (/^#[0-9a-f]{6}\/#[0-9a-f]{6}$/i.test(ink)) return ink.split("/") as [string, string];
   if (!/^#[0-9a-f]{6}$/i.test(ink)) throw new Error(`ink "${ink}" is neither "ink", "second", "paper" nor a colour like #3B1D14`);
   return [ink, tint(ink, look.paper, 0.28)];
 };

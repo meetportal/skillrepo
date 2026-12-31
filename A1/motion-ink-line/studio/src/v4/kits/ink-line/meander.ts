@@ -5,11 +5,13 @@ import { Form } from "./shapes";
 /**
  * One line that goes from side to side and down: written rows, a snake or the rungs of a ladder, depending only on how it is laid.
  * `ys`: height of every row; a row begins and ends half way to its neighbours, at the side (x 0 or `w`), so two pieces join without a seam.
- * `rows(ys, w)` round bends; `writing`: how high each row ripples like quick handwriting (px, 0 smooth); `head`: ends as a head, `[x, y]` where the nose is.
+ * `rows(ys, w)` round bends; `writing`: how high each row ripples like quick handwriting (px, 0 smooth); `signs`: a row of at signs of this radius, joined, so that a list is a list of addresses; `head`: ends as a head, `[x, y]` where the nose is.
  * `rungs(ys, w)`: the same way with level rows. The sides run where the posts will stand.
  *   { id: "snake", draw: rows(YS, 860), x: 110, y: 0, becomes: [{ at: 300, len: 24, draw: rungs(EVEN, 860), x: 110, y: 0, match: lineUp(rows(YS, 860), rungs(EVEN, 860), turns(YS, 860), turns(EVEN, 860)) }] }
  */
-export type MeanderOptions = { from?: number; count?: number; writing?: number[]; head?: [number, number] };
+export type MeanderOptions = { from?: number; count?: number; writing?: number[]; signs?: number[]; head?: [number, number] };
+/** An at sign in one go: the small round, then the large one about it. Radius 1, heading in degrees, y down. */
+const SIGN: [number, number, number][] = [[0.34, -0.08, -90], [0, -0.42, 180], [-0.36, 0, 90], [0, 0.36, 0], [0.34, 0, -88], [0.62, 0.36, 0], [1, -0.05, -90], [0, -1, 180], [-1, 0, 90], [0.1, 1, 0]];
 const span = (ys: number[], o: MeanderOptions) => { const a = o.from ?? 0; return { a, b: Math.min(ys.length, a + (o.count ?? ys.length)) }; };
 const between = (ys: number[], i: number) => (i <= 0 ? ys[0]! : i >= ys.length ? ys[ys.length - 1]! : (ys[i - 1]! + ys[i]!) / 2);
 /** The points at the sides where one row turns into the next, for `lineUp`. */
@@ -19,7 +21,11 @@ export const rows = (ys: number[], w: number, o: MeanderOptions = {}): Form => {
   for (let i = a; i < b; i++) {
     const right = i % 2 === 0, y = ys[i]!, X = (u: number) => (right ? u : 1 - u) * w, rip = o.writing?.[i] ?? 0;
     k.push(i === 0 ? { x: X(0), y } : { x: X(0), y: between(ys, i), dir: 90 });
-    if (rip) {
+    const ring = o.signs?.[i] ?? 0;
+    if (ring) {
+      const n = Math.floor((w * 0.9) / (ring * 2.62)), step = (w * 0.9) / n, one = right ? SIGN : [...SIGN].reverse();
+      for (let q = 0; q < n; q++) { const c = w * 0.05 + step * (right ? q + 0.5 : n - q - 0.5); for (const [x, yy, dir] of one) k.push({ x: c + x * ring, y: y + yy * ring, dir: right ? dir : dir + 180 }); }
+    } else if (rip) {
       // words of three to seven strokes with a short flat way between them; heights as chance gives them, the same every time
       const step = Math.max(11, rip * 0.78), room = w * 0.86; let u = w * 0.07, n = i * 17 + 3;
       while (u < room) {
