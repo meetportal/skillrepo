@@ -63,7 +63,7 @@ export const Say: React.FC<{ film: Film; q: SaySpec; g: number; skip: [number, n
 };
 
 /** All of one scene: ground, sheets from back to front with their cuts and says. */
-export const Scene: React.FC<{ film: Film; scene: SceneSpec; f: number; g: number; skip: [number, number][]; place: Place; uid: string; bare?: boolean; ground?: boolean; mask?: boolean; without?: { cut: string; letter: number } }> = ({ film, scene, f, g, skip, place, uid, bare, ground, mask, without }) => {
+export const Scene: React.FC<{ film: Film; scene: SceneSpec; f: number; g: number; skip: [number, number][]; place: Place; uid: string; bare?: boolean; ground?: boolean; mask?: boolean; passing?: boolean; without?: { cut: string; letter: number } }> = ({ film, scene, f, g, skip, place, uid, bare, ground, mask, passing, without }) => {
   const gr = groundAt(scene);
   const flat = gr.flat && (scene.colors ?? []).reduce((c, k) => tint(c, k.color, CURVES.hand(g, k.at, k.len ?? 12)), gr.flat);
   const layer = (on: string | undefined) => {
@@ -76,8 +76,8 @@ export const Scene: React.FC<{ film: Film; scene: SceneSpec; f: number; g: numbe
   return <>
     {(!bare || ground) && (mask ? <rect width={W} height={H} fill="#fff" /> : flat ? <rect width={W} height={H} fill={flat} /> : <World film={film} name={gr.world!} f={f} uid={`${uid}g`} />)}
     {layer(undefined)}
-    {/* small inside a letter (bare), a sheet that reaches an edge of the frame goes on beyond it */}
-    {(scene.sheets ?? []).map((s) => { const b = sheetAt(scene, s, g, skip); if (!b || (bare && (b[0] >= W || b[1] >= H || b[0] + b[2] <= 0 || b[1] + b[3] <= 0))) return null; /* parked beside the frame: not seen in a pass */ const o = s.box ?? [0, 0, W, H], far = bare ? 6000 : 0, l = o[0] <= 0 ? far : 0, t = o[1] === 0 ? far : 0, r = o[0] + o[2] >= W ? far : 0, d = o[1] + o[3] >= H ? far : 0; return <React.Fragment key={s.id}><rect x={b[0] - l} y={b[1] - t} width={b[2] + l + r} height={b[3] + t + d} rx={s.r ?? 0} fill={mask ? "#fff" : s.color} transform={lensTransform(place)} />{layer(s.id)}</React.Fragment>; })}
+    {/* small inside a letter (bare), or while the view flies, a sheet that reaches an edge of the frame goes on beyond it */}
+    {(scene.sheets ?? []).map((s) => { const b = sheetAt(scene, s, g, skip); if (!b || (bare && (b[0] >= W || b[1] >= H || b[0] + b[2] <= 0 || b[1] + b[3] <= 0))) return null; /* parked beside the frame: not seen in a pass */ const o = s.box ?? [0, 0, W, H], still = b[0] === o[0] && b[1] === o[1], far = bare || (passing && still) ? 6000 : 0, l = o[0] <= 0 ? far : 0, t = o[1] === 0 ? far : 0, r = o[0] + o[2] >= W ? far : 0, d = o[1] + o[3] >= H ? far : 0; return <React.Fragment key={s.id}><rect x={b[0] - l} y={b[1] - t} width={b[2] + l + r} height={b[3] + t + d} rx={s.r ?? 0} fill={mask ? "#fff" : s.color} transform={lensTransform(place)} />{layer(s.id)}</React.Fragment>; })}
   </>;
 };
 
@@ -94,5 +94,5 @@ export const Windows: React.FC<{ film: Film; f: number; mask?: boolean; children
     const next: Place = { rot: 0, lens: { x: W / 2, y: H / 2, z: v.next.u, cx: v.next.cx, cy: v.next.cy } };
     inside = <><defs><mask id="throughm" maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}><g fill="#fff"><path d={d} transform={`${lensTransform(place)} ${cutTransform(st)} translate(${l.x + l.dx} ${l.dy})`} /></g></mask><clipPath id="through-up" clipPathUnits="userSpaceOnUse">{up > 0 && <rect x={bx} y={by} width={bw} height={bh} transform={all} />}</clipPath></defs><g mask="url(#throughm)"><g clipPath="url(#through-up)"><Scene film={film} scene={v.next.scene} f={f} g={v.g} skip={v.skip} place={next} uid="n" bare ground={p.into === "stroke"} mask={mask} /></g></g></>;
   }
-  return <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} style={{ position: "absolute", inset: 0, display: "block" }}><Scene film={film} scene={v.scene} f={f} g={v.g} skip={v.skip} place={place} uid="s" mask={mask} without={without} />{inside}{children}</svg>;
+  return <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} style={{ position: "absolute", inset: 0, display: "block" }}><Scene film={film} scene={v.scene} f={f} g={v.g} skip={v.skip} place={place} uid="s" mask={mask} passing={!!v.pass} without={without} />{inside}{children}</svg>;
 };
