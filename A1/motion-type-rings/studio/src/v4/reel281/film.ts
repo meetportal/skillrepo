@@ -23,7 +23,8 @@ const line = layout(NAME, { size: nameSize, font: look.font, wght: look.wght, tr
 const rO = (o.x1 - o.x0) / 2 + 0.5, oX = x0 + (o.x0 + o.x1) / 2, BASE = 840, START = x0 - rO - 10;
 export const END = { line, x0, base: BASE, rO, oX };
 const away = (rings: string[], at: number, len: number, by: number, curve: Turn["curve"]): Turn[] => rings.map((ring) => ({ at, ring, by, len, curve }));
-const DAYS = [0, 9, 18, 27].map((d) => T.roz + d), SPINS = [584, 600, 616, 632];
+const DAYS = [0, 7, 14, 21, 28].map((d) => T.roz + d), SPINS = [584, 600, 616, 632];
+const HOP = T.pay + 34;
 const OLD = ["wheel", "core", "rim"], NEW = ["wheel2", "core2", "rim2"];
 
 export const film: Film = {
@@ -38,8 +39,8 @@ export const film: Film = {
     hub("jua", "jua?", 338, 162, { read: "bottom", color: "ground", show: [0, 80] }),
     hub("ek", "ek domain,", 398, 94, { color: "peach", show: [58, 150] }), hub("poori", "poori list,", 270, 86, { color: "peach", show: [80, 150] }),
     // one domain parts into three; every day one small notch; then a limit
-    ...["one", "two", "three"].map((name) => hub(name, "domain", 425, 148, { color: "ink", reads: false, show: [T.teen - 14, T.roz + 12] })),
-    ...DAYS.map((at, i) => hub(`day${i}`, "roz", 335, [62, 92, 138, 206][i]!, { color: "ink", part: 0, reads: false, show: [at, T.out + 8] })),
+    ...["one", "two", "three"].map((name) => hub(name, "domain", 406, 146, { color: "ink", reads: false, show: [T.teen - 4, T.roz + 12] })),
+    ...DAYS.map((at, i) => hub(`day${i}`, "roz", 335, [60, 82, 112, 152, 206][i]!, { color: "ink", part: 0, reads: false, show: [at, T.out + 8] })),
   ],
   bands: [{ name: "tyre", r: R - 1, w: 0, color: "ink", z: 3.5, show: [T.small, T.end] }, { name: "limit", r: 1300, w: 16, color: "accent", show: [T.safe - 10, T.name + 12] }],
   turns: [
@@ -57,12 +58,12 @@ export const film: Film = {
     ...NEW.map((ring): Turn => ({ at: 0, ring, by: -deg(FAR), curve: "cut", len: 1 })), ...away(NEW, T.roll - 8, T.stand - T.roll + 8, deg(FAR), "hand"),
     // set up
     { at: T.teen + 8, ring: "two", by: 120, len: 26, curve: "glide" }, { at: T.teen + 8, ring: "three", by: -120, len: 26, curve: "glide" },
-    ...DAYS.map((_, i): Turn => ({ at: 0, ring: `day${i}`, by: 90 * (i + 1), curve: "cut", len: 1 })),
+    ...DAYS.map((_, i): Turn => ({ at: 0, ring: `day${i}`, by: [-204, -165, -120, -66, 0][i]!, curve: "cut", len: 1 })),
     // every spin
     ...[...SPINS, T.reply].map((at, i): Turn => ({ at: at - 9, ring: "rim2", to: i + 1, len: 11 })), { at: T.reply + 6, ring: "rim2", to: 6, len: 12 }, { at: T.name + 2, ring: "rim2", by: -10, len: 22, curve: "glide" },
     ...away(["core2", "rim2"], T.small, T.go - T.small, -((540 - START) / (R * 0.12)) * 57.3, "hand"),
     ...away(["core2", "rim2"], T.go, T.stop - T.go, ((oX - START) / rO) * (180 / Math.PI), "hand"),
-    { at: T.pay + 34, ring: ["rim2", "core2"], by: 90, len: 16 },
+    { at: HOP, ring: ["rim2", "core2"], by: 90, len: 12 },
   ],
   changes: [
     { at: 47, ring: "jua", r: 760, len: 12, curve: "fall" }, { at: 114, ring: ["ek", "poori"], alpha: 0, len: 10, curve: "even" },
@@ -72,11 +73,11 @@ export const film: Film = {
     ...NEW.map((ring): Change => ({ at: T.roll - 8, ring, pos: [0, 0], len: T.stand - T.roll + 8, curve: "hand" })),
     { at: 100, ring: "rim", quiet: "dim", len: 14, curve: "even" }, { at: T.kismat - 6, ring: "rim", quiet: "dim", color: "dim", len: 12, curve: "even" },
     ...DAYS.map((at, i): Change => ({ at, ring: `day${i}`, part: 1, len: 5, curve: "even" })),
-    { at: T.safe - 3, ring: "limit", r: 474, len: 11, curve: "soft" },
-    { at: T.out - 3, ring: "limit", r: R - 8, len: 16, curve: "glide" }, { at: T.name - 2, ring: "limit", color: "ice", len: 10, curve: "even" }, { at: T.out - 4, ring: DAYS.map((_, i) => `day${i}`), alpha: 0, len: 7, curve: "even" },
-    { at: T.teen - 16, ring: "rim2", alpha: 0, len: 10, curve: "even" }, { at: T.out + 5, ring: "rim2", alpha: 1, len: 10, curve: "even" },
-    { at: T.roz - 5, ring: ["one", "two", "three"], r: 1000, len: 14, curve: "fall" }, { at: T.safe - 1, ring: "day3", size: 232, len: 7, curve: "soft" },
-    ...DAYS.slice(0, 3).map((_, i): Change => ({ at: T.safe - 2, ring: `day${i}`, color: "quiet", len: 8, curve: "even" })),
+    { at: T.safe - 3, ring: "limit", r: 478, len: 11, curve: "soft" },
+    { at: T.out - 4, ring: "limit", r: R - 8, len: 11, curve: "glide" }, { at: T.name - 2, ring: "limit", color: "ice", len: 10, curve: "even" }, { at: T.out - 4, ring: DAYS.map((_, i) => `day${i}`), alpha: 0, len: 7, curve: "even" },
+    { at: T.teen - 18, ring: "rim2", alpha: 0, len: 9, curve: "even" }, { at: T.out, ring: "rim2", alpha: 1, len: 9, curve: "even" },
+    { at: T.roz - 5, ring: ["one", "two", "three"], r: 1000, len: 14, curve: "fall" }, { at: T.safe - 1, ring: "day4", size: 240, len: 6, curve: "soft" }, { at: T.safe + 6, ring: "day4", size: 220, len: 9, curve: "soft" },
+    ...DAYS.slice(0, 4).map((_, i): Change => ({ at: T.safe - 2, ring: `day${i}`, color: "quiet", len: 8, curve: "even" })),
     { at: T.teen - 18, ring: "core2", r: 175, len: 20 },
     { at: T.out - 2, ring: "rim2", color: "ink", len: 10, curve: "even" },
     { at: T.name - 2, ring: "rim2", color: "quiet", len: 8, curve: "even" }, { at: T.name, ring: "core2", r: 430, len: 1, curve: "cut" }, { at: T.small + 8, ring: "rim2", alpha: 0.75, len: 10, curve: "even" }, { at: T.go - 6, ring: "core2", r: 350, len: 8 }, { at: T.small + 4, ring: "tyre", r: 815, w: 370, len: 14 }, { at: T.small + 2, ring: "core2", color: "ground", len: 12, curve: "even" },
@@ -87,10 +88,12 @@ export const film: Film = {
     { at: 106, on: [496, 0], to: [104, 820], zoom: 1.5, len: 28 }, { at: T.blocked - 13, on: [496, 0], to: [104, 820], zoom: 1.65, len: 18 }, { at: T.invoice - 13, on: [496, 0], to: [104, 820], zoom: NEAR, len: 18 },
     { at: T.whole, on: [0, 0], to: CX, zoom: WIDE, len: 28 },
     { at: T.teen - 18, on: [0, 0], to: CX, zoom: 1, len: 22 },
-    { at: T.out + 2, on: [496, 0], to: [104, 820], zoom: NEAR, len: 26 },
+    { at: T.out, on: [496, 0], to: [104, 820], zoom: NEAR, len: 26 },
     { at: T.name, on: [0, 0], to: CX, zoom: WIDE, len: 24 },
     { at: T.small, on: [0, 0], to: [START, BASE - rO], zoom: rO / R, len: T.go - T.small, curve: "hand" },
     { at: T.go, on: [0, 0], to: [oX, BASE - rO], zoom: rO / R, len: T.stop - T.go, curve: "hand" },
+    // it works: one small hop
+    { at: HOP, on: [0, 0], to: [oX, BASE - rO - 30], zoom: rO / R, len: 6, curve: "soft" }, { at: HOP + 6, on: [0, 0], to: [oX, BASE - rO], zoom: rO / R, len: 6, curve: "fall" },
   ],
   says: [
     { say: "Cold\nemail", x: 0, y: -14, size: 118, in: 0, out: 126, with: "core", grow: 200, color: "peach", lead: 0.84 },
@@ -102,8 +105,8 @@ export const film: Film = {
     { say: "thoda\nwarm-up.", x: 0, y: -12, size: 118, in: T.roz - 3, out: T.safe - 2, with: "core2", grow: 175, lead: 0.92 },
     { say: "Safe\nlimits.", x: 0, y: -12, size: 146, in: T.safe - 2, out: T.out + 1, leave: "fade", with: "core2", grow: 175, lead: 0.92 },
     { say: "Mailinfra", x: 0, y: 62, size: 204, in: T.brand - 8, out: T.small + 12, how: "rise", with: "core2", grow: 430 },
-    { say: "Free mein start karo.", x: 540, y: 982, size: 68, in: T.free, how: "rise", color: "peach" },
-    { say: "Paise tab, jab kaam kare.", x: 540, y: 1098, size: 86, in: T.pay, how: "rise", color: "peach" },
+    { say: "Free mein start karo.", x: 540, y: 990, size: 78, in: T.free, how: "rise", color: "peach" },
+    { say: "Paise tab, jab kaam kare.", x: 540, y: 1106, size: 86, in: T.pay, how: "rise", color: "peach" },
   ],
   rest_from: T.pay + 14, grounds: [["#F47C60", 0]], bed: [
     { from: 0, to: 116, chord: ["D2", "A2", "F3"], db: -41, bright: 0.28, fade: 16, fall: 12 },
@@ -123,12 +126,12 @@ export const film: Film = {
     { f: 350, s: "wheel", len: 8, rate: 16, end: 8, note: "A4", db: -26 }, { f: 367, s: "tap", note: "D4", db: -20 },
     { f: T.roll - 6, s: "whirr", len: 48, note: "D2", db: -20 }, { f: HIT + 1, s: "thud", note: "D2", db: -8 }, { f: HIT, s: "rim", db: -23 }, { f: HIT + 4, s: "wheel", len: 28, rate: 18, end: 5, note: "D4", db: -26 }, { f: T.stand - 3, s: "lock", note: "G3", db: -14 },
     { f: T.teen - 2, s: "tap", note: "G4", db: -20 }, { f: T.teen + 8, s: "whirr", len: 22, note: "G2", db: -27 }, { f: T.teen + 25, s: "lock", note: "G3", db: -15 },
-    ...["G4", "A4", "B4", "D5"].map((note, i) => ({ f: DAYS[i]! + 3, s: "notch", note, db: -21 })),
+    ...["G4", "A4", "B4", "D5", "G5"].map((note, i) => ({ f: DAYS[i]! + 3, s: "notch", note, db: -21 })),
     { f: T.safe - 3, s: "air", len: 9, db: -25 }, { f: T.safe + 3, s: "lock", note: "D3", db: -11 },
     ...SPINS.map((f, i) => ({ f: f - 1, s: "lock", note: ["G3", "B3", "D4", "G4"][i]!, db: -16 })), { f: T.reply, s: "lock", note: "C4", db: -14 }, { f: T.reply + 14, s: "glass", note: "G4", db: -17 },
     { f: T.name, s: "air", len: 20, db: -28 }, { f: T.brand + 2, s: "pluck", note: "D3", db: -19 },
     { f: T.out - 3, s: "air", len: 16, db: -25 }, { f: T.small, s: "air", len: 20, db: -26 }, { f: T.go, s: "wheel", len: 26, rate: 30, end: 10, note: "A4", db: -24 }, { f: T.stop - 2, s: "lock", note: "D4", db: -13 },
-    { f: T.pay + 3, s: "pluck", note: "A3", db: -22 }, { f: T.pay + 44, s: "notch", note: "F#5", db: -17 }, { f: T.pay + 44, s: "glass", note: "D4", db: -22 },
+    { f: T.pay + 3, s: "pluck", note: "A3", db: -22 }, { f: HOP + 11, s: "notch", note: "F#5", db: -17 }, { f: HOP + 11, s: "glass", note: "D4", db: -22 },
   ],
 };
 
