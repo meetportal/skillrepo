@@ -49,7 +49,7 @@ export type Film = {
 };
 export type Cam = { cx: number; cy: number; z: number };
 export type WordPose = { /** name of the word through all states of the page */ key: string; word: Word; x: number; y: number; k: number; color: string; alpha: number; /** 0 to 1: how far a rising line is up; above 1 it leaves at the top */ rise?: number; /** frames since the first letter, for letter by letter */ letters?: { t: number; each: number } };
-type Track = { rolls: boolean; at: number; end: number; each: number; curve: Curve; from: Laid; to: Laid; pairs: { a?: Word; b?: Word; key: string }[]; tone?: Tone; edge?: { band: string; inside: Tone; outside: Tone } };
+type Track = { rolls: boolean; reset: boolean; at: number; end: number; each: number; curve: Curve; from: Laid; to: Laid; pairs: { a?: Word; b?: Word; key: string }[]; tone?: Tone; edge?: { band: string; inside: Tone; outside: Tone } };
 type Setting = { at: number; how: string; len: number; each: number; from?: number };
 type Ready = {
   laid: Laid; tracks: Track[]; keyOf: Map<Laid, Map<string, string>>; states: { at: number; laid: Laid }[];
@@ -112,7 +112,7 @@ export const prepare = (film: Film): Ready => {
     }
     keyOf.set(to, mine);
     const each = a.each ?? 0, len = a.len ?? 22;
-    r.tracks.push({ rolls: a.how === "lines", at: a.at, each, end: a.at + len + each * 12 + (a.how === "lines" ? 24 : 0), curve: a.curve ?? "glide", from, to, pairs, tone: a.do === "reset" ? a.tone : undefined, edge: a.do === "move" ? a.edge : undefined });
+    r.tracks.push({ rolls: a.how === "lines", reset: a.do === "reset", at: a.at, each, end: a.at + len + each * 12 + (a.how === "lines" ? 24 : 0), curve: a.curve ?? "glide", from, to, pairs, tone: a.do === "reset" ? a.tone : undefined, edge: a.do === "move" ? a.edge : undefined });
     r.states.push({ at: a.at, laid: to });
   }
   const keys = (on: On, at: number) => { const s = stateAt(r, at); return list(on).flatMap((q) => findIn(s, q).map((u) => keyOf.get(s)!.get(u)!)); };
@@ -140,7 +140,7 @@ export const prepare = (film: Film): Ready => {
     else if (a.do === "follow") { const s1 = stateAt(r, a.at), s2 = stateAt(r, a.at + a.len); r.follow.push({ act: a, a: keyOf.get(s1)!.get(findIn(s1, a.on)[0]!)!, b: keyOf.get(s2)!.get(findIn(s2, a.to)[0]!)! }); }
   }
   // new words of a reset are as much read as those they replace; a landed sign keeps its colour
-  for (const t of r.tracks) for (const p of t.pairs) if (p.b && !p.a) { const gone = t.pairs.find((q) => q.a && !q.b && q.a.block === p.b!.block); if (gone) (r.tones.get(gone.key) ?? []).filter((q) => q.at <= t.at).forEach((q) => add(r.tones, p.key, { ...q })); }
+  for (const t of r.tracks) if (t.reset) for (const p of t.pairs) if (p.b && !p.a) { const gone = t.pairs.find((q) => q.a && !q.b && q.a.block === p.b!.block); if (gone) (r.tones.get(gone.key) ?? []).filter((q) => q.at <= t.at).forEach((q) => add(r.tones, p.key, { ...q })); }
   for (const { act, b } of r.follow) if (act.toTone) add(r.tones, b, { at: act.at + act.len, len: 0, to: act.toTone });
   for (const l of r.set.values()) l.sort((a, b) => a.at - b.at);
   for (const l of r.tones.values()) l.sort((a, b) => a.at - b.at);
@@ -243,7 +243,7 @@ export const poses = (film: Film, f: number): WordPose[] => {
         const g = boxOf(t.to, t.edge.band), ex = ease("glide", f, at, len * 0.62) /* first into the lane, then down */, kk = Math.exp(mix(Math.log(p.a.k * p.a.size), Math.log(p.b.k * p.b.size), ex)), y = mix(p.a.y, p.b.y, e), mid = y - (p.b.cap * kk) / p.b.size / 2, deep = Math.min(mid - g.y0, g.y1 - mid) / kk;
         push(p.key, p.b, mix(p.a.x, p.b.x, ex), y, kk / p.b.size, 1, undefined, undefined, tint(toneOf(film.look, t.edge.outside), toneOf(film.look, t.edge.inside), lin(deep, -0.35, 0.35)));
       }
-      else { const kk = Math.exp(mix(Math.log(p.a.k * p.a.size), Math.log(p.b.k * p.b.size), e)); push(p.key, p.b, mix(p.a.x, p.b.x, e), mix(p.a.y, p.b.y, e), kk / p.b.size, 1, undefined, undefined, p.a.tone === p.b.tone ? undefined : tint(toneOf(film.look, p.a.tone), toneOf(film.look, p.b.tone), lin(e, 0.15, 0.6))); }
+      else { const kk = Math.exp(mix(Math.log(p.a.k * p.a.size), Math.log(p.b.k * p.b.size), e)); push(p.key, p.b, mix(p.a.x, p.b.x, e), mix(p.a.y, p.b.y, e), kk / p.b.size, 1, p.a.tone === p.b.tone ? undefined : tint(toneOf(film.look, p.a.tone), toneOf(film.look, p.b.tone), lin(e, 0.15, 0.6))); }
     } else if (t.rolls) {
       const w = (p.a ?? p.b)!, from = t.at + Math.min(w.line, 6) * (t.to.boxes[w.block] ? 3 : 1);
       if (p.a) { const g = lin(f, from, from + len * 0.4); if (g < 1) push(p.key, w, w.x, w.y, w.k, 1, undefined, 1 + Math.pow(g, 1.7)); }

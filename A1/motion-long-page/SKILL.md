@@ -7,7 +7,7 @@ description: Make a calm, exact brand film (1080x1920, 30 fps, 18 to 28 s) in Re
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, word times, notes, sheets and code are.
 
-Examples: `reels/274-english-long-page` (an essay on words whose point stands in a footnote; one mark goes through the whole film), `reels/275-hinglish-long-page` (a contents page whose dots lead to spam, and a block of text that needed new paragraphs). Starter: `studio/src/v4/starter-long-page/` (a page about tea, 20 s, uses every part once). Kit: `studio/src/v4/kits/long-page/`.
+Examples: `reels/274-english-long-page` (an essay on words whose point stands in a footnote; one mark goes through the whole film), `reels/275-hinglish-long-page` (a contents page whose dots lead to spam; the unwanted words leave a solid block and become columns of their own). Starter: `studio/src/v4/starter-long-page/` (a page about tea, 20 s, uses every part once). Kit: `studio/src/v4/kits/long-page/`.
 
 ## When to use, and when not
 
@@ -102,7 +102,7 @@ Taken by the example film, do not repeat as a signature: a headline of one repea
 ## Six structures
 
 1. **The footnote.** Headline, body, the mark, the fall, the real thing, back up (274).
-2. **Question, no.** Three short questions with the same answer, each in another corner; then one paragraph that explains, read line by line; then the answer changes.
+2. **Question, no.** Three short questions with the same answer, each in another corner and size (a large question with a tiny answer, then a small one with a huge answer, 275); then one paragraph that explains, read line by line; then the answer changes.
 3. **The entry.** One word, its sound, its class; meaning a is what everybody thinks; it is struck out; meaning b; the example sentence is the brand.
 4. **The letter.** To a kind of reader. One line, one line, a paragraph of one word, the closing, the name.
 5. **The list.** "First" huge and cropped, "Second" on the other side; the last one small, alone, and held twice as long.
@@ -186,7 +186,7 @@ export const film: Film = {
 | `entry` | `{ id: "e", kind: "entry", word: "steep", fit: true, parts: "steep", sound: "/stiːp/", cls: "verb", senses: ["...", "..."], example: "...", text: 54, hang: 1.3 }`, parts `e.word e.parts e.sound e.cls e.a e.b e.example` |
 | `list` | `{ id: "l", kind: "list", size: 230, text: 54, rules: true, items: [{ n: "One", text: "Boil it." }] }`, parts `l.n1 l.t1 l.rule1` |
 | `letter` | `{ id: "p", kind: "letter", dear: "Dear kettle,", text: "...", close: "Yours,", sign: "M4 30 C...", signBox: [100, 40] }`, parts `p.dear p.text p.close p.sign` |
-| `index` | `{ id: "i", kind: "index", size: 112, air: 5, items: [{ t: "Invoice", to: "spam.", wait: 1 }] }`, parts `i.t1 i.to1 i.dots1` (a shot over a whole line: `on: ["i.t1", "i.to1"]`); `toTone`, `dotTone`, `dot`, `step` |
+| `index` | `{ id: "i", kind: "index", size: 112, air: 5, items: [{ t: "Invoice", to: "spam.", wait: 1 }] }`, parts `i.t1 i.to1 i.dots1` (a shot over a whole line: `on: ["i.t1", "i.to1"]`); `toTone`, `dotTone`, `toSize` (a larger answer), `dot`, `step` |
 | `folio` | `{ id: "f", kind: "folio", left: "Notes", right: "Tea", size: 26 }`, parts `f.l f.m f.r` |
 | `rule` `band` `shape` | `{ id: "r", kind: "rule", weight: 3 }`, `{ id: "g", kind: "band", around: ["n"], pad: 30, bleed: true, tone: "ink" }` (or `row`, `rows`; `grow: "up"`, `turns: "paper"` = what stands on it changes tone exactly on its edge; a whole page: `row: -80, rows: 900, bleed: true`), `{ id: "s", kind: "shape", d: "M0 0H10V10Z", box: [10, 10], span: 2 }` |
 
@@ -214,6 +214,8 @@ Component: `<Page film={film} f={f} blur={0.32} under={svgInPagePixels}>{svgInSc
 - "can never be read whole": the crop is too large, the words come too late, or the next shot starts too soon. The line says which.
 - "runs ... px in one frame": more `dip`, more frames, or shorten the page between.
 - Text in `read` that comes with the voice needs 8 frames after its last word; silent text 10 plus 6 per word.
+- **One frame without type.** The browser now and then draws a frame of a quick travel without part of the letters (two of three finals of 275). Only `flashes` and `dropouts` on the finished file show it: run both after the last render, render again if one frame differs by thousands. A few hundred on the edge of a field is rounding.
+- **Two renders at once** of one film ruin the file; the script refuses.
 - **Empty lower third**: let the next block, the band or a column begin there, pale. It is a page; it goes on.
 - `flow_check` with the video finds what the data cannot: no movement in the first 0.4 s (small words are not enough; a line has to rise or the camera move) and a frozen end (a recoloured full stop is too small to count). Run `page_check` first: `flow_check` reads what it wrote.
 - Digits are refused by `flow_check`: write numbers as words. Small caps have no accents in some faces; the error names the sign.
