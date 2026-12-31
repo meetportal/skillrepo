@@ -11,7 +11,7 @@ import os from "node:os";
 declare const self: { onmessage: (e: { data: { file: string; jobs: Job[]; shift: Record<string, number> } }) => void; postMessage: (v: unknown) => void };
 if (process.env.WEIGH_WORKER) {
   self.onmessage = async (e) => { const { film } = (await import(e.data.file)) as { film: Film }; self.postMessage(e.data.jobs.map((j) => aim(film, j, e.data.shift))); };
-} else await main();
+} else await main().catch((e: Error) => { console.log(/^["`]|circle|outline|typeface|nothing is called|letters|foot/.test(e.message) ? "FAULT " + e.message : e.stack); process.exit(1); });
 
 async function main() {
 
