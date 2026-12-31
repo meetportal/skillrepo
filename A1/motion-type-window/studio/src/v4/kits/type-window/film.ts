@@ -48,11 +48,11 @@ export type CutSpec = {
   /** another world comes into the letters, one after the other */
   turns?: { at: number; world: string; from?: Side; each?: number; len?: number; only?: number[] }[];
   keys?: PoseKey[];
-  /** top: the window ends flat or in an arch. side: wall left standing between letter and window, px. The letters part after letter `after` (from 0) by `by` px; the gap is a window on `world`. by 0 closes. rise: how far the window climbs above the capitals, px. pin: which part stands still */
+  /** top: the window ends flat or in an arch. side: wall left standing between letter and window, px (below 0 the window grows over the place of a letter that is shut). The letters part after letter `after` (from 0) by `by` px; the gap is a window on `world`. by 0 closes. rise: how far the window climbs above the capitals, px. pin: which part stands still */
   open?: (Key & { after: number; by: number; rise?: number; side?: number; top?: "flat" | "arch"; world?: string; pin?: "l" | "c" | "r" })[];
   /** the word is cut in two along a line (scene pixels, left end first) and the halves slip along it by `slip` px and stand `gap` px apart. slip 0, gap 0 heals it */
   slice?: Slice[];
-  letters?: (Key & { n: number[]; dx?: number; dy?: number })[];
+  letters?: (Key & { n: number[]; dx?: number; dy?: number; show?: number })[];   // show 0 shuts these letters, 1 opens them
   /** a set piece: may be cropped, covered or short; not checked for reading */
   set?: boolean;
   /** frame of the last spoken word, when the word stands with the voice */
@@ -189,12 +189,13 @@ export const cutState = (film: Film, scene: SceneSpec, c: CutSpec, g: number, sk
     if (after < 0 || after >= n - 1) throw new Error(`cut "${c.id}": open after ${after}, there are letters 0 to ${n - 1}`);
     const gap = value(ks, "by", 0, g, skip, "soft"), pin = ks[0]!.pin ?? "c", l = pin === "l" ? 0 : pin === "r" ? 1 : 0.5;
     for (let i = 0; i < n; i++) push_[i]! += i <= after ? -gap * l : gap * (1 - l);
-    if (gap > 0.5) panes.push({ gap, arch: ks.some((k) => k.top === "arch"), side: ks.find((k) => k.side !== undefined)?.side, world: ks.find((k) => k.world)?.world ?? c.world, box: [after, value(ks, "rise", 0, g, skip, "soft"), 0, 0] });
+    if (gap > 0.5) panes.push({ gap, arch: ks.some((k) => k.top === "arch"), side: ks.some((k) => k.side !== undefined) ? value(ks, "side", ks.find((k) => k.side !== undefined)!.side!, g, skip, "soft") : undefined, world: ks.find((k) => k.world)?.world ?? c.world, box: [after, value(ks, "rise", 0, g, skip, "soft"), 0, 0] });
   }
   const out = glyphs.map((p, i) => {
     let open = 1;
     if ((c.how ?? "blind") === "blind") open = CURVES.soft(g, c.in + i * each, len);
     if (c.out !== undefined && (c.shut ?? "blind") === "blind" && !gone(c.out, skip)) open *= 1 - CURVES.hand(g, c.out - (n - 1) * 1 - 8 + i, 8);
+    if (c.letters?.some((k) => k.show !== undefined && k.n.includes(i))) open *= value(c.letters.filter((k) => k.n.includes(i)), "show", 1, g, skip, "hand");
     const dx = push_[i]! + value(c.letters?.filter((k) => k.n.includes(i)), "dx", 0, g, skip), dy = value(c.letters?.filter((k) => k.n.includes(i)), "dy", 0, g, skip);
     return { ...p, dx, dy, open };
   });
