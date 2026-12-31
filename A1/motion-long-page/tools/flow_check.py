@@ -11,6 +11,8 @@ import sys
 
 import numpy as np
 
+if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
+    raise SystemExit(__doc__)
 short = "--scene" in sys.argv
 sys.argv = [q for q in sys.argv if q != "--scene"]
 film = json.loads(pathlib.Path(sys.argv[1]).read_text())

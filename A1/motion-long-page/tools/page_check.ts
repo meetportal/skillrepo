@@ -1,16 +1,29 @@
-// bun ../tools/page_check.ts src/v4/reel<NN>/film.ts [--lines]     from studio/. Checks the setting of the page, every camera stop and what can be read when; writes reels/<id>/film.json for the other tools.
+// bun ../tools/page_check.ts src/v4/reel<NN>/film.ts [--lines] [--fit <block id>]     from studio/. Checks the setting of the page, every camera stop and what can be read when; writes reels/<id>/film.json for the other tools.
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { camera, findIn, poses, prepare, stateAt, toScreen, toneOf, type Film } from "../studio/src/v4/kits/long-page/index";
+import { camera, findIn, layoutPage, poses, prepare, stateAt, toScreen, toneOf, type Film } from "../studio/src/v4/kits/long-page/index";
 
 const file = process.argv[2];
-if (!file) { console.error("usage: bun ../tools/page_check.ts src/v4/reel<NN>/film.ts [--lines]"); process.exit(1); }
+if (!file) { console.error("usage: bun ../tools/page_check.ts src/v4/reel<NN>/film.ts [--lines] [--fit <block id>]"); process.exit(1); }
 const film = (await import(path.resolve(file))).film as Film, look = film.look, u = film.page.row;
 const fault: string[] = [], note: string[] = [];
 const stop = (e: unknown) => { console.log("FAULT " + (e as Error).message); process.exit(1); };
 let r!: ReturnType<typeof prepare>;
 try { r = prepare(film); for (let f = 0; f < film.frames; f++) camera(film, f); poses(film, 0); } catch (e) { stop(e); }
 
+const fitAt = process.argv.indexOf("--fit");
+if (fitAt > 0) {
+  // which size and span set this text best
+  const id = process.argv[fitAt + 1]!, b = film.blocks.find((q) => q.id === id) as { size?: number; span?: number; col?: number } | undefined;
+  if (!b) stop(new Error(`--fit: there is no block "${id}"`));
+  const size0 = b!.size ?? 44, col = b!.col ?? 1, span0 = b!.span ?? film.page.cols - col + 1, res: { loose: number; size: number; span: number; lines: number; end: number }[] = [];
+  for (let size = size0 * 0.88; size <= size0 * 1.12; size += 0.25) for (const span of [span0 - 1, span0, span0 + 1]) { if (span < 2 || col + span - 1 > film.page.cols) continue; const s = Math.round(size * 4) / 4, ls = layoutPage(film.page, look, film.blocks.map((q) => (q.id === id ? { ...q, size: s, span } : q)) as typeof film.blocks).lines.filter((l) => l.block === id); res.push({ loose: Math.max(...ls.map((l) => Math.abs(l.ratio))), size: s, span, lines: ls.length, end: ls[ls.length - 1]!.width / ls[ls.length - 1]!.want }); }
+  res.sort((p, q) => p.loose + (p.end < 0.25 ? 1 : 0) - q.loose - (q.end < 0.25 ? 1 : 0));
+  console.log(`best settings of "${id}" (worst space, size, span, lines, last line):`);
+  for (const q of res.slice(0, 6)) console.log(`  ${Math.round(100 * (1 + q.loose))} %  size ${q.size}  span ${q.span}  ${q.lines} lines  ${Math.round(100 * q.end)} %`);
+  process.exit(0);
+}
+if (process.argv.includes("--lines")) console.log("blocks, first row to last row: " + r.laid.order.map((id) => `${id} ${Math.round(r.laid.boxes[id]!.y0 / u)}-${Math.round(r.laid.boxes[id]!.y1 / u)}`).join(", "));
 // 1. the setting
 const said = new Set<string>();
 const once = (list: string[], s: string) => { if (!said.has(s)) { said.add(s); list.push(s); } };
@@ -71,6 +84,7 @@ film.shots.forEach((s, i) => {
     // words that come with a voice: the reader needs them only after the last one
     const lasts = [...keys].flatMap((k) => [...(r.set.get(k) ?? []), ...(r.tones.get(k) ?? [])].map((q) => q.at)).filter((f) => f <= b && f >= from - 20), first = lasts.length ? Math.min(...lasts) : a;
     texts.push({ say, in: Math.min(a, Math.max(first, from)), out: b, box, size: Math.round(size), ...(lasts.length && Math.max(...lasts) > first ? { last: Math.max(...lasts) } : {}) });
+    if (box[0]! < 70 || box[2]! > 1010 || box[1]! < 270 || box[3]! > 1300) fault.push(`"${say}" stands at x ${box[0]} to ${box[2]}, y ${box[1]} to ${box[3]} at frame ${b - 1}; safe are x 70 to 1010, y 270 to 1300 (creep takes from the margin)`);
     const band = laid.forms.filter((q) => q.kind === "band" && words[0]!.x > q.x && words[0]!.x < q.x + q.w && words[0]!.y > q.y && words[0]!.y < q.y + q.h).pop();
     const c = contrast(color, band ? toneOf(look, band.tone) : look.paper);
     if (c < 4.5) (size > 100 && c >= 3 ? note : fault).push(`"${say}" has a contrast of ${c.toFixed(1)}, needs 4.5 (3 from 100 px)`);
@@ -88,6 +102,7 @@ film.shots.forEach((s, i) => {
     }
   }
 });
+if (!poses(film, 0).some((p) => { const c = camera(film, 0), [x, y] = toScreen(c, p.x, p.y); return p.alpha > 0.5 && (p.rise ?? 1) > 0.5 && x > -400 && x < 1080 && y > 0 && y < 1920; })) fault.push("frame 0 shows no word: the first picture is an empty page. Leave the first line out of the `set`, or give it a frame before 0: frames: [-20, 8]");
 if (!read) fault.push("no shot says what is to be read there: read: [\"head\"]");
 let still = 0;
 film.shots.forEach((s, i) => { let top = 0, when = 0; for (let f = s.at + 1; f <= s.at + (i ? s.len ?? 24 : 0); f++) { const a = camera(film, f - 1), b = camera(film, f), v = Math.hypot(b.cy - a.cy, b.cx - a.cx) * b.z; if (v > top) { top = v; when = f; } } if (top > 520) note.push(`shot at ${s.at}: the page runs ${Math.round(top)} px in one frame at ${when}; above 520 it is only a flash. More frames, more dip, or a shorter way`); });

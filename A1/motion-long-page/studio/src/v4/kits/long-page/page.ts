@@ -34,8 +34,8 @@ export type Para = Place & Text & { kind: "para"; set?: Set; /** first line of e
 export type Entry = { t: string; to?: string; wait?: number };
 export type Block =
   | Head | Para
-  | (Place & Text & { kind: "quote"; by?: string; rules?: boolean })
-  | (Place & Text & { kind: "note"; mark?: string; rule?: boolean; /** em from the mark to the text (0.72) */ hang?: number; hyphens?: string[] })
+  | (Place & Text & { kind: "quote"; by?: string; /** rows between the text and `by` (5) */ byGap?: number; rules?: boolean })
+  | (Place & Text & { kind: "note"; mark?: string; /** false: no line above; a number: its share of the span (0.3) */ rule?: boolean | number; /** em from the mark to the text (0.72) */ hang?: number; hyphens?: string[] })
   | (Place & Text & { kind: "margin"; /** "body/word": stands on the baseline of that word */ beside: string; set?: Set; label?: string; hang?: number; hyphens?: string[] })
   | (Place & { kind: "entry"; word: string; /** head size; true width with `fit` */ size?: number; fit?: boolean; parts?: string; sound?: string; cls?: string; senses: string[]; labels?: string[]; example?: string; text?: number; lead?: number; hyphens?: string[] })
   | (Place & { kind: "list"; items: { n: string; text: string }[]; size?: number; text?: number; lead?: number; /** columns the numeral takes; without it as many as the widest needs */ num?: number; air?: number; numTone?: Tone; rules?: boolean })
@@ -80,6 +80,7 @@ const parse = (src: string, hyphens: string[] = []): Frag[] => {
     else if (c === "\n") { if (text[i + 1] === "\n") { para = true; i++; } else br = true; end("space"); }
     else if (c === " ") end("space");
     else if (c === "~") end("nbsp");
+    else if (c === "|") end("none");
     else if (c === "\u00AD") end("hyphen");
     else { push(c); if (c === "-" && /\p{L}/u.test(text[i + 1] ?? "") && /\p{L}/u.test(text[i - 1] ?? "")) end("dash"); }
   }
@@ -224,18 +225,18 @@ const expand = (b: Block, spec: PageSpec, look: Look): Simple[] => {
     case "head": case "para": case "rule": case "band": case "shape": return [b];
     case "quote": {
       const size = b.size ?? 96;
-      const { kind: _k, by, rules, id, row, gap, under, ...text } = b;
+      const { kind: _k, by, byGap, rules, id, row, gap, under, ...text } = b;
       return [
         ...(rules === false ? [] : [{ ...P, id: `${id}.over`, kind: "rule", row, gap, under, weight: 4 } as Simple]),
         { set: "left", cut: 0.8, size, lead: b.lead ?? Math.round((size * 1.12) / spec.row), ...text, id, kind: "para", ...(rules === false ? { row, gap, under } : { gap: 5 }) } as Simple,
-        ...(by ? [{ ...P, id: `${id}.by`, kind: "para", text: by, size: Math.max(28, size * 0.34), set: "left", gap: 4 } as Simple] : []),
+        ...(by ? [{ ...P, id: `${id}.by`, kind: "para", text: by, size: Math.max(28, size * 0.34), set: "left", gap: byGap ?? 5, clear: true } as Simple] : []),
         ...(rules === false ? [] : [{ ...P, id: `${id}.below`, kind: "rule", gap: 5, weight: 4 } as Simple]),
       ];
     }
     case "note": {
       const { kind: _k, mark = "*", rule, id, row, gap, under, text, ...rest } = b;
       return [
-        ...(rule === false ? [] : [{ ...P, id: `${id}.rule`, kind: "rule", row, gap, under, weight: 2, share: 0.3 } as Simple]),
+        ...(rule === false ? [] : [{ ...P, id: `${id}.rule`, kind: "rule", row, gap, under, weight: 2, share: typeof rule === "number" ? rule : 0.3 } as Simple]),
         { size: 20, set: "left", ...rest, id, kind: "para", text, label: `^${mark}^`, hang: 0.72, ...(rule === false ? { row, gap, under } : { gap: 3 }) } as Simple,
       ];
     }

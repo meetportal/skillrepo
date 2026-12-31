@@ -45,7 +45,7 @@ Example: `reels/274-english-long-page` (an essay on words whose point stands in 
 - A trip over more than two screens needs `dip` 0.4 to 1.1, else the page is a flash. The kit blurs quick travels a little (`blur` of `<Page>`).
 - Words come in the order of reading. With a voice: `frames` from `tools/voice_onsets.py`. Without: `each` 3 for words, 4 or 5 for lines, 1 for letters.
 - What is already on the page is *inked*, not faded in: tone `pale`, then act `ink`. Use `set` for words that surprise.
-- First 12 frames: a second line rises or the first words are inked. Last 20: a rule under one word, a mark that lands. No zoom that goes on for ever; `creep` 1.5 to 3 for one stop at most.
+- First 12 frames: a second line rises or the first words are inked. Last 20: something small still moves (a word is inked, a mark lands, a rule is drawn); `flow_check` calls a frozen end a fault. No zoom that goes on for ever; `creep` (per cent of size a second) 1 to 2.5 for one stop at most; it takes from the margin, so aim 30 px further in.
 - Ten seconds hold 4 stops, one `reset` or one fall, about 20 words; the last information stands for a third of it.
 
 ## From a line of copy to a picture
@@ -108,9 +108,10 @@ Taken by the example film, do not repeat as a signature: a headline of one repea
 - Paper has a colour of its own (manila, celadon, pale rose, grey blue), not white. Ink is a real colour, dark enough for 7 to 1 on the paper. `pale` is 2 to 2.6 to 1: seen, not read. The accent marks one kind of thing only (marks and rules), and gets a lighter brother where it stands on ink.
 - A second ground is a `band` across the page, not a cut. At most two in a film.
 - One family: `playfair` (sharp, magazine), `sourceserif` (clear, editorial), `garamond` (old book, warm). Each has a text cut and a headline cut (`cut` 0 to 1; heads 1, body 0), italics, true small caps. Body seen very large looks wide: give it `cut: 0.3`.
+- A sign or a part of a word in another colour: cut it off with `|` ("sentence|.") and address it: `{ at: 90, do: "ink", on: "h/.", to: "accent" }`. A `tone` is `ink`, `pale`, `accent`, `paper` or a hex colour.
 - Kerning by eye: `pairs: { "Wo": -0.03 }`. Look at every headline at full size.
 - Another face: `tools/type_cuts.py` makes one file from the two variable fonts; add it with `addFace("name", json)` at the top of `film.ts`, licence into `studio/public/fonts`.
-- Sound is dry and small: `sheet` while the camera travels, `crease` when a line is set, `tick` for words, `drag` for rules and strikes, `pluck` for the mark (a note of its own that returns), `stretch` with `to` for a fall, `deep` or `thud` where it lands. Others: `tap click key pop glass air land pat stamp rim`. One key; the bed changes chord with the ground and is silent for the joke; about -36 dB under a voice, -46 to -50 without. No voice: stops on a pulse of 32 to 40 frames, a motif of three notes, a rest before the turn.
+- Sound is dry and small: `sheet` while the camera travels, `crease` when a line is set, `tick` for words, `drag` for rules and strikes, `pluck` for the mark (a note of its own that returns), `stretch` with `to` for a fall, `deep` or `thud` where it lands. Others: `tap click key pop glass air land pat stamp rim`. One key; the bed changes chord with the ground and is silent for the joke; about -36 dB under a voice, -46 to -50 without. The same `db` is not the same loudness: long sounds (`stretch`, `drag`, `air`) and `deep` need 6 to 10 less than `tick` or `pluck`. No voice: stops on a pulse of 32 to 40 frames, a motif of three notes, a rest before the turn.
 
 ## Voice
 
@@ -119,7 +120,7 @@ Put a track with word times into `studio/public/vo/<id>/` (`vo.wav`, `words.json
 ## Steps
 
 1. The page as text, in order, with places marked. Voice cut, word starts.
-2. `new_reel.py`, blocks into `film.ts`, `page_check --lines` until the setting is clean: hyphens, sizes, spans. Then shots, then acts, then sounds.
+2. `new_reel.py`, blocks into `film.ts`, `page_check --lines` until the setting is clean: hyphens, sizes, spans. Then shots, then acts, then sounds. `page_check --fit <block>` finds the size and span that set a justified text best; `--lines` also prints the rows of all blocks.
 3. Four stills at full size: first frame, whole page, signature, end. Would you hang them up?
 4. Draft, sheet of 6 frames a second, every trip frame by frame; a fresh critic with stills and the rules above. Expect two or three rounds.
 5. Final, checks on the finished file, both copies.
@@ -137,7 +138,7 @@ export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome
 # new film; look at the starter first
 .venv/bin/python tools/new_reel.py --from long-page --id <NN>-english-<slug> --comp <Comp>
 cd studio
-bun ../tools/page_check.ts src/v4/reel<NN>/film.ts --lines        # setting, stops, what can be read when; writes reels/<id>/film.json
+bun ../tools/page_check.ts src/v4/reel<NN>/film.ts --lines        # or --fit <block>; setting, stops, what can be read when; writes reels/<id>/film.json
 SCALE=0.5 node stills.mjs src/v4/reel<NN>/entry.ts <Comp> /tmp/s 0,30,60,90
 cd ..
 .venv/bin/python tools/flow_check.py reels/<id>/film.json [film.mp4] [--scene]      # reading time, digits, safe area, ending; --scene for ten seconds or less
@@ -147,7 +148,7 @@ tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>  
 # after a change of sound only: the same line with `encode` at the end
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
 .venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4
-ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=170:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg
+ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=170:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg   # ten seconds: -t 10, tile=11x6
 ```
 Exit code 1 of a check means a line that starts with FAULT. NOTE is a question to your eye.
 
@@ -163,9 +164,9 @@ export const film: Film = {
   rest_from: 460, bed: [{ from: 0, to: 540, chord: ["D2", "A2"], db: -46 }], sounds: [{ f: 70, s: "drag", len: 10, db: -24 }],
 };
 ```
-- **Units**: `size`, `w`, `margin`, `from` are page pixels; `row`, `gap`, `lead`, `air`, `pad`, `rows` are rows of the grid; `track`, `indent`, `hang` are em. In shots everything (`w h x y left right top base`) is **screen** pixels. All times are frames.
+- **Units**: `size`, `w`, `margin`, `from` are page pixels; `row`, `gap`, `lead`, `air`, `pad`, `rows` are rows of the grid; `track`, `indent`, `hang` are em. In shots everything (`w h x y left right top base`) is **screen** pixels. All times are frames. `rest_from` is the frame when the last information can be read: at least 75 before the end, a third of the film with `--scene`.
 - **Place** of every block: `col` (from 1), `span`, and `gap` rows under the block before (from its last baseline to the next capitals), or a fixed `row`, or `under: "id"`. `tone`, `k` (scale), `layer`, `font`, `upside`, `gone: true` (not there until a `move` says `gone: false`).
-- **Marks inside a text**: `*italic*`, `_small caps_`, `**bold**`, `^*^` raised mark, `~` no-break space, `\n` line, `\n\n` paragraph, `\\*` a plain star. A mark is a word of its own: `"head/*"`.
+- **Marks inside a text**: `*italic*`, `_small caps_`, `**bold**`, `^*^` raised mark, `~` no-break space, `|` a joint inside a word without a space (`"you@|yourbrand.co"`: two words for acts and resets), `\n` line, `\n\n` paragraph, `\\*` a plain star. A mark is a word of its own: `"head/*"`.
 - **Words are addressed** by what they say: `"body/only matter"`, the second place `"body/words#2"`, a block `"body"`, a part `"word.a"`, several in a list. Case and punctuation do not count. A wrong address is an error that prints the text.
 - **Shots**: the first is the opening. `on` what is looked at (missing: the same as before), one of `w`, `h`, `z` for the size, `x y` for the centre or `left right top base` for an edge; `len curve dip creep`; `read` what has to be read there; `crop: true` if words are cut on purpose.
 
@@ -173,7 +174,7 @@ export const film: Film = {
 |---|---|
 | `head` | `{ id: "h", kind: "head", text: "Put the\nkettle on", fit: "each", lead: 4 }` (`fit: "each"`: `lead` is the space between lines in rows; else `size`, `lead`, `align`) |
 | `para` | `{ id: "b", kind: "para", span: 7, size: 40, drop: 3, hyphens: ["wa-ter"], text: "..." }`; `set: "left"`, `columns: 2`, `air: 2` between paragraphs instead of an indent, `label: "a"`, `hang: 1.2`, `caps: true` |
-| `quote` | `{ id: "q", kind: "quote", size: 160, text: "“Leave it\nalone.”", by: "Every cook", rules: false }` |
+| `quote` | `{ id: "q", kind: "quote", size: 160, text: "“Leave it\nalone.”", by: "Every cook", byGap: 5, rules: false }` |
 | `note` | `{ id: "n", kind: "note", mark: "*", size: 26, text: "Then turn it off." }` |
 | `margin` | `{ id: "m", kind: "margin", beside: "b/water", col: 9, span: 4, size: 28, text: "Cold." }` |
 | `entry` | `{ id: "e", kind: "entry", word: "steep", fit: true, parts: "steep", sound: "/stiːp/", cls: "verb", senses: ["...", "..."], example: "...", text: 54 }`, parts `e.word e.parts e.sound e.cls e.a e.b e.example` |
@@ -193,11 +194,11 @@ export const film: Film = {
 | `move` | `{ at: 100, do: "move", to: { h: { text: "New" }, b: { gone: true }, n: { row: 40, k: 3 } }, len: 24, each: 1 }`; several blocks at once |
 | `follow` | `{ at: 200, do: "follow", on: "h/*", to: "n/*", len: 30, x: 540, y: 640, size: 600 }` |
 
-Component: `<Page film={film} f={f} blur={0.32} under={svgInPagePixels}>{svgInScreenPixels}</Page>`. For own drawings: `camera(film, f)` gives `{ cx, cy, z }`, `toScreen(cam, x, y)`, `boxFor(stateAt(prepare(film), f), "body/word")` the ink box of words in page pixels, `poses(film, f)`, `ease("glide", f, at, len)`, `tint(a, b, t)`.
+Component: `<Page film={film} f={f} blur={0.32} under={svgInPagePixels}>{svgInScreenPixels}</Page>`. For own drawings: `camera(film, f)` gives `{ cx, cy, z }`, `toScreen(cam, x, y)`, `boxFor(stateAt(prepare(film), f), "body/word")` the box of words in page pixels (ink left and right, capitals to baseline), `poses(film, f)`, `ease("glide", f, at, len)`, `tint(a, b, t)`.
 
 ## Checks and traps
 
-- **Loose line**: allow a break near it (`hyphens`), change the size by a quarter pixel or the span by one column, or rewrite. A word in `hyphens` is written small, with all its breaks.
+- **Loose line**: run `--fit`, allow a break near it (`hyphens`), or rewrite; with fewer than 34 signs to a line use `set: "left"`. A word in `hyphens` is written small, with all its breaks.
 - **The page must not shift under the camera.** A `reset` or `gone` moves everything that flows below. If the camera stands there, give that block a `row` in the same `move`.
 - **A swap nobody may see** goes into the middle of a trip: `move` 3 frames after the shot starts, `len: 2`.
 - **All stops look alike**: the most common fault. Change size, side and the number of words; print the four stills side by side.
