@@ -7,13 +7,14 @@ import type { Form } from "./shapes";
 export type Look = { paper: string; ink: string; dry: string; second?: string; secondDry?: string; hand: HandName; pen: PenName; weight?: number; drying?: number };
 type What = { write: string; draw?: undefined } | { draw: Form; write?: undefined };
 type Where = { waver?: number; x?: number; y?: number; size?: number; align?: "l" | "c" | "r"; s?: number; rot?: number; hand?: HandName; track?: number };
-export type Become = What & Where & { at: number; len?: number; how?: "glide" | "pull" | "thread"; curve?: Curve; weight?: number;
+export type Become = What & Where & { at: number; len?: number; how?: "glide" | "pull" | "thread"; curve?: Curve; weight?: number; swell?: number;
   /** what turns into what: [share of the old line, share of the new line], one or more pairs, 0 to 1 along the way; `shareAt` finds them */ match?: [number, number][] };
 export type Mark = What & Where & {
   id: string; at: number; len?: number;
   /** first frame of each word, from the voice */ beats?: number[];
   /** goes on where this mark ended, without lifting */ from?: string;
   pen?: PenName; weight?: number; ink?: string; dryBrush?: number;
+  /** the line gets thicker (or thinner) on its way: its end has `swell` times the weight of its beginning, a body, a path that comes nearer */ swell?: number;
   /** how much a drawn line trembles like a hand: 1 usual, 0 ruler. Writing has its own life. */ waver?: number;
   /** taken back along its own way */ back?: { at: number; len: number };
   /** disappears from its beginning, the line runs on */ eat?: { at: number; len: number };
@@ -57,6 +58,7 @@ const outline = (w: What & Where, look: Look, label: string): { line: Line; part
 };
 const headingAt = (l: Line, i: number, dir: 1 | -1) => { let j = i; while (l.x[j + dir] !== undefined && Math.hypot(l.x[j]! - l.x[i]!, l.y[j]! - l.y[i]!) < 8) j += dir; return (Math.atan2((l.y[j]! - l.y[i]!) * dir, (l.x[j]! - l.x[i]!) * dir) * 180) / Math.PI; };
 const penOf = (film: Film, m: Mark): PenName => m.pen ?? (m.draw !== undefined && /point|broad/.test(film.look.pen) ? "line" : film.look.pen);
+const swollen = (s: Stroke, k?: number): Stroke => (k === undefined || k === 1 ? s : { ...s, w: s.w.map((v, i) => v * mix(1, k, s.t[i]!)) });
 const cache = new WeakMap<Film, Map<string, Ready>>();
 
 export const ready = (film: Film, id: string): Ready => {
@@ -77,7 +79,7 @@ export const ready = (film: Film, id: string): Ready => {
   }
   const pen = penOf(film, m), wide = m.weight ?? (m.write !== undefined && !film.look.weight ? weight : (film.look.weight ?? weight));
   if (!PENS[pen]) throw new Error(`${label}: pen "${pen}" does not exist. Use ${Object.keys(PENS).join(", ")}.`);
-  const st = stroke(line, pen, wide, unit, m.dryBrush), natural = Math.max(5, st.cost / (m.write !== undefined ? unit * 0.95 : clamp(unit * 0.9, 26, 90)));
+  const st = swollen(stroke(line, pen, wide, unit, m.dryBrush), m.swell), natural = Math.max(5, st.cost / (m.write !== undefined ? unit * 0.95 : clamp(unit * 0.9, 26, 90)));
   const len = m.len ?? Math.round(natural), when = new Array<number>(st.x.length).fill(0), C = m.curve && m.curve !== "pen" ? CURVES[m.curve] : null;
   if (len < 1) throw new Error(`${label}: len ${len} is too short.`);
   if (m.beats) {
@@ -136,7 +138,7 @@ export const seen = (film: Film, id: string, f: number): Seen | null => {
   const turned = (m.becomes ?? []).filter((b) => f >= b.at);
   if (turned.length) {
     const list = m.becomes!, k = turned.length - 1, b = list[k]!, len = b.len ?? 26;
-    const target = (q: Become) => () => { const o = outline(q, film.look, `mark "${id}", becomes at ${q.at}`); return stroke(o.line, m.pen ?? (q.draw !== undefined && /point|broad/.test(film.look.pen) ? "line" : film.look.pen), q.weight ?? m.weight ?? film.look.weight ?? o.weight, o.unit, 0); };
+    const target = (q: Become) => () => { const o = outline(q, film.look, `mark "${id}", becomes at ${q.at}`); return swollen(stroke(o.line, m.pen ?? (q.draw !== undefined && /point|broad/.test(film.look.pen) ? "line" : film.look.pen), q.weight ?? m.weight ?? film.look.weight ?? o.weight, o.unit, 0), q.swell); };
     const A = k ? evenOf(list[k - 1]!, target(list[k - 1]!), list[k - 1]!.match) : evenOf(m, () => s), B = evenOf(b, target(b), b.match), t = (CURVES[b.curve ?? (b.how === "pull" ? "hand" : "glide")])(f, b.at, len);
     if (t >= 1) { const e = target(b)(), q = e.x.length; return cut({ ...e, age: new Array(q).fill(f - b.at - len * 0.6), from: 0, to: q - 1 }, m, f, e.t); }
     const q = morph(A, B, t, b.how ?? "glide"), c = q.x.length, h = q.x.map((_, i) => { const j = Math.max(1, i); return Math.atan2(q.y[j]! - q.y[j - 1]!, q.x[j]! - q.x[j - 1]!); });

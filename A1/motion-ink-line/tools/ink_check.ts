@@ -12,7 +12,7 @@ const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((
 const between = (v: number, a: number, b: number) => v >= a && v <= b;
 
 // 1. the list itself: names, unknown keys, values of the wrong kind
-const KEYS = new Set("id write draw x y size align s rot hand track waver at len beats from pen weight ink dryBrush back eat becomes move ride with cover out wet curve set last".split(" ")), CURVE = ["even", "glide", "soft", "hand", "fall", "cut"];
+const KEYS = new Set("id write draw x y size align s rot hand track waver at len beats from pen weight ink dryBrush swell back eat becomes move ride with cover out wet curve set last".split(" ")), CURVE = ["even", "glide", "soft", "hand", "fall", "cut"];
 const names = film.marks.map((m) => m.id);
 names.forEach((n, i) => { if (names.indexOf(n) !== i) fault.push(`two marks are called "${n}"`); });
 for (const k of ["paper", "ink", "dry", "second", "secondDry"] as const) if (look[k] !== undefined && !/^#[0-9a-f]{6}$/i.test(look[k]!)) fault.push(`look.${k} "${look[k]}" is not a colour like #3B1D14`);
