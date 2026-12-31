@@ -155,6 +155,11 @@ export const row = (name: string, values: number[], o: { x0?: number; step?: num
 /** Columns built of equal pieces, one piece for one thing: units("day", [1, 1, 2, 3], ...). `size` is [w, v] of a piece in data units, `gap` the space above it, `every` frames from column to column, `rise` from piece to piece. */
 export const units = (name: string, counts: number[], o: { x0?: number; step?: number; base?: number; size: XY; gap: number; at: number; every?: number; rise?: number; len?: number; color?: string; out?: number }): Bar[] =>
   counts.flatMap((n, i) => Array.from({ length: n }, (_, k): Bar => ({ name: `${name}${i}-${k}`, x: (o.x0 ?? 0) + i * (o.step ?? 1), v: o.size[1], w: o.size[0], base: (o.base ?? 0) + k * (o.size[1] + o.gap), color: o.color, in: o.at + i * (o.every ?? 12) + k * (o.rise ?? 3), len: o.len ?? 9, ...(o.out === undefined ? {} : { out: o.out }) })));
+/** Bars from all over the chart come together in one pile at x, each on top of the last, in the order of the list. Gives the turns. `base` is the foot of the pile, `every` frames from one to the next. */
+export const pile = (bars: Bar[], o: { x: number; base?: number; at: number; every?: number; len?: number; gap?: number }): Turn[] => {
+  let foot = o.base ?? 0;
+  return bars.map((b, i): Turn => { const t: Turn = { at: o.at + i * (o.every ?? 2), of: b.name, to: { x: o.x, base: foot }, len: o.len ?? 14, curve: "glide" }; foot += b.v + (o.gap ?? 0); return t; });
+};
 /** One bar cut into n equal pieces at frame `at`: same place, same sum. Send the pieces on with turns that keep v times w. Pieces: name-0 (lowest, or leftmost with way "upright") ... Put the returned bars in place of the old one. `now`: where the bar stands at that frame, if a turn has moved it. */
 export const cut = (b: Bar, n: number, at: number, now: Partial<Pick<Bar, "x" | "v" | "base" | "w">> & { way?: "level" | "upright" } = {}): Bar[] => {
   const { way, ...place } = now, q = { ...b, ...place }, up = way === "upright", v = up ? q.v : q.v / n, w = up ? q.w / n : q.w;

@@ -41,10 +41,12 @@ for (const k of ["x", "y"] as const) {
 // 2. bars: they stand on their base, equal widths, nothing lost when a bar is cut
 const widths = new Set(bars.filter((b) => !b.same).map((b) => b.w));
 if (widths.size > 1) note.push(`bars have ${widths.size} widths (${[...widths].join(", ")}): width reads as amount, so say why`);
+const footless: string[] = [];
 for (const b of bars) {
   let hidden = 0;
-  for (const f of F) { const q = barAt(film, f, b.name); if (!q.seen || turns.some((t) => t.of === b.name && f >= t.at && ("box" in t.to || "door" in t.to))) { hidden = 0; continue; } const d = barData(film, f, b), s = S[f]!; const cutOff = s.y[0] > d.base + 1e-6 && d.v > 0 && s.py(d.base) > 1920; hidden = cutOff ? hidden + 1 : 0; if (hidden === 45) note.push(`bar "${b.name}" stands for ${hidden} frames without its foot on screen (to ${f}): its height cannot be compared`); }
+  for (const f of F) { const q = barAt(film, f, b.name); if (!q.seen || turns.some((t) => t.of === b.name && f >= t.at && ("box" in t.to || "door" in t.to))) { hidden = 0; continue; } const d = barData(film, f, b), s = S[f]!; const cutOff = s.y[0] > d.base + 1e-6 && d.v > 0 && s.py(d.base) > 1920; hidden = cutOff ? hidden + 1 : 0; if (hidden === 45 && !footless.includes(b.name)) footless.push(b.name); }
 }
+if (footless.length) note.push(`without their foot on screen for 45 frames or more, so their height cannot be compared: ${footless.slice(0, 4).join(", ")}${footless.length > 4 ? ` and ${footless.length - 4} more` : ""}`);
 for (const g of new Set(bars.map((b) => b.same).filter(Boolean))) {
   const parts = bars.filter((b) => b.same === g), sum = F.map((f) => parts.reduce((a, b) => { const q = barAt(film, f, b.name); return a + (q.seen ? barData(film, f, b).v * barData(film, f, b).w : 0); }, 0)), at = parts[0]!.show?.[0] ?? 0, whole = sum[at + 1]!;
   const lost = F.find((f) => f > at + 1 && Math.abs(sum[f]! - whole) > whole * 0.02 && !parts.some((p) => turns.some((t) => t.of === p.name && f >= t.at && ("box" in t.to))) && !parts.some((p) => (p.out !== undefined && f >= p.out) || (p.show && f >= p.show[1])) && !turns.some((t) => parts.some((p) => p.name === t.of) && "v" in t.to && t.to.v === 0 && f >= t.at));
