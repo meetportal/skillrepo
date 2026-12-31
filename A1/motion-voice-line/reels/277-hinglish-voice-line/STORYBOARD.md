@@ -12,13 +12,18 @@
 |---|---|---|
 | 0 | (she hums) | her bars settle into "Reply", in her line; "nahi aaya." below. His field lies still |
 | 36 | reply kaise aayega | his field rises, covers her words, her line gives way upward |
-| 98 | seedha spam mein | her line stands up and drops straight into his field, beside "spam" |
-| 169 | (gasp) | it snaps back: "Kya?" |
-| 194 | main domain se bhej rahi hai na | the field at its highest, "Main domain?" as large as it goes |
-| 262 | (silence) | nothing moves. Then, tiny, on her line: "haan." |
-| 305 | Alag sending domains le | the field sinks; her line parts into two, "Alag." stands in the space |
-| 388 | dheere dheere warm up kar | the new line learns his voice, slower and rounder; one "dheere" above, one below |
-| 472 | Mailinfra ... setup sab wahi | the edge of his voice runs through the name; domains, inboxes, warm-up set themselves in order |
+| 98 | tere emails | her line carries the label "Tere emails" |
+| 123 | seedha spam mein | the line stands up and drops through his field, which floods up round "spam" |
+| 160 | (gasp) | everything snaps back, his field sinks to a strip: "Kya?" |
+| 194 | main domain se bhej rahi hai na | the field is up again, "Main domain?" |
+| 262 | (silence) | no voice; his field only comes slowly nearer. Then, on her line: "haan." |
+| 305 | Simple hai | the field sinks, her line comes down with it and uncovers the words |
+| 336 | Alag sending domains le | her line parts into two, "Alag." stands in the space between cold email and main domain |
+| 388 | inboxes ko dheere dheere warm up kar | a hair thin line, "inbox"; with each "dheere" it gets thicker and bolder, and it moves with his voice now |
+| 472 | main toh Mailinfra use karta hoon | the edge of his voice rises through the name and turns it from green to pale |
+| 533 | setup sab wahi kar dete hain | he lifts her one line into three, one for each beat: domains, inboxes, warm-up; then his field rises over all three and takes them on; what is left is one line |
 | 604 | (she hums, upward) | the first picture again, one word different: "Reply aaya!" |
 | 634 | Haha, bola tha na | **signature:** he laughs, and her line laughs in the same wave |
-| 696 | Free mein start kar | her line comes to rest on his edge; the offer in his field; last, small: "haan." |
+| 696 | Free mein start kar | a picture of its own, both lines still in step |
+| 741 | Paisa tab dena jab kaam kare | her line comes to rest on his edge, the name comes up out of it |
+| 806 | (she hums) | the offer goes, name and address stay, and she says "haan." again |
