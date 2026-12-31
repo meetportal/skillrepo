@@ -16,8 +16,17 @@ import sys
 import numpy as np
 from scipy.signal import butter, fftconvolve, sosfilt
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from mix import VOICE_CHAIN  # noqa: E402
+# what the voice goes through: rumble out, a little less box, a little more presence, softer s, even level, a trace of room
+VOICE_CHAIN = (
+    "highpass=f=75:poles=2,"
+    "equalizer=f=240:t=q:w=1.1:g=-2,"
+    "equalizer=f=3300:t=q:w=1.3:g=1.5,"
+    "equalizer=f=11000:t=h:w=0.7:g=1,"
+    "deesser=i=0.25:m=0.5:f=0.55,"
+    "acompressor=threshold=-21dB:ratio=2.5:attack=12:release=160:makeup=1.6:knee=6,"
+    "aecho=0.9:0.9:19|31:0.045|0.03,"
+    "alimiter=limit=0.89:attack=3:release=40:level=false"
+)
 
 R, FPS = 48000, 30
 rng = np.random.default_rng(11)
@@ -91,9 +100,9 @@ def make(c):
         y = np.sin(ph) + .28 * np.sin(2 * ph) + .1 * np.sin(3 * ph)
         y = y * (.9 + .1 * np.sin(2 * np.pi * 4.6 * x / FPS)) + .05 * norm(noise(len(x) / R + .01, 2500, 8000))[:len(x)]
         y = edge(y, min(.12, len(x) / R / 3), min(.16, len(x) / R / 3))
-    elif s in ("land", "pat"):   # paper lies down on the table; pat has more hand in it
+    elif s in ("land", "pat"):   # something light lies down; pat has more hand in it
         x = t(.25); y = norm(noise(.25, 180, 1700)) * np.exp(-x * (42 if s == "pat" else 60)) + (.9 if s == "pat" else .5) * np.sin(2 * np.pi * (f / 2 * x + 5 * (1 - np.exp(-x * 60)) / 60)) * np.exp(-x * 26)
-    elif s == "stamp":   # wood on paper on a table
+    elif s == "stamp":   # wood on a table
         x = t(.5); y = np.sin(2 * np.pi * (f * x + f * .7 * (1 - np.exp(-x * 50)) / 50)) * np.exp(-x * 17) + .5 * np.sin(2 * np.pi * 410 * x) * np.exp(-x * 70) + .5 * norm(noise(.5, 500, 5000)) * np.exp(-x * 150)
     else:
         raise SystemExit(f"no sound called {s}")

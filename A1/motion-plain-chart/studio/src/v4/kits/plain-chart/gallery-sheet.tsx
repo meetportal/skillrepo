@@ -1,6 +1,6 @@
 import { FC } from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { Chart, Film, cut, fit, row } from ".";
+import { Chart, Film, cut, fit, row, units } from ".";
 
 /** Every part once, in small films of 160 frames. Copy a block into film.ts. */
 const base = { id: "gallery", frames: 160, plot: [110, 560, 860, 700] as [number, number, number, number], rest_from: 120, bed: [], sounds: [] };
@@ -22,13 +22,17 @@ export const FILMS: Film[] = [
     lines: [{ name: "a", data: [[0, 2.4], [5, 4], [10, 6]], draw: [{ at: 0, to: 10, len: 60 }] }] },
   { ...base, look, views: [{ at: 0, x: [0, 10], y: [0, 10] }], says: [title("line to path, rule"), { say: "a ring", x: 540, y: 940, size: 100, in: 72, out: 104 }], lines: [{ name: "a", data: [[0, 2], [4, 6], [6, 4], [10, 9]], width: 14, color: "accent" }],
     turns: [{ at: 30, of: "a", to: { path: Array.from({ length: 61 }, (_, i): [number, number] => [540 + 260 * Math.sin((i * Math.PI) / 30), 910 - 260 * Math.cos((i * Math.PI) / 30)]) }, len: 34 }, { at: 108, of: "a", to: { rule: [110, 1100, 970, 1100] }, len: 26 }] },
-  { ...base, look, views: [{ at: 0, x: [0, 10], y: [0, 10] }], says: [title("counter, words, marks"), { say: "word by word", x: 110, y: 1180, size: fit("word by word", 860, 140, { font: "schibsted", wght: 700 }), align: "l", words: [40, 56, 72], hi: { by: "accent" } }], counters: [{ values: ["one", "a few", "enough"], at: [10, 50, 90], x: 110, y: 820, size: 220, align: "l" }], marks: [{ kind: "ring", x: 890, y: 1040, r: 56, width: 16, color: "accent", in: 20, len: 60 }, { kind: "rule", from: [110, 950], to: [970, 950], in: 30 }] },
+  { ...base, look, views: [{ at: 0, x: [0, 10], y: [0, 10] }], says: [title("counter, words, marks"), { say: "word by word", x: 110, y: 1180, size: fit("word by word", 860, 140, { font: "schibsted", wght: 700 }), align: "l", words: [40, 56, 72], hi: { by: "accent" } }], counters: [{ values: ["one", "a few", "enough"], at: [10, 50, 90], x: 110, y: 820, size: 220, align: "l" }], marks: [{ kind: "ring", x: 926, y: 690, r: 40, width: 16, color: "accent", in: 20, len: 60 }, { kind: "rule", from: [110, 950], to: [970, 950], in: 30 }] },
+  { ...base, look, views: [{ at: 0, x: [0, 8], y: [0, 8] }], axis: { x: {} }, says: [title("units, one leaves")],
+    bars: units("day", [1, 1, 2, 3, 4], { x0: 1, step: 1.4, size: [0.9, 0.8], gap: 0.4, at: 4, every: 12, rise: 4, color: "accent" }), turns: [{ at: 100, of: "day4-3", to: { box: [850, 480, 60, 60] }, len: 20 }]  },
+  { ...base, look, views: [{ at: 0, x: [0, 10], y: [0, 10] }], axis: { x: {} }, says: [title("a block falls on it"), { say: "reply.", within: "r", y: 130, size: 120, color: "ground" }], marks: [{ kind: "rule", from: [110, 1330], to: [970, 1330], dash: 24, color: "accent", in: 90, len: 40 }],
+    lines: [{ name: "a", data: [[0, 1], [5, 5, "straight"], [10, 5, "straight"]], area: "ink", width: 0 }], bars: [{ name: "r", x: 7.4, v: 2.6, base: 16, w: 4.6, color: "accent" }], turns: [{ at: 30, of: "r", to: { base: 5 }, len: 12, curve: "fall" }] },
 ];
 export const PlainChartGallery: FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ backgroundColor: "#777" }}>
-      {FILMS.map((film, i) => <div key={i} style={{ position: "absolute", left: 8 + (i % 4) * 268, top: 480 + Math.floor(i / 4) * 480, width: 1080, height: 1920, transform: "scale(0.242)", transformOrigin: "0 0", overflow: "hidden" }}><Chart film={film} f={f} /></div>)}
+      {FILMS.map((film, i) => <div key={i} style={{ position: "absolute", left: 6 + (i % 5) * 215, top: 560 + Math.floor(i / 5) * 400, width: 1080, height: 1920, transform: "scale(0.194)", transformOrigin: "0 0", overflow: "hidden" }}><Chart film={film} f={f} /></div>)}
     </AbsoluteFill>
   );
 };
