@@ -80,7 +80,9 @@ const texts = film.words.map((w: any) => {
     for (const o of K.linesOf(film, w)) for (const g of o.l.glyphs) { if (/[.,'’…]/.test(g.ch)) continue; const x = q.x + q.s * (o.x + (g.x0 + g.x1) / 2), y = q.y + q.s * (o.y + (g.y0 + g.y1) / 2); if (x < 0 || x > 1080 || y < 0 || y > 1920) continue; at(x, y, h); if (w.on || w.front) { h.bx = x; h.by = y; h.dx = h.dy = 0; } cs.push(ratio(lum(E.linear(q.color)), lum(behind(f, x, y, h, w.front)))); }
     cs.sort((p, q) => p - q); if (cs.length) con = Math.min(con, cs[Math.floor(cs.length * 0.1)]!);
   }
-  const mid = m0, box = K.boxOf(film, w, mid).map(Math.round), size = Math.round(w.size * K.wordAt(film, w, mid).s), need = size >= 90 ? 3 : 4.5;
+  // measured on the last readable frame on which the word stands still: one that leaves together with its sheet is not at fault
+  let mid = Math.min(z - 1, from < 0 ? m0 : from + best - 1); if (from >= 0) for (let f = mid; f > from; f--) { const p = K.boxOf(film, w, f), q = K.boxOf(film, w, f - 1); if (p.every((v: number, i: number) => Math.abs(v - q[i]!) < 0.6)) { mid = f; break; } }
+  const box = K.boxOf(film, w, mid).map(Math.round), size = Math.round(w.size * K.wordAt(film, w, mid).s), need = size >= 90 ? 3 : 4.5;
   if (!w.tease && con < need) bad.push(`${name(w)} has contrast ${con.toFixed(1)} where it is weakest, needs ${need}: another colour, or move the form behind it`);
   if (!w.loose && !w.tease && (box[0]! < 70 || box[2]! > 1010 || box[1]! < 270 || box[3]! > 1300)) bad.push(`${name(w)} leaves the safe area (x 70 to 1010, y 270 to 1300): ${box.join(" ")}`);
   if (w.tease && broken < 6) note.push(`${name(w)} is a tease but is never broken: is there a pane in front of it, and is far above 20?`);
