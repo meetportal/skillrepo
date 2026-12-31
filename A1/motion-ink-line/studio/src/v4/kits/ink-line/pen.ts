@@ -6,7 +6,7 @@ export const PENS: Record<PenName, { hair: number; angle?: number; dry: number; 
   /** pointed nib: hair line up, full weight down */ point: { hair: 0.24, dry: 0, press: 1.25 },
   /** edged nib held at 40 degrees */ broad: { hair: 0.16, angle: 40, dry: 0.1, press: 1 },
   /** soft round brush: heavy, thins and runs dry when it is quick */ brush: { hair: 0.42, dry: 0.75, press: 0.9 },
-  /** the pointed nib as one draws with it: every direction has body; forms take it by themselves when the film writes with point or broad */ line: { hair: 0.52, dry: 0, press: 1 },
+  /** the pointed nib as one draws with it: every direction has body; forms take it by themselves when the film writes with point or broad */ line: { hair: 0.46, dry: 0, press: 1 },
   /** even line with a little life */ round: { hair: 0.8, dry: 0, press: 1 },
 };
 /** A line with everything a pen adds. `t`: time from 0 to 1, `w`: width in px, `slow`: 0 quick to 1 standing, `dry`: 0 full brush to 1 empty. */
@@ -45,6 +45,7 @@ export const stroke = (l: Line, pen: PenName, weight: number, unit: number, dryB
   const w = press.map((p, i) => {
     let v = P.hair + (1 - P.hair) * p;
     if (pen === "brush") v *= 1.12 - 0.24 * clamp(speed[i]! - 0.4);
+    if (pen === "line") v *= 0.86 + 0.34 * clamp(1.25 - speed[i]!);
     if (pen === "round") v = 0.92 + 0.16 * p - 0.1 * clamp(speed[i]! - 0.6);
     const e = clamp(ends[i]! / (weight * 0.9) + 0.02);
     // a dot: set down, not drawn

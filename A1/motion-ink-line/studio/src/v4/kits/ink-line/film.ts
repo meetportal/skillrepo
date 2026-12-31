@@ -18,6 +18,9 @@ export type Mark = What & Where & {
   /** taken back along its own way */ back?: { at: number; len: number };
   /** disappears from its beginning, the line runs on */ eat?: { at: number; len: number };
   becomes?: Become[]; move?: { at: number; len?: number; x?: number; y?: number; rot?: number; s?: number; curve?: Curve }[];
+  /** goes along the line of another mark: from and to are shares of its way (0 to 1), `up` px above it */ ride?: { on: string; at: number; len: number; from?: number; to?: number; up?: number; curve?: Curve };
+  /** fixed to another mark: moves, turns, grows and rides with it */ with?: string;
+  /** the inside of a closed form hides what was drawn before it, as one letter lies on another */ cover?: boolean;
   out?: number; wet?: boolean; curve?: "pen" | Curve;
   /** for the check */ set?: boolean; last?: number;
 };
@@ -149,11 +152,16 @@ const cut = (v: Seen, m: Mark, f: number, t: number[]): Seen | null => {
   if (m.eat && f >= m.eat.at) from = Math.max(from, find(rest(f, m.eat.at, m.eat.len)));
   return to - from < 0.05 ? null : { ...v, from, to };
 };
+const ways = new WeakMap<object, number[]>();
+const wayOf = (l: Line) => { let w = ways.get(l); if (!w) { let d = 0; ways.set(l, (w = l.x.map((v, i) => (d += i ? Math.hypot(v - l.x[i - 1]!, l.y[i]! - l.y[i - 1]!) : 0)))); } return w; };
 /** Place of a mark in frame f: shift, turn and scale about its own x, y. */
-export const moved = (film: Film, m: Mark, f: number) => {
+export const moved = (film: Film, m: Mark, f: number): { x: number; y: number; rot: number; s: number; ox: number; oy: number } => {
+  if (m.with) { const p = film.marks.find((q) => q.id === m.with); if (!p || p.with) throw new Error(`mark "${m.id}": with "${m.with}" must name a mark that is not itself fixed to another.`); return moved(film, p, f); }
   const b = ready(film, m.id).box, p = { x: m.x ?? (b[0] + b[2]) / 2, y: m.y ?? (b[1] + b[3]) / 2 };
   const v = { x: p.x, y: p.y, rot: 0, s: 1 };
   for (const k of ["x", "y", "rot", "s"] as const) for (const q of m.move ?? []) if (q[k] !== undefined && f >= q.at) v[k] = mix(v[k], q[k]!, (CURVES[q.curve ?? "glide"])(f, q.at, q.len ?? 20));
+  const g = m.ride;
+  if (g && f >= g.at) { const l = ready(film, g.on).line, n = l.x.length - 1, way = wayOf(l), u = mix(g.from ?? 0, g.to ?? 1, (CURVES[g.curve ?? "even"])(f, g.at, g.len)) * way[n]!; let a = 0, b = n; while (b - a > 1) { const c = (a + b) >> 1; if (way[c]! <= u) a = c; else b = c; } const t = clamp((u - way[a]!) / (way[b]! - way[a]! || 1)); v.x = mix(l.x[a]!, l.x[b]!, t); v.y = mix(l.y[a]!, l.y[b]!, t) - (g.up ?? 0); }
   return { ...v, ox: p.x, oy: p.y };
 };
 /** The nib in frame f in world px, or null while no line grows. */

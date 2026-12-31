@@ -65,6 +65,7 @@ export const Ink: FC<{ film: Film; f: number; only?: string[]; without?: string[
       const v = seen(film, m.id, f); if (!v) continue;
       const p = moved(film, m, f), [wet, dry] = inkOf(film.look, m.ink);
       c.setTransform(Q * z, 0, 0, Q * z, Q * (540 - cx * z), Q * (960 - cy * z)); c.translate(p.x, p.y); c.rotate((p.rot * Math.PI) / 180); c.scale(p.s, p.s); c.translate(-p.ox, -p.oy);
+      if (m.cover) { c.fillStyle = film.look.paper; c.beginPath(); for (let i = Math.ceil(v.from); i <= Math.floor(v.to); i++) if (i === Math.ceil(v.from) || v.up[i]) c.moveTo(v.x[i]!, v.y[i]!); else c.lineTo(v.x[i]!, v.y[i]!); c.fill(); }
       paint(c, v, wet, dry, film.look.paper, film.look.drying ?? 40, m.wet !== false);
     }
   });

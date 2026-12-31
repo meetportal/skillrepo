@@ -12,7 +12,7 @@ const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((
 const between = (v: number, a: number, b: number) => v >= a && v <= b;
 
 // 1. the list itself: names, unknown keys, values of the wrong kind
-const KEYS = new Set("id write draw x y size align s rot hand track waver at len beats from pen weight ink dryBrush back eat becomes move out wet curve set last".split(" ")), CURVE = ["even", "glide", "soft", "hand", "fall", "cut"];
+const KEYS = new Set("id write draw x y size align s rot hand track waver at len beats from pen weight ink dryBrush back eat becomes move ride with cover out wet curve set last".split(" ")), CURVE = ["even", "glide", "soft", "hand", "fall", "cut"];
 const names = film.marks.map((m) => m.id);
 names.forEach((n, i) => { if (names.indexOf(n) !== i) fault.push(`two marks are called "${n}"`); });
 for (const k of ["paper", "ink", "dry", "second", "secondDry"] as const) if (look[k] !== undefined && !/^#[0-9a-f]{6}$/i.test(look[k]!)) fault.push(`look.${k} "${look[k]}" is not a colour like #3B1D14`);
@@ -26,7 +26,9 @@ for (const m of film.marks) {
   for (const [k, l] of [["becomes", m.becomes], ["move", m.move]] as const) for (const q of l ?? []) { if (q.curve && !CURVE.includes(q.curve)) fault.push(`${label}, ${k} at ${q.at}: curve "${q.curve}" does not exist. Use ${CURVE.join(", ")}`); if (typeof q.at !== "number") fault.push(`${label}, ${k}: "at" is missing`); }
   for (const b of m.becomes ?? []) if (b.how && !["glide", "pull", "thread"].includes(b.how)) fault.push(`${label}, becomes at ${b.at}: how "${b.how}" does not exist. Use glide, thread or pull`);
   for (const t of [m, ...(m.becomes ?? [])]) if (t.write !== undefined) { const h = t.hand ?? look.hand; try { const no = missing(t.write, h); if (no.length) fault.push(`${label}: the hand "${h}" cannot write ${no.join(" ")}${no.some((c) => /\d/.test(c)) ? "; write numbers as words" : ""}`); } catch { fault.push(`${label}: hand "${h}" does not exist. Use letter, note or caps`); } }
-  try { inkOf(look, m.ink); ready(film, m.id); } catch (e) { fault.push((e as Error).message); }
+  if (m.ride && !names.includes(m.ride.on)) fault.push(`${label}: ride.on "${m.ride.on}" is not a mark`);
+  for (const k of ["from", "to"] as const) { const v = m.ride?.[k]; if (v !== undefined && (v < 0 || v > 1)) fault.push(`${label}: ride.${k} is a share of the way, 0 to 1`); }
+  try { inkOf(look, m.ink); ready(film, m.id); if (m.with) moved(film, m, 0); } catch (e) { fault.push((e as Error).message); }
 }
 for (const k of film.camera ?? []) { if (!k.v === !k.pen) fault.push(`camera at ${k.at}: give v: [x, y, zoom] or pen: [dx, dy, zoom]`); else if ((k.v ?? k.pen)!.length !== 3) fault.push(`camera at ${k.at}: three numbers are needed, x, y, zoom`); if (k.curve && !CURVE.includes(k.curve)) fault.push(`camera at ${k.at}: curve "${k.curve}" does not exist. Use ${CURVE.join(", ")}`); }
 if (fault.length) stop();

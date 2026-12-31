@@ -123,7 +123,7 @@ const signs: Record<string, Glyph> = {
   "/": g("70,226 -10,-20", "cap", "stop", undefined, 64), "(": g("40,236>-140 0,100>-90 40,-40>-40", "cap", "stop", undefined, 40), ")": g("0,236>-40 40,100>-90 0,-40>-140", "cap", "stop", undefined, 40),
   "@": g("112,120>170 82,130>180 44,80>-90 76,40>0 112,120! 118,50>-80 150,60>70 80,196>180 -10,84>-90 80,-24>0 140,0>25", "cap", "stop", undefined, 164), "+": g("0,70 76,70 ^38,108 38,32", "cap", "stop", undefined, 76),
 };
-const GAP = { low: { oval: 36, stem: 46, tall: 40, e: 34, s: 36 }, top: { oval: 6, stem: 22, tall: 16, e: 22, s: 10 }, loop: { oval: -2, stem: 26, tall: 20, e: 18, s: 10 } };
+const GAP = { low: { oval: 36, stem: 46, tall: 40, e: 34, s: 36 }, top: { oval: 8, stem: 24, tall: 18, e: 36, s: 14 }, loop: { oval: -2, stem: 26, tall: 20, e: 18, s: 10 } };
 export const HANDS: Record<HandName, Hand> = {
   letter: { slant: 0.4, wide: 1, cap: 220, glyphs: { ...looped, ...swash, ...signs }, gap: GAP, space: 78, after: 30, joinTall: true },
   note: { slant: 0.06, wide: 1.1, cap: 220, glyphs: { ...plain, ...roman, ...signs }, gap: GAP, space: 84, after: 30, joinTall: false },
