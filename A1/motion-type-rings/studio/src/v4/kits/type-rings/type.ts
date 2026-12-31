@@ -1,28 +1,28 @@
 import { clamp } from "./ease";
-import aleo from "./aleo.json";
-import besley from "./besley.json";
-import literata from "./literata.json";
+import archivo from "./archivo.json";
+import brygada from "./brygada.json";
+import familjen from "./familjen.json";
 
 type Glyph = { o: string; p: number[][]; a: number[] };
 type Face = { upm: number; cap: number; xh: number; wght: number[]; wdth: number[] | null; space: number[]; glyphs: Record<string, Glyph>; kern: Record<string, number[]> };
-const FACES = Object.fromEntries(Object.entries({ besley, literata, aleo }).map(([k, v]) => [k, [v, v]])) as unknown as Record<string, [Face, Face]>;
+const FACES = Object.fromEntries(Object.entries({ archivo, familjen, brygada }).map(([k, v]) => [k, [v, v]])) as unknown as Record<string, [Face, Face]>;
 /** Add a face made by tools/type_outlines.py under a name of its own. Other kits bring their typefaces this way. */
 export const addFace = (name: string, upright: unknown, italic: unknown = upright) => { FACES[name] = [upright as Face, italic as Face]; };
 
 export type Style = {
   size: number;
-  /** 400 to 900 */
+  /** archivo 600 to 900, familjen and brygada 400 to 700 */
   wght?: number;
-  /** only for faces made with a width axis */
+  /** archivo 100 to 125 */
   wdth?: number;
   italic?: boolean;
   /** in em; -0.02 for quiet lines, -0.035 to -0.045 for key words */
   track?: number;
-  font?: "besley" | "literata" | "aleo" | (string & {});
+  font?: "archivo" | "familjen" | "brygada" | (string & {});
   /** extra space in em after a pair, for kerning by eye: { "rd": -0.01 } */
   pairs?: Record<string, number>;
 };
-export type Placed = { ch: string; i: number; x: number; adv: number; d: string; x0: number; x1: number; y0: number; y1: number };
+export type Placed = { ch: string; i: number; x: number; adv: number; d: string; o: string; p: number[]; x0: number; x1: number; y0: number; y1: number };
 export type Line = { glyphs: Placed[]; width: number; x0: number; x1: number; top: number; bottom: number; cap: number; xh: number; size: number };
 
 const cache = new Map<string, Line>();
@@ -31,7 +31,7 @@ export const layout = (text: string, s: Style): Line => {
   const key = text + JSON.stringify(s);
   const hit = cache.get(key);
   if (hit) return hit;
-  const face = FACES[s.font ?? "besley"]?.[s.italic ? 1 : 0];
+  const face = FACES[s.font ?? "archivo"]?.[s.italic ? 1 : 0];
   if (!face) throw new Error(`no typeface called "${s.font}"; add it with addFace`);
   const wt = clamp(((s.wght ?? 600) - face.wght[0]!) / (face.wght[1]! - face.wght[0]!));
   const wd = face.wdth ? clamp(((s.wdth ?? 100) - face.wdth[0]!) / (face.wdth[1]! - face.wdth[0]!)) : 0;
@@ -49,17 +49,19 @@ export const layout = (text: string, s: Style): Line => {
       x += at(face.space) * u + gap;
       return;
     }
+    const p: number[] = [];
     let d = "", n = 0, x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
     const pt = () => {
       const px = k.reduce((sum, w, c) => sum + w * g.p[c]![n]!, 0) * u;
       const py = -k.reduce((sum, w, c) => sum + w * g.p[c]![n + 1]!, 0) * u;
       n += 2;
+      p.push(px, py);
       x0 = Math.min(x0, px); x1 = Math.max(x1, px); y0 = Math.min(y0, py); y1 = Math.max(y1, py);
       return `${px.toFixed(2)} ${py.toFixed(2)}`;
     };
     for (const op of g.o) d += op === "Z" ? "Z" : op === "Q" ? `Q${pt()} ${pt()}` : op === "C" ? `C${pt()} ${pt()} ${pt()}` : op + pt();
     const adv = at(g.a) * u;
-    glyphs.push({ ch, i, x, adv, d, x0: x + x0, x1: x + x1, y0, y1 });
+    glyphs.push({ ch, i, x, adv, d, o: g.o, p, x0: x + x0, x1: x + x1, y0, y1 });
     x += adv + (face.kern[ch + next] ? at(face.kern[ch + next]!) * u : 0) + gap;
   });
   if (!glyphs.length) throw new Error("layout: the text is empty");

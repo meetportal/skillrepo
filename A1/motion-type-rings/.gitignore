@@ -1,7 +1,7 @@
-!studio/public/vo/*-type-rings/
 .venv/
-node_modules/
 out/
+node_modules/
 reels/starter-type-rings/
 studio/public/vo/*
+!studio/public/vo/*-type-rings/
 studio/public/vo/*/vo.wav

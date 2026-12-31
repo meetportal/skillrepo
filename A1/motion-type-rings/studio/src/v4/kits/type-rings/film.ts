@@ -1,0 +1,62 @@
+/** A film of rings as plain data. World pixels, the centre is [0, 0]; degrees run clockwise from the top. */
+import type { Curve } from "./ease";
+export type XY = [number, number];
+export type Look = { ground: string; ink: string; quiet: string; accent: string; font?: string; wght?: number; wdth?: number };
+export type Item = string | { say: string; color?: string };
+/** What every part has. Colours are names of `look` or hex. */
+type Part = { name: string; at?: XY; color?: string; alpha?: number; show?: [number, number]; z?: number };
+
+export type Ring = Part & {
+  /** radius of the baseline; for spokes: where the words begin (read right) or end (read left) */
+  r: number;
+  size: number;
+  items: Item[];
+  /** the whole list again and again round the ring */
+  copies?: number;
+  /** round: words run along the circle. spoke: words stand like spokes, level at the reading place */
+  set?: "round" | "spoke";
+  /** where a word is read. Round: top (default) or bottom. Spoke: right (default) or left */
+  read?: "top" | "bottom" | "right" | "left";
+  /** even: equal angles (default). run: equal gaps, one after the other. fill: letterspaced until the end meets the beginning */
+  spread?: "even" | "run" | "fill";
+  /** spoke: words begin on one circle (in, default) or end on one circle (out), so that short words stand next to the ring outside them */
+  align?: "in" | "out";
+  /** run: gap between words in em (0.6) */
+  gap?: number;
+  /** run, fill: sign between the words, e.g. "·" or "/" */
+  sep?: string;
+  /** 0 to 1: how much of the ring is set, letter by letter from its beginning. 1 is closed */
+  part?: number;
+  /** 0 a ring, 1 a straight line through the reading place */
+  open?: number;
+  /** colour of everything that is not at the reading place; leave out for one colour */
+  quiet?: string;
+  /** the word at the reading place lies down on a straight line */
+  flat?: boolean;
+  /** bend the letters themselves; for heavy letters on small rings */
+  bent?: boolean;
+  wght?: number; wdth?: number; track?: number; font?: string; pairs?: Record<string, number>;
+  /** false: this ring is texture, nobody has to read it */
+  reads?: boolean;
+};
+export type Band = Part & { r: number; w: number; from?: number; part?: number; open?: number; cap?: "round" | "butt"; read?: "top" | "bottom" };
+export type Ticks = Part & { r: number; n: number; len: number; w: number; every?: { n: number; len: number; w?: number; color?: string }; part?: number };
+export type Hand = Part & { r0: number; r1: number; w: number; dot?: number; cap?: "round" | "butt"; trace?: { r: number; w: number; color?: string; from?: number } };
+export type Cover = Part & { r0: number; r1: number; hole: [number, number]; line?: number; lineColor?: string };
+export type Disc = Part & { r: number };
+export type TurnCurve = Curve | "brake" | "start";
+/** `to`: a word, its index, or degrees for parts without words. `by`: degrees, clockwise positive. */
+export type Turn = { at: number; ring: string | string[]; to?: string | number; by?: number; len?: number; curve?: TurnCurve; dir?: 1 | -1; full?: number; lag?: number };
+export type Change = { at: number; ring: string | string[]; len?: number; curve?: Curve; lag?: number; r?: number; size?: number; part?: number; open?: number; alpha?: number; w?: number; from?: number; len2?: number; r0?: number; r1?: number; hole?: XY; pos?: XY; color?: string; quiet?: string };
+export type View = { at: number; on?: XY | string; to?: XY; zoom?: number; rot?: number; len?: number; curve?: Curve };
+export type Say = {
+  say: string; x: number; y: number; size: number; align?: "c" | "l" | "r"; in: number; out?: number; how?: "cut" | "rise" | "fade"; leave?: "cut" | "rise" | "fade";
+  on?: "screen" | "world"; color?: string; wght?: number; wdth?: number; track?: number; font?: string; pairs?: Record<string, number>; lead?: number; last?: number; set?: boolean; z?: number;
+};
+export type Film = {
+  id: string; frames: number; look: Look;
+  rings?: Ring[]; bands?: Band[]; ticks?: Ticks[]; hands?: Hand[]; covers?: Cover[]; discs?: Disc[];
+  turns?: Turn[]; changes?: Change[]; views?: View[]; says?: Say[];
+  rest_from: number; grounds: [string, number][];
+  bed?: Record<string, unknown>[]; sounds?: { f: number; s: string; [k: string]: unknown }[]; fx_db?: number; bed_db?: number;
+};
