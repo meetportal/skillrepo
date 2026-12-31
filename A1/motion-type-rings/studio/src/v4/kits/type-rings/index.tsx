@@ -23,7 +23,7 @@ export const arc = (r: number, a: number, b: number) => {
 const Smear: FC<P & { name: string; r: number; size: number; children: (turn: number) => ReactNode }> = ({ film, f, name, r, size, children }) => {
   const now = rotOf(film, f, name), was = rotOf(film, f - 0.45, name), px = Math.abs(now - was) * DEG * r * eyeOf(film, f).zoom;
   const n = px > size * eyeOf(film, f).zoom * 0.16 ? Math.min(16, 2 + Math.ceil(px / Math.max(4, size * eyeOf(film, f).zoom * 0.05))) : 1;
-  if (n === 1) return <>{children(0)}</>;
+  if (n === 1 || indexOf(film).parts.get(name)!.turns.some((t) => t.curve === "cut" && f >= t.at && f < t.at + 1)) return <>{children(0)}</>;
   return <>{Array.from({ length: n }, (_, i) => <g key={i} opacity={Math.min(1, 1.7 / n)}>{children((was - now) * (i / (n - 1)))}</g>)}</>;
 };
 
@@ -103,8 +103,12 @@ export const SayOf: FC<P & { say: Say }> = ({ film, f, say: s }) => {
   const come = s.how === "rise" ? soft(f, s.in, 11) : 1, go = s.leave === "rise" ? leave(f, out - 7, 7) : 0;
   const o = (s.how === "fade" ? lin(f, s.in - 1, s.in + 4) : 1) * (s.leave === "fade" ? 1 - lin(f, out - 5, out) : 1);
   const id = `say${(s.say + s.in).replace(/[^a-z0-9]/gi, "")}${Math.round(s.y + 2000)}`, moves = come < 0.9995 || go > 0;
+  const base = s.with ? stateOf<{ name: string; r?: number }>(film, f, s.with) : null;
+  if (base && !base.on) return null;
+  const full = base?.kind === "disc" ? Math.max(1, ...[(indexOf(film).parts.get(s.with!)!.part.r as number) ?? 1, ...indexOf(film).parts.get(s.with!)!.changes.map((c) => c.r ?? 0)]) : 1;
+  const k = base?.kind === "disc" && s.grow !== false ? base.r! / (s.grow || full) : 1;
   return (
-    <g opacity={o < 0.999 ? o : undefined}>
+    <g opacity={o < 0.999 ? o : undefined} transform={base ? `translate(${base.at[0]} ${base.at[1]}) rotate(${base.rot})${k !== 1 ? ` scale(${k})` : ""}` : undefined}>
       {rows.map((row, i) => {
         const l = layout(row, st), x = startX(l, s.x, s.align ?? "c"), y = s.y + i * lead, h = l.bottom - l.top + s.size * 0.12;
         const body = <g fill={inkOf(film, s.color)} transform={`translate(${x.toFixed(2)} ${(y + (1 - come) * h - go * h).toFixed(2)})`}>{l.glyphs.map((g) => <path key={g.i} d={g.d} transform={`translate(${g.x.toFixed(2)} 0)`} />)}</g>;
@@ -115,13 +119,14 @@ export const SayOf: FC<P & { say: Say }> = ({ film, f, say: s }) => {
 };
 
 const Z = { disc: 0, ticks: 1, band: 2, ring: 3, hand: 4, cover: 5 } as const;
+const partZ = (film: Film, name: string) => { const p = indexOf(film).parts.get(name); if (!p) throw new Error(`a word lies on "${name}", but no part is called that`); return (p.part.z as number | undefined) ?? Z[p.kind]; };
 /** Everything of a film that lies in the world, in order of `z`: discs 0, ticks 1, bands 2, rings 3, hands 4, covers 5, words of the world 6. */
 export const Parts: FC<P & { only?: string[] }> = ({ film, f, only }) => {
   const all: { z: number; node: ReactNode }[] = [...indexOf(film).parts.values()].filter((p) => !only || only.includes(p.part.name)).map(({ kind, part }) => {
     const p = { film, f, name: part.name };
     return { z: (part.z as number | undefined) ?? Z[kind], node: kind === "ring" ? <RingOf key={part.name} {...p} /> : kind === "band" ? <BandOf key={part.name} {...p} /> : kind === "ticks" ? <TicksOf key={part.name} {...p} /> : kind === "hand" ? <HandOf key={part.name} {...p} /> : kind === "cover" ? <CoverOf key={part.name} {...p} /> : <DiscOf key={part.name} {...p} /> };
   });
-  if (!only) (film.says ?? []).forEach((s, i) => { if (s.on === "world") all.push({ z: s.z ?? 6, node: <SayOf key={`say${i}`} film={film} f={f} say={s} /> }); });
+  if (!only) (film.says ?? []).forEach((s, i) => { if (s.on === "world" || s.with) all.push({ z: s.z ?? (s.with ? partZ(film, s.with) + 0.01 : 6), node: <SayOf key={`say${i}`} film={film} f={f} say={s} /> }); });
   return <>{all.sort((a, b) => a.z - b.z).map((q) => q.node)}</>;
 };
 
@@ -132,7 +137,7 @@ export const Scene: FC<P & { children?: ReactNode; under?: ReactNode; over?: Rea
     <AbsoluteFill style={{ background: ground.startsWith("#") ? ground : inkOf(film, ground) }}>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", overflow: "hidden" }}>
         <g transform={`${e.rot ? `rotate(${e.rot} 540 820) ` : ""}translate(${e.b[0].toFixed(3)} ${e.b[1].toFixed(3)}) scale(${e.zoom.toFixed(6)})`}>{under}<Parts film={film} f={f} />{children}</g>
-        {(film.says ?? []).map((s, i) => (s.on === "world" ? null : <SayOf key={i} film={film} f={f} say={s} />))}
+        {(film.says ?? []).map((s, i) => (s.on === "world" || s.with ? null : <SayOf key={i} film={film} f={f} say={s} />))}
         {over}
       </svg>
     </AbsoluteFill>

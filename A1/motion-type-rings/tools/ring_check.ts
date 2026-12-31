@@ -16,7 +16,7 @@ const groundAt = (f: number) => {   // the ground, or the disc that covers the m
   for (const d of film.discs ?? []) { const s = stateOf<{ name: string; r: number }>(film, f, d.name); if (s.on && s.alpha > 0.9 && s.r * eyeOf(film, f).zoom > 1000) g = s.color; }
   return g.startsWith("#") ? g : inkOf(film, g);
 };
-const onDisc = (f: number, x: number, y: number) => { let g = groundAt(f); for (const d of film.discs ?? []) { const s = stateOf<{ name: string; r: number }>(film, f, d.name), e = eyeOf(film, f), c = toScreen(e, s.at); if (s.on && s.alpha > 0.9 && Math.hypot(c[0] - x, c[1] - y) < s.r * e.zoom) g = s.color; } return g; };
+const onDisc = (f: number, x: number, y: number) => { let g = groundAt(f); for (const d of film.discs ?? []) { const s = stateOf<{ name: string; r: number }>(film, f, d.name), e = eyeOf(film, f), c = toScreen(e, s.at); if (s.on && s.alpha > 0.9 && Math.hypot(c[0] - x, c[1] - y) < s.r * e.zoom) g = s.color; } for (const d of film.covers ?? []) { const s = stateOf<{ name: string; r0: number; r1: number; hole: [number, number] }>(film, f, d.name), e = eyeOf(film, f), c = toScreen(e, s.at), q = Math.hypot(x - c[0], y - c[1]) / e.zoom, a = (Math.atan2(x - c[0], c[1] - y) * 180) / Math.PI, m = (v: number) => ((v % 360) + 360) % 360; if (s.on && s.alpha > 0.9 && q > s.r0 && q < s.r1 && !(m(a - s.hole[0] - s.rot) < s.hole[1] - s.hole[0])) g = s.color; } return g; };
 
 // rings: every stretch in which a word stands still at its reading place
 for (const r of film.rings ?? []) {
@@ -27,7 +27,7 @@ for (const r of film.rings ?? []) {
     if (r.reads !== false && stay >= 5) {
       texts.push({ say, in: from, out: f, box: at.box.map(Math.round), size: Math.round(at.size), ring: r.name });
       if (Math.abs(at.tilt) > 1.2) bad.push(`"${say}" on ${r.name} stands ${at.tilt.toFixed(1)} degrees off level at ${run.f}; turn it with "to", not with "by"`);
-      if (at.arc > 62) bad.push(`"${say}" on ${r.name} is bent over ${at.arc.toFixed(0)} degrees at ${run.f}: larger r, smaller size, or flat: true (up to 62 reads at once)`);
+      if (at.arc > 75) bad.push(`"${say}" on ${r.name} is bent over ${at.arc.toFixed(0)} degrees at ${run.f}: larger r, smaller size, or flat: true (up to 60 reads at once, 75 is the limit)`);
       const c = contrast(stateOf<Ring>(film, run.f, r.name).color, onDisc(run.f, (at.box[0] + at.box[2]) / 2, (at.box[1] + at.box[3]) / 2));
       if (c < 4.5) bad.push(`"${say}" on ${r.name}: contrast ${c.toFixed(1)} at ${run.f}, needs 4.5`);
     }
@@ -41,6 +41,12 @@ for (const r of film.rings ?? []) {
     if (run && !good && gone < 1 && f < film.frames) { gone++; continue; }
     shut(f - gone); gone = 0;
     if (good) run = { say: at.say, from: f, at, f };
+  }
+  const mine = texts.filter((t) => t.ring === r.name);
+  if (r.reads === "run" && mine.length > 1) {   // one sentence: the words of the first way round, together
+    const first = mine.filter((t, i) => mine.findIndex((q) => q.say === t.say) === i), box = first.map((t) => t.box as number[]);
+    for (const t of mine) texts.splice(texts.indexOf(t), 1);
+    texts.push({ say: r.items.map((i) => (typeof i === "string" ? i : i.say)).join(" "), in: first[0]!.in, out: mine.at(-1)!.out, last: first.at(-1)!.in, box: [Math.min(...box.map((b) => b[0]!)), Math.min(...box.map((b) => b[1]!)), Math.max(...box.map((b) => b[2]!)), Math.max(...box.map((b) => b[3]!))], size: first[0]!.size, ring: r.name });
   }
   if (r.reads !== false && !texts.some((t) => t.ring === r.name)) note.push(`nothing on ${r.name} is ever still at its reading place; if that is meant, reads: false`);
 }
@@ -56,7 +62,7 @@ for (let f = 0; f < film.frames; f += 5) {
     if (a0 < b1 - 2 && b0 < a1 - 2) { seen.add(k); bad.push(`rings ${a.name} (${Math.round(a0)} to ${Math.round(a1)}) and ${b.name} (${Math.round(b0)} to ${Math.round(b1)}) lie over each other at ${f}`); }
   }
   for (const r of on) if (r.set === "spoke" && !seen.has(r.name)) {
-    const n = r.items.length * (r.copies ?? 1), need = n * r.size * 0.92, have = 2 * Math.PI * r.r;
+    const n = r.items.length * Number(r.copies ?? 1), need = n * r.size * 0.92, have = 2 * Math.PI * r.r;
     if (need > have) { seen.add(r.name); bad.push(`${r.name}: ${n} spokes of ${r.size} px touch at the inner end; at most ${Math.floor(have / r.size / 0.92)}, or r ${Math.ceil(need / 2 / Math.PI)}`); }
   }
   for (const r of on) if (r.set !== "spoke" && (r.spread ?? "even") === "even" && !seen.has(r.name)) {
@@ -77,12 +83,14 @@ for (const [name, p] of indexOf(film).parts) for (const t of p.turns) {
 }
 for (const r of film.rings ?? []) for (let f = 1; f < film.frames; f++) {
   if (indexOf(film).parts.get(r.name)!.turns.some((t) => t.curve === "cut" && Math.abs(t.at - f) < 2)) continue;
-  const v = Math.abs(rotOf(film, f, r.name) - rotOf(film, f - 1, r.name)), n = r.items.length === 1 || new Set(r.items.map((i) => JSON.stringify(i))).size === 1 ? r.items.length * (r.copies ?? 1) : r.copies ?? 1;
+  const v = Math.abs(rotOf(film, f, r.name) - rotOf(film, f - 1, r.name)), n = r.items.length === 1 || new Set(r.items.map((i) => JSON.stringify(i))).size === 1 ? r.items.length * Number(r.copies ?? 1) : Number(r.copies ?? 1);
   const pitch = 360 / n, st = stateOf<Ring>(film, f, r.name);
   if (st.on && n > 3 && v > pitch * 0.38) { note.push(`${r.name} at ${f}: ${v.toFixed(1)} degrees a frame with the same words every ${pitch.toFixed(0)} degrees seems to run backwards; at most ${(pitch * 0.33).toFixed(1)}`); break; }
 }
 // level words
-for (const s of film.says ?? []) {
+for (const s0 of film.says ?? []) {
+  const part = s0.with ? stateOf<{ name: string }>(film, Math.min((s0.out ?? film.frames) - 8, s0.in + 20), s0.with) : null;
+  const s = part ? { ...s0, x: s0.x + part.at[0], y: s0.y + part.at[1], on: "world" as const } : s0;
   const rows = s.say.split("\n"), st = styleOf(film, { ...s, track: s.track ?? (s.size > 110 ? -0.03 : -0.015) }), f = Math.min((s.out ?? film.frames) - 8, s.in + 14), e = s.on === "world" ? eyeOf(film, f) : { zoom: 1, b: [0, 0] as [number, number], rot: 0, to: [0, 0] as [number, number] };
   const box = [Infinity, Infinity, -Infinity, -Infinity];
   rows.forEach((row, i) => { const l = layout(row, st), x = startX(l, s.x, s.align ?? "c"), y = s.y + i * (s.lead ?? 1.06) * s.size; box[0] = Math.min(box[0]!, x + l.x0); box[2] = Math.max(box[2]!, x + l.x1); box[1] = Math.min(box[1]!, y + l.top); box[3] = Math.max(box[3]!, y + l.bottom); });

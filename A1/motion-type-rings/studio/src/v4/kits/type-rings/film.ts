@@ -11,8 +11,8 @@ export type Ring = Part & {
   r: number;
   size: number;
   items: Item[];
-  /** the whole list again and again round the ring */
-  copies?: number;
+  /** the whole list again and again round the ring; "fit": as often as it fits with its natural spacing */
+  copies?: number | "fit";
   /** round: words run along the circle. spoke: words stand like spokes, level at the reading place */
   set?: "round" | "spoke";
   /** where a word is read. Round: top (default) or bottom. Spoke: right (default) or left */
@@ -36,22 +36,27 @@ export type Ring = Part & {
   /** bend the letters themselves; for heavy letters on small rings */
   bent?: boolean;
   wght?: number; wdth?: number; track?: number; font?: string; pairs?: Record<string, number>;
-  /** false: this ring is texture, nobody has to read it */
-  reads?: boolean;
+  /** false: this ring is texture, nobody has to read it. "run": its words are read one after the other as one sentence, with the voice */
+  reads?: boolean | "run";
 };
 export type Band = Part & { r: number; w: number; from?: number; part?: number; open?: number; cap?: "round" | "butt"; read?: "top" | "bottom" };
 export type Ticks = Part & { r: number; n: number; len: number; w: number; every?: { n: number; len: number; w?: number; color?: string }; part?: number };
 export type Hand = Part & { r0: number; r1: number; w: number; dot?: number; cap?: "round" | "butt"; trace?: { r: number; w: number; color?: string; from?: number } };
 export type Cover = Part & { r0: number; r1: number; hole: [number, number]; line?: number; lineColor?: string };
 export type Disc = Part & { r: number };
-export type TurnCurve = Curve | "brake" | "start";
-/** `to`: a word, its index, or degrees for parts without words. `by`: degrees, clockwise positive. */
-export type Turn = { at: number; ring: string | string[]; to?: string | number; by?: number; len?: number; curve?: TurnCurve; dir?: 1 | -1; full?: number; lag?: number };
+export type TurnCurve = Curve | "brake" | "start" | "speed";
+/** `to`: a word, its index, or degrees for parts without words. `by`: degrees, clockwise positive. `speed`: degrees a frame that are reached after `len`, from whatever speed it has; follow it with curve "even" (keeps that speed for its `len`, needs no `by`) or "brake". */
+export type Turn = { at: number; ring: string | string[]; to?: string | number; by?: number; speed?: number; len?: number; curve?: TurnCurve; dir?: 1 | -1; full?: number; lag?: number };
 export type Change = { at: number; ring: string | string[]; len?: number; curve?: Curve; lag?: number; r?: number; size?: number; part?: number; open?: number; alpha?: number; w?: number; from?: number; len2?: number; r0?: number; r1?: number; hole?: XY; pos?: XY; color?: string; quiet?: string };
 export type View = { at: number; on?: XY | string; to?: XY; zoom?: number; rot?: number; len?: number; curve?: Curve };
 export type Say = {
   say: string; x: number; y: number; size: number; align?: "c" | "l" | "r"; in: number; out?: number; how?: "cut" | "rise" | "fade"; leave?: "cut" | "rise" | "fade";
-  on?: "screen" | "world"; color?: string; wght?: number; wdth?: number; track?: number; font?: string; pairs?: Record<string, number>; lead?: number; last?: number; set?: boolean; z?: number;
+  on?: "screen" | "world";
+  /** name of a disc, band, hand: the word lies on it, goes and turns with it, grows with a disc; x, y are then measured from its centre */
+  with?: string;
+  /** with a disc: the radius at which the word has its true size (default its largest), or false: never scaled */
+  grow?: number | false;
+  color?: string; wght?: number; wdth?: number; track?: number; font?: string; pairs?: Record<string, number>; lead?: number; last?: number; set?: boolean; z?: number;
 };
 export type Film = {
   id: string; frames: number; look: Look;

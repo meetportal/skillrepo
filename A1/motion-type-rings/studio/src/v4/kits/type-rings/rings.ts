@@ -22,23 +22,25 @@ export const indexOf = (film: Film): Index => {
     parts.set(p.name, { kind, part: p as AnyPart, turns: [], changes: [] });
   });
   add("ring", film.rings); add("band", film.bands); add("ticks", film.ticks); add("hand", film.hands); add("cover", film.covers); add("disc", film.discs);
+  for (const r of film.rings ?? []) if (r.copies === "fit") r.copies = mostCopies(film, r);
   const index: Index = { parts, set: new Map() };
   indexes.set(film, index);
   const need = (n: string, what: string) => { const p = parts.get(n); if (!p) throw new Error(`${what} names "${n}", but no part is called that; there are ${[...parts.keys()].join(", ")}`); return p; };
   for (const c of film.changes ?? []) list(c.ring).forEach((n, i) => need(n, `the change at ${c.at}`).changes.push({ ...c, at: c.at + i * (c.lag ?? 0) }));
   for (const t of film.turns ?? []) list(t.ring).forEach((n, i) => {
     const p = need(n, `the turn at ${t.at}`);
-    p.turns.push({ ...t, at: t.at + i * (t.lag ?? 0), len: t.len ?? 14, curve: t.curve ?? "click", from: 0, end: 0, v0: 0, over: 0 });
+    p.turns.push({ ...t, at: t.at + i * (t.lag ?? 0), len: t.len ?? 14, curve: t.curve ?? (t.speed !== undefined ? "speed" : "click"), from: 0, end: 0, v0: 0, over: 0, v1: 0 });
   });
   for (const p of parts.values()) { p.changes.sort((a, b) => a.at - b.at); p.turns.sort((a, b) => a.at - b.at); solveTurns(film, p); }
   return index;
 };
 
-export type Seg = Omit<Turn, "at" | "len" | "curve"> & { at: number; len: number; curve: NonNullable<Turn["curve"]>; from: number; end: number; v0: number; over: number };
+export type Seg = Omit<Turn, "at" | "len" | "curve"> & { at: number; len: number; curve: NonNullable<Turn["curve"]>; from: number; end: number; v0: number; v1: number; over: number };
 const segAt = (s: Seg, f: number) => {
   if (f < s.at) return s.from;
   const d = s.end - s.from;
   if (s.curve === "start") { const t = clamp((f - s.at) / s.len); return s.from + d * t * t; }
+  if (s.curve === "speed") { const u = clamp(f - s.at, 0, s.len); return s.from + s.v0 * u + ((s.v1 - s.v0) * u * u) / (2 * s.len); }
   if (s.curve === "brake") {   // takes over the speed v0, ends without speed and without a jerk
     const t = clamp((f - s.at) / s.len), v = s.v0 * s.len;
     const a = 6 * d - 3 * v, b = -8 * d + 3 * v, c = 3 * d - v;
@@ -53,9 +55,11 @@ const solveTurns = (film: Film, p: { kind: Kind; part: AnyPart; turns: Seg[] }) 
     if (before && t.at < before.at + before.len && before.curve !== "cut") throw new Error(`"${p.part.name}" is turned at ${t.at} but its turn from ${before.at} runs until ${before.at + before.len}`);
     t.from = end;
     const linked = before && before.at + before.len === t.at;
-    t.v0 = linked && before!.curve === "even" ? (before!.end - before!.from) / before!.len : linked && before!.curve === "start" ? (2 * (before!.end - before!.from)) / before!.len : 0;
-    if (t.curve === "brake" && !t.v0) throw new Error(`the brake of "${p.part.name}" at ${t.at} needs an "even" or "start" turn that ends exactly at ${t.at}`);
-    if (t.to === undefined) {
+    t.v0 = linked ? before!.v1 : 0;
+    if (t.curve === "brake" && !t.v0) throw new Error(`the brake of "${p.part.name}" at ${t.at} needs an "even" or "speed" turn that ends exactly at ${t.at}`);
+    if (t.curve === "speed") { t.v1 = t.speed ?? 0; t.end = end + ((t.v0 + t.v1) / 2) * t.len; }
+    else if (t.curve === "even" && t.to === undefined && t.by === undefined && t.v0) t.end = end + t.v0 * t.len;
+    else if (t.to === undefined) {
       if (t.by === undefined) throw new Error(`the turn of "${p.part.name}" at ${t.at} needs "to" or "by"`);
       t.end = end + t.by;
     } else {
@@ -83,6 +87,8 @@ const solveTurns = (film: Film, p: { kind: Kind; part: AnyPart; turns: Seg[] }) 
     }
     const r = Number(p.part.r ?? p.part.r1 ?? 400), size = Number(p.part.size ?? 60), d = Math.abs(t.end - t.from);
     t.over = d ? Math.min(0.05, (size * 0.09) / (r * DEG * d)) : 0;
+    if (t.curve === "even") t.v1 = (t.end - t.from) / t.len;
+    if (t.curve === "start") t.v1 = (2 * (t.end - t.from)) / t.len;
     end = t.end; before = t;
   }
 };
@@ -127,13 +133,18 @@ export const styleOf = (film: Film, r: { size: number; font?: string; wght?: num
 const round = (r: Ring) => (r.set ?? "round") === "round";
 /** Radius at which letters keep their true distance: half the height of a small letter above the baseline. */
 export const trueRadius = (r: Ring, l: { xh: number }) => (round(r) && r.read === "bottom" ? r.r - l.xh / 2 : r.r + l.xh / 2);
+const mostCopies = (film: Film, r: Ring) => {
+  const st = styleOf(film, r), ls = r.items.map((i) => layout(sayOf(i), st)), ink = (l: Line) => l.x1 - l.x0, gap = (r.gap ?? (r.sep ? 0.3 : 0.6)) * r.size;
+  const one = ls.reduce((s, l) => s + ink(l) + gap + (r.sep ? ink(layout(r.sep, st)) + gap : 0), 0);
+  return Math.max(1, Math.floor((2 * Math.PI * trueRadius(r, ls[0]!)) / one));
+};
 /** Where each word lies on its ring, in degrees from the reading place, first word at 0. */
 export const settingOf = (film: Film, r: Ring): Setting => {
   const key = JSON.stringify([r.items, r.copies, r.set, r.read, r.spread, r.gap, r.sep, r.r, r.size, r.wght, r.wdth, r.track, r.font, r.pairs]);
   const cache = indexOf(film).set, hit = cache.get(key);
   if (hit) return hit;
   if (cache.size > 600) cache.clear();
-  const st = styleOf(film, r), copies = r.copies ?? 1;
+  const st = styleOf(film, r), copies = r.copies === "fit" ? mostCopies(film, r) : r.copies ?? 1;
   if (copies < 1 || !Number.isInteger(copies)) throw new Error(`"${r.name}": copies is a whole number from 1`);
   const flow = Array.from({ length: copies }, () => r.items.map((it, i) => ({ i, it }))).flat();
   const lines = flow.map(({ it }) => layout(sayOf(it), st));
@@ -308,6 +319,13 @@ export const fitRing = (film: Pick<Film, "look">, items: Item[], o: { size: numb
   const st = styleOf(film as Film, o), ink = (l: Line) => l.x1 - l.x0, gap = (o.gap ?? (o.sep ? 0.3 : 0.6)) * o.size, ls = items.map((i) => layout(sayOf(i), st));
   const total = (o.copies ?? 1) * ls.reduce((s, l) => s + ink(l) + gap + (o.sep ? ink(layout(o.sep, st)) + gap : 0), 0);
   return total / 2 / Math.PI + ((o.read === "bottom" ? 1 : -1) * ls[0]!.xh) / 2 + 0.5;
+};
+/** The `part` at which the ring is set up to and including word i of its list: `part: partAfter(film, ring, 1)` */
+export const partAfter = (film: Pick<Film, "look">, ring: Ring, i: number) => {
+  const s = settingOf({ look: film.look, rings: [ring] } as unknown as Film, ring), w = s.words[i];
+  if (!w) throw new Error(`"${ring.name}" has ${s.words.length} words, none at ${i}`);
+  const half = (w.line.x1 - w.line.x0 + (w.line.glyphs.length - 1) * s.extra) / 2 / s.mid / DEG;
+  return Math.min(1, (w.angle + half - s.begin + 0.3) / 360);
 };
 /** Size at which a word is this wide. */
 export const fitSize = (film: Pick<Film, "look">, say: string, width: number, o: { wght?: number; wdth?: number; track?: number; font?: string } = {}) => { const l = layout(say, styleOf(film as Film, { size: 100, ...o })); return (100 * width) / (l.x1 - l.x0); };
