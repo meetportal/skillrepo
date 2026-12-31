@@ -9,6 +9,7 @@ type What = { write: string; draw?: undefined } | { draw: Form; write?: undefine
 type Where = { waver?: number; x?: number; y?: number; size?: number; align?: "l" | "c" | "r"; s?: number; rot?: number; hand?: HandName; track?: number };
 export type Become = What & Where & { at: number; len?: number; how?: "glide" | "pull" | "thread"; curve?: Curve; weight?: number; swell?: number;
   /** what turns into what: [share of the old line, share of the new line], one or more pairs, 0 to 1 along the way; `shareAt` finds them */ match?: [number, number][] };
+export type Ride = { on: string; at: number; len: number; from?: number; to?: number; up?: number; curve?: Curve };
 export type Mark = What & Where & {
   id: string; at: number; len?: number;
   /** first frame of each word, from the voice */ beats?: number[];
@@ -20,7 +21,7 @@ export type Mark = What & Where & {
   /** taken back along its own way */ back?: { at: number; len: number };
   /** disappears from its beginning, the line runs on */ eat?: { at: number; len: number };
   becomes?: Become[]; move?: { at: number; len?: number; x?: number; y?: number; rot?: number; s?: number; curve?: Curve }[];
-  /** goes along the line of another mark: from and to are shares of its way (0 to 1), `up` px above it */ ride?: { on: string; at: number; len: number; from?: number; to?: number; up?: number; curve?: Curve };
+  /** goes along the line of another mark: from and to are shares of its way (0 to 1), `up` px above it */ ride?: Ride | Ride[];
   /** fixed to another mark: moves, turns, grows and rides with it */ with?: string;
   /** the inside of a closed form hides what was drawn before it, as one letter lies on another */ cover?: boolean;
   /** not seen before this frame, whatever is written by then */ shows?: number;
@@ -164,8 +165,8 @@ export const moved = (film: Film, m: Mark, f: number): { x: number; y: number; r
   const b = ready(film, m.id).box, p = { x: m.x ?? (b[0] + b[2]) / 2, y: m.y ?? (b[1] + b[3]) / 2 };
   const v = { x: p.x, y: p.y, rot: 0, s: 1 };
   for (const k of ["x", "y", "rot", "s"] as const) for (const q of m.move ?? []) if (q[k] !== undefined && f >= q.at) v[k] = mix(v[k], q[k]!, (CURVES[q.curve ?? "glide"])(f, q.at, q.len ?? 20));
-  const g = m.ride;
-  if (g && f >= g.at) { const l = ready(film, g.on).line, n = l.x.length - 1, way = wayOf(l), u = mix(g.from ?? 0, g.to ?? 1, (CURVES[g.curve ?? "even"])(f, g.at, g.len)) * way[n]!; let a = 0, b = n; while (b - a > 1) { const c = (a + b) >> 1; if (way[c]! <= u) a = c; else b = c; } const t = clamp((u - way[a]!) / (way[b]! - way[a]! || 1)); v.x = mix(l.x[a]!, l.x[b]!, t); v.y = mix(l.y[a]!, l.y[b]!, t) - (g.up ?? 0); }
+  const g = [m.ride ?? []].flat().filter((q) => f >= q.at).pop();
+  if (g) { const l = ready(film, g.on).line, n = l.x.length - 1, way = wayOf(l), u = mix(g.from ?? 0, g.to ?? 1, (CURVES[g.curve ?? "even"])(f, g.at, g.len)) * way[n]!; let a = 0, b = n; while (b - a > 1) { const c = (a + b) >> 1; if (way[c]! <= u) a = c; else b = c; } const t = clamp((u - way[a]!) / (way[b]! - way[a]! || 1)); v.x = mix(l.x[a]!, l.x[b]!, t); v.y = mix(l.y[a]!, l.y[b]!, t) - (g.up ?? 0); }
   return { ...v, ox: p.x, oy: p.y };
 };
 /** The nib in frame f in world px, or null while no line grows. */

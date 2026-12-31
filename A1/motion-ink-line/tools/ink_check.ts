@@ -26,8 +26,8 @@ for (const m of film.marks) {
   for (const [k, l] of [["becomes", m.becomes], ["move", m.move]] as const) for (const q of l ?? []) { if (q.curve && !CURVE.includes(q.curve)) fault.push(`${label}, ${k} at ${q.at}: curve "${q.curve}" does not exist. Use ${CURVE.join(", ")}`); if (typeof q.at !== "number") fault.push(`${label}, ${k}: "at" is missing`); }
   for (const b of m.becomes ?? []) if (b.how && !["glide", "pull", "thread"].includes(b.how)) fault.push(`${label}, becomes at ${b.at}: how "${b.how}" does not exist. Use glide, thread or pull`);
   for (const t of [m, ...(m.becomes ?? [])]) if (t.write !== undefined) { const h = t.hand ?? look.hand; try { const no = missing(t.write, h); if (no.length) fault.push(`${label}: the hand "${h}" cannot write ${no.join(" ")}${no.some((c) => /\d/.test(c)) ? "; write numbers as words" : ""}`); } catch { fault.push(`${label}: hand "${h}" does not exist. Use letter, note or caps`); } }
-  if (m.ride && !names.includes(m.ride.on)) fault.push(`${label}: ride.on "${m.ride.on}" is not a mark`);
-  for (const k of ["from", "to"] as const) { const v = m.ride?.[k]; if (v !== undefined && (v < 0 || v > 1)) fault.push(`${label}: ride.${k} is a share of the way, 0 to 1`); }
+  for (const g of [m.ride ?? []].flat()) if (!names.includes(g.on)) fault.push(`${label}: ride.on "${g.on}" is not a mark`);
+  for (const g of [m.ride ?? []].flat()) for (const k of ["from", "to"] as const) { const v = g[k]; if (v !== undefined && (v < 0 || v > 1)) fault.push(`${label}: ride.${k} is a share of the way, 0 to 1`); }
   try { inkOf(look, m.ink); ready(film, m.id); if (m.with) moved(film, m, 0); } catch (e) { fault.push((e as Error).message); }
 }
 for (const k of film.camera ?? []) { if (!k.v === !k.pen) fault.push(`camera at ${k.at}: give v: [x, y, zoom] or pen: [dx, dy, zoom]`); else if ((k.v ?? k.pen)!.length !== 3) fault.push(`camera at ${k.at}: three numbers are needed, x, y, zoom`); if (k.curve && !CURVE.includes(k.curve)) fault.push(`camera at ${k.at}: curve "${k.curve}" does not exist. Use ${CURVE.join(", ")}`); }
