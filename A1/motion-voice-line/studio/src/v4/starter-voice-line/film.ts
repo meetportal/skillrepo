@@ -40,7 +40,7 @@ export const film: Film = {
     { say: "asleep?", x: 90, y: 790, size: 220, align: "l", in: T.asleep, out: T.shh, how: "rise" },
     { say: "Shh.", x: 540, y: 1052, size: 330, in: T.shh, out: T.down + 14, how: "bars" },
     { say: "Almost.", x: 540, y: 850, size: 130, in: T.ring + 26, out: T.wake - 4, how: "spoken" },
-    { say: "Sleep well.", x: 540, y: 900, size: 150, in: T.end, out: T.frames, how: "ride", calm: [T.end + 20, 40], off: 60 },
+    { say: "Sleep well.", x: 540, y: 900, size: 150, in: T.end + 7, out: T.frames, how: "ride", calm: [T.end + 20, 40], off: 60 },
   ],
   rest_from: T.end + 8,
   bed: [{ from: 0, to: 262, chord: ["D2", "A2", "F#3"], db: -44 }, { from: 250, to: 540, chord: ["G2", "D3", "B3"], db: -44 }],
