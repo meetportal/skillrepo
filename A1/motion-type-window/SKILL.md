@@ -34,7 +34,7 @@ Examples: `reels/260-english-type-window` (an email stopped a hair above SPAM; e
 | Second size | 70 to 100 px, solid; third 54; nothing under 44 |
 | Space round a word on its band | 22 to 30 px above and below, 70 at the sides |
 | World against sheet | every colour 2.6 to 1 or better, best 4 and more |
-| Colours inside a world | 2 to 4 of one family, contrast between them at most 1.25 times that to the sheet, better far less |
+| Colours inside a world | 2 to 4 of one family, much nearer to each other than to the sheet: hue counts as much as light, also for the colours of a `level` |
 | Band of water or stripes | 150 to 190 px: one or two edges in a letter, not five |
 | Colours of the film | sheet family, ink, world one, world two; a third world only for a step between |
 | Sheet | light and strong (lilac, butter, sky), world dark; or the reverse. Not white, not black |
@@ -42,7 +42,7 @@ Examples: `reels/260-english-type-window` (an email stopped a hair above SPAM; e
 ## Type
 
 `mona` (grotesque, 75 to 125 wide, sure and plain), `anybody` (50 to 150 wide, squarish: the tallest words), `rubik` (round corners, warm, one width). One face for a film, weight 900 in windows, 700 to 800 in small lines. Capitals make the best windows: no holes above and below. Lower case for a name and for a quiet word.
-Give `w` alone and the height follows (five capitals 940 wide: `mona` 200 to 330 high, `anybody` up to about 500); give `w` and `h` and the letters get wider or narrower until both fit. The check tells the height that works when the face ends first. Look at each word at full size: `pairs: { "LA": 0.01 }` opens a gap that closes, `track` for all. Another face: `tools/type_outlines.py`, then `addFace("name", json)` from `kits/type-window`, licence into `studio/public/fonts`.
+Give `w` alone and the height follows (`track` counts, so set it first; five capitals 940 wide: `mona` 200 to 330 high, `anybody` up to about 500); give `w` and `h` and the letters get wider or narrower until both fit. The check tells the height that works when the face ends first. Look at each word at full size: `pairs: { "LA": 0.01 }` opens a gap that closes, `track` for all. Another face: `tools/type_outlines.py`, then `addFace("name", json)` from `kits/type-window`, licence into `studio/public/fonts`.
 
 ## Motion
 
@@ -113,7 +113,7 @@ Taken by the example films, do not repeat as a signature: black that rises from 
 5. **Two sources.** Two words, two worlds, one above the other. They swap, mix by mistake, are set apart.
 6. **From outside.** Everything happens in one flat colour; the last move draws back and it was the inside of a letter of the name.
 
-Ten seconds hold one world, one pass, one word that changes, three pictures of 90, 90 and 120 frames; the last information stands from frame 200.
+Ten seconds hold one world, one pass, one word that changes, three pictures (70 at rest, 30 for the pass, 70, then the last from frame 190); the last information stands from frame 200.
 
 ## Colour and sound
 
@@ -151,7 +151,7 @@ bunx tsc -p .
 bun ../tools/window_check.ts src/v4/reel<NN>/film.ts          # word fits, colours, passes, when each word can be read; writes reels/<id>/film.json
 SCALE=0.5 node stills.mjs src/v4/reel<NN>/entry.ts <Comp> /tmp/s<NN> 0,30,60,90          # its line about memory is harmless
 cd ..
-.venv/bin/python tools/window_read.py src/v4/reel<NN>/entry.ts <Comp> 40,130             # on drawn frames at rest (not in the middle of a turn): does the word read from its silhouette
+.venv/bin/python tools/window_read.py src/v4/reel<NN>/entry.ts <Comp> 40,130             # on drawn frames at rest (not in the middle of a turn, not sliced): does the word read from its silhouette
 .venv/bin/python tools/flow_check.py reels/<id>/film.json [film.mp4] [--scene]          # reading time, digits, safe area, ending; --scene for ten seconds or less
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<NN>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft        # out/v4/<NN>_draft.mp4, half size, with the mix if it is there
@@ -189,7 +189,7 @@ All frames are film frames. Pixels are those of the frame. Colours are `#RRGGBB`
 | kind | Values | Example |
 |---|---|---|
 | `flat` | one colour; or write the hex as `world` | `{ kind: "flat", colors: ["#12355B"] }` |
-| `water` | `colors band wave speed level` | `level: { color: "#17101F", keys: [{ at: 300, y: 260, len: 40, curve: "hand" }] }`, `y` the surface; below the frame until the first key |
+| `water` | `colors band wave speed level` | `level: { color: "#17101F", keys: [{ at: 300, y: 260, len: 40, curve: "hand" }] }`, `world: "warm"` instead of `color` lets another world rise; `y` the surface; below the frame until the first key |
 | `sky` | `colors` top to bottom, spread `from` to `to` | `{ kind: "sky", colors: [...], from: 600, to: 1100, sun: { x: 690, y: 960, r: 120, color }, clouds: { color, n: 4, speed: 5, from: 660, to: 1000 } }` |
 | `rows` | `colors` ground, type, second type | `{ kind: "rows", text: "again and again", colors: ["#12355B", "#2E6F95"], size: 130, speed: 5 }` |
 | `stripes` | `band angle speed` | `{ kind: "stripes", colors: [...], band: 160, angle: 30, speed: 3 }` |
@@ -197,8 +197,8 @@ All frames are film frames. Pixels are those of the frame. Colours are `#RRGGBB`
 | `own` | `draw(t, f)` gives SVG in frame pixels; `t` follows `rate`, `f` is the film frame; name every large colour in `colors`, only those are checked | `{ kind: "own", colors: ["#12355B"], draw: (t) => <rect width={1080} height={1920} fill="#12355B" /> }`. Rename the file to `film.tsx` and add `import React from "react"`; the check takes `film.tsx` too |
 
 - **scenes**: shown from `from` to before `to`; scenes overlap only during a pass. `ground` a colour or the name of a world. `colors: [{ at, color, len }]` changes a flat ground. `lens: [{ at, x, y, z, len }]`: point x, y stands in the middle (540, 960 is home), z times as large.
-- **cuts**: `x` centre of the ink (`align: "l"` or `"r"`: that edge), `y` baseline. `in`, `out`, `how: "blind" | "cut"` for coming, `shut` for going, `from: "down" | "up" | "left" | "right"`, `each`, `len`. `keys` for `x y s rot`; `s` and `rot` turn about (x, y). `turns: [{ at, world, each: 3, len: 14, only: [0, 1] }]`. `open: [{ at, after: 1, by: 300, len: 16 }, { at, after: 1, by: 0 }]`: `after: 1` is behind the second letter; each half moves `by` / 2, and with 70 px of margin all above 140 cuts the outer letters: right for a moment, else start with `w` 940 minus `by`. The gap is as high as the capitals, from `y` minus cap height to `y`; what a world shows there must lie in that band. `pin: "l"` holds the left part, `world` another picture in the gap; `rise: 300` lets the window climb above the capitals, `top: "arch"` rounds it, `side: 20` leaves wall beside the letters, below 0 it grows over the place of a letter that is shut. `slice: [{ at, len, line: [[0, 900], [1080, 760]], slip: 60, gap: 24 }]` cuts the word along a line of the scene, left end first; give several words the same line. `letters: [{ at, n: [2], dx, dy, show }]`, `show: 0` shuts these letters, 1 opens them. `last` frame of the last spoken word. `set: true`: meant to be cropped or covered, not checked. Letters count from 0, spaces left out.
-- **Shapes**: `shape: "disc" | "box" | "arch" | "play" | "pause"` or `{ path }` (centre x 0, lower edge y 0) with `w` and `h`; `y` is the lower edge.
+- **cuts**: `x` centre of the ink (`align: "l"` or `"r"`: that edge), `y` baseline. `in`, `out`, `how: "blind" | "cut"` for coming, `shut` for going, `from: "down" | "up" | "left" | "right"`, `each`, `len`. `keys` for `x y s rot`; `s` and `rot` turn about (x, y). `turns: [{ at, world, each: 3, len: 14, only: [0, 1] }]`. `open: [{ at, after: 1, by: 300, len: 16 }, { at, after: 1, by: 0 }]`: `after: 1` is behind the second letter; each half moves `by` / 2, and with 70 px of margin all above 140 cuts the outer letters: right for a moment, else start with `w` 940 minus `by`. The gap is as high as the capitals, from `y` minus cap height to `y`; what a world shows there must lie in that band. `pin: "l"` holds the left part, `world` another picture in the gap; `rise: 300` lets the window climb above the capitals, `top: "arch"` rounds it, `side: 20` leaves wall beside the letters, below 0 it grows over the place of a letter that is shut. `slice: [{ at, len, line: [[0, 900], [1080, 760]], slip: 60, gap: 24 }]` cuts the word along a line of the scene, left end first; give several words the same line (type `CutLine`). `letters: [{ at, n: [2], dx, dy, show }]`, `show: 0` shuts these letters, 1 opens them. `last` frame of the last spoken word. `set: true`: meant to be cropped or covered, not checked. Letters count from 0, spaces left out.
+- **Shapes**: `shape: "disc" | "box" | "arch" | "play" | "pause"` or `{ path }` with `w` and `h`: the path in real pixels (not scaled), centre x 0, lower edge y 0, `w` and `h` its true size; a shape that stands on the lower edge of the frame needs `y` 300 further down, or its foot shows in a pass or split; `y` is the lower edge.
 - **sheets**: back to front; a cut or say with `on: "<id>"` is printed on it and moves with it. Write everything as it lies at home (`box`); `keys` give the place of its upper left corner: `{ id: "front", color, box: [0, 560, 1080, 1500], keys: [{ at: 0, y: 1950, len: 0 }, { at: 90, y: 560, len: 18, curve: "fall" }] }`. `box` is x, y, width, height. A sheet that comes up from below needs a height far beyond the frame, or its lower end shows; one that lifts to show what is under it ends exactly at 1920: `box: [0, 0, 1080, 1920], keys: [{ at: 90, y: -540, len: 24 }]`. `r` rounds the corners.
 - **says**: `size`, or `w` for the ink width wanted; `x` left edge (or `align`), `y` baseline of the first line, `set: true` as for cuts, `\n` for more, `lead`, `words` one frame a word, `out` (fades 6 frames), `how: "cut"`, `color`, `keys`, `on`.
 - **passes**: `from` ends where the pass ends, `to` begins where it starts; both see the whole pass. The new scene stands on the colour that is flown into: the sheet for `counter`, the world for `stroke` (then `ground: "sea"`). To lift a sheet later, give the new scene `ground: "sea"` and a sheet of the flown colour that covers the frame. `back: true`: `from` is the scene we are in, `cut` and `letter` are in `to`, and `from` stands on the sheet of that word.

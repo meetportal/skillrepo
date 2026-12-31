@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CURVES, clamp, contrast, hand, lin, mix, push, type Curve } from "./ease";
+import { CURVES, clamp, contrast, distance, hand, lin, mix, push, type Curve } from "./ease";
 import { holeIn, type Box } from "./holes";
 import { fill, layout, startX, type Line, type Style } from "./type";
 
@@ -58,7 +58,9 @@ export type CutSpec = {
   /** frame of the last spoken word, when the word stands with the voice */
   last?: number;
 };
-export type Slice = Key & { line: [[number, number], [number, number]]; slip?: number; gap?: number };
+/** Two points, left end first: `const CRACK: CutLine = [[0, 900], [1080, 760]]` */
+export type CutLine = [[number, number], [number, number]];
+export type Slice = Key & { line: CutLine; slip?: number; gap?: number };
 export type Side = "down" | "up" | "left" | "right";
 export type SaySpec = {
   /** size in px, or w: the ink width the longest line shall have */
@@ -293,5 +295,5 @@ export const colorsOf = (film: Film, world: string): string[] => {
   return [...w.colors, ...(w.kind === "water" && w.level ? (w.level.world ? colorsOf(film, w.level.world) : [w.level.color!]) : []), ...(w.kind === "sky" ? [...(w.sun ? [w.sun.color] : []), ...(w.clouds ? [w.clouds.color] : [])] : [])];
 };
 export const groundAt = (s: SceneSpec) => (s.ground.startsWith("#") ? { flat: s.ground, world: null } : { flat: null, world: s.ground });
-export { contrast, fill, layout, startX };
+export { contrast, distance, fill, layout, startX };
 export type { Style };

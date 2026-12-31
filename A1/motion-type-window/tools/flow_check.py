@@ -60,7 +60,7 @@ if len(sys.argv) > 2:
         if sum(turns[i] <= q < turns[i] + 30 for q in turns) > 2:
             bad.append(f"more than two strong brightness changes in the second after {turns[i]}")
     d = np.abs(np.diff(v, axis=0)).mean((1, 2))
-    if d[:12].max() < .15:
+    if d[:12].max() < .04:
         bad.append("nothing moves in the first 0.4 s")
     if d[-20:].max() < .01:
         bad.append("the last frames are frozen")

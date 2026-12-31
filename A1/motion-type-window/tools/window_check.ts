@@ -2,7 +2,7 @@
 //   cd studio && bun ../tools/window_check.ts src/v4/reel<NN>/film.ts        exit code 1 when a line starts with FAULT
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { H, W, colorsOf, contrast, cutState, groundAt, layout, lineOf, onScreen, passLen, passScenes, passTarget, sceneOf, sheetAt, sizeOf, standsOn, startX, value, view, type Film } from "../studio/src/v4/kits/type-window/film";
+import { H, W, colorsOf, contrast, cutState, distance, groundAt, layout, lineOf, onScreen, passLen, passScenes, passTarget, sceneOf, sheetAt, sizeOf, standsOn, startX, value, view, type Film } from "../studio/src/v4/kits/type-window/film";
 
 const given = process.argv[2], file = given && !existsSync(given) && existsSync(given + "x") ? given + "x" : given;   // film.tsx when film.ts is not there
 if (!file) { console.error("usage: bun ../tools/window_check.ts src/v4/reel<NN>/film.ts   (from studio)"); process.exit(1); }
@@ -29,10 +29,10 @@ for (const s of film.scenes) for (const c of s.cuts) {
     for (const [w, at] of [[c.world, c.in], ...(c.turns ?? []).map((t) => [t.world, t.at])] as [string, number][]) {
       const under = sheet ? [c.on ? sheet : flatAt(s, at)] : colorsOf(film, groundAt(s).world!);
       const cs = colorsOf(film, w), low = Math.min(...cs.flatMap((q) => under.map((u) => contrast(q, u))));
-      const inner = Math.max(1, ...cs.flatMap((a) => cs.map((b) => contrast(a, b))));
+      const inner = Math.max(1, ...cs.flatMap((a) => cs.map((b) => distance(a, b)))), rim = cs.flatMap((q) => under.map((u) => distance(q, u))).reduce((m, v, _, l) => m + v / l.length, 0);
       const weak = cs.filter((q) => under.some((u) => contrast(q, u) < 2.6));
       if (weak.length) bad.push(`"${name}": ${weak.join(", ")} of world "${w}" stands only ${low.toFixed(1)} to 1 off its sheet, needs 2.6: the letter loses its edge there`);
-      else if (!c.shape && inner > low * 1.25) note.push(`"${name}": the picture in "${w}" is stronger (${inner.toFixed(1)}) than the edge of the word (${low.toFixed(1)}); calm it, or the word breaks into pieces`);
+      else if (!c.shape && rim / inner < 1.3) note.push(`"${name}": the colours of "${w}" are as far from each other (${Math.round(inner)}) as from the sheet (${Math.round(rim)}), hue counted; the word can break into pieces. Bring them nearer to each other, or prove it with window_read`);
     }
     if (line && c.say!.replace(/\s/g, "").length > 11) note.push(`"${name}" is long for a window: strokes get thin; two lines are two cuts`);
     if (c.open?.length && s.cuts.length) { const last = [...c.open].sort((a, b) => a.at - b.at).at(-1)!; if (last.by !== 0 && !c.set && !c.out) note.push(`"${name}" stays open after ${last.at}`); }
@@ -69,15 +69,15 @@ for (const r of film.rewind ?? []) {
 type Run = { a: number; b: number; box: number[]; size: number };
 const texts: Record<string, unknown>[] = [], covered = (sheets: ([number, number, number, number] | null)[], b: number[]) => { const A = (b[2]! - b[0]!) * (b[3]! - b[1]!); return sheets.reduce((s, q) => q ? s + Math.max(0, Math.min(q[0] + q[2], b[2]!) - Math.max(q[0], b[0]!)) * Math.max(0, Math.min(q[1] + q[3], b[3]!) - Math.max(q[1], b[1]!)) : s, 0) / A; };
 const follow = (at: (f: number) => { box: number[]; size: number; ok: boolean } | null) => {
-  const runs: Run[] = []; let cur: Run | null = null, prev: number[] | null = null, seen = false, inFrame = false;
+  const runs: Run[] = []; let cur: Run | null = null, prev: number[] | null = null, seen = false, inFrame = false, widest: number[] | null = null;
   for (let f = 0; f < film.frames; f++) {
     const q = at(f); seen ||= !!q;
     const still = q && (!prev || Math.max(...q.box.map((v, i) => Math.abs(v - prev![i]!))) < 7);
-    prev = q?.box ?? null;
+    prev = q?.box ?? null; if (q && (!widest || q.box[2]! - q.box[0]! > widest[2]! - widest[0]!)) widest = q.box;
     const inside = q && q.box[0]! >= 40 && q.box[2]! <= W - 40 && q.box[1]! > 60 && q.box[3]! < H - 60; inFrame ||= !!inside;
     if (q?.ok && still && inside) { if (!cur) runs.push((cur = { a: f, b: f + 1, box: q.box, size: q.size })); cur.b = f + 1; if (f - cur.a < 14) cur.box = q.box; } else cur = null;
   }
-  return { runs, seen, inFrame };
+  return { runs, seen, inFrame, box: widest };
 };
 /** The run a reader uses: the first inside the safe area that is long enough, else the longest. */
 const pick = (runs: Run[], say: string) => runs.find((r) => r.b - r.a >= 10 + 6 * say.split(/\s+/).length && r.box[0]! >= 69.5 && r.box[2]! <= 1010.5 && r.box[1]! >= 270 && r.box[3]! <= 1300) ?? [...runs].sort((a, b) => b.b - b.a - (a.b - a.a))[0];
@@ -113,7 +113,7 @@ for (const s of film.scenes) {
       return { box: [...onScreen(v.lens, [b0[0]!, b0[1]!]), ...onScreen(v.lens, [b0[2]!, b0[3]!])], size: sz * k * v.lens.z, ok: covered(front(q.on, v.g, v.skip), b0) < 0.03 };
     });
     const best = pick(r.runs, q.say);
-    if (!best) { if (!q.set) bad.push(`"${q.say}" (${s.id}) is never still, uncovered and inside the frame`); continue; }
+    if (!best) { if (!q.set) bad.push(`"${q.say}" (${s.id}) is never still, uncovered and inside the frame${r.box && (r.box[0]! < 40 || r.box[2]! > W - 40) ? `: it runs from x ${Math.round(r.box[0]!)} to ${Math.round(r.box[2]!)}; w: 940 instead of size fits it` : ""}`); continue; }
     texts.push({ say: q.say.replace(/\n/g, " "), in: best.a, out: best.b, box: best.box.map(Math.round), size: Math.round(best.size), ...(q.words || q.last !== undefined ? { last: q.last ?? last } : {}), ...(q.set ? { set: true } : {}) });
   }
 }
