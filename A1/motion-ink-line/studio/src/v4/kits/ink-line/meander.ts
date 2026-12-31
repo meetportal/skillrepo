@@ -54,3 +54,5 @@ const shares = (d: Form, at: [number, number][]) => {
 export const lineUp = (before: Form, after: Form, a: [number, number][], b: [number, number][]): [number, number][] => { const p = shares(before, a), q = shares(after, b); return p.map((v, i) => [v, q[i]!]); };
 /** The tongue of a snake: one flick and its fork. The mouth is at 0,0, looks to the right; `rot` turns it. */
 export const tongue = (l: number): Form => [{ x: 0, y: 0, dir: 8 }, { x: l * 0.6, y: l * 0.02, dir: -6, corner: true }, { x: l, y: -l * 0.26, dir: -48 }, { x: l * 0.6, y: l * 0.02, lift: true }, { x: l * 1.04, y: l * 0.2, dir: 34 }];
+/** At signs side by side on a base line, each in one go: `n` of radius `r`, `gap` px between their middles. The middle of the row is at 0,0, the signs stand on it. */
+export const signs = (n: number, r: number, gap = r * 2.5): Form => Array.from({ length: n }, (_, i) => SIGN.map(([x, y, dir], q): Knot => ({ x: (i - (n - 1) / 2) * gap + x * r, y: y * r - r, dir, lift: q === 0 && i > 0 })).concat({ x: (i - (n - 1) / 2) * gap + 0.72 * r, y: r * 0.72 - r, dir: -38 })).flat();

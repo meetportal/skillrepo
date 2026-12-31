@@ -1,10 +1,10 @@
-import { Film, fit, lineUp, Mark, rows, rungs, tongue, turns, widthOf } from "../kits/ink-line";
+import { Film, fit, lineUp, Mark, rows, rungs, signs, tongue, turns, widthOf } from "../kits/ink-line";
 
 /** Word starts from the voice, in frames. */
 const T = {
   s: -7, aanp: 4, eedhi: 14, turn: 46, cold: 50, email: 58, list: 110, day: 137, run: 153, fall: 189, bite: 234, back: 256, start: 273,
-  whole: 294, where: 309, level: 332, post: 341, first: 374, alag: 418, second: 463, thoda: 500, again: 514, warm: 526,
-  up: 545, reply: 587, build: 624, name: 671, free: 708, begin: 722, pay: 745, when: 765, slip: 800, lick: 811, end: 840,
+  whole: 294, where: 309, level: 332, post: 341, first: 374, alag: 418, second: 459, roz: 485, thoda: 499, again: 513, warm: 529,
+  up: 545, reply: 587, build: 624, name: 671, free: 704, begin: 722, clear: 776, pay: 745, when: 763, slip: 800, lick: 811, end: 840,
 };
 const LOOK = { paper: "#D3C9E8", ink: "#1E0A33", dry: "#4A2477", second: "#D4400A", secondDry: "#C63A06", hand: "note", pen: "brush" } as const;
 /** What is drawn dries paler than what is written, so that words stand in front of their ladder. */
@@ -21,6 +21,11 @@ const rung = (i: number) => L + EVEN[i]! - 22;         // words stand on rung i
 
 /** A word in the brush, a good deal heavier than plain writing. */
 const say = (id: string, write: string, x: number, y: number, size: number, at: number, len: number, more: Partial<Mark> = {}): Mark => ({ id, write, x, y, size, at, len, weight: size * 0.128, dryBrush: 0.22, ...more }) as Mark;
+/** Several words on one line with an open space between them, each from its own frame. */
+const line = (id: string, words: [string, number, number][], x: number, y: number, size: number, more: Partial<Mark> = {}): Mark[] => {
+  const gap = size * 0.52, w = words.map(([t]) => widthOf(t, "note", size)); let at = x - (w.reduce((a, b) => a + b, 0) + gap * (words.length - 1)) / 2;
+  return words.map(([t, f, len], i) => { const m = say(`${id}${i}`, t, at, y, size, f, len, { align: "l", ...more }); at += w[i]! + gap; return m; });
+};
 const COLD = 340, cw = widthOf("C", "note", COLD), old = widthOf("old", "note", COLD), cx = 540 - (cw + old + 34) / 2;
 const PX = 535 - widthOf("Poori list", "note", 215) / 2;
 const EX = 540 + widthOf("email", "note", 340) / 2 - 4;
@@ -32,13 +37,13 @@ const beside = (id: string, x: number, top: number, at: number, out: number): Ma
   { id: `${id}rungs`, draw: [...EVEN].reverse().map((y) => `M ${x} ${top + y} L ${x + W} ${top + y}`).join(" "), at, len: 14, pen: "round", ink: FORM, weight: 38, waver: 0, curve: "even", out },
   { ...post(`${id}left`, x, top + EVEN[10]! + 190, top - 24, at + 8, 6), out }, { ...post(`${id}right`, x + W, top + EVEN[10]! + 190, top - 24, at + 12, 6), out },
 ];
-const SIDE = 1070, LOWA = L + 520, LOWB = L + 260;
-const tld = (id: string, write: string, x: number, top: number, at: number): Mark => say(id, write, x, top - 34, 420, at, 9, { out: T.thoda + 4 });
+const SIDE = 1105, LOWA = L + 860, LOWB = L + 380;
+const tld = (id: string, write: string, x: number, top: number, at: number): Mark => say(id, write, x, top - 34, 385, at, 9, { out: T.thoda + 4 });
 
 // the ladder that Mailinfra puts up: the pen goes from side to side to the top, sets the posts, and its last one runs on into the M
 const GAP = 194, TOPR = L + 40, lad = (i: number) => TOPR + i * GAP, FOOT = lad(7) + 150, SNAKE_AT = 5;
 const UP = [6, 4, 3, 2, 1, 0];
-const NAME = fit("Mailinfra.co", 892, "note"), NX = bx(X) + 6, NY = TOPR - 74;
+const NAME = fit("Mailinfra.co", 872, "note"), NX = bx(X) + 4, NY = TOPR - 76;
 
 export const film: Film = {
   id: "263-hinglish-ink-line",
@@ -50,9 +55,9 @@ export const film: Film = {
     say("aanp", "aanp", 530, 700, fit("aanp", 478, "note"), T.aanp, 12, { align: "l", back: { at: T.turn - 4, len: 7 } }),
     say("eedhi", "eedhi", 578, 1268, fit("eedhi", 424, "note"), T.eedhi, 12, { track: 2, align: "l", back: { at: T.turn - 4, len: 7 } }),
     say("old", "old", cx + cw + 34, 830, COLD, T.cold + 4, 11, { align: "l", out: T.whole }),
-    say("email", "email", 540, 1200, COLD, T.email + 2, 17, { out: T.whole }),
+    say("email", "email", 540, 1236, COLD, T.email + 2, 17, { out: T.whole }),
     // the line goes on, down to the list
-    { id: "on", draw: [{ x: EX, y: 1180, dir: -40 }, { x: EX + 26, y: 1330, dir: 105 }, { x: 540, y: 1600, dir: 172 }, { x: 190, y: 1830, dir: 100 }, { x: 420, y: 2040, dir: 60 }, { x: PX + 6, y: L - 440 - 222, dir: 165 }], pen: "round", weight: 27, dryBrush: 0.4, waver: 0, at: 84, len: T.list - 84, curve: "even", out: T.whole - 6 },
+    { id: "on", draw: [{ x: EX, y: 1216, dir: -40 }, { x: EX + 26, y: 1366, dir: 105 }, { x: 540, y: 1600, dir: 172 }, { x: 190, y: 1830, dir: 100 }, { x: 420, y: 2040, dir: 60 }, { x: PX + 6, y: L - 440 - 222, dir: 165 }], pen: "round", weight: 27, dryBrush: 0.4, waver: 0, at: 84, len: T.list - 84, curve: "even", out: T.whole - 6 },
     // the list, all in one day
     say("poori", "Poori list", 535, L - 440, 215, T.list, 24, { out: T.whole - 6 }),
     say("day", "ek din mein", 535, L - 160, 165, T.day, 17, { out: T.whole - 6 }),
@@ -69,22 +74,24 @@ export const film: Film = {
     // apart from each other: every address its own ladder, at its own height
     ...beside("a", X - SIDE, LOWA, 384, T.again), ...beside("b", X + SIDE, LOWB, 394, T.again),
     tld("com", ".com", 540 - SIDE, LOWA, 402), tld("in", ".in", 540, L, 409), tld("co", ".co", 540 + SIDE, LOWB, 416),
-    say("alag", "alag domains", 540, L - 640, fit("alag domains", 2640, "note", 900), T.alag, 28, { out: T.thoda }),
-    say("thoda", "thoda", 415, rung(5), 188, T.thoda, 14), say("again", "thoda", 665, rung(4), 188, T.again, 12), say("warm", "warm-up", 540, rung(3), 182, T.warm, 16),
+    ...line("alag", [["alag", T.alag, 12], ["domains", T.alag + 13, 17]], 540, L - 620, 418, { out: T.warm }),
+    // the same signs as in the list, but one, then two, then four
+    ...[1, 2, 4].map((n, i): Mark => ({ id: `few${n}`, draw: signs(n, 80, 200), x: 540, y: rung(6 - i) - 4, at: [T.roz, T.thoda, T.again][i]!, len: [9, 11, 15][i]!, pen: "round", weight: 21, waver: 0 })),
+    say("warm", "warm-up", 540, rung(3), 176, T.warm, 17),
     say("reply", "Reply!", 540, L - 205, fit("Reply!", 900, "note"), T.reply, 19, { ink: "second" }),
     { id: "built", draw: UP.map((i, k) => `${k ? "L" : "M"} ${bx(k % 2 ? X + W : X)} ${lad(i)} L ${bx(k % 2 ? X : X + W)} ${lad(i)}`).join(" "), x: 0, y: 0, at: T.build, len: 26, pen: "round", ink: FORM, weight: 38, waver: 0, curve: "even" },
     { id: "last", draw: `M ${bx(X)} ${lad(SNAKE_AT)} L ${bx(X + W)} ${lad(SNAKE_AT)}`, waver: 0, x: 0, y: 0, at: T.build + 5, len: 5, pen: "round", ink: FORM, weight: 38, curve: "even", becomes: [{ at: T.slip, len: 12, how: "glide", curve: "soft", waver: 0, weight: 21, swell: 3, x: bx(0), y: lad(SNAKE_AT), draw: [[160, 0], [285, -52], [420, 40], [560, -56], [690, 34], [785, -30]] }] },
     post("rpost", bx(X + W), FOOT, TOPR - 24, T.build + 26, 8), post("lpost", bx(X), FOOT, NY - 6, T.build + 35, 11),
     say("name", "Mailinfra.co", NX, NY, NAME, T.name, 28, { align: "l", weight: 25 }),
-    say("free", "Free mein", BX, lad(1) - 22, 134, T.free, 13), say("begin", "start karo.", BX, lad(2) - 22, 134, T.begin, 15),
-    say("pay", "Paise tab,", BX, lad(3) - 22, 104, T.pay, 13), say("when", "jab kaam kare.", BX, lad(4) - 22, 104, T.when, 20),
+    ...line("free", [["Free", T.free, 8], ["mein", T.free + 9, 8]], BX, lad(1) - 22, 140, { back: { at: T.clear, len: 8 } }), ...line("begin", [["start", T.begin, 8], ["karo.", T.begin + 9, 8]], BX, lad(2) - 22, 140, { back: { at: T.clear, len: 8 } }),
+    ...line("pay", [["Paise", T.pay, 8], ["tab,", T.pay + 11, 6]], BX, lad(3) - 22, 118), ...line("when", [["jab", T.when, 6], ["kaam", T.when + 7, 7], ["kare.", T.when + 15, 8]], BX, lad(4) - 22, 99),
     // one rung was a snake all the time
     { id: "lick", draw: tongue(118), x: bx(800), y: lad(SNAKE_AT) - 36, rot: -18, pen: "round", ink: "second", weight: 17, at: T.lick, len: 4, back: { at: T.lick + 14, len: 4 } },
   ],
   camera: [
     { at: 0, v: [540, 960, 1] }, { at: 98, v: [540, L - 120, 1], len: 26, curve: "hand" }, { at: T.fall + 2, v: [540, L + 2140, 1], len: T.bite - T.fall, curve: "hand" },
-    { at: T.back - 6, v: [540, L + NOSE[1] + 520, 1], len: 22, curve: "hand" }, { at: T.whole, v: [540, L + 778, 0.52], len: 26, curve: "hand" }, { at: T.first, v: [540, L + 700, 0.322], len: 30, curve: "hand" },
-    { at: T.second, v: [540, rung(5) + 60, 1.2], len: 28, curve: "hand" }, { at: T.again - 4, v: [540, rung(4) + 60, 1.2], len: 14 }, { at: T.warm - 3, v: [540, rung(3) + 60, 1.2], len: 14 }, { at: T.up, v: [540, rung(0) + 60, 1], len: 34, curve: "hand" },
+    { at: T.back - 6, v: [540, L + NOSE[1] + 520, 1], len: 22, curve: "hand" }, { at: T.whole, v: [540, L + 778, 0.52], len: 26, curve: "hand" }, { at: T.first, v: [540, L + 880, 0.325], len: 30, curve: "hand" },
+    { at: T.second, v: [540, rung(6) + 40, 1.15], len: 28, curve: "hand" }, { at: T.thoda - 2, v: [540, rung(5) + 40, 1.15], len: 14 }, { at: T.warm - 5, v: [540, rung(4) - 20, 1.15], len: 14 }, { at: T.up, v: [540, rung(0) + 60, 1], len: 34, curve: "hand" },
     { at: T.build - 4, v: [BX, TOPR + 464, 1], len: 26, curve: "hand" },
   ],
   rest_from: 800,
@@ -108,11 +115,11 @@ export const film: Film = {
     ...[384, 394].flatMap((f, i) => [...[2, 5, 8, 11].map((q, k) => ({ f: f + q, s: "tick", note: ["D4", "F#4", "A4", "D5"][k]!, db: -29, pan: i ? 0.4 : -0.4 })), { f: f + 18, s: "thud", note: i ? "A2" : "D3", db: -19, pan: i ? 0.4 : -0.4 }]),
     { f: 411, s: "dot", note: "D4", db: -26, pan: -0.4 }, { f: 418, s: "dot", note: "F#4", db: -26 }, { f: 425, s: "dot", note: "A4", db: -26, pan: 0.4 },
     { f: T.alag + 28, s: "pluck", note: "F#4", db: -23 }, { f: T.second, s: "air", len: 32, db: -32 },
-    { f: T.thoda + 14, s: "pluck", note: "G4", db: -23 }, { f: T.again + 12, s: "pluck", note: "A4", db: -22 }, { f: T.warm + 16, s: "pluck", note: "B4", db: -22 },
+    { f: T.roz + 9, s: "pluck", note: "D4", db: -23 }, { f: T.thoda + 11, s: "pluck", note: "G4", db: -23 }, { f: T.again + 15, s: "pluck", note: "A4", db: -22 }, { f: T.warm + 16, s: "pluck", note: "B4", db: -22 },
     { f: T.up, s: "air", len: 34, db: -31 }, { f: T.up + 32, s: "pluck", note: "D5", db: -20 }, { f: T.reply, s: "deep", note: "D2", db: -19 }, { f: T.reply + 19, s: "glass", note: "F#5", db: -20 },
     { f: T.build - 4, s: "air", len: 24, db: -33 }, ...[4, 8, 12, 17, 21, 26].map((q, i) => ({ f: T.build + q, s: "pluck", note: ["D3", "F#3", "A3", "D4", "F#4", "A4"][i]!, db: -25 })),
     { f: T.build + 34, s: "thud", note: "A2", db: -17, pan: 0.4 }, { f: T.build + 46, s: "thud", note: "D3", db: -17, pan: -0.4 },
-    { f: T.name + 28, s: "dot", note: "D4", db: -23 }, { f: T.begin + 15, s: "tick", note: "A4", db: -26 }, { f: T.when + 20, s: "dot", note: "D4", db: -23 },
-    { f: T.slip, s: "swish", len: 12, db: -20 }, { f: T.lick, s: "crease", note: "D5", db: -17, pan: 0.3 }, { f: T.lick + 4, s: "tick", note: "F#5", db: -20, pan: 0.3 }, { f: T.lick + 15, s: "tick", note: "D5", db: -24, pan: 0.3 },
+    { f: T.name + 28, s: "dot", note: "D4", db: -23 }, { f: T.begin + 17, s: "tick", note: "A4", db: -26 }, { f: T.when + 23, s: "dot", note: "D4", db: -23 },
+    { f: T.clear, s: "swish", len: 8, db: -28 }, { f: T.slip, s: "swish", len: 12, db: -20 }, { f: T.lick, s: "crease", note: "D5", db: -17, pan: 0.3 }, { f: T.lick + 4, s: "tick", note: "F#5", db: -20, pan: 0.3 }, { f: T.lick + 15, s: "tick", note: "D5", db: -24, pan: 0.3 },
   ],
 };
