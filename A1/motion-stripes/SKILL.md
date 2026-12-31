@@ -7,7 +7,7 @@ description: Make a bold, exact brand film (1080x1920, 30 fps, 18 to 28 s) in Re
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, word times, notes, sheets and code are.
 
-Examples: `reels/272-english-stripes` (one line carries all mail until cold email gets on; three bands end as the i, l, i of the name). Starter: `studio/src/v4/starter-stripes/` (a maker of window blinds, 18 s, every part of the kit once). Kit: `studio/src/v4/kits/stripes/`; every field with its type stands at the top of its `film.ts`.
+Examples: `reels/272-english-stripes` (one line carries all mail until cold email gets on; three bands end as the i, l, i of the name), `reels/273-hinglish-stripes` (five stripes turn out to be one belt, everything on it goes down with it, then the bends leave and every stripe is a line of its own). Starter: `studio/src/v4/starter-stripes/` (a maker of window blinds, 18 s, every part of the kit once). Kit: `studio/src/v4/kits/stripes/`; every field with its type stands at the top of its `film.ts`.
 
 ## When to use, and when not
 
@@ -21,7 +21,7 @@ Examples: `reels/272-english-stripes` (one line carries all mail until cold emai
 2. **Edges move, not things.** A picture changes because an edge goes somewhere. Before you add a mark, ask whether an edge can do it.
 3. **Every colour is somebody.** Three or four flat colours, each with one meaning for the whole film. Keep the loudest one back until its owner arrives.
 4. Razor edges. No shadow, texture, outline, rounded corner; a `blend` only if the whole film is made of blends. Only slats darken while they turn.
-5. **Type lies across edges and changes ink on them**, or it belongs to one band and is cut by it. Never a word in a box.
+5. **Type lies across edges and changes ink on them**, or it belongs to one band and is cut by it. A box round a word (`plate`) only for a load that travels.
 6. One face, one weight; big lines set to the same width so that they form a block. Letters get wide with their band.
 7. Two to seven bands. More than seven only for a moment.
 
@@ -40,8 +40,7 @@ Examples: `reels/272-english-stripes` (one line carries all mail until cold emai
 ## Motion
 
 - An edge: 13 to 16 frames, across the whole frame 16 to 20, curve `glide` (default). Two edges of one band start together; neighbours follow by 1 to 3 frames (`stagger`), but 0 when a slim band travels between two wide ones.
-- Blind: slats 10 to 12 frames each, `stagger` 2, 25 to 30 in all. Two per film: one shuts, one opens.
-- Turn by ninety degrees: 14 to 18. The word goes round with its band; the next words come when it stands.
+- Blind: slats 10 to 12 frames each, `stagger` 2, 25 to 30 in all. Two per film: one shuts, one opens. A turn by ninety degrees: 14 to 18; the word goes round with its band.
 - Things on a band: arrive in 11 to 14 (`soft`), then drift 1 to 2 px a frame while the line runs, and stop dead when it is stuck.
 - Rest: 10 frames plus 6 per word after the last edge has landed. The widest band rests longest.
 - Never two moves with one message. While an edge travels no word arrives, except the one it uncovers.
@@ -60,14 +59,11 @@ Encoded as a social app does it and looked at 270 px wide, the worst of three co
 | How long | above a tenth of a period a frame no longer than a second, and not over the whole frame in strong colours | every point turns light and dark more than three times a second |
 | One edge alone | any speed, tried up to 240 px a frame | nothing to mistake it for |
 
-So a row of equal bands may close or glide, but never rush past; one wide edge may cross the frame in 14 frames.
-
 ## From a line of copy to a picture
 
 1. Write down who is in the sentence. Each gets a colour and a band. If somebody has no band, leave them out of the picture.
 2. For each line ask, and stop at the first that works: **(a)** who gains room, who loses it? **(b)** does something open, shut, stop, part or join? **(c)** can the word itself be squeezed, widened, cut, inverted? **(d)** does the line run on, round a corner, into something? **(e)** only a new row with a line of type.
-3. Draw the layouts as numbers first: one line per moment, sums 1080. Look for the layout that comes back at the end with another meaning; the ending is drawn first.
-4. Give the sentence one still moment in which nothing moves although something should.
+3. Draw the layouts as numbers first: one line per moment, sums 1080. Look for the layout that comes back at the end with another meaning; the ending is drawn first. Plan one still moment in which nothing moves although something should.
 
 | Line | Bad | Good |
 |---|---|---|
@@ -89,26 +85,25 @@ Use each once. The signature needs one of the first five.
 | Edge drives through a word | the same, seen from the other side | 16 | say without `on`, a layout key |
 | Bands bend round a corner | goes on, arrives | 30 | `bundle`, `runs` |
 | Shutter comes down and pushes the words before it | refused, held | 16, both with the same key | a `sheet` from `h: 0`, says with `keys` |
-| Blind shuts | that was it | 25 to 30 | `blinds`, `axis: "h"` |
-| Blind opens to a light act | new, relief | 25 to 30 | `blinds`, `axis: "v"` |
+| Blind shuts, or opens to a light act | that was it; relief | 25 to 30 | `blinds`, `axis: "h"` or `"v"` |
+| Stripes turn out to be one belt | it all hangs together, or no longer | 20 to 22 | `runs` with `shape`, the bends outside the frame |
+| Belt swells until no ground is left | flooded | 24 to 34 | `w` in the keys of a run, up to the distance of its rows |
+| Slot closes over a word, opens again | swallowed, still there | 10 to 14, then nothing for 12 | layout keys, say with `on` |
+| Colour creeps along bands, letters change on it | slowly, warmed up | 50 to 60 | a `sheet`, or a second run on the first |
+| Name gets narrow and makes room | and one thing more | 14 | `wdth` in `keys` |
 | One slat peeks | anybody there? | 24 | `peek: 0.7, slats: [5], gap: "<bright>"` |
 | Accordion | now this one, now that one | 15 to 20 | `peak(ids, open, slim)` |
-| Rows open one by one | an announcement, a list | 15 each | `axis: "h"`, keys |
-| All closes to one | everything on one | 16 | a key with 790, 340, 790 |
+| Rows open one by one, then all closes to one | a list; everything on one | 15 each | `axis: "h"`, keys such as 790, 340, 790 |
 | Columns become rows | change of view, lies down | 14 to 24 | `turns` |
-| Bands part | separate | 16 | key with equal gaps |
-| Bands press together until one colour | agreed, full | 16 | key with one band |
 | Bar across that inverts | crossed, checked | 14 | `sheets` with `swap` |
-| Sheets rise side by side | a new start | 15, 3 apart | three `sheets` with `color` |
 | Load on a track | runs, waits | 26 plus drift | say with `on`, `keys`, `plate` |
 | Straight lines swing round the corner | the same lines, another goal | 20 to 24 | `bundle` with `swing` |
 | It knocks | let us through | 6 up, 14 back, the second time half as far | `keys` with `start`, then `soft` |
 | Word runs along the bend and under a band | on its way, arrived | 40 | `on: "<run>"`, `ride` |
 | Gap runs up a band | one at a time | 30 to 70 | `marks` in the ground colour |
-| Diagonal stop | a tilt, haste | 18 | `turns` to 45 |
 | Blends step against each other | a valley, dusk | 14 to 20 | `blend`, `shifts` with `stagger` |
 
-Taken by the example films, do not repeat as a signature: cold email widening until the others are a bar code; three bands that become i, l, i with a gap that turns the line into an i (272). Taken palettes: chocolate, sky, lemon, milk (272); slate, apricot, milk, moss (starter). From the references, never rebuild: a white and black blind with a white "hello", three panels in white, black and pink with numbered titles, circles that trade size across a border, red and green blended bars.
+Taken by the example films, do not repeat as a signature: cold email widening until the others are a bar code; three bands that become i, l, i with a gap that turns the line into an i (272); a belt with bends that becomes stripes, a slot that shuts over a word, a belt that is an m (273). Taken palettes: chocolate, sky, lemon, milk (272); plum, blush, cobalt, tangerine (273); slate, apricot, milk, moss (starter). From the references, never rebuild: a white and black blind with a white "hello", three panels in white, black and pink with numbered titles, circles that trade size across a border, red and green blended bars.
 
 ## Six structures
 
@@ -117,18 +112,18 @@ Taken by the example films, do not repeat as a signature: cold email widening un
 3. **The blind.** Front and back of the same slats: claim, turned, truth; turned four times, each time later in the sentence.
 4. **Row by row.** The frame is filled from the top like a list. The last row is the only one that is large.
 5. **The edge.** Two colours, one border. It moves five times and stands still for the point.
-6. **Turned round.** The same bands as columns, then as rows: what was a queue is a horizon.
+6. **It was one thing.** Stripes, their bends come in, it is one belt; at the end they leave (273). Or turned round: the same bands as columns, then as rows: what was a queue is a horizon.
 
 ## Colour, type, sound
 
 - Start with the ground: a very dark or a very light tone with a name. One middle tone for the hero, one loud tone for what disturbs, one quiet opposite for the good place. Test all pairs with `contrast(a, b)`. Not red with black and white.
-- Faces with a width axis: `archivo` (62 to 125, sure of itself), `anybody` (50 to 150, square and odd), `encode` (75 to 125, friendly). Weight 800 to 900 for key words, 600 to 700 for the lines at the end. `track` -0.03 for large words, -0.01 below 100 px, 0 for words that get narrow in their band.
+- Faces with a width axis: `archivo` (62 to 125, sure of itself), `anybody` (50 to 150, square and odd), `encode` (75 to 125, friendly). Weight 800 to 900 for key words, 600 to 700 for the lines at the end. `track` -0.03 for large words, -0.01 below 100 px, 0 for words that get narrow in their band or stand below width 65.
 - Another face: `tools/type_outlines.py` makes the outline file from a variable woff2 (it names its command in the first lines); then `addFace("name", json)`, licence into `studio/public/fonts`.
 - Sound: `slide` when a wide band is pushed (starts with it), `stop` when it has landed (4 frames before the key ends, the curve is nearly home), `slat` once for every slat (at + 8 + 2 a slat, falling when it shuts, rising when it opens), `run` for even motion, `gong` for the voice of the house. Others: `thud pluck tick tap glass pop air stretch`. `db` is relative, the mix is brought to -14 LUFS at the end: bed about -36 under a voice, away while the film is stuck; -46 without one. No voice: edges on a pulse of 15 or 18 frames, one motif of two notes, a rest before the turn.
 
 ## Voice
 
-Put a track with word times into `studio/public/vo/<id>/` (`vo.wav`, `words.json`: a list of `{ "text", "start", "end", "line" }` in seconds). To cut one from recorded tracks write `reels/<id>/voice-cut.json` and run `tools/voice_lines.py`; `tools/voice_onsets.py` gives the word starts in frames from the waveform (a value with ~ is only a guess, look at the pauses). To voice the examples again: put the tracks named in their `voice-cut.json` into `studio/public/vo/` and run the same line. Without a voice leave `--voice` out.
+Put a track with word times into `studio/public/vo/<id>/` (`vo.wav`, `words.json`: a list of `{ "text", "start", "end", "line" }` in seconds). To cut one from recorded tracks write `reels/<id>/voice-cut.json` and run `.venv/bin/python tools/voice_lines.py reels/<id>/voice-cut.json --out studio/public/vo/<id>`; `.venv/bin/python tools/voice_onsets.py studio/public/vo/<id>` gives the word starts in frames from the waveform (a value with ~ is only a guess, look at the pauses). To voice the examples again: put the tracks named in their `voice-cut.json` into `studio/public/vo/` and run the same line. Without a voice leave `--voice` out.
 
 ## Steps
 
@@ -216,22 +211,19 @@ Helpers: `equal(ids, total)`, `peak(ids, open, slim, total)`, `fit(text, width, 
 ## Checks and traps
 
 - The list "when each word can be read" is the film as a reader gets it. Read it aloud.
-- "is never whole": the band is too narrow for the word, or its act is not on screen.
+- "is never whole": the band is too narrow for the word, or its act is not on screen. A word seen too early or twice: name its `act`.
 - **A layout that jumps**: the new act does not begin with the shares the old one ended with. Compare the last key of one with the first of the other.
-- **A word seen too early or twice**: name its `act`.
 - **Letters full of edges**: a word may lie on six edges only if it is 200 px or larger. Move the bands, not the word, until no edge runs along a stem.
 - **Peek without effect**: both sides have the same ground, so `gap` must be the bright colour.
-- **Drift that shows**: a word that rests may not drift when its band has stopped.
-- **A thing on a band drifts** while the band changes its width: with `side: "mid"` by half of it, with `start` not at all if the edge before it stands.
+- **A thing on a band drifts** while the band changes its width: with `side: "mid"` by half of it, with `start` not at all if the edge before it stands. A word at rest on a stopped band stands still too.
 - `fit("Lull", 940, { font, wght, track })` returns the size; its style needs none.
 - **The name is hollow**: a word that grows out of its stems needs `color`, the colour of the stem bands.
 - **A run ends inside the frame while it swings**: take the last point and `reach` far enough out, 1500 or more, if no other band takes the end.
 - **`rest_from`** counts words. A dot or a gap may still arrive after it, and in the last 20 frames something must. `reels/<id>/script.json` holds the spoken text and the speaker: write your lines into it, no tool reads it.
-- Digits are refused by `flow_check`: write numbers as words.
-- A deliberate upright word may leave the safe area by a few px; everything else may not.
+- Digits are refused by `flow_check`: write numbers as words. A large set piece may pass the safe area by a few px, nothing else.
 
 ## Other subjects
 
 - **A bakery, "Sold out by nine."** Five columns in crust, butter, ink, rose, cream; each hour one closes, the others spread. At nine one is left, and it is the shut door. A slat lifts: "Tomorrow." Encode.
 - **A night bus, "The last one waits."** Rows in plum and mint run off to the right at different speeds, one stops. The word "waits." widens in it until it fills the frame. Anybody.
-- **A choir looking for altos.** Four bands, soprano, alto, tenor, bass; the second is a hair line. "We can hear it." It opens to its share, all four words stand equally wide. Archivo.
+- **A choir looking for altos.** Four bands, soprano, alto, tenor, bass; the second is as slim as a ruler. "We can hear it." It opens to its share, all four words stand equally wide. Archivo.
