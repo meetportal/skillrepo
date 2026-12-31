@@ -1,9 +1,11 @@
 import { AbsoluteFill } from "remotion";
-import { Film, Item, Print, lens, meet, row } from ".";
+import { Film, Item, Print, barWord, lens, meet, row } from ".";
 
 const look = { paper: "#F7F0E1", a: "#EE4F7E", b: "#1E9A66", both: "#1D3339", font: "gabarito", wght: 800 };
 const page = (items: Item[], plates?: Film["plates"]): Film => ({ id: "gallery", frames: 60, look, items, plates, rest_from: 0, bed: [], sounds: [] });
 const D = meet(330, 330, 420), L = lens(330, 330, D);
+const BW = barWord("open", { bar: 80, width: 180, gap: 24, xh: 420 }), bx = 540 - BW.width / 2;
+const bars: Item[] = BW.bars.map((b) => ({ ink: "a", kind: "box", x: bx + b.x, y: 1050 + b.y, w: b.w, h: b.h }));
 const cap = (say: string): Item => ({ ink: "both", kind: "word", say, x: 540, y: 1780, size: 74 });
 /** One part to a page: frame n shows page n. Every item below can be copied into a film. */
 export const PAGES: Film[] = [
@@ -17,6 +19,9 @@ export const PAGES: Film[] = [
   page([cap("shared, half open"), { kind: "shared", say: "match", x: 540, y: 820, r: 460, size: 300, open: 0.5 }]),
   page([cap("plate b out of register"), { ink: "both", kind: "word", say: "Hold\nstill.", x: 540, y: 760, size: 320 }], { b: [{ at: 0, x: 26, y: -16, curve: "cut" }] }),
   page([cap("the ink runs out"), { ink: "a", kind: "box", x: 540, y: 520, w: 940, h: 480, dry: { from: "left", reach: 0.95, rough: 0.5 } }, { ink: "b", kind: "word", say: "dry", x: 540, y: 1360, size: 520, dry: { from: "top", reach: 0.9, rough: 0.5 } }]),
+  page([cap("bar word, one plate"), ...bars]),
+  page([cap("bar word, both plates"), ...bars, { ink: "b", kind: "path", d: BW.rest, x: bx, y: 1050 }]),
+  page([{ id: "p", ink: "a", kind: "disc", x: 160, y: 820, r: 900 }, { id: "q", ink: "b", kind: "disc", x: 920, y: 820, r: 900 }, { ink: "both", kind: "word", say: "agreed", cut: true, within: ["p", "q"], x: 540, y: 880, size: 250 }]),
   page([cap("row: they share one width"), ...[1, 3, 2, 5].map((_, i): Item => ({ ink: i % 2 ? "b" : "a", kind: "disc", y: 820, r: 1, live: () => row({ x0: 70, x1: 1010, gap: -24 }, [1, 3, 2, 5], i) }))]),
 ];
 export const Gallery: React.FC = () => (

@@ -19,7 +19,7 @@ Examples: `reels/268-english-two-inks` (a sender and an inbox cross all the time
 
 1. **Two inks, four colours.** Stock, ink a, ink b, and what both make. Nothing else, no tints, no fade. A thing appears because it is slid in, wiped or grows.
 2. **An ink is a party.** It keeps its meaning from the first to the last frame.
-3. **The third colour is news.** Something is learned each time it appears. Keep one overlap for the film's main word.
+3. **The third colour is news.** Decide what it means ("trusted", "both agree") and let it appear only when that is true. Until then the parties touch, push, wait. Keep one overlap for the film's main word.
 4. **Solid forms with razor edges.** No grain, no halftone, no shadow, no outline.
 5. **A hole is as good as a word.** Cut out of a plate it shows stock, and the other ink when that passes under it.
 6. **Out of register is a statement**, 14 to 50 px for a whole word, and it ends in register. A hairline in the last frame has to look meant (8 px or more), or it is a fault.
@@ -47,7 +47,7 @@ Examples: `reels/268-english-two-inks` (a sender and an inbox cross all the time
 
 ## Type
 
-One heavy face for the film, weight 700 to 900, lowercase for single words, sentences as sentences. Round faces like discs, slabs like boxes. In the kit: `gabarito` (round, friendly), `epilogue` (grotesque, sober), `bitter` (slab, warm). Another: put a variable woff2 and its licence into `studio/public/fonts`, run `.venv/bin/python tools/type_outlines.py <font.woff2> --wght 400 900 --out studio/src/v4/kits/two-inks/<name>.json`, and in the film `import json from "../kits/two-inks/<name>.json"; addFace("<name>", json);` (from the kit). Look at each big word at full size and correct pairs: `pairs: { "Yo": -0.03 }` in em.
+One heavy face for the film, weight 700 to 900, lowercase for single words, sentences as sentences. Round faces like discs, slabs like boxes. In the kit: `gabarito` (round, friendly), `epilogue` (grotesque, sober), `bitter` (slab, warm), `shoulders` (Big Shoulders, tall and narrow, for long Hinglish words; it needs no tightening). Another: put a variable woff2 and its licence into `studio/public/fonts`, run `.venv/bin/python tools/type_outlines.py <font.woff2> --wght 400 900 --out studio/src/v4/kits/two-inks/<name>.json`, and in the film `import json from "../kits/two-inks/<name>.json"; addFace("<name>", json);` (from the kit). Look at each big word at full size and correct pairs: `pairs: { "Yo": -0.03 }` in em. Without `look.track` the kit sets -0.03: letters touch in heavy round faces, there -0.012 is right.
 
 ## Motion
 
@@ -86,6 +86,11 @@ Use each once. The signature needs one of the first five.
 | Word only in the overlap | true for both | wipe 14 | word `ink: "both", cut: true, within: ["one", "two"]` |
 | Overlap uncovers a word | now I see it | 24 to 28 | the same without a wipe, forms move |
 | Stripes open and close | we show what we have | 12 | `shared`, key `open` |
+| Touch and flick | judged, refused | 9 in, 5 rest, 16 out | rests at the distance of both `r`, then `soft`; the big one gives way 12 px |
+| Overlap grows in steps | trust, a little more | 14 each | three keys on `x`: 40, 180, 330 px |
+| Overlap as the stage | the two together say it | 24 | `r: 900`, 760 apart, both from one disc |
+| Promise in register | true once it fits | 26 to 30 | the same word `cut` on each plate, `on` its disc |
+| Stems and curves | plain things become a word | 20 | `barWord` |
 | Letters light up | looked at | 20 to 30 | a word cut from a, a form of b glides under it |
 | Word crosses an edge | from here to there | rest | word of b over a form of a |
 | Name out of register, snaps | set up right | 14 to 20, 6 | `plates.b` keys, last one `snap` |
@@ -181,6 +186,7 @@ export const film: Film = {
 - **Keys** name only what changes: `at len curve` and any of `x y rot s r line w h round open`. `len` in frames, default 22 for `glide`. Curves: `glide` (default), `soft` arrives, `hand` rest to rest, `leave`, `snap`, `cut`. The start value stands in the item itself. `live: (f, now) => ({ x: now.x + 3 })` for what keys cannot say; it may return any of the same values.
 - **Forms**: `disc r`; `ring r line`; `box w h round`; `half r side` (`top` is a dome; `left right bottom`); `quarter r side` (`tl tr br bl`, x y is its corner); `arch w h`; `path d` (absolute M L Q C Z round 0 0).
 - **Shared**: one form in stripes (or bands), every other one on plate a and the rest on b, each showing the letters of the other's stripes; two whole discs with one word are two discs and a word `cut` on each. `split` `letters` (default), `rows`, `columns` with `bands`, `halves`; `first` the plate of the first band; `r` or `w h round` its form, `base` the baseline below the middle (no key); `open` 0: each plate is the whole solid form, 1: its missing stripes are clear and its letters stand free; `lap` 0 a clean seam, 6 a dark thread; `keysA keysB` each plate's own way, 0 is in register. No `ink`.
+- **Handle**: a box with `w: 0, h: 0` and an id prints nothing; what stands `on` it moves and turns as one group.
 - **Limits**: `within`, `outside` with an id or a list. `wipe: { at, len, from, out, curve }`, one or a list; before `at` the thing is not there. `dry: { from, reach, rough, streaks, at, len }`, `reach` 0 to 1 of its length.
 - **set: true** a set piece that may be cropped, covered or repeated; it is not checked. **last** frame of the last spoken word for lines that build with the voice.
 - **Type** on words and shared: `size align font wght track lead pairs`; `pairs: { oa: 0.025 }` opens a pair by that part of the size.
@@ -196,6 +202,11 @@ size: fit("match", 800, 500, { font: "gabarito", wght: 800, track: -0.03 })     
 const d = meet(330, 330, 420); const l = lens(330, 330, d);                         // distance for an overlap 420 wide; its box { w, h, x } from the first middle
 live: (f) => row({ x0: 70, x1: 1010, gap: -24 }, [1, mix(1, 3, glide(f, 60, 16)), 1], 0)      // trading circles: disc 0 of three, sizes as parts
 live: (f, now) => { const d = drift(f, 4); return { x: now.x + d.x, y: now.y + d.y }; }          // register that breathes
+```
+```ts
+const w = barWord("open", { bar: 80, width: 180, gap: 24, xh: 420 });                 // letters b c e h i l n o p r, then a d q u y; from the left end of the baseline
+w.bars.map((b): Item => ({ ink: "a", kind: "box", x: 100 + b.x, y: 1050 + b.y, w: b.w, h: b.h }))      // alone: equal bars
+{ ink: "b", kind: "path", d: w.rest, x: 100, y: 1050 }                                 // with them: the word; w.width is its width
 ```
 All are exported by `studio/src/v4/kits/two-inks` together with `mix`, `clamp`, the curves as `(f, at, len)`, `addFace`, `layout`, `overprint`.
 

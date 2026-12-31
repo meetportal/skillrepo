@@ -2,10 +2,11 @@ import { clamp } from "./ease";
 import bitter from "./bitter.json";
 import epilogue from "./epilogue.json";
 import gabarito from "./gabarito.json";
+import shoulders from "./shoulders.json";
 
 type Glyph = { o: string; p: number[][]; a: number[] };
 type Face = { upm: number; cap: number; xh: number; wght: number[]; wdth: number[] | null; space: number[]; glyphs: Record<string, Glyph>; kern: Record<string, number[]> };
-const FACES = Object.fromEntries(Object.entries({ gabarito, epilogue, bitter }).map(([k, v]) => [k, [v, v]])) as unknown as Record<string, [Face, Face]>;
+const FACES = Object.fromEntries(Object.entries({ gabarito, epilogue, bitter, shoulders }).map(([k, v]) => [k, [v, v]])) as unknown as Record<string, [Face, Face]>;
 /** Add a face made by tools/type_outlines.py under a name of its own. Other kits bring their typefaces this way. */
 export const addFace = (name: string, upright: unknown, italic: unknown = upright) => { FACES[name] = [upright as Face, italic as Face]; };
 
@@ -18,7 +19,7 @@ export type Style = {
   italic?: boolean;
   /** in em; -0.02 for quiet lines, -0.035 to -0.045 for key words */
   track?: number;
-  font?: "gabarito" | "epilogue" | "bitter" | (string & {});
+  font?: "gabarito" | "epilogue" | "bitter" | "shoulders" | (string & {});
   /** extra space in em after a pair, for kerning by eye: { "rd": -0.01 } */
   pairs?: Record<string, number>;
 };

@@ -33,7 +33,7 @@ export const barWord = (say: string, o: BarOpts = {}) => {
     const in0 = T + q - lap, M = -H * 0.5 - T * 0.36;
     if ("bpo".includes(ch) || "adq".includes(ch)) { beam(-H, 1); beam(-T, -1); side(-H + in0, -in0); }
     if (ch === "r") { beam(-H, 1); side(-H + in0, -H + in0 + S * 0.95); }
-    if (ch === "e") { beam(-H, 1); side(-H + in0, M + T); rest.push(rect(near, M, far, M + T)); beam(-T, -1); side(-in0 - S * 0.62, -in0); }
+    if (ch === "e") { beam(-H, 1); side(-H + in0, M + T); rest.push(rect(near, M, far, M + T)); beam(-T, -1); side(-in0 - Math.max(0, Math.min(S * 0.62, -in0 - M - T - S * 0.32)), -in0); }
     if (ch === "c") { beam(-H, 1); beam(-T, -1); side(-H + in0, -H + in0 + S * 0.7); side(-in0 - S * 0.7, -in0); }
     if ("nh".includes(ch)) { beam(-H, 1); side(-H + in0, 0); }
     if ("uy".includes(ch)) { side(-H, -in0); beam(-T, -1); }
