@@ -2,7 +2,7 @@
 import type { Curve } from "./ease";
 export type XY = [number, number];
 export type Look = { ground: string; ink: string; quiet: string; accent: string; font?: string; wght?: number; wdth?: number };
-/** `keep`: from this frame on the word has its own colour everywhere on the ring, not only at the reading place. */
+/** `keep`: from this frame on the word has its own colour everywhere on the ring, not only at the reading place; before it the word looks like all the others. */
 export type Item = string | { say: string; color?: string; keep?: number };
 /** What every part has. Colours are names of `look` or hex. */
 type Part = { name: string; at?: XY; color?: string; alpha?: number; show?: [number, number]; z?: number };
