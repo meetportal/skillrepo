@@ -2,7 +2,7 @@
 import * as pl from "planck";
 import { quickDecomp, makeCCW } from "poly-decomp-es";
 import { CURVES, chance, lin, hand } from "./ease";
-import { Act, Beam, Body, Cord, Film, Hit, Motion, P2, Pool, Pose, Shape, Support, expand, findIn, homes, keyOfFilm, letterOf, settle, shapeOf, tieAt, turn } from "./film";
+import { Act, Beam, Body, Cord, Film, Hit, Motion, P2, Pool, Pose, Shape, Support, expand, findIn, homes, keyOfFilm, letterOf, settle, shapeOf, footAt, tieAt, turn } from "./film";
 
 const S = 200, SUB = 8, DT = 1 / (30 * SUB), DEG = Math.PI / 180;
 pl.Settings.linearSlop = 0.001;
@@ -54,7 +54,7 @@ const run = (film: Film, all: Body[], vary: Vary, shift: Record<string, number>)
     const acts = (d.acts ?? []).map((a) => ({ ...a, at: a.at + (a.vary ? gene() * a.vary : 0), push: a.push && ([a.push[0] * (1 + gene() * 0.05), a.push[1] * (1 + gene() * 0.05)] as P2) }));
     const b = world.createBody({ type: solid ? (acts.some((a) => a.carry || a.free) ? "kinematic" : "static") : "dynamic", position: { x: h[0] / S, y: h[1] / S }, angle: h[2] * DEG, angularDamping: 0.35, bullet: false });
     const w = "weight" in d ? d.weight ?? 1 : 1, body = !("kind" in d);
-    const def = { density: Math.max(0.01, w), friction: body ? (d as Body).grip ?? 0.55 : 0.75, restitution: body ? (d as Body).bounce ?? 0.04 : 0, filterGroupIndex: 0, filterCategoryBits: body ? 1 << ((d as Body).layer ?? 0) : 1 << 14, filterMaskBits: body ? ((d as Body).layer ? (1 << (d as Body).layer!) | 1 | (1 << 14) : 0xffff) : 0xffff };
+    const def = { density: Math.max(0.01, w), friction: body ? (d as Body).grip ?? 0.55 : 0.75, restitution: body ? (d as Body).bounce ?? 0.04 : 0, filterGroupIndex: (body && (d as Body).through?.length) || all.some((q) => q.through?.includes(d.id)) ? -1 : 0, filterCategoryBits: body ? 1 << ((d as Body).layer ?? 0) : 1 << 14, filterMaskBits: body ? ((d as Body).layer ? (1 << (d as Body).layer!) | 1 | (1 << 14) : 0xffff) : 0xffff };
     if (shape.round) b.createFixture({ ...def, shape: new pl.Circle(shape.round / S) });
     else for (const q of convex(shape)) b.createFixture({ ...def, shape: new pl.Polygon(q.map((p) => ({ x: p[0] / S, y: p[1] / S }))) });
     const r: Rig = { id: d.id, b, def: d, shape, mass0: b.getMass(), from: d.in ?? 0, end: Infinity, acts, held: solid, track: [], mark: 0 };
@@ -84,8 +84,8 @@ const run = (film: Film, all: Body[], vary: Vary, shift: Record<string, number>)
     const r = rig(c.body), t = tieAt(film, r.def, c.at), p = r.b.getWorldPoint({ x: t[0] / S, y: t[1] / S });
     let anchor: pl.Body, a: pl.Vec2;
     if (Array.isArray(c.from) || "above" in c.from) { a = Array.isArray(c.from) ? new pl.Vec2(c.from[0] / S, c.from[1] / S) : new pl.Vec2(p.x, c.from.above / S); anchor = world.createBody({ type: "kinematic", position: a }); }
-    else { const o = rig(c.from.body), k = tieAt(film, o.def, c.from.at), s = shapeOf(film, o.def); anchor = o.b; a = new pl.Vec2(o.b.getWorldPoint({ x: k[0] / S, y: (k[1] + (s.y1 - s.y0) * 0.5) / S })); }
-    const len = c.length ?? Math.hypot(a.x - p.x, a.y - p.y) * S;
+    else { const o = rig(c.from.body), k = footAt(film, o.def, c.from.at); anchor = o.b; a = new pl.Vec2(o.b.getWorldPoint({ x: k[0] / S, y: k[1] / S })); }
+    const len = c.length ?? Math.hypot(a.x - p.x, a.y - p.y) * S + (c.slack ?? 0);
     const joint = world.createJoint(new pl.RopeJoint({ maxLength: len / S, localAnchorA: anchor.getLocalPoint(a), localAnchorB: { x: t[0] / S, y: t[1] / S }, collideConnected: true } as pl.RopeJointOpt, anchor, r.b));
     if ((c.in ?? 0) <= 0) { r.b.setLinearDamping(0.5); }
     return { def: c, anchor, joint: joint as pl.RopeJoint, len, keys: (c.acts ?? []).map((q) => ({ ...q, at: q.at + (q.vary ? gene() * q.vary : 0) })), body: r };
