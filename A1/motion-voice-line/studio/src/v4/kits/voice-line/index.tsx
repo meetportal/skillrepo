@@ -96,6 +96,13 @@ const Bars: FC<{ film: Film; f: number; s: Say; b: Block }> = ({ film, f, s, b }
   return <><g fill={b.color} opacity={1}>{out}</g>{done > 0 && !s.starts ? <g opacity={done}><Letters b={b} /></g> : null}</>;
 };
 
+/** Transform of a letter that rides: its height and half its slope come from the line under it, until `calm` has passed. */
+const rideAt = (film: Film, s: Say, f: number, b: Block) => {
+  const l = lineAt(film, lineOf(film, s), f), k = scaleOf(b), c = s.calm ? 1 - soft(f, s.calm[0], s.calm[1]) : 1, off = s.off ?? 26;
+  const h = (x: number) => { let v = 0, base = 0, w = 0; for (const p of l.pts) { const q = Math.exp(-Math.pow((p.bx - x) / (b.size * 0.85), 2)); v += (p.y - p.by) * q; base += p.by * q; w += q; } return w < 1e-9 ? null : { v: v / w, base: base / w }; };
+  return (g: Glyph) => { const mid = g.gx + (g.adv * k) / 2, a = h(mid - 14), z = h(mid + 14), m = h(mid); if (!a || !z || !m) return null; const turn = Math.atan2(z.v - a.v, 28) * c * 0.6, y = mix(g.gy, m.base - off - l.w / 2 + (g.gy - b.y), c) + m.v * c; return `translate(${n1(mid)} ${n1(y)}) rotate(${n1((turn * 180) / Math.PI)}) translate(${n1((-g.adv * k) / 2)} 0)`; };
+};
+
 /** One text. */
 export const Words: FC<{ film: Film; f: number; s: Say }> = ({ film, f, s }) => s.under ? <Shore film={film} f={f} line={s.under.line} air={<OneText film={film} f={f} s={s} />} sea={<OneText film={film} f={f} s={s} tone={colorOf(film.look, s.under.color)} />} /> : <OneText film={film} f={f} s={s} />;
 const OneText: FC<{ film: Film; f: number; s: Say; tone?: string }> = ({ film, f, s, tone }) => {
@@ -107,8 +114,9 @@ const OneText: FC<{ film: Film; f: number; s: Say; tone?: string }> = ({ film, f
   }
   // every word that is not made of the line goes back into it the same way: down into it from above, up into it from below
   if (byeOf(s) && f >= s.out - byeOf(s) && (how === "spoken" || how === "ride" || how === "rise")) {
-    const l = lineAt(film, lineOf(film, s), f), mid = yAt(l, (b.box[0] + b.box[2]) / 2), rode = how === "ride" && (!s.calm || f < s.calm[0] + s.calm[1]) ? (mid - (s.off ?? 26) - l.w / 2 - b.y) * (s.calm ? 1 - soft(f, s.calm[0], s.calm[1]) : 1) : 0, above = (b.box[1] + b.box[3]) / 2 + rode < mid, t = 1 - hereAt({ ...s, starts: undefined, in: -999 }, f), near = l.pts.filter((p) => p.x > b.box[0] && p.x < b.box[2]).map((p) => p.y), go = above ? Math.max(mid, ...near) - b.box[1] + 40 : Math.min(mid, ...near) - b.box[3] - 40, end = above ? -400 : 2400;
-    return <><clipPath id={id}><path d={`${trace(l.pts)}L${n1(l.pts[N - 1]!.x)} ${end}L${n1(l.pts[0]!.x)} ${end}Z`} /></clipPath><g clipPath={`url(#${id})`}><g transform={`translate(0 ${n1(mix(rode, go, t))})`}><Letters b={b} /></g></g></>;
+    const l = lineAt(film, lineOf(film, s), f), mid = yAt(l, (b.box[0] + b.box[2]) / 2), above = (b.box[1] + b.box[3]) / 2 < mid, t = 1 - hereAt({ ...s, starts: undefined, in: -999 }, f), near = l.pts.filter((p) => p.x > b.box[0] && p.x < b.box[2]).map((p) => p.y), go = above ? Math.max(mid, ...near) - b.box[1] + 40 : Math.min(mid, ...near) - b.box[3] - 40, end = above ? -400 : 2400;
+    const ride = rideAt(film, s, f, b);
+    return <><clipPath id={id}><path d={`${trace(l.pts)}L${n1(l.pts[N - 1]!.x)} ${end}L${n1(l.pts[0]!.x)} ${end}Z`} /></clipPath><g clipPath={`url(#${id})`}><g transform={`translate(0 ${n1(go * t)})`}><Letters b={b} at={how === "ride" ? ride : undefined} /></g></g></>;
   }
   const lift = (g: Glyph) => { if (!s.hop) return 0; const l = lineAt(film, lineOf(film, s), f), x0 = g.gx + (g.x0 - g.x) * k, x1 = g.gx + (g.x1 - g.x) * k; let v = 0; for (const p of l.pts) if (p.bx > x0 && p.bx < x1) v = Math.min(v, p.ny * p.rip); return v * s.hop; };
   if (how === "bars") return <Bars film={film} f={f} s={s} b={b} />;
@@ -124,11 +132,7 @@ const OneText: FC<{ film: Film; f: number; s: Say; tone?: string }> = ({ film, f
     const rows = [...new Set(b.glyphs.map((g) => g.gy))], order = b.glyphs.map((g) => rows.indexOf(g.gy) * 2 + (g.gx - b.box[0]) / Math.max(200, b.box[2] - b.box[0]) * 4);
     return <><clipPath id={id}><path d={`${trace(l.pts)}L${n1(l.pts[N - 1]!.x)} -400L${n1(l.pts[0]!.x)} -400Z`} /></clipPath><g clipPath={`url(#${id})`} fill={b.color}>{b.glyphs.map((g, i) => { const q = hereAt(s, f, g.word, s.starts ? 0 : order[i]), deep = l.pts[N >> 1]!.by - b.box[1] + 30; return q <= 0 ? null : <path key={i} d={g.d} transform={`translate(${n1(g.gx)} ${n1(g.gy + (1 - q) * deep + lift(g))}) scale(${k.toFixed(5)})`} />; })}</g></>;
   }
-  if (how === "ride") {
-    const c = s.calm ? 1 - soft(f, s.calm[0], s.calm[1]) : 1, off = s.off ?? 26;
-    const h = (x: number) => { let v = 0, base = 0, w = 0; for (const p of l.pts) { const q = Math.exp(-Math.pow((p.bx - x) / (b.size * 0.85), 2)); v += (p.y - p.by) * q; base += p.by * q; w += q; } return w < 1e-9 ? null : { v: v / w, base: base / w }; };
-    return <g fill={b.color}>{b.glyphs.map((g, i) => { const q = hereAt(s, f, g.word); if (q <= 0) return null; const mid = g.gx + (g.adv * k) / 2, a = h(mid - 14), z = h(mid + 14), m = h(mid); if (!a || !z || !m) return null; const turn = Math.atan2(z.v - a.v, 28) * c * 0.6, y = mix(g.gy, m.base - off - l.w / 2 + (g.gy - b.y), c) + m.v * c; return <path key={i} d={g.d} opacity={clamp(q * 2)} transform={`translate(${n1(mid)} ${n1(y)}) rotate(${n1((turn * 180) / Math.PI)}) translate(${n1((-g.adv * k) / 2)} 0) scale(${k.toFixed(5)})`} />; })}</g>;
-  }
+  if (how === "ride") return <g fill={b.color}>{b.glyphs.map((g, i) => { const q = hereAt(s, f, g.word), t = q > 0 ? rideAt(film, s, f, b)(g) : null; return t && <path key={i} d={g.d} opacity={clamp(q * 2)} transform={`${t} scale(${k.toFixed(5)})`} />; })}</g>;
   // along: the baseline is the line itself
   const on = alongAt(film, s, f, b);
   return <g fill={b.color}>{b.glyphs.map((g, i) => { const q = hereAt(s, f, g.word), p = on[i]; return q <= 0 || !p ? null : <path key={i} d={g.d} opacity={clamp(q * 2)} transform={`translate(${n1(p.x)} ${n1(p.y)}) rotate(${n1((p.a * 180) / Math.PI)}) translate(${n1((-g.adv * k) / 2)} 0) scale(${k.toFixed(5)})`} />; })}</g>;
