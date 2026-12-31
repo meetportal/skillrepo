@@ -189,7 +189,7 @@ export const shapeOf = (film: Film, b: Body | Support): Shape => {
   else if ("disc" in b && b.disc) s = round(b.disc);
   else if ("block" in b && b.block) s = boxShape(b.block[0], b.block[1], b.r);
   else if ("kind" in b && (b.kind === "ledge" || b.kind === "beam")) s = boxShape(b.w ?? 800, b.h ?? 24, "r" in b ? b.r : 0);
-  else if ("kind" in b && b.kind === "floor") s = boxShape(40000, 2000);
+  else if ("kind" in b && b.kind === "floor") s = boxShape(40000, 12000);
   else if ("kind" in b && (b.kind === "bowl" || b.kind === "bin")) { const l = b.line ?? 14; s = { d: "", polys: bandOf(lineOf(b), l), x0: -b.w / 2, x1: b.w / 2, y0: -b.h / 2, y1: b.h / 2, base: b.h / 2, cap: b.h, size: b.h }; }
   else throw new Error(`"${b.id}" needs one of say, disc, block`);
   shapes.set(key, s);
@@ -198,7 +198,7 @@ export const shapeOf = (film: Film, b: Body | Support): Shape => {
 /** origin of a support at rest */
 export const homeOf = (film: Film, s: Support): [number, number, number] => {
   if (s.kind === "cord" || s.kind === "pool") return [0, 0, 0];
-  if (s.kind === "floor") return [540, s.y + 1000, 0];
+  if (s.kind === "floor") return [540, s.y + 6000, 0];
   const q = shapeOf(film, s);
   return s.kind === "beam" ? [s.x, s.y + q.cap / 2, s.rot ?? 0] : [s.x, s.y + q.cap / 2, s.kind === "ledge" ? s.rot ?? 0 : 0];
 };

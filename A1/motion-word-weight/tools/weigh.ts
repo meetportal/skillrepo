@@ -93,7 +93,9 @@ for (const w of words) {
     const r = runs[runs.length - 1];
     if (ok) { if (r && r[1] === f) r[1] = f + 1; else runs.push([f, f + 1]); }
   }
-  const best = runs.sort((a, b) => b[1] - b[0] - (a[1] - a[0]))[0];
+  // judged where it is largest, long enough and inside the safe area; if there is no such place, where it stays longest
+  const need = 10 + 6 * w.say!.split(/\s/).length, worth = (r: [number, number]) => { const m = (r[0] + r[1]) >> 1, b = screenBox(w.id, m), safe = b[0]! >= 70 && b[2]! <= 1010 && b[1]! >= 270 && b[3]! <= 1300; return (r[1] - r[0] >= need ? 1e6 : 0) + (safe ? 1e5 : 0) + (r[1] - r[0] >= need ? shapeOf(film, w).size * lensAt(film, motion, m)[2] : r[1] - r[0]); };
+  const best = runs.sort((a, b) => worth(b) - worth(a))[0];
   if (!best) { if (!w.set) faults.push(`"${w.say}" can never be read: give it a calm upright place in the picture, or set: true`); continue; }
   const mid = Math.floor((best[0] + best[1]) / 2), z = lensAt(film, motion, mid)[2], size = shapeOf(film, w).size * z;
   texts.push({ say: w.say!.replace(/\n/g, " "), in: best[0], out: best[1], size: Math.round(size), box: screenBox(w.id, mid), body: w.id, ...(w.set ? { set: true } : {}) });
