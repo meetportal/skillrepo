@@ -8,7 +8,7 @@ export * from "./page";
 export { addFace, faceOf } from "./type";
 
 const wordNode = (p: WordPose, key: string) => {
-  const w = p.word, tf = `translate(${p.x.toFixed(3)} ${p.y.toFixed(3)}) scale(${p.k.toFixed(5)})`;
+  const w = p.word, tf = `translate(${p.x.toFixed(3)} ${p.y.toFixed(3)}) scale(${(w.upside ? -p.k : p.k).toFixed(5)})`;
   if (p.letters) {
     let n = 0;
     return (
@@ -47,7 +47,7 @@ export const Page = ({ film, f, children, under, blur = 0.32 }: { film: Film; f:
           })}
           {under}
           {ls.filter((l) => l.kind === "field").map((l, i) => rect(l, `u${i}`))}
-          {ps.filter((p) => seen(p.x + p.word.x0 * p.k - p.word.size * p.k, p.y - p.word.size * p.k * 1.1, p.x + p.word.x1 * p.k + p.word.size * p.k, p.y + p.word.size * p.k * 0.5)).map((p, i) => wordNode(p, `${p.word.uid}|${i}`))}
+          {ps.filter((p) => seen(p.x + p.word.x0 * p.k - p.word.size * p.k - (p.word.upside ? p.word.adv * p.k : 0), p.y - p.word.size * p.k * 1.1, p.x + p.word.x1 * p.k + p.word.size * p.k, p.y + p.word.size * p.k * 0.5)).map((p, i) => wordNode(p, `${p.word.uid}|${i}`))}
           {ls.filter((l) => l.kind === "rule" || l.kind === "strike").map((l, i) => rect(l, `l${i}`))}
           {ls.filter((l) => l.kind === "box").map((l, i) => <rect key={`b${i}`} x={l.x} y={l.y} width={l.w} height={l.h} fill="none" opacity={l.alpha} stroke={l.color} strokeWidth={l.stroke} />)}
         </g>

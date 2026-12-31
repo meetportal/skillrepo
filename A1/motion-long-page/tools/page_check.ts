@@ -15,7 +15,7 @@ try { r = prepare(film); for (let f = 0; f < film.frames; f++) camera(film, f); 
 const said = new Set<string>();
 const once = (list: string[], s: string) => { if (!said.has(s)) { said.add(s); list.push(s); } };
 for (const { laid } of r.states) {
-  for (const w of laid.words) if (Math.abs(w.y / u - Math.round(w.y / u)) > 0.01 && w.k === 1) once(fault, `"${w.block}": the line of "${w.full}" stands off the grid`);
+  for (const w of laid.words) if (Math.abs(w.y / u - Math.round(w.y / u)) > 0.01 && w.k === 1 && !w.upside) once(fault, `"${w.block}": the line of "${w.full}" stands off the grid`);
   const by = new Map<string, typeof laid.lines>();
   for (const l of laid.lines) if (l.body) by.set(l.block, [...(by.get(l.block) ?? []), l]);
   for (const [id, ls] of by) {
@@ -28,8 +28,9 @@ for (const { laid } of r.states) {
       if (l.last && l.n > 0 && ls.length > 2 && l.width < l.want * 0.18) once(note, `"${id}" ends on a very short line ("${l.first}")`);
     }
     for (let i = 0; i + 2 < ls.length; i++) if (ls[i]!.hyphen && ls[i + 1]!.hyphen && ls[i + 2]!.hyphen) once(fault, `"${id}": three lines in a row end with a hyphen, from line ${i + 1}`);
-    const size = laid.words.find((w) => w.block === id)!.size;
-    for (let i = 0; i + 3 < ls.length; i++) for (const g of ls[i]!.gaps) { let x = g, n = 1; for (let j = i + 1; j < ls.length; j++) { const m = ls[j]!.gaps.find((q) => Math.abs(q - x) < size * 0.16); if (m === undefined) break; x = m; n++; } if (n >= 4) once(note, `"${id}": a river of ${n} spaces from line ${i + 1}`); }
+    const size = laid.words.find((w) => w.block === id)!.size; let river = [0, 0];
+    for (let i = 0; i + 3 < ls.length; i++) for (const g of ls[i]!.gaps) { let x = g, n = 1; for (let j = i + 1; j < ls.length; j++) { const m = ls[j]!.gaps.find((q) => Math.abs(q - x) < size * 0.16); if (m === undefined) break; x = m; n++; } if (n > river[0]!) river = [n, i + 1]; }
+    if (river[0]! >= 4) once(note, `"${id}": a river of ${river[0]} spaces from line ${river[1]}`);
   }
   // blocks that touch
   const boxes = laid.order.filter((id) => laid.words.some((w) => w.block === id)).map((id) => ({ id, b: laid.boxes[id]!, l: laid.layers[id] }));
@@ -43,30 +44,33 @@ const texts: Record<string, unknown>[] = [];
 let read = 0;
 const shown: string[] = [];
 film.shots.forEach((s, i) => {
-  const next = film.shots[i + 1], from = s.at, to = next ? next.at + Math.round((next.len ?? 24) * 0.35) : film.frames, rest = Math.min((i ? s.at + (s.len ?? 24) : 0) + 1, film.frames - 1), laid = stateAt(r, rest), names = r.keyOf.get(laid)!;
+  const next = film.shots[i + 1], from = s.at, to = next ? next.at + Math.round((next.len ?? 24) * 0.35) : film.frames, rest = Math.min((i ? s.at + (s.len ?? 24) : 0) + 1, film.frames - 1), laid = stateAt(r, to - 1), names = r.keyOf.get(laid)!;
   for (const sel of s.read ? [s.read].flat() : []) {
     read++;
     let ids: string[]; try { ids = findIn(laid, sel); } catch (e) { fault.push(`shot at ${s.at}, read: ${(e as Error).message}`); continue; }
     const words = laid.words.filter((w) => ids.includes(w.uid)), keys = new Set(ids.map((q) => names.get(q)!)), say = words.filter((w) => !w.cont).map((w) => w.full).join(" ");
     let a = -1, b = -1, last = 0, size = 0, box: number[] = [], color = look.ink, fail = "";
-    for (let f = Math.max(0, from - 20); f < to; f++) {
+    let best: { a: number; b: number; size: number; box: number[]; color: string } | null = null;
+    const close = () => { if (a >= 0 && (!best || b - a > best.b - best.a)) best = { a, b, size, box, color }; a = -1; size = 0; };
+    for (let f = from; f < to; f++) {
       const now = stateAt(r, f), n = r.keyOf.get(now)!, ps = poses(film, f).filter((p) => keys.has(n.get(p.word.uid) ?? "") || keys.has(p.word.uid)), c = camera(film, f), c1 = camera(film, Math.max(0, f - 1));
       const some = ps.filter((p) => p.alpha > 0.9 && (p.rise ?? 1) > 0.9);
       if (some.length > last) last = some.length;
-      if (some.length < words.length) { fail ||= "its words are not all there"; if (a >= 0 && b >= 0) break; continue; }
+      if (some.length < words.length) { fail ||= "its words are not all there"; close(); continue; }
       const xs = some.flatMap((p) => [toScreen(c, p.x + p.word.x0 * p.k, p.y - p.word.cap * p.k), toScreen(c, p.x + p.word.x1 * p.k, p.y)]);
       const bx = [Math.min(...xs.map((q) => q[0])), Math.min(...xs.map((q) => q[1])), Math.max(...xs.map((q) => q[0])), Math.max(...xs.map((q) => q[1]))];
       const p0 = some[0]!, q0 = toScreen(c, p0.x, p0.y), q1 = toScreen(c1, p0.x, p0.y), speed = Math.hypot(q0[0] - q1[0], q0[1] - q1[1]);
       const px = Math.min(...some.map((p) => p.word.size * p.k)) * c.z;
       const inside = bx[0]! > 24 && bx[2]! < 1056 && bx[1]! > 200 && bx[3]! < 1400;
-      if (!inside || speed > (s.curve === "run" || next?.curve === "run" ? 14 : 9) || px < 40) { if (!inside) fail = `it stands at ${bx.map(Math.round)}`; else if (px < 40) fail = `it is ${Math.round(px)} px`; if (a >= 0) break; continue; }
+      if (!inside || speed > (s.curve === "run" || next?.curve === "run" ? 14 : 9) || px < 40) { if (!inside) fail = `it stands at ${bx.map(Math.round)}`; else if (px < 40) fail = `it is ${Math.round(px)} px`; close(); continue; }
       if (a < 0) a = f;
       b = f + 1; if (px >= size) { size = px; box = bx.map(Math.round); } color = some[0]!.color;
     }
+    close(); if (best) ({ a, b, size, box, color } = best as { a: number; b: number; size: number; box: number[]; color: string });
     if (a < 0) { fault.push(`shot at ${s.at}: "${say}" can never be read whole; ${fail || "it moves all the time"}`); continue; }
     // words that come with a voice: the reader needs them only after the last one
     const lasts = [...keys].flatMap((k) => [...(r.set.get(k) ?? []), ...(r.tones.get(k) ?? [])].map((q) => q.at)).filter((f) => f <= b && f >= from - 20), first = lasts.length ? Math.min(...lasts) : a;
-    texts.push({ say, in: Math.min(a, Math.max(first, from - 20)), out: b, box, size: Math.round(size), ...(lasts.length && Math.max(...lasts) > first ? { last: Math.max(...lasts) } : {}) });
+    texts.push({ say, in: Math.min(a, Math.max(first, from)), out: b, box, size: Math.round(size), ...(lasts.length && Math.max(...lasts) > first ? { last: Math.max(...lasts) } : {}) });
     const band = laid.forms.filter((q) => q.kind === "band" && words[0]!.x > q.x && words[0]!.x < q.x + q.w && words[0]!.y > q.y && words[0]!.y < q.y + q.h).pop();
     const c = contrast(color, band ? toneOf(look, band.tone) : look.paper);
     if (c < 4.5) (size > 100 && c >= 3 ? note : fault).push(`"${say}" has a contrast of ${c.toFixed(1)}, needs 4.5 (3 from 100 px)`);
@@ -85,7 +89,9 @@ film.shots.forEach((s, i) => {
   }
 });
 if (!read) fault.push("no shot says what is to be read there: read: [\"head\"]");
-let still = 0; for (let f = 1; f < film.frames; f++) { const a = camera(film, f - 1), b = camera(film, f); if (Math.abs(b.cy - a.cy) * b.z > 420) once(note, `the camera runs ${Math.round(Math.abs(b.cy - a.cy) * b.z)} px in one frame at ${f}; above 420 the page breaks into flashes`); if (a.cy === b.cy && a.z === b.z) still++; }
+let still = 0;
+film.shots.forEach((s, i) => { let top = 0, when = 0; for (let f = s.at + 1; f <= s.at + (i ? s.len ?? 24 : 0); f++) { const a = camera(film, f - 1), b = camera(film, f), v = Math.hypot(b.cy - a.cy, b.cx - a.cx) * b.z; if (v > top) { top = v; when = f; } } if (top > 520) note.push(`shot at ${s.at}: the page runs ${Math.round(top)} px in one frame at ${when}; above 520 it is only a flash. More frames, more dip, or a shorter way`); });
+for (let f = 1; f < film.frames; f++) { const a = camera(film, f - 1), b = camera(film, f); if (a.cy === b.cy && a.z === b.z) still++; }
 const ends = Math.max(0, ...texts.map((t) => t.in as number)); if (film.rest_from < ends) fault.push(`rest_from is ${film.rest_from}, but new words can be read at ${ends}`);
 for (const s of film.sounds ?? []) if (s.f < 0 || s.f >= film.frames) fault.push(`sound ${s.s} at ${s.f} lies outside the film`);
 const top = Math.max(...r.states.flatMap((s) => s.laid.order.map((id) => s.laid.boxes[id]!.y1)));

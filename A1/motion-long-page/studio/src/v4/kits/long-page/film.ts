@@ -30,14 +30,14 @@ export type Shot = {
 };
 type Base = { at: number; on: On; len?: number };
 export type Act =
-  | (Base & { do: "set"; how?: "words" | "letters" | "lines" | "rise" | "cut"; /** frames of the single words, for a voice */ frames?: number[]; /** frames between words, letters or lines */ each?: number })
+  | (Base & { do: "set"; how?: "words" | "letters" | "lines" | "rise" | "slide" | "cut"; /** slide: page pixels from the right (minus: from the left) */ from?: number; /** frames of the single words, for a voice */ frames?: number[]; /** frames between words, letters or lines */ each?: number })
   | (Base & { do: "ink"; frames?: number[]; each?: number; to?: Tone })
   | (Base & { do: "rule" | "strike" | "field" | "box"; tone?: Tone; weight?: number; each?: number })
   | (Base & { do: "draw" })
   | (Base & { do: "off"; /** words (default) or the line drawn at them */ what?: "words" | "rule" | "strike" | "field" | "box"; each?: number; how?: "cut" | "lines" | "fade" })
   | { at: number; do: "reset"; on: string; text: string; len?: number; each?: number; tone?: Tone; curve?: Curve }
   | { at: number; do: "move"; to: Override; len?: number; each?: number; curve?: Curve }
-  | { at: number; do: "follow"; on: string; to: string; len: number; /** place on the screen while it travels, and size of the sign there */ x?: number; y?: number; size?: number; tone?: Tone; lift?: number; land?: number; /** the sign also stays where it was */ keep?: boolean };
+  | { at: number; do: "follow"; on: string; to: string; len: number; /** place on the screen while it travels, and size of the sign there */ x?: number; y?: number; size?: number; tone?: Tone; /** colour when it lands */ toTone?: Tone; lift?: number; land?: number; /** the sign also stays where it was */ keep?: boolean };
 export type Sound = { f: number; s: string; note?: string; db?: number; len?: number; to?: string; pan?: number };
 export type Film = {
   id: string; frames: number; look: Look; page: PageSpec; blocks: Block[]; shots: Shot[]; acts: Act[];
@@ -49,7 +49,7 @@ export type Film = {
 export type Cam = { cx: number; cy: number; z: number };
 export type WordPose = { word: Word; x: number; y: number; k: number; color: string; alpha: number; /** 0 to 1: how far a rising line is up */ rise?: number; /** frames since the first letter, for letter by letter */ letters?: { t: number; each: number } };
 type Track = { at: number; end: number; each: number; curve: Curve; from: Laid; to: Laid; pairs: { a?: Word; b?: Word; key: string }[]; tone?: Tone };
-type Setting = { at: number; how: string; len: number; each: number };
+type Setting = { at: number; how: string; len: number; each: number; from?: number };
 type Ready = {
   laid: Laid; tracks: Track[]; keyOf: Map<Laid, Map<string, string>>; states: { at: number; laid: Laid }[];
   set: Map<string, Setting[]>; tones: Map<string, { at: number; len: number; to: Tone }[]>; off: Map<string, { at: number; len: number; how: string }[]>;
@@ -104,7 +104,7 @@ export const prepare = (film: Film): Ready => {
     const frames = (n: number, f: number[] | undefined, each: number, what: string) => { if (f && f.length !== n) throw new Error(`act at ${a.at} (${what}): ${f.length} frames for ${n} words`); return (i: number) => f?.[i] ?? a.at + i * each; };
     if (a.do === "set") {
       const s = stateAt(r, a.at), how = a.how ?? "words", k = keys(a.on, a.at);
-      if (!["words", "letters", "lines", "rise", "cut"].includes(how)) throw new Error(`act at ${a.at}: how: "${how}" does not exist; there are words, letters, lines, rise, cut`);
+      if (!["words", "letters", "lines", "rise", "slide", "cut"].includes(how)) throw new Error(`act at ${a.at}: how: "${how}" does not exist; there are words, letters, lines, rise, slide, cut`);
       if (!k.length) { for (const id of list(a.on)) for (const q of s.order.filter((v) => v === id || v.startsWith(id + "."))) r.draw.set(q, { at: a.at, len: a.len ?? 14 }); continue; }
       const back = new Map([...keyOf.get(s)!].map(([u, q]) => [q, s.words.find((w) => w.uid === u)!]));
       if (how === "lines") {
@@ -112,7 +112,7 @@ export const prepare = (film: Film): Ready => {
         const at = frames(rows.length, a.frames, a.each ?? 4, "lines, one for each line");
         k.forEach((q) => { const w = back.get(q)!; add(r.set, q, { at: at(rows.indexOf(`${w.block}|${w.line}`)), how, len: a.len ?? 13, each: 0 }); });
       } else if (how === "letters") { let t = a.at; const at = a.frames ? frames(k.length, a.frames, 0, "letters") : null; k.forEach((q, i) => { const w = back.get(q)!, each = a.each ?? 1; const f = at ? at(i) : t; add(r.set, q, { at: f, how, len: a.len ?? 7, each }); t = f + (w.full.length + 1) * each; }); }
-      else { const at = frames(k.length, a.frames, how === "rise" || how === "cut" ? 0 : a.each ?? 3, how); k.forEach((q, i) => add(r.set, q, { at: at(i), how, len: a.len ?? (how === "rise" ? 14 : 9), each: 0 })); }
+      else { const at = frames(k.length, a.frames, how === "rise" || how === "cut" || how === "slide" ? 0 : a.each ?? 3, how); k.forEach((q, i) => add(r.set, q, { at: at(i), how, len: a.len ?? (how === "rise" ? 14 : how === "slide" ? 16 : 9), each: 0, from: a.from })); }
       for (const id of list(a.on)) for (const q of s.order.filter((v) => (v === id || v.startsWith(id + ".")) && s.forms.some((f) => f.block === v))) if (!r.draw.has(q)) r.draw.set(q, { at: a.at, len: 14 });
     } else if (a.do === "ink") { const k = keys(a.on, a.at), at = frames(k.length, a.frames, a.each ?? 0, "ink"); k.forEach((q, i) => add(r.tones, q, { at: at(i), len: a.len ?? 6, to: a.to ?? "ink" })); }
     else if (a.do === "off") {
@@ -137,7 +137,9 @@ export const boxFor = (laid: Laid, on: On): Box => {
     if (q === "*page") { const all = laid.order.map((id) => laid.boxes[id]!); b.x0 = Math.min(b.x0, ...all.map((v) => Math.max(0, v.x0))); b.x1 = Math.max(b.x1, ...all.map((v) => v.x1)); b.y0 = Math.min(b.y0, ...all.map((v) => v.y0)); b.y1 = Math.max(b.y1, ...all.map((v) => v.y1)); continue; }
     const ids = q.includes("/") ? new Set(findIn(laid, q)) : null;
     if (!ids) { const v = boxOf(laid, q); b.x0 = Math.min(b.x0, v.x0); b.x1 = Math.max(b.x1, v.x1); b.y0 = Math.min(b.y0, v.y0); b.y1 = Math.max(b.y1, v.y1); continue; }
-    for (const w of laid.words) if (ids.has(w.uid)) { b.x0 = Math.min(b.x0, w.x + w.x0 * w.k); b.x1 = Math.max(b.x1, w.x + w.x1 * w.k); b.y0 = Math.min(b.y0, w.key === "*" || w.key === "†" ? w.y + w.y0 * w.k : w.y - w.cap * w.k); b.y1 = Math.max(b.y1, w.key === "*" || w.key === "†" ? w.y + w.y1 * w.k : w.y); }
+    for (const w of laid.words) if (ids.has(w.uid)) {
+      if (w.upside) { b.x0 = Math.min(b.x0, w.x - w.x1 * w.k); b.x1 = Math.max(b.x1, w.x - w.x0 * w.k); b.y0 = Math.min(b.y0, w.y); b.y1 = Math.max(b.y1, w.y + w.cap * w.k); continue; }
+       b.x0 = Math.min(b.x0, w.x + w.x0 * w.k); b.x1 = Math.max(b.x1, w.x + w.x1 * w.k); b.y0 = Math.min(b.y0, w.key === "*" || w.key === "†" ? w.y + w.y0 * w.k : w.y - w.cap * w.k); b.y1 = Math.max(b.y1, w.key === "*" || w.key === "†" ? w.y + w.y1 * w.k : w.y); }
   }
   return b;
 };
@@ -194,10 +196,11 @@ export const poses = (film: Film, f: number): WordPose[] => {
       if (s.how === "words") { const e = soft(g / s.len); p.x += (1 - e) * w.size * k * 0.42; p.alpha *= clamp((g + 1) / 3); }
       else if (s.how === "lines") p.rise = soft((g + 0.5) / s.len);
       else if (s.how === "letters") p.letters = { t: g, each: s.each };
+      else if (s.how === "slide") p.x += (1 - soft(g / s.len)) * (s.from ?? 900);
       else if (s.how === "rise") { const e = soft(g / s.len); p.y += (1 - e) * w.size * k * 0.5; p.alpha *= clamp((g + 1) / 4); }
     }
     for (const o of r.off.get(key) ?? []) if (f >= o.at && !(sets?.some((q) => q.at > o.at && q.at <= f))) { if (o.how === "lines") p.rise = 1 - Math.pow(lin(f, o.at, o.at + o.len), 2); else p.alpha *= o.how === "cut" ? 0 : 1 - lin(f, o.at, o.at + o.len); }
-    for (const q of r.follow) { const a = q.act; if (key === q.a && !a.keep && f >= a.at) p.alpha = 0; if (key === q.b) p.alpha = f >= a.at + a.len ? 1 : 0; }
+    for (const q of r.follow) { const a = q.act; if (key === q.a && !a.keep && f >= a.at && f < (r.tracks.find((v) => v.at >= a.at && v.to.words.length !== v.from.words.length)?.at ?? 1e9)) p.alpha = 0; if (key === q.b) p.alpha = f >= a.at + a.len ? 1 : 0; }
     if (p.alpha > 0.002 && p.rise !== 0) out.push(p);
   };
   if (!t || f >= t.end) { const s = stateAt(r, f), names = r.keyOf.get(s)!; for (const w of s.words) push(names.get(w.uid)!, w, w.x, w.y, w.k, 1, t?.tone && !r.keyOf.get(t.from)!.has(w.uid) ? undefined : undefined); return out; }
@@ -258,6 +261,6 @@ export const travellers = (film: Film, f: number) => {
     const u = CURVES.glide(lin(f, a.at, a.at + lift)), v = CURVES.glide(lin(f, a.at + a.len - land, a.at + a.len));
     const hold = { x: a.x ?? 540, y: a.y ?? 760, s: a.size ?? 300 };
     const m = (k: "x" | "y") => mix(mix(pa[k], hold[k], u), pb[k], v), size = Math.exp(mix(mix(Math.log(pa.s), Math.log(hold.s), u), Math.log(pb.s), v));
-    return [{ x: m("x"), y: m("y"), size, word: B, from: A, turn: 0, color: tint(toneOf(film.look, a.tone ?? "accent"), toneOf(film.look, a.tone ?? "accent"), v) }];
+    return [{ x: m("x"), y: m("y"), size, word: B, from: A, turn: 0, color: tint(toneOf(film.look, a.tone ?? "accent"), toneOf(film.look, a.toTone ?? a.tone ?? "accent"), v) }];
   });
 };

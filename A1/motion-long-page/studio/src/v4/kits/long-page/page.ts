@@ -21,16 +21,20 @@ type Place = {
   /** 1.3 runs ahead of the page, 0.7 falls behind; stands on its place at frame `meet` */
   layer?: { speed: number; meet: number };
   font?: string;
+  /** printed upside down, like the answer to a riddle */
+  upside?: boolean;
+  /** not on the page until a `move` says gone: false */
+  gone?: boolean;
 };
 type Text = { text: string; size?: number; /** rows from baseline to baseline */ lead?: number; wght?: number; italic?: boolean; caps?: boolean; track?: number; /** 0 text cut, 1 headline cut */ cut?: number; pairs?: Record<string, number> };
 type Set = "just" | "left" | "center" | "right";
 export type Head = Place & Text & { kind: "head"; align?: Set; /** true: the widest line fills the span. "each": every line does */ fit?: boolean | "each" };
-export type Para = Place & Text & { kind: "para"; set?: Set; /** first line of every paragraph but the first, in em (1.2) */ indent?: number; /** rows between paragraphs, takes the place of the indent */ air?: number; /** allowed breaks: ["im-por-tant"] */ hyphens?: string[]; /** first letter over so many lines */ drop?: number; dropTone?: Tone; /** hangs left of the text, which is set in by `hang` em */ label?: string; hang?: number; /** the text runs through so many columns inside the span */ columns?: number };
+export type Para = Place & Text & { kind: "para"; set?: Set; /** first line of every paragraph but the first, in em (1.2) */ indent?: number; /** rows between paragraphs, takes the place of the indent */ air?: number; /** allowed breaks: ["im-por-tant"] */ hyphens?: string[]; /** first letter over so many lines (2 to 5) */ drop?: number; dropTone?: Tone; /** a sign that stands left of the text ("a", "^*^") */ label?: string; /** the whole text is set in by so many em (1.2 with a label) */ hang?: number; /** the text runs through so many columns inside the span */ columns?: number };
 export type Block =
   | Head | Para
   | (Place & Text & { kind: "quote"; by?: string; rules?: boolean })
-  | (Place & Text & { kind: "note"; mark?: string; rule?: boolean; hyphens?: string[] })
-  | (Place & Text & { kind: "margin"; /** "body/word": stands on the baseline of that word */ beside: string; set?: Set; hyphens?: string[] })
+  | (Place & Text & { kind: "note"; mark?: string; rule?: boolean; /** em from the mark to the text (0.72) */ hang?: number; hyphens?: string[] })
+  | (Place & Text & { kind: "margin"; /** "body/word": stands on the baseline of that word */ beside: string; set?: Set; label?: string; hang?: number; hyphens?: string[] })
   | (Place & { kind: "entry"; word: string; /** head size; true width with `fit` */ size?: number; fit?: boolean; parts?: string; sound?: string; cls?: string; senses: string[]; labels?: string[]; example?: string; text?: number; lead?: number; hyphens?: string[] })
   | (Place & { kind: "list"; items: { n: string; text: string }[]; size?: number; text?: number; lead?: number; /** columns the numeral takes; without it as many as the widest needs */ num?: number; air?: number; numTone?: Tone; rules?: boolean })
   | (Place & { kind: "letter"; dear: string; text: string; close?: string; /** svg path of a drawn signature, in units of `signBox` */ sign?: string; signBox?: [number, number]; size?: number; lead?: number })
@@ -41,7 +45,7 @@ export type Block =
 export type PageSpec = { w: number; margin: number; cols: number; gutter: number; /** baseline unit in page pixels; every baseline lies on a multiple */ row: number };
 
 export type Piece = { text: string; style: Style; dx: number; dy: number };
-export type Word = { uid: string; block: string; n: number; key: string; full: string; pieces: Piece[]; x: number; y: number; k: number; adv: number; x0: number; x1: number; y0: number; y1: number; cap: number; size: number; line: number; tone: Tone; cont?: boolean };
+export type Word = { uid: string; block: string; n: number; key: string; full: string; pieces: Piece[]; x: number; y: number; k: number; adv: number; x0: number; x1: number; y0: number; y1: number; cap: number; size: number; line: number; tone: Tone; cont?: boolean; upside?: boolean };
 export type Form = { block: string; kind: "rule" | "band" | "shape"; x: number; y: number; w: number; h: number; tone: Tone; d?: string; s?: number; line?: number };
 export type Box = { x0: number; y0: number; x1: number; y1: number };
 export type LineInfo = { block: string; n: number; chars: number; ratio: number; hyphen: boolean; last: boolean; y: number; width: number; want: number; just: boolean; gaps: number[]; first: string; body: boolean };
@@ -49,7 +53,7 @@ export type Laid = { words: Word[]; forms: Form[]; boxes: Record<string, Box>; l
 
 const QUOTE_IN = "“‘\"'(«", END = ".,:;!?”’\"')»-–…";
 export const plain = (s: string) => s.replace(/\u00AD/g, "").replace(/[*_^]/g, "");
-export const norm = (s: string) => { const t = s.replace(/\u00AD/g, "").toLowerCase(); let a = 0, b = t.length; while (a < b - 1 && QUOTE_IN.includes(t[a]!)) a++; while (b > a + 1 && END.includes(t[b - 1]!)) b--; return t.slice(a, b); };
+export const norm = (s: string) => { const t = s.replace(/\u00AD/g, "").replace(/’/g, "'").toLowerCase(); let a = 0, b = t.length; while (a < b - 1 && QUOTE_IN.includes(t[a]!)) a++; while (b > a + 1 && END.includes(t[b - 1]!)) b--; return t.slice(a, b); };
 
 type Frag = { runs: { text: string; italic: boolean; bold: boolean; caps: boolean; sup: boolean }[]; before: "space" | "none" | "nbsp" | "hyphen" | "dash"; br: boolean; para: boolean; word: number };
 const parse = (src: string, hyphens: string[] = []): Frag[] => {
@@ -110,14 +114,14 @@ const hangRight = (t: string, base: Style) => { const c = t[t.length - 1]!; retu
 const setText = (j: Job): SetOut => {
   const frags = parse(j.text, j.hyphens), sp = spaceOf(j.base), out: SetOut = { words: [], lines: [], bottom: 0, first: 0 };
   const M = frags.map((f) => measure(f, j.base)), H = frags.map((f) => measure(f, j.base, true));
-  const inset = j.label !== undefined ? j.hang * j.base.size : 0;
+  const inset = j.hang * j.base.size;
   const colW = (j.width - (j.columns - 1) * j.gutter) / j.columns;
   let y = 0, lineNo = 0;
   const paras: [number, number][] = [];
   frags.forEach((f, i) => { if (f.para) paras.push([i, i]); paras[paras.length - 1]![1] = i + 1; });
   const cap = capOf(j.base);
   paras.forEach(([p0, p1], pi) => {
-    let dropLines = 0, dropIn = 0, from = p0;
+    let dropLines = 0, dropIn = 0, from = p0, dropped = "";
     const first = { ...frags[p0]!, runs: frags[p0]!.runs.map((r) => ({ ...r })) };
     if (pi && j.air) y += j.air * j.row;
     if (j.drop > 1 && pi === 0) {
@@ -125,9 +129,9 @@ const setText = (j: Job): SetOut => {
       const size = ((j.drop - 1) * j.lead + cap) / (cap / j.base.size), letter = first.runs[0]!.text[0]!;
       const st: Style = { ...j.base, size, cut: 1, slope: "roman", track: 0 }, g = signs(letter, st).signs[0]!;
       dropIn = g.x1 - g.x0 + j.base.size * 0.32;
-      const rest = first.runs[0]!.text.slice(1);
-      out.words.push({ key: norm(M[p0]!.text), full: M[p0]!.text, pieces: [{ text: letter, style: st, dx: 0, dy: 0 }], x: -g.x0, y: y + (j.drop - 1) * j.lead, adv: g.adv, x0: g.x0, x1: g.x1, y0: g.y0, y1: g.y1, cap: capOf(st), size, line: lineNo, drop: true, cont: false });
-      if (rest) { first.runs[0]!.text = rest; M[p0] = measure(first, j.base); H[p0] = measure(first, j.base, true); } else from = p0 + 1;
+      const rest = first.runs[0]!.text.slice(1), word0 = frags.map((f, i) => (f.word === first.word ? M[i]!.text : "")).join("");
+      out.words.push({ key: norm(word0), full: word0, pieces: [{ text: letter, style: st, dx: 0, dy: 0 }], x: -g.x0, y: y + (j.drop - 1) * j.lead, adv: g.adv, x0: g.x0, x1: g.x1, y0: g.y0, y1: g.y1, cap: capOf(st), size, line: lineNo, drop: true, cont: false });
+      if (rest) { dropped = letter; first.runs[0]!.text = rest; frags[p0] = first; M[p0] = measure(first, j.base); H[p0] = measure(first, j.base, true); } else from = p0 + 1;
     }
     const W = (n: number) => colW - inset - (n < dropLines ? dropIn : 0) - (n === 0 && pi > 0 && !j.air ? j.indent * j.base.size : 0);
     type Node = { cost: number; prev: number; pl: number; hy: boolean };
@@ -186,7 +190,7 @@ const setText = (j: Job): SetOut => {
         if (q.sp) { gaps.push(x + gap / 2); x += gap * scale; }
         const m = scale === 1 ? q.m : measure((q as { frag?: Frag }).frag ?? frags[q.i]!, { ...base, size: base.size * scale });
         const word = frags[q.i]!.word, whole = frags.map((f, i) => (f.word === word ? M[i]!.text : "")).join("");
-        const f0 = frags[q.i]!, full = dropLines && q.i === from && from === p0 ? out.words.find((v) => v.drop)!.full : whole;
+        const f0 = frags[q.i]!, full = dropped && word === frags[p0]!.word ? dropped + whole : whole;
         out.words.push({ key: norm(full), full, pieces: m.pieces, x, y, adv: m.adv, x0: m.x0, x1: m.x1, y0: m.y0, y1: m.y1, cap: cap * scale, size: base.size * scale, line: lineNo, cont: ((f0.before === "hyphen" || f0.before === "dash") && q.i === a) || (!!dropLines && q.i === p0 && from === p0) });
         x += m.adv;
       });
@@ -210,7 +214,7 @@ const setText = (j: Job): SetOut => {
 type Simple = Extract<Block, { kind: "head" | "para" | "rule" | "band" | "shape" }> & { beside?: string; level?: string; clear?: boolean };
 /** Composite blocks become simple ones with ids "entry.word", "note.rule" ... */
 const expand = (b: Block, spec: PageSpec, look: Look): Simple[] => {
-  const P = { col: b.col, span: b.span, tone: b.tone, layer: b.layer, font: b.font };
+  const P = { col: b.col, span: b.span, tone: b.tone, layer: b.layer, font: b.font, gone: b.gone };
   const col = b.col ?? 1, span = b.span ?? spec.cols - col + 1;
   switch (b.kind) {
     case "head": case "para": case "rule": case "band": case "shape": return [b];
@@ -228,7 +232,7 @@ const expand = (b: Block, spec: PageSpec, look: Look): Simple[] => {
       const { kind: _k, mark = "*", rule, id, row, gap, under, text, ...rest } = b;
       return [
         ...(rule === false ? [] : [{ ...P, id: `${id}.rule`, kind: "rule", row, gap, under, weight: 2, share: 0.3 } as Simple]),
-        { size: 20, set: "left", ...rest, id, kind: "para", text: `^${mark}^~${text}`, ...(rule === false ? { row, gap, under } : { gap: 3 }) } as Simple,
+        { size: 20, set: "left", ...rest, id, kind: "para", text, label: `^${mark}^`, hang: 0.72, ...(rule === false ? { row, gap, under } : { gap: 3 }) } as Simple,
       ];
     }
     case "margin": { const { kind: _k, ...rest } = b; return [{ size: 22, set: "left", italic: true, ...rest, kind: "para" } as Simple]; }
@@ -297,7 +301,7 @@ export const layoutPage = (spec: PageSpec, look: Look, blocks: Block[], over: Ov
     const head = b.kind === "head";
     let size = b.size ?? (head ? 180 : 44);
     const mk = (s: number): Style => ({ font: b.font ?? look.font, size: s, wght: b.wght ?? (head ? look.wght ?? 600 : Math.min(look.wght ?? 460, 480)), cut: b.cut ?? (head ? 1 : 0), slope: b.caps ? "caps" : b.italic ? "italic" : "roman", track: b.track ?? (head ? look.tight ?? -0.022 : b.caps ? 0.05 : 0), pairs: b.pairs });
-    const job = (s: number, W2: number): Job => ({ text: b.text, base: mk(s), width: W2, lead: (b.lead ?? Math.max(1, Math.round((s * (head ? 1.0 : 1.36)) / u))) * u, set: head ? b.align ?? "left" : (b as Para).set ?? "just", indent: head ? 0 : (b as Para).indent ?? 1.2, air: head ? (b.fit === "each" ? b.lead ?? 3 : 0) : (b as Para).air ?? 0, hyphens: (b as Para).hyphens, drop: (b as Para).drop ?? 0, optical: head, label: (b as Para).label, hang: (b as Para).hang ?? 1.2, columns: (b as Para).columns ?? 1, gutter: spec.gutter * 1.6, fitEach: head && b.fit === "each", row: u, tightHead: head });
+    const job = (s: number, W2: number): Job => ({ text: b.text, base: mk(s), width: W2, lead: (b.lead ?? Math.max(1, Math.round((s * (head ? 1.0 : 1.36)) / u))) * u, set: head ? b.align ?? "left" : (b as Para).set ?? "just", indent: head ? 0 : (b as Para).indent ?? 1.2, air: head ? (b.fit === "each" ? b.lead ?? 3 : 0) : (b as Para).air ?? 0, hyphens: (b as Para).hyphens, drop: (b as Para).drop ?? 0, optical: head, label: (b as Para).label, hang: (b as Para).hang ?? ((b as Para).label !== undefined ? 1.2 : 0), columns: (b as Para).columns ?? 1, gutter: spec.gutter * 1.6, fitEach: head && b.fit === "each", row: u, tightHead: head });
     if (head && b.fit === true) { const t = setText(job(100, 1e6)); const w = Math.max(...t.lines.map((l) => { const q = t.words.filter((v) => v.line === l.n); return Math.max(...q.map((v) => v.x + v.x1)) - Math.min(...q.map((v) => v.x + v.x0)); })); size = (100 * W) / w; }
     const t = setText(job(size, head && b.fit === true ? 1e6 : W));
     if (head && b.fit === true && (b.align === "center" || b.align === "right")) { const s2 = setText({ ...job(size, W * 1.02) }); t.words = s2.words.map((w) => ({ ...w, x: w.x - W * (b.align === "center" ? 0.01 : 0.02) })); }
@@ -314,16 +318,17 @@ export const layoutPage = (spec: PageSpec, look: Look, blocks: Block[], over: Ov
       laid.words.push(q);
       box.x0 = Math.min(box.x0, q.x + q.x0 * k); box.x1 = Math.max(box.x1, q.x + q.x1 * k); box.y0 = Math.min(box.y0, q.y - q.cap * k); box.y1 = Math.max(box.y1, q.y);
     });
+    if (b.upside) for (const w of laid.words) if (w.block === b.id) { w.upside = true; w.x = box.x0 + box.x1 - w.x; w.y = box.y0 + box.y1 - w.y; }
     for (const l of t.lines) laid.lines.push({ ...l, block: b.id, y: y0 + l.y * k, gaps: l.gaps.map((g) => x + g * k), body: !head });
     laid.boxes[b.id] = box;
     const e = Math.max(y0 + Math.ceil(t.bottom * k / u) * u, level ? end[level]! : 0);
     end[b.id] = e;
     if (!besideOf) prev = b.id;
   };
-  const late = all.filter((b) => b.beside), gone = new Set(Object.entries(over).filter(([, o]) => o.gone).map(([id]) => id));
+  const late = all.filter((b) => b.beside), gone = new Set(all.filter((b) => b.gone).map((b) => b.id));
   for (const b of all) if (!b.beside && !gone.has(b.id)) put(b);
   for (const b of late) if (!gone.has(b.id)) put(b);
-  for (const b of all) if (b.kind === "band") {
+  for (const b of all) if (b.kind === "band" && !gone.has(b.id)) {
     const boxes = (b.around ?? []).map((id) => boxOf(laid, id)), pad = (b.pad ?? 6) * u;
     if (!boxes.length && (b.row === undefined || !b.rows)) throw new Error(`the band "${b.id}" needs around: ["id"] or row and rows`);
     const y0 = boxes.length ? Math.floor((Math.min(...boxes.map((q) => q.y0)) - pad) / u) * u : b.row! * u, y1 = b.rows ? y0 + b.rows * u : Math.ceil((Math.max(...boxes.map((q) => q.y1)) + pad) / u) * u;
