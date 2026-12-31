@@ -67,7 +67,7 @@ film.shots.forEach((s, i) => {
     read++;
     let ids: string[]; try { ids = findIn(laid, sel); } catch (e) { fault.push(`shot at ${s.at}, read: ${(e as Error).message}`); continue; }
     const words = laid.words.filter((w) => ids.includes(w.uid)), keys = new Set(ids.map((q) => names.get(q)!)), say = words.filter((w) => !w.cont).map((w) => w.full).join(" ");
-    let a = -1, b = -1, last = 0, size = 0, box: number[] = [], color = look.ink, fail = "";
+    let a = -1, b = -1, last = 0, size = 0, box: number[] = [], color = look.ink, fail = ""; const tones = new Set<string>();
     let best: { a: number; b: number; size: number; box: number[]; color: string } | null = null;
     const close = () => { if (a >= 0 && (!best || b - a > best.b - best.a)) best = { a, b, size, box, color }; a = -1; size = 0; };
     for (let f = from; f < to; f++) {
@@ -82,7 +82,7 @@ film.shots.forEach((s, i) => {
       const inside = bx[0]! > 24 && bx[2]! < 1056 && bx[1]! > 200 && bx[3]! < 1400;
       if (!inside || speed > (s.curve === "run" || next?.curve === "run" ? 14 : 9) || px < 40) { if (!inside) fail = `it stands at ${bx.map(Math.round)}`; else if (px < 40) fail = `it is ${Math.round(px)} px`; close(); continue; }
       if (a < 0) a = f;
-      b = f + 1; size = px; box = bx.map(Math.round); color = some[0]!.color;
+      b = f + 1; size = px; box = bx.map(Math.round); color = some[0]!.color; tones.add(color);
     }
     close(); if (best) ({ a, b, size, box, color } = best as { a: number; b: number; size: number; box: number[]; color: string });
     if (a < 0) { fault.push(`shot at ${s.at}: "${say}" can never be read whole; ${fail || "it moves all the time"}`); continue; }
@@ -91,7 +91,7 @@ film.shots.forEach((s, i) => {
     texts.push({ say, in: Math.min(a, Math.max(first, from)), out: b, box, size: Math.round(size), ...(lasts.length && Math.max(...lasts) > first ? { last: Math.max(...lasts) } : {}) });
     if (box[0]! < 70 || box[2]! > 1010 || box[1]! < 270 || box[3]! > 1300) fault.push(`"${say}" stands at x ${box[0]} to ${box[2]}, y ${box[1]} to ${box[3]} at frame ${b - 1}; safe are x 70 to 1010, y 270 to 1300 (creep takes from the margin)`);
     const band = laid.forms.filter((q) => q.kind === "band" && (r.draw.get(q.block)?.at ?? -1) < b - 8 && words[0]!.x > q.x && words[0]!.x < q.x + q.w && words[0]!.y > q.y && words[0]!.y < q.y + q.h).pop();
-    const c = contrast(band?.turns ? toneOf(look, band.turns) : color, band ? toneOf(look, band.tone) : look.paper);
+    const ground = band ? toneOf(look, band.tone) : look.paper, c = band?.turns ? contrast(toneOf(look, band.turns), ground) : Math.max(...[color, ...tones].map((q) => contrast(q, ground))); // a text may be dimmed again before the camera leaves
     if (c < 4.5) (size > 100 && c >= 3 ? note : fault).push(`"${say}" has a contrast of ${c.toFixed(1)}, needs 4.5 (3 from 100 px)`);
   }
   }
