@@ -2,7 +2,7 @@
 import * as pl from "planck";
 import { quickDecomp, makeCCW } from "poly-decomp-es";
 import { CURVES, chance, lin, hand } from "./ease";
-import { Act, Beam, Body, Cord, Film, Hit, Motion, P2, Pool, Pose, Shape, Support, expand, findIn, homes, keyOfFilm, letterOf, settle, shapeOf, weightOf, footAt, tieAt, turn } from "./film";
+import { Act, Beam, Bin, Body, Cord, Film, Hit, Motion, P2, Pool, Pose, Shape, Support, expand, findIn, homes, keyOfFilm, lidAt, letterOf, settle, shapeOf, weightOf, footAt, tieAt, turn } from "./film";
 
 const S = 200, SUB = 8, DT = 1 / (30 * SUB), DEG = Math.PI / 180;
 pl.Settings.linearSlop = 0.001;
@@ -73,10 +73,22 @@ const run = (film: Film, all: Body[], vary: Vary, shift: Record<string, number>)
       r.acts.push({ at: r.from, push: [side, 0], spin });
       if (q.land - T < 0) faults.push(`"${d.id}" lands on ${q.land} but falls for ${T.toFixed(0)} frames: land later or from less high`);
     }
+    // what stands on nothing on frame 0 hangs still until its first act, and does not wait for a chance to fall
+    if (body && r.from <= 0 && !(d as Body).drop && !(d as Body).on && !cords.some((c) => c.body === d.id)) {
+      const near = [...film.supports, ...all].some((o) => { if (o.id === d.id || ("kind" in o && (o.kind === "cord" || o.kind === "pool")) || (o.in ?? 0) > 0) return false; const q = home[o.id]!; try { return Math.abs(settle(shape, h[0] - q[0], h[2], shapeOf(film, o).polys.map((v) => v.map((t) => turn(t, q[2]))), d.id) + q[1] - h[1]) < 5; } catch { return false; } });
+      if (!near) { b.setType("kinematic"); r.held = true; }
+    }
     if (r.from > 0) b.setActive(false); else b.setAwake(false);
     r.acts.sort((x, y) => x.at - y.at);
     rigs.set(d.id, r);
   }
+  // a lid is solid while it is shut
+  const lids = [...rigs.values()].filter((r) => "kind" in r.def && r.def.kind === "bin" && r.def.lid !== undefined && r.def.lid !== false).map((r) => {
+    const def = r.def as Bin, l = def.line ?? 14, b = world.createBody({ type: "static", position: r.b.getPosition().clone() });
+    b.createFixture({ shape: new pl.Box((def.w / 2 + l) / S, l / 2 / S, { x: 0, y: (-def.h / 2 - l * 1.3) / S }, 0), friction: 0.75, filterCategoryBits: 1 << 14 });
+    b.setUserData(r);
+    return { r, def, b };
+  });
   const rig = (id: string) => { const r = rigs.get(id); if (!r) throw new Error(`"${id}" is not a body or solid support`); return r; };
 
   type Tie = { def: Cord; anchor: pl.Body; joint: pl.RopeJoint | null; len: number; keys: (Act & { done?: boolean })[]; body: Rig };
@@ -238,6 +250,7 @@ const run = (film: Film, all: Body[], vary: Vary, shift: Record<string, number>)
       b.setLinearDamping(tied ? 0.55 : on && px < 1.2 && dg < 0.5 ? 5 : 0);
       if (b.getPosition().y * S > 6000) { b.setActive(false); r.end = now; }
     }
+    for (const l of lids) { const p = l.r.b.getPosition(), shut = lidAt(l.def, now) < 3; l.b.setTransform(p, 0); if (shut !== l.b.isActive()) { l.b.setActive(shut); wake(); } }
     world.step(dt, 12, 8);
     for (const t of ties) if (step % SUB === SUB - 1) (tieTracks[t.def.id] ??= [[t.anchor.getPosition().x * S, t.anchor.getPosition().y * S, t.len]]).push([t.anchor.getPosition().x * S, t.anchor.getPosition().y * S, t.len]);
     if (step % SUB === 0) for (const [k, at] of touching) if (now - at < 1.1) {

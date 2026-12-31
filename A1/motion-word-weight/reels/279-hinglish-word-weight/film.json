@@ -168,6 +168,15 @@
    "who": "dom on pan"
   },
   {
+   "auto": true,
+   "by": true,
+   "f": 216,
+   "s": "snap",
+   "note": "D4",
+   "db": -22,
+   "who": "l0 is cut"
+  },
+  {
    "f": 268,
    "s": "creak",
    "note": "G2",
@@ -197,6 +206,15 @@
    "db": -15.4,
    "pan": -0.46,
    "who": "dom on pan"
+  },
+  {
+   "auto": true,
+   "by": true,
+   "f": 303,
+   "s": "snap",
+   "note": "D4",
+   "db": -22,
+   "who": "tow is cut"
   },
   {
    "auto": true,
