@@ -256,9 +256,11 @@ export const travellers = (film: Film, f: number) => {
     if (f < a.at || f >= a.at + a.len) return [];
     const find = (key: string, at: number) => { const s = stateAt(r, at), n = r.keyOf.get(s)!; return s.words.find((w) => n.get(w.uid) === key)!; };
     const A = find(ka, a.at), B = find(kb, a.at + a.len), c = camera(film, f);
-    const mid = (w: Word, l: number) => { const [x, y] = toScreen(c, w.x + ((w.x0 + w.x1) / 2) * w.k, w.y + ((w.y0 + w.y1) / 2) * w.k + l); return { x, y, s: w.pieces[0]!.style.size * w.k * c.z }; };
-    const pa = mid(A, layerShift(film, f, A.block)), pb = mid(B, layerShift(film, f, B.block)), lift = a.lift ?? 16, land = a.land ?? 16;
-    const u = CURVES.glide(lin(f, a.at, a.at + lift)), v = CURVES.glide(lin(f, a.at + a.len - land, a.at + a.len));
+    const cEnd = camera(film, a.at + a.len), mid = (w: Word, l: number, c: Cam) => { const [x, y] = toScreen(c, w.x + ((w.x0 + w.x1) / 2) * w.k, w.y + ((w.y0 + w.y1) / 2) * w.k + l); return { x, y, s: w.pieces[0]!.style.size * w.k * c.z }; };
+    const pa = mid(A, layerShift(film, f, A.block), c), live = mid(B, layerShift(film, f, B.block), c), rest = mid(B, layerShift(film, a.at + a.len, B.block), cEnd), lift = a.lift ?? 16, land = a.land ?? 16;
+    const u = CURVES.glide(lin(f, a.at, a.at + lift)), v = CURVES.hand(lin(f, a.at + a.len - land, a.at + a.len));
+    // it waits on the screen until its place comes along: aimed at where the place will stand, joined to the page only at the end
+    const near = CURVES.hand(lin(f, a.at + a.len - 4, a.at + a.len)), pb = { x: mix(rest.x, live.x, near), y: mix(rest.y, live.y, near), s: mix(rest.s, live.s, near) };
     const hold = { x: a.x ?? 540, y: a.y ?? 760, s: a.size ?? 300 };
     const m = (k: "x" | "y") => mix(mix(pa[k], hold[k], u), pb[k], v), size = Math.exp(mix(mix(Math.log(pa.s), Math.log(hold.s), u), Math.log(pb.s), v));
     return [{ x: m("x"), y: m("y"), size, word: B, from: A, turn: 0, color: tint(toneOf(film.look, a.tone ?? "accent"), toneOf(film.look, a.toTone ?? a.tone ?? "accent"), v) }];
