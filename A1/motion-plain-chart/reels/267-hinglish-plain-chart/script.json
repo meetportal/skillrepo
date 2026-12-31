@@ -1,14 +1,7 @@
 {
- "title": "PlainChartB (hinglish)",
+ "title": "Ek ek run",
  "language": "hinglish",
- "voice_name": "Bella (ElevenLabs premade)",
- "script": "Write the script here, at most 50 words.",
- "voice_id": "hpp4J3VqNfWAUOO0d1Us",
- "language_code": "hi",
- "voice_settings": {
-  "stability": 0.45,
-  "similarity_boost": 0.8,
-  "style": 0.35,
-  "speed": 1.0
- }
+ "voice_name": "Guddu",
+ "source": "cut from 128-hinglish-cricket-commentary, see voice-cut.json",
+ "script": "Pehli ball, aur sixer maarne chale! Poori list, ek hi din mein. Aur yeh... catch! Fielder ka naam? Spam filter. Out. Teen naye openers. Har ek ka apna sending domain. Ek ek run. Roz thoda. Seedha inbox mein. Reply aa gaya! Yeh team Mailinfra banata hai. Free mein start karo. Paise tab, jab kaam kare."
 }

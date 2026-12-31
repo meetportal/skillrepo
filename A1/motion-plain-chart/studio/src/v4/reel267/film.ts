@@ -16,7 +16,7 @@ const order = Array.from({ length: SUM }, (_, i) => ({ d: Math.floor(i / 3), r: 
 const runs: Bar[] = Array.from({ length: DAYS }, (_, d) => [0, 1, 2].map((r): Bar => ({ name: `run${d}-${r}`, x: d ? 2 + d : 4 - r, v: V, w: W, base: d ? r * ROW : 0, color: "accent", in: dayIn(d, r), len: 9, ...((d === order[1]!.d && r === order[1]!.r) || (d === order[3]!.d && r === order[3]!.r) ? { tints: [["ink", d === order[1]!.d && r === order[1]!.r ? 786 : 803, 4]] as [string, number, number][] } : {}) }))).flat();
 const stack: Turn[] = order.flatMap(({ d, r }, n): Turn[] => {
   const of = `run${d}-${r}`, t = entry(n), a = Math.ceil(t);
-  return [{ at: t - 10, of, to: { x: TOWER }, len: 10, curve: "glide" }, { at: a - 5, of, to: { base: Math.max(0, E(a) - 1 - n) }, len: 5, curve: "glide" }, ...Array.from({ length: Math.max(0, 594 - a) }, (_, k): Turn => ({ at: a + k, of, to: { base: Math.max(0, E(a + k + 1) - 1 - n) }, len: 1, curve: "even" }))];
+  return [{ at: Math.max(554, t - 10), of, to: { x: TOWER }, len: Math.max(5, Math.min(10, t - 554)), curve: "glide" }, { at: Math.max(555, a - 5), of, to: { base: Math.max(0, E(a) - 1 - n) }, len: 5, curve: "glide" }, ...Array.from({ length: Math.max(0, 594 - a) }, (_, k): Turn => ({ at: a + k, of, to: { base: Math.max(0, E(a + k + 1) - 1 - n) }, len: 1, curve: "even" }))];
 });
 const onBar = (say: string, size: number, gap: number, q: Partial<Say>): Say => ({ say, size, over: "mad", x: -320, gap, align: "l", ...q });
 
@@ -92,9 +92,9 @@ export const film: Film = {
     ...([["Ek", 554, 480], ["ek", 924, 494], ["run.", 1294, 500]] as [string, number, number][]).map(([say, y, at], i): Say => ({ say, x: 300, y, size: 320, align: "l", in: at, last: 500, out: 511 + i })),
     { say: "Roz", x: 90, y: 760, size: 220, align: "l", in: 517, last: 527, out: 553 },
     { say: "thoda.", x: 90, y: 1130, size: 220, align: "l", in: 527, last: 527, out: 553 },
-    { say: "Seedha\ninbox\nmein.", x: 480, y: 930, size: 188, lead: 0.96, align: "l", words: [559, 574, 589], out: 611, last: 589 },
+    { say: "Seedha\ninbox\nmein.", x: 480, y: 938, size: 188, lead: 0.96, align: "l", words: [559, 574, 589], out: 611, last: 589 },
     ...LEVELS.slice(4).map(([v, say], i): Say => ({ say, at: [TOWER - 0.52, v], y: 14, size: 52, wght: 600, align: "r", in: Math.round(entry(v)), how: "fade", out: T.reply, last: 590 + i })),
-    { say: "Spam filter.", within: "again", x: 36, y: 172, size: 134, align: "l", set: true },
+    { say: "Spam filter.", within: "again", x: 21, y: 172, size: 134, align: "l", set: true },
     { say: "Reply\naa gaya!", x: 480, y: 484, size: 188, lead: 0.96, align: "l", words: [611, 619, 624], out: 648, last: 624 },
     { say: "Mailinfra", x: 90, y: 852, size: 290, align: "l", in: 668, go: [{ at: T.free, y: 692, len: 11, curve: "soft" }, { at: T.pay, y: 532, len: 11, curve: "soft" }] },
     { say: "mailinfra.co", at: [TOWER - 0.286, SUM], y: -34, size: 132, color: "shell", align: "l", in: 690 },
