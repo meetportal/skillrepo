@@ -14,7 +14,7 @@ const SLIM = 24;   // px: slimmest band at rest (found by tools/flicker_test.py)
 // words of the file itself
 const keys = (o: object, ok: string[], where: string) => { for (const k of Object.keys(o)) if (!ok.includes(k)) once(bad, `${where}: "${k}" is not a name the kit knows; it knows ${ok.join(" ")}`); };
 for (const q of film.says ?? []) {
-  keys(q, "say x y size align in out act on side fill pad squeeze wide how leave words color inks rot lead font wght wdth track pairs keys ride plate below set last".split(" "), `say "${q.say}"`);
+  keys(q, "say x y size align in out act on side fill pad squeeze wide how leave words color inks rot lead font wght wdth track pairs keys ride near plate below set last".split(" "), `say "${q.say}"`);
   if (q.how && !["rise", "drop", "cut", "wipe", "edge", "stems"].includes(q.how)) bad.push(`say "${q.say}": how "${q.how}" does not exist; there are rise drop cut wipe edge stems`);
   if (typeof q.in !== "number") bad.push(`say "${q.say}" needs in: <frame>`);
   if (q.out !== undefined && q.out <= q.in) bad.push(`say "${q.say}": out ${q.out} is not after in ${q.in}`);

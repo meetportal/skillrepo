@@ -125,14 +125,16 @@ def main():
             pictures = through_app(dist, width, shifts, PAIRS[name], tmp)
             clips.append(dict(measure(*pictures, small, width, shifts, PAIRS[name]), width=width, speed=speed))
     bands, edges = [c for c in clips if c["width"]], [c for c in clips if not c["width"]]
-    good, calm, codec, motion = {}, [], ("error", "fringe", "flick", "keep"), ("right", "back", "swings")
+    good, bad, calm, codec, motion = {}, set(), [], ("error", "fringe", "flick", "keep"), ("right", "back", "swings")
     print(f"{'':<18}" + "".join(f"{k:>8}" for k in codec))
     for state in MAX_FLICK:
         for w in sorted({c["width"] for c in bands}, reverse=True):
             some = [c for c in bands if c["width"] == w and (c["speed"] > 0) == (state == "motion")]
             if some:
                 worst = show(f"{w} px, {state}", some, codec)
-                if worst["keep"] >= MIN_KEEP and worst["flick"] <= MAX_FLICK[state]:
+                if worst["keep"] < MIN_KEEP or worst["flick"] > MAX_FLICK[state]:
+                    bad.add(state)
+                elif state not in bad:  # every wider band must be clean too
                     good[state] = w
     for v in sorted({c["speed"] for c in edges}):
         show(f"edge, {v} px/frame", [c for c in edges if c["speed"] == v], codec[:3])

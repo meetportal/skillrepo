@@ -20,9 +20,12 @@ export type Span = { band: string; at: number; from: number; to: number; len?: n
 export type Shift = { band: string | string[]; at: number; by: number; len?: number; curve?: Curve; stagger?: number };
 export type Act = { name: string; axis?: "v" | "h"; bands: Band[]; keys: LayoutKey[]; turns?: Turn[]; spans?: Span[]; shifts?: Shift[]; /** for reading only */ at?: number };
 export type Blind = { at: number; to?: string; n?: number; len?: number; stagger?: number; from?: "l" | "r" | "c" | "edges"; axis?: "v" | "h"; gap?: Ink; /** opens only so far (0 to 0.9), waits `hold` frames and shuts again */ peek?: number; hold?: number; /** only these slats turn, counted from 0; for a peek */ slats?: number[]; /** no slats, a hard cut */ cut?: boolean };
-export type Move = { at: number; x?: number; y?: number; s?: number; rot?: number; ride?: number; w?: number; h?: number; r?: number; len?: number; curve?: Curve };
+export type Move = { at: number; x?: number; y?: number; s?: number; rot?: number; ride?: number; w?: number; h?: number; r?: number; /** letters get wider or narrower, on the frame or on a band */ wdth?: number; len?: number; curve?: Curve };
 export type Sheet = { id: string; color?: Ink; swap?: Record<Ink, Ink>; act?: string; keys: Move[] };
-export type Run = { id: string; color: Ink; w: number; pts: P2[]; r?: number; act?: string; keys: { at: number; head?: number; tail?: number; len?: number; curve?: Curve }[]; /** made by bundle({ swing }) */ swing?: { mid: P2[]; o: number; r: number; keys: SwingKey[] } };
+export type Run = { id: string; color: Ink; w: number; pts: P2[]; /** head and tail then count in px from the place of the run nearest to this frame point: a piece that stays put while the run changes its shape */ near?: P2; r?: number; act?: string; keys: { at: number; head?: number; tail?: number; /** width in px, to let runs swell until they touch */ w?: number; len?: number; curve?: Curve }[];
+  /** other courses of the same run, as many points as `pts`: corners glide there, so a run can be straightened, stretched or led out of the frame */
+  shape?: { at: number; pts: P2[]; len?: number; curve?: Curve }[];
+  /** made by bundle({ swing }) */ swing?: { mid: P2[]; o: number; r: number; keys: SwingKey[] } };
 /** `to`: degrees the last leg has turned out of the first one, right is positive; `reach`: length of the last leg */
 export type SwingKey = { at: number; to?: number; reach?: number; len?: number; curve?: Curve };
 export type Say = {
@@ -30,7 +33,7 @@ export type Say = {
   /** first and last frame; without `out` it stays */
   in: number; out?: number;
   act?: string;
-  /** a band, a sheet or a run. Without it the word stands on the frame and changes ink at every edge */
+  /** a band, a sheet or a run (on a run without `ride` the word stands still on the frame and the run uncovers it). Without it the word stands on the frame and changes ink at every edge */
   on?: string; side?: "start" | "mid" | "end";
   /** the word fills this band: its letters get wider and narrower with it */
   fill?: string; pad?: number; /** when the band is narrower than the narrowest letters, they are pressed flat instead of cut */ squeeze?: boolean; /** in a row: how wide the word is to be, by the width of its letters */ wide?: number;
@@ -38,6 +41,8 @@ export type Say = {
   words?: number[]; color?: Ink; /** another ink for single letters: { l: "sky" } */ inks?: Record<string, Ink>; rot?: number; lead?: number;
   font?: string; wght?: number; wdth?: number; track?: number; pairs?: Record<string, number>;
   keys?: Move[]; ride?: number;
+  /** `ride` counts from the place of the run nearest to this frame point, not from its start: stays put while the run changes its shape */
+  near?: P2;
   plate?: { color: Ink; w?: number; h?: number; pad?: number; r?: number };
   /** sheets lie over it instead of inverting it */
   below?: boolean;
@@ -140,6 +145,8 @@ export const railOf = (run: Run): Rail => {
     for (let k = 0; k <= steps; k++) { const q = (turn * k) / steps, x = s[0] - c[0], y = s[1] - c[1]; pts.push([c[0] + x * Math.cos(q) - y * Math.sin(q), c[1] + x * Math.sin(q) + y * Math.cos(q)]); }
   }
   pts.push(P[P.length - 1]!);
+  // two bends that meet share a point: once is enough, twice gives a wrong direction and a hairline
+  for (let i = pts.length - 1; i > 0; i--) if (Math.hypot(pts[i]![0] - pts[i - 1]![0], pts[i]![1] - pts[i - 1]![1]) < 0.05) pts.splice(i, 1);
   const at = [0]; for (let i = 1; i < pts.length; i++) at.push(at[i - 1]! + Math.hypot(pts[i]![0] - pts[i - 1]![0], pts[i]![1] - pts[i - 1]![1]));
   const seg = pts.slice(1).map((p, i) => unit(pts[i]!, p));
   const dir = pts.map((_, i): P2 => { const a = seg[Math.max(0, i - 1)]!, b = seg[Math.min(seg.length - 1, i)]!; const d = Math.hypot(a[0] + b[0], a[1] + b[1]) || 1; return [(a[0] + b[0]) / d, (a[1] + b[1]) / d]; });
@@ -147,6 +154,24 @@ export const railOf = (run: Run): Rail => {
   rails.set(run, rail);
   return rail;
 };
+/** The run as it lies at frame f, with its `shape` keys worked in. */
+const shaped = new WeakMap<Run, Map<string, Rail>>();
+export const railAt = (run: Run, f: number): Rail => {
+  if (!run.shape?.length || f < run.shape[0]!.at) return railOf(run);
+  let pts = run.pts;
+  for (const k of run.shape) {
+    if (k.pts.length !== run.pts.length) throw new Error(`run "${run.id}", shape at ${k.at}: ${k.pts.length} points, but pts has ${run.pts.length}`);
+    if (f < k.at) continue;
+    const t = k.len ? curve(k.curve, "glide")(f, k.at, k.len) : 1;
+    pts = pts.map((p, i): P2 => [mix(p[0], k.pts[i]![0], t), mix(p[1], k.pts[i]![1], t)]);
+  }
+  const key = pts.join(" ");
+  let m = shaped.get(run); if (!m) shaped.set(run, (m = new Map()));
+  let hit = m.get(key); if (!hit) { hit = railOf({ ...run, pts }); if (m.size > 60) m.clear(); m.set(key, hit); }
+  return hit;
+};
+/** Distance along a run of the place nearest to a frame point. */
+export const nearOn = (rail: Rail, p: P2) => { let best = 0, d = Infinity; for (let s = 0; s <= rail.length; s += 4) { const q = onRail(rail, s).p, e = Math.hypot(q[0] - p[0], q[1] - p[1]); if (e < d) { d = e; best = s; } } return best; };
 /** Place and direction at a distance along a run; before the start and after the end it goes straight on. */
 export const onRail = (rail: Rail, s: number): { p: P2; dir: P2 } => {
   const { pts, dir, at, length } = rail, last = pts.length - 1;
@@ -236,11 +261,11 @@ export const solve = (film: Film, name: string, f: number): State => {
   });
   const runs: Record<string, Rail> = {};
   for (const q0 of film.runs ?? []) {
-    const q = swung(q0, f), rail = railOf(q); runs[q.id] = rail;
+    const q = swung(q0, f), rail = railAt(q, f); runs[q.id] = rail;
     if ((q.act ?? film.acts[0]!.name) !== name) continue;
-    const head = track(q.keys, "head", 0, f, "even") * rail.length, tail = track(q.keys, "tail", 0, f, "even") * rail.length;
+    const from = q.near ? nearOn(rail, q.near) : 0, unit = q.near ? 1 : rail.length, head = from + track(q.keys, "head", 0, f, "even") * unit, tail = from + track(q.keys, "tail", 0, f, "even") * unit;
     if (head - tail < 0.5 || f < (q.keys[0]?.at ?? 0)) continue;
-    const mids = [tail, ...rail.at.filter((s) => s > tail && s < head), head].map((s) => onRail(rail, s)), h = q.w / 2;
+    const mids = [tail, ...rail.at.filter((s) => s > tail && s < head), head].map((s) => onRail(rail, s)), h = track(q.keys, "w", q.w, f) / 2;
     const side = (k: number) => mids.map(({ p, dir }): P2 => [p[0] - dir[1] * h * k, p[1] + dir[0] * h * k]);
     const outline = [...side(-1), ...side(1).reverse()];
     regions.push({ id: q.id, color: q.color, ink: inkOn(film, q.color), path: poly(outline), box: boxOf(outline), kind: "run" });
@@ -282,7 +307,7 @@ export const place = (film: Film, q: Say, f: number): PlacedSay => {
   const act = actFor(film, q), st = solve(film, act, f), level = st.act.axis === "h", id = q.fill ?? q.on;
   const band = id ? st.bands.find((b) => b.id === id) : undefined, run = film.runs?.find((r) => r.id === q.on), sheet = id && !band ? st.regions.find((r) => r.id === id && r.kind === "sheet") : undefined;
   if (id && !band && !run && !(film.sheets ?? []).some((s) => s.id === id)) throw new Error(`"${q.say}": no band, sheet or run called "${id}" in act "${act}"`);
-  let size = q.size ?? 100, wdth: number | undefined, fits = true, press = 1;
+  let size = q.size ?? 100, wdth: number | undefined = q.keys?.some((k) => k.wdth !== undefined) ? track(q.keys, "wdth", q.wdth ?? film.look.wdth ?? 100, f) : undefined, fits = true, press = 1;
   const text = q.say.split("\n"), pad = Math.min(q.pad ?? 50, (band?.w ?? 1e4) * 0.16);   // a slim band keeps its proportions
   if (q.fill && band) {
     if (level) {
@@ -311,7 +336,7 @@ export const place = (film: Film, q: Say, f: number): PlacedSay => {
   } else if (sheet) {
     const [x0, y0, x1] = sheet.box; at = [(q.side === "mid" ? (x0 + x1) / 2 : q.side === "end" ? x1 : x0) + X, y0 + Y];
   }
-  const ride = run ? { rail: st.runs[run.id]!, s: track(q.keys, "ride", q.ride ?? 0, f, "even") } : undefined;
+  const ride = run && (q.ride !== undefined || q.near || q.keys?.some((k) => k.ride !== undefined)) ? { rail: st.runs[run.id]!, s: (q.near ? nearOn(st.runs[run.id]!, q.near) : 0) + track(q.keys, "ride", q.ride ?? 0, f, "even") } : undefined;
   const lead = (q.lead ?? 0.98) * size, lines: PlacedSay["lines"] = [];
   let count = 0;
   text.forEach((t, i) => {

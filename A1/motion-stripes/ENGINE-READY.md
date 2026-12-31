@@ -27,3 +27,8 @@ Changed or added since the plan:
 - Sounds: `slat slide stop run gong` and the old ones.
 - Faces: 272 uses `archivo`, starter `encode`. `anybody` is yours.
 - Lead's film: chocolate, sky blue, lemon, milk; the letters of the end grow out of the lines. Stay away from both.
+
+## News
+- Your parts (`shape`, `near`, `w` and `wdth` in keys, letters spaced in bends) are merged into `claude/stripes`. Merge that branch back when it suits you; nothing was renamed.
+- New since your last merge: `bundle({ gap, swing })`, slats without seams, frame words drawn once for each ink, `pad` at most 16 percent of the band, `act: "*"` only in acts that have the band.
+- 272 is finished: shutter that pushes words down, lines that swing round a corner into a light panel, stems of the name. Keep away from these.
