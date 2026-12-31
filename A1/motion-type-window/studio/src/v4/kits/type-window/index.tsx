@@ -1,6 +1,6 @@
 import React from "react";
 import { tint, CURVES, lin, soft } from "./ease";
-import { H, W, cutState, groundAt, sheetAt, value, view, type CutState, type Film, type Lens, type SaySpec, type SceneSpec, type Side } from "./film";
+import { H, W, cutState, groundAt, sheetAt, sizeOf, value, view, type CutState, type Film, type Lens, type SaySpec, type SceneSpec, type Side } from "./film";
 import { counters, type Box } from "./holes";
 import { layout, startX } from "./type";
 import { World } from "./worlds";
@@ -47,15 +47,16 @@ export const Cut: React.FC<{ film: Film; st: CutState; f: number; place: Place; 
 export const Say: React.FC<{ film: Film; q: SaySpec; g: number; skip: [number, number][]; shift?: [number, number]; mask?: boolean }> = ({ film, q, g, skip, shift = [0, 0], mask }) => {
   if (g < q.in || g >= (q.out ?? 1e9) || skip.some(([a, b]) => q.in > a && q.in < b)) return null;
   const x = value(q.keys, "x", q.x, g, skip) + shift[0], y = value(q.keys, "y", q.y, g, skip) + shift[1], s = value(q.keys, "s", 1, g, skip), rot = value(q.keys, "rot", 0, g, skip);
+  const size = sizeOf(film, q);
   const away = q.out === undefined ? 0 : lin(g, q.out - 6, q.out);
   let n = 0;
   return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} fill={mask ? "#000" : q.color ?? film.look.ink} opacity={1 - away}>{q.say.split("\n").map((text, r) => {
-    const l = layout(text, { size: q.size, font: q.font ?? film.look.font, wght: q.wght ?? 800, wdth: q.wdth, track: q.track, pairs: q.pairs }), x0 = startX(l, 0, q.align ?? "l");
+    const l = layout(text, { size, font: q.font ?? film.look.font, wght: q.wght ?? 800, wdth: q.wdth, track: q.track, pairs: q.pairs }), x0 = startX(l, 0, q.align ?? "l");
     const ws = text.split(" "), of: number[] = []; ws.forEach((w, i) => { for (let k = 0; k < [...w].length; k++) of.push(n + i); if (i < ws.length - 1) of.push(-1); });
     n += ws.length;
     return l.glyphs.map((p) => {
       const at = q.words?.[of[p.i]!] ?? q.in, t = q.how === "cut" ? (g >= at ? 1 : 0) : soft(g, at, 8);
-      return t <= 0.01 ? null : <path key={`${r}-${p.i}`} d={p.d} transform={`translate(${x0 + p.x} ${r * q.size * (q.lead ?? 1.08) + (1 - t) * q.size * 0.22})`} opacity={Math.min(1, t * 1.6)} />;
+      return t <= 0.01 ? null : <path key={`${r}-${p.i}`} d={p.d} transform={`translate(${x0 + p.x} ${r * size * (q.lead ?? 1.08) + (1 - t) * size * 0.22})`} opacity={Math.min(1, t * 1.6)} />;
     });
   })}</g>;
 };
@@ -74,8 +75,8 @@ export const Scene: React.FC<{ film: Film; scene: SceneSpec; f: number; g: numbe
   return <>
     {!bare && (mask ? <rect width={W} height={H} fill="#fff" /> : flat ? <rect width={W} height={H} fill={flat} /> : <World film={film} name={gr.world!} f={f} uid={`${uid}g`} />)}
     {layer(undefined)}
-    {/* a sheet that reaches an edge of the frame at home goes on beyond it */}
-    {(scene.sheets ?? []).map((s) => { const b = sheetAt(scene, s, g, skip); if (!b) return null; const o = s.box ?? [0, 0, W, H], l = o[0] === 0 ? 6000 : 0, t = o[1] === 0 ? 6000 : 0, r = o[0] + o[2] >= W ? 6000 : 0, d = o[1] + o[3] === H ? 0 : o[1] + o[3] > H ? 6000 : 0; return <React.Fragment key={s.id}><rect x={b[0] - l} y={b[1] - t} width={b[2] + l + r} height={b[3] + t + d} rx={s.r ?? 0} fill={mask ? "#fff" : s.color} transform={lensTransform(place)} />{layer(s.id)}</React.Fragment>; })}
+    {/* small inside a letter (bare), a sheet that reaches an edge of the frame goes on beyond it */}
+    {(scene.sheets ?? []).map((s) => { const b = sheetAt(scene, s, g, skip); if (!b) return null; const o = s.box ?? [0, 0, W, H], far = bare ? 6000 : 0, l = o[0] <= 0 ? far : 0, t = o[1] === 0 ? far : 0, r = o[0] + o[2] >= W ? far : 0, d = o[1] + o[3] >= H ? far : 0; return <React.Fragment key={s.id}><rect x={b[0] - l} y={b[1] - t} width={b[2] + l + r} height={b[3] + t + d} rx={s.r ?? 0} fill={mask ? "#fff" : s.color} transform={lensTransform(place)} />{layer(s.id)}</React.Fragment>; })}
   </>;
 };
 

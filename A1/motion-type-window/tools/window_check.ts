@@ -2,7 +2,7 @@
 //   cd studio && bun ../tools/window_check.ts src/v4/reel<NN>/film.ts        exit code 1 when a line starts with FAULT
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { H, W, colorsOf, contrast, cutState, groundAt, layout, lineOf, onScreen, passLen, passScenes, passTarget, sceneOf, sheetAt, startX, value, view, type Film } from "../studio/src/v4/kits/type-window/film";
+import { H, W, colorsOf, contrast, cutState, groundAt, layout, lineOf, onScreen, passLen, passScenes, passTarget, sceneOf, sheetAt, sizeOf, standsOn, startX, value, view, type Film } from "../studio/src/v4/kits/type-window/film";
 
 const file = process.argv[2];
 if (!file) { console.error("usage: bun ../tools/window_check.ts src/v4/reel<NN>/film.ts   (from studio)"); process.exit(1); }
@@ -45,10 +45,10 @@ for (const p of film.passes ?? []) try {
   if (sceneOf(film, p.from).to !== end) bad.push(`pass at ${p.at} ends at ${end}, scene "${p.from}" must end there too (to: ${sceneOf(film, p.from).to})`);
   if (sceneOf(film, p.to).from !== p.at) bad.push(`scene "${p.to}" must begin with the pass, from: ${p.at}`);
   const a = sceneOf(film, q0.outer), b = sceneOf(film, q0.inner), c = a.cuts.find((q) => q.id === p.cut)!;
-  const A = groundAt(a), B = groundAt(b), under = c.on ? a.sheets!.find((q) => q.id === c.on)!.color : A.flat ?? A.world;
+  const A = groundAt(a), under = c.on ? a.sheets!.find((q) => q.id === c.on)!.color : A.flat ?? A.world;
   const turned = [...(c.turns ?? [])].filter((q) => q.at <= p.at).sort((x, y) => x.at - y.at).at(-1)?.world ?? c.world;
-  const lands = p.into === "counter" ? under! : turned, ground = B.flat ?? B.world!, same = lands === ground || colorsOf(film, lands).length === 1 && colorsOf(film, lands)[0]!.toLowerCase() === ground.toLowerCase();
-  if (!same) bad.push(`pass at ${p.at} flies into ${lands}, but scene "${b.id}" stands on ${ground}: it would jump at ${p.back ? p.at : end}. Give the scene inside ground: "${lands}"`);
+  const lands = p.into === "counter" ? under! : turned, ground = standsOn(b, p.back ? p.at : end), same = lands === ground || colorsOf(film, lands).length === 1 && colorsOf(film, lands)[0]!.toLowerCase() === ground.toLowerCase();
+  if (!same) bad.push(`pass at ${p.at} flies into ${lands}, but scene "${b.id}" stands on ${ground}: it would jump at ${p.back ? p.at : end}. Give the scene inside ground: "${lands}" or a sheet of that colour that covers the frame`);
   if (t.w < 14) note.push(`pass at ${p.at}: the free place in the letter is only ${Math.round(t.w)} px wide, ${Math.round(t.z)} times closer; a wider letter flies calmer`);
   if (Math.abs(t.rot) > 1) note.push(`pass at ${p.at}: the word is turned by ${Math.round(t.rot)} degrees; the pass turns it straight`);
   if (p.back) continue;
@@ -99,13 +99,13 @@ for (const s of film.scenes) {
   for (const q of s.says ?? []) {
     const color = q.color ?? film.look.ink, sheet = q.on ? [s.sheets!.find((x) => x.id === q.on)!.color] : groundAt(s).flat ? [flatAt(s, q.in)] : colorsOf(film, groundAt(s).world!);
     const low = Math.min(...sheet.map((u) => contrast(color, u))); if (low < 4.5) bad.push(`"${q.say}": ${color} on ${sheet.join(", ")} is ${low.toFixed(1)} to 1, needs 4.5`);
-    const n = q.say.split(/\s+/).length; if (q.words && q.words.length !== n) bad.push(`"${q.say}" has ${n} words and ${q.words.length} frames in words`);
-    const last = q.words ? Math.max(...q.words) : q.in, lines = q.say.split("\n").map((t) => { const l = layout(t, { size: q.size, font: q.font ?? film.look.font, wght: q.wght ?? 800, wdth: q.wdth, track: q.track, pairs: q.pairs }); const x = startX(l, 0, q.align ?? "l"); return [x + l.x0, x + l.x1, l.top, l.bottom]; });
+    const sz = sizeOf(film, q), n = q.say.split(/\s+/).length; if (q.words && q.words.length !== n) bad.push(`"${q.say}" has ${n} words and ${q.words.length} frames in words`);
+    const last = q.words ? Math.max(...q.words) : q.in, lines = q.say.split("\n").map((t) => { const l = layout(t, { size: sz, font: q.font ?? film.look.font, wght: q.wght ?? 800, wdth: q.wdth, track: q.track, pairs: q.pairs }); const x = startX(l, 0, q.align ?? "l"); return [x + l.x0, x + l.x1, l.top, l.bottom]; });
     const r = follow((f) => {
       const v = view(film, f); if (v.scene.id !== s.id || v.pass || v.g < q.in || v.g >= (q.out ?? 1e9) || v.skip.some(([a, b]) => q.in > a && q.in < b)) return null;
-      const home = q.on ? s.sheets!.find((x) => x.id === q.on)! : null, d = home ? sheetAt(s, home, v.g, v.skip) : null, x = value(q.keys, "x", q.x, v.g, v.skip) + (d ? d[0] - (home!.box?.[0] ?? 0) : 0), y = value(q.keys, "y", q.y, v.g, v.skip) + (d ? d[1] - (home!.box?.[1] ?? 0) : 0), k = value(q.keys, "s", 1, v.g, v.skip), lead = q.size * (q.lead ?? 1.08);
+      const home = q.on ? s.sheets!.find((x) => x.id === q.on)! : null, d = home ? sheetAt(s, home, v.g, v.skip) : null, x = value(q.keys, "x", q.x, v.g, v.skip) + (d ? d[0] - (home!.box?.[0] ?? 0) : 0), y = value(q.keys, "y", q.y, v.g, v.skip) + (d ? d[1] - (home!.box?.[1] ?? 0) : 0), k = value(q.keys, "s", 1, v.g, v.skip), lead = sz * (q.lead ?? 1.08);
       const b0 = [x + k * Math.min(...lines.map((l) => l[0]!)), y + k * lines[0]![2]!, x + k * Math.max(...lines.map((l) => l[1]!)), y + k * (lines.at(-1)![3]! + lead * (lines.length - 1))];
-      return { box: [...onScreen(v.lens, [b0[0]!, b0[1]!]), ...onScreen(v.lens, [b0[2]!, b0[3]!])], size: q.size * k * v.lens.z, ok: covered(front(q.on, v.g, v.skip), b0) < 0.03 };
+      return { box: [...onScreen(v.lens, [b0[0]!, b0[1]!]), ...onScreen(v.lens, [b0[2]!, b0[3]!])], size: sz * k * v.lens.z, ok: covered(front(q.on, v.g, v.skip), b0) < 0.03 };
     });
     const best = pick(r.runs, q.say);
     if (!best) { if (!q.set) bad.push(`"${q.say}" (${s.id}) is never still, uncovered and inside the frame`); continue; }

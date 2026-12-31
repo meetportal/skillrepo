@@ -27,6 +27,8 @@ Example: `reels/260-english-type-window` (an email stopped a hair above SPAM; ev
 
 | Thing | Value |
 |---|---|
+| Safe area for what must be read | x 70 to 1010, y 270 to 1300; the optical middle is y 820 |
+| Below 1300 | worlds, sheet edges, a second reading of a word; never empty for the whole film |
 | Word | 940 px of ink from x 70 to 1010; cap height 170 or more; 2 to 9 letters |
 | Stacked words | all the same width, each with its own letter width: give `w` and `h` |
 | Second size | 70 to 100 px, solid; third 54; nothing under 44 |
@@ -130,7 +132,7 @@ Honest times on 4 cores without a graphics card: check 1 s, 12 stills 15 s, a dr
 ## Commands
 
 ```bash
-cd A1/motion-type-window      # from the root of the repository
+cd <this folder>              # the one that holds SKILL.md; every command starts here
 (cd studio && bun install)
 python3 -m venv .venv && .venv/bin/pip install -q numpy scipy pillow opencv-python-headless fonttools brotli uharfbuzz
 export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1)   # again in every new shell; empty: Remotion fetches its own
@@ -172,7 +174,7 @@ export const film: Film = {
   rest_from: 476, bed: [{ from: 0, to: 560, chord: ["D2", "A2"], db: -46 }], sounds: [{ f: 92, s: "through", note: "D3", to: "A3", len: 30, db: -20 }],
 };
 ```
-All frames are film frames. Pixels are those of the frame. Colours are `#RRGGBB`.
+All frames are film frames. Pixels are those of the frame. Colours are `#RRGGBB`. `rest_from`: the frame when the last information stands; 75 frames before the end or more, a third of the film with `--scene`. Types for parts you share: `CutSpec SaySpec SheetSpec SceneSpec WorldSpec`, from `../kits/type-window/film`.
 
 - **Every key**: `{ at, len, curve }` and the values that change, everything else stays. A key starts at `at` from where the thing is. `len: 0` jumps. Curves: `glide` (default), `settle`, `soft`, `hand`, `fall`, `push`, `line`, `cut`.
 - **worlds**: `rate` is the speed of its time, `to: 1` runs, 0 stands, -4 runs back; `threads: [{ points: [[70, 900], [540, 700], [1010, 820]], width: 8, color: "#fff", draw: [30, 70] }]` lies on it in screen pixels.
@@ -185,14 +187,14 @@ All frames are film frames. Pixels are those of the frame. Colours are `#RRGGBB`
 | `rows` | `colors` ground, type, second type | `{ kind: "rows", text: "again and again", colors: ["#12355B", "#2E6F95"], size: 130, speed: 5 }` |
 | `stripes` | `band angle speed` | `{ kind: "stripes", colors: [...], band: 160, angle: 30, speed: 3 }` |
 | `blend` | `length angle speed` | `{ kind: "blend", colors: ["#8A2C0D", "#7A1F4E", "#3B2A7A"], length: 1600, angle: 0, speed: 8 }` |
-| `own` | `draw(t, f)` gives SVG, name its `colors` | `{ kind: "own", colors: ["#12355B"], draw: (t) => <rect width={1080} height={1920} fill="#12355B" /> }`, file then `film.tsx` |
+| `own` | `draw(t, f)` gives SVG in frame pixels; `t` follows `rate`, `f` is the film frame; name every large colour in `colors`, only those are checked | `{ kind: "own", colors: ["#12355B"], draw: (t) => <rect width={1080} height={1920} fill="#12355B" /> }`. Rename the file to `film.tsx` and add `import React from "react"`; the check takes `film.tsx` too |
 
 - **scenes**: shown from `from` to before `to`; scenes overlap only during a pass. `ground` a colour or the name of a world. `colors: [{ at, color, len }]` changes a flat ground. `lens: [{ at, x, y, z, len }]`: point x, y stands in the middle (540, 960 is home), z times as large.
-- **cuts**: `x` centre of the ink (`align: "l"` or `"r"`: that edge), `y` baseline. `in`, `out`, `how: "blind" | "cut"` for coming, `shut` for going, `from: "down" | "up" | "left" | "right"`, `each`, `len`. `keys` for `x y s rot`; `s` and `rot` turn about (x, y). `turns: [{ at, world, each: 3, len: 14, only: [0, 1] }]`. `open: [{ at, after: 1, by: 300, len: 16 }, { at, after: 1, by: 0 }]`, `pin: "l"` holds the left part, `world` another picture in the gap. `letters: [{ at, n: [2], dx, dy }]`. `last` frame of the last spoken word. `set: true`: meant to be cropped or covered, not checked. Letters count from 0, spaces left out.
+- **cuts**: `x` centre of the ink (`align: "l"` or `"r"`: that edge), `y` baseline. `in`, `out`, `how: "blind" | "cut"` for coming, `shut` for going, `from: "down" | "up" | "left" | "right"`, `each`, `len`. `keys` for `x y s rot`; `s` and `rot` turn about (x, y). `turns: [{ at, world, each: 3, len: 14, only: [0, 1] }]`. `open: [{ at, after: 1, by: 300, len: 16 }, { at, after: 1, by: 0 }]`, the parts share the way, so a full word (940) loses its ends beyond the frame: right for a moment, else start with `w` 940 minus `by`. `pin: "l"` holds the left part, `world` another picture in the gap. `letters: [{ at, n: [2], dx, dy }]`. `last` frame of the last spoken word. `set: true`: meant to be cropped or covered, not checked. Letters count from 0, spaces left out.
 - **Shapes**: `shape: "disc" | "box" | "arch" | "play" | "pause"` or `{ path }` (centre x 0, lower edge y 0) with `w` and `h`; `y` is the lower edge.
-- **sheets**: back to front; a cut or say with `on: "<id>"` is printed on it and moves with it. Write everything as it lies at home (`box`); `keys` give the place of its upper left corner: `{ id: "front", color, box: [0, 560, 1080, 1500], keys: [{ at: 0, y: 1950, len: 0 }, { at: 90, y: 560, len: 18, curve: "fall" }] }`. Lower edges far below the frame, so nothing shows when it rises. `r` rounds the corners.
-- **says**: `x` left edge (or `align`), `y` baseline of the first line, `\n` for more, `lead`, `words` one frame a word, `out` (fades 6 frames), `how: "cut"`, `color`, `keys`, `on`.
-- **passes**: `from` ends where the pass ends, `to` begins where it starts; both see the whole pass. The new scene stands on the colour that is flown into: the sheet for `counter`, the world for `stroke` (then `ground: "sea"`). `back: true`: `from` is the scene we are in, `cut` and `letter` are in `to`, and `from` stands on the sheet of that word.
+- **sheets**: back to front; a cut or say with `on: "<id>"` is printed on it and moves with it. Write everything as it lies at home (`box`); `keys` give the place of its upper left corner: `{ id: "front", color, box: [0, 560, 1080, 1500], keys: [{ at: 0, y: 1950, len: 0 }, { at: 90, y: 560, len: 18, curve: "fall" }] }`. `box` is x, y, width, height. A sheet that comes up from below needs a height far beyond the frame, or its lower end shows; one that lifts to show what is under it ends exactly at 1920: `box: [0, 0, 1080, 1920], keys: [{ at: 90, y: -540, len: 24 }]`. `r` rounds the corners.
+- **says**: `size`, or `w` for the ink width wanted; `x` left edge (or `align`), `y` baseline of the first line, `set: true` as for cuts, `\n` for more, `lead`, `words` one frame a word, `out` (fades 6 frames), `how: "cut"`, `color`, `keys`, `on`.
+- **passes**: `from` ends where the pass ends, `to` begins where it starts; both see the whole pass. The new scene stands on the colour that is flown into: the sheet for `counter`, the world for `stroke` (then `ground: "sea"`). To lift a sheet later, give the new scene `ground: "sea"` and a sheet of the flown colour that covers the frame. `back: true`: `from` is the scene we are in, `cut` and `letter` are in `to`, and `from` stands on the sheet of that word.
 - **rewind**: `from` is normally `at`; keys between `to` and the end of the run are forgotten, so the film goes on from picture `to`.
 
 Parts for own code: `<Windows film={film} f={f} mask={mask}>{svg on top}</Windows>`; `<World film={film} name="sea" f={f} />` inside an `<svg>`; `cutAt(film, "dawn", f)` gives `x0 y0 x1 y1`, `letters` (boxes on the screen) or null; `fill("Mailinfra", { w: 940, font: "mona" }).line.glyphs[3].x1` places inside a line; `contrast(a, b)`, `tint(a, b, t)`, `worldTime(film, "sea", f)`.
@@ -207,7 +209,7 @@ Parts for own code: `<Windows film={film} f={f} mask={mask}>{svg on top}</Window
 - Something is still there after a run back: it was there at picture `to`. Something is gone: its `in` lay in the stretch that was taken back.
 - **A window over a world of its own colour** (ground is a world) is no window: put the word on a sheet.
 - Five edges in one letter look like camouflage: larger `band`, fewer colours.
-- An O to fly through must be wide enough: under 14 px of free place the check warns.
+- An O to fly through must be wide enough: narrow, tall letters have slits (`anybody` at full height). Less height, or `mona` and `rubik`; under 14 px of free place the check warns.
 - A film of one device is a screensaver. World, sheet, word and view take turns.
 - Digits are refused by `flow_check`: write numbers as words.
 

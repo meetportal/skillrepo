@@ -58,7 +58,8 @@ export type CutSpec = {
 };
 export type Side = "down" | "up" | "left" | "right";
 export type SaySpec = {
-  say: string; x: number; y: number; size: number; align?: "c" | "l" | "r"; color?: string; font?: string; wght?: number; wdth?: number; track?: number; lead?: number; pairs?: Record<string, number>;
+  /** size in px, or w: the ink width the longest line shall have */
+  say: string; x: number; y: number; size?: number; w?: number; align?: "c" | "l" | "r"; color?: string; font?: string; wght?: number; wdth?: number; track?: number; lead?: number; pairs?: Record<string, number>;
   on?: string; in: number; out?: number; words?: number[]; how?: "rise" | "cut"; keys?: PoseKey[]; set?: boolean; last?: number; id?: string;
 };
 export type SheetSpec = { id: string; color: string; box?: Box; r?: number; keys?: (Key & { x?: number; y?: number })[]; in?: number; out?: number };
@@ -200,6 +201,18 @@ export const cutState = (film: Film, scene: SceneSpec, c: CutSpec, g: number, sk
     return { world: t.world, from: t.from ?? "down", t: out.map((_, i) => (order.includes(i) ? CURVES.glide(g, t.at + order.indexOf(i) * (t.each ?? 3), t.len ?? 14) : 0)) };
   });
   return { spec: c, m: { x, y, s, rot }, line, short, letters: out, panes, turns, flat: c.world.startsWith("#") ? c.world : null };
+};
+
+/** Size of a say: given, or found from its width. */
+export const sizeOf = (film: Film, q: SaySpec) => {
+  if (q.size) return q.size;
+  if (!q.w) throw new Error(`"${q.say}" needs size or w`);
+  return Math.min(...q.say.split("\n").map((t) => fill(t, { w: q.w, font: q.font ?? film.look.font, wght: q.wght ?? 800, wdth: q.wdth, track: q.track, pairs: q.pairs }).style.size));
+};
+/** What a scene stands on at picture g: the front sheet that covers the whole frame, else the ground. */
+export const standsOn = (scene: SceneSpec, g: number, skip: [number, number][] = []) => {
+  const over = [...(scene.sheets ?? [])].reverse().find((s) => { const b = sheetAt(scene, s, g, skip); return b && b[0] <= 0 && b[1] <= 0 && b[0] + b[2] >= W && b[1] + b[3] >= H; });
+  return over ? over.color : scene.ground;
 };
 
 export type Lens = { x: number; y: number; z: number; cx: number; cy: number };       // point (x, y) stands at (cx, cy), z times as large

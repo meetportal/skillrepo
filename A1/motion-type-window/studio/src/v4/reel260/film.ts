@@ -9,7 +9,6 @@ const NAME = fill("Mailinfra", { w: 940, font: "mona", track: -0.002 }).line;
 const SPLIT = startX(NAME, 540) + (NAME.glyphs[3]!.x1 + NAME.glyphs[4]!.x0) / 2;
 
 const URL = fill("Start free at mailinfra.co", { w: 940, font: "mona", wght: 800, track: -0.004 }).style.size;
-const DOMAIN = fill("all from one domain", { w: 940, font: "mona", wght: 800, track: -0.004 }).style.size;
 
 /** Frames of the voice, from the waveform. */
 export const T = {
@@ -58,7 +57,7 @@ export const film: Film = {
         { say: "Pause.", x: 70, y: 470, size: 100, in: T.pause + 5, out: 36 },
         { say: "This cold", x: 72, y: 470, size: 100, in: T.this, words: [T.this, T.this + 5], out: T.now + 4 },
         { say: "is about to hit", set: true, x: 72, y: 966, size: 84, color: LILAC, on: "spam", in: T.is, words: [T.is, T.about, T.to, T.hit] },
-        { say: "all from one domain", x: 70, y: 363 - PAN, size: DOMAIN, track: -0.004, in: T.all, words: [T.all, T.all + 3, T.all + 6, T.all + 9] },
+        { say: "all from one domain", x: 70, y: 363 - PAN, w: 940, track: -0.004, in: T.all, words: [T.all, T.all + 3, T.all + 6, T.all + 9] },
         { say: "Mailinfra gives", x: 72, y: 470, size: 92, in: T.give + 6, words: [T.give + 6, T.give + 14], out: T.play - 2 },
         { say: "its own domain", x: 72, y: 976, size: 92, on: "front", in: T.its, words: [T.its, T.own, T.dom], out: T.play - 2 },
         { say: "and warms it up", x: 72, y: 1080, size: 92, on: "front", in: T.warm - 1, words: [T.warm - 1, T.warm + 2, 505, 514], out: T.play - 2 },
