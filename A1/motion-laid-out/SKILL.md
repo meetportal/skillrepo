@@ -1,6 +1,6 @@
 ---
 name: motion-laid-out
-description: Make a calm, exact brand film (1080x1920, 30 fps, 18 to 28 s) in Remotion in which small flat things are laid in perfect order on a plain ground, seen straight from above, and the order tells the story. One comes in and the others make room; a knock breaks the order, a straight edge sweeps it clean, things gather into a word, a sticker is pulled off, a heap is put away. A family of nearly sixty drawn things, words set as pieces on the same grid, equal gaps to the pixel. Use for knolling, flat lay, overhead or top down view, things in a grid, tidy and mess, collection, museum, toolkit, unboxing, packing list, ingredients, desk from above, sorting, making room, domino cards, word made of objects, sticker peel, with a voice or with small table sounds only.
+description: Make a calm, exact brand film (1080x1920, 30 fps, 18 to 28 s) in Remotion in which small flat things are laid in perfect order on a plain ground, seen straight from above, and the order tells the story. One comes in and the others make room; a knock breaks the order, a straight edge sweeps it clean, things gather into a word, a sticker is pulled off, a heap is put away. A family of over sixty drawn things, words set as pieces on the same grid, equal gaps to the pixel. Use for knolling, flat lay, overhead or top down view, things in a grid, tidy and mess, collection, museum, toolkit, unboxing, packing list, ingredients, desk from above, sorting, making room, domino cards, word made of objects, sticker peel, with a voice or with small table sounds only.
 ---
 
 # motion-laid-out
@@ -103,7 +103,7 @@ Taken by the example films, do not repeat as a signature: a museum with labels, 
 
 - Ground first, a strong flat tone or a warm pale one with a name; then paper, one deep and one pale tone of a second hue, ink as a very dark tone. **One colour is kept back** and appears once, on the thing that matters.
 - One face a film, all three with a width axis so that words can fill their cells: `mona` (sure, modern), `archivo` (robust, wide and narrow), `encode` (friendly). Weight 700 to 800, small print 500 to 550. Another one: `tools/type_outlines.py` with `--wdth` and `addFace("name", json)`, licence into `studio/public/fonts`.
-- Every landing makes its own small sound of its material (paper, wood, metal, china, soft, stone), on its frame, on the next note of `tune`; the check writes them. Add by hand only what is special: `slide`, `sweep`, `peel`, `thud`, `rim`, `click`, `air`. `quiet: true` on an act or thing silences it. More names: head of `tools/flow_sound.py`.
+- Every landing makes its own small sound of its material (paper, wood, metal, china, soft, stone), on its frame, on the next note of `tune`; the check writes them, and those of `sweeps` and `peel`. Add by hand only what is special: `slide`, `thud`, `rim`, `click`, `air`, and the sound of your moves. `quiet: true` on an act or thing silences it. More names: head of `tools/flow_sound.py`.
 - Bed `db` -37 to -40 under a voice, away before the joke; without a voice -48, and let the landings carry the rhythm: `step` 4 to 8, a motif of three things that returns, a rest of 20 before the turn.
 
 ## Voice
@@ -140,6 +140,7 @@ cd ..
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<NN>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft        # out/v4/<NN>_draft.mp4, half size, with the mix if it was made before
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>              # out/v4/final/, with sound, two copies
+# frames a browser drew wrong: compares two renders of the same sources, draft and final (dropouts.py below)
 # after a change of sound only: the same line with `encode` at the end
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
 .venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4
@@ -153,7 +154,7 @@ Exit code 1 of a check means a line that starts with FAULT. NOTE lines are for y
 export const film: Film = {
   id: "90-english-tea", frames: 300, rest_from: 220,          // rest_from: frame of the last information
   look: { ground: "#B9C7D6", ink: "#2A2E45", paper: "#F7F3E8", a: "#B94A33", b: "#E3B23C", c: "#5B7C99", font: "encode", wght: 750 },
-  grid: { cell: 120, gap: 16, y: 820 },                        // for all lays; x 540, y 820 is the middle; `top` instead of `y` for the upper edge
+  grid: { cell: 120, gap: 16, y: 820 },                        // for all lays, and every lay takes them too; x 540, y 820 is the middle; `top` instead of `y` for the upper edge
   things: { title: { word: "Tea" }, cup: { kind: "cup", mark: "a" }, sign: { kind: "sign", say: "At four", body: "ink", color: "paper" } },
   lays: { full: map(["TTT..", "cc...", "ccsss"], { T: "title", c: "cup", s: "sign" }), few: without("full", ["cup"]) },
   acts: [{ at: 0, lay: "few", how: "cut" }, { at: 8, lay: "full", how: "place", from: "left" }],
@@ -161,12 +162,12 @@ export const film: Film = {
   tune: ["D3", "A3", "F3", "C4"], bed: [{ from: 0, to: 300, chord: ["D2", "A2", "F3"], db: -38, fade: 30 }], sounds: [{ f: 60, s: "rim", db: -18 }],
 };
 ```
-- **things**: `kind` or `word`. Colours are names of `look` or hex: `body`, `mark` (second colour), `dark`, `color` (of the text). Size: `span: [cols, rows]`, or `size: [w, h]` in px, or left out: its cells in the first grid lay that holds it, else the kind's own span. `say`: a text with `\n`, or lines `[{ t, size, wght, color, align }]`; without `size` it is as large as the thing allows, so give signs that belong together the same `size`. `z` order of drawing (later in `things` is higher), `over: true` may lie on others, `back: { kind, say, body }`, `set: true` not checked for reading, `last` frame of the last spoken word.
+- **things**: `kind` or `word`. Colours are names of `look` or hex: `body`, `mark` (second colour), `dark`, `color` (of the text). Size: `span: [cols, rows]`, or `size: [w, h]` in px, or left out: its cells in the first grid lay that holds it, else the kind's own span. `say`: a text with `\n`, or lines `[{ t, size, wght, color, align }]`; without `size` it is as large as the thing allows, so give signs that belong together the same `size`. Several lines stand left, on sticker, seal and tile in the middle. `z` order of drawing (later in `things` is higher), `over: true` may lie on others, `back: { kind, say, body }`, `set: true` not checked for reading, `last` frame of the last spoken word.
 - **A word** fills its cells exactly or the check says which numbers of cells it can fill. `align: "l"` lets it be shorter. Several words in one size: `const [the, wing] = sizes(["The", "wing"], 880, { font: "mona", wght: 750 })`, then `size: the`, laid with `row([...], { down: true, edge: "start", gap: 40 })`. **A headline over a grid**: `head: row(["title"], { top: 290 })`, `body: map([...], { ... }, { top: 290 + height + 16 })`, `all: both("head", "body")`; the height is `sizes(...)[0][1]`. Words that stand one under the other always come from one `sizes()`: cells of the same height give "Bread" and "flour" different type sizes, because letters reach up and down differently.
 - **acts**: `at`, `lay`, `how`; `step` frames between things, `len`, `order` (`"given" "near" "far" "left" "right" "up" "down" "random"` or a list of ids), `origin: [x, y]` for near and far, `from` and `out` (`"left" "right" "up" "down"`, per thing `from: { cup: "left" }`; left out: the free, shortest way), `room`, `tilt`, `but: { cup: "drop" }` another way for one thing. The kit lets a thing with `by: "salt"` come with that one, from the same side. A thing that is not in the lay leaves. The same lay again puts everything straight.
-- **moves** are added to the place in the lay and stay until the next act of that thing: `x y rot s lift flat turn peel`, `len`, `curve`, `back: true` there and back, `id` one or a list with `step`. Curves: `stop` `glide` (nine tenths of the way after half its length, so the next thing may start then) `soft` `hand` (slow at both ends) `fall` (ends at full speed: a bump) `lift` `cut`.
+- **moves** say how far a thing stands from its place in the lay, not how far it goes from where it is: `rot: 8`, later `rot: 0` puts it straight. They stay until the next act of that thing.  `x y rot s lift flat turn peel`, `len`, `curve`, `back: true` there and back, `id` one or a list with `step`. Curves: `stop` `glide` (nine tenths of the way after half its length, so the next thing may start then) `soft` `hand` (slow at both ends) `fall` (ends at full speed: a bump) `lift` `cut`.
 - **sweeps**: `{ at, len: 26, dir: "right", tool: "edge" }`; `tool` is a long thing, for example `edge: { kind: "bar", size: [110, 2100], body: "ink", over: true }`; `to: 700` stops there; `ids` only these; `chain: false` for a heap.
-- **lens**: `{ at, v: [x, y, zoom], len }`; the point stands at 540, 820 of the picture. `follow: "cup"`: x, y are then added to the place of the thing: `v: [0, 0, 1.4]`.
+- **lens**: `{ at, v: [x, y, zoom], len }`; the point stands at 540, 820 of the picture. `follow: "cup"`: x, y are then added to the place of the thing: `v: [0, 0, 1.4]` has it at 540, 820, `v: [0, 200, 1.4]` 280 px higher.
 - **rooms**: `[{ box: [x, y, w, h], ground: "#EFE7D3" }]`; put the lays of the second room at `x: 1940` and move the lens there. `grounds: [["#EFE7D3", 300]]` changes the ground at once, for a hard cut.
 
 | Lay | One line of use |
@@ -182,9 +183,9 @@ export const film: Film = {
 | `spell` | `spell("OK", ids, { w: 800 })`: things of 1 by n become strokes, 1 by 1 fill the rest; the error says how many are missing |
 | `both`, `shifted` | `both("a", "b")`; `shifted("a", 1400, 0)` |
 
-**Kinds** (columns by rows): envelope 2x1, front 2x1, opened 2x2, letter 2x3, card 2x1, postcard 3x2, stamp 1x1, parcel 2x2, sign 4x1, tag 2x1, ticket 3x1, sticker 2x2, seal 2x2, folderback 4x3, folder 3x2, invoice 1x2, bill 3x2, mailer 3x2 (an envelope with room for a word), book 2x3, notebook 2x2, pencil 1x4, pen 1x3, brush 1x4, ruler 1x5, eraser 1x1, scissors 2x3, clip 1x2, pin 1x1, tape 2x2, battery 1x2, key 1x2, lock 2x2, coin 1x1, button 1x1, glasses 3x1, comb 3x1, matchbox 2x1, match 1x2, spool 1x2, cup 2x2, glass 2x2, ring 2x2 (what a cup leaves), plate 3x3, spoon 1x3, biscuit 1x1, leaf 1x2, bell 2x2, record 3x3, magnet 2x2, laptop 4x3, phone 3x5, bulb 2x3, cable 2x2, switch 1x2, pane 4x3, frame 3x3, tile 1x1, dot 1x1, bar 1x3. Any `span` of a like shape works. Print goes on card, sign, tag, ticket, sticker, seal, tile, folder, book, bill, mailer, laptop and phone (on a screen the print stands on `mark` or a darker body). Laid across (4x1 for a pencil) a thing is turned; those with print are drawn anew.
+**Kinds** (columns by rows): envelope 2x1, front 2x1, opened 2x2, letter 2x3, card 2x1, postcard 3x2, stamp 1x1, parcel 2x2, sign 4x1, tag 2x1, ticket 3x1, sticker 2x2, seal 2x2, folderback 4x3, folder 3x2, invoice 1x2, bill 3x2, mailer 3x2 (an envelope with room for a word), book 2x3, notebook 2x2, pencil 1x4, pen 1x3, brush 1x4, ruler 1x5, eraser 1x1, scissors 2x3, clip 1x2, pin 1x1, tape 2x2, battery 1x2, key 1x2, lock 2x2, coin 1x1, button 1x1, glasses 3x1, shirt 3x3, hat 3x3, sandals 2x3, umbrella 1x5, camera 3x2, comb 3x1, matchbox 2x1, match 1x2, spool 1x2, cup 2x2, glass 2x2, ring 2x2 (what a cup leaves), plate 3x3, spoon 1x3, biscuit 1x1, leaf 1x2, bell 2x2, record 3x3, magnet 2x2, laptop 4x3, phone 3x5, bulb 2x3, cable 2x2, switch 1x2, pane 4x3, frame 3x3, tile 1x1, dot 1x1, bar 1x3. Any `span` of a like shape works. Print goes on card, sign, tag, ticket, sticker, seal, tile, folder, book, bill, mailer, laptop and phone (on a screen the print stands on `mark` or a darker body). Laid across (4x1 for a pencil) a thing is turned; those with print are drawn anew.
 
-**A new thing**, before `film` in `film.ts`:
+**A new thing**, before `film` in `film.ts` (`addThing rr disc hole poly seg`, like all else, come from `"../kits/laid-out"`):
 ```ts
 addThing("bone", { span: [3, 1], mat: "wood", draw: (w, h) => ({ sil: disc(h * 0.28, h * 0.28, h * 0.28) + disc(h * 0.28, h * 0.72, h * 0.28) + disc(w - h * 0.28, h * 0.28, h * 0.28) + disc(w - h * 0.28, h * 0.72, h * 0.28) + rr(h * 0.3, h * 0.3, w - h * 0.6, h * 0.4, 0), parts: [{ d: rr(h * 0.5, h * 0.42, w - h, h * 0.07, 9), f: "hi" }] }) });
 ```
@@ -201,6 +202,8 @@ Recipe: the silhouette first, from `rr(x, y, w, h, radius)`, `disc(cx, cy, r)`, 
 - **Too even.** Lays that all come at one beat are a slide show: one fast, one slow, one late.
 - **Nothing in the lower third.** The lay may be 10 rows high; words in the upper seven, things below.
 - **A new scene that crosses the old one**: let the camera walk on, and cut the old lay away when it is out of sight (`how: "cut"`, 30 frames after the lens starts).
+- A thing moved out of sight is still in its lay and comes back with the next act: leave it out there. After a `peel`, the next lay is one without the sticker.
+- One short word alone on the last line of a headline: break the lines yourself, by sense.
 - Paper on a pale ground vanishes: ground at least 6 percent darker than `paper`, `shadow: 0.22`.
 - **Two words side by side** with one gap between them read as one word: a thing between them, or two rows. A word that takes the place of another comes 8 frames after the old one has left.
 - **Too much at the end.** Name, offer, address and a joke do not fit into one picture. Let one leave before the next comes: at most four pieces stand in the last second.
