@@ -12,7 +12,7 @@ export const film: Film = {
     { id: "the", write: "the", x: 1330, y: 520, size: 200, at: T.quick, len: 14 },
     { id: "quick", write: "quick", x: 1620, y: 800, size: 330, at: T.quick + 15, len: 30 },
     { id: "no", draw: strike(740), x: 1250, y: 750, weight: 24, ink: "second", at: T.no, len: 7 },
-    { id: "long", write: "long", x: 1440, y: 1110, size: 290, ink: "second", at: T.long, len: 26 },
+    { id: "long", write: "long", x: 1460, y: 1110, size: 290, ink: "second", at: T.long, len: 26 },
     { id: "way", write: "way", x: 1925, y: 1110, size: 170, at: T.long + 28, len: 16 },
     { id: "sun", draw: circle(190), x: 2700, y: 800, at: T.sun, len: 26, weight: 20, becomes: [{ at: T.home, len: 34, how: "thread", write: "home", x: 2700, y: 900, size: 400 }] },
     { id: "sweep", draw: flourish(700), x: 2340, y: 1060, at: T.sweep, len: 30, weight: 14 },

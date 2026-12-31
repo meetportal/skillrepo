@@ -123,7 +123,7 @@ const signs: Record<string, Glyph> = {
   "/": g("70,226 -10,-20", "cap", "stop", undefined, 64), "(": g("40,236>-140 0,100>-90 40,-40>-40", "cap", "stop", undefined, 40), ")": g("0,236>-40 40,100>-90 0,-40>-140", "cap", "stop", undefined, 40),
   "@": g("112,120>170 82,130>180 44,80>-90 76,40>0 112,120! 118,50>-80 150,60>70 80,196>180 -10,84>-90 80,-24>0 140,0>25", "cap", "stop", undefined, 164), "+": g("0,70 76,70 ^38,108 38,32", "cap", "stop", undefined, 76),
 };
-const GAP = { low: { oval: 36, stem: 46, tall: 40, e: 34, s: 36 }, top: { oval: 8, stem: 24, tall: 18, e: 36, s: 14 }, loop: { oval: -2, stem: 26, tall: 20, e: 18, s: 10 } };
+const GAP = { low: { oval: 36, stem: 46, tall: 40, e: 34, s: 36 }, top: { oval: 8, stem: 24, tall: 28, e: 52, s: 14 }, loop: { oval: -2, stem: 26, tall: 20, e: 18, s: 10 } };
 export const HANDS: Record<HandName, Hand> = {
   letter: { slant: 0.4, wide: 1, cap: 220, glyphs: { ...looped, ...swash, ...signs }, gap: GAP, space: 78, after: 30, joinTall: true },
   note: { slant: 0.06, wide: 1.1, cap: 220, glyphs: { ...plain, ...roman, ...signs }, gap: GAP, space: 66, after: 30, joinTall: false },
@@ -138,18 +138,21 @@ const parse = (s: string): Knot[] => s.trim().split(/\s+/).map((q) => {
 /** Letters a hand does not have. Empty: all fine. */
 export const missing = (say: string, hand: HandName) => [...new Set([...(hand === "caps" ? say.toUpperCase() : say)].filter((c) => !/\s/.test(c) && !HANDS[hand].glyphs[c]))];
 
-export type Word = { text: string; line: Line; x0: number; x1: number };
+/** `main`: samples up to the end of the last letter, before bars and dots. */
+export type Word = { text: string; line: Line; x0: number; x1: number; main: number };
 /** A text as the way of the pen, one entry a word, base line at y 0, first letter at x 0, capitals `size` high. */
 export const handwrite = (say: string, hand: HandName, size: number, track = 0): Word[] => {
-  const H = HANDS[hand], k = size / H.cap, no = missing(say, hand);
-  if (!H) throw new Error(`hand "${hand}" does not exist. Use letter, note or caps.`);
+  const H = HANDS[hand];
+  if (!H) throw new Error(`hand "${hand}" does not exist. Use letter, note or caps. (fit(text, width, hand), widthOf(text, hand, size))`);
+  const k = size / H.cap, no = missing(say, hand);
   if (no.length) throw new Error(`the hand "${hand}" cannot write ${no.join(" ")} in "${say}". Digits are written as words.`);
   const out: Word[] = [];
   let pen = 0;
   for (const text of (hand === "caps" ? say.toUpperCase() : say).split(/\s+/).filter(Boolean)) {
     const main: Knot[] = [], late: Knot[][] = [];
     let prev: Glyph | null = null, exit = 0;
-    [...text].forEach((c, i) => {
+    const word = [...text];
+    word.forEach((c, i) => {
       const G = H.glyphs[c]!, [m, l] = G.k.split("+"), knots = parse(m!);
       const joins = !!prev && prev.end !== "stop" && G.start !== "cap" && (H.joinTall || G.start !== "tall");
       // where this letter's own zero stands
@@ -165,9 +168,14 @@ export const handwrite = (say: string, hand: HandName, size: number, track = 0):
       } else {
         // an oval is reached over its top: up along its left side, over, and back on the same way
         if (G.start === "oval") main.push(...(prev!.end === "low" ? [put({ x: 5, y: 72, dir: 60 })] : []), put({ x: 40, y: 101, dir: 0 }));
-        main.push(...knots.map(put));
+        // from the top into an e: down first, then up through its eye
+        if (G.start === "e" && prev!.end === "top") main.push(...(word[i - 1] === "r" ? [put({ x: -34, y: 58, dir: -78 }), put({ x: -14, y: 30, dir: 6 })] : [put({ x: -12, y: 47, dir: -30 })]), ...knots.map(put).slice(1));
+        else main.push(...knots.map(put));
       }
-      if (l) l.trim().split("^").filter(Boolean).forEach((q) => late.push(parse(q).map(put)));
+      if (l) l.trim().split("^").filter(Boolean).forEach((q) => {
+        // two t side by side share one bar
+        if (c === "t" && word[i - 1] === "t" && late.length) { const bar = late[late.length - 1]!, end = parse(q).map(put).pop()!; bar[bar.length - 1] = end; } else late.push(parse(q).map(put));
+      });
       exit = G.end === "stop" ? pen + (G.w ?? 60) * H.wide : main[main.length - 1]!.x;
       prev = G;
       if (i === [...text].length - 1 && G.end !== "stop") { main.push(...finish(G, main[main.length - 1]!, H.wide)); exit = main[main.length - 1]!.x; }
@@ -175,7 +183,7 @@ export const handwrite = (say: string, hand: HandName, size: number, track = 0):
     const step = Math.min(5, 2.4 / k), lines = [through(main, step), ...late.map((q) => through(q, step))];
     const flat: Line = chain(...lines), line: Line = { x: flat.x.map((v, i) => (v + flat.y[i]! * H.slant) * k), y: flat.y.map((v) => -v * k), up: flat.up };
     const xs = line.x;
-    out.push({ text, line, x0: Math.min(...xs), x1: Math.max(...xs) });
+    out.push({ text, line, x0: Math.min(...xs), x1: Math.max(...xs), main: lines[0]!.x.length });
     pen = exit + (H.space + track) * H.wide;
   }
   return out;

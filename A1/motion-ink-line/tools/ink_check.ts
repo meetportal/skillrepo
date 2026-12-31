@@ -12,7 +12,7 @@ const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((
 const between = (v: number, a: number, b: number) => v >= a && v <= b;
 
 // 1. the list itself: names, unknown keys, values of the wrong kind
-const KEYS = new Set("id write draw x y size align s rot hand track waver at len beats from pen weight ink dryBrush swell back eat becomes move ride with cover shows out wet curve set last".split(" ")), CURVE = ["even", "glide", "soft", "hand", "fall", "cut"];
+const KEYS = new Set("id write draw x y size align s rot hand track waver at len beats from exit pen weight ink dryBrush swell back eat becomes move ride with cover shows out wet curve set last".split(" ")), CURVE = ["even", "glide", "soft", "hand", "fall", "cut"];
 const names = film.marks.map((m) => m.id);
 names.forEach((n, i) => { if (names.indexOf(n) !== i) fault.push(`two marks are called "${n}"`); });
 for (const k of ["paper", "ink", "dry", "second", "secondDry"] as const) if (look[k] !== undefined && !/^#[0-9a-f]{6}$/i.test(look[k]!)) fault.push(`look.${k} "${look[k]}" is not a colour like #3B1D14`);
@@ -26,8 +26,8 @@ for (const m of film.marks) {
   for (const [k, l] of [["becomes", m.becomes], ["move", m.move]] as const) for (const q of l ?? []) { if (q.curve && !CURVE.includes(q.curve)) fault.push(`${label}, ${k} at ${q.at}: curve "${q.curve}" does not exist. Use ${CURVE.join(", ")}`); if (typeof q.at !== "number") fault.push(`${label}, ${k}: "at" is missing`); }
   for (const b of m.becomes ?? []) if (b.how && !["glide", "pull", "thread"].includes(b.how)) fault.push(`${label}, becomes at ${b.at}: how "${b.how}" does not exist. Use glide, thread or pull`);
   for (const t of [m, ...(m.becomes ?? [])]) if (t.write !== undefined) { const h = t.hand ?? look.hand; try { const no = missing(t.write, h); if (no.length) fault.push(`${label}: the hand "${h}" cannot write ${no.join(" ")}${no.some((c) => /\d/.test(c)) ? "; write numbers as words" : ""}`); } catch { fault.push(`${label}: hand "${h}" does not exist. Use letter, note or caps`); } }
-  if (m.ride && !names.includes(m.ride.on)) fault.push(`${label}: ride.on "${m.ride.on}" is not a mark`);
-  for (const k of ["from", "to"] as const) { const v = m.ride?.[k]; if (v !== undefined && (v < 0 || v > 1)) fault.push(`${label}: ride.${k} is a share of the way, 0 to 1`); }
+  for (const g of [m.ride ?? []].flat()) if (!names.includes(g.on)) fault.push(`${label}: ride.on "${g.on}" is not a mark`);
+  for (const g of [m.ride ?? []].flat()) for (const k of ["from", "to"] as const) { const v = g[k]; if (v !== undefined && (v < 0 || v > 1)) fault.push(`${label}: ride.${k} is a share of the way, 0 to 1`); }
   try { inkOf(look, m.ink); ready(film, m.id); if (m.with) moved(film, m, 0); } catch (e) { fault.push((e as Error).message); }
 }
 for (const k of film.camera ?? []) { if (!k.v === !k.pen) fault.push(`camera at ${k.at}: give v: [x, y, zoom] or pen: [dx, dy, zoom]`); else if ((k.v ?? k.pen)!.length !== 3) fault.push(`camera at ${k.at}: three numbers are needed, x, y, zoom`); if (k.curve && !CURVE.includes(k.curve)) fault.push(`camera at ${k.at}: curve "${k.curve}" does not exist. Use ${CURVE.join(", ")}`); }
@@ -40,6 +40,7 @@ for (const m of film.marks) {
   if (m.write !== undefined && speed > 0.95 * r.unit * 2.2 * z) note.push(`"${m.write}" is written at ${Math.round(speed)} px a frame, faster than a hand (${Math.round(r.unit * 2.2 * z)}). Give it ${Math.round(r.line.len / (r.unit * 1.9))} frames, or mean the hurry`);
   if (m.write !== undefined && dur > 0 && speed < 0.32 * r.unit * z) note.push(`"${m.write}" is written very slowly (${Math.round(dur)} frames)`);
   const [, dry] = inkOf(look, m.ink); if (m.write !== undefined && m.ink !== "paper" && ratio(dry, look.paper) < 3) fault.push(`"${m.write}": dry ink on paper has a contrast of ${ratio(dry, look.paper).toFixed(1)}, needs 3 (4.5 under 80 px)`);
+  if (m.write !== undefined && r.weight > 0.2 * (m.size ?? 200)) fault.push(`"${m.write}": weight ${Math.round(r.weight)} is too heavy for size ${Math.round(m.size ?? 200)}, letters fill up; usual is 0.07, at most 0.14 of the size`);
   if (r.weight * z < 7) note.push(`mark "${m.id}": ${(r.weight * z).toFixed(1)} px wide at most on screen; under 7 its hair lines get lost on a phone`);
   if (r.end > film.frames) fault.push(`mark "${m.id}" is still written at the end of the film (${Math.round(r.end)})`);
 }
@@ -53,6 +54,8 @@ for (let f = 0; f < film.frames; f++) {
     for (let i = Math.max(1, a); i < r.when.length && r.when[i]! < f + 1; i++) if (!r.line.up[i]) { d += Math.hypot(r.line.x[i]! - r.line.x[i - 1]!, r.line.y[i]! - r.line.y[i - 1]!); k++; p += r.line.w[i]! / r.weight; last = i; }
     v += d * z; if (k) { p /= k; x = on(f, r.line.x[last]!, r.line.y[last]!)[0] / 1080; }
   }
+  // a line that turns into another one glides over the paper too
+  for (const m of film.marks) for (const b of m.becomes ?? []) { const t = (f - b.at) / (b.len ?? 26); if (t > 0 && t < 1) { v += 22 * Math.sin(Math.PI * t); p = Math.max(p, 0.5); } }
   if (busy > 3) { const q = `more than three lines are written at once around frame ${f - (f % 30)}`; if (!note.includes(q)) note.push(q); }
   pen.push([Math.round(v * 10) / 10, Math.round(Math.min(1, p) * 100) / 100, Math.round(x * 100) / 100]);
 }
@@ -76,6 +79,7 @@ for (const m of film.marks) for (const p of phase(m)) {
     else all.push((run = { say: p.say, in: f, out: f + 1, box, size, ...(p.last !== undefined ? { last: p.last } : {}), ...(m.set ? { set: true } : {}) }));
   }
   if (!any && !m.set) fault.push(`"${p.say}" is never whole in the picture`);
+  for (const r of all) if (!r.set && r.out - r.in > 5 && (r.box[0]! < 70 || r.box[2]! > 1010 || r.box[1]! < 270 || r.box[3]! > 1300) && all.indexOf(r) === Math.max(0, all.findIndex((q) => q.out - q.in >= need))) fault.push(`"${r.say}" at ${r.in} leaves the reading zone x 70 to 1010, y 270 to 1300, loops and tails counted: it covers x ${r.box[0]} to ${r.box[2]}, y ${r.box[1]} to ${r.box[3]}`);
   const first = all.findIndex((r) => r.out - r.in >= need);
   texts.push(...all.filter((r, i) => i === first || (first < 0 && r.out - r.in > 5)));
 }
