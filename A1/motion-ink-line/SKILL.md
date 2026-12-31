@@ -192,7 +192,7 @@ World pixels, y down, the first picture is 0 to 1080 by 0 to 1920. A later pictu
 | `circle(rx, ry)`, `spiral(r, n)`, `scribble(w, h, n, seed)` | middle | |
 | `loops(n, w, h)`, `wave(w, h, n)`, `calm(w, h, n)` | left | |
 | `rows(ys, w, { from, count, writing, signs, head })`, `rungs(ys, w)` | left, y as in `ys` | one line from side to side; `lineUp(before, after, turns(ys, w), turns(ys2, w))` gives the `match` |
-| `signs(n, r, gap)`, `tongue(l)` | left | at signs of radius r, `gap` from middle to middle; a flick and its fork |
+| `signs(n, r, gap)`, `tongue(l)` | middle; left | at signs of radius r, `gap` from middle to middle; a flick and its fork |
 | `ladder(w, h, rungs)` | foot, middle | |
 | `strike(w, twice)`, `underline(w)`, `flourish(w)`, `tick(w)`, `arrow(w)`, `cross(w, h)` | left (`cross` middle) | |
 
