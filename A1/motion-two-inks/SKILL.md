@@ -7,7 +7,7 @@ description: Make a flat, exact film (1080x1920, 30 fps, 18 to 28 s, or a scene 
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, word times, notes, sheets and code are.
 
-Examples: `reels/268-english-two-inks` (a sender and an inbox cross all the time; once, the crossing is a word)@B@. Starter: `studio/src/v4/starter-two-inks/` (a museum that opens at dusk, 18 s). Kit: `studio/src/v4/kits/two-inks/`; every part on one sheet: `gallery.ts` (Commands), every item on it can be copied from `gallery-film.tsx`.
+Examples: `reels/268-english-two-inks` (a sender and an inbox cross all the time; once, the crossing is a word), `reels/269-hinglish-two-inks` (a strange plate, bent by force, then completed by five plain bars: it says "reply"). Starter: `studio/src/v4/starter-two-inks/` (a museum that opens at dusk, 18 s). Kit: `studio/src/v4/kits/two-inks/`; every part on one sheet: `gallery.ts` (Commands), every item on it can be copied from `gallery-film.tsx`.
 
 ## When to use, and when not
 
@@ -43,7 +43,7 @@ Examples: `reels/268-english-two-inks` (a sender and an inbox cross all the time
 - Good pairs lie opposite or nearly so and are equally heavy: then neither wins and the overlap is a dark neutral with a tint. Warm and cool reads as two parties at once.
 - True printing often gives a muddy brown or olive. `both` sets a proofed colour: take the true one, pull it towards the cooler ink and make it darker.
 - Stock is warm and near white, `#F3EDE0` to `#F7F0E1`. A dark or strong ground is a plate that covers the frame, not another stock.
-- Not red with black and white. Taken by finished films: raspberry and fern on cream (268)@BCOL@, violet and moss (starter).
+- Not red with black and white. Taken by finished films: raspberry and fern on cream (268), persimmon and cobalt (269), violet and moss (starter).
 
 ## Type
 
@@ -83,27 +83,26 @@ Use each once. The signature needs one of the first five.
 | Word shared by letters | each has half | 16 and 6 | `kind: "shared", split: "letters"`, `r` |
 | Word shared by rows or halves | fits only exactly | 16 and 6 | `split: "rows"`, `bands`, or `"halves"`, `w h` |
 | Word split without a form | nearly | 8 to 20 | `shared` without `r w h`, `lap` 0 or 6 |
-| Word only in the overlap | true for both | wipe 14 | word `ink: "both", cut: true, within: ["one", "two"]` |
-| Overlap uncovers a word | now I see it | 24 to 28 | the same without a wipe, forms move |
-| Stripes open and close | we show what we have | 12 | `shared`, key `open` |
+| Word only in the overlap | true for both; without a wipe it is uncovered | wipe 14 or forms 24 | word `ink: "both", cut: true, within: ["one", "two"]` |
 | Touch and flick | judged, refused | 9 in, 5 rest, 16 out | rests at the distance of both `r`, then `soft`; the big one gives way 12 px |
 | Overlap grows in steps | trust, a little more | 14 each | three keys on `x`: 40, 180, 330 px |
 | Overlap as the stage | the two together say it | 24 | `r: 900`, 760 apart, both from one disc |
 | Promise in register | true once it fits | 26 to 30 | the same word `cut` on each plate, `on` its disc |
-| Stems and curves | plain things become a word | 20 | `barWord` |
+| Stems and curves | plain things become a word | 12 and 5 | `barWord`; the plate of curves waits beside its place first |
+| Stems on the other plate | the name needs both | 20 | `stemsOf`: cut from a, printed on b |
+| Words ride on a form | it lifts what we say | 9 each | a handle with the same keys |
+| Pushed in | force, no | 10 to 13 in, 6 back | box, `leave` in, `soft` back; what it hits turns 3 degrees each time |
 | Letters light up | looked at | 20 to 30 | a word cut from a, a form of b glides under it |
 | Word crosses an edge | from here to there | rest | word of b over a form of a |
-| Name out of register, snaps | set up right | 14 to 20, 6 | `plates.b` keys, last one `snap` |
-| Flood | too much | 20 to 24 | disc `r` to 1480 |
-| Flood is swiped off | no | 14 to 18 | key `x: -2000`, `leave` |
-| Two become one | agreed | 24 | both keys to the same place |
+| Out of register | wrong; or, snapped, set up right | 14 to 20, 6 | `plates.b` keys, or the word once on each plate |
+| Flood, swiped off | too much; no | 20 to 24, 14 to 18 | disc `r` to 1480; then `x: -2000`, `leave` |
 | Trading circles | more of this, less of that | 16 each | `row` in `live` |
 | Wall of a word | everyone, always | 4 apart | the same word five times, `cut`, 196 px apart |
 | Ink runs out | used up, tired | 40 | `dry` with `at` |
 | Dome or horizon | who waits, who takes in | 24 to 26 | disc r 600 at y 1640, or box w 1080 |
 | Small ones land in the big one | let in, one by one | 15 to 17 | discs r 66 of a, dark as soon as they lie on b |
 
-Taken by the example films, do not repeat as a signature: "match" in five stripes of a disc, "everyone" as a wall, "No, thanks." after a flood, "hi." in the full overlap (268)@BDEV@; "dusk" in the overlap of a disc and a box (starter). From the references, never rebuild: two grainy balls in violet and magenta on black and white with an opening ground; four pale circles in a row under tick marks.
+Taken by the example films, do not repeat as a signature: "match" in five stripes of a disc, "everyone" as a wall, "No, thanks." after a flood, "hi." in the full overlap (268); "reply" out of five bars and a plate of curves, "zabardasti" uncovered by three pushes, "fit nahi hua." further out with each word (269); "dusk" in the overlap of a disc and a box (starter). From the references, never rebuild: two grainy balls in violet and magenta on black and white with an opening ground; four pale circles in a row under tick marks.
 
 ## Six structures
 
@@ -111,7 +110,7 @@ Taken by the example films, do not repeat as a signature: "match" in five stripe
 2. **Out, out, in.** One word wrong by 50, by 30, by 10 px. The film waits. Then in register.
 3. **The middle.** Left word, right word, and three times another word in the middle; the third is the point.
 4. **Too much.** One ink floods; the other can only be seen as holes; the ink runs out; room again.
-5. **Trading.** Two or three forms share one width; whoever grows speaks. In the end they are equal and overlap.
+5. **The strange plate.** The first frame cannot be read. Force makes it worse; it goes. The film builds plain things, the plate returns, and all of it is one word (269).
 6. **One plate first.** The first half of the film is one ink and half sentences. The second plate is printed over all of it and completes every line.
 
 ## Sound
@@ -153,7 +152,7 @@ cd ..
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft        # out/v4/<NN>_draft.mp4, half size, no sound
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>              # out/v4/final/, with sound, two copies; needs the mix
 # after a change of sound only: the same line with `encode` at the end
-.venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
+.venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4            # strobing
 .venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4      # broken frames; draft and final must come from the same film.ts
 .venv/bin/python tools/ink_fringe.py out/v4/final/<file name>.mp4 "#stock" "#a" "#b" "#third"      # are the flat colours and the edges still clean
 ffmpeg -i out/v4/<NN>_draft.mp4 -vf "fps=6,scale=135:-1,tile=14x12" -frames:v 1 /tmp/sheet.jpg      # ten seconds: tile=12x5; from the draft, a sheet of the final shifts the colours
@@ -202,6 +201,7 @@ live: (f, now) => { const d = drift(f, 4); return { x: now.x + d.x, y: now.y + d
 const w = barWord("open", { bar: 80, width: 180, gap: 24, xh: 420 });                 // letters b c e h i l n o p r, then a d q u y; from the left end of the baseline
 w.bars.map((b): Item => ({ ink: "a", kind: "box", x: 100 + b.x, y: 1050 + b.y, w: b.w, h: b.h }))      // alone: equal bars
 { ink: "b", kind: "path", d: w.rest, x: 100, y: 1050 }                                 // with them: the word; w.width is its width
+stemsOf("union", { size: 300, font: "gabarito", wght: 800 }, 540, 820, [1, 2])      // boxes { x, y, w, h } on the stems of n and i
 ```
 All are exported by `studio/src/v4/kits/two-inks` together with `mix`, `clamp`, the curves as `(f, at, len)`, `addFace`, `layout`, `overprint`.
 
@@ -213,10 +213,9 @@ All are exported by `studio/src/v4/kits/two-inks` together with `mix`, `clamp`, 
 - **`both` over a dark overlap** is invisible; there it has to be a hole through both, `ink: "both", cut: true`.
 - **The third colour from frame 0 to the end** makes it wallpaper. Let the parties part before they meet for good.
 - Stripes narrower than 40 px and moving fast flicker. Two moving sets of stripes: at most 20 frames.
+- **Three steps in one layout** are eight seconds of the same picture (269): change side, size or height with each step.
 - A hole that crosses the edge of a form is read in two colours; keep the edge off thin strokes and out of the counters of small words.
-- Letters with a wide gap (`r t`, `a y`) make uneven stripes: `pairs`, or another word. Five letters are ideal, three to seven work.
 - **The product as a slide.** Name, caption and two resting circles are the weakest seconds of every draft: the forms must go on doing what the line says.
-- **Words over the meeting point.** Leave the place where the plates meet free of type until they rest.
 - Digits are refused by `flow_check`: write numbers as words.
 
 ## Other subjects

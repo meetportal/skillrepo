@@ -85,3 +85,9 @@ export const startX = (l: Line, x: number, align: "c" | "l" | "r" = "c", hang = 
 export const widthOf = (text: string, s: Style) => { const l = layout(text, s); return l.x1 - l.x0; };
 /** The size at which a line is exactly `width` pixels of ink wide, at most `max`. */
 export const fit = (text: string, width: number, max = 600, s: Omit<Style, "size"> = {}) => { const l = layout(text, { ...s, size: 100 }); return Math.min(max, (100 * width) / (l.x1 - l.x0)); };
+/** Boxes on the straight left stems of a set line (n m i r p h l ...), from the point where the line stands. Cut them out of the word on one plate and print them on the other: the name needs both.
+ *  `at` are places in the text, `bar` the width of the stem as part of the size; without it that of the letter i. */
+export const stemsOf = (text: string, s: Style, x: number, y: number, at: number[], o: { align?: "c" | "l" | "r"; bar?: number } = {}) => {
+  const l = layout(text, s), x0 = startX(l, x, o.align ?? "c");
+  return at.map((i) => { const g = l.glyphs.find((q) => q.i === i); if (!g) throw new Error(`stemsOf: "${text}" has no letter at ${i}`); const w = o.bar === undefined ? widthOf("ı", s) : o.bar * s.size; return { x: x0 + g.x0 + w / 2, y: y - l.xh / 2, w, h: l.xh }; });
+};
