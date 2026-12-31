@@ -70,7 +70,7 @@ const MarkIn: FC<{ film: Film; m: Mark; f: number; ink: string; st: State; name:
 /** One act at one frame: fills, then words and marks cut by every region. */
 const ActView: FC<{ film: Film; name: string; f: number; uid: string }> = ({ film, name, f, uid }) => {
   const st = solve(film, name, f), key = uid + name;
-  const live = (q: Say | Mark) => f >= (q.in ?? 0) && f < (q.out ?? Infinity) && (q.act === "*" || actFor(film, q) === name);
+  const live = (q: Say | Mark) => f >= (q.in ?? 0) && f < (q.out ?? Infinity) && (q.act === "*" ? stands(film, q, name) : actFor(film, q) === name);
   const says = (film.says ?? []).filter(live).map((q) => place(film, q.act === "*" ? { ...q, act: name } : q, f)), marks = (film.marks ?? []).filter(live);
   const inside = (r: Region, on: string | undefined, below: boolean | undefined) => (on ? r.id === on : r.kind === "run" || (r.kind === "sheet" && !below));
   // what stands on the frame is drawn once for each ink, cut by all bands of that ink together: no seam inside a letter
@@ -95,6 +95,8 @@ const ActView: FC<{ film: Film; name: string; f: number; uid: string }> = ({ fil
     </g></g>)}
   </>;
 };
+/** act "*": in every act that has the band the word belongs to */
+const stands = (film: Film, q: Say | Mark, name: string) => { const id = (q as Say).fill ?? q.on; return !id || film.acts.find((a) => a.name === name)!.bands.some((b) => b.id === id); };
 const shared = (st: State) => { const m = new Map<string, string>(); for (const r of st.regions) if (r.kind === "band" || r.kind === "under") m.set(r.ink, (m.get(r.ink) ?? "") + r.path); return [...m].map(([ink, path]) => ({ ink, path })); };
 const hits = (p: PlacedSay, r: Region) => { const m = p.size * 1.3 + (p.plate ? Math.hypot(p.plate[2] - p.plate[0], p.plate[3] - p.plate[1]) : 0); return p.box[0] - m < r.box[2] && p.box[2] + m > r.box[0] && p.box[1] - m < r.box[3] && p.box[3] + m > r.box[1]; };
 
@@ -112,9 +114,10 @@ export const Stripes: FC<{ film: Film; f: number; children?: ReactNode }> = ({ f
       {Array.from({ length: b.n }, (_, i) => {
         const t = b.slats && !b.slats.includes(i) ? 0 : slatAt(b, i, f), a = clamp(t) * Math.PI, c = Math.abs(Math.cos(a)), m = (i + 0.5) * step;
         if (c < 0.004) return null;
-        // half a pixel of overlap when the slats lie flat, so no seam shows
-        const over = c > 0.9995 ? 1.0008 : c;
-        return <g key={i} transform={level ? `translate(0 ${m}) scale(1 ${over}) translate(0 ${-m})` : `translate(${m} 0) scale(${over} 1) translate(${-m} 0)`}>
+        // slats touch a little before they lie flat, as real ones do, and end on whole pixels: no seam, no fringe of the other side
+        const half = (step * Math.min(1, c * 1.03)) / 2, e0 = Math.round(m - half), e1 = Math.round(m + half), k = (e1 - e0) / step, o = e0 - i * step * k;
+        if (e1 <= e0) return null;
+        return <g key={i} transform={level ? `translate(0 ${o}) scale(1 ${k})` : `translate(${o} 0) scale(${k} 1)`}>
           <g clipPath={`url(#${uid}s${i})`}><use href={`#${uid}${t < 0.5 ? "A" : "B"}`} /><rect width={FW} height={FH} fill={tone} opacity={deep * Math.sin(a) * (t < 0.5 ? 1 : 0.7)} /></g>
         </g>;
       })}

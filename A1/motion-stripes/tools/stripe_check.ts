@@ -73,6 +73,8 @@ for (let f = 0; f < N; f++) {
     if (f < q.in || f >= (q.out ?? N)) continue;
     const act = q.act === "*" ? name : actFor(film, q);
     if (act !== name || now.blind) continue;
+    const own = q.fill ?? q.on;
+    if (q.act === "*" && own && !st.act.bands.some((b) => b.id === own)) continue;
     const p = place(film, q.act === "*" ? { ...q, act: name } : q, f), id = q.fill ?? q.on, [zx, zy, z] = lensAt(film, f);
     let box = p.box.map((v, i) => (i % 2 ? FH / 2 + (v - zy) * z : FW / 2 + (v - zx) * z)), area = p.box;
     if (p.ride) continue;
