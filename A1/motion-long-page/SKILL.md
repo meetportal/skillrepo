@@ -71,8 +71,10 @@ Use each once. The signature needs one of the first five.
 |---|---|---|---|
 | Mark falls down the page | here is the condition | 26 to 34 | act `follow` with a shot `curve: "drop", dip: 1` on the same frames |
 | Footnote takes over | the small thing is the big one | 26 | `note` on a `band` with `bleed`, shot `w: 800` |
-| Footnote to the footnote | dry, and never again | 14 | `margin` or `note` with `mark: "†"`, half the size |
-| Headline and footnote change places | the order was wrong | 24 | act `move`, texts of both blocks, while the camera travels |
+| Footnote to the footnote | dry, and never again | 14 | `margin` or `note` with `mark: "†"`, half the size; the mark leads the camera with `follow` |
+| Headline and footnote change places | the order was wrong | 20 to 26 | act `move` with `how: "lines"`: each old line rolls up, the new one follows; what both texts share (the mark) stays |
+| Letters let into a word | almost the same, but right | 16 | `|` joints and `reset`: "you@&#124;brand.co" to "you@&#124;**get**&#124;brand.co" |
+| Heat, level, tide | it fills | 40 to 60 | `band` with `grow: "up"` behind the words, act `draw` |
 | Definition is corrected | not that, but this | 10 and 20 | `entry`, `strike`, then `reset` |
 | Text gets shorter, page moves up | less | 15 | `reset` of a flowing block |
 | The whole page | all of it, one thing | 20, rest 10 | shot on `["label", "foot"]` with `h: 1560` |
@@ -181,7 +183,7 @@ export const film: Film = {
 | `list` | `{ id: "l", kind: "list", size: 230, text: 54, rules: true, items: [{ n: "One", text: "Boil it." }] }`, parts `l.n1 l.t1 l.rule1` |
 | `letter` | `{ id: "p", kind: "letter", dear: "Dear kettle,", text: "...", close: "Yours,", sign: "M4 30 C...", signBox: [100, 40] }`, parts `p.dear p.text p.close p.sign` |
 | `folio` | `{ id: "f", kind: "folio", left: "Notes", right: "Tea", size: 26 }`, parts `f.l f.m f.r` |
-| `rule` `band` `shape` | `{ id: "r", kind: "rule", weight: 3 }`, `{ id: "g", kind: "band", around: ["n"], pad: 30, bleed: true, tone: "ink" }` (or `row`, `rows`), `{ id: "s", kind: "shape", d: "M0 0H10V10Z", box: [10, 10], span: 2 }` |
+| `rule` `band` `shape` | `{ id: "r", kind: "rule", weight: 3 }`, `{ id: "g", kind: "band", around: ["n"], pad: 30, bleed: true, tone: "ink" }` (or `row`, `rows`; `grow: "up"`), `{ id: "s", kind: "shape", d: "M0 0H10V10Z", box: [10, 10], span: 2 }` |
 
 | Act | Example |
 |---|---|
@@ -190,9 +192,9 @@ export const film: Film = {
 | `rule` `strike` `field` `box` | `{ at: 80, do: "strike", on: "e.a", tone: "accent" }`; away with `{ at: 120, do: "off", on: "e.a", what: "strike" }` |
 | `off` | `{ at: 90, do: "off", on: "q", how: "lines" }`; words go; `cut`, `fade` |
 | `draw` | `{ at: 90, do: "draw", on: "p.sign", len: 28 }` |
-| `reset` | `{ at: 100, do: "reset", on: "e.a", text: "to make tea with patience", len: 20 }`; blocks under it follow |
-| `move` | `{ at: 100, do: "move", to: { h: { text: "New" }, b: { gone: true }, n: { row: 40, k: 3 } }, len: 24, each: 1 }`; several blocks at once |
-| `follow` | `{ at: 200, do: "follow", on: "h/*", to: "n/*", len: 30, x: 540, y: 640, size: 600 }` |
+| `reset` | `{ at: 100, do: "reset", on: "e.a", text: "to make tea with patience", len: 20 }`; blocks under it follow; `how: "lines"` for a headline |
+| `move` | `{ at: 100, do: "move", to: { h: { text: "New" }, b: { gone: true }, n: { row: 40, k: 3 } }, len: 24, each: 1 }`; several blocks at once; `how: "fade"` or `"lines"`; also `row col span tone` |
+| `follow` | `{ at: 200, do: "follow", on: "h/*", to: "n/*", len: 30, x: 540, y: 640, size: 600 }`; `x y size` on the screen while it travels, `lift` and `land` its first and last frames (16), `tone`, `toTone`, `keep: true` |
 
 Component: `<Page film={film} f={f} blur={0.32} under={svgInPagePixels}>{svgInScreenPixels}</Page>`. For own drawings: `camera(film, f)` gives `{ cx, cy, z }`, `toScreen(cam, x, y)`, `boxFor(stateAt(prepare(film), f), "body/word")` the box of words in page pixels (ink left and right, capitals to baseline), `poses(film, f)`, `ease("glide", f, at, len)`, `tint(a, b, t)`.
 
