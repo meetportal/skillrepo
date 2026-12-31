@@ -78,7 +78,7 @@ const lines = (q: P2[]) => q.map((p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`)
 /** everything with weight, its supports, and the shadows where two things touch. `under` is drawn behind, `skip` leaves things out that you draw yourself. */
 export const World: FC<{ film: Film; motion: Motion; f: number; skip?: string[]; shadows?: boolean }> = ({ film, motion, f, skip = [], shadows = true }) => {
   const id = "w" + useId().replace(/[^a-z0-9]/gi, ""), { bodies } = allOf(film), there = (q: string) => isThere(motion, q, f) && !skip.includes(q);
-  const solid = film.supports.filter((s) => s.kind !== "cord" && s.kind !== "pool" && there(s.id)), pools = film.supports.filter((s): s is Pool => s.kind === "pool" && !skip.includes(s.id)), cords = film.supports.filter((s): s is Cord => s.kind === "cord" && !skip.includes(s.id));
+  const solid = film.supports.filter((s) => s.kind !== "cord" && s.kind !== "pool" && there(s.id)), pools = film.supports.filter((s): s is Pool => s.kind === "pool" && f >= (s.in ?? 0) && !skip.includes(s.id)), cords = film.supports.filter((s): s is Cord => s.kind === "cord" && !skip.includes(s.id));
   const def = (q: string) => bodies.find((b) => b.id === q) ?? film.supports.find((s) => s.id === q)!;
   const form = (d: Body | Support, fill: string) => {
     if ("kind" in d && (d.kind === "bowl" || d.kind === "bin")) { const l = d.line ?? 14; return <><path d={"M" + lines(lineOf(d))} fill="none" stroke={fill} strokeWidth={l} strokeLinecap="round" strokeLinejoin="round" />{d.kind === "bin" && d.lid ? <Lid bin={d} f={f} color={fill} /> : null}</>; }
@@ -114,7 +114,7 @@ export const World: FC<{ film: Film; motion: Motion; f: number; skip?: string[];
 };
 const LedgeLeg: FC<{ film: Film; s: Extract<Support, { kind: "ledge" }>; p: Pose }> = ({ film, s, p }) => <rect x={p[0] - (s.legW ?? s.h) / 2} y={p[1]} width={s.legW ?? s.h} height={Math.max(0, s.leg! - p[1])} fill={supportColor(film, s)} />;
 const Foot: FC<{ film: Film; s: Extract<Support, { kind: "beam" }>; home: Record<string, Pose> }> = ({ film, s, home }) => {
-  const q = shapeOf(film, s), x = s.x + (s.pivot ?? 0), y = s.y + q.cap, k = s.foot!, h = footOf(film, s, home), w = k.w ?? h * 0.9, c = colorOf(film, k.color, film.look.support);
+  const q = shapeOf(film, s), x = s.x + (s.pivot ?? 0), y = s.y + q.cap, k = s.foot!, h = footOf(film, s, home) + (s.foot!.on ? 2 : 0), w = k.w ?? h * 0.9, c = colorOf(film, k.color, film.look.support);
   if (k.kind === "post") return <rect x={x - w / 2} y={y} width={w} height={h} fill={c} />;
   if (k.kind === "dot") return <circle cx={x} cy={y + h / 2} r={h / 2} fill={c} />;
   return <path d={`M${x} ${y}L${x + w / 2} ${y + h}L${x - w / 2} ${y + h}Z`} fill={c} />;
@@ -146,5 +146,5 @@ const rideOf = (film: Film, motion: Motion | undefined, t: Text, f: number) => {
 export const Words: FC<{ film: Film; f: number; t: Text }> = ({ film, f, t }) => {
   if (f < t.in || (t.out !== undefined && f >= t.out + 5)) return null;
   const st = styleOf(film, t), l = layout(t.say, st), left = startX(l, t.x, t.align ?? "c"), word = (i: number) => (t.say.slice(0, i).match(/ /g) ?? []).length;
-  return <g transform={`translate(${left} ${t.y})`} fill={colorOf(film, t.color, film.look.ink)} opacity={t.out === undefined ? 1 : 1 - lin(f, t.out, t.out + 5)}>{l.glyphs.map((g) => { const a = t.at ? t.at[Math.min(word(g.i), t.at.length - 1)]! : t.in + word(g.i) * 3; return f < a ? null : <path key={g.i} d={g.d} opacity={t.how === "cut" ? 1 : lin(f, a - 1, a + 3)} transform={`translate(${g.x} ${t.how === "cut" ? 0 : (1 - soft(f, a, 10)) * t.size * 0.22})`} />; })}</g>;
+  return <g transform={`translate(${left} ${t.y})`} fill={colorOf(film, t.color, film.look.ink)} opacity={t.out === undefined ? 1 : 1 - lin(f, t.out, t.out + 5)}>{l.glyphs.map((g) => { const a = t.at ? t.at[Math.min(word(g.i), t.at.length - 1)]! : t.in + word(g.i) * 3; return f < a ? null : <path key={g.i} d={g.d} opacity={t.how === "cut" || a <= 0 ? 1 : lin(f, a - 1, a + 3)} transform={`translate(${g.x} ${t.how === "cut" || a <= 0 ? 0 : (1 - soft(f, a, 10)) * t.size * 0.22})`} />; })}</g>;
 };

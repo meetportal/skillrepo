@@ -117,311 +117,122 @@
   },
   {
    "auto": true,
-   "f": 179.6,
+   "f": 181.8,
    "s": "thud",
    "note": "Bb3",
-   "db": -26.9,
-   "pan": 0.52,
+   "db": -28.4,
+   "pan": 0.2,
    "who": "saath on invoice"
   },
   {
    "auto": true,
-   "f": 187.6,
+   "f": 187.8,
    "s": "thud",
    "note": "Eb3",
-   "db": -25.1,
-   "pan": 0.56,
+   "db": -24,
+   "pan": 0.23,
    "who": "saath on shelf"
   },
   {
    "auto": true,
-   "f": 192.4,
-   "s": "thud",
-   "note": "C3",
-   "db": -15.9,
-   "pan": 0.53,
-   "who": "poori on list"
-  },
-  {
-   "auto": true,
-   "f": 209.4,
+   "f": 191.3,
    "s": "thud",
    "note": "Eb3",
-   "db": -31,
-   "pan": 0.17,
+   "db": -13.8,
+   "pan": 0.2,
    "who": "list on saath"
   },
   {
    "auto": true,
-   "f": 211.1,
+   "f": 208.5,
+   "s": "thud",
+   "note": "Eb3",
+   "db": -30.3,
+   "pan": 0.05,
+   "who": "list on saath"
+  },
+  {
+   "auto": true,
+   "f": 212,
    "s": "thud",
    "note": "Eb3",
    "db": -11,
-   "pan": -0.48,
+   "pan": -0.49,
    "who": "dom on pan"
   },
   {
    "auto": true,
-   "f": 213.8,
-   "s": "thud",
-   "note": "C3",
-   "db": -12.4,
-   "pan": -0.14,
-   "who": "poori on list"
-  },
-  {
-   "auto": true,
    "f": 217,
    "s": "knock",
    "note": "Bb3",
-   "db": -29.7,
-   "pan": -0.3,
+   "db": -30.7,
+   "pan": -0.32,
    "who": "dom on poori.0"
-  },
-  {
-   "auto": true,
-   "f": 217,
-   "s": "knock",
-   "note": "Bb3",
-   "db": -29.5,
-   "pan": -0.18,
-   "who": "poori.0 on list.0"
   },
   {
    "auto": true,
    "f": 218.6,
    "s": "knock",
    "note": "Bb3",
-   "db": -27.7,
-   "pan": -0.18,
+   "db": -26.2,
+   "pan": -0.31,
    "who": "poori.1 on poori.0"
   },
   {
    "auto": true,
-   "f": 219.4,
+   "f": 220.3,
    "s": "knock",
    "note": "C4",
-   "db": -27.5,
-   "pan": 0,
-   "who": "list.1 on list.0"
-  },
-  {
-   "auto": true,
-   "f": 219.6,
-   "s": "thud",
-   "note": "Bb3",
-   "db": -25.5,
-   "pan": -0.3,
-   "who": "poori.2 on poori.1"
-  },
-  {
-   "auto": true,
-   "f": 219.9,
-   "s": "knock",
-   "note": "Bb3",
-   "db": -24.6,
-   "pan": -0.31,
-   "who": "poori.0 on pan"
-  },
-  {
-   "auto": true,
-   "f": 220.1,
-   "s": "knock",
-   "note": "C4",
-   "db": -19.3,
-   "pan": 0,
-   "who": "saath.2 on saath.1"
-  },
-  {
-   "auto": true,
-   "f": 220.4,
-   "s": "knock",
-   "note": "C4",
-   "db": -16.4,
-   "pan": -0.17,
+   "db": -19.8,
+   "pan": -0.19,
    "who": "list.2 on list.1"
   },
   {
    "auto": true,
-   "f": 236.4,
-   "s": "knock",
-   "note": "C4",
-   "db": -27.8,
-   "pan": 0.03,
-   "who": "invoice on saath.6"
+   "f": 232.3,
+   "s": "thud",
+   "note": "Bb3",
+   "db": -20.9,
+   "pan": -0.34,
+   "who": "invoice on dom"
   },
   {
    "auto": true,
-   "f": 237.1,
+   "f": 236.3,
    "s": "thud",
    "note": "Bb3",
-   "db": -16.4,
-   "pan": 0.01,
+   "db": -22.3,
+   "pan": -0.14,
    "who": "invoice on list.3"
   },
   {
    "auto": true,
-   "f": 251.8,
+   "f": 275,
    "s": "knock",
    "note": "C4",
-   "db": -25.5,
-   "pan": 0.12,
-   "who": "invoice on saath.6"
+   "db": -32.5,
+   "pan": -0.2,
+   "who": "invoice on poori.4"
   },
   {
    "auto": true,
-   "f": 256.3,
-   "s": "knock",
-   "note": "C4",
-   "db": -29.1,
-   "pan": -0.01,
-   "who": "list.0 on saath.0"
-  },
-  {
-   "auto": true,
-   "f": 267.5,
-   "s": "thud",
-   "note": "Bb3",
-   "db": -30.7,
-   "pan": -0.3,
-   "who": "dom on poori.1"
-  },
-  {
-   "auto": true,
-   "f": 267.6,
+   "f": 592,
    "s": "knock",
    "note": "Bb3",
-   "db": -29,
-   "pan": -0.28,
-   "who": "poori.3 on dom"
-  },
-  {
-   "auto": true,
-   "f": 267.6,
-   "s": "knock",
-   "note": "C4",
-   "db": -27.8,
-   "pan": -0.17,
-   "who": "poori.1 on list.1"
-  },
-  {
-   "auto": true,
-   "f": 267.8,
-   "s": "knock",
-   "note": "C4",
-   "db": -26.9,
-   "pan": 0.3,
-   "who": "saath.4 on pan"
-  },
-  {
-   "auto": true,
-   "f": 267.9,
-   "s": "knock",
-   "note": "C4",
-   "db": -25,
-   "pan": 0.3,
-   "who": "saath.5 on pan"
-  },
-  {
-   "auto": true,
-   "f": 285.3,
-   "s": "knock",
-   "note": "C4",
-   "db": -35,
-   "pan": 0.3,
-   "who": "saath.5 on pan"
-  },
-  {
-   "auto": true,
-   "f": 343,
-   "s": "knock",
-   "note": "C4",
-   "db": -33.2,
-   "pan": -0.19,
-   "who": "own0 on few0"
-  },
-  {
-   "auto": true,
-   "f": 343,
-   "s": "knock",
-   "note": "C4",
-   "db": -31.5,
-   "pan": -0.19,
-   "who": "few0 on earth"
-  },
-  {
-   "auto": true,
-   "f": 355,
-   "s": "knock",
-   "note": "C4",
-   "db": -33.2,
-   "pan": 0.16,
-   "who": "own1 on few1"
-  },
-  {
-   "auto": true,
-   "f": 355,
-   "s": "knock",
-   "note": "C4",
-   "db": -31.5,
-   "pan": 0.16,
-   "who": "few1 on earth"
-  },
-  {
-   "auto": true,
-   "f": 366,
-   "s": "knock",
-   "note": "C4",
-   "db": -33.2,
-   "pan": 0.5,
-   "who": "own2 on few2"
-  },
-  {
-   "auto": true,
-   "f": 366,
-   "s": "knock",
-   "note": "C4",
-   "db": -31.5,
-   "pan": 0.5,
-   "who": "few2 on earth"
-  },
-  {
-   "auto": true,
-   "f": 371.9,
-   "s": "knock",
-   "note": "C4",
-   "db": -34.1,
-   "pan": -0.31,
-   "who": "poori.4 on dom"
-  },
-  {
-   "auto": true,
-   "f": 372,
-   "s": "knock",
-   "note": "Bb3",
-   "db": -33.1,
-   "pan": -0.32,
-   "who": "poori.3 on dom"
-  },
-  {
-   "auto": true,
-   "f": 372.4,
-   "s": "knock",
-   "note": "C4",
-   "db": -31.4,
-   "pan": -0.09,
-   "who": "poori.4 on list.3"
+   "db": -22.9,
+   "pan": -0.6,
+   "who": "poori.0 on pan"
   }
  ],
  "texts": [
   {
    "say": "EK SAATH",
    "in": 0,
-   "out": 66,
-   "size": 177,
+   "out": 67,
+   "size": 175,
    "box": [
     110,
-    1104,
+    1105,
     970,
     1231
    ],
@@ -430,95 +241,108 @@
   {
    "say": "LIST",
    "in": 0,
-   "out": 65,
+   "out": 66,
    "size": 389,
    "box": [
     110,
-    829,
+    830,
     970,
-    1109
+    1110
    ],
    "body": "list"
   },
   {
-   "say": "SPAM",
-   "in": 0,
-   "out": 840,
-   "size": 300,
-   "box": [
-    119,
-    6307,
-    962,
-    6523
-   ]
-  },
-  {
    "say": "POORI",
-   "in": 72,
-   "out": 135,
-   "size": 241,
+   "in": 0,
+   "out": 53,
+   "size": 280,
    "box": [
-    160,
-    729,
-    899,
-    903
+    110,
+    635,
+    970,
+    836
    ],
    "body": "poori"
   },
   {
    "say": "EK DOMAIN",
-   "in": 72,
-   "out": 160,
-   "size": 134,
+   "in": 0,
+   "out": 53,
+   "size": 156,
    "box": [
-    105,
-    520,
-    838,
-    637
+    110,
+    472,
+    970,
+    584
    ],
    "body": "dom"
   },
   {
    "say": "pakda…",
    "in": 111,
-   "out": 181,
-   "size": 104,
+   "out": 176,
+   "size": 92,
    "box": [
-    -281,
-    819,
-    116,
-    913
+    -354,
+    789,
+    0,
+    873
+   ]
+  },
+  {
+   "say": "SPAM",
+   "in": 120,
+   "out": 840,
+   "size": 300,
+   "box": [
+    -1291,
+    6462,
+    -448,
+    6678
    ]
   },
   {
    "say": "pakda…",
    "in": 146,
-   "out": 181,
-   "size": 102,
+   "out": 176,
+   "size": 87,
    "box": [
-    79,
-    868,
-    471,
-    960
+    -84,
+    839,
+    251,
+    918
    ]
   },
   {
    "say": "gir gaya.",
    "in": 183,
    "out": 212,
-   "size": 184,
+   "size": 156,
    "box": [
-    166,
-    233,
-    945,
-    412
+    -20,
+    301,
+    651,
+    453
    ],
    "last": 191
   },
   {
+   "say": "INVOICE",
+   "in": 296,
+   "out": 319,
+   "size": 69,
+   "box": [
+    130,
+    920,
+    410,
+    971
+   ],
+   "body": "invoice"
+  },
+  {
    "say": "THODE MAIL",
    "in": 349,
-   "out": 408,
+   "out": 407,
    "size": 81,
    "box": [
     88,
@@ -531,7 +355,7 @@
   {
    "say": "EK DOMAIN",
    "in": 349,
-   "out": 405,
+   "out": 404,
    "size": 71,
    "box": [
     88,
@@ -544,7 +368,7 @@
   {
    "say": "THODE MAIL",
    "in": 349,
-   "out": 425,
+   "out": 421,
    "size": 81,
    "box": [
     400,
@@ -558,7 +382,7 @@
   {
    "say": "EK DOMAIN",
    "in": 349,
-   "out": 422,
+   "out": 418,
    "size": 71,
    "box": [
     400,
@@ -572,7 +396,7 @@
   {
    "say": "THODE MAIL",
    "in": 349,
-   "out": 441,
+   "out": 435,
    "size": 81,
    "box": [
     712,
@@ -586,7 +410,7 @@
   {
    "say": "EK DOMAIN",
    "in": 349,
-   "out": 438,
+   "out": 432,
    "size": 71,
    "box": [
     712,
@@ -599,8 +423,8 @@
   },
   {
    "say": "MAIN DOMAIN",
-   "in": 464,
-   "out": 518,
+   "in": 470,
+   "out": 531,
    "size": 217,
    "box": [
     110,
@@ -612,8 +436,8 @@
   },
   {
    "say": "INVOICE",
-   "in": 464,
-   "out": 518,
+   "in": 470,
+   "out": 531,
    "size": 137,
    "box": [
     260,
@@ -629,9 +453,9 @@
    "out": 560,
    "size": 118,
    "box": [
-    -184,
+    51,
     1286,
-    798,
+    1048,
     1396
    ],
    "last": 515
@@ -640,49 +464,62 @@
    "say": "ab",
    "in": 532,
    "out": 588,
-   "size": 150,
+   "size": 116,
    "box": [
     590,
-    474,
-    772,
-    582
+    518,
+    730,
+    601
    ]
   },
   {
    "say": "dekho…",
    "in": 539,
    "out": 588,
-   "size": 150,
+   "size": 116,
    "box": [
     590,
-    614,
-    1175,
-    722
+    638,
+    1043,
+    721
    ]
   },
   {
    "say": "REPLY",
-   "in": 675,
-   "out": 840,
+   "in": 606,
+   "out": 638,
    "size": 271,
    "box": [
     110,
-    1010,
+    761,
     970,
-    1200
+    950
    ],
    "body": "reply"
+  },
+  {
+   "say": "MAILINFRA",
+   "in": 665,
+   "out": 687,
+   "size": 168,
+   "box": [
+    70,
+    420,
+    1010,
+    538
+   ],
+   "body": "brand"
   },
   {
    "say": "FREE MEIN START KARO",
    "in": 700,
    "out": 840,
-   "size": 72,
+   "size": 71,
    "box": [
     60,
     728,
     516,
-    874
+    873
    ],
    "body": "free"
   },
@@ -699,28 +536,15 @@
    ]
   },
   {
-   "say": "MAILINFRA",
-   "in": 737,
-   "out": 840,
-   "size": 168,
-   "box": [
-    70,
-    419,
-    1010,
-    539
-   ],
-   "body": "brand"
-  },
-  {
    "say": "PAISE TAB, JAB KAAM KARE",
    "in": 747,
    "out": 840,
-   "size": 56,
+   "size": 55,
    "box": [
     566,
     731,
     1019,
-    855
+    853
    ],
    "body": "paise"
   }

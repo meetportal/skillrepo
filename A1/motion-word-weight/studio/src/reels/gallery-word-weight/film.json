@@ -125,24 +125,6 @@
   },
   {
    "auto": true,
-   "f": 660,
-   "s": "thud",
-   "note": "D3",
-   "db": -28.6,
-   "pan": -0.6,
-   "who": "sure on l5"
-  },
-  {
-   "auto": true,
-   "f": 660,
-   "s": "thud",
-   "note": "D2",
-   "db": -27.6,
-   "pan": -0.6,
-   "who": "l5 on f"
-  },
-  {
-   "auto": true,
    "f": 690,
    "s": "wood",
    "note": "F4",

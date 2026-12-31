@@ -37,8 +37,10 @@ export type Body = {
   width?: number;
   x: number; y?: number; on?: string; rot?: number;
   color?: string;
-  /** 1 is normal; in a pool under 1 floats, over 1 sinks */
+  /** how heavy its material is: 1 is normal, and a larger word is heavier by its area; in a pool under 1 floats, over 1 sinks */
   weight?: number;
+  /** instead of `weight`: how heavy it is as a whole, whatever its size; 1 is a word of 400 by 100 px */
+  load?: number;
   bounce?: number; grip?: number;
   /** "outline" (default): the true edges of the letters, which can catch on each other. "box": a smooth block from baseline to cap height, for words that must slide or stand in stacks */
   solid?: "outline" | "box";
@@ -79,7 +81,7 @@ export type Pool = Common & { kind: "pool"; x?: number; y: number; w?: number; h
 export type Support = Ledge | Floor | Beam | Cord | Bowl | Bin | Pool;
 export type Text = { say: string; x: number; y: number; size: number; in: number; out?: number; last?: number; at?: number[]; align?: "l" | "c" | "r"; color?: string; wght?: number; wdth?: number; track?: number; set?: boolean; how?: "rise" | "cut"; /** goes with a pool (its level) or a body (place and tilt); x and y are meant as it is on frame 0 */ with?: string };
 export type Lens = { at: number; v?: [number, number, number]; /** keep a body in the middle; `off` px beside it */ follow?: string; off?: P2; zoom?: number; axis?: "x" | "y" | "xy"; len?: number; curve?: Curve };
-export type Wish = { body: string; at: number; /** first touch with this */ touch?: string; /** its middle is in this box */ in?: [number, number, number, number]; weight?: number };
+export type Wish = { body: string; at: number; /** first touch with this */ touch?: string; /** its middle is in this box */ in?: [number, number, number, number]; /** beam: its angle in degrees, plus is right side down */ tilt?: number; weight?: number };
 export type Sound = { f: number; s: string; note?: string; db?: number; len?: number; to?: string; pan?: number; room?: number };
 export type Film = {
   id: string; frames: number;
@@ -217,6 +219,14 @@ export const settle = (up: Shape, x: number, rot: number, low: P2[][], who = "")
   if (best === Infinity) throw new Error(`"${who}" is not above the thing it should lie on: their x do not overlap`);
   return best;
 };
+
+/** weight of the material that gives a body its load */
+export const weightOf = (film: Film, b: Body) => {
+  if (b.load === undefined) return b.weight ?? 1;
+  return (b.load * 40000) / inkOf(film, b);
+};
+/** area of the solid parts in px */
+export const inkOf = (film: Film, b: Body | Support) => shapeOf(film, b).polys.reduce((s, q) => s + Math.abs(area(q)), 0);
 
 /* ---------- places ---------- */
 export type Pose = [number, number, number];
