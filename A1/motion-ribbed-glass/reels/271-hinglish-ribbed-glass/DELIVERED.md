@@ -15,4 +15,4 @@ Film 270 still passes the check and renders stills on this branch's kit.
 - "Subject line" hangs left in its lens while the other findings are centred.
 - 485 to 520: four rows are the most ordinary layout of the film.
 
-**For the harvest:** new in the kit are `through`, `side` with `by`, pane key `stain`, tint of the pane on top only, finer movement blur; see `ENGINE-ISSUES.md`.
+**For the harvest:** new in the kit are `through`, `side` with `by`, pane key `stain`, tint of the pane on top only, finer movement blur; all described in `SKILL.md`.

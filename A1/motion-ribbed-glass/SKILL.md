@@ -126,7 +126,7 @@ Taken by the example films, do not repeat as a signature: a domain disc that fal
 3. Three stills at full size: first, turn, end. Then `glass_check.ts` after every change (one second); its table is the film as a reader gets it.
 4. Draft, `shimmer.py`, a sheet of 6 frames a second; a fresh critic with stills, sheet and the rules above.
 5. Final, checks on the finished file.
-Honest times on 4 cores without a graphics card: check 1 s, 12 stills at half size 15 s, a draft of 28 s about 60 s, the final with both copies 4 to 6 minutes. A film 1 to 2 hours.
+Honest times on 4 cores without a graphics card: check 1 s, 12 stills at half size 15 s, a draft of 28 s about 60 s, the final with both copies 4 to 7 minutes. A film 1 to 2 hours.
 
 ## Commands
 ```bash
@@ -151,6 +151,7 @@ tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> d
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
 setsid nohup tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> > /tmp/render.log 2>&1 &    # out/v4/final/, two copies with sound
 # after a change of sound only: the same line with `encode` at the end
+.venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4      # a frame that did not render
 .venv/bin/python tools/band_check.py out/v4/final/<file name>-drive.mp4      # steps in soft colour after the encoder
 ffmpeg -y -i out/v4/<NN>_draft.mp4 -i out/v4/<NN>_mix.wav -c:v copy -shortest out/v4/<NN>_listen.mp4      # the draft with sound
 ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=180:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg       # 7 seconds a sheet, then -ss 7, 14, 21; ten seconds: -t 10 and tile=10x6
