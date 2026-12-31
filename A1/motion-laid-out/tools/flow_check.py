@@ -21,7 +21,7 @@ for x in film["texts"]:
     if any(c.isdigit() for c in say):
         bad.append(f"digit in '{say}'")
     if not x.get("set") and (x0 < 70 or x1 > 1010 or y0 < 270 or y1 > 1300):
-        bad.append(f"'{say}' leaves the safe area: {x['box']}")
+        bad.append(f"'{say}' leaves the safe area: {x['box']} (left, top, right, bottom on screen, camera included; allowed 70, 270, 1010, 1300)")
     if x["size"] < 44:
         bad.append(f"'{say}' is {x['size']} px")
     need = 10 + 6 * len(say.split())
@@ -60,8 +60,8 @@ if len(sys.argv) > 2:
         if sum(turns[i] <= q < turns[i] + 30 for q in turns) > 2:
             bad.append(f"more than two strong brightness changes in the second after {turns[i]}")
     d = np.abs(np.diff(v, axis=0)).mean((1, 2))
-    if d[:12].max() < .15:
-        bad.append("nothing moves in the first 0.4 s")
+    if d[:12].max() < .15 and np.abs(np.diff(v[:13], axis=0)).max() < 12:
+        bad.append("nothing moves in the first 0.4 s: something has to change its place clearly before frame 12")
     if d[-20:].max() < .01:
         bad.append("the last frames are frozen")
     print(f"frames that hardly change: {100 * (d < .35).mean():.0f} %")

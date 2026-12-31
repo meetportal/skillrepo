@@ -1,7 +1,7 @@
 // bun ../tools/lay_check.ts src/v4/reel<NN>/film.ts      from studio/. Checks spacing, overlaps, words and rests, writes reels/<id>/film.json for the other tools (with the sound of every landing).
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { Film, Pose, carriesPrint, colorOf, drawnOf, fitBox, fitSlot, groundAt, homeOf, landings, layOf, lensAt, poseOf, stepsOf } from "../studio/src/v4/kits/laid-out/index";
+import { Film, Pose, carriesPrint, colorOf, coloursOf, drawnOf, fitBox, fitSlot, groundAt, homeOf, landings, layOf, lensAt, poseOf, stepsOf } from "../studio/src/v4/kits/laid-out/index";
 
 const file = process.argv[2];
 if (!file) { console.error("usage: bun ../tools/lay_check.ts src/v4/reel<NN>/film.ts"); process.exit(1); }
@@ -12,7 +12,7 @@ try { film = (await import(path.resolve(file))).film as Film; } catch (e) { stop
 if (!film) stopNow(new Error("the file exports no `film`"));
 const ids = Object.keys(film.things), G = film.grid?.gap ?? 20;
 // 0. names and value types, with an answer that says what to write
-const known: Record<string, string[]> = { film: "id frames rest_from look grid things lays acts moves sweeps lens grounds rooms bed sounds tune fx_db bed_db".split(" "), thing: "kind word span size body mark dark color say align wght track z over back turns mat quiet set last noShadow".split(" "), act: "at lay how step len order origin from out room tilt curve quiet db but".split(" "), move: "at id len curve back step x y rot s lift flat turn peel".split(" "), sweep: "at len dir tool to from ids curve chain quiet".split(" "), lens: "at v len curve follow".split(" "), sound: "f s note to db len pan room".split(" ") };
+const known: Record<string, string[]> = { film: "id frames rest_from look grid things lays acts moves sweeps lens grounds rooms bed sounds tune fx_db bed_db".split(" "), thing: "kind word span size body mark dark color say align wght track z over back turns mat quiet set last noShadow by".split(" "), act: "at lay how step len order origin from out room tilt curve quiet db but".split(" "), move: "at id len curve back step x y rot s lift flat turn peel".split(" "), sweep: "at len dir tool to from ids curve chain quiet".split(" "), lens: "at v len curve follow".split(" "), sound: "f s note to db len pan room".split(" ") };
 const keys = (what: string, where: string, o: object) => { for (const k of Object.keys(o)) if (!known[what]!.includes(k)) fault.push(`${where}: no field "${k}". There are: ${known[what]!.join(" ")}`); };
 keys("film", "film", film); ids.forEach((k) => keys("thing", `thing ${k}`, film.things[k]!)); film.acts.forEach((a) => keys("act", `act at ${a.at}`, a)); film.moves?.forEach((a) => keys("move", `move at ${a.at}`, a)); film.sweeps?.forEach((a) => keys("sweep", `sweep at ${a.at}`, a)); film.lens?.forEach((a) => keys("lens", `lens at ${a.at}`, a)); film.sounds?.forEach((a) => keys("sound", `sound at ${a.f}`, a));
 const hows = "slide place drop push stand fall cut".split(" ");
@@ -59,7 +59,7 @@ for (const it of items) {
     const cover = [0.05, 0.25, 0.5, 0.75, 0.95].flatMap((u) => [0.25, 0.75].map((v) => [p.x + (it.x0 + (it.x1 - it.x0) * u - w / 2) * p.s, p.y + (it.y0 + (it.y1 - it.y0) * v - h / 2) * p.s])).filter(([x, y]) => ids.some((k) => k !== it.id && z(k, f) > z(it.id, f) && !["pane", "frame"].includes(film.things[k]!.kind ?? "") && inBox(k, f, x!, y!))).length;
     if (cover > 1) { still = 0; continue; }
     const under = ids.filter((k) => k !== it.id && z(k, f) < z(it.id, f) && poses[k]![f]!.show && film.things[k]!.word === undefined && inBox(k, f, p.x, p.y)).sort((x, y) => z(y, f) - z(x, f))[0], room = film.rooms?.find((r) => p.x >= r.box[0] && p.x < r.box[0] + r.box[2] && p.y >= r.box[1] && p.y < r.box[1] + r.box[3]);
-    const def = it.back ? { ...t, ...t.back } : t, on = t.word !== undefined && !it.back ? (under ? colorOf(film, film.things[under]!.body, "paper") : room?.ground ?? groundAt(film, f)) : def.kind === "sticker" ? colorOf(film, def.mark, "a") : colorOf(film, def.body, "paper"); void d;
+    const def = it.back ? { ...t, ...t.back } : t, on = t.word !== undefined && !it.back ? (under ? colorOf(film, film.things[under]!.body, "paper") : room?.ground ?? groundAt(film, f)) : coloursOf(film, def, film.look.ground)[d.drawing?.on ?? "body"];
     low = Math.min(low, ratio(it.color, on));
     const last = runs[runs.length - 1], size = Math.round(it.size * p.s * lz), free = (r: number[]) => Math.min(r[0]! - 70, 1010 - r[2]!, r[1]! - 270, 1300 - r[3]!);
     if (last && last.b === f - 1) { last.b = f; if (free(box) > free(last.box)) last.box = box; last.size = Math.max(last.size, size); } else runs.push({ a: f, b: f, box, size });

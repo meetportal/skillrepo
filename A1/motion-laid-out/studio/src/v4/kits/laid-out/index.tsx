@@ -10,12 +10,14 @@ export * from "./things";
 export * from "./type";
 
 type Colours = Record<Role, string>;
-const coloursOf = (film: Film, t: ThingDef, ground: string): Colours => {
+export const coloursOf = (film: Film, t: ThingDef, ground: string): Colours => {
   const k = film.look, body = colorOf(film, t.body, "paper"), mark = colorOf(film, t.mark, "a"), dark = colorOf(film, t.dark, k.dark ? "dark" : "ink"), paper = k.paper;
-  return { body, lo: tint(body, k.ink, 0.14), hi: tint(body, "#ffffff", 0.3), mark, marklo: tint(mark, k.ink, 0.16), dark, paper, paperlo: tint(paper, k.ink, 0.16), ground };
+  const shade = tint(k.ink, k.ground, 0.4);
+  return { body, lo: tint(body, shade, 0.2), hi: tint(body, "#ffffff", 0.3), mark, marklo: tint(mark, shade, 0.24), dark, paper, paperlo: tint(paper, shade, 0.2), ground };
 };
+const inkOf = (c: Colours, r: Role | `#${string}`) => (r.startsWith("#") ? r : c[r as Role]);
 const Art: FC<{ d: Drawing; c: Colours }> = ({ d, c }) => (
-  <>{d.sil ? <path d={d.sil} fill={c.body} fillRule="nonzero" /> : null}{d.parts.map((p, i) => <path key={i} d={p.d} fill={p.f ? c[p.f] : "none"} fillRule="nonzero" stroke={p.s ? c[p.s] : undefined} strokeWidth={p.sw} strokeLinecap={p.cap ?? "butt"} strokeLinejoin="round" opacity={p.o} />)}</>
+  <>{d.sil ? <path d={d.sil} fill={c.body} fillRule="nonzero" /> : null}{d.parts.map((p, i) => <path key={i} d={p.d} fill={p.f ? inkOf(c, p.f) : "none"} fillRule="nonzero" stroke={p.s ? inkOf(c, p.s) : undefined} strokeWidth={p.sw} strokeLinecap={p.cap ?? "butt"} strokeLinejoin="round" opacity={p.o} />)}</>
 );
 const Flat: FC<{ d: Drawing; color: string }> = ({ d, color }) => <>{d.shadow ? <path d={d.shadow} fill={color} /> : null}{d.shadow2 ? <path d={d.shadow2} fill={color} /> : null}{d.sil ? <path d={d.sil} fill={color} fillRule="nonzero" /> : d.parts.filter((p) => p.s).map((p, i) => <path key={i} d={p.d} fill="none" stroke={color} strokeWidth={p.sw} strokeLinecap={p.cap ?? "butt"} />)}</>;
 
