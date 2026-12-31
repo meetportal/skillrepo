@@ -3,10 +3,10 @@ import { clamp, mix } from "./ease";
 
 export type PenName = "point" | "broad" | "brush" | "round" | "line";
 export const PENS: Record<PenName, { hair: number; angle?: number; dry: number; press: number }> = {
-  /** pointed nib: hair line up, full weight down */ point: { hair: 0.2, dry: 0, press: 1.25 },
+  /** pointed nib: hair line up, full weight down */ point: { hair: 0.24, dry: 0, press: 1.25 },
   /** edged nib held at 40 degrees */ broad: { hair: 0.16, angle: 40, dry: 0.1, press: 1 },
   /** soft round brush: heavy, thins and runs dry when it is quick */ brush: { hair: 0.42, dry: 0.75, press: 0.9 },
-  /** the pointed nib as one draws with it: every direction has body; forms take it by themselves when the film writes with point or broad */ line: { hair: 0.6, dry: 0, press: 1 },
+  /** the pointed nib as one draws with it: every direction has body; forms take it by themselves when the film writes with point or broad */ line: { hair: 0.52, dry: 0, press: 1 },
   /** even line with a little life */ round: { hair: 0.8, dry: 0, press: 1 },
 };
 /** A line with everything a pen adds. `t`: time from 0 to 1, `w`: width in px, `slow`: 0 quick to 1 standing, `dry`: 0 full brush to 1 empty. */
@@ -38,6 +38,7 @@ export const stroke = (l: Line, pen: PenName, weight: number, unit: number, dryB
   const ends = new Array<number>(n).fill(1e9), run = new Array<number>(n).fill(0);
   let d = 0; for (let i = 0; i < n; i++) { d = l.up[i] || !i ? 0 : d + step[i]!; ends[i] = d; run[i] = d; }
   d = 0; for (let i = n - 1; i >= 0; i--) { d = i === n - 1 || l.up[i + 1] ? 0 : d + step[i + 1]!; ends[i] = Math.min(ends[i]!, d); }
+  const whole = run.slice(); for (let i = n - 2; i >= 0; i--) if (!l.up[i + 1]) whole[i] = whole[i + 1]!;
   // the hand: slow in curves (one third power law), slow at the ends of a stroke
   const speed = both(bend.map((k, i) => clamp(Math.pow(1.6 / (k * unit + 0.55), 1 / 3), 0.35, 1.5) * (0.4 + 0.6 * clamp(ends[i]! / (unit * 0.5)))), l.up, step, unit * 0.08);
   const press = both(h.map((a) => P.angle === undefined ? Math.pow(clamp(Math.sin(a) * 1.08), P.press) : Math.abs(Math.sin(a + (P.angle * Math.PI) / 180))), l.up, step, unit * (P.angle === undefined ? 0.13 : 0.03));
@@ -46,6 +47,8 @@ export const stroke = (l: Line, pen: PenName, weight: number, unit: number, dryB
     if (pen === "brush") v *= 1.12 - 0.24 * clamp(speed[i]! - 0.4);
     if (pen === "round") v = 0.92 + 0.16 * p - 0.1 * clamp(speed[i]! - 0.6);
     const e = clamp(ends[i]! / (weight * 0.9) + 0.02);
+    // a dot: set down, not drawn
+    if (whole[i]! < weight * 0.9) return weight * 1.12;
     return Math.max(1.2, weight * v * (0.5 + 0.5 * Math.sqrt(e)));
   });
   const t = new Array<number>(n).fill(0);

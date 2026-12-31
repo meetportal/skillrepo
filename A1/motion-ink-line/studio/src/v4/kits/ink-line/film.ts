@@ -7,7 +7,8 @@ import type { Form } from "./shapes";
 export type Look = { paper: string; ink: string; dry: string; second?: string; secondDry?: string; hand: HandName; pen: PenName; weight?: number; drying?: number };
 type What = { write: string; draw?: undefined } | { draw: Form; write?: undefined };
 type Where = { waver?: number; x?: number; y?: number; size?: number; align?: "l" | "c" | "r"; s?: number; rot?: number; hand?: HandName; track?: number };
-export type Become = What & Where & { at: number; len?: number; how?: "glide" | "pull" | "thread"; curve?: Curve; weight?: number };
+export type Become = What & Where & { at: number; len?: number; how?: "glide" | "pull" | "thread"; curve?: Curve; weight?: number;
+  /** what turns into what: [share of the old line, share of the new line], one or more pairs, 0 to 1 along the way; `shareAt` finds them */ match?: [number, number][] };
 export type Mark = What & Where & {
   id: string; at: number; len?: number;
   /** first frame of each word, from the voice */ beats?: number[];
@@ -46,7 +47,7 @@ const outline = (w: What & Where, look: Look, label: string): { line: Line; part
     return { line: place(chain(...ws.map((q) => q.line)), x + dx * c, y + dx * s, 1, w.rot), parts, unit: (size * 100) / 220, weight: size * (hand === "caps" ? 0.075 : 0.07) };
   }
   const d = w.draw!, raw = typeof d === "string" ? fromPath(d, 2.4 / (w.s ?? 1)) : through(d.map((p) => (Array.isArray(p) ? { x: p[0], y: p[1] } : p) as Knot), 2.4 / (w.s ?? 1));
-  const line = place(raw, x, y, w.s, w.rot), [a, b, e, g] = boxOf(line), size = Math.hypot(e - a, g - b), amp = (w.waver ?? 1) * clamp(size * 0.006, 0.8, 4.5) * (typeof d === "string" ? 1 : 0.3), wl = clamp(size * 0.5, 90, 420);
+  const line = place(raw, x, y, w.s, w.rot), [a, b, e, g] = boxOf(line), size = Math.hypot(e - a, g - b), amp = (w.waver ?? 1) * size * 0.0062 * (typeof d === "string" ? 1 : 0.3), wl = Math.max(size * 1.7, 260);
   // a hand is never quite straight: a slow, small drift across the line, none where it begins
   if (amp > 0) { let d = 0; const X = line.x.slice(), Y = line.y.slice(); for (let i = 1; i < X.length; i++) { d += Math.hypot(X[i]! - X[i - 1]!, Y[i]! - Y[i - 1]!); const q = Math.min(1, d / wl), n = (Math.sin((d / wl) * 6.28 + a) * 0.6 + Math.sin((d / wl) * 2.9 + 1.3 + b) * 0.8) * amp * q, m = (Math.sin((d / wl) * 4.7 + 2) * 0.7 + Math.sin((d / wl) * 2.1 + e)) * amp * 0.7 * q; line.x[i] = X[i]! + n; line.y[i] = Y[i]! + m; } }
   return { line, parts: [], unit: clamp(Math.hypot(e - a, g - b) / 6, 24, 160), weight: 14 };
@@ -95,16 +96,17 @@ export const ready = (film: Film, id: string): Ready => {
 export const endOf = (film: Film, id: string): [number, number] => { const l = ready(film, id).line; return [l.x[l.x.length - 1]!, l.y[l.y.length - 1]!]; };
 
 /** Same number of samples at even distance, the way through the air counted, for turning one line into another. */
-const even = (s: Stroke, n: number) => {
+const even = (s: Stroke, n: number, marks: [number, number][] = []) => {
   const c = [0]; for (let i = 1; i < s.x.length; i++) c.push(c[i - 1]! + Math.hypot(s.x[i]! - s.x[i - 1]!, s.y[i]! - s.y[i - 1]!));
+  const all = [[0, 0], ...marks, [1, 1]] as [number, number][], bend = (u: number) => { for (let q = 1; q < all.length; q++) if (u <= all[q]![0]) return mix(all[q - 1]![1], all[q]![1], (u - all[q - 1]![0]) / (all[q]![0] - all[q - 1]![0] || 1)); return 1; };
   const L = c[c.length - 1]! || 1, x: number[] = [], y: number[] = [], w: number[] = [];
-  for (let k = 0, i = 1; k < n; k++) { const d = (L * k) / (n - 1); while (i < c.length - 1 && c[i]! < d) i++; const u = clamp((d - c[i - 1]!) / (c[i]! - c[i - 1]! || 1)); x.push(mix(s.x[i - 1]!, s.x[i]!, u)); y.push(mix(s.y[i - 1]!, s.y[i]!, u)); w.push(s.up[i] && u > 0.02 && u < 0.98 ? 0 : mix(s.w[i - 1]!, s.w[i]!, u)); }
+  for (let k = 0, i = 1; k < n; k++) { const d = L * bend(k / (n - 1)); while (i < c.length - 1 && c[i]! < d) i++; const u = clamp((d - c[i - 1]!) / (c[i]! - c[i - 1]! || 1)); x.push(mix(s.x[i - 1]!, s.x[i]!, u)); y.push(mix(s.y[i - 1]!, s.y[i]!, u)); w.push(s.up[i] && u > 0.02 && u < 0.98 ? 0 : mix(s.w[i - 1]!, s.w[i]!, u)); }
   return { x, y, w, L };
 };
 /** Moving mean along the line, for a thread without knees. */
 const calmed = (v: number[], r: number) => { if (r < 1) return v; let o = v; for (let k = 0; k < 2; k++) { const s = [0]; o.forEach((q, i) => s.push(s[i]! + q)); const n = o.length; o = o.map((_, i) => { const m = Math.min(r, i, n - 1 - i); return (s[i + m + 1]! - s[i - m]!) / (2 * m + 1); }); } return o; };
 const morph = (a: ReturnType<typeof even>, b: ReturnType<typeof even>, t: number, how: "glide" | "pull" | "thread") => {
-  const n = a.x.length, w = a.w.map((v, i) => { const q = mix(v, b.w[i]!, t); return v < 0.1 || b.w[i]! < 0.1 ? Math.max(q, Math.sin(Math.PI * t) * 5) : q; });
+  const n = a.x.length, w = a.w.map((v, i) => { const air = v < 0.1 || b.w[i]! < 0.1; if (air && how === "glide") return v * Math.pow(1 - t, 5) + b.w[i]! * Math.pow(t, 3); const q = mix(v, b.w[i]!, t); return air ? Math.max(q, Math.sin(Math.PI * t) * 5) : q; });
   if (how === "glide") return { x: a.x.map((v, i) => mix(v, b.x[i]!, t)), y: a.y.map((v, i) => mix(v, b.y[i]!, t)), w };
   const ha = [0], hb = [0], un = (p: number[], q: number[], o: number[]) => { for (let i = 1; i < n; i++) { let h = Math.atan2(q[i]! - q[i - 1]!, p[i]! - p[i - 1]!); const l = i > 1 ? o[i - 1]! : 0; while (h - l > Math.PI) h -= 2 * Math.PI; while (h - l < -Math.PI) h += 2 * Math.PI; o[i] = h; } };
   un(a.x, a.y, ha); un(b.x, b.y, hb);
@@ -116,7 +118,13 @@ const morph = (a: ReturnType<typeof even>, b: ReturnType<typeof even>, t: number
   return { x: calmed(x.map((v) => v + dx), r), y: calmed(y.map((v) => v + dy), r), w };
 };
 const evens = new WeakMap<object, ReturnType<typeof even>>();
-const evenOf = (key: object, s: () => Stroke, n = 1400) => { let e = evens.get(key); if (!e) evens.set(key, (e = even(s(), n))); return e; };
+const evenOf = (key: object, s: () => Stroke, marks?: [number, number][], n = 1400) => { let e = evens.get(key); if (!e) evens.set(key, (e = even(s(), n, marks))); return e; };
+/** Share of the way (0 to 1), for `match`: at which a text has written its first `n` letters, or at which a form passes the upright line x = `n` for the last time. */
+export const shareAt = (what: What & Where, look: Look, n: number) => {
+  const way = (l: Line) => { let d = 0; return l.x.map((v, i) => (d += i ? Math.hypot(v - l.x[i - 1]!, l.y[i]! - l.y[i - 1]!) : 0)); }, l = outline(what, look, "shareAt").line, c = way(l), all = c[c.length - 1]!;
+  if (what.write !== undefined) { const p = way(outline({ ...what, write: what.write.slice(0, n) } as What & Where, look, "shareAt").line); return clamp(p[p.length - 1]! / all); }
+  let hit = 0; l.x.forEach((v, i) => { if (v <= n) hit = i; }); return c[hit]! / all;
+};
 export type Seen = { x: number[]; y: number[]; w: number[]; up: boolean[]; /** frames since written */ age: number[]; slow: number[]; dry: number[]; h: number[]; from: number; to: number };
 /** What there is of a mark in frame f, before move and camera. null: nothing. */
 export const seen = (film: Film, id: string, f: number): Seen | null => {
@@ -126,7 +134,7 @@ export const seen = (film: Film, id: string, f: number): Seen | null => {
   if (turned.length) {
     const list = m.becomes!, k = turned.length - 1, b = list[k]!, len = b.len ?? 26;
     const target = (q: Become) => () => { const o = outline(q, film.look, `mark "${id}", becomes at ${q.at}`); return stroke(o.line, m.pen ?? (q.draw !== undefined && /point|broad/.test(film.look.pen) ? "line" : film.look.pen), q.weight ?? m.weight ?? film.look.weight ?? o.weight, o.unit, 0); };
-    const A = k ? evenOf(list[k - 1]!, target(list[k - 1]!)) : evenOf(m, () => s), B = evenOf(b, target(b)), t = (CURVES[b.curve ?? (b.how === "pull" ? "hand" : "glide")])(f, b.at, len);
+    const A = k ? evenOf(list[k - 1]!, target(list[k - 1]!), list[k - 1]!.match) : evenOf(m, () => s), B = evenOf(b, target(b), b.match), t = (CURVES[b.curve ?? (b.how === "pull" ? "hand" : "glide")])(f, b.at, len);
     if (t >= 1) { const e = target(b)(), q = e.x.length; return cut({ ...e, age: new Array(q).fill(f - b.at - len * 0.6), from: 0, to: q - 1 }, m, f, e.t); }
     const q = morph(A, B, t, b.how ?? "glide"), c = q.x.length, h = q.x.map((_, i) => { const j = Math.max(1, i); return Math.atan2(q.y[j]! - q.y[j - 1]!, q.x[j]! - q.x[j - 1]!); });
     return { ...q, up: q.w.map((v, i) => i > 0 && v < 0.4), h, age: new Array(c).fill(mix(30, 6, Math.sin(Math.PI * t))), slow: new Array(c).fill(0.4), dry: new Array(c).fill(0), from: 0, to: c - 1 };
