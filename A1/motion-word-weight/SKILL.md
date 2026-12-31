@@ -205,6 +205,7 @@ const [x, y, rot] = poseOf(motion, "work", f);                                  
 
 - `weigh.ts` prints how far each `rest` had to be corrected. Under 26 px and 4 degrees nobody sees it. More is a FAULT: move the start, not the rest.
 - **A beam will not shed its load.** Friction holds up to about `atan(sqrt(grip * 0.75))`: 0.05 slides at 11 degrees, 0.3 at 25, 0.7 at 36. Lower `grip` on the frame it should go, set `stiff` near 0, open `limit`.
+- **A beam shall come level.** Load times distance from the post, equal on both sides; trim one `load` by the tilt that `weigh.ts` prints. `limit: 9`, `calm: 0.9`, `grip: 0.9`, `solid: "box"` keep the words on it (starter).
 - **It comes too early or late.** Shift the act that lets it go by the difference in the report. Falls add up: fix the first contact first, later ones move with it.
 - **Everything hops when something heavy lands.** `limit: 0.5` until then, beam `weight: 5`.
 - **What falls out of the frame is not seen.** Read x of the splash in `motion.json` (`hits`) and send the camera there before.

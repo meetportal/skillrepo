@@ -7,8 +7,8 @@ export const film: Film = {
   look: { ground: "#E9D9C3", ink: "#3B2A24", support: "#3B2A24", accent: "#C4512D", paper: "#FBF4E8", font: "gabarito", wght: 900 },
   bodies: [
     // a beam that weighs
-    { id: "books", say: "BOOKS", size: 150, x: 330, on: "beam", weight: 2, drop: { land: 12, from: 420 } },
-    { id: "plants", say: "PLANTS", size: 110, x: 775, on: "beam", color: "accent", weight: 4.5, drop: { land: 56, from: 900 }, acts: [{ at: 116, rest: { on: "beam" } }] },
+    { id: "books", say: "BOOKS", solid: "box", grip: 0.9, size: 150, x: 330, on: "beam", load: 2, drop: { land: 12, from: 420 } },
+    { id: "plants", say: "PLANTS", solid: "box", grip: 0.9, size: 110, x: 775, on: "beam", color: "accent", load: 1.56, drop: { land: 56, from: 900 }, acts: [{ at: 122, rest: { on: "beam" } }] },
     // a word on two cords that is let down, then cut
     { id: "lamp", say: "LAMP", size: 230, x: 1720, y: 700, acts: [{ at: 246, rest: { x: 1720, on: "shelf" } }] },
     // small things in a bowl
@@ -19,7 +19,7 @@ export const film: Film = {
     { id: "home", say: "HOME", size: 290, x: 3930, y: 980, weight: 0.45, drop: { land: 400, from: 900 }, acts: [{ at: 480, rest: {} }] },
   ],
   supports: [
-    { kind: "beam", id: "beam", x: 540, y: 860, w: 900, h: 26, foot: { h: 150 }, limit: 14, stiff: 0.8 },
+    { kind: "beam", id: "beam", x: 540, y: 860, w: 900, h: 26, foot: { h: 150 }, limit: 9, stiff: 0.8, calm: 0.9 },
     { kind: "cord", id: "left", from: { above: -300 }, body: "lamp", at: "l", acts: [{ at: 158, pay: 300, len: 34 }, { at: 214, cut: true }] },
     { kind: "cord", id: "right", from: { above: -300 }, body: "lamp", at: "r", acts: [{ at: 158, pay: 300, len: 34 }, { at: 214, cut: true }] },
     { kind: "ledge", id: "shelf", x: 1720, y: 1200, w: 780, h: 26 },
