@@ -127,6 +127,8 @@ const CordLine: FC<{ film: Film; motion: Motion; c: Cord; f: number }> = ({ film
   const from: P2 = Array.isArray(c.from) || "above" in c.from ? [poseOf(motion, c.id, f)[0], poseOf(motion, c.id, f)[1]] : (() => { const q = c.from, d = all.find((k) => k.id === q.body) ?? film.supports.find((k) => k.id === q.body)!, p = poseOf(motion, q.body, f), r = turn(footAt(film, d, q.at), p[2]); return [p[0] + r[0], p[1] + r[1]] as P2; })();
   const cut = t.end ?? Infinity, g = Math.min(f, cut), p = poseOf(motion, c.body, g), k = turn(tieAt(film, b, c.at), p[2]), to: P2 = [p[0] + k[0], p[1] + k[1]], line = c.line ?? 5, col = supportColor(film, c);
   if (f >= cut + 10) return null;
+  // loose between two things that lie on each other: nothing to see
+  if (!Array.isArray(c.from) && "body" in c.from && Math.hypot(to[0] - from[0], to[1] - from[1]) < 14) return null;
   if (f >= cut) { const u = soft(f, cut, 9); return <path d={`M${from.join(" ")}L${mix(to[0], from[0], u)} ${mix(to[1], from[1], u)}`} stroke={col} strokeWidth={line} strokeLinecap="round" />; }
   const far = Math.hypot(to[0] - from[0], to[1] - from[1]), slack = Math.max(0, poseOf(motion, c.id, f)[2] - far);
   const sag = Math.sqrt(slack * far) * 0.6;
