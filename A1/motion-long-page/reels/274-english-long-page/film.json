@@ -1,7 +1,7 @@
 {
  "id": "274-english-long-page",
  "frames": 825,
- "rest_from": 748,
+ "rest_from": 742,
  "grounds": [
   [
    "#F3E4BE",
@@ -11,25 +11,25 @@
  "texts": [
   {
    "say": "Cold email advice",
-   "in": 22,
+   "in": 14,
    "out": 81,
    "box": [
     93,
-    408,
+    418,
     597,
-    438
+    447
    ],
    "size": 51
   },
   {
    "say": "Words, words, words. *",
-   "in": 22,
+   "in": 14,
    "out": 81,
    "box": [
     90,
-    504,
+    513,
     990,
-    1192
+    1182
    ],
    "size": 309,
    "last": 66
@@ -160,30 +160,30 @@
    "size": 352
   },
   {
-   "say": "you@ get yourbrand.co",
-   "in": 482,
+   "say": "A quiet one, made for this.",
+   "in": 500,
    "out": 549,
    "box": [
-    111,
-    1104,
-    916,
-    1153
+    88,
+    574,
+    578,
+    734
    ],
-   "size": 87,
-   "last": 508
+   "size": 84,
+   "last": 541
   },
   {
-   "say": "A quiet one, made for this.",
-   "in": 491,
+   "say": "you@ get yourbrand.co",
+   "in": 500,
    "out": 549,
    "box": [
-    110,
-    808,
-    550,
-    952
+    90,
+    902,
+    985,
+    958
    ],
-   "size": 76,
-   "last": 541
+   "size": 96,
+   "last": 508
   },
   {
    "say": "Warmed up before it says anything.",
@@ -200,52 +200,52 @@
   },
   {
    "say": "At last, a poster",
-   "in": 636,
-   "out": 673,
+   "in": 633,
+   "out": 680,
    "box": [
     90,
-    274,
+    278,
     558,
-    303
+    308
    ],
    "size": 51
   },
   {
    "say": "Then write whatever you like.",
-   "in": 637,
-   "out": 673,
+   "in": 634,
+   "out": 680,
    "box": [
-    140,
-    1186,
-    744,
-    1299
+    148,
+    1166,
+    766,
+    1294
    ],
-   "size": 68,
+   "size": 78,
    "last": 659
   },
   {
    "say": "Set up by",
-   "in": 694,
+   "in": 700,
    "out": 825,
    "box": [
     92,
-    274,
+    271,
     314,
-    300
+    297
    ],
    "size": 47
   },
   {
    "say": "Mailinfra",
-   "in": 694,
+   "in": 700,
    "out": 825,
    "box": [
     90,
-    361,
-    704,
-    459
+    360,
+    633,
+    446
    ],
-   "size": 170
+   "size": 151
   },
   {
    "say": "Start free at mailinfra.co",
@@ -253,24 +253,24 @@
    "out": 825,
    "box": [
     94,
-    530,
+    518,
     977,
-    580
+    567
    ],
    "size": 87,
-   "last": 717
+   "last": 719
   },
   {
    "say": "Only pay when it works.",
-   "in": 744,
+   "in": 739,
    "out": 825,
    "box": [
-    243,
-    748,
-    969,
-    1259
+    201,
+    739,
+    960,
+    1275
    ],
-   "size": 211,
+   "size": 220,
    "last": 797
   }
  ],
@@ -344,13 +344,13 @@
  ],
  "sounds": [
   {
-   "f": 11,
+   "f": 7,
    "s": "crease",
    "note": "D4",
    "db": -23
   },
   {
-   "f": 32,
+   "f": 23,
    "s": "crease",
    "note": "F#4",
    "db": -23
@@ -576,7 +576,7 @@
    "db": -23
   },
   {
-   "f": 630,
+   "f": 628,
    "s": "crease",
    "note": "D4",
    "db": -22
@@ -600,7 +600,7 @@
    "db": -17
   },
   {
-   "f": 674,
+   "f": 680,
    "s": "sheet",
    "len": 22,
    "db": -29
@@ -618,37 +618,37 @@
    "db": -30
   },
   {
-   "f": 694,
+   "f": 700,
    "s": "pluck",
    "note": "A5",
    "db": -26
   },
   {
-   "f": 711,
+   "f": 717,
    "s": "thud",
    "note": "D3",
    "db": -18
   },
   {
-   "f": 712,
+   "f": 718,
    "s": "pluck",
    "note": "D5",
    "db": -24
   },
   {
-   "f": 745,
+   "f": 741,
    "s": "crease",
    "note": "D4",
    "db": -25
   },
   {
-   "f": 749,
+   "f": 746,
    "s": "crease",
    "note": "F#4",
    "db": -26
   },
   {
-   "f": 753,
+   "f": 751,
    "s": "crease",
    "note": "A4",
    "db": -26

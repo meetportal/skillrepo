@@ -43,6 +43,10 @@ export const Page = ({ film, f, children, under, blur = 0.32 }: { film: Film; f:
             if (!seen(q.x, q.y, q.x + q.w, q.y + q.h) || q.drawn <= 0) return null;
             if (q.kind === "rule") return rect({ ...q, w: q.w * q.drawn }, `f${i}`);
             if (q.kind === "band") return rect({ ...q, y: q.up ? q.y + q.h * (1 - q.drawn) : q.y, h: q.h * q.drawn }, `f${i}`);
+            if (q.kind === "dots") {
+              const all = q.runs!.flatMap((v) => Array.from({ length: Math.round((v.x1 - v.x0) / q.step!) + 1 }, (_, n) => [v.x0 + n * q.step!, v.y] as const));
+              return <g key={`f${i}`} fill={q.color}>{all.map(([x, y], n) => { const e = clamp(q.drawn * all.length - n); return e > 0 && seen(x, y, x, y) ? <circle key={n} cx={x} cy={y} r={(q.line! / 2) * (0.5 + 0.5 * e)} /> : null; })}</g>;
+            }
             return q.line ? <path key={`f${i}`} d={q.d} transform={`translate(${q.x} ${q.y}) scale(${q.s})`} fill="none" stroke={q.color} strokeWidth={q.line} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={q.drawn < 1 ? `${q.drawn} 2` : undefined} /> : <path key={`f${i}`} d={q.d} transform={`translate(${q.x} ${q.y}) scale(${q.s})`} fill={q.color} opacity={q.drawn} />;
           })}
           {under}
