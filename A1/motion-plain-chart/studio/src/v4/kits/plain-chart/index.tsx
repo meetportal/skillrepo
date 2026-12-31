@@ -42,13 +42,14 @@ export const Areas: FC<P> = ({ film, f }) => <>{(film.lines ?? []).filter((l) =>
 const OneLine: FC<P & { l: Line }> = ({ film, f, l }) => {
   const w = l.width ?? 11, ink = tintAt(film, l, f), end = drawnTo(l, f), start = erasedTo(l, f);
   const gone = l.out === undefined ? 1 : 1 - leave(f, l.out, 8); if (end <= start || gone <= 0) return null;
+  const head = !l.headOn ? 1 : Math.max(...l.headOn.map(([a, b]) => (a > 0 ? soft(f, a, 7) : 1) * (1 - leave(f, b - 5, 5))));
   const all = lineAt(film, f, l.name), tip = all[all.length - 1]!, base = { fill: "none", strokeWidth: w, strokeLinejoin: "round", strokeLinecap: l.dash ? "butt" : "round", strokeDasharray: l.dash ? `${l.dash} ${l.dash * 0.8}` : undefined } as const;
   const bright = l.recent === undefined ? null : (film.turns ?? []).some((t) => t.of === l.name && f >= t.at) ? all.slice(-Math.ceil((all.length * Math.min(l.recent, end - start)) / (end - start))) : lineAt(film, f, l.name, end - l.recent);
   return (
     <g opacity={gone}>
       {w > 0 ? <path d={pathOf(all)} {...base} stroke={bright ? colorOf(film, l.past, "quiet") : ink} /> : null}
       {w > 0 && bright && bright.length > 1 ? <path d={pathOf(bright)} {...base} stroke={ink} /> : null}
-      {l.head ? <circle cx={tip[0]} cy={tip[1]} r={l.head} fill={ink} /> : null}
+      {l.head && head > 0.02 ? <circle cx={tip[0]} cy={tip[1]} r={l.head * head} fill={ink} /> : null}
     </g>
   );
 };
@@ -72,7 +73,7 @@ export const Dots: FC<P & { over?: boolean }> = ({ film, f, over = false }) => {
   const s = scaleAt(film, f);
   return <>{(film.dots ?? []).filter((d) => !!d.over === over).flatMap((d: DotsData, i) => {
     const pts: XY[] = d.on ? (d.xs ?? []).map((x) => [x, valueOf(lineOf(film, d.on!), x)]) : (d.data ?? []).map((q) => [q[0], q[1]]), c = tintAt(film, d, f, "accent"), gone = d.out === undefined ? 1 : 1 - leave(f, d.out, 7);
-    return pts.map((q, k) => { const at = d.frames?.[k] ?? (d.in ?? -99) + k * (d.step ?? 3), r = (d.r ?? 16) * soft(f, at, 8) * gone; return r > 0.3 && f >= at ? <circle key={`${i}-${k}`} cx={s.px(q[0])} cy={s.py(q[1])} r={d.ring ? r - d.ring / 2 : r} fill={d.ring ? "none" : c} stroke={d.ring ? c : "none"} strokeWidth={d.ring} /> : null; });
+    return pts.map((q, k) => { const at = d.frames?.[k] ?? (d.in ?? -99) + k * (d.step ?? 3); let R = d.r ?? 16; for (const g of d.go ?? []) { const t = g.len === 0 ? (f >= g.at ? 1 : 0) : CURVES[g.curve ?? "glide"](f, g.at, g.len ?? 20); q = [mix(q[0], g.x ?? q[0], t), mix(q[1], g.y ?? q[1], t)]; R = mix(R, g.r ?? R, t); } const r = R * soft(f, at, 8) * gone; return r > 0.3 && f >= at ? <circle key={`${i}-${k}`} cx={s.px(q[0])} cy={s.py(q[1])} r={d.ring ? r - d.ring / 2 : r} fill={d.ring ? "none" : c} stroke={d.ring ? c : "none"} strokeWidth={d.ring} /> : null; });
   })}</>;
 };
 

@@ -47,7 +47,7 @@ for (const b of bars) {
 }
 for (const g of new Set(bars.map((b) => b.same).filter(Boolean))) {
   const parts = bars.filter((b) => b.same === g), sum = F.map((f) => parts.reduce((a, b) => { const q = barAt(film, f, b.name); return a + (q.seen ? barData(film, f, b).v * barData(film, f, b).w : 0); }, 0)), at = parts[0]!.show?.[0] ?? 0, whole = sum[at + 1]!;
-  const lost = F.find((f) => f > at + 1 && Math.abs(sum[f]! - whole) > whole * 0.02 && !parts.some((p) => turns.some((t) => t.of === p.name && f >= t.at && ("box" in t.to))) && !parts.some((p) => p.out !== undefined && f >= p.out) && !turns.some((t) => parts.some((p) => p.name === t.of) && "v" in t.to && t.to.v === 0 && f >= t.at));
+  const lost = F.find((f) => f > at + 1 && Math.abs(sum[f]! - whole) > whole * 0.02 && !parts.some((p) => turns.some((t) => t.of === p.name && f >= t.at && ("box" in t.to))) && !parts.some((p) => (p.out !== undefined && f >= p.out) || (p.show && f >= p.show[1])) && !turns.some((t) => parts.some((p) => p.name === t.of) && "v" in t.to && t.to.v === 0 && f >= t.at));
   if (lost !== undefined) fault.push(`the pieces of "${g}" are ${Math.round((100 * sum[lost]!) / whole)} % of it at frame ${lost}: v times w of a piece must stay the same, and all pieces move in the same frames`);
 }
 // 3. lines: the head can be seen while it draws, lines keep apart from words

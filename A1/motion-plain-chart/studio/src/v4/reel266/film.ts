@@ -1,3 +1,4 @@
+import { hand } from "../kits/plain-chart/ease";
 import { Bar, Film, Turn, cut, units } from "../kits/plain-chart/film";
 
 /** Slow is the strategy. One reputation, drawn from its first day to a reply; x is time, y is trust. Frames of the voice from tools/voice_onsets.py. */
@@ -5,9 +6,11 @@ const T = { rep: 48, never: 82, good: 136, one: 211, that: 288, spread: 341, acr
 const FLOOR = -16;
 const blast: Bar = { name: "blast", x: 9.8, v: 10, w: 5.1, color: "accent", in: 208, len: 52, curve: "hand" };
 const LOW = { x: 17.1, base: FLOOR, w: 8.6, v: 51 / 8.6 };                              // where it comes down: wider and lower, the same amount
-const at = [0, 1, 2, 3, 4].map((i) => 13.2 + i * 1.95), W = 1.5, V = (10 * 5.1) / 5 / W;       // five pieces, same sum
-const DAYS = [1, 1, 1, 2, 2, 3, 3, 4, 4, 5];                                             // a little more each day
-const tops = [1.5, 2.6, 3.7, 4.8, 5.9];
+const W = 1.6, V = (10 * 5.1) / 5 / W, at = [0, 1, 2, 3, 4].map((i) => 12.39 + 0.35 + W / 2 + i * (W + 0.35));       // five pieces, same sum
+const DAYS = [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5];                                             // a little more each day
+const TOP = 1260 - (FLOOR + V + 16 + 86 / 96) * 96;                                       // the five tops in pixels, when they stand close
+/** A day appears when the land has reached it: the first ten in the still picture, the others while time goes on. */
+const dayIn = (i: number) => { if (i < 10) return 620 + i * 5; const x = 90.31 + i * 0.985; for (let f = 640; f < 812; f++) if (90 + (x - 90 - 12 * hand(f, 640, 172)) * 90 < 980) return f; return 806; };
 
 export const film: Film = {
   id: "266-english-plain-chart", frames: T.end,
@@ -21,29 +24,30 @@ export const film: Film = {
     { at: 266, x: [11.5, 21.5], len: 26, curve: "hand" },
     { at: 268, y: [-17.25, -7.25], len: 22, curve: "fall" },
     { at: 290, y: [-16 - 86 / 96, -6 - 86 / 96], len: 10, curve: "soft" },
-    { at: 456, x: [10.5, 90], y: [-20.5, 16], len: 36, curve: "hand" },
+    { at: 466, x: [10.5, 90], y: [-20.5, 16], len: 34, curve: "hand" },
     { at: 574, x: [90, 100], y: [8 - 250 / 96, 18 - 250 / 96], len: 32, curve: "hand" },
+    { at: 640, x: [102, 112], len: 172, curve: "hand" },
   ],
-  axis: { x: { line: false }, y: { rules: true, side: "high", words: [[8, "inbox"], [1, "spam"], [-12, "blocked", [262, 332]], [-12, "blocked", [476, 584]]] }, in: 88, out: 574 },
+  axis: { x: { line: false }, y: { rules: true, side: "high", words: [[8, "inbox", [88, 582]], [1, "spam"], [-12, "blocked", [262, 326]], [-12, "blocked", [476, 584]]] }, in: 88, out: 574 },
   lines: [
-    { name: "main", data: [[-14, 2 + 58 / 96], [2.6, 2 + 58 / 96], [3.6, 3.0], [5.0, 3.05], [6.0, 3.6], [7.4, 3.7], [12.35, 3.7, "straight"], [12.39, FLOOR, "straight"], [140, FLOOR, "straight"]], area: "ink", width: 0, color: "accent", head: 20,
+    { name: "main", data: [[-14, 2 + 58 / 96], [2.6, 2 + 58 / 96], [3.6, 3.0], [5.0, 3.05], [6.0, 3.6], [7.4, 3.7], [12.35, 3.7, "straight"], [12.39, FLOOR, "straight"], [140, FLOOR, "straight"]], area: "ink", width: 0, color: "accent", head: 20, headOn: [[0, 236], [268, 900]],
       erase: [{ at: 74, to: 0.3, len: 22, curve: "hand" }], draw: [{ at: 0, to: -8.6, len: 0 }, { at: 0, to: 0.3, len: 46, curve: "glide" }, { at: 128, to: 2.5, len: 14, curve: "soft" }, { at: 140, to: 7.2, len: 56 }, { at: 200, to: 12.35, len: 60 }, { at: 266, to: 12.39, len: 22, curve: "fall" }, { at: 288, to: 140, len: 60, curve: "soft" }] },
-    { name: "slow", data: [[12.45, -15.4], [22, -11.2], [40, -4.6], [56, 1.8], [72, 8], [90, 8], [99.92, 8], [100.42, 8.95], [104, 9]], area: "ink", width: 0, color: "accent", head: 20,
-      draw: [{ at: 0, to: 23, len: 0 }, { at: 470, to: 72, len: 87, curve: "glide" }, { at: 574, to: 99.92, len: 32, curve: "hand" }, { at: 804, to: 100.42, len: 24, curve: "hand" }] },
+    { name: "slow", data: [[6, -15.95], [12.45, -15.4], [22, -11.2], [40, -4.6], [56, 1.8], [72, 8], [90, 8], [100.4, 8], [101.2, 8.55], [102, 9.75], [103.6, 11.4], [106, 12.85], [109, 13.85], [112.44, 14.25], [114, 14.3]], area: "ink", width: 0, color: "accent", head: 20, headOn: [[478, 590], [700, 900]],
+      draw: [{ at: 0, to: 23, len: 0 }, { at: 470, to: 72, len: 87, curve: "glide" }, { at: 576, to: 101.4, len: 30, curve: "hand" }, { at: 640, to: 112.44, len: 172, curve: "hand" }] },
   ],
   bars: [
     ...[3.1, 4.4, 5.6].map((x, i): Bar => ({ name: `good${i}`, x, v: 0.9, w: 0.5, color: "accent", in: [147, 160, 173][i], len: 12, out: 262 })),
-    ...cut(blast, 5, 362, { ...LOW, way: "upright" }).map((b, i) => (i ? b : { ...b, show: [0, 362] as [number, number] })),
-    ...at.map((x, i): Bar => ({ name: `trust${i}`, x, v: tops[i]!, w: W + 0.02, base: FLOOR, color: "ink", in: T.warm + i * 7, len: 46, curve: "hand", over: true, out: 474 })),
-    ...units("day", DAYS, { x0: 90.31, step: 0.985, base: -0.2, size: [0.62, 56 / 96], gap: 32 / 96, at: 634, every: 17, rise: 3, color: "accent" }),
+    ...cut(blast, 5, 362, { ...LOW, way: "upright" }).map((b, i) => ({ ...b, show: (i ? [362, 460] : [0, 362]) as [number, number] })),
+    ...at.map((x, i): Bar => ({ name: `trust${i}`, x, v: V, w: W + 0.02, base: FLOOR, color: "ink", in: T.warm + i * 6, len: 32, curve: "hand", over: true, show: [0, 468] })),
+    ...DAYS.flatMap((n, i) => units(`day${i}-`, [n], { x0: 90.31 + i * 0.985, base: -0.2, size: [0.62, 56 / 96], gap: 32 / 96, at: dayIn(i), rise: 3, color: "accent" })),
   ],
   turns: [
-    { at: 326, of: "blast", to: LOW, len: 13, curve: "fall" },
+    { at: 330, of: "blast", to: LOW, len: 12, curve: "fall" },
     ...at.map((x, i): Turn => ({ at: 364, of: `blast-${i}`, to: { x, base: FLOOR, w: W, v: V }, len: 24, curve: "glide" })),
-    ...at.map((x, i): Turn => ({ at: T.warm + i * 7, of: `blast-${i}`, to: { v: 0 }, len: 46, curve: "hand" })),
-    { at: 0, of: "slow", to: { rule: [90, 1990, 1080, 1990] }, len: 0 }, { at: 448, of: "slow", to: { data: true }, len: 24, curve: "hand" },
+    ...at.map((x, i): Turn => ({ at: 456, of: `trust${i}`, to: { w: 2.3 }, len: 11, curve: "hand" })),
+    { at: 0, of: "slow", to: { rule: [90, 1990, 1080, 1990] }, len: 0 }, { at: 468, of: "slow", to: { rule: [0, TOP, 1125, TOP] }, len: 0 }, { at: 469, of: "slow", to: { data: true }, len: 30, curve: "hand" },
   ],
-  dots: [{ data: [[72, 8]], r: 46, in: T.reply, over: true, out: 578 }],
+  dots: [{ data: [[97, 8]], r: 26, in: 520, over: true, out: 577, go: [{ at: 536, x: 72, len: 22 }, { at: 556, r: 50, len: 8, curve: "soft" }, { at: 566, r: 20, len: 11, curve: "hand" }] }],
   says: [
     { say: "Every domain", x: 90, y: 560, size: 145, align: "l", out: 84 },
     { say: "has a", x: 90, y: 740, size: 145, align: "l", in: 33, out: 84 },
@@ -52,17 +56,19 @@ export const film: Film = {
     { say: "a drawing, not a measurement", x: 90, y: 1236, size: 44, align: "l", in: 84, out: 131, note: true },
     { say: "Good mail,\nand it climbs\na little.", x: 90, y: 620, size: 104, align: "l", words: [136, 144, 166, 173, 176, 184, 187], last: 187, out: 210 },
     { say: "One\nbig\ncold\nblast", within: "blast", clip: true, x: 34, y: 150, size: 158, lead: 1.02, align: "l", last: 250, how: "cut", out: 288 },
-    { say: "That.", at: [12.98, FLOOR], x: 0, y: 0, size: 306, align: "l", in: 262, how: "cut", out: 333, flip: { by: "main", color: "ground" } },
+    { say: "That.", at: [12.98, FLOOR], x: 0, y: 0, size: 306, align: "l", in: 262, how: "cut", out: 326, flip: { by: "main", color: "ground" } },
     { say: "Spread it across\nsending domains.", x: 216, y: 380, size: 98, align: "l", words: [341, 352, 361, 374, 388], last: 388, out: 410 },
-    { say: "Let each one\nwarm up.", x: 216, y: 380, size: 98, align: "l", words: [408, 417, 426, 434, 442], last: 442, out: 460 },
-    { say: "Slow", along: "slow", from: 23.5, gap: 24, size: 222, track: 0.13, in: 474, out: 578 },
-    { say: "is the strategy.", x: 990, y: 1244, size: 92, align: "r", color: "warm", words: [488, 492, 498], out: 578 },
+    { say: "Let each one\nwarm up.", x: 216, y: 380, size: 98, align: "l", words: [408, 417, 426, 434, 442], last: 442, out: 464 },
+    { say: "Slow", along: "slow", from: 24, gap: 17, size: 236, track: 0.05, in: 486, out: 578 },
+    { say: "is the strategy.", x: 990, y: 1244, size: 92, align: "r", color: "warm", words: [490, 494, 499], out: 541 },
     { say: "Then a reply.", x: 90, y: 420, size: 128, align: "l", words: [542, 549, 557], last: 557, out: 578 },
     { say: "Mailinfra", x: 90, y: 1010, size: 202, align: "l", in: 603, flip: { by: "slow", color: "warm" } },
     { say: "manages it for you.", x: 90, y: 1130, size: 84, align: "l", color: "warm", words: [631, 644, 652, 659], last: 659, out: 680 },
-    { say: "Start free at mailinfra.co", x: 90, y: 1130, size: 76, align: "l", color: "warm", words: [679, 694, 707, 713] },
-    { say: "Only pay when it works.", x: 90, y: 1230, size: 76, align: "l", color: "warm", words: [757, 763, 768, 773, 777] },
+    { say: "Start free at mailinfra.co", x: 90, y: 1130, size: 75, align: "l", color: "warm", words: [679, 694, 707, 713] },
+    { say: "Only pay when it works.", x: 90, y: 1220, size: 62, align: "l", color: "warm", words: [757, 763, 768, 773, 777] },
+    { say: "answered", x: 90, y: 383, size: 46, wght: 500, track: -0.008, align: "l", in: 734 },
   ],
+  marks: [{ kind: "rule", from: [90, 410], to: [1030, 410], width: 2.4, in: 726, len: 30, color: "#8A8F73" }],
   rest_from: 757,
   bed: [
     { from: 0, to: 262, chord: ["D2", "A2", "F3"], db: -38, fall: 10 }, { from: 312, to: 412, chord: ["Bb1", "F2", "D3"], db: -39 },
@@ -72,9 +78,9 @@ export const film: Film = {
     { f: 2, s: "tick", note: "D4", db: -28 }, { f: 47, s: "pluck", note: "A3", db: -22 }, { f: 76, s: "air", len: 20, db: -30 }, { f: 92, s: "tick", note: "A4", db: -30 },
     { f: 147, s: "tap", note: "D4", db: -22 }, { f: 160, s: "tap", note: "E4", db: -22 }, { f: 173, s: "tap", note: "F4", db: -22 }, { f: 140, s: "trace", line: "main", len: 58, low: "D2", high: "A4", db: -30 },
     { f: 208, s: "stretch", note: "D2", to: "D3", len: 52, db: -22 }, { f: 266, s: "trace", line: "main", len: 22, low: "D2", high: "A4", db: -16 }, { f: 288, s: "deep", note: "D2", db: -9 },
-    { f: 324, s: "air", len: 14, db: -26 }, { f: 339, s: "deep", note: "Bb1", db: -11 }, { f: 362, s: "click", db: -18 }, ...[0, 1, 2, 3, 4].map((i) => ({ f: 380 + i * 2, s: "tap", note: ["D3", "F3", "G3", "A3", "D4"][i]!, db: -24 })),
-    ...[0, 1, 2, 3, 4].map((i) => ({ f: T.warm + i * 7, s: "stretch", note: ["G2", "Bb2", "D3", "F3", "G3"][i]!, to: ["A2", "C3", "E3", "G3", "A3"][i]!, len: 60, db: -31 })),
-    { f: 470, s: "trace", line: "slow", len: 87, low: "G2", high: "A4", db: -27 }, { f: 557, s: "glass", note: "A4", db: -15 }, { f: 563, s: "glass", note: "D5", db: -20 },
-    { f: 590, s: "air", len: 30, db: -28 }, { f: 606, s: "pluck", note: "D3", db: -18 }, { f: 618, s: "tap", note: "A3", db: -22 }, ...DAYS.flatMap((n, i) => Array.from({ length: n }, (_, k) => ({ f: 634 + i * 17 + k * 3, s: "tap", note: ["D3", "F#3", "A3", "D4", "F#4"][k]!, db: -25 - k, pan: -0.4 + i * 0.09 }))), { f: 757, s: "pluck", note: "A3", db: -24 }, { f: 812, s: "trace", line: "slow", len: 18, low: "G2", high: "D5", db: -28 }, { f: 828, s: "pluck", note: "D5", db: -24 },
+    { f: 328, s: "air", len: 14, db: -26 }, { f: 341, s: "deep", note: "Bb1", db: -11 }, { f: 362, s: "click", db: -18 }, ...[0, 1, 2, 3, 4].map((i) => ({ f: 380 + i * 2, s: "tap", note: ["D3", "F3", "G3", "A3", "D4"][i]!, db: -24 })),
+    ...[0, 1, 2, 3, 4].map((i) => ({ f: T.warm + i * 6, s: "stretch", note: ["G2", "Bb2", "D3", "F3", "G3"][i]!, to: ["A2", "C3", "E3", "G3", "A3"][i]!, len: 32, db: -30 })),
+    { f: 456, s: "thud", note: "D3", db: -24 }, { f: 468, s: "stretch", note: "G2", to: "D3", len: 34, db: -26 }, { f: 480, s: "trace", line: "slow", len: 76, low: "G2", high: "A4", db: -27 }, { f: 536, s: "air", len: 22, db: -28, pan: 0.5 }, { f: 557, s: "glass", note: "A4", db: -15 }, { f: 563, s: "glass", note: "D5", db: -20 },
+    { f: 590, s: "air", len: 30, db: -28 }, { f: 606, s: "pluck", note: "D3", db: -18 }, { f: 618, s: "tap", note: "A3", db: -22 }, ...DAYS.flatMap((n, i) => Array.from({ length: n }, (_, k) => ({ f: dayIn(i) + k * 3, s: "tap", note: ["D3", "F#3", "A3", "D4", "F#4"][k]!, db: -25 - k, pan: i < 10 ? -0.4 + i * 0.08 : 0.4 }))), { f: 757, s: "pluck", note: "A3", db: -24 }, { f: 690, s: "trace", line: "slow", len: 118, low: "D2", high: "D5", db: -29 }, { f: 806, s: "glass", note: "D5", db: -20 }, { f: 812, s: "glass", note: "A5", db: -26 },
   ],
 };
