@@ -107,7 +107,7 @@ const OneText: FC<{ film: Film; f: number; s: Say; tone?: string }> = ({ film, f
   }
   // every word that is not made of the line goes back into it the same way: down into it from above, up into it from below
   if (byeOf(s) && f >= s.out - byeOf(s) && (how === "spoken" || how === "ride" || how === "rise")) {
-    const l = lineAt(film, lineOf(film, s), f), mid = yAt(l, (b.box[0] + b.box[2]) / 2), above = (b.box[1] + b.box[3]) / 2 < mid, t = 1 - hereAt({ ...s, starts: undefined, in: -999 }, f), go = above ? mid - b.box[1] + 40 : mid - b.box[3] - 40, end = above ? -400 : 2400;
+    const l = lineAt(film, lineOf(film, s), f), mid = yAt(l, (b.box[0] + b.box[2]) / 2), above = (b.box[1] + b.box[3]) / 2 < mid, t = 1 - hereAt({ ...s, starts: undefined, in: -999 }, f), near = l.pts.filter((p) => p.x > b.box[0] && p.x < b.box[2]).map((p) => p.y), go = above ? Math.max(mid, ...near) - b.box[1] + 40 : Math.min(mid, ...near) - b.box[3] - 40, end = above ? -400 : 2400;
     return <><clipPath id={id}><path d={`${trace(l.pts)}L${n1(l.pts[N - 1]!.x)} ${end}L${n1(l.pts[0]!.x)} ${end}Z`} /></clipPath><g clipPath={`url(#${id})`}><g transform={`translate(0 ${n1(go * t)})`}><Letters b={b} /></g></g></>;
   }
   const lift = (g: Glyph) => { if (!s.hop) return 0; const l = lineAt(film, lineOf(film, s), f), x0 = g.gx + (g.x0 - g.x) * k, x1 = g.gx + (g.x1 - g.x) * k; let v = 0; for (const p of l.pts) if (p.bx > x0 && p.bx < x1) v = Math.min(v, p.ny * p.rip); return v * s.hop; };

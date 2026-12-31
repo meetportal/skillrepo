@@ -92,7 +92,7 @@
   {
    "say": "yourcompany.com",
    "in": 291,
-   "out": 315,
+   "out": 310,
    "box": [
     86,
     831,
@@ -192,14 +192,14 @@
   {
    "say": "Leave",
    "in": 590,
-   "out": 633,
+   "out": 635,
    "box": [
     86,
-    443,
-    446,
-    542
+    326,
+    877,
+    544
    ],
-   "size": 150
+   "size": 330
   },
   {
    "say": "yourcompany.com",
@@ -265,7 +265,7 @@
   },
   {
    "say": "This hour comes to you from",
-   "in": 747,
+   "in": 760,
    "out": 840,
    "box": [
     86,
