@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Render a film in three pieces side by side (one browser alone leaves most of the machine idle), join them, add the mix, write both copies.
 #   tools/flow_render.sh <entry.ts, from studio> <Comp> <frames> <reel id> <file name> [draft]
-# draft: half size, no copies. encode: only write the two copies again from the finished render. Needs REMOTION_BROWSER on machines without a downloadable browser. Finished pieces are kept until the film is joined.
+# draft: half size, no copies, a second file with the mix if there is one. encode: only write the two copies again from the finished render. Needs REMOTION_BROWSER on machines without a downloadable browser. Finished pieces are kept until the film is joined.
 set -euo pipefail
 exec < /dev/null   # ffmpeg reads keys from the terminal otherwise, also in the background
 entry="$1" comp="$2" n="$3" id="$4" name="$5" mode="${6:-final}"
@@ -33,7 +33,7 @@ done
 for p in "${pids[@]}"; do wait "$p" || exit 1; done
 ffmpeg -nostdin -v error -y -f concat -safe 0 -i "$out/${id}_$mode.txt" -c copy "$raw"
 fi
-[ "$mode" = draft ] && { echo "$raw"; exit; }
+[ "$mode" = draft ] && { echo "$raw"; if [ -f "$out/${id}_mix.wav" ]; then ffmpeg -nostdin -v error -y -i "$raw" -i "$out/${id}_mix.wav" -c:v copy -c:a aac -b:a 160k -shortest "$out/${id}_draft-sound.mp4"; echo "$out/${id}_draft-sound.mp4"; fi; exit; }
 col=(-pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart)
 # The renderer writes the older bt601 matrix without saying so. Convert, do not just relabel, or every green turns teal.
 vf="scale=in_color_matrix=bt601:out_color_matrix=bt709:in_range=tv:out_range=tv:flags=accurate_rnd+full_chroma_int:sws_dither=ed"
@@ -44,9 +44,7 @@ af="alimiter=limit=0.72:attack=2:release=60:level=false"
 x="aq-mode=3:aq-strength=1.1:deblock=-1,-1:chroma-qp-offset=-4"
 ffmpeg -nostdin -v error -y -i "$raw" -i "$out/${id}_mix.wav" -map 0:v -map 1:a -vf "$vf" -af "$af" -c:v libx264 -preset slow -crf 15 -maxrate 7600k -bufsize 14M -x264-params "$x" "${col[@]}" -c:a aac -b:a 192k -shortest "$out/final/$name.mp4" &
 sec=$(python3 -c "print($n/30)"); rate=$(python3 -c "print(int((6.35e6*8/($n/30)-100e3)/1000))")
-for pass in 1 2; do
-  o=("$out/final/$name-drive.mp4"); [ $pass = 1 ] && o=(-f null /dev/null)
-  ffmpeg -nostdin -v error -y -i "$raw" -i "$out/${id}_mix.wav" -map 0:v -map 1:a -vf "$vf" -af "$af" -c:v libx264 -preset slow -b:v ${rate}k -pass $pass -passlogfile "$out/${id}_2p" -x264-params "$x" "${col[@]}" -c:a aac -b:a 96k -shortest "${o[@]}"
-done
+# the Drive copy by quality with a ceiling, not by size: flat colour needs little, and a fixed size would only be filled up
+ffmpeg -nostdin -v error -y -i "$raw" -i "$out/${id}_mix.wav" -map 0:v -map 1:a -vf "$vf" -af "$af" -c:v libx264 -preset slow -crf 17 -maxrate ${rate}k -bufsize $((rate * 2))k -x264-params "$x" "${col[@]}" -c:a aac -b:a 96k -shortest "$out/final/$name-drive.mp4"
 wait
 ls -l "$out/final/$name.mp4" "$out/final/$name-drive.mp4"

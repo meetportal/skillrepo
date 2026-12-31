@@ -9,7 +9,7 @@ const title = (say: string) => ({ say, x: 110, y: 400, size: 84, align: "l" as c
 const mad = { name: "mad", x: 2.5, v: 9, w: 1, color: "accent" };
 export const FILMS: Film[] = [
   { ...base, look, views: [{ at: 0, x: [0, 10], y: [0, 10] }, { at: 70, follow: "a", hold: [0.75, 0.5], span: [6, 10] }], axis: { x: { words: [[0, "then"], [9, "now"]] }, y: { words: [[2, "low"], [8, "high"]] } }, says: [title("line, follow")],
-    lines: [{ name: "a", data: [[0, 2], [3, 3], [5, 2.6], [9, 7], [16, 8.6]], draw: [{ at: 0, to: 9, len: 80 }, { at: 80, to: 16, len: 70, curve: "soft" }], recent: 2, past: "quiet", color: "accent", width: 14, head: 18 }] },
+    lines: [{ name: "a", data: [[0, 4], [3, 5], [5, 4.6], [9, 7], [16, 8.6]], draw: [{ at: 0, to: 9, len: 80 }, { at: 80, to: 16, len: 70, curve: "soft" }], recent: 2, past: "quiet", color: "accent", width: 14, head: 18 }] },
   { ...base, look, views: [{ at: 0, x: [0, 10], y: [0, 10] }], axis: { x: {} }, says: [title("area, along, flip"), { say: "slowly up", along: "a", from: 0.6, gap: 34, size: 90, in: 40 }, { say: "ground", x: 540, y: 1260, size: 170, flip: { by: "a", color: "ground" } }],
     lines: [{ name: "a", data: [[0, 1], [5, 2.2], [10, 5]], draw: [{ at: 0, to: 10, len: 60 }], area: "ink", width: 4 }] },
   { ...base, look, views: [{ at: 0, x: [0, 5], y: [0, 10] }], axis: { x: {} }, says: [title("cut, send on"), { say: "all at once", within: "mad", clip: true, rot: -90, x: 118, y: -40, align: "l", size: 100, color: "ground", out: 58 }],
@@ -17,7 +17,7 @@ export const FILMS: Film[] = [
   { ...base, look, views: [{ at: 0, x: [0, 6], y: [0, 10] }], axis: { x: {} }, says: [title("bar, door, ground"), { say: "Come in.", x: 540, y: 900, size: 150, color: "ground", in: 136 }],
     bars: [...row("b", [3, 4, 8, 3.4], { x0: 1.2, step: 1.2, w: 0.9, at: 4, every: 5, colors: { 2: "accent" } }).map((b, i) => ({ ...b, over: i === 2 })), { name: "leaf", x: 3.6, v: 8, w: 0.9, color: "ink", show: [40, 122], over: true }], turns: [{ at: 50, of: "leaf", to: { door: 0.8 }, len: 26 }, { at: 108, of: "b2", to: { box: [0, 0, 1080, 1920] }, len: 22 }] },
   { ...base, look, views: [{ at: 0, x: [0, 10], y: [0, 10] }], axis: { x: { line: false }, y: { rules: true, words: [[8, "often"], [4, "at times"]] } }, says: [title("step, dots, note")],
-    lines: [{ name: "a", curve: "step", data: [[0, 1], [2, 2.5], [5, 5], [8, 7], [10, 7]], draw: [{ at: 0, to: 10, len: 70 }], width: 10 }], dots: [{ on: "a", xs: [2, 5, 8], r: 24, frames: [16, 37, 58], over: true }], notes: [{ on: ["a", 5], say: "here", side: "right", reach: 130, in: 60 }] },
+    lines: [{ name: "a", curve: "step", data: [[0, 1], [2, 2.5], [5, 5], [8, 7], [10, 7]], draw: [{ at: 0, to: 10, len: 70 }], width: 10 }], dots: [{ on: "a", xs: [2, 5, 8], r: 24, frames: [16, 37, 58], over: true }], notes: [{ on: ["a", 5], say: "here", side: "down", reach: 190, in: 60 }] },
   { ...base, look, views: [{ at: 0, x: [0, 10], y: [0, 10] }], axis: { x: {} }, says: [title("range, span, level")], ranges: [{ data: [[0, 2, 3], [5, 3, 5], [10, 4, 9]], draw: [{ at: 0, to: 10, len: 60 }], color: "quiet" }], marks: [{ kind: "span", x: [6, 7.4], color: "accent", in: 60 }, { kind: "level", y: 6, dash: 18, in: 30 }],
     lines: [{ name: "a", data: [[0, 2.4], [5, 4], [10, 6]], draw: [{ at: 0, to: 10, len: 60 }] }] },
   { ...base, look, views: [{ at: 0, x: [0, 10], y: [0, 10] }], says: [title("line to path, rule"), { say: "a ring", x: 540, y: 940, size: 100, in: 72, out: 104 }], lines: [{ name: "a", data: [[0, 2], [4, 6], [6, 4], [10, 9]], width: 14, color: "accent" }],
@@ -28,7 +28,7 @@ export const PlainChartGallery: FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ backgroundColor: "#777" }}>
-      {FILMS.map((film, i) => <div key={i} style={{ position: "absolute", left: 8 + (i % 4) * 268, top: 10 + Math.floor(i / 4) * 480, width: 1080, height: 1920, transform: "scale(0.242)", transformOrigin: "0 0", overflow: "hidden" }}><Chart film={film} f={f} /></div>)}
+      {FILMS.map((film, i) => <div key={i} style={{ position: "absolute", left: 8 + (i % 4) * 268, top: 480 + Math.floor(i / 4) * 480, width: 1080, height: 1920, transform: "scale(0.242)", transformOrigin: "0 0", overflow: "hidden" }}><Chart film={film} f={f} /></div>)}
     </AbsoluteFill>
   );
 };

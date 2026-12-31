@@ -21,7 +21,7 @@ for x in film["texts"]:
     if any(c.isdigit() for c in say) and not film.get("source"):
         bad.append(f"digit in '{say}'")
     if not x.get("set") and (x0 < 70 or x1 > 1010 or y0 < 270 or y1 > 1300):
-        bad.append(f"'{say}' leaves the safe area: {x['box']}")
+        bad.append(f"'{say}' leaves the safe area: {x['box']} (x0 y0 x1 y1, allowed 70 270 1010 1300). A word that leaves with the chart needs an out before")
     if x["size"] < 44:
         bad.append(f"'{say}' is {x['size']} px")
     need = 10 + 6 * len(say.split())
