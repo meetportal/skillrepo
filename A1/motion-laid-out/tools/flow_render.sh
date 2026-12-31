@@ -7,6 +7,7 @@ exec < /dev/null   # ffmpeg reads keys from the terminal otherwise, also in the 
 entry="$1" comp="$2" n="$3" id="$4" name="$5" mode="${6:-final}"
 root="$(cd "$(dirname "$0")/.." && pwd)"
 out="$root/out/v4"; mkdir -p "$out/final"
+[ "$mode" = draft ] || [ -f "$out/${id}_mix.wav" ] || { echo "no $out/${id}_mix.wav: run tools/flow_sound.py reels/<id>/film.json --out out/v4/${id}_mix.wav first" >&2; exit 1; }
 bx=(); [ -n "${REMOTION_BROWSER:-}" ] && bx=(--browser-executable "$REMOTION_BROWSER" --chrome-mode chrome-for-testing)
 raw="$out/${id}_$([ "$mode" = draft ] && echo draft || echo final).mp4"
 if [ "$mode" != encode ]; then

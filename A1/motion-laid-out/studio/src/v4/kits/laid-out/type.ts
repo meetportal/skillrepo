@@ -103,3 +103,5 @@ export const fitBox = (text: string, w: number, h: number, s: Omit<Style, "size"
 };
 /** Sizes for words that shall share one type size: the widest gets `w` px. For `size` in things, to be laid with row(.., { down: true, edge: "start" }): `const [a, b] = sizes(["The", "wing"], 900, { font: "mona", wght: 700 })` */
 export const sizes = (words: string[], w: number, s: Omit<Style, "size">): [number, number][] => { const l = words.map((t) => layout(t, { ...s, size: 1000 })), k = w / Math.max(...l.map((q) => q.x1 - q.x0)); return l.map((q) => [(q.x1 - q.x0) * k, ((q.bottom > 90 ? q.bottom : 0) - q.top) * k]); };
+/** Print lines that all run over the same width, for `say`: `say: block(["Free mein", "start karo."], 804, { font: "archivo", wght: 780 })` on a thing whose print area is at least that wide. */
+export const block = (lines: string[], w: number, s: Omit<Style, "size">) => lines.map((t) => { const l = layout(t, { track: -0.02, wdth: 100, ...s, size: 100 }); return { t, size: (100 * w) / (l.x1 - l.x0), wght: s.wght, align: "l" as const }; });
