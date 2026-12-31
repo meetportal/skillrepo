@@ -30,6 +30,8 @@ export type Key = {
   mouth?: number;
   /** how far the voice carries before it dies, in px */
   reach?: number;
+  /** px a frame at which the voice runs along the line, 13 normal; 26 so that a short shout fills the width */
+  speed?: number;
   /** 1 as recorded, 2 to 3 slower and rounder, for a whisper or a yawn */
   calm?: number;
   /** wave length, 1 normal, 2 long and slow */
@@ -108,7 +110,7 @@ export type Say = {
   /** the line may run through it on purpose */
   over?: boolean;
 };
-export type Sound = { f: number; s: string; db?: number; note?: string; to?: string; len?: number; pan?: number; room?: number; syl?: string };
+export type Sound = { f: number; s: string; db?: number; note?: string; to?: string; len?: number; pan?: number; room?: number; syl?: string; who?: string };
 export type Film = {
   id: string; frames: number; look: Look; voice?: Voice; lines: Record<string, VoiceLineDef>; says: Say[];
   /** [colour, frame] */
@@ -121,7 +123,7 @@ const FLAT0 = flat(900);
 const seen = new WeakSet<object>();
 /** What stands in the last frame stays there: it does not start to leave. */
 export const ready = (film: Film) => { if (!seen.has(film)) { seen.add(film); for (const s of film.says) if (s.out >= film.frames) s.bye ??= "cut"; } return film; };
-const START = { amp: 0, bars: 0, swell: 0, w: 10, up: 0, down: 0, lens: 0, mouth: 0.5, reach: 900, calm: 1, wave: 1, from: 0, to: 1, op: 1 };
+const START = { amp: 0, bars: 0, swell: 0, w: 10, up: 0, down: 0, lens: 0, mouth: 0.5, reach: 900, calm: 1, wave: 1, speed: 13, from: 0, to: 1, op: 1 };
 const NUMS = Object.keys(START) as (keyof typeof START)[];
 const KEYS = ["at", "len", "curve", "form", "color", "field", ...NUMS];
 const near = (word: string, list: string[]) => { const score = (a: string) => [...a].filter((c) => word.includes(c)).length / Math.max(a.length, word.length); return [...list].sort((a, b) => score(b) - score(a))[0]; };
@@ -183,7 +185,7 @@ export const lineAt = (film: Film, name: string, f: number): Solved => {
   const hit = m.get(f); if (hit) return hit;
   const s = stateOf(film, name, f), who = whoOf(film, name), p = s.form.pts, len = [0];
   for (let i = 1; i < N; i++) len.push(len[i - 1]! + Math.hypot(p[i]![0] - p[i - 1]![0], p[i]![1] - p[i - 1]![1]));
-  const all = len[N - 1]!, mouth = s.mouth * all, SPEED = 13 * Math.sqrt(s.wave), out: Point[] = [], tremble: number[] = [];
+  const all = len[N - 1]!, mouth = s.mouth * all, SPEED = s.speed * Math.sqrt(s.wave), out: Point[] = [], tremble: number[] = [];
   const within = (q: P2) => q[0] > 0 && q[0] < 1080 && q[1] > 0 && q[1] < 1920;
   const pin0 = !s.form.closed && within(p[0]!), pin1 = !s.form.closed && within(p[N - 1]!);
   for (let i = 0; i < N; i++) {
@@ -191,7 +193,7 @@ export const lineAt = (film: Film, name: string, f: number): Solved => {
     let d = Math.abs(len[i]! - mouth); if (s.form.closed) d = Math.min(d, all - d);
     const soft_ = Math.sqrt(d * d + 900) - 30, when = f - soft_ / SPEED, fade = Math.exp(-Math.pow(soft_ / s.reach, 2)) * (pin0 ? clamp(len[i]! / 90) : 1) * (pin1 ? clamp((all - len[i]!) / 90) : 1);
     // the two sides differ a little, or the wave would look like a mirror
-    const side = len[i]! < mouth && !s.form.closed ? 1.16 : 1, k = (px: number) => (2 * Math.PI) * (soft_ / (px * side * s.wave) - (f * SPEED) / (px * s.wave) + (def.phase ?? 0));
+    const side = len[i]! < mouth && !s.form.closed ? 1.16 : 1, k = (px: number) => (2 * Math.PI) * (soft_ / (px * side * s.wave * (s.speed / 13)) - (f * 13 * Math.sqrt(s.wave)) / (px * s.wave) + (def.phase ?? 0));
     let push = 0, h = 0, rip = 0;
     if (film.voice && (s.amp > 0.01 || s.swell > 0.01) && fade > 0.002) {
       const lo = hear(film.voice, who, "low", when, s.calm), mi = hear(film.voice, who, "mid", when, s.calm), hi = hear(film.voice, who, "high", when, s.calm), al = hear(film.voice, who, "loud", when, s.calm);

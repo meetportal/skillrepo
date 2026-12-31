@@ -28,10 +28,11 @@ Example: `reels/276-english-voice-line` (a late night advice show: the silence a
 |---|---|
 | Line | `w` 10 to 14; a thick one 24 to 40 for one scene |
 | Voice | `amp` 30 quiet, 90 to 130 speaking alone, 160 loud; 20 to 40 near words; `swell` 20 to 60 |
-| Place of the line | y 850 to 1250. Words above it, on it or in it |
+| Place of the line | y 700 to 1150 with words in or on it, down to 1700 without |
 | Word in the line (`bars`, `inline`) | baseline 0.35 of the size below the line |
 | Word on the line (`rise`) | baseline 30 to 60 above it; with `amp` over 60 leave amp plus 40 |
-| Key words | 200 to 380 px, one or two in a picture; second size at most half of it |
+| Key words | 200 to 380 px, one or two in a picture; second size at most half of it. Widest that fits in 940 px: 6 letters 290, 8 letters 220, 10 letters 200, 15 letters 118 |
+| Safe area for words | x 70 to 1010, y 270 to 1300, so a word *in* the line needs the line at y 1150 or higher up |
 | Bars | `pitch` 22, `bar` 10; wide ones 40 and 22. Never under 16 and 7 |
 | Contrast | words 4.5 to 1 on the field they stand on; second field within 1.5 to 1 of the ground |
 
@@ -42,8 +43,8 @@ Example: `reels/276-english-voice-line` (a late night advice show: the silence a
 - Give `amp` back to 0 six frames after the last word. Then silence: 24 to 45 frames in which nothing moves but at most one `ripple`.
 - Words: `bars` 9 to 14 frames, on the frame the word is said; `rise` 10; `spoken` 6 a word. They leave in 7 to 9, before the line changes its form.
 - When a line passes through the place of a word, the word must be gone 2 frames earlier.
-- Rest: 10 frames plus 6 per word for silent text. The last information stands 75 frames; for a scene of ten seconds a third of it.
-- First 12 frames: the line already speaks, or a half hidden word stands at the horizon. Last 20: the line lies still, one small `ripple`.
+- Rest: 10 frames plus 6 per word for silent text. From `rest_from` on nothing new comes: at least 75 frames before the end, in a scene of ten seconds at least a third of the whole length.
+- First 12 frames: the line already speaks, or a half hidden word waits at the horizon: `how: "rise", in: -30`, baseline 60 below the line, `over: true`, then `moves` lift it. Last 20: the line lies still, one small `ripple`.
 
 ## From a line of copy to a picture
 
@@ -112,14 +113,14 @@ Taken by the example film, do not repeat as a signature: a cricket in the silenc
 `voice.json` holds 120 values a second for each speaker and the word starts from the waveform. It is committed, so a film renders without its recording. The recording (`vo.wav`) is only needed for the mix.
 - **A recording:** put `vo.wav` and `words.json` (a list of `{ "text", "start", "end", "line" }` in seconds, `line` counts sentences from 0) into `studio/public/vo/<id>/` and run `tools/voice_data.py studio/public/vo/<id>`. Two speakers: `--who 0,1,4=a 2,3=b` (sentence numbers).
 - **Cut from recorded tracks:** `reels/<id>/voice-cut.json`, then `tools/voice_lines.py`. To voice the example again, put the track named there into `studio/public/vo/` and run the same line.
-- **No recording:** write the hums into `sounds`, run the check, then `flow_sound.py`, then `voice_data.py --mix out/v4/<NN>_mix_hum.wav --out studio/src/v4/reel<NN>/voice.json`. Again after each change of a hum.
+- **No recording:** write the hums into `sounds`, run the check, then `flow_sound.py`, then `voice_data.py --mix out/v4/<NN>_mix_hum.wav --out studio/src/v4/reel<NN>/voice.json`. Again after each change of a hum; until then the line hears the starter. Two speakers: `who: "b"` on the hums of the second, then `--mix a=out/v4/<NN>_mix_hum_a.wav b=out/v4/<NN>_mix_hum_b.wav`.
 - In `film.ts`: `heard(voice, "nobody")` is the frame a word is said, `heard(voice, "domain", 2)` the second time.
 
 ## Steps
 
 1. Script, voice cut, `voice_data.py`; all frames into `T` in `film.ts`.
 2. One row for each sentence: what the line does, which word is large, where. Vary height, size and side.
-3. `new_reel.py`; lines, then words, then sounds. `line_check` after each step.
+3. `new_reel.py` (put your words into `reels/<id>/script.json`); lines, then words, then sounds. `line_check` after each step.
 4. Four stills at full size: first frame, silence, signature, end. Would you hang them up?
 5. Draft with sound, sheet of 6 frames a second, every change of form frame by frame; a fresh critic with stills and the rules above. Expect three rounds.
 6. Final, checks on the finished file, both copies.
@@ -135,6 +136,7 @@ python3 -m venv .venv && .venv/bin/pip install -q numpy scipy pillow opencv-pyth
 export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1)   # again in every new shell; empty: Remotion fetches its own
 
 # every part on one sheet
+# stills are written as jpg, with FORMAT=png in front as png
 (cd studio && SCALE=1.2 node stills.mjs src/v4/kits/voice-line/gallery.ts VoiceLineGallery /tmp/g 26,45,64,100)
 # new film, a copy of the starter; id: number, english or hinglish, a name
 .venv/bin/python tools/new_reel.py --from voice-line --id <NN>-english-<slug> --comp <Comp>
@@ -153,7 +155,7 @@ tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>  
 # after a change of sound only: the same line with `encode` at the end
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
 .venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4
-ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=170:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg
+ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=170:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg      # ten seconds: without -t, tile=11x6
 ```
 Exit code 1 of a check means a line that starts with FAULT.
 
@@ -178,10 +180,10 @@ export const film: Film = {
   rest_from: 460, bed: [{ from: 0, to: 540, chord: ["D2", "A2", "F#3"], db: -38 }], sounds: [{ f: 118, s: "settle", note: "D3", db: -20 }],
 };
 ```
-- **Keys** of a line stand in order of `at`. `len` 18, `curve` `glide | soft | hand | fall | cut`. Values: `form`, `amp` (px), `bars` 0 to 1, `swell` px, `w` px, `up` and `down` px of extra solid, `lens` 0 to 1, `mouth` 0 to 1 along the line, `reach` px, `calm` 1 to 3, `wave` 1 to 3, `from` and `to` 0 to 1, `color` and `field` (a name in `look`, hex; `field: "none"`), `op`. Two keys may share a frame.
+- **Keys** of a line stand in order of `at`. `len` 18, `curve` `glide | soft | hand | fall | cut`. Values: `form`, `amp` (px), `bars` 0 to 1, `swell` px, `w` px, `up` and `down` px of extra solid, `lens` 0 to 1, `mouth` 0 to 1 along the line, `reach` px, `speed` px a frame, `calm` 1 to 3, `wave` 1 to 3, `from` and `to` 0 to 1, `color` and `field` (a name in `look`, hex; `field: "none"`), `op`. Two keys may share a frame.
 - **A line** also has `who`, `ripples: [{ at, x, amp, len, beats, wide, wave, run }]` (x 0 to 1 along it, the rest px and frames), `gives`, `phase`, `pitch` and `bar` (px), `grow: "both" | "up" | "down"`. Order in `lines` is depth; all fields lie under all lines.
 - **Forms**, all px: `flat(y, x0, x1)`, `slope(x0, y0, x1, y1)`, `step(y0, y1, from, to)`, `hill(y, x, high, wide)` or `hill(y, [[x, high, wide], ...])`, `arc(y, rise)` (below 0 it sags), `swing(y, high, waves)`, `ring(x, y, r, "top" | "bottom", part)`, `coil(x, y, r, turns)`, `through([[x, y], ...])`, `moved(form, dx, dy)`. Without x they run over both edges. Each bends into each other. A ring made from a level line opens at the top; take `"bottom"` for an arch.
-- **says**: `x`, `y` (baseline of the first row, `\n` for more, `lead` times size), `size`, `align` `"c" | "l" | "r"`, `in`, `out`, `how`, `line` (default the first), `len`, `bye: "cut"`, `byeLen`, `starts` (a frame for each word), `color`, `wght`, `track`, `font`, `pairs: { "Yo": -0.03 }`, `moves: [{ at, len, x, y, size, color, curve }]`. Checked differently: `last` (frame of the last spoken word), `set: true` (may be cut), `over: true` (a line may run through it), `on` (its ground, for contrast).
+- **says**: `x`, `y` (baseline of the first row, `\n` for more, `lead` times size), `size`, `align` `"c" | "l" | "r"`, `in`, `out`, `how`, `line` (default the first), `len`, `bye: "cut"`, `byeLen`, `starts` (a frame for each word), `color` (default `ink`, not the line's), `wght`, `track`, `font`, `pairs: { "Yo": -0.03 }`, `moves: [{ at, len, x, y, size, color, curve }]`. Checked differently: `last` (frame of the last spoken word), `set: true` (may be cut), `over: true` (a line may run through it), `on` (its ground, for contrast).
 
 | `how` | Place it | Own values |
 |---|---|---|
@@ -205,13 +207,16 @@ For own drawings: `lineAt(film, "her", f)` gives `pts` with `x y` (with the voic
 ## Checks and traps
 
 - "a line runs through": raise the word, lower `amp`, or put the word in the line with `inline`. A descender needs 0.23 of the size below the baseline.
-- "flickers": `amp` over 160 on a plain line. Loud pictures are made with bars. When going to bars and back, let `amp` rise after `bars` is 1 and fall before it is 0.
+- "flickers": `amp` over 160 on a plain line. Loud pictures are made with bars. When going to bars and back, let `amp` rise after `bars` is 1 and fall before it is 0; the way back is short, `amp` 8 frames and `bars` 7 from its middle on, or a row of dots stays behind.
 - "lies still while a speaks": a note. Right for `bars` words and for the line that is left alone, wrong everywhere else.
 - **A word seen too long as strips** does not read: `bars` of at least 200 px, `len` at most 14, at most 9 letters in 900 px.
 - **Flood**: a flooded line does not open for words; put the word on the flooding line, change `grounds` when it covers the frame, and in the same frame set that line `op: 0, curve: "cut"`.
 - **Lines that cross** while they change places look like a mistake: move the lowest first.
 - A line hidden in another before a split: `op: 0` until one frame before it moves, same form, same colour, same `w`.
 - The wave of a line that ends inside the frame is held at its ends, so keep `mouth` away from 0 and 1 there.
+- **A short shout fills only the middle** of a row of bars: `speed: 26`, or start it 20 frames before the picture.
+- **Words that `rise` over a hill or slope** come up crooked: make the line level first.
+- **Two lines that merge** run as a double line for some frames: give both the same `len` and `curve`, 14 frames, or let one be drawn away with `to: 0`.
 - Never two words at the same height in a row with the same `how`.
 - Digits are refused by `flow_check`: write numbers as words.
 

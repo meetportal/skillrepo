@@ -2,13 +2,14 @@
 
 .venv/bin/python tools/voice_data.py studio/public/vo/<id>            reads vo.wav and words.json, writes voice.json beside them
 .venv/bin/python tools/voice_data.py studio/public/vo/<id> --who 0,1,4=a 2,3,5=b     which lines of words.json belong to which speaker
-.venv/bin/python tools/voice_data.py --mix out/v4/<NN>_mix.wav --out studio/public/vo/<id>/voice.json     a film without a voice: its own sound drives the line
+.venv/bin/python tools/voice_data.py --mix out/v4/<NN>_mix_hum.wav --out studio/src/v4/reel<NN>/voice.json     a film without a voice: its hums drive the line; two speakers: --mix a=.._hum_a.wav b=.._hum_b.wav
 
 If words.json carries "who" in its words, that is used. 120 values a second, whole numbers 0 to 99. The film renders without the recording."""
 import argparse
 import json
 import pathlib
 import subprocess
+import sys
 
 import numpy as np
 from scipy.signal import butter, sosfiltfilt
@@ -17,17 +18,35 @@ R, FPS, PER = 24000, 30, 4
 HOP = R // (FPS * PER)
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 p.add_argument("folder", type=pathlib.Path, nargs="?")
-p.add_argument("--mix", type=pathlib.Path)
+p.add_argument("--mix", nargs="*", default=[], help="one wav, or one for each speaker: a=x.wav b=y.wav")
 p.add_argument("--out", type=pathlib.Path)
 p.add_argument("--who", nargs="*", default=[])
 p.add_argument("--floor", type=float, default=-38, help="dB under the loud parts that count as silence")
 a = p.parse_args()
 if not a.folder and not (a.mix and a.out):
     raise SystemExit("give a folder with vo.wav and words.json, or --mix <wav> with --out <voice.json>")
-wav = a.mix or a.folder / "vo.wav"
-if not wav.exists():
-    raise SystemExit(f"{wav} is missing: put the voice there, or use --mix")
-x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(wav), "-ac", "1", "-ar", str(R), "-f", "f32le", "-"], check=True, capture_output=True).stdout, np.float32).astype(float)
+sources = {k: pathlib.Path(v) for k, v in (q.split("=", 1) if "=" in q else ("a", q) for q in a.mix)} or {"": a.folder / "vo.wav"}
+for wav in sources.values():
+    if not wav.exists():
+        raise SystemExit(f"{wav} is missing: put the voice there, or use --mix with the file flow_sound.py wrote")
+
+
+def load(wav):
+    return np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(wav), "-ac", "1", "-ar", str(R), "-f", "f32le", "-"], check=True, capture_output=True).stdout, np.float32).astype(float)
+
+
+if len(sources) > 1:   # one file for each speaker: read each alone, then put the tracks together
+    whole = None
+    for who, wav in sources.items():
+        part = a.out.with_name(f"_{who}.json")
+        subprocess.run([sys.executable, __file__, "--mix", str(wav), "--out", str(part), "--floor", str(a.floor)], check=True, capture_output=True)
+        d = json.loads(part.read_text()); part.unlink()
+        whole = whole or {**d, "tracks": {}}
+        whole["tracks"][who] = d["tracks"]["a"]
+    a.out.write_text(json.dumps(whole, separators=(",", ":")))
+    print(f"{a.out}: {whole['frames']} frames, speakers {', '.join(sources)}")
+    raise SystemExit
+x = load(next(iter(sources.values())))
 n = int(np.ceil(len(x) / HOP / PER)) * PER
 x = np.pad(x, (0, n * HOP + R - len(x)))
 

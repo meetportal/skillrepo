@@ -5,7 +5,8 @@
 film.json holds "frames", "bed": [{"from", "to", "chord": ["D2","A2","E3"], "db", "bright"}] and
 "sounds": [{"f": frame of contact, "s": name, "db", "note", "len" (frames), "to" (note), "pan"}]
 Names: tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat, and for the line: wire settle swell cricket hum
-("syl": mm ah oo ee eh). If the film has hums, they are also written alone to <out>_hum.wav, for tools/voice_data.py --mix. Level -20 is a clear event, -30 a detail.
+("syl": mm ah oo ee eh). If the film has hums, they are also written alone to <out>_hum.wav, for tools/voice_data.py --mix;
+"who": "b" on a hum makes a second speaker, then there is one file each: <out>_hum_a.wav, <out>_hum_b.wav. Level -20 is a clear event, -30 a detail.
 Every sound starts on its frame; air is centred on it. Master: -14 LUFS, true peak under -1 dB."""
 import argparse
 import json
@@ -125,7 +126,7 @@ if UNKNOWN:
     raise SystemExit(f"no sound called {', '.join(UNKNOWN)}")
 N = int(film["frames"] / FPS * R)
 dry, wet, bed = np.zeros((N + 3 * R, 2)), np.zeros((N + 3 * R, 2)), np.zeros((N + 3 * R, 2))
-hums = np.zeros(N + 3 * R)
+hums = {}
 for c in film["sounds"]:
     y = make(c)
     i = int(c["f"] / FPS * R) - (len(y) // 2 if c["s"] == "air" else 0)
@@ -133,16 +134,16 @@ for c in film["sounds"]:
         y, i = y[-i:], 0
     y = y[: len(dry) - i]
     if c["s"] == "hum":
-        hums[i:i + len(y)] += y
+        hums.setdefault(c.get("who", "a"), np.zeros(N + 3 * R))[i:i + len(y)] += y
     th = (c.get("pan", 0) + 1) * np.pi / 4
     st = np.stack([y * np.cos(th), y * np.sin(th)], 1) * 1.2
     dry[i:i + len(y)] += st
     wet[i:i + len(y)] += st * c.get("room", .16)
-if hums.any():
-    stem = a.out.with_name(a.out.stem + "_hum.wav")
+for who, hum in hums.items():
+    stem = a.out.with_name(a.out.stem + ("_hum.wav" if len(hums) == 1 else f"_hum_{who}.wav"))
     stem.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(R), "-ac", "1", "-i", "-", str(stem)], input=(hums[:N] / np.abs(hums).max() * .8).astype(np.float32).tobytes(), check=True)
-    print(f"{stem} the hums alone")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(R), "-ac", "1", "-i", "-", str(stem)], input=(hum[:N] / np.abs(hum).max() * .8).astype(np.float32).tobytes(), check=True)
+    print(f"{stem} the hums of speaker {who} alone")
 for b in film.get("bed", []):
     i, j = int(b["from"] / FPS * R), min(int(b["to"] / FPS * R), len(bed))
     x = np.arange(j - i) / R

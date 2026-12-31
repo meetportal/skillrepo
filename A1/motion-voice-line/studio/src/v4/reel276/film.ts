@@ -31,7 +31,7 @@ export const film: Film = {
         { at: 404, len: 18, form: flat(792), amp: 12 },
         { at: T.warm - 8, len: 18, form: flat(-60), amp: 0, curve: "hand" },
         { at: 575, len: 22, form: flat(720), amp: 0, field: "band1" },
-        { at: 636, len: 14, field: "below", form: flat(M) },
+        { at: 641, len: 12, field: "below", form: flat(M) },
         { at: 648, len: 4, amp: 84, mouth: 0.3 },
         { at: 694, len: 8, amp: 16 },
         { at: T.reply + 2, len: 8, color: "night", amp: 0 },
@@ -41,7 +41,7 @@ export const film: Film = {
       ],
       ripples: [
         { at: 184, x: 0.8, amp: 46, len: 12, beats: 2, wide: 56, wave: 54 }, { at: 199, x: 0.8, amp: 46, len: 12, beats: 2, wide: 56, wave: 54 },
-        { at: 810, x: 0.8, amp: 46, len: 12, beats: 2, wide: 56, wave: 54 },
+        { at: 807, x: 0.8, amp: 46, len: 12, beats: 2, wide: 56, wave: 54 },
       ],
     },
     one: { keys: [{ at: 0, form: flat(792), w: 13, color: "lamp", op: 0, field: "none" }, { at: 418, op: 1, curve: "cut" }, { at: 418, len: 18, form: flat(952), color: "cold", field: "band1" }, { at: T.warm - 6, len: 22, form: flat(1040), amp: 60, wave: 3, calm: 3 }, { at: 506, len: 24, color: "lamp" }, { at: T.few, len: 14, amp: 0, form: hill(1040, 250, 90, 300) }, { at: 577, len: 20, form: flat(1430), amp: 70, wave: 1, calm: 1 }, { at: 616, len: 14, form: flat(2100), curve: "fall" }] },
@@ -49,8 +49,8 @@ export const film: Film = {
     three: { keys: [{ at: 0, form: flat(792), w: 13, color: "lamp", op: 0, field: "none" }, { at: 426, op: 1, curve: "cut" }, { at: 426, len: 26, form: flat(1272), color: "cold", field: "band3" }, { at: T.warm, len: 22, form: flat(1360), amp: 60, wave: 3, calm: 3 }, { at: 522, len: 24, color: "lamp" }, { at: T.few + 12, len: 14, amp: 0, form: hill(1360, 830, 90, 300) }, { at: 571, len: 20, form: flat(1730), amp: 70, wave: 1, calm: 1 }, { at: 610, len: 14, form: flat(2300), curve: "fall" }] },
     // the answer: not seen before 699, then all of the light there is
     him: {
-      keys: [{ at: 0, form: flat(M), w: 13, color: "dawn", from: 1 }, { at: T.he, len: 15, from: 0, curve: "hand" }, { at: T.reply - 3, len: 1, lens: 1, mouth: 0.5, curve: "cut" }, { at: T.reply - 3, len: 20, up: 1100, down: 1300, curve: "hand" }, { at: T.reply + 3, len: 13, lens: 0, curve: "hand" }, { at: T.dawn, op: 0, up: 0, down: 0, to: 0, color: "ink", curve: "cut" }, { at: 806, op: 1, curve: "cut" }, { at: 806, len: 16, to: 0.5, curve: "hand" }],
-      ripples: [{ at: T.he, x: 1, amp: 110, len: 20, beats: 1, wide: 170, wave: 210, run: -620 }, { at: 824, x: 0.2, amp: 46, len: 12, beats: 2, wide: 56, wave: 54 }],
+      keys: [{ at: 0, form: flat(M), w: 13, color: "dawn", from: 1 }, { at: T.he, len: 15, from: 0, curve: "hand" }, { at: T.reply - 3, len: 1, lens: 1, mouth: 0.5, curve: "cut" }, { at: T.reply - 3, len: 20, up: 1100, down: 1300, curve: "hand" }, { at: T.reply + 3, len: 13, lens: 0, curve: "hand" }, { at: T.dawn, op: 0, up: 0, down: 0, to: 0, color: "ink", curve: "cut" }, { at: 803, op: 1, curve: "cut" }, { at: 803, len: 16, to: 0.5, curve: "hand" }],
+      ripples: [{ at: T.he, x: 1, amp: 110, len: 20, beats: 1, wide: 170, wave: 210, run: -620 }, { at: 821, x: 0.2, amp: 46, len: 12, beats: 2, wide: 56, wave: 54 }],
     },
   },
   says: [],
@@ -74,7 +74,7 @@ export const film: Film = {
     { f: 590, s: "wire", note: "G2", db: -27 }, { f: 639, s: "air", note: "D3", len: 14, db: -38 },
     { f: T.he, s: "draw", note: "A3", to: "D4", len: 16, db: -30, pan: 0.5 }, { f: T.reply - 2, s: "swell", note: "D3", len: 44, db: -17 }, { f: T.reply + 1, s: "glass", note: "F#4", db: -24 }, { f: T.reply + 9, s: "glass", note: "A4", db: -28 },
     { f: T.brand, s: "settle", note: "D3", db: -27 }, { f: 763, s: "tick", note: "A4", db: -36 },
-    { f: 810, s: "cricket", note: "D6", db: -25, pan: 0.5, room: 0.5 }, { f: 824, s: "cricket", note: "F#6", db: -25, pan: -0.5, room: 0.5 },
+    { f: 807, s: "cricket", note: "D6", db: -25, pan: 0.5, room: 0.5 }, { f: 821, s: "cricket", note: "F#6", db: -25, pan: -0.5, room: 0.5 },
   ],
 };
 const row = 258;
@@ -97,7 +97,7 @@ film.says = [
   { say: "slowly.", x: L - 8, y: 860, size: 320, align: "l", in: T.slowly, out: T.few - 2, how: "ride", line: "one", off: 150, len: 8, last: T.slowly },
   { say: "A few\na day.", x: L, y: 560, size: 250, lead: 0.92, align: "l", in: T.few, out: 577, how: "spoken", starts: [T.few, 552, 556, 560], len: 6 },
   { say: "Leave yourcompany.com", x: L, y: 684, size: 90, align: "l", in: T.leave, out: 640, how: "rise", starts: [T.leave, T.main] },
-  { say: "alone.", x: L - 8, y: 1000, size: 330, align: "l", in: T.alone, out: 637, how: "spoken", len: 7 },
+  { say: "alone.", x: L - 8, y: 1000, size: 330, align: "l", in: T.alone, out: 641, how: "spoken", len: 7 },
   { say: "Oh.", x: L - 6, y: 720, size: 250, align: "l", in: 650, out: 674, how: "ride", off: 110, len: 5, last: 650 },
   { say: "An update.", x: L, y: 720, size: 176, align: "l", in: T.update, out: 702, how: "ride", starts: [T.update, 682], off: 110, len: 6 },
   { say: "A reply.", x: 540, y: M + 90, size: 280, in: T.reply + 1, out: 754, how: "bars", line: "him", also: ["her"], color: "night", on: "dawn", len: 10 },

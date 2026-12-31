@@ -11,6 +11,8 @@ import sys
 
 import numpy as np
 
+if len(sys.argv) < 2 or "-h" in sys.argv or "--help" in sys.argv:
+    raise SystemExit(__doc__)
 short = "--scene" in sys.argv
 sys.argv = [q for q in sys.argv if q != "--scene"]
 film = json.loads(pathlib.Path(sys.argv[1]).read_text())
@@ -21,7 +23,7 @@ for x in film["texts"]:
     if any(c.isdigit() for c in say):
         bad.append(f"digit in '{say}'")
     if not x.get("set") and (x0 < 70 or x1 > 1010 or y0 < 270 or y1 > 1300):
-        bad.append(f"'{say}' leaves the safe area: {x['box']}")
+        bad.append(f"'{say}' leaves the safe area: {x['box']}, wanted x 70 to 1010 and y 270 to 1300")
     if x["size"] < 44:
         bad.append(f"'{say}' is {x['size']} px")
     need = 10 + 6 * len(say.split())
@@ -33,7 +35,7 @@ for x in film["texts"]:
     if stay > 200 and x["out"] < film["frames"]:
         note.append(f"'{say}' stays {stay} frames")
 if film["frames"] - film["rest_from"] < (film["frames"] // 3 if short else 75):
-    bad.append(f"last information arrives {film['frames'] - film['rest_from']} frames before the end, needs {film['frames'] // 3 if short else 75}")
+    bad.append(f"last information arrives {film['frames'] - film['rest_from']} frames before the end, needs {film['frames'] // 3 if short else 75}: that is rest_from in film.ts, the frame from which nothing new comes; let the last words stand earlier and set it")
 if not short and not 540 <= film["frames"] <= 840:
     bad.append(f"length {film['frames']} frames, wanted 540 to 840")
 g = film["grounds"]
