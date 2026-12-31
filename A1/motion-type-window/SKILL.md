@@ -7,7 +7,7 @@ description: Make a bold, exact brand film (1080x1920, 30 fps, 18 to 28 s) in Re
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, word times, notes, sheets and code are.
 
-Examples: `reels/260-english-type-window` (an email stopped a hair above SPAM; everything behind it stands in the same water), `reels/261-hinglish-type-window` (a wall whose letters are the only view of a kite sky; one thread cuts wall and word). Starter: `studio/src/v4/starter-type-window/` (a sea bath, 19 s, every part once). Kit: `studio/src/v4/kits/type-window/`.
+Examples: `reels/260-english-type-window` (an email stopped a hair above SPAM; everything behind it stands in the same water), `reels/261-hinglish-type-window` (a wall whose letters are the only view of a kite sky; one thread cuts wall and word). Starter: `studio/src/v4/starter-type-window/` (a sea bath, 19 s: cuts, sheets, passes, run back). The other parts, each in one picture with its line of data to copy: `studio/src/v4/kits/type-window/gallery/film.tsx`. Kit: `studio/src/v4/kits/type-window/`.
 
 ## When to use, and when not
 
@@ -142,6 +142,8 @@ cd <this folder>              # the one that holds SKILL.md; every command start
 python3 -m venv .venv && .venv/bin/pip install -q numpy scipy pillow opencv-python-headless fonttools brotli uharfbuzz
 export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1)   # again in every new shell; empty: Remotion fetches its own
 
+# the gallery: stripes, blend, thread, shapes, arch, slice, splits, change places, level, letters, own world; 60 frames each
+(cd studio && SCALE=0.4 node stills.mjs src/v4/kits/type-window/gallery/entry.tsx WindowGallery /tmp/g 30,140,265,365,475)
 # new film
 .venv/bin/python tools/new_reel.py --from type-window --id <NN>-english-<slug> --comp <Comp>
 cd studio
