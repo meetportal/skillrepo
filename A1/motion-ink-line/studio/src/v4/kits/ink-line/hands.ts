@@ -138,7 +138,8 @@ const parse = (s: string): Knot[] => s.trim().split(/\s+/).map((q) => {
 /** Letters a hand does not have. Empty: all fine. */
 export const missing = (say: string, hand: HandName) => [...new Set([...(hand === "caps" ? say.toUpperCase() : say)].filter((c) => !/\s/.test(c) && !HANDS[hand].glyphs[c]))];
 
-export type Word = { text: string; line: Line; x0: number; x1: number };
+/** `main`: samples up to the end of the last letter, before bars and dots. */
+export type Word = { text: string; line: Line; x0: number; x1: number; main: number };
 /** A text as the way of the pen, one entry a word, base line at y 0, first letter at x 0, capitals `size` high. */
 export const handwrite = (say: string, hand: HandName, size: number, track = 0): Word[] => {
   const H = HANDS[hand];
@@ -176,7 +177,7 @@ export const handwrite = (say: string, hand: HandName, size: number, track = 0):
     const step = Math.min(5, 2.4 / k), lines = [through(main, step), ...late.map((q) => through(q, step))];
     const flat: Line = chain(...lines), line: Line = { x: flat.x.map((v, i) => (v + flat.y[i]! * H.slant) * k), y: flat.y.map((v) => -v * k), up: flat.up };
     const xs = line.x;
-    out.push({ text, line, x0: Math.min(...xs), x1: Math.max(...xs) });
+    out.push({ text, line, x0: Math.min(...xs), x1: Math.max(...xs), main: lines[0]!.x.length });
     pen = exit + (H.space + track) * H.wide;
   }
   return out;

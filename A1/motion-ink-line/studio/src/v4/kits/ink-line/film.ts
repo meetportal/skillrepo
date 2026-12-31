@@ -13,6 +13,7 @@ export type Mark = What & Where & {
   id: string; at: number; len?: number;
   /** first frame of each word, from the voice */ beats?: number[];
   /** goes on where this mark ended, without lifting */ from?: string;
+  /** with `from` a word: goes on from the end of its last letter, not from the last dot or bar */ exit?: boolean;
   pen?: PenName; weight?: number; ink?: string; dryBrush?: number;
   /** the line gets thicker (or thinner) on its way: its end has `swell` times the weight of its beginning, a body, a path that comes nearer */ swell?: number;
   /** how much a drawn line trembles like a hand: 1 usual, 0 ruler. Writing has its own life. */ waver?: number;
@@ -35,10 +36,10 @@ export type Film = {
   /** level of the pen on the paper, made from the line itself; default -26, false: none */ scratch?: number | false; fx_db?: number; bed_db?: number;
 };
 /** A mark made ready: the stroke, the frame each sample is written, words with their boxes. */
-export type Ready = { mark: Mark; line: Stroke; when: number[]; end: number; box: [number, number, number, number]; words: { text: string; box: [number, number, number, number]; from: number; to: number }[]; unit: number; weight: number };
+export type Ready = { mark: Mark; line: Stroke; when: number[]; end: number; box: [number, number, number, number]; words: { text: string; box: [number, number, number, number]; from: number; to: number }[]; unit: number; weight: number; exit?: number };
 
 const has = (m: object, k: string) => (m as Record<string, unknown>)[k] !== undefined;
-const outline = (w: What & Where, look: Look, label: string): { line: Line; parts: { text: string; i0: number; i1: number }[]; unit: number; weight: number } => {
+const outline = (w: What & Where, look: Look, label: string): { line: Line; parts: { text: string; i0: number; i1: number; main?: number }[]; unit: number; weight: number } => {
   if (has(w, "write") === has(w, "draw")) throw new Error(`${label}: give either "write" (a text) or "draw" (a form), not ${has(w, "write") ? "both" : "neither"}.`);
   const x = w.x ?? 0, y = w.y ?? 0;
   if (w.write !== undefined) {
@@ -46,8 +47,8 @@ const outline = (w: What & Where, look: Look, label: string): { line: Line; part
     if (!HANDS[hand]) throw new Error(`${label}: hand "${hand}" does not exist. Use letter, note or caps.`);
     const ws = handwrite(w.write, hand, size, w.track), a = Math.min(...ws.map((q) => q.x0)), b = Math.max(...ws.map((q) => q.x1));
     if (w.align && !["l", "c", "r"].includes(w.align)) throw new Error(`${label}: align is "l", "c" or "r", not "${w.align}".`);
-    const dx = w.align === "l" ? -a : w.align === "r" ? -b : -(a + b) / 2, parts: { text: string; i0: number; i1: number }[] = [];
-    let n = 0; for (const q of ws) { parts.push({ text: q.text, i0: n, i1: n + q.line.x.length }); n += q.line.x.length; }
+    const dx = w.align === "l" ? -a : w.align === "r" ? -b : -(a + b) / 2, parts: { text: string; i0: number; i1: number; main?: number }[] = [];
+    let n = 0; for (const q of ws) { parts.push({ text: q.text, i0: n, i1: n + q.line.x.length, main: n + q.main }); n += q.line.x.length; }
     const c = Math.cos(((w.rot ?? 0) * Math.PI) / 180), s = Math.sin(((w.rot ?? 0) * Math.PI) / 180);
     return { line: place(chain(...ws.map((q) => q.line)), x + dx * c, y + dx * s, 1, w.rot), parts, unit: (size * 100) / 220, weight: size * (hand === "caps" ? 0.075 : 0.07) };
   }
@@ -70,7 +71,7 @@ export const ready = (film: Film, id: string): Ready => {
   let { line, parts, unit, weight } = outline(m, film.look, label);
   if (m.from) {
     if (film.marks.findIndex((q) => q.id === m.from) >= film.marks.indexOf(m)) throw new Error(`${label}: from "${m.from}" must be a mark that stands before it in the list.`);
-    const p = ready(film, m.from).line, e = p.x.length - 1, ex = p.x[e]!, ey = p.y[e]!;
+    const src = ready(film, m.from), p = src.line, e = m.exit ? (src.exit ?? p.x.length) - 1 : p.x.length - 1, ex = p.x[e]!, ey = p.y[e]!;
     if (m.x === undefined && m.y === undefined) line = place(line, ex - line.x[0]!, ey - line.y[0]!);
     else if (Math.hypot(line.x[0]! - ex, line.y[0]! - ey) > 3) {
       const link = through([{ x: ex, y: ey, dir: headingAt(p, e, -1) }, { x: line.x[0]!, y: line.y[0]!, dir: headingAt(line, 0, 1) }], 2.4), k = link.x.length;
@@ -94,7 +95,7 @@ export const ready = (film: Film, id: string): Ready => {
     let a = 0, b = 1; for (let q = 0; q < 24; q++) { const c = (a + b) / 2; if (C(c * len, 0, len) < t) a = c; else b = c; } when[i] = m.at + b * len;
   });
   const sub = (i0: number, i1: number) => boxOf({ x: st.x.slice(i0, i1), y: st.y.slice(i0, i1), up: [] });
-  const out: Ready = { mark: m, line: st, when, end: when[when.length - 1]!, box: boxOf(st), unit, weight: wide, words: parts.map((q) => ({ text: q.text, box: sub(q.i0, q.i1), from: when[q.i0]!, to: when[q.i1 - 1]! })) };
+  const out: Ready = { mark: m, line: st, when, end: when[when.length - 1]!, box: boxOf(st), unit, weight: wide, exit: m.from ? undefined : parts[parts.length - 1]?.main, words: parts.map((q) => ({ text: q.text, box: sub(q.i0, q.i1), from: when[q.i0]!, to: when[q.i1 - 1]! })) };
   all.set(id, out);
   return out;
 };
