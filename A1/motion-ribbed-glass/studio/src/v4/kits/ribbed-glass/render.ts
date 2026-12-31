@@ -13,7 +13,7 @@ const LUT = (() => { const t = new Float32Array(4097); for (let i = 0; i <= 4096
 const NOISE = (() => { const t = new Float32Array(N); for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i++) { const v = 52.9829189 * ((0.06711056 * x + 0.00583715 * y) % 1); t[i] = v - Math.floor(v); } return t; })();
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
-type Layer = { far: number; rgb: [number, number, number]; a: number; box: [number, number, number, number]; slip: Float32Array | null; facet: { a: number; b: number } | null; at: (x: number, y: number) => number; reach: number };
+type Layer = { far: number; rgb: [number, number, number]; a: number; box: [number, number, number, number]; slip: Float32Array | null; facet: { a: number; b: number } | null; at: (x: number, y: number) => number; sharp?: (x: number, y: number) => number; reach: number };
 const slipTable = (s: Form["slip"], f: number) => { if (!s?.length) return null; const t = new Float32Array(121); for (let n = -60; n <= 60; n++) t[n + 60] = slipOf(s, n, f); return t; };
 
 /** Distance to the edge of a form, negative inside. */
@@ -42,12 +42,16 @@ const wordLayer = (film: Film, w: Word, f: number): Layer | null => {
   const x0 = Math.max(0, Math.floor(q.x + q.s * Math.min(...ls.map((o) => o.x + o.l.x0)) - pad)), x1 = Math.min(W, Math.ceil(q.x + q.s * Math.max(...ls.map((o) => o.x + o.l.x1)) + pad));
   const y0 = Math.max(0, Math.floor(q.y + q.s * Math.min(...ls.map((o) => o.y + o.l.top)) - pad)), y1 = Math.min(H, Math.ceil(q.y + q.s * Math.max(...ls.map((o) => o.y + o.l.bottom)) + pad));
   const w0 = x1 - x0, h0 = y1 - y0; if (w0 < 2 || h0 < 2) return null;
-  ctx.clearRect(x0, y0, w0, h0); ctx.fillStyle = "#000"; ctx.filter = blur ? `blur(${blur}px)` : "none"; drawWord(film, w, q, ctx); ctx.filter = "none";
-  const d = ctx.getImageData(x0, y0, w0, h0).data, m = new Float32Array(w0 * h0); for (let i = 0; i < m.length; i++) m[i] = d[4 * i + 3]! / 255;
-  const get = (x: number, y: number) => (x < 0 || y < 0 || x >= w0 || y >= h0 ? 0 : m[y * w0 + x]!);
-  const at = (x: number, y: number) => { x -= x0; y -= y0; if (x < -1 || y < -1 || x > w0 || y > h0) return 0; const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j;
-    if (u < 1e-3 && v < 1e-3) return get(i, j); return (get(i, j) * (1 - u) + get(i + 1, j) * u) * (1 - v) + (get(i, j + 1) * (1 - u) + get(i + 1, j + 1) * u) * v; };
-  return { far: q.far, rgb: linear(q.color), a: q.a, box: [x0, y0, x1, y1], slip: slipTable(w.slip, f), facet: facetAt(w.facet, f), at, reach: 1 };
+  const mask = (soft: number) => {
+    ctx.clearRect(x0, y0, w0, h0); ctx.fillStyle = "#000"; ctx.filter = soft ? `blur(${soft}px)` : "none"; drawWord(film, w, q, ctx); ctx.filter = "none";
+    const d = ctx.getImageData(x0, y0, w0, h0).data, m = new Float32Array(w0 * h0); for (let i = 0; i < m.length; i++) m[i] = d[4 * i + 3]! / 255; return m; };
+  // Only the glass makes a far word soft: beside the pane and in the lens it is sharp.
+  const m = mask(blur), clear = blur ? mask(0) : m;
+  const read = (m: Float32Array) => { const get = (x: number, y: number) => (x < 0 || y < 0 || x >= w0 || y >= h0 ? 0 : m[y * w0 + x]!);
+    return (x: number, y: number) => { x -= x0; y -= y0; if (x < -1 || y < -1 || x > w0 || y > h0) return 0; const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j;
+    if (u < 1e-3 && v < 1e-3) return get(i, j); return (get(i, j) * (1 - u) + get(i + 1, j) * u) * (1 - v) + (get(i, j + 1) * (1 - u) + get(i + 1, j + 1) * u) * v; }; };
+  const at = read(m), sharp = blur ? read(clear) : at;
+  return { far: q.far, rgb: linear(q.color), a: q.a, box: [x0, y0, x1, y1], slip: slipTable(w.slip, f), facet: facetAt(w.facet, f), at, sharp, reach: 1 };
 };
 
 const scene = (film: Film, f: number) => {
@@ -89,7 +93,8 @@ const scene = (film: Film, f: number) => {
         const rib = q.rib[i]!; sx = q.bx[i]! + q.dx[i]! * far; sy = q.by[i]! + q.dy[i]! * far;
         if (L.slip && rib > -9999) { const s = L.slip[clamp(rib + 60, 0, 120)]!; if (turned) sx -= s; else sy -= s; }
         const gx = q.gx[i]! + q.ex[i]! * far, gy = q.gy[i]! + q.ey[i]! * far, foot = Math.max(Math.abs(gx), Math.abs(gy)), n = foot <= 1.15 || foot < L.reach * 0.5 ? 1 : Math.min(9, Math.ceil(foot * 1.25));
-        if (n === 1) a = L.at(sx, sy); else { for (let k = 0; k < n; k++) { const o = (k + 0.5) / n - 0.5; a += L.at(sx + gx * o, sy + gy * o); } a /= n; }
+        const look = L.sharp && rib === -9999 ? L.sharp : L.at;
+        if (n === 1) a = look(sx, sy); else { for (let k = 0; k < n; k++) { const o = (k + 0.5) / n - 0.5; a += look(sx + gx * o, sy + gy * o); } a /= n; }
         if (L.facet && a > 0) { const u = rib > -9999 ? q.u[i]! : L.facet.b - L.facet.a > 1 ? 0 : 9, e = 0.05; a *= rib > -9999 ? clamp((u - L.facet.a) / e + (L.facet.a <= -1 ? 1 : 0.5)) * clamp((L.facet.b - u) / e + (L.facet.b >= 1 ? 1 : 0.5)) : u === 9 ? 0 : 1; }
       }
       if (a <= 0.0005) continue;

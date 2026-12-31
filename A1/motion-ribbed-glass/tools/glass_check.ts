@@ -67,7 +67,9 @@ const texts = film.words.map((w: any) => {
   const a = Math.max(0, w.in), z = Math.min(w.out, film.frames);
   if (z <= a) { bad.push(`${name(w)} is never on screen (in ${w.in}, out ${w.out})`); return null; }
   const st = Array.from({ length: z - a }, (_, i) => K.breakOf(film, w, a + i)), rib = (f: number) => Math.min(120, ...K.panesAt(film, f).map((p: any) => p.rib));
-  const read = st.map((s: any, i: number) => s.a > 0.85 && (s.off < rib(a + i) * 0.3 || s.part > 0.93)), whole = st.map((s: any) => s.whole);
+  // a word that leaves with its pane counts only while it is in the frame
+  const inside = (f: number) => { const b = K.boxOf(film, w, f); return b[2] > 0 && b[0] < 1080 && (w.loose || (b[0] >= 30 && b[2] <= 1050)); };
+  const read = st.map((s: any, i: number) => s.a > 0.85 && (s.off < rib(a + i) * 0.3 || s.part > 0.93) && inside(a + i)), whole = st.map((s: any) => s.whole);
   let run = 0, best = 0, from = -1; read.forEach((v: boolean, i: number) => { run = v ? run + 1 : 0; if (run > best) { best = run; from = a + i - run + 1; } });
   const wf = whole.indexOf(true), broken = st.filter((s: any) => s.a > 0.3 && !s.whole).length, n = whole.filter(Boolean).length, words = w.say.split(/\s+/).length, want = 10 + 4 * words;
   if (!w.tease && best < want) bad.push(`${name(w)} can be read for ${best} frames in a row, needs ${want}: bring far to 0 sooner, move the pane off, or let it stay (tease: true if it is never meant to be read)`);
@@ -78,7 +80,7 @@ const texts = film.words.map((w: any) => {
     for (const o of K.linesOf(film, w)) for (const g of o.l.glyphs) { if (/[.,'’…]/.test(g.ch)) continue; const x = q.x + q.s * (o.x + (g.x0 + g.x1) / 2), y = q.y + q.s * (o.y + (g.y0 + g.y1) / 2); if (x < 0 || x > 1080 || y < 0 || y > 1920) continue; at(x, y, h); if (w.on || w.front) { h.bx = x; h.by = y; h.dx = h.dy = 0; } cs.push(ratio(lum(E.linear(q.color)), lum(behind(f, x, y, h, w.front)))); }
     cs.sort((p, q) => p - q); if (cs.length) con = Math.min(con, cs[Math.floor(cs.length * 0.1)]!);
   }
-  const mid = Math.min(z - 1, from < 0 ? m0 : from + best - 1), box = K.boxOf(film, w, mid).map(Math.round), size = Math.round(w.size * K.wordAt(film, w, mid).s), need = size >= 90 ? 3 : 4.5;
+  const mid = m0, box = K.boxOf(film, w, mid).map(Math.round), size = Math.round(w.size * K.wordAt(film, w, mid).s), need = size >= 90 ? 3 : 4.5;
   if (!w.tease && con < need) bad.push(`${name(w)} has contrast ${con.toFixed(1)} where it is weakest, needs ${need}: another colour, or move the form behind it`);
   if (!w.loose && !w.tease && (box[0]! < 70 || box[2]! > 1010 || box[1]! < 270 || box[3]! > 1300)) bad.push(`${name(w)} leaves the safe area (x 70 to 1010, y 270 to 1300): ${box.join(" ")}`);
   if (w.tease && broken < 6) note.push(`${name(w)} is a tease but is never broken: is there a pane in front of it, and is far above 20?`);

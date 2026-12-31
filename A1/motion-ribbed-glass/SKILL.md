@@ -59,6 +59,7 @@ It goes with the rib: `far` 40 at `rib` 96 looks like 30 at 72. Forms stand 30 t
 - Strips fall: `step` 1 to 1.5 frames from rib to rib, `len` 20 to 24 for each.
 - The lens glides 18 to 26 frames and stops; it searches past one thing before it finds the right one. It leaves with `fall` in 13 to 18.
 - One thing moves at a time: pane, or word, or form. Rest 20 frames after each word is whole.
+- Ten seconds (one scene, `--scene`) hold one thing the glass does, three or four texts of about 12 words together, and a third of the time for the last one.
 - First 12 frames: a broken word is on its way to us. Last 20: a narrow pane passes over the name, or a form breathes.
 
 ## From a line of copy to a picture
@@ -87,7 +88,7 @@ Use each once in a film.
 | Comes up to the glass | understood, arrived | 26 to 34 | word key `far: 0` |
 | Goes away from it | forgotten, no longer true | 12 | `go: "condense"`, or key `far: 150` |
 | Never quite arrives | a secret, not ready | rest | `far: 30`, `tease: true` |
-| Pane slides off | the plain truth | 30 to 34 | pane key `x`, `still: true` |
+| Pane slides off | the plain truth | 30 to 34 | pane key `x: 1700`, `still: true`; what it leaves is sharp at any `far` |
 | Pane covers half | known and unknown at once | stays | `x: 810, w: 540` |
 | Pane comes back | doubt | 30 | pane key |
 | Pane narrows to a column | only here still unclear | 26 | pane key `w: 216`, `still: true` |
@@ -160,7 +161,8 @@ tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> d
 setsid nohup tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> > /tmp/render.log 2>&1 &    # out/v4/final/, two copies with sound
 # after a change of sound only: the same line with `encode` at the end
 .venv/bin/python tools/band_check.py out/v4/final/<file name>-drive.mp4      # steps in soft colour after the encoder
-ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=180:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg       # 7 seconds a sheet, then -ss 7, 14, 21
+ffmpeg -y -i out/v4/<NN>_draft.mp4 -i out/v4/<NN>_mix.wav -c:v copy -shortest out/v4/<NN>_listen.mp4      # the draft with sound
+ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=180:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg       # 7 seconds a sheet, then -ss 7, 14, 21; ten seconds: -t 10 and tile=10x6
 ```
 
 A line that starts with FAULT means exit code 1.
@@ -201,7 +203,7 @@ export const film: Film = {
 
 **Lenses** `name keys`, and `in out clears edge`. Keys: `x y r mag`. `clears` (default true) looks through the pane as if it were not there. `edge` is the colour of the rim: on a pale ground take the ink.
 
-**Room** `ground ink` as keys. `rest_from`: frame of the last information, 75 frames before the end, with `--scene` a third of the film. **Sounds** `{ f, s, note, db, len, to, pan }`: `tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat`; `len` in frames for `air drag draw stretch`, `air` is centred on `f`; clear event -20, detail -28. **Bed** `{ from, to, chord, db, fade, fall }`, -36. **grounds**: name and frame of every change of the ground, only for the check.
+**Room** `ground ink` as keys. `rest_from`: frame at which the last text begins to appear; from there to the end it takes 75 frames, with `--scene` a third of the film. **Reading time**: 10 frames plus 6 per word, or `last` plus 8. **Sounds** `{ f, s, note, db, len, to, pan }`: `tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat`; `len` in frames for `air drag draw stretch`, `air` is centred on `f`; clear event -20, detail -28. **Bed** `{ from, to, chord, db, fade, fall }`, -36. **grounds**: name and frame of every change of the ground, only for the check.
 
 **Helpers** from `kits/ribbed-glass/film`; `film` may be a film without the part you are building:
 ```ts
@@ -220,6 +222,7 @@ The word comes `len` + 15 frames after `at` of its stems (38 with the usual `len
 - **"can be read for n frames"** counts frames in a row in which no part of the word stands further than 0.3 ribs from its place.
 - **Shimmer** comes from ribs that travel fast over a hard edge: `still: true`, a longer glide, or less contrast at that moment. The door cannot stand still; give it `power: 0.4` in its key.
 - **A pane edge that rests across a word** looks like a mistake unless half a word is the idea. The check notes it.
+- **A line written on the pane leaves with it**: its reading time ends when it touches the edge of the frame, the check counts so.
 - **The word is whole but dull**: only its form stands behind it with `far: 0` too. Give the form 30 to 60.
 - **Everything arrives in the same way.** Out of ten words at most five may condense; the others slide free, fall in, are found, are written on the glass.
 - **Things that cross words on their way**: forms go behind, but discs that change places run through the line being read. Let the word come when they stand.
@@ -231,6 +234,6 @@ The word comes `len` + 15 frames after `at` of its stems (38 with the usual `len
 
 ## Other subjects
 
-- **An optician, "Better now?"** Stone ground, olive ink, one coral disc. "Better?" at `far` 45. The lens comes down over it: "Better." It leaves; the pane melts flat (`power: 0`): "Now?" is whole without any help.
+- **A piano tuner, "It was never you."** Stone ground, olive ink, one coral disc. "Wrong." at `far` 45. The lens comes down over its middle: "on". It leaves; the pane melts flat (`power: 0`) and the whole line stands there: "The piano was wrong. On Friday it is right."
 - **A law office, "We will tell you when."** A dark blue door. Shapes pass, one word written on the glass: "Private." The ribs trade it for "Yours." Then the door opens on one plain line.
 - **A swimming bath in winter.** Pale blue, milk, salmon. Strips of "Monday" fall into the water; the ribs lie down and are waves; "Warm." rises out of them.
