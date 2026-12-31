@@ -42,7 +42,7 @@ export const Page = ({ film, f, children, under, blur = 0.32 }: { film: Film; f:
           {forms(film, f).map((q, i) => {
             if (!seen(q.x, q.y, q.x + q.w, q.y + q.h) || q.drawn <= 0) return null;
             if (q.kind === "rule") return rect({ ...q, w: q.w * q.drawn }, `f${i}`);
-            if (q.kind === "band") return rect({ ...q, h: q.h * q.drawn }, `f${i}`);
+            if (q.kind === "band") return rect({ ...q, y: q.up ? q.y + q.h * (1 - q.drawn) : q.y, h: q.h * q.drawn }, `f${i}`);
             return q.line ? <path key={`f${i}`} d={q.d} transform={`translate(${q.x} ${q.y}) scale(${q.s})`} fill="none" stroke={q.color} strokeWidth={q.line} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={q.drawn < 1 ? `${q.drawn} 2` : undefined} /> : <path key={`f${i}`} d={q.d} transform={`translate(${q.x} ${q.y}) scale(${q.s})`} fill={q.color} opacity={q.drawn} />;
           })}
           {under}

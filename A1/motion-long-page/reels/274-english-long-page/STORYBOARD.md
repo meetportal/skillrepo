@@ -8,15 +8,16 @@
 
 | Frames | Picture | What the page does |
 |---|---|---|
-| 0 to 82 | Cold email advice / Words, words, words.* | the headline repeats itself line by line, the mark turns vermilion on the spoken "words" |
-| 82 to 109 | Shorter, shorter, shorter, shorter. | set anew as "Shorter." and the page below moves up |
-| 109 to 172 | Friendlier :) / Add a joke. | italic; the answer is printed upside down |
-| 172 to 193 | Fine. | a paragraph of one word |
+| 0 to 80 | Cold email advice / Words, words, words.* | opens on the first word, pulls back while the others are set; the mark turns vermilion on the spoken "words" |
+| 80 to 109 | Shorter, shorter, shorter, shorter. | set anew as "Shorter." and the page below moves up |
+| 109 to 173 | Friendlier :) / Add a joke. | italic; the answer is printed upside down |
+| 173 to 193 | Fine. | a paragraph of one word |
 | 193 to 274 | But the words only matter if they arrive. | "arrive" is late |
-| 274 to 300 | the whole page | everything, and a blue foot nobody has mentioned |
-| 300 to 358 | s.* The part nobody makes posters about. | close to the mark |
-| 354 to 410 | **signature**: the mark falls down the whole page | lands before "Where it's sent from." |
-| 410 to 550 | Not your main domain.† / † Never that. / A quiet one, made for this. | struck out; a footnote to the footnote, printed smallest and seen largest; one lit line in a dark field |
-| 550 to 608 | Warmed up before it says anything. | words take on heat one by one |
-| 608 to 674 | At last, a poster: Where it's sent from.* | the footnote is the headline, the words are its footnote |
-| 674 to 838 | Set up by Mailinfra* / Start free / * Only pay when it works. | the mark falls once more: the small print is the good news |
+| 274 to 304 | the whole page | everything, and an empty blue foot |
+| 304 to 357 | s.* The part nobody makes posters about. | close to the mark |
+| 353 to 413 | **signature**: the mark falls down the whole page | lands, and "Where it's sent from." is set beside it |
+| 413 to 479 | Not your main domain.† you@yourbrand.co / † Never that. | the address is struck out; a footnote to the footnote, printed smallest and seen largest |
+| 479 to 548 | A quiet one, made for this. you@getyourbrand.co | small, alone in a dark field |
+| 548 to 608 | Warmed up before it says anything. | the heat rises until the picture is vermilion |
+| 608 to 672 | At last, a poster: Where it's sent from.* / * Then write whatever you like. | the footnote is the headline, the words are its footnote |
+| 672 to 838 | Set up by Mailinfra* / Start free at mailinfra.co / * Only pay when it works. | the mark falls once more: the small print is the good news, and the largest line |

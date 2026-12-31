@@ -64,7 +64,7 @@ film.shots.forEach((s, i) => {
       const inside = bx[0]! > 24 && bx[2]! < 1056 && bx[1]! > 200 && bx[3]! < 1400;
       if (!inside || speed > (s.curve === "run" || next?.curve === "run" ? 14 : 9) || px < 40) { if (!inside) fail = `it stands at ${bx.map(Math.round)}`; else if (px < 40) fail = `it is ${Math.round(px)} px`; close(); continue; }
       if (a < 0) a = f;
-      b = f + 1; if (px >= size) { size = px; box = bx.map(Math.round); } color = some[0]!.color;
+      b = f + 1; size = px; box = bx.map(Math.round); color = some[0]!.color;
     }
     close(); if (best) ({ a, b, size, box, color } = best as { a: number; b: number; size: number; box: number[]; color: string });
     if (a < 0) { fault.push(`shot at ${s.at}: "${say}" can never be read whole; ${fail || "it moves all the time"}`); continue; }

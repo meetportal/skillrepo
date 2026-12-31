@@ -40,13 +40,13 @@ export type Block =
   | (Place & { kind: "letter"; dear: string; text: string; close?: string; /** svg path of a drawn signature, in units of `signBox` */ sign?: string; signBox?: [number, number]; size?: number; lead?: number })
   | (Place & { kind: "folio"; left?: string; mid?: string; right?: string; size?: number })
   | (Place & { kind: "rule"; weight?: number; bleed?: boolean; /** share of the span (1) */ share?: number })
-  | (Place & { kind: "band"; /** covers these blocks with `pad` rows above and below, or give row and rows */ around?: string[]; pad?: number; rows?: number; bleed?: boolean })
+  | (Place & { kind: "band"; /** covers these blocks with `pad` rows above and below, or give row and rows */ around?: string[]; pad?: number; rows?: number; bleed?: boolean; /** with act `draw`: which way it grows ("down") */ grow?: "up" | "down" })
   | (Place & { kind: "shape"; d: string; box: [number, number]; /** line width in units of the path; without it the form is filled */ line?: number });
 export type PageSpec = { w: number; margin: number; cols: number; gutter: number; /** baseline unit in page pixels; every baseline lies on a multiple */ row: number };
 
 export type Piece = { text: string; style: Style; dx: number; dy: number };
 export type Word = { uid: string; block: string; n: number; key: string; full: string; pieces: Piece[]; x: number; y: number; k: number; adv: number; x0: number; x1: number; y0: number; y1: number; cap: number; size: number; line: number; tone: Tone; cont?: boolean; upside?: boolean };
-export type Form = { block: string; kind: "rule" | "band" | "shape"; x: number; y: number; w: number; h: number; tone: Tone; d?: string; s?: number; line?: number };
+export type Form = { block: string; kind: "rule" | "band" | "shape"; x: number; y: number; w: number; h: number; tone: Tone; d?: string; s?: number; line?: number; up?: boolean };
 export type Box = { x0: number; y0: number; x1: number; y1: number };
 export type LineInfo = { block: string; n: number; chars: number; ratio: number; hyphen: boolean; last: boolean; y: number; width: number; want: number; just: boolean; gaps: number[]; first: string; body: boolean };
 export type Laid = { words: Word[]; forms: Form[]; boxes: Record<string, Box>; lines: LineInfo[]; order: string[]; layers: Record<string, { speed: number; meet: number }> };
@@ -328,12 +328,12 @@ export const layoutPage = (spec: PageSpec, look: Look, blocks: Block[], over: Ov
   const late = all.filter((b) => b.beside), gone = new Set(all.filter((b) => b.gone).map((b) => b.id));
   for (const b of all) if (!b.beside && !gone.has(b.id)) put(b);
   for (const b of late) if (!gone.has(b.id)) put(b);
-  for (const b of all) if (b.kind === "band" && !gone.has(b.id)) {
+  for (const b of [...all].reverse()) if (b.kind === "band" && !gone.has(b.id)) {
     const boxes = (b.around ?? []).map((id) => boxOf(laid, id)), pad = (b.pad ?? 6) * u;
     if (!boxes.length && (b.row === undefined || !b.rows)) throw new Error(`the band "${b.id}" needs around: ["id"] or row and rows`);
     const y0 = boxes.length ? Math.floor((Math.min(...boxes.map((q) => q.y0)) - pad) / u) * u : b.row! * u, y1 = b.rows ? y0 + b.rows * u : Math.ceil((Math.max(...boxes.map((q) => q.y1)) + pad) / u) * u;
     const col = b.col ?? 1, span = b.span ?? spec.cols - col + 1, x = spec.margin + (col - 1) * (cw + spec.gutter), W = span * cw + (span - 1) * spec.gutter;
-    laid.forms.unshift({ block: b.id, kind: "band", tone: b.tone ?? "accent", x: b.bleed ? -3 * spec.w : x - spec.gutter, y: y0, w: b.bleed ? 7 * spec.w : W + 2 * spec.gutter, h: y1 - y0 });
+    laid.forms.unshift({ block: b.id, kind: "band", tone: b.tone ?? "accent", x: b.bleed ? -3 * spec.w : x - spec.gutter, y: y0, w: b.bleed ? 7 * spec.w : W + 2 * spec.gutter, h: y1 - y0, up: b.grow === "up" });
     laid.boxes[b.id] = { x0: x, x1: x + W, y0, y1 };
   }
   return laid;

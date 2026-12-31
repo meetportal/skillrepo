@@ -218,13 +218,13 @@ export const poses = (film: Film, f: number): WordPose[] => {
   }
   return out;
 };
-export type FormPose = { kind: string; x: number; y: number; w: number; h: number; color: string; d?: string; s?: number; line?: number; drawn: number };
+export type FormPose = { kind: string; x: number; y: number; w: number; h: number; color: string; d?: string; s?: number; line?: number; up?: boolean; drawn: number };
 export const forms = (film: Film, f: number): FormPose[] => {
   const r = prepare(film), t = track(r, f), now = stateAt(r, f), e = t && f < t.end ? CURVES[t.curve](lin(f, t.at, t.at + (t.end - t.at) * 0.8)) : 1;
   return now.forms.map((q) => {
     const was = e < 1 && t ? t.from.forms.find((v) => v.block === q.block) : undefined, d = r.draw.get(q.block), sh = layerShift(film, f, q.block);
     const g = (k: "x" | "y" | "w" | "h") => (was ? mix(was[k], q[k], e) : q[k]);
-    return { kind: q.kind, x: g("x"), y: g("y") + sh, w: g("w"), h: g("h"), color: toneOf(film.look, q.tone), d: q.d, s: was?.s ? mix(was.s, q.s!, e) : q.s, line: q.line, drawn: d ? (q.kind === "rule" ? soft(lin(f, d.at, d.at + d.len)) : CURVES.hand(lin(f, d.at, d.at + d.len))) : 1 };
+    return { kind: q.kind, x: g("x"), y: g("y") + sh, w: g("w"), h: g("h"), color: toneOf(film.look, q.tone), d: q.d, s: was?.s ? mix(was.s, q.s!, e) : q.s, line: q.line, up: q.up, drawn: d ? (q.kind === "rule" ? soft(lin(f, d.at, d.at + d.len)) : CURVES.hand(lin(f, d.at, d.at + d.len))) : 1 };
   });
 };
 export type LinePose = { kind: string; x: number; y: number; w: number; h: number; color: string; alpha: number; stroke?: number };
