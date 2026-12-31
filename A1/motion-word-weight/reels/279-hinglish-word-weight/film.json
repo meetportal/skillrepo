@@ -200,7 +200,7 @@
   },
   {
    "auto": true,
-   "f": 315.6,
+   "f": 315.3,
    "s": "thud",
    "note": "Bb3",
    "db": -13.8,
@@ -212,6 +212,15 @@
    "s": "air",
    "len": 24,
    "db": -36
+  },
+  {
+   "auto": true,
+   "f": 330.9,
+   "s": "thud",
+   "note": "Bb3",
+   "db": -21.5,
+   "pan": 0.18,
+   "who": "invoice on saath"
   },
   {
    "f": 343,
