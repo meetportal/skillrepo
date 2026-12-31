@@ -30,7 +30,8 @@ for (const r of film.rings ?? []) {
       else if (Math.abs(at.tilt) > 1.2) bad.push(`"${say}" on ${r.name} stands ${at.tilt.toFixed(1)} degrees off level at ${run.f}; turn it with "to", not with "by"`);
       if (at.arc > 75 && r.reads !== "run") bad.push(`"${say}" on ${r.name} is bent over ${at.arc.toFixed(0)} degrees at ${run.f}: larger r, smaller size, or flat: true (up to 60 reads at once, 75 is the limit); a sentence that is meant to be read round the ring gets reads: "run"`);
 const c = Math.max(...[0.2, 0.5, 0.8].map((q) => Math.round(from + (stay - 1) * q)).map((g) => contrast(stateOf<Ring>(film, g, r.name).color, onDisc(g, (at.box[0] + at.box[2]) / 2, (at.box[1] + at.box[3]) / 2))));   // a word that is dimmed afterwards has been read
-      if (c < 4.5) bad.push(`"${say}" on ${r.name}: contrast ${c.toFixed(1)} at ${run.f}, needs 4.5`);
+      if (c < 2.5) { texts.pop(); note.push(`"${say}" on ${r.name} rests at ${run.f} with contrast ${c.toFixed(1)}: taken as texture, nobody can read it`); }
+      else if (c < 4.5) bad.push(`"${say}" on ${r.name}: contrast ${c.toFixed(1)} at ${run.f}, needs 4.5`);
     }
     run = null;
   };

@@ -5,3 +5,4 @@ reels/starter-type-rings/
 studio/public/vo/*
 !studio/public/vo/*-type-rings/
 studio/public/vo/*/vo.wav
+__pycache__/

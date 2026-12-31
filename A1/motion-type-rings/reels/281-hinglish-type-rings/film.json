@@ -175,19 +175,6 @@
    "size": 107
   },
   {
-   "say": "phir se.",
-   "in": 344,
-   "out": 350,
-   "box": [
-    780,
-    800,
-    958,
-    849
-   ],
-   "size": 57,
-   "ring": "rim"
-  },
-  {
    "say": "Nayi machine.",
    "in": 366,
    "out": 432,
