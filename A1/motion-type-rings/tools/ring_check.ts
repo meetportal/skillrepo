@@ -29,7 +29,7 @@ for (const r of film.rings ?? []) {
       if (Math.abs(at.tilt) > 1.2 && Math.abs(eyeOf(film, run.f).rot) > 0.5) note.push(`"${say}" on ${r.name} is read at ${run.f} while the view is tilted ${eyeOf(film, run.f).rot.toFixed(0)} degrees; if that is not meant, rot: 0`);
       else if (Math.abs(at.tilt) > 1.2) bad.push(`"${say}" on ${r.name} stands ${at.tilt.toFixed(1)} degrees off level at ${run.f}; turn it with "to", not with "by"`);
       if (at.arc > 75 && r.reads !== "run") bad.push(`"${say}" on ${r.name} is bent over ${at.arc.toFixed(0)} degrees at ${run.f}: larger r, smaller size, or flat: true (up to 60 reads at once, 75 is the limit); a sentence that is meant to be read round the ring gets reads: "run"`);
-      const c = contrast(stateOf<Ring>(film, run.f, r.name).color, onDisc(run.f, (at.box[0] + at.box[2]) / 2, (at.box[1] + at.box[3]) / 2));
+const c = Math.max(...[0.2, 0.5, 0.8].map((q) => Math.round(from + (stay - 1) * q)).map((g) => contrast(stateOf<Ring>(film, g, r.name).color, onDisc(g, (at.box[0] + at.box[2]) / 2, (at.box[1] + at.box[3]) / 2))));   // a word that is dimmed afterwards has been read
       if (c < 4.5) bad.push(`"${say}" on ${r.name}: contrast ${c.toFixed(1)} at ${run.f}, needs 4.5`);
     }
     run = null;
@@ -54,11 +54,12 @@ for (const r of film.rings ?? []) {
 // rings that lie over each other, at every rest
 const seen = new Set<string>();
 for (let f = 0; f < film.frames; f += 5) {
-  const on = (film.rings ?? []).map((r) => stateOf<Ring>(film, f, r.name)).filter((r) => r.on && r.alpha > 0.3 && (r.open ?? 0) < 0.02 && (r.part ?? 1) > 0.05);
+  const on = (film.rings ?? []).map((r) => stateOf<Ring>(film, f, r.name)).filter((r) => r.on && r.alpha > 0.3 && Math.abs(rotOf(film, f + 1, r.name) - r.rot) < 0.4 && Math.abs(stateOf<Ring>(film, f + 1, r.name).r - r.r) < 1 && (r.open ?? 0) < 0.02 && (r.part ?? 1) > 0.05);
   const span = (r: Ring): [number, number] => { const s = settingOf(film, r), l = s.words.map((w) => w.line); if (r.set === "spoke") { const w = Math.max(...l.map((q) => q.x1 - q.x0)); return r.read === "left" ? [r.r, r.r + w] : [r.r, r.r + w]; } const up = Math.max(...l.map((q) => -q.top)), dn = Math.max(0, ...l.map((q) => q.bottom)) * 0.4; return r.read === "bottom" ? [r.r - up, r.r + dn] : [r.r - dn, r.r + up]; };
   // short rings may share a radius as long as their words stand at different angles
   const arcs = (r: Ring & { rot?: number }): [number, number][] => { const s = settingOf(film, r), side = r.set === "spoke" ? { top: 0, right: 90, bottom: 180, left: 270 }[r.read ?? "right"] : r.read === "bottom" ? 180 : 0; return s.words.map((w) => [side + w.angle * s.sign + (r.rot ?? 0), r.set === "spoke" ? ((r.size * 0.4) / r.r) * 57.3 : ((w.line.x1 - w.line.x0 + (w.line.glyphs.length - 1) * s.extra) / 2 / s.mid) * 57.3]); };
-  const meet = (a: Ring, b: Ring) => arcs(a).some(([x, p]) => arcs(b).some(([y, q]) => Math.abs(((((x - y) % 360) + 540) % 360) - 180) < p + q));
+  const twin = (a: Ring & { rot?: number }, b: Ring & { rot?: number }) => a.r === b.r && a.size === b.size && JSON.stringify(a.items) === JSON.stringify(b.items) && Math.abs((a.rot ?? 0) - (b.rot ?? 0)) < 0.5;   // copies that have not parted yet
+  const meet = (a: Ring, b: Ring) => !twin(a, b) && arcs(a).some(([x, p]) => arcs(b).some(([y, q]) => Math.abs(((((x - y) % 360) + 540) % 360) - 180) < p + q));
   for (let i = 0; i < on.length; i++) for (let j = i + 1; j < on.length; j++) {
     const a = on[i]!, b = on[j]!, k = `${a.name}|${b.name}`;
     if (seen.has(k) || a.at[0] !== b.at[0] || a.at[1] !== b.at[1]) continue;
