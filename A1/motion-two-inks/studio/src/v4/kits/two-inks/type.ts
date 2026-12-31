@@ -81,5 +81,7 @@ export const startX = (l: Line, x: number, align: "c" | "l" | "r" = "c", hang = 
   return align === "l" ? x - l.x0 : align === "r" ? x - l.x1 : x - (l.x0 + end) / 2;
 };
 
+/** The ink width of a line. A centred word ends at x + widthOf / 2, a left one at x + widthOf. */
+export const widthOf = (text: string, s: Style) => { const l = layout(text, s); return l.x1 - l.x0; };
 /** The size at which a line is exactly `width` pixels of ink wide, at most `max`. */
 export const fit = (text: string, width: number, max = 600, s: Omit<Style, "size"> = {}) => { const l = layout(text, { ...s, size: 100 }); return Math.min(max, (100 * width) / (l.x1 - l.x0)); };

@@ -64,6 +64,6 @@ if len(sys.argv) > 2:
         bad.append("nothing moves in the first 0.4 s")
     if d[-20:].max() < .01:
         bad.append("the last frames are frozen")
-    print(f"frames that hardly change: {100 * (d < .35).mean():.0f} %")
+    print(f"frames that hardly change: {100 * (d < .35).mean():.0f} % (50 to 65 is calm, over 75 is a slide show)")
 print("\n".join(["NOTE " + q for q in note] + ["FAULT " + q for q in bad]) or "clean")
 sys.exit(bool(bad))

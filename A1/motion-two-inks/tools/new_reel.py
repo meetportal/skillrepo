@@ -5,10 +5,6 @@ import re
 import shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-VOICES = {
-    "english": {"voice_id": "nPczCjzI2devNBz1zQrb", "voice_name": "Brian (ElevenLabs premade)", "language_code": "en", "voice_settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.3, "speed": 1.0}},
-    "hinglish": {"voice_id": "hpp4J3VqNfWAUOO0d1Us", "voice_name": "Bella (ElevenLabs premade)", "language_code": "hi", "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.35, "speed": 1.0}},
-}
 
 
 def source_reel(number: str) -> tuple[pathlib.Path, str]:
@@ -60,8 +56,7 @@ def main() -> None:
     script_src = code / "script.json" if src_id.startswith("starter-") else ROOT / "reels" / src_id / "script.json"
     script = json.loads(script_src.read_text())
     (dest / "script.json").unlink(missing_ok=True)
-    script.update(VOICES[language] if script.get("language") != language else {})
-    script.update({"title": f"{args.comp} ({language})", "language": language, "script": "Write the script here, at most 50 words."})
+    script.update({"title": f"{args.comp} ({language})", "language": language, "script": "Write the words of the film here, spoken or on screen."})
     (reel_dir / "script.json").write_text(json.dumps(script, ensure_ascii=False, indent=1) + "\n")
     beats = {
         "end_len": 132,

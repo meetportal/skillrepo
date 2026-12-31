@@ -39,7 +39,7 @@ Examples: `reels/268-english-two-inks` (a sender and an inbox cross all the time
 
 ## Colour
 
-- Start with the pair, not with the layout. `bun tools/ink_pair.ts --list` gives seven pairs; `bun tools/ink_pair.ts "#stock" "#a" "#b" "#third"` checks yours. Needed: each ink 3 to 1 on stock, the third 7 to 1 on stock and 3 to 1 on each ink. That forces both inks into the middle: pastel inks cannot carry words, deep inks swallow the third colour.
+- Start with the pair, not with the layout. `bun tools/ink_pair.ts --list` gives seven pairs with their proofed third colour; `bun tools/ink_pair.ts "#stock" "#a" "#b" "#third"` checks yours. Needed: each ink 3 to 1 on stock, the third 7 to 1 on stock and 3 to 1 on each ink. That forces both inks into the middle: pastel inks cannot carry words, deep inks swallow the third colour.
 - Good pairs lie opposite or nearly so and are equally heavy: then neither wins and the overlap is a dark neutral with a tint. Warm and cool reads as two parties at once.
 - True printing often gives a muddy brown or olive. `both` sets a proofed colour: take the true one, pull it towards the cooler ink and make it darker.
 - Stock is warm and near white, `#F3EDE0` to `#F7F0E1`. A dark or strong ground is a plate that covers the frame, not another stock.
@@ -56,7 +56,7 @@ One heavy face for the film, weight 700 to 900, lowercase for single words, sent
 - A flood: 20 to 24 with `hand`. Leaving: 12 to 18 with `leave`. Words leave by a wipe of 8, or on their form.
 - A form turns into the next one: same ink, new place, `x y r` in one key. Avoid removing a form and bringing the same ink in again.
 - Words stay 10 frames plus 6 per word. Rest at least 24 frames after each meeting, 30 for the main word. Then the plates move on; no form hovers, unless floating is what the film is about (then 12 to 20 px in 60 frames, `live`).
-- First 12 frames: a form is already under way over another one. Something still moves in the last 20 frames, or `flow_check` calls the end frozen: the plates draw together to the size of a seal, or a hairline opens (key of 8 to 14 px, 18 to 30 frames, `hand`). Look at it with the draft, not with the final.
+- First 12 frames: a form is already under way. Something still moves in the last 20 frames, or `flow_check` calls the end frozen: the plates draw together to the size of a seal, or a hairline opens (key of 8 to 14 px, 18 to 30 frames, `hand`). Look at it with the draft, not with the final.
 - Ten seconds hold two forms, two meetings, one shared word and about 12 words; the last information stands for a third of it.
 
 ## From a line of copy to a picture
@@ -179,7 +179,7 @@ export const film: Film = {
 ```
 - **Place.** Pixels of the frame, `x y` is the middle of a form; of a word `x` by `align` (`c` default, `l`, `r`) and `y` the baseline of its first line (`\n` for more, `lead` times `size`). `rot` degrees, `s` scale. `on: "sun"`: x y are measured from the middle of that thing and it goes along; it does not take over the size `r`. `show: [from, to]`, `to` is the first frame without it.
 - **Order.** On one plate later items lie on earlier ones, and a `cut` only cuts what stands before it in the list. Between the plates order does not matter.
-- **Keys** name only what changes: `at len curve` and any of `x y rot s r line w h round open`. `len` in frames, default 22 for `glide`. Curves: `glide` (default), `soft` arrives, `hand` rest to rest, `leave`, `snap`, `cut`. The start value stands in the item itself. `live: (f, now) => ({ x: now.x + 3 })` for what keys cannot say; it may return any of the same values.
+- **Keys** name only what changes, and keys of different values may overlap, each value runs on its own: `at len curve` and any of `x y rot s r line w h round open`. `len` in frames, default 22 for `glide`. Curves: `glide` (default), `soft` arrives, `hand` rest to rest, `leave`, `snap`, `cut`. The start value stands in the item itself. `live: (f, now) => ({ x: now.x + 3 })` for what keys cannot say; it may return any of the same values.
 - **Forms**: `disc r`; `ring r line`; `box w h round`; `half r side` (`top` is a dome; `left right bottom`); `quarter r side` (`tl tr br bl`, x y is its corner); `arch w h`; `path d` (absolute M L Q C Z round 0 0).
 - **Shared**: one form in stripes (or bands), every other one on plate a and the rest on b, each showing the letters of the other's stripes; two whole discs with one word are two discs and a word `cut` on each. `split` `letters` (default), `rows`, `columns` with `bands`, `halves`; `first` the plate of the first band; `r` or `w h round` its form, `base` the baseline below the middle (no key); `open` 0: each plate is the whole solid form, 1: its missing stripes are clear and its letters stand free; `lap` 0 a clean seam, 6 a dark thread; `keysA keysB` each plate's own way, 0 is in register. No `ink`.
 - **Handle**: a box with `w: 0, h: 0` and an id prints nothing; what stands `on` it moves and turns as one group.
@@ -194,7 +194,8 @@ export const film: Film = {
 <Print film={film} f={useCurrentFrame()} />
 ```
 ```ts
-size: fit("match", 800, 500, { font: "gabarito", wght: 800, track: -0.03 })      // size for 800 px of ink, at most 500
+size: fit("match", 800, 500, { font: "gabarito", wght: 800, track: -0.03 })      // size for 800 px of ink, at most 500; several lines: fit the widest
+const right = 540 + widthOf("moon", { size: 300, font: "gabarito", wght: 800, track: -0.012 }) / 2;      // where a centred word ends
 const d = meet(330, 330, 420); const l = lens(330, 330, d);                         // distance for an overlap 420 wide; its box { w, h, x } from the first middle
 live: (f) => row({ x0: 70, x1: 1010, gap: -24 }, [1, mix(1, 3, glide(f, 60, 16)), 1], 0)      // trading circles: disc 0 of three, sizes as parts
 live: (f, now) => { const d = drift(f, 4); return { x: now.x + d.x, y: now.y + d.y }; }          // register that breathes

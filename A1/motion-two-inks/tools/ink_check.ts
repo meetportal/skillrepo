@@ -48,6 +48,7 @@ const texts: Record<string, unknown>[] = [];
 for (const it of film.items.filter((i): i is Word | Shared => i.kind === "word" || i.kind === "shared")) {
   const t = typeOf(film, it), e = Math.max(1.6, it.size * 0.016), edge: number[][] = [], one: M = [1, 0, 0, 1, 0, 0];
   for (const q of outlinesOf(t.d)) { let run = 0; for (let i = 0, j = q.length - 2; i < q.length; j = i, i += 2) { const dx = q[i]! - q[j]!, dy = q[i + 1]! - q[j + 1]!, l = Math.hypot(dx, dy); run += l; if (l < 0.5 || run < it.size * 0.11) continue; run = 0; const mx = (q[i]! + q[j]!) / 2, my = (q[i + 1]! + q[j + 1]!) / 2; const g = [mx - (dy / l) * e, my + (dx / l) * e, mx + (dy / l) * e, my - (dx / l) * e]; if (covers(t.d, one, g[0]!, g[1]!) !== covers(t.d, one, g[2]!, g[3]!)) edge.push(g); /* strokes of one letter may lap: that is no edge */ } }
+  let gone = 0, goneAt = 0, wanted = 0;
   let best = 0, bestAt = 0, low = 99, was: readonly number[] | null = null;
   const runs: { a: number; b: number; box: number[]; size: number }[] = [];
   for (let f = it.show?.[0] ?? 0; f < Math.min(film.frames, it.show?.[1] ?? film.frames); f++) {
@@ -55,6 +56,7 @@ for (const it of film.items.filter((i): i is Word | Shared => i.kind === "word" 
     const m = mul(plateOf(film, it.kind === "word" && it.ink === "b" ? "b" : "a", f), placeOf(film, it, f)), s = Math.hypot(m[0], m[1]);
     const cs = [[t.box[0], t.box[1]], [t.box[2], t.box[1]], [t.box[2], t.box[3]], [t.box[0], t.box[3]]].map(([x, y]) => apply(m, x!, y!)), box = [Math.min(...cs.map((c) => c[0])), Math.min(...cs.map((c) => c[1])), Math.max(...cs.map((c) => c[0])), Math.max(...cs.map((c) => c[1]))];
     const mid = [(box[0]! + box[2]!) / 2, (box[1]! + box[3]!) / 2], speed: number = was ? Math.hypot(mid[0]! - was[0]!, mid[1]! - was[1]!) : 0; was = mid;
+    if (speed <= 12 && !it.set) { wanted++; const over = Math.max(-box[0]!, box[2]! - 1080, -box[1]!, box[3]! - 1920); if (over > 0) { gone++; if (!goneAt) goneAt = Math.round(over); } }
     if (speed > 12 || (!it.set && (box[0]! < 0 || box[2]! > 1080 || box[1]! < 0 || box[3]! > 1920))) continue;
     const acts = pull(f), vs = edge.map(([x0, y0, x1, y1]) => { const p = apply(m, x0!, y0!), q = apply(m, x1!, y1!); return C[inkAt(acts, p[0], p[1])]![inkAt(acts, q[0], q[1])]!; });
     const share = vs.filter((v) => v >= 2.4).length / vs.length;
@@ -66,7 +68,8 @@ for (const it of film.items.filter((i): i is Word | Shared => i.kind === "word" 
     if (last && last.b >= f - 2) { last.b = f; if (free(b) > Math.min(0, free(last.box))) last.box = b; last.size = Math.max(last.size, size); } else runs.push({ a: f, b: f, box: b, size });
   }
   const long = runs.filter((r) => r.b - r.a > 5), need = 10 + 6 * it.say.split(/\s+/).length, first = long.findIndex((r) => r.b - r.a + 1 >= need);
-  if (!long.length && !it.set) fault.push(`${name(it)} can never be read: at best ${Math.round(best * 100)} % of its edges show, at frame ${bestAt}. What lies behind it has the same colour, covers it or is not there`);
+  if (!long.length && !it.set && gone > wanted / 2) fault.push(`${name(it)} runs ${goneAt} px off the frame: make it smaller (fit), break it with \\n, or mark it set: true`);
+  else if (!long.length && !it.set) fault.push(`${name(it)} can never be read: at best ${Math.round(best * 100)} % of its edges show, at frame ${bestAt}. What lies behind it has the same colour, covers it or is not there`);
   for (const [k, r] of long.entries()) if (!(first >= 0 && k !== first && r.b - r.a + 1 < need)) texts.push({ say: it.say.replace(/\n/g, " "), in: r.a, out: r.b + 1, box: r.box, size: r.size, low: +low.toFixed(1), ...(it.set ? { set: true } : {}), ...(it.last !== undefined && it.last >= r.a && it.last <= r.b ? { last: it.last } : {}) });
 }
 texts.sort((p, q) => (p.in as number) - (q.in as number));
@@ -81,7 +84,7 @@ const bare: Film = { ...film, items: film.items.filter((i) => i.kind !== "word" 
 const both: number[] = [];
 for (let f = 0; f < film.frames; f++) { const acts: [Act[], Act[]] = [actsOf(bare, "a", f), actsOf(bare, "b", f)]; let k = 0; for (let y = 12; y < 1920; y += 24) for (let x = 12; x < 1080; x += 24) if (inkAt(acts, x, y) === 3) k++; both.push(k / 3600); }
 const meets = both.flatMap((v, f) => (v > 0 && (f === 0 || both[f - 1] === 0) && both.slice(f, f + 6).every((q) => q > 0) ? [f] : [])), top = both.indexOf(Math.max(...both));
-console.log(`the plates meet at ${meets.join(", ") || "never"}; third colour in ${Math.round((100 * both.filter((v) => v > 0.004).length) / both.length)} % of the frames, most at ${top} (${Math.round(both[top]! * 100)} % of the picture)`);
+console.log(`the plates meet at ${meets.join(", ") || "never"}; third colour (forms only) in ${Math.round((100 * both.filter((v) => v > 0.004).length) / both.length)} % of the frames, most at ${top} (${Math.round(both[top]! * 100)} % of the picture)`);
 if (Math.max(...both) < 0.01 && !film.items.some((i) => (i.kind === "word" && i.ink === "both") || i.kind === "shared")) fault.push("the plates never meet: without the third colour this is another skill");
 for (const f of meets) if (f && !film.sounds.some((s) => Math.abs(s.f - f) <= 4 || (s.s === "slide" && f >= s.f && f <= s.f + (s.len ?? 12)))) note.push(`the plates meet at ${f} without a sound`);
 for (const s of film.sounds) if (s.f < 0 || s.f >= film.frames) fault.push(`sound ${s.s} at ${s.f} lies outside the film`);
@@ -89,6 +92,6 @@ const out = path.resolve(import.meta.dir, "../reels", film.id);
 mkdirSync(out, { recursive: true });
 const { id, frames, rest_from, bed, sounds } = film;
 writeFileSync(path.join(out, "film.json"), JSON.stringify({ id, frames, rest_from, grounds: [[look.paper, 0]], texts: texts.filter((t) => !t.set), bed, sounds, ...(film.fx_db !== undefined ? { fx_db: film.fx_db } : {}), ...(film.bed_db !== undefined ? { bed_db: film.bed_db } : {}) }, null, 1));
-console.log("when each word can be read, and its lowest contrast:");
+console.log("when each word can be read, size, lowest contrast (safe area and ending: flow_check):");
 for (const t of texts) console.log(`  ${String(t.in).padStart(4)} to ${String(t.out).padStart(4)}  ${t.size} px  ${t.low}  ${t.say}${t.set ? "  (set)" : ""}`);
 stop();
