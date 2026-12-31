@@ -24,6 +24,8 @@ export type Key = {
   /** extra solid px above and below the line; 1900 floods the frame */
   up?: number;
   down?: number;
+  /** 1: up and down open like an eye round the mouth, 0: evenly along the line. For a flood go from 1 to 0 */
+  lens?: number;
   /** 0..1 along the line: where the voice leaves it */
   mouth?: number;
   /** how far the voice carries before it dies, in px */
@@ -55,8 +57,8 @@ export type VoiceLineDef = {
   /** bars: distance and width */
   pitch?: number;
   bar?: number;
-  /** bars grow both ways (default) or only up from the line */
-  grow?: "both" | "up";
+  /** bars grow both ways (default), only up from the line, or hang down from it */
+  grow?: "both" | "up" | "down";
 };
 export type How = "bars" | "rise" | "inline" | "ride" | "along" | "spoken" | "cut";
 export type Say = {
@@ -73,6 +75,8 @@ export type Say = {
   how?: How;
   /** the line it comes out of; default the first */
   line?: string;
+  /** other lines that open for it too (bars, inline) */
+  also?: string[];
   /** frames it takes to come; bars 14, others 10 */
   len?: number;
   /** goes the way it came ("back", default for bars, rise, inline) or is simply gone */
@@ -117,7 +121,7 @@ const FLAT0 = flat(900);
 const seen = new WeakSet<object>();
 /** What stands in the last frame stays there: it does not start to leave. */
 export const ready = (film: Film) => { if (!seen.has(film)) { seen.add(film); for (const s of film.says) if (s.out >= film.frames) s.bye ??= "cut"; } return film; };
-const START = { amp: 0, bars: 0, swell: 0, w: 10, up: 0, down: 0, mouth: 0.5, reach: 900, calm: 1, wave: 1, from: 0, to: 1, op: 1 };
+const START = { amp: 0, bars: 0, swell: 0, w: 10, up: 0, down: 0, lens: 0, mouth: 0.5, reach: 900, calm: 1, wave: 1, from: 0, to: 1, op: 1 };
 const NUMS = Object.keys(START) as (keyof typeof START)[];
 const KEYS = ["at", "len", "curve", "form", "color", "field", ...NUMS];
 const near = (word: string, list: string[]) => { const score = (a: string) => [...a].filter((c) => word.includes(c)).length / Math.max(a.length, word.length); return [...list].sort((a, b) => score(b) - score(a))[0]; };
@@ -227,6 +231,12 @@ export const blockOf = (film: Film, s: Say, f: number): Block => {
   const box: Block["box"] = [Math.min(...glyphs.map((g) => g.gx + (g.x0 - g.x) * k)), Math.min(...glyphs.map((g) => g.gy + g.y0 * k)), Math.max(...glyphs.map((g) => g.gx + (g.x1 - g.x) * k)), Math.max(...glyphs.map((g) => g.gy + g.y1 * k))];
   const b: Block = { x, y, size, color, lines, glyphs, box, words: word }; (b as Block & { k: number }).k = k; c.set(key, b); return b;
 };
+/** Where each letter of an `along` text stands on its line: middle, turn. null: not on the line (yet). */
+export const alongAt = (film: Film, s: Say, f: number, b: Block): ({ x: number; y: number; a: number } | null)[] => {
+  const l = lineAt(film, lineOf(film, s), f), k = scaleOf(b), off = s.off ?? 26, from = b.glyphs[0]!.gx; let u = s.u ?? 0;
+  for (const r of s.run ?? []) if (f >= r.at) u = mix(u, r.u, CURVES[r.curve ?? "glide"](f + 1, r.at, r.len));
+  return b.glyphs.map((g) => { const at = u * l.length + (g.gx - from) + (g.adv * k) / 2; if (at < 0 || at > l.length) return null; let j = 1; while (j < N - 1 && l.pts[j]!.s < at) j++; const p0 = l.pts[j - 1]!, p1 = l.pts[j]!, t = clamp((at - p0.s) / (p1.s - p0.s || 1)), i0 = l.pts[Math.max(0, j - 6)]!, i1 = l.pts[Math.min(N - 1, j + 6)]!, a = Math.atan2(i1.by - i0.by, i1.bx - i0.bx); return { x: mix(p0.bx, p1.bx, t) + Math.sin(a) * (off + l.w / 2), y: mix(p0.by, p1.by, t) - Math.cos(a) * (off + l.w / 2), a }; });
+};
 export const scaleOf = (b: Block) => (b as Block & { k: number }).k;
 export const lineOf = (film: Film, s: Say) => s.line ?? Object.keys(film.lines)[0]!;
 const BACK: How[] = ["bars", "rise", "inline"];
@@ -242,7 +252,7 @@ export const hereAt = (s: Say, f: number, word = 0, lag = 0): number => {
 export const wholeAt = (s: Say) => Math.max(s.in, ...(s.starts ?? [])) + (s.how === "cut" || !s.how ? 0 : Math.round(lenOf(s) * (s.how === "bars" ? 1.25 : 0.7)));
 /** Openings of a line for the words that stand in it, as [x0, x1, y0, y1]. */
 export const gapsOf = (film: Film, name: string, f: number): [number, number, number, number][] => film.says.flatMap((s) => {
-  ready(film); if (lineOf(film, s) !== name || s.keep || !(s.how === "inline" || s.how === "bars") || f < s.in || f >= s.out) return [];
+  ready(film); if ((lineOf(film, s) !== name && !s.also?.includes(name)) || s.keep || !(s.how === "inline" || s.how === "bars") || f < s.in || f >= s.out) return [];
   const b = blockOf(film, s, f), [x0, , x1] = b.box, pad = b.size * 0.16, mid = (x0 + x1) / 2;
   const rows = s.how === "bars" ? Math.max(...b.glyphs.map((g) => hereAt(s, f, g.word))) : hereAt(s, f), t = s.how === "bars" ? 1 : rows, open = s.how === "bars" ? 2 + pad * rows : pad;
   if (t < 0.004) return [];

@@ -1,7 +1,7 @@
 import { FC, Fragment, ReactNode, useId } from "react";
 import { AbsoluteFill } from "remotion";
-import { CURVES, Curve, chance, clamp, mix, soft } from "./ease";
-import { Block, Film, Glyph, Say, Solved, blockOf, byeOf, gapsOf, groundAt, hear, hereAt, lineAt, lineOf, ready, scaleOf, whoOf, yAt } from "./film";
+import { chance, clamp, mix, soft } from "./ease";
+import { Block, Film, Glyph, Say, Solved, alongAt, blockOf, byeOf, gapsOf, groundAt, hear, hereAt, lineAt, lineOf, ready, scaleOf, whoOf, yAt } from "./film";
 import { N } from "./forms";
 import { spansAt } from "./columns";
 
@@ -41,7 +41,7 @@ export const VoiceLine: FC<{ film: Film; f: number; name: string }> = ({ film, f
       const u = (i + 0.5) / count; if (u < l.from || u > l.to) continue;
       const p = l.pts[Math.round(u * (N - 1))]!; if (cut(p.x, p.y)) continue;
       const w = mix(step + 0.8, wide, l.bars), tall = p.h * l.amp * 1.5 * (0.82 + 0.18 * chance(i, 3)) * l.bars, h = Math.max(mix(l.w, wide, l.bars), l.w * (1 - l.bars) + tall), ang = (Math.atan2(p.nx, -p.ny) * 180) / Math.PI;
-      out.push(<rect key={i} x={n1(-w / 2)} y={n1(def.grow === "up" ? -h + l.w / 2 : -h / 2)} width={n1(w)} height={n1(h)} rx={n1(Math.min(w, h) / 2 * l.bars)} transform={`translate(${n1(p.x)} ${n1(p.y)}) rotate(${n1(ang)})`} />);
+      out.push(<rect key={i} x={n1(-w / 2)} y={n1(def.grow === "up" ? -h + l.w / 2 : def.grow === "down" ? -l.w / 2 : -h / 2)} width={n1(w)} height={n1(h)} rx={n1(Math.min(w, h) / 2 * l.bars)} transform={`translate(${n1(p.x)} ${n1(p.y)}) rotate(${n1(ang)})`} />);
     }
     return <g fill={l.color} opacity={l.op}>{out}</g>;
   }
@@ -53,7 +53,7 @@ export const VoiceLine: FC<{ film: Film; f: number; name: string }> = ({ film, f
   const solid = l.swell > 0.05 || l.up > 0.05 || l.down > 0.05, whole = l.form.closed && a === 0 && b === N - 1 && pieces.length === 1 && !gaps.length;
   return <g opacity={l.op}>{pieces.map((p, k) => {
     if (!solid) return p.length < 2 ? null : <path key={k} d={trace(p) + (whole ? "Z" : "")} fill="none" stroke={l.color} strokeWidth={n1(l.w)} strokeLinecap="round" strokeLinejoin="round" />;
-    const side = (s: 1 | -1) => p.map((q, i) => { const ends = whole ? 1 : Math.sqrt(clamp(Math.min(q.s - p[0]!.s, p[p.length - 1]!.s - q.s) / 60 + 0.02)), h = l.w / 2 + l.swell * q.h * ends + (s > 0 ? l.up : l.down); return { x: q.x + s * q.nx * h, y: q.y + s * q.ny * h }; });
+    const side = (s: 1 | -1) => p.map((q, i) => { const ends = whole ? 1 : Math.sqrt(clamp(Math.min(q.s - p[0]!.s, p[p.length - 1]!.s - q.s) / 60 + 0.02)), h = l.w / 2 + l.swell * q.h * ends + (s > 0 ? l.up : l.down) * (l.lens > 0 ? mix(1, Math.exp(-Math.pow((q.s - l.mouth * l.length) / 300, 2)), l.lens) : 1); return { x: q.x + s * q.nx * h, y: q.y + s * q.ny * h }; });
     return <g key={k}><path d={trace(side(1)) + trace(side(-1).reverse(), whole ? "M" : "L") + "Z"} fill={l.color} fillRule="evenodd" />{!whole && l.w > 3 && l.up < 1 && l.down < 1 ? <path d={trace([p[0]!, p[0]!]) + trace([p[p.length - 1]!, p[p.length - 1]!])} stroke={l.color} strokeWidth={n1(l.w)} strokeLinecap="round" /> : null}</g>;
   })}</g>;
 };
@@ -108,10 +108,8 @@ export const Words: FC<{ film: Film; f: number; s: Say }> = ({ film, f, s }) => 
     return <g fill={b.color}>{b.glyphs.map((g, i) => { const q = hereAt(s, f, g.word); if (q <= 0) return null; const mid = g.gx + (g.adv * k) / 2, a = h(mid - 14), z = h(mid + 14), m = h(mid); if (!a || !z || !m) return null; const turn = Math.atan2(z.v - a.v, 28) * c * 0.6, y = mix(g.gy, m.base - off - l.w / 2 + (g.gy - b.y), c) + m.v * c; return <path key={i} d={g.d} opacity={clamp(q * 2)} transform={`translate(${n1(mid)} ${n1(y)}) rotate(${n1((turn * 180) / Math.PI)}) translate(${n1((-g.adv * k) / 2)} 0) scale(${k.toFixed(5)})`} />; })}</g>;
   }
   // along: the baseline is the line itself
-  let u = s.u ?? 0; for (const r of s.run ?? []) if (f >= r.at) u = mix(u, r.u, CUR(r.curve)(f + 1, r.at, r.len));
-  const off = s.off ?? 26, from = b.glyphs[0]!.gx;
-  return <g fill={b.color}>{b.glyphs.map((g, i) => { const q = hereAt(s, f, g.word), at = u * l.length + (g.gx - from) + (g.adv * k) / 2; if (q <= 0 || at < 0 || at > l.length) return null; let j = 1; while (j < N - 1 && l.pts[j]!.s < at) j++; const p0 = l.pts[j - 1]!, p1 = l.pts[j]!, t = clamp((at - p0.s) / (p1.s - p0.s || 1)), i0 = l.pts[Math.max(0, j - 6)]!, i1 = l.pts[Math.min(N - 1, j + 6)]!, a = Math.atan2(i1.by - i0.by, i1.bx - i0.bx), x = mix(p0.bx, p1.bx, t) + Math.sin(a) * (off + l.w / 2), y = mix(p0.by, p1.by, t) - Math.cos(a) * (off + l.w / 2); return <path key={i} d={g.d} opacity={clamp(q * 2)} transform={`translate(${n1(x)} ${n1(y)}) rotate(${n1((a * 180) / Math.PI)}) translate(${n1((-g.adv * k) / 2)} 0) scale(${k.toFixed(5)})`} />; })}</g>;
+  const on = alongAt(film, s, f, b);
+  return <g fill={b.color}>{b.glyphs.map((g, i) => { const q = hereAt(s, f, g.word), p = on[i]; return q <= 0 || !p ? null : <path key={i} d={g.d} opacity={clamp(q * 2)} transform={`translate(${n1(p.x)} ${n1(p.y)}) rotate(${n1((p.a * 180) / Math.PI)}) translate(${n1((-g.adv * k) / 2)} 0) scale(${k.toFixed(5)})`} />; })}</g>;
 };
-const CUR = (c?: Curve) => CURVES[c ?? "glide"];
 
 export const Says: FC<{ film: Film; f: number; only?: (s: Say) => boolean }> = ({ film, f, only }) => <>{ready(film).says.filter((s) => !only || only(s)).map((s, i) => <Fragment key={i}><Words film={film} f={f} s={s} /></Fragment>)}</>;

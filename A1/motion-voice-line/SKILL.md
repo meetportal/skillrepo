@@ -7,7 +7,7 @@ description: Make a calm, exact brand film (1080x1920, 30 fps, 18 to 28 s) in Re
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes are not in it (see Voice); what the line needs of them, `voice.json`, is.
 
-Starter: `studio/src/v4/starter-voice-line/` ("Is she asleep?", hummed, 18 s). Kit: `studio/src/v4/kits/voice-line/`; every part on one sheet: `gallery.ts` (Commands).
+Example: `reels/276-english-voice-line` (a late night advice show: the silence after "nobody answers", and the answer whose light fills the frame). Starter: `studio/src/v4/starter-voice-line/` ("Is she asleep?", hummed, 18 s). Kit: `studio/src/v4/kits/voice-line/`; every part on one sheet: `gallery.ts` (Commands).
 
 ## When to use, and when not
 
@@ -34,3 +34,189 @@ Starter: `studio/src/v4/starter-voice-line/` ("Is she asleep?", hummed, 18 s). K
 | Key words | 200 to 380 px, one or two in a picture; second size at most half of it |
 | Bars | `pitch` 22, `bar` 10; wide ones 40 and 22. Never under 16 and 7 |
 | Contrast | words 4.5 to 1 on the field they stand on; second field within 1.5 to 1 of the ground |
+
+## Motion
+
+- A new form: 18 to 26 frames, `glide` (default); slow and meant `hand` 24 to 40; a drop 10 to 14 with `fall`. A level line curls into a ring in 26 to 34.
+- The voice is shown with a quick attack and a release of about 8 frames; the wave leaves the `mouth` at 13 px a frame and dies after `reach`. Do not add a tremble of your own to a speaking line. `calm` 2 to 3 with `wave` 2 to 3 for slow, tender, sleepy.
+- Give `amp` back to 0 six frames after the last word. Then silence: 24 to 45 frames in which nothing moves but at most one `ripple`.
+- Words: `bars` 9 to 14 frames, on the frame the word is said; `rise` 10; `spoken` 6 a word. They leave in 7 to 9, before the line changes its form.
+- When a line passes through the place of a word, the word must be gone 2 frames earlier.
+- Rest: 10 frames plus 6 per word for silent text. The last information stands 75 frames; for a scene of ten seconds a third of it.
+- First 12 frames: the line already speaks, or a half hidden word stands at the horizon. Last 20: the line lies still, one small `ripple`.
+
+## From a line of copy to a picture
+
+1. Read the script aloud and mark where the voice stops. The longest stop is the second best picture of the film; plan it first.
+2. For each sentence ask, and stop at the first that works: **(a)** can the line *do* it (fall, split, sag, close, lie still, not move while others do)? **(b)** can one word come out of the bars, the word that carries the voice? **(c)** can a second line answer, interrupt, agree? **(d)** only then: a word that stands on the line.
+3. One word large, the rest small or only spoken. Text on the screen is not a transcript.
+4. Let the line be a thing once: put its name on it early ("yourcompany.com"), then everything that happens to the line happens to that thing.
+5. Plant a small sign in the silence, pay it back at the end.
+
+| Line | Bad | Good |
+|---|---|---|
+| "Nobody answers." | the words, waving | the word settles in the line, falls back, then 40 frames of flat line |
+| "It goes to spam." | a red word | the line tips, the sentence slides down it, "spam." lies low in the frame |
+| "Use separate ones." | three icons | three lines come out of one, each carries a word |
+| "Leave it alone." | the word "alone" shaking | the only line that does not move while the voice speaks |
+| "He answered." | a tick, a bell | a second colour comes in from the other side |
+| "Take your time." | a slow fade | the same voice with `calm: 3, wave: 3` |
+
+## Devices
+
+Use each once. The signature needs one of the first five.
+
+| Device | Says | Frames | Kit |
+|---|---|---|---|
+| Bars settle into the word | this is what was said | 9 to 14 | say `how: "bars"` |
+| The answer floods the frame | everything changes | 20 | keys `up`, `down`, `lens: 1` then 0; then `grounds` |
+| Flat silence | nobody is there | 30 to 45 | `amp: 0`, one `ripples` entry |
+| One line does not move | leave it, trust, calm | 50 | the other lines get the `amp` |
+| Two lines become one | we agree | 20 | the same last `form` and `color` |
+| Bars hang from the line | loud, too much, all of it | 25 to 35 | `bars: 1`, `amp: 440`, `grow: "down"`, `pitch: 40, bar: 20` |
+| Title rises behind the horizon | it begins, night, morning | 7 a row | say `how: "rise"` with `moves` |
+| Letters ride the wave | a voice, unsure, fun | 20 to 30 | `how: "ride"`, `calm: [from, len]` |
+| The line opens for a word | one word interrupts | 10 | `how: "inline"` |
+| The line tips, words slide | it goes wrong, one way | 20 tip, 18 slide | `slope()`, `how: "along"` with `run` |
+| The line sags | weight, too much on one | 30 | `arc(y, -110)` |
+| One becomes three | separate, divide | 18 to 26, 4 apart | more lines that start on the same form, `op: 0` until then |
+| Hills, one after another | a little, each day | 14, 6 apart | `hill(y, x, 90, 300)` |
+| It curls into a ring | complete, a room, a head, a moon | 26 to 34 | `ring(x, y, r)`, `field` fills it |
+| It is wound up | thinking, stuck | 40 | `coil(x, y, r)` |
+| It gives way | one interrupts the other | with the voice | `gives: [{ to: "a", px: 200 }]` |
+| Two voices braid | both at once | with the voice | same form, `phase: 0.5` |
+| It gets thick when it speaks | near, low, a whisper in the ear | with the voice | `swell: 40`, `amp: 0` |
+| It is drawn in from the side | somebody comes in | 16 | `from: 1` then 0, or `to: 0` then 1 |
+| It takes colour | gets warm, gets better | 24 | `color` |
+
+Taken by the example film, do not repeat as a signature: a cricket in the silence that is answered at the end; the second line that opens like an eye and floods night into morning. Taken palettes: night blue, lamp yellow, salmon (276); sage, plum, brick (starter). From the references, never rebuild: a black pill with bars and dictated text, a glowing ball with small phrases under it, thin white capitals on black that ride a wave.
+
+## Six structures
+
+1. **The call.** One line speaks for the whole film. Near the end a second colour is seen for the first time (276).
+2. **Two people.** Two lines from the start, one restless, one calm. They interrupt, one gives way, they end on the same form.
+3. **The pause.** Three tries to say it; each time the line stops at the same place. The fourth time the word comes.
+4. **Louder and louder.** `amp` grows from picture to picture until bars fill the frame, then one whispered word.
+5. **What you hear.** The line becomes the thing each sound is: horizon, cord, ring, hill. The last form was there in the first frame.
+6. **Without a voice.** Hummed syllables ask, a rest, a lower hum answers (starter).
+
+## Colour, type, sound
+
+- Ground with a name (night, sage, brick, straw, ice); `below` one step from it, lighter or darker. The line is the strongest colour in the picture and is not the colour of the words, unless the word is made of the line.
+- Kit faces: `familjen` (narrow, dry, 400 to 700), `bricolage` (lively, 300 to 800), `schibsted` (sober, 400 to 900). Weight 700 to 750: strips of a light face do not read. Another face: `tools/type_outlines.py <variable woff2> --wght 400 800 --out <json>`, then `addFace("name", json)` in `film.ts`, licence into `studio/public/fonts`.
+- Sound serves the voice: `wire` when the line changes its form, `settle` when bars close, `stretch` when it bends, `deep` for a fall, `pluck` for each new line, `swell` for a flood, `cricket`, `tick`, `air`, `glass`. All notes of one key; the bed about 18 dB under the voice, and **no bed in the silence**.
+- Without a voice: `hum` sounds are the voice, `{ f, s: "hum", note, to, len, syl }` with `syl` `mm ah oo ee eh`; a question goes up, an answer comes down. See Voice.
+
+## Voice
+
+`voice.json` holds 120 values a second for each speaker and the word starts from the waveform. It is committed, so a film renders without its recording. The recording (`vo.wav`) is only needed for the mix.
+- **A recording:** put `vo.wav` and `words.json` (a list of `{ "text", "start", "end", "line" }` in seconds, `line` counts sentences from 0) into `studio/public/vo/<id>/` and run `tools/voice_data.py studio/public/vo/<id>`. Two speakers: `--who 0,1,4=a 2,3=b` (sentence numbers).
+- **Cut from recorded tracks:** `reels/<id>/voice-cut.json`, then `tools/voice_lines.py`. To voice the example again, put the track named there into `studio/public/vo/` and run the same line.
+- **No recording:** write the hums into `sounds`, run the check, then `flow_sound.py`, then `voice_data.py --mix out/v4/<NN>_mix_hum.wav --out studio/src/v4/reel<NN>/voice.json`. Again after each change of a hum.
+- In `film.ts`: `heard(voice, "nobody")` is the frame a word is said, `heard(voice, "domain", 2)` the second time.
+
+## Steps
+
+1. Script, voice cut, `voice_data.py`; all frames into `T` in `film.ts`.
+2. One row for each sentence: what the line does, which word is large, where. Vary height, size and side.
+3. `new_reel.py`; lines, then words, then sounds. `line_check` after each step.
+4. Four stills at full size: first frame, silence, signature, end. Would you hang them up?
+5. Draft with sound, sheet of 6 frames a second, every change of form frame by frame; a fresh critic with stills and the rules above. Expect three rounds.
+6. Final, checks on the finished file, both copies.
+
+Honest times on 4 cores without a graphics card: check 2 s, 12 stills 15 s, a draft of 28 s film 30 s, final with both copies 2 minutes. A film one to two hours, most of it words and frames.
+
+## Commands
+
+```bash
+cd A1/motion-voice-line        # from the root of the repository
+(cd studio && bun install)
+python3 -m venv .venv && .venv/bin/pip install -q numpy scipy pillow opencv-python-headless fonttools brotli uharfbuzz
+export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1)   # again in every new shell; empty: Remotion fetches its own
+
+# every part on one sheet
+(cd studio && SCALE=1.2 node stills.mjs src/v4/kits/voice-line/gallery.ts VoiceLineGallery /tmp/g 26,45,64,100)
+# new film, a copy of the starter; id: number, english or hinglish, a name
+.venv/bin/python tools/new_reel.py --from voice-line --id <NN>-english-<slug> --comp <Comp>
+# with a recording
+.venv/bin/python tools/voice_lines.py reels/<id>/voice-cut.json --out studio/public/vo/<id>      # only if it is cut from tracks
+.venv/bin/python tools/voice_data.py studio/public/vo/<id>                                       # then import "../../../public/vo/<id>/voice.json" in film.ts
+cd studio
+bun ../tools/line_check.ts src/v4/reel<NN>/film.ts             # line, words on it, contrast, when each word stands; writes reels/<id>/film.json
+SCALE=0.5 node stills.mjs src/v4/reel<NN>/entry.ts <Comp> /tmp/s 0,30,60,90
+cd ..
+.venv/bin/python tools/flow_check.py reels/<id>/film.json [film.mp4] [--scene]      # reading time, digits, safe area, ending; --scene for ten seconds or less
+.venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<NN>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
+.venv/bin/python tools/voice_data.py --mix out/v4/<NN>_mix_hum.wav --out studio/src/v4/reel<NN>/voice.json      # without a recording
+tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft        # out/v4/<NN>_draft.mp4, half size, no sound
+tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>              # out/v4/final/, with sound, two copies
+# after a change of sound only: the same line with `encode` at the end
+.venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
+.venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4
+ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=170:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg
+```
+Exit code 1 of a check means a line that starts with FAULT.
+
+## How the kit thinks: `film.ts`
+
+```ts
+import type { Film, Voice } from "../kits/voice-line";
+import { flat, ring } from "../kits/voice-line/forms";
+import data from "./voice.json";
+export const film: Film = {
+  id, frames: 540, look: { ground: "#CFDACF", below: "#B3C6BA", ink: "#2C2A4A", second: "#C8452E", font: "schibsted", wght: 750 },
+  voice: data as Voice,
+  lines: {
+    her: { who: "a", keys: [
+      { at: 0, form: flat(980), amp: 110, w: 12, color: "ink", field: "below" },      // the state in frame 0
+      { at: 112, len: 14, amp: 0 },                                                    // only what changes
+      { at: 262, len: 30, form: ring(540, 800, 300), amp: 26 },
+    ], ripples: [{ at: 372, x: 0.12, amp: 30, len: 14 }] },
+  },
+  says: [{ say: "Shh.", x: 540, y: 1052, size: 330, in: 118, out: 204, how: "bars", line: "her" }],
+  grounds: [["ground", 0], ["#F4C9A0", 300]],      // colour, frame, optional length of the change
+  rest_from: 460, bed: [{ from: 0, to: 540, chord: ["D2", "A2", "F#3"], db: -38 }], sounds: [{ f: 118, s: "settle", note: "D3", db: -20 }],
+};
+```
+- **Keys** of a line stand in order of `at`. `len` 18, `curve` `glide | soft | hand | fall | cut`. Values: `form`, `amp` (px), `bars` 0 to 1, `swell` px, `w` px, `up` and `down` px of extra solid, `lens` 0 to 1, `mouth` 0 to 1 along the line, `reach` px, `calm` 1 to 3, `wave` 1 to 3, `from` and `to` 0 to 1, `color` and `field` (a name in `look`, hex; `field: "none"`), `op`. Two keys may share a frame.
+- **A line** also has `who`, `ripples: [{ at, x, amp, len, beats, wide, wave, run }]` (x 0 to 1 along it, the rest px and frames), `gives`, `phase`, `pitch` and `bar` (px), `grow: "both" | "up" | "down"`. Order in `lines` is depth; all fields lie under all lines.
+- **Forms**, all px: `flat(y, x0, x1)`, `slope(x0, y0, x1, y1)`, `step(y0, y1, from, to)`, `hill(y, x, high, wide)` or `hill(y, [[x, high, wide], ...])`, `arc(y, rise)` (below 0 it sags), `swing(y, high, waves)`, `ring(x, y, r, "top" | "bottom", part)`, `coil(x, y, r, turns)`, `through([[x, y], ...])`, `moved(form, dx, dy)`. Without x they run over both edges. Each bends into each other. A ring made from a level line opens at the top; take `"bottom"` for an arch.
+- **says**: `x`, `y` (baseline of the first row, `\n` for more, `lead` times size), `size`, `align` `"c" | "l" | "r"`, `in`, `out`, `how`, `line` (default the first), `len`, `bye: "cut"`, `byeLen`, `starts` (a frame for each word), `color`, `wght`, `track`, `font`, `pairs: { "Yo": -0.03 }`, `moves: [{ at, len, x, y, size, color, curve }]`. Checked differently: `last` (frame of the last spoken word), `set: true` (may be cut), `over: true` (a line may run through it), `on` (its ground, for contrast).
+
+| `how` | Place it | Own values |
+|---|---|---|
+| `bars` | line at 0.35 of the size above the baseline; one row | `also: ["other"]` lines that open for it too, `keep: true` line stays closed |
+| `inline` | the same | `also`, `keep` |
+| `rise` | baseline above the line; hidden below it, so it may wait half risen | `starts` |
+| `ride` | y counts only after `calm` | `off` px above the line, `calm: [from, len]` |
+| `along` | x, y do nothing | `u` 0 to 1 start on the line, `off`, `run: [{ at, len, u, curve }]` |
+| `spoken` | anywhere, near the line | `starts` |
+| `cut` (default) | anywhere | `starts` |
+
+## Parts, one line each
+
+```tsx
+<Scene film={film} f={f} />                                                    // everything: fields, lines, words
+<Scene film={film} f={f}><Field film={film} f={f} name="her" /><VoiceLine film={film} f={f} name="her" /><Says film={film} f={f} only={(s) => s.line === "her"} /></Scene>
+<Words film={film} f={f} s={film.says[0]!} />
+```
+For own drawings: `lineAt(film, "her", f)` gives `pts` with `x y` (with the voice), `bx by` (without), `nx ny`, `s`, `h` (loudness there); `yAt(lineAt(film, "her", f), 540)` its height at x; `hear(film.voice, "a", "loud", f)` the voice, 0 to 1 (`loud low mid high`); `blockOf(film, say, f).box` the ink of a text; `groundAt(film, f)`.
+
+## Checks and traps
+
+- "a line runs through": raise the word, lower `amp`, or put the word in the line with `inline`. A descender needs 0.23 of the size below the baseline.
+- "flickers": `amp` over 160 on a plain line. Loud pictures are made with bars. When going to bars and back, let `amp` rise after `bars` is 1 and fall before it is 0.
+- "lies still while a speaks": a note. Right for `bars` words and for the line that is left alone, wrong everywhere else.
+- **A word seen too long as strips** does not read: `bars` of at least 200 px, `len` at most 14, at most 9 letters in 900 px.
+- **Flood**: a flooded line does not open for words; put the word on the flooding line, change `grounds` when it covers the frame, and in the same frame set that line `op: 0, curve: "cut"`.
+- **Lines that cross** while they change places look like a mistake: move the lowest first.
+- A line hidden in another before a split: `op: 0` until one frame before it moves, same form, same colour, same `w`.
+- The wave of a line that ends inside the frame is held at its ends, so keep `mouth` away from 0 and 1 there.
+- Never two words at the same height in a row with the same `how`.
+- Digits are refused by `flow_check`: write numbers as words.
+
+## Other subjects
+
+- **A museum guide, "Please do not touch."** Straw and ink green, Bricolage. The line whispers with `swell`; "Closer." opens it inline; it curls round one empty place; bars fall silent; "That is enough." Signature: two lines come near each other and stop a finger apart.
+- **A choir looking for one more voice.** Four lines braid on one form with different `phase`, one place among them is empty and flat. Hums only. The fifth line is drawn in from the left and the chord is whole: "Tuesday. Bring yours."
+- **A hearing test shop, "Pardon?"** Ice and brick, Schibsted. She speaks, his line lies flat; `amp` grows, bars fill the frame; "Pardon?" stands in his line. Then his line starts to follow hers, half a beat late, then together.

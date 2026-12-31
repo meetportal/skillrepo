@@ -1,12 +1,12 @@
 // bun ../tools/line_check.ts src/v4/reel<NN>/film.ts      from studio/. Checks the line, the voice in it and the words on it; writes reels/<id>/film.json for the other tools.
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { Film, blockOf, byeOf, colorOf, gapsOf, groundAt, hear, lineAt, lineOf, ready, stateOf, whoOf, wholeAt, yAt } from "../studio/src/v4/kits/voice-line/index";
+import { Film, blockOf, byeOf, colorOf, gapsOf, groundAt, hear, lineAt, lineOf, ready, alongAt, stateOf, whoOf, wholeAt, yAt } from "../studio/src/v4/kits/voice-line/index";
 
 const file = process.argv[2];
 if (!file) { console.error("usage: bun ../tools/line_check.ts src/v4/reel<NN>/film.ts"); process.exit(1); }
 const film = (await import(path.resolve(file))).film as Film, look = film.look, fault: string[] = [], note: string[] = [];
-const HOWS = ["bars", "rise", "inline", "ride", "along", "spoken", "cut"], SAY = "say x y size align lead in out how line len bye byeLen color wght track font pairs starts calm u run off moves set keep last on over".split(" ");
+const HOWS = ["bars", "rise", "inline", "ride", "along", "spoken", "cut"], SAY = "say x y size align lead in out how line len bye byeLen color wght track font pairs starts calm u run off moves set keep last on over also".split(" ");
 const show = (l: number[]) => { const r: string[] = []; let a = l[0]!, b = a; for (const f of [...l.slice(1), NaN]) { if (f === b + 1) { b = f; continue; } r.push(a === b ? `${a}` : `${a} to ${b}`); a = b = f; } return r.join(", "); };
 const lum = (c: string) => { const v = [1, 3, 5].map((i) => { const x = parseInt(c.slice(i, i + 2), 16) / 255; return x <= 0.04 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * v[0]! + 0.7152 * v[1]! + 0.0722 * v[2]!; };
 const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x! + 0.05) / (y! + 0.05); };
@@ -50,7 +50,7 @@ try {
       if (s.how !== "along" && !s.over && !s.set) for (const n of names) {
         const l = lineAt(film, n, f); if (l.op < 0.05 || l.to <= l.from || (l.up > 1 || l.down > 1)) continue;
         const gaps = gapsOf(film, n, f), t = l.w / 2 + 3;
-        if (l.pts.some((p) => { const h = l.bars > 0.5 ? (p.h * l.amp * 1.5) / 2 : l.swell * p.h; return p.s >= l.from * l.length - 1 && p.s <= l.to * l.length + 1 && p.x > x0 && p.x < x1 && p.y + h + t > y0 && p.y - h - t < y1 && !gaps.some(([a, c, d, e]) => p.x > a && p.x < c && p.y > d && p.y < e) && b.glyphs.some((g) => { const k = b.size / g.adv > 0 ? b.size / b.lines[0]!.size : 1; return p.x > g.gx + (g.x0 - g.x) * k - 2 && p.x < g.gx + (g.x1 - g.x) * k + 2 && p.y + h + t > g.gy + g.y0 * k && p.y - h - t < g.gy + g.y1 * k; }); })) { hit.push(f); break; }
+        if (l.pts.some((p) => { const tall = p.h * l.amp * 1.5, way = film.lines[n]!.grow ?? "both", h = l.bars > 0.5 ? (way === "both" ? tall / 2 : way === "up" ? 0 : tall) : l.swell * p.h, up = l.bars > 0.5 ? (way === "both" ? tall / 2 : way === "up" ? tall : 0) : l.swell * p.h; return p.s >= l.from * l.length - 1 && p.s <= l.to * l.length + 1 && p.x > x0 && p.x < x1 && p.y + h + t > y0 && p.y - up - t < y1 && !gaps.some(([a, c, d, e]) => p.x > a && p.x < c && p.y > d && p.y < e) && b.glyphs.some((g) => { const k = b.size / g.adv > 0 ? b.size / b.lines[0]!.size : 1; return p.x > g.gx + (g.x0 - g.x) * k - 2 && p.x < g.gx + (g.x1 - g.x) * k + 2 && p.y + h + t > g.gy + g.y0 * k && p.y - up - t < g.gy + g.y1 * k; }); })) { hit.push(f); break; }
       }
       const mid = (x0 + x1) / 2, my = (y0 + y1) / 2; let back = groundAt(film, f);
       for (const n of names) { const l = lineAt(film, n, f); if (l.op > 0.5 && l.up + l.down > 20) { const y = yAt(l, mid); if (my > y - l.up && my < y + l.down) back = l.color; } if (l.field && l.fieldOp > 0.5 && !l.form.closed && my > yAt(l, mid)) back = l.field; }
@@ -59,7 +59,8 @@ try {
     if (hit.length > 3) fault.push(`a line runs through "${s.say.replace(/\n/g, " ")}" at ${show(hit.flatMap((f) => [f, f + 1]))}; move one of them, less amp, or over: true if it is meant`);
     if (!s.set && worst < 4.5) fault.push(`"${s.say}" has a contrast of ${worst.toFixed(1)}, needs 4.5`);
     if (film.voice?.words.length && !s.set) { const first = bare(s.say.split(/\s+/)[0]!), w = film.voice.words.filter((q) => bare(q.t) === first).sort((p, q) => Math.abs(p.f - s.in) - Math.abs(q.f - s.in))[0]; if (w && Math.abs(w.f - s.in) > 4 && Math.abs(w.f - s.in) < 40 && !s.starts) note.push(`"${s.say.replace(/\n/g, " ")}" comes at ${s.in}, its first word is said at ${w.f}`); }
-    const box = b0.box.map(Math.round), end = blockOf(film, s, Math.max(whole, gone - 1)).box.map(Math.round), out = (q: number[]) => q[0]! < 70 || q[2]! > 1010 || q[1]! < 270 || q[3]! > 1300;
+    const boxOf = (f: number) => { const b = blockOf(film, s, f); if (s.how !== "along") return b.box.map(Math.round); const p = alongAt(film, s, f, b).filter((q) => q !== null), h = b.size * 0.5; return p.length < b.glyphs.length ? [-999, 0, 999, 0] : [Math.min(...p.map((q) => q.x)) - h, Math.min(...p.map((q) => q.y)) - h * 1.4, Math.max(...p.map((q) => q.x)) + h, Math.max(...p.map((q) => q.y)) + h * 0.4].map(Math.round); };
+    const box = boxOf(s.last !== undefined ? Math.min(gone - 1, s.last + 10) : whole), end = boxOf(Math.max(whole, gone - 1)), out = (q: number[]) => q[0]! < 70 || q[2]! > 1010 || q[1]! < 270 || q[3]! > 1300;
     texts.push({ say: s.say.replace(/\n/g, " "), in: Math.min(whole, s.in + (s.starts ? 0 : 6)), out: Math.max(gone, s.in + 1), box: !out(box) && out(end) ? end : box, size: Math.round(Math.min(...[b0.size, blockOf(film, s, gone - 1).size])), ...(s.set ? { set: true } : {}), ...(s.last !== undefined ? { last: s.last } : s.starts ? { last: Math.max(...s.starts) } : {}) });
   }
   for (const s of film.sounds) if (s.f < 0 || s.f >= film.frames) fault.push(`sound ${s.s} at ${s.f} lies outside the film`);
