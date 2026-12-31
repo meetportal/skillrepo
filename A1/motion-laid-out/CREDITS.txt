@@ -1,0 +1,7 @@
+motion-laid-out
+
+Typefaces, all under the SIL Open Font License 1.1, licence text beside each file in studio/public/fonts:
+  Mona Sans (laid-mona.woff2), Archivo (laid-archivo.woff2), Encode Sans (laid-encode.woff2). The outline files in studio/src/v4/kits/laid-out/*.json are made from them.
+All things, layouts, sounds and code: made for this skill. No stock pictures, no icon sets, no samples, no music.
+Remotion is used under its own licence (https://remotion.dev/license).
+Voices of the example films: ElevenLabs premade voices; the recordings are not in this folder.

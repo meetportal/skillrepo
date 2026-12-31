@@ -1,0 +1,296 @@
+[
+ {
+  "text": "This",
+  "start": 0.298,
+  "end": 0.538,
+  "line": 0
+ },
+ {
+  "text": "first",
+  "start": 0.618,
+  "end": 0.857,
+  "line": 0
+ },
+ {
+  "text": "piece",
+  "start": 0.938,
+  "end": 1.177,
+  "line": 0
+ },
+ {
+  "text": "is",
+  "start": 1.257,
+  "end": 1.337,
+  "line": 0
+ },
+ {
+  "text": "called",
+  "start": 1.417,
+  "end": 1.898,
+  "line": 0
+ },
+ {
+  "text": "The",
+  "start": 1.978,
+  "end": 2.058,
+  "line": 0
+ },
+ {
+  "text": "Blast.",
+  "start": 2.097,
+  "end": 2.775,
+  "line": 0
+ },
+ {
+  "text": "Everything",
+  "start": 3.216,
+  "end": 3.696,
+  "line": 1
+ },
+ {
+  "text": "sent",
+  "start": 3.856,
+  "end": 4.016,
+  "line": 1
+ },
+ {
+  "text": "to",
+  "start": 4.096,
+  "end": 4.176,
+  "line": 1
+ },
+ {
+  "text": "everyone.",
+  "start": 4.337,
+  "end": 4.991,
+  "line": 1
+ },
+ {
+  "text": "Note",
+  "start": 5.806,
+  "end": 6.046,
+  "line": 2
+ },
+ {
+  "text": "the",
+  "start": 6.126,
+  "end": 6.206,
+  "line": 2
+ },
+ {
+  "text": "spam",
+  "start": 6.406,
+  "end": 6.606,
+  "line": 2
+ },
+ {
+  "text": "folder,",
+  "start": 6.686,
+  "end": 7.326,
+  "line": 2
+ },
+ {
+  "text": "where",
+  "start": 7.486,
+  "end": 7.646,
+  "line": 2
+ },
+ {
+  "text": "all",
+  "start": 7.726,
+  "end": 7.806,
+  "line": 2
+ },
+ {
+  "text": "of",
+  "start": 7.886,
+  "end": 7.966,
+  "line": 2
+ },
+ {
+  "text": "it",
+  "start": 8.006,
+  "end": 8.046,
+  "line": 2
+ },
+ {
+  "text": "ended",
+  "start": 8.127,
+  "end": 8.366,
+  "line": 2
+ },
+ {
+  "text": "up.",
+  "start": 8.446,
+  "end": 9.086,
+  "line": 2
+ },
+ {
+  "text": "This",
+  "start": 9.72,
+  "end": 9.96,
+  "line": 3
+ },
+ {
+  "text": "next",
+  "start": 10.04,
+  "end": 10.28,
+  "line": 3
+ },
+ {
+  "text": "room",
+  "start": 10.36,
+  "end": 10.52,
+  "line": 3
+ },
+ {
+  "text": "is",
+  "start": 10.599,
+  "end": 10.68,
+  "line": 3
+ },
+ {
+  "text": "more",
+  "start": 10.759,
+  "end": 10.919,
+  "line": 3
+ },
+ {
+  "text": "modern.",
+  "start": 11.0,
+  "end": 11.54,
+  "line": 3
+ },
+ {
+  "text": "Separate",
+  "start": 12.208,
+  "end": 12.688,
+  "line": 4
+ },
+ {
+  "text": "sending",
+  "start": 12.768,
+  "end": 13.087,
+  "line": 4
+ },
+ {
+  "text": "domains,",
+  "start": 13.167,
+  "end": 14.047,
+  "line": 4
+ },
+ {
+  "text": "made",
+  "start": 14.127,
+  "end": 14.367,
+  "line": 4
+ },
+ {
+  "text": "just",
+  "start": 14.447,
+  "end": 14.688,
+  "line": 4
+ },
+ {
+  "text": "for",
+  "start": 14.768,
+  "end": 14.848,
+  "line": 4
+ },
+ {
+  "text": "cold",
+  "start": 14.967,
+  "end": 15.087,
+  "line": 4
+ },
+ {
+  "text": "email.",
+  "start": 15.167,
+  "end": 15.694,
+  "line": 4
+ },
+ {
+  "text": "A",
+  "start": 16.525,
+  "end": 16.605,
+  "line": 5
+ },
+ {
+  "text": "reply.",
+  "start": 16.685,
+  "end": 17.725,
+  "line": 5
+ },
+ {
+  "text": "Please,",
+  "start": 18.005,
+  "end": 18.525,
+  "line": 5
+ },
+ {
+  "text": "no",
+  "start": 18.605,
+  "end": 18.765,
+  "line": 5
+ },
+ {
+  "text": "touching.",
+  "start": 18.845,
+  "end": 19.387,
+  "line": 5
+ },
+ {
+  "text": "Mailinfra",
+  "start": 20.137,
+  "end": 20.936,
+  "line": 6
+ },
+ {
+  "text": "builds",
+  "start": 21.017,
+  "end": 21.296,
+  "line": 6
+ },
+ {
+  "text": "the",
+  "start": 21.337,
+  "end": 21.416,
+  "line": 6
+ },
+ {
+  "text": "modern",
+  "start": 21.576,
+  "end": 21.897,
+  "line": 6
+ },
+ {
+  "text": "wing.",
+  "start": 21.976,
+  "end": 22.432,
+  "line": 6
+ },
+ {
+  "text": "Start",
+  "start": 22.744,
+  "end": 23.065,
+  "line": 7
+ },
+ {
+  "text": "free",
+  "start": 23.225,
+  "end": 23.625,
+  "line": 7
+ },
+ {
+  "text": "at",
+  "start": 23.704,
+  "end": 23.944,
+  "line": 7
+ },
+ {
+  "text": "mailinfra.co",
+  "start": 24.105,
+  "end": 25.476,
+  "line": 7
+ }
+]
