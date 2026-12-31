@@ -1,10 +1,10 @@
 import { Film, both, heap, map, row, sizes, stack, without } from "../kits/laid-out";
 
 /** Please, no touching. A museum with two rooms: the heap, and the few things that lie exactly. All frames follow the voice. */
-const T = { label: 36, blast: 86, late: 154, folder: 170, swallow: 228, pan: 284, plates: 359, glass: 369, mails: 428, walk: 486, knock: 530, square: 554, sign: 552, brand: 600, wing: 628, start: 682, url: 712, flip: 756, press: 788, end: 840 };
+const T = { label: 36, blast: 86, late: 154, folder: 170, swallow: 220, pan: 284, plates: 354, glass: 364, mails: 428, walk: 486, knock: 530, square: 554, sign: 552, brand: 600, wing: 628, start: 682, url: 712, flip: 756, press: 810, end: 840 };
 const X2 = 1940, X3 = 3060, UP = 567, font = { font: "mona", wght: 750 };
-const [line] = sizes(["Start free. Pay only when it works."], 936, { ...font, wght: 600 }) as [[number, number]], [only] = sizes(["Only for cold email"], 560, { ...font, wght: 600 }) as [[number, number]];
-const many = Array.from({ length: 33 }, (_, i) => `m${i}`), [the, modern, wing] = sizes(["The", "modern", "wing"], 880, font);
+const [line] = sizes(["Start free. Pay only when it works."], 936, { ...font, wght: 600 }) as [[number, number]], [only] = sizes(["Only for cold email"], 780, { ...font, wght: 650 }) as [[number, number]];
+const many = Array.from({ length: 33 }, (_, i) => `m${i}`), [the, modern, wing] = sizes(["The", "modern", "wing"], 860, font);
 const mails = Array.from({ length: 3 }, (_, i) => `e${i}`);
 const tone = ["paper", "paper", "b", "paper", "a", "paper", "b"];
 export const film: Film = {
@@ -17,11 +17,11 @@ export const film: Film = {
   things: {
     old: { kind: "sign", say: "The old wing", body: "ink", color: "paper", size: [664, 120] },
     first: { kind: "envelope" },
-    folderback: { kind: "folderback", size: [936, 900], body: "a", mark: "a", over: true, noShadow: true },
+    folderback: { kind: "folderback", size: [936, 760], body: "a", mark: "a", over: true, noShadow: true },
     label: { kind: "card", say: [{ t: "The Blast", size: 104 }, { t: "Cold email, one domain", size: 58, wght: 500 }], over: true },
     ...Object.fromEntries(many.map((k, i) => [k, { kind: i % 5 === 3 ? "front" : "envelope", span: [3, 2], body: tone[i % 7], mark: "a", over: true }])),
     late: { kind: "envelope", span: [3, 2], over: true },
-    front: { kind: "card", size: [936, 800], body: "ink", over: true },
+    front: { kind: "card", size: [936, 660], body: "ink", over: true },
     spam: { word: "Spam", size: sizes(["Spam"], 620, font)[0], color: "paper" },
     the: { word: "The", size: the }, modern: { word: "modern", size: modern }, wingw: { word: "wing", size: wing },
     main: { kind: "sign", say: "yourbrand.com", body: "a", color: "paper", size: [900, 220] },
@@ -29,11 +29,11 @@ export const film: Film = {
     ...Object.fromEntries(mails.map((k, i) => [k, { kind: "envelope", body: "b" }])),
     pane: { kind: "pane", noShadow: true, size: [936, 256], over: true },
     west: { kind: "tile", size: [44, 624], body: "ink" }, east: { kind: "tile", size: [44, 624], body: "ink" }, floor: { kind: "tile", size: [936, 44], body: "ink" },
-    reply: { kind: "opened", body: "c", over: true },
+    reply: { kind: "opened", body: "c", over: true, z: 90 },
     plaque: { kind: "card", say: [{ t: "A reply", size: 104 }, { t: "Cold email, own domain", size: 58, wght: 500 }] },
     sign: { kind: "sign", say: "Please, no touching.", body: "ink", color: "paper", back: { kind: "sign", say: "Please touch.", body: "ink", color: "paper" } },
     brand: { word: "Mailinfra", size: sizes(["Mailinfra"], 936, font)[0] }, offer: { word: "Start free. Pay only when it works.", size: line, wght: 600 },
-    only: { word: "Only for cold email", size: only, wght: 600 },
+    only: { word: "Only for cold email", size: only, wght: 650 },
     url: { kind: "sign", say: "mailinfra.co", body: "c" },
   },
   lays: {
@@ -41,14 +41,14 @@ export const film: Film = {
     first: without("show", ["label"]),
     pile: heap(many, { w: 1130, h: 1960, y: 930, seed: 4, turn: 32 }), last: heap(["late"], { w: 10, h: 10, x: 600, y: 400, turn: 16, seed: 6 }),
     blast: both("show", "pile"), blasted: both("blast", "last"),
-    back: row(["folderback"], { y: 1262 }), front: row(["front"], { y: 1352 }), spam: row(["spam"], { y: 1186 }),
+    back: row(["folderback"], { y: 1192 }), front: row(["front"], { y: 1282 }), spam: row(["spam"], { y: 1180 }),
     opened: both("blasted", "back", "front", "spam"),
-    inside: stack(["old", "first", ...many, "late"], { y: 1420, off: 6 }), poke: row(["label"], { x: 674, y: 918 }),
+    inside: stack(["old", "first", ...many, "late"], { y: 1290, off: 6 }), poke: row(["label"], { x: 674, y: 918 }),
     closed: both("back", "inside", "poke", "front", "spam"),
     wall: row(["the", "modern", "wingw"], { x: X2, y: 940, down: true, edge: "start", gap: 40 }),
     main: row(["main"], { x: X2, y: 368 }),
-    cased: both("main", "glass"), signs: both("cased", "three"), only: row(["only"], { x: X2 - 468 + only[0] / 2, y: 582 }), three: without("sending", mails),
-    sending: map(["AAAAAee", ".......", "ffBBBBB", ".......", "CCCCCgg"], { A: "d1", B: "d2", C: "d3", e: "e0", f: "e1", g: "e2" }, { x: X2, top: 664 }),
+    cased: both("main", "glass"), signs: both("cased", "three"), only: row(["only"], { x: X2 - 468 + only[0] / 2, y: 728 }), three: without("sending", mails),
+    sending: map(["AAAAAee", "BBBBBff", "CCCCCgg"], { A: "d1", B: "d2", C: "d3", e: "e0", f: "e1", g: "e2" }, { x: X2, top: 800 }),
     plates: both("cased", "sending", "only"),
     glass: row(["pane"], { x: X2, y: 368 }),
     still: both("closed", "wall"), next: both("plates", "alone"),
@@ -58,9 +58,9 @@ export const film: Film = {
     room: both("lintel", "west", "east", "floor", "piece"), lintel: row(["sign"], { x: X3, y: 382 }), piece: row(["reply"], { x: X3, y: 458 + 312 }),
     west: row(["west"], { x: X3 - 446, y: 458 + 312 }), east: row(["east"], { x: X3 + 446, y: 458 + 312 }), floor: row(["floor"], { x: X3, y: 458 + 624 + 38 }),
     brand: row(["brand"], { x: X3, top: 280 - UP }),
-    offer: both("line", "address"), line: row(["offer"], { x: X3, y: 612 - UP }), address: map(["UUUUUUU"], { U: "url" }, { x: X3, top: 753 - UP }),
+    offer: both("line", "address"), line: row(["offer"], { x: X3, y: 545 - UP }), address: map(["UUUUUUU"], { U: "url" }, { x: X3, top: 631 - UP }),
     hung: without("noted", ["plaque"]), named: both("brand", "hung"), built: both("brand", "room"),
-    all: both("brand", "offer", "room"), free: without("all", ["url"]),
+    all: both("brand", "offer", "room"), free: without("all", ["url"]), quiet: without("all", ["offer"]),
   },
   acts: [
     { at: 0, lay: "first", how: "cut" },
@@ -72,18 +72,19 @@ export const film: Film = {
     { at: T.pan, lay: "still", how: "cut" }, { at: T.pan + 30, lay: "wall", how: "cut" },
     { at: T.plates, lay: "main", from: "up", out: "left", len: 14, tilt: 0 },
     { at: T.glass, lay: "cased", how: "place", from: "up", len: 15 },
-    { at: T.plates + 28, lay: "signs", from: "right", step: 8, len: 13, tilt: 0 },
+    { at: T.plates + 32, lay: "signs", from: "right", step: 8, len: 13, tilt: 0 },
     { at: T.mails, lay: "plates", how: "place", order: ["only", ...mails], from: { only: "left", e0: "right", e1: "left", e2: "right" }, step: 5, len: 15 },
     { at: T.walk, lay: "next", how: "cut" }, { at: T.walk + 30, lay: "alone", how: "cut" },
     { at: T.sign, lay: "noted", how: "place", but: { reply: "slide" }, from: "up", len: 14 },
     { at: T.brand, lay: "named", from: "up", out: "down", len: 18 },
     { at: T.wing, lay: "built", order: ["west", "floor", "east"], from: { west: "left", floor: "down", east: "right" }, step: 7, len: 13, tilt: 5 },
-    { at: T.start, lay: "free", from: "left", len: 14 },
+    { at: T.start - 4, lay: "free", from: "left", len: 14 },
     { at: T.url, lay: "all", from: "right", len: 14 },
+    { at: T.flip - 2, lay: "quiet", out: "left", len: 12 },
   ],
   moves: [
     { at: 0, id: "first", rot: -9, x: -14, y: 46, len: 1, curve: "cut" }, { at: 5, id: "first", rot: 0, x: 0, y: 0, len: 13 },
-    { at: 266, id: ["front", "spam", "folderback", "label"], y: 18, len: 12, back: true },
+    { at: 260, id: ["front", "spam", "folderback", "label"], y: 18, len: 12, back: true },
     { at: T.knock, id: "reply", rot: 12, x: 30, y: 14, len: 6 },
     { at: T.square, id: "reply", rot: 0, x: 0, y: 0, len: 11 },
     { at: T.flip, id: "sign", turn: 1, len: 14, curve: "glide" },
@@ -103,7 +104,7 @@ export const film: Film = {
   ],
   sounds: [
     { f: 5, s: "slide", len: 10, db: -30 }, { f: 17, s: "set_paper", note: "D3", db: -24 },
-    { f: T.folder, s: "slide", len: 18, db: -25 }, { f: 271, s: "thud", note: "D2", db: -14 },
+    { f: T.folder, s: "slide", len: 18, db: -25 }, { f: 265, s: "thud", note: "D2", db: -14 },
     { f: T.pan + 14, s: "air", len: 30, db: -26 },
     { f: T.knock, s: "rim", db: -18 }, { f: T.knock + 1, s: "slide", len: 8, db: -24 },
     { f: T.square + 6, s: "set_paper", note: "A3", db: -20 },
