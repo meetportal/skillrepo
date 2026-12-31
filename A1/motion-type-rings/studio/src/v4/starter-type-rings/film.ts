@@ -18,7 +18,8 @@ export const film: Film = {
   covers: [{ name: "shutter", at: [-760, 0], r0: 0, r1: 1500, hole: [-60, 240], show: [T.spokes, T.name] }],
   bands: [{ name: "round", r: 380, w: 10, part: 0, color: "accent", show: [T.name, 560] }],
   turns: [
-    ...steps("state", [1, 2], T.step, 34),
+    { at: 0, ring: "state", by: -24, len: 1, curve: "cut" }, { at: 1, ring: "state", to: 0, len: 12 },
+    ...steps("state", [1, 2], T.step + 4, 30),
     ...spin("state", { at: T.spin - 20, speed: 7, up: 10, hold: 22, brake: 34, to: "Now." }),
     { at: T.wide + 10, ring: "hand", to: 0, full: 1, len: 50, curve: "hand" },
     { at: T.line, ring: "state", to: "Too late.", len: 14 },
@@ -45,7 +46,7 @@ export const film: Film = {
   rest_from: T.name + 44, grounds: [["#CFD673", 0]],
   bed: [{ from: 0, to: 560, chord: ["D2", "A2", "F#3"], db: -46, bright: 0.25, fade: 40 }],
   sounds: [
-    { f: T.step + 6, s: "notch", note: "D5", db: -20 }, { f: T.step + 40, s: "notch", note: "D5", db: -20 },
+    { f: T.step + 10, s: "notch", note: "D5", db: -20 }, { f: T.step + 40, s: "notch", note: "D5", db: -20 },
     { f: T.spin - 20, s: "wheel", len: 66, rate: 20, end: 3, note: "A4", db: -24 }, { f: T.spin + 46, s: "lock", note: "A3", db: -15 },
     { f: T.close, s: "whirr", len: 46, note: "D3", db: -30 }, { f: T.close + 46, s: "lock", note: "F#4", db: -18 }, { f: T.line + 8, s: "thud", note: "D2", db: -14 },
     { f: T.spokes + 32, s: "notch", note: "A4", db: -20 }, { f: T.spokes + 38, s: "lock", note: "D4", db: -16 }, { f: T.name + 46, s: "glass", note: "D4", db: -18 },

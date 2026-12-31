@@ -90,7 +90,7 @@ for (const r of film.rings ?? []) for (let f = 1; f < film.frames; f++) {
 }
 // level words
 for (const s0 of film.says ?? []) {
-  const part = s0.with ? stateOf<{ name: string }>(film, Math.min((s0.out ?? film.frames) - 8, s0.in + 20), s0.with) : null;
+  const part = s0.with ? stateOf<{ name: string }>(film, Math.min((s0.out ?? film.frames) - 8, s0.in + 14), s0.with) : null;
   const s = part ? { ...s0, x: s0.x + part.at[0], y: s0.y + part.at[1], on: "world" as const } : s0;
   const rows = s.say.split("\n"), st = styleOf(film, { ...s, track: s.track ?? (s.size > 110 ? -0.03 : -0.015) }), f = Math.min((s.out ?? film.frames) - 8, s.in + 14), e = s.on === "world" ? eyeOf(film, f) : { zoom: 1, b: [0, 0] as [number, number], rot: 0, to: [0, 0] as [number, number] };
   const box = [Infinity, Infinity, -Infinity, -Infinity];
@@ -98,7 +98,11 @@ for (const s0 of film.says ?? []) {
   const b = [box[0]! * e.zoom + e.b[0], box[1]! * e.zoom + e.b[1], box[2]! * e.zoom + e.b[0], box[3]! * e.zoom + e.b[1]];
   texts.push({ say: rows.join(" "), in: s.in, out: s.out ?? film.frames, box: b.map(Math.round), size: Math.round(s.size * e.zoom), ...(s.last !== undefined ? { last: s.last } : {}), ...(s.set ? { set: true } : {}) });
   const c = contrast(inkOf(film, s.color), onDisc(f, (b[0]! + b[2]!) / 2, (b[1]! + b[3]!) / 2));
-  if (c < (s.size * e.zoom >= 72 ? 3 : 4.5) && !s.set) bad.push(`"${rows.join(" ")}": contrast ${c.toFixed(1)}, needs ${s.size * e.zoom >= 72 ? 3 : 4.5}`);
+  if (c < (s.size * e.zoom >= 72 ? 3 : 4.5) && !s.set) bad.push(`"${rows.join(" ")}": contrast ${c.toFixed(1)} of ${inkOf(film, s.color)} on ${onDisc(f, (b[0]! + b[2]!) / 2, (b[1]! + b[3]!) / 2)} at ${f}, needs ${s.size * e.zoom >= 72 ? 3 : 4.5}`);
+}
+{   // something has to happen in the first 0.4 s
+  const look = (f: number) => JSON.stringify([[...indexOf(film).parts.keys()].map((n) => { const p = stateOf<Record<string, unknown> & { name: string }>(film, f, n); return p.on ? [n, +p.rot.toFixed(1), p.at, p.r, p.part, p.open, p.alpha, p.size, p.hole, p.r0, p.color] : n; }), eyeOf(film, f), (film.says ?? []).map((s) => f >= s.in + (s.how === "rise" ? 6 : 0))]);
+  if (look(0) === look(11)) bad.push("nothing moves in the first 12 frames");
 }
 texts.sort((a, b) => (a.in as number) - (b.in as number));
 console.log("what a viewer can read, in order:");

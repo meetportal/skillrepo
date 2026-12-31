@@ -43,9 +43,9 @@ export const RingOf: FC<P & { name: string }> = ({ film, f, name }) => {
 export const BandOf: FC<P & { name: string }> = ({ film, f, name }) => {
   const b = stateOf<Band>(film, f, name) as Band & { rot: number; on: boolean; at: [number, number]; alpha: number; open: number; part: number; color: string };
   if (!b.on || b.part < 0.0005 || b.r < 0.05) return null;
-  const from = (b.from ?? 0) + b.rot;
+  const from = (b.from ?? (b.open > 0 || indexOf(film).parts.get(name)!.changes.some((c) => c.open !== undefined) ? -180 : 0)) + b.rot;
   let d = arc(b.r, from, from + 360 * clamp(b.part));
-  if (b.open > 0.0005) {   // the same unrolling as the type; from: -180 cuts it opposite the reading place
+  if (b.open > 0.0005) {   // the same unrolling as the type; `from` is then -180, cut opposite the reading place
     const down = b.read === "bottom" ? -1 : 1, k = Math.min(b.open, 0.99999), R = b.r / (1 - k), n = 160;
     d = Array.from({ length: n + 1 }, (_, i) => { const a = (((from + (360 * b.part * i) / n) * DEG) * b.r) / R; return `${i ? "L" : "M"}${(R * Math.sin(a)).toFixed(2)} ${(down * (R - b.r - R * Math.cos(a))).toFixed(2)}`; }).join("");
   }
