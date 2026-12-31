@@ -50,7 +50,16 @@ Examples: `reels/272-english-stripes` (one line carries all mail until cold emai
 
 ### What survives the phone (measured with `tools/flicker_test.py`)
 
-FLICKER_PLACEHOLDER
+Encoded as a social app does it and looked at 270 px wide, chocolate on lemon:
+
+| Bands | Rule | Because |
+|---|---|---|
+| At rest | 12 px is clean, 8 px loses a tenth of its contrast; the kit asks for 24 | room for weaker phones |
+| Several equal ones in motion | 54 px or wider | flicker 4.4 percent at 54 px, 6.5 at 36, 10 at 16 |
+| Speed of equal bands | at most a quarter of a period (two bands) in a frame: bands of 108 px, 54 px a frame | at half a period the eye sees them run backwards half of the time, above that always |
+| One edge alone | any speed, tried up to 240 px a frame | nothing to mistake it for |
+
+So a row of equal bands may close or glide, but never rush past; one wide edge may cross the frame in 14 frames.
 
 ## From a line of copy to a picture
 
@@ -180,14 +189,14 @@ export const film: Film = {
 - **shifts** `{ band, at, by, len, stagger }`: moves the `blend: ["plum", "clay"]` of one band or a list of bands along them by px.
 - **blinds** `{ at, to, n, len, stagger, from, axis, gap, peek, hold, slats, cut }`. `to` is the act on the back. `from` `l` `r` `c` `edges`. `gap` is the colour seen between slats that stand on edge. `peek` 0 to 0.9 opens so far, waits `hold` frames and shuts; `slats: [2]` moves only these. `cut: true` changes the act at once.
 - **sheets** `{ id, act, color | swap, keys: [{ at, x, y, w, h, len }] }`: a band across the others. `swap: { plum: "mint", mint: "plum" }` exchanges colours in its area.
-- **runs** `{ id, act, color, w, pts, r, keys: [{ at, head, tail, len, curve }] }`: a band along a path with round corners, `head` and `tail` 0 to 1 of its length. `...bundle({ id, act, colors, w, gap, pts, r, keys, stagger })` lays several side by side round one corner; the runs are called id0, id1. With `swing: [{ at, to: 90, reach: 700, len: 24 }]` and three points the leg after the corner turns like a switch: `to` degrees out of the straight, right is positive, `reach` its new length; start with three points in one line.
+- **runs** `{ id, act, color, w, pts, r, keys: [{ at, head, tail, len, curve }] }`: a band along a path with round corners, `head` and `tail` 0 to 1 of its length. `...bundle({ id, act, colors, w, gap, pts, r, keys, stagger })` lays several side by side round one corner; the runs are called id0, id1. `near: [x, y]` counts `head` and `tail` in px from the place nearest to that frame point; `w` in a key changes the width; `shape: [{ at, pts, len }]` moves the corners to other places (as many points as `pts`): a belt can be pulled straight, stretched, led out of the frame. With `swing: [{ at, to: 90, reach: 700, len: 24 }]` and three points the leg after the corner turns like a switch: `to` degrees out of the straight, right is positive, `reach` its new length; start with three points in one line.
 - **says** `{ say, x, y, size, align, in, out, ... }`. `y` is the first baseline, `\n` makes lines, `lead` 0.98 of the size.
   - Without `on`: stands on the frame, inverts at each edge. `color` fixes the ink. `below: true`: sheets cover it.
   - `on: "<band>"` with `side` `start` `mid` `end`: `x` counts from there; in rows `y` counts from there and `x` from the left. Cut by the band, travels with it.
   - `fill: "<band>"` with `pad`: letters as wide as the band allows at this `size`; `squeeze: true` presses them flat below their narrowest cut. In rows it fits the height, `wide: 940` also the width.
-  - `on: "<run>"` with `ride` in px along the run (`railOf(run).length` is its length).
+  - `on: "<run>"` with `ride` in px along the run (`railOf(run).length` is its length; with `near: [x, y]` it counts from there): the letters go round every bend. Without `ride` the word stands on the frame and the run uncovers it.
   - `how` `rise` `drop` `wipe` `cut` `edge` `stems`; `leave` the same without the last two. Default `rise` on the frame, `edge` in a band: nothing moves but the edges, so without an edge that uncovers it the word pops; then use `wipe` or `keys`. All go word by word, `out` is the frame at which it is gone. `words: [f, f]` one frame for each word.
-  - `keys: [{ at, x, y, s, rot, ride, len, curve }]`, one key moves only what it names, keys for different values may overlap; `rot`, `plate: { color, w, h, pad, r }`, `inks: { l: "mint" }` for single letters, `wght wdth track pairs font`, `set: true` for a set piece that need not be read, `act`.
+  - `keys: [{ at, x, y, s, rot, ride, wdth, len, curve }]`, one key moves only what it names, keys for different values may overlap; `rot`, `plate: { color, w, h, pad, r }`, `inks: { l: "mint" }` for single letters, `wght wdth track pairs font`, `set: true` for a set piece that need not be read, `act`.
 - **marks** `{ kind: "rect" | "disc", x, y, w, h, r, color, in, out, on, side, act, keys }`: x, y top left, for a disc its middle.
 - **lens** `[{ at, v: [x, y, zoom], len }]`: the frame point in the middle of the picture. Zoom 1 or more.
 - **act** of a say or mark: the act of its band; on the frame the one that shows at `in` (while a blind turns: its back). Write it when in doubt, `"*"` for all.
