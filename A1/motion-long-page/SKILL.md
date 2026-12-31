@@ -45,7 +45,7 @@ Examples: `reels/274-english-long-page` (an essay on words whose point stands in
 - A trip over more than two screens needs `dip` 0.4 to 1.1, else the page is a flash. The kit blurs quick travels a little (`blur` of `<Page>`).
 - Words come in the order of reading. With a voice: `frames` from `tools/voice_onsets.py`. Without: `each` 3 for words, 4 or 5 for lines, 1 for letters.
 - What is already on the page is *inked*, not faded in: tone `pale`, then act `ink`. Use `set` for words that surprise.
-- First 12 frames: a second line rises or the first words are inked. Last 20: something small still moves (a word is inked, a mark lands, a rule is drawn); `flow_check` calls a frozen end a fault. No zoom that goes on for ever; `creep` (per cent of size a second) 1 to 2.5 for one stop at most; it takes from the margin, so aim 30 px further in.
+- First 12 frames: a second line rises or the first words are inked. The end: the last thing (a mark lands, a word is inked) happens in the last second, then a rest of 15 to 28 frames; `flow_check` calls more than that a fault. No zoom that goes on for ever; `creep` (per cent of size a second) 1 to 2.5 for one stop at most; it takes from the margin, so aim 30 px further in.
 - Ten seconds hold 4 stops, one `reset` or one fall, about 20 words; the last information stands for a third of it.
 
 ## From a line of copy to a picture
