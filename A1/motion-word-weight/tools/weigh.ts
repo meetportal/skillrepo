@@ -74,7 +74,10 @@ for (const h of heard) {
   if (db < -36) continue;
   if (sounds.some((s) => s.auto && Math.abs((s.f as number) - h.f) < 2.5 && (s.db as number) >= db)) continue;
   const once = own && !seen.has(h.a); seen.add(h.a);
-  const [x, , z] = lensAt(film, motion, h.f), pan = Math.max(-0.6, Math.min(0.6, ((h.x - x) * z) / 900));
+  const [x, y, z] = lensAt(film, motion, h.f);
+  // what happens far outside the picture is not heard
+  if (Math.abs(h.x - x) * z > 1500 || Math.abs(h.y - y) * z > 2200) continue;
+  const pan = Math.max(-0.6, Math.min(0.6, ((h.x - x) * z) / 900));
   sounds.push({ auto: true, f: Number(h.f.toFixed(1)), s: isPool ? "plunge" : once ? own.s : "kind" in into && into.kind === "beam" ? "wood" : m > 0.9 ? "thud" : "knock", note: once ? own.note ?? note : note, db: Number((once && own.db !== undefined ? own.db : db).toFixed(1)), pan: Number(pan.toFixed(2)), who: `${h.a} on ${h.b}` });
 }
 
