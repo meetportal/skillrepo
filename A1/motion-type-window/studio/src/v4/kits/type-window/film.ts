@@ -64,7 +64,11 @@ export type SaySpec = {
 export type SheetSpec = { id: string; color: string; box?: Box; r?: number; keys?: (Key & { x?: number; y?: number })[]; in?: number; out?: number };
 export type SceneSpec = { id: string; from: number; to: number; ground: string; colors?: { at: number; color: string; len?: number }[]; sheets?: SheetSpec[]; cuts: CutSpec[]; says?: SaySpec[]; lens?: LensKey[] };
 /** The view goes through one letter (or a shape: letter 0). The next scene is already there, small, and grows to its place. */
-export type Pass = { at: number; len?: number; from: string; cut: string; letter?: number; into: "stroke" | "counter"; to: string };
+export type Pass = { at: number; len?: number; from: string; cut: string; letter?: number; into: "stroke" | "counter"; to: string;
+  /** the other way round: the view draws back and scene `from` turns out to have been inside a letter of scene `to` (cut and letter are in `to`) */
+  back?: boolean };
+/** The scene with the letter, and the scene inside it. */
+export const passScenes = (p: Pass) => (p.back ? { outer: p.to, inner: p.from } : { outer: p.from, inner: p.to });
 /** The film itself runs back: in `len` frames from picture `from` to picture `to`. After it the film goes on from picture `to`; keys between them are forgotten. */
 export type Rewind = { at: number; len: number; from: number; to: number };
 export type Sound = { f: number; s: string; note?: string; db?: number; len?: number; to?: string; pan?: number; room?: number };
@@ -208,7 +212,7 @@ export const cutOf = (scene: SceneSpec, id: string) => { const c = scene.cuts.fi
 
 /** The free place a pass flies into, in scene coordinates, and how far the lens must go so that it covers the frame. */
 export const passTarget = (film: Film, p: Pass, skip: [number, number][] = []) => {
-  const scene = sceneOf(film, p.from), c = cutOf(scene, p.cut), st = cutState(film, scene, c, p.at, skip);
+  const scene = sceneOf(film, passScenes(p).outer), c = cutOf(scene, p.cut), st = cutState(film, scene, c, p.at, skip);
   if (!st) throw new Error(`pass at ${p.at}: "${p.cut}" is not there`);
   const n = p.letter ?? 0, letter = st.letters[n];
   if (!letter) throw new Error(`pass at ${p.at}: letter ${n}, "${c.say}" has 0 to ${st.letters.length - 1}`);
@@ -222,7 +226,7 @@ export const passTarget = (film: Film, p: Pass, skip: [number, number][] = []) =
 export const passLen = (p: Pass) => p.len ?? 30;
 /** The lens during a pass, and the place and size of the next scene inside the letter. */
 export const passAt = (film: Film, p: Pass, f: number, skip: [number, number][] = []) => {
-  const scene = sceneOf(film, p.from), t = passTarget(film, p, skip), l0 = lensAt(scene, p.at, skip), e = push(f, p.at, passLen(p));
+  const scene = sceneOf(film, passScenes(p).outer), t = passTarget(film, p, skip), l0 = lensAt(scene, p.at, skip), q = push(f, p.at, passLen(p)), e = p.back ? 1 - q : q;
   const s0 = onScreen(l0, [t.x, t.y]), z = l0.z * Math.pow(t.z / l0.z, e), go = 1 - Math.pow(1 - e, 1.8);
   const cx = mix(s0[0], W / 2, go), cy = mix(s0[1], H / 2, go), u = Math.pow((l0.z * Math.pow(t.z / l0.z, e)) / t.z, 0.82);
   const turnBack = -t.rot * go;
@@ -234,7 +238,7 @@ export type Shown = { scene: SceneSpec; lens: Lens; rot: number; inside?: { pass
 export const view = (film: Film, f: number) => {
   const { g, skip } = when(film, f);
   const pass = film.passes?.find((p) => g >= p.at && g < p.at + passLen(p) && !gone(p.at, skip));
-  if (pass) { const a = passAt(film, pass, g, skip); return { g, skip, scene: sceneOf(film, pass.from), lens: a.lens, rot: a.rot, pass, next: { scene: sceneOf(film, pass.to), ...a.next } }; }
+  if (pass) { const a = passAt(film, pass, g, skip); return { g, skip, scene: sceneOf(film, passScenes(pass).outer), lens: a.lens, rot: a.rot, pass, next: { scene: sceneOf(film, passScenes(pass).inner), e: a.e, ...a.next } }; }
   const live = film.scenes.filter((s) => shown(s.from, s.to, g, skip));
   const scene = live[live.length - 1];
   if (!scene) throw new Error(`no scene at picture ${Math.round(g)}`);

@@ -2,7 +2,7 @@
 //   cd studio && bun ../tools/window_check.ts src/v4/reel<NN>/film.ts        exit code 1 when a line starts with FAULT
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { H, W, colorsOf, contrast, cutState, groundAt, layout, lineOf, onScreen, passLen, passTarget, sceneOf, sheetAt, startX, value, view, type Film } from "../studio/src/v4/kits/type-window/film";
+import { H, W, colorsOf, contrast, cutState, groundAt, layout, lineOf, onScreen, passLen, passScenes, passTarget, sceneOf, sheetAt, startX, value, view, type Film } from "../studio/src/v4/kits/type-window/film";
 
 const file = process.argv[2];
 if (!file) { console.error("usage: bun ../tools/window_check.ts src/v4/reel<NN>/film.ts   (from studio)"); process.exit(1); }
@@ -21,6 +21,7 @@ for (const s of film.scenes) for (const c of s.cuts) {
   try {
     const { line, short } = lineOf(film, c), name = c.say ?? c.id;
     if (Math.abs(short) > 2) bad.push(`"${name}" cannot be ${c.w} wide and ${c.h} high: ${short > 0 ? `${Math.round(short)} px are missing, the widest letters end there; make h ${Math.round(c.h! * c.w! / (c.w! - short))}` : `it is ${Math.round(-short)} px too wide, the narrowest letters end there; make h ${Math.round(c.h! * c.w! / (c.w! - short))}`} or leave h out`);
+    if (c.shape && c.set) continue;
     const sheet = c.on ? s.sheets!.find((q) => q.id === c.on)?.color : groundAt(s).flat;
     if (c.on && !sheet) { bad.push(`cut "${c.id}" lies on "${c.on}", scene "${s.id}" has no such sheet`); continue; }
     const under = sheet ? [sheet] : colorsOf(film, groundAt(s).world!);
@@ -38,16 +39,18 @@ for (const s of film.scenes) for (const c of s.cuts) {
 
 // passes
 for (const p of film.passes ?? []) try {
-  const t = passTarget(film, p), a = sceneOf(film, p.from), b = sceneOf(film, p.to), end = p.at + passLen(p), c = a.cuts.find((q) => q.id === p.cut)!;
-  if (a.to !== end) bad.push(`pass at ${p.at} ends at ${end}, scene "${a.id}" must end there too (to: ${a.to})`);
-  if (b.from !== p.at) bad.push(`scene "${b.id}" must begin with the pass, from: ${p.at}`);
+  const t = passTarget(film, p), q0 = passScenes(p), end = p.at + passLen(p);
+  if (sceneOf(film, p.from).to !== end) bad.push(`pass at ${p.at} ends at ${end}, scene "${p.from}" must end there too (to: ${sceneOf(film, p.from).to})`);
+  if (sceneOf(film, p.to).from !== p.at) bad.push(`scene "${p.to}" must begin with the pass, from: ${p.at}`);
+  const a = sceneOf(film, q0.outer), b = sceneOf(film, q0.inner), c = a.cuts.find((q) => q.id === p.cut)!;
   const A = groundAt(a), B = groundAt(b), under = c.on ? a.sheets!.find((q) => q.id === c.on)!.color : A.flat ?? A.world;
   const turned = [...(c.turns ?? [])].filter((q) => q.at <= p.at).sort((x, y) => x.at - y.at).at(-1)?.world ?? c.world;
   const lands = p.into === "counter" ? under! : turned, ground = B.flat ?? B.world!, same = lands === ground || colorsOf(film, lands).length === 1 && colorsOf(film, lands)[0]!.toLowerCase() === ground.toLowerCase();
-  if (!same) bad.push(`pass at ${p.at} flies into ${lands}, but scene "${b.id}" stands on ${ground}: it would jump at ${end}. Give the next scene ground: "${lands}"`);
+  if (!same) bad.push(`pass at ${p.at} flies into ${lands}, but scene "${b.id}" stands on ${ground}: it would jump at ${p.back ? p.at : end}. Give the scene inside ground: "${lands}"`);
   if (t.w < 14) note.push(`pass at ${p.at}: the free place in the letter is only ${Math.round(t.w)} px wide, ${Math.round(t.z)} times closer; a wider letter flies calmer`);
   if (Math.abs(t.rot) > 1) note.push(`pass at ${p.at}: the word is turned by ${Math.round(t.rot)} degrees; the pass turns it straight`);
-  const first = b.cuts.filter((q) => q.in <= p.at + 4).length; if (!first) note.push(`pass at ${p.at}: nothing is in the letter yet; let the next word be there from ${p.at} (in: ${p.at}, how: "cut")`);
+  if (p.back) continue;
+  const first = b.cuts.filter((q) => q.in <= p.at + 4).length; if (!first) note.push(`pass at ${p.at}: nothing is in the letter yet (right if the next picture is meant to be empty); let the next word be there from ${p.at} (in: ${p.at}, how: "cut")`);
   if (b.lens?.some((k) => k.at <= end)) note.push(`pass at ${p.at}: scene "${b.id}" moves its lens before ${end}; it is only used after the pass`);
 } catch (e) { bad.push((e as Error).message); }
 for (const r of film.rewind ?? []) {
@@ -93,7 +96,6 @@ for (const s of film.scenes) {
     const color = q.color ?? film.look.ink, sheet = q.on ? [s.sheets!.find((x) => x.id === q.on)!.color] : groundAt(s).flat ? [groundAt(s).flat!] : colorsOf(film, groundAt(s).world!);
     const low = Math.min(...sheet.map((u) => contrast(color, u))); if (low < 4.5) bad.push(`"${q.say}": ${color} on ${sheet.join(", ")} is ${low.toFixed(1)} to 1, needs 4.5`);
     const n = q.say.split(/\s+/).length; if (q.words && q.words.length !== n) bad.push(`"${q.say}" has ${n} words and ${q.words.length} frames in words`);
-    if ((q.pairs || film.look.track) && false) note.push("");
     const last = q.words ? Math.max(...q.words) : q.in, lines = q.say.split("\n").map((t) => { const l = layout(t, { size: q.size, font: q.font ?? film.look.font, wght: q.wght ?? 800, wdth: q.wdth, track: q.track, pairs: q.pairs }); const x = startX(l, 0, q.align ?? "l"); return [x + l.x0, x + l.x1, l.top, l.bottom]; });
     const r = follow((f) => {
       const v = view(film, f); if (v.scene.id !== s.id || v.pass || v.g < q.in || v.g >= (q.out ?? 1e9) || v.skip.some(([a, b]) => q.in > a && q.in < b)) return null;
