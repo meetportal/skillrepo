@@ -7,7 +7,7 @@ description: Make a calm, exact brand film (1080x1920, 30 fps, 18 to 28 s) in Re
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, word times, notes, sheets and code are.
 
-Example: `reels/274-english-long-page` (an essay on words whose point stands in a footnote). Starter: `studio/src/v4/starter-long-page/` (a page about tea, 20 s, uses every part once). Kit: `studio/src/v4/kits/long-page/`.
+Examples: `reels/274-english-long-page` (an essay on words whose point stands in a footnote; one mark goes through the whole film), `reels/275-hinglish-long-page` (a contents page whose dots lead to spam, and a block of text that needed new paragraphs). Starter: `studio/src/v4/starter-long-page/` (a page about tea, 20 s, uses every part once). Kit: `studio/src/v4/kits/long-page/`.
 
 ## When to use, and when not
 
@@ -73,7 +73,7 @@ Use each once. The signature needs one of the first five.
 | Footnote takes over | the small thing is the big one | 26 | `note` on a `band` with `bleed`, shot `w: 800` |
 | Footnote to the footnote | dry, and never again | 14 | `margin` or `note` with `mark: "†"`, half the size; the mark leads the camera with `follow` |
 | Headline and footnote change places | the order was wrong | 20 to 26 | act `move` with `how: "lines"`: each old line rolls up, the new one follows; what both texts share (the mark) stays |
-| Letters let into a word | almost the same, but right | 16 | `|` joints and `reset`: "you@&#124;brand.co" to "you@&#124;**get**&#124;brand.co" |
+| Letters let into a word | almost the same, but right | 16 | joints in the word (see marks inside a text) and `reset`: you@brand.co becomes you@**get**brand.co |
 | Heat, level, tide | it fills | 40 to 60 | `band` with `grow: "up"` behind the words, act `draw` |
 | Definition is corrected | not that, but this | 10 and 20 | `entry`, `strike`, then `reset` |
 | Text gets shorter, page moves up | less | 15 | `reset` of a flowing block |
@@ -86,6 +86,9 @@ Use each once. The signature needs one of the first five.
 | Printed upside down | the answer | 14 | `upside: true` |
 | Headline line by line | insisting | 13 a line | `fit: "each"`, `set` `how: "lines"` |
 | Margin note | by the way | 18 | `margin` with `beside: "body/word"` |
+| Mark becomes a full stop | no condition left | 17 | `follow` from `"n/*"` to `"n/."`, the text ends `"works\|."` |
+| Leader dots run | where it leads, how long it takes | 14 to 50 | `index`, act `draw` on `id.dots1`; `wait` full rows of dots |
+| Words leave a block and stand in another | sorted, set apart | 40 to 60 | `move` with `carry`, holes by `without: ["cold"]` |
 | Drop cap | it begins | - | `drop: 3` |
 | Struck out | no | 10 | `strike` |
 | Line under one word | this one | 11 | `rule`; `off` with `what: "rule"` takes it away |
@@ -94,7 +97,7 @@ Use each once. The signature needs one of the first five.
 | Signature | a person stands behind it | 28 | `letter` with `sign`, act `draw` |
 | Slow words, quick sheet | depth without shadow | - | `layer: { speed: 1.4, meet: 120 }` |
 
-Taken by the example film, do not repeat as a signature: a headline of one repeated word whose mark falls to a blue foot, and comes back as a poster (274). Taken palettes: manila, ultramarine, vermilion (274); celadon, aubergine, rust (starter). From the references, never rebuild: white condensed capitals running on black, a black-on-white entry whose word becomes a pictogram, black capitals under a white sheet on grey, a mail window.
+Taken by the example film, do not repeat as a signature: a headline of one repeated word whose mark falls to a blue foot, and comes back as a poster, and ends as a full stop (274); a contents page with leader dots, and "cold email" that leaves a solid block for paragraphs of its own (275). Taken palettes: manila, ultramarine, vermilion (274); lilac, bottle green, rani pink (275); celadon, aubergine, rust (starter). From the references, never rebuild: white condensed capitals running on black, a black-on-white entry whose word becomes a pictogram, black capitals under a white sheet on grey, a mail window.
 
 ## Six structures
 
@@ -103,13 +106,13 @@ Taken by the example film, do not repeat as a signature: a headline of one repea
 3. **The entry.** One word, its sound, its class; meaning a is what everybody thinks; it is struck out; meaning b; the example sentence is the brand.
 4. **The letter.** To a kind of reader. One line, one line, a paragraph of one word, the closing, the name.
 5. **The list.** "First" huge and cropped, "Second" on the other side; the last one small, alone, and held twice as long.
-6. **The column.** It runs evenly; a gap in it is the turn; it slows down at one line and stops on the name.
+6. **The contents page.** Every entry leads to the same place; one entry leads elsewhere (275). Or **the column**: it runs evenly; a gap in it is the turn; it slows down at one line and stops on the name.
 
 ## Colour, type, sound
 
 - Paper has a colour of its own (manila, celadon, pale rose, grey blue), not white. Ink is a real colour, dark enough for 7 to 1 on the paper. `pale` is 2 to 2.6 to 1: seen, not read. The accent marks one kind of thing only (marks and rules), and gets a lighter brother where it stands on ink.
 - A second ground is a `band` across the page, not a cut. At most two in a film.
-- One family: `playfair` (sharp, magazine), `sourceserif` (clear, editorial), `garamond` (old book, warm). Each has a text cut and a headline cut (`cut` 0 to 1; heads 1, body 0), italics, true small caps. Body seen very large looks wide: give it `cut: 0.3`.
+- One family: `playfair` (sharp, magazine), `sourceserif` (clear, editorial), `garamond` (old book, warm). Each has a text cut and a headline cut (`cut` 0 to 1; heads 1, body 0), italics, true small caps. Phonetic signs: all in `garamond`, most in `playfair` (no ː), few in `sourceserif`; the error names the missing one. Body seen very large looks wide: give it `cut: 0.3`.
 - A sign or a part of a word in another colour: cut it off with `|` ("sentence|.") and address it: `{ at: 90, do: "ink", on: "h/.", to: "accent" }`. A `tone` is `ink`, `pale`, `accent`, `paper` or a hex colour.
 - Kerning by eye: `pairs: { "Wo": -0.03 }`. Look at every headline at full size.
 - Another face: `tools/type_cuts.py` makes one file from the two variable fonts; add it with `addFace("name", json)` at the top of `film.ts`, licence into `studio/public/fonts`.
@@ -141,7 +144,7 @@ export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome
 .venv/bin/python tools/new_reel.py --from long-page --id <NN>-english-<slug> --comp <Comp>
 cd studio
 bun ../tools/page_check.ts src/v4/reel<NN>/film.ts --lines        # or --fit <block>; setting, stops, what can be read when; writes reels/<id>/film.json
-SCALE=0.5 node stills.mjs src/v4/reel<NN>/entry.ts <Comp> /tmp/s 0,30,60,90
+SCALE=0.5 node stills.mjs src/v4/reel<NN>/entry.ts <Comp> /tmp/s 0,30,60,90        # jpg; FORMAT=png SCALE=1 for full size
 cd ..
 .venv/bin/python tools/flow_check.py reels/<id>/film.json [film.mp4] [--scene]      # reading time, digits, safe area, ending; --scene for ten seconds or less
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<NN>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
@@ -179,9 +182,10 @@ export const film: Film = {
 | `quote` | `{ id: "q", kind: "quote", size: 160, text: "“Leave it\nalone.”", by: "Every cook", byGap: 5, rules: false }` |
 | `note` | `{ id: "n", kind: "note", mark: "*", size: 26, text: "Then turn it off." }` |
 | `margin` | `{ id: "m", kind: "margin", beside: "b/water", col: 9, span: 4, size: 28, text: "Cold." }` |
-| `entry` | `{ id: "e", kind: "entry", word: "steep", fit: true, parts: "steep", sound: "/stiːp/", cls: "verb", senses: ["...", "..."], example: "...", text: 54 }`, parts `e.word e.parts e.sound e.cls e.a e.b e.example` |
+| `entry` | `{ id: "e", kind: "entry", word: "steep", fit: true, parts: "steep", sound: "/stiːp/", cls: "verb", senses: ["...", "..."], example: "...", text: 54, hang: 1.3 }`, parts `e.word e.parts e.sound e.cls e.a e.b e.example` |
 | `list` | `{ id: "l", kind: "list", size: 230, text: 54, rules: true, items: [{ n: "One", text: "Boil it." }] }`, parts `l.n1 l.t1 l.rule1` |
 | `letter` | `{ id: "p", kind: "letter", dear: "Dear kettle,", text: "...", close: "Yours,", sign: "M4 30 C...", signBox: [100, 40] }`, parts `p.dear p.text p.close p.sign` |
+| `index` | `{ id: "i", kind: "index", size: 112, air: 5, items: [{ t: "Invoice", to: "spam.", wait: 1 }] }`, parts `i.t1 i.to1 i.dots1`; `toTone`, `dotTone`, `dot`, `step` |
 | `folio` | `{ id: "f", kind: "folio", left: "Notes", right: "Tea", size: 26 }`, parts `f.l f.m f.r` |
 | `rule` `band` `shape` | `{ id: "r", kind: "rule", weight: 3 }`, `{ id: "g", kind: "band", around: ["n"], pad: 30, bleed: true, tone: "ink" }` (or `row`, `rows`; `grow: "up"`), `{ id: "s", kind: "shape", d: "M0 0H10V10Z", box: [10, 10], span: 2 }` |
 
@@ -192,9 +196,9 @@ export const film: Film = {
 | `rule` `strike` `field` `box` | `{ at: 80, do: "strike", on: "e.a", tone: "accent" }`; away with `{ at: 120, do: "off", on: "e.a", what: "strike" }` |
 | `off` | `{ at: 90, do: "off", on: "q", how: "lines" }`; words go; `cut`, `fade` |
 | `draw` | `{ at: 90, do: "draw", on: "p.sign", len: 28 }` |
-| `reset` | `{ at: 100, do: "reset", on: "e.a", text: "to make tea with patience", len: 20 }`; blocks under it follow; `how: "lines"` for a headline |
-| `move` | `{ at: 100, do: "move", to: { h: { text: "New" }, b: { gone: true }, n: { row: 40, k: 3 } }, len: 24, each: 1 }`; several blocks at once; `how: "fade"` or `"lines"`; also `row col span tone` |
-| `follow` | `{ at: 200, do: "follow", on: "h/*", to: "n/*", len: 30, x: 540, y: 640, size: 600 }`; `x y size` on the screen while it travels, `lift` and `land` its first and last frames (16), `tone`, `toTone`, `keep: true` |
+| `reset` | `{ at: 100, do: "reset", on: "e.a", text: "to make tea with patience", len: 20 }`; blocks under it follow; new words take the tone the old ones had; `how: "lines"` for a headline |
+| `move` | `{ at: 100, do: "move", to: { h: { text: "New" }, b: { gone: true }, n: { row: 40, k: 3 } }, len: 24, each: 1 }`; several blocks at once; `how: "fade"` or `"lines"`; also `row col span tone without`; `carry: true` or `["a", "b"]`: words that change blocks travel, `edge: { band, inside, outside }` turns their colour on the edge of a band |
+| `follow` | `{ at: 200, do: "follow", on: "h/*", to: "n/*", len: 30, x: 540, y: 640, size: 600 }`; `x y size` on the screen while it travels, `lift` and `land` its first and last frames (16), `tone`, `toTone` (keeps it after landing), `keep: true` (also stays where it was) |
 
 Component: `<Page film={film} f={f} blur={0.32} under={svgInPagePixels}>{svgInScreenPixels}</Page>`. For own drawings: `camera(film, f)` gives `{ cx, cy, z }`, `toScreen(cam, x, y)`, `boxFor(stateAt(prepare(film), f), "body/word")` the box of words in page pixels (ink left and right, capitals to baseline), `poses(film, f)`, `ease("glide", f, at, len)`, `tint(a, b, t)`.
 
@@ -202,12 +206,15 @@ Component: `<Page film={film} f={f} blur={0.32} under={svgInPagePixels}>{svgInSc
 
 - **Loose line**: run `--fit`, allow a break near it (`hyphens`), or rewrite; with fewer than 34 signs to a line use `set: "left"`. A word in `hyphens` is written small, with all its breaks.
 - **The page must not shift under the camera.** A `reset` or `gone` moves everything that flows below. If the camera stands there, give that block a `row` in the same `move`.
+- **An address counts at the frame of its act.** After a `reset` or `move` the new text and its blocks are addressed, also on the same frame: a `strike` stands before it, an act on a `gone: true` block at or after its `move` (then use `frames` for later words). `at: 0` or less with `len: 1` sets a state before the film.
+- **A text that gets longer** in a `reset`: the shot was framed on the old one. Aim with a second shot on the frame of the `reset`.
 - **A swap nobody may see** goes into the middle of a trip: `move` 3 frames after the shot starts, `len: 2`.
 - **All stops look alike**: the most common fault. Change size, side and the number of words; print the four stills side by side.
 - "can never be read whole": the crop is too large, the words come too late, or the next shot starts too soon. The line says which.
 - "runs ... px in one frame": more `dip`, more frames, or shorten the page between.
 - Text in `read` that comes with the voice needs 8 frames after its last word; silent text 10 plus 6 per word.
 - **Empty lower third**: let the next block, the band or a column begin there, pale. It is a page; it goes on.
+- `flow_check` with the video finds what the data cannot: no movement in the first 0.4 s (small words are not enough; a line has to rise or the camera move) and a frozen end. Run `page_check` first: `flow_check` reads what it wrote.
 - Digits are refused by `flow_check`: write numbers as words. Small caps have no accents in some faces; the error names the sign.
 - `boxFor` a mark (`*`) is only the mark. A shot on it alone needs `z` or a small `w`.
 
