@@ -15,7 +15,7 @@
 | 181 to 249 | "main domain", then the slab floods the frame: "poori list" | too much |
 | 249 to 303 | Hard cut. "fit nahi hua." printed twice, each word further out of register | it is not corrected |
 | 303 to 340 | "sahi tareeka?" A blue floor comes up | quiet |
-| 338 to 415 | Five words, five bars come up through the blue, dark in it, persimmon above. "alag domains" | first |
+| 338 to 415 | One block comes up through the blue, dark in it, persimmon above; on "alag" it comes apart into five bars. "alag domains" | first |
 | 415 to 490 | They grow in three days and lift the words that lie on them: "roz thoda warm-up" | second |
 | 490 to 548 | They hit a line, it gives a little and pushes them back. "daily limit" | third |
 | 548 to 655 | The floor goes, the bars lose their roots. The first plate returns, waits beside its place, sits: "reply" | **signature** |

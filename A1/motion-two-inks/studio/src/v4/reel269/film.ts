@@ -30,13 +30,15 @@ const missed = miss.flatMap(([say, at, x, y, dx, dy]): Item[] => (["a", "b"] as 
 // the bars come up through the blue and keep standing in it: dark below, persimmon above
 const DEEP = 1960, tall = (h: number) => ({ y: (BASE - h + DEEP) / 2, h: DEEP - BASE + h });
 const bars: Item[] = cx.map((x, i) => {
-  const at = [V.one, V.piece, V.alag, V.sending, V.domains][i]!;
+  // one block comes up; on "alag" it comes apart, the last bar first
+  const at = V.one, go = [0, V.domains, V.sending + 4, V.sending - 4, V.alag][i]!;
   const k: Key[] = [{ at: at - 9, ...tall(h1), len: 13 }];
+  if (i) k.push({ at: go - 5, x, len: 15 });
   [V.roz, V.thoda, V.warm].forEach((t, j) => k.push({ at: t - 4 + i, ...tall(h2[j]!), len: 9 }));
   k.push({ at: V.limit - 6, ...tall(XH + 14), len: 8, curve: "leave" }, { at: V.limit + 3, ...tall(XH), len: 6, curve: "soft" }, { at: V.last2 + 5 + i, h: XH, y: TOP + XH / 2, len: 12, curve: "hand" });
   k.push({ at: GO + i, x: sx[i]!, y: NY - sh / 2, w: sw, h: sh, len: 20 });
   if (i === 1) k.push({ at: V.kare + 1, y: NY - sh / 2 + 58, len: 7, curve: "soft" }, { at: V.click - 2, y: NY - sh / 2, len: 6, curve: "snap" });
-  return { id: `bar${i}`, ink: "a", kind: "box", x, w: W.bar, ...tall(-900), show: [at - 9, V.end], keys: k };
+  return { id: `bar${i}`, ink: "a", kind: "box", x: cx[0]! + i * W.bar, w: W.bar, ...tall(-900), show: [at - 9, V.end], keys: k };
 });
 /** words that lie on the bars and are lifted by them */
 const ride: Key[] = [V.roz, V.thoda, V.warm].map((t, j) => ({ at: t - 2, y: BASE - h2[j]! - 100, len: 9 }));
@@ -73,7 +75,7 @@ export const film: Film = {
     both("sahi\ntareeka?", X0, 560, big("tareeka?", 700), V.sahi + 1, V.alag - 4, { wipe: [{ at: V.sahi + 1, len: 14 }, { at: V.alag - 12, len: 8, out: true }], last: 322 }),
     { id: "floor", ink: "b", kind: "box", x: 540, y: 2320, w: 1080, h: 800, show: [floorUp, V.last2 + 18], keys: [{ at: floorUp, y: FL, len: 22 }, { at: V.last2 + 5, y: 2330, len: 12, curve: "leave" }] },
     ...bars,
-    ...([["pehla", V.one, V.two], ["doosra", V.two, V.three], ["teesra", V.three, V.last - 5], ["aakhri", V.last - 5, V.last2 + 14]] as [string, number, number][]).map(([say, at, to], i): Item =>
+    ...([["pehla", V.one, V.two], ["doosra", V.two, V.three], ["teesra", V.three, V.last - 5], ["aakhri", V.last - 5, V.last2 + 19]] as [string, number, number][]).map(([say, at, to], i): Item =>
       ({ ink: "both", kind: "word", say, cut: true, on: "floor", align: "l", x: X0 - 540, y: BASE + 145 - FL, size: 150, show: [at - 2, to - 1], wipe: i < 3 ? [{ at: at - 2, len: 11 }, { at: to - 9, len: 7, out: true }] : [{ at: at - 2, len: 11 }] })),
     both("alag\ndomains", X0, 560, big("domains", 740), V.alag - 2, V.roz - 6, { last: 400, wipe: [{ at: V.alag - 2, len: 26, from: "top" }, { at: V.roz - 14, len: 8, out: true }] }),
     { id: "ride", ink: "b", kind: "box", w: 0, h: 0, x: 0, y: BASE - h1 - 100, show: [V.roz - 6, V.daily - 5], set: true, keys: ride },
@@ -88,11 +90,11 @@ export const film: Film = {
       { at: GO - 3, y: -620, len: 15, curve: "leave" }] },
     { ink: "b", kind: "path", d: W.rest, on: "last", x: ox, y: oy, show: [V.last2 - 6, GO + 20], set: true },
     // 7 the same five bars stand in the name
-    { id: "name", ink: "b", kind: "word", say: "Mailinfra", align: "l", x: X0, y: NY, size: NS, show: [GO + 9, V.end], wipe: { at: GO + 9, len: 17 }, last: 700 },
-    ...sx.map((x, i): Item => { const h = sh - [0, 34, 0, 34, 34][i]!; return { ink: "b", kind: "box", cut: true, x, y: NY - h / 2, w: sw, h, show: [GO + 9, V.end] }; }),
-    both("jodta hai.", X0, 900, big("jodta hai.", 540), V.brand + 4, V.free + 4, { last: 715, wipe: [{ at: V.brand + 4, len: 10 }, { at: V.free - 3, len: 7, out: true }] }),
+    { id: "name", ink: "b", kind: "word", say: "Mailinfra", align: "l", x: X0, y: NY, size: NS, show: [GO + 12, V.end], wipe: { at: GO + 12, len: 15 }, last: 700 },
+    ...sx.map((x, i): Item => { const h = sh - [0, 34, 0, 34, 34][i]!; return { ink: "b", kind: "box", cut: true, x, y: NY - h / 2, w: sw + 3, h, show: [GO + 12, V.end] }; }),
+    both("puzzle jodta hai.", X0, 916, big("puzzle jodta hai.", 932), V.brand + 2, V.free + 4, { last: 715, wipe: [{ at: V.brand + 2, len: 14 }, { at: V.free - 3, len: 7, out: true }] }),
     // 8 the address is only there when both plates lie right
-    { id: "left", ink: "a", kind: "box", x: -640, y: 1542, w: 1240, h: 900, show: [V.free + 13, V.end], keys: [{ at: V.free + 14, x: 540, len: 20 }, { at: V.click - 2, y: 1526, len: 6, curve: "snap" }] },
+    { id: "left", ink: "a", kind: "box", x: -640, y: 1556, w: 1240, h: 900, show: [V.free + 13, V.end], keys: [{ at: V.free + 14, x: 540, len: 20 }, { at: V.click - 2, y: 1526, len: 6, curve: "snap" }] },
     { id: "right", ink: "b", kind: "box", x: 1720, y: 1526, w: 1240, h: 900, show: [V.free + 13, V.end], keys: [{ at: V.free + 14, x: 540, len: 20 }] },
     { ink: "both", kind: "word", say: "mailinfra.co", cut: true, within: ["left", "right"], align: "l", x: X0, y: 1284, size: big("mailinfra.co", 932), show: [V.free + 14, V.end] },
     both("Free mein start karo.", X0, 916, big("Free mein start karo.", 932), V.free + 4, V.paise + 3, { last: 755, wipe: [{ at: V.free + 4, len: 18 }, { at: V.paise - 4, len: 6, out: true }] }),
@@ -112,7 +114,8 @@ export const film: Film = {
     { f: V.main, s: "tick", note: "A3", db: -28 }, { f: V.poori - 3, s: "slide", len: 18, db: -17 }, { f: V.poori + 12, s: "deep", note: "D2", db: -16 },
     { f: V.fit, s: "press", note: "E3", db: -18 }, { f: V.fit + 1, s: "tap", note: "F4", db: -24 }, { f: V.nahi + 1, s: "press", note: "D3", db: -18 }, { f: V.nahi + 2, s: "tap", note: "D#4", db: -24 }, { f: V.hua, s: "press", note: "A2", db: -16 }, { f: V.hua + 2, s: "tap", note: "A#3", db: -22 },
     { f: clear + 1, s: "peel", len: 12, db: -22 }, { f: floorUp + 2, s: "slide", len: 18, db: -27 }, { f: V.sahi, s: "tick", note: "C5", db: -31 }, { f: floorUp + 17, s: "press", note: "F2", db: -21 },
-    ...["C4", "D4", "E4", "G4", "A4"].flatMap((note, i) => { const f = [V.one, V.piece, V.alag, V.sending, V.domains][i]! + 1; return [{ f, s: "tap", note, db: -17, pan: (i - 2) * 0.2 }, { f: f - 8, s: "slide", len: 8, db: -29, pan: 0.5 }]; }),
+    { f: V.one - 7, s: "slide", len: 10, db: -25 }, { f: V.one + 3, s: "press", note: "C3", db: -18 }, { f: V.one + 3, s: "tap", note: "C4", db: -20 },
+    ...["D4", "E4", "G4", "A4"].flatMap((note, i) => { const f = [V.alag, V.sending - 4, V.sending + 4, V.domains][i]! + 3; return [{ f, s: "tap", note, db: -17, pan: 0.4 - i * 0.2 }, { f: f - 7, s: "slide", len: 9, db: -28, pan: 0.3 }]; }),
     ...[V.roz, V.thoda, V.warm].flatMap((f, j) => [{ f: f + 1, s: "press", note: ["G2", "A2", "B2"][j]!, db: -20 }, { f: f + 4, s: "tap", note: ["D4", "E4", "G4"][j]!, db: -25 }]),
     { f: V.daily - 4, s: "slide", len: 14, db: -27 }, { f: V.limit - 5, s: "slide", len: 6, db: -22 }, { f: V.limit + 1, s: "tap", note: "E4", db: -12 }, { f: V.limit + 1, s: "press", note: "E2", db: -15 },
     { f: V.last, s: "tick", note: "B4", db: -30 }, { f: V.last2 + 6, s: "peel", len: 10, db: -25 }, { f: V.last2 - 2, s: "slide", len: 19, db: -23, pan: 0.5 }, { f: V.reply - 11, s: "slide", len: 11, db: -24 },
