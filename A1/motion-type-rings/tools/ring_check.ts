@@ -26,8 +26,9 @@ for (const r of film.rings ?? []) {
     const { say, from, at } = run, stay = f - from;
     if (r.reads !== false && stay >= 5) {
       texts.push({ say, in: from, out: f, box: at.box.map(Math.round), size: Math.round(at.size), ring: r.name });
-      if (Math.abs(at.tilt) > 1.2) bad.push(`"${say}" on ${r.name} stands ${at.tilt.toFixed(1)} degrees off level at ${run.f}; turn it with "to", not with "by"`);
-      if (at.arc > 75) bad.push(`"${say}" on ${r.name} is bent over ${at.arc.toFixed(0)} degrees at ${run.f}: larger r, smaller size, or flat: true (up to 60 reads at once, 75 is the limit)`);
+      if (Math.abs(at.tilt) > 1.2 && Math.abs(eyeOf(film, run.f).rot) > 0.5) note.push(`"${say}" on ${r.name} is read at ${run.f} while the view is tilted ${eyeOf(film, run.f).rot.toFixed(0)} degrees; if that is not meant, rot: 0`);
+      else if (Math.abs(at.tilt) > 1.2) bad.push(`"${say}" on ${r.name} stands ${at.tilt.toFixed(1)} degrees off level at ${run.f}; turn it with "to", not with "by"`);
+      if (at.arc > 75 && r.reads !== "run") bad.push(`"${say}" on ${r.name} is bent over ${at.arc.toFixed(0)} degrees at ${run.f}: larger r, smaller size, or flat: true (up to 60 reads at once, 75 is the limit); a sentence that is meant to be read round the ring gets reads: "run"`);
       const c = contrast(stateOf<Ring>(film, run.f, r.name).color, onDisc(run.f, (at.box[0] + at.box[2]) / 2, (at.box[1] + at.box[3]) / 2));
       if (c < 4.5) bad.push(`"${say}" on ${r.name}: contrast ${c.toFixed(1)} at ${run.f}, needs 4.5`);
     }
@@ -59,7 +60,7 @@ for (let f = 0; f < film.frames; f += 5) {
     const a = on[i]!, b = on[j]!, k = `${a.name}|${b.name}`;
     if (seen.has(k) || a.at[0] !== b.at[0] || a.at[1] !== b.at[1]) continue;
     const [a0, a1] = span(a), [b0, b1] = span(b);
-    if (a0 < b1 - 2 && b0 < a1 - 2) { seen.add(k); bad.push(`rings ${a.name} (${Math.round(a0)} to ${Math.round(a1)}) and ${b.name} (${Math.round(b0)} to ${Math.round(b1)}) lie over each other at ${f}`); }
+    if (a0 < b1 - 2 && b0 < a1 - 2) { seen.add(k); bad.push(`rings ${a.name} (${Math.round(a0)} to ${Math.round(a1)}) and ${b.name} (${Math.round(b0)} to ${Math.round(b1)}) lie over each other at ${f}; the outer one needs r ${Math.ceil(a0 < b0 ? b.r + a1 - b0 + 0.35 * a.size : a.r + b1 - a0 + 0.35 * b.size)}${a.set === "spoke" ? " (or r: outside(film, ring))" : ""}`); }
   }
   for (const r of on) if (r.set === "spoke" && !seen.has(r.name)) {
     const n = r.items.length * Number(r.copies ?? 1), need = n * r.size * 0.92, have = 2 * Math.PI * r.r;
@@ -89,7 +90,7 @@ for (const r of film.rings ?? []) for (let f = 1; f < film.frames; f++) {
 }
 // level words
 for (const s0 of film.says ?? []) {
-  const part = s0.with ? stateOf<{ name: string }>(film, Math.min((s0.out ?? film.frames) - 8, s0.in + 20), s0.with) : null;
+  const part = s0.with ? stateOf<{ name: string }>(film, Math.min((s0.out ?? film.frames) - 8, s0.in + 14), s0.with) : null;
   const s = part ? { ...s0, x: s0.x + part.at[0], y: s0.y + part.at[1], on: "world" as const } : s0;
   const rows = s.say.split("\n"), st = styleOf(film, { ...s, track: s.track ?? (s.size > 110 ? -0.03 : -0.015) }), f = Math.min((s.out ?? film.frames) - 8, s.in + 14), e = s.on === "world" ? eyeOf(film, f) : { zoom: 1, b: [0, 0] as [number, number], rot: 0, to: [0, 0] as [number, number] };
   const box = [Infinity, Infinity, -Infinity, -Infinity];
@@ -97,7 +98,11 @@ for (const s0 of film.says ?? []) {
   const b = [box[0]! * e.zoom + e.b[0], box[1]! * e.zoom + e.b[1], box[2]! * e.zoom + e.b[0], box[3]! * e.zoom + e.b[1]];
   texts.push({ say: rows.join(" "), in: s.in, out: s.out ?? film.frames, box: b.map(Math.round), size: Math.round(s.size * e.zoom), ...(s.last !== undefined ? { last: s.last } : {}), ...(s.set ? { set: true } : {}) });
   const c = contrast(inkOf(film, s.color), onDisc(f, (b[0]! + b[2]!) / 2, (b[1]! + b[3]!) / 2));
-  if (c < (s.size * e.zoom >= 72 ? 3 : 4.5) && !s.set) bad.push(`"${rows.join(" ")}": contrast ${c.toFixed(1)}, needs ${s.size * e.zoom >= 72 ? 3 : 4.5}`);
+  if (c < (s.size * e.zoom >= 72 ? 3 : 4.5) && !s.set) bad.push(`"${rows.join(" ")}": contrast ${c.toFixed(1)} of ${inkOf(film, s.color)} on ${onDisc(f, (b[0]! + b[2]!) / 2, (b[1]! + b[3]!) / 2)} at ${f}, needs ${s.size * e.zoom >= 72 ? 3 : 4.5}`);
+}
+{   // something has to happen in the first 0.4 s
+  const look = (f: number) => JSON.stringify([[...indexOf(film).parts.keys()].map((n) => { const p = stateOf<Record<string, unknown> & { name: string }>(film, f, n); return p.on ? [n, +p.rot.toFixed(1), p.at, p.r, p.part, p.open, p.alpha, p.size, p.hole, p.r0, p.color] : n; }), eyeOf(film, f), (film.says ?? []).map((s) => f >= s.in + (s.how === "rise" ? 6 : 0))]);
+  if (look(0) === look(11)) bad.push("nothing moves in the first 12 frames");
 }
 texts.sort((a, b) => (a.in as number) - (b.in as number));
 console.log("what a viewer can read, in order:");

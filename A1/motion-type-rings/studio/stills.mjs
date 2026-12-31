@@ -8,15 +8,16 @@ if (!entry || !comp || !outDir || queue.length === 0 || queue.some((f) => !Numbe
   console.error("usage: node stills.mjs <entry.ts> <CompositionId> <out-dir> <frame> [frame ...]");
   process.exit(1);
 }
+const inputProps = { guides: process.env.GUIDES === "1" };
 const chromiumOptions = { gl: "angle" };
 const [serveUrl, puppeteerInstance] = await Promise.all([bundle({ entryPoint: path.resolve(entry), publicDir: path.resolve("public") }), openBrowser("chrome", process.env.REMOTION_BROWSER ? { chromiumOptions, browserExecutable: process.env.REMOTION_BROWSER, chromeMode: "chrome-for-testing" } : { chromiumOptions })]);
 try {
-  const composition = await selectComposition({ serveUrl, id: comp, chromiumOptions, puppeteerInstance, timeoutInMilliseconds: 120000, logLevel: "error", ...(process.env.REMOTION_BROWSER ? { browserExecutable: process.env.REMOTION_BROWSER, chromeMode: "chrome-for-testing" } : {}) });
+  const composition = await selectComposition({ inputProps, serveUrl, id: comp, chromiumOptions, puppeteerInstance, timeoutInMilliseconds: 120000, logLevel: "error", ...(process.env.REMOTION_BROWSER ? { browserExecutable: process.env.REMOTION_BROWSER, chromeMode: "chrome-for-testing" } : {}) });
   const png = process.env.FORMAT === "png";
   const scale = Number(process.env.SCALE ?? 0.4);
   const worker = async () => {
     for (let f = queue.shift(); f !== undefined; f = queue.shift()) {
-      await renderStill({ serveUrl, composition, frame: f, output: `${outDir}/f${String(f).padStart(4, "0")}.${png ? "png" : "jpg"}`, imageFormat: png ? "png" : "jpeg", scale, chromiumOptions, puppeteerInstance, timeoutInMilliseconds: 120000, logLevel: "error" });
+      await renderStill({ inputProps, serveUrl, composition, frame: f, output: `${outDir}/f${String(f).padStart(4, "0")}.${png ? "png" : "jpg"}`, imageFormat: png ? "png" : "jpeg", scale, chromiumOptions, puppeteerInstance, timeoutInMilliseconds: 120000, logLevel: "error" });
       console.log("still", f);
     }
   };

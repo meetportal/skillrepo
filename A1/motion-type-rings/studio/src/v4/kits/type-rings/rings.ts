@@ -320,6 +320,8 @@ export const fitRing = (film: Pick<Film, "look">, items: Item[], o: { size: numb
   const total = (o.copies ?? 1) * ls.reduce((s, l) => s + ink(l) + gap + (o.sep ? ink(layout(o.sep, st)) + gap : 0), 0);
   return total / 2 / Math.PI + ((o.read === "bottom" ? 1 : -1) * ls[0]!.xh) / 2 + 0.5;
 };
+/** Where the next spoke ring begins so that one word space lies between them: `r: outside(film, verbs)`; `space` in em. */
+export const outside = (film: Pick<Film, "look">, ring: Ring, space = 0.24) => { const st = styleOf(film as Film, ring); return Math.ceil(ring.r + Math.max(...ring.items.map((i) => { const l = layout(sayOf(i), st); return l.x1 - l.x0; })) + space * ring.size); };
 /** The `part` at which the ring is set up to and including word i of its list: `part: partAfter(film, ring, 1)` */
 export const partAfter = (film: Pick<Film, "look">, ring: Ring, i: number) => {
   const s = settingOf({ look: film.look, rings: [ring] } as unknown as Film, ring), w = s.words[i];
