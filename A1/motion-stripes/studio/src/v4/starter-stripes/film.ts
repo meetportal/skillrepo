@@ -28,7 +28,7 @@ export const film: Film = {
   says: [
     { say: "sun", fill: "light", pad: 60, y: 900, size: 330, in: 0, out: T.shut + 40 },
     { say: "Not yet.", x: 90, y: 860, size: 210, in: T.shut + 26, out: T.dark, act: "night" },
-    { say: "Better.", on: "b", side: "mid", x: 500, y: 60, size: 220, in: T.rows, out: T.lanes },
+    { say: "Better.", on: "b", side: "mid", x: 556, y: 60, size: 220, in: T.rows, out: T.lanes },
     { say: "in lanes", on: "ray1", ride: 900, keys: [{ at: T.lanes + 4, ride: 2150, len: 40, curve: "brake" }], size: 86, in: T.lanes + 4, out: T.end },
     { say: NAME, act: "name", x: 540, y: 840, align: "c", size: brand.size, wdth: brand.wdth, track: brand.track, how: "stems", color: "sun", in: T.end + 18 },
     { say: "Blinds, made to measure.", act: "name", x: 540, y: 960, align: "c", size: 60, wght: 600, track: 0, in: T.end + 34 },
