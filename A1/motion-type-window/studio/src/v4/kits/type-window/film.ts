@@ -14,8 +14,8 @@ export type Thread = { points?: [number, number][]; d?: string; width: number; c
 type Common = { rate?: RateKey[]; threads?: Thread[] };
 export type WorldSpec = Common & (
   | { kind: "flat"; colors: [string] }
-  /** Long flat waves. colors from the back wave to the front one; `level` lets another liquid rise from below, `y` is its surface on the screen */
-  | { kind: "water"; colors: string[]; band?: number; wave?: number; speed?: number; level?: { color: string; edge?: string; keys: (Key & { y: number })[] } }
+  /** Long flat waves. colors from the back wave to the front one; `level` lets another liquid (a flat color, or another world) rise from below, `y` is its surface on the screen */
+  | { kind: "water"; colors: string[]; band?: number; wave?: number; speed?: number; level?: { color?: string; world?: string; edge?: string; keys: (Key & { y: number })[] } }
   /** Flat steps of colour from top to bottom, a sun, flat clouds that pass */
   | { kind: "sky"; colors: string[]; from?: number; to?: number; sun?: { x: number; y: number; r: number; color: string }; clouds?: { color: string; n?: number; size?: number; speed?: number; from?: number; to?: number } }
   /** A second layer of type: rows of one text that run against each other. colors: [ground, type, second type] */
@@ -257,7 +257,7 @@ export const colorsOf = (film: Film, world: string): string[] => {
   if (world.startsWith("#")) return [world];
   const w = film.worlds[world];
   if (!w) throw new Error(`no world "${world}"; there are ${Object.keys(film.worlds).join(", ")}`);
-  return [...w.colors, ...(w.kind === "water" && w.level ? [w.level.color] : []), ...(w.kind === "sky" ? [...(w.sun ? [w.sun.color] : []), ...(w.clouds ? [w.clouds.color] : [])] : [])];
+  return [...w.colors, ...(w.kind === "water" && w.level ? (w.level.world ? colorsOf(film, w.level.world) : [w.level.color!]) : []), ...(w.kind === "sky" ? [...(w.sun ? [w.sun.color] : []), ...(w.clouds ? [w.clouds.color] : [])] : [])];
 };
 export const groundAt = (s: SceneSpec) => (s.ground.startsWith("#") ? { flat: s.ground, world: null } : { flat: null, world: s.ground });
 export { contrast, fill, layout, startX };

@@ -21,7 +21,7 @@ const Threads: React.FC<{ list?: Thread[]; g: number }> = ({ list, g }) => <>{(l
   return <path key={i} d={q.d ?? curveThrough(q.points!)} pathLength={1} fill="none" stroke={q.color} strokeWidth={q.width} strokeLinecap="round" strokeDasharray={a >= 1 && b <= 0 ? undefined : `0 ${b} ${a - b} 2`} />;
 })}</>;
 
-const Kind: React.FC<{ w: WorldSpec; t: number; g: number; skip: [number, number][]; f: number; uid: string }> = ({ w, t, g, skip, f, uid }) => {
+const Kind: React.FC<{ film: Film; w: WorldSpec; t: number; g: number; skip: [number, number][]; f: number; uid: string }> = ({ film, w, t, g, skip, f, uid }) => {
   if (w.kind === "flat") return <rect x={-20} y={-20} width={W + 40} height={H + 40} fill={w.colors[0]} />;
   if (w.kind === "own") return <>{w.draw(t, f)}</>;
   if (w.kind === "water") {
@@ -30,7 +30,7 @@ const Kind: React.FC<{ w: WorldSpec; t: number; g: number; skip: [number, number
     return <>
       <rect x={-20} y={-20} width={W + 40} height={H + 40} fill={w.colors[0]} />
       {Array.from({ length: rows }, (_, i) => <path key={i} d={wavePath(i * band - 40, amp, t * v * (i % 2 ? 1 : 0.72) * (i % 3 === 2 ? -1 : 1), i, i * band + band + 160)} fill={w.colors[(i + 1) % n]} />)}
-      {lv && y < H + 120 && <>{lv.edge && <path d={wavePath(y - 26, amp * 1.1, t * v * 1.1 + 200, 9)} fill={lv.edge} />}<path d={wavePath(y, amp * 1.1, t * v * 1.1, 7)} fill={lv.color} /></>}
+      {lv && y < H + 120 && <>{lv.edge && <path d={wavePath(y - 26, amp * 1.1, t * v * 1.1 + 200, 9)} fill={lv.edge} />}{lv.world ? <><defs><clipPath id={`${uid}-l`} clipPathUnits="userSpaceOnUse"><path d={wavePath(y, amp * 1.1, t * v * 1.1, 7)} /></clipPath></defs><g clipPath={`url(#${uid}-l)`}><World film={film} name={lv.world} f={f} uid={`${uid}-l`} /></g></> : <path d={wavePath(y, amp * 1.1, t * v * 1.1, 7)} fill={lv.color} />}</>}
     </>;
   }
   if (w.kind === "sky") {
@@ -62,5 +62,5 @@ export const World: React.FC<{ film: Film; name: string; f: number; uid?: string
   const w = film.worlds[name];
   if (!w) throw new Error(`no world "${name}"; there are ${Object.keys(film.worlds).join(", ")}`);
   const { g, skip } = when(film, f);
-  return <><Kind w={w} t={worldTime(film, name, f)} g={g} skip={skip} f={f} uid={`${uid}-${name}`} /><Threads list={w.threads} g={g} /></>;
+  return <><Kind film={film} w={w} t={worldTime(film, name, f)} g={g} skip={skip} f={f} uid={`${uid}-${name}`} /><Threads list={w.threads} g={g} /></>;
 };

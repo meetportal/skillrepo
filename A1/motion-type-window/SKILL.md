@@ -149,6 +149,7 @@ tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> d
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>              # out/v4/final/, with sound, two copies
 # after a change of sound only: the same line with `encode` at the end
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
+.venv/bin/python tools/qa.py out/v4/final/<file name>.mp4 --shots reels/<id>/shots.json --out out/qa        # size, sound, jumps, stills of every scene; shots.json comes from window_check
 .venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4
 ffmpeg -i out/v4/<NN>_draft.mp4 -vf "fps=6,scale=150:-1,tile=14x12" -frames:v 1 /tmp/sheet.jpg
 ```

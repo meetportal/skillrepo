@@ -103,212 +103,212 @@
  },
  {
   "text": "All",
-  "start": 9.31,
-  "end": 9.47,
+  "start": 9.23,
+  "end": 9.39,
   "line": 6
  },
  {
   "text": "following",
-  "start": 9.55,
-  "end": 9.95,
+  "start": 9.47,
+  "end": 9.87,
   "line": 6
  },
  {
   "text": "it,",
-  "start": 10.03,
-  "end": 10.482,
+  "start": 9.95,
+  "end": 10.077,
   "line": 6
  },
  {
   "text": "from",
-  "start": 10.537,
-  "end": 10.59,
-  "line": 6
+  "start": 10.36,
+  "end": 10.413,
+  "line": 7
  },
  {
   "text": "the",
-  "start": 10.67,
-  "end": 10.75,
-  "line": 6
+  "start": 10.493,
+  "end": 10.573,
+  "line": 7
  },
  {
   "text": "same",
-  "start": 10.83,
-  "end": 11.07,
-  "line": 6
+  "start": 10.653,
+  "end": 10.893,
+  "line": 7
  },
  {
   "text": "domain.",
-  "start": 11.59,
-  "end": 11.801,
-  "line": 6
+  "start": 11.413,
+  "end": 11.625,
+  "line": 7
  },
  {
   "text": "So",
-  "start": 12.918,
-  "end": 13.078,
-  "line": 7
+  "start": 12.412,
+  "end": 12.572,
+  "line": 8
  },
  {
   "text": "let's",
-  "start": 13.159,
-  "end": 13.319,
-  "line": 7
+  "start": 12.652,
+  "end": 12.812,
+  "line": 8
  },
  {
   "text": "go",
-  "start": 13.438,
-  "end": 13.559,
-  "line": 7
+  "start": 12.932,
+  "end": 13.053,
+  "line": 8
  },
  {
   "text": "back",
-  "start": 13.678,
-  "end": 13.798,
-  "line": 7
+  "start": 13.172,
+  "end": 13.292,
+  "line": 8
  },
  {
   "text": "a",
-  "start": 13.825,
-  "end": 13.851,
-  "line": 7
+  "start": 13.319,
+  "end": 13.345,
+  "line": 8
  },
  {
   "text": "little.",
-  "start": 13.878,
-  "end": 14.33,
-  "line": 7
+  "start": 13.372,
+  "end": 13.824,
+  "line": 8
  },
  {
   "text": "Give",
-  "start": 14.856,
-  "end": 15.096,
-  "line": 8
+  "start": 14.35,
+  "end": 14.59,
+  "line": 9
  },
  {
   "text": "this",
-  "start": 15.216,
-  "end": 15.336,
-  "line": 8
+  "start": 14.71,
+  "end": 14.83,
+  "line": 9
  },
  {
   "text": "one",
-  "start": 15.415,
-  "end": 15.495,
-  "line": 8
+  "start": 14.909,
+  "end": 14.989,
+  "line": 9
  },
  {
   "text": "its",
-  "start": 15.615,
-  "end": 15.736,
-  "line": 8
+  "start": 15.109,
+  "end": 15.23,
+  "line": 9
  },
  {
   "text": "own",
-  "start": 15.816,
-  "end": 15.976,
-  "line": 8
+  "start": 15.31,
+  "end": 15.47,
+  "line": 9
  },
  {
   "text": "domain.",
-  "start": 16.495,
-  "end": 16.723,
-  "line": 8
+  "start": 15.99,
+  "end": 16.217,
+  "line": 9
  },
  {
   "text": "Warm",
-  "start": 17.123,
-  "end": 17.284,
-  "line": 9
- },
- {
-  "text": "it",
-  "start": 17.323,
-  "end": 17.364,
-  "line": 9
- },
- {
-  "text": "up.",
-  "start": 17.524,
-  "end": 17.901,
-  "line": 9
- },
- {
-  "text": "Play.",
-  "start": 18.844,
-  "end": 19.404,
+  "start": 16.617,
+  "end": 16.778,
   "line": 10
  },
  {
-  "text": "Inbox.",
-  "start": 19.892,
-  "end": 20.835,
+  "text": "it",
+  "start": 16.817,
+  "end": 16.858,
+  "line": 10
+ },
+ {
+  "text": "up.",
+  "start": 17.018,
+  "end": 17.395,
+  "line": 10
+ },
+ {
+  "text": "Play.",
+  "start": 18.338,
+  "end": 18.898,
   "line": 11
  },
  {
-  "text": "And",
-  "start": 21.343,
-  "end": 21.502,
+  "text": "Inbox.",
+  "start": 19.386,
+  "end": 20.329,
   "line": 12
+ },
+ {
+  "text": "And",
+  "start": 20.736,
+  "end": 20.896,
+  "line": 13
  },
  {
   "text": "behind",
-  "start": 21.623,
-  "end": 21.903,
-  "line": 12
+  "start": 21.017,
+  "end": 21.297,
+  "line": 13
  },
  {
   "text": "it...",
-  "start": 21.983,
-  "end": 22.623,
-  "line": 12
+  "start": 21.377,
+  "end": 22.017,
+  "line": 13
  },
  {
   "text": "nothing",
-  "start": 22.782,
-  "end": 22.943,
-  "line": 12
+  "start": 22.176,
+  "end": 22.337,
+  "line": 13
  },
  {
   "text": "to",
-  "start": 22.983,
-  "end": 23.023,
-  "line": 12
+  "start": 22.377,
+  "end": 22.416,
+  "line": 13
  },
  {
   "text": "worry",
-  "start": 23.102,
-  "end": 23.263,
-  "line": 12
+  "start": 22.496,
+  "end": 22.657,
+  "line": 13
  },
  {
   "text": "about.",
-  "start": 23.343,
-  "end": 23.737,
-  "line": 12
+  "start": 22.736,
+  "end": 23.131,
+  "line": 13
  },
  {
   "text": "Start",
-  "start": 24.32,
-  "end": 24.56,
-  "line": 13
+  "start": 24.044,
+  "end": 24.285,
+  "line": 14
  },
  {
   "text": "free",
-  "start": 24.721,
-  "end": 25.12,
-  "line": 13
+  "start": 24.445,
+  "end": 24.845,
+  "line": 14
  },
  {
   "text": "at",
-  "start": 25.28,
-  "end": 25.441,
-  "line": 13
+  "start": 25.005,
+  "end": 25.165,
+  "line": 14
  },
  {
   "text": "mailinfra.co",
-  "start": 25.521,
-  "end": 27.079,
-  "line": 13
+  "start": 25.245,
+  "end": 26.803,
+  "line": 14
  }
 ]

@@ -18,7 +18,9 @@ def load(p):
 a, b = load(sys.argv[1]), load(sys.argv[2])
 if len(a) != len(b):
     raise SystemExit(f"{len(a)} and {len(b)} frames: not the same film")
-n = (np.abs(a - b) > 28).sum((1, 2))
-bad = [(int(f), int(n[f])) for f in np.nonzero(n > 30)[0]]
+# half size and full size round a long straight edge differently: lines one pixel thin do not count
+d = np.abs(a - b) > 28
+n = (d[:, 1:-1, 1:-1] & d[:, :-2, 1:-1] & d[:, 2:, 1:-1] & d[:, 1:-1, :-2] & d[:, 1:-1, 2:]).sum((1, 2))
+bad = [(int(f), int(n[f])) for f in np.nonzero(n > 12)[0]]
 print("frames that differ between the two renders:", bad or "none")
 sys.exit(bool(bad))

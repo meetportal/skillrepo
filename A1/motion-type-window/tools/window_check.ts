@@ -119,6 +119,7 @@ const g: [string, number][] = []; film.scenes.forEach((s) => { const q = groundA
 for (const q of film.sounds ?? []) if (q.f < 0 || q.f >= film.frames) bad.push(`sound ${q.s} at ${q.f} is outside the film`);
 const dir = path.resolve(import.meta.dir, "../reels", film.id); mkdirSync(dir, { recursive: true });
 writeFileSync(path.join(dir, "film.json"), JSON.stringify({ id: film.id, frames: film.frames, rest_from: film.rest_from, texts, grounds: g, bed: film.bed ?? [], sounds: film.sounds ?? [], ...(film.fx_db !== undefined ? { fx_db: film.fx_db } : {}), ...(film.bed_db !== undefined ? { bed_db: film.bed_db } : {}) }, null, 1));
+writeFileSync(path.join(dir, "shots.json"), JSON.stringify(film.scenes.map((s, i) => ({ id: `${i + 1}_${s.id}`, from: s.from, to: (film.scenes[i + 1]?.from ?? film.frames) - 1 }))));
 console.log("the film as a reader gets it (whole, still, uncovered):");
 for (const t of texts) console.log(`  ${String(t.in).padStart(4)} to ${String(t.out).padStart(4)}  ${t.window ? "WINDOW" : "      "} ${t.say}   ${(t.box as number[]).join(" ")}  ${t.size} px`);
 console.log([...note.map((q) => "NOTE " + q), ...bad.map((q) => "FAULT " + q)].join("\n") || "clean");
