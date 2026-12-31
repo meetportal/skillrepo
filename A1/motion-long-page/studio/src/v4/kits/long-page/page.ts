@@ -31,7 +31,7 @@ type Set = "just" | "left" | "center" | "right";
 export type Head = Place & Text & { kind: "head"; align?: Set; /** true: the widest line fills the span. "each": every line does */ fit?: boolean | "each" };
 export type Para = Place & Text & { kind: "para"; set?: Set; /** first line of every paragraph but the first, in em (1.2) */ indent?: number; /** rows between paragraphs, takes the place of the indent */ air?: number; /** allowed breaks: ["im-por-tant"] */ hyphens?: string[]; /** first letter over so many lines (2 to 5) */ drop?: number; dropTone?: Tone; /** a sign that stands left of the text ("a", "^*^") */ label?: string; /** the whole text is set in by so many em (1.2 with a label) */ hang?: number; /** the text runs through so many columns inside the span */ columns?: number; };
 /** One entry of a contents page. `t` may have several lines, the dots start behind its last one. Without `to` they run to the margin. `wait`: so many full lines of dots before `to`. */
-export type Entry = { t: string; to?: string; wait?: number };
+export type Entry = { t: string; to?: string; wait?: number; /** size of `to`, when the answer is larger than the entry */ toSize?: number };
 export type Block =
   | Head | Para
   | (Place & Text & { kind: "quote"; by?: string; /** rows between the text and `by` (5) */ byGap?: number; rules?: boolean })
@@ -278,7 +278,7 @@ const expand = (b: Block, spec: PageSpec, look: Look): Simple[] => {
         const t = `${b.id}.t${i + 1}`, to = `${b.id}.to${i + 1}`;
         return [
           { ...type, id: t, kind: "head", text: it.t, ...(i ? { gap: b.air ?? 3 } : { row: b.row, gap: b.gap, under: b.under }) } as Simple,
-          ...(it.to ? [{ ...type, tone: b.toTone ?? b.tone, id: to, kind: "head", align: "right", text: it.to, level: t, below: (it.wait ?? 0) * lead } as Simple] : []),
+          ...(it.to ? [{ ...type, tone: b.toTone ?? b.tone, id: to, kind: "head", align: "right", text: it.to, ...(it.toSize ? { size: it.toSize } : {}), level: t, below: (it.wait ?? 0) * lead } as Simple] : []),
           { ...P, tone: b.dotTone ?? b.tone, id: `${b.id}.dots${i + 1}`, kind: "dots", from: t, to: it.to ? to : undefined, size, dot: b.dot ?? 0.1, step: b.step ?? 0.36, wait: it.wait ?? 0, lead } as Simple,
         ];
       });
