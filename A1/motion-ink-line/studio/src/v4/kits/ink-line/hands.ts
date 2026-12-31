@@ -126,7 +126,7 @@ const signs: Record<string, Glyph> = {
 const GAP = { low: { oval: 36, stem: 46, tall: 40, e: 34, s: 36 }, top: { oval: 8, stem: 24, tall: 18, e: 36, s: 14 }, loop: { oval: -2, stem: 26, tall: 20, e: 18, s: 10 } };
 export const HANDS: Record<HandName, Hand> = {
   letter: { slant: 0.4, wide: 1, cap: 220, glyphs: { ...looped, ...swash, ...signs }, gap: GAP, space: 78, after: 30, joinTall: true },
-  note: { slant: 0.06, wide: 1.1, cap: 220, glyphs: { ...plain, ...roman, ...signs }, gap: GAP, space: 84, after: 30, joinTall: false },
+  note: { slant: 0.06, wide: 1.1, cap: 220, glyphs: { ...plain, ...roman, ...signs }, gap: GAP, space: 66, after: 30, joinTall: false },
   caps: { slant: 0, wide: 1, cap: 220, glyphs: { ...roman, ...signs }, gap: GAP, space: 110, after: 46, joinTall: false },
 };
 
@@ -153,7 +153,7 @@ export const handwrite = (say: string, hand: HandName, size: number, track = 0):
       const G = H.glyphs[c]!, [m, l] = G.k.split("+"), knots = parse(m!);
       const joins = !!prev && prev.end !== "stop" && G.start !== "cap" && (H.joinTall || G.start !== "tall");
       // where this letter's own zero stands
-      if (prev) pen = joins ? exit + (H.gap[prev.end as "low"][G.start as "oval"] + track) * H.wide : exit + ((prev.end === "stop" ? H.after : prev.end === "low" ? 34 : 18) + track - (/[.,]/.test(c) ? -8 : 0) + (G.start === "oval" ? -6 : 0)) * H.wide;
+      if (prev) pen = joins ? exit + (H.gap[prev.end as "low"][G.start as "oval"] + track) * H.wide : exit + ((prev.end === "stop" ? H.after : prev.end === "low" ? 34 : 18) + track - (/[.,]/.test(c) ? -16 : 0) + (G.start === "oval" ? -6 : 0)) * H.wide;
       const put = (q: Knot): Knot => ({ ...q, x: pen + q.x * H.wide });
       if (!joins) {
         if (main.length && prev && prev.end !== "stop") main.push(...finish(prev, main[main.length - 1]!, H.wide));

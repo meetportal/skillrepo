@@ -2,9 +2,9 @@ import { bar, circle, envelope, Film, fit, gate, Mark, openLetter, shareAt, widt
 
 /** Word starts from the voice, in frames. */
 const T = {
-  once: -9, very: 27, letter: 47, round: 56, out: 74, gate: 89, front: 100, domain: 112, gone: 106, others: 132, fast: 218, hm: 256, back: 273,
-  no: 291, o: 299, stop: 369, road: 402, own: 440, each: 499, morning: 548, sun: 556, came: 589, go: 602,
-  houses: 630, name: 667, start: 701, co: 741, pay: 746, fold: 796, end: 840,
+  once: -9, very: 27, letter: 47, round: 56, out: 74, gate: 89, front: 100, domain: 112, gone: 106, others: 132, fast: 218, hm: 246, back: 270,
+  no: 291, o: 299, stop: 369, road: 402, own: 440, each: 492, morning: 548, sun: 556, came: 589, go: 602,
+  houses: 630, name: 660, start: 701, co: 741, pay: 746, fold: 796, end: 840,
 };
 /** Every picture has its own place on the one sheet: `P(x, y)` takes a point as seen on screen to its place in the world. */
 const stage = (ox: number, oy: number, z: number) => ({ z, k: 1 / z, v: [ox, oy, z] as [number, number, number], p: (x: number, y: number) => ({ x: ox + (x - 540) / z, y: oy + (y - 960) / z }) });
@@ -12,7 +12,7 @@ const A = stage(540, 960, 1), B = stage(540, -803, 0.3), N = stage(1170, -743, 0
 
 const GW = 1700, GH = 2950, BRUSH = { pen: "brush" as const, dryBrush: 0.55 };
 /** Letters on letters, in front of each other, quicker and quicker: x, y above the foot of the gate, turn. */
-const HEAP: [number, number, number][] = [[-330, 250, -2], [340, 270, 4], [-60, 640, -7], [430, 720, 9], [-430, 800, 14], [180, 1010, -12], [-240, 1180, 6], [420, 1240, -18], [-20, 1480, 13], [-450, 1450, -23], [370, 1620, 21], [90, 1790, -9], [-300, 1740, 28], [30, 1240, -34], [300, 930, 26]];
+const HEAP: [number, number, number][] = [[-330, 250, -2], [340, 270, 4], [-60, 640, -7], [430, 720, 9], [-430, 800, 14], [180, 1010, -12], [-240, 1180, 6], [420, 1240, -18], [-20, 1480, 13], [-450, 1450, -23], [370, 1620, 21], [90, 1790, -9], [-300, 1740, 28], [30, 1240, -34], [300, 930, 26], [-640, -110, -19], [610, -190, 15], [-210, -330, 9], [260, -420, -13]];
 const heap = (): Mark[] => HEAP.map(([x, y, rot], i) => { const at = T.others + (T.fast - T.others) * (1 - Math.pow(1 - i / HEAP.length, 1.75)); return { id: `heap${i}`, draw: envelope(760, 500), x: 540 + x, y: B.p(0, 1400).y - y, rot, at: Math.round(at), len: Math.max(3, Math.round(15 - i * 1.4)), weight: 34, waver: 0.6 + i * 0.12, cover: true, back: { at: T.back + Math.floor((HEAP.length - 1 - i) / 2), len: 9 } }; });
 const hut = (x: number, y: number, w: number, h: number, left = false) => { const s = left ? -1 : 1; return `L ${x} ${y} L ${x} ${y - h * 0.55} L ${x + (s * w) / 2} ${y - h} L ${x + s * w} ${y - h * 0.55} L ${x + s * w} ${y}`; };
 /** Mail from a house: stands on the road and goes its way. */
@@ -21,7 +21,7 @@ const post = (id: string, at: number, from: number, to: number): Mark => ({ id, 
 const NAME = fit("Mailinfra.co", 880, "letter"), W0 = widthOf("Mailinfra", "letter", NAME), CO = widthOf(".co", "letter", NAME) + 6, N_FOOT = 1340;
 const LOOK = { paper: "#D9E0D3", ink: "#2A120B", dry: "#6E3F29", second: "#C2371B", secondDry: "#CC4A2C", hand: "letter", pen: "point" } as const;
 const ROW = "M -60 1465 L 250 1465 L 250 1290 L 395 1130 L 540 1290 L 685 1130 L 830 1290 L 830 1465 L 1240 1463";
-const NAMED = { write: "Mailinfra", ...E.p(540, 830), size: NAME * E.k };
+const NAMED = { write: "Mailinfra", ...E.p(540, 760), size: NAME * E.k };
 /** The good letter: through the gate and far away; refused and back again; and later out of the first house. What is written on it goes with it. */
 const GOOD = [{ at: T.gone, len: 34, curve: "hand" as const, ...B.p(540, 760), s: 0.002 }, { at: 344, len: 26, ...B.p(470, 1600), s: 1, rot: -5 }, { at: 470, len: 1, curve: "cut" as const, s: 0.01, rot: 0 }, { at: T.each, len: 9, curve: "soft" as const, s: 0.75 }];
 
@@ -35,28 +35,30 @@ export const film: Film = {
     { id: "gate", draw: gate(GW, GH), x: 540, y: B.p(0, 1400).y, at: T.gate, len: 21, weight: 150, ...BRUSH },
     { id: "domain", write: "our domain", x: 540, y: B.p(0, 425).y, size: 124 * B.k, weight: 11.5 * B.k, at: T.domain, len: 22 },
     ...heap(),
-    { id: "hm", write: "Hm.", ...B.p(535, 790), size: 190 * B.k, hand: "note", pen: "brush", ink: "second", at: T.hm, len: 9, back: { at: 284, len: 7 } },
+    { id: "hm", write: "Hm.", ...B.p(535, 755), size: 175 * B.k, hand: "note", pen: "brush", ink: "second", at: T.hm, len: 9, back: { at: 284, len: 7 } },
     { id: "slash", draw: bar(GW, GH), x: 540, y: B.p(0, 1400).y, at: T.no, len: 7, weight: 165, ...BRUSH, ink: "second", curve: "even" },
     { id: "o", draw: circle(150, 205), ...N.p(808, N_FOOT - 212), s: N.k, ...BRUSH, weight: 165, ink: "second", at: T.o, len: 13 },
     { id: "stop", draw: [[0, 0], [16, 5]], ...N.p(1005, N_FOOT - 22), at: T.stop, len: 3, weight: 170, pen: "round", ink: "second", waver: 0 },
-    { id: "road", from: "stop", draw: `M 0 760 L 150 760 ${hut(170, 760, 210, 240)} L 700 760 C 1040 760 1040 1080 800 1080 ${hut(800, 1080, 170, 180, true)} L 330 1080 C 20 1080 20 1410 280 1410 ${hut(400, 1410, 250, 270)} L 1200 1410`, x: C.p(0, 0).x, y: C.p(0, 0).y, s: C.k, weight: 13 * C.k, at: T.road, len: 84, curve: "even" },
+    { id: "road", from: "stop", draw: `M 0 760 L 150 760 ${hut(170, 760, 210, 240)} L 700 760 C 1040 760 1040 1080 800 1080 ${hut(800, 1080, 170, 180, true)} L 330 1080 C 20 1080 20 1430 280 1430 ${hut(370, 1430, 300, 285)} L 1200 1430`, x: C.p(0, 0).x, y: C.p(0, 0).y, s: C.k, weight: 18 * C.k, at: T.road, len: 86, curve: "even" },
     // drawn first, but lies on top of the road later
-    { id: "sheet", draw: envelope(900, 740, 0.22), x: 540, y: 1000, at: T.round, len: 20, weight: 22, cover: true, move: GOOD, ride: { on: "road", at: T.each + 6, len: 62, from: 0.215, to: 0.6, up: 83 * C.k } },
+    { id: "sheet", draw: envelope(900, 740, 0.22), x: 540, y: 1000, at: T.round, len: 20, weight: 22, cover: true, move: GOOD, ride: { on: "road", at: T.each + 6, len: 62, from: 0.216, to: 0.412, up: 83 * C.k } },
     { id: "avery", write: "a very good", x: 535, y: 912, size: 136, weight: 12, at: T.very, len: 22, with: "sheet" },
     { id: "letter", write: "letter", x: 515, y: 1240, size: 280, at: T.letter, len: 17, with: "sheet" },
     { id: "own", write: "more domains", ...C.p(540, 440), size: 122 * C.k, weight: 11.5 * C.k, at: T.own, len: 26 },
-    post("p2", T.each + 20, 0.525, 0.78), post("p3", T.each + 36, 0.905, 0.985),
-    { id: "level", from: "road", draw: "M -90 1410 C 90 1410 40 1090 240 1090 L 850 1090 C 1050 1090 1010 1465 1190 1465", ...D.p(0, 0), s: D.k, weight: 13 * D.k, at: T.morning, len: 24, curve: "even" },
-    { id: "again", draw: gate(500 * D.k, 790 * D.k), ...D.p(540, 1085), at: T.morning + 4, len: 20, weight: 150, ...BRUSH },
+    post("p2", T.each + 20, 0.535, 0.716), post("p3", T.each + 36, 0.904, 0.966),
+    { id: "level", from: "road", draw: "M -90 1430 C 90 1430 40 1090 240 1090 L 850 1090 C 1050 1090 1010 1465 1190 1465", ...D.p(0, 0), s: D.k, weight: 18 * D.k, at: T.morning, len: 24, curve: "even" },
+    { id: "again", draw: gate(500 * D.k, 790 * D.k), ...D.p(540, 1085), at: T.morning + 4, len: 20, weight: 150, ...BRUSH, back: { at: T.came + 13, len: 16 } },
     { id: "reply", draw: envelope(820, 560, 0.28), ...D.p(540, 1010), s: D.k, weight: 18 * D.k, ink: "second", at: 520, len: 20, cover: true, move: [{ at: 521, len: 1, curve: "cut", y: D.p(540, 760).y, s: 0.01 }, { at: T.came - 4, len: 22, curve: "glide", y: D.p(540, 1010).y, s: 1 }] },
-    { id: "goon", write: "Go on.", ...D.p(535, 1215), size: 225 * D.k, hand: "note", pen: "brush", ink: "second", at: T.go, len: 13 },
-    { id: "row", draw: ROW, x: E.p(0, 0).x, y: E.p(0, 0).y, s: E.k, weight: 13 * E.k, at: T.houses, len: 24, curve: "even", becomes: [{ ...NAMED, at: T.name, len: 26, how: "glide", weight: 14 * E.k, match: [[shareAt({ draw: ROW, waver: 0 }, LOOK, 249), 0.004], [shareAt({ draw: ROW, waver: 0 }, LOOK, 831), shareAt(NAMED, LOOK, 1)]] }], move: [{ at: T.co - 6, len: 14, x: E.p(-CO / 2, 0).x }] },
-    { id: "start", write: "Start free", ...E.p(540, 560), size: 124 * E.k, weight: 10.5 * E.k, at: T.start, len: 24 },
-    { id: "co", write: ".co", align: "l", ...E.p(540 + W0 / 2 - CO / 2 + 6, 830), size: NAME * E.k, weight: 14 * E.k, at: T.co, len: 12 },
-    { id: "pay", write: "Pay only when it works.", ...E.p(540, 1020), size: 80 * E.k, weight: 8 * E.k, at: T.pay, len: 26 },
+    { id: "goon", write: "Yes, go on.", ...D.p(536, 1190), size: 152, weight: 14 * D.k * D.k, hand: "note", pen: "brush", ink: "second", at: T.go, len: 15 },
+    { id: "row", draw: ROW, ...E.p(0, 0), s: E.k, weight: 18 * E.k, at: T.houses, len: 22, curve: "even", out: T.name + 18, becomes: [{ write: "M", align: "l", ...E.p(540 - W0 / 2, 760), size: NAME * E.k, at: T.name, len: 18, how: "glide", weight: 14 * E.k, match: [[shareAt({ draw: ROW, waver: 0 }, LOOK, 249), 0.01], [shareAt({ draw: ROW, waver: 0 }, LOOK, 831), 0.97]] }] },
+    // from here on the pen writes: the M is there already
+    { id: "name", ...NAMED, weight: 14 * E.k, at: T.name + 12, len: 26, shows: T.name + 18, move: [{ at: T.co - 6, len: 14, x: E.p(540 - CO / 2, 0).x }] },
+    { id: "start", write: "Start free", ...E.p(540, 500), size: 124 * E.k, weight: 10.5 * E.k, at: T.start, len: 24 },
+    { id: "co", write: ".co", align: "l", ...E.p(540 + W0 / 2 - CO / 2 + 6, 760), size: NAME * E.k, weight: 14 * E.k, at: T.co, len: 12 },
+    { id: "pay", write: "Pay only when it works.", ...E.p(540, 990), size: 80 * E.k, weight: 8 * E.k, at: T.pay, len: 26 },
     // the one house left over: an open letter
-    { id: "ground", from: "level", draw: "M -60 1465 L 1280 1465", x: E.p(0, 0).x, y: E.p(0, 0).y, s: E.k, weight: 13 * E.k, at: T.houses - 6, len: 24, curve: "even" },
-    { id: "house", draw: openLetter(300, 200, 0.6), ...E.p(540, 1364), s: E.k, weight: 15 * E.k, waver: 0.4, at: T.name + 18, len: 18, becomes: [{ at: T.fold, len: 13, how: "glide", waver: 0.4, draw: envelope(300, 200, 0.55), ...E.p(540, 1364), s: E.k, weight: 15 * E.k }] },
+    { id: "ground", from: "level", draw: "M -60 1465 L 1280 1465", x: E.p(0, 0).x, y: E.p(0, 0).y, s: E.k, weight: 18 * E.k, at: T.houses - 6, len: 24, curve: "even" },
+    { id: "house", draw: openLetter(360, 238, 0.58), ...E.p(540, 1346), s: E.k, weight: 18 * E.k, waver: 0.4, at: T.name + 18, len: 18, becomes: [{ at: T.fold, len: 13, how: "glide", waver: 0.4, draw: envelope(360, 238, 0.55), ...E.p(540, 1346), s: E.k, weight: 18 * E.k }] },
   ],
   camera: [
     { at: 0, v: A.v }, { at: T.out - 2, v: B.v, len: 26, curve: "hand" }, { at: T.no - 2, v: N.v, len: 20 },
@@ -77,8 +79,8 @@ export const film: Film = {
     { f: 368, s: "pat", note: "D3", db: -24 },
     { f: 427, s: "pluck", note: "D4", db: -26 }, { f: 451, s: "pluck", note: "F4", db: -26 }, { f: 474, s: "pluck", note: "Bb4", db: -26 },
     { f: T.each - 1, s: "tick", note: "D4", db: -26 }, { f: T.each + 13, s: "tick", note: "F4", db: -26 }, { f: T.each + 25, s: "tick", note: "Bb4", db: -26 },
-    { f: T.morning + 13, s: "thud", note: "D3", db: -20 }, { f: T.morning + 24, s: "thud", note: "A2", db: -19 }, { f: T.came + 1, s: "sheet", len: 16, db: -24 }, { f: T.came + 14, s: "pat", note: "G3", db: -20 }, { f: T.go + 13, s: "dot", note: "D4", db: -20 },
-    { f: T.houses + 12, s: "pluck", note: "D4", db: -28 }, { f: T.houses + 17, s: "pluck", note: "F#4", db: -28 }, { f: T.name + 4, s: "air", len: 16, db: -32 }, { f: T.name + 22, s: "glass", note: "A4", db: -27 },
+    { f: T.morning + 13, s: "thud", note: "D3", db: -20 }, { f: T.morning + 24, s: "thud", note: "A2", db: -19 }, { f: T.came + 1, s: "sheet", len: 16, db: -24 }, { f: T.came + 14, s: "pat", note: "G3", db: -20 }, { f: T.go + 15, s: "dot", note: "D4", db: -20 },
+    { f: T.houses + 12, s: "pluck", note: "D4", db: -28 }, { f: T.houses + 17, s: "pluck", note: "F#4", db: -28 }, { f: T.name + 4, s: "air", len: 16, db: -32 }, { f: T.name + 17, s: "glass", note: "A4", db: -27 },
     { f: T.pay + 26, s: "dot", note: "A4", db: -24 }, { f: T.fold + 2, s: "sheet", len: 10, db: -20 }, { f: T.fold + 9, s: "crease", note: "D4", db: -14 }, { f: T.fold + 11, s: "pluck", note: "D4", db: -20 },
   ],
 };
