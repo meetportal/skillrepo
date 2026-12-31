@@ -1,0 +1,260 @@
+import type { ReactNode } from "react";
+import { CURVES, clamp, contrast, hand, lin, mix, push, type Curve } from "./ease";
+import { holeIn, type Box } from "./holes";
+import { fill, layout, startX, type Line, type Style } from "./type";
+
+/** One change of one or more values. Only what changes is named; keys for different values may overlap. */
+type Key = { at: number; len?: number; curve?: Curve };
+export type PoseKey = Key & { x?: number; y?: number; s?: number; rot?: number };
+export type LensKey = Key & { x?: number; y?: number; z?: number };
+/** Time of a world: 1 runs, 0 stands, -4 runs back four times as fast. */
+export type RateKey = { at: number; to: number; len?: number };
+
+export type Thread = { points?: [number, number][]; d?: string; width: number; color: string; draw?: [number, number]; gone?: [number, number] };
+type Common = { rate?: RateKey[]; threads?: Thread[] };
+export type WorldSpec = Common & (
+  | { kind: "flat"; colors: [string] }
+  /** Long flat waves. colors from the back wave to the front one; `level` lets another liquid rise from below, `y` is its surface on the screen */
+  | { kind: "water"; colors: string[]; band?: number; wave?: number; speed?: number; level?: { color: string; edge?: string; keys: (Key & { y: number })[] } }
+  /** Flat steps of colour from top to bottom, a sun, flat clouds that pass */
+  | { kind: "sky"; colors: string[]; from?: number; to?: number; sun?: { x: number; y: number; r: number; color: string }; clouds?: { color: string; n?: number; size?: number; speed?: number; from?: number; to?: number } }
+  /** A second layer of type: rows of one text that run against each other. colors: [ground, type, second type] */
+  | { kind: "rows"; text: string; colors: string[]; size?: number; lead?: number; speed?: number; font?: string; wdth?: number }
+  /** Straight bands; `angle` 0 is level, 90 upright. They run across their own direction */
+  | { kind: "stripes"; colors: string[]; band?: number; angle?: number; speed?: number }
+  /** Soft change from colour to colour and back to the first, sliding along `angle` */
+  | { kind: "blend"; colors: string[]; length?: number; angle?: number; speed?: number }
+  /** A picture of your own. t is the time of the world in frames (it follows `rate`), f the film frame. Name every large colour in `colors`, the check needs them */
+  | { kind: "own"; colors: string[]; draw: (t: number, f: number) => ReactNode }
+);
+
+export type Shape = "disc" | "box" | "arch" | "play" | "pause" | { path: string };
+export type CutSpec = {
+  id: string;
+  /** the word, or a shape instead of it */
+  say?: string; shape?: Shape;
+  /** centre of the ink (or with align the left or right ink edge) and the baseline; for a shape its lower edge */
+  x: number; y: number; align?: "c" | "l" | "r";
+  /** ink width and cap height; both: the letter width follows */
+  w?: number; h?: number;
+  font?: string; wght?: number; wdth?: number; track?: number; pairs?: Record<string, number>;
+  /** what is seen through it: the name of a world, or a flat colour */
+  world: string;
+  /** name of the sheet it is cut in; default the ground */
+  on?: string;
+  in: number; out?: number;
+  /** how it opens and shuts: a blind in each letter, one after the other; or at once */
+  how?: "blind" | "cut"; from?: Side; each?: number; len?: number; shut?: "blind" | "cut";
+  /** another world comes into the letters, one after the other */
+  turns?: { at: number; world: string; from?: Side; each?: number; len?: number; only?: number[] }[];
+  keys?: PoseKey[];
+  /** the letters part after letter `after` (from 0) by `by` px; the gap is a window on `world`. by 0 closes. pin: which part stands still */
+  open?: (Key & { after: number; by: number; world?: string; pin?: "l" | "c" | "r" })[];
+  letters?: (Key & { n: number[]; dx?: number; dy?: number })[];
+  /** a set piece: may be cropped, covered or short; not checked for reading */
+  set?: boolean;
+  /** frame of the last spoken word, when the word stands with the voice */
+  last?: number;
+};
+export type Side = "down" | "up" | "left" | "right";
+export type SaySpec = {
+  say: string; x: number; y: number; size: number; align?: "c" | "l" | "r"; color?: string; font?: string; wght?: number; wdth?: number; track?: number; lead?: number; pairs?: Record<string, number>;
+  on?: string; in: number; out?: number; words?: number[]; how?: "rise" | "cut"; keys?: PoseKey[]; set?: boolean; last?: number; id?: string;
+};
+export type SheetSpec = { id: string; color: string; box?: Box; r?: number; keys?: (Key & { x?: number; y?: number })[]; in?: number; out?: number };
+export type SceneSpec = { id: string; from: number; to: number; ground: string; colors?: { at: number; color: string; len?: number }[]; sheets?: SheetSpec[]; cuts: CutSpec[]; says?: SaySpec[]; lens?: LensKey[] };
+/** The view goes through one letter (or a shape: letter 0). The next scene is already there, small, and grows to its place. */
+export type Pass = { at: number; len?: number; from: string; cut: string; letter?: number; into: "stroke" | "counter"; to: string };
+/** The film itself runs back: in `len` frames from picture `from` to picture `to`. After it the film goes on from picture `to`; keys between them are forgotten. */
+export type Rewind = { at: number; len: number; from: number; to: number };
+export type Sound = { f: number; s: string; note?: string; db?: number; len?: number; to?: string; pan?: number; room?: number };
+export type Film = {
+  id: string; frames: number;
+  look: { font: string; wght?: number; track?: number; ink: string };
+  worlds: Record<string, WorldSpec>;
+  scenes: SceneSpec[]; passes?: Pass[]; rewind?: Rewind[];
+  rest_from: number;
+  bed?: { from: number; to: number; chord: string[]; db?: number; bright?: number; fade?: number; fall?: number }[];
+  sounds?: Sound[]; fx_db?: number; bed_db?: number;
+};
+export const W = 1080, H = 1920;
+
+/** Which picture of the film is shown at frame f, and which stretches were taken back before it. */
+export const when = (film: Film, f: number): { g: number; skip: [number, number][] } => {
+  const skip: [number, number][] = [];
+  for (const r of film.rewind ?? []) {
+    if (f < r.at) break;
+    if (f < r.at + r.len) return { g: mix(r.from, r.to, hand(f, r.at, r.len)), skip };
+    skip.push([r.to, r.at + r.len]);
+  }
+  return { g: f, skip };
+};
+const gone = (at: number, skip: [number, number][]) => skip.some(([a, b]) => at > a && at < b);
+/** Value of one property at frame g: each key pulls it from where it is to its own value. */
+export const value = <K extends Key>(keys: K[] | undefined, prop: keyof K, base: number, g: number, skip: [number, number][] = [], curve: Curve = "glide") => {
+  let v = base;
+  for (const k of [...(keys ?? [])].sort((a, b) => a.at - b.at)) {
+    if (k[prop] === undefined || k.at > g || gone(k.at, skip)) continue;
+    v = mix(v, k[prop] as number, k.len === 0 ? 1 : CURVES[k.curve ?? curve](g, k.at, k.len));
+  }
+  return v;
+};
+const shown = (from: number, to: number, g: number, skip: [number, number][]) => g >= from && g < to && !gone(from, skip) || g >= to && gone(to, skip) && from <= g && !gone(from, skip);
+
+const clocks = new WeakMap<Film, Record<string, number[]>>();
+/** Time of a world at film frame f. */
+export const worldTime = (film: Film, name: string, f: number) => {
+  let all = clocks.get(film);
+  if (!all) clocks.set(film, (all = {}));
+  let c = all[name];
+  if (!c) {
+    const keys = film.worlds[name]?.rate ?? [];
+    all[name] = c = [0];
+    for (let i = 1; i <= film.frames; i++) {
+      const { g, skip } = when(film, i);
+      const r = film.rewind?.find((q) => i >= q.at && i < q.at + q.len);
+      if (r) { const a = Math.floor(g), b = Math.min(a + 1, i - 1); c.push(mix(c[a]!, c[b]!, g - a)); continue; }
+      let v = 1;
+      for (const k of keys) if (k.at <= i && !gone(k.at, skip)) v = mix(v, k.to, k.len === 0 ? 1 : lin(i, k.at, k.at + (k.len ?? 6)));
+      c.push(c[i - 1]! + v);
+    }
+  }
+  const a = clamp(Math.floor(f), 0, film.frames), b = Math.min(a + 1, film.frames);
+  return mix(c[a]!, c[b]!, clamp(f - a));
+};
+
+export type Mat = { x: number; y: number; s: number; rot: number };               // p -> (x, y) + s * turn(p)
+export type CutState = { spec: CutSpec; m: Mat; line: Line | null; short: number; letters: { d: string; x: number; dx: number; dy: number; box: Box; open: number }[]; panes: { box: Box; world: string; gap: number }[]; turns: { world: string; from: Side; t: number[] }[]; flat: string | null };
+
+const shapeOf = (s: Shape, w: number, h: number): string => {
+  const x = w / 2, r = Math.min(w, h) / 2;
+  if (typeof s === "object") return s.path;
+  if (s === "disc") return `M${-x} ${-h / 2}C${-x} ${-h / 2 - h * 0.2761} ${-w * 0.2761} ${-h} 0 ${-h}C${w * 0.2761} ${-h} ${x} ${-h / 2 - h * 0.2761} ${x} ${-h / 2}C${x} ${-h / 2 + h * 0.2761} ${w * 0.2761} 0 0 0C${-w * 0.2761} 0 ${-x} ${-h / 2 + h * 0.2761} ${-x} ${-h / 2}Z`;
+  if (s === "arch") return `M${-x} 0L${-x} ${-h + r}C${-x} ${-h + r * 0.4477} ${-r * 0.5523} ${-h} 0 ${-h}C${r * 0.5523} ${-h} ${x} ${-h + r * 0.4477} ${x} ${-h + r}L${x} 0Z`;
+  if (s === "play") return `M${-x} ${-h}L${x} ${-h / 2}L${-x} 0Z`;
+  if (s === "pause") return `M${-x} ${-h}L${-x + w * 0.36} ${-h}L${-x + w * 0.36} 0L${-x} 0ZM${x - w * 0.36} ${-h}L${x} ${-h}L${x} 0L${x - w * 0.36} 0Z`;
+  return `M${-x} ${-h}L${x} ${-h}L${x} 0L${-x} 0Z`;
+};
+
+const lines = new WeakMap<CutSpec, { line: Line | null; short: number }>();
+/** The set word of a cut: exact outlines, size and letter width solved for w and h. */
+export const lineOf = (film: Film, c: CutSpec) => {
+  let hit = lines.get(c);
+  if (!hit) {
+    if (!c.say === !c.shape) throw new Error(`cut "${c.id}" needs either say or shape`);
+    if (c.say) { const r = fill(c.say, { w: c.w, h: c.h, font: c.font ?? film.look.font, wght: c.wght ?? film.look.wght ?? 900, wdth: c.wdth, track: c.track ?? film.look.track, pairs: c.pairs }); hit = { line: r.line, short: r.short }; }
+    else { if (!c.w || !c.h) throw new Error(`shape "${c.id}" needs w and h`); hit = { line: null, short: 0 }; }
+    lines.set(c, hit);
+  }
+  return hit;
+};
+
+const sheetShift = (scene: SceneSpec, id: string | undefined, g: number, skip: [number, number][]) => {
+  if (!id) return { dx: 0, dy: 0 };
+  const s = scene.sheets?.find((q) => q.id === id);
+  if (!s) throw new Error(`no sheet "${id}" in scene "${scene.id}"`);
+  const [x, y] = s.box ?? [0, 0];
+  return { dx: value(s.keys, "x", x, g, skip) - x, dy: value(s.keys, "y", y, g, skip) - y };
+};
+/** Sheet as it lies at picture g: box on the scene. */
+export const sheetAt = (scene: SceneSpec, s: SheetSpec, g: number, skip: [number, number][] = []): Box | null => {
+  if (!shown(s.in ?? -1e9, s.out ?? 1e9, g, skip)) return null;
+  const [x, y, w, h] = s.box ?? [0, 0, W, H], d = sheetShift(scene, s.id, g, skip);
+  return [x + d.dx, y + d.dy, w, h];
+};
+
+/** Everything about one cut at picture g, before the lens. null while it is not there. */
+export const cutState = (film: Film, scene: SceneSpec, c: CutSpec, g: number, skip: [number, number][] = []): CutState | null => {
+  if (!shown(c.in, c.out ?? 1e9, g, skip)) return null;
+  const { line, short } = lineOf(film, c), d = sheetShift(scene, c.on, g, skip);
+  const x = value(c.keys, "x", c.x, g, skip) + d.dx, y = value(c.keys, "y", c.y, g, skip) + d.dy, s = value(c.keys, "s", 1, g, skip), rot = value(c.keys, "rot", 0, g, skip);
+  const shift = line ? startX(line, 0, c.align ?? "c") : c.align === "l" ? c.w! / 2 : c.align === "r" ? -c.w! / 2 : 0;
+  const glyphs = line ? line.glyphs.map((p) => ({ d: p.d, x: p.x + shift, box: [p.x0 + shift, Math.min(p.y0, -line.cap), p.x1 - p.x0, Math.max(p.y1, 0) - Math.min(p.y0, -line.cap)] as Box })) : [{ d: shapeOf(c.shape!, c.w!, c.h!), x: shift, box: [shift - c.w! / 2, -c.h!, c.w!, c.h!] as Box }];
+  const n = glyphs.length, each = c.each ?? 2, len = c.len ?? 10;
+  const panes: CutState["panes"] = [], push_ = new Array<number>(n).fill(0);
+  for (const after of new Set((c.open ?? []).map((o) => o.after))) {
+    const ks = c.open!.filter((o) => o.after === after);
+    if (after < 0 || after >= n - 1) throw new Error(`cut "${c.id}": open after ${after}, there are letters 0 to ${n - 1}`);
+    const gap = value(ks, "by", 0, g, skip, "soft"), pin = ks[0]!.pin ?? "c", l = pin === "l" ? 0 : pin === "r" ? 1 : 0.5;
+    for (let i = 0; i < n; i++) push_[i]! += i <= after ? -gap * l : gap * (1 - l);
+    if (gap > 0.5) panes.push({ gap, world: ks.find((k) => k.world)?.world ?? c.world, box: [after, 0, 0, 0] });
+  }
+  const out = glyphs.map((p, i) => {
+    let open = 1;
+    if ((c.how ?? "blind") === "blind") open = CURVES.soft(g, c.in + i * each, len);
+    if (c.out !== undefined && (c.shut ?? "blind") === "blind" && !gone(c.out, skip)) open *= 1 - CURVES.hand(g, c.out - (n - 1) * 1 - 8 + i, 8);
+    const dx = push_[i]! + value(c.letters?.filter((k) => k.n.includes(i)), "dx", 0, g, skip), dy = value(c.letters?.filter((k) => k.n.includes(i)), "dy", 0, g, skip);
+    return { ...p, dx, dy, open };
+  });
+  for (const p of panes) {
+    const a = out[p.box[0]]!, b = out[p.box[0] + 1]!, was = b.box[0] - (a.box[0] + a.box[2]), side = Math.max(6, Math.min(was, (line?.cap ?? 0) * 0.06));
+    const x0 = a.box[0] + a.box[2] + a.dx + side, x1 = b.box[0] + b.dx - side;
+    p.box = [x0, -(line?.cap ?? 0), Math.max(0, x1 - x0), line?.cap ?? 0];
+  }
+  const turns = (c.turns ?? []).filter((t) => g >= t.at && !gone(t.at, skip)).sort((a, b) => a.at - b.at).map((t) => {
+    const order = t.only ?? out.map((_, i) => i);
+    return { world: t.world, from: t.from ?? "down", t: out.map((_, i) => (order.includes(i) ? CURVES.glide(g, t.at + order.indexOf(i) * (t.each ?? 3), t.len ?? 14) : 0)) };
+  });
+  return { spec: c, m: { x, y, s, rot }, line, short, letters: out, panes, turns, flat: c.world.startsWith("#") ? c.world : null };
+};
+
+export type Lens = { x: number; y: number; z: number; cx: number; cy: number };       // point (x, y) stands at (cx, cy), z times as large
+export const lensAt = (scene: SceneSpec, g: number, skip: [number, number][] = []): Lens => ({ x: value(scene.lens, "x", W / 2, g, skip), y: value(scene.lens, "y", H / 2, g, skip), z: value(scene.lens, "z", 1, g, skip), cx: W / 2, cy: H / 2 });
+export const onScreen = (l: Lens, [x, y]: [number, number]): [number, number] => [l.cx + (x - l.x) * l.z, l.cy + (y - l.y) * l.z];
+const turn = (m: Mat, [x, y]: [number, number]): [number, number] => { const a = (m.rot * Math.PI) / 180; return [m.x + m.s * (x * Math.cos(a) - y * Math.sin(a)), m.y + m.s * (x * Math.sin(a) + y * Math.cos(a))]; };
+
+export const sceneOf = (film: Film, id: string) => { const s = film.scenes.find((q) => q.id === id); if (!s) throw new Error(`no scene "${id}"; there are ${film.scenes.map((q) => q.id).join(", ")}`); return s; };
+export const cutOf = (scene: SceneSpec, id: string) => { const c = scene.cuts.find((q) => q.id === id); if (!c) throw new Error(`no cut "${id}" in scene "${scene.id}"; there are ${scene.cuts.map((q) => q.id).join(", ")}`); return c; };
+
+/** The free place a pass flies into, in scene coordinates, and how far the lens must go so that it covers the frame. */
+export const passTarget = (film: Film, p: Pass, skip: [number, number][] = []) => {
+  const scene = sceneOf(film, p.from), c = cutOf(scene, p.cut), st = cutState(film, scene, c, p.at, skip);
+  if (!st) throw new Error(`pass at ${p.at}: "${p.cut}" is not there`);
+  const n = p.letter ?? 0, letter = st.letters[n];
+  if (!letter) throw new Error(`pass at ${p.at}: letter ${n}, "${c.say}" has 0 to ${st.letters.length - 1}`);
+  let b: Box | null;
+  if (st.line) { b = holeIn(st.line, n, p.into); if (b) b = [b[0] + letter.x - st.line.glyphs[n]!.x + letter.dx, b[1] + letter.dy, b[2], b[3]]; }
+  else { const like = { d: letter.d, x: 0, x0: -c.w! / 2, x1: c.w! / 2, y0: -c.h!, y1: 0, ch: "", i: 0, adv: 0 }; b = holeIn({ glyphs: [like] } as unknown as Line, 0, "stroke"); if (b) b = [b[0] + letter.x, b[1], b[2], b[3]]; }
+  if (!b) throw new Error(`pass at ${p.at}: letter "${c.say?.replace(/ /g, "")[n]}" has no closed counter; take one of A B D O P Q R a b d e g o p q, or into: "stroke"`);
+  const mid = turn(st.m, [b[0] + b[2] / 2, b[1] + b[3] / 2]), width = b[2] * st.m.s;
+  return { x: mid[0], y: mid[1], w: width, z: (W / width) * 1.06, letter: n, rot: st.m.rot };
+};
+export const passLen = (p: Pass) => p.len ?? 30;
+/** The lens during a pass, and the place and size of the next scene inside the letter. */
+export const passAt = (film: Film, p: Pass, f: number, skip: [number, number][] = []) => {
+  const scene = sceneOf(film, p.from), t = passTarget(film, p, skip), l0 = lensAt(scene, p.at, skip), e = push(f, p.at, passLen(p));
+  const s0 = onScreen(l0, [t.x, t.y]), z = l0.z * Math.pow(t.z / l0.z, e), go = 1 - Math.pow(1 - e, 1.8);
+  const cx = mix(s0[0], W / 2, go), cy = mix(s0[1], H / 2, go), u = Math.pow((l0.z * Math.pow(t.z / l0.z, e)) / t.z, 0.82);
+  const turnBack = -t.rot * go;
+  return { e, lens: { x: t.x, y: t.y, z, cx, cy } as Lens, next: { cx, cy: cy + 140 * u * (1 - e), u }, rot: turnBack, done: f >= p.at + passLen(p) };
+};
+
+export type Shown = { scene: SceneSpec; lens: Lens; rot: number; inside?: { pass: Pass; next: { cx: number; cy: number; u: number } } };
+/** What stands on the screen at film frame f. */
+export const view = (film: Film, f: number) => {
+  const { g, skip } = when(film, f);
+  const pass = film.passes?.find((p) => g >= p.at && g < p.at + passLen(p) && !gone(p.at, skip));
+  if (pass) { const a = passAt(film, pass, g, skip); return { g, skip, scene: sceneOf(film, pass.from), lens: a.lens, rot: a.rot, pass, next: { scene: sceneOf(film, pass.to), ...a.next } }; }
+  const live = film.scenes.filter((s) => shown(s.from, s.to, g, skip));
+  const scene = live[live.length - 1];
+  if (!scene) throw new Error(`no scene at picture ${Math.round(g)}`);
+  return { g, skip, scene, lens: lensAt(scene, g, skip), rot: 0, pass: undefined, next: undefined };
+};
+
+/** Box of a cut on the screen at film frame f (its ink, with parted letters), its letters' boxes and what is open. For threads, sounds and own drawings. */
+export const cutAt = (film: Film, id: string, f: number) => {
+  const v = view(film, f), c = cutOf(v.scene, id), st = cutState(film, v.scene, c, v.g, v.skip);
+  if (!st) return null;
+  const letters = st.letters.map((l) => { const [x, y, w, h] = l.box; const ps = ([[x, y], [x + w, y], [x, y + h], [x + w, y + h]] as [number, number][]).map(([a, b]) => onScreen(v.lens, turn(st.m, [a + l.dx, b + l.dy]))); const xs = ps.map((p) => p[0]), ys = ps.map((p) => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] as const; });
+  return { x0: Math.min(...letters.map((l) => l[0])), y0: Math.min(...letters.map((l) => l[1])), x1: Math.max(...letters.map((l) => l[2])), y1: Math.max(...letters.map((l) => l[3])), letters, open: Math.min(...st.letters.map((l) => l.open)), state: st, lens: v.lens };
+};
+/** The colours a world can show at all. */
+export const colorsOf = (film: Film, world: string): string[] => {
+  if (world.startsWith("#")) return [world];
+  const w = film.worlds[world];
+  if (!w) throw new Error(`no world "${world}"; there are ${Object.keys(film.worlds).join(", ")}`);
+  return [...w.colors, ...(w.kind === "water" && w.level ? [w.level.color] : []), ...(w.kind === "sky" ? [...(w.sun ? [w.sun.color] : []), ...(w.clouds ? [w.clouds.color] : [])] : [])];
+};
+export const groundAt = (s: SceneSpec) => (s.ground.startsWith("#") ? { flat: s.ground, world: null } : { flat: null, world: s.ground });
+export { contrast, fill, layout, startX };
+export type { Style };

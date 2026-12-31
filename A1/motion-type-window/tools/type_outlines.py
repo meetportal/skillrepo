@@ -1,6 +1,6 @@
 """Turn a variable font into outlines a film can bend, thin, squeeze and measure exactly.
 
-.venv/bin/python tools/type_outlines.py studio/public/fonts/sheet-besley.woff2 --wght 400 900 --out studio/src/v4/kits/one-sheet/besley.json
+.venv/bin/python tools/type_outlines.py studio/public/fonts/window-mona.woff2 --wght 600 900 --wdth 75 125 --out studio/src/v4/kits/type-window/mona.json
 
 Writes, for ASCII, western European letters, quotes, dashes and dotless i and j, the outline at each corner of the chosen axes (all corners share the same points,
 so the kit blends between them), the advance widths and the kerning pairs. Italics are a second call with the italic file."""
@@ -21,7 +21,7 @@ p.add_argument("--wdth", type=float, nargs=2)
 p.add_argument("--out", type=pathlib.Path, required=True)
 a = p.parse_args()
 
-CHARS = [chr(c) for c in range(33, 127)] + ["ı", "ȷ", "‘", "’", "“", "”", "–", "—", "…", "•", "€"] + [chr(c) for c in range(0xA1, 0x100) if c != 0xAD]
+CHARS = [chr(c) for c in range(33, 127)] + ["ı", "‘", "’", "“", "”", "–", "—", "…", "•", "€"] + [chr(c) for c in range(0xC0, 0x100) if c not in (0xD7, 0xF7)]
 corners = list(itertools.product(a.wdth or [None], a.wght))
 sources = []
 for wdth, wght in corners:

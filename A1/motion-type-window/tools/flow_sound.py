@@ -1,10 +1,11 @@
-"""Sound for motion-one-sheet: small tuned sounds, a tonal bed and the mix, all made here.
+"""Sound for motion-type-window: small tuned sounds, a tonal bed and the mix, all made here.
 
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<id>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
 
 film.json holds "frames", "bed": [{"from", "to", "chord": ["D2","A2","E3"], "db", "bright"}] and
 "sounds": [{"f": frame of contact, "s": name, "db", "note", "len" (frames), "to" (note), "pan"}]
-Names: tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat, and paper: sheet crease land pat stamp tear ink. Level -20 is a clear event, -30 a detail.
+Names: tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat, and for windows: swell (a word opens) part shut (letters, sheets) slab (a sheet lands) through (the view goes through a letter)
+back (time runs back) stop go (time of the world) wash (water) drop. Level -20 is a clear event, -30 a detail.
 Every sound starts on its frame; air is centred on it. Master: -14 LUFS, true peak under -1 dB."""
 import argparse
 import json
@@ -83,21 +84,33 @@ def make(c):
         x = t(.3); y = np.sin(2 * np.pi * (f * x + f * .5 * (1 - np.exp(-x * 40)) / 40)) * np.exp(-x * 17) + .2 * norm(noise(.3, 700, 4000)) * np.exp(-x * 120)
     elif s == "hat":
         x = t(.55); y = noise(.55, 5200, 15000) * np.exp(-x * 11) + .35 * sum(np.sin(2 * np.pi * q * x) for q in (5230, 6890, 8420, 9770)) / 4 * np.exp(-x * 14)
-    elif s == "sheet":   # a panel of paper on its way through the air
-        x = np.linspace(0, 1, int(n * R)); crackle = np.convolve((rng.random(len(x)) < .0011) * rng.standard_normal(len(x)), np.exp(-np.arange(300) / 45), "same")
-        y = norm(noise(n, 700, 4200)) * np.sin(np.pi * x ** .8) ** 2.2 * .55 + .5 * norm(crackle) * np.sin(np.pi * x) ** 1.5
-    elif s == "crease":   # the fold is pressed: a short dry snap with a little body
-        x = t(.16); y = norm(noise(.16, 1400, 8000)) * np.exp(-x * 120) + .45 * norm(noise(.16, 2500, 9000)) * np.exp(-((x - .03) * 90) ** 2) + .55 * np.sin(2 * np.pi * f * x) * np.exp(-x * 60)
-    elif s in ("land", "pat"):   # paper lies down on the table; pat has more hand in it
-        x = t(.25); y = norm(noise(.25, 180, 1700)) * np.exp(-x * (42 if s == "pat" else 60)) + (.9 if s == "pat" else .5) * np.sin(2 * np.pi * (f / 2 * x + 5 * (1 - np.exp(-x * 60)) / 60)) * np.exp(-x * 26)
-    elif s == "stamp":   # wood on paper on a table
-        x = t(.5); y = np.sin(2 * np.pi * (f * x + f * .7 * (1 - np.exp(-x * 50)) / 50)) * np.exp(-x * 17) + .5 * np.sin(2 * np.pi * 410 * x) * np.exp(-x * 70) + .5 * norm(noise(.5, 500, 5000)) * np.exp(-x * 150)
-    elif s == "tear":   # hole after hole
-        x = np.linspace(0, 1, int(n * R)); y = noise(n, 900, 7000) * .25 * np.sin(np.pi * x ** .7); m = max(6, int(n * 60))
-        for q in range(m):
-            k = int(len(x) * (q + .5) / m * .97); e = min(500, len(x) - k); y[k:k + e] += rng.uniform(.5, 1) * rng.standard_normal(e) * np.exp(-np.arange(e) / 70)
-    elif s == "ink":   # the stamp lets go
-        x = t(.09); y = norm(noise(.09, 2200, 9000)) * np.exp(-((x - .03) * 70) ** 2)
+    elif s == "swell":   # a blind goes up in each letter: a soft, short rise
+        x = np.linspace(0, 1, int(n * R)); y = norm(noise(n, 300, 2400)) * np.sin(np.pi * x ** .7) ** 2 * .35 + np.sin(2 * np.pi * f * x * n) * np.sin(np.pi * x ** .5) ** 2 * .7
+    elif s == "part":   # letters slide apart: felt on wood, and a click where they stop
+        x = np.linspace(0, 1, int(n * R)); y = norm(noise(n, 220, 1500)) * np.sin(np.pi * x ** .6) ** 1.5 * .7 + .25 * np.sin(2 * np.pi * f / 2 * x * n * (1 + .2 * x)) * np.sin(np.pi * x)
+    elif s == "shut":   # two edges meet
+        x = t(.32); y = np.sin(2 * np.pi * (f * x + f * .5 * (1 - np.exp(-x * 60)) / 60)) * np.exp(-x * 26) + .5 * norm(noise(.32, 500, 3800)) * np.exp(-x * 150)
+    elif s == "slab":   # a big flat sheet travels and lands at the end of len
+        k = int(n * R); x = np.linspace(0, 1, k); y = np.zeros(k + int(.5 * R)); y[:k] = norm(noise(n, 120, 1100)) * x ** .8 * np.sin(np.pi * x ** 1.4) ** .8 * .4
+        z = t(.5); y[-len(z):] += np.sin(2 * np.pi * (f * z + f * .6 * (1 - np.exp(-z * 45)) / 45)) * np.exp(-z * 15) + .18 * norm(noise(.5, 300, 2600)) * np.exp(-z * 110)
+    elif s == "through":   # towards us, past us: rises, is loudest at two thirds, opens
+        x = np.linspace(0, 1, int(n * R)); g = hz(c.get("to", c.get("note", "D4"))); u = x ** 2.2
+        ph = 2 * np.pi * np.cumsum(f * (g / f) ** u) / R; env = np.sin(np.pi * x ** 1.9) ** 1.6
+        y = (np.sin(ph) + .4 * np.sin(2 * ph) + .2 * np.sin(3.01 * ph)) * env * .6 + (norm(noise(n, 200, 1200)) * (1 - x) + norm(noise(n, 700, 5200)) * x) * env * .6
+    elif s == "back":   # time runs back: short tones that come faster, each one reversed
+        k = int(n * R); y = np.zeros(k); g = hz(c.get("to", c.get("note", "D4"))); q, i = 0.0, 0
+        while q < .94:
+            e = int(R * .09 * (1 - .45 * np.sin(np.pi * q))); a_ = int(q * k); e = min(e, k - a_); z = np.arange(e) / R
+            y[a_:a_ + e] += np.sin(2 * np.pi * f * (g / f) ** q * z) * (np.arange(e) / e) ** 2.5; q += e / k; i += 1
+        y += .25 * norm(noise(n, 900, 5000)) * np.sin(np.pi * np.linspace(0, 1, k)) ** 1.5
+    elif s == "stop":   # the world stands still: a tone that is braked
+        x = t(.42); y = np.sin(2 * np.pi * np.cumsum(f * (.35 + .65 * np.exp(-x * 11))) / R) * np.exp(-x * 9) + .3 * norm(noise(.42, 900, 4000)) * np.exp(-x * 160)
+    elif s == "go":   # and runs again
+        x = t(.42); y = np.sin(2 * np.pi * np.cumsum(f * (1 - .6 * np.exp(-x * 13))) / R) * np.sin(np.pi * np.clip(x / .42, 0, 1) ** .45) ** 1.3 + .3 * norm(noise(.42, 900, 4000)) * np.exp(-x * 160)
+    elif s == "wash":   # water that rises or runs through
+        x = np.linspace(0, 1, int(n * R)); y = norm(noise(n, 160, 900)) * np.sin(np.pi * x) ** 1.4 * (.75 + .25 * np.sin(2 * np.pi * 1.7 * x * n)) + .3 * norm(noise(n, 1200, 4200)) * np.sin(np.pi * x ** 1.5) ** 3
+    elif s == "drop":
+        x = t(.16); y = np.sin(2 * np.pi * np.cumsum(f * 2 * (1 + 1.1 * x / .16)) / R) * np.exp(-x * 32)
     else:
         raise SystemExit(f"no sound called {s}")
     return edge(norm(y)) * 10 ** (c.get("db", -24) / 20)
