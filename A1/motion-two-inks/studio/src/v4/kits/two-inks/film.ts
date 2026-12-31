@@ -21,10 +21,10 @@ type Base = {
   show?: [number, number];
   /** moves with that thing; x and y are then measured from its middle */
   on?: string;
-  /** exists only where that form is */
-  within?: string;
-  /** exists only where that form is not */
-  outside?: string;
+  /** exists only where that form is; a list: only where all of them are, so ["sun", "moon"] is their overlap */
+  within?: string | string[];
+  /** exists only where that form is not; a list: where none of them is */
+  outside?: string | string[];
   wipe?: Wipe | Wipe[];
   dry?: Dry;
   /** motions keys cannot say; `now` is the state from the keys */
@@ -191,7 +191,7 @@ export const actsOf = (film: Film, p: Plate, f: number): Act[] => {
     if (!shown(film, it, f) || (it.kind !== "shared" && it.ink !== "both" && it.ink !== p)) continue;
     const v = stateOf(it, f), clips: Clip[] = [];
     let m = mul(reg, placeOf(film, it, f));
-    for (const [id, not] of [[it.within, false], [it.outside, true]] as const) if (id) { const q = find(film, id), own: Plate = q.kind === "shared" || q.ink === "both" ? p : q.ink; if (shown(film, q, f)) clips.push({ d: outline(film, q, stateOf(q, f)), m: mul(plateOf(film, own, f), placeOf(film, q, f)), not }); else if (!not) clips.push({ d: "", m }); }
+    for (const [id, not] of [...[it.within ?? []].flat().map((q) => [q, false] as const), ...[it.outside ?? []].flat().map((q) => [q, true] as const)]) { const q = find(film, id), own: Plate = q.kind === "shared" || q.ink === "both" ? p : q.ink; if (shown(film, q, f)) clips.push({ d: outline(film, q, stateOf(q, f)), m: mul(plateOf(film, own, f), placeOf(film, q, f)), not }); else if (!not) clips.push({ d: "", m }); }
     const box = boxOf(film, it, v);
     for (const w of [it.wipe ?? []].flat()) { const k = CURVES[w.curve ?? "glide"](f, w.at, w.len ?? 16); if (w.out ? k > 0 : k < 1) clips.push({ d: k === (w.out ? 1 : 0) ? "" : w.out ? sideClip(box, w.from ?? "left", k, 1) : sideClip(box, w.from ?? "left", 0, k), m }); }
     if (it.dry) {

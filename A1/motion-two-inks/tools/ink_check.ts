@@ -25,7 +25,7 @@ for (const it of film.items) {
   for (const p of Object.keys(it)) if (!BASE.includes(p) && !own.includes(p)) fault.push(`${name(it)}: "${p}" means nothing here; a ${it.kind} knows ${own.join(", ")} and what every thing has (${BASE.join(", ")})`);
   for (const p of NEED[it.kind]!) if ((it as never as Record<string, unknown>)[p] === undefined) fault.push(`${name(it)}: "${p}" is missing`);
   if (it.kind !== "shared" && !["a", "b", "both"].includes(it.ink)) fault.push(`${name(it)}: ink must be "a", "b" or "both"`);
-  for (const r of [it.on, it.within, it.outside]) if (r && !ids.includes(r)) fault.push(`${name(it)}: nothing is called "${r}"`);
+  for (const r of [it.on, it.within, it.outside].flat()) if (r && !ids.includes(r)) fault.push(`${name(it)}: nothing is called "${r}"`);
   if (it.show && it.show[1] <= it.show[0]) fault.push(`${name(it)}: show ends before it starts`);
   if (it.kind === "word" && it.cut && it.ink !== "both") { const k = film.items.indexOf(it); if (!film.items.slice(0, k).some((q) => q.kind !== "shared" && !q.cut && (q.ink === it.ink || q.ink === "both"))) fault.push(`${name(it)} is cut out of plate ${it.ink}, but nothing printed on that plate stands before it in the list`); }
 }
@@ -70,7 +70,7 @@ for (const it of film.items.filter((i): i is Word | Shared => i.kind === "word" 
 }
 texts.sort((p, q) => (p.in as number) - (q.in as number));
 // 4. the plates: when do they meet, how much of the picture is the third colour
-const bare: Film = { ...film, items: film.items.filter((i) => i.kind !== "word" || film.items.some((q) => q.on === i.id || q.within === i.id || q.outside === i.id)).map((i) => (i.kind === "word" ? { ...i, set: true } : { ...i, within: i.within && find(film, i.within).kind === "word" ? undefined : i.within, outside: i.outside && find(film, i.outside).kind === "word" ? undefined : i.outside })) as Item[] };
+const bare: Film = { ...film, items: film.items.filter((i) => i.kind !== "word" || film.items.some((q) => q.on === i.id || [q.within, q.outside].flat().includes(i.id))).map((i) => (i.kind === "word" ? { ...i, set: true } : i)) as Item[] };
 const both: number[] = [];
 for (let f = 0; f < film.frames; f++) { const acts: [Act[], Act[]] = [actsOf(bare, "a", f), actsOf(bare, "b", f)]; let k = 0; for (let y = 12; y < 1920; y += 24) for (let x = 12; x < 1080; x += 24) if (inkAt(acts, x, y) === 3) k++; both.push(k / 3600); }
 const meets = both.flatMap((v, f) => (v > 0 && (f === 0 || both[f - 1] === 0) && both.slice(f, f + 6).every((q) => q > 0) ? [f] : [])), top = both.indexOf(Math.max(...both));
