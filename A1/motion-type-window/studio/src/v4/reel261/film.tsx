@@ -117,7 +117,7 @@ export const film: Film = {
         { say: "ek hi", x: 72 + X1, y: 1010 + Y1, size: 116, in: T.one, words: [T.one, T.hi], out: T.kat - 2, how: "cut" },
       ] },
     { id: "spam", from: SPLIT, to: PASS1 + 26, ground: DARK,
-      sheets: [{ id: "fresh", color: WALL, box: [0, 2, 1080, 3200], keys: [{ at: 0, y: 2000, len: 0 }, { at: WALL_UP, y: 2, len: 18 }] }, { id: "low", color: LOW, box: [0, 1392, 1080, 3000], keys: [{ at: 0, y: 3392, len: 0 }, { at: WALL_UP, y: 1392, len: 18 }] }],
+      sheets: [{ id: "fresh", color: WALL, box: [0, 0, 1080, 3200], keys: [{ at: 0, y: 2000, len: 0 }, { at: WALL_UP, y: 0, len: 18 }] }, { id: "low", color: LOW, box: [0, 1392, 1080, 3000], keys: [{ at: 0, y: 3392, len: 0 }, { at: WALL_UP, y: 1392, len: 18 }] }],
       cuts: [
         { id: "spam", say: "SPAM", x: 540, y: 880, w: 940, h: 360, world: "net", in: 0, how: "cut", out: NET + 17, shut: "cut" },
         { id: "ustaad", say: "USTAAD", x: 540, y: 860, w: 940, h: 232, track: 0.004, world: "calm", on: "fresh", in: T.ustaad - 16, each: 1, len: 12 },

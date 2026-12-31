@@ -61,7 +61,8 @@ export type CutSpec = {
 export type Slice = Key & { line: [[number, number], [number, number]]; slip?: number; gap?: number };
 export type Side = "down" | "up" | "left" | "right";
 export type SaySpec = {
-  say: string; x: number; y: number; size: number; align?: "c" | "l" | "r"; color?: string; font?: string; wght?: number; wdth?: number; track?: number; lead?: number; pairs?: Record<string, number>;
+  /** size in px, or w: the ink width the longest line shall have */
+  say: string; x: number; y: number; size?: number; w?: number; align?: "c" | "l" | "r"; color?: string; font?: string; wght?: number; wdth?: number; track?: number; lead?: number; pairs?: Record<string, number>;
   on?: string; in: number; out?: number; words?: number[]; how?: "rise" | "cut"; keys?: PoseKey[]; set?: boolean; last?: number; id?: string;
 };
 export type SheetSpec = { id: string; color: string; box?: Box; r?: number; keys?: (Key & { x?: number; y?: number })[]; in?: number; out?: number };
@@ -209,6 +210,19 @@ export const cutState = (film: Film, scene: SceneSpec, c: CutSpec, g: number, sk
   const sl = c.slice?.filter((k) => k.at <= g && !gone(k.at, skip)).at(-1);
   const slice = sl ? { line: sl.line, ...apart(sl.line, value(c.slice, "slip", 0, g, skip, "soft"), value(c.slice, "gap", 0, g, skip, "soft")) } : null;
   return { spec: c, m: { x, y, s, rot }, line, short, letters: out, panes, turns, flat: c.world.startsWith("#") ? c.world : null, slice };
+};
+
+/** Size of a say: given, or found from its width. */
+export const sizeOf = (film: Film, q: SaySpec) => {
+  if (q.size && q.w) throw new Error(`"${q.say}": size and w are both given; w finds the size by itself, leave one out`);
+  if (q.size) return q.size;
+  if (!q.w) throw new Error(`"${q.say}" needs size or w`);
+  return Math.min(...q.say.split("\n").map((t) => fill(t, { w: q.w, font: q.font ?? film.look.font, wght: q.wght ?? 800, wdth: q.wdth, track: q.track, pairs: q.pairs }).style.size));
+};
+/** What a scene stands on at picture g: the front sheet that covers the whole frame, else the ground. */
+export const standsOn = (scene: SceneSpec, g: number, skip: [number, number][] = []) => {
+  const over = [...(scene.sheets ?? [])].reverse().find((s) => { const b = sheetAt(scene, s, g, skip); return b && b[0] <= 0 && b[1] <= 0 && b[0] + b[2] >= W && b[1] + b[3] >= H; });
+  return over ? over.color : scene.ground;
 };
 
 export type Lens = { x: number; y: number; z: number; cx: number; cy: number };       // point (x, y) stands at (cx, cy), z times as large

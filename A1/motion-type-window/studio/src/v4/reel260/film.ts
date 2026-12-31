@@ -2,14 +2,13 @@ import { fill, startX, type Film } from "../kits/type-window/film";
 
 // "Look behind it." One paused email, seen through its own letters; behind it all that lives in the same water.
 const LILAC = "#CDBDF5", L1 = "#D9CCF8", L2 = "#E5DCFB", L3 = "#F1ECFD", INK = "#17101F";
-const SEA = ["#0B3D2A", "#17614A", "#0F4C37"], OWN = ["#5A3FB0", "#6B4FBF"], WARM = ["#A33205", "#C23C08", "#B23606"];
+const SEA = ["#0B3D2A", "#17614A", "#0F4C37"], OWN = ["#3F2796", "#5233AC"], WARM = ["#A33205", "#C23C08", "#B23606"];
 
 /** Where "Mail" ends and "infra" begins: the two waters of the last picture meet under this gap. */
 const NAME = fill("Mailinfra", { w: 940, font: "mona", track: -0.002 }).line;
 const SPLIT = startX(NAME, 540) + (NAME.glyphs[3]!.x1 + NAME.glyphs[4]!.x0) / 2;
 
 const URL = fill("Start free at mailinfra.co", { w: 940, font: "mona", wght: 800, track: -0.004 }).style.size;
-const DOMAIN = fill("all from one domain", { w: 940, font: "mona", wght: 800, track: -0.004 }).style.size;
 
 /** Frames of the voice, from the waveform. */
 export const T = {
@@ -37,35 +36,35 @@ export const film: Film = {
         { id: "letters", color: L2, box: [0, R(2), 1080, 3000], keys: [{ at: 0, y: 500, len: 0 }, { at: T.letters - 8, y: R(2), len: 14, curve: "settle" }] },
         { id: "invoices", color: L1, box: [0, R(1), 1080, 3000], keys: [{ at: 0, y: 500, len: 0 }, { at: T.now + 22, y: 462, len: 12 }, { at: T.invoices - 8, y: R(1), len: 14, curve: "settle" }] },
         // the sheet of the email itself: its upper edge is not seen until something comes out from behind it
-        { id: "front", color: LILAC, box: [0, 486, 1080, 3000] },
+        { id: "front", color: LILAC, box: [0, 486, 1080, 3000], keys: [{ at: T.its, y: 432, len: 18, curve: "settle" }] },
         { id: "spam", color: INK, box: [0, 880, 1080, 1500], keys: [{ at: T.give - 8, y: 2100, len: 16, curve: "fall" }] },
-        { id: "old", color: L2, box: [0, 1152, 1080, 1500], keys: [{ at: 0, y: 2000, len: 0 }, { at: T.give - 6, y: 890, len: 20, curve: "settle" }, { at: T.its, y: 1152, len: 18, curve: "settle" }, { at: T.play - 2, y: 2000, len: 18, curve: "fall" }] },
+        { id: "old", color: L2, box: [0, 1088, 1080, 1500], keys: [{ at: 0, y: 2000, len: 0 }, { at: T.give - 6, y: 890, len: 20, curve: "settle" }, { at: T.its, y: 1088, len: 18, curve: "settle" }, { at: T.play - 2, y: 2000, len: 18, curve: "fall" }] },
         { id: "above", color: L1, box: [0, -2100, 1080, 3014], keys: [{ at: 0, y: -6000, len: 0 }, { at: T.inbox - 19, y: -3100, len: 0 }, { at: T.inbox - 18, y: -2100, len: 18, curve: "fall" }] },
         { id: "below", color: L1, box: [0, 912, 1080, 1500], keys: [{ at: 0, y: 1950, len: 0 }, { at: T.inbox - 18, y: 912, len: 18, curve: "fall" }] },
       ],
       cuts: [
         { id: "email", say: "EMAIL", x: 540, y: 866, w: 940, h: 320, world: "sea", on: "front", in: -30, how: "cut", keys: [{ at: 0, y: 590, len: 0 }, { at: 1, y: 866, len: 8, curve: "fall" }, { at: T.give - 8, y: 860, len: 22 }],
           turns: [{ at: T.own, world: "own", each: 3, len: 14 }] },
-        { id: "spam", say: "SPAM", x: 540, y: 1294, w: 940, h: 276, world: LILAC, on: "spam", in: -30, how: "cut" },
+        { id: "spam", say: "SPAM", x: 540, y: 1296, w: 940, h: 236, world: LILAC, on: "spam", in: -30, how: "cut" },
         { id: "invoices", say: "INVOICES", x: 540, y: R(1) + 171, w: 940, h: 151, world: "sea", on: "invoices", in: 0, how: "cut" },
         { id: "letters", say: "LETTERS", x: 540, y: R(2) + 171, w: 940, h: 151, world: "sea", on: "letters", in: 0, how: "cut" },
         { id: "replies", say: "REPLIES", x: 540, y: R(3) + 171, w: 940, h: 151, world: "sea", on: "replies", in: 0, how: "cut" },
-        ...["INVOICES", "LETTERS", "REPLIES"].map((say, i) => ({ id: `old${i}`, say, x: 70, align: "l" as const, y: 1318 + i * 140, w: 620, h: 118, world: "sea", on: "old", in: T.give, how: "cut" as const, set: true })),
+        ...["INVOICES", "LETTERS", "REPLIES"].map((say, i) => ({ id: `old${i}`, say, x: 540, y: 1283 + i * 190, w: 940, h: 151, world: "sea", on: "old", in: T.give, how: "cut" as const, set: true })),
         { id: "in", say: "IN", x: 540, y: 894, w: 940, world: "warm", wdth: 125, on: "above", in: T.play, how: "cut" },
         { id: "box", say: "BOX", x: 540, y: 1266, w: 940, h: 330, world: "warm", on: "below", in: T.play, how: "cut" },
       ],
       says: [
         { say: "Pause.", x: 70, y: 470, size: 100, in: T.pause + 5, out: 36 },
         { say: "This cold", x: 72, y: 470, size: 100, in: T.this, words: [T.this, T.this + 5], out: T.now + 4 },
-        { say: "is about to hit", set: true, x: 72, y: 966, size: 84, color: LILAC, on: "spam", in: T.is, words: [T.is, T.about, T.to, T.hit] },
-        { say: "all from one domain", x: 70, y: 363 - PAN, size: DOMAIN, track: -0.004, in: T.all, words: [T.all, T.all + 3, T.all + 6, T.all + 9] },
-        { say: "Mailinfra gives", x: 72, y: 470, size: 92, in: T.give + 6, words: [T.give + 6, T.give + 14], out: T.play - 2 },
-        { say: "its own domain", x: 72, y: 976, size: 92, on: "front", in: T.its, words: [T.its, T.own, T.dom], out: T.play - 2 },
-        { say: "and warms it up", x: 72, y: 1080, size: 92, on: "front", in: T.warm - 1, words: [T.warm - 1, T.warm + 2, 505, 514], out: T.play - 2 },
+        { say: "is about to hit", set: true, x: 72, y: 1000, size: 84, color: LILAC, on: "spam", in: T.is, words: [T.is, T.about, T.to, T.hit], out: T.invoices - 4 },
+        { say: "all from one domain", x: 70, y: 363 - PAN, w: 940, track: -0.004, in: T.all, words: [T.all, T.all + 3, T.all + 6, T.all + 9] },
+        { say: "Mailinfra gives", x: 72, y: 476, size: 92, on: "front", in: T.its - 3, words: [T.its - 3, T.its], out: T.play - 2 },
+        { say: "its own domain", x: 72, y: 996, size: 92, on: "front", in: T.its + 5, words: [T.its + 5, T.its + 8, T.dom - 5], out: T.warm + 5 },
+        { say: "and warms it up", x: 72, y: 996, size: 92, on: "front", in: T.warm + 5, words: [502, 504, 507, 514], out: T.play - 2 },
       ],
     },
     { id: "nothing", from: T.and + 3, to: 732, ground: L1, cuts: [],
-      says: [{ say: "Nothing", x: 540, y: 850, align: "c", size: 250, in: T.nothing }, { say: "to worry about.", x: 540, y: 974, align: "c", size: 108, in: 675 }] },
+      says: [{ say: "Nothing", x: 70, y: 820, w: 940, in: T.nothing }, { say: "to worry about.", x: 70, y: 990, w: 940, in: 675 }] },
     { id: "brand", from: 704, to: T.end, ground: "sea",
       sheets: [{ id: "cover", color: L1, box: [0, 0, 1080, 1920], keys: [{ at: 732, y: -540, len: 24 }] }],
       cuts: [
@@ -73,9 +72,9 @@ export const film: Film = {
         { id: "mail", say: "Mailinfra", x: 540, y: 1240, w: 940, world: "sea", on: "cover", in: 690, how: "cut", turns: [{ at: 0, world: "warm", only: [0, 1, 2, 3], len: 1, each: 0 }] },
       ],
       says: [
-        { say: "Start free at mailinfra.co", x: 70, y: 1384, size: URL, track: -0.004, on: "cover", in: T.free, words: [T.free, T.free + 3, T.at, T.url] },
-        { say: "Pay only when it works.", x: 72, y: 1516, size: URL, wght: 700, track: -0.004, on: "cover", in: T.url + 8 },
-        { say: "cold email", x: 72, y: 1506, size: 60, color: L3, in: 690, set: true }, { say: "everything else", x: SPLIT + 68, y: 1506, size: 60, color: L3, in: 690, set: true },
+        { say: "Start free at mailinfra.co", x: 70, y: 1396, size: URL, track: -0.004, on: "cover", in: T.free, words: [T.free, T.free + 3, T.at, T.url] },
+        { say: "Pay only when it works.", x: 71, y: 1522, size: 80, wght: 700, track: -0.004, on: "cover", in: T.url + 8 },
+        { say: "cold email", x: 72, y: 1512, size: 64, color: L3, in: 690, set: true }, { say: "everything else", x: SPLIT + 48, y: 1512, size: 64, color: L3, in: 690, set: true },
       ] },
   ],
   passes: [
