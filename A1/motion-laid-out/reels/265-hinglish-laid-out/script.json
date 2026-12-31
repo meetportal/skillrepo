@@ -1,15 +1,7 @@
 {
- "title": "LaidOutDesk (hinglish)",
+ "title": "Ek desk ki planning",
  "language": "hinglish",
- "voice_name": "Bella (ElevenLabs premade)",
- "language_code": "hi",
- "voice_settings": {
-  "stability": 0.45,
-  "similarity_boost": 0.8,
-  "style": 0.35,
-  "speed": 1.0
- },
- "model_id": "eleven_v4",
- "script": "Write the script here, at most 50 words.",
- "voice_id": "hpp4J3VqNfWAUOO0d1Us"
+ "voice_name": "Raju",
+ "cut_from": "161-hinglish-paper-desk",
+ "script": "Chai, laptop, aur ek badi planning. Poori list, ek saath. Send dabaya... aur desk pe toofan. Aur client ka call: invoice kahan hai? Ruko. Desk saaf karo. Cold email ke liye alag domains. Roz thoda thoda. Main domain? Sirf invoices aur kaam ki baat. Yeh setup Mailinfra karta hai. Free mein start karo. Paise tab, jab kaam kare."
 }

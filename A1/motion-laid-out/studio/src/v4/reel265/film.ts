@@ -1,7 +1,7 @@
-import { Film, addThing, both, disc, heap, jolt, map, row, rr, seg, shifted, without } from "../kits/laid-out";
+import { Film, addThing, both, disc, heap, jolt, map, nudge, row, rr, seg, without } from "../kits/laid-out";
 
 /** Ek desk ki planning. One desk from above; the tea leaves a ring, and the ring keeps the place. All frames follow the voice. */
-const T = { laptop: 20, plan: 46, list: 88, press: 163, sent: 169, storm: 214, phone: 266, ruko: 341, wipe: 371, alag: 430, roz: 487, main: 534, invoice: 574, back: 640, brand: 664, free: 706, paise: 751, jab: 779, end: 840 };
+const T = { laptop: 20, plan: 46, list: 88, press: 163, sent: 169, storm: 209, phone: 266, ruko: 341, wipe: 371, alag: 430, roz: 487, main: 534, invoice: 574, back: 640, brand: 664, free: 706, paise: 751, jab: 779, end: 840 };
 
 // a glass of tea, seen into: fluted wall, rim, tea, a skin of light
 const flute = (c: number, r: number) => { let d = ""; const k = 24, a = (i: number) => (Math.PI * 2 * i) / k; for (let i = 0; i <= k; i++) { const x = c + r * 0.965 * Math.cos(a(i)), y = c + r * 0.965 * Math.sin(a(i)); d += i ? `A${r * 0.15} ${r * 0.15} 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}` : `M${x.toFixed(1)} ${y.toFixed(1)}`; } return d + "Z"; };
@@ -13,7 +13,7 @@ addThing("ring", { span: [3, 3], mat: "soft", draw: (w) => { const c = w / 2, r 
 addThing("laptop", { span: [4, 3], mat: "metal", draw: (w, h) => { const s = h * 0.6, m = 16, k = h - s, rows = h > 300 ? 3 : 2, kh = (k * 0.56) / rows, n = 11, kw = (w - 2 * m - 10) / n; let keys = ""; for (let j = 0; j < rows; j++) for (let i = 0; i < n; i++) keys += rr(m + 5 + i * kw + 2.5, s + k * 0.1 + j * kh + 2.5, kw - 5, kh - 5, 4); return { sil: rr(0, 0, w, h, 16), print: [m + 22, m + 8, w - 2 * m - 44, s - m - 22], parts: [{ d: rr(m, m, w - 2 * m, s - m - 10, 8), f: "mark" }, { d: rr(0, s - 2, w, 5, 0), f: "lo" }, { d: keys, f: "mark" }, { d: rr(w * 0.38, h - k * 0.25, w * 0.24, k * 0.18, 5), f: "lo" }] }; } });
 addThing("bill", { span: [3, 2], mat: "paper", draw: (w, h) => { const n = 13, z = w / n; let d = `M0 0H${w}V${h - 12}`; for (let i = n; i > 0; i--) d += `L${((i - 0.5) * z).toFixed(1)} ${h}L${((i - 1) * z).toFixed(1)} ${h - 12}`; return { sil: d + "Z", print: [30, 26, w - 60, h * 0.4], parts: [{ d: seg([30, h * 0.6], [w * 0.62, h * 0.6]) + seg([30, h * 0.73], [w * 0.5, h * 0.73]) + seg([w * 0.8, h * 0.6], [w - 30, h * 0.6]) + seg([w * 0.8, h * 0.73], [w - 30, h * 0.73]), s: "marklo", sw: 7, cap: "round" }] }; } });
 addThing("wapas", { span: [3, 2], mat: "paper", draw: (w, h) => ({ sil: rr(0, 0, w, h), print: [w * 0.08, h * 0.38, w * 0.84, h * 0.42], parts: [{ d: rr(w - 74, 20, 52, 60, 3), f: "mark" }, { d: seg([26, 32], [w * 0.4, 32]) + seg([26, 54], [w * 0.3, 54]), s: "paperlo", sw: 7, cap: "round" }] }) });
-addThing("phone", { span: [4, 6], mat: "stone", draw: (w, h) => ({ sil: rr(0, 0, w, h, 54), print: [58, 150, w - 116, h * 0.56], parts: [{ d: rr(16, 16, w - 32, h - 32, 40), f: "lo" }, { d: rr(w * 0.4, 38, w * 0.2, 14, 7), f: "body" }, { d: disc(w * 0.27, h - 116, 56), f: "mark" }, { d: disc(w * 0.73, h - 116, 56), f: "paper" }] }) });
+addThing("phone", { span: [4, 6], mat: "stone", draw: (w, h) => ({ sil: rr(0, 0, w, h, 54), print: [58, 130, w - 116, h - 230], parts: [{ d: rr(16, 16, w - 32, h - 32, 40), f: "lo" }, { d: rr(w * 0.4, 38, w * 0.2, 14, 7), f: "body" }] }) });
 
 const env = Array.from({ length: 24 }, (_, i) => `e${i}`), st = Array.from({ length: 8 }, (_, i) => `s${i}`), back = ["w0", "w1", "w2", "w3"];
 const each = (ids: string[], t: (i: number) => object) => Object.fromEntries(ids.map((k, i) => [k, t(i)]));
@@ -26,14 +26,14 @@ const top = (r: number) => ({ top: 6 + 136 * r });
 export const film: Film = {
   id: "265-hinglish-laid-out",
   frames: T.end,
-  rest_from: T.jab + 12,
+  rest_from: 764,
   look: { ground: "#63B593", ink: "#0F2F2B", paper: "#FFF9EC", a: "#1C6A59", b: "#CFEBD9", c: "#E58B38", font: "archivo", wght: 780, shadow: 0.24 },
   grid: { cell: 120, gap: 16, x: 540 },
   things: {
     ring: { kind: "ring", body: "#8E4A1C", noShadow: true, set: true, quiet: true },
     // the plan
     badi: { word: "Badi" }, planning: { word: "planning" },
-    bill: { kind: "bill", say: "Invoice", mark: "a" },
+    bill: { kind: "bill", say: "Invoice", mark: "a", z: 90, over: true },
     laptop: { kind: "laptop", body: "ink", mark: "a", color: "paper", say: "aapkabrand.com" },
     book: { kind: "notebook", span: [3, 3], body: "a", mark: "paper" }, glasses: { kind: "glasses", span: [3, 1], body: "ink", mark: "b" },
     pencil: { kind: "pencil", span: [4, 1], body: "b", mark: "a" }, clip: { kind: "clip", span: [1, 2], body: "paper" }, eraser: { kind: "eraser", body: "paper", mark: "a" }, coin: { kind: "coin", body: "paper", mark: "a" },
@@ -42,20 +42,21 @@ export const film: Film = {
     // the list
     poori: { word: "Poori" }, list: { word: "list", wght: 700 }, send: { kind: "sign", say: "Send", body: "ink", color: "paper" },
     ...each(env, () => ({ kind: "envelope", mark: "a", over: true })), ...each(st, (i) => ({ kind: "stamp", body: "b", mark: "a", over: true, set: true, ...(i ? {} : {}) })),
-    ...each(back, (i) => ({ kind: "wapas", say: "Wapas", set: i !== 3, mark: "a", body: i % 2 ? "b" : "paper", over: true })),
+    ...each(back, (i) => ({ kind: "wapas", say: "Wapas", set: true, mark: "a", body: i % 2 ? "b" : "paper", over: true })),
     // the glass and what lies on everything
-    chai: { kind: "chai", body: "b", mark: "c", over: true },
-    phone: { kind: "phone", size: [528, 900], body: "ink", mark: "a", color: "paper", over: true, say: [{ t: "Client", size: 62, wght: 560 }, { t: "Invoice", size: 114 }, { t: "kahan", size: 114 }, { t: "hai?", size: 114 }] },
-    ruko: { kind: "sign", say: "Ruko.", size: [936, 392], over: true },
-    edge: { kind: "ruler", size: [130, 2200], body: "paper", over: true, set: true },
+    wapas: { kind: "wapas", size: [620, 380], say: "Wapas.", mark: "a", over: true, z: 95 },
+    chai: { kind: "chai", body: "b", mark: "c", over: true, z: 96 },
+    phone: { kind: "phone", size: [528, 800], body: "ink", mark: "a", color: "paper", over: true, z: 97, say: [{ t: "Client", size: 62, wght: 560 }, { t: "Invoice", size: 114 }, { t: "kahan", size: 114 }, { t: "hai?", size: 114 }] },
+    ruko: { kind: "sign", say: "Ruko.", size: [936, 392], over: true, z: 98 },
+    edge: { kind: "ruler", size: [130, 2200], body: "paper", over: true, set: true, z: 99 },
     // the new plan
-    alag: { word: "Alag domains" }, cold: { word: "Cold" }, email: { word: "email" }, ke: { word: "ke liye" },
+    alag: { word: "Alag domains" }, cold: { word: "Cold email" }, roz: { word: "Roz thoda thoda" },
     d1: { kind: "laptop", span: [4, 2], body: "b", mark: "paper", say: "aapkabrand.in" }, d2: { kind: "laptop", span: [4, 2], body: "b", mark: "paper", say: "aapkabrand.co" }, d3: { kind: "laptop", span: [4, 2], body: "b", mark: "paper", say: "aapkabrand.net" },
-    rozw: { word: "Roz" }, th1: { word: "thoda" }, th2: { word: "thoda" },
-    ...each(["m0", "m1", "m2"], () => ({ kind: "envelope", mark: "a" })), ...each(["n0", "n1", "n2"], () => ({ kind: "stamp", body: "b", mark: "a" })),
+    ...each(["m0", "m1", "m2", "m3", "m4", "m5"], () => ({ kind: "envelope", mark: "a" })), ...each(["n0", "n1", "n2", "o0", "o1", "o2"], () => ({ kind: "stamp", body: "b", mark: "a" })),
     sirf: { word: "Sirf" }, inv: { word: "invoices" },
-    brand: { word: "Mailinfra", track: 0.012 }, free: { kind: "sign", say: "Free mein start karo." }, url: { kind: "sign", say: "mailinfra.co", body: "ink", color: "paper" },
-    paise: { word: "Paise tab," }, jab: { word: "jab", track: 0.01 }, kaam: { word: "kaam" }, kare: { word: "kare." },
+    reply: { kind: "envelope", body: "b", mark: "a" },
+    brand: { kind: "sign", say: "Mailinfra", body: "ink", color: "paper", span: [7, 2] }, url: { kind: "sign", say: "mailinfra.co", body: "a", color: "paper" },
+    free: { kind: "sign", say: [{ t: "Free mein", size: 138, align: "c" }, { t: "start karo.", size: 138, align: "c" }], align: "c", span: [7, 3], back: { kind: "sign", say: [{ t: "Paise tab,", size: 110, align: "c" }, { t: "jab kaam kare.", size: 110, align: "c" }], align: "c" } },
   },
   lays: {
     only: row(["chai"], RING), ring: row(["ring"], RING),
@@ -64,21 +65,25 @@ export const film: Film = {
     l1: map(r1, k1, top(0)), l2: map(r2, k2, top(6)), l3: map(r3, k3, top(12)),
     head: map(["PPPPPaa", "PPPPPbb", "ccddlll", "eefflll"], { P: "poori", l: "list", a: "e15", b: "e16", c: "e17", d: "e18", e: "e19", f: "e20" }, top(2)), kept: without("head", ["e15", "e16", "e17", "e18", "e19", "e20"]), go: map(["iiiSSSS", "iiiSSSS"], { i: "bill", S: "send" }, top(7)),
     full: both("head", "l1", "l2", "go", "two", "l3"), sent: both("kept", "go", "two"),
-    knocked: jolt("sent", [560, 1000], { power: 150, turn: 30, reach: 1100, seed: 3 }),
+    hit: jolt("sent", [560, 1000], { power: 150, turn: 30, reach: 1100, seed: 3 }), knocked: nudge("hit", { chai: { x: -190, y: 250, rot: 24 }, bill: { x: 220, y: 335, rot: -9 } }),
     pile: heap([...env.slice(0, 21), "w0", "w1", ...st.slice(0, 5), "w2", "w3"], { w: 1080, h: 1880, y: 940, seed: 5, turn: 40 }),
-    storm: both("ring", "knocked", "pile"), call: row(["phone"], { x: 540, y: 800 }), called: both("storm", "call"), stop: row(["ruko"], { x: 540, y: 760 }), stopped: both("called", "stop"),
+    storm: both("ring", "knocked", "pile"), one: row(["wapas"], { x: 560, y: 720 }), told: both("storm", "one"), call: row(["phone"], { x: 540, y: 750 }), called: both("told", "call"), stop: row(["ruko"], { x: 540, y: 760 }), stopped: both("called", "stop"),
     // again, in the same places
-    a0: map(["TTTTTTT", "1111...", "1111...", "2222...", "2222...", "3333...", "3333..."], { T: "alag", "1": "d1", "2": "d2", "3": "d3" }, top(2)),
-    a1: map(["CCC", "EEE", "KKK"], { C: "cold", E: "email", K: "ke" }, { x: 812, top: 414 }), cold: both("ring", "a1"),
-    alag: both("ring", "a0", "a1"), bare: both("ring", "a0"),
-    r0: map(["TTTTTTT", "1111RRR", "1111mmn", "2222AAA", "2222kko", "3333BBB", "3333jjp"], { T: "alag", "1": "d1", "2": "d2", "3": "d3", R: "rozw", A: "th1", B: "th2", m: "m0", k: "m1", j: "m2", n: "n0", o: "n1", p: "n2" }, top(2)),
-    roz: both("ring", "r0"),
-    lap: map(["LLLL"], { L: "laptop" }, { cell: [120, 392], x: 336, top: 1230 }), main: both("roz", "lap"),
-    low0: map(["iiiSS..", "iiiVVVV"], { i: "bill", S: "sirf", V: "inv" }, top(12)), sirf0: both("main", "low0"), low: map(["iiiSSkk", "iiiVVVV"], { i: "bill", S: "sirf", V: "inv", k: "key" }, top(12)), sirf: both("main", "low"),
-    name1: map(["TTTTTTT"], { T: "brand" }, top(2)), rest: without("sirf", ["alag"]), named: both("rest", "name1"), clear: both("ring", "name1"),
-    e1: map(["BBBBBBB", "FFFFFFF", "UUUUUUU"], { B: "brand", F: "free", U: "url" }, top(5)), free: both("ring", "e1"),
-e2: map(["PPPP..."], { P: "paise" }, top(8)), paise: both("free", "e2"),
-    e3: map([".....jj", "KKKK...", "RRRR...", "RRRR..."], { j: "jab", K: "kaam", R: "kare" }, top(8)), jab: both("paise", "e3"), done: both("jab", "only"), pay: map(["....c.."], { c: "coin" }, top(8)), last: both("done", "pay"),
+    c1: map(["TTTTTTT"], { T: "cold" }, top(2)), cold: both("ring", "c1"),
+    pcs: map(["1111", "1111", "2222", "2222", "3333", "3333"], { "1": "d1", "2": "d2", "3": "d3" }, { x: 336, top: 414 }), pale: both("cold", "pcs"),
+    t1: map(["TTTTTTT"], { T: "alag" }, top(2)), bare: both("ring", "pcs"), alag: both("bare", "t1"),
+    t2: map(["TTTTTTT"], { T: "roz" }, top(2)), roz: both("bare", "t2"),
+    // little by little: one envelope for each laptop, then one more, then the stamps; one cell stays free
+    ...Object.fromEntries([[["mm.", "...", "nn.", "...", "oo.", "..."], { m: "m0", n: "m1", o: "m2" }], [["mm.", ".aa", "nn.", ".bb", "oo.", ".cc"], { m: "m0", n: "m1", o: "m2", a: "m3", b: "m4", c: "m5" }], [["mmx", ".aa", "nny", ".bb", "ooz", ".cc"], { m: "m0", n: "m1", o: "m2", a: "m3", b: "m4", c: "m5", x: "n0", y: "n1", z: "n2" }], [["mmx", "paa", "nny", "qbb", "ooz", "rcc"], { m: "m0", n: "m1", o: "m2", a: "m3", b: "m4", c: "m5", x: "n0", y: "n1", z: "n2", p: "o0", q: "o1", r: "o2" }]].map(([m, k], i) => ["g" + i, map(m as string[], k as Record<string, string>, { x: 812, top: 414 })])),
+    day1: both("roz", "g0"), day2: both("roz", "g1"), day3: both("roz", "g2"),
+    lap: map(["LLLL"], { L: "laptop" }, { cell: [120, 392], x: 336, top: 1230 }), main: both("day3", "lap"),
+    low: map(["iiiSS..", "iiiVVVV"], { i: "bill", S: "sirf", V: "inv" }, top(12)), sirf: both("main", "low"),
+    work: map(["rrrrrkk", "pppgggx"], { r: "ruler", k: "key", p: "pen", g: "glasses", x: "eraser" }, top(14)), kaam: both("sirf", "work"),
+    things: map(["iiipppp", "iiillbb"], { i: "bill", p: "pencil", l: "leaf", b: "e23" }, top(12)), i0: map(["iii....", "iii...."], { i: "bill" }, top(12)),
+    quiet: both("bare", "g2", "lap", "i0", "work"), n1: map(["BBBBBBB", "BBBBBBB"], { B: "brand" }, top(1)),
+    named: both("n1", "bare", "g3", "lap", "things", "work"),
+    kept2: without("things", ["e23"]), base: both("ring", "lap", "kept2", "work"), answer: map(["aa"], { a: "reply" }, { x: 880, top: 6 + 136 * 13 }), clear: both("n1", "base"),
+    e1: map(["BBBBBBB", "BBBBBBB", "FFFFFFF", "FFFFFFF", "FFFFFFF", "UUUUUUU"], { B: "brand", F: "free", U: "url" }, top(3)), offer: both("e1", "base"), done: both("offer", "only"), last: both("done", "answer"),
   },
   acts: [
     { at: 0, lay: "only", how: "cut" },
@@ -86,36 +91,38 @@ e2: map(["PPPP..."], { P: "paise" }, top(8)), paise: both("free", "e2"),
     { at: T.plan, lay: "plan", step: 1.4, len: 13, order: ["badi", "planning", "bill", "book", "pen", "lock", "ruler", "glasses", "tape", "pencil"], but: { badi: "slide", planning: "slide" } },
     { at: T.list, lay: "full", step: 1.3, len: 12, order: "up", out: "right", room: 3, but: { bill: "place" } },
     { at: T.sent, lay: "sent", out: "up", len: 15, step: 0.6, order: [...env, ...st] },
-    { at: T.storm, lay: "storm", how: "drop", step: 1.2, len: 9, room: 0, but: { ring: "cut", poori: "slide", list: "slide", send: "slide", bill: "slide", laptop: "slide", chai: "slide" } },
+    { at: T.storm, lay: "storm", how: "drop", step: 0.75, len: 9, room: 0, but: { ring: "cut", poori: "slide", list: "slide", send: "slide", bill: "slide", laptop: "slide", chai: "slide" } },
+    { at: 235, lay: "told", how: "drop", len: 8 },
     { at: T.phone, lay: "called", from: "down", len: 16, tilt: 0 },
     { at: T.ruko, lay: "stopped", how: "drop", len: 8 },
-    { at: T.alag - 24, lay: "ring", how: "cut" },
-    { at: T.alag - 14, lay: "cold", from: "right", step: 6, len: 13, tilt: 5 },
-    { at: T.alag + 12, lay: "alag", step: 6, len: 14, room: 0, from: "left", tilt: 7, order: ["d1", "alag", "d2", "d3"] },
-    { at: T.roz - 9, lay: "bare", out: "right" },
-    { at: T.roz, lay: "roz", from: "right", len: 12, order: ["rozw", "m0", "n0", "th1", "m1", "n1", "th2", "m2", "n2"], step: 4.6, tilt: 5 },
+    { at: 404, lay: "ring", how: "cut" },
+    { at: 412, lay: "cold", from: "right", len: 13, tilt: 0 },
+    { at: 428, lay: "pale", from: "left", step: 7, len: 14, room: 0, tilt: 7 },
+    { at: 445, lay: "bare", out: "up", len: 10 }, { at: 449, lay: "alag", from: "right", len: 12, tilt: 0 },
+    { at: 484, lay: "bare", out: "up", len: 9 }, { at: 487, lay: "roz", from: "right", len: 12, tilt: 0 },
+    { at: 488, lay: "day1", how: "place", from: "right", len: 14, step: 2, room: 0 }, { at: 502, lay: "day2", how: "place", from: "right", len: 14, step: 2, room: 0 }, { at: 515, lay: "day3", how: "place", from: "right", len: 14, step: 2, room: 0 },
     { at: T.main, lay: "main", how: "place", from: "left", len: 17 },
-    { at: T.main + 28, lay: "sirf0", from: "down", len: 13, step: 6, order: ["bill", "sirf", "inv"], tilt: 6 },
-    { at: 608, lay: "sirf", from: "right", len: 12, tilt: 0 },
-    { at: T.brand - 8, lay: "rest", out: "up" },
-    { at: T.brand, lay: "named", from: "right", len: 14 },
-    { at: T.free - 12, lay: "clear", out: "near", len: 13 },
-    { at: T.free, lay: "free", out: "near", from: "right", len: 15, order: ["brand", "free", "url"], step: 7, room: 2, tilt: 0 },
-    { at: T.paise, lay: "paise", from: "left", len: 12 },
-    { at: T.jab, lay: "jab", from: { jab: "right", kaam: "left", kare: "left" }, len: 10, step: 4 },
-    { at: T.jab + 8, lay: "done", how: "place", from: "right", len: 18 },
-    { at: T.jab + 38, lay: "last", how: "place", from: "right", len: 14 },
+    { at: T.main + 24, lay: "sirf", from: { bill: "left", sirf: "right", inv: "right" }, len: 13, step: 8, order: ["bill", "sirf", "inv"], tilt: 6 },
+    { at: 608, lay: "kaam", from: { ruler: "left", key: "right", pen: "left", glasses: "down", eraser: "right" }, len: 13, step: 4, order: ["ruler", "key", "pen", "glasses", "eraser"], tilt: 5 },
+    { at: 636, lay: "quiet", out: "near", len: 12 },
+    { at: T.brand, lay: "named", from: { brand: "up", pencil: "right", leaf: "right", e23: "right", o0: "right", o1: "right", o2: "right" }, order: ["brand"], len: 12, step: 0.5, room: 0 },
+    { at: T.free - 9, lay: "clear", out: "near", len: 12 },
+    { at: T.free, lay: "offer", from: { free: "right", url: "left" }, len: 14, order: ["free", "url"], step: 9, room: 0, tilt: 3 },
+    { at: 783, lay: "done", how: "place", from: "right", len: 20 },
+    { at: 812, lay: "last", from: "right", len: 13, tilt: 8 },
   ],
   moves: [
+    // the words are pulled out and leave everything a little loose, until the name comes down
+    ...["d1", "m0", "n0", "d2", "m4", "d3", "m2", "m5", "n1", "laptop", "bill", "ruler", "key", "pen", "glasses"].map((id, i) => ({ at: 638 + (i % 4), id, rot: [3.5, -5, 9, -3.2, 6, 3, -7, 5, -11, -2.6, 4, 2.2, -8, -3, 5][i]!, x: [-10, 9, 12, 8, 14, -12, 8, 13, 10, -9, 10, -8, 12, -6, 7][i]!, len: 10 })),
+    { at: 751, id: "free", turn: 1, len: 14, curve: "glide" as const },
     { at: 0, id: "chai", lift: 420, rot: -16, len: 1, curve: "cut" }, { at: 1, id: "chai", lift: 0, rot: 0, len: 9, curve: "fall" },
-    { at: T.storm + 7, id: "chai", x: -190, y: 250, rot: 24, len: 13 },
     { at: T.press, id: "send", s: 0.94, len: 9, back: true },
     ...[283, 303, 318].flatMap((at) => [0, 1, 2].map((i) => ({ at: at + i * 3, id: "phone", rot: i % 2 ? -1.6 : 1.6, x: i % 2 ? -7 : 7, len: 3, back: true }))),
   ],
-  sweeps: [{ at: T.wipe, len: 27, dir: "right", tool: "edge", chain: false, ids: ["edge", "poori", "list", "send", "bill", "laptop", "chai", ...env, ...st, ...back, "phone", "ruko"] }],
+  sweeps: [{ at: T.wipe, len: 27, dir: "right", tool: "edge", chain: false, ids: ["edge", "poori", "list", "send", "bill", "laptop", "chai", ...env, ...st, ...back, "wapas", "phone", "ruko"] }],
   lens: [
     { at: 0, v: [812, 1426, 1.95], len: 0 }, { at: T.laptop - 2, v: [540, 1400, 1.08], len: 24 }, { at: T.plan, v: [540, 820, 1], len: 28 },
-    { at: T.main - 2, v: [540, 1440, 1.06], len: 26 }, { at: T.back, v: [540, 820, 1], len: 28 }, { at: T.free, v: [540, 1190, 1], len: 28 },
+    { at: T.main - 4, v: [540, 1690, 1], len: 28 }, { at: 638, v: [540, 742, 0.9], len: 26 }, { at: T.free - 6, v: [540, 1014, 0.9], len: 26 },
   ],
   tune: ["E3", "B3", "G3", "D4", "E4", "A3"],
   bed: [
@@ -124,10 +131,10 @@ e2: map(["PPPP..."], { P: "paise" }, top(8)), paise: both("free", "e2"),
     { from: 640, to: T.end, chord: ["G2", "D3", "B3"], db: -37, fade: 26, fall: 26 },
   ],
   sounds: [
+    { f: T.brand + 9, s: "thud", note: "G2", db: -12 }, { f: 756, s: "air", len: 12, db: -27 }, { f: 764, s: "set_stone", note: "D3", db: -15 },
     { f: 9, s: "set_china", note: "E3", db: -16 },
     { f: T.press + 4, s: "click", db: -14 }, { f: T.sent + 4, s: "air", len: 20, db: -20 },
-    { f: T.storm + 8, s: "thud", note: "E2", db: -13 }, { f: T.storm + 6, s: "slide", len: 12, db: -22 },
+    { f: 243, s: "thud", note: "E2", db: -13 }, { f: T.storm + 6, s: "slide", len: 12, db: -22 },
     ...[283, 303, 318].map((f) => ({ f, s: "rim", note: "E3", db: -17 })), { f: T.ruko + 8, s: "thud", note: "B2", db: -11 },
   ],
 };
-void shifted;
