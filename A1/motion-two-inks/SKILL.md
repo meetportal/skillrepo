@@ -97,15 +97,11 @@ Use each once. The signature needs one of the first five.
 | Flood | too much | 20 to 24 | disc `r` to 1480 |
 | Flood is swiped off | no | 14 to 18 | key `x: -2000`, `leave` |
 | Two become one | agreed | 24 | both keys to the same place |
-| One comes out of the other | there were two | 24 | both start on one place |
 | Trading circles | more of this, less of that | 16 each | `row` in `live` |
-| Forms melt | together | 16 to 20 | same ink, one place |
 | Wall of a word | everyone, always | 4 apart | the same word five times, `cut`, 196 px apart |
 | Ink runs out | used up, tired | 40 | `dry` with `at` |
-| Printed with too little ink | a poor try | still | `dry` without `at` |
 | Dome or horizon | who waits, who takes in | 24 to 26 | disc r 600 at y 1640, or box w 1080 |
 | Small ones land in the big one | let in, one by one | 15 to 17 | discs r 66 of a, dark as soon as they lie on b |
-| Outside only | left over | rest | word with `outside` |
 
 Taken by the example films, do not repeat as a signature: "match" in five stripes of a disc, "everyone" as a wall, "No, thanks." after a flood, "hi." in the full overlap (268)@BDEV@; "dusk" in the overlap of a disc and a box (starter). From the references, never rebuild: two grainy balls in violet and magenta on black and white with an opening ground; four pale circles in a row under tick marks.
 
@@ -173,9 +169,9 @@ export const film: Film = {
   plates: { b: [{ at: 0, x: 40, y: -20, len: 1, curve: "cut" }, { at: 20, x: 0, y: 0, len: 6, curve: "snap" }] },     // register of a whole plate
   items: [
     { id: "sun", ink: "a", kind: "disc", x: 300, y: 820, r: 330, keys: [{ at: 30, x: 430, len: 24 }], show: [0, 200] },
-    { id: "sea", ink: "b", kind: "box", x: 540, y: 1300, w: 1080, h: 900 },
-    { ink: "a", kind: "word", say: "hot", cut: true, on: "sun", y: 60, size: 220 },
-    { ink: "both", kind: "word", say: "swim", cut: true, within: ["sun", "sea"], x: 430, y: 1010, size: 180, wipe: { at: 60, len: 14 } },
+    { id: "sea", ink: "b", kind: "box", x: 540, y: 1300, w: 1080, h: 900, show: [0, 200] },
+    { ink: "a", kind: "word", say: "hot", cut: true, on: "sun", y: -20, size: 220 },
+    { ink: "both", kind: "word", say: "swim", cut: true, within: ["sun", "sea"], x: 430, y: 1040, size: 180, wipe: { at: 60, len: 14 } },
     { kind: "shared", say: "yes", x: 540, y: 820, r: 440, size: 380, show: [200, 540], keysA: [{ at: 0, x: -300, curve: "cut" }, { at: 210, x: 0, len: 18 }], keysB: [{ at: 0, x: 300, curve: "cut" }, { at: 210, x: 0, len: 18 }] },
   ],
   rest_from: 400, bed: [{ from: 0, to: 540, chord: ["G2", "D3"], db: -46 }], sounds: [{ f: 30, s: "slide", len: 20, db: -24 }],
@@ -202,8 +198,6 @@ size: fit("match", 800, 500, { font: "gabarito", wght: 800, track: -0.03 })     
 const d = meet(330, 330, 420); const l = lens(330, 330, d);                         // distance for an overlap 420 wide; its box { w, h, x } from the first middle
 live: (f) => row({ x0: 70, x1: 1010, gap: -24 }, [1, mix(1, 3, glide(f, 60, 16)), 1], 0)      // trading circles: disc 0 of three, sizes as parts
 live: (f, now) => { const d = drift(f, 4); return { x: now.x + d.x, y: now.y + d.y }; }          // register that breathes
-```
-```ts
 const w = barWord("open", { bar: 80, width: 180, gap: 24, xh: 420 });                 // letters b c e h i l n o p r, then a d q u y; from the left end of the baseline
 w.bars.map((b): Item => ({ ink: "a", kind: "box", x: 100 + b.x, y: 1050 + b.y, w: b.w, h: b.h }))      // alone: equal bars
 { ink: "b", kind: "path", d: w.rest, x: 100, y: 1050 }                                 // with them: the word; w.width is its width
@@ -220,7 +214,6 @@ All are exported by `studio/src/v4/kits/two-inks` together with `mix`, `clamp`, 
 - Stripes narrower than 40 px and moving fast flicker. Two moving sets of stripes: at most 20 frames.
 - A hole that crosses the edge of a form is read in two colours; keep the edge off thin strokes and out of the counters of small words.
 - Letters with a wide gap (`r t`, `a y`) make uneven stripes: `pairs`, or another word. Five letters are ideal, three to seven work.
-- A form that swells through the lower third needs its next place written first, or it jumps.
 - **The product as a slide.** Name, caption and two resting circles are the weakest seconds of every draft: the forms must go on doing what the line says.
 - **Words over the meeting point.** Leave the place where the plates meet free of type until they rest.
 - Digits are refused by `flow_check`: write numbers as words.
