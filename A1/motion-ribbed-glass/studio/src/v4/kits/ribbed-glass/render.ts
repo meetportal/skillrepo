@@ -98,9 +98,13 @@ const scene = (film: Film, f: number) => {
   };
   film.forms?.forEach((k) => { if (!k.front) lay(formLayer(k, f)); });
   film.words.forEach((w) => lay(wordLayer(film, w, f)));
-  const stain = panes.filter((p) => p.stain > 0).map((p) => ({ p, c: linear(p.tint) }));
   for (let i = 0; i < BN; i++) { const m = q.mul[i]!, a = q.add[i]!; if (m === 1 && a === 0) continue; q.r[i] = q.r[i]! * m + a * (1.02 - q.r[i]!); q.g[i] = q.g[i]! * m + a * (1.02 - q.g[i]!); q.b[i] = q.b[i]! * m + a * (1.02 - q.b[i]!); }
-  for (const { p, c } of stain) { const only = opticOf([p], []), t = hit(); for (let i = 0; i < BN; i++) { if (q.rib[i] === -9999) continue; t.on = false; only((i % BW) * S, Math.floor(i / BW) * S, t); if (!t.on) continue; q.r[i]! *= 1 + (c[0] - 1) * p.stain; q.g[i]! *= 1 + (c[1] - 1) * p.stain; q.b[i]! *= 1 + (c[2] - 1) * p.stain; } }
+  // Colour of the sheets. Where panes overlap only the one on top counts, like its ribs.
+  if (panes.some((p) => p.stain > 0)) {
+    const seen = panes.map((p) => ({ p, c: linear(p.tint), only: opticOf([p], []) })).reverse(), t = hit();
+    for (let i = 0; i < BN; i++) { if (q.rib[i] === -9999) continue; const x = (i % BW) * S, y = Math.floor(i / BW) * S;
+      for (const { p, c, only } of seen) { t.on = false; only(x, y, t); if (!t.on) continue; q.r[i]! *= 1 + (c[0] - 1) * p.stain; q.g[i]! *= 1 + (c[1] - 1) * p.stain; q.b[i]! *= 1 + (c[2] - 1) * p.stain; break; } }
+  }
   film.forms?.forEach((k) => { if (k.front) lay(formLayer(k, f), true); });
 };
 /** `step` 2 paints every second pixel on a canvas of half the size. */
