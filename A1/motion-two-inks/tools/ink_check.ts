@@ -1,7 +1,7 @@
 // bun ../tools/ink_check.ts src/v4/reel<NN>/film.ts      from studio/. Looks at the print itself: can each word be read against what really lies round it, when do the plates meet, is it heard. Writes reels/<id>/film.json for the other tools.
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { Act, Film, Item, M, Shared, Word, actsOf, find, inkAt, outlinesOf, overprint, placeOf, shown, typeOf, plateOf, mul } from "../studio/src/v4/kits/two-inks/film";
+import { Act, Film, Item, M, Shared, Word, actsOf, covers, find, inkAt, outlinesOf, overprint, placeOf, shown, typeOf, plateOf, mul } from "../studio/src/v4/kits/two-inks/film";
 import { CURVES } from "../studio/src/v4/kits/two-inks/ease";
 import { ratio } from "./ink_pair";
 
@@ -46,8 +46,8 @@ const pulls = new Map<number, [Act[], Act[]]>(), pull = (f: number) => { let p =
 const apply = (m: M, x: number, y: number) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]] as const;
 const texts: Record<string, unknown>[] = [];
 for (const it of film.items.filter((i): i is Word | Shared => i.kind === "word" || i.kind === "shared")) {
-  const t = typeOf(film, it), e = Math.max(1.6, it.size * 0.016), edge: number[][] = [];
-  for (const q of outlinesOf(t.d)) { let run = 0; for (let i = 0, j = q.length - 2; i < q.length; j = i, i += 2) { const dx = q[i]! - q[j]!, dy = q[i + 1]! - q[j + 1]!, l = Math.hypot(dx, dy); run += l; if (l < 0.5 || run < it.size * 0.11) continue; run = 0; const mx = (q[i]! + q[j]!) / 2, my = (q[i + 1]! + q[j + 1]!) / 2; edge.push([mx - (dy / l) * e, my + (dx / l) * e, mx + (dy / l) * e, my - (dx / l) * e]); } }
+  const t = typeOf(film, it), e = Math.max(1.6, it.size * 0.016), edge: number[][] = [], one: M = [1, 0, 0, 1, 0, 0];
+  for (const q of outlinesOf(t.d)) { let run = 0; for (let i = 0, j = q.length - 2; i < q.length; j = i, i += 2) { const dx = q[i]! - q[j]!, dy = q[i + 1]! - q[j + 1]!, l = Math.hypot(dx, dy); run += l; if (l < 0.5 || run < it.size * 0.11) continue; run = 0; const mx = (q[i]! + q[j]!) / 2, my = (q[i + 1]! + q[j + 1]!) / 2; const g = [mx - (dy / l) * e, my + (dx / l) * e, mx + (dy / l) * e, my - (dx / l) * e]; if (covers(t.d, one, g[0]!, g[1]!) !== covers(t.d, one, g[2]!, g[3]!)) edge.push(g); /* strokes of one letter may lap: that is no edge */ } }
   let best = 0, bestAt = 0, low = 99, was: readonly number[] | null = null;
   const runs: { a: number; b: number; box: number[]; size: number }[] = [];
   for (let f = it.show?.[0] ?? 0; f < Math.min(film.frames, it.show?.[1] ?? film.frames); f++) {
