@@ -178,10 +178,10 @@ export const boxPath = (w: number, h: number, r = 0) => { const a = w / 2, b = h
 const boxShape = (w: number, h: number, r = 0): Shape => ({ d: boxPath(w, h, r), polys: [[[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]]], x0: -w / 2, x1: w / 2, y0: -h / 2, y1: h / 2, base: h / 2, cap: h, size: h });
 const bandOf = (line: P2[], t: number): P2[][] => line.slice(1).map((b, i) => { const a = line[i]!, n = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = (-(b[1] - a[1]) / n) * (t / 2), ny = ((b[0] - a[0]) / n) * (t / 2); return [[a[0] + nx, a[1] + ny], [b[0] + nx, b[1] + ny], [b[0] - nx, b[1] - ny], [a[0] - nx, a[1] - ny]]; });
 /** centre line of a bowl or bin round its origin (middle of the box) */
-export const lineOf = (s: Bowl | Bin): P2[] => {
+export const lineOf = (s: Bowl | Bin, n = 32): P2[] => {
   const w = s.w / 2, h = s.h / 2;
   if (s.kind === "bin") { const t = s.taper ?? 0; return [[-w, -h], [-w + t, h], [w - t, h], [w, -h]]; }
-  return Array.from({ length: 33 }, (_, i): P2 => { const a = Math.PI - (i / 32) * Math.PI; return [w * Math.cos(a), -h + 2 * h * Math.sin(a)]; });
+  return Array.from({ length: n + 1 }, (_, i): P2 => { const a = Math.PI - (i / n) * Math.PI; return [w * Math.cos(a), -h + 2 * h * Math.sin(a)]; });
 };
 const keyOf = (film: Film, b: object) => { const { acts, drop, x, y, on, id, color, weight, ...rest } = b as Record<string, unknown>; return film.look.font + film.look.wght + film.look.wdth + film.look.track + (film.look.air ?? 0) + JSON.stringify(rest); };
 /** the form of a body or solid support round its own origin */
