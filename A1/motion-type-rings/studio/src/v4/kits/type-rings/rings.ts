@@ -262,7 +262,7 @@ export const drawRing = (film: Film, f: number, name: string): Drawn[] => {
   };
   s.words.forEach((w, k) => {
     const d = Math.abs(off(w.angle + r.rot * s.sign)), lit = clamp(1.25 - (d / step) * 2);
-    const own = w.color ? inkOf(film, w.color) : r.color;
+    const own = w.color && !(w.keep !== undefined && f < w.keep) ? inkOf(film, w.color) : r.color;
     one(w.line, w.angle, r.quiet && !(w.keep !== undefined && f >= w.keep) ? tint(r.quiet, own, lit) : own, lit, `w${k}`, w);
   });
   s.seps.forEach((w, k) => one(w.line, w.angle, r.quiet ?? r.color, 0, `s${k}`));
