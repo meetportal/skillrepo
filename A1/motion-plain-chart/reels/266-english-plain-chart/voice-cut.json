@@ -1,0 +1,13 @@
+{"voice": "Brian", "lead": 0.2, "lines": [
+ ["117-english-stock-ticker", 0.0, 2.02, 0.28],
+ ["117-english-stock-ticker", 2.40, 3.76, 0.42],
+ ["117-english-stock-ticker", 5.55, 7.95, 0.15],
+ ["117-english-stock-ticker", 8.10, 10.25, 0.36],
+ ["117-english-stock-ticker", 10.80, 11.75, 0.8],
+ ["117-english-stock-ticker", 25.50, 27.75, 0.15],
+ ["117-english-stock-ticker", 27.87, 29.55, 0.35],
+ ["117-english-stock-ticker", 29.68, 31.5, 0.55],
+ ["117-english-stock-ticker", 33.7, 35.2, 0.45],
+ ["117-english-stock-ticker", 36.55, 38.95, 0.12],
+ ["117-english-stock-ticker", 38.98, 41.6, 0.05],
+ ["221-english-gps-reroute", 25.8, 27.5, 0.6]]}
