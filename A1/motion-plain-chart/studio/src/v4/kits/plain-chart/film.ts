@@ -9,7 +9,8 @@ type Timed = { at: number; len?: number; curve?: Curve };
 export type Look = { ground: string; ink: string; quiet: string; accent: string; font?: Style["font"]; wght?: number; track?: number; [name: string]: string | number | undefined };
 /** Which data the plot shows. Name only what changes. `follow` keeps the head of a line at `hold` (parts of the plot, 0.5 0.5 is the middle, y counted from below). */
 export type View = Timed & { x?: XY; y?: XY; plot?: Box; follow?: string; hold?: XY; span?: XY; only?: "x" | "y"; calm?: number };
-export type Word = [number, string];
+/** Data value, word, and if it is not always there: [from frame, to frame]. The same value may stand twice with other frames. */
+export type Word = [number, string] | [number, string, XY];
 export type AxisSide = { words?: Word[]; line?: boolean; rules?: boolean; side?: "low" | "high"; free?: boolean };
 export type Axis = { x?: AxisSide; y?: AxisSide; color?: string; size?: number; wght?: number; in?: number; out?: number; width?: number };
 type Coloured = { color?: string; tints?: [string, number, number?][] };
@@ -135,7 +136,9 @@ export const barData = (film: Film, f: number, b: Bar) => {
   const grow = b.in === undefined || b.len === 0 ? 1 : CURVES[b.curve ?? "soft"](f, b.in, b.len ?? 16);
   const back = b.out === undefined ? 1 : 1 - leave(f, b.out, 9);
   let d = { x: b.x, v: b.v, base: b.base ?? 0, w: b.w };
-  for (const k of film.turns ?? []) if (k.of === b.name && f >= k.at) { const to = k.to as Partial<typeof d>; if (["x", "v", "base", "w"].some((n) => n in to)) { const t = run(f, k, 22); d = { x: mix(d.x, to.x ?? d.x, t), v: mix(d.v, to.v ?? d.v, t), base: mix(d.base, to.base ?? d.base, t), w: mix(d.w, to.w ?? d.w, t) }; } }
+  for (const k of film.turns ?? []) if (k.of === b.name && f >= k.at) { const to = k.to as Partial<typeof d>; if (["x", "v", "base", "w"].some((n) => n in to)) { const t = run(f, k, 22); const w = mix(d.w, to.w ?? d.w, t);
+    // when width and height change together the area goes evenly from one to the other: nothing swells on the way
+    d = { x: mix(d.x, to.x ?? d.x, t), v: to.v !== undefined && to.w !== undefined ? mix(d.v * d.w, to.v * to.w, t) / w : mix(d.v, to.v ?? d.v, t), base: mix(d.base, to.base ?? d.base, t), w }; } }
   return { ...d, v: d.v * grow * back };
 };
 /** A bar in pixels: box, how far it stands open as a door, and whether it is on screen. */
@@ -148,10 +151,13 @@ export const barAt = (film: Film, f: number, name: string): { box: Box; door: nu
 /** A list of values as a row of bars named name0, name1, ... */
 export const row = (name: string, values: number[], o: { x0?: number; step?: number; w?: number; at?: number; every?: number; len?: number; color?: string; colors?: Record<number, string>; out?: number } = {}): Bar[] =>
   values.map((v, i) => ({ name: `${name}${i}`, x: (o.x0 ?? 0) + i * (o.step ?? 1), v, w: o.w ?? 0.72, color: o.colors?.[i] ?? o.color, ...(o.at === undefined ? {} : { in: o.at + i * (o.every ?? 3), len: o.len ?? 14 }), ...(o.out === undefined ? {} : { out: o.out + i }) }));
-/** One bar cut into n equal pieces at frame `at`: same place, same sum. Send the pieces on with turns that keep v times w. Pieces: name-0 (lowest) ... Put the returned bars in place of the old one. */
-export const cut = (b: Bar, n: number, at: number, now: Partial<Pick<Bar, "x" | "v" | "base" | "w">> = {}): Bar[] => {
-  const q = { ...b, ...now }, v = q.v / n;
-  return [{ ...b, show: [b.show?.[0] ?? 0, at] }, ...Array.from({ length: n }, (_, i): Bar => ({ name: `${b.name}-${i}`, x: q.x, v, w: q.w, base: (q.base ?? 0) + v * i, color: b.tints?.length ? b.tints[b.tints.length - 1]![0] : b.color, over: b.over, show: [at, 1e9], same: b.name }))];
+/** Columns built of equal pieces, one piece for one thing: units("day", [1, 1, 2, 3], ...). `size` is [w, v] of a piece in data units, `gap` the space above it, `every` frames from column to column, `rise` from piece to piece. */
+export const units = (name: string, counts: number[], o: { x0?: number; step?: number; base?: number; size: XY; gap: number; at: number; every?: number; rise?: number; len?: number; color?: string; out?: number }): Bar[] =>
+  counts.flatMap((n, i) => Array.from({ length: n }, (_, k): Bar => ({ name: `${name}${i}-${k}`, x: (o.x0 ?? 0) + i * (o.step ?? 1), v: o.size[1], w: o.size[0], base: (o.base ?? 0) + k * (o.size[1] + o.gap), color: o.color, in: o.at + i * (o.every ?? 12) + k * (o.rise ?? 3), len: o.len ?? 9, ...(o.out === undefined ? {} : { out: o.out }) })));
+/** One bar cut into n equal pieces at frame `at`: same place, same sum. Send the pieces on with turns that keep v times w. Pieces: name-0 (lowest, or leftmost with way "upright") ... Put the returned bars in place of the old one. `now`: where the bar stands at that frame, if a turn has moved it. */
+export const cut = (b: Bar, n: number, at: number, now: Partial<Pick<Bar, "x" | "v" | "base" | "w">> & { way?: "level" | "upright" } = {}): Bar[] => {
+  const { way, ...place } = now, q = { ...b, ...place }, up = way === "upright", v = up ? q.v : q.v / n, w = up ? q.w / n : q.w;
+  return [{ ...b, show: [b.show?.[0] ?? 0, at] }, ...Array.from({ length: n }, (_, i): Bar => ({ name: `${b.name}-${i}`, x: up ? q.x - q.w / 2 + w * (i + 0.5) : q.x, v, w, base: (q.base ?? 0) + (up ? 0 : v * i), color: b.tints?.length ? b.tints[b.tints.length - 1]![0] : b.color, over: b.over, show: [at, 1e9], same: b.name }))];
 };
 
 // ---------------------------------------------------------------- words

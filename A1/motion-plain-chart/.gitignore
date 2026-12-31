@@ -4,3 +4,5 @@ node_modules/
 __pycache__/
 studio/public/vo/*/vo.wav
 reels/starter-plain-chart/
+studio/public/vo/*
+!studio/public/vo/*-plain-chart/

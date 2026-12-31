@@ -1,7 +1,7 @@
 import { FC, ReactNode, useId } from "react";
 import { AbsoluteFill } from "remotion";
 import { CURVES, clamp, leave, mix, soft, tint } from "./ease";
-import { Axis as AxisData, Bar, Counter, Dots as DotsData, Film, Line, Mark, Note, Say, SetLine, XY, alongOf, barAt, colorOf, erasedTo, drawnTo, groundAt, lensAt, lifeOf, lineAt, lineOf, noteAt, scaleAt, setLines, spotOf, styleOf, tintAt, valueOf } from "./film";
+import { Axis as AxisData, Bar, Counter, Dots as DotsData, Film, Line, Mark, Note, Say, SetLine, XY, alongOf, barAt, colorOf, erasedTo, drawnTo, groundAt, inkBox, lensAt, lifeOf, lineAt, lineOf, noteAt, scaleAt, setLines, spotOf, styleOf, tintAt, valueOf } from "./film";
 import { layout, startX } from "./type";
 export * from "./ease";
 export * from "./film";
@@ -46,15 +46,15 @@ const OneLine: FC<P & { l: Line }> = ({ film, f, l }) => {
   const bright = l.recent === undefined ? null : (film.turns ?? []).some((t) => t.of === l.name && f >= t.at) ? all.slice(-Math.ceil((all.length * Math.min(l.recent, end - start)) / (end - start))) : lineAt(film, f, l.name, end - l.recent);
   return (
     <g opacity={gone}>
-      <path d={pathOf(all)} {...base} stroke={bright ? colorOf(film, l.past, "quiet") : ink} />
-      {bright && bright.length > 1 ? <path d={pathOf(bright)} {...base} stroke={ink} /> : null}
+      {w > 0 ? <path d={pathOf(all)} {...base} stroke={bright ? colorOf(film, l.past, "quiet") : ink} /> : null}
+      {w > 0 && bright && bright.length > 1 ? <path d={pathOf(bright)} {...base} stroke={ink} /> : null}
       {l.head ? <circle cx={tip[0]} cy={tip[1]} r={l.head} fill={ink} /> : null}
     </g>
   );
 };
 export const Lines: FC<P> = ({ film, f }) => <>{(film.lines ?? []).map((l) => <OneLine key={l.name} film={film} f={f} l={l} />)}</>;
 
-const OneBar: FC<P & { b: Bar }> = ({ film, f, b }) => (barAt(film, f, b.name).seen ? <path d={barPath(film, f, b.name)} fill={tintAt(film, b, f, "quiet")} stroke={b.same ? tintAt(film, b, f, "quiet") : undefined} strokeWidth={1.2} /> : null);
+const OneBar: FC<P & { b: Bar }> = ({ film, f, b }) => (barAt(film, f, b.name).seen ? <path d={barPath(film, f, b.name)} fill={tintAt(film, b, f, "quiet")} stroke={b.same && !(film.turns ?? []).some((t) => t.of === b.name && f >= t.at) ? tintAt(film, b, f, "quiet") : undefined} strokeWidth={1.2} /> : null);
 export const Bars: FC<P & { over?: boolean }> = ({ film, f, over = false }) => <>{(film.bars ?? []).filter((b) => !!b.over === over).map((b) => <OneBar key={b.name} film={film} f={f} b={b} />)}</>;
 
 export const Ranges: FC<P> = ({ film, f }) => {
@@ -76,19 +76,21 @@ export const Dots: FC<P & { over?: boolean }> = ({ film, f, over = false }) => {
   })}</>;
 };
 
-export const Axis: FC<P & { axis?: AxisData }> = ({ film, f, axis = film.axis }) => {
+/** `part`: "back" the level rules and words, "front" the two axis lines. Bars stand between them. */
+export const Axis: FC<P & { axis?: AxisData; part?: "back" | "front" }> = ({ film, f, axis = film.axis, part }) => {
   if (!axis) return null;
   const s = scaleAt(film, f), [x, y, w, h] = s.plot, c = colorOf(film, axis.color), sw = axis.width ?? 4, size = axis.size ?? 46, t = axis.in === undefined ? 1 : CURVES.glide(f, axis.in, 20), o = axis.out === undefined ? 1 : 1 - leave(f, axis.out, 8);
   if (t <= 0 || o <= 0) return null;
   const st = styleOf(film, { size, wght: axis.wght ?? 500 }), near = (v: number, a: number, b: number, free?: boolean) => (free ? 1 : clamp(1 - Math.max(a - v, v - b) / 40));
   const put = (word: string, px: number, py: number, align: "l" | "c" | "r", a: number, key: string) => { const l = layout(word, st), sx = startX(l, px, align); return a > 0 ? <g key={key} opacity={a}>{l.glyphs.map((g) => <path key={g.i} d={g.d} transform={`translate(${n2(sx + g.x)} ${n2(py)})`} fill={c} />)}</g> : null; };
+  const show = (q?: XY) => (q ? soft(f, q[0], 10) * (1 - leave(f, q[1] - 6, 6)) : 1);
   const X = axis.x, Y = axis.y, yb = X?.side === "high" ? y : y + h, cap = layout("H", st).cap;
   return (
     <g opacity={o}>
-      {X && X.line !== false ? <path d={`M${x} ${yb}H${x + w * t}`} stroke={c} strokeWidth={sw} /> : null}
-      {Y && Y.line !== false && !Y.rules ? <path d={`M${x} ${y + h + (X ? sw / 2 : 0)}V${y + h - h * t}`} stroke={c} strokeWidth={sw} /> : null}
-      {(X?.words ?? []).map(([v, word], k) => { const p = s.px(v), a = near(p, x, x + w, X!.free) * clamp(t * 3 - 1.4), align = p < x + 60 ? "l" : p > x + w - 60 ? "r" : "c"; return a > 0 ? <g key={`x${k}`}><path d={`M${n2(p)} ${yb}v${X!.side === "high" ? -14 : 14}`} stroke={c} strokeWidth={sw} opacity={a} />{put(word, align === "c" ? p : align === "l" ? Math.max(p, x) : Math.min(p, x + w), X!.side === "high" ? yb - 30 : yb + 30 + cap, align, a, `w${k}`)}</g> : null; })}
-      {(Y?.words ?? []).map(([v, word], k) => { const p = s.py(v), a = near(p, y, y + h, Y!.free) * clamp(t * 3 - 1.4), high = Y!.side === "high"; return a > 0 ? <g key={`y${k}`}>{Y!.rules ? <path d={`M${x} ${n2(p)}H${x + w * t}`} stroke={c} strokeWidth={sw * 0.6} opacity={a * 0.45} /> : <path d={`M${high ? x + w : x} ${n2(p)}h${high ? -14 : 14}`} stroke={c} strokeWidth={sw} opacity={a} />}{put(word, high ? x + w - (Y!.rules ? 0 : 26) : x + (Y!.rules ? 0 : 26), Y!.rules ? p - 16 : p + cap / 2, high ? "r" : "l", a, `v${k}`)}</g> : null; })}
+      {part !== "back" && X && X.line !== false ? <path d={`M${x} ${yb}H${x + w * t}`} stroke={c} strokeWidth={sw} /> : null}
+      {part !== "back" && Y && Y.line !== false && !Y.rules ? <path d={`M${x} ${y + h + (X ? sw / 2 : 0)}V${y + h - h * t}`} stroke={c} strokeWidth={sw} /> : null}
+      {(part === "front" ? [] : X?.words ?? []).map(([v, word, life], k) => { const p = s.px(v), a = near(p, x, x + w, X!.free) * clamp(t * 3 - 1.4) * show(life), align = p < x + 60 ? "l" : p > x + w - 60 ? "r" : "c"; return a > 0 ? <g key={`x${k}`}><path d={`M${n2(p)} ${yb}v${X!.side === "high" ? -14 : 14}`} stroke={c} strokeWidth={sw} opacity={a} />{put(word, align === "c" ? p : align === "l" ? Math.max(p, x) : Math.min(p, x + w), X!.side === "high" ? yb - 30 : yb + 30 + cap, align, a, `w${k}`)}</g> : null; })}
+      {(part === "front" ? [] : Y?.words ?? []).map(([v, word, life], k) => { const p = s.py(v), a = near(p, y, y + h, Y!.free) * clamp(t * 3 - 1.4) * show(life), high = Y!.side === "high"; return a > 0 ? <g key={`y${k}`}>{Y!.rules ? <path d={`M${x} ${n2(p)}H${x + w * t}`} stroke={c} strokeWidth={sw * 0.6} opacity={a * 0.45} /> : <path d={`M${high ? x + w : x} ${n2(p)}h${high ? -14 : 14}`} stroke={c} strokeWidth={sw} opacity={a} />}{put(word, high ? x + w - (Y!.rules ? 0 : 26) : x + (Y!.rules ? 0 : 26), Y!.rules ? p - 16 : p + cap / 2, high ? "r" : "l", a, `v${k}`)}</g> : null; })}
     </g>
   );
 };
@@ -119,14 +121,14 @@ export const Words: FC<P & { s: Say }> = ({ film, f, s }) => {
     return <>{p.clip ? <clipPath id={`${id}b`}><rect x={p.clip[0]} y={p.clip[1]} width={p.clip[2]} height={p.clip[3]} /></clipPath> : null}<g clipPath={p.clip ? `url(#${id}b)` : undefined}><g transform={s.rot ? `rotate(${s.rot} ${n2(p.x)} ${n2(p.y)})` : undefined}>{rows}</g></g></>;
   };
   const c = tintAt(film, s, f), over = s.flip && ((film.lines ?? []).some((l) => l.name === s.flip!.by) ? areaPath(film, f, s.flip.by) : barAt(film, f, s.flip.by).seen ? barPath(film, f, s.flip.by) : "");
+  const [ax, ay, bx, by] = over ? inkBox(film, f, s) : [0, 0, 0, 0];   // the shape is painted again only under the word itself
   return (
     <g opacity={life.out}>
       <g>{body((w) => (s.hi?.[w] ? colorOf(film, s.hi[w]) : c))}</g>
-      {over ? <><clipPath id={`${id}f`}><path d={over} /></clipPath><g clipPath={`url(#${id}f)`}><path d={over} fill={(film.lines ?? []).some((l) => l.name === s.flip!.by) ? colorOf(film, lineOf(film, s.flip!.by).area) : tintAt(film, (film.bars ?? []).find((b) => b.name === s.flip!.by)!, f, "quiet")} />{<Again>{body(() => colorOf(film, s.flip!.color))}</Again>}</g></> : null}
+      {over ? <><clipPath id={`${id}g`}><rect x={ax - 3} y={ay - 3} width={bx - ax + 6} height={by - ay + 6} /></clipPath><clipPath id={`${id}f`}><path d={over} clipPath={`url(#${id}g)`} /></clipPath><g clipPath={`url(#${id}f)`}><path d={over} fill={(film.lines ?? []).some((l) => l.name === s.flip!.by) ? colorOf(film, lineOf(film, s.flip!.by).area) : tintAt(film, (film.bars ?? []).find((b) => b.name === s.flip!.by)!, f, "quiet")} /><g>{body(() => colorOf(film, s.flip!.color))}</g></g></> : null}
     </g>
   );
 };
-const Again: FC<{ children: ReactNode }> = ({ children }) => <g>{children}</g>;
 export const Says: FC<P> = ({ film, f }) => <>{film.says.filter((s) => !s.fixed).map((s, i) => <Words key={i} film={film} f={f} s={s} />)}</>;
 
 const OneNote: FC<P & { n: Note }> = ({ film, f, n }) => {
@@ -166,8 +168,9 @@ export const Chart: FC<P & { children?: ReactNode; behind?: ReactNode }> = ({ fi
     <Marks film={film} f={f} behind />
     <Areas film={film} f={f} />
     <Ranges film={film} f={f} />
+    <Axis film={film} f={f} part="back" />
     <Bars film={film} f={f} />
-    <Axis film={film} f={f} />
+    <Axis film={film} f={f} part="front" />
     <Dots film={film} f={f} />
     <Lines film={film} f={f} />
     <Bars film={film} f={f} over />
