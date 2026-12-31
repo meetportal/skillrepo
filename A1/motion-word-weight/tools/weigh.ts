@@ -121,6 +121,8 @@ for (const w of words) {
   const more = runs.filter((r) => r !== best && r[1] - r[0] >= 12).sort((a, b) => a[0] - b[0]);
   if (more.length) also.push(`${w.say!.replace(/\n/g, " ")}: ${more.map((r) => `${r[0]} to ${r[1]}`).join(", ")}`);
   texts.push({ say: w.say!.replace(/\n/g, " "), in: best[0], out: best[1], size: Math.round(size), box: screenBox(w.id, mid), body: w.id, ...(w.set ? { set: true } : {}) });
+  const box = screenBox(w.id, mid);
+  if (!w.set && (box[0]! < 70 || box[2]! > 1010 || box[1]! < 270 || box[3]! > 1300)) notes.push(`"${w.say!.replace(/\n/g, " ")}" is outside the reading area (x 70 to 1010, y 270 to 1300) on ${mid}: ${box.join(", ")}; flow_check will refuse it`);
   const col = "kind" in w ? colorOf(film, w.color, film.look.support) : bodyColor(film, w, mid), c = contrast(col, groundAt(film, mid));
   if (c < 3 && !w.set) faults.push(`"${w.say}" on the ground has a contrast of ${c.toFixed(1)}, needs 3`);
 }

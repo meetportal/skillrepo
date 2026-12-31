@@ -80,7 +80,7 @@ Use each once. The signature needs one of the first five.
 | Floats, the other stays down | light and heavy | 60 | `weight: 0.4`, pool act `level`, `under` |
 | The level drains, a base is there | what really carries it | 40 | pool act `level`, body with `in` |
 | Ledge gives way under it | the ground is gone | 20 | ledge act `free`, `spin` |
-| Letters fall one by one and stand | built, day by day | 5 apart | `letters: { each: 5 }` |
+| Letters fall one by one and stand | built, day by day | 5 apart | `letters: { each: 5 }`; letters of different `load` are bodies of their own |
 | Word breaks where it lands | fragile, reputation | 20 | act `break` |
 | Hop into the bin, lid shuts | finished with | lid 7, hop 34 | bin, `fly` with `turns`, act `lid` |
 | Rolls into the bowl | collected | 30 to 45 | `disc`, bowl |
@@ -144,7 +144,7 @@ tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>  
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
 .venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4      # needs both
 ffmpeg -y -i out/v4/<NN>_draft.mp4 -i out/v4/<NN>_mix.wav -c:v copy -c:a aac out/v4/<NN>_listen.mp4      # draft with sound
-ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=170:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg
+ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=170:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg     # ten seconds: -t 10 and tile=10x6
 ```
 Exit code 1 of a check means a line that starts with FAULT. After every change of `film.ts` run `weigh.ts` again; the render refuses an old `motion.json`.
 
@@ -166,7 +166,7 @@ export const film: Film = {
   bed: [{ from: 0, to: 300, chord: ["D2", "A2", "F3"], db: -46 }], sounds: [{ f: 118, s: "creak", len: 20, db: -24 }], rest_from: 200,
 };
 ```
-**Bodies.** `say`, `disc: r` or `block: [w, h]`; `size`, or `width` alone (size follows), or both (`archivo`: the width axis follows). `\n` needs `width`: every line is set to it. `on: "id"` puts it exactly on a body or support as that lies on frame 0; if the thing under it moves or arrives later, give `y`. What stands on nothing on frame 0 hangs still until its first act. `solid: "box"` for all that slides or stacks: true outlines catch on each other. `grip` 0 ice to 1 rubber (0.55), `bounce` (0.04; up to 0.3 for small things, a slab stays at 0.04), `layer` (different layers pass each other), `through: ["id"]` (passes in front of these supports), `in`, `set: true` (no reading text: not checked).
+**Bodies.** `say`, `disc: r` or `block: [w, h]`; `size`, or `width` alone (size follows), or both (`archivo`: the width axis follows, about 0.75 to 1.3 of the normal width; a FAULT names the range). `\n` needs `width`: every line is set to it. `on: "id"` puts it exactly on a body or support as that lies on frame 0; if the thing under it moves or arrives later, give `y`. What stands on nothing on frame 0 hangs still until its first act. `solid: "box"` for all that slides or stacks: true outlines catch on each other. `grip` 0 ice to 1 rubber (0.55), `bounce` (0.04; up to 0.3 for small things, a slab stays at 0.04), `layer` (different layers pass each other), `through: ["id"]` (passes in front of these supports), `in`, `set: true` (no reading text: not checked).
 **Heavy.** `weight` is the material: a word twice as large is four times as heavy at the same `weight`. `load: 3` instead sets the whole, whatever the size; 1 is a word of 400 by 100 px. `weigh.ts` prints the load of every body and every turn of a beam (frame: degrees, plus is right side down).
 **Colours** are names of `look` or hex.
 
@@ -206,6 +206,7 @@ const [x, y, rot] = poseOf(motion, "work", f);                                  
 - `weigh.ts` prints how far each `rest` had to be corrected. Under 26 px and 4 degrees nobody sees it. More is a FAULT: move the start, not the rest.
 - **A beam will not shed its load.** Friction holds up to about `atan(sqrt(grip * 0.75))`: 0.05 slides at 11 degrees, 0.3 at 25, 0.7 at 36. Lower `grip` on the frame it should go, set `stiff` near 0, open `limit`.
 - **A beam shall come level.** Load times distance from the post, equal on both sides; trim one `load` by the tilt that `weigh.ts` prints. `limit: 9`, `calm: 0.9`, `grip: 0.9`, `solid: "box"` keep the words on it (starter).
+- **What lands on a tilted beam slides** 20 to 50 px downhill. Let it, and give the `rest` the place where the report says it lies, or let the beam come level before the next one lands. `stiff` 0.15 tips to the limit under a small difference, 0.5 only a few degrees, 1.2 hardly.
 - **It comes too early or late.** Shift the act that lets it go by the difference in the report. Falls add up: fix the first contact first, later ones move with it.
 - **Two cords of one word** get the same `pay` on frames at most 3 apart, or it swings.
 - **Everything hops when something heavy lands.** `limit: 0.5` until then, beam `weight: 5`.

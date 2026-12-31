@@ -144,7 +144,7 @@ export const styleOf = (film: Film, b: Wordish): Style => {
   let lo = 75, hi = 125;
   for (let i = 0; i < 18; i++) { const m = (lo + hi) / 2; if (w({ ...st, wdth: m }) < b.width) lo = m; else hi = m; }
   const got = w({ ...st, wdth: lo });
-  if (Math.abs(got - b.width) > 2) throw new Error(`"${b.say}" at size ${b.size} cannot be ${b.width} wide (${Math.round(got)} is the nearest); change size, or leave size out`);
+  if (Math.abs(got - b.width) > 2) throw new Error(`"${b.say}" at size ${b.size} cannot be ${b.width} wide: between ${Math.round(w({ ...st, wdth: 75 }))} and ${Math.round(w({ ...st, wdth: 125 }))} is possible${film.look.font === "archivo" ? "" : " (only archivo has a width axis)"}; change size, or leave size out`);
   return { ...st, wdth: lo };
 };
 const boxed = (s: Shape, air: number): Shape => ({ ...s, polys: [[[s.x0, s.base - s.cap - air], [s.x1, s.base - s.cap - air], [s.x1, s.base], [s.x0, s.base]]] });
