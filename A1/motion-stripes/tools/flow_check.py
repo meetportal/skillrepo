@@ -39,7 +39,7 @@ if not short and not 540 <= film["frames"] <= 840:
 g = film["grounds"]
 for (a, f0), (b, f1) in zip(g, g[1:]):
     if f1 - f0 < 45:
-        bad.append(f"ground changes at {f0} and {f1}, closer than 45 frames")
+        note.append(f"the ruling colour changes at {f0} and {f1}: look whether it reads as one move")
 gaps = np.diff([x["in"] for x in film["texts"]])
 if len(gaps) >= 3 and gaps.std() < 6:
     note.append("texts arrive at an even beat: vary it")

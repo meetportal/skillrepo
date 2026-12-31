@@ -51,7 +51,7 @@ const SayIn: FC<{ film: Film; p: PlacedSay; f: number; ink: string; id: string; 
     return <>{shape}{l.line.glyphs.map((g, k) => { const c = (g.x0 + g.x1) / 2; return <g key={k} transform={set(l.x + c - mid)}><path d={g.d} transform={`translate(${g.x - c} ${cap})`} fill={colorOf(film, ink)} /></g>; })}</>;
   }
   return (
-    <g transform={`translate(${p.at[0].toFixed(3)} ${p.at[1].toFixed(3)})${p.rot ? ` rotate(${p.rot.toFixed(4)})` : ""}${p.scale !== 1 ? ` scale(${p.scale})` : ""}`}>
+    <g transform={`translate(${p.at[0].toFixed(3)} ${p.at[1].toFixed(3)})${p.rot ? ` rotate(${p.rot.toFixed(4)})` : ""}${p.scale !== 1 || p.press !== 1 ? ` scale(${p.scale * p.press} ${p.scale})` : ""}`}>
       {plate ? <rect x={plate[0]} y={plate[1]} width={plate[2] - plate[0]} height={plate[3] - plate[1]} rx={r} fill={colorOf(film, name(q.plate!.color))} /> : null}
       <Glyphs film={film} p={p} f={f} ink={colorOf(film, ink)} id={id} name={name} />
     </g>
@@ -72,13 +72,19 @@ const ActView: FC<{ film: Film; name: string; f: number; uid: string }> = ({ fil
   const st = solve(film, name, f), key = uid + name;
   const live = (q: Say | Mark) => f >= (q.in ?? 0) && f < (q.out ?? Infinity) && (q.act === "*" || actFor(film, q) === name);
   const says = (film.says ?? []).filter(live).map((q) => place(film, q.act === "*" ? { ...q, act: name } : q, f)), marks = (film.marks ?? []).filter(live);
-  const inside = (r: Region, on: string | undefined, below: boolean | undefined) => (on ? r.id === on : !(r.kind === "sheet" && below));
+  const inside = (r: Region, on: string | undefined, below: boolean | undefined) => (on ? r.id === on : r.kind === "run" || (r.kind === "sheet" && !below));
+  // what stands on the frame is drawn once for each ink, cut by all bands of that ink together: no seam inside a letter
+  const free = (ink: string, tag: string, map: (c: string) => string) => <>
+    {marks.filter((m) => !m.on).map((m, i) => <MarkIn key={"m" + i} film={film} m={m} f={f} ink={ink} st={st} name={map} />)}
+    {says.filter((p) => !(p.say.fill ?? p.say.on)).map((p, i) => <SayIn key={"s" + i} film={film} p={p} f={f} ink={p.say.color ? map(p.say.color) : ink} id={`${tag}-${i}`} name={map} />)}
+  </>;
   const words = (r: Region, tag: string, map: (c: string) => string) => <>
     {marks.filter((m) => inside(r, m.on, m.below)).map((m, i) => <MarkIn key={"m" + i} film={film} m={m} f={f} ink={map(r.ink)} st={st} name={map} />)}
     {says.filter((p) => inside(r, p.say.fill ?? p.say.on, p.say.below) && (r.kind === "run" || hits(p, r))).map((p, i) => <SayIn key={"s" + i} film={film} p={p} f={f} ink={map(p.say.color ?? r.ink)} id={`${tag}-${i}`} name={map} />)}
   </>;
   const flat = (tag: string, map: (c: string) => string) => <>
     {st.fills.map((q, i) => <g key={"f" + i}>{q.blend ? <><defs><linearGradient id={`${tag}-g${i}`} gradientUnits="userSpaceOnUse" x1={q.blend.p0[0]} y1={q.blend.p0[1]} x2={q.blend.p1[0]} y2={q.blend.p1[1]} spreadMethod="pad">{q.blend.colors.map((c, k, a) => <stop key={k} offset={k / Math.max(1, a.length - 1)} stopColor={c} />)}</linearGradient></defs><path d={q.path} fill={`url(#${tag}-g${i})`} /></> : <path d={q.path} fill={colorOf(film, map(q.color))} />}</g>)}
+    {shared(st).map(({ ink, path }, i) => <g key={"k" + i}><clipPath id={`${tag}-k${i}`}><path d={path} /></clipPath><g clipPath={`url(#${tag}-k${i})`}>{free(map(ink), `${tag}-f${i}`, map)}</g></g>)}
     {st.regions.filter((r) => r.kind !== "sheet").map((r, i) => <g key={"r" + i}><clipPath id={`${tag}-c${i}`}><path d={r.path} /></clipPath>{r.kind === "run" ? <path d={r.path} fill={colorOf(film, map(r.color))} /> : null}<g clipPath={`url(#${tag}-c${i})`}>{words(r, `${tag}-${i}`, map)}</g></g>)}
   </>;
   return <>
@@ -89,6 +95,7 @@ const ActView: FC<{ film: Film; name: string; f: number; uid: string }> = ({ fil
     </g></g>)}
   </>;
 };
+const shared = (st: State) => { const m = new Map<string, string>(); for (const r of st.regions) if (r.kind === "band" || r.kind === "under") m.set(r.ink, (m.get(r.ink) ?? "") + r.path); return [...m].map(([ink, path]) => ({ ink, path })); };
 const hits = (p: PlacedSay, r: Region) => { const m = p.size * 1.3 + (p.plate ? Math.hypot(p.plate[2] - p.plate[0], p.plate[3] - p.plate[1]) : 0); return p.box[0] - m < r.box[2] && p.box[2] + m > r.box[0] && p.box[1] - m < r.box[3] && p.box[3] + m > r.box[1]; };
 
 /** The whole film out of its data. Children lie on top, in frame pixels. */
@@ -97,18 +104,18 @@ export const Stripes: FC<{ film: Film; f: number; children?: ReactNode }> = ({ f
   let body: ReactNode;
   if (!now.blind) body = <ActView film={film} name={now.act} f={f} uid={uid} />;
   else {
-    const b = now.blind, level = b.axis === "h", W = level ? FH : FW, step = W / b.n, dark = colorOf(film, b.gap ?? film.look.gap ?? Object.keys(film.look.colors)[0]!), deep = film.look.shade ?? 0.2;
+    const b = now.blind, level = b.axis === "h", W = level ? FH : FW, step = W / b.n, dark = colorOf(film, b.gap ?? film.look.gap ?? Object.keys(film.look.colors)[0]!), tone = colorOf(film, film.look.gap ?? Object.keys(film.look.colors)[0]!), deep = film.look.shade ?? 0.2;
     body = <>
       <rect width={FW} height={FH} fill={dark} />
       <defs><g id={uid + "A"}><ActView film={film} name={now.act} f={f} uid={uid + "a"} /></g><g id={uid + "B"}><ActView film={film} name={now.back!} f={f} uid={uid + "b"} /></g>
         {Array.from({ length: b.n }, (_, i) => <clipPath key={i} id={`${uid}s${i}`}>{level ? <rect x={0} y={i * step} width={FW} height={step} /> : <rect x={i * step} y={0} width={step} height={FH} />}</clipPath>)}</defs>
       {Array.from({ length: b.n }, (_, i) => {
-        const t = slatAt(b, i, f), a = clamp(t) * Math.PI, c = Math.abs(Math.cos(a)), m = (i + 0.5) * step;
+        const t = b.slats && !b.slats.includes(i) ? 0 : slatAt(b, i, f), a = clamp(t) * Math.PI, c = Math.abs(Math.cos(a)), m = (i + 0.5) * step;
         if (c < 0.004) return null;
         // half a pixel of overlap when the slats lie flat, so no seam shows
         const over = c > 0.9995 ? 1.0008 : c;
         return <g key={i} transform={level ? `translate(0 ${m}) scale(1 ${over}) translate(0 ${-m})` : `translate(${m} 0) scale(${over} 1) translate(${-m} 0)`}>
-          <g clipPath={`url(#${uid}s${i})`}><use href={`#${uid}${t < 0.5 ? "A" : "B"}`} /><rect width={FW} height={FH} fill={dark} opacity={deep * Math.sin(a) * (t < 0.5 ? 1 : 0.7)} /></g>
+          <g clipPath={`url(#${uid}s${i})`}><use href={`#${uid}${t < 0.5 ? "A" : "B"}`} /><rect width={FW} height={FH} fill={tone} opacity={deep * Math.sin(a) * (t < 0.5 ? 1 : 0.7)} /></g>
         </g>;
       })}
     </>;

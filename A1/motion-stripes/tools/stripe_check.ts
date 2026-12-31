@@ -14,7 +14,7 @@ const SLIM = 24;   // px: slimmest band at rest (found by tools/flicker_test.py)
 // words of the file itself
 const keys = (o: object, ok: string[], where: string) => { for (const k of Object.keys(o)) if (!ok.includes(k)) once(bad, `${where}: "${k}" is not a name the kit knows; it knows ${ok.join(" ")}`); };
 for (const q of film.says ?? []) {
-  keys(q, "say x y size align in out act on side fill pad how leave words color inks rot lead font wght wdth track pairs keys ride plate below set last".split(" "), `say "${q.say}"`);
+  keys(q, "say x y size align in out act on side fill pad squeeze wide how leave words color inks rot lead font wght wdth track pairs keys ride plate below set last".split(" "), `say "${q.say}"`);
   if (q.how && !["rise", "drop", "cut", "wipe", "edge", "stems"].includes(q.how)) bad.push(`say "${q.say}": how "${q.how}" does not exist; there are rise drop cut wipe edge stems`);
   if (typeof q.in !== "number") bad.push(`say "${q.say}" needs in: <frame>`);
   if (q.out !== undefined && q.out <= q.in) bad.push(`say "${q.say}": out ${q.out} is not after in ${q.in}`);
@@ -38,10 +38,11 @@ for (const b of film.blinds ?? []) {
 for (const a of film.blinds ?? []) for (const b of film.blinds ?? []) if (b.at > a.at && b.at < a.at + blindLen(a)) bad.push(`blind at ${b.at} starts before the one at ${a.at} is finished (${a.at + blindLen(a)})`);
 
 // frame by frame
-const seen = new Map<Say, { n: number; first: number; last: number; box: number[]; size: number; low: number; cut: number }>();
+const seen = new Map<Say, { n: number; first: number; last: number; box: number[]; now: number[]; size: number; low: number; cut: number }>();
 let was: { act: string; bands: BandAt[] } | undefined;
 const slim = new Set<string>();
 const ground: [string, number][] = [];
+let hue = "", since = 0;
 for (let f = 0; f < N; f++) {
   const now = showing(film, f), name = now.act, st = solve(film, name, f);
   const sum = st.bands.reduce((s, b) => s + b.w, 0);
@@ -63,7 +64,10 @@ for (let f = 0; f < N; f++) {
     const area: Record<string, number> = {};
     for (const r of st.regions) if (r.color) { const [x0, y0, x1, y1] = r.box, a = Math.max(0, Math.min(FW, x1) - Math.max(0, x0)) * Math.max(0, Math.min(FH, y1) - Math.max(0, y0)); area[r.color] = (area[r.color] ?? 0) + a; }
     const top = Object.entries(area).sort((a, b) => b[1] - a[1])[0];
-    if (top && top[1] > FW * FH * 0.55 && ground[ground.length - 1]?.[0] !== film.look.colors[top[0]]) ground.push([film.look.colors[top[0]]!, f]);
+    const lead = top && top[1] > FW * FH * 0.55 ? film.look.colors[top[0]]! : "";
+    if (lead !== hue) { hue = lead; since = f; }
+    // a colour is the ground when it rules for twelve frames
+    if (hue && f - since === 12 && ground[ground.length - 1]?.[0] !== hue) ground.push([hue, since]);
   }
   for (const q of film.says ?? []) {
     if (f < q.in || f >= (q.out ?? N)) continue;
@@ -83,10 +87,10 @@ for (let f = 0; f < N; f++) {
       if ((w * h) / size > 0.04 && r.color && q.how !== "stems") low = Math.min(low, q.plate ? contrast(colorOf(film, q.plate.color), colorOf(film, q.color ?? film.look.on[q.plate.color]!)) : contrast(colorOf(film, r.color), colorOf(film, q.color ?? r.ink)));
     }
     if (!id) { const w = Math.min(FW, area[2]) - Math.max(0, area[0]), h = Math.min(FH, area[3]) - Math.max(0, area[1]); shown = Math.max(0, (w * h) / size); }
-    const readable = shown > 0.985 && p.size * z > 30, s = seen.get(q);
-    if (!readable) { if (!s) seen.set(q, { n: 0, first: -1, last: -1, box, size: p.size * z, low, cut: shown }); continue; }
-    if (!s || s.n === 0) seen.set(q, { n: 1, first: f, last: f, box, size: p.size * z, low, cut: 1 });
-    else { s.n++; s.last = f; s.low = Math.min(s.low, low); if (Math.abs(box[0]! - s.box[0]!) + Math.abs(box[2]! - s.box[2]!) > 0) { s.box = box; s.size = p.size * z; } }
+    const readable = shown > 0.985 && p.size * z > 30 && p.press > 0.5, s = seen.get(q);
+    if (!readable) { if (!s) seen.set(q, { n: 0, first: -1, last: -1, box, now: box, size: p.size * z, low, cut: shown }); continue; }
+    if (!s || s.n === 0) seen.set(q, { n: 1, first: f, last: f, box, now: box, size: p.size * z, low, cut: 1 });
+    else { s.n++; s.last = f; s.low = Math.min(s.low, low); const far = Math.max(...box.map((v, i) => Math.abs(v - s.now[i]!))); s.now = box; if (far < 3) { s.box = box; s.size = p.size * z; } }
   }
 }
 const texts: object[] = [];

@@ -1,5 +1,5 @@
 import { CURVES, Curve, mix } from "./ease";
-import { Line, Stem, Style, layout, startX, widen } from "./type";
+import { Line, Stem, Style, layout, startX, widen, inkWidth } from "./type";
 
 export const FW = 1080, FH = 1920;
 export type P2 = [number, number];
@@ -19,7 +19,7 @@ export type Turn = { at: number; to: number; len?: number; curve?: Curve };
 export type Span = { band: string; at: number; from: number; to: number; len?: number; curve?: Curve };
 export type Shift = { band: string | string[]; at: number; by: number; len?: number; curve?: Curve; stagger?: number };
 export type Act = { name: string; axis?: "v" | "h"; bands: Band[]; keys: LayoutKey[]; turns?: Turn[]; spans?: Span[]; shifts?: Shift[]; /** for reading only */ at?: number };
-export type Blind = { at: number; to?: string; n?: number; len?: number; stagger?: number; from?: "l" | "r" | "c" | "edges"; axis?: "v" | "h"; gap?: Ink; /** opens only so far (0 to 0.9), waits `hold` frames and shuts again */ peek?: number; hold?: number; /** no slats, a hard cut */ cut?: boolean };
+export type Blind = { at: number; to?: string; n?: number; len?: number; stagger?: number; from?: "l" | "r" | "c" | "edges"; axis?: "v" | "h"; gap?: Ink; /** opens only so far (0 to 0.9), waits `hold` frames and shuts again */ peek?: number; hold?: number; /** only these slats turn, counted from 0; for a peek */ slats?: number[]; /** no slats, a hard cut */ cut?: boolean };
 export type Move = { at: number; x?: number; y?: number; s?: number; rot?: number; ride?: number; w?: number; h?: number; r?: number; len?: number; curve?: Curve };
 export type Sheet = { id: string; color?: Ink; swap?: Record<Ink, Ink>; act?: string; keys: Move[] };
 export type Run = { id: string; color: Ink; w: number; pts: P2[]; r?: number; act?: string; keys: { at: number; head?: number; tail?: number; len?: number; curve?: Curve }[] };
@@ -31,7 +31,7 @@ export type Say = {
   /** a band, a sheet or a run. Without it the word stands on the frame and changes ink at every edge */
   on?: string; side?: "start" | "mid" | "end";
   /** the word fills this band: its letters get wider and narrower with it */
-  fill?: string; pad?: number;
+  fill?: string; pad?: number; /** when the band is narrower than the narrowest letters, they are pressed flat instead of cut */ squeeze?: boolean; /** in a row: how wide the word is to be, by the width of its letters */ wide?: number;
   how?: "rise" | "drop" | "cut" | "wipe" | "edge" | "stems"; leave?: "rise" | "drop" | "cut" | "wipe";
   words?: number[]; color?: Ink; /** another ink for single letters: { l: "sky" } */ inks?: Record<string, Ink>; rot?: number; lead?: number;
   font?: string; wght?: number; wdth?: number; track?: number; pairs?: Record<string, number>;
@@ -259,7 +259,7 @@ export type PlacedSay = {
   /** placement of the block: glyphs are drawn at 0,0 and moved here */
   at: P2; rot: number; scale: number; size: number;
   /** ink box in frame pixels, without rotation */
-  box: [number, number, number, number]; plate?: [number, number, number, number]; ride?: { rail: Rail; s: number }; fits: boolean;
+  box: [number, number, number, number]; plate?: [number, number, number, number]; /** pressed: scale in x only */ press: number; ride?: { rail: Rail; s: number }; fits: boolean;
 };
 export const styleOf = (film: Film, q: Say, size: number, wdth?: number): Style => ({ size, font: q.font ?? film.look.font ?? "archivo", wght: q.wght ?? film.look.wght ?? 800, wdth: wdth ?? q.wdth ?? film.look.wdth ?? 100, track: q.track ?? film.look.track ?? -0.02, pairs: { ...film.look.pairs, ...q.pairs } });
 
@@ -268,13 +268,17 @@ export const place = (film: Film, q: Say, f: number): PlacedSay => {
   const act = actFor(film, q), st = solve(film, act, f), level = st.act.axis === "h", id = q.fill ?? q.on;
   const band = id ? st.bands.find((b) => b.id === id) : undefined, run = film.runs?.find((r) => r.id === q.on), sheet = id && !band ? st.regions.find((r) => r.id === id && r.kind === "sheet") : undefined;
   if (id && !band && !run && !(film.sheets ?? []).some((s) => s.id === id)) throw new Error(`"${q.say}": no band, sheet or run called "${id}" in act "${act}"`);
-  let size = q.size ?? 100, wdth: number | undefined, fits = true;
-  const text = q.say.split("\n"), pad = q.pad ?? 50;
+  let size = q.size ?? 100, wdth: number | undefined, fits = true, press = 1;
+  const text = q.say.split("\n"), pad = Math.min(q.pad ?? 50, (band?.w ?? 1e4) * 0.16);   // a slim band keeps its proportions
   if (q.fill && band) {
-    if (level) size = Math.max(1, (band.w - 2 * pad) / (layout("H", styleOf(film, q, 1000)).cap / 1000));
+    if (level) {
+      size = Math.max(1, (band.w - 2 * pad) / (layout("H", styleOf(film, q, 1000)).cap / 1000));
+      if (q.wide) { const got = widen(text[0]!, q.wide, styleOf(film, q, size)); wdth = got.wdth; fits = got.ok; }
+    }
     else {
       const long = text.reduce((a, b) => (layout(a, styleOf(film, q, 100)).width > layout(b, styleOf(film, q, 100)).width ? a : b));
       const got = widen(long, Math.max(1, band.w - 2 * pad), styleOf(film, q, size)); wdth = got.wdth; fits = got.ok;
+      if (q.squeeze && !got.ok) press = Math.min(1, Math.max(1, band.w - 2 * pad) / inkWidth(long, styleOf(film, q, size, got.wdth)));
     }
   }
   const style = styleOf(film, q, size, wdth), align = q.align ?? (q.fill || q.side === "mid" || q.ride !== undefined || q.plate ? "c" : q.side === "end" ? "r" : "l");
@@ -306,8 +310,8 @@ export const place = (film: Film, q: Say, f: number): PlacedSay => {
   const x0 = Math.min(...lines.map((l) => l.x + l.line.x0)), x1 = Math.max(...lines.map((l) => l.x + l.line.x1)), y0 = Math.min(...lines.map((l) => l.y + l.line.top)), y1 = Math.max(...lines.map((l) => l.y + l.line.bottom));
   let plate: PlacedSay["plate"];
   if (q.plate) { const h = q.plate.h ?? size * 1.3, w = q.plate.w ?? x1 - x0 + 2 * (q.plate.pad ?? size * 0.35), cy = -lines[0]!.line.cap / 2 + ((lines.length - 1) * lead) / 2; plate = [(x0 + x1) / 2 - w / 2, cy - h / 2, (x0 + x1) / 2 + w / 2, cy + h / 2]; }
-  const quad = ([[x0, y0], [x1, y0], [x1, y1], [x0, y1]] as P2[]).map(([x, y]): P2 => { const a = (rot * Math.PI) / 180; return [at[0] + scale * (x * Math.cos(a) - y * Math.sin(a)), at[1] + scale * (x * Math.sin(a) + y * Math.cos(a))]; });
-  return { say: q, act, lines, at, rot, scale, size: size * scale, box: boxOf(quad), plate, ride, fits };
+  const quad = ([[x0 * press, y0], [x1 * press, y0], [x1 * press, y1], [x0 * press, y1]] as P2[]).map(([x, y]): P2 => { const a = (rot * Math.PI) / 180; return [at[0] + scale * (x * Math.cos(a) - y * Math.sin(a)), at[1] + scale * (x * Math.sin(a) + y * Math.cos(a))]; });
+  return { say: q, act, lines, at, rot, scale, size: size * scale, box: boxOf(quad), plate, press, ride, fits };
 };
 export const lensAt = (film: Film, f: number): [number, number, number] => { let v: [number, number, number] = [FW / 2, FH / 2, 1]; for (const k of film.lens ?? []) if (f >= k.at) { const t = k.len ? curve(k.curve, "hand")(f, k.at, k.len) : 1; v = v.map((a, i) => mix(a, k.v[i]!, t)) as typeof v; } return v; };
 

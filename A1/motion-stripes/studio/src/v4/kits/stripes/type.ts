@@ -122,3 +122,11 @@ export const stems = (text: string, s: Style, x: number, y: number, align: "c" |
   }
   return out;
 };
+/** The dots of i and j in a text, in frame pixels: x, y top left. Set the word with "ı" and let something else become the dot. */
+export const dots = (text: string, s: Style, x: number, y: number, align: "c" | "l" | "r" = "l"): Stem[] => {
+  const l = layout(text, s), at = startX(l, x, align);
+  return l.glyphs.filter((g) => "ij".includes(g.ch)).map((g) => {
+    const part = g.d.split("Z").filter(Boolean).map((d) => { const n = (d.match(/-?[0-9.]+/g) ?? []).map(Number), xs = n.filter((_, i) => i % 2 === 0), ys = n.filter((_, i) => i % 2); return { x: Math.min(...xs), y: Math.min(...ys), r: Math.max(...xs), b: Math.max(...ys) }; }).sort((a, b) => a.y - b.y)[0]!;
+    return { ch: g.ch, i: g.i, x: at + g.x + part.x, y: y + part.y, w: part.r - part.x, h: part.b - part.y };
+  });
+};
