@@ -111,7 +111,7 @@ film.panes.forEach((p: any) => { for (let f = Math.max(0, p.in ?? 0); f < Math.m
 film.panes.forEach((p: any) => { for (let f = Math.max(0, p.in ?? 0); f < Math.min(p.out ?? film.frames, film.frames); f += 2) { const s = K.paneAtFrame(p, f), t = (s.angle * Math.PI) / 180; if (Math.abs(Math.sin(2 * t)) < 0.05 && Math.abs(s.angle) < 80) continue; const start = K.paneAtFrame(p, p.in ?? 0); if (start.w < 1080 || start.h < 1900) break;
   const open = [[0, 0], [1080, 0], [0, 1920], [1080, 1920]].some(([x, y]) => { const X = x! - s.x, Y = y! - s.y; return Math.abs(X * Math.cos(t) + Y * Math.sin(t)) > s.w / 2 || Math.abs(-X * Math.sin(t) + Y * Math.cos(t)) > s.h / 2; });
   if (open && Math.abs(s.x - 540) < 200 && Math.abs(s.y - 960) < 200) { note.push(`pane "${p.name}" shows a corner or a gap at frame ${f}: a pane that turns and must fill the frame needs w: 2320, h: 2320`); break; } } });
-const glass = Array.from({ length: film.frames }, (_, f) => (K.panesAt(film, f).length + K.lensesAt(film, f).length ? 1 : 0)).reduce((a: number, b: number) => a + b, 0) / film.frames;
+const glass = Array.from({ length: film.frames }, (_, f) => (K.panesAt(film, f).some((p: any) => p.power > 0.05 && p.x + p.w / 2 > 0 && p.x - p.w / 2 < 1080 && p.y + p.h / 2 > 0 && p.y - p.h / 2 < 1920) || K.lensesAt(film, f).some((l: any) => l.x + l.r > 0 && l.x - l.r < 1080) ? 1 : 0)).reduce((a: number, b: number) => a + b, 0) / film.frames;
 if (glass < 0.6) note.push(`glass is on screen for only ${Math.round(100 * glass)} percent of the film`);
 // brightness, for strobing
 const grid = [180, 540, 900].flatMap((x) => [300, 620, 940, 1260, 1600].map((y) => [x, y])), h = O.hit();

@@ -41,7 +41,7 @@ It goes with the rib: `far` 40 at `rib` 96 looks like 30 at 72. Forms stand 30 t
 | Thing | Value |
 |---|---|
 | Rib | 72; quiet 84 to 96, nervous 48 to 60, never under 36 |
-| Key word | one or two words, 200 to 440 px, `wght` 640 to 760; six letters fill the width at 270 to 300, nine at 210 to 250; thin letters disappear between the ribs |
+| Key word | one or two words, 200 to 440 px, `wght` 640 to 760; widest size that fits is about 2000 / signs in familjen and gabarito, 1800 / signs in bodoni (seven signs 285 or 255, ten 200 or 180), less with m and w; thin letters disappear between the ribs |
 | Second size | 130 to 210; smallest 62, and only where no pane stands or with `on` |
 | Form | disc `r` 300 to 450 alone, 120 to 150 in a row; `soft` 2 to 6, far ones 60 and up |
 | Light on the ribs | `light` 0.8; over a dark ground 0.5 to 0.7 |
@@ -176,7 +176,7 @@ export const film: Film = {
 };
 ```
 
-**Keys** name only what changes. `at` is the start, `len` the frames (24), `curve`: `hand` (default), `glide` and `soft` (most of the way in the first third), `sag` (past the place and back), `fall` (speeds up, for leaving), `even`, `cut`. In one key all values move together; two keys may overlap; keys stand in order of time. Frames are plain numbers.
+**Keys** name only what changes. `at` is the start, `len` the frames (24), `curve`: `hand` (default), `glide` and `soft` (most of the way in the first third), `sag` (past the place and back), `fall` (speeds up, for leaving), `even`, `cut`. In one key all values move together; two keys may overlap; keys stand in order of time. Frames are plain numbers. Colours are mixed as light: between two hues they pass through a third one, so use a short `len` or `curve: "cut"` for those.
 
 **Panes** `name keys`, and `in out profile hinge still edge tint stain`. Keys: `x y` middle, `w h`, `rib`, `angle` 0 upright 90 lying, `open` 0 to 88, `power` 0 to 1, `light` 0 to 1, `stain`. A full pane is 1130 by 2010, so its edges are off the frame; at `x: 1700` it is gone. One that turns is 2320 by 2320 and gone at `x: 2300`. `profile`: `flute` (default, slices repeat), `reed` (round ribs, from `far` 36 on each slice is turned about), `split` (two flat faces). `hinge` left or right. `tint` (hex) with `stain` 0.1 to 0.4 colours the sheet. The last pane in the list lies on top; panes do not add up. A pane that is an object with edges in the picture needs `stain` 0.35, or nobody sees the sheet. Four panes of four ribs each (`w: 288`, `still: true`) close up to one without a seam.
 
@@ -184,7 +184,7 @@ export const film: Film = {
 
 **Words** `say in out x y size`, and `wght track pairs align lead font color far keys how go slip facet on front last loose tease through side`. x, y is the optical middle (`align: "l"`: x is the left edge); "\n" makes lines, `lead` is their step in sizes. Keys: `x y s far color a`. `how` and `go`: `condense` (default, 12 and 9 frames, out of the glass and back), `cut`, `fade` (7 and 5; for words outside the glass). A word whose `out` is the end of the film stays. `last` is the frame of its last spoken word; `front: true` lies in front of all glass; `loose: true` may run off the frame.
 
-**Through and side**: `through: "eye"` shows a word only inside the lens of that name; put the next finding at least one radius away. `side: { lens: "eye", keep: "left", by: 0 }` shows it only left of the middle of the lens, `by` px moves that border. Two lines on one place with opposite sides are rewritten by the lens as it passes. Both need a word behind the glass (no `on`, no `front`).
+**Through and side**: `through: "eye"` shows a word only inside the lens of that name; put the next finding at least one radius away. `side: { lens: "eye", keep: "left", by: 0 }` shows it only left of the middle of the lens, `by` px moves that border. Two lines on one place with opposite sides are rewritten by the lens as it passes; set both `align: "l"` on the same x, so that shared letters stay. Both need a word behind the glass (no `on`, no `front`).
 
 **Slip** `{ at, from, to, step, len, order, curve }`: px down; `order` left, right, middle, loose. A thing that stands and later falls has two: `[{ at: 0 }, { at: 168, to: 1700, step: 1.5, len: 24 }]`. Give form and word the same one and they fall as one thing. With lying ribs it slides sideways. It needs a pane.
 
