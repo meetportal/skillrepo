@@ -1,7 +1,7 @@
 {
  "id": "264-english-laid-out",
  "frames": 840,
- "rest_from": 732,
+ "rest_from": 726,
  "grounds": [
   [
    "#8C9AF2",
@@ -27,23 +27,23 @@
    "out": 91,
    "box": [
     254,
-    992,
+    989,
     664,
-    1068
+    1066
    ],
    "size": 104
   },
   {
-   "say": "Cold email on one domain",
+   "say": "Cold email, one domain",
    "in": 50,
    "out": 91,
    "box": [
     254,
-    1114,
-    794,
-    1153
+    1112,
+    795,
+    1163
    ],
-   "size": 52
+   "size": 58
   },
   {
    "say": "Spam",
@@ -60,7 +60,7 @@
   {
    "say": "The",
    "in": 308,
-   "out": 367,
+   "out": 362,
    "box": [
     111,
     589,
@@ -72,7 +72,7 @@
   {
    "say": "modern",
    "in": 308,
-   "out": 368,
+   "out": 362,
    "box": [
     100,
     820,
@@ -84,7 +84,7 @@
   {
    "say": "wing",
    "in": 308,
-   "out": 369,
+   "out": 364,
    "box": [
     111,
     1052,
@@ -95,7 +95,7 @@
   },
   {
    "say": "yourbrand.com",
-   "in": 379,
+   "in": 372,
    "out": 487,
    "box": [
     152,
@@ -107,87 +107,75 @@
   },
   {
    "say": "getyourbrand.com",
-   "in": 392,
+   "in": 400,
    "out": 487,
    "box": [
-    106,
-    681,
-    702,
-    749
+    109,
+    697,
+    699,
+    764
+   ],
+   "size": 74
+  },
+  {
+   "say": "tryyourbrand.com",
+   "in": 407,
+   "out": 487,
+   "box": [
+    389,
+    969,
+    963,
+    1035
+   ],
+   "size": 74
+  },
+  {
+   "say": "yourbrand.co",
+   "in": 416,
+   "out": 487,
+   "box": [
+    193,
+    1241,
+    615,
+    1307
+   ],
+   "size": 74
+  },
+  {
+   "say": "Only for cold email",
+   "in": 440,
+   "out": 487,
+   "box": [
+    72,
+    548,
+    632,
+    616
    ],
    "size": 75
   },
   {
-   "say": "tryyourbrand.com",
-   "in": 399,
-   "out": 448,
-   "box": [
-    378,
-    952,
-    974,
-    1021
-   ],
-   "size": 77
-  },
-  {
-   "say": "yourbrand.co",
-   "in": 408,
-   "out": 453,
-   "box": [
-    147,
-    1219,
-    661,
-    1300
-   ],
-   "size": 90
-  },
-  {
-   "say": "tryyourbrand.com",
-   "in": 449,
-   "out": 487,
-   "box": [
-    378,
-    952,
-    974,
-    1021
-   ],
-   "size": 77
-  },
-  {
-   "say": "yourbrand.co",
-   "in": 454,
-   "out": 487,
-   "box": [
-    147,
-    1219,
-    661,
-    1300
-   ],
-   "size": 90
-  },
-  {
    "say": "A reply",
-   "in": 560,
+   "in": 559,
    "out": 601,
    "box": [
     254,
-    1050,
+    1048,
     563,
-    1143
+    1141
    ],
    "size": 108
   },
   {
-   "say": "Cold email, its own domain",
-   "in": 560,
+   "say": "Cold email, own domain",
+   "in": 559,
    "out": 601,
    "box": [
     254,
-    1172,
-    806,
-    1218
+    1170,
+    805,
+    1221
    ],
-   "size": 54
+   "size": 60
   },
   {
    "say": "Please, no touching.",
@@ -204,7 +192,7 @@
   {
    "say": "Please, no touching.",
    "in": 618,
-   "out": 766,
+   "out": 758,
    "box": [
     164,
     898,
@@ -226,32 +214,20 @@
    "size": 252
   },
   {
-   "say": "Start free.",
+   "say": "Start free. Pay only when it works.",
    "in": 696,
    "out": 840,
    "box": [
-    299,
-    514,
-    792,
-    602
+    72,
+    581,
+    1008,
+    643
    ],
-   "size": 118
-  },
-  {
-   "say": "Pay only when it works.",
-   "in": 696,
-   "out": 840,
-   "box": [
-    238,
-    655,
-    848,
-    714
-   ],
-   "size": 66
+   "size": 69
   },
   {
    "say": "mailinfra.co",
-   "in": 732,
+   "in": 726,
    "out": 840,
    "box": [
     320,
@@ -263,7 +239,7 @@
   },
   {
    "say": "Please touch.",
-   "in": 772,
+   "in": 764,
    "out": 840,
    "box": [
     289,
@@ -569,7 +545,7 @@
    "s": "set_paper",
    "note": "D4",
    "db": -20,
-   "pan": -0.08
+   "pan": 0.07
   },
   {
    "f": 170,
@@ -856,60 +832,67 @@
    "db": -26
   },
   {
-   "f": 376,
+   "f": 369,
    "s": "set_stone",
    "note": "C4",
    "db": -19,
    "pan": 0
   },
   {
-   "f": 388,
-   "s": "set_stone",
+   "f": 384,
+   "s": "set_china",
    "note": "D4",
-   "db": -21,
-   "pan": -0.15
+   "db": -19,
+   "pan": 0
   },
   {
    "f": 396,
    "s": "set_stone",
    "note": "D3",
    "db": -21,
-   "pan": 0.15
+   "pan": -0.15
   },
   {
    "f": 404,
    "s": "set_stone",
    "note": "A3",
    "db": -21,
+   "pan": 0.15
+  },
+  {
+   "f": 412,
+   "s": "set_stone",
+   "note": "F3",
+   "db": -21,
    "pan": -0.15
   },
   {
-   "f": 456,
-   "s": "set_paper",
-   "note": "F3",
+   "f": 443,
+   "s": "set_stone",
+   "note": "C4",
    "db": -23,
+   "pan": -0.21
+  },
+  {
+   "f": 448,
+   "s": "set_paper",
+   "note": "D4",
+   "db": -24,
    "pan": 0.38
   },
   {
-   "f": 461,
+   "f": 453,
    "s": "set_paper",
-   "note": "C4",
+   "note": "D3",
    "db": -24,
    "pan": -0.38
   },
   {
-   "f": 466,
+   "f": 458,
    "s": "set_paper",
-   "note": "D4",
+   "note": "A3",
    "db": -23,
    "pan": 0.38
-  },
-  {
-   "f": 475,
-   "s": "set_china",
-   "note": "D3",
-   "db": -19,
-   "pan": 0
   },
   {
    "f": 499,
@@ -937,7 +920,7 @@
   {
    "f": 571,
    "s": "set_stone",
-   "note": "A3",
+   "note": "F3",
    "db": -20,
    "pan": 0
   },
@@ -950,76 +933,76 @@
   {
    "f": 613,
    "s": "set_stone",
-   "note": "F3",
+   "note": "C4",
    "db": -19,
    "pan": 0
   },
   {
    "f": 637,
    "s": "set_paper",
-   "note": "C4",
+   "note": "D4",
    "db": -20,
    "pan": 0
   },
   {
    "f": 642,
    "s": "set_stone",
-   "note": "D4",
+   "note": "D3",
    "db": -23,
    "pan": -0.5
   },
   {
    "f": 649,
    "s": "set_stone",
-   "note": "D3",
+   "note": "A3",
    "db": -22,
    "pan": 0
   },
   {
    "f": 656,
    "s": "set_stone",
-   "note": "A3",
+   "note": "F3",
    "db": -22,
    "pan": 0.5
   },
   {
    "f": 692,
-   "s": "set_paper",
-   "note": "F3",
-   "db": -19,
+   "s": "set_stone",
+   "note": "C4",
+   "db": -21,
    "pan": 0
   },
   {
-   "f": 728,
+   "f": 722,
    "s": "set_stone",
-   "note": "C4",
+   "note": "D4",
    "db": -20,
    "pan": 0
   },
   {
-   "f": 771,
+   "f": 763,
    "s": "air",
    "len": 12,
    "db": -28
   },
   {
-   "f": 777,
+   "f": 769,
    "s": "set_stone",
    "note": "F3",
    "db": -15
   },
   {
-   "f": 802,
+   "f": 792,
    "s": "click",
    "db": -18
   },
   {
-   "f": 805,
+   "f": 795,
    "s": "rim",
    "db": -18
   },
   {
-   "f": 806,
+   "f": 796,
    "s": "slide",
    "len": 7,
    "db": -26

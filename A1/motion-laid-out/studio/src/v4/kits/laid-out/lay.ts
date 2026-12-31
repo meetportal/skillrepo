@@ -66,17 +66,18 @@ export const pack = (ids: string[], opt: Grid & { cols: number; seed?: number; r
   throw new Error("pack: no solution");
 };
 
-/** Puts one thing into a grid lay at a cell; what lies there makes room and as little as possible moves. The grid stays where it is (`still: false` centres it again). More rows are added only when nothing else helps. */
-export const insert = (base: string, id: string, at: { col: number; row: number; span?: Span; cols?: number; still?: boolean }): Lay => (c) => {
+/** Puts one thing into a grid lay at a cell; what lies there makes room and as little as possible moves. The grid stays where it is (`still: false` centres it again). Things in `hold` do not move. More rows are added only when nothing else helps. */
+export const insert = (base: string, id: string, at: { col: number; row: number; span?: Span; cols?: number; still?: boolean; hold?: string[] }): Lay => (c) => {
   const b = c.lay(base); if (b.kind !== "grid") throw new Error(`insert: "${base}" is not a grid lay`);
   const q = c.need(id), sp = at.span ?? q.span, cols = Math.max(at.cols ?? b.cols!, at.col + sp[0]), fixed: At = [at.col, at.row, ...sp];
   const old = b.cells!, over = (p: At, r: At) => p[0] < r[0] + r[2] && r[0] < p[0] + p[2] && p[1] < r[1] + r[3] && r[1] < p[1] + p[3];
   if (old[id]) throw new Error(`insert: "${id}" is already in "${base}"`);
   const far = (k: string) => Math.hypot(old[k]![0] + old[k]![2] / 2 - at.col - sp[0] / 2, old[k]![1] + old[k]![3] / 2 - at.row - sp[1] / 2);
-  const near = [...b.order].sort((x, y) => far(x) - far(y)), hit = near.filter((k) => over(old[k]!, fixed)), rest = near.filter((k) => !hit.includes(k));
+  const near = [...b.order].sort((x, y) => far(x) - far(y)), hit = near.filter((k) => over(old[k]!, fixed)), rest = near.filter((k) => !hit.includes(k) && !at.hold?.includes(k)), firm = near.filter((k) => !hit.includes(k) && at.hold?.includes(k));
+  const stuck = hit.find((k) => at.hold?.includes(k)); if (stuck) throw new Error(`insert: "${stuck}" lies where "${id}" shall go, but it is in hold`);
   let best: { cost: number; cells: Record<string, At>; rows: number } | undefined;
   for (let rows = Math.max(b.rows!, at.row + sp[1]); rows < b.rows! + 8 && !best; rows++) for (let loose = 0; loose <= Math.min(rest.length, 6); loose++) {
-    const free = [...hit, ...rest.slice(0, loose)].sort((x, y) => old[y]![2] * old[y]![3] - old[x]![2] * old[x]![3]), stay = rest.slice(loose), cells: Record<string, At> = { [id]: fixed }; for (const k of stay) cells[k] = old[k]!;
+    const free = [...hit, ...rest.slice(0, loose)].sort((x, y) => old[y]![2] * old[y]![3] - old[x]![2] * old[x]![3]), stay = [...firm, ...rest.slice(loose)], cells: Record<string, At> = { [id]: fixed }; for (const k of stay) cells[k] = old[k]!;
     if (stay.some((k) => old[k]![1] + old[k]![3] > rows)) continue;
     let nodes = 0;
     const go = (i: number, cost: number) => {

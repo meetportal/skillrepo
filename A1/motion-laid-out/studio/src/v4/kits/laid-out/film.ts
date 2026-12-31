@@ -30,6 +30,7 @@ export type Thing = {
   /** false: never laid on its side by the kit */
   turns?: boolean;
   mat?: Mat; quiet?: boolean;
+  /** belongs to this thing: comes at the same time and from the same side, like a label with its jar */ by?: string;
   /** a set piece: may be cut by the frame, is not checked for reading */
   set?: boolean;
   /** frame of the last spoken word that belongs to it, for the reading time */
@@ -148,7 +149,7 @@ const build = (film: Film) => {
   const all = Object.keys(film.things), m = new Map<string, Step[]>(all.map((k) => [k, []])), at: Record<string, Slot | undefined> = {}, dirty = new Set<string>(), offs: Record<string, Record<string, number>> = {};
   const acts = [...film.acts], events = [...acts.map((a) => ({ f: a.at, a })), ...(film.moves ?? []).map((v) => ({ f: v.at, v })), ...(film.sweeps ?? []).map((w) => ({ f: w.at, w }))].sort((x, y) => x.f - y.f);
   for (const e of events) {
-    if ("v" in e && e.v) { const v = e.v, ids = [v.id].flat(); ids.forEach((id, i) => { if (!m.has(id)) throw new Error(`move at ${v.at}: no thing "${id}"`); const s = v.at + i * (v.step ?? 0); m.get(id)!.push({ k: "move", at: s, end: s + (v.len ?? 12), move: v }); if (!v.back) { const o = (offs[id] ??= {}); for (const k of Object.keys(ZERO) as (keyof Off)[]) if (v[k] !== undefined) o[k] = v[k]! - ZERO[k]; if (Object.entries(o).some(([k, q]) => k !== "turn" && Math.abs(q) > 1e-6)) dirty.add(id); else dirty.delete(id); } }); continue; }
+    if ("v" in e && e.v) { const v = e.v, ids = [v.id].flat(); ids.forEach((id, i) => { if (!m.has(id)) throw new Error(`move at ${v.at}: no thing "${id}"`); const s = v.at + i * (v.step ?? 0); m.get(id)!.push({ k: "move", at: s, end: s + (v.len ?? 12), move: v }); if (!v.back) { const o = (offs[id] ??= {}); for (const k of Object.keys(ZERO) as (keyof Off)[]) if (v[k] !== undefined) o[k] = v[k]! - ZERO[k]; if (Object.entries(o).some(([k, q]) => k !== "turn" && Math.abs(k === "rot" ? q - Math.round(q / 360) * 360 : q) > 1e-6)) dirty.add(id); else dirty.delete(id); } }); continue; }
     if ("w" in e && e.w) { const w = e.w; for (const id of w.ids ?? all) if (at[id] || id === w.tool) { m.get(id)!.push({ k: "sweep", at: w.at, end: w.at + (w.len ?? 24), sweep: w }); dirty.add(id); if (w.to === undefined) at[id] = undefined; } if (w.tool && !m.get(w.tool)!.some((s) => s.k === "sweep" && s.sweep === w)) m.get(w.tool)!.push({ k: "sweep", at: w.at, end: w.at + (w.len ?? 24), sweep: w }); continue; }
     const a = (e as { a: Act }).a, l = layOf(film, a.lay), how = a.how ?? "slide", len = a.len ?? LEN[how], step = a.step ?? (how === "fall" ? 3 : how === "cut" ? 0 : 2);
     const same = (p?: Slot, q?: Slot) => !!p && !!q && Math.hypot(p.x - q.x, p.y - q.y) < 0.01 && p.w === q.w && p.h === q.h && p.rot === q.rot;
@@ -158,12 +159,14 @@ const build = (film: Film) => {
     // a new thing comes from the side whose way is free; of free ways the shortest
     const there = [...moved, ...l.order.filter((k) => at[k] && !moved.includes(k))], sideOf = (id: string): Side => { const g = typeof a.from === "object" ? a.from[id] : a.from; if (g && g !== "near") return g; const t = l.slots[id]!, [x0, y0, x1, y1] = viewAt(film, a.at); const ways = (["left", "right", "up", "down"] as Side[]).map((s) => { const flat = s === "left" || s === "right", d = s === "left" ? t.x - x0 : s === "right" ? x1 - t.x : s === "up" ? t.y - y0 : y1 - t.y; const n = l.kind === "heap" ? 0 : there.filter((k) => { const q = l.slots[k]!; return flat ? Math.abs(q.y - t.y) < (q.h + t.h) / 2 - 1 && (s === "left" ? q.x < t.x : q.x > t.x) : Math.abs(q.x - t.x) < (q.w + t.w) / 2 - 1 && (s === "up" ? q.y < t.y : q.y > t.y); }).length; return { s, v: n * 10000 + d }; }); return ways.sort((p, q) => p.v - q.v)[0]!.s; };
     gone.forEach((k, i) => put(k, a.at + (Array.isArray(a.order) || a.order === undefined ? Math.min(i * Math.min(step, 1), 8) : i * Math.min(step, 2)), undefined, false));
-    const sides: Record<string, Side> = {}; news.forEach((k, i) => { sides[k] = sideOf(k); there.push(k); put(k, a.at + room + i * step, l.slots[k], true, sides[k]); });
+    const sides: Record<string, Side> = {}; const own = news.filter((k) => !news.includes(film.things[k]!.by ?? "")), begin: Record<string, number> = {};
+    own.forEach((k, i) => { sides[k] = sideOf(k); begin[k] = a.at + room + i * step; there.push(k); });
+    news.forEach((k) => { const w = film.things[k]!.by; if (!own.includes(k)) { sides[k] = (w && sides[w]) || sideOf(k); begin[k] = (w ? begin[w] : undefined) ?? a.at + room; } put(k, begin[k]!, l.slots[k], true, sides[k]); });
     if (how === "push" && news.length) {
       // each one starts when the newcomer is about to touch it
-      const hits = moved.map((k) => { const p = at[k]!; let first = Infinity; news.forEach((id, i) => { const t = l.slots[id]!, s0 = a.at + i * step, from = edge(film, a.at, t, Math.hypot(t.w, t.h) / 2, sides[id]!); for (let f = s0; f <= s0 + len; f++) { const u = CURVES[a.curve ?? "stop"](f, s0, len), x = mix(from.x, t.x, u), y = mix(from.y, t.y, u); if (Math.abs(x - p.x) < (t.w + p.w) / 2 + l.gap && Math.abs(y - p.y) < (t.h + p.h) / 2 + l.gap) { first = Math.min(first, f); break; } } }); return { k, first }; });
+      const hits = moved.map((k) => { const p = at[k]!; let first = Infinity; news.forEach((id) => { const t = l.slots[id]!, s0 = begin[id]!, from = edge(film, a.at, t, Math.hypot(t.w, t.h) / 2, sides[id]!); for (let f = s0; f <= s0 + len; f++) { const u = CURVES[a.curve ?? "stop"](f, s0, len), x = mix(from.x, t.x, u), y = mix(from.y, t.y, u); if (Math.abs(x - p.x) < (t.w + p.w) / 2 + l.gap && Math.abs(y - p.y) < (t.h + p.h) / 2 + l.gap) { first = Math.min(first, f); break; } } }); return { k, first }; });
       const last = Math.max(a.at, ...hits.map((h) => (h.first === Infinity ? 0 : h.first)));
-      hits.forEach(({ k, first }) => put(k, Math.max(a.at, (first === Infinity ? last + 2 : first) - 1), l.slots[k], false));
+      hits.forEach(({ k, first }) => put(k, Math.max(a.at, (first === Infinity ? last + 2 : first) - 4), l.slots[k], false));
     } else moved.forEach((k, i) => put(k, a.at + i * step, l.slots[k], false));
     for (const k of all) { if (l.slots[k]) { if (!same(at[k], l.slots[k]) || dirty.has(k)) { dirty.delete(k); delete offs[k]; } at[k] = l.slots[k]; } else at[k] = undefined; }
   }
@@ -204,7 +207,7 @@ export const poseOf = (film: Film, id: string, f: number, forLens = false): Pose
     if (how === "stand") { const t = hand(f, e.at, len); b = { ...b, x: mix(b.x, T.x, t), y: mix(b.y, T.y, t), rot: mix(b.rot, near(b.rot, T.rot), t), flat: mix(b.flat, 0, t) }; continue; }
     const t = how === "cut" ? 1 : CURVES[a.curve ?? (how === "place" ? "hand" : "stop")](f, e.at, len), up = how === "place" || how === "drop" ? 200 * Math.sin(Math.PI * Math.pow(lin(f, e.at, e.end), 0.8)) : 0;
     b = { ...b, x: mix(b.x, T.x, t), y: mix(b.y, T.y, t), rot: mix(b.rot, near(b.rot, T.rot), t), s: mix(b.s, T.s, t), flat: mix(b.flat, 1, t), lift: mix(b.lift, 0, t) + up };
-    const n = { ...o }; for (const k of Object.keys(ZERO) as (keyof Off)[]) n[k] = mix(o[k], k === "turn" ? Math.round(o.turn) : ZERO[k], t); o = n;
+    const n = { ...o }; for (const k of Object.keys(ZERO) as (keyof Off)[]) n[k] = mix(o[k], k === "turn" ? Math.round(o.turn) : k === "rot" ? Math.round(o.rot / 360) * 360 : ZERO[k], t); o = n;
   }
   if (forLens) inView = false;
   return { x: b.x + o.x, y: b.y + o.y, rot: b.rot + o.rot, s: b.s * o.s, lift: b.lift + o.lift, flat: clamp(b.flat * o.flat), turn: o.turn, peel: clamp(o.peel), show: b.show };

@@ -1,6 +1,6 @@
 ---
 name: motion-laid-out
-description: Make a calm, exact brand film (1080x1920, 30 fps, 18 to 28 s) in Remotion in which small flat things are laid in perfect order on a plain ground, seen straight from above, and the order tells the story. One comes in and the others make room; a knock breaks the order, a straight edge sweeps it clean, things gather into a word, a sticker is pulled off, a heap is put away. A family of 45 drawn things, words set as pieces on the same grid, equal gaps to the pixel. Use for knolling, flat lay, overhead or top down view, things in a grid, tidy and mess, collection, museum, toolkit, unboxing, packing list, ingredients, desk from above, sorting, making room, domino cards, word made of objects, sticker peel, with a voice or with small table sounds only.
+description: Make a calm, exact brand film (1080x1920, 30 fps, 18 to 28 s) in Remotion in which small flat things are laid in perfect order on a plain ground, seen straight from above, and the order tells the story. One comes in and the others make room; a knock breaks the order, a straight edge sweeps it clean, things gather into a word, a sticker is pulled off, a heap is put away. A family of over fifty drawn things, words set as pieces on the same grid, equal gaps to the pixel. Use for knolling, flat lay, overhead or top down view, things in a grid, tidy and mess, collection, museum, toolkit, unboxing, packing list, ingredients, desk from above, sorting, making room, domino cards, word made of objects, sticker peel, with a voice or with small table sounds only.
 ---
 
 # motion-laid-out
@@ -28,7 +28,7 @@ Examples: `reels/264-english-laid-out` (a museum with two rooms: the heap, and a
 | Thing | Value |
 |---|---|
 | Cell and gap | 120 and 16 (7 columns = 936 px) or 100 and 20 (7 = 820). Gap 0.13 to 0.2 of the cell |
-| Things at once | 10 to 25 of many kinds; a heap of one kind may have 28; a picture of 1 to 3 every five seconds |
+| Things at once | up to 25 of many kinds; a heap of one kind may have 35; a picture of only 1 to 4 every five seconds. A thought with four things is a film with four things, drawn large |
 | Largest thing | 5 to 7 columns; at least four times the area of the smallest |
 | Middle | y 820 for a lay that is read; it may run down to 1850, but words stay in y 270 to 1300 |
 | Key words | a row of 1 cell is about 165 px type; bare words with `sizes()` 200 to 260 px |
@@ -43,7 +43,8 @@ Examples: `reels/264-english-laid-out` (a museum with two rooms: the heap, and a
 - A knock: the push 9 to 11 frames, then at least 10 of nothing. Putting it right takes 11 and is not commented on.
 - Rest: 24 frames after each full lay, silent words 10 plus 6 per word. No breathing, no drift; a table does not move.
 - Camera: 3 to 5 moves a film, 22 to 30 frames, `glide`; close to one thing 1.3 to 1.6. A new place is a camera move across a wall or along the table, not a cut.
-- Ten seconds hold: one lay, one event, one answer, about 12 words.
+- Ten seconds hold: one lay, one event, one answer, about 12 words; the last information stands for a third of it (`--scene` checks that).
+- The very end is not dead: one small act in the last 40 frames (a press, a nudge, a last thing put straight).
 
 ## From a line of copy to a picture
 
@@ -137,7 +138,7 @@ SCALE=0.5 node stills.mjs src/v4/reel<NN>/entry.ts <Comp> /tmp/s 0,30,60,90
 cd ..
 .venv/bin/python tools/flow_check.py reels/<id>/film.json [film.mp4] [--scene]      # reading time, digits, safe area, ending; --scene for ten seconds or less
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<NN>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
-tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft        # out/v4/<NN>_draft.mp4, half size, no sound
+tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft        # out/v4/<NN>_draft.mp4, half size, with the mix if it was made before
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>              # out/v4/final/, with sound, two copies
 # after a change of sound only: the same line with `encode` at the end
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
@@ -160,10 +161,10 @@ export const film: Film = {
   tune: ["D3", "A3", "F3", "C4"], bed: [{ from: 0, to: 300, chord: ["D2", "A2", "F3"], db: -38, fade: 30 }], sounds: [{ f: 60, s: "rim", db: -18 }],
 };
 ```
-- **things**: `kind` or `word`. Colours are names of `look` or hex: `body`, `mark` (second colour), `dark`, `color` (of the text). Size: `span: [cols, rows]`, or `size: [w, h]` in px, or left out: its cells in the first grid lay that holds it, else the kind's own span. `say`: a text with `\n`, or lines `[{ t, size, wght, color, align }]`. `z` order of drawing (later in `things` is higher), `over: true` may lie on others, `back: { kind, say, body }`, `set: true` not checked for reading, `last` frame of the last spoken word.
-- **A word** fills its cells exactly or the check says which numbers of cells it can fill. `align: "l"` lets it be shorter. Several words in one size: `const [the, wing] = sizes(["The", "wing"], 880, { font: "mona", wght: 750 })`, then `size: the`, laid with `row([...], { down: true, edge: "start", gap: 40 })`.
-- **acts**: `at`, `lay`, `how`; `step` frames between things, `len`, `order` (`"given" "near" "far" "left" "right" "up" "down" "random"` or a list of ids), `origin: [x, y]` for near and far, `from` and `out` (`"left" "right" "up" "down"`, per thing `from: { cup: "left" }`; left out: the free, shortest way), `room`, `tilt`, `but: { cup: "drop" }` another way for one thing. A thing that is not in the lay leaves. The same lay again puts everything straight.
-- **moves** are added to the place in the lay and stay until the next act of that thing: `x y rot s lift flat turn peel`, `len`, `curve`, `back: true` there and back, `id` one or a list with `step`. Curves: `stop glide soft hand fall lift cut`.
+- **things**: `kind` or `word`. Colours are names of `look` or hex: `body`, `mark` (second colour), `dark`, `color` (of the text). Size: `span: [cols, rows]`, or `size: [w, h]` in px, or left out: its cells in the first grid lay that holds it, else the kind's own span. `say`: a text with `\n`, or lines `[{ t, size, wght, color, align }]`; without `size` it is as large as the thing allows, so give signs that belong together the same `size`. `z` order of drawing (later in `things` is higher), `over: true` may lie on others, `back: { kind, say, body }`, `set: true` not checked for reading, `last` frame of the last spoken word.
+- **A word** fills its cells exactly or the check says which numbers of cells it can fill. `align: "l"` lets it be shorter. Several words in one size: `const [the, wing] = sizes(["The", "wing"], 880, { font: "mona", wght: 750 })`, then `size: the`, laid with `row([...], { down: true, edge: "start", gap: 40 })`. **A headline over a grid**: `head: row(["title"], { top: 290 })`, `body: map([...], { ... }, { top: 290 + height + 16 })`, `all: both("head", "body")`; the height is `sizes(...)[0][1]`. Words that stand one under the other always come from one `sizes()`: cells of the same height give "Bread" and "flour" different type sizes, because letters reach up and down differently.
+- **acts**: `at`, `lay`, `how`; `step` frames between things, `len`, `order` (`"given" "near" "far" "left" "right" "up" "down" "random"` or a list of ids), `origin: [x, y]` for near and far, `from` and `out` (`"left" "right" "up" "down"`, per thing `from: { cup: "left" }`; left out: the free, shortest way), `room`, `tilt`, `but: { cup: "drop" }` another way for one thing. The kit lets a thing with `by: "salt"` come with that one, from the same side. A thing that is not in the lay leaves. The same lay again puts everything straight.
+- **moves** are added to the place in the lay and stay until the next act of that thing: `x y rot s lift flat turn peel`, `len`, `curve`, `back: true` there and back, `id` one or a list with `step`. Curves: `stop` `glide` (nine tenths of the way after half its length, so the next thing may start then) `soft` `hand` (slow at both ends) `fall` (ends at full speed: a bump) `lift` `cut`.
 - **sweeps**: `{ at, len: 26, dir: "right", tool: "edge" }`; `tool` is a long thing, for example `edge: { kind: "bar", size: [110, 2100], body: "ink", over: true }`; `to: 700` stops there; `ids` only these; `chain: false` for a heap.
 - **lens**: `{ at, v: [x, y, zoom], len }`; the point stands at 540, 820 of the picture. `follow: "cup"`: x, y are then added to the place of the thing: `v: [0, 0, 1.4]`.
 - **rooms**: `[{ box: [x, y, w, h], ground: "#EFE7D3" }]`; put the lays of the second room at `x: 1940` and move the lens there. `grounds: [["#EFE7D3", 300]]` changes the ground at once, for a hard cut.
@@ -172,7 +173,7 @@ export const film: Film = {
 |---|---|
 | `map` | `map(["TTTT", "eekk"], { T: "title", e: "env", k: "key" }, { y: 800 })`: one sign is one cell, `.` empty |
 | `pack` | `pack(["cup", "key", "pen"], { cols: 7, seed: 2 })`: solved without holes if it can be |
-| `insert` | `insert("full", "cup", { col: 1, row: 4 })`: others make room, as few as possible move |
+| `insert` | `insert("full", "cup", { col: 1, row: 4, hold: ["title"] })`: others make room, as few as possible move, those in `hold` never |
 | `without` | `without("full", ["cup"])`; `{ close: true }` packs the rest again |
 | `row` | `row(["cup", "key"], { y: 900 })`, `down: true`, `edge: "start" "middle" "end"` |
 | `heap` | `heap(ids, { w: 1000, h: 1700, y: 900, seed: 4, turn: 34 })` |
@@ -187,7 +188,7 @@ export const film: Film = {
 ```ts
 addThing("bone", { span: [3, 1], mat: "wood", draw: (w, h) => ({ sil: disc(h * 0.28, h * 0.28, h * 0.28) + disc(h * 0.28, h * 0.72, h * 0.28) + disc(w - h * 0.28, h * 0.28, h * 0.28) + disc(w - h * 0.28, h * 0.72, h * 0.28) + rr(h * 0.3, h * 0.3, w - h * 0.6, h * 0.4, 0), parts: [{ d: rr(h * 0.5, h * 0.42, w - h, h * 0.07, 9), f: "hi" }] }) });
 ```
-Recipe: the silhouette first, from `rr` (box with radius), `disc`, `poly`, `seg`, `hole`; it must touch all four sides. Then one inner form in `lo` or `hi`, one in `mark`, one small one in `dark`. More than five parts is too much. Roles: `body lo hi mark marklo dark paper paperlo ground`; `s` and `sw` for a line. Hold it beside three others of the gallery: same weight? `mat` is its sound: paper, wood, metal, china, soft, stone.
+Recipe: the silhouette first, from `rr(x, y, w, h, radius)`, `disc(cx, cy, r)`, `hole(cx, cy, r)` (after a form in the same path), `poly([x, y], [x, y], ...)` closed, `seg(...)` the same open, for lines; it must touch all four sides. Then one inner form in `lo` or `hi`, one in `mark`, one small one in `dark`. More than five parts is too much. Roles: `body lo hi mark marklo dark paper paperlo ground`; or hex; `s` and `sw` for a line. `print: [x, y, w, h]` beside `parts` is where `say` stands. Hold it beside three others of the gallery: same weight? `mat` is its sound: paper, wood, metal, china, soft, stone.
 
 `index.tsx` is one line, `<Table film={film} f={useCurrentFrame()} />`. Own drawings in world px: `<Table film={film} f={f} layers={[{ over: "cup", node: <circle cx={540} cy={820} r={20} /> }]} />`, also `under`, `hide={["cup"]}`, children on top. `poseOf(film, "cup", f)` gives place, angle and height.
 
