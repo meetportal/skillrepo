@@ -26,10 +26,12 @@ type Place = {
   /** not on the page until a `move` says gone: false */
   gone?: boolean;
 };
-type Text = { text: string; size?: number; /** rows from baseline to baseline */ lead?: number; wght?: number; italic?: boolean; caps?: boolean; track?: number; /** 0 text cut, 1 headline cut */ cut?: number; pairs?: Record<string, number> };
+type Text = { text: string; size?: number; /** rows from baseline to baseline */ lead?: number; wght?: number; italic?: boolean; caps?: boolean; track?: number; /** 0 text cut, 1 headline cut */ cut?: number; pairs?: Record<string, number>; /** words left out of the finished setting; their places stay empty: ["cold email"] */ without?: string[] };
 type Set = "just" | "left" | "center" | "right";
 export type Head = Place & Text & { kind: "head"; align?: Set; /** true: the widest line fills the span. "each": every line does */ fit?: boolean | "each" };
-export type Para = Place & Text & { kind: "para"; set?: Set; /** first line of every paragraph but the first, in em (1.2) */ indent?: number; /** rows between paragraphs, takes the place of the indent */ air?: number; /** allowed breaks: ["im-por-tant"] */ hyphens?: string[]; /** first letter over so many lines (2 to 5) */ drop?: number; dropTone?: Tone; /** a sign that stands left of the text ("a", "^*^") */ label?: string; /** the whole text is set in by so many em (1.2 with a label) */ hang?: number; /** the text runs through so many columns inside the span */ columns?: number };
+export type Para = Place & Text & { kind: "para"; set?: Set; /** first line of every paragraph but the first, in em (1.2) */ indent?: number; /** rows between paragraphs, takes the place of the indent */ air?: number; /** allowed breaks: ["im-por-tant"] */ hyphens?: string[]; /** first letter over so many lines (2 to 5) */ drop?: number; dropTone?: Tone; /** a sign that stands left of the text ("a", "^*^") */ label?: string; /** the whole text is set in by so many em (1.2 with a label) */ hang?: number; /** the text runs through so many columns inside the span */ columns?: number; };
+/** One entry of a contents page. `t` may have several lines, the dots start behind its last one. Without `to` they run to the margin. `wait`: so many full lines of dots before `to`. */
+export type Entry = { t: string; to?: string; wait?: number };
 export type Block =
   | Head | Para
   | (Place & Text & { kind: "quote"; by?: string; rules?: boolean })
@@ -38,6 +40,7 @@ export type Block =
   | (Place & { kind: "entry"; word: string; /** head size; true width with `fit` */ size?: number; fit?: boolean; parts?: string; sound?: string; cls?: string; senses: string[]; labels?: string[]; example?: string; text?: number; lead?: number; hyphens?: string[] })
   | (Place & { kind: "list"; items: { n: string; text: string }[]; size?: number; text?: number; lead?: number; /** columns the numeral takes; without it as many as the widest needs */ num?: number; air?: number; numTone?: Tone; rules?: boolean })
   | (Place & { kind: "letter"; dear: string; text: string; close?: string; /** svg path of a drawn signature, in units of `signBox` */ sign?: string; signBox?: [number, number]; size?: number; lead?: number })
+  | (Place & { kind: "index"; items: Entry[]; size?: number; lead?: number; wght?: number; italic?: boolean; cut?: number; track?: number; /** rows between entries */ air?: number; toTone?: Tone; dotTone?: Tone; /** dot and distance of the dots in em (0.1, 0.36) */ dot?: number; step?: number })
   | (Place & { kind: "folio"; left?: string; mid?: string; right?: string; size?: number })
   | (Place & { kind: "rule"; weight?: number; bleed?: boolean; /** share of the span (1) */ share?: number })
   | (Place & { kind: "band"; /** covers these blocks with `pad` rows above and below, or give row and rows */ around?: string[]; pad?: number; rows?: number; bleed?: boolean; /** with act `draw`: which way it grows ("down") */ grow?: "up" | "down" })
@@ -46,7 +49,7 @@ export type PageSpec = { w: number; margin: number; cols: number; gutter: number
 
 export type Piece = { text: string; style: Style; dx: number; dy: number };
 export type Word = { uid: string; block: string; n: number; key: string; full: string; pieces: Piece[]; x: number; y: number; k: number; adv: number; x0: number; x1: number; y0: number; y1: number; cap: number; size: number; line: number; tone: Tone; cont?: boolean; upside?: boolean };
-export type Form = { block: string; kind: "rule" | "band" | "shape"; x: number; y: number; w: number; h: number; tone: Tone; d?: string; s?: number; line?: number; up?: boolean };
+export type Form = { block: string; kind: "rule" | "band" | "shape" | "dots"; x: number; y: number; w: number; h: number; tone: Tone; d?: string; s?: number; line?: number; up?: boolean; /** dots: distance and the stretches they fill, in order */ step?: number; runs?: { x0: number; x1: number; y: number }[] };
 export type Box = { x0: number; y0: number; x1: number; y1: number };
 export type LineInfo = { block: string; n: number; chars: number; ratio: number; hyphen: boolean; last: boolean; y: number; width: number; want: number; just: boolean; gaps: number[]; first: string; body: boolean };
 export type Laid = { words: Word[]; forms: Form[]; boxes: Record<string, Box>; lines: LineInfo[]; order: string[]; layers: Record<string, { speed: number; meet: number }> };
@@ -211,7 +214,8 @@ const setText = (j: Job): SetOut => {
   return out;
 };
 
-type Simple = Extract<Block, { kind: "head" | "para" | "rule" | "band" | "shape" }> & { beside?: string; level?: string; clear?: boolean };
+type Dots = Place & { kind: "dots"; from: string; to?: string; dot: number; step: number; size: number; wait: number; lead: number };
+type Simple = (Extract<Block, { kind: "head" | "para" | "rule" | "band" | "shape" }> | Dots) & { beside?: string; level?: string; /** rows under the last line of `level` */ below?: number; clear?: boolean };
 /** Composite blocks become simple ones with ids "entry.word", "note.rule" ... */
 const expand = (b: Block, spec: PageSpec, look: Look): Simple[] => {
   const P = { col: b.col, span: b.span, tone: b.tone, layer: b.layer, font: b.font, gone: b.gone };
@@ -267,6 +271,17 @@ const expand = (b: Block, spec: PageSpec, look: Look): Simple[] => {
         ...(b.sign ? [{ ...P, id: `${b.id}.sign`, kind: "shape", d: b.sign, box: b.signBox ?? [100, 40], span: Math.min(span, 5), line: 2.4, gap: 3 } as Simple] : []),
       ];
     }
+    case "index": {
+      const size = b.size ?? 84, lead = b.lead ?? Math.round((size * 1.1) / spec.row), type = { ...P, size, lead, wght: b.wght ?? look.wght, italic: b.italic, cut: b.cut ?? 1, track: b.track ?? look.tight ?? -0.022 };
+      return b.items.flatMap((it, i) => {
+        const t = `${b.id}.t${i + 1}`, to = `${b.id}.to${i + 1}`;
+        return [
+          { ...type, id: t, kind: "head", text: it.t, ...(i ? { gap: b.air ?? 3 } : { row: b.row, gap: b.gap, under: b.under }) } as Simple,
+          ...(it.to ? [{ ...type, tone: b.toTone ?? b.tone, id: to, kind: "head", align: "right", text: it.to, level: t, below: (it.wait ?? 0) * lead } as Simple] : []),
+          { ...P, tone: b.dotTone ?? b.tone, id: `${b.id}.dots${i + 1}`, kind: "dots", from: t, to: it.to ? to : undefined, size, dot: b.dot ?? 0.1, step: b.step ?? 0.36, wait: it.wait ?? 0, lead } as Simple,
+        ];
+      });
+    }
     case "folio": {
       const size = b.size ?? 24, one = (id: string, text: string | undefined, set: Set, first: boolean) => (text ? [{ ...P, id: `${b.id}.${id}`, kind: "para", text, caps: true, track: 0.04, size, set, ...(first ? { row: b.row, gap: b.gap, under: b.under } : { level: `${b.id}.${b.left ? "l" : "m"}` }) } as Simple] : []);
       return [...one("l", b.left, "left", true), ...one("m", b.mid, "center", !b.left), ...one("r", b.right, "right", !b.left && !b.mid)];
@@ -274,7 +289,7 @@ const expand = (b: Block, spec: PageSpec, look: Look): Simple[] => {
   }
 };
 
-export type Override = Record<string, { text?: string; col?: number; row?: number; span?: number; k?: number; tone?: Tone; gone?: boolean }>;
+export type Override = Record<string, { text?: string; col?: number; row?: number; span?: number; k?: number; tone?: Tone; gone?: boolean; without?: string[] }>;
 export const layoutPage = (spec: PageSpec, look: Look, blocks: Block[], over: Override = {}): Laid => {
   const u = spec.row, cw = (spec.w - 2 * spec.margin - (spec.cols - 1) * spec.gutter) / spec.cols;
   const laid: Laid = { words: [], forms: [], boxes: {}, lines: [], order: [], layers: {} };
@@ -298,8 +313,24 @@ export const layoutPage = (spec: PageSpec, look: Look, blocks: Block[], over: Ov
     if (b.kind === "rule") { const wt = b.weight ?? 3; form({ kind: "rule", x: b.bleed ? -spec.w : x, y: Math.round(top / u) * u - wt / 2, w: b.bleed ? 3 * spec.w : W * (b.share ?? 1), h: wt }, "ink"); end[b.id] = Math.round(top / u) * u; prev = b.id; return; }
     if (b.kind === "shape") { const s = W / b.box[0]; form({ kind: "shape", x, y: top, w: W, h: b.box[1] * s, d: b.d, s, line: b.line }, "ink"); end[b.id] = Math.ceil((top + b.box[1] * s) / u) * u; prev = b.id; return; }
     if (b.kind === "band") return;
+    if (b.kind === "dots") {
+      // all dots of a column stand on one lattice, flush with both edges, so that they lie under each other
+      const of = (id: string) => laid.words.filter((w) => w.block === id), d = b.dot * b.size, R = x + W, step = (W - d) / Math.round((W - d) / (b.step * b.size));
+      const A = of(b.from), y = Math.max(...A.map((w) => w.y)), a = Math.max(...A.filter((w) => w.y === y).map((w) => w.x + w.x1 * w.k)) + b.size * 0.2;
+      const B = b.to ? of(b.to) : [], y1 = B.length ? Math.min(...B.map((w) => w.y)) : y + b.wait * b.lead * u, e = B.length ? Math.min(...B.filter((w) => w.y === y1).map((w) => w.x + w.x0 * w.k)) - b.size * 0.2 : R;
+      const runs: { x0: number; x1: number; y: number }[] = [];
+      for (let q = y, first = true; q <= y1 + 0.5; q += b.lead * u, first = false) {
+        const from = first ? a : x, to = q + 0.5 >= y1 ? e : R;
+        const n1 = Math.ceil((R - to) / step - 0.01), n0 = Math.floor((R - d - from) / step);
+        if (n0 >= n1) runs.push({ x0: R - d / 2 - n0 * step, x1: R - d / 2 - n1 * step, y: q - d / 2 });
+      }
+      if (!runs.length) throw new Error(`"${b.from}": there is no room for dots between the entry and its place; smaller size or shorter words`);
+      const bx0 = Math.min(...runs.map((r) => r.x0)) - d / 2, bx1 = Math.max(...runs.map((r) => r.x1)) + d / 2;
+      form({ kind: "dots", x: bx0, y: runs[0]!.y - d / 2, w: bx1 - bx0, h: runs[runs.length - 1]!.y - runs[0]!.y + d, step, line: d, runs }, "ink");
+      end[b.id] = end[b.to ?? b.from]!; prev = b.to ?? b.from; return;
+    }
     const head = b.kind === "head";
-    let size = b.size ?? (head ? 180 : 44);
+    let size = head && b.fit === "each" ? 40 /* small, so that no line breaks before it is fitted */ : b.size ?? (head ? 180 : 44);
     const mk = (s: number): Style => ({ font: b.font ?? look.font, size: s, wght: b.wght ?? (head ? look.wght ?? 600 : Math.min(look.wght ?? 460, 480)), cut: b.cut ?? (head ? 1 : 0), slope: b.caps ? "caps" : b.italic ? "italic" : "roman", track: b.track ?? (head ? look.tight ?? -0.022 : b.caps ? 0.05 : 0), pairs: b.pairs });
     const job = (s: number, W2: number): Job => ({ text: b.text, base: mk(s), width: W2, lead: (b.lead ?? Math.max(1, Math.round((s * (head ? 1.0 : 1.36)) / u))) * u, set: head ? b.align ?? "left" : (b as Para).set ?? "just", indent: head ? 0 : (b as Para).indent ?? 1.2, air: head ? (b.fit === "each" ? b.lead ?? 3 : 0) : (b as Para).air ?? 0, hyphens: (b as Para).hyphens, drop: (b as Para).drop ?? 0, optical: head, label: (b as Para).label, hang: (b as Para).hang ?? ((b as Para).label !== undefined ? 1.2 : 0), columns: (b as Para).columns ?? 1, gutter: spec.gutter * 1.6, fitEach: head && b.fit === "each", row: u, tightHead: head });
     if (head && b.fit === true) { const t = setText(job(100, 1e6)); const w = Math.max(...t.lines.map((l) => { const q = t.words.filter((v) => v.line === l.n); return Math.max(...q.map((v) => v.x + v.x1)) - Math.min(...q.map((v) => v.x + v.x0)); })); size = (100 * W) / w; }
@@ -309,11 +340,14 @@ export const layoutPage = (spec: PageSpec, look: Look, blocks: Block[], over: Ov
     let y0: number;
     const besideOf = b.beside, level = b.level;
     if (besideOf) { const hit = findIn(laid, besideOf); y0 = laid.words.find((w) => w.uid === hit[0])!.y; }
-    else if (level) y0 = base[level]!;
+    else if (level) y0 = b.below === undefined ? base[level]! : Math.max(...laid.words.filter((w) => w.block === level).map((w) => w.y)) + b.below * u;
     else y0 = Math.ceil((top + cap - 0.5) / u) * u;
     base[b.id] = y0;
     const box: Box = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+    const skip = new Set<number>();
+    for (const phrase of (b as Head | Para).without ?? []) { const want = phrase.split(/[ ~]+/).map(norm), n0 = skip.size; t.words.forEach((_, i) => { if (want.every((q, j) => t.words[i + j]?.key === q)) want.forEach((_q, j) => skip.add(i + j)); }); if (skip.size === n0) throw new Error(`"${b.id}", without: the words "${phrase}" do not stand in it`); }
     t.words.forEach((w, n) => {
+      if (skip.has(n)) return;
       const q: Word = { ...w, uid: `${b.id}#${n}`, block: b.id, n, k, x: x + w.x * k, y: y0 + w.y * k, tone: (w as { drop?: boolean }).drop ? (b as Para).dropTone ?? b.tone ?? "ink" : b.tone ?? "ink" };
       laid.words.push(q);
       box.x0 = Math.min(box.x0, q.x + q.x0 * k); box.x1 = Math.max(box.x1, q.x + q.x1 * k); box.y0 = Math.min(box.y0, q.y - q.cap * k); box.y1 = Math.max(box.y1, q.y);
