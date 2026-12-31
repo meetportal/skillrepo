@@ -39,7 +39,7 @@ export const film: Film = {
     say("old", "old", cx + cw + 34, 830, COLD, T.cold + 4, 11, { align: "l" }),
     say("email", "email", 540, 1200, COLD, T.email + 2, 17),
     // the line goes on, down to the list
-    { id: "on", draw: [{ x: EX, y: 1186, dir: -20 }, { x: EX + 26, y: 1330, dir: 105 }, { x: 540, y: 1600, dir: 172 }, { x: 190, y: 1830, dir: 100 }, { x: 420, y: 2040, dir: 60 }, { x: PX + 6, y: L - 400 - 222, dir: 165 }], pen: "round", weight: 27, dryBrush: 0.4, waver: 0, at: 84, len: T.list - 84, curve: "even", out: T.whole - 6 },
+    { id: "on", draw: [{ x: EX, y: 1180, dir: -40 }, { x: EX + 26, y: 1330, dir: 105 }, { x: 540, y: 1600, dir: 172 }, { x: 190, y: 1830, dir: 100 }, { x: 420, y: 2040, dir: 60 }, { x: PX + 6, y: L - 400 - 222, dir: 165 }], pen: "round", weight: 27, dryBrush: 0.4, waver: 0, at: 84, len: T.list - 84, curve: "even", out: T.whole - 6 },
     // the list, all in one day
     say("poori", "Poori list", 535, L - 400, 215, T.list, 24, { out: T.whole - 6 }),
     say("day", "ek din mein", 535, L - 120, 165, T.day, 17, { out: T.whole - 6 }),

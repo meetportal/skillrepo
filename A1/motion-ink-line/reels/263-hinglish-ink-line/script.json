@@ -1,15 +1,7 @@
 {
- "title": "InkLine263 (hinglish)",
+ "title": "Saanp seedhi",
  "language": "hinglish",
- "voice_name": "Bella (ElevenLabs premade)",
- "language_code": "hi",
- "voice_settings": {
-  "stability": 0.45,
-  "similarity_boost": 0.8,
-  "style": 0.35,
-  "speed": 1.0
- },
- "model_id": "eleven_v4",
- "script": "Write the script here, at most 50 words.",
- "voice_id": "hpp4J3VqNfWAUOO0d1Us"
+ "voice_name": "Raju",
+ "source_track": "126-hinglish-snakes-ladders",
+ "script": "Saanp seedhi yaad hai? Cold email bhi wahi game hai. Log poori list ek hi din mein bhej dete hain. Aur seedha... saanp. Wapas shuru se. Toh seedhiyan kahan hain? Pehli seedhi: cold email ke liye alag domains. Doosri: roz thoda thoda warm-up. Aur upar pahunch gaye. Reply aa gaya! Seedhiyan lagane ka kaam Mailinfra ka. Free mein start karo. Paise tab, jab kaam kare."
 }
