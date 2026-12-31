@@ -22,7 +22,7 @@ export const arc = (r: number, a: number, b: number) => {
 /** Copies of one turning part over the time the shutter is open, so that fine type streaks and does not flicker. */
 const Smear: FC<P & { name: string; r: number; size: number; children: (turn: number) => ReactNode }> = ({ film, f, name, r, size, children }) => {
   const now = rotOf(film, f, name), was = rotOf(film, f - 0.45, name), px = Math.abs(now - was) * DEG * r * eyeOf(film, f).zoom;
-  const n = px > size * eyeOf(film, f).zoom * 0.16 ? Math.min(26, 2 + Math.ceil(px / Math.max(3, size * eyeOf(film, f).zoom * 0.03))) : 1;
+  const n = px > size * eyeOf(film, f).zoom * 0.16 ? Math.min(56, 2 + Math.ceil(px / Math.max(3, size * eyeOf(film, f).zoom * 0.03))) : 1;
   if (n === 1 || indexOf(film).parts.get(name)!.turns.some((t) => t.curve === "cut" && f >= t.at && f < t.at + 1)) return <>{children(0)}</>;
   return <>{Array.from({ length: n }, (_, i) => <g key={i} opacity={Math.min(1, 1.7 / n)}>{children((was - now) * (i / (n - 1)))}</g>)}</>;
 };

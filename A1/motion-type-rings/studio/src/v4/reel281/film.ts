@@ -10,7 +10,8 @@ const look = { ground: "#F47C60", ink: "#171C49", quiet: "#92B3CC", accent: "#D8
 
 export const R = 1000;                       // every wheel
 const WIDE = 0.485, NEAR = 1.8, CX: XY = [540, 820];
-const GAP = 1090 / WIDE, ROLL = (GAP / R) * (180 / Math.PI);   // a wheel that rolls this far turns this much
+const deg = (d: number) => (d / R) * (180 / Math.PI);   // a wheel that rolls this far turns this much
+const FAR = 2800, HIT = 383;                 // the new wheel comes from FAR away and meets the old one on this frame
 const bad = ["spam.", "phir se.", "blocked.", "phir se.", "invoice", "bhi gaya."];
 const rimSize = fitSize({ look }, "bhi gaya.", 462);
 const rim: Omit<Ring, "name" | "items"> = { r: 496, size: rimSize, set: "spoke", read: "right" };
@@ -22,25 +23,25 @@ const line = layout(NAME, { size: nameSize, font: look.font, wght: look.wght, tr
 const rO = (o.x1 - o.x0) / 2 + 0.5, oX = x0 + (o.x0 + o.x1) / 2, BASE = 840, START = x0 - rO - 10;
 export const END = { line, x0, base: BASE, rO, oX };
 const away = (rings: string[], at: number, len: number, by: number, curve: Turn["curve"]): Turn[] => rings.map((ring) => ({ at, ring, by, len, curve }));
-const DAYS = [0, 6, 12, 18, 24, 30, 36].map((d) => T.roz + d), SPINS = [568, 584, 600, 616, 632, 648];
+const DAYS = [0, 6, 12, 18, 24, 30, 36].map((d) => T.roz + d), SPINS = [574, 600, 627];
 const OLD = ["wheel", "core", "rim"], NEW = ["wheel2", "core2", "rim2"];
 
 export const film: Film = {
   id: "281-hinglish-type-rings", frames: T.end, look,
   discs: [
-    { name: "wheel", r: R, color: "navy", show: [0, T.stand + 1] }, { name: "core", r: 200, color: "navy", show: [0, T.stand + 1] },
-    { name: "wheel2", r: R, color: "ice", at: [-GAP, 0], show: [T.roll, T.end] }, { name: "core2", r: 430, color: "ice", at: [-GAP, 0], show: [T.roll, T.end] },
+    { name: "wheel", r: R, color: "navy", show: [0, T.stand + 6] }, { name: "core", r: 200, color: "navy", show: [0, T.stand + 6] },
+    { name: "wheel2", r: R, color: "ice", at: [-FAR, 0], show: [T.roll - 8, T.end] }, { name: "core2", r: 430, color: "ice", at: [-FAR, 0], show: [T.roll - 8, T.end] },
   ],
   rings: [
-    { ...rim, name: "rim", items: [...bad, ...bad, ...bad.slice(0, 4), { say: "invoice", color: "ground", keep: T.invoice - 18 }, { say: "bhi gaya.", color: "ground", keep: T.invoice - 18 }], color: "peach", quiet: "ghost", show: [0, T.stand + 1] },
-    { ...rim, name: "rim2", items: Array.from({ length: 18 }, (_, i) => (i === 6 ? { say: "reply", color: "accent", keep: T.out + 4 } : i === 7 ? { say: "aa gaya.", color: "accent", keep: T.out + 4 } : "inbox.")), color: "quiet", quiet: "quiet", at: [-GAP, 0], show: [T.roll, T.end] },
+    { ...rim, name: "rim", items: [...bad, ...bad, ...bad.slice(0, 4), { say: "invoice", color: "ground", keep: T.invoice - 18 }, { say: "bhi gaya.", color: "ground", keep: T.invoice - 18 }], color: "peach", quiet: "ghost", show: [0, T.stand + 6] },
+    { ...rim, name: "rim2", items: Array.from({ length: 18 }, (_, i) => (i === 15 ? { say: "reply", color: "accent", keep: T.reply } : i === 16 ? { say: "aa gaya.", color: "accent", keep: T.reply + 12 } : "inbox.")), color: "quiet", quiet: "quiet", at: [-FAR, 0], show: [T.roll - 8, T.end] },
     hub("jua", "jua?", 330, 142, { read: "bottom", color: "ground", show: [0, 80] }),
     hub("ek", "ek domain,", 398, 94, { color: "peach", show: [58, 150] }), hub("poori", "poori list,", 270, 86, { color: "peach", show: [80, 150] }),
     // one domain parts into three; every day one small notch; then a limit
-    ...["one", "two", "three"].map((name) => hub(name, "domain", 318, 92, { color: "ink", reads: false, show: [T.teen - 14, T.roz - 4] })),
-    { name: "daily", r: 318, size: 92, items: ["roz", "roz", "roz", "roz", "roz", "roz", "roz"], color: "ink", part: 0, reads: false, show: [T.roz - 6, T.name] },
+    ...["one", "two", "three"].map((name) => hub(name, "domain", 398, 84, { color: "ink", reads: false, show: [T.teen - 14, T.name] })),
+    ...DAYS.map((at, i) => hub(`day${i}`, "roz", 288, 40 + i * 7, { color: "ink", part: 0, reads: false, show: [at, T.name] })),
   ],
-  bands: [{ name: "limit", r: 1300, w: 16, color: "accent", show: [T.safe - 10, T.name] }],
+  bands: [{ name: "tyre", r: R - 1, w: 0, color: "ink", z: 3.5, show: [T.small, T.end] }, { name: "limit", r: 1300, w: 16, color: "accent", show: [T.safe - 10, T.name] }],
   turns: [
     // chance
     { at: 0, ring: "rim", by: 126, curve: "cut", len: 1 }, { at: 1, ring: "rim", speed: 0.7, len: 1 }, { at: 2, ring: "rim", curve: "even", len: 96 }, { at: 98, ring: "rim", speed: -9, len: 20 }, { at: 118, ring: "rim", curve: "even", len: 4 }, { at: 122, ring: "rim", to: 0, curve: "brake", len: 22 },
@@ -51,12 +52,15 @@ export const film: Film = {
     { at: 80, ring: "poori", by: 120, curve: "cut", len: 1 }, { at: 82, ring: "poori", to: 0, len: 18, curve: "glide" },
     { at: T.whole, ring: "rim", by: -40, len: 66, curve: "hand" },
     // the old wheel goes, a new one comes; both roll on one floor
-    ...away(OLD, T.roll, T.stand - T.roll, ROLL, "hand"),
-    ...NEW.map((ring): Turn => ({ at: 0, ring, by: -ROLL, curve: "cut", len: 1 })), ...away(NEW, T.roll, T.stand - T.roll, ROLL, "hand"),
+    { at: 354, ring: "rim", by: -13, len: 9, curve: "soft" }, { at: 363, ring: "rim", by: 13, len: 13, curve: "hand" },
+    ...away(OLD, HIT, 34, deg(FAR), "glide"),
+    ...NEW.map((ring): Turn => ({ at: 0, ring, by: -deg(FAR), curve: "cut", len: 1 })), ...away(NEW, T.roll - 8, T.stand - T.roll + 8, deg(FAR), "hand"),
     // set up
     { at: T.teen + 8, ring: "two", by: 120, len: 26, curve: "glide" }, { at: T.teen + 8, ring: "three", by: -120, len: 26, curve: "glide" },
+    ...DAYS.map((_, i): Turn => ({ at: 0, ring: `day${i}`, by: (360 / 7) * i, curve: "cut", len: 1 })),
+    { at: T.teen + 2, ring: "rim2", speed: 0.9, len: 16 }, { at: T.teen + 18, ring: "rim2", curve: "even", len: T.safe - T.teen - 18 }, { at: T.safe, ring: "rim2", to: 14, curve: "brake", len: 14 },
     // every spin
-    ...SPINS.map((at, i): Turn => ({ at: at - 9, ring: "rim2", to: i + 1, len: 11 })), { at: T.reply + 6, ring: "rim2", to: 7, len: 12 }, { at: T.name + 2, ring: "rim2", by: -10, len: 22, curve: "glide" },
+    ...SPINS.map((at, i): Turn => ({ at: at - 16, ring: "rim2", to: [2, 8, 14][i]!, dir: -1, len: 17, curve: "glide" })), { at: T.reply - 9, ring: "rim2", to: 15, len: 11 }, { at: T.reply + 6, ring: "rim2", to: 16, len: 12 }, { at: T.name + 2, ring: "rim2", by: -10, len: 22, curve: "glide" },
     ...away(["core2", "rim2"], T.small, T.go - T.small, -((540 - START) / (R * 0.12)) * 57.3, "hand"),
     ...away(["core2", "rim2"], T.go, T.stop - T.go, ((oX - START) / rO) * (180 / Math.PI), "hand"),
     { at: T.pay + 39, ring: ["rim2", "core2"], by: 40, len: 12 },
@@ -64,24 +68,23 @@ export const film: Film = {
   changes: [
     { at: 47, ring: "jua", r: 760, len: 12, curve: "fall" }, { at: 114, ring: ["ek", "poori"], alpha: 0, len: 10, curve: "even" },
     { at: T.whole - 2, ring: "rim", quiet: "mid", color: "mid", len: 16, curve: "even" }, { at: T.whole, ring: "core", r: 420, len: 1, curve: "cut" },
-    ...OLD.map((ring): Change => ({ at: T.roll, ring, pos: [GAP, 0], len: T.stand - T.roll, curve: "hand" })),
-    ...NEW.map((ring): Change => ({ at: T.roll, ring, pos: [0, 0], len: T.stand - T.roll, curve: "hand" })),
+    ...OLD.map((ring): Change => ({ at: HIT, ring, pos: [FAR, 0], len: 34, curve: "glide" })),
+    ...NEW.map((ring): Change => ({ at: T.roll - 8, ring, pos: [0, 0], len: T.stand - T.roll + 8, curve: "hand" })),
     { at: 100, ring: "rim", quiet: "dim", len: 14, curve: "even" }, { at: T.kismat - 6, ring: "rim", quiet: "dim", color: "dim", len: 12, curve: "even" },
-    ...DAYS.map((at, i): Change => ({ at, ring: "daily", part: (i + 1) / 7, len: 6, curve: "click" })),
-    { at: T.safe - 3, ring: "limit", r: 412, len: 11, curve: "soft" },
+    ...DAYS.map((at, i): Change => ({ at, ring: `day${i}`, part: 1, len: 5, curve: "even" })),
+    { at: T.safe - 3, ring: "limit", r: 484, len: 11, curve: "soft" },
+    { at: T.out + 2, ring: ["limit", "one", "two", "three"], alpha: 0, len: 12, curve: "even" },
     { at: T.teen - 18, ring: "core2", r: 175, len: 20 },
-    { at: T.out - 2, ring: "rim2", quiet: "ink", color: "ink", len: 14, curve: "even" },
-    { at: 578, ring: "rim2", quiet: "quiet", len: 20, curve: "even" }, { at: T.name - 4, ring: "rim2", quiet: "ink", len: 16, curve: "even" },
-    { at: T.name, ring: "core2", r: 430, len: 1, curve: "cut" }, { at: T.small + 8, ring: "rim2", alpha: 0.75, len: 10, curve: "even" }, { at: T.go - 6, ring: "core2", r: 380, len: 8 }, { at: T.small + 2, ring: "core2", color: "ground", len: 12, curve: "even" },
+    { at: T.out - 2, ring: "rim2", color: "ink", len: 10, curve: "even" },
+    { at: T.name, ring: "core2", r: 430, len: 1, curve: "cut" }, { at: T.small + 8, ring: "rim2", alpha: 0.75, len: 10, curve: "even" }, { at: T.go - 6, ring: "core2", r: 400, len: 8 }, { at: T.small + 4, ring: "tyre", r: 850, w: 300, len: 14 }, { at: T.small + 2, ring: "core2", color: "ground", len: 12, curve: "even" },
   ],
   views: [
     { at: 0, on: [0, 0], to: [540, 668], zoom: 1.9 },
     { at: 52, on: [0, 0], to: [540, 1150], zoom: 1.9, len: 22 },
     { at: 106, on: [496, 0], to: [96, 820], zoom: 1.5, len: 28 }, { at: T.blocked - 13, on: [496, 0], to: [90, 820], zoom: 1.65, len: 18 }, { at: T.invoice - 13, on: [496, 0], to: [84, 820], zoom: NEAR, len: 18 },
     { at: T.whole, on: [0, 0], to: CX, zoom: WIDE, len: 28 },
-    { at: T.teen - 18, on: [0, 0], to: CX, zoom: 1.28, len: 22 },
-    { at: T.out, on: [0, 0], to: CX, zoom: WIDE, len: 22 },
-    { at: 575, on: [496, 0], to: [84, 820], zoom: NEAR, len: 24 },
+    { at: T.teen - 18, on: [0, 0], to: CX, zoom: 1.1, len: 22 },
+    { at: T.out - 2, on: [496, 0], to: [84, 820], zoom: NEAR, len: 26 },
     { at: T.name, on: [0, 0], to: CX, zoom: WIDE, len: 24 },
     { at: T.small, on: [0, 0], to: [START, BASE - rO], zoom: rO / R, len: T.go - T.small, curve: "hand" },
     { at: T.go, on: [0, 0], to: [oX, BASE - rO], zoom: rO / R, len: T.stop - T.go, curve: "hand" },
@@ -91,13 +94,13 @@ export const film: Film = {
     { say: "Asli\nkhiladi", x: 0, y: -26, size: 220, in: 300, out: T.kismat - 1, how: "rise", with: "core", grow: 420, color: "peach", lead: 0.92 },
     { say: "Kismat", x: 0, y: -26, size: 220, in: T.kismat - 1, out: T.stand + 1, with: "core", grow: 420, color: "ground" },
     { say: "pe nahi.", x: 0, y: 176, size: 220, in: T.nahi - 1, out: T.stand + 1, how: "rise", with: "core", grow: 420, color: "ground" },
-    { say: "Nayi\nmachine.", x: 0, y: -26, size: 204, in: T.roll, out: T.teen - 3, with: "core2", grow: 430, lead: 0.92 },
-    { say: "Teen\nalag", x: 0, y: -12, size: 122, in: T.teen - 3, out: T.roz - 3, with: "core2", grow: 175, lead: 0.92 },
-    { say: "thoda\nwarm-up.", x: 0, y: -12, size: 108, in: T.roz - 3, out: T.safe - 2, with: "core2", grow: 175, lead: 0.92 },
-    { say: "Safe\nlimits.", x: 0, y: -12, size: 122, in: T.safe - 2, out: T.name, with: "core2", grow: 175, lead: 0.92 },
-    { say: "Mailinfra", x: 0, y: 62, size: 208, in: T.brand - 6, out: T.small + 12, how: "rise", with: "core2", grow: 430 },
+    { say: "Nayi\nmachine.", x: 0, y: -26, size: 204, in: T.roll - 8, out: T.teen - 3, with: "core2", grow: 430, lead: 0.92 },
+    { say: "Teen\nalag", x: 0, y: -12, size: 132, in: T.teen - 3, out: T.roz - 3, with: "core2", grow: 175, lead: 0.92 },
+    { say: "thoda\nwarm-up.", x: 0, y: -12, size: 112, in: T.roz - 3, out: T.safe - 2, with: "core2", grow: 175, lead: 0.92 },
+    { say: "Safe\nlimits.", x: 0, y: -12, size: 132, in: T.safe - 2, out: T.name, with: "core2", grow: 175, lead: 0.92 },
+    { say: "Mailinfra", x: 0, y: 68, size: 232, in: T.brand - 6, out: T.small + 12, how: "rise", with: "core2", grow: 430 },
     { say: "Free mein start karo.", x: 540, y: 1018, size: 106, in: T.free, how: "rise", color: "peach" },
-    { say: "Paise tab, jab kaam kare.", x: 540, y: 1138, size: 80, in: T.pay, how: "rise", color: "peach" },
+    { say: "Paise tab, jab kaam kare.", x: 540, y: 1134, size: 74, in: T.pay, how: "rise", color: "peach" },
   ],
   rest_from: T.pay + 14, grounds: [["#F47C60", 0]], bed: [
     { from: 0, to: 116, chord: ["D2", "A2", "F3"], db: -41, bright: 0.28, fade: 16, fall: 12 },
@@ -114,11 +117,12 @@ export const film: Film = {
     { f: T.again - 2, s: "notch", note: "A4", db: -18 }, { f: T.blocked - 14, s: "wheel", len: 15, rate: 24, end: 8, note: "A4", db: -24 }, { f: T.blocked + 1, s: "lock", note: "C3", db: -13 }, { f: T.blocked + 1, s: "thud", note: "C2", db: -13 },
     { f: T.again2 - 2, s: "notch", note: "A4", db: -18 }, { f: T.invoice - 14, s: "wheel", len: 14, rate: 24, end: 8, note: "A4", db: -24 }, { f: T.invoice, s: "lock", note: "A#2", db: -13 }, { f: T.gaya + 2, s: "thud", note: "A#1", db: -9 },
     { f: T.whole, s: "air", len: 24, db: -27 }, { f: T.nahi, s: "tap", note: "D4", db: -18 },
-    { f: T.roll, s: "whirr", len: 42, note: "D2", db: -20 }, { f: T.roll + 4, s: "wheel", len: 34, rate: 14, end: 5, note: "D4", db: -25 }, { f: T.stand - 3, s: "thud", note: "G2", db: -11 }, { f: T.stand - 1, s: "glass", note: "D4", db: -24 },
+    { f: 355, s: "wheel", len: 8, rate: 16, end: 8, note: "A4", db: -26 }, { f: 374, s: "tap", note: "D4", db: -20 },
+    { f: T.roll - 6, s: "whirr", len: 48, note: "D2", db: -20 }, { f: HIT + 1, s: "thud", note: "D2", db: -8 }, { f: HIT, s: "rim", db: -23 }, { f: HIT + 4, s: "wheel", len: 28, rate: 18, end: 5, note: "D4", db: -26 }, { f: T.stand - 3, s: "lock", note: "G3", db: -14 },
     { f: T.teen - 2, s: "tap", note: "G4", db: -20 }, { f: T.teen + 8, s: "whirr", len: 22, note: "G2", db: -27 }, { f: T.teen + 25, s: "lock", note: "G3", db: -15 },
     ...["G4", "A4", "B4", "D5", "E5", "G5", "A5"].map((note, i) => ({ f: DAYS[i]! + 3, s: "notch", note, db: -21 })),
     { f: T.safe - 3, s: "air", len: 9, db: -25 }, { f: T.safe + 3, s: "lock", note: "D3", db: -11 },
-    ...SPINS.map((f, i) => ({ f: f - 2, s: "notch", note: i === 5 ? "G5" : "D5", db: -19 })), { f: T.inbox, s: "lock", note: "G3", db: -15 }, { f: T.reply, s: "lock", note: "C4", db: -14 }, { f: T.reply + 14, s: "glass", note: "G4", db: -17 },
+    ...SPINS.flatMap((f, i) => [{ f: f - 15, s: "wheel", len: 15, rate: 24, end: 8, note: "D5", db: -25 }, { f: f + 1, s: "lock", note: ["G3", "B3", "D4"][i]!, db: -14 }]), { f: T.reply, s: "lock", note: "C4", db: -14 }, { f: T.reply + 14, s: "glass", note: "G4", db: -17 },
     { f: T.name, s: "air", len: 20, db: -28 }, { f: T.brand + 2, s: "pluck", note: "D3", db: -19 },
     { f: T.small, s: "air", len: 15, db: -26 }, { f: T.go, s: "wheel", len: 26, rate: 30, end: 10, note: "A4", db: -24 }, { f: T.stop - 2, s: "lock", note: "D4", db: -13 },
     { f: T.pay + 3, s: "pluck", note: "A3", db: -22 }, { f: T.pay + 45, s: "notch", note: "F#5", db: -17 }, { f: T.pay + 45, s: "glass", note: "D4", db: -22 },
