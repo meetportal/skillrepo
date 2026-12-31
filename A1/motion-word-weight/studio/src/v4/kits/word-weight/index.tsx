@@ -1,7 +1,7 @@
 import { FC, ReactNode, useId } from "react";
 import { AbsoluteFill } from "remotion";
 import { CURVES, hand, lin, mix, soft, tint } from "./ease";
-import { Bin, Body, Bowl, Cord, Film, Motion, P2, Pool, Pose, Support, Text, expand, footOf, homes, keyOfFilm, lineOf, shapeOf, styleOf, tieAt, turn } from "./film";
+import { Bin, Body, Bowl, Cord, Film, Motion, P2, Pool, Pose, Support, Text, expand, footAt, footOf, homes, keyOfFilm, lineOf, shapeOf, styleOf, tieAt, turn } from "./film";
 import { layout, startX } from "./type";
 export * from "./ease";
 export * from "./film";
@@ -9,7 +9,7 @@ export * from "./type";
 
 /** a name of look, or hex */
 export const colorOf = (film: Film, c: string | undefined, other: string) => { const k = film.look as unknown as Record<string, string>; return !c ? other : c.startsWith("#") ? c : k[c] ?? other; };
-export const groundAt = (film: Film, f: number) => { let g = film.grounds[0]![0]; film.grounds.forEach(([c, at], i) => { if (i && f >= at) g = tint(g, c, hand(f, at, 18)); }); return colorOf(film, g, g); };
+export const groundAt = (film: Film, f: number) => { let g = film.grounds[0]![0]; film.grounds.forEach(([c, at, len], i) => { if (i && f >= at) g = tint(g, c, len === 1 ? 1 : hand(f, at, len ?? 18)); }); return colorOf(film, g, g); };
 
 const known = new WeakMap<Film, { bodies: Body[]; home: Record<string, Pose> }>();
 const allOf = (film: Film) => { let k = known.get(film); if (!k) { const bodies = expand(film); k = { bodies, home: homes(film, bodies) }; known.set(film, k); } return k; };
@@ -124,7 +124,7 @@ const Lid: FC<{ bin: Bin; f: number; color: string }> = ({ bin, f, color }) => {
 const CordLine: FC<{ film: Film; motion: Motion; c: Cord; f: number }> = ({ film, motion, c, f }) => {
   const t = motion.tracks[c.id], all = allOf(film).bodies, b = all.find((q) => q.id === c.body) ?? film.supports.find((q) => q.id === c.body)!;
   if (!t || f < (c.in ?? 0)) return null;
-  const from: P2 = Array.isArray(c.from) || "above" in c.from ? [poseOf(motion, c.id, f)[0], poseOf(motion, c.id, f)[1]] : (() => { const q = c.from, d = all.find((k) => k.id === q.body) ?? film.supports.find((k) => k.id === q.body)!, p = poseOf(motion, q.body, f), k = tieAt(film, d, q.at), s = shapeOf(film, d), r = turn([k[0], k[1] + (s.y1 - s.y0) * 0.5], p[2]); return [p[0] + r[0], p[1] + r[1]] as P2; })();
+  const from: P2 = Array.isArray(c.from) || "above" in c.from ? [poseOf(motion, c.id, f)[0], poseOf(motion, c.id, f)[1]] : (() => { const q = c.from, d = all.find((k) => k.id === q.body) ?? film.supports.find((k) => k.id === q.body)!, p = poseOf(motion, q.body, f), r = turn(footAt(film, d, q.at), p[2]); return [p[0] + r[0], p[1] + r[1]] as P2; })();
   const cut = t.end ?? Infinity, g = Math.min(f, cut), p = poseOf(motion, c.body, g), k = turn(tieAt(film, b, c.at), p[2]), to: P2 = [p[0] + k[0], p[1] + k[1]], line = c.line ?? 5, col = supportColor(film, c);
   if (f >= cut + 10) return null;
   if (f >= cut) { const u = soft(f, cut, 9); return <path d={`M${from.join(" ")}L${mix(to[0], from[0], u)} ${mix(to[1], from[1], u)}`} stroke={col} strokeWidth={line} strokeLinecap="round" />; }

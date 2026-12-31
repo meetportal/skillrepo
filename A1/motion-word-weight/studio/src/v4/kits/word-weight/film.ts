@@ -54,6 +54,8 @@ export type Body = {
   set?: boolean;
   /** which bodies it can touch: bodies of different non-zero layers pass each other (supports are touched by all) */
   layer?: number;
+  /** passes in front of these supports instead of touching them */
+  through?: string[];
 };
 type Common = { id: string; color?: string; acts?: Act[]; in?: number };
 export type Ledge = Common & { kind: "ledge"; x: number; y: number; w: number; h: number; rot?: number; r?: number; /** leg down to this y */ leg?: number; legW?: number };
@@ -68,7 +70,7 @@ export type Beam = Common & {
   solid?: "outline" | "box"; weight?: number; /** cannot move before an act `free` */ locked?: boolean; set?: boolean; rot?: number;
 };
 export type CordEnd = "c" | "l" | "r" | number;
-export type Cord = Common & { kind: "cord"; /** a point; `above`: straight over the knot at this y; or another body */ from: P2 | { above: number } | { body: string; at?: CordEnd }; body: string; /** c middle, l and r near the ends, or px from the middle */ at?: CordEnd; line?: number; length?: number };
+export type Cord = Common & { kind: "cord"; /** a point; `above`: straight over the knot at this y; or another body */ from: P2 | { above: number } | { body: string; at?: CordEnd }; body: string; /** c middle, l and r near the ends, or px from the middle */ at?: CordEnd; line?: number; length?: number; /** longer than the way between its ends on frame 0: hangs loose first, takes hold later */ slack?: number };
 export type Bowl = Common & { kind: "bowl"; x: number; y: number; w: number; h: number; line?: number };
 export type Bin = Common & { kind: "bin"; x: number; y: number; w: number; h: number; line?: number; lid?: boolean; /** px the foot is narrower on each side */ taper?: number };
 export type Pool = Common & { kind: "pool"; x?: number; y: number; w?: number; h?: number; /** colour of what is under the level; default hidden */ under?: string; /** 1 like water, 3 like honey */ thick?: number };
@@ -83,7 +85,7 @@ export type Film = {
   gravity?: number;
   look: { ground: string; ink: string; support: string; accent: string; paper: string; font: string; wght?: number; wdth?: number; track?: number };
   bodies: Body[]; supports: Support[]; texts?: Text[];
-  lens?: Lens[]; grounds: [string, number][];
+  lens?: Lens[]; /** colour, frame, and over how many frames it comes (18; 1 is a cut) */ grounds: [string, number, number?][];
   tempo?: [number, number][];
   wishes?: Wish[]; takes?: number; seed?: number;
   /** notes for contacts, from the heaviest to the lightest */
@@ -256,6 +258,13 @@ export const tieAt = (film: Film, b: Body | Support, at: CordEnd = "c"): P2 => {
     if (y < Infinity) return [q, y];
   }
   return [x, s.y0];
+};
+/** foot of the ink at x px beside the origin: where a cord that hangs from a word begins */
+export const footAt = (film: Film, b: Body | Support, at: CordEnd = "c"): P2 => {
+  const s = shapeOf(film, b), [x] = tieAt(film, b, at);
+  let y = -Infinity;
+  for (const p of s.polys) p.forEach((a, i) => { const n = p[(i + 1) % p.length]!; if (Math.min(a[0], n[0]) <= x && Math.max(a[0], n[0]) > x) y = Math.max(y, a[1] + ((n[1] - a[1]) * (x - a[0])) / (n[0] - a[0])); });
+  return [x, y > -Infinity ? y - 4 : s.y1];
 };
 /** height of the foot of a beam */
 export const footOf = (film: Film, s: Beam, home = homes(film)): number => {
