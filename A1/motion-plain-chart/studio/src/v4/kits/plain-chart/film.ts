@@ -11,7 +11,7 @@ export type Look = { ground: string; ink: string; quiet: string; accent: string;
 export type View = Timed & { x?: XY; y?: XY; plot?: Box; follow?: string; hold?: XY; span?: XY; only?: "x" | "y"; calm?: number };
 /** Data value, word, and if it is not always there: [from frame, to frame]. The same value may stand twice with other frames. */
 export type Word = [number, string] | [number, string, XY];
-export type AxisSide = { words?: Word[]; line?: boolean; rules?: boolean; side?: "low" | "high"; free?: boolean };
+export type AxisSide = { words?: Word[]; line?: boolean; rules?: boolean; /** pixel x where the rules begin, so that they stop beside a bar */ from?: number; side?: "low" | "high"; free?: boolean };
 export type Axis = { x?: AxisSide; y?: AxisSide; color?: string; size?: number; wght?: number; in?: number; out?: number; width?: number };
 type Coloured = { color?: string; tints?: [string, number, number?][] };
 type Life = { in?: number; out?: number };
