@@ -1,11 +1,11 @@
 import { clamp } from "./ease";
-import aleo from "./aleo.json";
-import besley from "./besley.json";
-import literata from "./literata.json";
+import newsreader from "./newsreader.json";
+import schibsted from "./schibsted.json";
+import sofia from "./sofia.json";
 
 type Glyph = { o: string; p: number[][]; a: number[] };
 type Face = { upm: number; cap: number; xh: number; wght: number[]; wdth: number[] | null; space: number[]; glyphs: Record<string, Glyph>; kern: Record<string, number[]> };
-const FACES = Object.fromEntries(Object.entries({ besley, literata, aleo }).map(([k, v]) => [k, [v, v]])) as unknown as Record<string, [Face, Face]>;
+const FACES = Object.fromEntries(Object.entries({ newsreader, schibsted, sofia }).map(([k, v]) => [k, [v, v]])) as unknown as Record<string, [Face, Face]>;
 /** Add a face made by tools/type_outlines.py under a name of its own. Other kits bring their typefaces this way. */
 export const addFace = (name: string, upright: unknown, italic: unknown = upright) => { FACES[name] = [upright as Face, italic as Face]; };
 
@@ -18,20 +18,20 @@ export type Style = {
   italic?: boolean;
   /** in em; -0.02 for quiet lines, -0.035 to -0.045 for key words */
   track?: number;
-  font?: "besley" | "literata" | "aleo" | (string & {});
+  font?: "newsreader" | "schibsted" | "sofia" | (string & {});
   /** extra space in em after a pair, for kerning by eye: { "rd": -0.01 } */
   pairs?: Record<string, number>;
 };
 export type Placed = { ch: string; i: number; x: number; adv: number; d: string; x0: number; x1: number; y0: number; y1: number };
-export type Line = { glyphs: Placed[]; width: number; x0: number; x1: number; top: number; bottom: number; cap: number; xh: number; size: number };
+export type Row = { glyphs: Placed[]; width: number; x0: number; x1: number; top: number; bottom: number; cap: number; xh: number; size: number };
 
-const cache = new Map<string, Line>();
+const cache = new Map<string, Row>();
 /** Exact outlines and ink edges of one line. x runs from 0, the baseline is y 0, up is negative. */
-export const layout = (text: string, s: Style): Line => {
+export const layout = (text: string, s: Style): Row => {
   const key = text + JSON.stringify(s);
   const hit = cache.get(key);
   if (hit) return hit;
-  const face = FACES[s.font ?? "besley"]?.[s.italic ? 1 : 0];
+  const face = FACES[s.font ?? "newsreader"]?.[s.italic ? 1 : 0];
   if (!face) throw new Error(`no typeface called "${s.font}"; add it with addFace`);
   const wt = clamp(((s.wght ?? 600) - face.wght[0]!) / (face.wght[1]! - face.wght[0]!));
   const wd = face.wdth ? clamp(((s.wdth ?? 100) - face.wdth[0]!) / (face.wdth[1]! - face.wdth[0]!)) : 0;
@@ -63,7 +63,7 @@ export const layout = (text: string, s: Style): Line => {
     x += adv + (face.kern[ch + next] ? at(face.kern[ch + next]!) * u : 0) + gap;
   });
   if (!glyphs.length) throw new Error("layout: the text is empty");
-  const line: Line = {
+  const line: Row = {
     glyphs, size: s.size, width: x, cap: face.cap * u, xh: face.xh * u,
     x0: Math.min(...glyphs.map((g) => g.x0)), x1: Math.max(...glyphs.map((g) => g.x1)),
     top: Math.min(...glyphs.map((g) => g.y0)), bottom: Math.max(...glyphs.map((g) => g.y1)),
@@ -74,7 +74,7 @@ export const layout = (text: string, s: Style): Line => {
 };
 
 /** Where to start a line so that its ink sits centred (or left, right) on x. Closing punctuation hangs outside the centre. */
-export const startX = (l: Line, x: number, align: "c" | "l" | "r" = "c", hang = true) => {
+export const startX = (l: Row, x: number, align: "c" | "l" | "r" = "c", hang = true) => {
   const last = l.glyphs[l.glyphs.length - 1]!;
   const end = hang && ".,".includes(last.ch) && l.glyphs.length > 1 ? l.glyphs[l.glyphs.length - 2]!.x1 + (last.x1 - last.x0) * 0.5 : l.x1;
   return align === "l" ? x - l.x0 : align === "r" ? x - l.x1 : x - (l.x0 + end) / 2;

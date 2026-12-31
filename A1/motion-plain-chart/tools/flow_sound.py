@@ -1,10 +1,10 @@
-"""Sound for motion-one-sheet: small tuned sounds, a tonal bed and the mix, all made here.
+"""Sound for motion-plain-chart: small tuned sounds, a tonal bed and the mix, all made here.
 
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<id>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
 
 film.json holds "frames", "bed": [{"from", "to", "chord": ["D2","A2","E3"], "db", "bright"}] and
 "sounds": [{"f": frame of contact, "s": name, "db", "note", "len" (frames), "to" (note), "pan"}]
-Names: tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat, and paper: sheet crease land pat stamp tear ink. Level -20 is a clear event, -30 a detail.
+Names: tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat, trace (a tone whose pitch is the data of a line: chart_check writes it), and stamp land. Level -20 is a clear event, -30 a detail.
 Every sound starts on its frame; air is centred on it. Master: -14 LUFS, true peak under -1 dB."""
 import argparse
 import json
@@ -83,21 +83,18 @@ def make(c):
         x = t(.3); y = np.sin(2 * np.pi * (f * x + f * .5 * (1 - np.exp(-x * 40)) / 40)) * np.exp(-x * 17) + .2 * norm(noise(.3, 700, 4000)) * np.exp(-x * 120)
     elif s == "hat":
         x = t(.55); y = noise(.55, 5200, 15000) * np.exp(-x * 11) + .35 * sum(np.sin(2 * np.pi * q * x) for q in (5230, 6890, 8420, 9770)) / 4 * np.exp(-x * 14)
-    elif s == "sheet":   # a panel of paper on its way through the air
-        x = np.linspace(0, 1, int(n * R)); crackle = np.convolve((rng.random(len(x)) < .0011) * rng.standard_normal(len(x)), np.exp(-np.arange(300) / 45), "same")
-        y = norm(noise(n, 700, 4200)) * np.sin(np.pi * x ** .8) ** 2.2 * .55 + .5 * norm(crackle) * np.sin(np.pi * x) ** 1.5
-    elif s == "crease":   # the fold is pressed: a short dry snap with a little body
-        x = t(.16); y = norm(noise(.16, 1400, 8000)) * np.exp(-x * 120) + .45 * norm(noise(.16, 2500, 9000)) * np.exp(-((x - .03) * 90) ** 2) + .55 * np.sin(2 * np.pi * f * x) * np.exp(-x * 60)
+    elif s == "trace":   # the line can be heard: its value is the pitch
+        if "pitch" not in c:
+            raise SystemExit("trace has no pitch: run tools/chart_check.ts first")
+        m = len(c["pitch"]); x = np.linspace(0, m - 1, int((m - 1) / FPS * R))
+        ph = 2 * np.pi * np.cumsum(440 * 2 ** ((np.interp(x, np.arange(m), c["pitch"]) - 69) / 12)) / R
+        y = np.sin(ph) + .28 * np.sin(2 * ph) + .1 * np.sin(3 * ph)
+        y = y * (.9 + .1 * np.sin(2 * np.pi * 4.6 * x / FPS)) + .05 * norm(noise(len(x) / R + .01, 2500, 8000))[:len(x)]
+        y = edge(y, min(.12, len(x) / R / 3), min(.16, len(x) / R / 3))
     elif s in ("land", "pat"):   # paper lies down on the table; pat has more hand in it
         x = t(.25); y = norm(noise(.25, 180, 1700)) * np.exp(-x * (42 if s == "pat" else 60)) + (.9 if s == "pat" else .5) * np.sin(2 * np.pi * (f / 2 * x + 5 * (1 - np.exp(-x * 60)) / 60)) * np.exp(-x * 26)
     elif s == "stamp":   # wood on paper on a table
         x = t(.5); y = np.sin(2 * np.pi * (f * x + f * .7 * (1 - np.exp(-x * 50)) / 50)) * np.exp(-x * 17) + .5 * np.sin(2 * np.pi * 410 * x) * np.exp(-x * 70) + .5 * norm(noise(.5, 500, 5000)) * np.exp(-x * 150)
-    elif s == "tear":   # hole after hole
-        x = np.linspace(0, 1, int(n * R)); y = noise(n, 900, 7000) * .25 * np.sin(np.pi * x ** .7); m = max(6, int(n * 60))
-        for q in range(m):
-            k = int(len(x) * (q + .5) / m * .97); e = min(500, len(x) - k); y[k:k + e] += rng.uniform(.5, 1) * rng.standard_normal(e) * np.exp(-np.arange(e) / 70)
-    elif s == "ink":   # the stamp lets go
-        x = t(.09); y = norm(noise(.09, 2200, 9000)) * np.exp(-((x - .03) * 70) ** 2)
     else:
         raise SystemExit(f"no sound called {s}")
     return edge(norm(y)) * 10 ** (c.get("db", -24) / 20)

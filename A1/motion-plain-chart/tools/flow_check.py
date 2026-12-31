@@ -1,4 +1,4 @@
-"""Check a motion-one-sheet film: reading time, text size, safe area, digits, rests, and with a render also brightness changes and stillness at the end.
+"""Check a motion-plain-chart film: reading time, text size, safe area, digits, rests, and with a render also brightness changes and stillness at the end.
 
 .venv/bin/python tools/flow_check.py reels/<id>/film.json [out/v4/<id>.mp4] [--scene]     --scene: one scene under 10 s
 
@@ -18,7 +18,7 @@ bad, note = [], []
 for x in film["texts"]:
     say, stay = x["say"], x["out"] - x["in"]
     x0, y0, x1, y1 = x["box"]
-    if any(c.isdigit() for c in say):
+    if any(c.isdigit() for c in say) and not film.get("source"):
         bad.append(f"digit in '{say}'")
     if not x.get("set") and (x0 < 70 or x1 > 1010 or y0 < 270 or y1 > 1300):
         bad.append(f"'{say}' leaves the safe area: {x['box']}")
