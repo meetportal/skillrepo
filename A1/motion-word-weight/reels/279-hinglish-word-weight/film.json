@@ -66,7 +66,7 @@
    "f": 0,
    "s": "thud",
    "note": "Eb3",
-   "db": -19.8,
+   "db": -19.5,
    "pan": 0.48,
    "who": "list on saath"
   },
@@ -75,16 +75,37 @@
    "f": 0,
    "s": "thud",
    "note": "Eb3",
-   "db": -18.8,
+   "db": -18.6,
    "pan": 0.48,
    "who": "saath on start"
   },
   {
-   "f": 2,
+   "f": 6,
+   "s": "snap",
+   "note": "C3",
+   "db": -27
+  },
+  {
+   "auto": true,
+   "f": 16,
+   "s": "thud",
+   "note": "Eb3",
+   "db": -21.6,
+   "pan": 0.48,
+   "who": "dom on poori"
+  },
+  {
+   "f": 17,
+   "s": "thud",
+   "note": "C3",
+   "db": -22
+  },
+  {
+   "f": 22,
    "s": "stretch",
    "note": "C3",
    "to": "Eb3",
-   "len": 36,
+   "len": 16,
    "db": -36
   },
   {
@@ -112,18 +133,30 @@
    "db": -38
   },
   {
-   "f": 126,
+   "f": 119,
    "s": "creak",
    "note": "C3",
-   "len": 26,
-   "db": -31
+   "len": 18,
+   "db": -29
   },
   {
-   "f": 160,
+   "f": 121,
+   "s": "thud",
+   "note": "C3",
+   "db": -27
+  },
+  {
+   "f": 155,
    "s": "creak",
    "note": "Eb3",
    "len": 20,
-   "db": -29
+   "db": -27
+  },
+  {
+   "f": 157,
+   "s": "thud",
+   "note": "Eb3",
+   "db": -25
   },
   {
    "f": 182,
@@ -133,191 +166,130 @@
   },
   {
    "auto": true,
-   "f": 199.4,
+   "f": 199.3,
    "s": "thud",
    "note": "Eb3",
    "db": -22.3,
-   "pan": 0.15,
+   "pan": 0.09,
    "who": "dom on poori"
   },
   {
    "auto": true,
-   "f": 203.4,
+   "f": 205.4,
    "s": "thud",
    "note": "Eb3",
-   "db": -15.1,
+   "db": -18.8,
    "pan": 0.19,
    "who": "saath on pan"
   },
   {
    "auto": true,
-   "f": 204.4,
+   "f": 206.6,
    "s": "thud",
    "note": "Eb3",
    "db": -11,
-   "pan": 0.23,
+   "pan": 0.15,
    "who": "list on saath"
   },
   {
    "auto": true,
-   "f": 212.1,
+   "f": 213.6,
    "s": "thud",
    "note": "Eb3",
-   "db": -11,
-   "pan": -0.49,
+   "db": -11.2,
+   "pan": -0.58,
    "who": "dom on pan"
   },
   {
-   "auto": true,
-   "by": true,
-   "f": 216,
-   "s": "snap",
-   "note": "D4",
-   "db": -22,
-   "who": "l0 is cut"
-  },
-  {
-   "f": 268,
+   "f": 248,
    "s": "creak",
    "note": "G2",
-   "len": 24,
+   "len": 40,
    "db": -28
   },
   {
-   "f": 284,
+   "f": 282,
    "s": "slide",
    "len": 14,
-   "db": -29
+   "db": -27
   },
   {
    "auto": true,
-   "f": 294.9,
+   "f": 313.3,
+   "s": "knock",
+   "note": "C4",
+   "db": -26.1,
+   "pan": -0.15,
+   "who": "invoice on dom"
+  },
+  {
+   "f": 315,
    "s": "thud",
-   "note": "Eb3",
-   "db": -19.8,
-   "pan": -0.1,
-   "who": "list on saath"
+   "note": "G3",
+   "db": -17
   },
   {
-   "auto": true,
-   "f": 301.1,
-   "s": "thud",
-   "note": "Eb3",
-   "db": -15.4,
-   "pan": -0.46,
-   "who": "dom on pan"
-  },
-  {
-   "auto": true,
-   "by": true,
-   "f": 303,
-   "s": "snap",
-   "note": "D4",
-   "db": -22,
-   "who": "tow is cut"
-  },
-  {
-   "auto": true,
-   "f": 315.3,
-   "s": "thud",
-   "note": "Bb3",
-   "db": -13.8,
-   "pan": 0,
-   "who": "invoice on list"
-  },
-  {
-   "f": 326,
+   "f": 327,
    "s": "air",
    "len": 24,
    "db": -36
   },
   {
    "auto": true,
-   "f": 330.9,
-   "s": "thud",
+   "f": 366,
+   "s": "knock",
    "note": "Bb3",
-   "db": -21.5,
-   "pan": 0.18,
-   "who": "invoice on saath"
+   "db": -27.6,
+   "pan": 0.34,
+   "who": "own0 on mail0"
   },
   {
-   "f": 343,
+   "auto": true,
+   "f": 366,
+   "s": "knock",
+   "note": "Bb3",
+   "db": -26.3,
+   "pan": 0.34,
+   "who": "mail0 on earth"
+  },
+  {
+   "f": 371,
    "s": "pluck",
    "note": "Eb4",
-   "db": -26,
-   "pan": -0.4
+   "db": -23
   },
   {
-   "auto": true,
-   "f": 355,
-   "s": "knock",
-   "note": "C4",
-   "db": -35.7,
-   "pan": 0.16,
-   "who": "own1 on few1"
-  },
-  {
-   "auto": true,
-   "f": 355,
-   "s": "knock",
-   "note": "C4",
-   "db": -34.3,
-   "pan": 0.16,
-   "who": "few1 on earth"
-  },
-  {
-   "f": 355,
-   "s": "pluck",
-   "note": "G4",
-   "db": -26
-  },
-  {
-   "auto": true,
-   "f": 366,
-   "s": "knock",
-   "note": "C4",
-   "db": -35.7,
-   "pan": 0.53,
-   "who": "own2 on few2"
-  },
-  {
-   "auto": true,
-   "f": 366,
-   "s": "knock",
-   "note": "C4",
-   "db": -34.3,
-   "pan": 0.53,
-   "who": "few2 on earth"
-  },
-  {
-   "f": 366,
-   "s": "pluck",
-   "note": "Bb4",
-   "db": -26,
-   "pan": 0.4
-  },
-  {
-   "f": 400,
-   "s": "tick",
-   "note": "Eb4",
-   "db": -28,
-   "pan": -0.4
-  },
-  {
-   "f": 419,
-   "s": "tick",
-   "note": "G4",
-   "db": -28
-  },
-  {
-   "f": 433,
+   "f": 376,
    "s": "tick",
    "note": "Bb4",
-   "db": -28,
-   "pan": 0.4
+   "db": -29
   },
   {
-   "f": 476,
+   "f": 399,
+   "s": "pluck",
+   "note": "G4",
+   "db": -23
+  },
+  {
+   "f": 403,
+   "s": "tick",
+   "note": "D4",
+   "db": -29
+  },
+  {
+   "f": 427,
+   "s": "pluck",
+   "note": "Bb4",
+   "db": -23
+  },
+  {
+   "f": 431,
+   "s": "tick",
+   "note": "F4",
+   "db": -29
+  },
+  {
+   "f": 478,
    "s": "tick",
    "note": "C4",
    "db": -30
@@ -329,59 +301,102 @@
    "db": -30
   },
   {
-   "f": 540,
+   "f": 532,
    "s": "drag",
-   "len": 26,
+   "len": 34,
    "db": -40
   },
   {
    "f": 571,
    "s": "pluck",
    "note": "Eb3",
-   "db": -21
+   "db": -20
   },
   {
-   "f": 597,
-   "s": "pluck",
-   "note": "Bb3",
-   "db": -25
-  },
-  {
-   "f": 676,
-   "s": "tick",
-   "note": "Eb4",
-   "db": -28
-  },
-  {
-   "f": 712,
-   "s": "pluck",
-   "note": "Ab3",
-   "db": -23
-  },
-  {
-   "f": 758,
-   "s": "pluck",
-   "note": "C4",
+   "f": 572,
+   "s": "thud",
+   "note": "Eb3",
    "db": -24
   },
   {
-   "f": 780,
+   "f": 606,
+   "s": "thud",
+   "note": "Bb2",
+   "db": -24
+  },
+  {
+   "f": 606,
+   "s": "pluck",
+   "note": "Bb3",
+   "db": -26
+  },
+  {
+   "f": 638,
+   "s": "draw",
+   "note": "Eb3",
+   "to": "Ab3",
+   "len": 18,
+   "db": -33
+  },
+  {
+   "f": 714,
+   "s": "thud",
+   "note": "Ab2",
+   "db": -23
+  },
+  {
+   "f": 714,
+   "s": "pluck",
+   "note": "Ab3",
+   "db": -24
+  },
+  {
+   "f": 757,
+   "s": "thud",
+   "note": "Ab2",
+   "db": -17
+  },
+  {
+   "f": 757,
+   "s": "creak",
+   "note": "Ab2",
+   "len": 12,
+   "db": -27
+  },
+  {
+   "f": 779,
    "s": "pluck",
    "note": "Eb4",
    "db": -25
   },
   {
-   "f": 796,
+   "f": 790,
    "s": "tick",
    "note": "C4",
-   "db": -33
+   "db": -32
   },
   {
-   "f": 817,
+   "f": 802,
+   "s": "creak",
+   "note": "Ab2",
+   "len": 9,
+   "db": -26
+  },
+  {
+   "auto": true,
+   "f": 803.1,
+   "s": "knock",
+   "note": "C4",
+   "db": -29.8,
+   "pan": 0.33,
+   "who": "url on pan2"
+  },
+  {
+   "f": 815,
    "s": "draw",
    "note": "Ab2",
    "to": "Eb2",
-   "len": 18,
+   "len": 16,
    "db": -32
   }
  ],
@@ -389,7 +404,7 @@
   {
    "say": "EK SAATH",
    "in": 0,
-   "out": 67,
+   "out": 65,
    "size": 175,
    "box": [
     110,
@@ -402,7 +417,7 @@
   {
    "say": "LIST",
    "in": 0,
-   "out": 73,
+   "out": 71,
    "size": 389,
    "box": [
     110,
@@ -427,14 +442,14 @@
   },
   {
    "say": "EK DOMAIN",
-   "in": 0,
-   "out": 50,
-   "size": 156,
+   "in": 82,
+   "out": 105,
+   "size": 135,
    "box": [
-    110,
-    439,
-    970,
-    551
+    168,
+    580,
+    912,
+    677
    ],
    "body": "dom"
   },
@@ -442,36 +457,36 @@
    "say": "pakda…",
    "in": 111,
    "out": 139,
-   "size": 119,
+   "size": 107,
    "box": [
-    -43,
-    615,
-    411,
-    722
+    523,
+    655,
+    931,
+    751
    ]
   },
   {
    "say": "pakda…",
    "in": 146,
    "out": 176,
-   "size": 87,
+   "size": 91,
    "box": [
-    49,
-    806,
-    381,
-    885
+    56,
+    858,
+    403,
+    939
    ]
   },
   {
    "say": "INVOICE",
-   "in": 167,
+   "in": 164,
    "out": 204,
-   "size": 75,
+   "size": 86,
    "box": [
-    747,
-    1131,
-    1055,
-    1185
+    710,
+    1160,
+    1062,
+    1222
    ],
    "body": "invoice"
   },
@@ -479,259 +494,273 @@
    "say": "gir gaya.",
    "in": 183,
    "out": 212,
-   "size": 125,
+   "size": 138,
    "box": [
-    215,
-    390,
-    754,
-    511
+    198,
+    442,
+    789,
+    575
    ],
    "last": 191
   },
   {
    "say": "SPAM",
-   "in": 196,
+   "in": 203,
    "out": 840,
    "size": 300,
    "box": [
-    -1291,
-    4642,
-    -448,
-    4858
+    -2341,
+    4592,
+    -1498,
+    4808
    ]
   },
   {
-   "say": "MAIL",
-   "in": 355,
-   "out": 394,
-   "size": 114,
+   "say": "PEHLA DOMAIN",
+   "in": 354,
+   "out": 376,
+   "size": 156,
    "box": [
-    65,
-    1120,
-    345,
-    1199
-   ],
-   "body": "few0"
-  },
-  {
-   "say": "ALAG DOMAIN",
-   "in": 355,
-   "out": 390,
-   "size": 71,
-   "box": [
-    65,
-    969,
-    345,
-    1109
+    230,
+    704,
+    850,
+    974
    ],
    "body": "own0"
   },
   {
    "say": "MAIL",
    "in": 355,
-   "out": 416,
-   "size": 114,
+   "out": 379,
+   "size": 252,
    "box": [
-    400,
-    1120,
-    680,
-    1199
+    230,
+    973,
+    850,
+    1149
    ],
-   "body": "few1",
+   "body": "mail0"
+  },
+  {
+   "say": "MAIL",
+   "in": 396,
+   "out": 407,
+   "size": 252,
+   "box": [
+    230,
+    953,
+    850,
+    1129
+   ],
+   "body": "mail1",
    "set": true
   },
   {
-   "say": "ALAG DOMAIN",
-   "in": 355,
-   "out": 413,
-   "size": 71,
+   "say": "DOOSRA DOMAIN",
+   "in": 396,
+   "out": 403,
+   "size": 147,
    "box": [
-    400,
-    969,
-    680,
-    1109
+    230,
+    709,
+    850,
+    954
    ],
    "body": "own1",
    "set": true
   },
   {
    "say": "MAIL",
-   "in": 355,
-   "out": 439,
-   "size": 114,
+   "in": 424,
+   "out": 435,
+   "size": 252,
    "box": [
-    735,
-    1120,
-    1015,
-    1199
+    230,
+    933,
+    850,
+    1109
    ],
-   "body": "few2",
+   "body": "mail2",
    "set": true
   },
   {
-   "say": "ALAG DOMAIN",
-   "in": 355,
-   "out": 436,
-   "size": 71,
+   "say": "TEESRA DOMAIN",
+   "in": 424,
+   "out": 433,
+   "size": 153,
    "box": [
-    735,
-    969,
-    1015,
-    1109
+    230,
+    684,
+    850,
+    934
    ],
    "body": "own2",
    "set": true
   },
   {
    "say": "MAIN DOMAIN",
-   "in": 471,
-   "out": 531,
+   "in": 457,
+   "out": 537,
    "size": 217,
    "box": [
     110,
-    771,
+    661,
     970,
-    1202
+    1091
    ],
    "body": "main"
   },
   {
    "say": "INVOICE",
-   "in": 471,
-   "out": 531,
-   "size": 147,
+   "in": 457,
+   "out": 537,
+   "size": 157,
    "box": [
-    240,
-    666,
-    840,
-    772
+    220,
+    549,
+    860,
+    662
    ],
    "body": "invoice2"
   },
   {
    "say": "haath mat lagao.",
    "in": 490,
-   "out": 560,
+   "out": 552,
    "size": 102,
    "box": [
     110,
-    1288,
+    1228,
     972,
-    1382
+    1322
    ],
    "last": 515
   },
   {
    "say": "ab",
-   "in": 532,
-   "out": 570,
+   "in": 550,
+   "out": 571,
    "size": 106,
    "box": [
+    378,
     415,
-    525,
-    543,
-    601
+    506,
+    491
    ]
   },
   {
    "say": "dekho…",
-   "in": 539,
-   "out": 570,
+   "in": 550,
+   "out": 571,
    "size": 106,
    "box": [
-    80,
-    645,
-    494,
-    721
+    574,
+    415,
+    988,
+    491
    ]
   },
   {
    "say": "pakda!",
    "in": 572,
-   "out": 590,
-   "size": 112,
+   "out": 586,
+   "size": 236,
    "box": [
-    590,
-    640,
-    959,
-    741
+    113,
+    682,
+    891,
+    895
    ]
   },
   {
+   "say": "PEHLA DOMAIN",
+   "in": 608,
+   "out": 636,
+   "size": 156,
+   "box": [
+    230,
+    438,
+    850,
+    708
+   ],
+   "body": "own",
+   "set": true
+  },
+  {
    "say": "REPLY",
-   "in": 595,
-   "out": 638,
+   "in": 608,
+   "out": 636,
    "size": 271,
    "box": [
     110,
-    741,
+    782,
     970,
-    930
+    971
    ],
    "body": "reply"
   },
   {
    "say": "MAILINFRA",
-   "in": 666,
-   "out": 840,
-   "size": 154,
+   "in": 664,
+   "out": 759,
+   "size": 161,
    "box": [
-    110,
-    330,
-    970,
-    438
+    90,
+    307,
+    990,
+    420
    ],
    "body": "brand"
   },
   {
    "say": "FREE MEIN START KARO",
-   "in": 712,
-   "out": 840,
-   "size": 136,
+   "in": 713,
+   "out": 759,
+   "size": 107,
    "box": [
-    110,
-    575,
-    970,
-    811
+    200,
+    519,
+    880,
+    705
    ],
    "body": "free"
   },
   {
    "say": "PAISE TAB, JAB KAAM KARE",
-   "in": 758,
-   "out": 840,
-   "size": 104,
+   "in": 761,
+   "out": 804,
+   "size": 82,
    "box": [
-    110,
-    920,
-    970,
-    1131
+    200,
+    929,
+    880,
+    1096
    ],
    "body": "paise"
   },
   {
    "say": "SPAM",
-   "in": 770,
+   "in": 772,
    "out": 840,
    "size": 150,
    "box": [
     329,
-    2254,
+    2234,
     751,
-    2362
+    2342
    ],
    "set": true
   },
   {
    "say": "mailinfra.co",
-   "in": 782,
+   "in": 779,
    "out": 840,
-   "size": 106,
+   "size": 149,
    "box": [
-    220,
-    1261,
-    860,
-    1341
+    90,
+    1232,
+    990,
+    1345
    ],
    "body": "url"
   }

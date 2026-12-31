@@ -81,7 +81,7 @@ export const World: FC<{ film: Film; motion: Motion; f: number; skip?: string[];
   const solid = film.supports.filter((s) => s.kind !== "cord" && s.kind !== "pool" && there(s.id)), pools = film.supports.filter((s): s is Pool => s.kind === "pool" && f >= (s.in ?? 0) && !skip.includes(s.id)), cords = film.supports.filter((s): s is Cord => s.kind === "cord" && !skip.includes(s.id));
   const def = (q: string) => bodies.find((b) => b.id === q) ?? film.supports.find((s) => s.id === q)!;
   const form = (d: Body | Support, fill: string) => {
-    if ("kind" in d && (d.kind === "bowl" || d.kind === "bin")) { const l = d.line ?? 14; return <><path d={"M" + lines(lineOf(d))} fill="none" stroke={fill} strokeWidth={l} strokeLinecap="round" strokeLinejoin="round" />{d.kind === "bin" && d.lid ? <Lid bin={d} f={f} color={fill} /> : null}</>; }
+    if ("kind" in d && (d.kind === "bowl" || d.kind === "bin")) { const l = d.line ?? 14; return <><path d={"M" + lines(lineOf(d, 160))} fill="none" stroke={fill} strokeWidth={l} strokeLinecap="round" strokeLinejoin="round" />{d.kind === "bin" && d.lid ? <Lid bin={d} f={f} color={fill} /> : null}</>; }
     return <path d={shapeOf(film, d).d} fill={fill} />;
   };
   const colour = (d: Body | Support) => ("kind" in d ? supportColor(film, d) : bodyColor(film, d, f));
@@ -127,6 +127,8 @@ const CordLine: FC<{ film: Film; motion: Motion; c: Cord; f: number }> = ({ film
   const from: P2 = Array.isArray(c.from) || "above" in c.from ? [poseOf(motion, c.id, f)[0], poseOf(motion, c.id, f)[1]] : (() => { const q = c.from, d = all.find((k) => k.id === q.body) ?? film.supports.find((k) => k.id === q.body)!, p = poseOf(motion, q.body, f), r = turn(footAt(film, d, q.at), p[2]); return [p[0] + r[0], p[1] + r[1]] as P2; })();
   const cut = t.end ?? Infinity, g = Math.min(f, cut), p = poseOf(motion, c.body, g), k = turn(tieAt(film, b, c.at), p[2]), to: P2 = [p[0] + k[0], p[1] + k[1]], line = c.line ?? 5, col = supportColor(film, c);
   if (f >= cut + 10) return null;
+  // loose between two things that lie on each other: nothing to see
+  if (!Array.isArray(c.from) && "body" in c.from && Math.hypot(to[0] - from[0], to[1] - from[1]) < 14) return null;
   if (f >= cut) { const u = soft(f, cut, 9); return <path d={`M${from.join(" ")}L${mix(to[0], from[0], u)} ${mix(to[1], from[1], u)}`} stroke={col} strokeWidth={line} strokeLinecap="round" />; }
   const far = Math.hypot(to[0] - from[0], to[1] - from[1]), slack = Math.max(0, poseOf(motion, c.id, f)[2] - far);
   const sag = Math.sqrt(slack * far) * 0.6;
@@ -144,7 +146,7 @@ const rideOf = (film: Film, motion: Motion | undefined, t: Text, f: number) => {
   return `translate(${b[0]} ${b[1]}) rotate(${b[2] - a[2]}) translate(${-a[0]} ${-a[1]})`;
 };
 export const Words: FC<{ film: Film; f: number; t: Text }> = ({ film, f, t }) => {
-  if (f < t.in || (t.out !== undefined && f >= t.out + 5)) return null;
+  if (f < t.in || (t.out !== undefined && f >= t.out + (t.how === "cut" ? 0 : 5))) return null;
   const st = styleOf(film, t), l = layout(t.say, st), left = startX(l, t.x, t.align ?? "c"), word = (i: number) => (t.say.slice(0, i).match(/ /g) ?? []).length;
   return <g transform={`translate(${left} ${t.y})`} fill={colorOf(film, t.color, film.look.ink)} opacity={t.out === undefined ? 1 : 1 - lin(f, t.out, t.out + 5)}>{l.glyphs.map((g) => { const a = t.at ? t.at[Math.min(word(g.i), t.at.length - 1)]! : t.in <= 0 ? t.in : t.in + word(g.i) * 3; return f < a ? null : <path key={g.i} d={g.d} opacity={t.how === "cut" || a <= 0 ? 1 : lin(f, a - 1, a + 3)} transform={`translate(${g.x} ${t.how === "cut" || a <= 0 ? 0 : (1 - soft(f, a, 10)) * t.size * 0.22})`} />; })}</g>;
 };
