@@ -6,7 +6,7 @@ import { contourBox, faceOf, Set, setText, union } from "./type";
 export type Rect = [number, number, number, number];   // x y w h
 export type View = [number, number, number];           // world x, world y, zoom
 export type Enter = "rise" | "drop" | "left" | "right" | "cut";
-export type Move = { at: number; len?: number; curve?: Curve; x?: number; y?: number; dx?: number; dy?: number; s?: number; sx?: number; sy?: number; rot?: number; ink?: string };
+export type Move = { at: number; len?: number; curve?: Curve; x?: number; y?: number; dx?: number; dy?: number; s?: number; sx?: number; sy?: number; rot?: number; step?: number; ink?: string };
 export type Thing = {
   id: string; at?: number; out?: number; x: number; y: number; ink?: string; ink2?: string; s?: number; sx?: number; sy?: number; rot?: number; far?: number;
   say?: string; size?: number; align?: "l" | "c" | "r"; track?: number; leading?: number; face?: string; beats?: number[]; nodot?: number[];
@@ -56,22 +56,22 @@ export const pane = (film: Film, id: string) => byId(film.panes, id, "pane");
 export const setOf = (film: Film, t: Thing): Set => setText(t.say!, t.size ?? 200, t.face ?? film.look.face, t);
 /** Size of a thing round its own 0,0, before it is moved or scaled. */
 export const ownBox = (film: Film, t: Thing): Box => (t.say !== undefined ? setOf(film, t).box : t.draw!.box);
-export type State = { x: number; y: number; s: number; sx: number; sy: number; rot: number; ink: string };
+export type State = { x: number; y: number; s: number; sx: number; sy: number; rot: number; step: number; ink: string };
 /** Where a thing is at a frame, without what it hangs on. Every key starts from what the one before has reached, so keys may overlap. */
 export const stateOf = (film: Film, t: Thing, f: number): State => {
-  let x = t.x, y = t.y, sx = t.sx ?? 1, sy = t.sy ?? 1, tsx = sx, tsy = sy, s = t.s ?? 1, rot = t.rot ?? 0, ink = t.ink ?? film.look.ink, tx = x, ty = y, ts = s, tr = rot;
+  let x = t.x, y = t.y, step = 1, tst = 1, sx = t.sx ?? 1, sy = t.sy ?? 1, tsx = sx, tsy = sy, s = t.s ?? 1, rot = t.rot ?? 0, ink = t.ink ?? film.look.ink, tx = x, ty = y, ts = s, tr = rot;
   for (const k of t.move ?? []) {
     const c = CURVES[k.curve ?? "glide"](f, k.at, k.len ?? 20), nx = k.x ?? tx + (k.dx ?? 0), ny = k.y ?? ty + (k.dy ?? 0), ns = k.s ?? ts, nr = k.rot ?? tr;
-    x += (nx - tx) * c; y += (ny - ty) * c; s += (ns - ts) * c; sx += ((k.sx ?? tsx) - tsx) * c; sy += ((k.sy ?? tsy) - tsy) * c; tsx = k.sx ?? tsx; tsy = k.sy ?? tsy; rot += (nr - tr) * c; [tx, ty, ts, tr] = [nx, ny, ns, nr];
+    x += (nx - tx) * c; y += (ny - ty) * c; s += (ns - ts) * c; sx += ((k.sx ?? tsx) - tsx) * c; sy += ((k.sy ?? tsy) - tsy) * c; tsx = k.sx ?? tsx; tsy = k.sy ?? tsy; step += ((k.step ?? tst) - tst) * c; tst = k.step ?? tst; rot += (nr - tr) * c; [tx, ty, ts, tr] = [nx, ny, ns, nr];
     if (k.ink && c > 0) ink = tint(ink, k.ink, c);
   }
-  return { x, y, s, sx, sy, rot, ink };
+  return { x, y, s, sx, sy, rot, step, ink };
 };
 /** The same with everything it hangs on. */
 export const worldState = (film: Film, t: Thing, f: number, list: Thing[] = film.things): State => {
   const a = stateOf(film, t, f); if (!t.with) return a;
   const p = worldState(film, byId(list, t.with, `thing "${t.id}" hangs on "${t.with}", which`), f, list), r = (p.rot * Math.PI) / 180, px = a.x * p.sx, py = a.y * p.sy;
-  return { x: p.x + p.s * (px * Math.cos(r) - py * Math.sin(r)), y: p.y + p.s * (px * Math.sin(r) + py * Math.cos(r)), s: a.s * p.s, sx: a.sx, sy: a.sy, rot: a.rot + p.rot, ink: a.ink };
+  return { x: p.x + p.s * (px * Math.cos(r) - py * Math.sin(r)), y: p.y + p.s * (px * Math.sin(r) + py * Math.cos(r)), s: a.s * p.s, sx: a.sx, sy: a.sy, step: a.step, rot: a.rot + p.rot, ink: a.ink };
 };
 export const isOn = (t: { at?: number; out?: number }, f: number) => f >= (t.at ?? 0) && f < (t.out ?? 1e9);
 export const turn = (b: Box, s: State): Box => { const r = (s.rot * Math.PI) / 180, c = Math.cos(r), n = Math.sin(r), p = [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]].map(([x, y]) => [x! * s.sx, y! * s.sy]).map(([x, y]) => [s.x + s.s * (x! * c - y! * n), s.y + s.s * (x! * n + y! * c)]); return [Math.min(...p.map((q) => q[0]!)), Math.min(...p.map((q) => q[1]!)), Math.max(...p.map((q) => q[0]!)), Math.max(...p.map((q) => q[1]!))]; };
@@ -84,7 +84,7 @@ export const copies = (t: Thing): Copy[] => {
   return out;
 };
 /** Box of a thing in the world at a frame, all copies. */
-export const boxAt = (film: Film, t: Thing, f: number, list?: Thing[]): Box => { const b = ownBox(film, t), s = worldState(film, t, f, list); return union(copies(t).map((c) => turn(b, { ...s, x: s.x + c.dx * s.s, y: s.y + c.dy * s.s, s: s.s * c.s }))); };
+export const boxAt = (film: Film, t: Thing, f: number, list?: Thing[]): Box => { const b = ownBox(film, t), s = worldState(film, t, f, list); return union(copies(t).map((c) => turn(b, { ...s, x: s.x + c.dx * s.step * s.s, y: s.y + c.dy * s.step * s.s, s: s.s * c.s }))); };
 /** The dot of the n-th i or j (or the full stop, which is the same round form) of a text: middle and half width, in the world. dotOf(film, "title", 0) -> { x, y, r } */
 export const dotOf = (film: Film, id: string, n = 0) => {
   const t = thing(film, id), set = setOf(film, t), F = faceOf(t.face ?? film.look.face); let k = 0;

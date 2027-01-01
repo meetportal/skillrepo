@@ -1,6 +1,6 @@
-/** Plain forms. Every one is drawn round its own 0,0, which lies where the comment says. `fill` is painted with `ink`, `line` is a stroke in `ink2`, `bar` a stroke in `ink`. Parts that overlap stay solid; `holes: true` lets an inner contour cut a hole. */
+/** Plain forms. Every one is drawn round its own 0,0, which lies where the comment says. `fill` is painted with `ink`, `line` is a stroke and `inlay` a surface in `ink2`, `bar` a stroke in `ink`. Parts that overlap stay solid; `holes: true` lets an inner contour cut a hole. */
 export type Box = [number, number, number, number];   // x0 y0 x1 y1
-export type Form = { fill: string; line?: string; width?: number; bar?: string; thick?: number; holes?: boolean; box: Box };
+export type Form = { fill: string; line?: string; width?: number; inlay?: string; bar?: string; thick?: number; holes?: boolean; box: Box };
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const poly = (p: number[][]) => "M" + p.map((q) => `${r1(q[0]!)} ${r1(q[1]!)}`).join("L") + "Z";
 const arcs = (r: number, cy = 0) => `M${-r} ${cy}A${r} ${r} 0 1 1 ${r} ${cy}A${r} ${r} 0 1 1 ${-r} ${cy}Z`;
@@ -12,12 +12,12 @@ export const ring = (r: number, t: number): Form => ({ fill: arcs(r) + arcs(r - 
 export const rect = (w: number, h: number): Form => ({ fill: poly([[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]]), box: [-w / 2, -h / 2, w / 2, h / 2] });
 /** middle of the flat side; the round side is up */
 export const half = (r: number): Form => ({ fill: `M${-r} 0A${r} ${r} 0 0 1 ${r} 0Z`, box: [-r, -r, r, 0] });
-/** An envelope, standing on its foot: 0,0 is the middle of the lower edge. The flap is a line in ink2; open: true puts it up. */
+/** An envelope, standing on its foot: 0,0 is the middle of the lower edge. The flap is a band in ink2, `width` px thick, that ends in the corners; open: true puts it up. */
 export const letter = (w: number, h: number, o: { open?: boolean; width?: number } = {}): Form => {
-  const t = o.width ?? Math.max(3, w * 0.035), d = h * 0.56;
+  const t = o.width ?? Math.max(3, w * 0.035), d = h * 0.56, v = t * Math.hypot(w / 2, d) / (w / 2), inlay = poly([[-w / 2, -h], [0, -h + d - v / 2], [w / 2, -h], [w / 2, -h + v], [0, -h + d + v / 2], [-w / 2, -h + v]]);
   return o.open
-    ? { fill: poly([[-w / 2, 0], [-w / 2, -h], [0, -h - d], [w / 2, -h], [w / 2, 0]]), line: `M${-w / 2} ${-h}L0 ${r1(-h + d)}L${w / 2} ${-h}`, width: t, box: [-w / 2, -h - d, w / 2, 0] }
-    : { fill: poly([[-w / 2, -h], [w / 2, -h], [w / 2, 0], [-w / 2, 0]]), line: `M${-w / 2} ${-h}L0 ${r1(-h + d)}L${w / 2} ${-h}`, width: t, box: [-w / 2, -h, w / 2, 0] };
+    ? { fill: poly([[-w / 2, 0], [-w / 2, -h], [0, -h - d], [w / 2, -h], [w / 2, 0]]), inlay, box: [-w / 2, -h - d, w / 2, 0] }
+    : { fill: poly([[-w / 2, -h], [w / 2, -h], [w / 2, 0], [-w / 2, 0]]), inlay, box: [-w / 2, -h, w / 2, 0] };
 };
 /** A dune from left foot to right foot, lean -1 to 1 moves the top. 0,0 is the middle of the ground line. */
 export const hill = (w: number, h: number, lean = 0): Form => { const x = (lean * w) / 4, a = w * 0.24; return { fill: `M${-w / 2} 0C${r1(-w / 2 + a)} 0 ${r1(x - a)} ${-h} ${r1(x)} ${-h}C${r1(x + a)} ${-h} ${r1(w / 2 - a)} 0 ${w / 2} 0Z`, box: [-w / 2, -h, w / 2, 0] }; };
