@@ -12,7 +12,7 @@ const stop = () => { console.log([...note.map((q) => "NOTE " + q), ...fault.map(
 const name = (it: Item, h?: Half) => { const q = h ? inHalf(it, h) : it; return (q.say ? `"${q.say.replace(/\n/g, " ")}"` : `${it.kind}${it.id ? ` "${it.id}"` : ` nr ${film.items.indexOf(it) + 1}`}`) + (h ? ` in ${h}` : ""); };
 
 // 1. names and values
-const TYPE = "say size align lead font wght wdth track pairs".split(" "), OWN: Record<string, string[]> = { word: [...TYPE, "beats"], sheet: [...TYPE, "w", "h", "round", "write", "pad"], disc: ["r"], ring: ["r", "line"], half: ["r", "face"], box: ["w", "h", "round"], path: ["d"] };
+const TYPE = "say size align lead font wght wdth track space pairs".split(" "), OWN: Record<string, string[]> = { word: [...TYPE, "beats"], sheet: [...TYPE, "w", "h", "round", "write", "pad"], disc: ["r"], ring: ["r", "line"], half: ["r", "face"], box: ["w", "h", "round"], path: ["d"] };
 const NEED: Record<string, string[]> = { word: ["say", "size"], sheet: ["w", "h"], disc: ["r"], ring: ["r", "line"], half: ["r"], box: ["w", "h"], path: ["d"] };
 const PROP = "x y rot s tone keys in out show live".split(" "), BASE = [...PROP, ..."kind side id a b late mirror with turns set last".split(" ")], SIDES = ["both", "a", "b", "across", "over"];
 const KEY = "at len curve tone x y rot s w h r line round".split(" "), BKEY = "at len curve x y angle lean apart carry".split(" "), WAYS = ["border", "edge", "left", "right", "top", "bottom", "cut"], TONES = ["ink", "second", "ground", "other"];

@@ -24,7 +24,7 @@ type Props = {
   /** motions keys cannot say; `now` is the state from the keys */
   live?: (f: number, now: Record<Num, number>) => Partial<Record<Num, number>>;
   /** word, sheet */
-  say?: string; size?: number; align?: "l" | "c" | "r"; lead?: number; font?: string; wght?: number; wdth?: number; track?: number; pairs?: Record<string, number>;
+  say?: string; size?: number; align?: "l" | "c" | "r"; lead?: number; font?: string; wght?: number; wdth?: number; track?: number; space?: number; pairs?: Record<string, number>;
   /** the frame each word arrives; `in` then says how and `in.at` may be left out of the thinking: it is not used */
   beats?: number[];
   w?: number; h?: number; r?: number; line?: number; round?: number;
@@ -55,7 +55,7 @@ export type Item = Props & {
   last?: number;
 };
 export type Tones = { ground: string; ink: string; second?: string };
-export type Look = { a: Tones; b: Tones; /** paper and writing of sheets */ sheet?: { paper: string; ink: string }; font?: string; wght?: number; wdth?: number; track?: number };
+export type Look = { a: Tones; b: Tones; /** paper and writing of sheets */ sheet?: { paper: string; ink: string }; font?: string; wght?: number; wdth?: number; track?: number; space?: number };
 /** `carry` 0: the halves stay where they are and are covered or laid open. 1: what is in them goes along. Turns carry unless told otherwise, pushes do not. */
 export type BorderKey = { at: number; len?: number; curve?: Curve; x?: number; y?: number; angle?: number; /** degrees on top of `angle`: the border leans, the two halves and what is in them stay */ lean?: number; apart?: number; carry?: number };
 export type Border = { x?: number; y?: number; angle?: number; lean?: number; /** px from the border to the seat of each half: 260 level, 270 upright */ apart?: number; keys?: BorderKey[]; /** a drawn line, for films that need one; at least 6 px */ line?: number; tone?: string; live?: (f: number, now: { x: number; y: number; angle: number }) => Partial<{ x: number; y: number; angle: number }> };
@@ -124,10 +124,10 @@ const sets = new Map<string, Set>();
 const around = (b: Box[]): Box => [Math.min(...b.map((q) => q[0])), Math.min(...b.map((q) => q[1])), Math.max(...b.map((q) => q[2])), Math.max(...b.map((q) => q[3]))];
 /** A word or several lines (\n) round its own point: x by `align`, y is the base line of the first line. On a sheet the lines stand in its optical middle. */
 export const typeOf = (film: Film, q: Props, kind: Kind = "word"): Set => {
-  const { font = film.look.font, wght = film.look.wght, wdth = film.look.wdth, track = film.look.track ?? -0.03, size = 100, say = "", align = "c", pairs, lead = 0.96, pad = size * 0.36, w = 0 } = q, side = kind !== "sheet" || align === "c" ? 0 : align === "l" ? pad - w / 2 : w / 2 - pad;
-  const key = JSON.stringify([font, wght, wdth, track, size, say, align, pairs, lead, kind, side]), hit = sets.get(key);
+  const { font = film.look.font, wght = film.look.wght, wdth = film.look.wdth, track = film.look.track ?? -0.03, space = film.look.space, size = 100, say = "", align = "c", pairs, lead = 0.96, pad = size * 0.36, w = 0 } = q, side = kind !== "sheet" || align === "c" ? 0 : align === "l" ? pad - w / 2 : w / 2 - pad;
+  const key = JSON.stringify([font, wght, wdth, track, space, size, say, align, pairs, lead, kind, side]), hit = sets.get(key);
   if (hit) return hit;
-  const rows = say.split("\n"), set0 = rows.map((t) => layout(t, { size, font, wght, wdth, track, pairs })), base = kind === "sheet" ? set0[0]!.cap / 2 - ((rows.length - 1) * size * lead) / 2 : 0;
+  const rows = say.split("\n"), set0 = rows.map((t) => layout(t, { size, font, wght, wdth, track, space, pairs })), base = kind === "sheet" ? set0[0]!.cap / 2 - ((rows.length - 1) * size * lead) / 2 : 0;
   const lines = set0.map((line, i) => ({ line, x: startX(line, side, align), y: base + i * size * lead })), words: Set["words"] = [];
   lines.forEach(({ line, x, y }, r) => {
     let from = 0;

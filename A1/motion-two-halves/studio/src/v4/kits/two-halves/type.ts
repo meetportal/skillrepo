@@ -18,6 +18,8 @@ export type Style = {
   italic?: boolean;
   /** in em; -0.02 for quiet lines, -0.035 to -0.045 for key words */
   track?: number;
+  /** extra room between words in em; 0.03 to 0.06 when tight setting lets them close up */
+  space?: number;
   font?: "instrument" | "funnel" | "madefor" | (string & {});
   /** extra space in em after a pair, for kerning by eye: { "rd": -0.01 } */
   pairs?: Record<string, number>;
@@ -46,7 +48,7 @@ export const layout = (text: string, s: Style): Line => {
     const g = face.glyphs[ch];
     if (!g) {
       if (ch !== " ") throw new Error(`no outline for "${ch}" in "${text}"; add it to CHARS in tools/type_outlines.py`);
-      x += at(face.space) * u + gap;
+      x += at(face.space) * u + gap + (s.space ?? 0) * s.size;
       return;
     }
     let d = "", n = 0, x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;

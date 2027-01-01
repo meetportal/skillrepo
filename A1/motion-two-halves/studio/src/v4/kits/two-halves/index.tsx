@@ -1,4 +1,4 @@
-import { Fragment, useId } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { AbsoluteFill } from "remotion";
 import { Act, Film, actsOf, borderAt, halfPath, halvesIn, tonesAt } from "./film";
 
@@ -7,23 +7,45 @@ export * from "./film";
 export * from "./shapes";
 export * from "./type";
 
-const Shape: React.FC<{ act: Act; id: string }> = ({ act, id }) => {
-  const shape = <path d={act.d} transform={`matrix(${act.m.join(" ")})`} fill={act.fill} />;
-  return act.clip ? <><clipPath id={id}><path d={act.clip.d || "M0 0"} transform={`matrix(${act.clip.m.join(" ")})`} /></clipPath><g clipPath={`url(#${id})`}>{shape}</g></> : shape;
+const W = 1080, H = 1920, CPU = { willReadFrequently: true } as const;
+const paths = new Map<string, Path2D>();
+const path = (d: string) => { let p = paths.get(d); if (!p) { if (paths.size > 800) paths.clear(); paths.set(d, (p = new Path2D(d))); } return p; };
+let spare: CanvasRenderingContext2D | null = null;
+const layer = () => (spare ??= (() => { const c = document.createElement("canvas"); c.width = W; c.height = H; return c.getContext("2d", CPU)!; })());
+
+const draw = (c: CanvasRenderingContext2D, acts: Act[], half: Act["half"]) => {
+  for (const a of acts) {
+    if (a.half !== half) continue;
+    c.save();
+    if (a.clip) { c.setTransform(...a.clip.m); c.clip(path(a.clip.d)); }
+    c.setTransform(...a.m);
+    c.fillStyle = a.fill;
+    c.fill(path(a.d));
+    c.restore();
+  }
 };
-/** The whole picture. Half b lies over half a with one clean edge, cut as one layer (a mask, not a clip), so that a slanting or moving border never leaves a seam. */
+/** The whole picture, on one canvas: a browser that draws in tiles can lose one, a canvas cannot. Half b is finished on a layer of its own, cut once and laid over a, so that a slanting or moving border never leaves a seam. */
 export const Halves: React.FC<{ film: Film; f: number }> = ({ film, f }) => {
-  const id = useId().replace(/\W/g, ""), l = borderAt(film, f), inside = halvesIn(l), tones = tonesAt(film, f), acts = actsOf(film, f), b = film.border;
-  const draw = (half: Act["half"]) => acts.map((a, i) => (a.half === half ? <Fragment key={i}><Shape act={a} id={`${id}c${i}`} /></Fragment> : null));
-  const ax = l.ny * 3000, ay = -l.nx * 3000;
-  return (
-    <AbsoluteFill style={{ background: tones.a.ground }}>
-      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", left: 0, top: 0 }}>
-        {inside.a ? draw("a") : null}
-        {inside.b ? <><mask id={`${id}b`} maskUnits="userSpaceOnUse" x={0} y={0} width={1080} height={1920} style={{ maskType: "alpha" }}><path d={halfPath(l)} fill="#fff" /></mask><g mask={`url(#${id}b)`}><rect x={-10} y={-10} width={1100} height={1940} fill={tones.b.ground} />{draw("b")}</g></> : null}
-        {b.line ? <line x1={l.x - ax} y1={l.y - ay} x2={l.x + ax} y2={l.y + ay} stroke={b.tone ?? tones.a.ink} strokeWidth={b.line} /> : null}
-        {draw("over")}
-      </svg>
-    </AbsoluteFill>
-  );
+  const ref = useRef<HTMLCanvasElement>(null), ground = tonesAt(film, f).a.ground;
+  useLayoutEffect(() => {
+    const c = ref.current!.getContext("2d", CPU)!, l = borderAt(film, f), inside = halvesIn(l), tones = tonesAt(film, f), acts = actsOf(film, f), line = film.border.line;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.fillStyle = tones.a.ground;
+    c.fillRect(0, 0, W, H);
+    if (inside.a) draw(c, acts, "a");
+    if (inside.b) {
+      const b = layer();
+      b.setTransform(1, 0, 0, 1, 0, 0);
+      b.globalCompositeOperation = "source-over";
+      b.fillStyle = tones.b.ground;
+      b.fillRect(0, 0, W, H);
+      draw(b, acts, "b");
+      b.globalCompositeOperation = "destination-in";
+      b.fill(new Path2D(halfPath(l)));
+      c.drawImage(b.canvas, 0, 0);
+    }
+    if (line) { c.strokeStyle = film.border.tone ?? tones.a.ink; c.lineWidth = line; c.beginPath(); c.moveTo(l.x - l.ny * 3000, l.y + l.nx * 3000); c.lineTo(l.x + l.ny * 3000, l.y - l.nx * 3000); c.stroke(); }
+    draw(c, acts, "over");
+  }, [film, f]);
+  return <AbsoluteFill style={{ background: ground }}><canvas ref={ref} width={W} height={H} style={{ width: W, height: H }} /></AbsoluteFill>;
 };
