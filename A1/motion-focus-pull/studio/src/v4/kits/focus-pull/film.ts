@@ -87,13 +87,12 @@ export const worldOf = (film: Film, t: Thing, f: number): World => {
   return w;
 };
 export const thingOf = (film: Film, id: string) => { const t = film.things.find((q) => q.id === id); if (!t) throw new Error(`no thing "${id}"`); return t; };
-/** Distance the lens is set to, in metres. */
+/** Distance the lens is set to, in metres. A key with `on` follows its thing; when the next key begins, the pull starts from where the ring stood then. */
 export const focusAt = (film: Film, f: number) => {
-  const cz = cameraAt(film, f)[2];
-  const dist = (k: FocusKey) => { if (k.on !== undefined) { const w = worldOf(film, thingOf(film, k.on), f); return Math.max(0.12, near([Math.max(0.12, w.Z[0] - cz), Math.max(0.12, w.Z[1] - cz)])); } if (!(k.z! > 0)) throw new Error("a focus key needs on: an id, or z: metres"); return k.z!; };
-  let q = 1 / dist(film.focus[0]!);
-  for (const k of film.focus.slice(1)) if (f >= k.at) q = mix(q, 1 / dist(k), ease(k.curve, f, k.at, k.len ?? 18, "pull"));
-  return 1 / Math.max(0.004, q);
+  const dist = (k: FocusKey, f: number) => { if (k.on !== undefined) { const cz = cameraAt(film, f)[2], w = worldOf(film, thingOf(film, k.on), f); return Math.max(0.12, near([Math.max(0.12, w.Z[0] - cz), Math.max(0.12, w.Z[1] - cz)])); } if (!(k.z! > 0)) throw new Error("a focus key needs on: an id, or z: metres"); return k.z!; };
+  const ring = (n: number, f: number): number => { const k = film.focus[n]!, to = 1 / dist(k, f); if (!n) return to; const e = ease(k.curve, f, k.at, k.len ?? 18, "pull"); return e === 1 ? to : mix(ring(n - 1, k.at), to, e); };
+  let n = 0; while (n + 1 < film.focus.length && film.focus[n + 1]!.at <= f) n++;
+  return 1 / Math.max(0.004, ring(n, f));
 };
 export const stopAt = (film: Film, f: number) => {
   const ks = film.stop ?? [{ at: 0, f: 1.4 }]; let v = Math.log(ks[0]!.f);

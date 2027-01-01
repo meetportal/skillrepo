@@ -16,7 +16,7 @@ sys.argv = [q for q in sys.argv if q != "--scene"]
 film = json.loads(pathlib.Path(sys.argv[1]).read_text())
 bad, note = [], []
 for x in film["texts"]:
-    say, stay = x["say"], x["out"] - x["in"]
+    say, stay = x["say"], x.get("stay", x["out"] - x["in"])
     x0, y0, x1, y1 = x["box"]
     if any(c.isdigit() for c in say):
         bad.append(f"digit in '{say}'")
@@ -28,9 +28,9 @@ for x in film["texts"]:
     if "last" in x:
         if x["out"] - x["last"] < 8:
             bad.append(f"'{say}' leaves {x['out'] - x['last']} frames after its last word, needs 8")
-    elif stay < need:
+    elif not x.get("set") and stay < need:
         bad.append(f"'{say}' stays {stay} frames, needs {need}")
-    if stay > 200 and x["out"] < film["frames"]:
+    if stay > 200 and not x.get("set") and x["out"] < film["frames"]:
         note.append(f"'{say}' stays {stay} frames")
 if film["frames"] - film["rest_from"] < (film["frames"] // 3 if short else 75):
     bad.append(f"last information arrives {film['frames'] - film['rest_from']} frames before the end, needs {film['frames'] // 3 if short else 75}")

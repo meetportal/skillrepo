@@ -1,7 +1,7 @@
 import { Film } from "../kits/focus-pull";
 
 /** Oh. There it is. The layout of the letter is an eye chart: the lines get smaller, and the last one is the one nobody reads. */
-const T = { dive: 54, subject: 74, good: 105, ask: 146, perfect: 170, why: 200, oh: 274, there: 293, from: 337, sent: 369, give: 438, own: 477, now: 513, word: 556, read: 606, brand: 636, free: 691, co: 745, small: 764, all: 808, end: 838 };
+const T = { dive: 54, subject: 74, good: 105, ask: 146, perfect: 170, why: 200, oh: 274, there: 293, from: 337, sent: 369, give: 438, own: 477, now: 513, word: 556, read: 606, brand: 636, free: 691, co: 745, small: 762, all: 808, end: 838 };
 
 export const film: Film = {
   id: "292-english-focus-pull",
@@ -14,8 +14,8 @@ export const film: Film = {
     why: { show: "from", x: 640, y: 1210, d: 6 },
     step: { show: "oh", x: 540, y: 760, d: 1.5 },
     through: { show: "from", x: 540, y: 785, d: 6.7 },
-    line: { show: "main", x: 540, y: 900, d: 4.4 },
-    brand: { z: 1 },
+    line: { show: "main", x: 540, y: 900, d: 4.75 }, close: { show: "main", x: 540, y: 900, d: 4.25 },
+    brand: { z: 1 }, nearer: { z: 1.05 },
   },
   things: [
     { id: "cold", text: "cold\nemail", x: 80, y: 690, size: 350, z: 1.3, align: "l", lead: 0.86, track: -14, out: 100 },
@@ -30,8 +30,8 @@ export const film: Film = {
     { id: "nobody", text: "So why is\nnobody\nreplying?", seen: "why", x: 80, y: 560, size: 205, z: 1.3, align: "l", lead: 0.98, track: -6, in: T.why - 4, gather: 20, out: T.oh + 2, scatter: 14, last: 240 },
     { id: "oh", text: "Oh.", seen: "through", x: 1017, y: 1220, size: 1120, z: 0.75, in: T.oh - 9, gather: 11, out: T.sent },
     { id: "ask2", text: "The ask", seen: "chart", x: 540, y: 860, size: 102, z: 4.2, track: -4, in: T.now - 2, gather: 30, out: T.brand + 16, scatter: 20 },
-    { id: "from2", text: "From", seen: "line", x: 540, y: 720, size: 172, z: 6.6, in: T.give - 2, gather: 24, out: T.brand + 16, scatter: 20 },
-    { id: "own", text: "its own domain", seen: "line", x: 540, y: 900, wide: 861, z: 6.6, in: T.give - 2, gather: 24, out: T.brand + 16, scatter: 20, last: T.own + 6 },
+    { id: "from2", text: "From", seen: "close", x: 540, y: 720, size: 172, z: 6.6, in: T.give - 2, gather: 24, out: T.brand + 16, scatter: 20 },
+    { id: "own", text: "its own domain", seen: "close", x: 540, y: 900, wide: 861, z: 6.6, in: T.give - 2, gather: 24, out: T.brand + 16, scatter: 20, last: T.own + 6 },
     // the end: again a small line at the back
     { id: "eye", text: "O", seen: "brand", x: 540, y: 1738, size: 2400, z: 0.55, in: T.brand - 12, set: true },
     { id: "brand", text: "Mailinfra", seen: "brand", x: 540, y: 850, size: 166, z: 1.6, in: T.brand - 8, gather: 16, move: [{ at: T.co - 14, len: 18, x: 423 }] },
@@ -44,22 +44,22 @@ export const film: Film = {
     { at: 0, z: 0.7 }, { at: 1, on: "cold", len: 16 },
     { at: T.dive, on: "subject", len: 24 },
     { at: T.good - 7, on: "good", len: 13 },
-    { at: T.ask - 8, on: "ask", len: 16 },
+    { at: T.ask - 14, on: "ask", len: 15 },
     { at: T.perfect - 7, on: "perfect", len: 13 },
     { at: T.why, on: "nobody", len: 22 },
     { at: T.oh - 10, on: "oh", len: 12 },
     { at: T.there - 2, on: "from", len: 24 },
     { at: T.give, on: "own", len: 30 },
-    { at: T.now + 6, on: "subject", len: 16 }, { at: T.word - 2, on: "first", len: 10 }, { at: T.word + 13, on: "ask2", len: 10 },
+    { at: T.now + 6, on: "subject", len: 16 }, { at: T.word - 4, on: "first", len: 10 }, { at: T.word + 16, on: "ask2", len: 10 },
     { at: T.brand - 8, on: "brand", len: 16 },
     { at: T.small, on: "small", len: 16 },
   ],
   stop: [{ at: 0, f: 2.4 }, { at: T.ask - 8, f: 1.4, len: 20 }, { at: T.sent, f: 2, len: 20 }, { at: T.now, f: 2.8, len: 20 }, { at: T.read - 20, f: 200, len: 18 }, { at: T.brand - 12, f: 2.4, len: 14 }, { at: T.all, f: 200, len: 14 }],
   camera: [
     { at: 0, pose: "home" }, { at: T.dive, pose: "chart", len: 32 },
-    { at: T.ask - 14, pose: "ask", len: 26 }, { at: T.why - 4, pose: "why", len: 28 },
-    { at: T.oh - 14, pose: "step", len: 18 }, { at: T.there - 4, pose: "through", len: 30 }, { at: T.from - 2, pose: "line", len: 34 },
-    { at: T.now - 12, pose: "chart", len: 38 }, { at: T.brand - 14, pose: "brand", len: 30 },
+    { at: T.ask - 20, pose: "ask", len: 24 }, { at: T.why - 4, pose: "why", len: 28 },
+    { at: T.oh - 14, pose: "step", len: 18 }, { at: T.there - 4, pose: "through", len: 30 }, { at: T.from - 2, pose: "line", len: 34 }, { at: T.sent - 2, pose: "close", len: 72, curve: "hand" },
+    { at: T.now - 12, pose: "chart", len: 38 }, { at: T.brand - 14, pose: "brand", len: 30 }, { at: T.brand + 18, pose: "nearer", len: T.end - T.brand - 18, curve: "even" },
   ],
   rest_from: T.small,
   bed: [

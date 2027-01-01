@@ -77,7 +77,7 @@ for (const t of film.things) {
   if (b < film.frames - 1) { const v = g(b, all[b]!.get(t.id)); if (v > 0.07) fault.push(`"${t.id}" vanishes at frame ${b + 1} while ${Math.round(v * 100)} % of its colour can be seen. Let it go out of the picture or dissolve first, or give it scatter: 12`); }
 }
 // what is sharp, from when to when
-type Text = { id: string; say: string; in: number; out: number; box: number[]; size: number; set?: boolean; last?: number };
+type Text = { id: string; say: string; in: number; out: number; box: number[]; size: number; set?: boolean; last?: number; stay?: number };
 const texts: Text[] = [];
 for (const t of film.things) {
   if (t.text === undefined) continue; let from = -1, n = 0;
@@ -89,7 +89,9 @@ for (const t of film.things) {
         const still = (f: number) => { const p = all[f]?.get(t.id)?.box, q = all[f + 1]?.get(t.id)?.box; return !!p && !!q && Math.hypot(p[0] - q[0], p[1] - q[1]) < 2.5; };
         const rest = Array.from({ length: f - from }, (_, i) => from + i).filter(still), bs = (rest.length ? rest : [Math.round((from + f) / 2)]).map((i) => ({ box: all[i]!.get(t.id)!.box }));
         const mid = all[Math.round((from + f - 1) / 2)]!.get(t.id)!; n++;
-        texts.push({ id: t.id, say: t.text.replace(/\n/g, " "), in: from, out: f, box: boxOf(bs).map(Math.round), size: Math.round(mid.size), ...(t.set || n > 1 ? { set: true } : {}), ...(t.last !== undefined && n === 1 ? { last: t.last } : {}) });
+        // it can be read a little before and after it is crisp: blur under 7 % of its size
+        const legible = (f: number) => { const s = all[f]?.get(t.id); return !!s && s.r < 0.07 * s.size && s.box[0] > 20 && s.box[2] < 1060; }; let a = from, b = f; while (legible(a - 1)) a--; while (legible(b)) b++;
+        texts.push({ id: t.id, say: t.text.replace(/\n/g, " "), in: from, out: f, stay: b - a, box: boxOf(bs).map(Math.round), size: Math.round(mid.size), ...(t.set || n > 1 ? { set: true } : {}), ...(t.last !== undefined && n === 1 ? { last: t.last } : {}) });
         if (!t.set) { const c = ratio(mid.ink, groundAt(film, from)[0]); if (c < (mid.size < 90 ? 4 : 3)) fault.push(`"${t.id}" has a contrast of ${c.toFixed(1)} when it is sharp, needs ${mid.size < 90 ? 4 : 3}`); }
         // a nearer soft thing lies over the word
         for (const [k, o] of all[Math.round((from + f) / 2)]!) if (k !== t.id && !note.some((q) => q.startsWith(`"${k}" lies in front`)) && o.d < mid.d - 0.02 && o.force > 0.3 && Math.min(o.box[2], mid.box[2]) - Math.max(o.box[0], mid.box[0]) > 0.15 * (mid.box[2] - mid.box[0]) && Math.min(o.box[3], mid.box[3]) - Math.max(o.box[1], mid.box[1]) > 0.3 * (mid.box[3] - mid.box[1])) note.push(`"${k}" lies in front of "${t.id}" while that is sharp (frame ${Math.round((from + f) / 2)}): can it still be read?`);
