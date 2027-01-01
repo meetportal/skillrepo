@@ -94,9 +94,10 @@ const LIST = { dash: 1.1, dot: 0.9, ring: 1.3, box: 1.4 };
 export const setPage = (page: Page, look: { face: string }, xh: number, width0?: number): Set => {
   const blocks: Block[] = page.blocks ?? [{}], pieces: Piece[] = [], shapes: Shape[] = [], missing: string[] = [], tight: string[] = [];
   let y = 0, top = 0, line = 0, loose = 0;
+  const axis = Math.max(...blocks.filter((q) => (q.align ?? page.align) === "c").map((q) => (q.width ?? page.width ?? 1200) * (width0 ?? 1)));   // centred blocks of different width share one middle
   blocks.forEach((raw, bi) => {
     const b = { ...page, ...raw } as Block & Page, base = raw.face ?? page.face ?? look.face, F = face(base), px = ((raw.size ?? page.size ?? 1) * xh * F.upm) / F.xh, step = px * (b.leading ?? 1.3);
-    const W = (raw.width ?? page.width ?? 1200) * (width0 ?? 1), X = raw.x ?? 0, track = ((b.track ?? 0) / 1000) * px;
+    const W = (raw.width ?? page.width ?? 1200) * (width0 ?? 1), X = raw.x ?? (b.align === "c" ? (axis - W) / 2 : 0), track = ((b.track ?? 0) / 1000) * px;
     if (raw.beside) y = top; else top = y;
     y += step * (raw.gap ?? 0);
     if (raw.rule) { shapes.push({ x: X, y: y + step * 0.5, w: raw.width ?? W, h: raw.rule, ink: raw.ink }); y += step; return; }

@@ -46,12 +46,10 @@ where everything else lives: the payslips, the birthday wishes, the letters to t
 
 One roof, one
 door, one bell.
-All [guilty]:
+All [guilty].
 
 {main:main
 domain}
-
-where the invoices sleep, and the payslips, in one room with the door open.
 
 **names** (141)
 
@@ -115,6 +113,7 @@ By noon it was over, and so were we. Somebody made tea.
 
 [guilty]
 
+Same domain.
 Dear Ruth, all of us wish you a quiet year and a loud party. There is cake in the kitchen, and the large slice has your name on it, in an unsteady hand.
 
 **thanks** (307)
@@ -226,16 +225,14 @@ A {sep:separate domain},
 has been [guilty] of
 nothing so far. It has
 no past, no enemies.
-It has never met your
-invoices. Be kind.
-Begin there, and
-begin small.
+It has never met
+your invoices.
 
 **mon** (511)
 
 {d:Monday}
 
-Warming up: a few letters, no more. **Still** [guilty], said the filter, and it went to lunch without looking up. The letters waited in the corridor.
+Warming up: a few letters, no more. **Still** [guilty], said the filter, from habit, and it went to lunch without looking up. The letters waited in the corridor.
 
 **tue** (529)
 
@@ -259,15 +256,20 @@ A handful more, and somebody asked a question back. **Hardly** [guilty], said th
 
 {d:Friday}
 
-As many as yesterday, and a handful. **Clearly** [guilty], said the filter. It took off its glasses, got up from its chair and held the door for all of them, one after the other. Then it put out the lamp.
+As many as yesterday, no complaints. **Clearly** [guilty], said the filter. It took off its glasses, got up from its chair and held the door for all of them, one after the other. Then it put out the lamp.
 
 **fri2** (edit)
 
 {d:Friday}
 
-As many as yesterday, and a handful. **Clearly** {not:not} [guilty], said the filter. It took off its glasses, got up from its chair and held the door for all of them, one after the other. Then it put out the lamp.
+As many as yesterday, no complaints. **Clearly** {not:not} [guilty], said the filter. It took off its glasses, got up from its chair and held the door for all of them, one after the other. Then it put out the lamp.
 
-**print** (658)
+**verdict** (626)
+
+{not:not}
+[guilty]
+
+**print** (662)
 
 The small print. Mailinfra sets up separate domains for your cold email, warms them a little every day and never sends more than they can carry. Your main domain stays out of it, and so do the invoices, the payslips and the birthday wishes.
 
@@ -279,7 +281,7 @@ If it does not work, you do not pay, and we are the ones who feel guilty. Nothin
 
 {q:about~the~cherries:}~~{ps:guilty}
 
-**end** (787)
+**end** (780)
 
 {free:Start free at}
 
@@ -288,7 +290,3 @@ If it does not work, you do not pay, and we are the ones who feel guilty. Nothin
 {pay:Pay~only~when~it~works.}
 
 {q:about~the~cherries:}~~{ps:guilty}
-
-**verdict** (edit)
-
-{not:not} [guilty]

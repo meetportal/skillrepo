@@ -115,12 +115,12 @@ const readNames = (s: Shot, f: number) => [...new Set_([...marksAt(s, f).filter(
 /** Names that are marked or meant to be read at a frame. */
 export const readable = (film: Film, f: number) => readNames(film.shots[shotAt(film, f)]!, f);
 
-/** Blur in px at a place of the page; letters far from the slot are soft. */
-const lens = (film: Film, softness: number) => { const [rx, ry] = film.look.clear ?? [680, 400]; return (x: number, y: number) => { const d = Math.hypot(x / rx, y / ry), t = clamp((d - 0.95) / 1.5); return 9 * t * t * (3 - 2 * t) * softness; }; };
+/** Blur in px at a place of the page; letters far from the middle of the frame and from the line of the slot are soft. */
+const lens = (film: Film, softness: number, v: [number, number, number]) => { const [rx, ry] = film.look.clear ?? [680, 400]; return (x: number, y: number) => { const z = v[2] / film.slot.xh, d = Math.hypot((v[0] - 540 + x * z) / rx, y / ry), t = clamp((d - 0.95) / 1.5); return 9 * t * t * (3 - 2 * t) * softness; }; };
 export const now = (film: Film, f: number): Now => {
   const n = shotAt(film, f), s = film.shots[n]!, next = film.shots[n + 1]?.at ?? film.frames, v = stageAt(film, f), { now: name, n: done, e } = pagesAt(s, f), page = pageOf(film, name), { set, from } = editedSet(film, s, done), ink = page.ink ?? film.look.ink;
   const marks = marksAt(s, f), read = readAt(s, f), held = new Set_(["@", ...marks.flatMap((m) => m.on.split("+")), ...read]), keep = new Set_(["@", ...(s.clear?.keep ?? [])]), stay = new Set_(["@", ...(s.build?.keep ?? [])]);
-  const push = 1 + (s.push ?? 0) * lin(f, s.at, next), softness = keyed(s.soft, f, film.look.soft ?? 1), blurAt = lens(film, softness);
+  const push = 1 + (s.push ?? 0) * lin(f, s.at, next), softness = keyed(s.soft, f, film.look.soft ?? 1), blurAt = lens(film, softness, v);
   let live: Live[] = [];
   const add = (p: Piece, x: number, y: number, k: number, o: number, shown = 99, hold = !!p.name && held.has(p.name)) => live.push({ p, x, y, s: k, o, shown, hold, blur: hold ? 0 : blurAt(x + p.w / 2, y) });
   if (e && f < e.at + (e.len ?? 14) + 90 && !(s.clear && f >= s.clear.at)) {

@@ -27,6 +27,7 @@ export const draw = (main: CanvasRenderingContext2D, film: Film, f: number) => {
   }
   for (const r of s.shapes) { const X = (r.x + r.dx) * s.push, Y = (r.y + r.dy) * s.push, w = r.w * s.push; put(r.blur, (c) => { at(c, X, Y, 1); c.globalAlpha = r.o; c.fillStyle = c.strokeStyle = r.ink ?? s.ink; c.beginPath(); if (r.ring) { c.lineWidth = 3; c.strokeRect(0, 0, w, r.h); } else { c.roundRect(0, 0, w, r.h, r.ring === false ? r.h / 2 : 0); c.fill(); } }); }
   main.setTransform(1, 0, 0, 1, 0, 0); main.globalAlpha = 1; main.filter = "none"; main.fillStyle = s.paper; main.fillRect(0, 0, W, H);
+  for (const b of s.bands) { at(main, 0, 0, 1); main.globalAlpha = 1; main.fillStyle = b.ink; main.fill(new Path2D(b.d)); }
   sheet ??= Object.assign(document.createElement("canvas"), { width: W + 120, height: H + 120 });
   const off = sheet.getContext("2d")!;
   for (const [k, jobs] of [...levels].filter(([q]) => q > 0).sort((a, b) => b[0] - a[0])) {
@@ -36,7 +37,6 @@ export const draw = (main: CanvasRenderingContext2D, film: Film, f: number) => {
     for (const j of jobs) j(proxy);
     main.setTransform(1, 0, 0, 1, 0, 0); main.globalAlpha = 1; main.filter = `blur(${k.toFixed(1)}px)`; main.drawImage(sheet, -60, -60); main.filter = "none";
   }
-  for (const b of s.bands) { at(main, 0, 0, 1); main.globalAlpha = 1; main.fillStyle = b.ink; main.fill(new Path2D(b.d)); }
   for (const j of levels.get(0) ?? []) j(main);
   main.globalAlpha = 1;
 };
