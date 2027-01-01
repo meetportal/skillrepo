@@ -7,18 +7,14 @@ description: Make a brand film (1080x1920, 30 fps, 18 to 28 s) in Remotion in wh
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, word times, notes, sheets and code are. Skills named for comparison live beside this folder or in `motion-graphics/skills/` and are not needed.
 
-> A film is one data file: things with a distance, a camera, a lens. You do not draw blur: you decide where the lens is focused.
-
-Examples: `reels/292-english-focus-pull` (a letter as an eye chart; the fault is the small soft line at the back, seen through the O of "Oh."; the camera steps away from it), `reels/293-hinglish-focus-pull` (night; the nearer the eye to the plan, the larger the soft amber light behind; at the end it is the full stop of a line far away). Starter: `studio/src/v4/starter-focus-pull/` (a lost key that hangs in front of the lens from the first frame, 18 s, every part once). Kit: `studio/src/v4/kits/focus-pull/`.
+Examples: `reels/292-english-focus-pull` (a cold email is read line by line; the fault is the small soft line at the back, seen through the O of "Oh."; the camera steps away from it), `reels/293-hinglish-focus-pull` (night; the nearer the eye to the plan, the larger the soft amber light behind; at the end it is the full stop of a line far away). Starter: `studio/src/v4/starter-focus-pull/` (a lost key that hangs in front of the lens from the first frame, 18 s, every part once). Kit: `studio/src/v4/kits/focus-pull/`.
 
 ## When to use, and when not
-
 - Yes: something was there all the time and nobody saw it; attention and priorities; before and after of an understanding; near plans and a far answer; two who talk past each other; small print; memory; "look again".
 - No: light that goes on or off (`motion-soft-light`), one endless zoom (`motion-infinite-zoom`), a tunnel of words (`motion-type-tunnel`), glass that breaks the picture (`motion-ribbed-glass`), lists and numbers (`motion-plain-chart`), jokes that need quick hard cuts (`motion-shape-posters`).
 - Test: would the story be the same if everything were sharp all the time? Then it is the wrong skill.
 
 ## The look, as rules
-
 1. **One plane is sharp.** At every rest exactly one distance is crisp, really crisp; the rest is clearly soft. Nothing stands at "nearly".
 2. **The soft thing matters.** In every picture at least one soft thing will be sharp later, or was sharp before. Blur without a future is a filter.
 3. **Near is huge and soft, far is small.** Contrast of scale comes from distance, at least 2 to 1 between two planes.
@@ -50,7 +46,6 @@ Blur radius in px = `mm x mm x 0.0225 / f x |1/focus - 1/distance|`. At 85 mm an
 At f 2.8 half of it. **Far things are close together for a lens**: 4 m and 9 m are only 16 px apart. Put the plane you leave near.
 
 ## Motion
-
 - A pull: 12 to 16 frames between two words of one sentence, 20 to 26 for the one that matters, `curve: "pull"` (default: a hand on the ring, a hair too far, sits). `hunt` once in a film, when the eye really searches. Never under 8.
 - Start a pull so that the word is crisp 2 frames before it is spoken to 4 after: with `len: 14` begin 9 frames before the word. The check prints the frame at which a word is crisp.
 - Before the signature: 15 to 25 frames of silence in which everything is soft, or the wrong thing is sharp.
@@ -62,7 +57,6 @@ At f 2.8 half of it. **Far things are close together for a lens**: 4 m and 9 m a
 - **Ten seconds** hold two or three planes, two pulls and about eight words; the last information stands for 100 of 300 frames.
 
 ## From a line of copy to a picture
-
 1. Write down what the viewer **believes** to be the subject and what it **is**. The first is near, the second is far (or much too near). That is the film.
 2. Put the real subject into the first picture, soft, in the accent colour. It stays in every picture until its turn.
 3. For each line stop at the first that works: **(a)** only the focus moves; **(b)** the camera steps so that two things line up or part; **(c)** a thing comes through the lens or leaves through it; **(d)** the aperture changes; **(e)** a new word gathers.
@@ -102,6 +96,7 @@ Use each once, `pull` between two words excepted.
 | Runs through the word | slowly understood, everywhere | 30 to 40 | `z: [2, 9]` on a text, focus from `z: 2` to `z: 9`, `curve: "hand"` |
 | Only from here | it falls into place | 30 | `z: [2, 9]` seen from a pose the camera reaches later: before, the letters are scattered |
 | Aperture closes | everything, at once | 12 to 18 | `stop: { f: 200, len: 16 }` |
+| The rest stands behind it | the same, with one thing changed | 50 to 80 | the new line near and large, the old ones `seen` from the same pose at 4 and 7 m, left edges in line; then the aperture closes |
 | Aperture opens | only you | 14 | `stop: { f: 1.4, len: 14 }` |
 | Hunts | where is it? | 30 | `curve: "hunt"` |
 | Hand over | the other one speaks | 14 | near speaker low and left, far speaker high and right, focus to and fro |
@@ -116,10 +111,9 @@ Use each once, `pull` between two words excepted.
 | One thing through all pictures | it is still there | 24 to 34 | `move: [{ at, len, seen: "pose", x, y, z }]`: as laid out from another pose |
 | Comes nearer | it is important | 60 to 90 | pose 8 percent nearer, `curve: "even"` |
 
-Taken by the example films, do not repeat as a signature: an eye chart, the look through the O of "Oh.", the brand inside a giant O, the one red "main" that stays behind, the single verdicts "good." "perfect." "read." close to the lens (292); a soft light that grows and is a full stop, towns that are lights, the dot of the address that lands from the distance (293); a key in front of the lens (starter). Taken palettes: warm grey white, near black, vermilion (292); petrol night, pale warm, amber (293); butter, night blue, burnt orange (starter). From the references, never rebuild: small white text on black that gets sharp letter by letter; a bracket that sharpens what it holds; a black and white festival poster the camera flies over.
+Taken by the example films, do not repeat as a signature: the look through the O of "Oh.", the brand inside a giant O, the one red "main" that stays behind, the single verdicts "good." "perfect." "read." close to the lens (292); a soft light that grows and is a full stop, towns that are lights, the dot of the address that lands from the distance (293); a key in front of the lens (starter). Taken palettes: warm grey white, near black, vermilion (292); petrol night, pale warm, amber (293); butter, night blue, burnt orange (starter). From the references, never rebuild: small white text on black that gets sharp letter by letter; a bracket that sharpens what it holds; a black and white festival poster the camera flies over.
 
 ## Seven structures
-
 1. **The fault at the back.** Everything near is fine; one soft thing in every picture; the focus finds it; the way back; everything sharp (292).
 2. **Much too near.** We search farther and farther; it was in front of the lens (starter).
 3. **Two speakers.** One near, one far. The focus tells who is heard, not who speaks. At the end both stand at one distance.
@@ -129,7 +123,6 @@ Taken by the example films, do not repeat as a signature: an eye chart, the look
 7. **One pull.** A single sentence near, a single answer far, one slow pull over ten seconds.
 
 ## Colour, type, sound
-
 - Ground light in the middle, 8 to 15 percent darker at the edge, same hue. Blur lives on contrast: ink and ground at least 9 to 1, accent 4 to 1 when it is small.
 - On a dark ground (#0B2A30) light type blurs brighter and wider than dark on light: a little more distance is enough. A word that gathers or dissolves on a dark ground leaves a grey veil: `look.clear: 0.9`. Small lights: `lamp: 0.3` to `0.8`. `power` above 1.3 burns a crisp form out towards yellow or white.
 - Face: even strokes, open forms, weight 560 to 680. Hairlines are the first to go: a serif only above 200 px. A round O is worth more than a beautiful a. Baked in: `madefor` (292), `hanken` (starter), `geist`, `afacad`, `outfit` (293), `serif` (Source Serif). Another: `tools/face.py` with any open font file.
@@ -141,7 +134,6 @@ Taken by the example films, do not repeat as a signature: an eye chart, the look
 Put a track with word times into `studio/public/vo/<id>/` (`vo.wav`, `words.json`: a list of `{ "text", "start", "end", "line" }` in seconds). To cut one from recorded tracks write `reels/<id>/voice-cut.json` and run `.venv/bin/python tools/voice_lines.py reels/<id>/voice-cut.json --out studio/public/vo/<id>`; `.venv/bin/python tools/voice_onsets.py studio/public/vo/<id>` gives the word starts in frames from the waveform. To voice the examples again put the tracks named in their `voice-cut.json` into `studio/public/vo/` and run the same line. Without a voice leave `--voice` out.
 
 ## Steps
-
 1. What they believe, what it is, what stands at the back of the first picture. Voice cut, word starts; all frames into `T` in `film.ts`.
 2. `new_reel.py` (it also lays `reels/<id>/script.json`: put the spoken or written text there, nothing reads it). Poses first, one a picture; then things; then focus; then camera; `focus_check`. Read its list aloud: that is the film.
 3. Twelve stills, half size: one before, in and after each pull. Then four at full size, `FORMAT=png`. Would you hang them up?
@@ -219,7 +211,6 @@ Helpers from `../kits/focus-pull`: `fit("Hello", 880, "hanken")` the size at whi
 **To look through a letter.** 1. A pose that shows the far thing in the middle: `through: { show: "far", x: 540, y: 785, d: 6.7 }`. 2. The word `seen: "through"`, `z: 0.75`, twice as large as the frame, its O on the middle: `const o = letterAt("Oh.", 0, "madefor", 1120)` and `x: 540 - o.x, y: 785 - o.y`. 3. A pose before it in which the word fits: `step: { show: "oh", x: 540, y: 760, d: 1.5 }` (twice the distance, half the size). 4. Camera `step`, focus on the word; then camera `through` and focus on the far thing together.
 
 ## Checks and traps
-
 - The list "what is sharp, and when" is the film as a reader gets it. Read it aloud.
 - **"pops up" and "vanishes"**: the thing begins or ends while it can be seen. Give it `gather` or `scatter`, or let it begin while it is behind the camera.
 - **"only 4 px soft"**: looks like a mistake. More distance, a wider stop, or the same plane.
@@ -227,6 +218,8 @@ Helpers from `../kits/focus-pull`: `fit("Hello", 880, "hanken")` the size at whi
 - **Two soft words over each other** are mud. Let one go before the other gathers, or keep their places apart; over each other only when one of them is sharp and the other dissolved.
 - **A stranger in the picture**: things of another pose stand in the same space and come into view. Use it (that is the plant) or end them with `out`.
 - **Everything centred, one size**: let the near word be cropped, put the far one low or to the side, change the side with each pull.
+- **Everything sharp becomes a list**: four centred lines of one size are the flattest picture there is. Before the aperture closes, one line must be twice as large and near, the others behind it on the same left edge.
+- **Left edges that drift apart** while the camera creeps: near things move more. Lay all of them out from the last pose, creep straight back or forward (same `x`, `y` of the camera), 1 to 2 percent.
 - **The far line says too much** before its turn: wider stop, or the plane in focus nearer.
 - **The far line cannot be seen at all**: blur over 7 times its stroke. Heavier, larger, or f 2.4.
 - A word that flies through the lens in under 8 frames is a flash.
@@ -237,7 +230,6 @@ Helpers from `../kits/focus-pull`: `fit("Hello", 880, "hanken")` the size at whi
 - "the last frames are frozen": a creeping camera over the last rest, or the last pull ends 12 to 20 frames before the end.
 
 ## Other subjects
-
 - **A hearing test, "Say that again?"** Pale apricot, deep brown, one blue. Near and crisp "Mm-hm." while far behind a soft line goes on. Focus there: "I said, dinner." The near word steps aside. End: both at one distance, both crisp: "Oh, dinner."
 - **A lighthouse keeper's holiday flat, "Nothing. For miles."** Pale sea green, ink. "Mail", "Calls", "News" one behind the other, each let out of focus. Far behind a small disc becomes crisp: the sun, or the kettle. "Nothing."
 - **A picture framer, "Stand back."** Chalk, aubergine brown, mustard. Letters at many distances, huge, cropped, meaningless. The camera goes back four metres; they line up: "Stand back." One step to the side and it falls apart again.

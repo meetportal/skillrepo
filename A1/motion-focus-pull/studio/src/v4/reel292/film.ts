@@ -1,6 +1,6 @@
 import { Film, ring, widthOf } from "../kits/focus-pull";
 
-/** Oh. There it is. A letter as an eye chart; the line at the back is the one nobody reads. */
+/** Oh. There it is. A cold email is read line by line; the line at the back is the one nobody mentions. */
 const T = { dive: 42, subject: 74, good: 105, ask: 146, perfect: 170, why: 200, oh: 274, there: 293, from: 337, sent: 369, give: 438, own: 477, now: 513, word: 556, read: 606, brand: 640, free: 691, co: 745, all: 689, whole: 768, end: 838 };
 
 const BLOCK = widthOf("your main", "madefor", 88, -4);
@@ -26,7 +26,7 @@ export const film: Film = {
   things: [
     { id: "fix", text: "fix their", x: 132, y: 416, size: 122, z: 1.3, align: "l", track: -4, out: 90 },
     { id: "cold", text: "cold\nemail", x: 130, y: 694, size: 304, z: 1.3, align: "l", lead: 0.86, track: -14, out: 90 },
-    // the letter, as an eye chart
+    // the letter
     { id: "subject", text: "Subject line", seen: "chart", x: 540, y: 470, wide: 900, z: 1.6, track: -8, in: 24, gather: 30, out: T.ask + 10 },
     { id: "ask", text: "The ask", seen: "chart", x: 540, y: 780, size: 102, z: 4.2, track: -4, in: T.ask - 20, gather: 12, out: T.why + 12, scatter: 14 },
     // the line at the back: four words on one plane; later "main" stays and the others come past the lens

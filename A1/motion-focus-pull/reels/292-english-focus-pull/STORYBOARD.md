@@ -1,6 +1,6 @@
 # 292, Oh. There it is.
 
-**Thought.** Somebody reads a cold email like an optician's chart. Everything large and near is fine. One red, soft line stands at the back of every picture; nobody mentions it. Then the focus goes there: it is the From line. At the end there is a small red line at the back again, and this time the small print is good news.
+**Thought.** Somebody reads a cold email line by line. Everything large and near is fine. One red, soft line stands at the back of every picture; nobody mentions it. Then the focus goes there: it is the From line. At the end there is a small red line at the back again, and this time the small print is good news.
 
 Ground warm white to warm grey, type near black, one vermilion for the small line at the back. Wix Madefor Display 640. Round discs, 85 mm, f 1.4 to 2.8.
 
@@ -9,7 +9,7 @@ Ground warm white to warm grey, type near black, one vermilion for the small lin
 | Frames | Voice | Picture |
 |---|---|---|
 | 0 to 54 | Somebody asked me to fix their cold email. | "fix their cold email" comes out of the blur, very large. Behind it, soft and red, a small block. |
-| 54 to 135 | Subject line... that's good, actually. | The camera goes past the words, close to the lens. The letter is an eye chart. "good." stands nearer than all of it. |
+| 54 to 135 | Subject line... that's good, actually. | The camera goes past the words, close to the lens. "good." stands nearer than all of it. |
 | 135 to 200 | The ask? Perfect. | One line is brought forward; the verdict is one step deeper. The red nearly gives itself away. |
 | 200 to 262 | So why is nobody replying? | Two large lines. Under them the red. Then silence. |
 | 264 to 340 | Oh. There it is. | **Signature.** "Oh." very large. The camera steps into line with the O, the focus goes through it, and in the hole stands, crisp and small: From your main domain. |
