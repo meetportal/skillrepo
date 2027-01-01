@@ -1,0 +1,11 @@
+{
+ "title": "Look behind it",
+ "language": "english",
+ "voice_name": "Brian",
+ "script": "Pause. This email is about to hit spam. Now look behind it. Invoices. Offer letters. Support replies. All following it, from the same domain. So let's go back a little. Give this one its own domain. Warm it up. Play. Inbox. And behind it... nothing to worry about. Start free at mailinfra.co",
+ "on_screen_only": [
+  "Mailinfra",
+  "Pay only when it works."
+ ],
+ "voice": "cut from recorded tracks, see voice-cut.json"
+}
