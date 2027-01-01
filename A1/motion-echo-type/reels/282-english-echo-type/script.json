@@ -1,14 +1,6 @@
 {
- "title": "EchoType282 (english)",
+ "title": "Now boarding",
  "language": "english",
- "voice_name": "Brian (ElevenLabs premade)",
- "language_code": "en",
- "voice_settings": {
-  "stability": 0.5,
-  "similarity_boost": 0.8,
-  "style": 0.3,
-  "speed": 1.0
- },
- "model_id": "eleven_v4",
- "script": "Write the script here, at most 50 words."
+ "voice_name": "Brian (recorded track 90)",
+ "script": "Your campaign is now boarding. All of it. Through one gate. Delayed. Delayed. Diverted... to spam. It was never the passenger. It was the gate. So give cold email its own. A few of them, actually. Now boarding. Now landed. Now... replying. Mailinfra runs the gates. Start free at mailinfra.co."
 }
