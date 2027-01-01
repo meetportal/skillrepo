@@ -38,8 +38,11 @@ if not short and not 540 <= film["frames"] <= 840:
     bad.append(f"length {film['frames']} frames, wanted 540 to 840")
 g = film["grounds"]
 for (a, f0), (b, f1) in zip(g, g[1:]):
-    if f1 - f0 < 45:
-        bad.append(f"ground changes at {f0} and {f1}, closer than 45 frames")
+    if f1 - f0 < 18:
+        bad.append(f"ground changes at {f0} and {f1}, closer than 18 frames")
+for k in range(len(g) - 2):
+    if g[k][1] > 0 and g[k + 2][1] - g[k][1] < 60:
+        bad.append(f"three changes of ground between {g[k][1]} and {g[k + 2][1]}: two in two seconds are the limit")
 gaps = np.diff([x["in"] for x in film["texts"]])
 if len(gaps) >= 3 and gaps.std() < 6:
     note.append("texts arrive at an even beat: vary it")

@@ -15,8 +15,8 @@ const partial = (p: [number, number][], t: number) => {
   for (let i = 0; i < seg.length && left > 0; i++) { const k = Math.min(1, left / seg[i]!), a = p[i]!, b = p[i + 1]!; d += `L${a[0] + (b[0] - a[0]) * k} ${a[1] + (b[1] - a[1]) * k}`; left -= seg[i]!; }
   return d;
 };
-const Mark: FC<{ sc: Scene; r: Row; f: number; x: number; y: number; size: number; color: string; tick: string }> = ({ sc, r, f, x, y, size, color, tick }) => {
-  const w = sc.pen, R = 0.285, C = 2 * Math.PI * R;
+const Mark: FC<{ sc: Scene; r: Row; f: number; x: number; y: number; size: number; color: string; tick: (c?: string) => string }> = ({ sc, r, f, x, y, size, color, tick }) => {
+  const w = sc.pen, R = 0.305, C = 2 * Math.PI * R;
   return <g transform={`translate(${x} ${y}) scale(${size})`} fill="none" strokeWidth={w}>
     {r.marks.map((m, i) => {
       const k = ease("soft", f, m.at, 14) * (1 - ease("leave", f, m.off, 6)); if (k < 0.01 || m.kind === "none") return null;
@@ -26,7 +26,7 @@ const Mark: FC<{ sc: Scene; r: Row; f: number; x: number; y: number; size: numbe
       if (m.kind === "bar") return <rect key={i} x={0.2} y={-sc.cap / 2 + sc.cap * (1 - k)} width={w * 1.3} height={sc.cap * k} fill={color} />;
       return <circle key={i} r={0.15 * k} fill={color} />;
     })}
-    {r.ticks.map((q, i) => { const k = strokeAt(q, f); return k > 0.01 ? <path key={`t${i}`} d={partial(TICK, k)} stroke={tick} strokeWidth={w * 1.5} strokeLinejoin="miter" /> : null; })}
+    {r.ticks.map((q, i) => { const k = strokeAt(q, f); return k > 0.01 ? <path key={`t${i}`} d={partial(TICK, k)} stroke={tick(q.color)} strokeWidth={w * 1.6} strokeLinejoin="miter" /> : null; })}
   </g>;
 };
 const RowView: FC<{ sc: Scene; r: Row; f: number; p: Palette; id: string }> = ({ sc, r, f, p, id }) => {
@@ -47,7 +47,7 @@ const RowView: FC<{ sc: Scene; r: Row; f: number; p: Palette; id: string }> = ({
     const b = ease("glide", f, k.on, k.len), a = ease("leave", f, k.off, k.offLen); if (a >= 1) return;
     const seg = live.map((w, i) => { const nx = live[i + 1], same = nx && Math.abs(nx.y - w.y) < 2, st = !i || Math.abs(live[i - 1]!.y - w.y) >= 2; return { x0: w.x + w.run.word.x0 * w.size - (st ? 0.07 * w.size : 0), x1: same ? nx.x + nx.run.word.x0 * nx.size : w.x + w.run.word.x1 * w.size + 0.07 * w.size, y: w.y - sc.xh * 0.5 * w.size, h: sc.pen * 1.15 * w.size }; });
     const all = seg.reduce((m, s) => m + s.x1 - s.x0, 0); let from = 0;
-    seg.forEach((s, i) => { const L = s.x1 - s.x0, u = Math.max(0, all * a - from), v = Math.min(L, all * b - from); from += L; if (v > u) lines.push(<rect key={`${n}-${i}`} x={s.x0 + u} y={s.y - s.h / 2} width={v - u + (v === L && i < seg.length - 1 ? 0.5 : 0)} height={s.h} fill={tint(p.dim, name(sc.film.look.strike), q.lit * 0.25 + 0.75)} />); });
+    seg.forEach((s, i) => { const L = s.x1 - s.x0, u = Math.max(0, all * a - from), v = Math.min(L, all * b - from); from += L; if (v > u) lines.push(<rect key={`${n}-${i}`} x={s.x0 + u} y={s.y - s.h / 2} width={v - u + (v === L && i < seg.length - 1 ? 0.5 : 0)} height={s.h} fill={tint(p.dim, name(k.color ?? sc.film.look.strike), q.lit * 0.25 + 0.75)} />); });
   });
   const asides = r.aside.map((a, n) => {
     const up = ease("leave", f, a.out, 7); if (f < a.in || up >= 1) return null;
@@ -56,9 +56,9 @@ const RowView: FC<{ sc: Scene; r: Row; f: number; p: Palette; id: string }> = ({
   });
   const turn = [q.tilt ? `rotate(${q.tilt} ${q.markX} ${q.markY})` : "", q.open < 0.999 ? `translate(0 ${q.y}) scale(1 ${q.open}) translate(0 ${-q.y})` : ""].join(" ").trim();
   // a mover covers what it passes: the other row goes under it and comes out again, letters never mix
-  const end = Math.max(q.x, ...q.words.map((w) => w.x + w.run.word.x1 * w.size)), plate = r.plate.some(([a, b]) => f >= a && f < b) ? <rect x={q.markX - 0.42 * q.size} y={q.y - 0.84 * q.size} width={end - q.markX + 0.62 * q.size} height={1.1 * q.size} fill={p.ground} /> : null;
+  const end = Math.max(q.x, ...q.words.map((w) => w.x + w.run.word.x1 * w.size)), left = Math.min(q.markX, r.x.at(f) - sc.hang * q.size) - 0.42 * q.size, plate = r.plate.some(([a, b]) => f >= a && f < b) ? <rect x={left} y={q.y - 0.84 * q.size} width={end - left + 0.2 * q.size} height={1.1 * q.size} fill={p.ground} /> : null;
   return <g transform={turn || undefined}>
-    {plate}{clips}{q.markOn > 0.01 ? <Mark sc={sc} r={r} f={f} x={q.markX} y={q.markY} size={q.size * q.markOn} color={color} tick={tint(p.dim, name(sc.film.look.tick), q.lit * 0.75 + 0.25)} /> : null}{words}{lines}{asides}
+    {plate}{clips}{q.markOn > 0.01 ? <Mark sc={sc} r={r} f={f} x={q.markX} y={q.markY} size={q.size * q.markOn} color={color} tick={(c) => tint(p.dim, name(c ?? sc.film.look.tick), q.lit * 0.75 + 0.25)} /> : null}{words}{lines}{asides}
   </g>;
 };
 const Pointer: FC<{ sc: Scene; f: number; p: Palette }> = ({ sc, f, p }) => {
