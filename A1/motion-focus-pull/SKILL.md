@@ -9,7 +9,7 @@ description: Make a brand film (1080x1920, 30 fps, 18 to 28 s) in Remotion in wh
 
 > A film is one data file: things with a distance, a camera, a lens. You do not draw blur: you decide where the lens is focused.
 
-Examples: `reels/292-english-focus-pull` (a letter as an eye chart; the fault is the small soft line at the back; seen through the O of "Oh."). Starter: `studio/src/v4/starter-focus-pull/` (a lost key that hangs in front of the lens from the first frame, 18 s, every part once). Kit: `studio/src/v4/kits/focus-pull/`.
+Examples: `reels/292-english-focus-pull` (a letter as an eye chart; the fault is the small soft line at the back, seen through the O of "Oh."; the camera steps away from it). Starter: `studio/src/v4/starter-focus-pull/` (a lost key that hangs in front of the lens from the first frame, 18 s, every part once). Kit: `studio/src/v4/kits/focus-pull/`.
 
 ## When to use, and when not
 
@@ -94,6 +94,8 @@ Use each once, `pull` between two words excepted.
 | Over the shoulder | done with that | 24 to 28 | `move: [{ at, len: 26, z: 0.15, curve: "fall" }]` (z from its pose: to just in front of the camera) |
 | Past the big word | let us go in | 30 | camera to a pose behind the word |
 | Backs out through a letter | that was the view | 30 | a giant letter `z: 0.5` from a pose farther back than the last |
+| Steps away from it | apart from now on | 30 to 36 | pose `{ show: "old", x: 860, y: 470, d: 7.6 }`: the old word goes small and soft into a corner, the new one `seen` from there at `z: 1.5` |
+| One letter is another | it was this all along | 20 to 26 | a z at the back, `move: [{ rot: 90 }]` when it is crisp: an N, and the word gathers beside it |
 | Brought forward | this one now | 24 | pose `{ show: "word", d: 1.7 }` |
 | Step aside | there is something behind it | 24 to 36 | two poses that differ in `x`: near things run, far ones hardly |
 | Runs through the word | slowly understood, everywhere | 30 to 40 | `z: [2, 9]` on a text, focus from `z: 2` to `z: 9`, `curve: "hand"` |
@@ -108,7 +110,7 @@ Use each once, `pull` between two words excepted.
 | Point of light | far away, somebody is awake | rest | `form: disc(14)`, `power: 4` on a dark ground: its blur is a clear disc |
 | Comes nearer | it is important | 60 to 90 | pose 8 percent nearer, `curve: "even"` |
 
-Taken by the example films, do not repeat as a signature: an eye chart, the look through the O of "Oh.", the brand inside a giant O (292); a key in front of the lens (starter). Taken palettes: warm grey white, near black, vermilion (292); butter, night blue, burnt orange (starter). From the references, never rebuild: small white text on black that gets sharp letter by letter; a bracket that sharpens what it holds; a black and white festival poster the camera flies over.
+Taken by the example films, do not repeat as a signature: an eye chart, the look through the O of "Oh.", the brand inside a giant O, the single verdicts "good." "perfect." "read." close to the lens (292); a key in front of the lens (starter). Taken palettes: warm grey white, near black, vermilion (292); butter, night blue, burnt orange (starter). From the references, never rebuild: small white text on black that gets sharp letter by letter; a bracket that sharpens what it holds; a black and white festival poster the camera flies over.
 
 ## Six structures
 
@@ -122,10 +124,10 @@ Taken by the example films, do not repeat as a signature: an eye chart, the look
 ## Colour, type, sound
 
 - Ground light in the middle, 8 to 15 percent darker at the edge, same hue. Blur lives on contrast: ink and ground at least 9 to 1, accent 4 to 1 when it is small.
-- On a dark ground (#0B2A30) light type blurs brighter and wider than dark on light: a little more distance is enough. Give small far forms `power: 2` to `5`, words never more than 1.5.
+- On a dark ground (#0B2A30) light type blurs brighter and wider than dark on light: a little more distance is enough. Give small far forms `power: 2` to `5`, words never more than 1.3. A crisp form above 1.3 burns out towards yellow or white: keep `power` for things that stay soft, or look at it crisp.
 - Face: even strokes, open forms, weight 560 to 680. Hairlines are the first to go: a serif only above 200 px. A round O is worth more than a beautiful a. Baked in: `madefor` (292), `hanken` (starter), `geist`, `afacad`, `serif` (Source Serif). Another: `tools/face.py` with any open font file.
 - Large sizes want `track: -6` to `-14` (thousandths of the size).
-- Sound: the lens is the instrument. `ring` while it turns (only for the pulls that matter), `lock` when it sits, on the frame the word is crisp, each in a note of the chord; `by` when something passes, its loudest moment on `f`; `iris` for the aperture; `pluck` for the discovery, with the same two notes when it returns. Others: `tap click tick key thud deep glass pop air drag draw stretch rim tom hat dot swish` and paper `sheet crease land pat stamp tear`. Bed -37 to -42, silent before the signature. Without a voice: lock on a pulse of 15 or 20 frames, bed -34, two bars of rest before the long pull.
+- Sound: the lens is the instrument. `ring` while it turns (only for the pulls that matter), `lock` when it sits, on the frame the word is crisp, each in a note of the chord; `by` when something passes, its loudest moment on `f`; `iris` for the aperture; `pluck` for the discovery, with the same two notes when it returns. Others: `tap click tick key thud deep glass pop air drag draw stretch rim tom hat dot swish` and paper `sheet crease land pat stamp tear`. `db` values are relative: the mix is brought to -14 LUFS in the end, also a quiet one. Bed -37 to -42, silent before the signature. Without a voice: lock on a pulse of 15 or 20 frames, bed -34, two bars of rest before the long pull.
 
 ## Voice
 
@@ -134,7 +136,7 @@ Put a track with word times into `studio/public/vo/<id>/` (`vo.wav`, `words.json
 ## Steps
 
 1. What they believe, what it is, what stands at the back of the first picture. Voice cut, word starts; all frames into `T` in `film.ts`.
-2. `new_reel.py`. Poses first, one a picture; then things; then focus; then camera; `focus_check`. Read its list aloud: that is the film.
+2. `new_reel.py` (it also lays `reels/<id>/script.json`: put the spoken or written text there, nothing reads it). Poses first, one a picture; then things; then focus; then camera; `focus_check`. Read its list aloud: that is the film.
 3. Twelve stills, half size: one before, in and after each pull. Then four at full size, `FORMAT=png`. Would you hang them up?
 4. Sounds from the printed frames. Draft, a sheet of 10 frames a second, every move of the camera frame by frame; a fresh critic with stills and the rules above. Expect three rounds.
 5. Final, checks on the finished file, both copies.
@@ -144,7 +146,7 @@ Honest times on 4 cores without a graphics card: check 1 s, 12 stills 15 s, a dr
 ## Commands
 
 ```bash
-cd A1/motion-focus-pull        # from the root of the repository
+cd A1/motion-focus-pull        # this folder, wherever it lies; every line starts here
 (cd studio && bun install)
 python3 -m venv .venv && .venv/bin/pip install -q numpy scipy pillow opencv-python-headless
 export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1)   # again in every new shell; empty: Remotion fetches its own
@@ -166,7 +168,7 @@ ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 14 -vf "fps=10,scale=150:-1,tile=20x7" 
 # another face, one weight of any open font
 .venv/bin/pip install -q fonttools brotli uharfbuzz && .venv/bin/python tools/face.py <font.woff2> --name <name> --wght 600 --license <OFL.txt>
 ```
-Exit code 1 of a check means a line that starts with FAULT. Stills are `f0030.jpg`, with `FORMAT=png` png; large soft areas show blocks in the jpg stills, never in the film. Of the two finals the plain one is for keeping, `-drive` the smaller one for sending.
+A sheet of ten seconds: `-t 10`, `tile=15x7`. `dropouts.py` compares draft and final, so it runs after the final. A warning about Docker memory from the stills means nothing. Exit code 1 of a check means a line that starts with FAULT. Stills are `f0030.jpg`, with `FORMAT=png` png; large soft areas show blocks in the jpg stills, never in the film. Of the two finals the plain one is for keeping, `-drive` the smaller one for sending.
 
 ## How the kit thinks: `film.ts`
 
@@ -200,7 +202,7 @@ export const film: Film = {
   - `z`: metres from the pose. `z: [2, 9]` (text): first letter at 2 m, last at 9 m, one word only from its pose. `seen: "pose"`, default `home`.
   - `in`, `out`: frames it exists; `gather`, `scatter`: frames it takes out of and into complete blur, for things that are not in the space before or after.
   - `move: [{ at, len, x, y, z, size or s, rot, curve }]`, again as seen from its pose; name only what changes. A change of `z` alone brings it nearer along its own line and makes it larger.
-  - `ink`: "ink", "soft", "accent", "ground" or a colour; `tint: [{ at, len, to: "accent" }]`; `power` more than 1: a light; `rot` degrees; `set: true` not to be read; `last` frame of its last spoken word.
+  - `ink`: "ink", "soft", "accent", "ground" or a colour; `tint: [{ at, len, to: "accent" }]`; `power` more than 1: a light; `rot` degrees clockwise about its own `x, y` (a text: its base line, where `align` puts it); `set: true` not to be read; `last` frame of its last spoken word.
 - **focus**: `on: "id"` (follows it) or `z:` metres from the camera; `len` 18, `curve` "pull". **stop**: `f`, `len` 24. **camera**: `pose`, `len` 24, `curve` "hand". The key at 0 is the start.
 - **Curves**: `pull hunt glide hand soft fall even cut`.
 - Order in front and behind comes from distance, not from the list.
@@ -220,7 +222,9 @@ Helpers from `../kits/focus-pull`: `fit("Hello", 880, "hanken")` the size at whi
 - **Everything centred, one size**: let the near word be cropped, put the far one low or to the side, change the side with each pull.
 - **The far line says too much** before its turn: wider stop, or the plane in focus nearer.
 - **The far line cannot be seen at all**: blur over 7 times its stroke. Heavier, larger, or f 2.4.
-- A word that flies through the lens in under 8 frames is a flash. 
+- A word that flies through the lens in under 8 frames is a flash.
+- **Mud while the camera goes forward**: `on` follows its thing to the lens. Start the next pull before the camera reaches the thing in focus; 1 m before it at the latest.
+- "last information arrives ...": the check believes `rest_from` in `film.ts`; set it to the frame of the last crisp word.
 - No digits: write numbers as words.
 - "the last frames are frozen": a creeping camera over the last rest, or the last pull ends 12 to 20 frames before the end.
 

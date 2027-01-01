@@ -7,6 +7,8 @@ import sys
 
 import numpy as np
 
+if len(sys.argv) != 3:
+    raise SystemExit("usage, after the final render: dropouts.py <draft.mp4> <final.mp4>")
 W, H = 216, 384
 
 

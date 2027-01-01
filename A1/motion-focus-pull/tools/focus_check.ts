@@ -62,11 +62,11 @@ try { piecesAt(film, 0); for (const k of film.camera ?? []) cameraAt(film, k.at 
 const SHARP = 1.3, seen = (p: Piece) => p.box[2] > 0 && p.box[0] < 1080 && p.box[3] > 0 && p.box[1] < 1920;
 /** How strongly a piece can be seen at its darkest place, 0 to 1, before its colour. */
 const force = (p: Piece) => (seen({ ...p, box: [p.box[0] - p.r, p.box[1] - p.r, p.box[2] + p.r, p.box[3] + p.r] }) ? p.here * Math.min(1, p.r < 0.5 ? 1 : (0.64 * p.stem) / p.r) : 0);
-type State = { r: number; /** its sharpest letter */ r0: number; box: [number, number, number, number]; force: number; d: number; ink: string; size: number };
+type State = { r: number; /** its sharpest letter */ r0: number; box: [number, number, number, number]; force: number; d: number; ink: string; size: number; /** neither gathering nor dissolving */ here: boolean };
 const all: Map<string, State>[] = [], lens: { q: number; B: number; cam: [number, number, number] }[] = [];
 for (let f = 0; f < film.frames; f++) {
   const m = new Map<string, State>();
-  for (const p of piecesAt(film, f)) { const t = film.things.find((q) => q.id === p.id)!, o = m.get(p.id), size = t.text !== undefined ? p.k * 1000 : p.stem; if (!o) m.set(p.id, { r: p.r, r0: p.r, box: p.box, force: force(p), d: p.d, ink: p.ink, size }); else m.set(p.id, { ...o, r: Math.max(o.r, p.r), r0: Math.min(o.r0, p.r), box: boxOf([o, p]), force: Math.max(o.force, force(p)) }); }
+  for (const p of piecesAt(film, f)) { const t = film.things.find((q) => q.id === p.id)!, o = m.get(p.id), size = t.text !== undefined ? p.k * 1000 : p.stem; if (!o) m.set(p.id, { r: p.r, r0: p.r, box: p.box, force: force(p), d: p.d, ink: p.ink, size, here: p.here >= 1 && f >= (t.in ?? 0) + (t.gather ?? 0) && f < (t.out ?? film.frames) - (t.scatter ?? 0) }); else m.set(p.id, { ...o, r: Math.max(o.r, p.r), r0: Math.min(o.r0, p.r), box: boxOf([o, p]), force: Math.max(o.force, force(p)) }); }
   all.push(m); const s = focusAt(film, f); lens.push({ q: 1 / s, B: blurOf(film, stopAt(film, f), s, 1 / (1 / s + 1)), cam: cameraAt(film, f) });
 }
 const where = (b: number[]) => `x ${Math.round(b[0]!)} to ${Math.round(b[2]!)}, y ${Math.round(b[1]!)} to ${Math.round(b[3]!)}`;
@@ -101,6 +101,8 @@ for (const t of film.things) {
   }
   if (!n && !t.set) fault.push(`"${t.id}" is never sharp for four frames inside the picture. Focus on it, or mark it set: true if it is only there to be soft`);
 }
+const forms: { id: string; in: number; out: number }[] = [];
+for (const t of film.things) if (t.form) { let a = -1; for (let f = 0; f <= film.frames; f++) { const s = all[f]?.get(t.id), on = !!s && s.r <= SHARP && s.box[2] > 0 && s.box[0] < 1080 && s.box[3] > 0 && s.box[1] < 1920; if (on && a < 0) a = f; if (!on && a >= 0) { if (f - a >= 4) forms.push({ id: t.id, in: a, out: f }); a = -1; } } }
 texts.sort((a, b) => a.in - b.in);
 // rests: the lens stands still; exactly one plane is sharp
 let from = 0;
@@ -110,13 +112,14 @@ for (let f = 0; f < film.frames; f++) if (!calm(f)) {
     const k = Math.round((from + f) / 2), open = stopAt(film, k) < 40, sharp = [...all[k]!].filter(([, s]) => s.r0 <= SHARP && s.force > 0.5), ds = sharp.map(([, s]) => s.d).sort((a, b) => a - b);
     if (!sharp.length) fault.push(`frames ${from} to ${f}: the lens rests and nothing is sharp`);
     else if (open && ds.at(-1)! - ds[0]! > 0.12 * ds[0]!) fault.push(`frames ${from} to ${f}: ${sharp.map(([n]) => `"${n}"`).join(", ")} are sharp at different distances (${ds.map((d) => d.toFixed(1)).join(", ")} m). Put them farther apart, or open the lens`);
-    if (open) for (const [n, s] of all[k]!) { const t = film.things.find((q) => q.id === n)!, stem = t.text !== undefined ? s.size * 0.09 : s.size; if (s.r0 > SHARP && s.r < Math.min(5, 0.16 * stem) && s.force > 0.6) note.push(`frames ${from} to ${f}: "${n}" is only ${s.r.toFixed(1)} px soft: it looks like a mistake. Sharp, or at least ${Math.ceil(Math.min(8, 0.25 * stem))} px`); }
+    if (open) for (const [n, s] of all[k]!) { const t = film.things.find((q) => q.id === n)!, stem = t.text !== undefined ? s.size * 0.09 : s.size; if (sharp.length && s.r0 > SHARP && s.r < Math.min(5, 0.16 * stem) && s.force > 0.6 && s.here) note.push(`frames ${from} to ${f}: "${n}" is only ${s.r.toFixed(1)} px soft: while ${sharp.map(([n]) => `"${n}"`).join(", ")} is sharp: it looks like a mistake. Sharp, or at least ${Math.ceil(Math.min(8, 0.25 * stem))} px`); }
   }
   from = f + 1;
 }
 // a pull nobody can see, or one that is over in a flash
-film.focus.slice(1).forEach((k) => { const a = lens[Math.max(0, k.at - 1)]!, e = Math.min(film.frames - 1, k.at + (k.len ?? 18)), b = lens[e]!, px = Math.abs(a.q - b.q) * b.B; if (px < 6 && stopAt(film, e) < 11) note.push(`the pull at ${k.at} moves the sharp plane by only ${px.toFixed(1)} px of blur: put the two farther apart (20 px and more is a real pull)`); if ((k.len ?? 18) < 8 && k.curve !== "cut") note.push(`the pull at ${k.at} takes ${k.len} frames: under 8 it is a cut`); });
+film.focus.slice(1).forEach((k) => { const a = lens[Math.max(0, k.at - 1)]!, e = Math.min(film.frames - 1, k.at + (k.len ?? 18)), b = lens[e]!, px = Math.abs(a.q - b.q) * b.B; if (px < 6 && stopAt(film, e) < 11 && Math.hypot(...a.cam.map((v, i) => v - b.cam[i]!)) < 0.3) note.push(`the pull at ${k.at} moves the sharp plane by only ${px.toFixed(1)} px of blur: put the two farther apart (20 px and more is a real pull)`); if ((k.len ?? 18) < 8 && k.curve !== "cut") note.push(`the pull at ${k.at} takes ${k.len} frames: under 8 it is a cut`); });
 console.log("what is sharp, and when (this is the film as a reader gets it)");
+for (const t of forms) console.log(`  ${String(t.in).padStart(4)} to ${String(t.out).padStart(4)}  form "${t.id}"`);
 for (const t of texts) console.log(`  ${String(t.in).padStart(4)} to ${String(t.out).padStart(4)}  ${t.say}${t.set ? "  (again, or not to be read)" : ""}   ${Math.round(t.size)} px, ${where(t.box)}`);
 const grounds = film.look.ground.map((g) => [g[1], g[0]]), dir = path.resolve(import.meta.dir, "../reels", film.id);
 mkdirSync(dir, { recursive: true });
