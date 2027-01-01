@@ -31,7 +31,7 @@ const poses = ["home", ...Object.keys(film.poses ?? {})], ids = (film.things ?? 
 ids.forEach((n, i) => { if (ids.indexOf(n) !== i) fault.push(`two things are called "${n}"`); });
 for (const t of film.things ?? []) {
   const l = `thing "${t.id}"`;
-  keys(t, "id text form seen x y z size wide s rot align track lead face ink power in out gather scatter move tint set last", l);
+  keys(t, "id text form seen x y z size wide s rot align track lead face ink power lamp in out gather scatter move tint set last", l);
   if ((t.text === undefined) === (t.form === undefined)) fault.push(`${l}: give either text or form`);
   if (typeof t.form === "string") fault.push(`${l}: form is made by disc(r), ring(r, w), bar(w, h), box(w, h, r), rule(w, h) or path(d, [left, top, right, bottom])`);
   num(t.x, `${l}.x`); num(t.y, `${l}.y`);
@@ -42,8 +42,9 @@ for (const t of film.things ?? []) {
   if (t.text !== undefined && t.s !== undefined) fault.push(`${l}: s is for forms, a text has size or wide`);
   if (t.form && (t.size !== undefined || t.wide !== undefined)) fault.push(`${l}: a form is scaled with s`);
   if (t.align && !["c", "l", "r"].includes(t.align)) fault.push(`${l}: align is "c", "l" or "r"`);
+  if (t.lamp !== undefined && !(t.form && t.lamp >= 0.1 && t.lamp <= 1)) fault.push(`${l}: lamp is for a small disc and lies between 0.1 and 1, for example form: disc(8), lamp: 0.6`);
   ink(t.ink, `${l}.ink`); for (const k of t.tint ?? []) { keys(k, "at len to", `${l}.tint`); ink(k.to, `${l}.tint`); num(k.at, `${l}.tint at`); num(k.len, `${l}.tint len`); }
-  for (const m of t.move ?? []) { keys(m, "at len x y z size s rot curve", `${l}.move`); num(m.at, `${l}.move at`); num(m.len, `${l}.move len`); curve(m.curve, `${l}.move at ${m.at}`); if (t.text !== undefined && m.s !== undefined) fault.push(`${l}.move: a text changes its size, a form its s`); if (t.form && m.size !== undefined) fault.push(`${l}.move: a form changes its s, a text its size`); if (m.z !== undefined && !(m.z >= 0.11)) fault.push(`${l}.move: z ${m.z} is inside the lens; 0.15 is as near as it goes`); }
+  for (const m of t.move ?? []) { keys(m, "at len x y z size s rot curve seen", `${l}.move`); if (m.seen !== undefined && (!poses.includes(m.seen) || m.x === undefined || m.y === undefined || m.z === undefined)) fault.push(`${l}.move at ${m.at}: seen must be one of ${poses.join(", ")}, and then x, y and z are needed`); num(m.at, `${l}.move at`); num(m.len, `${l}.move len`); curve(m.curve, `${l}.move at ${m.at}`); if (t.text !== undefined && m.s !== undefined) fault.push(`${l}.move: a text changes its size, a form its s`); if (t.form && m.size !== undefined) fault.push(`${l}.move: a form changes its s, a text its size`); if (m.z !== undefined && !(m.z >= 0.11)) fault.push(`${l}.move: z ${m.z} is inside the lens; 0.15 is as near as it goes`); }
   if (t.face) try { faceOf(t.face); } catch (e) { fault.push(`${l}: ${(e as Error).message}`); }
   if (t.text !== undefined) { if (/\d/.test(t.text)) fault.push(`${l}: no digits in this family of films, write "${t.text}" in words`); try { fit(t.text, 100, t.face ?? film.look.face, t.track); } catch (e) { fault.push((e as Error).message); } }
   if ((t.in ?? 0) >= (t.out ?? film.frames)) fault.push(`${l}: in ${t.in ?? 0} is not before out ${t.out ?? film.frames}`);
@@ -61,7 +62,7 @@ try { piecesAt(film, 0); for (const k of film.camera ?? []) cameraAt(film, k.at 
 // 2. frame by frame
 const SHARP = 1.3, seen = (p: Piece) => p.box[2] > 0 && p.box[0] < 1080 && p.box[3] > 0 && p.box[1] < 1920;
 /** How strongly a piece can be seen at its darkest place, 0 to 1, before its colour. */
-const force = (p: Piece) => (seen({ ...p, box: [p.box[0] - p.r, p.box[1] - p.r, p.box[2] + p.r, p.box[3] + p.r] }) ? p.here * Math.min(1, p.r < 0.5 ? 1 : (0.64 * p.stem) / p.r) : 0);
+const force = (p: Piece) => (seen({ ...p, box: [p.box[0] - p.r, p.box[1] - p.r, p.box[2] + p.r, p.box[3] + p.r] }) ? p.here * Math.min(1, p.r < 0.5 ? 1 : Math.max(p.lamp ?? 0, (0.64 * p.stem) / p.r)) : 0);
 type State = { r: number; /** its sharpest letter */ r0: number; box: [number, number, number, number]; force: number; d: number; ink: string; size: number };
 const all: Map<string, State>[] = [], lens: { q: number; B: number; cam: [number, number, number] }[] = [];
 for (let f = 0; f < film.frames; f++) {

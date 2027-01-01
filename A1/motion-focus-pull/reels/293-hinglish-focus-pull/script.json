@@ -1,0 +1,14 @@
+{
+ "title": "RaatKeDoBaje (hinglish)",
+ "language": "hinglish",
+ "voice_name": "Bella (ElevenLabs premade)",
+ "script": "Write the script here, at most 50 words.",
+ "voice_id": "hpp4J3VqNfWAUOO0d1Us",
+ "language_code": "hi",
+ "voice_settings": {
+  "stability": 0.45,
+  "similarity_boost": 0.8,
+  "style": 0.35,
+  "speed": 1.0
+ }
+}

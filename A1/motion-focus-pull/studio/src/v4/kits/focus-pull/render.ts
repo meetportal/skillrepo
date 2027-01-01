@@ -75,11 +75,22 @@ const ground = (film: Film, f: number) => {
 };
 const TONE = (() => { const t = new Float32Array(4097); for (let i = 0; i <= 4096; i++) { const v = (i / 4096) ** 2; t[i] = 255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - 0.055); } return t; })();
 const NOISE = (() => { const t = new Float32Array(1 << 16); let s = 1234567; const r = () => ((s = (s * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff); for (let i = 0; i < t.length; i++) t[i] = r() + r() - 0.5; return t; })();
+/** A point of light: its disc is drawn exactly, the soft edge as wide as the point itself. So bright that it stays visible at every size. */
+const lampDisc = (out: Float32Array, p: Piece, c: [number, number, number]) => {
+  const a = p.stem / 2, r = Math.max(a, p.r), e = Math.max(0.6, Math.min(a, p.r)), u = Math.min(1, p.r / (9 * a)), top = (1 + (p.lamp! - 1) * u * u * (3 - 2 * u)) * p.here;
+  const n = Math.min(24, Math.ceil(Math.hypot(p.vx, p.vy) / Math.max(1, e)) + 1), x0 = Math.max(0, Math.floor(p.x - r - e - Math.abs(p.vx) / 2)), x1 = Math.min(W, Math.ceil(p.x + r + e + Math.abs(p.vx) / 2)), y0 = Math.max(0, Math.floor(p.y - r - e - Math.abs(p.vy) / 2)), y1 = Math.min(H, Math.ceil(p.y + r + e + Math.abs(p.vy) / 2));
+  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+    let q = 0; for (let i = 0; i < n; i++) { const k = n > 1 ? i / (n - 1) - 0.5 : 0, t = Math.min(1, Math.max(0, (r + e - Math.hypot(x + 0.5 - p.x - p.vx * k, y + 0.5 - p.y - p.vy * k)) / (2 * e))); q += t * t * (3 - 2 * t); }
+    q *= top / n; if (q <= 0) continue;
+    const o = (y * W + x) * 3; for (let j = 0; j < 3; j++) out[o + j] = out[o + j]! * (1 - q) + c[j]! * q;
+  }
+};
 /** Draws a frame of the film. */
 export const draw = (c: CanvasRenderingContext2D, film: Film, f: number, keep?: (p: Piece) => boolean) => {
   const out = new Float32Array(ground(film, f));
   for (const p of piecesAt(film, f)) {
     if (keep && !keep(p)) continue;
+    if (p.lamp) { lampDisc(out, p, light3(p.ink).map((q) => q * p.power) as [number, number, number]); continue; }
     const v = veil(p, film.lens?.blades ?? 0); if (!v) continue;
     const [R, G, B] = light3(p.ink).map((q) => q * p.power) as [number, number, number], { m, w, h, s, x0, y0 } = v;
     const X0 = Math.max(0, x0), X1 = Math.min(W, Math.ceil(x0 + w / s)), Y0 = Math.max(0, y0), Y1 = Math.min(H, Math.ceil(y0 + h / s));

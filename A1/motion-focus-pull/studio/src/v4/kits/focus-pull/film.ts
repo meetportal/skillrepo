@@ -14,13 +14,14 @@ export type Look = {
 export type Lens = { mm?: number; blades?: number; breath?: number; shutter?: number };
 /** x, y: px that a thing 4 m away shifts; z: metres forward. Or: go where the thing `show` stands at x, y px (the middle of its ink, default the middle of the lens) at d metres. */
 export type Pose = { x?: number; y?: number; z?: number; show?: string; d?: number };
-export type Move = { at: number; len: number; x?: number; y?: number; z?: number; size?: number; s?: number; rot?: number; curve?: Curve };
+export type Move = { at: number; len: number; x?: number; y?: number; z?: number; size?: number; s?: number; rot?: number; curve?: Curve; /** From here on x, y, z and size are as seen from this pose: a thing can go from one picture into another. Needs x, y and z. */ seen?: string };
 export type Thing = {
   id: string; text?: string; form?: Form;
   /** As seen from this pose: x, y px (text: base line), z metres in front of the camera. A pair: first letter, last letter. */
   seen?: string; x: number; y: number; z: number | [number, number];
   size?: number; wide?: number; s?: number; rot?: number;
   align?: "c" | "l" | "r"; track?: number; lead?: number; face?: string; ink?: string; power?: number;
+  /** A point of light (a small disc): out of focus it is an even disc of this strength, 0.1 to 1, however large the blur. */ lamp?: number;
   in?: number; out?: number;
   /** Frames in which it gathers out of complete blur from `in` on, and dissolves into it before `out`. For things that are not in the space before or after. */
   gather?: number; scatter?: number; move?: Move[]; tint?: { at: number; len: number; to: string }[];
@@ -75,14 +76,16 @@ export const worldOf = (film: Film, t: Thing, f: number): World => {
   const pair = (z: number | [number, number]): [number, number] => (typeof z === "number" ? [z, z] : z);
   const size = t.form ? t.s ?? 1 : t.size ?? (t.wide ? fit(t.text!, t.wide, t.face ?? film.look.face, t.track) : NaN);
   if (!(size > 0)) throw new Error(`"${t.id}" needs size or wide`);
-  const lay = (x: number, y: number, z: [number, number]) => { const d = near(z), m = F * breathing(film, d); return { X: px + ((x - MID[0]) * d) / m, Y: py + ((y - MID[1]) * d) / m, q: d / m }; };
+  let from = { px, py, z: p.z };
+  const lay = (x: number, y: number, z: [number, number]) => { const d = near(z), m = F * breathing(film, d); return { X: from.px + ((x - MID[0]) * d) / m, Y: from.py + ((y - MID[1]) * d) / m, q: d / m }; };
   let z = pair(t.z); const a = lay(t.x, t.y, z);
   let w: World = { X: a.X, Y: a.Y, Z: [p.z + z[0], p.z + z[1]], k: a.q * size, rot: t.rot ?? 0 };
   for (const m of t.move ?? []) {
     if (f < m.at) break;
+    if (m.seen) { const q = poseOf(film, m.seen); from = { px: (q.x * REF) / F, py: (q.y * REF) / F, z: q.z }; }
     const e = ease(m.curve, f, m.at, m.len, "glide"), dz = m.z === undefined ? 0 : m.z - z[0]; z = [z[0] + dz, z[1] + dz];
     const b = lay(m.x ?? 0, m.y ?? 0, z), sz = t.form ? m.s : m.size;
-    w = { X: m.x === undefined ? w.X : mix(w.X, b.X, e), Y: m.y === undefined ? w.Y : mix(w.Y, b.Y, e), Z: [mix(w.Z[0], p.z + z[0], e), mix(w.Z[1], p.z + z[1], e)], k: sz === undefined ? w.k : mix(w.k, b.q * sz, e), rot: m.rot === undefined ? w.rot : mix(w.rot, m.rot, e) };
+    w = { X: m.x === undefined ? w.X : mix(w.X, b.X, e), Y: m.y === undefined ? w.Y : mix(w.Y, b.Y, e), Z: [mix(w.Z[0], from.z + z[0], e), mix(w.Z[1], from.z + z[1], e)], k: sz === undefined ? w.k : mix(w.k, b.q * sz, e), rot: m.rot === undefined ? w.rot : mix(w.rot, m.rot, e) };
   }
   return w;
 };
@@ -112,7 +115,7 @@ const named = (film: Film, c = "ink", f = 0) => (c === "ink" ? film.look.ink : c
 export const inkAt = (film: Film, t: Thing, f: number) => { let c = named(film, t.ink, f); for (const k of t.tint ?? []) if (f >= k.at) c = mixHex(c, named(film, k.to, f), ease("hand", f, k.at, k.len, "hand")); return c; };
 
 /** One flat piece at one distance, ready to be drawn: a whole word, or one letter of a word that stands in depth. */
-export type Piece = { id: string; d: number; r: number; /** px on screen for one unit of the drawing */ k: number; x: number; y: number; rot: number; vx: number; vy: number; outlines: { d: string; x: number; y: number }[]; rule: "nonzero" | "evenodd"; /** ink on screen, without blur */ box: [number, number, number, number]; ink: string; power: number; /** thickness of its strokes in px */ stem: number; /** 0 to 1 while it gathers or dissolves */ here: number };
+export type Piece = { id: string; d: number; r: number; /** px on screen for one unit of the drawing */ k: number; x: number; y: number; rot: number; vx: number; vy: number; outlines: { d: string; x: number; y: number }[]; rule: "nonzero" | "evenodd"; /** ink on screen, without blur */ box: [number, number, number, number]; ink: string; power: number; lamp?: number; /** thickness of its strokes in px */ stem: number; /** 0 to 1 while it gathers or dissolves */ here: number };
 const cache = new WeakMap<Thing, { pieces: { outlines: { d: string; x: number; y: number }[]; box: [number, number, number, number]; u: number }[]; unit: number; face: string }>();
 const drawing = (film: Film, t: Thing) => {
   const face = t.face ?? film.look.face, old = cache.get(t); if (old && old.face === face) return old;
@@ -142,7 +145,7 @@ export const piecesAt = (film: Film, f: number): Piece[] => {
       const stem = (t.form ? Math.min(p.box[2] - p.box[0], p.box[3] - p.box[1]) : 90) * k, away = Math.max(t.gather ? 1 - lin(f, (t.in ?? 0) - 1, (t.in ?? 0) + t.gather) : 0, t.scatter ? lin(f, (t.out ?? film.frames) - 1 - t.scatter, (t.out ?? film.frames)) : 0);
       const r = Math.hypot(blurOf(film, stop, s, d), (t.form ? 2.2 : 9) * stem * Math.pow(away, 1.9)), c = Math.cos((w.rot * Math.PI) / 180), n = Math.sin((w.rot * Math.PI) / 180), cs = [[0, 1], [2, 1], [2, 3], [0, 3]].map(([i, j]) => [x + (p.box[i!]! * c - p.box[j!]! * n) * k, y + (p.box[i!]! * n + p.box[j!]! * c) * k]);
       const hz = film.look.haze ? film.look.haze * clamp(d / (film.look.hazeAt ?? 12)) : 0, ink = inkAt(film, t, f);
-      out.push({ id: t.id, d, r, k, x, y, rot: w.rot, vx: (b[0]! - a[0]!) * shutter, vy: (b[1]! - a[1]!) * shutter, outlines: p.outlines, rule: t.form ? "evenodd" : "nonzero", box: [Math.min(...cs.map((v) => v[0]!)), Math.min(...cs.map((v) => v[1]!)), Math.max(...cs.map((v) => v[0]!)), Math.max(...cs.map((v) => v[1]!))], ink: hz ? mixHex(ink, groundAt(film, f)[0], hz) : ink, power: t.power ?? 1, stem, here: clamp((1 - away) / 0.34) });
+      out.push({ id: t.id, d, r, k, x, y, rot: w.rot, vx: (b[0]! - a[0]!) * shutter, vy: (b[1]! - a[1]!) * shutter, outlines: p.outlines, rule: t.form ? "evenodd" : "nonzero", box: [Math.min(...cs.map((v) => v[0]!)), Math.min(...cs.map((v) => v[1]!)), Math.max(...cs.map((v) => v[0]!)), Math.max(...cs.map((v) => v[1]!))], ink: hz ? mixHex(ink, groundAt(film, f)[0], hz) : ink, power: t.power ?? 1, lamp: t.lamp, stem, here: t.lamp ? (1 - away) ** 2 : clamp((1 - away) / 0.34) });
     }
     void mid;
   }
