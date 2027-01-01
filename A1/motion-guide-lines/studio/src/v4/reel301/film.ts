@@ -1,0 +1,210 @@
+// Nishana: one turquoise marble, the best one. It lies in the a of kanche, is caught in the a of spam, and comes home in the a of the name.
+import { angleOf, disc, dist, Film, Item, P, polar, rails, ring, scaffold, solids, tangents, word } from "../kits/guide-lines";
+
+// word starts, from the waveform
+const T = { bachpan: 2, mein: 15, kanche: 24, khele: 34, hain: 40, invoice: 56, client: 86, cold: 113, sab: 144, ekhi: 154, domain: 167, aur: 190, phir: 199, gaya: 221, sabkuch: 247, kuch: 258, spam: 269, mein2: 277, ab: 295, samajh: 303, khiladi: 319, kya: 330, karta: 336, roz: 356, thode: 369, kanche2: 379, koi: 399, jaldi: 410, nahi: 418, apna: 437, sabse: 456, accha: 466, kancha: 471, woh: 493, ghar: 502, safe: 522, phir2: 542, lagta: 551, nishana: 569, dekho: 608, reply: 625, aagaya: 637, yeh: 657, setup: 666, mail: 679, kartahai: 695, free: 716, start: 731, karo: 737, paise: 753, jab: 777, kare: 793 };
+
+// ---- one measure for everything: the hole in the a is the marble
+const LEFT = 84, DARK = "#54190B";
+const H = (100 * 912) / word("kanche", { x: 0, y: 0, height: 100 }).right;
+const kanche = word("kanche", { x: LEFT, y: 1010, height: H });
+const KA = kanche.parts.find((p) => p.id === "2.bowl")!;
+const W = H * 0.24, BOWL = (H - W) / 2, B = BOWL - W / 2;
+
+type Cam = [number, number, number];
+const MIDY = 2760;
+const PLAY: Cam = [540, 960, 1];
+const spam0 = word("spam", { x: 0, y: 0, height: H }), Z2 = 900 / spam0.right;
+const SPAM: Cam = [540, MIDY, Z2];
+const spam = word("spam", { x: 540 - spam0.right / 2, y: MIDY - 20 / Z2, height: H });
+const SA = spam.parts.find((p) => p.id === "3.bowl")!.shape.mid;
+/** a place in the picture of a camera, as a place in the world */
+const at = ([cx, cy, z]: Cam, x: number, y: number): P => [cx + (x - 540) / z, cy + (y - 960) / z];
+const line = (id: string, say: string, cam: Cam, x: number, y: number, size: number, from: number, out: number, o: Partial<Item> = {}): Item => { const p = at(cam, x, y); return { id, say, at: from, len: 9, out: { at: out, len: 6 }, ...o, x: p[0], y: p[1], size: size / cam[2] }; };
+
+// ---- the game: a ring, and one way through three hits. The first ball leaves square to the line of centres.
+const RING: [number, number, number] = [540, 900, 620];
+const S: P = [KA.shape.mid[0], KA.shape.mid[1]];
+const B1: P = [236, 610], d2 = -27, B2: P = polar(B1[0], B1[1], 400, d2), d3 = 36, B3: P = polar(B2[0], B2[1], 370, d3), d4 = 99;
+const hitOf = (self: number, side: number) => self + 90 * side;
+const h1 = hitOf(d2, -1), h2 = hitOf(d3, -1), h3 = hitOf(d4, -1);
+const tgt = (p: P, a: number): P => polar(p[0], p[1], 2 * B, a);
+const T1 = tgt(B1, h1), T2 = tgt(B2, h2), T3 = tgt(B3, h3);
+// where it touches the ring from inside, and where it is over
+const stop = (() => { let t = 0; while (dist(polar(B3[0], B3[1], t, d4), [RING[0], RING[1]]) < RING[2] - B) t += 0.5; return polar(B3[0], B3[1], t, d4); })();
+const over = polar(stop[0], stop[1], 2 * B, d4), gone = polar(stop[0], stop[1], 620, d4);
+const HIT = [T.invoice + 5, T.client + 4, T.cold + 4];
+
+// ---- a few a day: circles that touch each other
+const DAY: Cam = [540 + 1150, MIDY, 1.0];
+const RR = 104, rows: P[][] = [1, 2, 3, 4].map((n, r) => Array.from({ length: n }, (_, k) => at(DAY, 540 + (k - (n - 1) / 2) * 2 * RR, 740 + r * 2 * RR * Math.cos(Math.PI / 6))));
+const order = rows.flat();
+const filled = [T.roz + 2, T.thode, T.thode + 5, T.kanche2, T.kanche2 + 5, T.kanche2 + 10, T.jaldi + 4];
+
+// ---- home: every side of the house touches the marble
+const ZH = 236 / B, HOME: Cam = [SA[0], SA[1] - 40 / ZH, ZH];
+const apex: P = [SA[0], SA[1] - B * 2.1], [tl, tr] = tangents(apex, [SA[0], SA[1], B]).sort((a, b) => a[0] - b[0]) as [P, P];
+const roof = (t: P): [P, P] => { const k = (B * 1.42) / Math.abs(t[0] - apex[0]); return [apex, [apex[0] + (t[0] - apex[0]) * k, apex[1] + (t[1] - apex[1]) * k]]; };
+const wallTop = apex[1] + ((tr[1] - apex[1]) * B) / (tr[0] - apex[0]);
+
+// ---- aim
+const AIM: Cam = [540 - 1250, MIDY + 300, 1];
+const Q = 84, hit = -58, X = at(AIM, 690, 640), G = polar(X[0], X[1], 2 * Q, hit + 180), A0 = at(AIM, 175, 1400), aim = angleOf(A0, G);
+const SHOT = 581, KNOCK = 589;
+const away = polar(X[0], X[1], 1000, hit);
+const R = 420, big = at(AIM, 540, 810), far = polar(big[0], big[1], 1500, hit);
+
+// ---- the name
+const mail = (x: number, y: number) => word("Mailinfra.co", { x, y, height: H });
+const n0 = mail(0, 0), Z9 = 912 / n0.right;
+const LAST: Cam = [AIM[0], AIM[1], Z9];
+const nx = at(LAST, LEFT, 860), name = mail(nx[0], nx[1]);
+const NA = name.parts.find((p) => p.id === "2.bowl")!.shape.mid;
+const sofar = Math.max(...name.parts.filter((p) => p.letter === 9).map((p) => p.shape.polys[0]![0]!.reduce((m, q) => Math.max(m, q[0]), -1e9)));
+const Z8 = 912 / (sofar - name.left), FIRST: Cam = [(sofar + name.left) / 2, AIM[1] - 40, Z8];
+// a circle under the name; the marble goes round it once and leaves on the tangent that meets the a
+const oc = at(LAST, 560, 1560), OR = 560 / Z9, leave = tangents([NA[0], NA[1]], [oc[0], oc[1], OR]).sort((a, b) => a[0] - b[0])[0]!, leaveA = angleOf([oc[0], oc[1]], leave);
+const LAP = 712, OFF = 803, IN = 817;
+const from = polar(oc[0], oc[1], OR, leaveA - 400);
+
+const go = (at: number, len: number, a: P, b: P, curve: "even" | "glide" | "soft" | "hand" | "fall" | "roll" = "even") => ({ at, len, curve, path: [a, b] as P[] });
+const trail = (id: string, a: P, b: P, at: number, len: number, out: [number, number], curve: "even" | "roll" | "soft" = "even"): Item => ({ id, line: [a, b], at, len, curve, over: 0, grow: "start", weight: 4, tone: "ink", out: { at: out[0], len: out[1] } });
+const target = (n: number, p: P, a: number): Item[] => [
+  { id: `place${n}`, circle: [p[0], p[1], B], at: 40 + n * 4, len: 12, out: { at: T.gaya + 4 } },
+  { id: `ball${n}`, solid: disc(p[0], p[1], B), fill: "grow", at: 46 + n * 3, len: 8, along: go(HIT[n - 1]!, 20, p, polar(p[0], p[1], 760, a), "soft"), out: { at: HIT[n - 1]! + 20, how: "cut" } },
+];
+
+export const film: Film = {
+  id: "301-hinglish-guide-lines", frames: 840,
+  look: { ground: "#B04A2A", line: "#E3A888", ink: "#FFEBD6", solid: "#FFF8EE", accent: "#43E0D2", font: "jost" },
+  vars: {
+    // the answer: a disc, then a ring, then the a
+    ox: [{ at: 0, v: big[0] }, { at: T.yeh - 3, v: NA[0], len: 22, curve: "glide" }],
+    oy: [{ at: 0, v: big[1] }, { at: T.yeh - 3, v: NA[1], len: 22, curve: "glide" }],
+    or: [{ at: 0, v: R / 2 }, { at: T.yeh - 3, v: BOWL, len: 22, curve: "glide" }],
+    ow: [{ at: 0, v: R }, { at: T.yeh - 3, v: W, len: 22, curve: "glide" }],
+  },
+  items: [
+    // 1 kanche
+    ...rails(kanche, { id: "r1", at: -14, from: -10, to: 1090, only: ["base", "x"], out: { at: 44 } }),
+    ...scaffold(kanche, { id: "g1", at: -14, step: 2, len: 14, over: 70, out: { at: 30, len: 6 } }),
+    { id: "aim1", line: [[1080, 130], S], over: 0, at: -14, len: 12, out: { at: 30, len: 8 } },
+    ...solids(kanche, { id: "k", at: -20, step: 3, len: 12, out: { at: 45, len: 6 } }),
+    line("bachpan", "Bachpan mein", PLAY, LEFT, 590, 132, -14, 44, { beats: [-14, T.mein - 3] }),
+    line("khele", "khele hain?", PLAY, 996, 1200, 132, T.khele - 1, 49, { align: "r", beats: [T.khele - 2, T.hain - 2] }),
+
+    // 2 one marble for everything
+    { id: "ring", circle: RING, start: 120, compass: true, at: 38, len: 26, weight: 4, out: { at: T.gaya + 5, len: 14 } },
+    ...target(1, T1, h1), ...target(2, T2, h2), ...target(3, T3, h3),
+    trail("t1", B1, B2, HIT[0]!, HIT[1]! - HIT[0]!, [212, 5]), trail("t2", B2, B3, HIT[1]!, HIT[2]! - HIT[1]!, [216, 5]), trail("t3", B3, stop, HIT[2]!, T.aur - HIT[2]!, [220, 7], "roll"),
+    line("inv", "Invoice bhi,", PLAY, 190, 850, 94, T.invoice, T.sab - 2, { beats: [T.invoice, 70] }),
+    line("cli", "client bhi,", PLAY, 190, 960, 94, T.client, T.sab - 2, { beats: [T.client, 96] }),
+    line("col", "cold email bhi.", PLAY, 190, 1070, 94, T.cold, T.sab - 2, { beats: [T.cold, 121, 129] }),
+    line("sab", "Sab ek hi\ndomain se.", PLAY, 150, 900, 134, T.sab, T.aur - 3, { beats: [T.sab, T.ekhi - 1, T.ekhi + 5, T.domain - 1, 174], lead: 1 }),
+    line("aur", "Aur phir", PLAY, 150, 900, 134, T.aur, T.gaya - 3, { beats: [T.aur, T.phir] }),
+    line("gaya", "gaya.", PLAY, 540, 960, 300, T.gaya - 2, 243, { align: "c", how: "cut" }),
+
+    // 3 spam
+    ...rails(spam, { id: "r2", at: 226, from: -300, to: 1400, only: ["base", "x"], out: { at: 284 } }),
+    ...scaffold(spam, { id: "g2", at: 228, step: 2, len: 12, over: 50, out: { at: 278, len: 7 } }),
+    ...solids(spam, { id: "sp", at: T.kuch - 2, step: 0, len: 13, out: { at: 293, len: 7 } }).map((i) => (i.id === "sp.3.bowl" ? { ...i, at: T.spam - 5, len: 10, out: { at: T.samajh + 4, len: 9 } } : i)),
+    { id: "low", line: [at(SPAM, -40, 1560), at(SPAM, 1120, 1560)], over: 0, at: 232, len: 14, out: { at: 312 } },
+    // what it was used for rolls in after it, one against the other
+    ...[0, 1, 2].map((n): Item => { const q = at(SPAM, LEFT, 1560), x = q[0] + B + (2 - n) * 2 * B, y = q[1] - B, f = 254 + n * 5; return { id: `down${n}`, solid: disc(x, y, B), fill: "cut", at: f, set: true, along: [{ at: -9999, len: 0, path: [[0, 0], [-760, 0]] }, go(f, 20, [0, 0], [760, 0], "roll"), go(302, 20, [0, 0], [900, 0], "fall")], out: { at: 322, how: "cut" } }; }),
+    line("sk", "Sab kuch", SPAM, LEFT, 590, 150, T.sabkuch + 1, 290, { beats: [T.sabkuch + 1, T.kuch] }),
+    line("me", "mein.", SPAM, 996, 1236, 150, T.mein2 - 5, 299, { align: "r" }),
+
+    // 4 the turn
+    line("ab", "Ab samajhdaar\nkhiladi", SPAM, LEFT, 520, 138, T.ab, 353, { beats: [T.ab, T.samajh - 1, T.khiladi - 1] }),
+    line("kya", "kya karta hai?", SPAM, 996, 1230, 138, T.kya - 1, 354, { align: "r", beats: [T.kya - 1, T.karta - 1, 340] }),
+
+    // 5 a few a day
+    ...order.map((p, n): Item => ({ id: `c${n}`, circle: [p[0], p[1], RR], start: -90, at: 336 + n * 2, len: 14, out: { at: 436, len: 8 } })),
+    ...filled.map((f, n): Item => ({ id: `d${n}`, solid: disc(order[n]![0], order[n]![1], RR), fill: "grow", at: f, len: n === 6 ? 30 : 9, curve: n === 6 ? "even" : undefined, out: { at: 438, len: 8 } })),
+    line("roz", "Roz thode\nkanche.", DAY, LEFT, 400, 132, T.roz, T.koi - 3, { beats: [T.roz, T.thode - 1, T.kanche2 - 1] }),
+    line("koi", "Koi jaldi nahi.", DAY, LEFT, 410, 138, T.koi, 438, { beats: [T.koi, T.jaldi - 1, T.nahi - 1] }),
+    line("alag", "alag\ndomains", DAY, 996, 700, 76, T.kanche2 + 4, 436, { align: "r" }),
+
+    // 6 home
+    line("apna", "Aur apna", HOME, LEFT, 360, 112, T.apna + 8, T.woh - 4, { beats: [T.apna + 8, T.apna + 12] }),
+    line("best", "sabse accha\nkancha?", HOME, LEFT, 486, 138, T.sabse - 1, T.woh - 3, { beats: [T.sabse - 1, T.accha - 1, T.kancha - 1], lead: 0.98 }),
+    { id: "floor", line: [[SA[0] - B, SA[1] + B], [SA[0] + B, SA[1] + B]], over: 2 * B, grow: "mid", at: T.woh - 6, len: 10, out: { at: 556 } },
+    ...[-1, 1].map((n): Item => ({ id: `wall${n}`, line: [[SA[0] + n * B, SA[1] + B], [SA[0] + n * B, wallTop]], over: 0, at: T.woh + n * 2, len: 9, weight: 4, out: { at: 556 } })),
+    ...[tl, tr].map((t, n): Item => ({ id: `roof${n}`, line: roof(t), over: 0, at: T.ghar + n * 2, len: 9, weight: 4, out: { at: 556 } })),
+    line("woh", "Woh ghar pe,", HOME, LEFT, 410, 138, T.woh, 552, { beats: [T.woh, T.ghar - 1, 507] }),
+    line("safe", "safe.", HOME, 996, 1224, 100, T.safe - 2, 553, { align: "r" }),
+
+    // 7 nishana
+    { id: "way", line: [A0, G], over: 0, at: 550, len: 12, grow: "start", out: { at: KNOCK + 2 } },
+    ...[-1, 1].map((n): Item => { const o = polar(0, 0, Q, aim + 90 * n); return { id: `edge${n}`, line: [[A0[0] + o[0], A0[1] + o[1]], [G[0] + o[0], G[1] + o[1]]], over: 0, at: 553 + n, len: 12, out: { at: KNOCK + 1 } }; }),
+    { id: "xc", circle: [X[0], X[1], Q], start: 60, at: 546, len: 12, out: { at: 606 } },
+    { id: "ghost", circle: [G[0], G[1], Q], start: aim, compass: true, at: 558, len: 14, weight: 4, out: { at: 606 } },
+    { id: "line2", line: [G, away], over: 0, grow: "start", at: 567, len: 9, out: { at: 640 } },
+    { id: "aimed", solid: disc(X[0], X[1], Q), fill: "grow", at: 552, len: 9, along: go(KNOCK, 13, X, polar(X[0], X[1], 1100, hit), "even"), out: { at: 603, how: "cut" } },
+    { ...line("who", "client", AIM, 690, 656, 60, 557, 603, { align: "c", tone: DARK, how: "cut" }), with: "aimed", out: { at: 602, how: "cut" } },
+    { id: "shooter", solid: disc(A0[0], A0[1], Q), fill: "grow", at: 548, len: 9, along: [go(SHOT, KNOCK - SHOT, A0, G, "fall"), go(KNOCK, 8, G, polar(G[0], G[1], 26, hit), "soft"), go(617, 12, polar(G[0], G[1], 26, hit), polar(G[0], G[1], 1100, hit + 180), "soft")], out: { at: 630, how: "cut" } },
+    line("phir", "Phir lagta hai", AIM, LEFT, 372, 100, 549, 600, { beats: [549, 553, 562] }),
+    line("nish", "nishana.", AIM, 996, 1290, 160, T.nishana - 1, 604, { align: "r" }),
+
+    // 8 the answer, and what it turns into
+    { id: "ans", group: true, along: [{ at: -9999, len: 0, path: [big, far] }, go(613, 20, far, big, "soft")] },
+    { id: "bowl", solid: (v) => ring(v.ox!, v.oy!, v.or!, v.ow! - 0.02), fill: "cut", at: 613, set: true, with: "ans" },
+    { ...line("rep", "Reply", AIM, 540, 830, 290, 613, T.yeh - 4, { align: "c", tone: DARK, how: "cut" }), with: "ans", out: { at: T.yeh - 4, len: 4 } },
+    line("aag", "aa gaya!", AIM, 540, 1018, 138, T.aagaya, T.yeh - 5, { align: "c", tone: DARK, beats: [T.aagaya, T.aagaya + 3], out: { at: T.yeh - 5, len: 4 } }),
+
+    // 9 the name
+    ...rails(name, { id: "r3", at: 655, from: name.left - 900, to: name.left + 2600, only: ["base", "x"], out: { at: 704 } }),
+    ...scaffold(name, { id: "g3", at: 658, step: 2, len: 12, over: 60, only: [1, 2, 3, 4, 5, 6, 7, 8, 9], out: { at: 700, len: 8 } }),
+    ...solids(name, { id: "nm", at: T.mail - 7, step: 2, len: 11 }).filter((i) => i.id !== "nm.2.bowl").map((i) => (/^nm\.1[012]\./.test(i.id) ? { ...i, at: T.start - 2 + (Number(i.id.split(".")[1]) - 10) * 3 } : i)),
+    { id: "nest", circle: [NA[0], NA[1], B], at: 704, len: 12, out: { at: IN, how: "cut" } },
+    line("yeh", "Yeh setup", FIRST, LEFT, 560, 120, T.yeh + 3, T.free - 5, { beats: [T.yeh + 3, T.setup] }),
+    line("kar", "karta hai.", FIRST, 996, 1180, 120, T.kartahai - 1, T.free - 1, { align: "r", beats: [T.kartahai - 1, 701] }),
+    { id: "orbit", circle: [oc[0], oc[1], OR], start: leaveA - 40, at: T.free - 8, len: 26, weight: 4 },
+    { id: "home", line: [leave, [NA[0], NA[1]]], over: 0, grow: "start", at: 788, len: 12, out: { at: IN, len: 12 } },
+    line("free", "Free mein\nstart karo.", LAST, LEFT, 480, 168, T.free, 840, { beats: [T.free, 723, T.start - 1, T.karo - 1], lead: 0.98 }),
+    line("pay", "Paise tab,\njab kaam kare.", LAST, 560, 1150, 112, T.paise, 840, { align: "c", beats: [T.paise, 756, 756, 756, 756], lead: 1.04 }),
+
+    // the one turquoise thing of the film
+    { id: "hero", solid: disc(S[0], S[1], B), fill: "cut", tone: "accent", at: -20, set: true, },
+    line("main", "main\ndomain", HOME, 540, 985, 104, T.accha, 552, { align: "c", tone: DARK, lead: 0.9 }),
+    { ...line("dom", "domain", PLAY, S[0] + B + 22, S[1] + 22, 76, 50, 80, { how: "wipe", len: 6 }), with: "hero" },
+  ],
+  camera: [{ at: 0, v: PLAY }, { at: 236, v: SPAM, len: 20, curve: "glide" }, { at: 345, v: DAY, len: 21, curve: "glide" }, { at: 428, v: HOME, len: 26, curve: "glide" }, { at: 541, v: AIM, len: 20, curve: "glide" }, { at: T.yeh - 3, v: FIRST, len: 22, curve: "glide" }, { at: T.free - 4, v: LAST, len: 22, curve: "glide" }],
+  reads: [{ say: "kanche", ids: "k.", from: 16, to: 45 }, { say: "spam", ids: "sp.", from: 274, to: 293 }, { say: "Mailinfra", ids: "nm.", from: 698, to: 840 }],
+  rest_from: 765,
+  bed: [
+    { from: 0, to: 190, chord: ["D2", "A2", "F#3"], db: -37, fade: 20 }, { from: 192, to: 228, chord: ["E2", "B2"], db: -40, fade: 12, fall: 4 },
+    { from: 262, to: 350, chord: ["B1", "F#2", "D3"], db: -38, fade: 22 }, { from: 352, to: 540, chord: ["G1", "D2", "B2", "F#3"], db: -37, fade: 24 },
+    { from: 542, to: 576, chord: ["A1", "E2", "C#3"], db: -37, fade: 14, fall: 4 }, { from: 655, to: 840, chord: ["D2", "A2", "E3", "F#3"], db: -36, fade: 26 },
+  ],
+  pencil: -35, fx_db: 9,
+  sounds: [
+    // one marble on another is the sound of the film
+    { f: -2 + 2, s: "drag", len: 20, db: -36 }, { f: 22, s: "glass", note: "D5", db: -21 }, { f: 23, s: "click", db: -22 },
+    { f: 46, s: "pop", note: "A4", db: -30 }, { f: 49, s: "pop", note: "D5", db: -30 }, { f: 52, s: "pop", note: "F#5", db: -30 },
+    ...HIT.flatMap((f, n) => [{ f, s: "glass", note: ["D5", "E5", "F#5"][n]!, db: -18, pan: [-0.4, 0.1, 0.5][n]! }, { f, s: "rim", db: -20 }, { f: f + 2, s: "air", len: 12, db: -33 }]),
+    { f: HIT[2]! + 4, s: "drag", len: 62, db: -35, pan: 0.3 }, { f: T.aur + 26, s: "draw", note: "D4", to: "D3", len: 12, db: -28 },
+    ...[276, 281].map((f, n) => ({ f, s: "glass", note: ["E5", "F#5"][n]!, db: -25, pan: -0.4 })), { f: 259, s: "glass", note: "B3", db: -22 }, { f: 273, s: "thud", note: "B1", db: -16 }, { f: 302, s: "drag", len: 18, db: -36 }, { f: T.samajh + 6, s: "swish", db: -28 },
+    ...filled.map((f, n) => ({ f: f + 3, s: "pluck", note: ["G3", "B3", "D4", "F#4", "G4", "A4", "B4"][n]!, db: -22 })),
+    { f: 452, s: "deep", note: "G1", db: -24 }, { f: T.woh + 6, s: "tick", note: "D4", db: -25 }, { f: T.ghar + 8, s: "tick", note: "G4", db: -24 }, { f: T.safe + 1, s: "click", db: -22 },
+    { f: 556, s: "tap", note: "A3", db: -26 }, { f: 572, s: "tick", note: "E5", db: -26 },
+    { f: KNOCK, s: "glass", note: "A5", db: -13 }, { f: KNOCK, s: "rim", db: -14 }, { f: KNOCK, s: "tap", note: "A3", db: -17 }, { f: KNOCK + 2, s: "air", len: 12, db: -27, pan: 0.5 },
+    { f: 614, s: "drag", len: 16, db: -28 }, { f: 617, s: "glass", note: "D4", db: -19 }, { f: 618, s: "thud", note: "D2", db: -18 }, { f: T.aagaya, s: "pluck", note: "F#4", db: -26 },
+    { f: 655, s: "stretch", note: "D3", to: "A3", len: 20, db: -31 }, { f: 673, s: "click", db: -22 }, { f: 698, s: "tap", note: "D3", db: -24 }, { f: T.start + 6, s: "tap", note: "A3", db: -25 },
+    { f: LAP + 4, s: "drag", len: 40, db: -37, pan: 0.2 }, { f: OFF - 14, s: "drag", len: 14, db: -35, pan: -0.5 },
+    { f: IN, s: "glass", note: "D5", db: -14 }, { f: IN, s: "click", db: -16 }, { f: IN, s: "deep", note: "D2", db: -20 },
+  ],
+};
+// the marble's whole way, from where it is drawn
+const hero = film.items.find((i) => i.id === "hero")!;
+const start1 = polar(S[0], S[1], 900, angleOf(S, [1080, 130]));
+hero.along = [
+  { at: -9999, len: 0, path: [S, start1] },
+  go(-6, 29, start1, S, "roll"),
+  go(HIT[0]! - 8, 8, S, B1), go(HIT[0]!, HIT[1]! - HIT[0]!, B1, B2), go(HIT[1]!, HIT[2]! - HIT[1]!, B2, B3), go(HIT[2]!, T.aur - HIT[2]!, B3, stop, "roll"),
+  go(T.aur + 2, 24, stop, over, "even"), go(T.aur + 26, 10, over, gone, "fall"),
+  { at: T.aur + 36, len: 0, path: [gone, [SA[0], 2060]] }, go(238, 24, [SA[0], 2060], SA, "soft"),
+  { at: 600, len: 0, path: [SA, from] },
+  { at: LAP, len: OFF - LAP, curve: "even", arc: [oc[0], oc[1], OR, leaveA - 400, leaveA] },
+  go(OFF, IN - OFF, leave, [NA[0], NA[1]], "even"),
+];
