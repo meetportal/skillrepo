@@ -78,6 +78,8 @@ Use each once. The signature needs one of the first six.
 | The ground was a card | think again | 16 | `shrink(id, { at, to: { x, y, s } })` |
 | Print under the card | each time the same | 11 | `texts` without `on`, changed while covered |
 | Six alike, one is replaced | common, easy | 15 and 15 | `gather(.., { to: grid(..) })`, `toss`, `deal` |
+| Comes back turned over | that is what became of it | 15 | the move that brings it in also has `to: { turn: 180 }`, `back: { word, color }` |
+| A round card | sun, coin, full stop | 20 to 40 | `w: 430, hh: 430, r: 215`, no word; rises behind another card, or lands with `s` on the point of a text |
 | Two taps | settled | 12 | `square` |
 | Fan, one is drawn | a choice | 22 and 26 | `fan`, `pull(id, { side: 270 })` |
 | Out of the middle | just this one | 26 | `pull(id, { side: 0, deck })` |
@@ -108,7 +110,7 @@ Taken by the example films, do not repeat as a signature: the card that is slapp
 ## Colour, type, sound
 
 - A strong ground with a name (brick, mustard, petrol, sky, moss), cards a warm off white, ink very dark of another hue than the ground. The odd card has the ink as its ground. A new scene can change places: what was the card is the ground. Cards of one colour on top of each other: make each lower one five percent darker.
-- Type: one face with character, heavy, one weight. In the kit: `young` (Young Serif), `funnel` (Funnel Display 800), `hanken` (Hanken Grotesk 800). Another one: open licence, `tools/type_outlines.py`, one line in `type.ts`, licence file beside the font. Between -0.03 and 0 `track`.
+- Type: one face with character, heavy, one weight. In the kit: `young` (Young Serif), `funnel` (Funnel Display 800), `hanken` (Hanken Grotesk 800), `bricolage` (Bricolage Grotesque 800). Another one: open licence, `tools/type_outlines.py`, one line in `type.ts`, licence file beside the font. Between -0.03 and 0 `track`.
 - Sound: every contact is made from the moves by the check (`card`, `snap`, `slide`, `tap`, `slap`, `riffle`), on its frame, panned to its place, in the notes of `notes`. Change one with `hit: "tap"` or `hit: false` and `db`; all together with `contacts: -3`. Add with `sounds`: `pluck` or `glass` when something good is turned, `deep` under the one bad turn. Others: `click tick key thud pop air drag draw stretch rim tom hat swish sheet crease land pat stamp tear`. Bed -35 to -39 under a voice, silent for the signature (end it a few frames before with `fall: 6`). Without a voice the mix is brought up by 15 to 20 dB, so bed -48 to -52, and the cards are the rhythm: put hits on a pulse of 15 or 20 frames, one bar of rest before the turn.
 
 ## Voice
@@ -154,7 +156,7 @@ Exit code 1 of a check means a line that starts with FAULT. Stills are `f0030.jp
 ## How the kit thinks: `film.ts`
 
 ```ts
-const look: Look = useLook({ ground: "#D9A62E", card: "#FFF9EC", ink: "#33200F", font: "hanken", w: 460, h: 640, r: 40, track: -0.02 });   // also: back, thick, shadow. useLook must stand above the first action
+const look: Look = useLook({ ground: "#D9A62E", card: "#FFF9EC", ink: "#33200F", font: "hanken", w: 460, h: 640, r: 40, track: -0.02 });   // also: back, thick, shadow, line (fine line round dark cards: a dark pile needs it). useLook must stand above the first action
 export const film: Film = {
   id: "300-english-my-film", frames: 540, look,
   cards: [
@@ -173,7 +175,7 @@ export const film: Film = {
 ```
 Pixels of the picture, y down, frames, degrees clockwise.
 
-- **Card**: `id`, `word` (`\n` breaks it) or `form` (`dot ring half quarter square triangle bar bars tick cross arrow`), `size` px (left out: as large as is good), `color`, `ink`, `back: { word, form, size, color, ink }`, `faces` and `backs: [{ at: 120, word: "New" }]`, `read: false` (the check lets it be), `from`, `until` (frames between which it exists), `z` start layer, and any channel as its start.
+- **Card**: `id`, `word` (`\n` breaks it) or `form` (`dot ring half quarter square triangle bar bars tick cross arrow`), `size` px (left out: as large as is good), `color`, `ink`, `back: { word, form, size, color, ink, wx, wy }`, `faces` and `backs: [{ at: 120, word: "New", wy: -60 }]` (without `wx wy` the print stands where that of the front stands), `read: false` (the check lets it be), `from`, `until` (frames between which it exists), `z` start layer, and any channel as its start.
 - **Channels**, for the start and in `to` (the value) or `by` (so much more): `x y` middle, `rot`, `turn` (0 face, 180 back), `axis` (0 turns like a page, 90 over the short edge), `h` height over the table in px, `lv` number of cards under it, `s` scale, `w hh r` size and corner of this card, `bend` both short ends up in px, `curl` and `side` one end up (0 right, 90 lower), `wear` 0 to 1, `fs wx wy` size and place of its word, `swing px py` round a pivot (`fan` uses it).
 - **Move**: `card at len to by curve lift land flex z zAt hit db`. `z: "top" | "bottom" | { over: "id" } | { under: "id" } | 7`: the layer changes in the first frame in which the card is clear of those it passes; `zAt: 0` forces it at the start. `enters: true`: it does not exist before.
 - **Text**: `say x y size at` are needed; `out color align rot how font track` if you like. Without `on` it lies on the table under all cards; `on: "time"` prints it on that card, x y from its middle (`back: true` on its back). `how: "rise"` comes up out of a line, default stands at once: then let a card uncover it.
@@ -202,7 +204,7 @@ Actions; ids are always the cards **from the lowest to the highest**:
 | `swipe`, `carousel` | `...swipe(ids, { at: 40, to: stack(540, 840) })`, `...carousel(ids, { at: 0, show: 0, y: 840, cut: true })` to set up, then `show: 1` |
 | `play`, `take`, `wear` | `...play("a", { at: 146, to: { x: 540, y: 800, rot: 2 } })`: `at` is the hit; `...take("a", { at: 152, to: { x: 540, y: 1800, rot: 0 } })`, `...wear("a", { at: 146, to: 0.25 })` |
 | `slap` | `...slap("a", { at: 30, to: { x: 540, y: 840, rot: 6, lv: 1 }, knock: ["b"] })`, its first appearance; `at` is the start, the hit 6 frames later |
-| `slump`, `toss` | `...slump(ids, { at: 80, dir: 1, far: 460, down: 190 })`: the highest card goes `far` and `down`, the lowest stays, all come to rest in the picture, take them away after that (from the highest to the lowest); `...toss("a", { at: 90, x: 1700, y: 500, spin: 40, top: true })` |
+| `slump`, `toss` | `...slump(ids, { at: 80, dir: 1, far: 460, down: 190 })`: the highest card goes `far` and `down`, the lowest stays, all come to rest in the picture, take them away after that (from the highest to the lowest). Better if the pile leans before: 14 frames of `by: { rot: 2 }`, `curve: "fall"`; `...toss("a", { at: 90, x: 1700, y: 500, spin: 40, top: true })` |
 | `push` | `{ card: "b", at: 10, len: 30, to: { x: 400 }, curve: "slide" }, ...push("a", { by: "b", at: 10, len: 30, dir: "right" })` |
 | `peek` | `...peek("a", { at: 40, side: 90, hold: 14 })` |
 | `grow`, `shrink` | `...grow("a", { at: 90, word: { fs: 300, wy: -330 } })`, `...shrink("a", { at: 150, to: { x: 540, y: 840, s: 1 }, word: { fs: 128 } })` |
