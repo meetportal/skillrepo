@@ -16,7 +16,7 @@ export type Look = {
   /** space between letters in shares of the size, e.g. -0.02 */
   track?: number;
 };
-export type Side = { word?: string; form?: Form; size?: number; color?: string; ink?: string };
+export type Side = { word?: string; form?: Form; size?: number; color?: string; ink?: string; /** place of the print from the middle of the card, px; on a back or a new face only if it is another than that of the front */ wx?: number; wy?: number };
 /** Channels that glide. All can be given for a start and moved. */
 export type Pose = {
   /** middle of the card, px */ x: number; y: number;
@@ -226,10 +226,10 @@ export const build = (film: Film): Built => {
 /** Cards from the lowest to the highest at this frame. */
 export const order = (b: Built, f: number) => b.cards.filter((m) => lives(m.card, f)).map((m) => ({ m, z: layerOf(b, m.card.id, f) })).sort((a, c) => a.z - c.z || a.m.n - c.m.n).map((q) => q.m);
 /** What is printed on a side of a card at this frame. */
-export const sideOf = (m: Made, back: boolean, f: number, look: Look): { word?: string; form?: Form; size: number; color: string; ink: string } => {
+export const sideOf = (m: Made, back: boolean, f: number, look: Look): { word?: string; form?: Form; size: number; color: string; ink: string; wx?: number; wy?: number } => {
   const c = m.card, first: Side = back ? c.back ?? {} : c; let s: Side = first; for (const k of (back ? c.backs : c.faces) ?? []) if (k.at <= f) s = k;
   const own = s === first ? (back ? m.size.back : m.size.front) : s.size ?? (s.word ? sizeOn(s.word, look, m.base.w, m.base.hh) : Math.round(m.base.w * 0.42));
-  return { word: s.word, form: s.form, size: own, color: s.color ?? first.color ?? (back ? look.back ?? c.color ?? look.card : look.card), ink: s.ink ?? first.ink ?? (back ? c.ink : undefined) ?? look.ink };
+  return { ...(s !== c ? { wx: s.wx, wy: s.wy } : {}), word: s.word, form: s.form, size: own, color: s.color ?? first.color ?? (back ? look.back ?? c.color ?? look.card : look.card), ink: s.ink ?? first.ink ?? (back ? c.ink : undefined) ?? look.ink };
 };
 /** The word or form of a side as points on the card. */
 export const printed = (m: Made, back: boolean, f: number, p: Pose, film: Film): Shape | undefined => {
@@ -237,4 +237,4 @@ export const printed = (m: Made, back: boolean, f: number, p: Pose, film: Film):
   return s.word ? typed(s.word, film.look.font, size, { track: film.look.track }) : s.form ? formed(s.form, size) : undefined;
 };
 /** From a place on the print to a place on the card; a back is mirrored in its axis so that it reads upright when it has been turned. */
-export const onSide = (p: Pose, back: boolean) => { const A = (p.axis * Math.PI) / 180, c = Math.cos(2 * A), s = Math.sin(2 * A); return (x: number, y: number): Pt => { const u = x + p.wx, v = y + p.wy; return back ? [-c * u - s * v, -s * u + c * v] : [u, v]; }; };
+export const onSide = (p: Pose, back: boolean, own: { wx?: number; wy?: number } = {}) => { const A = (p.axis * Math.PI) / 180, c = Math.cos(2 * A), s = Math.sin(2 * A); return (x: number, y: number): Pt => { const u = x + (own.wx ?? p.wx), v = y + (own.wy ?? p.wy); return back ? [-c * u - s * v, -s * u + c * v] : [u, v]; }; };
