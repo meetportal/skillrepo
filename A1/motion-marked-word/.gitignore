@@ -1,0 +1,7 @@
+.venv/
+out/
+node_modules/
+reels/starter-marked-word/
+studio/public/vo/*
+!studio/public/vo/*-marked-word/
+studio/public/vo/*/vo.wav
