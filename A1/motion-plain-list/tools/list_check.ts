@@ -65,6 +65,8 @@ for (const t of kept) if (!t.set && (t.box[0]! < 70 || t.box[2]! > 1010 || t.box
 for (let i = 0; i < rows.length; i++) for (let j = i + 1; j < rows.length; j++) {
   const a = boxes.get(rows[i]!.id)!, b = boxes.get(rows[j]!.id)!; let n = 0, first = 0;
   for (const f of F) { const p = a[f], q = b[f]; if (p && q && p[3] > 0 && q[3] > 0 && p[1] < 1920 && q[1] < 1920 && p[0] < q[2] - 4 && q[0] < p[2] - 4 && p[1] + 4 < q[3] && q[1] + 4 < p[3] && (Math.min(p[3], q[3]) - Math.max(p[1], q[1])) > 0.2 * Math.min(p[3] - p[1], q[3] - q[1])) { if (!n) first = f; n++; } }
+  let close = 0, at0 = 0; for (const f of F) { const p = a[f], q = b[f]; if (p && q && p[3] > 0 && q[3] > 0 && p[1] < 1920 && q[1] < 1920 && p[0] < q[2] && q[0] < p[2] && Math.max(p[1], q[1]) - Math.min(p[3], q[3]) < 0.03 * Math.exp(rows[i]!.size.at(f)) && !busy(f, rows[i]!.id, rows[j]!.id)) { if (!close) at0 = f; close++; } }
+  if (close > 20 && n <= 11) note.push(`"${rows[i]!.id}" and "${rows[j]!.id}" touch each other for ${close} frames from ${at0}: more lead, or the lists further apart`);
   if (n > 11) fault.push(`"${rows[i]!.id}" and "${rows[j]!.id}" lie on each other for ${n} frames from ${first}`);
 }
 for (const r of rows) { let n = 0, first = 0, worst = 9, dim = 0; for (const f of F) { if (!boxes.get(r.id)![f]) continue; const p = palAt(f), c = contrast(inkOf(sc, r, f, p), p.ground), lit = r.lit.at(f) > 0.5; if (lit && c < 4.5) { if (!n) first = f; n++; worst = Math.min(worst, c); } if (!lit && c < 1.9) dim++; } if (n > 8) fault.push(`"${r.id}" has ${worst.toFixed(1)} to 1 against its ground from ${first}, needs 4.5`); if (dim > 8) note.push(`dimmed "${r.id}" is under 1.9 to 1: it looks gone, not dimmed`); }
@@ -78,7 +80,7 @@ const moves = sc.spans.filter((s) => s.what === "move"); moves.forEach((a, i) =>
 if (!sc.spans.some((s) => ["move", "strike", "refuse", "drop", "rename", "gap", "sentence", "fold"].includes(s.what))) note.push("rows are only added and ticked: what does the order mean? Move, strike, refuse, rename or postpone one");
 for (const f of [0, ...sc.contacts.map((c) => Math.min(film.frames - 1, c.f + 20))]) { const n = rows.filter((r) => { const b = boxes.get(r.id)![f]; return b && b[1] >= 0 && b[3] <= 1920; }).length; if (n > 7) { note.push(`${n} rows stand in the frame at ${f}: five or six is a list, more is a page`); break; } }
 if (!sc.spans.some((s) => s.f < 12)) fault.push("nothing happens in the first 0.4 s: give an event an at of 0 to 8");
-if (!sc.spans.some((s) => s.end > film.frames - 20)) note.push("nothing happens in the last 20 frames: one small act, or a place with len 60 or more");
+if (!sc.spans.some((s) => s.end > film.frames - 20)) note.push("nothing happens in the last 20 frames: a short act (tick, rename) has to begin in the last 16, or let a place with len 60 or more run through the rest");
 const gaps = [...new Set(sc.contacts.map((c) => c.f))].sort((a, b) => a - b); gaps.forEach((f, i) => { const g = (gaps[i + 1] ?? film.rest_from) - f; if (g > 75 && f < film.rest_from) note.push(`nothing happens between ${f} and ${f + g}: on purpose?`); });
 // 4. sound: every contact has one, own sounds within 2 frames replace it
 const own = film.sounds ?? [], auto = sc.contacts.filter((c) => c.snd && c.f < film.frames && !own.some((s) => Math.abs(s.f - c.f) <= 2)).map((c) => ({ f: c.f, ...(c.snd as object) })) as { f: number; s: string; db?: number }[];

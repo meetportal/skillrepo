@@ -1,5 +1,5 @@
 FONTS, all SIL Open Font License 1.1, licence texts in studio/public/fonts
-- Instrument Sans (list-Instrument), Hanken Grotesk (list-Hanken), Wix Madefor Display (list-Madefor)
+- Instrument Sans (list-Instrument), Hanken Grotesk (list-Hanken), Wix Madefor Display (list-Madefor), Golos Text (list-Golos)
 The outline files (.json) in studio/src/v4/kits/plain-list are made from these fonts by tools/type_outlines.py.
 
 MARKS
