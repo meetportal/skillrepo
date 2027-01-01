@@ -4,6 +4,20 @@
  "rest_from": 745,
  "texts": [
   {
+   "id": "fix",
+   "say": "fix their",
+   "in": 8,
+   "out": 49,
+   "stay": 43,
+   "box": [
+    85,
+    273,
+    588,
+    414
+   ],
+   "size": 139
+  },
+  {
    "id": "cold",
    "say": "cold email",
    "in": 8,
@@ -22,7 +36,7 @@
    "say": "Subject line",
    "in": 60,
    "out": 99,
-   "stay": 43,
+   "stay": 44,
    "box": [
     90,
     348,
@@ -36,7 +50,7 @@
    "say": "good.",
    "in": 104,
    "out": 132,
-   "stay": 31,
+   "stay": 32,
    "box": [
     142,
     770,
@@ -106,100 +120,115 @@
    "id": "from",
    "say": "From your main domain",
    "in": 311,
-   "out": 449,
-   "stay": 148,
+   "out": 389,
+   "stay": 88,
    "box": [
-    101,
-    548,
-    980,
-    1072
+    152,
+    579,
+    928,
+    1041
    ],
-   "size": 171
+   "size": 130
+  },
+  {
+   "id": "from",
+   "say": "From your main domain",
+   "in": 443,
+   "out": 449,
+   "stay": 6,
+   "box": [
+    170,
+    300,
+    972,
+    778
+   ],
+   "size": 175,
+   "set": true
   },
   {
    "id": "own",
    "say": "its own domain",
-   "in": 461,
-   "out": 516,
-   "stay": 55,
+   "in": 460,
+   "out": 518,
+   "stay": 58,
    "box": [
     75,
-    739,
-    923,
+    714,
+    946,
     1159
    ],
    "size": 238,
    "last": 483
   },
   {
-   "id": "subject2",
-   "say": "Subject line",
-   "in": 531,
-   "out": 600,
-   "stay": 71,
+   "id": "own2",
+   "say": "From its own domain",
+   "in": 528,
+   "out": 596,
+   "stay": 74,
    "box": [
-    90,
-    347,
-    991,
-    502
+    194,
+    903,
+    887,
+    1077
    ],
-   "size": 164
-  },
-  {
-   "id": "first2",
-   "say": "First sentence",
-   "in": 566,
-   "out": 599,
-   "stay": 39,
-   "box": [
-    166,
-    554,
-    914,
-    640
-   ],
-   "size": 113
+   "size": 98
   },
   {
    "id": "ask2",
    "say": "The ask",
-   "in": 567,
-   "out": 599,
-   "stay": 38,
+   "in": 569,
+   "out": 596,
+   "stay": 69,
    "box": [
-    350,
-    705,
-    730,
-    781
+    353,
+    707,
+    727,
+    782
    ],
-   "size": 103
+   "size": 102
   },
   {
-   "id": "own2",
-   "say": "From its own domain",
-   "in": 568,
-   "out": 599,
-   "stay": 36,
+   "id": "first2",
+   "say": "First sentence",
+   "in": 571,
+   "out": 596,
+   "stay": 32,
    "box": [
-    237,
-    891,
-    843,
-    1041
+    173,
+    559,
+    907,
+    643
    ],
-   "size": 85
+   "size": 111
+  },
+  {
+   "id": "subject2",
+   "say": "Subject line",
+   "in": 573,
+   "out": 596,
+   "stay": 31,
+   "box": [
+    98,
+    356,
+    982,
+    507
+   ],
+   "size": 161
   },
   {
    "id": "read",
    "say": "read.",
-   "in": 603,
+   "in": 609,
    "out": 631,
-   "stay": 34,
+   "stay": 35,
    "box": [
-    176,
-    751,
-    1000,
-    1016
+    70,
+    663,
+    1010,
+    967
    ],
-   "size": 360
+   "size": 412
   },
   {
    "id": "brand",
@@ -208,40 +237,12 @@
    "out": 838,
    "stay": 196,
    "box": [
-    133,
-    728,
-    843,
-    843
+    106,
+    680,
+    863,
+    804
    ],
-   "size": 150
-  },
-  {
-   "id": "setup",
-   "say": "handles the setup.",
-   "in": 658,
-   "out": 686,
-   "stay": 33,
-   "box": [
-    158,
-    907,
-    922,
-    987
-   ],
-   "size": 88
-  },
-  {
-   "id": "free",
-   "say": "Start free at",
-   "in": 698,
-   "out": 838,
-   "stay": 143,
-   "box": [
-    241,
-    584,
-    839,
-    674
-   ],
-   "size": 103
+   "size": 160
   },
   {
    "id": "co",
@@ -250,26 +251,26 @@
    "out": 838,
    "stay": 91,
    "box": [
-    734,
-    762,
-    946,
-    842
+    746,
+    717,
+    974,
+    804
    ],
-   "size": 138
+   "size": 148
   },
   {
    "id": "small",
-   "say": "Pay only when it works.",
+   "say": "Start free. Pay only when it works.",
    "in": 775,
    "out": 838,
    "stay": 66,
    "box": [
-    253,
-    999,
-    827,
-    1151
+    246,
+    912,
+    834,
+    1157
    ],
-   "size": 84
+   "size": 86
   }
  ],
  "grounds": [
@@ -436,6 +437,12 @@
    "db": -23
   },
   {
+   "f": 393,
+   "s": "deep",
+   "note": "D2",
+   "db": -24
+  },
+  {
    "f": 448,
    "s": "by",
    "len": 26,
@@ -462,13 +469,13 @@
    "db": -27
   },
   {
-   "f": 556,
+   "f": 562,
    "s": "iris",
    "len": 15,
    "db": -26
   },
   {
-   "f": 568,
+   "f": 574,
    "s": "lock",
    "note": "A4",
    "db": -25
@@ -496,12 +503,6 @@
    "s": "lock",
    "note": "A3",
    "db": -24
-  },
-  {
-   "f": 698,
-   "s": "lock",
-   "note": "C#4",
-   "db": -28
   },
   {
    "f": 750,
