@@ -48,7 +48,7 @@ Examples: `reels/296-english-type-cast` (one person, four faces: the question "W
 | firm, factual | `archivo` upright and solid |
 | office, machine, power | `courier` states it, `spacemono` pedantic, `stencil` orders, `grenze` a verdict |
 
-Pairs that always work (apart 1.5 and more): `dela` + `newsreader`, `unbounded` + `instrument-italic`, `abril` + `spacemono`, `chango` + `antonio`, `shrikhand` + `courier`, `alfa` + `bodoni-italic`, `grenze` + `instrument-sans`. Another face: `tools/add_face.py` (any open licence font with small letters).
+Pairs that always work (apart 1.5 and more): `dela` + `newsreader`, `unbounded` + `instrument-italic`, `abril` + `spacemono`, `chango` + `antonio`, `shrikhand` + `courier`, `alfa` + `bodoni-italic`, `grenze` + `instrument-sans`. Another face, any open licence font with small letters: `.venv/bin/pip install -q fonttools brotli uharfbuzz skia-pathops`, then `.venv/bin/python tools/add_face.py <name> <font.ttf> --licence <OFL.txt> --kind "patient, always there" [--set wght=700]`.
 
 ## Motion
 
@@ -162,7 +162,7 @@ bun ../tools/cast_check.ts src/v4/reel<NN>/film.ts            # names, values, f
 SCALE=0.5 node stills.mjs src/v4/reel<NN>/entry.ts <Comp> /tmp/s 0,30,60,90
 bunx tsc -p .                                                  # types
 cd ..
-.venv/bin/python tools/flow_check.py reels/<id>/film.json [film.mp4] [--scene]      # reading time, digits, safe area, ending; --scene for ten seconds or less
+.venv/bin/python tools/flow_check.py reels/<id>/film.json [film.mp4] [--scene]      # reading time, digits, safe area, ending; 50 to 70 % still frames is usual; --scene for ten seconds or less
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<NN>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft        # out/v4/<NN>_draft.mp4, half size, no sound
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>              # out/v4/final/, with sound, two copies
@@ -201,11 +201,11 @@ Pixels, y down. Frames are whole numbers, 30 a second. Colours with six figures.
 - **moves**: `[{ at, len: 18, x, y, size, rot, colour, curve }]`: `size` is times the set size; name only what changes. Curves `even glide soft hand fall cut`.
 - **recast**: `[{ at, word, to, how, len, say, via }]`: `word` is its number from 0, its text, or "*" for the whole line. `how`: "cut" (default), "spread", "blend" (only for the same or nearly the same letters), "run" (needs `via`). The word takes the colour of the new role; on another ground give the cast a second role with the same face and the colour for that ground. With `width` the row stays equally wide. In a line of several rows with `width` but without `block` all rows change size: give the word a line of its own.
 - **stop**: `{ at: 136, after: 3 }`: word number 3, counted from 0, gets a dash at frame 136, later words never come. Set `at` after that word has landed; the other one cuts in 2 to 6 frames later. **push**: `[{ by: "cops", dx, dy, len }]`.
-- **from**: `{ line: "question", len: 14 }`: letters arrive on the `beats` of this line and start `len` before; the first line's `out` is when the others leave. Capitals count as the same letter; a letter that is missing there simply appears (the check says which).
-- **climb**: 1285: the newest row stands there, older ones go up and out (with `block`, `set: true`). **drift**: 1.03 grows slowly all its life, from its `x`, `y`: with `width` start at 890 or less. **shiver**: `[{ at, len: 18, px: 9 }]`, once.
-- **tip**: `[{ at, len: 16, rot: 2.2, curve }]` leans the line on the corner of its foot, the side it leans to. **open**: `[{ at, len: 12, px: 40 }]` more room between the letters.
-- **shove**: "claim": with `enter: "knock"` and `at` five frames before the other line's `out`: keeps touching it while it topples. **under**: `{ at, colour }` letters change to `colour` where a ground of their own colour comes over them.
-- **Grounds**: `at`, `colour`, `how`, `len`; `top`, `bottom` keep one to a band, for example a floor `{ at: 0, colour: "#1238D8", top: 1290 }`; `from` is the height where a rising one starts.
+- **from**: `{ line: "question", len: 14 }`: letters arrive on the `beats` of this line and start `len` before; the first line's `out` is when the others leave. Capitals count as the same letter; the nearest of the same role is taken; if letters pass each other, give each a beat: `[sit:S][sit:i][sit:t.]`; a letter that is missing there simply appears (the check says which).
+- **climb**: 1285: the newest row stands there, older ones go up and out (with `block`, `set: true`). On a floor let the rows `cut` or `grow`, a `push` comes through the floor. **drift**: 1.03 grows slowly all its life, from its `x`, `y`: with `width` start at 890 or less. **shiver**: `[{ at, len: 18, px: 9 }]`, once.
+- **tip**: `[{ at, len: 16, rot: 2.2, curve }]` leans the line on the corner of its foot, the side it leans to; a leaning block gets wider: `width` 850 at most. **open**: `[{ at, len: 12, px: 40 }]` more room between the letters.
+- **shove**: "claim": with `enter: "knock"` (always from the left) and `at` five frames before the other line's `out`: keeps touching it while it topples. **under**: `{ at, colour }` letters change to `colour` where a ground of their own colour comes over them.
+- **Grounds**: `at`, `colour`, `how`, `len`; `top`, `bottom` keep one to a band, for example a floor `{ at: 0, colour: "#1238D8", top: 1290 }`; a line with `y: 1290` stands on it; `from` is the height where a rising one starts.
 - **over: true** may lie on another line; **set: true** may leave the frame, its place and contrast are not checked; **quick: true** one of a run, not read on its own, its time is not checked.
 - Helpers: `<CastFilm film={film} f={f}>` draws all, children lie above; `boxOf(film, "plan", 120)` the ink `[x0, y0, x1, y1]` with all words as they stand at frame 120 (before a `recast` the old word, without a frame the last one); `apart("dela", "newsreader")`; `signs(film, f)` every letter of a frame with its box.
 
