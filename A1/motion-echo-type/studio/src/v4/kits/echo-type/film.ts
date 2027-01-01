@@ -79,15 +79,15 @@ export const rowsOf = (film: Film, s: Stack, f: number): Row[] => {
     if (s.path) { const w = along(s.path, p.go); x = w.x; y = w.y; a = s.lean ? w.a : 0; }
     const th = ((p.rot + a) * Math.PI) / 180, dx = here.drift * k; x += dx * Math.cos(th) - off * Math.sin(th); y += dx * Math.sin(th) + off * Math.cos(th);
     // what the row says: the change runs through the rows as a wave
-    type Told = { say: string; old: string; t: number; how: Change["how"]; ink: Ink };
-    const tell = (was: Told, c: Change): Told => { const at = c.at + (c.each ?? 0) * Math.abs(k - (c.from ?? 0)), how = c.how ?? "blind"; return f < at ? was : { say: c.say, old: was.say, how, t: how === "cut" ? 1 : clamp((f - at + 1) / (c.len ?? 9)), ink: c.ink ?? was.ink }; };
-    const forRow = changes.filter((c) => c.row === undefined || picks(c.row, i)), whole = forRow.filter((c) => c.col === undefined).reduce(tell, { say: s.say, old: "", t: 1, how: "cut", ink: s.ink ?? "ink" } as Told);
+    type Told = { say: string; old: string; t: number; how: Change["how"]; ink: Ink; oldInk: Ink };
+    const tell = (was: Told, c: Change): Told => { const at = c.at + (c.each ?? 0) * Math.abs(k - (c.from ?? 0)), how = c.how ?? "blind"; return f < at ? was : { say: c.say, old: was.say, how, t: how === "cut" ? 1 : clamp((f - at + 1) / (c.len ?? 9)), ink: c.ink ?? was.ink, oldInk: was.ink }; };
+    const forRow = changes.filter((c) => c.row === undefined || picks(c.row, i)), whole = forRow.filter((c) => c.col === undefined).reduce(tell, { say: s.say, old: "", t: 1, how: "cut", ink: s.ink ?? "ink", oldInk: s.ink ?? "ink" } as Told);
     const cols = s.across ? null : [0], wide = (w: string) => outline(w, face, track, s.justify ? s.justify / p.size : undefined);
     const gap = s.across?.gap ?? 60, pitch = s.across ? wide(whole.say).w * p.size * zoom + gap : 0, slide = s.across ? p.run * (s.across.alternate && i % 2 ? -1 : 1) + (s.across.shift ?? 0) * i : 0;
     const from = s.across ? Math.floor((-1400 - slide) / pitch) : 0, to = s.across ? Math.ceil((1400 - slide) / pitch) : 0;
     for (let col = from; col <= to; col++) {
-      const { say, old, t, how, ink } = forRow.filter((c) => c.col === col).reduce(tell, whole); let ox = 0, oy = 0, orot = 0, os = 1, high = 1, hide = false, line = i || s.across ? (s.outline ?? 0) : 0, c = ink;
-      for (const q of mine) { if (q.col !== undefined && q.col !== col) continue; const at = late(q); if (f < at) continue; const u = run(f, { ...q, at }); ox = mix(ox, q.x ?? ox, u); oy = mix(oy, q.y ?? oy, u); orot = mix(orot, q.rot ?? orot, u); os = mix(os, q.s ?? os, u); high = mix(high, q.high ?? high, u); if (q.hide !== undefined) hide = q.hide; if (q.ink) c = q.ink; if (q.outline !== undefined) line = q.outline; }
+      const { say, old, t, how, ink, oldInk } = forRow.filter((c) => c.col === col).reduce(tell, whole); let ox = 0, oy = 0, orot = 0, os = 1, high = 1, hide = false, own = false, line = i || s.across ? (s.outline ?? 0) : 0, c = ink;
+      for (const q of mine) { if (q.col !== undefined && q.col !== col) continue; const at = late(q); if (f < at) continue; const u = run(f, { ...q, at }); ox = mix(ox, q.x ?? ox, u); oy = mix(oy, q.y ?? oy, u); orot = mix(orot, q.rot ?? orot, u); os = mix(os, q.s ?? os, u); high = mix(high, q.high ?? high, u); if (q.hide !== undefined) hide = q.hide; if (q.ink) { c = q.ink; own = true; } if (q.outline !== undefined) line = q.outline; }
       if (hide) continue;
       const parts: { w: string; sy: number; dy: number; clip: boolean }[] = how === "push" && t < 1 ? [{ w: old, sy: 1, dy: -1.24 * CURVES.glide(t, 0, 1), clip: true }, { w: say, sy: 1, dy: 1.24 * (1 - CURVES.glide(t, 0, 1)), clip: true }]
         : how === "blind" && t < 1 ? [t < 0.4 ? { w: old, sy: 1 - 0.95 * (t / 0.4) ** 1.6, dy: 0, clip: false } : { w: say, sy: 1 - 0.95 * (1 - (t - 0.4) / 0.6) ** 3, dy: 0, clip: false }] : [{ w: say, sy: 1, dy: 0, clip: false }];
@@ -99,7 +99,7 @@ export const rowsOf = (film: Film, s: Stack, f: number): Row[] => {
         if (hh < 0.8) continue;
         const rot = p.rot + a + orot, sy = hh / size, rr = (rot * Math.PI) / 180, t0 = (o.top + 0.5) * hh, b0 = (o.bottom + 0.5) * hh, cs = ([[-1, t0], [1, t0], [1, b0], [-1, b0]] as const).map(([u, v]) => [cx + (u * wpx * Math.cos(rr)) / 2 - v * Math.sin(rr), cy + (u * wpx * Math.sin(rr)) / 2 + v * Math.cos(rr)]);
         const box = [Math.min(...cs.map((v) => v[0]!)), Math.min(...cs.map((v) => v[1]!)), Math.max(...cs.map((v) => v[0]!)), Math.max(...cs.map((v) => v[1]!))] as Row["box"];
-        out.push({ stack: s.id, row: i, col, o, x: cx, y: cy, h: size, sy, rot, ink: c, fade: 1 - (1 - clamp(here.fade)) ** k, outline: line, edge: s.edge ?? 0, open: open * q.sy, box, ...(q.clip ? { clip: [cx - wpx, y + oy - cell / 2, wpx * 2, cell] } : {}) });
+        out.push({ stack: s.id, row: i, col, o, x: cx, y: cy, h: size, sy, rot, ink: !own && t < 1 && q.w === old ? oldInk : c, fade: 1 - (1 - clamp(here.fade)) ** k, outline: line, edge: s.edge ?? 0, open: open * q.sy, box, ...(q.clip ? { clip: [cx - wpx, y + oy - cell / 2, wpx * 2, cell] } : {}) });
       }
     }
     if (!cols && count > 80) throw new Error(`stack "${s.id}": more than 80 rows`);

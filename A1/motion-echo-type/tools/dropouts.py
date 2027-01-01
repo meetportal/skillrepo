@@ -8,6 +8,8 @@ import sys
 import numpy as np
 
 W, H = 216, 384
+if len(sys.argv) != 3:
+    raise SystemExit("two renders of the same film are needed, the draft and the final:\n" + __doc__)
 
 
 def load(p):

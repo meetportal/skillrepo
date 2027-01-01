@@ -159,8 +159,8 @@ tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>  
 # after a change of sound only: the same line with `encode` at the end
 .venv/bin/python tools/flow_check.py reels/<id>/film.json out/v4/<NN>_draft.mp4 [--scene]   # reading time, digits, safe area, ending; --scene for ten seconds or less
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
-.venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4
-ffmpeg -v error -y -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=190:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg
+.venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4      # after the final only
+ffmpeg -v error -y -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=190:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg     # ten seconds: -t 10, tile=12x5
 ```
 Exit code 1 of a check means a line that starts with FAULT. Of the two finals the plain one is for keeping, `-drive` the smaller one for sending.
 
@@ -182,20 +182,20 @@ export const film: Film = {
 World pixels, y down, the first picture is 0 to 1080 by 0 to 1920. A later place may lie anywhere else; the camera goes there. Later stacks in the list lie on top.
 
 - **Row 0 is the voice, rows 1, 2, 3 are its echoes.** Everything is a law over the row number.
-- **Stack**: `id say x y` (middle of the letters of row 0), `size` (height of a capital in px) *or* `width` (px at the start), `rows` (1), `step` (1.25, heights of a capital from row to row), `dir` "down" "up" "both" (row 0 in the middle, 1 above, 2 below, 3 above; `rows` is the sum), `align` "c" "l" "r" (what `x` is), `at` and `out` (frames it exists), `ink` "ink" "accent" "ground" or "#14244F", `face`, `track`, `justify: 940` (opens the tracking until each word is that wide), `front: "last"` (later rows on top), `read` (which row counts for the reading check: a number, a list, `false` for a crowd), `last` (frame of the last spoken word).
+- **Stack**: `id say x y` (middle of the letters of row 0), `size` (height of a capital in px) *or* `width` (px at the start), `rows` (1), `step` (1.25, heights of a capital from row to row), `dir` "down" "up" "both" (row 0 in the middle, 1 above, 2 below, 3 above; `rows` is the sum), `align` "c" "l" "r" (what `x` is), `at` and `out` (frames it exists), `ink` "ink" "accent" "ground" or "#14244F", `face`, `track`, `justify: 940` (opens the tracking until each word is that wide), `front: "last"` (later rows on top), `read` (which rows count for the reading check: a number, a list such as `[1, 5]` when the crowd moves, `false` for a crowd nobody needs to read), `last` (frame of the last spoken word).
 - All laws and `run`, `awake` may be given as start values on the stack and again in `keys`.
 - **Laws**: `squeeze` 0.86 each row flatter, `taper` 0.8 each smaller, `fade` 0.2 each paler, `drift` px to the side, `lag` frames later (delays every key of the stack, also `size`; the last row arrives (rows - 1) times `lag` after the first), `rot` degrees, `outline` px, `edge` px rim of ground round each row.
 - **keys**: `{ at, len, curve, ... }` with any of `x y size rows step squeeze drift taper rot lag fade go run gateY reach flat`. Each starts from where the last has come. `rows` may be 0: the word is shut; 0 to 1 opens it.
 - **change**: `{ at, say, how, len, each, from, row, col, ink }`; `how` "blind" (default), "push", "cut"; `from` the row where the wave starts (0), `row` which rows change at all: a number, a list, `{ not: 5 }` or `{ not: [5, 6] }`.
 - **odd**: `{ row, at, ... }`, `row` a number, a list, "all" or `{ not: 3 }`, in a wall also `col` (0 is the middle one). `x y` px added to its place, `rot`, `s` times its size, `high` times its height (0.05 is a line), `ink`, `outline`, `hide`, `still` (stops as it is at that frame), `each` frames from row to row by distance from row 0, with a list in the order of the list; `len`, `curve`. Several follow each other.
-- **gate**: `{ y, reach: 300, flat: 0.04, side: "below", past: "hide" }`. The nearer to the line y, the flatter; `reach` is how far back it is felt. Rows beyond the line are gone, with `past: "free"` they come out whole on the other side.
+- **gate**: `{ y, reach: 300, flat: 0.04, side: "below", past: "hide" }`. The nearer to the line y, the flatter; `reach` is how far back it is felt; a word that already stands inside it is flat from its first frame, so start with `reach: 1` and key it up. Rows beyond the line are gone, with `past: "free"` they come out whole on the other side.
 - **path**: `[[x, y], ...]` a smooth way for row 0; key `go` 0 to 1 sends it, `lag` lets the others follow, `lean: true` turns with the way. `x` and `y` are then not used but must be there.
 - **across**: `{ gap, shift, alternate }` repeats each row from side to side; col 0 of row 0 stands on `x`, of row n `n * shift` further right; slide with key `run`.
-- **Waiting rows**: `lie: [share of their height, px of air]`, `awake` how many from row 0 on stand upright. `hold: "last"`: `y` is the place of the last row, the stack grows away from its foot.
+- **Waiting rows**: `lie: [share of their height, px of air]`, `awake` how many from row 0 on stand upright. `hold: "last"`: `y` is the place of the last row, the stack grows away from its foot (upright, row 0 stands at y - (rows - 1) * step * size).
 - `fixed: true` the stack stays on the screen while the camera moves; `behind: true` it is drawn under the blocks.
-- **blocks** (on the film): `[{ id: "floor", ink: "ink", y0: 1200, keys: [{ at: 20, len: 14, y0: 900 }] }]` flat fields with edges `x0 y0 x1 y1` on the screen: floor, door, shutter. `fade` goes towards the ground, not towards a block.
+- **blocks** (on the film): `[{ id: "floor", ink: "ink", y0: 1200, keys: [{ at: 20, len: 14, y0: 900 }] }]` flat fields with edges `x0 y0 x1 y1` on the screen: floor, door, shutter; also `at`, `out` (take it out when the ground has its colour). `ink: "ink"` turns with `grounds`, a hex colour does not. A word on a block that moves is a `fixed` stack with the same keys on `y`. `fade` goes towards the ground, not towards a block. A block hides what comes to it, a `gate` presses it: use one of them, not both on one edge.
 - **Curves**: `even glide soft hand fall cut`. Keys and odd rows take `soft` if you say nothing, the camera `glide`.
-- **Helpers**: `sizeFor("BOARDING", 940)` size at which it is 940 wide, `widthOf("NO.", 300)`, `loud([[frame, rows], ...])` and `pushed(y, size, step, [frames])` give `keys`, `centred(820, size, rows, 1.2)` the `y` of row 0 so that the block stands round 820. Both first ones take a face as third value.
+- **Helpers**: `sizeFor("BOARDING", 940)` size at which it is 940 wide, `widthOf("NO.", 300)`, `loud([[frame, rows], ...])` and `pushed(y, size, step, [frames])` (`y` where it starts, each frame one step up) give `keys`, `centred(820, size, rows, 1.2)` the `y` of row 0 so that the block stands round 820. Both first ones take a face as third value.
 - `<EchoFilm film={film} f={f}>` draws all, its children lie above; `<Echo film={film} f={f} only={["no"]} />` some stacks.
 
 ## Checks and traps
