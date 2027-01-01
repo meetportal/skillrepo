@@ -11,6 +11,8 @@ export type Look = {
   thick?: number;
   /** darkest tone of the shadow; left out: made from the ground */
   shadow?: string;
+  /** colour of the fine line round dark cards, so that a dark pile does not melt into one form; left out: as for pale cards */
+  line?: string;
   /** space between letters in shares of the size, e.g. -0.02 */
   track?: number;
 };
@@ -154,7 +156,7 @@ const cache = new WeakMap<Film, Built>();
 export const build = (film: Film): Built => {
   const had = cache.get(film); if (had) return had;
   const { look } = film, trouble: string[] = [];
-  for (const k of ["ground", "card", "ink", "back", "shadow"] as const) if (look[k] !== undefined && !/^#[0-9a-f]{6}$/i.test(look[k]!)) throw new Error(`look.${k} "${look[k]}" is not a colour like #F4EAD6`);
+  for (const k of ["ground", "card", "ink", "back", "shadow", "line"] as const) if (look[k] !== undefined && !/^#[0-9a-f]{6}$/i.test(look[k]!)) throw new Error(`look.${k} "${look[k]}" is not a colour like #F4EAD6`);
   for (const k of ["w", "h", "r"] as const) if (!(look[k] >= 0)) throw new Error(`look.${k} is missing (px)`);
   const of = new Map<string, Made>();
   const cards = film.cards.map((card, n): Made => {
