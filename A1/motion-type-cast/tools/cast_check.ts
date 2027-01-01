@@ -72,6 +72,7 @@ for (let f = 0; f < film.frames; f++) {
   const g = groundAt(film, f).filter((q) => q.done).pop()!;
   if (quiet) for (const [id, q] of byLine) {
     const l = plan.get(id)!.line; rest.set(id, { box: union(q), f });
+    if (!l.set && (rest.get(id)!.box[0] < 0 || rest.get(id)!.box[2] > 1080)) bad(`line ${id} is cut by the edge of the frame (x ${rest.get(id)!.box[0]} to ${rest.get(id)!.box[2]}): smaller, another row, or set: true if it is meant`);
     if (!l.set) for (const s of q) if (ratio(s.fill, g.colour) < 3) { bad(`line ${id}: ${s.fill} on ${g.colour} has contrast ${ratio(s.fill, g.colour).toFixed(1)}, needs 3`); break; }
     for (const [other, r] of byLine) if (id < other && !l.over && !plan.get(other)!.line.over) { const hit = q.find((a) => r.some((b) => Math.min(a.box[2], b.box[2]) - Math.max(a.box[0], b.box[0]) > 1 && Math.min(a.box[3], b.box[3]) - Math.max(a.box[1], b.box[1]) > 1)); if (hit) bad(`lines ${id} and ${other} lie on each other (letter "${hit.ch}")`); }
   }
@@ -89,9 +90,10 @@ for (const l of film.lines) {
   if (!r && !l.set) note(`line ${l.id} never stands still together with the rest of the picture`);
   const sizes = signs(film, Math.min(out - 1, Math.max(last + settle + 3, r?.f ?? 0))).filter((s) => s.line === l.id).map((s) => FACES[film.cast[s.role]!.face].xh * s.s), px = Math.round(Math.min(...(sizes.length ? sizes : [0])) * 2);
   void lay;
+  const who = (k: number) => { const n: Record<string, number> = {}; p.states[k]!.words.forEach((w, i) => { if (!p.hide.has(i)) n[w.role] = (n[w.role] ?? 0) + w.t.length; }); return Object.entries(n).sort((a, b) => b[1] - a[1])[0]?.[0] ?? l.role; };
   const whole = p.states.map((_, k) => k).filter((k) => !p.states[k]!.words.some((w) => w.by)), changes = whole.slice(1).filter((k, j) => say(k) !== say(whole[j]!)).map((k) => p.states[k]!).map((s) => s.at + s.blendLen); let from = first;
   const box = r?.box ?? (boxOf(film, l.id).map(Math.round) as [number, number, number, number]);
-  [...changes, out].forEach((to, k) => { const ix = k === 0 ? 0 : p.states.findIndex((s) => s.at + s.blendLen === changes[k - 1]); texts.push({ say: say(ix), in: from + (k ? 0 : settle), out: to, ...(k ? {} : shown.length > 1 ? { last: last + settle } : {}), size: px, box, role: l.role, ...(l.set ? { set: true } : {}), ...(l.quick ? { quick: true } : {}) }); console.log(`  ${String(from).padStart(4)} to ${String(to).padStart(4)}  ${l.role.padEnd(10)} x ${String(Math.round(px / 2)).padStart(3)} px  ${say(ix)}`); from = to; });
+  [...changes, out].forEach((to, k) => { const ix = k === 0 ? 0 : p.states.findIndex((s) => s.at + s.blendLen === changes[k - 1]); texts.push({ say: say(ix), in: from + (k ? 0 : settle), out: to, ...(k ? {} : shown.length > 1 ? { last: last + settle } : {}), size: px, box, role: l.role, ...(l.set ? { set: true } : {}), ...(l.quick ? { quick: true } : {}) }); console.log(`  ${String(from).padStart(4)} to ${String(to).padStart(4)}  ${who(ix).padEnd(10)} x ${String(Math.round(px / 2)).padStart(3)} px  ${say(ix)}`); from = to; });
   const lack = p.line.from ? [...new Set(p.states[0]!.lay.cells.filter((c) => !p.source.has(`${l.id}.${c.word}.${c.n}`)).map((c) => c.ch))] : []; if (lack.length) note(`line ${l.id}: ${lack.join(" ")} not found in line ${p.line.from!.line}, they simply appear`);
 }
 for (const t of texts) if ((t.size as number) < 44 && !t.set) bad(`"${t.say}" has a small x of ${(t.size as number) / 2} px, needs 22`);

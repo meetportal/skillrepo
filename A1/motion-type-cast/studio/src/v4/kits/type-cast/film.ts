@@ -109,8 +109,8 @@ export const planOf = (film: Film): Map<string, Plan> => {
       if (r.how === "run") { const via = r.via ?? [], step = (r.len ?? via.length * 4) / Math.max(1, via.length); via.forEach((v, k) => put(Math.round(r.at + k * step), v, r.say, 0)); put(Math.round(r.at + via.length * step), r.to, r.say, 0); }
       else if (r.how === "spread") {
         // letter by letter from the front, each on a clean cut; the rest is still in the old face and everything stays level
-        const old = last().words[i]!, a = [...typed(old.t, film.cast[old.role]!.caps)], z = [...typed(r.say ?? old.t, film.cast[r.to]!.caps)], n = Math.max(a.length, z.length), len = r.len ?? n * 2;
-        for (let k = 1; k < n; k++) { const mid = { ...old, t: [...z.slice(0, k), ...a.slice(k)].join(""), by: [...z.slice(0, k).map(() => r.to), ...a.slice(k).map(() => old.role)] }, w = last().words.map((q, j) => (j === i ? mid : q)); states.push({ at: Math.round(r.at + ((k - 1) * len) / n), words: w, lay: setWords(film, line, w), blendLen: 0, target: i }); }
+        const old = last().words[i]!, a = [...typed(old.t, film.cast[old.role]!.caps)], z = [...typed(r.say ?? old.t, film.cast[r.to]!.caps)], n = Math.min(a.length, z.length), len = r.len ?? n * 2, zn = (k: number) => Math.round((k * z.length) / n), an = (k: number) => Math.round((k * a.length) / n);
+        for (let k = 1; k < n; k++) { const mid = { ...old, t: [...z.slice(0, zn(k)), ...a.slice(an(k))].join(""), by: [...z.slice(0, zn(k)).map(() => r.to), ...a.slice(an(k)).map(() => old.role)] }, w = last().words.map((q, j) => (j === i ? mid : q)); states.push({ at: Math.round(r.at + ((k - 1) * len) / n), words: w, lay: setWords(film, line, w), blendLen: 0, target: i }); }
         put(Math.round(r.at + ((n - 1) * len) / n), r.to, r.say, 0);
       } else put(r.at, r.to, r.say, r.how === "blend" ? (r.len ?? 10) : 0);
     }
