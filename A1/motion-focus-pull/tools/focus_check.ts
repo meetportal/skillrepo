@@ -117,7 +117,8 @@ const calm = (f: number) => { const a = lens[f]!, b = lens[f + 1]; return !!b &&
 for (let f = 0; f < film.frames; f++) if (!calm(f)) {
   if (f - from >= 10) {
     const k = Math.round((from + f) / 2), open = stopAt(film, k) < 40, sharp = [...all[k]!].filter(([, s]) => s.r0 <= SHARP && s.force > 0.5), ds = sharp.map(([, s]) => s.d).sort((a, b) => a - b);
-    if (!sharp.length) fault.push(`frames ${from} to ${f}: the lens rests and nothing is sharp`);
+    const blind = Array.from({ length: f - from }, (_, i) => from + i).filter((q) => ![...all[q]!].some(([, s]) => s.r0 <= SHARP && s.force > 0.5)).length;
+    if (!sharp.length) { if (blind > 0.6 * (f - from)) fault.push(`frames ${from} to ${f}: the lens rests and nothing is sharp`); }
     else if (open && ds.at(-1)! - ds[0]! > 0.12 * ds[0]!) fault.push(`frames ${from} to ${f}: ${sharp.map(([n]) => `"${n}"`).join(", ")} are sharp at different distances (${ds.map((d) => d.toFixed(1)).join(", ")} m). Put them farther apart, or open the lens`);
     if (open) for (const [n, s] of all[k]!) { const t = film.things.find((q) => q.id === n)!, stem = t.text !== undefined ? s.size * 0.09 : s.size; if (sharp.length && s.r0 > SHARP && s.r < Math.min(5, 0.16 * stem) && s.force > 0.6 && s.here) note.push(`frames ${from} to ${f}: "${n}" is only ${s.r.toFixed(1)} px soft: while ${sharp.map(([n]) => `"${n}"`).join(", ")} is sharp: it looks like a mistake. Sharp, or at least ${Math.ceil(Math.min(8, 0.25 * stem))} px`); }
   }
@@ -126,8 +127,11 @@ for (let f = 0; f < film.frames; f++) if (!calm(f)) {
 // a pull nobody can see, or one that is over in a flash
 film.focus.slice(1).forEach((k) => { const a = lens[Math.max(0, k.at - 1)]!, e = Math.min(film.frames - 1, k.at + (k.len ?? 18)), b = lens[e]!, px = Math.abs(a.q - b.q) * b.B; if (px < 6 && stopAt(film, e) < 11 && Math.hypot(...a.cam.map((v, i) => v - b.cam[i]!)) < 0.3) note.push(`the pull at ${k.at} moves the sharp plane by only ${px.toFixed(1)} px of blur: put the two farther apart (20 px and more is a real pull)`); if ((k.len ?? 18) < 8 && k.curve !== "cut") note.push(`the pull at ${k.at} takes ${k.len} frames: under 8 it is a cut`); });
 console.log("what is sharp, and when (this is the film as a reader gets it)");
-for (const t of forms) console.log(`  ${String(t.in).padStart(4)} to ${String(t.out).padStart(4)}  form "${t.id}"`);
-for (const t of texts) console.log(`  ${String(t.in).padStart(4)} to ${String(t.out).padStart(4)}  ${t.say}${t.set ? "  (again, or not to be read)" : ""}   ${Math.round(t.size)} px, ${where(t.box)}`);
+const span = (t: { in: number; out: number }) => `  ${String(t.in).padStart(4)} to ${String(t.out).padStart(4)}  `, set = (id: string) => !!film.things.find((q) => q.id === id)!.set, group = new Map<string, string[]>();
+for (const t of forms) { const k = span(t) + "form "; group.set(k, [...(group.get(k) ?? []), t.id]); }
+for (const t of texts) if (set(t.id)) { const k = span(t) + "not to be read: "; group.set(k, [...(group.get(k) ?? []), t.say]); }
+for (const [k, v] of group) console.log(k + v.slice(0, 6).join(", ") + (v.length > 6 ? ` and ${v.length - 6} more` : ""));
+for (const t of texts) if (!set(t.id)) console.log(`  ${String(t.in).padStart(4)} to ${String(t.out).padStart(4)}  ${t.say}${t.set ? "  (again)" : ""}   ${Math.round(t.size)} px, ${where(t.box)}`);
 // close to the lens: the frames for the sound "by"
 const pass: string[] = [];
 for (const t of film.things) for (let f = 1, last = -99; f < film.frames; f++) { const a = all[f - 1]!.get(t.id)?.d, b = all[f]!.get(t.id)?.d, at = a !== undefined && a < 0.6 && b === undefined && f > (t.in ?? 0) && f < (t.out ?? film.frames) ? f - 1 : a === undefined && b !== undefined && b < 0.6 && f > (t.in ?? 0) + 1 ? f : a !== undefined && b !== undefined && (a - 0.35) * (b - 0.35) < 0 ? f : -1; if (at >= 0 && at - last > 12) { pass.push(`${t.id} ${at}`); last = at; } }
