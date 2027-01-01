@@ -13,7 +13,7 @@ const face = { font: "funnel", wght: 800, track: -0.035 };
 const A = 525, B = 1045, C = 540;                       // the seats never move in this film: y in the frame minus the seat
 const L = 90, M = 900;
 const a = (y: number) => y - A, b = (y: number) => y - B, x = (v: number) => v - C;
-const LINE = fit("naya grahak", M, 300, face), NO = Math.min(fit("mana.", M, 400, face), fit("spam.", M, 400, face)), NOY = 1135;
+const LINE = fit("naya domain", 1010 - L, 300, face), NO = Math.min(fit("mana.", M, 400, face), fit("spam.", M, 400, face)), NOY = 1135;
 const noun = L + widthOf("naya grahak", { ...face, size: LINE }) - widthOf("grahak", { ...face, size: LINE });
 const R = 400, SUN = [C, 785 + R] as const, LOW = 1780;  // the whole lot: one disc that hangs from the border, and where it lies when it is refused
 const LOT = fit("saamaan.", 700, 300, face);
@@ -24,9 +24,8 @@ const gap = (n: number) => gapOf("bharosa", TRUST, L, n);
 const STRIP = gap(1), ROOM = STRIP + 80, WIDE = 1010 - ROOM;
 const DAYS = [T.days, 509, 520, 532, 544];
 // the name: the border stands between Mail and infra
-const NAME = fit("Mailinfra", 940, 400, face), NL = 70, CUT = gapOf("Mailinfra", NAME, NL, 4), IN = CUT + 36, OFFER = Math.min(fit("start karo.", CUT - 36 - NL, 120, { ...face, track: -0.018 }), fit("jab kaam kare.", 1010 - IN, 120, { ...face, track: -0.018 }));
-const quiet = { track: -0.018 };
-const COIN = 120, COINY = 1340, LEFT = CUT / 2, RIGHT = (CUT + 1080) / 2;
+const NAME = fit("Mailinfra", 940, 400, face), NL = 70, CUT = gapOf("Mailinfra", NAME, NL, 4), IN = CUT + 36, OFFER = Math.min(fit("start", CUT - 50 - NL, 200, face), fit("jab kaam", 1010 - IN, 200, face));
+const COIN = 140, COINY = 1560, LEFT = CUT / 2, RIGHT = (CUT + 1080) / 2;
 const hop = (at: number, to: number, top: number, y: number, len = 18) => [{ at, len, curve: "even" as const, x: to }, { at, len: len / 2, curve: "soft" as const, y: top }, { at: at + len / 2, len: len / 2, curve: "leave" as const, y }];
 const lot = (first: string, second: string, at: number, two: number, end: number): Item => ({ side: "a", kind: "word", say: `${first}\n${second}`, x: 0, y: a(1150), size: LOT, lead: 0.92, beats: [at, two], in: { at, from: "bottom", len: 9 }, show: [0, end] });
 
@@ -59,36 +58,36 @@ export const film: Film = {
         { at: 556, len: 20, curve: "hand", y: 1450 },                 // now it is his
         { at: T.reply - 11, len: 21, curve: "glide", x: 905, r: 84 }, { at: T.reply - 11, len: 15, curve: "glide", y: 610 }, { at: T.reply + 4, len: 8, curve: "leave", y: 785 - 84 },
         { at: T.name - 9, len: 26, curve: "hand", x: LEFT, y: COINY, r: COIN },
-        ...hop(T.jab, RIGHT, COINY - 105, COINY, 22),
+        ...hop(T.jab, RIGHT, COINY - 95, COINY, 22),
       ],
     },
     // one customer
     { side: "a", kind: "word", say: "naya", align: "l", x: x(L), y: a(480), size: LINE, in: { at: T.naya, from: "border" }, show: [0, T.spam + 8] },
-    { side: "a", kind: "word", say: "grahak", align: "l", x: x(noun), y: a(480), size: LINE, in: { at: T.grahak - 3, from: "border" }, out: { at: T.domain - 9, len: 8, to: "edge" } },
-    { side: "a", kind: "word", say: "domain", align: "l", x: x(noun), y: a(480), size: LINE, in: { at: T.domain, from: "border" }, show: [0, T.spam + 8] },
+    { side: "a", kind: "word", say: "grahak", align: "l", x: x(noun), y: a(480), size: LINE, in: { at: T.grahak - 3, from: "border" }, out: { at: T.domain - 11, len: 8, to: "top" } },
+    { side: "a", kind: "word", say: "domain", align: "l", x: x(noun), y: a(480), size: LINE, in: { at: T.domain - 3, from: "bottom", len: 9 }, show: [0, T.spam + 8] },
     { side: "a", kind: "word", say: "pehle hi din", align: "l", x: x(L), y: a(655), size: LINE, beats: [T.pehle - 2, 60, 63], in: { at: T.pehle, from: "border" }, show: [0, T.spam + 8] },
     lot("poora", "saamaan.", T.poora, T.saamaan, T.mana + 4),
     lot("poori", "list.", T.poori - 3, T.list - 3, T.spam + 6),
-    { side: "b", kind: "word", say: "mana.", align: "l", x: x(L), y: b(NOY), size: NO, show: [T.mana - 9, 200], out: { at: T.again - 5, len: 10, to: "edge" } },
+    { side: "b", kind: "word", say: "mana.", align: "l", x: x(L), y: b(NOY), size: NO, show: [T.mana - 9, 200], out: { at: T.again - 7, len: 8, to: "left" } },
     { side: "b", kind: "word", say: "spam.", align: "l", x: x(L), y: b(NOY), size: NO, show: [T.spam - 9, 330], out: { at: T.who - 9, len: 9, to: "left" } },
     // the other one
     { side: "b", kind: "word", say: "samajhdaar\ngrahak?", align: "l", x: x(L), y: b(690), size: fit("samajhdaar", M, 300, face), lead: 1.05, keys: [{ at: T.turn + 6, len: 24, curve: "hand", x: x(ROOM), s: WIDE / M }], beats: [T.who - 2, T.whoTwo - 2], in: { at: T.who, from: "bottom", len: 10 }, out: { at: T.roz - 12, len: 8, to: "top" } },
-    { side: "a", kind: "word", say: "alag domains", x: x(STRIP / 2 + 42), y: a(775), rot: -90, size: fit("alag domains", 950, 200, face), beats: [T.alag - 2, T.domains - 2], in: { at: T.alag, from: "left", len: 12 }, out: { at: T.days - 10, len: 9, to: "left" } },
+    { side: "a", kind: "word", say: "alag domains", x: x(STRIP / 2 + 52), y: a(775), rot: -90, size: fit("alag domains", 900, 200, face), beats: [T.alag - 2, T.domains - 2], in: { at: T.alag, from: "left", len: 12 }, out: { at: T.days - 10, len: 9, to: "left" } },
     { side: "b", kind: "word", say: "roz\nthoda", align: "l", x: x(ROOM), y: b(640), size: fit("thoda", WIDE, 400, face), lead: 0.9, beats: [T.roz - 2, T.thoda - 2], in: { at: T.roz, from: "bottom", len: 10 }, out: { at: T.days - 9, len: 8, to: "top" } },
-    handOver({ kind: "disc", r: 58, tone: SAFFRON, set: true, show: [T.leta - 4, T.days + 2] }, { from: [700, 1530], to: [700, 1530], at: T.leta - 4, len: 1, keys: [...hop(T.leta - 2, STRIP / 2, 1180, 1370, 20), ...hop(T.deta - 4, 700, 1180, 1530, 20)] }),
+    handOver({ kind: "disc", r: 58, tone: SAFFRON, set: true, show: [T.leta - 4, T.days + 2] }, { from: [700, 1530], to: [700, 1530], at: T.leta - 4, len: 1, keys: [...hop(T.leta - 2, STRIP / 2, 1300, 1420, 20), ...hop(T.deta - 4, 700, 1300, 1530, 20)] }),
     // trust
-    { side: "b", kind: "word", say: "mana.", align: "r", x: x(L + M), y: b(TRUSTY), size: TRUST, set: true, in: { at: T.days - 2, from: "edge", len: 11 }, show: [0, 575] },
-    { side: "a", kind: "word", say: "bharosa", align: "l", x: x(L), y: a(TRUSTY), size: TRUST, last: 560, in: { at: T.days - 2, from: "edge", len: 11 }, out: { at: T.reply - 20, len: 9, to: "left" } },
+    { side: "b", kind: "word", say: "mana.", align: "r", x: x(L + M), y: b(TRUSTY), size: TRUST, set: true, in: { at: T.days - 3, from: "bottom", len: 10 }, show: [0, 575] },
+    { side: "a", kind: "word", say: "bharosa", align: "l", x: x(L), y: a(TRUSTY), size: TRUST, last: 560, in: { at: T.days - 3, from: "bottom", len: 10 }, out: { at: T.reply - 20, len: 9, to: "left" } },
     // the answer, where the first one was
-    { side: "b", kind: "word", say: "haan.", align: "l", x: x(L), y: b(NOY), size: NO, show: [T.reply - 10, 670], out: { at: T.name - 15, len: 8, to: "edge" } },
+    { side: "b", kind: "word", say: "haan.", align: "l", x: x(L), y: b(NOY), size: NO, show: [T.reply - 10, 670], out: { at: T.name - 12, len: 9, to: "left" } },
     { side: "a", kind: "word", say: "reply aa gaya", align: "l", x: x(L), y: a(520), size: fit("reply aa gaya", M, 300, face), beats: [T.reply, 626, T.gaya], in: { at: T.reply, from: "bottom", len: 9 }, out: { at: T.name - 15, len: 8, to: "top" } },
     // the name
-    { side: "across", kind: "word", say: "Mailinfra", align: "l", x: NL, y: 560, size: NAME, in: { at: 680, from: "border", len: 14 } },
-    { side: "b", kind: "word", say: ".co", align: "r", x: x(1010), y: b(560 + NAME * 0.9), size: NAME, in: { at: 700, from: "border", len: 11 } },
-    { side: "a", kind: "word", say: "free mein\nstart karo.", align: "l", x: x(NL), y: a(980), size: OFFER, ...quiet, lead: 1.12, beats: [T.free, 733, T.start, 746], in: { at: T.free, from: "bottom", len: 9 } },
-    { side: "b", kind: "word", say: "paise tab,\njab kaam kare.", align: "l", x: x(IN), y: b(980), size: OFFER, ...quiet, lead: 1.12, beats: [T.paise, 776, T.jab, T.kaam, 806], in: { at: T.paise, from: "bottom", len: 9 } },
+    { side: "across", kind: "word", say: "Mailinfra", align: "l", x: NL, y: 548, size: NAME, in: { at: 680, from: "border", len: 14 } },
+    { side: "b", kind: "word", say: ".co", align: "r", x: x(1010), y: b(548 + NAME * 0.84), size: NAME, in: { at: 700, from: "border", len: 11 } },
+    { side: "a", kind: "word", say: "free\nmein\nstart\nkaro.", align: "l", x: x(NL), y: a(905), size: OFFER, lead: 0.92, beats: [T.free, 733, T.start, 746], in: { at: T.free, from: "bottom", len: 9 } },
+    { side: "b", kind: "word", say: "paise\ntab,\njab kaam\nkare.", align: "l", x: x(IN), y: b(905), size: OFFER, lead: 0.92, beats: [T.paise - 5, T.paise - 3, T.paise - 1, T.paise - 1, T.paise], in: { at: T.paise, from: "bottom", len: 9 } },
   ],
-  rest_from: 808,
+  rest_from: 765,
   bed: [{ from: 0, to: 132, chord: ["C3", "G3"], db: -38, fade: 20, fall: 6 }, { from: 184, to: 266, chord: ["C3", "G3"], db: -38, fade: 16, fall: 6 }, { from: 336, to: 580, chord: ["A2", "E3", "C4"], db: -38, fade: 40 }, { from: 612, to: 840, chord: ["C3", "G3", "E4"], db: -36, fade: 20 }],
   sounds: [
     { f: 3, s: "press", note: "C3", db: -26 }, { f: T.grahak + 2, s: "tap", note: "C4", db: -28 }, { f: T.pehle + 2, s: "tap", note: "G3", db: -30 },
