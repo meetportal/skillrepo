@@ -39,7 +39,7 @@ Example: `reels/300-english-guide-lines` (an at sign built of equal circles, wit
 - A line 8 to 12 frames, a circle 14 to 24, a compass move 20 to 30. Next guide 2 to 5 frames later, in the order a hand would draw them: axis, circle, tangent.
 - One breath of 8 to 12 frames when all stand. Then the solid in 8 to 14, then the guides go in 5 to 8.
 - Solid by `sweep` for rings and arcs (it follows the compass), `wipe` for bars, `flood` for a region between guides, `grow` for dots.
-- Words 8 to 12 frames, rest 10 plus 6 per word. `beats` lets each word come with the voice.
+- Words 8 to 12 frames, rest 10 plus 6 per word. `beats` lets each word come with the voice: frames of the film, one for each word.
 - A handle pulled: 20 to 30 frames, `hand`. The guides and the solid follow in the same frame: put the number into `vars`.
 - Something heavy that sits: `click` (4 percent over, so only for ways up to 120 px: on a long way it runs into its neighbour). A block that hits another: `fall`, and what it hits gives way 7 to 9 px for 3 frames and comes back in 9. A ball on a floor: `roll`.
 - First frame: a guide is already half drawn (`at: -8`). Last second: one small act (the last circle closes, a dot arrives, a line trims); `flow_check` with the mp4 demands movement in the last 20 frames.
@@ -148,7 +148,7 @@ tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>  
 # after a change of sound only: the same line with `encode` at the end
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
 .venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4
-ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=170:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg     # seven seconds; ten: -t 10, tile=12x5
+ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=170:-1,tile=11x4" -frames:v 1 /tmp/s/sheet.jpg     # seven seconds; ten: -t 10, tile=12x5
 ```
 Exit code 1 of a check means a line that starts with FAULT. Stills are `f0030.jpg`; with `FORMAT=png` png. Of the two finals the plain one is for keeping, `-drive` the smaller one for sending.
 
@@ -198,8 +198,8 @@ Pixels, y down. Angles in degrees: 0 right, 90 down, 180 left, -90 up. The order
 - **Faces** (`look.font` or `font`): `jost spartan urbanist kumbh`. Another one: `tools/make_face.py <font file> --name <name> --wght 600 --license <file>` and a line in `faces/index.ts`. `fit("Small parts.", 900, "jost")` is the size at which it is 900 wide.
 
 **Regions**: `disc(x, y, r)`, `ring(x, y, r, w)` (r is the middle of the stroke), `arcband(x, y, r, w, from, to)`, `sector(x, y, r, from, to)`, `bar([x, y], [x, y], w)`, `box(x, y, w, h)`, `poly([[x, y], ...])`; `join(a, b)`, `cut(a, b)`, `common(a, b)`, `shift(a, dx, dy)`, `turn(a, rot, scale, about)`.
-**Constructions**: a line is `[[x, y], [x, y]]`, a circle `[x, y, r]`. `meet(a, b)` crossings, left to right; `tangents([x, y], circle)`; `bridges(c1, c2, "inner")` common tangents; `fillet(p, corner, q, r)` gives `{ circle, from, to }`; `beside(line, d)`; `polar(x, y, r, angle)`. Balls: `contact(from, angle, r, target)` where it stands when it touches, `after(from, angle, r, target)` gives `{ ball, at, hit, self, share }`, the two ways after the hit.
-**Letters**: `word(text, { x, y, height, weight, align })` has `parts` ("2.bowl", "2.stem": letter, part), `guides`, `left`, `right`, `base`, `top`, `pos`. `solids`, `scaffold` and `rails` write the items; `only: [1, 2, 4]` letters, `only: ["3.bowl"]` or `["dot"]` parts; `step` frames from letter to letter. `at(x, y, r, w)` is the at sign of four equal measures: `parts` bowl, stem, hook, outer.
+**Constructions**: a line is `[[x, y], [x, y]]`, a circle `[x, y, r]`. `meet(a, b)` crossings, left to right; `tangents([x, y], circle)` the two touching points, none from inside; `bridges(c1, c2, "inner")` common tangents; `fillet(p, corner, q, r)` gives `{ circle, from, to }`; `beside(line, d)`; `polar(x, y, r, angle)`. Balls: `contact(from, angle, r, target)` where it stands when it touches, `after(from, angle, r, target)` gives `{ ball, at, hit, self, share }`, the two ways after the hit.
+**Letters**: `word(text, { x, y, height, weight, align })` (x the left edge with `align: "l"`) has `parts` ("2.bowl", "2.stem": letters count from 1, then the part), `guides`, `left`, `right`, `base`, `top`, `pos`. `solids`, `scaffold` and `rails` write the items; `only: [1, 2, 4]` letters, `only: ["3.bowl"]` or `["dot"]` parts; `step` frames from letter to letter. `at(x, y, r, w)` is the at sign of four equal measures: `parts` bowl, stem, hook, outer.
 Part names: a b d g p q `bowl stem` (g `hook`), o `bowl`, c `bow`, e `bow bar`, f `hook stem bar`, h n `stem arch leg`, m `stem arch1 leg1 arch2 leg2`, i `stem dot`, j `stem hook dot`, k `stem arm leg`, l `stem`, r `stem arm`, s `upper lower`, t `stem bar`, u `stem bow leg`, v w `slant1 slant2 ...`, M `left down up right`, N H U `left ... right`, E F L `stem bar1 ...`, A `left right bar`. A part: `{ id, name, letter, char, shape, kind, from, to }`; `shape.mid` its middle, `bounds(shape)` gives `[left, top, right, bottom]`.
 **A new letter**: one line in `letters.ts`, left edge at 0, base line at 0, from `stem`, `bow`, `bowl`, `level`, `slant`. Missing: digits, accents, comma; such words are set with `say`.
 
@@ -210,6 +210,9 @@ Part names: a b d g p q `bowl stem` (g `hook`), o `bowl`, c `bow`, e `bow bar`, 
 - **A number that moves in two places** (ring and its guide) belongs into `vars`; two `move`s drift apart. A ring that grows by `s` gets thick: read radius and weight from `vars` instead.
 - **Parts of one form that go together**: `with`. A part keeps its own `move` on top of it.
 - **Text under the form**: descenders touch a ring at less than 0.25 of the size. `guide_check` finds overlaps of boxes with solids, not near misses.
+- **One letter is your own form** (a planet for the o): `bounds(W.parts[0]!.shape)` or `.mid` gives its place, the others come with `only: [2, 3, 4, 5]` in `solids` and in `scaffold`.
+- **A line leaves the way it grew**, its beginning first. To pull it back, give its length to `vars`.
+- **A radius that comes from `vars`** stays above 0.5.
 - **Word too wide**: `word(...).right` tells; `height` times 900 divided by its width fits it.
 - **A white pin or hole in a solid**: cut it (`cut(ring, disc)`), do not paint it in the ground colour, if the part will ever move.
 - **Dot of the solid colour passes over a solid**: it vanishes. Lead its way round, or let it be short.

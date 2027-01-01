@@ -17,7 +17,9 @@ const FILLS = ["grow", "sweep", "flood", "rise", "wipe", "cut"], HOWS = ["rise",
 ids.forEach((n, k) => { if (ids.indexOf(n) !== k) fault.push(`two items are called "${n}"`); });
 for (const k of ["ground", "line", "ink", "solid", "accent"] as const) if (film0.look[k] !== undefined && !/^#[0-9a-f]{6}$/i.test(film0.look[k]!)) fault.push(`look.${k} "${film0.look[k]}" is not a colour like #E6E2D9`);
 const curve = (w: string, c?: string) => { if (c !== undefined && !curves.includes(c)) fault.push(`${w}: curve "${c}" does not exist. Use ${curves.join(", ")}`); };
-const vars0 = (() => { try { return varsAt(film0, 0); } catch { return {}; } })();
+for (const [k, l] of Object.entries(film0.vars ?? {})) for (const q of l) { curve(`vars.${k}`, q.curve); if (typeof q.v !== "number" || typeof q.at !== "number") fault.push(`vars.${k}: every key is { at, v, len }, got ${JSON.stringify(q)}`); }
+if (fault.length) stop();
+const vars0 = new Proxy(varsAt(film0, 0), { get: (o, k) => { if (typeof k === "string" && !(k in o)) throw new Error(`vars has no "${k}"${near(k, Object.keys(o))}. It has ${Object.keys(o).join(", ") || "none"}`); return Reflect.get(o, k); } });
 for (const i of film0.items) {
   const w = `item "${i.id}"`, kind = kindOf(i);
   if (!i.id) fault.push(`an item has no id: ${JSON.stringify(i).slice(0, 80)}`);
@@ -29,6 +31,10 @@ for (const i of film0.items) {
   for (const q of [i.along ?? []].flat()) { curve(`${w}, along at ${q.at}`, q.curve); if (!q.path === !q.arc) fault.push(`${w}, along: give path: [[x, y], ...] or arc: [x, y, r, from, to]`); }
   if (i.trim && typeof i.trim.at !== "number") fault.push(`${w}, trim: "at" is missing`);
   if (i.out && typeof i.out.at !== "number") fault.push(`${w}: out needs a frame, out: { at: 90 }`);
+  if (i.grow && !["start", "mid", "end"].includes(i.grow)) fault.push(`${w}: grow "${i.grow}" does not exist. Use start, mid, end`);
+  if (i.align && !["l", "c", "r"].includes(i.align)) fault.push(`${w}: align "${i.align}" does not exist. Use l, c, r`);
+  if (i.turn && !["left", "right"].includes(i.turn)) fault.push(`${w}: turn "${i.turn}" does not exist. Use left, right`);
+  if (i.beats && i.say && i.beats.length !== i.say.split(/\s+/).length) fault.push(`${w}: ${i.beats.length} beats for ${i.say.split(/\s+/).length} words; give one frame of the film for each word`);
   if (i.fill && !FILLS.includes(i.fill)) fault.push(`${w}: fill "${i.fill}" does not exist. Use ${FILLS.join(", ")}`);
   if (i.how && !HOWS.includes(i.how)) fault.push(`${w}: how "${i.how}" does not exist. Use ${HOWS.join(", ")}`);
   if (i.with && !ids.includes(i.with)) fault.push(`${w}: with "${i.with}" is not an item`);
@@ -44,7 +50,6 @@ for (const i of film0.items) {
     if (kind === "say") typeOf(film0, i);
   } catch (e) { fault.push(`${w}: ${(e as Error).message}`); }
 }
-for (const [k, l] of Object.entries(film0.vars ?? {})) for (const q of l) { curve(`vars.${k}`, q.curve); if (typeof q.v !== "number") fault.push(`vars.${k}: every key is { at, v, len }`); }
 for (const k of film0.camera ?? []) { if (!num(k.v, 3)) fault.push(`camera at ${k.at}: v is [x, y, zoom]`); curve(`camera at ${k.at}`, k.curve); }
 if (fault.length) stop();
 
@@ -60,7 +65,7 @@ if (hair < 2) fault.push(`look.hair ${hair}: hairlines under 2 px get lost, usua
 if (ratio(film.look.line, film.look.ground) < 1.7) fault.push(`guides have a contrast of ${ratio(film.look.line, film.look.ground).toFixed(1)} to the ground, needs 1.7, better 2.5`);
 else if (ratio(film.look.line, film.look.ground) < 2.2) note.push(`guides have a contrast of ${ratio(film.look.line, film.look.ground).toFixed(1)}, 2.5 is safer on a phone`);
 for (const i of film.items) { if (i.weight !== undefined && !i.solid && i.weight < 2) fault.push(`item "${i.id}": weight ${i.weight}, a guide needs at least 2 px`); if ((i.at ?? 0) >= N) fault.push(`item "${i.id}" starts at ${i.at}, after the end`); if (i.out && i.out.at < (i.at ?? 0)) fault.push(`item "${i.id}" leaves at ${i.out.at} before it comes at ${i.at}`); }
-let most = [0, 0]; for (let f = 0; f < N; f += 5) { const n = seenAt(film, f).filter((s) => s.t >= 1 && !s.i.solid && s.i.say === undefined && !s.i.point).length; if (n > most[0]!) most = [n, f]; }
+let most = [0, 0]; for (let f = 0; f < N; f += 5) { const n = seenAt(film, f).filter((s) => s.t >= 1 && !s.i.solid && s.i.say === undefined && !s.i.point && !(s.i.line && live(s.i.line, s.v, f).map((p) => put(s.m, p)[0]).every((x, _, l) => (x < 0 && Math.max(...l) < 0) || (x > 1080 && Math.min(...l) > 1080)))).length; if (n > most[0]!) most = [n, f]; }
 if (most[0]! > 40) note.push(`${most[0]} guides stand at frame ${most[1]}: more than 40 is a net, not a construction`);
 
 // 3. is it true? each edge of a solid must lie on a guide that stands while it fills, or beside one at half the stroke
