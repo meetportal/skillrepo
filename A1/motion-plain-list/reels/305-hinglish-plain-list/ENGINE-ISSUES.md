@@ -12,3 +12,5 @@ Found:
 - Rows pushed away by `grow` come back into the frame when their list is placed meanwhile. Place the list with the `back`, not before.
 - A ring that belongs to the list and not to the heavy word: an `add` with `say: ""` and its own list for the words. The ring stays when the words fall, and can be renamed later.
 - `flow_check` wants 75 frames after the last information; with a voice that speaks to the end that is hard to reach (56 here).
+- Later: `refuse` with `hold: 5` (the tick stands a moment before it is taken back) and a longer half tick: at 0.5 it was drawn as a small heart. `add` with later `beats`: the others make way first, then the words roll in, nothing overlaps.
+- `LIMIT=0.82 tools/flow_render.sh ...`: the limiter of the copies at 0.64 cost this film 1 dB (-15.0 LUFS). With 0.82 it is -14.2 and -1.3 dB true peak. The default is unchanged.

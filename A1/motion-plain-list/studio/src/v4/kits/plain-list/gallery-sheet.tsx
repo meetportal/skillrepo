@@ -37,13 +37,19 @@ export const cells: [string, Film][] = [
   cell("heave", [{ at: 30, heave: "b", by: 5, hold: 12 }]),
   cell("jolt", [{ at: 44, jolt: ["a", "b"] }]),
   cell("flood, from", [{ at: 30, tick: "b" }, { at: 40, flood: "#1F5FA8", from: "b", ink: "#F4E9D8", dim: "#8FB0D2", accent: "#F4E9D8" }]),
+  cell("open (after fold)", [{ at: -30, fold: ["b", "c"], into: "a", len: 1 }, { at: 38, open: ["b", "c"] }]),
+  cell("back (after grow)", [{ at: -30, grow: "b", x: 300, y: 820, size: 260, lines: ["Good", "butter"], len: 1 }, { at: 36, back: "b" }]),
+  cell("resize", [{ at: 38, resize: "a", size: 230 }]),
+  cell("place", [{ at: 36, place: "l", y: 1100, size: 110 }]),
+  cell("dim, light", [{ at: 10, dim: ["a", "b", "c"] }, { at: 42, light: "c" }]),
+  cell("hush, unmark", [{ at: -20, aside: "a", say: "today" }, { at: -20, mark: "b" }, { at: 43, hush: "a" }, { at: 43, unmark: true }]),
 ];
 export const PlainListGallery: FC = () => {
-  const f = useCurrentFrame(), W = 270, H = 320;
+  const f = useCurrentFrame(), W = 216, H = 320;
   return <AbsoluteFill style={{ backgroundColor: "#DCCFBA" }}>
-    {cells.map(([label, film], i) => <div key={label} style={{ position: "absolute", left: (i % 4) * W + 2, top: Math.floor(i / 4) * H + 2, width: W - 4, height: H - 4, overflow: "hidden", backgroundColor: "#F4E9D8" }}>
-      <div style={{ position: "absolute", width: 1080, height: 1920, transformOrigin: "0 0", transform: "translate(0px, -28px) scale(0.247)" }}><ListFilm film={film} f={f} id={`g${i}`} /></div>
-      <div style={{ position: "absolute", left: 0, top: 0, width: W, padding: "8px 12px", font: "600 21px sans-serif", color: "#1C1A17", backgroundColor: "#DCCFBA" }}>{label}</div>
+    {cells.map(([label, film], i) => <div key={label} style={{ position: "absolute", left: (i % 5) * W + 2, top: Math.floor(i / 5) * H + 2, width: W - 4, height: H - 4, overflow: "hidden", backgroundColor: "#F4E9D8" }}>
+      <div style={{ position: "absolute", width: 1080, height: 1920, transformOrigin: "0 0", transform: "translate(0px, -6px) scale(0.197)" }}><ListFilm film={film} f={f} id={`g${i}`} /></div>
+      <div style={{ position: "absolute", left: 0, top: 0, width: W, padding: "8px 12px", font: "600 18px sans-serif", color: "#1C1A17", backgroundColor: "#DCCFBA" }}>{label}</div>
     </div>)}
   </AbsoluteFill>;
 };

@@ -6,15 +6,17 @@
 | Frames | Picture | What it says |
 |---|---|---|
 | 0 to 34 | "Get into the inbox." over the frame, its ring is being drawn and stays open | the job |
-| 36 to 200 | Plan A: Everyone, Front door, At once. Main domain comes last and jumps the queue to first place | vanity |
-| 203 | silence, then all four ticks in one frame | at once |
-| 210 to 250 | Alarms comes as the fifth point of the plan and gets its tick as well. Then all are struck | dry joke |
-| 251 to 290 | the rows let go and fall; "Plan / A" fills the frame, A becomes a blue B | the turn |
-| 292 to 470 | Plan B: every new row goes in above Main domain and pushes it down one place; the ticks come one at a time | the order |
-| 474 to 540 | the list leaves, Main domain alone in an empty frame: "stays in the car" | breath |
-| 543 to 582 | the first picture returns, its ring gets its tick and opens into deep blue | answer to frame one |
-| 583 to 650 | the ticked list again, its header Plan B turns into Mailinfra | who plans it |
-| 650 to 840 | the plan folds into the name; Start free is ticked, Pay only when it works stays open. Below, all the time: Main domain, "still in the car" | offer, returning joke |
+| 33 to 200 | Plan A: Everyone, Front door, At once; a crowd of Everyone stands there in one frame and falls out. Main domain comes last and jumps the queue | vanity |
+| 202 | silence, then all four ticks in one frame | at once |
+| 211 to 262 | one cut to black: Alarms. One cut back: it is the fifth point of the plan and gets its tick. Then all are struck | dry joke |
+| 264 to 300 | the rows fall, "Plan / A" fills the frame, a blue B pushes the A out | the turn |
+| 307 to 410 | three new domains wait below and go in one at a time; each puts Main domain one place back | the order |
+| 419 to 480 | A few a day, then Every day on an even beat, pushing Main domain further down | patience |
+| 482 to 542 | the list leaves, Main domain alone in an empty frame: "stays in the car" | breath |
+| 543 to 576 | the first picture returns, its ring gets its tick and opens into deep blue | answer to frame one |
+| 577 to 648 | the ticked plan with its header as a poster; Mail/infra pushes out Plan/B and settles as the header | who plans it |
+| 650 to 796 | the plan folds into the name; Start free is ticked, Pay only when it works stays open | offer |
+| 796 to 840 | Main domain comes back up: "still in the car" | returning joke |
 
 **Signature:** the row that jumps to the front, four ticks at once, and "Alarms" ticked as part of the plan.
 **Palette:** apricot #F9DABD, black #16120F, deep blue #1B2C8F (ticks, lines, the B, then the ground). **Type:** Instrument Sans 680.
