@@ -10,7 +10,7 @@ const CX = 540, CY = 960, BASE = 1060, LB = 1140;
 const cutY = LB - huge * (1 - at), FAR = 2150, OX = CX + FAR * D[0], lineY = cutY + FAR * D[1], OY = lineY + 60;
 const DB = lineY + dom * (1 - at), NX = OX + 1500 * D[0], NY = lineY + 1500 * D[1] + 60, ND = NY - 60 + dom * (1 - at);
 const share = (y: number, oy = OY) => (y - (oy - 960)) / 1920;      // a height as share of the picture round oy
-const RB = NY + 30, RL = RB - rly * 0.42, DROP = 684;            // base line of "reply" and the line of its cut: the last picture opens along it
+const RB = NY + 30, RL = RB - rly * 0.42, DROP = 692;            // base line of "reply" and the line of its cut: the last picture opens along it
 const G1 = V.cold - 4, G2 = V.invoices - 4, G3 = V.hiring - 3, G4 = V.all - 4, CUT = V.split - 4, OPEN = V.split + 3, BACK = OPEN + 10, AWAY = 496, SLOW = 543, GONE = 536, END = 634;
 const rs = fit("cold email", 640), ra = fit("all of it", 800);
 /** A line in the gap. It comes up from behind the lower half while the gap opens. */
@@ -51,12 +51,12 @@ export const film: Film = {
     // 6  further along the same cut: its own, with one thing in it, small first, growing more slowly than anything else
     { id: "new", word: "domain", x: NX, y: ND, size: dom, in: AWAY, out: END, follow: "slab" },
     { id: "own", word: "Its own", align: "l", x: NX - 460, y: ND - dom - 70, size: 62, in: AWAY, out: 622, with: ["slab", 0] },
-    { id: "slowly", word: "slowly.", align: "r", x: NX + 460, y: ND + 124, size: 84, in: 584, out: 622, with: ["slab", 1] },
+    { id: "slowly", word: "warmed up slowly.", align: "r", x: NX + 460, y: ND + 116, size: 74, in: 578, out: 622, with: ["slab", 1] },
     // 8  the name: knocked out of line on "only pay when", true again on "works"
     { id: "sheet3", form: frame(), x: NX, y: NY, ink: "signal", in: DROP, set: true },
     { id: "lid", form: frame(), x: NX, y: NY, ink: "ground", in: DROP, out: DROP + 14, set: true, cuts: [{ at: share(RL, NY) }], moves: [{ at: DROP, len: 14, curve: "glide", part: 1, dy: 1700, sound: "air" }] },
     { id: "slab3", form: frame(), x: NX, y: NY, inks: ["ground", "signal"], in: DROP + 14, set: true, cuts: [{ at: share(RL, NY) }], start: { along: [-1300, 1300] },
-      moves: [{ at: DROP + 14, len: 13, along: 0 }, { at: V.pay + 5, len: 7, along: [-50, 50], apart: 7 }, { at: V.works - 2, len: 5, curve: "click", along: 0, apart: 0, recoil: 6 }] },
+      moves: [{ at: DROP + 14, len: 13, along: 0 }, { at: V.pay + 5, len: 7, along: [-92, 92], apart: 24 }, { at: V.works - 2, len: 5, curve: "click", along: 0, apart: 0, recoil: 6 }] },
     { id: "name", word: "Mailinfra.co", x: NX, y: RL + nam * (1 - at), size: nam, tints: { ".": "ground" }, in: DROP + 14, follow: "slab3" },
     { id: "free", word: "Start free.", align: "l", x: NX - 433, y: NY + 140, size: fit("Only pay when it works", 858), in: 726 },
     { id: "pay", word: "Only pay when it works.", align: "l", x: NX - 433, y: NY + 238, size: fit("Only pay when it works", 858), in: V.pay - 2 },

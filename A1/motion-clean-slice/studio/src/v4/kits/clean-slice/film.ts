@@ -43,6 +43,8 @@ export type Move = {
   by?: number; to?: string;
   /** false: this move makes no sound */
   sound?: false | string;
+  /** a sound at the end of the move: "thud" when a slab lands */
+  lands?: string;
 };
 export type Blade = { ink?: string; w?: number; over?: number };
 export type Body = {
@@ -65,13 +67,15 @@ export type Body = {
   level?: boolean;
   /** gap text is uncovered bit by bit while the cut opens; without it, it is there as soon as it fits and gone before it is touched */
   wipe?: true;
+  /** in a steep gap: the text runs along the cut, read from below to above; x is then its way down the gap */
+  run?: true;
   /** ink of each part */
   inks?: (string | null)[];
   /** ink of single signs, by sign or by its number from 0: { ".": "signal" } */
   tints?: Record<string, string>;
   rot?: number; s?: number;
   /** cut open from its first frame, in this position */
-  start?: { along?: Each; apart?: Each; hold?: number; dx?: Each; dy?: Each };
+  start?: { along?: Each; apart?: Each; hold?: number; dx?: Each; dy?: Each; /** the whole body begins here and is moved to its place with x, y */ x?: number; y?: number };
   /** a line that runs with the blade and on over the edge of the word */
   blade?: Blade;
   moves?: Move[];
@@ -79,6 +83,8 @@ export type Body = {
   set?: true;
   /** broken on purpose, for less than a second */
   tease?: true;
+  /** from this frame it has been read and is only a picture */
+  spent?: number;
   /** frame of its last spoken word */
   last?: number;
 };
@@ -190,7 +196,8 @@ export const stateOf = (film: Film, id: string, f: number): State => {
   const st: State = { x: b.gap ? b.x ?? 0 : m.x, y: b.gap ? b.y ?? 0 : m.y, s: b.s ?? 1, rot: b.rot ?? 0, hair: [], blade: Array.from({ length: nl }, () => ({ head: 0, back: false })), cutYet: Array(nl).fill(false), whole: true,
     parts: Array.from({ length: m.n }, (_, i) => ({ al: [0, 0], ap: [0, 0], dx: 0, dy: 0, s: 1, rot: 0, ink: b.inks?.[i] ?? b.ink ?? "ink", flip: 0 })) };
   const open = Array<number>(nl).fill(0);
-  if (b.start) {
+  if (b.start?.x !== undefined) st.x = b.start.x; if (b.start?.y !== undefined) st.y = b.start.y;
+  if (b.start && Object.keys(b.start).some((k) => k !== "x" && k !== "y")) {
     open.fill(1); st.blade.forEach((q) => (q.head = 1)); st.cutYet.fill(true);
     const g = b.start.apart !== undefined ? spread(gapsOf(b.start.apart, m.dims[0]!), m.dims[0]!, b.start.hold) : null;
     st.parts.forEach((p, i) => { const r = row(m, i, 0); p.al[0] = each(b.start!.along, r) ?? 0; if (g) p.ap[0] = g[r]!; p.dx = each(b.start!.dx, i) ?? 0; p.dy = each(b.start!.dy, i) ?? 0; });
@@ -263,7 +270,8 @@ export const fits = (film: Film, id: string, f: number) => {
   const g = gapAt(film, b.gap[0], b.gap[1], f), st = stateOf(film, id, f), w = m.word, half = g.wide / 2 + 2;
   if (b.level && w) { const c = Math.abs(g.n[1]), l = Math.abs(g.n[0]), hw = ((w.x1 - w.x0) / 2) * st.s * l, hh = ((w.y1 - w.y0) / 2) * st.s * c; return Math.abs(st.y) + hw + hh <= half; }
   const h = w ? ((w.cap + w.xh) / 4) * st.s : 0, y0 = (w ? w.y0 : -b.form!.h / 2) * st.s + h, y1 = (w ? w.y1 : b.form!.h / 2) * st.s + h;
-  return isSteep(g.line) ? g.wide > make(film, b.gap[0]).kerf * 1.6 : st.y + y0 >= -half && st.y + y1 <= half;
+  if (isSteep(g.line) && !b.run && w) return Math.abs(st.y) + ((w.x1 - w.x0) / 2) * st.s <= half;
+  return st.y + y0 >= -half && st.y + y1 <= half;
 };
 /** The whole body: place, size, angle, and what carries it. */
 export const bodyM = (film: Film, id: string, f: number, st = stateOf(film, id, f)): M => {
@@ -272,7 +280,7 @@ export const bodyM = (film: Film, id: string, f: number, st = stateOf(film, id, 
   let M = mul(b.gap ? go(0, 0) : go(st.x - m.x, st.y - m.y), turnAt(st.rot, m.x, m.y, st.s));
   if (b.gap) {
     const g = gapAt(film, b.gap[0], b.gap[1], f), deg = (Math.atan2(g.d[1], g.d[0]) * 180) / Math.PI, h = m.word ? ((m.word.cap + m.word.xh) / 4) * st.s : 0;
-    const a = b.level ? 0 : isSteep(g.line) ? deg - 90 * Math.sign(deg) : deg, r = (a * Math.PI) / 180;
+    const a = b.level ? 0 : isSteep(g.line) ? (b.run ? deg - 180 * (deg > 0 ? 1 : 0) : deg - 90 * Math.sign(deg)) : deg, r = (a * Math.PI) / 180;
     M = mul(mul(go(g.mid[0] + g.d[0] * st.x + g.v[0] * st.y - Math.sin(r) * h, g.mid[1] + g.d[1] * st.x + g.v[1] * st.y + Math.cos(r) * h), turnAt(a, 0, 0)), M);
   }
   if (b.with) M = mul(partM(film, b.with[0], b.with[1], f), M);

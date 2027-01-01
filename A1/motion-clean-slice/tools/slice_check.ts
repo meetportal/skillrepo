@@ -15,8 +15,8 @@ const F = (s: string) => bad.add(s), N = (s: string) => note.add(s);
 // ---------- names
 const KEYS = {
   film: "id frames look bodies camera rest_from bed sounds auto fx_db bed_db", look: "ground ink signal face kerf angle",
-  body: "id word form x y size track align lead pairs face ink in out cuts follow with inside gap level wipe inks tints rot s start blade moves set tease last",
-  move: "at len curve along apart hold part dx dy x y s rot ink of step recoil do which back by to sound", cut: "at y x angle after", start: "along apart hold dx dy", blade: "ink w over", camera: "at len curve v", sound: "f s db note len to pan room", bed: "from to chord db bright fade fall",
+  body: "id word form x y size track align lead pairs face ink in out cuts follow with inside gap level wipe run inks tints rot s start blade moves set tease spent last",
+  move: "at len curve along apart hold part dx dy x y s rot ink of step recoil do which back by to sound lands", cut: "at y x angle after", start: "along apart hold dx dy x y", blade: "ink w over", camera: "at len curve v", sound: "f s db note len to pan room", bed: "from to chord db bright fade fall",
 };
 const keys = (o: object, kind: keyof typeof KEYS, where: string) => { for (const k of Object.keys(o)) if (!KEYS[kind].split(" ").includes(k)) F(`${where}: there is no "${k}"; a ${kind} has ${KEYS[kind]}`); };
 const colour = (c: string | null | undefined, where: string) => { if (c && !["ink", "signal", "ground"].includes(c) && !/^#[0-9a-fA-F]{6}$/.test(c)) F(`${where}: "${c}" is no colour; write "ink", "signal", "ground" or "#RRGGBB"`); };
@@ -99,7 +99,8 @@ const see = (b: Body, f: number): See => {
       if (!partOn.every(Boolean)) return { ...out, why: "a part is outside the picture" };
       for (let k = 1; k < st.parts.length; k++) { const d = Math.abs(st.parts[k]!.al[0]! - st.parts[k - 1]!.al[0]!) / top, a = (st.parts[k]!.ap[0]! - st.parts[k - 1]!.ap[0]!) / top; if (d > 0.45) return { ...out, why: `parts ${k - 1} and ${k} are ${d.toFixed(2)} of the size out of line, 0.45 can be read` }; if (a > 0.9) return { ...out, why: `gap ${k - 1} is ${a.toFixed(2)} of the size, 0.9 can be read` }; }
     }
-  } else { if (!partOn.every(Boolean)) return { ...out, why: "a part is outside the picture" }; if (st.parts.some((p) => Math.abs(p.al[0]!) + Math.abs(p.al[1]!) > 0.35 * m.body.size! || Math.abs(p.dx) + Math.abs(p.dy) > 0.6 * m.body.size!)) return { ...out, why: "the parts lie too far from each other" }; }
+  } else { if (!partOn.every(Boolean)) return { ...out, why: "a part is outside the picture" }; const a0 = st.parts[0]!.al, own = ps.every((p) => p.ids.filter((q) => ps.filter((o) => o.ids.includes(q)).length === 1).length >= 2);   // two whole letters on each side read by themselves
+    if (st.parts.some((p) => Math.abs(p.al[0]! - a0[0]!) + Math.abs(p.al[1]! - a0[1]!) > (own ? 0.65 : 0.35) * m.body.size! || Math.abs(p.dx) + Math.abs(p.dy) > 0.6 * m.body.size!)) return { ...out, why: "the parts lie too far from each other" }; }
   if (b.gap && !fits(film, b.id, f)) { const g = gapAt(film, b.gap[0], b.gap[1], f); return { ...out, on: !!b.wipe && g.wide > 24 && on, why: `the gap is ${Math.round(g.wide)} px, the text at ${Math.round(st.y)} needs about ${Math.ceil(2 * Math.abs(st.y) + (m.word!.y1 - m.word!.y0) * st.s * 1.15)}` }; }
   const later = film.bodies.slice(film.bodies.indexOf(b) + 1).filter((q) => q.form), hidden = mids.filter((p) => later.some((q) => { const [a, e] = life(film, q.id); if (f < a || f >= e) return false; const qm = make(film, q.id), qs = stateOf(film, q.id, f); return partsOf(qm, qs.hair).some((c, k) => inside(c.glyphs, inv(mul(cam, partM(film, q.id, k, f, qs)), p))); })).length;
   if (hidden > 0.15 * mids.length) return { ...out, why: "covered" };
@@ -110,11 +111,11 @@ const texts: Record<string, unknown>[] = [], lines: string[] = [];
 for (const b of film.bodies) {
   if (b.word === undefined) continue;
   const say = b.word.replace(/\n/g, " "), m = make(film, b.id), runs: [number, number][] = []; let blind = 0, blindAt = 0, first = -1; const why = new Map<string, number>(), worst = () => [...why].sort((p, q) => q[1] - p[1])[0]?.[0] ?? "";
-  const s = Array.from({ length: film.frames }, (_, f) => see(b, f));
+  const s = Array.from({ length: film.frames }, (_, f) => { const q = see(b, f); return f >= (b.spent ?? 1e9) ? { ...q, read: false } : q; });
   s.forEach((q, f) => {
     if (q.on && first < 0) first = f;
     if (q.read) { const r = runs[runs.length - 1]; if (r && r[1] === f) r[1] = f + 1; else runs.push([f, f + 1]); }
-    if (q.on && !q.read) { if (!blind) { blindAt = f; why.clear(); } blind++; why.set(q.why, (why.get(q.why) ?? 0) + 1); } 
+    if (q.on && !q.read && f < (b.spent ?? 1e9)) { if (!blind) { blindAt = f; why.clear(); } blind++; why.set(q.why, (why.get(q.why) ?? 0) + 1); } 
     if ((!q.on || q.read || f === film.frames - 1) && blind) { if (blind > 30 && !b.set) F(`"${b.id}" (${say}) is on screen from ${blindAt} to ${blindAt + blind} and cannot be read: ${worst()}. Less than a second, or "set: true" if it is only a picture`); blind = 0; }
   });
   if (first < 0) { N(`"${b.id}" (${say}) is never on screen`); continue; }
@@ -142,7 +143,7 @@ if (film.auto !== false) {
   const notes = film.auto?.notes ?? ["D3", "A3", "D4"], lift = film.auto?.db ?? 0; let n = 0;
   const put1 = (f: number, s: string, db: number, o: Partial<Sound> = {}) => { if (f >= 0 && f < film.frames) auto.push({ f: Math.round(f), s, db: db + lift, note: notes[n++ % notes.length]!, ...o }); };
   for (const b of film.bodies) for (const m of (b.moves ?? []) as Move[]) {
-    if (m.sound === false) continue; const len = m.len ?? 10, n1 = make(film, b.id).dims[0]!, e = m.at + len + (m.step ?? 0) * (m.part === undefined && m.step ? n1 - 1 : 0);
+    if (m.lands) put1(m.at + (m.len ?? 10), m.lands, -20); if (m.sound === false) continue; const len = m.len ?? 10, n1 = make(film, b.id).dims[0]!, e = m.at + len + (m.step ?? 0) * (m.part === undefined && m.step ? n1 - 1 : 0);
     if (typeof m.sound === "string") put1(m.at, m.sound, -24, { len });
     else if (m.do === "cut") put1(m.at, "slice", -23, { len });
     else if (m.do === "hit") put1(m.at, "knock", -19);

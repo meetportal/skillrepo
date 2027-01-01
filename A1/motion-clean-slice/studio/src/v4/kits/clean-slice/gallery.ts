@@ -12,7 +12,7 @@ export const film: Film = {
   id: "gallery-clean-slice", frames: 560, look: { ground: "#E9E2D2", ink: "#22303A", signal: "#D2472E", angle: -12 }, rest_from: 480, auto: false,
   bodies: [
     ...show(0, { id: "steep", word: "MILK", size: size("MILK"), cuts: [{ angle: 90, at: 0.36 }, { angle: 90, at: 0.7 }], moves: [{ at: 4, along: [-120, 60, -40] }] }),
-    ...show(1, { id: "steepgap", word: "open", size: size("open"), cuts: [{ angle: 78 }], moves: [{ at: 4, apart: 170 }] }, { id: "in1", word: "late", size: 80, gap: ["steepgap", 0], ink: "signal" }),
+    ...show(1, { id: "steepgap", word: "open", size: size("open"), cuts: [{ angle: 78 }], moves: [{ at: 4, apart: 170 }] }, { id: "in1", word: "not yet", size: 72, run: true, gap: ["steepgap", 0], ink: "signal" }),
     ...show(2, { id: "cells", word: "four", size: size("four"), cuts: [{ at: 0.6 }, { angle: 90, at: 0.5 }], moves: [{ at: 2, apart: 90 }, { at: 2, apart: 90, of: 1 }, { at: 8, part: 3, rot: 9, dy: 60, ink: "signal" }] }),
     ...show(3, { id: "louvre", word: "blind", size: size("blind"), cuts: strips(5, 0, 1), moves: [{ at: 2, apart: [60, 50, 40, 30] }] }),
     ...show(4, { id: "zig", word: "break", size: size("break"), cuts: strips(4, 0.1, 1.05), moves: [{ at: 2, along: zigzag(4, 46) }] }),
