@@ -63,6 +63,8 @@ export type Body = {
   gap?: [string, number];
   /** gap text stands level, not along the cut */
   level?: boolean;
+  /** in a steep gap: the text runs along the cut, read from below to above; x is then its way down the gap */
+  run?: true;
   /** ink of each part */
   inks?: (string | null)[];
   /** ink of single signs, by sign or by its number from 0: { ".": "signal" } */
@@ -77,6 +79,8 @@ export type Body = {
   set?: true;
   /** broken on purpose, for less than a second */
   tease?: true;
+  /** from this frame it has been read and is only a picture */
+  spent?: number;
   /** frame of its last spoken word */
   last?: number;
 };
@@ -262,7 +266,7 @@ export const bodyM = (film: Film, id: string, f: number, st = stateOf(film, id, 
   let M = mul(b.gap ? go(0, 0) : go(st.x - m.x, st.y - m.y), turnAt(st.rot, m.x, m.y, st.s));
   if (b.gap) {
     const g = gapAt(film, b.gap[0], b.gap[1], f), deg = (Math.atan2(g.d[1], g.d[0]) * 180) / Math.PI, h = m.word ? (m.word.cap + m.word.xh) / 4 : 0;
-    const a = b.level ? 0 : isSteep(g.line) ? deg - 90 * Math.sign(deg) : deg, r = (a * Math.PI) / 180;
+    const a = b.level ? 0 : isSteep(g.line) ? (b.run ? deg - 180 * (deg > 0 ? 1 : 0) : deg - 90 * Math.sign(deg)) : deg, r = (a * Math.PI) / 180;
     M = mul(mul(go(g.mid[0] + g.d[0] * st.x + g.v[0] * st.y - Math.sin(r) * h, g.mid[1] + g.d[1] * st.x + g.v[1] * st.y + Math.cos(r) * h), turnAt(a, 0, 0)), M);
   }
   if (b.with) M = mul(partM(film, b.with[0], b.with[1], f), M);
