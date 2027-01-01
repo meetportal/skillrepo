@@ -48,7 +48,7 @@ export const PlainLine: FC<{ film: Film; line: Line; f: number }> = ({ film, lin
   const out = line.out ?? film.frames + 99; if (f < line.at || f >= out + 7) return null;
   const p = linePlace(film, line, f), { signs, k } = setLine(film.look.face, line.text, p.size), how = line.how ?? "set", n = signs.length, pace = Math.min(1, 14 / n);
   const fill = line.ink ?? film.look.text ?? film.look.ink, gone = Math.max(0, f - out + 1) / 7, up = how === "rise" ? (1 - ease("soft", (f - line.at + 1) / 11)) * p.size * 1.5 : 0, down = how === "rise" ? ease("fall", gone) * p.size * 1.5 : 0;
-  const body = signs.map((g, i) => how === "set" && (f < line.at + i * pace || i < n * gone) ? null : <path key={i} d={g.d} transform={`translate(${g.x} 0) scale(${k})`} />);
+  const body = signs.map((g, i) => how === "set" && (f < line.at + i * pace || i >= n * (1 - gone)) ? null : <path key={i} d={g.d} transform={`translate(${g.x} 0) scale(${k})`} />);
   return <svg style={{ position: "absolute", left: p.x - 20, top: p.y - p.size * 1.35, overflow: how === "rise" ? "hidden" : "visible" }} width={p.w + 40} height={p.size * 1.75}><g fill={fill} transform={`translate(20 ${p.size * 1.35 + up - down})`}>{how === "cut" && gone > 0 ? null : body}</g></svg>;
 };
 

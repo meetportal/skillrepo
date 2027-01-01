@@ -178,7 +178,6 @@ export const compile = (film: Film): Compiled => {
     if (v) { const id = v.tiles[Number(nth![2]) - 1]; if (!id) throw new Error(`${what}: "${v.id}" has no letter ${nth![2]}`); return [tracks.get(id)!]; }
     return [tile(s, what)];
   });
-  const end = (t: Track) => { const s = t.segs[t.segs.length - 1]; return s ? s.at + s.len : -1e9; };
   const goal = (t: Track): Cell => { const s = t.segs[t.segs.length - 1]; return s ? s.pts[s.pts.length - 1]! as Cell : FAR; };
   const sorted = (ts: Track[], order: Order | undefined, to: Map<Track, Cell>, what: string) => {
     const a = [...ts]; if (!order) return a;
@@ -190,15 +189,17 @@ export const compile = (film: Film): Compiled => {
   };
   /** How many frames the two lie in one another while both are down. */
   const meet = (a: State[], b: State[]) => { let n = 0; for (let i = 0; i < a.length; i++) { const p = a[i]!, q = b[i]!; if (p.shown && q.shown && p.h < 0.3 && q.h < 0.3 && Math.abs(p.c - q.c) < 0.9 && Math.abs(p.r - q.r) < 0.9) n++; } return n; };
-  const leaveWords = (ts: Track[], f: number, whole?: boolean) => { for (const w of words) if (w.out > f && w.tiles.some((id) => ts.some((t) => t.id === id)) && !(whole && w.tiles.every((id) => ts.some((t) => t.id === id)))) w.out = Math.max(w.in, f); };
+  const leaveWords = (ts: Track[], f: number, whole?: boolean) => { for (const w of words) if (w.out > f && w.tiles.some((id) => ts.some((t) => t.id === id && !(w.in <= f && stateOf(t, f).ch === "_"))) && !(whole && w.tiles.every((id) => ts.some((t) => t.id === id)))) w.out = Math.max(w.in, f); };
   /** Send tiles to cells. The ways are chosen one after the other so that nobody runs through anybody. */
-  const send = (ts: Track[], to: Map<Track, Cell>, e: Time & { way?: Way }, what: string, kind: string, opt: { rot?: (t: Track, i: number) => number; path?: Cell[]; off?: boolean; curve?: Curve }) => {
+  const send = (ts: Track[], to: Map<Track, Cell>, e: Time & { way?: Way }, what: string, kind: string, opt: { rot?: (t: Track, i: number) => number; path?: Cell[]; off?: boolean; curve?: Curve; order?: Order }) => {
     one(e.way, ["auto", "slide", "round", "under", "hop", "arc"], `${what}: way`); one(e.curve, Object.keys(CURVES), `${what}: curve`);
-    const gap = e.gap ?? 2, list = sorted(ts, e.order, to, what); let last = e.at;
+    const gap = e.gap ?? 2, list = sorted(ts, e.order ?? opt.order, to, what); let last = e.at;
     type Plan = { t: Track; i: number; here: State; b: Cell; r1: number; dist: number; mk: (way: Way, late: number) => Seg; seg: Seg };
     const plans: Plan[] = [];
-    list.forEach((t, i) => {
-      const at = e.at + i * gap, here = stateOf(t, at), a: Cell = here.r > -300 ? [here.c, here.r] : FAR, b = to.get(t)!;
+    let i = -1;
+    list.forEach((t) => {
+      const q = to.get(t)!, g0 = goal(t); if (Math.hypot(g0[0] - q[0], g0[1] - q[1]) < 1e-3 && !opt.rot && !opt.path && Math.abs(t.segs[t.segs.length - 1]?.r1 ?? 0) < 1e-3) return;
+      i++; const at = e.at + i * gap, here = stateOf(t, at), a: Cell = here.r > -300 ? [here.c, here.r] : FAR, b = to.get(t)!;
       const r1 = opt.rot ? opt.rot(t, ts.indexOf(t)) : opt.off ? here.rot : 0, dist = Math.hypot(a[0] - b[0], a[1] - b[1]);
       if (dist < 1e-3 && Math.abs(here.rot - r1) < 1e-3) return;
       const mk = (way: Way, late: number): Seg => {
@@ -252,27 +253,37 @@ export const compile = (film: Film): Compiled => {
       const before = e.of ? words.filter((w) => w.id === e.of).pop() : [...words].reverse().find((w) => w.out > e.at); if (e.of && !before) throw new Error(`${what}: of: no word "${e.of}"`);
       const used = new Set<Track>(), pick: (Track | undefined)[] = need.map(() => undefined);
       e.use?.forEach((id) => { const t = tile(id, `${what}: use`), s = stateOf(t, e.at); const i = need.findIndex((q, k) => !pick[k] && q.ch === s.ch); if (i < 0) throw new Error(`${what}: use: "${id}" shows ${s.ch}, which is not needed in "${e.spell}"`); pick[i] = t; used.add(t); });
-      const pairs = need.flatMap((q, i) => pick[i] ? [] : [...tracks.values()].filter((t) => !used.has(t) && stateOf(t, e.at).ch === q.ch).map((t) => { const g = goal(t); return { i, t, d: g[1] < -300 ? 1000 : Math.hypot(g[0] - q.to[0], g[1] - q.to[1]) }; })).sort((a, b) => a.d - b.d || a.i - b.i);
+      // letters of other words that still stand are taken last: a word is never robbed by accident
+      const held = new Set(words.filter((w) => w !== before && w.out > e.at && (e.id ?? e.spell) !== w.id).flatMap((w) => w.tiles).filter((id) => !before?.tiles.includes(id)));
+      // a word with the id of an earlier one comes back with the same tiles
+      const old = [...words].reverse().find((w) => w.id === (e.id ?? e.spell));
+      const pairs = need.flatMap((q, i) => pick[i] ? [] : [...tracks.values()].filter((t) => !used.has(t) && stateOf(t, e.at).ch === q.ch).map((t) => { const g = goal(t); return { i, t, d: (old?.tiles.includes(t.id) ? -5000 + 20 * Math.abs(old.tiles.indexOf(t.id) - i) : 0) + (held.has(t.id) ? 2000 : 0) + (g[1] < -300 ? 1000 : Math.hypot(g[0] - q.to[0], g[1] - q.to[1])) }; })).sort((a, b) => a.d - b.d || a.i - b.i);
       for (const p of pairs) if (!pick[p.i] && !used.has(p.t)) { pick[p.i] = p.t; used.add(p.t); }
       need.forEach((q, i) => { if (!pick[i]) throw new Error(`${what}: no tile left that shows "${q.ch}" for "${e.spell}"; the set is "${film.set}"`); });
       const ts = pick as Track[], to = new Map(ts.map((t, i) => [t, need[i]!.to]));
-      for (const t of ts) if (goal(t)[1] < -300) {
+      const all = [...to.values()], rs = all.map((q) => q[1]), cs = all.map((q) => q[0]), tight = (e.gap ?? 2) === 0;
+      const block = (edge: Edge, q: Cell): Cell => edge === "above" ? [0, q[1] - Math.max(...rs)] : edge === "below" ? [0, q[1] - Math.min(...rs)] : !tight ? [0, 0] : edge === "left" ? [q[0] - Math.max(...cs), 0] : [q[0] - Math.min(...cs), 0];
+      const gone = (t: Track) => e.from && t.segs[t.segs.length - 1]?.kind === "out";
+      for (const t of ts) if (goal(t)[1] < -300 || gone(t)) {
+        const fresh = goal(t)[1] < -300;
         if (!e.from) throw new Error(`${what}: tile "${t.id}" is not on the ground yet: give from: "left" "right" "above" or "below"`);
-        const i = ts.indexOf(t), a = edgeCell(film, e.at + i * (e.gap ?? 2), e.from, ...to.get(t)!); if (e.look) t.look = e.look;
-        t.segs.push({ at: -9999, len: 0, pts: [a, a], cum: [0, 0], r0: 0, r1: 0, curve: "cut", way: "slide", kind: "wait", quiet: true });
+        const q = to.get(t)!, i = ts.indexOf(t), a = edgeCell(film, e.at + i * (e.gap ?? 2), e.from, ...q);
+        // what comes together keeps its shape on the way in
+        a[0] += block(e.from, q)[0]; a[1] += block(e.from, q)[1]; if (e.look) { if (fresh) t.look = e.look; else t.tints.push({ at: e.at - 1, len: 0, look: e.look }); }
+        t.segs.push({ at: fresh ? -9999 : e.at - 1, len: 0, pts: [a, a], cum: [0, 0], r0: 0, r1: 0, curve: "cut", way: "slide", kind: "wait", quiet: true });
       }
       const left = before?.tiles.map((id) => tracks.get(id)!).filter((t) => !used.has(t)) ?? [];
-      leaveWords(ts.filter((t) => { const g = goal(t), q = to.get(t)!; return Math.hypot(g[0] - q[0], g[1] - q[1]) > 1e-3; }), e.at); if (before && left.length) leaveWords(left, e.at);
+      leaveWords(ts.filter((t) => { const g = goal(t), q = to.get(t)!; return Math.hypot(g[0] - q[0], g[1] - q[1]) > 1e-3; }), e.at); if (left.length && e.rest && e.rest !== "stay") leaveWords(left, e.at);
       if (left.length && e.rest && e.rest !== "stay") { const edge = e.rest; send(left, new Map(left.map((t) => [t, edgeCell(film, e.at, edge, ...goal(t))])), { at: e.at, gap: 1, len: 12, quiet: e.quiet }, what, "out", { off: true, curve: "fall" }); }
       for (const t of ts) t.lying.push([e.at, false]);
-      const last = send(ts, to, e, what, kind, {});
+      const last = send(ts, to, e, what, kind, { order: e.from === "left" ? "right" : e.from === "right" ? "left" : undefined });
       const say = rows.map((r) => r.trim()).join(" ").replace(/_/g, "").replace(/\s+/g, " ").trim();
       words.push({ id: e.id ?? e.spell, say, tiles: ts.map((t) => t.id), in: last, out: film.frames, kind: "spell" });
     } else if ("move" in e) {
       const ts = group(e.move, what); if ([e.by, e.to, e.path].filter(Boolean).length > 1 || (!e.by && !e.to && !e.path && e.rot === undefined)) throw new Error(`${what}: needs one of by: [columns, rows], to: [column, row] (place of the first tile), path: [[c, r], ...], or rot`);
       const o = goal(ts[0]!), p = e.path?.[e.path.length - 1], by: Cell = e.by ?? (e.to ? [e.to[0] - o[0], e.to[1] - o[1]] : p ? [p[0] - o[0], p[1] - o[1]] : [0, 0]);
       if (e.path && ts.length > 1) throw new Error(`${what}: path is for one tile`);
-      const own = e.rot; leaveWords(ts, e.at, true);
+      const own = e.rot; leaveWords(ts, e.at, true); if (own !== undefined) for (const t of ts) t.lying.push([e.at, Math.abs(own) > 3]);
       for (const t of ts) if (goal(t)[1] < -300) throw new Error(`${what}: tile "${t.id}" is not on the ground yet, bring it with spell and from`);
       send(ts, new Map(ts.map((t) => [t, [goal(t)[0] + by[0], goal(t)[1] + by[1]] as Cell])), { gap: 0, way: ts.length > 1 ? "slide" : "auto", ...e }, what, kind, { path: e.path, rot: own === undefined ? undefined : () => own, curve: ts.length > 1 ? "glide" : undefined });
     } else if ("swap" in e) {

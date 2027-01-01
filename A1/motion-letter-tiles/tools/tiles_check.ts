@@ -51,7 +51,7 @@ if (film.reads) { let k = 0; for (const want of film.reads) { const i = rests.fi
 type Text = { say: string; in: number; out: number; box: number[]; size: number; last?: number; set?: boolean };
 const texts: Text[] = [];
 for (const w of words) {
-  if (!w.say || w.out <= 0) continue;
+  if (!/\p{L}/u.test(w.say) || w.out <= 0) continue;
   let best: Text | undefined; const from = Math.max(0, w.in);
   for (let f = from; f < w.out; f++) {
     const z = stepOf(film) * cameraAt(film, f).zoom, cap = z * (look.letter ?? 0.56), half = look.tile === "none" ? cap / 2 : z / 2;
@@ -66,7 +66,7 @@ for (const w of words) {
 }
 for (const l of film.lines ?? []) { const f = Math.min(film.frames - 1, l.at + 14), p = linePlace(film, l, f); texts.push({ say: l.text, in: l.at, out: Math.min(film.frames, l.out ?? film.frames), box: join([p.x, p.y - p.size, p.x + p.w, p.y]), size: Math.round(p.size), ...(l.last !== undefined ? { last: l.last } : {}), ...(l.set ? { set: true } : {}) });
   const c = ratio(l.ink ?? look.text ?? look.ink, look.ground); if (c < (p.size < 60 ? 4.5 : 3)) fault.push(`line "${l.text}" has a contrast of ${c.toFixed(1)} on the ground`);
-  for (let g = Math.max(0, l.at + 8); g < Math.min(film.frames, l.out ?? film.frames); g += 3) { const q = linePlace(film, l, g), z = stepOf(film) * cameraAt(film, g).zoom * 0.47, hit = all[g]!.find((s) => { if (!s.shown) return false; const [x, y] = toScreen(film, g, s.c, s.r); return x + z > q.x && x - z < q.x + q.w && y + z > q.y - q.size && y - z < q.y; }); if (hit) { fault.push(`tile ${hit.id} lies on the line "${l.text}" at ${g}`); break; } } }
+  for (let g = Math.max(0, l.at + 8); g < Math.min(film.frames, l.out ?? film.frames); g += 3) { const q = linePlace(film, l, g), z = stepOf(film) * cameraAt(film, g).zoom * 0.47, hit = all[g]!.find((s) => { if (!s.shown || s.h > 0.2 || s.moving) return false; const [x, y] = toScreen(film, g, s.c, s.r); return x + z > q.x && x - z < q.x + q.w && y + z > q.y - q.size && y - z < q.y; }); if (hit) { fault.push(`tile ${hit.id} lies on the line "${l.text}" at ${g}`); break; } } }
 texts.sort((a, b) => a.in - b.in);
 if (look.tile !== "none") for (const ch of new Set(all.flatMap((q) => q.map((s) => s.ch)))) if (ch !== "_" && letterPath(look.face, ch, look.letter ?? 0.56).w > 0.84) note.push(`"${ch}" is ${Math.round(100 * letterPath(look.face, ch, look.letter ?? 0.56).w)} % as wide as its tile: lower look.letter`);
 
