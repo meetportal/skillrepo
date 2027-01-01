@@ -1,6 +1,6 @@
 # motion-turning-tiles: done
 
-**Holds**: `SKILL.md`; kit `studio/src/v4/kits/turning-tiles/` (22 kinds of tile, letters A to Z, eight figures, seven things tiles do, runners that wait, queue and are carried, words on tiles, camera); starter; gallery; `tile_check` and the sound made from the picture; films 290 (English) and 291 (Hinglish) with sources, sheets, cut lists.
+**Holds**: `SKILL.md`; kit `studio/src/v4/kits/turning-tiles/` (26 kinds of tile, seven of them only parts of letters, letters A to Z, eight figures, seven things tiles do, runners that wait, queue and are carried, words on tiles, camera); starter; gallery; `tile_check` and the sound made from the picture; films 290 (English) and 291 (Hinglish) with sources, sheets, cut lists.
 
 **Tested**
 - From a clean copy of the folder alone: install, type check, `new_reel.py`, stills, `tile_check`, `flow_check`, sound, a draft and a final render of 24 frames, `flashes`, `dropouts`: all pass.
