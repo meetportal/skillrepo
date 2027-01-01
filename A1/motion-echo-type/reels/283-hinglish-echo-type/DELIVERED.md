@@ -14,4 +14,3 @@ Weak:
 - The brand scene is still a name with two lines; the joke under it carries it. "free mein start karo" gives way to "paise tab, jab kaam kare", so the last picture holds only the second.
 - The flattening rows of the last half second lie below y 1340, where the app covers them.
 
-New kit parts: see `ENGINE-ISSUES.md`.

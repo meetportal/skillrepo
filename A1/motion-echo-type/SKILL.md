@@ -7,7 +7,7 @@ description: Make a brand film (1080x1920, 30 fps, 18 to 28 s) in Remotion in wh
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, word times, notes, sheets and code are.
 
-Example: `reels/282-english-echo-type` (a crowd of BOARDING pressed flat against ONE DOMAIN; RE: with its echoes as the only crowd anybody wants; at the end the crowd opens, row after row, for the one that was stuck). Starter: `studio/src/v4/starter-echo-type/` (five more minutes, 19 s). Kit: `studio/src/v4/kits/echo-type/`; every law and face on three sheets: `gallery.ts` (Commands).
+Examples: `reels/282-english-echo-type` (a crowd of BOARDING pressed flat against ONE DOMAIN; RE: with its echoes as the only crowd anybody wants; at the end the crowd opens, row after row, for the one that was stuck), `reels/283-hinglish-echo-type` (`pip` and all its echoes behind it; they lie down and wait, a few get up each day; one comes back, and the next row is no echo: "haan."). Starter: `studio/src/v4/starter-echo-type/` (five more minutes, 19 s). Kit: `studio/src/v4/kits/echo-type/`; every law and face on three sheets: `gallery.ts` (Commands).
 
 ## When to use, and when not
 
@@ -92,6 +92,8 @@ Use each once. The signature needs one of the first six.
 | Let through | somebody runs this | 9 a gate | in a crowd with one free slot: `odd` `high: 0`, then `y` one slot down with `curve: "cut"`, then `high: 1`, while a second stack moves up one slot |
 | Lands on a pile | arrived | 4 down, 12 back | key `y` of the pile + 16, then back with `hand` |
 | It was them all the time | a small label gets its real size | 9 | label to `rows: 0`, its words as two stacks of `width: 940`, the hero flat under them |
+| They were there all the time | you are not alone | 30 | a wall (`across`) hidden outside the frame, `camera` zoom 1 to 0.3, labels `fixed: true` |
+| Word along a way | this way | 12 | `rot: -90`, `dir: "both"`; `step` is then the distance of the columns |
 | Rides home on the echoes | look how many | 30 | `camera` along the stack while `rows` opens |
 | Wall | everywhere | rest | `across: { gap: 44, shift: 130 }` |
 | One place in the wall | there | 1, or 9 with a new word | `odd: [{ row: 5, col: 0, at, ink: "accent" }]`, `change: [{ row: 5, col: 0, at, say: "HA", how: "push" }]` |
@@ -104,7 +106,7 @@ Use each once. The signature needs one of the first six.
 | Hollow echoes | only the first is real | rest | `outline: 5` (row 0 stays solid) |
 | Tight echoes | in a hurry, stammering | 10 | `step: 0.45, edge: 9` |
 
-Taken by the example films, do not repeat as a signature: a crowd pressed flat against a label, a row let through between the rows of a name, RE: as wide as the frame with its echoes (282). Taken palettes: warm sand, ink blue, orange (282); peach, wine, rust (starter). From the references, never rebuild: white capitals on black whose columns open one after another like a wave; one brand word in rows with a black and white bar running over it; a word with coloured mirrored trails; a cookie shaped sign that becomes stripes.
+Taken by the example films, do not repeat as a signature: a crowd pressed flat against a label, a row let through between the rows of a name, RE: as wide as the frame with its echoes (282); a crowd that was there all the time when the camera pulls back, three upright ways with a word along each, sleepers that get up, "haan." as the row that is no echo (283). Taken palettes: warm sand, ink blue, orange (282); bright yellow, black, white (283); peach, wine, rust (starter). From the references, never rebuild: white capitals on black whose columns open one after another like a wave; one brand word in rows with a black and white bar running over it; a word with coloured mirrored trails; a cookie shaped sign that becomes stripes.
 
 ## Six structures
 
@@ -112,7 +114,7 @@ Taken by the example films, do not repeat as a signature: a crowd pressed flat a
 2. **Louder.** The same word four times, each time more rows. Then the answer, one row, small.
 3. **The one that stays.** A wall runs; one row stops. The rest of the film belongs to it.
 4. **Rumour.** One row changes its word, the news runs through all; at the end it comes back wrong.
-5. **Dying away.** A word with many echoes, with fewer, with none. Silence. Another voice answers.
+5. **Dying away.** A word with many echoes, with fewer, with none. Silence. Another voice answers (283).
 6. **Roll call.** Row after row arrives with the same word; one place stays empty until the last second.
 
 ## Colour, type, sound
@@ -131,10 +133,10 @@ Put a track with word times into `studio/public/vo/<id>/` (`vo.wav`, `words.json
 1. One word per line of copy, its reason, its law. The hero row. The end. Then the voice cut and the word starts.
 2. `new_reel.py`, write the stacks, `echo_check`, 40 small stills on one sheet. Here the film is decided: look for two crowds in a row, for empty halves, for a hero that gets lost.
 3. Four stills at full size: first second, turn, signature, end. Would you hang them up?
-4. Draft with sound, sheet of 6 frames a second, a fresh critic with stills and the rules above. Expect two or three rounds.
+4. Draft with sound, sheet of 6 frames a second, a fresh critic with stills and the rules above. Expect two or three rounds; both examples stood at about 8 after them, not higher.
 5. Final, checks on the finished file, both copies.
 
-Honest times on 4 cores without a graphics card: check 1 s, 40 stills 20 s, a draft of 28 s film with sound 30 s, final with both copies 2 to 3 minutes. A film one to two hours, most of it words and order.
+Honest times on 4 cores without a graphics card: check 1 s, 40 stills 20 s, a draft of 28 s film with sound 30 s, final with both copies 1 to 2 minutes. A film one to two hours, most of it words and order.
 
 ## Commands
 
@@ -192,7 +194,7 @@ World pixels, y down, the first picture is 0 to 1080 by 0 to 1920. A later place
 - **path**: `[[x, y], ...]` a smooth way for row 0; key `go` 0 to 1 sends it, `lag` lets the others follow, `lean: true` turns with the way. `x` and `y` are then not used but must be there.
 - **across**: `{ gap, shift, alternate }` repeats each row from side to side; col 0 of row 0 stands on `x`, of row n `n * shift` further right; slide with key `run`.
 - **Waiting rows**: `lie: [share of their height, px of air]`, `awake` how many from row 0 on stand upright. `hold: "last"`: `y` is the place of the last row, the stack grows away from its foot (upright, row 0 stands at y - (rows - 1) * step * size).
-- `fixed: true` the stack stays on the screen while the camera moves; `behind: true` it is drawn under the blocks.
+- `fixed: true` the stack stays on the screen while the camera moves; `behind: true` it is drawn under all blocks, `behind: "bar"` only under the block `bar` and those after it in the list.
 - **blocks** (on the film): `[{ id: "floor", ink: "ink", y0: 1200, keys: [{ at: 20, len: 14, y0: 900 }] }]` flat fields with edges `x0 y0 x1 y1` on the screen: floor, door, shutter; also `at`, `out` (take it out when the ground has its colour). `ink: "ink"` turns with `grounds`, a hex colour does not. A word on a block that moves is a `fixed` stack with the same keys on `y`. `fade` goes towards the ground, not towards a block. A block hides what comes to it, a `gate` presses it: use one of them, not both on one edge.
 - **Curves**: `even glide soft hand fall cut`. Keys and odd rows take `soft` if you say nothing, the camera `glide`.
 - **Helpers**: `sizeFor("BOARDING", 940)` size at which it is 940 wide, `widthOf("NO.", 300)`, `loud([[frame, rows], ...])` and `pushed(y, size, step, [frames])` (`y` where it starts, each frame one step up) give `keys`, `centred(820, size, rows, 1.2)` the `y` of row 0 so that the block stands round 820. Both first ones take a face as third value.
