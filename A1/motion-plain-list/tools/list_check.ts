@@ -46,14 +46,21 @@ for (const r of rows) {
     if (still && rest > 8 && bad(b) < bad(run.box) + 0.01) run.box = b.map(Math.round);
     run.size = Math.max(run.size, Math.round(q.size));
   }
-  if (r.seen < 1e9 && r.says.some((q) => q.say) && !rows.some((q) => q !== r && q.says[0]!.say === r.says[0]!.say) && !texts.some((t) => r.says.some((q) => q.say.replace(/\|/g, "") === t.say))) { const b = bs.find((q) => q && q[2] > 1080) ?? bs.find(Boolean); fault.push(`"${r.says.find((q) => q.say)!.say}" is never whole in the frame${b ? `: it reaches from x ${Math.round(b[0])} to ${Math.round(b[2])}, y ${Math.round(b[1])} to ${Math.round(b[3])}` : ""}`); }
+  // every wording of a row has to stand whole in the frame once, also one that comes by rename or as a poster
+  r.says.forEach((q, n) => {
+    const say = q.say.replace(/\|/g, ""), to = Math.min(film.frames, r.says[n + 1]?.at ?? r.gone); if (!say || r.data.set || texts.some((t) => t.say === say)) return;
+    const poor = F.filter((f) => f >= q.at + 2 && f < to).map((f) => [f, bs[f], bs[f - 1]] as const).filter(([, b, p]) => b && p && Math.hypot(b[0] - p[0], b[1] - p[1]) < 9 && b[2] > 0 && b[0] < 1080 && b[3] > 0 && b[1] < 1920);
+    if (poor.length > 11) { const b = poor[poor.length >> 1]![1]!; fault.push(`"${say}" is never whole in the frame: at ${poor[poor.length >> 1]![0]} it reaches from x ${Math.round(b[0])} to ${Math.round(b[2])}, y ${Math.round(b[1])} to ${Math.round(b[3])}`); }
+  });
   for (const a of r.aside) { const b = asideBox(r, Math.min(film.frames - 1, a.in + 14), sc, a); texts.push({ say: a.say, in: a.in + 8, out: Math.min(a.out, r.gone, film.frames), box: b.box.map(Math.round), size: Math.round(b.s), ...(a.set ? { set: true } : {}) }); }
 }
 // words of a sentence made from several rows
 for (const e of film.events) if ("sentence" in e) { const ws = e.sentence.map((q) => { const [id, n] = q.split(":"); const r = sc.rows.get(id!)!; return r.words.filter((w) => w.fixed)[0] && r.words.filter((w) => w.fixed).find((w, i, all) => all.length === 1 || i === Number(n ?? 0)); }).filter(Boolean), xs = ws.map((w) => [w!.fixed!.x + w!.word.x0 * e.size, w!.fixed!.y - sc.cap * e.size, w!.fixed!.x + w!.word.x1 * e.size, w!.fixed!.y + 0.2 * e.size]); texts.push({ say: ws.map((w) => w!.word.text).join(" "), in: e.at + 6 + (e.len ?? 24) + ws.length * (e.every ?? 2), out: film.frames, size: e.size, box: [Math.min(...xs.map((x) => x[0]!)), Math.min(...xs.map((x) => x[1]!)), Math.max(...xs.map((x) => x[2]!)), Math.max(...xs.map((x) => x[3]!))].map(Math.round) }); }
 texts.sort((a, b) => a.in - b.in);
-// the same words seen again after a move are not read again: only the longest stay counts
-const kept = texts.filter((t) => t.out - t.in > 7).filter((t) => !texts.some((q) => q !== t && q.say === t.say && q.out - q.in > t.out - t.in) || t.out - t.in >= 10 + 6 * t.say.split(/\s+/).length);
+const needs = (t: Text) => 10 + 6 * t.say.split(/\s+/).length, safe = (t: Text) => t.box[0]! >= 70 && t.box[2]! <= 1010 && t.box[1]! >= 270 && t.box[3]! <= 1300;
+// words that could be read once, in full and in the right place, may pass by again anywhere
+const kept = texts.filter((t) => t.out - t.in > 7).filter((t) => t.set || !texts.some((q) => q !== t && q.say === t.say && safe(q) && q.out - q.in >= needs(q) && (!safe(t) || t.out - t.in < needs(t)))).filter((t) => t.out - t.in >= needs(t) || !texts.some((q) => q !== t && q.say === t.say && q.out - q.in > t.out - t.in));
+for (const t of kept) if (!t.set && (t.box[0]! < 70 || t.box[2]! > 1010 || t.box[1]! < 270 || t.box[3]! > 1300)) fault.push(`"${t.say}" (from ${t.in}) leaves the safe area: x ${t.box[0]} to ${t.box[2]}, y ${t.box[1]} to ${t.box[3]}; allowed are x 70 to 1010 and y 270 to 1300. Smaller, shorter, or set: true on a row nobody has to read`);
 // 2. rows on each other, and contrast
 for (let i = 0; i < rows.length; i++) for (let j = i + 1; j < rows.length; j++) {
   const a = boxes.get(rows[i]!.id)!, b = boxes.get(rows[j]!.id)!; let n = 0, first = 0;
@@ -65,7 +72,7 @@ for (const r of rows) { let n = 0, first = 0, worst = 9, dim = 0; for (const f o
 const seenFor = (id: string, f: number) => { let n = 0; for (let k = f - 1; k >= 0 && boxes.get(id)![k]; k--) n++; return n; };
 for (const s of sc.spans) {
   if (["tick", "strike", "refuse", "move", "drop", "rename"].includes(s.what) && s.f > 0) { const n = seenFor(s.row, s.f), words = sc.rows.get(s.row)!.says.filter((q) => s.f >= q.at).pop()!.say.split(/\s+/).length; const told = rows.some((q) => q.id !== s.row && q.seen < s.f && q.data.say === sc.rows.get(s.row)!.data.say); if (!told && sc.rows.get(s.row)!.words.length && sc.rows.get(s.row)!.says.filter((q) => s.f >= q.at).pop()!.say && n < 3 + 3 * words && n < s.f) note.push(`${s.what} on "${s.row}" at ${s.f}: the row stood only ${n} frames before, nobody has read it yet (3 and 3 a word)`); }
-  if (s.what === "move") { const r = sc.rows.get(s.row)!, way = Math.abs(r.y.at(s.end) - r.y.at(s.f)), step = Math.exp(r.size.at(s.f)) * 1.3, k = Math.round(way / step); if (s.end - s.f < 10 + 3 * k) fault.push(`move of "${s.row}" at ${s.f}: passes ${k} rows in ${s.end - s.f} frames, needs ${10 + 3 * k} or nobody sees who passes whom`); }
+  if (s.what === "move") { if (s.far && s.end - s.f < 12) fault.push(`move of "${s.row}" at ${s.f} into another list: needs 12 frames`); const r = sc.rows.get(s.row)!, way = Math.abs(r.y.at(s.end) - r.y.at(s.f)), step = Math.exp(r.size.at(s.f)) * 1.3, k = Math.round(way / step); if (!s.far && s.end - s.f < 10 + 3 * k) fault.push(`move of "${s.row}" at ${s.f}: passes ${k} rows in ${s.end - s.f} frames, needs ${10 + 3 * k} or nobody sees who passes whom`); }
 }
 const moves = sc.spans.filter((s) => s.what === "move"); moves.forEach((a, i) => moves.slice(i + 1).forEach((b) => { if (b.f < a.end && a.f < b.end) note.push(`"${a.row}" and "${b.row}" change places at the same time (${b.f}): the eye follows one`); }));
 if (!sc.spans.some((s) => ["move", "strike", "refuse", "drop", "rename", "gap", "sentence", "fold"].includes(s.what))) note.push("rows are only added and ticked: what does the order mean? Move, strike, refuse, rename or postpone one");

@@ -7,7 +7,6 @@ export * from "./film";
 export { addFace, fit, widthOf } from "./type";
 export { contrast } from "./ease";
 
-const DIP = 0.3, TOP = 1.0;   // the line a word rolls in, in sizes below and above the base line
 const TICK: [number, number][] = [[-0.2, 0.0], [-0.055, 0.15], [0.3, -0.3]];
 const partial = (p: [number, number][], t: number) => {
   const seg = p.slice(1).map((q, i) => Math.hypot(q[0] - p[i]![0], q[1] - p[i]![1])), all = seg.reduce((a, b) => a + b, 0);
@@ -32,6 +31,8 @@ const Mark: FC<{ sc: Scene; r: Row; f: number; x: number; y: number; size: numbe
 const RowView: FC<{ sc: Scene; r: Row; f: number; p: Palette; id: string }> = ({ sc, r, f, p, id }) => {
   const q = rowAt(sc, r, f); if (!q.seen || q.open < 0.004) return null;
   const color = inkOf(sc, r, f, p), halo = r.front.some(([a, b]) => f >= a && f < b) || (f > r.seen && sc.film.lists.some((l) => l.front && l.id === r.list)), name = (c: string | undefined) => (c === undefined || c === "accent" ? p.accent : c === "ink" ? p.ink : c);
+  // the line a word rolls in, in sizes below and above the base line: in a row of several lines just as high as the lines are apart
+  const many = q.words.some((w) => Math.abs(w.y - q.y) > 2), DIP = many ? 0.22 : 0.25, TOP = many ? 0.76 : 0.82;
   const words: ReactNode[] = [], clips: ReactNode[] = [];
   q.words.forEach((w, i) => {
     const s = w.size, rolls = w.roll > 0.002 || w.up > 0.002, dy = (w.roll * (TOP + DIP) - w.up * (TOP + DIP)) * s;

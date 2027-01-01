@@ -55,7 +55,7 @@ export type Row = {
 type ListRun = { id: string; x: number; y: number; size: number; lead: number; order: string[]; base: number };
 export type Palette = { ground: string; ink: string; dim: string; accent: string; at: number; len: number; from?: string };
 export type Contact = { f: number; what: string; snd: Snd | false };
-export type Scene = { film: Film; style: Style; cap: number; xh: number; rows: Map<string, Row>; palettes: Palette[]; pointer: { at: number; len: number; row: string | null }[]; contacts: Contact[]; spans: { f: number; end: number; what: string; row: string }[]; hang: number; pen: number };
+export type Scene = { film: Film; style: Style; cap: number; xh: number; rows: Map<string, Row>; palettes: Palette[]; pointer: { at: number; len: number; row: string | null }[]; contacts: Contact[]; spans: { f: number; end: number; what: string; row: string; /** went into another list */ far?: boolean }[]; hang: number; pen: number };
 
 const list = (v: Ids) => (Array.isArray(v) ? v : [v]);
 export const VERBS = ["add", "tick", "untick", "refuse", "strike", "unstrike", "move", "gap", "drop", "out", "rename", "indent", "fold", "open", "dim", "light", "only", "tint", "resize", "grow", "back", "mark", "unmark", "remark", "hole", "place", "sentence", "aside", "hush", "flood"] as const;
@@ -85,8 +85,8 @@ export const build = (film: Film): Scene => {
     const bare = (q: string) => q.replace(/[ |]/g, ""), live = r.words.filter((w) => w.out === FAR), say = r.says[r.says.length - 1]!.say, own = r.data.lines, parts = lines ?? (own && bare(own.join("")) === bare(say) ? own : [say]);
     if (bare(parts.join("")) !== bare(say)) throw new Error(`event at ${at}: lines ${JSON.stringify(parts)} do not spell the row "${r.id}", which says "${say}"`);
     let n = 0; const fewer = parts.length - 1 < r.wrapAt.length; r.wrapAt = [];
-    // a word that changes its line goes round the others: back into one line first sideways, then up; into more lines first down, then sideways
-    const [xa, xl, ya, yl] = fewer ? [0.25, 0.5, 0.45, 0.55] : [0.3, 0.7, 0, 0.62];
+    // a word that changes its line goes round the others: back into one line first sideways, then up; into more lines at once, before the size has grown
+    const [xa, xl, ya, yl] = fewer ? [0.25, 0.5, 0.45, 0.55] : [0.05, 0.5, 0, 0.5];
     parts.forEach((t, k) => { if (k) r.wrapAt.push(n); for (const w of line(t, styleIn(r.data))) { const q = live[n++]!; if (at <= -FAR) { q.x = new Track(w.x); q.y = new Track(k * LINE); } else { q.x.to(w.x, at + len * xa, len * xl, curve); q.y.to(k * LINE, at + len * ya, len * yl, curve); } } });
   };
   for (const d of film.rows) {
@@ -161,8 +161,8 @@ export const build = (film: Film): Scene => {
       if (e.to && e.to !== l.id) {
         const t = lists.get(e.to); if (!t) throw new Error(`event at ${e.at}: no list "${e.to}"; there are: ${[...lists.keys()].join(", ")}`);
         t.order.splice(spotIn(t, e, e.at, t.order.length), 0, r.id); r.list = t.id; r.gap = 0; r.ratio = (r.data.size ?? t.base) / t.base;
-        r.push.to(0, e.at, len, e.curve ?? "glide"); settle(l, e.at + 4, 14, "soft"); settle(t, e.at, len, e.curve ?? "glide"); r.front.push([e.at, e.at + len + 2]);
-        spans.push({ f: e.at, end: e.at + len, what: verb, row: r.id }); tell(e.at + len * 0.72, `move ${r.id}`, e, { s: "tom", note: "D3", db: -22 }); continue;
+        r.push.to(0, e.at, len, e.curve ?? "glide"); settle(l, e.at + 4, 14, "soft"); settle(t, e.at, len, e.curve ?? "glide"); r.front.push([e.at, e.at + len + 2]); r.plate.push([e.at, e.at + len + 2]); r.side.push({ at: e.at, len, by: e.swing ?? 0.34 });
+        spans.push({ f: e.at, end: e.at + len, what: verb, row: r.id, far: true }); tell(e.at + len * 0.72, `move ${r.id}`, e, { s: "tom", note: "D3", db: -22 }); continue;
       }
       const spot = spotIn(l, e, e.at, was); if (spot === was) throw new Error(`event at ${e.at}: "${r.id}" already stands there`);
       const y0 = r.y.last; l.order.splice(spot, 0, r.id);
@@ -174,7 +174,8 @@ export const build = (film: Film): Scene => {
     }
     else if ("gap" in e) { const r = here(e.gap, e.at); r.gap = e.by; settle(lists.get(r.list!)!, e.at, len, e.curve ?? "glide"); spans.push({ f: e.at, end: e.at + len, what: verb, row: r.id }); tell(e.at + len * 0.6, `gap ${r.id}`, e, { s: "land", note: "D3", db: -25 }); }
     else if ("drop" in e || "out" in e) {
-      const ids = list("drop" in e ? e.drop : e.out), ls = new Set<ListRun>();
+      const ids = [...list("drop" in e ? e.drop : e.out)], ls = new Set<ListRun>();
+      if ("drop" in e) ids.sort((a, b) => here(b, e.at).y.last - here(a, e.at).y.last);   // the lowest lets go first, or they fall through each other
       ids.forEach((id, k) => {
         const r = here(id, T(k)), at = T(k), l = lists.get(r.list!)!; ls.add(l);
         const now = r.y.last + r.push.last, size = Math.exp(r.size.last);
@@ -217,7 +218,7 @@ export const build = (film: Film): Scene => {
     else if ("flood" in e) { const p = palettes[palettes.length - 1]!; if (e.from && !["below", "above"].includes(e.from)) here(e.from, e.at); palettes.push({ ground: e.flood, ink: e.ink ?? p.ink, dim: e.dim ?? p.dim, accent: e.accent ?? p.accent, at: e.at, len: e.from ? len : 0, from: e.from }); spans.push({ f: e.at, end: e.at + len, what: verb, row: e.from ?? "" }); tell(e.at + 1, "flood", e, { s: "deep", note: "D2", db: -17 }); }
     else if ("dim" in e || "light" in e || "only" in e) { const ids = list("dim" in e ? e.dim as Ids : "light" in e ? e.light : e.only); ids.forEach((id, k) => here(id, e.at).lit.to("dim" in e ? 0 : 1, T(k), len, "even")); if ("only" in e) for (const r of rows.values()) if (r.seen <= e.at && r.gone > e.at && !ids.includes(r.id)) r.lit.to(0, e.at, len, "even"); }
     else if ("resize" in e) list(e.resize).forEach((id, k) => { const r = here(id, T(k)), l = lists.get(r.list!)!; r.ratio = e.size / l.size; settle(l, T(k), len, e.curve ?? "glide"); spans.push({ f: T(k), end: T(k) + len, what: verb, row: id }); });
-    else if ("tint" in e) list(e.tint).forEach((id, k) => { const [rid, n] = id.split(":"); if (n !== undefined) { const r = here(rid!, T(k)), w = r.words.filter(alive)[Number(n)]; if (!w) throw new Error(`event at ${e.at}: "${id}" is row:word, and words are counted from 0`); const t = (w.tints ??= []), q = t[t.length - 1]; t.push({ at: T(k), len, from: q ? q.to : "ink", to: e.color }); return; } const r = here(id, T(k)), q = r.tints[r.tints.length - 1]; r.tints.push({ at: T(k), len, from: q ? q.to : "ink", to: e.color }); });
+    else if ("tint" in e) list(e.tint).forEach((id, k) => { spans.push({ f: T(k), end: T(k) + len, what: verb, row: id.split(":")[0]! }); if (!k && len > 1) tell(T(k), `tint ${id}`, e, { s: "click", db: -32 }); const [rid, n] = id.split(":"); if (n !== undefined) { const r = here(rid!, T(k)), w = r.words.filter(alive)[Number(n)]; if (!w) throw new Error(`event at ${e.at}: "${id}" is row:word, and words are counted from 0`); const t = (w.tints ??= []), q = t[t.length - 1]; t.push({ at: T(k), len, from: q ? q.to : "ink", to: e.color }); return; } const r = here(id, T(k)), q = r.tints[r.tints.length - 1]; r.tints.push({ at: T(k), len, from: q ? q.to : "ink", to: e.color }); });
     else if ("grow" in e) {
       const r = here(e.grow, e.at), curve = e.curve ?? "glide"; const y = r.y.last + r.push.last; r.poster = true;
       r.x.to(e.x, e.at, len, curve); r.y.to(e.y, e.at, len, curve); r.push.to(0, e.at, len, curve); r.size.to(Math.log(e.size), e.at, len, curve); if (e.bare) r.markOn.to(0, e.at, 8, "soft"); else r.markOn.to(1, e.at, 10, "soft");
