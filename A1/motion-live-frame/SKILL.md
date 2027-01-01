@@ -7,7 +7,7 @@ description: Make a brand film (1080x1920, 30 fps, 18 to 28 s) in Remotion in wh
 
 > This folder is complete: every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, word times, notes, sheets and code are.
 
-Examples: `reels/302-english-live-frame` (a trailer voice and a very serious letterbox, for an email; the sunrise is the dot of an i). Starter: `studio/src/v4/starter-live-frame/` (a museum is open late, 18 s, no voice). Kit: `studio/src/v4/kits/live-frame/`; every form, ratio, split and push on three stills: `gallery.ts` (Commands).
+Examples: `reels/302-english-live-frame` (a trailer voice and a very serious letterbox, for an email; the sunrise is the dot of an i), `reels/303-hinglish-live-frame` (the frame is a domain with a belly: fed a little it hops, fed everything it bursts). Starter: `studio/src/v4/starter-live-frame/` (a museum is open late, 18 s, no voice). Kit: `studio/src/v4/kits/live-frame/`; every form, ratio, split and push on three stills: `gallery.ts` (Commands).
 
 ## When to use, and when not
 
@@ -39,7 +39,7 @@ Examples: `reels/302-english-live-frame` (a trailer voice and a very serious let
 
 ## Type, colour
 
-- One face for all. Its dots must be round and its forms good at any size, because they are also landscape: a display serif with contrast (Gloock) gives cliffs and dunes, a round heavy sans (Urbanist) gives blocks and discs. Look at "i n r a g" at 3000 px before you choose. A new one: `make_face.py`.
+- One face for all. Its dots must be round and its forms good at any size, because they are also landscape: a display serif with contrast (Gloock) gives cliffs and dunes, a round heavy sans (Urbanist, Gabarito) gives blocks and discs. Look at "i n r a g" at 3000 px before you choose. A new one: `make_face.py`.
 - Put the narrator above, below, left of a door; not in one place for the whole film. When the pane moves, the words go first.
 - Outside: near black with a little warmth, white, or a quiet middle tone. Inside: two neighbours (ground and floor, 15 to 20 percent apart), one light tone for things, `ink` near to or the same as the outside. One accent. At least 3 to 1 between word and ground, 4.5 under 90 px.
 
@@ -87,13 +87,11 @@ Each once in a film. The signature comes from the first six.
 | Landscape is a letter | it was something small | 22 | `camera: [{ at, len, v: [x, y, 1], curve: "hand" }]` from a view at zoom 2.5 on a `say` |
 | Dot of an i is a thing | sun, ball, answer | | `dotOf(film, "title", 0)`, `nodot: [0]` on the text, a `disc(d.r)` there |
 | Out of a dot | the whole was a point | 26 | view `[d.x, d.y, 1500 / d.r]`, then `v` at zoom 1 |
-| Torch | search | 22 a step | `hold: "world"`, `shape` with new places |
 | Missed, then found | oh, there | 35 | two camera keys, the first 200 px too far |
 | The narrator is let in | now it is complete | 24 | `inside: "#..."` on the outside text, `shape` that opens over it |
 | Half in, half out | on the edge | | the same text at rest on an edge, `inside` with 4.5 to 1 |
 | One world, three panes | shared | 14 each | `from: "a", piece: [0, 3, "rows"]`, `shape` to `part(box, 0, 3, "rows", 40)`, `hold: "world"` |
 | Panes join again | agreed | 16 | `shape` to `part(box, i, 3, "rows")` (no gap), then `from: ["a", "b", "c"]` |
-| Each to its own view | apart | 26 | `camera` with `pan` in each piece, 3 frames apart |
 | Single file, then a jam | through one door | 50 | `ratio("door")`, `many: { nx: 1, ny: 26, dx: 0, dy: 172 }` with an `even` move, then `step: 0.84` |
 | Crowd to the horizon | all at once | 24 | `many: { nx: 27, ny: 13, dx: 185, dy: 62, grow: 0.9, brick: true }`, `dolly: 0.3` |
 | Shutter | finished | 6 | `shape` with `curve: "slam"` to height or width 0 |
@@ -103,16 +101,17 @@ Each once in a film. The signature comes from the first six.
 | It bursts | too much at once | 9 + 15 | `...burst("a", box, { at: 286, go: 295, cols: 3, rows: 4 })` among the panes: cracks, then pieces with the picture on them |
 | A glad pane | it likes that | 23 | `shape: [...hopBox(box, 74, 84)]`, `...hopMove(886, 74, 84)` for what stands in it |
 | A word in the word | this part may go | 14 | two texts, "do" and "main"; `shape` cuts the first off; as outside text with `inside` it changes colour on the edge and walks away |
-| Too close, three times | it was one thing | 18 | panes on one world with a `view` of their own at zoom 3.6; `shape` to `part(...)` and `camera` to zoom 1 on the same frames |
+| One becomes three | each its own | 14 + 14 | a copy rises from behind (earlier in the list), then `from` it three panes with a `box` each, and a word each |
+| Three are one | it was for this | 18 | `shape` of each to `part(box, i, 3, "columns")`, 1 px wider but for the last; the name comes up in their shared world |
+| A storey lower | it gets heavy | 8 | with each word the lower edge gives way by one line, `soft` |
 | A tired pane | let it rest | 16 | a flat box, its word with `sy: 0.36` and `sx` up to the width |
 | Pressed flat | what becomes of many | 7 | a door `slam`s into a scope, next frame the word on the same box |
 | Something sits on the edge | not let in, waiting | | outside `disc` with its foot on the y of the pane, `inside` in its colour so that it can drop in |
 | Pulled out of the picture | taken | 3 + 5 | two `move` keys: back 14 px with `soft`, away 600 with `fall` |
 | Squint | filter | 12 | `shape` to `slit(760, 34)`, `cut: true` on the word |
-| Sun through all panes | slowly, for everybody | 60 | one disc behind panes with `hold: "world"`, `creep` |
 | Full screen | everything | 24 | `shape` to `ratio("full")`, once a film |
 
-Taken by the example films, do not repeat as a signature: a sunrise that is the dot of the i in "inbox" and a full screen that is the dot of the i in the name; an army of letters; a dot that the filter leaves outside and that is the missing dot of the name at the end; a frame that bites "invoices"; a sun behind three panes (302). Taken palettes: near black, ochre, bone, pale blue (302); grey green, navy, coral, sand (starter). From the references, never rebuild: a numeral cut out of black over a grey city; three upright colour panels that take turns; a toy browser window on mint; interface cards round a line.
+Taken by the example films, do not repeat as a signature: a sunrise that is the dot of the i in "inbox" and a full screen that is the dot of the i in the name; an army of letters; a dot that the filter leaves outside and that is the missing dot of the name at the end; a frame that bites "invoices"; a sun behind three panes (302); "domain" cut to "main", a frame that hops, swells, cracks into twelve and lies flat, three small frames that are fed and become the name (303). Taken palettes: near black, ochre, bone, pale blue (302); white, coral, aubergine, mint (303); grey green, navy, coral, sand (starter). From the references, never rebuild: a numeral cut out of black over a grey city; three upright colour panels that take turns; a toy browser window on mint; interface cards round a line.
 
 ## Six structures
 
@@ -120,7 +119,7 @@ Taken by the example films, do not repeat as a signature: a sunrise that is the 
 2. **The frame that is wrong.** Three shapes that do not fit the thing; the fourth does, and it is the product.
 3. **Trailer.** Serious shapes, small matter: letterbox, shutter, dark, one word, full screen for the least of all things (302).
 4. **Two panes.** Each has its own view; they come closer until it is one world.
-5. **Pushed.** The pane is a room with a size; what comes in decides what it becomes.
+5. **Pushed.** The pane is a room with a size; what comes in decides what it becomes (303).
 6. **Outside voice.** The narrator comments from the dark what the pane fails to show, and is let in at the end.
 
 ## Sound
@@ -234,6 +233,8 @@ Stills are `f0030.jpg`; with `FORMAT=png` png. Of the two finals the plain one i
 - **"is a twitch"**: right for a bite or a slit, wrong for a new aspect.
 - **The pane looks like a banner**: nothing is cut, nothing goes on behind the edge. Move the view until a form leaves the picture.
 - **Light letters in a pane on a white screen** eat its edge where they are cropped: cropped letters take the dark ink. Read cropped pieces as a stranger would: they can spell something.
+- **Three pictures too close to read** that turn out to be one name: strong, but nobody asks what they were. Show what a pane stands for first.
+- **The end is a list**: both example films lost marks there. Let the frame take in one line at a time, and keep one thing waiting outside that is let in last.
 - **A door beside text**: it opens towards the text. Measure the longest line with `widthOf` and stop 50 px before it.
 - **"nothing but its ground"**: an empty pane is good for eight frames after something has gone, and bad for a second.
 - **Huge zoom**: text inside a dot has a `size` of 2 or 3. That is right; reading size is size times zoom.
