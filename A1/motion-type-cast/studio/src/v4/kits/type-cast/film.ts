@@ -15,7 +15,7 @@ export type Line = {
   x?: number; y?: number; align?: Side; size?: number; width?: number; block?: boolean; gap?: number; lead?: number; rot?: number; colour?: string;
   manner?: Manner; beats?: number[]; enter?: Enter; exit?: Exit; exitLen?: number; enterLen?: number;
   moves?: Move[]; recast?: Recast[]; stop?: { at: number; after: number }; push?: { by: string; dx?: number; dy?: number; len?: number }[];
-  from?: { line: string; len?: number }; shiver?: { at: number; len: number; px?: number }[]; drift?: number; climb?: number; set?: boolean; over?: boolean;
+  from?: { line: string; len?: number }; shiver?: { at: number; len: number; px?: number }[]; drift?: number; climb?: number; set?: boolean; over?: boolean; quick?: boolean;
 };
 export type Ground = { at: number; colour: string; how?: "cut" | "up" | "down" | "left" | "right"; len?: number };
 export type Film = {
@@ -115,13 +115,13 @@ export const planOf = (film: Film): Map<string, Plan> => {
     const enter = line.enter ?? role.enter ?? "cut", exit = line.exit ?? role.exit ?? "cut";
     all.set(line.id, { line, words, on, states, hide, out: line.out ?? film.frames + 99, enter, exit, enterLen: line.enterLen ?? ENTER[enter], exitLen: line.exitLen ?? EXIT[exit], taken: new Map(), source: new Map() });
   }
-  // letters that are taken from another line: nearest free letter of the same name
+  // letters that are taken from another line: same role first, then the nearest
   for (const p of all.values()) {
     const fr = p.line.from; if (!fr) continue;
     const src = all.get(fr.line); if (!src) throw new Error(`line "${p.line.id}": from finds no line "${fr.line}"`);
     const len = fr.len ?? 16, there = signsOf(film, src, src.out - 1, true), here = signsOf(film, p, 1e6, true);
     for (const h of here) {
-      const same = there.filter((t) => t.ch.toLowerCase() === h.ch.toLowerCase() && !src.taken.has(t.key)).sort((a, b) => Math.hypot(a.x - h.x, a.y - h.y) - Math.hypot(b.x - h.x, b.y - h.y))[0];
+      const same = there.filter((t) => t.ch.toLowerCase() === h.ch.toLowerCase() && !src.taken.has(t.key)).sort((a, b) => Number(a.role !== h.role) - Number(b.role !== h.role) || Math.hypot(a.x - h.x, a.y - h.y) - Math.hypot(b.x - h.x, b.y - h.y))[0];
       if (!same) continue;
       const land = p.on[h.word]!, leaveAt = Math.max(land - len, src.out); src.taken.set(same.key, leaveAt); p.source.set(h.key, { line: fr.line, key: same.key, leave: leaveAt, land });
     }
