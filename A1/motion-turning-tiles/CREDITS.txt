@@ -1,0 +1,8 @@
+motion-turning-tiles
+
+Typefaces, both SIL Open Font License 1.1, licence beside each file in studio/public/fonts:
+  Parkinsans        tiles-Parkinsans.ttf       tiles-OFL-Parkinsans.txt
+  Funnel Display    tiles-FunnelDisplay.ttf    tiles-OFL-FunnelDisplay.txt
+Their outlines as used by the kit: studio/src/v4/kits/turning-tiles/parkinsans.json, funnel.json (made with tools/type_outlines.py).
+The tile letters, tile set, sounds and all code were made for this skill.
+Remotion: see remotion.dev/license.
