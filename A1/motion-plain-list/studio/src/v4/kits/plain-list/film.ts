@@ -4,7 +4,7 @@ import { faceOf, line, type Style, type Word } from "./type";
 
 export type MarkKind = "ring" | "box" | "dash" | "bar" | "dot" | "none";
 export type Look = { ground: string; ink: string; dim: string; accent: string; font: string; wght?: number; track?: number; mark?: MarkKind; hang?: number; /** colour of the line through a row: "accent" (default), "ink" or "#rrggbb" */ strike?: string; /** colour of ticks */ tick?: string; /** thickness of marks, in parts of the size */ pen?: number };
-export type ListData = { id: string; x: number; y: number; size: number; lead?: number; rows: string[] };
+export type ListData = { id: string; x: number; y: number; size: number; lead?: number; /** lies in front of all other lists, with a hair of ground round its words */ front?: boolean; rows: string[] };
 export type RowData = { id: string; say: string; mark?: MarkKind; size?: number; indent?: number; tint?: string; wght?: number; /** the row as several lines; together they spell `say` */ lines?: string[] };
 export type Snd = { s: string; note?: string; db?: number; len?: number; to?: string; pan?: number };
 type Base = { at: number; len?: number; every?: number; curve?: Curve; /** sound of this event; false: silent */ snd?: Snd | false };
@@ -30,7 +30,7 @@ export type Act = Base & (
   | { hole: string; to?: string } & Spot
   | { place: string; x?: number; y?: number; size?: number; lead?: number }
   | { sentence: string[]; x: number; y: number; size: number; lines?: number[]; lead?: number }
-  | { aside: string; say: string; under?: boolean; size?: number } | { hush: string }
+  | { aside: string; say: string; under?: boolean; size?: number; /** a wink: nobody has to read it */ set?: boolean } | { hush: string }
   | { flood: string; from?: string; ink?: string; dim?: string; accent?: string }
 );
 export type Sound = Snd & { f: number };
@@ -50,7 +50,7 @@ export type Row = {
   x: Track; y: Track; push: Track; size: Track; lit: Track; open: Track; tilt: Track; markOn: Track; side: { at: number; len: number; by: number }[];
   ticks: Stroke[]; strikes: { on: number; len: number; off: number; offLen: number }[]; marks: { kind: MarkKind; at: number; off: number }[]; tints: Flip[];
   front: [number, number][]; seen: number; gone: number; poster: boolean; gap: number; indent: number; folded: string | null; ratio: number;
-  aside: { words: Word[]; say: string; roll: Track; in: number; out: number; under: boolean; size: number }[]; wrapAt: number[]; kept: boolean;
+  aside: { words: Word[]; say: string; roll: Track; in: number; out: number; under: boolean; size: number; set?: boolean }[]; wrapAt: number[]; kept: boolean;
 };
 type ListRun = { id: string; x: number; y: number; size: number; lead: number; order: string[]; base: number };
 export type Palette = { ground: string; ink: string; dim: string; accent: string; at: number; len: number; from?: string };
@@ -209,7 +209,7 @@ export const build = (film: Film): Scene => {
       for (const r of new Set(picks.map((p) => p.r))) { r.words.filter(alive).forEach((w) => { if (!w.fixed) { w.out = e.at; w.outLen = 8; } }); r.marks[r.marks.length - 1]!.off = e.at; r.ticks.forEach((q) => { if (q.off === FAR) q.off = e.at; }); r.strikes.forEach((q) => { if (q.off === FAR) q.off = e.at; }); r.says.push({ at: e.at, say: "" }); spans.push({ f: e.at, end: e.at + 6 + len + picks.length * (e.every ?? 2), what: verb, row: r.id }); }
       tell(e.at + 6 + len * 0.7, "sentence", e, { s: "deep", note: "D2", db: -22 });
     }
-    else if ("aside" in e) { const r = here(e.aside, e.at), q = { words: line(e.say, { ...styleIn(r.data), wght: 560 }), say: e.say, roll: new Track(1), in: e.at, out: FAR, under: e.under ?? false, size: e.size ?? (e.under ? 0.38 : 0.46) }; q.roll.to(0, e.at, len, "soft"); r.aside.forEach((o) => { if (o.out === FAR) o.out = e.at - 4; }); r.aside.push(q); spans.push({ f: e.at, end: e.at + len, what: verb, row: r.id }); tell(e.at + 2, `aside ${r.id}`, e, { s: "key", db: -29 }); }
+    else if ("aside" in e) { const r = here(e.aside, e.at), q = { words: line(e.say, { ...styleIn(r.data), wght: 560 }), say: e.say, roll: new Track(1), in: e.at, out: FAR, under: e.under ?? false, set: e.set, size: e.size ?? (e.under ? 0.38 : 0.46) }; q.roll.to(0, e.at, len, "soft"); r.aside.forEach((o) => { if (o.out === FAR) o.out = e.at - 4; }); r.aside.push(q); spans.push({ f: e.at, end: e.at + len, what: verb, row: r.id }); tell(e.at + 2, `aside ${r.id}`, e, { s: "key", db: -29 }); }
     else if ("hush" in e) { const r = here(e.hush, e.at); r.aside.forEach((o) => { if (o.out === FAR) o.out = e.at; }); }
     else if ("flood" in e) { const p = palettes[palettes.length - 1]!; if (e.from && !["below", "above"].includes(e.from)) here(e.from, e.at); palettes.push({ ground: e.flood, ink: e.ink ?? p.ink, dim: e.dim ?? p.dim, accent: e.accent ?? p.accent, at: e.at, len: e.from ? len : 0, from: e.from }); spans.push({ f: e.at, end: e.at + len, what: verb, row: e.from ?? "" }); tell(e.at + 1, "flood", e, { s: "deep", note: "D2", db: -17 }); }
     else if ("dim" in e || "light" in e || "only" in e) { const ids = list("dim" in e ? e.dim as Ids : "light" in e ? e.light : e.only); ids.forEach((id, k) => here(id, e.at).lit.to("dim" in e ? 0 : 1, T(k), len, "even")); if ("only" in e) for (const r of rows.values()) if (r.seen <= e.at && r.gone > e.at && !ids.includes(r.id)) r.lit.to(0, e.at, len, "even"); }

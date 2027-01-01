@@ -31,7 +31,7 @@ const Mark: FC<{ sc: Scene; r: Row; f: number; x: number; y: number; size: numbe
 };
 const RowView: FC<{ sc: Scene; r: Row; f: number; p: Palette; id: string }> = ({ sc, r, f, p, id }) => {
   const q = rowAt(sc, r, f); if (!q.seen || q.open < 0.004) return null;
-  const color = inkOf(sc, r, f, p), halo = r.front.some(([a, b]) => f >= a && f < b), name = (c: string | undefined) => (c === undefined || c === "accent" ? p.accent : c === "ink" ? p.ink : c);
+  const color = inkOf(sc, r, f, p), halo = r.front.some(([a, b]) => f >= a && f < b) || (f > r.seen && sc.film.lists.some((l) => l.front && l.id === r.list)), name = (c: string | undefined) => (c === undefined || c === "accent" ? p.accent : c === "ink" ? p.ink : c);
   const words: ReactNode[] = [], clips: ReactNode[] = [];
   q.words.forEach((w, i) => {
     const s = w.size, rolls = w.roll > 0.002 || w.up > 0.002, dy = (w.roll * (TOP + DIP) - w.up * (TOP + DIP)) * s;
@@ -69,7 +69,7 @@ const Pointer: FC<{ sc: Scene; f: number; p: Palette }> = ({ sc, f, p }) => {
 };
 /** Everything of one film at frame f. Children lie above it. */
 export const ListFilm: FC<{ film: Film; f: number; id?: string; children?: ReactNode }> = ({ film, f, id = "l", children }) => {
-  const sc = build(film), rows = [...sc.rows.values()], front = (r: Row) => (r.front.some(([a, b]) => f >= a && f < b) ? 1 : 0);
+  const sc = build(film), rows = [...sc.rows.values()], front = (r: Row) => (r.front.some(([a, b]) => f >= a && f < b) ? 2 : film.lists.some((l) => l.front && l.id === r.list) ? 1 : 0);
   const order = rows.map((r, i) => [front(r), i, r] as const).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((q) => q[2]);
   const layer = (p: Palette, n: number) => <>
     <rect width={1080} height={1920} fill={p.ground} />

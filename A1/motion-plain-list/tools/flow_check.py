@@ -3,7 +3,7 @@
 .venv/bin/python tools/flow_check.py reels/<id>/film.json [out/v4/<id>.mp4] [--scene]     --scene: one scene under 10 s
 
 Reading time: a text needs 10 frames plus 6 per word. A line that appears word by word with the voice may be shorter: give "last", the frame its
-last word appears, and it needs 8 frames after that. "set": true marks a set piece that may run off the frame."""
+last word appears, and it needs 8 frames after that. "set": true marks a wink that nobody has to read."""
 import json
 import pathlib
 import subprocess
@@ -21,10 +21,10 @@ for x in film["texts"]:
     if any(c.isdigit() for c in say) and not film.get("source"):
         bad.append(f"digit in '{say}'")
     if not x.get("set") and (x0 < 70 or x1 > 1010 or y0 < 270 or y1 > 1300):
-        bad.append(f"'{say}' leaves the safe area: {x['box']} (x0 y0 x1 y1, allowed 70 270 1010 1300). A word that leaves with the chart needs an out before")
+        bad.append(f"'{say}' leaves the safe area: {x['box']} (x0 y0 x1 y1, allowed 70 270 1010 1300)")
     if x["size"] < 44:
         bad.append(f"'{say}' is {x['size']} px")
-    need = 10 + 6 * len(say.split())
+    need = 0 if x.get("set") else 10 + 6 * len(say.split())
     if "last" in x:
         if x["out"] - x["last"] < 8:
             bad.append(f"'{say}' leaves {x['out'] - x['last']} frames after its last word, needs 8")
