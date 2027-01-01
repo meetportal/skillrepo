@@ -1,0 +1,392 @@
+[
+ {
+  "text": "Yeh",
+  "start": 0.1,
+  "end": 0.322,
+  "line": 0
+ },
+ {
+  "text": "hai",
+  "start": 0.397,
+  "end": 0.471,
+  "line": 0
+ },
+ {
+  "text": "tumhara",
+  "start": 0.546,
+  "end": 0.845,
+  "line": 0
+ },
+ {
+  "text": "domain.",
+  "start": 0.92,
+  "end": 1.478,
+  "line": 0
+ },
+ {
+  "text": "Dekho",
+  "start": 1.68,
+  "end": 1.904,
+  "line": 1
+ },
+ {
+  "text": "kitna",
+  "start": 2.129,
+  "end": 2.428,
+  "line": 1
+ },
+ {
+  "text": "khush",
+  "start": 2.502,
+  "end": 2.727,
+  "line": 1
+ },
+ {
+  "text": "hai.",
+  "start": 2.839,
+  "end": 3.05,
+  "line": 1
+ },
+ {
+  "text": "Ise",
+  "start": 3.361,
+  "end": 3.586,
+  "line": 2
+ },
+ {
+  "text": "roz",
+  "start": 3.66,
+  "end": 3.96,
+  "line": 2
+ },
+ {
+  "text": "thode",
+  "start": 4.034,
+  "end": 4.333,
+  "line": 2
+ },
+ {
+  "text": "se",
+  "start": 4.408,
+  "end": 4.483,
+  "line": 2
+ },
+ {
+  "text": "emails",
+  "start": 4.558,
+  "end": 4.932,
+  "line": 2
+ },
+ {
+  "text": "pasand",
+  "start": 5.006,
+  "end": 5.231,
+  "line": 2
+ },
+ {
+  "text": "hain.",
+  "start": 5.268,
+  "end": 5.483,
+  "line": 2
+ },
+ {
+  "text": "Par",
+  "start": 5.879,
+  "end": 5.954,
+  "line": 3
+ },
+ {
+  "text": "tumne",
+  "start": 6.103,
+  "end": 6.402,
+  "line": 3
+ },
+ {
+  "text": "kya",
+  "start": 6.477,
+  "end": 6.627,
+  "line": 3
+ },
+ {
+  "text": "kiya?",
+  "start": 6.664,
+  "end": 6.969,
+  "line": 3
+ },
+ {
+  "text": "Poori",
+  "start": 7.211,
+  "end": 7.398,
+  "line": 4
+ },
+ {
+  "text": "list",
+  "start": 7.547,
+  "end": 7.846,
+  "line": 4
+ },
+ {
+  "text": "ek",
+  "start": 7.996,
+  "end": 8.145,
+  "line": 4
+ },
+ {
+  "text": "saath",
+  "start": 8.22,
+  "end": 8.445,
+  "line": 4
+ },
+ {
+  "text": "khila",
+  "start": 8.519,
+  "end": 8.744,
+  "line": 4
+ },
+ {
+  "text": "di.",
+  "start": 8.818,
+  "end": 8.984,
+  "line": 4
+ },
+ {
+  "text": "Pet",
+  "start": 10.005,
+  "end": 10.154,
+  "line": 5
+ },
+ {
+  "text": "kharab.",
+  "start": 10.192,
+  "end": 10.53,
+  "line": 5
+ },
+ {
+  "text": "Seedha",
+  "start": 10.997,
+  "end": 11.371,
+  "line": 6
+ },
+ {
+  "text": "spam",
+  "start": 11.446,
+  "end": 11.82,
+  "line": 6
+ },
+ {
+  "text": "mein.",
+  "start": 11.894,
+  "end": 12.157,
+  "line": 6
+ },
+ {
+  "text": "Cold",
+  "start": 12.952,
+  "end": 13.251,
+  "line": 7
+ },
+ {
+  "text": "email",
+  "start": 13.4,
+  "end": 13.55,
+  "line": 7
+ },
+ {
+  "text": "ke",
+  "start": 13.625,
+  "end": 13.699,
+  "line": 7
+ },
+ {
+  "text": "liye",
+  "start": 13.774,
+  "end": 14.073,
+  "line": 7
+ },
+ {
+  "text": "alag",
+  "start": 14.148,
+  "end": 14.372,
+  "line": 7
+ },
+ {
+  "text": "domains",
+  "start": 14.559,
+  "end": 14.746,
+  "line": 7
+ },
+ {
+  "text": "paalo.",
+  "start": 14.784,
+  "end": 15.135,
+  "line": 7
+ },
+ {
+  "text": "Dheere",
+  "start": 15.517,
+  "end": 15.766,
+  "line": 8
+ },
+ {
+  "text": "dheere",
+  "start": 15.841,
+  "end": 16.065,
+  "line": 8
+ },
+ {
+  "text": "bada",
+  "start": 16.103,
+  "end": 16.29,
+  "line": 8
+ },
+ {
+  "text": "karo.",
+  "start": 16.364,
+  "end": 16.63,
+  "line": 8
+ },
+ {
+  "text": "Main",
+  "start": 17.047,
+  "end": 17.346,
+  "line": 9
+ },
+ {
+  "text": "wale",
+  "start": 17.383,
+  "end": 17.645,
+  "line": 9
+ },
+ {
+  "text": "ko",
+  "start": 17.682,
+  "end": 17.869,
+  "line": 9
+ },
+ {
+  "text": "aaram",
+  "start": 17.907,
+  "end": 18.206,
+  "line": 9
+ },
+ {
+  "text": "karne",
+  "start": 18.243,
+  "end": 18.542,
+  "line": 9
+ },
+ {
+  "text": "do.",
+  "start": 18.58,
+  "end": 18.825,
+  "line": 9
+ },
+ {
+  "text": "pehla",
+  "start": 19.309,
+  "end": 19.496,
+  "line": 10
+ },
+ {
+  "text": "reply",
+  "start": 19.571,
+  "end": 19.87,
+  "line": 10
+ },
+ {
+  "text": "aaya.",
+  "start": 19.907,
+  "end": 20.331,
+  "line": 10
+ },
+ {
+  "text": "Khayal",
+  "start": 20.846,
+  "end": 21.219,
+  "line": 11
+ },
+ {
+  "text": "rakhne",
+  "start": 21.257,
+  "end": 21.518,
+  "line": 11
+ },
+ {
+  "text": "ka",
+  "start": 21.593,
+  "end": 21.668,
+  "line": 11
+ },
+ {
+  "text": "kaam?",
+  "start": 21.743,
+  "end": 22.104,
+  "line": 11
+ },
+ {
+  "text": "Mailinfra",
+  "start": 22.321,
+  "end": 22.844,
+  "line": 12
+ },
+ {
+  "text": "ka.",
+  "start": 22.919,
+  "end": 23.083,
+  "line": 12
+ },
+ {
+  "text": "Free",
+  "start": 23.391,
+  "end": 23.54,
+  "line": 13
+ },
+ {
+  "text": "mein",
+  "start": 23.615,
+  "end": 23.727,
+  "line": 13
+ },
+ {
+  "text": "start",
+  "start": 23.765,
+  "end": 23.989,
+  "line": 13
+ },
+ {
+  "text": "karo.",
+  "start": 24.064,
+  "end": 24.408,
+  "line": 13
+ },
+ {
+  "text": "Paise",
+  "start": 24.575,
+  "end": 24.911,
+  "line": 14
+ },
+ {
+  "text": "tab,",
+  "start": 24.986,
+  "end": 25.509,
+  "line": 14
+ },
+ {
+  "text": "jab",
+  "start": 25.621,
+  "end": 25.734,
+  "line": 14
+ },
+ {
+  "text": "kaam",
+  "start": 25.808,
+  "end": 26.033,
+  "line": 14
+ },
+ {
+  "text": "kare.",
+  "start": 26.107,
+  "end": 26.421,
+  "line": 14
+ }
+]
