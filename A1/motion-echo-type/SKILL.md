@@ -7,7 +7,7 @@ description: Make a brand film (1080x1920, 30 fps, 18 to 28 s) in Remotion in wh
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, word times, notes, sheets and code are.
 
-Example: `reels/282-english-echo-type` (a crowd of BOARDING pressed flat against ONE DOMAIN; at the end the only crowd anybody wants: RE: RE: RE:). Starter: `studio/src/v4/starter-echo-type/` (five more minutes, 19 s). Kit: `studio/src/v4/kits/echo-type/`; every law and face on three sheets: `gallery.ts` (Commands).
+Example: `reels/282-english-echo-type` (a crowd of BOARDING pressed flat against ONE DOMAIN; the same picture said three times; a row that is let through gate after gate; the only crowd anybody wants: RE: RE: RE:). Starter: `studio/src/v4/starter-echo-type/` (five more minutes, 19 s). Kit: `studio/src/v4/kits/echo-type/`; every law and face on three sheets: `gallery.ts` (Commands).
 
 ## When to use, and when not
 
@@ -88,7 +88,10 @@ Use each once. The signature needs one of the first six.
 | Lies flat and waits | nothing happens | 12, then 20 of rest | `odd: [{ row: 0, at, len: 12, high: 0.05 }]` |
 | Stands up again | not beaten | 12 | `odd` with `high: 1` |
 | The line becomes the ground | new start | 16 | `grounds: [{ at, ground, ink, from: y, len: 16 }]` |
-| Few short stacks | that is enough | 9 each | 3 stacks with `rows: 3`, `dir: "up"`, a label as foot |
+| The whole picture is said again | and another | 12 each | the same two stacks (label, `rows: 2`) three times, 500 px apart |
+| Let through | somebody runs this | 11 a gate | `step: 2.4`; `odd` with `high: 0.02`, then `high: 1`, while a second stack moves up one gap |
+| Lands on a pile | arrived | 4 down, 12 back | key `y` of the pile + 16, then back with `hand` |
+| It was them all the time | the accuser's word as a wall | 17 | key `size`, then `rows` 1 to 11, the flat row stays in the first gap (`step: 1.3`) |
 | Rides home on the echoes | look how many | 30 | `camera` along the stack while `rows` opens |
 | Wall | everywhere | rest | `across: { gap: 44, shift: 130 }` |
 | One place in the wall | there | 1 | `odd: [{ row: 5, col: 0, at, ink: "accent" }]` |
@@ -97,7 +100,7 @@ Use each once. The signature needs one of the first six.
 | Hollow echoes | only the first is real | rest | `outline: 5` (row 0 stays solid) |
 | Tight echoes | in a hurry, stammering | 10 | `step: 0.45, edge: 9` |
 
-Taken by the example films, do not repeat as a signature: a crowd pressed flat against a label, RE: RE: RE: as wide as the frame (282). Taken palettes: warm sand, ink blue, orange (282); peach, wine, rust (starter). From the references, never rebuild: white capitals on black whose columns open one after another like a wave; one brand word in rows with a black and white bar running over it; a word with coloured mirrored trails; a cookie shaped sign that becomes stripes.
+Taken by the example films, do not repeat as a signature: a crowd pressed flat against a label, a row let through between the rows of a name, RE: as wide as the frame with its echoes (282). Taken palettes: warm sand, ink blue, orange (282); peach, wine, rust (starter). From the references, never rebuild: white capitals on black whose columns open one after another like a wave; one brand word in rows with a black and white bar running over it; a word with coloured mirrored trails; a cookie shaped sign that becomes stripes.
 
 ## Six structures
 
@@ -199,7 +202,9 @@ World pixels, y down, the first picture is 0 to 1080 by 0 to 1920. A later place
 - **Empty frame for an instant** between `rows: 0` and the next stack: let them overlap by 4 frames.
 - **Large type and a dark second ground**: the accent needs a lighter version there, give it in `grounds`.
 - **"the last frames are frozen"**: nothing visible moves in the last 20 frames. Start the last row 20 to 22 before the end with `len: 10`; a row that opens below the frame does not count.
-- **It looks like wallpaper**: too many crowds. Two in a film, three at most.
+- **It looks like wallpaper**: crowds follow each other. Between two of them one row stands alone; each crowd has its own law and its own word.
+- **The flat row looks like a fault**: under 20 px nobody knows that it was a word. `high: 0.15` or `flat: 0.09`, with 10 px of air above and below.
+- **A new size while the word is long**: set the size with `curve: "cut"` in the frame in which the row is flat (4 frames after the start of a `change`).
 
 ## Other subjects
 
