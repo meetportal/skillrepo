@@ -47,14 +47,14 @@ export type Card = Partial<Pose> & Side & {
   /** first and last frame it exists */ from?: number; until?: number;
 };
 export type Move = {
-  card: string; at: number; len?: number; to?: Partial<Pose>; by?: Partial<Pose>; curve?: Curve;
+  card: string; at: number; len?: number; /** values, or a place like standing(540, 1400, 8) */ to?: Partial<Pose> | ((i: number, n: number, look: Look) => Partial<Pose>); by?: Partial<Pose>; curve?: Curve;
   /** height of the way through the air, px */ lift?: number;
   /** share of len at which the lifted card touches down; it slides on for the rest */ land?: number;
   /** how far the card flexes on its way, px */ flex?: number;
   z?: Layer;
   /** frames after `at` at which the layer changes; left out: as soon as the card is clear of the others */ zAt?: number;
   /** contact sound; false: none */ hit?: string | false; db?: number;
-  /** it is pushed by another card that moves, in this direction */ pushed?: { by: string; dir: "left" | "right" | "up" | "down" };
+  /** it is pushed by another card that moves, in this direction */ pushed?: { by: string; dir: "left" | "right" | "up" | "down"; gap?: number };
   /** the card does not exist before this move */ enters?: boolean;
   /** place at the very beginning of the film, before all other moves */ first?: boolean;
 };
@@ -179,7 +179,7 @@ export const build = (film: Film): Built => {
     if (mv.first) { if (firstAt.has(mv.card)) trouble.push(`"${mv.card}" gets a start place twice: \`from\` belongs only to its first deal`); firstAt.set(mv.card, 1); }
     if (mv.enters) m.card.from ??= mv.at;
     const at = mv.first ? -1e6 : mv.at, len = mv.first ? 0 : mv.len ?? 16, land = mv.land ?? 1;
-    for (const [how, set] of [["to", mv.to], ["by", mv.by]] as const) for (const [c, v] of Object.entries(set ?? {})) {
+    for (const [how, set] of [["to", typeof mv.to === "function" ? mv.to(0, 1, look) : mv.to], ["by", mv.by]] as const) for (const [c, v] of Object.entries(set ?? {})) {
       if (!known.has(c)) throw new Error(`move of "${mv.card}" at ${mv.at}: there is no channel "${c}"${c === "z" ? " in `to`, write z beside it" : `; known are ${CHANNELS.join(" ")}`}`);
       if (v === undefined) continue;
       if (!Number.isFinite(v)) throw new Error(`move of "${mv.card}" at ${mv.at}: ${c} is ${v}`);
@@ -190,9 +190,9 @@ export const build = (film: Film): Built => {
       segs.push({ at, len, from: now, to, curve: mv.curve ?? "glide", step });
     }
     if (mv.pushed) {
-      const { by, dir } = mv.pushed, p = of.get(by); if (!p) throw new Error(`"${mv.card}" is pushed by "${by}", which is not in cards`);
+      const { by, dir, gap = 0 } = mv.pushed, p = of.get(by); if (!p) throw new Error(`"${mv.card}" is pushed by "${by}", which is not in cards`);
       const ch = dir === "left" || dir === "right" ? "x" : "y", sg = dir === "right" || dir === "down" ? 1 : -1, segs = (m.seg[ch] ??= []), now = value(segs, m.base[ch], at), tableOf: number[] = []; let v = now, hit = -1;
-      for (let f = 0; f <= len; f++) { const a = poseOf(b, by, at + f), c = poseOf(b, mv.card, at), edge = a[ch] + sg * ((ch === "x" ? a.w * a.s + c.w * c.s : a.hh * a.s + c.hh * c.s) / 2); if (sg * (edge - v) > 0) { if (hit < 0 && f > 0) hit = f; v = edge; } tableOf.push(v); }
+      for (let f = 0; f <= len; f++) { const a = poseOf(b, by, at + f), c = poseOf(b, mv.card, at), edge = a[ch] + sg * ((ch === "x" ? a.w * a.s + c.w * c.s : a.hh * a.s + c.hh * c.s) / 2 + gap); if (sg * (edge - v) > 0) { if (hit < 0 && f > 0) hit = f; v = edge; } tableOf.push(v); }
       if (hit < 0) trouble.push(`"${by}" never reaches "${mv.card}" between ${at} and ${at + len}`);
       segs.push({ at, len, from: now, to: v, curve: "even", table: tableOf });
       if (hit >= 0 && mv.hit !== false) b.hits.push({ f: at + hit, s: mv.hit ?? "tap", db: mv.db ?? -22, x: now, card: mv.card });
