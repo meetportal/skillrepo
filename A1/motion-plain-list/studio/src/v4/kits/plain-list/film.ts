@@ -179,7 +179,7 @@ export const build = (film: Film): Scene => {
       ids.forEach((id, k) => {
         const r = here(id, T(k)), at = T(k), l = lists.get(r.list!)!; ls.add(l);
         const now = r.y.last + r.push.last, size = Math.exp(r.size.last);
-        if ("drop" in e) { r.tilt.to(5, at, 7, "soft"); r.push.to(r.push.last + 1920 - now + size * 1.6, at + 4, len, "fall"); r.gone = at + 4 + len; tell(r.gone - 2, `drop ${id}`, e, { s: "thud", note: "D2", db: -22 }); }
+        if ("drop" in e) { r.tilt.to(5, at, 7, "soft"); r.push.to(r.push.last + 1920 - now + size * 1.6, at + 4, len, "fall"); r.gone = at + 4 + len; if (l.order.some((o) => !ids.includes(o) && rows.get(o)!.y.last > r.y.last)) { r.front.push([at, r.gone]); r.plate.push([at, r.gone]); } tell(r.gone - 2, `drop ${id}`, e, { s: "thud", note: "D2", db: -22 }); }
         else { const side = e.side ?? "left"; if (side === "left" || side === "right") r.x.to(side === "left" ? -1200 : 1080 + size, at, len, "leave"); else r.push.to(side === "up" ? -r.y.last - size * 0.5 : 1920 - r.y.last + size, at, len, "leave"); r.gone = at + len; if (!k) tell(at + len * 0.5, `out ${id}`, e, { s: "air", len: 9, db: -30 }); }
         spans.push({ f: at, end: r.gone, what: verb, row: id });
         r.kept = true; if (!e.keep) l.order.splice(l.order.indexOf(id), 1);
