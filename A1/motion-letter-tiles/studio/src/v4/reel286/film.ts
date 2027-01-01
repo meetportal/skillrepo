@@ -3,7 +3,7 @@ import { Film } from "../kits/letter-tiles";
 /** Same words, different address. HELLO THERE is sent, shortened, dressed up, sent again; what answers is the address: HELLO? NOT HERE. One tile walks round, HERE is THERE, and it is the first message again. */
 const T = {
   send: 64, back: 126, shorter: 141, warmer: 163, better: 198, again: 229,
-  words: 262, here: 318, never: 418, own: 472, walk: 490, place: 514, same: 550, docks: 590,
+  words: 262, here: 318, never: 418, own: 460, walk: 473, place: 484, same: 550, docks: 590,
   go: 618, hey: 647, mark: 668, name: 714, offer: 757, hi: 778, end: 840,
 };
 /** Left edge of the other place. */
@@ -29,7 +29,7 @@ export const film: Film = {
     // the address comes out of the waste and lifts the question
     { at: T.here - 4, move: "ask", by: [0, -1], len: 11 },
     { at: T.here, spell: "HERE", id: "here", place: [1, 2], use: ["H2", "E2", "R", "E3"], gap: 5, len: 13, way: "hop" },
-    { at: T.here + 17, lie: "T", spots: [[5.25, 2.15, 11]], len: 15, way: "hop" },
+    { at: T.here + 17, lie: "T", spots: [[4.98, 2.5, 14]], len: 15, way: "hop" },
     { at: T.never - 18, move: "ask", by: [0, -1], len: 11 },
     { at: T.never - 10, move: "T", to: [3, 1], rot: 0, len: 16, way: "hop" },
     { at: T.never, spell: "NOT", id: "not", place: [1, 1], from: "left", gap: 4, len: 13, way: "slide", use: ["N", "O2", "T"] },
@@ -37,7 +37,6 @@ export const film: Film = {
     { at: T.own - 4, move: ["N", "O2"], by: [-30, 0], len: 17, gap: 2, curve: "fall", quiet: true },
     { at: T.own + 4, turn: "T", into: "T", look: "accent", len: 12 },
     { at: T.walk, move: "T", to: [2, 1], len: 8, way: "slide" },
-    { at: T.walk + 12, move: "T", to: [1, 1], len: 8, way: "slide" },
     { at: T.place, move: "T", to: [X, 2], len: 30, way: "slide", curve: "glide" },
     { at: T.same - 4, move: HELLO, to: [X, 1], len: 24, curve: "glide" },
     { at: T.docks - 20, move: ["H2", "E2", "R", "E3"], to: [X + 1, 2], len: 20, curve: "hit" },
@@ -61,8 +60,9 @@ export const film: Film = {
   lines: [
     { at: 16, out: T.shorter - 6, text: "from our main domain", place: [0, 3], size: 60 },
     { at: T.here + 30, text: "from our main domain", place: [0, 3], size: 60 },
-    { at: T.place + 27, out: T.name - 6, text: "its own domain,", place: [X, 3], size: 60, ink: "#FBF3E4" },
-    { at: T.place + 40, out: T.name - 6, text: "just for cold email", place: [X, 3.55], size: 60, ink: "#FBF3E4" },
+    { at: T.place + 23, out: T.hey - 12, text: "its own domain,", place: [X, 3], size: 60, ink: "#FBF3E4" },
+    { at: T.place + 34, out: T.hey - 12, text: "just for cold email", place: [X, 3.55], size: 60, ink: "#FBF3E4" },
+    { at: T.hey + 24, out: T.name - 2, text: "this is great timing.", place: [X, 3], size: 60, ink: "#F2BCAE", last: 691 },
     { at: T.offer - 26, text: "Start free.", place: [X, 3], size: 61, how: "rise", ink: "#FBF3E4" },
     { at: T.offer, text: "Pay only when it works.", place: [X, 3.55], size: 61, how: "rise", ink: "#FBF3E4" },
   ],
