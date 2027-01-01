@@ -9,11 +9,11 @@ Bright yellow, black, white. Pip is black (yellow in the dark); white is everybo
 | Frames | Voice | Picture |
 |---|---|---|
 | 0 to 46 | Yeh hai Pip. | `pip` as wide as the frame. "ek cold email." says once what it is. |
-| 46 to 120 | nikla main domain se | A black floor shuts; pip comes up out of it and stands on it. |
-| 120 to 208 | Aur akela nahi. Paanch sau bhai. | A white brother pushes from below. The camera pulls back twice: they were next to it all the time. "ek hi din mein". |
+| 46 to 120 | nikla main domain se | A black floor shuts, "main domain"; pip comes up out of it. Something white nudges it from below. |
+| 120 to 208 | Aur akela nahi. Paanch sau bhai. | A white brother. The camera pulls back twice: they were next to it all the time. "ek hi din mein". |
 | 208 to 300 | Spam filter ne sabko pakda. | A shutter comes down, waits over the crowd, falls. Dark. One small pip, and its echo dies away. |
-| 300 to 410 | Naya raasta. Alag domains, sirf cold email ke liye. | A yellow way opens upward through the dark, pip rides on it; the words stand along the way. Then the way itself is said again, twice. |
-| 410 to 550 | Roz thode. Do. Paanch. | The ways join and are the ground. All brothers lie down and wait. Two get up and go. Five get up and go. |
-| 550 to 584 | (pause) | "baaki kal." over those who go on sleeping. |
+| 300 to 410 | Naya raasta. Alag domains, sirf cold email ke liye. | A yellow way opens through the dark and pip rides on it. The way is said again, twice; each gets its own pip. A bar across all: "sirf cold email". |
+| 410 to 542 | Roz thode. Do. Paanch. | All brothers lie down in the three ways and wait. Two get up and go under the bar and out. Five get up and go. |
+| 542 to 584 | (pause) | "baaki kal." Then the ways join and are the ground. |
 | 584 to 674 | Wapas aaya. Ek reply. | **Signature.** Pip falls back into the frame; the row below is no echo: "haan." |
 | 674 to 840 | Mailinfra | The name gets up out of the row of those who wait. Offer. Last second: one brother stands up, "pip?" Answer: "kal." The others lie flatter. |

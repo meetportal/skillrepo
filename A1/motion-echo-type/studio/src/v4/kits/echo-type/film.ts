@@ -21,8 +21,8 @@ export type Stack = {
   lie?: [number, number]; awake?: number;
   /** "last": y is the place of the last row, so a stack grows away from its foot. */
   hold?: "first" | "last";
-  /** behind: drawn under the blocks. fixed: stays on the screen when the camera moves. */
-  behind?: boolean; fixed?: boolean;
+  /** behind: drawn under all blocks (true), or only under the block with this id and those after it ("band"). fixed: stays on the screen when the camera moves. */
+  behind?: boolean | string; fixed?: boolean;
   ink?: Ink; outline?: number; edge?: number; front?: "first" | "last";
   at?: number; out?: number; keys?: Key[]; change?: Change[]; odd?: Odd[];
   read?: number | number[] | false; last?: number;
