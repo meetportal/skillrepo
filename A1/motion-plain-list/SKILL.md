@@ -7,7 +7,7 @@ description: Make a brand film (1080x1920, 30 fps, 18 to 28 s) in Remotion in wh
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, word times, notes, sheets and code are.
 
-Example: `reels/304-english-plain-list` (the row that jumps to first place in Plan A is pushed down to the very end by Plan B, and stays there until the last second). Starter: `studio/src/v4/starter-plain-list/` (packing light, 18 s, no voice). Kit: `studio/src/v4/kits/plain-list/`; **every event with one line of use: `gallery-sheet.tsx`** in it, drawn by `gallery.ts` (Commands).
+Example: `reels/304-english-plain-list` (the row that jumps to first place in Plan A is pushed down to the very end by Plan B, and stays there until the last second). Starters without voice: `studio/src/v4/starter-plain-list/` (packing light, 18 s) and `studio/src/v4/starter-plain-list-short/` (a garden in March, ten seconds). Kit: `studio/src/v4/kits/plain-list/`; **every event with one line of use: `gallery-sheet.tsx`** in it, drawn by `gallery.ts` (Commands).
 
 ## When to use, and when not
 
@@ -33,6 +33,7 @@ Example: `reels/304-english-plain-list` (the row that jumps to first place in Pl
 | First base line | y = 278 + 0.7 times the header size. Last row that has to be read: base line 1280 at most |
 | `lead` | 1.34; 1.5 for two or three rows; 1.25 is the tightest |
 | Width | "One at a time" is 6.0 times the size in Instrument 680: 13 letters are the limit at 124. The check says what does not fit |
+| Safe area | all that has to be read: x 70 to 1010, y 270 to 1300. Both checks insist; `set: true` on a row or aside that is only part of a crowd or a wink |
 | Aside | 0.38 to 0.62 of the row, never under 44 px |
 | Lower third | no row to be read, but use it: a row that was sent away stands there, things fall through it |
 
@@ -90,12 +91,15 @@ Use each once. The signature needs one of the first six.
 | Only this one | look | 6 | `only`, `dim`, `light` |
 | The dot goes down the list | now this one | 12 | `mark: "a"`, `mark: "b"`, `unmark: true` |
 | Ring opens into the ground | the answer | 18 to 20 | `flood: "#1B2C8F", from: "goal", ink, dim, accent` |
+| Waiting, and let in one by one | patience, order | 15 each | a second list low in the frame, `move` with `to` |
+| A crowd in one frame | everyone at once | 1, rest 14, fall 13 | `add: [six rows], from: "cut", every: 0`, rows with `set: true`, then `drop` |
+| Cut to black and back | alarm, then as if nothing had been | 20 | `flood` without `from`, a row added `from: "cut"` and grown with `len: 1, curve: "cut"`, both undone in one frame |
 | Read down | the list was a sentence | 30 | `sentence: ["a:0", "b:0"], x, y, size, lines: [1, 1]` |
 | The list gets smaller as it fills | it is getting crowded | 14 | `place` with a smaller `size` at each `add` |
 | Longer than the frame | endless | 40 to 90 | rows below 1920, then `place` with `y` far up, `curve: "hand"` |
 | Small words | a wink | 10 | `aside: "a", say, under: true`; `hush` takes them away |
 
-Taken by the example films, do not repeat as a signature: a main row that jumps the queue and ends parked at the bottom, "Alarms" ticked as a point of the plan, a ring that floods blue, Plan B that turns into the name (304). Taken palettes: pale apricot, black, deep blue (304); sage, bottle green, burnt orange (starter). From the references, never rebuild: turquoise ticks on a white card, names on black with a picture beside them, "we believe" on alternating cards.
+Taken by the example films, do not repeat as a signature: a main row that jumps the queue and ends parked at the bottom, "Alarms" ticked as a point of the plan, three that wait below and are let in, a ring that floods blue, a poster whose words are pushed out by the name (304). Taken palettes: pale apricot, black, deep blue (304); sage, bottle green, burnt orange (starter). From the references, never rebuild: turquoise ticks on a white card, names on black with a picture beside them, "we believe" on alternating cards.
 
 ## Six structures
 
@@ -137,7 +141,7 @@ export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome
 
 # every event at work (46) and what it leaves behind (90)
 (cd studio && SCALE=0.9 node stills.mjs src/v4/kits/plain-list/gallery.ts PlainListGallery /tmp/g 46,90)
-# new film: a copy of the starter; <NN> is a number of two or three digits, the same everywhere
+# new film: a copy of a starter, plain-list (560 frames) or plain-list-short (300); <NN> is a number of two or three digits, the same everywhere
 .venv/bin/python tools/new_reel.py --from plain-list --id <NN>-english-<slug> --comp <Comp>
 cd studio
 bun ../tools/list_check.ts src/v4/reel<NN>/film.ts           # plays the list; writes reels/<id>/film.json
@@ -145,11 +149,11 @@ SCALE=0.25 node stills.mjs src/v4/reel<NN>/entry.ts <Comp> /tmp/s 0,30,60,90
 cd ..
 .venv/bin/python tools/flow_check.py reels/<id>/film.json [film.mp4] [--scene]      # reading time, digits, safe area, ending; --scene for ten seconds or less
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<NN>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
-tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft        # out/v4/<NN>_draft.mp4, half size
+tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft        # out/v4/<NN>_draft.mp4, half size, and <NN>_draft-sound.mp4 when the mix is there
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>              # out/v4/final/, with sound, two copies
 # after a change of sound only: the same line with `encode` at the end
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
-.venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4
+.venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4      # after the final only
 ffmpeg -i out/v4/<NN>_draft.mp4 -vf "fps=6,scale=130:-1,tile=21x8" -frames:v 1 /tmp/sheet.jpg
 ```
 Exit code 1 of a check means a line that starts with FAULT; a NOTE is a question to you. Stills are `f0030.jpg`; with `FORMAT=png` png. Of the two finals the plain one is for keeping, `-drive` the smaller one for sending.
@@ -171,15 +175,18 @@ export const film: Film = {
 - **Orders add up**: a row can get a new place while still on its way; nothing jumps.
 - **rows**: `mark` ring, box, dash, bar, dot, none; `size` px while the list has its first size, later it scales with the list; `indent`, `tint`, `wght`, `lines: ["Pay only", "when it works"]` for a row of two lines.
 - **add**: `to: "list"` (default the first list), `from` line (default), below, above, right, left, cut; `beats: [frame, ...]` one a word. A row that fell can be added again, clean.
-- **grow**: `x, y, size` of the poster (y: first base line), `lines`, `bare: true` without its mark, `rest: "stay"` leaves the other rows where they are. Always end it with `back`, or let the film end on it.
-- **Several lists**: one for what has to come back (a goal), one for what was sent away. `place` moves a list, `curve: "cut", len: 1` unseen. `front: true` on a list: it lies before the others when they pass.
-- **resize**: `"head", size: 166` one row in its list. **tint** takes `"head:1"` for one word, counted from 0. **remark**: another kind of mark.
-- `fit("Mailinfra.co", 880, { font: "instrument", wght: 680, track: -0.02 })` the size at which it is 880 wide, `widthOf(text, size, style)`.
+- **grow**: a poster of the row as it is; to change the words as well, `rename` with `lines` 8 frames later. `x, y, size` of the poster (y: first base line), `lines`, `bare: true` without its mark, `rest: "stay"` leaves the other rows where they are. End it with `back`, or let the film end on it. A poster may be sent on with a second `grow`.
+- **Several lists**: one for what has to come back (a goal), one for what waits (`move: "a", to: "plan", before: "b"` lets it in), one for what was sent away. `place` moves a list, `curve: "cut", len: 1` unseen. `front: true` on a list: it lies before the others when they pass.
+- **rest_from**: the frame in which the last thing to be read has *landed* (end of its `add` or `rename`), at least 75 frames before the end; in ten seconds 100.
+- **drop**, several rows: the lowest lets go first, whatever the order you write.
+- **resize**: `"head", size: 166` one row in its list. **tint** takes `"head:1"` for one word, counted from 0; `color` on a tick or strike gives it a colour of its own. **remark**: another kind of mark.
+- `import { fit, widthOf, addFace } from "../kits/plain-list"`: `fit("Mailinfra.co", 880, { font: "instrument", wght: 680, track: -0.02 })` the size at which it is 880 wide, `widthOf(text, size, style)`.
 
 ## Checks and traps
 
 - **"the row stood only n frames"**: the joke came before the line was read. Later, not longer.
 - **Two lists that cross** lie on each other for some frames: let one leave in the direction from which the other comes, or give one `front: true`.
+- **"is never whole in the frame"**: the check tests every wording of a row, also the one that comes by `rename`. Give the size for the longest.
 - **A list that only fills up** is a menu. After three adds something else must happen.
 - **Ticks for decoration**: if all rows get one in order, leave them out and tick only the one that matters.
 - **Struck text is still read.** Strike what is wrong, not what is done; done is a tick.
