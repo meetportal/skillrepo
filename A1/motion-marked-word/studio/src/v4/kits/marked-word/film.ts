@@ -160,7 +160,7 @@ export const now = (film: Film, f: number): Now => {
     for (const r of list) {
       const w = r.x1 - r.x0, lead = steps(m.lead, f), trail = steps(m.trail, f), a = clamp((p * all - gone_) / w), b = clamp((q * all - gone_) / w); gone_ += w; if (a - b <= 0.002) continue;
       const X0 = r.x0 - lead, X1 = r.x1 + trail, W = X1 - X0, [x0, x1] = m.from === "r" ? [X1 - W * a, X1 - W * b] : [X0 + W * b, X0 + W * a];
-      if (x1 - x0 < 3) continue; bands.push({ on: m.on, d: band(x0, x1, r.y0, r.y1, 7 + mi), ink: m.ink ?? page.mark ?? film.look.mark, x0, x1, y0: r.y0, y1: r.y1 });
+      if (x1 - x0 < (q > 0 ? 0.2 * (r.y1 - r.y0) : 3)) continue; bands.push({ on: m.on, d: band(x0, x1, r.y0, r.y1, 7 + mi), ink: m.ink ?? page.mark ?? film.look.mark, x0, x1, y0: r.y0, y1: r.y1 });
     }
   }
   const shapes = set.shapes.map((r) => { const a = gone(s.clear, f, r.x + r.w / 2, r.y, false), b = gone(s.build, f, r.x + r.w / 2, r.y, true); return { ...r, o: a.o * b.o, dx: a.dx + b.dx, dy: a.dy + b.dy, blur: blurAt(clamp(0, r.x, r.x + r.w), r.y) }; }).filter((r) => r.o > 0);

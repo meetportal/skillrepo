@@ -7,7 +7,7 @@ description: Make a brand film (1080x1920, 30 fps, 18 to 28 s) in Remotion in wh
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, notes, sheets and code are.
 
-Examples: `reels/294-english-marked-word` (every page finds something guilty; the marker grows a little every day until "not" fits in). Starter: `studio/src/v4/starter-marked-word/` (late, not late, 18 s, every part once). Kit: `studio/src/v4/kits/marked-word/`. All faces on two sheets: `gallery.tsx` (Commands).
+Examples: `reels/294-english-marked-word` (every page finds something guilty; the marker grows a little every day until "not" fits in), `reels/295-hinglish-marked-word` (every letter ends with the same word; who stands behind it decides everything). Starter: `studio/src/v4/starter-marked-word/` (late, not late, 18 s, every part once). Kit: `studio/src/v4/kits/marked-word/`. All faces on two sheets: `gallery.tsx` (Commands).
 
 ## When to use, and when not
 
@@ -96,19 +96,20 @@ Use each once. The signature needs one of the first five.
 | Ending writes itself | and one more thing | 0.4 to 1 a letter | a list of `edit`, each to the same page with one more block: `blocks: [...].slice(0, n)` |
 | A signature stays, the name behind it changes | who sends it | 6 to 13 each | slot at x 246, x height 50, `[Aapka] {n:padosi}`, `mark on: "@+n"` |
 | The verdict under the word gets larger | worse and worse | 7 each | a second block under the slot, `size` 2.1, 2.9, 4.3 |
-| He reads it | attention | 8 to 10 a line | the mark is taken off (`out`), then one stroke a line of the letter |
+| He reads it | attention | 8 to 10 a line | one stroke a line; each line's `out` begins one frame before its stroke is done, so that no bars stay behind |
 | Last line of the page comes up | by the way | 16 | name it `{ps:...}`, `keep` it, `carry` it |
 
-Taken by the example films, do not repeat as a signature: a mark that grows over five days until "not" fits before "guilty", "about the cherries: guilty" (294); "not late" (starter). Taken colours: white and grey stock, black, yellow green (294); cream, slate blue, amber (starter). From the references, never rebuild: three posters side by side with product words marked in lime, orange and magenta; a news page with yellow lines and a zoom.
+Taken by the example films, do not repeat as a signature: a mark that grows over five days until "not" fits before "guilty", "about the cherries: guilty" (294); letters signed "Aapka ...", "spam" in three sizes, a reader's strokes down a letter, a reply by hand at the end (295); "not late" (starter). Taken colours: white and grey stock, black, yellow green (294); pink, blush and cream, dark blue, orange (295); cream, slate blue, amber (starter). From the references, never rebuild: three posters side by side with product words marked in lime, orange and magenta; a news page with yellow lines and a zoom.
 
-## Six structures
+## Seven structures
 
 1. **Accused and acquitted.** The word is a reproach on every page, grows alone, hits the harmless ones, gets room, is turned round (294).
 2. **The definition.** A dictionary page, then life: each page shows another meaning, the last one is yours.
 3. **One sentence, ten pages.** The slot carries a sentence, a word a page; it is read once quickly and once slowly.
 4. **Two words.** Two marked words far apart in a text; every page brings them closer; in the last they are neighbours.
 5. **The small print.** Begins with the big promise in large type, goes down into the small print and finds the better one there.
-6. **The diary.** The same page each day, one neighbour word changes.
+6. **The signature.** The slot stands at the left (x 246), a name behind it changes from letter to letter; the last name is yours (295).
+7. **The diary.** The same page each day, one neighbour word changes.
 
 ## Colour, type, sound
 
