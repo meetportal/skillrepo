@@ -1,5 +1,6 @@
 {
- "title": "TwoHalves298 (english)",
+ "title": "Two halves, same email (english)",
  "language": "english",
- "script": "Write the words of the film here, spoken or on screen."
+ "voice_name": "Jade, cut from track 66",
+ "script": "Same email. Same minute. This one lands in spam. And this one... gets a reply. Nothing in the copy changed. Only where it was sent from. The top one? Your company domain. The bottom one? Its own sending domain. So when something goes wrong... your real domain never feels it. Mailinfra sets all of that up for you. Start free at mailinfra.co."
 }

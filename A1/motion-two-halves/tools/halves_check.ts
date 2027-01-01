@@ -15,14 +15,14 @@ const name = (it: Item, h?: Half) => { const q = h ? inHalf(it, h) : it; return 
 const TYPE = "say size align lead font wght wdth track pairs".split(" "), OWN: Record<string, string[]> = { word: [...TYPE, "beats"], sheet: [...TYPE, "w", "h", "round", "write"], disc: ["r"], ring: ["r", "line"], half: ["r", "face"], box: ["w", "h", "round"], path: ["d"] };
 const NEED: Record<string, string[]> = { word: ["say", "size"], sheet: ["w", "h"], disc: ["r"], ring: ["r", "line"], half: ["r"], box: ["w", "h"], path: ["d"] };
 const PROP = "x y rot s tone keys in out show live".split(" "), BASE = [...PROP, ..."kind side id a b late mirror with turns set last".split(" ")], SIDES = ["both", "a", "b", "across", "over"];
-const KEY = "at len curve tone x y rot s w h r line round".split(" "), BKEY = "at len curve x y angle apart carry".split(" "), WAYS = ["border", "edge", "left", "right", "top", "bottom", "cut"], TONES = ["ink", "second", "ground", "other"];
+const KEY = "at len curve tone x y rot s w h r line round".split(" "), BKEY = "at len curve x y angle lean apart carry".split(" "), WAYS = ["border", "edge", "left", "right", "top", "bottom", "cut"], TONES = ["ink", "second", "ground", "other"];
 const only = (who: string, o: object, list: string[]) => { for (const p of Object.keys(o)) if (!list.includes(p)) fault.push(`${who}: "${p}" means nothing here; it knows ${list.join(", ")}`); };
 const curve = (who: string, c: unknown) => { if (c !== undefined && !((c as string) in CURVES)) fault.push(`${who}: no curve "${c}"; there are ${Object.keys(CURVES).join(", ")}`); };
 const tone = (who: string, c: unknown) => { if (c !== undefined && !TONES.includes(c as string) && !/^#[0-9A-Fa-f]{6}$/.test(c as string)) fault.push(`${who}: tone "${c}" must be ${TONES.join(", ")} or look like #F6EEDD`); };
 const time = (who: string, k: { at?: unknown; len?: unknown }) => { if (typeof k.at !== "number") fault.push(`${who}: "at" (a frame) is missing`); if (k.len !== undefined && !((k.len as number) > 0)) fault.push(`${who}: len must be over 0; for a jump use curve: "cut"`); };
 only("film", film, "id frames look border items tones quiet rest_from bed sounds fx_db bed_db".split(" "));
 for (const h of ["a", "b"] as const) for (const [k, c] of Object.entries(film.look?.[h] ?? { ground: "missing" })) tone(`look.${h}.${k}`, TONES.includes(c) ? "?" : c);
-only("border", film.border, "x y angle apart keys line tone live".split(" "));
+only("border", film.border, "x y angle lean apart keys line tone live".split(" "));
 for (const k of film.border.keys ?? []) { only(`border key at ${k.at}`, k, BKEY); curve("border", k.curve); time("a border key", k); }
 for (const k of film.tones ?? []) { only("tones", k, ["at", "len", "curve", "a", "b"]); time("tones", k); for (const h of ["a", "b"] as const) for (const c of Object.values(k[h] ?? {})) tone(`tones at ${k.at}`, TONES.includes(c as string) ? "?" : c); }
 for (const k of film.quiet ?? []) { only("quiet", k, ["at", "len", "a", "b"]); time("quiet", k); for (const h of ["a", "b"] as const) if (k[h] !== undefined && !(k[h]! >= 0 && k[h]! <= 1)) fault.push(`quiet at ${k.at}: ${h} is a share from 0 (speaks) to 1 (gone)`); }
@@ -65,7 +65,7 @@ for (const f of [0, ...(film.tones ?? []).map((k) => k.at + (k.len ?? 14))]) {
 // 3. words against the picture
 const acts = new Map<number, Act[]>(), at = (f: number) => { let p = acts.get(f); if (!p) acts.set(f, (p = actsOf(film, f))); return p; };
 const colourAt = (f: number, x: number, y: number) => { const l = borderAt(film, f), h = halfAt(l, x, y), list = at(f); for (let i = list.length - 1; i >= 0; i--) { const q = list[i]!; if (q.half === "over" ? covers(q.d, q.m, x, y) && (!q.clip || covers(q.clip.d, q.clip.m, x, y)) : false) return q.fill; } for (let i = list.length - 1; i >= 0; i--) { const q = list[i]!; if (q.half === h && covers(q.d, q.m, x, y) && (!q.clip || covers(q.clip.d, q.clip.m, x, y))) return q.fill; } return tonesAt(film, f)[h].ground; };
-type T = { say: string; in: number; out: number; box: number[]; size: number; low: number; half: string; set?: boolean; last?: number };
+type T = { say: string; in: number; out: number; box: number[]; size: number; low: number; half: string; set?: boolean; last?: number; sp?: number };
 const texts: T[] = [], same = (it: Item) => !it.a && !it.b && !it.late;
 for (const it of film.items) {
   for (const h of (it.side === "across" || it.side === "over" ? ["a"] : it.side === "both" ? ["a", "b"] : [it.side]) as Half[]) {
@@ -83,8 +83,8 @@ for (const it of film.items) {
       if (share > best) { best = share; bestAt = f; }
       // a word that is half way in or is being covered is a tease; at rest it is a fault
       if (share < 0.93) { const last = runs[runs.length - 1]; if (last && last.out === f && speed < 0.5 && cutAt < 0) cutAt = f; continue; }
-      const last = runs[runs.length - 1], low = [...ok].sort((p, r) => p - r)[Math.floor(ok.length * 0.1)]!;
-      if (last && last.out >= f - 2) { last.out = f + 1; last.low = Math.min(last.low, low); last.box = box.map(Math.round); } else runs.push({ say: q.say.replace(/\n/g, " "), in: f, out: f + 1, box: box.map(Math.round), size: Math.round(size * Math.hypot(m[0], m[1])), low, half: it.side === "across" || it.side === "over" ? it.side : same(it) && it.side === "both" ? "both" : h, ...(it.set ? { set: true } : {}), ...(it.last !== undefined ? { last: it.last } : q.beats ? { last: Math.max(...q.beats) + (h === "b" ? it.late ?? 0 : 0) } : {}) });
+      const hushed = it.side === "a" || it.side === "b" || it.side === "both" ? quietAt(film, h, f) : 0, last = runs[runs.length - 1], low = [...ok].sort((p, r) => p - r)[Math.floor(ok.length * 0.1)]!;
+      if (last && last.out >= f - 2) { last.out = f + 1; if (hushed < 0.1) last.low = Math.min(last.low, low); if (speed <= (last.sp ?? 99)) { last.box = box.map(Math.round); last.sp = speed; } } else runs.push({ say: q.say.replace(/\n/g, " "), in: f, out: f + 1, sp: speed, box: box.map(Math.round), size: Math.round(size * Math.hypot(m[0], m[1])), low, half: it.side === "across" || it.side === "over" ? it.side : same(it) && it.side === "both" ? "both" : h, ...(it.set ? { set: true } : {}), ...(it.last !== undefined ? { last: it.last } : q.beats ? { last: Math.max(...q.beats) + (h === "b" ? it.late ?? 0 : 0) } : {}) });
     }
     const long = runs.filter((r) => r.out - r.in > 5);
     if (!long.length && !it.set) fault.push(`${name(it, h)} can never be read: at best ${Math.round(best * 100)} % of its edges show, at frame ${bestAt}. It is cut by the border, covered, off the frame or the colour of its ground. side "across" is for words that cross the border`);
@@ -114,7 +114,7 @@ console.log("the border rests: " + (rests.join("; ") || "never"));
 for (const s of film.sounds) if (s.f < 0 || s.f >= film.frames) fault.push(`sound ${s.s} at ${s.f} lies outside the film`);
 const out = path.resolve(import.meta.dir, "../reels", film.id); mkdirSync(out, { recursive: true });
 const { id, frames, rest_from, bed, sounds } = film;
-writeFileSync(path.join(out, "film.json"), JSON.stringify({ id, frames, rest_from, grounds: [[film.look.a.ground, 0]], texts: texts.filter((t) => !t.set), bed, sounds, ...(film.fx_db !== undefined ? { fx_db: film.fx_db } : {}), ...(film.bed_db !== undefined ? { bed_db: film.bed_db } : {}) }, null, 1));
+writeFileSync(path.join(out, "film.json"), JSON.stringify({ id, frames, rest_from, grounds: [[film.look.a.ground, 0]], texts: texts.filter((t) => !t.set).map(({ sp, ...t }) => t), bed, sounds, ...(film.fx_db !== undefined ? { fx_db: film.fx_db } : {}), ...(film.bed_db !== undefined ? { bed_db: film.bed_db } : {}) }, null, 1));
 console.log("when each word can be read, size, lowest contrast, half (safe area and ending: flow_check):");
 for (const t of texts) console.log(`  ${String(t.in).padStart(4)} to ${String(t.out).padStart(4)}  ${t.size} px  ${t.low.toFixed(1)}  ${t.half.padEnd(6)} ${t.say}${t.set ? "  (set)" : ""}`);
 for (const t of texts) if (!t.set && t.low < (t.size < 90 ? 4.2 : 3)) note.push(`"${t.say}" has a contrast of ${t.low.toFixed(1)} at ${t.size} px`);

@@ -55,8 +55,8 @@ export type Item = Props & {
 export type Tones = { ground: string; ink: string; second?: string };
 export type Look = { a: Tones; b: Tones; /** paper and writing of sheets */ sheet?: { paper: string; ink: string }; font?: string; wght?: number; wdth?: number; track?: number };
 /** `carry` 0: the halves stay where they are and are covered or laid open. 1: what is in them goes along. Turns carry unless told otherwise, pushes do not. */
-export type BorderKey = { at: number; len?: number; curve?: Curve; x?: number; y?: number; angle?: number; apart?: number; carry?: number };
-export type Border = { x?: number; y?: number; angle?: number; /** px from the border to the seat of each half: 260 level, 270 upright */ apart?: number; keys?: BorderKey[]; /** a drawn line, for films that need one; at least 6 px */ line?: number; tone?: string; live?: (f: number, now: { x: number; y: number; angle: number }) => Partial<{ x: number; y: number; angle: number }> };
+export type BorderKey = { at: number; len?: number; curve?: Curve; x?: number; y?: number; angle?: number; /** degrees on top of `angle`: the border leans, the two halves and what is in them stay */ lean?: number; apart?: number; carry?: number };
+export type Border = { x?: number; y?: number; angle?: number; lean?: number; /** px from the border to the seat of each half: 260 level, 270 upright */ apart?: number; keys?: BorderKey[]; /** a drawn line, for films that need one; at least 6 px */ line?: number; tone?: string; live?: (f: number, now: { x: number; y: number; angle: number }) => Partial<{ x: number; y: number; angle: number }> };
 export type ToneKey = { at: number; len?: number; curve?: Curve; a?: Partial<Tones>; b?: Partial<Tones> };
 /** How far the ink of a half steps back towards its ground, 0 to 1. */
 export type Quiet = { at: number; len?: number; a?: number; b?: number };
@@ -70,15 +70,17 @@ const ordered = <T extends { at: number }>(k: T[] | undefined) => (k ?? []).slic
 export type Line2 = { x: number; y: number; angle: number; nx: number; ny: number; seats: Record<Half, [number, number]> };
 export const borderAt = (film: Film, f: number): Line2 => {
   const b = film.border;
-  let x = b.x ?? W / 2, y = b.y ?? 785, angle = b.angle ?? 0, sx = x, sy = y, sa = angle, apart = b.apart;
+  let x = b.x ?? W / 2, y = b.y ?? 785, angle = b.angle ?? 0, sx = x, sy = y, sa = angle, lean = b.lean ?? 0, apart = b.apart;
   for (const k of ordered(b.keys)) {
     if (f < k.at) break;
     const t = CURVES[k.curve ?? "glide"](f, k.at, k.len), c = k.carry ?? 0, ct = k.carry ?? 1;
     if (k.x !== undefined) { sx = mix(sx, sx + (k.x - x) * c, t); x = mix(x, k.x, t); }
     if (k.y !== undefined) { sy = mix(sy, sy + (k.y - y) * c, t); y = mix(y, k.y, t); }
     if (k.angle !== undefined) { sa = mix(sa, sa + (k.angle - angle) * ct, t); angle = mix(angle, k.angle, t); }
+    if (k.lean !== undefined) lean = mix(lean, k.lean, t);
     if (k.apart !== undefined) apart = mix(apart ?? Math.abs(Math.cos(rad(sa))) * 260 + Math.abs(Math.sin(rad(sa))) * 270, k.apart, t);
   }
+  angle += lean;
   if (b.live) { const q = b.live(f, { x, y, angle }); x = q.x ?? x; y = q.y ?? y; angle = q.angle ?? angle; }
   const nx = Math.sin(rad(angle)), ny = Math.cos(rad(angle)), ux = Math.sin(rad(sa)), uy = Math.cos(rad(sa)), e = apart ?? Math.abs(ux) * 270 + Math.abs(uy) * 260;
   return { x, y, angle, nx, ny, seats: { a: [sx - ux * e, sy - uy * e], b: [sx + ux * e, sy + uy * e] } };
@@ -243,8 +245,8 @@ export const actsOf = (film: Film, f: number): Act[] => {
 export const hesitate = (at: number, o: { from: number; to: number; axis?: "x" | "y"; wait?: number; carry?: number }): BorderKey[] => { const k = o.axis ?? "y", d = o.to - o.from, c = o.carry === undefined ? {} : { carry: o.carry }; return [{ at, len: 14, curve: "soft", [k]: o.from + d * 0.38, ...c }, { at: at + 15, len: 12, curve: "hand", [k]: o.from + d * 0.3, ...c }, { at: at + 27 + (o.wait ?? 6), len: 16, curve: "glide", [k]: o.to, ...c }]; };
 /** Something hits the border: it gives way `px` and comes back. 12 frames. */
 export const knock = (at: number, o: { from: number; px?: number; axis?: "x" | "y" }): BorderKey[] => { const k = o.axis ?? "y"; return [{ at, len: 3, curve: "soft", [k]: o.from + (o.px ?? 18) }, { at: at + 3, len: 9, curve: "hand", [k]: o.from }]; };
-/** Leans to `by` degrees and is level again: the balance of the two halves is in question. */
-export const tip = (at: number, o: { from?: number; by?: number; len?: number; back?: number }): BorderKey[] => { const a = o.from ?? 0, n = o.len ?? 20; return [{ at, len: n, curve: "hand", angle: a + (o.by ?? 6), carry: 0 }, { at: at + n + (o.back ?? 8), len: n, curve: "heavy", angle: a, carry: 0 }]; };
+/** Leans by `by` degrees and is level again: the balance of the two halves is in question. What stands in the halves does not move. */
+export const tip = (at: number, o: { by?: number; len?: number; wait?: number } = {}): BorderKey[] => { const n = o.len ?? 20; return [{ at, len: n, curve: "hand", lean: o.by ?? 6 }, { at: at + n + (o.wait ?? 8), len: n, curve: "heavy", lean: 0 }]; };
 /** The border creeps: `steps` small moves with a rest after each, for "a little every day". */
 export const creep = (at: number, o: { from: number; to: number; steps: number; every?: number; len?: number; axis?: "x" | "y"; carry?: number }): BorderKey[] => { const k = o.axis ?? "y", every = o.every ?? 14; return Array.from({ length: o.steps }, (_, i) => ({ at: at + i * every, len: o.len ?? 9, curve: "soft" as const, [k]: o.from + ((o.to - o.from) * (i + 1)) / o.steps, ...(o.carry === undefined ? {} : { carry: o.carry }) })); };
 /** A thing handed over the border: an `across` item, so it takes the ink of the half it is in. Give it the rest of its props. */
