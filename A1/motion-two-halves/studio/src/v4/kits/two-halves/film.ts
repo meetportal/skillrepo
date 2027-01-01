@@ -31,6 +31,8 @@ type Props = {
   d?: string;
   /** half: the side its round back looks to */
   face?: "left" | "right" | "top" | "bottom";
+  /** sheet: with align "l" or "r" its word keeps this distance from the edge, in px; 0.36 of the size */
+  pad?: number;
   /** sheet: colour of its word */
   write?: string;
 };
@@ -122,11 +124,11 @@ const sets = new Map<string, Set>();
 const around = (b: Box[]): Box => [Math.min(...b.map((q) => q[0])), Math.min(...b.map((q) => q[1])), Math.max(...b.map((q) => q[2])), Math.max(...b.map((q) => q[3]))];
 /** A word or several lines (\n) round its own point: x by `align`, y is the base line of the first line. On a sheet the lines stand in its optical middle. */
 export const typeOf = (film: Film, q: Props, kind: Kind = "word"): Set => {
-  const { font = film.look.font, wght = film.look.wght, wdth = film.look.wdth, track = film.look.track ?? -0.03, size = 100, say = "", align = "c", pairs, lead = 0.96 } = q;
-  const key = JSON.stringify([font, wght, wdth, track, size, say, align, pairs, lead, kind]), hit = sets.get(key);
+  const { font = film.look.font, wght = film.look.wght, wdth = film.look.wdth, track = film.look.track ?? -0.03, size = 100, say = "", align = "c", pairs, lead = 0.96, pad = size * 0.36, w = 0 } = q, side = kind !== "sheet" || align === "c" ? 0 : align === "l" ? pad - w / 2 : w / 2 - pad;
+  const key = JSON.stringify([font, wght, wdth, track, size, say, align, pairs, lead, kind, side]), hit = sets.get(key);
   if (hit) return hit;
   const rows = say.split("\n"), set0 = rows.map((t) => layout(t, { size, font, wght, wdth, track, pairs })), base = kind === "sheet" ? set0[0]!.cap / 2 - ((rows.length - 1) * size * lead) / 2 : 0;
-  const lines = set0.map((line, i) => ({ line, x: startX(line, 0, align), y: base + i * size * lead })), words: Set["words"] = [];
+  const lines = set0.map((line, i) => ({ line, x: startX(line, side, align), y: base + i * size * lead })), words: Set["words"] = [];
   lines.forEach(({ line, x, y }, r) => {
     let from = 0;
     for (const w of rows[r]!.split(" ")) {
