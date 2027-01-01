@@ -52,7 +52,7 @@ const readAt = (s: Shot, f: number) => { let r = s.read ?? []; for (const q of e
 /** One letter run as it stands now: x, y in page px about the slot, s its scale. */
 export type Live = { p: Piece; x: number; y: number; s: number; o: number; blur: number; shown: number; hold: boolean };
 export type Band = { on: string; d: string; ink: string; x0: number; x1: number; y0: number; y1: number };
-export type Now = { shot: number; page: string; paper: string; ink: string; v: [number, number, number]; zoom: number; push: number; live: Live[]; bands: Band[]; shapes: (Shape & { o: number; blur: number; dx: number; dy: number })[] };
+export type Now = { shot: number; page: string; paper: string; ink: string; v: [number, number, number]; zoom: number; push: number; blurAt: (x: number, y: number) => number; live: Live[]; bands: Band[]; shapes: (Shape & { o: number; blur: number; dx: number; dy: number })[] };
 
 const pairs = (a: Piece[], b: Piece[]) => { // longest common run of words, named phrases first
   const m = new Map<Piece, Piece>(), named = new Map<string, Piece[]>();
@@ -115,11 +115,12 @@ const readNames = (s: Shot, f: number) => [...new Set_([...marksAt(s, f).filter(
 /** Names that are marked or meant to be read at a frame. */
 export const readable = (film: Film, f: number) => readNames(film.shots[shotAt(film, f)]!, f);
 
+/** Blur in px at a place of the page; letters far from the slot are soft. */
+const lens = (film: Film, softness: number) => { const [rx, ry] = film.look.clear ?? [680, 400]; return (x: number, y: number) => { const d = Math.hypot(x / rx, y / ry), t = clamp((d - 0.95) / 1.5); return 9 * t * t * (3 - 2 * t) * softness; }; };
 export const now = (film: Film, f: number): Now => {
   const n = shotAt(film, f), s = film.shots[n]!, next = film.shots[n + 1]?.at ?? film.frames, v = stageAt(film, f), { now: name, n: done, e } = pagesAt(s, f), page = pageOf(film, name), { set, from } = editedSet(film, s, done), ink = page.ink ?? film.look.ink;
   const marks = marksAt(s, f), read = readAt(s, f), held = new Set_(["@", ...marks.flatMap((m) => m.on.split("+")), ...read]), keep = new Set_(["@", ...(s.clear?.keep ?? [])]), stay = new Set_(["@", ...(s.build?.keep ?? [])]);
-  const push = 1 + (s.push ?? 0) * lin(f, s.at, next), softness = keyed(s.soft, f, film.look.soft ?? 1), [rx, ry] = film.look.clear ?? [540, 400];
-  const blurAt = (x: number, y: number) => { const d = Math.hypot(x / rx, y / ry), t = clamp((d - 0.95) / 1.5); return 9 * t * t * (3 - 2 * t) * softness; };
+  const push = 1 + (s.push ?? 0) * lin(f, s.at, next), softness = keyed(s.soft, f, film.look.soft ?? 1), blurAt = lens(film, softness);
   let live: Live[] = [];
   const add = (p: Piece, x: number, y: number, k: number, o: number, shown = 99, hold = !!p.name && held.has(p.name)) => live.push({ p, x, y, s: k, o, shown, hold, blur: hold ? 0 : blurAt(x + p.w / 2, y) });
   if (e && f < e.at + (e.len ?? 14) + 90 && !(s.clear && f >= s.clear.at)) {
@@ -160,7 +161,7 @@ export const now = (film: Film, f: number): Now => {
     }
   }
   const shapes = set.shapes.map((r) => { const a = gone(s.clear, f, r.x + r.w / 2, r.y, false), b = gone(s.build, f, r.x + r.w / 2, r.y, true); return { ...r, o: a.o * b.o, dx: a.dx + b.dx, dy: a.dy + b.dy, blur: blurAt(clamp(0, r.x, r.x + r.w), r.y) }; }).filter((r) => r.o > 0);
-  return { shot: n, page: name, paper: page.paper ?? film.look.paper, ink, v, zoom: v[2] / film.slot.xh, push, live, bands, shapes };
+  return { shot: n, page: name, paper: page.paper ?? film.look.paper, ink, v, zoom: v[2] / film.slot.xh, push, blurAt, live, bands, shapes };
 };
 
 /** Where a named phrase stands on the screen at a frame: [x0, y0, x1, y1] and its x height. */
