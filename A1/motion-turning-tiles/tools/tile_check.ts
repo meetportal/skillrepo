@@ -18,7 +18,7 @@ const KNOWN: Record<string, string[]> = {
   board: "id cols rows size x y ink paper bed width tiles does from until".split(" "),
   act: "do at len step order from ease tuck bed sound cells by block seed goal rest loose to axis lean tries hold knocks beats grow".split(" "),
   run: "id board from at speed r fill start go trail trailFrom tail count every long until turns sound".split(" "),
-  words: "text board cell size fill at out in len outLen outBy align valign dx dy pad plate stuck lies wght track pairs face set last".split(" "),
+  words: "text board cell size fill at out in len outLen outBy align valign dx dy pad plate bed stuck lies wght track pairs face set last".split(" "),
   camera: "at v len curve".split(" "),
 };
 const known = (o: object, k: string, name: string) => Object.keys(o).forEach((q) => { if (!KNOWN[k]!.includes(q)) faults.push(`${name}: there is no "${q}"; there are ${KNOWN[k]!.join(" ")}`); });

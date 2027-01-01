@@ -52,7 +52,7 @@ export type Run = {
   /** tile and the edge it comes in by; "mid" starts in the middle of a tile with a way through it, leaving by `go` */
   from: [number, number, Side];
   at: number;
-  /** px a frame; or [[frame, speed], ...] */
+  /** px a frame; or [[frame, speed], ...]. 0: stands still where `start` puts it */
   speed?: number | [number, number][];
   /** radius in px */
   r: number; fill: string;
@@ -90,6 +90,8 @@ export type Words = {
   pad?: number;
   /** the field itself is a big tile in this colour that turns over with the words */
   plate?: string;
+  /** what shows behind the plate while it turns over; default the bed of the board */
+  bed?: string;
   /** printed on the tile of `cell` (or on a block of n by n tiles that turns as one: cell [c, r, n, n]): goes round with it. `lies`: quarters it is turned at the beginning */
   stuck?: boolean; lies?: number;
   wght?: number; track?: number; pairs?: Record<string, number>; face?: string;
@@ -362,7 +364,11 @@ export const tracks = (film: Film): Track[] => {
     else if (!still) { limit = q.L - run.r * (here.n > 1 ? 0 : 1); why = "its tile is turning"; }
     else if (!off) {
       const np = pose(lives(film, b.id)[nr]![nc]!, nc, nr, s, f);
-      if (!settled(np) || !ports(seenAs(np)).includes(mod(exit + 2)) || np.hidden) { limit = q.L - run.r; why = `tile ${nc},${nr} is shut`; }
+      if (!settled(np) || !ports(seenAs(np)).includes(mod(exit + 2)) || np.hidden) {
+        // a tile stuck askew reaches over its edge: stop at the tile, not under it
+        const askew = np.moving && np.move!.how === "refuse" && (np.move!.hold ?? 0) > 0.5 ? (s / 2) * (Math.SQRT2 * Math.cos(((45 - (Math.abs(np.move!.by) % 90)) * Math.PI) / 180) - 1) : 0;
+        limit = q.L - run.r - askew; why = `tile ${nc},${nr} is shut`;
+      }
     }
     const half = (k: Run) => (k.long ? k.long / 2 : k.r);
     for (const o of bodies) {
@@ -372,6 +378,7 @@ export const tracks = (film: Film): Track[] => {
       else if (!off && o.cur.c === nc && o.cur.r === nr && mod(o.cur.a + seenAs(pose(lives(film, b.id)[nr]![nc]!, nc, nr, s, f)).turn) === mod(exit + 2) && q.L + o.u - gap < limit) { limit = q.L + o.u - gap; why = "queue"; }
     }
     const v0 = speedAt(run, f);
+    if (v0 === 0 && q.v <= 0) { q.v = 0; q.cur.u.push(q.u); continue; } // speed 0: it stands where it was put, whatever comes near
     q.v += clamp(v0 - q.v, -v0 * 0.5 - 1, v0 * 0.16 + 0.2);
     let u = q.u + q.v;
     if (u >= limit) {

@@ -57,7 +57,7 @@ const Under: FC<{ film: Film; b: Board; f: number; z: number; list: Here[]; runs
       {moving.map(({ c, r, p }) => (
         <g key={`m${c},${r}`} transform={spin(p, c, r, s)}>
           <rect x={lap(p) ? -o : 0} y={lap(p) ? -o : 0} width={s + (lap(p) ? 2 * o : 0)} height={s + (lap(p) ? 2 * o : 0)} fill={colour(film, p.tile.paper ?? b.paper)} />
-          <Mark film={film} b={b} t={p.tile} o={lap(p) ? o : 0} />
+          <Mark film={film} b={b} t={p.tile} o={o} />
           <g transform={`rotate(${p.tile.turn * 90} ${s / 2} ${s / 2})`}><Trails film={film} b={b} list={runs} f={f} c={c} r={r} from={faceSince(film, b, c, r, f)} /></g>
         </g>
       ))}
@@ -87,7 +87,7 @@ const Word: FC<{ film: Film; w: Words; f: number }> = ({ film, w, f }) => {
   if (w.plate) turn = `translate(0 ${Y + H / 2}) scale(1 ${px}) translate(0 ${-Y - H / 2})`;
   return (
     <>
-      {w.plate && px < 0.999 && <rect x={X} y={Y} width={W} height={H} fill={colour(film, boardOf(film, w.board).bed ?? boardOf(film, w.board).ink)} />}
+      {w.plate && px < 0.999 && <rect x={X} y={Y} width={W} height={H} fill={colour(film, w.bed ?? boardOf(film, w.board).bed ?? boardOf(film, w.board).ink)} />}
       <g transform={turn}>
         {w.plate && <rect x={X - 0.4} y={Y - 0.4} width={W + 0.8} height={H + 0.8} fill={colour(film, w.plate)} />}
         <g fill={colour(film, w.fill)}>
