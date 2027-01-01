@@ -1,7 +1,7 @@
 import { FC, ReactNode } from "react";
 import { AbsoluteFill } from "remotion";
 import { clamp, leave, lin } from "./ease";
-import { Board, boardOf, camera, colour, eased, Film, lives, placeAt, pose, Pose, runnerAt, setWords, Track, tracks, Words } from "./film";
+import { Board, boardOf, camera, colour, eased, Film, lives, pinned, placeAt, pose, Pose, runnerAt, setWords, Track, tracks, Words } from "./film";
 import { mark, mod, Tile, wayPath } from "./tiles";
 export * from "./data";
 export { camera, runnerAt, toScreen, tracks } from "./film";
@@ -57,7 +57,7 @@ const Under: FC<{ film: Film; b: Board; f: number; z: number; list: Here[]; runs
       {moving.map(({ c, r, p }) => (
         <g key={`m${c},${r}`} transform={spin(p, c, r, s)}>
           <rect x={lap(p) ? -o : 0} y={lap(p) ? -o : 0} width={s + (lap(p) ? 2 * o : 0)} height={s + (lap(p) ? 2 * o : 0)} fill={colour(film, p.tile.paper ?? b.paper)} />
-          <Mark film={film} b={b} t={p.tile} o={lap(p) ? o : 0} />
+          <Mark film={film} b={b} t={p.tile} o={o} />
           <g transform={`rotate(${p.tile.turn * 90} ${s / 2} ${s / 2})`}><Trails film={film} b={b} list={runs} f={f} c={c} r={r} from={faceSince(film, b, c, r, f)} /></g>
         </g>
       ))}
@@ -65,7 +65,8 @@ const Under: FC<{ film: Film; b: Board; f: number; z: number; list: Here[]; runs
   );
 };
 
-const Word: FC<{ film: Film; w: Words; f: number }> = ({ film, w, f }) => {
+const Word: FC<{ film: Film; w: Words; f: number }> = ({ film, w: given, f }) => {
+  const w = pinned(film, given, f);
   const at = Array.isArray(w.at) ? w.at : [w.at];
   if (f < at[0]!) return null;
   const q = setWords(film, w), len = w.len ?? 10, outLen = w.outLen ?? 6, [X, Y, W, H] = q.field;
@@ -87,7 +88,7 @@ const Word: FC<{ film: Film; w: Words; f: number }> = ({ film, w, f }) => {
   if (w.plate) turn = `translate(0 ${Y + H / 2}) scale(1 ${px}) translate(0 ${-Y - H / 2})`;
   return (
     <>
-      {w.plate && px < 0.999 && <rect x={X} y={Y} width={W} height={H} fill={colour(film, boardOf(film, w.board).bed ?? boardOf(film, w.board).ink)} />}
+      {w.plate && px < 0.999 && <rect x={X} y={Y} width={W} height={H} fill={colour(film, w.bed ?? boardOf(film, w.board).bed ?? boardOf(film, w.board).ink)} />}
       <g transform={turn}>
         {w.plate && <rect x={X - 0.4} y={Y - 0.4} width={W + 0.8} height={H + 0.8} fill={colour(film, w.plate)} />}
         <g fill={colour(film, w.fill)}>
