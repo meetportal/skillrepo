@@ -59,6 +59,7 @@ Pairs that always work (apart 1.5 and more): `dela` + `newsreader`, `unbounded` 
 - **Silence is a line too.** 10 to 20 frames before the turn, nothing moves, nothing sounds.
 - First frame: the first word already lands (`at: -5`). Last second: one small thing is still said.
 - Grounds: at most one change in 45 frames. A cut for a blow, a wipe of 12 for a change of mood.
+- `from` and `drain` together: the falling letters pass the ones that stay for 6 to 8 frames. Let the new line stand higher than the old one, or use `exit: "cut"`.
 - **Ten seconds** hold two roles, one change of face and about ten words.
 
 ## Devices
@@ -75,6 +76,7 @@ Use each once. The signature needs one of the first five.
 | Tries every face | choice, doubt | 4 each | `how: "run", via: ["sure", "faint"], len: 8` on a line with `width` |
 | Interrupted | no | 9 | `stop: { at, after: 3 }` and `push: [{ by: "other", dy: -150 }]` |
 | Said by the other | agrees, or mocks | with the beat | `say: "Eight? [guest:Eight.]"` |
+| Name as a poster | that is all | 7 a row | the same in two rows with `block: true`, then `.co` comes in by `recast` |
 | One name, two faces | together | 7 | `say: "Mail[learns:infra]"` without a space |
 | Takes all the room | sure of itself | 7 a row | `width: 920, block: true, climb: 1285` |
 | Very small in an empty frame | hurt, sulks | | `size: 50` in the loud face, low at one side |
@@ -83,7 +85,8 @@ Use each once. The signature needs one of the first five.
 | Two verdicts, one place | the same judge | cut | two lines, same role, place and ground, far apart in time |
 | One word louder | stress | | `say: "quite [*1.9:loud]"` |
 | All fall down | the plan is off | 16 | `exit: "drain"` |
-| Slow word | patience | 24 | `enter: "rise", enterLen: 24` |
+| Slow word | patience | 20 | `enter: "spell", enterLen: 4` (frames a letter) or `"rise", enterLen: 24` |
+| One word, a stack of faces | so many | 5 a row | one line for each face, same `width`, `quick: true`, 16 frames in all, then the chosen one alone |
 | Word grows into an address | that is where | 12 | `recast` `say: "infra.co", how: "blend"` on a line with `width` |
 | Last word | has learnt nothing | 7 | a tiny line of the loud one in the last second |
 | Back to back | disagree | | `align: "l"` high, `align: "r"` low, never the same height |
@@ -135,7 +138,7 @@ One speaker may play all roles; the faces do the rest. Put a track into `studio/
 4. Draft, sheet of 6 frames a second; read only the words, in order; a fresh critic with the stills and the rules above.
 5. Final, checks on the finished file, both copies.
 
-Honest times on 4 cores without a graphics card: check under 1 s, 12 stills 12 s, draft of 28 s film 25 s, @@FINAL@@. A film one to two hours, most of it casting and where words stand.
+Honest times on 4 cores without a graphics card: check under 1 s, 12 stills 12 s, draft of 28 s film 25 s, final with both copies 60 to 80 s. A film one to two hours, most of it casting and where words stand.
 
 ## Commands
 
@@ -162,7 +165,7 @@ tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>  
 .venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4
 ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=170:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg     # seven seconds; ten: -t 10, tile=12x5
 ```
-Exit code 1 of a check means a line that starts with FAULT. Stills are `f0030.jpg`; with `FORMAT=png` png. Of the two finals the plain one is for keeping, `-drive` the smaller one for sending.
+Exit code 1 of a check means a line that starts with FAULT; while names or values are wrong there is no `film.json`. Stills are `f0030.jpg`; with `FORMAT=png` png. Of the two finals the plain one is for keeping, `-drive` the smaller one for sending.
 
 ## How the kit thinks: `film.ts`
 
@@ -178,7 +181,7 @@ export const film: Film = {
     { id: "plan", role: "loud", say: "Just a\nsmall\nparty.", at: -5, beats: [-5, 2, 12, 26], width: 900, block: true, y: 560, out: 84, exit: "drain" },
     { id: "hm", role: "calm", say: "small?", at: 50, size: 62, y: 1210, out: 84 },
   ],
-  rest_from: 400,          // frame of the last information
+  rest_from: 400,          // frame of the last thing one must know, 75 before the end (with --scene a third of the film: 200 of 300); a closing joke does not count
   bed: [{ from: 0, to: 540, chord: ["D3", "A3", "F#4"], db: -38, fade: 30 }], sounds: [{ f: 2, s: "thud", note: "D3", db: -18 }],
 };
 ```
@@ -188,13 +191,13 @@ Pixels, y down. Frames are whole numbers, 30 a second. Colours with six figures.
 - **say**: `\n` new row; `[role:words]` another role says them; `[*1.7:word]` larger; `[role*1.7:word]` both; no space before the bracket: one word. Apostrophes become curly by themselves. Capitals as you write them.
 - **Place**: `x, y` is the base line of the first row; `x` is the left edge, middle or right edge by `align`. Without `x`: 80, 540 or 1000. Rows follow at the natural distance, or `lead` in sizes; `rot` degrees.
 - **Size**: one of `size`; `width` (the widest row gets so wide); `width` with `block: true` (every row does, `gap` px between). `manner`: "say" 88, "shout" block of 920, "aside" 46, "whisper" 36 and spelled, "mutter" 30.
-- **Time**: `at`, `beats` one frame for each word (a piece in brackets without space counts as a word, a whole `[*1.7:two words]` as two), `out` the frame it leaves (without: stays). `enter`, `enterLen`, `exit` "cut" "up" "down" "left" "right" "shrink" "sink" "drain", `exitLen`. A word of another role enters in that role's way unless the line has `enter`.
+- **Time**: `at`, `beats` one frame for each word (a piece in brackets without space counts as a word, a whole `[*1.7:two words]` as two), `out` the frame it leaves (without: stays). `enter` "cut" "drop" "push" "rise" "left" "right" "grow" "spell", `enterLen`, `exit` "cut" "up" "down" "left" "right" "shrink" "sink" "drain", `exitLen`. A word of another role enters in that role's way unless the line has `enter`.
 - **moves**: `[{ at, len: 18, x, y, size, rot, colour, curve }]`: `size` is times the set size; name only what changes. Curves `even glide soft hand fall cut`.
-- **recast**: `[{ at, word, to, how, len, say, via }]`: `word` is its number from 0 or its text. `how`: "cut" (default), "spread", "blend" (only for the same or nearly the same letters), "run" (needs `via`). The colour goes with the role. With `width` the word stays equally wide.
-- **stop**: `{ at: 136, after: 3 }`: word 3 gets a dash at frame 136, later words never come. **push**: `[{ by: "cops", dx, dy, len }]`.
+- **recast**: `[{ at, word, to, how, len, say, via }]`: `word` is its number from 0 or its text. `how`: "cut" (default), "spread", "blend" (only for the same or nearly the same letters), "run" (needs `via`). The word takes the colour of the new role; on another ground give the cast a second role with the same face and the colour for that ground. With `width` the row stays equally wide. In a line of several rows with `width` but without `block` all rows change size: give the word a line of its own.
+- **stop**: `{ at: 136, after: 3 }`: word number 3, counted from 0, gets a dash at frame 136, later words never come. Set `at` after that word has landed; the other one cuts in 2 to 6 frames later. **push**: `[{ by: "cops", dx, dy, len }]`.
 - **from**: `{ line: "question", len: 14 }`: letters arrive on the `beats` of this line and start `len` before; the first line's `out` is when the others leave. Capitals count as the same letter; a letter that is missing there simply appears (the check says which).
-- **climb**: 1285: the newest row stands there, older ones go up and out (with `block`, `set: true`). **drift**: 1.03 grows slowly all its life. **shiver**: `[{ at, len: 18, px: 9 }]`, once.
-- **over: true** may lie on another line; **set: true** may leave the frame and is not measured.
+- **climb**: 1285: the newest row stands there, older ones go up and out (with `block`, `set: true`). **drift**: 1.03 grows slowly all its life, from its `x`, `y`: with `width` start at 890 or less. **shiver**: `[{ at, len: 18, px: 9 }]`, once.
+- **over: true** may lie on another line; **set: true** may leave the frame, its place and contrast are not checked; **quick: true** one of a run, not read on its own, its time is not checked.
 - Helpers: `<CastFilm film={film} f={f}>` draws all, children lie above; `boxOf(film, "plan")` the ink `[x0, y0, x1, y1]` with all words; `apart("dela", "newsreader")`; `signs(film, f)` every letter of a frame with its box.
 
 ## Checks and traps

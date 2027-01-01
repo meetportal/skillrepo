@@ -3,8 +3,8 @@ import { Film } from "../kits/type-cast";
 /** Word starts from the voice, in frames. */
 const T = {
   okay: -5, ill: 21, just: 32, send: 39, every: 45, from: 56, my: 59, main: 64, domain: 71, what: 93, could: 102, go: 106, wrong: 110,
-  oh: 142, no: 152, spam: 175, and: 206, it: 214, took: 220, mine: 228, invoices: 232, taken: 246, fine: 265, wait: 294, you: 315, can: 325, pick: 331, different: 336, domains: 349, picked: 351,
-  ones: 370, just2: 382, for: 390, cold: 396, email: 403, have: 431, warm: 441, them: 446, up: 451, first: 464, slow: 482, slow2: 517, okay2: 544, this: 556, is: 561, actually: 570, working: 578,
+  oh: 142, no: 152, spam: 175, and: 206, it: 214, took: 220, mine: 228, invoices: 232, taken: 240, fine: 265, wait: 294, you: 315, can: 325, pick: 331, different: 336, domains: 349, picked: 351,
+  ones: 370, just2: 382, for: 390, cold: 396, email: 403, have: 426, warm: 441, them: 446, up: 451, first: 464, slow: 482, slow2: 517, okay2: 544, this: 556, is: 561, actually: 570, working: 578,
   reply: 602, so: 630, that: 638, whats: 645, mail: 652, infra: 659, does: 670, start: 684, free: 698, at: 708, co: 723, pay: 763, told: 801, end: 840,
 };
 const BUTTER = "#F6DE8C", BLACK = "#17130D", BRICK = "#A5321B";
@@ -26,7 +26,7 @@ export const film: Film = {
   ],
   lines: [
     { id: "plan", role: "sure", say: "Okay.\nI'll just\nsend\nevery\nthing\nfrom my\nmain\ndomain.", beats: [T.okay, T.ill, T.just, T.send, T.every, T.every + 5, T.from, T.my, T.main, T.domain], at: T.okay, width: 920, block: true, gap: 34, y: 860, climb: 1285, out: 88, exit: "up", exitLen: 7, set: true },
-    { id: "question", role: "sure", say: "What\ncould\ngo\nwrong?", beats: [T.what, T.could, T.go, T.wrong], at: T.what, width: 720, block: true, gap: 34, x: 80, y: 460, out: 124, exit: "drain" },
+    { id: "question", role: "sure", say: "What\ncould\ngo\nwrong?", beats: [T.what, T.could, T.go, T.wrong], at: T.what, width: 700, block: true, gap: 42, x: 80, y: 456, out: 124, exit: "drain" },
     { id: "ohno", role: "faint", say: "Oh\nno.", beats: [T.oh, T.no], at: T.oh, size: 462, lead: 1.13, x: 80, y: 790, from: { line: "question", len: 14 }, out: T.spam - 1, shiver: [{ at: T.no + 2, len: 18, px: 9 }], set: true },
     { id: "spam", ...VERDICT, say: "Spam.", at: T.spam - 1, out: T.fine - 3 },
     { id: "took", role: "faint", say: "And it took my", beats: [T.and, T.it, T.took, T.mine], at: T.and, colour: BUTTER, size: 84, x: 80, y: 960, out: T.fine - 3 },
@@ -41,25 +41,25 @@ export const film: Film = {
     { id: "different", role: "learns", say: "different", at: T.picked, enter: "cut", width: 920, x: 80, y: 880, out: T.ones - 2 },
     { id: "domains", role: "learns", say: "domains?", at: T.picked, enter: "cut", width: 920, x: 80, y: 1110, out: T.ones - 2 },
     { id: "ones", role: "learns", say: "Ones just for", beats: [T.ones - 2, T.just2 - 2, T.for - 2], at: T.ones - 2, size: 62, x: 80, y: 366, out: T.have },
-    { id: "have", role: "learns", say: "You have to", at: T.have, enter: "cut", beats: [T.have, T.have, T.have], size: 62, x: 80, y: 366, moves: [{ at: T.warm - 4, len: 11, y: 720, curve: "soft" }], out: T.slow },
+    { id: "have", role: "learns", say: "And you have to", at: T.have, enter: "cut", beats: [T.have, T.have, T.have, T.have], size: 62, x: 80, y: 366, moves: [{ at: T.warm - 4, len: 11, y: 804, curve: "soft" }], out: T.slow },
     { id: "cold", role: "faint", say: "cold", at: T.cold - 1, width: 920, x: 80, y: 1024, recast: [{ at: T.warm - 6, word: 0, to: "sure", say: "warm", how: "spread", len: 9 }], out: T.slow },
     { id: "email", role: "learns", say: "email.", at: T.email - 2, size: 118, x: 80, y: 1246, out: T.have },
     { id: "first", role: "learns", say: "them up\nfirst.", beats: [T.them - 2, T.up - 2, T.first - 5], at: T.them - 2, enterLen: 8, size: 100, x: 80, y: 1214, out: T.slow, set: true },
-    { id: "slow", role: "sure", say: "Slow\u2026", at: T.slow, colour: BUTTER, size: 56, x: 80, y: 1290, enter: "rise", enterLen: 20, out: T.okay2 - 6 },
-    { id: "slower", role: "calm", say: "slow\u2026", at: T.slow2 - 2, width: 920, x: 80, y: 900, enter: "rise", enterLen: 20, out: T.okay2 - 1, set: true },
+    { id: "slow", role: "sure", say: "Slow\u2026", at: T.slow, colour: BUTTER, size: 76, x: 80, y: 1290, enter: "rise", enterLen: 20, out: T.okay2 - 6 },
+    { id: "slower", role: "calm", say: "slow\u2026", at: T.slow2 - 2, width: 920, x: 80, y: 900, enter: "spell", enterLen: 4, out: T.okay2 - 1, set: true },
     // black on black until the light comes up under it
     { id: "okay", role: "learns", say: "Okay,", at: T.okay2 - 10, over: true, width: 920, x: 80, y: 640, enter: "cut", out: T.reply - 1, set: true },
     { id: "works", role: "learns", say: "this is actually\n[*1.65:working.]", beats: [T.this - 2, T.is - 2, T.actually - 2, T.working - 2], at: T.this - 2, size: 70, x: 80, y: 900, out: T.reply - 1 },
-    { id: "reply", ...VERDICT, say: "Reply!", at: T.reply - 1, out: T.mail - 2 },
+    // the same judge on the same spot, but this one arrives
+    { id: "reply", ...VERDICT, say: "Reply!", at: T.reply - 1, enter: "push", out: T.mail - 2 },
     // the answer is still there while it is understood; the name comes with the cut
-    { id: "so", role: "learns", say: "So that's what", beats: [T.so - 3, T.that - 2, T.whats - 3], at: T.so - 3, enter: "cut", size: 70, colour: BUTTER, x: 80, y: 980, out: T.mail - 2 },
-    { id: "big", role: "sure", say: "Mail\n[learns:infra]", beats: [T.mail - 2, T.infra - 2], at: T.mail - 2, width: 920, block: true, gap: 56, x: 80, y: 690, out: 681 },
+    { id: "so", role: "learns", say: "So that's what", beats: [T.so - 3, T.that - 2, T.whats - 3], at: T.so - 3, enter: "cut", width: 920, colour: BUTTER, x: 80, y: 980, out: T.mail - 2 },
+    { id: "name", role: "sure", say: "Mail\n[learns:infra]", beats: [T.mail - 2, T.infra - 2], at: T.mail - 2, width: 920, block: true, gap: 50, x: 80, y: 690, recast: [{ at: T.co - 4, word: 1, to: "learns", say: "infra.co", how: "blend", len: 12 }] },
     { id: "does", role: "learns", say: "does.", at: T.does - 4, enterLen: 4, size: 70, x: 1000, align: "r", y: 1250, out: 684 },
-    { id: "name", role: "sure", say: "Mail[learns:infra]", beats: [695, 695], at: 695, from: { line: "big", len: 14 }, width: 920, x: 80, y: 830, recast: [{ at: T.co - 4, word: 1, to: "learns", say: "infra.co", how: "blend", len: 12 }] },
-    { id: "start", role: "learns", say: "Start free at", beats: [T.start + 4, T.free, T.at - 2], at: T.start + 4, size: 46, x: 80, y: 665 },
-    { id: "pay", role: "learns", say: "Pay only once it works.", beats: [T.pay - 2, 767, 771, 777, 783], at: T.pay - 2, width: 920, x: 80, y: 968 },
-    // where "Fine." stood, as large as "Fine.": the same one has the last word, and is already growing again
-    { id: "told", role: "sure", say: "Told you.", beats: [T.told, T.told + 6], at: T.told, size: 56, x: 80, y: 1262, drift: 1.22 },
+    { id: "start", role: "learns", say: "Start free at", beats: [T.start + 4, T.free, T.at - 2], at: T.start + 4, size: 46, x: 80, y: 345 },
+    { id: "pay", role: "learns", say: "Pay only once it works.", beats: [T.pay - 2, 767, 771, 777, 783], at: T.pay - 2, width: 920, x: 80, y: 1040 },
+    // low on the left, where "Fine." stood: the same one has the last word, and is already growing again
+    { id: "told", role: "sure", say: "Told you.", beats: [T.told, T.told + 6], at: T.told, size: 62, x: 80, y: 1262, drift: 1.15 },
   ],
   rest_from: T.pay,
   // every voice has its own sound: the sure one lands with weight, the faint one is glass, the one who learns is plucked, the world is a key that is struck
@@ -78,8 +78,8 @@ export const film: Film = {
     { f: T.cold - 1, s: "glass", note: "G5", db: -24 }, { f: T.email - 2, s: "pluck", note: "D4", db: -28 }, ...[["G3", 0], ["B3", 2], ["D4", 5], ["G4", 7]].map(([note, k]) => ({ f: T.warm - 4 + (k as number), s: "pluck", note, db: -21 })), { f: T.warm + 3, s: "thud", note: "G2", db: -17 }, { f: T.first - 2, s: "pluck", note: "B4", db: -28 },
     { f: T.slow - 2, s: "air", len: 18, db: -32 }, { f: T.slow + 4, s: "thud", note: "Bb2", db: -23 }, { f: T.slow2 - 2, s: "pluck", note: "D4", db: -23 }, { f: T.slow2 + 6, s: "pluck", note: "F4", db: -26 },
     { f: T.okay2 - 1, s: "pluck", note: "D4", db: -20 }, { f: T.okay2 - 1, s: "pluck", note: "F4", db: -24 }, { f: T.working - 2, s: "pluck", note: "Bb4", db: -24 },
-    { f: T.reply - 1, s: "stamp", note: "D2", db: -12 }, { f: T.reply + 3, s: "pluck", note: "D5", db: -18 }, { f: T.reply + 6, s: "pluck", note: "F#5", db: -18 }, { f: T.reply + 9, s: "pluck", note: "A5", db: -19 },
-    { f: T.mail + 5, s: "thud", note: "D3", db: -16 }, { f: T.infra + 2, s: "pluck", note: "A4", db: -21 }, { f: 690, s: "air", len: 12, db: -31 }, { f: 695, s: "pluck", note: "D4", db: -22 }, { f: T.co, s: "pluck", note: "D5", db: -23 }, { f: T.pay, s: "pluck", note: "F#4", db: -28 }, { f: 783, s: "pluck", note: "A4", db: -28 },
+    { f: T.reply + 6, s: "stamp", note: "D2", db: -12 }, { f: T.reply + 9, s: "pluck", note: "D5", db: -18 }, { f: T.reply + 12, s: "pluck", note: "F#5", db: -18 }, { f: T.reply + 15, s: "pluck", note: "A5", db: -19 },
+    { f: T.mail + 5, s: "thud", note: "D3", db: -16 }, { f: T.infra + 2, s: "pluck", note: "A4", db: -21 }, { f: T.co, s: "pluck", note: "D5", db: -23 }, { f: T.pay, s: "pluck", note: "F#4", db: -28 }, { f: 783, s: "pluck", note: "A4", db: -28 },
     { f: T.told + 7, s: "thud", note: "D3", db: -18 }, { f: T.told + 13, s: "thud", note: "D2", db: -15 },
   ],
 };

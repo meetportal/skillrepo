@@ -13,6 +13,8 @@ import numpy as np
 
 short = "--scene" in sys.argv
 sys.argv = [q for q in sys.argv if q != "--scene"]
+if not pathlib.Path(sys.argv[1]).exists():
+    raise SystemExit(f"FAULT no {sys.argv[1]}: cast_check writes it when the names and values of film.ts are right")
 film = json.loads(pathlib.Path(sys.argv[1]).read_text())
 bad, note = [], []
 for x in film["texts"]:
@@ -35,7 +37,7 @@ for x in film["texts"]:
     if stay > 200 and x["out"] < film["frames"]:
         note.append(f"'{say}' stays {stay} frames")
 if film["frames"] - film["rest_from"] < (film["frames"] // 3 if short else 75):
-    bad.append(f"last information arrives {film['frames'] - film['rest_from']} frames before the end, needs {film['frames'] // 3 if short else 75}")
+    bad.append(f"last information arrives {film['frames'] - film['rest_from']} frames before the end, needs {film['frames'] // 3 if short else 75}: set rest_from to the last thing one must know, a closing joke does not count")
 if not short and not 540 <= film["frames"] <= 840:
     bad.append(f"length {film['frames']} frames, wanted 540 to 840")
 g = film["grounds"]

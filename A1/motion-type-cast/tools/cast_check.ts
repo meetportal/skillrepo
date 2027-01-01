@@ -1,6 +1,6 @@
 /** Checks a film of this kit without drawing it, and writes reels/<id>/film.json for flow_check.py and flow_sound.py.
  *  cd studio && bun ../tools/cast_check.ts src/v4/reel<NN>/film.ts        exit code 1 with a line that starts with FAULT */
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { apart, boxOf, FACES, Film, findWord, groundAt, parse, planOf, Sign, signs } from "../studio/src/v4/kits/type-cast/film";
 
@@ -48,10 +48,13 @@ for (const l of film.lines) {
   if (l.out !== undefined && l.out <= l.at) bad(`${w}: out ${l.out} is not after at ${l.at}`);
 }
 const done = () => { console.log([...notes.map((q) => "NOTE " + q), ...faults.map((q) => "FAULT " + q)].join("\n") || "clean"); process.exit(faults.length ? 1 : 0); };
-if (faults.length) done();
+// a film that cannot be laid out has no film.json: an old one would be checked by mistake
+const dir = path.join(path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), "reels", String(film.id));
+const stop = () => { rmSync(path.join(dir, "film.json"), { force: true }); done(); };
+if (faults.length) stop();
 
 let plan: ReturnType<typeof planOf>;
-try { plan = planOf(film); } catch (e) { bad((e as Error).message); done(); }
+try { plan = planOf(film); } catch (e) { bad((e as Error).message); stop(); }
 const union = (q: Sign[]) => [Math.min(...q.map((s) => s.box[0])), Math.min(...q.map((s) => s.box[1])), Math.max(...q.map((s) => s.box[2])), Math.max(...q.map((s) => s.box[3]))].map(Math.round) as [number, number, number, number];
 const lum = (c: string) => { const v = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255).map((q) => (q <= 0.03928 ? q / 12.92 : ((q + 0.055) / 1.055) ** 2.4)); return 0.2126 * v[0]! + 0.7152 * v[1]! + 0.0722 * v[2]!; };
 const ratio = (a: string, b: string) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
@@ -94,6 +97,6 @@ for (const l of film.lines) {
 for (const t of texts) if ((t.size as number) < 44 && !t.set) bad(`"${t.say}" has a small x of ${(t.size as number) / 2} px, needs 22`);
 const roles = new Set(film.lines.flatMap((l) => parse(l).map((w) => w.role))); for (const r of Object.keys(film.cast)) if (!roles.has(r) && !film.lines.some((l) => l.recast?.some((q) => q.to === r || q.via?.includes(r)))) note(`role ${r} never speaks`);
 if (new Set(Object.values(film.cast).map((r) => r.face)).size > 5) bad("more than five faces in a film");
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."), dir = path.join(root, "reels", film.id); mkdirSync(dir, { recursive: true });
+mkdirSync(dir, { recursive: true });
 writeFileSync(path.join(dir, "film.json"), JSON.stringify({ frames: film.frames, rest_from: film.rest_from, grounds: film.grounds.map((g) => [g.colour, g.at]), texts, bed: film.bed ?? [], sounds: film.sounds ?? [], ...(film.fx_db !== undefined ? { fx_db: film.fx_db } : {}), ...(film.bed_db !== undefined ? { bed_db: film.bed_db } : {}) }, null, 1));
-void readFileSync; done();
+done();

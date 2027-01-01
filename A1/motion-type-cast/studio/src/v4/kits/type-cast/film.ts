@@ -189,7 +189,7 @@ const signsOf = (film: Film, p: Plan, f: number, bare_ = false): Sign[] => {
       }
     } else if (f < at) continue;
     // a word of another role comes in that role's own way, unless the line says how
-    const how = c.role !== l.role && !l.enter && role.enter ? role.enter : p.enter, n = how === p.enter ? p.enterLen : ENTER[how], e: Parameters<typeof put>[8] = {}, word0 = cells.find((q) => q.word === c.word) ?? c, h = face.xh * c.s;
+    const how = p.words[c.word]?.dash ? "cut" : c.role !== l.role && !l.enter && role.enter ? role.enter : p.enter, n = how === p.enter ? p.enterLen : ENTER[how], e: Parameters<typeof put>[8] = {}, word0 = cells.find((q) => q.word === c.word) ?? c, h = face.xh * c.s;
     if (!src && f < at + n + 3) {
       const t = n ? lin(f + 1, at, at + n) : 1;
       if (how === "drop") { const u = f + 1 - at; e.dy = u < n ? -Math.max(420, h * 2.2) * (1 - (u / n) ** 1.9) : [h * 0.05, h * 0.025, 0][u - n] ?? 0; e.still = u >= n + 2; }
@@ -206,7 +206,7 @@ const signsOf = (film: Film, p: Plan, f: number, bare_ = false): Sign[] => {
       if (p.exit === "up") e.dy = -1900 * t; else if (p.exit === "down") e.dy = 1900 * t; else if (p.exit === "left") e.dx = -1300 * t; else if (p.exit === "right") e.dx = 1300 * t;
       else if (p.exit === "shrink") { e.k = Math.max(0.001, 1 - t); e.px = 0; e.py = c.y - h / 2; }
       else if (p.exit === "sink") { e.dy = h * 2.6 * t; e.clip = true; }
-      else if (p.exit === "drain") { const late = chance(c.word * 7 + c.n, 3) * 8, u = fall(f + 1, p.out + late, p.exitLen - 6); e.dy = 1900 * u; e.dx = (chance(c.word * 3 + c.n, 5) - 0.5) * 420 * u; e.rot = (chance(c.word * 5 + c.n, 9) - 0.5) * 50 * u; }
+      else if (p.exit === "drain") { const late = chance(c.word * 7 + c.n, 3) * 8, u = fall(f + 1, p.out + late, p.exitLen - 6); e.dy = 1900 * u; e.dx = (chance(c.word * 3 + c.n, 5) - 0.5) * 640 * u; e.rot = (chance(c.word * 5 + c.n, 9) - 0.5) * 50 * u; }
     }
     void role; put(key, d, c, x, y, s, fill, bx, e);
   }
