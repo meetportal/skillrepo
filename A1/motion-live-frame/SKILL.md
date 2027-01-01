@@ -96,7 +96,7 @@ Each once in a film. The signature comes from the first six.
 | Panes join again | agreed | 16 | `shape` to `part(box, i, 3, "rows")` (no gap), then `from: ["a", "b", "c"]` |
 | Each to its own view | apart | 26 | `camera` with `pan` in each piece, 3 frames apart |
 | Crowd to the horizon | all at once | 24 | `many: { nx: 27, ny: 13, dx: 185, dy: 62, grow: 0.9, brick: true }`, `dolly: 0.3` |
-| Single file | through one door | 50 | `ratio("door", ...)`, `many: { nx: 1, ny: 26, dx: 0, dy: 172 }` with an `even` move |
+| Single file | through one door | 50 | `ratio("door", ...)`, `many: { nx: 1, ny: 26, dx: 0, dy: 172 }` with an `even` move; it jams with `step: 0.85` |
 | Shutter | finished | 6 | `shape` with `curve: "slam"` to height or width 0 |
 | Door ajar | suspense | 6 + 30 | `crack(x, 12)`, later wider |
 | The frame bites | it is the one that took it | 5 + 4 | `slam` to two thirds, 8 frames, `slam` to a line on the thing; the thing gets `out` there |
@@ -110,6 +110,8 @@ Each once in a film. The signature comes from the first six.
 | Something leaves, frame stays | gone | 8 | nothing: leave the pane empty |
 
 Taken by the example films, do not repeat as a signature: a sunrise that is the dot of the i in "inbox" and a full screen that is the dot of the i in the name; an army of letters; a dot that the filter leaves outside and that is the missing dot of the name at the end; a frame that bites "invoices"; a sun behind three panes (302). Taken palettes: near black, ochre, bone, pale blue (302); grey green, navy, coral, sand (starter). From the references, never rebuild: a numeral cut out of black over a grey city; three upright colour panels that take turns; a toy browser window on mint; interface cards round a line.
+
+`frame_check` answers a shape of 8 to 12 frames with "twitch": right for a bite or a slit, wrong for a new aspect.
 
 ## Six structures
 
@@ -164,7 +166,7 @@ The world has no end: put each scene somewhere else on it (y 0, y 4000, x 9000),
   - `draw`: a form below; `ink` fills it, `ink2` is its line.
   - Both: `at`, `out` frames, `ink`, `s` scale, `sx`, `sy` squash, `rot` degrees, `enter` and `leave` "rise" "drop" "left" "right" (from behind its own line) or "cut", `len` of the entrance (12), `with: "other"` hangs it on another thing (x, y from there; moves, turns and grows with it), `only: ["a"]` seen in these panes only, `cut: true` may rest cropped, `far: 0.3` a distant thing: it travels only 0.3 as much as the world when the camera pans.
   - `move: [{ at, len, x, y, dx, dy, s, sx, sy, rot, ink, curve }]`: name only what changes; `dx, dy` from where the key before ended. Keys may overlap.
-  - `many: { nx, ny, dx, dy, grow, brick, lag }`: columns, rows going up and away, distances in px; `grow` 0.9 makes each row that much smaller; `lag` frames each row comes later in its `move`.
+  - `many: { nx, ny, dx, dy, grow, brick, lag }`: columns, rows going up and away, distances in px; `grow` 0.9 makes each row that much smaller; `lag` frames each row comes later in its `move`; `step: 0.85` in a `move` closes the ranks.
 - **Pane**: `box: [x, y, w, h]` on the screen, `view: [x, y, zoom]` the world point in its middle.
   - `hold: "pane"` (default): the world goes with the pane. `hold: "world"`: the world stands still on the screen and the pane is a hole over it; then `view` is the point in the middle of the screen, and `[540, 960, 1]` makes world and screen pixels the same.
   - `shape: [{ at, len, box, curve }]`. `camera: [{ at, len, curve, ... }]` with `v: [x, y, zoom]`, or from where it is `pan: px`, `tilt: px`, `dolly: 2` (twice as near), `crane: [px, 0.5]`, or `to: "thing", zoom: 2, off: [0, -80]`.
@@ -181,7 +183,7 @@ The world has no end: put each scene somewhere else on it (y 0, y 4000, x 9000),
 |---|---|---|
 | `disc(r)`, `ring(r, t)`, `rect(w, h)` | middle | `r` outer radius, `t` thickness inwards |
 | `stroke([[0, 0], [90, -60]], 12)` | as written | line 12 px wide in `ink`; several: a list of lists |
-| `letter(w, h, { open: true, width: 6 })` | middle of its foot | envelope, flap line in `ink2` |
+| `letter(w, h, { open: true, width: 6 })` | middle of its foot | envelope, flap band in `ink2` |
 | `half(r)`, `hill(w, h, lean)` | middle of its foot | `lean` -1 to 1 |
 | `steps(n, w, h)` | left foot | up to the right |
 | `corners([[x, y], ...])`, `path("M0 0L90 0L90 60Z", [x0, y0, x1, y1])` | as written | absolute commands in capitals; give the box for arcs. Parts that overlap stay solid, `{ ...path(d), holes: true }` cuts holes |
