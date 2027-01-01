@@ -71,7 +71,7 @@ Use each once. The signature needs one of the first six.
 | It turns by itself | the truth of it | 18 | `flip(id, { at, len: 18, axis: 90 })`, `back: { word }` |
 | Looks out from behind, put back | wants to, must not | 12 in, 8 out | a move of `y` under the pile, `curve: "fall"`, `hit: "tap"` |
 | Pile as a pocket | kept, out of the way | 16, then 9 | `gather` with `s: 2.1, y: 1440`: as wide as the picture; a card behind it is pushed down, a strip stays in sight |
-| Strewn over the frame, one pile on the word | made for you | 4 a card, rest, 11 | `deal` to `at([[x, y, rot], ...])` with `each: 4`, then the same cards to one `stack`, one `hit` |
+| They close round one, then over it | kept safe, made for you | 14, rest, 11 | `deal` from left and right at the same frame, then all to one place, the last card dealt one frame earlier is the lid |
 | Pile too high slides over | too much | 24 | `slump`, `stack(x, y, { mess: 0.5 })` |
 | One more card, and nothing | the last straw | 6, rest 15 | `slap` |
 | Card becomes the ground | this is where we are now | 18 | `grow(id, { at, word: { fs: 300, wy: -330 } })` |

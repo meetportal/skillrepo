@@ -15,7 +15,7 @@ Ground brick orange, and three kinds of cards that keep their colour to the end:
 | 386 to 480 | Sending domains, just for cold email. Easy to replace. | Six alike. One turns: "Spam." It is thrown out, the next one is the same. |
 | 481 to 560 | The rare card stays in the binder. | The pile is as wide as the picture now, a pocket. The navy card looks out, is pushed down, a strip stays. |
 | 570 to 645 | Then you draw this one. A reply. | One card is drawn as the first was. It turns: "Reply." and is the ground. |
-| 648 to 712 | Mailinfra builds your deck for you. | The navy card in the middle, sending domains from both sides round it. On "deck" they close over it; the name is the lid. |
+| 648 to 712 | Mailinfra builds your deck for you. | The navy card in the middle, blank cream ones from both sides round it. On "deck" they close over it; the name is the lid. |
 | 727 to 786 | Start free at mailinfra.co. | The pile opens like a blind: Start free. Pay only when it works. Mailinfra.co |
 | 786 to 840 | (silence) | The navy card looks out once more. It says "Fine." and goes back by itself. |
 
