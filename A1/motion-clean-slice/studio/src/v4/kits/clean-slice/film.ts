@@ -229,7 +229,7 @@ export const stateOf = (film: Film, id: string, f: number): State => {
       if (mv.ink !== undefined) { if (t >= 1) { p.ink = mv.ink; p.ink2 = undefined; } else p.ink2 = [mv.ink, t]; }
     });
     if (mv.part === undefined) { const t = cv(t0(0)); if (mv.x !== undefined) st.x = mix(st.x, mv.x, t); if (mv.y !== undefined) st.y = mix(st.y, mv.y, t); if (mv.s !== undefined) st.s = mix(st.s, mv.s, t); if (mv.rot !== undefined) st.rot = mix(st.rot, mv.rot, t); }
-    if (mv.recoil) { const q = f - mv.at - len - end; if (q > 0 && q < 9) { const v = mv.recoil * Math.sin(Math.min(1, q / 2) * Math.PI / 2) * Math.pow(1 - q / 9, 1.6); st.parts.forEach((p) => (p.al[fam]! += v)); } }
+    if (mv.recoil) { const q = f - mv.at - len - end; if (q > 0 && q < 9) { const v = mv.recoil * Math.sin(Math.min(1, q / 2) * Math.PI / 2) * Math.pow(1 - q / 9, 1.6); const l = m.fams[fam]!.lines[0]!; st.x += l.d[0] * v; st.y += l.d[1] * v; } }
     if (opens && f >= mv.at + len + end - 2 && st.parts.every((p) => still(p))) {   // everything lies where it was: the hair closes
       const t = clamp((f - (mv.at + len + end - 2)) / 2); for (let i = 0; i < nl; i++) { open[i]! *= 1 - t; if (t >= 1) { st.blade[i]!.head = 0; st.cutYet[i] = false; } }
     }

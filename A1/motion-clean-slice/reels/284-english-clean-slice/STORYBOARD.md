@@ -14,7 +14,7 @@
 | 258 to 350 | The orange blade runs on, the camera goes with it past "sent from" to "one domain" |
 | 352 to 490 | **Signature.** The same line cuts the picture itself. Orange: cold email, invoices, hiring, all of it. Each pushes the halves of "domain" further apart. They tremble |
 | 484 to 514 | One cut through the orange: cold email slides out, and the old domain closes to a calm gap with invoices and hiring |
-| 508 to 622 | Along the same line to the next place. "its own": two domains open one after the other, more slowly than anything else. "slowly." |
+| 514 to 622 | Along the same line to the next place. "its own domain": the same picture with one thing in it, opening more slowly than anything else. "slowly." |
 | 620 to 690 | "This morning". The upper half of "reply" waits. The missing lower half comes back, in orange, and clicks |
 | 691 to 840 | The picture itself is the two halves: grey above, orange below, and the name lies across the cut, out of line. On "works" it clicks true |
 
