@@ -1,0 +1,9 @@
+{
+ "title": "PlainCards (english)",
+ "language": "english",
+ "voice_name": "Brian (ElevenLabs premade)",
+ "language_code": "en",
+ "voice_settings": { "stability": 0.5, "similarity_boost": 0.8, "style": 0.3, "speed": 1.0 },
+ "model_id": "eleven_v4",
+ "script": "Flour. Water. Salt. And the one nobody mentions. Time. Then it is bread."
+}
