@@ -81,6 +81,7 @@ for (const c of [...contacts].sort((a, b) => a.f - b.f)) {
   const pan = Math.max(-0.5, Math.min(0.5, (toScreen(film, c.f, s.c, s.r)[0] - 540) / 900)), n = key[((Math.round(c.x) % key.length) + key.length) % key.length]!, same = taken.filter((f) => f === c.f).length;
   if (c.s === "slide") { if (!auto.some((q) => (q as { s: string; f: number }).s === "slide" && Math.abs((q as { f: number }).f - c.f) < 5)) auto.push({ f: Math.max(0, c.f), s: "slide", len: Math.max(5, Math.round(c.len ?? 10)), db: -33, pan: +pan.toFixed(2) }); continue; }
   if (same > 1) continue; taken.push(c.f);
+  if (c.s === "press") { auto.push({ f: c.f, s: "key", db: -17 - same * 6, pan: +pan.toFixed(2) }); continue; }
   auto.push({ f: c.f, s: c.s, note: c.s === "knock" ? key[0] : n, db: (c.s === "knock" ? -16 : c.s === "turn" ? -24 : -23 + Math.min(3, c.far * 0.4)) - same * 5, pan: +pan.toFixed(2) });
 }
 for (const s of film.sounds ?? []) if (s.f < 0 || s.f >= film.frames) fault.push(`sound ${s.s} at ${s.f} lies outside the film`);

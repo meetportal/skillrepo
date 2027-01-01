@@ -84,6 +84,7 @@ Use each once, the ones from "One tile walks out" on only once in a film and as 
 | Makes room | there is something between | 12 | `move: "ask", by: [0, -1]`, then `spell: "NOT"` in the free row |
 | Row closes up | it holds | 8 | `move: "ask", by: [0, 1], curve: "hit"` |
 | Refuses | not with me | 9 | `knock: "S", dir: "left"`, twice, 12 frames apart, nothing else moves |
+| Pressed | yes, do it; or: a load on it | 5 | `press: ["O", "K"]` |
 | Lifted and put back | look at this one | 14 | `lift: "E", until: frame` |
 | Blank tiles build | steps, wall, gate, table | 20 | `set: "... _*9"`, `spell: "_ _ _/_ _ _", from: "below", gap: 1` |
 | Long word breaks over rows | too much for one line | 24 | `spell: "TOO/MUCH"` |
@@ -187,7 +188,7 @@ Every event has `at`; those that bring tiles to a place (spell, move, swap, out,
 - **move**: `by: [1, 0]`, or `to: [3, 1]` (place of its first tile), or `path: [[c, r], ...]` for one tile. `rot` degrees: `rot: 0` stands a lying tile up.
 - **swap**: `["T", "E"]`. **out**: `to` an edge. **lie**: `spots: [[c, r, degrees], ...]`, one a tile.
 - **turn**: `into` letters in reading order, "_" blank; `axis` "x" (over its upper edge) or "y"; `look: "accent"` puts on another look; `id`.
-- **knock**: `dir`, `far` in cells (0.1). **lift**: `until`, `high` (1), `gap`. **tint**: `look`, without turning.
+- **knock**: `dir`, `far` in cells (0.1). **lift**: `until`, `high` (1), `gap`. **press**: pushed into the ground until `until` (5 frames), `deep` (0.7). **tint**: `look`, without turning.
 - **fields**: another ground for another place: `fields: [{ cols: [-60, -2.4], color: "#A3525A" }]` (also `rows`; in cells, a tile reaches half a cell to each side of its number). The camera travels over the border; lines there take their own `ink`.
 - **looks**: more colours: `look.looks: { night: { tile: "#1B2A4A", ink: "#FFFFFF" } }`, then `look: "night"` or at the start `paint: { T: "night" }`.
 - **lines**: `place` a cell (moves with the camera; the text begins at the edge of that tile) or `x, y` in px; `how` "set" letter by letter, "rise" from its base line, "cut"; `ink`; `last` frame of the last spoken word; `set: true` not checked.
