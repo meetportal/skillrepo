@@ -7,7 +7,7 @@ description: Make a brand film (1080x1920, 30 fps, 18 to 28 s) in Remotion on a 
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, word times, notes, sheets and code are.
 
-Example: `reels/290-english-turning-tiles` (six tiles make a lying loop; the last one turns by itself; drawn back, the whole loop turns a quarter and is the O of the address). Starter: `studio/src/v4/starter-turning-tiles/` (tea, 12 s). Kit: `studio/src/v4/kits/turning-tiles/`; every tile, letter, figure and move on sheets: `gallery.ts` (Commands).
+Examples: `reels/290-english-turning-tiles` (six tiles make a lying loop; the last one turns by itself; drawn back, the whole loop turns a quarter and is the O of the address), `reels/291-hinglish-turning-tiles` (one tile serves two roads, until a whole list stands before it; the stuck roads are turned over and are the word JAM). Starter: `studio/src/v4/starter-turning-tiles/` (tea, 12 s). Kit: `studio/src/v4/kits/turning-tiles/`; every tile, letter, figure and move on sheets: `gallery.ts` (Commands).
 
 ## When to use, and when not
 
@@ -31,7 +31,7 @@ Example: `reels/290-english-turning-tiles` (six tiles make a lying loop; the las
 | Runner | `r` 0.3 to 0.36 of the tube; speed 24 to 36 px a frame on screen, slow under 6 |
 | Key word in type | 120 to 200 px; second line 80 to 120; smallest 64 |
 | Word in tiles | 9 columns of 90 px fill the width; break longer words (MAIL / INFRA). Count: I . ! space 1, M T W 3, all others 2 |
-| Reading zone | x 70 to 1010, y 270 to 1300. Tiles use the rest: let the way begin in the lower third, let the block run off one side |
+| Reading zone | x 70 to 1010, y 270 to 1300. Tiles use the rest: let the way begin in the lower third, let the block run off one side, let tall letters run off below |
 | Tiles that move at once | 1 in a scene, a front of 10 to 25 in a wave |
 
 ## Motion
@@ -83,6 +83,9 @@ Use each once. The signature needs one of the first six.
 | Turned over | another one | 14 | `do: "over", cells: [[3, 3]], to: "bar0:ink/pale"` |
 | Lid | nobody sees | 50 to 70 | `"bend2:ink/pale!"`, runner slow there: `speed: [[0, 7], [324, 1.2], [390, 7]]` |
 | The tube fills | reached, all of it | 30 to 45 | `trail: "tomato"`, from a frame on: `trailFrom: 501` |
+| The road is the word | that is what has happened | 40 to 60 | `over` with `...become(grid(..., [way]), grid(..., [word("JAM", 5, 11, { rows: 7 })]))`, `order: "ring"` from the tile that is to blame |
+| Serves both sides | it works, one after the other | 12 each | the same tile by 1, by -1, a runner from each side; then quicker and quicker |
+| Town | many small ways instead of one | 60 | nested bends, each ring one tile further out, their corners turned right from the middle outwards |
 | Stuck | nobody gets through | 60 to 200 | `do: "refuse", lean: 40, hold: 0.95, len: 198, knocks: [330, 352]` |
 | Jam | too many | 60 to 120 | `count: 9, every: 12` before a shut tile |
 | Big squares turn small ones | the whole block | 14 to 18 | `do: "turn", block: 2, cells: [[0, 0], [2, 0]]` |
@@ -91,11 +94,12 @@ Use each once. The signature needs one of the first six.
 | Closes to one ground | calm, room for a word | 20 to 40 | `do: "over", cells: rect(0, 3, 6, 2), to: ".:ink/pale", order: "up"` |
 | All wrong again | it was all for nothing | 20 to 40 | `do: "mess", cells: "all", order: "ring", from: [3, 5]` |
 
-Taken by the example films, do not repeat as a signature: the loop that stands up as the O of the address, the last tile of a loop that turns by itself (290). Taken palettes: cream, pale blue, ink, tomato (290); milk, dark leaf, amber, mist (starter). From the references, never rebuild: a white checkerboard on dark blue whose squares turn on edge; a block of two by two tiles with a disc, a square and triangles in red, ochre, petrol; a pink field of blue tubes that grow into green blocks; black line fields over each other on white.
+Taken by the example films, do not repeat as a signature: the loop that stands up as the O of the address, the last tile of a loop that turns by itself, a last word that lies upside down and turns (290); a full road that is turned over and is JAM, one tile that serves two roads, nested ways round a name (291). Taken palettes: cream, pale blue, ink, tomato (290); mustard, off white, night blue (291); milk, dark leaf, amber, mist (starter). From the references, never rebuild: a white checkerboard on dark blue whose squares turn on edge; a block of two by two tiles with a disc, a square and triangles in red, ochre, petrol; a pink field of blue tubes that grow into green blocks; black line fields over each other on white.
 
 ## Six structures
 
 1. **The way.** One runner, three to five shut tiles, each opened in another manner; what the way is, is seen at the end (290).
+   Or **the one in the middle**: everything goes through a single tile; it is stuck; ways round it; it is free again (291).
 2. **The word was there.** A field of wrong tiles from the first frame; part after part comes right; the last part makes it readable.
 3. **The stubborn one.** All turn, one does not. Everything else is tried. Then it is the others that were wrong.
 4. **Same tiles, other word.** Three words out of one block, each by a few turns.
@@ -184,17 +188,18 @@ Cells are `[column, row]` from 0 at the left top. All times are frames. Boards m
 | `loop(c, r, w, h, "ink/paper")` | closed way round |
 | `word("MAIL", c, r, { rows: 3, colours: "ink/paper" })`, `wordCols("MAIL")` | A to Z . ! space; `rows: 5` taller; `colours` may be `(letter) => "..."` |
 | `pattern(c, r, w, h, "quarter", "domes", (c, r) => (c + r) % 2 ? "a/b" : "b/a", { turn: 2 })` | `turn` all tiles by so many quarters (domes hang), `shift: [1, 0]` begins one column later; figures: circles domes waves swells rolls mills fins same. By hand: a dome is `quarter3` left and `quarter0` right, a full round has `quarter2` and `quarter1` under them |
+| `become(before, after, [[8, 14]])` | two whole `grid(...)`: cells and backs for an `over` that turns only what changes; last: cells left alone |
 | `scatter(list, seed)`, `tint(list, "ink/paper")`, `rect(c, r, w, h)` | the same turned wrong; other colours; cells, for `cells` |
 
 **What tiles do** (`does`), all with `at`, `len`; with more than one cell `order` (`list left right up down diagonal ring spiral reading random`; left = begins left), `step`, `from: [c, r]`; also `ease`, `tuck` (draws in while turning), `bed`, `sound: false`:
 `turn` `cells`, `by` (1; minus is the other way; or a rule `(c, r) => c % 2 ? 1 : -1`), `block` · `over` `cells`, `to` (a tile or a rule), `axis` x or y · `refuse` `cells`, `lean`, `tries`, `hold` (up to 0.97: stuck), `knocks: [frame, ...]` (it trembles when something hits it) · `ratchet` `cells`, `by`, `beats`, `grow`, `block` · `mess` `cells`, `seed` · `solve` `goal`, `rest` (what all others become), `loose` (open ends are meant) · `swap` `to` another board, which then needs no `from`.
 `cells` is a list, `rect(...)` or `"all"`. With `block: 2` the cells are left top corners.
 
-**runs**: `from: [c, r, side it comes in by]`, `start` 0 to 1 within the first tile, `speed` px of the board a frame or `[[frame, speed], ...]`, `go: ["E", "N"]` where to leave at each tee, fork or cross in turn (without it: straight on, else the first open edge), `count`, `every`, `long` (a capsule), `trail`, `trailFrom`, `tail` (px), `turns: [[frame, colour]]`, `until`. With `trail` the front is round and as wide as the tube. They wait, queue, bump and are carried by themselves; when their tile is turned over they go on by the way on its back. Nothing else to time.
+**runs**: `from: [c, r, side it comes in by]`, `start` 0 to 1 within the first tile, `speed` px of the board a frame or `[[frame, speed], ...]`, `go: ["E", "N"]` where to leave at each tee, fork or cross in turn (without it: straight on, else the first open edge), `count`, `every`, `long` (a capsule), `trail`, `trailFrom`, `tail` (px), `turns: [[frame, colour]]`, `until` (gone, the road is free again), speed 0 stands still at `start`. With `trail` the front is round and as wide as the tube. They wait, queue, bump and are carried by themselves; when their tile is turned over they go on by the way on its back. Nothing else to time.
 
-**words**: `cell: [c, r, cols, rows]`, `size` px of the board (on screen times the zoom) or `"fit"`, `align` l c r, `valign` t m b, `pad`, `dx`, `dy`, `at` one frame or one for each word, `out`, `in` `over` `turn` `cut`, `plate: "mist"` (the whole field turns over as one tile), `stuck` and `lies` (printed on the tile; on a block: `cell: [c, r, 2, 2]`), `wght`, `track`, `set: true` not checked, `last`.
+**words**: `cell: [c, r, cols, rows]`, `size` px of the board (on screen times the zoom) or `"fit"`, `align` l c r, `valign` t m b, `pad`, `dx`, `dy`, `at` one frame or one for each word, `out`, `in` `over` `turn` `cut`, `plate: "mist"` (the whole field turns over as one tile), `stuck` and `lies` (printed on the tile; on a block: `cell: [c, r, 2, 2]`), `wght`, `track`, `set: true` not checked, `last`. `screen: [[frame, left, top, size], ...]` with `set: true` pins a text to the picture while the camera moves under it. `bed`: colour behind a `plate`.
 
-**camera**: `v: [x, y, zoom]`, the point in the middle; `curve` `hand glide soft even cut`. To say where a line stands on *screen* while zoomed in, see `line()` in `studio/src/v4/reel290/film.ts`.
+**camera**: `v: [x, y, zoom]`, the point in the middle; `curve` `hand glide soft even cut`. Where a line stands on *screen* while zoomed in: `onScreen(board, [405, 950, 6], "Domain.", 72, 300, 180, { at: 137, out: 227, fill: "ink" })` in `words`: the board as data (`{ id, cols, rows, size, x, y }`), the camera, left edge, top of the capitals, size in the picture.
 
 In React: `<Tiles film={film} f={useCurrentFrame()} />`; children are drawn above in px of the world; `runnerAt(film, tracks(film)[0], f)` where a runner is, `toScreen(film, f, x, y)`.
 
@@ -207,11 +212,13 @@ In React: `<Tiles film={film} f={useCurrentFrame()} />`; children are drawn abov
 - **Scattered letters that can already be read** are no surprise: try another `seed`.
 - **Open ends** after a solve: a letter beside a way, or a figure with cut edges. `loose: true` only when you have looked.
 - **Words under a turning block**: its corners sweep 0.21 of its side beyond its edge. Keep that free.
-- **The board ends inside the picture** when the camera draws back: make it larger than the frame, ground and paper in the same colour.
+- **The board ends inside the picture** when the camera draws back, or exactly on the edge of the frame (a hairline may show): make it larger than the frame, ground and paper in the same colour.
 - **A ring that stands beside a word reads as a zero**, a loop with a gap as a G, two quarters as a D. Lay it on its side, or let it be that letter.
-- **Edge of the board on the edge of the frame**: a hairline may show. Let the board run a little over.
 - **Everything in the middle**: with one way at the side, words have a place to stand. Change the side halfway.
 - **"still moving until frame"**: one tile, two acts. The second starts when the first is done.
+- **Stuck says nothing when it was never seen working**: let it serve three times first.
+- **Runner in nearly the colour of the ground** reads as a hole in the tube: one clear step lighter or another colour.
+- **The same framing all through** was the critics' first point in both films: once very near, once far, once the type below the way.
 - **Too restless**: a wave over more than 150 tiles in under a second, in strong colours. Quieter ink for the field, `step` up.
 
 ## Other subjects

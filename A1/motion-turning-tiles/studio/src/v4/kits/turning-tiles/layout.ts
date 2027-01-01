@@ -1,3 +1,4 @@
+import type { Board, Words } from "./film";
 import { Kind, mod, Side, SIDES, Tile, tile } from "./tiles";
 export type Cell = [number, number];
 /** A tile with its place. Helpers return lists of these; `grid` lays them over each other, later ones win. */
@@ -122,4 +123,19 @@ export const word = (text: string, c: number, r: number, o: { rows?: number; col
     x += s[0]!.length;
   });
   return out;
+};
+
+/** From one picture of a board to another: cells and backs for an `over` that turns only what becomes something else, so that all others, and the runners on them, stay.
+ *  { at: 360, do: "over", ...become(grid(9, 9, ".", [way]), grid(9, 9, ".", [word("JAM", 1, 2)])), order: "ring", from: [4, 4] }. `but`: cells left alone. */
+export const become = (was: string[][] | Tile[][], is: string[][] | Tile[][], but: Cell[] = []) => {
+  const text = (t: string | Tile) => { const q = tile(t); return `${q.kind === "flat" ? "." : q.kind + q.turn}${q.ink || q.paper ? `:${q.ink ?? ""}/${q.paper ?? ""}` : ""}${q.lid ? "!" : ""}`; };
+  if (was.length !== is.length || was[0]?.length !== is[0]?.length) throw new Error("become: both pictures must have the same columns and rows");
+  const cells = is.flatMap((row, r) => row.map((t, c): Cell | null => (text(t) === text(was[r]![c]!) || but.some((q) => q[0] === c && q[1] === r) ? null : [c, r]))).filter((q): q is Cell => q !== null);
+  return { cells, to: (c: number, r: number) => text(is[r]![c]!) };
+};
+/** A line of type given as the picture shows it while the camera stands at `cam`: left edge x (right edge or middle with align), top of the capitals, size in px of the picture.
+ *  onScreen(board, [405, 950, 6], "Domain.", 72, 300, 180, { at: 137, out: 227, fill: "ink" }) */
+export const onScreen = (b: Pick<Board, "id" | "cols" | "rows" | "size" | "x" | "y">, [cx, cy, z]: [number, number, number], text: string, x: number, top: number, size: number, more: Partial<Words> & Pick<Words, "at" | "fill">): Words => {
+  const edge = more.align === "r" ? b.x + b.cols * b.size : more.align === "c" ? b.x + (b.cols * b.size) / 2 : b.x;
+  return { text, board: b.id, cell: [0, 0, b.cols, b.rows], size: size / z, valign: "t", pad: 0, track: -0.03, dx: cx + (x - 540) / z - edge, dy: cy + (top - 960) / z - b.y, ...more };
 };
