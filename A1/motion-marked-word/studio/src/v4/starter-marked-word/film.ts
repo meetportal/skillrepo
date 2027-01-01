@@ -14,8 +14,8 @@ export const film: Film = {
     poem: { face: "spectral-italic", place: false, leading: 1.45, width: 1200, text: "The birds left.\nIt is [late],\nand so are we.\nCome in, then,\nlight the lamp,\nset out the tea.\nLeave the door,\nin case of birds,\nin case of you.", paper: "#EFEFF2" },
     desk: { face: "plexmono", width: 1000, leading: 1.5, text: "Library desk. The book you borrowed is [late]. Nobody else has asked for it since spring. Keep it a little longer, but do tell us how it ends, because the last reader would not.", paper: "#F1EEDF" },
     letter: { face: "caveat", width: 860, leading: 1.15, text: "My dear, this answer comes so [late] that you will have stopped looking for it. I wrote it nine times in my head, mostly on the bus, and every time it was better than this.", paper: "#F6F2EA" },
-    piano: { face: "newsreader", place: false, width: 1300, leading: 1.45, before: need, text: "Sixty, and never\ntouched a piano.\nYour teacher\nsays it\nis [late] to start.\nThen she opens\nthe lid, moves\nthe stool closer,\nand waits." },
-    piano2: { face: "newsreader", place: false, width: 1300, leading: 1.45, text: "Sixty, and never\ntouched a piano.\nYour teacher\nsays it\nis {not:not} [late] to start.\nThen she opens\nthe lid, moves\nthe stool closer,\nand waits." },
+    piano: { face: "newsreader", place: false, width: 1300, leading: 1.45, before: need, text: "Sixty, and never\ntouched a piano.\nYour teacher\nsays it\nis [late] to try.\nThen she opens\nthe lid, moves\nthe stool closer,\nand waits." },
+    piano2: { face: "newsreader", place: false, width: 1300, leading: 1.45, text: "Sixty, and never\ntouched a piano.\nYour teacher\nsays it\nis {not:not} [late] to try.\nThen she opens\nthe lid, moves\nthe stool closer,\nand waits." },
     end: { blocks: [{ text: "{not:not} [late]", face: "newsreader", align: "c", width: 600 }, { text: "{who:Evening piano lessons}", face: "newsreader-italic", size: 0.46, align: "c", width: 600, gap: 0.9 }, { text: "{tail:for~people~with~a~first~time~left}", face: "newsreader", size: 0.3, align: "c", width: 600, gap: 0.6 }] },
   },
   shots: [
