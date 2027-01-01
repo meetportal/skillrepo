@@ -18,11 +18,11 @@ Examples: `reels/302-english-live-frame` (a trailer voice and a very serious let
 ## The look, as rules
 
 1. **One flat colour outside, and it is a place.** The dark is where the narrator stands, where things go to and come from. It is never empty by accident.
-2. **Exact rectangles.** No radius, tilt, border, shadow. Resting edges lie on whole pixels (the kit does it).
+2. **Exact rectangles.** No radius, tilt, border, shadow. Edges lie on whole pixels (the kit does it).
 3. **The world is larger than the pane, and the viewer knows it:** something is cut by an edge in every picture that is not a title, or a move has just shown that it goes on.
 4. **Crop hard or not at all.** A form is cut by a third or more, or stands 40 px free. A word at rest is whole; a word cut on purpose is there under a second, or is so large that it is a landscape.
 5. **One pane. Two or three only when the thought has two or three parts.** More than three: a burst, under a second.
-6. **Forms in the colour of the outside** are holes in the pane: a black hill in an ochre pane on black. It joins inside and outside without a line. Use it on one side of a pane only, so that the rectangle stays readable.
+6. **Forms in the colour of the outside** are holes in the pane: a black hill in an ochre pane on black. It joins inside and outside without a line. Use it on one side of a pane only, so that the rectangle stays readable; no check sees this, look.
 7. The accent waits: not seen before the last third.
 
 | Thing | Value |
@@ -62,7 +62,7 @@ Examples: `reels/302-english-live-frame` (a trailer voice and a very serious let
 - The pane moves *before* the word that explains it by 2 to 5 frames. Rest after each move: 10 frames plus 6 a word.
 - A cut from pane to pane only through dark, a slit, or a full screen of one colour: there the world can be changed unseen.
 - First frame: a pane is open and its picture already moves. Last second: one more change of the frame, 20 to 26 frames, done 16 or more before the end.
-- **Ten seconds** hold three shapes of the pane, one turn, about ten words. All words stand by frame 200 of 300; a change of the frame without words may follow.
+- **Ten seconds** hold three shapes of the pane (a split and its join count as one), one turn, about ten words. All words stand by frame 200 of 300; a change of the frame without words may follow.
 
 ## From a line of copy to a picture
 
@@ -173,7 +173,7 @@ The world has no end: put each scene somewhere else on it (y 0, y 4000, x 9000),
   - Keys of `shape`, `camera` and `move` may overlap. A point of the world stands at screen x = middle + (x - view x) * zoom; the middle is that of the pane, with `hold: "world"` 540, 960.
   - A pane that opens to one side only: use `hold: "world"`, or the picture shifts with the middle of the pane; else add `tilt` or `pan` by half the growth, same frames, same curve.
   - `push: [{ at, side: "left" "right" "top" "bottom" "all", by: 60, len: 5, back: 1 }]`: `by` px outwards (minus: inwards), on top of a running `shape`; several add up.
-  - `from: "a"` takes over from pane a at `at` without a jump, also with the other `hold` (let moves of a end first); `box` a part you choose; `piece: [i, n, "rows" | "columns"]` a part of it; `from: ["a", "b"]` the box round both. The old pane ends by itself.
+  - `from: "a"` takes over from pane a at `at` without a jump, also with the other `hold` (let moves of a end first); `box` a part you choose, for unequal letters: `{ id: "l", from: "a", at: 86, box: [90, 560, 311, 560], hold: "world", shape: [...] }`; `hold` is not handed on, write it again; `piece: [i, n, "rows" | "columns"]` a part of it; `from: ["a", "b"]` the box round both. The old pane ends by itself.
   - `ground: "#..."`, `tint: [{ at, len, ink }]` changes it, `world: "name"`, `at`, `out`.
 - **Outside**: as a thing, in screen pixels. `inside: "#..."` its colour where a pane lies over it, else the pane hides it; `over: true` above all panes.
 - **Boxes**: `ratio("scope" 2.39 | "wide" 1.85 | "academy" 1.37 | "square" | "portrait" 0.8 | "door" 0.42 | "full", { w, h, cx, cy })`, `slit(y, h, w)`, `crack(x, w, y, h)`, `part(box, i, n, "rows", gap)`.
@@ -188,7 +188,7 @@ The world has no end: put each scene somewhere else on it (y 0, y 4000, x 9000),
 | `steps(n, w, h)` | left foot | up to the right |
 | `corners([[x, y], ...])`, `path("M0 0L90 0L90 60Z", [x0, y0, x1, y1])` | as written | absolute commands in capitals; give the box for arcs. Parts that overlap stay solid, `{ ...path(d), holes: true }` cuts holes |
 
-Others: `<LiveFilm film={film} f={f}>` draws all, children lie above it (svg, screen pixels); `widthOf("late", 400, "gloock")`, `paneState(film, pane(film, "a"), 90).box`, `boxAt(film, thing(film, "ring"), 90)`. A floor: `draw: path("M-9000 0L9000 0L9000 6000L-9000 6000Z")`.
+Others: `<LiveFilm film={film} f={f}>` draws all, children lie above it (svg, screen pixels); `widthOf("late", 400, "gloock")`, `paneState(film, pane(film, "a"), 90).box`, `boxAt(film, thing(film, "ring"), 90)`, `letterOf(film, "title", 2)` the box of the third letter as `[x0, y0, x1, y1]` in the world, to look at one letter. A floor: `draw: path("M-9000 0L9000 0L9000 6000L-9000 6000Z")`.
 A thing made of parts hangs them on one that moves, as deep as you like:
 ```ts
 { id: "bike", draw: stroke([[-150, 0], [0, -140], [150, 0]], 18), x: 0, y: 900, move: [{ at: 0, len: 90, x: 1400, curve: "even" }] },
@@ -205,10 +205,12 @@ python3 -m venv .venv && .venv/bin/pip install -q numpy scipy pillow opencv-pyth
 export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1)   # again in every new shell; empty: Remotion fetches its own
 
 (cd studio && SCALE=0.6 node stills.mjs src/v4/kits/live-frame/gallery.ts LiveFrameGallery /tmp/g 0,40,80)      # all parts on three stills
-# another typeface: npm pack @fontsource/<font> has woff2 files and the licence
-.venv/bin/python tools/make_face.py <font file> <name> [--axes wght=800,wdth=90]      # then look.face: "<name>"
+# another typeface
+#   (mkdir -p /tmp/font && cd /tmp/font && npm pack @fontsource/young-serif && tar xzf *.tgz)     then files/<font>-latin-<weight>-normal.woff2
+.venv/bin/python tools/make_face.py /tmp/font/package/files/young-serif-latin-400-normal.woff2 young-serif      # --axes wght=800,wdth=90 for a variable font; then look.face: "young-serif"
+#   cp /tmp/font/package/LICENSE studio/src/v4/kits/live-frame/faces/young-serif-OFL.txt, and a line into CREDITS.txt
 # new film: a copy of the starter; <NN> is a number of two or three digits, the same everywhere
-.venv/bin/python tools/new_reel.py --from live-frame --id <NN>-english-<slug> --comp <Comp>
+.venv/bin/python tools/new_reel.py --from live-frame --id <NN>-english-<slug> --comp <Comp>      # reels/<id>/script.json: write the words of the film there, for the record
 cd studio
 bunx tsc -p .                                                 # T.pump[0] may be undefined for it: write T.pump[0]! or single numbers
 bun ../tools/frame_check.ts src/v4/reel<NN>/film.ts           # names, values, contrast, words cut at rest, empty panes, reading time; writes reels/<id>/film.json
@@ -220,7 +222,7 @@ tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> d
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>              # out/v4/final/, with sound, two copies
 # after a change of sound only: the same line with `encode` at the end
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4          # wanted: flashes []
-.venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4
+.venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4      # after the final
 ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=170:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg     # seven seconds; ten: -t 10, tile=12x5
 ```
 Stills are `f0030.jpg`; with `FORMAT=png` png. Of the two finals the plain one is for keeping, `-drive` the smaller one for sending.

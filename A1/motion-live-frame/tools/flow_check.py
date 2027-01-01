@@ -24,7 +24,7 @@ for x in film["texts"]:
         bad.append(f"'{say}' leaves the safe area from frame {x['in']}: it covers x {x0} to {x1}, y {y0} to {y1}; the limits are x 70 to 1010, y 270 to 1300, descenders counted")
     if x["size"] < 44:
         bad.append(f"'{say}' is {x['size']} px")
-    need = 10 + 6 * len(say.split())
+    need = 10 + 6 * len(say.replace(" / ", " ").split())
     if "last" in x:
         if x["out"] - x["last"] < 8:
             bad.append(f"'{say}' leaves {x['out'] - x['last']} frames after its last word, needs 8")
@@ -64,6 +64,6 @@ if len(sys.argv) > 2:
         bad.append("nothing moves in the first 0.4 s")
     if d[-20:].max() < .01:
         bad.append("the last frames are frozen")
-    print(f"frames that hardly change: {100 * (d < .35).mean():.0f} %")
+    print(f"frames that hardly change: {100 * (d < .35).mean():.0f} % (40 to 60 is usual: rests between quick moves)")
 print("\n".join(["NOTE " + q for q in note] + ["FAULT " + q for q in bad]) or "clean")
 sys.exit(bool(bad))

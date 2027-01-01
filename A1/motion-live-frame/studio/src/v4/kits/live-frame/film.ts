@@ -92,6 +92,12 @@ export const dotOf = (film: Film, id: string, n = 0) => {
   throw new Error(`dotOf "${id}": "${t.say}" has ${k} dots, number ${n} does not exist (count from 0)`);
 };
 
+/** The n-th letter of a text (from 0, spaces not counted) as a box in the world [x0, y0, x1, y1]: for a pane that looks at one letter. */
+export const letterOf = (film: Film, id: string, n: number): Box => {
+  const t = thing(film, id), set = setOf(film, t), F = faceOf(t.face ?? film.look.face), all = set.words.flatMap((w) => w.glyphs), g = all[n], s = t.s ?? 1; if (!g) throw new Error(`letterOf "${id}": "${t.say}" has ${all.length} letters, number ${n} does not exist (count from 0)`);
+  const b = union((F.path[g.c] ?? []).map(contourBox)); return [t.x + s * (g.x + b[0] * set.k), t.y + s * (g.y + b[1] * set.k), t.x + s * (g.x + b[2] * set.k), t.y + s * (g.y + b[3] * set.k)];
+};
+
 // ---- panes ----
 export type PaneState = { box: Rect; view: View };
 type T3 = [number, number, number];   // screen = (a + z * x, b + z * y)
@@ -130,11 +136,10 @@ export const paneState = (film: Film, p: Pane, f: number): PaneState => {
     const q = n[2] / tz, now = Math.pow(q, c), u = Math.abs(q - 1) < 0.01 ? c : (1 - 1 / now) / (1 - 1 / q);   // with a zoom the middle travels so that the picture grows round one still point
     x += (n[0] - tx) * u; y += (n[1] - ty) * u; z *= now; [tx, ty, tz] = n;
   }
-  const calm = b.every((v) => Math.abs(v - Math.round(v)) < 0.35) && !moving(p, f), out: PaneState = { box: (calm ? b.map(Math.round) : b) as Rect, view: [x, y, z] };
+  // edges on whole pixels in every frame, or a form in the colour of the outside would leave a hair of ground along them
+  const e = b.map(Math.round), out: PaneState = { box: [e[0]!, e[1]!, Math.round(b[0] + b[2]) - e[0]!, Math.round(b[1] + b[3]) - e[1]!], view: [x, y, z] };
   m.set(key, out); return out;
 };
-/** Is a pane changing its shape at this frame? Edges lie on whole pixels when it is not. */
-export const moving = (p: Pane, f: number) => (p.shape ?? []).some((k) => f > k.at && f < k.at + (k.curve === "cut" ? 0 : (k.len ?? 20))) || (p.push ?? []).some((k) => f > k.at && f < k.at + Math.round((k.len ?? 5) * 3.4));
 export const groundOf = (film: Film, p: Pane, f: number): string => { const par = p.from ? pane(film, [p.from].flat()[0]!) : null; let c = p.ground ?? (par ? groundOf(film, par, p.at ?? 0) : film.look.inside); for (const k of p.tint ?? []) { const t = CURVES.even(f, k.at, k.len ?? 1); if (f >= k.at) c = tint(c, k.ink, k.len ? t : 1); } return c; };
 export const outsideOf = (film: Film, f: number): string => { let c = film.look.outside; for (const k of film.look.dark ?? []) if (f >= k.at) c = tint(c, k.ink, k.len ? CURVES.even(f, k.at, k.len) : 1); return c; };
 export const livePanes = (film: Film, f: number) => film.panes.filter((p) => f >= (p.at ?? 0) && f < paneEnd(film, p));

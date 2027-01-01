@@ -80,7 +80,7 @@ for (let f = 0; f < film.frames; f++) {
     if (still && win && !t.cut) { const room = Math.min(all[0] - win[0], win[2] - all[2], all[1] - win[1], win[3] - all[3]), full = win[2] - win[0] > 1079 && win[3] - win[1] > 1919; if (room < 22 && !full) note.push(`"${t.say!.replace("\n", " ")}" stands ${Math.round(room)} px from the edge of pane "${key.split("|")[0]}" (first look at frame ${f}): 40 and more, or cut it clearly`.replace(/first look at frame \d+/, `near frame ${Math.floor(f / 60) * 60}`)); }
     const c = ratio(ink, ground); if (c < (size < 90 ? 4.5 : 3)) note.push(`"${t.say}": contrast ${c.toFixed(1)} on ${ground}, needs ${size < 90 ? 4.5 : 3} (not counted: forms behind it)`);
     const b = all.map(Math.round), o = open.get(key), free = (q: number[]) => Math.min(q[0]! - 70, 1010 - q[2]!, q[1]! - 270, 1300 - q[3]!);
-    if (o) { o.out = f + 1; o.size = Math.max(o.size, Math.round(size)); if (free(b) > Math.min(0, free(o.box))) o.box = b; } else { const n: Text = { say: t.say!.replace("\n", " "), in: f, out: f + 1, box: b, size: Math.round(size), ...(t.last !== undefined ? { last: t.last } : t.beats ? { last: t.beats[t.beats.length - 1]! } : {}) }; open.set(key, n); texts.push(n); }
+    if (o) { o.out = f + 1; o.size = Math.max(o.size, Math.round(size)); if (free(b) > Math.min(0, free(o.box))) o.box = b; } else { const n: Text = { say: t.say!.replace(/\n/g, " / "), in: f, out: f + 1, box: b, size: Math.round(size), ...(t.last !== undefined ? { last: t.last } : t.beats ? { last: t.beats[t.beats.length - 1]! } : {}) }; open.set(key, n); texts.push(n); }
   };
   const ls = (film.outside ?? []) as Thing[], holesAll = live.map((l) => l.box);
   for (const t of film.outside ?? []) if (t.say !== undefined && isOn(t, f)) { const w = word(t, f, ls); look(`out|${t.id}`, t, w.size, w.words, null, outsideOf(film, f), w.s.ink, t.inside || t.over ? [] : holesAll); }
@@ -100,7 +100,7 @@ for (let f = 0; f < film.frames; f++) {
 for (const t of [...film.things, ...(film.outside ?? [])] as Thing[]) if (t.say !== undefined && !ever.has(t.id)) note.push(`"${t.say}" (${t.id}) is never seen`);
 for (const p of film.panes) for (const k of p.shape ?? []) if (!["slam", "fall", "cut", "soft"].includes(k.curve ?? "glide") && (k.len ?? 20) < 12) note.push(`pane "${p.id}", shape at ${k.at}: ${k.len} frames with ${k.curve ?? "glide"} is a twitch. 16 to 26, or slam for a shutter`);
 // of each text keep the first stay that is long enough, else the longest
-const need = (t: Text) => 10 + 6 * t.say.split(/\s+/).length, by = new Map<string, Text[]>();
+const need = (t: Text) => 10 + 6 * t.say.replace(/ \/ /g, " ").split(/\s+/).length, by = new Map<string, Text[]>();
 for (const t of texts) by.set(t.say, [...(by.get(t.say) ?? []), t]);
 const keep = [...by.values()].map((l) => l.find((t) => t.out - t.in >= need(t)) ?? l.sort((a, b) => b.out - b.in - (a.out - a.in))[0]!).sort((a, b) => a.in - b.in);
 for (const [i, a] of keep.entries()) for (const b of keep.slice(i + 1)) { const f = Math.max(a.in, b.in) < Math.min(a.out, b.out) - 4, q = cutBox(grow(a.box as Box, -2), b.box as Box); if (f && area(q) > 0.03 * Math.min(area(a.box as Box), area(b.box as Box))) note.push(`"${a.say}" and "${b.say}" lie on each other near frame ${Math.max(a.in, b.in)}`); }

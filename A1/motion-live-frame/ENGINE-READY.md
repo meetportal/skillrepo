@@ -15,3 +15,9 @@ Good to know
 - Your typeface: `make_face.py`. Taken: Gloock (302), Urbanist (starter).
 
 What is missing goes into `reels/303-hinglish-live-frame/ENGINE-ISSUES.md` on your branch; I read it every 20 minutes.
+
+## Added since (nothing was renamed)
+- `stroke(points, thick)`, `letterOf(film, id, n)`, `sx`/`sy` squash on things and in `move`, `far` parallax, `step` in a `move` closes the ranks of a crowd, `inwards` push with minus `by`, `box` with `from` for a part of your own size.
+- Edges lie on whole pixels in every frame; no hair of ground beside dark forms.
+- `flow_render.sh` makes the sending copy from the good one when that is under 6.4 MB.
+- Film 302 is delivered: look at `reels/302-english-live-frame/sheet.jpg` to stay clear of it. Its moments: sun as dot of an i, dot left on a slit, crowd of letters, jam in a door, a frame that bites, stepped panes with a sun, full blue, dot drops into the name.

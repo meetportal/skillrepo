@@ -7,6 +7,8 @@ import sys
 
 import numpy as np
 
+if len(sys.argv) != 3:
+    raise SystemExit("usage: dropouts.py <draft.mp4> <final.mp4>: needs both renders of the same film, so run it after the final")
 W, H = 216, 384
 
 
