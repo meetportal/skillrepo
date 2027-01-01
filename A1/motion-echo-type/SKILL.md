@@ -7,7 +7,7 @@ description: Make a brand film (1080x1920, 30 fps, 18 to 28 s) in Remotion in wh
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, word times, notes, sheets and code are.
 
-Example: `reels/282-english-echo-type` (a crowd of BOARDING pressed flat against ONE DOMAIN; the same picture said three times; a row that is let through gate after gate; the only crowd anybody wants: RE: RE: RE:). Starter: `studio/src/v4/starter-echo-type/` (five more minutes, 19 s). Kit: `studio/src/v4/kits/echo-type/`; every law and face on three sheets: `gallery.ts` (Commands).
+Example: `reels/282-english-echo-type` (a crowd of BOARDING pressed flat against ONE DOMAIN; RE: with its echoes as the only crowd anybody wants; at the end the crowd opens, row after row, for the one that was stuck). Starter: `studio/src/v4/starter-echo-type/` (five more minutes, 19 s). Kit: `studio/src/v4/kits/echo-type/`; every law and face on three sheets: `gallery.ts` (Commands).
 
 ## When to use, and when not
 
@@ -88,10 +88,10 @@ Use each once. The signature needs one of the first six.
 | Lies flat and waits | nothing happens | 12, then 20 of rest | `odd: [{ row: 0, at, len: 12, high: 0.05 }]` |
 | Stands up again | not beaten | 12 | `odd` with `high: 1` |
 | The line becomes the ground | new start | 16 | `grounds: [{ at, ground, ink, from: y, len: 16 }]` |
-| The whole picture is said again | and another | 12 each | the same two stacks (label, `rows: 2`) three times, 500 px apart |
+| The whole picture is said again | and another | 10 each | the same two stacks (label, one row) three times, 510 px apart |
 | Let through | somebody runs this | 9 a gate | in a crowd with one free slot: `odd` `high: 0`, then `y` one slot down with `curve: "cut"`, then `high: 1`, while a second stack moves up one slot |
 | Lands on a pile | arrived | 4 down, 12 back | key `y` of the pile + 16, then back with `hand` |
-| It was them all the time | the accuser's word as a wall | 17 | key `size`, then `rows` 1 to 11, the flat row stays in the first gap (`step: 1.3`) |
+| It was them all the time | a small label gets its real size | 9 | label to `rows: 0`, its words as two stacks of `width: 940`, the hero flat under them |
 | Rides home on the echoes | look how many | 30 | `camera` along the stack while `rows` opens |
 | Wall | everywhere | rest | `across: { gap: 44, shift: 130 }` |
 | One place in the wall | there | 1, or 9 with a new word | `odd: [{ row: 5, col: 0, at, ink: "accent" }]`, `change: [{ row: 5, col: 0, at, say: "HA", how: "push" }]` |
