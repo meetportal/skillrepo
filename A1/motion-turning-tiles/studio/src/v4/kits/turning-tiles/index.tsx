@@ -1,7 +1,7 @@
 import { FC, ReactNode } from "react";
 import { AbsoluteFill } from "remotion";
 import { clamp, leave, lin } from "./ease";
-import { Board, boardOf, camera, colour, eased, Film, lives, placeAt, pose, Pose, runnerAt, setWords, Track, tracks, Words } from "./film";
+import { Board, boardOf, camera, colour, eased, Film, lives, pinned, placeAt, pose, Pose, runnerAt, setWords, Track, tracks, Words } from "./film";
 import { mark, mod, Tile, wayPath } from "./tiles";
 export * from "./data";
 export { camera, runnerAt, toScreen, tracks } from "./film";
@@ -65,7 +65,8 @@ const Under: FC<{ film: Film; b: Board; f: number; z: number; list: Here[]; runs
   );
 };
 
-const Word: FC<{ film: Film; w: Words; f: number }> = ({ film, w, f }) => {
+const Word: FC<{ film: Film; w: Words; f: number }> = ({ film, w: given, f }) => {
+  const w = pinned(film, given, f);
   const at = Array.isArray(w.at) ? w.at : [w.at];
   if (f < at[0]!) return null;
   const q = setWords(film, w), len = w.len ?? 10, outLen = w.outLen ?? 6, [X, Y, W, H] = q.field;

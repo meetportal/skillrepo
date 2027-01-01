@@ -3,7 +3,7 @@
  *  Exit code 1 when a line starts with FAULT. */
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { boardOf, camera, colour, type Film, lives, pose, runnerAt, setWords, toScreen, tracks } from "../studio/src/v4/kits/turning-tiles/film";
+import { boardOf, camera, colour, type Film, lives, pinned, pose, runnerAt, setWords, toScreen, tracks } from "../studio/src/v4/kits/turning-tiles/film";
 import { mod, ports } from "../studio/src/v4/kits/turning-tiles/tiles";
 
 const args = process.argv.slice(2), file = args.find((a) => !a.startsWith("--")), scene = args.includes("--scene"), quiet = args.includes("--quiet");
@@ -18,7 +18,7 @@ const KNOWN: Record<string, string[]> = {
   board: "id cols rows size x y ink paper bed width tiles does from until".split(" "),
   act: "do at len step order from ease tuck bed sound cells by block seed goal rest loose to axis lean tries hold knocks beats grow".split(" "),
   run: "id board from at speed r fill start go trail trailFrom tail count every long until turns sound".split(" "),
-  words: "text board cell size fill at out in len outLen outBy align valign dx dy pad plate bed stuck lies wght track pairs face set last".split(" "),
+  words: "text board cell size fill at out in len outLen outBy align valign dx dy pad plate bed screen stuck lies wght track pairs face set last".split(" "),
   camera: "at v len curve".split(" "),
 };
 const known = (o: object, k: string, name: string) => Object.keys(o).forEach((q) => { if (!KNOWN[k]!.includes(q)) faults.push(`${name}: there is no "${q}"; there are ${KNOWN[k]!.join(" ")}`); });
@@ -82,7 +82,7 @@ type Text = { say: string; in: number; out: number; box: number[]; size: number;
 const texts: Text[] = [];
 for (const w of film.words ?? []) {
   let s;
-  try { s = setWords(film, w); } catch (e) { faults.push(String(e instanceof Error ? e.message : e)); continue; }
+  try { s = setWords(film, pinned(film, w, w.screen?.[w.screen.length - 1]?.[0] ?? 0)); } catch (e) { faults.push(String(e instanceof Error ? e.message : e)); continue; }
   const at = Array.isArray(w.at) ? w.at : [w.at], n = w.text.split(" ").length;
   if (Array.isArray(w.at) && w.at.length !== n && w.at.length !== 1) faults.push(`words "${w.text}": ${w.at.length} frames in at for ${n} words`);
   const [X, , W] = s.field;
