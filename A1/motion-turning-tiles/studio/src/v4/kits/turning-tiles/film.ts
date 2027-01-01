@@ -143,7 +143,10 @@ const byOrder = (cells: Cell[], o: Order | undefined, from: Cell | undefined, se
       default: throw new Error(`no order "${o}"; there are list left right up down diagonal ring spiral reading random`);
     }
   };
-  return cells.map(key);
+  const k = cells.map(key);
+  // these three go tile after tile: the place in the row counts, not the distance
+  if (o === "spiral" || o === "reading" || o === "random") { const row = [...k].sort((a, b) => a - b); return k.map((v) => row.indexOf(v)); }
+  return k;
 };
 
 export const lives = (film: Film, id: string): Life[][] => {
