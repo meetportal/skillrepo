@@ -4,6 +4,7 @@ Outlines, widths and kerning taken from these fonts at one weight by tools/face.
   hanken.json   Hanken Grotesk, weight 640          Copyright 2021 The Hanken Grotesk Project Authors   OFL-hanken.txt
   geist.json    Geist, weight 560                   Copyright 2024 The Geist Project Authors            OFL-geist.txt
   afacad.json   Afacad Flux, weight 600             Copyright 2023 The Afacad Project Authors           OFL-afacad.txt
+  outfit.json   Outfit, weight 600                  Copyright 2021 The Outfit Project Authors          OFL-outfit.txt
   serif.json    Source Serif 4, weight 560, opsz 40 Copyright 2014 The Source Serif 4 Project Authors   OFL-serif.txt
 
 LENS

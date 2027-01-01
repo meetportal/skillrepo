@@ -1,7 +1,7 @@
 import { disc, Film, path, rule } from "../kits/focus-pull";
 
 /** Where are my keys? Eighteen seconds: the soft thing that hangs in front of the lens from the first frame is what everybody looks for. */
-const T = { coat: 66, bag: 100, under: 134, every: 182, closed: 236, oh: 290, hand: 322, step: 396, last: 436, end: 540 };
+const T = { coat: 66, bag: 100, under: 134, every: 182, closed: 236, oh: 290, hand: 322, step: 388, last: 444, end: 540 };
 /** A key, lying: round bow with a hole, shaft, two teeth. */
 const key = path("M-7 -42A130 130 0 1 0 -7 42H150V98H210V42H270V120H330V-42ZM-190 0A56 56 0 1 0 -78 0A56 56 0 1 0 -190 0Z", [-260, -130, 330, 130]);
 
@@ -36,7 +36,7 @@ export const film: Film = {
   ],
   stop: [{ at: 0, f: 1.4 }, { at: T.closed - 14, f: 120, len: 14 }, { at: T.oh - 16, f: 1.4, len: 16 }, { at: T.last + 30, f: 2.8, len: 30 }],
   camera: [{ at: 0, pose: "home" }, { at: T.under - 8, pose: "right", len: 30 }, { at: T.every - 10, pose: "back", len: 26 }, { at: T.oh - 10, pose: "home", len: 30 }, { at: T.step - 6, pose: "door", len: 38 }],
-  rest_from: T.last + 20,
+  rest_from: T.last + 14,
   bed: [{ from: 0, to: T.closed + 4, chord: ["D3", "A3", "E4"], db: -42, fade: 30 }, { from: T.oh, to: T.end, chord: ["G2", "D3", "B3"], db: -42, fade: 40 }],
   sounds: [{ f: 20, s: "click", db: -26 }, { f: T.coat + 11, s: "click", db: -26 }, { f: T.bag + 11, s: "click", db: -26 }, { f: T.under + 16, s: "click", db: -26 }, { f: T.closed, s: "tick", note: "D4", db: -24 }, { f: T.oh + 28, s: "pluck", note: "G4", db: -20 }, { f: T.step + 26, s: "pluck", note: "D4", db: -24 }, { f: T.last + 16, s: "click", db: -26 }],
 };
