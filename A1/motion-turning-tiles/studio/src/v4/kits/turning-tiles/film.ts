@@ -30,7 +30,7 @@ export type Act =
   | (When & Cells & { do: "mess"; seed?: number })
   | (When & { do: "solve"; goal: Put[]; /** tiles outside the goal: leave them (default) or turn them over to this */ rest?: string; /** open ends are meant */ loose?: boolean })
   | (When & Cells & { do: "over"; to: string | ((c: number, r: number) => string); axis?: "x" | "y" })
-  | (When & Cells & { do: "refuse"; /** degrees, default 16 */ lean?: number; tries?: number; /** part of the time it stays leaning before it falls back, 0 to 0.8 */ hold?: number })
+  | (When & Cells & { do: "refuse"; /** degrees, default 16 */ lean?: number; tries?: number; /** part of the time it stays leaning before it falls back, 0 to 0.97 */ hold?: number; /** frames at which something hits it while it is stuck: it trembles for 12 frames */ knocks?: number[] })
   | (When & Cells & { do: "ratchet"; by?: number; block?: number; /** frame of each click */ beats: number[]; /** each click is larger than the one before */ grow?: boolean })
   | (When & { do: "swap"; to: string; axis?: "x" | "y" });
 export type Board = {
@@ -121,7 +121,7 @@ export const boardOf = (film: Film, id: string): Board => {
 
 /* ---- what each tile does, worked out once ---- */
 /** One move of one tile. u: middle it turns about, in px of the board. */
-export type Move = { at: number; len: number; how: "turn" | "over" | "refuse" | "ratchet" | "away" | "here"; a: Tile; b: Tile; by: number; u: [number, number]; n: number; ease: string; tuck: number; axis: "x" | "y"; beats?: number[]; tries?: number; hold?: number; act: number; bed?: string; /** where the tile lies after its block has turned */ to?: Cell; /** share of the whole turn of each click */ part?: number[] };
+export type Move = { at: number; len: number; how: "turn" | "over" | "refuse" | "ratchet" | "away" | "here"; a: Tile; b: Tile; by: number; u: [number, number]; n: number; ease: string; tuck: number; axis: "x" | "y"; beats?: number[]; tries?: number; hold?: number; knocks?: number[]; act: number; bed?: string; /** where the tile lies after its block has turned */ to?: Cell; /** share of the whole turn of each click */ part?: number[] };
 export type Life = { first: Tile; moves: Move[] };
 const LIVES = new WeakMap<Film, Map<string, Life[][]>>();
 
@@ -257,7 +257,7 @@ const compile = (film: Film, all: Map<string, Life[][]>, b: Board, act: Act, ind
   } else if (act.do === "over") {
     cells.forEach((cell, i) => add(cell, { ...base, tuck, at: at[i]!, how: "over", b: tile(typeof act.to === "function" ? act.to(...cell) : act.to), u: mid(cell) }));
   } else if (act.do === "refuse") {
-    cells.forEach((cell, i) => add(cell, { ...base, tuck: act.tuck ?? 0.04, at: at[i]!, len: act.len ?? 16, how: "refuse", b: latest(life(cell)), by: act.lean ?? 16, tries: act.tries ?? 1, hold: act.hold ?? 0, u: mid(cell) }));
+    cells.forEach((cell, i) => add(cell, { ...base, tuck: act.tuck ?? 0.04, at: at[i]!, len: act.len ?? 16, how: "refuse", b: latest(life(cell)), by: act.lean ?? 16, tries: act.tries ?? 1, hold: act.hold ?? 0, knocks: act.knocks, u: mid(cell) }));
   } else throw new Error(`${where}: there is no "${(act as { do: string }).do}"; there are turn mess solve over refuse ratchet swap`);
 };
 
@@ -283,8 +283,8 @@ export const pose = (l: Life, c: number, r: number, s: number, f: number): Pose 
   const live = { ...rest, tile: m.a, u: m.u, moving: true, hidden: false, n: m.n, move: m, t };
   if (m.how === "turn") { const k = eased(m.ease, t), z = 1 - m.tuck * Math.sin(Math.PI * clamp(k)); return { ...live, rot: m.by * 90 * k, sx: z, sy: z }; }
   if (m.how === "ratchet") { const k = m.beats!.reduce((q, b, i) => q + soft(f, b, 6) * m.part![i]!, 0); return { ...live, rot: m.by * 90 * k }; }
-  if (m.how === "refuse") { const k = t * m.tries!, n = Math.floor(k), q = k - n, up = 0.45 * (1 - m.hold!), down = 1 - up - m.hold!; return { ...live, rot: m.by * (1 - n * 0.3) * (q < up ? soft(q * 20, 0, 20 * up) : q < up + m.hold! ? 1 : 1 - ((q - up - m.hold!) / down) ** 2 * (1 + 0.15 * Math.sin(Math.PI * ((q - up - m.hold!) / down)))) }; }
-  const k = eased(m.ease === "weight" ? "soft" : m.ease, t), open = Math.abs(Math.cos(Math.PI * k)), past = k >= 0.5;
+  if (m.how === "refuse") { const k = t * m.tries!, n = Math.floor(k), q = k - n, up = 0.45 * (1 - m.hold!), down = 1 - up - m.hold!, shake = (m.knocks ?? []).reduce((v, a) => (f >= a && f < a + 12 ? v + 3.4 * Math.sin((f - a + 0.5) * 1.9) * (1 - (f - a) / 12) : v), 0); return { ...live, rot: shake + m.by * (1 - n * 0.3) * (q < up ? soft(q * 20, 0, 20 * up) : q < up + m.hold! ? 1 : 1 - ((q - up - m.hold!) / down) ** 2 * (1 + 0.15 * Math.sin(Math.PI * ((q - up - m.hold!) / down)))) }; }
+  const k = eased(m.ease === "weight" ? "soft" : m.ease, t), o1 = Math.abs(Math.cos(Math.PI * k)), open = o1 > 0.985 ? 1 : o1, past = k >= 0.5;
   const show = m.how === "over" ? (past ? m.b : m.a) : m.a;
   return { ...live, tile: show, sx: m.axis === "y" ? open : 1, sy: m.axis === "y" ? 1 : open, hidden: m.how === "away" ? past : m.how === "here" ? !past : false };
 };
@@ -344,6 +344,7 @@ export const tracks = (film: Film): Track[] => {
   const settled = (p: Pose) => !p.moving || (p.move!.how === "refuse" && Math.abs(p.move!.by) < 5) || (p.move!.how !== "refuse" && p.move!.how !== "ratchet" && p.t > 0.8);
   for (let f = Math.min(0, ...bodies.map((q) => q.t.at)); f < film.frames; f++) for (const q of bodies) {
     if (q.done || f < q.t.at) continue;
+    if (f >= (q.t.run.until ?? Infinity)) { if (q.cur) q.cur.f1 = f; q.done = true; q.t.end = f; continue; } // gone: nobody waits behind it
     const run = q.t.run, b = boardOf(film, run.board), s = b.size;
     if (!q.t.visits.length) {
       if (!enter(q, run.from[0], run.from[1], SIDES.indexOf(run.from[2]), f)) throw new Error(`run "${run.id}": tile ${run.from[0]},${run.from[1]} is not open at ${run.from[2]} in frame ${f}`);
