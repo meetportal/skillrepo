@@ -147,11 +147,13 @@ export const now = (film: Film, f: number): Now => {
     live = live.map((l) => { if (l.p.line !== at.line || l.p.name === "@" || fresh.includes(l.p)) return l; const a = from.get(l.p), base = a ? a.x0 - a.x + a.x : l.p.x0, mv = a ? l.x + (l.p.x0 - l.p.x) - base : 0; return l.p.x < at.x ? { ...l, x: l.x - (done ? 0 : lead) } : { ...l, x: l.x + Math.max(0, trail - Math.max(0, mv)) * (R || !done ? 1 : 0) }; });
   }
   if (push !== 1) live = live.map((l) => (l.p.name === "@" ? l : { ...l, x: l.x * push, y: l.y * push, s: l.s * push }));
+  // a full stop or comma that hangs on the phrase lies on the marker with it
+  const stop = (x1: number, a: Live, xh: number) => { const q = live.find((l) => !l.p.name && l.p.line === a.p.line && /^[.,:;!?…]/.test(l.p.text) && Math.abs(l.x - x1) < 0.35 * xh); return q ? Math.max(x1, q.x + (q.p.glyphs[1]?.x ?? q.p.x1 - q.p.x) * q.s - (q.p.glyphs[1] ? 0.1 * xh : 0)) : x1; };
   const bands: Band[] = [];
   for (const [mi, m] of marks.entries()) {
     const mine = live.filter((l) => l.p.name && m.on.split("+").includes(l.p.name) && l.shown > 0); if (!mine.length) continue;
     const rows = new Map<string, Live[]>(); for (const l of mine) { const k = `${l.p.line}`; rows.set(k, [...(rows.get(k) ?? []), l]); }
-    const list = [...rows.values()].map((r) => { const xh = r[0]!.p.xh * r[0]!.s, b = r[0]!.y; return { x0: Math.min(...r.map((l) => l.x + (l.p.x0 - l.p.x) * l.s)) - BAND.side * xh, x1: Math.max(...r.map((l) => l.x + (l.p.x1 - l.p.x) * l.s)) + BAND.side * xh, y0: b - BAND.up * xh, y1: b + BAND.down * xh }; });
+    const list = [...rows.values()].map((r) => { const xh = r[0]!.p.xh * r[0]!.s, b = r[0]!.y; return { x0: Math.min(...r.map((l) => l.x + (l.p.x0 - l.p.x) * l.s)) - BAND.side * xh, x1: stop(Math.max(...r.map((l) => l.x + (l.p.x1 - l.p.x) * l.s)), r[0]!, xh) + BAND.side * xh, y0: b - BAND.up * xh, y1: b + BAND.down * xh }; });
     const all = list.reduce((a, r) => a + r.x1 - r.x0, 0); let gone_ = 0;
     const p = m.at === undefined ? 1 : f < m.at ? 0 : CURVES.glide(f + 1, m.at, m.len ?? 12), q = m.out ? CURVES.glide(f + 1, m.out.at, m.out.len ?? 10) : 0;
     for (const r of list) {

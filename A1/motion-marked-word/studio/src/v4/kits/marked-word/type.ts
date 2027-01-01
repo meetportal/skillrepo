@@ -99,7 +99,7 @@ export const setPage = (page: Page, look: { face: string }, xh: number, width0?:
     const W = (raw.width ?? page.width ?? 1200) * (width0 ?? 1), X = raw.x ?? 0, track = ((b.track ?? 0) / 1000) * px;
     if (raw.beside) y = top; else top = y;
     y += step * (raw.gap ?? 0);
-    if (raw.rule) { shapes.push({ x: X, y: y + step * 0.5, w: W, h: raw.rule, ink: raw.ink }); y += step; return; }
+    if (raw.rule) { shapes.push({ x: X, y: y + step * 0.5, w: raw.width ?? W, h: raw.rule, ink: raw.ink }); y += step; return; }
     const text = raw.text ?? page.text; if (text === undefined) throw new Error("a block needs text or rule");
     const hang = b.list ? LIST[b.list] * px * 0.62 : 0;
     const k = (f: Face) => px / f.upm;
@@ -140,7 +140,7 @@ const store = new Map<string, Set0>();
 export const settle = (page: Page, look: { face: string }, xh: number): Set => {
   const key = JSON.stringify([page, look.face, xh]); let s = store.get(key); if (s) return s;
   const place = page.place === false ? 0.5 : page.place ?? 0.5;
-  if (page.place === false || (page.align ?? "l") === "c" || [page.text, ...(page.blocks ?? []).map((b) => b.text)].some((v) => v?.includes("\t"))) s = setPage(page, look, xh);
+  if (page.place === false || (page.align ?? "l") === "c" || (page.blocks ?? []).some((b) => b.align === "c" && b.text?.includes("[")) || [page.text, ...(page.blocks ?? []).map((b) => b.text)].some((v) => v?.includes("\t"))) s = setPage(page, look, xh);
   else { let best = Infinity; for (let i = 0; i <= 48; i++) { const w = 1 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.007; let t: Set; try { t = setPage(page, look, xh, w); } catch { continue; } const at = -t.column[0] / (t.column[1] - t.column[0]), c = Math.abs(at - place) + Math.abs(w - 1) * 0.3; if (c < best) { best = c; s = t; } } s ??= setPage(page, look, xh); }
   store.set(key, s); return s;
 };

@@ -42,7 +42,7 @@ main domain.}
 
 where everything else lives: the payslips, the birthday wishes, the letters to the bank.
 
-**domain2** (108)
+**domain2** (116)
 
 One roof, one
 door, one bell.
@@ -51,15 +51,16 @@ All [guilty]:
 {main:main
 domain}
 
-where the invoices sleep, and the payslips, and the birthday wishes, all in one room with the door open.
+where the invoices sleep, and the payslips, in one room with the door open.
 
 **names** (141)
 
 Ada, Bruno, Clara, Dov, Edith, Farid, Greta, Hugo, Ida, Jan, Karim, Lena, Milo,
 
-{list:the whole list}
+{list:the~whole~list.}
 
-was [guilty] of knowing nobody:
+I was [guilty] of
+knowing nobody:
 
 Nora, Otto, Pia, Quentin, Rosa, Sam, Tilda, Uma, Viktor, Willa, Xenia, Yusuf, Zoe, and then a second Ada, who had only come to ask about the chairs, and everybody she had ever met.
 
@@ -67,8 +68,8 @@ Nora, Otto, Pia, Quentin, Rosa, Sam, Tilda, Uma, Viktor, Willa, Xenia, Yusuf, Zo
 
 At nine sharp,
 all of it at once.
-Who does that
-feels [guilty].
+Anyone would
+feel [guilty].
 
 {day:In~one~day.}
 
@@ -230,17 +231,17 @@ invoices. Be kind.
 Begin there, and
 begin small.
 
-**mon** (518)
+**mon** (511)
 
 {d:Monday}
 
-A few letters, as many as a person writes. **Still** [guilty], said the filter, and it went to lunch without looking up. The letters waited in the corridor.
+Warming up: a few letters, no more. **Still** [guilty], said the filter, and it went to lunch without looking up. The letters waited in the corridor.
 
-**tue** (530)
+**tue** (529)
 
 {d:Tuesday}
 
-The same again, and a handful. **Rather** [guilty], said the filter, but this time it did look up. It had egg on its tie. It took the top letter, held it to the light and put it back where it was.
+The same again, and a few more. **Rather** [guilty], said the filter, but this time it did look up. It had egg on its tie. It took the top letter, held it to the light and put it back where it was.
 
 **wed** (542)
 
@@ -269,9 +270,9 @@ As many as yesterday, and a handful. **Clearly** {not:not} [guilty], said the fi
 **print** (658)
 
 The small print. Mailinfra sets up separate domains for your cold email, warms them a little every day and never sends more than they can carry. Your main domain stays out of it, and so do the invoices, the payslips and the birthday wishes.
+
 {free:Start free at}
 **[mailinfra.co]**
-
 {pay:Pay~only~when~it~works.}
 
 If it does not work, you do not pay, and we are the ones who feel guilty. Nothing else is hidden down here. Hardly anybody reads this far, so thank you.

@@ -1,7 +1,7 @@
 // bun ../tools/marked_check.ts src/v4/reel<NN>/film.ts      from studio/. Checks the pages, the cuts and what can be read; writes reels/<id>/film.json for the other tools and reels/<id>/PAGES.md for proof reading.
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { CURVES, FACES, Film, now, onScreen, pageOf, readable, setOf, shotAt, stageAt } from "../studio/src/v4/kits/marked-word/index";
+import { CURVES, FACES, Film, now, onScreen, pageOf, print, readable, setOf, shotAt, stageAt } from "../studio/src/v4/kits/marked-word/index";
 
 const file = process.argv[2];
 if (!file) { console.error("usage: bun ../tools/marked_check.ts src/v4/reel<NN>/film.ts"); process.exit(1); }
@@ -40,6 +40,7 @@ for (const [n, p] of Object.entries(film.pages)) {
     const twice = plain.match(/\b(\w+) \1\b/i); if (twice) note.push(`page "${n}": "${twice[0]}", the same word twice?`);
     const odd = plain.match(/.{0,8}(?: [,.;:!?]| {2}|[,;:][A-Za-z]).{0,8}/); if (odd) note.push(`page "${n}": spacing in "${odd[0]}"?`);
     for (const q of s.tight) fault.push(`page "${n}": the two sides of the tab touch in "${q}". Shorter words or more width`);
+    for (const q of new Set(s.pieces.map((p) => p.name).filter(Boolean) as string[])) { const rows = new Set(s.pieces.filter((p) => p.name === q).map((p) => p.line)).size, asked = print(raw[n]!).split(`{${q}:`)[1]?.split("}")[0]?.split("\n").length ?? 1; if (rows > asked) note.push(`page "${n}": the phrase "${q}" breaks over ${rows} lines. If one was meant: ~ between its words, a smaller size or more width`); }
     if (s.loose > 1.3) note.push(`page "${n}": a justified line has spaces ${(s.loose + 1).toFixed(1)} times as wide as they should be. Other width, or align "l"`);
   } catch (e) { fault.push((e as Error).message); }
 }
@@ -117,6 +118,7 @@ film.shots.forEach((s, i) => {
   const end = film.shots[i + 1]?.at ?? N, f = Math.min(end - 1, s.at + 12), q = now(film, f), p = pageOf(film, q.page), ink = p.ink ?? film.look.ink, mark = p.mark ?? film.look.mark;
   if (ratio(ink, q.paper) < 4.5) fault.push(`page "${q.page}": ink on paper has a contrast of ${ratio(ink, q.paper).toFixed(1)}, needs 4.5`);
   if (q.bands.length && ratio(film.look.onMark ?? ink, mark) < 4.5) fault.push(`page "${q.page}": ink on the marker has a contrast of ${ratio(film.look.onMark ?? ink, mark).toFixed(1)}, needs 4.5`);
+  if (end - s.at > 24 && !s.set) { const g = Math.min(end - 1, Math.max(f, s.build ? s.build.at + (s.build.len ?? 12) : 0)), w = now(film, g), out = w.live.filter((l) => !l.p.name && w.v[1] + w.zoom * l.y > 270 && w.v[1] + w.zoom * l.y < 1500).map((l) => ({ t: l.p.text, a: w.v[0] + w.zoom * (l.x + (l.p.x0 - l.p.x) * l.s), b: w.v[0] + w.zoom * (l.x + (l.p.x1 - l.p.x) * l.s) })).filter((l) => (l.a < 12 && l.b > 0) || (l.b > 1068 && l.a < 1080)); if (out.length) note.push(`page "${w.page}" stands ${end - s.at} frames and is cut at the side: ${out.slice(0, 4).map((l) => `"${l.t}" x ${Math.round(l.a)} to ${Math.round(l.b)}`).join(", ")}. Break the line earlier`); }
   if (end - s.at > 24 && !s.clear && !s.build && !s.set && q.live.length > 12) { const low = q.v[1] + q.zoom * setOf(film, q.page).box[3], high = q.v[1] + q.zoom * setOf(film, q.page).box[1]; if (low < 1450) note.push(`page "${q.page}" ends at y ${Math.round(low)}: the lower part of the frame is empty while it stands ${end - s.at} frames`); if (high > 380) note.push(`page "${q.page}" begins at y ${Math.round(high)}: the upper part is empty while it stands`); }
 });
 
