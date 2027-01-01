@@ -1,0 +1,20 @@
+{
+ "voice": "Pari", "lead": 0.35, "tempo": 1.07,
+ "lines": [
+  ["82-hinglish-retro-desktop", 1.68, 3.68, 0.48],
+  ["82-hinglish-retro-desktop", 6.60, 7.56, 0.22],
+  ["82-hinglish-retro-desktop", 8.06, 8.98, 0.95],
+  ["82-hinglish-retro-desktop", 14.98, 16.72, 0.25],
+  ["82-hinglish-retro-desktop", 17.48, 18.06, 0.55],
+  ["82-hinglish-retro-desktop", 18.40, 19.38, 0.36],
+  ["82-hinglish-retro-desktop", 19.67, 20.64, 0.50],
+  ["82-hinglish-retro-desktop", 22.00, 24.36, 0.40],
+  ["82-hinglish-retro-desktop", 29.90, 32.14, 0.15],
+  ["82-hinglish-retro-desktop", 32.28, 33.66, 0.45],
+  ["82-hinglish-retro-desktop", 37.72, 38.42, 0.80],
+  ["82-hinglish-retro-desktop", 40.84, 42.01, 0.40],
+  ["82-hinglish-retro-desktop", 42.54, 44.96, 0.20],
+  ["82-hinglish-retro-desktop", 45.38, 46.54, 0.15],
+  ["82-hinglish-retro-desktop", 46.92, 48.94, 0.0]
+ ]
+}
