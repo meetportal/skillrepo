@@ -12,8 +12,8 @@ const outline = (p: Pose, seed: number): Pt[] => {
   const w = p.w / 2, h = p.hh / 2, k = p.wear, out: Pt[] = [];
   const corners: [number, number, number][] = [[-1, -1, 180], [1, -1, 270], [1, 1, 0], [-1, 1, 90]], arcs = corners.map(([sx, sy, a], n) => {
     const r = Math.min(w, h, p.r * (1 + k * (0.3 + 1.1 * chance(n, seed)))), c = k > 0.55 && n === 1 ? r + (k - 0.55) * 170 : 0, c2 = k > 0.8 && n === 3 ? r + (k - 0.8) * 190 : 0;
-    if (c2) return Array.from({ length: 9 }, (_, i): Pt => { const t = i / 8, j = i % 8 ? (chance(i, seed + 7) - 0.5) * 8 * k : 0; return [mix(-w + c2, -w, t) + j, mix(h, h - c2 * 0.7, t) + j]; });
-    if (c) return Array.from({ length: 9 }, (_, i): Pt => { const t = i / 8, j = i % 8 ? (chance(i, seed + 5) - 0.5) * 8 * k : 0; return [mix(w - c, w, t) + j, mix(-h, -h + c * 0.8, t) + j]; });
+    if (c2) return Array.from({ length: 9 }, (_, i): Pt => { const t = i / 8, j = i % 8 ? (chance(i, seed + 7) - 0.5) * 9 * k - Math.sin(Math.PI * t) * 9 : 0; return [mix(-w + c2, -w, t) + j, mix(h, h - c2 * 0.7, t) + j]; });
+    if (c) return Array.from({ length: 9 }, (_, i): Pt => { const t = i / 8, j = i % 8 ? (chance(i, seed + 5) - 0.5) * 9 * k - Math.sin(Math.PI * t) * 11 : 0; return [mix(w - c, w, t) + j, mix(-h, -h + c * 0.8, t) + j]; });
     if (r < 1) return [[sx * w, sy * h] as Pt];
     return Array.from({ length: 13 }, (_, i): Pt => { const t = ((a + 7.5 * i) * Math.PI) / 180; return [sx * (w - r) + r * Math.cos(t), sy * (h - r) + r * Math.sin(t)]; });
   });
@@ -75,7 +75,9 @@ const paintCard = (c: CanvasRenderingContext2D, b: Built, made: Built["cards"][n
       const line = (dx: number, dy: number, col: string, w: number) => { c.strokeStyle = col; c.lineWidth = w * p.s * cam[2]; c.beginPath(); P.forEach((q, i) => (i ? c.lineTo(q[0] + dx, q[1] + dy) : c.moveTo(q[0] + dx, q[1] + dy))); c.stroke(); };
       // the print breaks along the fold, then the fold itself
       c.strokeStyle = tone(0); for (let i = 0; i < 34 * k; i++) { const t = chance(i, seed + from * 90), off = (chance(i, seed + 3) - 0.5) * 30 * k, l = 8 + 30 * chance(i, seed + 4), dx = (x1 - x0) * p.w, dy = (y1 - y0) * p.hh, n = Math.hypot(dx, dy), x = mix(x0, x1, t) * p.w - (dy / n) * off, y = mix(y0, y1, t) * p.hh + (dx / n) * off, q0 = bare(x, y), q1 = bare(x + (dx / n) * l, y + (dy / n) * l); c.lineWidth = (2 + 5 * chance(i, seed + 8)) * (1 - Math.abs(off) / 24) * p.s * cam[2]; c.beginPath(); c.moveTo(q0[0], q0[1]); c.lineTo(q1[0], q1[1]); c.stroke(); }
-      line(2, 3, rgba(dark, 0.5 * k), 7); line(0, 0, tone(0.5), 3.5 * k + 1); }
+      const dx = (x1 - x0) * p.w, dy = (y1 - y0) * p.hh, n = Math.hypot(dx, dy), nx = -dy / n, ny = dx / n, band = [...P, ...[...P].map((_, i) => { const t = (14 - i) / 14; return bare(mix(x0, x1, t) * p.w * 1.02 + nx * 54 * k, mix(y0, y1, t) * p.hh * 1.02 + ny * 54 * k); })];
+      c.fillStyle = (() => { const a = P[7]!, b0 = bare(((x0 + x1) / 2) * p.w * 1.02 + nx * 54 * k, ((y0 + y1) / 2) * p.hh * 1.02 + ny * 54 * k), g = c.createLinearGradient(a[0], a[1], b0[0], b0[1]); g.addColorStop(0, rgba("#000000", 0.34 * k)); g.addColorStop(1, rgba("#000000", 0)); return g; })(); c.beginPath(); trace(c, band); c.fill();
+      line(0, 0, tone(0.42), 4.5 * k + 1); }
   }
   c.restore();
 };
