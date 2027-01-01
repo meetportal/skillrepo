@@ -2,9 +2,9 @@
 
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<id>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
 
-film.json holds "frames", "pen": [[speed px a frame on screen, pressure 0 to 1, x 0 to 1], ...] a frame (written by tools/cast_check.ts; the pen on paper is made from it), "scratch" (its level), "bed": [{"from", "to", "chord": ["D2","A2","E3"], "db", "bright"}] and
+film.json holds "frames", "bed": [{"from", "to", "chord": ["D2","A2","E3"], "db", "bright"}] and
 "sounds": [{"f": frame of contact, "s": name, "db", "note", "len" (frames), "to" (note), "pan"}]
-Names: tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat, dot (the pen is set down), lift (it leaves), swish (a quick stroke), and paper: sheet crease land pat stamp tear ink. Level -20 is a clear event, -30 a detail.
+Names: tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat, swish, and paper: sheet crease land pat stamp tear. Level -20 is a clear event, -30 a detail.
 Every sound starts on its frame; air is centred on it. Master: -14 LUFS, true peak under -1 dB."""
 import argparse
 import json
@@ -96,14 +96,8 @@ def make(c):
         x = np.linspace(0, 1, int(n * R)); y = noise(n, 900, 7000) * .25 * np.sin(np.pi * x ** .7); m = max(6, int(n * 60))
         for q in range(m):
             k = int(len(x) * (q + .5) / m * .97); e = min(500, len(x) - k); y[k:k + e] += rng.uniform(.5, 1) * rng.standard_normal(e) * np.exp(-np.arange(e) / 70)
-    elif s == "dot":   # the nib is set down
-        x = t(.07); y = .7 * norm(noise(.07, 1500, 7000)) * np.exp(-x * 330) + .6 * np.sin(2 * np.pi * f * x) * np.exp(-x * 90)
-    elif s == "lift":
-        x = t(.05); y = norm(noise(.05, 3000, 10000)) * np.exp(-((x - .015) * 120) ** 2)
     elif s == "swish":   # one quick stroke, crossing out
         x = np.linspace(0, 1, int(n * R)); y = noise(n, 1400, 6500) * np.sin(np.pi * x ** .6) ** 1.4 * (.7 + .3 * np.sin(2 * np.pi * 61 * x * n))
-    elif s == "ink":   # the stamp lets go
-        x = t(.09); y = norm(noise(.09, 2200, 9000)) * np.exp(-((x - .03) * 70) ** 2)
     else:
         raise SystemExit(f"no sound called {s}")
     return edge(norm(y)) * 10 ** (c.get("db", -24) / 20)
@@ -127,18 +121,6 @@ for c in film["sounds"]:
     st = np.stack([y * np.cos(th), y * np.sin(th)], 1) * 1.2
     dry[i:i + len(y)] += st
     wet[i:i + len(y)] += st * c.get("room", .16)
-pen = film.get("pen")
-if pen and film.get("scratch", -26) is not False:
-    # the nib on paper: grain that follows the speed of the line, brighter when it is quick, silent in the air
-    q = np.asarray(pen, float); at = np.arange(N) / R * FPS; k = np.arange(len(q)) + .5
-    v = np.interp(at, k, np.clip(q[:, 0] / 60, 0, 1.4)); pr = np.interp(at, k, q[:, 1]); pan = np.interp(at, k, np.clip(q[:, 2], 0, 1))
-    raw = rng.standard_normal(N)
-    low, high = (sosfilt(butter(2, b, "band", fs=R, output="sos"), raw) for b in ((500, 2200), (2400, 7500)))
-    grain = np.interp(np.cumsum(.4 + v * 2.2) / R * 160, np.arange(400000), rng.uniform(.35, 1, 400000))   # fibres pass under the nib
-    y = (low / low.std() * (1 - .55 * np.clip(v, 0, 1)) + .6 * high / high.std() * np.clip(v, 0, 1)) * np.clip(v, 0, 1.2) ** .7 * (.55 + .45 * pr) * grain
-    y = y / (np.sqrt((y[v > .05] ** 2).mean()) + 1e-9 if (v > .05).any() else 1) * 10 ** ((film.get("scratch", -26) - 6) / 20)
-    th = (.3 + .4 * pan) * np.pi / 2
-    st = np.stack([y * np.cos(th), y * np.sin(th)], 1); dry[:N] += st; wet[:N] += .1 * st
 for b in film.get("bed", []):
     i, j = int(b["from"] / FPS * R), min(int(b["to"] / FPS * R), len(bed))
     x = np.arange(j - i) / R

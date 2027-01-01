@@ -68,10 +68,12 @@ export const setWords = (film: Film, line: Line, words: Word[]): Layout => {
     return { cells, w: x1 - x0, top, bottom, mul: Math.max(...words.filter((w) => w.row === row).map((w) => w.mul)) };
   });
   const widest = Math.max(...raw.map((r) => r.w)), size = l.size && !(line.width && !line.size) ? l.size : l.width ? l.width / widest : 88, f = faceOf(film, l.role), lead = l.lead ?? ((f.asc + f.desc) / f.xh) * 1.04;
+  const ink = (r: (typeof raw)[number], s: number) => r.cells.map((c) => { const b = faceOf(film, c.role).glyphs[c.ch]!.b, o = align === "l" ? 0 : align === "r" ? -r.w * s : (-r.w * s) / 2; return [o + (c.x + b[0]! * c.s) * s, b[1]! * c.s * s, o + (c.x + b[2]! * c.s) * s, b[3]! * c.s * s] as const; });
+  const touch = (a: (typeof raw)[number], sa: number, b: (typeof raw)[number], sb: number) => { let d = -b.cells.reduce((m, c) => Math.min(m, -faceOf(film, c.role).xh * c.s * sb), 0); for (const p of ink(a, sa)) for (const q of ink(b, sb)) if (Math.min(p[2], q[2]) - Math.max(p[0], q[0]) > -6) d = Math.max(d, p[3] - q[1]); return d; };
   let y = 0; const out: Layout = { cells: [], rows: [] };
   raw.forEach((r, i) => {
     const s = l.block && l.width ? l.width / r.w : size;
-    if (i) { const before = raw[i - 1]!, sb = out.rows[i - 1]!.size; y += l.block ? before.bottom * sb + (l.gap ?? 26) - r.top * s : lead * size * Math.max(1, r.mul * 0.94); }
+    if (i) { const before = raw[i - 1]!, sb = out.rows[i - 1]!.size; y += l.block ? touch(before, sb, r, s) + (l.gap ?? 30) : lead * size * Math.max(1, r.mul * 0.94); }
     const dx = align === "l" ? 0 : align === "r" ? -r.w * s : (-r.w * s) / 2;
     for (const c of r.cells) out.cells.push({ ...c, x: dx + c.x * s, y, s: c.s * s });
     out.rows.push({ y, size: s, x0: dx, x1: dx + r.w * s });
@@ -85,7 +87,7 @@ const plans = new WeakMap<Film, Map<string, Plan>>();
 const bare = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 export const findWord = (words: Word[], w: number | string) => (typeof w === "number" ? w : words.findIndex((q) => bare(q.t) === bare(w)));
 const ENTER: Record<Enter, number> = { cut: 0, drop: 8, push: 7, rise: 12, left: 12, right: 12, grow: 10, spell: 2 };
-const EXIT: Record<Exit, number> = { cut: 0, up: 8, down: 8, left: 8, right: 8, shrink: 7, drain: 16, sink: 9 };
+const EXIT: Record<Exit, number> = { cut: 0, up: 8, down: 8, left: 8, right: 8, shrink: 7, drain: 18, sink: 9 };
 
 export const planOf = (film: Film): Map<string, Plan> => {
   const hit = plans.get(film); if (hit) return hit;
@@ -204,7 +206,7 @@ const signsOf = (film: Film, p: Plan, f: number, bare_ = false): Sign[] => {
       if (p.exit === "up") e.dy = -1900 * t; else if (p.exit === "down") e.dy = 1900 * t; else if (p.exit === "left") e.dx = -1300 * t; else if (p.exit === "right") e.dx = 1300 * t;
       else if (p.exit === "shrink") { e.k = Math.max(0.001, 1 - t); e.px = 0; e.py = c.y - h / 2; }
       else if (p.exit === "sink") { e.dy = h * 2.6 * t; e.clip = true; }
-      else if (p.exit === "drain") { const late = chance(c.word * 7 + c.n, 3) * 6, u = fall(f + 1, p.out + late, p.exitLen - 6); e.dy = 1900 * u; e.rot = (chance(c.word * 5 + c.n, 9) - 0.5) * 50 * u; }
+      else if (p.exit === "drain") { const late = chance(c.word * 7 + c.n, 3) * 8, u = fall(f + 1, p.out + late, p.exitLen - 6); e.dy = 1900 * u; e.dx = (chance(c.word * 3 + c.n, 5) - 0.5) * 420 * u; e.rot = (chance(c.word * 5 + c.n, 9) - 0.5) * 50 * u; }
     }
     void role; put(key, d, c, x, y, s, fill, bx, e);
   }
