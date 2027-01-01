@@ -8,6 +8,8 @@ import sys
 import numpy as np
 
 W, H = 216, 384
+if len(sys.argv) != 3:
+    raise SystemExit("usage: dropouts.py <draft.mp4> <final.mp4>: it compares the two, so it can only run after the final")
 
 
 def load(p):

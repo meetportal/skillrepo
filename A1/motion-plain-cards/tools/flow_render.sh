@@ -32,6 +32,7 @@ for ((k = 0; k < parts; k++)); do
 done
 for p in "${pids[@]}"; do wait "$p" || exit 1; done
 ffmpeg -nostdin -v error -y -f concat -safe 0 -i "$out/${id}_$mode.txt" -c copy "$raw"
+rm -f "${out:?}/${id:?}_$mode"[012].mp4 "$out/${id}_$mode"[012].log "$out/${id}_$mode.txt" "$out/${id}_bundle.log"
 fi
 [ "$mode" = draft ] && { echo "$raw"; exit; }
 col=(-pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart)
