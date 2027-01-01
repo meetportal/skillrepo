@@ -44,8 +44,9 @@ gaps = np.diff([x["in"] for x in film["texts"]])
 if len(gaps) >= 3 and gaps.std() < 6:
     note.append("texts arrive at an even beat: vary it")
 if len(sys.argv) > 2:
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", sys.argv[2], "-vf", "scale=54:96:flags=area,format=gray", "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
-    v = np.frombuffer(raw, np.uint8).reshape(-1, 96, 54).astype(float)
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", sys.argv[2], "-vf", "scale=54:96:flags=area,format=rgb24", "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
+    rgb = np.frombuffer(raw, np.uint8).reshape(-1, 96, 54, 3).astype(float)
+    v = rgb @ [.299, .587, .114]
     if len(v) != film["frames"]:
         bad.append(f"{len(v)} frames in the file, {film['frames']} in film.json")
     m = v.mean((1, 2))
@@ -59,7 +60,7 @@ if len(sys.argv) > 2:
     for i in range(len(turns)):
         if sum(turns[i] <= q < turns[i] + 30 for q in turns) > 2:
             bad.append(f"more than two strong brightness changes in the second after {turns[i]}")
-    d = np.abs(np.diff(v, axis=0)).mean((1, 2))
+    d = np.abs(np.diff(rgb, axis=0)).max(3).mean((1, 2))   # by colour: a red thing on blue of the same brightness moves too
     if d[:12].max() < .15:
         bad.append("nothing moves in the first 0.4 s")
     if d[-20:].max() < .01:
