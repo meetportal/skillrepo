@@ -32,6 +32,8 @@ export const cells: [string, Film][] = [
   cell("hole", [{ at: 36, hole: "d", before: "b" }]),
   cell("sentence", [{ at: 26, sentence: ["b:0", "a:0"], x: 130, y: 760, size: 260, lines: [1, 1] }, { at: 26, out: "c" }]),
   cell("aside", [{ at: 20, aside: "a", say: "today" }, { at: 38, aside: "b", say: "the salty one", under: true }]),
+  cell("heave", [{ at: 30, heave: "b", by: 5, hold: 12 }]),
+  cell("jolt", [{ at: 44, jolt: ["a", "b"] }]),
   cell("flood, from", [{ at: 30, tick: "b" }, { at: 40, flood: "#1F5FA8", from: "b", ink: "#F4E9D8", dim: "#8FB0D2", accent: "#F4E9D8" }]),
 ];
 export const PlainListGallery: FC = () => {

@@ -19,7 +19,7 @@ const Mark: FC<{ sc: Scene; r: Row; f: number; x: number; y: number; size: numbe
   const w = sc.pen, R = 0.305, C = 2 * Math.PI * R;
   return <g transform={`translate(${x} ${y}) scale(${size})`} fill="none" strokeWidth={w}>
     {r.marks.map((m, i) => {
-      const k = ease("soft", f, m.at, 14) * (1 - ease("leave", f, m.off, 6)); if (k < 0.01 || m.kind === "none") return null;
+      const k = ease("soft", f, m.at, 14) * (1 - ease("leave", f, m.off, m.offLen ?? 6)); if (k < 0.01 || m.kind === "none") return null;
       if (m.kind === "ring") return <circle key={i} r={R} stroke={color} strokeDasharray={k > 0.995 ? undefined : `${C * k} ${C}`} transform="rotate(-100)" />;
       if (m.kind === "box") { const q = R * 0.94, P = 8 * q; return <path key={i} d={`M${-q} ${-q}H${q}V${q}H${-q}Z`} stroke={color} strokeDasharray={k > 0.995 ? undefined : `${P * k} ${P}`} />; }
       if (m.kind === "dash") return <rect key={i} x={-0.24} y={-w / 2} width={0.48 * k} height={w} fill={color} />;
@@ -54,7 +54,7 @@ const RowView: FC<{ sc: Scene; r: Row; f: number; p: Palette; id: string }> = ({
     const b = asideBox(r, f, sc, a), dy = (a.roll.at(f) - up) * 1.3 * b.s, c = `${id}a${n}`;
     return <g key={n}><clipPath id={c}><rect x={b.x - 20} y={b.y - b.s} width={1100} height={1.3 * b.s} /></clipPath><g clipPath={`url(#${c})`}>{a.words.map((w, i) => <path key={i} d={w.d} transform={`translate(${b.x + w.x * b.s} ${b.y + dy}) scale(${b.s / 1000})`} fill={color} />)}</g></g>;
   });
-  const turn = [q.tilt ? `rotate(${q.tilt} ${q.markX} ${q.markY})` : "", q.open < 0.999 ? `translate(0 ${q.y}) scale(1 ${q.open}) translate(0 ${-q.y})` : ""].join(" ").trim();
+  const turn = [q.heave ? `rotate(${q.heave} ${q.markX} ${q.y + r.wrapAt.length * 0.98 * q.size})` : "", q.tilt ? `rotate(${q.tilt} ${q.markX} ${q.markY})` : "", q.open < 0.999 ? `translate(0 ${q.y}) scale(1 ${q.open}) translate(0 ${-q.y})` : ""].join(" ").trim();
   // a mover covers what it passes: the other row goes under it and comes out again, letters never mix
   const end = Math.max(q.x, ...q.words.map((w) => w.x + w.run.word.x1 * w.size)), left = Math.min(q.markX, r.x.at(f) - sc.hang * q.size) - 0.42 * q.size, plate = r.plate.some(([a, b]) => f >= a && f < b) ? <rect x={left} y={q.y - 0.84 * q.size} width={end - left + 0.2 * q.size} height={1.1 * q.size} fill={p.ground} /> : null;
   return <g transform={turn || undefined}>
