@@ -19,7 +19,7 @@ export const film: Film = {
     { id: "army", draw: letter(150, 100), x: 0, y: 190, ink: BONE, ink2: NIGHT, world: "army", at: 128, many: { nx: 27, ny: 13, dx: 185, dy: 62, grow: 0.9, brick: true } },
     { id: "first", draw: letter(150, 100), x: 0, y: 190, ink: BONE, ink2: NIGHT, world: "army" },
     // the one door, everything through it
-    { id: "queue", draw: letter(220, 146), x: 540, y: 3500, ink: BONE, ink2: NIGHT, world: "queue", many: { nx: 1, ny: 26, dx: 0, dy: 172 }, move: [{ at: 156, len: 56, dy: -900, curve: "even" }] },
+    { id: "queue", draw: letter(220, 146), x: 540, y: -480, ink: BONE, ink2: NIGHT, world: "queue", many: { nx: 1, ny: 26, dx: 0, dy: -172 }, move: [{ at: 156, len: 52, dy: -832, curve: "even" }, { at: 181, len: 18, step: 0.835, curve: "fall" }] },
     { id: "spam", say: "Spam.", size: fit("Spam.", 900, F), x: 540, y: 850, world: "spam" },
     // 3. it came for the invoices
     { id: "floor", draw: { fill: "M0 1236L1080 1236L1080 1900L0 1900Z", box: [0, 1236, 1080, 1900] }, x: 0, y: 0, ink: "#B06E17", world: "hall" },
@@ -34,24 +34,24 @@ export const film: Film = {
     { id: "waste", draw: { fill: "M-9000 0L9000 0L9000 6000L-9000 6000Z", box: [-9000, 0, 9000, 6000] }, x: 0, y: 0, ink: "#B06E17", world: "reply" },
     { id: "reply", draw: letter(150, 100), x: 1500, y: 120, ink: BLUE, ink2: NIGHT, world: "reply" },
     // 6. the name; the answer stands inside the dot of its first i
-    { id: "name", say: "Mailinfra", size: fit("Mailinfra", 920, F), x: 540, y: 780, world: "end", nodot: [0, 1] },
+    { id: "name", say: "Mailinfra", track: 16, size: fit("Mailinfra", 920, F, 16), x: 540, y: 780, world: "end", nodot: [0, 1] },
     { id: "dot", draw: disc(10), x: 0, y: 0, ink: BLUE, world: "end" },
-    { id: "good", say: "Sounds\ngood.", size: 2, leading: 1.3, x: 0, y: 0, world: "end", at: 580, enter: "rise", beats: [580, 586], out: 624 },
+    { id: "good", say: "Sounds\ngood.", size: 2, leading: 1.3, x: 0, y: 0, world: "end", at: 573, enter: "rise", beats: [573, 579], out: 624 },
   ],
   panes: [
     { id: "a", box: SCOPE, view: [246, 776, 2.55], world: "in", camera: [{ at: 0, len: 40, pan: 16, curve: "creep" }, { at: 36, len: 22, v: [540, 860, 1], curve: "hand" }], shape: [{ at: 36, len: 22, box: ratio("wide", { w: 1080, cy: CY }), curve: "hand" }, { at: 66, len: 12, box: slit(CY, 34), curve: "fall" }, { at: 90, len: 8, box: slit(CY, 2), curve: "fall" }], out: 97 },
     { id: "b", at: 97, box: slit(CY, 2), view: [0, 60, 2.2], world: "army", shape: [{ at: 97, len: 14, box: SCOPE, curve: "soft" }, { at: 126, len: 24, box: HOST, curve: "hand" }], camera: [{ at: 97, len: 30, dolly: 0.93, curve: "creep" }, { at: 126, len: 24, v: [0, -150, 0.74], curve: "hand" }] },
     { id: "c", from: "b", at: 158, view: [540, 1400, 1], world: "queue", hold: "world", shape: [{ at: 158, len: 14, box: DOOR }, { at: 200, len: 7, box: ratio("scope", { w: 1080, cy: 730 }), curve: "slam" }], out: 207 },
     { id: "d", at: 207, box: ratio("scope", { w: 1080, cy: 730 }), view: [540, 960, 1], hold: "world", ground: BONE, world: "spam", shape: [{ at: 232, len: 7, box: [0, 954, 1080, 2], curve: "slam" }], out: 239 },
-    { id: "h", at: 253, box: crack(730, 0, 640, 1060), view: [540, 960, 1], hold: "world", world: "hall", shape: [{ at: 253, len: 6, box: crack(730, 12, 640, 1060), curve: "soft" }, { at: 270, len: 30, box: HATCH, curve: "hand" }, { at: 315, len: 5, box: [450, 1030, 560, 270], curve: "slam" }, { at: 328, len: 4, box: [450, 1160, 560, 6], curve: "slam" }, { at: 333, len: 10, box: slit(694, 6, 940), curve: "glide" }] },
+    { id: "h", at: 253, box: crack(730, 0, 640, 1060), view: [540, 960, 1], hold: "world", world: "hall", shape: [{ at: 253, len: 6, box: crack(730, 12, 640, 1060), curve: "soft" }, { at: 270, len: 30, box: HATCH, curve: "hand" }, { at: 315, len: 5, box: [450, 1086, 560, 142], curve: "slam" }, { at: 328, len: 4, box: [450, 1160, 560, 6], curve: "slam" }, { at: 333, len: 10, box: slit(694, 6, 940), curve: "glide" }] },
     { id: "s", from: "h", at: 343, view: [540, 960, 1], hold: "world", world: "day", shape: [{ at: 362, len: 10, box: [70, 290, 940, 808], curve: "soft" }] },
     // one piece comes away with each word
     { id: "s0", from: "s", piece: [0, 3, "rows"], at: 372, hold: "world", shape: [{ at: 372, len: 12, box: ROWS[0]!, curve: "soft" }, { at: 490, len: 8, box: [70, 758, 940, 4], curve: "fall" }], out: 499 },
     { id: "s12", from: "s", box: [70, 559, 940, 539], at: 372, hold: "world", shape: [{ at: 372, len: 12, box: [70, 578, 940, 520], curve: "soft" }] },
     { id: "s1", from: "s12", piece: [0, 2, "rows"], at: T.send - 3, hold: "world", shape: [{ at: T.send - 3, len: 12, box: ROWS[1]!, curve: "soft" }, { at: 492, len: 8, box: [70, 758, 940, 4], curve: "fall" }], out: 499 },
     { id: "s2", from: "s12", piece: [1, 2, "rows"], at: T.send - 3, hold: "world", shape: [{ at: T.send - 3, len: 12, box: [70, 866, 940, 232], curve: "soft" }, { at: T.doms - 3, len: 12, box: ROWS[2]!, curve: "soft" }, { at: 494, len: 8, box: [70, 758, 940, 4], curve: "fall" }], out: 499 },
-    { id: "r", at: 499, box: slit(760, 4, 940), view: [560, 20, 1.3], world: "reply", shape: [{ at: 499, len: 12, box: SCOPE, curve: "soft" }, { at: T.changes - 2, len: 24, box: ratio("full"), curve: "hand" }], camera: [{ at: 502, len: 18, v: [1755, 50, 1.45], curve: "hand" }, { at: 522, len: 12, v: [1500, 50, 1.45], curve: "hand" }, { at: T.changes - 2, len: 24, v: [1500, 102, 62], curve: "hand" }] },
-    { id: "z", from: "r", at: 571, view: [0, 0, 100], world: "end", shape: [{ at: 610, len: 26, box: END, curve: "hand" }, { at: 726, len: 20, box: [0, 494, 1080, 404 + STEP], curve: "hand" }, { at: 776, len: 20, box: [0, 494, 1080, 404 + 2 * STEP], curve: "hand" }], camera: [{ at: 610, len: 26, v: [540, 696, 1], curve: "hand" }, { at: 726, len: 20, tilt: STEP / 2, curve: "hand" }, { at: 776, len: 20, tilt: STEP / 2, curve: "hand" }], push: [{ at: 811, side: "bottom", by: 10, len: 4, back: 1 }] },
+    { id: "r", at: 499, box: slit(760, 4, 940), view: [560, -36, 1.45], world: "reply", shape: [{ at: 499, len: 12, box: SCOPE, curve: "soft" }, { at: T.changes - 2, len: 24, box: ratio("full"), curve: "hand" }], camera: [{ at: 502, len: 18, v: [1755, -36, 1.45], curve: "hand" }, { at: 522, len: 12, v: [1500, -36, 1.45], curve: "hand" }, { at: T.changes - 2, len: 24, v: [1500, 102, 62], curve: "hand" }] },
+    { id: "z", from: "r", at: 571, view: [0, 0, 100], world: "end", shape: [{ at: 610, len: 26, box: END, curve: "hand" }, { at: 726, len: 20, box: [0, 494, 1080, 404 + STEP], curve: "hand" }, { at: 776, len: 20, box: [0, 494, 1080, 404 + 2 * STEP + 26], curve: "hand" }], camera: [{ at: 610, len: 26, v: [540, 696, 1], curve: "hand" }, { at: 726, len: 20, tilt: STEP / 2, curve: "hand" }, { at: 776, len: 20, tilt: STEP / 2 + 13, curve: "hand" }], push: [{ at: 811, side: "bottom", by: 10, len: 4, back: 1 }] },
   ],
   outside: [
     { id: "o1", say: "In a world", size: N, x: 540, y: 1146, at: T.in, beats: [4, 9, 12], enter: "rise", out: 42, leave: "drop", ink: BONE },
@@ -85,8 +85,8 @@ export const film: Film = {
     { f: 254, s: "tick", note: "A3", db: -32 }, { f: 268, s: "creak", note: "A3", len: 32, db: -25 }, { f: 307, s: "tick", note: "D4", db: -27 }, { f: 320, s: "knock", note: "A2", db: -19 }, { f: 332, s: "slam", note: "D2", db: -17 }, { f: 332, s: "hit", note: "D1", db: -21 },
     { f: 341, s: "pluck", note: "D4", db: -28 }, { f: 362, s: "air", len: 14, db: -33 }, { f: 372, s: "click", db: -28 }, { f: T.sep - 3, s: "knock", note: "D3", db: -24 }, { f: T.send - 3, s: "knock", note: "F#3", db: -24 }, { f: T.doms - 3, s: "knock", note: "A3", db: -24 },
     { f: 438, s: "stretch", note: "D3", to: "A3", len: 60, db: -31 }, { f: 498, s: "knock", note: "D3", db: -26 }, { f: 511, s: "air", len: 18, db: -31 }, { f: 522, s: "tick", note: "A3", db: -30 }, { f: 533, s: "pling", note: "D5", db: -24 },
-    { f: 546, s: "draw", note: "D2", to: "D3", len: 23, db: -22 }, { f: 568, s: "hit", note: "D1", db: -17 }, { f: 568, s: "braam", note: "D2", len: 24, db: -20 }, { f: 582, s: "pling", note: "D5", db: -27 }, { f: 588, s: "pling", note: "A4", db: -27 },
-    { f: 622, s: "air", len: 24, db: -27 }, { f: 635, s: "hit", note: "D2", db: -21 }, { f: 674, s: "pluck", note: "D4", db: -32 }, { f: 705, s: "pluck", note: "A4", db: -31 }, { f: 760, s: "pluck", note: "F#4", db: -32 }, { f: 744, s: "knock", note: "A2", db: -26 }, { f: 695, s: "knock", note: "D4", db: -24 }, { f: 794, s: "knock", note: "D3", db: -26 }, { f: 811, s: "knock", note: "D4", db: -22 }, { f: 811, s: "pling", note: "D5", db: -27 },
+    { f: 546, s: "draw", note: "D2", to: "D3", len: 23, db: -22 }, { f: 568, s: "hit", note: "D1", db: -17 }, { f: 568, s: "braam", note: "D2", len: 24, db: -20 }, { f: 575, s: "pling", note: "D5", db: -27 }, { f: 581, s: "pling", note: "A4", db: -27 },
+    { f: 622, s: "air", len: 24, db: -27 }, { f: 635, s: "hit", note: "D2", db: -21 }, { f: 674, s: "pluck", note: "D4", db: -32 }, { f: 705, s: "pluck", note: "A4", db: -31 }, { f: 760, s: "pluck", note: "F#4", db: -32 }, { f: 741, s: "tick", note: "D4", db: -26 }, { f: 745, s: "knock", note: "A2", db: -27 }, { f: 695, s: "knock", note: "D4", db: -24 }, { f: 794, s: "knock", note: "D3", db: -24 }, { f: 811, s: "knock", note: "D4", db: -22 }, { f: 811, s: "pling", note: "D5", db: -27 },
   ],
 };
 
@@ -94,9 +94,9 @@ export const film: Film = {
 const set = (id: string, v: object) => Object.assign(film.things.find((t) => t.id === id)!, v);
 const d1 = dotOf(film, "inbox"), d2 = dotOf(film, "name"), K = d2.r / 2000;
 set("sun", { draw: disc(d1.r), x: d1.x, y: d1.y + 70, move: [{ at: -14, len: 50, y: d1.y, curve: "creep" }] });
-set("dot", { draw: disc(d2.r * 1.45), x: d2.x, y: d2.y });
-set("good", { size: 184 * K * 1.35, x: d2.x, y: d2.y });
+set("dot", { draw: disc(d2.r * 1.3), x: d2.x, y: d2.y - d2.r * 0.4 });
+set("good", { size: 184 * K * 1.35, x: d2.x, y: d2.y - d2.r * 0.4 });
 Object.assign(film.outside!.find((t) => t.id === "stray")!, { draw: disc(d1.r), x: d1.x, y: d1.y - 860 + CY, move: [{ at: 82, len: 8, y: CY - 17 - d1.r, curve: "fall" }, { at: 97, len: 20, y: -700, curve: "soft" }] });
 const d3 = dotOf(film, "name", 1);
-Object.assign(film.outside!.find((t) => t.id === "late")!, { draw: disc(d3.r * 1.45), x: d3.x, y: -40, move: [{ at: 682, len: 13, y: END[1] - d3.r * 1.45, curve: "fall" }, { at: 802, len: 9, y: d3.y, curve: "fall" }] });
-const z = film.panes.find((p) => p.id === "z")!; z.view = [d2.x, d2.y + 190 * 1.35 * K, 1 / K / 1.35];
+Object.assign(film.outside!.find((t) => t.id === "late")!, { draw: disc(d3.r * 1.3), x: d3.x, y: -40, move: [{ at: 682, len: 13, y: END[1] - d3.r * 1.3, curve: "fall" }, { at: 727, len: 7, dy: -20, curve: "soft" }, { at: 734, len: 7, dy: 20, curve: "fall" }, { at: 777, len: 8, dy: -44, curve: "soft" }, { at: 785, len: 9, dy: 44, curve: "fall" }, { at: 802, len: 9, y: d3.y - d3.r * 0.4, curve: "fall" }] });
+const z = film.panes.find((p) => p.id === "z")!; z.view = [d2.x, d2.y - d2.r * 0.4 + 190 * 1.35 * K, 1 / K / 1.35];
