@@ -5,7 +5,7 @@
 Who ate
 the cherries?
 
-Ask the [guilty]
+Ask the~~[guilty]
 little stones
 still lying there.
 Ask the blackbird,
@@ -17,7 +17,7 @@ It won't say where.
 
 Plum cake for one
 
-Butter the tin. Stir in the plums, then the brandy, then a little more brandy. The cook looks [guilty] and says nothing. Bake until the kitchen smells of Sunday, and do not answer the door.
+Butter the tin. Stir in the plums, then the brandy, then a little more brandy. Cook looks [guilty] and says nothing. Bake until the kitchen smells of Sunday, and do not answer the door.
 
 **dog** (26)
 
@@ -42,24 +42,23 @@ main domain.}
 
 where everything else lives: the payslips, the birthday wishes, the letters to the bank.
 
-**domain2** (108)
+**domain2** (116)
 
 One roof, one
 door, one bell.
-All [guilty]:
+All [guilty].
 
 {main:main
 domain}
-
-where the invoices sleep, and the payslips, and the birthday wishes, all in one room with the door open.
 
 **names** (141)
 
 Ada, Bruno, Clara, Dov, Edith, Farid, Greta, Hugo, Ida, Jan, Karim, Lena, Milo,
 
-{list:the whole list}
+{list:the~whole~list.}
 
-was [guilty] of knowing nobody:
+I was [guilty] of
+knowing nobody:
 
 Nora, Otto, Pia, Quentin, Rosa, Sam, Tilda, Uma, Viktor, Willa, Xenia, Yusuf, Zoe, and then a second Ada, who had only come to ask about the chairs, and everybody she had ever met.
 
@@ -67,8 +66,8 @@ Nora, Otto, Pia, Quentin, Rosa, Sam, Tilda, Uma, Viktor, Willa, Xenia, Yusuf, Zo
 
 At nine sharp,
 all of it at once.
-Who does that
-feels [guilty].
+Anyone would
+feel [guilty].
 
 {day:In~one~day.}
 
@@ -114,6 +113,7 @@ By noon it was over, and so were we. Somebody made tea.
 
 [guilty]
 
+Same domain.
 Dear Ruth, all of us wish you a quiet year and a loud party. There is cake in the kitchen, and the large slice has your name on it, in an unsteady hand.
 
 **thanks** (307)
@@ -225,22 +225,20 @@ A {sep:separate domain},
 has been [guilty] of
 nothing so far. It has
 no past, no enemies.
-It has never met your
-invoices. Be kind.
-Begin there, and
-begin small.
+It has never met
+your invoices.
 
-**mon** (518)
+**mon** (511)
 
 {d:Monday}
 
-A few letters, as many as a person writes. **Still** [guilty], said the filter, and it went to lunch without looking up. The letters waited in the corridor.
+Warming up: a few letters, no more. **Still** [guilty], said the filter, from habit, and it went to lunch without looking up. The letters waited in the corridor.
 
-**tue** (530)
+**tue** (529)
 
 {d:Tuesday}
 
-The same again, and a handful. **Rather** [guilty], said the filter, but this time it did look up. It had egg on its tie. It took the top letter, held it to the light and put it back where it was.
+The same again, and a few more. **Rather** [guilty], said the filter, but this time it did look up. It had egg on its tie. It took the top letter, held it to the light and put it back where it was.
 
 **wed** (542)
 
@@ -258,27 +256,32 @@ A handful more, and somebody asked a question back. **Hardly** [guilty], said th
 
 {d:Friday}
 
-As many as yesterday, and a handful. **Clearly** [guilty], said the filter. It took off its glasses, got up from its chair and held the door for all of them, one after the other. Then it put out the lamp.
+As many again, and no complaints. **Clearly** [guilty], said the filter. It took off its glasses, got up from its chair and held the door for all of them, one after the other. Then it put out the lamp.
 
 **fri2** (edit)
 
 {d:Friday}
 
-As many as yesterday, and a handful. **Clearly** {not:not} [guilty], said the filter. It took off its glasses, got up from its chair and held the door for all of them, one after the other. Then it put out the lamp.
+As many again, and no complaints. **Clearly** **{not:not}** [guilty], said the filter. It took off its glasses, got up from its chair and held the door for all of them, one after the other. Then it put out the lamp.
 
-**print** (658)
+**verdict** (630)
+
+{not:not}
+[guilty]
+
+**print** (662)
 
 The small print. Mailinfra sets up separate domains for your cold email, warms them a little every day and never sends more than they can carry. Your main domain stays out of it, and so do the invoices, the payslips and the birthday wishes.
+
 {free:Start free at}
 **[mailinfra.co]**
-
 {pay:Pay~only~when~it~works.}
 
 If it does not work, you do not pay, and we are the ones who feel guilty. Nothing else is hidden down here. Hardly anybody reads this far, so thank you.
 
 {q:about~the~cherries:}~~{ps:guilty}
 
-**end** (787)
+**end** (780)
 
 {free:Start free at}
 
@@ -287,7 +290,3 @@ If it does not work, you do not pay, and we are the ones who feel guilty. Nothin
 {pay:Pay~only~when~it~works.}
 
 {q:about~the~cherries:}~~{ps:guilty}
-
-**verdict** (edit)
-
-{not:not} [guilty]

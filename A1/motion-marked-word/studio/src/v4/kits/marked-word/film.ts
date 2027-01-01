@@ -116,12 +116,12 @@ const readNames = (s: Shot, f: number) => [...new Set_([...marksAt(s, f).filter(
 /** Names that are marked or meant to be read at a frame. */
 export const readable = (film: Film, f: number) => readNames(film.shots[shotAt(film, f)]!, f);
 
-/** Blur in px at a place of the page; letters far from the slot are soft. */
-const lens = (film: Film, softness: number) => { const [rx, ry] = film.look.clear ?? [680, 400]; return (x: number, y: number) => { const d = Math.hypot(x / rx, y / ry), t = clamp((d - 0.95) / 1.5); return 9 * t * t * (3 - 2 * t) * softness; }; };
+/** Blur in px at a place of the page; letters far from the middle of the frame and from the line of the slot are soft. */
+const lens = (film: Film, softness: number, v: [number, number, number]) => { const [rx, ry] = film.look.clear ?? [680, 400]; return (x: number, y: number) => { const z = v[2] / film.slot.xh, d = Math.hypot((v[0] - 540 + x * z) / rx, y / ry), t = clamp((d - 0.95) / 1.5); return 9 * t * t * (3 - 2 * t) * softness; }; };
 export const now = (film: Film, f: number): Now => {
   const n = shotAt(film, f), s = film.shots[n]!, next = film.shots[n + 1]?.at ?? film.frames, v = stageAt(film, f), { now: name, n: done, e } = pagesAt(s, f), page = pageOf(film, name), { set, from } = editedSet(film, s, done), ink = page.ink ?? film.look.ink;
   const marks = marksAt(s, f), read = readAt(s, f), held = new Set_(["@", ...marks.flatMap((m) => m.on.split("+")), ...read]), keep = new Set_(["@", ...(s.clear?.keep ?? [])]), stay = new Set_(["@", ...(s.build?.keep ?? [])]);
-  const push = 1 + (s.push ?? 0) * lin(f, s.at, next), softness = keyed(s.soft, f, film.look.soft ?? 1), blurAt = lens(film, softness);
+  const push = 1 + (s.push ?? 0) * lin(f, s.at, next), softness = keyed(s.soft, f, film.look.soft ?? 1), blurAt = lens(film, softness, v);
   let live: Live[] = [];
   const add = (p: Piece, x: number, y: number, k: number, o: number, shown = 99, hold = !!p.name && held.has(p.name)) => live.push({ p, x, y, s: k, o, shown, hold, blur: hold ? 0 : blurAt(x + p.w / 2, y) });
   if (e && f < e.at + (e.len ?? 14) + 90 && !(s.clear && f >= s.clear.at)) {
@@ -148,17 +148,19 @@ export const now = (film: Film, f: number): Now => {
     live = live.map((l) => { if (l.p.line !== at.line || l.p.name === "@" || fresh.includes(l.p)) return l; const a = from.get(l.p), base = a ? a.x0 - a.x + a.x : l.p.x0, mv = a ? l.x + (l.p.x0 - l.p.x) - base : 0; return l.p.x < at.x ? { ...l, x: l.x - (done ? 0 : lead) } : { ...l, x: l.x + Math.max(0, trail - Math.max(0, mv)) * (R || !done ? 1 : 0) }; });
   }
   if (push !== 1) live = live.map((l) => (l.p.name === "@" ? l : { ...l, x: l.x * push, y: l.y * push, s: l.s * push }));
+  // a full stop or comma that hangs on the phrase lies on the marker with it
+  const stop = (x1: number, a: Live, xh: number) => { const q = live.find((l) => !l.p.name && l.p.line === a.p.line && /^[.,:;!?…]/.test(l.p.text) && Math.abs(l.x - x1) < 0.35 * xh); return q ? Math.max(x1, q.x + (q.p.glyphs[1]?.x ?? q.p.x1 - q.p.x) * q.s - (q.p.glyphs[1] ? 0.1 * xh : 0)) : x1; };
   const bands: Band[] = [];
   for (const [mi, m] of marks.entries()) {
     const mine = live.filter((l) => l.p.name && m.on.split("+").includes(l.p.name) && l.shown > 0); if (!mine.length) continue;
     const rows = new Map<string, Live[]>(); for (const l of mine) { const k = `${l.p.line}`; rows.set(k, [...(rows.get(k) ?? []), l]); }
-    const list = [...rows.values()].map((r) => { const xh = r[0]!.p.xh * r[0]!.s, b = r[0]!.y; return { x0: Math.min(...r.map((l) => l.x + (l.p.x0 - l.p.x) * l.s)) - BAND.side * xh, x1: Math.max(...r.map((l) => l.x + (l.p.x1 - l.p.x) * l.s)) + BAND.side * xh, y0: b - BAND.up * xh, y1: b + BAND.down * xh }; });
+    const list = [...rows.values()].map((r) => { const xh = r[0]!.p.xh * r[0]!.s, b = r[0]!.y; return { x0: Math.min(...r.map((l) => l.x + (l.p.x0 - l.p.x) * l.s)) - BAND.side * xh, x1: stop(Math.max(...r.map((l) => l.x + (l.p.x1 - l.p.x) * l.s)), r[0]!, xh) + BAND.side * xh, y0: b - BAND.up * xh, y1: b + BAND.down * xh }; });
     const all = list.reduce((a, r) => a + r.x1 - r.x0, 0); let gone_ = 0;
     const p = m.at === undefined ? 1 : f < m.at ? 0 : CURVES.glide(f + 1, m.at, m.len ?? 12), q = m.out ? CURVES.glide(f + 1, m.out.at, m.out.len ?? 10) : 0;
     for (const r of list) {
       const w = r.x1 - r.x0, lead = steps(m.lead, f), trail = steps(m.trail, f), a = clamp((p * all - gone_) / w), b = clamp((q * all - gone_) / w); gone_ += w; if (a - b <= 0.002) continue;
       const X0 = r.x0 - lead, X1 = r.x1 + trail, W = X1 - X0, [x0, x1] = m.from === "r" ? [X1 - W * a, X1 - W * b] : [X0 + W * b, X0 + W * a];
-      if (x1 - x0 < 3) continue; bands.push({ on: m.on, d: band(x0, x1, r.y0, r.y1, 7 + mi), ink: m.ink ?? page.mark ?? film.look.mark, x0, x1, y0: r.y0, y1: r.y1 });
+      if (x1 - x0 < (q > 0 ? 0.2 * (r.y1 - r.y0) : 3)) continue; bands.push({ on: m.on, d: band(x0, x1, r.y0, r.y1, 7 + mi), ink: m.ink ?? page.mark ?? film.look.mark, x0, x1, y0: r.y0, y1: r.y1 });
     }
   }
   const shapes = set.shapes.map((r) => { const a = gone(s.clear, f, r.x + r.w / 2, r.y, false), b = gone(s.build, f, r.x + r.w / 2, r.y, true); return { ...r, o: a.o * b.o, dx: a.dx + b.dx, dy: a.dy + b.dy, blur: blurAt(clamp(0, r.x, r.x + r.w), r.y) }; }).filter((r) => r.o > 0);

@@ -1,35 +1,48 @@
-import { brake, Film, run, sum, widthOf } from "../kits/marked-word";
+import { Block, FaceName, Film, Page, run, sum } from "../kits/marked-word";
 
 /** Bhejne wale ko. Every letter ends with "Aapka" and a name. The word stays; who stands behind it decides everything. */
-const T = { stop: 76, only: 118, cold: 185, name: 194, bill: 249, spam: 281, run: 289, sorry: 316, filter: 367, grow: 375, bare: 411, alag: 446, warm: 489, full: 541, read: 556, inbox: 608, mail: 644, leave: 683, free: 694, paise: 731, addr: 746, line: 760, hand: 787, end: 840 };
+const T = { stop: 72, only: 110, cold: 185, name: 194, bill: 249, spam: 281, run: 289, sorry: 316, filter: 367, grow: 375, bare: 428, alag: 446, warm: 489, full: 541, read: 549, ok: 575, inbox: 610, mail: 644, leave: 684, free: 694, paise: 731, addr: 744, line: 754, over: 774, fin: 781, hand: 788, end: 840 };
 const PINK = "#F9E0DD", BLUSH = "#FBE9E3", CREAM = "#FBF1DF";
 const first = [6, 7, 8, 9, 11, 13];      // the run of letters slows down
 const B = 0.64;                   // text of a letter beside its signature
-const sign = (words: string, face: string, gap = 0.55) => ({ text: `[Aapka] ${words}`, face, width: 1200, gap });
-type Face = { f: string; lead: number; size?: number };
+const sign = (words: string, face: FaceName, gap = 0.55) => ({ text: `[Aapka] ${words}`, face, width: 1200, gap });
+type Face = { f: FaceName; lead: number; size?: number };
 /** A letter: head, text, signature, postscript. */
-const letter = (paper: string, { f, lead, size = B }: Face, head: string, hf: string, hs: number, text: string, who: string, ps: string) => ({ paper, place: false as const, blocks: [
+const letter = (paper: string, { f, lead, size = B }: Face, head: string, hf: FaceName, hs: number, text: string, who: string, ps: string): Page => ({ paper, place: false as const, blocks: [
   { text: head, face: hf, size: hs, width: 1000, leading: 1.05 }, { text, face: f, size, width: 860, leading: lead, gap: 0.25 }, sign(who, f), { text: ps, face: f, size, width: 860, leading: lead, gap: 0.6 }] });
-const bask = { f: "baskerville", lead: 1.46 }, rok = { f: "rokkitt", lead: 1.4 }, arch = { f: "archivonarrow", lead: 1.34, size: 0.72 }, work = { f: "worksans", lead: 1.46, size: 0.6 }, ale = { f: "alegreya", lead: 1.38, size: 0.72 }, spec = { f: "spectral", lead: 1.42 };
+const bask: Face = { f: "baskerville", lead: 1.46 }, rok: Face = { f: "rokkitt", lead: 1.4 }, arch: Face = { f: "archivonarrow", lead: 1.34, size: 0.72 }, work: Face = { f: "worksans", lead: 1.46, size: 0.6 }, ale: Face = { f: "alegreya", lead: 1.38, size: 0.72 }, spec: Face = { f: "spectral", lead: 1.42 };
 /** Mail after mail of the same house: the verdict under it grows. */
-const loud = (paper: string, face: Face, head: string, hf: string, hs: number, text: string, bf: string, size: number, ps: string) => ({ paper, place: false as const, blocks: [
-  { text: head, face: hf, size: hs, width: 1000, leading: 1.05 }, { text, face: face.f, size: face.size ?? B, width: 860, leading: face.lead, gap: 0.35 }, { text: "[Aapka]", face: bf, width: 900, gap: 0.55 }, { text: "{n:spam}", face: bf, size, width: 1400, leading: 1.1, gap: 0.22 }, { text: ps, face: face.f, size: face.size ?? B, width: 860, leading: face.lead, gap: 0.35 + 0.42 * size }] });
-const day = (text: string, ps?: string) => ({ paper: PINK, place: false as const, blocks: [{ text, face: "newsreader", size: 0.8, width: 1100, leading: 1.28 }, { text: "[Aapka]\n{n:alag~domain}", face: "newsreader", width: 1200, leading: 1.3, gap: 0.5 }, ...(ps ? [{ text: ps, face: "newsreader", size: B, width: 860, leading: 1.42, gap: 0.6 }] : [])] });
-const invoice = (who: string) => letter(BLUSH, rok, "{h:Invoice}", "rokkitt-bold", 1.55, "Kaam do din ka tha.\nChai teen din ki.", who, "Is mahine de dein toh bahut achha. Agle mahine dein toh bhi hum phone zaroor karenge. Chai ka paisa nahi joda. Bas bata diya.");
-const filter = (who: string) => ({ paper: CREAM, place: false as const, blocks: [
+const loud = (paper: string, face: Face, head: string, hf: FaceName, hs: number, text: string, bf: FaceName, size: number, ps: string): Page => ({ paper, place: false as const, blocks: [
+  { text: head, face: hf, size: hs, width: 1000, leading: 1.05 }, { text, face: face.f, size: face.size ?? B, width: 860, leading: face.lead, gap: 0.35 }, { text: "[Aapka]", face: bf, width: 900, gap: 0.55 }, { text: "{n:spam}", face: bf, size, width: 1400, leading: 1.1, gap: 0.12 }, { text: ps, face: face.f, size: face.size ?? B, width: 860, leading: face.lead, gap: 0.35 + 0.42 * size }] });
+const day = (text: string, ps: string, paper = PINK, size = 0.74, leading = 1.32): Page => ({ paper, place: false as const, blocks: [{ text, face: "newsreader", size: 0.8, width: 1100, leading: 1.28 }, { text: "[Aapka]\n{n:alag~domain}", face: "newsreader", width: 1200, leading: 1.3, gap: 0.5 }, { text: ps, face: "newsreader", size, width: 1000, leading, gap: 0.6 }] });
+/** Every line is one letter to one person: more of them each day. */
+const people = (n: number) => ["Meera", "Kabir", "Farah", "Arjun", "Zoya", "Dev", "Tara", "Omar", "Leela"].slice(0, n).map((p) => `Namaste, ${p} ji.`).join("\n");
+const invoice = (who: string): Page => letter(BLUSH, rok, "{h:Invoice}", "rokkitt-bold", 1.55, "Kaam do din ka tha.\nChai teen din ki.", who, "Is mahine de dein toh bahut achha. Agle mahine dein toh bhi hum phone zaroor karenge. Chai ka paisa nahi joda. Bas bata diya.");
+const filter = (who: string): Page => ({ paper: CREAM, place: false as const, blocks: [
   { text: "{s:Sorry, boss.}", face: "caveat", size: 1.15, width: 1000 },
   { text: "Main gussa nahi hoon.\nNaam ek, toh faisla ek.", face: "caveat", size: 0.68, width: 1000, leading: 1.2, gap: 0.1 },
   { text: `[Aapka]\n${who}`, face: "caveat", width: 1200, leading: 1.06, gap: 0.4 },
   { text: "P.S. Andar kya likha tha,\nwoh maine padha hi nahi.", face: "caveat", size: 0.68, width: 1000, leading: 1.2, gap: 0.7 }] });
 /** The name of the house, the largest word of the second half. */
-const signed = [{ text: "[Aapka]", face: "newsreader-bold", width: 1200 }, { text: "{n:Mailinfra}", face: "newsreader-bold", size: 1.9, width: 1400, leading: 1, gap: 0.12 }];
-const end = (n: number) => ({ paper: CREAM, place: false as const, blocks: [
+const signed: Block[] = [{ text: "[Aapka]", face: "newsreader-bold", width: 1200 }, { text: "{n:Mailinfra}", face: "newsreader-bold", size: 1.9, width: 1400, leading: 1, gap: 0.12 }];
+const end = (n: number): Page => ({ paper: CREAM, place: false, blocks: ([
   ...signed,
-  { text: "P.S. {f:Free mein start karo.}", face: "newsreader", size: 0.72, width: 1200, gap: 0.5 },
-  { text: "{p:Paise tab, jab kaam kare.}", face: "newsreader", size: 0.72, width: 1200, gap: 0.02 },
-  { text: "{u:mailinfra.co}", face: "newsreader-bold", size: 0.9, width: 1200, gap: 0.22 },
-  { text: "{q:Yeh wala maine poora padha.}", face: "caveat", size: 0.645, width: 1400, gap: 0.62 },
-  { text: "{z:Spam filter}", face: "caveat", size: 0.645, width: 1200, gap: -0.06 }].slice(0, n) });
+  { text: "P.S. {f:Free mein start karo.}", face: "newsreader", size: 0.79, width: 1200, gap: 0.7 },
+  { text: "{p:Paise tab, jab kaam kare.}", face: "newsreader", size: 0.79, width: 1200, gap: 0.06 },
+  { text: "{u:mailinfra.co}", face: "newsreader-bold", size: 0.94, width: 1200, gap: 0.5 }] as Block[]).slice(0, n) });
+/** The last picture: the sender, the address, and the reader's own hand. */
+const last = (n: number): Page => ({ paper: CREAM, place: false, blocks: ([
+  ...signed,
+  { text: "{u:mailinfra.co}", face: "newsreader-bold", size: 0.94, width: 1200, gap: 0.44 },
+  { text: "{q:Yeh wala maine}", face: "caveat", size: 1.04, width: 1500, x: -22, gap: 0.46 },
+  { text: "{q:poora padha.}", face: "caveat", size: 1.04, width: 1500, gap: -0.14 },
+  { text: "{z:Spam filter}", face: "caveat", size: 0.7, width: 1200, gap: 0.14 }] as Block[]).slice(0, n) });
+
+/** The one letter he reads, and what he writes under it. */
+const letterRead = (n: number): Page => ({ paper: PINK, place: false, blocks: ([
+  { text: "{a:Namaste, Meera ji.}\n{b:Aapki chai pi.}\n{c:Kamaal hai.}\n{d:Sabko milni chahiye.}", face: "newsreader", size: 0.8, width: 1100, leading: 1.28 },
+  { text: "[Aapka]\n{n:alag~domain}", face: "newsreader", width: 1200, leading: 1.3, gap: 0.5 },
+  { text: "{k:Theek~hai. Jaiye.}", face: "caveat", size: 1.1, width: 1300, gap: 0.75 }] as Block[]).slice(0, n + 1) });
 
 export const film: Film = {
   id: "295-hinglish-marked-word", frames: T.end,
@@ -37,7 +50,7 @@ export const film: Film = {
   slot: { x: 246, y: 890, xh: 50 },
   pages: {
     padosi: letter(BLUSH, bask, "Namaste ji,", "baskerville-italic", 1.05, "aapki billi hamare yahan hai. Doodh pee chuki hai. Sofa bhi chun liya hai. Koi jaldi nahi.", "{n:padosi}", "Ek baat aur. Woh yahan zyada khush lagti hai. Hum kuch keh nahi rahe, bas bata rahe hain. Bachchon ne naam bhi rakh diya hai. Ab naam badalna theek nahi hoga."),
-    darzi: letter(CREAM, rok, "Kurta taiyaar", "rokkitt-bold", 1.2, "Naap aapne khud bheja tha. Ab aap bhi taiyaar rahiye.", "{n:darzi}", "Shaadi mein khana kam khaiye. Dhaage ki bhi ek umar hoti hai. Button alag se bheje hain, himmat aap apni laiye."),
+    darzi: letter(CREAM, rok, "Kurta taiyaar", "rokkitt-bold", 1.2, "Naap aapne khud bheja tha. Ab aap bhi taiyaar rahiye.", "{n:darzi}", "Shaadi mein khana kam khaiye. Dhaage ki bhi ek umar hoti hai. Button alag se bheje hain, himmat apni laiye."),
     kavi: { paper: PINK, place: false, blocks: [
       { text: "Chaand ko dekha,\nchai thandi hui.\nAapko likha,\nkavita lambi hui.", face: "spectral-italic", size: 0.86, width: 1000, leading: 1.36 },
       sign("{n:kavi}", "spectral-italic"),
@@ -58,46 +71,46 @@ export const film: Film = {
     note: filter("{n:spam}"), note2: filter("{n:spam} {m:filter}"),
     bare: { paper: PINK, face: "newsreader", leading: 1.3, text: "[Aapka]" },
     bare2: { paper: PINK, face: "newsreader", width: 1400, leading: 1.3, text: "[Aapka]\n{n:alag~domain}" },
-    d1: day("Aaj ek khat."),
-    d2: day("Aaj do khat.\nBas."),
-    d3: day("Kal do the,\naaj teen.\nKoi jaldi nahi."),
-    d4: day("Roz thoda aur.\nKoi shor nahi,\nkoi bheed nahi.\nBas aaram se.", "Ek din mein sirf utne khat, jitne haath se likhe jayein."),
-    d5: day("{a:Namaste, Meera ji.}\n{b:Aapki chai pi.}\n{c:Kamaal hai.}\n{d:Sabko milni chahiye.}", "Do minute milenge?"),
+    d1: day("Pehla din.", people(1)),
+    d2: day("Doosra din.", people(2), BLUSH),
+    d3: day("Teesra din.", people(4), CREAM),
+    d4: day("Roz thoda aur.", people(9), PINK),
+    d5: letterRead(1), d6: letterRead(2),
     inbox: { paper: BLUSH, place: false, blocks: [
-      { text: "{w:Andar\naa gaya.}", face: "spectral", size: 1.9, width: 1000, leading: 1 }, { ...sign("{n:khat}", "spectral"), gap: 0.5 },
+      { text: "{w:Inbox mein\naa gaya.}", face: "spectral", size: 1.65, width: 1000, leading: 1 }, { ...sign("{n:khat}", "spectral"), gap: 0.5 },
       { text: "Meera ji abhi padh rahi hain. Muskura bhi rahi hain. Zyada nahi, par itna kaafi hai. Chai thandi ho rahi hai, matlab main achha hoon.", face: "spectral", size: B, width: 860, leading: 1.42, gap: 0.6 }] },
     mail: { paper: CREAM, place: false, blocks: [
-      { text: "Alag domain,\naaram se warm-up,\nsetup poora.\n{y:Yeh sab hum karte hain.}", face: "newsreader", size: 0.76, width: 1100, leading: 1.36 }, { ...signed[0]!, gap: 0.6 }, signed[1]!] },
-    end: end(3), end2: end(4), end3: end(5), end4: end(7),
+      { text: "{y:Yeh sab\nhum karte hain.}", face: "newsreader", size: 1.02, width: 1100, leading: 1.25 }, { ...signed[0]!, gap: 0.6 }, signed[1]!] },
+    end: end(3), end2: end(4), end3: end(5), fin: last(3), fin2: last(6),
   },
   shots: [
-    { at: 0, page: "padosi", marks: [{ on: "@", at: 2, len: 10 }], read: ["n"], set: true },
+    { at: 0, page: "padosi", marks: [{ on: "@", at: -1, len: 11 }], read: ["n"], set: true },
     ...run(T.stop - sum(first), ["darzi", "kavi", "doodh", "tenant", "dost", "cook"], first, { read: ["n"], set: true }),
     { at: T.stop, page: "beta", push: 0.03, read: ["n"], marks: [{ on: "@" }, { on: "@+n", at: T.only + 12, len: 12 }], clear: { at: T.only, len: 14, how: "in", keep: ["n"] } },
-    { at: T.cold, page: "cold", read: ["c"], marks: [{ on: "@" }, { on: "@+n", at: T.name, len: 16 }], push: 0.02 },
+    { at: T.cold, page: "cold", read: ["c"], build: { at: T.cold, len: 34, how: "lines", keep: ["c", "n"] }, marks: [{ on: "@" }, { on: "@+n", at: T.name, len: 16 }], push: 0.02 },
     { at: T.bill, page: "bill", read: ["h"], marks: [{ on: "@+n" }], push: 0.01, edit: { at: T.spam, page: "bill2", len: 2, arrive: T.spam, step: 1, marks: [{ on: "@+n" }], read: ["h"] } },
     ...run(T.run, ["salary", "diwali", "chhutti"], [7, 7, 13], { read: ["h"], marks: [{ on: "@" }, { on: "n" }], set: true }),
-    { at: T.sorry, page: "note", build: { at: T.sorry, len: 22, how: "lines", keep: ["n"] }, read: ["s"], marks: [{ on: "@" }, { on: "n" }], edit: { at: T.filter, page: "note2", len: 2, arrive: T.filter, step: 2, marks: [{ on: "@" }, { on: "n+m" }], read: ["s"] }, clear: { at: T.grow, len: 11, how: "in", keep: ["n", "m"] } },
+    { at: T.sorry, page: "note", build: { at: T.sorry, len: 22, how: "lines", keep: ["n"] }, read: ["s"], marks: [{ on: "@" }, { on: "n" }], edit: { at: T.filter, page: "note2", len: 2, arrive: T.filter, step: 2, marks: [{ on: "@" }, { on: "n+m" }], read: ["s"] }, clear: { at: T.grow, len: 9, how: "lines", keep: ["n", "m"] } },
     { at: T.bare, page: "bare", edit: { at: T.alag, page: "bare2", len: 2, arrive: T.alag, step: 2, marks: [{ on: "@" }, { on: "n", at: T.alag + 14, len: 14 }] } },
     ...run(T.warm, ["d1", "d2", "d3", "d4"], [11, 13, 13, 15], { marks: [{ on: "@" }, { on: "n" }], set: true }),
-    { at: T.full, page: "d5", marks: [{ on: "n", out: { at: T.full + 5, len: 8 } }, { on: "@", out: { at: T.full + 9, len: 8 } }, ...["a", "b", "c", "d"].map((on, i) => ({ on, at: T.read + [0, 11, 20, 28][i]!, len: [11, 9, 8, 11][i]! }))], set: true },
-    { at: T.inbox, page: "inbox", read: ["w"], marks: [{ on: "@+n" }] },
-    { at: T.mail, page: "mail", read: ["y"], marks: [{ on: "@" }, { on: "n" }], clear: { at: T.leave, len: 9, how: "in", keep: ["n"] } },
-    { at: T.free, page: "end", marks: [{ on: "@" }, { on: "n" }], read: ["f"], build: { at: T.free, len: 8, how: "out", keep: ["n"] }, edit: [
-      { at: T.paise, page: "end2", arrive: T.paise, step: 0.35, read: ["f", "p"] },
-      { at: T.addr, page: "end3", arrive: T.addr, step: 0.8, read: ["f", "p", "u"], marks: [{ on: "f", at: T.line, len: 9 }, { on: "p", at: T.line + 9, len: 9 }, { on: "u", at: T.line + 18, len: 8 }] },
-      { at: T.hand, page: "end4", arrive: T.hand, step: 0.5, read: ["q", "z"], marks: [{ on: "z", at: T.hand + 29, len: 12 }] }, ] },
+    { at: T.full, page: "d5", marks: [{ on: "@" }, { on: "n" }, ...["a", "b", "c", "d"].map((on, i) => ({ on, at: T.read + i * 7, len: 8, out: { at: T.read + 7 + i * 7, len: 8 } }))], set: true, edit: { at: T.ok, page: "d6", arrive: T.ok, step: 0.5, read: ["k"] } },
+    { at: T.inbox, page: "inbox", read: ["w"], marks: [{ on: "@" }, { on: "@+n", at: T.inbox + 4, len: 10 }] },
+    { at: T.mail, page: "mail", read: ["y", "n"], marks: [{ on: "@" }, { on: "n", at: T.mail + 3, len: 13 }], clear: { at: T.leave, len: 9, how: "in", keep: ["n"] } },
+    { at: T.free, page: "end", marks: [{ on: "@" }, { on: "n" }], read: ["f"], build: { at: T.free + 2, len: 6, how: "lines", keep: ["n"] }, edit: [
+      { at: T.paise - 1, page: "end2", arrive: T.paise - 1, step: 0.15, read: ["f", "p"] },
+      { at: T.addr, page: "end3", arrive: T.addr, step: 0.6, read: ["f", "p", "u"], marks: [{ on: "f", at: T.line, len: 10, out: { at: T.line + 9, len: 9 } }, { on: "p", at: T.line + 9, len: 10, out: { at: T.line + 18, len: 9 } }] }], clear: { at: T.over, len: 7, how: "in", keep: ["n", "u"] } },
+    { at: T.fin, page: "fin", carry: 8, marks: [{ on: "@" }, { on: "n" }], read: ["u"], edit: { at: T.hand, page: "fin2", arrive: T.hand, step: 0.4, read: ["u", "q"], marks: [{ on: "q", at: T.hand + 26, len: 18 }] }, soft: 0 },
   ],
   stage: [
     { at: T.only + 2, len: 22, v: [325, 870, 86] },
     { at: T.only + 25, len: 44, v: [317, 870, 89], curve: "even" },
     { at: T.cold, len: 0, v: [246, 890, 50], curve: "cut" },
-    { at: T.grow, len: 18, v: [262, 850, 74] },
-    { at: T.bare, len: 0, v: [288, 850, 74], curve: "cut" },
+    { at: T.grow + 5, len: 18, v: [262, 850, 74] },
+    { at: T.grow + 23, len: 30, v: [267, 850, 76], curve: "even" },
+    { at: T.bare, len: 0, v: [296, 850, 74], curve: "cut" },
     { at: T.warm - 13, len: 14, v: [246, 890, 50] },
-    { at: T.full + 2, len: 18, v: [256, 1080, 55] },
     { at: T.inbox, len: 0, v: [246, 890, 50], curve: "cut" },
-    { at: T.leave + 7, len: 18, v: [246, 320, 50] },
+    { at: T.leave + 7, len: 18, v: [246, 345, 50] },
   ],
   rest_from: T.addr + 10,
   bed: [
@@ -110,5 +123,5 @@ export const film: Film = {
     { f: T.alag, s: "tap", note: "F4", db: -23 }, { f: T.alag + 8, s: "tap", note: "C5", db: -23 }, { f: T.alag + 18, s: "pluck", note: "F4", db: -22 },
     ...[0, 11, 24, 37, 52].map((d, i) => ({ f: T.warm + d, s: "pluck", note: ["F3", "G3", "A3", "C4", "D4"][i]!, db: -23 })),
     { f: T.inbox, s: "pluck", note: "F4", db: -19 }, { f: T.inbox + 2, s: "land", db: -22 }, { f: T.free, s: "pluck", note: "C4", db: -24 },
-    { f: T.line + 26, s: "pluck", note: "C4", db: -22 }, { f: T.hand + 40, s: "pluck", note: "F3", db: -18 }, { f: T.grow + 2, s: "deep", note: "F2", db: -19 }],
+    { f: T.line + 25, s: "pluck", note: "C4", db: -23 }, { f: T.ok + 1, s: "tap", note: "A4", db: -22 }, { f: T.ok + 5, s: "tap", note: "C5", db: -22 }, { f: T.hand + 43, s: "pluck", note: "F3", db: -18 }, { f: T.grow + 7, s: "deep", note: "F2", db: -19 }],
 };
