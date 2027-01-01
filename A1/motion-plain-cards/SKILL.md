@@ -42,7 +42,7 @@ Examples: `reels/288-english-plain-cards` (one navy card is played until it is w
 - **Play** (taken up, brought down): 11 frames, the hit on the word; `take` back 7 to 9. Three times at most, each time quicker, the last one late and crooked.
 - **Grow** to the ground 18, **shrink** 16. What a card lies on must be still while it grows.
 - Only one thing moves at a time, except a deck that answers. After a hit: 8 frames of nothing.
-- Curves: `slide` what was thrown, `glide` what is placed, `fall` what drops, `hand` what the eye must follow, `soft` what must be quick, `leave` what goes out.
+- Curves: `slide` what was thrown, `glide` what is placed, `fall` what drops, `hand` what the eye must follow, `soft` what must be quick, `leave` what goes out, `even` a follow or a table of wear, `knock` lands a hair too far and comes back (once in a film).
 - First frame: the pile is already opening, or a card is coming down (`at: -4`). Last second: one small act (a card is straightened, one looks out and is put back).
 - **Ten seconds** (one scene) hold one turn, four or five cards and about six words; the last information stands for a third of it (100 of 300 frames, the check wants it). A plan that fits: `T = { deal: -4, square: 50, pull: 66, turn: 100, grow: 140, last: 172, tidy: 286, end: 300 }`; a riffle takes the place of two other acts.
 
@@ -72,7 +72,7 @@ Use each once. The signature needs one of the first six.
 | Looks out from behind, put back | wants to, must not | 12 in, 8 out | a move of `y` under the pile, `curve: "fall"`, `hit: "tap"` |
 | Pile as a pocket | kept, out of the way | 16, then 9 | `gather` with `s: 2.1, y: 1440`: as wide as the picture; a card behind it is pushed down, a strip stays in sight |
 | They close round one, then over it | kept safe, made for you | 14, rest, 11 | `deal` from left and right at the same frame, then all to one place, the last card dealt one frame earlier is the lid |
-| Pile too high slides over | too much | 24 | `slump`, `stack(x, y, { mess: 0.5 })` |
+| Pile too high slides over | too much | 14, then 24 | `tip`, `slump`, `stack(x, y, { mess: 0.5 })` |
 | One more card, and nothing | the last straw | 6, rest 15 | `slap` |
 | Card becomes the ground | this is where we are now | 18 | `grow(id, { at, word: { fs: 300, wy: -330 } })` |
 | The ground was a card | think again | 16 | `shrink(id, { at, to: { x, y, s } })` |
@@ -204,7 +204,7 @@ Actions; ids are always the cards **from the lowest to the highest**:
 | `swipe`, `carousel` | `...swipe(ids, { at: 40, to: stack(540, 840) })`, `...carousel(ids, { at: 0, show: 0, y: 840, cut: true })` to set up, then `show: 1` |
 | `play`, `take`, `wear` | `...play("a", { at: 146, to: { x: 540, y: 800, rot: 2 } })`: `at` is the hit; `...take("a", { at: 152, to: { x: 540, y: 1800, rot: 0 } })`, `...wear("a", { at: 146, to: 0.25 })` |
 | `slap` | `...slap("a", { at: 30, to: { x: 540, y: 840, rot: 6, lv: 1 }, knock: ["b"] })`, its first appearance; `at` is the start, the hit 6 frames later |
-| `slump`, `toss` | `...slump(ids, { at: 80, dir: 1, far: 460, down: 190 })`: the highest card goes `far` and `down`, the lowest stays, all come to rest in the picture, take them away after that (from the highest to the lowest). Better if the pile leans before: 14 frames of `by: { rot: 2 }`, `curve: "fall"`; `...toss("a", { at: 90, x: 1700, y: 500, spin: 40, top: true })` |
+| `tip`, `slump`, `toss` | `...slump(ids, { at: 80, dir: 1, far: 460, down: 190 })`: the highest card goes `far` and `down`, the lowest stays, all come to rest in the picture, take them away after that (from the highest to the lowest). Before it `...tip(ids, { at: 66 })`: the pile begins to lean, 14 frames; `...toss("a", { at: 90, x: 1700, y: 500, spin: 40, top: true })` |
 | `push` | `{ card: "b", at: 10, len: 30, to: { x: 400 }, curve: "slide" }, ...push("a", { by: "b", at: 10, len: 30, dir: "right" })` |
 | `peek` | `...peek("a", { at: 40, side: 90, hold: 14 })` |
 | `grow`, `shrink` | `...grow("a", { at: 90, word: { fs: 300, wy: -330 } })`, `...shrink("a", { at: 150, to: { x: 540, y: 840, s: 1 }, word: { fs: 128 } })` |
