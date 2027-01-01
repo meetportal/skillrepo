@@ -34,7 +34,7 @@ export const film: Film = {
     { id: "waste", draw: { fill: "M-9000 0L9000 0L9000 6000L-9000 6000Z", box: [-9000, 0, 9000, 6000] }, x: 0, y: 0, ink: "#B06E17", world: "reply" },
     { id: "reply", draw: letter(150, 100), x: 1500, y: 120, ink: BLUE, ink2: NIGHT, world: "reply" },
     // 6. the name; the answer stands inside the dot of its first i
-    { id: "name", say: "Mailinfra", size: fit("Mailinfra", 920, F), x: 540, y: 780, world: "end", nodot: [0] },
+    { id: "name", say: "Mailinfra", size: fit("Mailinfra", 920, F), x: 540, y: 780, world: "end", nodot: [0, 1] },
     { id: "dot", draw: disc(10), x: 0, y: 0, ink: BLUE, world: "end" },
     { id: "good", say: "Sounds\ngood.", size: 2, leading: 1.3, x: 0, y: 0, world: "end", at: 580, enter: "rise", beats: [580, 586], out: 626 },
   ],
@@ -44,10 +44,10 @@ export const film: Film = {
     { id: "c", from: "b", at: 158, view: [540, 1400, 1], world: "queue", hold: "world", shape: [{ at: 158, len: 14, box: DOOR }, { at: 200, len: 7, box: crack(540, 0, 660, 1260), curve: "slam" }], out: 207 },
     { id: "d", at: 207, box: ratio("scope", { w: 1080, cy: 730 }), view: [540, 960, 1], hold: "world", ground: BONE, world: "spam", shape: [{ at: 232, len: 7, box: [0, 954, 1080, 2], curve: "slam" }], out: 239 },
     { id: "h", at: 253, box: crack(730, 0, 640, 1060), view: [540, 960, 1], hold: "world", world: "hall", shape: [{ at: 253, len: 6, box: crack(730, 12, 640, 1060), curve: "soft" }, { at: 270, len: 30, box: HATCH, curve: "hand" }, { at: 335, len: 6, box: [1010, 640, 0, 1060], curve: "slam" }], out: 341 },
-    { id: "s", at: 341, box: slit(694, 0, 940), view: [540, 960, 1], hold: "world", world: "day", shape: [{ at: 341, len: 6, box: slit(694, 6, 940), curve: "soft" }, { at: 361, len: 11, box: [70, 290, 940, 808], curve: "soft" }] },
+    { id: "s", at: 341, box: slit(694, 0, 940), view: [540, 960, 1], hold: "world", world: "day", shape: [{ at: 341, len: 6, box: slit(694, 6, 940), curve: "soft" }, { at: 362, len: 10, box: [70, 290, 940, 808], curve: "soft" }] },
     ...[0, 1, 2].map((i) => ({ id: `s${i}`, from: "s", piece: [i, 3, "rows"] as [number, number, "rows"], at: 372, hold: "world" as const, shape: [{ at: 372, len: 14, box: ROWS[i]!, curve: "soft" as const }, { at: 490 + i * 2, len: 8, box: [70, 758, 940, 4] as Rect, curve: "fall" as const }], out: 499 })),
     { id: "r", at: 499, box: slit(760, 4, 940), view: [560, 20, 1.3], world: "reply", shape: [{ at: 499, len: 12, box: SCOPE, curve: "soft" }, { at: T.changes - 2, len: 24, box: ratio("full"), curve: "hand" }], camera: [{ at: 506, len: 19, v: [1704, 60, 2], curve: "hand" }, { at: 529, len: 12, v: [1500, 60, 2], curve: "hand" }, { at: T.changes - 2, len: 24, v: [1500, 102, 62], curve: "hand" }] },
-    { id: "z", from: "r", at: 571, view: [0, 0, 100], world: "end", shape: [{ at: 610, len: 26, box: END, curve: "hand" }, { at: 726, len: 20, box: [0, 494, 1080, 452 + STEP], curve: "hand" }, { at: 792, len: 22, box: [0, 494, 1080, 452 + 2 * STEP + 20], curve: "hand" }], camera: [{ at: 610, len: 26, v: [540, 720, 1], curve: "hand" }, { at: 726, len: 20, tilt: STEP / 2, curve: "hand" }, { at: 792, len: 22, tilt: STEP / 2 + 10, curve: "hand" }] },
+    { id: "z", from: "r", at: 571, view: [0, 0, 100], world: "end", shape: [{ at: 610, len: 26, box: END, curve: "hand" }, { at: 726, len: 20, box: [0, 494, 1080, 452 + STEP], curve: "hand" }, { at: 784, len: 22, box: [0, 494, 1080, 452 + 2 * STEP + 20], curve: "hand" }], camera: [{ at: 610, len: 26, v: [540, 720, 1], curve: "hand" }, { at: 726, len: 20, tilt: STEP / 2, curve: "hand" }, { at: 784, len: 22, tilt: STEP / 2 + 10, curve: "hand" }] },
   ],
   outside: [
     { id: "o1", say: "In a world", size: N, x: 540, y: 1146, at: T.in, beats: [4, 9, 12], enter: "rise", out: 42, leave: "drop", ink: BONE },
@@ -59,7 +59,7 @@ export const film: Film = {
     { id: "o7", say: "domain", size: 120, x: 540, y: 585, at: 173, enter: "rise", out: 207, ink: BONE },
     { id: "o8", say: "And then it", size: N, align: "l", x: 78, y: 430, at: T.and, enter: "rise", out: 335, leave: "rise", ink: BONE, beats: [253, 259, 276] },
     { id: "o9", say: "came for the", size: N, align: "l", x: 78, y: 575, at: T.came, enter: "rise", out: 338, leave: "rise", ink: BONE, beats: [281, 291, 295] },
-    { id: "o11", say: "Now", size: N, x: 540, y: 638, at: T.now - 1, enter: "rise", out: 374, leave: "drop", ink: BONE },
+    { id: "o11", say: "Now", size: N, x: 540, y: 638, at: T.now - 1, enter: "rise", out: 372, leave: "drop", ink: BONE },
     { id: "o12", say: "A slow warm-up", size: N, x: 540, y: 1258, at: T.slow, enter: "rise", out: 496, leave: "drop", ink: BONE, beats: [440, 448, 458] },
     { id: "o13", say: "One reply", size: N, x: 540, y: 1146, at: T.oner, enter: "rise", out: 548, leave: "drop", ink: BONE, beats: [500, 515] },
     { id: "o14", say: "presents", size: N, x: 540, y: 1106, at: T.pres, enter: "rise", out: 670, leave: "drop", ink: BONE },
@@ -67,6 +67,8 @@ export const film: Film = {
     { id: "o17", say: "Only pay when it works", size: 62, x: 540, y: 1062 + STEP, at: T.only - 2, enter: "rise", ink: BONE, inside: NIGHT, beats: [758, 764, 768, 772, 776] },
     // the one that the filter does not let in
     { id: "stray", draw: disc(10), x: 0, y: 0, ink: BONE, at: 62, out: 104 },
+    // it has waited on the edge of the frame all the time; now there is a place for it
+    { id: "late", draw: disc(10), x: 0, y: 0, ink: BONE, inside: BONE, at: 682 },
   ],
   rest_from: 764,
   bed: [
@@ -80,7 +82,7 @@ export const film: Film = {
     { f: 341, s: "pluck", note: "D4", db: -28 }, { f: 362, s: "air", len: 14, db: -33 }, { f: 372, s: "click", db: -28 }, { f: T.sep - 3, s: "knock", note: "D3", db: -24 }, { f: T.send - 3, s: "knock", note: "F#3", db: -24 }, { f: T.doms - 3, s: "knock", note: "A3", db: -24 },
     { f: 438, s: "stretch", note: "D3", to: "A3", len: 60, db: -31 }, { f: 498, s: "knock", note: "D3", db: -26 }, { f: 515, s: "air", len: 20, db: -31 }, { f: 529, s: "tick", note: "A3", db: -30 }, { f: 541, s: "pling", note: "D5", db: -24 },
     { f: 546, s: "draw", note: "D2", to: "D3", len: 23, db: -22 }, { f: 568, s: "hit", note: "D1", db: -17 }, { f: 568, s: "braam", note: "D2", len: 24, db: -20 }, { f: 582, s: "pling", note: "D5", db: -27 }, { f: 588, s: "pling", note: "A4", db: -27 },
-    { f: 622, s: "air", len: 24, db: -27 }, { f: 635, s: "hit", note: "D2", db: -21 }, { f: 674, s: "pluck", note: "D4", db: -32 }, { f: 705, s: "pluck", note: "A4", db: -31 }, { f: 760, s: "pluck", note: "F#4", db: -32 }, { f: 744, s: "knock", note: "A2", db: -26 }, { f: 812, s: "knock", note: "D3", db: -24 }, { f: 814, s: "pling", note: "D5", db: -27 },
+    { f: 622, s: "air", len: 24, db: -27 }, { f: 635, s: "hit", note: "D2", db: -21 }, { f: 674, s: "pluck", note: "D4", db: -32 }, { f: 705, s: "pluck", note: "A4", db: -31 }, { f: 760, s: "pluck", note: "F#4", db: -32 }, { f: 744, s: "knock", note: "A2", db: -26 }, { f: 695, s: "knock", note: "D4", db: -24 }, { f: 804, s: "knock", note: "D3", db: -26 }, { f: 822, s: "knock", note: "D4", db: -23 }, { f: 822, s: "pling", note: "D5", db: -27 },
   ],
 };
 
@@ -91,4 +93,6 @@ set("sun", { draw: disc(d1.r), x: d1.x, y: d1.y + 70, move: [{ at: -14, len: 50,
 set("dot", { draw: disc(d2.r * 1.25), x: d2.x, y: d2.y });
 set("good", { size: 184 * K * 1.35, x: d2.x, y: d2.y });
 Object.assign(film.outside!.find((t) => t.id === "stray")!, { draw: disc(d1.r), x: d1.x, y: d1.y - 860 + CY, move: [{ at: 82, len: 8, y: CY - 17 - d1.r, curve: "fall" }] });
+const d3 = dotOf(film, "name", 1);
+Object.assign(film.outside!.find((t) => t.id === "late")!, { draw: disc(d3.r * 1.25), x: d3.x, y: -40, move: [{ at: 682, len: 13, y: END[1] - d3.r * 1.25, curve: "fall" }, { at: 812, len: 10, y: d3.y, curve: "fall" }] });
 const z = film.panes.find((p) => p.id === "z")!; z.view = [d2.x, d2.y + 190 * 1.35 * K, 1 / K / 1.35];
