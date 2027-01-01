@@ -15,8 +15,8 @@ export const film: Film = {
   blocks: [
     { id: "domain", ink: BLACK, y0: 1920, at: 28, out: 252, keys: [{ at: 34, len: 12, y0: FLOOR }] },
     { id: "filter", ink: BLACK, y0: 0, y1: 0, at: 208, out: 252, keys: [{ at: 210, len: 12, y1: 445, curve: "soft" }, { at: 243, len: 7, y1: FLOOR + 4, curve: "fall" }] },
-    ...[1, 0, 2].map((i) => ({ id: `lane${i}`, ink: YELLOW, x0: LANES[i]![0], x1: LANES[i]![1], y0: 1920, at: 300, out: 586, keys: [{ at: [343, 303, 349][i]!, len: 16, y0: 0, curve: "glide" as const }, { at: 574, len: 11, x0: i * 360 - 1, x1: i * 360 + 361, curve: "glide" as const }] })),
-    { id: "band", ink: BLACK, y0: 740, y1: 740, at: 371, out: 586, keys: [{ at: 372, len: 10, y0: 630, y1: 850 }, { at: 576, len: 8, y0: 740, y1: 740 }] },
+    ...[1, 0, 2].map((i) => ({ id: `lane${i}`, ink: YELLOW, x0: LANES[i]![0], x1: LANES[i]![1], y0: 1920, at: 300, out: 586, keys: [{ at: [338, 303, 342][i]!, len: 16, y0: 0, curve: "glide" as const }, { at: 574, len: 11, x0: i * 360 - 1, x1: i * 360 + 361, curve: "glide" as const }] })),
+    { id: "band", ink: BLACK, y0: 740, y1: 740, at: 374, out: 586, keys: [{ at: 375, len: 10, y0: 630, y1: 850 }, { at: 576, len: 8, y0: 740, y1: 740 }] },
     { id: "answer", ink: WHITE, y0: 1920, at: 604, out: 688, keys: [{ at: 606, len: 13, y0: 975 }, { at: 674, len: 12, y0: 1920, curve: "fall" }] },
   ],
   stacks: [
@@ -34,12 +34,12 @@ export const film: Film = {
     { id: "us", say: "pip", x: 540, y: 900, size: 105, rows: 0, step: STEP, taper: 0.82, fade: 0.26, at: 256, out: 430, fixed: true, behind: "band",
       keys: [{ at: 264, len: 7, rows: 1 }, { at: 268, len: 10, rows: 5 }, { at: 292, len: 9, rows: 1, curve: "glide" }, { at: 307, len: 12, y: 330, curve: "glide" }, { at: 412, len: 14, y: TOP, size: BED, curve: "glide" }],
       odd: [{ row: 0, at: 309, ink: BLACK }, { row: 0, at: 418, len: 9, high: LIE[0], curve: "glide" }] },
-    ...([[0, 343], [2, 352]] as const).map(([i, at]) => ({ id: `too${i}`, say: "pip", x: (LANES[i]![0] + LANES[i]![1]) / 2, y: 2000, size: 105, at, out: 430, fixed: true, behind: "band", read: false as const, ink: WHITE, keys: [{ at, len: 13, y: 330, curve: "glide" as const }, { at: 412 + i, len: 14, y: TOP, size: BED, curve: "glide" as const }], odd: [{ row: 0, at: 418 + i, len: 9, high: LIE[0], curve: "glide" as const }] })),
+    ...([[0, 338], [2, 345]] as const).map(([i, at]) => ({ id: `too${i}`, say: "pip", x: (LANES[i]![0] + LANES[i]![1]) / 2, y: 2000, size: 105, at, out: 430, fixed: true, behind: "band", read: false as const, ink: WHITE, keys: [{ at, len: 13, y: 330, curve: "glide" as const }, { at: 412 + i, len: 14, y: TOP, size: BED, curve: "glide" as const }], odd: [{ row: 0, at: 418 + i, len: 9, high: LIE[0], curve: "glide" as const }] })),
     { id: "way", say: "naya raasta", x: 528, y: 895, rot: -90, dir: "both", ...LONG("naya raasta"), rows: 0, at: 305, out: 424, fixed: true, ink: BLACK, read: 0,
-      keys: [{ at: 314, len: 8, rows: 1 }, { at: 345, curve: "cut", ...LONG("alag domain") }, { at: 360, len: 8, rows: 3 }, { at: 371, len: 6, rows: 0, curve: "glide" }],
+      keys: [{ at: 314, len: 8, rows: 1 }, { at: 345, curve: "cut", ...LONG("alag domain") }, { at: 352, len: 8, rows: 3 }, { at: 374, len: 5, rows: 0, curve: "glide" }],
       change: [{ at: 341, say: "alag domain" }] },
     { id: "only", say: "sirf cold email", x: 540, y: 738, width: 940, rows: 0, at: 372, out: 586, fixed: true, ink: WHITE,
-      keys: [{ at: 377, len: 8, rows: 1 }, { at: 428, curve: "cut", size: sizeFor("roz thode.", 940, "tight") }, { at: 546, curve: "cut", size: sizeFor("baaki kal.", 940, "tight") }, { at: 574, len: 6, rows: 0, curve: "glide" }],
+      keys: [{ at: 379, len: 7, rows: 1 }, { at: 428, curve: "cut", size: sizeFor("roz thode.", 940, "tight") }, { at: 546, curve: "cut", size: sizeFor("baaki kal.", 940, "tight") }, { at: 574, len: 6, rows: 0, curve: "glide" }],
       change: [{ at: 424, say: "roz thode." }, { at: 542, say: "baaki kal." }] },
     // the rest lie down in the ways and wait for their day: two get up, then five
     ...([[0, [0], 2, [1, 2]], [1, [0], 1, [1]], [2, [], 2, [0, 1]]] as [number, number[], number, number[]][]).map(([i, two, five, them]): Stack => ({ id: `bed${i}`, say: "pip", x: (LANES[i]![0] + LANES[i]![1]) / 2, y: FOOT, size: BED, rows: ALL, step: STEP, lie: LIE, awake: 0, hold: "last", at: 418, fixed: true, behind: "band", read: false, ink: WHITE,
