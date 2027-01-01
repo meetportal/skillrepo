@@ -28,7 +28,7 @@ if not 0.95 <= TEMPO <= 1.07:
 
 def load(reel):
     if reel not in cache:
-        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(VO / reel / "vo.wav"), "-af", f"atempo={TEMPO}", "-ac", "1", "-ar", str(R), "-f", "f32le", "-"], check=True, capture_output=True).stdout
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(VO / reel / "vo.wav"), *(["-af", f"atempo={TEMPO}"] if TEMPO != 1 else []), "-ac", "1", "-ar", str(R), "-f", "f32le", "-"], check=True, capture_output=True).stdout
         x = np.frombuffer(raw, np.float32).astype(np.float64)
         e = np.sqrt(np.convolve(x**2, np.ones(960) / 960, "same"))
         speech = e[e > 10 ** (-45 / 20)]
