@@ -3,13 +3,13 @@ import { clamp, chance, Curve, CURVES, fall, hand, leave, lin, mix, soft, tint }
 import { Face, FaceName, FACES } from "./faces";
 
 export type Side = "l" | "c" | "r";
-export type Enter = "cut" | "drop" | "rise" | "left" | "right" | "grow" | "spell";
+export type Enter = "cut" | "drop" | "push" | "rise" | "left" | "right" | "grow" | "spell";
 export type Exit = "cut" | "up" | "down" | "left" | "right" | "shrink" | "drain" | "sink";
 export type Manner = "say" | "shout" | "aside" | "whisper" | "mutter";
 /** A role: who speaks. `side` is where it stands, `tempo` frames from word to word, `caps` speaks in capitals, `scale` times the size of the others, `track` letter space in thousandths. */
 export type Role = { face: FaceName; colour: string; side?: Side; enter?: Enter; exit?: Exit; tempo?: number; caps?: boolean; scale?: number; track?: number };
 export type Move = { at: number; len?: number; x?: number; y?: number; size?: number; rot?: number; colour?: string; curve?: Curve };
-export type Recast = { at: number; word: number | string; to: string; how?: "cut" | "blend" | "run"; len?: number; via?: string[]; say?: string };
+export type Recast = { at: number; word: number | string; to: string; how?: "cut" | "blend" | "run" | "spread"; len?: number; via?: string[]; say?: string };
 export type Line = {
   id: string; role: string; say: string; at: number; out?: number;
   x?: number; y?: number; align?: Side; size?: number; width?: number; block?: boolean; gap?: number; lead?: number; rot?: number; colour?: string;
@@ -31,7 +31,7 @@ export const MANNERS: Record<Manner, Partial<Line>> = {
 const EDGE: Record<Side, number> = { l: 80, c: 540, r: 1000 };
 
 /** A word of a line: text, who says it, glued to the one before or not, times the size. */
-export type Word = { t: string; role: string; glue: boolean; mul: number; row: number; dash?: boolean };
+export type Word = { t: string; role: string; glue: boolean; mul: number; row: number; dash?: boolean; by?: string[] };
 export const parse = (l: Pick<Line, "say" | "role">): Word[] => {
   const out: Word[] = [];
   l.say.split("\n").forEach((rowText, row) => {
@@ -56,14 +56,13 @@ export const setWords = (film: Film, line: Line, words: Word[]): Layout => {
     let pen = 0, x0 = 0, x1 = 0, first = true, top = 0, bottom = 0, prev: { ch: string; role: string; mul: number } | null = null; const cells: Cell[] = [];
     words.forEach((w, word) => {
       if (w.row !== row) return;
-      const f = faceOf(film, w.role), k = unit(film, w.role, w.mul), r = film.cast[w.role]!;
-      if (!first && !w.glue) { const b = faceOf(film, l.role); pen += b.glyphs[" "]!.w * unit(film, l.role, 1); prev = null; }
-      [...typed(w.t, r.caps)].forEach((ch, n) => {
-        const g = f.glyphs[ch]; if (!g) throw new Error(`line "${l.id}": the face ${r.face} has no "${ch}"`);
-        if (prev) pen += prev.role === w.role && prev.mul === w.mul ? ((f.kern[prev.ch]?.[ch] ?? 0) + (r.track ?? 0)) * k : 0.06;
+            if (!first && !w.glue) { const b = faceOf(film, l.role); pen += b.glyphs[" "]!.w * unit(film, l.role, 1); prev = null; }
+      [...typed(w.t, film.cast[w.role]!.caps)].forEach((ch, n) => {
+        const who = w.by?.[n] ?? w.role, f = faceOf(film, who), k = unit(film, who, w.mul), r = film.cast[who]!, g = f.glyphs[ch]; if (!g) throw new Error(`line "${l.id}": the face ${r.face} has no "${ch}"`);
+        if (prev) pen += prev.role === who && prev.mul === w.mul ? ((f.kern[prev.ch]?.[ch] ?? 0) + (r.track ?? 0)) * k : 0.06;
         if (first) { pen = -g.b[0]! * k; first = false; }
-        cells.push({ ch, word, n, x: pen, y: 0, s: k, role: w.role }); x1 = pen + g.b[2]! * k; top = Math.min(top, g.b[1]! * k); bottom = Math.max(bottom, g.b[3]! * k);
-        pen += g.w * k; prev = { ch, role: w.role, mul: w.mul };
+        cells.push({ ch, word, n, x: pen, y: 0, s: k, role: who }); x1 = pen + g.b[2]! * k; top = Math.min(top, g.b[1]! * k); bottom = Math.max(bottom, g.b[3]! * k);
+        pen += g.w * k; prev = { ch, role: who, mul: w.mul };
       });
     });
     return { cells, w: x1 - x0, top, bottom, mul: Math.max(...words.filter((w) => w.row === row).map((w) => w.mul)) };
@@ -85,7 +84,7 @@ type Plan = { line: Line; words: Word[]; on: number[]; states: State[]; hide: Se
 const plans = new WeakMap<Film, Map<string, Plan>>();
 const bare = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 export const findWord = (words: Word[], w: number | string) => (typeof w === "number" ? w : words.findIndex((q) => bare(q.t) === bare(w)));
-const ENTER: Record<Enter, number> = { cut: 0, drop: 8, rise: 12, left: 12, right: 12, grow: 10, spell: 2 };
+const ENTER: Record<Enter, number> = { cut: 0, drop: 8, push: 7, rise: 12, left: 12, right: 12, grow: 10, spell: 2 };
 const EXIT: Record<Exit, number> = { cut: 0, up: 8, down: 8, left: 8, right: 8, shrink: 7, drain: 16, sink: 9 };
 
 export const planOf = (film: Film): Map<string, Plan> => {
@@ -102,9 +101,14 @@ export const planOf = (film: Film): Map<string, Plan> => {
     const states: State[] = [{ at: -1e9, words, lay: setWords(film, line, words), blendLen: 0, target: -1 }];
     for (const r of [...(line.recast ?? [])].sort((a, b) => a.at - b.at)) {
       const last = () => states[states.length - 1]!, i = findWord(last().words, r.word); if (i < 0 || i >= words.length) throw new Error(`line "${line.id}": recast finds no word "${r.word}" in ${words.map((w) => w.t).join(" ")}`);
-      const put = (at: number, to: string, say: string | undefined, blendLen: number) => { const w = last().words.map((q, k) => (k === i ? { ...q, role: to, t: say ?? q.t } : q)); states.push({ at, words: w, lay: setWords(film, line, w), blendLen, target: i }); };
+      const put = (at: number, to: string, say: string | undefined, blendLen: number) => { const w = last().words.map((q, k) => (k === i ? { ...q, role: to, t: say ?? q.t, by: undefined } : q)); states.push({ at, words: w, lay: setWords(film, line, w), blendLen, target: i }); };
       if (r.how === "run") { const via = r.via ?? [], step = (r.len ?? via.length * 4) / Math.max(1, via.length); via.forEach((v, k) => put(Math.round(r.at + k * step), v, r.say, 0)); put(Math.round(r.at + via.length * step), r.to, r.say, 0); }
-      else put(r.at, r.to, r.say, r.how === "blend" ? (r.len ?? 10) : 0);
+      else if (r.how === "spread") {
+        // letter by letter from the front, each on a clean cut; the rest is still in the old face and everything stays level
+        const old = last().words[i]!, a = [...typed(old.t, film.cast[old.role]!.caps)], z = [...typed(r.say ?? old.t, film.cast[r.to]!.caps)], n = Math.max(a.length, z.length), len = r.len ?? n * 2;
+        for (let k = 1; k < n; k++) { const mid = { ...old, t: [...z.slice(0, k), ...a.slice(k)].join(""), by: [...z.slice(0, k).map(() => r.to), ...a.slice(k).map(() => old.role)] }, w = last().words.map((q, j) => (j === i ? mid : q)); states.push({ at: Math.round(r.at + ((k - 1) * len) / n), words: w, lay: setWords(film, line, w), blendLen: 0, target: i }); }
+        put(Math.round(r.at + ((n - 1) * len) / n), r.to, r.say, 0);
+      } else put(r.at, r.to, r.say, r.how === "blend" ? (r.len ?? 10) : 0);
     }
     const enter = line.enter ?? role.enter ?? "cut", exit = line.exit ?? role.exit ?? "cut";
     all.set(line.id, { line, words, on, states, hide, out: line.out ?? film.frames + 99, enter, exit, enterLen: line.enterLen ?? ENTER[enter], exitLen: line.exitLen ?? EXIT[exit], taken: new Map(), source: new Map() });
@@ -182,17 +186,19 @@ const signsOf = (film: Film, p: Plan, f: number, bare_ = false): Sign[] => {
         continue;
       }
     } else if (f < at) continue;
-    const n = p.enterLen, e: Parameters<typeof put>[8] = {}, word0 = cells.find((q) => q.word === c.word) ?? c, h = face.xh * c.s;
+    // a word of another role comes in that role's own way, unless the line says how
+    const how = c.role !== l.role && !l.enter && role.enter ? role.enter : p.enter, n = how === p.enter ? p.enterLen : ENTER[how], e: Parameters<typeof put>[8] = {}, word0 = cells.find((q) => q.word === c.word) ?? c, h = face.xh * c.s;
     if (!src && f < at + n + 3) {
       const t = n ? lin(f + 1, at, at + n) : 1;
-      if (p.enter === "drop") { const u = f + 1 - at; e.dy = u < n ? -Math.max(420, h * 2.2) * (1 - (u / n) ** 1.9) : [h * 0.05, h * 0.025, 0][u - n] ?? 0; e.still = u >= n + 2; }
-      else if (p.enter === "rise") { const u = soft(f + 1, at, n); e.dy = h * 2 * (1 - u); e.clip = u < 1; e.still = u > 0.99; }
-      else if (p.enter === "left" || p.enter === "right") { const u = soft(f + 1, at, n); e.dx = (p.enter === "left" ? -1 : 1) * 1100 * (1 - u); e.still = u > 0.99; }
-      else if (p.enter === "grow") { const u = soft(f + 1, at, n); e.k = mix(0.25, 1, u); e.px = word0.x; e.py = c.y; e.still = u > 0.99; }
-      else if (p.enter === "spell" && f < at + c.n * n) continue;
-      else if (t < 1 && p.enter !== "spell") e.still = false;
+      if (how === "drop") { const u = f + 1 - at; e.dy = u < n ? -Math.max(420, h * 2.2) * (1 - (u / n) ** 1.9) : [h * 0.05, h * 0.025, 0][u - n] ?? 0; e.still = u >= n + 2; }
+      else if (how === "push") { const u = f + 1 - at; e.dy = u < n ? Math.max(460, h * 2.4) * (1 - (u / n) ** 1.7) : [-h * 0.05, -h * 0.02, 0][u - n] ?? 0; e.still = u >= n + 2; }
+      else if (how === "rise") { const u = soft(f + 1, at, n); e.dy = h * 2 * (1 - u); e.clip = u < 1; e.still = u > 0.99; }
+      else if (how === "left" || how === "right") { const u = soft(f + 1, at, n); e.dx = (how === "left" ? -1 : 1) * 1100 * (1 - u); e.still = u > 0.99; }
+      else if (how === "grow") { const u = soft(f + 1, at, n); e.k = mix(0.25, 1, u); e.px = word0.x; e.py = c.y; e.still = u > 0.99; }
+      else if (how === "spell" && f < at + c.n * n) continue;
+      else if (t < 1 && how !== "spell") e.still = false;
     }
-    if (p.enter === "spell" && !src && f < at + c.n * n) continue;
+    if (how === "spell" && !src && f < at + c.n * n) continue;
     if (leaving && taken === undefined) {
       const t = leave(f + 1, p.out, p.exitLen); if (t >= 1 && p.exitLen >= 0 && f >= p.out + p.exitLen - 1) continue; e.still = false;
       if (p.exit === "up") e.dy = -1900 * t; else if (p.exit === "down") e.dy = 1900 * t; else if (p.exit === "left") e.dx = -1300 * t; else if (p.exit === "right") e.dx = 1300 * t;

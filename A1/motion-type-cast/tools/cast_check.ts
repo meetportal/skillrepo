@@ -12,9 +12,9 @@ const bad = (s: string) => faults.includes(s) || faults.push(s), note = (s: stri
 
 // names and value types
 const num = "number", str = "string", bool = "boolean", nums = "numbers", any = "any", rows = "list";
-const LINE: Record<string, string> = { id: str, role: str, say: str, at: num, out: num, x: num, y: num, align: "l c r", size: num, width: num, block: bool, gap: num, lead: num, rot: num, colour: str, manner: "say shout aside whisper mutter", beats: nums, enter: "cut drop rise left right grow spell", exit: "cut up down left right shrink drain sink", enterLen: num, exitLen: num, moves: rows, recast: rows, stop: any, push: rows, from: any, shiver: rows, drift: num, climb: num, set: bool, over: bool };
+const LINE: Record<string, string> = { id: str, role: str, say: str, at: num, out: num, x: num, y: num, align: "l c r", size: num, width: num, block: bool, gap: num, lead: num, rot: num, colour: str, manner: "say shout aside whisper mutter", beats: nums, enter: "cut drop push rise left right grow spell", exit: "cut up down left right shrink drain sink", enterLen: num, exitLen: num, moves: rows, recast: rows, stop: any, push: rows, from: any, shiver: rows, drift: num, climb: num, set: bool, over: bool };
 const ROLE = { face: Object.keys(FACES).join(" "), colour: str, side: "l c r", enter: LINE.enter!, exit: LINE.exit!, tempo: num, caps: bool, scale: num, track: num };
-const MOVE = { at: num, len: num, x: num, y: num, size: num, rot: num, colour: str, curve: "even glide soft hand fall cut" }, CAST = { at: num, word: any, to: str, how: "cut blend run", len: num, via: rows, say: str };
+const MOVE = { at: num, len: num, x: num, y: num, size: num, rot: num, colour: str, curve: "even glide soft hand fall cut" }, CAST = { at: num, word: any, to: str, how: "cut blend run spread", len: num, via: rows, say: str };
 const GROUND = { at: num, colour: str, how: "cut up down left right", len: num }, FILM = { id: str, frames: num, cast: any, grounds: rows, lines: rows, rest_from: num, bed: rows, sounds: rows, fx_db: num, bed_db: num };
 const look = (o: Record<string, unknown>, want: Record<string, string>, where: string, need: string[] = []) => {
   for (const k of need) if (o?.[k] === undefined) bad(`${where}: "${k}" is missing`);
@@ -86,7 +86,7 @@ for (const l of film.lines) {
   if (!r && !l.set) note(`line ${l.id} never stands still together with the rest of the picture`);
   const sizes = signs(film, Math.min(out - 1, Math.max(last + settle + 3, r?.f ?? 0))).filter((s) => s.line === l.id).map((s) => FACES[film.cast[s.role]!.face].xh * s.s), px = Math.round(Math.min(...(sizes.length ? sizes : [0])) * 2);
   void lay;
-  const changes = p.states.slice(1).filter((s, k) => say(k) !== say(k + 1)).map((s) => s.at + s.blendLen); let from = first;
+  const whole = p.states.map((_, k) => k).filter((k) => !p.states[k]!.words.some((w) => w.by)), changes = whole.slice(1).filter((k, j) => say(k) !== say(whole[j]!)).map((k) => p.states[k]!).map((s) => s.at + s.blendLen); let from = first;
   const box = r?.box ?? (boxOf(film, l.id).map(Math.round) as [number, number, number, number]);
   [...changes, out].forEach((to, k) => { const ix = k === 0 ? 0 : p.states.findIndex((s) => s.at + s.blendLen === changes[k - 1]); texts.push({ say: say(ix), in: from + (k ? 0 : settle), out: to, ...(k ? {} : shown.length > 1 ? { last: last + settle } : {}), size: px, box, role: l.role, ...(l.set ? { set: true } : {}) }); console.log(`  ${String(from).padStart(4)} to ${String(to).padStart(4)}  ${l.role.padEnd(10)} x ${String(Math.round(px / 2)).padStart(3)} px  ${say(ix)}`); from = to; });
   const lack = p.line.from ? [...new Set(p.states[0]!.lay.cells.filter((c) => !p.source.has(`${l.id}.${c.word}.${c.n}`)).map((c) => c.ch))] : []; if (lack.length) note(`line ${l.id}: ${lack.join(" ")} not found in line ${p.line.from!.line}, they simply appear`);
