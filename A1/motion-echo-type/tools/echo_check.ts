@@ -43,6 +43,7 @@ for (const s of film.stacks) {
   if ((s.out ?? film.frames) <= (s.at ?? 0)) fault.push(`${l}: goes (${s.out}) before it comes (${s.at})`);
   if (s.keys?.some((k) => k.awake !== undefined) && (!s.lie || s.awake === undefined)) fault.push(`${l}: "awake" in keys needs lie: [0.1, 16] and a start, awake: 0, on the stack`);
   if (s.lie && (!Array.isArray(s.lie) || s.lie.length !== 2)) fault.push(`${l}: lie is [share of the height, px of air], for example lie: [0.1, 16]`);
+  if (typeof s.behind === "string" && !film.blocks?.some((b) => b.id === s.behind)) fault.push(`${l}: behind "${s.behind}" is not the id of a block. Blocks: ${(film.blocks ?? []).map((b) => b.id).join(", ") || "none"}`);
   if (s.hold && !["first", "last"].includes(s.hold)) fault.push(`${l}: hold "${s.hold}" does not exist. Use first, last`);
   if (s.gate) { known(s.gate, "gate", l + ", gate"); numb(s.gate, ["y", "reach", "flat"], l + ", gate"); if (s.gate.y === undefined) fault.push(`${l}: gate needs y, the line on which rows are pressed flat`); }
   if (!s.gate && s.keys?.some((k) => k.gateY !== undefined || k.flat !== undefined || k.reach !== undefined)) fault.push(`${l}: gateY, reach and flat in keys need a gate: { y } on the stack`);

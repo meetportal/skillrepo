@@ -21,8 +21,8 @@ export type Stack = {
   lie?: [number, number]; awake?: number;
   /** "last": y is the place of the last row, so a stack grows away from its foot. */
   hold?: "first" | "last";
-  /** behind: drawn under the blocks. fixed: stays on the screen when the camera moves. */
-  behind?: boolean; fixed?: boolean;
+  /** behind: drawn under all blocks (true), or only under the block with this id and those after it ("band"). fixed: stays on the screen when the camera moves. */
+  behind?: boolean | string; fixed?: boolean;
   ink?: Ink; outline?: number; edge?: number; front?: "first" | "last";
   at?: number; out?: number; keys?: Key[]; change?: Change[]; odd?: Odd[];
   read?: number | number[] | false; last?: number;
@@ -84,7 +84,7 @@ export const rowsOf = (film: Film, s: Stack, f: number): Row[] => {
     const forRow = changes.filter((c) => c.row === undefined || picks(c.row, i)), whole = forRow.filter((c) => c.col === undefined).reduce(tell, { say: s.say, old: "", t: 1, how: "cut", ink: s.ink ?? "ink", oldInk: s.ink ?? "ink" } as Told);
     const cols = s.across ? null : [0], wide = (w: string) => outline(w, face, track, s.justify ? s.justify / p.size : undefined);
     const gap = s.across?.gap ?? 60, pitch = s.across ? wide(whole.say).w * p.size * zoom + gap : 0, slide = s.across ? p.run * (s.across.alternate && i % 2 ? -1 : 1) + (s.across.shift ?? 0) * i : 0;
-    const from = s.across ? Math.floor((-1400 - slide) / pitch) : 0, to = s.across ? Math.ceil((1400 - slide) / pitch) : 0;
+    const reach = s.across ? 1400 / Math.min(1, viewOf(film, s, f)[2]) : 0, from = s.across ? Math.floor((-reach - slide) / pitch) : 0, to = s.across ? Math.ceil((reach - slide) / pitch) : 0;
     for (let col = from; col <= to; col++) {
       const { say, old, t, how, ink, oldInk } = forRow.filter((c) => c.col === col).reduce(tell, whole); let ox = 0, oy = 0, orot = 0, os = 1, high = 1, hide = false, own = false, line = i || s.across ? (s.outline ?? 0) : 0, c = ink;
       for (const q of mine) { if (q.col !== undefined && q.col !== col) continue; const at = late(q); if (f < at) continue; const u = run(f, { ...q, at }); ox = mix(ox, q.x ?? ox, u); oy = mix(oy, q.y ?? oy, u); orot = mix(orot, q.rot ?? orot, u); os = mix(os, q.s ?? os, u); high = mix(high, q.high ?? high, u); if (q.hide !== undefined) hide = q.hide; if (q.ink) { c = q.ink; own = true; } if (q.outline !== undefined) line = q.outline; }
