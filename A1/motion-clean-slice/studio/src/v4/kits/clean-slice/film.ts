@@ -214,7 +214,7 @@ export const stateOf = (film: Film, id: string, f: number): State => {
     }
     if (mv.do === "turn") { if (!mv.to) throw new Error(`"${id}": turn needs to: "<body>"`); st.flip = { to: mv.to }; st.parts.forEach((p, i) => { if (mine(i)) p.flip = CURVES[mv.curve ?? "hand"](t0(row(m, i, 0))); }); continue; }
     const fam = mv.of ?? 0, opens = mv.along !== undefined || mv.apart !== undefined || mv.dx !== undefined || mv.dy !== undefined || mv.part !== undefined;
-    if (opens && nl) for (let i = 0; i < nl; i++) if (!st.cutYet[i] && (m.fams.length === 1 || lineFam(m, i) === fam)) { open[i] = 1; st.blade[i]!.head = 1; st.cutYet[i] = true; }
+    if (opens && nl) for (let i = 0; i < nl; i++) if (!st.cutYet[i] && (m.fams.length === 1 || lineFam(m, i) === fam) && !(Array.isArray(mv.apart) && mv.along === undefined && !mv.apart[fam ? i - m.fams[0]!.lines.length : i])) { open[i] = 1; st.blade[i]!.head = 1; st.cutYet[i] = true; }
     const g = mv.apart !== undefined ? spread(gapsOf(mv.apart, m.dims[fam]!), m.dims[fam]!, mv.hold) : null;
     let end = 0;
     st.parts.forEach((p, i) => {
