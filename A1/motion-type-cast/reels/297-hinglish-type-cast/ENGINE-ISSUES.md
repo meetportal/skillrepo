@@ -12,5 +12,9 @@ In `kits/type-cast/film.ts`, `index.tsx` and `tools/cast_check.ts` on this branc
 - `shove: "c1"`: this line keeps its front on line `c1` while that one topples, until it has come to its own `x`. With `enter: "knock"`; `at` five frames before the other one's `out`.
 - `under: { at, colour }`: from frame `at` the letters show in `colour` where a ground of their own colour comes over them (the floor rises, the name turns white in it).
 - `climb` with `y` on the same height makes a tower that always stands on the floor while it grows.
+- `deep: true`: with `enter: "rise"` or `exit: "sink"` there is no clip, the letters come out of a floor of their own colour.
+- **Fault mended:** `climb` was worked out after `moves` and held back every move downwards: the line froze, then jumped. Now `climb` comes first and `moves` on top of it.
+- A ground that comes in reaches the far edge a little earlier: before, a hair of the old ground stood there for five frames.
+- Trap: a line that gives way must start two or three frames before the next one comes, else they lie on each other for a frame. `cast_check` only looks at pictures at rest.
 - Face `archivo` (width 80, weight 640): upright and solid. `shrikhand` + `archivo` are 1.85 apart.
 - `tools/add_face.py` needs `skia-pathops`; worked at once.

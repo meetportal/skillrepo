@@ -137,12 +137,12 @@ export const planOf = (film: Film): Map<string, Plan> => {
 const baseOf = (film: Film, p: Plan, f: number) => {
   const l = p.line, align = l.align ?? film.cast[l.role]!.side ?? "c";
   let v = { x: l.x ?? EDGE[align], y: l.y ?? 820, size: 1, rot: l.rot ?? 0, colour: l.colour as string | undefined }, still = true;
+  // a stack that climbs: the newest row stands at `climb`, the older ones go up and out; `moves` come on top of it
+  if (l.climb !== undefined) { const rows = p.states[0]!.lay.rows, ids = [...new Set(p.words.map((w) => w.row))]; ids.forEach((row, i) => { const to = l.climb! - rows[i]!.y; if (!i || to >= v.y) return; const on = p.on[p.words.findIndex((w) => w.row === row)]!, t = soft(f, on - 3, 11); if (t > 0 && t < 0.998) still = false; v.y = mix(v.y, to, t); }); }
   for (const m of [...(l.moves ?? [])].sort((a, b) => a.at - b.at)) {
     const len = m.len ?? 18, t = CURVES[m.curve ?? "glide"](f, m.at, len); if (t <= 0) continue; if (t < 0.998) still = false;
     v = { x: mix(v.x, m.x ?? v.x, t), y: mix(v.y, m.y ?? v.y, t), size: mix(v.size, m.size ?? v.size, t), rot: mix(v.rot, m.rot ?? v.rot, t), colour: m.colour ? (v.colour && t < 1 ? tint(v.colour, m.colour, t) : m.colour) : v.colour };
   }
-  // a stack that climbs: the newest row stands at `climb`, the older ones go up and out
-  if (l.climb !== undefined) { const rows = p.states[0]!.lay.rows, ids = [...new Set(p.words.map((w) => w.row))]; ids.forEach((row, i) => { const to = l.climb! - rows[i]!.y; if (!i || to >= v.y) return; const on = p.on[p.words.findIndex((w) => w.row === row)]!, t = soft(f, on - 3, 11); if (t > 0 && t < 0.998) still = false; v.y = mix(v.y, to, t); }); }
   for (const q of l.push ?? []) { const at = planOf(film).get(q.by)?.line.at; if (at === undefined) throw new Error(`line "${l.id}": push finds no line "${q.by}"`); const t = soft(f, at + 1, q.len ?? 9); if (t > 0 && t < 0.998) still = false; v.x += (q.dx ?? 0) * t; v.y += (q.dy ?? 0) * t; }
   for (const q of l.shiver ?? []) { const t = lin(f, q.at, q.at + q.len); if (t > 0 && t < 1) { v.x += Math.sin((f - q.at) * 2.1) * (q.px ?? 7) * (1 - t) ** 1.5; still = false; } }
   // keeps its front on the line it knocks over until it has come to its own place; `x` is that place
@@ -260,7 +260,7 @@ export const signs = (film: Film, f: number): Sign[] => film.lines.flatMap((l) =
 export const boxOf = (film: Film, id: string, f = 1e5): [number, number, number, number] => { const b = signsOf(film, planOf(film).get(id)!, f, true).map((s) => s.box); return [Math.min(...b.map((q) => q[0])), Math.min(...b.map((q) => q[1])), Math.max(...b.map((q) => q[2])), Math.max(...b.map((q) => q[3]))]; };
 /** Grounds of a frame, the last one on top: colour and the part of the frame it covers. `top` and `bottom` keep it to a band (a floor, a sky), `from` is the height at which a rising or sinking one starts. */
 export const groundAt = (film: Film, f: number) => film.grounds.filter((g) => f >= g.at).map((g) => {
-  const h = g.how ?? "cut", t = h !== "cut" ? CURVES.glide(f + 1, g.at, g.len ?? 12) : 1, top = g.top ?? 0, bottom = g.bottom ?? 1920;
+  const h = g.how ?? "cut", t = h !== "cut" ? Math.min(1, CURVES.glide(f + 1, g.at, g.len ?? 12) * 1.012) : 1, top = g.top ?? 0, bottom = g.bottom ?? 1920;
   const y0 = h === "up" ? mix(g.from ?? bottom, top, t) : top, y1 = h === "down" ? mix(g.from ?? top, bottom, t) : bottom;
   return { colour: g.colour, x: h === "left" ? 1080 * (1 - t) : 0, y: y0, w: h === "left" || h === "right" ? 1080 * t : 1080, h: Math.max(0, y1 - y0), done: t >= 1 };
 });
