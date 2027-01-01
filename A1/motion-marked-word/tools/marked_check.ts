@@ -35,7 +35,7 @@ for (const [n, p] of Object.entries(film.pages)) {
   try {
     const s = setOf(film, n); raw[n] = (p.blocks ?? [{ text: p.text }]).map((b) => b.text ?? "---").join("\n\n");
     if (s.missing.length) fault.push(`page "${n}": its face has no ${s.missing.join(" ")}`);
-    const plain = raw[n]!.replace(/\{[^:}]*:/g, "").replace(/[\]\[{}*]/g, "").replace(/~/g, " ");
+    const plain = raw[n]!.replace(/\{[^:}]*:/g, "").replace(/[\]\[{}*]/g, "").replace(/~+/g, " ");
     if (/\d/.test(plain)) fault.push(`page "${n}" has digits: "${plain.match(/.{0,12}\d.{0,12}/)![0]}". Write numbers as words`);
     const twice = plain.match(/\b(\w+) \1\b/i); if (twice) note.push(`page "${n}": "${twice[0]}", the same word twice?`);
     const odd = plain.match(/.{0,8}(?: [,.;:!?]| {2}|[,;:][A-Za-z]).{0,8}/); if (odd) note.push(`page "${n}": spacing in "${odd[0]}"?`);
@@ -110,6 +110,7 @@ for (let f = 0; f < N; f++) {
 }
 const good = texts.filter((t) => t.out - t.in >= 3);
 for (const t of good) if (!t.set && (t.box[0]! < 70 || t.box[2]! > 1010 || t.box[1]! < 270 || t.box[3]! > 1300)) fault.push(`"${t.say}" at ${t.in} leaves the reading zone x 70 to 1010, y 270 to 1300: it covers x ${t.box[0]} to ${t.box[2]}, y ${t.box[1]} to ${t.box[3]}`);
+for (const t of good) if (t.set && (t.box[0]! < 30 || t.box[2]! > 1050)) note.push(`"${t.say}" at ${t.in} (set) is cut or nearly cut at the side: x ${t.box[0]} to ${t.box[2]}`);
 for (const t of good) { const need = 10 + 6 * t.say.split(/\s+/).length; if (!t.set && t.out - t.in < need && !good.some((q) => q !== t && q.say === t.say && q.out - q.in >= need)) fault.push(`"${t.say}" stands ${t.out - t.in} frames from ${t.in} on, needs ${need}. If the word changes on every page on purpose, set: true on the shots`); }
 // 5. the picture: contrast, empty foot
 film.shots.forEach((s, i) => {

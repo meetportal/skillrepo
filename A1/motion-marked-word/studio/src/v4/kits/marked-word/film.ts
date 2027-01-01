@@ -96,7 +96,7 @@ const band = (x0: number, x1: number, y0: number, y1: number, seed: number) => {
   for (let i = 0; i <= n; i++) { const x = mix(x0 + lean + r, x1 - r, i / n); top.push(`${x.toFixed(1)} ${(y0 + w(x, 1)).toFixed(2)}`); const u = mix(x1 - lean - r, x0 + r, i / n); bot.push(`${u.toFixed(1)} ${(y1 + w(u, 2)).toFixed(2)}`); }
   return `M${top.join("L")}Q${x1} ${y0} ${(x1 - 0.02 * h).toFixed(1)} ${(y0 + r).toFixed(1)}L${(x1 - lean).toFixed(1)} ${(y1 - r).toFixed(1)}Q${(x1 - lean).toFixed(1)} ${y1} ${bot[0]}L${bot.slice(1).join("L")}Q${x0} ${y1} ${(x0 + 0.02 * h).toFixed(1)} ${(y1 - r).toFixed(1)}L${(x0 + lean).toFixed(1)} ${(y0 + r).toFixed(1)}Q${(x0 + lean).toFixed(1)} ${y0} ${top[0]}Z`;
 };
-export const BAND = { up: 1.8, down: 0.62, side: 0.3 };   // in x heights of the word
+export const BAND = { up: 1.8, down: 0.62, side: 0.25 };   // in x heights of the word
 const WAY: Partial<Record<How, [number, number]>> = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 const gone = (g: Gone | undefined, f: number, x: number, y: number, back: boolean): { o: number; dx: number; dy: number } => {
   const still = { o: 1, dx: 0, dy: 0 }; if (!g) return still;

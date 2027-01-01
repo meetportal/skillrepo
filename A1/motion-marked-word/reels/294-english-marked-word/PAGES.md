@@ -13,27 +13,15 @@ ask the chair.
 Ask the kitchen.
 It won't say where.
 
-**cake** (22)
+**cake** (21)
 
 Plum cake for one
 
 Butter the tin. Stir in the plums, then the brandy, then a little more brandy. The cook looks [guilty] and says nothing. Bake until the kitchen smells of Sunday, and do not answer the door.
 
-**dog** (25)
+**dog** (26)
 
 Dear both, the house is fine and so are the tomatoes. The dog sleeps in your bed. He looks so [guilty] whenever I come in that I have started to knock. He has asked me to say that you need not hurry home.
-
-**pool** (28)
-
-House rules of the pool
-
----
-
-No running.
-No diving from the side.
-Anyone found [guilty] of singing in the shower will be asked for a second verse.
-The deep end is deep.
-The lifeguard is asleep only in the legal sense.
 
 **mail** (31)
 
@@ -45,32 +33,27 @@ Hello. Yes, I am [guilty] of wanting something: one minute, for one honest quest
 
 **domain** (77)
 
-It wears the same address as the invoices. So it is [guilty]
+Same address
+as the invoices.
+It is [guilty].
 
-{main:of~the~main
-domain}
+{main:Sent from the
+main domain.}
 
 where everything else lives: the payslips, the birthday wishes, the letters to the bank.
 
 **domain2** (108)
 
-Same roof, same door, same name. It is [guilty] of the
+One roof, one
+door, one bell.
+All [guilty]:
 
 {main:main
 domain}
 
 where the invoices sleep, and the payslips, and the birthday wishes, all in one room with the door open.
 
-**list** (141)
-
-Everybody we ever met, in no order at all. Who would not look [guilty] with
-
-{list:the whole
-list}
-
-under one arm, and a stamp in the other hand?
-
-**names** (162)
+**names** (141)
 
 Ada, Bruno, Clara, Dov, Edith, Farid, Greta, Hugo, Ida, Jan, Karim, Lena, Milo,
 
@@ -82,9 +65,9 @@ Nora, Otto, Pia, Quentin, Rosa, Sam, Tilda, Uma, Viktor, Willa, Xenia, Yusuf, Zo
 
 **day** (190)
 
-Nine in the morning,
-all of it, no pause.
-Whoever does that
+At nine sharp,
+all of it at once.
+Who does that
 feels [guilty].
 
 {day:In~one~day.}
@@ -225,14 +208,15 @@ It is with your neighbour, who was very glad of the company.
 
 {s:Invoice}
 
-One oak table,
-one [guilty] bed,
-two plain chairs.
-Brought by hand.
-One came back.
-Please pay when
-you can, that is
-to say on Friday.
+{same:Same domain,}
+also [guilty].
+
+One oak table.
+Two chairs.
+All by hand.
+Please pay
+on Friday, or
+when you can.
 
 **own** (432)
 
@@ -250,58 +234,59 @@ begin small.
 
 {d:Monday}
 
-A few letters, as many as a person writes. Still [guilty], said the filter, and it went to lunch without looking up. The letters waited in the corridor, which had a window, and did not seem to mind.
+A few letters, as many as a person writes. **Still** [guilty], said the filter, and it went to lunch without looking up. The letters waited in the corridor.
 
 **tue** (530)
 
 {d:Tuesday}
 
-The same again, and a handful. Rather [guilty], said the filter, but this time it did look up. It had egg on its tie. It took the top letter, held it to the light and put it back where it was.
+The same again, and a handful. **Rather** [guilty], said the filter, but this time it did look up. It had egg on its tie. It took the top letter, held it to the light and put it back where it was.
 
 **wed** (542)
 
 {d:Wednesday}
 
-Somebody read one to the end. Perhaps [guilty], said the filter. It sounded tired and it asked for a chair. Somebody brought a chair. Somebody brought a lamp as well, for the evenings.
+Somebody read one to the end. **Perhaps** [guilty], said the filter. It sounded tired and it asked for a chair. Somebody brought a chair.
 
 **thu** (554)
 
 {d:Thursday}
 
-A handful more, and somebody asked a question back. Hardly [guilty], said the filter. It had begun to look forward to the letters and would have liked to say so, but there was no form for it. It hummed while it was sorting, which was new.
+A handful more, and somebody asked a question back. **Hardly** [guilty], said the filter. It had begun to look forward to the letters and would have liked to say so.
 
 **fri** (566)
 
 {d:Friday}
 
-As many as yesterday, and a handful. Clearly [guilty], said the filter. It took off its glasses, got up from its chair and held the door for all of them, one after the other, in the order in which they had come.
+As many as yesterday, and a handful. **Clearly** [guilty], said the filter. It took off its glasses, got up from its chair and held the door for all of them, one after the other. Then it put out the lamp.
 
 **fri2** (edit)
 
 {d:Friday}
 
-As many as yesterday, and a handful. Clearly {not:not} [guilty], said the filter. It took off its glasses, got up from its chair and held the door for all of them, one after the other, in the order in which they had come.
+As many as yesterday, and a handful. **Clearly** {not:not} [guilty], said the filter. It took off its glasses, got up from its chair and held the door for all of them, one after the other. Then it put out the lamp.
 
 **print** (658)
 
 The small print. Mailinfra sets up separate domains for your cold email, warms them a little every day and never sends more than they can carry. Your main domain stays out of it, and so do the invoices, the payslips and the birthday wishes.
 {free:Start free at}
 **[mailinfra.co]**
-{pay:Pay only
-when it works.}
-If it does not work, you do not pay, and we are the ones who feel guilty. Nothing else is hidden down here. Hardly anybody reads this far, so thank you. And since it is only us now,
-{q:about~the~cherries:}~{ps:guilty}
 
-**end** (788)
+{pay:Pay~only~when~it~works.}
+
+If it does not work, you do not pay, and we are the ones who feel guilty. Nothing else is hidden down here. Hardly anybody reads this far, so thank you.
+
+{q:about~the~cherries:}~~{ps:guilty}
+
+**end** (787)
 
 {free:Start free at}
 
 [mailinfra.co]
 
-{pay:Pay only
-when it works.}
+{pay:Pay~only~when~it~works.}
 
-{q:about the cherries:} {ps:guilty}
+{q:about~the~cherries:}~~{ps:guilty}
 
 **verdict** (edit)
 
