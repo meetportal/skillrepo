@@ -169,8 +169,8 @@ export const film: Film = {
   look: { paper: "#F3EFE6", ink: "#1D2B3A", mark: "#FFC21A", face: "baskerville" },   // soft: 1, clear: [680, 400] half width and height that stay sharp, onMark: "#FFFFFF"
   slot: { x: 540, y: 830, xh: 62 },
   pages: {
-    note: { place: false, width: 1300, leading: 1.4, text: "Dear both,\nit is so [late] that\nthe dog has gone to\nbed without us, and\nhe took the lamp." },
-    shop: { paper: "#E9EBEA", place: false, blocks: [{ text: "{head:Notice}", face: "franklin-bold", size: 1.5 }, { rule: 5, width: 800 }, { text: "Open [late] today,\nfor everybody who\nis late every day.", face: "franklin", width: 1300 }] },
+    note: { place: false, width: 1300, leading: 1.4, text: "Dear both,\nit is so [late] that\nthe dog has gone\nto bed, alone,\nand he took\nthe lamp." },
+    shop: { paper: "#E9EBEA", place: false, blocks: [{ text: "{head:Notice}", face: "franklin-bold", size: 1.5 }, { rule: 5, width: 800 }, { text: "Open [late] today,\nfor everybody\nwho is late\nevery day.", face: "franklin", width: 1300 }] },
   },
   shots: [
     { at: 0, page: "note", marks: [{ on: "@", at: 2, len: 10 }] },
