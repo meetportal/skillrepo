@@ -9,8 +9,10 @@
 import argparse
 import heapq
 import pathlib
+import signal
 from collections import Counter
 
+signal.signal(signal.SIGPIPE, signal.SIG_DFL)
 HERE = pathlib.Path(__file__).resolve().parent
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 p.add_argument("words", nargs="*")
