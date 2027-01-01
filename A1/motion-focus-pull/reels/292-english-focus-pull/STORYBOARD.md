@@ -4,7 +4,7 @@
 
 Ground warm white to warm grey, type near black, one vermilion for the small line at the back. Wix Madefor Display 640. Round discs, 85 mm, f 1.4 to 2.8.
 
-**Words on screen in order.** fix their cold email / Subject line / good. / The ask / perfect. / nobody replying? / Oh. / From your main domain / main / give it its own domain / Subject line, First sentence, The ask, From its own domain / read. / Mailinfra handles the setup. / Start free. Pay only when it works. / Mailinfra.co
+**Words on screen in order.** fix their cold email / Subject line / good. / The ask / perfect. / nobody replying? / Oh. / From your main domain / main / give it its own domain / Subject line, The ask, From its own domain / read. / Mailinfra handles the setup. / Start free. Pay only when it works. / Mailinfra.co
 
 | Frames | Voice | Picture |
 |---|---|---|
