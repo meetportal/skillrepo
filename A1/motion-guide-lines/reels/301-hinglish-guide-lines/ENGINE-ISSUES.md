@@ -8,4 +8,4 @@ Nothing was missing; the whole film is one `film.ts` on the kit, no own code. Wo
 - **Centre mark of `compass`.** It stays after the circle is closed and looks like a stray sign when text comes near. An option to let it go with the swinging radius would help.
 - **Balls of unequal size**: `contact` and `after` take one radius for the moving ball and the target's own, good; say so in the text.
 
-Devices found here, free for the table: hole of a letter is the measure of a ball (one marble, three words); disc that gets a hole and is a letter; the circle where the ball will touch, drawn before it does; a knock that goes through a word and its last round letter gives way; a house whose sides are all tangents.
+Devices found here, free for the table: hole of a letter is the measure of a ball (one marble, three words); disc that gets a hole and is a letter; the circle where the ball will touch, drawn before it does; a knock that goes through a word and its end gives way; a house whose sides are all tangents.
