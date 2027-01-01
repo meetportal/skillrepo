@@ -53,8 +53,8 @@ const dotR = h * 0.24 * 0.6;
 const REST: P = [789, FLOOR - PIN];
 const AIM = DOT.shape.mid;
 // two lines set so that a word space of each stands exactly over the i that has no dot: the part falls through both
-const gapAt = (say: string, left: string) => { const g = setLine(say, "spartan", 1000), n = left.split(" ").length, mid = (g.words[n - 1]!.x1 + g.words[n]!.x0) / 2; return (1000 * (AIM[0] - LEFT)) / mid; };
-const FREE = gapAt("Start free", "Start"), PAY = gapAt("Pay only when it works", "Pay only");
+const gapAt = (say: string, left: string, share = 0.5) => { const g = setLine(say, "spartan", 1000), n = left.split(" ").length, mid = g.words[n - 1]!.x1 + (g.words[n]!.x0 - g.words[n - 1]!.x1) * share; return (1000 * (AIM[0] - LEFT)) / mid; };
+const FREE = gapAt("Start free", "Start"), PAY = gapAt("Pay only when it works", "Pay only", 0.66);
 const DROPAT = 779
 
 // three places of the camera; text is given in pixels of the picture and put where that camera shows it so
@@ -63,9 +63,9 @@ const PAGE: Cam = [540, 960, 1], NEAR: Cam = [540, Y, 456 / (3 * U)], WHOLE: Cam
 const head = (id: string, say: string, at: number, out: number, { cam = PAGE, ...o }: Partial<Item> & { cam?: Cam } = {}): Item => { const [x, y, z] = cam, q = { x: o.align === "r" ? 996 : LEFT, y: 400, size: 130, ...o }; return { id, say, len: 8, at, out: { at: out, len: 5 }, ...q, x: x + (q.x - 540) / z, y: y + (q.y - 960) / z, size: q.size / z }; };
 // a line that stands on the floor with the lost part as its full stop
 const floorLine = (id: string, say: string, px: number, at: number, out: number, len = 5): Item => ({ id, say, x: REST[0] - PIN - 14, y: FLOOR, size: px, align: "r", len: 8, at, out: { at: out, len }, with: "man" });
-const SEND = T.send + 7, LAND = SEND + 23, DOCK = T.co + 12, IN = T.mail + 2, HALT = IN + 16;
+const SEND = T.send + 7, LAND = SEND + 28, DOCK = T.co + 12, IN = T.mail + 7, HALT = IN + 16;
 // pressed, then it takes off; the ring is not pinned and comes down
-const leap = (y = 0, at = SEND + 18): NonNullable<Item["move"]> => [{ at: SEND, len: 3, y: 18, curve: "soft" }, { at: SEND + 3, len: 9, y: -540, curve: "roll" }, { at, len: 10, y, curve: "fall" }];
+const leap = (y = 0, at = SEND + 14): NonNullable<Item["move"]> => [{ at: SEND, len: 3, y: 18, curve: "soft" }, { at: SEND + 3, len: 9, y: -1240, curve: "fall" }, { at, len: 10, y, curve: "fall" }];
 // the frame on which the arriving block meets the lost part
 const KICK = Array.from({ length: 16 }, (_, i) => IN + i).find((f) => LEFT + 1150 * (1 - CURVES.glide(f, IN, HALT - IN)) < REST[0] + PIN)!;
 const SKIP1 = T.people, SKIP2 = 184, SKIP3 = T.skip + 4;
@@ -75,6 +75,8 @@ export const film: Film = {
   id: "300-english-guide-lines", frames: 840,
   look: { ground: "#E4E0D6", line: "#85827B", ink: "#2F3036", solid: "#1E34C4", font: "spartan" },
   vars: {
+    wide: [{ at: 0, v: U - 5 }, { at: T.first - 2, v: U + W / 2, len: 13, curve: "hand" }],
+    open: [{ at: 0, v: 0 }, { at: T.first - 2, v: U - W / 2, len: 13, curve: "hand" }],
     // the ring and the bar that are taken out of the tray
     ox: [{ at: 0, v: O.shape.mid[0] }, { at: FALL + 4, v: spot(O.key)[0], len: 20, curve: "glide" }, { at: OFF, v: S[0], len: 18, curve: "glide" }],
     oy: [{ at: 0, v: O.shape.mid[1] }, { at: FALL + 4, v: spot(O.key)[1], len: 20, curve: "glide" }, { at: OFF, v: S[1], len: 18, curve: "glide" }],
@@ -112,11 +114,14 @@ export const film: Film = {
     // 4 the manual: three equal circles on one axis
     { id: "man", group: true, move: [{ at: SKIP3, len: 11, x: -1180, curve: "glide" }] },
     { id: "axis", line: [[X - 3 * U, Y], [X + 3 * U, Y]], over: 220, grow: "mid", at: T.fit + 1, len: 10, with: "man", trim: { at: T.now - 4, len: 14, over: 60 } },
-    ...[-2, 0, 2].map((n, i): Item => ({ id: `eq${i}`, circle: [X + n * U, Y, U], start: 180, compass: true, at: [T.fit + 1, 200, 209][i]!, len: 18, with: "man", out: n === -2 ? { at: T.next - 4 } : undefined })),
+    ...[-2, 0, 2].map((n, i): Item => ({ id: `eq${i}`, circle: [X + n * U, Y, U], start: 180, compass: true, at: [T.fit + 1, 197, 203][i]!, len: 12, with: "man", out: n === -2 ? { at: T.next - 4 } : undefined })),
     ...[-1, 1].map((n): Item => ({ id: `in${n}`, circle: [X, Y, U + (n * W) / 2], start: 180, at: 228 + n * 2, len: 12, with: "man", out: { at: T.next + 2 } })),
-    ...[-2, 0, 2].map((n, i): Item => ({ id: `dom${i}`, say: "domain", x: X + n * U, y: Y - 10, size: 80 / NEAR[2], align: "c", how: "cut", at: [203, 209, 215][i]!, with: "man", set: true, out: { at: 230, how: "cut" } })),
+    // three domains, solid, equal, apart; the middle one opens and is the bowl of the letter
+    ...[-2, 2].map((n, i): Item => ({ id: `ball${i}`, solid: disc(X + n * U, Y, U - 5), fill: "flood", at: [199, 211][i]!, len: 10, set: true, with: "man", out: { at: T.first - 1, len: 8, how: "grow" } })),
+    { id: "ball", solid: (v) => (v.open! < 1 ? disc(X, Y, v.wide!) : ring(X, Y, (v.wide! + v.open!) / 2, v.wide! - v.open!)), fill: "flood", at: 205, len: 10, set: true, with: "man", out: { at: T.first + 12, how: "cut" } },
+    ...[-2, 0, 2].map((n, i): Item => ({ id: `dom${i}`, say: "domain", x: X + n * U, y: Y + 21 / NEAR[2], size: 78 / NEAR[2], align: "c", how: "cut", tone: "ground", at: [205, 211, 217][i]!, with: "man", set: true, out: { at: T.first - 2, how: "cut" } })),
     head("fit", "Fit the\nsending domains\nfirst.", T.fit, T.next - 5, { cam: NEAR, size: 128, y: 372, lead: 0.96, with: "man", beats: [T.fit, 200, 207, 216, T.first - 1] }),
-    { id: "bowl", solid: ring(X, Y, U, W), fill: "sweep", from: 180, to: 540, with: "hop", at: T.first - 2, len: 14 },
+    { id: "bowl", solid: ring(X, Y, U, W), fill: "cut", with: "hop", at: T.first + 12 },
     { id: "stem", solid: bar([X + U, Y - U - W / 2], [X + U, Y + 0.6], W), fill: "wipe", from: -90, at: 246, len: 9, with: "hop" },
     { id: "foot", solid: bar([X + U, Y], [X + U, Y + U + W / 2], W), fill: "wipe", from: 90, at: 250, len: 7, with: "hop", out: { at: T.only + 8, len: 10, how: "wipe" } },
     ...[-1, 1].map((n): Item => ({ id: `st${n}`, line: [[X + U + (n * W) / 2, Y + U + W / 2], [X + U + (n * W) / 2, Y - U - W / 2]], over: 70, at: 241, len: 8, with: "man", out: { at: T.next + 2 } })),
@@ -142,14 +147,14 @@ export const film: Film = {
         // bored
         { at: 474, len: 28, curve: "hand", path: [[0, 0], [-58, 0]] }, { at: 506, len: 24, curve: "hand", path: [[0, 0], [58, 0]] },
         // kicked out of the picture, and back
-        { at: KICK, len: 15, curve: "even", path: [REST, [REST[0] - 90, -60]] }, { at: KICK + 16, len: 0, path: [[REST[0] - 90, 0], [AIM[0], 0]] }, { at: DROPAT, len: 15, curve: "fall", path: [[0, -60], [0, AIM[1]]] }, { at: DROPAT + 15, len: 7, curve: "even", path: [[0, 0], [0, -9], [0, 0]] },
+        { at: KICK, len: 15, curve: "even", path: [REST, [REST[0] - 90, -60]] }, { at: KICK + 16, len: 0, path: [[REST[0] - 90, 0], [AIM[0], 0]] }, { at: DROPAT, len: 18, curve: "fall", path: [[0, -60], [0, AIM[1]]] }, { at: DROPAT + 18, len: 8, curve: "even", path: [[0, 0], [0, -13], [0, 0]] },
       ],
       move: [{ at: KICK + 16, len: 0, s: dotR / PIN }] },
 
     // 6 warm it up, slowly
     { id: "big", circle: [X, Y, 3 * U], start: 0, turn: "left", compass: true, at: T.now - 6, len: 24, with: "man" },
     head("warm", "Now warm it up.", T.now, T.slowly - 2, { size: 118, y: 376, with: "man", beats: [T.now, 385, 392, 395] }),
-    { id: "fall", group: true, pivot: [X, Y], with: "man", move: [...leap(DROP, LAND - 10), { at: LAND, len: 4, y: DROP - 14, curve: "soft" }, { at: LAND + 4, len: 4, y: DROP, curve: "fall" }, { at: LAND + 8, len: 24, x: -960, rot: (-960 / (3 * U + W / 2)) * (180 / Math.PI), curve: "even" }] },
+    { id: "fall", group: true, pivot: [X, Y], with: "man", move: [...leap(DROP, LAND - 10), { at: LAND, len: 4, y: DROP - 14, curve: "soft" }, { at: LAND + 4, len: 4, y: DROP, curve: "fall" }, { at: LAND + 5, len: 21, x: -960, rot: (-960 / (3 * U + W / 2)) * (180 / Math.PI), curve: "even" }] },
     { id: "hop", group: true, with: "man", move: leap() },
     { id: "outer", solid: outerAll, fill: "sweep", from: 0, to: -310, about: [X, Y], at: T.slowly - 11, len: 134, curve: "even", with: "fall" },
     { ...floorLine("slowly", "Slowly", 114, T.slowly, T.bored - 3), how: "wipe", len: 20 },
@@ -161,15 +166,15 @@ export const film: Film = {
     ...[-1, 1].map((n): Item => ({ id: `hk${n}`, circle: [X + 2 * U, Y, U + (n * W) / 2], start: 180, turn: "left", at: T.only + 8 + n * 2, len: 16, with: "man", out: { at: T.send + 10 } })),
     { ...head("press", "Press send.", T.press, SEND + 1, { size: 118, y: 376 }), with: "man", beats: [T.press, T.send - 1] },
     { id: "hook", solid: hookAll, fill: "sweep", from: 180, to: -0.4, about: [X + 2 * U, Y], at: T.send - 2, len: 8, with: "hop" },
-    { ...head("left", "One left over.", LAND + 4, 840, { size: 118, y: 376, how: "cut" }), with: "man" },
+    { ...head("left", "One left over.", LAND, 840, { size: 118, y: 376, how: "cut" }), with: "man" },
     { id: "see", circle: [REST[0], REST[1], 46], at: LAND + 2, len: 12, with: "man" },
 
     // 8 skip the manual
     { id: "page3", group: true, move: [{ at: 0, len: 0, x: 1180 }, { at: SKIP3, len: 11, x: 0, curve: "glide" }] },
     { id: "edge3", line: [[-50, -40], [-50, 1960]], at: 0, with: "page3", out: { at: SKIP3 + 12, how: "cut" } },
-    { id: "margin3", line: [[LEFT, -40], [LEFT, FLOOR]], at: 0, with: "page3", out: { at: IN + 2, len: 8 } },
-    ...[0, 1, 2].map((n): Item => ({ id: `lay3${n}`, line: [[-50, 560 + n * 216], [1100, 560 + n * 216]], at: 0, with: "page3", out: { at: IN + 2 + n, len: 8 } })),
-    { id: "skip", say: "Skip\nthe\nmanual.", x: LEFT, y: 560, size: 250, lead: 216 / 250, how: "cut", at: SKIP3, with: "page3", out: { at: IN + 8, len: 6, how: "rise" } },
+    { id: "margin3", line: [[LEFT, -40], [LEFT, FLOOR]], at: 0, with: "page3", out: { at: IN - 2, len: 6 } },
+    ...[0, 1, 2].map((n): Item => ({ id: `lay3${n}`, line: [[-50, 560 + n * 216], [1100, 560 + n * 216]], at: 0, with: "page3", out: { at: IN - 2 + n, len: 6 } })),
+    { id: "skip", say: "Skip\nthe\nmanual.", x: LEFT, y: 560, size: 250, lead: 216 / 250, how: "cut", at: SKIP3, with: "page3", out: { at: IN - 1, len: 4, how: "rise" } },
 
     // 9 arrives assembled: the name on its own ground, in one piece, with one place free for the a
     { id: "name", group: true, move: [{ at: DOCK, len: 3, x: -7, curve: "soft" }, { at: DOCK + 3, len: 9, x: 0, curve: "hand" }] },
@@ -179,11 +184,11 @@ export const film: Film = {
     { id: "co", group: true, with: "name", move: [{ at: 0, len: 0, x: 420 }, { at: T.co + 2, len: 10, x: 0, curve: "fall" }] },
     ...solids(name, { id: "no", at: T.co + 2, step: 0, fill: "cut", only: [10, 11, 12], with: "co", set: true }),
     head("arrives", "Arrives assembled.", T.arrives - 1, T.start - 5, { size: size("Arrives assembled.", 906), y: 700, beats: [T.arrives - 1, T.assembled - 1] }),
-    { id: "wait", with: "name", circle: [AIM[0], AIM[1], dotR], at: T.start + 8, len: 14, weight: 3, out: { at: DROPAT + 15, how: "cut" } },
+    { id: "wait", with: "name", circle: [AIM[0], AIM[1], dotR], at: T.start + 8, len: 14, weight: 3, out: { at: DROPAT + 18, how: "cut" } },
     head("start", "Start free", T.start, 840, { size: FREE, y: 700, beats: [T.start, 727] }),
     head("pay", "Pay only when it works", 737, 840, { size: PAY, y: 850 }),
     // the plumb line, and down it
-    { id: "plumb", line: [[AIM[0], 0], [AIM[0], AIM[1]]], at: DROPAT - 20, len: 16, out: { at: DROPAT + 19, len: 26 } },
+    { id: "plumb", line: [[AIM[0], 0], [AIM[0], AIM[1]]], at: DROPAT - 15, len: 13, out: { at: DROPAT + 23, len: 26 } },
   ],
   camera: [{ at: 0, v: PAGE }, { at: T.fit + 1, v: NEAR, curve: "cut" }, { at: T.next - 7, v: CLOSE, len: 20, curve: "hand" }, { at: 364, v: WHOLE, len: 26, curve: "hand" }],
   reads: [{ say: "cold", ids: "c.", from: 8, to: FALL }, { say: "email", ids: "e.", from: 10, to: FALL }, { say: "Mailinfra", ids: "n", from: HALT, to: 840 }],
@@ -198,11 +203,11 @@ export const film: Film = {
     ...[46, 48, 50, 51, 53, 54, 56, 57, 59].map((f, n) => ({ f, s: n % 3 ? "key" : "click", db: -27 - (n % 2) * 3, pan: -0.5 + n * 0.12 })),
     { f: OFF + 1, s: "air", len: 12, db: -30 }, { f: OFF + 12, s: "tap", note: "D3", db: -24 }, { f: T.doNot + 13, s: "thud", note: "D2", db: -18 },
     { f: SKIP1 + 4, s: "sheet", len: 12, db: -22 }, { f: SKIP2 + 3, s: "sheet", len: 9, db: -22 }, { f: SKIP2 + 6, s: "sheet", len: 8, db: -25 }, { f: SKIP2 + 9, s: "sheet", len: 8, db: -28 },
-    { f: 210, s: "tick", note: "D4", db: -29 }, { f: 218, s: "tick", note: "F#4", db: -29 }, { f: 227, s: "tick", note: "A4", db: -29 }, { f: T.first + 10, s: "tap", note: "D3", db: -22 }, { f: 253, s: "tap", note: "A3", db: -24 },
+    { f: 205, s: "tap", note: "D4", db: -25 }, { f: 211, s: "tap", note: "F#4", db: -25 }, { f: 217, s: "tap", note: "A4", db: -25 }, { f: T.first + 10, s: "tap", note: "D3", db: -22 }, { f: 253, s: "tap", note: "A3", db: -24 },
     { f: T.small + 2, s: "click", db: -20 }, { f: T.parts, s: "click", db: -20 }, { f: T.easy + 15, s: "rim", db: -19 }, { f: T.easy + 25, s: "rim", db: -25 }, { f: T.easy + 31, s: "rim", db: -30 }, { f: T.easy + 33, s: "drag", len: 20, db: -37 },
     { f: 393, s: "tick", note: "D5", db: -30 }, { f: 405, s: "draw", note: "D3", to: "A3", len: 128, db: -34 }, { f: 478, s: "drag", len: 18, db: -38 }, { f: 510, s: "drag", len: 18, db: -38 },
-    { f: T.send + 5, s: "click", db: -19 }, { f: SEND + 2, s: "stamp", note: "D2", db: -18 }, { f: SEND + 8, s: "air", len: 14, db: -22 }, { f: SEND + 26, s: "tap", note: "A3", db: -22 }, { f: LAND, s: "thud", note: "D2", db: -14 }, { f: LAND + 8, s: "land", note: "D3", db: -22 }, { f: LAND + 8, s: "drag", len: 24, db: -29 }, { f: LAND + 6, s: "pluck", note: "F#4", db: -27 }, { f: SKIP3 + 4, s: "sheet", len: 12, db: -19 },
+    { f: T.send + 5, s: "click", db: -19 }, { f: SEND + 2, s: "stamp", note: "D2", db: -18 }, { f: SEND + 8, s: "air", len: 14, db: -22 }, { f: SEND + 23, s: "tap", note: "A3", db: -22 }, { f: LAND, s: "thud", note: "D2", db: -14 }, { f: LAND + 8, s: "land", note: "D3", db: -22 }, { f: LAND + 6, s: "drag", len: 22, db: -29 }, { f: LAND + 6, s: "pluck", note: "F#4", db: -27 }, { f: SKIP3 + 4, s: "sheet", len: 12, db: -19 },
     { f: IN + 6, s: "drag", len: 16, db: -27 }, { f: KICK, s: "rim", db: -17 }, { f: HALT - 2, s: "deep", note: "D2", db: -18 }, { f: HALT, s: "stamp", note: "D3", db: -18 }, { f: DOCK, s: "click", db: -19 },
-    { f: DROPAT - 20, s: "draw", note: "D5", to: "A4", len: 16, db: -35 }, { f: DROPAT + 15, s: "click", db: -16 }, { f: DROPAT + 15, s: "glass", note: "D5", db: -22 },
+    { f: DROPAT - 15, s: "draw", note: "D5", to: "A4", len: 16, db: -35 }, { f: DROPAT + 18, s: "click", db: -16 }, { f: DROPAT + 18, s: "glass", note: "D5", db: -22 },
   ],
 };
