@@ -5,3 +5,4 @@ reels/starter-clean-slice/
 studio/public/vo/*
 !studio/public/vo/*-clean-slice/
 studio/public/vo/*/vo.wav
+reels/gallery-clean-slice/

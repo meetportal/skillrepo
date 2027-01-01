@@ -3,7 +3,7 @@
 - Delivered: **yes**, `clean-slice-v2-hinglish.mp4`
 - Length: 836 frames, 27.87 s, 1080x1920, 30 fps, h264 yuv420p, AAC
 - Sizes: normal copy 4.4 MB (AAC 192k), Drive copy 6.35 MB (AAC 96k). The film is flat colour, so the normal copy at constant quality is the smaller one
-- Built on the lead's kit; three general additions to it, see `ENGINE-ISSUES.md`. No own code beside the kit
+- Built on the lead's kit; three general additions to it, now part of it. No own code beside the kit
 - Marks of fresh critics (stills and sheets at 6 frames a second): 7.4 on the draft, then 7.9, 7.8 and 8.0 on finished renders. **The 8.5 was not reached.**
 - After the last mark small corrections were made and not marked again: steps rise with each line of the offer, old words no longer flash by at 405, "kuch nahi." clear of the cut, "ek saath." lands with a knock
 
