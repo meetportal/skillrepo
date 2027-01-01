@@ -12,8 +12,8 @@ export type Look = {
   /** angle of the cuts in degrees; negative rises to the right (-9) */
   angle?: number;
 };
-/** `at`: share of the height of the word, 0 = top of the capitals, 1 = base line (0.6). Steep cuts: share of its width, from the left. `after`: between letters, no letter is hurt. */
-export type Cut = { at?: number; angle?: number; after?: string };
+/** `y`: instead of `at`, the height in world px at which the line passes the middle of the body (steep: `x`). `at`: share of the height of the word, 0 = top of the capitals, 1 = base line (0.6). Steep cuts: share of its width, from the left. `after`: between letters, no letter is hurt. */
+export type Cut = { at?: number; y?: number; x?: number; angle?: number; after?: string };
 type Each = number | number[];
 export type Move = {
   /** first frame; `len` frames long (10) */
@@ -63,6 +63,8 @@ export type Body = {
   gap?: [string, number];
   /** gap text stands level, not along the cut */
   level?: boolean;
+  /** gap text is uncovered bit by bit while the cut opens; without it, it is there as soon as it fits and gone before it is touched */
+  wipe?: true;
   /** ink of each part */
   inks?: (string | null)[];
   /** ink of single signs, by sign or by its number from 0: { ".": "signal" } */
@@ -125,7 +127,7 @@ export const make = (film: Film, id: string): Made => {
       fams.push({ lines: after.map((k) => { const g = word!.glyphs; return cutline(x + (g[k - 1]!.x1 + g[k]!.x0) / 2, (top + bottom) / 2, 90); }), order: after.map((_, i) => i) });
     } else list.forEach((c, i) => {
       const deg = c.angle ?? L.angle ?? -9, st = isSteep(cutline(0, 0, deg)), at = c.at ?? (st ? 0.5 : 0.6);
-      const l = st ? cutline(mix(x0, x1, at), (top + bottom) / 2, deg) : cutline((x0 + x1) / 2, mix(top, bottom, at), deg);
+      const l = st ? cutline(c.x ?? mix(x0, x1, at), (top + bottom) / 2, deg) : cutline((x0 + x1) / 2, c.y ?? mix(top, bottom, at), deg);
       const fam = fams.find((f) => Math.abs(f.lines[0]!.d[0] - l.d[0]) < 1e-4 && Math.abs(f.lines[0]!.d[1] - l.d[1]) < 1e-4);
       if (fam) { fam.lines.push(l); fam.order.push(i); } else fams.push({ lines: [l], order: [i] });
     });
@@ -255,13 +257,21 @@ export const gapAt = (film: Film, id: string, k: number, f: number) => {
   const v: Pt = isSteep(l) ? [1 / n[0], 0] : [0, 1 / n[1]];
   return { mid: [anchor[0] + v[0] * (from + wide / 2), anchor[1] + v[1] * (from + wide / 2)] as Pt, d: u, n, v, wide, edge: [anchor[0] + v[0] * from, anchor[1] + v[1] * from] as Pt, line: l };
 };
+/** Does the text of a gap lie in it untouched? */
+export const fits = (film: Film, id: string, f: number) => {
+  const m = make(film, id), b = m.body; if (!b.gap) return true;
+  const g = gapAt(film, b.gap[0], b.gap[1], f), st = stateOf(film, id, f), w = m.word, half = g.wide / 2 + 2;
+  if (b.level && w) { const c = Math.abs(g.n[1]), l = Math.abs(g.n[0]), hw = ((w.x1 - w.x0) / 2) * st.s * l, hh = ((w.y1 - w.y0) / 2) * st.s * c; return Math.abs(st.y) + hw + hh <= half; }
+  const h = w ? ((w.cap + w.xh) / 4) * st.s : 0, y0 = (w ? w.y0 : -b.form!.h / 2) * st.s + h, y1 = (w ? w.y1 : b.form!.h / 2) * st.s + h;
+  return isSteep(g.line) ? g.wide > make(film, b.gap[0]).kerf * 1.6 : st.y + y0 >= -half && st.y + y1 <= half;
+};
 /** The whole body: place, size, angle, and what carries it. */
 export const bodyM = (film: Film, id: string, f: number, st = stateOf(film, id, f)): M => {
   const m = make(film, id), b = m.body;
   if (b.follow) return bodyM(film, b.follow, f);
   let M = mul(b.gap ? go(0, 0) : go(st.x - m.x, st.y - m.y), turnAt(st.rot, m.x, m.y, st.s));
   if (b.gap) {
-    const g = gapAt(film, b.gap[0], b.gap[1], f), deg = (Math.atan2(g.d[1], g.d[0]) * 180) / Math.PI, h = m.word ? (m.word.cap + m.word.xh) / 4 : 0;
+    const g = gapAt(film, b.gap[0], b.gap[1], f), deg = (Math.atan2(g.d[1], g.d[0]) * 180) / Math.PI, h = m.word ? ((m.word.cap + m.word.xh) / 4) * st.s : 0;
     const a = b.level ? 0 : isSteep(g.line) ? deg - 90 * Math.sign(deg) : deg, r = (a * Math.PI) / 180;
     M = mul(mul(go(g.mid[0] + g.d[0] * st.x + g.v[0] * st.y - Math.sin(r) * h, g.mid[1] + g.d[1] * st.x + g.v[1] * st.y + Math.cos(r) * h), turnAt(a, 0, 0)), M);
   }

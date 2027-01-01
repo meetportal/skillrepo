@@ -27,7 +27,7 @@ Examples: `reels/284-english-clean-slice` (suspects are cut open and are clean; 
 
 | Thing | Value |
 |---|---|
-| Key word | `fit(word, 900)`; 4 letters are 320 to 430 high, 7 letters 240 |
+| Key word | `fit(word, 900)`, 820 if it rests broken or jams; 4 letters are 320 to 430 high, 7 letters 240 |
 | Text in a cut | 72 to 130, gap at least 2.2 times its size; label 60 to 86; smallest to be read 34 (`size` is the height of a capital) |
 | Place of the cut | 0.55 to 0.68: the upper part then reads alone. The check names a clean place near yours |
 | Offset at rest | up to 0.45 of the size between neighbours can be read; 0.1 to 0.2 says "not quite", 0.3 to 0.4 "broken" |
@@ -44,8 +44,8 @@ Examples: `reels/284-english-clean-slice` (suspects are cut open and are clean; 
 - Lower strip and upper strip set off 2 to 4 frames apart (`step`), never more than 6, or it looks like a loading bar. The exception is a deliberate wait: half a word stands 15 to 30 frames until the other half comes.
 - Slow opening (something grows with care): 34 to 45, `glide`.
 - First frame: a broken word already moving together, or a whole one with the blade in it (`at: 1`). Last second: a click, or a picture that comes true by a hand's width.
-- A broken name as the end: out of line by 0.1 to 0.15 of its size, not more, then whole for at least 45 frames under a slow camera. A click in the very last 20 frames is for a picture that could be read all the time (starter).
-- **Ten seconds** hold one word that is cut, one that answers, and the name: about six words. The last new word comes 100 frames before the end at the latest (`rest_from: 200` of 300), and `flow_check` is run with `--scene`.
+- A name as the end: it arrives whole and is read, is shoved out of line by 0.4 to 0.9 of its size for a second at most, and clicks true on the last stressed word; then whole for at least 45 frames under a slow camera. A name that stands broken for two seconds looks like a fault of the render (critics, three times). A click in the very last 20 frames is for a small offset that could be read all the time (starter).
+- **Ten seconds** hold one word that is cut, one that answers, and the name: six to eleven words. The last new word comes 100 frames before the end at the latest (`rest_from: 200` of 300; a half that joins a word which could be read already is not new), and `flow_check` is run with `--scene`.
 
 ## From a line of copy to a picture
 
@@ -83,7 +83,7 @@ Use each once; the click may come back.
 | Fan | slices, portions | 10 | `along: fan(4, 60)` |
 | Zigzag | quarrel, noise | 8 | `along: zigzag(4, 46)` |
 | Jam | stuck | 14 to 20 | `curve: "jam"`, target = where it is stuck |
-| Blow | come on | 9 | `do: "hit", part: 0, by: 16` |
+| Blow | come on | 9 | `do: "hit", part: 0, by: 16`, 30 to 40 on a word over 300 high |
 | Strain | about to burst | 20 to 34 | `do: "strain", by: 3` |
 | Two words out of one | goes its own way | 14 | `cuts: [{ after: "or" }]`, `dy: [-170, 170]`, `part: 1, ink: "signal"` |
 | The picture itself is cut | bigger than we thought | 11 to 20 | `form: frame()` with `cuts`, the next ground under it |
@@ -92,7 +92,7 @@ Use each once; the click may come back.
 | Two halves, two inks | one of them came back | | `inks: ["ink", "signal"]` |
 | Sliced form | bread, moon, coin, field | 10 | `form: disc(380)`, `cuts: strips(4)` |
 
-Taken by the example films, do not repeat as a signature: a stack of tasks that forces a word apart, a name across grey and orange that clicks on the last word, "stopped." in the place of a missing half (284). Taken palettes: pale grey, charcoal, orange (284); warm cream, wine red, green (starter). From the references, never rebuild: white capitals on black in level strips with bars between them; a menu whose words are struck and shifted under a pointer; slanted neon letters with flying splinters.
+Taken by the example films, do not repeat as a signature: a stack of tasks that forces a word apart, a name across grey and orange, shoved and clicked true on the last word; a task that travels in one orange band from one word to the next, "stopped." in the place of a missing half (284). Taken palettes: pale grey, charcoal, orange (284); warm cream, wine red, green (starter). From the references, never rebuild: white capitals on black in level strips with bars between them; a menu whose words are struck and shifted under a pointer; slanted neon letters with flying splinters.
 
 ## Six structures
 
@@ -116,7 +116,7 @@ Put a track with word times into `studio/public/vo/<id>/` (`vo.wav`, `words.json
 
 ## Steps
 
-1. The words; what is wrong; the job of the signal colour; the signature; the last click. Voice cut, word starts into `V` in `film.ts`.
+1. The words; what is wrong; (a `reels/<id>/STORYBOARD.md` like the one of 284: thought, copy, pictures with frames, palette) the job of the signal colour; the signature; the last click. Voice cut, word starts into `V` in `film.ts`.
 2. `new_reel.py`, bodies and moves, `slice_check`. Twelve stills at 0.3, half a minute. Then sizes, then places of the cuts.
 3. Four stills at full size: first second, signature, one opened word, end. Would you hang them up?
 4. Draft, sheet of 6 frames a second, every cut frame by frame at 15 a second; a fresh critic with stills and the rules above. Expect two or three rounds.
@@ -173,9 +173,9 @@ export const film: Film = {
 World pixels, y down; the first picture is 0 to 1080 by 0 to 1920. The list is the order of layers: later lies on top.
 
 **Body**: `id`, and `word` (with `\n` for lines, `lead` 1.45) or `form`. `x` middle (540), `y` base line of a word (900), middle of a form (960). `align` "l" "r" puts that edge on `x`. `size`, `track` (-0.02), `pairs: { "rd": -0.01 }`, `face`, `ink` ("ink" "signal" "ground" or "#RRGGBB"), `inks: ["ink", "signal"]` one a part, `tints: { ".": "signal" }` single signs, `rot`, `s`. `in`, `out` frames (hard; let it arrive by `start` or behind something). `set: true` a picture that need not be read, `tease: true` broken for less than a second on purpose, `last` frame of its last spoken word.
-- `cuts: [{ at, angle }]`: `at` 0 top of the capitals, 1 base line; steep cuts 0 left, 1 right. `strips(n, from, to)` makes even ones. `{ after: "or" }` between letters. Parts count from 0, from the top or left. With a second angle the cells count row by row: with one level and one upright cut 0 and 1 are the upper ones.
+- `cuts: [{ at, angle }]`: `at` 0 top of the capitals, 1 base line; steep cuts 0 left, 1 right. Or `y: 948` (steep `x`): the world px where the line passes the middle of the body. `strips(n, from, to)` makes even ones. `{ after: "or" }` between letters. Parts count from 0, from the top or left. With a second angle the cells count row by row: with one level and one upright cut 0 and 1 are the upper ones.
 - `start: { along: [-1300, 1300], apart: 40 }`: cut and out of place from its first frame. It takes `along apart hold dx dy`, nothing else; where the whole body begins is its own `x`, `y`.
-- `gap: ["box", 0]`: lies in that cut, seen only as far as it is open; `x`, `y` are px from its middle, along and up or down; `level: true` does not lean.
+- `gap: ["box", 0]`: lies in that cut, seen only while it fits; `x`, `y` are px from its middle, along and up or down; `level: true` does not lean.
 - `follow: "slab"`: cut by the same lines and carried by the same parts, for a word on a slab; it makes no moves of its own but `ink`. `with: ["slab", 1]` rides whole on one part: give its `x`, `y`, `size` as they are before the host moves; from then on it takes every shift, turn and `s` of the host (a host at `s: 0.5` shows a rider of 120 as 60). `inside: true` seen only on that part. `cuts: { like: "box" }` the same lines, own moves.
 
 **Move**: `at`, `len` (10), `curve`, and what changes. Values are *places*, not steps: `along: 0` is home.
@@ -194,9 +194,12 @@ Others: `fit("word", 900, "franklin")`, `widthOf("word", 300)`, `gapAt(film, "bo
 
 - The list "when each word can be read" is the film as a reader gets it. Read it aloud.
 - **Slivers**: NOTE with the nearest clean place. Under 15 px on a round letter nobody sees them; a thin flake under an e or n everybody does.
-- **Divided picture**: put `slab` (the ground colour, cut) over `sheet` (the next colour), both `frame()`, `in` on the same frame as the cut, both `set: true`. The place of its cut is a share of the *picture*: `at: y / 1920` when `y: 960`. Words on it: `follow`.
+- **Divided picture**: three layers, from below: `sheet` (`frame()` in the next colour, `in` on the frame of the blade), `slab` (`frame()` in the ground colour, cut), the words on it (`follow: "slab"`). Slab and words begin *early*, as soon as the words are to be read: a slab in the ground colour is not seen. It covers everything before it in the list, so what should stay visible comes after it. All `frame()` bodies `set: true`. Place of the cut: `cuts: [{ y: 948 }]` in world px. A `frame()` is 5200 by 5800 round its middle: `apart: 2600` clears the screen, a camera may travel 2000 px on it.
+- **How a word on a slab arrives**: with the camera; from under what leaves; with the slab from outside (`start: { along: [-1300, 1300] }`); or hard on a click. It takes `ink` moves only.
 - **A gap in a `frame()` goes on for ever**: when the camera leaves along the cut, the band is still there. Close it on the way, and let the next cut lie on the same line.
-- **Lines in a growing gap run into each other**: a new line starts half its size *behind* the lower edge (`y` = half the old gap + 0.6 size) and moves up with the others, same `at` and `len`.
+- **Lines in a growing gap run into each other**: a new line starts behind the lower edge (`y` = half the old gap + 0.6 size) and moves up with the others, same `at` and `len`. A text in a cut is there as soon as it fits and gone before it is touched; `wipe: true` uncovers it bit by bit.
+- **A carried thing comes back**: what rides on a slab goes with it when the slab leaves, also what the camera left behind long ago. Give it an `out`.
+- **The cut reads another letter**: the upper part of b is h, of y is v, of q and g is a. Look at each upper part alone; put the cut lower (0.66) or keep the lower part near.
 - **Looks like a fault of the render**: an offset of under 0.05 of the size, or a broken word with no blade before it. Cut first, or offset more.
 - **The opened word runs into its label**: each side gives way by half of `apart`. Keep the label half of `apart` plus 50 px above the capitals, or let it ride: `with: ["copy", 0]`.
 - **Word and label start at the same moment**: the label first, 6 to 10 frames.

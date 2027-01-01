@@ -2,7 +2,7 @@
  *  From studio/:  bun ../tools/slice_check.ts src/v4/reel<NN>/film.ts [--quiet]        A line that starts with FAULT must go; exit code 1. */
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { Body, Film, Move, Sound, backOf, byId, cameraAt, gapAt, inkOf, life, make, partM, partsOf, stateOf } from "../studio/src/v4/kits/clean-slice/film";
+import { Body, Film, Move, Sound, backOf, byId, cameraAt, fits, gapAt, inkOf, life, make, partM, partsOf, stateOf } from "../studio/src/v4/kits/clean-slice/film";
 import { CURVES } from "../studio/src/v4/kits/clean-slice/ease";
 import { Box, Cutline, M, Pt, Solid, area, boxOf, cut, moved, mul, put } from "../studio/src/v4/kits/clean-slice/geom";
 
@@ -15,8 +15,8 @@ const F = (s: string) => bad.add(s), N = (s: string) => note.add(s);
 // ---------- names
 const KEYS = {
   film: "id frames look bodies camera rest_from bed sounds auto fx_db bed_db", look: "ground ink signal face kerf angle",
-  body: "id word form x y size track align lead pairs face ink in out cuts follow with inside gap level inks tints rot s start blade moves set tease last",
-  move: "at len curve along apart hold part dx dy x y s rot ink of step recoil do which back by to sound", cut: "at angle after", start: "along apart hold dx dy", blade: "ink w over", camera: "at len curve v", sound: "f s db note len to pan room", bed: "from to chord db bright fade fall",
+  body: "id word form x y size track align lead pairs face ink in out cuts follow with inside gap level wipe inks tints rot s start blade moves set tease last",
+  move: "at len curve along apart hold part dx dy x y s rot ink of step recoil do which back by to sound", cut: "at y x angle after", start: "along apart hold dx dy", blade: "ink w over", camera: "at len curve v", sound: "f s db note len to pan room", bed: "from to chord db bright fade fall",
 };
 const keys = (o: object, kind: keyof typeof KEYS, where: string) => { for (const k of Object.keys(o)) if (!KEYS[kind].split(" ").includes(k)) F(`${where}: there is no "${k}"; a ${kind} has ${KEYS[kind]}`); };
 const colour = (c: string | null | undefined, where: string) => { if (c && !["ink", "signal", "ground"].includes(c) && !/^#[0-9a-fA-F]{6}$/.test(c)) F(`${where}: "${c}" is no colour; write "ink", "signal", "ground" or "#RRGGBB"`); };
@@ -48,6 +48,8 @@ if (bad.size) stop();
 for (const b of film.bodies) try { make(film, b.id); stateOf(film, b.id, b.in ?? 0); for (const m of b.moves ?? []) stateOf(film, b.id, m.at + 1); const n = make(film, b.id).n; for (const m of b.moves ?? []) for (const p of [m.part ?? []].flat()) if (p >= n) F(`"${b.id}" move at ${m.at}: part ${p}, but the parts are 0 to ${n - 1}`); for (const [r, i] of [b.with, b.gap].filter(Boolean) as [string, number][]) { const q = make(film, r), max = b.gap ? (q.dims[0] ?? 1) - 2 : q.n - 1; if (i > max) F(`"${b.id}": "${r}" has ${b.gap ? "gaps" : "parts"} 0 to ${max}`); } } catch (e) { F((e as Error).message); }
 if (bad.size) stop();
 
+for (const b of film.bodies) { const up = b.follow ?? b.with?.[0] ?? b.gap?.[0]; if (up && b.in !== undefined && b.in < life(film, up)[0]) N(`"${b.id}" is to begin at ${b.in ?? 0}, but "${up}", which carries it, only at ${life(film, up)[0]}: it is not seen before`); }
+
 // ---------- slivers
 const sliver = (b: Body, lines: { l: Cutline; fam: number }[], kerf: number) => {
   const m = make(film, b.id), lim = 0.0065 * (b.size ?? 300) ** 2, out: string[] = [];
@@ -65,7 +67,7 @@ for (const b of film.bodies) {
   let hint = "";
   if (Array.isArray(b.cuts)) {
     const span = m.word ? m.body.size! : b.form!.h, tries = Array.from({ length: 41 }, (_, i) => (i % 2 ? -1 : 1) * Math.ceil(i / 2) * 0.01), good: string[] = [];
-    lines.forEach((q, i) => { if (!sliver(b, [q], m.kerf).length) return; const steep = Math.abs(q.l.d[1]) > 0.707, wide = steep ? m.box.x1 - m.box.x0 : span, f = m.fams[q.fam]!, c = (b.cuts as { at?: number }[])[f.order[f.lines.indexOf(q.l)]!]!, was = c.at ?? (steep ? 0.5 : 0.6); const t = tries.find((d) => !sliver(b, [{ ...q, l: { ...q.l, p: steep ? [q.l.p[0] + d * wide, q.l.p[1]] : [q.l.p[0], q.l.p[1] + d * wide] } }], m.kerf).length); good.push(t === undefined ? `cut ${i}: no clean place near ${was}, change the angle or the size` : `at: ${(was + t).toFixed(2)} instead of ${was}`); });
+    lines.forEach((q, i) => { if (!sliver(b, [q], m.kerf).length) return; const steep = Math.abs(q.l.d[1]) > 0.707, wide = steep ? m.box.x1 - m.box.x0 : span, f = m.fams[q.fam]!, c = (b.cuts as { at?: number; y?: number; x?: number }[])[f.order[f.lines.indexOf(q.l)]!]!, was = c.at ?? (steep ? 0.5 : 0.6), px = c.y ?? c.x; const t = tries.find((d) => !sliver(b, [{ ...q, l: { ...q.l, p: steep ? [q.l.p[0] + d * wide, q.l.p[1]] : [q.l.p[0], q.l.p[1] + d * wide] } }], m.kerf).length); good.push(t === undefined ? `cut ${i}: no clean place near ${was}, change the angle or the size` : px !== undefined ? `${Math.round(px + t * wide)} px instead of ${Math.round(px)}` : `at: ${(was + t).toFixed(2)} instead of ${was}`); });
     hint = good.length ? "; clean: " + good.join(", ") : "";
   }
   N(`"${b.id}" ${b.word ? `(${b.word.replace("\n", " ")})` : ""}: the cut leaves slivers at ${s.join(", ")}${hint}`);
@@ -98,7 +100,7 @@ const see = (b: Body, f: number): See => {
       for (let k = 1; k < st.parts.length; k++) { const d = Math.abs(st.parts[k]!.al[0]! - st.parts[k - 1]!.al[0]!) / top, a = (st.parts[k]!.ap[0]! - st.parts[k - 1]!.ap[0]!) / top; if (d > 0.45) return { ...out, why: `parts ${k - 1} and ${k} are ${d.toFixed(2)} of the size out of line, 0.45 can be read` }; if (a > 0.9) return { ...out, why: `gap ${k - 1} is ${a.toFixed(2)} of the size, 0.9 can be read` }; }
     }
   } else { if (!partOn.every(Boolean)) return { ...out, why: "a part is outside the picture" }; if (st.parts.some((p) => Math.abs(p.al[0]!) + Math.abs(p.al[1]!) > 0.35 * m.body.size! || Math.abs(p.dx) + Math.abs(p.dy) > 0.6 * m.body.size!)) return { ...out, why: "the parts lie too far from each other" }; }
-  if (b.gap) { const g = gapAt(film, b.gap[0], b.gap[1], f), y = st.y, h = (m.word!.y1 - m.word!.y0) * 0.5; if (Math.abs(y) + h > g.wide / 2) return { ...out, on: g.wide > 24 && on, why: `the gap is ${Math.round(g.wide)} px, the text needs ${Math.ceil(2 * (Math.abs(y) + h))}` }; }
+  if (b.gap && !fits(film, b.id, f)) { const g = gapAt(film, b.gap[0], b.gap[1], f); return { ...out, on: !!b.wipe && g.wide > 24 && on, why: `the gap is ${Math.round(g.wide)} px, the text at ${Math.round(st.y)} needs about ${Math.ceil(2 * Math.abs(st.y) + (m.word!.y1 - m.word!.y0) * st.s * 1.15)}` }; }
   const later = film.bodies.slice(film.bodies.indexOf(b) + 1).filter((q) => q.form), hidden = mids.filter((p) => later.some((q) => { const [a, e] = life(film, q.id); if (f < a || f >= e) return false; const qm = make(film, q.id), qs = stateOf(film, q.id, f); return partsOf(qm, qs.hair).some((c, k) => inside(c.glyphs, inv(mul(cam, partM(film, q.id, k, f, qs)), p))); })).length;
   if (hidden > 0.15 * mids.length) return { ...out, why: "covered" };
   return { ...out, read: true };

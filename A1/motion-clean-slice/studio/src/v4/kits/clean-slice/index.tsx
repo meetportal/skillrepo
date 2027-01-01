@@ -1,7 +1,7 @@
 import { FC, ReactNode } from "react";
 import { AbsoluteFill } from "remotion";
 import { clamp } from "./ease";
-import { Body, Film, backOf, bodyM, byId, cameraAt, flipM, gapAt, inkOf, life, make, partM, partsOf, stateOf } from "./film";
+import { Body, Film, backOf, bodyM, byId, cameraAt, fits, flipM, gapAt, inkOf, life, make, partM, partsOf, stateOf } from "./film";
 import { Solid, along, css, mul, pathOf } from "./geom";
 export * from "./film";
 export * from "./forms";
@@ -23,7 +23,7 @@ const One: FC<{ film: Film; b: Body; f: number; back?: boolean }> = ({ film, b, 
   const src = back ? backOf(film, b.id)! : null, turned = src ? stateOf(film, src.id, f) : null;
   if (src) {
     const ps = partsOf(m, turned!.hair.some((v) => v > 0) ? st.hair.map(() => m.kerf) : st.hair);
-    body = ps.map((p, i) => { const c = Math.cos(Math.PI * turned!.parts[i]!.flip); return c < 0 ? <Solids key={i} tint={tintOf(p.ids)} gs={p.glyphs} fill={fill(i)} m={css(mul(partM(film, b.id, i, f, st), flipM(m, p, c)))} /> : null; });
+    body = ps.map((p, i) => { const c = Math.cos(Math.PI * turned!.parts[i]!.flip); return c < -0.07 ? <Solids key={i} tint={tintOf(p.ids)} gs={p.glyphs} fill={fill(i)} m={css(mul(partM(film, b.id, i, f, st), flipM(m, p, c)))} /> : null; });
     if (turned!.parts.every((p) => p.flip >= 1) && st.whole) body = <Solids tint={tintOf()} gs={m.glyphs} fill={fill(0)} m={css(bodyM(film, b.id, f, st))} />;
   } else if (st.whole) body = <Solids tint={tintOf()} gs={m.glyphs} fill={fill(0)} m={css(bodyM(film, b.id, f, st))} />;
   else if (running.length && st.parts.every((p) => !p.al[0] && !p.ap[0] && !p.al[1] && !p.ap[1])) {
@@ -37,7 +37,7 @@ const One: FC<{ film: Film; b: Body; f: number; back?: boolean }> = ({ film, b, 
     body = <g transform={css(bodyM(film, b.id, f, st))}><g clipPath={`url(#${id})`}>{partsOf(m, done).map((p, i) => <Solids key={i} tint={tintOf(p.ids)} gs={p.glyphs} fill={fill(i)} />)}</g></g>;
   } else body = partsOf(m, st.hair).map((p, i) => {
     const fl = st.parts[i]!.flip, c = Math.cos(Math.PI * fl);
-    return fl > 0 && c <= 0 ? null : <Solids key={i} tint={tintOf(p.ids)} gs={p.glyphs} fill={fill(i)} m={css(fl > 0 ? mul(partM(film, b.id, i, f, st), flipM(m, p, c)) : partM(film, b.id, i, f, st))} />;
+    return fl > 0 && c <= 0.07 ? null : <Solids key={i} tint={tintOf(p.ids)} gs={p.glyphs} fill={fill(i)} m={css(fl > 0 ? mul(partM(film, b.id, i, f, st), flipM(m, p, c)) : partM(film, b.id, i, f, st))} />;
   });
   // a visible blade: runs on beyond the word and is drawn in after it
   const blade = b.blade && (b.moves ?? []).filter((q) => q.do === "cut" && f >= q.at && f < q.at + (q.len ?? 10) * 1.9).map((q, n) => {
@@ -45,7 +45,7 @@ const One: FC<{ film: Film; b: Body; f: number; back?: boolean }> = ({ film, b, 
     return lines.map((l, i) => { const u = us.map((p) => along(l, p)), a = Math.min(...u) - o, z = Math.max(...u) + o, e = (v: number) => clamp(v), p = e(t), r = e((t - 0.55) / 1.3), [A, B] = q.back ? [z - (z - a) * p, z - (z - a) * r] : [a + (z - a) * r, a + (z - a) * p]; return A < B ? <line key={`${n}-${i}`} x1={l.p[0] + l.d[0] * A} y1={l.p[1] + l.d[1] * A} x2={l.p[0] + l.d[0] * B} y2={l.p[1] + l.d[1] * B} stroke={inkOf(film, b.blade!.ink ?? "signal")} strokeWidth={b.blade!.w ?? 8} /> : null; });
   });
   let wrap: string | undefined;
-  if (b.gap) { const g = gapAt(film, b.gap[0], b.gap[1], f), P = (s: number, v: number) => `${(g.edge[0] + g.d[0] * s + g.n[0] * v).toFixed(2)} ${(g.edge[1] + g.d[1] * s + g.n[1] * v).toFixed(2)}`; if (g.wide < make(film, b.gap[0]).kerf * 1.6) return null; wrap = `M${P(-BIG, 0)}L${P(BIG, 0)}L${P(BIG, g.wide)}L${P(-BIG, g.wide)}Z`; }
+  if (b.gap) { const g = gapAt(film, b.gap[0], b.gap[1], f), P = (s: number, v: number) => `${(g.edge[0] + g.d[0] * s + g.n[0] * v).toFixed(2)} ${(g.edge[1] + g.d[1] * s + g.n[1] * v).toFixed(2)}`; if (g.wide < make(film, b.gap[0]).kerf * 1.6 || (!b.wipe && !fits(film, b.id, f))) return null; wrap = `M${P(-BIG, 0)}L${P(BIG, 0)}L${P(BIG, g.wide)}L${P(-BIG, g.wide)}Z`; }
   else if (b.with && b.inside) { const pm = make(film, b.with[0]), ps = stateOf(film, b.with[0], f); return <g><defs><clipPath id={`w-${b.id}`}>{partsOf(pm, ps.hair)[b.with[1]]!.glyphs.map((g, i) => <path key={i} d={pathOf(g)} transform={css(partM(film, b.with![0], b.with![1], f, ps))} />)}</clipPath></defs><g clipPath={`url(#w-${b.id})`}>{clip}{body}</g></g>; }
   return <g>{(clip || wrap) && <defs>{clip}{wrap && <clipPath id={`g-${b.id}`}><path d={wrap} /></clipPath>}</defs>}<g clipPath={wrap ? `url(#g-${b.id})` : undefined}>{body}</g>{blade && <g transform={css(bodyM(film, b.id, f, st))}>{blade}</g>}</g>;
 };

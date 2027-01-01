@@ -13,9 +13,9 @@
 | 200 to 268 | "list", huge. One shove along the cut, nothing falls out. Click. "Clean." stands where "stopped." stood |
 | 258 to 350 | The orange blade runs on, the camera goes with it past "sent from" to "one domain" |
 | 352 to 490 | **Signature.** The same line cuts the picture itself. Orange: cold email, invoices, hiring, all of it. Each pushes the halves of "domain" further apart. They tremble |
-| 484 to 514 | One cut through the orange: cold email slides out, and the old domain closes to a calm gap with invoices and hiring |
-| 514 to 622 | Along the same line to the next place. "its own domain": the same picture with one thing in it, opening more slowly than anything else. "slowly." |
-| 620 to 690 | "This morning". The upper half of "reply" waits. The missing lower half comes back, in orange, and clicks |
-| 691 to 840 | The picture itself is the two halves: grey above, orange below, and the name lies across the cut, out of line. On "works" it clicks true |
+| 484 to 508 | One cut through the orange: cold email moves out along it, and the old domain closes to a calm gap with invoices and hiring |
+| 496 to 622 | The camera goes with it, in the same orange band, until another "domain" closes round it: "its own". Small first, then it grows, more slowly than anything else in the film. "slowly." |
+| 620 to 684 | "This morning". The upper half of "reply" waits. The missing lower half comes back, in orange, and clicks |
+| 684 to 840 | The orange half runs over: along the cut of "reply" the picture opens, grey above, orange below. The name lies across it, whole. On "only pay when" it is shoved out of line, on "works" it clicks true |
 
 The end answers the beginning twice: the half that went missing returns, and the last two halves meet only when it works.
