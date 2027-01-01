@@ -1,7 +1,7 @@
 // bun ../tools/frame_check.ts src/v4/reel<NN>/film.ts      from studio/. Checks a live-frame film and writes reels/<id>/film.json for the other tools.
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { Box, boxAt, Camera, copies, CURVES, dotOf, entered, Film, groundOf, isOn, left, livePanes, outsideOf, paneEnd, paneState, PaneState, seenIn, setOf, Thing, toScreen, turn, worldState } from "../studio/src/v4/kits/live-frame/index";
+import { parallax, Box, boxAt, Camera, copies, CURVES, dotOf, entered, Film, groundOf, isOn, left, livePanes, outsideOf, paneEnd, paneState, PaneState, seenIn, setOf, Thing, toScreen, turn, worldState } from "../studio/src/v4/kits/live-frame/index";
 
 const file = process.argv[2];
 if (!file) { console.error("usage: bun ../tools/frame_check.ts src/v4/reel<NN>/film.ts"); process.exit(1); }
@@ -13,8 +13,8 @@ film = film!;
 
 // 1. names, keys, values
 const list = (s: string) => s.split(" ");
-const THING = list("id at out x y ink ink2 s rot say size align track leading face beats nodot draw enter len leave move with many cut last"), SOUNDS = list("tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat dot lift swish sheet crease land pat stamp tear ink hit braam slam creak yank knock pling");
-const KEY = { thing: [...THING, "world", "only"], outside: [...THING, "inside", "over"], pane: list("id at out box view hold shape camera push ground tint world from piece"), move: list("at len curve x y dx dy s rot ink"), shape: list("at len box curve"), camera: list("at len curve v pan tilt dolly crane to zoom off"), push: list("at side by len back"), many: list("nx ny dx dy lag grow brick"), look: list("outside inside ink face dark"), sound: list("f s db note to len pan room"), bed: list("from to chord db bright fade fall") };
+const THING = list("id at out x y ink ink2 s sx sy far rot say size align track leading face beats nodot draw enter len leave move with many cut last"), SOUNDS = list("tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat dot lift swish sheet crease land pat stamp tear ink hit braam slam creak yank knock pling");
+const KEY = { thing: [...THING, "world", "only"], outside: [...THING, "inside", "over"], pane: list("id at out box view hold shape camera push ground tint world from piece"), move: list("at len curve x y dx dy s sx sy rot ink"), shape: list("at len box curve"), camera: list("at len curve v pan tilt dolly crane to zoom off"), push: list("at side by len back"), many: list("nx ny dx dy lag grow brick"), look: list("outside inside ink face dark"), sound: list("f s db note to len pan room"), bed: list("from to chord db bright fade fall") };
 const keys = (o: object, kind: keyof typeof KEY, where: string) => { for (const k of Object.keys(o)) if (!KEY[kind].includes(k)) fault.push(`${where}: "${k}" is not a key of a ${kind}. Keys: ${KEY[kind].join(" ")}`); };
 const colour = (c: unknown, where: string) => { if (c !== undefined && !/^#[0-9a-f]{6}$/i.test(String(c))) fault.push(`${where}: "${c}" is not a colour like #D99A32 (six signs)`); };
 const nums = (v: unknown, n: number, where: string, what: string) => { if (v !== undefined && (!Array.isArray(v) || v.length !== n || v.some((q) => typeof q !== "number" || !Number.isFinite(q)))) fault.push(`${where}: give ${n} numbers, ${what}`); };
@@ -24,7 +24,7 @@ for (const [kind, l] of [["thing", film.things], ["outside", film.outside ?? []]
   const w = `${kind} "${t.id}"`; keys(t, kind, w);
   if (l.filter((q) => q.id === t.id).length > 1) fault.push(`two of ${kind} are called "${t.id}"`);
   if ((t.say === undefined) === (t.draw === undefined)) fault.push(`${w}: give either say: "text" or draw: a form, for example disc(120)`);
-  if (t.draw && !t.draw.fill) fault.push(`${w}: draw takes a form such as disc(120) or path("M0 0L..."), not a bare string`);
+  if (t.draw && !t.draw.fill && !t.draw.bar) fault.push(`${w}: draw takes a form such as disc(120) or path("M0 0L..."), not a bare string`);
   if (typeof t.x !== "number" || typeof t.y !== "number") fault.push(`${w}: x and y are missing`);
   if (t.size !== undefined && t.say === undefined) fault.push(`${w}: "size" is for "say"; a form is scaled with "s"`);
   if (t.enter && !["rise", "drop", "left", "right", "cut"].includes(t.enter)) fault.push(`${w}: enter "${t.enter}" does not exist. Use rise, drop, left, right, cut`);
@@ -85,10 +85,10 @@ for (let f = 0; f < film.frames; f++) {
   const ls = (film.outside ?? []) as Thing[], holesAll = live.map((l) => l.box);
   for (const t of film.outside ?? []) if (t.say !== undefined && isOn(t, f)) { const w = word(t, f, ls); look(`out|${t.id}`, t, w.size, w.words, null, outsideOf(film, f), w.s.ink, t.inside || t.over ? [] : holesAll); }
   for (const { p, T, st, box } of live) {
-    const scr = (b: Box): Box => [T[0] + T[2] * b[0], T[1] + T[2] * b[1], T[0] + T[2] * b[2], T[1] + T[2] * b[3]], inPane = seenIn(film, p, f); let any = false;
+    const scr = (b: Box, [dx, dy] = [0, 0] as [number, number]): Box => [T[0] + T[2] * (b[0] + dx), T[1] + T[2] * (b[1] + dy), T[0] + T[2] * (b[2] + dx), T[1] + T[2] * (b[3] + dy)], inPane = seenIn(film, p, f); let any = false;
     for (const t of inPane) {
-      if (!any) any = area(cutBox(scr(boxAt(film, t, f)), box)) > 0;
-      if (t.say !== undefined && !t.many) { const w = word(t, f, film.things), on = w.words.map((q) => ({ ...q, box: scr(q.box) })); look(`${p.id}|${t.id}`, t, w.size * T[2], on, box, groundOf(film, p, f), w.s.ink, []); }
+      if (!any) any = area(cutBox(scr(boxAt(film, t, f), parallax(film, p, t, f)), box)) > 0;
+      if (t.say !== undefined && !t.many) { const w = word(t, f, film.things), on = w.words.map((q) => ({ ...q, box: scr(q.box, parallax(film, p, t, f)) })); look(`${p.id}|${t.id}`, t, w.size * T[2], on, box, groundOf(film, p, f), w.s.ink, []); }
     }
     if ((film.outside ?? []).some((t) => t.inside && isOn(t, f) && area(cutBox(boxAt(film, t as Thing, f, ls), box)) > 0)) any = true;
     const n = any || area(box) < 20000 ? 0 : (empty.get(p.id) ?? 0) + 1; empty.set(p.id, n); if (n === 24) note.push(`pane "${p.id}" shows nothing but its ground from ${f - 23} on`);

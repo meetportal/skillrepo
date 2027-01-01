@@ -1,13 +1,13 @@
-/** Plain forms. Every one is drawn round its own 0,0, which lies where the comment says. `fill` is painted with `ink`, `line` is a stroke in `ink2`. */
+/** Plain forms. Every one is drawn round its own 0,0, which lies where the comment says. `fill` is painted with `ink`, `line` is a stroke in `ink2`, `bar` a stroke in `ink`. Parts that overlap stay solid; `holes: true` lets an inner contour cut a hole. */
 export type Box = [number, number, number, number];   // x0 y0 x1 y1
-export type Form = { fill: string; line?: string; width?: number; box: Box };
+export type Form = { fill: string; line?: string; width?: number; bar?: string; thick?: number; holes?: boolean; box: Box };
 const r1 = (v: number) => Math.round(v * 10) / 10;
 const poly = (p: number[][]) => "M" + p.map((q) => `${r1(q[0]!)} ${r1(q[1]!)}`).join("L") + "Z";
 const arcs = (r: number, cy = 0) => `M${-r} ${cy}A${r} ${r} 0 1 1 ${r} ${cy}A${r} ${r} 0 1 1 ${-r} ${cy}Z`;
 /** middle */
 export const disc = (r: number): Form => ({ fill: arcs(r), box: [-r, -r, r, r] });
-/** middle; t is the thickness */
-export const ring = (r: number, t: number): Form => ({ fill: arcs(r) + arcs(r - t), box: [-r, -r, r, r] });
+/** middle; r is the outer radius, t the thickness inwards */
+export const ring = (r: number, t: number): Form => ({ fill: arcs(r) + arcs(r - t), holes: true, box: [-r, -r, r, r] });
 /** middle */
 export const rect = (w: number, h: number): Form => ({ fill: poly([[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]]), box: [-w / 2, -h / 2, w / 2, h / 2] });
 /** middle of the flat side; the round side is up */
@@ -23,6 +23,8 @@ export const letter = (w: number, h: number, o: { open?: boolean; width?: number
 export const hill = (w: number, h: number, lean = 0): Form => { const x = (lean * w) / 4, a = w * 0.24; return { fill: `M${-w / 2} 0C${r1(-w / 2 + a)} 0 ${r1(x - a)} ${-h} ${r1(x)} ${-h}C${r1(x + a)} ${-h} ${r1(w / 2 - a)} 0 ${w / 2} 0Z`, box: [-w / 2, -h, w / 2, 0] }; };
 /** Stairs that go up to the right, n of them. 0,0 is the left foot. */
 export const steps = (n: number, w: number, h: number): Form => { const p = [[0, 0]]; for (let i = 0; i < n; i++) p.push([(w * i) / n, (-h * (i + 1)) / n], [(w * (i + 1)) / n, (-h * (i + 1)) / n]); return { fill: poly([...p, [w, 0]]), box: [0, -h, w, 0] }; };
+/** An open line through points, `thick` px wide, in `ink`, round at ends and corners. Several lines: stroke([[[0, 0], [90, 0]], [[45, 0], [45, 80]]], 12). */
+export const stroke = (p: [number, number][] | [number, number][][], thick: number): Form => { const l = (Array.isArray(p[0]![0]) ? p : [p]) as [number, number][][], b = boxOf(l.flat(2)), h = thick / 2; return { fill: "", bar: l.map((q) => "M" + q.map(([x, y]) => `${r1(x)} ${r1(y)}`).join("L")).join(""), thick, box: [b[0] - h, b[1] - h, b[2] + h, b[3] + h] }; };
 /** Any other form from corner points. */
 export const corners = (p: [number, number][]): Form => ({ fill: poly(p), box: boxOf(p.flat()) });
 const boxOf = (n: number[]): Box => { const x = n.filter((_, i) => i % 2 === 0), y = n.filter((_, i) => i % 2); return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)]; };

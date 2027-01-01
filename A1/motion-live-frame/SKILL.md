@@ -62,7 +62,7 @@ Examples: `reels/302-english-live-frame` (a trailer voice and a very serious let
 - The pane moves *before* the word that explains it by 2 to 5 frames. Rest after each move: 10 frames plus 6 a word.
 - A cut from pane to pane only through dark, a slit, or a full screen of one colour: there the world can be changed unseen.
 - First frame: a pane is open and its picture already moves. Last second: one more change of the frame, 20 to 26 frames, done 16 or more before the end.
-- **Ten seconds** hold three shapes of the pane, one turn, about ten words; the last one rests a third of it.
+- **Ten seconds** hold three shapes of the pane, one turn, about ten words. All words stand by frame 200 of 300; a change of the frame without words may follow.
 
 ## From a line of copy to a picture
 
@@ -74,7 +74,7 @@ Examples: `reels/302-english-live-frame` (a trailer voice and a very serious let
 |---|---|---|
 | "Every inbox has a filter" | a funnel icon | the pane with the word "inbox" squints to a slit |
 | "One company sent everything" | flying letters | one letter stands like a hero; the crane goes up: they reach to the horizon |
-| "It came for the invoices" | a monster | the thing named is pulled out of the picture; the pane looks at the empty place for eight frames |
+| "It came for the invoices" | a monster | the thing tilts back, the frame bites: two thirds shut, a pause, shut |
 | "We almost missed you" | text with an exclamation mark | the pane passes the small thing, stops, goes back |
 | "There is more" | arrows | the pane rests on a half form, then opens by the other half |
 | "Changes everything" | flash, shake | the first full screen of the film |
@@ -99,6 +99,9 @@ Each once in a film. The signature comes from the first six.
 | Single file | through one door | 50 | `ratio("door", ...)`, `many: { nx: 1, ny: 26, dx: 0, dy: 172 }` with an `even` move |
 | Shutter | finished | 6 | `shape` with `curve: "slam"` to height or width 0 |
 | Door ajar | suspense | 6 + 30 | `crack(x, 12)`, later wider |
+| The frame bites | it is the one that took it | 5 + 4 | `slam` to two thirds, 8 frames, `slam` to a line on the thing; the thing gets `out` there |
+| Pressed flat | what becomes of many | 7 | a door `slam`s into a scope, next frame the word on the same box |
+| Something sits on the edge | not let in, waiting | | outside `disc` with its foot on the y of the pane, `inside` in its colour so that it can drop in |
 | Pulled out of the picture | taken | 3 + 5 | two `move` keys: back 14 px with `soft`, away 600 with `fall` |
 | Edge gives way | too much | 5 | `push: [{ at, side: "right", by: 60, back: 1 }]`; `back: 0` keeps it |
 | Squint | filter | 12 | `shape` to `slit(760, 34)`, `cut: true` on the word |
@@ -106,7 +109,7 @@ Each once in a film. The signature comes from the first six.
 | Full screen | everything | 24 | `shape` to `ratio("full")`, once a film |
 | Something leaves, frame stays | gone | 8 | nothing: leave the pane empty |
 
-Taken by the example films, do not repeat as a signature: a sunrise that is the dot of the i in "inbox" and a full screen that is the dot of the i in the name; an army of letters; "invoices" pulled out of a door; a sun behind three panes; the narrator let in at the end (302). Taken palettes: near black, ochre, bone, pale blue (302); grey green, navy, coral, sand (starter). From the references, never rebuild: a numeral cut out of black over a grey city; three upright colour panels that take turns; a toy browser window on mint; interface cards round a line.
+Taken by the example films, do not repeat as a signature: a sunrise that is the dot of the i in "inbox" and a full screen that is the dot of the i in the name; an army of letters; a dot that the filter leaves outside and that is the missing dot of the name at the end; a frame that bites "invoices"; a sun behind three panes (302). Taken palettes: near black, ochre, bone, pale blue (302); grey green, navy, coral, sand (starter). From the references, never rebuild: a numeral cut out of black over a grey city; three upright colour panels that take turns; a toy browser window on mint; interface cards round a line.
 
 ## Six structures
 
@@ -150,7 +153,7 @@ export const film: Film = {
     { id: "a", box: ratio("scope", { cy: 760 }), view: [1900, 980, 0.75], camera: [{ at: 0, len: 78, pan: 420, curve: "creep" }], shape: [{ at: 78, len: 20, box: ratio("door", { h: 940, cy: 740 }) }] },
   ],
   outside: [{ id: "n", say: "You have seen", size: 84, x: 540, y: 1100, at: 4, out: 76, enter: "rise", leave: "rise", beats: [4, 9, 14], ink: "#22406B" }],   // screen pixels
-  rest_from: 465,          // frame of the last information
+  rest_from: 465,          // frame at which the last word is there; 75 frames before the end at least, in ten seconds 100
   bed: [{ from: 0, to: 540, chord: ["D3", "A3", "F#4"], db: -36, fade: 30 }], sounds: [{ f: 98, s: "knock", note: "D3", db: -24 }],
 };
 ```
@@ -159,15 +162,16 @@ The world has no end: put each scene somewhere else on it (y 0, y 4000, x 9000),
 - **Thing**: `id, x, y` and `say` or `draw`.
   - `say`: `size`, `align` "c" (default) "l" "r" (the ink itself is aligned), `track` thousandths of the size, `"two\nlines"` with `leading` 1.5 sizes, `beats: [frame, ...]` one a word, `nodot: [0]` leaves the dot of the first i away, `last` frame of the last spoken word.
   - `draw`: a form below; `ink` fills it, `ink2` is its line.
-  - Both: `at`, `out` frames, `ink`, `s` scale, `rot` degrees, `enter` and `leave` "rise" "drop" "left" "right" (from behind its own line) or "cut", `len` of the entrance (12), `with: "other"` hangs it on another thing (x, y from there; moves, turns and grows with it), `only: ["a"]` seen in these panes only, `cut: true` may rest cropped.
-  - `move: [{ at, len, x, y, dx, dy, s, rot, ink, curve }]`: name only what changes; `dx, dy` from where the key before ended. Keys may overlap.
+  - Both: `at`, `out` frames, `ink`, `s` scale, `sx`, `sy` squash, `rot` degrees, `enter` and `leave` "rise" "drop" "left" "right" (from behind its own line) or "cut", `len` of the entrance (12), `with: "other"` hangs it on another thing (x, y from there; moves, turns and grows with it), `only: ["a"]` seen in these panes only, `cut: true` may rest cropped, `far: 0.3` a distant thing: it travels only 0.3 as much as the world when the camera pans.
+  - `move: [{ at, len, x, y, dx, dy, s, sx, sy, rot, ink, curve }]`: name only what changes; `dx, dy` from where the key before ended. Keys may overlap.
   - `many: { nx, ny, dx, dy, grow, brick, lag }`: columns, rows going up and away, distances in px; `grow` 0.9 makes each row that much smaller; `lag` frames each row comes later in its `move`.
 - **Pane**: `box: [x, y, w, h]` on the screen, `view: [x, y, zoom]` the world point in its middle.
   - `hold: "pane"` (default): the world goes with the pane. `hold: "world"`: the world stands still on the screen and the pane is a hole over it; then `view` is the point in the middle of the screen, and `[540, 960, 1]` makes world and screen pixels the same.
   - `shape: [{ at, len, box, curve }]`. `camera: [{ at, len, curve, ... }]` with `v: [x, y, zoom]`, or from where it is `pan: px`, `tilt: px`, `dolly: 2` (twice as near), `crane: [px, 0.5]`, or `to: "thing", zoom: 2, off: [0, -80]`.
-  - When a `hold: "pane"` pane opens to one side only, its middle moves and the picture with it: add `tilt` or `pan` by half the growth, same frames, same curve.
-  - `push: [{ at, side: "left" "right" "top" "bottom" "all", by: 60, len: 5, back: 1 }]`; several add up.
-  - `from: "a"` takes over from pane a at `at` without a jump, also with the other `hold`; `piece: [i, n, "rows" | "columns"]` a part of it; `from: ["a", "b"]` the box round both. The old pane ends by itself.
+  - Keys of `shape`, `camera` and `move` may overlap. A point of the world stands at screen x = middle + (x - view x) * zoom; the middle is that of the pane, with `hold: "world"` 540, 960.
+  - A pane that opens to one side only: use `hold: "world"`, or the picture shifts with the middle of the pane; else add `tilt` or `pan` by half the growth, same frames, same curve.
+  - `push: [{ at, side: "left" "right" "top" "bottom" "all", by: 60, len: 5, back: 1 }]`: `by` px outwards (minus: inwards), on top of a running `shape`; several add up.
+  - `from: "a"` takes over from pane a at `at` without a jump, also with the other `hold` (let moves of a end first); `box` a part you choose; `piece: [i, n, "rows" | "columns"]` a part of it; `from: ["a", "b"]` the box round both. The old pane ends by itself.
   - `ground: "#..."`, `tint: [{ at, len, ink }]` changes it, `world: "name"`, `at`, `out`.
 - **Outside**: as a thing, in screen pixels. `inside: "#..."` its colour where a pane lies over it, else the pane hides it; `over: true` above all panes.
 - **Boxes**: `ratio("scope" 2.39 | "wide" 1.85 | "academy" 1.37 | "square" | "portrait" 0.8 | "door" 0.42 | "full", { w, h, cx, cy })`, `slit(y, h, w)`, `crack(x, w, y, h)`, `part(box, i, n, "rows", gap)`.
@@ -175,18 +179,25 @@ The world has no end: put each scene somewhere else on it (y 0, y 4000, x 9000),
 
 | Form | 0,0 is | |
 |---|---|---|
-| `disc(r)`, `ring(r, t)`, `rect(w, h)` | middle | |
+| `disc(r)`, `ring(r, t)`, `rect(w, h)` | middle | `r` outer radius, `t` thickness inwards |
+| `stroke([[0, 0], [90, -60]], 12)` | as written | line 12 px wide in `ink`; several: a list of lists |
 | `letter(w, h, { open: true, width: 6 })` | middle of its foot | envelope, flap line in `ink2` |
 | `half(r)`, `hill(w, h, lean)` | middle of its foot | `lean` -1 to 1 |
 | `steps(n, w, h)` | left foot | up to the right |
-| `corners([[x, y], ...])`, `path("M0 0L90 0L90 60Z", [x0, y0, x1, y1])` | as written | capitals only; give the box for arcs |
+| `corners([[x, y], ...])`, `path("M0 0L90 0L90 60Z", [x0, y0, x1, y1])` | as written | absolute commands in capitals; give the box for arcs. Parts that overlap stay solid, `{ ...path(d), holes: true }` cuts holes |
 
 Others: `<LiveFilm film={film} f={f}>` draws all, children lie above it (svg, screen pixels); `widthOf("late", 400, "gloock")`, `paneState(film, pane(film, "a"), 90).box`, `boxAt(film, thing(film, "ring"), 90)`. A floor: `draw: path("M-9000 0L9000 0L9000 6000L-9000 6000Z")`.
+A thing made of parts hangs them on one that moves, as deep as you like:
+```ts
+{ id: "bike", draw: stroke([[-150, 0], [0, -140], [150, 0]], 18), x: 0, y: 900, move: [{ at: 0, len: 90, x: 1400, curve: "even" }] },
+{ id: "wheel", draw: ring(90, 16), x: 150, y: 0, with: "bike", move: [{ at: 0, len: 90, rot: 890, curve: "even" }] },
+{ id: "spoke", draw: rect(170, 6), x: 0, y: 0, with: "wheel" },
+```
 
 ## Commands
 
 ```bash
-cd A1/motion-live-frame        # from the root of the repository
+cd <the folder of this SKILL.md>
 (cd studio && bun install)
 python3 -m venv .venv && .venv/bin/pip install -q numpy scipy pillow opencv-python-headless fonttools brotli uharfbuzz
 export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1)   # again in every new shell; empty: Remotion fetches its own
@@ -197,6 +208,7 @@ export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome
 # new film: a copy of the starter; <NN> is a number of two or three digits, the same everywhere
 .venv/bin/python tools/new_reel.py --from live-frame --id <NN>-english-<slug> --comp <Comp>
 cd studio
+bunx tsc -p .                                                 # T.pump[0] may be undefined for it: write T.pump[0]! or single numbers
 bun ../tools/frame_check.ts src/v4/reel<NN>/film.ts           # names, values, contrast, words cut at rest, empty panes, reading time; writes reels/<id>/film.json
 SCALE=0.5 node stills.mjs src/v4/reel<NN>/entry.ts <Comp> /tmp/s 0,30,60,90
 cd ..
@@ -205,7 +217,7 @@ cd ..
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft        # out/v4/<NN>_draft.mp4, half size, no sound
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>              # out/v4/final/, with sound, two copies
 # after a change of sound only: the same line with `encode` at the end
-.venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
+.venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4          # wanted: flashes []
 .venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4
 ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=170:-1,tile=11x4" -frames:v 1 /tmp/sheet.jpg     # seven seconds; ten: -t 10, tile=12x5
 ```
@@ -213,7 +225,7 @@ Stills are `f0030.jpg`; with `FORMAT=png` png. Of the two finals the plain one i
 
 ## Checks and traps
 
-- `frame_check` prints when each text stands whole: read it aloud, it is the film as a reader gets it. Exit code 1 of a check means a line that starts with FAULT.
+- `frame_check` prints when each text stands whole: read it aloud, it is the film as a reader gets it. Exit code 1 of a check means a line that starts with FAULT. Safe area and length are tested by `flow_check`, the rest by `frame_check`: run both.
 - **"rests cut off"**: the pane stops in the middle of a word. Usually the pane is 60 px too narrow, or a narrator line stands where a pane will come.
 - **The pane looks like a banner**: nothing is cut, nothing goes on behind the edge. Move the view until a form leaves the picture.
 - **A door beside text**: it opens towards the text. Measure the longest line with `widthOf` and stop 50 px before it.
