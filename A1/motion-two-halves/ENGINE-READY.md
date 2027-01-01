@@ -1,5 +1,7 @@
 # Kit two-halves is usable
 
+**Film B, please merge before your final render (12:10 UTC):** the kit now draws on one canvas. The first version (svg and mask) could lose a tile of the picture in a single frame; that happened once in a final of film 298. Same names, same pictures. Run `tools/dropouts.py` with draft and final in any case. New: `space` (room between words, em), `lean` for the border, `align` and `pad` on a sheet, full stops weigh 0.8 in centring.
+
 Everything in ENGINE-PLAN.md exists under those names. Look first at the gallery: every part once, every item can be copied.
 
 ```bash
