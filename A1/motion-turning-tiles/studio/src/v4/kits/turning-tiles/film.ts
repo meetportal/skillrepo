@@ -31,7 +31,7 @@ export type Act =
   | (When & { do: "solve"; goal: Put[]; /** tiles outside the goal: leave them (default) or turn them over to this */ rest?: string; /** open ends are meant */ loose?: boolean })
   | (When & Cells & { do: "over"; to: string | ((c: number, r: number) => string); axis?: "x" | "y" })
   | (When & Cells & { do: "refuse"; /** degrees, default 16 */ lean?: number; tries?: number; /** part of the time it stays leaning before it falls back, 0 to 0.8 */ hold?: number })
-  | (When & Cells & { do: "ratchet"; by?: number; block?: number; /** frame of each click */ beats: number[] })
+  | (When & Cells & { do: "ratchet"; by?: number; block?: number; /** frame of each click */ beats: number[]; /** each click is larger than the one before */ grow?: boolean })
   | (When & { do: "swap"; to: string; axis?: "x" | "y" });
 export type Board = {
   id: string; cols: number; rows: number;
@@ -121,7 +121,7 @@ export const boardOf = (film: Film, id: string): Board => {
 
 /* ---- what each tile does, worked out once ---- */
 /** One move of one tile. u: middle it turns about, in px of the board. */
-export type Move = { at: number; len: number; how: "turn" | "over" | "refuse" | "ratchet" | "away" | "here"; a: Tile; b: Tile; by: number; u: [number, number]; n: number; ease: string; tuck: number; axis: "x" | "y"; beats?: number[]; tries?: number; hold?: number; act: number; bed?: string };
+export type Move = { at: number; len: number; how: "turn" | "over" | "refuse" | "ratchet" | "away" | "here"; a: Tile; b: Tile; by: number; u: [number, number]; n: number; ease: string; tuck: number; axis: "x" | "y"; beats?: number[]; tries?: number; hold?: number; act: number; bed?: string; /** where the tile lies after its block has turned */ to?: Cell; /** share of the whole turn of each click */ part?: number[] };
 export type Life = { first: Tile; moves: Move[] };
 const LIVES = new WeakMap<Film, Map<string, Life[][]>>();
 
@@ -233,7 +233,7 @@ const compile = (film: Film, all: Map<string, Life[][]>, b: Board, act: Act, ind
   if (ratchet && !act.beats?.length) throw new Error(`${where}: ratchet needs beats, the frame of each click`);
   if (act.do === "turn" || act.do === "ratchet") {
     const by = act.by ?? 1, n = act.block ?? 1, beats = act.do === "ratchet" ? act.beats : undefined;
-    const way = beats ? { how: "ratchet" as const, beats, tuck: act.tuck ?? 0, at: beats[0]!, len: beats[beats.length - 1]! - beats[0]! + 6 } : { how: "turn" as const };
+    const way = beats ? { how: "ratchet" as const, beats, part: beats.map((_, k) => (act.do === "ratchet" && act.grow ? (2 * (k + 1)) / (beats.length * (beats.length + 1)) : 1 / beats.length)), tuck: act.tuck ?? 0, at: beats[0]!, len: beats[beats.length - 1]! - beats[0]! + 6 } : { how: "turn" as const };
     if (!Number.isInteger(by) || by === 0) throw new Error(`${where}: by must be a whole number of quarters, not ${by}`);
     cells.forEach((cell, i) => {
       if (n === 1) { add(cell, { ...base, tuck, at: at[i]!, ...way, b: turned(latest(life(cell)), by), by, u: mid(cell) }); return; }
@@ -242,7 +242,9 @@ const compile = (film: Film, all: Map<string, Life[][]>, b: Board, act: Act, ind
         // the tile that comes to lie here after the block has turned
         let x = k % n, y = Math.floor(k / n);
         for (let q = 0; q < mod(by); q++) [x, y] = [y, n - 1 - x];
-        add([cell[0] + (k % n), cell[1] + Math.floor(k / n)], { ...base, tuck: act.tuck ?? 0.06, at: at[i]!, ...way, b: turned(now[y * n + x]!, by), by, u: mid(cell, n), n });
+        let [tx, ty] = [k % n, Math.floor(k / n)];
+        for (let q = 0; q < mod(by); q++) [tx, ty] = [n - 1 - ty, tx];
+        add([cell[0] + (k % n), cell[1] + Math.floor(k / n)], { to: [cell[0] + tx, cell[1] + ty], ...base, tuck: act.tuck ?? 0.06, at: at[i]!, ...way, b: turned(now[y * n + x]!, by), by, u: mid(cell, n), n });
       }
     });
   } else if (act.do === "mess") {
@@ -280,11 +282,22 @@ export const pose = (l: Life, c: number, r: number, s: number, f: number): Pose 
   if (t >= 1) return { ...rest, tile: m.b, hidden: m.how === "away" };
   const live = { ...rest, tile: m.a, u: m.u, moving: true, hidden: false, n: m.n, move: m, t };
   if (m.how === "turn") { const k = eased(m.ease, t), z = 1 - m.tuck * Math.sin(Math.PI * clamp(k)); return { ...live, rot: m.by * 90 * k, sx: z, sy: z }; }
-  if (m.how === "ratchet") { const k = m.beats!.reduce((q, b) => q + soft(f, b, 6), 0) / m.beats!.length; return { ...live, rot: m.by * 90 * k }; }
+  if (m.how === "ratchet") { const k = m.beats!.reduce((q, b, i) => q + soft(f, b, 6) * m.part![i]!, 0); return { ...live, rot: m.by * 90 * k }; }
   if (m.how === "refuse") { const k = t * m.tries!, n = Math.floor(k), q = k - n, up = 0.45 * (1 - m.hold!), down = 1 - up - m.hold!; return { ...live, rot: m.by * (1 - n * 0.3) * (q < up ? soft(q * 20, 0, 20 * up) : q < up + m.hold! ? 1 : 1 - ((q - up - m.hold!) / down) ** 2 * (1 + 0.15 * Math.sin(Math.PI * ((q - up - m.hold!) / down)))) }; }
   const k = eased(m.ease === "weight" ? "soft" : m.ease, t), open = Math.abs(Math.cos(Math.PI * k)), past = k >= 0.5;
   const show = m.how === "over" ? (past ? m.b : m.a) : m.a;
   return { ...live, tile: show, sx: m.axis === "y" ? open : 1, sy: m.axis === "y" ? 1 : open, hidden: m.how === "away" ? past : m.how === "here" ? !past : false };
+};
+
+/** Where the tile lies at frame f that lay at c, r in frame f0: blocks that turn as one carry their tiles along. */
+export const placeAt = (film: Film, board: string, c: number, r: number, f0: number, f: number): Cell => {
+  const L = lives(film, board);
+  let at: Cell = [c, r], t = f0;
+  for (;;) {
+    const m = L[at[1]]![at[0]]!.moves.find((q) => q.to && q.at + q.len > t && q.at + q.len <= f);
+    if (!m) return at;
+    at = m.to!; t = m.at + m.len;
+  }
 };
 
 /* ---- runners ---- */
@@ -328,7 +341,7 @@ export const tracks = (film: Film): Track[] => {
     q.cur.L = q.L;
     return true;
   };
-  const settled = (p: Pose) => !p.moving || (p.move!.how !== "refuse" && p.move!.how !== "ratchet" && p.t > 0.8);
+  const settled = (p: Pose) => !p.moving || (p.move!.how === "refuse" && Math.abs(p.move!.by) < 5) || (p.move!.how !== "refuse" && p.move!.how !== "ratchet" && p.t > 0.8);
   for (let f = Math.min(0, ...bodies.map((q) => q.t.at)); f < film.frames; f++) for (const q of bodies) {
     if (q.done || f < q.t.at) continue;
     const run = q.t.run, b = boardOf(film, run.board), s = b.size;
@@ -338,13 +351,14 @@ export const tracks = (film: Film): Track[] => {
       q.cur.u.push(q.u);
       continue;
     }
-    const here = pose(lives(film, b.id)[q.cur.r]![q.cur.c]!, q.cur.c, q.cur.r, s, f);
+    const [hc, hr] = placeAt(film, b.id, q.cur.c, q.cur.r, q.cur.f0, f);
+    const here = pose(lives(film, b.id)[hr]![hc]!, hc, hr, s, f);
     const still = settled(here);
     const T = seenAs(here), exit = mod(q.cur.b + T.turn);
-    const nc = q.cur.c + [0, 1, 0, -1][exit]!, nr = q.cur.r + [-1, 0, 1, 0][exit]!, off = nc < 0 || nr < 0 || nc >= b.cols || nr >= b.rows;
+    const nc = hc + [0, 1, 0, -1][exit]!, nr = hr + [-1, 0, 1, 0][exit]!, off = nc < 0 || nr < 0 || nc >= b.cols || nr >= b.rows;
     let limit = Infinity, why = "";
     if (T.kind === "end") { limit = q.L; why = "end"; }
-    else if (!still) { limit = q.L - run.r; why = "its tile is turning"; }
+    else if (!still) { limit = q.L - run.r * (here.n > 1 ? 0 : 1); why = "its tile is turning"; }
     else if (!off) {
       const np = pose(lives(film, b.id)[nr]![nc]!, nc, nr, s, f);
       if (!settled(np) || !ports(seenAs(np)).includes(mod(exit + 2)) || np.hidden) { limit = q.L - run.r; why = `tile ${nc},${nr} is shut`; }
@@ -384,12 +398,13 @@ export const runnerAt = (film: Film, t: Track, f: number) => {
   const v = t.visits.find((q) => f >= q.f0 && f < q.f1);
   if (!v) return null;
   const b = boardOf(film, t.run.board), i = clamp(f - v.f0, 0, v.u.length - 1), lo = Math.floor(i);
-  const u = mix(v.u[lo]!, v.u[Math.min(lo + 1, v.u.length - 1)]!, i - lo), p = pose(lives(film, b.id)[v.r]![v.c]!, v.c, v.r, b.size, f);
+  const u = mix(v.u[lo]!, v.u[Math.min(lo + 1, v.u.length - 1)]!, i - lo), [c, r] = placeAt(film, b.id, v.c, v.r, v.f0, f), p = pose(lives(film, b.id)[r]![c]!, c, r, b.size, f);
   if (p.hidden) return null;
-  const fl = p.move && p.move.how !== "turn" ? [p.sx, p.sy] as const : [1, 1] as const;
-  const q = onWay(v.kind, v.a, v.b, u, b.size), a = ((p.tile.turn * 90 + p.rot) * Math.PI) / 180, x = q.x - b.size / 2, y = q.y - b.size / 2;
-  // p.u is the middle of the block when several tiles turn as one: a runner inside such a block is not carried
-  return { x: b.x + (v.c + 0.5) * b.size + (x * Math.cos(a) - y * Math.sin(a)) * fl[0], y: b.y + (v.r + 0.5) * b.size + (x * Math.sin(a) + y * Math.cos(a)) * fl[1], sx: fl[0], sy: fl[1], rot: q.rot + (a * 180) / Math.PI, c: v.c, r: v.r, lid: !!p.tile.lid, board: b.id };
+  const flat = p.move && p.move.how !== "turn" && p.move.how !== "ratchet" ? [p.sx, p.sy] as const : [1, 1] as const;
+  const q = onWay(v.kind, v.a, v.b, u, b.size), t0 = (p.tile.turn * Math.PI) / 2, a = (p.rot * Math.PI) / 180;
+  // first as it lies in its tile, then round the middle the tile (or its block) turns about
+  const x = q.x - b.size / 2, y = q.y - b.size / 2, X = (c + 0.5) * b.size + x * Math.cos(t0) - y * Math.sin(t0) - p.u[0], Y = (r + 0.5) * b.size + x * Math.sin(t0) + y * Math.cos(t0) - p.u[1];
+  return { x: b.x + p.u[0] + (X * Math.cos(a) - Y * Math.sin(a)) * flat[0], y: b.y + p.u[1] + (X * Math.sin(a) + Y * Math.cos(a)) * flat[1], sx: flat[0], sy: flat[1], rot: q.rot + ((a + t0) * 180) / Math.PI, c, r, lid: !!p.tile.lid, board: b.id };
 };
 
 /* ---- words ---- */

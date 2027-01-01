@@ -1,7 +1,7 @@
 import { FC, ReactNode } from "react";
 import { AbsoluteFill } from "remotion";
 import { clamp, leave, lin } from "./ease";
-import { Board, boardOf, camera, colour, eased, Film, lives, pose, Pose, runnerAt, setWords, Track, tracks, Words } from "./film";
+import { Board, boardOf, camera, colour, eased, Film, lives, placeAt, pose, Pose, runnerAt, setWords, Track, tracks, Words } from "./film";
 import { mark, mod, Tile, wayPath } from "./tiles";
 export * from "./data";
 export { camera, runnerAt, toScreen, tracks } from "./film";
@@ -14,7 +14,9 @@ const spin = (p: Pose, c: number, r: number, s: number) =>
 const Trails: FC<{ film: Film; b: Board; list: Track[]; f: number; c: number; r: number; from: number }> = ({ b, film, list, f, c, r, from }) => (
   <>
     {list.map((t, n) => t.visits.map((v, i) => {
-      if (!t.run.trail || v.c !== c || v.r !== r || f < v.f0 || v.f0 < from || v.f1 <= (t.run.trailFrom ?? -1e9) || f < (t.run.trailFrom ?? -1e9) || f >= (t.run.until ?? Infinity)) return null;
+      if (!t.run.trail || f < v.f0 || v.f0 < from || v.f1 <= (t.run.trailFrom ?? -1e9) || f < (t.run.trailFrom ?? -1e9) || f >= (t.run.until ?? Infinity)) return null;
+      const [hc, hr] = placeAt(film, b.id, v.c, v.r, v.f0, f);
+      if (hc !== c || hr !== r) return null;
       const s = b.size, w = (b.width ?? 0.3) * s, now = v.u[clamp(Math.floor(f - v.f0), 0, v.u.length - 1)]!;
       const L = v.L, u1 = f >= v.f1 ? L : now;
       let u0 = i === 0 ? v.u[0]! : 0;
@@ -120,7 +122,7 @@ export const Tiles: FC<{ film: Film; f: number; children?: ReactNode }> = ({ fil
             return L > 2 * r ? <rect key={i} x={-L / 2} y={-r} width={L} height={2 * r} rx={r} fill={fill} transform={`translate(${p.x} ${p.y}) scale(${p.sx} ${p.sy}) rotate(${p.rot})`} /> : <ellipse key={i} cx={p.x} cy={p.y} rx={r * p.sx} ry={r * p.sy} fill={fill} />;
           })}
           {shown.map(({ b, list }) => list.filter((q) => q.p.tile.lid).map(({ c, r, p }) => (
-            <rect key={`${b.id}${c},${r}`} x={-0.5} y={-0.5} width={b.size + 1} height={b.size + 1} fill={colour(film, p.tile.ink ?? b.ink)} transform={`translate(${b.x} ${b.y}) ${spin(p, c, r, b.size)}`} />
+            <rect key={`${b.id}${c},${r}`} x={-0.2 / z} y={-0.2 / z} width={b.size + 0.4 / z} height={b.size + 0.4 / z} fill={colour(film, p.tile.ink ?? b.ink)} transform={`translate(${b.x} ${b.y}) ${spin(p, c, r, b.size)}`} />
           )))}
           {(film.words ?? []).map((w, i) => <Word key={i} film={film} w={w} f={f} />)}
           {children}

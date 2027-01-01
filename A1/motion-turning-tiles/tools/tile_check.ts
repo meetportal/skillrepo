@@ -16,7 +16,7 @@ const N = film.frames;
 const KNOWN: Record<string, string[]> = {
   film: "id frames face palette ground boards runs words camera rest_from scale tile_db roll_db bed sounds fx_db bed_db".split(" "),
   board: "id cols rows size x y ink paper bed width tiles does from until".split(" "),
-  act: "do at len step order from ease tuck bed sound cells by block seed goal rest loose to axis lean tries hold beats".split(" "),
+  act: "do at len step order from ease tuck bed sound cells by block seed goal rest loose to axis lean tries hold beats grow".split(" "),
   run: "id board from at speed r fill start go trail trailFrom tail count every long until turns sound".split(" "),
   words: "text board cell size fill at out in len outLen outBy align valign dx dy pad plate stuck lies wght track pairs face set last".split(" "),
   camera: "at v len curve".split(" "),
