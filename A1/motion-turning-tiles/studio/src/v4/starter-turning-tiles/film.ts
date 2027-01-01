@@ -36,11 +36,11 @@ export const film: Film = {
   words: [
     { text: "Wait.", board: "way", cell: [2, 7, 4, 1], size: 200, fill: "leaf", at: 30, out: 84 },
     { text: "Then pour.", board: "way", cell: [2, 2, 4, 1], size: 120, fill: "leaf", at: [88, 96], out: 144, valign: "b" },
-    { text: "Four minutes.", board: "fine", cell: [2, 11, 9, 2], size: 100, fill: "leaf", at: 236, in: "turn" },
+    { text: "Four minutes.", board: "fine", cell: [2, 11, 9, 2], size: 100, fill: "leaf", at: 223, in: "turn" },
   ],
   camera: [{ at: 0, v: [540, 1120, 1] }, { at: 72, v: [540, 960, 1], len: 30 }],
-  rest_from: 250,
+  rest_from: 238,
   scale: ["D3", "F3", "A3", "C4"],
   bed: [{ from: 0, to: 360, chord: ["D3", "A3", "E4"], db: -37, fade: 30 }],
-  sounds: [{ f: 238, s: "pluck", note: "D4", db: -24 }],
+  sounds: [{ f: 234, s: "pluck", note: "D4", db: -24 }],
 };

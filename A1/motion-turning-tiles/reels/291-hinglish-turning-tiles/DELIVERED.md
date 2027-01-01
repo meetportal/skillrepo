@@ -15,4 +15,4 @@ Weak:
 - With the sound off it is never said that white dots are the mail that matters.
 - The stuck tile as the bar of the A in JAM needs a moment.
 
-Own code beside the kit: none; everything is in `film.ts`. New in the kit: see ENGINE-ISSUES.md.
+Own code beside the kit: none; everything is in `film.ts`. What was new in the kit is part of it now.
