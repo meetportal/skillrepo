@@ -7,7 +7,7 @@ description: Make a flat, exact film (1080x1920, 30 fps, 18 to 28 s, or a scene 
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, word times, notes, sheets and code are.
 
-Examples: `reels/298-english-two-halves` (one sheet is two, two fates, and laid on the border they are one again)@B@. Starter: `studio/src/v4/starter-two-halves/` (two people, one blanket, 18 s). Kit: `studio/src/v4/kits/two-halves/`; every part on one sheet: `gallery.ts` (Commands), every item on it can be copied from `gallery-film.tsx`.
+Examples: `reels/298-english-two-halves` (one sheet is two, two fates, and laid on the border they are one again), `reels/299-hinglish-two-halves` (who asks for everything gets "mana."; the border creeps through it letter by letter until it says "bharosa"). Starter: `studio/src/v4/starter-two-halves/` (two people, one blanket, 18 s). Kit: `studio/src/v4/kits/two-halves/`; every part on one sheet: `gallery.ts` (Commands), every item on it can be copied from `gallery-film.tsx`.
 
 ## When to use, and when not
 
@@ -73,13 +73,15 @@ Use each once. The signature needs one of the first six.
 | One becomes two | same thing, twice | 16 | `side: "both"`, a `y: 260`, b `y: -260`, keys to the seats |
 | Two halves make one | nothing was different | 18, rest, 7 | the same back again, `x` -50 and 50, then `snap` |
 | Ground changes, thing stays | only where it stands | 30 to 36 | the same frame place in both halves: y minus seat; the border sweeps |
-| One difference in register | not quite the same | 0 or 12 | `side: "both"`, `b: { say: "..." }` |
+| One difference in register, or one place used again | not quite the same | 0 or 12 | `side: "both"`, `b: { say: "..." }` |
 | One falls, one does not notice | safe | 50 | item in `b` with `rot`, `leave`; a word in `a` that stands on the border |
 | The other answers in the same place | reply | 20 to 30 wait | `b: { say, in: { at } }` or `late` |
 | Word across | belongs to both | 11 to 14 | `side: "across"`, `in: { from: "border" }` |
 | Across, and not the same word | hot is not | 30 | `across` with `b: { say: "not" }`, the border rises through it |
 | Push | I want more | 16 to 24 | border key, `carry: 0`: the words of the other are covered |
 | Push and carry | both move on | 20 | border key with `carry: 1` |
+| One word eats another | no becomes yes | 8 a letter, rest 3 to 4 | two words of one size on one base line, `a` flush left, `b` flush right; border keys at `gapOf(say, style, left, n)`; the old word alone for 12 frames first |
+| Name cut between its parts | two things, one name | 26 | `across` and `x: gapOf("Mailinfra", style, 90, 4)` |
 | Hesitate | not sure, then yes | 46 | `...hesitate(at, { from, to })` |
 | Creep | a little every day | 14 a step | `...creep(at, { from, to, steps })` |
 | Knock | something landed there | 12 | `...knock(at, { from, px })` |
@@ -88,26 +90,27 @@ Use each once. The signature needs one of the first six.
 | Swallowed | gone, spam | 9 | a key that moves it past the border, or `out: { to: "border" }` |
 | Driven in by a word | that was the verdict | 12 | word `in: { from: "edge", curve: "leave" }`, thing `leave` one frame behind |
 | Handed over | now it is yours | 20 | `handOver({ kind: "disc", r: 120 }, { from, to, at })` |
+| Thrown over | take it, and back | 16 to 22 | `side: "across"`, disc, `keys: [...hop(at, { x, top, y })]` |
 | Mirror | as above, so below | any | `mirror: true` |
 | Steps back | you speak | 12 | `quiet: [{ at, a: 0.6 }]`; sparing, stillness is better |
 | Halves become one | agreed, over | 14 to 20 | `tones` with equal grounds, or the border leaves the frame |
 | Light goes out in one half | later, night | 40 to 66 | `tones: [{ at, len, b: { ground } }]` |
 
-Taken by the example films, do not repeat as a signature: the white sheet that is two and then one, "domain." under the sweeping border, a name cut by the border that sets it level (298)@BT@; the blanket pulled from side to side (starter). Taken palettes: pale blue and terracotta (298)@BP@; sand and cobalt (starter). From the references, never rebuild: athletes whose bodies run on across a middle line; a round handle dragged over a photograph; a search field that is asked and answers.
+Taken by the example films, do not repeat as a signature: the white sheet that is two and then one, "domain." under the sweeping border, a name that sets the leaning border level, an address on the sheet that gets the answer (298); a border that eats one word and leaves another, a disc that hangs from the border, a name split into its two halves (299); the blanket pulled from side to side (starter). Taken palettes: pale blue and terracotta (298); cream and maroon with saffron (299); sand and cobalt (starter). From the references, never rebuild: athletes whose bodies run on across a middle line; a round handle dragged over a photograph; a search field that is asked and answers.
 
 ## Six structures
 
 1. **Same, same, same, but.** Three equal beats in register, then one difference; the rest of the film explains it; in the end both are one (298).
 2. **Tug of war.** The border goes from one to the other, each time further, until a third sentence makes the fight needless (starter).
 3. **Question and answer.** A asks, B answers. The waits get longer. The last question is answered by the name.
-4. **The slow win.** One half is loud and large, the other creeps; nobody mentions it until it has the frame@BS@.
+4. **The slow win.** One half is loud and large, the other creeps; nobody mentions it until it has the frame (299).
 5. **Turned.** First upright, two people beside each other; a quarter turn, and one is above: now it is about the ground they stand on.
 6. **One half is silent.** Everything happens below. The upper half has one word and holds it to the end.
 
 ## Colour, type, sound
 
 - Choose the grounds first, as two rooms: pale and deep, warm and cool (chalk and slate blue, sand and cobalt, pale blue and terracotta). Ink of the pale one near black with its tint, of the deep one white or cream: 4.5 to 1, 3.8 for large words. The check prints both. An accent is `second` in one half only, or the object.
-- One heavy grotesque, lower case. In the kit: `instrument` (Instrument Sans, 400 to 700, also `wdth` 75 to 100 for long words), `funnel` (Funnel Display, 400 to 800, rounder), `madefor` (Wix Madefor Display, 400 to 800, wide). `track` -0.035 for key words, -0.018 under 130 px. Two faces only if the two halves are two people.
+- One heavy grotesque, lower case. In the kit: `instrument` (Instrument Sans, 400 to 700, also `wdth` 75 to 100 for long words), `funnel` (Funnel Display, 400 to 800, rounder), `madefor` (Wix Madefor Display, 400 to 800, wide). `track` -0.035 for key words, -0.018 under 130 px; `funnel` needs -0.008 always, its spurs touch. With tight letters give the words room: `space: 0.04`. Two faces only if the two halves are two people.
 - Another face: a variable woff2 and its licence into `studio/public/fonts`, then `.venv/bin/pip install -q uharfbuzz fonttools brotli`, `.venv/bin/python tools/type_outlines.py studio/public/fonts/<file>.woff2 --wght 400 800 --out studio/src/v4/kits/two-halves/<name>.json`, and in `film.ts` `import json from "../kits/two-halves/<name>.json"; import { addFace } from "../kits/two-halves/type"; addFace("<name>", json);`, then `font: "<name>"`.
 - Look at each word across the border at full size: a border through the middle of a bar (e, t, f) makes a hairline. Move it 4 to 8 px.
 - Sound: each half has its own note, a fifth apart; together they are a chord, kept for the joining. Border: `slide` while it moves, `press` or `thud` where it stops. `drag` when it is pulled against will. Words `tap`, -28. Joining `click` and `pluck`. Others: `tick key deep glass pop air draw stretch rim tom hat peel pin`. Bed -36 to -39, silent for the joke. Without a voice put the border moves on a pulse of 20 or 30 frames.
@@ -182,12 +185,12 @@ Pixels, y down. `a` is above a level border and left of an upright one. The list
 - **a**, **b**: the list of differences; any of these, also whole `keys`, `in`, `out`, `show`. What is not named is the same. `late: 12` b does all of it 12 frames later. `mirror: true` b is mirrored at the border, letters stay readable.
 - **in**, **out**: `{ at, len, from or to, curve }`; ways `border` (default), `edge` (away from the border), `left right top bottom` (wiped open from there), `cut`. Lengths 12 and 10. `beats: [f, f, f]`: one frame a word; `in: { from: "left", len: 9 }` then says only how, without `at`. Without `in` a thing is there from frame 0 or from `show`.
 - **keys**: `[{ at, len, curve, x y rot s w h r line round, tone }]`, only what changes. Later keys take over from where the thing is.
-- **border keys**: `{ at, len, curve, x, y, angle, lean, apart, carry }`. `carry` 0 (default of x, y): the seats stay, things are covered and uncovered. 1: contents go along (default of `angle`). `lean`: degrees on top, contents stay. `lean: -16` on `border` itself and a first key `{ at: -2, len: 20, curve: "soft", lean: 0 }` is the slanting first frame. Level borders move by `y`, upright ones by `x`. Whole numbers at rest.
+- **border keys**: `{ at, len, curve, x, y, angle, lean, apart, carry }`. `carry` 0 (default of x, y): the seats stay, things are covered and uncovered. 1: contents go along (default of `angle`; with `carry: 0` on a quarter turn the seats never move and the whole film can be placed from the same two). `lean`: degrees on top, contents stay. `lean: -16` on `border` itself and a first key `{ at: -2, len: 20, curve: "soft", lean: 0 }` is the slanting first frame. Level borders move by `y`, upright ones by `x`. Whole numbers at rest.
 - **tones**: `[{ at, len, a: { ground, ink }, b: { ... } }]`. **quiet**: `[{ at, len, a: 0.6 }]`, back with `a: 0`.
 - **live**: `(f, now) => ({ y: now.y + 6 * Math.sin(f / 20) })` on an item or the border.
 - **Curves**: `glide soft hand leave snap heavy even cut`.
 
-Ready border moves, spread into `keys`: `hesitate(at, { from, to, axis, wait, carry })`, `knock(at, { from, px, axis })`, `tip(at, { by, len, wait })`, `creep(at, { from, to, steps, every, len, axis, carry })`; `axis: "x"` for an upright border. For measuring: `fit(say, width, max, style)`, `widthOf(say, style)` from `type.ts`, style `{ font, wght, track, size }` must be the one of the word; `borderAt(film, f)` (its `.seats.a` is the seat), `shareOfA(film, f)`. `<Halves film={film} f={f} />` draws it.
+Ready border moves, spread into `keys`: `hesitate(at, { from, to, axis, wait, carry })`, `knock(at, { from, px, axis })`, `tip(at, { by, len, wait })`, `creep(at, { from, to, steps, every, len, axis, carry })`; `axis: "x"` for an upright border. `hop(at, { x, top, y, len })` goes into the `keys` of a thing. For measuring: `fit(say, width, max, style)`, `widthOf(say, style)`, `gapOf(say, style, left, n)` (border between letter n and the next of a word flush left at `left`) from `type.ts`, style `{ font, wght, track, size }` must be the one of the word; `borderAt(film, f)` (its `.seats.a` is the seat), `shareOfA(film, f)`. `<Halves film={film} f={f} />` draws it.
 
 ## Checks and traps
 
@@ -195,6 +198,7 @@ Ready border moves, spread into `keys`: `hesitate(at, { from, to, axis, wait, ca
 - **"can never be read"**: the word lies over the border, over another word of the same ink, or its `show` begins when the border has not yet uncovered it. Things that were only covered come back when the border goes back: give them `out` or `show`.
 - **"both halves say something new at once"**: 9 frames between two different new words at least; 20 is better.
 - **A word crosses another on its way out of the border**: a thing next to the border is in the way. Use `edge` or a wipe for the second one, or let the first leave.
+- **Swapping one word in a line**: wipe it `top` out and `bottom` in; out of the border it would cross the line between.
 - **The border stops in the middle of a word** of one half: cover it all or not at all, or make it `across`.
 - **Half a sentence in each colour** ("your company / domain.") looks like a mistake when it rests: sweep through.
 - **The rest of the frame is empty** after a push: that is right for 20 frames, then something must use the room.

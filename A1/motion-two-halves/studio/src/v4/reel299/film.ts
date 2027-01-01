@@ -1,5 +1,5 @@
-import { Film, Item, handOver, knock } from "../kits/two-halves/film";
-import { fit, layout, startX, widthOf } from "../kits/two-halves/type";
+import { Film, Item, handOver, hop, knock } from "../kits/two-halves/film";
+import { fit, gapOf, widthOf } from "../kits/two-halves/type";
 
 // Do grahak. Word starts come from the waveform (tools/voice_onsets.py).
 const T = {
@@ -19,15 +19,13 @@ const R = 400, SUN = [C, 785 + R] as const, LOW = 1780;  // the whole lot: one d
 const LOT = fit("udhaar.", 610, 300, face);
 // trust: where the border stands between the letters
 const TRUST = fit("bharosa", M, 400, face), TRUSTY = 890;
-const gapOf = (say: string, size: number, left: number, n: number) => { const l = layout(say, { ...face, size }), g = l.glyphs; return Math.round(left + startX(l, 0, "l") + (g[n - 1]!.x1 + g[n]!.x0) / 2); };
-const gap = (n: number) => gapOf("bharosa", TRUST, L, n);
+const gap = (n: number) => gapOf("bharosa", { ...face, size: TRUST }, L, n);
 const TRIPS = 430, TRIP = 17, back = (n: number) => TRIPS + n * TRIP + 15;   // three times there and back: every day
 const STRIP = gap(1), ROOM = STRIP + 80, WIDE = L + M - ROOM;
 const DAYS = [T.days, 510, 521, 532, 544];
 // the name: the border stands between Mail and infra
-const NAME = fit("Mailinfra", M, 400, face), NL = L, CUT = gapOf("Mailinfra", NAME, NL, 4), IN = CUT + 54, OFFER = Math.min(fit("start", CUT - 50 - NL, 200, face), fit("tab, jab", L + M - IN, 200, face), 122);
+const NAME = fit("Mailinfra", M, 400, face), NL = L, CUT = gapOf("Mailinfra", { ...face, size: NAME }, NL, 4), IN = CUT + 54, OFFER = Math.min(fit("start", CUT - 50 - NL, 200, face), fit("tab, jab", L + M - IN, 200, face), 122);
 const COIN = 140, COINY = 1560, LEFT = CUT / 2, RIGHT = (CUT + 1080) / 2;
-const hop = (at: number, to: number, top: number, y: number, len = 18) => [{ at, len, curve: "even" as const, x: to }, { at, len: len / 2, curve: "soft" as const, y: top }, { at: at + len / 2, len: len / 2, curve: "leave" as const, y }];
 const lot = (first: string, second: string, at: number, two: number, end: number, drop: number): Item => ({ side: "a", kind: "word", say: `${first}\n${second}`, x: 0, y: a(1132), size: LOT, lead: 0.92, beats: [at, two], in: { at, from: "bottom", len: 9 }, show: [0, end], keys: [{ at: drop, len: 14, curve: "leave", y: a(1132) + LOW - SUN[1] }] });
 
 export const film: Film = {
@@ -61,7 +59,7 @@ export const film: Film = {
         { at: 556, len: 20, curve: "hand", y: 1450 },                 // now it is his
         { at: 599, len: 21, curve: "glide", x: L + M - 110, r: 110 }, { at: 599, len: 17, curve: "glide", y: 625 }, { at: 616, len: 7, curve: "leave", y: 785 - 110 },
         { at: T.name - 9, len: 26, curve: "hand", x: LEFT, y: COINY, r: COIN },
-        ...hop(T.cross, RIGHT, COINY - 70, COINY, 22),
+        ...hop(T.cross, { x: RIGHT, top: COINY - 70, y: COINY, len: 22 }),
       ],
     },
     // one customer
@@ -77,7 +75,7 @@ export const film: Film = {
     { side: "b", kind: "word", say: "samajhdaar\ngrahak?", align: "l", x: x(L), y: b(690), size: fit("samajhdaar", M, 300, face), lead: 1.05, keys: [{ at: T.turn + 9, len: 21, curve: "hand", x: x(ROOM), s: WIDE / M }], beats: [T.who - 2, T.whoTwo - 2], in: { at: T.who, from: "bottom", len: 10 }, out: { at: T.domains - 12, len: 8, to: "top" } },
     { side: "a", kind: "word", say: "alag domains", x: x(STRIP / 2 + 58), y: a(775), rot: -90, size: fit("alag domains", 960, 200, face), beats: [T.alag - 2, T.domains - 2], in: { at: T.alag, from: "left", len: 12 }, out: { at: 473, len: 9, to: "left" } },
     { side: "b", kind: "word", say: "roz\nthoda", align: "l", x: x(ROOM), y: b(640), size: fit("thoda", WIDE, 400, face), lead: 0.9, beats: [T.roz - 2, T.thoda - 2], in: { at: T.roz, from: "bottom", len: 10 }, out: { at: 472, len: 8, to: "top" } },
-    handOver({ kind: "disc", r: 80, tone: SAFFRON, set: true, show: [TRIPS, 482] }, { from: [600, 1840], to: [600, 1840], at: TRIPS, len: 1, keys: [0, 1, 2].flatMap((n) => [...hop(TRIPS + n * TRIP, STRIP / 2, 1370 + n * 50, 1440 + n * 90, 8), ...hop(TRIPS + n * TRIP + 10, 600, 1380 + n * 20, 1840 - n * 90, 7)]) }),
+    handOver({ kind: "disc", r: 80, tone: SAFFRON, set: true, show: [TRIPS, 482] }, { from: [600, 1840], to: [600, 1840], at: TRIPS, len: 1, keys: [0, 1, 2].flatMap((n) => [...hop(TRIPS + n * TRIP, { x: STRIP / 2, top: 1370 + n * 50, y: 1440 + n * 90, len: 8 }), ...hop(TRIPS + n * TRIP + 10, { x: 600, top: 1380 + n * 20, y: 1840 - n * 90, len: 7 })]) }),
     // trust
     { side: "b", kind: "word", say: "mana.", align: "r", x: x(L + M), y: b(TRUSTY), size: TRUST, set: true, in: { at: 482, from: "bottom", len: 7 }, show: [0, 575] },
     { side: "a", kind: "word", say: "bharosa", align: "l", x: x(L), y: a(TRUSTY), size: TRUST, last: 560, in: { at: T.days - 4, from: "bottom", len: 8 }, out: { at: 590, len: 9, to: "left" } },

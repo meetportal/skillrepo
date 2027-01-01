@@ -1,5 +1,5 @@
 import { AbsoluteFill } from "remotion";
-import { Border, Film, Halves, Item, creep, fit, handOver, hesitate, knock, tip } from ".";
+import { Border, Film, Halves, Item, creep, fit, gapOf, handOver, hesitate, hop, knock, tip } from ".";
 
 const look: Film["look"] = { a: { ground: "#F2D7A2", ink: "#1E2A5A", second: "#C8481F" }, b: { ground: "#3350C4", ink: "#FFF6E4", second: "#FFC857" }, sheet: { paper: "#FFFFFF", ink: "#1E2A5A" }, font: "madefor", wght: 800, track: -0.04 };
 const page = (cap: string, border: Border, items: Item[], more: Partial<Film> = {}): Film => ({ id: "gallery", frames: 60, look, border, items: [...items, { side: "over", kind: "word", say: cap, x: 540, y: 1800, size: 76, tone: "#FFFFFF" }], rest_from: 0, bed: [], sounds: [], ...more });
@@ -26,7 +26,12 @@ export const PAGES: Film[] = [
   page("words by beats", level, [{ side: "a", kind: "word", say: "one by one", x: 0, y: 40, size: fit("one by one", 860, 300, { font: "madefor", wght: 800, track: -0.04 }), beats: [2, 12, 30], in: { at: 2, from: "border" } }]),
   page("ring, box, second", level, [{ side: "both", kind: "ring", x: -230, y: 0, r: 150, line: 44 }, { side: "both", kind: "box", x: 230, y: 0, w: 300, h: 300, round: 40, tone: "second" }]),
   page("turns with the border", { angle: 24 }, [{ side: "both", kind: "word", say: "lean", x: 0, y: 70, size: 280, turns: true }]),
+  page("gapOf: between letters", { angle: 90, x: gapOf("together", { font: "madefor", wght: 800, track: -0.04, size: fit("together", 900, 400, { font: "madefor", wght: 800, track: -0.04 }) }, 90, 2) }, [{ side: "across", kind: "word", say: "together", align: "l", x: 90, y: 840, size: fit("together", 900, 400, { font: "madefor", wght: 800, track: -0.04 }) }]),
+  page("hop", { angle: 90 }, [{ side: "across", kind: "disc", x: 260, y: 1100, r: 110, keys: hop(8, { x: 820, top: 700, y: 1100, len: 24 }) }]),
+  page("one word eats another", { angle: 90, x: 430 }, [{ side: "a", kind: "word", say: "maybe", x: 270, y: 60, size: 260 }, { side: "b", kind: "word", say: "never", x: -270, y: 60, size: 260 }]),
+  page("lean: the contents stay", { y: 785, lean: -14 }, [{ side: "both", kind: "word", say: "level", x: 0, y: 70, size: 240 }]),
+  page("sheet, align l, tag", level, [{ side: "both", kind: "sheet", say: "Hello.", align: "l", x: 0, y: 0, w: 900, h: 230, size: 180 }, { side: "both", kind: "sheet", say: "no", x: 300, y: 0, w: 170, h: 100, size: 64, tone: "ground", write: "ink" }]),
 ];
 export const Gallery: React.FC = () => (
-  <AbsoluteFill style={{ background: "#16181d" }}>{PAGES.map((p, i) => <div key={i} style={{ position: "absolute", left: 6 + (i % 5) * 214, top: 20 + Math.floor(i / 5) * 440, width: 1080, height: 1920, transform: "scale(0.195)", transformOrigin: "0 0", overflow: "hidden" }}><Halves film={p} f={20} /></div>)}</AbsoluteFill>
+  <AbsoluteFill style={{ background: "#16181d" }}>{PAGES.map((p, i) => <div key={i} style={{ position: "absolute", left: 6 + (i % 5) * 214, top: 8 + Math.floor(i / 5) * 380, width: 1080, height: 1920, transform: "scale(0.195)", transformOrigin: "0 0", overflow: "hidden" }}><Halves film={p} f={20} /></div>)}</AbsoluteFill>
 );

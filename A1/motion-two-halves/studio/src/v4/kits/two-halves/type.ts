@@ -84,5 +84,7 @@ export const startX = (l: Line, x: number, align: "c" | "l" | "r" = "c", hang = 
 
 /** The ink width of a line. A centred word ends at x + widthOf / 2, a left one at x + widthOf. */
 export const widthOf = (text: string, s: Style) => { const l = layout(text, s); return l.x1 - l.x0; };
+/** Where a border stands exactly between letter n and n + 1 (from 1) of a word that is set flush left at `left`: gapOf("Mailinfra", style, 90, 4) lies between Mail and infra. Whole pixels. */
+export const gapOf = (text: string, s: Style, left: number, n: number) => { const l = layout(text, s), p = l.glyphs[n - 1], q = l.glyphs[n]; if (!p || !q) throw new Error(`gapOf: "${text}" has no gap after letter ${n}`); return Math.round(left + startX(l, 0, "l") + (p.x1 + q.x0) / 2); };
 /** The size at which a line is exactly `width` pixels of ink wide, at most `max`. */
 export const fit = (text: string, width: number, max = 600, s: Omit<Style, "size"> = {}) => { const l = layout(text, { ...s, size: 100 }); return Math.min(max, (100 * width) / (l.x1 - l.x0)); };

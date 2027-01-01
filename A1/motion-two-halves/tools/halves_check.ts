@@ -104,7 +104,7 @@ const told = new Set<string>();
 news.forEach((p, i) => { const q = news.slice(i + 1).find((r) => r.half !== p.half && r.what !== p.what); if (q && q.f - p.f < 9) { const k = p.what + q.what; if (!told.has(k)) { told.add(k); fault.push(`both halves say something new at once: "${p.what}" (${p.half}) at ${p.f}, "${q.what}" (${q.half}) at ${q.f}. Nobody reads two halves together: 9 frames between them at least, or one of them quiet`); } } });
 const diff = film.items.filter((i) => (i.side === "both" || i.side === "across") && (i.a || i.b || i.late));
 console.log("differences between the halves: " + (diff.map((i) => `${name(i)}: ${[...(i.a ? Object.keys(i.a).map((k) => "a." + k) : []), ...(i.b ? Object.keys(i.b).map((k) => "b." + k) : []), ...(i.late ? [`late ${i.late}`] : [])].join(" ")}`).join("; ") || "none"));
-if (!film.items.some((i) => i.side === "both")) note.push('nothing stands in both halves: register (side "both") is what makes the one difference jump out');
+if (!film.items.some((i) => i.side === "both")) note.push('nothing has side "both": register is what makes the one difference jump out. Fine when one place is used again and again instead (the same line, one word changed)');
 
 // words of one half that run into each other, letters over letters
 const ran = new Set<string>();
