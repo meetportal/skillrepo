@@ -361,12 +361,14 @@ export const tracks = (film: Film): Track[] => {
       const was = q.cur, before = onWay(was.kind, was.a, was.b, q.u, s), t0 = (flip.a.turn * Math.PI) / 2, share = q.u / wayLength(was.kind, was.a, was.b, s), v = q.v;
       const spot = (p: { x: number; y: number }, t: number): [number, number] => [(p.x - s / 2) * Math.cos(t) - (p.y - s / 2) * Math.sin(t), (p.x - s / 2) * Math.sin(t) + (p.y - s / 2) * Math.cos(t)];
       const side = mod(was.a + flip.a.turn);
-      if (!enter(q, hc, hr, side, f)) throw new Error(`run "${run.id}": tile ${hc},${hr} is turned over at ${flip.at} with the runner in it, and its back (${flip.b.kind}${flip.b.turn}) is not open at ${SIDES[side]}`);
+      // a back without a way at that side: it stays where it stands, on top of the new face
+      if (enter(q, hc, hr, side, f)) {
       q.u = share * q.L; q.v = v;
       const now = spot(onWay(q.cur.kind, q.cur.a, q.cur.b, q.u, s), (flip.b.turn * Math.PI) / 2), old = spot(before, t0);
       q.cur.slip = [old[0] - now[0], old[1] - now[1]];
       q.cur.u.push(q.u);
       continue;
+      }
     }
     const still = settled(here);
     const T = seenAs(here), exit = mod(q.cur.b + T.turn);
@@ -410,6 +412,8 @@ export const tracks = (film: Film): Track[] => {
 /** Where a runner is, in px of the world, or null. */
 export const runnerAt = (film: Film, t: Track, f: number) => {
   if (f < t.at || f >= (t.run.until ?? Infinity) || f >= t.end) return null;
+  const home = boardOf(film, t.run.board);
+  if (f < (home.from ?? -Infinity) || f >= (home.until ?? Infinity)) return null;
   const v = t.visits.find((q) => f >= q.f0 && f < q.f1);
   if (!v) return null;
   const b = boardOf(film, t.run.board), i = clamp(f - v.f0, 0, v.u.length - 1), lo = Math.floor(i);
