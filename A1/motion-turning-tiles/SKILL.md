@@ -140,7 +140,7 @@ cd studio
 bun ../tools/tile_check.ts src/v4/reel<NN>/film.ts           # names, values, open ends, passages of the runner, when each text can be read; writes reels/<id>/film.json. --quiet: only faults
 SCALE=0.5 node stills.mjs src/v4/reel<NN>/entry.ts <Comp> /tmp/s 0,30,60,90
 cd ..
-.venv/bin/python tools/flow_check.py reels/<id>/film.json [film.mp4] [--scene]      # reading time, digits, safe area, ending; --scene for ten seconds or less: allows a short film, wants the last third of it at rest (full films: 75 frames after the last information)
+.venv/bin/python tools/flow_check.py reels/<id>/film.json [film.mp4] [--scene]      # reading time, digits, safe area, ending; --scene for about ten seconds (the starter has twelve): allows a short film, wants the last third of it at rest (full films: 75 frames after the last information)
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<NN>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft        # out/v4/<NN>_draft.mp4, half size, no sound
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>              # out/v4/final/, with sound, two copies
