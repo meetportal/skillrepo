@@ -2,14 +2,14 @@ import { registerRoot } from "remotion";
 import { createElement } from "react";
 import { useCurrentFrame } from "remotion";
 import { single } from "../../single";
-import { Body, Film, SliceFilm, bar, disc, fan, fit, frame, pill, poly, rect, ring, row, strips, trade, zigzag } from ".";
+import { Body, Film, SliceFilm, bar, disc, fan, fit, frame, pill, poly, rect, ring, row, slab, strips, trade, zigzag } from ".";
 
 /** Every part that the starter does not show, one picture each 40 frames. Stills at 20 + 40 n. */
 const size = (w: string) => fit(w, 860);
 const show = (n: number, ...b: Body[]): Body[] => b.map((q) => ({ in: n * 40, out: n * 40 + 40, set: true, ...q, moves: q.moves?.map((m) => ({ ...m, at: n * 40 + m.at })) }));
 const t = trade({ at: 200, n: 2, ats: [200, 226] });
 export const film: Film = {
-  id: "gallery-clean-slice", frames: 560, look: { ground: "#E9E2D2", ink: "#22303A", signal: "#D2472E", angle: -12 }, rest_from: 480, auto: false,
+  id: "gallery-clean-slice", frames: 600, look: { ground: "#E9E2D2", ink: "#22303A", signal: "#D2472E", angle: -12 }, rest_from: 480, auto: false,
   bodies: [
     ...show(0, { id: "steep", word: "MILK", size: size("MILK"), cuts: [{ angle: 90, at: 0.36 }, { angle: 90, at: 0.7 }], moves: [{ at: 4, along: [-120, 60, -40] }] }),
     ...show(1, { id: "steepgap", word: "open", size: size("open"), cuts: [{ angle: 78 }], moves: [{ at: 4, apart: 170 }] }, { id: "in1", word: "not yet", size: 72, run: true, gap: ["steepgap", 0], ink: "signal" }),
@@ -25,7 +25,8 @@ export const film: Film = {
     ...show(11, { id: "jam", word: "stuck", size: size("stuck"), cuts: [{}], start: { along: [220, -220] }, moves: [{ at: 0, len: 18, curve: "jam", along: [50, -50] }, { at: 18, len: 20, do: "strain", by: 4 }], blade: { ink: "signal" } }),
     ...show(12, { id: "blade", word: "swift", size: size("swift"), cuts: [{}], blade: { ink: "signal", over: 120, w: 10 }, moves: [{ at: 14, len: 10, do: "cut", back: true }] }),
     ...show(13, { id: "cam", word: "two lines\nof type", size: 150, tints: { f: "signal" }, cuts: [{ at: 0.5 }], moves: [{ at: 2, along: [30, -30] }] }),
+    ...show(14, { id: "drop", form: slab(1300), cuts: [{ angle: -70, at: 0.55 }], start: { along: -2000 }, moves: [{ at: 0, len: 16, curve: "fall", along: [0, -120], lands: "thud" }] }, { id: "far", word: "so far", size: 190, y: 800, ink: "ground", follow: "drop" }),
   ],
-  camera: [{ at: 0, v: [540, 960, 1] }, { at: 524, len: 12, v: [540, 960, 1.15, -12] }],
+  camera: [{ at: 0, v: [540, 960, 1] }, { at: 524, len: 12, v: [540, 960, 1.15, -12] }, { at: 560, len: 0, curve: "cut", v: [540, 960, 1] }],
 };
 registerRoot(single("CleanSliceGallery", (() => createElement(SliceFilm, { film, f: useCurrentFrame() })) as never, film.frames));

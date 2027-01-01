@@ -1,6 +1,6 @@
 {
  "id": "gallery-clean-slice",
- "frames": 560,
+ "frames": 600,
  "rest_from": 480,
  "grounds": [
   [
@@ -34,6 +34,20 @@
     699,
     1056,
     961
+   ],
+   "set": true
+  },
+  {
+   "id": "in1",
+   "say": "not yet",
+   "in": 46,
+   "out": 80,
+   "size": 100,
+   "box": [
+    473,
+    600,
+    603,
+    922
    ],
    "set": true
   },

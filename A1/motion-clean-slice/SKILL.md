@@ -7,7 +7,7 @@ description: Make a bold, exact brand film (1080x1920, 30 fps, 18 to 28 s, or on
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, word times, notes, sheets and code are.
 
-Examples: `reels/284-english-clean-slice` (suspects are cut open and are clean; the picture itself is cut and one domain holds too much). Starter: `studio/src/v4/starter-clean-slice/` (an orchard shop, 18 s). All other parts, one picture each: `studio/src/v4/kits/clean-slice/gallery.ts` (Commands).
+Examples: `reels/284-english-clean-slice` (suspects are cut open and are clean; the picture itself is cut and one domain holds too much; lying cut, parts shift), `reels/285-hinglish-clean-slice` (everything at once: one half sticks; in strips everything arrives; standing cut, parts drop). Starter: `studio/src/v4/starter-clean-slice/` (an orchard shop, 18 s). All other parts, one picture each: `studio/src/v4/kits/clean-slice/gallery.ts` (Commands).
 
 ## When to use, and when not
 
@@ -18,7 +18,7 @@ Examples: `reels/284-english-clean-slice` (suspects are cut open and are clean; 
 ## The look, as rules
 
 1. **One very heavy face, one ground, one dark ink, one signal colour.** The signal has one job in the whole film (in 284: it is only ever *inside*).
-2. **One cut angle per film**, -7 to -16 or 7 to 16 degrees; level (0) looks like a fault of the screen. Upright cuts are the only second angle.
+2. **One cut angle per film**, -7 to -16 or 7 to 16 degrees; level (0) looks like a fault of the screen. Or a standing cut, 65 to 75 or -65 to -75: then the parts *fall* along it, and weight, depth and "how far has it come" are free. Upright (90) is the only second angle.
 3. **Two to four strips, six at most.** Two halves are the strongest picture. Use more strips once.
 4. **Out of line means something is wrong. In line means it is right.** Never offset a word for decoration. At rest a word is whole or is broken on purpose.
 5. **The cut is a hair of ground** (`kerf` 6), and it is gone when the parts meet.
@@ -84,7 +84,10 @@ Use each once; the click may come back.
 | Zigzag | quarrel, noise | 8 | `along: zigzag(4, 46)` |
 | Jam | stuck | 14 to 20 | `curve: "jam"`, target = where it is stuck |
 | Blow | come on | 9 | `do: "hit", part: 0, by: 16`, 30 to 40 on a word over 300 high |
-| A slab lands on what was said | enough | 12 to 16 | `form: bar(1400, 420)` with `start: { y: -400 }`, `curve: "fall"`, `lands: "thud"` |
+| A ground comes down on what was said, and pushes it | all at once | 12 to 16 | `form: slab(1100)`, standing cut, `start: { along: -2000 }`, `curve: "fall"`, `lands: "thud"` |
+| Hit: whole for two frames, springs back | so nearly | 22 | `do: "hit"`, `by` = the distance it is out of line |
+| Strips as steps | a little every day | 8 to 12 each | `slab` with three standing cuts, `part: k, along` one after the other |
+| Something slides down the open cut | it comes by itself | 30 | text with `gap`, `run: true`, moves with `x` |
 | Strain | about to burst | 20 to 34 | `do: "strain", by: 3` |
 | Two words out of one | goes its own way | 14 | `cuts: [{ after: "or" }]`, `dy: [-170, 170]`, `part: 1, ink: "signal"` |
 | The picture itself is cut | bigger than we thought | 11 to 20 | `form: frame()` with `cuts`, the next ground under it |
@@ -93,12 +96,12 @@ Use each once; the click may come back.
 | Two halves, two inks | one of them came back | | `inks: ["ink", "signal"]` |
 | Sliced form | bread, moon, coin, field | 10 | `form: disc(380)`, `cuts: strips(4)` |
 
-Taken by the example films, do not repeat as a signature: a stack of tasks that forces a word apart, a name across grey and orange, shoved and clicked true on the last word; a task that travels in one orange band from one word to the next, "stopped." in the place of a missing half (284). Taken palettes: pale grey, charcoal, orange (284); warm cream, wine red, green (starter). From the references, never rebuild: white capitals on black in level strips with bars between them; a menu whose words are struck and shifted under a pointer; slanted neon letters with flying splinters.
+Taken by the example films, do not repeat as a signature: a stack of tasks that forces a word apart, a name across grey and orange, shoved and clicked true on the last word; a task that travels in one orange band from one word to the next, "stopped." in the place of a missing half (284); a slab whose right half sticks, a reply that slides down the open cut and lies down, strips as steps under the offer (285). Taken palettes: pale grey, charcoal, orange (284); turquoise, cream, dark brown (285); warm cream, wine red, green (starter). From the references, never rebuild: white capitals on black in level strips with bars between them; a menu whose words are struck and shifted under a pointer; slanted neon letters with flying splinters.
 
 ## Six structures
 
 1. **Investigation.** Cut open, clean, click; again, quicker; the third is not clean (284).
-2. **Stuck.** One word jams on its cut; push, blow, strain; then it is cut smaller and every part runs.
+2. **Stuck.** One word jams on its cut; push, blow, strain; then it is cut smaller and every part runs (285).
 3. **The missing half.** The film begins with half a word. All that follows looks for the other half.
 4. **Share.** One form is cut for two, for four, for eight; each time another word stands beside it.
 5. **Almost.** Everything is right but for 30 px. Nobody says so. In the last second it clicks.
@@ -134,7 +137,7 @@ python3 -m venv .venv && .venv/bin/pip install -q numpy scipy pillow
 export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1)   # again in every new shell; empty: Remotion fetches its own
 
 # all parts that the starter does not show
-(cd studio && SCALE=0.3 node stills.mjs src/v4/kits/clean-slice/gallery.ts CleanSliceGallery /tmp/g 20,60,100,140,180,220,260,300,340,380,412,460,497,540)
+(cd studio && SCALE=0.3 node stills.mjs src/v4/kits/clean-slice/gallery.ts CleanSliceGallery /tmp/g 20,60,100,140,180,220,260,300,340,380,412,460,497,540,580)
 # new film: a copy of the starter; <NN> is a number of two or three digits, the same everywhere
 .venv/bin/python tools/new_reel.py --from clean-slice --id <NN>-english-<slug> --comp <Comp>
 cd studio
@@ -187,7 +190,7 @@ World pixels, y down; the first picture is 0 to 1080 by 0 to 1920. The list is t
 - **Curves**: `soft glide hand fall even cut click jam`.
 
 **camera**: `v: [x, y, zoom, angle]`, world point in the middle; the angle given is brought level, so `-12` lays a cut of -12 flat.
-**Forms**: `rect(w, h)` `bar(w, h)` `frame()` the whole picture, larger than the screen `disc(r)` `ring(r, w)` `pill(w, h)` `poly([0, 0], [400, 0], [200, 380])` `row(rect(90, 220), 6, 50)`; a cut counts `at` from their own height. `poly` takes corners only and is centred on its box; a round form of your own is 30 corners or more. One form in two colours: `{ form: disc(300), cuts: [{ at: 0.5 }], inks: ["ink", "signal"] }`.
+**Forms**: `rect(w, h)` `bar(w, h)` `frame()` the whole picture, larger than the screen, `slab(1100)` a ground from above with a level lower edge at y 1100 (body at 960), `disc(r)` `ring(r, w)` `pill(w, h)` `poly([0, 0], [400, 0], [200, 380])` `row(rect(90, 220), 6, 50)`; a cut counts `at` from their own height. `poly` takes corners only and is centred on its box; a round form of your own is 30 corners or more. One form in two colours: `{ form: disc(300), cuts: [{ at: 0.5 }], inks: ["ink", "signal"] }`.
 **Trade**: `const t = trade({ at: 60, n: 2, len: 12, step: 3 })`, then `{ id: "a", ..., cuts: [{}], ...t.out }` and `{ id: "b", ..., cuts: [{}], ...t.in }` with the same `size`, `y` and cuts. Body a has its own moves too: `moves: [..., ...t.out.moves!]` after the spread.
 Others: `fit("word", 900, "franklin")`, `widthOf("word", 300)`, `gapAt(film, "box", 0, f)` middle and width of a gap, `stateOf(film, "box", f)`, `<SliceFilm film={film} f={f}>` with children above it in screen px.
 
@@ -205,7 +208,8 @@ Others: `fit("word", 900, "franklin")`, `widthOf("word", 300)`, `gapAt(film, "bo
 - **The opened word runs into its label**: each side gives way by half of `apart`. Keep the label half of `apart` plus 50 px above the capitals, or let it ride: `with: ["copy", 0]`.
 - **Word and label start at the same moment**: the label first, 6 to 10 frames.
 - **Three cuts that open the same way** are a list, not a film: open, shove, divide.
-- Steep cuts through letters leave strokes without a name; use them between letters or for short capitals.
+- Steep cuts through letters leave strokes without a name; use them between letters, for short capitals, or offset the halves by 0.3 of the size at most. Two whole letters on each side ("dom | ain") can be read up to 0.65.
+- **A jam reads as a jam only if something else got through**: let one part arrive where both should be.
 - "the last frames are frozen": a slow camera over the whole rest (zoom 1 to 1.018, `curve: "even"`), or the click within the last 20 frames.
 
 ## Other subjects
