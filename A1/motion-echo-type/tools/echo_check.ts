@@ -73,7 +73,7 @@ for (let f = 0; f < film.frames; f++) {
   for (const s of film.stacks) {
     const rows = rowsOf(film, s, f), want = readRows(s), whole = rows.filter((r) => r.open > 0.95);
     for (const r of rows) {
-      if (r.ink === "accent" && r.h * r.sy * z > 30) accents.add(`${s.id} row ${r.row}`);
+      if (r.ink === "accent" && r.h * r.sy * z > 30 && scr(r.box)[3]! > 0 && scr(r.box)[1]! < 1920) accents.add(`${s.id} row ${r.row}`);
       if (r.outline && Math.min(r.outline, r.h * r.sy * 0.16) * z < 2.4 && whole.includes(r) && s.outline) say1(note, s.id + "thin", `stack "${s.id}", frame ${f}: outline rows are under 3 px where they are squeezed; use fewer rows, less squeeze or solid rows`);
     }
     if (!s.across && s.read !== false && z === 1) for (const r of whole) if (!r.rot && r.sy > 0.55 && r.h > 60) { const [x0, , x1] = scr(r.box); if (x1! - x0! > 944 && x0! > -60 && x1! < 1140 && count(s.id + r.row + r.o.say) > 12) say1(note, s.id + r.o.say + "wide", `"${r.o.say}" (stack "${s.id}") is ${x1! - x0!} px wide at frame ${f}, the reading zone has 940; set the size from the widest word: size: sizeFor("${r.o.say}", 940)`); }
