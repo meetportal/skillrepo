@@ -45,12 +45,14 @@ const paintCard = (c: CanvasRenderingContext2D, b: Built, made: Built["cards"][n
   const rim = outline(p, seed), near = back ? thick : 0, far = thick - near, top = rim.map(([u, v]) => m(u, v, near));
   const xs = top.map((q) => q[0]), ys = top.map((q) => q[1]); if (Math.max(...xs) < -160 || Math.min(...xs) > 1240 || Math.max(...ys) < -260 || Math.min(...ys) > 2080) return;
   const side = sideOf(made, back, f, look), tired = p.wear * 0.16, base = tint(side.color, look.ink, tired * 0.55), dark = tint(base, tint(look.ink, "#000000", 0.2), 0.3);
+  // what shrinks to a point loses its line and its shadow on the way
+  const small = clamp(p.s * 2);
   // shadow: the outline thrown on what lies below, softer and paler with the height
   const over = p.h + Math.abs(Math.sin((p.turn * Math.PI) / 180)) * p.w * 0.25 + (p.bend + p.curl) * 0.25, sm = mapping(p, film, cam, true);
   // (drawn far outside the picture, only its blur falls into it: much quicker than a filter over the whole canvas)
-  c.save(); c.shadowColor = rgba(look.shadow ?? tint(look.ground, "#000000", 0.72), 0.34 - 0.2 * clamp(over / 500)); c.shadowBlur = 2 * (5 + over * 0.075) * Q * cam[2]; c.shadowOffsetX = 6000 * Q; c.fillStyle = "#000"; c.beginPath(); trace(c, rim.map(([u, v]) => { const q = sm(u, v, far); return [q[0] - 6000, q[1]] as Pt; })); c.fill(); c.restore();
+  c.save(); c.shadowColor = rgba(look.shadow ?? tint(look.ground, "#000000", 0.72), (0.34 - 0.2 * clamp(over / 500)) * small * small); c.shadowBlur = 2 * (5 + over * 0.075) * Q * cam[2]; c.shadowOffsetX = 6000 * Q; c.fillStyle = "#000"; c.beginPath(); trace(c, rim.map(([u, v]) => { const q = sm(u, v, far); return [q[0] - 6000, q[1]] as Pt; })); c.fill(); c.restore();
   // a fine dark line all round keeps a card apart from one of the same colour under it
-  c.strokeStyle = look.line && isDark(side.color) ? look.line : rgba(tint(base, look.shadow ?? "#1A1008", 0.42), 0.8); c.lineWidth = 3; c.beginPath(); trace(c, top); c.stroke();
+  c.strokeStyle = look.line && isDark(side.color) ? look.line : rgba(tint(base, look.shadow ?? "#1A1008", 0.42), 0.8); c.lineWidth = 3 * small; c.beginPath(); trace(c, top); c.stroke();
   // the edge: the card seen from its side
   const other = rim.map(([u, v]) => m(u, v, far)), gap = Math.hypot(top[0]![0] - other[0]![0], top[0]![1] - other[0]![1]), n = Math.max(1, Math.ceil(gap / 1.2));
   c.fillStyle = dark; for (let i = 0; i < n; i++) { c.beginPath(); trace(c, other.map((q, j) => [mix(q[0], top[j]![0], i / n), mix(q[1], top[j]![1], i / n)] as Pt)); c.fill(); }
