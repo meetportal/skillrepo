@@ -64,7 +64,8 @@ for (const w of words) {
   if (!best) { note.push(`"${w.say}" never stands in the picture`); continue; }
   if (best.out - best.in >= 6) texts.push(best); else note.push(`"${w.say}" stands for ${best.out - best.in} frames only, at ${best.in}: nobody reads it`);
 }
-for (const l of film.lines ?? []) { const f = Math.min(film.frames - 1, l.at + 14), p = linePlace(film, l, f); texts.push({ say: l.text, in: l.at, out: Math.min(film.frames, l.out ?? film.frames), box: join([p.x, p.y - p.size, p.x + p.w, p.y]), size: Math.round(p.size), ...(l.last !== undefined ? { last: l.last } : {}), ...(l.set ? { set: true } : {}) });
+const lines = (film.lines ?? []).flatMap((l) => { const s = [{ at: l.at, text: l.text }, ...(l.becomes ?? [])]; return s.map((q, i) => ({ ...l, at: i ? q.at + 20 : q.at, text: q.text, out: s[i + 1]?.at ?? l.out })); });
+for (const l of lines) { const f = Math.min(film.frames - 1, l.at + 14), p = linePlace(film, l, f); texts.push({ say: l.text, in: l.at, out: Math.min(film.frames, l.out ?? film.frames), box: join([p.x, p.y - p.size, p.x + p.w, p.y]), size: Math.round(p.size), ...(l.last !== undefined ? { last: l.last } : {}), ...(l.set ? { set: true } : {}) });
   const c = ratio(l.ink ?? look.text ?? look.ink, look.ground); if (c < (p.size < 60 ? 4.5 : 3)) fault.push(`line "${l.text}" has a contrast of ${c.toFixed(1)} on the ground`);
   for (let g = Math.max(0, l.at + 8); g < Math.min(film.frames, l.out ?? film.frames); g += 3) { const q = linePlace(film, l, g), z = stepOf(film) * cameraAt(film, g).zoom * 0.47, hit = all[g]!.find((s) => { if (!s.shown || s.h > 0.2 || s.moving) return false; const [x, y] = toScreen(film, g, s.c, s.r); return x + z > q.x && x - z < q.x + q.w && y + z > q.y - q.size && y - z < q.y; }); if (hit) { fault.push(`tile ${hit.id} lies on the line "${l.text}" at ${g}`); break; } } }
 texts.sort((a, b) => a.in - b.in);

@@ -21,7 +21,7 @@ export type Lift = { at: number; lift: Group; until: number; high?: number; quie
 export type Tint = { at: number; tint: Group; look: string; len?: number };
 export type Event = Spell | Move | Swap | Out | Lie | Turn | Knock | Lift | Tint;
 
-export type Line = { at: number; out?: number; text: string; place?: Cell; x?: number; y?: number; size: number; align?: "l" | "c" | "r"; how?: "set" | "rise" | "cut"; ink?: string; last?: number; set?: boolean };
+export type Line = { at: number; out?: number; text: string; place?: Cell; x?: number; y?: number; size: number; align?: "l" | "c" | "r"; how?: "set" | "rise" | "cut"; ink?: string; last?: number; set?: boolean; becomes?: { at: number; text: string }[] };
 export type CameraKey = { at: number; len?: number; on: Cell; zoom?: number; y?: number; curve?: Curve };
 export type LookOf = { tile: string; ink: string };
 export type Film = {
@@ -59,7 +59,7 @@ const KEYS: Record<string, string[]> = {
   lie: ["lie", "spots", "way", "at", "len", "gap", "order", "curve", "quiet"],
   turn: ["turn", "into", "axis", "look", "id", "at", "len", "gap", "order", "curve", "quiet"],
   knock: ["knock", "dir", "far", "len", "at", "quiet"], lift: ["lift", "until", "high", "at", "quiet"], tint: ["tint", "look", "len", "at"],
-  line: ["at", "out", "text", "place", "x", "y", "size", "align", "how", "ink", "last", "set"],
+  line: ["at", "out", "text", "place", "x", "y", "size", "align", "how", "ink", "last", "set", "becomes"],
   camera: ["at", "len", "on", "zoom", "y", "curve"],
 };
 const KINDS = ["spell", "move", "swap", "out", "lie", "turn", "knock", "lift", "tint"] as const;
@@ -154,7 +154,7 @@ export const compile = (film: Film): Compiled => {
   if (!(film.look.face in FACES)) throw new Error(`look.face: "${film.look.face}" is not one of ${Object.keys(FACES).join(" ")}`);
   if (!film.camera?.length || film.camera[0]!.at > 0) throw new Error("camera needs a first key at 0");
   film.camera.forEach((k, i) => { only(k, "camera", `camera ${i}`); num(k.at, `camera ${i}: at`); cell(k.on, `camera ${i}: on`); one(k.curve, Object.keys(CURVES), `camera ${i}: curve`); if (i && !k.len) throw new Error(`camera ${i} at ${k.at} needs len`); });
-  film.lines?.forEach((l, i) => { only(l, "line", `line ${i}`); num(l.at, `line ${i}: at`); num(l.size, `line ${i}: size`); one(l.how, ["set", "rise", "cut"], `line ${i}: how`); one(l.align, ["l", "c", "r"], `line ${i}: align`); if (!l.place === (l.x === undefined)) throw new Error(`line "${l.text}" needs either place: [column, row] or x and y`); });
+  film.lines?.forEach((l, i) => { only(l, "line", `line ${i}`); num(l.at, `line ${i}: at`); num(l.size, `line ${i}: size`); l.becomes?.forEach((b) => { num(b.at, `line ${i}, becomes: at`); if (typeof b.text !== "string") throw new Error(`line ${i}, becomes: text is missing`); }); one(l.how, ["set", "rise", "cut"], `line ${i}: how`); one(l.align, ["l", "c", "r"], `line ${i}: align`); if (!l.place === (l.x === undefined)) throw new Error(`line "${l.text}" needs either place: [column, row] or x and y`); });
   const looks = new Set(["tile", "accent", ...Object.keys(film.look.looks ?? {})]);
   const lookOk = (v: string | undefined, what: string) => { if (v !== undefined && !looks.has(v)) throw new Error(`${what}: no look called "${v}"; known: ${[...looks].join(" ")}`); };
   const tracks = new Map<string, Track>(), count: Record<string, number> = {};
@@ -301,7 +301,7 @@ export const compile = (film: Film): Compiled => {
       send(ts, new Map(ts.map((t, i) => [t, [e.spots[i]![0], e.spots[i]![1]] as Cell])), e, what, kind, { rot: (_, i) => e.spots[i]![2] ?? 0 });
     } else if ("turn" in e) {
       one(e.axis, ["x", "y"], `${what}: axis`); lookOk(e.look, what);
-      const ts = group(e.turn, what), rowsOf = [...ts].sort((a, b) => goal(a)[1] - goal(b)[1] || goal(a)[0] - goal(b)[0]), into = [...e.into.replace(/[\/ ]/g, "")];
+      const ts = group(e.turn, what), rowsOf = [...ts].sort((a, b) => Math.round(goal(a)[1] * 50) - Math.round(goal(b)[1] * 50) || goal(a)[0] - goal(b)[0]), into = [...e.into.replace(/[\/ ]/g, "")];
       if (into.length !== ts.length) throw new Error(`${what}: into "${e.into}" has ${into.length} letters for ${ts.length} tiles (_ is a blank one)`);
       for (const ch of into) if (ch !== "_" && !FACES[film.look.face].tile.glyphs[ch]) throw new Error(`${what}: the face has no sign "${ch}"`);
       const to = new Map(rowsOf.map((t) => [t, goal(t)])), list = sorted(rowsOf, e.order, to, what), len = e.len ?? 12, gap = e.gap ?? 2; leaveWords(ts, e.at);

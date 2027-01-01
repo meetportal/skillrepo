@@ -43,12 +43,31 @@ export const Tiles: FC<{ film: Film; f: number; only?: string[] }> = ({ film, f,
   return <>{!none && low.map(shadow)}{low.map(face)}{high.map((q) => <div key={q.s.id}>{!none && shadow(q)}{face(q)}</div>)}</>;
 };
 
-/** One plain line of text. `set` puts one letter after the other, `rise` brings it up from its base line, `cut` is there at once. */
+/** Words two texts share at the beginning and at the end: these stay when one becomes the other. */
+const shared = (a: string, b: string) => {
+  const p = a.split(" "), q = b.split(" "), n = Math.min(p.length, q.length); let h = 0, t = 0;
+  while (h < n && p[h] === q[h]) h++;
+  while (t < n - h && p[p.length - 1 - t] === q[q.length - 1 - t]) t++;
+  const chars = (w: string[]) => w.join("").length;
+  return { head: chars(p.slice(0, h)), oldTail: chars(p.slice(0, p.length - t)), newTail: chars(q.slice(0, q.length - t)) };
+};
+/** One plain line of text. `set` puts one letter after the other, `rise` brings it up from its base line, `cut` is there at once. With `becomes` only the words that differ are changed, the others stay or move up. */
 export const PlainLine: FC<{ film: Film; line: Line; f: number }> = ({ film, line, f }) => {
   const out = line.out ?? film.frames + 99; if (f < line.at || f >= out + 7) return null;
-  const p = linePlace(film, line, f), { signs, k } = setLine(film.look.face, line.text, p.size), how = line.how ?? "set", n = signs.length, pace = Math.min(1, 14 / n);
+  const steps = [{ at: line.at, text: line.text }, ...(line.becomes ?? [])], n0 = steps.filter((s) => s.at <= f).length - 1, now = steps[n0]!, was = n0 > 0 ? steps[n0 - 1] : undefined;
+  const face = film.look.face, p = linePlace(film, { ...line, text: now.text }, f), { signs, k } = setLine(face, now.text, p.size), how = line.how ?? "set", n = signs.length, pace = Math.min(1, 14 / n);
   const fill = line.ink ?? film.look.text ?? film.look.ink, gone = Math.max(0, f - out + 1) / 7, up = how === "rise" ? (1 - ease("soft", (f - line.at + 1) / 11)) * p.size * 1.5 : 0, down = how === "rise" ? ease("fall", gone) * p.size * 1.5 : 0;
-  const body = signs.map((g, i) => how === "set" && (f < line.at + i * pace || i >= n * (1 - gone)) ? null : <path key={i} d={g.d} transform={`translate(${g.x} 0) scale(${k})`} />);
+  const draw = (g: { d: string; x: number }, i: number | string, x: number) => <path key={i} d={g.d} transform={`translate(${x} 0) scale(${k})`} />;
+  let body;
+  if (was && f < now.at + 30) {
+    const old = setLine(face, was.text, p.size).signs, c = shared(was.text, now.text), t = f - now.at, go = ease("glide", (t - 4) / 9), mid = c.newTail - c.head;
+    body = [
+      ...signs.slice(0, c.head).map((g, i) => draw(g, i, g.x)),
+      ...old.slice(c.head, c.oldTail).map((g, i, all) => (i < all.length * (1 - t / 5) ? draw(g, `o${i}`, g.x) : null)),
+      ...signs.slice(c.head, c.newTail).map((g, i) => (t >= 12 + i * Math.min(1, 10 / mid) ? draw(g, `m${i}`, g.x) : null)),
+      ...signs.slice(c.newTail).map((g, i) => draw(g, `t${i}`, old[c.oldTail + i]!.x + (g.x - old[c.oldTail + i]!.x) * go)),
+    ];
+  } else body = signs.map((g, i) => how === "set" && ((n0 === 0 && f < line.at + i * pace) || i >= n * (1 - gone)) ? null : draw(g, i, g.x));
   return <svg style={{ position: "absolute", left: p.x - 20, top: p.y - p.size * 1.35, overflow: how === "rise" ? "hidden" : "visible" }} width={p.w + 40} height={p.size * 1.75}><g fill={fill} transform={`translate(20 ${p.size * 1.35 + up - down})`}>{how === "cut" && gone > 0 ? null : body}</g></svg>;
 };
 

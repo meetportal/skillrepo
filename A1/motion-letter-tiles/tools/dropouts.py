@@ -6,6 +6,7 @@ import subprocess
 import sys
 
 import numpy as np
+from scipy.ndimage import minimum_filter
 
 W, H = 216, 384
 
@@ -18,7 +19,8 @@ def load(p):
 a, b = load(sys.argv[1]), load(sys.argv[2])
 if len(a) != len(b):
     raise SystemExit(f"{len(a)} and {len(b)} frames: not the same film")
-n = (np.abs(a - b) > 28).sum((1, 2))
-bad = [(int(f), int(n[f])) for f in np.nonzero(n > 30)[0]]
+# edges may sit half a pixel apart in the two sizes; only patches of 4 by 4 that differ as a whole count
+n = (minimum_filter(np.abs(a - b), size=(1, 4, 4)) > 28).sum((1, 2))
+bad = [(int(f), int(n[f])) for f in np.nonzero(n > 8)[0]]
 print("frames that differ between the two renders:", bad or "none")
 sys.exit(bool(bad))
