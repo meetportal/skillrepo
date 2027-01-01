@@ -1,11 +1,11 @@
 // Small acts of a pane that take several keys. They return keys for `shape`, `move` and whole panes: spread them in.
 import { Move, Pane, part, Rect, Shape } from "./film";
 type Key = { at: number; len: number; d: number; curve: "soft" | "fall" };
-const hop = (at: number, h: number): Key[] => [{ at, len: 6, d: -h, curve: "soft" }, { at: at + 6, len: 6, d: 0, curve: "fall" }, { at: at + 13, len: 5, d: -h * 0.45, curve: "soft" }, { at: at + 18, len: 5, d: 0, curve: "fall" }];
-/** A happy pane: it jumps twice, h px and then half of it, 23 frames. Lands at at + 12 and at + 23. shape: [...hopBox(box, 74, 84)] */
-export const hopBox = (b: Rect, at: number, h = 80): Shape[] => hop(at, h).map((k) => ({ at: k.at, len: k.len, curve: k.curve, box: [b[0], b[1] + k.d, b[2], b[3]] }));
+const hop = (at: number, h: number, n: number): Key[] => ([{ at, len: 6, d: -h, curve: "soft" }, { at: at + 6, len: 6, d: 0, curve: "fall" }, { at: at + 13, len: 5, d: -h * 0.45, curve: "soft" }, { at: at + 18, len: 5, d: 0, curve: "fall" }] as Key[]).slice(0, n * 2);
+/** A happy pane: it jumps twice, h px and then half of it, 23 frames. Lands at at + 12 and at + 23. n: 1 for a single jump. shape: [...hopBox(box, 74, 84)] */
+export const hopBox = (b: Rect, at: number, h = 80, n: 1 | 2 = 2): Shape[] => hop(at, h, n).map((k) => ({ at: k.at, len: k.len, curve: k.curve, box: [b[0], b[1] + k.d, b[2], b[3]] }));
 /** The same jump for what stands in it (pane with hold: "world") or on it. move: [...hopMove(886, 74, 84)], 886 is its y at rest */
-export const hopMove = (y: number, at: number, h = 80): Move[] => hop(at, h).map((k) => ({ at: k.at, len: k.len, curve: k.curve, y: y + k.d }));
+export const hopMove = (y: number, at: number, h = 80, n: 1 | 2 = 2): Move[] => hop(at, h, n).map((k) => ({ at: k.at, len: k.len, curve: k.curve, y: y + k.d }));
 /** A pane that cracks at `at` and flies apart at `go`, the picture on its pieces. `box` is the box of pane `from` at `at`. Gone at go + 15.
  *  panes: [a, ...burst("a", [14, 18, 1052, 1884], { at: 286, go: 295, cols: 3, rows: 4 }), next] */
 export const burst = (from: string, box: Rect, o: { at: number; go: number; cols?: number; rows?: number; gap?: number }): Pane[] => {
