@@ -34,9 +34,10 @@ export const film: Film = {
       { at: T.your - 9, len: 26, curve: "hand", y: 1560 },
       { at: T.bottom - 5, len: 36, curve: "hand", y: 190 },
       { at: T.so - 8, len: 24, curve: "heavy", y: MID },
-      { at: T.name - 16, len: 14, curve: "hand", lean: -12 },
+      { at: T.never - 5, len: 16, curve: "glide", y: 1000 },   // room for the one that is safe
+      { at: T.name - 16, len: 15, curve: "hand", lean: -12, y: MID },
       { at: T.name, len: 20, curve: "heavy", lean: 0 },   // the name sets the line straight
-      { at: T.name + 32, len: 16, curve: "glide", y: 912 },   // and has it under its feet
+      { at: T.name + 32, len: 16, curve: "glide", y: 920 },   // and has it under its feet
       { at: T.start - 5, len: 15, curve: "glide", y: MID },
     ],
   },
@@ -68,10 +69,10 @@ export const film: Film = {
     { side: "both", kind: "word", say: "domain.", align: "l", x: L, y: ROWS[2] - A, size: LINE, show: [T.your - 6, T.so - 8], b: { y: ROWS[2] - B, show: [T.bottom - 6, T.so + 16], out: { at: T.so - 4, len: 12, to: "edge" } } },
     // the one that falls and the one that does not notice
     { side: "b", kind: "word", say: "when something goes", align: "l", x: L, y: -110, track: quietly.track, size: fit("when something goes", M, 200, quietly), in: { at: T.so + 9, from: "border", len: 11 }, out: { at: T.wrong + 17, len: 8 } },
-    { side: "b", kind: "word", say: "wrong,", align: "l", x: L, y: 150, size: fit("wrong,", M, 400, face), in: { at: T.wrong - 5, from: "top", len: 7 }, keys: [{ at: T.wrong + 18, len: 8, curve: "snap", rot: 9 }, { at: T.wrong + 24, len: 18, curve: "leave", y: 1500, rot: 34 }], show: [0, T.wrong + 42] },
+    { side: "b", kind: "sheet", say: "wrong,", ...SHEET, h: 290, size: 215, pad: 65, x: 0, y: 80, in: { at: T.wrong - 7, from: "edge", len: 12 }, keys: [{ at: T.wrong + 18, len: 8, curve: "snap", rot: 9, x: -6, y: 145 }, { at: T.wrong + 24, len: 18, curve: "leave", y: 1500, rot: 30 }], show: [0, T.wrong + 42] },
     { side: "a", kind: "word", say: "your real", align: "l", x: L, y: MID - 58 - A - REAL * 0.96, size: REAL, beats: [T.yours, T.real], in: { at: T.yours, from: "edge", len: 11 }, out: { at: T.name - 14, len: 9, to: "edge" } },
     { side: "a", kind: "word", say: "domain", align: "l", x: L, y: MID - 58 - A, size: REAL, in: { at: T.real + 9, from: "border", len: 11 }, out: { at: T.name - 14, len: 9 } },
-    { side: "b", kind: "word", say: "never feels it.", align: "l", x: L, y: -82, size: fit("never feels it.", M, 200, face), in: { at: T.never, from: "border", len: 10 }, out: { at: T.name - 14, len: 9, to: "edge" } },
+    { side: "a", kind: "word", say: "never feels it.", align: "l", x: L, y: 905 - A, size: fit("never feels it.", M, 200, face), in: { at: T.never, from: "border", len: 11 }, out: { at: T.name - 14, len: 9 } },
     // the name belongs to both
     { side: "across", kind: "word", say: "Mailinfra", align: "l", x: 90, y: base(NAME), size: NAME, in: { at: T.name - 2, from: "border", len: 13 }, show: [0, T.start + 12] },
     { side: "b", kind: "word", say: "sets all of that\nup for you.", align: "l", x: L, y: 32, size: fit("sets all of that", M, 200, face), last: T.sets + 32, in: { at: T.sets - 2, from: "edge", len: 13 }, out: { at: T.start - 3, len: 9, to: "edge" } },
@@ -91,7 +92,7 @@ export const film: Film = {
     { f: T.only + 2, s: "slide", len: 14, db: -28 }, { f: T.from + 2, s: "press", note: "A2", db: -18 },
     { f: T.top - 5, s: "slide", len: 15, db: -26 }, { f: T.top + 18, s: "tap", note: "A3", db: -24 }, { f: T.your - 12, s: "slide", len: 24, db: -23 }, { f: T.your + 13, s: "press", note: "D2", db: -20 },
     { f: T.bottom - 5, s: "slide", len: 34, db: -23 }, { f: T.bottom + 27, s: "press", note: "D2", db: -20 },
-    { f: T.so - 8, s: "slide", len: 18, db: -26 }, { f: T.so + 9, s: "press", note: "D2", db: -20 }, { f: T.wrong, s: "press", note: "B2", db: -20 }, { f: T.wrong + 19, s: "rim", db: -18 }, { f: T.wrong + 26, s: "air", len: 20, db: -26 }, { f: T.wrong + 42, s: "deep", note: "B1", db: -20 },
+    { f: T.so - 8, s: "slide", len: 18, db: -26 }, { f: T.so + 9, s: "press", note: "D2", db: -20 }, { f: T.wrong + 2, s: "press", note: "B2", db: -20 }, { f: T.never - 5, s: "slide", len: 14, db: -28 }, { f: T.wrong + 19, s: "rim", db: -18 }, { f: T.wrong + 26, s: "air", len: 20, db: -26 }, { f: T.wrong + 42, s: "deep", note: "B1", db: -20 },
     { f: T.name - 16, s: "slide", len: 14, db: -30 }, { f: T.name + 12, s: "click", db: -20 }, { f: T.name + 3, s: "press", note: "D2", db: -18 }, { f: T.name + 5, s: "pluck", note: "D4", db: -22 }, { f: T.start + 4, s: "tap", note: "A3", db: -28 }, { f: T.pay, s: "slide", len: 9, db: -32 }, { f: T.start + 8, s: "press", note: "D3", db: -22 }, { f: T.name + 32, s: "slide", len: 13, db: -28 }, { f: T.sets + 6, s: "tap", note: "D4", db: -28 }, { f: T.hello + 8, s: "pluck", note: "F#4", db: -19 }, { f: T.hello + 12, s: "pluck", note: "A4", db: -22 },
   ],
 };

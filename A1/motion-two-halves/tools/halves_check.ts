@@ -40,7 +40,7 @@ for (const it of film.items) {
     tone(who, q.tone); tone(who, q.write);
     for (const k of q.keys ?? []) { only(`${who}, a key`, k, KEY); curve(who, k.curve); tone(who, k.tone); time(`${who}, a key`, k); }
     if (q.in) { only(`${who}, in`, q.in, ["at", "len", "from", "curve"]); curve(who, q.in.curve); if (!q.beats) time(`${who}, in`, q.in); if (q.in.from && !WAYS.includes(q.in.from)) fault.push(`${who}: in.from "${q.in.from}" must be one of ${WAYS.join(", ")}`); }
-    if (q.out) { only(`${who}, out`, q.out, ["at", "len", "to", "curve"]); curve(who, q.out.curve); time(`${who}, out`, q.out); if (q.out.to && !WAYS.includes(q.out.to)) fault.push(`${who}: out.to "${q.out.to}" must be one of ${WAYS.join(", ")}`); if (q.in && q.out.at < (q.beats ? Math.min(...q.beats) : q.in.at)) fault.push(`${who}: leaves before it arrives`); }
+    if (q.out) { only(`${who}, out`, q.out, ["at", "len", "to", "curve"]); curve(who, q.out.curve); time(`${who}, out`, q.out); if (q.out.to && !WAYS.includes(q.out.to)) fault.push(`${who}: out.to "${q.out.to}" must be one of ${WAYS.join(", ")}`); if (q.in && q.out.at < (q.beats ? Math.min(...q.beats) : q.in.at ?? 0)) fault.push(`${who}: leaves before it arrives`); }
     if (q.show && q.show[1] <= q.show[0]) fault.push(`${who}: show is [first frame, frame after the last]`);
     if (q.beats && q.say && q.beats.length !== q.say.split(/[ \n]/).filter(Boolean).length) fault.push(`${who}: ${q.beats.length} beats for ${q.say.split(/[ \n]/).filter(Boolean).length} words`);
   }
@@ -98,7 +98,7 @@ texts.sort((p, q) => p.in - q.in);
 
 // 4. one half at a time
 type New = { f: number; half: string; what: string }; const news: New[] = [];
-for (const it of film.items) { if (it.set) continue; for (const h of ["a", "b"] as const) { if (it.side !== h && it.side !== "both") continue; const q = inHalf(it, h); if (!q.say) continue; const twin = it.side === "both" && inHalf(it, "a").say === inHalf(it, "b").say && !it.late; if (twin) continue; const late = h === "b" ? it.late ?? 0 : 0; for (const b of q.beats ?? (q.in ? [q.in.at] : [])) if (halvesIn(borderAt(film, b + late))[h] && quietAt(film, h, b + late) < 0.4) news.push({ f: b + late, half: h, what: q.say.replace(/\n/g, " ") }); } }
+for (const it of film.items) { if (it.set) continue; for (const h of ["a", "b"] as const) { if (it.side !== h && it.side !== "both") continue; const q = inHalf(it, h); if (!q.say) continue; const twin = it.side === "both" && inHalf(it, "a").say === inHalf(it, "b").say && !it.late; if (twin) continue; const late = h === "b" ? it.late ?? 0 : 0; for (const b of q.beats ?? (q.in ? [q.in.at ?? 0] : [])) if (halvesIn(borderAt(film, b + late))[h] && quietAt(film, h, b + late) < 0.4) news.push({ f: b + late, half: h, what: q.say.replace(/\n/g, " ") }); } }
 news.sort((p, q) => p.f - q.f);
 const told = new Set<string>();
 news.forEach((p, i) => { const q = news.slice(i + 1).find((r) => r.half !== p.half && r.what !== p.what); if (q && q.f - p.f < 9) { const k = p.what + q.what; if (!told.has(k)) { told.add(k); fault.push(`both halves say something new at once: "${p.what}" (${p.half}) at ${p.f}, "${q.what}" (${q.half}) at ${q.f}. Nobody reads two halves together: 9 frames between them at least, or one of them quiet`); } } });
@@ -106,12 +106,19 @@ const diff = film.items.filter((i) => (i.side === "both" || i.side === "across")
 console.log("differences between the halves: " + (diff.map((i) => `${name(i)}: ${[...(i.a ? Object.keys(i.a).map((k) => "a." + k) : []), ...(i.b ? Object.keys(i.b).map((k) => "b." + k) : []), ...(i.late ? [`late ${i.late}`] : [])].join(" ")}`).join("; ") || "none"));
 if (!film.items.some((i) => i.side === "both")) note.push('nothing stands in both halves: register (side "both") is what makes the one difference jump out');
 
+// words of one half that run into each other, letters over letters
+const ran = new Set<string>();
+for (let f = 0; f < film.frames; f += 5) for (const h of ["a", "b"] as const) {
+  const on = film.items.flatMap((it) => { const q = inHalf(it, h); if (it.kind !== "word" || it.set || q.beats || (it.side !== h && it.side !== "both" && it.side !== "across") || !shown(film, it, h, f) || !texts.some((t) => t.say === q.say!.replace(/\n/g, " ") && f > t.in && f < t.out - 1)) return []; const d = slideOf(film, it, h, f); if (Math.abs(d[0]) + Math.abs(d[1]) > 1) return []; const m = placeOf(film, it, h, f); return [{ it, g: typeOf(film, q).lines.flatMap(({ line, x, y }) => line.glyphs.map((p) => boxIn(m, [x + p.x0, y + p.y0, x + p.x1, y + p.y1]))) }]; });
+  on.forEach((p, i) => on.slice(i + 1).forEach((q) => { const k = name(p.it, h) + " and " + name(q.it, h); if (!ran.has(k) && p.g.some((a) => q.g.some((b) => a[0] + 2 < b[2] && b[0] + 2 < a[2] && a[1] + 2 < b[3] && b[1] + 2 < a[3]))) { ran.add(k); fault.push(`${k} run into each other at ${f}: more room between their base lines`); } }));
+}
+
 // 5. the border
 const keys = (film.border.keys ?? []).slice().sort((p, q) => p.at - q.at), heard = (a: number, b: number) => film.sounds.some((s) => s.f + (s.len ?? 0) >= a - 4 && s.f <= b + 4);
 if (!keys.length && !film.border.live) note.push("the border never moves");
 for (const k of keys) { const end = k.at + (k.curve === "cut" ? 0 : k.len ?? 22); if (end - k.at > 12 && !heard(k.at, end)) note.push(`the border moves from ${k.at} to ${end} without a sound`); }
 const rests: string[] = []; let from = 0;
-for (let f = 1; f <= film.frames; f++) { const p = borderAt(film, f - 1), q = f < film.frames ? borderAt(film, f) : null; const moved = !q || Math.abs(p.x - q.x) + Math.abs(p.y - q.y) + Math.abs(p.angle - q.angle) > 0.02; if (moved) { if (f - from > 14) { const a = ((p.angle % 90) + 90) % 90, off = Math.min(a, 90 - a), fr = off < 0.01 && Math.abs((Math.round(p.angle / 90) % 2 ? p.x : p.y) % 1) > 0.02; rests.push(`${from} to ${f} at ${Math.round(p.angle / 90) % 2 ? `x ${Math.round(p.x)}` : `y ${Math.round(p.y)}`}, angle ${Math.round(p.angle)}, a has ${Math.round(shareOfA(film, f - 1) * 100)} %`); if (off > 0.01 && off < 4) note.push(`the border rests at ${from} nearly level or upright (${p.angle.toFixed(1)}): looks like a mistake, use 0, 90 or at least 6 degrees`); if (fr) note.push(`the border rests between two pixels at ${from}: use a whole number`); } from = f; } }
+for (let f = 1; f <= film.frames; f++) { const p = borderAt(film, f - 1), q = f < film.frames ? borderAt(film, f) : null; const moved = !q || Math.abs(p.x - q.x) + Math.abs(p.y - q.y) + Math.abs(p.angle - q.angle) > 0.02; if (moved) { if (f - from > 14) { const a = ((p.angle % 90) + 90) % 90, off = Math.min(a, 90 - a), h = borderAt(film, Math.floor((from + f) / 2)), at = Math.round(h.angle / 90) % 2 ? h.x : h.y, fr = off < 0.01 && Math.abs(at - Math.round(at)) > 0.02; rests.push(`${from} to ${f} at ${Math.round(p.angle / 90) % 2 ? `x ${Math.round(p.x)}` : `y ${Math.round(p.y)}`}, angle ${Math.round(p.angle)}, a has ${Math.round(shareOfA(film, f - 1) * 100)} %`); if (off > 0.01 && off < 4) note.push(`the border rests at ${from} nearly level or upright (${p.angle.toFixed(1)}): looks like a mistake, use 0, 90 or at least 6 degrees`); if (fr) note.push(`the border rests between two pixels at ${from}: use a whole number`); } from = f; } }
 console.log("the border rests: " + (rests.join("; ") || "never"));
 for (const s of film.sounds) if (s.f < 0 || s.f >= film.frames) fault.push(`sound ${s.s} at ${s.f} lies outside the film`);
 const out = path.resolve(import.meta.dir, "../reels", film.id); mkdirSync(out, { recursive: true });

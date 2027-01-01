@@ -11,7 +11,7 @@ export type Num = "x" | "y" | "rot" | "s" | "w" | "h" | "r" | "line" | "round";
 export type Key = { at: number; len?: number; curve?: Curve; /** changes colour in the same time */ tone?: string } & Partial<Record<Num, number>>;
 /** border: out of the border. edge: over the edge of the frame, away from the border. left right top bottom: wiped open from that side. cut: there at once. */
 export type Way = "border" | "edge" | "left" | "right" | "top" | "bottom" | "cut";
-export type In = { at: number; len?: number; from?: Way; curve?: Curve };
+export type In = { /** not needed with `beats` */ at?: number; len?: number; from?: Way; curve?: Curve };
 export type Out = { at: number; len?: number; to?: Way; curve?: Curve };
 type Props = {
   /** both, a, b: from the seat of the half. across, over: in the frame */
@@ -25,7 +25,7 @@ type Props = {
   live?: (f: number, now: Record<Num, number>) => Partial<Record<Num, number>>;
   /** word, sheet */
   say?: string; size?: number; align?: "l" | "c" | "r"; lead?: number; font?: string; wght?: number; wdth?: number; track?: number; space?: number; pairs?: Record<string, number>;
-  /** the frame each word arrives; `in` then says how and `in.at` may be left out of the thinking: it is not used */
+  /** the frame each word arrives; `in` then says how, its `at` is not used */
   beats?: number[];
   w?: number; h?: number; r?: number; line?: number; round?: number;
   d?: string;
@@ -162,7 +162,7 @@ const seatedIn = (it: Item) => it.side !== "across" && it.side !== "over";
 export const shown = (film: Film, it: Item, h: Half, f: number): boolean => {
   const q = inHalf(it, h), t = h === "b" ? f - (it.late ?? 0) : f;
   if (q.show && (t < q.show[0] || t >= q.show[1])) return false;
-  if (q.in && !q.beats && t < q.in.at) return false;
+  if (q.in && !q.beats && t < (q.in.at ?? 0)) return false;
   if (q.beats && t < Math.min(...q.beats)) return false;
   if (q.out && t >= q.out.at + (q.out.to === "cut" ? 0 : (q.out.len ?? 10))) return false;
   return !it.with || shown(film, find(film, it.with), h, f);

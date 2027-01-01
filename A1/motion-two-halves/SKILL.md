@@ -46,7 +46,7 @@ Examples: `reels/298-english-two-halves` (one sheet is two, two fates, and laid 
 - Joining on the border: both parts come to it 50 px out of line (18 frames), stand for half a second, `snap` in 7 on the word. The only overshoot of a word.
 - Falling: tip 11 degrees with `snap` 14, hang 12 to 20, then `leave` 20 with more turn, out below.
 - First frame: a slanting border that comes level in 20 frames behind something that already stands. Last second: one small act in one half, the other still.
-- Rest 10 frames plus 6 per word. **Ten seconds** hold one difference, two moves of the border and about ten words; the last information stands for a third.
+- Rest 10 frames plus 6 per word. **Ten seconds** hold one difference, two moves of the border and about ten words; the last information stands for a third: in 300 frames it can be read from 200 on at the latest (`rest_from: 200`), and one small act comes near 270, or the rest is dead. A timetable that works: 0 the same thing stands in both halves, 45 the difference above, 75 below, 110 the border moves, 150 the joining, 186 the name arrives, 270 the small act.
 
 ## From a line of copy to a picture
 
@@ -129,7 +129,7 @@ Put a track with word times into `studio/public/vo/<id>/` (`vo.wav`, `words.json
 4. Sounds, draft, sheet of 6 frames a second, border moves frame by frame; a fresh critic with stills and the rules above. Expect three rounds; the middle is always the weak part.
 5. Final, checks on the finished file, both copies.
 
-Honest times on 4 cores without a graphics card: check 1 s, 12 stills 6 to 10 s, a draft of 28 s film half a minute, final with both copies about 2 minutes. A film one to two hours, most of it the idea and where words stand.
+Honest times on 4 cores without a graphics card: check 1 s, 12 stills 10 to 20 s, a draft of 28 s film half a minute, final with both copies about 2 minutes. A film one to two hours, most of it the idea and where words stand.
 
 ## Commands
 
@@ -140,7 +140,7 @@ python3 -m venv .venv && .venv/bin/pip install -q numpy scipy pillow opencv-pyth
 export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1)   # again in every new shell; empty: Remotion fetches its own
 
 (cd studio && SCALE=0.9 node stills.mjs src/v4/kits/two-halves/gallery.ts HalvesGallery /tmp/g 20)        # every part on one sheet
-# new film: a copy of the starter; <NN> is a number of two or three digits, the same everywhere
+# new film: a copy of the starter, 540 frames long: replace its items, sounds, bed, `frames` and `rest_from`, keep the shape; <NN> is a number of two or three digits, the same everywhere
 .venv/bin/python tools/new_reel.py --from two-halves --id <NN>-english-<slug> --comp <Comp>
 cd studio
 bunx tsc -p .
@@ -176,13 +176,13 @@ export const film: Film = {
 Pixels, y down. `a` is above a level border and left of an upright one. The list order is the order of the layers inside a half.
 
 - **side**: `both` one in each half, `x y` from its seat (0,0 is the middle of the half's reading room); `a`, `b` only there; `across` once in the frame, `x y` in frame pixels, each part in the ink of its half; `over` above both, never cut. Everything except `over` is cut at the border.
-- **the same place of the frame in both halves** (so that a sweep changes only the ground): `y: 742 - 525` in a, `b: { y: 742 - 1045 }`.
-- **kind**: `word` (`say`, `\n` for lines, `size`, `align` "c" "l" "r", `lead`, `track`, `space` (extra between words, 0.04 em for tight setting), `wght`, `wdth`, `font`, `pairs: { "rd": -0.01 }` in em; y is the base line of the first line), `sheet` (`w h round`, `say`, `size`; `tone` the paper, `write` the word; with `align: "l"` or "r" the word keeps `pad` px from the edge), `disc r`, `ring r line`, `half r face` ("top" "bottom" "left" "right", where its round back looks), `box w h round`, `path d` (own SVG outline with M L C Q Z in absolute numbers, 0,0 its point).
-- **all**: `x y rot s`, `tone`: "ink" "second" "ground" "other" (ground of the other half) or "#F6EEDD"; `id`; `show: [first, after last]`; `set: true` not checked; `last` frame of the last spoken word; `turns: true` leans with the border; `with: "id"` goes with that thing, x y then from its middle.
+- **from a place in the frame to one in a half**: take the seat off. Level border at 785: `y: 742 - 525` in a, `742 - 1045` in b, x minus 540. Upright at 540: x minus 270 or 810, y minus 785. `const A = 525, B = 1045;` at the top of `film.ts` keeps it readable. Same place in both halves, so that a sweep changes only the ground: `y: 742 - A, b: { y: 742 - B }`.
+- **kind**: `word` (`say`, `\n` for lines, `size`, `align` "c" "l" "r", `lead`, `track`, `space` (extra between words, 0.04 em for tight setting), `wght`, `wdth`, `font`, `pairs: { "rd": -0.01 }` in em; y is the base line of the first line), `sheet` (`w h round`, `say`, `size`; `tone` the paper, `write` the word; with `align: "l"` or "r" the word keeps `pad` px from the edge), `disc r`, `ring r line`, `box w h round` (x y is the middle), `half r face` (x y is the middle of the flat side; `face` "top" "bottom" "left" "right" is where the round back looks), `path d` (own SVG outline with M L C Q Z in absolute numbers, 0,0 its point: a person from above is a disc, from the front `d: "M-60 0L-60 -150C-60 -235 60 -235 60 -150L60 0Z"` and a disc of r 42 at y -270).
+- **all**: `x y rot s`, `tone`: "ink" "second" "ground" "other" (ground of the other half) or "#F6EEDD"; `id`; `show: [first, after last]`; `set: true` not checked; `last` frame of the last spoken word; `turns: true` leans with the border; `with: "id"` goes with that thing, x y then from its own point; it takes over place, turn, `s`, arrival, leaving and `show`, in each half from its partner there.
 - **a**, **b**: the list of differences; any of these, also whole `keys`, `in`, `out`, `show`. What is not named is the same. `late: 12` b does all of it 12 frames later. `mirror: true` b is mirrored at the border, letters stay readable.
-- **in**, **out**: `{ at, len, from or to, curve }`; ways `border` (default), `edge` (away from the border), `left right top bottom` (wiped open from there), `cut`. Lengths 12 and 10. `beats: [f, f, f]`: one frame a word, `in` then says only how. Without `in` a thing is there from frame 0 or from `show`.
+- **in**, **out**: `{ at, len, from or to, curve }`; ways `border` (default), `edge` (away from the border), `left right top bottom` (wiped open from there), `cut`. Lengths 12 and 10. `beats: [f, f, f]`: one frame a word; `in: { from: "left", len: 9 }` then says only how, without `at`. Without `in` a thing is there from frame 0 or from `show`.
 - **keys**: `[{ at, len, curve, x y rot s w h r line round, tone }]`, only what changes. Later keys take over from where the thing is.
-- **border keys**: `{ at, len, curve, x, y, angle, lean, apart, carry }`. `carry` 0 (default of x, y): the seats stay, things are covered and uncovered. 1: contents go along (default of `angle`). `lean`: degrees on top, contents stay. Level borders move by `y`, upright ones by `x`. Whole numbers at rest.
+- **border keys**: `{ at, len, curve, x, y, angle, lean, apart, carry }`. `carry` 0 (default of x, y): the seats stay, things are covered and uncovered. 1: contents go along (default of `angle`). `lean`: degrees on top, contents stay. `lean: -16` on `border` itself and a first key `{ at: -2, len: 20, curve: "soft", lean: 0 }` is the slanting first frame. Level borders move by `y`, upright ones by `x`. Whole numbers at rest.
 - **tones**: `[{ at, len, a: { ground, ink }, b: { ... } }]`. **quiet**: `[{ at, len, a: 0.6 }]`, back with `a: 0`.
 - **live**: `(f, now) => ({ y: now.y + 6 * Math.sin(f / 20) })` on an item or the border.
 - **Curves**: `glide soft hand leave snap heavy even cut`.
@@ -201,6 +201,10 @@ Ready border moves, spread into `keys`: `hesitate(at, { from, to, axis, wait, ca
 - **Text set to one measure gets sizes by chance**: two lines whose sizes differ by less than a third must be made equal.
 - **Greying out the silent half** looks like a slide deck. Leave it, and give the other the movement.
 - **Captions again**: when the voice explains the second part, keep the object in the picture and let the ground or the border change under it.
+- **Two white sheets slide into each other** and melt into one white area: let them meet edge to edge at the border, or out of line by 40 px, never one over the other.
+- **Something flies through the thing between it and the border**: put the one that arrives earlier in the list, then it comes out from behind.
+- **What stands on the ground of the upper half** hangs in the air in the lower one, which runs on to y 1920: give it a body that leaves the frame, or let it stand on nothing in both.
+- **A sweep** leaves 160 to 360 px of the other ground: the other is still there. All of it only when that is the message.
 - "the last frames are frozen": set the last act to end 6 to 12 frames before the end.
 
 ## Other subjects
