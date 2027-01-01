@@ -220,7 +220,7 @@ Helpers from `../kits/focus-pull`: `fit("Hello", 880, "hanken")` the size at whi
 - **Everything centred, one size**: let the near word be cropped, put the far one low or to the side, change the side with each pull.
 - **Everything sharp becomes a list**: four centred lines of one size are the flattest picture there is. Before the aperture closes, one line must be twice as large and near, the others behind it on the same left edge.
 - **Left edges that drift apart** while the camera creeps: near things move more. Lay all of them out from the last pose, creep straight back or forward (same `x`, `y` of the camera), 1 to 2 percent.
-- **The far line says too much** before its turn: wider stop, or the plane in focus nearer.
+- **The far line says too much** before its turn: the viewer reads through more blur than you think. Until the reveal a radius of half the letter's size, also in the middle of each pull; f 1.2, or the plane in focus nearer.
 - **The far line cannot be seen at all**: blur over 7 times its stroke. Heavier, larger, or f 2.4.
 - A word that flies through the lens in under 8 frames is a flash.
 - **Mud while the camera goes forward**: `on` follows its thing to the lens. Start the next pull before the camera reaches the thing in focus; 1 m before it at the latest.

@@ -14,7 +14,7 @@ export const film: Film = {
   lens: { mm: 85, blades: 0, breath: 0.4 },
   poses: {
     home: {}, lean: { z: 0.16 }, chart: { z: 2.2 },
-    ask: { show: "ask", x: 540, y: 485, d: 1.7 },
+    ask: { show: "ask", x: 540, y: 485, d: 1.3 },
     why: { show: "from", x: 640, y: 1050, d: 6.2 },
     step: { show: "oh", x: 540, y: 760, d: 1.5 },
     through: { show: "from", x: 540, y: 693, d: 7.2 },
@@ -28,14 +28,14 @@ export const film: Film = {
     { id: "cold", text: "cold\nemail", x: 130, y: 694, size: 304, z: 1.3, align: "l", lead: 0.86, track: -14, out: 90 },
     // the letter
     { id: "subject", text: "Subject line", seen: "chart", x: 540, y: 470, wide: 900, z: 1.6, track: -8, in: 24, gather: 30, out: T.ask + 10 },
-    { id: "ask", text: "The ask", seen: "chart", x: 540, y: 780, size: 102, z: 4.2, track: -4, in: T.ask - 20, gather: 12, out: T.why + 12, scatter: 14 },
+    { id: "ask", text: "The ask", seen: "chart", x: 540, y: 780, size: 76, z: 4.2, track: -4, in: T.ask - 20, gather: 12, out: T.why + 12, scatter: 14 },
     // the line at the back: four words on one plane; later "main" stays and the others come past the lens
     { id: "from", text: "From", seen: "chart", x: 540, y: 1130, size: 88, z: 9, track: -4, ink: "accent", move: [{ at: T.sent + 8, len: 22, z: 5.6, curve: "fall" }], out: T.sent + 32 },
     { id: "your", text: "your", seen: "chart", x: 540 - BLOCK / 2, y: 1218, size: 88, z: 9, align: "l", track: -4, ink: "accent", move: [{ at: T.sent + 8, len: 22, z: 5.6, curve: "fall" }], out: T.sent + 32 },
     { id: "main", text: "main", seen: "chart", x: 540 + BLOCK / 2, y: 1218, size: 88, z: 9, align: "r", track: -4, ink: "accent", out: T.now + 12, scatter: 16 },
     { id: "domain", text: "domain", seen: "chart", x: 540, y: 1306, size: 88, z: 9, track: -4, ink: "accent", move: [{ at: T.sent + 8, len: 22, z: 5.6, curve: "fall" }], out: T.sent + 32 },
     { id: "good", text: "good.", seen: "chart", x: 540, y: 990, size: 300, z: 0.9, track: -10, in: T.good - 16, gather: 14, out: T.ask + 6 },
-    { id: "perfect", text: "perfect.", seen: "ask", x: 540, y: 890, size: 246, z: 2.7, track: -7, in: T.perfect - 16, gather: 14, out: T.why + 14, scatter: 12 },
+    { id: "perfect", text: "perfect.", seen: "ask", x: 540, y: 890, size: 246, z: 1.85, track: -7, in: T.perfect - 16, gather: 14, out: T.why + 14, scatter: 12 },
     { id: "nobody", text: "nobody\nreplying?", seen: "why", x: 84, y: 650, size: 206, z: 1.3, align: "l", lead: 0.98, track: -7, in: T.why - 2, gather: 20, out: T.oh + 2, scatter: 14, last: 240 },
     { id: "oh", text: "Oh.", seen: "through", x: 1017, y: 1210, size: 1120, z: 0.75, in: T.oh - 9, gather: 11, out: T.sent },
     // apart: the camera steps away from the red one
@@ -48,9 +48,9 @@ export const film: Film = {
     { id: "read", text: "read.", seen: "apart2", x: 540, y: 960, size: 412, z: 0.9, track: -12, in: T.read - 12, gather: 11, out: T.brand + 4, scatter: 12 },
     // the end: again a small line at the back, seen through the O
     { id: "eye", form: ring(906, 128), seen: "brand", x: 540, y: 820, z: 0.55, in: T.brand - 14, set: true },
-    { id: "brand", text: "Mailinfra", seen: "brand", x: 540, y: 725, size: 156, z: 1.6, in: T.brand - 10, gather: 16, move: [{ at: T.co - 14, len: 18, x: 430 }] },
+    { id: "brand", text: "Mailinfra", seen: "brand", x: 540, y: 725, size: 148, z: 1.6, in: T.brand - 10, gather: 16, move: [{ at: T.co - 14, len: 18, x: 436 }] },
     { id: "setup", text: "handles the setup.", seen: "brand", x: 540, y: 850, size: 86, z: 1.6, in: T.brand + 2, gather: 16, out: T.free + 3, scatter: 14 },
-    { id: "co", text: ".co", seen: "brand", x: 962, y: 725, size: 156, z: 1.6, align: "r", in: T.co - 8, gather: 14 },
+    { id: "co", text: ".co", seen: "brand", x: 941, y: 725, size: 148, z: 1.6, align: "r", in: T.co - 8, gather: 14 },
     { id: "small", text: "Start free.\nPay only\nwhen it works.", seen: "brand", x: 540, y: 876, size: 76, z: 7, lead: 1.1, in: T.free - 3, gather: 11 },
   ],
   focus: [
@@ -68,7 +68,7 @@ export const film: Film = {
     { at: T.brand - 10, on: "brand", len: 16 },
   ],
   stop: [
-    { at: 0, f: 2.8 }, { at: T.ask - 8, f: 1.4, len: 20 }, { at: T.give, f: 2.4, len: 20 },
+    { at: 0, f: 2 }, { at: T.ask - 22, f: 1.2, len: 14 }, { at: T.why, f: 1.4, len: 20 }, { at: T.give, f: 2.4, len: 20 },
     { at: T.word + 2, f: 200, len: 16 }, { at: T.read - 12, f: 2, len: 12 }, { at: T.all, f: 200, len: 16 },
   ],
   camera: [
