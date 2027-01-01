@@ -73,7 +73,7 @@
   {
    "say": "Myth.",
    "in": 144,
-   "out": 182,
+   "out": 183,
    "size": 387,
    "box": [
     80,
@@ -84,36 +84,22 @@
    "role": "answers"
   },
   {
-   "say": "Spam filter sabse pehle dekhta hai…",
-   "in": 189,
-   "out": 255,
-   "last": 247,
-   "size": 200,
+   "say": "Spam filter sabse pehle dekhta hai… email bheja",
+   "in": 188,
+   "out": 288,
+   "last": 274,
+   "size": 205,
    "box": [
     80,
-    481,
-    978,
-    983
-   ],
-   "role": "answers"
-  },
-  {
-   "say": "email bheja",
-   "in": 262,
-   "out": 300,
-   "last": 275,
-   "size": 218,
-   "box": [
-    80,
-    780,
+    463,
     1000,
-    970
+    1281
    ],
    "role": "answers"
   },
   {
    "say": "kisne.",
-   "in": 282,
+   "in": 283,
    "out": 300,
    "size": 433,
    "box": [
@@ -157,12 +143,12 @@
    "in": 395,
    "out": 451,
    "last": 404,
-   "size": 200,
+   "size": 132,
    "box": [
     80,
-    477,
-    825,
-    616
+    531,
+    572,
+    624
    ],
    "role": "answersw"
   },
@@ -184,12 +170,12 @@
    "in": 432,
    "out": 451,
    "last": 443,
-   "size": 200,
+   "size": 132,
    "box": [
     80,
-    953,
-    730,
-    1126
+    945,
+    509,
+    1060
    ],
    "role": "answersw"
   },
@@ -238,12 +224,12 @@
    "in": 498,
    "out": 556,
    "last": 519,
-   "size": 168,
+   "size": 208,
    "box": [
     80,
-    285,
-    724,
-    582
+    337,
+    877,
+    705
    ],
    "role": "answers"
   },
@@ -357,14 +343,14 @@
   {
    "say": "Free mein start karo.",
    "in": 722,
-   "out": 840,
+   "out": 806,
    "last": 745,
    "size": 124,
    "box": [
     80,
-    491,
+    395,
     998,
-    577
+    481
    ],
    "role": "answers"
   },
@@ -1005,37 +991,37 @@
    "db": -23
   },
   {
-   "f": 808,
+   "f": 805,
    "s": "drag",
    "len": 12,
    "db": -28
   },
   {
-   "f": 804,
+   "f": 801,
    "s": "pluck",
    "note": "B4",
    "db": -22
   },
   {
-   "f": 820,
+   "f": 817,
    "s": "land",
    "note": "G2",
    "db": -13
   },
   {
-   "f": 820,
+   "f": 817,
    "s": "deep",
    "note": "G1",
    "db": -18
   },
   {
-   "f": 820,
+   "f": 817,
    "s": "pluck",
    "note": "G4",
    "db": -18
   },
   {
-   "f": 822,
+   "f": 819,
    "s": "pluck",
    "note": "D5",
    "db": -21

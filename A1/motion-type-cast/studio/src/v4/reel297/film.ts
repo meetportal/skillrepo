@@ -6,11 +6,11 @@ const T = {
   filter: 185, filter2: 199, sabse: 213, pehle: 224, dekhta: 233, hai3: 243, email2: 257, bheja: 271, kisne: 280,
   main: 301, domain: 310, se: 320, bhejo: 323, trust: 343, zyada: 354, milega: 362, yeh: 387, sabse2: 398, mehenga: 413, myth2: 428, hai4: 440,
   toh: 452, fact2: 458, kya: 467, hai5: 471, cold2: 494, email3: 502, ke: 511, liye: 515, alag: 524, domains: 532, dheere: 558, dheere2: 570, warm: 581,
-  mail: 605, yehsab: 632, sab: 643, set: 649, kar: 655, deta: 659, hai6: 667, knock: 679, sink: 706, free: 717, mein2: 726, start: 733, karo: 740, paise: 760, tab: 770, jab: 787, kaam: 792, kare: 800, agree: 800, end: 840,
+  mail: 605, yehsab: 632, sab: 643, set: 649, kar: 655, deta: 659, hai6: 667, knock: 679, sink: 706, free: 717, mein2: 726, start: 733, karo: 740, paise: 760, tab: 770, jab: 787, kaam: 792, kare: 800, agree: 797, end: 840,
 };
 const WHITE = "#FFFFFF", BLACK = "#111111", BLUE = "#1B3FE0";
 /** Height of the floor. */
-const FLOOR = 1290, PLATE = 1088;
+const FLOOR = 1290, PLATE = 1098;
 /** Every claim starts at the same edge, every verdict comes from the same side at the same height. */
 const CLAIM = { role: "claims", x: 80, width: 920, block: true } as const;
 export const film: Film = {
@@ -30,27 +30,27 @@ export const film: Film = {
   lines: [
     { ...CLAIM, id: "q1", say: "Myth", at: T.myth, y: 690, out: T.cold - 1 },
     { id: "ya", role: "claims", say: "ya", at: T.ya, size: 78, align: "c", x: 540, y: 878, enterLen: 6, out: T.cold - 1 },
-    { id: "q2", role: "answers", say: "fact?", at: T.fact - 3, enterLen: 10, width: 920, x: 80, y: FLOOR, out: T.cold - 4, exit: "sink", exitLen: 6 },
+    { id: "q2", deep: true, role: "answers", say: "fact?", at: T.fact - 3, enterLen: 10, width: 920, x: 80, y: FLOOR, out: T.cold - 4, exit: "sink", exitLen: 6 },
     // claim one: piles up, leans, is touched once
     // (taller than the reading zone on purpose: every word was read on the floor, then it is carried up)
     { ...CLAIM, id: "c1", width: 910, set: true, say: "Cold email\nspam mein\njaata hai\u2026\nkyunki\ncopy\nkharab hai.", beats: [T.cold, T.cold + 4, T.spam, T.mein, T.jaata, T.hai, T.kyunki, T.copy, T.kharab, T.hai2], at: T.cold, enterLen: 7, gap: 22, y: FLOOR - 1, climb: FLOOR - 1, tip: [{ at: T.kharab, len: 16, rot: 1.3 }], out: T.no, exit: "topple" },
-    { id: "myth", role: "answers", say: "Myth.", at: T.no - 5, enter: "knock", width: 760, x: 80, y: 860, shove: "c1", over: true, out: T.filter - 3 },
-    { id: "filter", role: "answers", say: "Spam filter\nsabse pehle\ndekhta hai\u2026", beats: [T.filter, T.filter2, T.sabse, T.pehle, T.dekhta, T.hai3].map((v) => v - 3), at: T.filter - 3, size: 100, x: 80, y: 620, out: T.email2 - 2 },
-    { id: "bheja", role: "answers", say: "email bheja", beats: [T.email2 - 2, T.bheja - 3], at: T.email2 - 2, width: 920, x: 80, y: 930, out: T.main - 1 },
-    { id: "kisne", role: "answers", say: "kisne.", at: T.kisne - 4, enterLen: 10, width: 920, x: 80, y: FLOOR, out: T.main - 1 },
+    { id: "myth", role: "answers", say: "Myth.", at: T.no - 5, enter: "knock", width: 760, x: 80, y: 860, shove: "c1", over: true, out: T.filter - 2, exit: "up", exitLen: 9 },
+    // the answer comes up out of the ground like a lift, row by row, and the one word that matters sends the rest away
+    { id: "filter", deep: true, role: "answers", say: "Spam filter\nsabse pehle\ndekhta hai\u2026\nemail bheja", beats: [T.filter - 3, T.filter2 - 3, T.sabse - 3, T.pehle - 3, T.dekhta - 3, T.hai3 - 3, T.email2 - 3, T.bheja - 3], at: T.filter - 3, enterLen: 10, width: 920, block: true, gap: 34, x: 80, y: FLOOR - 50, climb: FLOOR - 50, push: [{ by: "kisne", dy: -1900, len: 14 }], out: T.kisne + 8 },
+    { id: "kisne", deep: true, role: "answers", say: "kisne.", at: T.kisne - 3, enterLen: 10, width: 920, x: 80, y: FLOOR, out: T.main - 1 },
     // claim two takes the word out of his mouth
     { ...CLAIM, id: "c2", say: "Main\ndomain\nse bhejo,", beats: [T.main, T.domain, T.se, T.bhejo], at: T.main, enterLen: 7, gap: 40, y: FLOOR - 1, climb: FLOOR - 39, out: T.trust - 1 },
     { ...CLAIM, id: "c3", say: "trust\nzyada\nmilega?", beats: [T.trust, T.zyada, T.milega], at: T.trust, enterLen: 7, gap: 40, y: FLOOR - 1, climb: FLOOR - 43, out: T.yeh - 7, exit: "shoved" },
-    { id: "yeh", role: "answersw", say: "Yeh sabse", beats: [T.yeh + 1, T.sabse2 - 1], at: T.yeh + 1, size: 100, x: 80, y: 730, moves: [{ at: T.mehenga + 1, len: 24, y: 614, curve: "hand" }], out: T.toh - 1 },
+    { id: "yeh", role: "answersw", say: "Yeh sabse", beats: [T.yeh + 1, T.sabse2 - 1], at: T.yeh + 1, size: 100, x: 80, y: 730, moves: [{ at: T.mehenga + 1, len: 24, y: 622, size: 0.66, curve: "hand" }], out: T.toh - 1 },
     // what is dear gets dearer
     { id: "mehenga", role: "answersw", say: "mehenga", at: T.mehenga - 2, enterLen: 8, width: 368, x: 80, y: 860, moves: [{ at: T.mehenga + 1, len: 24, size: 2.5, curve: "hand" }], out: T.toh - 1 },
-    { id: "mythhai", role: "answersw", say: "myth hai.", beats: [T.myth2 - 3, T.hai4 - 4], at: T.myth2 - 3, size: 100, x: 80, y: 1078, moves: [{ at: T.mehenga + 1, len: 24, y: 1090, curve: "hand" }], out: T.toh - 1 },
+    { id: "mythhai", role: "answersw", say: "myth hai.", beats: [T.myth2 - 3, T.hai4 - 4], at: T.myth2 - 3, size: 66, x: 80, y: 1036, out: T.toh - 1 },
     { id: "toh", role: "claimsw", say: "Toh", at: T.toh, enterLen: 6, size: 84, x: 80, y: 700, out: T.cold2 + 4 },
     { id: "tohfact", role: "claimsw", say: "fact", at: T.fact2, enterLen: 8, width: 920, x: 80, y: 1060, out: T.cold2 + 4 },
     { id: "kya", role: "claimsw", say: "kya hai?", beats: [T.kya, T.hai5], at: T.kya, enterLen: 6, size: 84, align: "r", x: 1000, y: 1250, out: T.cold2 + 4 },
-    { id: "liye", role: "answers", say: "Cold email\nke liye", beats: [T.cold2, T.email3, T.ke, T.liye].map((v) => v - 3), at: T.cold2 - 3, size: 84, x: 80, y: 400, out: T.dheere - 2 },
+    { id: "liye", role: "answers", say: "Cold email\nke liye", beats: [T.cold2, T.email3, T.ke, T.liye].map((v) => v - 3), at: T.cold2 - 3, size: 104, x: 80, y: 480, out: T.dheere - 2 },
     { id: "alag", role: "answers", say: "alag", at: T.alag - 3, enterLen: 8, size: 150, x: 80, y: 960, open: [{ at: T.alag + 3, len: 16, px: 144 }], out: T.dheere - 2 },
-    { id: "domains", role: "answers", say: "domains.", at: T.domains - 4, enterLen: 10, width: 920, x: 80, y: FLOOR, out: T.dheere - 4, exit: "sink", exitLen: 7 },
+    { id: "domains", deep: true, role: "answers", say: "domains.", at: T.domains - 4, enterLen: 10, width: 920, x: 80, y: FLOOR, out: T.dheere - 4, exit: "sink", exitLen: 7 },
     { id: "dheere", role: "answers", say: "Dheere\ndheere", beats: [T.dheere - 2, T.dheere2 - 2], at: T.dheere - 2, enter: "rise", enterLen: 18, size: 84, x: 80, y: 700, out: T.mail - 1 },
     { id: "warm", role: "answers", say: "[*0.5:w][*0.6:a][*0.75:r][*0.95:m][*1.15:-][*1.4:u][*1.75:p.]", beats: [0, 2, 4, 6, 8, 10, 12].map((v) => T.warm - 3 + v), at: T.warm - 3, enterLen: 8, width: 920, x: 80, y: FLOOR - 76, out: T.mail - 1 },
     // the last claim. It is touched like the others, and it stands: the fact goes under it
@@ -61,7 +61,7 @@ export const film: Film = {
     { id: "fact", role: "answers", say: "Fact.", at: T.knock - 5, enter: "knock", width: 920, x: -846, y: FLOOR, moves: [{ at: T.knock + 2, len: 13, x: 80, curve: "glide" }, { at: T.sink, len: 16, y: FLOOR + 792, curve: "hand" }], over: true, out: T.sink + 16 },
     // all that was said has gone into the ground; the name is what stands on it
     { id: "url", role: "answers", say: "Mailinfra", at: T.sink + 16, enter: "cut", width: 920, x: 80, y: FLOOR, recast: [{ at: T.sink + 22, word: 0, to: "answers", say: "Mailinfra.co", how: "blend", len: 10 }], under: { at: T.agree + 8, colour: WHITE } },
-    { id: "free", role: "answers", say: "Free mein start karo.", beats: [T.free, T.mein2, T.start, T.karo].map((v) => v - 2), at: T.free - 2, size: 62, x: 80, y: 480, moves: [{ at: T.agree + 12, len: 9, y: 576, curve: "fall" }] },
+    { id: "free", role: "answers", say: "Free mein start karo.", beats: [T.free, T.mein2, T.start, T.karo].map((v) => v - 2), at: T.free - 2, size: 62, x: 80, y: 480, out: T.agree + 9, exit: "up", exitLen: 9 },
     { id: "pay", role: "answers", say: "[claims:Paise tab,]\njab kaam kare.", beats: [T.paise, T.tab, T.jab, T.kaam, T.kare].map((v) => v - 3), at: T.paise - 3, width: 920, block: true, gap: 40, x: 80, y: 790, moves: [{ at: T.agree + 12, len: 9, y: 886, curve: "fall" }],
       recast: [{ at: T.agree, word: 0, to: "answers", how: "blend", len: 8 }, { at: T.agree + 5, word: 1, to: "answers", how: "blend", len: 8 }] },
   ],

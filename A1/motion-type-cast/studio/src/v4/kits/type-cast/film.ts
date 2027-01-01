@@ -15,7 +15,7 @@ export type Line = {
   x?: number; y?: number; align?: Side; size?: number; width?: number; block?: boolean; gap?: number; lead?: number; rot?: number; colour?: string;
   manner?: Manner; beats?: number[]; enter?: Enter; exit?: Exit; exitLen?: number; enterLen?: number;
   moves?: Move[]; recast?: Recast[]; stop?: { at: number; after: number }; push?: { by: string; dx?: number; dy?: number; len?: number }[];
-  from?: { line: string; len?: number }; shiver?: { at: number; len: number; px?: number }[]; tip?: { at: number; len?: number; rot: number; curve?: Curve }[]; open?: { at: number; len?: number; px: number; curve?: Curve }[]; shove?: string; under?: { at: number; colour: string }; drift?: number; climb?: number; set?: boolean; over?: boolean; quick?: boolean;
+  from?: { line: string; len?: number }; shiver?: { at: number; len: number; px?: number }[]; tip?: { at: number; len?: number; rot: number; curve?: Curve }[]; open?: { at: number; len?: number; px: number; curve?: Curve }[]; shove?: string; under?: { at: number; colour: string }; deep?: boolean; drift?: number; climb?: number; set?: boolean; over?: boolean; quick?: boolean;
 };
 export type Ground = { at: number; colour: string; how?: "cut" | "up" | "down" | "left" | "right"; len?: number; top?: number; bottom?: number; from?: number };
 export type Film = {
@@ -112,8 +112,8 @@ export const planOf = (film: Film): Map<string, Plan> => {
       if (r.how === "run") { const via = r.via ?? [], step = (r.len ?? via.length * 4) / Math.max(1, via.length); via.forEach((v, k) => put(Math.round(r.at + k * step), v, r.say, 0)); put(Math.round(r.at + via.length * step), r.to, r.say, 0); }
       else if (r.how === "spread") {
         // letter by letter from the front, each on a clean cut; the rest is still in the old face and everything stays level
-        const old = last().words[i]!, a = [...typed(old.t, film.cast[old.role]!.caps)], z = [...typed(r.say ?? old.t, film.cast[r.to]!.caps)], n = Math.max(a.length, z.length), len = r.len ?? n * 2;
-        for (let k = 1; k < n; k++) { const mid = { ...old, t: [...z.slice(0, k), ...a.slice(k)].join(""), by: [...z.slice(0, k).map(() => r.to), ...a.slice(k).map(() => old.role)] }, w = last().words.map((q, j) => (j === i ? mid : q)); states.push({ at: Math.round(r.at + ((k - 1) * len) / n), words: w, lay: setWords(film, line, w), blendLen: 0, target: i }); }
+        const old = last().words[i]!, a = [...typed(old.t, film.cast[old.role]!.caps)], z = [...typed(r.say ?? old.t, film.cast[r.to]!.caps)], n = Math.min(a.length, z.length), len = r.len ?? n * 2, zn = (k: number) => Math.round((k * z.length) / n), an = (k: number) => Math.round((k * a.length) / n);
+        for (let k = 1; k < n; k++) { const mid = { ...old, t: [...z.slice(0, zn(k)), ...a.slice(an(k))].join(""), by: [...z.slice(0, zn(k)).map(() => r.to), ...a.slice(an(k)).map(() => old.role)] }, w = last().words.map((q, j) => (j === i ? mid : q)); states.push({ at: Math.round(r.at + ((k - 1) * len) / n), words: w, lay: setWords(film, line, w), blendLen: 0, target: i }); }
         put(Math.round(r.at + ((n - 1) * len) / n), r.to, r.say, 0);
       } else put(r.at, r.to, r.say, r.how === "blend" ? (r.len ?? 10) : 0);
     }
@@ -227,7 +227,7 @@ const signsOf = (film: Film, p: Plan, f: number, bare_ = false): Sign[] => {
       const t = n ? lin(f + 1, at, at + n) : 1;
       if (how === "drop") { const u = f + 1 - at; e.dy = u < n ? -Math.max(420, h * 2.2) * (1 - (u / n) ** 1.9) : [h * 0.05, h * 0.025, 0][u - n] ?? 0; e.still = u >= n + 2; }
       else if (how === "push") { const u = f + 1 - at; e.dy = u < n ? Math.max(460, h * 2.4) * (1 - (u / n) ** 1.7) : [-h * 0.05, -h * 0.02, 0][u - n] ?? 0; e.still = u >= n + 2; }
-      else if (how === "rise") { const u = soft(f + 1, at, n); e.dy = h * 2 * (1 - u); e.clip = u < 1; e.still = u > 0.99; }
+      else if (how === "rise") { const u = soft(f + 1, at, n); e.dy = h * (l.deep ? 2.6 : 2) * (1 - u); e.clip = u < 1 && !l.deep; e.still = u > 0.99; }
       else if (how === "knock") { const u = f + 1 - at; e.dx = u < n ? -620 * (1 - u / n) : 0; e.still = u >= n; }
       else if (how === "left" || how === "right") { const u = soft(f + 1, at, n); e.dx = (how === "left" ? -1 : 1) * 1100 * (1 - u); e.still = u > 0.99; }
       else if (how === "grow") { const u = soft(f + 1, at, n); e.k = mix(0.25, 1, u); e.px = word0.x; e.py = c.y; e.still = u > 0.99; }
@@ -240,7 +240,7 @@ const signsOf = (film: Film, p: Plan, f: number, bare_ = false): Sign[] => {
       if (p.exit === "up") e.dy = -1900 * t; else if (p.exit === "down") e.dy = 1900 * t; else if (p.exit === "left") e.dx = -1300 * t; else if (p.exit === "right") e.dx = 1300 * t;
       else if (p.exit === "shoved") e.dx = shove;
       else if (p.exit === "shrink") { e.k = Math.max(0.001, 1 - t); e.px = 0; e.py = c.y - h / 2; }
-      else if (p.exit === "sink") { e.dy = h * 2.6 * t; e.clip = true; }
+      else if (p.exit === "sink") { e.dy = h * 2.6 * t; e.clip = !l.deep; }
       else if (p.exit === "drain") { const late = chance(c.word * 7 + c.n, 3) * 8, u = fall(f + 1, p.out + late, p.exitLen - 6); e.dy = 1900 * u; e.dx = (chance(c.word * 3 + c.n, 5) - 0.5) * 640 * u; e.rot = (chance(c.word * 5 + c.n, 9) - 0.5) * 50 * u; }
     }
     void role; put(key, d, c, x, y, s, fill, bx, e);

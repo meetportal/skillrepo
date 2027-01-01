@@ -59,7 +59,7 @@ Pairs that always work (apart 1.5 and more): `dela` + `newsreader`, `unbounded` 
 - **Silence is a line too.** 10 to 20 frames before the turn, nothing moves, nothing sounds.
 - First frame: the first word already lands (`at: -5`). Last second: one small thing is still said.
 - Grounds: at most one change in 45 frames. A cut for a blow, a wipe of 12 for a change of mood.
-- `from` and `drain` together: the falling letters pass the ones that stay for 6 to 8 frames. Let the new line stand higher than the old one, or use `exit: "cut"`.
+- `from` and `drain` together: falling letters cross the ones that stay for 6 to 8 frames. Let the new line stand above the first row of the old one, or use `exit: "cut"`.
 - **Ten seconds** hold two roles, one change of face and about ten words.
 
 ## Devices
@@ -198,13 +198,15 @@ Pixels, y down. Frames are whole numbers, 30 a second. Colours with six figures.
 - **from**: `{ line: "question", len: 14 }`: letters arrive on the `beats` of this line and start `len` before; the first line's `out` is when the others leave. Capitals count as the same letter; a letter that is missing there simply appears (the check says which).
 - **climb**: 1285: the newest row stands there, older ones go up and out (with `block`, `set: true`). **drift**: 1.03 grows slowly all its life, from its `x`, `y`: with `width` start at 890 or less. **shiver**: `[{ at, len: 18, px: 9 }]`, once.
 - **over: true** may lie on another line; **set: true** may leave the frame, its place and contrast are not checked; **quick: true** one of a run, not read on its own, its time is not checked.
-- Helpers: `<CastFilm film={film} f={f}>` draws all, children lie above; `boxOf(film, "plan")` the ink `[x0, y0, x1, y1]` with all words; `apart("dela", "newsreader")`; `signs(film, f)` every letter of a frame with its box.
+- Helpers: `<CastFilm film={film} f={f}>` draws all, children lie above; `boxOf(film, "plan", 120)` the ink `[x0, y0, x1, y1]` with all words as they stand at frame 120 (before a `recast` the old word, without a frame the last one); `apart("dela", "newsreader")`; `signs(film, f)` every letter of a frame with its box.
 
 ## Checks and traps
 
 - The list "when each line can be read" is the film as a reader gets it. Read it aloud.
 - **Ransom note**: three faces at once, or a face only for one word without a reason. Take one away.
 - **"lie on each other"**: a tall face at a `width` is much higher than a wide one. Ask `boxOf`, leave 40 px.
+- **The wrong word is the giant**: with `block` the shortest row becomes the tallest. Break the rows so that the word that matters is short.
+- **Accidental words** while a `spread` runs ("Boy" between "Buy" and "Borrow"): look at each step; `len` at 1 frame a letter hides it.
 - **Blend looks like a stain**: the letters are different. Use `spread`.
 - **Thin faces** vanish under size 60 on a phone: `antonio` from 80 up.
 - **`width` with `infra.co`**: the row gets longer, so everything in it gets smaller; that is meant.
@@ -212,7 +214,7 @@ Pixels, y down. Frames are whole numbers, 30 a second. Colours with six figures.
 - **All at the left edge in the middle of the frame**: the commonest weakness. Use the right edge, the height, and one word that fills the frame.
 - **Empty lower third**: let rows come from below (`push`), let a thin face stand over the whole height. No reading text there.
 - **Digits**: the faces have them; `flow_check` calls them a fault because numbers as words read better. Skip that line of the check if you need one.
-- **"the last frames are frozen"**: let the last small line arrive 25 to 35 frames before the end, or `drift` on the name.
+- **"the last frames are frozen"**: in the last 20 frames something must still move, a `cut` or a landed word does not count. Give the last line `drift: 1.1`.
 
 ## Other subjects
 
