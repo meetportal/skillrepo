@@ -2,9 +2,9 @@
 
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<id>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
 
-film.json holds "frames", "pen": [[speed px a frame on screen, pressure 0 to 1, x 0 to 1], ...] a frame (written by tools/ink_check.ts; the pen on paper is made from it), "scratch" (its level), "bed": [{"from", "to", "chord": ["D2","A2","E3"], "db", "bright"}] and
-"sounds": [{"f": frame of contact, "s": name, "db", "note", "len" (frames), "to" (note), "pan"}]
-Names: tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat, dot (the pen is set down), lift (it leaves), swish (a quick stroke), and paper: sheet crease land pat stamp tear ink. Level -20 is a clear event, -30 a detail.
+film.json (written by tools/tile_check.ts) holds "frames", "roll": [[speed px a frame, x 0 to 1], ...] a frame with its level "roll_db", "bed": [{"from", "to", "chord": ["D2","A2","E3"], "db", "bright", "fade", "fall"}] and
+"sounds": [{"f": frame of contact, "s": name, "db", "note", "len" (frames), "to" (note), "pan", "big" (clack only)}]
+Names: clack flap scrape ratchet knock bump (the tiles make these themselves), tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat dot lift swish sheet crease land pat stamp tear ink. Level -20 is a clear event, -30 a detail.
 Every sound starts on its frame; air is centred on it. Master: -14 LUFS, true peak under -1 dB."""
 import argparse
 import json
@@ -102,11 +102,23 @@ def make(c):
         x = t(.05); y = norm(noise(.05, 3000, 10000)) * np.exp(-((x - .015) * 120) ** 2)
     elif s == "swish":   # one quick stroke, crossing out
         x = np.linspace(0, 1, int(n * R)); y = noise(n, 1400, 6500) * np.sin(np.pi * x ** .6) ** 1.4 * (.7 + .3 * np.sin(2 * np.pi * 61 * x * n))
+    elif s == "clack":   # a tile comes to lie: short ceramic knock with the note inside; big: 0 to 1 gives it a body
+        x = t(.28); g = c.get("big", .6); y = .8 * np.sin(2 * np.pi * f * 2 * x) * np.exp(-x * 42) + .34 * np.sin(2 * np.pi * f * 5.4 * x) * np.exp(-x * 120) + .7 * g * np.sin(2 * np.pi * (f / 2 * x + 9 * (1 - np.exp(-x * 70)) / 20)) * np.exp(-x * 24) + .4 * norm(noise(.28, 1400, 7000)) * np.exp(-x * 320)
+    elif s == "flap":   # a tile is turned over: air, then it lies
+        x = t(.2); y = .8 * norm(noise(.2, 500, 3600)) * np.exp(-x * 75) + .6 * np.sin(2 * np.pi * f * 1.5 * x) * np.exp(-x * 46)
+    elif s == "scrape":   # the edge of a turning square on its neighbours
+        x = np.linspace(0, 1, int(n * R)); y = noise(n, 900, 3800) * np.sin(np.pi * x ** 1.3) ** 1.6 * (.7 + .3 * np.sin(2 * np.pi * 47 * x * n))
+    elif s == "ratchet":
+        x = t(.09); y = .7 * norm(noise(.09, 2200, 9000)) * np.exp(-x * 420) + .6 * np.sin(2 * np.pi * f * 3 * x) * np.exp(-x * 120)
+    elif s == "knock":   # it does not go
+        x = t(.22); y = np.sin(2 * np.pi * (f * .75 * x)) * np.exp(-x * 34) + .5 * np.sin(2 * np.pi * 330 * x) * np.exp(-x * 90) + .25 * norm(noise(.22, 300, 2400)) * np.exp(-x * 160)
+    elif s == "bump":   # the runner meets a shut tile
+        x = t(.2); y = np.sin(2 * np.pi * (f * x + f * .5 * (1 - np.exp(-x * 60)) / 60)) * np.exp(-x * 30) + .3 * np.sin(2 * np.pi * 900 * x) * np.exp(-x * 160)
     elif s == "ink":   # the stamp lets go
         x = t(.09); y = norm(noise(.09, 2200, 9000)) * np.exp(-((x - .03) * 70) ** 2)
     else:
         raise SystemExit(f"no sound called {s}")
-    return edge(norm(y)) * 10 ** (c.get("db", -24) / 20)
+    return edge(norm(y)) * 10 ** ((c.get("db") or -24) / 20)
 
 
 p = argparse.ArgumentParser()
@@ -127,18 +139,18 @@ for c in film["sounds"]:
     st = np.stack([y * np.cos(th), y * np.sin(th)], 1) * 1.2
     dry[i:i + len(y)] += st
     wet[i:i + len(y)] += st * c.get("room", .16)
-pen = film.get("pen")
-if pen and film.get("scratch", -26) is not False:
-    # the nib on paper: grain that follows the speed of the line, brighter when it is quick, silent in the air
-    q = np.asarray(pen, float); at = np.arange(N) / R * FPS; k = np.arange(len(q)) + .5
-    v = np.interp(at, k, np.clip(q[:, 0] / 60, 0, 1.4)); pr = np.interp(at, k, q[:, 1]); pan = np.interp(at, k, np.clip(q[:, 2], 0, 1))
+roll = film.get("roll")
+if roll:
+    # the runner in its channel: a low, even murmur that follows its speed
+    q = np.asarray(roll, float); at = np.arange(N) / R * FPS; k = np.arange(len(q)) + .5
+    v = np.interp(at, k, np.clip(q[:, 0] / 40, 0, 1.5)); pan = np.interp(at, k, q[:, 1])
     raw = rng.standard_normal(N)
-    low, high = (sosfilt(butter(2, b, "band", fs=R, output="sos"), raw) for b in ((500, 2200), (2400, 7500)))
-    grain = np.interp(np.cumsum(.4 + v * 2.2) / R * 160, np.arange(400000), rng.uniform(.35, 1, 400000))   # fibres pass under the nib
-    y = (low / low.std() * (1 - .55 * np.clip(v, 0, 1)) + .6 * high / high.std() * np.clip(v, 0, 1)) * np.clip(v, 0, 1.2) ** .7 * (.55 + .45 * pr) * grain
-    y = y / (np.sqrt((y[v > .05] ** 2).mean()) + 1e-9 if (v > .05).any() else 1) * 10 ** ((film.get("scratch", -26) - 6) / 20)
+    low, high = (sosfilt(butter(2, e, "band", fs=R, output="sos"), raw) for e in ((140, 520), (1100, 2600)))
+    y = (low / low.std() + .18 * high / high.std() * np.clip(v, 0, 1)) * np.clip(v, 0, 1.3) ** .8 * (.8 + .2 * np.sin(2 * np.pi * np.cumsum(4 + 9 * v) / R))
+    on = v > .05
+    y = y / (np.sqrt((y[on] ** 2).mean()) + 1e-9 if on.any() else 1) * 10 ** (((film.get("roll_db") or -34) - 4) / 20)
     th = (.3 + .4 * pan) * np.pi / 2
-    st = np.stack([y * np.cos(th), y * np.sin(th)], 1); dry[:N] += st; wet[:N] += .1 * st
+    dry[:N] += np.stack([y * np.cos(th), y * np.sin(th)], 1)
 for b in film.get("bed", []):
     i, j = int(b["from"] / FPS * R), min(int(b["to"] / FPS * R), len(bed))
     x = np.arange(j - i) / R
@@ -158,7 +170,7 @@ ir = rng.standard_normal((int(1.1 * R), 2)) * np.exp(-np.arange(int(1.1 * R)) / 
 ir = sosfilt(butter(2, [250, 6000], "band", fs=R, output="sos"), ir, axis=0)
 ir /= np.sqrt((ir ** 2).sum(0))
 fx = dry + np.stack([fftconvolve(wet[:, k], ir[:, k])[: len(wet)] for k in (0, 1)], 1)
-fx, bed = fx[:N] * 10 ** (film.get("fx_db", 7) / 20), bed[:N] * 10 ** (film.get("bed_db", 3) / 20)
+fx, bed = fx[:N] * 10 ** ((film.get("fx_db") or 7) / 20), bed[:N] * 10 ** ((film.get("bed_db") or 3) / 20)
 out = fx + bed
 if a.voice:
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(a.voice), "-af", f"aresample=48000,aformat=channel_layouts=stereo,{VOICE_CHAIN}", "-f", "f32le", "-ac", "2", "-ar", str(R), "-"], check=True, capture_output=True).stdout
