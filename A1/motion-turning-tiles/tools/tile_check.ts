@@ -98,7 +98,7 @@ for (const w of film.words ?? []) {
     if (ok && a < 0) a = f;
     if (!ok && a >= 0) { if (f - a > best[1] - best[0]) best = [a, f]; a = -1; }
   }
-  if (best[1] === 0) { if (!w.set) faults.push(`"${w.text}" is never upright and inside the reading zone; at ${Math.min(end - 1, arrived + 10)} it stands at ${box(Math.max(0, Math.min(end - 1, arrived + 10))).map(Math.round)}`); continue; }
+  if (best[1] === 0) { if (!w.set) faults.push(`"${w.text}" is never upright and inside the reading zone; at ${Math.min(end - 1, arrived + 10)} it stands at ${box(Math.max(0, Math.min(end - 1, arrived + 10))).map(Math.round)} (left, top, right, bottom; allowed 70, 270, 1010, 1300)`); continue; }
   const mid = Math.floor((best[0] + best[1]) / 2), z = camera(film, mid)[2];
   // words on a way: the tube through each tile as arms from its middle to its open edges
   if (!w.set && !w.stuck && !w.plate) for (const bb of film.boards) {

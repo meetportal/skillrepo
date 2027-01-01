@@ -77,12 +77,15 @@ export const FIGURES: Record<string, (c: number, r: number) => number> = {
   same: () => 0,
   fins: (c, r) => mod(c + r, 2) * 2,
 };
-/** pattern(0, 0, 5, 8, "quarter", "domes", "ink/cream"); the colours may be a rule (c, r) => "ink/paper" */
-export const pattern = (c: number, r: number, w: number, h: number, kind: Kind, figure: string, colours: string | ((c: number, r: number) => string) = ""): Put[] => {
+/** pattern(0, 0, 5, 8, "quarter", "domes", "ink/cream"); the colours may be a rule (c, r) => "ink/paper".
+ *  `turn`: quarters for every tile (domes with turn 2 hang down), `shift`: the figure begins some columns and rows later. */
+export const pattern = (c: number, r: number, w: number, h: number, kind: Kind, figure: string, colours: string | ((c: number, r: number) => string) = "", o: { turn?: number; shift?: [number, number] } = {}): Put[] => {
+  if (/\d/.test(kind)) throw new Error(`pattern: "${kind}" has quarters in it; write the kind alone and { turn: ${kind.replace(/\D/g, "")} } at the end`);
+  const [sc, sr] = o.shift ?? [0, 0];
   const law = FIGURES[figure];
   if (!law) throw new Error(`no figure "${figure}"; there are ${Object.keys(FIGURES).join(", ")}`);
   const off = kind === "bend" || kind === "twin" ? 2 : 0; // their round corner lies at the other end of the tile
-  return field(c, r, w, h, (x, y) => `${kind}${mod(law(x - c, y - r) + off)}${colours ? ":" + (typeof colours === "string" ? colours : colours(x, y)) : ""}`);
+  return field(c, r, w, h, (x, y) => `${kind}${mod(law(x - c + sc, y - r + sr) + off + (o.turn ?? 0))}${colours ? ":" + (typeof colours === "string" ? colours : colours(x, y)) : ""}`);
 };
 
 /* Letters. Three rows: top, middle, foot; b bend, c corner, i bar, t tee, f fork, e end, u spur, n slant, k nick and j nock the long diagonal of N, l tail, v vee, w vane, o stop, . flat */
