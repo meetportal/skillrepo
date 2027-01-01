@@ -11,7 +11,7 @@ const film = (await import(path.resolve(file))).film as Film, fault: string[] = 
 const end = (code = 1) => { console.log([...note.map((q) => "NOTE " + q), ...fault.map((q) => "FAULT " + q)].join("\n") || "clean"); process.exit(code); };
 const HEX = /^#[0-9a-fA-F]{6}$/, FORMS = /^(#[0-9a-fA-F]{6}|ink|dim|accent)$/;
 for (const k of ["ground", "ink", "dim", "accent"] as const) if (!HEX.test(film.look?.[k] ?? "")) fault.push(`look.${k} has to be "#rrggbb", is ${JSON.stringify(film.look?.[k])}`);
-const KNOWN = new Set("at len every curve snd add to from beats first last before after tick thru untick refuse strike dim unstrike move swing gap by drop keep out side rename say indent fold into open light only tint color resize grow x y size lines bare over rest back mark unmark remark hole heave hold jolt place lead sentence aside under set hush flood ink accent".split(" "));
+const KNOWN = new Set("at len every curve snd add to from beats first last before after tick thru untick refuse strike dim unstrike move swing gap by drop keep out side rename say indent fold into open light only tint color resize grow x y size lines bare over rest back mark unmark remark hole heave hold jolt share place lead sentence aside under set hush flood ink accent".split(" "));
 const CURVE = ["glide", "soft", "leave", "fall", "hand", "even", "cut", "knock"];
 for (const e of film.events) {
   for (const k of Object.keys(e)) if (!KNOWN.has(k)) fault.push(`event at ${e.at}: there is no property "${k}"`);
