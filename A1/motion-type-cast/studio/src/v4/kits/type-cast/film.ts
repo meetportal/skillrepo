@@ -3,8 +3,8 @@ import { clamp, chance, Curve, CURVES, fall, hand, leave, lin, mix, soft, tint }
 import { Face, FaceName, FACES } from "./faces";
 
 export type Side = "l" | "c" | "r";
-export type Enter = "cut" | "drop" | "push" | "rise" | "left" | "right" | "grow" | "spell";
-export type Exit = "cut" | "up" | "down" | "left" | "right" | "shrink" | "drain" | "sink";
+export type Enter = "cut" | "drop" | "push" | "rise" | "left" | "right" | "grow" | "spell" | "knock";
+export type Exit = "cut" | "up" | "down" | "left" | "right" | "shrink" | "drain" | "sink" | "topple" | "shoved";
 export type Manner = "say" | "shout" | "aside" | "whisper" | "mutter";
 /** A role: who speaks. `side` is where it stands, `tempo` frames from word to word, `caps` speaks in capitals, `scale` times the size of the others, `track` letter space in thousandths. */
 export type Role = { face: FaceName; colour: string; side?: Side; enter?: Enter; exit?: Exit; tempo?: number; caps?: boolean; scale?: number; track?: number };
@@ -15,9 +15,9 @@ export type Line = {
   x?: number; y?: number; align?: Side; size?: number; width?: number; block?: boolean; gap?: number; lead?: number; rot?: number; colour?: string;
   manner?: Manner; beats?: number[]; enter?: Enter; exit?: Exit; exitLen?: number; enterLen?: number;
   moves?: Move[]; recast?: Recast[]; stop?: { at: number; after: number }; push?: { by: string; dx?: number; dy?: number; len?: number }[];
-  from?: { line: string; len?: number }; shiver?: { at: number; len: number; px?: number }[]; drift?: number; climb?: number; set?: boolean; over?: boolean; quick?: boolean;
+  from?: { line: string; len?: number }; shiver?: { at: number; len: number; px?: number }[]; tip?: { at: number; len?: number; rot: number; curve?: Curve }[]; open?: { at: number; len?: number; px: number; curve?: Curve }[]; drift?: number; climb?: number; set?: boolean; over?: boolean; quick?: boolean;
 };
-export type Ground = { at: number; colour: string; how?: "cut" | "up" | "down" | "left" | "right"; len?: number };
+export type Ground = { at: number; colour: string; how?: "cut" | "up" | "down" | "left" | "right"; len?: number; top?: number; bottom?: number; from?: number };
 export type Film = {
   id: string; frames: number; cast: Record<string, Role>; grounds: Ground[]; lines: Line[]; rest_from: number;
   bed?: Record<string, unknown>[]; sounds?: Record<string, unknown>[]; fx_db?: number; bed_db?: number;
@@ -88,8 +88,8 @@ type Plan = { line: Line; words: Word[]; on: number[]; states: State[]; hide: Se
 const plans = new WeakMap<Film, Map<string, Plan>>();
 const bare = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 export const findWord = (words: Word[], w: number | string) => (typeof w === "number" ? w : words.findIndex((q) => bare(q.t) === bare(w)));
-const ENTER: Record<Enter, number> = { cut: 0, drop: 8, push: 7, rise: 12, left: 12, right: 12, grow: 10, spell: 2 };
-const EXIT: Record<Exit, number> = { cut: 0, up: 8, down: 8, left: 8, right: 8, shrink: 7, drain: 18, sink: 9 };
+const ENTER: Record<Enter, number> = { cut: 0, drop: 8, push: 7, rise: 12, left: 12, right: 12, grow: 10, spell: 2, knock: 5 };
+const EXIT: Record<Exit, number> = { cut: 0, up: 8, down: 8, left: 8, right: 8, shrink: 7, drain: 18, sink: 9, topple: 18, shoved: 16 };
 
 export const planOf = (film: Film): Map<string, Plan> => {
   const hit = plans.get(film); if (hit) return hit;
@@ -104,7 +104,10 @@ export const planOf = (film: Film): Map<string, Plan> => {
     }
     const states: State[] = [{ at: -1e9, words, lay: setWords(film, line, words), blendLen: 0, target: -1 }];
     for (const r of [...(line.recast ?? [])].sort((a, b) => a.at - b.at)) {
-      const last = () => states[states.length - 1]!, i = findWord(last().words, r.word); if (i < 0 || i >= words.length) throw new Error(`line "${line.id}": recast finds no word "${r.word}" in ${words.map((w) => w.t).join(" ")}`);
+      const last = () => states[states.length - 1]!;
+      // "*": the whole line at once
+      if (r.word === "*") { const w = last().words.map((q) => ({ ...q, role: r.to, by: undefined })); states.push({ at: r.at, words: w, lay: setWords(film, line, w), blendLen: r.how === "blend" ? (r.len ?? 10) : 0, target: -2 }); continue; }
+      const i = findWord(last().words, r.word); if (i < 0 || i >= words.length) throw new Error(`line "${line.id}": recast finds no word "${r.word}" in ${words.map((w) => w.t).join(" ")}`);
       const put = (at: number, to: string, say: string | undefined, blendLen: number) => { const w = last().words.map((q, k) => (k === i ? { ...q, role: to, t: say ?? q.t, by: undefined } : q)); states.push({ at, words: w, lay: setWords(film, line, w), blendLen, target: i }); };
       if (r.how === "run") { const via = r.via ?? [], step = (r.len ?? via.length * 4) / Math.max(1, via.length); via.forEach((v, k) => put(Math.round(r.at + k * step), v, r.say, 0)); put(Math.round(r.at + via.length * step), r.to, r.say, 0); }
       else if (r.how === "spread") {
@@ -161,17 +164,22 @@ const signsOf = (film: Film, p: Plan, f: number, bare_ = false): Sign[] => {
       box: [x + bx[0]! * ss, y + bx[1]! * ss, x + bx[2]! * ss, y + bx[3]! * ss],
       ...(extra.clip ? { clip: [-200, b.y + ly * b.size - g.asc * s * 1.35 * b.size, 1480, (g.asc * 1.35 + 30) * s * b.size] as [number, number, number, number] } : {}) });
   };
+  // pushed out by the ground that comes in over it: the line starts to move when the edge touches its ink
+  let shove = 0;
+  if (leaving && p.exit === "shoved") { const g = groundAt(film, f).pop()!, bx = signsOf(film, p, f, true).map((q) => q.box), x0 = Math.min(...bx.map((q) => q[0])), x1 = Math.max(...bx.map((q) => q[2])); shove = g.x > 0 ? Math.min(0, g.x - 14 - x1) : Math.max(0, g.w + 14 - x0); }
+  // letters step apart, the first one stays
+  const opened = (l.open ?? []).reduce((a, q) => a + q.px * CURVES[q.curve ?? "soft"](f, q.at, q.len ?? 14), 0), nth = (c: Cell) => st.lay.cells.filter((q) => q.y === c.y && q.x < c.x).length;
   const all = new Set<string>();
-  const walk = [...cells, ...(old ?? []).filter((o) => o.word === st.target && !cells.some((c) => c.word === o.word && c.n === o.n))];
+  const walk = [...cells, ...(old ?? []).filter((o) => (st.target === -2 || o.word === st.target) && !cells.some((c) => c.word === o.word && c.n === o.n))];
   for (const c of walk) {
     const key = `${l.id}.${c.word}.${c.n}`; if (all.has(key)) continue; all.add(key);
     if (p.hide.has(c.word)) continue;
     const gone = !cells.includes(c), face = faceOf(film, c.role), g = face.glyphs[c.ch]!, role = film.cast[c.role]!;
     const ink = (r: string) => (r === l.role ? (b.colour ?? film.cast[r]!.colour) : film.cast[r]!.colour);
-    let d = g.d, x = c.x, y = c.y, s = c.s, fill = ink(c.role), bx = g.b;
+    let d = g.d, x = c.x + opened * nth(c), y = c.y, s = c.s, fill = ink(c.role), bx = g.b;
     if (old) {
       const o = old.find((q) => q.word === c.word && q.n === c.n);
-      if (c.word === st.target) {
+      if (st.target === -2 || c.word === st.target) {
         const wo = old.filter((q) => q.word === c.word), edge = (q: Cell) => q.x + faceOf(film, q.role).glyphs[q.ch]!.w * q.s;
         const a = gone ? c : (o ?? { ...c, x: edge(wo[wo.length - 1]!), s: 0.001 }), z = gone ? { ...c, x: edge(cells.filter((q) => q.word === c.word).pop() ?? c), s: 0.001 } : c;
         const ga = faceOf(film, a.role).glyphs[a.ch]!; d = blend(ga.d, faceOf(film, z.role).glyphs[z.ch]!.d, bt); x = mix(a.x, z.x, bt); y = mix(a.y, z.y, bt); s = mix(a.s, z.s, bt); fill = tint(ink(a.role), ink(z.role), bt);
@@ -197,6 +205,7 @@ const signsOf = (film: Film, p: Plan, f: number, bare_ = false): Sign[] => {
       if (how === "drop") { const u = f + 1 - at; e.dy = u < n ? -Math.max(420, h * 2.2) * (1 - (u / n) ** 1.9) : [h * 0.05, h * 0.025, 0][u - n] ?? 0; e.still = u >= n + 2; }
       else if (how === "push") { const u = f + 1 - at; e.dy = u < n ? Math.max(460, h * 2.4) * (1 - (u / n) ** 1.7) : [-h * 0.05, -h * 0.02, 0][u - n] ?? 0; e.still = u >= n + 2; }
       else if (how === "rise") { const u = soft(f + 1, at, n); e.dy = h * 2 * (1 - u); e.clip = u < 1; e.still = u > 0.99; }
+      else if (how === "knock") { const u = f + 1 - at; e.dx = u < n ? -620 * (1 - u / n) : 0; e.still = u >= n; }
       else if (how === "left" || how === "right") { const u = soft(f + 1, at, n); e.dx = (how === "left" ? -1 : 1) * 1100 * (1 - u); e.still = u > 0.99; }
       else if (how === "grow") { const u = soft(f + 1, at, n); e.k = mix(0.25, 1, u); e.px = word0.x; e.py = c.y; e.still = u > 0.99; }
       else if (how === "spell" && f < at + c.n * n) continue;
@@ -206,11 +215,21 @@ const signsOf = (film: Film, p: Plan, f: number, bare_ = false): Sign[] => {
     if (leaving && taken === undefined) {
       const t = leave(f + 1, p.out, p.exitLen); if (t >= 1 && p.exitLen >= 0 && f >= p.out + p.exitLen - 1) continue; e.still = false;
       if (p.exit === "up") e.dy = -1900 * t; else if (p.exit === "down") e.dy = 1900 * t; else if (p.exit === "left") e.dx = -1300 * t; else if (p.exit === "right") e.dx = 1300 * t;
+      else if (p.exit === "shoved") e.dx = shove;
       else if (p.exit === "shrink") { e.k = Math.max(0.001, 1 - t); e.px = 0; e.py = c.y - h / 2; }
       else if (p.exit === "sink") { e.dy = h * 2.6 * t; e.clip = true; }
       else if (p.exit === "drain") { const late = chance(c.word * 7 + c.n, 3) * 8, u = fall(f + 1, p.out + late, p.exitLen - 6); e.dy = 1900 * u; e.dx = (chance(c.word * 3 + c.n, 5) - 0.5) * 640 * u; e.rot = (chance(c.word * 5 + c.n, 9) - 0.5) * 50 * u; }
     }
     void role; put(key, d, c, x, y, s, fill, bx, e);
+  }
+  // the whole line leans on the corner of its foot, or falls over it
+  const toppling = leaving && p.exit === "topple";
+  if (!bare_ && out.length && (l.tip || toppling)) {
+    let a = 0, moving = toppling; for (const q of l.tip ?? []) { const t = CURVES[q.curve ?? "hand"](f, q.at, q.len ?? 12); if (t > 0 && t < 0.998) moving = true; a = mix(a, q.rot, t); }
+    const t = toppling ? lin(f, p.out, p.out + p.exitLen) : 0, side = a < 0 ? -1 : 1; a = mix(a, 90 * side, 0.4 * t + 0.6 * t * t);
+    const bx = signsOf(film, p, Math.max(f, p.on[p.on.length - 1]!), true).map((q) => q.box), px = side > 0 ? Math.max(...bx.map((q) => q[2])) : Math.min(...bx.map((q) => q[0])), py = Math.max(...bx.map((q) => q[3]));
+    const c = Math.cos((a * Math.PI) / 180), z = Math.sin((a * Math.PI) / 180), dx = (side > 0 ? 1120 - px : -40 - px) * t ** 3, turn = (x: number, y: number): [number, number] => [px + (x - px) * c - (y - py) * z + dx, py + (x - px) * z + (y - py) * c];
+    if (a) for (const q of out) { const k = [turn(q.box[0], q.box[1]), turn(q.box[2], q.box[1]), turn(q.box[0], q.box[3]), turn(q.box[2], q.box[3])]; [q.x, q.y] = turn(q.x, q.y); q.rot += a; q.box = [Math.min(...k.map((v) => v[0])), Math.min(...k.map((v) => v[1])), Math.max(...k.map((v) => v[0])), Math.max(...k.map((v) => v[1]))]; delete q.clip; if (moving) q.still = false; }
   }
   return out;
 };
@@ -218,8 +237,14 @@ const signsOf = (film: Film, p: Plan, f: number, bare_ = false): Sign[] => {
 export const signs = (film: Film, f: number): Sign[] => film.lines.flatMap((l) => signsOf(film, planOf(film).get(l.id)!, f));
 /** Ink box of a line at a frame, all words there. For placing one line by another. */
 export const boxOf = (film: Film, id: string, f = 1e5): [number, number, number, number] => { const b = signsOf(film, planOf(film).get(id)!, f, true).map((s) => s.box); return [Math.min(...b.map((q) => q[0])), Math.min(...b.map((q) => q[1])), Math.max(...b.map((q) => q[2])), Math.max(...b.map((q) => q[3]))]; };
-/** Grounds of a frame, the last one on top: colour and the part of the frame it covers. */
-export const groundAt = (film: Film, f: number) => film.grounds.filter((g) => f >= g.at).map((g) => { const t = g.how && g.how !== "cut" ? CURVES.glide(f + 1, g.at, g.len ?? 12) : 1, h = g.how; return { colour: g.colour, x: h === "left" ? 1080 * (1 - t) : 0, y: h === "up" ? 1920 * (1 - t) : 0, w: h === "left" || h === "right" ? 1080 * t : 1080, h: h === "up" || h === "down" ? 1920 * t : 1920, done: t >= 1 }; });
+/** Grounds of a frame, the last one on top: colour and the part of the frame it covers. `top` and `bottom` keep it to a band (a floor, a sky), `from` is the height at which a rising or sinking one starts. */
+export const groundAt = (film: Film, f: number) => film.grounds.filter((g) => f >= g.at).map((g) => {
+  const h = g.how ?? "cut", t = h !== "cut" ? CURVES.glide(f + 1, g.at, g.len ?? 12) : 1, top = g.top ?? 0, bottom = g.bottom ?? 1920;
+  const y0 = h === "up" ? mix(g.from ?? bottom, top, t) : top, y1 = h === "down" ? mix(g.from ?? top, bottom, t) : bottom;
+  return { colour: g.colour, x: h === "left" ? 1080 * (1 - t) : 0, y: y0, w: h === "left" || h === "right" ? 1080 * t : 1080, h: Math.max(0, y1 - y0), done: t >= 1 };
+});
+/** The colour behind a point of the frame. */
+export const behind = (film: Film, f: number, x: number, y: number) => groundAt(film, f).filter((g) => x >= g.x && x <= g.x + g.w && y >= g.y && y <= g.y + g.h).pop()!.colour;
 /** How far apart two faces are. Under 1 they look like a mistake, over 1.5 like two people. */
 export const apart = (a: FaceName, b: FaceName) => { const p = FACES[a], q = FACES[b], k = (v: number) => Math.log(Math.min(12, Math.max(0.8, v))); return Math.hypot((p.black - q.black) / 0.2, Math.log(p.wide / q.wide) / 0.35, (p.slant - q.slant) / 12, (k(p.contrast) - k(q.contrast)) / 1.3); };
 export { FACES };

@@ -2,6 +2,7 @@
 import abril from "./faces/abril.json";
 import alfa from "./faces/alfa.json";
 import antonio from "./faces/antonio.json";
+import archivo from "./faces/archivo.json";
 import bagel from "./faces/bagel.json";
 import bodoniItalic from "./faces/bodoni-italic.json";
 import chango from "./faces/chango.json";
@@ -25,5 +26,5 @@ import young from "./faces/young.json";
 
 export type Glyph = { d: string; w: number; b: number[] };
 export type Face = { kind: string; xh: number; cap: number; asc: number; desc: number; black: number; wide: number; contrast: number; slant: number; stem: number; glyphs: Record<string, Glyph>; kern: Record<string, Record<string, number>> };
-export const FACES = { "abril": abril, "alfa": alfa, "antonio": antonio, "bagel": bagel, "bodoni-italic": bodoniItalic, "chango": chango, "courier": courier, "dela": dela, "familjen": familjen, "fredoka": fredoka, "gloock": gloock, "grenze": grenze, "instrument-italic": instrumentItalic, "instrument-sans": instrumentSans, "league": league, "newsreader": newsreader, "newsreader-italic": newsreaderItalic, "shrikhand": shrikhand, "spacemono": spacemono, "stencil": stencil, "syne": syne, "unbounded": unbounded, "young": young } as unknown as Record<FaceName, Face>;
-export type FaceName = "abril" | "alfa" | "antonio" | "bagel" | "bodoni-italic" | "chango" | "courier" | "dela" | "familjen" | "fredoka" | "gloock" | "grenze" | "instrument-italic" | "instrument-sans" | "league" | "newsreader" | "newsreader-italic" | "shrikhand" | "spacemono" | "stencil" | "syne" | "unbounded" | "young";
+export const FACES = { "abril": abril, "alfa": alfa, "antonio": antonio, "archivo": archivo, "bagel": bagel, "bodoni-italic": bodoniItalic, "chango": chango, "courier": courier, "dela": dela, "familjen": familjen, "fredoka": fredoka, "gloock": gloock, "grenze": grenze, "instrument-italic": instrumentItalic, "instrument-sans": instrumentSans, "league": league, "newsreader": newsreader, "newsreader-italic": newsreaderItalic, "shrikhand": shrikhand, "spacemono": spacemono, "stencil": stencil, "syne": syne, "unbounded": unbounded, "young": young } as unknown as Record<FaceName, Face>;
+export type FaceName = "abril" | "alfa" | "antonio" | "archivo" | "bagel" | "bodoni-italic" | "chango" | "courier" | "dela" | "familjen" | "fredoka" | "gloock" | "grenze" | "instrument-italic" | "instrument-sans" | "league" | "newsreader" | "newsreader-italic" | "shrikhand" | "spacemono" | "stencil" | "syne" | "unbounded" | "young";
