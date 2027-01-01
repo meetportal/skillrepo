@@ -11,7 +11,7 @@ const W = 1080, H = 1920, CPU = { willReadFrequently: true } as const;
 const paths = new Map<string, Path2D>();
 const path = (d: string) => { let p = paths.get(d); if (!p) { if (paths.size > 800) paths.clear(); paths.set(d, (p = new Path2D(d))); } return p; };
 let spare: CanvasRenderingContext2D | null = null;
-const layer = () => (spare ??= (() => { const c = document.createElement("canvas"); c.width = W; c.height = H; return c.getContext("2d", CPU)!; })());
+const layer = () => (spare ??= (() => { const c = document.createElement("canvas"); c.width = W; c.height = H; return c.getContext("2d", CPU) as CanvasRenderingContext2D; })());
 
 const draw = (c: CanvasRenderingContext2D, acts: Act[], half: Act["half"]) => {
   for (const a of acts) {
@@ -28,7 +28,7 @@ const draw = (c: CanvasRenderingContext2D, acts: Act[], half: Act["half"]) => {
 export const Halves: React.FC<{ film: Film; f: number }> = ({ film, f }) => {
   const ref = useRef<HTMLCanvasElement>(null), ground = tonesAt(film, f).a.ground;
   useLayoutEffect(() => {
-    const c = ref.current!.getContext("2d", CPU)!, l = borderAt(film, f), inside = halvesIn(l), tones = tonesAt(film, f), acts = actsOf(film, f), line = film.border.line;
+    const c = ref.current!.getContext("2d", CPU) as CanvasRenderingContext2D, l = borderAt(film, f), inside = halvesIn(l), tones = tonesAt(film, f), acts = actsOf(film, f), line = film.border.line;
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.fillStyle = tones.a.ground;
     c.fillRect(0, 0, W, H);

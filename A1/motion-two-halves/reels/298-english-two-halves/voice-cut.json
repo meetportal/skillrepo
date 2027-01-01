@@ -1,6 +1,6 @@
 {"voice": "Jade", "lead": 0.16, "tempo": 1.05, "lines": [
- ["66-english-same-email", 0.02, 1.0, 0.24],
- ["66-english-same-email", 2.3, 3.45, 0.42],
+ ["66-english-same-email", 0.02, 1.0, 0.14],
+ ["66-english-same-email", 2.3, 3.45, 0.2867],
  ["66-english-same-email", 3.75, 5.38, 0.36],
  ["66-english-same-email", 5.68, 8.1, 0.6],
  ["66-english-same-email", 8.55, 10.32, 0.06],
