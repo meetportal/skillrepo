@@ -83,7 +83,7 @@ export const rowsOf = (film: Film, s: Stack, f: number): Row[] => {
     for (const c of changes) { if (c.row !== undefined && !picks(c.row, i)) continue; const at = c.at + (c.each ?? 0) * Math.abs(k - (c.from ?? 0)); if (f < at) continue; old = say; say = c.say; how = c.how ?? "blind"; t = how === "cut" ? 1 : clamp((f - at + 1) / (c.len ?? 9)); if (c.ink) ink = c.ink; }
     const cols = s.across ? null : [0], wide = (w: string) => outline(w, face, track, s.justify ? s.justify / p.size : undefined);
     const gap = s.across?.gap ?? 60, pitch = s.across ? wide(say).w * p.size * zoom + gap : 0, slide = s.across ? p.run * (s.across.alternate && i % 2 ? -1 : 1) + (s.across.shift ?? 0) * i : 0;
-    const from = s.across ? Math.floor((-1400 - slide) / pitch) : 0, to = s.across ? Math.ceil((1400 - slide) / pitch) : 0;
+    const reach = s.across ? 1400 / Math.min(1, viewOf(film, s, f)[2]) : 0, from = s.across ? Math.floor((-reach - slide) / pitch) : 0, to = s.across ? Math.ceil((reach - slide) / pitch) : 0;
     for (let col = from; col <= to; col++) {
       let ox = 0, oy = 0, orot = 0, os = 1, high = 1, hide = false, line = i || s.across ? (s.outline ?? 0) : 0, c = ink;
       for (const q of mine) { if (q.col !== undefined && q.col !== col) continue; const at = late(q); if (f < at) continue; const u = run(f, { ...q, at }); ox = mix(ox, q.x ?? ox, u); oy = mix(oy, q.y ?? oy, u); orot = mix(orot, q.rot ?? orot, u); os = mix(os, q.s ?? os, u); high = mix(high, q.high ?? high, u); if (q.hide !== undefined) hide = q.hide; if (q.ink) c = q.ink; if (q.outline !== undefined) line = q.outline; }
