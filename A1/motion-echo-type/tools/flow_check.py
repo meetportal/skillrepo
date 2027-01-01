@@ -55,7 +55,7 @@ if len(sys.argv) > 2:
             turns.append(k + 3); k += 12
         else:
             k += 1
-    print("strong brightness changes at", turns)
+    print("strong brightness changes at", turns, "(allowed: two in any second)")
     for i in range(len(turns)):
         if sum(turns[i] <= q < turns[i] + 30 for q in turns) > 2:
             bad.append(f"more than two strong brightness changes in the second after {turns[i]}")
@@ -63,7 +63,7 @@ if len(sys.argv) > 2:
     if d[:12].max() < .15:
         bad.append("nothing moves in the first 0.4 s")
     if d[-20:].max() < .01:
-        bad.append("the last frames are frozen")
+        bad.append(f"the last frames are frozen: nothing visible moves after frame {int(np.flatnonzero(d > .01)[-1]) + 1}; something must still move after {len(v) - 20}")
     print(f"frames that hardly change: {100 * (d < .35).mean():.0f} %")
 print("\n".join(["NOTE " + q for q in note] + ["FAULT " + q for q in bad]) or "clean")
 sys.exit(bool(bad))

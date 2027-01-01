@@ -19,7 +19,7 @@ Example: `reels/282-english-echo-type` (a crowd of BOARDING pressed flat against
 
 1. **One heavy sans, one ink, one ground.** The accent belongs to the odd row and to nothing else. Follow that row through the whole film: it is the hero, and it may change its word at each station.
 2. **Exact steps.** All gaps are one number (`step`). Never set rows by hand.
-3. **A word must be worth saying twice.** Short, 2 to 9 letters, full of uprights and rounds. A sentence is never repeated.
+3. **A word must be worth saying twice.** Short, 2 to 9 letters, full of uprights and rounds. Two short words of equal weight (SOLD OUT, ONE LOAF) are fine. A sentence is never repeated.
 4. **Crowd, then one.** After every wall comes an almost empty picture with one row. The empty one is where people read.
 5. **The eye must find the one row** in under half a second: other colour, other word, other place or other height. One difference is enough, two are too many.
 6. Rows run off the frame; a stack that ends inside the picture is a *short* stack and means "few".
@@ -27,7 +27,7 @@ Example: `reels/282-english-echo-type` (a crowd of BOARDING pressed flat against
 
 | Thing | Value |
 |---|---|
-| Row of a crowd | `width: 940`, 8 letters are about 165 px high; `step` 1.2 |
+| Row of a crowd | `width: 940`: BOARDING is 165 px high, SOLD OUT 190, LATER 300 in `block`; `step` 1.2 |
 | Single word | `size` 190 to 330; the one big answer up to 560 |
 | Label over a stack | 60 to 100 px high, one per picture |
 | `step` | capitals 1.18 to 1.26; lower case with g, p, y 1.45 to 1.55; 0.4 to 0.6 only with `edge` |
@@ -39,16 +39,16 @@ Example: `reels/282-english-echo-type` (a crowd of BOARDING pressed flat against
 
 ## Motion
 
-- **A new row pushes the others.** Move the whole stack one `step` in 8 to 10 frames, `soft`, on the stressed word of the voice; then 6 frames of nothing. Steady scrolling says nothing.
+- **A new row pushes the others.** Move the whole stack one `step` in 8 to 10 frames, `soft`, on the stressed word of the voice; then 6 frames of nothing. Steady scrolling says nothing. `keys: pushed(y, size, 1.2, [15, 30, 45])` with `rows: 12`; raising `rows` alone only adds below.
 - **Strobing**: rows look alike, so a stack that moves more than a third of its own step in a frame seems to stand still or run backwards. A step of 200 px allows 65 px a frame. The check counts it. Quicker moves only for under 5 frames, or with few, very large rows.
-- Opening a stack: `rows` 1 to n in 8 to 14 frames. Shutting: 8 to 16, with `glide`.
+- Opening a stack: `rows` 1 to n in 8 to 14 frames. Rows open one after the other inside `len`, so rows below the frame use up time nobody sees: open as many as the picture holds. Shutting: 8 to 16, with `glide`.
 - Wave of a new word: `each` 1.5 to 2.5 frames from row to row, `len` 8 or 9. It starts where the cause is (`from`).
 - Rows that leave: `each` 1.5 to 2, `curve: "fall"`, 16 frames; the whole crowd is gone in 35 to 45.
 - Echo on a path: `lag` 2 to 4, move 40 to 55 frames with `glide`; at the end they arrive on each other and are one word.
 - Rest 10 frames plus 6 per word for the row to be read. Crowds rest as well: a wall that never stops is wallpaper.
 - Camera: one or two moves in a film, 30 to 38 frames, `glide`, and always *with* a row. A zoom to 1.24 in 9 frames is "louder".
-- First frame: the word stands and is pushed in frame 1. Last second: one more row arrives.
-- **Ten seconds** hold one crowd, one turn and one answer, three different words; the last information stands for 100 of 300 frames.
+- First frame: the word stands and is pushed in frame 1. Last second: one more row arrives inside the picture; start it 20 to 22 frames before the end.
+- **Ten seconds** hold one crowd, one turn and one answer, three or four different rows: crowd 0 to 100, turn 100 to 140, one row alone 140 to 200, answer 200 to 300; the last information stands from 200.
 
 ## From a line of copy to a picture
 
@@ -132,7 +132,7 @@ Honest times on 4 cores without a graphics card: check 1 s, 40 stills 20 s, a dr
 ## Commands
 
 ```bash
-cd A1/motion-echo-type        # from the root of the repository
+cd motion-echo-type        # this folder; in the repository A1/motion-echo-type
 (cd studio && bun install)
 python3 -m venv .venv && .venv/bin/pip install -q numpy scipy pillow opencv-python-headless
 export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1)   # again in every new shell; empty: Remotion fetches its own
@@ -147,7 +147,7 @@ SCALE=0.25 node stills.mjs src/v4/reel<NN>/entry.ts <Comp> /tmp/s 0,15,30,45    
 cd ..
 ffmpeg -v error -y -pattern_type glob -i '/tmp/s/*.jpg' -vf "tile=10x4:padding=4" -frames:v 1 /tmp/stills.jpg
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<NN>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
-tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft        # out/v4/<NN>_draft.mp4, half size, no sound
+tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft        # out/v4/<NN>_draft.mp4, half size, no sound; hear it in out/v4/<NN>_mix.wav
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>              # out/v4/final/, with sound, two copies; needs the mix
 # after a change of sound only: the same line with `encode` at the end
 .venv/bin/python tools/flow_check.py reels/<id>/film.json out/v4/<NN>_draft.mp4 [--scene]   # reading time, digits, safe area, ending; --scene for ten seconds or less
@@ -178,13 +178,13 @@ World pixels, y down, the first picture is 0 to 1080 by 0 to 1920. A later place
 - **Stack**: `id say x y` (middle of the letters of row 0), `size` (height of a capital in px) *or* `width` (px at the start), `rows` (1), `step` (1.25, heights of a capital from row to row), `dir` "down" "up" "both", `align` "c" "l" "r" (what `x` is), `at` and `out` (frames it exists), `ink` "ink" "accent" "ground" or "#14244F", `face`, `track`, `justify: 940` (opens the tracking until each word is that wide), `front: "last"` (later rows on top), `read` (which row counts for the reading check: a number, a list, `false` for a crowd), `last` (frame of the last spoken word).
 - **Laws**: `squeeze` 0.86 each row flatter, `taper` 0.8 each smaller, `fade` 0.2 each paler, `drift` px to the side, `lag` frames later, `rot` degrees, `outline` px, `edge` px rim of ground round each row.
 - **keys**: `{ at, len, curve, ... }` with any of `x y size rows step squeeze drift taper rot lag fade go run gateY reach flat`. Each starts from where the last has come. `rows` may be 0: the word is shut; 0 to 1 opens it.
-- **change**: `{ at, say, how, len, each, from, row, ink }`; `how` "blind" (default), "push", "cut"; `from` the row where it starts.
-- **odd**: `{ row, at, ... }`, `row` a number, a list, "all" or `{ not: 3 }`, in a wall also `col` (0 is the middle one). `x y` px added to its place, `rot`, `s` times its size, `high` times its height (0.05 is a line), `ink`, `outline`, `hide`, `still` (stops as it is at that frame), `each` frames from row to row, `len`, `curve`. Several follow each other.
+- **change**: `{ at, say, how, len, each, from, row, ink }`; `how` "blind" (default), "push", "cut"; `from` the row where the wave starts (0), `row` which rows change at all: a number, a list, `{ not: 5 }` or `{ not: [5, 6] }`.
+- **odd**: `{ row, at, ... }`, `row` a number, a list, "all" or `{ not: 3 }`, in a wall also `col` (0 is the middle one). `x y` px added to its place, `rot`, `s` times its size, `high` times its height (0.05 is a line), `ink`, `outline`, `hide`, `still` (stops as it is at that frame), `each` frames from row to row by distance from row 0, with a list in the order of the list; `len`, `curve`. Several follow each other.
 - **gate**: `{ y, reach: 300, flat: 0.04, side: "below", past: "hide" }`. The nearer to the line y, the flatter; `reach` is how far back it is felt. Rows beyond the line are gone, with `past: "free"` they come out whole on the other side.
 - **path**: `[[x, y], ...]` a smooth way for row 0; key `go` 0 to 1 sends it, `lag` lets the others follow, `lean: true` turns with the way. `x` and `y` are then not used but must be there.
 - **across**: `{ gap, shift, alternate }` repeats each row from side to side; `shift` px from row to row; slide with key `run`.
 - **Curves**: `even glide soft hand fall cut`. Keys and odd rows take `soft` if you say nothing, the camera `glide`.
-- **Helpers**: `sizeFor("BOARDING", 940)` size at which it is 940 wide, `widthOf("NO.", 300)`, `loud([[frame, rows], ...])`, `centred(820, size, rows, 1.2)` the `y` of row 0 so that the block stands round 820. Both first ones take a face as third value.
+- **Helpers**: `sizeFor("BOARDING", 940)` size at which it is 940 wide, `widthOf("NO.", 300)`, `loud([[frame, rows], ...])` and `pushed(y, size, step, [frames])` give `keys`, `centred(820, size, rows, 1.2)` the `y` of row 0 so that the block stands round 820. Both first ones take a face as third value.
 - `<EchoFilm film={film} f={f}>` draws all, its children lie above; `<Echo film={film} f={f} only={["no"]} />` some stacks.
 
 ## Checks and traps
@@ -192,13 +192,13 @@ World pixels, y down, the first picture is 0 to 1080 by 0 to 1920. A later place
 - The list "when each word stands and can be read" is the film with the sound off. Read it aloud.
 - **Digits are a FAULT**: write numbers as words.
 - **The hero jumps**: use one stack for it through the whole film with `keys` and `change`, not a new stack in each scene.
-- **A word gets wider when it changes** (DELAYED, DIVERTED): `size` stays, not `width`. Choose words of like length, or `justify`.
+- **A word gets wider when it changes**: `size` stays, not `width`. Take the widest word: `size: sizeFor("KEPT FOR", 940)`. Words of like length look best.
 - **Two things change a row at once** (`change` while `high` is small): the new word is not seen. First up, then change.
 - **`y` and `odd.y`**: `odd` adds to the place the stack has now. If the stack itself moves later, the row moves with it.
 - **A label stands in the way of rows that leave**: put it at the foot and let them leave upward (`dir: "up"`).
 - **Empty frame for an instant** between `rows: 0` and the next stack: let them overlap by 4 frames.
 - **Large type and a dark second ground**: the accent needs a lighter version there, give it in `grounds`.
-- **"the last frames are frozen"**: let the last row arrive 15 to 20 frames before the end.
+- **"the last frames are frozen"**: nothing visible moves in the last 20 frames. Start the last row 20 to 22 before the end with `len: 10`; a row that opens below the frame does not count.
 - **It looks like wallpaper**: too many crowds. Two in a film, three at most.
 
 ## Other subjects

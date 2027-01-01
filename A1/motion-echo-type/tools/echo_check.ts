@@ -64,6 +64,7 @@ if (fault.length) stop();
 type Text = { say: string; in: number; out: number; box: number[]; size: number; last?: number; set?: boolean };
 const texts: Text[] = [], runs = new Map<string, Text>(), prev = new Map<string, number[]>(), bad = new Map<string, number>(), told = new Set<string>();
 const say1 = (list: string[], key: string, text: string) => { if (!told.has(key)) { told.add(key); list.push(text); } };
+const held = new Map<string, number>(), count = (k: string) => { const n = (held.get(k) ?? 0) + 1; held.set(k, n); return n; };
 const readRows = (s: Stack) => s.read === false ? [] : s.read === undefined ? null : [s.read].flat();
 for (let f = 0; f < film.frames; f++) {
   const [cx, cy, z] = view(film, f), { on, over } = coats(film, f), seenTexts = new Set<string>();
@@ -75,6 +76,7 @@ for (let f = 0; f < film.frames; f++) {
       if (r.ink === "accent" && r.h * r.sy * z > 30) accents.add(`${s.id} row ${r.row}`);
       if (r.outline && Math.min(r.outline, r.h * r.sy * 0.16) * z < 2.4 && whole.includes(r) && s.outline) say1(note, s.id + "thin", `stack "${s.id}", frame ${f}: outline rows are under 3 px where they are squeezed; use fewer rows, less squeeze or solid rows`);
     }
+    if (!s.across && s.read !== false && z === 1) for (const r of whole) if (!r.rot && r.sy > 0.55 && r.h > 60) { const [x0, , x1] = scr(r.box); if (x1! - x0! > 944 && x0! > -60 && x1! < 1140 && count(s.id + r.row + r.o.say) > 12) say1(note, s.id + r.o.say + "wide", `"${r.o.say}" (stack "${s.id}") is ${x1! - x0!} px wide at frame ${f}, the reading zone has 940; set the size from the widest word: size: sizeFor("${r.o.say}", 940)`); }
     // strobing: a dense stack that jumps about half its own step a frame seems to stand or to run backwards
     const line = whole.filter((r) => !r.col).sort((a, b) => a.row - b.row), now = line.map((r) => 960 + (r.y - cy) * z), old = prev.get(s.id);
     if (old && now.length >= 4 && old.length === now.length) { const ps = now.slice(1).map((v, i) => Math.abs(v - now[i]!)).sort((a, b) => a - b), pitch = ps[ps.length >> 1]!, move = now.map((v, i) => Math.abs(v - old[i]!)).sort((a, b) => a - b)[now.length >> 1]!; const was = old.slice(1).map((v, i) => Math.abs(v - old[i]!)).sort((a, b) => a - b)[now.length >> 1]!, q = pitch > 8 && Math.abs(pitch - was) < 0.04 * pitch && move > 0.34 * pitch ? (bad.get(s.id) ?? 0) + 1 : 0; bad.set(s.id, q); if (q > 5) say1(fault, s.id + "strobe", `stack "${s.id}", about frame ${f - 5}: rows jump ${Math.round(move)} px a frame with a step of ${Math.round(pitch)} for more than 5 frames, they strobe. Stay under ${Math.round(pitch / 3)} px a frame (longer len), or show fewer rows`); }
@@ -98,7 +100,7 @@ for (let f = 0; f < film.frames; f++) {
 texts.push(...runs.values());
 // a word that is carried on from place to place counts once, a glimpse in passing does not count
 const long = texts.filter((t) => t.out - t.in > 5).sort((a, b) => a.in - b.in), list: Text[] = [];
-for (const t of long) { const same = list.find((q) => q.say === t.say && t.in - q.out <= 6); if (same) { same.out = Math.max(same.out, t.out); same.size = Math.max(same.size, t.size); const room = (q: number[]) => Math.min(0, q[0]! - 70, 1010 - q[2]!, q[1]! - 270, 1300 - q[3]!); if (room(t.box) > room(same.box) && t.out - t.in >= 10) same.box = t.box; } else list.push(t); }
+for (const t of long) { const same = list.find((q) => q.say === t.say && t.in - q.out <= 30); if (same) { same.out = Math.max(same.out, t.out); same.size = Math.max(same.size, t.size); const room = (q: number[]) => Math.min(0, q[0]! - 70, 1010 - q[2]!, q[1]! - 270, 1300 - q[3]!); if (room(t.box) > room(same.box) && t.out - t.in >= 10) same.box = t.box; } else list.push(t); }
 for (const t of list) delete (t as never as { now?: number[] }).now;
 for (const s of film.stacks) for (const w of [s.say, ...(s.change ?? []).map((c) => c.say)]) if (s.read !== false && !list.some((t) => t.say === w)) note.push(`"${w}" (stack "${s.id}") never stands still, whole and open long enough to be read; fine for a crowd, then set read: false`);
 const out = path.resolve(import.meta.dir, "../reels", film.id); mkdirSync(out, { recursive: true });

@@ -1,6 +1,6 @@
 import { Film, loud, sizeFor } from "../kits/echo-type";
 
-// "Five more minutes." A morning told by one word. 16 s, no voice.
+// "Five more minutes." A morning told by one word. 19 s, no voice.
 const LATER = sizeFor("LATER", 900);
 export const film: Film = {
   id: "starter-echo-type", frames: 560,

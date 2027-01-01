@@ -98,3 +98,5 @@ export const colour = (look: Look, ink: Ink, fade = 0) => { const c = ink === "i
 export const loud = (beats: [number, number][], len = 7): Key[] => beats.map(([at, rows]) => ({ at, rows, len, curve: "soft" as const }));
 /** y of row 0 so that a block of `rows` rows stands with its middle at `y`. */
 export const centred = (y: number, size: number, rows: number, step = 1.25, dir: "down" | "up" = "down") => y - ((dir === "down" ? 1 : -1) * (rows - 1) * step * size) / 2;
+/** Pushed up by the next: one step of the stack at each frame of the list. pushed(y, size, 1.2, [15, 30, 45]) gives the keys; the rows below must be there already (rows: 12, off the frame). */
+export const pushed = (y: number, size: number, step: number, frames: number[], len = 9): Key[] => frames.map((at, i) => ({ at, len, y: y - (i + 1) * step * size, curve: "soft" as const }));
