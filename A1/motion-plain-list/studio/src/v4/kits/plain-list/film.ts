@@ -5,7 +5,7 @@ import { faceOf, line, type Style, type Word } from "./type";
 export type MarkKind = "ring" | "box" | "dash" | "bar" | "dot" | "none";
 export type Look = { ground: string; ink: string; dim: string; accent: string; font: string; wght?: number; track?: number; mark?: MarkKind; hang?: number; /** colour of the line through a row: "accent" (default), "ink" or "#rrggbb" */ strike?: string; /** colour of ticks */ tick?: string; /** thickness of marks, in parts of the size */ pen?: number };
 export type ListData = { id: string; x: number; y: number; size: number; lead?: number; rows: string[] };
-export type RowData = { id: string; say: string; mark?: MarkKind; size?: number; indent?: number; tint?: string; wght?: number };
+export type RowData = { id: string; say: string; mark?: MarkKind; size?: number; indent?: number; tint?: string; wght?: number; /** the row as several lines; together they spell `say` */ lines?: string[] };
 export type Snd = { s: string; note?: string; db?: number; len?: number; to?: string; pan?: number };
 type Base = { at: number; len?: number; every?: number; curve?: Curve; /** sound of this event; false: silent */ snd?: Snd | false };
 type Spot = { first?: boolean; last?: boolean; before?: string; after?: string };
@@ -14,10 +14,10 @@ export type Act = Base & (
   | ({ add: Ids; to?: string; from?: "line" | "below" | "above" | "right" | "left" | "cut"; beats?: number[] } & Spot)
   | { tick: Ids; thru?: boolean } | { untick: Ids } | { refuse: Ids }
   | { strike: Ids; dim?: boolean } | { unstrike: Ids }
-  | ({ move: string; swing?: number } & Spot)
+  | ({ move: string; /** into another list */ to?: string; swing?: number } & Spot)
   | { gap: string; by: number }
   | { drop: Ids; keep?: boolean } | { out: Ids; side?: "left" | "right" | "up" | "down"; keep?: boolean }
-  | { rename: string; say: string; beats?: number[] }
+  | { rename: string; say: string; beats?: number[]; lines?: string[] }
   | { indent: Ids; by: number }
   | { fold: Ids; into: string } | { open: Ids }
   | { dim: Ids } | { light: Ids } | { only: Ids }
@@ -65,6 +65,8 @@ export const verbOf = (e: Act): Verb => {
   return v[0]!;
 };
 const LEN: Record<Verb, number> = { add: 12, tick: 9, untick: 8, refuse: 18, strike: 8, unstrike: 9, move: 24, gap: 16, drop: 18, out: 10, rename: 12, indent: 12, fold: 16, open: 16, dim: 6, light: 6, only: 6, tint: 5, grow: 20, back: 20, mark: 12, unmark: 6, remark: 10, hole: 12, place: 22, sentence: 24, aside: 10, hush: 7, flood: 18 };
+/** distance of the lines of one row, in sizes */
+const LINE = 1.02;
 const FAR = 1e9, scenes = new WeakMap<Film, Scene>();
 
 export const build = (film: Film): Scene => {
@@ -77,9 +79,17 @@ export const build = (film: Film): Scene => {
   if (!home) throw new Error("a film needs at least one list");
   const styleIn = (r: RowData): Style => ({ ...style, wght: r.wght ?? style.wght });
   const spell = (r: RowData, say: string, at: number): WordRun[] => (say ? line(say, styleIn(r)) : []).map((w) => ({ word: w, x: new Track(w.x), y: new Track(0), roll: new Track(0), in: at, out: FAR, outLen: 8 }));
+  /** break a row into lines (null: as its data says) */
+  const lay = (r: Row, lines: string[] | null, at: number, len: number, curve: Curve) => {
+    const live = r.words.filter((w) => w.out === FAR), say = r.says[r.says.length - 1]!.say, own = r.data.lines, parts = lines ?? (own && own.join(" ") === say ? own : [say]);
+    if (parts.join(" ") !== say) throw new Error(`event at ${at}: lines ${JSON.stringify(parts)} do not spell the row "${r.id}", which says "${say}"`);
+    let n = 0; r.wrapAt = [];
+    parts.forEach((t, k) => { if (k) r.wrapAt.push(n); for (const w of line(t, styleIn(r.data))) { const q = live[n++]!; if (at <= -FAR) { q.x = new Track(w.x); q.y = new Track(k * LINE); } else { q.x.to(w.x, at, len, curve); q.y.to(k * LINE, at, len, curve); } } });
+  };
   for (const d of film.rows) {
     if (rows.has(d.id)) throw new Error(`two rows are called "${d.id}"`);
     rows.set(d.id, { id: d.id, data: d, list: null, words: spell(d, d.say, -FAR), says: [{ at: -FAR, say: d.say }], x: new Track(0), y: new Track(0), push: new Track(0), size: new Track(0), lit: new Track(1), open: new Track(1), tilt: new Track(0), markOn: new Track(1), side: [], ticks: [], strikes: [], marks: [{ kind: d.mark ?? L.mark ?? "ring", at: -FAR, off: FAR }], tints: d.tint ? [{ at: -FAR, len: 0, from: "ink", to: d.tint }] : [], front: [], seen: FAR, gone: FAR, poster: false, gap: 0, indent: d.indent ?? 0, folded: null, ratio: 1, aside: [], wrapAt: [], kept: false });
+    if (d.lines) lay(rows.get(d.id)!, d.lines, -FAR, 0, "cut");
   }
   const need = (id: string, at: number) => { const r = rows.get(id); if (!r) throw new Error(`event at ${at}: no row is called "${id}"; there are: ${[...rows.keys()].join(", ")}`); return r; };
   const here = (id: string, at: number) => { const r = need(id, at); if (r.seen > at || r.gone <= at) throw new Error(`event at ${at}: row "${id}" is not in a list at this frame (add it first)`); return r; };
@@ -92,7 +102,7 @@ export const build = (film: Film): Scene => {
       if (r.folded) { const into = out.get(r.folded); out.set(id, { x: l.x + r.indent * l.size * 0.9, y: into ? into.y : y, size }); continue; }
       if (prev) y += ((prev + size) / 2) * l.lead;
       y += r.gap * l.size * l.lead;
-      out.set(id, { x: l.x + r.indent * l.size * 0.9, y, size }); prev = size;
+      out.set(id, { x: l.x + r.indent * l.size * 0.9, y, size }); prev = size; if (!r.poster) y += r.wrapAt.length * LINE * size;
     }
     return out;
   };
@@ -112,12 +122,6 @@ export const build = (film: Film): Scene => {
     for (const id of l.order) { const r = need(id, 0); if (r.list) throw new Error(`row "${id}" is in two lists`); r.list = l.id; r.seen = -FAR; r.ratio = (r.data.size ?? l.base) / l.base; }
     for (const [id, s] of slots(l)) stand(rows.get(id)!, s);
   }
-  const wrap = (r: Row, lines: string[] | null, at: number, len: number, curve: Curve) => {
-    const live = r.words.filter(alive), say = r.says[r.says.length - 1]!.say, parts = lines ?? [say];
-    if (parts.join(" ") !== say) throw new Error(`event at ${at}: lines ${JSON.stringify(parts)} do not spell the row "${r.id}", which says "${say}"`);
-    let n = 0; r.wrapAt = [];
-    parts.forEach((t, k) => { if (k) r.wrapAt.push(n); for (const w of line(t, styleIn(r.data))) { const q = live[n++]!; q.x.to(w.x, at, len, curve); q.y.to(k * 1.0, at, len, curve); } });
-  };
   const tell = (f: number, what: string, e: Act, std: Snd | false) => { contacts.push({ f: Math.round(f), what, snd: e.snd === undefined ? std : e.snd }); };
   let rung = 0; const scale = film.scale ?? ["D4", "F4", "A4", "C5", "D5", "F5"];
   const events = film.events.map((e, i) => ({ e, i })).sort((a, b) => a.e.at - b.e.at || a.i - b.i).map((q) => q.e);
@@ -132,7 +136,7 @@ export const build = (film: Film): Scene => {
         const l = lists.get(e.to ?? home.id); if (!l) throw new Error(`event at ${at}: no list "${e.to}"; there are: ${[...lists.keys()].join(", ")}`);
         const spot = spotIn(l, k && !e.before && !e.last ? { after: ids[k - 1] } : e, at, l.order.length);
         if (r.gone < FAR) { const say = r.says[r.says.length - 1]!.say; rows.set(id, { ...r, words: spell(r.data, say, at), push: new Track(0), lit: new Track(1), open: new Track(1), tilt: new Track(0), ticks: [], strikes: [], gone: FAR, poster: false, kept: false, gap: 0, folded: null, side: [], aside: [], markOn: new Track(1), marks: [{ kind: r.marks[r.marks.length - 1]!.kind, at, off: FAR }] }); }
-        const q = rows.get(id)!;
+        const q = rows.get(id)!; if (q !== r && q.data.lines) lay(q, null, -FAR, 0, "cut");
         if ("hole" in e) { q.words = []; q.says = [{ at: -FAR, say: "" }]; }
         l.order.splice(spot, 0, id); q.list = l.id; q.seen = at; q.ratio = (q.data.size ?? l.base) / l.base; q.marks[0]!.at = at;
         const s = slots(l).get(id)!; stand(q, s);
@@ -151,6 +155,12 @@ export const build = (film: Film): Scene => {
     else if ("unstrike" in e) list(e.unstrike).forEach((id, k) => { const r = here(id, T(k)), q = r.strikes[r.strikes.length - 1]; if (!q || q.off < FAR) throw new Error(`event at ${T(k)}: row "${id}" is not struck`); q.off = T(k); q.offLen = len; r.lit.to(1, T(k), 8, "even"); spans.push({ f: T(k), end: T(k) + len, what: verb, row: id }); tell(T(k), `unstrike ${id}`, e, { s: "draw", note: "D3", to: "A3", len, db: -25 }); });
     else if ("move" in e) {
       const r = here(e.move, e.at), l = lists.get(r.list!)!, was = l.order.indexOf(r.id); l.order.splice(was, 1);
+      if (e.to && e.to !== l.id) {
+        const t = lists.get(e.to); if (!t) throw new Error(`event at ${e.at}: no list "${e.to}"; there are: ${[...lists.keys()].join(", ")}`);
+        t.order.splice(spotIn(t, e, e.at, t.order.length), 0, r.id); r.list = t.id; r.gap = 0; r.ratio = (r.data.size ?? t.base) / t.base;
+        r.push.to(0, e.at, len, e.curve ?? "glide"); settle(l, e.at + 4, 14, "soft"); settle(t, e.at, len, e.curve ?? "glide"); r.front.push([e.at, e.at + len + 2]);
+        spans.push({ f: e.at, end: e.at + len, what: verb, row: r.id }); tell(e.at + len * 0.72, `move ${r.id}`, e, { s: "tom", note: "D3", db: -22 }); continue;
+      }
       const spot = spotIn(l, e, e.at, was); if (spot === was) throw new Error(`event at ${e.at}: "${r.id}" already stands there`);
       const y0 = r.y.last; l.order.splice(spot, 0, r.id);
       const s = slots(l), y1 = s.get(r.id)!.y, curve = e.curve ?? "glide";
@@ -180,7 +190,7 @@ export const build = (film: Film): Scene => {
       const fresh = next.slice(a, neu.length - b).map((w, j): WordRun => { const at = e.beats?.[a + j] ?? e.at + 2 + j * 2, q: WordRun = { word: w, x: new Track(w.x), y: new Track(0), roll: new Track(1), in: at, out: FAR, outLen: 8 }; q.roll.to(0, at, len, "soft"); return q; });
       const dead = r.words.filter((w) => !alive(w)), keepA = live.slice(0, a), keepB = live.slice(old.length - b);
       r.words = [...dead, ...keepA, ...fresh, ...keepB]; r.says.push({ at: e.at + len, say: e.say });
-      if (r.wrapAt.length) wrap(r, null, e.at, len, "soft");
+      if (e.lines || r.wrapAt.length || r.data.lines) { lay(r, e.lines ?? null, e.at, len, "soft"); for (const w of fresh) { w.x = new Track(w.x.last); w.y = new Track(w.y.last); } if (!r.poster && r.list) settle(lists.get(r.list)!, e.at, 12, "soft"); }
       spans.push({ f: e.at, end: e.at + len + fresh.length * 2, what: verb, row: r.id }); tell(e.at + 4, `rename ${r.id}`, e, { s: "click", db: -24 });
     }
     else if ("indent" in e) list(e.indent).forEach((id, k) => { const r = here(id, T(k)); r.indent = e.by; settle(lists.get(r.list!)!, T(k), len, e.curve ?? "glide"); spans.push({ f: T(k), end: T(k) + len, what: verb, row: id }); tell(T(k) + 5, `indent ${id}`, e, { s: "click", db: -28 }); });
@@ -206,11 +216,11 @@ export const build = (film: Film): Scene => {
     else if ("grow" in e) {
       const r = here(e.grow, e.at), curve = e.curve ?? "glide"; const y = r.y.last + r.push.last; r.poster = true;
       r.x.to(e.x, e.at, len, curve); r.y.to(e.y, e.at, len, curve); r.push.to(0, e.at, len, curve); r.size.to(Math.log(e.size), e.at, len, curve); if (e.bare) r.markOn.to(0, e.at, 8, "soft"); else r.markOn.to(1, e.at, 10, "soft");
-      wrap(r, e.lines ?? null, e.at, len, curve); r.front.push([e.at, e.at + len]);
+      lay(r, e.lines ?? null, e.at, len, curve); r.front.push([e.at, e.at + len]);
       if (e.rest !== "stay") { const others = [...rows.values()].filter((q) => q !== r && q.seen <= e.at && q.gone > e.at && !q.poster), at = (q: Row) => q.y.last + q.push.last, up = others.filter((q) => at(q) < y), down = others.filter((q) => at(q) >= y); const lift = Math.max(0, ...up.map((q) => at(q) + Math.exp(q.size.last) * 0.4)), fall = Math.max(0, 1920 - Math.min(1920, ...down.map((q) => at(q) - Math.exp(q.size.last)))); up.forEach((q) => q.push.to(q.push.last - lift, e.at, len, curve)); down.forEach((q) => q.push.to(q.push.last + fall, e.at, len, curve)); }
       spans.push({ f: e.at, end: e.at + len, what: verb, row: r.id }); tell(e.at + len * 0.55, `grow ${r.id}`, e, { s: "deep", note: "D2", db: -20 });
     }
-    else if ("back" in e) { const r = here(e.back, e.at), l = lists.get(r.list!)!; if (!r.poster) throw new Error(`event at ${e.at}: "${r.id}" is no poster, so it cannot go back`); r.poster = false; r.front.push([e.at, e.at + len]); wrap(r, null, e.at, len, e.curve ?? "glide"); r.markOn.to(1, e.at + len * 0.4, 10, "soft"); settle(l, e.at, len, e.curve ?? "glide"); for (const q of rows.values()) if (q.gone > e.at && q.seen <= e.at && !q.poster) q.push.to(0, e.at, len, e.curve ?? "glide"); spans.push({ f: e.at, end: e.at + len, what: verb, row: r.id }); tell(e.at + len * 0.6, `back ${r.id}`, e, { s: "land", note: "D3", db: -24 }); }
+    else if ("back" in e) { const r = here(e.back, e.at), l = lists.get(r.list!)!; if (!r.poster) throw new Error(`event at ${e.at}: "${r.id}" is no poster, so it cannot go back`); r.poster = false; r.front.push([e.at, e.at + len]); lay(r, null, e.at, len, e.curve ?? "glide"); r.markOn.to(1, e.at + len * 0.4, 10, "soft"); settle(l, e.at, len, e.curve ?? "glide"); for (const q of rows.values()) if (q.gone > e.at && q.seen <= e.at && !q.poster) q.push.to(0, e.at, len, e.curve ?? "glide"); spans.push({ f: e.at, end: e.at + len, what: verb, row: r.id }); tell(e.at + len * 0.6, `back ${r.id}`, e, { s: "land", note: "D3", db: -24 }); }
     else if ("place" in e) { const l = lists.get(e.place); if (!l) throw new Error(`event at ${e.at}: no list "${e.place}"; there are: ${[...lists.keys()].join(", ")}`); l.x = e.x ?? l.x; l.y = e.y ?? l.y; l.size = e.size ?? l.size; l.lead = e.lead ?? l.lead; settle(l, e.at, len, e.curve ?? "glide"); spans.push({ f: e.at, end: e.at + len, what: verb, row: "" }); if (len < 40) tell(e.at + len * 0.5, `place ${l.id}`, e, { s: "air", len: 12, db: -31 }); }
     else if ("unmark" in e) pointer.push({ at: e.at, len, row: null });
     else if ("mark" in e) { here(e.mark, e.at); pointer.push({ at: e.at, len, row: e.mark }); tell(e.at + len * 0.7, `mark ${e.mark}`, e, { s: "tap", note: "D4", db: -28 }); }

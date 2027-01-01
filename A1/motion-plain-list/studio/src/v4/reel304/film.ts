@@ -1,0 +1,75 @@
+import type { Film } from "../kits/plain-list/film";
+
+const BLUE = "#1B2C8F", PAPER = "#F9DABD";
+/** Plan A. Plan B. The row that pushed to the front in the first plan is pushed to the very end by the second, and stays there. */
+export const film: Film = {
+  id: "304-english-plain-list", frames: 837, rest_from: 760,
+  look: { ground: PAPER, ink: "#16120F", dim: "#B98F70", accent: BLUE, font: "instrument", wght: 680, track: -0.022 },
+  lists: [
+    { id: "goal", x: 292, y: 720, size: 212, rows: ["goal"] },
+    { id: "plan", x: 230, y: 430, size: 124, lead: 1.34, rows: [] },
+    { id: "car", x: 230, y: 1210, size: 124, rows: [] },
+  ],
+  rows: [
+    { id: "goal", say: "Get into the inbox.", lines: ["Get into", "the inbox."], mark: "none" },
+    { id: "head", say: "Plan A", mark: "none", size: 210, indent: -1 },
+    { id: "every", say: "Everyone" }, { id: "door", say: "Front door" }, { id: "once", say: "At once" }, { id: "main", say: "Main domain" }, { id: "alarm", say: "Alarms" },
+    { id: "new", say: "New domains" }, { id: "one", say: "One at a time" }, { id: "few", say: "A few a day" }, { id: "day", say: "Every day" },
+    { id: "free", say: "Start free" }, { id: "pay", say: "Pay only when it works", lines: ["Pay only", "when it works"] },
+  ],
+  events: [
+    { at: -5, remark: "goal", to: "ring", snd: false },
+    // plan A
+    { at: 30, place: "goal", y: -460, len: 14, curve: "glide" },
+    { at: 36, add: "head", to: "plan", len: 11 },
+    { at: 64, add: "every", to: "plan" },
+    { at: 94, add: "door", to: "plan" },
+    { at: 116, add: "once", to: "plan" },
+    { at: 152, add: "main", to: "plan" },
+    { at: 176, move: "main", after: "head", len: 22 },
+    { at: 203, tick: ["main", "every", "door", "once"], every: 0, len: 7 },
+    { at: 210, add: "alarm", to: "plan", len: 10 },
+    { at: 226, tick: "alarm" },
+    { at: 238, strike: ["main", "every", "door", "once", "alarm"], every: 3, len: 7 },
+    // plan B
+    { at: 251, drop: ["alarm", "once", "door", "every"], every: 2, len: 15 },
+    { at: 255, grow: "head", x: 100, y: 800, size: 420, lines: ["Plan", "A"], len: 16 },
+    { at: 270, rename: "head", say: "Plan B", lines: ["Plan", "B"], len: 11 },
+    { at: 292, back: "head", len: 16 },
+    { at: 302, add: "new", before: "main", to: "plan" },
+    { at: 318, unstrike: "main" },
+    { at: 334, untick: "main" },
+    { at: 372, add: "one", before: "main", to: "plan" },
+    { at: 390, tick: "new" },
+    { at: 404, add: "few", before: "main", to: "plan" },
+    { at: 420, tick: "one" },
+    { at: 436, add: "day", before: "main", to: "plan" },
+    { at: 450, tick: "few" },
+    { at: 462, tick: "day" },
+    // the car
+    { at: 474, place: "plan", y: -1100, len: 22 },
+    { at: 474, move: "main", to: "car", len: 22 },
+    { at: 506, aside: "main", say: "stays in the car", under: true, size: 0.52 },
+    // in
+    { at: 543, place: "goal", y: 720, len: 16 },
+    { at: 543, place: "car", y: 1560, len: 18 },
+    { at: 546, dim: "main" },
+    { at: 562, tick: "goal", len: 10 },
+    { at: 567, flood: BLUE, from: "goal", len: 20, ink: PAPER, dim: "#7F8BD0", accent: PAPER },
+    // the whole job
+    { at: 588, place: "goal", y: -460, len: 14 },
+    { at: 588, place: "plan", y: 430, len: 18 },
+    { at: 603, rename: "head", say: "Mailinfra", len: 12 },
+    { at: 650, fold: ["new", "one", "few", "day"], into: "head", every: 2, len: 16 },
+    { at: 660, place: "plan", y: 560, len: 20 },
+    { at: 668, add: "free", to: "plan", last: true },
+    { at: 694, rename: "head", say: "Mailinfra|.co", len: 10 },
+    { at: 716, tick: "free" },
+    { at: 740, add: "pay", to: "plan", last: true },
+    { at: 798, hush: "main" },
+    { at: 804, aside: "main", say: "still in the car", under: true, size: 0.52 },
+  ],
+  sounds: [],
+  bed: [{ from: 0, to: 236, chord: ["D2", "A2", "F3"], db: -38 }, { from: 300, to: 540, chord: ["D2", "A2", "D3", "F3"], db: -38 }, { from: 562, to: 837, chord: ["D2", "A2", "D3", "F#3"], db: -36 }],
+  scale: ["D4", "D4", "D4", "F4", "A4", "C5", "D5", "F#4", "A4"],
+};

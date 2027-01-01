@@ -36,7 +36,7 @@ for (const r of rows) {
   const bs = F.map((f) => boxOf(sc, r, f)); boxes.set(r.id, bs);
   const sayAt = (f: number) => r.says.filter((s) => f >= s.at).pop()!.say; let run: Text | null = null, rest = 0;
   for (const f of F) {
-    const b = bs[f], say = sayAt(f), p = bs[f - 1], q = rowAt(sc, r, f), whole = b && q.words.every((w) => Math.abs(w.roll) < 0.06 || w.up > 0) && b[0] >= 0 && b[2] <= 1080 && b[1] >= 0 && b[3] <= 1920;
+    const b = bs[f], say = sayAt(f).replace(/\|/g, ""), p = bs[f - 1], q = rowAt(sc, r, f), whole = b && q.words.every((w) => Math.abs(w.roll) < 0.06 || w.up > 0) && b[0] >= 0 && b[2] <= 1080 && b[1] >= 0 && b[3] <= 1920;
     const slow = !p || !b || Math.hypot(b[0] - p[0], b[1] - p[1]) < 9;
     if (!whole || !say) { run = null; continue; }
     if (!slow) { rest = 0; continue; }

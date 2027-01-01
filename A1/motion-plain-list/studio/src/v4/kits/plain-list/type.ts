@@ -18,15 +18,17 @@ export const faceOf = (s: Style) => {
   return { face, at: (v: number[]) => (v[0]! * (1 - t) + v[1]! * t) / face.upm, cap: face.cap / face.upm, xh: face.xh / face.upm };
 };
 const cache = new Map<string, Word[]>();
-/** One line of text as its words. x is the left edge of a word, and the ink of the first letter stands exactly on 0. */
+/** One line of text as its words. "|" cuts a word in two without a gap: "Mail|box" are two pieces that can come and go one by one. x is the left edge of a word, and the ink of the first letter stands exactly on 0. */
 export const line = (text: string, s: Style): Word[] => {
   const key = `${s.font}|${s.wght}|${s.track}|${text}`, hit = cache.get(key);
   if (hit) return hit;
-  const { face, at } = faceOf(s), out: Word[] = [], all = [...text];
+  const { face, at } = faceOf(s), out: Word[] = [], all: string[] = [], cuts = new Set<number>();
+  for (const ch of text) if (ch === "|") cuts.add(all.length); else all.push(ch);
   let x = 0, w: Word | null = null, lead = 0, first = true;
   all.forEach((ch, i) => {
     const g = face.glyphs[ch], next = all[i + 1], k = next ? face.kern[ch + next] : undefined;
     if (ch === " ") { w = null; x += at(face.space) + s.track + (k ? at(k) : 0); return; }
+    if (cuts.has(i)) w = null;
     if (!g) throw new Error(`the face "${s.font}" has no sign "${ch}" (in "${text}")`);
     if (!w) { w = { text: "", d: "", x, w: 0, x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity }; out.push(w); }
     const v = w, from = x - v.x; let n = 0;
