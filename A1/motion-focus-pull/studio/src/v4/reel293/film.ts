@@ -35,7 +35,7 @@ const list: Thing[] = towns.flatMap(([n, x, y, late], i) => {
 /** One behind the other, each with its own light. */
 const D = { x: 353, y: 1199, size: 112, track: -6 }, dStop = letterAt("alag domain.", 10, FACE, D.size, { align: "l", track: D.track });
 const domains: Thing[] = ([["d1", 1, -18, 14, [230, 1450, 0]], ["d2", 1.67, -2, 12, [850, 1490, 3]], ["d3", 5, 2, 16, [520, 1660, 6]]] as const).flatMap(([id, z, at, gather, go]) => [
-  { id, text: "alag domain", seen: "stack", x: D.x, y: D.y, size: D.size, track: D.track, z, align: "l" as const, in: T.alag + at, gather, out: T.late - 1, scatter: 10 },
+  { id, text: "alag domain", seen: "stack", x: D.x, y: D.y, size: D.size, track: D.track, z, align: "l" as const, in: T.alag + at, gather, out: T.late - 4, scatter: 9 },
   { id: `${id}light`, form: disc(dStop.w * 0.62), seen: "stack", x: D.x + dStop.x + 4, y: D.y - dStop.w * 0.62, z, ink: "#7FC0D6", lamp: 0.4, in: T.alag + at, gather, out: T.ek + 24, set: true,
     // the full stops stay when the words go: they are the lights of the two weeks, and sink before the last line
     tint: [{ at: T.late - 6, len: 24, to: LIGHT }], move: [{ at: T.late - 8, len: 26, seen: "late", x: go[0]!, y: go[1]!, z: 5, s: 1, curve: "glide" }, { at: T.late + 16, len: 40, x: go[0]!, y: go[1]! - 50, z: 9, curve: "even" }, { at: T.ek - 8 + go[2]!, len: 24, y: 2500, curve: "fall" }] },
@@ -48,39 +48,39 @@ export const film: Film = {
   poses: {
     home: {}, home2: { z: 0.05 }, desk: { z: 0.5 }, plan: { z: 1 }, plan2: { z: 1.02 }, list: { z: 1.9 }, main: { z: 2 }, dark: { z: 2.2 }, dark2: { z: 2.26 },
     stack: { z: 2.5 }, apart: { x: 40, y: 128, z: 2.75 }, late: { x: 40, y: 128, z: 2.95 }, late2: { x: 40, y: 128, z: 3 },
-    line: { show: "reply", x: 515, y: 800, d: 4.5 }, line2: { show: "reply", x: 515, y: 800, d: 4.3 },
+    line: { show: "reply", x: 515, y: 800, d: 4.5 },
     brand: { show: "light", x: 690, y: 345, d: 3.4 }, brand2: { show: "light", x: 690, y: 345, d: 3.385 },
   },
   things: [
-    { id: "reply", text: "reply aaya", x: MOON.x + stopOf.x - 0.085 * LINE - stopOf.w / 2, y: MOON.y - stopOf.y, size: LINE, z: 14, align: "r", in: T.pull + 6, gather: 18, out: T.setup, scatter: 14, last: T.reply + 14 },
+    { id: "reply", text: "reply aaya", x: MOON.x + stopOf.x - 0.085 * LINE - stopOf.w / 2, y: MOON.y - stopOf.y, size: LINE, z: 14, align: "r", in: T.pull + 6, gather: 18, out: T.setup - 5, scatter: 12, last: T.reply + 14 },
     { id: "light", form: disc(stopOf.w / 2), x: MOON.x, y: MOON.y, z: 14, ink: "accent", lamp: 0.5, set: true,
       // it nearly goes out with the rest
       tint: [{ at: T.bounce + 2, len: 10, to: "#B87C2C" }, { at: T.spam + 4, len: 12, to: "#80582E" }, { at: T.nahi, len: 7, to: "#0D2F43" }, { at: T.alag + 2, len: 16, to: "accent" }],
       move: [{ at: T.free, len: 54, seen: "brand", x: 690, y: 430, z: 1.1, s: dotOf.w / stopOf.w, curve: "hand" },
         { at: T.land - 30, len: 30, seen: "brand", x: NAME.x + dotOf.x, y: NAME.y + dotOf.y, z: 0.55, s: dotOf.w / stopOf.w, curve: "hand" }] },
-    { id: "raat", text: "Raat ke\ndo baje.", x: 92, y: 930, size: 250, z: 1.5, align: "l", lead: 0.94, track: -14, out: T.dev, scatter: 10 },
-    { id: "dev", text: "Ek developer.", seen: "desk", x: 84, y: 760, size: 104, z: 1, align: "l", track: -6, in: T.dev - 14, gather: 14, out: T.plan - 2, scatter: 10 },
+    { id: "raat", text: "Raat ke\ndo baje.", x: 92, y: 930, size: 250, z: 1.5, align: "l", lead: 0.94, track: -14, out: T.dev - 3, scatter: 9 },
+    { id: "dev", text: "Ek developer.", seen: "desk", x: 84, y: 760, size: 104, z: 1, align: "l", track: -6, in: T.dev - 11, gather: 11, out: T.plan - 2, scatter: 10 },
     { id: "term", text: "Ek terminal.", seen: "desk", x: 996, y: 1235, wide: 905, z: 0.72, align: "r", track: -10, in: T.term - 14, gather: 14, out: T.plan - 2, scatter: 10 },
     { id: "plan", text: "Plan", seen: "plan", x: 540, y: 1030, wide: 870, z: 0.36, track: -14, in: T.plan - 13, gather: 13, out: T.list - 1, scatter: 8 },
     { id: "simple", text: "simple tha.", seen: "plan", x: 968, y: 1200, size: 146, z: 0.36, align: "r", track: -8, in: T.simple - 12, gather: 12, out: T.list - 1, scatter: 8 },
     { id: "poori", text: "poori list pe\ncold email.", seen: "list", x: 540, y: 810, size: 150, z: 3.5, lead: 1, track: -8, in: T.list - 14, gather: 16, out: T.main + 4, scatter: 12 },
     ...list,
-    { id: "main", text: "main domain", seen: "main", x: 84, y: 860, wide: 880, z: 0.8, align: "l", track: -9, in: T.main - 9, gather: 12, out: T.bounce - 1, scatter: 12 },
-    { id: "comp", text: "Company ke", seen: "main", x: 84, y: 690, size: 96, z: 0.8, align: "l", track: -4, in: T.main - 12, gather: 12, out: T.bounce - 1, scatter: 12 },
-    { id: "se", text: "se.", seen: "main", x: 84, y: 985, size: 96, z: 0.8, align: "l", track: -4, in: T.main - 6, gather: 12, out: T.bounce - 1, scatter: 12 },
+    { id: "main", text: "main domain", seen: "main", x: 84, y: 860, wide: 880, z: 0.8, align: "l", track: -9, in: T.main - 9, gather: 12, out: T.bounce - 5, scatter: 11 },
+    { id: "comp", text: "Company ke", seen: "main", x: 84, y: 690, size: 96, z: 0.8, align: "l", track: -4, in: T.main - 12, gather: 12, out: T.bounce - 5, scatter: 11 },
+    { id: "se", text: "se.", seen: "main", x: 84, y: 985, size: 96, z: 0.8, align: "l", track: -4, in: T.main - 6, gather: 12, out: T.bounce - 5, scatter: 11 },
     // comes back at us out of the list
     { id: "bounce", text: "Bounce.", seen: "main", x: 560, y: 840, size: 62, z: 3.3, track: -10, in: T.bounce - 12, gather: 8, out: T.spam + 2, scatter: 12, move: [{ at: T.bounce - 11, len: 14, x: 540, y: 860, z: 0.8 }] },
     // and this one never does
     { id: "spam", text: "Spam.", seen: "main", x: 996, y: 1180, size: 250, z: 0.8, align: "r", track: -12, in: T.spam - 9, gather: 10, out: T.inv + 2, scatter: 10, move: [{ at: T.spam + 12, len: 28, x: 700, y: 1420, z: 8, curve: "fall" }] },
     // tries to leave, and cannot
-    { id: "inv", text: "Ab invoices bhi", seen: "dark", x: 84, y: 752, size: 120, z: 1.3, align: "l", track: -6, in: T.inv - 13, gather: 14, out: T.cold - 2, scatter: 12, move: [{ at: T.inv + 18, len: 9, z: 1.9, curve: "hand" }, { at: T.nahi, len: 9, z: 1.3 }] },
-    { id: "nahi", text: "nahi", seen: "dark", x: 84, y: 1085, size: 390, z: 1.3, align: "l", track: -14, in: T.nahi - 9, gather: 12, out: T.cold - 2, scatter: 12 },
-    { id: "ja", text: "ja rahe.", seen: "dark", x: 78, y: 1225, size: 120, z: 1.3, align: "l", track: -6, in: T.nahi - 2, gather: 11, out: T.cold - 2, scatter: 12 },
+    { id: "inv", text: "Ab invoices bhi", seen: "dark", x: 84, y: 752, size: 120, z: 1.3, align: "l", track: -6, in: T.inv - 13, gather: 14, out: T.cold - 6, scatter: 12, move: [{ at: T.inv + 18, len: 9, z: 1.9, curve: "hand" }, { at: T.nahi, len: 9, z: 1.3 }] },
+    { id: "nahi", text: "nahi", seen: "dark", x: 84, y: 1085, size: 390, z: 1.3, align: "l", track: -14, in: T.nahi - 9, gather: 12, out: T.cold - 6, scatter: 12 },
+    { id: "ja", text: "ja rahe.", seen: "dark", x: 78, y: 1225, size: 120, z: 1.3, align: "l", track: -6, in: T.nahi - 2, gather: 11, out: T.cold - 6, scatter: 12 },
     // one behind the other: one domain. From lower down: three.
     { id: "cold", text: "Cold email ke liye", seen: "stack", x: 353, y: 1060, size: 84, z: 1, align: "l", track: -4, in: T.cold - 12, gather: 16, out: T.alag + 19, scatter: 11 },
     ...domains,
-    { id: "late", text: "Do hafte\nbaad,", seen: "late", x: 84, y: 900, size: 208, z: 0.62, align: "l", lead: 0.96, track: -11, in: T.late - 10, gather: 14, out: T.ek, scatter: 14 },
-    { id: "ek", text: "sirf ek line:", seen: "late", x: 540, y: 1095, size: 166, z: 0.42, track: -8, in: T.ek - 15, gather: 14, out: T.pull + 8, scatter: 8 },
+    { id: "late", text: "Do hafte\nbaad,", seen: "late", x: 84, y: 900, size: 208, z: 0.62, align: "l", lead: 0.96, track: -11, in: T.late - 6, gather: 10, out: T.ek, scatter: 14 },
+    { id: "ek", text: "sirf ek line:", seen: "late", x: 540, y: 1095, size: 164, z: 0.42, track: 4, in: T.ek - 15, gather: 14, out: T.pull + 8, scatter: 8 },
     // the end: the light is a dot once more
     { id: "setup", text: "Yeh poora setup", seen: "brand", x: NAME.x, y: 640, size: 82, z: 0.55, align: "l", in: T.setup - 3, gather: 10, out: T.free, scatter: 12 },
     // comes to us out of the distance, as the reply did; makes room when the address is said
@@ -99,16 +99,16 @@ export const film: Film = {
     { at: T.inv - 16, z: 1.3, len: 16 },
     { at: T.cold - 12, on: "d1", len: 16 }, { at: T.alag + 6, on: "d2", len: 12 }, { at: T.alag + 22, on: "d3", len: 12 },
     { at: T.late - 7, on: "late", len: 14 }, { at: T.ek - 11, on: "ek", len: 13 },
-    { at: T.pull, on: "light", len: 27 },
+    { at: T.pull - 1, on: "light", len: 30, curve: "hand" },
     { at: T.setup - 12, on: "setup", len: 16 },
   ],
-  stop: [{ at: 0, f: 1.4 }, { at: T.alag + 20, f: 9, len: 14 }, { at: T.late - 9, f: 1.4, len: 12 }],
+  stop: [{ at: 0, f: 1.4 }, { at: T.alag + 20, f: 9, len: 10 }, { at: T.alag + 30, f: 200, len: 9 }, { at: T.late - 9, f: 1.4, len: 10 }],
   camera: [
     { at: 0, pose: "home" }, { at: 1, pose: "home2", len: 42, curve: "even" }, { at: T.dev - 12, pose: "desk", len: 24 }, { at: T.plan - 16, pose: "plan", len: 22 }, { at: T.plan + 6, pose: "plan2", len: 24 },
     { at: T.list - 7, pose: "list", len: 28 }, { at: T.main - 14, pose: "main", len: 26 },
     { at: T.spam + 12, pose: "dark", len: 24 }, { at: T.nahi + 8, pose: "dark2", len: 26 }, { at: T.cold - 18, pose: "stack", len: 22 }, { at: T.alag - 2, pose: "apart", len: 30 },
     { at: T.late - 12, pose: "late", len: 22 }, { at: T.ek - 34, pose: "late2", len: 50 },
-    { at: T.reply - 3, pose: "line", len: 28 }, { at: T.reply + 20, pose: "line2", len: 18 }, { at: T.setup - 22, pose: "brand", len: 24 }, { at: T.brand, pose: "brand2", len: T.end - T.brand, curve: "even" },
+    { at: T.reply + 3, pose: "line", len: 26 }, { at: T.setup - 20, pose: "brand", len: 24 }, { at: T.brand, pose: "brand2", len: T.end - T.brand, curve: "even" },
   ],
   rest_from: T.paise,
   bed: [

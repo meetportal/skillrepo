@@ -7,22 +7,22 @@
    "id": "raat",
    "say": "Raat ke do baje.",
    "in": 13,
-   "out": 44,
-   "stay": 41,
+   "out": 42,
+   "stay": 39,
    "box": [
-    75,
+    77,
     747,
-    965,
-    1233
+    963,
+    1232
    ],
-   "size": 256
+   "size": 255
   },
   {
    "id": "dev",
    "say": "Ek developer.",
    "in": 51,
    "out": 76,
-   "stay": 30,
+   "stay": 28,
    "box": [
     84,
     685,
@@ -346,8 +346,8 @@
    "id": "main",
    "say": "main domain",
    "in": 220,
-   "out": 256,
-   "stay": 46,
+   "out": 253,
+   "stay": 43,
    "box": [
     84,
     748,
@@ -360,8 +360,8 @@
    "id": "comp",
    "say": "Company ke",
    "in": 220,
-   "out": 257,
-   "stay": 47,
+   "out": 254,
+   "stay": 44,
    "box": [
     84,
     621,
@@ -374,8 +374,8 @@
    "id": "se",
    "say": "se.",
    "in": 220,
-   "out": 257,
-   "stay": 43,
+   "out": 254,
+   "stay": 40,
    "box": [
     84,
     936,
@@ -431,7 +431,7 @@
    "say": "nahi",
    "in": 362,
    "out": 379,
-   "stay": 37,
+   "stay": 33,
    "box": [
     78,
     803,
@@ -445,7 +445,7 @@
    "say": "Ab invoices bhi",
    "in": 367,
    "out": 379,
-   "stay": 29,
+   "stay": 25,
    "box": [
     78,
     663,
@@ -460,7 +460,7 @@
    "say": "ja rahe.",
    "in": 368,
    "out": 379,
-   "stay": 30,
+   "stay": 26,
    "box": [
     72,
     1138,
@@ -514,9 +514,9 @@
   {
    "id": "d3",
    "say": "alag domain",
-   "in": 458,
-   "out": 475,
-   "stay": 22,
+   "in": 457,
+   "out": 473,
+   "stay": 21,
    "box": [
     309,
     1025,
@@ -526,11 +526,41 @@
    "size": 118
   },
   {
+   "id": "d2",
+   "say": "alag domain",
+   "in": 466,
+   "out": 473,
+   "stay": 15,
+   "box": [
+    210,
+    802,
+    922,
+    924
+   ],
+   "size": 130,
+   "set": true
+  },
+  {
+   "id": "d1",
+   "say": "alag domain",
+   "in": 467,
+   "out": 473,
+   "stay": 12,
+   "box": [
+    83,
+    518,
+    878,
+    654
+   ],
+   "size": 145,
+   "set": true
+  },
+  {
    "id": "late",
    "say": "Do hafte baad,",
    "in": 491,
    "out": 529,
-   "stay": 49,
+   "stay": 48,
    "box": [
     71,
     745,
@@ -544,28 +574,28 @@
    "say": "sirf ek line:",
    "in": 543,
    "out": 565,
-   "stay": 29,
+   "stay": 30,
    "box": [
-    90,
-    992,
-    990,
+    82,
+    994,
+    998,
     1139
    ],
-   "size": 191
+   "size": 189
   },
   {
    "id": "reply",
    "say": "reply aaya",
-   "in": 589,
-   "out": 634,
-   "stay": 47,
+   "in": 591,
+   "out": 631,
+   "stay": 45,
    "box": [
-    104,
-    284,
-    926,
-    882
+    122,
+    283,
+    908,
+    878
    ],
-   "size": 163,
+   "size": 135,
    "last": 604
   },
   {
