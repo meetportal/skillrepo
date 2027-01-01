@@ -31,7 +31,7 @@ export const Tiles: FC<{ film: Film; f: number; only?: string[] }> = ({ film, f,
   const list = states(film, f).filter((s) => s.shown && (!only || only.includes(s.id))).map((s) => { const [x, y] = toScreen(film, f, s.c, s.r), snap = still && !s.moving && !s.rot; return { s, x: snap ? Math.round(x) : x, y: snap ? Math.round(y) : y }; })
     .filter((q) => q.x > -size * 1.5 && q.x < 1080 + size * 1.5 && q.y > -size * 1.5 && q.y < 1920 + size * 1.5).sort((a, b) => a.s.h - b.s.h);
   const shadow = ({ s, x, y }: { s: State; x: number; y: number }) => {
-    const e = size - (film.look.gapPx ?? 7) * k, h = s.h, sq = s.turn ? Math.max(0.05, Math.abs(Math.cos(Math.PI * s.turn))) : 1;
+    const e = size - (film.look.gapPx ?? 7) * k, h = Math.max(-0.1, s.h), sq = s.turn ? Math.max(0.05, Math.abs(Math.cos(Math.PI * s.turn))) : 1;
     return <div key={`s${s.id}`} style={{ position: "absolute", left: x - e / 2, top: y - e / 2, width: e, height: e, borderRadius: e * (film.look.radius ?? 0.085), transform: `rotate(${s.rot}deg) scale(${s.axis === "y" ? sq : 1}, ${s.axis === "x" ? sq : 1})`, opacity: shade,
       boxShadow: `0 ${(3 + 24 * h) * k}px ${(5 + 26 * h) * k}px ${(-1 - 3 * h) * k}px ${dark}${h > 0.02 ? "4d" : "59"}, 0 ${(7 + 30 * h) * k}px ${(18 + 30 * h) * k}px ${-3 * k}px ${dark}2e` }} />;
   };

@@ -18,8 +18,10 @@ export type Lie = Time & { lie: Group; spots: [number, number, number?][]; way?:
 export type Turn = Time & { turn: Group; into: string; axis?: "x" | "y"; look?: string; id?: string };
 export type Knock = { at: number; knock: Group; dir: "left" | "right" | "up" | "down"; far?: number; len?: number; quiet?: boolean };
 export type Lift = { at: number; lift: Group; until: number; high?: number; quiet?: boolean };
+/** Pushed down into the ground and let go again: a button, a stamp, a thing under a load. `deep` 0 to 1. */
+export type Press = { at: number; press: Group; until?: number; deep?: number; quiet?: boolean };
 export type Tint = { at: number; tint: Group; look: string; len?: number };
-export type Event = Spell | Move | Swap | Out | Lie | Turn | Knock | Lift | Tint;
+export type Event = Spell | Move | Swap | Out | Lie | Turn | Knock | Lift | Press | Tint;
 
 export type Line = { at: number; out?: number; text: string; place?: Cell; x?: number; y?: number; size: number; align?: "l" | "c" | "r"; how?: "set" | "rise" | "cut"; ink?: string; last?: number; set?: boolean; becomes?: { at: number; text: string }[] };
 /** `cols: [from, to]` and `rows: [from, to]` in cells, both may be left out. */
@@ -47,10 +49,11 @@ export type Track = {
   tints: { at: number; len: number; look: string }[];
   nudges: { at: number; len: number; dx: number; dy: number }[];
   lifts: { at: number; until: number; high: number }[];
+  presses: { at: number; until: number; deep: number }[];
   ch: string; look: string; shown: number; lying: [number, boolean][];
 };
 export type Word = { id: string; say: string; tiles: string[]; in: number; out: number; kind: "spell" | "turn"; set?: boolean };
-export type Compiled = { tracks: Map<string, Track>; words: Word[]; contacts: { f: number; s: "tile" | "knock" | "turn" | "slide"; x: number; far: number; id: string; len?: number }[] };
+export type Compiled = { tracks: Map<string, Track>; words: Word[]; contacts: { f: number; s: "tile" | "knock" | "turn" | "slide" | "press"; x: number; far: number; id: string; len?: number }[] };
 
 const FAR: Cell = [0, -400];
 const KEYS: Record<string, string[]> = {
@@ -62,12 +65,12 @@ const KEYS: Record<string, string[]> = {
   out: ["out", "to", "at", "len", "gap", "order", "curve", "quiet"],
   lie: ["lie", "spots", "way", "at", "len", "gap", "order", "curve", "quiet"],
   turn: ["turn", "into", "axis", "look", "id", "at", "len", "gap", "order", "curve", "quiet", "set"],
-  knock: ["knock", "dir", "far", "len", "at", "quiet"], lift: ["lift", "until", "high", "at", "quiet"], tint: ["tint", "look", "len", "at"],
+  knock: ["knock", "dir", "far", "len", "at", "quiet"], lift: ["lift", "until", "high", "at", "quiet"], press: ["press", "until", "deep", "at", "quiet"], tint: ["tint", "look", "len", "at"],
   line: ["at", "out", "text", "place", "x", "y", "size", "align", "how", "ink", "last", "set", "becomes"],
   field: ["color", "cols", "rows"],
   camera: ["at", "len", "on", "zoom", "y", "curve"],
 };
-const KINDS = ["spell", "move", "swap", "out", "lie", "turn", "knock", "lift", "tint"] as const;
+const KINDS = ["spell", "move", "swap", "out", "lie", "turn", "knock", "lift", "press", "tint"] as const;
 const one = (v: unknown, list: readonly string[], what: string) => { if (v !== undefined && !list.includes(v as string)) throw new Error(`${what}: "${String(v)}" is not one of ${list.join(" ")}`); };
 const only = (o: object, kind: string, what: string) => { for (const k of Object.keys(o)) if (!KEYS[kind]!.includes(k)) throw new Error(`${what}: there is no "${k}"; known: ${KEYS[kind]!.join(" ")}`); };
 const num = (v: unknown, what: string) => { if (typeof v !== "number" || !Number.isFinite(v)) throw new Error(`${what} must be a number, is ${JSON.stringify(v)}`); };
@@ -142,6 +145,7 @@ export const stateOf = (t: Track, f: number): State => {
   }
   for (const n of t.nudges) if (f >= n.at && f < n.at + n.len) { const u = (f - n.at) / n.len, k = u < 0.25 ? 0.55 + 1.8 * u : 1 - ease("glide", (u - 0.25) / 0.75); c += n.dx * k; r += n.dy * k; }
   for (const l of t.lifts) if (f >= l.at - 5 && f < l.until + 5) h = Math.max(h, l.high * ease("glide", (f - l.at + 5) / 7) * (1 - ease("glide", (f - l.until + 2) / 7)));
+  for (const p of t.presses) if (f >= p.at && f < p.until + 5) h -= p.deep * ease("soft", (f - p.at + 1) / 3) * (1 - ease("glide", (f - p.until) / 5));
   let ch = t.ch, look = t.look, turn = 0, axis: "x" | "y" = "x";
   for (const q of t.turns) if (f >= q.at) {
     const u = ease("glide", (f - q.at) / q.len); axis = q.axis;
@@ -152,7 +156,7 @@ export const stateOf = (t: Track, f: number): State => {
   let tint = 1, tintFrom: string | undefined;
   for (const q of t.tints) if (f >= q.at) { tintFrom = look; look = q.look; tint = q.len <= 0 ? 1 : Math.min(1, (f - q.at) / q.len); }
   let lying = false; for (const [at, v] of t.lying) if (at <= f) lying = v;
-  return { id: t.id, c, r, rot, h, ch, look, tintFrom, tint, turn, axis, moving, lying, shown: f >= t.shown && r > -300 };
+  return { id: t.id, c, r, rot, h, ch, look, tintFrom, tint, turn, axis, moving, lying, shown: f >= t.shown && r > -300 && !(s?.kind === "out" && !moving) };
 };
 
 const cache = new WeakMap<Film, Compiled>();
@@ -173,7 +177,7 @@ export const compile = (film: Film): Compiled => {
     for (const ch of many ? "_".repeat(Number(many[1])) : part) {
       count[ch] = (count[ch] ?? 0) + 1; const id = count[ch] === 1 ? ch : `${ch}${count[ch]}`;
       if (ch !== "_" && !FACES[film.look.face].tile.glyphs[ch]) throw new Error(`set: the face has no sign "${ch}"`);
-      tracks.set(id, { id, segs: [], turns: [], tints: [], nudges: [], lifts: [], ch, look: "tile", shown: 1e9, lying: [] });
+      tracks.set(id, { id, segs: [], turns: [], tints: [], nudges: [], lifts: [], presses: [], ch, look: "tile", shown: 1e9, lying: [] });
     }
   }
   const tile = (id: string, what: string) => { const t = tracks.get(id); if (!t) throw new Error(`${what}: no tile or standing word "${id}"; tiles: ${[...tracks.keys()].join(" ")}; words so far: ${[...new Set(words.map((w) => w.id))].join(", ") || "none"}`); return t; };
@@ -323,6 +327,10 @@ export const compile = (film: Film): Compiled => {
       one(e.dir, ["left", "right", "up", "down"], `${what}: dir`); const d = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }[e.dir]!, far = e.far ?? 0.1;
       const ts = group(e.knock, what), to = new Map(ts.map((t) => [t, goal(t)])); sorted(ts, e.dir === "left" ? "right" : "left", to, what).forEach((t, i) => t.nudges.push({ at: e.at + Math.floor(i / 2), len: e.len ?? 9, dx: d[0]! * far, dy: d[1]! * far }));
       if (!e.quiet) contacts.push({ f: e.at, s: "knock", x: goal(ts[0]!)[0], far: 1, id: ts[0]!.id });
+    } else if ("press" in e) {
+      const until = e.until ?? e.at + 5; num(until, `${what}: until`); if (until <= e.at) throw new Error(`${what}: until must lie after at`);
+      if (e.deep !== undefined && !(e.deep > 0 && e.deep <= 1)) throw new Error(`${what}: deep lies between 0 and 1`);
+      for (const t of group(e.press, what)) { t.presses.push({ at: e.at, until, deep: e.deep ?? 0.7 }); if (!e.quiet) contacts.push({ f: e.at + 1, s: "press", x: goal(t)[0], far: 0, id: t.id }); }
     } else if ("lift" in e) {
       num(e.until, `${what}: until`); for (const t of group(e.lift, what)) { t.lifts.push({ at: e.at, until: e.until, high: e.high ?? 1 }); if (!e.quiet) contacts.push({ f: e.until + 3, s: "tile", x: goal(t)[0], far: 1, id: t.id }); }
     } else { lookOk(e.look, what); for (const t of group(e.tint, what)) t.tints.push({ at: e.at, len: e.len ?? 5, look: e.look }); }
