@@ -1,0 +1,374 @@
+[
+ {
+  "text": "This",
+  "start": 0.13,
+  "end": 0.367,
+  "line": 0
+ },
+ {
+  "text": "is",
+  "start": 0.448,
+  "end": 0.528,
+  "line": 0
+ },
+ {
+  "text": "a",
+  "start": 0.607,
+  "end": 0.688,
+  "line": 0
+ },
+ {
+  "text": "service",
+  "start": 0.768,
+  "end": 1.087,
+  "line": 0
+ },
+ {
+  "text": "announcement.",
+  "start": 1.368,
+  "end": 1.755,
+  "line": 0
+ },
+ {
+  "text": "All",
+  "start": 1.953,
+  "end": 2.193,
+  "line": 1
+ },
+ {
+  "text": "of",
+  "start": 2.234,
+  "end": 2.273,
+  "line": 1
+ },
+ {
+  "text": "your",
+  "start": 2.393,
+  "end": 2.513,
+  "line": 1
+ },
+ {
+  "text": "mail",
+  "start": 2.673,
+  "end": 2.833,
+  "line": 1
+ },
+ {
+  "text": "is",
+  "start": 2.913,
+  "end": 2.994,
+  "line": 1
+ },
+ {
+  "text": "running",
+  "start": 3.074,
+  "end": 3.314,
+  "line": 1
+ },
+ {
+  "text": "on",
+  "start": 3.433,
+  "end": 3.553,
+  "line": 1
+ },
+ {
+  "text": "one",
+  "start": 3.633,
+  "end": 3.793,
+  "line": 1
+ },
+ {
+  "text": "line.",
+  "start": 4.233,
+  "end": 4.317,
+  "line": 1
+ },
+ {
+  "text": "Sales.",
+  "start": 4.556,
+  "end": 5.313,
+  "line": 2
+ },
+ {
+  "text": "Billing.",
+  "start": 5.734,
+  "end": 6.075,
+  "line": 3
+ },
+ {
+  "text": "Hiring.",
+  "start": 6.314,
+  "end": 6.95,
+  "line": 4
+ },
+ {
+  "text": "Cold",
+  "start": 7.199,
+  "end": 7.519,
+  "line": 5
+ },
+ {
+  "text": "email",
+  "start": 7.719,
+  "end": 7.918,
+  "line": 5
+ },
+ {
+  "text": "got",
+  "start": 7.999,
+  "end": 8.079,
+  "line": 5
+ },
+ {
+  "text": "on",
+  "start": 8.159,
+  "end": 8.239,
+  "line": 5
+ },
+ {
+  "text": "this",
+  "start": 8.319,
+  "end": 8.399,
+  "line": 5
+ },
+ {
+  "text": "morning.",
+  "start": 8.479,
+  "end": 8.915,
+  "line": 5
+ },
+ {
+  "text": "It",
+  "start": 9.126,
+  "end": 9.178,
+  "line": 6
+ },
+ {
+  "text": "brought",
+  "start": 9.286,
+  "end": 9.498,
+  "line": 6
+ },
+ {
+  "text": "everyone.",
+  "start": 9.659,
+  "end": 10.279,
+  "line": 6
+ },
+ {
+  "text": "We",
+  "start": 10.585,
+  "end": 10.665,
+  "line": 7
+ },
+ {
+  "text": "are",
+  "start": 10.745,
+  "end": 10.905,
+  "line": 7
+ },
+ {
+  "text": "now",
+  "start": 11.025,
+  "end": 11.144,
+  "line": 7
+ },
+ {
+  "text": "being",
+  "start": 11.225,
+  "end": 11.464,
+  "line": 7
+ },
+ {
+  "text": "held",
+  "start": 11.585,
+  "end": 11.705,
+  "line": 7
+ },
+ {
+  "text": "at",
+  "start": 11.785,
+  "end": 11.865,
+  "line": 7
+ },
+ {
+  "text": "Spam.",
+  "start": 11.945,
+  "end": 12.53,
+  "line": 7
+ },
+ {
+  "text": "We",
+  "start": 13.413,
+  "end": 13.573,
+  "line": 8
+ },
+ {
+  "text": "may",
+  "start": 13.653,
+  "end": 13.734,
+  "line": 8
+ },
+ {
+  "text": "be",
+  "start": 13.813,
+  "end": 13.893,
+  "line": 8
+ },
+ {
+  "text": "here",
+  "start": 13.973,
+  "end": 14.054,
+  "line": 8
+ },
+ {
+  "text": "a",
+  "start": 14.133,
+  "end": 14.213,
+  "line": 8
+ },
+ {
+  "text": "while.",
+  "start": 14.574,
+  "end": 14.666,
+  "line": 8
+ },
+ {
+  "text": "Please",
+  "start": 15.04,
+  "end": 15.36,
+  "line": 9
+ },
+ {
+  "text": "use",
+  "start": 15.44,
+  "end": 15.6,
+  "line": 9
+ },
+ {
+  "text": "the",
+  "start": 15.68,
+  "end": 15.761,
+  "line": 9
+ },
+ {
+  "text": "new",
+  "start": 15.84,
+  "end": 15.92,
+  "line": 9
+ },
+ {
+  "text": "lines.",
+  "start": 16.36,
+  "end": 16.469,
+  "line": 9
+ },
+ {
+  "text": "Separate",
+  "start": 16.703,
+  "end": 17.263,
+  "line": 10
+ },
+ {
+  "text": "domains,",
+  "start": 17.343,
+  "end": 18.224,
+  "line": 10
+ },
+ {
+  "text": "for",
+  "start": 18.303,
+  "end": 18.463,
+  "line": 10
+ },
+ {
+  "text": "cold",
+  "start": 18.543,
+  "end": 18.784,
+  "line": 10
+ },
+ {
+  "text": "email",
+  "start": 18.863,
+  "end": 19.263,
+  "line": 10
+ },
+ {
+  "text": "only.",
+  "start": 19.343,
+  "end": 19.836,
+  "line": 10
+ },
+ {
+  "text": "Next",
+  "start": 20.171,
+  "end": 20.411,
+  "line": 11
+ },
+ {
+  "text": "stop,",
+  "start": 20.611,
+  "end": 21.131,
+  "line": 11
+ },
+ {
+  "text": "Inbox.",
+  "start": 21.211,
+  "end": 21.955,
+  "line": 11
+ },
+ {
+  "text": "Start",
+  "start": 22.369,
+  "end": 22.689,
+  "line": 12
+ },
+ {
+  "text": "free",
+  "start": 22.849,
+  "end": 23.249,
+  "line": 12
+ },
+ {
+  "text": "at",
+  "start": 23.329,
+  "end": 23.489,
+  "line": 12
+ },
+ {
+  "text": "mailinfra.co",
+  "start": 23.569,
+  "end": 25.058,
+  "line": 12
+ },
+ {
+  "text": "Only",
+  "start": 25.229,
+  "end": 25.468,
+  "line": 13
+ },
+ {
+  "text": "pay",
+  "start": 25.629,
+  "end": 25.868,
+  "line": 13
+ },
+ {
+  "text": "when",
+  "start": 25.949,
+  "end": 26.029,
+  "line": 13
+ },
+ {
+  "text": "it",
+  "start": 26.108,
+  "end": 26.189,
+  "line": 13
+ },
+ {
+  "text": "works.",
+  "start": 26.269,
+  "end": 26.822,
+  "line": 13
+ }
+]
