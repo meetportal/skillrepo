@@ -34,7 +34,7 @@ Examples: `reels/286-english-letter-tiles` (HELLO? NOT HERE, and one tile makes 
 | Plain line | `size` 56 to 64, 44 at least on the screen after zoom; one row under the tiles |
 | Reading zone | x 70 to 1010, y 270 to 1300. Optical middle 820, where the camera puts its point (`y`) |
 | Waste | rows 5 to 6.5 from the first row, turned 5 to 15 degrees, two thirds of a tile apart |
-| Contrast | tile to ground 1.35 to 1 at least, letter to tile 4.5 |
+| Contrast | tile to ground 1.35 to 1 at least, letter to tile 4.5, plain line to ground 3, under 60 px 4.5 |
 
 ## Motion
 
@@ -62,13 +62,13 @@ Examples: `reels/286-english-letter-tiles` (HELLO? NOT HERE, and one tile makes 
 | "Shorter." | a shorter word comes in | the second row of the message drops out and lies there |
 | "A better subject." | a new text | the ! is knocked out by a ? |
 | "It was never meant for this." | a cross over the word | two tiles from outside and one from the waste: NOT, above HERE |
-| "Give it its own." | tiles fly about | N and O leave, T stays alone in the accent colour and walks |
+| "Give it its own." | tiles fly about | N and O leave, T takes the accent colour and walks out of the picture to a ground of its own; the camera goes with it |
 | "We are late, but tea helps." | LATE fades, TEA fades in | L falls out of LATE, T and E change places |
 | The name | letters arrive one by one | the block everybody has read turns over, two blank tiles are too many and slide off |
 
 ## Devices
 
-Use each once, the last five of them for the signature only. Word names and tile names are yours.
+Use each once, the ones from "One tile walks out" on only once in a film and as its signature. Word names and tile names are yours.
 
 | Device | Says | Frames | Kit |
 |---|---|---|---|
@@ -90,12 +90,14 @@ Use each once, the last five of them for the signature only. Word names and tile
 | Letters only, on arcs | light, a thought | 24 to 40 | `look.tile: "none"`, `spell` with `way: "arc", gap: 0, len: 30` |
 | Left alone | nobody answers | 46 | camera back to 0.66 round one small row |
 | Missing tile comes home | late, but here | 18 | `turn` to "_EAF_", blank ones `out`, then `spell: "LEAF", curve: "hit"` |
-| One tile walks round | this changes everything | 90 | three `move` by one cell, then `move` with `path: [[-0.35, 1], [-0.35, 2], [0, 2]], curve: "hit"` |
+| One tile walks out to another place | this changes everything | 24, then 30 | two `move` by one cell, then `move` to a cell far away while the camera goes with it; `fields` gives the place its ground |
+| The others follow and run up against it | now it is complete | 20 | `move: ["H2", "E2", "R", "E3"], to: [-8, 2], curve: "hit"` |
+| Walks round a corner | nearly there | 15 | `move: "T", path: [[-0.35, 1], [-0.35, 2], [0, 2]], curve: "hit"` |
 | Block turns over | it was the name | 30 | one `turn` a row, 5 frames apart, `into: "MAIL"`, `into: ".CO__"` |
-| Waste has the last word | and that is that | 14 | `turn: "?", into: "."` 26 frames before the end |
+| Two too many have the last word | and on it goes | 17 | blank tiles `lie` straight in the lower third, `turn: ["R", "E3"], into: "HI", set: true` 34 frames before the end |
 | Answer comes with the question | it got through | 13 | `spell: "HEY/HELLO", id: "reply", from: "above", gap: 0, curve: "hit"` |
 
-Taken by the example films, do not repeat as a signature: a tile that walks round HERE and makes THERE, a question mark that turns into a full stop, HEY! HELLO THERE that turns into the name (286); TAKEN287; the late L that comes home to LEAF (starter). Taken palettes: dusty rose, ivory, oxblood (286); off white, cobalt, yellow (287); sage, cream, orange (starter). From the references, never rebuild: tiles with points on a grey table in perspective; wooden tiles laid by a hand.
+Taken by the example films, do not repeat as a signature: HELLO? NOT HERE, a T that leaves for another ground and makes THERE of HERE, HEY! HELLO THERE that turns over into the name, two spare tiles that say HI (286); TAKEN287; the late L that comes home to LEAF (starter). Taken palettes: dusty rose, ivory, oxblood (286); off white, cobalt, yellow (287); sage, cream, orange (starter). From the references, never rebuild: tiles with points on a grey table in perspective; wooden tiles laid by a hand.
 
 ## Six structures
 
@@ -170,24 +172,27 @@ export const film: Film = {
   ],
   lines: [{ at: 96, out: 130, text: "is never too late", place: [1.5, 1], align: "c", size: 62 }],
   camera: [{ at: 0, on: [1.5, 0], zoom: 1.2 }, { at: 124, on: [1.5, 0], zoom: 1, len: 24 }],
-  reads: ["LATE", "TEA"],                   // what must be found standing, in order
-  rest_from: 480, key: ["D4", "F#4", "A4"],
+  reads: ["LATE", "TEA"],                   // what must be found standing, in order; rows that stand together are one entry: "HELLO? NOT HERE"
+  rest_from: 480,                           // frame of the last news, a plain line counts too: 75 frames before the end at least, with --scene a third of it
+  key: ["D4", "F#4", "A4"],                 // notes of the contacts, by column from left to right
   bed: [{ from: 0, to: 560, chord: ["D3", "A3", "F#4"], db: -42, fade: 30 }], sounds: [{ f: 462, s: "pluck", note: "D4", db: -24 }],
 };
 ```
 **Grid**: `[column, row]`, rows go down, halves are allowed. **Names**: a tile is its letter, the second of a kind `L2`, the third `L3`, in the order of `set`; `_`, `_2` are blank. A word is its text or its `id`. Wherever tiles are named you may write a word (`"TEA"`), a tile (`"L"`), a letter of a word (`"TEA.1"` the first) or a list. A name of one letter is always the tile.
 
-Every event has `at`; most take `len`, `gap` (frames between tiles), `order` ("left" "right" "middle" "near" "far" or a list of tiles), `curve` (`even glide soft hand hit fall cut`), `quiet`.
+Every event has `at`; most take `len`, `gap` (frames between tiles), `order` ("left" "right" "middle" "near" "far" or a list of tiles), `curve` (`even glide soft hand hit fall cut`), `quiet`, `spell` and `turn` also `set: true` (not checked for size and place).
 
-- **spell**: text; "/" next row, " " empty cell. `place` cell of the first letter, `align` "l" "c" "r" for rows of unequal length. `from` "left" "right" "above" "below": where tiles come in that are not on the ground. `use: ["O2"]` picks by hand; else the nearest, never from another word that still stands; the `id` of an earlier word brings the same tiles back. `rest: "below"` sends the tiles of the last word that are not needed out of the picture (default they stay). `of: "TEA"` names which word that is.
+- **spell**: text; "/" next row, " " empty cell. `place` cell of the first letter, `align` "l" "c" "r" for rows of unequal length. `from` "left" "right" "above" "below": where tiles come in that are not on the ground. `use: ["O2"]` picks by hand; else the nearest. A word gives its letters away only when it was spelled last and the new one is laid on one of its rows, or when you name it with `of: "ERROR"`; words elsewhere keep theirs; the `id` of an earlier word brings the same tiles back. `rest: "below"` sends the tiles of the last word that are not needed out of the picture (default they stay). `of` names which word that is.
 - **way** (spell, move, lie, swap): "auto" takes the cheapest way on which nobody runs through anybody; "slide" straight, "round" one row above, "under" one below, "hop" lifted over all, "arc" a wide bow.
 - **move**: `by: [1, 0]`, or `to: [3, 1]` (place of its first tile), or `path: [[c, r], ...]` for one tile. `rot` degrees: `rot: 0` stands a lying tile up.
 - **swap**: `["T", "E"]`. **out**: `to` an edge. **lie**: `spots: [[c, r, degrees], ...]`, one a tile.
 - **turn**: `into` letters in reading order, "_" blank; `axis` "x" (over its upper edge) or "y"; `look: "accent"` puts on another look; `id`.
 - **knock**: `dir`, `far` in cells (0.1). **lift**: `until`, `high` (1). **tint**: `look`, without turning.
+- **fields**: another ground for another place: `fields: [{ cols: [-60, -2.4], color: "#A3525A" }]` (also `rows`). The camera travels over the border; lines there take their own `ink`.
 - **looks**: more colours: `look.looks: { night: { tile: "#1B2A4A", ink: "#FFFFFF" } }`, then `look: "night"` or at the start `paint: { T: "night" }`.
 - **lines**: `place` a cell (moves with the camera; the text begins at the edge of that tile) or `x, y` in px; `how` "set" letter by letter, "rise" from its base line, "cut"; `ink`; `last` frame of the last spoken word; `set: true` not checked.
-- **camera**: `on` cell point at the middle, `zoom`, `y` where on the screen (820), `len`, `curve`. The first key at 0.
+- **lines, becomes**: `becomes: [{ at: 600, text: "from its own domain" }]` changes only the words that differ.
+- **camera**: `on` cell point at the middle, `zoom`, `y` where on the screen (820), `len`, `curve`. The first key at 0. To travel with a tile give both the same `at`, `len` and `curve: "glide"`.
 
 Parts for own scenes: `<TilesFilm film={film} f={f}>` draws all, its children lie above; `<Tiles film={film} f={f} only={["T"]} />` some tiles; `<Tile film={film} ch="A" x={540} y={820} size={300} tile="#FFFFFF" ink="#222222" />` one; `<PlainLine film={film} line={film.lines![0]!} f={f} />`; `at(film, "T", f)` gives its `x, y, size`; `toScreen(film, f, 2, 1)` a cell in px.
 
@@ -195,6 +200,7 @@ Parts for own scenes: `<TilesFilm film={film} f={f}>` draws all, its children li
 
 - The list "what stands, whenever everything lies still" is the film as a reader gets it. Read it aloud.
 - **"lie in one another"**: give `gap` more frames, `way: "hop"`, or let the one that is in the way start first (`order`). A tile that waits still fills its cell.
+- **It lands later than it should**: "auto" lets a tile wait until its way is free; the check lists who waits how long. Take `way: "hop"` and it goes at once.
 - **The wrong L went**: two of a kind. Name them with `use`, or give the word its old `id`.
 - **A spelling by accident**: T left of HERE with a cell between reads "T HERE". Good when you want it, check it when not.
 - **Lines under tiles**: a line stands one row under the last row, and tiles may pass over it, never rest on it. The check finds it.

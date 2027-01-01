@@ -1,7 +1,7 @@
 import { CSSProperties, FC, ReactNode } from "react";
 import { ease } from "./ease";
 import { letterPath, setLine } from "./faces";
-import { cameraAt, Film, Line, linePlace, LookOf, State, states, stepOf, toScreen } from "./film";
+import { cameraAt, fieldBox, Film, Line, linePlace, LookOf, State, states, stepOf, toScreen } from "./film";
 
 export * from "./ease";
 export * from "./faces";
@@ -74,6 +74,7 @@ export const PlainLine: FC<{ film: Film; line: Line; f: number }> = ({ film, lin
 /** The whole film. Children lie above it. */
 export const TilesFilm: FC<{ film: Film; f: number; children?: ReactNode }> = ({ film, f, children }) =>
   <div style={{ position: "absolute", inset: 0, background: film.look.ground, overflow: "hidden" }}>
+    {film.fields?.map((g, i) => { const b = fieldBox(film, g, f), x0 = Math.max(-10, b[0]), y0 = Math.max(-10, b[1]), x1 = Math.min(1090, b[0] + b[2]), y1 = Math.min(1930, b[1] + b[3]); return x1 > x0 && y1 > y0 ? <div key={`g${i}`} style={{ position: "absolute", left: x0, top: y0, width: x1 - x0, height: y1 - y0, background: g.color }} /> : null; })}
     {film.lines?.map((l, i) => <PlainLine key={i} film={film} line={l} f={f} />)}
     <Tiles film={film} f={f} />{children}
   </div>;

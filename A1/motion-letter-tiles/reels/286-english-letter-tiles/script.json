@@ -1,14 +1,7 @@
 {
- "title": "LetterTiles286 (english)",
+ "title": "Same words, different address",
  "language": "english",
- "voice_name": "Brian (ElevenLabs premade)",
- "language_code": "en",
- "voice_settings": {
-  "stability": 0.5,
-  "similarity_boost": 0.8,
-  "style": 0.3,
-  "speed": 1.0
- },
+ "voice_name": "Jade",
  "model_id": "eleven_v4",
- "script": "Write the script here, at most 50 words."
+ "script": "You know that feeling... when you hit send, and then nothing? Shorter. Warmer. A better subject. It might not be the words. It might be the address they came from. Your main domain was never meant for this. Give cold email its own domains. Same words. Different address. Hey, this is great timing. Start free at mailinfra.co."
 }

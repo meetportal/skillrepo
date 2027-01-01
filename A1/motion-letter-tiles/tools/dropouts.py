@@ -1,7 +1,7 @@
 """Find frames that a browser drew without something, by comparing two renders of the same film (draft and final): such faults fall on
 different frames each time, real pictures do not differ.
 
-.venv/bin/python tools/dropouts.py out/v4/<id>_draft.mp4 out/v4/<id>_final.mp4      exit code 1 if frames differ. Both from the same sources."""
+.venv/bin/python tools/dropouts.py out/v4/<id>_draft.mp4 out/v4/<id>_final.mp4      exit code 1 if frames differ. Both from the same sources; for the final only, a draft alone proves nothing."""
 import subprocess
 import sys
 

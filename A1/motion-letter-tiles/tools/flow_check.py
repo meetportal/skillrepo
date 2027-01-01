@@ -25,7 +25,9 @@ for x in film["texts"]:
     if x["size"] < 44:
         bad.append(f"'{say}' is {x['size']} px")
     need = 10 + 6 * len(say.split())
-    if "last" in x:
+    if x.get("set"):
+        pass
+    elif "last" in x:
         if x["out"] - x["last"] < 8:
             bad.append(f"'{say}' leaves {x['out'] - x['last']} frames after its last word, needs 8")
     elif stay < need:

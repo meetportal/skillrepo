@@ -3,9 +3,11 @@ import { Film } from "../kits/letter-tiles";
 /** Same words, different address. HELLO THERE is sent, shortened, dressed up, sent again; what answers is the address: HELLO? NOT HERE. One tile walks round, HERE is THERE, and it is the first message again. */
 const T = {
   send: 64, back: 126, shorter: 141, warmer: 163, better: 198, again: 229,
-  words: 262, here: 318, never: 418, own: 500, walk: 512, same: 561, docks: 597, shut: 606,
-  go: 618, hey: 647, mark: 666, name: 714, offer: 755, end: 840,
+  words: 262, here: 318, never: 418, own: 472, walk: 490, place: 514, same: 548, docks: 601,
+  go: 618, hey: 647, mark: 668, name: 714, offer: 757, end: 840,
 };
+/** Left edge of the other place. */
+const X = -9;
 const HELLO = ["H", "E", "L", "L2", "O"];
 export const film: Film = {
   id: "286-english-letter-tiles",
@@ -30,40 +32,45 @@ export const film: Film = {
     { at: T.never - 18, move: "ask", by: [0, -1], len: 11 },
     { at: T.never - 10, move: "T", to: [3, 1], rot: 0, len: 16, way: "hop" },
     { at: T.never, spell: "NOT", id: "not", place: [1, 1], from: "left", gap: 4, len: 13, way: "slide", use: ["N", "O2", "T"] },
-    // the signature: one tile walks round
-    { at: T.own - 16, out: ["N", "O2"], to: "left", gap: 2 },
-    { at: T.own - 6, turn: "T", into: "T", look: "accent", len: 12 },
-    { at: T.walk, move: "T", to: [2, 1], len: 9, way: "slide" },
-    { at: T.walk + 17, move: "T", to: [1, 1], len: 9, way: "slide" },
-    { at: T.walk + 34, move: "T", to: [0, 1], len: 9, way: "slide" },
-    { at: T.same, lie: "?", spots: [[0.6, 5.5, -9]], len: 16, way: "hop" },
-    { at: T.docks - 15, move: "T", path: [[-0.35, 1], [-0.35, 2], [0, 2]], len: 15, curve: "hit" },
-    { at: T.shut, move: HELLO, by: [0, 1], len: 8, curve: "hit" },
+    // the signature: one tile walks out of it to another place, the message follows, and HERE runs up against it
+    { at: T.own - 4, move: ["N", "O2"], by: [-30, 0], len: 17, gap: 2, curve: "fall", quiet: true },
+    { at: T.own + 4, turn: "T", into: "T", look: "accent", len: 12 },
+    { at: T.walk, move: "T", to: [2, 1], len: 8, way: "slide" },
+    { at: T.walk + 12, move: "T", to: [1, 1], len: 8, way: "slide" },
+    { at: T.place, move: "T", to: [X, 2], len: 30, way: "slide", curve: "glide" },
+    { at: T.same - 4, move: HELLO, to: [X, 1], len: 24, curve: "glide" },
+    { at: T.docks - 20, move: ["H2", "E2", "R", "E3"], to: [X + 1, 2], len: 20, curve: "hit" },
     { at: T.go, out: HELLO, to: "above", gap: 0, len: 12 },
-    { at: T.hey, spell: "HEY/HELLO", id: "reply", place: [0, 0], from: "above", use: ["H3", "E4", "Y", ...HELLO], gap: 0, len: 13, curve: "hit" },
-    { at: T.mark, move: "!", path: [[5, 4.6], [5, 0], [3, 0]], rot: 0, len: 24, curve: "hit" },
-    { at: T.mark + 4, turn: "!", into: "!", look: "accent", len: 12, quiet: true },
+    { at: T.hey, spell: "HEY/HELLO", id: "reply", place: [X, 0], from: "above", use: ["H3", "E4", "Y", ...HELLO], gap: 0, len: 13, curve: "hit" },
+    { at: T.mark, move: "!", path: [[X + 7, 0], [X + 3, 0]], rot: 0, len: 22, curve: "hit" },
+    { at: T.mark + 1, turn: "!", into: "!", look: "accent", len: 12, quiet: true },
     // the block turns over and is the name
     { at: T.name, turn: ["H3", "E4", "Y", "!"], into: "MAIL", look: "tile", id: "mail", gap: 2, len: 13 },
     { at: T.name + 5, turn: HELLO, into: "INFRA", id: "infra", gap: 2, len: 13 },
     { at: T.name + 8, turn: ["T", "H2", "E2", "R", "E3"], into: ".CO__", id: "co", gap: 2, len: 13, order: ["E3", "R", "T", "H2", "E2"] },
-    { at: T.name + 38, out: ["E3", "R"], to: "right", gap: 3, len: 14 },
-    { at: T.end - 32, turn: "?", into: ".", len: 14 },
+    // two tiles too many: the next message, shorter
+    { at: T.name + 24, lie: ["E3", "R"], spots: [[X + 1, 5.35], [X, 5.35]], len: 16, gap: 2, way: "hop" },
+    { at: T.end - 34, turn: ["R", "E3"], into: "HI", gap: 4, len: 13, set: true },
   ],
+  fields: [{ color: "#A3525A", cols: [-60, -2.4] }],
   lines: [
-    { at: 16, out: T.name - 6, text: "from our main domain", place: [0, 3], size: 60, becomes: [{ at: T.docks + 2, text: "from its own domain" }] },
-    { at: T.offer - 24, text: "Start free.", place: [0, 3], size: 61, how: "rise" },
-    { at: T.offer, text: "Pay only when it works.", place: [0, 3.55], size: 61, how: "rise" },
+    { at: 16, out: T.shorter - 6, text: "from our main domain", place: [0, 3], size: 60 },
+    { at: T.here + 30, text: "from our main domain", place: [0, 3], size: 60 },
+    { at: T.place + 24, out: T.name - 6, text: "its own domain", place: [X, 3], size: 60, ink: "#FBF3E4" },
+    { at: T.offer - 26, text: "Start free.", place: [X, 3], size: 61, how: "rise", ink: "#FBF3E4" },
+    { at: T.offer, text: "Pay only when it works.", place: [X, 3.55], size: 61, how: "rise", ink: "#FBF3E4" },
   ],
   camera: [
     { at: 0, on: [2, 1.5], zoom: 1, y: 800 },
     { at: T.shorter - 1, on: [2.5, 1.6], zoom: 0.83, y: 800, len: 22 },
     { at: T.again + 8, on: [2.5, 3.1], zoom: 0.66, y: 850, len: 46, curve: "hand" },
     { at: T.here - 6, on: [2.5, 1.6], zoom: 0.83, y: 800, len: 30 },
-    { at: T.same + 4, on: [2, 1.5], zoom: 1, y: 800, len: 22 },
+    { at: T.place, on: [X + 1.22, 2.3], zoom: 1.45, y: 820, len: 30 },
+    { at: T.same, on: [X + 2, 1.5], zoom: 1, y: 800, len: 24 },
   ],
-  reads: ["HELLO THERE", "HELLO!", "HELLO?", "HELLO? HERE", "HELLO? NOT HERE", "HELLO THERE", "HEY! HELLO THERE", "MAIL INFRA .CO"],
-  rest_from: T.offer + 10,
+  reads: ["HELLO THERE", "HELLO!", "HELLO?", "HELLO? HERE", "HELLO? NOT HERE", "HELLO T", "HELLO THERE", "HEY! HELLO THERE", "MAIL INFRA .CO"],
+  rest_from: T.offer + 8,
   key: ["D4", "F4", "A4", "C5", "D5"],
-  bed: [{ from: 0, to: T.send + 8, chord: ["D3", "A3", "F4"], db: -40, fade: 24, fall: 6 }, { from: T.back, to: T.again + 6, chord: ["D3", "A3", "F4"], db: -40, fade: 20, fall: 6 }, { from: T.words, to: T.docks - 14, chord: ["Bb2", "F3", "D4"], db: -40, fade: 24, fall: 8 }, { from: T.docks + 2, to: T.end, chord: ["F2", "C3", "A3", "G4"], db: -38, fade: 40 }],
+  bed: [{ from: 0, to: T.send + 8, chord: ["D3", "A3", "F4"], db: -40, fade: 24, fall: 6 }, { from: T.back, to: T.again + 6, chord: ["D3", "A3", "F4"], db: -40, fade: 20, fall: 6 }, { from: T.words, to: T.place + 20, chord: ["Bb2", "F3", "D4"], db: -40, fade: 24, fall: 8 }, { from: T.place + 14, to: T.end, chord: ["F2", "C3", "A3", "G4"], db: -38, fade: 40 }],
+  sounds: [{ f: T.docks, s: "deep", note: "F2", db: -20 }, { f: T.docks + 1, s: "pluck", note: "F4", db: -26 }, { f: T.end - 12, s: "pluck", note: "C5", db: -27 }],
 };

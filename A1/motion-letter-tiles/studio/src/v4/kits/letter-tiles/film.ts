@@ -8,7 +8,7 @@ export type Group = string | string[];
 export type Edge = "left" | "right" | "above" | "below";
 export type Way = "auto" | "slide" | "round" | "under" | "hop" | "arc";
 export type Order = "left" | "right" | "middle" | "near" | "far" | string[];
-type Time = { at: number; len?: number; gap?: number; order?: Order; curve?: Curve; quiet?: boolean };
+type Time = { at: number; len?: number; gap?: number; order?: Order; curve?: Curve; quiet?: boolean; set?: boolean };
 
 export type Spell = Time & { spell: string; place: Cell; align?: "l" | "c" | "r"; id?: string; use?: string[]; way?: Way; from?: Edge; rest?: "stay" | Edge; of?: string; look?: string };
 export type Move = Time & { move: Group; by?: Cell; to?: Cell; path?: Cell[]; way?: Way; rot?: number };
@@ -22,6 +22,8 @@ export type Tint = { at: number; tint: Group; look: string; len?: number };
 export type Event = Spell | Move | Swap | Out | Lie | Turn | Knock | Lift | Tint;
 
 export type Line = { at: number; out?: number; text: string; place?: Cell; x?: number; y?: number; size: number; align?: "l" | "c" | "r"; how?: "set" | "rise" | "cut"; ink?: string; last?: number; set?: boolean; becomes?: { at: number; text: string }[] };
+/** `cols: [from, to]` and `rows: [from, to]` in cells, both may be left out. */
+export type Field = { color: string; cols?: [number, number]; rows?: [number, number] };
 export type CameraKey = { at: number; len?: number; on: Cell; zoom?: number; y?: number; curve?: Curve };
 export type LookOf = { tile: string; ink: string };
 export type Film = {
@@ -32,11 +34,13 @@ export type Film = {
   /** What a reader must find standing, in this order. tools/tiles_check.ts compares. */
   reads?: string[];
   rest_from: number; key?: string[];
+  /** Other grounds: parts of the world with their own colour, in cells. */
+  fields?: Field[];
   bed?: { from: number; to: number; chord: string[]; db?: number; fade?: number; fall?: number; bright?: number }[];
   sounds?: { f: number; s: string; note?: string; to?: string; db?: number; len?: number; pan?: number; room?: number }[];
 };
 
-type Seg = { at: number; len: number; pts: [number, number][]; cum: number[]; r0: number; r1: number; curve: Curve; way: Way; kind: string; quiet: boolean; hitDir?: number };
+type Seg = { at: number; len: number; pts: [number, number][]; cum: number[]; r0: number; r1: number; curve: Curve; way: Way; kind: string; quiet: boolean; late?: number; auto?: boolean };
 export type Track = {
   id: string; segs: Seg[];
   turns: { at: number; len: number; ch: string; look: string; axis: "x" | "y" }[];
@@ -45,21 +49,22 @@ export type Track = {
   lifts: { at: number; until: number; high: number }[];
   ch: string; look: string; shown: number; lying: [number, boolean][];
 };
-export type Word = { id: string; say: string; tiles: string[]; in: number; out: number; kind: "spell" | "turn" };
+export type Word = { id: string; say: string; tiles: string[]; in: number; out: number; kind: "spell" | "turn"; set?: boolean };
 export type Compiled = { tracks: Map<string, Track>; words: Word[]; contacts: { f: number; s: "tile" | "knock" | "turn" | "slide"; x: number; far: number; id: string; len?: number }[] };
 
 const FAR: Cell = [0, -400];
 const KEYS: Record<string, string[]> = {
-  film: ["id", "frames", "look", "set", "accent", "paint", "events", "lines", "camera", "reads", "rest_from", "key", "bed", "sounds"],
+  film: ["id", "frames", "look", "set", "accent", "paint", "events", "lines", "camera", "reads", "rest_from", "key", "bed", "sounds", "fields"],
   look: ["ground", "tile", "ink", "accent", "accentInk", "text", "face", "step", "letter", "radius", "gapPx", "shade", "looks"],
-  spell: ["spell", "place", "align", "id", "use", "way", "from", "rest", "of", "look", "at", "len", "gap", "order", "curve", "quiet"],
+  spell: ["spell", "place", "align", "id", "use", "way", "from", "rest", "of", "look", "at", "len", "gap", "order", "curve", "quiet", "set"],
   move: ["move", "by", "to", "path", "way", "rot", "at", "len", "gap", "order", "curve", "quiet"],
   swap: ["swap", "way", "at", "len", "gap", "order", "curve", "quiet"],
   out: ["out", "to", "at", "len", "gap", "order", "curve", "quiet"],
   lie: ["lie", "spots", "way", "at", "len", "gap", "order", "curve", "quiet"],
-  turn: ["turn", "into", "axis", "look", "id", "at", "len", "gap", "order", "curve", "quiet"],
+  turn: ["turn", "into", "axis", "look", "id", "at", "len", "gap", "order", "curve", "quiet", "set"],
   knock: ["knock", "dir", "far", "len", "at", "quiet"], lift: ["lift", "until", "high", "at", "quiet"], tint: ["tint", "look", "len", "at"],
   line: ["at", "out", "text", "place", "x", "y", "size", "align", "how", "ink", "last", "set", "becomes"],
+  field: ["color", "cols", "rows"],
   camera: ["at", "len", "on", "zoom", "y", "curve"],
 };
 const KINDS = ["spell", "move", "swap", "out", "lie", "turn", "knock", "lift", "tint"] as const;
@@ -86,6 +91,10 @@ export const toScreen = (film: Film, f: number, c: number, r: number): [number, 
   const k = cameraAt(film, f), s = stepOf(film) * k.zoom;
   return [540 + (c - k.c) * s, k.y + (r - k.r) * s];
 };
+/** A field in screen px: left, top, width, height. */
+export const fieldBox = (film: Film, g: Field, f: number) => { const [x0, y0] = toScreen(film, f, g.cols?.[0] ?? -999, g.rows?.[0] ?? -999), [x1, y1] = toScreen(film, f, g.cols?.[1] ?? 999, g.rows?.[1] ?? 999); return [x0, y0, x1 - x0, y1 - y0].map(Math.round) as [number, number, number, number]; };
+/** The colour under a screen point. */
+export const groundAt = (film: Film, f: number, x: number, y: number) => [...(film.fields ?? [])].reverse().find((g) => { const b = fieldBox(film, g, f); return x >= b[0] && x < b[0] + b[2] && y >= b[1] && y < b[1] + b[3]; })?.color ?? film.look.ground;
 const edgeCell = (film: Film, f: number, edge: Edge, c: number, r: number): Cell => {
   const k = cameraAt(film, Math.max(0, f)), s = stepOf(film) * k.zoom;
   if (edge === "left") return [k.c - 540 / s - 0.7, r];
@@ -155,6 +164,7 @@ export const compile = (film: Film): Compiled => {
   if (!film.camera?.length || film.camera[0]!.at > 0) throw new Error("camera needs a first key at 0");
   film.camera.forEach((k, i) => { only(k, "camera", `camera ${i}`); num(k.at, `camera ${i}: at`); cell(k.on, `camera ${i}: on`); one(k.curve, Object.keys(CURVES), `camera ${i}: curve`); if (i && !k.len) throw new Error(`camera ${i} at ${k.at} needs len`); });
   film.lines?.forEach((l, i) => { only(l, "line", `line ${i}`); num(l.at, `line ${i}: at`); num(l.size, `line ${i}: size`); l.becomes?.forEach((b) => { num(b.at, `line ${i}, becomes: at`); if (typeof b.text !== "string") throw new Error(`line ${i}, becomes: text is missing`); }); one(l.how, ["set", "rise", "cut"], `line ${i}: how`); one(l.align, ["l", "c", "r"], `line ${i}: align`); if (!l.place === (l.x === undefined)) throw new Error(`line "${l.text}" needs either place: [column, row] or x and y`); });
+  film.fields?.forEach((g, i) => { only(g, "field", `field ${i}`); if (!/^#[0-9a-f]{6}$/i.test(g.color)) throw new Error(`field ${i}: color "${g.color}" must look like #AABBCC`); for (const k of ["cols", "rows"] as const) if (g[k]) cell(g[k], `field ${i}: ${k}`); });
   const looks = new Set(["tile", "accent", ...Object.keys(film.look.looks ?? {})]);
   const lookOk = (v: string | undefined, what: string) => { if (v !== undefined && !looks.has(v)) throw new Error(`${what}: no look called "${v}"; known: ${[...looks].join(" ")}`); };
   const tracks = new Map<string, Track>(), count: Record<string, number> = {};
@@ -189,7 +199,7 @@ export const compile = (film: Film): Compiled => {
   };
   /** How many frames the two lie in one another while both are down. */
   const meet = (a: State[], b: State[]) => { let n = 0; for (let i = 0; i < a.length; i++) { const p = a[i]!, q = b[i]!; if (p.shown && q.shown && p.h < 0.3 && q.h < 0.3 && Math.abs(p.c - q.c) < 0.9 && Math.abs(p.r - q.r) < 0.9) n++; } return n; };
-  const leaveWords = (ts: Track[], f: number, whole?: boolean) => { for (const w of words) if (w.out > f && w.tiles.some((id) => ts.some((t) => t.id === id && !(w.in <= f && stateOf(t, f).ch === "_"))) && !(whole && w.tiles.every((id) => ts.some((t) => t.id === id)))) w.out = Math.max(w.in, f); };
+  const leaveWords = (ts: Track[], f: number, whole?: boolean) => { for (const w of words) if (w.out > f && w.tiles.some((id) => ts.some((t) => t.id === id && stateOf(t, Math.max(w.in, f)).ch !== "_")) && !(whole && w.tiles.every((id) => ts.some((t) => t.id === id)))) w.out = Math.max(w.in, f); };
   /** Send tiles to cells. The ways are chosen one after the other so that nobody runs through anybody. */
   const send = (ts: Track[], to: Map<Track, Cell>, e: Time & { way?: Way }, what: string, kind: string, opt: { rot?: (t: Track, i: number) => number; path?: Cell[]; off?: boolean; curve?: Curve; order?: Order }) => {
     one(e.way, ["auto", "slide", "round", "under", "hop", "arc"], `${what}: way`); one(e.curve, Object.keys(CURVES), `${what}: curve`);
@@ -213,7 +223,7 @@ export const compile = (film: Film): Compiled => {
       // every tile tries its ways against the present plan of all others, a few rounds; cheapest clean way wins
       const f0 = Math.floor(e.at), f1 = Math.ceil(Math.max(...plans.map((p) => p.seg.at)) + 30), run = (t: Track, seg?: Seg) => { const v: Track = seg ? { ...t, segs: [...t.segs, seg], shown: Math.min(t.shown, seg.at), nudges: [], lifts: [] } : t; return Array.from({ length: f1 - f0 + 1 }, (_, k) => stateOf(v, f0 + k)); };
       const moving = new Set(plans.map((p) => p.t)), fixed = [...tracks.values()].filter((t) => !moving.has(t) && t.shown <= f1).map((t) => run(t)), now = plans.map((p) => run(p.t, p.seg));
-      const options = plans.map((p) => (["slide", "round", "under", "hop"] as Way[]).flatMap((w, n) => [0, 3, 6, 10, 15, 20].map((late) => { const seg = p.mk(w, late); return { seg, st: run(p.t, seg), base: [0, 1.4, 1.5, 2.2][n]! + late * 0.35 + (n === 1 || n === 2 ? 0.15 * seg.cum[seg.cum.length - 1]! : 0) }; })));
+      const options = plans.map((p) => (["slide", "round", "under", "hop"] as Way[]).flatMap((w, n) => [0, 3, 6, 10, 15, 20].map((late) => { const seg = p.mk(w, late); seg.late = late; seg.auto = true; return { seg, st: run(p.t, seg), base: [0, 1.4, 1.5, 2.2][n]! + late * 0.35 + (n === 1 || n === 2 ? 0.15 * seg.cum[seg.cum.length - 1]! : 0) }; })));
       for (let round = 0; round < 6; round++) {
         let changed = false;
         plans.forEach((p, k) => {
@@ -253,8 +263,9 @@ export const compile = (film: Film): Compiled => {
       const before = e.of ? words.filter((w) => w.id === e.of).pop() : [...words].reverse().find((w) => w.out > e.at); if (e.of && !before) throw new Error(`${what}: of: no word "${e.of}"`);
       const used = new Set<Track>(), pick: (Track | undefined)[] = need.map(() => undefined);
       e.use?.forEach((id) => { const t = tile(id, `${what}: use`), s = stateOf(t, e.at); const i = need.findIndex((q, k) => !pick[k] && q.ch === s.ch); if (i < 0) throw new Error(`${what}: use: "${id}" shows ${s.ch}, which is not needed in "${e.spell}"`); pick[i] = t; used.add(t); });
-      // letters of other words that still stand are taken last: a word is never robbed by accident
-      const held = new Set(words.filter((w) => w !== before && w.out > e.at && (e.id ?? e.spell) !== w.id).flatMap((w) => w.tiles).filter((id) => !before?.tiles.includes(id)));
+      // letters of words that still stand are taken last. Only the word spelled last gives its letters, when the new one is laid on one of its rows or asks for it with `of`
+      const rowsNow = new Set(need.map((q) => Math.round(q.to[1]))), near = before && (e.of || before.tiles.some((id) => rowsNow.has(Math.round(goal(tracks.get(id)!)[1]))));
+      const held = new Set(words.filter((w) => !(w === before && near) && w.out > e.at && (e.id ?? e.spell) !== w.id).flatMap((w) => w.tiles).filter((id) => !(near && before.tiles.includes(id))));
       // a word with the id of an earlier one comes back with the same tiles
       const old = [...words].reverse().find((w) => w.id === (e.id ?? e.spell));
       const pairs = need.flatMap((q, i) => pick[i] ? [] : [...tracks.values()].filter((t) => !used.has(t) && stateOf(t, e.at).ch === q.ch).map((t) => { const g = goal(t); return { i, t, d: (old?.tiles.includes(t.id) ? -5000 + 20 * Math.abs(old.tiles.indexOf(t.id) - i) : 0) + (held.has(t.id) ? 2000 : 0) + (g[1] < -300 ? 1000 : Math.hypot(g[0] - q.to[0], g[1] - q.to[1])) }; })).sort((a, b) => a.d - b.d || a.i - b.i);
@@ -278,7 +289,7 @@ export const compile = (film: Film): Compiled => {
       for (const t of ts) t.lying.push([e.at, false]);
       const last = send(ts, to, e, what, kind, { order: e.from === "left" ? "right" : e.from === "right" ? "left" : undefined });
       const say = rows.map((r) => r.trim()).join(" ").replace(/_/g, "").replace(/\s+/g, " ").trim();
-      words.push({ id: e.id ?? e.spell, say, tiles: ts.map((t) => t.id), in: last, out: film.frames, kind: "spell" });
+      words.push({ id: e.id ?? e.spell, say, tiles: ts.map((t) => t.id), in: last, out: film.frames, kind: "spell", set: e.set });
     } else if ("move" in e) {
       const ts = group(e.move, what); if ([e.by, e.to, e.path].filter(Boolean).length > 1 || (!e.by && !e.to && !e.path && e.rot === undefined)) throw new Error(`${what}: needs one of by: [columns, rows], to: [column, row] (place of the first tile), path: [[c, r], ...], or rot`);
       const o = goal(ts[0]!), p = e.path?.[e.path.length - 1], by: Cell = e.by ?? (e.to ? [e.to[0] - o[0], e.to[1] - o[1]] : p ? [p[0] - o[0], p[1] - o[1]] : [0, 0]);
@@ -307,7 +318,7 @@ export const compile = (film: Film): Compiled => {
       const to = new Map(rowsOf.map((t) => [t, goal(t)])), list = sorted(rowsOf, e.order, to, what), len = e.len ?? 12, gap = e.gap ?? 2; leaveWords(ts, e.at);
       const now = new Map(rowsOf.map((t) => [t, t.turns[t.turns.length - 1]?.look ?? t.look]));
       list.forEach((t, i) => { const q = { at: e.at + i * gap, len, ch: into[rowsOf.indexOf(t)]!, look: e.look ?? now.get(t)!, axis: e.axis ?? "x" }; t.turns.push(q); if (!e.quiet) contacts.push({ f: q.at + Math.round(len * 0.86), s: "turn", x: goal(t)[0], far: 1, id: t.id }); });
-      words.push({ id: e.id ?? e.into, say: e.into.split("/").map((q) => q.replace(/_/g, "").trim()).filter(Boolean).join(" "), tiles: rowsOf.map((t) => t.id), in: e.at + (list.length - 1) * gap + len, out: film.frames, kind: "turn" });
+      words.push({ id: e.id ?? e.into, say: e.into.split("/").map((q) => q.replace(/_/g, "").trim()).filter(Boolean).join(" "), tiles: rowsOf.map((t) => t.id), in: e.at + (list.length - 1) * gap + len, out: film.frames, kind: "turn", set: e.set });
     } else if ("knock" in e) {
       one(e.dir, ["left", "right", "up", "down"], `${what}: dir`); const d = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] }[e.dir]!, far = e.far ?? 0.1;
       const ts = group(e.knock, what), to = new Map(ts.map((t) => [t, goal(t)])); sorted(ts, e.dir === "left" ? "right" : "left", to, what).forEach((t, i) => t.nudges.push({ at: e.at + Math.floor(i / 2), len: e.len ?? 9, dx: d[0]! * far, dy: d[1]! * far }));
