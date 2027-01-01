@@ -1,0 +1,14 @@
+{
+ "title": "Pip aur uske bhai",
+ "language": "hinglish",
+ "voice_name": "Guddu (ElevenLabs)",
+ "language_code": "hi",
+ "voice_settings": {
+  "stability": 0.45,
+  "similarity_boost": 0.8,
+  "style": 0.35,
+  "speed": 1.0
+ },
+ "model_id": "eleven_v4",
+ "script": "Yeh hai Pip. Pip nikla company ke main domain se. Aur akela nahi. Uske saath paanch sau bhai. Spam filter ne sabko pakda. Toh Pip ne naya raasta banaya. Alag domains, sirf cold email ke liye. Roz thode dost bahar jaate. Pehle do, phir paanch. Aur ek din, Pip wapas aaya. Haath mein ek reply. Yeh setup Mailinfra karta hai. Free mein start karo. Paise tab, jab kaam kare."
+}

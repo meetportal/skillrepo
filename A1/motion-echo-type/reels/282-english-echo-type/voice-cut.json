@@ -1,0 +1,12 @@
+{"voice": "Brian", "lead": 0.1, "tempo": 1.06, "lines": [
+ ["90-english-split-flap", 0.0, 1.8, 0.22],
+ ["90-english-split-flap", 2.25, 4.2, 0.3],
+ ["90-english-split-flap", 9.86, 10.72, 0.3],
+ ["90-english-split-flap", 11.05, 11.86, 0.3],
+ ["90-english-split-flap", 12.22, 14.22, 0.36],
+ ["90-english-split-flap", 14.9, 17.74, 0.34],
+ ["90-english-split-flap", 18.5, 21.94, 0.5],
+ ["90-english-split-flap", 31.95, 34.72, 0.2],
+ ["90-english-split-flap", 34.95, 36.76, 0.75],
+ ["90-english-split-flap", 37.2, 39.1, 0.22],
+ ["90-english-split-flap", 39.4, 42.02, 1.8]]}

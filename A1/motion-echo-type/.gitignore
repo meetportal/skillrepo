@@ -1,0 +1,7 @@
+.venv/
+out/
+node_modules/
+reels/starter-echo-type/
+studio/public/vo/*
+!studio/public/vo/*-echo-type/
+studio/public/vo/*/vo.wav
