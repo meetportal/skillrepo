@@ -12,16 +12,16 @@ Ground sky blue, good cards white, bad news deep brown, the only coral thing is 
 | Invoice mila hi nahi. | Client: one more on the same pile. |
 | Aur ek reply bhi nahi. | "Reply:" and nothing under it. An empty card, laid down softly. |
 | (silence) | That one was too much. The pile slides over. |
-| Chalo, kal phir se. | Swept away. The card under it is straightened with two taps. |
-| Cold email apne alag domains se. | Three small cards. One mail from each, one after the other. |
-| Main domain? Sirf invoices ke liye. | A cold email tries it again. The invoice pushes it off the card, and goes out. |
-| Agli subah. | The first picture again. |
-| Reply. Reply. Kab call karein? | Two cards come back. The second is face down for a moment: empty again? No. |
-| (silence) | One card in answer: "Kal subah." |
-| Yeh setup Mailinfra karta hai. | The answer grows, the pack parts, the name lies on the table. |
-| Free mein start karo. Paise tab, jab kaam kare. | One line on each half. |
-| (silence) | The sun comes up behind the lower card, and is the point in Mailinfra.co. Kal subah. |
+| Chalo, kal phir se. | Swept away. The card under it is straightened with one tap. |
+| Cold email apne alag domains se. | One large "Alag domain"; it is three, with sky between them. One mail from each, one after the other. |
+| Main domain? Sirf invoices ke liye. | A cold email, brown already, tries it again. The invoice knocks it off the card, and goes out. |
+| Agli subah. | The first picture again, the sun a little higher. |
+| Reply. Reply. Kab call karein? | Two cards come back. The second has an empty "Reply:" for a moment: again? No. |
+| (silence) | The sun goes down behind them, turns over and comes up as a card: "Kal subah." |
+| Yeh setup Mailinfra karta hai. | The answer grows and lifts away; the name lies on the table, the sun over it. |
+| Free mein start karo. Paise tab, jab kaam kare. | One card, two sides. |
+| (silence) | The card goes. The sun shrinks and is the point in Mailinfra.co. |
 
-Signature moment: the empty card that tips the pile. Returning joke: "Reply:" and what stands under it.
+Signature moment: the sun turns over and is the answer. Before it: the empty card that tips the pile. Returning joke: "Reply:" and what stands under it.
 
 Away from 288: no wear, no main domain that wants to play, no blind of strips at the end; here cards have two sides and a way out and back.
