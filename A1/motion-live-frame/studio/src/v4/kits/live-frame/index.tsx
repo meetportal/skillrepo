@@ -2,7 +2,7 @@ import { FC, ReactNode } from "react";
 import { copies, entered, Enter, Film, groundOf, isOn, left, livePanes, ownBox, outsideOf, parallax, paneState, seenIn, setOf, stateOf, Thing, toScreen, worldState } from "./film";
 import { Box } from "./shapes";
 import { contourBox, faceOf } from "./type";
-export * from "./film"; export * from "./shapes"; export * from "./ease"; export { fit, widthOf, setText, faceOf } from "./type";
+export * from "./film"; export * from "./acts"; export * from "./shapes"; export * from "./ease"; export { fit, widthOf, setText, faceOf } from "./type";
 
 const n2 = (v: number) => Math.round(v * 1000) / 1000;
 // A thing comes out from behind its own edge: it is pushed by its own size and cut at the edge it comes from.
