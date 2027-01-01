@@ -87,7 +87,7 @@ for (const it of film.items) {
       if (last && last.out >= f - 2) { last.out = f + 1; if (hushed < 0.1) last.low = Math.min(last.low, low); if (Math.min(free, 0) > last.sp!) { last.box = box.map(Math.round); last.sp = Math.min(free, 0); } } else runs.push({ say: q.say.replace(/\n/g, " "), in: f, out: f + 1, sp: Math.min(free, 0), box: box.map(Math.round), size: Math.round(size * Math.hypot(m[0], m[1])), low, half: it.side === "across" || it.side === "over" ? it.side : same(it) && it.side === "both" ? "both" : h, ...(it.set ? { set: true } : {}), ...(it.last !== undefined ? { last: it.last } : q.beats ? { last: Math.max(...q.beats) + (h === "b" ? it.late ?? 0 : 0) } : {}) });
     }
     // read once at rest, a word may move on: what follows within a second belongs to the first reading
-    const enough = 10 + 6 * q.say.split(/\s+/).length; for (let k = 1; k < runs.length; k++) { const p = runs[k - 1]!, r = runs[k]!; if (p.out - p.in >= enough && r.in - p.out < 30) { p.out = r.out; runs.splice(k--, 1); } }
+    const enough = 10 + 6 * q.say.split(/\s+/).length; for (let k = 1; k < runs.length; k++) { const p = runs[k - 1]!, r = runs[k]!; if (p.out - p.in >= enough && r.in - p.out < 30) { p.out = r.out; if (r.sp! > p.sp!) { p.box = r.box; p.sp = r.sp; } runs.splice(k--, 1); } }
     const long = runs.filter((r) => r.out - r.in > 5);
     if (!long.length && !it.set) fault.push(`${name(it, h)} can never be read: at best ${Math.round(best * 100)} % of its edges show, at frame ${bestAt}. It is cut by the border, covered, off the frame or the colour of its ground. side "across" is for words that cross the border`);
     const need = 10 + 6 * (q.say.split(/\s+/).length), good = long.findIndex((r) => r.out - r.in >= need);
