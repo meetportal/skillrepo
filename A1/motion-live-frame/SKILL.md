@@ -5,7 +5,7 @@ description: Make a brand film (1080x1920, 30 fps, 18 to 28 s) in Remotion in wh
 
 # motion-live-frame
 
-> This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, word times, notes, sheets and code are.
+> This folder is complete: every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, word times, notes, sheets and code are.
 
 Examples: `reels/302-english-live-frame` (a trailer voice and a very serious letterbox, for an email; the sunrise is the dot of an i). Starter: `studio/src/v4/starter-live-frame/` (a museum is open late, 18 s, no voice). Kit: `studio/src/v4/kits/live-frame/`; every form, ratio, split and push on three stills: `gallery.ts` (Commands).
 
@@ -75,7 +75,6 @@ Examples: `reels/302-english-live-frame` (a trailer voice and a very serious let
 | "Every inbox has a filter" | a funnel icon | the pane with the word "inbox" squints to a slit |
 | "One company sent everything" | flying letters | one letter stands like a hero; the crane goes up: they reach to the horizon |
 | "It came for the invoices" | a monster | the thing tilts back, the frame bites: two thirds shut, a pause, shut |
-| "We almost missed you" | text with an exclamation mark | the pane passes the small thing, stops, goes back |
 | "There is more" | arrows | the pane rests on a half form, then opens by the other half |
 | "Changes everything" | flash, shake | the first full screen of the film |
 
@@ -95,23 +94,20 @@ Each once in a film. The signature comes from the first six.
 | One world, three panes | shared | 14 each | `from: "a", piece: [0, 3, "rows"]`, `shape` to `part(box, 0, 3, "rows", 40)`, `hold: "world"` |
 | Panes join again | agreed | 16 | `shape` to `part(box, i, 3, "rows")` (no gap), then `from: ["a", "b", "c"]` |
 | Each to its own view | apart | 26 | `camera` with `pan` in each piece, 3 frames apart |
+| Single file, then a jam | through one door | 50 | `ratio("door")`, `many: { nx: 1, ny: 26, dx: 0, dy: 172 }` with an `even` move, then `step: 0.84` |
 | Crowd to the horizon | all at once | 24 | `many: { nx: 27, ny: 13, dx: 185, dy: 62, grow: 0.9, brick: true }`, `dolly: 0.3` |
-| Single file | through one door | 50 | `ratio("door", ...)`, `many: { nx: 1, ny: 26, dx: 0, dy: 172 }` with an `even` move; it jams with `step: 0.85` |
 | Shutter | finished | 6 | `shape` with `curve: "slam"` to height or width 0 |
 | Door ajar | suspense | 6 + 30 | `crack(x, 12)`, later wider |
+| Edge gives way | too much | 5 | `push: [{ at, side: "right", by: 60, back: 1 }]`; `back: 0` keeps it |
 | The frame bites | it is the one that took it | 5 + 4 | `slam` to two thirds, 8 frames, `slam` to a line on the thing; the thing gets `out` there |
 | Pressed flat | what becomes of many | 7 | a door `slam`s into a scope, next frame the word on the same box |
 | Something sits on the edge | not let in, waiting | | outside `disc` with its foot on the y of the pane, `inside` in its colour so that it can drop in |
 | Pulled out of the picture | taken | 3 + 5 | two `move` keys: back 14 px with `soft`, away 600 with `fall` |
-| Edge gives way | too much | 5 | `push: [{ at, side: "right", by: 60, back: 1 }]`; `back: 0` keeps it |
 | Squint | filter | 12 | `shape` to `slit(760, 34)`, `cut: true` on the word |
 | Sun through all panes | slowly, for everybody | 60 | one disc behind panes with `hold: "world"`, `creep` |
 | Full screen | everything | 24 | `shape` to `ratio("full")`, once a film |
-| Something leaves, frame stays | gone | 8 | nothing: leave the pane empty |
 
 Taken by the example films, do not repeat as a signature: a sunrise that is the dot of the i in "inbox" and a full screen that is the dot of the i in the name; an army of letters; a dot that the filter leaves outside and that is the missing dot of the name at the end; a frame that bites "invoices"; a sun behind three panes (302). Taken palettes: near black, ochre, bone, pale blue (302); grey green, navy, coral, sand (starter). From the references, never rebuild: a numeral cut out of black over a grey city; three upright colour panels that take turns; a toy browser window on mint; interface cards round a line.
-
-`frame_check` answers a shape of 8 to 12 frames with "twitch": right for a bite or a slit, wrong for a new aspect.
 
 ## Six structures
 
@@ -133,13 +129,12 @@ Put a track with word times into `studio/public/vo/<id>/` (`vo.wav`, `words.json
 ## Steps
 
 1. Copy, then one line a picture: shape of the pane, what it shows, **what it leaves out**. Signature and end first.
-2. Word starts; all frames into one table `T` in `film.ts`.
-3. `new_reel.py`, things, panes, `frame_check`. Twenty stills at `SCALE=0.2` in one sheet: the shapes of the panes alone must be a good row.
-4. Outside words, colours, five stills at full size. Sounds.
-5. Draft, sheet of 6 frames a second, every move frame by frame; a fresh critic with stills and the rules above. Two or three rounds.
-6. Final, checks on the finished file, both copies.
+2. Word starts; all frames into one table `T` in `film.ts`. `new_reel.py`, things, panes, `frame_check`. Twenty stills at `SCALE=0.2` in one sheet: the shapes of the panes alone must be a good row.
+3. Outside words, colours, five stills at full size. Sounds.
+4. Draft, sheet of 6 frames a second, every move frame by frame; a fresh critic with stills and the rules above. Two or three rounds.
+5. Final, checks on the finished file, both copies.
 
-Honest times on 4 cores without a graphics card: check 1 s, 12 stills 15 s, a draft of 28 s film 25 s, final with both copies 2 to 3 minutes. A film one to two hours, most of it the idea and the timing.
+Honest times on 4 cores without a graphics card: check 1 s, 12 stills 15 s, a draft of 28 s film 25 s, final with both copies 1 to 2 minutes. A film one to two hours, most of it the idea and the timing.
 
 ## How the kit thinks: `film.ts`
 
@@ -231,15 +226,14 @@ Stills are `f0030.jpg`; with `FORMAT=png` png. Of the two finals the plain one i
 
 - `frame_check` prints when each text stands whole: read it aloud, it is the film as a reader gets it. Exit code 1 of a check means a line that starts with FAULT. Safe area and length are tested by `flow_check`, the rest by `frame_check`: run both.
 - **"rests cut off"**: the pane stops in the middle of a word. Usually the pane is 60 px too narrow, or a narrator line stands where a pane will come.
+- **"is a twitch"**: right for a bite or a slit, wrong for a new aspect.
 - **The pane looks like a banner**: nothing is cut, nothing goes on behind the edge. Move the view until a form leaves the picture.
 - **A door beside text**: it opens towards the text. Measure the longest line with `widthOf` and stop 50 px before it.
 - **"nothing but its ground"**: an empty pane is good for eight frames after something has gone, and bad for a second.
 - **Huge zoom**: text inside a dot has a `size` of 2 or 3. That is right; reading size is size times zoom.
 - **A pane that closes to a slit and vanishes** needs `out` on the frame the slit is 0, else a line stays.
-- **Crowds**: 350 things are quick, 900 the limit. Far rows need to run off both sides: `nx` times `dx` times `grow` to the power of `ny` still wider than the picture.
+- At most two strong changes of brightness in a second (shutters and full screens count), no digits: both are checked. Crowds: 350 things are quick, 900 the limit.
 - **"the last frames are frozen"**: let the last change of the frame end 16 frames before the end and a disc or a dolly of 1.02 go on.
-- Two strong changes of brightness a second at most: shutters and full screens count.
-- Digits do not belong on screen, and the check says so.
 
 ## Other subjects
 
