@@ -21,7 +21,7 @@ for x in film["texts"]:
     if any(c.isdigit() for c in say):
         bad.append(f"digit in '{say}'")
     if not x.get("set") and (x0 < 70 or x1 > 1010 or y0 < 270 or y1 > 1300):
-        bad.append(f"'{say}' leaves the safe area: {x['box']}")
+        bad.append(f"'{say}' leaves the reading zone x 70 to 1010, y 270 to 1300: {x['box']}, frames {x['in']} to {x['out']}")
     if x["size"] < 44:
         bad.append(f"'{say}' is {x['size']} px")
     need = 10 + 6 * len(say.split())

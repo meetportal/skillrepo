@@ -34,7 +34,7 @@ Examples: `reels/292-english-focus-pull` (a letter as an eye chart; the fault is
 | Lens | 85 mm; f 1.4 to 2.8 for one plane, 120 to 200 for "all sharp"; `blades: 0` soft round, `7` a colder, technical iris |
 | A pull worth seeing | 20 px of blur or more on a word of 150 px, 30 and more on 250 px |
 | Dissolved for good | blur radius 7 times the stroke; a thin far word is gone at 45 px, a 300 px word needs 120 |
-| Soft but guessed | blur radius about a third of the letter's size hides what it says and keeps where it is |
+| Soft but guessed | blur radius about a third of the letter's size hides what it says and keeps where it is; a form keeps its outline up to a quarter of its width |
 | Reading zone | x 70 to 1010, y 270 to 1300; middle of the lens x 540, y 820 |
 | Lower third | near soft forms, a word passing, the arc of a giant letter; never text to be read |
 
@@ -55,6 +55,7 @@ At f 2.8 half of it. **Far things are close together for a lens**: 4 m and 9 m a
 - Start a pull so that the word is crisp 2 frames before it is spoken to 4 after: with `len: 14` begin 9 frames before the word. The check prints the frame at which a word is crisp.
 - Before the signature: 15 to 25 frames of silence in which everything is soft, or the wrong thing is sharp.
 - Camera: 24 to 38 frames, `hand`. Let camera and focus overlap: the focus arrives 4 to 8 frames after the camera has slowed down. Passing a word: aim the pose 0.3 to 1 m behind it.
+- The aperture starts when the camera has slowed down, else nobody sees it.
 - A thing that leaves over our shoulder: `move` to a `z` just in front of the lens, `curve: "fall"`, 24 to 28 frames, and the focus leaves it at the same time.
 - Rest after a word is crisp: 10 frames plus 6 per word. During long rests let the camera creep: a second pose 4 to 10 percent nearer, `curve: "even"` or `"hand"`.
 - First frame: a very large soft word that is crisp at frame 10. Last second: a focus pull or the aperture, not a fade.
@@ -104,13 +105,15 @@ Use each once, `pull` between two words excepted.
 | Aperture opens | only you | 14 | `stop: { f: 1.4, len: 14 }` |
 | Hunts | where is it? | 30 | `curve: "hunt"` |
 | Hand over | the other one speaks | 14 | near speaker low and left, far speaker high and right, focus to and fro |
+| At one distance at last | they understand each other | 20 to 30 | `move: [{ at, len: 24, z: 1.4, size: 150 }]` on the far word, focus stays: it comes into the plane of the near one |
+| One word of the line stays | that one | 22 | words of a line as separate things on one plane; the others `move: z` past the lens while the pose goes to the one |
 | Let out of focus | not now | 14 | focus on a plane where nothing else is asked for, then the next word |
 | Gathers | a new thought | 14 to 24 | `in, gather: 16` |
 | Dissolves | forget it | 12 to 20 | `out, scatter: 14` |
 | Point of light | far away, somebody is awake | rest | `form: disc(14)`, `power: 4` on a dark ground: its blur is a clear disc |
 | Comes nearer | it is important | 60 to 90 | pose 8 percent nearer, `curve: "even"` |
 
-Taken by the example films, do not repeat as a signature: an eye chart, the look through the O of "Oh.", the brand inside a giant O, the single verdicts "good." "perfect." "read." close to the lens (292); a key in front of the lens (starter). Taken palettes: warm grey white, near black, vermilion (292); butter, night blue, burnt orange (starter). From the references, never rebuild: small white text on black that gets sharp letter by letter; a bracket that sharpens what it holds; a black and white festival poster the camera flies over.
+Taken by the example films, do not repeat as a signature: an eye chart, the look through the O of "Oh.", the brand inside a giant O, the one red "main" that stays behind, the single verdicts "good." "perfect." "read." close to the lens (292); a key in front of the lens (starter). Taken palettes: warm grey white, near black, vermilion (292); butter, night blue, burnt orange (starter). From the references, never rebuild: small white text on black that gets sharp letter by letter; a bracket that sharpens what it holds; a black and white festival poster the camera flies over.
 
 ## Six structures
 
@@ -127,7 +130,7 @@ Taken by the example films, do not repeat as a signature: an eye chart, the look
 - On a dark ground (#0B2A30) light type blurs brighter and wider than dark on light: a little more distance is enough. Give small far forms `power: 2` to `5`, words never more than 1.3. A crisp form above 1.3 burns out towards yellow or white: keep `power` for things that stay soft, or look at it crisp.
 - Face: even strokes, open forms, weight 560 to 680. Hairlines are the first to go: a serif only above 200 px. A round O is worth more than a beautiful a. Baked in: `madefor` (292), `hanken` (starter), `geist`, `afacad`, `serif` (Source Serif). Another: `tools/face.py` with any open font file.
 - Large sizes want `track: -6` to `-14` (thousandths of the size).
-- Sound: the lens is the instrument. `ring` while it turns (only for the pulls that matter), `lock` when it sits, on the frame the word is crisp, each in a note of the chord; `by` when something passes, its loudest moment on `f` (the check prints these frames); `iris` for the aperture; `pluck` for the discovery, with the same two notes when it returns. Others: `tap click tick key thud deep glass pop air drag draw stretch rim tom hat dot swish` and paper `sheet crease land pat stamp tear`. `db` values are relative: the mix is brought to -14 LUFS in the end, also a quiet one. Bed -37 to -42, silent before the signature. Without a voice: lock on a pulse of 15 or 20 frames, bed -34, two bars of rest before the long pull.
+- Sound: the lens is the instrument. `ring` while it turns (only for the pulls that matter), `lock` when it sits, on the frame the word is crisp, each in a note of the chord; `by` when something passes, its loudest moment on `f` (the check prints these frames); `iris` for the aperture; `pluck` for the discovery, with the same two notes when it returns. A sound is `{ f, s, note, db, len, pan }`: frame, name, "D4", -24, frames (12), -1 left to 1 right (0); only `f` and `s` are needed. Others: `tap click tick key thud deep glass pop air drag draw stretch rim tom hat dot swish` and paper `sheet crease land pat stamp tear`. `db` values are relative: the mix is brought to -14 LUFS in the end, also a quiet one. Bed -37 to -42, silent before the signature. Without a voice: lock on a pulse of 15 or 20 frames, bed -34, two bars of rest before the long pull.
 
 ## Voice
 
@@ -198,7 +201,7 @@ export const film: Film = {
 - **poses**: where the camera can stand. `{ x, y, z }`: px that a thing 4 m away shifts to the other side, and metres forward. Or **`{ show: "id", x: 540, y: 800, d: 2 }`**: so that the middle of this thing stands at x, y at 2 m; as it is before any `move`. `home` exists always. Going on into the depth: each picture its pose, 2 to 6 m behind the last.
 - **things**: `text` or `form`.
   - `text`: `x, y` base line of the first line, `align` "c" (default) "l" "r" on the ink; `size` px or `wide` px from ink to ink; `track`, `lead` (1), `\n` for a new line, `face`.
-  - `form`: `disc(r)`, `ring(r, w)`, `box(w, h, r)`, `bar(w, h)` round ends, `rule(w, h)` from its left end, `path("M... Z", [left, top, right, bottom])` with holes; `x, y` its 0,0, `s` scales.
+  - `form`: `disc(r)`, `ring(r, w)`, `box(w, h, r)`, `bar(w, h)` round ends, `rule(w, h)` from its left end, `path("M... Z", [left, top, right, bottom])` with holes (where two outlines of one path overlap there is a hole: use two things); `x, y` its 0,0, `s` scales. Forms that lie on each other: steps of 0.01 m in `z`.
   - `z`: metres from the pose. `z: [2, 9]` (text): first letter at 2 m, last at 9 m, one word only from its pose. `seen: "pose"`, default `home`.
   - `in`, `out`: frames it exists; `gather`, `scatter`: frames it takes out of and into complete blur, for things that are not in the space before or after.
   - `move: [{ at, len, x, y, z, size or s, rot, curve }]`, again as seen from its pose; name only what changes. A change of `z` alone brings it nearer along its own line and makes it larger.
@@ -224,6 +227,7 @@ Helpers from `../kits/focus-pull`: `fit("Hello", 880, "hanken")` the size at whi
 - **The far line cannot be seen at all**: blur over 7 times its stroke. Heavier, larger, or f 2.4.
 - A word that flies through the lens in under 8 frames is a flash.
 - **Mud while the camera goes forward**: `on` follows its thing to the lens. Start the next pull before the camera reaches the thing in focus; 1 m before it at the latest.
+- Words that fly off while the focus is `on` one of them drag the focus along: give a `focus` key on what stays, a few frames before.
 - "last information arrives ...": the check believes `rest_from` in `film.ts`; set it to the frame of the last crisp word.
 - No digits: write numbers as words.
 - "the last frames are frozen": a creeping camera over the last rest, or the last pull ends 12 to 20 frames before the end.

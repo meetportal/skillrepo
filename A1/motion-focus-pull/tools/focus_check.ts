@@ -92,7 +92,13 @@ for (const t of film.things) {
         // it can be read a little before and after it is crisp: blur under 7 % of its size
         const legible = (f: number) => { const s = all[f]?.get(t.id); return !!s && s.r < 0.07 * s.size && s.box[0] > 20 && s.box[2] < 1060; }; let a = from, b = f; while (legible(a - 1)) a--; while (legible(b)) b++;
         texts.push({ id: t.id, say: t.text.replace(/\n/g, " "), in: from, out: f, stay: b - a, box: boxOf(bs).map(Math.round), size: Math.round(mid.size), ...(t.set || n > 1 ? { set: true } : {}), ...(t.last !== undefined && n === 1 ? { last: t.last } : {}) });
-        if (!t.set) { const c = ratio(mid.ink, groundAt(film, from)[0]); if (c < (mid.size < 90 ? 4 : 3)) fault.push(`"${t.id}" has a contrast of ${c.toFixed(1)} when it is sharp, needs ${mid.size < 90 ? 4 : 3}`); }
+        if (!t.set) {
+          // what lies behind the word: a form that holds it all, else the ground
+          const mf = Math.round((from + f - 1) / 2), behind = [...all[mf]!].filter(([k, o]) => film.things.find((q) => q.id === k)!.form && o.d > mid.d && o.force > 0.8 && o.box[0] <= mid.box[0] && o.box[2] >= mid.box[2] && o.box[1] <= mid.box[1] && o.box[3] >= mid.box[3]).sort((a, b) => a[1].d - b[1].d)[0];
+          const c = ratio(mid.ink, behind ? behind[1].ink : groundAt(film, from)[0]); if (c < (mid.size < 90 ? 4 : 3)) fault.push(`"${t.id}" has a contrast of ${c.toFixed(1)} when it is sharp, needs ${mid.size < 90 ? 4 : 3}`);
+          const q = texts.at(-1)!.box as [number, number, number, number], out = [q[0] < 70 && `left ${q[0]}`, q[2] > 1010 && `right ${q[2]}`, q[1] < 270 && `top ${q[1]}`, q[3] > 1300 && `bottom ${q[3]}`].filter(Boolean);
+          if (n === 1 && out.length) fault.push(`"${t.id}" leaves the reading zone (x 70 to 1010, y 270 to 1300) between frames ${from} and ${f}: ${out.join(", ")}. A creeping camera makes it grow: leave 20 px for that, or mark it set: true`);
+        }
         // a nearer soft thing lies over the word
         for (const [k, o] of all[Math.round((from + f) / 2)]!) if (k !== t.id && !note.some((q) => q.startsWith(`"${k}" lies in front`)) && o.d < mid.d - 0.02 && o.force > 0.3 && Math.min(o.box[2], mid.box[2]) - Math.max(o.box[0], mid.box[0]) > 0.15 * (mid.box[2] - mid.box[0]) && Math.min(o.box[3], mid.box[3]) - Math.max(o.box[1], mid.box[1]) > 0.3 * (mid.box[3] - mid.box[1])) note.push(`"${k}" lies in front of "${t.id}" while that is sharp (frame ${Math.round((from + f) / 2)}): can it still be read?`);
       }
