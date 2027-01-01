@@ -4,7 +4,7 @@ import { at, deal, Film, flip, Look, Move, push, slump, typed, useLook } from ".
 const SKY = "#6EC1EC", WHITE = "#FFFDF8", BROWN = "#40200F", CORAL = "#FF6B4F";
 const look: Look = useLook({ ground: SKY, card: WHITE, ink: BROWN, back: WHITE, font: "bricolage", w: 520, h: 728, r: 42, track: -0.02, shadow: "#1A120E", line: "#99623F" });
 // frames, from the waveform
-const T = { sunset: 38, night: 43, full: 57, main: 58, cold: 66, sent: 94, dawn: 106, failed: 121, more: 151, invoice: 164, empty: 216, slump: 254, sweep: 283, tidy: 300, alag: 324, mails: 352, go: 384, ask: 410, only: 440, out: 482, agli: 490, reply: 540, reply2: 571, call: 589, kal: 619, close: 647, open: 664, free: 704, pay: 747, rise: 776, dot: 808, end: 838 };
+const T = { sunset: 38, night: 43, full: 57, main: 58, cold: 66, sent: 94, dawn: 106, failed: 121, more: 153, invoice: 164, empty: 216, slump: 254, sweep: 283, tidy: 300, alag: 324, mails: 352, go: 384, ask: 410, only: 440, out: 482, agli: 490, reply: 540, reply2: 571, call: 589, kal: 619, close: 647, open: 664, free: 704, pay: 747, rise: 776, dot: 808, end: 838 };
 const X = 540, BIG = 1.7, HORIZON = 1490, S = 1.36, PILE = 890, SMALL = 0.59, STEP = 324, TWO = 0.9, END = 1.76;
 const mails = ["e1", "e2", "e3", "e4", "e5", "e6", "e7"], pile = [...mails, "inv", "empty"], alag = ["a1", "a2", "a3"], drops = ["m1", "m2", "m3"];
 /** the pile leans a little more with every card */
@@ -45,7 +45,7 @@ export const film: Film = {
     { card: "day", at: T.dawn, len: 15, to: { y: -1300 }, curve: "hand" },
     { card: "main", at: T.dawn, len: 17, to: { y: PILE }, curve: "hand" },
     // everything comes back, turned over
-    ...mails.map((card, i): Move => { const hit = i ? T.more + Math.round((i - 1) * 2.5) : T.failed + 2, len = i ? 11 : 15; return { card, at: hit - len, len, z: 30 + i, zAt: 0,  to: { ...lean(i), turn: 180 }, curve: "slide", lift: 90, flex: 20, hit: "card", db: i ? -19 : -15 }; }),
+    ...mails.map((card, i): Move => { const hit = i ? T.more + Math.round((i - 1) * 2.2) : T.failed + 2, len = i ? 11 : 15; return { card, at: hit - len, len, z: 30 + i, zAt: 0,  to: { ...lean(i), turn: 180 }, curve: "slide", lift: 90, flex: 20, hit: "card", db: i ? -19 : -15 }; }),
     ...mails.map((card): Move => ({ card, at: T.dawn + 1, len: 0, to: { wy: -165 } })),
     { card: "inv", at: T.invoice - 13, len: 0, to: { x: X + 120, y: -620, rot: 12, s: S } },
     { card: "inv", at: T.invoice - 11, len: 13, to: lean(7), curve: "slide", lift: 90, flex: 24, hit: "card", db: -14 },
