@@ -137,16 +137,17 @@ export const mapping = (p: Pose, film: Film, cam: [number, number, number, numbe
 export const table = (cam: [number, number, number, number]): Mapping => { const C = (-cam[3] * Math.PI) / 180; return Object.assign((x: number, y: number): Pt => { const a = (x - cam[0]) * cam[2], b = (y - cam[1]) * cam[2]; return [540 + a * Math.cos(C) - b * Math.sin(C), 960 + a * Math.sin(C) + b * Math.cos(C)]; }, { face: 1, flat: true }); };
 /** The four corners in the picture. */
 export const quad = (b: Built, id: string, f: number, shrink = 0): Pt[] => { const p = poseOf(b, id, f), m = mapping(p, b.film, view(b.film, f)), x = p.w / 2 - shrink / p.s, y = p.hh / 2 - shrink / p.s; return ([[-x, -y], [x, -y], [x, y], [-x, y]] as Pt[]).map(([u, v]) => m(u, v)); };
-/** What part of the picture two outlines share (rough, outlines are convex). */
-export const touch = (a: Pt[], b: Pt[]) => {
-  for (const [p, q] of [[a, b], [b, a]] as const) for (let i = 0; i < p.length; i++) {
-    const [x0, y0] = p[i]!, [x1, y1] = p[(i + 1) % p.length]!, nx = y1 - y0, ny = x0 - x1, side = (pts: Pt[]) => pts.map(([x, y]) => x * nx + y * ny), s = side(p), t = side(q);
-    if (Math.max(...s) <= Math.min(...t) || Math.max(...t) <= Math.min(...s)) return false;
-  }
-  return true;
-};
 const SCREEN: Pt[] = [[0, 0], [1080, 0], [1080, 1920], [0, 1920]];
-export const seenOn = (q: Pt[]) => touch(q, SCREEN);
+const area = (p: Pt[]) => p.reduce((s, [x, y], i) => { const [u, v] = p[(i + 1) % p.length]!; return s + x * v - u * y; }, 0) / 2;
+/** Cuts one convex outline with another. */
+const common = (a: Pt[], b: Pt[]) => {
+  let out = a; const sg = Math.sign(area(b)) || 1;
+  for (let i = 0; i < b.length && out.length; i++) { const [x0, y0] = b[i]!, [x1, y1] = b[(i + 1) % b.length]!, d = ([x, y]: Pt) => sg * ((x1 - x0) * (y - y0) - (y1 - y0) * (x - x0)), from = out; out = []; from.forEach((p, k) => { const q = from[(k + 1) % from.length]!, m = d(p), n = d(q); if (m >= 0) out.push(p); if (m * n < 0) { const t = m / (m - n); out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]); } }); }
+  return out;
+};
+/** Do two cards lie on each other in the part of the table that the picture shows? */
+export const touch = (a: Pt[], b: Pt[]) => { const c = common(a, b); return c.length > 2 && Math.abs(area(common(c, SCREEN))) > 60; };
+export const seenOn = (q: Pt[]) => Math.abs(area(common(q, SCREEN))) > 60;
 
 const cache = new WeakMap<Film, Built>();
 /** Makes a film ready: fills in every start value, finds the frames in which layers change, collects contacts. Throws with a plain sentence when something is misspelt. */

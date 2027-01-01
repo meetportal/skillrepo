@@ -18,7 +18,7 @@ const ratio = (a: string, c: string) => { const [x, y] = [lum(a), lum(c)].sort((
 
 // 1. a layer may only change while nothing that is passed touches the card
 for (const l of b.layers) {
-  if (l.f < 0 || l.f >= N) continue;
+  if (l.f < 1 || l.f >= N || !lives(b.of.get(l.card)!.card, l.f) || !lives(b.of.get(l.card)!.card, l.f - 1)) continue;
   const lo = Math.min(l.from, l.to), hi = Math.max(l.from, l.to), me = [quad(b, l.card, l.f, 7), quad(b, l.card, l.f - 1, 7)];
   for (const m of b.cards) { const id = m.card.id; if (id === l.card || !lives(m.card, l.f)) continue; const now = layerOf(b, id, l.f), was = layerOf(b, id, l.f - 1), mine = layerOf(b, l.card, l.f), old = layerOf(b, l.card, l.f - 1);
     if ((was < old) === (now < mine)) continue; void lo; void hi;

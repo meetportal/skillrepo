@@ -1,0 +1,90 @@
+import { deal, fan, Film, flip, gather, grid, grow, Look, play, pull, square, stack, take, toss, useLook, wear } from "../kits/plain-cards";
+
+/** The rare card stays home. */
+const ORANGE = "#CF4E26", CREAM = "#F7EAD3", NAVY = "#16234B";
+const look: Look = useLook({ ground: ORANGE, card: CREAM, ink: NAVY, font: "young", w: 520, h: 720, r: 42, track: -0.012, back: CREAM });
+// frames, from the waveform
+const T = { fan: -3, draw: 16, turnUp: 45, rarest: 84, play: 146, over: 197, over2: 219, burned: 267, turn: 283, off: 321, deck: 327, square: 363, open: 388, easy: 455, close: 482, rare: 502, binder: 540, draw2: 570, reply: 611, ground: 633, name: 654, free: 727, pay: 752, peek: 793, home: 822, end: 840 };
+const X = 540, Y = 800, BIG = 1.25, PILE = 1010, FAN = 1330, P = 1.15;
+const hand = ["h1", "h2", "main", "h3", "h4"], six = ["s1", "s2", "s3", "s4", "s5", "s6"], HOLD = { x: X, y: 1800, rot: 0, s: BIG };
+const LOW = 1500, END = 1.84;
+const places = grid(X, 930, { cols: 2, gap: 34, s: 0.74 });
+
+export const film: Film = {
+  id: "288-english-plain-cards", frames: T.end, look,
+  cards: [
+    ...["h1", "h2"].map((id) => ({ id, x: X, y: FAN, s: BIG })),
+    { id: "main", word: "Main\ndomain", size: 116, wy: -130, color: NAVY, ink: CREAM, back: { color: NAVY, ink: CREAM }, backs: [{ at: 120, word: "Spam.", size: 142 }], x: X, y: FAN - 90, turn: 180, lv: 2, s: BIG },
+    ...["h3", "h4"].map((id) => ({ id, x: X, y: FAN, lv: 3, s: BIG })),
+    ...six.map((id) => ({ id, word: "Sending\ndomain", size: 108, wy: -130 })),
+    { id: "s7", word: "Sending\ndomain", size: 108, wy: -130 },
+    { id: "rare", word: "Main\ndomain", size: 116, wy: -130, color: NAVY, ink: CREAM, x: X, y: PILE, s: P, z: -5, from: T.close + 16, until: T.ground + 20 },
+    { id: "reply", word: "Reply.", size: 142, wy: -20, ink: ORANGE, turn: 180, x: X, y: PILE, s: P, z: -4, from: T.close + 16 },
+    { id: "last", word: "Main domain", size: 64, wy: -307, color: NAVY, ink: CREAM, x: X, y: LOW, s: END, from: T.name + 24 },
+    { id: "free", word: "Start free", size: 62, wy: -288, color: "#B43F1B", ink: CREAM },
+    { id: "pay", word: "Pay only when it works.", size: 37, wy: -298, color: "#C14720", ink: CREAM },
+    { id: "name", word: "Mailinfra.co", size: 72, wy: -262, color: ORANGE, ink: CREAM },
+  ],
+  moves: [
+    // one card out of a hand
+    ...fan(hand, { at: T.fan, len: 22, curve: "glide", x: X, y: FAN, spread: 50, radius: 900 }),
+    ...pull("main", { at: T.draw, side: 270, far: 930, len: 26, to: { x: X, y: Y, s: BIG, rot: 0, swing: 0, lv: 0 } }),
+    ...["h1", "h2", "h3", "h4"].map((card, i) => ({ card, at: T.draw + 19 + i, len: 12, to: { y: 2500 }, curve: "leave" as const })),
+    ...flip("main", { at: T.turnUp, len: 14 }),
+    // held up, for everybody to see
+    { card: "main", at: T.rarest, len: 34, to: { h: 420, rot: -3 }, curve: "hand" },
+    // played, and played, and played
+    ...play("main", { at: T.play, to: { x: X, y: Y, rot: 2 }, db: -15 }), ...wear("main", { at: T.play, to: 0.24 }),
+    ...take("main", { at: T.play + 6, to: HOLD }),
+    ...play("main", { at: T.over, to: { x: X, y: Y, rot: -3 }, db: -14 }), ...wear("main", { at: T.over, to: 0.48 }),
+    ...take("main", { at: T.over + 4, to: HOLD, len: 7 }),
+    ...play("main", { at: T.over2, to: { x: X, y: Y, rot: 4 }, db: -13, len: 9 }), ...wear("main", { at: T.over2, to: 0.72 }),
+    ...take("main", { at: T.over2 + 4, to: HOLD }),
+    ...play("main", { at: T.burned, to: { x: X + 8, y: Y + 20, rot: -9 }, db: -12, len: 13, up: 800 }), ...wear("main", { at: T.burned, to: 1 }),
+    ...flip("main", { at: T.turn, len: 18, axis: 90 }),
+    { card: "main", at: T.turn + 6, len: 0, to: { wy: 40 } },
+    ...toss("main", { at: T.off, x: -700, y: 1500, spin: -50, len: 15 }),
+    // a deck of plain ones
+    ...deal(six, { at: T.deck, each: 6, from: [900, 2500], to: (i, n, l) => ({ ...stack(X, PILE, { mess: 0.8, seed: 4 })(i, n, l), s: P }) }),
+    ...square(six, { at: T.square, x: X, y: PILE }),
+    ...gather([...six].reverse(), { at: T.open, each: 3, len: 17, to: places }),
+    ...toss("s3", { at: T.easy, x: 1700, y: 500, spin: 40, top: true }),
+    ...deal("s7", { at: T.easy + 10, from: [1300, 2400], to: () => ({ ...places(3, 6, look) }) }),
+    ...gather(["s1", "s2", "s7", "s4", "s5", "s6"], { at: T.close, each: 1, len: 15, to: (i, n, l) => ({ ...stack(X, PILE)(i, n, l), s: P }) }),
+    // the rare one wants to play
+    { card: "rare", at: T.rare, len: 15, to: { y: PILE - 490 }, curve: "glide", hit: "slide", db: -24 },
+    { card: "rare", at: T.binder, len: 8, to: { y: PILE }, curve: "fall", hit: "tap", db: -17 },
+    // one card from the middle
+    ...pull("reply", { at: T.draw2, s: P, len: 28, to: { x: X, y: Y + 40, s: BIG, lv: 6 } }),
+    ...flip("reply", { at: T.reply, len: 14, dir: -1 }),
+    ...grow("reply", { at: T.ground, len: 18, word: { fs: 300, wy: -330 } }),
+    // the name
+    { card: "last", at: T.name - 1, len: 1, z: "top", zAt: 0 },
+    ...deal(["free", "pay", "name"], { at: T.name, each: 6, len: 17, from: [300, 3000], spin: 14, to: (i) => ({ x: X, y: LOW, rot: 0, s: END, lv: i }) }),
+    { card: "free", at: T.free, len: 15, to: { y: LOW - 440 }, hit: "slide", db: -22 },
+    { card: "pay", at: T.pay, len: 13, to: { y: LOW - 200 }, hit: "slide", db: -22 },
+    { card: "last", at: T.peek, len: 12, to: { y: LOW - 620 }, hit: "slide", db: -24 },
+    { card: "last", at: T.home, len: 7, to: { y: LOW - 446 }, curve: "fall", hit: "tap", db: -15 },
+  ],
+  texts: [
+    { say: "Cold\nemail.", x: X, y: Y, size: 186, at: T.play, out: T.over, color: CREAM },
+    { say: "Again.", x: X, y: Y, size: 186, at: T.over, out: T.over2, color: CREAM, read: false },
+    { say: "And\nagain.", x: X, y: Y, size: 186, at: T.over2, out: T.burned, color: CREAM },
+  ],
+  rest_from: T.pay + 11,
+  // D minor at the front, D major from the deck on; nothing while the burned card turns
+  bed: [
+    { from: 0, to: 142, chord: ["D2", "A2", "D3", "F3"], db: -37, fade: 24, fall: 10 },
+    { from: 142, to: 268, chord: ["D2", "A2", "C3", "F3"], db: -35, fade: 20, fall: 5, bright: 0.36 },
+    { from: 330, to: 505, chord: ["G2", "D3", "B3"], db: -37, fade: 30 },
+    { from: 490, to: 635, chord: ["A2", "E3", "C#4"], db: -37, fade: 24 },
+    { from: 625, to: 840, chord: ["D2", "A2", "F#3", "D4"], db: -36, fade: 24, fall: 20 },
+  ],
+  notes: ["D4", "A3", "D4", "F4"],
+  sounds: [
+    { f: T.turn + 18, s: "deep", note: "D2", db: -22 },
+    { f: T.rare + 6, s: "pluck", note: "E4", db: -30 }, { f: T.rare + 12, s: "pluck", note: "C#5", db: -30 },
+    { f: T.reply + 12, s: "glass", note: "F#5", db: -28 }, { f: T.reply + 18, s: "glass", note: "A5", db: -30 },
+    { f: T.peek + 5, s: "pluck", note: "F#4", db: -28 }, { f: T.peek + 11, s: "pluck", note: "D5", db: -28 },
+  ],
+};
