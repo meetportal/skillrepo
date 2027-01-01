@@ -5,15 +5,15 @@
 
 | Frames | Picture | What it says |
 |---|---|---|
-| 0 to 50 | "Gym ka pehla din" over three lines, becomes the head of a list | day one |
-| 50 to 120 | "Sabse bhaari" falls into first place in the blackest weight, the head hops. Somebody gets one end of it off the ground, it falls back | too heavy |
-| 154 to 255 | two words roll: the same list is now an inbox and its "Poori list". The ring does not take the tick | the comparison, without an explanation |
-| 264 to 312 | the row falls and lands as "Spam". Its ring stays hanging in first place, open | seedha spam |
-| 312 to 440 | the ring shrinks to the smallest step: "Thoda aaj", then "Zyada kal". Below, pale, the heavy row waits | warm-up |
-| 443 to 545 | Parso, Narso: each day a size bigger and a weight blacker, one tick each, until the stair reaches the waiting row | roz ek tick |
-| 545 to 620 | the heavy row lights up, rises straight up and is "Inbox", the ground rises with it in coral | the answer to the fall |
-| 620 to 700 | the stair again, its heaviest step is the name; the days tick themselves | khud chalata hai |
-| 700 to 840 | Free mein start, ticked. Paise comes, and Kaam kare pushes it one place down. In the last second Kaam kare is ticked, Paise stays open | offer told by the order |
+| 0 to 50 | "Gym ka pehla din" over three lines, one open ring under it. Both become the head of a list | day one |
+| 50 to 136 | "Sabse bhaari" falls into the ring's row in the blackest weight, the others hop. Somebody gets one end of it off the ground, it falls back, and is dropped | too heavy |
+| 137 to 260 | the first picture again, one word changed: "Inbox ka pehla din". "Poori list" falls into the same place. Its tick is taken back | the comparison, without an explanation |
+| 264 to 320 | the row falls, lands on one corner, then flat: "Spam". The ring stays hanging in first place, open | seedha spam |
+| 312 to 440 | the same ring shrinks to the smallest step and is alone: "Thoda aaj", then "Zyada kal". "Poori list" comes up from below, pale, and waits | warm-up |
+| 443 to 550 | Parso, Narso: each day a size bigger and a weight blacker, one tick each, and every tick gives the waiting row some of its ink | roz ek tick |
+| 550 to 626 | the days step back, the heavy row rises straight up and is "Inbox", the ground rises with it in coral | the answer to the fall |
+| 627 to 700 | the stair again, its heaviest step is the name; the days tick themselves | khud chalata hai |
+| 700 to 840 | Free mein start, ticked. Paise comes and wants its tick, too early. Kaam kare pushes it one place down and is ticked; Paise stays open | offer told by the order |
 
 **Signature:** the row that falls as Spam and leaves its ring behind, and the ring that gets small enough for the first day.
 **Palette:** sea #B9DCE2, ink #0D2430, one hot coral #FF5A3C (ticks only, and one whole ground). **Type:** Golos Text 430 to 900, the weight is the story.

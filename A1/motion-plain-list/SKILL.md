@@ -76,7 +76,7 @@ Use each once. The signature needs one of the first six.
 | The flaw as a point of the plan | dry joke | 10, 16 later the tick | `add` with `last: true`, then `tick` |
 | The goal of frame one is ticked last | promise kept | 10, flood 5 later | a list of its own with one row, `place` it out and back |
 | Left open | it is up to you, not yet | 0 | no event; everything else is ticked |
-| Refused | no entry | 19 | `refuse` |
+| Refused | no entry | 19 | `refuse: "a"`, `hold: 5` lets the tick stand a moment before it is taken back |
 | Empty row | suspense | 40 to 60 | `hole`, `only`, then `rename` fills it |
 | One word changes | same plan, new mind | 12 | `{ at, rename: "head", say: "Plan B" }` rolls only what differs |
 | Ending is added | the address | 10 | `rename: "head", say: "Brand\|.co"`: the bar cuts a word in two without a gap |
@@ -153,7 +153,7 @@ cd ..
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<NN>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft        # out/v4/<NN>_draft.mp4, half size, and <NN>_draft-sound.mp4 when the mix is there
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>              # out/v4/final/, with sound, two copies
-# after a change of sound only: the same line with `encode` at the end
+# after a change of sound only: the same line with `encode` at the end. Copies under -14.5 LUFS: LIMIT=0.82 before the command (limiter, 0.64 without)
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
 .venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4      # after the final only
 ffmpeg -i out/v4/<NN>_draft.mp4 -vf "fps=6,scale=130:-1,tile=21x8" -frames:v 1 /tmp/sheet.jpg

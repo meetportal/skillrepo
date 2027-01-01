@@ -40,7 +40,7 @@ vf="scale=in_color_matrix=bt601:out_color_matrix=bt709:in_range=tv:out_range=tv:
 # GRAIN=3 lays a still, fine noise over plain grounds, so that soft shadows do not break into steps.
 [ -n "${GRAIN:-}" ] && vf="$vf,noise=alls=$GRAIN"
 # The encoder adds up to a decibel of peak at low rates, so the limit sits lower here than in the mix.
-af="alimiter=limit=0.64:attack=2:release=60:level=false"
+af="alimiter=limit=${LIMIT:-0.64}:attack=2:release=60:level=false"
 x="aq-mode=3:aq-strength=1.1:deblock=-1,-1:chroma-qp-offset=-4"
 ffmpeg -nostdin -v error -y -i "$raw" -i "$out/${id}_mix.wav" -map 0:v -map 1:a -vf "$vf" -af "$af" -c:v libx264 -preset slow -crf 15 -maxrate 7600k -bufsize 14M -x264-params "$x" "${col[@]}" -c:a aac -b:a 192k -shortest "$out/final/$name.mp4" &
 sec=$(python3 -c "print($n/30)"); rate=$(python3 -c "print(int((6.35e6*8/($n/30)-100e3)/1000))")

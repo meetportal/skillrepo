@@ -12,7 +12,7 @@ type Spot = { first?: boolean; last?: boolean; before?: string; after?: string }
 type Ids = string | string[];
 export type Act = Base & (
   | ({ add: Ids; to?: string; from?: "line" | "below" | "above" | "right" | "left" | "cut"; beats?: number[] } & Spot)
-  | { tick: Ids; thru?: boolean; /** of this tick or line: "ink", "accent" or "#rrggbb" */ color?: string } | { untick: Ids } | { refuse: Ids }
+  | { tick: Ids; thru?: boolean; /** of this tick or line: "ink", "accent" or "#rrggbb" */ color?: string } | { untick: Ids } | { refuse: Ids; /** frames the tick stands before it is taken back */ hold?: number }
   | { strike: Ids; dim?: boolean; color?: string } | { unstrike: Ids }
   | ({ move: string; /** into another list */ to?: string; swing?: number } & Spot)
   | { gap: string; by: number }
@@ -155,7 +155,7 @@ export const build = (film: Film): Scene => {
     }
     else if ("tick" in e) list(e.tick).forEach((id, k) => { const r = here(id, T(k)); r.ticks.push({ on: T(k), len, off: FAR, offLen: 8, max: 1, color: e.color }); if (e.thru) r.strikes.push({ on: T(k) + 6, len: 10, off: FAR, offLen: 8, color: e.color }); spans.push({ f: T(k), end: T(k) + len, what: verb, row: id }); if (!k || (e.every ?? 0) > 1) tell(T(k) + 3, `tick ${id}`, e, { s: "pluck", note: scale[rung++ % scale.length], db: -21 }); });
     else if ("untick" in e) list(e.untick).forEach((id, k) => { const r = here(id, T(k)), q = r.ticks[r.ticks.length - 1]; if (!q || q.off < FAR) throw new Error(`event at ${T(k)}: row "${id}" has no tick to take back`); q.off = T(k); q.offLen = len; spans.push({ f: T(k), end: T(k) + len, what: verb, row: id }); if (!k) tell(T(k) + 2, `untick ${id}`, e, { s: "drag", len: 6, db: -30 }); });
-    else if ("refuse" in e) list(e.refuse).forEach((id, k) => { const r = here(id, T(k)), a = T(k); r.ticks.push({ on: a, len: 6, off: a + 9, offLen: 5, max: 0.68 }); r.side.push({ at: a + 7, len: 12, by: 0.16 }); spans.push({ f: a, end: a + 19, what: verb, row: id }); tell(a + 8, `refuse ${id}`, e, { s: "thud", note: "D2", db: -18 }); });
+    else if ("refuse" in e) list(e.refuse).forEach((id, k) => { const r = here(id, T(k)), a = T(k), h = e.hold ?? 0; r.ticks.push({ on: a, len: 6, off: a + 9 + h, offLen: 5, max: 0.68 }); r.side.push({ at: a + 7 + h, len: 12, by: 0.16 }); spans.push({ f: a, end: a + 19 + h, what: verb, row: id }); tell(a + 8 + h, `refuse ${id}`, e, { s: "thud", note: "D2", db: -18 }); });
     else if ("strike" in e) list(e.strike).forEach((id, k) => { const r = here(id, T(k)); r.strikes.push({ on: T(k), len, off: FAR, offLen: 8, color: e.color }); if (e.dim !== false) r.lit.to(0, T(k) + 3, 8, "even"); spans.push({ f: T(k), end: T(k) + len, what: verb, row: id }); tell(T(k), `strike ${id}`, e, { s: "draw", note: ["A3", "G3", "F3", "D3", "C3"][Math.min(4, k)], to: "D3", len, db: -22 }); });
     else if ("unstrike" in e) list(e.unstrike).forEach((id, k) => { const r = here(id, T(k)), q = r.strikes[r.strikes.length - 1]; if (!q || q.off < FAR) throw new Error(`event at ${T(k)}: row "${id}" is not struck`); q.off = T(k); q.offLen = len; r.lit.to(1, T(k), 8, "even"); spans.push({ f: T(k), end: T(k) + len, what: verb, row: id }); tell(T(k), `unstrike ${id}`, e, { s: "draw", note: "D3", to: "A3", len, db: -25 }); });
     else if ("move" in e) {
