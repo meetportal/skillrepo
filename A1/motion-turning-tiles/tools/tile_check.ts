@@ -16,7 +16,7 @@ const N = film.frames;
 const KNOWN: Record<string, string[]> = {
   film: "id frames face palette ground boards runs words camera rest_from scale tile_db roll_db bed sounds fx_db bed_db".split(" "),
   board: "id cols rows size x y ink paper bed width tiles does from until".split(" "),
-  act: "do at len step order from ease tuck bed sound cells by block seed goal rest loose to axis lean tries hold beats grow".split(" "),
+  act: "do at len step order from ease tuck bed sound cells by block seed goal rest loose to axis lean tries hold knocks beats grow".split(" "),
   run: "id board from at speed r fill start go trail trailFrom tail count every long until turns sound".split(" "),
   words: "text board cell size fill at out in len outLen outBy align valign dx dy pad plate stuck lies wght track pairs face set last".split(" "),
   camera: "at v len curve".split(" "),
@@ -132,7 +132,7 @@ for (const b of film.boards) {
     const f0 = m.how === "turn" ? m.at + m.len * 0.62 : m.how === "over" || m.how === "here" ? m.at + m.len * 0.6 : m.at, [x, y] = toScreen(film, Math.max(0, f0), b.x + m.u[0], b.y + m.u[1]), z = camera(film, Math.max(0, f0))[2];
     if (x < -s * z / 2 || x > 1080 + s * z / 2 || y < -s * z / 2 || y > 1920 + s * z / 2 || f0 < (b.from ?? 0) || f0 >= (b.until ?? N)) return;
     const put = (f: number, how: string, len: number) => { const k = `${Math.round(f)}`; const old = heard.get(k); heard.set(k, old ? { ...old, n: old.n + 1 } : { f: Math.round(f), c, r, how, len, n: 1, z: s * z }); };
-    if (m.how === "ratchet") m.beats!.forEach((q) => put(q + 1, "ratchet", 4)); else if (m.how === "refuse") { for (let k = 0; k < m.tries!; k++) put(m.at + (m.len / m.tries!) * (k + 0.97), "refuse", 6); } else put(f0, m.how, m.len);
+    if (m.how === "ratchet") m.beats!.forEach((q) => put(q + 1, "ratchet", 4)); else if (m.how === "refuse") { for (let k = 0; k < m.tries!; k++) put(m.at + (m.len / m.tries!) * (k + 0.97), "refuse", 6); m.knocks?.forEach((q) => put(q, "refuse", 6)); } else put(f0, m.how, m.len);
   })));
   const list = [...heard.values()].sort((p, q) => p.f - q.f);
   list.forEach((q, i) => {

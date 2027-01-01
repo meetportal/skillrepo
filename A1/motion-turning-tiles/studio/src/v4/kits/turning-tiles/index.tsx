@@ -35,6 +35,9 @@ const Mark: FC<{ film: Film; b: Board; t: Tile; o: number }> = ({ film, b, t, o 
 const faceSince = (film: Film, b: Board, c: number, r: number, f: number) =>
   lives(film, b.id)[r]![c]!.moves.reduce((q, m) => (m.how === "over" && m.at + m.len / 2 <= f ? m.at + m.len / 2 : q), -1e9);
 
+/** these must close up with their neighbours without a hair of ground: blocks, and tiles that are turned over */
+const lap = (p: Pose) => p.n > 1 || p.move?.how === "over";
+
 const Under: FC<{ film: Film; b: Board; f: number; z: number; list: Here[]; runs: Track[] }> = ({ film, b, f, z, list, runs }) => {
   const s = b.size, o = 0.6 / z, rest = list.filter((q) => !q.p.moving), moving = list.filter((q) => q.p.moving).sort((p, q) => Math.abs(mod(p.p.rot, 90) - 45) < Math.abs(mod(q.p.rot, 90) - 45) ? 1 : -1);
   const papers = new Map<string, string>();
@@ -53,8 +56,8 @@ const Under: FC<{ film: Film; b: Board; f: number; z: number; list: Here[]; runs
       {rest.map(({ c, r, p }) => <g key={`t${c},${r}`} transform={`translate(${c * s} ${r * s}) rotate(${p.tile.turn * 90} ${s / 2} ${s / 2})`}><Trails film={film} b={b} list={runs} f={f} c={c} r={r} from={faceSince(film, b, c, r, f)} /></g>)}
       {moving.map(({ c, r, p }) => (
         <g key={`m${c},${r}`} transform={spin(p, c, r, s)}>
-          <rect x={p.n > 1 ? -o : 0} y={p.n > 1 ? -o : 0} width={s + (p.n > 1 ? 2 * o : 0)} height={s + (p.n > 1 ? 2 * o : 0)} fill={colour(film, p.tile.paper ?? b.paper)} />
-          <Mark film={film} b={b} t={p.tile} o={p.n > 1 ? o : 0} />
+          <rect x={lap(p) ? -o : 0} y={lap(p) ? -o : 0} width={s + (lap(p) ? 2 * o : 0)} height={s + (lap(p) ? 2 * o : 0)} fill={colour(film, p.tile.paper ?? b.paper)} />
+          <Mark film={film} b={b} t={p.tile} o={lap(p) ? o : 0} />
           <g transform={`rotate(${p.tile.turn * 90} ${s / 2} ${s / 2})`}><Trails film={film} b={b} list={runs} f={f} c={c} r={r} from={faceSince(film, b, c, r, f)} /></g>
         </g>
       ))}
