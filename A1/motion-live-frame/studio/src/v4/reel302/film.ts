@@ -1,0 +1,92 @@
+import { crack, disc, dotOf, Film, fit, letter, part, ratio, Rect, slit } from "../kits/live-frame";
+
+const NIGHT = "#120F0D", OCHRE = "#D48A26", BONE = "#F1E6D0", BLUE = "#B5D6E6";
+const F = "gloock", CY = 760;
+const SCOPE = ratio("scope", { w: 1080, cy: CY }), THREE: Rect = [70, 300, 940, 860], DOOR: Rect = [390, 660, 300, 1260], HATCH: Rect = [590, 400, 420, 1130], HOST: Rect = [0, 400, 1080, 720];
+
+// Word starts of the voice, from the waveform.
+const T = { in: 4, where: 31, inbox: 49, has: 58, filter: 68, one: 96, sent: 125, every: 131, from: 160, domain: 175, spam: 207, and: 253, it: 276, came: 281, forthe: 291, inv: 299, now: 340, sep: 375, send: 398, doms: 413, slow: 440, oner: 500, reply: 516, changes: 546, all: 565, name: 617, pres: 640, start: 672, addr: 705, only: 760 };
+
+export const film: Film = {
+  id: "302-english-live-frame", frames: 840,
+  look: { outside: NIGHT, inside: OCHRE, ink: NIGHT, face: F },
+  things: [
+    // 1. a sunrise over two cliffs; it is the dot of an i
+    { id: "sun", draw: disc(10), x: 0, y: 0, ink: BONE, world: "in" },
+    { id: "inbox", say: "inbox", size: fit("inbox", 900, F), x: 540, y: 1000, world: "in", nodot: [0], cut: true },
+    // 2. one letter, then all of them
+    { id: "plain", draw: { fill: "M-9000 0L9000 0L9000 6000L-9000 6000Z", box: [-9000, 0, 9000, 6000] }, x: 0, y: 0, ink: "#B06E17", world: "army" },
+    { id: "army", draw: letter(150, 100), x: 0, y: 190, ink: BONE, ink2: NIGHT, world: "army", at: 128, many: { nx: 27, ny: 13, dx: 185, dy: 62, grow: 0.9, brick: true } },
+    { id: "first", draw: letter(150, 100), x: 0, y: 190, ink: BONE, ink2: NIGHT, world: "army" },
+    // the one door, everything through it
+    { id: "queue", draw: letter(220, 146), x: 540, y: 3500, ink: BONE, ink2: NIGHT, world: "queue", many: { nx: 1, ny: 26, dx: 0, dy: 172 }, move: [{ at: 156, len: 56, dy: -900, curve: "even" }] },
+    { id: "spam", say: "Spam.", size: fit("Spam.", 900, F), x: 540, y: 850, world: "spam" },
+    // 3. it came for the invoices
+    { id: "floor", draw: { fill: "M0 1230L1080 1230L1080 1900L0 1900Z", box: [0, 1230, 1080, 1900] }, x: 0, y: 0, ink: "#B06E17", world: "hall" },
+    { id: "bill", draw: letter(340, 226), x: 800, y: 1290, cut: true, ink: BONE, ink2: NIGHT, world: "hall", move: [{ at: 318, len: 3, dx: -14, rot: -2, curve: "soft" }, { at: 322, len: 5, dx: 620, rot: 7, curve: "fall" }] },
+    { id: "billname", say: "invoices", size: 60, x: 0, y: -26, cut: true, world: "hall", with: "bill" },
+    // 4. three panes, one sun behind them
+    { id: "slowsun", draw: disc(300), x: 540, y: 1455, ink: BONE, world: "day", move: [{ at: T.slow - 10, len: 66, y: 730, curve: "creep" }] },
+    { id: "w1", say: "Separate", size: 128, align: "l", x: 120, y: 480, world: "day", at: T.sep, enter: "rise", out: T.slow, leave: "drop" },
+    { id: "w2", say: "sending", size: 128, align: "l", x: 120, y: 780, world: "day", at: T.send, enter: "rise", out: T.slow + 3, leave: "drop" },
+    { id: "w3", say: "domains", size: 128, align: "l", x: 120, y: 1080, world: "day", at: T.doms, enter: "rise", out: T.slow + 6, leave: "drop" },
+    // 5. one reply
+    { id: "waste", draw: { fill: "M-9000 0L9000 0L9000 6000L-9000 6000Z", box: [-9000, 0, 9000, 6000] }, x: 0, y: 0, ink: "#B06E17", world: "reply" },
+    { id: "reply", draw: letter(150, 100), x: 1500, y: 120, ink: BLUE, ink2: NIGHT, world: "reply" },
+    // 6. the name; the answer stands inside the dot of its first i
+    { id: "name", say: "Mailinfra", size: fit("Mailinfra", 920, F), x: 540, y: 820, world: "end", nodot: [0] },
+    { id: "dot", draw: disc(10), x: 0, y: 0, ink: BLUE, world: "end" },
+    { id: "good", say: "Sounds\ngood.", size: 2, leading: 1.3, x: 0, y: 0, world: "end", at: 580, enter: "rise", beats: [580, 586] },
+  ],
+  panes: [
+    { id: "a", box: SCOPE, view: [246, 776, 2.55], world: "in", camera: [{ at: 0, len: 40, pan: 16, curve: "creep" }, { at: 36, len: 22, v: [540, 860, 1], curve: "hand" }], shape: [{ at: 36, len: 22, box: ratio("wide", { w: 1080, cy: CY }), curve: "hand" }, { at: 66, len: 12, box: slit(CY, 34), curve: "fall" }, { at: 90, len: 8, box: slit(CY, 2), curve: "fall" }], out: 97 },
+    { id: "b", at: 97, box: slit(CY, 2), view: [0, 60, 2.2], world: "army", shape: [{ at: 97, len: 14, box: SCOPE, curve: "soft" }, { at: 126, len: 24, box: HOST, curve: "hand" }], camera: [{ at: 97, len: 30, dolly: 0.93, curve: "creep" }, { at: 126, len: 24, v: [0, -150, 0.74], curve: "hand" }] },
+    { id: "c", from: "b", at: 158, view: [540, 1400, 1], world: "queue", hold: "world", shape: [{ at: 158, len: 14, box: DOOR }, { at: 200, len: 7, box: crack(540, 0, 660, 1260), curve: "slam" }], out: 207 },
+    { id: "d", at: 207, box: ratio("scope", { w: 1080, cy: 730 }), view: [540, 960, 1], hold: "world", ground: BONE, world: "spam", shape: [{ at: 232, len: 7, box: [0, 954, 1080, 2], curve: "slam" }], out: 239 },
+    { id: "h", at: 253, box: crack(800, 0, 400, 1130), view: [540, 960, 1], hold: "world", world: "hall", shape: [{ at: 253, len: 6, box: crack(800, 12, 400, 1130), curve: "soft" }, { at: 270, len: 30, box: HATCH, curve: "hand" }, { at: 333, len: 6, box: [1010, 400, 0, 1130], curve: "slam" }], out: 339 },
+    ...[0, 1, 2].map((i) => ({ id: `s${i}`, at: [340, 340, 340][i]!, box: slit(730, 6, 940), view: [540, 960, 1] as [number, number, number], hold: "world" as const, world: "day", shape: [{ at: 362, len: 12, box: [70, part(THREE, i, 3, "rows", 40)[1] + 130, 940, 6] as Rect }, { at: [T.sep, T.send, T.doms][i]! - 5, len: 14, box: part(THREE, i, 3, "rows", 40), curve: "soft" as const }, { at: 490 + i * 2, len: 8, box: [70, 758, 940, 4] as Rect, curve: "fall" as const }], out: 499 })),
+    { id: "r", at: 499, box: slit(760, 4, 940), view: [560, 20, 1.3], world: "reply", shape: [{ at: 499, len: 12, box: SCOPE, curve: "soft" }, { at: T.changes - 2, len: 24, box: ratio("full"), curve: "hand" }], camera: [{ at: 506, len: 19, v: [1704, 60, 2], curve: "hand" }, { at: 529, len: 12, v: [1500, 60, 2], curve: "hand" }, { at: T.changes - 2, len: 24, v: [1500, 102, 62], curve: "hand" }] },
+    { id: "z", from: "r", at: 571, view: [0, 0, 100], world: "end", shape: [{ at: 610, len: 26, box: SCOPE, curve: "hand" }, { at: 796, len: 24, box: [0, SCOPE[1], 1080, 900], curve: "hand" }], camera: [{ at: 610, len: 26, v: [540, 760, 1], curve: "hand" }, { at: 796, len: 24, tilt: 224, curve: "hand" }] },
+  ],
+  outside: [
+    { id: "o1", say: "In a world", size: 128, x: 540, y: 1160, at: T.in, beats: [4, 9, 12], enter: "rise", out: 42, leave: "drop", ink: BONE },
+    { id: "o2", say: "where every", size: 76, x: 540, y: 420, at: T.where, enter: "rise", out: 84, leave: "rise", ink: BONE, beats: [31, 33] },
+    { id: "o3", say: "has a filter", size: 76, x: 540, y: 1170, at: T.has, enter: "rise", out: 96, leave: "drop", ink: BONE, beats: [58, 62, 67] },
+    { id: "o4", say: "One company", size: 104, x: 540, y: 1160, at: T.one, enter: "rise", out: 128, leave: "drop", ink: BONE, beats: [96, 106] },
+    { id: "o5", say: "sent everything", size: fit("sent everything", 900, F), x: 540, y: 1250, at: 126, enter: "rise", out: 160, leave: "drop", ink: BONE, beats: [126, 131] },
+    { id: "o6", say: "From one", size: 120, x: 540, y: 420, at: T.from, enter: "rise", out: 207, ink: BONE, beats: [160, 168] },
+    { id: "o7", say: "domain", size: 120, x: 540, y: 585, at: 173, enter: "rise", out: 207, ink: BONE },
+    { id: "o8", say: "And then", size: 82, align: "l", x: 78, y: 640, at: T.and, enter: "rise", out: 330, leave: "rise", ink: BONE, beats: [253, 259] },
+    { id: "o9", say: "it came", size: 82, align: "l", x: 78, y: 800, at: T.it, enter: "rise", out: 333, leave: "rise", ink: BONE, beats: [276, 281] },
+    { id: "o10", say: "for the", size: 82, align: "l", x: 78, y: 960, at: T.forthe, enter: "rise", out: 336, leave: "rise", ink: BONE, beats: [291, 295] },
+    { id: "o11", say: "Now", size: 128, x: 540, y: 690, at: T.now, enter: "rise", out: 370, leave: "drop", ink: BONE },
+    { id: "o12", say: "A slow warm-up", size: 92, x: 540, y: 1272, at: T.slow, enter: "rise", out: 496, leave: "drop", ink: BONE, beats: [440, 448, 458] },
+    { id: "o13", say: "One reply", size: 128, x: 540, y: 1160, at: T.oner, enter: "rise", out: 548, leave: "drop", ink: BONE, beats: [500, 515] },
+    { id: "o14", say: "presents", size: 84, x: 540, y: 1090, at: T.pres, enter: "rise", out: 672, leave: "drop", ink: BONE },
+    { id: "o15", say: "Start free at", size: 64, x: 540, y: 1080, at: T.start, enter: "rise", ink: BONE, inside: NIGHT, beats: [672, 686, 698] },
+    { id: "o16", say: "mailinfra.co", size: 108, x: 540, y: 1210, at: T.addr - 2, enter: "rise", ink: BONE, inside: NIGHT },
+    { id: "o17", say: "Only pay when it works", size: 54, x: 540, y: 1284, at: T.only - 2, enter: "rise", ink: BONE, inside: NIGHT, beats: [758, 764, 768, 772, 776] },
+  ],
+  rest_from: 764,
+  bed: [
+    { from: 0, to: 70, chord: ["D2", "A2", "F3"], db: -33, fade: 8, fall: 10 }, { from: 99, to: 204, chord: ["D2", "A2", "C3"], db: -33, fade: 20, fall: 4 }, { from: 256, to: 322, chord: ["D2", "G#2"], db: -35, fade: 24, fall: 3 },
+    { from: 368, to: 498, chord: ["D3", "A3", "F#4"], db: -35, fade: 20, fall: 12 }, { from: 506, to: 546, chord: ["D4", "A4"], db: -42, fade: 10, fall: 6 }, { from: 548, to: 572, chord: ["D2", "A2", "D3"], db: -32, fade: 20, fall: 2 }, { from: 634, to: 840, chord: ["D2", "A2", "F#3", "D4"], db: -34, fade: 14, fall: 30 },
+  ],
+  sounds: [
+    { f: 0, s: "braam", note: "D2", len: 54, db: -19 }, { f: 47, s: "air", len: 22, db: -30 }, { f: 78, s: "slam", note: "D2", db: -21 }, { f: 97, s: "tick", note: "D4", db: -32 }, { f: 108, s: "hit", note: "D2", db: -21 },
+    { f: 131, s: "braam", note: "D2", len: 34, db: -20 }, { f: 131, s: "hit", note: "D1", db: -19 }, { f: 158, s: "air", len: 14, db: -32 }, ...[164, 174, 185, 196].map((f) => ({ f, s: "pat", note: "D3", db: -29 })), { f: 206, s: "slam", note: "D2", db: -19 }, { f: 207, s: "hit", note: "D1", db: -19 }, { f: 238, s: "slam", note: "D2", db: -18 },
+    { f: 254, s: "tick", note: "A3", db: -32 }, { f: 268, s: "creak", note: "A3", len: 32, db: -25 }, { f: 318, s: "tick", note: "D4", db: -31 }, { f: 322, s: "yank", note: "D4", len: 6, db: -19 }, { f: 338, s: "slam", note: "D2", db: -22 },
+    { f: 341, s: "pluck", note: "D4", db: -28 }, { f: 366, s: "click", db: -31 }, { f: T.sep - 3, s: "knock", note: "D3", db: -24 }, { f: T.send - 3, s: "knock", note: "F#3", db: -24 }, { f: T.doms - 3, s: "knock", note: "A3", db: -24 },
+    { f: 438, s: "stretch", note: "D3", to: "A3", len: 60, db: -31 }, { f: 498, s: "knock", note: "D3", db: -26 }, { f: 515, s: "air", len: 20, db: -31 }, { f: 529, s: "tick", note: "A3", db: -30 }, { f: 541, s: "pling", note: "D5", db: -24 },
+    { f: 546, s: "draw", note: "D2", to: "D3", len: 23, db: -22 }, { f: 568, s: "hit", note: "D1", db: -17 }, { f: 568, s: "braam", note: "D2", len: 24, db: -20 }, { f: 582, s: "pling", note: "D5", db: -27 }, { f: 588, s: "pling", note: "A4", db: -27 },
+    { f: 622, s: "air", len: 24, db: -27 }, { f: 635, s: "hit", note: "D2", db: -21 }, { f: 674, s: "pluck", note: "D4", db: -32 }, { f: 705, s: "pluck", note: "A4", db: -31 }, { f: 760, s: "pluck", note: "F#4", db: -32 }, { f: 798, s: "drag", len: 20, db: -36 }, { f: 819, s: "knock", note: "D3", db: -25 }, { f: 821, s: "pling", note: "D5", db: -27 },
+  ],
+};
+
+// the sun is the dot of the i, and so is the answer
+const set = (id: string, v: object) => Object.assign(film.things.find((t) => t.id === id)!, v);
+const d1 = dotOf(film, "inbox"), d2 = dotOf(film, "name"), K = d2.r / 2000;
+set("sun", { draw: disc(d1.r), x: d1.x, y: d1.y + 70, move: [{ at: -14, len: 50, y: d1.y, curve: "creep" }] });
+set("dot", { draw: disc(d2.r * 1.25), x: d2.x, y: d2.y });
+set("good", { size: 184 * K * 1.35, x: d2.x, y: d2.y });
+const z = film.panes.find((p) => p.id === "z")!; z.view = [d2.x, d2.y + 190 * 1.35 * K, 1 / K / 1.35];
