@@ -1,11 +1,12 @@
 {"voice": "Yashraj", "lead": 0.05, "tempo": 1.07, "lines": [
- ["76-hinglish-myth-or-fact", 0.0, 1.38, 0.0],
- ["76-hinglish-myth-or-fact", 1.56, 5.2, 0.1],
- ["76-hinglish-myth-or-fact", 5.76, 6.5, 0.12],
+ ["76-hinglish-myth-or-fact", 0.0, 1.38, 0.16],
+ ["76-hinglish-myth-or-fact", 1.56, 3.5, 0.06],
+ ["76-hinglish-myth-or-fact", 3.76, 5.2, 0.1],
+ ["76-hinglish-myth-or-fact", 5.76, 6.5, 0.45],
  ["76-hinglish-myth-or-fact", 7.04, 11.0, 0.1],
  ["76-hinglish-myth-or-fact", 20.33, 23.25, 0.05],
- ["76-hinglish-myth-or-fact", 23.84, 25.9, 0.3],
+ ["76-hinglish-myth-or-fact", 23.84, 25.9, 0.16],
  ["76-hinglish-myth-or-fact", 30.34, 31.6, 0.16],
  ["76-hinglish-myth-or-fact", 32.2, 35.9, 0.2],
- ["76-hinglish-myth-or-fact", 40.66, 43.2, 1.35],
+ ["76-hinglish-myth-or-fact", 40.66, 43.2, 1.3],
  ["76-hinglish-myth-or-fact", 43.6, 46.9, 1.1]]}

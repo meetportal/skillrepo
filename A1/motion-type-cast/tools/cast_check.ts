@@ -12,7 +12,7 @@ const bad = (s: string) => faults.includes(s) || faults.push(s), note = (s: stri
 
 // names and value types
 const num = "number", str = "string", bool = "boolean", nums = "numbers", any = "any", rows = "list";
-const LINE: Record<string, string> = { id: str, role: str, say: str, at: num, out: num, x: num, y: num, align: "l c r", size: num, width: num, block: bool, gap: num, lead: num, rot: num, colour: str, manner: "say shout aside whisper mutter", beats: nums, enter: "cut drop push rise left right grow spell knock", exit: "cut up down left right shrink drain sink topple shoved", enterLen: num, exitLen: num, moves: rows, recast: rows, stop: any, push: rows, from: any, shiver: rows, tip: rows, open: rows, drift: num, climb: num, set: bool, over: bool, quick: bool };
+const LINE: Record<string, string> = { id: str, role: str, say: str, at: num, out: num, x: num, y: num, align: "l c r", size: num, width: num, block: bool, gap: num, lead: num, rot: num, colour: str, manner: "say shout aside whisper mutter", beats: nums, enter: "cut drop push rise left right grow spell knock", exit: "cut up down left right shrink drain sink topple shoved", enterLen: num, exitLen: num, moves: rows, recast: rows, stop: any, push: rows, from: any, shiver: rows, tip: rows, open: rows, shove: str, under: any, deep: bool, drift: num, climb: num, set: bool, over: bool, quick: bool };
 const ROLE = { face: Object.keys(FACES).join(" "), colour: str, side: "l c r", enter: LINE.enter!, exit: LINE.exit!, tempo: num, caps: bool, scale: num, track: num };
 const MOVE = { at: num, len: num, x: num, y: num, size: num, rot: num, colour: str, curve: "even glide soft hand fall cut" }, CAST = { at: num, word: any, to: str, how: "cut blend run spread", len: num, via: rows, say: str };
 const GROUND = { at: num, colour: str, how: "cut up down left right", len: num, top: num, bottom: num, from: num }, FILM = { id: str, frames: num, cast: any, grounds: rows, lines: rows, rest_from: num, bed: rows, sounds: rows, fx_db: num, bed_db: num };
@@ -39,6 +39,7 @@ for (const l of film.lines) {
   l.push?.forEach((m) => look(m as never, { by: str, dx: num, dy: num, len: num }, w + " push", ["by"])); l.shiver?.forEach((m) => look(m as never, { at: num, len: num, px: num }, w + " shiver", ["at", "len"]));
   l.tip?.forEach((m) => look(m as never, { at: num, len: num, rot: num, curve: MOVE.curve }, w + " tip", ["at", "rot"])); l.open?.forEach((m) => look(m as never, { at: num, len: num, px: num, curve: MOVE.curve }, w + " open", ["at", "px"]));
   if (l.exit === "shoved" && !film.grounds.some((g) => (g.how === "left" || g.how === "right") && Math.abs(g.at - (l.out ?? -99)) < 3)) bad(`${w}: exit "shoved" needs a ground with how: "right" or "left" that comes at frame ${l.out}`);
+  if (l.under) look(l.under as never, { at: num, colour: str }, w + " under", ["at", "colour"]);
   if (l.stop) look(l.stop as never, { at: num, after: num }, w + " stop", ["at", "after"]);
   if (l.from) look(l.from as never, { line: str, len: num }, w + " from", ["line"]);
   if (l.size !== undefined && l.width !== undefined) bad(`${w}: give size or width, not both`);
@@ -75,7 +76,7 @@ for (let f = 0; f < film.frames; f++) {
     const l = plan.get(id)!.line; rest.set(id, { box: union(q), f });
     const [x0, , x1] = rest.get(id)!.box;
     if (!l.set && (x0 < 0 || x1 > 1080)) { const n = (cut.get(id) ?? 0) + 1; cut.set(id, n); if (n > 10) bad(`line ${id} is cut by the edge of the frame: smaller, another row, or set: true if it is meant`); }
-    if (!l.set) for (const s of q) { const g = behind(film, f, Math.min(1079, Math.max(0, (s.box[0] + s.box[2]) / 2)), Math.min(1919, Math.max(0, (s.box[1] + s.box[3]) / 2))); if (ratio(s.fill, g) < 3) { const n = (pale.get(id) ?? 0) + 1; pale.set(id, n); if (n > 10) bad(`line ${id}: ${s.fill} on ${g} has contrast ${ratio(s.fill, g).toFixed(1)}, needs 3`); break; } }
+    if (!l.set) for (const s of q) { const g = behind(film, f, Math.min(1079, Math.max(0, (s.box[0] + s.box[2]) / 2)), Math.min(1919, Math.max(0, (s.box[1] + s.box[3]) / 2))); if (ratio(s.under && s.fill === g ? s.under.fill : s.fill, g) < 3) { const n = (pale.get(id) ?? 0) + 1; pale.set(id, n); if (n > 10) bad(`line ${id}: ${s.fill} on ${g} has contrast ${ratio(s.fill, g).toFixed(1)}, needs 3`); break; } }
     for (const [other, r] of byLine) if (id < other && !l.over && !plan.get(other)!.line.over) { const hit = q.find((a) => r.some((b) => Math.min(a.box[2], b.box[2]) - Math.max(a.box[0], b.box[0]) > 1 && Math.min(a.box[3], b.box[3]) - Math.max(a.box[1], b.box[1]) > 1)); if (hit) bad(`lines ${id} and ${other} lie on each other (letter "${hit.ch}")`); }
   }
 }
