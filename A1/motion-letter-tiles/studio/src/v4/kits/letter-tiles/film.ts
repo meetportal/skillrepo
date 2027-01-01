@@ -17,7 +17,7 @@ export type Out = Time & { out: Group; to: Edge };
 export type Lie = Time & { lie: Group; spots: [number, number, number?][]; way?: Way };
 export type Turn = Time & { turn: Group; into: string; axis?: "x" | "y"; look?: string; id?: string };
 export type Knock = { at: number; knock: Group; dir: "left" | "right" | "up" | "down"; far?: number; len?: number; quiet?: boolean };
-export type Lift = { at: number; lift: Group; until: number; high?: number; quiet?: boolean };
+export type Lift = { at: number; lift: Group; until: number; high?: number; gap?: number; quiet?: boolean };
 export type Tint = { at: number; tint: Group; look: string; len?: number };
 export type Event = Spell | Move | Swap | Out | Lie | Turn | Knock | Lift | Tint;
 
@@ -62,7 +62,7 @@ const KEYS: Record<string, string[]> = {
   out: ["out", "to", "at", "len", "gap", "order", "curve", "quiet"],
   lie: ["lie", "spots", "way", "at", "len", "gap", "order", "curve", "quiet"],
   turn: ["turn", "into", "axis", "look", "id", "at", "len", "gap", "order", "curve", "quiet", "set"],
-  knock: ["knock", "dir", "far", "len", "at", "quiet"], lift: ["lift", "until", "high", "at", "quiet"], tint: ["tint", "look", "len", "at"],
+  knock: ["knock", "dir", "far", "len", "at", "quiet"], lift: ["lift", "until", "high", "gap", "at", "quiet"], tint: ["tint", "look", "len", "at"],
   line: ["at", "out", "text", "place", "x", "y", "size", "align", "how", "ink", "last", "set", "becomes"],
   field: ["color", "cols", "rows"],
   camera: ["at", "len", "on", "zoom", "y", "curve"],
@@ -324,7 +324,7 @@ export const compile = (film: Film): Compiled => {
       const ts = group(e.knock, what), to = new Map(ts.map((t) => [t, goal(t)])); sorted(ts, e.dir === "left" ? "right" : "left", to, what).forEach((t, i) => t.nudges.push({ at: e.at + Math.floor(i / 2), len: e.len ?? 9, dx: d[0]! * far, dy: d[1]! * far }));
       if (!e.quiet) contacts.push({ f: e.at, s: "knock", x: goal(ts[0]!)[0], far: 1, id: ts[0]!.id });
     } else if ("lift" in e) {
-      num(e.until, `${what}: until`); for (const t of group(e.lift, what)) { t.lifts.push({ at: e.at, until: e.until, high: e.high ?? 1 }); if (!e.quiet) contacts.push({ f: e.until + 3, s: "tile", x: goal(t)[0], far: 1, id: t.id }); }
+      num(e.until, `${what}: until`); for (const [i, t] of group(e.lift, what).entries()) { const d = i * (e.gap ?? 0); t.lifts.push({ at: e.at + d, until: e.until + d, high: e.high ?? 1 }); if (!e.quiet) contacts.push({ f: e.until + d + 3, s: "tile", x: goal(t)[0], far: 1, id: t.id }); }
     } else { lookOk(e.look, what); for (const t of group(e.tint, what)) t.tints.push({ at: e.at, len: e.len ?? 5, look: e.look }); }
   }
   const out = { tracks, words, contacts }; cache.set(film, out); return out;
