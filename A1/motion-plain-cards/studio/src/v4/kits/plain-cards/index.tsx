@@ -77,7 +77,7 @@ const paintCard = (c: CanvasRenderingContext2D, b: Built, made: Built["cards"][n
       c.strokeStyle = tone(0); for (let i = 0; i < 34 * k; i++) { const t = chance(i, seed + from * 90), off = (chance(i, seed + 3) - 0.5) * 30 * k, l = 8 + 30 * chance(i, seed + 4), dx = (x1 - x0) * p.w, dy = (y1 - y0) * p.hh, n = Math.hypot(dx, dy), x = mix(x0, x1, t) * p.w - (dy / n) * off, y = mix(y0, y1, t) * p.hh + (dx / n) * off, q0 = bare(x, y), q1 = bare(x + (dx / n) * l, y + (dy / n) * l); c.lineWidth = (2 + 5 * chance(i, seed + 8)) * (1 - Math.abs(off) / 24) * p.s * cam[2]; c.beginPath(); c.moveTo(q0[0], q0[1]); c.lineTo(q1[0], q1[1]); c.stroke(); }
       const dx = (x1 - x0) * p.w, dy = (y1 - y0) * p.hh, n = Math.hypot(dx, dy), nx = -dy / n, ny = dx / n, band = [...P, ...[...P].map((_, i) => { const t = (14 - i) / 14; return bare(mix(x0, x1, t) * p.w * 1.02 + nx * 54 * k, mix(y0, y1, t) * p.hh * 1.02 + ny * 54 * k); })];
       c.fillStyle = (() => { const a = P[7]!, b0 = bare(((x0 + x1) / 2) * p.w * 1.02 + nx * 54 * k, ((y0 + y1) / 2) * p.hh * 1.02 + ny * 54 * k), g = c.createLinearGradient(a[0], a[1], b0[0], b0[1]); g.addColorStop(0, rgba("#000000", 0.34 * k)); g.addColorStop(1, rgba("#000000", 0)); return g; })(); c.beginPath(); trace(c, band); c.fill();
-      line(0, 0, tone(0.42), 4.5 * k + 1); }
+      line(0, 0, tone(0.26), 5 * k + 1); }
   }
   c.restore();
 };

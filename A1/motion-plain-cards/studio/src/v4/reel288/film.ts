@@ -4,12 +4,12 @@ import { deal, fan, Film, flip, gather, grid, grow, Look, play, pull, square, st
 const ORANGE = "#CF4E26", CREAM = "#F7EAD3", NAVY = "#16234B";
 const look: Look = useLook({ ground: ORANGE, card: CREAM, ink: NAVY, font: "young", w: 520, h: 720, r: 42, track: -0.012, back: CREAM });
 // frames, from the waveform
-const T = { fan: -3, draw: 16, turnUp: 45, rarest: 69, play: 146, over: 197, over2: 219, burned: 267, turn: 283, off: 321, deck: 327, square: 363, open: 386, bad: 427, easy: 454, close: 481, rare: 503, binder: 540, draw2: 570, reply: 611, ground: 630, build: 655, name: 692, free: 727, pay: 752, peek: 787, home: 813, end: 840 };
+const T = { fan: -3, draw: 16, turnUp: 45, rarest: 69, play: 146, over: 197, over2: 219, burned: 267, turn: 283, off: 321, deck: 325, square: 363, open: 386, bad: 427, easy: 454, close: 481, rare: 503, binder: 540, draw2: 570, reply: 611, ground: 630, build: 650, snap: 696, free: 727, pay: 752, peek: 786, home: 814, end: 840 };
 const X = 540, Y = 800, BIG = 1.25, PILE = 940, FAN = 1330, P = 1.15;
 const hand = ["h1", "h2", "main", "h3", "h4"], six = ["s1", "s2", "s3", "s4", "s5", "s6"], HOLD = { x: X, y: 1800, rot: 0, s: BIG };
 const POCKET = 1440, WIDE = 2.12, HOME = 1142;
-const LOW = 1500, END = 1.84;
-const SEND = { word: "Sending\ndomain", size: 108, wy: -130, ink: CREAM }, HID = T.name + 16;
+const LOW = 1560, END = 1.84;
+const SEND = { word: "Sending\ndomain", size: 108, wy: -130, ink: CREAM }, HID = T.snap + 13, LOOSE = [[560, 1010, 5], [255, 520, -7], [830, 590, 6], [215, 1420, 4], [880, 1480, -8], [520, 1000, -3]] as const;
 const places = grid(X, 930, { cols: 2, gap: 34, s: 0.74 });
 
 export const film: Film = {
@@ -21,10 +21,10 @@ export const film: Film = {
     ...six.map((id) => ({ id, word: "Sending\ndomain", size: 108, wy: -130, ...(id === "s3" ? { back: { word: "Spam.", size: 124 } } : {}) })),
     { id: "s7", word: "Sending\ndomain", size: 108, wy: -130 },
     { id: "rare", word: "Main\ndomain", size: 116, wy: -130, color: NAVY, ink: CREAM, x: X, y: 1300, s: 1.5, z: -5, from: T.close + 15, until: T.ground + 20 },
-    { id: "reply", word: "Reply.", size: 142, wy: -20, ink: ORANGE, turn: 180, x: X, y: 1300, s: BIG, z: -4, from: T.close + 15 },
-    { id: "last", word: "Main\ndomain", size: 116, wy: -130, color: NAVY, ink: CREAM, faces: [{ at: HID, word: "Main domain", size: 64 }] },
-    { id: "free", ...SEND, color: "#A93A16", faces: [{ at: HID, word: "Start free", size: 62 }] },
-    { id: "pay", ...SEND, color: "#BE4620", faces: [{ at: HID, word: "Pay only when it works.", size: 40 }] },
+    { id: "reply", word: "Reply.", size: 142, wy: -20, ink: ORANGE, faces: [{ at: T.snap - 10 }], turn: 180, x: X, y: 1300, s: BIG, z: -4, from: T.close + 15 },
+    { id: "last", word: "Main\ndomain", size: 116, wy: -130, color: NAVY, ink: CREAM, faces: [{ at: HID, word: "Fine.", size: 76 }] },
+    { id: "free", ...SEND, color: "#A93A16", faces: [{ at: HID, word: "Start free", size: 66 }] },
+    { id: "pay", ...SEND, color: "#BE4620", faces: [{ at: HID, word: "Pay only\nwhen it works.", size: 52 }] },
     { id: "d3", ...SEND, color: "#A93A16", read: false }, { id: "d4", ...SEND, color: "#BE4620", read: false },
     { id: "name", word: "Mailinfra.co", size: 72, wy: -262, color: ORANGE, ink: CREAM },
   ],
@@ -35,7 +35,7 @@ export const film: Film = {
     ...["h1", "h2", "h3", "h4"].map((card, i) => ({ card, at: T.draw + 19 + i, len: 12, to: { y: 2500 }, curve: "leave" as const })),
     ...flip("main", { at: T.turnUp, len: 14 }),
     // held up, for everybody to see
-    { card: "main", at: T.rarest, len: 40, to: { h: 860, rot: -3, y: Y + 170 }, curve: "hand" },
+    { card: "main", at: T.rarest, len: 40, to: { h: 640, rot: -3, y: Y + 170 }, curve: "hand" },
     // played, and played, and played
     ...play("main", { at: T.play, to: { x: X, y: Y, rot: 2 }, db: -15, up: 900 }), ...wear("main", { at: T.play, to: 0.24 }),
     ...take("main", { at: T.play + 6, to: HOLD }),
@@ -43,7 +43,7 @@ export const film: Film = {
     ...take("main", { at: T.over + 4, to: HOLD, len: 7 }),
     ...play("main", { at: T.over2, to: { x: X, y: Y, rot: 4 }, db: -13, len: 9 }), ...wear("main", { at: T.over2, to: 0.72 }),
     ...take("main", { at: T.over2 + 4, to: HOLD }),
-    ...play("main", { at: T.burned, to: { x: X + 8, y: Y + 20, rot: -9 }, db: -12, len: 13, up: 800 }), ...wear("main", { at: T.burned, to: 1 }),
+    ...play("main", { at: T.burned, to: { x: X + 8, y: 870, rot: -9, s: 1.5 }, db: -12, len: 13, up: 800 }), ...wear("main", { at: T.burned, to: 1 }),
     ...flip("main", { at: T.turn, len: 18, axis: 90 }),
     { card: "main", at: T.turn + 6, len: 0, to: { wy: 40 } },
     ...toss("main", { at: T.off, x: -700, y: 1500, spin: -50, len: 15 }),
@@ -54,26 +54,24 @@ export const film: Film = {
     ...flip("s3", { at: T.bad, len: 13 }),
     ...toss("s3", { at: T.easy, x: 1700, y: 500, spin: 40, top: true }),
     ...deal("s7", { at: T.easy + 9, from: [1300, 2400], to: () => ({ ...places(3, 6, look) }) }),
-    ...gather(["s1", "s2", "s7", "s4", "s5", "s6"], { at: T.close, each: 1, len: 16, to: (i) => ({ x: X, y: POCKET, rot: 0, s: WIDE, lv: i * 0.5 }) }),
+    ...gather(["s1", "s2", "s7", "s4", "s5", "s6"], { at: T.close, each: 1, len: 16, to: () => ({ x: X, y: POCKET, rot: 0, s: WIDE, lv: 0 }) }),
     // the pile is a pocket now: the rare one looks out, is put back and stays
     { card: "rare", at: T.rare, len: 15, to: { y: 655 }, curve: "glide", hit: "slide", db: -23 },
     { card: "rare", at: T.binder, len: 9, to: { y: HOME }, curve: "fall", hit: "tap", db: -15 },
     // the other one is drawn as the first was
-    ...pull("reply", { at: T.draw2, side: 270, far: 1120, len: 30, to: { x: X, y: 1040, s: 1.86, lv: 4 } }),
+    ...pull("reply", { at: T.draw2, side: 270, far: 1120, len: 30, to: { x: X, y: 1040, s: 1.86, h: 46 } }),
     ...flip("reply", { at: T.reply, len: 14, dir: -1 }),
     ...grow("reply", { at: T.ground, len: 18, word: { fs: 300, wy: -395 } }),
-    // a deck is built, the rare one first and so at the very bottom; the name comes last
-    ...deal(["last", "free", "pay", "d3", "d4", "name"], { at: T.build, each: 7, len: 15, from: [300, 3000], spin: 14, to: (i) => ({ x: X + [0, -9, 8, -6, 7, 0][i]!, y: LOW + [0, 4, -5, 6, -3, 0][i]!, rot: [0, -1.4, 1.2, -1, 1.5, 0][i]!, s: END, lv: 0 }) }),
-    // the last one lands and all are straight, at once
-    ...["last", "free", "pay", "d3", "d4"].map((card, i) => ({ card, at: T.name + 7, len: 5, to: { x: X, y: LOW, rot: 0 }, curve: "soft" as const, hit: i ? false as const : "tap", db: -14 })),
-    { card: "last", at: HID, len: 0, to: { wy: -311 } },
-    { card: "free", at: HID, len: 0, to: { wy: -288 } }, { card: "pay", at: HID, len: 0, to: { wy: -298 } },
-    { card: "free", at: T.free, len: 15, to: { y: LOW - 440 }, hit: "slide", db: -22 },
-    { card: "pay", at: T.pay, len: 13, to: { y: LOW - 200 }, hit: "slide", db: -22 },
-    // once more, but it has understood
-    { card: "last", at: T.pay + 20, len: 0, to: { y: LOW - 440 } },
-    { card: "last", at: T.peek, len: 11, to: { y: LOW - 614 }, hit: "slide", db: -24 },
-    { card: "last", at: T.home, len: 20, to: { y: LOW - 440 }, curve: "glide", hit: "slide", db: -27 },
+    // all over the place, over the answer too; then, on the word, one deck
+    ...deal(["last", "free", "pay", "d3", "d4", "name"], { at: T.build, each: 4, len: 15, from: [300, 3000], spin: 20, to: (i) => ({ x: LOOSE[i]![0], y: LOOSE[i]![1], rot: LOOSE[i]![2], s: 1.22, lv: i * 0.4 }) }),
+    ...["last", "free", "pay", "d3", "d4", "name"].map((card, i) => ({ card, at: T.snap, len: 11, to: { x: X, y: LOW, rot: 0, s: END, lv: 0 }, curve: "glide" as const, hit: i ? false as const : "tap", db: -12 })),
+    { card: "last", at: HID, len: 0, to: { wy: -299 } }, { card: "free", at: HID, len: 0, to: { wy: -300 } }, { card: "pay", at: HID, len: 0, to: { wy: -286 } },
+    { card: "free", at: T.free, len: 15, to: { y: LOW - 490 }, hit: "slide", db: -22 },
+    { card: "pay", at: T.pay, len: 13, to: { y: LOW - 270 }, hit: "slide", db: -22 },
+    // once more. It has understood
+    { card: "last", at: T.pay + 20, len: 0, to: { y: LOW - 490 } },
+    { card: "last", at: T.peek, len: 11, to: { y: LOW - 682 }, hit: "slide", db: -24 },
+    { card: "last", at: T.home, len: 21, to: { y: LOW - 490 }, curve: "glide", hit: "slide", db: -27 },
   ],
   texts: [
     { say: "Cold\nemail.", x: X, y: Y, size: 186, at: T.play, out: T.over, color: CREAM },
