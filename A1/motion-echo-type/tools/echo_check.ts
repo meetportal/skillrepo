@@ -1,7 +1,7 @@
 // bun ../tools/echo_check.ts src/v4/reel<NN>/film.ts      from studio/. Checks names, values, strobing, accent and reading; writes reels/<id>/film.json for the other tools.
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { coats, colour, faceOf, Film, missing, numbers, NUMS, picks, Row, rowsOf, Stack, view } from "../studio/src/v4/kits/echo-type/index";
+import { blocksOf, coats, colour, faceOf, Film, missing, numbers, NUMS, picks, Row, rowsOf, Stack, viewOf } from "../studio/src/v4/kits/echo-type/index";
 
 const file = process.argv[2];
 if (!file) { console.error("usage: bun ../tools/echo_check.ts src/v4/reel<NN>/film.ts"); process.exit(1); }
@@ -14,10 +14,10 @@ const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((
 // 1. names and values
 const CURVE = ["even", "glide", "soft", "hand", "fall", "cut"], W = (s: string) => new Set(s.split(" "));
 const KEYS = {
-  film: W("id frames look grounds stacks camera rest_from bed sounds fx_db bed_db"), look: W("ground ink accent face track"),
-  stack: W("id say face track align x y size width justify rows step dir squeeze drift taper rot lag fade run gate path lean across ink outline edge front at out keys change odd read last"),
+  film: W("id frames look grounds stacks blocks camera rest_from bed sounds fx_db bed_db"), look: W("ground ink accent face track"),
+  stack: W("id say face track align x y size width justify rows step dir squeeze drift taper rot lag fade run gate path lean across ink outline edge front lie awake hold behind fixed at out keys change odd read last"),
   key: new Set([...NUMS, "at", "len", "curve"]), change: W("at say how len each from row ink"), odd: W("row col at len curve each x y rot s high ink hide still outline"),
-  gate: W("y reach flat side past"), across: W("gap shift alternate"), ground: W("at ground ink accent from len curve"), camera: W("at v len curve"), sound: W("f s note db len to pan times each decay notes room"), bed: W("from to chord db fade fall bright"),
+  gate: W("y reach flat side past"), across: W("gap shift alternate"), ground: W("at ground ink accent from len curve"), camera: W("at v len curve"), block: W("id ink x0 y0 x1 y1 at out keys"), edges: W("at len curve x0 y0 x1 y1"), sound: W("f s note db len to pan times each decay notes room"), bed: W("from to chord db fade fall bright"),
 } as Record<string, Set<string>>;
 const WHERE: Record<string, string> = { text: "say", word: "say", color: "ink", colour: "ink", count: "rows", scale: "s", gap: "step (1.25 leaves a quarter of a capital between rows)", angle: "rot", rotate: "rot", delay: "lag, or each", stagger: "each", speed: "run with a key and curve even", offset: "drift" };
 const known = (o: object | undefined, kind: string, label: string) => { for (const k of Object.keys(o ?? {})) if (!KEYS[kind]!.has(k)) fault.push(`${label}: "${k}" is not a key of a ${kind}.${WHERE[k] ? ` Did you mean ${WHERE[k]}?` : ""} Keys: ${[...KEYS[kind]!].join(" ")}`); };
@@ -41,6 +41,9 @@ for (const s of film.stacks) {
   if (s.fade !== undefined && (s.fade < 0 || s.fade >= 1)) fault.push(`${l}: fade is a share from row to row, 0 to 0.5`);
   if (s.outline !== undefined && s.outline < 3) fault.push(`${l}: outline ${s.outline} px flickers and is lost on a phone; 3 at least`);
   if ((s.out ?? film.frames) <= (s.at ?? 0)) fault.push(`${l}: goes (${s.out}) before it comes (${s.at})`);
+  if (s.keys?.some((k) => k.awake !== undefined) && (!s.lie || s.awake === undefined)) fault.push(`${l}: "awake" in keys needs lie: [0.1, 16] and a start, awake: 0, on the stack`);
+  if (s.lie && (!Array.isArray(s.lie) || s.lie.length !== 2)) fault.push(`${l}: lie is [share of the height, px of air], for example lie: [0.1, 16]`);
+  if (s.hold && !["first", "last"].includes(s.hold)) fault.push(`${l}: hold "${s.hold}" does not exist. Use first, last`);
   if (s.gate) { known(s.gate, "gate", l + ", gate"); numb(s.gate, ["y", "reach", "flat"], l + ", gate"); if (s.gate.y === undefined) fault.push(`${l}: gate needs y, the line on which rows are pressed flat`); }
   if (!s.gate && s.keys?.some((k) => k.gateY !== undefined || k.flat !== undefined || k.reach !== undefined)) fault.push(`${l}: gateY, reach and flat in keys need a gate: { y } on the stack`);
   if (s.keys?.some((k) => k.go !== undefined) && !s.path) fault.push(`${l}: "go" needs a path: [[x, y], ...]`);
@@ -53,6 +56,7 @@ for (const s of film.stacks) {
   const face = s.face ?? film.look.face;
   try { faceOf(face); for (const w of [s.say, ...(s.change ?? []).map((c) => c.say)]) { const no = missing(w, face); if (no.length) fault.push(`${l}: face "${face}" has no ${no.join(" ")}`); if (/\d/.test(w)) fault.push(`${l}: digits in "${w}"; write the number as a word`); } for (const c of [s.ink, ...(s.odd ?? []).map((o) => o.ink), ...(s.change ?? []).map((o) => o.ink)]) if (c) colour(film.look, c); } catch (e) { fault.push((e as Error).message); }
 }
+for (const b of film.blocks ?? []) { known(b, "block", `block "${b.id}"`); numb(b, ["x0", "y0", "x1", "y1", "at", "out"], `block "${b.id}"`); try { colour(film.look, b.ink); } catch (e) { fault.push((e as Error).message); } for (const k of b.keys ?? []) { known(k, "edges", `block "${b.id}", key at ${k.at}`); curve(k, `block "${b.id}", a key`); } }
 for (const g of film.grounds ?? []) { known(g, "ground", `ground at ${g.at}`); curve(g, "a ground"); }
 for (const k of film.camera ?? []) { known(k, "camera", `camera at ${k.at}`); curve(k, "a camera key"); if (!Array.isArray(k.v) || k.v.length !== 3) fault.push(`camera at ${k.at}: v: [x, y, zoom]`); }
 const HITS = W("tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat dot lift swish sheet crease land pat stamp tear ink");
@@ -67,11 +71,11 @@ const say1 = (list: string[], key: string, text: string) => { if (!told.has(key)
 const held = new Map<string, number>(), count = (k: string) => { const n = (held.get(k) ?? 0) + 1; held.set(k, n); return n; };
 const readRows = (s: Stack) => s.read === false ? [] : s.read === undefined ? null : [s.read].flat();
 for (let f = 0; f < film.frames; f++) {
-  const [cx, cy, z] = view(film, f), { on, over } = coats(film, f), seenTexts = new Set<string>();
+  const { on, over } = coats(film, f), fields = blocksOf(film, f), seenTexts = new Set<string>(); let [cx, cy, z] = [540, 960, 1];
   const scr = (b: Row["box"]) => [540 + (b[0] - cx) * z, 960 + (b[1] - cy) * z, 540 + (b[2] - cx) * z, 960 + (b[3] - cy) * z].map(Math.round);
   const accents = new Set<string>(), full: { id: string; say: string; box: number[] }[] = [];
   for (const s of film.stacks) {
-    const rows = rowsOf(film, s, f), want = readRows(s), whole = rows.filter((r) => r.open > 0.95);
+    [cx, cy, z] = viewOf(film, s, f); const rows = rowsOf(film, s, f), want = readRows(s), whole = rows.filter((r) => r.open > 0.95);
     for (const r of rows) {
       if (r.ink === "accent" && r.h * r.sy * z > 30 && scr(r.box)[3]! > 0 && scr(r.box)[1]! < 1920) accents.add(`${s.id} row ${r.row}`);
       if (r.outline && Math.min(r.outline, r.h * r.sy * 0.16) * z < 2.4 && whole.includes(r) && s.outline) say1(note, s.id + "thin", `stack "${s.id}", frame ${f}: outline rows are under 3 px where they are squeezed; use fewer rows, less squeeze or solid rows`);
@@ -88,9 +92,10 @@ for (let f = 0; f < film.frames; f++) {
       if (want ? !want.includes(r.row) : !(r.row === 0 || mark)) continue;
       const box = scr(r.box), size = Math.round(r.h * z), key = `${s.id}|${r.row}|${r.col}|${r.o.say}`, t = runs.get(key);
       const clear = r.open > 0.9 && r.sy > 0.55 && box[0]! >= 0 && box[2]! <= 1080 && box[1]! >= 0 && box[3]! <= 1920;
+      if (s.behind && fields.some((b) => b.x0 < box[2]! && b.x1 > box[0]! && b.y0 < box[3]! && b.y1 > box[1]!)) continue;
       const slow = !t || Math.hypot(box[0]! - (t as never as { now: number[] }).now[0]!, box[1]! - (t as never as { now: number[] }).now[1]!) < 16;
       if (clear && slow) { seenTexts.add(key); full.push({ id: s.id, say: r.o.say, box }); const free = (q: number[]) => Math.min(q[0]! - 70, 1010 - q[2]!, q[1]! - 270, 1300 - q[3]!); if (t) { t.out = f + 1; t.size = Math.max(t.size, size); if (free(box) > Math.min(0, free(t.box))) t.box = box; (t as never as { now: number[] }).now = box; } else { const n: Text = { say: r.o.say, in: f, out: f + 1, box, size, ...(s.last !== undefined ? { last: s.last } : {}) }; (n as never as { now: number[] }).now = box; runs.set(key, n); }
-        const look = over && (box[1]! + box[3]!) / 2 > over.y0 && (box[1]! + box[3]!) / 2 < over.y1 ? over.look : on, c = ratio(colour(look, r.ink, r.fade), look.ground); if (c < 2.9) say1(fault, key + "contrast", `"${r.o.say}" (stack "${s.id}") at ${f}: contrast ${c.toFixed(1)} against the ground, needs 3`); }
+        const look = over && (box[1]! + box[3]!) / 2 > over.y0 && (box[1]! + box[3]!) / 2 < over.y1 ? over.look : on, under = s.behind ? undefined : [...fields].reverse().find((b) => b.x0 <= (box[0]! + box[2]!) / 2 && b.x1 >= (box[0]! + box[2]!) / 2 && b.y0 <= (box[1]! + box[3]!) / 2 && b.y1 >= (box[1]! + box[3]!) / 2), c = ratio(colour(look, r.ink, r.fade), under ? colour(look, under.ink) : look.ground); if (c < 2.9) say1(fault, key + "contrast", `"${r.o.say}" (stack "${s.id}") at ${f}: contrast ${c.toFixed(1)} against the ground, needs 3`); }
     }
   }
   if (accents.size > 1) say1(note, "accent", `frame ${f}: the accent is on ${accents.size} rows at once (${[...accents].slice(0, 4).join(", ")}); it belongs to the one odd row`);

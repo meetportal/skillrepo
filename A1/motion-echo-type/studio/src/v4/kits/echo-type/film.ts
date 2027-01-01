@@ -4,8 +4,8 @@ import { FaceName, Outline, outline } from "./faces";
 export type Ink = string; // "ink", "accent", "ground" or "#16264F"
 export type Look = { ground: string; ink: string; accent: string; face: FaceName; track?: number };
 /** Every number a stack can move. */
-export type Nums = { x: number; y: number; size: number; rows: number; step: number; squeeze: number; drift: number; taper: number; rot: number; lag: number; fade: number; go: number; run: number; gateY: number; reach: number; flat: number };
-export const NUMS = ["x", "y", "size", "rows", "step", "squeeze", "drift", "taper", "rot", "lag", "fade", "go", "run", "gateY", "reach", "flat"] as const;
+export type Nums = { x: number; y: number; size: number; rows: number; step: number; squeeze: number; drift: number; taper: number; rot: number; lag: number; fade: number; go: number; run: number; gateY: number; reach: number; flat: number; awake: number };
+export const NUMS = ["x", "y", "size", "rows", "step", "squeeze", "drift", "taper", "rot", "lag", "fade", "go", "run", "gateY", "reach", "flat", "awake"] as const;
 export type Key = Partial<Nums> & { at: number; len?: number; curve?: Curve };
 export type Pick = number | number[] | "all" | { not: number | number[] };
 export type Change = { at: number; say: string; how?: "blind" | "cut" | "push"; len?: number; each?: number; from?: number; row?: Pick; ink?: Ink };
@@ -17,17 +17,25 @@ export type Stack = {
   gate?: { y: number; reach?: number; flat?: number; side?: "below" | "above"; past?: "hide" | "free" };
   path?: [number, number][]; lean?: boolean;
   across?: { gap?: number; shift?: number; alternate?: boolean };
+  /** Rows that wait lie flat: `lie` [share of their height, px of air between lying rows]. Key `awake`: how many rows, from row 0 on, stand upright. */
+  lie?: [number, number]; awake?: number;
+  /** "last": y is the place of the last row, so a stack grows away from its foot. */
+  hold?: "first" | "last";
+  /** behind: drawn under the blocks. fixed: stays on the screen when the camera moves. */
+  behind?: boolean; fixed?: boolean;
   ink?: Ink; outline?: number; edge?: number; front?: "first" | "last";
   at?: number; out?: number; keys?: Key[]; change?: Change[]; odd?: Odd[];
   read?: number | number[] | false; last?: number;
 };
+/** A flat field with exact edges on the screen: a door, a shutter, a floor out of which rows come (stacks with behind: true). Edges are keyed. */
+export type Block = { id: string; ink: Ink; x0?: number; y0?: number; x1?: number; y1?: number; at?: number; out?: number; keys?: { at: number; len?: number; curve?: Curve; x0?: number; y0?: number; x1?: number; y1?: number }[] };
 export type Ground = { at: number; ground: string; ink?: string; accent?: string; from?: number; len?: number; curve?: Curve };
 export type Sound = { f: number; s: string; note?: string; db?: number; len?: number; to?: string; pan?: number; times?: number; each?: number; decay?: number; notes?: string[] };
-export type Film = { id: string; frames: number; look: Look; grounds?: Ground[]; stacks: Stack[]; camera?: { at: number; v: [number, number, number]; len?: number; curve?: Curve }[]; rest_from: number; bed?: { from: number; to: number; chord: string[]; db?: number; fade?: number; fall?: number; bright?: number }[]; sounds?: Sound[]; fx_db?: number; bed_db?: number };
+export type Film = { id: string; frames: number; look: Look; grounds?: Ground[]; stacks: Stack[]; blocks?: Block[]; camera?: { at: number; v: [number, number, number]; len?: number; curve?: Curve }[]; rest_from: number; bed?: { from: number; to: number; chord: string[]; db?: number; fade?: number; fall?: number; bright?: number }[]; sounds?: Sound[]; fx_db?: number; bed_db?: number };
 /** One drawn word. x, y: middle of its letters (half a capital up from the base line). sy: height against its natural height. */
 export type Row = { stack: string; row: number; col: number; o: Outline; x: number; y: number; h: number; sy: number; rot: number; ink: Ink; fade: number; outline: number; edge: number; clip?: [number, number, number, number]; open: number; box: [number, number, number, number] };
 
-export const DEFAULT: Omit<Nums, "x" | "y" | "size"> = { rows: 1, step: 1.25, squeeze: 1, drift: 0, taper: 1, rot: 0, lag: 0, fade: 0, go: 0, run: 0, gateY: 0, reach: 300, flat: 1 };
+export const DEFAULT: Omit<Nums, "x" | "y" | "size"> = { rows: 1, step: 1.25, squeeze: 1, drift: 0, taper: 1, rot: 0, lag: 0, fade: 0, go: 0, run: 0, gateY: 0, reach: 300, flat: 1, awake: 999 };
 const LENS: Record<string, number> = { even: 20, glide: 22, soft: 14, hand: 24, fall: 14, cut: 1 };
 const run = (f: number, k: { at: number; len?: number; curve?: Curve }, d: Curve = "soft") => { const c = k.curve ?? d; return CURVES[c](f, k.at, k.len ?? LENS[c]); };
 const faceFor = (film: Film, s: Stack) => s.face ?? film.look.face, trackFor = (film: Film, s: Stack) => s.track ?? film.look.track ?? 0;
@@ -48,19 +56,26 @@ const along = (pts: [number, number][], t: number) => {
 /** Distance from the gate before and after the squash: near the gate everything is pressed to `flat` of its height. */
 const press = (d: number, reach: number, flat: number) => Math.sign(d) * (Math.abs(d) - reach * (1 - flat) * (1 - Math.exp(-Math.abs(d) / reach)));
 
+/** 1 for a row that stands, lie[0] for one that waits. */
+const upright = (s: Stack, v: Nums, i: number) => (s.lie ? mix(s.lie[0], 1, clamp(v.awake - i)) : 1);
+const air = (s: Stack, v: Nums, i: number) => (s.lie && i ? s.lie[1] * (1 - clamp(v.awake - i)) * clamp(v.rows - i) : 0);
+/** Where a row stands on one that lies, its tail (g, p, y) needs more of the step than its head. */
+const seat = (s: Stack) => (s.lie ? 0.72 : 0.5);
+const footOf = (s: Stack, v: Nums, count: number) => { let off = 0, was = 0; for (let i = 0; i < count; i++) { const h = v.size * v.squeeze ** i * v.taper ** i * clamp(v.rows - i) * upright(s, v, i); if (i) off += v.step * (was * seat(s) + h * (1 - seat(s))) + air(s, v, i); was = h; } return off; };
+
 export const rowsOf = (film: Film, s: Stack, f: number): Row[] => {
   if (f < (s.at ?? 0) || f >= (s.out ?? film.frames)) return [];
   const face = faceFor(film, s), track = trackFor(film, s), now = numbers(film, s, f), both = s.dir === "both", up = s.dir === "up";
   const count = Math.ceil(now.rows - 1e-6), out: Row[] = [], side = new Map<number, { off: number; h: number }>();
-  const odds = [...(s.odd ?? [])].sort((a, b) => a.at - b.at), changes = [...(s.change ?? [])].sort((a, b) => a.at - b.at);
+  const foot = s.hold === "last" ? footOf(s, now, count) : 0, odds = [...(s.odd ?? [])].sort((a, b) => a.at - b.at), changes = [...(s.change ?? [])].sort((a, b) => a.at - b.at);
   for (let i = 0; i < count; i++) {
     const k = both ? Math.ceil(i / 2) : i, sign = both ? (i % 2 ? -1 : 1) : up ? -1 : 1, open = clamp(now.rows - i);
     const mine = odds.filter((q) => picks(q.row, i)), late = (q: Odd) => q.at + (q.each ?? 0) * (Array.isArray(q.row) ? q.row.indexOf(i) : k);
     const stop = mine.filter((q) => q.still && f > late(q)).pop(), frame = stop ? late(stop) : f, here = stop ? numbers(film, s, frame) : now, p = here.lag ? numbers(film, s, frame - k * here.lag) : here;
     // place in the stack: pitch is always `step` times the height of the two neighbours, so gaps stay in proportion
-    const h = p.size * here.squeeze ** k * here.taper ** k * open, before = side.get(sign) ?? side.get(0), off = i === 0 ? 0 : before!.off + (sign * here.step * (before!.h + h)) / 2;
+    const h = p.size * here.squeeze ** k * here.taper ** k * open * upright(s, here, i), before = side.get(sign) ?? side.get(0), off = i === 0 ? 0 : before!.off + sign * here.step * (before!.h * seat(s) + h * (1 - seat(s))) + sign * air(s, here, i);
     if (i === 0) side.set(0, { off, h }); else side.set(sign, { off, h });
-    const zoom = here.taper ** k; let { x, y } = p, a = 0;
+    const zoom = here.taper ** k; let { x, y } = p, a = 0; y -= sign * foot;
     if (s.path) { const w = along(s.path, p.go); x = w.x; y = w.y; a = s.lean ? w.a : 0; }
     const th = ((p.rot + a) * Math.PI) / 180, dx = here.drift * k; x += dx * Math.cos(th) - off * Math.sin(th); y += dx * Math.sin(th) + off * Math.cos(th);
     // what the row says: the change runs through the rows as a wave
@@ -90,6 +105,8 @@ export const rowsOf = (film: Film, s: Stack, f: number): Row[] => {
   }
   return s.front === "last" ? out : out.reverse();
 };
+export const blocksOf = (film: Film, f: number) => (film.blocks ?? []).filter((b) => f >= (b.at ?? 0) && f < (b.out ?? film.frames)).map((b) => { const v = { x0: b.x0 ?? 0, y0: b.y0 ?? 0, x1: b.x1 ?? 1080, y1: b.y1 ?? 1920 }; for (const k of [...(b.keys ?? [])].sort((a, c) => a.at - c.at)) if (f >= k.at) { const t = run(f, k, "glide"); for (const n of ["x0", "y0", "x1", "y1"] as const) if (k[n] !== undefined) v[n] = mix(v[n], k[n]!, t); } return { id: b.id, ink: b.ink, ...v }; }).filter((b) => b.x1 - b.x0 > 0.5 && b.y1 - b.y0 > 0.5);
+export const viewOf = (film: Film, s: Stack, f: number): [number, number, number] => (s.fixed ? [540, 960, 1] : view(film, f));
 export const view = (film: Film, f: number): [number, number, number] => { let v: [number, number, number] = [540, 960, 1]; for (const k of film.camera ?? []) { if (f < k.at) continue; if (!k.len && !k.curve) { v = k.v; continue; } const t = run(f, k, "glide"); v = [mix(v[0], k.v[0], t), mix(v[1], k.v[1], t), v[2] * (k.v[2] / v[2]) ** t]; } return v; };
 /** Colours at frame f: the ground that stands, and the one that is just opening over it. */
 export const coats = (film: Film, f: number) => { let on: Look = film.look, over: { look: Look; y0: number; y1: number } | null = null; for (const g of [...(film.grounds ?? [])].sort((a, b) => a.at - b.at)) { if (f < g.at) continue; if (over) on = over.look; over = null; const look = { ...on, ground: g.ground, ink: g.ink ?? on.ink, accent: g.accent ?? on.accent }; const t = g.from === undefined ? 1 : run(f, g, "glide"); if (t >= 1) on = look; else over = { look, y0: g.from! * (1 - t), y1: g.from! + (1920 - g.from!) * t }; } return { on, over }; };

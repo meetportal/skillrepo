@@ -1,7 +1,7 @@
 import { FC, ReactNode } from "react";
 import { AbsoluteFill } from "remotion";
 import { pathOf } from "./faces";
-import { coats, colour, Film, Look, Row, rowsOf, view } from "./film";
+import { blocksOf, coats, colour, Film, Look, Row, rowsOf, Stack, viewOf } from "./film";
 
 export * from "./ease"; export * from "./faces"; export * from "./film";
 
@@ -15,9 +15,14 @@ const Word: FC<{ r: Row; look: Look; id: string }> = ({ r, look, id }) => {
 };
 /** All stacks, or some of them, on a transparent ground. */
 export const Echo: FC<{ film: Film; f: number; look?: Look; only?: string[]; without?: string[]; name?: string }> = ({ film, f, look = coats(film, f).on, only, without, name = "e" }) => {
-  const [cx, cy, z] = view(film, f), list = film.stacks.filter((s) => (!only || only.includes(s.id)) && !without?.includes(s.id)).flatMap((s) => rowsOf(film, s, f));
-  const seen = list.filter((r) => { const x0 = 540 + (r.box[0] - cx) * z, x1 = 540 + (r.box[2] - cx) * z, y0 = 960 + (r.box[1] - cy) * z, y1 = 960 + (r.box[3] - cy) * z; return x1 > -20 && x0 < 1100 && y1 > -20 && y0 < 1940; });
-  return <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", inset: 0 }}><g transform={`translate(540 960) scale(${z}) translate(${-cx} ${-cy})`}>{seen.map((r, i) => <Word key={i} r={r} look={look} id={`${name}${i}`} />)}</g></svg>;
+  const list = film.stacks.filter((s) => (!only || only.includes(s.id)) && !without?.includes(s.id));
+  const draw = (s: Stack) => {
+    const [cx, cy, z] = viewOf(film, s, f), seen = rowsOf(film, s, f).filter((r) => { const x0 = 540 + (r.box[0] - cx) * z, x1 = 540 + (r.box[2] - cx) * z, y0 = 960 + (r.box[1] - cy) * z, y1 = 960 + (r.box[3] - cy) * z; return x1 > -20 && x0 < 1100 && y1 > -20 && y0 < 1940; });
+    return <g key={s.id} transform={`translate(540 960) scale(${z}) translate(${-cx} ${-cy})`}>{seen.map((r, i) => <Word key={i} r={r} look={look} id={`${name}${s.id}${i}`} />)}</g>;
+  };
+  return <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>{list.filter((s) => s.behind).map(draw)}
+    {!only && blocksOf(film, f).map((b) => <rect key={b.id} x={b.x0} y={b.y0} width={b.x1 - b.x0} height={b.y1 - b.y0} fill={colour(look, b.ink)} />)}
+    {list.filter((s) => !s.behind).map(draw)}</svg>;
 };
 export const EchoFilm: FC<{ film: Film; f: number; children?: ReactNode }> = ({ film, f, children }) => {
   const { on, over } = coats(film, f);
