@@ -91,7 +91,7 @@ Use each once, the ones from "One tile walks out" on only once in a film and as 
 | Letters only, on arcs | light, a thought | 24 to 40 | `look.tile: "none"`, `spell` with `way: "arc", gap: 0, len: 30` |
 | Left alone | nobody answers | 46 | camera back to 0.66 round one small row |
 | Missing tile comes home | late, but here | 18 | `turn` to "_EAF_", blank ones `out`, then `spell: "LEAF", curve: "hit"` |
-| One tile walks out to another place | this changes everything | 24, then 30 | two `move` by one cell, then `move` to a cell far away while the camera goes with it; `fields` gives the place its ground |
+| One tile walks out to another place | this changes everything | 8, then 30 | `move` by one cell, then `move` to a cell far away while the camera goes with it; `fields` gives the place its ground |
 | The others follow and run up against it | now it is complete | 20 | `move: ["H2", "E2", "R", "E3"], to: [-8, 2], curve: "hit"` |
 | Walks round a corner | nearly there | 15 | `move: "T", path: [[-0.35, 1], [-0.35, 2], [0, 2]], curve: "hit"` |
 | Block turns over | it was the name | 30 | one `turn` a row, 5 frames apart, `into: "MAIL"`, `into: ".CO__"` |
@@ -212,6 +212,6 @@ Parts for own scenes: `<TilesFilm film={film} f={f}>` draws all, its children li
 
 ## Other subjects
 
-- **A bakery that opens early, "EARLY".** Straw, cream, brown. EARLY: the E and Y leave, L goes to the end, REAL needs the E back: "REAL". Plain line: "bread, before seven". E and Y lie in the waste until the end and come back: EARLY.
+- **A bakery that opens early, "EARLY".** Straw, cream, brown. EARLY stands. The Y drops out, the R jumps to the front: REAL. Plain line: "bread, before seven". The Y lies in the waste until the last second and comes home: R back, Y at the end, EARLY.
 - **A hearing aid maker, "LISTEN".** Slate blue, white, one coral. SILENT stands. Nothing for forty frames. The same six tiles, slowly, one after the other: LISTEN. Plain line: the name. Everybody knows the pair; the rest of forty frames is the idea.
-- **A bicycle repair shop, "BRAKE".** Clay, bone, green. BREAK: the last three change places: BRAKE. K is knocked twice and holds. "We fix the small difference."
+- **A bicycle repair shop, "BRAKE".** Clay, bone, green. BREAK: the E hops over A and K to the end: BRAKE. It is knocked twice and holds. "We fix the small difference."
