@@ -15,7 +15,7 @@ export const film: Film = {
     step: { show: "oh", x: 540, y: 760, d: 1.5 },
     through: { show: "from", x: 540, y: 810, d: 7.2 },
     line: { show: "from", x: 540, y: 810, d: 4.7 }, close: { show: "from", x: 540, y: 810, d: 4.15 },
-    apart: { show: "from", x: 860, y: 470, d: 7.6 }, apart2: { show: "from", x: 905, y: 462, d: 7.9 },
+    apart: { show: "from", x: 860, y: 470, d: 7.6 }, apart2: { show: "from", x: 870, y: 468, d: 7.72 },
     brand: { z: 1 }, whole: { z: 0.87 },
   },
   things: [
@@ -26,7 +26,7 @@ export const film: Film = {
     { id: "ask", text: "The ask", seen: "chart", x: 540, y: 780, size: 102, z: 4.2, track: -4, in: 24, gather: 30, out: T.why + 12, scatter: 14 },
     { id: "from", text: "From\nyour main\ndomain", seen: "chart", x: 540, y: 1130, size: 88, z: 9, lead: 1, track: -4, ink: "accent", out: T.now + 10, scatter: 16 },
     { id: "good", text: "good.", seen: "chart", x: 1000, y: 1000, size: 320, z: 0.9, align: "r", track: -10, in: T.good - 16, gather: 14, out: T.ask + 6 },
-    { id: "perfect", text: "perfect.", seen: "ask", x: 540, y: 880, size: 232, z: 2.7, track: -7, in: T.perfect - 16, gather: 14, out: T.why + 14, scatter: 12 },
+    { id: "perfect", text: "perfect.", seen: "ask", x: 540, y: 906, size: 232, z: 2.7, track: -7, in: T.perfect - 16, gather: 14, out: T.why + 14, scatter: 12 },
     { id: "nobody", text: "nobody\nreplying?", seen: "why", x: 76, y: 650, size: 212, z: 1.3, align: "l", lead: 0.98, track: -7, in: T.why - 2, gather: 20, out: T.oh + 2, scatter: 14, last: 240 },
     { id: "oh", text: "Oh.", seen: "through", x: 1017, y: 1210, size: 1120, z: 0.75, in: T.oh - 9, gather: 11, out: T.sent },
     // apart: the camera steps away from the red one
