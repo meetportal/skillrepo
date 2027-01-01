@@ -16,8 +16,8 @@ const N = film.frames;
 const KNOWN: Record<string, string[]> = {
   film: "id frames face palette ground boards runs words camera rest_from scale tile_db roll_db bed sounds fx_db bed_db".split(" "),
   board: "id cols rows size x y ink paper bed width tiles does from until".split(" "),
-  act: "do at len step order from ease tuck bed sound cells by block seed goal rest loose to axis lean tries beats".split(" "),
-  run: "id board from at speed r fill start go trail tail count every long until turns sound".split(" "),
+  act: "do at len step order from ease tuck bed sound cells by block seed goal rest loose to axis lean tries hold beats".split(" "),
+  run: "id board from at speed r fill start go trail trailFrom tail count every long until turns sound".split(" "),
   words: "text board cell size fill at out in len outLen outBy align valign dx dy pad plate stuck lies wght track pairs face set last".split(" "),
   camera: "at v len curve".split(" "),
 };
@@ -107,7 +107,7 @@ for (const w of film.words ?? []) {
     lives(film, bb.id).forEach((row, r) => row.forEach((l, c) => {
       const p = pose(l, c, r, S, mid), X0 = bb.x + c * S, Y0 = bb.y + r * S;
       if (p.hidden || p.tile.kind === "flat" || p.tile.kind === "solid" || p.tile.lid) return;
-      const arms = ports(p.tile).length ? ports(p.tile).map((d) => d === 0 ? [S / 2 - hw, 0, S / 2 + hw, S / 2] : d === 1 ? [S / 2, S / 2 - hw, S, S / 2 + hw] : d === 2 ? [S / 2 - hw, S / 2, S / 2 + hw, S] : [0, S / 2 - hw, S / 2, S / 2 + hw]) : [[0, 0, S, S]];
+      const arms = ports(p.tile).length ? ports(p.tile).map((d) => d === 0 ? [S / 2 - hw, 0, S / 2 + hw, S / 2] : d === 1 ? [S / 2, S / 2 - hw, S, S / 2 + hw] : d === 2 ? [S / 2 - hw, S / 2, S / 2 + hw, S] : [0, S / 2 - hw, S / 2, S / 2 + hw]) : p.tile.kind === "stop" || p.tile.kind === "dot" ? [[S / 2 - hw * 1.2, S / 2 - hw * 1.4, S / 2 + hw * 1.2, S / 2 + hw * 1.2]] : [[0, 0, S, S]];
       if (arms.some((a) => X0 + a[0]! - gap < s.box[2] && X0 + a[2]! + gap > s.box[0] && Y0 + a[1]! - gap < s.box[3] && Y0 + a[3]! + gap > s.box[1])) hit.push(`${c},${r}`);
     }));
     if (hit.length) faults.push(`"${w.text}" lies on the mark of tile ${hit.slice(0, 5).join(" ")} (board "${bb.id}") at ${mid}: move it to plain tiles, set a plate under it, or set: true if that is the idea`);

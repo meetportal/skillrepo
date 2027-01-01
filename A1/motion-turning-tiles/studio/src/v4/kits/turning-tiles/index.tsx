@@ -14,10 +14,11 @@ const spin = (p: Pose, c: number, r: number, s: number) =>
 const Trails: FC<{ film: Film; b: Board; list: Track[]; f: number; c: number; r: number; from: number }> = ({ b, film, list, f, c, r, from }) => (
   <>
     {list.map((t, n) => t.visits.map((v, i) => {
-      if (!t.run.trail || v.c !== c || v.r !== r || f < v.f0 || v.f0 < from || f >= (t.run.until ?? Infinity)) return null;
+      if (!t.run.trail || v.c !== c || v.r !== r || f < v.f0 || v.f0 < from || v.f1 <= (t.run.trailFrom ?? -1e9) || f < (t.run.trailFrom ?? -1e9) || f >= (t.run.until ?? Infinity)) return null;
       const s = b.size, w = (b.width ?? 0.3) * s, now = v.u[clamp(Math.floor(f - v.f0), 0, v.u.length - 1)]!;
       const L = v.L, u1 = f >= v.f1 ? L : now;
       let u0 = i === 0 ? v.u[0]! : 0;
+      if (t.run.trailFrom !== undefined && v.f0 < t.run.trailFrom) u0 = v.u[clamp(Math.floor(t.run.trailFrom - v.f0), 0, v.u.length - 1)]!;
       if (t.run.tail) { const gone = t.visits.filter((q) => q.f0 > v.f0 && q.f0 <= f).reduce((sum, q) => sum + (f >= q.f1 ? q.L : q.u[clamp(Math.floor(f - q.f0), 0, q.u.length - 1)]!), 0); u0 = Math.max(u0, u1 + gone - t.run.tail); }
       if (u0 >= Math.min(u1, L)) return null;
       return <path key={`${n}-${i}`} d={wayPath(v.kind, v.a, v.b, u0 <= 0 ? -1 : u0, u1 >= L ? L + 1 : u1, s)} fill="none" stroke={colour(film, t.run.trail)} strokeWidth={w + 0.5} />;
@@ -37,7 +38,7 @@ const Under: FC<{ film: Film; b: Board; f: number; z: number; list: Here[]; runs
   const papers = new Map<string, string>();
   for (const { c, r, p } of rest) { const k = colour(film, p.tile.paper ?? b.paper); papers.set(k, (papers.get(k) ?? "") + `M${c * s - o} ${r * s - o}h${s + 2 * o}v${s + 2 * o}h${-s - 2 * o}Z`); }
   const beds = new Map<string, string>();
-  for (const { c, r, p } of moving) { const k = colour(film, p.move!.bed === "own" ? p.tile.paper ?? b.paper : p.move!.bed ?? b.bed ?? b.ink); beds.set(k, (beds.get(k) ?? "") + `M${c * s - o} ${r * s - o}h${s + 2 * o}v${s + 2 * o}h${-s - 2 * o}Z`); }
+  for (const { c, r, p } of moving) { const k = colour(film, p.move!.bed === "own" || (Math.min(p.sx, p.sy) > 0.985 && Math.abs(mod(p.rot + 45, 90) - 45) < 0.8) ? p.tile.paper ?? b.paper : p.move!.bed ?? b.bed ?? b.ink); beds.set(k, (beds.get(k) ?? "") + `M${c * s - o} ${r * s - o}h${s + 2 * o}v${s + 2 * o}h${-s - 2 * o}Z`); }
   return (
     <>
       {[...papers].map(([k, d]) => <path key={k} d={d} fill={k} />)}
@@ -72,7 +73,7 @@ const Word: FC<{ film: Film; w: Words; f: number }> = ({ film, w, f }) => {
     // a quarter for every quarter the tile has made since the film began; turning over takes the words along
     const did = l.moves.reduce((n, m) => (m.at + m.len <= f && (m.how === "turn" || m.how === "ratchet") ? n + m.by : n), 0);
     const ux = b.x + p.u[0], uy = b.y + p.u[1];
-    turn = `translate(${ux} ${uy}) rotate(${p.rot}) scale(${p.sx} ${p.sy}) translate(${-ux} ${-uy}) rotate(${(did + (w.lies ?? 0)) * 90} ${b.x + (c + 0.5) * b.size} ${b.y + (r + 0.5) * b.size})`;
+    turn = `translate(${ux} ${uy}) rotate(${p.rot}) scale(${p.sx} ${p.sy}) translate(${-ux} ${-uy}) rotate(${(did + (w.lies ?? 0)) * 90} ${X + W / 2} ${Y + H / 2})`;
   } else if (how === "turn") { const k = (1 - eased("weight", (f - at[0]!) / (w.len ?? 13))) * -90; turn = `rotate(${k} ${X + Math.min(W, H) / 2} ${Y + H / 2})`; }
   const wordOf = (i: number) => (w.text.slice(0, i).match(/ /g) ?? []).length;
   const axis = q.y - q.l.cap / 2;
