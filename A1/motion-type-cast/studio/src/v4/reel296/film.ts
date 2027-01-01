@@ -25,12 +25,12 @@ export const film: Film = {
     { at: T.slow - 3, colour: BLACK, how: "down", len: 12 }, { at: T.okay2 - 10, colour: BUTTER, how: "up", len: 10 }, { at: T.reply - 1, colour: BLACK }, { at: T.mail - 2, colour: BUTTER },
   ],
   lines: [
-    { id: "plan", role: "sure", say: "Okay.\nI'll just\nsend\nevery\nthing\nfrom my\nmain\ndomain.", beats: [T.okay, T.ill, T.just, T.send, T.every, T.every + 5, T.from, T.my, T.main, T.domain], at: T.okay, width: 920, block: true, gap: 34, y: 860, climb: 1285, out: 88, exit: "up", exitLen: 7, set: true },
-    { id: "question", role: "sure", say: "What\ncould\ngo\nwrong?", beats: [T.what, T.could, T.go, T.wrong], at: T.what, width: 700, block: true, gap: 42, x: 80, y: 456, out: 124, exit: "drain" },
+    { id: "plan", role: "sure", say: "Okay.\nI'll just\nsend\nevery\nthing\nfrom my\nmain\ndomain.", beats: [T.okay, T.ill, T.just, T.send, T.every, T.every + 5, T.from, T.my, T.main, T.domain], at: T.okay, width: 920, block: true, gap: 34, y: 860, climb: 1232, out: 88, exit: "up", exitLen: 7, set: true },
+    { id: "question", role: "sure", say: "What\ncould\ngo\nwrong?", beats: [T.what, T.could, T.go, T.wrong], at: T.what, width: 690, block: true, gap: 46, x: 80, y: 454, out: 124, exit: "drain" },
     { id: "ohno", role: "faint", say: "Oh\nno.", beats: [T.oh, T.no], at: T.oh, size: 462, lead: 1.13, x: 80, y: 790, from: { line: "question", len: 14 }, out: T.spam - 1, shiver: [{ at: T.no + 2, len: 18, px: 9 }], set: true },
     { id: "spam", ...VERDICT, say: "Spam.", at: T.spam - 1, out: T.fine - 3 },
     { id: "took", role: "faint", say: "And it took my", beats: [T.and, T.it, T.took, T.mine], at: T.and, colour: BUTTER, size: 84, x: 80, y: 960, out: T.fine - 3 },
-    { id: "invoices", role: "faint", say: "invoices.", at: T.invoices, colour: BUTTER, width: 920, x: 80, y: 1288, recast: [{ at: T.taken, word: 0, to: "world", how: "spread", len: 11 }], out: T.fine - 3 },
+    { id: "invoices", role: "faint", say: "invoices.", at: T.invoices, colour: BUTTER, width: 920, x: 80, y: 1288, moves: [{ at: T.taken, len: 12, y: 1130, curve: "soft" }], recast: [{ at: T.taken, word: 0, to: "world", how: "spread", len: 11 }], out: T.fine - 3 },
     { id: "fine", role: "sure", say: "Fine.", at: T.fine - 3, enterLen: 6, size: 56, x: 80, y: 1290, out: T.pick, exit: "down" },
     { id: "wait", role: "learns", say: "Wait\u2026", at: T.wait - 4, size: 128, x: 1000, align: "r", y: 560, out: T.you - 2 },
     { id: "pick", role: "learns", say: "you can pick", beats: [T.you - 2, T.can - 2, T.pick - 2], at: T.you - 2, size: 70, x: 80, y: 402, moves: [{ at: T.picked, len: 9, y: 640, curve: "soft" }], out: T.ones - 2 },
@@ -49,7 +49,8 @@ export const film: Film = {
     { id: "slower", role: "calm", say: "slow\u2026", at: T.slow2 - 2, width: 920, x: 80, y: 900, enter: "spell", enterLen: 4, out: T.okay2 - 1, set: true },
     // black on black until the light comes up under it
     { id: "okay", role: "learns", say: "Okay,", at: T.okay2 - 10, over: true, width: 920, x: 80, y: 640, enter: "cut", out: T.reply - 1, set: true },
-    { id: "works", role: "learns", say: "this is actually\n[*1.65:working.]", beats: [T.this - 2, T.is - 2, T.actually - 2, T.working - 2], at: T.this - 2, size: 70, x: 80, y: 900, out: T.reply - 1 },
+    { id: "works", role: "learns", say: "this is actually", beats: [T.this - 2, T.is - 2, T.actually - 2], at: T.this - 2, size: 50, x: 80, y: 860, out: T.reply - 1 },
+    { id: "working", role: "learns", say: "working.", at: T.working - 2, width: 920, x: 80, y: 1080, out: T.reply - 1 },
     // the same judge on the same spot, but this one arrives
     { id: "reply", ...VERDICT, say: "Reply!", at: T.reply - 1, enter: "push", out: T.mail - 2 },
     // the answer is still there while it is understood; the name comes with the cut
@@ -57,9 +58,9 @@ export const film: Film = {
     { id: "name", role: "sure", say: "Mail\n[learns:infra]", beats: [T.mail - 2, T.infra - 2], at: T.mail - 2, width: 920, block: true, gap: 50, x: 80, y: 690, recast: [{ at: T.co - 4, word: 1, to: "learns", say: "infra.co", how: "blend", len: 12 }] },
     { id: "does", role: "learns", say: "does.", at: T.does - 4, enterLen: 4, size: 70, x: 1000, align: "r", y: 1250, out: 684 },
     { id: "start", role: "learns", say: "Start free at", beats: [T.start + 4, T.free, T.at - 2], at: T.start + 4, size: 46, x: 80, y: 345 },
-    { id: "pay", role: "learns", say: "Pay only once it works.", beats: [T.pay - 2, 767, 771, 777, 783], at: T.pay - 2, width: 920, x: 80, y: 1040 },
-    // low on the left, where "Fine." stood: the same one has the last word, and is already growing again
-    { id: "told", role: "sure", say: "Told you.", beats: [T.told, T.told + 6], at: T.told, size: 62, x: 80, y: 1262, drift: 1.15 },
+    { id: "pay", role: "learns", say: "Pay only when it works.", beats: [T.pay - 2, 767, 771, 777, 783], at: T.pay - 2, width: 920, x: 80, y: 1052 },
+    // low, small and on the other side: the one of "Fine." has the last word, and is already growing again
+    { id: "told", role: "sure", say: "Told you.", beats: [T.told, T.told + 6], at: T.told, size: 62, x: 1000, align: "r", y: 1266, drift: 1.1 },
   ],
   rest_from: T.pay,
   // every voice has its own sound: the sure one lands with weight, the faint one is glass, the one who learns is plucked, the world is a key that is struck

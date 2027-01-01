@@ -46,6 +46,8 @@ const faceOf = (film: Film, role: string): Face => { const r = film.cast[role]; 
 /** Units of the face to pixels, so that a small x (or a capital, 1.3 times that) is `size` px high. */
 const unit = (film: Film, role: string, size: number) => { const r = film.cast[role]!, f = faceOf(film, role); return (size * (r.scale ?? 1)) / (r.caps ? f.cap / 1.3 : f.xh); };
 
+/** Faces with equal or loose widths leave a hole before a stop: pulled in by so many thousandths. */
+const PULL: Partial<Record<FaceName, number>> = { courier: 150, spacemono: 130, antonio: 55 };
 type Cell = { ch: string; word: number; n: number; x: number; y: number; s: number; role: string };
 export type Layout = { cells: Cell[]; rows: { y: number; size: number; x0: number; x1: number }[] };
 const withManner = (l: Line): Line => (l.manner ? { ...MANNERS[l.manner], ...(l.size && !l.width ? { width: undefined, block: undefined } : {}), ...l } : l);
@@ -59,7 +61,7 @@ export const setWords = (film: Film, line: Line, words: Word[]): Layout => {
             if (!first && !w.glue) { const b = faceOf(film, l.role); pen += b.glyphs[" "]!.w * unit(film, l.role, 1); prev = null; }
       [...typed(w.t, film.cast[w.role]!.caps)].forEach((ch, n) => {
         const who = w.by?.[n] ?? w.role, f = faceOf(film, who), k = unit(film, who, w.mul), r = film.cast[who]!, g = f.glyphs[ch]; if (!g) throw new Error(`line "${l.id}": the face ${r.face} has no "${ch}"`);
-        if (prev) pen += prev.role === who && prev.mul === w.mul ? ((f.kern[prev.ch]?.[ch] ?? 0) + (r.track ?? 0)) * k : 0.06;
+        if (prev) pen += prev.role === who && prev.mul === w.mul ? ((f.kern[prev.ch]?.[ch] ?? 0) + (r.track ?? 0) - (".,!?:;\u2026".includes(ch) && !".,!?:;\u2026".includes(prev.ch) ? (PULL[r.face] ?? 0) : 0)) * k : 0.06;
         if (first) { pen = -g.b[0]! * k; first = false; }
         cells.push({ ch, word, n, x: pen, y: 0, s: k, role: who }); x1 = pen + g.b[2]! * k; top = Math.min(top, g.b[1]! * k); bottom = Math.max(bottom, g.b[3]! * k);
         pen += g.w * k; prev = { ch, role: who, mul: w.mul };
