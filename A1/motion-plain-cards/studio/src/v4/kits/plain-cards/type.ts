@@ -1,11 +1,12 @@
 import funnel from "./type/funnel.json";
 import hanken from "./type/hanken.json";
 import young from "./type/young.json";
+import bricolage from "./type/bricolage.json";
 
 type Face = { upm: number; cap: number; xh: number; space: number; glyphs: Record<string, { o: string; p: number[]; a: number; b: number[] }>; kern: Record<string, number> };
 /** One line per face. Make the file with tools/type_outlines.py. */
 const read = (file: { face: string }) => JSON.parse(file.face) as Face;
-export const FONTS = { young: read(young), funnel: read(funnel), hanken: read(hanken) };
+export const FONTS = { young: read(young), funnel: read(funnel), hanken: read(hanken), bricolage: read(bricolage) };
 export type FontName = keyof typeof FONTS;
 export type Pt = [number, number];
 /** A drawing as closed lines of points round its own middle. */

@@ -21,6 +21,7 @@ const outline = (p: Pose, seed: number): Pt[] => {
     for (let i = 1; i < 16; i++) { const t = i / 16, dent = k > 0.15 && chance(i + n * 16, seed + 2) > 0.86 ? k * 6 * chance(i, n + seed) : 0, x = mix(a[0], b[0], t), y = mix(a[1], b[1], t); out.push(level ? [x, y - Math.sign(y) * dent] : [x - Math.sign(x) * dent, y]); } });
   return out;
 };
+const isDark = (c: string) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)) as [number, number, number]; return 0.3 * r + 0.59 * g + 0.11 * b < 90; };
 const trace = (c: CanvasRenderingContext2D, pts: Pt[]) => { pts.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.closePath(); };
 const shape = (c: CanvasRenderingContext2D, s: Shape, m: (x: number, y: number) => Pt, flat: boolean) => {
   c.beginPath();
@@ -49,7 +50,7 @@ const paintCard = (c: CanvasRenderingContext2D, b: Built, made: Built["cards"][n
   // (drawn far outside the picture, only its blur falls into it: much quicker than a filter over the whole canvas)
   c.save(); c.shadowColor = rgba(look.shadow ?? tint(look.ground, "#000000", 0.72), 0.34 - 0.2 * clamp(over / 500)); c.shadowBlur = 2 * (5 + over * 0.075) * Q * cam[2]; c.shadowOffsetX = 6000 * Q; c.fillStyle = "#000"; c.beginPath(); trace(c, rim.map(([u, v]) => { const q = sm(u, v, far); return [q[0] - 6000, q[1]] as Pt; })); c.fill(); c.restore();
   // a fine dark line all round keeps a card apart from one of the same colour under it
-  c.strokeStyle = rgba(tint(base, look.shadow ?? "#1A1008", 0.42), 0.8); c.lineWidth = 3; c.beginPath(); trace(c, top); c.stroke();
+  c.strokeStyle = look.line && isDark(side.color) ? look.line : rgba(tint(base, look.shadow ?? "#1A1008", 0.42), 0.8); c.lineWidth = 3; c.beginPath(); trace(c, top); c.stroke();
   // the edge: the card seen from its side
   const other = rim.map(([u, v]) => m(u, v, far)), gap = Math.hypot(top[0]![0] - other[0]![0], top[0]![1] - other[0]![1]), n = Math.max(1, Math.ceil(gap / 1.2));
   c.fillStyle = dark; for (let i = 0; i < n; i++) { c.beginPath(); trace(c, other.map((q, j) => [mix(q[0], top[j]![0], i / n), mix(q[1], top[j]![1], i / n)] as Pt)); c.fill(); }
