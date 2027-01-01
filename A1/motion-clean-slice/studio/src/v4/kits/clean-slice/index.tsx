@@ -11,20 +11,21 @@ export { CURVES, clamp, mix } from "./ease";
 
 const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
 export const blend = (a: string, b: string, t: number) => "#" + hex(a).map((v, i) => Math.round(v + (hex(b)[i]! - v) * clamp(t)).toString(16).padStart(2, "0")).join("");
-const Solids: FC<{ gs: Solid[]; fill: string; m?: string }> = ({ gs, fill, m }) => <g fill={fill} transform={m}>{gs.map((g, i) => <path key={i} d={pathOf(g)} fillRule="nonzero" />)}</g>;
+const Solids: FC<{ gs: Solid[]; fill: string; m?: string; tint?: (i: number) => string | undefined }> = ({ gs, fill, m, tint }) => <g fill={fill} transform={m}>{gs.map((g, i) => <path key={i} d={pathOf(g)} fill={tint?.(i)} fillRule="nonzero" />)}</g>;
 const BIG = 4000;
 
 const One: FC<{ film: Film; b: Body; f: number; back?: boolean }> = ({ film, b, f, back }) => {
   const m = make(film, b.id), st = stateOf(film, b.id, f), id = `k-${b.id}`;
   const fill = (i: number) => { const p = st.parts[i]!, a = inkOf(film, p.ink); return p.ink2 ? blend(a, inkOf(film, p.ink2[0]), p.ink2[1]) : a; };
   const lines = m.fams.flatMap((q) => q.lines), running = st.blade.map((q, i) => ({ ...q, l: lines[i]!, h: st.hair[i]! })).filter((q) => q.head > 0 && q.head < 1);
+  const tintOf = (ids?: number[]) => (b.tints ? (i: number) => { const k = ids ? ids[i]! : i, c = b.tints![k] ?? b.tints![m.chars[k] ?? ""]; return c ? inkOf(film, c) : undefined; } : undefined);
   let body: ReactNode, clip: ReactNode = null;
   const src = back ? backOf(film, b.id)! : null, turned = src ? stateOf(film, src.id, f) : null;
   if (src) {
     const ps = partsOf(m, turned!.hair.some((v) => v > 0) ? st.hair.map(() => m.kerf) : st.hair);
-    body = ps.map((p, i) => { const c = Math.cos(Math.PI * turned!.parts[i]!.flip); return c < 0 ? <Solids key={i} gs={p.glyphs} fill={fill(i)} m={css(mul(partM(film, b.id, i, f, st), flipM(m, p, c)))} /> : null; });
-    if (turned!.parts.every((p) => p.flip >= 1) && st.whole) body = <Solids gs={m.glyphs} fill={fill(0)} m={css(bodyM(film, b.id, f, st))} />;
-  } else if (st.whole) body = <Solids gs={m.glyphs} fill={fill(0)} m={css(bodyM(film, b.id, f, st))} />;
+    body = ps.map((p, i) => { const c = Math.cos(Math.PI * turned!.parts[i]!.flip); return c < 0 ? <Solids key={i} tint={tintOf(p.ids)} gs={p.glyphs} fill={fill(i)} m={css(mul(partM(film, b.id, i, f, st), flipM(m, p, c)))} /> : null; });
+    if (turned!.parts.every((p) => p.flip >= 1) && st.whole) body = <Solids tint={tintOf()} gs={m.glyphs} fill={fill(0)} m={css(bodyM(film, b.id, f, st))} />;
+  } else if (st.whole) body = <Solids tint={tintOf()} gs={m.glyphs} fill={fill(0)} m={css(bodyM(film, b.id, f, st))} />;
   else if (running.length && st.parts.every((p) => !p.al[0] && !p.ap[0] && !p.al[1] && !p.ap[1])) {
     // the blade is on its way: whole in front of it, a pointed hair behind it
     const done = st.hair.map((h, i) => (st.blade[i]!.head >= 1 ? h : 0)), us = m.glyphs.flat(2);
@@ -33,10 +34,10 @@ const One: FC<{ film: Film; b: Body; f: number; back?: boolean }> = ({ film, b, 
       return `M${P(tail, -h)}L${P(tip - sh, -h)}L${P(tip, 0)}L${P(tip - sh, h)}L${P(tail, h)}Z`;
     }).join("");
     clip = <clipPath id={id}><path clipRule="evenodd" d={`M${-BIG} ${-BIG}H${BIG * 2}V${BIG * 2}H${-BIG}Z${d}`} /></clipPath>;
-    body = <g transform={css(bodyM(film, b.id, f, st))}><g clipPath={`url(#${id})`}>{partsOf(m, done).map((p, i) => <Solids key={i} gs={p.glyphs} fill={fill(i)} />)}</g></g>;
+    body = <g transform={css(bodyM(film, b.id, f, st))}><g clipPath={`url(#${id})`}>{partsOf(m, done).map((p, i) => <Solids key={i} tint={tintOf(p.ids)} gs={p.glyphs} fill={fill(i)} />)}</g></g>;
   } else body = partsOf(m, st.hair).map((p, i) => {
     const fl = st.parts[i]!.flip, c = Math.cos(Math.PI * fl);
-    return fl > 0 && c <= 0 ? null : <Solids key={i} gs={p.glyphs} fill={fill(i)} m={css(fl > 0 ? mul(partM(film, b.id, i, f, st), flipM(m, p, c)) : partM(film, b.id, i, f, st))} />;
+    return fl > 0 && c <= 0 ? null : <Solids key={i} tint={tintOf(p.ids)} gs={p.glyphs} fill={fill(i)} m={css(fl > 0 ? mul(partM(film, b.id, i, f, st), flipM(m, p, c)) : partM(film, b.id, i, f, st))} />;
   });
   // a visible blade: runs on beyond the word and is drawn in after it
   const blade = b.blade && (b.moves ?? []).filter((q) => q.do === "cut" && f >= q.at && f < q.at + (q.len ?? 10) * 1.9).map((q, n) => {

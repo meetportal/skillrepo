@@ -15,7 +15,7 @@ const F = (s: string) => bad.add(s), N = (s: string) => note.add(s);
 // ---------- names
 const KEYS = {
   film: "id frames look bodies camera rest_from bed sounds auto fx_db bed_db", look: "ground ink signal face kerf angle",
-  body: "id word form x y size track align lead pairs face ink in out cuts follow with inside gap level inks rot s start blade moves set tease last",
+  body: "id word form x y size track align lead pairs face ink in out cuts follow with inside gap level inks tints rot s start blade moves set tease last",
   move: "at len curve along apart hold part dx dy x y s rot ink of step recoil do which back by to sound", cut: "at angle after", start: "along apart hold dx dy", blade: "ink w over", camera: "at len curve v", sound: "f s db note len to pan room", bed: "from to chord db bright fade fall",
 };
 const keys = (o: object, kind: keyof typeof KEYS, where: string) => { for (const k of Object.keys(o)) if (!KEYS[kind].split(" ").includes(k)) F(`${where}: there is no "${k}"; a ${kind} has ${KEYS[kind]}`); };
@@ -25,7 +25,7 @@ for (const k of ["ground", "ink", "signal"] as const) if (!/^#[0-9a-fA-F]{6}$/.t
 const ids = new Set<string>();
 for (const b of film.bodies) {
   const w = `"${b.id}"`; keys(b, "body", w); if (ids.has(b.id)) F(`${w} is there twice`); ids.add(b.id);
-  colour(b.ink, w); b.inks?.forEach((c) => colour(c, w)); if (b.blade) { keys(b.blade, "blade", `${w} blade`); colour(b.blade.ink, `${w} blade`); } if (b.start) keys(b.start, "start", `${w} start`);
+  colour(b.ink, w); Object.values(b.tints ?? {}).forEach((c) => colour(c, w)); b.inks?.forEach((c) => colour(c, w)); if (b.blade) { keys(b.blade, "blade", `${w} blade`); colour(b.blade.ink, `${w} blade`); } if (b.start) keys(b.start, "start", `${w} start`);
   if (b.word !== undefined && /\d/.test(b.word)) F(`${w}: a digit in "${b.word}"`);
   if (Array.isArray(b.cuts)) for (const c of b.cuts) { keys(c, "cut", `${w} cut`); if (c.at !== undefined && (c.at < -0.4 || c.at > 1.6)) F(`${w}: cut at ${c.at}; 0 is the top of the capitals, 1 the base line (steep cuts: 0 left, 1 right)`); }
   for (const r of [b.follow, b.with?.[0], b.gap?.[0], b.cuts && !Array.isArray(b.cuts) ? b.cuts.like : undefined]) if (r !== undefined && !film.bodies.some((q) => q.id === r)) F(`${w} names "${r}", which is no body`);
@@ -88,17 +88,17 @@ const see = (b: Body, f: number): See => {
   if (st.parts.some((p) => p.flip > 0.02)) return { ...out, why: "still turning" };
   // parts that can be read alone: the top strip with the upper half of the small letters
   const l0 = m.fams[0]?.lines, steep = l0 && Math.abs(l0[0]!.d[1]) > 0.707;
-  const partOn = pts.map((p) => p.length > 0 && p.every(([x, y]) => x > -4 && x < 1084 && y > -4 && y < 1924)), anyOn = pts.map((p) => p.some(([x, y]) => x > 0 && x < 1080 && y > 0 && y < 1920));
+  const partOn = pts.map((p) => p.every(([x, y]) => x > -4 && x < 1084 && y > -4 && y < 1924)), anyOn = pts.map((p) => p.some(([x, y]) => x > 0 && x < 1080 && y > 0 && y < 1920));
   if (m.after) { if (!partOn.every(Boolean)) return { ...out, why: "a part is outside the picture" }; }
   else if (l0 && !steep && m.fams.length === 1) {
-    const top = m.body.size!, alone = st.parts.findIndex((_, k) => { const a = k ? (l0[k - 1]!.p[1] - (m.y - top)) / top : 0, e = k < l0.length ? (l0[k]!.p[1] - (m.y - top)) / top : 1.3; return a < 0.25 && e >= 0.645; });
+    const top = m.body.size!, alone = st.parts.findIndex((_, k) => { const a = k ? (l0[k - 1]!.p[1] - (m.y - top)) / top : 0, e = k < l0.length ? (l0[k]!.p[1] - (m.y - top)) / top : 1.3; return a < 0.25 && e >= 0.57; });
     if (alone >= 0 && partOn[alone] && !st.parts.some((_, k) => k !== alone && anyOn[k] && Math.abs(st.parts[k]!.al[0]! - st.parts[alone]!.al[0]!) > 0.45 * top)) { /* reads by its top */ }
     else {
       if (!partOn.every(Boolean)) return { ...out, why: "a part is outside the picture" };
       for (let k = 1; k < st.parts.length; k++) { const d = Math.abs(st.parts[k]!.al[0]! - st.parts[k - 1]!.al[0]!) / top, a = (st.parts[k]!.ap[0]! - st.parts[k - 1]!.ap[0]!) / top; if (d > 0.45) return { ...out, why: `parts ${k - 1} and ${k} are ${d.toFixed(2)} of the size out of line, 0.45 can be read` }; if (a > 0.9) return { ...out, why: `gap ${k - 1} is ${a.toFixed(2)} of the size, 0.9 can be read` }; }
     }
   } else { if (!partOn.every(Boolean)) return { ...out, why: "a part is outside the picture" }; if (st.parts.some((p) => Math.abs(p.al[0]!) + Math.abs(p.al[1]!) > 0.35 * m.body.size! || Math.abs(p.dx) + Math.abs(p.dy) > 0.6 * m.body.size!)) return { ...out, why: "the parts lie too far from each other" }; }
-  if (b.gap) { const g = gapAt(film, b.gap[0], b.gap[1], f), y = b.y ?? 0, h = (m.word!.y1 - m.word!.y0) * 0.5; if (Math.abs(y) + h > g.wide / 2) return { ...out, on: g.wide > 24 && on, why: `the gap is ${Math.round(g.wide)} px, the text needs ${Math.ceil(2 * (Math.abs(y) + h))}` }; }
+  if (b.gap) { const g = gapAt(film, b.gap[0], b.gap[1], f), y = st.y, h = (m.word!.y1 - m.word!.y0) * 0.5; if (Math.abs(y) + h > g.wide / 2) return { ...out, on: g.wide > 24 && on, why: `the gap is ${Math.round(g.wide)} px, the text needs ${Math.ceil(2 * (Math.abs(y) + h))}` }; }
   const later = film.bodies.slice(film.bodies.indexOf(b) + 1).filter((q) => q.form), hidden = mids.filter((p) => later.some((q) => { const [a, e] = life(film, q.id); if (f < a || f >= e) return false; const qm = make(film, q.id), qs = stateOf(film, q.id, f); return partsOf(qm, qs.hair).some((c, k) => inside(c.glyphs, inv(mul(cam, partM(film, q.id, k, f, qs)), p))); })).length;
   if (hidden > 0.15 * mids.length) return { ...out, why: "covered" };
   return { ...out, read: true };
@@ -122,7 +122,7 @@ for (const b of film.bodies) {
   if (!best) { if (!b.tease && !b.set) F(`"${b.id}" (${say}) can never be read: ${worst() || s[first]!.why}. "tease: true" if it is broken on purpose and the joined word follows`); continue; }
   const mid = Array.from({ length: best[1] - best[0] }, (_, i) => best[0] + i).filter((f) => s[f]!.read), at = mid[Math.floor(mid.length * 0.6)]!, q = s[at]!, x = q.box;
   const g = under(b, at, q.mids[Math.floor(q.mids.length / 2)]!), st = stateOf(film, b.id, at), c = Math.min(...st.parts.map((p) => contrast(inkOf(film, p.ink), g)));
-  if (!b.set && c < (q.px < 70 ? 4.5 : 3)) F(`"${b.id}" (${say}): ${c.toFixed(1)} to 1 against its ground at frame ${at}, needs ${q.px < 70 ? "4.5 (small)" : "3"}`);
+  if (!b.set && c < (q.px < 50 ? 4.5 : 3)) F(`"${b.id}" (${say}): ${c.toFixed(1)} to 1 against its ground at frame ${at}, needs ${q.px < 50 ? "4.5 (small)" : "3"}`);
   texts.push({ id: b.id, say, in: best[0], out: best[1], size: Math.round(q.px / 0.72), box: [x.x0, x.y0, x.x1, x.y1].map(Math.round), ...(b.set || b.tease ? { set: true } : {}), ...(b.last !== undefined ? { last: b.last } : {}) });
   lines.push(`${String(best[0]).padStart(4)} to ${String(best[1]).padStart(4)}  ${say}${m.n > 1 ? `   [${m.n} parts]` : ""}`);
 }

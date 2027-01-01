@@ -65,6 +65,8 @@ export type Body = {
   level?: boolean;
   /** ink of each part */
   inks?: (string | null)[];
+  /** ink of single signs, by sign or by its number from 0: { ".": "signal" } */
+  tints?: Record<string, string>;
   rot?: number; s?: number;
   /** cut open from its first frame, in this position */
   start?: { along?: Each; apart?: Each; hold?: number; dx?: Each; dy?: Each };
@@ -89,7 +91,7 @@ export type Film = {
   fx_db?: number; bed_db?: number;
 };
 
-export type Part = { glyphs: Solid[]; letters: string; box: Box; mid: Pt; /** from edge to edge across the cut */ from: number; to: number };
+export type Part = { glyphs: Solid[]; /** number of each sign in the word */ ids: number[]; letters: string; box: Box; mid: Pt; /** from edge to edge across the cut */ from: number; to: number };
 export type Made = { body: Body; x: number; y: number; word?: Word; fams: { lines: Cutline[]; order: number[] }[]; after?: number[]; glyphs: Solid[]; chars: string[]; box: Box; dims: number[]; n: number; kerf: number };
 export const byId = (film: Film, id: string) => { const b = film.bodies.find((q) => q.id === id); if (!b) throw new Error(`no body called "${id}"`); return b; };
 export const inkOf = (film: Film, c?: string) => (!c ? film.look.ink : c === "ink" || c === "signal" || c === "ground" ? film.look[c] : c);
@@ -140,16 +142,17 @@ const partCache = new WeakMap<Made, Map<string, Part[]>>();
 export const partsOf = (m: Made, hair: number[]): Part[] => {
   let c = partCache.get(m); if (!c) partCache.set(m, (c = new Map()));
   const key = hair.map((v) => v.toFixed(2)).join(); const hit = c.get(key); if (hit) return hit;
-  let cells: { glyphs: Solid[]; letters: string }[] = [{ glyphs: m.glyphs, letters: m.chars.join("") }];
-  if (m.after) { const e = [0, ...m.after, m.glyphs.length]; cells = e.slice(1).map((b, i) => ({ glyphs: m.glyphs.slice(e[i], b), letters: m.chars.slice(e[i], b).join("") })); }
+  let cells: { glyphs: Solid[]; ids: number[]; letters: string }[] = [{ glyphs: m.glyphs, ids: m.glyphs.map((_, i) => i), letters: m.chars.join("") }];
+  if (m.after) { const e = [0, ...m.after, m.glyphs.length]; cells = e.slice(1).map((b, i) => ({ glyphs: m.glyphs.slice(e[i], b), ids: m.glyphs.slice(e[i], b).map((_, k) => e[i]! + k), letters: m.chars.slice(e[i], b).join("") })); }
   else {
     let k = 0;
     for (const f of m.fams) {
       const hs = f.lines.map((_, i) => hair[k + i]!); k += f.lines.length;
       cells = cells.flatMap((cell) => {
-        const out: typeof cells = []; let rest = cell.glyphs;
-        f.lines.forEach((l, i) => { const h = hs[i]! / 2; out.push({ glyphs: rest.map((g) => cut(g, moved(l, -h))[0]).filter((g) => g.length), letters: cell.letters }); rest = rest.map((g) => cut(g, moved(l, h))[1]).filter((g) => g.length); });
-        out.push({ glyphs: rest, letters: cell.letters }); return out;
+        const out: typeof cells = []; let rest = cell.glyphs, ids = cell.ids;
+        const keep = (gs: Solid[]) => { const on = gs.map((g) => g.length > 0); return { glyphs: gs.filter((_, i) => on[i]), ids: ids.filter((_, i) => on[i]), letters: cell.letters }; };
+        f.lines.forEach((l, i) => { const h = hs[i]! / 2; out.push(keep(rest.map((g) => cut(g, moved(l, -h))[0]))); const q = keep(rest.map((g) => cut(g, moved(l, h))[1])); rest = q.glyphs; ids = q.ids; });
+        out.push({ glyphs: rest, ids, letters: cell.letters }); return out;
       });
     }
   }
@@ -182,7 +185,7 @@ export const stateOf = (film: Film, id: string, f: number): State => {
   const b = byId(film, id), m = make(film, id);
   const src = b.follow ? stateOf(film, b.follow, f) : null;
   const nl = m.fams.reduce((s, q) => s + q.lines.length, 0);
-  const st: State = { x: m.x, y: m.y, s: b.s ?? 1, rot: b.rot ?? 0, hair: [], blade: Array.from({ length: nl }, () => ({ head: 0, back: false })), cutYet: Array(nl).fill(false), whole: true,
+  const st: State = { x: b.gap ? b.x ?? 0 : m.x, y: b.gap ? b.y ?? 0 : m.y, s: b.s ?? 1, rot: b.rot ?? 0, hair: [], blade: Array.from({ length: nl }, () => ({ head: 0, back: false })), cutYet: Array(nl).fill(false), whole: true,
     parts: Array.from({ length: m.n }, (_, i) => ({ al: [0, 0], ap: [0, 0], dx: 0, dy: 0, s: 1, rot: 0, ink: b.inks?.[i] ?? b.ink ?? "ink", flip: 0 })) };
   const open = Array<number>(nl).fill(0);
   if (b.start) {
@@ -236,6 +239,8 @@ export const stateOf = (film: Film, id: string, f: number): State => {
   st.whole = st.hair.every((v) => v < 0.05) && st.parts.every(still) && st.parts.every((p) => p.ink === st.parts[0]!.ink && !p.ink2);
   return st;
 };
+/** Cuts open straight up and down (steep ones sideways), so that the halves stay above each other; 1 px of it is 1 px of gap, measured across the cut. */
+const open = (l: Cutline): Pt => (isSteep(l) ? [1 / l.n[0], 0] : [0, 1 / l.n[1]]);
 const lineFam = (m: Made, i: number) => (i < (m.fams[0]?.lines.length ?? 0) ? 0 : 1);
 const still = (p: PartState) => Math.abs(p.al[0]!) + Math.abs(p.al[1]!) + Math.abs(p.ap[0]!) + Math.abs(p.ap[1]!) + Math.abs(p.dx) + Math.abs(p.dy) + Math.abs(p.rot) + Math.abs(p.s - 1) < 1e-3 && p.flip === 0;
 
@@ -247,17 +252,18 @@ export const gapAt = (film: Film, id: string, k: number, f: number) => {
   const pa = put(a, moved(l, -h).p), pb = put(b, moved(l, h).p), o = put(a, l.p), q = put(a, [l.p[0] + l.d[0], l.p[1] + l.d[1]]), d: Pt = [q[0] - o[0], q[1] - o[1]], z = Math.hypot(...d);
   const u: Pt = [d[0] / z, d[1] / z], n: Pt = isSteep(l) ? [u[1], -u[0]] : [-u[1], u[0]], wide = (pb[0] - pa[0]) * n[0] + (pb[1] - pa[1]) * n[1];
   const anchor = put(bodyM(film, id, f, st), l.p), from = (pa[0] - anchor[0]) * n[0] + (pa[1] - anchor[1]) * n[1];   // stays under the middle of the word however far the parts slide
-  return { mid: [anchor[0] + n[0] * (from + wide / 2), anchor[1] + n[1] * (from + wide / 2)] as Pt, d: u, n, wide, edge: [anchor[0] + n[0] * from, anchor[1] + n[1] * from] as Pt, line: l };
+  const v: Pt = isSteep(l) ? [1 / n[0], 0] : [0, 1 / n[1]];
+  return { mid: [anchor[0] + v[0] * (from + wide / 2), anchor[1] + v[1] * (from + wide / 2)] as Pt, d: u, n, v, wide, edge: [anchor[0] + v[0] * from, anchor[1] + v[1] * from] as Pt, line: l };
 };
 /** The whole body: place, size, angle, and what carries it. */
 export const bodyM = (film: Film, id: string, f: number, st = stateOf(film, id, f)): M => {
   const m = make(film, id), b = m.body;
   if (b.follow) return bodyM(film, b.follow, f);
-  let M = mul(go(st.x - m.x, st.y - m.y), turnAt(st.rot, m.x, m.y, st.s));
+  let M = mul(b.gap ? go(0, 0) : go(st.x - m.x, st.y - m.y), turnAt(st.rot, m.x, m.y, st.s));
   if (b.gap) {
     const g = gapAt(film, b.gap[0], b.gap[1], f), deg = (Math.atan2(g.d[1], g.d[0]) * 180) / Math.PI, h = m.word ? (m.word.cap + m.word.xh) / 4 : 0;
     const a = b.level ? 0 : isSteep(g.line) ? deg - 90 * Math.sign(deg) : deg, r = (a * Math.PI) / 180;
-    M = mul(mul(go(g.mid[0] + g.d[0] * (b.x ?? 0) + g.n[0] * (b.y ?? 0) - Math.sin(r) * h, g.mid[1] + g.d[1] * (b.x ?? 0) + g.n[1] * (b.y ?? 0) + Math.cos(r) * h), turnAt(a, 0, 0)), M);
+    M = mul(mul(go(g.mid[0] + g.d[0] * st.x + g.v[0] * st.y - Math.sin(r) * h, g.mid[1] + g.d[1] * st.x + g.v[1] * st.y + Math.cos(r) * h), turnAt(a, 0, 0)), M);
   }
   if (b.with) M = mul(partM(film, b.with[0], b.with[1], f), M);
   return M;
@@ -265,7 +271,7 @@ export const bodyM = (film: Film, id: string, f: number, st = stateOf(film, id, 
 export const partM = (film: Film, id: string, i: number, f: number, st = stateOf(film, id, f)): M => {
   const m = make(film, id), p = st.parts[i]; if (!p) throw new Error(`"${id}" has no part ${i}`);
   let M: M = I, x = p.dx, y = p.dy;
-  m.fams.forEach((q, k) => { const l = q.lines[0]!; x += l.d[0] * p.al[k]! + l.n[0] * p.ap[k]!; y += l.d[1] * p.al[k]! + l.n[1] * p.ap[k]!; });
+  m.fams.forEach((q, k) => { const l = q.lines[0]!; const v = open(l); x += l.d[0] * p.al[k]! + v[0] * p.ap[k]!; y += l.d[1] * p.al[k]! + v[1] * p.ap[k]!; });
   if (p.s !== 1 || p.rot) { const c = partsOf(m, st.hair)[i]!.mid; M = turnAt(p.rot, c[0], c[1], p.s); }
   return mul(bodyM(film, id, f, st), mul(go(x, y), M));
 };
