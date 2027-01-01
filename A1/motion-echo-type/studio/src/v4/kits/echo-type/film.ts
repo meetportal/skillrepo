@@ -8,7 +8,7 @@ export type Nums = { x: number; y: number; size: number; rows: number; step: num
 export const NUMS = ["x", "y", "size", "rows", "step", "squeeze", "drift", "taper", "rot", "lag", "fade", "go", "run", "gateY", "reach", "flat", "awake"] as const;
 export type Key = Partial<Nums> & { at: number; len?: number; curve?: Curve };
 export type Pick = number | number[] | "all" | { not: number | number[] };
-export type Change = { at: number; say: string; how?: "blind" | "cut" | "push"; len?: number; each?: number; from?: number; row?: Pick; ink?: Ink };
+export type Change = { at: number; say: string; how?: "blind" | "cut" | "push"; len?: number; each?: number; from?: number; row?: Pick; col?: number; ink?: Ink };
 export type Odd = { row: Pick; col?: number; at: number; len?: number; curve?: Curve; each?: number; x?: number; y?: number; rot?: number; s?: number; high?: number; ink?: Ink; hide?: boolean; still?: boolean; outline?: number };
 export type Stack = {
   id: string; say: string; face?: FaceName; track?: number; align?: "l" | "c" | "r";
@@ -79,13 +79,14 @@ export const rowsOf = (film: Film, s: Stack, f: number): Row[] => {
     if (s.path) { const w = along(s.path, p.go); x = w.x; y = w.y; a = s.lean ? w.a : 0; }
     const th = ((p.rot + a) * Math.PI) / 180, dx = here.drift * k; x += dx * Math.cos(th) - off * Math.sin(th); y += dx * Math.sin(th) + off * Math.cos(th);
     // what the row says: the change runs through the rows as a wave
-    let say = s.say, old = "", t = 1, how: Change["how"] = "cut", ink: Ink = s.ink ?? "ink";
-    for (const c of changes) { if (c.row !== undefined && !picks(c.row, i)) continue; const at = c.at + (c.each ?? 0) * Math.abs(k - (c.from ?? 0)); if (f < at) continue; old = say; say = c.say; how = c.how ?? "blind"; t = how === "cut" ? 1 : clamp((f - at + 1) / (c.len ?? 9)); if (c.ink) ink = c.ink; }
+    type Told = { say: string; old: string; t: number; how: Change["how"]; ink: Ink };
+    const tell = (was: Told, c: Change): Told => { const at = c.at + (c.each ?? 0) * Math.abs(k - (c.from ?? 0)), how = c.how ?? "blind"; return f < at ? was : { say: c.say, old: was.say, how, t: how === "cut" ? 1 : clamp((f - at + 1) / (c.len ?? 9)), ink: c.ink ?? was.ink }; };
+    const forRow = changes.filter((c) => c.row === undefined || picks(c.row, i)), whole = forRow.filter((c) => c.col === undefined).reduce(tell, { say: s.say, old: "", t: 1, how: "cut", ink: s.ink ?? "ink" } as Told);
     const cols = s.across ? null : [0], wide = (w: string) => outline(w, face, track, s.justify ? s.justify / p.size : undefined);
-    const gap = s.across?.gap ?? 60, pitch = s.across ? wide(say).w * p.size * zoom + gap : 0, slide = s.across ? p.run * (s.across.alternate && i % 2 ? -1 : 1) + (s.across.shift ?? 0) * i : 0;
+    const gap = s.across?.gap ?? 60, pitch = s.across ? wide(whole.say).w * p.size * zoom + gap : 0, slide = s.across ? p.run * (s.across.alternate && i % 2 ? -1 : 1) + (s.across.shift ?? 0) * i : 0;
     const from = s.across ? Math.floor((-1400 - slide) / pitch) : 0, to = s.across ? Math.ceil((1400 - slide) / pitch) : 0;
     for (let col = from; col <= to; col++) {
-      let ox = 0, oy = 0, orot = 0, os = 1, high = 1, hide = false, line = i || s.across ? (s.outline ?? 0) : 0, c = ink;
+      const { say, old, t, how, ink } = forRow.filter((c) => c.col === col).reduce(tell, whole); let ox = 0, oy = 0, orot = 0, os = 1, high = 1, hide = false, line = i || s.across ? (s.outline ?? 0) : 0, c = ink;
       for (const q of mine) { if (q.col !== undefined && q.col !== col) continue; const at = late(q); if (f < at) continue; const u = run(f, { ...q, at }); ox = mix(ox, q.x ?? ox, u); oy = mix(oy, q.y ?? oy, u); orot = mix(orot, q.rot ?? orot, u); os = mix(os, q.s ?? os, u); high = mix(high, q.high ?? high, u); if (q.hide !== undefined) hide = q.hide; if (q.ink) c = q.ink; if (q.outline !== undefined) line = q.outline; }
       if (hide) continue;
       const parts: { w: string; sy: number; dy: number; clip: boolean }[] = how === "push" && t < 1 ? [{ w: old, sy: 1, dy: -1.24 * CURVES.glide(t, 0, 1), clip: true }, { w: say, sy: 1, dy: 1.24 * (1 - CURVES.glide(t, 0, 1)), clip: true }]
@@ -109,7 +110,7 @@ export const blocksOf = (film: Film, f: number) => (film.blocks ?? []).filter((b
 export const viewOf = (film: Film, s: Stack, f: number): [number, number, number] => (s.fixed ? [540, 960, 1] : view(film, f));
 export const view = (film: Film, f: number): [number, number, number] => { let v: [number, number, number] = [540, 960, 1]; for (const k of film.camera ?? []) { if (f < k.at) continue; if (!k.len && !k.curve) { v = k.v; continue; } const t = run(f, k, "glide"); v = [mix(v[0], k.v[0], t), mix(v[1], k.v[1], t), v[2] * (k.v[2] / v[2]) ** t]; } return v; };
 /** Colours at frame f: the ground that stands, and the one that is just opening over it. */
-export const coats = (film: Film, f: number) => { let on: Look = film.look, over: { look: Look; y0: number; y1: number } | null = null; for (const g of [...(film.grounds ?? [])].sort((a, b) => a.at - b.at)) { if (f < g.at) continue; if (over) on = over.look; over = null; const look = { ...on, ground: g.ground, ink: g.ink ?? on.ink, accent: g.accent ?? on.accent }; const t = g.from === undefined ? 1 : run(f, g, "glide"); if (t >= 1) on = look; else over = { look, y0: g.from! * (1 - t), y1: g.from! + (1920 - g.from!) * t }; } return { on, over }; };
+export const coats = (film: Film, f: number) => { let on: Look = film.look, over: { look: Look; y0: number; y1: number } | null = null; for (const g of [...(film.grounds ?? [])].sort((a, b) => a.at - b.at)) { if (f < g.at) continue; if (over) on = over.look; over = null; const look = { ...on, ground: g.ground, ink: g.ink ?? on.ink, accent: g.accent ?? on.accent }; const t = g.from === undefined ? 1 : run(f, g, "glide"); if (t >= 1) on = look; else over = { look, y0: 2 * Math.round((g.from! * (1 - t)) / 2), y1: 2 * Math.round((g.from! + (1920 - g.from!) * t) / 2) }; } return { on, over }; };
 export const colour = (look: Look, ink: Ink, fade = 0) => { const c = ink === "ink" ? look.ink : ink === "accent" ? look.accent : ink === "ground" ? look.ground : ink; if (!/^#[0-9a-f]{6}$/i.test(c)) throw new Error(`ink "${ink}" is neither "ink", "accent", "ground" nor a colour like #16264F`); return fade ? tint(c, look.ground, fade) : c; };
 /** Row count as loudness: loud([[0, 1], [12, 4], [20, 9]]) gives the keys. */
 export const loud = (beats: [number, number][], len = 7): Key[] => beats.map(([at, rows]) => ({ at, rows, len, curve: "soft" as const }));
