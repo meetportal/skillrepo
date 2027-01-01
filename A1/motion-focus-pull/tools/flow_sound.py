@@ -1,11 +1,11 @@
-"""Sound for motion-ink-line: small tuned sounds, a tonal bed and the mix, all made here.
+"""Sound for motion-focus-pull: small tuned sounds, a tonal bed and the mix, all made here.
 
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<id>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
 
-film.json holds "frames", "pen": [[speed px a frame on screen, pressure 0 to 1, x 0 to 1], ...] a frame (written by tools/ink_check.ts; the pen on paper is made from it), "scratch" (its level), "bed": [{"from", "to", "chord": ["D2","A2","E3"], "db", "bright"}] and
+film.json (written by tools/focus_check.ts) holds "frames", "bed": [{"from", "to", "chord": ["D2","A2","E3"], "db", "bright"}] and
 "sounds": [{"f": frame of contact, "s": name, "db", "note", "len" (frames), "to" (note), "pan"}]
-Names: tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat, dot (the pen is set down), lift (it leaves), swish (a quick stroke), and paper: sheet crease land pat stamp tear ink. Level -20 is a clear event, -30 a detail.
-Every sound starts on its frame; air is centred on it. Master: -14 LUFS, true peak under -1 dB."""
+Names: tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat, ring (the focus ring turns, len frames), iris (the blades of the aperture, len frames), lock (a lens that sits), by (a word goes past the lens, len, "pan"), dot, swish, and paper: sheet crease land pat stamp tear ink. Level -20 is a clear event, -30 a detail.
+Every sound starts on its frame; air and by have their loudest moment on it. Master: -14 LUFS, true peak under -1 dB."""
 import argparse
 import json
 import pathlib
@@ -98,6 +98,20 @@ def make(c):
             k = int(len(x) * (q + .5) / m * .97); e = min(500, len(x) - k); y[k:k + e] += rng.uniform(.5, 1) * rng.standard_normal(e) * np.exp(-np.arange(e) / 70)
     elif s == "dot":   # the nib is set down
         x = t(.07); y = .7 * norm(noise(.07, 1500, 7000)) * np.exp(-x * 330) + .6 * np.sin(2 * np.pi * f * x) * np.exp(-x * 90)
+    elif s == "ring":   # a damped ring in grease: a low rub, and fine teeth that follow its speed
+        x = np.linspace(0, 1, int(n * R)); v = np.sin(np.pi * np.minimum(1, x * 1.15) ** .7) ** 1.3; way = np.cumsum(v) / R * 46
+        y = .5 * norm(noise(n, 180, 900)) * v + .16 * norm(noise(n, 1800, 5200)) * v * (np.sin(2 * np.pi * way) > .82)
+        y += .28 * np.sin(2 * np.pi * np.cumsum(f * (.5 + .06 * x)) / R) * v
+    elif s == "iris":   # seven thin blades slide over each other
+        x = np.linspace(0, 1, int(n * R)); y = np.zeros(len(x))
+        for q in range(7):
+            u = np.clip((x - .06 * q) / .62, 0, 1); y += norm(noise(n, 2600 + 260 * q, 6200 + 300 * q)) * np.sin(np.pi * u) ** 2 * (.5 + .08 * q)
+        e = int(.02 * R); y[-e:] += .9 * norm(noise(.02, 1500, 7000))[:e] * np.exp(-np.arange(e) / R * 300)
+    elif s == "lock":   # it sits: a small dry double contact with the key note in it
+        x = t(.14); y = .5 * norm(noise(.14, 1500, 6500)) * np.exp(-x * 380) + .7 * np.sin(2 * np.pi * f * x) * np.exp(-x * 48)
+        k = int(.021 * R); y[k:] += .4 * y[:-k]
+    elif s == "by":   # something large goes past close to the ear
+        x = np.linspace(0, 1, int(n * R)); y = norm(noise(n, 90, 620)) * np.exp(-((x - .62) / .2) ** 2) + .3 * norm(noise(n, 700, 2600)) * np.exp(-((x - .66) / .1) ** 2)
     elif s == "lift":
         x = t(.05); y = norm(noise(.05, 3000, 10000)) * np.exp(-((x - .015) * 120) ** 2)
     elif s == "swish":   # one quick stroke, crossing out
@@ -119,7 +133,7 @@ N = int(film["frames"] / FPS * R)
 dry, wet, bed = np.zeros((N + 3 * R, 2)), np.zeros((N + 3 * R, 2)), np.zeros((N + 3 * R, 2))
 for c in film["sounds"]:
     y = make(c)
-    i = int(c["f"] / FPS * R) - (len(y) // 2 if c["s"] == "air" else 0)
+    i = int(c["f"] / FPS * R) - (len(y) // 2 if c["s"] == "air" else int(len(y) * .64) if c["s"] == "by" else 0)
     if i < 0:
         y, i = y[-i:], 0
     y = y[: len(dry) - i]
@@ -127,18 +141,6 @@ for c in film["sounds"]:
     st = np.stack([y * np.cos(th), y * np.sin(th)], 1) * 1.2
     dry[i:i + len(y)] += st
     wet[i:i + len(y)] += st * c.get("room", .16)
-pen = film.get("pen")
-if pen and film.get("scratch", -26) is not False:
-    # the nib on paper: grain that follows the speed of the line, brighter when it is quick, silent in the air
-    q = np.asarray(pen, float); at = np.arange(N) / R * FPS; k = np.arange(len(q)) + .5
-    v = np.interp(at, k, np.clip(q[:, 0] / 60, 0, 1.4)); pr = np.interp(at, k, q[:, 1]); pan = np.interp(at, k, np.clip(q[:, 2], 0, 1))
-    raw = rng.standard_normal(N)
-    low, high = (sosfilt(butter(2, b, "band", fs=R, output="sos"), raw) for b in ((500, 2200), (2400, 7500)))
-    grain = np.interp(np.cumsum(.4 + v * 2.2) / R * 160, np.arange(400000), rng.uniform(.35, 1, 400000))   # fibres pass under the nib
-    y = (low / low.std() * (1 - .55 * np.clip(v, 0, 1)) + .6 * high / high.std() * np.clip(v, 0, 1)) * np.clip(v, 0, 1.2) ** .7 * (.55 + .45 * pr) * grain
-    y = y / (np.sqrt((y[v > .05] ** 2).mean()) + 1e-9 if (v > .05).any() else 1) * 10 ** ((film.get("scratch", -26) - 6) / 20)
-    th = (.3 + .4 * pan) * np.pi / 2
-    st = np.stack([y * np.cos(th), y * np.sin(th)], 1); dry[:N] += st; wet[:N] += .1 * st
 for b in film.get("bed", []):
     i, j = int(b["from"] / FPS * R), min(int(b["to"] / FPS * R), len(bed))
     x = np.arange(j - i) / R
