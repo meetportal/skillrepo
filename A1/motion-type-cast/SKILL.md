@@ -7,7 +7,7 @@ description: Make a brand film (1080x1920, 30 fps, 18 to 28 s) in Remotion in wh
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, notes, sheets and code are.
 
-Examples: `reels/296-english-type-cast` (one person, four faces: the question "What could go wrong?" loses its letters until "Oh no." is left)@@B_EXAMPLE@@. Starter: `studio/src/v4/starter-type-cast/` (a party, 18 s). Kit: `studio/src/v4/kits/type-cast/`; all faces on two sheets: `gallery.tsx` (Commands).
+Examples: `reels/296-english-type-cast` (one person, four faces: the question "What could go wrong?" loses its letters until "Oh no." is left), `reels/297-hinglish-type-cast` (myth and fact: whatever leans is knocked over with one small word, until the last claim stands because a fact is pushed under it). Starter: `studio/src/v4/starter-type-cast/` (a party, 18 s). Kit: `studio/src/v4/kits/type-cast/`; all faces on two sheets: `gallery.tsx` (Commands).
 
 ## When to use, and when not
 
@@ -45,6 +45,7 @@ Examples: `reels/296-english-type-cast` (one person, four faces: the question "W
 | has learnt something | `newsreader` has read up on it, `young` older and warm, `gloock` tells a story |
 | thinks, whispers | `newsreader-italic` a second thought, `instrument-italic` an aside, `bodoni-italic` a sigh |
 | plain | `familjen` no opinion, `instrument-sans` a colleague |
+| firm, factual | `archivo` upright and solid |
 | office, machine, power | `courier` states it, `spacemono` pedantic, `stencil` orders, `grenze` a verdict |
 
 Pairs that always work (apart 1.5 and more): `dela` + `newsreader`, `unbounded` + `instrument-italic`, `abril` + `spacemono`, `chango` + `antonio`, `shrikhand` + `courier`, `alfa` + `bodoni-italic`, `grenze` + `instrument-sans`. Another face: `tools/add_face.py` (any open licence font with small letters).
@@ -84,6 +85,11 @@ Use each once. The signature needs one of the first five.
 | Scream | fear | 14 | tall thin face over the whole frame, `set: true`, `shiver` |
 | Two verdicts, one place | the same judge | cut | two lines, same role, place and ground, far apart in time |
 | One word louder | stress | | `say: "quite [*1.9:loud]"` |
+| One word is enough | wrong | 5 and 18 | `enter: "knock", shove: "claim"` on the answer, `exit: "topple"` on the claim |
+| It leans | doubtful | 16 | `tip: [{ at: 125, len: 16, rot: 2.2 }]`; a second entry with `rot: 0` sets it upright |
+| Stands on a floor | what is sure | | a ground with `top: 1290`; letters of the same colour on it are one piece with it |
+| Pushed off the page | no discussion | 14 | `exit: "shoved"` and at the same frame a ground with `how: "right"` |
+| Letters step apart | separate | 12 | `open: [{ at, len: 12, px: 40 }]` |
 | All fall down | the plan is off | 16 | `exit: "drain"` |
 | Slow word | patience | 20 | `enter: "spell", enterLen: 4` (frames a letter) or `"rise", enterLen: 24` |
 | One word, a stack of faces | so many | 5 a row | one line for each face, same `width`, `quick: true`, 16 frames in all, then the chosen one alone |
@@ -91,7 +97,7 @@ Use each once. The signature needs one of the first five.
 | Last word | has learnt nothing | 7 | a tiny line of the loud one in the last second |
 | Back to back | disagree | | `align: "l"` high, `align: "r"` low, never the same height |
 
-Taken by the example films, do not repeat as a signature: "Oh no." out of the letters of a question, "cold" to "warm", Spam and Reply on one spot, "Told you." (296)@@B_TAKEN@@. Taken palettes: butter yellow, black, brick (296)@@B_PAL@@; cream, navy, rust with pink (starter). From the references, never rebuild: white grotesque on black with the last word in a blue serif italic; slab capitals and a script stacked for a lyric; words in one heavy face on bright green.
+Taken by the example films, do not repeat as a signature: "Oh no." out of the letters of a question, "cold" to "warm", Spam and Reply on one spot, "Told you." (296); a leaning claim that is toppled by one word, the last one set straight by "Fact." under it, letters that are one piece with the floor (297). Taken palettes: butter yellow, black, brick (296); white, black, one strong blue (297); cream, navy, rust with pink (starter). From the references, never rebuild: white grotesque on black with the last word in a blue serif italic; slab capitals and a script stacked for a lyric; words in one heavy face on bright green.
 
 ## From a line of copy to a picture
 
@@ -112,7 +118,7 @@ Taken by the example films, do not repeat as a signature: "Oh no." out of the le
 ## Six structures
 
 1. **The inner parliament.** One person, three or four moods; the loud one begins, the quiet one decides, the loud one claims it (296).
-2. **Claim and answer.** Two faces, two sides. Each answer is shorter than the claim. In the last line both are in one sentence@@B_STRUCT@@.
+2. **Claim and answer.** Two faces, two sides. Each answer is shorter than the claim. In the last line both are in one sentence (297).
 3. **The interruption.** One never gets to the end of a sentence, until the last one, which is worth it.
 4. **The convert.** The same sentence three times; each time one more word is in the other face.
 5. **The authority.** One voice without a face we know: always the same place, the same ground. First it refuses, then it allows.
@@ -191,12 +197,15 @@ Pixels, y down. Frames are whole numbers, 30 a second. Colours with six figures.
 - **say**: `\n` new row; `[role:words]` another role says them; `[*1.7:word]` larger; `[role*1.7:word]` both; no space before the bracket: one word. Apostrophes become curly by themselves. Capitals as you write them.
 - **Place**: `x, y` is the base line of the first row; `x` is the left edge, middle or right edge by `align`. Without `x`: 80, 540 or 1000. Rows follow at the natural distance, or `lead` in sizes; `rot` degrees.
 - **Size**: one of `size`; `width` (the widest row gets so wide); `width` with `block: true` (every row does, `gap` px between). `manner`: "say" 88, "shout" block of 920, "aside" 46, "whisper" 36 and spelled, "mutter" 30.
-- **Time**: `at`, `beats` one frame for each word (a piece in brackets without space counts as a word, a whole `[*1.7:two words]` as two), `out` the frame it leaves (without: stays). `enter` "cut" "drop" "push" "rise" "left" "right" "grow" "spell", `enterLen`, `exit` "cut" "up" "down" "left" "right" "shrink" "sink" "drain", `exitLen`. A word of another role enters in that role's way unless the line has `enter`.
+- **Time**: `at`, `beats` one frame for each word (a piece in brackets without space counts as a word, a whole `[*1.7:two words]` as two), `out` the frame it leaves (without: stays). `enter` "cut" "drop" "push" "rise" "left" "right" "grow" "spell" "knock", `enterLen`, `exit` "cut" "up" "down" "left" "right" "shrink" "sink" "drain" "topple" "shoved", `exitLen`. A word of another role enters in that role's way unless the line has `enter`.
 - **moves**: `[{ at, len: 18, x, y, size, rot, colour, curve }]`: `size` is times the set size; name only what changes. Curves `even glide soft hand fall cut`.
-- **recast**: `[{ at, word, to, how, len, say, via }]`: `word` is its number from 0 or its text. `how`: "cut" (default), "spread", "blend" (only for the same or nearly the same letters), "run" (needs `via`). The word takes the colour of the new role; on another ground give the cast a second role with the same face and the colour for that ground. With `width` the row stays equally wide. In a line of several rows with `width` but without `block` all rows change size: give the word a line of its own.
+- **recast**: `[{ at, word, to, how, len, say, via }]`: `word` is its number from 0, its text, or "*" for the whole line. `how`: "cut" (default), "spread", "blend" (only for the same or nearly the same letters), "run" (needs `via`). The word takes the colour of the new role; on another ground give the cast a second role with the same face and the colour for that ground. With `width` the row stays equally wide. In a line of several rows with `width` but without `block` all rows change size: give the word a line of its own.
 - **stop**: `{ at: 136, after: 3 }`: word number 3, counted from 0, gets a dash at frame 136, later words never come. Set `at` after that word has landed; the other one cuts in 2 to 6 frames later. **push**: `[{ by: "cops", dx, dy, len }]`.
 - **from**: `{ line: "question", len: 14 }`: letters arrive on the `beats` of this line and start `len` before; the first line's `out` is when the others leave. Capitals count as the same letter; a letter that is missing there simply appears (the check says which).
 - **climb**: 1285: the newest row stands there, older ones go up and out (with `block`, `set: true`). **drift**: 1.03 grows slowly all its life, from its `x`, `y`: with `width` start at 890 or less. **shiver**: `[{ at, len: 18, px: 9 }]`, once.
+- **tip**: `[{ at, len: 16, rot: 2.2, curve }]` leans the line on the corner of its foot, the side it leans to. **open**: `[{ at, len: 12, px: 40 }]` more room between the letters.
+- **shove**: "claim": with `enter: "knock"` and `at` five frames before the other line's `out`: keeps touching it while it topples. **under**: `{ at, colour }` letters change to `colour` where a ground of their own colour comes over them.
+- **Grounds**: `at`, `colour`, `how`, `len`; `top`, `bottom` keep one to a band, for example a floor `{ at: 0, colour: "#1238D8", top: 1290 }`; `from` is the height where a rising one starts.
 - **over: true** may lie on another line; **set: true** may leave the frame, its place and contrast are not checked; **quick: true** one of a run, not read on its own, its time is not checked.
 - Helpers: `<CastFilm film={film} f={f}>` draws all, children lie above; `boxOf(film, "plan", 120)` the ink `[x0, y0, x1, y1]` with all words as they stand at frame 120 (before a `recast` the old word, without a frame the last one); `apart("dela", "newsreader")`; `signs(film, f)` every letter of a frame with its box.
 
