@@ -30,7 +30,7 @@ Examples: `reels/292-english-focus-pull` (a cold email is read line by line; the
 | Lens | 85 mm; f 1.4 to 2.8 for one plane, 120 to 200 for "all sharp"; `blades: 0` soft round, `7` a colder, technical iris |
 | A pull worth seeing | 20 px of blur or more on a word of 150 px, 30 and more on 250 px |
 | Dissolved for good | blur radius 7 times the stroke; a thin far word is gone at 45 px, a 300 px word needs 120 |
-| Soft but guessed | blur radius about a third of the letter's size hides what it says and keeps where it is; a form keeps its outline up to a quarter of its width |
+| Soft but guessed | blur radius half the letter's size hides what it says and keeps where it is, a third can still be read by somebody who tries; a form keeps its outline up to a quarter of its width |
 | Reading zone | x 70 to 1010, y 270 to 1300; middle of the lens x 540, y 820 |
 | Lower third | near soft forms, a word passing, the arc of a giant letter; never text to be read |
 
