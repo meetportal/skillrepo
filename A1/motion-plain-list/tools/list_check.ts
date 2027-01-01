@@ -11,7 +11,7 @@ const film = (await import(path.resolve(file))).film as Film, fault: string[] = 
 const end = (code = 1) => { console.log([...note.map((q) => "NOTE " + q), ...fault.map((q) => "FAULT " + q)].join("\n") || "clean"); process.exit(code); };
 const HEX = /^#[0-9a-fA-F]{6}$/, FORMS = /^(#[0-9a-fA-F]{6}|ink|dim|accent)$/;
 for (const k of ["ground", "ink", "dim", "accent"] as const) if (!HEX.test(film.look?.[k] ?? "")) fault.push(`look.${k} has to be "#rrggbb", is ${JSON.stringify(film.look?.[k])}`);
-const KNOWN = new Set("at len every curve snd add to from beats first last before after tick thru untick refuse strike dim unstrike move swing gap by drop keep out side rename say indent fold into open light only tint color grow x y size lines bare rest back mark unmark remark hole place lead sentence aside under hush flood ink accent".split(" "));
+const KNOWN = new Set("at len every curve snd add to from beats first last before after tick thru untick refuse strike dim unstrike move swing gap by drop keep out side rename say indent fold into open light only tint color resize grow x y size lines bare rest back mark unmark remark hole place lead sentence aside under hush flood ink accent".split(" "));
 const CURVE = ["glide", "soft", "leave", "fall", "hand", "even", "cut", "knock"];
 for (const e of film.events) {
   for (const k of Object.keys(e)) if (!KNOWN.has(k)) fault.push(`event at ${e.at}: there is no property "${k}"`);
@@ -46,6 +46,7 @@ for (const r of rows) {
     if (still && rest > 8 && bad(b) < bad(run.box) + 0.01) run.box = b.map(Math.round);
     run.size = Math.max(run.size, Math.round(q.size));
   }
+  if (r.seen < 1e9 && r.says.some((q) => q.say) && !texts.some((t) => r.says.some((q) => q.say.replace(/\|/g, "") === t.say))) { const b = bs.find((q) => q && q[2] > 1080) ?? bs.find(Boolean); fault.push(`"${r.says.find((q) => q.say)!.say}" is never whole in the frame${b ? `: it reaches from x ${Math.round(b[0])} to ${Math.round(b[2])}, y ${Math.round(b[1])} to ${Math.round(b[3])}` : ""}`); }
   for (const a of r.aside) { const b = asideBox(r, Math.min(film.frames - 1, a.in + 14), sc, a); texts.push({ say: a.say, in: a.in + 8, out: Math.min(a.out, r.gone, film.frames), box: b.box.map(Math.round), size: Math.round(b.s) }); }
 }
 // words of a sentence made from several rows
@@ -56,7 +57,7 @@ const kept = texts.filter((t, i) => !texts.some((q, j) => j !== i && q.say === t
 // 2. rows on each other, and contrast
 for (let i = 0; i < rows.length; i++) for (let j = i + 1; j < rows.length; j++) {
   const a = boxes.get(rows[i]!.id)!, b = boxes.get(rows[j]!.id)!; let n = 0, first = 0;
-  for (const f of F) { const p = a[f], q = b[f]; if (p && q && p[0] < q[2] - 4 && q[0] < p[2] - 4 && p[1] + 4 < q[3] && q[1] + 4 < p[3] && (Math.min(p[3], q[3]) - Math.max(p[1], q[1])) > 0.2 * Math.min(p[3] - p[1], q[3] - q[1])) { if (!n) first = f; n++; } }
+  for (const f of F) { const p = a[f], q = b[f]; if (p && q && p[3] > 0 && q[3] > 0 && p[1] < 1920 && q[1] < 1920 && p[0] < q[2] - 4 && q[0] < p[2] - 4 && p[1] + 4 < q[3] && q[1] + 4 < p[3] && (Math.min(p[3], q[3]) - Math.max(p[1], q[1])) > 0.2 * Math.min(p[3] - p[1], q[3] - q[1])) { if (!n) first = f; n++; } }
   if (n > 11) fault.push(`"${rows[i]!.id}" and "${rows[j]!.id}" lie on each other for ${n} frames from ${first}`);
 }
 for (const r of rows) { let n = 0, first = 0, worst = 9, dim = 0; for (const f of F) { if (!boxes.get(r.id)![f]) continue; const p = palAt(f), c = contrast(inkOf(sc, r, f, p), p.ground), lit = r.lit.at(f) > 0.5; if (lit && c < 4.5) { if (!n) first = f; n++; worst = Math.min(worst, c); } if (!lit && c < 1.9) dim++; } if (n > 8) fault.push(`"${r.id}" has ${worst.toFixed(1)} to 1 against its ground from ${first}, needs 4.5`); if (dim > 8) note.push(`dimmed "${r.id}" is under 1.9 to 1: it looks gone, not dimmed`); }

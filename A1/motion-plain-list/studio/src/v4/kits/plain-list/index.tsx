@@ -35,7 +35,7 @@ const RowView: FC<{ sc: Scene; r: Row; f: number; p: Palette; id: string }> = ({
   const words: ReactNode[] = [], clips: ReactNode[] = [];
   q.words.forEach((w, i) => {
     const s = w.size, rolls = w.roll > 0.002 || w.up > 0.002, dy = (w.roll * (TOP + DIP) - w.up * (TOP + DIP)) * s;
-    const path = <path key={i} d={w.run.word.d} transform={`translate(${w.x} ${w.y + dy}) scale(${s / 1000})`} fill={color} {...(halo ? { stroke: p.ground, strokeWidth: 150, paintOrder: "stroke", strokeLinejoin: "round" as const } : {})} />;
+    const path = <path key={i} d={w.run.word.d} transform={`translate(${w.x} ${w.y + dy}) scale(${s / 1000})`} fill={w.run.tints ? inkOf(sc, r, f, p, w.run) : color} {...(halo ? { stroke: p.ground, strokeWidth: 150, paintOrder: "stroke", strokeLinejoin: "round" as const } : {})} />;
     if (!rolls) { words.push(path); return; }
     const c = `${id}w${i}`;
     clips.push(<clipPath key={c} id={c}><rect x={w.x - s * 0.1} y={w.y - TOP * s} width={(w.run.word.x1 + 0.2) * s} height={(TOP + DIP) * s} /></clipPath>);

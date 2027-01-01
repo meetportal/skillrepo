@@ -21,7 +21,8 @@ export type Act = Base & (
   | { indent: Ids; by: number }
   | { fold: Ids; into: string } | { open: Ids }
   | { dim: Ids } | { light: Ids } | { only: Ids }
-  | { tint: Ids; color: string }
+  | { /** a row, or one word of it: "row:1" */ tint: Ids; color: string }
+  | { resize: Ids; size: number }
   | { grow: string; x: number; y: number; size: number; lines?: string[]; bare?: boolean; rest?: "push" | "stay" }
   | { back: string }
   | { mark: string } | { unmark: true }
@@ -43,7 +44,7 @@ export type Film = {
 type Stroke = { on: number; len: number; off: number; offLen: number; max: number };
 const drawn = (q: Stroke, f: number) => (f < q.on ? 0 : q.max * CURVES.soft(lin(f, q.on, q.len)) * (1 - CURVES.leave(lin(f, q.off, q.offLen))));
 type Flip = { at: number; len: number; from: string; to: string };
-export type WordRun = { word: Word; x: Track; y: Track; roll: Track; in: number; out: number; outLen: number; fixed?: { k: Track; x: number; y: number; size: number } };
+export type WordRun = { word: Word; x: Track; y: Track; roll: Track; in: number; out: number; outLen: number; tints?: Flip[]; fixed?: { k: Track; x: number; y: number; size: number } };
 export type Row = {
   id: string; data: RowData; list: string | null; words: WordRun[]; says: { at: number; say: string }[];
   x: Track; y: Track; push: Track; size: Track; lit: Track; open: Track; tilt: Track; markOn: Track; side: { at: number; len: number; by: number }[];
@@ -57,14 +58,14 @@ export type Contact = { f: number; what: string; snd: Snd | false };
 export type Scene = { film: Film; style: Style; cap: number; xh: number; rows: Map<string, Row>; palettes: Palette[]; pointer: { at: number; len: number; row: string | null }[]; contacts: Contact[]; spans: { f: number; end: number; what: string; row: string }[]; hang: number; pen: number };
 
 const list = (v: Ids) => (Array.isArray(v) ? v : [v]);
-export const VERBS = ["add", "tick", "untick", "refuse", "strike", "unstrike", "move", "gap", "drop", "out", "rename", "indent", "fold", "open", "dim", "light", "only", "tint", "grow", "back", "mark", "unmark", "remark", "hole", "place", "sentence", "aside", "hush", "flood"] as const;
+export const VERBS = ["add", "tick", "untick", "refuse", "strike", "unstrike", "move", "gap", "drop", "out", "rename", "indent", "fold", "open", "dim", "light", "only", "tint", "resize", "grow", "back", "mark", "unmark", "remark", "hole", "place", "sentence", "aside", "hush", "flood"] as const;
 export type Verb = (typeof VERBS)[number];
 export const verbOf = (e: Act): Verb => {
   const v = VERBS.filter((k) => k in e && !(k === "mark" && "remark" in e) && !(k === "dim" && ("strike" in e || "flood" in e)));
   if (v.length !== 1) throw new Error(`event at ${e.at}: needs exactly one verb, has ${v.length ? v.join(" and ") : `none of ${VERBS.join(", ")}`}`);
   return v[0]!;
 };
-const LEN: Record<Verb, number> = { add: 12, tick: 9, untick: 8, refuse: 18, strike: 8, unstrike: 9, move: 24, gap: 16, drop: 18, out: 10, rename: 12, indent: 12, fold: 16, open: 16, dim: 6, light: 6, only: 6, tint: 5, grow: 20, back: 20, mark: 12, unmark: 6, remark: 10, hole: 12, place: 22, sentence: 24, aside: 10, hush: 7, flood: 18 };
+const LEN: Record<Verb, number> = { add: 12, tick: 9, untick: 8, refuse: 18, strike: 8, unstrike: 9, move: 24, gap: 16, drop: 18, out: 10, rename: 12, indent: 12, fold: 16, open: 16, dim: 6, light: 6, only: 6, tint: 5, resize: 16, grow: 20, back: 20, mark: 12, unmark: 6, remark: 10, hole: 12, place: 22, sentence: 24, aside: 10, hush: 7, flood: 18 };
 /** distance of the lines of one row, in sizes */
 const LINE = 1.02;
 const FAR = 1e9, scenes = new WeakMap<Film, Scene>();
@@ -212,7 +213,8 @@ export const build = (film: Film): Scene => {
     else if ("hush" in e) { const r = here(e.hush, e.at); r.aside.forEach((o) => { if (o.out === FAR) o.out = e.at; }); }
     else if ("flood" in e) { const p = palettes[palettes.length - 1]!; if (e.from && !["below", "above"].includes(e.from)) here(e.from, e.at); palettes.push({ ground: e.flood, ink: e.ink ?? p.ink, dim: e.dim ?? p.dim, accent: e.accent ?? p.accent, at: e.at, len: e.from ? len : 0, from: e.from }); spans.push({ f: e.at, end: e.at + len, what: verb, row: e.from ?? "" }); tell(e.at + 1, "flood", e, { s: "deep", note: "D2", db: -17 }); }
     else if ("dim" in e || "light" in e || "only" in e) { const ids = list("dim" in e ? e.dim as Ids : "light" in e ? e.light : e.only); ids.forEach((id, k) => here(id, e.at).lit.to("dim" in e ? 0 : 1, T(k), len, "even")); if ("only" in e) for (const r of rows.values()) if (r.seen <= e.at && r.gone > e.at && !ids.includes(r.id)) r.lit.to(0, e.at, len, "even"); }
-    else if ("tint" in e) list(e.tint).forEach((id, k) => { const r = here(id, T(k)), q = r.tints[r.tints.length - 1]; r.tints.push({ at: T(k), len, from: q ? q.to : "ink", to: e.color }); });
+    else if ("resize" in e) list(e.resize).forEach((id, k) => { const r = here(id, T(k)), l = lists.get(r.list!)!; r.ratio = e.size / l.size; settle(l, T(k), len, e.curve ?? "glide"); spans.push({ f: T(k), end: T(k) + len, what: verb, row: id }); });
+    else if ("tint" in e) list(e.tint).forEach((id, k) => { const [rid, n] = id.split(":"); if (n !== undefined) { const r = here(rid!, T(k)), w = r.words.filter(alive)[Number(n)]; if (!w) throw new Error(`event at ${e.at}: "${id}" is row:word, and words are counted from 0`); const t = (w.tints ??= []), q = t[t.length - 1]; t.push({ at: T(k), len, from: q ? q.to : "ink", to: e.color }); return; } const r = here(id, T(k)), q = r.tints[r.tints.length - 1]; r.tints.push({ at: T(k), len, from: q ? q.to : "ink", to: e.color }); });
     else if ("grow" in e) {
       const r = here(e.grow, e.at), curve = e.curve ?? "glide"; const y = r.y.last + r.push.last; r.poster = true;
       r.x.to(e.x, e.at, len, curve); r.y.to(e.y, e.at, len, curve); r.push.to(0, e.at, len, curve); r.size.to(Math.log(e.size), e.at, len, curve); if (e.bare) r.markOn.to(0, e.at, 8, "soft"); else r.markOn.to(1, e.at, 10, "soft");
@@ -245,7 +247,7 @@ export const rowAt = (sc: Scene, r: Row, f: number) => {
   }
   return { x, y, size, words, seen: f >= r.seen && f < r.gone, open: r.open.at(f), tilt: r.tilt.at(f), lit: r.lit.at(f), markOn: r.markOn.at(f), markX: x - sc.hang * size, markY: y - (sc.cap / 2) * size };
 };
-export const inkOf = (sc: Scene, r: Row, f: number, p: Palette) => { const named = (c: string) => (c === "ink" ? p.ink : c === "dim" ? p.dim : c === "accent" ? p.accent : c); let c = p.ink; for (const t of r.tints) if (f >= t.at) c = tint(named(t.from), named(t.to), lin(f, t.at, t.len)); return tint(p.dim, c, r.lit.at(f)); };
+export const inkOf = (sc: Scene, r: Row, f: number, p: Palette, w?: WordRun) => { const named = (c: string) => (c === "ink" ? p.ink : c === "dim" ? p.dim : c === "accent" ? p.accent : c); let c = p.ink; for (const t of w?.tints ?? r.tints) if (f >= t.at) c = tint(named(t.from), named(t.to), lin(f, t.at, t.len)); return tint(p.dim, c, r.lit.at(f)); };
 export const strokeAt = drawn;
 /** Box of the words of a row that stand still enough to be read: x0 y0 x1 y1, or null. */
 export const boxOf = (sc: Scene, r: Row, f: number): [number, number, number, number] | null => {
@@ -253,4 +255,4 @@ export const boxOf = (sc: Scene, r: Row, f: number): [number, number, number, nu
   const on = q.words.filter((w) => Math.abs(w.roll) < 0.06 && w.up < 0.05); if (!on.length) return null;
   return [Math.min(...on.map((w) => w.x + w.run.word.x0 * w.size)), Math.min(...on.map((w) => w.y + w.run.word.y0 * w.size)), Math.max(...on.map((w) => w.x + w.run.word.x1 * w.size)), Math.max(...on.map((w) => w.y + w.run.word.y1 * w.size))];
 };
-export const asideBox = (r: Row, f: number, sc: Scene, a: Row["aside"][number]) => { const q = rowAt(sc, r, f), last = a.words[a.words.length - 1]!, s = a.size * q.size, end = Math.max(0, ...q.words.filter((w) => w.run.out === FAR).map((w) => w.x + w.run.word.x1 * w.size)), x = a.under ? q.x : end + 0.3 * q.size, y = a.under ? q.y + 0.47 * q.size : q.y; return { x, y, s, box: [x, y - sc.cap * s, x + (last.x + last.x1) * s, y + 0.2 * s] as [number, number, number, number] }; };
+export const asideBox = (r: Row, f: number, sc: Scene, a: Row["aside"][number]) => { const q = rowAt(sc, r, f), last = a.words[a.words.length - 1]!, s = a.size * q.size, end = Math.max(0, ...q.words.filter((w) => w.run.out === FAR).map((w) => w.x + w.run.word.x1 * w.size)), x = a.under ? q.x : end + 0.3 * q.size, y = a.under ? q.y + (0.17 + sc.cap * a.size) * q.size + r.wrapAt.length * LINE * q.size : q.y; return { x, y, s, box: [x, y - sc.cap * s, x + (last.x + last.x1) * s, y + 0.2 * s] as [number, number, number, number] }; };
