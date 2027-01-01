@@ -23,7 +23,7 @@ export type Press = { at: number; press: Group; until?: number; deep?: number; q
 export type Tint = { at: number; tint: Group; look: string; len?: number };
 export type Event = Spell | Move | Swap | Out | Lie | Turn | Knock | Lift | Press | Tint;
 
-export type Line = { at: number; out?: number; text: string; place?: Cell; x?: number; y?: number; size: number; align?: "l" | "c" | "r"; how?: "set" | "rise" | "cut"; ink?: string; last?: number; set?: boolean; becomes?: { at: number; text: string }[] };
+export type Line = { at: number; out?: number; text: string; place?: Cell; x?: number; y?: number; size: number; align?: "l" | "c" | "r"; how?: "set" | "rise" | "cut"; ink?: string; last?: number; set?: boolean; hold?: boolean; becomes?: { at: number; text: string }[] };
 /** `cols: [from, to]` and `rows: [from, to]` in cells, both may be left out. */
 export type Field = { color: string; cols?: [number, number]; rows?: [number, number] };
 export type CameraKey = { at: number; len?: number; on: Cell; zoom?: number; y?: number; curve?: Curve };
@@ -66,7 +66,7 @@ const KEYS: Record<string, string[]> = {
   lie: ["lie", "spots", "way", "at", "len", "gap", "order", "curve", "quiet"],
   turn: ["turn", "into", "axis", "look", "id", "at", "len", "gap", "order", "curve", "quiet", "set"],
   knock: ["knock", "dir", "far", "len", "at", "quiet"], lift: ["lift", "until", "high", "gap", "at", "quiet"], press: ["press", "until", "deep", "at", "quiet"], tint: ["tint", "look", "len", "at"],
-  line: ["at", "out", "text", "place", "x", "y", "size", "align", "how", "ink", "last", "set", "becomes"],
+  line: ["at", "out", "text", "place", "x", "y", "size", "align", "how", "ink", "last", "set", "hold", "becomes"],
   field: ["color", "cols", "rows"],
   camera: ["at", "len", "on", "zoom", "y", "curve"],
 };
@@ -347,7 +347,7 @@ export const at = (film: Film, id: string, f: number) => {
 };
 /** Place of a plain line: left edge and base line in screen px at a frame. */
 export const linePlace = (film: Film, l: Line, f: number) => {
-  const k = l.place ? cameraAt(film, f).zoom : 1, size = l.size * k, w = setLine(film.look.face, l.text, size).w, a = l.align ?? (l.place ? "l" : "c");
+  const k = l.place ? cameraAt(film, f).zoom : 1, size = l.size * (l.hold ? 1 : k), w = setLine(film.look.face, l.text, size).w, a = l.align ?? (l.place ? "l" : "c");
   let x = l.x ?? 540, y = l.y ?? 1100;
   if (l.place) { const s = stepOf(film) * k, half = (s - (film.look.gapPx ?? 7) * k) / 2; [x, y] = toScreen(film, f, ...l.place); y += size / 2; x += a === "l" ? -half : a === "r" ? half : 0; }
   return { x: a === "l" ? x : a === "r" ? x - w : x - w / 2, y, size, w };

@@ -7,7 +7,7 @@ description: Make a brand film (1080x1920, 30 fps, 18 to 28 s, or one scene of t
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, word times, notes, sheets and code are.
 
-Examples: `reels/286-english-letter-tiles` (HELLO? NOT HERE, and one tile makes THERE of it), `reels/287-hinglish-letter-tiles` (EXAMPLE287). Starter: `studio/src/v4/starter-letter-tiles/` (a tea room, 19 s). Every way and turn on one sheet: `gallery.ts` (Commands).
+Examples: `reels/286-english-letter-tiles` (HELLO? NOT HERE, and one tile makes THERE of it), `reels/287-hinglish-letter-tiles` (the O of ERROR is the O of OK; EK, one domain, carries everything; E and R change places and it is REPLY). Starter: `studio/src/v4/starter-letter-tiles/` (a tea room, 19 s). Every way and turn on one sheet: `gallery.ts` (Commands).
 
 ## When to use, and when not
 
@@ -55,7 +55,8 @@ Examples: `reels/286-english-letter-tiles` (HELLO? NOT HERE, and one tile makes 
 2. Look for **the pair that is the argument**: the wrong word and the right one share nearly all tiles. Build the film round it. HERE and THERE: one tile in front. LATE and TEA: the L must go.
 3. Look upwards: rows read as one sentence. HELLO? over NOT over HERE is an answer. HEY! over HELLO over THERE is one too.
 4. For each other line ask, and stop at the first that works: **(a)** one tile comes, goes or changes place; **(b)** the word itself does what the line says (leaves, falls apart, comes back, is pushed); **(c)** the place on the ground says it; **(d)** a plain line says it. Else leave the line to the voice.
-5. Count the letters of the name. Which earlier picture has the same number in the same rows? It turns over into the name.
+5. Look for one tile that belongs to two words of the story (the O of ERROR and OK): stronger than any new word.
+6. Count the letters of the name. Which earlier picture has the same number in the same rows? It turns over into the name.
 
 | Line | Bad | Good |
 |---|---|---|
@@ -78,6 +79,9 @@ Use each once, the ones from "One tile walks out" on only once in a film and as 
 | Drops out and lies there | less, given up | 13 | `lie: ["T", "H2"], spots: [[-0.1, 5.2, -11], [1.1, 5.8, 7]], curve: "fall"` |
 | Comes out of the waste | we had it all along | 13, 5 apart | `spell: "HERE", use: ["H2", "E2", "R", "E3"], gap: 5` |
 | Knocked out | no, this one | 10 | `lie: "!"` 6 frames before `spell: "HELLO?", from: "right", curve: "hit"` |
+| One tile, two words | the cure is part of the fault | 10 | `move: "O", by: [0, 1]` out of ERROR beside a waiting K, `press: ["O", "K"]`, back with `curve: "hit"` |
+| The load | everything on two tiles | 30 | rows laid one on the other, the widest on top, over a word of two |
+| One each | a place for everyone | 48 | `spell: "A L A G"`, then M A I L one tile at a time above them |
 | Two change places | think again | 14 | `swap: ["T", "E"]` (one goes round above, one below) |
 | Same letters, new word | the same, understood | 24 to 30 | `spell: "MATES", gap: 5` after `STEAM` |
 | Hops over the row | in a hurry, skips the queue | 12 to 16 | `move: "T", to: [3, 1], way: "hop"` |
@@ -98,7 +102,7 @@ Use each once, the ones from "One tile walks out" on only once in a film and as 
 | Two too many have the last word | and on it goes | 17 | blank tiles `lie` straight in the lower third, `turn: ["R", "E3"], into: "HI", id: "hi", set: true` 64 frames before the end, `out` in the last 20 |
 | Answer comes with the question | it got through | 13 | in a look of its own, hung at the other edge: `spell: " HEY/HELLO", id: "reply", from: "above", gap: 0, curve: "hit"` |
 
-Taken by the example films, do not repeat as a signature: HELLO? NOT HERE, a T that leaves for another ground and makes THERE of HERE, HEY! HELLO THERE that turns over into the name, two spare tiles that say HI (286); TAKEN287; the late L that comes home to LEAF (starter). Taken palettes: dusty rose, deep rose, ivory, oxblood (286); off white, cobalt, yellow (287); sage, cream, orange (starter). From the references, never rebuild: tiles with points on a grey table in perspective; wooden tiles laid by a hand.
+Taken by the example films, do not repeat as a signature: HELLO? NOT HERE, a T that leaves for another ground and makes THERE of HERE, HEY! HELLO THERE that turns over into the name, two spare tiles that say HI (286); an O that falls out of ERROR to make OK, OK turned to EK, ERROR turned to REPLY, MAIL letter by letter over ALAG, K that steps under .CO (287); the late L that comes home to LEAF (starter). Taken palettes: dusty rose, deep rose, ivory, oxblood (286); off white, cobalt, yellow (287); sage, cream, orange (starter). From the references, never rebuild: tiles with points on a grey table in perspective; wooden tiles laid by a hand.
 
 ## Six structures
 
@@ -191,7 +195,7 @@ Every event has `at`; those that bring tiles to a place (spell, move, swap, out,
 - **knock**: `dir`, `far` in cells (0.1). **lift**: `until`, `high` (1), `gap`. **press**: pushed into the ground until `until` (5 frames), `deep` (0.7). **tint**: `look`, without turning.
 - **fields**: another ground for another place: `fields: [{ cols: [-60, -2.4], color: "#A3525A" }]` (also `rows`; in cells, a tile reaches half a cell to each side of its number). The camera travels over the border; lines there take their own `ink`.
 - **looks**: more colours: `look.looks: { night: { tile: "#1B2A4A", ink: "#FFFFFF" } }`, then `look: "night"` or at the start `paint: { T: "night" }`.
-- **lines**: `place` a cell (moves with the camera; the text begins at the edge of that tile) or `x, y` in px; `how` "set" letter by letter, "rise" from its base line, "cut"; `ink`; `last` frame of the last spoken word; `set: true` not checked.
+- **lines**: `place` a cell (moves with the camera; the text begins at the edge of that tile) or `x, y` in px; `how` "set" letter by letter, "rise" from its base line, "cut"; `ink`; `last` frame of the last spoken word; `hold: true` keeps its size while the camera zooms; `set: true` not checked.
 - **lines, becomes**: `becomes: [{ at: 600, text: "from its own domain" }]` changes only the words that differ.
 - **camera**: `on` cell point at the middle, `zoom`, `y` where on the screen (820), `len`, `curve`. The first key at 0. To travel with a tile give both the same `at`, `len` and `curve: "glide"`.
 
@@ -202,6 +206,8 @@ Parts for own scenes: `<TilesFilm film={film} f={f}>` draws all, its children li
 - The list "what stands, whenever everything lies still" is the film as a reader gets it. Read it aloud.
 - **"lie in one another"**: give `gap` more frames, `way: "hop"`, or let the one that is in the way start first (`order`). A tile that waits still fills its cell.
 - **It lands later than it should**: "auto" lets a tile wait until its way is free; the check lists who waits how long. Take `way: "hop"` and it goes at once.
+- **Everybody waits twenty frames**: the event that clears a row must lie before the one that fills it.
+- **Blank tiles say nothing by themselves**: give a block a letter as soon as it stands for something.
 - **The wrong L went**: two of a kind. Name them with `use`, or give the word its old `id`.
 - **A spelling by accident**: T left of HERE with a cell between reads "T HERE". Good when you want it, check it when not.
 - **Lines under tiles**: a line stands one row under the last row, and tiles may pass over it, never rest on it. The check finds it.
