@@ -1,0 +1,7 @@
+.venv/
+out/
+node_modules/
+studio/public/vo/*/vo.wav
+reels/starter-voice-line/
+studio/public/vo/*
+!studio/public/vo/*-voice-line/
