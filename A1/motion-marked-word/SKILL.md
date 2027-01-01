@@ -23,7 +23,7 @@ Examples: `reels/294-english-marked-word` (every page finds something guilty; th
 4. **Each page another face, never another idea of layout for its own sake.** A poem is centred or flush and short, a notice has a bold head, a letter is written by hand, an invoice has lines.
 5. Sharp round the word, softer to the edges. Named phrases stay sharp wherever they stand.
 6. Two to four stocks of nearly the same brightness: white, mist, pale grey, or cream and blush. No torn paper, grain, shadow, desk.
-7. The word may be one of many, a headline over small text, or alone. Use all three sizes.
+7. The word may be one of many, a headline over small text, or alone. Use all three sizes. A page in a run has at least seven lines; one line reads as a flash.
 
 | Thing | Value |
 |---|---|
@@ -89,10 +89,8 @@ Use each once. The signature needs one of the first five.
 | The word shrinks into a page | it was only one of many | 14 | `stage` to x height 36, then a shot with `build` |
 | Page set round the word | fresh start | 9 to 12 | `build: { at, len: 10 }` |
 | Page slides away under it | that is over | 10 | `clear: { how: "up" }`, next shot `build: { how: "up" }` |
-| Text turns pale | never mind the rest | 14 | `clear: { how: "pale", to: 0.25 }` |
 | Strokes along the voice | listen | 14 to 18 | several `marks` with their own `at` |
 | Mark is taken off | acquitted, done | 10 | `out: { at, len }` |
-| A word is taken out, the line closes up | less | 14 | `edit` to a page without it |
 | Focus comes | now I see | 20 | `soft: [[0, 2.5], [20, 1]]` |
 | Dark page | the night before | cut, once | `paper`, `ink` on the page, `look.onMark` |
 | Ending writes itself | and one more thing | 0.4 to 1 a letter | a list of `edit`, each to the same page with one more block: `blocks: [...].slice(0, n)` |
@@ -115,7 +113,7 @@ Taken by the example films, do not repeat as a signature: a mark that grows over
 ## Colour, type, sound
 
 - Stock first, all within 12 percent of brightness of each other. Ink near black with a little of the hue of the stock. Marker: the lightest strong colour that still has 4.5 to 1 under the ink: yellow green, amber, orange, sky, coral. A dark marker needs `look.onMark`.
-- Faces by kind (each name below is a value of `face`; 36 in the kit, see the sheet): **book** garamond, baskerville, newsreader, spectral, alegreya; **printed, formal** bodoni, oldstandard; **machine** courier, plexmono; **notice, form** franklin, worksans, barlow, archivonarrow, jost; **catalogue, manual** zilla, rokkitt; **hand** aurore, caveat; **card, invitation** formal. Italics: garamond, bodoni, oldstandard, baskerville, newsreader, spectral, alegreya. Bold: bodoni, oldstandard, newsreader, courier, franklin, worksans, barlow, archivonarrow, jost, zilla, rokkitt. Write `*word*` for the italic and `**word**` for the bold of the same family, or name it: `face: "bodoni-bold"`.
+- Faces by kind (each name below is a value of `face`; 37 in the kit, see the sheet): **book** garamond, baskerville, newsreader, spectral, alegreya; **printed, formal** bodoni, oldstandard; **machine** courier, plexmono; **notice, form** franklin, worksans, barlow, archivonarrow, jost; **catalogue, manual** zilla, rokkitt; **hand** aurore, caveat; **card, invitation** formal. Italics: garamond, bodoni, oldstandard, baskerville, newsreader, spectral, alegreya. Bold: bodoni, oldstandard, newsreader, courier, franklin, worksans, barlow, archivonarrow, jost, zilla, rokkitt. Write `*word*` for the italic and `**word**` for the bold of the same family, or name it: `face: "bodoni-bold"`.
 - Six to nine faces a film. Neighbours in a run differ in kind, not in weight. Widths of the word differ by less than a third, else the mark jumps: typewriter faces are the widest.
 - Sound: every cut has a small paper sound by itself (`cuts`, -27, `false` for none), every stroke the felt tip (`felt`, -26). Add only the big events: `deep` and `stamp` for the verdict, `tap` a letter in three notes of one chord, `pluck` when a mark closes. Others: `marker page slip click tick key thud glass pop air drag draw stretch rim tom hat sheet crease land pat tear ink dot lift swish`. Bed -36 to -40, silent before the signature. Without a voice: put the cuts on a pulse (15 frames, in runs 5 or 3), one bar of silence before the turn, `cuts: -20`.
 
@@ -171,8 +169,8 @@ export const film: Film = {
   look: { paper: "#F3EFE6", ink: "#1D2B3A", mark: "#FFC21A", face: "baskerville" },   // soft: 1, clear: [680, 400] half width and height that stay sharp, onMark: "#FFFFFF"
   slot: { x: 540, y: 830, xh: 62 },
   pages: {
-    note: { width: 1100, leading: 1.4, text: "Dear both, the dog looks so [late] that ..." },
-    shop: { paper: "#E9EBEA", blocks: [{ text: "{head:Notice}", face: "franklin-bold", size: 1.5 }, { rule: 5, width: 860 }, { text: "We open [late] today ...", face: "franklin", width: 900 }] },
+    note: { place: false, width: 1300, leading: 1.4, text: "Dear both,\nit is so [late] that\nthe dog has gone to\nbed without us, and\nhe took the lamp." },
+    shop: { paper: "#E9EBEA", place: false, blocks: [{ text: "{head:Notice}", face: "franklin-bold", size: 1.5 }, { rule: 5, width: 800 }, { text: "Open [late] today,\nfor everybody who\nis late every day.", face: "franklin", width: 1300 }] },
   },
   shots: [
     { at: 0, page: "note", marks: [{ on: "@", at: 2, len: 10 }] },
@@ -190,8 +188,8 @@ All lengths are px on the screen while the slot has its first x height (`slot.xh
 - **Page**: `text` or `blocks`, and for all blocks `face, size, width, align, leading, track, ink, list, leader, indent`; only for the page `paper`, `mark` (its marker colour), `before` (px kept free before the word, for a mark with `lead`), `place`: 0 to 1, where in its line the word should fall, 0.5 if not said; the kit makes the column up to a sixth wider or narrower for it. `place: false` keeps the width: use it with your own line breaks (and then a generous `width`, 1100 to 1400, or your lines break once more). Pages in which the block with the word is centred and pages with tabs keep it always.
 - **Block**: `text, face, size` (x height as a multiple of the word's), `width`, `x`, `align` "l" "c" "r" "j", `leading` in type sizes, `gap` above in line steps (may be negative), `indent` px, `track` thousandths, `list` "dash" "dot" "ring" "box" (a mark before each `\n`), `rule: 5` a line instead of text, `leader: ""` a tab without dots, `beside: true` starts at the height of the block before (a second column, with `x`).
 - **Shot**: `at`, `page`, and if wanted `marks` (not said: the word is marked; `[]`: nothing is), `read` (names that are read without being marked: sharp, and checked), `push: 0.02` (the page comes nearer about the word, the word keeps its size), `soft` a number or `[[frame, value], ...]`, `set: true` (not checked for reading time).
-  - `clear: { at, len, how, keep, to }` the other text goes; `build: { at, len, how, keep }` it comes. `how`: `in` `out` `lines` `up` `down` `left` `right` `pale` `cut`. The word always stays, others if they are in `keep`.
-  - `edit: { at, page, len, arrive, step, marks, read }` or a list of them: sets the other page's text in the lines of this one. New words push their neighbours away from the slot and come letter by letter from `arrive` on, `step` frames a letter; words that are gone let the line close up. Both pages must be the same text except for these words.
+  - `clear: { at, len, how, keep, to }` the other text goes; `build: { at, len, how, keep }` it comes. `how`: `in` `out` `lines` `up` `down` `left` `right` `cut`, and `pale` with `to: 0.25` (what is left of the ink). The word always stays, others if they are in `keep`.
+  - `edit: { at, page, len, arrive, step, marks, read }` or a list of them: sets the other page's text in the lines of this one. New words push their neighbours away from the slot and come letter by letter from `arrive` on, `step` frames a letter; words that are gone let the line close up (a device of its own: less). Both pages must be the same text except for these words.
   - `carry: 16`: phrases that have the same name on the page before glide to their new places; the rest is cut. `carry: { len: 16, map: { "@": "name" } }`: the new `@` comes from the old `name`.
 - **Mark**: `{ on, at, len, from, lead, trail, out, ink }`. `on` a name, or `"not+@"` for one stroke over both. Without `at` it is there from the cut. `from: "r"` from the right. `lead: [[frame, px, frames it takes], ...]` how far it reaches before the word; `trail` behind it. `room("not", "late", "newsreader", 62)` is the px a word needs: word, its neighbour, face, x height of the slot.
 - **Gap over several pages**: page `before: 0.4 * need`, mark `lead: [[0, 0.2 * need, 0], [at + 1, 0.4 * need, 8]]`, with `need = room(...)` of that page's face; the last page `before: need`, then `edit` to the same text with `{not:not} [late]` (that page without `before`). At first the neighbour stands close to the word, moved in from the left edge by what is still free; the mark pushes it back to its place. On a page where the line begins far enough to the right, `lead` alone does it, without `before`, as in the starter. Before the gap there are 470 px less half the word less `room()`: for "as long" in newsreader 225 px, so "for ", not "Keep it ". Insert one short word; the rest of its phrase already stands on the next line.
@@ -216,13 +214,11 @@ end: { align: "c", blocks: [{ text: "{free:Start free at}", face: "franklin", si
 - **"stands ... and is cut at the side"**: running text goes off the frame on a page that is read. `place: false` and your own `\n`, lines no longer than the table above says.
 - **"breaks over two lines"**: `~` between the words of the phrase, or a smaller `size`.
 - **Flicker**: pages with a very different amount of text or type size in one run. The check names the second. Same size, same number of lines, stock of equal tone. Big heads change place from page to page: keep them directly above the slot in a run.
-- **A page with one line of text** in a run reads as a flash: fill it, at least seven lines.
 - **A kept phrase grows over the edges** before it is carried to its smaller place: begin stage and `carry` on the same frame, not one after the other.
 - **Phrases that wrap differently on two pages and are carried** cross each other: `~` in both, or the same breaks.
-- **Nothing moves for two seconds**: cut once more (the same phrase on a second page, larger), or a slow `stage`. Do not add decoration.
+- **Nothing moves for two seconds**: cut once more (the same phrase on a second page, larger), or a slow `stage`.
 - **"the last frames are frozen"**: put the last mark 20 to 30 frames before the end and let the stage creep with `even`.
 - **Digits are a fault** in every text: write numbers as words. Signs a face lacks are named.
-- Filler that is only filler. If a page is shown for three frames somebody will pause on it.
 
 ## Other subjects
 
