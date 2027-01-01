@@ -26,7 +26,7 @@ type When = {
 };
 type Cells = { cells: Cell[] | "all" };
 export type Act =
-  | (When & Cells & { do: "turn"; by?: number; /** n by n tiles turn as one square; `cells` names their left top tiles */ block?: number })
+  | (When & Cells & { do: "turn"; /** quarters, or a rule for each cell: (c) => c % 2 ? 1 : -1 */ by?: number | ((c: number, r: number) => number); /** n by n tiles turn as one square; `cells` names their left top tiles */ block?: number })
   | (When & Cells & { do: "mess"; seed?: number })
   | (When & { do: "solve"; goal: Put[]; /** tiles outside the goal: leave them (default) or turn them over to this */ rest?: string; /** open ends are meant */ loose?: boolean })
   | (When & Cells & { do: "over"; to: string | ((c: number, r: number) => string); axis?: "x" | "y" })
@@ -234,10 +234,11 @@ const compile = (film: Film, all: Map<string, Life[][]>, b: Board, act: Act, ind
   const ratchet = act.do === "ratchet";
   if (ratchet && !act.beats?.length) throw new Error(`${where}: ratchet needs beats, the frame of each click`);
   if (act.do === "turn" || act.do === "ratchet") {
-    const by = act.by ?? 1, n = act.block ?? 1, beats = act.do === "ratchet" ? act.beats : undefined;
-    const way = beats ? { how: "ratchet" as const, beats, part: beats.map((_, k) => (act.do === "ratchet" && act.grow ? (2 * (k + 1)) / (beats.length * (beats.length + 1)) : 1 / beats.length)), tuck: act.tuck ?? 0, at: beats[0]!, len: beats[beats.length - 1]! - beats[0]! + 6 } : { how: "turn" as const };
-    if (!Number.isInteger(by) || by === 0) throw new Error(`${where}: by must be a whole number of quarters, not ${by}`);
+    const law = act.by ?? 1, n = act.block ?? 1, beats = act.do === "ratchet" ? act.beats : undefined;
+    const way = beats ? { how: "ratchet" as const, beats, part: beats.map((_, k) => (act.do === "ratchet" && act.grow ? (6 * (k + 1) ** 2) / (beats.length * (beats.length + 1) * (2 * beats.length + 1)) : 1 / beats.length)), tuck: act.tuck ?? 0, at: beats[0]!, len: beats[beats.length - 1]! - beats[0]! + 6 } : { how: "turn" as const };
     cells.forEach((cell, i) => {
+      const by = typeof law === "function" ? law(...cell) : law;
+      if (!Number.isInteger(by) || by === 0) throw new Error(`${where}: by must be a whole number of quarters, not ${by}`);
       if (n === 1) { add(cell, { ...base, tuck, at: at[i]!, ...way, b: turned(latest(life(cell)), by), by, u: mid(cell) }); return; }
       const now = Array.from({ length: n * n }, (_, k) => latest(life([cell[0] + (k % n), cell[1] + Math.floor(k / n)])));
       for (let k = 0; k < n * n; k++) {
@@ -304,7 +305,7 @@ export const placeAt = (film: Film, board: string, c: number, r: number, f0: num
 
 /* ---- runners ---- */
 /** L: length of the way through the tile */
-export type Visit = { L: number; c: number; r: number; a: number; b: number; kind: Tile["kind"]; f0: number; f1: number; u: number[] };
+export type Visit = { L: number; /** where it stood before its tile was turned over, px: it slides from there */ slip?: [number, number]; c: number; r: number; a: number; b: number; kind: Tile["kind"]; f0: number; f1: number; u: number[] };
 export type Track = { run: Run; fill: string; at: number; visits: Visit[]; hits: { f: number; v: number; c: number; r: number }[]; waits: [number, number, string][]; end: number };
 const TRACKS = new WeakMap<Film, Track[]>();
 const speedAt = (run: Run, f: number) => (Array.isArray(run.speed) ? run.speed.reduce((v, [a, s]) => (f >= a ? s : v), run.speed[0]![1]) : run.speed ?? 14);
@@ -322,7 +323,7 @@ export const tracks = (film: Film): Track[] => {
       bodies.push({ t, v: speedAt(run, run.at), u: 0, cur: undefined as unknown as Visit, done: false, go: 0, waitFrom: -1, L: 0 });
     }
   }
-  const seenAs = (p: Pose): Tile => (p.moving && p.t > 0.8 ? p.move!.b : p.tile);
+  const seenAs = (p: Pose): Tile => (p.moving && p.t > 0.8 ? p.move!.b : p.tile); // while it is turned over p.tile is already the face that shows
   const enter = (q: Body, c: number, r: number, side: number, f: number): boolean => {
     const b = boardOf(film, q.t.run.board), l = lives(film, b.id)[r]?.[c];
     if (!l) return false;
@@ -356,6 +357,21 @@ export const tracks = (film: Film): Track[] => {
     }
     const [hc, hr] = placeAt(film, b.id, q.cur.c, q.cur.r, q.cur.f0, f);
     const here = pose(lives(film, b.id)[hr]![hc]!, hc, hr, s, f);
+    // its tile was turned over while it waited in it: it goes on by the way on the new face, as far along as it was
+    const flip = lives(film, b.id)[hr]![hc]!.moves.find((m) => m.how === "over" && m.at + m.len / 2 > f - 1 && m.at + m.len / 2 <= f && m.at > q.cur.f0);
+    if (flip) {
+      const was = q.cur, before = onWay(was.kind, was.a, was.b, q.u, s), t0 = (flip.a.turn * Math.PI) / 2, share = q.u / wayLength(was.kind, was.a, was.b, s), v = q.v;
+      const spot = (p: { x: number; y: number }, t: number): [number, number] => [(p.x - s / 2) * Math.cos(t) - (p.y - s / 2) * Math.sin(t), (p.x - s / 2) * Math.sin(t) + (p.y - s / 2) * Math.cos(t)];
+      const side = mod(was.a + flip.a.turn);
+      // a back without a way at that side: it stays where it stands, on top of the new face
+      if (enter(q, hc, hr, side, f)) {
+      q.u = share * q.L; q.v = v;
+      const now = spot(onWay(q.cur.kind, q.cur.a, q.cur.b, q.u, s), (flip.b.turn * Math.PI) / 2), old = spot(before, t0);
+      q.cur.slip = [old[0] - now[0], old[1] - now[1]];
+      q.cur.u.push(q.u);
+      continue;
+      }
+    }
     const still = settled(here);
     const T = seenAs(here), exit = mod(q.cur.b + T.turn);
     const nc = hc + [0, 1, 0, -1][exit]!, nr = hr + [-1, 0, 1, 0][exit]!, off = nc < 0 || nr < 0 || nc >= b.cols || nr >= b.rows;
@@ -403,15 +419,18 @@ export const tracks = (film: Film): Track[] => {
 /** Where a runner is, in px of the world, or null. */
 export const runnerAt = (film: Film, t: Track, f: number) => {
   if (f < t.at || f >= (t.run.until ?? Infinity) || f >= t.end) return null;
+  const home = boardOf(film, t.run.board);
+  if (f < (home.from ?? -Infinity) || f >= (home.until ?? Infinity)) return null;
   const v = t.visits.find((q) => f >= q.f0 && f < q.f1);
   if (!v) return null;
   const b = boardOf(film, t.run.board), i = clamp(f - v.f0, 0, v.u.length - 1), lo = Math.floor(i);
   const u = mix(v.u[lo]!, v.u[Math.min(lo + 1, v.u.length - 1)]!, i - lo), [c, r] = placeAt(film, b.id, v.c, v.r, v.f0, f), p = pose(lives(film, b.id)[r]![c]!, c, r, b.size, f);
   if (p.hidden) return null;
   const flat = p.move && p.move.how !== "turn" && p.move.how !== "ratchet" ? [p.sx, p.sy] as const : [1, 1] as const;
+  const away = v.slip ? 1 - soft(f, v.f0, 10) : 0;
   const q = onWay(v.kind, v.a, v.b, u, b.size), t0 = (p.tile.turn * Math.PI) / 2, a = (p.rot * Math.PI) / 180;
   // first as it lies in its tile, then round the middle the tile (or its block) turns about
-  const x = q.x - b.size / 2, y = q.y - b.size / 2, X = (c + 0.5) * b.size + x * Math.cos(t0) - y * Math.sin(t0) - p.u[0], Y = (r + 0.5) * b.size + x * Math.sin(t0) + y * Math.cos(t0) - p.u[1];
+  const x = q.x - b.size / 2, y = q.y - b.size / 2, X = (c + 0.5) * b.size + x * Math.cos(t0) - y * Math.sin(t0) + away * (v.slip?.[0] ?? 0) - p.u[0], Y = (r + 0.5) * b.size + x * Math.sin(t0) + y * Math.cos(t0) + away * (v.slip?.[1] ?? 0) - p.u[1];
   return { x: b.x + p.u[0] + (X * Math.cos(a) - Y * Math.sin(a)) * flat[0], y: b.y + p.u[1] + (X * Math.sin(a) + Y * Math.cos(a)) * flat[1], sx: flat[0], sy: flat[1], rot: q.rot + ((a + t0) * 180) / Math.PI, c, r, lid: !!p.tile.lid, board: b.id };
 };
 

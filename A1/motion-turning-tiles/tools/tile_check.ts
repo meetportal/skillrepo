@@ -86,7 +86,7 @@ for (const w of film.words ?? []) {
   const at = Array.isArray(w.at) ? w.at : [w.at], n = w.text.split(" ").length;
   if (Array.isArray(w.at) && w.at.length !== n && w.at.length !== 1) faults.push(`words "${w.text}": ${w.at.length} frames in at for ${n} words`);
   const [X, , W] = s.field;
-  if (!w.set && (s.box[0] < X - 1 || s.box[2] > X + W + 1)) faults.push(`words "${w.text}": ${Math.round(s.box[2] - s.box[0])} px wide, the field has ${W}. size: "fit", or a wider cell`);
+  if (!w.set && !w.stuck && (s.box[0] < X - 1 || s.box[2] > X + W + 1)) faults.push(`words "${w.text}": ${Math.round(s.box[2] - s.box[0])} px wide, the field has ${W}. size: "fit", or a wider cell`);
   const arrived = at[0]! + Math.ceil((w.len ?? 10) * (w.in === "cut" || w.stuck ? 0 : 0.6)), b = boardOf(film, w.board);
   const upright = (f: number) => { if (!w.stuck) return true; const l = lives(film, b.id)[w.cell[1]]![w.cell[0]]!, p = pose(l, w.cell[0], w.cell[1], b.size, f); const did = l.moves.reduce((q, m) => (m.at + m.len <= f && (m.how === "turn" || m.how === "ratchet") ? q + m.by : q), 0); return !p.moving && mod(did + (w.lies ?? 0)) === 0; };
   const box = (f: number) => [...toScreen(film, f, s.box[0], s.box[1]), ...toScreen(film, f, s.box[2], s.box[3])];
@@ -98,7 +98,7 @@ for (const w of film.words ?? []) {
     if (ok && a < 0) a = f;
     if (!ok && a >= 0) { if (f - a > best[1] - best[0]) best = [a, f]; a = -1; }
   }
-  if (best[1] === 0) { if (!w.set) faults.push(`"${w.text}" is never upright and inside the reading zone; at ${Math.min(end - 1, arrived + 10)} it stands at ${box(Math.max(0, Math.min(end - 1, arrived + 10))).map(Math.round)}`); continue; }
+  if (best[1] === 0) { if (!w.set) faults.push(`"${w.text}" is never upright and inside the reading zone; at ${Math.min(end - 1, arrived + 10)} it stands at ${box(Math.max(0, Math.min(end - 1, arrived + 10))).map(Math.round)} (left, top, right, bottom; allowed 70, 270, 1010, 1300)`); continue; }
   const mid = Math.floor((best[0] + best[1]) / 2), z = camera(film, mid)[2];
   // words on a way: the tube through each tile as arms from its middle to its open edges
   if (!w.set && !w.stuck && !w.plate) for (const bb of film.boards) {

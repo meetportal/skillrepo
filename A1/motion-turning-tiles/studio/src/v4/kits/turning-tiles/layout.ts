@@ -77,25 +77,28 @@ export const FIGURES: Record<string, (c: number, r: number) => number> = {
   same: () => 0,
   fins: (c, r) => mod(c + r, 2) * 2,
 };
-/** pattern(0, 0, 5, 8, "quarter", "domes", "ink/cream"); the colours may be a rule (c, r) => "ink/paper" */
-export const pattern = (c: number, r: number, w: number, h: number, kind: Kind, figure: string, colours: string | ((c: number, r: number) => string) = ""): Put[] => {
+/** pattern(0, 0, 5, 8, "quarter", "domes", "ink/cream"); the colours may be a rule (c, r) => "ink/paper".
+ *  `turn`: quarters for every tile (domes with turn 2 hang down), `shift`: the figure begins some columns and rows later. */
+export const pattern = (c: number, r: number, w: number, h: number, kind: Kind, figure: string, colours: string | ((c: number, r: number) => string) = "", o: { turn?: number; shift?: [number, number] } = {}): Put[] => {
+  if (/\d/.test(kind)) throw new Error(`pattern: "${kind}" has quarters in it; write the kind alone and { turn: ${kind.replace(/\D/g, "")} } at the end`);
+  const [sc, sr] = o.shift ?? [0, 0];
   const law = FIGURES[figure];
   if (!law) throw new Error(`no figure "${figure}"; there are ${Object.keys(FIGURES).join(", ")}`);
   const off = kind === "bend" || kind === "twin" ? 2 : 0; // their round corner lies at the other end of the tile
-  return field(c, r, w, h, (x, y) => `${kind}${mod(law(x - c, y - r) + off)}${colours ? ":" + (typeof colours === "string" ? colours : colours(x, y)) : ""}`);
+  return field(c, r, w, h, (x, y) => `${kind}${mod(law(x - c + sc, y - r + sr) + off + (o.turn ?? 0))}${colours ? ":" + (typeof colours === "string" ? colours : colours(x, y)) : ""}`);
 };
 
-/* Letters. Three rows: top, middle, foot; b bend, c corner, i bar, t tee, f fork, e end, u spur, l tail, v vee, w vane, o stop, . flat */
+/* Letters. Three rows: top, middle, foot; b bend, c corner, i bar, t tee, f fork, e end, u spur, n slant, k nick and j nock the long diagonal of N, l tail, v vee, w vane, o stop, . flat */
 const ALPHABET: Record<string, string> = {
   A: "b1 b2/t0 t2/e0 e0", B: "c1 b2/t0 f2/c0 b3", C: "b1 e3/i0 ./b0 e3", D: "c1 b2/i0 i0/c0 b3", E: "c1 e3/t0 e3/c0 e3", F: "c1 e3/t0 e3/e0 .",
   G: "b1 e3/i0 u0/b0 b3", H: "e2 e2/t0 t2/e0 e0", I: "e2/i0/e0", J: ". e2/. i0/e1 b3", K: "e2 e2/t0 f2/e0 e0", L: "e2 ./i0 ./c0 e3",
-  M: "b1 t1 b2/i0 i0 i0/e0 e0 e0", N: "c1 b2/i0 i0/e0 e0", O: "b1 b2/i0 i0/b0 b3", P: "c1 b2/t0 b3/e0 .", Q: "b1 b2/i0 i0/b0 l0", R: "c1 b2/t0 f2/e0 e0",
+  M: "b1 t1 b2/i0 i0 i0/e0 e0 e0", N: "k0 e2/j0 j2/e0 k2", O: "b1 b2/i0 i0/b0 b3", P: "c1 b2/t0 b3/e0 .", Q: "b1 b2/i0 i0/b0 l0", R: "c1 b2/t0 f2/e0 e0",
   S: "b1 e3/b0 b2/e1 b3", T: "e1 t1 e3/. i0 ./. e0 .", U: "e2 e2/i0 i0/b0 b3", V: "e2 e2/i0 i0/v0 w0", W: "e2 e2 e2/i0 i0 i0/b0 t3 b3", X: "e2 e2/f0 f2/e0 e0",
   Y: "e2 e2/b0 t2/e1 b3", Z: "e1 c2/b1 b3/c0 e3", ".": "./ ./o0", "!": "e2/e0/o0", " ": "././.",
 };
-const SHORT: Record<string, string> = { b: "bend", c: "corner", i: "bar", t: "tee", f: "fork", e: "end", u: "spur", l: "tail", v: "vee", w: "vane", o: "stop", ".": "." };
-const shape = (ch: string) => {
-  const a = ALPHABET[ch];
+const SHORT: Record<string, string> = { b: "bend", c: "corner", i: "bar", t: "tee", f: "fork", e: "end", u: "spur", n: "slant", k: "nick", j: "nock", l: "tail", v: "vee", w: "vane", o: "stop", ".": "." };
+const shape = (ch: string, rows = 3) => {
+  const a = ch === "N" && rows > 3 ? "e2 e2/n0 n2/e0 e0" : ALPHABET[ch]; // a tall N has its diagonal in the middle only
   if (!a) throw new Error(`no tile letter "${ch}"; there are A to Z . ! and space. Write numbers as words, or use words in type`);
   return a.split("/").map((row) => row.trim().split(" ").map((q) => SHORT[q[0]!]! + q.slice(1)));
 };
@@ -107,11 +110,11 @@ export const word = (text: string, c: number, r: number, o: { rows?: number; col
   if (rows < 3) throw new Error(`word "${text}": a letter needs 3 rows or more`);
   let x = c;
   [...text.toUpperCase()].forEach((ch, n) => {
-    const s = shape(ch), low = Math.ceil((rows - 3) / 2), high = rows - 3 - low;
+    const s = shape(ch, rows), low = Math.ceil((rows - 3) / 2), high = rows - 3 - low;
     const tall: string[][] = [];
     s.forEach((row, i) => {
       tall.push(row);
-      const fill = row.map((q) => { const t = tile(q); return ({ bar: [0, 2], bend: [0, 1], corner: [0, 1], tee: [0, 1, 2], fork: [0, 1, 2], end: [0], spur: [2] } as Record<string, number[]>)[t.kind]?.some((p) => mod(p + t.turn) === 2) ? "bar0" : "."; });
+      const fill = row.map((q) => { const t = tile(q); return ({ bar: [0, 2], bend: [0, 1], corner: [0, 1], tee: [0, 1, 2], fork: [0, 1, 2], end: [0], spur: [2], slant: [0, 2], nick: [2], nock: [0, 2] } as Record<string, number[]>)[t.kind]?.some((p) => mod(p + t.turn) === 2) ? "bar0" : "."; });
       for (let k = 0; k < (i === 0 ? high : i === 1 ? low : 0); k++) tall.push(fill);
     });
     const col = typeof o.colours === "function" ? o.colours(n) : o.colours;

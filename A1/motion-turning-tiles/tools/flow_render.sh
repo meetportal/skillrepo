@@ -42,11 +42,15 @@ vf="scale=in_color_matrix=bt601:out_color_matrix=bt709:in_range=tv:out_range=tv:
 # The encoder adds up to a decibel of peak at low rates, so the limit sits lower here than in the mix.
 af="alimiter=limit=0.72:attack=2:release=60:level=false"
 x="aq-mode=3:aq-strength=1.1:deblock=-1,-1:chroma-qp-offset=-4"
-ffmpeg -nostdin -v error -y -i "$raw" -i "$out/${id}_mix.wav" -map 0:v -map 1:a -vf "$vf" -af "$af" -c:v libx264 -preset slow -crf 15 -maxrate 7600k -bufsize 14M -x264-params "$x" "${col[@]}" -c:a aac -b:a 192k -shortest "$out/final/$name.mp4" &
+ffmpeg -nostdin -v error -y -i "$raw" -i "$out/${id}_mix.wav" -map 0:v -map 1:a -vf "$vf" -af "$af" -c:v libx264 -preset slow -crf 15 -maxrate 7600k -bufsize 14M -x264-params "$x" "${col[@]}" -c:a aac -b:a 192k -shortest "$out/final/$name.mp4"
+# Flat pictures are small already: then the copy for sending has the same picture and only lighter sound.
+if [ "$(stat -c %s "$out/final/$name.mp4" 2>/dev/null || stat -f %z "$out/final/$name.mp4")" -lt 6300000 ]; then
+  ffmpeg -nostdin -v error -y -i "$out/final/$name.mp4" -map 0 -c:v copy -c:a aac -b:a 96k -movflags +faststart "$out/final/$name-drive.mp4"
+else
 sec=$(python3 -c "print($n/30)"); rate=$(python3 -c "print(int((6.35e6*8/($n/30)-100e3)/1000))")
 for pass in 1 2; do
   o=("$out/final/$name-drive.mp4"); [ $pass = 1 ] && o=(-f null /dev/null)
   ffmpeg -nostdin -v error -y -i "$raw" -i "$out/${id}_mix.wav" -map 0:v -map 1:a -vf "$vf" -af "$af" -c:v libx264 -preset slow -b:v ${rate}k -pass $pass -passlogfile "$out/${id}_2p" -x264-params "$x" "${col[@]}" -c:a aac -b:a 96k -shortest "${o[@]}"
 done
-wait
+fi
 ls -l "$out/final/$name.mp4" "$out/final/$name-drive.mp4"

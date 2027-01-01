@@ -11,6 +11,8 @@ import sys
 
 import numpy as np
 
+if len(sys.argv) < 2 or "-h" in sys.argv or "--help" in sys.argv:
+    sys.exit(__doc__)
 short = "--scene" in sys.argv
 sys.argv = [q for q in sys.argv if q != "--scene"]
 film = json.loads(pathlib.Path(sys.argv[1]).read_text())
@@ -61,7 +63,7 @@ if len(sys.argv) > 2:
             bad.append(f"more than two strong brightness changes in the second after {turns[i]}")
     d = np.abs(np.diff(v, axis=0)).mean((1, 2))
     if d[:12].max() < .15:
-        bad.append("nothing moves in the first 0.4 s")
+        bad.append("nothing moves in the first 0.4 s: let a runner roll, a word arrive or a tile turn from frame 0 to 4")
     if d[-20:].max() < .01:
         bad.append("the last frames are frozen")
     print(f"frames that hardly change: {100 * (d < .35).mean():.0f} %")
