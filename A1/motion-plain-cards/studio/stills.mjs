@@ -2,6 +2,8 @@ import { bundle } from "@remotion/bundler";
 import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
 import { rm } from "node:fs/promises";
 import path from "node:path";
+// one harmless warning about the memory of the container is left out
+for (const k of ["log", "warn"]) { const say = console[k]; console[k] = (...a) => (/memory amounts|Memory reported|--memory flag|lower amount of memory/.test(String(a[0])) ? undefined : say(...a)); }
 const [entry, comp, outDir, ...frames] = process.argv.slice(2);
 const queue = frames.flatMap((f) => f.split(",")).map(Number);
 if (!entry || !comp || !outDir || queue.length === 0 || queue.some((f) => !Number.isInteger(f))) {
