@@ -1,12 +1,13 @@
 /** Exact outlines in units of the type size (1 = the size). */
 import { clamp } from "./ease";
+import golos from "./golos.json";
 import hanken from "./hanken.json";
 import instrument from "./instrument.json";
 import madefor from "./madefor.json";
 
 type Glyph = { o: string; p: number[][]; a: number[] };
 type Face = { upm: number; cap: number; xh: number; wght: number[]; space: number[]; glyphs: Record<string, Glyph>; kern: Record<string, number[]> };
-const FACES = { hanken, instrument, madefor } as unknown as Record<string, Face>;
+const FACES = { golos, hanken, instrument, madefor } as unknown as Record<string, Face>;
 /** Add a face made by tools/type_outlines.py under a name of its own. */
 export const addFace = (name: string, face: unknown) => { FACES[name] = face as Face; };
 export type Style = { font: string; wght: number; track: number };
