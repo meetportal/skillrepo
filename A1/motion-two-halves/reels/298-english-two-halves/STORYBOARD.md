@@ -8,14 +8,14 @@
 
 | Frames | Picture | Says |
 |---|---|---|
-| 0 to 47 | One white sheet on a slanting border; the border comes level, the sheet is two, one in each half | same email |
-| 47 to 95 | Under both the same line changes its last word | same minute |
-| 106 to 150 | The upper sheet drops into the border, "spam." comes out of it | one fate |
-| 153 to 232 | A dark edge waits at the bottom, then it is an answer: "Oh, hello." | the other, joke |
-| 242 to 302 | The two halves of both sheets meet on the border, out of line; they snap and are one | **signature**: nothing changed |
-| 296 to 347 | The sheet sinks into the border from both sides; "from." two-coloured across it | only the ground |
-| 349 to 426 | The border goes down: "your company domain." | question, answer |
-| 425 to 511 | It comes up through the same three lines: "domain." stays where it is and only changes its ground | the one difference |
-| 511 to 650 | Level again. Below, "wrong" tips and falls out of the picture; above, nothing moves | never feels it |
-| 655 to 800 | The name is cut by the border, belongs to both; offer above, condition below | brand |
-| 800 to 840 | The border sinks to the foot of the name, the name stands on it; the answer comes up once more | end answers the start |
+| 0 to 44 | One white sheet on a slanting border; the border comes level, the sheet is two, one in each half | same email |
+| 44 to 92 | Under both the same line changes its last word | same minute |
+| 104 to 146 | "spam." comes down from above and drives the upper sheet into the border | one fate |
+| 161 to 225 | A dark sheet waits below, then docks: "Oh, hello." | the other, joke |
+| 235 to 291 | The halves of both sheets meet on the border, out of line; they snap and are one | **signature**: nothing changed |
+| 291 to 346 | The sheet goes up, "from." stands across the border in two inks | only the ground |
+| 343 to 430 | The border goes down and uncovers "your company domain.", on the sheet "spam." | the first |
+| 419 to 505 | It comes up again through the same page: sheet and "domain." stay, two words, the tag and the ground change | the second |
+| 512 to 636 | Below, a sheet with "wrong," tips and falls out of the picture; above, two lines and a border that do not move | never feels it |
+| 634 to 720 | The border leans, the name lands on it and sets it level; under it the sheet with its answer | sets all of that up |
+| 720 to 840 | The sheet goes to where the first one lay, now the address is on it, and it gets the same answer | the end answers the start |

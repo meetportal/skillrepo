@@ -28,7 +28,7 @@ Examples: `reels/298-english-two-halves` (one sheet is two, two fates, and laid 
 | Thing | Value |
 |---|---|
 | Level border | y 785: both halves get 515 px of the reading zone; seats at y 525 and 1045 (`apart` 260) |
-| Upright border | `angle: 90`, x 540; seats at x 270 and 810; a word up to 400 px wide, so 5 letters at 150 to 190 |
+| Upright border | `angle: 90`, x 540; seats at x 270 and 810, y 785; words 400 px wide, x 70 to 470 and 610 to 1010, so 5 letters at 150 to 190, stacked words 0.96 of the size apart. Figures and furniture may stand below the reading zone, a table edge near y 1500 |
 | Slant | `angle` or `lean` 8 to 30; under 6 it looks like a mistake |
 | Key word | 200 to 400 px, one measure for all: `fit(say, 900, 400, style)`, flush left at x 90 or centred |
 | Word across the border | 190 to 430 px; capitals' middle on the border: base line = border + 0.35 of the size |
@@ -46,7 +46,7 @@ Examples: `reels/298-english-two-halves` (one sheet is two, two fates, and laid 
 - Joining on the border: both parts come to it 50 px out of line (18 frames), stand for half a second, `snap` in 7 on the word. The only overshoot of a word.
 - Falling: tip 11 degrees with `snap` 14, hang 12 to 20, then `leave` 20 with more turn, out below.
 - First frame: a slanting border that comes level in 20 frames behind something that already stands. Last second: one small act in one half, the other still.
-- Rest 10 frames plus 6 per word. **Ten seconds** hold one difference, two moves of the border and about ten words; the last information stands for a third: in 300 frames it can be read from 200 on at the latest (`rest_from: 200`), and one small act comes near 270, or the rest is dead. A timetable that works: 0 the same thing stands in both halves, 45 the difference above, 75 below, 110 the border moves, 150 the joining, 186 the name arrives, 270 the small act.
+- Rest 10 frames plus 6 per word, counted from when the word can be read (about 7 frames after `in.at` of an arrival of 12), not from `in.at`. **Ten seconds** hold one difference, two moves of the border and about ten words; the last information stands for a third: in 300 frames it can be read from 200 on at the latest (`rest_from: 200`), and one small act comes near 270, or the rest is dead. A timetable that works: 0 the same thing stands in both halves, 45 the difference above, 75 below, 110 the border moves, 150 the joining, 186 the name arrives, 270 the small act.
 
 ## From a line of copy to a picture
 
@@ -73,7 +73,7 @@ Use each once. The signature needs one of the first six.
 | One becomes two | same thing, twice | 16 | `side: "both"`, a `y: 260`, b `y: -260`, keys to the seats |
 | Two halves make one | nothing was different | 18, rest, 7 | the same back again, `x` -50 and 50, then `snap` |
 | Ground changes, thing stays | only where it stands | 30 to 36 | the same frame place in both halves: y minus seat; the border sweeps |
-| One difference in register, or one place used again | not quite the same | 0 or 12 | `side: "both"`, `b: { say: "..." }` |
+| One difference in register, or one place used again | not quite the same | 0 if the words are equal, else b 10 or more later | `side: "both"`, `b: { say: "..." }` |
 | One falls, one does not notice | safe | 50 | item in `b` with `rot`, `leave`; a word in `a` that stands on the border |
 | The other answers in the same place | reply | 20 to 30 wait | `b: { say, in: { at } }` or `late` |
 | Word across | belongs to both | 11 to 14 | `side: "across"`, `in: { from: "border" }` |
@@ -178,19 +178,19 @@ export const film: Film = {
 ```
 Pixels, y down. `a` is above a level border and left of an upright one. The list order is the order of the layers inside a half.
 
-- **side**: `both` one in each half, `x y` from its seat (0,0 is the middle of the half's reading room); `a`, `b` only there; `across` once in the frame, `x y` in frame pixels, each part in the ink of its half; `over` above both, never cut. Everything except `over` is cut at the border.
+- **side**: `both` one in each half, `x y` from its seat (0,0 is the middle of the half's reading room); `a`, `b` only there; `across` once in the frame, `x y` in frame pixels, each part in the ink of its half; it never moves with the border, only its ink does, also in a turn; `over` above both, never cut. Everything except `over` is cut at the border.
 - **from a place in the frame to one in a half**: take the seat off. Level border at 785: `y: 742 - 525` in a, `742 - 1045` in b, x minus 540. Upright at 540: x minus 270 or 810, y minus 785. `const A = 525, B = 1045;` at the top of `film.ts` keeps it readable. Same place in both halves, so that a sweep changes only the ground: `y: 742 - A, b: { y: 742 - B }`.
 - **kind**: `word` (`say`, `\n` for lines, `size`, `align` "c" "l" "r", `lead`, `track`, `space` (extra between words, 0.04 em for tight setting), `wght`, `wdth`, `font`, `pairs: { "rd": -0.01 }` in em; y is the base line of the first line), `sheet` (`w h round`, `say`, `size`; `tone` the paper, `write` the word; with `align: "l"` or "r" the word keeps `pad` px from the edge), `disc r`, `ring r line`, `box w h round` (x y is the middle), `half r face` (x y is the middle of the flat side; `face` "top" "bottom" "left" "right" is where the round back looks), `path d` (own SVG outline with M L C Q Z in absolute numbers, 0,0 its point: a person from above is a disc, from the front `d: "M-60 0L-60 -150C-60 -235 60 -235 60 -150L60 0Z"` and a disc of r 42 at y -270).
-- **all**: `x y rot s`, `tone`: "ink" "second" "ground" "other" (ground of the other half) or "#F6EEDD"; `id`; `show: [first, after last]`; `set: true` not checked; `last` frame of the last spoken word; `turns: true` leans with the border; `with: "id"` goes with that thing, x y then from its own point; it takes over place, turn, `s`, arrival, leaving and `show`, in each half from its partner there.
+- **all**: `x y rot s`, `tone`: "ink" "second" "ground" "other" (ground of the other half) or "#F6EEDD"; `id`; `show: [first, after last]`; `set: true` not a fault if cropped, covered or too short (the check still lists it with "(set)"); `last` frame of the last spoken word; `turns: true` leans with the border; `with: "id"` goes with that thing, x y then from its own point; it takes over place, turn, `s`, arrival, leaving and `show`, in each half from its partner there.
 - **a**, **b**: the list of differences; any of these, also whole `keys`, `in`, `out`, `show`. What is not named is the same. `late: 12` b does all of it 12 frames later. `mirror: true` b is mirrored at the border, letters stay readable.
 - **in**, **out**: `{ at, len, from or to, curve }`; ways `border` (default), `edge` (away from the border), `left right top bottom` (wiped open from there), `cut`. Lengths 12 and 10. `beats: [f, f, f]`: one frame a word; `in: { from: "left", len: 9 }` then says only how, without `at`. Without `in` a thing is there from frame 0 or from `show`.
 - **keys**: `[{ at, len, curve, x y rot s w h r line round, tone }]`, only what changes. Later keys take over from where the thing is.
-- **border keys**: `{ at, len, curve, x, y, angle, lean, apart, carry }`. `carry` 0 (default of x, y): the seats stay, things are covered and uncovered. 1: contents go along (default of `angle`; with `carry: 0` on a quarter turn the seats never move and the whole film can be placed from the same two). `lean`: degrees on top, contents stay. `lean: -16` on `border` itself and a first key `{ at: -2, len: 20, curve: "soft", lean: 0 }` is the slanting first frame. Level borders move by `y`, upright ones by `x`. Whole numbers at rest.
+- **border keys**: `{ at, len, curve, x, y, angle, lean, apart, carry }`. `carry` 0 (default of x, y): the seats stay, things are covered and uncovered. 1: contents go along (default of `angle`; give `carry` in the same key and it holds for both; with `carry: 0` on a quarter turn the seats never move and the whole film can be placed from the same two). `lean`: degrees on top, contents stay. `lean: -16` on `border` itself and a first key `{ at: -2, len: 20, curve: "soft", lean: 0 }` is the slanting first frame. Level borders move by `y`, upright ones by `x`. Whole numbers at rest.
 - **tones**: `[{ at, len, a: { ground, ink }, b: { ... } }]`. **quiet**: `[{ at, len, a: 0.6 }]`, back with `a: 0`.
 - **live**: `(f, now) => ({ y: now.y + 6 * Math.sin(f / 20) })` on an item or the border.
 - **Curves**: `glide soft hand leave snap heavy even cut`.
 
-Ready border moves, spread into `keys`: `hesitate(at, { from, to, axis, wait, carry })`, `knock(at, { from, px, axis })`, `tip(at, { by, len, wait })`, `creep(at, { from, to, steps, every, len, axis, carry })`; `axis: "x"` for an upright border. `hop(at, { x, top, y, len })` goes into the `keys` of a thing. For measuring: `fit(say, width, max, style)`, `widthOf(say, style)`, `gapOf(say, style, left, n)` (border between letter n and the next of a word flush left at `left`) from `type.ts`, style `{ font, wght, track, size }` must be the one of the word; `borderAt(film, f)` (its `.seats.a` is the seat), `shareOfA(film, f)`. `<Halves film={film} f={f} />` draws it.
+Ready border moves, spread into `keys`: `hesitate(at, { from, to, axis, wait, carry })`, `knock(at, { from, px, axis })`, `tip(at, { by, len, wait })`, `creep(at, { from, to, steps, every, len, axis, carry })`; `axis: "x"` for an upright border. `hop(at, { x, top, y, len })` goes into the `keys` of a thing. For measuring: `fit(say, width, max, style)`, `widthOf(say, style)`, `gapOf(say, style, left, n)` (border between letter n and the next of a word flush left at `left`) from `type.ts`, style `{ font, wght, track, space, size }` must be the one of the word (`fit` needs no `size` and gives a fraction, that is fine); `borderAt(film, f)` (its `.seats.a` is the seat), `shareOfA(film, f)`. `<Halves film={film} f={f} />` draws it.
 
 ## Checks and traps
 
@@ -199,17 +199,19 @@ Ready border moves, spread into `keys`: `hesitate(at, { from, to, axis, wait, ca
 - **"both halves say something new at once"**: 9 frames between two different new words at least; 20 is better.
 - **A word crosses another on its way out of the border**: a thing next to the border is in the way. Use `edge` or a wipe for the second one, or let the first leave.
 - **Swapping one word in a line**: wipe it `top` out and `bottom` in; out of the border it would cross the line between.
+- **Part of a word in register** ("pass" in a, only "a" in b): `x = L + widthOf("pa", style) - widthOf("a", style)`, all `align: "l"`, L the left edge.
+- **Letters that fly over words of the same ink** are mud: move them in the other half, or under the line, or one line at a time.
+- **Items made with `map`**: start the array `const more: Item[] = [...]` (type from `film.ts`), and write `list[i]!`, the type check is strict.
 - **The border stops in the middle of a word** of one half: cover it all or not at all, or make it `across`.
-- **Half a sentence in each colour** ("your company / domain.") looks like a mistake when it rests: sweep through.
 - **The rest of the frame is empty** after a push: that is right for 20 frames, then something must use the room.
 - **Text set to one measure gets sizes by chance**: two lines whose sizes differ by less than a third must be made equal.
 - **Greying out the silent half** looks like a slide deck. Leave it, and give the other the movement.
-- **Captions again**: when the voice explains the second part, keep the object in the picture and let the ground or the border change under it.
+- **Captions again**: when the voice explains, keep the object in the picture (a small tag on it says what became of it) and let the ground change under it. Every critic of both films found the middle the weakest part.
 - **Two white sheets slide into each other** and melt into one white area: let them meet edge to edge at the border, or out of line by 40 px, never one over the other.
 - **Something flies through the thing between it and the border**: put the one that arrives earlier in the list, then it comes out from behind.
 - **What stands on the ground of the upper half** hangs in the air in the lower one, which runs on to y 1920: give it a body that leaves the frame, or let it stand on nothing in both.
 - **A sweep** leaves 160 to 360 px of the other ground: the other is still there. All of it only when that is the message.
-- "the last frames are frozen": set the last act to end 6 to 12 frames before the end.
+- "the last frames are frozen": the last act ends 6 to 12 frames before the end, or settles 6 px over 30 frames.
 
 ## Other subjects
 
