@@ -166,6 +166,7 @@ export const build = (film: Film): Built => {
     const m: Made = { card: { ...card }, n, base, seg: {}, air: [], z: [{ f: -1e9, z: card.z ?? n }], size: { front: base.fs, back: own(card.back) } };
     of.set(card.id, m); return m;
   });
+  for (const q of film.texts ?? []) { for (const k of ["x", "y", "size", "at"] as const) if (!Number.isFinite(q[k])) throw new Error(`the text "${q.say}" needs ${k}`); if (q.on && !of.has(q.on)) throw new Error(`the text "${q.say}" is printed on "${q.on}", which is not in cards`); typed(q.say, q.font ?? look.font, 100); }
   const moves = film.moves.map((m, i) => ({ ...m, i })).sort((a, b) => Number(!!b.first) - Number(!!a.first) || a.at - b.at || a.i - b.i);
   const b: Built = { film, cards, of, hits: [], trouble, layers: [] };
   const known = new Set<string>(CHANNELS), firstAt = new Map<string, number>();

@@ -59,7 +59,8 @@ for (const m of b.cards) for (const s of [m.card, m.card.back, ...(m.card.faces 
 let first = N; for (let f = 1; f < 14 && first === N; f++) for (const m of b.cards) { const a = quad(b, m.card.id, f), c = quad(b, m.card.id, 0); if (seenOn(a) && Math.hypot(a[0]![0] - c[0]![0], a[0]![1] - c[0]![1]) > 6) first = f; }
 if (first > 12) bad.push("nothing moves before frame 12");
 if (!order(b, 0).some((m) => seenOn(quad(b, m.card.id, 0))) && !(film.texts ?? []).some((t) => t.at <= 0)) bad.push("the first frame is empty");
-if (!(film.rest_from < N)) bad.push("rest_from must be the frame of the last information");
+if (!(film.rest_from < N)) bad.push("rest_from must be the frame in which the last information can be read");
+const rest = N <= 330 ? Math.floor(N / 3) : 75; if (N - film.rest_from < rest) bad.push(`the last information comes ${N - film.rest_from} frames before the end, needs ${rest}${N <= 330 ? " (a third of a short scene)" : ""}`);
 
 // a name that could be read once, well placed and long enough, may come back short or at the edge
 const good = (t: (typeof out)[number]) => t.out - t.in >= 10 + 6 * t.say.split(" ").length && t.box[0]! >= 70 && t.box[2]! <= 1010 && t.box[1]! >= 270 && t.box[3]! <= 1300;

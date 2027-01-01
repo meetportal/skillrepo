@@ -29,6 +29,6 @@ export const film: Film = {
   ],
   texts: [],
   rest_from: T.turn + 12,
-  bed: [{ from: 0, to: 275, chord: ["D3", "A3", "F#4"], db: -42, fade: 30 }, { from: 260, to: 540, chord: ["G2", "D3", "B3"], db: -42, fade: 30 }],
+  bed: [{ from: 0, to: 275, chord: ["D3", "A3", "F#4"], db: -50, fade: 30 }, { from: 260, to: 540, chord: ["G2", "D3", "B3"], db: -50, fade: 30 }],
   notes: ["D4", "F#4", "A4", "B4"],
 };
