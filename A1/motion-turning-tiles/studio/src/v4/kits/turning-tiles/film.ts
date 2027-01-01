@@ -26,7 +26,7 @@ type When = {
 };
 type Cells = { cells: Cell[] | "all" };
 export type Act =
-  | (When & Cells & { do: "turn"; by?: number; /** n by n tiles turn as one square; `cells` names their left top tiles */ block?: number })
+  | (When & Cells & { do: "turn"; /** quarters, or a rule for each cell: (c) => c % 2 ? 1 : -1 */ by?: number | ((c: number, r: number) => number); /** n by n tiles turn as one square; `cells` names their left top tiles */ block?: number })
   | (When & Cells & { do: "mess"; seed?: number })
   | (When & { do: "solve"; goal: Put[]; /** tiles outside the goal: leave them (default) or turn them over to this */ rest?: string; /** open ends are meant */ loose?: boolean })
   | (When & Cells & { do: "over"; to: string | ((c: number, r: number) => string); axis?: "x" | "y" })
@@ -232,10 +232,11 @@ const compile = (film: Film, all: Map<string, Life[][]>, b: Board, act: Act, ind
   const ratchet = act.do === "ratchet";
   if (ratchet && !act.beats?.length) throw new Error(`${where}: ratchet needs beats, the frame of each click`);
   if (act.do === "turn" || act.do === "ratchet") {
-    const by = act.by ?? 1, n = act.block ?? 1, beats = act.do === "ratchet" ? act.beats : undefined;
+    const law = act.by ?? 1, n = act.block ?? 1, beats = act.do === "ratchet" ? act.beats : undefined;
     const way = beats ? { how: "ratchet" as const, beats, part: beats.map((_, k) => (act.do === "ratchet" && act.grow ? (2 * (k + 1)) / (beats.length * (beats.length + 1)) : 1 / beats.length)), tuck: act.tuck ?? 0, at: beats[0]!, len: beats[beats.length - 1]! - beats[0]! + 6 } : { how: "turn" as const };
-    if (!Number.isInteger(by) || by === 0) throw new Error(`${where}: by must be a whole number of quarters, not ${by}`);
     cells.forEach((cell, i) => {
+      const by = typeof law === "function" ? law(...cell) : law;
+      if (!Number.isInteger(by) || by === 0) throw new Error(`${where}: by must be a whole number of quarters, not ${by}`);
       if (n === 1) { add(cell, { ...base, tuck, at: at[i]!, ...way, b: turned(latest(life(cell)), by), by, u: mid(cell) }); return; }
       const now = Array.from({ length: n * n }, (_, k) => latest(life([cell[0] + (k % n), cell[1] + Math.floor(k / n)])));
       for (let k = 0; k < n * n; k++) {

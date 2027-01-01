@@ -1,7 +1,7 @@
 /** The tile set: what is painted on a square and which of its edges are open. Turn 0; a turn is a quarter clockwise. Edges N E S W = 0 1 2 3. */
 export type Side = "N" | "E" | "S" | "W";
 export const SIDES: Side[] = ["N", "E", "S", "W"];
-export type Kind = "flat" | "bar" | "bend" | "corner" | "twin" | "tee" | "fork" | "cross" | "bridge" | "end" | "dot" | "stop" | "spur" | "tail" | "vee" | "vane"
+export type Kind = "flat" | "bar" | "bend" | "corner" | "twin" | "tee" | "fork" | "cross" | "bridge" | "end" | "dot" | "stop" | "spur" | "tail" | "vee" | "vane" | "slant"
   | "quarter" | "leaf" | "tri" | "half" | "ring" | "rings" | "solid";
 /** `lid`: a closed cover in the ink colour; the way goes on under it */
 export type Tile = { kind: Kind; turn: number; ink?: string; paper?: string; lid?: boolean };
@@ -11,10 +11,10 @@ export const WAYS: Partial<Record<Kind, [number, number][]>> = {
   bar: [[0, 2]], bend: [[0, 1]], corner: [[0, 1]], twin: [[0, 1], [2, 3]], tee: [[0, 2], [0, 1], [1, 2]], fork: [[0, 1], [1, 2]],
   cross: [[0, 2], [1, 3]], bridge: [[0, 2], [1, 3]],
 };
-const PORTS: Partial<Record<Kind, number[]>> = { bar: [0, 2], bend: [0, 1], corner: [0, 1], twin: [0, 1, 2, 3], tee: [0, 1, 2], fork: [0, 1, 2], cross: [0, 1, 2, 3], bridge: [0, 1, 2, 3], end: [0], spur: [2], tail: [0, 3] };
+const PORTS: Partial<Record<Kind, number[]>> = { bar: [0, 2], bend: [0, 1], corner: [0, 1], twin: [0, 1, 2, 3], tee: [0, 1, 2], fork: [0, 1, 2], cross: [0, 1, 2, 3], bridge: [0, 1, 2, 3], end: [0], spur: [2], tail: [0, 3], slant: [0, 2] };
 /** after how many quarters it looks the same again */
 export const SAME: Partial<Record<Kind, number>> = { flat: 1, solid: 1, cross: 1, dot: 1, bar: 2, bridge: 2, twin: 2, leaf: 2 };
-export const KINDS: Kind[] = ["flat", "bar", "bend", "corner", "twin", "tee", "fork", "cross", "bridge", "end", "dot", "stop", "spur", "tail", "vee", "vane", "quarter", "leaf", "tri", "half", "ring", "rings", "solid"];
+export const KINDS: Kind[] = ["flat", "bar", "bend", "corner", "twin", "tee", "fork", "cross", "bridge", "end", "dot", "stop", "spur", "tail", "vee", "vane", "slant", "quarter", "leaf", "tri", "half", "ring", "rings", "solid"];
 
 export const mod = (n: number, m = 4) => ((n % m) + m) % m;
 /** open edges as they lie now */
@@ -63,6 +63,7 @@ export const mark = (kind: Kind, s: number, w: number, b = 0): Part[] => {
     case "tail": return [bend(3), { d: `M${r2(h)} ${r2(h - w * 0.5)}L${r2(h + w * 0.95)} ${r2(h + w * 0.5)}L${r2(h - w * 0.1)} ${r2(h + w * 0.5)}L${r2(h - w * 0.55)} ${r2(h)}Z`, turn: 0 }];
     case "vee": return [{ d: `M${a} ${-b}L${z} ${-b}L${r2(s + b)} ${r2(z - w * 0.95)}L${r2(s + b)} ${z}L${r2(s - w * 0.32)} ${z}Z`, turn: 0 }];
     case "vane": return [{ d: `M${a} ${-b}L${z} ${-b}L${r2(w * 0.32)} ${z}L${-b} ${z}L${-b} ${r2(z - w * 0.95)}Z`, turn: 0 }];
+    case "slant": { const t = w * 0.58; return [{ d: rect(a, -b, z, s + b), turn: 0 }, { d: `M${h} 0L${r2(h + t)} 0L${s + b} ${r2(h - t + b)}L${s + b} ${r2(h + t + b)}L${h} ${r2(t)}Z`, turn: 0 }]; }
     case "quarter": return [{ d: `M${-b} 0L0 0A${s} ${s} 0 0 1 ${s} ${s}L${s} ${s + b}L${-b} ${s + b}Z`, turn: 0 }];
     case "leaf": return [{ d: `M0 0A${s} ${s} 0 0 1 ${s} ${s}A${s} ${s} 0 0 1 0 0Z`, turn: 0 }];
     case "tri": return [{ d: `M${-b} ${-b}L${s + b} ${s + b}L${-b} ${s + b}Z`, turn: 0 }];

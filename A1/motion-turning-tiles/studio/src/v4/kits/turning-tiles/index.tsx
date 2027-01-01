@@ -119,7 +119,9 @@ export const Tiles: FC<{ film: Film; f: number; children?: ReactNode }> = ({ fil
             const p = f < t.end ? runnerAt(film, t, f) : null;
             if (!p) return null;
             const r = t.run.r, L = t.run.long ?? 0, fill = colour(film, (t.run.turns ?? []).reduce((c, [a, k]) => (f >= a ? k : c), t.run.fill));
-            return L > 2 * r ? <rect key={i} x={-L / 2} y={-r} width={L} height={2 * r} rx={r} fill={fill} transform={`translate(${p.x} ${p.y}) scale(${p.sx} ${p.sy}) rotate(${p.rot})`} /> : <ellipse key={i} cx={p.x} cy={p.y} rx={r * p.sx} ry={r * p.sy} fill={fill} />;
+            const wide = t.run.trail && f >= (t.run.trailFrom ?? -1e9) ? ((boardOf(film, t.run.board).width ?? 0.3) * boardOf(film, t.run.board).size) / 2 : 0;
+            const body = L > 2 * r ? <rect key={i} x={-L / 2} y={-r} width={L} height={2 * r} rx={r} fill={fill} transform={`translate(${p.x} ${p.y}) scale(${p.sx} ${p.sy}) rotate(${p.rot})`} /> : <ellipse key={i} cx={p.x} cy={p.y} rx={r * p.sx} ry={r * p.sy} fill={fill} />;
+            return wide > r && !p.lid ? <g key={i}><ellipse cx={p.x} cy={p.y} rx={wide * p.sx} ry={wide * p.sy} fill={colour(film, t.run.trail!)} />{body}</g> : body;
           })}
           {shown.map(({ b, list }) => list.filter((q) => q.p.tile.lid).map(({ c, r, p }) => (
             <rect key={`${b.id}${c},${r}`} x={-0.2 / z} y={-0.2 / z} width={b.size + 0.4 / z} height={b.size + 0.4 / z} fill={colour(film, p.tile.ink ?? b.ink)} transform={`translate(${b.x} ${b.y}) ${spin(p, c, r, b.size)}`} />
