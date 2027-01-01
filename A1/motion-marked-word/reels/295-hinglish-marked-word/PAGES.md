@@ -82,9 +82,9 @@ Paise khatam hain.
 
 [Aapka] {n:beta}
 
-Baaki sab theek hai. Mummy ko mat bataiyega ki khana theek nahi hai. Exam bhi theek gaya, bas paper thoda alag subject ka tha. Aap apna khayal rakhiye. Aur phone pe bhi.
+Baaki sab theek hai. Mummy ko mat bataiyega ki khana theek nahi hai. Exam bhi theek gaya, bas paper thoda alag subject ka tha. Aap apna khayal rakhiye. Aur batue ka bhi.
 
-**cold** (192)
+**cold** (185)
 
 {c:Cold email}
 
@@ -116,7 +116,7 @@ Chai teen din ki.
 
 Is mahine de dein toh bahut achha. Agle mahine dein toh bhi hum phone zaroor karenge. Chai ka paisa nahi joda. Bas bata diya.
 
-**salary** (293)
+**salary** (289)
 
 {h:Salary slip}
 
@@ -128,7 +128,7 @@ Is baar poori hai. Pichhli baar ke liye maafi. Woh kisi aur ke khaate mein khush
 
 Ise sambhal kar rakhiye. Bank wale isse aapse zyada pyaar karte hain.
 
-**diwali** (300)
+**diwali** (296)
 
 {h:Shubh Diwali}
 
@@ -140,7 +140,7 @@ Mithai raaste mein hai. Dabba halka lage toh raaste se poochhiye.
 
 Diye sambhal kar. Pichhle saal ka parda abhi tak yaad hai.
 
-**chhutti** (307)
+**chhutti** (303)
 
 {h:Chhutti pakki}
 
@@ -152,14 +152,15 @@ Pahaad jaiye. Hum teen baar se zyada call nahi karenge.
 
 Lautte waqt boss ke liye kuch meetha. Yeh salah hai, niyam nahi.
 
-**note** (314)
+**note** (316)
 
 {s:Sorry, boss.}
 
 Main gussa nahi hoon.
 Naam ek, toh faisla ek.
 
-[Aapka] {n:spam}
+[Aapka]
+{n:spam}
 
 P.S. Andar kya likha tha,
 woh maine padha hi nahi.
@@ -171,12 +172,13 @@ woh maine padha hi nahi.
 Main gussa nahi hoon.
 Naam ek, toh faisla ek.
 
-[Aapka] {n:spam} {m:filter}
+[Aapka]
+{n:spam} {m:filter}
 
 P.S. Andar kya likha tha,
 woh maine padha hi nahi.
 
-**bare** (410)
+**bare** (411)
 
 [Aapka]
 
@@ -187,36 +189,34 @@ woh maine padha hi nahi.
 
 **d1** (489)
 
-Namaste.
+Aaj ek khat.
 
 [Aapka]
 {n:alag~domain}
 
 **d2** (500)
 
-Namaste.
-Aaj do line.
+Aaj do khat.
+Bas.
 
 [Aapka]
 {n:alag~domain}
 
 **d3** (513)
 
-Namaste.
-Kal do thi,
+Kal do the,
 aaj teen.
+Koi jaldi nahi.
 
 [Aapka]
 {n:alag~domain}
 
-Koi jaldi nahi.
-
 **d4** (526)
 
-Namaste, Meera ji.
 Roz thoda aur.
 Koi shor nahi,
 koi bheed nahi.
+Bas aaram se.
 
 [Aapka]
 {n:alag~domain}
@@ -228,8 +228,7 @@ Ek din mein sirf utne khat, jitne haath se likhe jayein.
 {a:Namaste, Meera ji.}
 {b:Aapki chai pi.}
 {c:Kamaal hai.}
-{d:Poore sheher ko}
-{e:pilaiye.}
+{d:Sabko milni chahiye.}
 
 [Aapka]
 {n:alag~domain}
@@ -241,9 +240,9 @@ Do minute milenge?
 {w:Andar
 aa gaya.}
 
-[Aapka] {n:inbox}
+[Aapka] {n:khat}
 
-Meera ji abhi padh rahi hain. Muskura bhi rahi hain. Zyada nahi, par itna kaafi hai. Chai thandi ho rahi hai, matlab khat achha hai.
+Meera ji abhi padh rahi hain. Muskura bhi rahi hain. Zyada nahi, par itna kaafi hai. Chai thandi ho rahi hai, matlab main achha hoon.
 
 **mail** (644)
 
@@ -252,17 +251,23 @@ aaram se warm-up,
 setup poora.
 {y:Yeh sab hum karte hain.}
 
-[Aapka] {n:Mailinfra}
+[Aapka]
+
+{n:Mailinfra}
 
 **end** (694)
 
-[Aapka] {n:Mailinfra}
+[Aapka]
+
+{n:Mailinfra}
 
 P.S. {f:Free mein start karo.}
 
 **end2** (edit)
 
-[Aapka] {n:Mailinfra}
+[Aapka]
+
+{n:Mailinfra}
 
 P.S. {f:Free mein start karo.}
 
@@ -270,7 +275,9 @@ P.S. {f:Free mein start karo.}
 
 **end3** (edit)
 
-[Aapka] {n:Mailinfra}
+[Aapka]
+
+{n:Mailinfra}
 
 P.S. {f:Free mein start karo.}
 
@@ -278,19 +285,18 @@ P.S. {f:Free mein start karo.}
 
 {u:mailinfra.co}
 
-**fin** (786)
+**end4** (edit)
 
-[Aapka] {n:Mailinfra}
+[Aapka]
+
+{n:Mailinfra}
+
+P.S. {f:Free mein start karo.}
+
+{p:Paise tab, jab kaam kare.}
 
 {u:mailinfra.co}
 
-**fin2** (edit)
-
-[Aapka] {n:Mailinfra}
-
-{u:mailinfra.co}
-
-{q:Yeh wala maine
-poora padha.}
+{q:Yeh wala maine poora padha.}
 
 {z:Spam filter}
