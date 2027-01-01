@@ -8,6 +8,8 @@ type M = { h: number; w: number; r: number; cap: number; asc: number; desc: numb
 
 // A glyph is drawn with its left edge at x 0 and its base line at y 0. h height of small letters, w stroke, r radius of the middle line of a bowl.
 const R = (m: M) => m.r + m.w / 2;
+/** Radius of an arch so that its legs fall on whole pixels. */
+const RR = (m: M, k: number) => Math.round(2 * m.r * k) / 2;
 const stem = (x: number, y0: number, y1: number, m: M, name = "stem"): Part => ({ name, kind: "bar", shape: bar([x, y0], [x, y1], m.w) });
 const level = (x0: number, x1: number, y: number, m: M, name = "bar"): Part => ({ name, kind: "bar", shape: bar([x0, y], [x1, y], m.w) });
 const bowl = (x: number, y: number, r: number, m: M, name = "bowl"): Part => ({ name, kind: "ring", shape: ring(x, y, r, m.w), from: -90 });
@@ -36,20 +38,20 @@ const A: Record<string, (m: M) => Glyph> = {
   e: (m) => { const q = R(m), b = m.w * 0.86; const y = -q; return g([bow(q, y, m.r, 0, -318, m), { name: "bar", kind: "bar", shape: common(box(q - m.r, y - b / 2, 2 * m.r + m.w / 2, b), disc(q, y, q)) }], both(q, y, m.r, m), [[[q - m.r, y - b / 2], [q + q, y - b / 2]], [[q - m.r, y + b / 2], [q + q, y + b / 2]]], 2 * q, "r", "r"); },
   f: (m) => { const rr = m.r * 0.62, x = m.w * 0.5 + m.r * 0.42, y = -m.asc + rr + m.w / 2; return g([bow(x + rr, y, rr, 180, 285, m, "hook"), stem(x, y, 0, m), level(x - m.w / 2 - m.r * 0.42, x + m.w / 2 + m.r * 0.5, -m.h + m.w * 0.5, m)], both(x + rr, y, rr, m), [...up(x, y, 0, m), ...flat(0, x + m.w / 2 + m.r * 0.5, -m.h + m.w * 0.5, m)], x + rr * 1.15, "o", "o"); },
   g: (m) => { const q = R(m), x = q + m.r, y = -m.r * 0.16; return g([bowl(q, -q, m.r, m), stem(x, -m.h, y, m), bow(q, y, m.r, 0, 138, m, "hook")], [...both(q, -q, m.r, m), ...both(q, y, m.r, m)], up(x, -m.h, y, m), 2 * q, "r", "s"); },
-  h: (m) => { const a = arches(1, m.r * 0.88, m); return { ...a, parts: [stem(m.w / 2, -m.asc, 0, m), ...a.parts.slice(1)], lines: [...up(m.w / 2, -m.asc, 0, m), ...a.lines.slice(2)] }; },
+  h: (m) => { const a = arches(1, RR(m, 0.88), m); return { ...a, parts: [stem(m.w / 2, -m.asc, 0, m), ...a.parts.slice(1)], lines: [...up(m.w / 2, -m.asc, 0, m), ...a.lines.slice(2)] }; },
   i: (m) => { const d = m.w * 0.6, y = -m.h - m.w * 0.42 - d; return g([stem(d, -m.h, 0, m), { name: "dot", kind: "dot", shape: disc(d, y, d) }], [[d, y, d]], up(d, -m.h, 0, m), 2 * d, "s", "s"); },
   j: (m) => { const d = m.w * 0.6, rr = m.r * 0.6, x = rr + m.w / 2, y = -m.h - m.w * 0.42 - d; return g([stem(x, -m.h, 0, m), bow(x - rr, 0, rr, 0, 80, m, "hook"), { name: "dot", kind: "dot", shape: disc(x, y, d) }], [[x, y, d], ...both(x - rr, 0, rr, m)], up(x, -m.h, 0, m), x + m.w / 2, "o", "s"); },
   k: (m) => { const w = m.w, a: P = [w / 2, -m.h * 0.3], b: P = [m.h * 0.84, -m.h], c: P = along(b, a, 0.56), e: P = [m.h * 0.92, 0]; return g([stem(w / 2, -m.asc, 0, m), armed(b, a, m), slant(c, e, m, "leg")], [], [...up(w / 2, -m.asc, 0, m), [b, a], [c, e]], e[0] + half(m, c, e), "s", "o"); },
   l: (m) => g([stem(m.w / 2, -m.asc, 0, m)], [], up(m.w / 2, -m.asc, 0, m), m.w, "s", "s"),
-  m: (m) => arches(2, m.r * 0.8, m),
-  n: (m) => arches(1, m.r * 0.88, m),
+  m: (m) => arches(2, RR(m, 0.8), m),
+  n: (m) => arches(1, RR(m, 0.88), m),
   o: (m) => { const q = R(m); return g([bowl(q, -q, m.r, m)], both(q, -q, m.r, m), [], 2 * q, "r", "r"); },
   p: (m) => { const q = R(m); return g([bowl(q, -q, m.r, m), stem(m.w / 2, -m.h, m.desc, m)], both(q, -q, m.r, m), up(m.w / 2, -m.h, m.desc, m), 2 * q, "s", "r"); },
   q: (m) => { const q = R(m), x = q + m.r; return g([bowl(q, -q, m.r, m), stem(x, -m.h, m.desc, m)], both(q, -q, m.r, m), up(x, -m.h, m.desc, m), 2 * q, "r", "s"); },
-  r: (m) => { const rr = m.r * 0.88, x = m.w / 2, y = -m.h + rr + m.w / 2; return g([stem(x, 0, -m.h, m), bow(x + rr, y, rr, 180, 292, m, "arm")], both(x + rr, y, rr, m), up(x, 0, -m.h, m), x + rr * 1.3 + m.w * 0.1, "s", "o"); },
+  r: (m) => { const rr = RR(m, 0.88), x = m.w / 2, y = -m.h + rr + m.w / 2; return g([stem(x, 0, -m.h, m), bow(x + rr, y, rr, 180, 292, m, "arm")], both(x + rr, y, rr, m), up(x, 0, -m.h, m), x + rr * 1.3 + m.w * 0.1, "s", "o"); },
   s: (m) => ess((m.h - m.w) / 4, -m.h, m),
   t: (m) => { const x = m.r * 0.45 + m.w / 2; return g([stem(x, -m.asc * 0.92, 0, m), level(0, x + m.w / 2 + m.r * 0.52, -m.h + m.w * 0.5, m)], [], [...up(x, -m.asc * 0.92, 0, m), ...flat(0, x + m.w / 2 + m.r * 0.52, -m.h + m.w * 0.5, m)], x + m.w / 2 + m.r * 0.52, "o", "o"); },
-  u: (m) => { const rr = m.r * 0.88, y = -rr - m.w / 2, x = m.w / 2 + rr; return g([stem(m.w / 2, -m.h, y, m), bow(x, y, rr, 180, 0, m, "bow"), stem(x + rr, -m.h, 0, m, "leg")], both(x, y, rr, m), [...up(m.w / 2, -m.h, y, m), ...up(x + rr, -m.h, 0, m)], m.w + 2 * rr, "s", "s"); },
+  u: (m) => { const rr = RR(m, 0.88), y = -rr - m.w / 2, x = m.w / 2 + rr; return g([stem(m.w / 2, -m.h, y, m), bow(x, y, rr, 180, 0, m, "bow"), stem(x + rr, -m.h, 0, m, "leg")], both(x, y, rr, m), [...up(m.w / 2, -m.h, y, m), ...up(x + rr, -m.h, 0, m)], m.w + 2 * rr, "s", "s"); },
   v: (m) => vee(1, m.h, 0.44 * m.h, m),
   w: (m) => vee(2, m.h, 0.37 * m.h, m),
   x: (m) => cross(m.h, 0.8 * m.h, m),
@@ -107,15 +109,18 @@ export const at = (x: number, y: number, r: number, w: number, end = 52) => {
   return { parts, circles, lines };
 };
 
+// pairs that stand too wide on equal sides, in heights of a small letter
+const KERN: Record<string, number> = { Ta: -0.16, Te: -0.16, To: -0.16, Tr: -0.08, Tu: -0.08, Ty: -0.1, Va: -0.1, Ve: -0.1, Vo: -0.1, Ya: -0.16, Ye: -0.16, Yo: -0.16, Wa: -0.06, We: -0.06, Wo: -0.06, AV: -0.2, AT: -0.16, AY: -0.18, LT: -0.18, LY: -0.18, Av: -0.08, Ay: -0.08, ra: -0.03, ro: -0.03, re: -0.03, fa: -0.04, fo: -0.04, rn: 0.03 };
 export type Word = { parts: (Part & { id: string; letter: number; char: string })[]; guides: (Guide & { id: string; letter: number })[]; base: number; top: number; left: number; right: number; cap: number; shape: Shape; pos: number[] };
 export type WordOptions = { x: number; y: number; height: number; weight?: number; align?: "l" | "c" | "r"; gap?: number };
 /** A word of parts. `height` of a small letter in px, `weight` of the stroke (0.24 of it), `y` base line. Part ids count the letters from 1: "2.bowl", "2.stem". */
-export const word = (text: string, { x, y, height, weight = height * 0.24, align = "l", gap = 1 }: WordOptions): Word => {
+export const word = (text: string, { x, y, height, weight = Math.max(1, Math.round(height * 0.24)), align = "l", gap = 1 }: WordOptions): Word => {
+  if (!(weight > height * 0.06)) throw new Error(`word("${text}"): weight is the stroke in px, ${weight} is too thin for height ${height}; leave it out for 0.24 of the height`);
   if (!(weight < height * 0.42)) throw new Error(`word("${text}"): weight ${weight} is too heavy for height ${height}, at most 0.42 of it`);
   const m: M = { h: height, w: weight, r: (height - weight) / 2, cap: height * 1.42, asc: height * 1.5, desc: height * 0.46 };
   const side = { s: height * 0.15, r: height * 0.075, o: height * 0.03 };
   let pen = 0; const raw = [...text].map((c, i) => { if (c === " ") { pen += height * 0.5; return null; } const f = A[c]; if (!f) throw new Error(`word("${text}"): there is no construction for "${c}"${/\d/.test(c) ? "; write numbers as words" : ""}. Letters: ${Object.keys(A).join("")}`); const q = f(m), at0 = i === 0 ? 0 : pen + side[q.l] * gap; pen = at0 + q.width + side[q.r] * gap; return { c, q, at0, end: at0 + q.width }; });
-  const width = Math.max(...raw.map((r) => r?.end ?? 0)), dx = x - (align === "c" ? width / 2 : align === "r" ? width : 0);
+  const width = Math.max(...raw.map((r) => r?.end ?? 0)), dx = Math.round(x - (align === "c" ? width / 2 : align === "r" ? width : 0));
   const mv = ([a, b]: P): P => [a + dx, b + y], parts: Word["parts"] = [], guides: Word["guides"] = [];
   raw.forEach((r, i) => { if (!r) return; const o = (p: P): P => mv([p[0] + r.at0, p[1]]);
     for (const p of r.q.parts) parts.push({ ...p, shape: { ...p.shape, polys: p.shape.polys.map((a) => a.map((b) => b.map(o))), mid: o(p.shape.mid) }, id: `${i + 1}.${p.name}`, letter: i + 1, char: r.c });

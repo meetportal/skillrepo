@@ -33,7 +33,7 @@ for x in film["texts"]:
     if stay > 200 and x["out"] < film["frames"]:
         note.append(f"'{say}' stays {stay} frames")
 if film["frames"] - film["rest_from"] < (film["frames"] // 3 if short else 75):
-    bad.append(f"last information arrives {film['frames'] - film['rest_from']} frames before the end, needs {film['frames'] // 3 if short else 75}")
+    bad.append(f"last information arrives {film['frames'] - film['rest_from']} frames before the end (rest_from is {film['rest_from']}), needs {film['frames'] // 3 if short else 75}")
 if not short and not 540 <= film["frames"] <= 840:
     bad.append(f"length {film['frames']} frames, wanted 540 to 840")
 g = film["grounds"]
@@ -63,7 +63,7 @@ if len(sys.argv) > 2:
     if d[:12].max() < .15:
         bad.append("nothing moves in the first 0.4 s")
     if d[-20:].max() < .01:
-        bad.append("the last frames are frozen")
+        bad.append("the last 20 frames are frozen: let one small act end 8 to 12 frames before the end")
     print(f"frames that hardly change: {100 * (d < .35).mean():.0f} %")
 print("\n".join(["NOTE " + q for q in note] + ["FAULT " + q for q in bad]) or "clean")
 sys.exit(bool(bad))
