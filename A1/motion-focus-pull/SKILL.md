@@ -9,7 +9,7 @@ description: Make a brand film (1080x1920, 30 fps, 18 to 28 s) in Remotion in wh
 
 > A film is one data file: things with a distance, a camera, a lens. You do not draw blur: you decide where the lens is focused.
 
-Examples: `reels/292-english-focus-pull` (a letter as an eye chart; the fault is the small soft line at the back, seen through the O of "Oh."; the camera steps away from it). Starter: `studio/src/v4/starter-focus-pull/` (a lost key that hangs in front of the lens from the first frame, 18 s, every part once). Kit: `studio/src/v4/kits/focus-pull/`.
+Examples: `reels/292-english-focus-pull` (a letter as an eye chart; the fault is the small soft line at the back, seen through the O of "Oh."; the camera steps away from it), `reels/293-hinglish-focus-pull` (night; the nearer the eye to the plan, the larger the soft amber light behind; at the end it is the full stop of a line far away). Starter: `studio/src/v4/starter-focus-pull/` (a lost key that hangs in front of the lens from the first frame, 18 s, every part once). Kit: `studio/src/v4/kits/focus-pull/`.
 
 ## When to use, and when not
 
@@ -110,25 +110,29 @@ Use each once, `pull` between two words excepted.
 | Let out of focus | not now | 14 | focus on a plane where nothing else is asked for, then the next word |
 | Gathers | a new thought | 14 to 24 | `in, gather: 16` |
 | Dissolves | forget it | 12 to 20 | `out, scatter: 14` |
-| Point of light | far away, somebody is awake | rest | `form: disc(14)`, `power: 4` on a dark ground: its blur is a clear disc |
+| Point of light | far away, somebody is awake | rest | `form: disc(8), lamp: 0.6` on a dark ground: its blur is one clear, even disc at every size |
+| The light grows, nobody looks | tunnel vision | 90 and more | a `lamp` at `z: 9`, the focus nearer with each picture: 2, 1, 0.5 m |
+| The moon was a full stop | so small, so far, so good | 30 to 40 | the `lamp` stands where the line at the back ends; one long pull to that line |
+| One thing through all pictures | it is still there | 24 to 34 | `move: [{ at, len, seen: "pose", x, y, z }]`: as laid out from another pose |
 | Comes nearer | it is important | 60 to 90 | pose 8 percent nearer, `curve: "even"` |
 
-Taken by the example films, do not repeat as a signature: an eye chart, the look through the O of "Oh.", the brand inside a giant O, the one red "main" that stays behind, the single verdicts "good." "perfect." "read." close to the lens (292); a key in front of the lens (starter). Taken palettes: warm grey white, near black, vermilion (292); butter, night blue, burnt orange (starter). From the references, never rebuild: small white text on black that gets sharp letter by letter; a bracket that sharpens what it holds; a black and white festival poster the camera flies over.
+Taken by the example films, do not repeat as a signature: an eye chart, the look through the O of "Oh.", the brand inside a giant O, the one red "main" that stays behind, the single verdicts "good." "perfect." "read." close to the lens (292); a soft light that grows and is a full stop, towns that are lights, the dot of the address that lands from the distance (293); a key in front of the lens (starter). Taken palettes: warm grey white, near black, vermilion (292); petrol night, pale warm, amber (293); butter, night blue, burnt orange (starter). From the references, never rebuild: small white text on black that gets sharp letter by letter; a bracket that sharpens what it holds; a black and white festival poster the camera flies over.
 
-## Six structures
+## Seven structures
 
 1. **The fault at the back.** Everything near is fine; one soft thing in every picture; the focus finds it; the way back; everything sharp (292).
 2. **Much too near.** We search farther and farther; it was in front of the lens (starter).
 3. **Two speakers.** One near, one far. The focus tells who is heard, not who speaks. At the end both stand at one distance.
 4. **Small print.** A giant promise, a far line that turns it round; then an honest one without a far line.
 5. **The word in pieces.** Letters at many distances mean nothing until the camera stands in the right place.
-6. **One pull.** A single sentence near, a single answer far, one slow pull over ten seconds.
+6. **The light behind.** The focus comes nearer and nearer, a light behind grows until it is a moon; then one long pull to the back (293).
+7. **One pull.** A single sentence near, a single answer far, one slow pull over ten seconds.
 
 ## Colour, type, sound
 
 - Ground light in the middle, 8 to 15 percent darker at the edge, same hue. Blur lives on contrast: ink and ground at least 9 to 1, accent 4 to 1 when it is small.
-- On a dark ground (#0B2A30) light type blurs brighter and wider than dark on light: a little more distance is enough. Give small far forms `power: 2` to `5`, words never more than 1.3. A crisp form above 1.3 burns out towards yellow or white: keep `power` for things that stay soft, or look at it crisp.
-- Face: even strokes, open forms, weight 560 to 680. Hairlines are the first to go: a serif only above 200 px. A round O is worth more than a beautiful a. Baked in: `madefor` (292), `hanken` (starter), `geist`, `afacad`, `serif` (Source Serif). Another: `tools/face.py` with any open font file.
+- On a dark ground (#0B2A30) light type blurs brighter and wider than dark on light: a little more distance is enough. A word that gathers or dissolves on a dark ground leaves a grey veil: `look.clear: 0.9`. Small lights: `lamp: 0.3` to `0.8`. `power` above 1.3 burns a crisp form out towards yellow or white.
+- Face: even strokes, open forms, weight 560 to 680. Hairlines are the first to go: a serif only above 200 px. A round O is worth more than a beautiful a. Baked in: `madefor` (292), `hanken` (starter), `geist`, `afacad`, `outfit` (293), `serif` (Source Serif). Another: `tools/face.py` with any open font file.
 - Large sizes want `track: -6` to `-14` (thousandths of the size).
 - Sound: the lens is the instrument. `ring` while it turns (only for the pulls that matter), `lock` when it sits, on the frame the word is crisp, each in a note of the chord; `by` when something passes, its loudest moment on `f` (the check prints these frames); `iris` for the aperture; `pluck` for the discovery, with the same two notes when it returns. A sound is `{ f, s, note, db, len, pan }`: frame, name, "D4", -24, frames (12), -1 left to 1 right (0); only `f` and `s` are needed. Others: `tap click tick key thud deep glass pop air drag draw stretch rim tom hat dot swish` and paper `sheet crease land pat stamp tear`. `db` values are relative: the mix is brought to -14 LUFS in the end, also a quiet one. Bed -37 to -42, silent before the signature. Without a voice: lock on a pulse of 15 or 20 frames, bed -34, two bars of rest before the long pull.
 
@@ -196,7 +200,7 @@ export const film: Film = {
 
 **Lay every picture out flat, in screen px, as seen from a pose**, and give each thing its distance from that pose. When it is in focus it looks exactly as laid out. Blur, size and parallax then follow from lens and camera: you never animate them.
 
-- **look**: `ground` list of `[frame, colour in the light, colour at the edge]`, more than one and it changes from key to key; `light: [x, y, reach]`; `ink`, `soft` (a second, quieter ink), `accent`; `haze: 0.3, hazeAt: 12`: far things take on the ground (sparingly).
+- **look**: `ground` list of `[frame, colour in the light, colour at the edge]`, more than one and it changes from key to key; `light: [x, y, reach]`; `ink`, `soft` (a second, quieter ink), `accent`; `haze: 0.3, hazeAt: 12`: far things take on the ground (sparingly); `clear` 0.3 to 1: how early gathering things get thin (0.34, on dark 0.9).
 - **lens**: `mm` 35 to 200, `blades` 0 or 5 to 11, `breath` 0 to 1 (near focus shows things a little larger), `shutter` 0 to 1 (quick moves are drawn out).
 - **poses**: where the camera can stand. `{ x, y, z }`: px that a thing 4 m away shifts to the other side, and metres forward. Or **`{ show: "id", x: 540, y: 800, d: 2 }`**: so that the middle of this thing stands at x, y at 2 m; as it is before any `move`. `home` exists always. Going on into the depth: each picture its pose, 2 to 6 m behind the last.
 - **things**: `text` or `form`.
@@ -204,8 +208,8 @@ export const film: Film = {
   - `form`: `disc(r)`, `ring(r, w)`, `box(w, h, r)`, `bar(w, h)` round ends, `rule(w, h)` from its left end, `path("M... Z", [left, top, right, bottom])` with holes (where two outlines of one path overlap there is a hole: use two things); `x, y` its 0,0, `s` scales. Forms that lie on each other: steps of 0.01 m in `z`.
   - `z`: metres from the pose. `z: [2, 9]` (text): first letter at 2 m, last at 9 m, one word only from its pose. `seen: "pose"`, default `home`.
   - `in`, `out`: frames it exists; `gather`, `scatter`: frames it takes out of and into complete blur, for things that are not in the space before or after.
-  - `move: [{ at, len, x, y, z, size or s, rot, curve }]`, again as seen from its pose; name only what changes. A change of `z` alone brings it nearer along its own line and makes it larger.
-  - `ink`: "ink", "soft", "accent", "ground" or a colour; `tint: [{ at, len, to: "accent" }]`; `power` more than 1: a light; `rot` degrees clockwise about its own `x, y` (a text: its base line, where `align` puts it); `set: true` not to be read; `last` frame of its last spoken word.
+  - `move: [{ at, len, x, y, z, size or s, rot, curve, seen }]`, again as seen from its pose, or from the pose named in `seen` (then with x, y and z); name only what changes. A change of `z` alone brings it nearer along its own line and makes it larger.
+  - `ink`: "ink", "soft", "accent", "ground" or a colour; `tint: [{ at, len, to: "accent" }]`; `power` more than 1: brighter than its colour; `lamp` 0.1 to 1 (small `disc` only): a point of light, out of focus an even disc of this strength; `rot` degrees clockwise about its own `x, y` (a text: its base line, where `align` puts it); `set: true` not to be read; `last` frame of its last spoken word.
 - **focus**: `on: "id"` (follows it) or `z:` metres from the camera; `len` 18, `curve` "pull". **stop**: `f`, `len` 24. **camera**: `pose`, `len` 24, `curve` "hand". The key at 0 is the start.
 - **Curves**: `pull hunt glide hand soft fall even cut`.
 - Order in front and behind comes from distance, not from the list.

@@ -99,7 +99,7 @@ export const film: Film = {
     { f: T.from + 14, s: "by", len: 24, db: -23 },
     { f: T.sent + 24, s: "deep", note: "D2", db: -24 }, { f: T.give + 10, s: "by", len: 26, pan: 0.2, db: -23 }, { f: T.give + 23, s: "lock", note: "G4", db: -25 },
     { f: T.now + 16, s: "by", len: 24, pan: -0.2, db: -28 }, { f: T.now + 18, s: "lock", note: "D4", db: -27 },
-    { f: T.word + 6, s: "iris", len: 15, db: -26 }, { f: T.word + 18, s: "lock", note: "A4", db: -25 }, { f: T.read - 3, s: "lock", note: "D5", db: -23 }, { f: T.read - 3, s: "deep", note: "D2", db: -27 },
+    { f: T.word + 6, s: "iris", len: 15, db: -26 }, { f: T.word + 18, s: "lock", note: "A4", db: -25 }, { f: T.read + 1, s: "lock", note: "D5", db: -23 }, { f: T.read + 1, s: "deep", note: "D2", db: -27 },
     { f: T.brand + 3, s: "by", len: 30, db: -23 }, { f: T.brand + 6, s: "lock", note: "A3", db: -24 },
     { f: T.co + 5, s: "lock", note: "F#4", db: -25 }, { f: T.whole + 29, s: "deep", note: "D2", db: -19 }, { f: T.whole + 30, s: "pluck", note: "D5", db: -24 },
     { f: T.all, s: "iris", len: 15, db: -22 }, { f: T.all + 11, s: "lock", note: "A4", db: -21 }, { f: T.all + 12, s: "pluck", note: "D5", db: -23 },
