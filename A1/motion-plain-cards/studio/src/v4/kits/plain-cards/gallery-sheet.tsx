@@ -1,6 +1,6 @@
 import { FC } from "react";
 import { useCurrentFrame } from "remotion";
-import { at, Card, CardFilm, carousel, column, cut, deal, fan, Film, flip, gather, grid, grow, heap, leaning, Look, Move, overhand, peek, pull, push, riffle, riffled, row, shrink, slap, slump, square, stack, standing, swipe, toss, tuck, unfan, useLook, wear } from ".";
+import { at, Card, CardFilm, carousel, column, cut, deal, fan, Film, flip, gather, grid, grow, heap, leaning, Look, Move, overhand, peek, pull, push, riffle, riffled, row, shrink, slap, slump, square, stack, standing, swipe, tip, toss, tuck, unfan, useLook, wear } from ".";
 
 const look: Look = useLook({ ground: "#3F5B66", card: "#F7F0DF", ink: "#1F2A33", back: "#E8C15A", font: "hanken", w: 380, h: 520, r: 32, track: -0.02 });
 /** Every action once, 90 frames each, the name of it on the table. `NAMES[n]` starts at frame n * 90. */
@@ -21,7 +21,7 @@ NAMES.forEach((name, n) => {
   if (n === 7) { const c = cast(n, ["Three", "Two", "One"]), to = (i: number) => ({ x: X, y: Y - 34 * (2 - i), s: 1 - 0.07 * (2 - i), lv: i }); set(c, to as never); go(swipe(c, { at: t + 20, to: to as never }), swipe([c[2]!, c[0]!, c[1]!], { at: t + 52, to: to as never, side: -1 })); }
   if (n === 8) { const c = cast(n, five); go(carousel(c, { at: 0, show: 0, y: Y, cut: true }), carousel(c, { at: t + 15, show: 1, y: Y }), carousel(c, { at: t + 42, show: 4, y: Y, len: 22 })); }
   if (n === 9) { const c = cast(n, ["Here", "Now"]); set(c, at([[620, Y], [-260, Y]])); moves.push({ card: c[1]!, at: t + 10, len: 30, to: { x: 400 }, curve: "slide" }); go(push(c[0]!, { by: c[1]!, at: t + 10, len: 30, dir: "right" })); }
-  if (n === 10) { const c = cast(n, eight); set(c, stack(380, 760, { mess: 0.4 })); go(slump(c, { at: t + 20, far: 360, down: 420 })); }
+  if (n === 10) { const c = cast(n, eight); set(c, stack(380, 760, { mess: 0.4 })); go(tip(c, { at: t + 6 }), slump(c, { at: t + 20, far: 360, down: 420 })); }
   if (n === 11) { const c = cast(n, ["Calm", "Bang"]); set([c[0]!], stack(X, Y)); go(slap(c[1]!, { at: t + 14, to: { x: X + 20, y: Y + 16, rot: 7, lv: 1 }, knock: [c[0]!] }), peek(c[1]!, { at: t + 40, side: 90 })); }
   if (n === 12) { const c = cast(n, ["Again"], { s: 1.5 }); set(c, () => ({ x: X, y: Y, s: 1.5 })); [0.25, 0.5, 0.75, 1].forEach((to, i) => go(wear(c[0]!, { at: t + 10 + i * 18, to }))); }
   if (n === 13) { const c = cast(n, five); go(deal(c, { at: t, each: 5, from: [X, 2400], to: heap(X, Y) }), toss(c[4]!, { at: t + 55, x: 1500, y: 500 })); }

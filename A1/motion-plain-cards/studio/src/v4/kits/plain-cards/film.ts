@@ -16,7 +16,7 @@ export type Look = {
   /** space between letters in shares of the size, e.g. -0.02 */
   track?: number;
 };
-export type Side = { word?: string; form?: Form; size?: number; color?: string; ink?: string };
+export type Side = { word?: string; form?: Form; size?: number; color?: string; ink?: string; /** place of the print from the middle of the card, px; on a back or a new face only if it is another than that of the front */ wx?: number; wy?: number };
 /** Channels that glide. All can be given for a start and moved. */
 export type Pose = {
   /** middle of the card, px */ x: number; y: number;
@@ -47,14 +47,14 @@ export type Card = Partial<Pose> & Side & {
   /** first and last frame it exists */ from?: number; until?: number;
 };
 export type Move = {
-  card: string; at: number; len?: number; to?: Partial<Pose>; by?: Partial<Pose>; curve?: Curve;
+  card: string; at: number; len?: number; /** values, or a place like standing(540, 1400, 8) */ to?: Partial<Pose> | ((i: number, n: number, look: Look) => Partial<Pose>); by?: Partial<Pose>; curve?: Curve;
   /** height of the way through the air, px */ lift?: number;
   /** share of len at which the lifted card touches down; it slides on for the rest */ land?: number;
   /** how far the card flexes on its way, px */ flex?: number;
   z?: Layer;
   /** frames after `at` at which the layer changes; left out: as soon as the card is clear of the others */ zAt?: number;
   /** contact sound; false: none */ hit?: string | false; db?: number;
-  /** it is pushed by another card that moves, in this direction */ pushed?: { by: string; dir: "left" | "right" | "up" | "down" };
+  /** it is pushed by another card that moves, in this direction */ pushed?: { by: string; dir: "left" | "right" | "up" | "down"; gap?: number };
   /** the card does not exist before this move */ enters?: boolean;
   /** place at the very beginning of the film, before all other moves */ first?: boolean;
 };
@@ -168,6 +168,7 @@ export const build = (film: Film): Built => {
     const m: Made = { card: { ...card }, n, base, seg: {}, air: [], z: [{ f: -1e9, z: card.z ?? n }], size: { front: base.fs, back: own(card.back) } };
     of.set(card.id, m); return m;
   });
+  for (const q of film.texts ?? []) { for (const k of ["x", "y", "size", "at"] as const) if (!Number.isFinite(q[k])) throw new Error(`the text "${q.say}" needs ${k}`); if (q.on && !of.has(q.on)) throw new Error(`the text "${q.say}" is printed on "${q.on}", which is not in cards`); typed(q.say, q.font ?? look.font, 100); }
   const moves = film.moves.map((m, i) => ({ ...m, i })).sort((a, b) => Number(!!b.first) - Number(!!a.first) || a.at - b.at || a.i - b.i);
   const b: Built = { film, cards, of, hits: [], trouble, layers: [] };
   const known = new Set<string>(CHANNELS), firstAt = new Map<string, number>();
@@ -178,7 +179,7 @@ export const build = (film: Film): Built => {
     if (mv.first) { if (firstAt.has(mv.card)) trouble.push(`"${mv.card}" gets a start place twice: \`from\` belongs only to its first deal`); firstAt.set(mv.card, 1); }
     if (mv.enters) m.card.from ??= mv.at;
     const at = mv.first ? -1e6 : mv.at, len = mv.first ? 0 : mv.len ?? 16, land = mv.land ?? 1;
-    for (const [how, set] of [["to", mv.to], ["by", mv.by]] as const) for (const [c, v] of Object.entries(set ?? {})) {
+    for (const [how, set] of [["to", typeof mv.to === "function" ? mv.to(0, 1, look) : mv.to], ["by", mv.by]] as const) for (const [c, v] of Object.entries(set ?? {})) {
       if (!known.has(c)) throw new Error(`move of "${mv.card}" at ${mv.at}: there is no channel "${c}"${c === "z" ? " in `to`, write z beside it" : `; known are ${CHANNELS.join(" ")}`}`);
       if (v === undefined) continue;
       if (!Number.isFinite(v)) throw new Error(`move of "${mv.card}" at ${mv.at}: ${c} is ${v}`);
@@ -189,9 +190,9 @@ export const build = (film: Film): Built => {
       segs.push({ at, len, from: now, to, curve: mv.curve ?? "glide", step });
     }
     if (mv.pushed) {
-      const { by, dir } = mv.pushed, p = of.get(by); if (!p) throw new Error(`"${mv.card}" is pushed by "${by}", which is not in cards`);
+      const { by, dir, gap = 0 } = mv.pushed, p = of.get(by); if (!p) throw new Error(`"${mv.card}" is pushed by "${by}", which is not in cards`);
       const ch = dir === "left" || dir === "right" ? "x" : "y", sg = dir === "right" || dir === "down" ? 1 : -1, segs = (m.seg[ch] ??= []), now = value(segs, m.base[ch], at), tableOf: number[] = []; let v = now, hit = -1;
-      for (let f = 0; f <= len; f++) { const a = poseOf(b, by, at + f), c = poseOf(b, mv.card, at), edge = a[ch] + sg * ((ch === "x" ? a.w * a.s + c.w * c.s : a.hh * a.s + c.hh * c.s) / 2); if (sg * (edge - v) > 0) { if (hit < 0 && f > 0) hit = f; v = edge; } tableOf.push(v); }
+      for (let f = 0; f <= len; f++) { const a = poseOf(b, by, at + f), c = poseOf(b, mv.card, at), edge = a[ch] + sg * ((ch === "x" ? a.w * a.s + c.w * c.s : a.hh * a.s + c.hh * c.s) / 2 + gap); if (sg * (edge - v) > 0) { if (hit < 0 && f > 0) hit = f; v = edge; } tableOf.push(v); }
       if (hit < 0) trouble.push(`"${by}" never reaches "${mv.card}" between ${at} and ${at + len}`);
       segs.push({ at, len, from: now, to: v, curve: "even", table: tableOf });
       if (hit >= 0 && mv.hit !== false) b.hits.push({ f: at + hit, s: mv.hit ?? "tap", db: mv.db ?? -22, x: now, card: mv.card });
@@ -225,10 +226,10 @@ export const build = (film: Film): Built => {
 /** Cards from the lowest to the highest at this frame. */
 export const order = (b: Built, f: number) => b.cards.filter((m) => lives(m.card, f)).map((m) => ({ m, z: layerOf(b, m.card.id, f) })).sort((a, c) => a.z - c.z || a.m.n - c.m.n).map((q) => q.m);
 /** What is printed on a side of a card at this frame. */
-export const sideOf = (m: Made, back: boolean, f: number, look: Look): { word?: string; form?: Form; size: number; color: string; ink: string } => {
+export const sideOf = (m: Made, back: boolean, f: number, look: Look): { word?: string; form?: Form; size: number; color: string; ink: string; wx?: number; wy?: number } => {
   const c = m.card, first: Side = back ? c.back ?? {} : c; let s: Side = first; for (const k of (back ? c.backs : c.faces) ?? []) if (k.at <= f) s = k;
   const own = s === first ? (back ? m.size.back : m.size.front) : s.size ?? (s.word ? sizeOn(s.word, look, m.base.w, m.base.hh) : Math.round(m.base.w * 0.42));
-  return { word: s.word, form: s.form, size: own, color: s.color ?? first.color ?? (back ? look.back ?? c.color ?? look.card : look.card), ink: s.ink ?? first.ink ?? (back ? c.ink : undefined) ?? look.ink };
+  return { ...(s !== c ? { wx: s.wx, wy: s.wy } : {}), word: s.word, form: s.form, size: own, color: s.color ?? first.color ?? (back ? look.back ?? c.color ?? look.card : look.card), ink: s.ink ?? first.ink ?? (back ? c.ink : undefined) ?? look.ink };
 };
 /** The word or form of a side as points on the card. */
 export const printed = (m: Made, back: boolean, f: number, p: Pose, film: Film): Shape | undefined => {
@@ -236,4 +237,4 @@ export const printed = (m: Made, back: boolean, f: number, p: Pose, film: Film):
   return s.word ? typed(s.word, film.look.font, size, { track: film.look.track }) : s.form ? formed(s.form, size) : undefined;
 };
 /** From a place on the print to a place on the card; a back is mirrored in its axis so that it reads upright when it has been turned. */
-export const onSide = (p: Pose, back: boolean) => { const A = (p.axis * Math.PI) / 180, c = Math.cos(2 * A), s = Math.sin(2 * A); return (x: number, y: number): Pt => { const u = x + p.wx, v = y + p.wy; return back ? [-c * u - s * v, -s * u + c * v] : [u, v]; }; };
+export const onSide = (p: Pose, back: boolean, own: { wx?: number; wy?: number } = {}) => { const A = (p.axis * Math.PI) / 180, c = Math.cos(2 * A), s = Math.sin(2 * A); return (x: number, y: number): Pt => { const u = x + (own.wx ?? p.wx), v = y + (own.wy ?? p.wy); return back ? [-c * u - s * v, -s * u + c * v] : [u, v]; }; };

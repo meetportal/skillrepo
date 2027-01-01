@@ -18,7 +18,7 @@ const outline = (p: Pose, seed: number): Pt[] => {
     return Array.from({ length: 13 }, (_, i): Pt => { const t = ((a + 7.5 * i) * Math.PI) / 180; return [sx * (w - r) + r * Math.cos(t), sy * (h - r) + r * Math.sin(t)]; });
   });
   arcs.forEach((arc, n) => { const next = arcs[(n + 1) % 4]!, a = arc[arc.length - 1]!, b = next[0]!, level = n % 2 === 0; out.push(...arc);
-    for (let i = 1; i < 16; i++) { const t = i / 16, dent = k > 0.15 && chance(i + n * 16, seed + 2) > 0.86 ? k * 6 * chance(i, n + seed) : 0, x = mix(a[0], b[0], t), y = mix(a[1], b[1], t); out.push(level ? [x, y - Math.sign(y) * dent] : [x - Math.sign(x) * dent, y]); } });
+    for (let i = 1; i < 16; i++) { const t = i / 16, dent = k > 0.3 && chance(i + n * 16, seed + 2) > 0.86 ? k * 6 * chance(i, n + seed) : 0, x = mix(a[0], b[0], t), y = mix(a[1], b[1], t); out.push(level ? [x, y - Math.sign(y) * dent] : [x - Math.sign(x) * dent, y]); } });
   return out;
 };
 const isDark = (c: string) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)) as [number, number, number]; return 0.3 * r + 0.59 * g + 0.11 * b < 90; };
@@ -66,20 +66,21 @@ const paintCard = (c: CanvasRenderingContext2D, b: Built, made: Built["cards"][n
   } else c.fillStyle = tone(flat);
   c.beginPath(); trace(c, top); c.fill();
   c.save(); c.beginPath(); trace(c, top); c.clip();
-  const on = onSide(p, back), put = (x: number, y: number) => { const [u, v] = on(x, y); return m(u, v, near); };
+  const on = onSide(p, back, side), put = (x: number, y: number) => { const [u, v] = on(x, y); return m(u, v, near); };
   const s = printed(made, back, f, p, film);
   if (s && Math.abs(m.face) > 0.02) { c.fillStyle = side.ink; shape(c, s, put, m.flat); }
   const bare = (x: number, y: number) => { const A = 2 * ((p.axis * Math.PI) / 180), u = back ? -Math.cos(A) * x - Math.sin(A) * y : x, v = back ? -Math.sin(A) * x + Math.cos(A) * y : y; return m(u, v, near); };
   for (const t of film.texts ?? []) if (t.on === id && !!t.back === back) words(c, t, film, f, bare, m.flat, side.ink);
   if (p.wear > 0.02) {
+    const fold = (u: number, v: number) => m(u, v, near); // a fold goes through the card: on the back it is at the same corner
     c.lineCap = "round";
     const folds: [number, number, number, number, number][] = [[0.18, -0.5, 0.3, 0.16, 0.5], [0.4, 0.1, -0.5, 0.5, -0.1], [0.62, -0.5, -0.2, 0.5, 0.06]];
-    for (const [from, x0, y0, x1, y1] of folds) { if (p.wear < from) continue; const k = clamp((p.wear - from) / 0.25 + 0.4), P = Array.from({ length: 15 }, (_, i) => { const t = i / 14, j = i && i < 14 ? (chance(i, seed + from * 50) - 0.5) * 7 : 0; return bare(mix(x0, x1, t) * p.w * 1.02 + j, mix(y0, y1, t) * p.hh * 1.02 + j); });
+    for (const [from, x0, y0, x1, y1] of folds) { if (p.wear < from) continue; const k = clamp((p.wear - from) / 0.25 + 0.4), P = Array.from({ length: 15 }, (_, i) => { const t = i / 14, j = i && i < 14 ? (chance(i, seed + from * 50) - 0.5) * 7 : 0; return fold(mix(x0, x1, t) * p.w * 1.02 + j, mix(y0, y1, t) * p.hh * 1.02 + j); });
       const line = (dx: number, dy: number, col: string, w: number) => { c.strokeStyle = col; c.lineWidth = w * p.s * cam[2]; c.beginPath(); P.forEach((q, i) => (i ? c.lineTo(q[0] + dx, q[1] + dy) : c.moveTo(q[0] + dx, q[1] + dy))); c.stroke(); };
       // the print breaks along the fold, then the fold itself
-      c.strokeStyle = tone(0); for (let i = 0; i < 34 * k; i++) { const t = chance(i, seed + from * 90), off = (chance(i, seed + 3) - 0.5) * 30 * k, l = 8 + 30 * chance(i, seed + 4), dx = (x1 - x0) * p.w, dy = (y1 - y0) * p.hh, n = Math.hypot(dx, dy), x = mix(x0, x1, t) * p.w - (dy / n) * off, y = mix(y0, y1, t) * p.hh + (dx / n) * off, q0 = bare(x, y), q1 = bare(x + (dx / n) * l, y + (dy / n) * l); c.lineWidth = (2 + 5 * chance(i, seed + 8)) * (1 - Math.abs(off) / 24) * p.s * cam[2]; c.beginPath(); c.moveTo(q0[0], q0[1]); c.lineTo(q1[0], q1[1]); c.stroke(); }
-      const dx = (x1 - x0) * p.w, dy = (y1 - y0) * p.hh, n = Math.hypot(dx, dy), nx = -dy / n, ny = dx / n, band = [...P, ...[...P].map((_, i) => { const t = (14 - i) / 14; return bare(mix(x0, x1, t) * p.w * 1.02 + nx * 54 * k, mix(y0, y1, t) * p.hh * 1.02 + ny * 54 * k); })];
-      c.fillStyle = (() => { const a = P[7]!, b0 = bare(((x0 + x1) / 2) * p.w * 1.02 + nx * 54 * k, ((y0 + y1) / 2) * p.hh * 1.02 + ny * 54 * k), g = c.createLinearGradient(a[0], a[1], b0[0], b0[1]); g.addColorStop(0, rgba("#000000", 0.34 * k)); g.addColorStop(1, rgba("#000000", 0)); return g; })(); c.beginPath(); trace(c, band); c.fill();
+      c.strokeStyle = tone(0); for (let i = 0; i < 20 * k; i++) { const t = chance(i, seed + from * 90), off = (chance(i, seed + 3) - 0.5) * 20 * k, l = 8 + 30 * chance(i, seed + 4), dx = (x1 - x0) * p.w, dy = (y1 - y0) * p.hh, n = Math.hypot(dx, dy), x = mix(x0, x1, t) * p.w - (dy / n) * off, y = mix(y0, y1, t) * p.hh + (dx / n) * off, q0 = fold(x, y), q1 = fold(x + (dx / n) * l, y + (dy / n) * l); c.lineWidth = (2 + 5 * chance(i, seed + 8)) * (1 - Math.abs(off) / 16) * p.s * cam[2]; c.beginPath(); c.moveTo(q0[0], q0[1]); c.lineTo(q1[0], q1[1]); c.stroke(); }
+      const dx = (x1 - x0) * p.w, dy = (y1 - y0) * p.hh, n = Math.hypot(dx, dy), nx = -dy / n, ny = dx / n, ends = [-0.3, 1.3] as const, band = [...ends.map((t) => fold(mix(x0, x1, t) * p.w, mix(y0, y1, t) * p.hh)), ...[...ends].reverse().map((t) => fold(mix(x0, x1, t) * p.w + nx * 54 * k, mix(y0, y1, t) * p.hh + ny * 54 * k))];
+      c.fillStyle = (() => { const a = P[7]!, b0 = fold(((x0 + x1) / 2) * p.w * 1.02 + nx * 54 * k, ((y0 + y1) / 2) * p.hh * 1.02 + ny * 54 * k), g = c.createLinearGradient(a[0], a[1], b0[0], b0[1]); g.addColorStop(0, rgba("#000000", 0.34 * k)); g.addColorStop(1, rgba("#000000", 0)); return g; })(); c.beginPath(); trace(c, band); c.fill();
       line(0, 0, tone(0.26), 5 * k + 1); }
   }
   c.restore();

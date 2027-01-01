@@ -7,7 +7,7 @@ description: Make a brand film (1080x1920, 30 fps, 18 to 28 s) in Remotion in wh
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, word times, notes, sheets and code are.
 
-Examples: `reels/288-english-plain-cards` (one navy card is played until it is worn and turns over to "Spam."; later it keeps looking out from under the pile). Starter: `studio/src/v4/starter-plain-cards/` (bread, 18 s). Kit: `studio/src/v4/kits/plain-cards/`; every action once: `gallery.ts` (Commands).
+Examples: `reels/288-english-plain-cards` (one navy card is played until it is worn and turns over to "Spam."; later it has to stay in the pile, and says "Fine."). Starter: `studio/src/v4/starter-plain-cards/` (bread, 18 s). Kit: `studio/src/v4/kits/plain-cards/`; every action once: `gallery.ts` (Commands).
 
 ## When to use, and when not
 
@@ -42,9 +42,9 @@ Examples: `reels/288-english-plain-cards` (one navy card is played until it is w
 - **Play** (taken up, brought down): 11 frames, the hit on the word; `take` back 7 to 9. Three times at most, each time quicker, the last one late and crooked.
 - **Grow** to the ground 18, **shrink** 16. What a card lies on must be still while it grows.
 - Only one thing moves at a time, except a deck that answers. After a hit: 8 frames of nothing.
-- Curves: `slide` what was thrown, `glide` what is placed, `fall` what drops, `hand` what the eye must follow, `soft` what must be quick, `leave` what goes out.
+- Curves: `slide` what was thrown, `glide` what is placed, `fall` what drops, `hand` what the eye must follow, `soft` what must be quick, `leave` what goes out, `even` a follow or a table of wear, `knock` lands a hair too far and comes back (once in a film).
 - First frame: the pile is already opening, or a card is coming down (`at: -4`). Last second: one small act (a card is straightened, one looks out and is put back).
-- **Ten seconds** (one scene) hold one turn, four or five cards and about six words; the last information stands for a third of it.
+- **Ten seconds** (one scene) hold one turning point, four or five cards and about six words; the last information stands for a third of it (100 of 300 frames, the check wants it). A plan that fits: `T = { deal: -4, square: 50, pull: 66, turn: 100, grow: 140, last: 172, tidy: 286, end: 300 }`; a riffle takes the place of two other acts.
 
 ## From a line of copy to a picture
 
@@ -70,12 +70,16 @@ Use each once. The signature needs one of the first six.
 | Played again and again, worn | used up | 11 a time | `play`, `take`, `wear(id, { at, to: 0.25 })` |
 | It turns by itself | the truth of it | 18 | `flip(id, { at, len: 18, axis: 90 })`, `back: { word }` |
 | Looks out from behind, put back | wants to, must not | 12 in, 8 out | a move of `y` under the pile, `curve: "fall"`, `hit: "tap"` |
-| Pile too high slides over | too much | 24 | `slump`, `stack(x, y, { mess: 0.5 })` |
+| Pile as a pocket | kept, out of the way | 16, then 9 | `gather` with `s: 2.1, y: 1440`: as wide as the picture; a card behind it is pushed down, a strip stays in sight |
+| They close round one, then over it | kept safe, made for you | 14, rest, 11 | `deal` from left and right at the same frame, then all to one place, the last card dealt one frame earlier is the lid |
+| Pile too high slides over | too much | 14, then 24 | `tip`, `slump`, `stack(x, y, { mess: 0.5 })` |
 | One more card, and nothing | the last straw | 6, rest 15 | `slap` |
 | Card becomes the ground | this is where we are now | 18 | `grow(id, { at, word: { fs: 300, wy: -330 } })` |
 | The ground was a card | think again | 16 | `shrink(id, { at, to: { x, y, s } })` |
 | Print under the card | each time the same | 11 | `texts` without `on`, changed while covered |
 | Six alike, one is replaced | common, easy | 15 and 15 | `gather(.., { to: grid(..) })`, `toss`, `deal` |
+| Comes back turned over | that is what became of it | 15 | the move that brings it in also has `to: { turn: 180 }`, `back: { word, color }` |
+| A round card | sun, coin, full stop | 20 to 40 | `w: 430, hh: 430, r: 215`, no word; rises behind another card, or lands with `s` on the point of a text |
 | Two taps | settled | 12 | `square` |
 | Fan, one is drawn | a choice | 22 and 26 | `fan`, `pull(id, { side: 270 })` |
 | Out of the middle | just this one | 26 | `pull(id, { side: 0, deck })` |
@@ -92,7 +96,7 @@ Use each once. The signature needs one of the first six.
 | Held up | so precious | 30 | a move of `h: 420`, `curve: "hand"` |
 | Word changes face down | it was never that | 2 turns | `faces: [{ at, word }]` |
 
-Taken by the example films, do not repeat as a signature: the card that is slapped down until it is worn and turns to one word, the odd card that looks out from under the pile (288). Taken palettes: brick orange, cream, navy (288); mustard, ivory, dark brown (starter). From the references, never rebuild: a pink ground with a fan of patterned backs whose middle card turns; three cards under each other with dots as a counter; a purple ground with mint cards in a row; picture cards of a shop that open.
+Taken by the example films, do not repeat as a signature: the card that is slapped down until it is worn and turns to one word, the odd card that looks out from behind the pile and at the end says one word (288). Taken palettes: brick orange, cream, navy (288); mustard, ivory, dark brown (starter). From the references, never rebuild: a pink ground with a fan of patterned backs whose middle card turns; three cards under each other with dots as a counter; a purple ground with mint cards in a row; picture cards of a shop that open.
 
 ## Six structures
 
@@ -106,8 +110,8 @@ Taken by the example films, do not repeat as a signature: the card that is slapp
 ## Colour, type, sound
 
 - A strong ground with a name (brick, mustard, petrol, sky, moss), cards a warm off white, ink very dark of another hue than the ground. The odd card has the ink as its ground. A new scene can change places: what was the card is the ground. Cards of one colour on top of each other: make each lower one five percent darker.
-- Type: one face with character, heavy, one weight. In the kit: `young` (Young Serif), `funnel` (Funnel Display 800), `hanken` (Hanken Grotesk 800). Another one: open licence, `tools/type_outlines.py`, one line in `type.ts`, licence file beside the font. Between -0.03 and 0 `track`.
-- Sound: every contact is made from the moves by the check (`card`, `snap`, `slide`, `tap`, `slap`, `riffle`), on its frame, panned to its place, in the notes of `notes`. Change one with `hit: "tap"` or `hit: false` and `db`; all together with `contacts: -3`. Add with `sounds`: `pluck` or `glass` when something good is turned, `deep` under the one bad turn. Others: `click tick key thud pop air drag draw stretch rim tom hat swish sheet crease land pat stamp tear`. Bed -35 to -39, silent for the signature (end it a few frames before with `fall: 6`). Without a voice the cards are the rhythm: put hits on a pulse of 15 or 20 frames, one bar of rest before the turn.
+- Type: one face with character, heavy, one weight. In the kit: `young` (Young Serif), `funnel` (Funnel Display 800), `hanken` (Hanken Grotesk 800), `bricolage` (Bricolage Grotesque 800). Another one: open licence, `tools/type_outlines.py`, one line in `type.ts`, licence file beside the font. Between -0.03 and 0 `track`.
+- Sound: every contact is made from the moves by the check (`card`, `snap`, `slide`, `tap`, `slap`, `riffle`), on its frame, panned to its place, in the notes of `notes`. Change one with `hit: "tap"` or `hit: false` and `db`; all together with `contacts: -3`. Add with `sounds`: `pluck` or `glass` when something good is turned, `deep` under the one bad turn. Others: `click tick key thud pop air drag draw stretch rim tom hat swish sheet crease land pat stamp tear`. Bed -35 to -39 under a voice, silent for the signature (end it a few frames before with `fall: 6`). Without a voice the mix is brought up by 15 to 20 dB, so bed -48 to -52, and the cards are the rhythm: put hits on a pulse of 15 or 20 frames, one bar of rest before the turn.
 
 ## Voice
 
@@ -141,7 +145,7 @@ cd ..
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<NN>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft        # out/v4/<NN>_draft.mp4, half size, no sound. <file name>: name of the finished film without .mp4
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>              # out/v4/final/, with sound, two copies
-# after a change of sound only: the same line with `encode` at the end
+# after a change of sound only: cards_check, flow_sound, then the same line with `encode` at the end
 .venv/bin/python tools/flow_check.py reels/<id>/film.json [out/v4/<NN>_draft.mp4] [--scene]   # also without a film: reading time, digits, safe area, ending, length; --scene for ten seconds or less
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
 .venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4                  # only after the final: compares the two
@@ -152,7 +156,7 @@ Exit code 1 of a check means a line that starts with FAULT. Stills are `f0030.jp
 ## How the kit thinks: `film.ts`
 
 ```ts
-const look: Look = useLook({ ground: "#D9A62E", card: "#FFF9EC", ink: "#33200F", font: "hanken", w: 460, h: 640, r: 40, track: -0.02 });   // also: back, thick, shadow. useLook must stand above the first action
+const look: Look = useLook({ ground: "#D9A62E", card: "#FFF9EC", ink: "#33200F", font: "hanken", w: 460, h: 640, r: 40, track: -0.02 });   // also: back, thick, shadow, line (fine line round dark cards: a dark pile needs it). useLook must stand above the first action
 export const film: Film = {
   id: "300-english-my-film", frames: 540, look,
   cards: [
@@ -165,16 +169,16 @@ export const film: Film = {
     { card: "time", at: 90, len: 20, to: { x: 640, rot: 8 }, curve: "glide", lift: 90, hit: "card" },        // the single move under all actions
   ],
   texts: [{ say: "Again.", x: 540, y: 800, size: 186, at: 90, out: 140, color: "#FFF9EC" }],
-  rest_from: 400,                                                                                            // frame of the last information
+  rest_from: 400,                                                                                            // frame from which the last information can be read
   bed: [{ from: 0, to: 540, chord: ["D3", "A3", "F#4"], db: -37, fade: 30 }], sounds: [{ f: 72, s: "pluck", note: "D4", db: -28 }], notes: ["D4", "A4"],
 };
 ```
 Pixels of the picture, y down, frames, degrees clockwise.
 
-- **Card**: `id`, `word` (`\n` breaks it) or `form` (`dot ring half quarter square triangle bar bars tick cross arrow`), `size` px (left out: as large as is good), `color`, `ink`, `back: { word, form, size, color, ink }`, `faces` and `backs: [{ at: 120, word: "New" }]`, `read: false` (the check lets it be), `from`, `until` (frames between which it exists), `z` start layer, and any channel as its start.
-- **Channels**, for the start and in `to` (the value) or `by` (so much more): `x y` middle, `rot`, `turn` (0 face, 180 back), `axis` (0 turns like a page, 90 over the short edge), `h` height over the table in px, `lv` number of cards under it, `s` scale, `w hh r` size and corner of this card, `bend` both short ends up in px, `curl` and `side` one end up (0 right, 90 lower), `wear` 0 to 1, `fs wx wy` size and place of its word, `swing px py` round a pivot (`fan` uses it).
+- **Card**: `id`, `word` (`\n` breaks it) or `form` (`dot ring half quarter square triangle bar bars tick cross arrow`), `size` px (left out: 80 percent of the card's width, at most a third of its height), `color`, `ink`, `back: { word, form, size, color, ink, wx, wy }`, `faces` and `backs: [{ at: 120, word: "New", wy: -60 }]` (without `wx wy` the print stands where that of the front stands), `read: false` (the check lets it be), `from`, `until` (frames between which it exists), `z` start layer, and any channel as its start.
+- **Channels**, for the start and in `to` (the value) or `by` (so much more): `x y` middle, `rot`, `turn` (0 face, 180 back), `axis` (0 turns like a page, 90 over the short edge), `h` height over the table in px (not the size of the card, that is `hh`), `lv` number of cards under it, `s` scale, `w hh r` size and corner of this card, `bend` both short ends up in px, `curl` and `side` one end up (0 right, 90 lower), `wear` 0 to 1, `fs wx wy` size and place of its word, `swing px py` round a pivot (`fan` uses it).
 - **Move**: `card at len to by curve lift land flex z zAt hit db`. `z: "top" | "bottom" | { over: "id" } | { under: "id" } | 7`: the layer changes in the first frame in which the card is clear of those it passes; `zAt: 0` forces it at the start. `enters: true`: it does not exist before.
-- **Text**: `say x y size at out color align rot how`. Without `on` it lies on the table under all cards; `on: "time"` prints it on that card, x y from its middle (`back: true` on its back). `how: "rise"` comes up out of a line, default stands at once: then let a card uncover it.
+- **Text**: `say x y size at` are needed; `out color align rot how font track` if you like. Without `on` it lies on the table under all cards; `on: "time"` prints it on that card, x y from its middle (`back: true` on its back). `how: "rise"` comes up out of a line, default stands at once: then let a card uncover it.
 - **camera**: `[{ at: 0, v: [540, 960, 1] }, { at: 60, v: [540, 700, 1.4, 3], len: 30 }]`: point in the middle, zoom, degrees. Rarely needed: move the cards.
 
 Actions; ids are always the cards **from the lowest to the highest**:
@@ -185,7 +189,7 @@ Actions; ids are always the cards **from the lowest to the highest**:
 | `heap(x, y, { spread: 90, turn: 26 })` | thrown on each other |
 | `row(x, y, { gap: 36, s: 0.6 })`, `column(x, y, { step: 150 })`, `grid(x, y, { cols: 2, s: 0.74 })` | beside, below, both. `step` smaller than a card: strips |
 | `fanned(x, y, { spread: 50, radius: 1000 })`, `at([[300, 800, -6], [780, 900, 4]])`, `(i, n, look) => ({ x, y, rot, lv, s })` | open fan; by hand; any rule (TypeScript wants `col[i]!` when you look a place up in a list) |
-| `standing(x, ground, rot)`, `leaning(wall, ground, rot)` | on an edge, seen from the front |
+| `standing(x, ground, rot)`, `leaning(wall, ground, rot)` | on an edge, seen from the front; `rot` minus leans to the left, plus to the right; `wall` is the x its upper corner touches. Each fits one card: `{ card: "a", at: 60, len: 16, to: leaning(510, 1160, -14), curve: "fall" }` |
 
 | Action | One line of use |
 |---|---|
@@ -195,13 +199,13 @@ Actions; ids are always the cards **from the lowest to the highest**:
 | `fan`, `unfan` | `...fan(ids, { at: 40, x: 540, y: 900, spread: 52, radius: 900 })`, `...unfan(ids, { at: 90 })`; x y where the pile lies |
 | `flip` | `...flip("a", { at: 60, len: 12, axis: 0, dir: -1 })` |
 | `square` | `...square(ids, { at: 52, x: 540, y: 840 })` |
-| `riffle`, `overhand`, `cut` | `...riffle(ids, { at: 60, x: 540, y: 900, s: 1 })`; `times: 3`; `side: -1`. `s`: scale the pile has |
-| `pull`, `tuck` | `...pull("b", { at: 60, side: 0, to: { x: 540, y: 840, lv: 5 }, deck: ["c", "d"] })`, `...tuck("b", { at: 90, x: 540, y: 900, over: "a", lv: 1, above: ["c"] })` |
+| `riffle`, `overhand`, `cut` | `...riffle(ids, { at: 60, x: 540, y: 900, s: 1 })`: `s` is the scale the pile has; both halves need room, so card width times `s` at most 480. Done after 32 frames and 2 a card. It changes who is on top: `riffled(["a", "b", "c", "d", "e"])` is a d b e c, lowest first; write `const mixed = riffled(ids)` and use `mixed` from then on. `overhand` has `times: 3`, 15 frames each, then `overhanded(ids, 3)`; `cut` has `side: -1` for left |
+| `pull`, `tuck` | `...pull("b", { at: 60, side: 0, to: { x: 540, y: 840, lv: 5 }, deck: ["c", "d"] })`: `side` the direction it comes out, 0 right, 90 down, 180 left, 270 up; `deck` the cards that lie above it; `to` may also change `s`. `...tuck("b", { at: 90, x: 540, y: 900, over: "a", lv: 1, above: ["c"] })` |
 | `swipe`, `carousel` | `...swipe(ids, { at: 40, to: stack(540, 840) })`, `...carousel(ids, { at: 0, show: 0, y: 840, cut: true })` to set up, then `show: 1` |
 | `play`, `take`, `wear` | `...play("a", { at: 146, to: { x: 540, y: 800, rot: 2 } })`: `at` is the hit; `...take("a", { at: 152, to: { x: 540, y: 1800, rot: 0 } })`, `...wear("a", { at: 146, to: 0.25 })` |
 | `slap` | `...slap("a", { at: 30, to: { x: 540, y: 840, rot: 6, lv: 1 }, knock: ["b"] })`, its first appearance; `at` is the start, the hit 6 frames later |
-| `slump`, `toss` | `...slump(ids, { at: 80, dir: 1, far: 460, down: 190 })`: the highest card goes `far` and `down`, the lowest stays, all come to rest in the picture, take them away after that (from the highest to the lowest); `...toss("a", { at: 90, x: 1700, y: 500, spin: 40, top: true })` |
-| `push` | `{ card: "b", at: 10, len: 30, to: { x: 400 }, curve: "slide" }, ...push("a", { by: "b", at: 10, len: 30, dir: "right" })` |
+| `tip`, `slump`, `toss` | `...slump(ids, { at: 80, dir: 1, far: 460, down: 190 })`: the highest card goes `far` and `down`, the lowest stays, all come to rest in the picture, take them away after that (from the highest to the lowest). Before it `...tip(ids, { at: 66 })`: the pile begins to lean, 14 frames; `...toss("a", { at: 90, x: 1700, y: 500, spin: 40, top: true })` |
+| `push` | `{ card: "b", at: 10, len: 30, to: { x: 400 }, curve: "slide" }, ...push("a", { by: "b", at: 10, len: 30, dir: "right", gap: 6 })`; a leaning card is set upright by a move of its own in the same frames, `to: standing(x, ground)` |
 | `peek` | `...peek("a", { at: 40, side: 90, hold: 14 })` |
 | `grow`, `shrink` | `...grow("a", { at: 90, word: { fs: 300, wy: -330 } })`, `...shrink("a", { at: 150, to: { x: 540, y: 840, s: 1 }, word: { fs: 128 } })` |
 
@@ -213,7 +217,8 @@ Actions; ids are always the cards **from the lowest to the highest**:
 - **A card stands huge over the picture before its slap**: it had moves before; `slap` is for a first appearance, later use `play`.
 - **Fan, then nothing fits**: `swing` is still on. `unfan`, `gather`, or `swing: 0` in the next `to`.
 - **A back reads wrong**: nothing to do, backs are mirrored in the axis by the kit.
-- **Table words stick out** under a card that lies crooked: size them to 85 percent of the card's width.
+- **Table words stick out** under a card that lies crooked: size them to 85 percent of the card's width. They also show beside a card that turns: let `at` be the frame after the turn.
+- **A turning card needs room**: on its edge it comes up by a third of its width and is a fifth taller. With `s` over 1.8 keep its middle below y 770.
 - **Same colour on same colour** runs together at phone size: darker lower cards, or a gap.
 - **Words on a grown card** stay where they are; cards dealt later cover them: plan which.
 - **"the last frames are frozen"**: the last small act must end within the last 12 frames.
