@@ -37,7 +37,7 @@ export const film: Film = {
     { id: "myth", role: "answers", say: "Myth.", at: T.no - 5, enter: "knock", width: 760, x: 80, y: 860, shove: "c1", over: true, out: T.filter - 2, exit: "up", exitLen: 9 },
     // the answer comes up out of the ground like a lift, row by row, and the one word that matters sends the rest away
     { id: "filter", deep: true, role: "answers", say: "Spam filter\nsabse pehle\ndekhta hai\u2026\nemail bheja", beats: [T.filter - 3, T.filter2 - 3, T.sabse - 3, T.pehle - 3, T.dekhta - 3, T.hai3 - 3, T.email2 - 3, T.bheja - 3], at: T.filter - 3, enterLen: 10, width: 920, block: true, gap: 34, x: 80, y: FLOOR - 50, climb: FLOOR - 50, push: [{ by: "kisne", dy: -1900, len: 14 }], out: T.kisne + 8 },
-    { id: "kisne", deep: true, role: "answers", say: "kisne.", at: T.kisne - 3, enterLen: 10, width: 920, x: 80, y: FLOOR, out: T.main - 1 },
+    { id: "kisne", deep: true, role: "answers", say: "kisne.", at: T.kisne - 3, enterLen: 12, width: 920, x: 80, y: FLOOR, out: T.main - 1 },
     // claim two takes the word out of his mouth
     { ...CLAIM, id: "c2", say: "Main\ndomain\nse bhejo,", beats: [T.main, T.domain, T.se, T.bhejo], at: T.main, enterLen: 7, gap: 40, y: FLOOR - 1, climb: FLOOR - 39, out: T.trust - 1 },
     { ...CLAIM, id: "c3", say: "trust\nzyada\nmilega?", beats: [T.trust, T.zyada, T.milega], at: T.trust, enterLen: 7, gap: 40, y: FLOOR - 1, climb: FLOOR - 43, out: T.yeh - 7, exit: "shoved" },
@@ -48,11 +48,12 @@ export const film: Film = {
     { id: "toh", role: "claimsw", say: "Toh", at: T.toh, enterLen: 6, size: 84, x: 80, y: 700, out: T.cold2 + 4 },
     { id: "tohfact", role: "claimsw", say: "fact", at: T.fact2, enterLen: 8, width: 920, x: 80, y: 1060, out: T.cold2 + 4 },
     { id: "kya", role: "claimsw", say: "kya hai?", beats: [T.kya, T.hai5], at: T.kya, enterLen: 6, size: 84, align: "r", x: 1000, y: 1250, out: T.cold2 + 4 },
-    { id: "liye", role: "answers", say: "Cold email\nke liye", beats: [T.cold2, T.email3, T.ke, T.liye].map((v) => v - 3), at: T.cold2 - 3, size: 104, x: 80, y: 480, out: T.dheere - 2 },
-    { id: "alag", role: "answers", say: "alag", at: T.alag - 3, enterLen: 8, size: 150, x: 80, y: 960, open: [{ at: T.alag + 3, len: 16, px: 144 }], out: T.dheere - 2 },
-    { id: "domains", deep: true, role: "answers", say: "domains.", at: T.domains - 4, enterLen: 10, width: 920, x: 80, y: FLOOR, out: T.dheere - 4, exit: "sink", exitLen: 7 },
-    { id: "dheere", role: "answers", say: "Dheere\ndheere", beats: [T.dheere - 2, T.dheere2 - 2], at: T.dheere - 2, enter: "rise", enterLen: 18, size: 84, x: 80, y: 700, out: T.mail - 1 },
-    { id: "warm", role: "answers", say: "[*0.5:w][*0.6:a][*0.75:r][*0.95:m][*1.15:-][*1.4:u][*1.75:p.]", beats: [0, 2, 4, 6, 8, 10, 12].map((v) => T.warm - 3 + v), at: T.warm - 3, enterLen: 8, width: 920, x: 80, y: FLOOR - 76, out: T.mail - 1 },
+    { id: "liye", role: "answers", say: "Cold email\nke liye", beats: [T.cold2, T.email3, T.ke, T.liye].map((v) => v - 3), at: T.cold2 - 3, size: 104, x: 80, y: 480, out: T.dheere - 5 },
+    { id: "alag", role: "answers", say: "alag", at: T.alag - 3, enterLen: 8, size: 150, x: 80, y: 960, open: [{ at: T.alag + 3, len: 16, px: 144 }], out: T.dheere - 5 },
+    { id: "domains", deep: true, role: "answers", say: "domains.", at: T.domains - 4, enterLen: 10, width: 920, x: 80, y: FLOOR, out: T.dheere - 12, exit: "sink", exitLen: 7 },
+    // slowly is slow: two words take their time to come up, and the third warms up letter by letter
+    { id: "dheere", role: "answers", say: "Dheere\ndheere", beats: [T.dheere - 5, T.dheere - 5], at: T.dheere - 5, enter: "cut", size: 124, x: 80, y: FLOOR + 165, moves: [{ at: T.dheere - 5, len: 26, y: FLOOR - 286, curve: "even" }, { at: T.warm - 5, len: 14, y: FLOOR - 616, curve: "soft" }], out: T.mail - 1 },
+    { id: "warm", deep: true, role: "answers", say: "[*0.5:w][*0.6:a][*0.75:r][*0.95:m][*1.15:-][*1.4:u][*1.75:p.]", beats: [0, 2, 4, 6, 8, 10, 12].map((v) => T.warm - 3 + v), at: T.warm - 3, enterLen: 8, width: 920, x: 80, y: FLOOR - 76, out: T.mail - 1 },
     // the last claim. It is touched like the others, and it stands: the fact goes under it
     { ...CLAIM, id: "name", say: "Mailinfra\nyeh sab set\nkar deta hai.", beats: [T.mail, T.yehsab, T.sab, T.set, T.kar, T.deta, T.hai6], at: T.mail, enterLen: 7, gap: 34, y: FLOOR - 1, climb: FLOOR - 1,
       tip: [{ at: T.hai6, len: 12, rot: 1.3 }, { at: T.knock, len: 8, rot: 10, curve: "glide" }, { at: T.knock + 10, len: 8, rot: 0, curve: "fall" }],
@@ -76,7 +77,7 @@ export const film: Film = {
       [T.main, "E2", -15], [T.domain, "G2", -19], [T.se, "B2", -24], [T.bhejo, "B2", -20], [T.trust, "E3", -17], [T.zyada, "G3", -15], [T.milega, "B3", -18], [T.toh, "E4", -27], [T.fact2, "E4", -27], [T.kya, "G4", -29], [T.hai5, "B4", -28],
       [T.mail, "E2", -14], [T.yehsab, "G2", -21], [T.sab, "G2", -23], [T.set, "B2", -21], [T.kar, "B2", -24], [T.deta, "E3", -23], [T.hai6, "E3", -21]] as [number, string, number][]).map(([f, note, db]) => ({ f: Math.max(0, f + 4), s: "tom", note, db })),
     ...[T.fact, T.filter, T.filter2, T.sabse, T.pehle, T.dekhta, T.hai3, T.email2, T.bheja, T.yeh + 2, T.sabse2, T.myth2, T.hai4, T.cold2, T.email3, T.ke, T.liye, T.domains, T.free, T.mein2, T.start, T.karo, T.jab, T.kaam].map((f) => ({ f: f - 1, s: "key", db: -25 })),
-    { f: T.fact - 1, s: "pluck", note: "E4", db: -20 }, { f: T.kisne - 1, s: "key", db: -19 }, { f: T.kisne - 1, s: "pluck", note: "B3", db: -18 },
+    { f: T.fact - 1, s: "pluck", note: "E4", db: -20 }, { f: T.kisne - 3, s: "air", len: 8, db: -27 }, { f: T.kisne - 1, s: "key", db: -19 }, { f: T.kisne - 1, s: "pluck", note: "B3", db: -18 },
     { f: T.no - 1, s: "rim", note: "E4", db: -12 }, { f: T.no + 2, s: "air", len: 14, db: -27 }, { f: T.no + 19, s: "land", note: "E2", db: -12 }, { f: T.no + 19, s: "deep", note: "E1", db: -16 },
     { f: T.yeh - 7, s: "rim", note: "E4", db: -14 }, { f: T.yeh - 7, s: "drag", len: 12, db: -22 }, { f: T.yeh + 3, s: "land", note: "C2", db: -13 },
     { f: T.mehenga, s: "stretch", note: "C3", to: "G3", len: 24, db: -23 }, { f: T.mehenga + 24, s: "pluck", note: "G4", db: -22 },
