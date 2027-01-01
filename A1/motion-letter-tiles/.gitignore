@@ -1,0 +1,7 @@
+.venv/
+out/
+node_modules/
+reels/starter-letter-tiles/
+studio/public/vo/*
+!studio/public/vo/*-letter-tiles/
+studio/public/vo/*/vo.wav
