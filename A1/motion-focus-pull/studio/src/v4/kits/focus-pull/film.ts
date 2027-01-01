@@ -12,7 +12,8 @@ export type Look = {
   haze?: number; hazeAt?: number;
 };
 export type Lens = { mm?: number; blades?: number; breath?: number; shutter?: number };
-export type Pose = { x?: number; y?: number; z?: number };
+/** x, y: px that a thing 4 m away shifts; z: metres forward. Or: go where the thing `show` stands at x, y px (the middle of its ink, default the middle of the lens) at d metres. */
+export type Pose = { x?: number; y?: number; z?: number; show?: string; d?: number };
 export type Move = { at: number; len: number; x?: number; y?: number; z?: number; size?: number; s?: number; rot?: number; curve?: Curve };
 export type Thing = {
   id: string; text?: string; form?: Form;
@@ -44,10 +45,19 @@ const breathing = (film: Film, s: number) => { const f = mmOf(film) / 1000; retu
 /** Blur radius in px of a thing at d metres when the lens is set to s metres. */
 export const blurOf = (film: Film, stop: number, s: number, d: number) => Math.min(900, ((mmOf(film) ** 2 * 0.0225) / stop) * Math.abs(1 / s - 1 / d));
 
-const poseOf = (film: Film, name: string): Required<Pose> => {
+const asked: string[] = [];
+const poseOf = (film: Film, name: string): { x: number; y: number; z: number } => {
   const p = name === "home" ? film.poses?.home ?? {} : film.poses?.[name];
   if (!p) throw new Error(`no pose "${name}": there are home${Object.keys(film.poses ?? {}).filter((k) => k !== "home").map((k) => ", " + k).join("")}`);
-  return { x: p.x ?? 0, y: p.y ?? 0, z: p.z ?? 0 };
+  if (p.show === undefined) return { x: p.x ?? 0, y: p.y ?? 0, z: p.z ?? 0 };
+  const t = film.things.find((q) => q.id === p.show); if (!t) throw new Error(`pose "${name}" shows "${p.show}", there is no such thing`);
+  if (asked.includes(name)) throw new Error(`pose "${name}" shows "${t.id}", and "${t.id}" is laid out as seen from "${name}": one of them must stand on its own`);
+  asked.push(name);
+  try {
+    const still = { ...t, move: undefined }, w = worldOf(film, still, 0), d = p.d ?? 2.4, m = FL(film) * breathing(film, d), b = drawing(film, t).pieces, k = w.k / drawing(film, t).unit, all = boxOf(b);
+    const X = w.X + ((all[0] + all[2]) / 2) * k, Y = w.Y + ((all[1] + all[3]) / 2) * k, F = FL(film);
+    return { x: ((X - (((p.x ?? MID[0]) - MID[0]) * d) / m) * F) / REF, y: ((Y - (((p.y ?? MID[1]) - MID[1]) * d) / m) * F) / REF, z: near(w.Z) - d };
+  } finally { asked.pop(); }
 };
 /** Where the camera is: x, y, z in metres. */
 export const cameraAt = (film: Film, f: number): [number, number, number] => {
@@ -127,7 +137,7 @@ export const piecesAt = (film: Film, f: number): Piece[] => {
     for (const p of g.pieces) {
       const Z = (q: World) => mix(q.Z[0], q.Z[1], p.u), d = Z(w) - C[2]; if (d < 0.1) continue;
       // letters in depth keep their place in the word as seen from the pose: farther ones are larger and wider apart in space
-      const q = film.poses && t.seen ? poseOf(film, t.seen) : { x: film.poses?.home?.x ?? 0, y: film.poses?.home?.y ?? 0, z: film.poses?.home?.z ?? 0 }, P = [(q.x * REF) / FL(film), (q.y * REF) / FL(film)], grow = g.pieces.length > 1 ? (Z(w) - q.z) / (near([w.Z[0] - q.z, w.Z[1] - q.z])) : 1;
+      const q = poseOf(film, t.seen ?? "home"), P = [(q.x * REF) / FL(film), (q.y * REF) / FL(film)], grow = g.pieces.length > 1 ? (Z(w) - q.z) / (near([w.Z[0] - q.z, w.Z[1] - q.z])) : 1;
       const k = (w.k / g.unit) * grow * (m / d), on = (W: World, c: number[], dd: number) => [MID[0] + ((P[0]! + (W.X - P[0]!) * grow - c[0]!) * m) / dd, MID[1] + ((P[1]! + (W.Y - P[1]!) * grow - c[1]!) * m) / dd];
       const [x, y] = on(w, C, d) as [number, number], a = on(w0, C0, Math.max(0.05, Z(w0) - C0[2])), b = on(w1, C1, Math.max(0.05, Z(w1) - C1[2]));
       const stem = (t.form ? Math.min(p.box[2] - p.box[0], p.box[3] - p.box[1]) : 90) * k, away = Math.max(t.gather ? 1 - lin(f, (t.in ?? 0) - 1, (t.in ?? 0) + t.gather) : 0, t.scatter ? lin(f, (t.out ?? film.frames) - 1 - t.scatter, (t.out ?? film.frames)) : 0);

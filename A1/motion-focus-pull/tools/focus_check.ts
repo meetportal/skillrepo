@@ -26,7 +26,7 @@ for (const k of ["ink", "accent"] as const) if (!HEX.test(film.look?.[k] ?? ""))
 if (film.look?.light && (film.look.light.length !== 3 || film.look.light.some((v) => typeof v !== "number"))) fault.push("look.light is [x, y, reach] in px");
 try { faceOf(film.look.face); } catch (e) { fault.push("look.face: " + (e as Error).message); }
 if (film.lens) { keys(film.lens, "mm blades breath shutter", "lens"); const L = film.lens; if (L.mm !== undefined && !(L.mm >= 35 && L.mm <= 200)) fault.push(`lens.mm ${L.mm}: 35 to 200; longer makes more blur, 85 is usual`); if (L.blades && !(L.blades >= 5 && L.blades <= 11)) fault.push("lens.blades: 0 for round discs, or 5 to 11"); if (L.breath !== undefined && !(L.breath >= 0 && L.breath <= 1)) fault.push("lens.breath: 0 to 1, 0.4 is usual"); if (L.shutter !== undefined && !(L.shutter >= 0 && L.shutter <= 1)) fault.push("lens.shutter: 0 to 1, 0.5 is usual"); }
-for (const [n, p] of Object.entries(film.poses ?? {})) { keys(p, "x y z", `pose "${n}"`); for (const k of ["x", "y", "z"] as const) if (p[k] !== undefined) num(p[k], `pose "${n}".${k}`); }
+for (const [n, p] of Object.entries(film.poses ?? {})) { keys(p, "x y z show d", `pose "${n}"`); if (p.show !== undefined && p.z !== undefined) fault.push(`pose "${n}": with show the distance is d, not z`); if (p.show === undefined && p.d !== undefined) fault.push(`pose "${n}": d belongs to show: "thing"`); if (p.show !== undefined && !(film.things ?? []).some((t) => t.id === p.show)) fault.push(`pose "${n}" shows "${p.show}", there is no such thing`); for (const k of ["x", "y", "z"] as const) if (p[k] !== undefined) num(p[k], `pose "${n}".${k}`); }
 const poses = ["home", ...Object.keys(film.poses ?? {})], ids = (film.things ?? []).map((t) => t.id);
 ids.forEach((n, i) => { if (ids.indexOf(n) !== i) fault.push(`two things are called "${n}"`); });
 for (const t of film.things ?? []) {
@@ -56,6 +56,7 @@ for (const [n, l] of [["focus", film.focus], ["stop", film.stop], ["camera", fil
 if (film.stop?.length && film.stop[0]!.at > 0) note.push("stop: the first key counts from frame 0 whatever its at says");
 for (const c of film.sounds ?? []) if (c.f < 0 || c.f >= film.frames) fault.push(`sound ${c.s} at frame ${c.f} is outside the film`);
 if (fault.length) stop();
+try { piecesAt(film, 0); for (const k of film.camera ?? []) cameraAt(film, k.at + 1); } catch (e) { fault.push((e as Error).message); stop(); }
 
 // 2. frame by frame
 const SHARP = 1.3, seen = (p: Piece) => p.box[2] > 0 && p.box[0] < 1080 && p.box[3] > 0 && p.box[1] < 1920;
@@ -91,7 +92,7 @@ for (const t of film.things) {
         texts.push({ id: t.id, say: t.text.replace(/\n/g, " "), in: from, out: f, box: boxOf(bs).map(Math.round), size: Math.round(mid.size), ...(t.set || n > 1 ? { set: true } : {}), ...(t.last !== undefined && n === 1 ? { last: t.last } : {}) });
         if (!t.set) { const c = ratio(mid.ink, groundAt(film, from)[0]); if (c < (mid.size < 90 ? 4 : 3)) fault.push(`"${t.id}" has a contrast of ${c.toFixed(1)} when it is sharp, needs ${mid.size < 90 ? 4 : 3}`); }
         // a nearer soft thing lies over the word
-        for (const [k, o] of all[Math.round((from + f) / 2)]!) if (k !== t.id && o.d < mid.d - 0.02 && o.force > 0.3 && Math.min(o.box[2], mid.box[2]) - Math.max(o.box[0], mid.box[0]) > 0.15 * (mid.box[2] - mid.box[0]) && Math.min(o.box[3], mid.box[3]) - Math.max(o.box[1], mid.box[1]) > 0.3 * (mid.box[3] - mid.box[1])) note.push(`"${k}" lies in front of "${t.id}" while that is sharp (frame ${Math.round((from + f) / 2)}): can it still be read?`);
+        for (const [k, o] of all[Math.round((from + f) / 2)]!) if (k !== t.id && !note.some((q) => q.startsWith(`"${k}" lies in front`)) && o.d < mid.d - 0.02 && o.force > 0.3 && Math.min(o.box[2], mid.box[2]) - Math.max(o.box[0], mid.box[0]) > 0.15 * (mid.box[2] - mid.box[0]) && Math.min(o.box[3], mid.box[3]) - Math.max(o.box[1], mid.box[1]) > 0.3 * (mid.box[3] - mid.box[1])) note.push(`"${k}" lies in front of "${t.id}" while that is sharp (frame ${Math.round((from + f) / 2)}): can it still be read?`);
       }
       from = -1;
     }
