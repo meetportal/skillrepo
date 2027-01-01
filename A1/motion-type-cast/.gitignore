@@ -5,3 +5,4 @@ reels/starter-type-cast/
 studio/public/vo/*
 !studio/public/vo/*-type-cast/
 studio/public/vo/*/vo.wav
+studio/public/vo/80-*/

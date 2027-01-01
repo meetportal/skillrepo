@@ -15,7 +15,7 @@ export type Line = {
   x?: number; y?: number; align?: Side; size?: number; width?: number; block?: boolean; gap?: number; lead?: number; rot?: number; colour?: string;
   manner?: Manner; beats?: number[]; enter?: Enter; exit?: Exit; exitLen?: number; enterLen?: number;
   moves?: Move[]; recast?: Recast[]; stop?: { at: number; after: number }; push?: { by: string; dx?: number; dy?: number; len?: number }[];
-  from?: { line: string; len?: number }; shiver?: { at: number; len: number; px?: number }[]; drift?: number; set?: boolean; over?: boolean;
+  from?: { line: string; len?: number }; shiver?: { at: number; len: number; px?: number }[]; drift?: number; climb?: number; set?: boolean; over?: boolean;
 };
 export type Ground = { at: number; colour: string; how?: "cut" | "up" | "down" | "left" | "right"; len?: number };
 export type Film = {
@@ -130,6 +130,8 @@ const baseOf = (film: Film, p: Plan, f: number) => {
     const len = m.len ?? 18, t = CURVES[m.curve ?? "glide"](f, m.at, len); if (t <= 0) continue; if (t < 0.998) still = false;
     v = { x: mix(v.x, m.x ?? v.x, t), y: mix(v.y, m.y ?? v.y, t), size: mix(v.size, m.size ?? v.size, t), rot: mix(v.rot, m.rot ?? v.rot, t), colour: m.colour ? (v.colour && t < 1 ? tint(v.colour, m.colour, t) : m.colour) : v.colour };
   }
+  // a stack that climbs: the newest row stands at `climb`, the older ones go up and out
+  if (l.climb !== undefined) { const rows = p.states[0]!.lay.rows, ids = [...new Set(p.words.map((w) => w.row))]; ids.forEach((row, i) => { const to = l.climb! - rows[i]!.y; if (!i || to >= v.y) return; const on = p.on[p.words.findIndex((w) => w.row === row)]!, t = soft(f, on - 3, 11); if (t > 0 && t < 0.998) still = false; v.y = mix(v.y, to, t); }); }
   for (const q of l.push ?? []) { const at = planOf(film).get(q.by)?.line.at; if (at === undefined) throw new Error(`line "${l.id}": push finds no line "${q.by}"`); const t = soft(f, at + 1, q.len ?? 9); if (t > 0 && t < 0.998) still = false; v.x += (q.dx ?? 0) * t; v.y += (q.dy ?? 0) * t; }
   for (const q of l.shiver ?? []) { const t = lin(f, q.at, q.at + q.len); if (t > 0 && t < 1) { v.x += Math.sin((f - q.at) * 2.1) * (q.px ?? 7) * (1 - t) ** 1.5; still = false; } }
   if (l.drift) v.size *= 1 + (l.drift - 1) * lin(f, l.at, Math.min(p.out, film.frames));

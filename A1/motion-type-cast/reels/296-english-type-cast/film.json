@@ -1,0 +1,403 @@
+{
+ "frames": 840,
+ "rest_from": 763,
+ "grounds": [
+  [
+   "#F6DE8C",
+   0
+  ],
+  [
+   "#A5321B",
+   174
+  ],
+  [
+   "#F6DE8C",
+   262
+  ],
+  [
+   "#17130D",
+   476
+  ],
+  [
+   "#F6DE8C",
+   530
+  ],
+  [
+   "#A5321B",
+   601
+  ],
+  [
+   "#F6DE8C",
+   627
+  ]
+ ],
+ "texts": [
+  {
+   "say": "Okay. I'll just send every thing from my main domain.",
+   "in": 0,
+   "out": 88,
+   "last": 76,
+   "size": 208,
+   "box": [
+    80,
+    -937,
+    1000,
+    1287
+   ],
+   "role": "sure",
+   "set": true
+  },
+  {
+   "say": "What could go wrong?",
+   "in": 98,
+   "out": 124,
+   "last": 115,
+   "size": 201,
+   "box": [
+    80,
+    311,
+    880,
+    1466
+   ],
+   "role": "sure"
+  },
+  {
+   "say": "Oh no.",
+   "in": 142,
+   "out": 174,
+   "last": 152,
+   "size": 924,
+   "box": [
+    242,
+    240,
+    838,
+    1318
+   ],
+   "role": "faint",
+   "set": true
+  },
+  {
+   "say": "Spam.",
+   "in": 174,
+   "out": 262,
+   "size": 300,
+   "box": [
+    90,
+    604,
+    990,
+    863
+   ],
+   "role": "world"
+  },
+  {
+   "say": "And it took my",
+   "in": 206,
+   "out": 262,
+   "last": 228,
+   "size": 168,
+   "box": [
+    90,
+    900,
+    659,
+    1013
+   ],
+   "role": "faint"
+  },
+  {
+   "say": "invoices.",
+   "in": 232,
+   "out": 262,
+   "size": 159,
+   "box": [
+    90,
+    1152,
+    990,
+    1272
+   ],
+   "role": "faint"
+  },
+  {
+   "say": "Fine.",
+   "in": 265,
+   "out": 331,
+   "size": 112,
+   "box": [
+    80,
+    1205,
+    370,
+    1291
+   ],
+   "role": "sure"
+  },
+  {
+   "say": "Wait…",
+   "in": 298,
+   "out": 313,
+   "size": 256,
+   "box": [
+    285,
+    376,
+    1000,
+    563
+   ],
+   "role": "learns"
+  },
+  {
+   "say": "you can pick",
+   "in": 320,
+   "out": 368,
+   "last": 336,
+   "size": 140,
+   "box": [
+    80,
+    518,
+    869,
+    652
+   ],
+   "role": "learns"
+  },
+  {
+   "say": "different",
+   "in": 335,
+   "out": 368,
+   "size": 235,
+   "box": [
+    80,
+    710,
+    1000,
+    883
+   ],
+   "role": "learns"
+  },
+  {
+   "say": "domains?",
+   "in": 354,
+   "out": 368,
+   "size": 140,
+   "box": [
+    408,
+    968,
+    1000,
+    1072
+   ],
+   "role": "learns"
+  },
+  {
+   "say": "Ones just for",
+   "in": 375,
+   "out": 435,
+   "last": 395,
+   "size": 124,
+   "box": [
+    80,
+    290,
+    781,
+    408
+   ],
+   "role": "learns"
+  },
+  {
+   "say": "cold",
+   "in": 395,
+   "out": 446,
+   "size": 303,
+   "box": [
+    90,
+    816,
+    990,
+    971
+   ],
+   "role": "faint"
+  },
+  {
+   "say": "warm",
+   "in": 446,
+   "out": 480,
+   "size": 303,
+   "box": [
+    90,
+    816,
+    990,
+    971
+   ],
+   "role": "faint"
+  },
+  {
+   "say": "email",
+   "in": 408,
+   "out": 480,
+   "size": 236,
+   "box": [
+    80,
+    1009,
+    645,
+    1183
+   ],
+   "role": "learns"
+  },
+  {
+   "say": "first.",
+   "in": 468,
+   "out": 480,
+   "size": 124,
+   "box": [
+    741,
+    1200,
+    1000,
+    1291
+   ],
+   "role": "learns"
+  },
+  {
+   "say": "Slow…",
+   "in": 494,
+   "out": 542,
+   "size": 330,
+   "box": [
+    90,
+    620,
+    990,
+    864
+   ],
+   "role": "sure"
+  },
+  {
+   "say": "Okay,",
+   "in": 543,
+   "out": 601,
+   "size": 374,
+   "box": [
+    80,
+    348,
+    1000,
+    704
+   ],
+   "role": "learns"
+  },
+  {
+   "say": "this is actually working.",
+   "in": 561,
+   "out": 601,
+   "last": 583,
+   "size": 140,
+   "box": [
+    80,
+    858,
+    1116,
+    1268
+   ],
+   "role": "learns"
+  },
+  {
+   "say": "Reply!",
+   "in": 601,
+   "out": 627,
+   "size": 243,
+   "box": [
+    90,
+    628,
+    990,
+    854
+   ],
+   "role": "world"
+  },
+  {
+   "say": "So that's what",
+   "in": 634,
+   "out": 681,
+   "last": 650,
+   "size": 124,
+   "box": [
+    80,
+    510,
+    857,
+    601
+   ],
+   "role": "learns"
+  },
+  {
+   "say": "Mailinfra",
+   "in": 653,
+   "out": 731,
+   "last": 661,
+   "size": 162,
+   "box": [
+    80,
+    707,
+    1000,
+    832
+   ],
+   "role": "sure"
+  },
+  {
+   "say": "Mailinfra.co",
+   "in": 731,
+   "out": 840,
+   "size": 162,
+   "box": [
+    80,
+    707,
+    1000,
+    832
+   ],
+   "role": "sure"
+  },
+  {
+   "say": "does.",
+   "in": 675,
+   "out": 681,
+   "size": 124,
+   "box": [
+    80,
+    900,
+    356,
+    992
+   ],
+   "role": "learns"
+  },
+  {
+   "say": "Start free at",
+   "in": 689,
+   "out": 840,
+   "last": 713,
+   "size": 124,
+   "box": [
+    80,
+    510,
+    737,
+    601
+   ],
+   "role": "learns"
+  },
+  {
+   "say": "Pay only when it works.",
+   "in": 768,
+   "out": 840,
+   "last": 790,
+   "size": 124,
+   "box": [
+    80,
+    900,
+    884,
+    1114
+   ],
+   "role": "learns"
+  },
+  {
+   "say": "Told you.",
+   "in": 811,
+   "out": 840,
+   "last": 817,
+   "size": 80,
+   "box": [
+    630,
+    1233,
+    1000,
+    1309
+   ],
+   "role": "sure"
+  }
+ ],
+ "bed": [],
+ "sounds": []
+}
