@@ -14,11 +14,11 @@ Ground deep petrol blue, type pale warm, towns petrol grey, one amber: the light
 | 48 to 105 | "Ek developer." Nearer: "Ek terminal." The light grows with each pull. |
 | 105 to 145 | "Plan simple tha." right before the eye. The light is a moon. |
 | 145 to 207 | The list: towns in the night, each with a light. The amber one is a small point among them; nobody mentions it. |
-| 207 to 258 | "Company ke main domain se." near. Out of focus the towns are only lights. |
-| 258 to 330 | "Bounce." comes back at us out of the list, "Spam." sinks away in it. The lights of the towns go out. |
-| 330 to 395 | Dark. "Ab invoices bhi" tries to leave, is pulled back: "nahi ja rahe." |
-| 395 to 480 | "alag domain": one line. The camera sinks, and it was three, one behind the other. Lights come on. |
-| 480 to 564 | "Do hafte baad," "sirf ek line:" so near that the light fills the top of the frame. |
+| 207 to 266 | "Company ke main domain se." near. Out of focus the towns are only lights, and all of them run into one. |
+| 268 to 330 | "Bounce." comes back at us; the one bursts, half of the lights fall out of the frame. "Spam." sinks, the rest sink on a dull heap. The amber light gets weaker each time. |
+| 330 to 395 | "Ab invoices bhi" tries to leave and is pulled back: "nahi", very large, and the amber light goes out. |
+| 395 to 480 | "alag domain": one line. The camera goes down and nearer, and it was three, each with its own light as full stop. The amber light is back. |
+| 480 to 564 | The words go, their three full stops stay as the lights of two weeks. "sirf ek line:" so near that the amber fills the top of the frame. |
 | 564 to 636 | **Signature.** One long pull without a bed: the moon shrinks to a full stop, and there is a line in front of it. "reply aaya." Then the camera goes there. |
-| 636 to 765 | The name, near. The full stop is a moon again. The address has a gap: "Mailinfra co". |
-| 765 to 840 | On "kaam" the light comes out of the distance and lands as the dot. Then the towns light up again. |
+| 636 to 765 | "Mailinfra" comes near out of the distance. The full stop is a moon again and slowly comes closer. |
+| 765 to 840 | The name makes room, "Mailinfra co" has a gap, the light lands in it as the dot on "kare". Then three small full stops open into lights, the last one on the last frame. |

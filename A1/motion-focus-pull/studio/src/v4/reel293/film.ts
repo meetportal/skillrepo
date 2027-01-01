@@ -18,28 +18,27 @@ const towns: [string, number, number, number][] = [
   ["Pune", 110, 1110, 1], ["Kochi", 500, 1090, 0], ["Patna", 800, 1150, 1], ["Bhopal", 300, 1250, 0], ["Lucknow", 640, 1290, 0],
   ["Guwahati", 90, 1400, 1], ["Chennai", 480, 1440, 1], ["Mysuru", 800, 1460, 0], ["Kanpur", 240, 1580, 0], ["Goa", 650, 1620, 1], ["Agra", 110, 1750, 0], ["Shimla", 470, 1780, 1],
 ];
-/** Bounce: eight hop and fall out of the picture. Spam: nine sink on a heap and go dull. */
+/** All of them run into one: the main domain. Bounce: it bursts; eight hop and fall out of the picture. Spam: nine sink on a heap and go dull. */
 const heap = [[300, 1610], [470, 1650], [640, 1600], [390, 1720], [560, 1740], [730, 1700], [480, 1560], [800, 1640], [250, 1700]] as const;
 let heaped = 0;
 const list: Thing[] = towns.flatMap(([n, x, y, late], i) => {
   const at = (late ? T.spam : T.bounce) + (i % 4), h = late ? heap[heaped++]! : [0, 0];
+  const one = [{ at: T.main + 8 + ((i * 7) % 17), len: 20, x: 540, y: 1290, curve: "hand" as const }];
   return [
     { id: `t${i}`, text: n, seen: "list", x: x + 30, y: y + 17, size: 50, z: 3.5, align: "l" as const, ink: "soft", in: T.list - 8, gather: 14, out: T.main + 5, scatter: 10, set: true },
     { id: `l${i}`, form: disc(9), seen: "list", x, y, z: 3.5, ink: LIGHT, lamp: 0.34, in: T.list - 8, gather: 14, set: true,
       ...(late
-        ? { out: T.cold, scatter: 16, move: [{ at, len: 30, x: h[0], y: h[1], z: 3.5, curve: "glide" as const }], tint: [{ at: at + 6, len: 22, to: "#3E5661" }] }
-        : { out: at + 40, move: [{ at, len: 8, y: y - 130, curve: "soft" as const }, { at: at + 8, len: 22, y: 2300, curve: "fall" as const }] }) },
+        ? { out: T.cold, scatter: 16, move: [...one, { at: T.bounce + (i % 3), len: 12, x, y, curve: "soft" as const }, { at, len: 30, x: h[0], y: h[1], z: 3.5, curve: "glide" as const }], tint: [{ at: at + 6, len: 22, to: "#3E5661" }] }
+        : { out: at + 40, move: [...one, { at, len: 12, x, y: y - 130, curve: "soft" as const }, { at: at + 12, len: 20, y: 2300, curve: "fall" as const }] }) },
   ];
 });
-/** Lights that come on again: frame, x, y as seen from a pose. */
-const lamps = (name: string, seen: string, z: number, out: number, all: [number, number, number][]): Thing[] =>
-  all.map(([at, x, y], i) => ({ id: `${name}${i}`, form: disc(9), seen, x, y, z, ink: LIGHT, lamp: 0.36, in: at, gather: 12, ...(out < T.end ? { out, scatter: 16 } : {}), set: true }));
-
 /** One behind the other, each with its own light. */
 const D = { x: 353, y: 1199, size: 112, track: -6 }, dStop = letterAt("alag domain.", 10, FACE, D.size, { align: "l", track: D.track });
-const domains: Thing[] = ([["d1", 1, -18, 14], ["d2", 1.67, -2, 12], ["d3", 5, 2, 16]] as const).flatMap(([id, z, at, gather]) => [
+const domains: Thing[] = ([["d1", 1, -18, 14, [230, 1450, 0]], ["d2", 1.67, -2, 12, [850, 1490, 3]], ["d3", 5, 2, 16, [520, 1660, 6]]] as const).flatMap(([id, z, at, gather, go]) => [
   { id, text: "alag domain", seen: "stack", x: D.x, y: D.y, size: D.size, track: D.track, z, align: "l" as const, in: T.alag + at, gather, out: T.late - 1, scatter: 10 },
-  { id: `${id}light`, form: disc(dStop.w * 0.62), seen: "stack", x: D.x + dStop.x + 4, y: D.y - dStop.w * 0.62, z, ink: "#7FC0D6", lamp: 0.5, in: T.alag + at, gather, out: T.late - 1, scatter: 10, set: true },
+  { id: `${id}light`, form: disc(dStop.w * 0.62), seen: "stack", x: D.x + dStop.x + 4, y: D.y - dStop.w * 0.62, z, ink: "#7FC0D6", lamp: 0.4, in: T.alag + at, gather, out: T.ek + 24, set: true,
+    // the full stops stay when the words go: they are the lights of the two weeks, and sink before the last line
+    tint: [{ at: T.late - 6, len: 24, to: LIGHT }], move: [{ at: T.late - 8, len: 26, seen: "late", x: go[0]!, y: go[1]!, z: 5, s: 1, curve: "glide" }, { at: T.late + 16, len: 40, x: go[0]!, y: go[1]! - 50, z: 9, curve: "even" }, { at: T.ek - 8 + go[2]!, len: 24, y: 2500, curve: "fall" }] },
 ]);
 export const film: Film = {
   id: "293-hinglish-focus-pull",
@@ -50,22 +49,25 @@ export const film: Film = {
     home: {}, home2: { z: 0.05 }, desk: { z: 0.5 }, plan: { z: 1 }, plan2: { z: 1.02 }, list: { z: 1.9 }, main: { z: 2 }, dark: { z: 2.2 }, dark2: { z: 2.26 },
     stack: { z: 2.5 }, apart: { x: 40, y: 128, z: 2.75 }, late: { x: 40, y: 128, z: 2.95 }, late2: { x: 40, y: 128, z: 3 },
     line: { show: "reply", x: 515, y: 800, d: 4.5 }, line2: { show: "reply", x: 515, y: 800, d: 4.3 },
-    brand: { show: "light", x: 640, y: 385, d: 3.4 }, brand2: { show: "light", x: 640, y: 385, d: 3.385 },
+    brand: { show: "light", x: 690, y: 345, d: 3.4 }, brand2: { show: "light", x: 690, y: 345, d: 3.385 },
   },
   things: [
     { id: "reply", text: "reply aaya", x: MOON.x + stopOf.x - 0.085 * LINE - stopOf.w / 2, y: MOON.y - stopOf.y, size: LINE, z: 14, align: "r", in: T.pull + 6, gather: 18, out: T.setup, scatter: 14, last: T.reply + 14 },
     { id: "light", form: disc(stopOf.w / 2), x: MOON.x, y: MOON.y, z: 14, ink: "accent", lamp: 0.5, set: true,
       // it nearly goes out with the rest
       tint: [{ at: T.bounce + 2, len: 10, to: "#B87C2C" }, { at: T.spam + 4, len: 12, to: "#80582E" }, { at: T.nahi, len: 7, to: "#0D2F43" }, { at: T.alag + 2, len: 16, to: "accent" }],
-      move: [{ at: T.land - 30, len: 30, seen: "brand", x: NAME.x + dotOf.x, y: NAME.y + dotOf.y, z: 0.55, s: dotOf.w / stopOf.w, curve: "hand" }] },
+      move: [{ at: T.free, len: 54, seen: "brand", x: 690, y: 430, z: 1.1, s: dotOf.w / stopOf.w, curve: "hand" },
+        { at: T.land - 30, len: 30, seen: "brand", x: NAME.x + dotOf.x, y: NAME.y + dotOf.y, z: 0.55, s: dotOf.w / stopOf.w, curve: "hand" }] },
     { id: "raat", text: "Raat ke\ndo baje.", x: 92, y: 930, size: 250, z: 1.5, align: "l", lead: 0.94, track: -14, out: T.dev, scatter: 10 },
-    { id: "dev", text: "Ek developer.", seen: "desk", x: 84, y: 860, size: 142, z: 1, align: "l", track: -8, in: T.dev - 14, gather: 14, out: T.plan - 2, scatter: 10 },
+    { id: "dev", text: "Ek developer.", seen: "desk", x: 84, y: 760, size: 104, z: 1, align: "l", track: -6, in: T.dev - 14, gather: 14, out: T.plan - 2, scatter: 10 },
     { id: "term", text: "Ek terminal.", seen: "desk", x: 996, y: 1235, wide: 905, z: 0.72, align: "r", track: -10, in: T.term - 14, gather: 14, out: T.plan - 2, scatter: 10 },
     { id: "plan", text: "Plan", seen: "plan", x: 540, y: 1030, wide: 870, z: 0.36, track: -14, in: T.plan - 13, gather: 13, out: T.list - 1, scatter: 8 },
     { id: "simple", text: "simple tha.", seen: "plan", x: 968, y: 1200, size: 146, z: 0.36, align: "r", track: -8, in: T.simple - 12, gather: 12, out: T.list - 1, scatter: 8 },
     { id: "poori", text: "poori list pe\ncold email.", seen: "list", x: 540, y: 810, size: 150, z: 3.5, lead: 1, track: -8, in: T.list - 14, gather: 16, out: T.main + 4, scatter: 12 },
     ...list,
-    { id: "main", text: "Company ke\nmain domain se.", seen: "main", x: 84, y: 806, size: 129, z: 0.8, align: "l", lead: 1.08, track: -9, in: T.main - 12, gather: 14, out: T.bounce - 1, scatter: 12 },
+    { id: "main", text: "main domain", seen: "main", x: 84, y: 860, wide: 880, z: 0.8, align: "l", track: -9, in: T.main - 9, gather: 12, out: T.bounce - 1, scatter: 12 },
+    { id: "comp", text: "Company ke", seen: "main", x: 84, y: 690, size: 96, z: 0.8, align: "l", track: -4, in: T.main - 12, gather: 12, out: T.bounce - 1, scatter: 12 },
+    { id: "se", text: "se.", seen: "main", x: 84, y: 985, size: 96, z: 0.8, align: "l", track: -4, in: T.main - 6, gather: 12, out: T.bounce - 1, scatter: 12 },
     // comes back at us out of the list
     { id: "bounce", text: "Bounce.", seen: "main", x: 560, y: 840, size: 62, z: 3.3, track: -10, in: T.bounce - 12, gather: 8, out: T.spam + 2, scatter: 12, move: [{ at: T.bounce - 11, len: 14, x: 540, y: 860, z: 0.8 }] },
     // and this one never does
@@ -73,11 +75,10 @@ export const film: Film = {
     // tries to leave, and cannot
     { id: "inv", text: "Ab invoices bhi", seen: "dark", x: 84, y: 752, size: 120, z: 1.3, align: "l", track: -6, in: T.inv - 13, gather: 14, out: T.cold - 2, scatter: 12, move: [{ at: T.inv + 18, len: 9, z: 1.9, curve: "hand" }, { at: T.nahi, len: 9, z: 1.3 }] },
     { id: "nahi", text: "nahi", seen: "dark", x: 84, y: 1085, size: 390, z: 1.3, align: "l", track: -14, in: T.nahi - 9, gather: 12, out: T.cold - 2, scatter: 12 },
-    { id: "ja", text: "ja rahe.", seen: "dark", x: 90, y: 1225, size: 120, z: 1.3, align: "l", track: -6, in: T.nahi - 2, gather: 11, out: T.cold - 2, scatter: 12 },
+    { id: "ja", text: "ja rahe.", seen: "dark", x: 78, y: 1225, size: 120, z: 1.3, align: "l", track: -6, in: T.nahi - 2, gather: 11, out: T.cold - 2, scatter: 12 },
     // one behind the other: one domain. From lower down: three.
-    { id: "cold", text: "Cold email ke liye", seen: "stack", x: 353, y: 1060, size: 84, z: 1, align: "l", track: -4, in: T.cold - 12, gather: 16, out: T.late - 1, scatter: 10 },
+    { id: "cold", text: "Cold email ke liye", seen: "stack", x: 353, y: 1060, size: 84, z: 1, align: "l", track: -4, in: T.cold - 12, gather: 16, out: T.alag + 19, scatter: 11 },
     ...domains,
-    ...lamps("a", "apart", 9, T.reply - 2, [[T.alag + 2, 230, 1420], [T.alag + 16, 850, 1470], [T.alag + 30, 500, 1620]]),
     { id: "late", text: "Do hafte\nbaad,", seen: "late", x: 84, y: 900, size: 208, z: 0.62, align: "l", lead: 0.96, track: -11, in: T.late - 10, gather: 14, out: T.ek, scatter: 14 },
     { id: "ek", text: "sirf ek line:", seen: "late", x: 540, y: 1095, size: 166, z: 0.42, track: -8, in: T.ek - 15, gather: 14, out: T.pull + 8, scatter: 8 },
     // the end: the light is a dot once more
@@ -88,8 +89,8 @@ export const film: Film = {
     { id: "co", text: "co", seen: "brand", x: NAME.x + cOf.x - cOf.w / 2, y: NAME.y, size: NAME.size, z: NAME.z, align: "l", in: T.land - 26, gather: 14 },
     { id: "free", text: "Free mein start karo.", seen: "brand", x: NAME.x, y: 1036, size: 80, z: 0.55, align: "l", in: T.free - 6, gather: 14 },
     { id: "paise", text: "Paise tab, jab kaam kare.", seen: "brand", x: NAME.x, y: 1146, size: 80, z: 0.55, align: "l", in: T.paise - 10, gather: 14, last: T.land },
-    // three small lights leave the dot, and open
-    ...([[4, 215, 1500, 1.3], [10, 610, 1660, 1.7], [16, 880, 1450, 1.1]] as const).map(([at, x, y, z], i): Thing => ({ id: `e${i}`, form: disc(9), seen: "brand", x: NAME.x + dotOf.x, y: NAME.y + dotOf.y, z: 0.552, ink: LIGHT, lamp: 0.4, in: T.land + at - 1, set: true, move: [{ at: T.land + at, len: 27, x, y, z, curve: "glide" }] })),
+    // three full stops, one step lower each, and they open
+    ...[0, 1, 2].map((i): Thing => ({ id: `e${i}`, form: disc(12), seen: "brand", x: 235 + i * 305, y: 1480 + i * 85, z: 0.56, ink: "#7FC0D6", lamp: 0.4, in: T.land + 2 + i * 7, gather: 5, set: true, tint: [{ at: T.land + 6 + i * 7, len: 20, to: LIGHT }], move: [{ at: T.land + 5 + i * 7, len: 24, x: 235 + i * 305, y: 1480 + i * 85, z: 1.35, curve: "hand" }] })),
   ],
   focus: [
     { at: 0, z: 0.72 }, { at: 1, on: "raat", len: 14 },
@@ -126,7 +127,7 @@ export const film: Film = {
     { f: T.plan + 1, s: "lock", note: "A3", db: -21 }, { f: T.plan + 1, s: "deep", note: "D2", db: -23 },
     { f: T.list + 1, s: "by", len: 24, pan: -0.2, db: -23 }, { f: T.list + 7, s: "lock", note: "A4", db: -26 },
     { f: T.main + 2, s: "lock", note: "D4", db: -24 },
-    { f: T.bounce - 3, s: "by", len: 14, pan: 0.1, db: -24 }, { f: T.bounce, s: "thud", note: "D3", db: -18 },
+    { f: T.main + 20, s: "drag", len: 22, db: -32 }, { f: T.bounce - 3, s: "by", len: 14, pan: 0.1, db: -24 }, { f: T.bounce, s: "thud", note: "D3", db: -18 },
     { f: T.bounce + 1, s: "tick", note: "A4", db: -29 }, { f: T.bounce + 3, s: "tick", note: "F4", db: -29 }, { f: T.bounce + 10, s: "by", len: 20, db: -29 },
     { f: T.spam, s: "thud", note: "A2", db: -18 }, { f: T.spam + 17, s: "pat", note: "D3", db: -30 }, { f: T.spam + 20, s: "pat", note: "A2", db: -29 }, { f: T.spam + 24, s: "pat", note: "D3", db: -31 },
     { f: T.inv, s: "lock", note: "D4", db: -26 }, { f: T.inv + 18, s: "drag", len: 9, db: -29 }, { f: T.nahi + 2, s: "thud", note: "D2", db: -17 }, { f: T.nahi + 4, s: "click", db: -27 },
@@ -136,6 +137,6 @@ export const film: Film = {
     { f: T.pull, s: "ring", len: 23, note: "D3", db: -22 }, { f: T.reply - 2, s: "lock", note: "A4", db: -22 }, { f: T.reply - 1, s: "pluck", note: "C5", db: -21 }, { f: T.reply + 7, s: "pluck", note: "F5", db: -23 },
     { f: T.setup, s: "lock", note: "C4", db: -28 }, { f: T.setup + 4, s: "by", len: 22, db: -27 }, { f: T.setup + 14, s: "tick", note: "C5", db: -31 }, { f: T.setup + 18, s: "tick", note: "E4", db: -30 }, { f: T.brand - 3, s: "lock", note: "G4", db: -22 }, { f: T.free + 4, s: "lock", note: "E4", db: -29 }, { f: T.land - 24, s: "lock", note: "G4", db: -28 }, { f: T.paise + 2, s: "lock", note: "C4", db: -29 },
     { f: T.land - 26, s: "ring", len: 24, note: "D3", db: -26 }, { f: T.land, s: "lock", note: "A4", db: -19 }, { f: T.land + 1, s: "pluck", note: "C5", db: -20 }, { f: T.land + 9, s: "pluck", note: "F5", db: -22 },
-    { f: T.land + 14, s: "pluck", note: "A4", db: -28 }, { f: T.land + 20, s: "pluck", note: "C5", db: -28 }, { f: T.land + 26, s: "pluck", note: "F4", db: -27 },
+    { f: T.land + 16, s: "pluck", note: "A4", db: -27 }, { f: T.land + 23, s: "pluck", note: "F4", db: -26 },
   ],
 };
