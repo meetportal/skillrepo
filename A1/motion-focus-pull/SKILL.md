@@ -79,6 +79,7 @@ Use each once, `pull` between two words excepted.
 
 | Device | Says | Frames | Kit |
 |---|---|---|---|
+| It was three | not one: many | 24 to 30 | the same line at one seen place, `z: 2`, `3`, `4`; the camera sinks (pose with other `y`) and they come apart |
 | Out of the blur | here we are | 9 to 16 | `focus: [{ at: 0, z: 0.7 }, { at: 1, on: "word", len: 16 }]` |
 | Near to far | not this, that | 14 to 26 | `focus: { on: "far", len: 20 }` |
 | Much too near | it was here all the time | 24 to 30 | a form with `z: 0.5`, `set: true`, later `focus: { on: "it", curve: "hunt" }` |
@@ -125,7 +126,7 @@ Taken by the example films, do not repeat as a signature: the look through the O
 ## Colour, type, sound
 - Ground light in the middle, 8 to 15 percent darker at the edge, same hue. Blur lives on contrast: ink and ground at least 9 to 1, accent 4 to 1 when it is small.
 - On a dark ground (#0B2A30) light type blurs brighter and wider than dark on light: a little more distance is enough. A word that gathers or dissolves on a dark ground leaves a grey veil: `look.clear: 0.9`. Small lights: `lamp: 0.3` to `0.8`. `power` above 1.3 burns a crisp form out towards yellow or white.
-- Face: even strokes, open forms, weight 560 to 680. Hairlines are the first to go: a serif only above 200 px. A round O is worth more than a beautiful a. Baked in: `madefor` (292), `hanken` (starter), `geist`, `afacad`, `outfit` (293), `serif` (Source Serif). Another: `tools/face.py` with any open font file.
+- Face: even strokes, open forms, weight 560 to 680. Hairlines are the first to go: a serif only above 200 px. A round O is worth more than a beautiful a. Baked in: `madefor` (292), `hanken` (starter), `geist`, `afacad`, `outfit` (293), `serif` (Source Serif). Another: `tools/face.py` with any open font file; letters that touch when large (r f in Outfit) are opened with `--kern rf=36`.
 - Large sizes want `track: -6` to `-14` (thousandths of the size).
 - Sound: the lens is the instrument. `ring` while it turns (only for the pulls that matter), `lock` when it sits, on the frame the word is crisp, each in a note of the chord; `by` when something passes, its loudest moment on `f` (the check prints these frames); `iris` for the aperture; `pluck` for the discovery, with the same two notes when it returns. A sound is `{ f, s, note, db, len, pan }`: frame, name, "D4", -24, frames (12), -1 left to 1 right (0); only `f` and `s` are needed. Others: `tap click tick key thud deep glass pop air drag draw stretch rim tom hat dot swish` and paper `sheet crease land pat stamp tear`. `db` values are relative: the mix is brought to -14 LUFS in the end, also a quiet one. Bed -37 to -42, silent before the signature. Without a voice: lock on a pulse of 15 or 20 frames, bed -34, two bars of rest before the long pull.
 
@@ -206,7 +207,7 @@ export const film: Film = {
 - **Curves**: `pull hunt glide hand soft fall even cut`.
 - Order in front and behind comes from distance, not from the list.
 
-Helpers from `../kits/focus-pull`: `fit("Hello", 880, "hanken")` the size at which it is 880 wide, `widthOf("Hello", "hanken", 290)`, `letterAt("Oh.", 0, "madefor", 1120)` middle and size of a letter's ink in px from the thing's `x, y` (with `align` as fourth option: `{ align: "l" }`): to put its hole at 540, 800 subtract. `screen(film, "id", f)` its box, blur and distance at a frame. `<FocusFilm film={film} f={f}>` draws all, children lie above.
+Helpers from `../kits/focus-pull`: `fit("Hello", 880, "hanken")` the size at which it is 880 wide, `widthOf("Hello", "hanken", 290)`, `letterAt("Oh.", 0, "madefor", 1120)` middle and size of a letter's ink in px from the thing's `x, y` (a fifth argument takes `{ align: "l", track: -6 }` as in the thing): to put its hole at 540, 800 subtract. `screen(film, "id", f)` its box, blur and distance at a frame. `<FocusFilm film={film} f={f}>` draws all, children lie above.
 
 **To look through a letter.** 1. A pose that shows the far thing in the middle: `through: { show: "far", x: 540, y: 785, d: 6.7 }`. 2. The word `seen: "through"`, `z: 0.75`, twice as large as the frame, its O on the middle: `const o = letterAt("Oh.", 0, "madefor", 1120)` and `x: 540 - o.x, y: 785 - o.y`. 3. A pose before it in which the word fits: `step: { show: "oh", x: 540, y: 760, d: 1.5 }` (twice the distance, half the size). 4. Camera `step`, focus on the word; then camera `through` and focus on the far thing together.
 
@@ -226,6 +227,7 @@ Helpers from `../kits/focus-pull`: `fit("Hello", 880, "hanken")` the size at whi
 - **Mud while the camera goes forward**: `on` follows its thing to the lens. Start the next pull before the camera reaches the thing in focus; 1 m before it at the latest.
 - Words that fly off while the focus is `on` one of them drag the focus along: give a `focus` key on what stays, a few frames before.
 - "last information arrives ...": the check believes `rest_from` in `film.ts`; set it to the frame of the last crisp word.
+- **On a dark ground** look at the last second of the small copy: smooth night grounds show steps first. `GRAIN=3` before `tools/flow_render.sh` lays a fine noise over them.
 - No digits: write numbers as words.
 - "the last frames are frozen": a creeping camera over the last rest, or the last pull ends 12 to 20 frames before the end.
 

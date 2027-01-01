@@ -1,6 +1,6 @@
 """Bake a font into outlines for this kit: letters, widths and kerning as one small JSON, no font loading in the browser, same sizes in picture and check.
 
-.venv/bin/python tools/face.py <font.woff2 or .ttf> --name <name> [--wght 600] [--opsz 40] [--license OFL.txt]
+.venv/bin/python tools/face.py <font.woff2 or .ttf> --name <name> [--wght 600] [--opsz 40] [--kern rf=36] [--license OFL.txt]
 
 Writes studio/src/v4/kits/focus-pull/faces/<name>.json and adds the face to faces/index.ts. With --license the licence text is laid beside it as OFL-<name>.txt.
 Only open licences (OFL, Apache). Letters contained: a to z, A to Z, common accents of European and transliterated Indian text, punctuation."""
@@ -25,6 +25,7 @@ p.add_argument("--name", required=True)
 p.add_argument("--wght", type=float)
 p.add_argument("--wdth", type=float)
 p.add_argument("--opsz", type=float)
+p.add_argument("--kern", action="append", default=[], metavar="rf=36", help="open (or close, rf=-10) a pair by hand, thousandths of the size; once for each pair")
 p.add_argument("--license", type=pathlib.Path)
 a = p.parse_args()
 if not a.name.isalnum() or not a.name.islower():
@@ -79,6 +80,12 @@ for x in have:
         if abs(d) >= 1:
             kern[x + y] = d
 
+
+for q in a.kern:
+    pair, _, v = q.partition("=")
+    if len(pair) != 2 or not v.lstrip("-").isdigit():
+        raise SystemExit(f"--kern {q}: write a pair and a number, for example rf=36")
+    kern[pair] = float(v)
 
 name = f["name"].getDebugName(16) or f["name"].getDebugName(1)
 (DIR / f"{a.name}.json").write_text(json.dumps({"family": name, "axes": want, "cap": -out["H"][2][1], "x": -out["x"][2][1], "glyphs": out, "kern": kern}, ensure_ascii=False, separators=(",", ":")))

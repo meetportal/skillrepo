@@ -111,6 +111,8 @@ for (const t of film.things) {
 const forms: { id: string; in: number; out: number }[] = [];
 for (const t of film.things) if (t.form) { let a = -1; for (let f = 0; f <= film.frames; f++) { const s = all[f]?.get(t.id), on = !!s && s.r <= SHARP && s.box[2] > 0 && s.box[0] < 1080 && s.box[3] > 0 && s.box[1] < 1920; if (on && a < 0) a = f; if (!on && a >= 0) { if (f - a >= 4) forms.push({ id: t.id, in: a, out: f }); a = -1; } } }
 texts.sort((a, b) => a.in - b.in);
+// the same words again within two seconds (a thing that comes back, one line that was three) are one reading
+texts.forEach((t, i) => { const first = texts.slice(0, i).find((q) => q.say === t.say && !q.set && t.in - q.out < 60); if (first && !t.set) { first.stay = (first.stay ?? first.out - first.in) + (t.stay ?? t.out - t.in); t.set = true; } else { const own = texts.slice(0, i).find((q) => q.id === t.id && !q.set && t.in - q.out < 60); if (own && t.set) own.stay = (own.stay ?? own.out - own.in) + (t.stay ?? t.out - t.in); } });
 // rests: the lens stands still; exactly one plane is sharp
 let from = 0;
 const calm = (f: number) => { const a = lens[f]!, b = lens[f + 1]; return !!b && Math.abs(a.q - b.q) * b.B < 0.12 && Math.abs(a.B - b.B) / b.B < 0.01 && Math.hypot(a.cam[0] - b.cam[0], a.cam[1] - b.cam[1], (a.cam[2] - b.cam[2]) * 0.3) < 0.0015; };

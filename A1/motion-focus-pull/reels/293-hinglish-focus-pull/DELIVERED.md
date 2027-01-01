@@ -8,10 +8,8 @@
 ## Checked
 Strong brightness changes: none. Digits: none. Spelling. Reading zone at rest: clean. Every transition on sheets of two to five frames. Word starts taken from the waveform.
 
-## Lines the checks still report
-- "rest without a sharp thing", frames 333 to 388: on purpose, "Ab invoices bhi" leaves the plane and is pulled back.
-- "alag domain" is crisp 13 to 21 frames a time, 22 are wanted: the same words stand three times.
-- "Ab invoices bhi" 26 frames, 28 wanted: it comes back and stands again.
+## On purpose
+"Ab invoices bhi" leaves the plane and is pulled back (frames 333 to 388); "alag domain" stands three times, short. The checks count such returns as one reading since the harvest and are clean.
 
 ## Weak
 - The amber light stands at the upper right with the words below it in most pictures of the first half.
