@@ -1,0 +1,16 @@
+{"voice": "Guddu", "lead": 0.35, "tempo": 1.05, "lines": [
+ ["74-hinglish-sorting-line", 2.72, 5.22, 0.25],
+ ["74-hinglish-sorting-line", 5.56, 6.3, 0.2],
+ ["74-hinglish-sorting-line", 6.65, 8.48, 0.62],
+ ["74-hinglish-sorting-line", 14.2, 15.85, 0.3],
+ ["74-hinglish-sorting-line", 16.17, 17.62, 0.8],
+ ["74-hinglish-sorting-line", 17.93, 18.78, 0.3],
+ ["74-hinglish-sorting-line", 0.93, 2.3, 0.65],
+ ["74-hinglish-sorting-line", 19.33, 20.18, 0.35],
+ ["74-hinglish-sorting-line", 20.56, 21.88, 0.25],
+ ["74-hinglish-sorting-line", 22.15, 23.74, 0.7],
+ ["74-hinglish-sorting-line", 25.62, 27.44, 0.55],
+ ["74-hinglish-sorting-line", 29.42, 31.25, 0.3],
+ ["74-hinglish-sorting-line", 31.57, 32.6, 0.25],
+ ["74-hinglish-sorting-line", 32.88, 34.67, 2.0]
+]}
