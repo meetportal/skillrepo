@@ -181,6 +181,9 @@ export const film: Film = {
 - **Several lists**, `rows: []` for one that is empty at first: one for what has to come back (a goal), one for what waits (`move: "a", to: "plan", before: "b"` lets it in), one for what was sent away. `place` moves a list, `curve: "cut", len: 1` unseen. `front: true` on a list: it lies before the others when they pass; only a row that moves or falls lies before it.
 - **rest_from**: the frame in which the last thing to be read has *landed* (end of its `add` or `rename`), at least 75 frames before the end; in ten seconds 100.
 - **drop**, several rows: the lowest lets go first, whatever the order you write.
+- **Two lines become one** by `rename`: start 4 to 5 frames early and give `beats` for the new word; old and new then never share the line.
+- **A ring that outlives its words**: `add` a row with `say: ""` for the ring, and keep the words in a list of their own.
+- **light**: `share: 0.4` only part of the way back. Place a list together with a `back`, not before it: rows that a poster pushed away would come into the frame.
 - **resize**: `"head", size: 166` one row in its list. **tint** takes `"head:1"` for one word, counted from 0; `color` on a tick or strike gives it a colour of its own. **remark**: another kind of mark.
 - `import { fit, widthOf, addFace } from "../kits/plain-list"`: `fit("Mailinfra.co", 880, { font: "instrument", wght: 680, track: -0.02 })` the size at which it is 880 wide, `widthOf(text, size, style)`.
 

@@ -32,6 +32,8 @@ export const cells: [string, Film][] = [
   cell("hole", [{ at: 36, hole: "d", before: "b" }]),
   cell("sentence", [{ at: 26, sentence: ["b:0", "a:0"], x: 130, y: 760, size: 260, lines: [1, 1] }, { at: 26, out: "c" }]),
   cell("aside", [{ at: 20, aside: "a", say: "today" }, { at: 38, aside: "b", say: "the salty one", under: true }]),
+  cell("grow, over", [{ at: 32, grow: "a", x: 120, y: 900, size: 320, over: true }]),
+  cell("light, share", [{ at: 2, dim: ["a", "b", "c"] }, { at: 40, light: "b", share: 0.5 }]),
   cell("heave", [{ at: 30, heave: "b", by: 5, hold: 12 }]),
   cell("jolt", [{ at: 44, jolt: ["a", "b"] }]),
   cell("flood, from", [{ at: 30, tick: "b" }, { at: 40, flood: "#1F5FA8", from: "b", ink: "#F4E9D8", dim: "#8FB0D2", accent: "#F4E9D8" }]),
@@ -43,7 +45,7 @@ export const cells: [string, Film][] = [
   cell("hush, unmark", [{ at: -20, aside: "a", say: "today" }, { at: -20, mark: "b" }, { at: 43, hush: "a" }, { at: 43, unmark: true }]),
 ];
 export const PlainListGallery: FC = () => {
-  const f = useCurrentFrame(), W = 216, H = 320;
+  const f = useCurrentFrame(), W = 216, H = 274;
   return <AbsoluteFill style={{ backgroundColor: "#DCCFBA" }}>
     {cells.map(([label, film], i) => <div key={label} style={{ position: "absolute", left: (i % 5) * W + 2, top: Math.floor(i / 5) * H + 2, width: W - 4, height: H - 4, overflow: "hidden", backgroundColor: "#F4E9D8" }}>
       <div style={{ position: "absolute", width: 1080, height: 1920, transformOrigin: "0 0", transform: "translate(0px, -6px) scale(0.197)" }}><ListFilm film={film} f={f} id={`g${i}`} /></div>
