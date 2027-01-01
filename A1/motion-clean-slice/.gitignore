@@ -1,0 +1,7 @@
+.venv
+out/
+node_modules/
+reels/starter-clean-slice/
+studio/public/vo/*
+!studio/public/vo/*-clean-slice/
+studio/public/vo/*/vo.wav
