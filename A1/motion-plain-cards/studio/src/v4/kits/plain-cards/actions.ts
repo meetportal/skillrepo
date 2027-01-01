@@ -1,4 +1,4 @@
-import { Curve } from "./ease";
+import { Curve, CURVES } from "./ease";
 import { Look, Move, Pose } from "./film";
 import { Place, stack } from "./places";
 
@@ -29,6 +29,10 @@ export const fan = (ids: Ids, o: { at: number; x: number; y: number; spread?: nu
 export const unfan = (ids: Ids, o: { at: number; len?: number; db?: number }): Move[] => { need("unfan", o, "at"); return list(ids).map((card, i, l) => ({ card, at: o.at, len: o.len ?? 8, to: { swing: 0 }, curve: "glide" as const, hit: i === l.length - 1 ? "tap" : false, db: o.db ?? -22 })); };
 /** Turns cards over on the spot. axis 0 like a page, 90 over the short edge; dir -1 the other way. */
 export const flip = (ids: Ids, o: { at: number; len?: number; each?: number; axis?: number; dir?: 1 | -1; lift?: number; curve?: Curve; db?: number }): Move[] => { need("flip", o, "at"); return list(ids).map((card, i) => ({ card, at: o.at + i * (o.each ?? 5), len: o.len ?? 12, to: { axis: o.axis ?? 0 }, by: { turn: 180 * (o.dir ?? 1) }, curve: o.curve ?? "glide", lift: o.lift ?? 50, hit: "snap", db: o.db ?? -20 })); };
+/** Turns over and has another shape on its other side, e.g. a round one a card: it changes while it stands on its edge. */
+export const become = (id: string, o: { at: number; w: number; hh: number; r: number; len?: number; axis?: number; dir?: 1 | -1; to?: Partial<Pose>; db?: number }): Move[] => { need("become", o, "at", "w", "hh", "r"); const len = o.len ?? 14; let edge = 0; while (CURVES.glide(edge / len) < 0.5) edge++; return [...flip(id, { at: o.at, len, axis: o.axis, dir: o.dir, db: o.db }), { card: id, at: o.at + edge, len: 0, to: { w: o.w, hh: o.hh, r: o.r } }, ...(o.to ? [{ card: id, at: o.at, len, to: o.to } as Move] : [])]; };
+/** A long row of large places walks until number `show` (0 is the first) stands in the middle. Each place is a list of cards that go together. */
+export const walk = (places: string[][], o: { at: number; show: number; step: number; x?: number; len?: number; db?: number }): Move[] => { need("walk", o, "at", "show", "step"); return places.flatMap((cards, n) => cards.map((card, k): Move => ({ card, at: o.at, len: o.len ?? 15, to: { x: (o.x ?? 540) + (n - o.show) * o.step }, curve: "glide", hit: n === o.show && !k ? "slide" : false, db: o.db ?? -20 }))); };
 /** Two taps and the pile is exact: first the long way, then the sides. */
 export const square = (ids: Ids, o: { at: number; x: number; y: number; db?: number }): Move[] => { need("square", o, "at", "x", "y"); const l = list(ids); return l.flatMap((card, i) => [{ card, at: o.at, len: 4, to: { y: o.y, rot: 0 }, curve: "soft" as const, hit: i ? false : "tap", db: o.db ?? -18 }, { card, at: o.at + 8, len: 4, to: { x: o.x }, curve: "soft" as const, hit: i ? false : "tap", db: (o.db ?? -18) - 2 }]); };
 /** The upper half goes aside and then under the lower one. 26 frames. */

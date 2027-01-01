@@ -1,10 +1,10 @@
 import { FC } from "react";
 import { useCurrentFrame } from "remotion";
-import { at, Card, CardFilm, carousel, column, cut, deal, fan, Film, flip, gather, grid, grow, heap, leaning, Look, Move, overhand, peek, pull, push, riffle, riffled, row, shrink, slap, slump, square, stack, standing, swipe, tip, toss, tuck, unfan, useLook, wear } from ".";
+import { at, become, Card, CardFilm, carousel, column, cut, deal, fan, Film, flip, gather, grid, grow, heap, leaning, Look, Move, overhand, peek, pull, push, riffle, riffled, row, shrink, signAt, slap, slump, square, stack, standing, swipe, tip, toss, tuck, unfan, useLook, walk, wear } from ".";
 
 const look: Look = useLook({ ground: "#3F5B66", card: "#F7F0DF", ink: "#1F2A33", back: "#E8C15A", font: "hanken", w: 380, h: 520, r: 32, track: -0.02 });
 /** Every action once, 90 frames each, the name of it on the table. `NAMES[n]` starts at frame n * 90. */
-export const NAMES = ["deal, square", "fan, unfan", "flip", "cut", "riffle", "overhand", "pull, tuck", "swipe", "carousel", "push", "slump", "slap, peek", "wear", "toss, heap", "row, grid", "column", "lean", "grow, shrink"] as const;
+export const NAMES = ["deal, square", "fan, unfan", "flip", "cut", "riffle", "overhand", "pull, tuck", "swipe", "carousel", "push", "slump", "slap, peek", "wear", "toss, heap", "row, grid", "column", "lean", "grow, shrink", "become, signAt", "walk"] as const;
 const L = 90, cards: Card[] = [], moves: Move[] = [], X = 540, Y = 900;
 const cast = (n: number, words: string[], extra: Partial<Card> = {}) => words.map((word, i) => { const id = `${n}${word.toLowerCase()}`; cards.push({ id, word, read: false, from: n * L, until: (n + 1) * L, ...extra }); return id; });
 const set = (ids: string[], to: ReturnType<typeof stack>) => ids.forEach((card, i) => moves.push({ card, at: 0, first: true, to: to(i, ids.length, look) }));
@@ -29,6 +29,8 @@ NAMES.forEach((name, n) => {
   if (n === 15) { const c = cast(n, ["Mon", "Tue", "Wed", "Thu"], { wy: -195, size: 88 }); set(c, stack(X, Y)); go(gather(c, { at: t + 10, each: 3, to: column(X, Y, { step: 150 }) })); }
   if (n === 16) { const c = cast(n, ["You", "Me"]); set(c, (i) => standing(i ? 760 : 320, 1160)(i, 2, look)); moves.push({ card: c[1]!, at: t + 20, len: 16, to: leaning(510, 1160, -14)(0, 1, look), curve: "fall", hit: "card" }); }
   if (n === 17) { const c = cast(n, ["Open"], { color: "#E8C15A" }); set(c, () => ({ x: X, y: Y, s: 0.8 })); go(grow(c[0]!, { at: t + 12, word: { fs: 300, wy: -240 } }), shrink(c[0]!, { at: t + 54, to: { x: X, y: Y, s: 1 }, word: { fs: 130 } })); }
+  if (n === 18) { const c = cast(n, ["Sun"], { back: { color: "#E8553A" }, turn: 180, w: 380, hh: 380, r: 190 }), p = signAt("become.", ".", "hanken", 200, { track: look.track }); set(c, () => ({ x: X, y: 700 })); go(become(c[0]!, { at: t + 8, w: 380, hh: 520, r: 32 }), become(c[0]!, { at: t + 40, w: 380, hh: 380, r: 190 })); moves.push({ card: c[0]!, at: t + 60, len: 16, to: { x: X + p.x, y: 1200 + p.y, s: (p.w * 1.1) / 380 }, hit: "pluck" }); }
+  if (n === 19) { const c = cast(n, ["Here", "There", "Home"]); set(c, (i) => ({ x: X + i * 560, y: Y })); go(walk([[c[0]!], [c[1]!], [c[2]!]], { at: t + 12, show: 1, step: 560 }), walk([[c[0]!], [c[1]!], [c[2]!]], { at: t + 34, show: 2, step: 560 }), walk([[c[0]!], [c[1]!], [c[2]!]], { at: t + 56, show: 0, step: 560, len: 18 })); }
 });
-export const gallery: Film = { id: "gallery", frames: NAMES.length * L, look, cards, moves, rest_from: 1, texts: NAMES.map((say, n) => ({ say, x: 540, y: 1660, size: 70, at: n * L, out: (n + 1) * L, color: "#F7F0DF", read: false })) };
+export const gallery: Film = { id: "gallery", frames: NAMES.length * L, look, cards, moves, rest_from: 1, texts: [{ say: "become", x: X - 30, y: 1200, size: 200, at: 18 * L, out: 19 * L, color: "#F7F0DF", read: false } as never, ...NAMES.map((say, n) => ({ say, x: 540, y: 1660, size: 70, at: n * L, out: (n + 1) * L, color: "#F7F0DF", read: false }))] };
 export const Gallery: FC = () => <CardFilm film={gallery} f={useCurrentFrame()} />;

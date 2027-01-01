@@ -1,6 +1,7 @@
 FONTS (studio/public/fonts, licence file beside each; outlines of them in studio/src/v4/kits/plain-cards/type)
 Young Serif, Copyright 2023 The Young Serif Project Authors, SIL Open Font License 1.1
 Funnel Display, The Funnel Project Authors, SIL Open Font License 1.1
+Bricolage Grotesque, The Bricolage Grotesque Project Authors, SIL Open Font License 1.1
 Hanken Grotesk, The Hanken Grotesk Project Authors, SIL Open Font License 1.1
 
 FORMS

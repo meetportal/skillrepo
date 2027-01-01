@@ -10,14 +10,14 @@ export const FONTS = { young: read(young), funnel: read(funnel), hanken: read(ha
 export type FontName = keyof typeof FONTS;
 export type Pt = [number, number];
 /** A drawing as closed lines of points round its own middle. */
-export type Shape = { loops: Pt[][]; w: number; h: number; x0: number; y0: number };
+export type Shape = { loops: Pt[][]; w: number; h: number; x0: number; y0: number; /** each sign of a text with the middle and size of its ink */ signs?: { c: string; x: number; y: number; w: number; h: number }[] };
 
 const face = (font: FontName) => { const f = FONTS[font]; if (!f) throw new Error(`font "${font}": known are ${Object.keys(FONTS).join(", ")}`); return f; };
 const memo = new Map<string, Shape>();
 /** Words as points, in the middle of 0,0. Lines are broken with \n. The height used for the middle is that of the capitals, so a g or y does not push a word up. */
 export const typed = (text: string, font: FontName, size: number, { track = 0, leading = 1.04, align = "c" as "c" | "l" | "r" } = {}): Shape => {
   const key = [text, font, size, track, leading, align].join("|"), had = memo.get(key); if (had) return had;
-  const f = face(font), k = size / f.upm, lines = text.split("\n"), cap = f.cap * k, step = size * leading, loops: Pt[][] = [], n = 7;
+  const f = face(font), k = size / f.upm, lines = text.split("\n"), cap = f.cap * k, step = size * leading, loops: Pt[][] = [], signs: NonNullable<Shape["signs"]> = [], n = 7;
   const wide = lines.map((l) => { let x = 0; for (let i = 0; i < l.length; i++) { const c = l[i]!; if (c === " ") x += f.space; else { const g = f.glyphs[c]; if (!g) throw new Error(`the sign "${c}" in "${text}" is not in ${font}`); x += g.a; } x += (f.kern[c + (l[i + 1] ?? "")] ?? 0) + (i < l.length - 1 ? track * f.upm : 0); } return x * k; });
   const w = Math.max(...wide), h = cap + step * (lines.length - 1);
   let ax = Infinity, bx = -Infinity;
@@ -29,6 +29,7 @@ export const typed = (text: string, font: FontName, size: number, { track = 0, l
       if (c !== " ") {
         const g = f.glyphs[c]!; let q = 0, loop: Pt[] = [], px = 0, py = 0;
         const P = (a: number, b: number): Pt => [x + a * k, y - b * k];
+        signs.push({ c, x: x + ((g.b[0]! + g.b[2]!) / 2) * k, y: y - ((g.b[1]! + g.b[3]!) / 2) * k, w: (g.b[2]! - g.b[0]!) * k, h: (g.b[3]! - g.b[1]!) * k });
         ax = Math.min(ax, x + g.b[0]! * k); bx = Math.max(bx, x + g.b[2]! * k);
         for (const o of g.o) {
           const p = g.p;
@@ -46,11 +47,15 @@ export const typed = (text: string, font: FontName, size: number, { track = 0, l
   });
   const dx = align === "c" && ax < bx ? -(ax + bx) / 2 : 0;
   if (dx) for (const l of loops) for (const p of l) p[0] += dx;
-  const out = { loops, w: ax < bx ? bx - ax : w, h, x0: -w / 2, y0: -h / 2 };
+  if (dx) for (const q of signs) q.x += dx;
+  const out = { loops, w: ax < bx ? bx - ax : w, h, x0: -w / 2, y0: -h / 2, signs };
   memo.set(key, out); return out;
 };
 /** The size at which a text is `w` wide. */
 export const fit = (text: string, w: number, font: FontName, o: { track?: number } = {}) => (100 * w) / typed(text, font, 100, o).w;
+
+/** Where one sign of a text stands, from the middle of the text: signAt("Mailinfra.co", ".", "hanken", 158) gives x, y, w, h. For a round card that lands as the full stop. */
+export const signAt = (text: string, sign: string, font: FontName, size: number, o: { track?: number; nth?: number } = {}) => { const s = typed(text, font, size, { track: o.track }).signs!.filter((q) => q.c === sign)[o.nth ?? 0]; if (!s) throw new Error(`there is no "${sign}" in "${text}"`); return s; };
 
 const arc = (cx: number, cy: number, r: number, a0: number, a1: number, n = 48): Pt[] => Array.from({ length: n + 1 }, (_, i) => { const a = ((a0 + ((a1 - a0) * i) / n) * Math.PI) / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
 const bar = (x0: number, y0: number, x1: number, y1: number, t: number): Pt[] => { const l = Math.hypot(x1 - x0, y1 - y0) || 1, nx = ((y1 - y0) / l) * t / 2, ny = (-(x1 - x0) / l) * t / 2; return [[x0 + nx, y0 + ny], [x1 + nx, y1 + ny], [x1 - nx, y1 - ny], [x0 - nx, y0 - ny]]; };

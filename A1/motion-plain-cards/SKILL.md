@@ -7,7 +7,7 @@ description: Make a brand film (1080x1920, 30 fps, 18 to 28 s) in Remotion in wh
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice); their cut lists, word times, notes, sheets and code are.
 
-Examples: `reels/288-english-plain-cards` (one navy card is played until it is worn and turns over to "Spam."; later it has to stay in the pile, and says "Fine."). Starter: `studio/src/v4/starter-plain-cards/` (bread, 18 s). Kit: `studio/src/v4/kits/plain-cards/`; every action once: `gallery.ts` (Commands).
+Examples: `reels/288-english-plain-cards` (one navy card is played until it is worn and turns over to "Spam."; later it has to stay in the pile, and says "Fine."), `reels/289-hinglish-plain-cards` (what goes out white at night comes back brown in the morning; one empty card is too much; the sun is a round card and ends as the full stop of the name). Starter: `studio/src/v4/starter-plain-cards/` (bread, 18 s). Kit: `studio/src/v4/kits/plain-cards/`; every action once: `gallery.ts` (Commands).
 
 ## When to use, and when not
 
@@ -79,7 +79,9 @@ Use each once. The signature needs one of the first six.
 | Print under the card | each time the same | 11 | `texts` without `on`, changed while covered |
 | Six alike, one is replaced | common, easy | 15 and 15 | `gather(.., { to: grid(..) })`, `toss`, `deal` |
 | Comes back turned over | that is what became of it | 15 | the move that brings it in also has `to: { turn: 180 }`, `back: { word, color }` |
-| A round card | sun, coin, full stop | 20 to 40 | `w: 430, hh: 430, r: 215`, no word; rises behind another card, or lands with `s` on the point of a text |
+| A round card | sun, coin, full stop | 20 to 40 | `w: 430, hh: 430, r: 215`, no word; rises behind another card, or lands on the point of a text with `signAt` |
+| Round on one side, a card on the other | it was the answer all along | 14 | `become` |
+| The refused one is pushed off | not here | 15 | `push`; give the refused card the other colour |
 | Two taps | settled | 12 | `square` |
 | Fan, one is drawn | a choice | 22 and 26 | `fan`, `pull(id, { side: 270 })` |
 | Out of the middle | just this one | 26 | `pull(id, { side: 0, deck })` |
@@ -96,13 +98,13 @@ Use each once. The signature needs one of the first six.
 | Held up | so precious | 30 | a move of `h: 420`, `curve: "hand"` |
 | Word changes face down | it was never that | 2 turns | `faces: [{ at, word }]` |
 
-Taken by the example films, do not repeat as a signature: the card that is slapped down until it is worn and turns to one word, the odd card that looks out from behind the pile and at the end says one word (288). Taken palettes: brick orange, cream, navy (288); mustard, ivory, dark brown (starter). From the references, never rebuild: a pink ground with a fan of patterned backs whose middle card turns; three cards under each other with dots as a counter; a purple ground with mint cards in a row; picture cards of a shop that open.
+Taken by the example films, do not repeat as a signature: the card that is slapped down until it is worn and turns to one word, the odd card that looks out from behind the pile and at the end says one word (288); an empty card that tips the pile, a sun that is a card and a full stop (289). Taken palettes: brick orange, cream, navy (288); sky blue, white, deep brown, coral (289); mustard, ivory, dark brown (starter). From the references, never rebuild: a pink ground with a fan of patterned backs whose middle card turns; three cards under each other with dots as a counter; a purple ground with mint cards in a row; picture cards of a shop that open.
 
 ## Six structures
 
 1. **The favourite.** One card is used for everything until it fails; plain ones do its work; it stays near (288).
 2. **The other side.** Four cards, four claims. They are turned, one after the other; the fourth is not turned until the end.
-3. **The pile.** Card on card, each a small yes; the pile is too high; it slides; two cards are picked out and are enough.
+3. **The pile.** Card on card, each a small yes; the pile is too high; it slides; what lay under it is enough (289).
 4. **The missing one.** Three cards are always on the table; the one nobody mentions is drawn from the middle and becomes the ground (starter).
 5. **The same deck twice.** The cards are laid out and the sentence is wrong; cut, riffle, laid out again: now it is right.
 6. **The stand-in.** A card is pushed off its place by another, and that by another; the first comes back and nobody pushes.
@@ -124,6 +126,8 @@ Put a track with word times into `studio/public/vo/<id>/` (`vo.wav`, `words.json
 3. Four stills at full size: first second, turn, signature, end. Would you hang them up?
 4. Draft, sheet of 6 frames a second, every turn and every change of layer frame by frame; a fresh critic with stills and the rules above. Expect two or three rounds.
 5. Final, checks on the finished file, both copies.
+
+Honest times on 4 cores without a graphics card: check 1 s, 12 stills 10 s, a draft of 28 s film 30 s, final with both copies 2 minutes. A film one to two hours, most of it the idea, the places and three or four rounds of looking.
 
 ## Commands
 
@@ -179,6 +183,7 @@ Pixels of the picture, y down, frames, degrees clockwise.
 - **Channels**, for the start and in `to` (the value) or `by` (so much more): `x y` middle, `rot`, `turn` (0 face, 180 back), `axis` (0 turns like a page, 90 over the short edge), `h` height over the table in px (not the size of the card, that is `hh`), `lv` number of cards under it, `s` scale, `w hh r` size and corner of this card, `bend` both short ends up in px, `curl` and `side` one end up (0 right, 90 lower), `wear` 0 to 1, `fs wx wy` size and place of its word, `swing px py` round a pivot (`fan` uses it).
 - **Move**: `card at len to by curve lift land flex z zAt hit db`. `z: "top" | "bottom" | { over: "id" } | { under: "id" } | 7`: the layer changes in the first frame in which the card is clear of those it passes; `zAt: 0` forces it at the start. `enters: true`: it does not exist before.
 - **Text**: `say x y size at` are needed; `out color align rot how font track` if you like. Without `on` it lies on the table under all cards; `on: "time"` prints it on that card, x y from its middle (`back: true` on its back). `how: "rise"` comes up out of a line, default stands at once: then let a card uncover it.
+- **signAt**(`"Mailinfra.co", ".", "hanken", 158, { track: -0.02 }`) gives `x y w h` of one sign from the middle of a text: a card with `w: 430` lands on it with `x: 540 + p.x, y: 760 + p.y, s: p.w / 430`.
 - **camera**: `[{ at: 0, v: [540, 960, 1] }, { at: 60, v: [540, 700, 1.4, 3], len: 30 }]`: point in the middle, zoom, degrees. Rarely needed: move the cards.
 
 Actions; ids are always the cards **from the lowest to the highest**:
@@ -201,6 +206,8 @@ Actions; ids are always the cards **from the lowest to the highest**:
 | `square` | `...square(ids, { at: 52, x: 540, y: 840 })` |
 | `riffle`, `overhand`, `cut` | `...riffle(ids, { at: 60, x: 540, y: 900, s: 1 })`: `s` is the scale the pile has; both halves need room, so card width times `s` at most 480. Done after 32 frames and 2 a card. It changes who is on top: `riffled(["a", "b", "c", "d", "e"])` is a d b e c, lowest first; write `const mixed = riffled(ids)` and use `mixed` from then on. `overhand` has `times: 3`, 15 frames each, then `overhanded(ids, 3)`; `cut` has `side: -1` for left |
 | `pull`, `tuck` | `...pull("b", { at: 60, side: 0, to: { x: 540, y: 840, lv: 5 }, deck: ["c", "d"] })`: `side` the direction it comes out, 0 right, 90 down, 180 left, 270 up; `deck` the cards that lie above it; `to` may also change `s`. `...tuck("b", { at: 90, x: 540, y: 900, over: "a", lv: 1, above: ["c"] })` |
+| `walk` | `...walk([["home"], ["a", "mail"], ["b"]], { at: 60, show: 1, step: 850 })`: a long row, each place may hold several cards; `step` from middle to middle |
+| `become` | `...become("sun", { at: 60, w: 460, hh: 640, r: 40, to: { y: 840 } })`: turns over and has another shape on its other side. Round start: `w: 430, hh: 430, r: 215`, `turn: 180`, colour in `back` |
 | `swipe`, `carousel` | `...swipe(ids, { at: 40, to: stack(540, 840) })`, `...carousel(ids, { at: 0, show: 0, y: 840, cut: true })` to set up, then `show: 1` |
 | `play`, `take`, `wear` | `...play("a", { at: 146, to: { x: 540, y: 800, rot: 2 } })`: `at` is the hit; `...take("a", { at: 152, to: { x: 540, y: 1800, rot: 0 } })`, `...wear("a", { at: 146, to: 0.25 })` |
 | `slap` | `...slap("a", { at: 30, to: { x: 540, y: 840, rot: 6, lv: 1 }, knock: ["b"] })`, its first appearance; `at` is the start, the hit 6 frames later |
@@ -221,7 +228,7 @@ Actions; ids are always the cards **from the lowest to the highest**:
 - **A turning card needs room**: on its edge it comes up by a third of its width and is a fifth taller. With `s` over 1.8 keep its middle below y 770.
 - **Same colour on same colour** runs together at phone size: darker lower cards, or a gap.
 - **Words on a grown card** stay where they are; cards dealt later cover them: plan which.
-- **"the last frames are frozen"**: the last small act must end within the last 12 frames.
+- **"the last frames are frozen"**: something must still move in the last 20 frames; let the last small act end 4 to 8 frames before the end.
 - **Everything happens at y 840**: use the hand below, the pile that waits, cards that run off the frame.
 
 ## Other subjects

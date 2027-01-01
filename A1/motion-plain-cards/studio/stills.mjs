@@ -18,7 +18,9 @@ try {
   const scale = Number(process.env.SCALE ?? 0.4);
   const worker = async () => {
     for (let f = queue.shift(); f !== undefined; f = queue.shift()) {
-      await renderStill({ serveUrl, composition, frame: f, output: `${outDir}/f${String(f).padStart(4, "0")}.${png ? "png" : "jpg"}`, imageFormat: png ? "png" : "jpeg", scale, chromiumOptions, puppeteerInstance, timeoutInMilliseconds: 120000, logLevel: "error" });
+// a browser can hang without a word: 90 s, then once more
+      const shot = () => Promise.race([renderStill({ serveUrl, composition, frame: f, output: `${outDir}/f${String(f).padStart(4, "0")}.${png ? "png" : "jpg"}`, imageFormat: png ? "png" : "jpeg", scale, chromiumOptions, puppeteerInstance, timeoutInMilliseconds: 120000, logLevel: "error" }), new Promise((_, no) => setTimeout(() => no(new Error(`still ${f} took longer than 90 s`)), 90000).unref())]);
+      await shot().catch((e) => { if (!/longer than/.test(String(e))) throw e; return shot(); });
       console.log("still", f);
     }
   };
