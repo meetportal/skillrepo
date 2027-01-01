@@ -27,7 +27,7 @@ def source_reel(number: str) -> tuple[pathlib.Path, str]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Start a new reel in the style of an existing one")
-    parser.add_argument("--from", dest="src", required=True, help="starter or example to begin from: ink-line, or the number of an example film")
+    parser.add_argument("--from", dest="src", required=True, help="starter or example to begin from: echo-type, or the number of an example film")
     parser.add_argument("--id", required=True, help="new reel id, for example 20-english-warmup-collage")
     parser.add_argument("--comp", required=True, help="Remotion composition id, for example WarmupCollage")
     args = parser.parse_args()
@@ -78,7 +78,7 @@ def main() -> None:
             print(f"this style also reads {extra} from studio/public/vo/{args.id}; see the reference reel for how it was made")
     if (dest / "film.ts").exists():
         (reel_dir / "beats.json").unlink()
-        print("next: write the marks, words and frames into film.ts, run tools/ink_check.ts on it, then stills; see the skill of this style")
+        print("next: write the stacks, words and frames into film.ts, run tools/echo_check.ts on it, then stills; see the skill of this style")
         return
     print("next: write the script, voice it, rewrite the beats in timing.ts and index.tsx, fill beats.json, then run tools/beats.py and tools/build.sh")
 

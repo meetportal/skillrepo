@@ -9,7 +9,7 @@
 ```ts
 export const film: Film = {
   id: "282-english-echo-type", frames: 800,
-  look: { ground: "#EAD9B8", ink: "#16264F", accent: "#D9430B", face: "hubot" },
+  look: { ground: "#EAD9B8", ink: "#16264F", accent: "#D9430B", face: "block" },
   grounds: [{ at: 300, ground: "#16264F", ink: "#EAD9B8" }],       // hard change of colour
   stacks: [{
     id: "crowd", say: "BOARDING", x: 540, y: 700, width: 940,      // or size: height of a capital in px. y: middle of row 0
@@ -38,6 +38,6 @@ export const film: Film = {
 | Wall | `across: { gap, shift, run }`; `odd` with `col` |
 | Loudness | `rows` keyed by the beat, `loud([[frame, rows], ...])` |
 
-Faces: `hubot` (film A), `darker` (tight lower case, for film B), `unbounded` (wide). `tools/add_face.py` adds another open face.
+Faces: `block` (tall capitals, film A 282), `tight` (lower case with little air, for film B), `round` (wide and friendly). `tools/add_face.py` adds another open face.
 
 Film A (282) takes: sand, ink blue, orange; capitals; crowd pressed flat against one gate; BOARDING becomes DELAYED row after row; "RE: RE: RE:" as the good echo. B stays clear of these.
