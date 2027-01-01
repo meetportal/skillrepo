@@ -1,14 +1,14 @@
 import { disc, Film, fit, letterAt, Thing } from "../kits/focus-pull";
 
 /** Raat ke do baje. The nearer he looks, the larger the light behind him; the day he looks up, it is the full stop of a line. */
-const T = { dev: 53, term: 83, plan: 114, simple: 125, list: 152, main: 216, bounce: 268, spam: 301, inv: 333, nahi: 360, cold: 404, alag: 438, late: 485, ek: 542, pull: 564, reply: 590, setup: 647, brand: 672, karta: 688, free: 713, start: 735, paise: 754, land: 789, end: 840 };
+const T = { dev: 53, term: 83, plan: 114, simple: 125, list: 152, main: 216, bounce: 268, spam: 301, inv: 333, nahi: 360, cold: 404, alag: 430, late: 485, ek: 542, pull: 564, reply: 590, setup: 647, brand: 672, karta: 688, free: 713, start: 735, paise: 754, land: 797, end: 840 };
 const FACE = "outfit", LIGHT = "#5C93A8";
 
 /** The far line, and its full stop, which is the light. */
 const LINE = 54, stopOf = letterAt("reply aaya.", 9, FACE, LINE, { align: "r" });
 const MOON = { x: 800, y: 470 };
 /** The address: the same light is its dot. */
-const NAME = { x: 94, y: 872, size: fit("Mailinfra.co", 890, FACE) }, L = { align: "l" as const };
+const NAME = { x: 94, y: 872, size: fit("Mailinfra.co", 890, FACE), z: 0.55 }, L = { align: "l" as const };
 const dotOf = letterAt("Mailinfra.co", 9, FACE, NAME.size, L), cOf = letterAt("Mailinfra.co", 10, FACE, NAME.size, L);
 
 /** The list: towns, each with its light. Out of focus only the lights are left. */
@@ -28,6 +28,20 @@ const list: Thing[] = towns.flatMap(([n, x, y, late], i) => {
 const lamps = (name: string, seen: string, z: number, out: number, all: [number, number, number][]): Thing[] =>
   all.map(([at, x, y], i) => ({ id: `${name}${i}`, form: disc(9), seen, x, y, z, ink: LIGHT, lamp: 0.36, in: at, gather: 12, ...(out < T.end ? { out, scatter: 16 } : {}), set: true }));
 
+/** One behind the other, each with its own light. */
+const D = { x: 353, y: 1199, size: 112, track: -6 }, dStop = letterAt("alag domain.", 10, FACE, D.size, { align: "l", track: D.track });
+const domains: Thing[] = ([["d1", 1, -18, 14], ["d2", 1.67, -2, 12], ["d3", 5, 2, 16]] as const).flatMap(([id, z, at, gather]) => [
+  { id, text: "alag domain", seen: "stack", x: D.x, y: D.y, size: D.size, track: D.track, z, align: "l" as const, in: T.alag + at, gather, out: T.late - 1, scatter: 10 },
+  { id: `${id}light`, form: disc(dStop.w * 0.62), seen: "stack", x: D.x + dStop.x + 4, y: D.y - dStop.w * 0.62, z, ink: "#7FC0D6", lamp: 0.5, in: T.alag + at, gather, out: T.late - 1, scatter: 10, set: true },
+]);
+/** The parts of the setup: every letter at its own distance, until they all stand in one plane. [x, y, size against the last one, metres] */
+const parts: [number, number, number, number][] = [[40, 1330, 2.1, 0.3], [330, 1060, 0.7, 1.3], [300, 800, 0.9, 0.9], [420, 1500, 1.7, 0.36], [560, 980, 0.6, 1.6], [520, 1290, 1.2, 0.75], [900, 1120, 1.9, 0.33], [800, 860, 0.7, 1.2], [960, 1480, 1.3, 0.7]];
+const letters: Thing[] = parts.map(([x, y, k, z], i) => {
+  const l = letterAt("Mailinfra", i, FACE, NAME.size, { align: "l" });
+  return { id: `m${i}`, text: "Mailinfra"[i]!, seen: "brand", x, y, size: NAME.size * k, z, in: T.setup - 8 + (i * 4) % 9, gather: 12, set: true,
+    move: [{ at: T.setup + (i * 5) % 9, len: 20, x: NAME.x + l.x, y: NAME.y, z: NAME.z, size: NAME.size, curve: "glide" as const }] };
+});
+
 export const film: Film = {
   id: "293-hinglish-focus-pull",
   frames: T.end,
@@ -35,45 +49,45 @@ export const film: Film = {
   lens: { mm: 85, blades: 0, breath: 0.4 },
   poses: {
     home: {}, home2: { z: 0.05 }, desk: { z: 0.5 }, plan: { z: 1 }, plan2: { z: 1.03 }, list: { z: 1.9 }, main: { z: 2 }, dark: { z: 2.2 }, dark2: { z: 2.26 },
-    stack: { z: 2.5 }, apart: { y: 119, z: 2.5 }, late: { y: 119, z: 2.9 }, late2: { y: 119, z: 2.95 },
-    line: { show: "reply", x: 515, y: 800, d: 4.25 }, line2: { show: "reply", x: 515, y: 800, d: 4.05 },
-    brand: { show: "light", x: 800, y: 385, d: 3.4 }, brand2: { show: "light", x: 800, y: 385, d: 3.385 },
+    stack: { z: 2.5 }, apart: { x: 40, y: 128, z: 2.75 }, late: { x: 40, y: 128, z: 2.95 }, late2: { x: 40, y: 128, z: 3 },
+    line: { show: "reply", x: 515, y: 800, d: 4.5 }, line2: { show: "reply", x: 515, y: 800, d: 4.3 },
+    brand: { show: "light", x: 640, y: 385, d: 3.4 }, brand2: { show: "light", x: 640, y: 385, d: 3.385 },
   },
   things: [
     { id: "reply", text: "reply aaya", x: MOON.x + stopOf.x - 0.085 * LINE - stopOf.w / 2, y: MOON.y - stopOf.y, size: LINE, z: 14, align: "r", in: T.pull + 6, gather: 18, out: T.setup, scatter: 14, last: T.reply + 14 },
     { id: "light", form: disc(stopOf.w / 2), x: MOON.x, y: MOON.y, z: 14, ink: "accent", lamp: 0.5, set: true,
-      move: [{ at: T.land - 26, len: 26, seen: "brand", x: NAME.x + dotOf.x, y: NAME.y + dotOf.y, z: 0.55, s: dotOf.w / stopOf.w, curve: "glide" }] },
+      // it nearly goes out with the rest
+      tint: [{ at: T.bounce + 2, len: 10, to: "#B87C2C" }, { at: T.spam + 4, len: 12, to: "#80582E" }, { at: T.nahi + 4, len: 12, to: "#4F4034" }, { at: T.alag + 2, len: 16, to: "accent" }],
+      move: [{ at: T.land - 30, len: 30, seen: "brand", x: NAME.x + dotOf.x, y: NAME.y + dotOf.y, z: 0.55, s: dotOf.w / stopOf.w, curve: "hand" }] },
     { id: "raat", text: "Raat ke\ndo baje.", x: 92, y: 930, size: 250, z: 1.5, align: "l", lead: 0.94, track: -14, out: T.dev, scatter: 10 },
     { id: "dev", text: "Ek developer.", seen: "desk", x: 84, y: 860, size: 142, z: 1, align: "l", track: -8, in: T.dev - 14, gather: 14, out: T.plan - 2, scatter: 10 },
-    { id: "term", text: "Ek\nterminal.", seen: "desk", x: 996, y: 1030, size: 218, z: 0.72, align: "r", lead: 0.94, track: -10, in: T.term - 14, gather: 14, out: T.plan - 2, scatter: 10 },
+    { id: "term", text: "Ek\nterminal.", seen: "desk", x: 996, y: 1060, size: 218, z: 0.72, align: "r", lead: 0.94, track: -10, in: T.term - 14, gather: 14, out: T.plan - 2, scatter: 10 },
     { id: "plan", text: "Plan", seen: "plan", x: 540, y: 1030, wide: 870, z: 0.5, track: -14, in: T.plan - 13, gather: 13, out: T.list + 3, scatter: 12 },
     { id: "simple", text: "simple tha.", seen: "plan", x: 968, y: 1200, size: 146, z: 0.5, align: "r", track: -8, in: T.simple - 12, gather: 12, out: T.list + 3, scatter: 12 },
     { id: "poori", text: "poori list pe\ncold email.", seen: "list", x: 540, y: 810, size: 150, z: 3.5, lead: 1, track: -8, in: T.list - 14, gather: 16, out: T.main + 4, scatter: 12 },
     ...list,
-    { id: "main", text: "Company ke\nmain\ndomain se.", seen: "main", x: 84, y: 700, size: 166, z: 0.8, align: "l", lead: 1.02, track: -9, in: T.main - 12, gather: 14, out: T.bounce - 1, scatter: 12 },
+    { id: "main", text: "Company ke\nmain domain se.", seen: "main", x: 84, y: 806, size: 129, z: 0.8, align: "l", lead: 1.08, track: -9, in: T.main - 12, gather: 14, out: T.bounce - 1, scatter: 12 },
     // comes back at us out of the list
     { id: "bounce", text: "Bounce.", seen: "main", x: 560, y: 840, size: 62, z: 3.3, track: -10, in: T.bounce - 12, gather: 8, out: T.spam + 2, scatter: 12, move: [{ at: T.bounce - 11, len: 14, x: 540, y: 860, z: 0.8 }] },
     // and this one never does
-    { id: "spam", text: "Spam.", seen: "main", x: 540, y: 980, size: 300, z: 0.8, track: -12, in: T.spam - 9, gather: 10, out: T.inv + 2, scatter: 10, move: [{ at: T.spam + 11, len: 28, x: 560, y: 900, z: 8, curve: "fall" }] },
+    { id: "spam", text: "Spam.", seen: "main", x: 996, y: 1180, size: 250, z: 0.8, align: "r", track: -12, in: T.spam - 9, gather: 10, out: T.inv + 2, scatter: 10, move: [{ at: T.spam + 12, len: 28, x: 700, y: 1420, z: 8, curve: "fall" }] },
     // tries to leave, and cannot
     { id: "inv", text: "Ab invoices bhi", seen: "dark", x: 84, y: 1070, size: 128, z: 1.3, align: "l", track: -6, in: T.inv - 13, gather: 14, out: T.cold - 2, scatter: 16, move: [{ at: T.inv + 18, len: 9, z: 1.9, curve: "hand" }, { at: T.nahi, len: 9, z: 1.3 }] },
-    { id: "nahi", text: "nahi ja rahe.", seen: "dark", x: 84, y: 1212, size: 128, z: 1.3, align: "l", track: -6, in: T.nahi - 8, gather: 13, out: T.cold - 2, scatter: 16 },
+    { id: "nahi", text: "nahi ja rahe.", seen: "dark", x: 84, y: 1232, size: 158, z: 1.3, align: "l", track: -6, in: T.nahi - 8, gather: 13, out: T.cold - 2, scatter: 16 },
     // one behind the other: one domain. From lower down: three.
-    { id: "cold", text: "Cold email ke liye", seen: "stack", x: 84, y: 985, size: 100, z: 1, align: "l", track: -4, in: T.cold - 12, gather: 16, out: T.late - 1, scatter: 10 },
-    { id: "d1", text: "alag domain", seen: "stack", x: 84, y: 1145, size: 158, z: 1, align: "l", track: -8, in: T.alag - 18, gather: 14, out: T.late - 1, scatter: 10 },
-    { id: "d2", text: "alag domain", seen: "stack", x: 84, y: 1145, size: 158, z: 1.67, align: "l", track: -8, in: T.alag - 4, gather: 14, out: T.late - 1, scatter: 10 },
-    { id: "d3", text: "alag domain", seen: "stack", x: 84, y: 1145, size: 158, z: 5, align: "l", track: -8, in: T.alag - 2, gather: 18, out: T.late - 1, scatter: 10 },
+    { id: "cold", text: "Cold email ke liye", seen: "stack", x: 353, y: 1060, size: 84, z: 1, align: "l", track: -4, in: T.cold - 12, gather: 16, out: T.late - 1, scatter: 10 },
+    ...domains,
     ...lamps("a", "apart", 9, T.reply - 2, [[T.alag + 2, 260, 1330], [T.alag + 16, 820, 1420], [T.alag + 30, 470, 1560]]),
     { id: "late", text: "Do hafte\nbaad,", seen: "late", x: 84, y: 900, size: 208, z: 0.62, align: "l", lead: 0.96, track: -11, in: T.late - 10, gather: 14, out: T.ek, scatter: 14 },
-    { id: "ek", text: "sirf ek line:", seen: "late", x: 540, y: 1150, size: 166, z: 0.42, track: -8, in: T.ek - 15, gather: 14, out: T.pull + 12, scatter: 12 },
+    { id: "ek", text: "sirf ek line:", seen: "late", x: 540, y: 1095, size: 166, z: 0.42, track: -8, in: T.ek - 15, gather: 14, out: T.pull + 12, scatter: 12 },
     // the end: the light is a dot once more
     { id: "setup", text: "Yeh poora setup", seen: "brand", x: NAME.x, y: 682, size: 82, z: 0.55, align: "l", in: T.setup - 3, gather: 10, out: T.free, scatter: 12 },
-    { id: "brand", text: "Mailinfra", seen: "brand", x: NAME.x, y: NAME.y, size: NAME.size, z: 0.55, align: "l", in: T.brand - 16, gather: 16 },
+    ...letters,
     { id: "karta", text: "karta hai.", seen: "brand", x: NAME.x, y: 1000, size: 82, z: 0.55, align: "l", in: T.karta - 15, gather: 14, out: T.free, scatter: 12 },
-    { id: "co", text: "co", seen: "brand", x: NAME.x + cOf.x - cOf.w / 2, y: NAME.y, size: NAME.size, z: 0.55, align: "l", in: T.start - 8, gather: 14 },
-    { id: "free", text: "Free mein start karo.", seen: "brand", x: NAME.x, y: 1032, size: 82, z: 0.55, align: "l", in: T.free - 6, gather: 14 },
-    { id: "paise", text: "Paise tab, jab kaam kare.", seen: "brand", x: NAME.x, y: 1144, size: 72, z: 0.55, align: "l", in: T.paise - 10, gather: 14, last: T.land },
-    ...lamps("e", "brand", 9, T.end, [[T.land + 2, 250, 1500], [T.land + 9, 760, 1400], [T.land + 16, 520, 1690], [T.land + 23, 930, 1640]]),
+    { id: "co", text: "co", seen: "brand", x: NAME.x + cOf.x - cOf.w / 2, y: NAME.y, size: NAME.size, z: NAME.z, align: "l", in: T.land - 31, gather: 14 },
+    { id: "free", text: "Free mein start karo.", seen: "brand", x: NAME.x, y: 1036, size: 94, z: 0.55, align: "l", in: T.free - 6, gather: 14 },
+    { id: "paise", text: "Paise tab, jab kaam kare.", seen: "brand", x: NAME.x, y: 1160, size: 70, z: 0.55, align: "l", in: T.paise - 10, gather: 14, last: T.land },
+    ...lamps("e", "brand", 9, T.end, [[T.land + 3, 250, 1470], [T.land + 11, 640, 1660], [T.land + 19, 985, 1440]]),
   ],
   focus: [
     { at: 0, z: 0.72 }, { at: 1, on: "raat", len: 14 },
@@ -83,9 +97,9 @@ export const film: Film = {
     { at: T.cold - 12, on: "d1", len: 16 }, { at: T.alag + 6, on: "d2", len: 12 }, { at: T.alag + 22, on: "d3", len: 12 },
     { at: T.late - 7, on: "late", len: 14 }, { at: T.ek - 11, on: "ek", len: 13 },
     { at: T.pull, on: "light", len: 27 },
-    { at: T.setup - 12, on: "brand", len: 16 },
+    { at: T.setup - 12, on: "setup", len: 16 },
   ],
-  stop: [{ at: 0, f: 1.4 }, { at: T.alag + 20, f: 6, len: 14 }, { at: T.late - 9, f: 1.4, len: 12 }],
+  stop: [{ at: 0, f: 1.4 }, { at: T.alag + 20, f: 9, len: 14 }, { at: T.late - 9, f: 1.4, len: 12 }],
   camera: [
     { at: 0, pose: "home" }, { at: 1, pose: "home2", len: 42, curve: "even" }, { at: T.dev - 12, pose: "desk", len: 24 }, { at: T.plan - 16, pose: "plan", len: 22 }, { at: T.plan + 6, pose: "plan2", len: 24 },
     { at: T.list - 7, pose: "list", len: 28 }, { at: T.main - 14, pose: "main", len: 26 },
@@ -118,8 +132,8 @@ export const film: Film = {
     { f: T.late + 4, s: "lock", note: "D4", db: -26 }, { f: T.ek + 2, s: "lock", note: "A3", db: -24 },
     // the eye looks up
     { f: T.pull, s: "ring", len: 23, note: "D3", db: -22 }, { f: T.reply - 2, s: "lock", note: "A4", db: -22 }, { f: T.reply - 1, s: "pluck", note: "C5", db: -21 }, { f: T.reply + 7, s: "pluck", note: "F5", db: -23 },
-    { f: T.setup, s: "lock", note: "C4", db: -28 }, { f: T.brand, s: "lock", note: "G4", db: -25 }, { f: T.free + 4, s: "lock", note: "E4", db: -29 }, { f: T.start + 3, s: "lock", note: "G4", db: -28 }, { f: T.paise + 2, s: "lock", note: "C4", db: -29 },
-    { f: T.land - 20, s: "ring", len: 18, note: "D3", db: -26 }, { f: T.land, s: "lock", note: "A4", db: -19 }, { f: T.land + 1, s: "pluck", note: "C5", db: -20 }, { f: T.land + 9, s: "pluck", note: "F5", db: -22 },
+    { f: T.setup, s: "lock", note: "C4", db: -28 }, { f: T.setup + 4, s: "by", len: 22, db: -27 }, { f: T.setup + 14, s: "tick", note: "C5", db: -31 }, { f: T.setup + 18, s: "tick", note: "E4", db: -30 }, { f: T.brand - 3, s: "lock", note: "G4", db: -22 }, { f: T.free + 4, s: "lock", note: "E4", db: -29 }, { f: T.land - 24, s: "lock", note: "G4", db: -28 }, { f: T.paise + 2, s: "lock", note: "C4", db: -29 },
+    { f: T.land - 26, s: "ring", len: 24, note: "D3", db: -26 }, { f: T.land, s: "lock", note: "A4", db: -19 }, { f: T.land + 1, s: "pluck", note: "C5", db: -20 }, { f: T.land + 9, s: "pluck", note: "F5", db: -22 },
     { f: T.land + 16, s: "pluck", note: "A5", db: -29 }, { f: T.land + 23, s: "pluck", note: "C5", db: -30 }, { f: T.land + 30, s: "pluck", note: "F4", db: -30 },
   ],
 };
