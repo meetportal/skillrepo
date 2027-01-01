@@ -74,7 +74,7 @@ export const rowsOf = (film: Film, s: Stack, f: number): Row[] => {
       for (const q of mine) { if (q.col !== undefined && q.col !== col) continue; const at = late(q); if (f < at) continue; const u = run(f, { ...q, at }); ox = mix(ox, q.x ?? ox, u); oy = mix(oy, q.y ?? oy, u); orot = mix(orot, q.rot ?? orot, u); os = mix(os, q.s ?? os, u); high = mix(high, q.high ?? high, u); if (q.hide !== undefined) hide = q.hide; if (q.ink) c = q.ink; if (q.outline !== undefined) line = q.outline; }
       if (hide) continue;
       const parts: { w: string; sy: number; dy: number; clip: boolean }[] = how === "push" && t < 1 ? [{ w: old, sy: 1, dy: -1.24 * CURVES.glide(t, 0, 1), clip: true }, { w: say, sy: 1, dy: 1.24 * (1 - CURVES.glide(t, 0, 1)), clip: true }]
-        : how === "blind" && t < 1 ? [t < 0.4 ? { w: old, sy: 1 - (t / 0.4) ** 1.6, dy: 0, clip: false } : { w: say, sy: 1 - (1 - (t - 0.4) / 0.6) ** 3, dy: 0, clip: false }] : [{ w: say, sy: 1, dy: 0, clip: false }];
+        : how === "blind" && t < 1 ? [t < 0.4 ? { w: old, sy: 1 - 0.95 * (t / 0.4) ** 1.6, dy: 0, clip: false } : { w: say, sy: 1 - 0.95 * (1 - (t - 0.4) / 0.6) ** 3, dy: 0, clip: false }] : [{ w: say, sy: 1, dy: 0, clip: false }];
       for (const q of parts) {
         const o = wide(q.w), size = p.size * zoom * os, wpx = o.w * size, ax = s.across || !s.align || s.align === "c" ? 0 : s.align === "l" ? wpx / 2 : -wpx / 2;
         let cx = x + ox + (ax + col * pitch + slide) * Math.cos(th), cy = y + oy + (ax + col * pitch + slide) * Math.sin(th), hh = h * os * high * q.sy;

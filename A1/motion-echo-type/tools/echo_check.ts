@@ -98,7 +98,7 @@ for (let f = 0; f < film.frames; f++) {
 texts.push(...runs.values());
 // a word that is carried on from place to place counts once, a glimpse in passing does not count
 const long = texts.filter((t) => t.out - t.in > 5).sort((a, b) => a.in - b.in), list: Text[] = [];
-for (const t of long) { const same = list.find((q) => q.say === t.say && t.in - q.out <= 6); if (same) { same.out = Math.max(same.out, t.out); same.size = Math.max(same.size, t.size); if (t.out - t.in > same.out - same.in - (t.out - t.in)) same.box = t.box; } else list.push(t); }
+for (const t of long) { const same = list.find((q) => q.say === t.say && t.in - q.out <= 6); if (same) { same.out = Math.max(same.out, t.out); same.size = Math.max(same.size, t.size); const room = (q: number[]) => Math.min(0, q[0]! - 70, 1010 - q[2]!, q[1]! - 270, 1300 - q[3]!); if (room(t.box) > room(same.box) && t.out - t.in >= 10) same.box = t.box; } else list.push(t); }
 for (const t of list) delete (t as never as { now?: number[] }).now;
 for (const s of film.stacks) for (const w of [s.say, ...(s.change ?? []).map((c) => c.say)]) if (s.read !== false && !list.some((t) => t.say === w)) note.push(`"${w}" (stack "${s.id}") never stands still, whole and open long enough to be read; fine for a crowd, then set read: false`);
 const out = path.resolve(import.meta.dir, "../reels", film.id); mkdirSync(out, { recursive: true });
