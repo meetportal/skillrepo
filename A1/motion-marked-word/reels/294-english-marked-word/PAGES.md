@@ -5,7 +5,7 @@
 Who ate
 the cherries?
 
-Ask the [guilty]
+Ask the~~[guilty]
 little stones
 still lying there.
 Ask the blackbird,
@@ -17,7 +17,7 @@ It won't say where.
 
 Plum cake for one
 
-Butter the tin. Stir in the plums, then the brandy, then a little more brandy. The cook looks [guilty] and says nothing. Bake until the kitchen smells of Sunday, and do not answer the door.
+Butter the tin. Stir in the plums, then the brandy, then a little more brandy. Cook looks [guilty] and says nothing. Bake until the kitchen smells of Sunday, and do not answer the door.
 
 **dog** (26)
 
@@ -256,15 +256,15 @@ A handful more, and somebody asked a question back. **Hardly** [guilty], said th
 
 {d:Friday}
 
-As many as yesterday, no complaints. **Clearly** [guilty], said the filter. It took off its glasses, got up from its chair and held the door for all of them, one after the other. Then it put out the lamp.
+As many again, and no complaints. **Clearly** [guilty], said the filter. It took off its glasses, got up from its chair and held the door for all of them, one after the other. Then it put out the lamp.
 
 **fri2** (edit)
 
 {d:Friday}
 
-As many as yesterday, no complaints. **Clearly** {not:not} [guilty], said the filter. It took off its glasses, got up from its chair and held the door for all of them, one after the other. Then it put out the lamp.
+As many again, and no complaints. **Clearly** **{not:not}** [guilty], said the filter. It took off its glasses, got up from its chair and held the door for all of them, one after the other. Then it put out the lamp.
 
-**verdict** (626)
+**verdict** (630)
 
 {not:not}
 [guilty]

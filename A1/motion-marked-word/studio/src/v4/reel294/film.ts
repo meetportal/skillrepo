@@ -1,7 +1,7 @@
 import { brake, Film, room, run, sum } from "../kits/marked-word";
 
 /** Guilty: every page of the world calls something guilty. One small word is earned, a little every day, and turns it round. */
-const T = { mail: 31, domain: 77, main: 116, list: 141, day: 190, strip: 216, guilty: 244, all: 295, invoice: 387, own: 432, mon: 511, tue: 529, wed: 542, thu: 554, fri: 566, not: 602, bare: 615, verdict: 626, print: 662, free: 665, pay: 736, leave: 760, last: 780, ps: 804, end: 840 };
+const T = { mail: 31, domain: 77, main: 116, list: 141, day: 190, strip: 216, guilty: 244, all: 295, invoice: 387, own: 432, mon: 511, tue: 529, wed: 542, thu: 554, fri: 566, not: 602, bare: 619, verdict: 630, print: 662, free: 665, pay: 736, leave: 760, last: 780, ps: 804, end: 840 };
 const need = (face: Parameters<typeof room>[2]) => room("not", "guilty", face, 62);
 const grow = (at: number, face: Parameters<typeof room>[2], a: number, b: number) => [{ on: "@", lead: [[0, a * need(face), 0], [at + 1, b * need(face), 8]] as [number, number, number][] }];
 const GREY = "#E3E5E6", MIST = "#EEEFEF", WHITE = "#F9F9F7";
@@ -13,10 +13,10 @@ export const film: Film = {
   look: { paper: WHITE, ink: "#121314", mark: "#D2F500", face: "garamond" },
   slot: { x: 540, y: 830, xh: 62 },
   pages: {
-    cake: { paper: GREY, blocks: [{ text: "Plum cake for one", face: "bodoni-bold", size: 1.25, width: 900, leading: 1.1 }, { text: "Butter the tin. Stir in the plums, then the brandy, then a little more brandy. The cook looks [guilty] and says nothing. Bake until the kitchen smells of Sunday, and do not answer the door.", face: "bodoni", width: 980, leading: 1.42, gap: 0.35 }] },
+    cake: { paper: GREY, blocks: [{ text: "Plum cake for one", face: "bodoni-bold", size: 1.25, width: 900, leading: 1.1 }, { text: "Butter the tin. Stir in the plums, then the brandy, then a little more brandy. Cook looks [guilty] and says nothing. Bake until the kitchen smells of Sunday, and do not answer the door.", face: "bodoni", width: 980, leading: 1.42, gap: 0.35 }] },
     dog: { paper: MIST, face: "aurore", width: 900, leading: 1.22, text: "Dear both, the house is fine and so are the tomatoes. The dog sleeps in your bed. He looks so [guilty] whenever I come in that I have started to knock. He has asked me to say that you need not hurry home." },
-    cherries: { paper: WHITE, place: false, blocks: [{ text: "Who ate\nthe cherries?", face: "garamond-italic", size: 1.32, width: 1400, leading: 1.02 }, { text: "Ask the [guilty]\nlittle stones\nstill lying there.\nAsk the blackbird,\nask the chair.\nAsk the kitchen.\nIt won't say where.", face: "garamond-italic", width: 1400, leading: 1.34, gap: 0.12 }] },
-    mail: { paper: WHITE, blocks: [{ text: "{one:One cold email}", face: "franklin-bold", size: 1.05, width: 1000 }, { rule: 4, width: 852, gap: -0.3 }, { text: "Hello. Yes, I am [guilty] of wanting something: one minute, for one honest question. It took me an hour to write it. You will find it next spring, filed between a prize and a prince.", face: "franklin", width: 940, leading: 1.4, gap: -0.1 }] },
+    cherries: { paper: WHITE, place: false, blocks: [{ text: "Who ate\nthe cherries?", face: "garamond-italic", size: 1.32, width: 1400, leading: 1.02 }, { text: "Ask the~~[guilty]\nlittle stones\nstill lying there.\nAsk the blackbird,\nask the chair.\nAsk the kitchen.\nIt won't say where.", face: "garamond-italic", width: 1400, leading: 1.34, gap: 0.12 }] },
+    mail: { paper: WHITE, blocks: [{ text: "{one:One cold email}", face: "franklin-bold", size: 1.05, width: 1000 }, { rule: 4, width: 866, gap: -0.3 }, { text: "Hello. Yes, I am [guilty] of wanting something: one minute, for one honest question. It took me an hour to write it. You will find it next spring, filed between a prize and a prince.", face: "franklin", width: 940, leading: 1.4, gap: -0.1 }] },
     domain: { paper: GREY, place: false, blocks: [{ text: "Same address\nas the invoices.\nIt is [guilty].", face: "zilla", width: 1200, leading: 1.38 }, { text: "{main:Sent from the\nmain domain.}", face: "zilla-bold", size: 1.08, width: 1200, leading: 1.06, gap: 0.16 }, { text: "where everything else lives: the payslips, the birthday wishes, the letters to the bank.", face: "zilla", size: 0.7, width: 840, leading: 1.38, gap: 0.5 }] },
     domain2: { paper: WHITE, place: false, blocks: [{ text: "One roof, one\ndoor, one bell.\nAll [guilty].", face: "bodoni", width: 1300, leading: 1.36 }, { text: "{main:main\ndomain}", face: "bodoni-bold", size: 1.68, width: 1300, leading: 0.94, gap: 0.16 }] },
     names: { paper: GREY, place: false, blocks: [{ text: "Ada, Bruno, Clara, Dov, Edith, Farid, Greta, Hugo, Ida, Jan, Karim, Lena, Milo,", face: "barlow", size: 0.72, width: 860, leading: 1.36 }, { text: "{list:the~whole~list.}", face: "barlow-bold", size: 1.2, width: 1100, leading: 1.2, gap: 0.1 }, { text: "I was [guilty] of\nknowing nobody:", face: "barlow", width: 1100, leading: 1.3 }, { text: "Nora, Otto, Pia, Quentin, Rosa, Sam, Tilda, Uma, Viktor, Willa, Xenia, Yusuf, Zoe, and then a second Ada, who had only come to ask about the chairs, and everybody she had ever met.", face: "barlow", size: 0.72, width: 860, leading: 1.36, gap: 0.3 }] },
@@ -41,10 +41,10 @@ export const film: Film = {
     tue: { paper: WHITE, before: 0.4 * need("courier"), place: 0.66, blocks: [{ text: "{d:Tuesday}", face: "courier-bold", size: 1.4, width: 1000, leading: 1.15 }, { text: "The same again, and a few more. **Rather** [guilty], said the filter, but this time it did look up. It had egg on its tie. It took the top letter, held it to the light and put it back where it was.", face: "courier", width: 1180, leading: 1.5, gap: 0.14 }] },
     wed: { paper: GREY, before: 0.6 * need("zilla"), place: 0.66, blocks: [{ text: "{d:Wednesday}", face: "zilla-bold", size: 1.7, width: 1000, leading: 1.15 }, { text: "Somebody read one to the end. **Perhaps** [guilty], said the filter. It sounded tired and it asked for a chair. Somebody brought a chair.", face: "zilla", width: 1180, leading: 1.4, gap: 0.14 }] },
     thu: { paper: MIST, before: 0.8 * need("barlow"), place: 0.66, blocks: [{ text: "{d:Thursday}", face: "barlow-bold", size: 1.9, width: 1000, leading: 1.15 }, { text: "A handful more, and somebody asked a question back. **Hardly** [guilty], said the filter. It had begun to look forward to the letters and would have liked to say so.", face: "barlow", width: 1180, leading: 1.38, gap: 0.14 }] },
-    fri: { paper: WHITE, before: 1 * need("bodoni"), place: 0.66, blocks: [{ text: "{d:Friday}", face: "bodoni-bold", size: 1.7, width: 1000, leading: 1.15 }, { text: "As many as yesterday, no complaints. **Clearly** [guilty], said the filter. It took off its glasses, got up from its chair and held the door for all of them, one after the other. Then it put out the lamp.", face: "bodoni", width: 1180, leading: 1.42, gap: 0.14 }] },
-    fri2: { paper: WHITE, place: 0.66, blocks: [{ text: "{d:Friday}", face: "bodoni-bold", size: 1.7, width: 1000, leading: 1.15 }, { text: "As many as yesterday, no complaints. **Clearly** {not:not} [guilty], said the filter. It took off its glasses, got up from its chair and held the door for all of them, one after the other. Then it put out the lamp.", face: "bodoni", width: 1180, leading: 1.42, gap: 0.14 }] },
+    fri: { paper: WHITE, before: need("bodoni-bold"), place: 0.66, blocks: [{ text: "{d:Friday}", face: "bodoni-bold", size: 1.7, width: 1000, leading: 1.15 }, { text: "As many again, and no complaints. **Clearly** [guilty], said the filter. It took off its glasses, got up from its chair and held the door for all of them, one after the other. Then it put out the lamp.", face: "bodoni", width: 1180, leading: 1.42, gap: 0.14 }] },
+    fri2: { paper: WHITE, place: 0.66, blocks: [{ text: "{d:Friday}", face: "bodoni-bold", size: 1.7, width: 1000, leading: 1.15 }, { text: "As many again, and no complaints. **Clearly** **{not:not}** [guilty], said the filter. It took off its glasses, got up from its chair and held the door for all of them, one after the other. Then it put out the lamp.", face: "bodoni", width: 1180, leading: 1.42, gap: 0.14 }] },
     verdict: { paper: WHITE, face: "bodoni-bold", align: "c", width: 600, leading: 0.98, text: "{not:not}\n[guilty]" },
-    end: { paper: WHITE, align: "c", blocks: [{ text: "{free:Start free at}", face: "franklin", size: 0.7, width: 1000, leading: 1.2 }, { text: "[mailinfra.co]", face: "franklin-bold", size: 1, width: 1000, leading: 1.36 }, { text: "{pay:Pay~only~when~it~works.}", face: "franklin", size: 0.54, width: 1000, leading: 1.5, gap: 0.42 }, { text: "{q:about~the~cherries:}~~{ps:guilty}", face: "garamond-italic", size: 0.5, width: 1000, leading: 1.2, gap: 1.5 }] },
+    end: { paper: WHITE, align: "c", blocks: [{ text: "{free:Start free at}", face: "franklin", size: 0.7, width: 1000, leading: 1.2 }, { text: "[mailinfra.co]", face: "franklin-bold", size: 1, width: 1000, leading: 1.36 }, { text: "{pay:Pay~only~when~it~works.}", face: "franklin", size: 0.54, width: 1000, leading: 1.5, gap: 0.42 }, { text: "{q:about~the~cherries:}~~{ps:guilty}", face: "garamond-italic", size: 0.44, width: 1000, leading: 1.2, gap: 2 }] },
     print: { paper: WHITE, align: "c", blocks: [{ text: "The small print. Mailinfra sets up separate domains for your cold email, warms them a little every day and never sends more than they can carry. Your main domain stays out of it, and so do the invoices, the payslips and the birthday wishes.\n\n{free:Start free at}\n**[mailinfra.co]**\n{pay:Pay~only~when~it~works.}", face: "franklin", leading: 1.44, width: 1180 }, { text: "If it does not work, you do not pay, and we are the ones who feel guilty. Nothing else is hidden down here. Hardly anybody reads this far, so thank you.", face: "franklin", leading: 1.42, width: 1180, gap: 0.5 }, { text: "{q:about~the~cherries:}~~{ps:guilty}", face: "garamond-italic", size: 0.5, width: 1180, leading: 1.5, gap: 0.3 }] },
   },
   shots: [
@@ -64,22 +64,22 @@ export const film: Film = {
     { at: T.tue, page: "tue", marks: grow(T.tue, "courier", 0.2, 0.4), read: ["d"], set: true },
     { at: T.wed, page: "wed", marks: grow(T.wed, "zilla", 0.4, 0.6), read: ["d"], set: true },
     { at: T.thu, page: "thu", marks: grow(T.thu, "barlow", 0.6, 0.8), read: ["d"], set: true },
-    { at: T.fri, page: "fri", marks: grow(T.fri, "bodoni", 0.8, 1), read: ["d"], edit: { at: T.not, page: "fri2", step: 3, arrive: T.not, read: ["d", "not"] }, clear: { at: T.bare, len: 12, how: "in", keep: ["not"] } },
+    { at: T.fri, page: "fri", marks: grow(T.fri, "bodoni-bold", 0.75, 1), read: ["d"], edit: { at: T.not, page: "fri2", step: 3, arrive: T.not, read: ["d", "not"] }, clear: { at: T.bare, len: 12, how: "in", keep: ["not"] } },
     { at: T.verdict, page: "verdict", marks: [{ on: "@" }, { on: "not" }], read: ["not"] },
     { at: T.print, page: "print", build: { at: T.print, len: 8 }, marks: [{ on: "@" }, { on: "free", at: T.free, len: 12, out: { at: T.leave + 6, len: 12 } }, { on: "pay", at: T.pay, len: 20, out: { at: T.leave + 8, len: 12 } }], clear: { at: T.leave, len: 20, how: "in", keep: ["free", "pay", "q", "ps"] } },
     { at: T.last, page: "end", carry: 16, marks: [{ on: "@" }, { on: "ps", at: T.ps, len: 9 }], read: ["free", "pay", "q"] },
   ],
   stage: [
-    { at: 0, len: 0, v: [596, 830, 56], curve: "cut" },
+    { at: 0, len: 0, v: [632, 830, 56], curve: "cut" },
     { at: T.mail + 2, len: 24, v: [540, 830, 62] },
     { at: T.strip + 8, len: 22, v: [540, 860, 134] },
     { at: T.all, len: 12, v: [540, 830, 62] },
     { at: T.own, len: 14, v: [600, 830, 47] },
-    { at: T.mon - 7, len: 16, v: [748, 830, 44] },
+    { at: T.mon - 7, len: 16, v: [758, 830, 44] },
     { at: T.bare + 5, len: 20, v: [540, 930, 134] },
     { at: T.print - 12, len: 14, v: [540, 830, 36] },
-    { at: T.print + 4, len: 40, v: [540, 830, 49] },
-    { at: T.print + 44, len: 64, v: [540, 830, 51], curve: "even" },
+    { at: T.print + 4, len: 40, v: [540, 830, 46] },
+    { at: T.print + 44, len: 64, v: [540, 830, 48], curve: "even" },
     { at: T.last - 1, len: 20, v: [540, 740, 82] },
     { at: T.last + 19, len: 34, v: [540, 740, 83.5], curve: "even" },
   ],
