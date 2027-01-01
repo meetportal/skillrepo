@@ -9,15 +9,15 @@
 | Frames | Picture |
 |---|---|
 | 0 to 45 | *kanche* in its own circles; the marble comes down a line of aim and fills the hole of the a |
-| 45 to 190 | the ring; one marble labelled domain hits three others at the true points of contact, its way stays as a line |
+| 45 to 190 | the ring; one marble, the domain, hits three larger ones with names on them at the true points of contact; its way stays as a line |
 | 190 to 243 | it creeps over the edge. gaya. |
-| 243 to 300 | *spam*: the a closes round it; what it was used for rolls in behind |
+| 243 to 300 | *spam*: the a closes round it; invoice, client, cold email roll in behind it |
 | 300 to 352 | the letter opens; the question |
-| 352 to 437 | ten circles that touch; a few are filled each day, the rest wait |
+| 352 to 437 | ten circles that touch, filled from the ground up, each a domain of its own; the rest wait |
 | 437 to 541 | the best marble, large; floor, walls, roof are all tangents to it |
 | 541 to 606 | signature: shooter, line of aim, two tangents, the circle where it will touch, the way after the hit. A rest. Then the hit |
 | 606 to 655 | nothing; then the answer comes back down the same line, five times as large |
 | 655 to 712 | the answer gets a hole and is the a of the name |
-| 712 to 840 | a circle below carries the marble once round; it leaves on the tangent that meets the a, and is home |
+| 712 to 840 | a circle below carries the marble once round; it leaves on the tangent that meets the a, and is home; the knock goes through the word and the last o gives way and comes back |
 
 **Signature.** The aim: nothing is solid but two balls, every line says what will happen, and then it happens.
