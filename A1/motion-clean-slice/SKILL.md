@@ -84,6 +84,7 @@ Use each once; the click may come back.
 | Zigzag | quarrel, noise | 8 | `along: zigzag(4, 46)` |
 | Jam | stuck | 14 to 20 | `curve: "jam"`, target = where it is stuck |
 | Blow | come on | 9 | `do: "hit", part: 0, by: 16`, 30 to 40 on a word over 300 high |
+| A slab lands on what was said | enough | 12 to 16 | `form: bar(1400, 420)` with `start: { y: -400 }`, `curve: "fall"`, `lands: "thud"` |
 | Strain | about to burst | 20 to 34 | `do: "strain", by: 3` |
 | Two words out of one | goes its own way | 14 | `cuts: [{ after: "or" }]`, `dy: [-170, 170]`, `part: 1, ink: "signal"` |
 | The picture itself is cut | bigger than we thought | 11 to 20 | `form: frame()` with `cuts`, the next ground under it |
@@ -172,16 +173,16 @@ export const film: Film = {
 ```
 World pixels, y down; the first picture is 0 to 1080 by 0 to 1920. The list is the order of layers: later lies on top.
 
-**Body**: `id`, and `word` (with `\n` for lines, `lead` 1.45) or `form`. `x` middle (540), `y` base line of a word (900), middle of a form (960). `align` "l" "r" puts that edge on `x`. `size`, `track` (-0.02), `pairs: { "rd": -0.01 }`, `face`, `ink` ("ink" "signal" "ground" or "#RRGGBB"), `inks: ["ink", "signal"]` one a part, `tints: { ".": "signal" }` single signs, `rot`, `s`. `in`, `out` frames (hard; let it arrive by `start` or behind something). `set: true` a picture that need not be read, `tease: true` broken for less than a second on purpose, `last` frame of its last spoken word.
+**Body**: `id`, and `word` (with `\n` for lines, `lead` 1.45) or `form`. `x` middle (540), `y` base line of a word (900), middle of a form (960). `align` "l" "r" puts that edge on `x`. `size`, `track` (-0.02), `pairs: { "rd": -0.01 }`, `face`, `ink` ("ink" "signal" "ground" or "#RRGGBB"), `inks: ["ink", "signal"]` one a part, `tints: { ".": "signal" }` single signs, `rot`, `s`. `in`, `out` frames (hard; let it arrive by `start` or behind something). `set: true` a picture that need not be read, `tease: true` broken for less than a second on purpose, `spent: 300` from this frame it has been read and is only a picture, `last` frame of its last spoken word.
 - `cuts: [{ at, angle }]`: `at` 0 top of the capitals, 1 base line; steep cuts 0 left, 1 right. Or `y: 948` (steep `x`): the world px where the line passes the middle of the body. `strips(n, from, to)` makes even ones. `{ after: "or" }` between letters. Parts count from 0, from the top or left. With a second angle the cells count row by row: with one level and one upright cut 0 and 1 are the upper ones.
-- `start: { along: [-1300, 1300], apart: 40 }`: cut and out of place from its first frame. It takes `along apart hold dx dy`, nothing else; where the whole body begins is its own `x`, `y`.
-- `gap: ["box", 0]`: lies in that cut, seen only while it fits; `x`, `y` are px from its middle, along and up or down; `level: true` does not lean.
+- `start: { along: [-1300, 1300], apart: 40 }`: cut and out of place from its first frame. It takes `along apart hold dx dy`, and `x`, `y`: the whole body begins there and moves to its own place with `{ at: 0, x: 540, y: 900 }`.
+- `gap: ["box", 0]`: lies in that cut, seen only while it fits; `x`, `y` are px from its middle, along and up or down; `level: true` does not lean; `run: true` in a steep gap runs along it, read from below to above (without it the text stands across the gap).
 - `follow: "slab"`: cut by the same lines and carried by the same parts, for a word on a slab; it makes no moves of its own but `ink`. `with: ["slab", 1]` rides whole on one part: give its `x`, `y`, `size` as they are before the host moves; from then on it takes every shift, turn and `s` of the host (a host at `s: 0.5` shows a rider of 120 as 60). `inside: true` seen only on that part. `cuts: { like: "box" }` the same lines, own moves.
 
 **Move**: `at`, `len` (10), `curve`, and what changes. Values are *places*, not steps: `along: 0` is home.
 - `along: [60, -60]` px along the cut for each part (right, or down); one number for all or with `part`. `apart: 190` width of all gaps, `apart: [190, 0]` of each; both sides give way, `hold: 0` keeps the first part still. `of: 1` means the second angle.
 - `part: 1` or `[0, 2]` with `along`, `dx`, `dy`, `s`, `rot`, `ink`. Without `part`: `x`, `y`, `s`, `rot` of the whole body, and `dx`, `dy` as a list (one each) or one number for all. `dx`, `dy`, `along` turn with a body that has `rot`; `x`, `y` do not. Change `ink` with `len: 1`, on a click: in between it is a muddy tone.
-- `step: 3` each part 3 frames later. `recoil: 5`. `sound: false` or a name.
+- `step: 3` each part 3 frames later. `recoil: 5`. `sound: false` or a name, heard at the beginning; `lands: "thud"` a sound at the end.
 - `do`: `"cut"` (`which: 0` one of several, `back: true`), `"hit"` (`part`, `by`), `"strain"` (`by`), `"turn"` (`to`, `step`), `"heal"` closes the hair without a move; joining closes it by itself.
 - **Curves**: `soft glide hand fall even cut click jam`.
 
