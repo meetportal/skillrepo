@@ -233,7 +233,7 @@ const compile = (film: Film, all: Map<string, Life[][]>, b: Board, act: Act, ind
   if (ratchet && !act.beats?.length) throw new Error(`${where}: ratchet needs beats, the frame of each click`);
   if (act.do === "turn" || act.do === "ratchet") {
     const law = act.by ?? 1, n = act.block ?? 1, beats = act.do === "ratchet" ? act.beats : undefined;
-    const way = beats ? { how: "ratchet" as const, beats, part: beats.map((_, k) => (act.do === "ratchet" && act.grow ? (2 * (k + 1)) / (beats.length * (beats.length + 1)) : 1 / beats.length)), tuck: act.tuck ?? 0, at: beats[0]!, len: beats[beats.length - 1]! - beats[0]! + 6 } : { how: "turn" as const };
+    const way = beats ? { how: "ratchet" as const, beats, part: beats.map((_, k) => (act.do === "ratchet" && act.grow ? (6 * (k + 1) ** 2) / (beats.length * (beats.length + 1) * (2 * beats.length + 1)) : 1 / beats.length)), tuck: act.tuck ?? 0, at: beats[0]!, len: beats[beats.length - 1]! - beats[0]! + 6 } : { how: "turn" as const };
     cells.forEach((cell, i) => {
       const by = typeof law === "function" ? law(...cell) : law;
       if (!Number.isInteger(by) || by === 0) throw new Error(`${where}: by must be a whole number of quarters, not ${by}`);
