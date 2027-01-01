@@ -5,6 +5,7 @@ const SKY = "#6EC1EC", WHITE = "#FFFDF8", BROWN = "#40200F", CORAL = "#FF6B4F";
 const look: Look = useLook({ ground: SKY, card: WHITE, ink: BROWN, back: WHITE, font: "bricolage", w: 520, h: 728, r: 42, track: -0.02, shadow: "#1A120E", line: "#99623F" });
 // frames, from the waveform
 const T = { sunset: 36, night: 43, full: 57, main: 58, cold: 66, sent: 93, dawn: 104, failed: 121, more: 153, invoice: 164, empty: 216, slump: 254, sweep: 283, tidy: 300, alag: 324, mails: 352, go: 384, ask: 410, only: 440, out: 477, agli: 491, reply: 540, reply2: 571, call: 589, kal: 619, close: 647, open: 661, free: 704, pay: 747, gone: 797, dot: 806, end: 840 };
+const EDGE = 5; // frames from the start of that turn to its edge
 const X = 540, BIG = 1.7, HORIZON = 1490, S = 1.36, PILE = 890, SMALL = 0.58, STEP = 338, TWO = 0.9, END = 1.76;
 const mails = ["e1", "e2", "e3", "e4", "e5", "e6", "e7"], pile = [...mails, "inv", "empty"], alag = ["a1", "a2", "a3"], drops = ["m1", "m2", "m3"];
 /** the pile leans a little more with every card */
@@ -18,7 +19,7 @@ export const film: Film = {
   cards: [
     // the sun is a round card; its other side is the answer
     { id: "sun", color: CORAL, w: 540, hh: 540, r: 270, x: X, y: 1060, z: -20, back: { word: "Kal\nsubah.", size: 138, color: CORAL, ink: BROWN } },
-    { id: "next", color: CORAL, w: 540, hh: 540, r: 270, x: X, y: 720, s: 0.74, z: -19, from: T.close + 14 },
+
     { id: "day", word: "Subah.", size: 136, wy: -210, back: { word: "Kal raat", size: 116, color: BROWN, ink: WHITE }, x: X, y: HORIZON, s: BIG, z: 0 },
     { id: "main", word: "Main\ndomain", size: 112, wy: -190, back: { word: "Agli subah.", size: 91 }, s: S, y: 2600, z: 20 },
     ...mails.map((id, i) => ({ id, word: "Cold email", size: 84, wy: -284, back: { word: "Delivery\nfailed.", size: 112, color: BROWN, ink: WHITE }, x: X, y: 1250, s: S, z: 10 - i, from: T.main + 14, read: i === 0 })),
@@ -35,7 +36,7 @@ export const film: Film = {
   ],
   moves: [
     // the first morning
-    { card: "sun", at: -5, len: 29, to: { y: 826 }, curve: "glide" },
+    { card: "sun", at: -5, len: 38, to: { y: 826 }, curve: "glide" },
     { card: "sun", at: T.sunset, len: 9, to: { y: 2300 }, curve: "fall" },
     { card: "sun", at: T.full + 14, len: 0, to: { y: 2600 } },
     // the card turns over and is the night
@@ -95,8 +96,10 @@ export const film: Film = {
     // the pack parts
     { card: "sun", at: T.close, len: 14, to: { x: X, y: 960, s: END, rot: 0, lv: 1, wy: -50 }, curve: "glide", hit: "slide", db: -22 },
     ...["r1", "r2"].map((card, i): Move => ({ card, at: T.close + 2, len: 10, to: { x: i ? 700 : 380, y: 1000, rot: 0, s: TWO }, curve: "glide" })),
-    { card: "next", at: T.open + 3, len: 20, to: { y: 400 }, curve: "soft" },
-    { card: "sun", at: T.open, len: 15, to: { y: -900 }, curve: "hand", hit: "slide", db: -18 },
+
+    // and turns back: there is only one sun
+    { card: "sun", at: T.open, len: 18, to: { turn: 360, s: 0.74, y: 400 }, curve: "glide", hit: "snap", db: -17 },
+    { card: "sun", at: T.open + EDGE, len: 0, to: { w: 540, hh: 540, r: 270 } },
     // one card, two sides: first the good news, then the better
     { card: "free", at: T.free - 15, len: 16, to: { y: 1571 }, curve: "slide", hit: "card", db: -16 },
     ...flip("free", { at: T.pay - 5, len: 13, lift: 0, db: -18 }),
@@ -104,7 +107,7 @@ export const film: Film = {
     { card: "free", at: T.pay + 2, len: 9, to: { y: 1571 }, curve: "soft" },
     { card: "free", at: T.gone, len: 12, to: { y: 2800 }, curve: "leave", hit: "slide", db: -25 },
     // the sun is the point
-    { card: "next", at: T.dot, len: 17, to: { x: X + dot.x, y: NY + dot.y - dot.w * 0.04, s: (dot.w * 1.08) / 540 }, curve: "glide", hit: "pluck", db: -16 },
+    { card: "sun", at: T.dot, len: 17, to: { x: X + dot.x, y: NY + dot.y - dot.w * 0.04, s: (dot.w * 1.08) / 540 }, curve: "glide", hit: "pluck", db: -16 },
   ],
   texts: [
     { say: "Client:", on: "inv", x: -205, y: -272, size: 88, at: 0, align: "l" },
@@ -112,10 +115,10 @@ export const film: Film = {
     { say: "Reply:", on: "r1", x: -205, y: -272, size: 88, at: 0, align: "l", read: false },
     { say: "Reply:", on: "r2", back: true, x: -205, y: -272, size: 88, at: 0, align: "l", read: false },
     { say: "Reply:", on: "r2", x: -205, y: -272, size: 88, at: 0, align: "l", read: false },
-    { say: NAME, x: X, y: NY, size: NS, at: T.close + 14, out: T.dot + 13, color: BROWN },
+    { say: NAME, x: X, y: NY, size: NS, at: T.close + 14, out: T.dot + 10, color: BROWN },
     // without its own point as soon as the sun covers it
-    { say: "Mailinfra", x: X - name.w / 2, y: NY, size: NS, at: T.dot + 13, color: BROWN, align: "l", read: false },
-    { say: "co", x: X + name.w / 2, y: NY, size: NS, at: T.dot + 13, color: BROWN, align: "r", read: false },
+    { say: "Mailinfra", x: X - name.w / 2, y: NY, size: NS, at: T.dot + 10, color: BROWN, align: "l", read: false },
+    { say: "co", x: X + name.w / 2, y: NY, size: NS, at: T.dot + 10, color: BROWN, align: "r", read: false },
   ],
   camera: [{ at: T.gone + 4, len: 32, v: [540, 890, 1.09], curve: "glide" }],
   rest_from: T.free + 60,

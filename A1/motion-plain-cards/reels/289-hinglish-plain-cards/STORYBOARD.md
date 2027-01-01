@@ -18,7 +18,7 @@ Ground sky blue, good cards white, bad news deep brown, the only coral thing is 
 | Agli subah. | The first picture again, the sun a little higher. |
 | Reply. Reply. Kab call karein? | Two cards come back. The second has an empty "Reply:" for a moment: again? No. |
 | (silence) | The sun goes down behind them, turns over and comes up as a card: "Kal subah." |
-| Yeh setup Mailinfra karta hai. | The answer grows and lifts away; the name lies on the table, the sun over it. |
+| Yeh setup Mailinfra karta hai. | The answer grows, turns over once more and is the sun again, over the name. |
 | Free mein start karo. Paise tab, jab kaam kare. | One card, two sides. |
 | (silence) | The card goes. The sun shrinks and is the point in Mailinfra.co. |
 
