@@ -1,28 +1,29 @@
 # Every text of the film, in the order of the cuts
 
-**cake** (0)
+**cherries** (0)
+
+Who ate
+the cherries?
+
+Ask the [guilty]
+little stones
+still lying there.
+Ask the blackbird,
+ask the chair.
+Ask the kitchen.
+It won't say where.
+
+**cake** (22)
 
 Plum cake for one
 
 Butter the tin. Stir in the plums, then the brandy, then a little more brandy. The cook looks [guilty] and says nothing. Bake until the kitchen smells of Sunday, and do not answer the door.
 
-**dog** (14)
+**dog** (25)
 
 Dear both, the house is fine and so are the tomatoes. The dog sleeps in your bed. He looks so [guilty] whenever I come in that I have started to knock. He has asked me to say that you need not hurry home.
 
-**cherries** (18)
-
-Who ate the cherries?
-Ask the stair,
-ask the cellar,
-ask the dark,
-ask the [guilty]
-little stones
-still lying there.
-Ask the blackbird.
-He was nowhere.
-
-**pool** (22)
+**pool** (28)
 
 House rules of the pool
 
@@ -34,11 +35,7 @@ Anyone found [guilty] of singing in the shower will be asked for a second verse.
 The deep end is deep.
 The lifeguard is asleep only in the legal sense.
 
-**mug** (26)
-
-To whoever took the blue mug: keep it. You have looked so [guilty] for so long that we bought another one. It is green. We are all very fond of the green one. We can wait.
-
-**mail** (30)
+**mail** (31)
 
 {one:One cold email}
 
@@ -55,7 +52,25 @@ domain}
 
 where everything else lives: the payslips, the birthday wishes, the letters to the bank.
 
+**domain2** (108)
+
+Same roof, same door, same name. It is [guilty] of the
+
+{main:main
+domain}
+
+where the invoices sleep, and the payslips, and the birthday wishes, all in one room with the door open.
+
 **list** (141)
+
+Everybody we ever met, in no order at all. Who would not look [guilty] with
+
+{list:the whole
+list}
+
+under one arm, and a stamp in the other hand?
+
+**names** (162)
 
 Ada, Bruno, Clara, Dov, Edith, Farid, Greta, Hugo, Ida, Jan, Karim, Lena, Milo,
 
@@ -67,7 +82,10 @@ Nora, Otto, Pia, Quentin, Rosa, Sam, Tilda, Uma, Viktor, Willa, Xenia, Yusuf, Zo
 
 **day** (190)
 
-Nine in the morning, all of it, no pause for breath. Whoever does that looks [guilty].
+Nine in the morning,
+all of it, no pause.
+Whoever does that
+feels [guilty].
 
 {day:In~one~day.}
 
@@ -107,7 +125,7 @@ By noon it was over, and so were we. Somebody made tea.
 
 {of:of being spam}
 
-**birthday** (295, 354)
+**birthday** (295)
 
 {s:Birthday wishes:}
 
@@ -115,7 +133,7 @@ By noon it was over, and so were we. Somebody made tea.
 
 Dear Ruth, all of us wish you a quiet year and a loud party. There is cake in the kitchen, and the large slice has your name on it, in an unsteady hand.
 
-**thanks** (307, 361)
+**thanks** (307)
 
 {s:Thank you note:}
 
@@ -123,7 +141,7 @@ Dear Ruth, all of us wish you a quiet year and a loud party. There is cake in th
 
 The flowers stand at the front desk, where the light is good, and strangers have started to say good morning to them.
 
-**lunch** (318, 368)
+**lunch** (318)
 
 {s:Lunch on Friday:}
 
@@ -131,7 +149,7 @@ The flowers stand at the front desk, where the light is good, and strangers have
 
 Soup or soup? The new place by the canal has both. Say yes by noon and I will keep you the chair at the window.
 
-**password** (328, 374)
+**password** (328)
 
 {s:New password:}
 
@@ -139,7 +157,7 @@ Soup or soup? The new place by the canal has both. Say yes by noon and I will ke
 
 You asked for a new password. Please choose one that your sister cannot guess. She has written to us.
 
-**payslip** (337, 380)
+**payslip** (337)
 
 {s:Your payslip:}
 
@@ -147,13 +165,61 @@ You asked for a new password. Please choose one that your sister cannot guess. S
 
 The holiday money is in it this time. We are sorry about last month, when it was in somebody else's.
 
-**sorry** (346, 385)
+**sorry** (346)
 
 {s:A real apology:}
 
 [guilty]
 
 You were right about the map, the weather and the second left. I was right about the sandwiches, but it hardly matters now.
+
+**away** (354)
+
+{s:Out of office:}
+
+[guilty]
+
+I am at the sea until the end of the month. If it is urgent, please ask the sea.
+
+**well** (361)
+
+{s:Get well soon:}
+
+[guilty]
+
+Everybody asks after you, even the printer, in its way. The plant is being watered by three people who do not know about each other.
+
+**umbrella** (368)
+
+{s:Lost umbrella:}
+
+[guilty]
+
+Black, large, a little bent from a windy week. It answers to no name, but it was a present.
+
+**welcome** (374)
+
+{s:Welcome, Nina:}
+
+[guilty]
+
+Your desk is the one with the good lamp. Do not let anybody tell you that it has always been theirs.
+
+**minutes** (380)
+
+{s:The minutes:}
+
+[guilty]
+
+We met, we agreed, and we agreed to meet. Biscuits were present throughout.
+
+**parcel** (385)
+
+{s:Your parcel:}
+
+[guilty]
+
+It is with your neighbour, who was very glad of the company.
 
 **invoice** (390)
 
@@ -223,7 +289,19 @@ The small print. Mailinfra sets up separate domains for your cold email, warms t
 **[mailinfra.co]**
 {pay:Pay only
 when it works.}
-If it does not work, you do not pay, and we are the ones who feel guilty. Nothing else is hidden down here. Hardly anybody reads this far, so thank you. And since it is only us now: the cherries were ours.
+If it does not work, you do not pay, and we are the ones who feel guilty. Nothing else is hidden down here. Hardly anybody reads this far, so thank you. And since it is only us now,
+{q:about~the~cherries:}~{ps:guilty}
+
+**end** (788)
+
+{free:Start free at}
+
+[mailinfra.co]
+
+{pay:Pay only
+when it works.}
+
+{q:about the cherries:} {ps:guilty}
 
 **verdict** (edit)
 
