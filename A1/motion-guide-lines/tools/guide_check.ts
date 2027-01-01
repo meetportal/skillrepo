@@ -5,7 +5,7 @@ import { CURVES, Film, groundAt, Item, KINDS, kindOf, live, matrixOf, onScreen, 
 
 const file = process.argv[2];
 if (!file) { console.error("usage: bun ../tools/guide_check.ts src/v4/reel<NN>/film.ts"); process.exit(1); }
-const film0 = (await import(path.resolve(file))).film as Film, fault: string[] = [], note: string[] = [];
+const film0 = (await import(path.resolve(file)).catch((e: Error) => { console.log(`FAULT ${e.message}`); process.exit(1); })).film as Film, fault: string[] = [], note: string[] = [];
 if (!film0) { console.error("FAULT the file has no `export const film`"); process.exit(1); }
 const stop = () => { console.log([...new Set(note)].map((q) => "NOTE " + q).concat([...new Set(fault)].map((q) => "FAULT " + q)).join("\n") || "clean"); process.exit(fault.length ? 1 : 0); };
 const near = (k: string, all: string[]) => { const s = all.map((a) => [a, [...a].filter((c) => k.includes(c)).length / Math.max(a.length, k.length)] as const).sort((a, b) => b[1] - a[1])[0]; return s && s[1] > 0.55 ? `, did you mean "${s[0]}"` : ""; };
