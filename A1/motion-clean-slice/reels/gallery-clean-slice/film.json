@@ -1,0 +1,253 @@
+{
+ "id": "gallery-clean-slice",
+ "frames": 560,
+ "rest_from": 480,
+ "grounds": [
+  [
+   "#E9E2D2",
+   0
+  ]
+ ],
+ "texts": [
+  {
+   "id": "steep",
+   "say": "MILK",
+   "in": 0,
+   "out": 7,
+   "size": 340,
+   "box": [
+    110,
+    655,
+    970,
+    900
+   ],
+   "set": true
+  },
+  {
+   "id": "steepgap",
+   "say": "open",
+   "in": 40,
+   "out": 80,
+   "size": 383,
+   "box": [
+    24,
+    699,
+    1056,
+    961
+   ],
+   "set": true
+  },
+  {
+   "id": "in1",
+   "say": "late",
+   "in": 46,
+   "out": 80,
+   "size": 111,
+   "box": [
+    438,
+    717,
+    636,
+    815
+   ],
+   "set": true
+  },
+  {
+   "id": "cells",
+   "say": "four",
+   "in": 80,
+   "out": 120,
+   "size": 450,
+   "box": [
+    65,
+    530,
+    1030,
+    1023
+   ],
+   "set": true
+  },
+  {
+   "id": "louvre",
+   "say": "blind",
+   "in": 120,
+   "out": 160,
+   "size": 392,
+   "box": [
+    110,
+    526,
+    970,
+    996
+   ],
+   "set": true
+  },
+  {
+   "id": "zig",
+   "say": "break",
+   "in": 160,
+   "out": 200,
+   "size": 324,
+   "box": [
+    66,
+    657,
+    1006,
+    913
+   ],
+   "set": true
+  },
+  {
+   "id": "ta",
+   "say": "north",
+   "in": 200,
+   "out": 202,
+   "size": 342,
+   "box": [
+    112,
+    637,
+    969,
+    903
+   ],
+   "set": true
+  },
+  {
+   "id": "tb",
+   "say": "south",
+   "in": 208,
+   "out": 240,
+   "size": 342,
+   "box": [
+    93,
+    451,
+    2259,
+    889
+   ],
+   "set": true
+  },
+  {
+   "id": "on",
+   "say": "bread",
+   "in": 320,
+   "out": 325,
+   "size": 329,
+   "box": [
+    81,
+    760,
+    999,
+    1046
+   ],
+   "set": true
+  },
+  {
+   "id": "ride",
+   "say": "rides on it",
+   "in": 320,
+   "out": 360,
+   "size": 83,
+   "box": [
+    432,
+    1180,
+    805,
+    1241
+   ],
+   "set": true
+  },
+  {
+   "id": "inside",
+   "say": "only here",
+   "in": 360,
+   "out": 400,
+   "size": 236,
+   "box": [
+    43,
+    237,
+    1037,
+    444
+   ],
+   "set": true
+  },
+  {
+   "id": "lvl",
+   "say": "level line",
+   "in": 363,
+   "out": 400,
+   "size": 125,
+   "box": [
+    295,
+    909,
+    785,
+    1000
+   ],
+   "set": true
+  },
+  {
+   "id": "turnA",
+   "say": "raw",
+   "in": 400,
+   "out": 407,
+   "size": 381,
+   "box": [
+    220,
+    701,
+    860,
+    904
+   ],
+   "set": true
+  },
+  {
+   "id": "turnB",
+   "say": "done",
+   "in": 430,
+   "out": 440,
+   "size": 381,
+   "box": [
+    111,
+    626,
+    969,
+    904
+   ],
+   "set": true
+  },
+  {
+   "id": "jam",
+   "say": "stuck",
+   "in": 454,
+   "out": 480,
+   "size": 329,
+   "box": [
+    96,
+    652,
+    922,
+    913
+   ],
+   "set": true
+  },
+  {
+   "id": "blade",
+   "say": "swift",
+   "in": 480,
+   "out": 520,
+   "size": 367,
+   "box": [
+    111,
+    636,
+    969,
+    904
+   ],
+   "set": true
+  },
+  {
+   "id": "cam",
+   "say": "two lines of type",
+   "in": 520,
+   "out": 560,
+   "size": 240,
+   "box": [
+    98,
+    636,
+    1082,
+    1210
+   ],
+   "set": true
+  }
+ ],
+ "bed": [],
+ "sounds": []
+}
