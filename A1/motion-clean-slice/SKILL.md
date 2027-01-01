@@ -44,8 +44,8 @@ Examples: `reels/284-english-clean-slice` (suspects are cut open and are clean; 
 - Lower strip and upper strip set off 2 to 4 frames apart (`step`), never more than 6, or it looks like a loading bar. The exception is a deliberate wait: half a word stands 15 to 30 frames until the other half comes.
 - Slow opening (something grows with care): 34 to 45, `glide`.
 - First frame: a broken word already moving together, or a whole one with the blade in it (`at: 1`). Last second: a click, or a picture that comes true by a hand's width.
-- A broken name as the end: out of line by 0.1 to 0.15 of its size, not more, and whole for at least 45 frames.
-- **Ten seconds** hold one word that is cut, one that answers, and the name: about six words.
+- A broken name as the end: out of line by 0.1 to 0.15 of its size, not more, then whole for at least 45 frames under a slow camera. A click in the very last 20 frames is for a picture that could be read all the time (starter).
+- **Ten seconds** hold one word that is cut, one that answers, and the name: about six words. The last new word comes 100 frames before the end at the latest (`rest_from: 200` of 300), and `flow_check` is run with `--scene`.
 
 ## From a line of copy to a picture
 
@@ -174,19 +174,19 @@ World pixels, y down; the first picture is 0 to 1080 by 0 to 1920. The list is t
 
 **Body**: `id`, and `word` (with `\n` for lines, `lead` 1.45) or `form`. `x` middle (540), `y` base line of a word (900), middle of a form (960). `align` "l" "r" puts that edge on `x`. `size`, `track` (-0.02), `pairs: { "rd": -0.01 }`, `face`, `ink` ("ink" "signal" "ground" or "#RRGGBB"), `inks: ["ink", "signal"]` one a part, `tints: { ".": "signal" }` single signs, `rot`, `s`. `in`, `out` frames (hard; let it arrive by `start` or behind something). `set: true` a picture that need not be read, `tease: true` broken for less than a second on purpose, `last` frame of its last spoken word.
 - `cuts: [{ at, angle }]`: `at` 0 top of the capitals, 1 base line; steep cuts 0 left, 1 right. `strips(n, from, to)` makes even ones. `{ after: "or" }` between letters. Parts count from 0, from the top or left. With a second angle the cells count row by row: with one level and one upright cut 0 and 1 are the upper ones.
-- `start: { along: [-1300, 1300], apart: 40 }`: cut and out of place from its first frame.
+- `start: { along: [-1300, 1300], apart: 40 }`: cut and out of place from its first frame. It takes `along apart hold dx dy`, nothing else; where the whole body begins is its own `x`, `y`.
 - `gap: ["box", 0]`: lies in that cut, seen only as far as it is open; `x`, `y` are px from its middle, along and up or down; `level: true` does not lean.
-- `follow: "slab"`: cut by the same lines and carried by the same parts, for a word on a slab; it makes no moves of its own but `ink`. `with: ["slab", 1]` rides whole on one part; `inside: true` seen only on it. `cuts: { like: "box" }` the same lines, own moves.
+- `follow: "slab"`: cut by the same lines and carried by the same parts, for a word on a slab; it makes no moves of its own but `ink`. `with: ["slab", 1]` rides whole on one part: give its `x`, `y`, `size` as they are before the host moves; from then on it takes every shift, turn and `s` of the host (a host at `s: 0.5` shows a rider of 120 as 60). `inside: true` seen only on that part. `cuts: { like: "box" }` the same lines, own moves.
 
 **Move**: `at`, `len` (10), `curve`, and what changes. Values are *places*, not steps: `along: 0` is home.
 - `along: [60, -60]` px along the cut for each part (right, or down); one number for all or with `part`. `apart: 190` width of all gaps, `apart: [190, 0]` of each; both sides give way, `hold: 0` keeps the first part still. `of: 1` means the second angle.
-- `part: 1` or `[0, 2]` with `along`, `dx`, `dy`, `s`, `rot`, `ink`. Without `part`: `x`, `y`, `s`, `rot` of the whole body, and `dx`, `dy` as lists.
+- `part: 1` or `[0, 2]` with `along`, `dx`, `dy`, `s`, `rot`, `ink`. Without `part`: `x`, `y`, `s`, `rot` of the whole body, and `dx`, `dy` as a list (one each) or one number for all. `dx`, `dy`, `along` turn with a body that has `rot`; `x`, `y` do not. Change `ink` with `len: 1`, on a click: in between it is a muddy tone.
 - `step: 3` each part 3 frames later. `recoil: 5`. `sound: false` or a name.
 - `do`: `"cut"` (`which: 0` one of several, `back: true`), `"hit"` (`part`, `by`), `"strain"` (`by`), `"turn"` (`to`, `step`), `"heal"` closes the hair without a move; joining closes it by itself.
 - **Curves**: `soft glide hand fall even cut click jam`.
 
 **camera**: `v: [x, y, zoom, angle]`, world point in the middle; the angle given is brought level, so `-12` lays a cut of -12 flat.
-**Forms**: `rect(w, h)` `bar(w, h)` `frame()` the whole picture, larger than the screen `disc(r)` `ring(r, w)` `pill(w, h)` `poly([0, 0], [400, 0], [200, 380])` `row(rect(90, 220), 6, 50)`; a cut counts `at` from their own height.
+**Forms**: `rect(w, h)` `bar(w, h)` `frame()` the whole picture, larger than the screen `disc(r)` `ring(r, w)` `pill(w, h)` `poly([0, 0], [400, 0], [200, 380])` `row(rect(90, 220), 6, 50)`; a cut counts `at` from their own height. `poly` takes corners only and is centred on its box; a round form of your own is 30 corners or more. One form in two colours: `{ form: disc(300), cuts: [{ at: 0.5 }], inks: ["ink", "signal"] }`.
 **Trade**: `const t = trade({ at: 60, n: 2, len: 12, step: 3 })`, then `{ id: "a", ..., cuts: [{}], ...t.out }` and `{ id: "b", ..., cuts: [{}], ...t.in }` with the same `size`, `y` and cuts. Body a has its own moves too: `moves: [..., ...t.out.moves!]` after the spread.
 Others: `fit("word", 900, "franklin")`, `widthOf("word", 300)`, `gapAt(film, "box", 0, f)` middle and width of a gap, `stateOf(film, "box", f)`, `<SliceFilm film={film} f={f}>` with children above it in screen px.
 
@@ -198,6 +198,7 @@ Others: `fit("word", 900, "franklin")`, `widthOf("word", 300)`, `gapAt(film, "bo
 - **A gap in a `frame()` goes on for ever**: when the camera leaves along the cut, the band is still there. Close it on the way, and let the next cut lie on the same line.
 - **Lines in a growing gap run into each other**: a new line starts half its size *behind* the lower edge (`y` = half the old gap + 0.6 size) and moves up with the others, same `at` and `len`.
 - **Looks like a fault of the render**: an offset of under 0.05 of the size, or a broken word with no blade before it. Cut first, or offset more.
+- **The opened word runs into its label**: each side gives way by half of `apart`. Keep the label half of `apart` plus 50 px above the capitals, or let it ride: `with: ["copy", 0]`.
 - **Word and label start at the same moment**: the label first, 6 to 10 frames.
 - **Three cuts that open the same way** are a list, not a film: open, shove, divide.
 - Steep cuts through letters leave strokes without a name; use them between letters or for short capitals.
