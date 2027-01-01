@@ -10,11 +10,11 @@ export type Live<T> = T | ((v: Vars, f: number) => T);
 export type Tone = "line" | "ink" | "solid" | "accent" | "ground" | (string & {});
 export type Key = { at: number; len?: number; curve?: Curve };
 export type Move = Key & { x?: number; y?: number; rot?: number; s?: number };
-export type Way = Key & { path?: P[]; arc?: [x: number, y: number, r: number, from: number, to: number] };
+export type Way = Key & { path?: P[]; arc?: [x: number, y: number, r: number, from: number, to: number]; arrive?: boolean };
 type Common = { id: string; at?: number; len?: number; curve?: Curve; out?: { at: number; len?: number; how?: string }; move?: Move[]; along?: Way | Way[]; pivot?: P; with?: string; tone?: Tone; weight?: number; set?: boolean };
 export type Item = Common & {
   line?: Live<Line>; over?: number; grow?: "start" | "mid" | "end"; trim?: Key & { over?: number };
-  circle?: Live<Circle>; start?: number; compass?: boolean; turn?: "left" | "right";
+  circle?: Live<Circle>; start?: number; compass?: boolean | "swing"; turn?: "left" | "right";
   arc?: Live<[number, number, number, number, number]>;
   path?: Live<Shape>;
   point?: Live<P>; size?: number;
@@ -61,7 +61,7 @@ export const matrixOf = (film: Film, i: Item, f: number, deep = 0): Mat => {
   if (i.move?.length || i.along) {
     let x = 0, y = 0, rot = 0, s = 1;
     for (const k of i.move ?? []) { if (f < k.at) continue; const t = ease(k.curve, "glide", f, k.at, k.len ?? 22); if (k.x !== undefined) x = mix(x, k.x, t); if (k.y !== undefined) y = mix(y, k.y, t); if (k.rot !== undefined) rot = mix(rot, k.rot, t); if (k.s !== undefined) s = mix(s, k.s, t); }
-    for (const w of [i.along ?? []].flat()) { if (f < w.at) continue; const a = wayAt(w, 0), b = wayAt(w, ease(w.curve, "even", f, w.at, w.len ?? 30)); x += b[0] - a[0]; y += b[1] - a[1]; }
+    for (const w of [i.along ?? []].flat()) { if (w.arrive) { const e = wayAt(w, 1), b = wayAt(w, f < w.at ? 0 : ease(w.curve, "even", f, w.at, w.len ?? 30)); x += b[0] - e[0]; y += b[1] - e[1]; continue; } if (f < w.at) continue; const a = wayAt(w, 0), b = wayAt(w, ease(w.curve, "even", f, w.at, w.len ?? 30)); x += b[0] - a[0]; y += b[1] - a[1]; }
     const [px, py] = pivotOf(film, i, f), c = Math.cos((rot * Math.PI) / 180) * s, n = Math.sin((rot * Math.PI) / 180) * s;
     m = [c, n, -n, c, px + x - c * px + n * py, py + y - n * px - c * py];
   }
@@ -92,6 +92,9 @@ export const lineAt = (i: Item, l: Line, t: number, gone: number, f: number): Li
 /** Angles of a round guide as it stands. */
 export const arcAt = (i: Item, from: number, to: number, t: number, gone: number): [number, number] => { const s = mix(from, to, t); return [mix(from, s, gone), s]; };
 export const roundOf = (i: Item, v: Vars, f: number): [number, number, number, number, number] => { if (i.arc) return live(i.arc, v, f); const [x, y, r] = live(i.circle!, v, f), a = i.start ?? -90; return [x, y, r, a, a + (i.turn === "left" ? -360 : 360)]; };
+
+/** A text given in pixels of the picture, put where a camera shows it so: inPicture([540, 900, 1.5], { id: "t", say: "Here.", x: 84, y: 400, size: 120, at: 10 }). */
+export const inPicture = ([cx, cy, z]: [number, number, number], i: Item): Item => ({ ...i, x: cx + ((i.x ?? 540) - 540) / z, y: cy + ((i.y ?? 800) - 960) / z, size: (i.size ?? 96) / z });
 
 const types = new Map<string, Type>();
 export const typeOf = (film: Film, i: Item): { lines: { t: Type; x: number; y: number }[]; size: number } => {

@@ -5,7 +5,7 @@
 - Sizes: normal 4.0 MB, Drive copy 3.7 MB. File measured at -14.4 LUFS, peak -1.9 dB.
 - Critics, each one fresh, pictures and sheets only: 7.6, 7.9, 8.1 (drafts), 8.3, 8.3, 8.1 (earlier finished versions), and 8.3 for exactly the delivered file. The aim of 8.5 was not reached; seven rounds, three more than planned.
 
-Checks: no flashes, no frame that differs between two renders, no digits, spelling, reading zone, words on their voice within two frames (taken from the waveform), the send and the arrival frame by frame, the film at 270 px width: hairlines hold.
+Checks: no flashes, no frame that differs between two renders, no digits, spelling, reading zone, words on their voice within four frames (taken from the waveform), the send and the arrival frame by frame, the film at 270 px width: hairlines hold.
 
 Weak:
 - The ring passes over the letter in the same blue when it comes back: for a few frames the two are one blot.

@@ -58,7 +58,7 @@ const Guide: FC<{ film: Film; s: Seen; f: number }> = ({ film, s: { i, t, gone, 
   if (kind === "circle" || kind === "arc") {
     const [x, y, r, from, to] = roundOf(i, v, f), [a, b] = arcAt(i, from, to, t, gone), e = polar(x, y, r, b), hold = clamp((f - (i.at ?? 0) - (i.len ?? 16)) / 8), c = 9 / k;
     return <>{Math.abs(b - a) >= 359.95 ? <circle cx={x} cy={y} r={r} fill="none" stroke={stroke} strokeWidth={w} /> : Math.abs(b - a) > 0.05 ? <path d={many(arcPoints(x, y, r, a, b))} fill="none" stroke={stroke} strokeWidth={w} /> : null}
-      {i.compass && gone === 0 ? <>{hold < 1 ? line([mix(x, e[0], hold * hold), mix(y, e[1], hold * hold)], e) : null}{line([x - c, y], [x + c, y], "c1")}{line([x, y - c], [x, y + c], "c2")}</> : null}</>;
+      {i.compass && gone === 0 ? <>{hold < 1 ? line([mix(x, e[0], hold * hold), mix(y, e[1], hold * hold)], e) : null}{i.compass === "swing" && hold >= 1 ? null : <>{line([x - c, y], [x + c, y], "c1")}{line([x, y - c], [x, y + c], "c2")}</>}</> : null}</>;
   }
   if (kind === "path") return <path d={dOf(live(i.path!, v, f))} fill="none" stroke={stroke} strokeWidth={w} pathLength={1} strokeDasharray={t >= 1 && gone === 0 ? undefined : `${Math.max(0, t - gone)} 1.01`} strokeDashoffset={-gone} />;
   if (kind === "point") { const [x, y] = live(i.point!, v, f); return <circle cx={x} cy={y} r={((i.size ?? 9) / k) * t * (1 - gone)} fill={stroke} />; }
