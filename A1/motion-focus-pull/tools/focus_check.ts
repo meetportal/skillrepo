@@ -121,6 +121,10 @@ film.focus.slice(1).forEach((k) => { const a = lens[Math.max(0, k.at - 1)]!, e =
 console.log("what is sharp, and when (this is the film as a reader gets it)");
 for (const t of forms) console.log(`  ${String(t.in).padStart(4)} to ${String(t.out).padStart(4)}  form "${t.id}"`);
 for (const t of texts) console.log(`  ${String(t.in).padStart(4)} to ${String(t.out).padStart(4)}  ${t.say}${t.set ? "  (again, or not to be read)" : ""}   ${Math.round(t.size)} px, ${where(t.box)}`);
+// close to the lens: the frames for the sound "by"
+const pass: string[] = [];
+for (const t of film.things) for (let f = 1, last = -99; f < film.frames; f++) { const a = all[f - 1]!.get(t.id)?.d, b = all[f]!.get(t.id)?.d, at = a !== undefined && a < 0.6 && b === undefined && f > (t.in ?? 0) && f < (t.out ?? film.frames) ? f - 1 : a === undefined && b !== undefined && b < 0.6 && f > (t.in ?? 0) + 1 ? f : a !== undefined && b !== undefined && (a - 0.35) * (b - 0.35) < 0 ? f : -1; if (at >= 0 && at - last > 12) { pass.push(`${t.id} ${at}`); last = at; } }
+if (pass.length) console.log("close past the lens (frame for the sound \"by\"): " + pass.join(", "));
 const grounds = film.look.ground.map((g) => [g[1], g[0]]), dir = path.resolve(import.meta.dir, "../reels", film.id);
 mkdirSync(dir, { recursive: true });
 writeFileSync(path.join(dir, "film.json"), JSON.stringify({ id: film.id, frames: film.frames, rest_from: film.rest_from ?? texts.filter((t) => !t.set).at(-1)?.in ?? 0, fx_db: film.fx_db, bed_db: film.bed_db, texts, grounds, bed: film.bed ?? [], sounds: film.sounds ?? [] }, null, 1));
