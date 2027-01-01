@@ -1,0 +1,18 @@
+{"voice": "Brian", "lead": 0.12, "tempo": 1.07, "lines": [
+ ["75-english-evidence-board", 2.05, 4.9, 0.3],
+ ["75-english-evidence-board", 5.44, 6.44, 0.1],
+ ["75-english-evidence-board", 6.85, 7.5, 0.22],
+ ["75-english-evidence-board", 7.9, 9.03, 0.34],
+ ["75-english-evidence-board", 12.16, 12.86, 0.2],
+ ["75-english-evidence-board", 13.25, 13.86, 0.34],
+ ["75-english-evidence-board", 16.27, 18.11, 0.16],
+ ["75-english-evidence-board", 18.66, 19.59, 0.2],
+ ["75-english-evidence-board", 19.95, 22.62, 0.12],
+ ["75-english-evidence-board", 22.91, 23.43, 0.55],
+ ["75-english-evidence-board", 27.68, 28.69, 0.42],
+ ["75-english-evidence-board", 29.22, 31.3, 0.12],
+ ["75-english-evidence-board", 31.44, 32.48, 0.34],
+ ["75-english-evidence-board", 32.96, 33.8, 0.4],
+ ["75-english-evidence-board", 34.14, 34.9, 0.4],
+ ["75-english-evidence-board", 35.49, 37.28, 0.18],
+ ["221-english-gps-reroute", 25.8, 27.5, 1.4]]}
