@@ -40,7 +40,7 @@ Example: `reels/304-english-plain-list` (the row that jumps to first place in Pl
 
 - **One event at a time, and a row must have been read before something happens to it**: 3 frames and 3 a word at the least. The rest after it is the joke.
 - Add 12, tick 9, strike 8, reorder 22 to 26 (`10 + 3` a passed row is the minimum, the check insists), poster 16 to 20, flood 18 to 20, place 14 to 22.
-- **Who passes whom**: the mover lies in front with a hair of ground round it and swings out to the right (`swing` 0.34 of its size); each other row makes way when the mover reaches it, never all at once. Move one row at a time.
+- **Who passes whom**: the mover lies in front on a plate of ground, so letters never mix, and swings out to the right (`swing` 0.34 of its size); each other row makes way when the mover reaches it, never all at once. Move one row at a time.
 - A new row **pushes** those below it with a little weight (`knock`). Say "one place down" by that and not by a move.
 - Rows ticked `every: 0` are one act; `every: 12` is a count; ticks spaced with the voice are work.
 - Nothing wobbles. Only `refuse` shakes, once.

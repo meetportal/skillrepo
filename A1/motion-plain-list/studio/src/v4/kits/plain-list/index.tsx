@@ -55,8 +55,10 @@ const RowView: FC<{ sc: Scene; r: Row; f: number; p: Palette; id: string }> = ({
     return <g key={n}><clipPath id={c}><rect x={b.x - 20} y={b.y - b.s} width={1100} height={1.3 * b.s} /></clipPath><g clipPath={`url(#${c})`}>{a.words.map((w, i) => <path key={i} d={w.d} transform={`translate(${b.x + w.x * b.s} ${b.y + dy}) scale(${b.s / 1000})`} fill={color} />)}</g></g>;
   });
   const turn = [q.tilt ? `rotate(${q.tilt} ${q.markX} ${q.markY})` : "", q.open < 0.999 ? `translate(0 ${q.y}) scale(1 ${q.open}) translate(0 ${-q.y})` : ""].join(" ").trim();
+  // a mover covers what it passes: the other row goes under it and comes out again, letters never mix
+  const end = Math.max(q.x, ...q.words.map((w) => w.x + w.run.word.x1 * w.size)), plate = r.plate.some(([a, b]) => f >= a && f < b) ? <rect x={q.markX - 0.42 * q.size} y={q.y - 0.84 * q.size} width={end - q.markX + 0.62 * q.size} height={1.1 * q.size} fill={p.ground} /> : null;
   return <g transform={turn || undefined}>
-    {clips}{q.markOn > 0.01 ? <Mark sc={sc} r={r} f={f} x={q.markX} y={q.markY} size={q.size * q.markOn} color={color} tick={tint(p.dim, name(sc.film.look.tick), q.lit * 0.75 + 0.25)} /> : null}{words}{lines}{asides}
+    {plate}{clips}{q.markOn > 0.01 ? <Mark sc={sc} r={r} f={f} x={q.markX} y={q.markY} size={q.size * q.markOn} color={color} tick={tint(p.dim, name(sc.film.look.tick), q.lit * 0.75 + 0.25)} /> : null}{words}{lines}{asides}
   </g>;
 };
 const Pointer: FC<{ sc: Scene; f: number; p: Palette }> = ({ sc, f, p }) => {

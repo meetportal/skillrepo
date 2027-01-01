@@ -5,7 +5,7 @@ import { faceOf, line, type Style, type Word } from "./type";
 export type MarkKind = "ring" | "box" | "dash" | "bar" | "dot" | "none";
 export type Look = { ground: string; ink: string; dim: string; accent: string; font: string; wght?: number; track?: number; mark?: MarkKind; hang?: number; /** colour of the line through a row: "accent" (default), "ink" or "#rrggbb" */ strike?: string; /** colour of ticks */ tick?: string; /** thickness of marks, in parts of the size */ pen?: number };
 export type ListData = { id: string; x: number; y: number; size: number; lead?: number; /** lies in front of all other lists, with a hair of ground round its words */ front?: boolean; rows: string[] };
-export type RowData = { id: string; say: string; mark?: MarkKind; size?: number; indent?: number; tint?: string; wght?: number; /** the row as several lines; together they spell `say` */ lines?: string[] };
+export type RowData = { id: string; say: string; mark?: MarkKind; size?: number; indent?: number; tint?: string; wght?: number; /** nobody has to read it: one of a crowd */ set?: boolean; /** the row as several lines; together they spell `say` */ lines?: string[] };
 export type Snd = { s: string; note?: string; db?: number; len?: number; to?: string; pan?: number };
 type Base = { at: number; len?: number; every?: number; curve?: Curve; /** sound of this event; false: silent */ snd?: Snd | false };
 type Spot = { first?: boolean; last?: boolean; before?: string; after?: string };
@@ -49,7 +49,7 @@ export type Row = {
   id: string; data: RowData; list: string | null; words: WordRun[]; says: { at: number; say: string }[];
   x: Track; y: Track; push: Track; size: Track; lit: Track; open: Track; tilt: Track; markOn: Track; side: { at: number; len: number; by: number }[];
   ticks: Stroke[]; strikes: { on: number; len: number; off: number; offLen: number }[]; marks: { kind: MarkKind; at: number; off: number }[]; tints: Flip[];
-  front: [number, number][]; seen: number; gone: number; poster: boolean; gap: number; indent: number; folded: string | null; ratio: number;
+  front: [number, number][]; plate: [number, number][]; seen: number; gone: number; poster: boolean; gap: number; indent: number; folded: string | null; ratio: number;
   aside: { words: Word[]; say: string; roll: Track; in: number; out: number; under: boolean; size: number; set?: boolean }[]; wrapAt: number[]; kept: boolean;
 };
 type ListRun = { id: string; x: number; y: number; size: number; lead: number; order: string[]; base: number };
@@ -82,14 +82,16 @@ export const build = (film: Film): Scene => {
   const spell = (r: RowData, say: string, at: number): WordRun[] => (say ? line(say, styleIn(r)) : []).map((w) => ({ word: w, x: new Track(w.x), y: new Track(0), roll: new Track(0), in: at, out: FAR, outLen: 8 }));
   /** break a row into lines (null: as its data says) */
   const lay = (r: Row, lines: string[] | null, at: number, len: number, curve: Curve) => {
-    const live = r.words.filter((w) => w.out === FAR), say = r.says[r.says.length - 1]!.say, own = r.data.lines, parts = lines ?? (own && own.join(" ") === say ? own : [say]);
-    if (parts.join(" ") !== say) throw new Error(`event at ${at}: lines ${JSON.stringify(parts)} do not spell the row "${r.id}", which says "${say}"`);
-    let n = 0; r.wrapAt = [];
-    parts.forEach((t, k) => { if (k) r.wrapAt.push(n); for (const w of line(t, styleIn(r.data))) { const q = live[n++]!; if (at <= -FAR) { q.x = new Track(w.x); q.y = new Track(k * LINE); } else { q.x.to(w.x, at, len, curve); q.y.to(k * LINE, at, len, curve); } } });
+    const bare = (q: string) => q.replace(/[ |]/g, ""), live = r.words.filter((w) => w.out === FAR), say = r.says[r.says.length - 1]!.say, own = r.data.lines, parts = lines ?? (own && bare(own.join("")) === bare(say) ? own : [say]);
+    if (bare(parts.join("")) !== bare(say)) throw new Error(`event at ${at}: lines ${JSON.stringify(parts)} do not spell the row "${r.id}", which says "${say}"`);
+    let n = 0; const fewer = parts.length - 1 < r.wrapAt.length; r.wrapAt = [];
+    // a word that changes its line goes round the others: back into one line first sideways, then up; into more lines first down, then sideways
+    const [xa, xl, ya, yl] = fewer ? [0, 0.62, 0.3, 0.7] : [0.3, 0.7, 0, 0.62];
+    parts.forEach((t, k) => { if (k) r.wrapAt.push(n); for (const w of line(t, styleIn(r.data))) { const q = live[n++]!; if (at <= -FAR) { q.x = new Track(w.x); q.y = new Track(k * LINE); } else { q.x.to(w.x, at + len * xa, len * xl, curve); q.y.to(k * LINE, at + len * ya, len * yl, curve); } } });
   };
   for (const d of film.rows) {
     if (rows.has(d.id)) throw new Error(`two rows are called "${d.id}"`);
-    rows.set(d.id, { id: d.id, data: d, list: null, words: spell(d, d.say, -FAR), says: [{ at: -FAR, say: d.say }], x: new Track(0), y: new Track(0), push: new Track(0), size: new Track(0), lit: new Track(1), open: new Track(1), tilt: new Track(0), markOn: new Track(1), side: [], ticks: [], strikes: [], marks: [{ kind: d.mark ?? L.mark ?? "ring", at: -FAR, off: FAR }], tints: d.tint ? [{ at: -FAR, len: 0, from: "ink", to: d.tint }] : [], front: [], seen: FAR, gone: FAR, poster: false, gap: 0, indent: d.indent ?? 0, folded: null, ratio: 1, aside: [], wrapAt: [], kept: false });
+    rows.set(d.id, { id: d.id, data: d, list: null, words: spell(d, d.say, -FAR), says: [{ at: -FAR, say: d.say }], x: new Track(0), y: new Track(0), push: new Track(0), size: new Track(0), lit: new Track(1), open: new Track(1), tilt: new Track(0), markOn: new Track(1), side: [], ticks: [], strikes: [], marks: [{ kind: d.mark ?? L.mark ?? "ring", at: -FAR, off: FAR }], tints: d.tint ? [{ at: -FAR, len: 0, from: "ink", to: d.tint }] : [], front: [], plate: [], seen: FAR, gone: FAR, poster: false, gap: 0, indent: d.indent ?? 0, folded: null, ratio: 1, aside: [], wrapAt: [], kept: false });
     if (d.lines) lay(rows.get(d.id)!, d.lines, -FAR, 0, "cut");
   }
   const need = (id: string, at: number) => { const r = rows.get(id); if (!r) throw new Error(`event at ${at}: no row is called "${id}"; there are: ${[...rows.keys()].join(", ")}`); return r; };
@@ -144,7 +146,7 @@ export const build = (film: Film): Scene => {
         let n = 0;
         settle(l, at, 12, "knock", (o) => { const i = l.order.indexOf(o); return i > spot ? { at: at + Math.min(6, n++ * 2), len: 13, curve: e.curve ?? "knock" } : null; });
         if (from === "line") q.words.forEach((w, j) => { const a = "add" in e && e.beats ? e.beats[j] ?? at : at + j * 2; w.roll = new Track(1); w.in = a; w.roll.to(0, a, len, "soft"); });
-        else if (from !== "cut") { const far = from === "below" ? 1920 - s.y + s.size : from === "above" ? -s.y - s.size * 0.4 : 0, side = from === "right" ? 1080 - s.x + s.size : from === "left" ? -1180 : 0, L2 = e.len ?? 16; if (far) { q.push = new Track(far); q.push.to(0, at, L2, "glide"); } if (side) { q.x = new Track(s.x + side); q.x.to(s.x, at, L2, "glide"); } q.marks[0]!.at = -FAR; }
+        else if (from === "cut") q.marks[0]!.at = -FAR; else { const far = from === "below" ? 1920 - s.y + s.size : from === "above" ? -s.y - s.size * 0.4 : 0, side = from === "right" ? 1080 - s.x + s.size : from === "left" ? -1180 : 0, L2 = e.len ?? 16; if (far) { q.push = new Track(far); q.push.to(0, at, L2, "glide"); } if (side) { q.x = new Track(s.x + side); q.x.to(s.x, at, L2, "glide"); } q.marks[0]!.at = -FAR; }
         spans.push({ f: at, end: at + (from === "line" ? len + q.words.length * 2 : 16), what: verb, row: id });
         tell(from === "line" ? at + 2 : from === "cut" ? at : at + 11, `add ${id}`, e, { s: l.order.length - 1 > spot ? "land" : "key", note: "D3", db: l.order.length - 1 > spot ? -23 : -27 });
       });
@@ -166,8 +168,8 @@ export const build = (film: Film): Scene => {
       const y0 = r.y.last; l.order.splice(spot, 0, r.id);
       const s = slots(l), y1 = s.get(r.id)!.y, curve = e.curve ?? "glide";
       const reach = (y: number) => { for (let t = 0; t <= len; t++) { const now = y0 + (y1 - y0) * CURVES[curve](t / len); if (y1 > y0 ? now >= y : now <= y) return t; } return len; };
-      settle(l, e.at, len, curve, (id) => { if (id === r.id) return null; const q = rows.get(id)!, a = q.y.last, b = s.get(id)!.y; if (Math.abs(a - b) < 1) return null; const t = reach(a + (y1 > y0 ? -1 : 1) * Math.abs(a - b) * 0.62); tell(e.at + t + 2, `make way ${id}`, e, { s: "click", db: -31 }); return { at: e.at + t, len: 10, curve: "soft" }; });
-      r.side.push({ at: e.at, len, by: e.swing ?? 0.34 }); r.front.push([e.at, e.at + len + 2]);
+      settle(l, e.at, len, curve, (id) => { if (id === r.id) return null; const q = rows.get(id)!, a = q.y.last, b = s.get(id)!.y; if (Math.abs(a - b) < 1) return null; const t = reach(a + (y1 > y0 ? -1 : 1) * Math.abs(a - b) * 0.72); tell(e.at + t + 2, `make way ${id}`, e, { s: "click", db: -31 }); return { at: e.at + t, len: 8, curve: "soft" }; });
+      r.side.push({ at: e.at, len, by: e.swing ?? 0.34 }); r.front.push([e.at, e.at + len + 2]); r.plate.push([e.at, e.at + len + 2]);
       spans.push({ f: e.at, end: e.at + len, what: verb, row: r.id }); tell(e.at + len * 0.72, `move ${r.id}`, e, { s: "tom", note: "D3", db: -22 });
     }
     else if ("gap" in e) { const r = here(e.gap, e.at); r.gap = e.by; settle(lists.get(r.list!)!, e.at, len, e.curve ?? "glide"); spans.push({ f: e.at, end: e.at + len, what: verb, row: r.id }); tell(e.at + len * 0.6, `gap ${r.id}`, e, { s: "land", note: "D3", db: -25 }); }
@@ -187,11 +189,12 @@ export const build = (film: Film): Scene => {
       const r = here(e.rename, e.at), live = r.words.filter(alive), old = live.map((w) => w.word.text), next = line(e.say, styleIn(r.data)), neu = next.map((w) => w.text);
       let a = 0; while (a < old.length && a < neu.length && old[a] === neu[a]) a++;
       let b = 0; while (b < old.length - a && b < neu.length - a && old[old.length - 1 - b] === neu[neu.length - 1 - b]) b++;
-      live.forEach((w, i) => { if (i < a) w.x.to(next[i]!.x, e.at, len, "soft"); else if (i >= old.length - b) w.x.to(next[neu.length - (old.length - i)]!.x, e.at, len, "soft"); else { w.out = e.at; w.outLen = Math.max(6, len - 4); } });
+      const lays = e.lines || r.wrapAt.length || r.data.lines;
+      live.forEach((w, i) => { if (i < a) { if (!lays) w.x.to(next[i]!.x, e.at, len, "soft"); } else if (i >= old.length - b) { if (!lays) w.x.to(next[neu.length - (old.length - i)]!.x, e.at, len, "soft"); } else { w.out = e.at; w.outLen = Math.max(6, len - 4); } });
       const fresh = next.slice(a, neu.length - b).map((w, j): WordRun => { const at = e.beats?.[a + j] ?? e.at + 2 + j * 2, q: WordRun = { word: w, x: new Track(w.x), y: new Track(0), roll: new Track(1), in: at, out: FAR, outLen: 8 }; q.roll.to(0, at, len, "soft"); return q; });
       const dead = r.words.filter((w) => !alive(w)), keepA = live.slice(0, a), keepB = live.slice(old.length - b);
       r.words = [...dead, ...keepA, ...fresh, ...keepB]; r.says.push({ at: e.at + len, say: e.say });
-      if (e.lines || r.wrapAt.length || r.data.lines) { lay(r, e.lines ?? null, e.at, len, "soft"); for (const w of fresh) { w.x = new Track(w.x.last); w.y = new Track(w.y.last); } if (!r.poster && r.list) settle(lists.get(r.list)!, e.at, 12, "soft"); }
+      if (lays) { lay(r, e.lines ?? null, e.at, len, "soft"); for (const w of fresh) { w.x = new Track(w.x.last); w.y = new Track(w.y.last); } if (!r.poster && r.list) settle(lists.get(r.list)!, e.at, 12, "soft"); }
       spans.push({ f: e.at, end: e.at + len + fresh.length * 2, what: verb, row: r.id }); tell(e.at + 4, `rename ${r.id}`, e, { s: "click", db: -24 });
     }
     else if ("indent" in e) list(e.indent).forEach((id, k) => { const r = here(id, T(k)); r.indent = e.by; settle(lists.get(r.list!)!, T(k), len, e.curve ?? "glide"); spans.push({ f: T(k), end: T(k) + len, what: verb, row: id }); tell(T(k) + 5, `indent ${id}`, e, { s: "click", db: -28 }); });
@@ -255,4 +258,4 @@ export const boxOf = (sc: Scene, r: Row, f: number): [number, number, number, nu
   const on = q.words.filter((w) => Math.abs(w.roll) < 0.06 && w.up < 0.05); if (!on.length) return null;
   return [Math.min(...on.map((w) => w.x + w.run.word.x0 * w.size)), Math.min(...on.map((w) => w.y + w.run.word.y0 * w.size)), Math.max(...on.map((w) => w.x + w.run.word.x1 * w.size)), Math.max(...on.map((w) => w.y + w.run.word.y1 * w.size))];
 };
-export const asideBox = (r: Row, f: number, sc: Scene, a: Row["aside"][number]) => { const q = rowAt(sc, r, f), last = a.words[a.words.length - 1]!, s = a.size * q.size, end = Math.max(0, ...q.words.filter((w) => w.run.out === FAR).map((w) => w.x + w.run.word.x1 * w.size)), x = a.under ? q.x : end + 0.3 * q.size, y = a.under ? q.y + (0.17 + sc.cap * a.size) * q.size + r.wrapAt.length * LINE * q.size : q.y; return { x, y, s, box: [x, y - sc.cap * s, x + (last.x + last.x1) * s, y + 0.2 * s] as [number, number, number, number] }; };
+export const asideBox = (r: Row, f: number, sc: Scene, a: Row["aside"][number]) => { const q = rowAt(sc, r, f), last = a.words[a.words.length - 1]!, s = a.size * q.size, end = Math.max(0, ...q.words.filter((w) => w.run.out === FAR).map((w) => w.x + w.run.word.x1 * w.size)), x = a.under ? q.x : end + 0.3 * q.size, y = a.under ? q.y + (0.25 + sc.cap * a.size) * q.size + r.wrapAt.length * LINE * q.size : q.y; return { x, y, s, box: [x, y - sc.cap * s, x + (last.x + last.x1) * s, y + 0.2 * s] as [number, number, number, number] }; };

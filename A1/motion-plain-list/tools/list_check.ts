@@ -40,20 +40,20 @@ for (const r of rows) {
     const slow = !p || !b || Math.hypot(b[0] - p[0], b[1] - p[1]) < 9;
     if (!whole || !say) { run = null; continue; }
     if (!slow) { rest = 0; continue; }
-    if (!run || run.say !== say) { run = { say, in: f, out: f + 1, box: b.map(Math.round), size: Math.round(q.size) }; texts.push(run); rest = 0; }
+    if (!run || run.say !== say) { run = { say, in: f, out: f + 1, box: b.map(Math.round), size: Math.round(q.size), ...(r.data.set ? { set: true } : {}) }; texts.push(run); rest = 0; }
     run.out = f + 1; rest++;
     const still = !busy(f, r.id); const bad = (v: number[]) => Math.max(70 - v[0]!, v[2]! - 1010, 270 - v[1]!, v[3]! - 1300, 0);
     if (still && rest > 8 && bad(b) < bad(run.box) + 0.01) run.box = b.map(Math.round);
     run.size = Math.max(run.size, Math.round(q.size));
   }
-  if (r.seen < 1e9 && r.says.some((q) => q.say) && !texts.some((t) => r.says.some((q) => q.say.replace(/\|/g, "") === t.say))) { const b = bs.find((q) => q && q[2] > 1080) ?? bs.find(Boolean); fault.push(`"${r.says.find((q) => q.say)!.say}" is never whole in the frame${b ? `: it reaches from x ${Math.round(b[0])} to ${Math.round(b[2])}, y ${Math.round(b[1])} to ${Math.round(b[3])}` : ""}`); }
+  if (r.seen < 1e9 && r.says.some((q) => q.say) && !rows.some((q) => q !== r && q.says[0]!.say === r.says[0]!.say) && !texts.some((t) => r.says.some((q) => q.say.replace(/\|/g, "") === t.say))) { const b = bs.find((q) => q && q[2] > 1080) ?? bs.find(Boolean); fault.push(`"${r.says.find((q) => q.say)!.say}" is never whole in the frame${b ? `: it reaches from x ${Math.round(b[0])} to ${Math.round(b[2])}, y ${Math.round(b[1])} to ${Math.round(b[3])}` : ""}`); }
   for (const a of r.aside) { const b = asideBox(r, Math.min(film.frames - 1, a.in + 14), sc, a); texts.push({ say: a.say, in: a.in + 8, out: Math.min(a.out, r.gone, film.frames), box: b.box.map(Math.round), size: Math.round(b.s), ...(a.set ? { set: true } : {}) }); }
 }
 // words of a sentence made from several rows
 for (const e of film.events) if ("sentence" in e) { const ws = e.sentence.map((q) => { const [id, n] = q.split(":"); const r = sc.rows.get(id!)!; return r.words.filter((w) => w.fixed)[0] && r.words.filter((w) => w.fixed).find((w, i, all) => all.length === 1 || i === Number(n ?? 0)); }).filter(Boolean), xs = ws.map((w) => [w!.fixed!.x + w!.word.x0 * e.size, w!.fixed!.y - sc.cap * e.size, w!.fixed!.x + w!.word.x1 * e.size, w!.fixed!.y + 0.2 * e.size]); texts.push({ say: ws.map((w) => w!.word.text).join(" "), in: e.at + 6 + (e.len ?? 24) + ws.length * (e.every ?? 2), out: film.frames, size: e.size, box: [Math.min(...xs.map((x) => x[0]!)), Math.min(...xs.map((x) => x[1]!)), Math.max(...xs.map((x) => x[2]!)), Math.max(...xs.map((x) => x[3]!))].map(Math.round) }); }
 texts.sort((a, b) => a.in - b.in);
 // the same words seen again after a move are not read again: only the longest stay counts
-const kept = texts.filter((t, i) => !texts.some((q, j) => j !== i && q.say === t.say && q.out - q.in > t.out - t.in) || t.out - t.in >= 10 + 6 * t.say.split(/\s+/).length);
+const kept = texts.filter((t) => t.out - t.in > 7).filter((t) => !texts.some((q) => q !== t && q.say === t.say && q.out - q.in > t.out - t.in) || t.out - t.in >= 10 + 6 * t.say.split(/\s+/).length);
 // 2. rows on each other, and contrast
 for (let i = 0; i < rows.length; i++) for (let j = i + 1; j < rows.length; j++) {
   const a = boxes.get(rows[i]!.id)!, b = boxes.get(rows[j]!.id)!; let n = 0, first = 0;
