@@ -14,7 +14,7 @@ const HEX = /^#[0-9a-f]{6}$/i;
 // 1. names and values
 const KEYS: Record<string, string> = {
   film: "id frames look slot pages shots stage cuts felt rest_from bed sounds fx_db bed_db", look: "paper ink mark face onMark soft clear", slot: "x y xh",
-  page: "text face size width align leading indent track list leader ink blocks paper place mark", block: "text face size width x align leading gap indent track list rule leader ink beside",
+  page: "text face size width align leading indent track list leader ink blocks paper place before mark", block: "text face size width x align leading gap indent track list rule leader ink beside",
   shot: "at page push soft marks clear build carry edit read set", mark: "on at len from lead trail out ink", clear: "at len how keep to", build: "at len how keep to", edit: "at len page arrive step marks read curve", stage: "at len v curve", sound: "f s db note to len pan room", bed: "from to chord db fade fall bright",
 };
 const keys = (kind: string, o: object, label: string) => { const ok = KEYS[kind]!.split(" "); for (const k of Object.keys(o)) if (!ok.includes(k)) fault.push(`${label}: "${k}" is not a key here. Keys of a ${kind}: ${ok.join(", ")}`); };
@@ -39,6 +39,7 @@ for (const [n, p] of Object.entries(film.pages)) {
     if (/\d/.test(plain)) fault.push(`page "${n}" has digits: "${plain.match(/.{0,12}\d.{0,12}/)![0]}". Write numbers as words`);
     const twice = plain.match(/\b(\w+) \1\b/i); if (twice) note.push(`page "${n}": "${twice[0]}", the same word twice?`);
     const odd = plain.match(/.{0,8}(?: [,.;:!?]| {2}|[,;:][A-Za-z]).{0,8}/); if (odd) note.push(`page "${n}": spacing in "${odd[0]}"?`);
+    for (const q of s.tight) fault.push(`page "${n}": the two sides of the tab touch in "${q}". Shorter words or more width`);
     if (s.loose > 1.3) note.push(`page "${n}": a justified line has spaces ${(s.loose + 1).toFixed(1)} times as wide as they should be. Other width, or align "l"`);
   } catch (e) { fault.push((e as Error).message); }
 }
@@ -58,6 +59,7 @@ film.shots.forEach((s, i) => {
 });
 if (film.shots[0]?.at !== 0) fault.push("the first shot must begin at 0");
 for (const k of film.stage ?? []) { keys("stage", k, `stage at ${k.at}`); curve(k.curve, `stage at ${k.at}`); if (!Array.isArray(k.v) || k.v.length !== 3) fault.push(`stage at ${k.at}: v is [x, y, x height], as in v: [540, 830, 62]`); else if (typeof k.v[0] === "string" && !film.pages[k.v[0]]) fault.push(`stage at ${k.at}: there is no page "${k.v[0]}"`); }
+for (const k of film.stage ?? []) if (typeof k.v[0] === "string") used.add(k.v[0]);
 for (const s of film.sounds ?? []) { keys("sound", s, `sound at ${s.f}`); if (s.f < 0 || s.f >= N) fault.push(`sound ${s.s} at ${s.f} lies outside the film`); }
 for (const n of Object.keys(film.pages)) if (!used.has(n)) note.push(`page "${n}" is never shown`);
 if (fault.length) stop();
@@ -95,6 +97,7 @@ for (let f = 0; f < N; f++) {
   const shot = film.shots[shotAt(film, f)]!, s = now(film, f), here = new Set<string>();
   for (const n of readable(film, f)) {
     const l = s.live.filter((q) => q.p.name === n); if (!l.length || l.some((q) => q.shown < q.p.glyphs.length || q.o < 0.6)) continue;
+    if (l.length < setOf(film, s.page).pieces.filter((p) => p.name === n).length) continue;   // half of it has left already
     const o = onScreen(film, n, f)!, say = l.map((q) => q.p.text).join(" "), k = `${n}|${say}`, box = o.box.map(Math.round), t = open.get(k); here.add(k);
     const free = (q: number[]) => Math.min(q[0]! - 70, 1010 - q[2]!, q[1]! - 270, 1300 - q[3]!);
     if (t) { t.out = f + 1; t.size = Math.max(t.size, Math.round(o.xh / 0.48)); if (free(box) > Math.min(0, free(t.box))) t.box = box; if (!shot.set) delete t.set; }

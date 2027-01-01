@@ -24,12 +24,12 @@ export type Block = {
   /** a line instead of text, px thick. */ rule?: number; /** what fills a tab. */ leader?: "." | "";
   ink?: string; /** same height as the block before it: a second column. */ beside?: boolean;
 };
-export type Page = Omit<Block, "x" | "gap" | "rule" | "beside"> & { blocks?: Block[]; paper?: string; /** 0 to 1: where in the line the marked word should fall; the column is made up to a sixth wider or narrower for it. 0.5 if not said, false keeps the width. */ place?: number | false; /** colour of this page's marker. */ mark?: string };
+export type Page = Omit<Block, "x" | "gap" | "rule" | "beside"> & { blocks?: Block[]; paper?: string; /** 0 to 1: where in the line the marked word should fall; the column is made up to a sixth wider or narrower for it. 0.5 if not said, false keeps the width. */ place?: number | false; /** px kept free before the marked word, for a mark with lead. */ before?: number; /** colour of this page's marker. */ mark?: string };
 export type G = { d: string; x: number; area: number; w: number };
 /** A run of letters without a break or a change of name. x is its left edge, y its base line; px about the marked word's middle and base line. */
 export type Piece = { text: string; name?: string; x: number; y: number; w: number; x0: number; x1: number; k: number; px: number; xh: number; asc: number; desc: number; ink?: string; line: number; block: number; glyphs: G[]; face: string };
 export type Shape = { x: number; y: number; w: number; h: number; ring?: boolean; ink?: string };
-export type Set = { pieces: Piece[]; shapes: Shape[]; lines: number; loose: number; box: [number, number, number, number]; column: [number, number]; missing: string[] };
+export type Set = { pieces: Piece[]; shapes: Shape[]; lines: number; loose: number; /** tabs whose two sides touch. */ tight: string[]; box: [number, number, number, number]; column: [number, number]; missing: string[] };
 
 type Char = { c: string; cut: string; name?: string };
 /** Straight quotes become printed ones, three dots one sign, a hyphen between spaces a dash. */
@@ -49,7 +49,7 @@ const parse = (raw: string): Char[] => {
   return out;
 };
 type Word = { pieces: { text: string; name?: string; x: number; w: number; glyphs: G[]; face: Face; ink0: number; ink1: number }[]; w: number; glue: boolean; space: number; joined?: string };
-const words = (chars: Char[], base: string, k: (f: Face) => number, track: number, miss: string[]): Word[] => {
+const words = (chars: Char[], base: string, k: (f: Face) => number, track: number, miss: string[], before = 0): Word[] => {
   const list: Word[] = []; let w: Word = { pieces: [], w: 0, glue: true, space: 0 }, prev: { c: string; f: Face } | null = null, held: string | undefined;
   const flush = () => { if (w.pieces.length) list.push(w); };
   for (let i = 0; i < chars.length; i++) {
@@ -61,6 +61,7 @@ const words = (chars: Char[], base: string, k: (f: Face) => number, track: numbe
     g ??= f.glyphs[c];
     if (!g) { miss.push(c); g = f.glyphs["?"]!; }
     if (prev && prev.f === f) w.w += (f.kern[prev.c + c] ?? 0) * s;
+    if (before && name === "@") { w.w += before; before = 0; }
     let p = w.pieces[w.pieces.length - 1];
     if (!p || p.name !== name || p.face !== f || held) { p = { text: "", name, x: w.w, w: 0, glyphs: [], face: f, ink0: 1e9, ink1: -1e9 }; w.pieces.push(p); held = undefined; }
     const x = w.w - p.x;
@@ -91,7 +92,7 @@ const breaks = (ws: Word[], width: number, indent: number): Word[][] => {
 const LIST = { dash: 1.1, dot: 0.9, ring: 1.3, box: 1.4 };
 
 export const setPage = (page: Page, look: { face: string }, xh: number, width0?: number): Set => {
-  const blocks: Block[] = page.blocks ?? [{}], pieces: Piece[] = [], shapes: Shape[] = [], missing: string[] = [];
+  const blocks: Block[] = page.blocks ?? [{}], pieces: Piece[] = [], shapes: Shape[] = [], missing: string[] = [], tight: string[] = [];
   let y = 0, top = 0, line = 0, loose = 0;
   blocks.forEach((raw, bi) => {
     const b = { ...page, ...raw } as Block & Page, base = raw.face ?? page.face ?? look.face, F = face(base), px = ((raw.size ?? page.size ?? 1) * xh * F.upm) / F.xh, step = px * (b.leading ?? 1.3);
@@ -112,11 +113,11 @@ export const setPage = (page: Page, look: { face: string }, xh: number, width0?:
       const tab = para.findIndex((c) => c.c === "\t");
       if (b.list) { const h = px * 0.075, m = y + step - 0.5 * F.xh * k(F); if (b.list === "dash") shapes.push({ x: X, y: m - h / 2, w: px * 0.36, h, ink: raw.ink }); else if (b.list === "dot") shapes.push({ x: X, y: m - px * 0.075, w: px * 0.15, h: px * 0.15, ring: false, ink: raw.ink }); else shapes.push({ x: X, y: m - px * 0.19, w: px * 0.38, h: px * 0.38, ring: true, ink: raw.ink }); }
       if (tab >= 0) {
-        y += step; const l = words(para.slice(0, tab), base, k, track, missing), r = words(para.slice(tab + 1), base, k, track, missing), rx = X + W - sum(r), end = place(l, X + hang, 0);
+        y += step; const l = words(para.slice(0, tab), base, k, track, missing), r = words(para.slice(tab + 1), base, k, track, missing), rx = X + W - sum(r), end = place(l, X + hang, 0); if (end > rx - 0.5 * F.space * k(F)) tight.push(para.map((c) => c.c).join("").replace("\t", " | "));
         if ((b.leader ?? ".") === ".") { const dot = words([...". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."].map((c) => ({ c, cut: "" })), base, k, 0, missing), one = F.space * k(F) + dot[0]!.w; let n = Math.floor((rx - end - 1.2 * F.space * k(F)) / one); n = Math.max(0, Math.min(n, dot.length)); if (n) place(dot.slice(0, n), rx - n * one, 0); }
         place(r, rx, 0); line++; continue;
       }
-      const ws = words(para, base, k, track, missing), rows = breaks(ws, W - hang, raw.indent ?? 0);
+      const ws = words(para, base, k, track, missing, page.before), rows = breaks(ws, W - hang, raw.indent ?? 0);
       rows.forEach((row, ri) => {
         y += step; const ind = ri === 0 ? raw.indent ?? 0 : 0, free = W - hang - ind - sum(row), al = b.align ?? "l", last = ri === rows.length - 1, st = al === "j" && !last && row.length > 1 ? free / (row.length - 1) : 0;
         loose = Math.max(loose, st / (F.space * k(F)));
@@ -132,14 +133,14 @@ export const setPage = (page: Page, look: { face: string }, xh: number, width0?:
   const q = (p: Piece): Piece => ({ ...p, x: (p.x - cx) * s, y: (p.y - ay) * s, w: p.w * s, x0: (p.x0 - cx) * s, x1: (p.x1 - cx) * s, k: p.k * s, px: p.px * s, xh: p.xh * s, asc: p.asc * s, desc: p.desc * s, glyphs: s === 1 ? p.glyphs : p.glyphs.map((g) => ({ d: g.d, x: g.x * s, area: g.area * s * s, w: g.w * s })) });
   const ps = pieces.map(q), sh = shapes.map((r) => ({ ...r, x: (r.x - cx) * s, y: (r.y - ay) * s, w: r.w * s, h: r.h * (r.ring === undefined ? 1 : s) }));
   const col = ps.filter((p) => p.block === a[0]!.block), c0 = Math.min(...col.map((p) => p.x0)), c1 = Math.max(...col.map((p) => p.x1));
-  return { pieces: ps, shapes: sh, lines: line, loose, missing: [...new Set(missing)], column: [c0, c1], box: [Math.min(...ps.map((p) => p.x0)), Math.min(...ps.map((p) => p.y - p.asc)), Math.max(...ps.map((p) => p.x1)), Math.max(...ps.map((p) => p.y + p.desc))] };
+  return { pieces: ps, shapes: sh, lines: line, loose, tight, missing: [...new Set(missing)], column: [c0, c1], box: [Math.min(...ps.map((p) => p.x0)), Math.min(...ps.map((p) => p.y - p.asc)), Math.max(...ps.map((p) => p.x1)), Math.max(...ps.map((p) => p.y + p.desc))] };
 };
 type Set0 = Set;
 const store = new Map<string, Set0>();
 export const settle = (page: Page, look: { face: string }, xh: number): Set => {
   const key = JSON.stringify([page, look.face, xh]); let s = store.get(key); if (s) return s;
   const place = page.place === false ? 0.5 : page.place ?? 0.5;
-  if (page.place === false || (page.align ?? "l") === "c") s = setPage(page, look, xh);
+  if (page.place === false || (page.align ?? "l") === "c" || [page.text, ...(page.blocks ?? []).map((b) => b.text)].some((v) => v?.includes("\t"))) s = setPage(page, look, xh);
   else { let best = Infinity; for (let i = 0; i <= 48; i++) { const w = 1 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.007; let t: Set; try { t = setPage(page, look, xh, w); } catch { continue; } const at = -t.column[0] / (t.column[1] - t.column[0]), c = Math.abs(at - place) + Math.abs(w - 1) * 0.3; if (c < best) { best = c; s = t; } } s ??= setPage(page, look, xh); }
   store.set(key, s); return s;
 };

@@ -141,9 +141,9 @@ export const now = (film: Film, f: number): Now => {
   // the mark takes room beside the word: what stands there makes way, unless a new word has already made it
   const at = set.pieces.find((p) => p.name === "@")!, own = marks.find((m) => m.on.split("+").includes("@"));
   if (own?.lead || own?.trail) {
-    const lead = steps(own.lead, f), trail = steps(own.trail, f), moved = (p: Piece) => { const a = from.get(p); return a ? Math.abs(p.x0 - a.x0) : 0; }, made = [...from.keys()].filter((p) => p.line === at.line), L = Math.max(0, ...made.filter((p) => p.x < at.x && p.x < (from.get(p)?.x ?? p.x) - 1).map(moved)), R = Math.max(0, ...made.filter((p) => p.x > at.x && p.x > (from.get(p)?.x ?? p.x) + 1).map(moved));
-    const before = done ? editedSet(film, s, done).set.pieces.filter((p) => p.line === at.line && !from.has(p)) : [];   // words that are new in this line are not pushed
-    live = live.map((l) => { if (l.p.line !== at.line || l.p.name === "@" || before.includes(l.p)) return l; const a = from.get(l.p), base = a ? a.x0 - a.x + a.x : l.p.x0, mv = a ? l.x + (l.p.x0 - l.p.x) - base : 0; return l.p.x < at.x ? { ...l, x: l.x - Math.max(0, lead - Math.max(0, -mv)) * (L || !done ? 1 : 0) } : { ...l, x: l.x + Math.max(0, trail - Math.max(0, mv)) * (R || !done ? 1 : 0) }; });
+    const lead = steps(own.lead, f) - (page.before ?? 0) * (done ? 0 : 1), trail = steps(own.trail, f), moved = (p: Piece) => { const a = from.get(p); return a ? Math.abs(p.x0 - a.x0) : 0; }, made = [...from.keys()].filter((p) => p.line === at.line), R = Math.max(0, ...made.filter((p) => p.x > at.x && p.x > (from.get(p)?.x ?? p.x) + 1).map(moved));
+    const fresh = done ? editedSet(film, s, done).set.pieces.filter((p) => p.line === at.line && !from.has(p)) : [];   // words that are new in this line are not pushed
+    live = live.map((l) => { if (l.p.line !== at.line || l.p.name === "@" || fresh.includes(l.p)) return l; const a = from.get(l.p), base = a ? a.x0 - a.x + a.x : l.p.x0, mv = a ? l.x + (l.p.x0 - l.p.x) - base : 0; return l.p.x < at.x ? { ...l, x: l.x - (done ? 0 : lead) } : { ...l, x: l.x + Math.max(0, trail - Math.max(0, mv)) * (R || !done ? 1 : 0) }; });
   }
   if (push !== 1) live = live.map((l) => (l.p.name === "@" ? l : { ...l, x: l.x * push, y: l.y * push, s: l.s * push }));
   const bands: Band[] = [];
@@ -167,5 +167,5 @@ export const now = (film: Film, f: number): Now => {
 export const onScreen = (film: Film, name: string, f: number) => {
   const s = now(film, f), l = s.live.filter((q) => q.p.name === name); if (!l.length) return null;
   const [x, y] = s.v, z = s.zoom;
-  return { box: [x + z * Math.min(...l.map((q) => q.x + (q.p.x0 - q.p.x) * q.s)), y + z * Math.min(...l.map((q) => q.y - q.p.asc * q.s)), x + z * Math.max(...l.map((q) => q.x + (q.p.x1 - q.p.x) * q.s)), y + z * Math.max(...l.map((q) => q.y + q.p.desc * q.s))] as [number, number, number, number], xh: z * l[0]!.p.xh * l[0]!.s, text: l.map((q) => q.p.text).join(" ") };
+  return { box: [x + z * Math.min(...l.map((q) => q.x + (q.p.x0 - q.p.x) * q.s)), y + z * Math.min(...l.map((q) => q.y - (/^[a-z]+$/.test(q.p.text) && !/[bdfhijklt]/.test(q.p.text) ? q.p.xh : q.p.asc) * q.s)), x + z * Math.max(...l.map((q) => q.x + (q.p.x1 - q.p.x) * q.s)), y + z * Math.max(...l.map((q) => q.y + (/[gjpqyQ,;()]/.test(q.p.text) ? q.p.desc : 0.04 * q.p.xh) * q.s))] as [number, number, number, number], xh: z * l[0]!.p.xh * l[0]!.s, text: l.map((q) => q.p.text).join(" ") };
 };
