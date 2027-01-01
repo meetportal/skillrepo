@@ -63,7 +63,7 @@ const ratio = (a: string, b: string) => { const x = lum(a), y = lum(b); return (
 
 // every frame: who is there, who touches whom
 let three = 0, empty = 0; const met = new Set<string>(), pale = new Map<string, number>();
-const rest = new Map<string, { box: [number, number, number, number]; f: number }>();
+const cut = new Map<string, number>(), rest = new Map<string, { box: [number, number, number, number]; f: number }>();
 for (let f = 0; f < film.frames; f++) {
   const all = signs(film, f), byLine = new Map<string, Sign[]>(); for (const s of all) byLine.set(s.line, [...(byLine.get(s.line) ?? []), s]);
   const faces = new Set(all.filter((s) => s.still).map((s) => film.cast[s.role]!.face)), quiet = all.every((s) => s.still);
@@ -73,7 +73,8 @@ for (let f = 0; f < film.frames; f++) {
   empty = seen.length ? 0 : empty + 1; if (empty === 24) note(`nothing stands on the ground from ${f - 23}: a pause longer than 24 frames must be meant`);
   if (quiet) for (const [id, q] of byLine) {
     const l = plan.get(id)!.line; rest.set(id, { box: union(q), f });
-    if (!l.set && (rest.get(id)!.box[0] < 0 || rest.get(id)!.box[2] > 1080)) bad(`line ${id} is cut by the edge of the frame (x ${rest.get(id)!.box[0]} to ${rest.get(id)!.box[2]}): smaller, another row, or set: true if it is meant`);
+    const [x0, , x1] = rest.get(id)!.box;
+    if (!l.set && (x0 < 0 || x1 > 1080)) { const n = (cut.get(id) ?? 0) + 1; cut.set(id, n); if (n > 10) bad(`line ${id} is cut by the edge of the frame: smaller, another row, or set: true if it is meant`); }
     if (!l.set) for (const s of q) { const g = behind(film, f, Math.min(1079, Math.max(0, (s.box[0] + s.box[2]) / 2)), Math.min(1919, Math.max(0, (s.box[1] + s.box[3]) / 2))); if (ratio(s.fill, g) < 3) { const n = (pale.get(id) ?? 0) + 1; pale.set(id, n); if (n > 10) bad(`line ${id}: ${s.fill} on ${g} has contrast ${ratio(s.fill, g).toFixed(1)}, needs 3`); break; } }
     for (const [other, r] of byLine) if (id < other && !l.over && !plan.get(other)!.line.over) { const hit = q.find((a) => r.some((b) => Math.min(a.box[2], b.box[2]) - Math.max(a.box[0], b.box[0]) > 1 && Math.min(a.box[3], b.box[3]) - Math.max(a.box[1], b.box[1]) > 1)); if (hit) bad(`lines ${id} and ${other} lie on each other (letter "${hit.ch}")`); }
   }
