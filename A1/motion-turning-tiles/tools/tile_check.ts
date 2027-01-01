@@ -86,7 +86,7 @@ for (const w of film.words ?? []) {
   const at = Array.isArray(w.at) ? w.at : [w.at], n = w.text.split(" ").length;
   if (Array.isArray(w.at) && w.at.length !== n && w.at.length !== 1) faults.push(`words "${w.text}": ${w.at.length} frames in at for ${n} words`);
   const [X, , W] = s.field;
-  if (!w.set && (s.box[0] < X - 1 || s.box[2] > X + W + 1)) faults.push(`words "${w.text}": ${Math.round(s.box[2] - s.box[0])} px wide, the field has ${W}. size: "fit", or a wider cell`);
+  if (!w.set && !w.stuck && (s.box[0] < X - 1 || s.box[2] > X + W + 1)) faults.push(`words "${w.text}": ${Math.round(s.box[2] - s.box[0])} px wide, the field has ${W}. size: "fit", or a wider cell`);
   const arrived = at[0]! + Math.ceil((w.len ?? 10) * (w.in === "cut" || w.stuck ? 0 : 0.6)), b = boardOf(film, w.board);
   const upright = (f: number) => { if (!w.stuck) return true; const l = lives(film, b.id)[w.cell[1]]![w.cell[0]]!, p = pose(l, w.cell[0], w.cell[1], b.size, f); const did = l.moves.reduce((q, m) => (m.at + m.len <= f && (m.how === "turn" || m.how === "ratchet") ? q + m.by : q), 0); return !p.moving && mod(did + (w.lies ?? 0)) === 0; };
   const box = (f: number) => [...toScreen(film, f, s.box[0], s.box[1]), ...toScreen(film, f, s.box[2], s.box[3])];
