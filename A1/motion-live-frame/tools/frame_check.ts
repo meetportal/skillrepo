@@ -92,7 +92,7 @@ for (let f = 0; f < film.frames; f++) {
     }
     if ((film.outside ?? []).some((t) => t.inside && isOn(t, f) && area(cutBox(boxAt(film, t as Thing, f, ls), box)) > 0)) any = true;
     const n = any || area(box) < 20000 ? 0 : (empty.get(p.id) ?? 0) + 1; empty.set(p.id, n); if (n === 24) note.push(`pane "${p.id}" shows nothing but its ground from ${f - 23} on`);
-    if (area(box) === 0 && st.box[2] > 1 && st.box[3] > 1) note.push(`pane "${p.id}" lies wholly off the screen near frame ${Math.floor(f / 30) * 30}`);
+    const away = area(box) === 0 && st.box[2] > 1 && st.box[3] > 1 ? (empty.get(p.id + "!") ?? 0) + 1 : 0; empty.set(p.id + "!", away); if (away === 20) note.push(`pane "${p.id}" lies wholly off the screen near frame ${Math.floor(f / 30) * 30}`);
   }
   if (!live.some((l) => area(l.box) > 400) && !(film.outside ?? []).some((t) => isOn(t, f))) { const n = (empty.get("*") ?? 0) + 1; empty.set("*", n); if (n === 26) note.push(`the screen is blank for more than 25 frames from ${f - 25} on`); } else empty.set("*", 0);
   for (const k of [...open.keys()]) if (!now.has(k)) open.delete(k);

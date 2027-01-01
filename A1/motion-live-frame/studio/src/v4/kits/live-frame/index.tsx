@@ -2,7 +2,7 @@ import { FC, ReactNode } from "react";
 import { copies, entered, Enter, Film, groundOf, isOn, left, livePanes, ownBox, outsideOf, parallax, paneState, seenIn, setOf, stateOf, Thing, toScreen, worldState } from "./film";
 import { Box } from "./shapes";
 import { contourBox, faceOf } from "./type";
-export * from "./film"; export * from "./shapes"; export * from "./ease"; export { fit, widthOf, setText, faceOf } from "./type";
+export * from "./film"; export * from "./acts"; export * from "./shapes"; export * from "./ease"; export { fit, widthOf, setText, faceOf } from "./type";
 
 const n2 = (v: number) => Math.round(v * 1000) / 1000;
 // A thing comes out from behind its own edge: it is pushed by its own size and cut at the edge it comes from.
@@ -15,11 +15,11 @@ const Behind: FC<{ id: string; box: Box; way?: Enter; t: number; children: React
 export const One: FC<{ film: Film; t: Thing; f: number; list?: Thing[]; ink?: string; tag?: string; shift?: [number, number]; view?: [number, number, number, number] }> = ({ film, t, f, list, ink, tag = "", view, shift = [0, 0] }) => {
   const own = ownBox(film, t), gone = left(t, f);
   return <>{copies(t).map((c) => {
-    const s = worldState(film, t, f - c.lag, list), x = s.x + c.dx * s.step * s.s + shift[0], y = s.y + c.dy * s.step * s.s + shift[1], k = s.s * c.s, R = Math.hypot(Math.max(-own[0], own[2]), Math.max(-own[1], own[3])) * k * Math.max(s.sx, s.sy);
+    const s = worldState(film, t, f - c.lag, list), x = s.x + c.dx * s.s + shift[0], y = s.y + c.dy * s.s + shift[1], k = s.s * c.s, R = Math.hypot(Math.max(-own[0], own[2]), Math.max(-own[1], own[3])) * k * Math.max(s.sx, s.sy);
     if (k === 0 || (view && (x + R < view[0] || x - R > view[2] || y + R < view[1] || y - R > view[3]))) return null;
     const col = ink ?? s.ink, id = `${tag}${t.id}${c.i}`.replace(/\W/g, "-");
     return <g key={c.i} transform={`translate(${n2(x)} ${n2(y)})${s.rot ? ` rotate(${n2(s.rot)})` : ""}${k !== 1 || s.sx !== 1 || s.sy !== 1 ? ` scale(${Math.round(k * s.sx * 1e5) / 1e5} ${Math.round(k * s.sy * 1e5) / 1e5})` : ""}`}>
-      <Behind id={`${id}o`} box={own} way={t.leave} t={gone}>{t.say !== undefined ? <Say film={film} t={t} f={f - c.lag} ink={col} tag={id} /> : (() => { const e = entered(t, 0, f - c.lag); return e > 0 ? <Behind id={`${id}i`} box={own} way={t.enter} t={1 - e}>{t.draw!.fill ? <path d={t.draw!.fill} fill={col} fillRule={t.draw!.holes ? "evenodd" : "nonzero"} /> : null}{t.draw!.bar ? <path d={t.draw!.bar} fill="none" stroke={col} strokeWidth={t.draw!.thick} strokeLinecap="round" strokeLinejoin="round" /> : null}{t.draw!.inlay ? <path d={t.draw!.inlay} fill={t.ink2 ?? film.look.inside} /> : null}{t.draw!.line ? <path d={t.draw!.line} fill="none" stroke={t.ink2 ?? film.look.inside} strokeWidth={t.draw!.width} /> : null}</Behind> : null; })()}</Behind>
+      <Behind id={`${id}o`} box={own} way={t.leave} t={gone}>{t.say !== undefined ? <Say film={film} t={t} f={f - c.lag} ink={col} tag={id} /> : (() => { const e = entered(t, 0, f - c.lag); return e > 0 ? <Behind id={`${id}i`} box={own} way={t.enter} t={1 - e}>{t.draw!.fill ? <path d={t.draw!.fill} fill={col} fillRule={t.draw!.holes ? "evenodd" : "nonzero"} /> : null}{t.draw!.bar ? <path d={t.draw!.bar} fill="none" stroke={col} strokeWidth={t.draw!.thick} strokeLinecap="round" strokeLinejoin="round" /> : null}{t.draw!.line ? <path d={t.draw!.line} fill="none" stroke={t.ink2 ?? film.look.inside} strokeWidth={t.draw!.width} /> : null}</Behind> : null; })()}</Behind>
     </g>;
   })}</>;
 };

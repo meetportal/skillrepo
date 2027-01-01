@@ -100,6 +100,11 @@ Each once in a film. The signature comes from the first six.
 | Door ajar | suspense | 6 + 30 | `crack(x, 12)`, later wider |
 | Edge gives way | too much | 5 | `push: [{ at, side: "right", by: 60, back: 1 }]`; `back: 0` keeps it |
 | The frame bites | it is the one that took it | 5 + 4 | `slam` to two thirds, 8 frames, `slam` to a line on the thing; the thing gets `out` there |
+| It bursts | too much at once | 9 + 15 | `...burst("a", box, { at: 286, go: 295, cols: 3, rows: 4 })` among the panes: cracks, then pieces with the picture on them |
+| A glad pane | it likes that | 23 | `shape: [...hopBox(box, 74, 84)]`, `...hopMove(886, 74, 84)` for what stands in it |
+| A word in the word | this part may go | 14 | two texts, "do" and "main"; `shape` cuts the first off; as outside text with `inside` it changes colour on the edge and walks away |
+| Too close, three times | it was one thing | 18 | panes on one world with a `view` of their own at zoom 3.6; `shape` to `part(...)` and `camera` to zoom 1 on the same frames |
+| A tired pane | let it rest | 16 | a flat box, its word with `sy: 0.36` and `sx` up to the width |
 | Pressed flat | what becomes of many | 7 | a door `slam`s into a scope, next frame the word on the same box |
 | Something sits on the edge | not let in, waiting | | outside `disc` with its foot on the y of the pane, `inside` in its colour so that it can drop in |
 | Pulled out of the picture | taken | 3 + 5 | two `move` keys: back 14 px with `soft`, away 600 with `fall` |
@@ -170,7 +175,7 @@ The world has no end: put each scene somewhere else on it (y 0, y 4000, x 9000),
   - `push: [{ at, side: "left" "right" "top" "bottom" "all", by: 60, len: 5, back: 1 }]`: `by` px outwards (minus: inwards), on top of a running `shape`; several add up.
   - `from: "a"` takes over from pane a at `at` without a jump, also with the other `hold` (let moves of a end first); `box` a part you choose, for unequal letters: `{ id: "l", from: "a", at: 86, box: [90, 560, 311, 560], hold: "world", shape: [...] }`; `hold` is not handed on, write it again; `piece: [i, n, "rows" | "columns"]` a part of it; `from: ["a", "b"]` the box round both. The old pane ends by itself.
   - `ground: "#..."`, `tint: [{ at, len, ink }]` changes it, `world: "name"`, `at`, `out`.
-- **Outside**: as a thing, in screen pixels. `inside: "#..."` its colour where a pane lies over it, else the pane hides it; `over: true` above all panes.
+- **Outside**: as a thing, in screen pixels. `inside: "#..."` its colour where a pane lies over it (texts and forms: so a thing can fall from outside into a pane), else the pane hides it; `over: true` above all panes.
 - **Boxes**: `ratio("scope" 2.39 | "wide" 1.85 | "academy" 1.37 | "square" | "portrait" 0.8 | "door" 0.42 | "full", { w, h, cx, cy })`, `slit(y, h, w)`, `crack(x, w, y, h)`, `part(box, i, n, "rows", gap)`.
 - **Curves**: `glide` (default) `hand soft creep even fall slam cut`.
 
@@ -228,6 +233,7 @@ Stills are `f0030.jpg`; with `FORMAT=png` png. Of the two finals the plain one i
 - **"rests cut off"**: the pane stops in the middle of a word. Usually the pane is 60 px too narrow, or a narrator line stands where a pane will come.
 - **"is a twitch"**: right for a bite or a slit, wrong for a new aspect.
 - **The pane looks like a banner**: nothing is cut, nothing goes on behind the edge. Move the view until a form leaves the picture.
+- **Light letters in a pane on a white screen** eat its edge where they are cropped: cropped letters take the dark ink. Read cropped pieces as a stranger would: they can spell something.
 - **A door beside text**: it opens towards the text. Measure the longest line with `widthOf` and stop 50 px before it.
 - **"nothing but its ground"**: an empty pane is good for eight frames after something has gone, and bad for a second.
 - **Huge zoom**: text inside a dot has a `size` of 2 or 3. That is right; reading size is size times zoom.
