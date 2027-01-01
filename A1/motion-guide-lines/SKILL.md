@@ -7,7 +7,7 @@ description: Make a brand film (1080x1920, 30 fps, 18 to 28 s) or one scene in R
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice).
 
-Example: `reels/300-english-guide-lines` (an at sign built of equal circles, with one small part left over that is the missing dot of an i), with `STORYBOARD.md` and `sheet.jpg`, code in `studio/src/v4/reel300/`. Starter: `studio/src/v4/starter-guide-lines/` (two circles, one bite, the sign of a late bar, 18 s). Kit: `studio/src/v4/kits/guide-lines/`; every constructed letter and every region and construction on two sheets: `gallery.ts` (Commands).
+Examples, each with `STORYBOARD.md` and `sheet.jpg`, code in `studio/src/v4/reel300/` and `reel301/`: `reels/300-english-guide-lines` (an at sign built of equal circles; one small part is left over and is the missing dot of an i), `reels/301-hinglish-guide-lines` (marbles as pure circles; the one best marble is exactly the hole of an a, in three words). Starter: `studio/src/v4/starter-guide-lines/` (two circles, one bite, the sign of a late bar, 18 s). Kit: `studio/src/v4/kits/guide-lines/`; every constructed letter and every region and construction on two sheets: `gallery.ts` (Commands).
 
 ## When to use, and when not
 
@@ -43,6 +43,7 @@ Example: `reels/300-english-guide-lines` (an at sign built of equal circles, wit
 - A handle pulled: 20 to 30 frames, `hand`. The guides and the solid follow in the same frame: put the number into `vars`.
 - Something heavy that sits: `click` (4 percent over, so only for ways up to 120 px: on a long way it runs into its neighbour). A block that hits another: `fall`, and what it hits gives way 7 to 9 px for 3 frames and comes back in 9. A ball on a floor: `roll`.
 - First frame: a guide is already half drawn (`at: -8`). Last second: one small act (the last circle closes, a dot arrives, a line trims); `flow_check` with the mp4 demands movement in the last 20 frames.
+- A thing has the same size and colour as long as it is the same thing. What two forms of one tone do while they cross is a blot: lead them past each other, or make it quick.
 - **Ten seconds** hold one turn and two texts. `rest_from` is the frame on which the last information stands: 75 frames before the end, in a scene of ten seconds 100.
 
 ## From a line of copy to a picture
@@ -72,15 +73,18 @@ Use each once. The signature needs one of the first six.
 | Word falls into its parts | it is only parts | 20 to 26, 1 apart | `word(...).parts.map(...)`, each with a `move` to its shelf (film 300) |
 | Part missing, hole stays | something is wrong | 8, then long | `cut(ring, disc)` and a hairline `circle` in the hole |
 | Same parts, other thing | that is what they are for | 18 | parts kept as items, moved; `vars` for a ring that grows and keeps its weight |
-| Ball hits at the true point | consequence | 14 to 20 | `contact`, `after`, `along`, curve `roll` |
+| Ball hits at the true point | consequence | 14 to 20 | `contact`, `after`, `along`, curve `roll`; its way stays as a line |
+| Aim, then the shot | what will happen, and it does | 30, rest 10, 8 | `line`, two parallel tangents (`beside`), a `circle` where the ball will touch, then `along` (film 301) |
+| The ball is the hole of a letter | it belongs here | 14 | radius `(height - weight) / 2 - weight / 2` of the letter, `arrive: true` at the middle of its bowl |
+| Disc opens and is a letter | that is who it is | 12 to 16 | `vars` for the hole: `v.h < 1 ? disc(...) : ring(...)` |
+| House of tangents | kept safe | 10 each | floor, walls and roof are `tangents` of one circle |
+| Circles that touch, filled one by one | a few at a time | 5 to 10 apart | rows of `circle` one diameter apart, each with its `disc` |
 | Compass move | care, a new measure | 20 to 30 | `circle` with `compass: true` |
 | Equal circles on one axis | one measure for all | 18 each, 8 apart | `line` and three `circle` |
 | Ring that closes slowly | patience | 90 to 140 | `fill: "sweep"`, `curve: "even"` |
-| Too big, drawn again | corrected | 12 and 16 | first circle `out`, second `at` 6 later |
 | Does not hold, drops | that was not enough | 8 to 10, bounce 4 and 4 | a `group` with `move`, `curve: "fall"` |
 | Belt round two circles | they belong together | 12 | `bridges(a, b)` as lines, `join(...)` as solid |
 | Line of aim | intent | 12 to 20 | `line` with `grow: "start"`, `tangents(...)` |
-| Measure with a word | apart, enough, almost | 12 | `measure` with `label` |
 | Points, then one line | a riddle that closes | 3 a point, 40 | `point` items, then `path: poly([...])` |
 | Blocks become the page | the plan holds | 14 | `box` as `path`, then as `solid` in the same place; text on top |
 | Text stands on its line | order | 8 to 12 | `say` with `rule: true`, or text on a long `line` |
@@ -88,16 +92,15 @@ Use each once. The signature needs one of the first six.
 | Arrives finished | already done | 12 to 16 | a `group` moved in from x 1150, `box(...)` and `solids(W, { id, fill: "cut", with: "block", set: true })` on it |
 | Knocked away | no room for it now | 11 | find the frame of contact with `CURVES.glide(f, at, len)`, then `along` out of the picture |
 | Falls down the plumb line | it was meant for this place | 12 | a `line` first, then `along` with `fall`; word spaces can stand over the place |
-| Last guide is the underline | signed | 12 to 14 | `trim: { at, len, over: 0 }` |
 | Ground turns solid | it stands | 12 | `solid: box(...)`, `fill: "rise"` under the base line |
 
-Taken as a signature: the part left over that is the dot of the i (300); the crescent that is an o (starter). Taken palettes: stone, graphite, ultramarine (300); pale blue grey, tangerine (starter). From the references, never rebuild: a monogram of two letters joined point by point on grey; a page of grey blocks washed with colour; round bubbles with abbreviations on lines.
+Taken as a signature: the part left over that is the dot of the i (300); the aim with everything drawn before the shot, the marble in the a (301); the crescent that is an o (starter). Taken palettes: stone, graphite, ultramarine (300); terracotta, cream, turquoise (301); pale blue grey, tangerine (starter). From the references, never rebuild: a monogram of two letters joined point by point on grey; a page of grey blocks washed with colour; round bubbles with abbreviations on lines.
 
 ## Six structures
 
 1. **The manual.** Steps, each obeyed a little less. What was skipped comes back (300).
 2. **The correction.** Drawn, checked, one value is wrong; the whole film is the way to the right one.
-3. **The aim.** A line, a miss, a tangent, a hit.
+3. **The aim.** A line, a miss, a tangent, a hit (301).
 4. **One measure.** Everything in the film is one circle, once, twice, three times; the last is the name.
 5. **The riddle.** Guides that seem to belong to nothing; the last one shows what they were.
 6. **The layout.** Margins and base lines stand first, a text refuses them, and what it says changes when it obeys.
@@ -208,19 +211,16 @@ Part names: a b d g p q `bowl stem` (g `hook`), o `bowl`, c `bow`, e `bow bar`, 
 
 - The list "when each text stands" is the film as a reader gets it. Read it aloud.
 - **"fill without guides along their edges"**: the line that makes this skill what it is. Draw the circles first, or the thing arrives finished on purpose (`set: true`).
+- **Word too wide**: 900 divided by `W.right - W.left`, times `height`, fits it. A radius from `vars` stays above 0.5.
 - **A number that moves in two places** (ring and its guide) belongs into `vars`; two `move`s drift apart. A ring that grows by `s` gets thick: read radius and weight from `vars` instead.
 - **Parts of one form that go together**: `with`. A part keeps its own `move` on top of it.
 - **Text under the form**: descenders touch a ring at less than 0.25 of the size. `guide_check` finds overlaps of boxes with solids, not near misses.
 - **One letter is your own form** (a planet for the o): `bounds(W.parts[0]!.shape)` or `.mid` gives its place, the others come with `only: [2, 3, 4, 5]` in `solids` and in `scaffold`.
 - **A line leaves the way it grew**, its beginning first. To pull it back, give its length to `vars`.
-- **A radius that comes from `vars`** stays above 0.5.
-- **Word too wide**: `word(...).right` tells; `height` times 900 divided by its width fits it.
 - **A white pin or hole in a solid**: cut it (`cut(ring, disc)`), do not paint it in the ground colour, if the part will ever move.
 - **Dot of the solid colour passes over a solid**: it vanishes. Lead its way round, or let it be short.
 - **Two pages over each other** in a page turn: both groups need the same curve and length.
 - **"nothing moves for more than 1.5 s"**: fine once, as the breath. Not twice.
-- **Empty lower third**: let the floor line, a falling part, a large circle or a solid ground use it. Never text.
-- **44 guides at once** for a second while a long word is built is fine if they go together.
 
 ## Other subjects
 

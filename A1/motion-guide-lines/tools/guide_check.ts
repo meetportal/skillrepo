@@ -96,9 +96,10 @@ for (const i of film.items) if (i.say !== undefined) {
   const t = typeOf(film, i), b = all(t.lines.map((l) => [l.x + l.t.box[0], l.y + l.t.box[1], l.x + l.t.box[2], l.y + l.t.box[3]])), from = done(i), to = leaves(i), say = i.say.replace(/\s+/g, " ");
   if (to <= from) { fault.push(`"${say}" leaves at ${to} before it has arrived at ${from}`); continue; }
   add(say, from - (i.how === "cut" ? 0 : 4), to, (f) => { const m = onScreen(film, i, f); return { box: boxOf(m, b), size: t.size * sizeOf(m) }; }, i.set, i.last ?? (i.beats && i.beats.length > 1 ? Math.max(...i.beats) : undefined));
-  // what lies under the middle of the word: the last solid that holds it, or the ground
-  const q = Math.min(N - 1, from), bx = boxOf(onScreen(film, i, q), b), mid: P = [(bx[0]! + bx[2]!) / 2, (bx[1]! + bx[3]!) / 2], me = film.items.indexOf(i);
-  const under = seenAt(film, q).filter((s) => s.i.solid && s.t >= 1 && film.items.indexOf(s.i) < me && inside(back(s.m, mid), live(s.i.solid, s.v, q))).at(-1), g = under ? toneOf(film.look, under.i.tone, "solid") : groundAt(film, q), c = ratio(toneOf(film.look, i.tone, "ink"), g), need = t.size * sizeOf(onScreen(film, i, q)) < 80 ? 4.5 : 3;
+  // what lies under the middle of the word: the last solid that holds it, or the ground; the best of a few frames, for a word may ride on a form that is still growing
+  const me = film.items.indexOf(i), need = t.size * sizeOf(onScreen(film, i, Math.min(N - 1, from))) < 80 ? 4.5 : 3, looks = [from, from + 8, Math.round((from + to) / 2)].map((q0) => { const q = Math.min(N - 1, to - 1, q0), bx = boxOf(onScreen(film, i, q), b), mid: P = [(bx[0]! + bx[2]!) / 2, (bx[1]! + bx[3]!) / 2];
+    const under = seenAt(film, q).filter((s) => s.i.solid && film.items.indexOf(s.i) < me && inside(back(s.m, mid), live(s.i.solid, s.v, q))).at(-1);
+    return { under, c: ratio(toneOf(film.look, i.tone, "ink"), under ? toneOf(film.look, under.i.tone, "solid") : groundAt(film, q)) }; }).sort((x, y) => y.c - x.c), { under, c } = looks[0]!;
   if (c < 3 && !i.set) fault.push(`"${say}" has a contrast of ${c.toFixed(1)} to what lies under it (${under ? `"${under.i.id}"` : "the ground"}), needs ${need}`); else if (c < need && !i.set) note.push(`"${say}" is small and has a contrast of ${c.toFixed(1)}, better ${need}`);
 }
 for (const r of film.reads ?? []) { const p = film.items.filter((i) => i.id.startsWith(r.ids) && i.solid); if (!p.length) { fault.push(`reads "${r.say}": no solid whose id begins with "${r.ids}"`); continue; }
