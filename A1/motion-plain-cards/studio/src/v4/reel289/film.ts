@@ -4,10 +4,12 @@ import { at, deal, Film, flip, Look, Move, push, slump, typed, useLook } from ".
 const SKY = "#6EC1EC", WHITE = "#FFFDF8", BROWN = "#40200F", CORAL = "#FF6B4F";
 const look: Look = useLook({ ground: SKY, card: WHITE, ink: BROWN, back: WHITE, font: "bricolage", w: 520, h: 728, r: 42, track: -0.02, shadow: "#1A120E", line: "#99623F" });
 // frames, from the waveform
-const T = { sunset: 36, night: 43, full: 57, main: 58, cold: 66, sent: 93, dawn: 104, failed: 121, more: 153, invoice: 164, empty: 216, slump: 254, sweep: 283, tidy: 300, alag: 324, mails: 352, go: 384, ask: 410, only: 440, out: 477, agli: 491, reply: 540, reply2: 571, call: 589, kal: 619, close: 647, open: 661, free: 704, pay: 747, gone: 797, dot: 806, end: 840 };
+const T = { sunset: 36, night: 43, full: 57, main: 58, cold: 66, sent: 93, dawn: 104, failed: 121, more: 153, invoice: 164, empty: 216, slump: 254, sweep: 283, tidy: 300, alag: 324, ask: 410, only: 440, out: 477, agli: 491, reply: 540, reply2: 571, call: 589, kal: 619, close: 647, open: 661, free: 704, pay: 747, gone: 797, dot: 806, end: 840 };
 const EDGE = 5; // frames from the start of that turn to its edge
-const X = 540, BIG = 1.7, HORIZON = 1490, S = 1.36, PILE = 890, SMALL = 0.58, STEP = 338, TWO = 0.9, END = 1.76;
+const X = 540, BIG = 1.7, HORIZON = 1490, S = 1.36, PILE = 890, STEP = 850, TWO = 0.9, END = 1.76;
 const mails = ["e1", "e2", "e3", "e4", "e5", "e6", "e7"], pile = [...mails, "inv", "empty"], alag = ["a1", "a2", "a3"], drops = ["m1", "m2", "m3"];
+/** the row steps on until place number `show` stands in the middle; 0 is the main domain. A mail goes with its card until it has left */
+const walk = (f: number, len: number, show: number): Move[] => [["main"], ["a1", "m1"], ["a2", "m2"], ["a3", "m3"]].flatMap((group, n) => group.map((card): Move => ({ card, at: f, len, to: { x: X + (n - show) * STEP, ...(n ? {} : { y: 960 }) }, curve: "glide", hit: n === show ? "slide" : false, db: -19 })));
 /** the pile leans a little more with every card */
 const lean = (i: number) => ({ x: X - 26 + i * 11 + (i % 2 ? 13 : -9), y: PILE + 8 - i * 7 + (i % 3) * 9, rot: [-3, 2, -1.5, 4, 1, 5, 3, 1.5, 6][i]!, s: S, lv: i + 1 });
 const NAME = "Mailinfra.co", NS = 158, NY = 764, name = typed(NAME, "bricolage", NS, { track: look.track });
@@ -25,8 +27,8 @@ export const film: Film = {
     ...mails.map((id, i) => ({ id, word: "Cold email", size: 84, wy: -284, back: { word: "Delivery\nfailed.", size: 112, color: BROWN, ink: WHITE }, x: X, y: 1250, s: S, z: 10 - i, from: T.main + 14, read: i === 0 })),
     { id: "inv", word: "Invoice\nmila hi\nnahi.", size: 116, wy: 50, color: BROWN, ink: WHITE, z: 40 },
     { id: "empty", z: 41 },
-    ...drops.map((id, i) => ({ id, word: "Cold email", size: 94, wy: -284, x: X + (i - 1) * STEP, y: 880, s: SMALL, z: 50 + i, from: T.mails - 1, read: i === 1 })),
-    { id: "a1", word: "Alag\ndomain", size: 128, wy: -20, z: 60 }, { id: "a3", word: "Alag\ndomain", size: 128, wy: -20, z: 61 }, { id: "a2", word: "Alag\ndomain", size: 128, wy: -20, z: 62 },
+    ...drops.map((id, i) => ({ id, word: "Cold email", size: 84, wy: -284, x: X + (i + 1) * STEP, y: 980, s: S, z: 50 + i, from: T.alag, read: i < 1 })),
+    ...alag.map((id, i) => ({ id, word: "Alag\ndomain", size: 112, wy: -190, x: X + (i + 1) * STEP, y: 980, s: S, z: 60 + i, from: T.alag, until: T.agli })),
     { id: "again", word: "Cold\nemail", color: BROWN, ink: WHITE, size: 124, wy: -60, x: -400, y: 1165, s: 0.72, rot: -7, z: 70, read: false },
     { id: "bill", word: "Invoice", size: 124, wy: -60, x: 1500, y: 1165, s: 0.72, z: 71 },
     { id: "r1", word: "Haan.", size: 138, wy: 20, z: 80, until: T.open - 1 },
@@ -60,18 +62,16 @@ export const film: Film = {
     { card: "main", at: T.slump + 2, len: 8, to: { rot: -5, x: X - 14 }, curve: "soft" },
     ...pile.map((card, i): Move => ({ card, at: T.sweep + Math.round((8 - i) * 0.7), len: 12, by: { x: 900, y: 1500, rot: 20 }, curve: "leave", hit: i % 4 ? false : "slide", db: -25 })),
     { card: "main", at: T.tidy, len: 5, to: { rot: 0 }, curve: "soft", hit: "tap", db: -18 },
-    { card: "main", at: T.tidy + 10, len: 18, to: { y: 2320 }, curve: "glide", hit: "slide", db: -25 },
+
     // one mail each, one after the other
-    ...deal(["a1", "a3", "a2"], { at: T.alag, each: 0, from: [1600, 1000], spin: 14, to: () => ({ x: X, y: 860, s: 1.2, rot: 0, lv: 1 }) }).map((m) => (m.card !== "a2" && m.hit ? { ...m, hit: false as const } : m)),
-    // one is three, with sky between them
-    ...alag.map((card, i): Move => ({ card, at: T.alag + 23, len: 15, to: { x: X + (i - 1) * STEP, y: 880, s: SMALL }, curve: "soft", hit: i ? false : "slide", db: -18 })),
+    // every domain has its own place in a long row: one mail from each, then all the way back to the main one
+    ...walk(T.alag, 15, 1), ...walk(366, 13, 2), ...walk(385, 12, 3), ...walk(401, 17, 0),
     ...drops.flatMap((card, i): Move[] => [
-      { card, at: T.mails + [10, 4, 16][i]!, len: 10, by: { y: -124 }, curve: "soft", hit: "slide", db: -24 },
-      { card, at: T.go + [6, 0, 12][i]!, len: 12, to: { y: -400 }, curve: "leave" }]),
-    ...alag.map((card, i): Move => ({ card, at: T.ask - 14 + i, len: 11, to: { x: -500 - (2 - i) * STEP }, curve: "leave", hit: i ? false : "slide", db: -26 })),
-    { card: "main", at: T.ask - 7, len: 16, to: { y: 960 }, curve: "glide", hit: "tap", db: -20 },
+      { card, at: [338, 352, 372][i]!, len: 10, by: { y: -192 }, curve: "soft", hit: "slide", db: -24 },
+      { card, at: [360, 379, 393][i]!, len: 11, to: { y: -620 }, curve: "leave", hit: false }]),
+    { card: "a1", at: 416, len: 12, by: { x: 420 }, curve: "glide" },
     // only one thing may lie on it
-    { card: "again", at: T.only - 20, len: 16, to: { x: 322, lv: 1 }, curve: "slide", hit: "card", db: -22 },
+    { card: "again", at: T.only - 21, len: 14, to: { x: 322, lv: 1 }, curve: "slide", hit: "card", db: -22 },
     { card: "bill", at: T.only + 3, len: 15, to: { x: X, lv: 1 }, curve: "slide", hit: "tap", db: -24 },
     ...push("again", { by: "bill", at: T.only + 3, len: 15, dir: "left", db: -15 }),
     { card: "again", at: T.only + 18, len: 8, to: { x: -420 }, curve: "leave" },
@@ -115,10 +115,10 @@ export const film: Film = {
     { say: "Reply:", on: "r1", x: -205, y: -272, size: 88, at: 0, align: "l", read: false },
     { say: "Reply:", on: "r2", back: true, x: -205, y: -272, size: 88, at: 0, align: "l", read: false },
     { say: "Reply:", on: "r2", x: -205, y: -272, size: 88, at: 0, align: "l", read: false },
-    { say: NAME, x: X, y: NY, size: NS, at: T.close + 14, out: T.dot + 10, color: BROWN },
+    { say: NAME, x: X, y: NY, size: NS, at: T.close + 14, out: T.dot + 8, color: BROWN },
     // without its own point as soon as the sun covers it
-    { say: "Mailinfra", x: X - name.w / 2, y: NY, size: NS, at: T.dot + 10, color: BROWN, align: "l", read: false },
-    { say: "co", x: X + name.w / 2, y: NY, size: NS, at: T.dot + 10, color: BROWN, align: "r", read: false },
+    { say: "Mailinfra", x: X - name.w / 2, y: NY, size: NS, at: T.dot + 8, color: BROWN, align: "l", read: false },
+    { say: "co", x: X + name.w / 2, y: NY, size: NS, at: T.dot + 8, color: BROWN, align: "r", read: false },
   ],
   camera: [{ at: T.gone + 4, len: 32, v: [540, 890, 1.09], curve: "glide" }],
   rest_from: T.free + 60,

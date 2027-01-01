@@ -13,7 +13,7 @@ Ground sky blue, good cards white, bad news deep brown, the only coral thing is 
 | Aur ek reply bhi nahi. | "Reply:" and nothing under it. An empty card, laid down softly. |
 | (silence) | That one was too much. The pile slides over. |
 | Chalo, kal phir se. | Swept away. The card under it is straightened with one tap. |
-| Cold email apne alag domains se. | One large "Alag domain"; it is three, with sky between them. One mail from each, one after the other. |
+| Cold email apne alag domains se. | The table moves on: every "Alag domain" has its own place in a row, full size. One mail from each, then all the way back. |
 | Main domain? Sirf invoices ke liye. | A cold email, brown already, tries it again. The invoice knocks it off the card, and goes out. |
 | Agli subah. | The first picture again, the sun a little higher. |
 | Reply. Reply. Kab call karein? | Two cards come back. The second has an empty "Reply:" for a moment: again? No. |
