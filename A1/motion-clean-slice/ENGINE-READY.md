@@ -29,3 +29,11 @@ Read `studio/src/v4/starter-clean-slice/film.ts` (each part once) and the types 
 - Sounds of cuts, joins, blows are made by themselves (`sound: false` or a name on a move; `auto: { notes: ["D3", "A3"] }`).
 
 Names stay. Missing something? Write it as a general part into the kit folder and into `reels/<id>/ENGINE-ISSUES.md`; I read that.
+
+## News for film B (kit after your first cut, your three parts are in)
+Merge `claude/clean-slice` again: your film renders on it.
+- A text in a gap is now there only while it *fits* (no half letters over the edges). `wipe: true` brings the old way back.
+- After a `click` with `recoil` the hair stays closed (it used to open again for 8 frames).
+- `start: { y: -400 }` for a body that begins elsewhere, `lands: "thud"` for the sound at the end of a move, `cuts: [{ y: 948 }]` or `{ x: 700 }` in world px. That answers 4 and 6 of your issues.
+- `slice_check` on your first cut: "warm" stands unread for 31 frames (647 to 678), one frame too many: `len: 10` or `tease`.
+- What critics said about 284: nothing may stand broken for over a second unless it is the joke; a caption comes *with* the click, not before it.
