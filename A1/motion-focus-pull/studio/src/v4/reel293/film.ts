@@ -80,7 +80,7 @@ export const film: Film = {
     { id: "cold", text: "Cold email ke liye", seen: "stack", x: 353, y: 1060, size: 84, z: 1, align: "l", track: -4, in: T.cold - 12, gather: 16, out: T.alag + 19, scatter: 11 },
     ...domains,
     { id: "late", text: "Do hafte\nbaad,", seen: "late", x: 84, y: 900, size: 208, z: 0.62, align: "l", lead: 0.96, track: -11, in: T.late - 6, gather: 10, out: T.ek, scatter: 14 },
-    { id: "ek", text: "sirf ek line:", seen: "late", x: 540, y: 1095, size: 164, z: 0.42, track: 4, in: T.ek - 15, gather: 14, out: T.pull + 8, scatter: 8 },
+    { id: "ek", text: "sirf ek line:", seen: "late", x: 540, y: 1095, size: 163, z: 0.42, track: -2, in: T.ek - 15, gather: 14, out: T.pull + 8, scatter: 8 },
     // the end: the light is a dot once more
     { id: "setup", text: "Yeh poora setup", seen: "brand", x: NAME.x, y: 640, size: 82, z: 0.55, align: "l", in: T.setup - 3, gather: 10, out: T.free, scatter: 12 },
     // comes to us out of the distance, as the reply did; makes room when the address is said
