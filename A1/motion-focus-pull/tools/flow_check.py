@@ -33,7 +33,7 @@ for x in film["texts"]:
     if stay > 200 and not x.get("set") and x["out"] < film["frames"]:
         note.append(f"'{say}' stays {stay} frames")
 if film["frames"] - film["rest_from"] < (film["frames"] // 3 if short else 75):
-    bad.append(f"last information arrives {film['frames'] - film['rest_from']} frames before the end, needs {film['frames'] // 3 if short else 75}")
+    bad.append(f"last information arrives {film['frames'] - film['rest_from']} frames before the end (rest_from in film.ts says frame {film['rest_from']}), needs {film['frames'] // 3 if short else 75}")
 if not short and not 540 <= film["frames"] <= 840:
     bad.append(f"length {film['frames']} frames, wanted 540 to 840")
 g = film["grounds"]

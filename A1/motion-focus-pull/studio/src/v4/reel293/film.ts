@@ -31,7 +31,7 @@ const lamps = (name: string, seen: string, z: number, out: number, all: [number,
 export const film: Film = {
   id: "293-hinglish-focus-pull",
   frames: T.end,
-  look: { ground: [[0, "#0D3145", "#061A27"]], light: [700, 560, 1500], ink: "#F7E8CC", soft: "#B9C6C2", accent: "#F5A32B", face: FACE },
+  look: { ground: [[0, "#0D3145", "#061A27"]], light: [700, 560, 1500], ink: "#F7E8CC", soft: "#B9C6C2", accent: "#F5A32B", face: FACE, clear: 0.95 },
   lens: { mm: 85, blades: 0, breath: 0.4 },
   poses: {
     home: {}, home2: { z: 0.05 }, desk: { z: 0.5 }, plan: { z: 1 }, plan2: { z: 1.03 }, list: { z: 1.9 }, main: { z: 2 }, dark: { z: 2.2 }, dark2: { z: 2.26 },
@@ -40,7 +40,7 @@ export const film: Film = {
     brand: { show: "light", x: 800, y: 410, d: 3.4 }, brand2: { show: "light", x: 800, y: 410, d: 3.385 },
   },
   things: [
-    { id: "reply", text: "reply aaya", x: MOON.x + stopOf.x - 0.085 * LINE - stopOf.w / 2, y: MOON.y - stopOf.y, size: LINE, z: 14, align: "r", in: T.pull + 6, gather: 18, out: T.setup + 4, scatter: 14, last: T.reply + 14 },
+    { id: "reply", text: "reply aaya", x: MOON.x + stopOf.x - 0.085 * LINE - stopOf.w / 2, y: MOON.y - stopOf.y, size: LINE, z: 14, align: "r", in: T.pull + 6, gather: 18, out: T.setup, scatter: 14, last: T.reply + 14 },
     { id: "light", form: disc(stopOf.w / 2), x: MOON.x, y: MOON.y, z: 14, ink: "accent", lamp: 0.5, set: true,
       move: [{ at: T.land - 26, len: 26, seen: "brand", x: NAME.x + dotOf.x, y: NAME.y + dotOf.y, z: 0.55, s: dotOf.w / stopOf.w, curve: "glide" }] },
     { id: "raat", text: "Raat ke\ndo baje.", x: 84, y: 930, size: 250, z: 1.5, align: "l", lead: 0.94, track: -14, out: T.dev, scatter: 10 },
@@ -67,7 +67,7 @@ export const film: Film = {
     { id: "late", text: "Do hafte\nbaad,", seen: "late", x: 84, y: 900, size: 208, z: 0.62, align: "l", lead: 0.96, track: -11, in: T.late - 10, gather: 14, out: T.ek, scatter: 14 },
     { id: "ek", text: "sirf ek line:", seen: "late", x: 540, y: 1150, size: 166, z: 0.42, track: -8, in: T.ek - 15, gather: 14, out: T.pull + 12, scatter: 12 },
     // the end: the light is a dot once more
-    { id: "setup", text: "Yeh poora setup", seen: "brand", x: NAME.x, y: 690, size: 82, z: 0.55, align: "l", in: T.setup - 6, gather: 12, out: T.free, scatter: 12 },
+    { id: "setup", text: "Yeh poora setup", seen: "brand", x: NAME.x, y: 690, size: 82, z: 0.55, align: "l", in: T.setup - 3, gather: 10, out: T.free, scatter: 12 },
     { id: "brand", text: "Mailinfra", seen: "brand", x: NAME.x, y: NAME.y, size: NAME.size, z: 0.55, align: "l", in: T.brand - 16, gather: 16 },
     { id: "karta", text: "karta hai.", seen: "brand", x: NAME.x, y: 950, size: 82, z: 0.55, align: "l", in: T.karta - 15, gather: 14, out: T.free, scatter: 12 },
     { id: "co", text: "co", seen: "brand", x: NAME.x + cOf.x - cOf.w / 2, y: NAME.y, size: NAME.size, z: 0.55, align: "l", in: T.start - 8, gather: 14 },
@@ -88,7 +88,7 @@ export const film: Film = {
   stop: [{ at: 0, f: 1.4 }, { at: T.alag + 20, f: 6, len: 14 }, { at: T.late - 9, f: 1.4, len: 12 }],
   camera: [
     { at: 0, pose: "home" }, { at: 1, pose: "home2", len: 42, curve: "even" }, { at: T.dev - 12, pose: "desk", len: 24 }, { at: T.plan - 16, pose: "plan", len: 22 }, { at: T.plan + 6, pose: "plan2", len: 24 },
-    { at: T.list - 10, pose: "list", len: 30 }, { at: T.main - 14, pose: "main", len: 26 },
+    { at: T.list - 7, pose: "list", len: 28 }, { at: T.main - 14, pose: "main", len: 26 },
     { at: T.spam + 12, pose: "dark", len: 24 }, { at: T.nahi + 8, pose: "dark2", len: 26 }, { at: T.cold - 18, pose: "stack", len: 22 }, { at: T.alag - 2, pose: "apart", len: 30 },
     { at: T.late - 12, pose: "late", len: 22 }, { at: T.ek - 34, pose: "late2", len: 50 },
     { at: T.reply - 3, pose: "line", len: 28 }, { at: T.reply + 20, pose: "line2", len: 18 }, { at: T.setup - 22, pose: "brand", len: 24 }, { at: T.brand, pose: "brand2", len: T.end - T.brand, curve: "even" },

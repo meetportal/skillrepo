@@ -10,6 +10,7 @@ export type Look = {
   ink: string; soft?: string; accent: string; face: string;
   /** Far things take on this share of the ground, 0 to 1, at `hazeAt` metres and beyond. */
   haze?: number; hazeAt?: number;
+  /** What gathers or dissolves also gets thinner: over this share of the way, 0.3 to 1, default 0.34. Light type on a dark ground wants 0.9, or a grey veil is left. */ clear?: number;
 };
 export type Lens = { mm?: number; blades?: number; breath?: number; shutter?: number };
 /** x, y: px that a thing 4 m away shifts; z: metres forward. Or: go where the thing `show` stands at x, y px (the middle of its ink, default the middle of the lens) at d metres. */
@@ -145,7 +146,7 @@ export const piecesAt = (film: Film, f: number): Piece[] => {
       const stem = (t.form ? Math.min(p.box[2] - p.box[0], p.box[3] - p.box[1]) : 90) * k, away = Math.max(t.gather ? 1 - lin(f, (t.in ?? 0) - 1, (t.in ?? 0) + t.gather) : 0, t.scatter ? lin(f, (t.out ?? film.frames) - 1 - t.scatter, (t.out ?? film.frames)) : 0);
       const r = Math.hypot(blurOf(film, stop, s, d), (t.form ? 2.2 : 9) * stem * Math.pow(away, 1.9)), c = Math.cos((w.rot * Math.PI) / 180), n = Math.sin((w.rot * Math.PI) / 180), cs = [[0, 1], [2, 1], [2, 3], [0, 3]].map(([i, j]) => [x + (p.box[i!]! * c - p.box[j!]! * n) * k, y + (p.box[i!]! * n + p.box[j!]! * c) * k]);
       const hz = film.look.haze ? film.look.haze * clamp(d / (film.look.hazeAt ?? 12)) : 0, ink = inkAt(film, t, f);
-      out.push({ id: t.id, d, r, k, x, y, rot: w.rot, vx: (b[0]! - a[0]!) * shutter, vy: (b[1]! - a[1]!) * shutter, outlines: p.outlines, rule: t.form ? "evenodd" : "nonzero", box: [Math.min(...cs.map((v) => v[0]!)), Math.min(...cs.map((v) => v[1]!)), Math.max(...cs.map((v) => v[0]!)), Math.max(...cs.map((v) => v[1]!))], ink: hz ? mixHex(ink, groundAt(film, f)[0], hz) : ink, power: t.power ?? 1, lamp: t.lamp, stem, here: t.lamp ? (1 - away) ** 2 : clamp((1 - away) / 0.34) });
+      out.push({ id: t.id, d, r, k, x, y, rot: w.rot, vx: (b[0]! - a[0]!) * shutter, vy: (b[1]! - a[1]!) * shutter, outlines: p.outlines, rule: t.form ? "evenodd" : "nonzero", box: [Math.min(...cs.map((v) => v[0]!)), Math.min(...cs.map((v) => v[1]!)), Math.max(...cs.map((v) => v[0]!)), Math.max(...cs.map((v) => v[1]!))], ink: hz ? mixHex(ink, groundAt(film, f)[0], hz) : ink, power: t.power ?? 1, lamp: t.lamp, stem, here: t.lamp ? (1 - away) ** 2 : ((v) => (film.look.clear ? v * v * (3 - 2 * v) : v))(clamp((1 - away) / (film.look.clear ?? 0.34))) });
     }
     void mid;
   }
