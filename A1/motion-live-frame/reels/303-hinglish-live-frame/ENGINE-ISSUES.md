@@ -8,7 +8,9 @@ No fault stopped this film. New parts, in `studio/src/v4/kits/live-frame/acts.ts
 Devices worth a row in the table:
 
 - **Word in the word.** The edge cuts a word so that another one is left ("domain", "main"). Write the two parts as two texts, the part that goes as `outside` with `inside: WHITE`: it changes colour on the edge by itself and can walk away.
-- **Too close, three times.** Panes with `hold: "pane"`, one world, each with its own `view` at zoom 3.6; `shape` to `part(box, i, 3, "columns")` and `camera` to zoom 1 at the same frames: three pictures are one word. Join with a pane `from` nothing, same box.
+- **Bud and split.** A copy of a pane rises from behind it (lower in the list), then `from: "row"` with a `box` for each part: one becomes three, each with its own word.
+- **Three are one.** `shape` of each to `part(box, i, 3, "columns")`, 1 px wider than its part but the last; the name rises in the shared world at the same time.
+- Tried and left out: three close-ups of one name that join. Strong as a picture, but nobody knew what the three were.
 - **A storey lower.** With each heavy word the lower edge gives way by one line, `soft`, 8 frames.
 - **Flat.** A tired pane: height 90, its word at `sy: 0.36`, `sx` up to the width.
 

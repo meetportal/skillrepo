@@ -18,7 +18,7 @@ food("f1", "a", 478, 1190, 124); food("f2", "a", 872, 1190, 140);
 const domain = things.shift()!;
 const PS = 262, L = [568, 898, 1228];
 things.push(domain,
-  { id: "flood", world: "a", draw: letter(196, 130, { width: 8 }), x: 540, y: -180, at: 246, ink2: CORAL, many: { nx: 8, ny: 18, dx: 172, dy: 112, brick: true, lag: 1.05 }, cut: true, move: [{ at: 246, len: 13, y: 1930, curve: "fall" }] },
+  { id: "flood", world: "a", draw: letter(196, 130, { width: 8 }), x: 540, y: -180, at: 250, ink2: CORAL, many: { nx: 8, ny: 18, dx: 172, dy: 112, brick: true, lag: 1.05 }, cut: true, move: [{ at: 250, len: 13, y: 1930, curve: "fall" }] },
   { id: "poori", world: "a", say: "Poori", size: PS, align: "l", x: 90, y: L[0]!, ink: WHITE, at: T.poori - 1, enter: "drop", len: 8, out: 284, leave: "drop" },
   { id: "list", world: "a", say: "list", size: PS, align: "l", x: 90, y: L[1]!, ink: WHITE, at: T.list - 1, enter: "drop", len: 8, out: 285, leave: "drop" },
   { id: "saath", world: "a", say: "ek saath", size: fit("ek saath", 900, F), align: "l", x: 90, y: L[2]! - 60, ink: WHITE, at: T.ek - 1, enter: "drop", len: 8, beats: [T.ek - 1, T.saath - 1], out: 286, leave: "drop" },
@@ -37,17 +37,17 @@ const panes: Pane[] = [
 
 // ---- 4: it bursts; what is left lies flat ----
 const CRACK = 286, BURST = 295, BIG: Rect = [14, 18, 1052, 1884];
-const MS = 160, MX = 110, DOW = widthOf("do", MS, F), MAINW = widthOf("main", MS, F), GAP = widthOf("domain", MS, F) - DOW - MAINW, DW = DOW + GAP + MAINW;
+const MS = 148, MX = 110, DOW = widthOf("do", MS, F), MAINW = widthOf("main", MS, F), GAP = widthOf("domain", MS, F) - DOW - MAINW, DW = DOW + GAP + MAINW;
 const MB: Rect = [70, 330, DW + 80, 262], MM: Rect = [MX + DOW + GAP - 40, 330, MAINW + 80, 262], ML: Rect = [70, 330, MAINW + 80, 262], MY = MB[1] + 206;
-const FL = 90, flatY = 1060, K = 860 / DW, SLEEP = 1190;
+const FL = 90, flatY = 1060, K = 860 / DW, SLEEP = 1226;
 const flat = (y: number): Rect => [70, y, 940, FL], base = (y: number) => y + FL - 18;
 const TILT = 499;
 const wordKeys = (x: number, x2: number): Move[] => [{ at: BURST + 3, len: 11, y: base(flatY), sy: 0.36, sx: K, x: x2, curve: "fall" }, { at: 325, len: 13, y: base(560), curve: "soft" }, { at: 339, len: 13, y: base(1090), curve: "fall" }, { at: 366, len: 14, y: base(SLEEP), curve: "hand" }, { at: TILT, len: 16, y: MY, sy: 1, sx: 1, x, curve: "hand" }];
-const mx = MX + DOW + GAP, mx2 = MX + (DOW + GAP) * K, BACK = 566, low = 1226, LY = 200, TX = 74, L1 = MB[1] + 262 + 200;
+const mx = MX + DOW + GAP, mx2 = MX + (DOW + GAP) * K, BACK = 566, low = 1226, LY = 188, TX = 74, L1 = MB[1] + 262 + 200;
 things.push({ id: "main", world: "m", say: "main", size: MS, align: "l", x: mx2, y: 950, sx: K, sy: 1.2, ink: WHITE, at: BURST, cut: true, move: [...wordKeys(mx, mx2), { at: T.do - 17, len: 14, x: 110, curve: "hand" }, { at: BACK, len: 18, x: 110, y: base(low), sy: 0.36, curve: "hand" }, { at: 654, len: 12, y: base(1930), curve: "fall" }] });
 things.push({ id: "do-in", world: "m", say: "do", size: MS, align: "l", x: MX, y: 950, sx: K, sy: 1.2, ink: WHITE, at: BURST, out: TILT, cut: true, move: wordKeys(MX, MX) });
 const DOX = TX + widthOf("karne do", MS, F) - DOW;
-outside.push({ id: "do", say: "do", size: MS, align: "l", x: MX, y: 950, sx: K, sy: 1.2, ink: AUB, inside: WHITE, at: TILT, out: 574, leave: "drop", cut: true, move: [...wordKeys(MX, MX), { at: T.do - 19, len: 12, x: DOX + 190, curve: "hand" }, { at: T.do - 19, len: 7, y: MB[1] - 20, curve: "soft" }, { at: T.do - 11, len: 10, y: L1 + 2 * LY, curve: "fall" }, { at: T.do - 2, len: 6, x: DOX, curve: "soft" }] });
+outside.push({ id: "do", say: "do", size: MS, align: "l", x: MX, y: 950, sx: K, sy: 1.2, ink: AUB, inside: WHITE, at: TILT, out: 574, leave: "drop", cut: true, move: [...wordKeys(MX, MX), { at: T.do - 19, len: 12, x: DOX + 150, curve: "hand" }, { at: T.do - 19, len: 7, y: MB[1] - 20, curve: "soft" }, { at: T.do - 11, len: 10, y: L1 + 2 * LY, curve: "fall" }, { at: T.do - 2, len: 6, x: DOX, curve: "soft" }] });
 panes.push(...burst("a", BIG, { at: CRACK, go: BURST }));
 outside.push(
   { id: "pet", say: "Pet", size: 250, align: "l", x: 84, y: 640, at: BURST + 6, out: 340, move: [{ at: 322, len: 12, dy: -1500, curve: "fall" }] },
@@ -69,10 +69,10 @@ outside.push(
 );
 
 // ---- 6: three small ones, each a domain of its own, fed a little ----
-const FOOT = 690, W3 = 292, TALL = [112, 190, 290, 400], UP = 1170, MINI = fit("domain", 244, F), LAB = FOOT - 30;
+const FOOT = 690, W3 = 292, TALL = [112, 190, 290, 400], UP = 1170, MINI = fit("domain", 256, F), LAB = FOOT - 30;
 const col = (i: number, n: number, up = 0): Rect => [70 + i * 324, FOOT - TALL[n]! - up, W3, TALL[n]!];
 const fed = [[T.dh1 - 1, T.bada - 1], [T.dh1 + 4, T.bada + 4], [T.dh1 + 9, T.bada + 9]];
-const E1: Rect = [70, 300, 940, 560], NS = fit("Mailinfra", 860, F), NAMEY = E1[1] + E1[3] - 46, JOIN = 656, HB = T.reply + 1;
+const E1: Rect = [70, 300, 940, 470], NS = fit("Mailinfra", 860, F), NAMEY = E1[1] + E1[3] - 46, JOIN = 656, HB = T.reply + 1;
 const ROW: Rect = [70, FOOT - TALL[0]!, 940, TALL[0]!], UPS = 379, S1 = T.alag - 1, S2 = T.domains - 1;
 panes.push(
   { id: "row", at: UPS, box: [70, SLEEP, 940, FL], view: [540, 960, 1], hold: "world", world: "s", shape: [{ at: UPS, len: 16, box: ROW, curve: "glide" }] },
@@ -105,19 +105,19 @@ outside.push(
 const name = { say: "Mailinfra", size: NS, align: "l" as const, x: 110, y: NAMEY, ink: AUB, at: JOIN + 5, enter: "rise" as const, len: 13 };
 things.push({ id: "name-s", world: "s", ...name, cut: true }, { id: "name", world: "end", ...name, move: hopMove(NAMEY, LAST, 84, 1) });
 panes.push({ id: "end", at: JOIN + 18, box: E1, view: [540, 960, 1], hold: "world", world: "end", shape: hopBox(E1, LAST, 84, 1) });
-const OFFER = fit("Paise tab, jab kaam kare.", 932, F);
+const OFFER = fit("Free mein start karo.", 932, F);
 outside.push(
-  { id: "free", say: "Free mein start karo.", size: OFFER, align: "l", x: 74, y: 992, at: T.free - 2, enter: "rise", beats: [T.free - 2, T.mein - 1, T.start - 2, T.fkaro - 2] },
-  { id: "paise", say: "Paise tab, jab kaam kare.", size: OFFER, align: "l", x: 74, y: 1088, at: T.paise - 2, enter: "rise", beats: [T.paise - 2, T.tab - 4, 755, 759, 763] },
-  { id: "addr", say: "mailinfra.co", size: 104, align: "l", x: 74, y: 1270, at: T.start + 1, enter: "rise" },
+  { id: "free", say: "Free mein start karo.", size: OFFER, align: "l", x: 74, y: 880, at: T.free - 2, enter: "rise", beats: [T.free - 2, T.mein - 1, T.start - 2, T.fkaro - 2] },
+  { id: "paise", say: "Paise tab,\njab kaam kare.", size: OFFER, leading: 1.55, align: "l", x: 74, y: 985, at: T.paise - 2, enter: "rise", beats: [T.paise - 2, T.tab - 4, 755, 759, 763] },
+  { id: "addr", say: "mailinfra.co", size: 104, align: "l", x: 74, y: 1272, at: T.start + 1, enter: "rise" },
   { id: "yeh", say: "Yeh hai tumhara", size: fit("Yeh hai tumhara", 900, F), align: "l", x: 74, y: 540, at: 1, enter: "rise", beats: [1, 14, 17], out: 62, leave: "rise" },
   { id: "khush", say: "Kitna khush hai.", size: fit("Kitna khush hai.", 900, F), align: "l", x: 74, y: 1096, at: T.kitna - 2, enter: "rise", beats: [T.kitna - 2, T.khush - 2, T.khai - 1], out: 106, leave: "drop" },
   { id: "roz", say: "Roz thode se emails.", size: fit("Roz thode se emails.", 930, F), align: "l", x: 74, y: 1200, at: T.roz - 2, enter: "rise", beats: [T.roz - 2, T.thode - 2, T.se - 2, T.emails - 1], out: 174, leave: "drop" },
-  { id: "par", say: "Par tumne\nkya kiya?", size: fit("kya kiya?", 820, F), align: "l", x: 84, y: 850, leading: 1.4, at: T.par - 2, enter: "rise", beats: [T.par - 2, T.tumne - 2, T.kya - 2, T.kiya - 2], out: 216, cut: true },
+  { id: "par", say: "Par tumne\nkya kiya?", size: fit("kya kiya?", 820, F), align: "l", x: 84, y: 850, leading: 1.4, at: T.par - 2, enter: "rise", beats: [T.par - 2, T.tumne - 2, T.kya - 2, T.kiya - 2], out: 219, leave: "drop", cut: true },
 );
 
 // back to front: the dark, the tired one over it, the pieces that fly over both
-const back = ["dark", "m"];
+const back = ["dark", "row", "m"];
 panes.sort((a, b) => (back.indexOf(b.id) >= 0 ? 1 : 0) - (back.indexOf(a.id) >= 0 ? 1 : 0) || back.indexOf(a.id) - back.indexOf(b.id));
 
 export const film: Film = {

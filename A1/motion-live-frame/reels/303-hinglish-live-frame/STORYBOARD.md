@@ -6,7 +6,7 @@
 
 **Signature.** "domain" holds "main". The edge of the frame cuts "do" off and leaves "main" to rest; the "do" that was cut off hops over the frame and is the last word of the sentence: "main wale ko aaram karne do".
 
-**Second device.** The three small frames are too close to something to read it. When they meet, it is the name.
+**Second device.** A new domain rises out of the tired one and is split into three. Each has its own name until they meet; then it is one name.
 
 | Frames | Voice | Picture |
 |---|---|---|
@@ -16,9 +16,9 @@
 | 213 to 295 | Poori list ek saath khila di. | with each word the frame has to drop a storey; then the flood, up to the edge of the screen; silence; cracks |
 | 295 to 327 | Pet kharab. | twelve pieces leave; the domain falls flat |
 | 328 to 387 | Seedha spam mein. | the dark opens under it; it falls in; it is pulled back out; nothing |
-| 388 to 498 | Cold email ke liye alag domains paalo. Dheere dheere bada karo. | three small frames, a letter each, a step larger each time |
-| 499 to 566 | Main wale ko aaram karne do. | the signature; then the frame lies down for the rest of the film |
-| 567 to 624 | Pehla reply aaya. | a mint letter comes out of the top of the middle one; the others hop |
-| 625 to 831 | Khayal rakhne ka kaam? Mailinfra ka. Free mein start karo. Paise tab, jab kaam kare. | three are one, and it is the name, in the shape of the first picture; the reply drops in, one gulp |
+| 379 to 498 | Cold email ke liye alag domains paalo. Dheere dheere bada karo. | a new frame rises out of the flat one and is split into three; a letter each, a step larger each time |
+| 499 to 566 | Main wale ko aaram karne do. | the signature; then the frame lies down |
+| 567 to 624 | Pehla reply aaya. | a mint letter comes out of the top of the middle one, as wide as the frame |
+| 625 to 839 | Khayal rakhne ka kaam? Mailinfra ka. Free mein start karo. Paise tab, jab kaam kare. | three are one, and it is the name, in the shape of the first picture; one hop, as at the beginning |
 
 Left out of the track: the invoices, the consolation, two calls of "dekho".
