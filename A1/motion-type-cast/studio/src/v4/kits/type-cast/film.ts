@@ -15,7 +15,7 @@ export type Line = {
   x?: number; y?: number; align?: Side; size?: number; width?: number; block?: boolean; gap?: number; lead?: number; rot?: number; colour?: string;
   manner?: Manner; beats?: number[]; enter?: Enter; exit?: Exit; exitLen?: number; enterLen?: number;
   moves?: Move[]; recast?: Recast[]; stop?: { at: number; after: number }; push?: { by: string; dx?: number; dy?: number; len?: number }[];
-  from?: { line: string; len?: number }; shiver?: { at: number; len: number; px?: number }[]; tip?: { at: number; len?: number; rot: number; curve?: Curve }[]; open?: { at: number; len?: number; px: number; curve?: Curve }[]; drift?: number; climb?: number; set?: boolean; over?: boolean; quick?: boolean;
+  from?: { line: string; len?: number }; shiver?: { at: number; len: number; px?: number }[]; tip?: { at: number; len?: number; rot: number; curve?: Curve }[]; open?: { at: number; len?: number; px: number; curve?: Curve }[]; shove?: string; under?: { at: number; colour: string }; drift?: number; climb?: number; set?: boolean; over?: boolean; quick?: boolean;
 };
 export type Ground = { at: number; colour: string; how?: "cut" | "up" | "down" | "left" | "right"; len?: number; top?: number; bottom?: number; from?: number };
 export type Film = {
@@ -23,7 +23,7 @@ export type Film = {
   bed?: Record<string, unknown>[]; sounds?: Record<string, unknown>[]; fx_db?: number; bed_db?: number;
 };
 /** One letter as it stands in a frame. `box` is its ink on the screen. */
-export type Sign = { key: string; d: string; x: number; y: number; s: number; rot: number; fill: string; line: string; word: number; ch: string; role: string; box: [number, number, number, number]; clip?: [number, number, number, number]; still: boolean };
+export type Sign = { key: string; d: string; x: number; y: number; s: number; rot: number; fill: string; line: string; word: number; ch: string; role: string; box: [number, number, number, number]; clip?: [number, number, number, number]; under?: { fill: string; band: [number, number, number, number] }; still: boolean };
 
 export const MANNERS: Record<Manner, Partial<Line>> = {
   say: { size: 88 }, shout: { width: 920, block: true, enter: "drop" }, aside: { size: 46, enter: "cut" }, whisper: { size: 36, enter: "spell" }, mutter: { size: 30, enter: "cut" },
@@ -89,7 +89,7 @@ const plans = new WeakMap<Film, Map<string, Plan>>();
 const bare = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 export const findWord = (words: Word[], w: number | string) => (typeof w === "number" ? w : words.findIndex((q) => bare(q.t) === bare(w)));
 const ENTER: Record<Enter, number> = { cut: 0, drop: 8, push: 7, rise: 12, left: 12, right: 12, grow: 10, spell: 2, knock: 5 };
-const EXIT: Record<Exit, number> = { cut: 0, up: 8, down: 8, left: 8, right: 8, shrink: 7, drain: 18, sink: 9, topple: 18, shoved: 16 };
+const EXIT: Record<Exit, number> = { cut: 0, up: 8, down: 8, left: 8, right: 8, shrink: 7, drain: 18, sink: 9, topple: 20, shoved: 16 };
 
 export const planOf = (film: Film): Map<string, Plan> => {
   const hit = plans.get(film); if (hit) return hit;
@@ -145,8 +145,31 @@ const baseOf = (film: Film, p: Plan, f: number) => {
   if (l.climb !== undefined) { const rows = p.states[0]!.lay.rows, ids = [...new Set(p.words.map((w) => w.row))]; ids.forEach((row, i) => { const to = l.climb! - rows[i]!.y; if (!i || to >= v.y) return; const on = p.on[p.words.findIndex((w) => w.row === row)]!, t = soft(f, on - 3, 11); if (t > 0 && t < 0.998) still = false; v.y = mix(v.y, to, t); }); }
   for (const q of l.push ?? []) { const at = planOf(film).get(q.by)?.line.at; if (at === undefined) throw new Error(`line "${l.id}": push finds no line "${q.by}"`); const t = soft(f, at + 1, q.len ?? 9); if (t > 0 && t < 0.998) still = false; v.x += (q.dx ?? 0) * t; v.y += (q.dy ?? 0) * t; }
   for (const q of l.shiver ?? []) { const t = lin(f, q.at, q.at + q.len); if (t > 0 && t < 1) { v.x += Math.sin((f - q.at) * 2.1) * (q.px ?? 7) * (1 - t) ** 1.5; still = false; } }
+  // keeps its front on the line it knocks over until it has come to its own place; `x` is that place
+  if (l.shove) {
+    const q = planOf(film).get(l.shove); if (!q) throw new Error(`line "${l.id}": shove finds no line "${l.shove}"`);
+    const mine = p.states[0]!.lay.rows, xh = faceOf(film, l.role).xh, w = Math.max(...mine.map((m) => m.x1)), front = frontOf(film, q, f, v.y - xh * mine[0]!.size / xh, v.y) - 8 - w, k = 40, d = v.x - front;
+    const t = d > k ? front : d < -k ? v.x : front - ((k - d) ** 2) / (4 * k); if (Math.abs(t - v.x) > 0.5) still = false; v.x = Math.min(v.x, t);
+  }
   if (l.drift) v.size *= 1 + (l.drift - 1) * lin(f, l.at, Math.min(p.out, film.frames));
   return { ...v, still };
+};
+
+/** How far a line leans at a frame, and over which point. */
+const leanOf = (film: Film, p: Plan, f: number) => {
+  const toppling = f >= p.out && p.exit === "topple"; let a = 0, moving = toppling;
+  for (const q of p.line.tip ?? []) { const t = CURVES[q.curve ?? "hand"](f, q.at, q.len ?? 12); if (t > 0 && t < 0.998) moving = true; a = mix(a, q.rot, t); }
+  const t = toppling ? lin(f, p.out, p.out + p.exitLen) : 0, side = a < 0 ? -1 : 1; a = mix(a, 90 * side, 0.4 * t + 0.6 * t * t);
+  const bx = signsOf(film, p, Math.max(f, p.on[p.on.length - 1]!), true).map((q) => q.box), px = side > 0 ? Math.max(...bx.map((q) => q[2])) : Math.min(...bx.map((q) => q[0])), py = Math.max(...bx.map((q) => q[3]));
+  const c = Math.cos((a * Math.PI) / 180), z = Math.sin((a * Math.PI) / 180), dx = (side > 0 ? 1120 - px : -40 - px) * t ** 3;
+  return { a, moving, turn: (x: number, y: number): [number, number] => [px + (x - px) * c - (y - py) * z + dx, py + (x - px) * z + (y - py) * c] };
+};
+/** The left edge of a leaning or falling line between two heights: its rows as turned boxes. */
+const frontOf = (film: Film, p: Plan, f: number, top: number, bottom: number) => {
+  const { turn } = leanOf(film, p, f), rows = new Map<number, number[]>(); let x = 1e4;
+  for (const s of signsOf(film, p, Math.max(f, p.on[p.on.length - 1]!), true)) { const y = Math.round(s.y), b = rows.get(y); rows.set(y, b ? [Math.min(b[0]!, s.box[0]), Math.min(b[1]!, s.box[1]), Math.max(b[2]!, s.box[2]), Math.max(b[3]!, s.box[3])] : [...s.box]); }
+  for (const b of rows.values()) { const k = [turn(b[0]!, b[1]!), turn(b[2]!, b[1]!), turn(b[2]!, b[3]!), turn(b[0]!, b[3]!)]; k.forEach((u, i) => { const v = k[(i + 1) % 4]!; for (let n = 0; n <= 24; n++) { const t = n / 24, y = mix(u[1], v[1], t); if (y >= top && y <= bottom) x = Math.min(x, mix(u[0], v[0], t)); } }); }
+  return x;
 };
 
 const signsOf = (film: Film, p: Plan, f: number, bare_ = false): Sign[] => {
@@ -223,14 +246,12 @@ const signsOf = (film: Film, p: Plan, f: number, bare_ = false): Sign[] => {
     void role; put(key, d, c, x, y, s, fill, bx, e);
   }
   // the whole line leans on the corner of its foot, or falls over it
-  const toppling = leaving && p.exit === "topple";
-  if (!bare_ && out.length && (l.tip || toppling)) {
-    let a = 0, moving = toppling; for (const q of l.tip ?? []) { const t = CURVES[q.curve ?? "hand"](f, q.at, q.len ?? 12); if (t > 0 && t < 0.998) moving = true; a = mix(a, q.rot, t); }
-    const t = toppling ? lin(f, p.out, p.out + p.exitLen) : 0, side = a < 0 ? -1 : 1; a = mix(a, 90 * side, 0.4 * t + 0.6 * t * t);
-    const bx = signsOf(film, p, Math.max(f, p.on[p.on.length - 1]!), true).map((q) => q.box), px = side > 0 ? Math.max(...bx.map((q) => q[2])) : Math.min(...bx.map((q) => q[0])), py = Math.max(...bx.map((q) => q[3]));
-    const c = Math.cos((a * Math.PI) / 180), z = Math.sin((a * Math.PI) / 180), dx = (side > 0 ? 1120 - px : -40 - px) * t ** 3, turn = (x: number, y: number): [number, number] => [px + (x - px) * c - (y - py) * z + dx, py + (x - px) * z + (y - py) * c];
+  if (!bare_ && out.length && (l.tip || (leaving && p.exit === "topple"))) {
+    const { a, moving, turn } = leanOf(film, p, f);
     if (a) for (const q of out) { const k = [turn(q.box[0], q.box[1]), turn(q.box[2], q.box[1]), turn(q.box[0], q.box[3]), turn(q.box[2], q.box[3])]; [q.x, q.y] = turn(q.x, q.y); q.rot += a; q.box = [Math.min(...k.map((v) => v[0])), Math.min(...k.map((v) => v[1])), Math.max(...k.map((v) => v[0])), Math.max(...k.map((v) => v[1]))]; delete q.clip; if (moving) q.still = false; }
   }
+  // where a ground of its own colour comes over the letters they show in the other one
+  if (!bare_ && l.under && f >= l.under.at) { const gs = groundAt(film, f); for (const q of out) { const g = gs.filter((u) => u.colour === q.fill).pop(); if (g) q.under = { fill: l.under.colour, band: [g.x, g.y, g.w, g.h] }; } }
   return out;
 };
 /** All letters of a frame in the order of the script. */
