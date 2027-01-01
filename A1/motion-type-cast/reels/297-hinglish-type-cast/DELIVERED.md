@@ -11,4 +11,4 @@
 - The tower of the first claim is taller than the reading zone (top near y 150). Every word of it was read lower down before; `set: true` switches the check off there.
 - "warm-up" growing letter by letter and "alag" stepping apart are apt but known ideas.
 
-**For the harvest.** Signature: a claim that leans is knocked over by one small word; the last one is knocked in the same way and a fact slides under it. Palette: white, near black `#111111`, blue `#1B3FE0`. Faces: shrikhand, archivo. New kit parts are in `ENGINE-ISSUES.md`. Structure: claim and answer on one floor.
+**For the harvest.** Signature: a claim that leans is knocked over by one small word; the last one is knocked in the same way and a fact slides under it. Palette: white, near black `#111111`, blue `#1B3FE0`. Faces: shrikhand, archivo. Structure: claim and answer on one floor.

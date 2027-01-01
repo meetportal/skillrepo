@@ -41,7 +41,7 @@ Examples: `reels/296-english-type-cast` (one person, four faces: the question "W
 | sure, loud | `dela` takes up room, `unbounded` has a plan, `alfa` a headline, `chango` sells something |
 | vain | `abril` a star and knows it, `syne` stretched and self-important, `shrikhand` flatters |
 | well meaning | `bagel` childlike, `fredoka` a helper |
-| afraid, in a hurry | `antonio` holds its breath, `league` no time |
+| afraid, in a hurry | `antonio` holds its breath (from size 80 up), `league` no time |
 | has learnt something | `newsreader` has read up on it, `young` older and warm, `gloock` tells a story |
 | thinks, whispers | `newsreader-italic` a second thought, `instrument-italic` an aside, `bodoni-italic` a sigh |
 | plain | `familjen` no opinion, `instrument-sans` a colleague |
@@ -77,14 +77,11 @@ Use each once. The signature needs one of the first five.
 | Tries every face | choice, doubt | 4 each | `how: "run", via: ["sure", "faint"], len: 8` on a line with `width` |
 | Interrupted | no | 9 | `stop: { at, after: 3 }` and `push: [{ by: "other", dy: -150 }]` |
 | Said by the other | agrees, or mocks | with the beat | `say: "Eight? [guest:Eight.]"` |
-| Name as a poster | that is all | 7 a row | the same in two rows with `block: true`, then `.co` comes in by `recast` |
-| One name, two faces | together | 7 | `say: "Mail[learns:infra]"` without a space |
+| One name, two faces | together | 7 | `say: "Mail[learns:infra]"` without a space; as a poster in two rows with `block: true`, then `.co` comes in by `recast` |
 | Takes all the room | sure of itself | 7 a row | `width: 920, block: true, climb: 1285` |
 | Very small in an empty frame | hurt, sulks | | `size: 50` in the loud face, low at one side |
-| Aside | not for everyone | cut | `manner: "aside"` or `"whisper"` |
 | Scream | fear | 14 | tall thin face over the whole frame, `set: true`, `shiver` |
 | Two verdicts, one place | the same judge | cut | two lines, same role, place and ground, far apart in time |
-| One word louder | stress | | `say: "quite [*1.9:loud]"` |
 | One word is enough | wrong | 5 and 18 | `enter: "knock", shove: "claim"` on the answer, `exit: "topple"` on the claim |
 | It leans | doubtful | 16 | `tip: [{ at: 125, len: 16, rot: 2.2 }]`; a second entry with `rot: 0` sets it upright |
 | Stands on a floor | what is sure | | a ground with `top: 1290`; letters of the same colour on it are one piece with it |
@@ -128,7 +125,6 @@ Taken by the example films, do not repeat as a signature: "Oh no." out of the le
 
 - A ground with a name (butter, putty, salmon, bone, slate), one black that leans to it, one strong colour. The colour belongs to somebody: a role, or the world outside. Contrast 3 at least, 4.5 for small text; pale grounds want a darker colour than you think.
 - A role on a dark ground: give the line `colour`, or a second role with the same face.
-- Letters are set with the kerning of the font and on the edge of the ink, so that rows stand exactly under each other. `track` (role, thousandths) opens caps.
 - **Every role has its sound**: the loud one `thud`, a thin one `glass`, a calm one `pluck`, a machine `key` and `stamp`. All from one chord. Put a `thud` 7 frames after a `push` starts: that is its landing. Others: `tap click tick deep pop air drag draw stretch rim tom hat swish sheet crease land pat tear`.
 - Bed -37 to -40, broken off (`fall: 5`) for the silence before the turn. Without a voice: give each role a rhythm (loud: on the beat, careful: behind it), one bar of rest before the turn.
 
@@ -193,7 +189,7 @@ export const film: Film = {
 ```
 Pixels, y down. Frames are whole numbers, 30 a second. Colours with six figures.
 
-- **Role**: `face`, `colour`; `side` "l" "c" "r", `enter`, `exit`, `tempo` frames from word to word without `beats`, `caps: true` (a capital is then 1.3 times `size`), `scale` 0.8 to 1.3, `track`.
+- **Role**: `face`, `colour`; `side` "l" "c" "r", `enter`, `exit`, `tempo` frames from word to word without `beats`, `caps: true` (a capital is then 1.3 times `size`), `scale` 0.8 to 1.3, `track` in thousandths opens capitals.
 - **say**: `\n` new row; `[role:words]` another role says them; `[*1.7:word]` larger; `[role*1.7:word]` both; no space before the bracket: one word. Apostrophes become curly by themselves. Capitals as you write them.
 - **Place**: `x, y` is the base line of the first row; `x` is the left edge, middle or right edge by `align`. Without `x`: 80, 540 or 1000. Rows follow at the natural distance, or `lead` in sizes; `rot` degrees.
 - **Size**: one of `size`; `width` (the widest row gets so wide); `width` with `block: true` (every row does, `gap` px between). `manner`: "say" 88, "shout" block of 920, "aside" 46, "whisper" 36 and spelled, "mutter" 30.
@@ -204,7 +200,7 @@ Pixels, y down. Frames are whole numbers, 30 a second. Colours with six figures.
 - **from**: `{ line: "question", len: 14 }`: letters arrive on the `beats` of this line and start `len` before; the first line's `out` is when the others leave. Capitals count as the same letter; the nearest of the same role is taken; if letters pass each other, give each a beat: `[sit:S][sit:i][sit:t.]`; a letter that is missing there simply appears (the check says which).
 - **climb**: 1285: the newest row stands there, older ones go up and out (with `block`, `set: true`). On a floor let the rows `cut` or `grow`, a `push` comes through the floor. **drift**: 1.03 grows slowly all its life, from its `x`, `y`: with `width` start at 890 or less. **shiver**: `[{ at, len: 18, px: 9 }]`, once.
 - **tip**: `[{ at, len: 16, rot: 2.2, curve }]` leans the line on the corner of its foot, the side it leans to; a leaning block gets wider: `width` 850 at most. **open**: `[{ at, len: 12, px: 40 }]` more room between the letters.
-- **shove**: "claim": with `enter: "knock"` (always from the left) and `at` five frames before the other line's `out`: keeps touching it while it topples. **under**: `{ at, colour }` letters change to `colour` where a ground of their own colour comes over them.
+- **shove**: "claim": with `enter: "knock"` (always from the left) and `at` five frames before the other line's `out`: keeps touching it while it topples. **deep: true**: `rise` and `sink` without an edge, for letters that come out of a floor of their own colour. **under**: `{ at, colour }` letters change to `colour` where a ground of their own colour comes over them.
 - **Grounds**: `at`, `colour`, `how`, `len`; `top`, `bottom` keep one to a band, for example a floor `{ at: 0, colour: "#1238D8", top: 1290 }`; a line with `y: 1290` stands on it; `from` is the height where a rising one starts.
 - **over: true** may lie on another line; **set: true** may leave the frame, its place and contrast are not checked; **quick: true** one of a run, not read on its own, its time is not checked.
 - Helpers: `<CastFilm film={film} f={f}>` draws all, children lie above; `boxOf(film, "plan", 120)` the ink `[x0, y0, x1, y1]` with all words as they stand at frame 120 (before a `recast` the old word, without a frame the last one); `apart("dela", "newsreader")`; `signs(film, f)` every letter of a frame with its box.
@@ -212,13 +208,12 @@ Pixels, y down. Frames are whole numbers, 30 a second. Colours with six figures.
 ## Checks and traps
 
 - The list "when each line can be read" is the film as a reader gets it. Read it aloud.
+- **Two lines touch for a frame** when they change places: the old one starts to give way two or three frames before the new one comes. `cast_check` looks at pictures at rest only.
 - **Ransom note**: three faces at once, or a face only for one word without a reason. Take one away.
 - **"lie on each other"**: a tall face at a `width` is much higher than a wide one. Ask `boxOf`, leave 40 px.
 - **The wrong word is the giant**: with `block` the shortest row becomes the tallest. Break the rows so that the word that matters is short.
 - **Accidental words** while a `spread` runs ("Boy" between "Buy" and "Borrow"): look at each step; `len` at 1 frame a letter hides it.
 - **Blend looks like a stain**: the letters are different. Use `spread`.
-- **Thin faces** vanish under size 60 on a phone: `antonio` from 80 up.
-- **`width` with `infra.co`**: the row gets longer, so everything in it gets smaller; that is meant.
 - **"contrast 1.0"** during a wipe: the line outlives its ground. Move `out` before the wipe ends or cut.
 - **All at the left edge in the middle of the frame**: the commonest weakness. Use the right edge, the height, and one word that fills the frame.
 - **Empty lower third**: let rows come from below (`push`), let a thin face stand over the whole height. No reading text there.
