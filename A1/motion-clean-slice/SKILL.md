@@ -50,7 +50,7 @@ Examples: `reels/284-english-clean-slice` (suspects are cut open and are clean; 
 ## From a line of copy to a picture
 
 1. Underline the noun that is *wrong* and the verb. The noun is the big word, the verb is what happens to its parts.
-2. For each line ask, and stop at the first that works: **(a)** what is inside the word? open it; **(b)** which half is missing? let it wait; **(c)** does the word contain another word (**main** in do|main, **or** in orch|ard)? cut between letters; **(d)** what does it become? trade strips; **(e)** is it only "no"? offset and rest; **(f)** nothing: show it whole. Whole words are the rests of this style.
+2. For each line ask, and stop at the first that works: **(a)** what is inside the word? open it; **(b)** which half is missing? let it wait; **(c)** does the word contain another word (**main** in do|main, **or** in or|chard; a d cut upright is c and l: day, clay)? cut between letters; **(d)** what does it become? trade strips; **(e)** is it only "no"? offset and rest; **(f)** nothing: show it whole. Whole words are the rests of this style.
 3. Give the signal colour its job before you draw anything.
 4. Find the cut that is *more* than the others (the picture itself, the longest jam, the one that never closes) and put it at 50 to 65 percent of the film.
 5. Plant the last click in the first ten seconds.
@@ -84,7 +84,7 @@ Use each once; the click may come back.
 | Zigzag | quarrel, noise | 8 | `along: zigzag(4, 46)` |
 | Jam | stuck | 14 to 20 | `curve: "jam"`, target = where it is stuck |
 | Blow | come on | 9 | `do: "hit", part: 0, by: 16`, 30 to 40 on a word over 300 high |
-| A ground comes down on what was said, and pushes it | all at once | 12 to 16 | `form: slab(1100)`, standing cut, `start: { along: -2000 }`, `curve: "fall"`, `lands: "thud"` |
+| A ground comes down on what was said, and pushes it | all at once | 12 to 16 | `form: slab(1100)`, standing cut, `start: { y: -1000 }` (whole; `start: { along: -2000 }` comes already cut), `curve: "fall"`, `lands: "thud"`; what it presses down takes a move with the same `at`, `len`, `curve` from the contact on |
 | Hit: whole for two frames, springs back | so nearly | 22 | `do: "hit"`, `by` = the distance it is out of line |
 | Strips as steps | a little every day | 8 to 12 each | `slab` with three standing cuts, `part: k, along` one after the other |
 | Something slides down the open cut | it comes by itself | 30 | text with `gap`, `run: true`, moves with `x` |
@@ -109,7 +109,7 @@ Taken by the example films, do not repeat as a signature: a stack of tasks that 
 
 ## Colour, type, sound
 
-- Ground light or strong, ink 7 to 1 against it, signal 3 to 1 against the ground and ink 4 to 1 against the signal: then text can stand on both. The check measures it. A dark ground works with pale ink; then the hair is dark and may be `kerf: 8`.
+- Ground light or strong, ink 7 to 1 against it, signal 3 to 1 against the ground and ink 4 to 1 against the signal: then text can stand on both. The check measures it on the screen: small (under 50 after the zoom) needs 4.5 to 1. A dark ground works with pale ink; then the hair is dark and may be `kerf: 8`.
 - Faces in the kit: `franklin` (matter of fact, for news and proof), `geologica` (technical, round, friendly), `unbounded` (wide, loud, shops and food; short words only). Another one: Commands. Black weights only: a cut needs mass. Letters with long level strokes (e, t, z, E, F) give slivers when the cut passes along them: move it by 0.02.
 - Lower case shows a cut better than capitals; capitals with upright cuts.
 - Sound: the kit writes the sound of each cut, slide, jam, blow, turn and click by itself on its frame (`slice slide stick knock flap latch`), in the notes of `auto: { notes: ["D3", "A3", "D4"], db: 0 }`. Take them from the bed chord. Switch one off with `sound: false` on the move, or name another: `tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat wood`. Bed -36 to -38, silent from the signature cut until the thing is solved. Without a voice put clicks on a pulse of 15 or 20 frames, leave one bar empty before the turn, and end on the lowest click.
@@ -148,6 +148,7 @@ cd ..
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<NN>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft        # out/v4/<NN>_draft.mp4, half size, no sound
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>              # out/v4/final/, with sound, two copies
+# paths count from studio/: src/v4/..., not studio/src/v4/...
 # after a change of sound only: the same line with `encode` at the end
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
 .venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4
@@ -179,7 +180,7 @@ World pixels, y down; the first picture is 0 to 1080 by 0 to 1920. The list is t
 **Body**: `id`, and `word` (with `\n` for lines, `lead` 1.45) or `form`. `x` middle (540), `y` base line of a word (900), middle of a form (960). `align` "l" "r" puts that edge on `x`. `size`, `track` (-0.02), `pairs: { "rd": -0.01 }`, `face`, `ink` ("ink" "signal" "ground" or "#RRGGBB"), `inks: ["ink", "signal"]` one a part, `tints: { ".": "signal" }` single signs, `rot`, `s`. `in`, `out` frames (hard; let it arrive by `start` or behind something). `set: true` a picture that need not be read, `tease: true` broken for less than a second on purpose, `spent: 300` from this frame it has been read and is only a picture, `last` frame of its last spoken word.
 - `cuts: [{ at, angle }]`: `at` 0 top of the capitals, 1 base line; steep cuts 0 left, 1 right. Or `y: 948` (steep `x`): the world px where the line passes the middle of the body. `strips(n, from, to)` makes even ones. `{ after: "or" }` between letters. Parts count from 0, from the top or left. With a second angle the cells count row by row: with one level and one upright cut 0 and 1 are the upper ones.
 - `start: { along: [-1300, 1300], apart: 40 }`: cut and out of place from its first frame. It takes `along apart hold dx dy`, and `x`, `y`: the whole body begins there and moves to its own place with `{ at: 0, x: 540, y: 900 }`.
-- `gap: ["box", 0]`: lies in that cut, seen only while it fits; `x`, `y` are px from its middle, along and up or down; `level: true` does not lean; `run: true` in a steep gap runs along it, read from below to above (without it the text stands across the gap).
+- `gap: ["box", 0]`: lies in that cut, seen only while it fits; `x`, `y` are px from its middle, along the cut (right, or down a standing one; minus is up) and up or down. The middle is that of the *body*: for a `slab` or `frame()` y 960, so a text at screen height 500 in a cut of -70 has `x: -490`; `level: true` does not lean; `run: true` in a steep gap runs along it, read from below to above (without it the text stands across the gap).
 - `follow: "slab"`: cut by the same lines and carried by the same parts, for a word on a slab; it makes no moves of its own but `ink`. `with: ["slab", 1]` rides whole on one part: give its `x`, `y`, `size` as they are before the host moves; from then on it takes every shift, turn and `s` of the host (a host at `s: 0.5` shows a rider of 120 as 60). `inside: true` seen only on that part. `cuts: { like: "box" }` the same lines, own moves.
 
 **Move**: `at`, `len` (10), `curve`, and what changes. Values are *places*, not steps: `along: 0` is home.
@@ -196,9 +197,9 @@ Others: `fit("word", 900, "franklin")`, `widthOf("word", 300)`, `gapAt(film, "bo
 
 ## Checks and traps
 
-- The list "when each word can be read" is the film as a reader gets it. Read it aloud.
+- The list "when each word can be read" is the film as a reader gets it. Read it aloud. It knows whole words only: what a cut or two bodies side by side spell ("c" and "lay") you must read yourself.
 - **Slivers**: NOTE with the nearest clean place. Under 15 px on a round letter nobody sees them; a thin flake under an e or n everybody does.
-- **Divided picture**: three layers, from below: `sheet` (`frame()` in the next colour, `in` on the frame of the blade), `slab` (`frame()` in the ground colour, cut), the words on it (`follow: "slab"`). Slab and words begin *early*, as soon as the words are to be read: a slab in the ground colour is not seen. It covers everything before it in the list, so what should stay visible comes after it. All `frame()` bodies `set: true`. Place of the cut: `cuts: [{ y: 948 }]` in world px. A `frame()` is 5200 by 5800 round its middle: `apart: 2600` clears the screen, a camera may travel 2000 px on it.
+- **Divided picture**: three layers, from below: `sheet` (`frame()` in the next colour, `in` on the frame of the blade), `slab` (`frame()` in the ground colour, cut), the words on it (`follow: "slab"`). Slab and words begin *early*, as soon as the words are to be read: a slab in the ground colour is not seen. It covers everything before it in the list, so what should stay visible comes after it. All `frame()` bodies `set: true`. Place of the cut: `cuts: [{ y: 948 }]` in world px, for a standing one `cuts: [{ x: 700, angle: -70 }]`: the line passes x 700 at height 960, and at height y it stands at 700 + (960 - y) * 0.364. A `frame()` is 5200 by 5800 round its middle: `apart: 2600` clears the screen, a camera may travel 2000 px on it.
 - **How a word on a slab arrives**: with the camera; from under what leaves; with the slab from outside (`start: { along: [-1300, 1300] }`); or hard on a click. It takes `ink` moves only.
 - **A gap in a `frame()` goes on for ever**: when the camera leaves along the cut, the band is still there. Close it on the way, and let the next cut lie on the same line.
 - **Lines in a growing gap run into each other**: a new line starts behind the lower edge (`y` = half the old gap + 0.6 size) and moves up with the others, same `at` and `len`. A text in a cut is there as soon as it fits and gone before it is touched; `wipe: true` uncovers it bit by bit.
