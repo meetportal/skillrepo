@@ -15,7 +15,8 @@ const outline = (p: Pose, seed: number): Pt[] => {
     if (c2) return Array.from({ length: 9 }, (_, i): Pt => { const t = i / 8, j = i % 8 ? (chance(i, seed + 7) - 0.5) * 9 * k - Math.sin(Math.PI * t) * 9 : 0; return [mix(-w + c2, -w, t) + j, mix(h, h - c2 * 0.7, t) + j]; });
     if (c) return Array.from({ length: 9 }, (_, i): Pt => { const t = i / 8, j = i % 8 ? (chance(i, seed + 5) - 0.5) * 9 * k - Math.sin(Math.PI * t) * 11 : 0; return [mix(w - c, w, t) + j, mix(-h, -h + c * 0.8, t) + j]; });
     if (r < 1) return [[sx * w, sy * h] as Pt];
-    return Array.from({ length: 13 }, (_, i): Pt => { const t = ((a + 7.5 * i) * Math.PI) / 180; return [sx * (w - r) + r * Math.cos(t), sy * (h - r) + r * Math.sin(t)]; });
+    const steps = r > 90 ? 60 : 12; // a large corner, or a round card, needs finer steps or it shows as a polygon
+    return Array.from({ length: steps + 1 }, (_, i): Pt => { const t = ((a + (90 / steps) * i) * Math.PI) / 180; return [sx * (w - r) + r * Math.cos(t), sy * (h - r) + r * Math.sin(t)]; });
   });
   arcs.forEach((arc, n) => { const next = arcs[(n + 1) % 4]!, a = arc[arc.length - 1]!, b = next[0]!, level = n % 2 === 0; out.push(...arc);
     for (let i = 1; i < 16; i++) { const t = i / 16, dent = k > 0.3 && chance(i + n * 16, seed + 2) > 0.86 ? k * 6 * chance(i, n + seed) : 0, x = mix(a[0], b[0], t), y = mix(a[1], b[1], t); out.push(level ? [x, y - Math.sign(y) * dent] : [x - Math.sign(x) * dent, y]); } });
