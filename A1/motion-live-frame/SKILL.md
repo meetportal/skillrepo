@@ -10,13 +10,11 @@ description: Make a brand film (1080x1920, 30 fps, 18 to 28 s) in Remotion in wh
 Examples: `reels/302-english-live-frame` (a trailer voice and a very serious letterbox, for an email; the sunrise is the dot of an i), `reels/303-hinglish-live-frame` (the frame is a domain with a belly: fed a little it hops, fed everything it bursts). Starter: `studio/src/v4/starter-live-frame/` (a museum is open late, 18 s, no voice). Kit: `studio/src/v4/kits/live-frame/`; every form, ratio, split and push on three stills: `gallery.ts` (Commands).
 
 ## When to use, and when not
-
 - Yes: something is left out, overlooked, kept in, too big for its place; one thing among very many; a small thing treated as an epic (or the reverse); two who share one world; a promise that only fits when the picture opens.
 - No: letters as holes (`motion-type-window`), bands that move (`motion-stripes`), a comic page with gutters (`motion-comic-page`), a real trailer with footage and titles (`motion-movie-trailer`), one page and a camera (`motion-long-page`).
 - Test: make the pane full screen for the whole film. If it still says the same, the frame is decoration and another skill is better.
 
 ## The look, as rules
-
 1. **One flat colour outside, and it is a place.** The dark is where the narrator stands, where things go to and come from. It is never empty by accident.
 2. **Exact rectangles.** No radius, tilt, border, shadow. Edges lie on whole pixels (the kit does it).
 3. **The world is larger than the pane, and the viewer knows it:** something is cut by an edge in every picture that is not a title, or a move has just shown that it goes on.
@@ -38,13 +36,11 @@ Examples: `reels/302-english-live-frame` (a trailer voice and a very serious let
 | Narrator outside | 76 to 128 px (height of a capital), one to three words, 90 to 130 px below the pane to the base line; smallest text 54 |
 
 ## Type, colour
-
 - One face for all. Its dots must be round and its forms good at any size, because they are also landscape: a display serif with contrast (Gloock) gives cliffs and dunes, a round heavy sans (Urbanist, Gabarito) gives blocks and discs. Look at "i n r a g" at 3000 px before you choose. A new one: `make_face.py`.
 - Put the narrator above, below, left of a door; not in one place for the whole film. When the pane moves, the words go first.
 - Outside: near black with a little warmth, white, or a quiet middle tone. Inside: two neighbours (ground and floor, 15 to 20 percent apart), one light tone for things, `ink` near to or the same as the outside. One accent. At least 3 to 1 between word and ground, 4.5 under 90 px.
 
 ## Motion: a film maker's timing
-
 | Move | Frames | Curve | Says |
 |---|---|---|---|
 | New aspect | 16 to 24 | `glide`, `hand` when the camera moves too | think of it in another way |
@@ -65,7 +61,6 @@ Examples: `reels/302-english-live-frame` (a trailer voice and a very serious let
 - **Ten seconds** hold three shapes of the pane (a split and its join count as one), one turn, about ten words. All words stand by frame 200 of 300; a change of the frame without words may follow.
 
 ## From a line of copy to a picture
-
 1. Say the line and hold up two hands as a frame. What would you leave out?
 2. Stop at the first that works: **(a)** the frame leaves out the very thing the line names; **(b)** the frame has the shape of the thought (narrow, split, squeezed, open); **(c)** what we took for one thing is a part of another (draw back); **(d)** the thing acts on the frame (pushes, is pulled out, slips by); **(e)** the word, as wide as the pane.
 3. Look for a letter that is a landscape: an i has a sun, n and m are hills, l and h are towers, o is a ring.
@@ -79,7 +74,6 @@ Examples: `reels/302-english-live-frame` (a trailer voice and a very serious let
 | "Changes everything" | flash, shake | the first full screen of the film |
 
 ## Devices
-
 Each once in a film. The signature comes from the first six.
 
 | Device | Says | Frames | Kit |
@@ -114,7 +108,6 @@ Each once in a film. The signature comes from the first six.
 Taken by the example films, do not repeat as a signature: a sunrise that is the dot of the i in "inbox" and a full screen that is the dot of the i in the name; an army of letters; a dot that the filter leaves outside and that is the missing dot of the name at the end; a frame that bites "invoices"; a sun behind three panes (302); "domain" cut to "main", a frame that hops, swells, cracks into twelve and lies flat, three small frames that are fed and become the name (303). Taken palettes: near black, ochre, bone, pale blue (302); white, coral, aubergine, mint (303); grey green, navy, coral, sand (starter). From the references, never rebuild: a numeral cut out of black over a grey city; three upright colour panels that take turns; a toy browser window on mint; interface cards round a line.
 
 ## Six structures
-
 1. **Too close.** We see parts and believe in something big; at two thirds the camera draws back.
 2. **The frame that is wrong.** Three shapes that do not fit the thing; the fourth does, and it is the product.
 3. **Trailer.** Serious shapes, small matter: letterbox, shutter, dark, one word, full screen for the least of all things (302).
@@ -123,15 +116,12 @@ Taken by the example films, do not repeat as a signature: a sunrise that is the 
 6. **Outside voice.** The narrator comments from the dark what the pane fails to show, and is let in at the end.
 
 ## Sound
-
 Each edge that stops makes one dry sound: `knock` (panes, landings), `slam` (shutters), `click`, `tick` (slits). `hit` for an opening that matters, twice or three times; `braam` only if the film is serious on purpose; `creak` for a door, `yank` for the thing pulled out, `air` for a crane or pan, `pling` for the smallest answer. Others: `tap key thud deep pluck glass pop drag draw stretch rim tom hat dot lift swish sheet crease land pat stamp tear ink`. All in one key, `note: "D3"`. A bed of two or three low notes at -33 to -36, cut off 3 frames before a shutter; dark is silent. Without a voice: put the shape changes on a pulse of 18 or 24 frames, one bar of nothing before the turn.
 
 ## Voice
-
 Put a track with word times into `studio/public/vo/<id>/` (`vo.wav`, `words.json`: a list of `{ "text", "start", "end", "line" }` in seconds). To cut one from recorded tracks write `reels/<id>/voice-cut.json` and run `.venv/bin/python tools/voice_lines.py reels/<id>/voice-cut.json --out studio/public/vo/<id>`; `"tempo": 1.05` gains a second in 24. `.venv/bin/python tools/voice_onsets.py studio/public/vo/<id>` gives the word starts in frames from the waveform. To voice the examples again: put the tracks named in their `voice-cut.json` into `studio/public/vo/` and run the same line. Without a voice leave `--voice` out.
 
 ## Steps
-
 1. Copy, then one line a picture: shape of the pane, what it shows, **what it leaves out**. Signature and end first.
 2. Word starts; all frames into one table `T` in `film.ts`. `new_reel.py`, things, panes, `frame_check`. Twenty stills at `SCALE=0.2` in one sheet: the shapes of the panes alone must be a good row.
 3. Outside words, colours, five stills at full size. Sounds.
@@ -141,7 +131,6 @@ Put a track with word times into `studio/public/vo/<id>/` (`vo.wav`, `words.json
 Honest times on 4 cores without a graphics card: check 1 s, 12 stills 15 s, a draft of 28 s film 25 s, final with both copies 1 to 2 minutes. A film one to two hours, most of it the idea and the timing.
 
 ## How the kit thinks: `film.ts`
-
 ```ts
 export const film: Film = {
   id: "300-english-my-film", frames: 540,
@@ -196,7 +185,6 @@ A thing made of parts hangs them on one that moves, as deep as you like:
 ```
 
 ## Commands
-
 ```bash
 cd <the folder of this SKILL.md>
 (cd studio && bun install)
@@ -227,7 +215,6 @@ ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 7 -vf "fps=6,scale=170:-1,tile=11x4" -f
 Stills are `f0030.jpg`; with `FORMAT=png` png. Of the two finals the plain one is for keeping, `-drive` the smaller one for sending.
 
 ## Checks and traps
-
 - `frame_check` prints when each text stands whole: read it aloud, it is the film as a reader gets it. Exit code 1 of a check means a line that starts with FAULT. Safe area and length are tested by `flow_check`, the rest by `frame_check`: run both.
 - **"rests cut off"**: the pane stops in the middle of a word. Usually the pane is 60 px too narrow, or a narrator line stands where a pane will come.
 - **"is a twitch"**: right for a bite or a slit, wrong for a new aspect.
@@ -243,7 +230,6 @@ Stills are `f0030.jpg`; with `FORMAT=png` png. Of the two finals the plain one i
 - **"the last frames are frozen"**: let the last change of the frame end 16 frames before the end and a disc or a dolly of 1.02 go on.
 
 ## Other subjects
-
 - **A night train, "Sleep through France."** Outside deep green, inside sand. A row of six small square panes, one long landscape behind all of them (`hold: "world"`): one hill takes two seconds to pass from the first to the last. One pane after the other closes. The last one: a round sun, full screen, "Good morning."
 - **A bakery, "Sold out by nine."** Outside flour white, inside brown. A wide pane, a shelf, twelve half discs. Each time the pane closes and opens there are fewer, and it is smaller, until it fits one. That one is pulled out. Pane stays empty: "Tomorrow, then."
 - **A chess club for beginners, "You only see your move."** Outside grey, inside ink blue. A tight square with one disc. The narrator: "Good move." The crane goes back: a huge ring of discs round it. "We teach the rest."
