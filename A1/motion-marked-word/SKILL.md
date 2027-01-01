@@ -27,13 +27,13 @@ Examples: `reels/294-english-marked-word` (every page finds something guilty; th
 
 | Thing | Value |
 |---|---|
-| Slot | x 540, y 830, x height 56 to 66: a word of six letters is 320 px wide, a line about 20 letters, 9 to 11 lines in the frame |
+| Slot | x 540, y 830, x height 56 to 66: a word of six letters is 320 px wide, 9 to 11 lines in the frame. **Letters in a line of 900 px** at x height 62: garamond, franklin, alegreya 16, newsreader, jost, zilla, baskerville, spectral, aurore 15, bodoni, worksans 14, courier, plexmono 11, barlow, archivonarrow 20 |
 | Word alone | x height 130 to 150 for six letters; 95 for "not guilty" |
 | Small print | x height 36 to 44, phrases to be read there at least 36 |
 | Second text in the page | `size` 1.3 to 2 above or below the word, 0.65 to 0.75 for the rest |
 | Line step | `leading` 1.25 narrow sans, 1.35 to 1.45 serif, 1.5 typewriter, 1 to 1.1 for heads |
 | Reading zone | x 70 to 1010, y 270 to 1300 for every phrase that must be read. Running text may leave the frame below; at the sides only in the quick runs |
-| Left edge | the slot fixes it: what stands before the word in its line decides how far left the column begins. About 9 letters before a six letter word |
+| Left edge | the slot fixes it: what stands before the word in its line decides how far left the column begins. You have 470 px less half the word: about 5 letters and a space before a six letter word ("looks ", "It is "), 6 before one of four. `widthOf("looks ", "zilla", 62)` measures |
 | Marker | 1.8 x heights up, 0.6 down, 0.3 to the sides (kit) |
 
 ## Motion
@@ -48,6 +48,8 @@ Examples: `reels/294-english-marked-word` (every page finds something guilty; th
 - Stage (the slot moves or grows): 18 to 24 frames, `glide`. A slow creep for a page of 60 frames and more: `curve: "even"`, x height 36 to 41.
 - First frame: a page stands, the marker touches it within 4 frames. Last second: one more mark is made.
 - **Ten seconds** (one scene): a run of five pages, one turn, one offer. The last information stands for a third of it (100 of 300 frames), in a full film for 75 frames.
+
+**Ten seconds in frames**, as a pattern: 0 a page, its word is marked; 32 run of five pages, `brake(5, 4, 9)`; 64 the page of the turn; 100 to 136 the mark makes room; 140 the word; 160 `clear`; 176 the word alone, large; 196 the offer comes by `carry`; 268 one last mark on a phrase that has been standing since 196 (and is named in `read`, so that its time counts from there).
 
 ## From a line of copy to a picture
 
@@ -124,12 +126,12 @@ Put a track with word times into `studio/public/vo/<id>/` (`vo.wav`, `words.json
 4. Draft, sheet of 6 frames a second, every edit and carry frame by frame; proof read `reels/<id>/PAGES.md`; a fresh critic with stills and the rules above. Expect three rounds.
 5. Final, checks on the finished file, both copies.
 
-Honest times on 4 cores without a graphics card: check under 1 s, 12 stills 12 s, a draft of 28 s film 45 s, final with both copies 2 to 3 minutes. A film one to two hours, most of it texts.
+Honest times on 4 cores without a graphics card: check under 1 s, 12 stills 12 s, a draft of 28 s film 90 s, final with both copies 3 to 4 minutes. A film one to two hours, most of it texts.
 
 ## Commands
 
 ```bash
-cd A1/motion-marked-word        # from the root of the repository
+cd A1/motion-marked-word        # from the root of the repository; if you have the folder alone, go into it
 (cd studio && bun install)
 python3 -m venv .venv && .venv/bin/pip install -q numpy scipy pillow opencv-python-headless
 export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1)   # again in every new shell; empty: Remotion fetches its own
@@ -149,7 +151,7 @@ tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>  
 # after a change of sound only: the same line with `encode` at the end
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
 .venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4
-ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 10 -vf "fps=6,scale=150:-1,tile=15x4" -frames:v 1 /tmp/sheet.jpg
+ffmpeg -i out/v4/<NN>_draft.mp4 -ss 0 -t 10 -vf "fps=6,scale=150:-1,tile=15x4" -frames:v 1 /tmp/sheet.jpg     # the first ten seconds; then -ss 10, -ss 20
 # one more face from any open TTF (needs: .venv/bin/pip install fonttools uharfbuzz brotli)
 .venv/bin/python tools/make_face.py <name> <font.ttf> --axes wght=450 --licence OFL.txt
 ```
@@ -177,17 +179,17 @@ export const film: Film = {
   bed: [{ from: 0, to: 540, chord: ["D2", "A2", "D3"], db: -40, fade: 24 }], sounds: [{ f: 96, s: "deep", note: "D2", db: -14 }], cuts: -27, felt: -26,
 };
 ```
-All lengths are px on the screen while the slot has its first x height; the stage then scales everything.
+All lengths are px on the screen while the slot has its first x height (`slot.xh`); the stage then scales everything: at x height 104 a width of 560 is 560 x 104 / 62 = 940 px. So an end page for a large word has `width` under 560 and second lines of `size` 0.3 to 0.55.
 
 - **Text**: `[word]` is the slot, its name is `@`. `{name:some words}` is a phrase with a name. `*italic*`, `**bold**`, also round a mark: `**[word]**`. `~` a space that does not break, `\n` a new line, an empty line half a line of air, `\t` sends the rest to the right edge over a row of dots. Quotes, dashes and three dots are turned into printed ones.
-- **Page**: `text` or `blocks`, and for all blocks `face, size, width, align, leading, track, ink, list, leader, indent`; only for the page `paper`, `mark` (its marker colour), `before` (px kept free before the word, for a mark with `lead`), `place`: 0 to 1, where in its line the word should fall, 0.5 if not said; the kit makes the column up to a sixth wider or narrower for it. `place: false` keeps the width: use it with your own line breaks. Centred pages and pages with tabs keep it always.
+- **Page**: `text` or `blocks`, and for all blocks `face, size, width, align, leading, track, ink, list, leader, indent`; only for the page `paper`, `mark` (its marker colour), `before` (px kept free before the word, for a mark with `lead`), `place`: 0 to 1, where in its line the word should fall, 0.5 if not said; the kit makes the column up to a sixth wider or narrower for it. `place: false` keeps the width: use it with your own line breaks. Pages in which the block with the word is centred and pages with tabs keep it always.
 - **Block**: `text, face, size` (x height as a multiple of the word's), `width`, `x`, `align` "l" "c" "r" "j", `leading` in type sizes, `gap` above in line steps (may be negative), `indent` px, `track` thousandths, `list` "dash" "dot" "ring" "box" (a mark before each `\n`), `rule: 5` a line instead of text, `leader: ""` a tab without dots, `beside: true` starts at the height of the block before (a second column, with `x`).
 - **Shot**: `at`, `page`, and if wanted `marks` (not said: the word is marked; `[]`: nothing is), `read` (names that are read without being marked: sharp, and checked), `push: 0.02` (the page comes nearer about the word, the word keeps its size), `soft` a number or `[[frame, value], ...]`, `set: true` (not checked for reading time).
   - `clear: { at, len, how, keep, to }` the other text goes; `build: { at, len, how, keep }` it comes. `how`: `in` `out` `lines` `up` `down` `left` `right` `pale` `cut`. The word always stays, others if they are in `keep`.
   - `edit: { at, page, len, arrive, step, marks, read }` or a list of them: sets the other page's text in the lines of this one. New words push their neighbours away from the slot and come letter by letter from `arrive` on, `step` frames a letter; words that are gone let the line close up. Both pages must be the same text except for these words.
   - `carry: 16`: phrases that have the same name on the page before glide to their new places; the rest is cut. `carry: { len: 16, map: { "@": "name" } }`: the new `@` comes from the old `name`.
 - **Mark**: `{ on, at, len, from, lead, trail, out, ink }`. `on` a name, or `"not+@"` for one stroke over both. Without `at` it is there from the cut. `from: "r"` from the right. `lead: [[frame, px, frames it takes], ...]` how far it reaches before the word; `trail` behind it. `room("not", "late", "newsreader", 62)` is the px a word needs: word, its neighbour, face, x height of the slot.
-- **Gap over several pages**: page `before: 0.4 * need`, mark `lead: [[0, 0.2 * need, 0], [at + 1, 0.4 * need, 8]]`, with `need = room(...)` of that page's face; the last page `before: need`, then `edit` to the same text with `{not:not} [late]`.
+- **Gap over several pages**: page `before: 0.4 * need`, mark `lead: [[0, 0.2 * need, 0], [at + 1, 0.4 * need, 8]]`, with `need = room(...)` of that page's face; the last page `before: need`, then `edit` to the same text with `{not:not} [late]` (that page without `before`). At first the neighbour stands close to the word, moved in from the left edge by what is still free; the mark pushes it back to its place. On a page where the line begins far enough to the right, `lead` alone does it, without `before`, as in the starter.
 - **Stage**: `{ at, len, v: [x, y, x height], curve }`. A page's name instead of x: `v: ["end", 720, 104]` puts the column of this page in the middle of the frame. `curve: "cut"` at once.
 - **Helpers**: `run(at, pages, lengths, extra)`, `brake(n, a, b)`, `sum(lengths)`, `widthOf("late", "bodoni", 62)` px, `fit("mailinfra.co", 860, "franklin-bold")` the x height at which it is 860 wide. Curves: `even glide soft hand fall cut`.
 - `<MarkedFilm film={film} f={f}>` draws all; its children lie above. `onScreen(film, "@", f)` gives `{ box, xh, text }` of a phrase on the screen.
@@ -198,7 +200,9 @@ All lengths are px on the screen while the slot has its first x height; the stag
 - **"leaves the reading zone" at the left**: too many letters before the word in its line. Break earlier (`\n`, `place: false`), use a shorter word before it, or a narrower face. At the top: fewer lines between head and word. At the bottom: a smaller `size`, or the phrase straight after the word.
 - **A head of two lines where one was meant**: `~` between its words, then reduce `size` until it fits.
 - **The mark covers its neighbour**: `lead` without `before` pushes the words out of the column; on a page that is cut in, give it `before`.
-- **After an edit the line sticks out**: the new word did not have room. Plan the line for the longer text.
+- **After an edit the line sticks out**, or the new word is printed over its neighbour: no room. Before the slot there are 470 px less half the word less `room()`: for "not late" in newsreader 470 - 102 - 231 = 137 px, a word of two letters ("is"); in barlow two words. Else break the line before its neighbour, move the slot to the right (`stage` x 640 to 750 with a smaller x height, while the page before stands), and use `before`.
+- **"stands ... and is cut at the side"**: running text goes off the frame on a page that is read. `place: false` and your own `\n`, lines no longer than the table above says.
+- **"breaks over two lines"**: `~` between the words of the phrase, or a smaller `size`.
 - **Flicker**: pages with a very different amount of text or type size in one run. The check names the second. Same size, same number of lines, stock of equal tone. Big heads change place from page to page: keep them directly above the slot in a run.
 - **A page with one line of text** in a run reads as a flash: fill it, at least seven lines.
 - **Phrases that wrap differently on two pages and are carried** cross each other: `~` in both, or the same breaks.
