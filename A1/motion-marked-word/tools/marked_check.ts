@@ -126,7 +126,7 @@ const out = path.resolve(import.meta.dir, "../reels", film.id); mkdirSync(out, {
 const level = film.cuts ?? -27, sounds = [...(film.sounds ?? []), ...(level === false ? [] : film.shots.filter((s) => s.at > 0 && s.carry === undefined && !(film.sounds ?? []).some((q) => q.f === s.at && q.s === "page")).map((s, i) => ({ f: s.at, s: "page", db: level, note: i % 2 ? "D4" : "A3" })))].sort((a, b) => a.f - b.f);
 const extra = { ...(film.fx_db !== undefined ? { fx_db: film.fx_db } : {}), ...(film.bed_db !== undefined ? { bed_db: film.bed_db } : {}) };
 writeFileSync(path.join(out, "film.json"), JSON.stringify({ id: film.id, frames: N, rest_from: film.rest_from, grounds: [[film.look.paper, 0]], texts: good.filter((t) => !t.set && t.out - t.in >= 10 + 6 * t.say.split(/\s+/).length), bed: film.bed ?? [], sounds, scratch: film.felt ?? -26, ...extra, pen }).replace(/"texts":|"bed":|"sounds":|"pen":/g, "\n$&"));
-writeFileSync(path.join(out, "PAGES.md"), `# Every text of the film, in the order of the cuts\n\n${[...used].map((n) => `**${n}** (${film.shots.filter((s) => s.page === n).map((s) => s.at).join(", ") || "edit"})\n\n${raw[n]}`).join("\n\n")}\n`);
+writeFileSync(path.join(out, "PAGES.md"), `# Every text of the film, in the order of the cuts\n\n${[...used].map((n) => `**${n}** (${film.shots.filter((s) => s.page === n).map((s) => s.at).join(", ") || "edit"})\n\n${raw[n]!.replace(/\{[^:}]*:([^}]*)\}/g, "**$1**").replace(/\[([^\]]*)\]/g, "**[$1]**").replace(/~+/g, " ").replace(/\*{4,}/g, "**").replace(/\t/g, " ... ")}`).join("\n\n")}\n`);
 console.log("marked or named, and for how long:");
 for (const t of good) console.log(`  ${String(t.in).padStart(4)} to ${String(t.out).padStart(4)}  ${t.size} px  ${t.say}${t.set ? "  (set)" : ""}`);
 stop();

@@ -66,9 +66,10 @@ const pairs = (a: Piece[], b: Piece[]) => { // longest common run of words, name
 /** A page set anew in place: lines stay as they are, a new word pushes its neighbours away from the marked word, a word that goes lets them close up. */
 const respell = (A: Set, B: Set): { set: Set; from: Map<Piece, Piece> } => {
   const m = pairs(A.pieces, B.pieces), anchor = A.pieces.find((p) => p.name === "@")!, bl = B.pieces, home: Piece[] = [], out: Piece[] = [], from = new Map<Piece, Piece>();
-  bl.forEach((q, i) => { let h = m.get(q); for (let d = 1; !h && d < bl.length; d++) h = m.get(bl[i + d]!) ?? m.get(bl[i - d]!); home.push(h ?? anchor); });
+  bl.forEach((q, i) => { let h = m.get(q); for (let d = 1; !h && d < bl.length; d++) for (const o of [bl[i - d], bl[i + d]]) if (!h && o && o.line === q.line) h = m.get(o); home.push(h ?? { ...q, line: 1000 + q.line }); });   // a new word belongs to its own line; a line that is new altogether stands where its page has it
   const lines = new Map<number, number[]>(); bl.forEach((_, i) => { const l = home[i]!.line; lines.set(l, [...(lines.get(l) ?? []), i]); });
   for (const [l, ids] of lines) {
+    if (l >= 1000) { for (const i of ids) { const p = { ...bl[i]!, line: l }, o = m.get(bl[i]!); out.push(p); if (o) from.set(p, o); } continue; }
     const old = A.pieces.filter((p) => p.line === l), y = home[ids[0]!]!.y, same = old.length === ids.length && ids.every((i, n) => m.get(bl[i]!) === old[n]);
     const put = (i: number, x: number) => { const q = bl[i]!, p = { ...q, x, x0: x + q.x0 - q.x, x1: x + q.x1 - q.x, y, line: l }; out.push(p); const o = m.get(q); if (o) from.set(p, o); return p; };
     if (same) { ids.forEach((i, n) => put(i, old[n]!.x)); continue; }
