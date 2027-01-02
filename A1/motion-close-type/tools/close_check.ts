@@ -16,10 +16,10 @@ const done = () => { for (const n of notes) console.log("NOTE " + n); for (const
 const stop = (e: unknown): never => { if (e instanceof CloseError) { faults.push(e.message); done(); } throw e; };
 
 const KNOWN: Record<string, string[]> = {
-  film: ["id", "frames", "look", "looks", "words", "shots", "camera", "lanes", "queues", "rest_from", "bed", "sounds", "fx_db", "bed_db"],
+  film: ["id", "frames", "look", "looks", "words", "shots", "camera", "lanes", "queues", "specks", "rest_from", "bed", "sounds", "fx_db", "bed_db"],
   word: "id text size wide shot x y align pin sit gap bend hang side slide ink inks face track turn from until come move ride set".split(" "),
   shot: ["see", "px", "high", "on", "turn"], key: "at len to how curve drift slide along lean hold span ease lift".split(" "),
-  lane: "of from to way mid off through smooth".split(" "), queue: "lane n form size gap ink at speed stop go delay from until up loose face".split(" "),
+  lane: "of from to way mid off through smooth".split(" "), queue: "lane n form size gap ink at speed stop go delay from until up loose face".split(" "), speck: "see least ink into from until".split(" "),
 };
 const known = (kind: string, name: string, o: object) => { for (const k of Object.keys(o)) if (!KNOWN[kind]!.includes(k)) faults.push(`${name}: "${k}" is unknown; a ${kind} takes ${KNOWN[kind]!.join(", ")}`); };
 known("film", "film", film);
@@ -28,6 +28,7 @@ Object.entries(film.shots).forEach(([k, s]) => known("shot", `shot "${k}"`, s));
 film.camera.forEach((k) => known("key", `camera at ${k.at}`, k));
 Object.entries(film.lanes ?? {}).forEach(([k, l]) => known("lane", `lane "${k}"`, l));
 (film.queues ?? []).forEach((q) => known("queue", `queue on "${q.lane}"`, q));
+(film.specks ?? []).forEach((q, i) => known("speck", `speck ${i + 1}`, q));
 const HOW = ["dive", "drop", "pull", "glide", "hop", "tip", "follow", "cut"], CUR = ["drop", "even", "glide", "soft", "hand", "fall", "cut"];
 for (const k of film.camera) { if (k.how && !HOW.includes(k.how)) faults.push(`camera at ${k.at}: how "${k.how}" is unknown: ${HOW.join(", ")}`); if (k.curve && !CUR.includes(k.curve)) faults.push(`camera at ${k.at}: curve "${k.curve}" is unknown: ${CUR.join(", ")}`); }
 for (const w of film.words) for (const m of [...(w.move ?? []), ...(w.come ? [w.come] : []), ...(w.ride ? [w.ride] : [])]) if (m.curve && !CUR.includes(m.curve)) faults.push(`word "${w.id}": curve "${m.curve}" is unknown: ${CUR.join(", ")}`);
@@ -63,7 +64,7 @@ for (const w of film.words) {
   const vs = Array.from({ length: N }, (_, f) => view(w.id, f)), ok = vs.map((v, f) => readable(v, f ? vs[f - 1] : undefined) && (!f || !vs[f - 1] || Math.abs(Math.log(v!.cap / vs[f - 1]!.cap)) < 0.06));
   const runs: [number, number][] = []; for (let f = 0; f < N; f++) if (ok[f]) { anyAt[f] = true; const l = runs[runs.length - 1]; if (l && l[1] >= f - 2) l[1] = f; else runs.push([f, f]); }
   // a landscape counts as known ground while two thirds of a letter of it are in the picture
-  for (let f = 0; f < N; f++) if (!anyAt[f] && vs[f]) for (const l of sc.lettersAt(w.id, f)) { const b = l.g.box, a = project(poses[f]!, l.x + b[0] * l.s, l.y + b[1] * l.s), c = project(poses[f]!, l.x + b[2] * l.s, l.y + b[3] * l.s), W = Math.abs(c[0] - a[0]), H = Math.abs(c[1] - a[1]); const ix = Math.max(0, Math.min(1080, Math.max(a[0], c[0])) - Math.max(0, Math.min(a[0], c[0]))), iy = Math.max(0, Math.min(1920, Math.max(a[1], c[1])) - Math.max(0, Math.min(a[1], c[1]))); if (W * H > 9000 && ix * iy > 0.6 * W * H) { anyAt[f] = true; break; } }
+  for (let f = 0; f < N; f++) if (!anyAt[f] && vs[f]) for (const l of sc.lettersAt(w.id, f)) { const b = l.g.box, r = (l.a * Math.PI) / 180, q = [[b[0], b[1]], [b[2], b[1]], [b[0], b[3]], [b[2], b[3]]].map(([x, y]) => project(poses[f]!, l.x + l.s * (x! * Math.cos(r) - y! * Math.sin(r)), l.y + l.s * (x! * Math.sin(r) + y! * Math.cos(r)))), a = [Math.min(...q.map((v) => v[0])), Math.min(...q.map((v) => v[1]))], c = [Math.max(...q.map((v) => v[0])), Math.max(...q.map((v) => v[1]))], W = c[0]! - a[0]!, H = c[1]! - a[1]!; const ix = Math.max(0, Math.min(1080, c[0]!) - Math.max(0, a[0]!)), iy = Math.max(0, Math.min(1920, c[1]!) - Math.max(0, a[1]!)); if (W * H > 9000 && ix * iy > 0.6 * W * H) { anyAt[f] = true; break; } }
   if (w.set) continue;
   const good = runs.filter((r) => r[1] - r[0] >= 8);
   if (!good.length) { faults.push(`"${w.text}" (${w.id}) can never be read: it must stand whole in the picture, 44 px or more, nearly level and nearly still`); continue; }

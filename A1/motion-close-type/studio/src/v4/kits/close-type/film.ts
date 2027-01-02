@@ -48,10 +48,12 @@ export type Key = {
   /** hop: how far it lifts, 1 is natural */ lift?: number;
 };
 export type Queue = { lane: string; n: number; form?: string; size?: number; gap?: number; ink?: Ink; at?: number; speed?: number; stop?: number; go?: number; delay?: number; from?: number; until?: number; up?: boolean; loose?: number; face?: string };
+/** One full stop that never gets smaller than `least` px: the thing one is looking for, seen from any height. A number or [[frame, px], ...]. `into`: the word it is; it goes when that word is big enough to be seen. */
+export type Speck = { see: Ref; least: number | [number, number][]; ink?: Ink; into?: string; from?: number; until?: number };
 export type Look = { ground: string; ink: string; accent?: string; second?: string; face?: string };
 export type Film = {
   id: string; frames: number; look: Look; looks?: (Partial<Look> & { at: number })[];
-  words: Word[]; shots: Record<string, Shot>; camera: Key[]; lanes?: Record<string, Lane>; queues?: Queue[];
+  words: Word[]; shots: Record<string, Shot>; camera: Key[]; lanes?: Record<string, Lane>; queues?: Queue[]; specks?: Speck[];
   rest_from: number; bed?: unknown[]; sounds?: unknown[]; [more: string]: unknown;
 };
 
@@ -252,7 +254,7 @@ export const scene = (film: Film) => {
       if (how === "follow") {
         if (!k.along) throw new CloseError(`camera at ${k.at}: follow needs along: the name of a lane`);
         const pts = lane(k.along), sp = k.span ?? [0, 1], p = along(pts, mix(sp[0], sp[1], e)), t = (f - k.at) / len, q: Pt = [p.x, p.y], ez = k.ease ?? 0.3, lean = k.lean ?? 1;
-        const first = along(pts, sp[0]).a, z = k.hold ? k.hold / p.w : Math.exp(mix(Math.log(cur.z), Math.log(B.z), e)), L: Pose = { a: q, s: [540, 860], z, turn: cur.turn - lean * (p.a - first) };
+        const first = along(pts, sp[0]).a, mw = pts.map((v) => v.w).sort((u, v) => u - v)[150]!, z = k.hold ? k.hold / mw : Math.exp(mix(Math.log(cur.z), Math.log(B.z), e)), L: Pose = { a: q, s: [540, 860], z, turn: cur.turn - lean * (p.a - first) };
         const into = CURVES.hand(t, 0, ez), out = CURVES.hand(t, 1 - ez, ez);
         cur = blend(blend(cur, L, q, into, L.turn), B, q, out);
         continue;
@@ -314,6 +316,15 @@ export const scene = (film: Film) => {
         const p = along(pts, d / total), a = q.up ? 0 : p.a, mid = one ? (tx.t + tx.b) / 2 : -0.5;
         for (const g of tx.letters) { const r = rot((g.x - (tx.l + tx.r) / 2) * cap, -mid * cap, a); out.push({ g: g.g, x: p.x + r[0], y: p.y + r[1], s: cap, a, ink: c, word: `queue ${q.lane}` }); }
       }
+    }
+    for (const q of film.specks ?? []) {
+      if (f < (q.from ?? -1e9) || f >= (q.until ?? 1e9)) continue;
+      const z = pose(f).z, at = spotOf(q.see), k = q.least; let px = typeof k === "number" ? k : k[0]![1];
+      if (typeof k !== "number") for (let i = 1; i < k.length; i++) px = mix(px, k[i]![1], CURVES.hand(f, k[i - 1]![0], k[i]![0] - k[i - 1]![0]));
+      if (q.into) px *= 1 - lin(word(q.into).box.w * z, 30, 110);
+      if (px < 0.5) continue;
+      const g = glyph(film.look.face ?? "serif", "."), b = g.box, s = px / (b[2] - b[0]) / z;
+      out.push({ g, x: at.x - ((b[0] + b[2]) / 2) * s, y: at.y - ((b[1] + b[3]) / 2) * s, s, a: 0, ink: colour(l, q.ink ?? "accent"), word: "speck" });
     }
     return out;
   };
