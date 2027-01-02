@@ -95,7 +95,8 @@ const pair = (face: Face, a: string, b: string) => {
   let sum = 0, n = 0, near = 1e9;
   ROWS.forEach((y, k) => { const p = Math.min(cap, ra - A.r[k]!), q = Math.min(cap, B.l[k]! - lb); if (y >= -X - 6 && y <= 6) { sum += p + q; n++; } for (const j of [k - 1, k, k + 1]) if (A.r[k]! > -500 && (B.l[j] ?? 1e3) < 500) near = Math.min(near, ra - A.r[k]! + B.l[j]! - lb); });
   const want = face === "tall" ? 23 : 25;
-  return ra - lb + Math.max(want - sum / n, 9 - near, -14);
+  const air = ({ ".": 6, ",": 4, "?": 9, "!": 6, "@": 3 } as Record<string, number>)[b] ?? (a === "." || a === "@" ? 5 : 0);
+  return ra - lb + Math.max(want - sum / n, 9 - near, -14) + air;
 };
 /** Places the letters of a text: x of each letter's own 0, in cap height 100, and the width of the ink. `track` opens every gap. */
 export const setText = (text: string, face: Face, track = 0) => {

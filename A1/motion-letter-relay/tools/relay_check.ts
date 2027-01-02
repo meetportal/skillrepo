@@ -41,6 +41,7 @@ for (const m of film.forms) {
     if (s.refuse !== undefined && !(s.refuse > 0.2 && s.refuse < 1)) fault.push(`${q}: refuse is the share of the way it gets, 0.3 to 0.95`);
     if (s.via && !["dot", "bar"].includes(s.via)) fault.push(`${q}: via "${s.via}" does not exist. Use dot or bar`);
     if (s.ride) { keys(s.ride, "ride", `${q}, ride`); if (!ids.includes(s.ride.on)) fault.push(`${q}: ride.on "${s.ride.on}" is not a form`); for (const k of ["from", "to"] as const) if (s.ride[k] !== undefined && !(s.ride[k]! >= 0 && s.ride[k]! <= 1)) fault.push(`${q}: ride.${k} is a share of the line, 0 to 1`); }
+    if (s.match !== undefined && s.match !== "letters" && !Array.isArray(s.match)) fault.push(`${q}: match is "letters" or a list of numbers`);
     color(typeof s.leave === "string" ? s.leave : s.leave?.ink, `${q}, leave`);
     if (s.at < end) fault.push(`${q}: the step before ends at ${end}, they overlap`); end = s.at + (s.len ?? 16);
   }

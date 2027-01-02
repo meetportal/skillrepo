@@ -11,7 +11,7 @@ export type Pose = {
   /** very wide: the word fills this many px from middle of the first to middle of the last letter */ spread?: number;
 };
 export type Ride = { on: string; stroke?: number; from?: number; to?: number; up?: number };
-export type Step = { at: number; len?: number; to?: Pose; ride?: Ride; curve?: Curve; lean?: number; arc?: number; leave?: Ink | { ink?: Ink; until?: number }; refuse?: number; each?: number; order?: number[]; via?: "dot" | "bar"; supple?: number; match?: number[] };
+export type Step = { at: number; len?: number; to?: Pose; ride?: Ride; curve?: Curve; lean?: number; arc?: number; leave?: Ink | { ink?: Ink; until?: number }; refuse?: number; each?: number; order?: number[]; via?: "dot" | "bar"; supple?: number; /** "letters": letter 0 becomes letter 0, and so on; or for each new stroke the old one */ match?: "letters" | number[] };
 export type Show = { how?: "grow" | "middle" | "move"; from?: Pt; to?: Pt; len?: number; each?: number; order?: number[]; back?: number[]; curve?: Curve };
 export type Form = { id: string; ink?: Ink; at: number; pose: Pose; enter?: Show; steps?: Step[]; exit?: Show & { at: number }; /** frame it is gone without a movement */ out?: number; /** false: no reading, not checked */ read?: boolean };
 export type Cam = { at: number; len?: number; v: [number, number, number]; curve?: Curve };
@@ -95,10 +95,12 @@ export const formAt = (film: Film, form: Form, f: number): Stroke[] => {
         const at = s.at + pl[i]! * (st.each ?? 0), raw = lin(f, at, at + s.len); let t = c(f, at, s.len);
         if (s.back) { const max = st.refuse!, n = s.len; t = raw < 0.34 ? max * CURVES.glide(f, at, n * 0.34) : raw < 0.56 ? max * (1 - 0.03 * Math.sin((raw - 0.34) * 60)) : max * (1 - CURVES.land(f, at + n * 0.56, n * 0.44)); }
         let g = between(m, t, st.supple ?? 1); const hump = Math.sin(Math.PI * clamp(raw)); if (t > 0 && m.a.ink !== m.b.ink) g = { ...g, ink: tint(m.a.ink, m.b.ink, clamp(t)) };
-        // the lean: it bends towards where it goes, before it has left, and stands up as it arrives
-        if (st.lean) { const foot = Math.max(...g.y), k2 = Math.tan((st.lean * Math.PI) / 180) * Math.sin(Math.PI * Math.pow(clamp(raw), 0.7)); g = { ...g, x: g.x.map((v, j) => v + (foot - g.y[j]!) * k2) }; }
         if (st.arc) g = { ...g, y: g.y.map((v) => v - st.arc! * hump) };
-        return g;
+        return { g, raw };
+      }).map(({ g, raw }, _, all) => {
+        // the lean: it bends towards where it goes, before it has left, and stands up as it arrives; all strokes about one foot
+        if (!st.lean) return g; const foot = Math.max(...all.map((o) => Math.max(...o.g.y))), k2 = Math.tan((st.lean * Math.PI) / 180) * Math.sin(Math.PI * Math.pow(clamp(raw), 0.7));
+        return { ...g, x: g.x.map((v, j) => v + (foot - g.y[j]!) * k2) };
       });
     }
   }

@@ -62,9 +62,10 @@ const hide = (s: Stroke, hosts: Stroke[]): Match & { host: Stroke } => {
 };
 const flip = (m: Match): Match => ({ a: m.b, b: m.a, A: m.B, B: m.A, k: -m.k, cost: m.cost });
 /** Which stroke becomes which. Every stroke of both sides is used; what is too much splits out of a neighbour or merges into it. */
-export const matches = (a: Stroke[], b: Stroke[], by?: number[] | "same"): Match[] => {
+export const matches = (a: Stroke[], b: Stroke[], by?: number[] | "same" | "letters"): Match[] => {
   if (!a.length || !b.length) return [];
   if (by === "same") return a.map((s, j): Match => { const q = b[j]!, A = bend(s.x, s.y), B = bend(q.x, q.y); return { a: s, b: q, A, B, k: A.len < 1 || B.len < 1 ? 0 : 2 * Math.PI * Math.round((B.th[0]! - A.th[0]!) / (2 * Math.PI)), cost: 0 }; });
+  if (by === "letters") { const out: [Match, number][] = [], ids = [...new Set(b.map((q) => q.letter))], have = new Set(a.map((q) => q.letter)), last = Math.max(...have); for (const i of ids) { const B = b.filter((q) => q.letter === i), A = a.filter((q) => q.letter === (have.has(i) ? i : last)); for (const m of matches(A, B)) if (have.has(i) || B.includes(m.b)) out.push([m, i]); } return out.sort((p, q) => p[1] - q[1]).map((q) => q[0]); }
   if (by) return b.map((s, j) => meet(a[by[j] ?? 0] ?? a[0]!, s));
   const few = a.length <= b.length, R = few ? a : b, C = few ? b : a, table = R.map((r) => C.map((c) => meet(few ? r : c, few ? c : r))), to = assign(table.map((t) => t.map((q) => q.cost)));
   const own = R.map((_, i) => table[i]![to[i]!]!), rest = C.map((_, j) => j).filter((j) => !to.includes(j));
