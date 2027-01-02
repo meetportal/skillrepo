@@ -1,0 +1,7 @@
+.venv/
+out/
+node_modules/
+reels/starter-flip-book/
+studio/public/vo/*
+!studio/public/vo/*-flip-book/
+studio/public/vo/*/vo.wav
