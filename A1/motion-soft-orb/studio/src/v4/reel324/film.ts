@@ -4,7 +4,7 @@ const BROWN = "#3A1E17", MILK = "#FFEBD8";
 /** frames; the voice stands on the beats: 38, 70, 102, then 390 + 32 n */
 export const T = {
   healthy: 38, boring: 70, perfect: 102, invoice: 120, pile: [156, 177, 194, 207, 218, 227, 235, 242], dull: 244, arrived: 326,
-  off: 372, up: 388, sent: 403, own: 410, land: [440, 449, 458], slowly: 484, alone: 510, again: 582, except: 632, re: [646, 655, 663], light: 676, free: 688, name: 725, pay: 763, last: 808, end: 840,
+  off: 372, up: 388, sent: 403, own: 410, land: [440, 449, 458], slowly: 484, alone: 510, again: 582, except: 632, re: [646, 655, 663], light: 676, free: 688, name: 731, pay: 763, last: 808, end: 840,
 };
 const COLORS: Orb["colors"] = ["#FFD88E", "#FF9F7A", "#D64D6E"], ASH = "#6B4B41";
 const main: Orb = {
@@ -16,13 +16,14 @@ const main: Orb = {
     { at: T.perfect - 6, y: 1180, r: 300, curve: "glide", len: 18 },
     { at: T.pile[1]!, mood: "strained", dull: 0.1, len: 50 },
     { at: T.dull, mood: "out", power: 0.34, dull: 0.9, len: 30 },
-    { at: T.off + 6, mood: "calm", power: 1.1, len: 26 },
+    { at: 276, squash: 0.06, len: 84, curve: "even" },
+    { at: T.off + 6, mood: "calm", power: 1.1, squash: 0, len: 26 },
     { at: T.own - 4, x: 180, y: 1450, r: 385, power: 1, curve: "hand", len: 30 },
     { at: T.alone, x: 540, y: 880, r: 270, len: 28 },
     { at: T.again - 7, y: 850, r: 520, len: 16, curve: "glide" },
-    { at: T.except - 8, y: 760, r: 220, len: 18, curve: "glide" },
+    { at: T.except - 7, y: 760, r: 220, len: 18, curve: "glide" },
     { at: T.light, y: 860, r: 1150, len: 24 },
-    { at: T.name - 16, y: 1720, r: 760, len: 22, curve: "glide" },
+    { at: T.name - 20, y: 1720, r: 760, len: 15, curve: "soft" },
   ],
   pulse: [
     { from: 6, to: 150, every: 32, kind: "heart", amount: 0.045 },
@@ -34,7 +35,7 @@ const main: Orb = {
   ],
   hops: T.re.map((at, i) => ({ at: at + 1, h: 40 + 22 * i, len: [7, 7, 11][i]! })),
 };
-const spots = [[300, 800], [590, 985], [800, 1220]] as const;
+const spots = [[300, 850], [590, 1020], [800, 1238]] as const;
 const small = (n: number): Orb => ({
   name: `s${n}`, colors: COLORS, ash: ASH, group: "drop", stick: 90, turn: 0.25 * n + 0.1, in: T.own, out: T.alone + 26, foot: true,
   keys: [
@@ -58,17 +59,17 @@ export const film: Film = {
     { say: "Boring.", in: T.boring, out: T.perfect - 2, x: 540, y: 860, size: 290, step: 0.3, onOrb: BROWN },
     { say: "Perfect.", in: T.perfect, out: 148, x: 540, y: 520, size: 246, step: 0.3 },
     { say: "its own\ndomains", in: [434, 441, 460], out: T.alone + 2, x: 90, y: 434, size: 172, align: "l" },
-    { say: "Boring\nagain.", in: [T.again, 598], out: 628, x: 540, y: 850, size: 318, lead: 0.86, onOrb: BROWN, step: 0.3 },
+    { say: "Boring\nagain.", in: [T.again, 598], out: 626, x: 540, y: 850, size: 318, lead: 0.86, onOrb: BROWN, step: 0.3 },
     { say: "Except for\nthe replies.", in: [T.except, 642, 646, 654], out: T.light + 2, x: 540, y: 1150, size: 150 },
-    { say: "Start\nfree", in: [T.free, 701], out: T.end, x: 540, y: 800, size: 400, lead: 0.84, onOrb: BROWN, moves: [{ at: T.name - 16, s: 0.72, dy: -276, len: 22, curve: "glide" }] },
+    { say: "Start\nfree", in: [T.free, 701], out: T.end, x: 540, y: 800, size: 400, lead: 0.84, onOrb: BROWN, moves: [{ at: T.name - 21, s: 0.72, dy: -292, len: 16, curve: "glide" }] },
     { say: "You don’t pay\nuntil it works.", in: T.pay, out: T.end, x: 540, y: 1178, size: 106, color: BROWN },
-    { say: "Re:", in: T.last, out: T.end, x: 880, y: 780, size: 96, color: "#FFD88E", how: "land", ride: "main" },
+    { say: "Re:", in: T.last, out: T.end, x: 905, y: 780, size: 96, color: "#FFD88E", how: "land", ride: "main" },
   ],
   piles: [
     cold,
     ...[0, 1, 2].map((n): Pile => ({ on: `s${n}`, say: "cold email", at: [T.land[n]!], size: 78, press: 0.05, color: MILK, mess: 0, from: 260 })),
     { on: "main", say: "Re:", at: T.re, size: 112, press: 0, mess: 1.6, color: MILK, from: 500, off: T.light + 2 },
-    { on: "main", say: "Mailinfra.co", at: [T.name], size: 168, press: 0.02, mess: 0, color: MILK, from: 46 },
+    { on: "main", say: "Mailinfra.co", at: [T.name], size: 168, press: 0.02, mess: 0, color: MILK, from: 20 },
   ],
   grounds: [["brown", 0], ["light", T.light + 14]],
   bed: [
