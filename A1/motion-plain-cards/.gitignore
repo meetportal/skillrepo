@@ -1,0 +1,9 @@
+.venv/
+out/
+node_modules/
+reels/starter-plain-cards/
+studio/public/vo/*
+!studio/public/vo/*-plain-cards/
+studio/public/vo/*/vo.wav
+studio/tsconfig.tsbuildinfo
+__pycache__/
