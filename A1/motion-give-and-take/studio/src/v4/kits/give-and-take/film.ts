@@ -33,6 +33,8 @@ export type Text = Setting & {
   say: string; x: number; /** base line of the first line */ y: number; size: number; align?: "l" | "c" | "r"; /** distance of lines in sizes, default 1.02 */ lead?: number;
   at: number; len?: number; how?: Exclude<Way, "swell">; /** frame of each word; `at` is then not needed for the time */ beats?: number[];
   out?: number; outLen?: number; outHow?: Exclude<Way, "swell">;
+  /** More letters want into the same line: it keeps its width, what stood there gets smaller, the new part comes in from the end. With align "l" or "c"; one line only */
+  add?: { say: string; at: number; len?: number };
   /** x and y are measured from the middle of this circle */
   with?: string;
   /** circles lie over it */
@@ -124,13 +126,18 @@ export const wordAt = (film: Film, w: Word, f: number) => {
 };
 
 // ---- free lines
-export type Piece = { line: Line; x: number; y: number; dy: number; clip: [number, number] | null };
+export type Piece = { line: Line; x: number; y: number; dy: number; clip: [number, number] | null; /** nothing is seen beyond this x */ right?: number };
 export const textAt = (film: Film, t: Text, f: number): Piece[] => {
   const how = t.how ?? "rise", len = t.len ?? 10, outLen = t.outLen ?? 7, outHow = t.outHow ?? "rise";
   const first = t.beats ? Math.min(...t.beats) : t.at;
   if (f < first || (t.out !== undefined && f >= t.out + (outHow === "cut" ? 0 : outLen))) return [];
   const st = styleOf(film, t, t.size), o = t.with ? spotOf(film, t.with, f) : { x: 0, y: 0 }, out: Piece[] = [];
   let n = 0;
+  if (t.add && f >= t.add.at) {
+    const a = layout(t.say, st), width = a.x1 - a.x0, all = layout(t.say + t.add.say, st), q = CURVES.glide(f + 1, t.add.at, t.add.len ?? 20), size = t.size * mix(1, width / (all.x1 - all.x0), q);
+    const line = layout(t.say + t.add.say, { ...st, size }), left = o.x + startX(a, t.x, t.align ?? "l") + a.x0, go = t.out !== undefined && f >= t.out ? -Math.pow(lin(f + 1, t.out, t.out + outLen), 2) * t.size * 1.12 : 0;
+    return [{ line, x: left - line.x0, y: o.y + t.y, dy: go, clip: [o.y + t.y - t.size * 0.9, o.y + t.y + t.size * 0.3], right: left + width }];
+  }
   t.say.split("\n").forEach((row, i) => {
     const whole = layout(row, st), x0 = o.x + startX(whole, t.x, t.align ?? "l"), y = o.y + t.y + i * (t.lead ?? 1.02) * t.size;
     const parts: { line: Line; at: number }[] = [];

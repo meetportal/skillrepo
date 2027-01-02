@@ -23,7 +23,7 @@ const paint = (c: CanvasRenderingContext2D, film: Film, f: number) => {
     for (const p of textAt(film, t, f)) {
       const put = (fill: string) => { c.fillStyle = fill; for (const g of p.line.glyphs) { c.save(); c.translate(p.x + g.x, p.y + p.dy); c.fill(path(g.d)); c.restore(); } };
       c.save();
-      if (p.clip) { c.beginPath(); c.rect(-4000, p.clip[0], 9000, p.clip[1] - p.clip[0]); c.clip(); }
+      if (p.clip) { c.beginPath(); c.rect(-4000, p.clip[0], (p.right ?? 5000) + 4001, p.clip[1] - p.clip[0]); c.clip(); }
       // outside the circles in its own ink, inside each circle in the ink of that circle
       const under = t.behind ? [] : seen.filter((s) => s.r > 1);
       c.save();

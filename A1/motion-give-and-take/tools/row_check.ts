@@ -48,7 +48,7 @@ const spotName = (who: string, n: unknown) => { const [r, c] = String(n).split("
 const WORD = `at len how out outLen outHow fill cap min tone set ${SET}`, NW = "at len out outLen fill cap size min wght track space";
 for (const w of film.words ?? []) { const q = `word "${w.say}"`; only(q, w, `in say as size ${WORD}`); num(q, w, NW, "at"); spotName(q, w.in); way(q, w.how, "rise drop swell cut"); way(q, w.outHow, "rise drop swell cut"); tone(q, w.tone); }
 for (const w of film.letters ?? []) { const q = `letters "${w.say}"`; only(q, w, `row say circles step ${WORD}`); num(q, w, NW + " step", "at"); way(q, w.how, "rise drop swell cut"); way(q, w.outHow, "rise drop swell cut"); }
-for (const t of film.texts ?? []) { const q = `text "${t.say}"`; only(q, t, `say x y size align lead at len how beats out outLen outHow with behind tone last set ${SET}`); num(q, t, "x y size lead at len out outLen last wght track space", "x y size" + (t.beats ? "" : " at")); way(q, t.how, "rise drop cut"); way(q, t.outHow, "rise drop cut"); tone(q, t.tone); if (t.align && !["l", "c", "r"].includes(t.align)) fault.push(`${q}: align is l, c or r`); if (t.with) spotName(q, t.with); if (t.beats && t.beats.length !== t.say.split(/\s+/).length) fault.push(`${q}: ${t.beats.length} beats for ${t.say.split(/\s+/).length} words`); }
+for (const t of film.texts ?? []) { const q = `text "${t.say}"`; only(q, t, `say x y size align lead at len how beats out outLen outHow with behind tone last set add ${SET}`); if (t.add) { only(`${q}, add`, t.add, "say at len"); num(`${q}, add`, t.add, "at len", "at"); if (t.say.includes("\n") || t.align === "r") fault.push(`${q}: add works for one line with align l or c`); } num(q, t, "x y size lead at len out outLen last wght track space", "x y size" + (t.beats ? "" : " at")); way(q, t.how, "rise drop cut"); way(q, t.outHow, "rise drop cut"); tone(q, t.tone); if (t.align && !["l", "c", "r"].includes(t.align)) fault.push(`${q}: align is l, c or r`); if (t.with) spotName(q, t.with); if (t.beats && t.beats.length !== t.say.split(/\s+/).length) fault.push(`${q}: ${t.beats.length} beats for ${t.say.split(/\s+/).length} words`); }
 for (const k of film.flood ?? []) { only("flood", k, "at len curve of back tone"); num("flood", k, "at len", "at"); curve("flood", k.curve); spotName("flood", k.of); tone("flood", k.tone); if (k.back && !k.tone) note.push(`flood back at ${k.at}: tone is the new ground round the circle; without it the ground of the look comes`); }
 for (const k of film.view ?? []) { only("view", k, "at len curve x y zoom to fill"); num("view", k, "at len x y zoom fill", "at"); curve("view", k.curve); if (k.to) spotName("view", k.to); }
 for (const k of film.sing ?? []) { only("sing", k, "of at len db"); num("sing", k, "at len db", "at len"); spotName("sing", k.of); }
@@ -111,7 +111,7 @@ const collect = (say: string, where: string, set: boolean | undefined, last: num
 };
 const single = new Map<string, Word[]>();
 for (const w of allWords(film)) {
-  if ([...w.say].length === 1 && w.cap !== undefined) { const r = w.in.split(".")[0]! + Math.round(w.at / 60); single.set(r, [...(single.get(r) ?? []), w]); continue; }
+  if ([...w.say].length === 1 && w.cap !== undefined) { const r = [...single.keys()].reverse().find((k) => k.startsWith(w.in.split(".")[0]! + " ") && w.at - single.get(k)!.at(-1)!.at < 30) ?? `${w.in.split(".")[0]} ${single.size}`; single.set(r, [...(single.get(r) ?? []), w]); continue; }
   const own = (film.flood ?? []).find((k) => !k.back && k.of === w.in && w.at < k.at);
   collect(w.say, w.in, w.set, undefined, (f) => {
     const row = film.rows.find((r) => r.id === w.in.split(".")[0])!; if (!rowShown(film, row, f) || (!own && covered(film, Math.max(w.at, row.show?.[0] ?? 0), f))) return null;
@@ -123,16 +123,18 @@ for (const w of allWords(film)) {
   });
 }
 for (const [, ws] of single) { const say = ws.map((w) => w.say).join(""), first = ws[0]!; collect(say, "letters", first.set, undefined, (f) => { const q = ws.map((w) => wordAt(film, w, f)); if (q.some((p) => !p || Math.abs(p.y - p.spot.y) > p.spot.r * 0.25) || covered(film, Math.max(...ws.map((w) => w.at)), f)) return null; const row = film.rows.find((r) => r.id === first.in.split(".")[0])!; if (!rowShown(film, row, f)) return null; const c = (i: number) => (q[i]!.k * blockOf(film, ws[i]!).cap) / 2; const xs = q.map((p, i) => p!.x - c(i)), xe = q.map((p, i) => p!.x + c(i)); return { box: [Math.min(...xs), Math.min(...q.map((p, i) => p!.y - c(i))), Math.max(...xe), Math.max(...q.map((p, i) => p!.y + c(i)))], size: Math.min(...q.map((p) => p!.k * 100)), low: Math.min(...ws.map((w) => ratio(inkOn(film, w.in, f), toneOf(film, w.in, f)))) }; }); }
+const withAdd = (film.texts ?? []).flatMap((t) => (t.add ? [{ ...t, add: undefined, out: t.add.at, outHow: "cut" as const, outLen: 1 }, { ...t, full: t.say + t.add.say }] : [t]));
 const boxes: { say: string; f: number; box: number[] }[] = [];
-for (const t of film.texts ?? []) collect(t.say, t.behind ? "text, behind" : "text", t.set, t.last ?? (t.beats ? Math.max(...t.beats) : undefined), (f) => {
-  const from = t.beats ? Math.min(...t.beats) : t.at; if (covered(film, from, f)) return null;
+for (const t of withAdd) collect("full" in t ? (t.full as string) : t.say, t.behind ? "text, behind" : "text", t.set, t.last ?? (t.beats ? Math.max(...t.beats) : undefined), (f) => {
+  const from = t.beats ? Math.min(...t.beats) : t.at; if (covered(film, from, f) || ("full" in t && f < t.add!.at)) return null;
   const ps = textAt(film, t, f); if (!ps.length || ps.some((p) => Math.abs(p.dy) > t.size * 0.3)) return null;
   const g = ps.flatMap((p) => p.line.glyphs.map((q) => [p.x + q.x0, p.y + p.dy + q.y0, p.x + q.x1, p.y + p.dy + q.y1])), box = [Math.min(...g.map((b) => b[0]!)), Math.min(...g.map((b) => b[1]!)), Math.max(...g.map((b) => b[2]!)), Math.max(...g.map((b) => b[3]!))];
   let low = 99, hid = 0, cut = 0;
   for (const b of g) { const mx = (b[0]! + b[2]!) / 2, my = (b[1]! + b[3]!) / 2; let on: string | null = null; for (const r of film.rows) { if (!rowShown(film, r, f) || covered(film, r.show?.[0] ?? 0, f)) continue; for (const s of stateOf(film, r.id, f).spots) { const d = Math.hypot(mx - s.x, my - s.y); if (d < s.r && toneOf(film, `${r.id}.${s.id}`, f) !== groundAt(film, f)) on = `${r.id}.${s.id}`; } } if (on && t.behind) hid++; if (on) cut++; low = Math.min(low, on ? ratio(inkOn(film, on, f), toneOf(film, on, f)) : ratio(colour(film, t.tone ?? "ink", f), groundAt(film, f))); }
   if (hid > g.length * 0.07) return "a circle lies over it";
   if (!t.set && Math.abs(ps[0]!.dy) < 0.01) boxes.push({ say: t.say, f, box });
-  return { box, size: t.size, low };
+  if (t.add && f >= t.add.at) { const e = ps[0]!.right!; if (box[2]! > e + 2) hid = 1; box[2] = Math.min(box[2]!, e); if (f < t.add.at + (t.add.len ?? 20)) return null; }
+  return { box, size: ps[0]!.line.size, low };
 });
 for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) { const a = boxes[i]!, b = boxes[j]!; if (a.f === b.f && a.say !== b.say && a.box[0]! < b.box[2]! && b.box[0]! < a.box[2]! && a.box[1]! < b.box[3]! && b.box[1]! < a.box[3]!) once(a.say + b.say, fault, `"${a.say}" and "${b.say}" run into each other at ${a.f}`); }
 texts.sort((p, q) => p.in - q.in);
