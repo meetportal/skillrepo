@@ -1,0 +1,7 @@
+.venv/
+out/
+node_modules/
+reels/starter-focus-pull/
+studio/public/vo/*
+!studio/public/vo/*-focus-pull/
+studio/public/vo/*/vo.wav

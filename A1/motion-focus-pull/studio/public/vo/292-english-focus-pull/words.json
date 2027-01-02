@@ -1,0 +1,356 @@
+[
+ {
+  "text": "Somebody",
+  "start": 0.177,
+  "end": 0.479,
+  "line": 0
+ },
+ {
+  "text": "asked",
+  "start": 0.554,
+  "end": 0.743,
+  "line": 0
+ },
+ {
+  "text": "me",
+  "start": 0.781,
+  "end": 0.856,
+  "line": 0
+ },
+ {
+  "text": "to",
+  "start": 0.932,
+  "end": 1.007,
+  "line": 0
+ },
+ {
+  "text": "fix",
+  "start": 1.12,
+  "end": 1.234,
+  "line": 0
+ },
+ {
+  "text": "their",
+  "start": 1.309,
+  "end": 1.385,
+  "line": 0
+ },
+ {
+  "text": "cold",
+  "start": 1.46,
+  "end": 1.686,
+  "line": 0
+ },
+ {
+  "text": "email.",
+  "start": 1.762,
+  "end": 2.289,
+  "line": 0
+ },
+ {
+  "text": "Subject",
+  "start": 2.504,
+  "end": 2.882,
+  "line": 1
+ },
+ {
+  "text": "line...",
+  "start": 2.957,
+  "end": 3.395,
+  "line": 1
+ },
+ {
+  "text": "that's",
+  "start": 3.545,
+  "end": 3.696,
+  "line": 2
+ },
+ {
+  "text": "good,",
+  "start": 3.771,
+  "end": 3.96,
+  "line": 2
+ },
+ {
+  "text": "actually.",
+  "start": 3.998,
+  "end": 4.602,
+  "line": 2
+ },
+ {
+  "text": "The",
+  "start": 4.874,
+  "end": 4.949,
+  "line": 3
+ },
+ {
+  "text": "ask?",
+  "start": 5.1,
+  "end": 5.596,
+  "line": 3
+ },
+ {
+  "text": "Perfect.",
+  "start": 5.689,
+  "end": 6.328,
+  "line": 4
+ },
+ {
+  "text": "So",
+  "start": 6.674,
+  "end": 6.824,
+  "line": 5
+ },
+ {
+  "text": "why",
+  "start": 7.126,
+  "end": 7.277,
+  "line": 5
+ },
+ {
+  "text": "is",
+  "start": 7.353,
+  "end": 7.428,
+  "line": 5
+ },
+ {
+  "text": "nobody",
+  "start": 7.504,
+  "end": 7.806,
+  "line": 5
+ },
+ {
+  "text": "replying?",
+  "start": 7.994,
+  "end": 8.478,
+  "line": 5
+ },
+ {
+  "text": "Oh.",
+  "start": 9.162,
+  "end": 9.766,
+  "line": 6
+ },
+ {
+  "text": "There",
+  "start": 9.841,
+  "end": 9.917,
+  "line": 6
+ },
+ {
+  "text": "it",
+  "start": 9.992,
+  "end": 10.068,
+  "line": 6
+ },
+ {
+  "text": "is.",
+  "start": 10.143,
+  "end": 10.583,
+  "line": 6
+ },
+ {
+  "text": "The",
+  "start": 10.901,
+  "end": 10.977,
+  "line": 7
+ },
+ {
+  "text": "From",
+  "start": 11.128,
+  "end": 11.505,
+  "line": 7
+ },
+ {
+  "text": "line.",
+  "start": 11.731,
+  "end": 12.006,
+  "line": 7
+ },
+ {
+  "text": "You",
+  "start": 12.325,
+  "end": 12.476,
+  "line": 8
+ },
+ {
+  "text": "sent",
+  "start": 12.589,
+  "end": 12.702,
+  "line": 8
+ },
+ {
+  "text": "this",
+  "start": 12.777,
+  "end": 12.853,
+  "line": 8
+ },
+ {
+  "text": "from",
+  "start": 12.928,
+  "end": 13.079,
+  "line": 8
+ },
+ {
+  "text": "your",
+  "start": 13.155,
+  "end": 13.23,
+  "line": 8
+ },
+ {
+  "text": "main",
+  "start": 13.344,
+  "end": 13.457,
+  "line": 8
+ },
+ {
+  "text": "domain.",
+  "start": 13.532,
+  "end": 14.118,
+  "line": 8
+ },
+ {
+  "text": "Give",
+  "start": 14.627,
+  "end": 14.778,
+  "line": 9
+ },
+ {
+  "text": "cold",
+  "start": 14.928,
+  "end": 15.155,
+  "line": 9
+ },
+ {
+  "text": "email",
+  "start": 15.306,
+  "end": 15.608,
+  "line": 9
+ },
+ {
+  "text": "its",
+  "start": 15.721,
+  "end": 15.834,
+  "line": 9
+ },
+ {
+  "text": "own",
+  "start": 15.91,
+  "end": 15.985,
+  "line": 9
+ },
+ {
+  "text": "domain.",
+  "start": 16.061,
+  "end": 16.618,
+  "line": 9
+ },
+ {
+  "text": "Now",
+  "start": 17.114,
+  "end": 17.341,
+  "line": 10
+ },
+ {
+  "text": "the",
+  "start": 17.416,
+  "end": 17.567,
+  "line": 10
+ },
+ {
+  "text": "same",
+  "start": 17.718,
+  "end": 17.869,
+  "line": 10
+ },
+ {
+  "text": "email,",
+  "start": 17.945,
+  "end": 18.473,
+  "line": 10
+ },
+ {
+  "text": "word",
+  "start": 18.548,
+  "end": 18.775,
+  "line": 10
+ },
+ {
+  "text": "for",
+  "start": 18.85,
+  "end": 18.926,
+  "line": 10
+ },
+ {
+  "text": "word,",
+  "start": 19.001,
+  "end": 19.492,
+  "line": 10
+ },
+ {
+  "text": "actually",
+  "start": 19.53,
+  "end": 19.907,
+  "line": 10
+ },
+ {
+  "text": "gets",
+  "start": 20.02,
+  "end": 20.133,
+  "line": 10
+ },
+ {
+  "text": "read.",
+  "start": 20.209,
+  "end": 20.455,
+  "line": 10
+ },
+ {
+  "text": "Mailinfra",
+  "start": 21.18,
+  "end": 21.859,
+  "line": 11
+ },
+ {
+  "text": "handles",
+  "start": 21.934,
+  "end": 22.236,
+  "line": 11
+ },
+ {
+  "text": "the",
+  "start": 22.274,
+  "end": 22.312,
+  "line": 11
+ },
+ {
+  "text": "setup.",
+  "start": 22.387,
+  "end": 22.752,
+  "line": 11
+ },
+ {
+  "text": "Start",
+  "start": 23.044,
+  "end": 23.346,
+  "line": 12
+ },
+ {
+  "text": "free",
+  "start": 23.422,
+  "end": 23.724,
+  "line": 12
+ },
+ {
+  "text": "at",
+  "start": 23.837,
+  "end": 23.95,
+  "line": 12
+ },
+ {
+  "text": "mailinfra.co",
+  "start": 24.101,
+  "end": 25.495,
+  "line": 12
+ }
+]
