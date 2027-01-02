@@ -1,0 +1,10 @@
+{"voice": "Brian", "lead": 0.55, "tempo": 1.06, "lines": [
+ ["78-english-launch-film", 5.66, 8.47, 0.3],
+ ["78-english-launch-film", 8.5, 12.3, 0.4],
+ ["78-english-launch-film", 12.62, 14.98, 0.4],
+ ["78-english-launch-film", 15.4, 18.62, 0.2],
+ ["78-english-launch-film", 18.62, 21.46, 0.42],
+ ["78-english-launch-film", 24.5, 28.3, 0.46],
+ ["78-english-launch-film", 28.7, 30.0, 0.12],
+ ["78-english-launch-film", 30.0, 32.8, 0.1],
+ ["87-english-receipt-printer", 34.92, 37.4, 1.0]]}

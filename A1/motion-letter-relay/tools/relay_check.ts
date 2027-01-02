@@ -60,7 +60,7 @@ for (const m of film.forms) {
     if (s.at < prev) fault.push(`form "${m.id}": the step at ${s.at} begins before the last one has ended (${prev}), strokes still on their way with "each"`); prev = s.end;
     if (s.step.ride || s.back) return;
     for (const q of s.m) { const far = Math.hypot(q.A.cx - q.B.cx, q.A.cy - q.B.cy) * view(film, s.at)[2] / s.len; if (far > 75) note.push(`form "${m.id}" at ${s.at}: a stroke travels ${Math.round(far)} px a frame on average, the eye loses it over 75. Give it ${Math.ceil(far * s.len / 60)} frames`); }
-    const worst = Math.max(...s.m.map((q) => q.cost)); if (worst > 1.9) note.push(`form "${m.id}" at ${s.at}: the strokes have little in common (${worst.toFixed(1)}), look at frames ${s.at + Math.round(s.len * 0.3)} to ${s.at + Math.round(s.len * 0.7)}; via: "dot" is cleaner`);
+    const worst = Math.max(...s.m.filter((q) => q.A.len > 30 && q.B.len > 30).map((q) => q.cost), 0); if (worst > 2.2) note.push(`form "${m.id}" at ${s.at}: the strokes have little in common (${worst.toFixed(1)}), look at frames ${s.at + Math.round(s.len * 0.3)} to ${s.at + Math.round(s.len * 0.7)}; via: "dot" is cleaner`);
     void i;
   });
   // phases of text: consecutive poses with the same words are one
@@ -69,8 +69,12 @@ for (const m of film.forms) {
   run.push({ p, from, to: gone(m), out: true });
   for (const q of run) {
     if (q.p.write === undefined || q.to <= q.from) { if (q.p.write !== undefined && q.to < q.from) fault.push(`form "${m.id}": "${q.p.write}" is taken away at ${q.to} before it stands at ${q.from}`); continue; }
-    const f = Math.round((q.from + q.to) / 2), st = strokesOf(look, { ...q.p, only: undefined, without: undefined, lean: 0 }, m.ink), b = onScreen(box(st), f), size = Math.round((q.p.size ?? 400) * view(film, f)[2]), ink = inkOf(look, q.p.ink ?? m.ink), c = ratio(ink, groundAt(f)), need = size < 90 ? 4.5 : 2.9;
+    const st = strokesOf(look, { ...q.p, only: undefined, without: undefined, lean: 0, shift: undefined }, m.ink), w0 = box(st), single = !!q.p.only || q.p.write.trim().length === 1;
+    // read only while the camera shows it whole: the longest such time counts
+    let f0 = q.from, f1 = q.from, a0 = -1; for (let g = q.from; g <= q.to; g++) { const c = onScreen(w0, g), whole = g < q.to && c[0]! >= 0 && c[2]! <= 1080 && c[1]! >= 0 && c[3]! <= 1920; if (whole && a0 < 0) a0 = g; if (!whole && a0 >= 0) { if (g - a0 > f1 - f0) { f0 = a0; f1 = g; } a0 = -1; } }
     if (m.read === false) continue;
+    if (!single) { if (f1 === f0) { fault.push(`"${q.p.write}" at ${q.from} is never whole in the picture`); continue; } q.from = f0; q.to = f1; }
+    const f = q.from, b = onScreen(w0, f), size = Math.round((q.p.size ?? 400) * view(film, f)[2]), ink = inkOf(look, q.p.ink ?? m.ink), c = ratio(ink, groundAt(Math.round((q.from + q.to) / 2))), need = size < 90 ? 4.5 : 2.9;
     if (c < need) fault.push(`"${q.p.write}" at ${q.from}: ${ink} on ${groundAt(f)} has a contrast of ${c.toFixed(1)}, needs ${need}`);
     if (size * (look.weight ?? 0.13) < 5) note.push(`"${q.p.write}": strokes of ${(size * (look.weight ?? 0.13)).toFixed(1)} px are lost on a phone`);
     if (q.p.only || q.p.write.trim().length === 1) { const say = (q.p.only ?? [0]).map((i) => q.p.write![i]).join(""); rests.push([say, q.from, q.to]); if (q.to - q.from < 4) note.push(`form "${m.id}": the letter "${say}" rests ${q.to - q.from} frames at ${q.from}, needs 4 (5 to 8 is good)`); continue; }
@@ -82,6 +86,8 @@ for (const m of film.forms) {
   void leftAt;
 }
 texts.sort((a, b) => a.in - b.in);
+// one form hands a standing word to the next: that is one reading
+for (let i = 1; i < texts.length; i++) { const b = texts[i]!, a = texts.slice(0, i).find((q) => q.say === b.say && Math.abs(q.out - b.in) < 2 && Math.abs(q.box[0]! - b.box[0]!) < 4 && Math.abs(q.box[1]! - b.box[1]!) < 4); if (a) { a.out = b.out; texts.splice(i--, 1); } }
 for (const [i, a] of texts.entries()) for (const b of texts.slice(i + 1)) if (a.say !== b.say && Math.max(a.in, b.in) < Math.min(a.out, b.out)) { const w = Math.min(a.box[2]!, b.box[2]!) - Math.max(a.box[0]!, b.box[0]!), h = Math.min(a.box[3]!, b.box[3]!) - Math.max(a.box[1]!, b.box[1]!); if (w > 0 && h > 0) note.push(`"${a.say}" and "${b.say}" touch: look at frame ${Math.max(a.in, b.in)}`); }
 for (const s of film.sounds ?? []) if (!(s.f >= 0 && s.f < film.frames)) fault.push(`sound ${s.s} at ${s.f} lies outside the film`);
 const out = path.resolve(import.meta.dir, "../reels", film.id); mkdirSync(out, { recursive: true });

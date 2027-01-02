@@ -48,11 +48,11 @@ const store = new WeakMap<Film, Map<string, { first: Stroke[]; steps: Ready[] }>
 export const ready = (film: Film, id: string): { first: Stroke[]; steps: Ready[] } => {
   let map = store.get(film); if (!map) store.set(film, (map = new Map())); const have = map.get(id); if (have) return have;
   const form = film.forms.find((q) => q.id === id); if (!form) throw new Error(`there is no form "${id}"`);
-  const first = strokesOf(film.look, form.pose, form.ink), steps: Ready[] = []; let now = first, pose = form.pose;
-  const push = (step: Step, a: Stroke[], b: Stroke[]) => { const len = step.len ?? 16, m = matches(a, b, step.match); steps.push({ at: step.at, len, end: step.at + len + (step.each ?? 0) * Math.max(0, m.length - 1), step, a, b, m, back: step.refuse !== undefined }); };
+  const first = strokesOf(film.look, form.pose, form.ink), steps: Ready[] = []; let now = first, pose = form.pose, alike = false;
+  const push = (step: Step, a: Stroke[], b: Stroke[]) => { const len = step.len ?? 16, m = matches(a, b, step.match ?? (alike && a.length === b.length ? "same" : undefined)); steps.push({ at: step.at, len, end: step.at + len + (step.each ?? 0) * Math.max(0, m.length - 1), step, a, b, m, back: step.refuse !== undefined }); };
   for (const s of form.steps ?? []) {
     let b = now;
-    if (s.to) { pose = { ...(s.to.write === undefined && s.to.draw === undefined ? pose : {}), ...s.to, x: s.to.x ?? pose.x, y: s.to.y ?? pose.y, size: s.to.size ?? pose.size, ...(s.to.write === undefined && s.to.draw === undefined ? {} : { weight: s.to.weight ?? (s.to.write !== undefined && pose.write !== undefined ? pose.weight : s.to.weight) }) }; b = strokesOf(film.look, pose, form.ink); }
+    alike = false; if (s.to) { const old = pose; pose = { ...(s.to.write === undefined && s.to.draw === undefined ? pose : {}), ...s.to, x: s.to.x ?? pose.x, y: s.to.y ?? pose.y, size: s.to.size ?? pose.size, ...(s.to.write === undefined && s.to.draw === undefined ? {} : { weight: s.to.weight ?? (s.to.write !== undefined && pose.write !== undefined ? pose.weight : s.to.weight) }) }; b = strokesOf(film.look, pose, form.ink); alike = old.write !== undefined && old.write === pose.write && String(old.only) === String(pose.only) && String(old.without) === String(pose.without); }
     if (s.ride) { const q = rail(film, s, s.ride, 1), c = middle(now); b = moved(now, q[0] - c[0], q[1] - c[1]); }
     if (s.via && !s.ride) {
       const [ax, ay] = middle(now), [bx, by] = middle(b), len = s.len ?? 18, one = Math.round(len * 0.42), w = b[0]!.w, far = Math.hypot(bx - ax, by - ay), u = far > 1 ? [(bx - ax) / far, (by - ay) / far] : [1, 0], l = s.via === "bar" ? w * 2.2 : 0, mx = mix(ax, bx, 0.45), my = mix(ay, by, 0.45) - (s.arc ?? 0);
