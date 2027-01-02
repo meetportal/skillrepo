@@ -69,11 +69,12 @@ const seg = (x: number, y: number, ax: number, ay: number, bx: number, by: numbe
 const printed = (p: Print | undefined, w: number, h: number, face: string, cell: number) => {
   if (!p) return undefined;
   if (p.flap) return (x: number, y: number) => Math.min(seg(x, y, -w / 2, h, 0, h * 0.42), seg(x, y, w / 2, h, 0, h * 0.42)) - cell * 0.75;
-  const size = p.size ?? h * 0.34, s = shapeOf(p.say ?? "", p.face ?? face, size, p.track), at = p.y ?? (h - size) / 2;
-  return (x: number, y: number) => s.at(x, y - at);
+  const rows = (p.say ?? "").split("|"), size = p.size ?? h * 0.34, lead = size * (p.lead ?? 1.35), at = (p.y ?? (h - size - lead * (rows.length - 1)) / 2) + lead * (rows.length - 1);
+  const s = rows.map((r) => shapeOf(r, p.face ?? face, size, p.track));
+  return (x: number, y: number) => { let d = 1e9; for (let i = 0; i < s.length; i++) d = Math.min(d, s[i]!.at(x, y - at + i * lead)); return d; };
 };
-export const build = (b: Body, face: string, cell: number): Built => {
-  const key = JSON.stringify({ ...b, move: 0, x: 0, y: 0, z: 0, turn: 0, lean: 0, tip: 0, albedo: 0, from: 0, to: 0 }) + face + cell, had = built.get(key);
+export const build = (b: Body, face: string, cell: number, ct = 1): Built => {
+  const key = JSON.stringify({ ...b, color: 0, move: 0, x: 0, y: 0, z: 0, turn: 0, lean: 0, tip: 0, albedo: 0, from: 0, to: 0 }) + face + cell + ct, had = built.get(key);
   if (had) return had;
   let o: Built;
   switch (b.kind) {
@@ -95,7 +96,8 @@ export const build = (b: Body, face: string, cell: number): Built => {
     case "profile": { const xs = Math.max(...b.points.map((p) => Math.abs(p[0]))), ys = Math.max(...b.points.map((p) => p[1])); o = { sdf: slab(poly(b.points), b.d / 2), cy: ys / 2, rad: Math.hypot(xs, ys / 2, b.d / 2), fz: -b.d / 2 }; break; }
     case "ring": o = { sdf: (x, y, z) => Math.hypot(Math.hypot(x, y - b.r) - b.r + b.thick / 2, z) - b.thick / 2, cy: b.r, rad: b.r, fz: -b.thick / 2 }; break;
     case "word": {
-      const s = shapeOf(b.say, b.face ?? face, b.size, b.track), d = b.d ?? b.size * 0.3, up = slab((x, y) => s.at(x, y + Math.min(0, s.y0)), d / 2), hh = s.h - Math.min(0, s.y0);
+      // foot on the base line; a crisp word is a little taller, so that it looks right from above
+      const s = shapeOf(b.say, b.face ?? face, b.size, b.track), d = b.d ?? b.size * (b.crisp ? 0.08 : 0.3), q = b.crisp ? ct : 1, up = slab((x, y) => s.at(x, y * q), d / 2), hh = s.h / q;
       o = b.lies
         ? { sdf: (x, y, z) => up(x, z, d / 2 - y), cy: d / 2, rad: Math.hypot(s.w, hh * 2, d) / 2, fz: 0 }
         : { sdf: up, cy: hh / 2, rad: Math.hypot(s.w, hh, d) / 2, fz: -d / 2 };
@@ -112,7 +114,7 @@ export const build = (b: Body, face: string, cell: number): Built => {
 };
 /** The two texts of a relief, lines parted by "|", as one distance field each. */
 const reliefText = (b: Extract<Body, { kind: "relief" }>, which: "a" | "b", face: string) => {
-  const rows = b[which].split("|"), size = (which === "b" ? b.sizeB : undefined) ?? b.size ?? b.h * 0.5, lead = size * 1.32;
+  const rows = b[which].split("|"), size = (which === "b" ? b.sizeB : undefined) ?? b.size ?? b.h * 0.5, lead = size * (b.lead ?? 1.32);
   const top = b.h / 2 + ((rows.length - 1) * lead) / 2 - size / 2;
   const s = rows.map((r) => shapeOf(r, b.face ?? face, size, b.track));
   return (x: number, y: number) => { let d = 1e9; s.forEach((q, i) => { d = Math.min(d, q.at(x, y - top + i * lead)); }); return d; };
@@ -134,7 +136,7 @@ export const shadesOf = (film: Film, s: Scene, f: number): { tone: Float32Array;
   let lx = Math.sin(sun.az * RAD) * Math.cos(sun.el * RAD), ly = Math.sin(sun.el * RAD), lz = -Math.cos(sun.az * RAD) * Math.cos(sun.el * RAD), ld = 1e6;
   const kSoft = 1 / (0.01 + (s.soft ?? 0.3) * 0.28), floorBack = s.ground_light ?? (shade ? 1 : 0.16);
   const here = (s.bodies ?? []).filter((b) => f >= (b.from ?? -1e9) && f < (b.to ?? 1e9)).map((b) => {
-    const p = poseOf(b, f), g = build(b, face, cell);
+    const p = poseOf(b, f), g = build(b, face, cell, ct);
     const a = p.turn * RAD, l = p.lean * RAD, t = p.tip * RAD, ca = Math.cos(a), sa = Math.sin(a), cl = Math.cos(l), sl = Math.sin(l), cp = Math.cos(t), sp = Math.sin(t);
     const piv = b.pivot === "middle" ? g.cy : 0, px = p.x, py = p.y + piv * p.s, pz = p.z, is = 1 / p.s;
     // world to body: undo lean (round z, to the right), tip (round x, top away), turn (round y, front to the right)
@@ -155,7 +157,7 @@ export const shadesOf = (film: Film, s: Scene, f: number): { tone: Float32Array;
     let alb = 1;
     if (typeof b.albedo === "number") alb = b.albedo; else if (b.albedo) { alb = b.albedo[0]!.v; for (const k of b.albedo) if (f >= k.at) alb = k.len ? mix(alb, k.v, lin(f, k.at, k.at + k.len)) : k.v; }
     const rel = b.kind === "relief" ? { a: reliefText(b, "a", face), b: reliefText(b, "b", face), ghost: b.ghost ?? 0.07 } : undefined;
-    return { b, g, d, local, turnIn, mx, my, mz, rad: g.rad * p.s + 2, alb, rel, edge: b.edge ?? b.kind !== "relief", shadow: b.shadow !== false };
+    return { b, g, d, local, turnIn, mx, my, mz, rad: g.rad * p.s + 2, alb, rel, crisp: b.kind === "word" && !!b.crisp, edge: b.edge ?? (b.kind !== "relief" && !(b.kind === "word" && b.crisp)), shadow: b.shadow !== false };
   });
   const id = new Int16Array(w * h).fill(-1), nx = new Float32Array(w * h), ny = new Float32Array(w * h), nz = new Float32Array(w * h), mark = new Uint8Array(w * h);
   const fx = 0, fy = -st, fz = ct; // where the camera looks
@@ -243,13 +245,14 @@ export const shadesOf = (film: Film, s: Scene, f: number): { tone: Float32Array;
     }
     let c = shade ? 1 - v : v;
     c = c < 0.045 ? 0 : c > 0.955 ? 1 : c;
-    if (flip) { c = c < 0.5 ? 1 : 0; mark[k] = 1; }
+    if (flip && power > 0.08) { c = c < 0.5 ? 1 : 0; mark[k] = 1; }
+    if (hit?.crisp) c = 0; // the letters themselves are drawn sharp, above
     tone[k] = c;
     if (hit) { id[k] = here.indexOf(hit); nx[k] = Nx; ny[k] = Ny; nz[k] = Nz; }
   }
   // thin lines where a body would melt into what is next to it
   const copy = tone.slice();
-  for (let j = 1; j < h - 1; j++) for (let i = 1; i < w - 1; i++) {
+  if (power > 0.08) for (let j = 1; j < h - 1; j++) for (let i = 1; i < w - 1; i++) {
     const k = j * w + i, q = id[k]!;
     if (q < 0 || !here[q]!.edge || mark[k]) continue;
     for (const o of [k - 1, k + 1, k - w, k + w]) {
@@ -296,6 +299,17 @@ export const boxOf = (t: Text, film: Film, f: number): [number, number, number, 
   const x = t.align === "c" ? p.x - w / 2 : t.align === "r" ? p.x - w : p.x;
   return [x, p.y - l.y1, x + w, p.y - l.y0];
 };
+/** Sharp letters of the crisp words of a frame: text, left edge, base line, size on screen, colour. */
+export const crispOf = (film: Film, f: number, s: Scene = film.scenes[sceneAt(film, f)]!) => {
+  const [ink, ground] = inksAt(s, f), out: { say: string; face: string; track?: number; x: number; y: number; size: number; color: string; /** share of the scene change that is done */ p: number }[] = [], a = (s.tilt ?? 24) * RAD;
+  const v = keyed<View>(s.camera, { x: 540, y: 960, zoom: 1 }, f), e = s.enter, p = e && e.how !== "cut" ? clamp((f - s.at + (film.step ?? 3)) / ((e.len ?? 15) + (film.step ?? 3))) : 1;
+  for (const b of s.bodies ?? []) if (b.kind === "word" && b.crisp && f >= (b.from ?? -1e9) && f < (b.to ?? 1e9)) {
+    const q = poseOf(b, f), size = b.size * q.s * v.zoom, l = setLine(b.say, b.face ?? faceOfScene(film), size, b.track), d = (b.d ?? b.size * 0.08) / 2;
+    const x = 540 + (540 + q.x - v.x) * v.zoom - (l.x1 - l.x0) / 2, y = 960 + ((s.floor ?? 1400) - q.y * Math.cos(a) - (q.z - d) * Math.sin(a) - v.y) * v.zoom;
+    out.push({ say: b.say, face: b.face ?? faceOfScene(film), ...(b.track !== undefined ? { track: b.track } : {}), x, y, size, color: b.color === "ground" ? ground : !b.color || b.color === "ink" ? ink : b.color, p });
+  }
+  return out;
+};
 export const textOut = (film: Film, t: Text) => t.out ?? film.frames + 1;
 export const held = (film: Film, f: number) => { const n = film.step ?? 3; return Math.floor(f / n) * n; };
 export const sceneAt = (film: Film, f: number) => { let n = 0; film.scenes.forEach((s, i) => { if (f >= s.at) n = i; }); return n; };
@@ -307,6 +321,11 @@ const layerOf = (film: Film, s: Scene, f: number): Layer => {
   for (const t of film.texts ?? []) if (t.clear !== undefined && f >= t.at - 3 && f < textOut(film, t)) {
     const [x0, y0, x1, y1] = boxOf(t, film, f), p = t.clear;
     for (let j = Math.max(0, Math.floor((y0 - p) / cell)); j < Math.min(h, Math.ceil((y1 + p) / cell)); j++) for (let i = Math.max(0, Math.floor((x0 - p) / cell)); i < Math.min(w, Math.ceil((x1 + p) / cell)); i++) on[j * w + i] = 0;
+  }
+  // a breath of ground round sharp letters, so that their own shadow does not fill them
+  for (const q of crispOf(film, f, s)) {
+    const g = shapeOf(q.say, q.face, q.size, q.track), mid = q.x + g.w / 2, halo = cell * 1.1;
+    for (let j = Math.max(0, Math.floor((q.y - g.h - halo) / cell)); j < Math.min(h, (q.y - g.y0 + halo) / cell); j++) for (let i = Math.max(0, Math.floor((q.x - halo) / cell)); i < Math.min(w, (q.x + g.w + halo) / cell); i++) if (g.at((i + 0.5) * cell - mid, q.y - (j + 0.5) * cell) < halo) on[j * w + i] = 0;
   }
   return { cell, w, h, on, ink, ground };
 };

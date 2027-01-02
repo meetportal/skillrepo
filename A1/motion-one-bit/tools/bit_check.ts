@@ -18,7 +18,7 @@ const face = film.face ?? "chivo";
 const COMMON = "id kind x y z turn lean tip s move from to albedo edge pivot shadow";
 const KINDS: Record<string, [need: string, may: string]> = {
   ball: ["r", ""], dome: ["r", ""], box: ["w h d", "round print back"], letter: ["w", "h d print back"], can: ["r h", ""], cone: ["r h", ""], slope: ["w h d", ""], steps: ["n w h d", ""],
-  profile: ["points d", ""], ring: ["r thick", ""], word: ["say size", "d face track lies"], relief: ["a b w h", "size sizeB face track ghost"],
+  profile: ["points d", ""], ring: ["r thick", ""], word: ["say size", "d face track lies crisp color"], relief: ["a b w h", "size sizeB face track lead ghost"],
 };
 const list = (s: string) => s.split(" ").filter(Boolean);
 const keys = (o: object, may: string, where: string) => { for (const k of Object.keys(o)) if (!list(may).includes(k)) bad.push(`${where}: "${k}" does not exist here; there are: ${list(may).join(", ")}`); };
@@ -62,9 +62,10 @@ film.scenes?.forEach((s, i) => {
     if (!k) { bad.push(`${q}: no body "${(b as Body).kind}"; there are ${Object.keys(KINDS).join(", ")}`); return; }
     keys(b, `${COMMON} ${k[0]} ${k[1]}`, q);
     for (const m of list(k[0])) if ((b as unknown as Record<string, unknown>)[m] === undefined) bad.push(`${q}: a ${b.kind} needs "${m}"`);
+    if (b.kind === "word" && b.crisp && (b.turn || b.lean || b.tip || b.lies)) bad.push(`${q}: a crisp word stands straight: no turn, lean, tip, lies`);
     num(b as never, "x y z turn lean tip s from to r w h d n size sizeB thick", q); keyList(b.move, "x y z turn lean tip s arc", `${q}.move`);
     if ("face" in b) faceOk(b.face, q);
-    for (const p of ["print", "back"] as const) { const v = (b as unknown as Record<string, object>)[p]; if (v) keys(v, "say flap size y face track", `${q}.${p}`); }
+    for (const p of ["print", "back"] as const) { const v = (b as unknown as Record<string, object>)[p]; if (v) keys(v, "say flap size y face track lead", `${q}.${p}`); }
   });
   s.fields?.forEach((p, n) => { keys(p, "at out x y w h angle keys say size face track", `${w}.fields[${n}]`); keyList(p.keys, "from to x y", `${w}.fields[${n}].keys`); });
 });
@@ -116,14 +117,14 @@ for (let f = 0; f < film.frames; f += step) {
     if (b.kind === "word") {
       const l = setLine(b.say, b.face ?? face, b.size, b.track), w2 = ((l.x1 - l.x0) / 2) * p.s, hh = b.size * p.s, q = b.lies ? [project(s, p.x - w2, p.y, p.z + hh, f), project(s, p.x + w2, p.y, p.z, f)] : [project(s, p.x - w2, p.y + hh, p.z, f), project(s, p.x + w2, p.y, p.z, f)];
       const box = [q[0]![0]!, q[0]![1]!, q[1]![0]!, q[1]![1]!].map(Math.round), on = here && pw > 0.25 && Math.abs(p.turn) < 50 && box[2]! > 0 && box[0]! < W && box[1]! < H && box[3]! > 0;
-      seen(`${n}/${b.id}`, on, () => ({ say: b.say, in: f, out: film.frames, box, size: Math.round(hh), how: "body" }), f);
+      seen(`${n}/${b.id}`, on, () => ({ say: b.say, in: f, out: film.frames, box, size: Math.round(hh), how: b.crisp ? "crisp 3d" : "body" }), f);
       const r = open.get(`${n}/${b.id}`); if (r) r.box = box;
     } else {
       let az = sun.az, el = sun.el;
       if (s.lamp) { az = (Math.atan2(lamp.x - p.x, -(lamp.z - p.z)) * 180) / Math.PI; el = 0; }
       const a = ((az - p.turn) * Math.PI) / 180, ce = Math.cos((el * Math.PI) / 180), la = 0.7071 * ce * (-Math.sin(a) + Math.cos(a)), lb = 0.7071 * ce * (Math.sin(a) + Math.cos(a));
       const size = b.size ?? b.h * 0.5, c = project(s, p.x, p.y + b.h / 2, p.z, f);
-      for (const [w, mine, other] of [["a", la, lb], ["b", lb, la]] as const) { const rows = b[w].split("|"), sz = w === "b" ? b.sizeB ?? size : size, half = Math.max(...rows.map((r) => { const l = setLine(r, b.face ?? face, sz, b.track); return l.x1 - l.x0; })) / 2, hh = (sz * (1 + 1.32 * (rows.length - 1))) / 2; seen(`${n}/${b.id}/${w}`, here && pw > 0.3 && mine > 0.52 && other < 0.36, () => ({ say: b[w].replaceAll("|", " "), in: f, out: film.frames, box: [c[0]! - half, c[1]! - hh, c[0]! + half, c[1]! + hh].map(Math.round), size: Math.round(sz), how: `relief ${w}` }), f); }
+      for (const [w, mine, other] of [["a", la, lb], ["b", lb, la]] as const) { const rows = b[w].split("|").filter(Boolean), sz = w === "b" ? b.sizeB ?? size : size, half = Math.max(...rows.map((r) => { const l = setLine(r, b.face ?? face, sz, b.track); return l.x1 - l.x0; })) / 2, hh = (sz * (1 + (b.lead ?? 1.32) * (rows.length - 1))) / 2; seen(`${n}/${b.id}/${w}`, here && pw > 0.3 && mine > 0.52 && other < 0.36, () => ({ say: [...new Set(rows)].join(" "), in: f, out: film.frames, box: [c[0]! - half, c[1]! - hh, c[0]! + half, c[1]! + hh].map(Math.round), size: Math.round(sz), how: `relief ${w}` }), f); }
     }
   }
   const nextScene = film.scenes[n + 1]; if (nextScene && f + step >= nextScene.at) for (const [k, r] of open) { r.out = nextScene.at; open.delete(k); }
@@ -146,7 +147,7 @@ for (const r of read) {
   if (/\d/.test(r.say)) bad.push(`digit in "${r.say}"`);
   if (!r.set && (r.box[0]! < 70 || r.box[2]! > 1010 || r.box[1]! < 270 || r.box[3]! > 1300)) bad.push(`"${r.say}" leaves the safe area (x 70 to 1010, y 270 to 1300): ${r.box}`);
   if (r.size < 44) bad.push(`"${r.say}" is ${Math.round(r.size)} px, needs 44`);
-  if (r.how !== "crisp" && r.size < 14 * (film.cell ?? 8)) note.push(`"${r.say}" is made of points and only ${Math.round(r.size / (film.cell ?? 8))} points high: 14 at least, 25 look good`);
+  if (!r.how.startsWith("crisp") && r.size < 14 * (film.cell ?? 8)) note.push(`"${r.say}" is made of points and only ${Math.round(r.size / (film.cell ?? 8))} points high: 14 at least, 25 look good`);
   const need = 10 + 6 * r.say.split(" ").length;
   if (r.last !== undefined) { if (r.out - r.last < 8) bad.push(`"${r.say}" leaves ${r.out - r.last} frames after its last word, needs 8`); } else if (r.out - r.in < need) bad.push(`"${r.say}" can be read for ${r.out - r.in} frames, needs ${need}`);
 }

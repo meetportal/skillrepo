@@ -9,7 +9,8 @@ export type Sun = { az: number; el: number; power: number; amb: number };
 export type Lamp = { x: number; y: number; z: number; reach: number; power: number; amb: number };
 export type Pose = { x: number; y: number; z: number; turn: number; lean: number; tip: number; s: number };
 export type PoseKey = Key<Pose> & { /** height of a jump on the way, px */ arc?: number };
-export type Print = { say?: string; flap?: boolean; size?: number; y?: number; face?: string; track?: number };
+/** Text or an envelope flap on the front or back of a box or letter; lines parted by "|". It always shows in the other ink and goes out with the light. */
+export type Print = { say?: string; /** line to line, in sizes, 1.35 */ lead?: number; flap?: boolean; size?: number; y?: number; face?: string; track?: number };
 type Common = Partial<Pose> & {
   id: string; move?: PoseKey[]; from?: number; to?: number;
   /** How much light the body gives back: 1 white, 0 black. Keys make it change. */
@@ -32,8 +33,8 @@ export type Body = Common & (
   | { kind: "steps"; n: number; w: number; h: number; d: number }
   | { kind: "profile"; points: [number, number][]; d: number }
   | { kind: "ring"; r: number; thick: number }
-  | { kind: "word"; say: string; size: number; d?: number; face?: string; track?: number; lies?: boolean }
-  | { kind: "relief"; a: string; b: string; w: number; h: number; size?: number; sizeB?: number; face?: string; track?: number; ghost?: number }
+  | { kind: "word"; say: string; size: number; d?: number; face?: string; track?: number; lies?: boolean; /** the front is drawn sharp as type, only its shadow is points; color as in texts. Stands straight: no turn, lean, tip */ crisp?: boolean; color?: string }
+  | { kind: "relief"; a: string; b: string; w: number; h: number; size?: number; sizeB?: number; face?: string; track?: number; /** line to line, in sizes, 1.32 */ lead?: number; ghost?: number }
 );
 /** A tone laid flat on the picture, no body: shares of ink from `from` to `to` along `angle` (0 to the right, 90 down). */
 export type Field = { at?: number; out?: number; x?: number; y?: number; w?: number; h?: number; angle?: number; keys: Key<{ from: number; to: number; x: number; y: number }>[]; say?: string; size?: number; face?: string; track?: number };

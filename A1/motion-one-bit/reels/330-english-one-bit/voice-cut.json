@@ -1,0 +1,13 @@
+{"voice": "Brian", "lead": 0.1, "tempo": 1.065, "lines": [
+ ["84-english-newsprint", 2.40, 4.50, 0.2],
+ ["84-english-newsprint", 4.80, 5.80, 0.22],
+ ["84-english-newsprint", 6.34, 10.16, 0.25],
+ ["84-english-newsprint", 13.85, 16.10, 0.15],
+ ["84-english-newsprint", 18.63, 21.50, 0.55],
+ ["84-english-newsprint", 22.06, 23.42, 1.1],
+ ["84-english-newsprint", 23.93, 26.28, 0.15],
+ ["84-english-newsprint", 26.72, 27.84, 0.2],
+ ["84-english-newsprint", 28.30, 29.76, 0.38],
+ ["84-english-newsprint", 31.96, 32.72, 0.65],
+ ["84-english-newsprint", 37.32, 39.95, 0.16],
+ ["221-english-gps-reroute", 25.84, 27.40, 0.7]]}
