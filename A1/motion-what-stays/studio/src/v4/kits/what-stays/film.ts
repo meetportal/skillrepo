@@ -8,7 +8,7 @@ export type TextDef = {
   /** not there before an act brings it (pass, cover) */ hidden?: boolean; /** there from the start, under its bars */ covered?: boolean; /** stays on the screen when the view moves */ fixed?: boolean;
 };
 export type Order = "read" | "back" | "lines" | "edges" | "middle" | "mixed";
-type Timing = { at: number; order?: Order; /** frames between two bars */ step?: number; /** instead of step: all bars start within so many frames */ over?: number; /** instead of step: a frame for every bar */ beats?: number[]; /** frames of one bar */ len?: number; by?: "word" | "run" | "line"; from?: "l" | "r"; hand?: "machine" | "hand"; in?: string };
+type Timing = { at: number; order?: Order; /** frames between two bars */ step?: number; /** instead of step: all bars start within so many frames */ over?: number; /** instead of step: a frame for every bar */ beats?: number[]; /** instead of step: words of the text, in order, and the frame at which the bars pass them; the bars between are spread evenly. For a voice. */ pace?: [string, number][]; /** frames of one bar */ len?: number; by?: "word" | "run" | "line"; from?: "l" | "r"; hand?: "machine" | "hand"; in?: string };
 type Which = { words?: string; read?: string; lines?: [number, number]; all?: true };
 export type Act =
   | (Timing & Which & { do: "cover"; /** everything but this hidden sentence */ but?: string; /** words that are left for a later act */ except?: string })
@@ -18,7 +18,7 @@ export type Act =
   | { do: "peek"; at: number; words: string; len?: number; hold?: number; /** how much of it is seen */ part?: number; from?: "l" | "r"; in?: string }
   | { do: "pass"; at: number; len?: number; /** frames from head to tail */ lag?: number; step?: number; text?: string; words?: string; from?: "l" | "r" }
   | { do: "take"; at: number; len?: number; lag?: number; step?: number; text?: string; words?: string; from?: "l" | "r" }
-  | { do: "join"; at: number; len?: number; how?: "out" | "lines" | "up" | "down"; /** the field runs over gathered and open words too */ over?: boolean; in?: string }
+  | { do: "join"; at: number; len?: number; how?: "out" | "lines" | "up" | "down"; /** the field runs over gathered and open words too */ over?: boolean; /** open words are swallowed, only gathered ones stand on the field */ swallow?: boolean; in?: string }
   | { do: "split"; at: number; len?: number; in?: string }
   | { do: "ground"; at: number; paper?: string; ink?: string; bar?: string; on?: string; /** names of reads whose words stay; texts are dropped */ keep?: string[]; /** texts that stay */ stay?: string[] }
   | { do: "gather"; at: number; len?: number; step?: number; read: string; lines: string[]; x: number; y: number; size: number | number[] | "fit"; width?: number; align?: "l" | "c" | "r"; leading?: number; curve?: Curve; /** the place it left is covered */ shut?: boolean; in?: string }
@@ -34,7 +34,7 @@ export type Film = {
   /** lines of the offer or the like that have to be read, for the check: [read or text name, frame from, frame to] */ check?: string[];
 };
 
-type Seg = { kind: "cover" | "open" | "pass" | "take" | "peek" | "set"; at: number; len: number; X0: number; X1: number; dir: "l" | "r"; curve: Curve; lag?: number; hold?: number; part?: number; shut?: boolean };
+type Seg = { kind: "cover" | "open" | "pass" | "take" | "gone" | "peek" | "set"; at: number; len: number; X0: number; X1: number; dir: "l" | "r"; curve: Curve; lag?: number; hold?: number; part?: number; shut?: boolean };
 type Move = { at: number; len: number; curve: Curve; x: number; y: number; size: number; home?: boolean };
 /** A part of a word that is always covered or open as a whole, or the gap between two of them. */
 export type Cell = { id: string; text: string; word: number; line: number; gap: boolean; a: number; b: number; say: string; L: number; R: number; x0: number; x1: number; wx: number; y: number; size: number; signs: Sign[]; segs: Seg[]; moves: Move[]; start: "open" | "covered" | "hidden"; /** state after the last act, while planning */ shut: boolean; there: boolean; away: boolean };
@@ -44,7 +44,7 @@ export type Plan = {
   texts: Record<string, { def: TextDef; lines: Line[]; cells: Cell[]; top: number; foot: number; words: Word[] }>;
   reads: Record<string, { text: string; cells: Cell[]; tokens: Cell[][] }>;
   movers: { at: number; len: number; A: [number, number, number]; B: [number, number, number]; text: string }[];
-  fields: { at: number; len: number; how: "out" | "lines" | "up" | "down"; over: boolean; to: 0 | 1; text: string }[];
+  fields: { at: number; len: number; how: "out" | "lines" | "up" | "down"; over: boolean; swallow: boolean; to: 0 | 1; text: string }[];
   grounds: { at: number; paper: string; ink: string; bar: string; on: string; keep: Set<Cell>; stay: Set<string> }[];
   slides: { at: number; len: number; text: string; dx: number; dy: number; curve: Curve }[];
   views: { at: number; len: number; v: [number, number, number]; curve: Curve }[];
@@ -117,8 +117,10 @@ export const plan = (film: Film): Plan => {
     const ranked = units.map((u, k) => ({ u, k: key[by === "line" ? (a.order === "back" ? "back" : "lines") : a.order ?? "read"](u, k) })).sort((p, q) => p.k - q.k);
     const ranks = a.order === "lines" || by === "line" ? ranked.map((r) => new Set(ranked.slice(0, ranked.indexOf(r)).map((q) => q.u.line).filter((q) => q !== r.u.line)).size) : ranked.map((_, q) => q), last = Math.max(1, ...ranks), step = a.over !== undefined ? a.over / last : a.step ?? 2;
     if (a.beats && a.beats.length < last + 1 && ranked.length > 1) notes.push(`act ${i + 1}: ${a.beats.length} beats for ${last + 1} bars; the rest follow ${step} frames apart`);
+    const marks = a.pace ? find(T.def.text, a.pace.map(([w]) => w).join(" "), `act ${i + 1} (${a.do}), pace`).map((q, n) => [q.word, a.pace![n]![1]] as const) : undefined, paced = (w: number) => { const M = marks!; if (w <= M[0]![0]) return M[0]![1] - (M[0]![0] - w) * (a.step ?? 1.5); for (let q = 1; q < M.length; q++) if (w <= M[q]![0]) return mix(M[q - 1]![1], M[q]![1], (w - M[q - 1]![0]) / (M[q]![0] - M[q - 1]![0])); return M[M.length - 1]![1] + (w - M[M.length - 1]![0]) * (a.step ?? 1.5); };
+    if (marks && (by === "line" || (a.order ?? "read") !== "read")) fail(i, a, "pace follows the reading order: it works with by: \"word\" or \"run\" and order: \"read\"");
     const when = new Map<Cell, { at: number; len: number; u: Unit }>();
-    ranked.forEach(({ u }, q) => { const r = ranks[q]!, b = a.beats, at = b ? b[r] ?? b[b.length - 1]! + (r - b.length + 1) * step : a.at + r * step, slow = a.hand === "hand" ? 0.85 + 0.35 * chance(r + 1, a.at) : 1, w = Math.abs(u.items[u.items.length - 1]!.R - u.items[0]!.L), L = Math.max(3, Math.round(len * slow * (a.hand === "hand" ? clamp(w / 320, 0.75, 1.5) : 1) * 10) / 10); for (const c of u.items) when.set(c, { at: a.hand === "hand" ? Math.round((at + (chance(r, a.at + 9) - 0.5) * Math.min(3, step)) * 10) / 10 : at, len: L, u }); });
+    ranked.forEach(({ u }, q) => { const r = ranks[q]!, b = a.beats, at = marks ? paced(u.items[0]!.word) : b ? b[r] ?? b[b.length - 1]! + (r - b.length + 1) * step : a.at + r * step, slow = a.hand === "hand" ? 0.85 + 0.35 * chance(r + 1, a.at) : 1, w = Math.abs(u.items[u.items.length - 1]!.R - u.items[0]!.L), L = Math.max(3, Math.round(len * slow * (a.hand === "hand" ? clamp(w / 320, 0.75, 1.5) : 1) * 10) / 10); for (const c of u.items) when.set(c, { at: a.hand === "hand" ? Math.round((at + (chance(r, a.at + 9) - 0.5) * Math.min(3, step)) * 10) / 10 : at, len: L, u }); });
     // the gap between two words goes with the later one when it is covered, with the earlier one when it is opened
     const groups = new Map<Unit, Cell[]>();
     for (const { u } of ranked) groups.set(u, [...u.items]);
@@ -181,14 +183,14 @@ export const plan = (film: Film): Plan => {
       if (lag < len * 0.25) notes.push(`act ${i + 1}: lag ${lag} makes a very thin bar`);
       L.forEach((li, q) => {
         const on = C.filter((c) => c.line === li), all = T.lines[li]!.cells, lo = all.indexOf(on[0]!), hi = all.indexOf(on[on.length - 1]!), items = all.slice(lo, hi + 1), X0 = all[lo]!.L, X1 = all[hi]!.R;
-        for (const c of items) { seg(c, { kind: a.do as "pass", at: a.at + q * step, len, lag, X0, X1, dir: a.from ?? "l", curve: "hand" }, i); c.there = a.do === "pass"; c.shut = false; }
+        for (const c of items) { if (a.do === "take" && c.shut) { seg(c, { kind: "gone", at: a.at + q * step + lag, len, X0, X1, dir: a.from ?? "l", curve: "hand" }, i); c.there = c.shut = false; continue; } seg(c, { kind: a.do as "pass", at: a.at + q * step, len, lag, X0, X1, dir: a.from ?? "l", curve: "hand" }, i); c.there = a.do === "pass"; c.shut = false; }
         out.strokes.push({ at: a.at + q * step, len: len + lag, w: X1 - X0, x: (X0 + X1) / 2, what: on.map((c) => c.say).join(" "), kind: a.do });
       });
     } else if (a.do === "join" || a.do === "split") {
       const before = out.fields[out.fields.length - 1];
       if (a.do === "split" && before?.to !== 1) fail(i, a, "there is no field to fall back: a join comes first");
       const how = a.do === "join" ? a.how ?? "out" : before!.how; if (!["out", "lines", "up", "down"].includes(how)) fail(i, a, `there is no how "${how}": out lines up down`);
-      out.fields.push({ at: a.at, len: a.len ?? 26, how, over: a.do === "join" ? !!a.over : before!.over, to: a.do === "join" ? 1 : 0, text: t });
+      out.fields.push({ at: a.at, len: a.len ?? 26, how, over: a.do === "join" ? !!a.over : before!.over, swallow: a.do === "join" ? !!a.swallow : before!.swallow, to: a.do === "join" ? 1 : 0, text: t });
       out.strokes.push({ at: a.at, len: a.len ?? 26, w: 1080, x: 540, what: "field", kind: a.do });
     } else if (a.do === "ground") {
       const f = out.fields[out.fields.length - 1], g = out.grounds[out.grounds.length - 1]!;
@@ -231,7 +233,7 @@ export const plan = (film: Film): Plan => {
 type State = { bar: [number, number] | null; /** part of the letters that is there */ show: [number, number] | null };
 /** What a bar does to one cell at a frame, in page px. */
 export const stateOf = (c: Cell, f: number): State => {
-  let s: Seg | undefined, there = c.start !== "hidden"; for (const q of c.segs) { if (q.at > f) break; if (s) there = s.kind === "pass" ? true : s.kind === "take" ? false : s.kind === "cover" ? true : there; s = q; }
+  let s: Seg | undefined, there = c.start !== "hidden"; for (const q of c.segs) { if (q.at > f) break; if (s) there = s.kind === "pass" ? true : s.kind === "take" || s.kind === "gone" ? false : s.kind === "cover" ? true : there; s = q; }
   const whole: [number, number] = [-1e9, 1e9], yes = (b: State["bar"]): State => ({ bar: b && b[1] - b[0] > 0.01 ? b : null, show: there ? whole : null });
   if (!s) return yes(c.start === "covered" ? [c.L, c.R] : null);
   if (s.kind === "set") return yes(s.shut ? [c.L, c.R] : null);
@@ -239,6 +241,7 @@ export const stateOf = (c: Cell, f: number): State => {
   const p = ease(s.curve, f, s.at, s.len);
   if (s.kind === "cover") { const b = before(pos(p)); return { bar: b[1] - b[0] > 0.01 ? b : null, show: there || p >= 1 ? whole : null }; }
   if (s.kind === "open") return yes(p >= 1 ? null : behind(pos(p)));
+  if (s.kind === "gone") { const b = behind(pos(p)); return { bar: p < 1 && b[1] - b[0] > 0.01 ? b : null, show: null }; }
   if (s.kind === "peek") { const q = f < s.at + s.len ? p : 1 - ease("leave", f, s.at + s.len + s.hold! - s.len * 0.6, s.len * 0.6); return yes(behind(pos(q * s.part!))); }
   const head = pos(p), tail = pos(ease(s.curve, f, s.at + s.lag!, s.len)), lo = Math.min(head, tail), hi = Math.max(head, tail), b: [number, number] = [Math.max(c.L, lo), Math.min(c.R, hi)];
   const show: [number, number] = s.kind === "pass" ? (s.dir === "l" ? [-1e9, tail] : [tail, 1e9]) : s.dir === "l" ? [head, 1e9] : [-1e9, head];
@@ -287,7 +290,7 @@ export const scene = (film: Film, f: number): Scene => {
       if (kept && !live && !away) continue;
       const s = states.get(c) ?? stateOf(c, f); if (!away && !s.show) continue;
       if (!away && s.bar && s.bar[0] <= c.L + 0.01 && s.bar[1] >= c.R - 0.01) continue;
-      const clip: [number, number] | undefined = !away && s.show && (s.show[0] > -1e8 || s.show[1] < 1e8) ? [X(s.show[0]), X(s.show[1])] : undefined, above = (away || (joined === true && !s.bar)) && !(fld?.over && J > 0);
+      const clip: [number, number] | undefined = !away && s.show && (s.show[0] > -1e8 || s.show[1] < 1e8) ? [X(s.show[0]), X(s.show[1])] : undefined, above = (away || (joined === true && !s.bar && !fld?.swallow)) && !(fld?.over && J > 0);
       for (const q of c.signs) { const x = px + q.x * k; if (!q.d || x > 1080 || x + q.w * k < -40 || py - k > 1920 || py + k * 0.5 < 0) continue; letters.push({ d: q.d, x, y: py, k: k / face(T.def.face ?? film.look.face).upm, clip, above, cell: c }); }
     }
   }

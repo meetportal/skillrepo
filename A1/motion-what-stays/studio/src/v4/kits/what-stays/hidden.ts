@@ -1,16 +1,16 @@
 import { print, wordsOf } from "./type";
 
 /** Hidden sentences. A sentence is written with its words in order; (letters) in brackets belong to the word but stay covered: "domain(s)", "(e)mail".
- *  "#2" behind a word takes the second one from there. A stop or comma of the text that is not written stays covered. */
+ *  "#2" behind a word takes the second one from there. "a~few" are two words that stand side by side: for small words that are everywhere. A stop or comma of the text that is not written stays covered. */
 export type Found = { word: number; /** character ranges that stay open */ open: [number, number][]; token: string };
 const bare = (s: string) => s.toLowerCase().replace(/^[“‘"'(¡¿]+|[”’"').,:;!?…]+$/g, "");
-type Token = { raw: string; plain: string; open: boolean[]; nth: number };
-export const tokens = (sentence: string): Token[] => print(sentence).split(/\s+/).filter(Boolean).map((raw) => {
+type Token = { raw: string; plain: string; open: boolean[]; nth: number; /** must follow straight on the token before */ near: boolean };
+export const tokens = (sentence: string): Token[] => print(sentence).split(/\s+/).filter(Boolean).flatMap((g) => g.split("~").filter(Boolean).map((raw, k) => ({ raw, near: k > 0 }))).map(({ raw, near }) => {
   const m = /^(.*?)(?:#(\d+))?$/.exec(raw)!, body = m[1]!; let shut = false, plain = ""; const open: boolean[] = [];
   for (const c of body) { if (c === "(") { if (shut) throw new Error(`"${raw}": a bracket inside a bracket`); shut = true; } else if (c === ")") { if (!shut) throw new Error(`"${raw}": ")" without "("`); shut = false; } else { plain += c; open.push(!shut); } }
   if (shut) throw new Error(`"${raw}": "(" is not closed`);
   if (!open.some(Boolean)) throw new Error(`"${raw}": nothing of it stays open`);
-  return { raw, plain: plain.replace(/~/g, " "), open, nth: Number(m[2] ?? 1) };
+  return { raw, plain, open, nth: Number(m[2] ?? 1), near };
 });
 /** Where a token sits inside a word, or -1. Whole words only; quotes and stops of the text around it do not count. */
 const at = (t: Token, word: string): number => {
@@ -24,10 +24,12 @@ export type Search = { found: Found[]; missing?: { token: string; between: [stri
 /** Looks for a sentence in the words of a text, first place first. */
 export const search = (text: string, sentence: string): Search => {
   const ws = wordsOf(text).flat().map((w) => w.replace(/~/g, " ")), found: Found[] = []; let from = 0;
-  for (const t of tokens(sentence)) {
-    let n = t.nth, k = from, hit = -1;
-    for (; k < ws.length; k++) { const i = at(t, ws[k]!); if (i >= 0 && --n === 0) { hit = i; break; } }
-    if (hit < 0) return { found, missing: { token: t.raw, between: [from ? ws[from - 1]! : "(start)", ws[from] ?? "(end)"], later: false, earlier: ws.slice(0, from).some((w) => at(t, w) >= 0) } };
+  const ts = tokens(sentence);
+  for (const [q, t] of ts.entries()) {
+    const chain = ts.slice(q + 1).findIndex((u) => !u.near), group = t.near ? [] : ts.slice(q + 1, chain < 0 ? undefined : q + 1 + chain);
+    let n = t.near ? 1 : t.nth, k = from, hit = -1;
+    for (; k < (t.near ? Math.min(from + 1, ws.length) : ws.length); k++) { const i = at(t, ws[k]!); if (i >= 0 && group.every((u, m) => ws[k + 1 + m] !== undefined && at(u, ws[k + 1 + m]!) >= 0) && --n === 0) { hit = i; break; } }
+    if (hit < 0) return { found, missing: { token: [t, ...group].map((u) => u.raw).join("~"), between: [from ? ws[from - 1]! : "(start)", ws[from] ?? "(end)"], later: false, earlier: ws.slice(0, from).some((w) => at(t, w) >= 0) } };
     const open: [number, number][] = [];
     t.open.forEach((o, q) => { if (!o) return; const l = open[open.length - 1]; if (l && l[1] === hit + q) l[1]++; else open.push([hit + q, hit + q + 1]); });
     found.push({ word: k, open, token: t.raw }); from = k + 1;
@@ -53,6 +55,9 @@ export const searchLetters = (text: string, name: string, limit = 5): { sentence
         const part = goal.slice(done, done + n), i = w.indexOf(part); if (i < 0) continue;
         const raw = ws[k]!, say = (i ? `(${raw.slice(0, i)})` : "") + raw.slice(i, i + n) + (i + n < raw.length ? `(${raw.slice(i + n)})` : "");
         for (const r of go(k + 1, done + n).slice(0, limit)) out.push({ s: [say, ...r.s], w: [k, ...r.w] });
+        // the rest of the same word may hold the next piece, as in "fra(nk)."
+        const rest = raw.slice(i + n), next = goal.slice(done + n, done + n + 1), j = next ? rest.toLowerCase().indexOf(next) : -1;
+        if (j > 0) { let m = 1; while (rest[j + m] && goal[done + n + m] === rest[j + m]!.toLowerCase()) m++; const both = (i ? `(${raw.slice(0, i)})` : "") + raw.slice(i, i + n) + `(${rest.slice(0, j)})` + rest.slice(j, j + m) + (j + m < rest.length ? `(${rest.slice(j + m)})` : ""); for (const r of go(k + 1, done + n + m).slice(0, limit)) out.push({ s: [both, ...r.s], w: [k, ...r.w] }); }
       }
     }
     out.sort((a, b) => a.s.length - b.s.length); const keep = out.slice(0, limit * 2); memo.set(key, keep); return keep;

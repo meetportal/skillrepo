@@ -41,7 +41,9 @@ const texts: object[] = [], norm = (s: string) => s.toLowerCase().replace(/[^\p{
 for (const n of Object.keys(film.reads ?? {})) {
   const goal = plainOf(n), hit = rest.filter((s) => s.say.toLowerCase().replace(/\s+/g, "") === goal), all = hit.reduce((m, s) => m + s.to - s.from, 0), words = P.reads[n]!.tokens.length, need = 10 + 6 * words;
   if (!hit.length) { notes.push(`read "${n}" never stands alone on the screen: only its words can be read then`); continue; }
-  if (all < need) faults.push(`read "${n}" stands ${all} frames, ${words} words need ${need}`);
+  // a sentence that the voice uncovers word by word is read on the way: it only has to stand 15 frames after its last word
+  const paced = film.acts.some((a) => a.do === "cover" && (a.pace || a.beats) && a.but === n), steps = (rest.filter((s) => s.to <= (hit[0]?.from ?? 0) + 2 && s.from > hit[0]!.from - 200 && goal.startsWith(s.say.toLowerCase().replace(/\s+/g, ""))).length >= 2);
+  if (paced || steps ? all < 15 : all < need) faults.push(`read "${n}" stands ${all} frames, ${words} words need ${need}`);
   const big = hit.reduce((a, b) => (b.size > a.size ? b : a)); texts.push({ say: big.say, in: hit[0]!.from, out: Math.max(...hit.map((s) => s.to)), size: Math.round(big.size), box: big.box });
   const px = P.reads[n]!.cells; for (let i = 1; i < px.length; i++) if (px[i]!.line - px[i - 1]!.line > 4) notes.push(`read "${n}": ${px[i]!.line - px[i - 1]!.line} lines between "${px[i - 1]!.say}" and "${px[i]!.say}": the eye may lose the way`);
 }
