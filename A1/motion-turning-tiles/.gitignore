@@ -1,0 +1,7 @@
+.venv/
+out/
+node_modules/
+reels/starter-turning-tiles/
+studio/public/vo/*
+!studio/public/vo/*-turning-tiles/
+studio/public/vo/*/vo.wav
