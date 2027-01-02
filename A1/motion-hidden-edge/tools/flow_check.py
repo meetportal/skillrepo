@@ -64,6 +64,6 @@ if len(sys.argv) > 2:
         bad.append("nothing moves in the first 0.4 s")
     if d[-20:].max() < .01:
         bad.append("the last frames are frozen: in the last 20 frames something small must still settle, or the camera drift by a percent")
-    print(f"frames that hardly change: {100 * (d < .35).mean():.0f} %")
+    print(f"frames that hardly change: {100 * (d < .35).mean():.0f} % (40 to 65 is a calm film of this kind; above 75 it stands still)")
 print("\n".join(["NOTE " + q for q in note] + ["FAULT " + q for q in bad]) or "clean")
 sys.exit(bool(bad))

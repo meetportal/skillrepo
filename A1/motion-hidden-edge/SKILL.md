@@ -7,7 +7,7 @@ description: Make a brand film (1080x1920, 30 fps, 18 to 28 s) in Remotion in wh
 
 > This folder is complete: `studio/` and `tools/` beside this file hold everything the skill calls, and every path below starts here. The spoken takes of the example films are not in it (see Voice).
 
-Examples: `reels/316-english-hidden-edge` (two words of a firm's mail sit at the foot of the picture and watch; one email falls into "spam", the film runs back, the second time an o rolls and completes "inbox"), `reels/317-hinglish-hidden-edge` (see its storyboard). Starter: `studio/src/v4/starter-hidden-edge/` (a breakfast place where the edge is the blanket, 18 s, every part once). Kit: `studio/src/v4/kits/hidden-edge/`.
+Examples: `reels/316-english-hidden-edge` (the other mail of a firm fills the picture, ducks at "Quiet, please." and watches from two rows; one email falls into "spam", the film runs back, the second time an o rolls and completes "inbox"), `reels/317-hinglish-hidden-edge` (see its storyboard). Starter: `studio/src/v4/starter-hidden-edge/` (a breakfast place where the edge is the blanket, 18 s, every part once). Kit: `studio/src/v4/kits/hidden-edge/`.
 
 ## When to use, and when not
 
@@ -21,7 +21,7 @@ Examples: `reels/316-english-hidden-edge` (two words of a firm's mail sit at the
 2. **The edge is a place.** It has one meaning in the film and keeps its height while that meaning is on. Whoever goes behind it is still there.
 3. **Nothing fades, nothing blurs, nothing scales in.** To be seen is to come over the edge.
 4. **A half word is a promise.** Under a second, then it comes, or it goes for good. The check counts.
-5. One face, very heavy; two or three sizes; base lines exact. What stands on an edge touches it.
+5. One face, very heavy; two or three sizes; base lines exact. What stands on an edge is never shaved: the kit puts round letters on it and flat ones a hair higher.
 6. One flat ground, one ink, one signal colour that means one thing (316: only what goes right).
 7. Two things can be up at once, seldom three. All others wait behind the edge.
 
@@ -44,7 +44,7 @@ Examples: `reels/316-english-hidden-edge` (two words of a firm's mail sit at the
 - Steps (`steps`) for anything that takes patience; one long heave for effort; one short rise for everything that is easy. Do not use the same arrival three times running.
 - Fast backwards (316, `{ curve: "toss" }` up where it fell): each thing leaves in 7 to 10 frames, in reverse order.
 - First frame: words already half over the edge and moving. Last second: one small act at the edge (a look, a letter that arrives, a duck).
-- **Ten seconds** hold one edge, one story of three acts (looks out, something happens, stands) and about eight words; the last information stands for a third of it.
+- **Ten seconds** hold one edge, one story of three acts (looks out, something happens, stands) and about eight words; the last information stands for a third of it: `rest_from` is 200 or earlier in 300 frames.
 
 ## From a line of copy to a picture
 
@@ -73,6 +73,7 @@ Use each once in a film. The signature needs one of the first seven.
 | In on top, out below | that is what became of it | 20 | `fallIn` on an edge, and 4 frames before it ends `rise` of a word on a second edge, 20 px lower, `shows: "below"` |
 | One letter stays | that is the one that matters | 5 | word ducks or ends with `out`; on the same frame the letter begins as a word of its own, same size and place |
 | Letter rolls and drops in | and there it goes | 54 + 9 | `rollTo(at, "o", dx)` on the upper edge, `loose`, then `{ lift: -px, curve: "fall" }` into a gap |
+| A full stand, then silence | quiet, please | 10 | eight `row`s, each on its own edge 210 px apart, `chatter`, then all `duck` in 4 frames and one word comes up in the empty picture |
 | Skyline that watches | we are not alone | all the time | `row([...], { edge, size, face, set: true })` with `each(row, (i) => peek(at + 7 * i, 0.55))` |
 | Run back | let us see that again | 20 | the same words, last in first out, `{ up: 1, curve: "toss", len: 5 }` |
 | Peek and duck | who is there? | 9 + 20 + 5 | `peek(at, 0.34)`, `duck(at + 29)` |
@@ -87,6 +88,7 @@ Use each once in a film. The signature needs one of the first seven.
 | The edge tilts | it cannot be held | 28 | edge move `{ tilt: 15 }`, words `slide(at + 6, 1500, { curve: "slip" })` |
 | The edge rises and takes them | up, all together | 20 to 24 | edge move `{ y }`, words do nothing |
 | The edge rises and drowns them | under water, too much | 20 to 60 | the same, words with `stays: frame` |
+| One word of a tower ducks | the sentence says something else (the / week / end: the end) | 5 + 8 | tower with `on`, `duck` in the middle line; the upper lines come down by themselves |
 | Another word in the same place | no, this one | 5 + 10 | `duck` and `rise` on one edge, 4 frames apart |
 | Hangs from above | the other side of it | 9 | edge `shows: "below"` |
 | Out of the wall | somebody calls from the side | 10 | edge `shows: "right"` at x 70, word with `y` |
@@ -172,13 +174,13 @@ export const film: Film = {
 - **Edge**: `id`, `y` (left and right edges `x`), `shows` "above" (default) "below" "left" "right", `tilt` degrees clockwise about `x, y` (x is 540), `moves: [{ at, len, curve, x, y, tilt }]`. Words belong to their edge: where it goes they go. A word of an edge that moves while it is hidden stays hidden.
 - **Word**: `id`, `say` (one line), `edge` (default the first), `x` (540) with `align` "c" (default) "l" "r"; on a left or right edge `y` is its base line; `size` font size in px; `ink` "ink" "signal" "ground" or "#RRGGBB"; `in`, `out` frames it exists; `moves`. The list order is the order of drawing.
   - `start: { up, lift, x, rot, s }` (all 0, `s` 1). `cut: ["other"]` other edges that cut it too: a slot between two edges. `track` (-0.02), `pairs: { "ra": -0.02 }` shares of the size. `level: true` stays upright when its edge tilts.
-  - `on: ["other", 26]` never lower than the top of that word plus 26 px; more with a list `[["a", 26], ["b", 26]]`; frames from, to as third and fourth. Works between edges of different heights. `with: "other"` makes its moves too.
+  - `on: ["other", 26]` never lower than the top of that word plus 26 px; more with a list `[["a", 26], ["b", 26]]`; frames from, to as third and fourth. Works between edges of different heights; the leading is even, because the highest letter counts. `nest: true` settles on the letters right below instead. `with: "other"` makes its moves too.
   - `stays: frame` from there it keeps its place in the picture while its edge moves. `loose: frame` from there its own edge cuts it no more.
   - `tease: true` may be half seen for 60 frames instead of 30 and need not be read; `set: true` is a picture, not checked; `last` frame of its last spoken word.
-- **Move**: `{ at, len, curve }` and what changes: **`up`** 0 just hidden, 1 stands on the edge, between: that share of it is over the edge, below 0 deeper, above 1 in the air; `lift` px more, away from the edge; `x` px along the edge from its place; `rot` degrees about the foot of each letter; `s` size times the drawn one, the edge side stays; `ink`. Values are where it goes to, not by how much. `part: "o"` or `[0, 1]` only some letters (spaces are not counted), `step` frames from letter to letter, `from` "left" "right" "middle" "ends", `roll: true` with `x`. `len: 0` at once.
+- **Move**: `{ at, len, curve }` and what changes: **`up`** 0 just hidden, 1 stands on the edge, between: that share of it is over the edge, below 0 deeper, above 1 in the air; `lift` px more, away from the edge; `x` px along the edge from its place; `rot` degrees about the foot of each letter; `s` size times the drawn one, the edge side stays; `ink`. Values are where it goes to, not by how much. `part: "o"` or `[0, 1]` only some letters (spaces are not counted), `step` frames from letter to letter, `from` "left" "right" "middle" "ends", `roll: true` with `x` rolls and ends upright; `roll: "free"` turns exactly as far as it runs, and a later move with `spin: 180` (degrees, a multiple of 180) sets an o upright. `len: 0` at once.
 - **Curves**: `land` (arrives, default) `fall` (down, gone) `toss` (up, slows) `glide` (rest to rest, default of edges and camera) `soft` `hop` (6 percent too high) `heave` `slip` `even` `cut`.
 - **Acts** return moves, spread them: `moves: [...rise(4), ...duck(60)]`. Every act takes a last argument with any move value: `rise(4, { len: 14, part: "a" })`.
-  `rise(at)` `letters(at, { step })` `peek(at, up)` `duck(at)` `sink(at)` `heave(at, up)` `steps(at, n, { every, start, to })` `twoSteps(at, { half, wait })` `nearly(at, { top, hang })` `dropIn(at)` `swallowed(at, { hop })` `fallIn(at)` `jump(at, by)` `nod(at, by)` `slide(at, x)` `rollTo(at, part, x)`.
+  `rise(at)` `letters(at, { step })` `peek(at, up)` `duck(at)` `sink(at)` `heave(at, up)` `steps(at, n, { every, start, to })` `twoSteps(at, { half, wait })` `nearly(at, { top, hang })` `dropIn(at)` `swallowed(at, { hop })` `fallIn(at)` `jump(at, by)` (px) `nod(at, by)` (a share: 0.12, then back to 1) `slide(at, x)` `rollTo(at, part, x)`.
 - **Rows**: `...each(row(["tea", "milk", "toast"], { id: "r", edge: "low", size: 200, face: FACE, centre: true, set: true }), (i) => [...chatter(i, 0, 40), ...duck(44 + 2 * i)])`; ids are r0, r1, r2; `gap`, or `x` of the first instead of `centre`.
 - **camera**: `[{ at: 0, v: [540, 960, 1] }, { at: 40, len: 30, v: [540, 900, 1.2] }]` point in the middle and zoom. **grounds**: `[{ at, ground, ink, signal }]`.
 - **Measures**: `fit(say, width, FACE)`, `widthOf(say, size, FACE)`, `topOf(say, size, FACE)` height over the base line, `tailOf`; line pitch of a tower is `topOf + gap`. `setWord(say, FACE, size).glyphs[3]` has `x0, x1` of a letter: the place of a gap. `boxAt(film, id, f)` where a word is.
@@ -191,6 +193,7 @@ export const film: Film = {
 - **"stands half behind its edge"**: a tease that lasts. Let it come, or let it go. Many small steps are allowed up to 100 frames if no rest is longer than 20.
 - **Two words on one edge at the same time lie on each other**: give one `x`, or `on`, or an edge of its own, or let the first go down 4 frames before.
 - **A word that floats over its edge** has a tail or a comma: `stand: "base"`.
+- **A word has to go on from another edge**: end it with `out: 120` and begin a second word with the same `say`, size and place on the other edge with `in: 120, start: { up: 1 }`. The check reads both as one.
 - **Only dots and specks are seen** and nobody knows it is a word: show it whole once before, or look out to 0.5.
 - **Everything left, everything the same size**: the tower is one picture, not the film. Before and after it one word alone, 900 wide.
 - **Empty lower third**: a skyline on an edge at y 1480 to 1560, or a word that hangs under an edge at 900.
@@ -202,6 +205,6 @@ export const film: Film = {
 
 ## Other subjects
 
-- **A night train, "Sleep through it."** Pale lilac grey is taken by nobody: smoke blue ground, cream ink. The edge is a window sill. Town names look over it from right to left, each a little lower, until only dots pass; then nothing for a second; "morning." stands there, whole.
+- **A night train, "Sleep through it."** Smoke blue ground, cream ink. The edge is a window sill. Town names look over it from right to left, each a little lower, until only dots pass; then nothing for a second; "morning." stands there, whole.
 - **A swimming school, "Head up."** Butter ground, navy ink. The edge is the water. "help" bobs with two letters over it; "you" comes from below and lifts it until it stands; the last line: "you float."
 - **A library, "Ask."** Putty ground, oxblood ink. A row of titles stands on a shelf edge; one is pushed up from below by the word "this one?" ; three ducks later the row leans, and the one that is left over is the library's name.

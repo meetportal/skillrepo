@@ -82,14 +82,16 @@ for (const w of film.words) {
   const g = setOf(film, w), tail = g.y1 > w.size * 0.06, up = edgeById(film, w.edge).shows ?? "above"; if (tail && w.stand === "base" && up === "above" && !w.set) N(`"${w.id}" (${w.say}): stand "base" hides the tails behind the edge; right only when the word is known already`);
   const c = Math.min(...st.letters.map((l) => contrast(colourOf(film, l.ink, mid), lookAt(film, mid).ground))), px = w.size * z; if (!w.set && c < (px < 60 ? 4.5 : 3)) F(`"${w.id}" (${w.say}): ${c.toFixed(1)} to 1 against the ground at frame ${mid}, needs ${px < 60 ? "4.5 (small)" : "3"}`);
   texts.push({ id: w.id, say: w.say, in: best[0], out: best[1], size: Math.round(px), box: [Math.min(...ls.map((l) => l.x0)), Math.min(...ls.map((l) => l.y0)), Math.max(...ls.map((l) => l.x1)), Math.max(...ls.map((l) => l.y1))].map(Math.round), ...(w.set || w.tease ? { set: true } : {}), ...(w.last !== undefined ? { last: w.last } : {}) });
-  lines.push(`${String(best[0]).padStart(4)} to ${String(best[1]).padStart(4)}  ${w.say}`);
+  if (!w.set) lines.push(`${String(best[0]).padStart(4)} to ${String(best[1]).padStart(4)}  ${w.say}`);
 }
 texts.sort((p, q) => (p.in as number) - (q.in as number)); lines.sort();
+// a word handed over to a second one that says the same (another edge, one letter loose) is read through
+for (let i = 0; i < texts.length; i++) for (let j = texts.length - 1; j > i; j--) { const p = texts[i]!, q = texts[j]!; if (p.say === q.say && !p.set && !q.set && Math.abs((q.in as number) - (p.out as number)) <= 8) { p.out = q.out; texts.splice(j, 1); } }
 // two words on each other, and a letter that runs through another
 for (const [i, a] of film.words.entries()) for (const b of film.words.slice(i + 1)) {
-  const A = seenAll.get(a.id)!, B = seenAll.get(b.id)!; let n = 0, at = 0;
+  if (a.set && b.set) continue; const A = seenAll.get(a.id)!, B = seenAll.get(b.id)!; let n = 0, at = 0;
   for (let f = 0; f < film.frames; f += 2) { const p = A[f]!, q = B[f]!; if (!p.on || !q.on) continue; if (p.letters.some((u) => u.v > 0.05 && q.letters.some((v) => v.v > 0.05 && Math.min(u.x1, v.x1) - Math.max(u.x0, v.x0) > 0.25 * Math.min(u.x1 - u.x0, v.x1 - v.x0) && Math.min(u.y1, v.y1) - Math.max(u.y0, v.y0) > 0.25 * Math.min(u.y1 - u.y0, v.y1 - v.y0)))) { if (!n) at = f; n += 2; } }
-  if (n > 6) F(`"${a.say}" and "${b.say}" lie on each other for ${n} frames from ${at}`);
+  if (n > 6) F(`"${a.id}" (${a.say}) and "${b.id}" (${b.say}) lie on each other for ${n} frames from ${at}`);
 }
 for (const w of film.words) { const s = seenAll.get(w.id)!; let n = 0, at = 0; for (let f = 0; f < film.frames; f += 2) { const l = s[f]!.letters; if (s[f]!.on && l.some((u, i) => u.v > 0.05 && l.slice(i + 1).some((v) => v.v > 0.05 && Math.min(u.x1, v.x1) - Math.max(u.x0, v.x0) > 0.35 * Math.min(u.x1 - u.x0, v.x1 - v.x0) && Math.min(u.y1, v.y1) - Math.max(u.y0, v.y0) > 0.3 * Math.min(u.y1 - u.y0, v.y1 - v.y0)))) { if (!n) at = f; n += 2; } } if (n > 4) F(`"${w.id}" (${w.say}): one letter runs through another for ${n} frames from ${at}`); }
 // nothing on the screen
