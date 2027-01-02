@@ -61,8 +61,8 @@ const Spill: FC<{ film: Film; t: Tide; v: Vessel; f: number; side: "l" | "r" }> 
   // the front runs ahead as a round drop
   if (!to || inner[inner.length - 1]![1] < surfaceY(to, x) - 2) { const last = outer[outer.length - 1]![1]; outer.forEach((p) => { p[0] += sg * 9 * Math.exp(-Math.pow((last - p[1] - 12) / 26, 2)); }); }
   const now = q(f) > 1.5, a = inner[0]!, b = outer[0]!, e = inner[inner.length - 1]!, o = outer[outer.length - 1]!, half = Math.abs(o[0] - e[0]) / 2;
-  const xi = tilted ? lip[0] - sg * 44 : w.x + sg * (pro[pro.length - 1]![0] - 26), yi = surfaceY(w, xi), lead = now && tilted ? `M${n1(xi)} ${n1(yi)}Q${n1(b[0] - sg * 4)} ${n1(yi)} ${n1(b[0])} ${n1(lip[1] + 24)}` : now ? `M${n1(xi)} ${n1(yi)}C${n1(a[0] + sg * 4)} ${n1(yi - 2)} ${n1(b[0])} ${n1(top - 4)} ${n1(b[0])} ${n1(top + 30)}` : `M${join([b])}`;
-  const body = outer.filter((p) => !now || p[1] > (tilted ? lip[1] + 24 : top + 30));
+  const body = outer.filter((p) => !now || p[1] > (tilted ? lip[1] + 24 : top + 30)), b1 = tilted ? body[0] ?? b : b;
+  const xi = tilted ? lip[0] - sg * 44 : w.x + sg * (pro[pro.length - 1]![0] - 26), yi = surfaceY(w, xi), lead = now && tilted ? `M${n1(xi)} ${n1(yi)}Q${n1(b1[0] - sg * 4)} ${n1(yi)} ${n1(b1[0])} ${n1(b1[1])}` : now ? `M${n1(xi)} ${n1(yi)}C${n1(a[0] + sg * 4)} ${n1(yi - 2)} ${n1(b[0])} ${n1(top - 4)} ${n1(b[0])} ${n1(top + 30)}` : `M${join([b])}`;
   return <path d={`${lead}L${join(body.length ? body : [o])}Q${n1(o[0])} ${n1(o[1] + half)} ${n1((o[0] + e[0]) / 2)} ${n1(o[1] + half)}Q${n1(e[0])} ${n1(e[1] + half)} ${n1(e[0])} ${n1(e[1])}L${join(inner.slice().reverse())}${now ? `L${n1(tilted ? lip[0] : xi)} ${n1(tilted ? lip[1] : top + 3)}` : ""}Z`} fill={color} />;
 };
 

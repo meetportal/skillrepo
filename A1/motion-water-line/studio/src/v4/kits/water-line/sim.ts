@@ -26,7 +26,8 @@ export const surfaceY = (w: Water, x: number): number => {
   const u = clamp((x - w.x0) / (w.x1 - w.x0));
   let h = 0;
   for (let n = 0; n < w.a.length; n++) h += w.a[n]! * Math.cos((n + 1) * Math.PI * u);
-  if (w.over > 0) h += w.over * 1.45 * (1 - Math.pow(Math.abs(2 * u - 1), 5)) - w.over * 0.2;
+  if (w.over > 0 && Math.abs(w.tilt) > 3) { const e = w.tilt > 0 ? 1 - u : u; h += w.over * (1 - 0.55 * Math.exp(-e * 9)); }
+  else if (w.over > 0) h += w.over * 1.45 * (1 - Math.pow(Math.abs(2 * u - 1), 5)) - w.over * 0.2;
   return w.level - h;
 };
 const slopeY = (w: Water, x: number, half: number) => { const a = Math.max(w.x0, x - half), b = Math.min(w.x1, x + half); return b - a < 2 ? 0 : (surfaceY(w, b) - surfaceY(w, a)) / (b - a); };
@@ -59,7 +60,7 @@ const run = (film: Film): Tide => {
   const drops = (film.drops ?? []).map((d) => ({ start: NaN, y: d.y ?? 0, done: false }));
   const fallTime = (h: number) => { const v0 = 14; return (-v0 + Math.sqrt(v0 * v0 + 2 * G * Math.max(0, h))) / G; };
   // words
-  type Bit = { x: number; y: number; r: number; vy: number; vr: number; w: number; cap: number; wet: boolean; down: boolean };
+  type Bit = { x: number; y: number; r: number; vy: number; vr: number; w: number; cap: number; wet: boolean; down: boolean; was?: number };
   const wordState = words.map((w) => {
     const s = shapeOf(film, w), mx = middleOf(film, w), ride = w.be === "ride" || !!w.acts?.some((a) => a.be === "ride");
     const bits: Bit[] = ride ? s.letters.map((g) => ({ x: (g.x0 + g.x1) / 2, y: w.y, r: 0, vy: 0, vr: 0, w: g.x1 - g.x0, cap: s.cap, wet: false, down: true })) : [{ x: 0, y: w.y, r: 0, vy: 0, vr: 0, w: s.w, cap: s.cap, wet: false, down: true }];
@@ -177,10 +178,13 @@ const run = (film: Film): Tide => {
           const wet = clamp((b.y - ys) / b.cap);
           sub += wet;
           if (wet > 0 && !b.wet && tt > inn) { b.wet = true; if (b.vy > 6) { push(w.water!, px, b.w * 0.5, Math.min(70, b.vy) * 0.16 * Math.sqrt(Math.min(1, b.w / 300))); if (j === 0) hits.push({ f: tt, kind: "word", id: w.say, into: w.water, x: px, v: b.vy * Math.sqrt(s.size / 100) }); } }
-          const float = a.be !== "sink", want = 1 - a.up, lift = float ? (wet / Math.max(0.06, want)) : wet / a.weight;
+          const float = a.be !== "sink", want = 1 - a.up, lift = float ? (wet / Math.max(0.015, want)) : wet / a.weight;
           b.vy += G * 0.8 * (1 - Math.min(lift, float ? 2.2 : 1 / a.weight)) * dt;
           const drag = wet > 0 ? (a.be === "ride" ? 0.42 : 0.17) + 0.035 * Math.abs(b.vy) : 0.002;
-          b.vy /= 1 + drag * dt;
+          // the liquid carries it: what slows it down is the difference to the surface round it
+          const vs = W && float && wet > 0 && b.was !== undefined ? clamp((ys - b.was) / dt, -60, 60) : 0;
+          b.was = W ? ys : undefined;
+          b.vy = vs + (b.vy - vs) / (1 + drag * dt);
           b.y += b.vy * dt;
           if (b.y >= ground) { if (b.vy > 5 && !b.down && tt > inn) hits.push({ f: tt, kind: "floor", id: w.say, into: w.water, x: px, v: b.vy }); b.y = ground; b.vy = 0; b.down = true; } else if (b.y < ground - 2) b.down = false;
           const lean = b.down ? 0 : wet > 0 && W ? (Math.atan(slopeY(W, px, b.w / 2)) * 180) / Math.PI * (float ? 0.9 : 0) + a.tip : a.tip;

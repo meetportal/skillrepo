@@ -25,7 +25,7 @@ export const film: Film = {
     { say: "tipped", x: 1620, y: 1660, size: 130 },
     { say: "TOO", x: 2560, y: 600, size: 150, in: 350, arrive: "drop", be: "float", up: 0.45, water: "c", tip: 6 },
     { say: "MUCH", x: 2790, y: 600, size: 210, in: 385, arrive: "drop", be: "sink", weight: 1.6, tip: -9, water: "c", bulk: 2.4 },
-    ..."SLOW".split("").map((ch, i) => ({ say: ch, x: 3500 + i * 230, y: 1230, size: 210, wdth: 75, wght: 800, color: "ground", water: "s" + i })),
+    ..."FOUR".split("").map((ch, i) => ({ say: ch, x: 3500 + i * 230, y: 1230, size: 210, wdth: 75, wght: 800, color: "ground", water: "s" + i })),
   ],
   lens: [{ at: 0, v: [540, 820, 1] }, { at: 120, v: [1620, 820, 1], len: 24 }, { at: 310, v: [2700, 820, 1], len: 24 }, { at: 455, v: [3845, 820, 1], len: 24 }],
   rest_from: 590,
