@@ -1,0 +1,16 @@
+{"voice": "Jade", "lead": 0.35, "tempo": 1.04, "lines": [
+ ["141-english-nutrition-label", 0.0, 1.42, 0.3],
+ ["141-english-nutrition-label", 1.88, 3.76, 0.75],
+ ["141-english-nutrition-label", 8.36, 10.64, 0.2],
+ ["141-english-nutrition-label", 11.16, 13.32, 0.1],
+ ["141-english-nutrition-label", 13.44, 14.12, 0.35],
+ ["141-english-nutrition-label", 14.68, 16.74, 1.0],
+ ["141-english-nutrition-label", 23.2, 24.52, 0.35],
+ ["141-english-nutrition-label", 24.98, 26.76, 0.2],
+ ["141-english-nutrition-label", 26.92, 28.26, 0.2],
+ ["141-english-nutrition-label", 28.72, 30.02, 0.25],
+ ["141-english-nutrition-label", 30.34, 32.02, 0.25],
+ ["141-english-nutrition-label", 32.66, 34.72, 0.8],
+ ["141-english-nutrition-label", 37.7, 40.24, 0.3],
+ ["141-english-nutrition-label", 40.43, 42.3, 1.2]
+]}

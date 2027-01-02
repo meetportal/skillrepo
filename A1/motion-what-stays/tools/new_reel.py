@@ -1,6 +1,6 @@
 """Start a new film from the starter or from an example.
 
-.venv/bin/python tools/new_reel.py --from plain-list --id 20-english-bakery --comp Bakery
+.venv/bin/python tools/new_reel.py --from what-stays --id 20-english-bakery --comp Bakery
 Makes studio/src/v4/reel<number>/ (film.ts, index.tsx, entry.ts) and reels/<id>/script.json."""
 import argparse
 import json
@@ -11,7 +11,7 @@ import shutil
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 V4 = ROOT / "studio/src/v4"
 p = argparse.ArgumentParser(description="Start a new film from the starter or from an example")
-p.add_argument("--from", dest="src", required=True, help="plain-list (the starter, 18 s), plain-list-short (ten seconds), or the number of an example film")
+p.add_argument("--from", dest="src", required=True, help="what-stays (the starter, 18 s), what-stays-short (ten seconds), or the number of an example film")
 p.add_argument("--id", required=True, help="number-language-slug, for example 20-english-bakery")
 p.add_argument("--comp", required=True, help="name of the composition, letters and digits, for example Bakery")
 a = p.parse_args()
@@ -21,9 +21,9 @@ if not m:
 if not re.fullmatch(r"[A-Z][A-Za-z0-9]+", a.comp):
     raise SystemExit("comp must be letters and digits only and begin with a capital, for example Bakery")
 number, language = m[1], m[2]
-code = V4 / (f"starter-{a.src}" if a.src.startswith("plain-list") else f"reel{a.src}")
+code = V4 / (f"starter-{a.src}" if a.src.startswith("what-stays") else f"reel{a.src}")
 if not code.is_dir():
-    raise SystemExit(f"nothing to start from: {code.relative_to(ROOT)} is not there; use plain-list, plain-list-short or {', '.join(sorted(q.name[4:] for q in V4.glob('reel*')))}")
+    raise SystemExit(f"nothing to start from: {code.relative_to(ROOT)} is not there; use what-stays, what-stays-short or {', '.join(sorted(q.name[4:] for q in V4.glob('reel*')))}")
 dest, reel = V4 / f"reel{number}", ROOT / "reels" / a.id
 if dest.exists() or (reel / "film.json").exists():
     raise SystemExit(f"film {number} already exists")
