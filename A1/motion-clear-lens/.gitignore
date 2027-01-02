@@ -1,0 +1,7 @@
+.venv/
+out/
+node_modules/
+reels/starter-clear-lens/
+studio/public/vo/*
+!studio/public/vo/*-clear-lens/
+studio/public/vo/*/vo.wav
