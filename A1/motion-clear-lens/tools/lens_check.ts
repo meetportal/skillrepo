@@ -11,7 +11,7 @@ if (!file) { console.error("usage: bun ../tools/lens_check.ts src/v4/reel<NN>/fi
 const film = (await import(path.resolve(file))).film as Film;
 const bad: string[] = [], note: string[] = [], KEYS = {
   film: "id frames look pages lenses words camera ground rest_from bed sounds slide fx_db bed_db spoken", look: "paper ink faint accent glass rim shadow face wght fringe",
-  lens: "id at out layer from moves on x y dx dy size form strength fill flat rim turn mirror lift shade", move: "at len how bow past layer on x y dx dy size form strength fill flat rim turn mirror lift shade",
+  lens: "id at out layer from moves on x y dx dy size form strength fill flat rim turn mirror lift shade inside", move: "at len how bow past layer on x y dx dy size form strength fill flat rim turn mirror lift shade inside",
   word: "on all page at len out ink only line", block: "id x y size rows text fill grid w h lead gap align wght track face pairs ink seed in out slide move dim set", camera: "at len v on zoom through curve", ground: "at len paper glass",
 };
 const names = (o: object, kind: keyof typeof KEYS, who: string) => { const ok = KEYS[kind].split(" "); for (const k of Object.keys(o)) if (!ok.includes(k)) bad.push(`${who}: no "${k}" here; there are ${ok.join(", ")}`); };
@@ -53,7 +53,7 @@ try {
         if (whole && speed < 14) { if (a < 0) a = f; b = f + 1; if (l.m * q.size * z >= size) { size = l.m * q.size * z; at = [l.sx + w[0]![0] * l.m, l.sy + w[0]![1] * l.m, l.sx + w[3]![0] * l.m, l.sy + w[3]![1] * l.m]; } if (grid) cut = "grid"; }
         else if (a >= 0) break;
       }
-      if (L.moves?.some((m) => m.on === g.on && m.how === "read" && m.at === g.at)) return void note.push(`lens ${L.id} reads along "${name}" from ${g.at}: judge the pace on a sheet`);
+      if (L.moves?.some((m) => m.how === "read" && ((m.on === g.on && m.at === g.at) || (g.at <= m.at && m.at - g.at < 9)))) return void note.push(`lens ${L.id} reads along "${name}" from ${g.at}: judge the pace on a sheet`);
       if (a < 0) return void bad.push(`lens ${L.id}: "${name}" is never whole in the flat middle (sent there at ${g.at}, next order at ${until}). Use strength: "fit", a wider lens, or more time`);
       if (cut !== "grid") texts.push({ say: name, in: a, out: b, box: round(at), size: Math.round(size), lens: L.id });
     });

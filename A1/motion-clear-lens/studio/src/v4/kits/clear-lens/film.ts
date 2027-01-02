@@ -5,7 +5,7 @@ import { circle, corners, layout, makeForm, type Form, type Style } from "./type
 export type Shape = "round" | "long" | "soft" | "drop";
 export type Small = "dot" | "ring" | "square" | "dash" | "plus" | "letter" | "slash" | "open";
 type When = { at: number; len?: number; /** frames from row to row */ step?: number; order?: "down" | "up" | "mixed" };
-export type Slide = When & { /** slide each row until this word of it stands at x; rows without it stay */ word?: string; x?: number; align?: "c" | "l" | "r"; /** back to where the row was set */ home?: boolean; /** first and last row, from 0 */ rows?: [number, number]; curve?: Curve };
+export type Slide = When & { /** slide each row until this word of it stands at x; rows without it stay */ word?: string; x?: number; align?: "c" | "l" | "r"; /** back to where the row was set */ home?: boolean; /** first and last row, from 0 */ rows?: [number, number]; /** [3, 0]: every third row, beginning with the first */ every?: [number, number]; curve?: Curve };
 export type Block = {
   id: string; x: number; y: number; size: number;
   rows?: string[]; text?: string; fill?: string[]; grid?: { cols: number; rows: number; step: number; rise?: number; form: Small; odd?: [number, number]; oddForm?: Small };
@@ -18,7 +18,7 @@ export type Block = {
   /** not checked: may run off the frame, is not there to be read */ set?: boolean;
 };
 export type How = "glide" | "over" | "drift" | "read" | "fall" | "even" | "soft" | "cut";
-type Target = { on?: string; x?: number; y?: number; /** px of the page beside that point */ dx?: number; dy?: number; size?: number | [number, number] | "frame"; form?: Shape; strength?: number | "fit"; /** share of the flat middle the word may take with "fit" */ fill?: number; flat?: number; rim?: number; turn?: number; mirror?: number; lift?: number; shade?: number };
+type Target = { on?: string; x?: number; y?: number; /** px of the page beside that point */ dx?: number; dy?: number; size?: number | [number, number] | "frame"; form?: Shape; strength?: number | "fit"; /** share of the flat middle the word may take with "fit" */ fill?: number; flat?: number; rim?: number; turn?: number; mirror?: number; lift?: number; shade?: number; /** px that the glass stays away from the sides of the frame when it goes to a word near the edge; the picture in it still has the word in the middle. Default 40, false to let it run off */ inside?: number | false };
 export type Move = Target & { at: number; len?: number; how?: How; /** bends the way: 0.2 a fifth of its length to the side */ bow?: number; /** px on screen that "over" goes too far */ past?: number; /** another page in the lens, opens from its middle */ layer?: string };
 export type LensSpec = Target & { id: string; at: number; out?: number; layer?: string; /** begins as a copy of this lens */ from?: string; moves?: Move[] };
 export type WordLook = { on: string; /** every place where it stands */ all?: boolean; page?: string; at?: number; len?: number; out?: number; ink?: string; only?: "lens" | "page"; line?: "under" | "through" };
@@ -48,8 +48,12 @@ const FORMS: Record<Small, (r: number) => Form> = {
   letter: (r) => { const w = r * 1.35, h = r * 0.92, t = r * 0.17; return makeForm("let" + r, [corners([[-w, -h], [w, -h], [w, h], [-w, h]]), corners([[-w + t, -h + t * 2.1], [-w + t, h - t], [w - t, h - t], [w - t, -h + t * 2.1], [0, h * 0.3 + t * 0.6]]), corners([[-w + t * 1.9, -h + t], [0, h * 0.3 - t * 0.7], [w - t * 1.9, -h + t]])]); },
 };
 
+/** Letters and figures, not the marks round them. */
+export const solid = (p: Piece) => p.ch === undefined || /[\p{L}\p{N}]/u.test(p.ch);
 const fail = (film: string, m: string) => { throw new Error(`${film}: ${m}`); };
 const plain = (w: string) => w.toLowerCase().replace(/’/g, "'").replace(/^[^\p{L}\p{N}@]+|[^\p{L}\p{N}@]+$/gu, "");
+/** "domain*" is also domains, domain's. */
+const same = (word: string, want: string) => (want.endsWith("*") ? plain(word).startsWith(plain(want.slice(0, -1))) : plain(word) === plain(want));
 const wordsOf = (text: string, style: Style, spread = 0): { words: Word[]; width: number; x0: number; x1: number; cap: number; xh: number } => {
   const l = layout(text, style), words: Word[] = [];
   let at = 0;
@@ -141,8 +145,8 @@ export const pagesOf = (film: Film) => {
 
 const turnOf = (r: Row, w: When) => { const o = w.order === "up" ? r.of - 1 - r.n : w.order === "mixed" ? Math.floor(chance(r.n, 7) * r.of) : r.n; return w.at + o * (w.step ?? 0); };
 const spot = (r: Row, word: string) => {
-  const want = word.split(" ").map(plain);
-  for (let i = 0; i + want.length <= r.words.length; i++) if (want.every((q, k) => plain(r.words[i + k]!.say) === q)) return [r.words[i]!, r.words[i + want.length - 1]!] as const;
+  const want = word.split(" ");
+  for (let i = 0; i + want.length <= r.words.length; i++) if (want.every((q, k) => same(r.words[i + k]!.say, q))) return [r.words[i]!, r.words[i + want.length - 1]!] as const;
   return null;
 };
 /** Where a row stands at frame f, and how much of it is there. */
@@ -151,12 +155,13 @@ export const rowAt = (r: Row, f: number): { x: number; y: number; on: boolean } 
   let x = r.x, y = r.y;
   for (const s of b.slide ?? []) {
     const from = (s.rows?.[0] ?? 0), to = (s.rows?.[1] ?? 1e9);
-    if (r.n < from || r.n > to) continue;
+    if (r.n < from || r.n > to || (s.every && r.n % s.every[0] !== s.every[1])) continue;
     const t = CURVES[s.curve ?? "glide"](f, turnOf({ ...r, n: r.n - from, of: Math.min(to, r.of - 1) - from + 1 }, s), s.len ?? 24);
     if (t <= 0) continue;
     if (s.home) { x = mix(x, r.x, t); continue; }
     const q = spot(r, s.word ?? ""); if (!q) continue;
-    const ink = s.align === "l" ? q[0].x0 : s.align === "r" ? q[1].x1 : (q[0].x0 + q[1].x1) / 2;
+    const a = q[0].pieces.find(solid) ?? q[0].pieces[0]!, z = [...q[1].pieces].reverse().find(solid) ?? q[1].pieces[0]!, x0 = a.px + a.x0, x1 = z.px + z.x1;
+    const ink = s.align === "l" ? x0 : s.align === "r" ? x1 : (x0 + x1) / 2;
     x = mix(x, (s.x ?? 540) - ink, t);
   }
   for (const m of b.move ?? []) { const t = CURVES[m.curve ?? "glide"](f, m.at, m.len ?? 22); x += (m.dx ?? 0) * t; y += (m.dy ?? 0) * t; }
@@ -172,15 +177,17 @@ export const places = (film: Film, on: string, page = "main"): Found[] => {
   if (kept.has(key)) return kept.get(key)!;
   const rows = pagesOf(film)[page]; if (!rows) return fail(film.id, `no page "${page}"; there are ${Object.keys(film.pages).join(", ")}`) as never;
   const cut = on.indexOf("/"), id = cut > 0 && film.pages[page]!.some((b) => b.id === on.slice(0, cut)) ? on.slice(0, cut) : null, say = id ? on.slice(cut + 1) : on, out: Found[] = [];
-  const strict = /^[^\p{L}\p{N}]|[^\p{L}\p{N}]$/u.test(say), want = say.split(" ");
+  const strict = /^[^\p{L}\p{N}]|[^\p{L}\p{N}*]$/u.test(say), want = say.split(" ");
   for (const r of rows) {
     if (id && r.block.id !== id) continue;
     if (want.length === 1 && !/[\p{L}\p{N}]/u.test(say)) { for (const w of r.words) for (const p of w.pieces) if (p.ch === say) out.push({ row: r, words: [w], x0: p.px + p.x0, x1: p.px + p.x1, top: p.y0, low: p.y1 }); continue; }
     for (let i = 0; i + want.length <= r.words.length; i++) {
       const q = r.words.slice(i, i + want.length);
-      if (q.every((w, k) => (strict && !r.block.grid ? w.say.toLowerCase() === want[k]!.toLowerCase() : plain(w.say) === plain(want[k]!)))) out.push({ row: r, words: q, x0: q[0]!.x0, x1: q[q.length - 1]!.x1, top: r.block.grid ? -r.cap : -Math.max(r.xh, r.cap * 0.9), low: r.block.grid ? r.cap : 0 });
+      if (q.every((w, k) => (strict && !r.block.grid ? w.say.toLowerCase() === want[k]!.toLowerCase() : same(w.say, want[k]!)))) out.push({ row: r, words: q, x0: q[0]!.x0, x1: q[q.length - 1]!.x1, top: r.block.grid ? -r.cap : -Math.max(r.xh, r.cap * 0.9), low: r.block.grid ? r.cap : 0 });
     }
   }
+  // a plain word is as wide as its letters: a comma or a question mark after it does not count
+  if (!strict) for (const q of out) if (!q.row.block.grid && q.words.length) { const a = q.words[0]!.pieces.find(solid), b = [...q.words[q.words.length - 1]!.pieces].reverse().find(solid); if (a && b) { q.x0 = a.px + a.x0; q.x1 = b.px + b.x1; } }
   kept.set(key, out);
   return out;
 };
@@ -238,6 +245,8 @@ export const lensAt = (film: Film, id: string, f: number): Lens | null => {
   if (L.from && !mother) fail(film.id, `lens "${id}" begins as "${L.from}", which is not there at ${L.at}`);
   let layer = L.layer ?? mother?.layer ?? cam.page;
   const grown = (sx: number, sy: number) => 2.06 * Math.hypot(Math.max(sx, 1080 - sx), Math.max(sy, 1920 - sy)) / 0.74;
+  // the glass is kept in the frame, what it shows is not: as if one looked through it a little from the side
+  const keep = (t: Target, X: number, w: number) => { const d = t.inside ?? L.inside ?? 40; if (d === false || !t.on || w > 1080 - 2 * d) return 0; const s = 540 + (X - cam.x) * cam.z; return clamp(s, d + w / 2, 1080 - d - w / 2) - s; };
   const point = (t: Target, lay: string) => { const b = t.on ? wordBox(film, t.on, lay, f) : null; return b || t.x !== undefined || t.y !== undefined || t.dx !== undefined || t.dy !== undefined ? { x: b?.x ?? t.x, y: b?.y ?? t.y } : null; };
   const fits = (on: string | undefined, lay: string, w: number, h: number, flat: number, r: number[], fill: number) => {
     if (!on) return fail(film.id, `lens "${id}": strength "fit" needs on, the word it shall fit`) as never;
@@ -250,6 +259,7 @@ export const lensAt = (film: Film, id: string, f: number): Lens | null => {
   const p0 = point(L, layer) ?? (mother ? { x: mother.px, y: mother.py } : { x: cam.x, y: cam.y });
   let [w, h] = L.size ? sizeOf(L.size) : mother ? [mother.w, mother.h] : [560, 560], r = L.form ? RADII[L.form] : mother?.r ?? RADII.round!, flat = L.flat ?? mother?.flat ?? 0.74, fill = L.fill ?? 0.96, on = L.on, frame = L.size === "frame" ? 1 : 0;
   let x = (p0.x ?? cam.x) + (L.dx ?? 0), y = (p0.y ?? cam.y) + (L.dy ?? 0), turn = L.turn ?? mother?.turn ?? 0, mirror = L.mirror ?? mother?.mirror ?? 1, lift = L.lift ?? mother?.lift ?? 0.35, rim = L.rim ?? mother?.rim ?? 0.5, shade = L.shade ?? 1;
+  let off = keep(L, x, w);
   const first = L.strength ?? (mother ? undefined : L.on ? "fit" : 3);
   let m = first === "fit" ? fits(L.on, layer, w, h, flat, r, fill) : first ?? mother!.m, next: Lens["next"], tw = w, th = h, tr = r, px = 0, py = 0;
   for (const q of L.moves ?? []) {
@@ -262,9 +272,11 @@ export const lensAt = (film: Film, id: string, f: number): Lens | null => {
     if (to) {
       const X = (to.x ?? x) + (q.dx ?? 0), Y = (to.y ?? y) + (q.dy ?? 0), vx = X - x, vy = Y - y, d = Math.hypot(vx, vy) || 1;
       const side = (q.bow ?? 0) * Math.sin(Math.PI * clamp(t)) * d, past = how === "over" ? ((q.past ?? Math.min(46, d * cam.z * 0.12)) / cam.z) * hookes(((f - q.at) / len - 0.5) / 0.5) : 0;
+      const goal = Array.isArray(q.size) ? q.size[0] : typeof q.size === "number" ? q.size : tw;
+      off = mix(off, keep(q, X, goal), clamp(t));
       x += vx * t - (vy / d) * side + (vx / d) * past; y += vy * t + (vx / d) * side + (vy / d) * past;
     }
-    const sx = 540 + (x - cam.x) * cam.z, sy = 960 + (y - cam.y) * cam.z;
+    const sx = 540 + (x - cam.x) * cam.z + off, sy = 960 + (y - cam.y) * cam.z;
     if (q.size !== undefined) { const g = q.size === "frame" ? grown(sx, sy) : 0; [tw, th] = q.size === "frame" ? [g, g] : sizeOf(q.size); if (q.size === "frame") { w = Math.exp(mix(Math.log(Math.max(1, w)), Math.log(tw), t)); h = Math.exp(mix(Math.log(Math.max(1, h)), Math.log(th), t)); if (t >= 1) frame = 1; } else { w = mix(w, tw, t); h = mix(h, th, t); frame = 0; } }
     if (q.form) tr = RADII[q.form];
     r = r.map((v, i) => mix(v, tr[i]!, q.form ? t : 1));
@@ -280,7 +292,7 @@ export const lensAt = (film: Film, id: string, f: number): Lens | null => {
     if (q.layer && q.layer !== layer) { if (!film.pages[q.layer]) fail(film.id, `lens "${id}": no page "${q.layer}"`); if (t >= 1) { layer = q.layer; next = undefined; } else next = { layer: q.layer, t }; }
   }
   px = x; py = y;
-  return { id, w, h, r, m: Math.max(0.2, m), flat, rim, turn, mirror, lift, shade, px, py, sx: 540 + (px - cam.x) * cam.z, sy: 960 + (py - cam.y) * cam.z, layer, ...(next ? { next } : {}) };
+  return { id, w, h, r, m: Math.max(0.2, m), flat, rim, turn, mirror, lift, shade, px, py, sx: 540 + (px - cam.x) * cam.z + off, sy: 960 + (py - cam.y) * cam.z, layer, ...(next ? { next } : {}) };
 };
 export const lensesAt = (film: Film, f: number) => film.lenses.map((l) => lensAt(film, l.id, f)).filter((l): l is Lens => !!l && l.w > 1 && l.h > 1);
 

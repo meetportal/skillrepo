@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, type FC, type ReactNode } from "react";
 import { AbsoluteFill } from "remotion";
 import { clamp, lin, mix, tint } from "./ease";
-import { cameraAt, lensesAt, pagesOf, papersAt, places, rowAt, wordBox, type Film, type Lens, type Row, type Word } from "./film";
+import { cameraAt, lensesAt, pagesOf, papersAt, places, rowAt, solid, wordBox, type Film, type Lens, type Piece, type Row, type Word } from "./film";
 import { band, bend, edgeAt, sees } from "./optics";
 import type { Form } from "./type";
 export * from "./film";
@@ -25,16 +25,16 @@ const looks = (film: Film, page: string, f: number, where: "lens" | "page", pape
     if ((w.page ?? "main") !== page || (w.only && w.only !== where)) continue;
     const t = w.at === undefined ? 1 : lin(f, w.at, w.at + (w.len ?? 8)), gone = w.out === undefined ? 0 : lin(f, w.out, w.out + (w.len ?? 8)), v = t * (1 - gone); if (v <= 0) continue;
     for (const p of w.all ? places(film, w.on, page) : [wordBox(film, w.on, page, f)]) {
-      if (w.line) { const a = Math.min(...p.words.map((q) => q.x0)), b = Math.max(...p.words.map((q) => q.x1)), s = p.row.size; bars.set(p.row, [...(bars.get(p.row) ?? []), { form: bar(a, a + (b - a) * v, w.line === "under" ? s * 0.16 : -p.row.xh * 0.62, s * 0.075), ink: name(w.ink ?? "accent") }]); }
+      if (w.line) { const a = "x0" in p && w.all ? p.x0 : Math.min(...p.words.map((q) => q.x0)), b = w.all ? p.x1 : Math.max(...p.words.map((q) => q.x1)), s = p.row.size; bars.set(p.row, [...(bars.get(p.row) ?? []), { form: bar(a, a + (b - a) * v, w.line === "under" ? s * 0.16 : -p.row.xh * 0.62, s * 0.075), ink: name(w.ink ?? "accent") }]); }
       else for (const q of p.words) over.set(q, [...(over.get(q) ?? []), { ink: name(w.ink ?? "accent"), t: v }]);
     }
   }
   return {
     bars: (r: Row) => bars.get(r) ?? [],
-    ink: (r: Row, w: Word) => {
-      let c = name(r.block.ink ?? "ink"); const own = over.get(w);
+    ink: (r: Row, w: Word, p: Piece) => {
+      let c = name(r.block.ink ?? "ink"); const own = solid(p) ? over.get(w) : undefined;
       for (const o of own ?? []) c = tint(c, o.ink, o.t);
-      for (const d of r.block.dim ?? []) { if (d.only && d.only !== where) continue; if (d.but && places(film, d.but, page).some((p) => p.words.includes(w))) continue; c = tint(c, paper, clamp(d.to) * lin(f, d.at, d.at + (d.len ?? 10))); }
+      for (const d of r.block.dim ?? []) { if (d.only && d.only !== where) continue; if (d.but && solid(p) && places(film, d.but, page).some((q) => q.words.includes(w))) continue; c = tint(c, paper, clamp(d.to) * lin(f, d.at, d.at + (d.len ?? 10))); }
       return c;
     },
   };
@@ -47,7 +47,7 @@ const drawPage = (c: Ctx, film: Film, page: string, f: number, paper: string) =>
     const put = (x: number, form: Form, ink: string) => { c.setTransform(cam.z, 0, 0, cam.z, 540 + (at.x + x - cam.x) * cam.z, 960 + (at.y - cam.y) * cam.z); c.fillStyle = ink; c.fill(plate(form, 1.5 / cam.z)); };
     for (const w of r.words) {
       if (at.x + w.x1 < cam.x - hx || at.x + w.x0 > cam.x + hx) continue;
-      const ink = look.ink(r, w); for (const p of w.pieces) put(p.px, p, ink);
+      for (const p of w.pieces) put(p.px, p, look.ink(r, w, p));
     }
     for (const b of look.bars(r)) put(0, b.form, b.ink);
   }
@@ -84,7 +84,7 @@ const drawThrough = (c: Ctx, film: Film, l: Lens, page: string, f: number, paper
   };
   for (const r of pagesOf(film)[page] ?? []) {
     const at = rowAt(r, f); if (!at.on || Math.abs(at.y - l.py) > vy + r.size * 1.5) continue;
-    for (const w of r.words) { if (at.x + w.x1 < l.px - vx || at.x + w.x0 > l.px + vx) continue; const ink = look.ink(r, w); for (const p of w.pieces) draw(p, at.x + p.px, at.y, ink); }
+    for (const w of r.words) { if (at.x + w.x1 < l.px - vx || at.x + w.x0 > l.px + vx) continue; for (const p of w.pieces) draw(p, at.x + p.px, at.y, look.ink(r, w, p)); }
     for (const q of look.bars(r)) draw(q.form, at.x, at.y, q.ink);
   }
 };
