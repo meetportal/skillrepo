@@ -1,0 +1,6 @@
+import { Pt } from "./type";
+/** Part of a closed line where v(p) >= 0. Cut edges run along the border, which fills right. */
+export const keep = (loop: Pt[], v: (p: Pt) => number): Pt[] => { const out: Pt[] = []; for (let i = 0; i < loop.length; i++) { const a = loop[i]!, b = loop[(i + 1) % loop.length]!, x = v(a), y = v(b); if (x >= 0) out.push(a); if (x >= 0 !== y >= 0) { const t = x / (x - y); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } } return out.length > 2 ? out : []; };
+/** No piece longer than `d`, so that straight lines can bend. */
+export const fine = (loop: Pt[], d: number): Pt[] => { const out: Pt[] = []; for (let i = 0; i < loop.length; i++) { const a = loop[i]!, b = loop[(i + 1) % loop.length]!, n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / d); out.push(a); for (let j = 1; j < n; j++) out.push([a[0] + ((b[0] - a[0]) * j) / n, a[1] + ((b[1] - a[1]) * j) / n]); } return out; };
+export const inside = (loops: Pt[][], [x, y]: Pt): boolean => { let w = 0; for (const l of loops) for (let i = 0, j = l.length - 1; i < l.length; j = i++) { const a = l[j]!, b = l[i]!; if (a[1] <= y !== b[1] <= y) { const X = a[0] + ((y - a[1]) / (b[1] - a[1])) * (b[0] - a[0]); if (X > x) w += b[1] > a[1] ? 1 : -1; } } return w !== 0; };

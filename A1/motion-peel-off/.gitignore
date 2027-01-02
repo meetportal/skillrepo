@@ -1,0 +1,9 @@
+.venv/
+out/
+node_modules/
+reels/starter-peel-off/
+studio/public/vo/*
+!studio/public/vo/*-peel-off/
+studio/public/vo/*/vo.wav
+studio/tsconfig.tsbuildinfo
+__pycache__/
