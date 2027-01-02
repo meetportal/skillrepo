@@ -1,0 +1,8 @@
+.venv/
+out/
+node_modules/
+reels/starter-one-bit/
+studio/public/vo/*
+!studio/public/vo/*-one-bit/
+studio/public/vo/*/vo.wav
+reels/starter-one-bit/
