@@ -11,7 +11,7 @@ import shutil
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 V4 = ROOT / "studio/src/v4"
 p = argparse.ArgumentParser(description="Start a new film from the starter or from an example")
-p.add_argument("--from", dest="src", required=True, help="plain-signs (the starter, 18 s), plain-signs-short (ten seconds), or the number of an example film")
+p.add_argument("--from", dest="src", required=True, help="plain-signs (the starter, 18 s), or the number of an example film")
 p.add_argument("--id", required=True, help="number-language-slug, for example 20-english-bakery")
 p.add_argument("--comp", required=True, help="name of the composition, letters and digits, for example Bakery")
 a = p.parse_args()
@@ -23,7 +23,7 @@ if not re.fullmatch(r"[A-Z][A-Za-z0-9]+", a.comp):
 number, language = m[1], m[2]
 code = V4 / (f"starter-{a.src}" if a.src.startswith("plain-signs") else f"reel{a.src}")
 if not code.is_dir():
-    raise SystemExit(f"nothing to start from: {code.relative_to(ROOT)} is not there; use plain-signs, plain-signs-short or {', '.join(sorted(q.name[4:] for q in V4.glob('reel*')))}")
+    raise SystemExit(f"nothing to start from: {code.relative_to(ROOT)} is not there; use plain-signs or {', '.join(sorted(q.name[4:] for q in V4.glob('reel*')))}")
 dest, reel = V4 / f"reel{number}", ROOT / "reels" / a.id
 if dest.exists() or (reel / "film.json").exists():
     raise SystemExit(f"film {number} already exists")
@@ -36,4 +36,4 @@ for path in dest.rglob("*.ts*"):
 reel.mkdir(parents=True, exist_ok=True)
 (reel / "script.json").write_text(json.dumps({"title": a.comp, "language": language, "script": "The words of the film, at most 45."}, indent=1) + "\n")
 print(f"made {dest.relative_to(ROOT)} and {reel.relative_to(ROOT)}")
-print(f"next: rows, events and frames into film.ts, then from studio/: bun ../tools/signs_check.ts src/v4/reel{number}/film.ts")
+print(f"next: signs, words and frames into film.ts, then from studio/: bun ../tools/signs_check.ts src/v4/reel{number}/film.ts")

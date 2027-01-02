@@ -1,31 +1,31 @@
 /** Exact outlines in units of the type size (1 = the size). */
 import { clamp } from "./ease";
-import golos from "./golos.json";
-import hanken from "./hanken.json";
-import instrument from "./instrument.json";
-import madefor from "./madefor.json";
+import atkinson from "./atkinson.json";
+import lexend from "./lexend.json";
+import radio from "./radio.json";
+import reddit from "./reddit.json";
 
 type Glyph = { o: string; p: number[][]; a: number[] };
 type Face = { upm: number; cap: number; xh: number; wght: number[]; space: number[]; glyphs: Record<string, Glyph>; kern: Record<string, number[]> };
-const FACES = { golos, hanken, instrument, madefor } as unknown as Record<string, Face>;
+const FACES = { atkinson, lexend, radio, reddit } as unknown as Record<string, Face>;
 /** Add a face made by tools/type_outlines.py under a name of its own. */
 export const addFace = (name: string, face: unknown) => { FACES[name] = face as Face; };
 export type Style = { font: string; wght: number; track: number };
-export type Word = { text: string; d: string; x: number; w: number; x0: number; x1: number; y0: number; y1: number };
+export type Piece = { text: string; d: string; x: number; w: number; x0: number; x1: number; y0: number; y1: number };
 export const faceOf = (s: Style) => {
   const face = FACES[s.font];
   if (!face) throw new Error(`no typeface called "${s.font}"; there are ${Object.keys(FACES).join(", ")}, or add one with addFace`);
   const t = clamp((s.wght - face.wght[0]!) / (face.wght[1]! - face.wght[0]!));
   return { face, at: (v: number[]) => (v[0]! * (1 - t) + v[1]! * t) / face.upm, cap: face.cap / face.upm, xh: face.xh / face.upm };
 };
-const cache = new Map<string, Word[]>();
+const cache = new Map<string, Piece[]>();
 /** One line of text as its words. "|" cuts a word in two without a gap: "Mail|box" are two pieces that can come and go one by one. x is the left edge of a word, and the ink of the first letter stands exactly on 0. */
-export const line = (text: string, s: Style): Word[] => {
+export const line = (text: string, s: Style): Piece[] => {
   const key = `${s.font}|${s.wght}|${s.track}|${text}`, hit = cache.get(key);
   if (hit) return hit;
-  const { face, at } = faceOf(s), out: Word[] = [], all: string[] = [], cuts = new Set<number>();
+  const { face, at } = faceOf(s), out: Piece[] = [], all: string[] = [], cuts = new Set<number>();
   for (const ch of text) if (ch === "|") cuts.add(all.length); else all.push(ch);
-  let x = 0, w: Word | null = null, lead = 0, first = true;
+  let x = 0, w: Piece | null = null, lead = 0, first = true;
   all.forEach((ch, i) => {
     const g = face.glyphs[ch], next = all[i + 1], k = next ? face.kern[ch + next] : undefined;
     if (ch === " ") { w = null; x += at(face.space) + s.track + (k ? at(k) : 0); return; }
