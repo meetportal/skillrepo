@@ -35,11 +35,11 @@ export type Film = {
 };
 
 type Seg = { kind: "cover" | "open" | "pass" | "take" | "gone" | "peek" | "set"; at: number; len: number; X0: number; X1: number; dir: "l" | "r"; curve: Curve; lag?: number; hold?: number; part?: number; shut?: boolean };
-type Move = { at: number; len: number; curve: Curve; x: number; y: number; size: number; home?: boolean };
+type Move = { at: number; len: number; curve: Curve; x: number; y: number; size: number; home?: boolean; /** tallest bar at the new place, in type sizes */ tall?: number };
 /** A part of a word that is always covered or open as a whole, or the gap between two of them. */
 export type Cell = { id: string; text: string; word: number; line: number; gap: boolean; a: number; b: number; say: string; L: number; R: number; x0: number; x1: number; wx: number; y: number; size: number; signs: Sign[]; segs: Seg[]; moves: Move[]; start: "open" | "covered" | "hidden"; /** state after the last act, while planning */ shut: boolean; there: boolean; away: boolean };
 export type Line = { y: number; cells: Cell[] };
-export type Stroke = { at: number; len: number; w: number; x: number; what: string; kind: string };
+export type Stroke = { at: number; len: number; w: number; x: number; /** base line on the page */ y?: number; text?: string; what: string; kind: string };
 export type Plan = {
   texts: Record<string, { def: TextDef; lines: Line[]; cells: Cell[]; top: number; foot: number; words: Word[] }>;
   reads: Record<string, { text: string; cells: Cell[]; tokens: Cell[][] }>;
@@ -49,6 +49,7 @@ export type Plan = {
   slides: { at: number; len: number; text: string; dx: number; dy: number; curve: Curve }[];
   views: { at: number; len: number; v: [number, number, number]; curve: Curve }[];
   gathers: { at: number; len: number; end: number; read: string; say: string; lines: { say: string; size: number; box: [number, number, number, number]; cells: Cell[] }[] }[];
+  /** places closed behind words that left */ scars: { cell: Cell; at: number; to: number }[];
   strokes: Stroke[]; notes: string[]; missing: string[];
 };
 const store = new WeakMap<Film, Plan>();
@@ -84,22 +85,23 @@ export const plan = (film: Film): Plan => {
     const lines: Line[] = [], cells: Cell[] = [];
     words.forEach((w, q) => {
       const l = (lines[w.line] ??= { y: w.y, cells: [] }), cuts = [...new Set([0, ...(splits[n]!.get(w.i) ?? []), w.text.length])].filter((c) => c <= w.text.length).sort((a, b) => a - b), prev = words[q - 1];
-      const mine: Cell[] = [];
+      const mine: Cell[] = [], begins = !prev || prev.line !== w.line;
       for (let c = 0; c + 1 < cuts.length; c++) {
         const signs = w.signs.filter((s) => s.i >= cuts[c]! && s.i < cuts[c + 1]!); if (!signs.length) continue;
         mine.push({ id: `${n}/${w.i}/${cuts[c]}`, text: n, word: w.i, line: w.line, gap: false, a: cuts[c]!, b: cuts[c + 1]!, say: w.text.slice(cuts[c]!, cuts[c + 1]!), L: 0, R: 0, x0: w.x + signs[0]!.x0 * size, x1: w.x + Math.max(...signs.map((s) => s.x1)) * size, wx: w.x, y: w.y, size, signs, segs: [], moves: [], start: d.hidden ? "hidden" : d.covered ? "covered" : "open", shut: !!d.covered && !d.hidden, there: !d.hidden, away: false });
       }
-      mine.forEach((c, k) => { c.L = k ? (mine[k - 1]!.x1 + c.x0) / 2 : c.x0 - pad; if (k) mine[k - 1]!.R = c.L; c.R = c.x1 + pad; });
+      mine.forEach((c, k) => { c.L = k ? (mine[k - 1]!.x1 + c.x0) / 2 : begins && (d.align ?? "l") === "l" ? (c.x0 > d.x - pad * 0.8 ? d.x : c.x0) - pad : c.x0 - pad; if (k) mine[k - 1]!.R = c.L; c.R = c.x1 + pad; });
       if (prev && prev.line === w.line && l.cells.length) { const b = l.cells[l.cells.length - 1]!, e = mine[0]!; if (b.R > e.L) b.R = e.L = (b.R + e.L) / 2; l.cells.push({ ...e, id: `${e.id}<`, gap: true, say: " ", signs: [], segs: [], moves: [], L: b.R, R: e.L, x0: b.R, x1: e.L }); }
       l.cells.push(...mine); cells.push(...mine);
     });
     const asc = F.asc / F.upm, desc = F.desc / F.upm, h = (lead - (look.hair ?? 0.06)) * size, mid = ((desc - asc) / 2) * size;
     texts[n] = { def: d, lines: [...lines].map((l) => l ?? { y: 0, cells: [] }), cells, top: mid - h / 2, foot: mid + h / 2, words };
   }
+  const shutAt = (text: string, sentence: string, q: number) => find(film.texts[text]!.text, sentence, "read")[q]!.shut;
   const pick = (text: string, sentence: string, what: string): Cell[][] => find(film.texts[text]!.text, sentence, what).map((f) => texts[text]!.cells.filter((c) => c.word === f.word && f.open.some(([a, b]) => c.a >= a && c.b <= b)));
-  for (const name of Object.keys(film.reads ?? {})) { const t = readText[name]!, k = pick(t, sentenceOf(name), `read "${name}"`); reads[name] = { text: t, tokens: k, cells: k.flat() }; }
+  for (const name of Object.keys(film.reads ?? {})) { const t = readText[name]!, k = pick(t, sentenceOf(name), `read "${name}"`); reads[name] = { text: t, tokens: k, cells: k.filter((_, q) => !shutAt(t, sentenceOf(name), q)).flat() }; }
   // 3. the acts, in order of time
-  const out: Plan = { texts, reads, movers: [], fields: [], grounds: [{ at: -1e9, paper: look.paper, ink: look.ink, bar: look.bar, on: look.on ?? look.paper, keep: new Set(), stay: new Set(names) }], slides: [], views: [], gathers: [], strokes: [], notes, missing: [] };
+  const out: Plan = { texts, reads, movers: [], fields: [], grounds: [{ at: -1e9, paper: look.paper, ink: look.ink, bar: look.bar, on: look.on ?? look.paper, keep: new Set(), stay: new Set(names) }], slides: [], views: [], gathers: [], scars: [], strokes: [], notes, missing: [] };
   const seg = (c: Cell, s: Seg, i: number) => { const l = c.segs[c.segs.length - 1]; if (l && s.at < l.at + l.len + (l.lag ?? 0) + (l.hold ?? 0) - 0.01 && !c.gap) notes.push(`act ${i + 1}: the bar at "${c.say}" is still moving when the next one starts (frame ${s.at})`); c.segs.push(s); };
   type Unit = { items: Cell[]; shut: boolean; line: number; x: number };
   const run = (i: number, a: Timing & { do: string }, t: string, want: Map<Cell, boolean>) => {
@@ -134,7 +136,7 @@ export const plan = (film: Film): Plan => {
     for (const { u } of ranked) {
       const items = groups.get(u)!, w = when.get(u.items[0]!)!, X0 = by === "line" ? lineSpan(u.line)[0] : Math.min(...items.map((c) => c.L)), X1 = by === "line" ? lineSpan(u.line)[1] : Math.max(...items.map((c) => c.R));
       for (const c of items) { seg(c, { kind: u.shut ? "cover" : "open", at: w.at, len: w.len, X0, X1, dir, curve: a.hand === "hand" ? "hand" : "soft" }, i); c.shut = u.shut; if (u.shut) c.there = true; }
-      if (by !== "line" || !out.strokes.some((s) => s.at === w.at && s.what === `line ${u.line}`)) out.strokes.push({ at: w.at, len: w.len, w: X1 - X0, x: (X0 + X1) / 2, what: by === "line" ? `line ${u.line}` : u.items.map((c) => c.say).join(""), kind: u.shut ? "cover" : "open" });
+      if (by !== "line" || !out.strokes.some((s) => s.at === w.at && s.what === `line ${u.line}`)) out.strokes.push({ at: w.at, len: w.len, w: X1 - X0, x: (X0 + X1) / 2, what: by === "line" ? `line ${u.line}` : u.items.map((c) => c.say).join(""), kind: u.shut ? "cover" : "open", y: u.items[0]!.y, text: t });
     }
   };
   const which = (i: number, a: Act & Which, t: string): Cell[] => {
@@ -195,7 +197,7 @@ export const plan = (film: Film): Plan => {
     } else if (a.do === "ground") {
       const f = out.fields[out.fields.length - 1], g = out.grounds[out.grounds.length - 1]!;
       if (a.paper && a.paper !== g.paper && !(f && f.to === 1 && a.at >= f.at + f.len && a.paper === g.bar)) notes.push(`act ${i + 1}: the ground changes at ${a.at} by a hard cut; to grow out of the bars it needs a finished join and paper: "${g.bar}"`);
-      const keep = new Set((a.keep ?? []).flatMap((n) => { if (!reads[n]) sentenceOf(n); return reads[n]!.cells; })), paper = a.paper ?? g.bar;
+      const keep = new Set((a.keep ?? []).flatMap((n) => { if (!reads[n]) sentenceOf(n); return reads[n]!.tokens.flat(); })), paper = a.paper ?? g.bar;
       out.grounds.push({ at: a.at, paper, ink: a.ink ?? g.on, bar: a.bar ?? g.paper, on: a.on ?? paper, keep, stay: new Set([...(a.stay ?? []), ...names.filter((n) => film.texts[n]!.hidden && !texts[n]!.cells.some((c) => c.there))]) });
       for (const n of a.stay ?? []) textOf(n);
     } else if (a.do === "gather") {
@@ -209,15 +211,13 @@ export const plan = (film: Film): Plan => {
         let s = ""; const start: number[] = []; for (const r of row) { if (s && !r.glue) s += " "; start.push(s.length); s += R!.tokens[r.tok]!.map((c) => c.say).join(""); }
         const setw = signsOf(s, F, 0, new Set(start), missing).signs, ink0 = setw[0]!.x0, ink1 = Math.max(...setw.map((q) => q.x1)), size = a.size === "fit" ? fitW / (ink1 - ink0) : Array.isArray(a.size) ? a.size[li] ?? a.size[a.size.length - 1]! : a.size;
         if (li) y += lead * size; const x = align === "l" ? a.x - ink0 * size : align === "r" ? a.x - ink1 * size : a.x - ((ink0 + ink1) / 2) * size, cs: Cell[] = [];
-        row.forEach((r, q) => { let at = start[q]!; for (const c of R!.tokens[r.tok]!) { const g = setw.find((z) => z.i === at) ?? setw[0]!; if (!c.there) fail(i, a, `"${c.say}" is not there yet`); const l = c.moves[c.moves.length - 1]; if (l && l.at + l.len > a.at + n * step) notes.push(`act ${i + 1}: "${c.say}" is still on its way`); c.moves.push({ at: a.at + n * step, len, curve: a.curve ?? "glide", x: x + (g.x - c.signs[0]!.x) * size, y, size }); if (c.shut && !c.away) fail(i, a, `"${c.say}" is covered: only open words can leave their place`); if (!c.away && a.shut) { seg(c, { kind: "cover", at: a.at + n * step + 1, len: 7, X0: c.L, X1: c.R, dir: "l", curve: "soft" }, i); c.shut = true; } c.away = true; cs.push(c); at += c.say.length; } n++; });
+        row.forEach((r, q) => { let at = start[q]!; for (const c of R!.tokens[r.tok]!) { const g = setw.find((z) => z.i === at) ?? setw[0]!; if (!c.there) fail(i, a, `"${c.say}" is not there yet`); const l = c.moves[c.moves.length - 1]; if (l && l.at + l.len > a.at + n * step) notes.push(`act ${i + 1}: "${c.say}" is still on its way`); c.moves.push({ at: a.at + n * step, len, curve: a.curve ?? "glide", x: x + (g.x - c.signs[0]!.x) * size, y, size, tall: rows.length > 1 ? lead - (look.hair ?? 0.06) : 9 }); if (!c.away && a.shut) out.scars.push({ cell: c, at: a.at + n * step + 1, to: 1e9 }); c.away = true; cs.push(c); at += c.say.length; } n++; });
         info.lines.push({ say: cs.map((c, q) => (q && !row[q]?.glue && c.word !== cs[q - 1]!.word ? " " : "") + c.say).join(""), size, box: [x + ink0 * size, y - (F.asc / F.upm) * size, x + ink1 * size, y + (F.desc / F.upm) * size], cells: cs });
       });
-      if (a.shut) settleGaps(R!.text, a.at + n * step + 8, i);
       info.end = a.at + (n - 1) * step + len; out.gathers.push(info);
     } else if (a.do === "home") {
       const R = reads[a.read]; if (!R) sentenceOf(a.read); let n = 0;
-      for (const c of R!.cells) { if (!c.away) fail(i, a, `"${c.say}" never left its place`); if (c.shut) { seg(c, { kind: "open", at: a.at, len: 7, X0: c.L, X1: c.R, dir: "l", curve: "soft" }, i); c.shut = false; } c.moves.push({ at: a.at + n++ * (a.step ?? 1), len: a.len ?? 20, curve: a.curve ?? "glide", x: 0, y: 0, size: c.size, home: true }); c.away = false; }
-      settleGaps(R!.text, a.at, i);
+      for (const c of R!.tokens.flat()) { if (!c.away) fail(i, a, `"${c.say}" never left its place`); for (const q of out.scars) if (q.cell === c && q.to > a.at) q.to = a.at; c.moves.push({ at: a.at + n++ * (a.step ?? 1), len: a.len ?? 20, curve: a.curve ?? "glide", x: 0, y: 0, size: c.size, home: true }); c.away = false; }
     } else if (a.do === "move") out.slides.push({ at: a.at, len: a.len ?? 20, text: textOf(a.text), dx: a.dx ?? 0, dy: a.dy ?? 0, curve: a.curve ?? "glide" });
   }
   // 4. the view
@@ -230,7 +230,7 @@ export const plan = (film: Film): Plan => {
   out.strokes.sort((p, q) => p.at - q.at); out.missing = [...missing]; store.set(film, out); return out;
 };
 
-type State = { bar: [number, number] | null; /** part of the letters that is there */ show: [number, number] | null };
+type State = { bar: [number, number] | null; /** bar over the place the word has left */ scar?: [number, number]; /** part of the letters that is there */ show: [number, number] | null };
 /** What a bar does to one cell at a frame, in page px. */
 export const stateOf = (c: Cell, f: number): State => {
   let s: Seg | undefined, there = c.start !== "hidden"; for (const q of c.segs) { if (q.at > f) break; if (s) there = s.kind === "pass" ? true : s.kind === "take" || s.kind === "gone" ? false : s.kind === "cover" ? true : there; s = q; }
@@ -256,15 +256,16 @@ export const viewAt = (P: Plan, f: number): [number, number, number] => {
   return v;
 };
 export const scene = (film: Film, f: number): Scene => {
-  const P = plan(film), g = [...P.grounds].reverse().find((q) => q.at <= f)!, v = viewAt(P, f), bars: Rect[] = [], letters: Letter[] = [], first = P.grounds.indexOf(g) === 0;
+  const P = plan(film), g = [...P.grounds].reverse().find((q) => q.at <= f)!, v = viewAt(P, f), bars: Rect[] = [], travel: Rect[] = [], letters: Letter[] = [], first = P.grounds.indexOf(g) === 0;
   const fld = [...P.fields].reverse().find((q) => q.at <= f && q.at >= g.at), J = fld ? (fld.to ? ease(fld.how === "out" ? "glide" : "hand", f, fld.at, fld.len) : 1 - ease("glide", f, fld.at, fld.len)) : 0;
   for (const [name, T] of Object.entries(P.texts)) {
     const live = first || g.stay.has(name), z = T.def.fixed ? 1 : v[2]; let ox = T.def.fixed ? 0 : 540 - v[0] * z, oy = T.def.fixed ? 0 : 960 - v[1] * z;
     for (const s of P.slides) if (s.text === name) { const t = ease(s.curve, f, s.at, s.len); ox += s.dx * t * z; oy += s.dy * t * z; }
     const X = (x: number) => ox + x * z, Y = (y: number) => oy + y * z, states = new Map<Cell, State>(), joined = live && fld && fld.text === name && J > 0;
+    const gone = (c: Cell) => { const m = [...c.moves].reverse().find((q) => q.at <= f); return !!m && !(m.home && f >= m.at + m.len); };
     if (live) T.lines.forEach((l, li) => {
       if (!l.cells.length) return; const parts: [number, number][] = [];
-      for (const c of l.cells) { const s = stateOf(c, f); states.set(c, s); if (!s.bar) continue; const e = parts[parts.length - 1], a = X(s.bar[0]), b = X(s.bar[1]); if (e && a <= e[1] + 0.05) e[1] = Math.max(e[1], b); else parts.push([a, b]); }
+      for (const [ci, c] of l.cells.entries()) { const s = stateOf(c, f); states.set(c, s); const scar = P.scars.find((q) => q.cell === c && f >= q.at && f < q.to + 7); if (scar) { const t = ease("soft", f, scar.at, 7), u = ease("soft", f, scar.to, 7); s.scar = [mix(c.L, c.R, u), mix(c.L, c.R, t)]; } const b = gone(c) || (c.gap && (gone(l.cells[ci - 1]!) || gone(l.cells[ci + 1]!))) ? s.scar : s.bar; if (!b) continue; const e = parts[parts.length - 1], a = X(b[0]), z2 = X(b[1]); if (e && a <= e[1] + 0.05) e[1] = Math.max(e[1], z2); else parts.push([a, z2]); }
       let top = Y(l.y + T.top), foot = Y(l.y + T.foot);
       if (joined && (fld.how === "out" || fld.how === "lines")) {
         const n = T.lines.length, d = n > 1 ? li / (n - 1) : 0, q = fld.how === "out" ? clamp(J * 1.3 - d * 0.3) : clamp(J * 2.2 - d * 1.2), grow = clamp(q * 2), prev = T.lines[li - 1], next = T.lines[li + 1];
@@ -285,14 +286,15 @@ export const scene = (film: Film, f: number): Scene => {
     }
     for (const c of T.cells) {
       const kept = g.keep.has(c); if (!live && !kept) continue;
-      let px = X(c.wx), py = Y(c.y), k = c.size * z, away = false;
-      for (const m of c.moves) { if (f < m.at) break; const t = ease(m.curve, f, m.at, m.len), tx = m.home ? X(c.wx) : m.x, ty = m.home ? Y(c.y) : m.y, ts = m.home ? c.size * z : m.size; px = mix(px, tx, t); py = mix(py, ty, t); k = Math.exp(mix(Math.log(k), Math.log(ts), t)); away = !(m.home && t >= 1); }
+      let px = X(c.wx), py = Y(c.y), k = c.size * z, away = false, tall = 9;
+      for (const m of c.moves) { if (f < m.at) break; if (!away && !T.def.fixed && P.views.length) { const u = viewAt(P, m.at), slid = [ox - (540 - v[0] * v[2]), oy - (960 - v[1] * v[2])]; px = 540 + (c.wx - u[0]) * u[2] + slid[0]!; py = 960 + (c.y - u[1]) * u[2] + slid[1]!; k = c.size * u[2]; } const t = ease(m.curve, f, m.at, m.len), tx = m.home ? X(c.wx) : m.x, ty = m.home ? Y(c.y) : m.y, ts = m.home ? c.size * z : m.size; px = mix(px, tx, t); py = mix(py, ty, t); k = Math.exp(mix(Math.log(k), Math.log(ts), t)); away = !(m.home && t >= 1); tall = mix(tall > 8 ? (T.foot - T.top) / c.size : tall, m.home ? (T.foot - T.top) / c.size : Math.min((T.foot - T.top) / c.size, m.tall ?? 9), t); if (!away) { px = X(c.wx); py = Y(c.y); k = c.size * z; } }
       if (kept && !live && !away) continue;
       const s = states.get(c) ?? stateOf(c, f); if (!away && !s.show) continue;
-      if (!away && s.bar && s.bar[0] <= c.L + 0.01 && s.bar[1] >= c.R - 0.01) continue;
-      const clip: [number, number] | undefined = !away && s.show && (s.show[0] > -1e8 || s.show[1] < 1e8) ? [X(s.show[0]), X(s.show[1])] : undefined, above = (away || (joined === true && !s.bar && !fld?.swallow)) && !(fld?.over && J > 0);
+      if (away && s.bar) { const q = k / c.size; const h = tall * k; travel.push([px + (s.bar[0] - c.wx) * q, py + ((T.top + T.foot) / 2) * q - h / 2, (s.bar[1] - s.bar[0]) * q, h]); }
+      if (s.bar && s.bar[0] <= c.L + 0.01 && s.bar[1] >= c.R - 0.01) continue;
+      const clip: [number, number] | undefined = !away && s.show && (s.show[0] > -1e8 || s.show[1] < 1e8) ? [Math.max(-2000, X(s.show[0])), Math.min(3000, X(s.show[1]))] : undefined, above = ((away && !s.bar) || (joined === true && !s.bar && !fld?.swallow)) && !(fld?.over && J > 0);
       for (const q of c.signs) { const x = px + q.x * k; if (!q.d || x > 1080 || x + q.w * k < -40 || py - k > 1920 || py + k * 0.5 < 0) continue; letters.push({ d: q.d, x, y: py, k: k / face(T.def.face ?? film.look.face).upm, clip, above, cell: c }); }
     }
   }
-  return { paper: g.paper, ink: g.ink, bar: g.bar, on: g.on, bars, letters, view: v, field: J };
+  return { paper: g.paper, ink: g.ink, bar: g.bar, on: g.on, bars: [...bars, ...travel], letters, view: v, field: J };
 };

@@ -1,16 +1,18 @@
 import { print, wordsOf } from "./type";
 
 /** Hidden sentences. A sentence is written with its words in order; (letters) in brackets belong to the word but stay covered: "domain(s)", "(e)mail".
- *  "#2" behind a word takes the second one from there. "a~few" are two words that stand side by side: for small words that are everywhere. A stop or comma of the text that is not written stays covered. */
-export type Found = { word: number; /** character ranges that stay open */ open: [number, number][]; token: string };
+ *  "#2" behind a word takes the second one from there. "a~few" are two words that stand side by side: for small words that are everywhere.
+ *  "[main]" is a word that belongs to the sentence but lies under its bar: when the sentence is gathered it travels along, covered. A stop or comma of the text that is not written stays covered. */
+export type Found = { word: number; /** character ranges that stay open */ open: [number, number][]; token: string; /** travels covered */ shut: boolean };
 const bare = (s: string) => s.toLowerCase().replace(/^[“‘"'(¡¿]+|[”’"').,:;!?…]+$/g, "");
-type Token = { raw: string; plain: string; open: boolean[]; nth: number; /** must follow straight on the token before */ near: boolean };
-export const tokens = (sentence: string): Token[] => print(sentence).split(/\s+/).filter(Boolean).flatMap((g) => g.split("~").filter(Boolean).map((raw, k) => ({ raw, near: k > 0 }))).map(({ raw, near }) => {
-  const m = /^(.*?)(?:#(\d+))?$/.exec(raw)!, body = m[1]!; let shut = false, plain = ""; const open: boolean[] = [];
-  for (const c of body) { if (c === "(") { if (shut) throw new Error(`"${raw}": a bracket inside a bracket`); shut = true; } else if (c === ")") { if (!shut) throw new Error(`"${raw}": ")" without "("`); shut = false; } else { plain += c; open.push(!shut); } }
-  if (shut) throw new Error(`"${raw}": "(" is not closed`);
+type Token = { raw: string; plain: string; open: boolean[]; nth: number; /** must follow straight on the token before */ near: boolean; shut: boolean };
+export const tokens = (sentence: string): Token[] => print(sentence).split(/\s+/).filter(Boolean).flatMap((g) => g.split("~").filter(Boolean).map((raw, k) => ({ raw, near: k > 0 }))).map(({ raw: whole, near }) => {
+  const shutIn = /^\[(.+)\](#\d+)?$/.exec(whole), raw = shutIn ? shutIn[1]! + (shutIn[2] ?? "") : whole;
+  const m = /^(.*?)(?:#(\d+))?$/.exec(raw)!, body = m[1]!; let inside = false, plain = ""; const open: boolean[] = [];
+  for (const c of body) { if (c === "(") { if (inside) throw new Error(`"${raw}": a bracket inside a bracket`); inside = true; } else if (c === ")") { if (!inside) throw new Error(`"${raw}": ")" without "("`); inside = false; } else { plain += c; open.push(!inside); } }
+  if (inside) throw new Error(`"${raw}": "(" is not closed`);
   if (!open.some(Boolean)) throw new Error(`"${raw}": nothing of it stays open`);
-  return { raw, plain, open, nth: Number(m[2] ?? 1), near };
+  return { raw, plain, open, nth: Number(m[2] ?? 1), near, shut: !!shutIn };
 });
 /** Where a token sits inside a word, or -1. Whole words only; quotes and stops of the text around it do not count. */
 const at = (t: Token, word: string): number => {
@@ -32,7 +34,7 @@ export const search = (text: string, sentence: string): Search => {
     if (hit < 0) return { found, missing: { token: [t, ...group].map((u) => u.raw).join("~"), between: [from ? ws[from - 1]! : "(start)", ws[from] ?? "(end)"], later: false, earlier: ws.slice(0, from).some((w) => at(t, w) >= 0) } };
     const open: [number, number][] = [];
     t.open.forEach((o, q) => { if (!o) return; const l = open[open.length - 1]; if (l && l[1] === hit + q) l[1]++; else open.push([hit + q, hit + q + 1]); });
-    found.push({ word: k, open, token: t.raw }); from = k + 1;
+    found.push({ word: k, open, token: t.raw, shut: t.shut }); from = k + 1;
   }
   return { found };
 };

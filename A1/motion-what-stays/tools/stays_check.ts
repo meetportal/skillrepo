@@ -4,7 +4,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { contrast } from "../studio/src/v4/kits/what-stays/ease";
-import { Cell, Film, plan, scene, stateOf } from "../studio/src/v4/kits/what-stays/film";
+import { Cell, Film, plan, scene, stateOf, viewAt } from "../studio/src/v4/kits/what-stays/film";
 const file = process.argv[2]; if (!file) { console.error("usage: bun ../tools/stays_check.ts src/v4/reel<NN>/film.ts"); process.exit(1); }
 const film = (await import(path.resolve(file))).film as Film, faults: string[] = [], notes: string[] = [], quiet = process.argv.includes("--quiet");
 const P = (() => { try { return plan(film); } catch (e) { console.log("FAULT " + (e as Error).message); process.exit(1); } })();
@@ -63,7 +63,10 @@ const jumps: number[] = []; for (let f = 0; f + 6 < N; f++) if (Math.abs(luma[f 
 if (Object.values(film.texts).some((t) => /\d/.test(t.text))) faults.push("digits in a text: write numbers as words");
 // sound of every bar: a dry slide and a small block at its end; long bars are low
 const scale = film.scale ?? ["D3", "F3", "A3", "C4", "D4"], sounds: object[] = [...(film.sounds ?? [])], lvl = film.bars ?? -27; let prev = -9;
-if (lvl !== false) for (const s of P.strokes) { if (s.kind === "join" || s.kind === "split") continue; const near = s.at - prev < 1.5; prev = s.at; const k = Math.round((1 - Math.min(1, s.w / 800)) * (scale.length - 1)); sounds.push({ f: Math.max(0, s.at), s: s.kind === "open" ? "unbar" : "bar", len: Math.max(3, s.len), note: scale[k], db: (lvl as number) - (near ? 6 : 0) - (s.kind === "open" ? 2 : 0), pan: Math.max(-0.5, Math.min(0.5, (s.x - 540) / 900)) }); }
+if (lvl !== false) for (const s of P.strokes) { if (s.kind === "join" || s.kind === "split") continue;
+  // a bar that nobody sees is not heard: off the frame, or inside a full field
+  const T = s.text ? P.texts[s.text] : undefined, v = viewAt(P, s.at + s.len), sy = T && !T.def.fixed ? 960 + ((s.y ?? 0) - v[1]) * v[2] : 960, away = T?.cells.some((c) => c.y === s.y && c.moves.some((m) => m.at <= s.at && !m.home)); if (!away && (sy < -60 || sy > 1990)) continue; if (scene(film, Math.round(s.at)).field >= 1) continue;
+  const near = s.at - prev < 1.5; prev = s.at; const k = Math.round((1 - Math.min(1, s.w / 800)) * (scale.length - 1)); sounds.push({ f: Math.max(0, s.at), s: s.kind === "open" ? "unbar" : "bar", len: Math.max(3, s.len), note: scale[k], db: (lvl as number) - (near ? 6 : 0) - (s.kind === "open" ? 2 : 0), pan: Math.max(-0.5, Math.min(0.5, (s.x - 540) / 900)) }); }
 for (const s of film.sounds ?? []) if (s.f < 0 || s.f >= N) faults.push(`sound ${s.s} at ${s.f} is outside the film`);
 const dir = path.resolve(import.meta.dir, "../reels", film.id); mkdirSync(dir, { recursive: true });
 writeFileSync(path.join(dir, "film.json"), JSON.stringify({ frames: N, rest_from: film.rest_from ?? 0, texts, grounds: [[P.grounds[0]!.paper, 0], ...P.fields.filter((f) => f.to).map((f) => [P.grounds[0]!.bar, f.at + Math.round(f.len / 2)]), ...P.fields.filter((f) => !f.to).map((f) => [P.grounds[0]!.paper, f.at + Math.round(f.len / 2)])].sort((a, b) => (a[1] as number) - (b[1] as number)), bed: film.bed ?? [], sounds }, null, 1) + "\n");

@@ -6,7 +6,7 @@ export const film: Film = {
   id: "starter-what-stays", frames: 600,
   look: { paper: PAPER, ink: INK, bar: BAR, on: PAPER, face: "piazzolla" },
   texts: {
-    page: { text: "Please do come to dinner. We will not be late, and there is always more bread than we can eat. Bring nobody you dislike, bring wine, or the dog, he knows us. Sit where you like, stay until the candles go. It is only soup.", x: 84, y: 300, width: 912, size: 90, leading: 1.18 },
+    page: { text: "Please do come to dinner. We will not be late, and there is always more bread than we can eat. Bring nobody you dislike, bring wine, or the dog, he knows us. Sit where you like, stay until the candles go. It is only soup.", x: 84, y: 340, width: 912, size: 90, leading: 1.18 },
     last: { text: "Seven o’clock.\nBring wine.", x: 84, y: 860, width: 912, size: 150, leading: 1.1, hidden: true },
   },
   reads: {
