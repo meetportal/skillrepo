@@ -1,8 +1,8 @@
-"""Sound for motion-ink-line: small tuned sounds, a tonal bed and the mix, all made here.
+"""Sound for motion-lit-edge: small tuned sounds, a tonal bed and the mix, all made here.
 
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<id>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
 
-film.json holds "frames", "pen": [[speed px a frame on screen, pressure 0 to 1, x 0 to 1], ...] a frame (written by tools/ink_check.ts; the pen on paper is made from it), "scratch" (its level), "bed": [{"from", "to", "chord": ["D2","A2","E3"], "db", "bright"}] and
+film.json holds "frames", "heads": [[speed px a frame, brightness, x 0 to 1, y 0 to 1], ...] one a frame (written by tools/edge_check.ts; the sound of the running light is made from it), "hum" (its level, false for none), "bed": [{"from", "to", "chord": ["D2","A2","E3"], "db", "bright"}] and
 "sounds": [{"f": frame of contact, "s": name, "db", "note", "len" (frames), "to" (note), "pan"}]
 Names: tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat, dot (the pen is set down), lift (it leaves), swish (a quick stroke), and paper: sheet crease land pat stamp tear ink. Level -20 is a clear event, -30 a detail.
 Every sound starts on its frame; air is centred on it. Master: -14 LUFS, true peak under -1 dB."""
@@ -127,18 +127,21 @@ for c in film["sounds"]:
     st = np.stack([y * np.cos(th), y * np.sin(th)], 1) * 1.2
     dry[i:i + len(y)] += st
     wet[i:i + len(y)] += st * c.get("room", .16)
-pen = film.get("pen")
-if pen and film.get("scratch", -26) is not False:
-    # the nib on paper: grain that follows the speed of the line, brighter when it is quick, silent in the air
-    q = np.asarray(pen, float); at = np.arange(N) / R * FPS; k = np.arange(len(q)) + .5
-    v = np.interp(at, k, np.clip(q[:, 0] / 60, 0, 1.4)); pr = np.interp(at, k, q[:, 1]); pan = np.interp(at, k, np.clip(q[:, 2], 0, 1))
+heads = film.get("heads")
+if heads and film.get("hum", -30) is not False:
+    # the light itself: a breath of air and two soft partials whose strength and brightness follow the speed of the head; silent when it stands
+    q = np.asarray(heads, float); at = np.arange(N) / R * FPS; k = np.arange(len(q)) + .5
+    smooth = lambda z: np.convolve(np.pad(z, 2, "edge"), [.1, .2, .4, .2, .1], "valid")
+    v = np.interp(at, k, smooth(np.clip(q[:, 0] * q[:, 1] / 70, 0, 1.5))); pan = np.interp(at, k, smooth(np.clip(q[:, 2], 0, 1))); high = np.interp(at, k, smooth(1 - q[:, 3]))
     raw = rng.standard_normal(N)
-    low, high = (sosfilt(butter(2, b, "band", fs=R, output="sos"), raw) for b in ((500, 2200), (2400, 7500)))
-    grain = np.interp(np.cumsum(.4 + v * 2.2) / R * 160, np.arange(400000), rng.uniform(.35, 1, 400000))   # fibres pass under the nib
-    y = (low / low.std() * (1 - .55 * np.clip(v, 0, 1)) + .6 * high / high.std() * np.clip(v, 0, 1)) * np.clip(v, 0, 1.2) ** .7 * (.55 + .45 * pr) * grain
-    y = y / (np.sqrt((y[v > .05] ** 2).mean()) + 1e-9 if (v > .05).any() else 1) * 10 ** ((film.get("scratch", -26) - 6) / 20)
-    th = (.3 + .4 * pan) * np.pi / 2
-    st = np.stack([y * np.cos(th), y * np.sin(th)], 1); dry[:N] += st; wet[:N] += .1 * st
+    lo, hi = (sosfilt(butter(2, c, "band", fs=R, output="sos"), raw) for c in ((350, 1100), (1600, 5200)))
+    root = hz(film["bed"][0]["chord"][0]) * 2 if film.get("bed") else hz("A3")
+    while root < 200: root *= 2
+    tone = sum(g * np.sin(2 * np.pi * root * m * np.arange(N) / R + m) for m, g in ((1, 1), (1.5, .45), (2, .3)))
+    y = (lo / lo.std() * .7 + hi / hi.std() * .32 * np.clip(v, 0, 1) * (.4 + .6 * high) + .55 * tone) * np.clip(v, 0, 1.2) ** .8
+    y = y / (np.sqrt((y[v > .05] ** 2).mean()) + 1e-9 if (v > .05).any() else 1) * 10 ** ((film.get("hum", -30) - 6) / 20)
+    th = (.25 + .5 * pan) * np.pi / 2
+    st = np.stack([y * np.cos(th), y * np.sin(th)], 1); dry[:N] += st; wet[:N] += .25 * st
 for b in film.get("bed", []):
     i, j = int(b["from"] / FPS * R), min(int(b["to"] / FPS * R), len(bed))
     x = np.arange(j - i) / R
