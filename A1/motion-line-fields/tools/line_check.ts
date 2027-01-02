@@ -45,6 +45,7 @@ if (bad.length) stop();
 
 // 2. frame by frame: thickness, speed, bands
 const area = (q: FieldAt) => { const [x, y, w, h] = q.box, a = Math.max(0, Math.min(FW, x + w) - Math.max(0, x)) * Math.max(0, Math.min(FH, y + h) - Math.max(0, y)); return (q.disc ? Math.min(a, Math.PI * q.disc[2] ** 2) : a) / (FW * FH); };
+const shared = (a: FieldAt, b: FieldAt) => { const w = Math.min(FW, a.box[0] + a.box[2], b.box[0] + b.box[2]) - Math.max(0, a.box[0], b.box[0]), h = Math.min(FH, a.box[1] + a.box[3], b.box[1] + b.box[3]) - Math.max(0, a.box[1], b.box[1]); return Math.min(area(a), area(b), (Math.max(0, w) * Math.max(0, h)) / (FW * FH)); };
 const thin = new Map<string, number>(), quick = new Map<string, { f: number; v: number; n: number }>(), pulse = new Map<string, { f: number; v: number; n: number }>();
 const phase = (q: FieldAt, x: number, y: number) => { const t = (q.angle * Math.PI) / 180; return (-(x - q.x) * Math.sin(t) + (y - q.y) * Math.cos(t) - q.slide) / q.pitch; };
 const spots: [number, number][] = [[200, 300], [880, 300], [540, 960], [200, 1600], [880, 1600]];
@@ -62,7 +63,7 @@ for (let f = 0; f < N; f++) {
     if (v > 0.25) { const s = quick.get(q.id) ?? { f, v: 0, n: 0 }; s.n++; if (v > s.v) { s.v = v; s.f = f; } quick.set(q.id, s); }
   }
   for (const [i, a] of now.entries()) for (const b of now.slice(i + 1)) {
-    const oa = was.find((p) => p.id === a.id), ob = was.find((p) => p.id === b.id); if (!oa || !ob || Math.min(area(a), area(b)) < 0.15 || a.line < 1 || b.line < 1) continue;
+    const oa = was.find((p) => p.id === a.id), ob = was.find((p) => p.id === b.id); if (!oa || !ob || shared(a, b) < 0.15 || a.line < 1 || b.line < 1) continue;
     // the broad picture turns from light to dark once for every step of the difference of the two phases
     const v = Math.max(...spots.map(([x, y]) => Math.abs(phase(a, x, y) - phase(b, x, y) - phase(oa, x, y) + phase(ob, x, y)))), id = `${a.id} over ${b.id}`;
     if (v > 0.1) { const s = pulse.get(id) ?? { f, v: 0, n: 0 }; s.n++; if (v > s.v) { s.v = v; s.f = f; } pulse.set(id, s); }

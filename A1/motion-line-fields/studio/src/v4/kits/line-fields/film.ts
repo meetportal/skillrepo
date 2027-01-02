@@ -50,7 +50,7 @@ export type Look = { ground: string; inks: Record<string, string>; /** ink of th
 export type Film = {
   id: string; frames: number; look: Look; fields: Field[]; says?: Say[]; blocks?: Block[]; grounds?: { at: number; ink: string }[];
   /** frame of the last information */ rest_from: number;
-  bed?: unknown[]; sounds?: { f: number; s: string; note?: string; db?: number; len?: number; to?: string; pan?: number }[]; fx_db?: number; bed_db?: number;
+  bed?: unknown[]; sounds?: { f: number; s: string; note?: string; db?: number; len?: number; to?: string; pan?: number; /** beat */ hz?: number; hz2?: number; /** comb */ n?: number; back?: boolean }[]; fx_db?: number; bed_db?: number;
 };
 
 export const inkOf = (film: Film, name: string) => {
