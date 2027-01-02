@@ -22,7 +22,7 @@ export const film: Film = {
       id: "one", x: 540, y: 785, show: [0, 294],
       circles: [{ id: "void", tone: "ground", share: 0 }, { id: "cold", tone: "cobalt", share: 0.5 }, { id: "client", tone: "cobalt", share: 2.2 }, { id: "bill", tone: "cobalt", share: 1 }],
       keys: [
-        { at: 0, len: 24, shares: { cold: 1, client: 1, bill: 1 } },
+        { at: 0, len: 24, shares: { cold: 1, client: 0.9, bill: 1.28 } },
         { at: T.push - 4, len: 24, curve: "greedy", give: { cold: 0.95 } },
         { at: 102, len: 36, curve: "try", give: { bill: 0.2 }, from: ["cold"] },
         { at: T.filter, len: 18, give: { void: 0.38 } },
@@ -63,7 +63,8 @@ export const film: Film = {
   words: [
     { in: "one.cold", say: "Cold\nemail", at: -20, out: T.push + 6, outLen: 6 },
     { in: "one.client", say: "Clients", at: -20 },
-    { in: "one.bill", say: "Invoices", at: -20 },
+    { in: "one.bill", say: "Invoices", at: -20, out: 90, fill: 0.68 },
+    { in: "one.bill", say: "Invoices", at: 103, how: "cut", fill: 0.84, set: true },
     { in: "one.cold", say: "All in.", at: T.all, out: T.filter + 24 },
     { in: "one.void", say: "The\nfilter", at: T.filter + 2, out: T.you - 3, outLen: 6, min: 200 },
     { in: "one.void", say: "You\nlose.", at: T.you + 2, out: T.even - 8, outLen: 7 },
