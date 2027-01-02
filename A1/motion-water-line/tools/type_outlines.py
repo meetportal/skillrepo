@@ -1,6 +1,6 @@
 """Turn a variable font into outlines a film can bend, thin, squeeze and measure exactly.
 
-.venv/bin/python tools/type_outlines.py studio/public/fonts/list-Hanken.woff2 --wght 300 800 --out studio/src/v4/kits/plain-list/hanken.json
+.venv/bin/python tools/type_outlines.py studio/public/fonts/water-anek.woff2 --wght 400 800 --wdth 75 125 --out studio/src/v4/kits/water-line/anek.json
 
 Writes, for ASCII, western European letters, quotes, dashes and dotless i and j, the outline at each corner of the chosen axes (all corners share the same points,
 so the kit blends between them), the advance widths and the kerning pairs. Italics are a second call with the italic file."""

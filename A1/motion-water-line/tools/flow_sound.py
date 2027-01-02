@@ -1,10 +1,10 @@
-"""Sound for motion-plain-list: small tuned sounds, a tonal bed and the mix, all made here.
+"""Sound for motion-water-line: small tuned sounds, a tonal bed and the mix, all made here.
 
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<id>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
 
 film.json holds "frames", "bed": [{"from", "to", "chord": ["D2","A2","E3"], "db", "bright"}] and
 "sounds": [{"f": frame of contact, "s": name, "db", "note", "len" (frames), "to" (note), "pan"}]
-Names: tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat, trace (a tone whose pitch is the data of a line: list_check writes it), and stamp land. Level -20 is a clear event, -30 a detail.
+Names: tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat, stamp land, and water: pour flood drain (tide.ts writes them from the flow) drip plop. Level -20 is a clear event, -30 a detail.
 Every sound starts on its frame; air is centred on it. Master: -14 LUFS, true peak under -1 dB."""
 import argparse
 import json
@@ -92,14 +92,28 @@ def make(c):
         x = t(.3); y = np.sin(2 * np.pi * (f * x + f * .5 * (1 - np.exp(-x * 40)) / 40)) * np.exp(-x * 17) + .2 * norm(noise(.3, 700, 4000)) * np.exp(-x * 120)
     elif s == "hat":
         x = t(.55); y = noise(.55, 5200, 15000) * np.exp(-x * 11) + .35 * sum(np.sin(2 * np.pi * q * x) for q in (5230, 6890, 8420, 9770)) / 4 * np.exp(-x * 14)
-    elif s == "trace":   # the line can be heard: its value is the pitch
-        if "pitch" not in c:
-            raise SystemExit("trace has no pitch: run tools/list_check.ts first")
-        m = len(c["pitch"]); x = np.linspace(0, m - 1, int((m - 1) / FPS * R))
-        ph = 2 * np.pi * np.cumsum(440 * 2 ** ((np.interp(x, np.arange(m), c["pitch"]) - 69) / 12)) / R
-        y = np.sin(ph) + .28 * np.sin(2 * ph) + .1 * np.sin(3 * ph)
-        y = y * (.9 + .1 * np.sin(2 * np.pi * 4.6 * x / FPS)) + .05 * norm(noise(len(x) / R + .01, 2500, 8000))[:len(x)]
-        y = edge(y, min(.12, len(x) / R / 3), min(.16, len(x) / R / 3))
+    elif s in ("pour", "flood", "drain"):   # running water: hundreds of small bubbles, their pitch is the air left over the level, their number the flow
+        if "pitch" not in c or "amp" not in c:
+            raise SystemExit(f"{s} needs pitch and amp, a number for every frame: tools/tide.ts makes them from the water")
+        m, r2 = len(c["pitch"]), np.random.default_rng(int(c["f"]) + 5)
+        L = int(m / FPS * R); y = np.zeros(L + R); big = {"pour": 1.0, "flood": 1.9, "drain": 1.5}[s]
+        k = np.arange(m) / FPS * R
+        amp, pit = np.interp(np.arange(L), k, c["amp"]), np.interp(np.arange(L), k, c["pitch"])
+        for _ in range(int(m / FPS * (95 if s == "pour" else 70))):
+            i = int(r2.uniform(0, L)); q = amp[i]
+            if r2.uniform() > q:
+                continue
+            f0 = 440 * 2 ** ((pit[i] + r2.choice([0, 0, 7, 12, 12, 19, 24]) + r2.normal(0, .5) - 69) / 12); d = r2.uniform(.02, .055) * big
+            x = t(d * 4); y[i:i + len(x)] += np.sin(2 * np.pi * (f0 * x + f0 * .9 * x * x)) * np.exp(-x / d) * np.minimum(1, x * 700) * r2.uniform(.15, 1) * q
+        body = noise((L + 10) / R, 180 if s != "pour" else 420, 1100 if s != "pour" else 3200)[:L] * amp ** 1.5
+        y[:L] += norm(body) * np.abs(y).max() * (.38 if s == "flood" else .22)
+        y = y[:L + R // 5]; y = edge(y, .01, .15)
+        y = np.tanh(norm(y) * 2.2)
+    elif s == "drip":   # one drop: the small hollow it makes closes with a rising tone
+        x = t(.28); y = np.sin(2 * np.pi * (f * 2 * x + f * 5.5 * x * x)) * np.exp(-x * 24) * np.minimum(1, x * 260) + .25 * np.sin(2 * np.pi * f * 4 * x) * np.exp(-x * 90)
+    elif s == "plop":   # a word goes in
+        x = t(.6); y = np.sin(2 * np.pi * (f * x + f * .8 * (1 - np.exp(-x * 26)) / 26)) * np.exp(-x * 13) + .22 * norm(noise(.6, 200, 1500)) * np.exp(-x * 24) * np.minimum(1, x * 90)
+        k = int(.11 * R); z = t(.6 - .11); y[k:k + len(z)] += .5 * np.sin(2 * np.pi * (f * 2 * z + f * 3.2 * z * z)) * np.exp(-z * 19) * np.minimum(1, z * 120)
     elif s in ("land", "pat"):   # something light lies down; pat has more hand in it
         x = t(.25); y = norm(noise(.25, 180, 1700)) * np.exp(-x * (42 if s == "pat" else 60)) + (.9 if s == "pat" else .5) * np.sin(2 * np.pi * (f / 2 * x + 5 * (1 - np.exp(-x * 60)) / 60)) * np.exp(-x * 26)
     elif s == "stamp":   # wood on a table
