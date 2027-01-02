@@ -43,7 +43,7 @@ try {
     const goals = [L, ...(L.moves ?? [])].flatMap((q) => { lay = q.layer ?? lay; return q.on ? [{ on: q.on, at: q.at, layer: lay }] : []; });
     goals.forEach((g, i) => {
       const until = Math.min(goals[i + 1]?.at ?? film.frames, L.out ?? film.frames, film.frames), name = g.on.replace(/[#@][\d,-]+$/, "").replace(/^[^/]+\/(?=.)/, "");
-      let a = -1, b = -1, at: number[] = [], size = 0; let cut = "";
+      let a = -1, b = -1, A = -1, B = -1, at: number[] = [], size = 0, cut = "";
       for (let f = Math.max(0, g.at); f < until + 24 && f < film.frames; f++) {
         const l = lensAt(film, L.id, f), before = lensAt(film, L.id, f - 1); if (!l) break;
         const page = g.layer; if (l.layer !== page || l.next) continue;
@@ -51,8 +51,9 @@ try {
         const whole = w.every(([x, y]) => inFlat(x, y, l, band(l) * 0.2));
         const c = before ? [(q.x - l.px) * z * l.m - (q.x - before.px) * z * before.m, (q.y - l.py) * z * l.m - (q.y - before.py) * z * before.m] : [0, 0], speed = Math.hypot(c[0]! + (before ? l.sx - before.sx : 0), c[1]! + (before ? l.sy - before.sy : 0));
         if (whole && speed < 14) { if (a < 0) a = f; b = f + 1; if (l.m * q.size * z >= size) { size = l.m * q.size * z; at = [l.sx + w[0]![0] * l.m, l.sy + w[0]![1] * l.m, l.sx + w[3]![0] * l.m, l.sy + w[3]![1] * l.m]; } if (grid) cut = "grid"; }
-        else if (a >= 0) break;
+        else if (a >= 0) { if (b - a > B - A) { A = a; B = b; } a = -1; }
       }
+      if (a >= 0 && b - a > B - A) { A = a; B = b; } a = A; b = B; // the longest look counts
       if (L.moves?.some((m) => m.how === "read" && ((m.on === g.on && m.at === g.at) || (g.at <= m.at && m.at - g.at < 9)))) return void note.push(`lens ${L.id} reads along "${name}" from ${g.at}: judge the pace on a sheet`);
       if (a < 0) return void bad.push(`lens ${L.id}: "${name}" is never whole in the flat middle (sent there at ${g.at}, next order at ${until}). Use strength: "fit", a wider lens, or more time`);
       if (cut !== "grid") texts.push({ say: name, in: a, out: b, box: round(at), size: Math.round(size), lens: L.id });
@@ -88,7 +89,7 @@ for (const t of texts) {
 for (const f of [0, 1]) if (!film.lenses.some((L) => lensAt(film, L.id, f)) && f === 0) note.push("no lens in the first picture");
 for (const s of film.sounds ?? []) if (typeof s.f !== "number" || typeof s.s !== "string") bad.push(`a sound needs f (frame) and s (name): ${JSON.stringify(s)}`);
 const grounds: [string, number][] = [[papersAt(film, 0).paper, 0]];
-for (const g of [...(film.ground ?? []).map((q) => q.at), ...(film.camera ?? []).filter((c) => c.through).map((c) => c.at)].sort((a, b) => a - b)) if (g > 0) grounds.push([papersAt(film, Math.min(film.frames - 1, g + 12)).paper, g]);
+for (const g of [...(film.ground ?? []).map((q) => q.at), ...(film.camera ?? []).filter((c) => c.through).map((c) => c.at)].sort((a, b) => a - b)) if (g > 0 && g - grounds[grounds.length - 1]![1] > 0) grounds.push([papersAt(film, Math.min(film.frames - 1, g + 12)).paper, g]);
 const dir = path.resolve(import.meta.dir, "../reels", film.id); mkdirSync(dir, { recursive: true });
 const spoken = new Set(film.spoken as string[] | undefined);
 writeFileSync(path.join(dir, "film.json"), JSON.stringify({ frames: film.frames, rest_from: film.rest_from, grounds, texts: texts.map((t) => (spoken.has(t.say) ? { ...t, last: t.out - 9 } : t)), bed: film.bed ?? [], sounds: film.sounds ?? [], ...(film.fx_db !== undefined ? { fx_db: film.fx_db } : {}), ...(film.bed_db !== undefined ? { bed_db: film.bed_db } : {}), scratch: film.slide ?? -30, pen }, null, 0));

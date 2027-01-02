@@ -43,7 +43,7 @@ const Q = [
 ];
 const Y0 = 62, LEAD = 50, y = (n: number) => Y0 + n * LEAD;
 // frames: word starts taken from the waveform
-const T = { spam: 75, none: 104, same: 154, hop: 186, line: 216, setup: 240, one: 284, all: 318, apart: 370, three: 396, slow: 442, safe: 488, clear: 526, reply: 546, name: 598, grow: 614, brand: 634, free: 672, at: 700, print: 738, look: 804 };
+const T = { spam: 75, none: 104, same: 154, hop: 186, line: 216, setup: 240, one: 284, all: 318, apart: 370, three: 396, slow: 442, safe: 488, clear: 526, reply: 546, name: 597, grow: 614, brand: 634, free: 672, at: 700, addr: 690, print: 740, look: 804 };
 const Z = 7.6; // what the lens enlarges before it is the frame
 const bx = 250, by = 1010, u = (px: number) => px / Z; // the brand stands on the same sheet, so small that nobody saw it
 export const film: Film = {
@@ -59,10 +59,10 @@ export const film: Film = {
         dim: [{ at: T.line + 8, len: 20, to: 0.5, but: "domain*", only: "page" }],
         out: { at: T.clear, step: 0.6, order: "down" } },
       { id: "r", rows: ["Yes, tell me more."], x: bx, y: by, size: 27, in: { at: T.clear + 12 }, out: { at: T.brand } },
-      { id: "m", rows: ["Mailinfra"], x: bx, y: by + 150, size: 27, in: { at: T.clear + 12 }, wght: 560, track: -0.01 },
-      { id: "sets", rows: ["sets it up for you."], x: bx + u(6), y: by + 150 + u(130), size: u(92), in: { at: T.brand + 4 } },
-      { id: "free", rows: ["Start free at", "mailinfra.co"], x: bx + u(6), y: by + 150 + u(350), size: u(92), lead: u(112), in: { at: T.free - 3, step: 28 } },
-      { id: "print", rows: ["Only pay when it works."], x: bx + u(6), y: by + 150 + u(640), size: u(27), in: { at: T.brand } },
+      { id: "m", rows: ["Mailinfra"], x: bx, y: by + 215, size: 27, in: { at: T.clear + 12 }, wght: 560, track: -0.01 },
+      { id: "sets", rows: ["sets it up for you."], x: bx + u(6), y: by + 215 + u(130), size: u(92), in: { at: T.brand + 4 } },
+      { id: "free", rows: ["Start free at", "mailinfra.co"], x: bx + u(6), y: by + 215 + u(350), size: u(92), lead: u(112), in: { at: T.free - 3, step: 28 } },
+      { id: "print", rows: ["Only pay when it works."], x: bx + u(6), y: by + 215 + u(705), size: u(27), in: { at: T.brand } },
     ],
   },
   lenses: [
@@ -70,7 +70,7 @@ export const film: Film = {
       { at: 2, len: 58, on: `emails@300,${y(11)}`, how: "read" },
       { at: T.spam - 6, len: 24, on: "spam", size: 720, form: "round", how: "over" },
       { at: T.none, len: 20, on: "no replies", size: [960, 360], form: "long", how: "over", bow: 0.12 },
-      { at: T.same - 8, len: 22, on: `domain@600,${y(25)}`, size: 620, form: "round", how: "over" },
+      { at: T.same - 8, len: 22, on: `domain@340,${y(21)}`, size: 620, form: "round", how: "over" },
       { at: T.hop, len: 20, on: `domain@400,${y(13)}`, how: "over" },
       { at: T.line, len: 30, size: [620, 1040], form: "long", strength: 4.2, on: `domain*@540,${y(15)}` },
       { at: T.one, len: 20, on: "one domain", size: [1000, 380] },
@@ -82,21 +82,22 @@ export const film: Film = {
       { at: T.safe, len: 20, on: "safe limits", size: [1000, 420], how: "over" },
       { at: T.safe + 20, len: 12, size: [900, 210], flat: 0.8, strength: "fit" },
       { at: T.reply - 10, len: 26, on: "Yes, tell me more.", size: [1000, 360], flat: 0.74, how: "over", bow: -0.15 },
-      { at: T.name, len: 14, on: "m/Mailinfra", size: [1000, 360], strength: Z },
+      { at: T.name, len: 16, on: "m/Mailinfra", size: [1000, 360], strength: Z },
       { at: T.grow, len: 20, size: "frame", strength: Z },
     ] },
     { id: "b", at: T.three, from: "a", out: T.slow + 2, moves: [{ at: T.three, len: 26, on: `domain*@150,${y(9)}`, size: 430, form: "round" }, { at: T.slow - 8, len: 10, size: 1, how: "fall" }] },
     { id: "c", at: T.three, from: "a", out: T.slow + 2, moves: [{ at: T.three, len: 26, on: `domain*@520,${y(23)}`, size: 430, form: "round" }, { at: T.slow - 8, len: 10, size: 1, how: "fall" }] },
-    { id: "p", at: T.print, x: bx + u(1500), y: by + 150 + u(1100), size: [960, 300], form: "long", strength: 3, moves: [
-      { at: T.print, len: 24, on: "print/Only pay when it works.", how: "over" },
+    { id: "p", at: T.addr, x: bx + u(1420), y: by + 215 + u(700), size: [980, 320], form: "long", strength: 1.2, moves: [
+      { at: T.addr, len: 20, on: "free/mailinfra.co", how: "over" },
+      { at: T.print, len: 20, on: "print/Only pay when it works.", how: "over" },
       { at: T.look, len: 10, dx: u(96) }, { at: T.look + 13, len: 14, on: "print/Only pay when it works." },
     ] },
   ],
   words: [{ on: "domain*", all: true, ink: "accent", at: T.setup, len: 6 }, { on: "free/mailinfra.co", ink: "accent" }],
-  camera: [{ at: T.brand, through: "a" }, { at: T.brand, len: 30, v: [bx + u(540 - 84), by + 150 + u(960 - 540), Z] }],
-  ground: [{ at: T.brand + 6, paper: "#F3F6F8", glass: "#FFFFFF" }],
+  camera: [{ at: T.brand, through: "a" }, { at: T.brand, len: 30, v: [bx + u(540 - 84), by + 215 + u(960 - 540), Z] }],
+  ground: [{ at: T.brand, paper: "#F3F6F8", glass: "#FFFFFF" }],
   rest_from: 762,
-  spoken: ["spam", "domain", "separate", "one domain", "everything", "no replies", "safe limits", "Mailinfra", "slow warm-up", "Only pay when it works."],
+  spoken: ["spam", "domain", "separate", "one domain", "everything", "no replies", "safe limits", "Mailinfra", "mailinfra.co", "slow warm-up", "Only pay when it works."],
   bed: [
     { from: 0, to: 226, chord: ["B2", "F#3", "D4"], db: -38, fade: 24, fall: 8 },
     { from: 232, to: 524, chord: ["G2", "D3", "B3"], db: -37, fade: 20, fall: 10 },
@@ -114,7 +115,7 @@ export const film: Film = {
     { f: 452, s: "stretch", note: "D4", to: "A4", len: 40, db: -35 }, { f: 502, s: "find", note: "F#5", db: -28 }, { f: 519, s: "click", db: -25 },
     { f: 526, s: "sheet", len: 24, db: -31 },
     { f: 558, s: "find", note: "A5", db: -23 }, { f: 608, s: "find", note: "D5", db: -26 }, { f: 612, s: "air", len: 26, db: -32 }, { f: 634, s: "deep", note: "D2", db: -24 },
-    { f: 638, s: "tick", note: "D4", db: -32 }, { f: 669, s: "tick", note: "F#4", db: -31 }, { f: 697, s: "tick", note: "A4", db: -30 },
+    { f: 638, s: "tick", note: "D4", db: -32 }, { f: 669, s: "tick", note: "F#4", db: -31 }, { f: 704, s: "find", note: "F#4", db: -27 },
     { f: 758, s: "find", note: "A4", db: -26 }, { f: 832, s: "set", note: "D4", db: -24 },
   ],
 };
