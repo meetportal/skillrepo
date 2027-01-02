@@ -1,0 +1,8 @@
+{"voice": "Brian", "tempo": 1.05,
+ "frames": [1, 38, 66, 94, 132, 254, 310, 352, 398, 474, 524, 580, 630, 684, 763],
+ "lines": [
+ ["111-english-vital-signs", 1.67, 2.78, 0], ["111-english-vital-signs", 3.22, 3.84, 0], ["111-english-vital-signs", 4.10, 4.96, 0], ["111-english-vital-signs", 5.30, 6.1, 0],
+ ["111-english-vital-signs", 6.88, 8.80, 0], ["111-english-vital-signs", 13.10, 14.80, 0], ["111-english-vital-signs", 15.0, 16.1, 0],
+ ["111-english-vital-signs", 19.29, 20.56, 0], ["111-english-vital-signs", 20.96, 23.44, 0], ["111-english-vital-signs", 23.84, 25.14, 0],
+ ["111-english-vital-signs", 27.29, 27.96, 0], ["111-english-vital-signs", 29.29, 30.66, 0], ["111-english-vital-signs", 31.10, 32.54, 0],
+ ["111-english-vital-signs", 35.13, 37.76, 0], ["87-english-receipt-printer", 34.92, 37.2, 0]]}

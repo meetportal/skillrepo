@@ -37,7 +37,7 @@ export type Word = {
   moves?: Move[]; /** signs, counted from 0, that are not drawn: a stop that is an orb */ hide?: number[];
   last?: number; /** runs off the frame on purpose */ loose?: boolean; /** not checked for contrast */ dim?: boolean;
 };
-export type Pile = { on: string; say: string | string[]; /** contact of each line */ at: number[]; size: number; /** make every line this wide; size is then only the limit */ width?: number; wght?: number; track?: number; color?: string; onOrb?: string; /** px between ink of two lines, 0.16 of the size */ gap?: number; /** squash each line adds, 0.06 */ press?: number; /** px and degrees of disorder, 1 is normal */ mess?: number; /** the first one is lifted off at this frame, the next follow */ off?: number; offEvery?: number; /** px above its place where a line starts to fall */ from?: number; last?: number };
+export type Pile = { on: string; say: string | string[]; /** contact of each line */ at: number[]; size: number; /** make every line this wide; size is then only the limit */ width?: number; wght?: number; track?: number; /** one, or one for every line */ color?: string | string[]; onOrb?: string; /** px between the ink of two lines, 0.13 of the size */ gap?: number; /** squash each line adds, 0.06; one, or one for every line (0: it weighs nothing) */ press?: number | number[]; /** px and degrees of disorder, 1 is normal */ mess?: number; /** the top one is lifted off at this frame, the next follow; or one frame for every line, 9999 for one that stays */ off?: number | number[]; /** from a frame on all lines but one are pale */ hold?: { at: number; line: number; /** what is left of the others, 0.2 */ others?: number; len?: number; /** and at this frame the line itself goes pale too */ out?: number; /** from here all are as before */ back?: number }; offEvery?: number; /** px above its place where a line starts to fall */ from?: number; last?: number };
 export type Sound = { f: number; s: string; db?: number; note?: string; to?: string; len?: number; pan?: number; room?: number };
 export type Bed = { from: number; to: number; chord: string[]; db?: number; bright?: number; fade?: number; fall?: number };
 export type Film = {
@@ -65,7 +65,7 @@ const beatList = (p: Pulse) => {
   beats.set(p, b); return b;
 };
 /** Frames of the beats of an orb, for cuts and sounds. */
-export const beatsOf = (film: Film | Orb, name?: string) => ("orbs" in film ? orbOf(film, name!) : film).pulse?.filter((p) => p.kind !== "voice").flatMap(beatList) ?? [];
+export const beatsOf = (film: Film | Orb, name?: string) => ("orbs" in film ? orbOf(film, name!) : film).pulse?.filter((p) => p.kind !== "voice").flatMap(beatList).sort((a, b) => a - b) ?? [];
 /** The sound of the beats of an orb: two low strokes each. Spread it into `sounds`. */
 export const beatSounds = (o: Orb, db = -24, note = "D2"): Sound[] => (o.pulse ?? []).filter((p) => p.kind !== "voice" && p.kind !== "breath").flatMap((p) => beatList(p).flatMap((f) => [{ f, s: "heart", note, db }, ...(p.kind === "beat" ? [] : [{ f: f + 7, s: "heart", note, db: db - 5 }])]));
 const stroke = (t: number) => (t < 0 ? 0 : t < 3 ? Math.sin(((t + 1) / 4) * (Math.PI / 2)) : Math.exp(-(t - 3) / 6.5));
@@ -82,12 +82,13 @@ const swellAt = (o: Orb, f: number) => {
   }
   return s;
 };
+const nth = (v: number | number[] | undefined, i: number, or: number) => (Array.isArray(v) ? (v[Math.min(i, v.length - 1)] ?? or) : (v ?? or));
 const pressAt = (film: Film, o: Orb, f: number) => {
   let q = 0;
-  for (const p of film.piles ?? []) if (p.on === o.name) p.at.forEach((at, i) => { q += (p.press ?? 0.06) * sag(f, at, 16); const off = offAt(p, i); if (off !== undefined) q -= (p.press ?? 0.06) * sag(f, off, 30); });
+  for (const p of film.piles ?? []) if (p.on === o.name) p.at.forEach((at, i) => { const k = nth(p.press, i, 0.06); q += k * sag(f, at, 16); const off = offAt(p, i); if (off !== undefined) q -= k * sag(f, off, 30); });
   return q;
 };
-const offAt = (p: Pile, i: number) => (p.off === undefined ? undefined : p.off + (p.at.length - 1 - i) * (p.offEvery ?? 2));
+const offAt = (p: Pile, i: number) => (p.off === undefined ? undefined : Array.isArray(p.off) ? p.off[i] : p.off + (p.at.length - 1 - i) * (p.offEvery ?? 2));
 export type OrbState = State & { orb: Orb; /** half axes in px */ a: number; b: number; /** 2 round, more: flat on top */ n: number; turn: number; swell: number; /** in front of (1) or behind (-1) what it goes round */ side: number; f: number };
 /** Everything about one orb at one frame. */
 export const orbAt = (film: Film, name: string, f: number): OrbState => {
@@ -235,12 +236,13 @@ export const showPile = (film: Film, p: Pile, f: number): { say: string; n: numb
   p.at.forEach((at, i) => {
     const say = Array.isArray(p.say) ? p.say[i % p.say.length]! : p.say; let size = p.size;
     if (p.width) { const l = layout(say, styleOf(film, { size, wght: p.wght, track: p.track })); size = Math.min(p.size, (size * p.width) / (l.x1 - l.x0)); }
-    const gap = p.gap ?? 0.13 * size, off = offAt(p, i), word: Word = { say, in: at, out: film.frames + 1, x: 0, y: 0, size, wght: p.wght, track: p.track, color: p.color, onOrb: p.onOrb }, ls = place(film, word), box = boxOf(ls), h = box[3] - box[1];
+    const gap = p.gap ?? 0.13 * size, off = offAt(p, i), word: Word = { say, in: at, out: film.frames + 1, x: 0, y: 0, size, wght: p.wght, track: p.track, color: Array.isArray(p.color) ? p.color[i % p.color.length] : p.color, onOrb: p.onOrb }, ls = place(film, word), box = boxOf(ls), h = box[3] - box[1];
     if (f < at - 9) return;
     const t = lin(f, at - 9, at), fall = -(1 - t * t) * (p.from ?? 900), up = off === undefined ? 0 : lin(f, off, off + 13), rise = -(up ** 2) * 1900, x = s.x + (chance(i, 3) - 0.5) * 44 * mess, rot = (chance(i, 8) - 0.5) * 0.045 * mess * t;
     // while it falls it aims at where the top of the pile will be; lines below may still be sinking
     const y = top - gap - box[3] + fall + rise;
-    out.push({ say, n: i, word, ls: up >= 1 ? [] : ls.map((l) => ({ l, v: clamp(t * 4), blur: 0, dx: x, dy: y, s: 1, ox: 0, oy: box[3], rot })) });
+    const h0 = p.hold, dimmed = !h0 ? 1 : i === h0.line ? (h0.out === undefined ? 1 : mix(1, h0.others ?? 0.2, lin(f, h0.out, h0.out + (h0.len ?? 12)))) : mix(1, h0.others ?? 0.2, lin(f, h0.at, h0.at + (h0.len ?? 12))), pale = h0?.back === undefined ? dimmed : mix(dimmed, 1, lin(f, h0.back, h0.back + (h0.len ?? 12)));
+    out.push({ say, n: i, word, ls: up >= 1 ? [] : ls.map((l) => ({ l, v: clamp(t * 4) * pale, blur: 0, dx: x, dy: y, s: 1, ox: 0, oy: box[3], rot })) });
     if (off === undefined || f < off) top -= gap + h; else top -= (gap + h) * (1 - up);
   });
   return out;
@@ -274,7 +276,7 @@ const KEYS = {
   orb: ["name", "colors", "ash", "group", "stick", "in", "out", "foot", "keys", "pulse", "hops", "orbit", "turn"], key: ["at", "len", "curve", "mood", ...Object.keys(START)],
   pulse: ["from", "to", "every", "kind", "amount", "loose", "skip", "level"], ring: ["of", "at", "n", "every", "len", "reach", "width", "amount", "color", "inward"], ground: ["at", "color", "type", "how", "of", "len", "soft"],
   word: ["say", "in", "out", "x", "y", "size", "wght", "track", "pairs", "align", "lead", "level", "color", "onOrb", "behind", "as", "how", "go", "step", "orb", "ride", "round", "moves", "hide", "last", "loose", "dim"],
-  pile: ["on", "say", "at", "size", "width", "wght", "track", "color", "onOrb", "gap", "press", "mess", "off", "offEvery", "from", "last"], move: ["at", "len", "curve", "dx", "dy", "s"],
+  pile: ["on", "say", "at", "size", "width", "wght", "track", "color", "onOrb", "gap", "press", "mess", "off", "offEvery", "hold", "from", "last"], move: ["at", "len", "curve", "dx", "dy", "s"],
 };
 const VALUES: Record<string, string[]> = { curve: ["hand", "soft", "glide", "even", "fall", "sag", "cut"], mood: Object.keys(MOODS), kind: ["heart", "beat", "breath", "voice"], "ground.how": ["fade", "ring", "cut"], "word.how": ["focus", "rise", "out", "cut", "land"], go: ["fade", "in", "drop", "lift", "cut"], as: ["plain", "lit"], align: ["l", "c", "r"] };
 const RANGE: Record<string, [number, number]> = { edge: [0, 1], flow: [-2, 2], tension: [0, 1], power: [0, 1.4], dull: [0, 1], squash: [-0.5, 0.8], veil: [0, 1], throw: [0, 3], r: [1, 4000], amount: [0, 1], loose: [0, 1], s: [0.01, 20], size: [10, 1600] };
@@ -286,7 +288,7 @@ export const faultsOf = (film: Film): string[] => {
     const list = VALUES[`${kind}.${k}`] ?? VALUES[k]; if (list && typeof v === "string" && !list.includes(v)) bad.push(`${where}: ${k} "${v}" does not exist; possible: ${list.join(" ")}`);
     if (typeof v === "number" && (!Number.isFinite(v) || (RANGE[k] && (v < RANGE[k]![0] || v > RANGE[k]![1])))) bad.push(`${where}: ${k} ${v} is out of range${RANGE[k] ? ` (${RANGE[k]!.join(" to ")})` : ""}`);
     if (["of", "on", "orb", "ride"].includes(k) && typeof v === "string" && !orbs.includes(v)) bad.push(`${where}: ${k} "${v}": there is no such orb; there are ${orbs.join(", ")}`);
-    if ((k === "color" || k === "type" || k === "onOrb" || k === "ash") && !/^#[0-9a-fA-F]{6}$/.test(v as string)) bad.push(`${where}: ${k} "${v}" must be written #RRGGBB`);
+    if (Array.isArray(v) && k === "color" ? v.some((c) => !/^#[0-9a-fA-F]{6}$/.test(c)) : (k === "color" || k === "type" || k === "onOrb" || k === "ash") && !/^#[0-9a-fA-F]{6}$/.test(v as string)) bad.push(`${where}: ${k} "${v}" must be written #RRGGBB`);
   } };
   const order = (list: { at: number }[] = [], where: string) => list.forEach((k, i) => { if (i && k.at < list[i - 1]!.at) bad.push(`${where}: ${k.at} stands after ${list[i - 1]!.at}; keys must be in order of time`); });
   look("film", film, "film"); order(film.ground, "ground"); film.ground.forEach((g, i) => look("ground", g, `ground ${i}`));

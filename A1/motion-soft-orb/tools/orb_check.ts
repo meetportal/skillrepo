@@ -52,13 +52,18 @@ for (const w of film.words) {
   texts.push({ say: w.say.replaceAll("\n", " ").replaceAll("ı", "i"), in: a, out: w.out >= N ? N : w.out, size: Math.min(size, w.size), box: r, ...(w.last !== undefined ? { last: w.last } : ins.length > 1 ? { last } : {}), ...(w.loose ? { set: true } : {}), good, contrast: +best.toFixed(1) });
 }
 for (const p of film.piles ?? []) {
-  const f = Math.max(p.at[0], Math.min(N - 1, (p.at[1] ?? p.at[0] + 30) - 1)), line = K.showPile(film, p, f)[0], w = line.word, c = read({ ...w, say: w.say }, line.ls, f);
-  if (c < 3) bad.push(`pile "${w.say}" has a contrast of ${c.toFixed(1)}, wanted 3`);
-  texts.push({ say: w.say, in: p.at[0], out: Math.min(N, p.off ?? N), size: Math.round(w.size), box: K.boxOf(line.ls.map(K.shownBox)).map(Math.round), set: true, good: (p.off ?? N) - p.at[0], contrast: +c.toFixed(1) });
+  // every text of a pile counts once, from its first line to its last one being lifted
+  const known = new Set<string>(), offs = p.at.map((_: number, i: number) => (p.off === undefined ? N : Array.isArray(p.off) ? p.off[i] : p.off + (p.at.length - 1 - i) * (p.offEvery ?? 2)));
+  p.at.forEach((at: number, i: number) => {
+    const line = K.showPile(film, p, Math.min(N - 1, at + 2)).find((q: any) => q.n === i); if (!line || known.has(line.say)) return; known.add(line.say);
+    const w = line.word, c = read(w, line.ls, Math.min(N - 1, at + 2)), out = Math.min(N, Math.max(...p.at.map((_: number, k: number) => ((Array.isArray(p.say) ? p.say[k % p.say.length] : p.say) === line.say ? offs[k] : 0))));
+    if (c < 3) bad.push(`pile "${w.say}" has a contrast of ${c.toFixed(1)}, wanted 3`);
+    texts.push({ say: w.say, in: at, out, size: Math.round(w.size), box: K.boxOf(line.ls.map(K.shownBox)).map(Math.round), set: true, good: out - at, contrast: +c.toFixed(1) });
+  });
   p.at.forEach((v: number, i: number) => { if (i && v - p.at[i - 1] < 4) note.push(`pile: lines ${i} and ${i + 1} land ${v - p.at[i - 1]} frames apart; under 4 they are one heap`); });
 }
 texts.sort((a, b) => a.in - b.in);
-film.words.forEach((w: any, i: number) => film.words.slice(i + 1).forEach((v: any) => { if (w.round || v.round) return; const a = boxes.get(w)!, b = boxes.get(v)!; for (let f = 0; f < N; f++) { const p = a[f], q = b[f]; if (p && q && Math.min(p[2]!, q[2]!) - Math.max(p[0]!, q[0]!) > 4 && Math.min(p[3]!, q[3]!) - Math.max(p[1]!, q[1]!) > 4) { bad.push(`${name(w)} and ${name(v)} lie on each other at frame ${f}`); return; } } }));
+film.words.forEach((w: any, i: number) => film.words.slice(i + 1).forEach((v: any) => { if (w.round || v.round) return; const a = boxes.get(w)!, b = boxes.get(v)!; for (let f = 0; f < N; f++) { const p = a[f], q = b[f]; if (p && q && Math.min(p[2]!, q[2]!) - Math.max(p[0]!, q[0]!) > 4 && Math.min(p[3]!, q[3]!) - Math.max(p[1]!, q[1]!) > 4) { const u = K.showWord(film, w, f).filter((g: any) => g.v > 0.5).map(K.shownBox), t = K.showWord(film, v, f).filter((g: any) => g.v > 0.5).map(K.shownBox); if (!u.some((g: any) => t.some((h: any) => Math.min(g.x1, h.x1) - Math.max(g.x0, h.x0) > 3 && Math.min(g.y1, h.y1) - Math.max(g.y0, h.y0) > 3))) continue; bad.push(`${name(w)} and ${name(v)} lie on each other at frame ${f}`); return; } } }));
 // brightness of the whole picture, for strobing
 const grid = Array.from({ length: 84 }, (_, i) => [90 + (i % 7) * 150, 80 + Math.floor(i / 7) * 160]);
 const mean = Array.from({ length: N }, (_, f) => { const s = look(f); return grid.reduce((n, [x, y]) => n + Math.pow(s(x!, y!).lum, 1 / 2.2), 0) / grid.length; });
