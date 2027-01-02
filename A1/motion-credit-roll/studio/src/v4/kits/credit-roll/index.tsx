@@ -24,7 +24,7 @@ export const CreditFilm: FC<{ film: Film; f: number; children?: ReactNode }> = (
             <g filter={blur ? `url(#${id}b)` : undefined}>
               {d.signs.length > 0 && (
                 <g transform={`translate(${d.x} ${d.y}) rotate(${d.rot} ${d.w / 2} 0) scale(${d.s} ${d.s * d.sy})`} fill={d.color}>
-                  {d.signs.map((g, i) => g.d && <path key={i} d={g.d} transform={`translate(${g.x} ${g.y})${g.rot ? ` rotate(${g.rot})` : ""}`} />)}
+                  {d.signs.map((g, i) => g.d && <path key={i} d={g.d} fill={g.fill} transform={`translate(${g.x} ${g.y})${g.rot ? ` rotate(${g.rot})` : ""}`} />)}
                 </g>
               )}
               {d.rules.map(([x, y, w, h, c], i) => <rect key={i} x={x} y={y} width={w} height={h} fill={c} transform={d.rot ? `rotate(${d.rot} ${d.x + d.w / 2} ${d.y})` : undefined} />)}

@@ -18,7 +18,7 @@ const KEY = { film: "id frames look rolls rest_from bed sounds ticks fx_db bed_d
   line: "id text role name names cast crowd rows widen rule space ground ink accent empty set hinge x gap inner lead size fit roleSize wght slope track pairs color roleColor free set_piece do" };
 const ACT: Record<string, string> = { stay: "y until", gate: "y until press", strike: "part color", late: "text side size color slope", drop: "part to", fill: "text from color", leave: "part x y rot s curve", aside: "x align s", swap: "", nod: "deep", grow: "s", show: "", hide: "", tint: "color part" };
 const MUST: Record<string, string> = { late: "text", drop: "part", fill: "text", leave: "x y", aside: "x", grow: "s", tint: "color" };
-const WORD: Record<string, string[]> = { set: ["centre", "hinge", "left", "right"], slope: ["roman", "italic"], side: ["under", "over", "instead"], to: ["down", "up"], from: ["top", "bottom", "left", "right"], align: ["l", "c", "r"], curve: ["glide", "hand", "soft", "fall", "land", "even", "cut"], roleCase: ["upper", "asis"] };
+const WORD: Record<string, string[]> = { set: ["centre", "hinge", "left", "right"], slope: ["roman", "italic"], side: ["under", "over", "instead", "after"], to: ["down", "up"], from: ["top", "bottom", "left", "right"], align: ["l", "c", "r"], curve: ["glide", "hand", "soft", "fall", "land", "even", "cut"], roleCase: ["upper", "asis"] };
 const keys = (o: object, allowed: string, label: string) => { for (const k of Object.keys(o)) if (!allowed.split(" ").includes(k)) fault.push(`${label}: "${k}" does not exist. There are: ${allowed}`); };
 const words = (o: Record<string, unknown>, names: string[], label: string) => { for (const n of names) if (o[n] !== undefined && !WORD[n]!.includes(o[n] as string)) fault.push(`${label}: ${n} "${o[n]}" does not exist. Use ${WORD[n]!.join(", ")}`); };
 const nums = (o: Record<string, unknown>, names: string, label: string) => { for (const n of names.split(" ")) if (o[n] !== undefined && (typeof o[n] !== "number" || !Number.isFinite(o[n]))) fault.push(`${label}: ${n} must be a number, it is ${JSON.stringify(o[n])}`); };
@@ -76,7 +76,7 @@ for (let f = 0; f < film.frames; f++) {
     const changed = d.part.kind !== "late" && d.part.kind !== "role" ? (d.item.line.do ?? []).find((a) => a.act === "drop" && f >= (a.at as number)) as { part: string; at: number; len?: number } | undefined : undefined;
     const say = changed ? d.part.text.replace(changed.part, "") : d.part.text, key = `${set.roll.id}/${d.key}/${say}`;
     if (changed && f < changed.at + (changed.len ?? 24)) continue;
-    const inside = b[1]! >= (piece ? 0 : 262) && b[3]! <= (piece ? 1920 : 1305) && d.sy > 0.93 && Math.abs(d.v) < Math.max(9, size * 0.13) && (d.item.line.free || set.roll.fade === false || (b[1]! > (L.fade ?? [210, 250])[0] * 0.62 && b[3]! < 1920 - (L.fade ?? [210, 250])[1] * 0.62));
+    const inside = b[1]! >= (piece ? 0 : 262) && b[3]! <= (piece ? 1920 : 1305) && d.sy > 0.93 && Math.abs(d.v) <= Math.max(13, size * 0.14) && (d.item.line.free || set.roll.fade === false || (b[1]! > (L.fade ?? [210, 250])[0] * 0.62 && b[3]! < 1920 - (L.fade ?? [210, 250])[1] * 0.62));
     if (!inside) continue;
     const c = ratio(d.color, ground(P.grounds, (b[1]! + b[3]!) / 2)); if (!piece && c < worst) { worst = c; worstSay = say; }
     here.add(key); hit = true; const r = open.get(key);

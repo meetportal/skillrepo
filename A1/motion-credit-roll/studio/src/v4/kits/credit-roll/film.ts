@@ -19,7 +19,7 @@ export type Act =
   | (Base & { act: "stay"; y?: number; until?: number })
   | (Base & { act: "gate"; y?: number; until?: number; press?: number })
   | (Base & { act: "strike"; part?: "name" | "role"; color?: string })
-  | (Base & { act: "late"; text: string; side?: "under" | "over" | "instead"; size?: number; color?: string; slope?: "roman" | "italic" })
+  | (Base & { act: "late"; text: string; side?: "under" | "over" | "instead" | "after"; size?: number; color?: string; slope?: "roman" | "italic" })
   | (Base & { act: "drop"; part: string; to?: "down" | "up" })
   | (Base & { act: "fill"; text: string; from?: "top" | "bottom" | "left" | "right"; color?: string })
   | (Base & { act: "leave"; part?: "name" | "line"; x: number; y: number; rot?: number; s?: number; curve?: Curve })
@@ -121,7 +121,7 @@ const setRoll = (film: Film, roll: Roll): Set => {
         const main = it.parts.filter((p) => p.kind === "name" || p.kind === "text" || p.kind === "blank").pop() ?? it.parts[0]!;
         if (a.act === "late") {
           const st: Style = { ...main.style, size: a.size ?? main.style.size, slope: a.slope ?? main.style.slope }, side = a.side ?? "under", inner = l.inner ?? 30;
-          const dy = side === "instead" ? main.dy : side === "under" ? main.dy + inner + 10 + capOf(st) : Math.min(...it.parts.map((p) => p.dy - p.cap)) - inner;
+          const dy = side === "instead" || side === "after" ? main.dy : side === "under" ? main.dy + inner + 10 + capOf(st) : Math.min(...it.parts.map((p) => p.dy - p.cap)) - inner;
           it.parts.push(mk("late", a.text, st, main.x, main.align, dy, color(a.color, accent), a));
           if (side === "under") room.push({ after: it.i, at: a.at, len: a.len ?? 14, h: inner + 10 + capOf(st) });
         }
@@ -196,7 +196,7 @@ const pressOf = (S: Set, f: number): Press[] => S.items.flatMap((it) => actsOf(i
 /** Presses the column flat against a line that does not move: y of the free column to y of the pressed one. */
 const squash = (p: Press, y: number) => { const u = y - p.from, free = p.face + u - p.P; if (u <= 0) return p.face + u; const s = Math.min(46, p.P / 5 + 0.01), U = p.P / (1 - p.k), z = (u - U) / s, l = z > 30 ? z : Math.log(1 + Math.exp(z)), z0 = -U / s, l0 = Math.log(1 + Math.exp(z0)); return Math.max(free, p.face + p.k * u + (1 - p.k) * s * (l - l0)); };
 
-export type Drawn = { key: string; item: Item; part: Part; x: number; y: number; s: number; sy: number; rot: number; color: string; w: number; signs: { d: string; x: number; y: number; rot: number }[]; whole: boolean; clip?: [number, number, number, number]; rules: [number, number, number, number, string][]; on: boolean; v: number };
+export type Drawn = { key: string; item: Item; part: Part; x: number; y: number; s: number; sy: number; rot: number; color: string; w: number; signs: { d: string; x: number; y: number; rot: number; fill?: string }[]; whole: boolean; clip?: [number, number, number, number]; rules: [number, number, number, number, string][]; on: boolean; v: number };
 export type Picture = { rolls: { set: Set; drawn: Drawn[] }[]; grounds: [string, number][] };
 
 export const picture = (film: Film, f: number): Picture => {
@@ -220,17 +220,22 @@ export const picture = (film: Film, f: number): Picture => {
         let y = ya + dip * p.style.size * s; const rules: Drawn["rules"] = [];
         const left = (px = x, al = align, pw = w, ps = s) => px - (al === "c" ? pw * ps * 0.5 : al === "r" ? pw * ps : 0);
         const win = (k: number): [number, number, number, number] => { const X = left(); return [X - 60, y - p.cap * s * 1.34, X + w * s + 60, y + p.style.size * s * 0.34 + k]; };
-        let out = p.signs.map((g) => ({ d: g.d, x: g.x, y: 0, rot: 0 })), whole = true;
+        let out: Drawn["signs"] = p.signs.map((g) => ({ d: g.d, x: g.x, y: 0, rot: 0 })), whole = true;
         // letters that fall out of the word
         for (const a of actsOf(it.line, "drop")) if (p.kind !== "late" && p.kind !== "role" && p.text.includes(a.part) && f >= a.at) {
           const i0 = p.text.indexOf(a.part), after = p.text.slice(0, i0) + p.text.slice(i0 + a.part.length), T = a.len ?? 24, fall = f - a.at, L2 = signs(after, p.style).signs, shut = ease("glide", f, a.at + Math.round(T * 0.3), Math.round(T * 0.7));
           const w2 = widthOf(after, p.style), flat = p.signs; let j = 0; whole = false;
           const joined = flat.map((g) => g.ch).join("") === p.text; if (!joined) throw new Error(`"${p.text}": an act "drop" needs single letters, give the line track: 0.011 to switch ligatures off`);
           out = flat.map((g, n) => {
-            if (n >= i0 && n < i0 + a.part.length) { const t = Math.max(0, fall - (n - i0) * 1.3); return { d: g.d, x: g.x, y: (a.to === "up" ? -1 : 1) * 1.15 * t * t, rot: (n % 2 ? 1 : -1) * t * 0.9 }; }
+            if (n >= i0 && n < i0 + a.part.length) { const t = Math.max(0, fall - (n - i0) * 1.3); return { d: g.d, x: g.x, y: (a.to === "up" ? -1 : 1) * 1.15 * t * t, rot: (n % 2 ? 1 : -1) * t * 0.9, ...(t > 0 ? { fill: film.look.accent } : {}) }; }
             return { d: g.d, x: mix(g.x, L2[j++]!.x, shut), y: 0, rot: 0 };
           });
           w = mix(w, w2, shut);
+        }
+        for (const a of actsOf(it.line, "late")) if (a.side === "after" && p.kind !== "role") { // a thought is added at the end of the line, and the line closes up round the new middle
+          const other = it.parts.find((q) => q.act === a), main = it.parts.find((q) => q.kind === "name" || q.kind === "text"); if (!other || !main) continue;
+          const t = ease("glide", f, a.at - 4, 14), add = other.w + main.style.size * 0.3, X = main.x - (main.align === "c" ? main.w / 2 + (add / 2) * t : main.align === "r" ? main.w + add * t : 0);
+          if (p === main) { x = X; align = "l"; } else if (p === other) { x = X + main.w + main.style.size * 0.3; align = "l"; }
         }
         for (const a of acts) {
           if (a.act === "aside" && f >= a.at) { const t = ease("glide", f, a.at, a.len ?? 24), s2 = s * (a.s ?? 1), X0 = left(), X1 = left(a.x, a.align ?? align, w, s2); x = mix(X0, X1, t); align = "l"; s = mix(s, s2, t); }
@@ -257,7 +262,7 @@ export const picture = (film: Film, f: number): Picture => {
           if (a.act === "strike" && f >= a.at && p.kind === (a.part ?? "name") || (a.act === "strike" && f >= a.at && p.kind === "text" && !a.part)) { const t = ease("glide", f, a.at, a.len ?? 9), X = left(), e = p.style.size * s * 0.1, th = Math.max(4, p.style.size * s * 0.05), mid = p.text === p.text.toUpperCase() ? p.cap / 2 : xOf(p.style) * 0.52; rules.push([X - e, y - mid * s * sy - th / 2, (w * s + 2 * e) * t, th, (a as { color?: string }).color ?? film.look.accent]); }
         }
         if (p.kind === "rule") rules.push([left(), y - 3, w * s, 3, color]);
-        if (p.kind === "blank") { const fl = acts.find((a) => a.act === "fill") as Extract<Act, { act: "fill" }> | undefined, e = fl ? fl.at + (fl.len ?? 30) : Infinity, t = 1 - ease("fall", f, e - 2, 9), W = w * t; if (W > 1) rules.push([left() + (w - W) / 2, y + 10, W, 4, color]); }
+        if (p.kind === "blank") { const fl = acts.find((a) => a.act === "fill") as Extract<Act, { act: "fill" }> | undefined, e = fl ? fl.at + (fl.len ?? 30) : Infinity, t = 1 - ease("fall", f, e - 9, 9), W = w * t; if (W > 1) rules.push([left() + (w - W) / 2, y + 10, W, 4, color]); }
         drawn.push({ key: `${it.id}/${pi}`, item: it, part: p, x: left(), y, s, sy, rot, color, w: w * s, signs: on ? out : [], whole, ...(clip ? { clip } : {}), rules: on ? rules : [], on, v: held > 0.01 || squeeze.length || rot ? 0 : v });
       });
     }
