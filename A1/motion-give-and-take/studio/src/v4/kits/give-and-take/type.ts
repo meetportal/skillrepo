@@ -1,26 +1,26 @@
 import { clamp } from "./ease";
-import funnel from "./funnel.json";
-import instrument from "./instrument.json";
-import madefor from "./madefor.json";
+import gantari from "./gantari.json";
+import radio from "./radio.json";
+import urbanist from "./urbanist.json";
 
 type Glyph = { o: string; p: number[][]; a: number[] };
 type Face = { upm: number; cap: number; xh: number; wght: number[]; wdth: number[] | null; space: number[]; glyphs: Record<string, Glyph>; kern: Record<string, number[]> };
-const FACES = Object.fromEntries(Object.entries({ instrument, funnel, madefor }).map(([k, v]) => [k, [v, v]])) as unknown as Record<string, [Face, Face]>;
+const FACES = Object.fromEntries(Object.entries({ urbanist, gantari, radio }).map(([k, v]) => [k, [v, v]])) as unknown as Record<string, [Face, Face]>;
 /** Add a face made by tools/type_outlines.py under a name of its own. Other kits bring their typefaces this way. */
 export const addFace = (name: string, upright: unknown, italic: unknown = upright) => { FACES[name] = [upright as Face, italic as Face]; };
 
 export type Style = {
   size: number;
-  /** 400 to 800, instrument to 700 */
+  /** 400 to 900, radio to 700 */
   wght?: number;
-  /** 75 to 100, instrument only */
+  /** only for added faces that have a width axis */
   wdth?: number;
   italic?: boolean;
   /** in em; -0.02 for quiet lines, -0.035 to -0.045 for key words */
   track?: number;
   /** extra room between words in em; 0.03 to 0.06 when tight setting lets them close up */
   space?: number;
-  font?: "instrument" | "funnel" | "madefor" | (string & {});
+  font?: "urbanist" | "gantari" | "radio" | (string & {});
   /** extra space in em after a pair, for kerning by eye: { "rd": -0.01 } */
   pairs?: Record<string, number>;
 };
@@ -33,7 +33,7 @@ export const layout = (text: string, s: Style): Line => {
   const key = text + JSON.stringify(s);
   const hit = cache.get(key);
   if (hit) return hit;
-  const face = FACES[s.font ?? "instrument"]?.[s.italic ? 1 : 0];
+  const face = FACES[s.font ?? "urbanist"]?.[s.italic ? 1 : 0];
   if (!face) throw new Error(`no typeface called "${s.font}"; add it with addFace`);
   const wt = clamp(((s.wght ?? 800) - face.wght[0]!) / (face.wght[1]! - face.wght[0]!));
   const wd = face.wdth ? clamp(((s.wdth ?? 100) - face.wdth[0]!) / (face.wdth[1]! - face.wdth[0]!)) : 0;
@@ -84,7 +84,5 @@ export const startX = (l: Line, x: number, align: "c" | "l" | "r" = "c", hang = 
 
 /** The ink width of a line. A centred word ends at x + widthOf / 2, a left one at x + widthOf. */
 export const widthOf = (text: string, s: Style) => { const l = layout(text, s); return l.x1 - l.x0; };
-/** Where a border stands exactly between letter n and n + 1 (from 1) of a word that is set flush left at `left`: gapOf("Mailinfra", style, 90, 4) lies between Mail and infra. Whole pixels. */
-export const gapOf = (text: string, s: Style, left: number, n: number) => { const l = layout(text, s), p = l.glyphs[n - 1], q = l.glyphs[n]; if (!p || !q) throw new Error(`gapOf: "${text}" has no gap after letter ${n}`); return Math.round(left + startX(l, 0, "l") + (p.x1 + q.x0) / 2); };
 /** The size at which a line is exactly `width` pixels of ink wide, at most `max`. */
 export const fit = (text: string, width: number, max = 600, s: Omit<Style, "size"> = {}) => { const l = layout(text, { ...s, size: 100 }); return Math.min(max, (100 * width) / (l.x1 - l.x0)); };

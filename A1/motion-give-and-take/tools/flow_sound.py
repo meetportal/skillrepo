@@ -49,6 +49,11 @@ def edge(x, a=0.001, b=0.01):
 
 
 def make(c):
+    if c["s"] == "sing":   # a soft reed whose pitch is the size of a circle, one value a frame
+        h = np.interp(np.arange(int(len(c["hz"]) / FPS * R)) / R * FPS, np.arange(len(c["hz"])), c["hz"])
+        ph, x = 2 * np.pi * np.cumsum(h) / R, np.linspace(0, 1, len(h))
+        y = (np.sin(ph) + .35 * np.sin(2 * ph) * np.minimum(1, 300 / h) + .12 * np.sin(3 * ph)) * np.minimum(1, (330 / h)) ** .5
+        return edge(norm(y * np.minimum(1, x / .18) * np.minimum(1, (1 - x) / .3) ** 1.5), .02, .05) * 10 ** (c.get("db", -28) / 20)
     s, f = c["s"], hz(c.get("note", "D4"))
     n = c.get("len", 12) / FPS
     if s == "tap":

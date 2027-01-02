@@ -10,13 +10,15 @@ export const leave = (f: number, at: number, len = 9) => Math.pow(lin(f, at, at 
 export const hand = (f: number, at: number, len = 28) => { const t = lin(f, at, at + len); return t * t * t * (t * (6 * t - 15) + 10); };
 /** The default. Something that is slid: takes hold in the first eighth, is quick, lands long. The default. */
 export const glide = (f: number, at: number, len = 22) => { const t = lin(f, at, at + len), k = 0.16, v = 1 / (k / 2 + (1 - k) / 3.2), a = (v * k) / 2; return t < k ? (v * t * t) / (2 * k) : a + (1 - a) * (1 - Math.pow(1 - (t - k) / (1 - k), 3.2)); };
-/** Into register: 5 percent past, back, still. Never longer than 9 frames. */
-export const snap = (f: number, at: number, len = 7) => { const t = lin(f, at, at + len); return t >= 1 ? 1 : 1 - Math.pow(1 - t, 3) * Math.cos(t * Math.PI * 1.15); };
-/** The border has weight: takes hold slowly, arrives, goes 3 percent too far and settles. For pushes and turns that mean it; 20 to 30 frames. */
-export const heavy = (f: number, at: number, len = 24) => { const t = lin(f, at, at + len); if (t >= 1) return 1; const u = clamp(t / 0.68), a = u * u * u * (u * (6 * u - 15) + 10); return t < 0.68 ? a * 1.03 : 1 + 0.03 * (1 - hand(t, 0.68, 0.32)); };
-/** Nothing bends it: one speed. For a border that creeps. */
+/** Arrives 5 percent past, comes back, still. 7 to 12 frames, for something pushed that has weight. */
+export const snap = (f: number, at: number, len = 9) => { const t = lin(f, at, at + len); return t >= 1 ? 1 : 1 - Math.pow(1 - t, 3) * Math.cos(t * Math.PI * 1.15); };
+/** One speed. For a slow creep. */
 export const even = (f: number, at: number, len = 60) => lin(f, at, at + len);
-export type Curve = "heavy" | "even" | "glide" | "soft" | "hand" | "leave" | "snap" | "cut";
-export const CURVES: Record<Curve, (f: number, at: number, len?: number) => number> = { heavy, even, glide, soft, hand, leave, snap, cut: (f, at) => (f >= at ? 1 : 0) };
+/** First hardly, then all at once, then a hard landing: wants it all. 20 to 34 frames. */
+export const greedy = (f: number, at: number, len = 26) => { const t = lin(f, at, at + len), k = 0.62; return t < k ? 0.34 * Math.pow(t / k, 2.2) : 0.34 + 0.66 * (1 - Math.pow(1 - (t - k) / (1 - k), 2.6)); };
+/** An attempt: pushes, holds for a moment, has to go back. Ends where it began; the key then changes nothing for good. 20 to 50 frames, a third of it at the top. */
+export const tryIt = (f: number, at: number, len = 22) => { const t = lin(f, at, at + len); return t < 0.34 ? 1 - Math.pow(1 - t / 0.34, 3) : t < 0.66 ? 1 : 1 - hand(t, 0.66, 0.34); };
+export type Curve = "glide" | "soft" | "hand" | "greedy" | "snap" | "even" | "leave" | "try" | "cut";
+export const CURVES: Record<Curve, (f: number, at: number, len?: number) => number> = { glide, soft, hand, greedy, snap, even, leave, try: tryIt, cut: (f, at) => (f >= at ? 1 : 0) };
 /** Steady, repeatable chance. */
 export const chance = (n: number, seed = 1) => { const v = Math.sin(n * 127.1 + seed * 311.7) * 43758.5453; return v - Math.floor(v); };
