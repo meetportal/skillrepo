@@ -74,7 +74,7 @@ const printed = (p: Print | undefined, w: number, h: number, face: string, cell:
   return (x: number, y: number) => { let d = 1e9; for (let i = 0; i < s.length; i++) d = Math.min(d, s[i]!.at(x, y - at + i * lead)); return d; };
 };
 export const build = (b: Body, face: string, cell: number, ct = 1): Built => {
-  const key = JSON.stringify({ ...b, color: 0, move: 0, x: 0, y: 0, z: 0, turn: 0, lean: 0, tip: 0, albedo: 0, from: 0, to: 0 }) + face + cell + ct, had = built.get(key);
+  const key = JSON.stringify({ ...b, color: 0, move: 0, x: 0, y: 0, z: 0, turn: 0, lean: 0, tip: 0, albedo: 0, level: 0, from: 0, to: 0 }) + face + cell + ct, had = built.get(key);
   if (had) return had;
   let o: Built;
   switch (b.kind) {
@@ -121,13 +121,13 @@ const reliefText = (b: Extract<Body, { kind: "relief" }>, which: "a" | "b", face
 };
 
 // ---------------------------------------------------------------- one scene to shades
-export type Layer = { cell: number; w: number; h: number; /** 1 a point, 0 the ground, 2 nothing (what lies below shows) */ on: Uint8Array; ink: string; ground: string };
+export type Layer = { /** 1 where a body stands before a sharp word */ hide?: Uint8Array; cell: number; w: number; h: number; /** 1 a point, 0 the ground, 2 nothing (what lies below shows) */ on: Uint8Array; ink: string; ground: string };
 const smooth = (a: number, b: number, v: number) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 const faceOfScene = (film: Film) => film.face ?? "chivo";
 export const cellAt = (film: Film, s: Scene, f: number) => { let c = s.cell ?? film.cell ?? 8; for (const k of s.cells ?? []) if (f >= k.at) c = k.cell; return c; };
 
 /** Share of points, 0 to 1, for every place of the grid. f is already a stepped frame. */
-export const shadesOf = (film: Film, s: Scene, f: number): { tone: Float32Array; w: number; h: number; cell: number; view: View } => {
+export const shadesOf = (film: Film, s: Scene, f: number): { tone: Float32Array; w: number; h: number; cell: number; view: View; hide?: Uint8Array } => {
   const cell = cellAt(film, s, f), w = W / cell, h = H / cell, tone = new Float32Array(w * h), face = faceOfScene(film);
   const shade = (s.points ?? "shade") === "shade", floorY = s.floor ?? 1400, tilt = (s.tilt ?? 24) * RAD, ct = Math.cos(tilt), st = Math.max(1e-4, Math.sin(tilt));
   const view = keyed<View>(s.camera, { x: 540, y: 960, zoom: 1 }, f);
@@ -156,12 +156,14 @@ export const shadesOf = (film: Film, s: Scene, f: number): { tone: Float32Array;
     const q = (g.cy - piv) * p.s, mx = px + ey0(r, 0) * q * p.s, my = py + ey0(r, 1) * q * p.s, mz = pz + ey0(r, 2) * q * p.s;
     let alb = 1;
     if (typeof b.albedo === "number") alb = b.albedo; else if (b.albedo) { alb = b.albedo[0]!.v; for (const k of b.albedo) if (f >= k.at) alb = k.len ? mix(alb, k.v, lin(f, k.at, k.at + k.len)) : k.v; }
-    const rel = b.kind === "relief" ? { a: reliefText(b, "a", face), b: reliefText(b, "b", face), ghost: b.ghost ?? 0.07 } : undefined;
-    return { b, g, d, local, turnIn, mx, my, mz, rad: g.rad * p.s + 2, alb, rel, crisp: b.kind === "word" && !!b.crisp, edge: b.edge ?? (b.kind !== "relief" && !(b.kind === "word" && b.crisp)), shadow: b.shadow !== false };
+    let lev: number | undefined;
+    if (b.level) { lev = b.level[0]!.v; for (const k of b.level) if (f >= k.at) lev = k.len ? mix(lev, k.v, lin(f, k.at, k.at + k.len)) : k.v; }
+    const tall = g.cy * 2, rel = b.kind === "relief" ? { a: reliefText(b, "a", face), b: reliefText(b, "b", face), ghost: b.ghost ?? 0.07 } : undefined;
+    return { b, g, d, local, turnIn, mx, my, mz, rad: g.rad * p.s + 2, alb, lev, tall, rel, crisp: b.kind === "word" && !!b.crisp, edge: b.edge ?? (b.kind !== "relief" && !(b.kind === "word" && b.crisp)), shadow: b.shadow !== false };
   });
   const id = new Int16Array(w * h).fill(-1), nx = new Float32Array(w * h), ny = new Float32Array(w * h), nz = new Float32Array(w * h), mark = new Uint8Array(w * h);
   const fx = 0, fy = -st, fz = ct; // where the camera looks
-  const cand: typeof here = [];
+  const cand: typeof here = [], sharp = here.filter((q) => q.crisp), hide = sharp.length ? new Uint8Array(w * h) : undefined;
   const casters = here.filter((q) => q.shadow);
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
     const X = view.x - 540 + ((i + 0.5) * cell - 540) / view.zoom, up = floorY - (view.y + ((j + 0.5) * cell - 960) / view.zoom);
@@ -191,6 +193,7 @@ export const shadesOf = (film: Film, s: Scene, f: number): { tone: Float32Array;
     if (!hit && what === -1) { tone[k] = 0; continue; }
     if (!hit) t = tf;
     const x = ox + fx * t, y = oy + fy * t, z = oz + fz * t;
+    if (hide && hit && !hit.crisp && sharp.some((q) => t < (q.mz - oz) / ct - 20)) hide[k] = 1;
     let Nx = 0, Ny = 1, Nz = 0;
     if (hit) {
       const e = 0.7, d = hit.d, g1 = d(x + e, y - e, z - e), g2 = d(x - e, y - e, z + e), g3 = d(x - e, y + e, z - e), g4 = d(x + e, y + e, z + e);
@@ -236,6 +239,7 @@ export const shadesOf = (film: Film, s: Scene, f: number): { tone: Float32Array;
       if (!hit) v = Math.min(1, v) * (floorBack as number);
       else {
         v *= hit.alb;
+        if (hit.lev !== undefined) v *= clamp((hit.lev * (hit.tall + 48) - hit.local(x, y, z)[1]) / 48);
         if (hit.g.front || hit.g.back) {
           const [X2, Y2, Z2] = hit.local(x, y, z);
           let near1 = 1e9;
@@ -266,7 +270,7 @@ export const shadesOf = (film: Film, s: Scene, f: number): { tone: Float32Array;
     }
   }
   for (const p of s.fields ?? []) drawField(p, f, tone, w, h, cell, face);
-  return { tone, w, h, cell, view };
+  return { tone, w, h, cell, view, ...(hide ? { hide } : {}) };
 };
 const ey0 = (r: number[], i: number) => r[3 + i]!;
 const drawField = (p: Field, f: number, tone: Float32Array, w: number, h: number, cell: number, face: string) => {
@@ -319,7 +323,7 @@ export const sceneAt = (film: Film, f: number) => { let n = 0; film.scenes.forEa
 export const inksAt = (s: Scene, f: number): [string, string] => ((s.swap ?? []).filter((q) => f >= q).length % 2 ? [s.ground, s.ink] : [s.ink, s.ground]);
 
 const layerOf = (film: Film, s: Scene, f: number): Layer => {
-  const { tone, w, h, cell, view } = shadesOf(film, s, f), law = s.law ?? film.law ?? "ordered", [ink, ground] = inksAt(s, f);
+  const { tone, w, h, cell, view, hide } = shadesOf(film, s, f), law = s.law ?? film.law ?? "ordered", [ink, ground] = inksAt(s, f);
   const on = pointsOf(tone, w, h, law, Math.round(((view.x - 540) * view.zoom) / cell), Math.round(((view.y - 960) * view.zoom) / cell));
   for (const t of film.texts ?? []) if (t.clear !== undefined && f >= t.at - 3 && f < textOut(film, t)) {
     const [x0, y0, x1, y1] = boxOf(t, film, f), p = t.clear;
@@ -327,10 +331,10 @@ const layerOf = (film: Film, s: Scene, f: number): Layer => {
   }
   // a breath of ground round sharp letters, so that their own shadow does not fill them
   for (const q of crispOf(film, f, s)) {
-    const g = shapeOf(q.say, q.face, q.size, q.track), mid = q.x + g.w / 2, halo = cell * 1.1;
-    for (let j = Math.max(0, Math.floor((q.y - g.h - halo) / cell)); j < Math.min(h, (q.y - g.y0 + halo) / cell); j++) for (let i = Math.max(0, Math.floor((q.x - halo) / cell)); i < Math.min(w, (q.x + g.w + halo) / cell); i++) if (g.at((i + 0.5) * cell - mid, q.y - (j + 0.5) * cell) < halo) on[j * w + i] = 0;
+    const g = shapeOf(q.say, q.face, q.size, q.track), mid = q.x + g.w / 2, halo = cell * 1.7;
+    for (let j = Math.max(0, Math.floor((q.y - g.h - halo) / cell)); j < Math.min(h, (q.y - g.y0 + halo) / cell); j++) for (let i = Math.max(0, Math.floor((q.x - halo) / cell)); i < Math.min(w, (q.x + g.w + halo) / cell); i++) if (g.at((i + 0.5) * cell - mid, q.y - (j + 0.5) * cell) < halo && !hide?.[j * w + i]) on[j * w + i] = 0;
   }
-  return { cell, w, h, on, ink, ground };
+  return { cell, w, h, on, ink, ground, ...(hide ? { hide } : {}) };
 };
 const last = { key: "", film: undefined as Film | undefined, out: [] as Layer[] };
 /** The points of a frame: one layer, or two while a scene comes in over the one before. */

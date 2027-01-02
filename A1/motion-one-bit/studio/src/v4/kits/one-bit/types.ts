@@ -15,6 +15,8 @@ type Common = Partial<Pose> & {
   id: string; move?: PoseKey[]; from?: number; to?: number;
   /** How much light the body gives back: 1 white, 0 black. Keys make it change. */
   albedo?: number | { at: number; len?: number; v: number }[];
+  /** Fills from the foot: share of its height that gives back light, 0 to 1, the rest stays dark. */
+  level?: { at: number; len?: number; v: number }[];
   /** Thin line of points where two lit faces would run into each other. Default true. */
   edge?: boolean;
   /** turn, lean and tip go round the foot (default) or round the middle. */

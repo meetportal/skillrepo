@@ -15,7 +15,7 @@ const bad: string[] = [], note: string[] = [];
 const face = film.face ?? "chivo";
 
 // ---- names and values
-const COMMON = "id kind x y z turn lean tip s move from to albedo edge pivot shadow set";
+const COMMON = "id kind x y z turn lean tip s move from to albedo level edge pivot shadow set";
 const KINDS: Record<string, [need: string, may: string]> = {
   ball: ["r", ""], dome: ["r", ""], box: ["w h d", "round print back"], letter: ["w", "h d print back"], can: ["r h", ""], cone: ["r h", ""], slope: ["w h d", ""], steps: ["n w h d", ""],
   profile: ["points d", ""], ring: ["r thick", ""], word: ["say size", "d face track lies crisp color"], relief: ["a b w h", "size sizeB face track lead ghost"],

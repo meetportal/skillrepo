@@ -51,7 +51,8 @@ export const OneBitFilm: FC<{ film: Film; f: number; children?: ReactNode }> = (
   useLayoutEffect(() => {
     const c = ref.current!.getContext("2d")!;
     c.imageSmoothingEnabled = false;
-    for (const l of renderGrid(film, f)) {
+    const layers = renderGrid(film, f), hide = layers[layers.length - 1]!.hide;
+    for (const l of layers) {
       const small = document.createElement("canvas"); small.width = l.w; small.height = l.h;
       const g = small.getContext("2d")!, im = g.createImageData(l.w, l.h), a = rgb(l.ink), b = rgb(l.ground);
       for (let k = 0; k < l.on.length; k++) { const v = l.on[k]!, q = v === 1 ? a : b; im.data[k * 4] = q[0]!; im.data[k * 4 + 1] = q[1]!; im.data[k * 4 + 2] = q[2]!; im.data[k * 4 + 3] = v === 2 ? 0 : 255; }
@@ -59,9 +60,10 @@ export const OneBitFilm: FC<{ film: Film; f: number; children?: ReactNode }> = (
       c.drawImage(small, 0, 0, W, H);
     }
     for (const q of crispOf(film, held(film, f))) {
-      const l = setLine(q.say, q.face, q.size, q.track), cell = film.cell ?? 8;
+      const l = setLine(q.say, q.face, q.size, q.track), cell = layers[layers.length - 1]!.cell;
       c.save();
-      if (q.p < 1) { c.beginPath(); for (let j = 0; j < H / cell; j++) for (let i = 0; i < W / cell; i++) if (threshold("ordered", i, j) < q.p) c.rect(i * cell, j * cell, cell, cell); c.clip(); }
+      const any = hide?.some(Boolean);
+      if (q.p < 1 || any) { const n = W / cell; c.beginPath(); for (let j = 0; j < H / cell; j++) for (let i = 0; i < W / cell; i++) if (threshold("ordered", i, j) < q.p && !(any && hide![j * n + i])) c.rect(i * cell, j * cell, cell, cell); c.clip(); }
       c.fillStyle = q.color;
       for (const g of l.letters) { c.save(); c.translate(q.x - l.x0 + g.x, q.y); c.scale(l.k, -l.k); c.fill(path(g.d)); c.restore(); }
       c.restore();
