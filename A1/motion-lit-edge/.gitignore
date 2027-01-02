@@ -1,0 +1,7 @@
+.venv/
+out/
+node_modules/
+reels/starter-lit-edge/
+studio/public/vo/*
+!studio/public/vo/*-lit-edge/
+studio/public/vo/*/vo.wav
