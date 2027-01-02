@@ -13,7 +13,7 @@ const stop = () => { console.log([...new Set([...note.map((q) => "NOTE " + q), .
 const KEYS: Record<string, string> = {
   film: "id frames look lines words camera rest_from bed sounds hum fx_db bed_db", look: "ground light font type width glow reach",
   line: "id path x y s rot width light at out runs base level becomes move gaps touch flare side cover fixed glow", run: "keys fade keep head each light level out", runkey: "at u len curve",
-  word: "id text x y size align track leading font color rot at out fadeOut lit in spread reach keep by level move fixed set last", key: "at v len curve", becomes: "at len path x y s how hold curve", move: "at len x y s rot curve",
+  word: "id text x y size align track leading font color rot at out fadeOut lit in spread reach keep by full level move fixed set last warm", key: "at v len curve", becomes: "at len path x y s how hold curve", move: "at len x y s rot curve",
   gap: "u width", touch: "at u reach len v", flare: "at v len", cam: "at len curve v follow", follow: "line run dx dy z", sound: "f s note db len to pan room",
 };
 const known = (o: object | undefined, kind: string, where: string) => { if (!o) return; const ok = KEYS[kind]!.split(" "); for (const k of Object.keys(o)) if (!ok.includes(k)) fault.push(`${where}: "${k}" is not a key here. Keys: ${ok.join(" ")}`); const c = (o as { curve?: string }).curve; if (c && !(c in CURVES)) fault.push(`${where}: curve "${c}" does not exist. Use ${Object.keys(CURVES).join(", ")}`); };
@@ -37,7 +37,7 @@ for (const l of film.lines) {
   l.runs?.forEach((r, i) => { known(r, "run", `${q}.runs[${i}]`); if (!r.keys?.length) fault.push(`${q}.runs[${i}]: keys is empty; the first key says where the light appears`); else list(r.keys, "runkey", `${q}.runs[${i}].keys`); for (const k of r.keys ?? []) if (typeof k.u !== "number" && !(Array.isArray(k.u) && k.u.length === 2)) fault.push(`${q}.runs[${i}]: u must be a share 0 to 1 or a place [x, y]`); if (r.keep !== undefined && (r.keep < 0 || r.keep > 1)) fault.push(`${q}.runs[${i}]: keep lies between 0 and 1`); try { lightOf(film, r.light); } catch (e) { fault.push(`${q}.runs[${i}]: ${(e as Error).message}`); } list(r.level, "key", `${q}.runs[${i}].level`); });
   for (const g of l.gaps ?? []) { known(g, "gap", `${q}.gaps`); if (typeof g.width !== "number") list(g.width, "key", `${q}.gaps.width`); }
   if (!l.runs?.length && !l.base?.length && !l.touch?.length && !l.cover) fault.push(`${q} has no light: give it runs, base or touch`);
-  const w = l.width ?? look.width ?? 5; if (w < 3 || w > 12) note.push(`${q} is ${w} px wide; 4 to 7 reads as an edge, under 3 gets lost on a phone, over 12 is a tube`);
+  const w = l.width ?? look.width ?? 5; if (w < 3 || (w > 12 && shapeAt(l, l.at ?? 0).total > 60)) note.push(`${q} is ${w} px wide; 4 to 7 reads as an edge, under 3 gets lost on a phone, over 12 is a tube`);
 }
 for (const w of film.words) {
   const q = `word "${w.id}"`; known(w, "word", q); hex(w.color, `${q}.color`); for (const k of ["x", "y", "size"] as const) if (typeof w[k] !== "number") fault.push(`${q}: ${k} is missing`);
@@ -88,7 +88,7 @@ for (const w of film.words) {
     const free = (q: number[]) => Math.min(q[0]! - 70, 1010 - q[2]!, q[1]! - 270, 1300 - q[3]!);
     if (cur) { cur.out = f + 1; cur.size = Math.max(cur.size, size); if (free(box) > Math.min(0, free(cur.box))) cur.box = box; } else all.push((cur = { say, in: f, out: f + 1, box, size, ...(w.set ? { set: true } : {}), ...(w.last !== undefined ? { last: w.last } : {}) }));
   }
-  if (!all.length) { if (!w.set) fault.push(best < 0.6 ? `"${say}" never gets bright enough to read (best ${best.toFixed(2)}, needs 0.6): bring the light nearer, raise reach or keep, or use lit: "on"` : `"${say}" is never whole in the picture`); continue; }
+  if (!all.length) { if (!w.set) fault.push(best < 0.6 ? `"${say}" never gets bright enough to read (best ${best.toFixed(2)}, needs 0.6): bring the light nearer, raise reach, give "full" (the frame by which it is fully lit), or use lit: "on"` : `"${say}" is never whole in the picture`); continue; }
   const i = all.findIndex((r) => r.out - r.in >= need); texts.push(i >= 0 ? all[i]! : all.sort((p, q) => q.out - q.in - (p.out - p.in))[0]!);
 }
 texts.sort((a, b) => a.in - b.in);

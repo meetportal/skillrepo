@@ -1,4 +1,4 @@
-import { Film, Line, lin3, Lit, setting, shapeAt, shine, view, wordLevels, wordPlace } from "./film";
+import { Film, lightOf, Line, lin3, Lit, setting, shapeAt, shine, view, wordLevels, wordPlace } from "./film";
 
 /** The compositor: everything is added in linear light on float buffers, then one tone curve, then a still dither. No part of a frame depends on another frame. */
 const W = 1080, H = 1920, CELL = 4, PAD = 272;                         // glow grid: a cell is 4 px of the picture, with a margin so that light outside the picture still shines in
@@ -71,9 +71,9 @@ export const paint = (ctx: CanvasRenderingContext2D, film: Film, f: number, Q: 1
     const straight = Math.abs(rot) < 1e-6, bx0 = Math.max(0, Math.floor(X + (straight ? s.box[0] * k * Q - 3 : -ext))), bx1 = Math.min(w, Math.ceil(X + (straight ? s.box[2] * k * Q + 3 : ext))), by0 = Math.max(0, Math.floor(Y + (straight ? s.box[1] * k * Q - 3 : -ext))), by1 = Math.min(h, Math.ceil(Y + (straight ? s.box[3] * k * Q + 3 : ext))); if (bx1 <= bx0 || by1 <= by0) continue;
     const g = scratch("type", w, h); g.setTransform(Q * k * Math.cos(rot), Q * k * Math.sin(rot), -Q * k * Math.sin(rot), Q * k * Math.cos(rot), X, Y);
     s.glyphs.forEach((c, i) => { const a = Math.round(lv[i]! * 255); g.fillStyle = `rgb(${a},${a},${a})`; g.fill(new Path2D(c.d)); });
-    const bw = bx1 - bx0, d = g.getImageData(bx0, by0, bw, by1 - by0).data, col = lin3(q.color ?? look.type ?? "#F3ECE0"), fade = f >= (q.out ?? 1e9) ? Math.max(0, 1 - (f - q.out!) / (q.fadeOut ?? 7)) : 1, per = 1 / (Q * CELL * 4);
+    const bw = bx1 - bx0, d = g.getImageData(bx0, by0, bw, by1 - by0).data, col = lin3(q.color ?? look.type ?? "#F3ECE0"), L = lightOf(film), hot = [lin3(L.ember), lin3(L.tail), col], fade = f >= (q.out ?? 1e9) ? Math.max(0, 1 - (f - q.out!) / (q.fadeOut ?? 7)) : 1, per = 1 / (Q * CELL * 4);
     for (let y = by0; y < by1; y++) for (let x = bx0; x < bx1; x++) { const j = ((y - by0) * bw + x - bx0) * 4, al = (d[j + 3]! / 255) * fade; if (al <= 0) continue; const own = (d[j]! / 255) ** 1.9, i = (y * w + x) * 3, gx = (x + 0.5) * per + PAD / CELL / 4 - 0.5, gy = (y + 0.5) * per + PAD / CELL / 4 - 0.5, Xf = gx | 0, Yf = gy | 0, tx = gx - Xf, ty = gy - Yf, a = (Yf * field.w + Xf) * 3, b = a + field.w * 3;
-      for (let c = 0; c < 3; c++) { const e = lights ? (field.d[a + c]! * (1 - tx) + field.d[a + 3 + c]! * tx) * (1 - ty) + (field.d[b + c]! * (1 - tx) + field.d[b + 3 + c]! * tx) * ty : 0, v = own * (1.9 + 1.2 * e) + Math.min(0.5, e * 0.55) * (q.lit === "on" ? own : 1); sum[i + c] = sum[i + c]! * (1 - al) + al * col[c]! * v; } }
+      for (let c = 0; c < 3; c++) { const e = lights ? (field.d[a + c]! * (1 - tx) + field.d[a + 3 + c]! * tx) * (1 - ty) + (field.d[b + c]! * (1 - tx) + field.d[b + 3 + c]! * tx) * ty : 0, k = d[j]! / 255, tone = !q.warm ? col[c]! : k < 0.5 ? hot[0]![c]! + (hot[1]![c]! - hot[0]![c]!) * k * 2 : hot[1]![c]! + (col[c]! - hot[1]![c]!) * (k * 2 - 1), v = own * (1.9 + 1.2 * e) + Math.min(0.5, e * 0.55) * (q.lit === "on" ? own : 1); sum[i + c] = sum[i + c]! * (1 - al) + al * tone * v; } }
   }
   const img = ctx.createImageData(w, h), o = img.data, N = noise();
   for (let i = 0, j = 0, k = 0; k < w * h; k++, i += 3, j += 4) { const n = Q === 1 ? N[k]! : N[((k / w) | 0) * W + (k % w)]!; for (let c = 0; c < 3; c++) { const s = sum[i + c]!; const g = ground[c]!; o[j + c] = s <= 0 ? Math.round(enc(g)) : Math.floor(enc(g + (1 - g) * (1 - Math.exp(-s))) + n); } o[j + 3] = 255; }

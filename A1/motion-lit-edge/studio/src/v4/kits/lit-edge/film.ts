@@ -39,7 +39,9 @@ export type Word = {
   in?: number; spread?: number;           // on: frames a letter needs (7), frames from the first letter to the last (5)
   reach?: number; keep?: number;          // near: px from which the light is felt (320, or look.reach); what stays afterwards, 0 to 1 (0.92)
   by?: string[];                          // near: only these lines light it
+  full?: number;                          // near: by this frame every letter is at full strength, wherever the light went
   level?: Key[]; move?: { at: number; len?: number; x?: number; y?: number; s?: number; rot?: number; curve?: Curve }[];
+  warm?: boolean;                         // letters come up like a filament: ember, then the light's colour, then the colour of the type
   fixed?: boolean; set?: boolean; last?: number;
 };
 export type Cam = { at: number; len?: number; curve?: Curve; v?: [number, number, number]; follow?: { line: string; run?: number; dx?: number; dy?: number; z?: number } };
@@ -150,6 +152,6 @@ const remembered = (film: Film, w: Word) => {
 export const wordLevels = (film: Film, w: Word, f: number): number[] => {
   const g = setting(film, w).glyphs, n = g.length, at = w.at ?? 0, out = w.out ?? film.frames + 99, fo = w.fadeOut ?? 7; if (f < at || f >= out + fo) return g.map(() => 0);
   const k = keyed(w.level, f, 1) * (f >= out ? 1 - CURVES.soft(f, out, fo) : 1);
-  if ((w.lit ?? "near") === "near") { const m = remembered(film, w); return g.map((_, i) => clamp(m[f * n + i]! * k)); }
+  if ((w.lit ?? "near") === "near") { const m = remembered(film, w), q = w.full === undefined ? 0 : CURVES.hand(f, w.full - 14, 14); return g.map((_, i) => clamp(Math.max(m[f * n + i]!, 0.97 * q + (1 - q) * m[f * n + i]!) * k)); }
   const b = setting(film, w).box; return g.map((q) => clamp(CURVES.soft(f + 1, at + (w.spread ?? 5) * (q.x0 - b[0]) / Math.max(1, b[2] - b[0]), w.in ?? 7) * k));
 };

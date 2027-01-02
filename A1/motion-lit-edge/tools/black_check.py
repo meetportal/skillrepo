@@ -34,9 +34,16 @@ if np.max(steps) > .02:
     bad.append("visible steps in the glow: render with GRAIN=2, or raise the rate")
 if max(top) > .03:
     bad.append(f"{100 * max(top):.1f} % of a frame is nearly white at frame {int(np.argmax(top))}: no longer a line of light")
-d6 = mean[6:] - mean[:-6] if k > 6 else np.zeros(1)
-turns = [i for i in range(1, len(d6)) if abs(d6[i]) > 6 and np.sign(d6[i]) != np.sign(d6[max(0, i - 10)]) and abs(d6[max(0, i - 10)]) > 6]
-if len(turns) > 2:
-    bad.append(f"the whole picture pulses at frames {turns[:6]}")
+# how often the whole picture goes up and down by more than 8 levels inside a second
+peaks, last, way = [], mean[0], 0
+for i, v in enumerate(mean):
+    if way >= 0 and v < last - 8 or way <= 0 and v > last + 8:
+        way = 1 if v > last else -1
+        peaks.append(i); last = v
+    elif way > 0 and v > last or way < 0 and v < last:
+        last = v
+pulse = [i for n, i in enumerate(peaks) if n >= 3 and i - peaks[n - 3] < 30]
+if pulse:
+    bad.append(f"the whole picture pulses at frames {pulse[:6]}")
 print("\n".join("FAULT " + q for q in bad) or "clean")
 sys.exit(bool(bad))

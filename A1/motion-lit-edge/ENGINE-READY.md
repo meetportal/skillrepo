@@ -3,7 +3,7 @@
 ```bash
 cd A1/motion-lit-edge
 (cd studio && bun install)
-python3 -m venv .venv && .venv/bin/pip install -q numpy scipy pillow opencv-python-headless fonttools brotli
+python3 -m venv .venv && .venv/bin/pip install -q numpy scipy pillow opencv-python-headless fonttools brotli skia-pathops
 export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1)
 .venv/bin/python tools/static_font.py <variable.ttf> studio/public/fonts/<Name>.ttf wght=500      # the kit needs static .ttf; put the licence beside it
 .venv/bin/python tools/new_reel.py --from lit-edge --id 327-hinglish-lit-edge --comp LitEdge327
