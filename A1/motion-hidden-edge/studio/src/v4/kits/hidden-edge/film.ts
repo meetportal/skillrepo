@@ -15,7 +15,8 @@ export type Move = {
   ink?: Ink;
   /** letters: "o", "ab" (the first place where this stands) or indices */ part?: string | number[];
   /** frames from letter to letter */ step?: number; from?: "left" | "right" | "middle" | "ends";
-  /** the letter rolls on its outline while `x` moves it */ roll?: boolean;
+  /** the letter rolls on its outline while `x` moves it, and ends upright; "free": ends as it comes, `spin` brings it upright later */ roll?: boolean | "free";
+  /** degrees the letter has turned */ spin?: number;
   /** false: no sound of its own; or the name of one */ sound?: false | string;
 };
 export type Push = [string, number?, number?, number?];
@@ -63,13 +64,15 @@ export const over = (film: Film, id: string | undefined, f: number, p: Pt) => {
 
 export const setOf = (film: Film, w: Word): SetWord => setWord(w.say, w.face ?? film.look.face, w.size, { track: w.track, align: w.align, pairs: w.pairs });
 export const life = (film: Film, w: Word): [number, number] => [w.in ?? 0, w.out ?? film.frames];
+/** px between the edge and the base line of a standing word: round letters hang a hair lower than flat ones and are not shaved; the same for all words of one size, so that base lines agree. With tails (stand "ink") it stands on the tail. */
+const sill = (film: Film, w: Word) => { const g = setOf(film, w), face = w.face ?? film.look.face; return (w.stand ?? (g.y1 > w.size * 0.06 ? "ink" : "base")) === "ink" ? g.y1 : setWord("o", face, w.size).y1; };
 /** t: from the base line to the far end of the ink, b: to the end that stands on the edge. Measured away from the edge. */
 const reach = (film: Film, w: Word) => {
-  const g = setOf(film, w), e = edgeById(film, w.edge), tail = g.y1 > w.size * 0.06;
+  const g = setOf(film, w), e = edgeById(film, w.edge);
   if (e.shows === "below") return { far: -g.y1, foot: -g.y0, sign: 1 };      // y of the base line = edge + foot when up is 1, edge + far when 0
   if (e.shows === "right") return { far: -g.x1, foot: -g.x0, sign: 1 };
   if (e.shows === "left") return { far: -g.x0, foot: -g.x1, sign: -1 };
-  return { far: -g.y0, foot: (w.stand ?? (tail ? "ink" : "base")) === "ink" ? -g.y1 : 0, sign: -1 };
+  return { far: -g.y0, foot: -sill(film, w), sign: -1 };
 };
 const partOf = (w: Word, g: SetWord, p?: string | number[]) => {
   if (p === undefined) return g.glyphs.map((q) => q.i); if (Array.isArray(p)) return p;
@@ -86,8 +89,8 @@ const own = (film: Film, w: Word, f: number): State => {
     const ids = partOf(w, g, m.part);
     ids.forEach((i, n) => {
       const l = letters[i]!, t = go(m, f, (m.step ?? 0) * rank(n, ids.length, m.from)); if (!t) return;
-      if (m.roll && m.x !== undefined) { const q = g.glyphs[i]!, r = (q.x1 - q.x0 + q.y1 - q.y0) / 4, d = m.x - l.x, half = Math.max(1, Math.round(Math.abs(d) / (Math.PI * r))); l.spin += Math.sign(d) * 180 * half * t; }
-      for (const k of ["up", "lift", "x", "rot"] as const) if (m[k] !== undefined) l[k] = mix(l[k], m[k]!, t);
+      if (m.roll && m.x !== undefined) { const q = g.glyphs[i]!, r = (q.x1 - q.x0 + q.y1 - q.y0) / 4, d = m.x - l.x, big = (w.moves ?? []).reduce((v, k) => k.s ?? v, a.s ?? 1), half = Math.abs(d) / (Math.PI * r * big); l.spin += Math.sign(d) * 180 * (m.roll === "free" ? half : Math.max(1, Math.round(half))) * t; }
+      for (const k of ["up", "lift", "x", "rot", "spin"] as const) if (m[k] !== undefined) l[k] = mix(l[k], m[k]!, t);
       if (m.ink !== undefined) { if (t >= 1) { l.ink = m.ink; delete l.ink2; } else l.ink2 = [m.ink, t]; }
     });
     if (m.s !== undefined) s = mix(s, m.s, go(m, f));
@@ -103,7 +106,7 @@ const pushedBy = (film: Film, w: Word, f: number, st: State, [id, gap = 0, a = 0
   const o = byId(film, id), os = stateOf(film, id, f), og = setOf(film, o), g = setOf(film, w), x = w.x ?? 540, ox = o.x ?? 540;
   const lo = Math.min(...g.glyphs.map((q, i) => x + q.x0 * st.s + st.letters[i]!.x)), hi = Math.max(...g.glyphs.map((q, i) => x + q.x1 * st.s + st.letters[i]!.x));
   let top = -1e9; og.glyphs.forEach((q, i) => { const l = os.letters[i]!; if (ox + q.x1 * os.s + l.x > lo && ox + q.x0 * os.s + l.x < hi) top = Math.max(top, height(film, o, os, l) - q.y0 * os.s); });
-  const foot = Math.min(...g.glyphs.map((_, i) => height(film, w, { ...st, push: 0 }, st.letters[i]!))) - ((w.stand ?? (g.y1 > w.size * 0.06 ? "ink" : "base")) === "ink" ? g.y1 * st.s : 0);
+  const foot = Math.min(...g.glyphs.map((_, i) => height(film, w, { ...st, push: 0 }, st.letters[i]!))) - sill(film, w) * st.s;
   const rise = edgeAt(film, w.edge, f).y - edgeAt(film, o.edge, f).y;   // the other may stand on an edge at another height
   return top <= 0 ? 0 : Math.max(0, top + Math.min(gap, top) + rise - foot);   // it pushes only from the moment it looks over the edge
 };

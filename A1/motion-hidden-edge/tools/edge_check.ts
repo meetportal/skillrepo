@@ -15,7 +15,7 @@ const stop = () => { for (const s of note) console.log("NOTE ", s); for (const s
 // ---------- names and values
 const KEYS = {
   film: "id frames look edges words camera grounds rest_from bed sounds auto fx_db bed_db", look: "ground ink signal face", edge: "id x y shows tilt moves", "edge move": "at len curve x y tilt",
-  word: "id say edge cut x y align size track pairs face ink start in out moves stand level on with stays loose tease set last", start: "up lift x rot s", move: "at len curve up lift x rot s ink part step from roll sound",
+  word: "id say edge cut x y align size track pairs face ink start in out moves stand level on with stays loose tease set last", start: "up lift x rot s", move: "at len curve up lift x rot s ink part step from roll spin sound",
   camera: "at len curve v", ground: "at ground ink signal", sound: "f s db note len to pan room", bed: "from to chord db bright fade fall",
 };
 const keys = (o: object, kind: keyof typeof KEYS, where: string) => { for (const [k, v] of Object.entries(o)) { if (!KEYS[kind].split(" ").includes(k)) F(`${where}: there is no "${k}"; a ${kind} has ${KEYS[kind]}`); if (typeof v === "number" && !Number.isFinite(v)) F(`${where}: "${k}" is ${v}, needs a number`); } };
