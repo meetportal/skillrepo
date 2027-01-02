@@ -24,6 +24,7 @@ export type Word = {
   id: string; say: string; edge?: string; cut?: string[]; x?: number; y?: number; align?: "c" | "l" | "r"; size: number; track?: number; pairs?: Record<string, number>; face?: string; ink?: Ink;
   start?: { up?: number; lift?: number; x?: number; rot?: number; s?: number }; in?: number; out?: number; moves?: Move[]; stand?: "base" | "ink"; level?: boolean;
   /** is pushed: never lower than the top of that word plus a gap in px, from frame, to frame; or a list of such */ on?: Push | Push[];
+  /** stands on the letters right under it instead of on the highest letter of the word: closer, as if it had settled */ nest?: boolean;
   /** goes with every move of the other word, from frame, to frame */ with?: string | [string, number?, number?];
   /** from this frame it keeps its place in the picture when its edge moves */ stays?: number;
   /** from this frame its own edge cuts it no more */ loose?: number;
@@ -105,7 +106,7 @@ const pushedBy = (film: Film, w: Word, f: number, st: State, [id, gap = 0, a = 0
   const [i, e] = life(film, byId(film, id)); if (f < Math.max(a, i) || f >= Math.min(z, e)) return 0;
   const o = byId(film, id), os = stateOf(film, id, f), og = setOf(film, o), g = setOf(film, w), x = w.x ?? 540, ox = o.x ?? 540;
   const lo = Math.min(...g.glyphs.map((q, i) => x + q.x0 * st.s + st.letters[i]!.x)), hi = Math.max(...g.glyphs.map((q, i) => x + q.x1 * st.s + st.letters[i]!.x));
-  let top = -1e9; og.glyphs.forEach((q, i) => { const l = os.letters[i]!; if (ox + q.x1 * os.s + l.x > lo && ox + q.x0 * os.s + l.x < hi) top = Math.max(top, height(film, o, os, l) - q.y0 * os.s); });
+  let top = -1e9; og.glyphs.forEach((q, i) => { const l = os.letters[i]!; if (!w.nest || (ox + q.x1 * os.s + l.x > lo && ox + q.x0 * os.s + l.x < hi)) top = Math.max(top, height(film, o, os, l) - q.y0 * os.s); });
   const foot = Math.min(...g.glyphs.map((_, i) => height(film, w, { ...st, push: 0 }, st.letters[i]!))) - sill(film, w) * st.s;
   const rise = edgeAt(film, w.edge, f).y - edgeAt(film, o.edge, f).y;   // the other may stand on an edge at another height
   return top <= 0 ? 0 : Math.max(0, top + Math.min(gap, top) + rise - foot);   // it pushes only from the moment it looks over the edge
