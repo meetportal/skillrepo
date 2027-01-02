@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, type FC, type ReactNode } from "react";
 import { AbsoluteFill } from "remotion";
 import { clamp, lin, mix, tint } from "./ease";
-import { cameraAt, lensesAt, pagesOf, papersAt, places, rowAt, solid, wordBox, type Film, type Lens, type Piece, type Row, type Word } from "./film";
+import { cameraAt, lensesAt, pagesOf, papersAt, places, rowAt, within, wordBox, type Film, type Lens, type Piece, type Row, type Word } from "./film";
 import { band, bend, edgeAt, sees } from "./optics";
 import type { Form } from "./type";
 export * from "./film";
@@ -32,9 +32,9 @@ const looks = (film: Film, page: string, f: number, where: "lens" | "page", pape
   return {
     bars: (r: Row) => bars.get(r) ?? [],
     ink: (r: Row, w: Word, p: Piece) => {
-      let c = name(r.block.ink ?? "ink"); const own = solid(p) ? over.get(w) : undefined;
+      let c = name(r.block.ink ?? "ink"); const body = within(w, p), own = body ? over.get(w) : undefined;
       for (const o of own ?? []) c = tint(c, o.ink, o.t);
-      for (const d of r.block.dim ?? []) { if (d.only && d.only !== where) continue; if (d.but && solid(p) && places(film, d.but, page).some((q) => q.words.includes(w))) continue; c = tint(c, paper, clamp(d.to) * lin(f, d.at, d.at + (d.len ?? 10))); }
+      for (const d of r.block.dim ?? []) { if (d.only && d.only !== where) continue; if (d.but && body && places(film, d.but, page).some((q) => q.words.includes(w))) continue; c = tint(c, paper, clamp(d.to) * lin(f, d.at, d.at + (d.len ?? 10))); }
       return c;
     },
   };

@@ -50,6 +50,8 @@ const FORMS: Record<Small, (r: number) => Form> = {
 
 /** Letters and figures, not the marks round them. */
 export const solid = (p: Piece) => p.ch === undefined || /[\p{L}\p{N}]/u.test(p.ch);
+/** Belongs to the word itself: the point in a web address does, a question mark after it does not. */
+export const within = (w: Word, p: Piece) => { const s = w.pieces.filter(solid); return !s.length || (p.px >= s[0]!.px && p.px <= s[s.length - 1]!.px); };
 const fail = (film: string, m: string) => { throw new Error(`${film}: ${m}`); };
 const plain = (w: string) => w.toLowerCase().replace(/’/g, "'").replace(/^[^\p{L}\p{N}@]+|[^\p{L}\p{N}@]+$/gu, "");
 /** "domain*" is also domains, domain's. */
