@@ -1,0 +1,4 @@
+.venv/
+out/
+node_modules/
+studio/public/vo/**/vo.wav
