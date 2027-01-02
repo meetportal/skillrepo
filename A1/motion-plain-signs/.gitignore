@@ -1,0 +1,11 @@
+.venv/
+out/
+node_modules/
+__pycache__/
+studio/public/vo/*/vo.wav
+reels/starter-plain-signs*/
+studio/public/vo/*
+!studio/public/vo/*-plain-signs/
+studio/public/fonts/*.ttf
+tools/_*
+studio/_*
