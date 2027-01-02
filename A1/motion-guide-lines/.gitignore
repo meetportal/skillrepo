@@ -1,0 +1,7 @@
+.venv/
+out/
+node_modules/
+reels/starter-guide-lines/
+studio/public/vo/*
+!studio/public/vo/*-guide-lines/
+studio/public/vo/*/vo.wav

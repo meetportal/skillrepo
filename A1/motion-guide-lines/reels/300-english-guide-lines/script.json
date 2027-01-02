@@ -1,0 +1,14 @@
+{
+ "title": "Some assembly required",
+ "language": "english",
+ "voice_name": "Brian (ElevenLabs premade)",
+ "language_code": "en",
+ "voice_settings": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.3,
+  "speed": 1.0
+ },
+ "model_id": "eleven_v4",
+ "script": "Some assembly required. Do not use your main domain. People skip this page. Fit the sending domains first. Next, the records. Small parts. Easy to lose. Now warm it up. Slowly. If you're bored, you're doing it right. Only then... press send. Or skip the manual. Mailinfra arrives assembled. Start free at mailinfra.co."
+}
