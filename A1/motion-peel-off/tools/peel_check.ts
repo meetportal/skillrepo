@@ -5,7 +5,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { inside } from "../studio/src/v4/kits/peel-off/clip";
 import { clamp } from "../studio/src/v4/kits/peel-off/ease";
-import { build, Film, flap, groundAt, inkOf, mapOf, poseOf, there, turn } from "../studio/src/v4/kits/peel-off/film";
+import { build, Film, flap, groundAt, inkOf, mapOf, poseOf, there, turn, view } from "../studio/src/v4/kits/peel-off/film";
 import { scene } from "../studio/src/v4/kits/peel-off/scene";
 import { bounds } from "../studio/src/v4/kits/peel-off/shapes";
 import { Pt } from "../studio/src/v4/kits/peel-off/type";
@@ -50,8 +50,8 @@ for (const m of b.made) for (let f = Math.max(0, m.shows); f < Math.min(N, m.gon
     if (k.i < m.i || isOn(m.s.id, k.s.id) || q.peel > 0.01 || q.lift > 1 || root(k.s.id) === k.s.id && k.s.shape.of) continue;
     const a = lies(m.s.id, f), c = lies(k.s.id, f); if (c.flat().some((v) => inside(a, v)) || a.flat().some((v) => inside(c, v))) once(bad, `"${k.s.id}" lies on "${m.s.id}" and does not go with it when it is peeled at ${f}: give "${k.s.id}" on: "${m.s.id}", or set it under it in the list`); } }
 // 3. every peel uncovers something
-for (const m of b.made) { const st = m.steps.filter((s) => "peel" in s.end && s.end.peel! > s.start.peel! + 0.15 && !s.first && s.curve !== "cut"); if (!st.length || m.s.back?.say || m.s.shape.sheet || m.s.takes) continue; const s = st[st.length - 1]!, f = Math.min(N - 1, s.at + (s.len ?? 1) + 3), a = lies(m.s.id, s.at);
-  const words = scene(film, f).flatMap((p) => p.fills.filter((q) => !q.edge && p.id !== m.s.id)).flatMap((q) => q.loops.flat()); if (!words.some((w) => inside(a, w)) && !b.made.some((k) => k !== m && there(b, k, f) && lies(k.s.id, f).flat().some((w) => inside(a, w)))) note.push(`nothing stands under "${m.s.id}" when it is peeled at ${s.at}: every peel should uncover a meaning`); }
+for (const m of b.made) { const st = m.steps.filter((s) => "peel" in s.end && s.end.peel! > s.start.peel! + 0.15 && !s.first && s.curve !== "cut"); if (!st.length || m.s.back?.say || m.s.shape.sheet || m.s.takes) continue; const s = st[st.length - 1]!, f = Math.min(N - 1, s.at + (s.len ?? 1) + 3), a = lies(m.s.id, s.at), cam = view(film, f);
+  const words = scene(film, f).flatMap((p) => p.fills.filter((q) => !q.edge && p.id !== m.s.id)).flatMap((q) => q.loops.flat()).map(([x, y]): Pt => [cam[0] + (x - 540) / cam[2], cam[1] + (y - 960) / cam[2]]); if (!words.some((w) => inside(a, w)) && !b.made.some((k) => k !== m && there(b, k, f) && lies(k.s.id, f).flat().some((w) => inside(a, w)))) note.push(`nothing stands under "${m.s.id}" when it is peeled at ${s.at}: every peel should uncover a meaning`); }
 // 4. print on the back must lie on the free part
 for (const m of b.made) { const k = m.s.back; if (!k?.say) continue; const from = k.from ?? m.steps.find((s) => s.from !== undefined)?.from ?? "tr", z = flap(b, m, k.stop ?? 0.5, from), pts = inkOf({ say: k.say, size: k.size ?? 120, x: k.x, y: k.y, font: k.font, rot: k.rot }, film.look).flat().map((p) => p[0] * z.n[0] + p[1] * z.n[1]), lo = Math.min(...pts), hi = Math.max(...pts), a = Math.min(z.roll, z.end), c = Math.max(z.roll, z.end);
   if (lo < a + 8 || hi > c - 8) bad.push(`the print on the back of "${m.s.id}" runs from ${Math.round(lo)} to ${Math.round(hi)} along the peel, the paper lies from ${Math.round(a)} to ${Math.round(c)}: move it (x, y from the middle), make it smaller, or peel further (stop)`);

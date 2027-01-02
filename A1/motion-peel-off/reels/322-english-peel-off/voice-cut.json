@@ -1,0 +1,16 @@
+{"voice": "Brian", "lead": 0.12, "tempo": 1.07, "lines": [
+ ["87-english-receipt-printer", 0.0, 2.05, 0.36],
+ ["87-english-receipt-printer", 2.56, 4.34, 0.2],
+ ["87-english-receipt-printer", 4.64, 5.42, 0.78],
+ ["87-english-receipt-printer", 5.77, 6.46, 0.16],
+ ["87-english-receipt-printer", 6.66, 7.39, 0.58],
+ ["87-english-receipt-printer", 7.72, 9.74, 0.18],
+ ["87-english-receipt-printer", 10.15, 11.14, 0.88],
+ ["87-english-receipt-printer", 13.84, 15.08, 0.22],
+ ["87-english-receipt-printer", 15.34, 16.5, 0.42],
+ ["87-english-receipt-printer", 17.03, 17.66, 0.84],
+ ["87-english-receipt-printer", 20.23, 22.11, 0.22],
+ ["87-english-receipt-printer", 22.46, 23.71, 0.52],
+ ["87-english-receipt-printer", 28.35, 29.15, 1.0],
+ ["87-english-receipt-printer", 32.04, 34.72, 0.1],
+ ["87-english-receipt-printer", 34.9, 37.02, 0.72]]}
