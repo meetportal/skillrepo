@@ -18,10 +18,11 @@ export type Move = {
   /** the letter rolls on its outline while `x` moves it */ roll?: boolean;
   /** false: no sound of its own; or the name of one */ sound?: false | string;
 };
+export type Push = [string, number?, number?, number?];
 export type Word = {
   id: string; say: string; edge?: string; cut?: string[]; x?: number; y?: number; align?: "c" | "l" | "r"; size: number; track?: number; pairs?: Record<string, number>; face?: string; ink?: Ink;
   start?: { up?: number; lift?: number; x?: number; rot?: number; s?: number }; in?: number; out?: number; moves?: Move[]; stand?: "base" | "ink"; level?: boolean;
-  /** is pushed: never lower than the top of that word plus a gap in px, from frame, to frame */ on?: [string, number?, number?, number?];
+  /** is pushed: never lower than the top of that word plus a gap in px, from frame, to frame; or a list of such */ on?: Push | Push[];
   /** goes with every move of the other word, from frame, to frame */ with?: string | [string, number?, number?];
   /** from this frame it keeps its place in the picture when its edge moves */ stays?: number;
   /** from this frame its own edge cuts it no more */ loose?: number;
@@ -95,13 +96,16 @@ const own = (film: Film, w: Word, f: number): State => {
 };
 /** Where a letter is, before the edge tilts: along and away from it, px. */
 const height = (film: Film, w: Word, st: State, l: Letter) => { const r = reach(film, w); return r.sign === -1 && flat(edgeById(film, w.edge)) ? mix(-r.far, -r.foot, l.up) * st.s + l.lift + st.push : 0; };
-const pushed = (film: Film, w: Word, f: number, st: State): number => {
-  if (!w.on) return 0; const [id, gap = 0, a = 0, z = film.frames] = w.on; if (f < a || f >= z) return 0;
+export const pushesOf = (w: Word): Push[] => (!w.on ? [] : Array.isArray(w.on[0]) ? (w.on as Push[]) : [w.on as Push]);
+const pushed = (film: Film, w: Word, f: number, st: State): number => Math.max(0, ...pushesOf(w).map((p) => pushedBy(film, w, f, st, p)));
+const pushedBy = (film: Film, w: Word, f: number, st: State, [id, gap = 0, a = 0, z = film.frames]: Push): number => {
+  const [i, e] = life(film, byId(film, id)); if (f < Math.max(a, i) || f >= Math.min(z, e)) return 0;
   const o = byId(film, id), os = stateOf(film, id, f), og = setOf(film, o), g = setOf(film, w), x = w.x ?? 540, ox = o.x ?? 540;
   const lo = Math.min(...g.glyphs.map((q, i) => x + q.x0 * st.s + st.letters[i]!.x)), hi = Math.max(...g.glyphs.map((q, i) => x + q.x1 * st.s + st.letters[i]!.x));
   let top = -1e9; og.glyphs.forEach((q, i) => { const l = os.letters[i]!; if (ox + q.x1 * os.s + l.x > lo && ox + q.x0 * os.s + l.x < hi) top = Math.max(top, height(film, o, os, l) - q.y0 * os.s); });
   const foot = Math.min(...g.glyphs.map((_, i) => height(film, w, { ...st, push: 0 }, st.letters[i]!))) - ((w.stand ?? (g.y1 > w.size * 0.06 ? "ink" : "base")) === "ink" ? g.y1 * st.s : 0);
-  return top <= 0 ? 0 : Math.max(0, top + Math.min(gap, top) - foot);   // it pushes only from the moment it looks over the edge
+  const rise = edgeAt(film, w.edge, f).y - edgeAt(film, o.edge, f).y;   // the other may stand on an edge at another height
+  return top <= 0 ? 0 : Math.max(0, top + Math.min(gap, top) + rise - foot);   // it pushes only from the moment it looks over the edge
 };
 const memo = new WeakMap<Film, Map<string, State>>();
 export const stateOf = (film: Film, id: string, f: number): State => {
