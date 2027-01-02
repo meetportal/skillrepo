@@ -13,7 +13,7 @@ const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((
 // 1. names and values
 const KEYS: Record<string, string> = {
   film: "id frames look sentences floods back rest_from bed sounds clicks fx_db bed_db", look: "ground ink slot pale face track",
-  sentence: "id text x y size align v leading face track ink slot plate in out place slots accent set", fill: "at how len word size fit dir step ink gap line list stops above below close start from depth hold sound",
+  sentence: "id text x y size align v leading face track ink slot plate in out place slots accent set", fill: "at how len word size fit dir step ink gap line list stops above below close start from depth hold sound apart mark",
   move: "at len how dir keep", place: "at len x y size align v curve", accent: "at slot len", flood: "at len from ink out", back: "at len to", sound: "f s db note to len pan room", bed: "from to chord db fade fall bright",
 };
 const SOUNDS = "page slip tap click tick key thud deep pluck glass pop air drag draw stretch rim tom hat dot lift swish marker sheet crease land pat stamp tear ink".split(" ");
@@ -85,7 +85,7 @@ for (let f = 0; f < N; f++) {
 }
 for (const t of texts) { const o = open.get(t.who); void o; if (!t.set && (t.box[0]! < 68 || t.box[2]! > 1012 || t.box[1]! < 268 || t.box[3]! > 1302)) fault.push(`"${t.say}" at ${t.in} leaves the reading zone x 70 to 1010, y 270 to 1300: it covers x ${t.box[0]} to ${t.box[2]}, y ${t.box[1]} to ${t.box[3]}`); if (t.size < 44) fault.push(`"${t.say}" at ${t.in}: ${t.size} px is too small, 44 at least`); }
 // what is new in a reading decides how long it needs
-const json = texts.map((t, i) => { const bare = (w: string) => w.replace(/[.,!?;:]/g, ""), was = texts.slice(0, i).filter((q) => q.who === t.who).at(-1), old = new Set((was?.say ?? "").split(" ").map(bare)), fresh = t.say.split(" ").filter((w) => !old.has(bare(w))).join(" "), need = fresh ? 10 + 6 * fresh.split(" ").length : 0; if (!t.set && t.out - t.in + 6 < need && !texts.some((q) => q !== t && q.say === t.say && q.out - q.in + 6 >= need)) fault.push(`"${t.say}" stands ${t.out - t.in} frames from ${t.in} on, needs ${need} for what is new in it (${fresh})`); return { ...t, say: fresh || t.say, whole: t.say }; });
+const json = texts.map((t, i) => { const bare = (w: string) => w.replace(/[.,!?;:]/g, ""), was = texts.slice(0, i).filter((q) => q.who === t.who).at(-1), old = new Set((was?.say ?? "").split(" ").map(bare)), fresh = t.say.split(" ").filter((w) => !old.has(bare(w))).join(" "), need = fresh ? 10 + 6 * fresh.split(" ").length : 0; let end = t.out; for (const q of texts.slice(i + 1)) { if (q.who !== t.who) continue; const has = new Set(q.say.split(" ").map(bare)); if (fresh && fresh.split(" ").every((w) => has.has(bare(w)))) end = q.out; else break; } if (!t.set && end - t.in + 6 < need && !texts.some((q) => q !== t && q.say === t.say && q.out - q.in + 6 >= need)) fault.push(`"${t.say}" stands ${t.out - t.in} frames from ${t.in} on, needs ${need} for what is new in it (${fresh})`); return { ...t, say: fresh || t.say, whole: t.say }; });
 // a word can be read about six frames before it lies quite still
 const longest = texts.reduce((a, t) => (t.out - t.in > a.out - a.in ? t : a), texts[0]!); if (longest && longest.out < N && longest.out - longest.in > 110) note.push(`"${longest.say}" stands ${longest.out - longest.in} frames without a change`);
 const out = path.resolve(import.meta.dir, "../reels", film.id); mkdirSync(out, { recursive: true });

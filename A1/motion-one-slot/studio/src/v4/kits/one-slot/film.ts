@@ -8,7 +8,7 @@ export type Fill = {
   /** The new word; \n makes several lines. */ word?: string;
   /** Size times that of the sentence, or a width in px the word is fitted to. */ size?: number; fit?: number;
   /** roll, lift: 1 upwards (default), -1 downwards. push: 1 from the left, -1 from the right. */ dir?: 1 | -1;
-  /** Frames from letter to letter (0.5). */ step?: number; ink?: string;
+  /** Frames from letter to letter (0.5). */ step?: number; /** roll, lift, two lines: they come out of the seam between them, one up, one down. */ apart?: boolean; /** keep: so many frames the new letters have the slot colour before they take the ink. */ mark?: number; ink?: string;
   /** empty: px that stay open; line: a rule marks the blank. */ gap?: number; line?: boolean;
   /** wheel: the words, where it stops ([frame, number of the word from 0]), how many neighbours are seen, when it closes. */
   list?: string[]; stops?: [number, number, number?][]; above?: number; below?: number; close?: number; start?: number;
@@ -185,8 +185,10 @@ export const sentenceAt = (film: Film, s: Sentence, f0: number): Live | undefine
   const refuseAt = (q: Fill) => { const L = q.len ?? LEN.refuse, a = q.at, in_ = Math.round(L * 0.4), h = q.hold ?? 2; return { a, hit: a + in_, off: a + in_ + h, end: a + L + h }; };
   for (const q of plan.fills) {
     if (q.f.how === "drop") { const hit = q.f.at + (q.f.len ?? LEN.drop) * 0.72, t = f - hit; if (t >= 0 && t < 14) ky += s.size * 0.045 * Math.exp(-t / 2.6) * Math.cos(t * 0.62); }
-    if (q.f.how === "refuse") { const r = refuseAt(q.f); if (f >= r.a && f < r.end) moving = true; const t = f - r.hit, v = t < 0 ? 0 : f < r.off ? soft(f, r.hit - 1, 4) : Math.exp(-(f - r.off) / 2.4) * Math.cos((f - r.off) * 0.6), p = s.size * 0.075 * v; if (t >= 0 && f < r.off + 16) shove[q.slot] = q.f.from === "right" ? [-p, 0] : q.f.from === "left" ? [p, 0] : [0, -p]; }
+    if (q.f.how === "refuse") { const r = refuseAt(q.f); if (f >= r.a && f < r.end) moving = true; const t = f - r.hit, v = t < 0 ? 0 : f < r.off ? soft(f, r.hit - 1, 4) : Math.exp(-(f - r.off) / 2.4) * Math.cos((f - r.off) * 0.6), p = (pos.get((cur[q.slot] ?? [])[0]?.id ?? "")?.size ?? s.size) * 0.075 * v; if (t >= 0 && f < r.off + 16) shove[q.slot] = q.f.from === "right" ? [-p, 0] : q.f.from === "left" ? [p, 0] : [0, -p]; }
   }
+  // what stands in the same line is pushed with it
+  for (const line of parse(s.text).rows) { const hit = line.map((q) => ("slot" in q ? shove[q.slot] : undefined)).find(Boolean); if (hit) for (const q of line) if ("slot" in q) shove[q.slot] = hit; }
   const inks: Ink[] = [], plates: Plate[] = [], slots: Live["slots"] = {}, ink0 = s.ink ?? film.look.ink, acc0 = s.slot ?? film.look.slot;
   const names = parse(s.text).rows.flat().filter((p): p is { slot: string } => "slot" in p).map((p) => p.slot), accents = (s.accent ?? [{ at: -1e5, slot: names[names.length - 1] ?? "" }]).filter((a) => alive(a.at));
   const accent = (k: string) => { let v = 0; for (const a of accents) if (f >= a.at) v = mix(v, a.slot === k ? 1 : 0, lin(f, a.at, a.at + (a.len ?? 4))); return v; };
@@ -194,6 +196,8 @@ export const sentenceAt = (film: Film, s: Sentence, f0: number): Live | undefine
     const row: [number, number, number, number] | undefined = o.clip ? [-4000, o.clip[0], 4000, o.clip[1]] : undefined;
     setWord(text, face, track).glyphs.forEach((g, i) => inks.push({ g, x: p.x + g.x * p.size + (o.dx?.(i) ?? 0), y: p.y + (o.dy?.(i) ?? 0), size: p.size * (o.sz?.(i) ?? 1), ink, clip: row, who, still: o.still ?? true }));
   };
+  // what falls in comes as one block and pushes out what stands there as one block
+  const blockOf = (now: Item[], p: Spot) => { const q = now.map((i) => pos.get(i.id)).filter((v): v is Spot => !!v), a = q.length ? q : [p], y0 = Math.min(...a.map((v) => v.y - asc * v.size)), y1 = Math.max(...a.map((v) => v.y + desc * v.size)); return { y0, y1, h: y1 - y0 }; };
   const row = (p: Spot): [number, number] => [p.y - asc * p.size, p.y + desc * p.size], high = (p: Spot) => (asc + desc) * p.size;
   // in and out of the fixed words: one after another, each out of its own line
   let order = 0; const wholeIn = (p: Spot, n: number) => { let y = 0, hit = false; if (enter && f < enter.at + (enter.len ?? 12) + n * 2 + 2) { const t = enter.how === "cut" ? 1 : soft(f, enter.at + n * 2, enter.len ?? 12); y += (enter.dir ?? 1) * (1 - t) * high(p); hit = t < 1; } if (exit && f >= exit.at) { const t = exit.how === "cut" ? 1 : leave(f, exit.at + n, exitLen); y -= (exit.dir ?? 1) * t * high(p); hit = true; } return { y, hit }; };
@@ -210,7 +214,7 @@ export const sentenceAt = (film: Film, s: Sentence, f0: number): Live | undefine
     const k = p.slot; if (gone(k)) return; const a = accent(k), colour = (i: Item) => i.ink ?? tint(ink0, acc0, a), sh = shove[k] ?? [0, 0], keep = exit?.keep?.includes(k), w0 = (q: Spot) => (keep && f >= (exit?.at ?? 1e9) ? { y: 0, hit: false } : wholeIn(q, order)); order++;
     const mine = plan.fills.filter((q) => q.slot === k), wheel = mine.find((q) => q.f.how === "wheel" && f >= q.f.at && f < (q.f.close ?? q.stops!.at(-1)!.at + q.stops!.at(-1)!.len + 4) + 8);
     const arriving = new Map<string, { q: (typeof mine)[number]; i: number }>(), leaving: { q: (typeof mine)[number]; item: Item }[] = [];
-    for (const q of mine) { if (f < q.f.at || q.f.how === "wheel" || q.f.how === "refuse" || q.f.how === "size") continue; const L = q.f.len ?? LEN[q.f.how], long = L + 16 + (q.f.step ?? 0.5) * 20; const had = new Set(q.old.map((i) => i.id)); if (f < q.f.at + long) { q.now.forEach((i, n) => { if (!had.has(i.id)) arriving.set(i.id, { q, i: n }); }); const now = new Set(q.now.map((i) => i.id)); for (const i of q.old) if (!now.has(i.id)) leaving.push({ q, item: i }); } }
+    for (const q of mine) { if (f < q.f.at || q.f.how === "wheel" || q.f.how === "refuse" || q.f.how === "size") continue; const L = q.f.len ?? LEN[q.f.how], long = L + 16 + (q.f.step ?? 0.5) * 20 + (q.f.mark ?? 0); const had = new Set(q.old.map((i) => i.id)); if (f < q.f.at + long) { q.now.forEach((i, n) => { if (!had.has(i.id)) arriving.set(i.id, { q, i: n }); }); const now = new Set(q.now.map((i) => i.id)); for (const i of q.old) if (!now.has(i.id)) leaving.push({ q, item: i }); } }
     const clash = (q: (typeof mine)[number]) => mine.some((o) => o !== q && o.f.at > q.f.at && f >= o.f.at && o.f.how !== "refuse" && o.f.how !== "size" && o.f.how !== "add");
     if (!wheel) for (const { q, item } of leaving) {
       const at = pos.get(item.id); if (!at || item.gap !== undefined || clash(q) || f >= q.f.at + leaveLen(q.f, item.text.length)) continue;
@@ -220,10 +224,10 @@ export const sentenceAt = (film: Film, s: Sentence, f0: number): Live | undefine
       else if (q.f.how === "lift") go((i) => -d * leave(f, q.f.at + i * st * 0.6, L * 0.4) * H, true);
       else if (q.f.how === "empty") go((i) => -d * leave(f, q.f.at + i * st * 0.6, L) * H, true);
       else if (q.f.how === "push") { const nw = Math.max(...q.now.map((i) => setWord(i.text, face, track).w * (lays.at(-1)!.spots.get(i.id)?.size ?? pos.get(i.id)?.size ?? at.size)), 0), run_ = pushRun(d, nw, pos.get(q.now[0]?.id ?? "") ?? at), t = soft(f, q.f.at, L); const gap = at.size * 0.5; const head = d > 0 ? (pos.get(q.now[0]?.id ?? "")?.x ?? at.x) + nw - run_ * (1 - t) + gap : 0; const throw_ = d * leave(f, q.f.at + L * 0.3, L * 0.7) * (d > 0 ? 1120 - at.x : at.x + setWord(text, face, track).w * at.size + 40); go(() => 0, false, () => throw_ + (d > 0 ? Math.max(0, head - at.x) : Math.min(0, (pos.get(q.now[0]?.id ?? "")?.x ?? at.x) + run_ * (1 - t) - gap - (at.x + setWord(text, face, track).w * at.size)))); }
-      else if (q.f.how === "drop") { const hit = q.f.at + L * 0.5; go(() => (f < hit ? 0 : 1 * fall(f, hit, 12) * (1990 - at.y + asc * at.size)), false); }
+      else if (q.f.how === "drop") { const n = L * 0.72, hit = q.f.at + n, B = blockOf(q.now, at), u = Math.max(0, f - hit); go(() => B.h * (fall(f, q.f.at, n) + (2.1 * u) / n + 0.02 * u * u), false); }
       else if (q.f.how === "keep") { const c = common(text, q.now[0]?.text ?? ""), N = [...text].filter((x) => x !== " ").length, sp = (i: number) => i; go((i) => -d * soft(f, q.f.at, L) * H, true, undefined, (i) => sp(i) >= c.p && sp(i) < N - c.s); }
       else off = false;
-      if (off) moving = true;
+      if (off && !(q.f.how === "drop" && f > q.f.at + L)) moving = true;
     }
     const nowItems = wheel ? [] : cur[k] ?? [];
     nowItems.forEach((item, n) => {
@@ -231,14 +235,15 @@ export const sentenceAt = (film: Film, s: Sentence, f0: number): Live | undefine
       if (item.gap !== undefined) { if (s.plate) plates.push({ x: at.x - PAD * at.size, y: at.y - (F.cap / U) * at.size - PAD * 1.5 * at.size, w: item.gap + 2 * PAD * at.size, h: (F.cap / U) * at.size + 3 * PAD * at.size, ink: s.plate }); if (item.line) plates.push({ x: at.x, y: at.y + 0.06 * at.size, w: item.gap * (arr ? settle(f, arr.q.f.at, 9) : 1), h: Math.max(6, at.size * 0.07), ink: acc0 }); return; }
       if (n === 0) slots[k] = { x: at.x, y: at.y, w: setWord(item.text, face, track).w * at.size, h: high(at), text: nowItems.map((i) => i.text).join(" ") };
       if (!arr) { put(item.text, base, colour(item), k, { dy: () => w.y, clip: w.hit ? row(base) : undefined }); return; }
-      const q = arr.q, L = q.f.len ?? LEN[q.f.how], st = q.f.step ?? 0.5, d = q.f.dir ?? 1, H = high(at), N = setWord(item.text, face, track).glyphs.length, t0 = q.f.at + arr.i * 3; let sz: ((i: number) => number) | undefined, dx: ((i: number) => number) | undefined, dy: ((i: number) => number) | undefined, clip = true, done = f >= t0 + L + N * st;
-      if (q.f.how === "roll" || q.f.how === "add") dy = (i) => d * (1 - soft(f, t0 + i * st, L)) * H;
-      else if (q.f.how === "lift") dy = (i) => d * (1 - soft(f, t0 + L * 0.45 + i * st, L * 0.7)) * H;
+      const q = arr.q, L = q.f.len ?? LEN[q.f.how], st = q.f.step ?? 0.5, d = q.f.dir ?? 1, H = high(at), N = setWord(item.text, face, track).glyphs.length, t0 = q.f.at + (q.f.apart ? 0 : arr.i * 3); let sz: ((i: number) => number) | undefined, dx: ((i: number) => number) | undefined, dy: ((i: number) => number) | undefined, clip = true, done = f >= t0 + L + N * st;
+      if (q.f.how === "roll" || q.f.how === "add") dy = (i) => (q.f.apart && arr.i % 2 ? -d : d) * (1 - soft(f, t0 + i * st, L)) * H;
+      else if (q.f.how === "lift") dy = (i) => (q.f.apart && arr.i % 2 ? -d : d) * (1 - soft(f, t0 + L * 0.45 + i * st, L * 0.7)) * H;
       else if (q.f.how === "push") { const run_ = pushRun(d, setWord(item.text, face, track).w * at.size, at); dx = () => -d * run_ * (1 - soft(f, t0, L)); clip = false; done = f >= t0 + L; }
-      else if (q.f.how === "drop") { dy = () => -(1 - fall(f, q.f.at, L * 0.72)) * H; done = f >= q.f.at + L; }
+      else if (q.f.how === "drop") { const B = blockOf(q.now, at); dy = () => -(1 - fall(f, q.f.at, L * 0.72)) * B.h; done = f >= q.f.at + L; if (!done) { put(item.text, base, colour(item), k, { dy, clip: [B.y0 + ky, B.y1 + ky], still: false }); moving = true; return; } }
       else if (q.f.how === "keep") { const o = q.old[0], ow = o && setWord(o.text, face, track), op = o && pos.get(o.id), c = common(o?.text.replace(/ /g, "") ?? "", item.text.replace(/ /g, "")), me = setWord(item.text, face, track), from = (i: number) => (i < c.p ? i : i >= N - c.s ? ow!.glyphs.length - (N - i) : -1); dx = (i) => { const j = from(i); if (j < 0 || !op) return 0; return (1 - soft(f, t0, L)) * (op.x + ow!.glyphs[j]!.x * op.size - (at.x + me.glyphs[i]!.x * at.size)); }; sz = (i) => (from(i) >= 0 && op ? mix(op.size / at.size, 1, soft(f, t0, L)) : 1); dy = (i) => (from(i) >= 0 ? (op ? (1 - soft(f, t0, L)) * (op.y - at.y) : 0) : d * (1 - soft(f, t0 + 1, L)) * H); }
       else done = true;
-      if (!done) moving = true; put(item.text, base, colour(item), k, { dx, dy, sz, clip: clip && !done ? row(base) : undefined, still: done });
+      if (!done) moving = true; const begin = inks.length; put(item.text, base, colour(item), k, { dx, dy, sz, clip: clip && !done ? row(base) : undefined, still: done });
+      const m = q.f.how === "keep" ? q.f.mark ?? 0 : 0; if (m && f < q.f.at + m + 10) { const c = common(q.old[0]?.text.replace(/ /g, "") ?? "", item.text.replace(/ /g, "")); inks.slice(begin).forEach((g, i) => { if (i >= c.p && i < N - c.s) g.ink = tint(acc0, colour(item), lin(f, q.f.at + m, q.f.at + m + 10)); }); }
     });
     if (wheel) {
       const q = wheel, fl = q.f, list = fl.list!, sizes = { size: fl.size, fit: undefined }, poseSize = pos.get(`${r}.0`)?.size ?? s.size, size = (fl.fit ? fitSize(list[q.stops!.at(-1)!.to]! + tailOf(s, k), fl.fit, face, track) : poseNow(plan, f).size * (sizes.size ?? 1)) || poseSize, pitch = size * 1.06;
@@ -255,7 +260,7 @@ export const sentenceAt = (film: Film, s: Sentence, f0: number): Live | undefine
     for (const q of mine) if (q.f.how === "refuse") {
       const z = refuseAt(q.f); if (f < z.a || f >= z.end) continue;
       const held = cur[k] ?? [], first = held[0] && pos.get(held[0].id), lastItem = held.at(-1), at = first ?? emptySpot(plan, lays, pos, line, r, n) ?? { x: s.x, y: s.y, size: s.size }, size = q.f.fit ? fitSize(q.f.word!, q.f.fit, face, track) : at.size * (q.f.size ?? 1), wd = setWord(q.f.word!, face, track), dep = q.f.depth ?? 0.5, side = q.f.from ?? "below";
-      const top = -Math.min(...wd.glyphs.map((g) => g.box[1])), low = (t: string) => Math.max(...setWord(t, face, track).glyphs.map((g) => g.box[3]), 0), la = lastItem ? pos.get(lastItem.id)! : at, rest = held.length ? { x: side === "right" ? la.x + setWord(lastItem!.text, face, track).w * la.size + 0.34 * at.size : side === "left" ? at.x - wd.w * size - 0.1 * at.size : at.x, y: side === "below" ? la.y + low(lastItem!.text) * la.size + top * size + 0.02 * at.size : la.y } : { x: side === "below" ? at.x : at.x + (1 - dep) * (side === "right" ? 1 : -1) * wd.w * size, y: side === "below" ? at.y + (1 - dep) * size : at.y };
+      const top = -Math.min(...wd.glyphs.map((g) => g.box[1])), low = (t: string) => Math.max(...setWord(t, face, track).glyphs.map((g) => g.box[3]), 0), la = lastItem ? pos.get(lastItem.id)! : at, rest = held.length ? { x: side === "right" ? la.x + setWord(lastItem!.text, face, track).w * la.size + 0.34 * at.size : side === "left" ? at.x - wd.w * size - 0.1 * at.size : at.x, y: side === "below" ? la.y + low(lastItem!.text) * la.size + top * size + 0.06 * at.size : la.y } : { x: side === "below" ? at.x : at.x + (1 - dep) * (side === "right" ? 1 : -1) * wd.w * size, y: side === "below" ? at.y + (1 - dep) * size : at.y };
       const far = side === "below" ? 1960 + asc * size - rest.y : side === "right" ? 1120 - rest.x : -(rest.x + wd.w * size + 40), t = f < z.hit ? soft(f, z.a, z.hit - z.a) : f < z.off ? 1 : 1 - fall(f, z.off, z.end - z.off), give = (shove[k] ?? [0, 0]);
       put(q.f.word!, { x: rest.x + (side === "below" ? 0 : (1 - t) * far) + (f < z.off ? give[0] : 0), y: rest.y + (side === "below" ? (1 - t) * far : 0) + (f < z.off ? give[1] : 0), size }, q.f.ink ?? s.plate ?? acc0, `${k}!`, { still: false });
     }
@@ -265,7 +270,7 @@ export const sentenceAt = (film: Film, s: Sentence, f0: number): Live | undefine
   return { id: s.id, inks, plates, stop, slots, says: says.replace(/\s+/g, " ").replace(/ ([.,!?])/g, "$1").trim(), moving };
 };
 /** Frames until a word has left its slot. */
-const leaveLen = (q: Fill, letters: number) => { const L = q.len ?? LEN[q.how], st = (q.step ?? 0.5) * letters; return q.how === "drop" ? L * 0.5 + 12 : q.how === "cut" || q.how === "add" || q.how === "size" ? 0 : q.how === "push" ? L : q.how === "lift" ? L * 0.4 + st * 0.6 : L + st; };
+const leaveLen = (q: Fill, letters: number) => { const L = q.len ?? LEN[q.how], st = (q.step ?? 0.5) * letters; return q.how === "drop" ? L * 0.72 + 22 : q.how === "cut" || q.how === "add" || q.how === "size" ? 0 : q.how === "push" ? L : q.how === "lift" ? L * 0.4 + st * 0.6 : L + st; };
 const pushRun = (d: number, w: number, at: Spot) => (d > 0 ? at.x + w + at.size * 0.3 + 40 : 1120 - at.x);
 const poseNow = (p: Plan, f: number) => { let q = p.evs[0]!.pose; for (const e of p.evs) if (f >= e.at) q = e.pose; return q; };
 const s0x = (p: Plan, f: number) => { let x = p.evs[0]!.pose.x; for (const e of p.evs) if (f >= e.at) x = mix(x, e.pose.x, clamp(e.curve(f, e.at, e.len))); return x; };
