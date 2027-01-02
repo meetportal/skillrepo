@@ -69,6 +69,8 @@ const widthOf = (text: string, st: Style) => { const r = signs(text, st); return
 export const fit = (text: string, width: number, style: Omit<Style, "size">) => (100 * width) / Math.max(...text.split("\n").map((t) => widthOf(t, { ...style, size: 100 })));
 const MARGIN = 84;
 
+/** In a group these acts hold for every row, all others for the first row only. */
+const each = (l: Line) => (l.do ?? []).filter((a) => a.act === "show" || a.act === "hide" || a.act === "tint");
 const setRoll = (film: Film, roll: Roll): Set => {
   const L = film.look, items: Item[] = [], room: Room[] = [], byId = new Map<string, Item>();
   let ink = L.ink, accent = L.accent, dim = L.dim ?? L.accent, u = 0;
@@ -96,7 +98,7 @@ const setRoll = (film: Film, roll: Roll): Set => {
       for (let r = 0; r < rows; r++) {
         const want = mix(a, b, Math.pow(rows > 1 ? r / (rows - 1) : 1, 1.5)); let t = l.crowd[k++ % l.crowd.length]!;
         while (widthOf(t, st) < want - st.size * 2) t += "   " + l.crowd[k++ % l.crowd.length]!;
-        push({ set_piece: true, ...l, do: r ? [] : l.do ?? [] }, r ? `${id}.${r}` : id, [mk("text", t, st, 540, "c", 0, color(l.color, ink))], r ? (l.lead !== undefined ? l.lead * st.size - capOf(st) : st.size * 0.62) : gap);
+        push({ set_piece: true, ...l, do: r ? each(l) : l.do ?? [] }, r ? `${id}.${r}` : id, [mk("text", t, st, 540, "c", 0, color(l.color, ink))], r ? (l.lead !== undefined ? l.lead * st.size - capOf(st) : st.size * 0.62) : gap);
       }
       return;
     }
@@ -112,7 +114,7 @@ const setRoll = (film: Film, roll: Roll): Set => {
       if (name) parts.push(mk("name", name, ns, h ? hinge + 22 : x, h ? "l" : al, 0, color(l.color, ink)));
       if (l.empty !== undefined) parts.push({ kind: "blank", text: "", signs: [], w: l.empty, x: h ? hinge + 22 : x, align: h ? "l" : al, dy: 0, style: ns, cap: capOf(ns), color: color(l.color, accent) });
       const it = push(l, i || (l.cast && !l.id) ? `${id}.${i}` : id, parts, i ? (role && !h ? gap * 0.6 : (l.lead ?? 1.3) * ns.size - capOf(ns)) : gap);
-      if (i === 0) extras(it); else if (l.do) it.line = { ...l, do: [] };
+      if (i === 0) extras(it); else if (l.do) it.line = { ...l, do: each(l) };
     });
     function extras(it: Item) {
       for (const a of it.line.do ?? []) {
