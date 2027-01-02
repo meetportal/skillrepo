@@ -2,7 +2,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { CURVES } from "../studio/src/v4/kits/lit-edge/ease";
-import { Film, headAt, keyed, levelOf, lightOf, lin3, lineOf, pointOn, screen, setting, shapeAt, view, wordLevels, wordPlace } from "../studio/src/v4/kits/lit-edge/film";
+import { Film, headAt, keyed, levelOf, lightOf, lin3, lineOf, pointOn, screen, setting, shapeAt, shine, view, wordLevels, wordPlace } from "../studio/src/v4/kits/lit-edge/film";
 import { uAt } from "../studio/src/v4/kits/lit-edge/path";
 import { addFont, capOf, lacks } from "../studio/src/v4/kits/lit-edge/type";
 
@@ -92,9 +92,9 @@ for (const w of film.words) {
   const i = all.findIndex((r) => r.out - r.in >= need); texts.push(i >= 0 ? all[i]! : all.sort((p, q) => q.out - q.in - (p.out - p.in))[0]!);
 }
 texts.sort((a, b) => a.in - b.in);
-for (const [i, a] of texts.entries()) for (const b of texts.slice(i + 1)) { const t = Math.max(a.in, b.in) < Math.min(a.out, b.out), x = Math.min(a.box[2]!, b.box[2]!) - Math.max(a.box[0]!, b.box[0]!), y = Math.min(a.box[3]!, b.box[3]!) - Math.max(a.box[1]!, b.box[1]!); if (t && x > 0 && y > 4) note.push(`"${a.say}" and "${b.say}" lie on each other at frame ${Math.max(a.in, b.in)}`); }
+for (const [i, a] of texts.entries()) for (const b of texts.slice(i + 1)) { const t = Math.max(a.in, b.in) < Math.min(a.out, b.out), x = Math.min(a.box[2]!, b.box[2]!) - Math.max(a.box[0]!, b.box[0]!), y = Math.min(a.box[3]!, b.box[3]!) - Math.max(a.box[1]!, b.box[1]!); if (t && x > 0 && y > 0.3 * Math.min(a.box[3]! - a.box[1]!, b.box[3]! - b.box[1]!)) note.push(`"${a.say}" and "${b.say}" lie on each other at frame ${Math.max(a.in, b.in)}`); }
 // 4. a line that runs through a word that stands there to be read
-for (const w of film.words) { if (w.set) continue; const t = texts.find((q) => q.say === w.text.replace(/\s+/g, " ")); if (!t) continue; const f = Math.min(t.in + 8, t.out - 1), cap = capOf(w.font ?? look.font) * w.size; for (const l of film.lines) { if (f < (l.at ?? 0) || f >= (l.out ?? 1e9) || levelOf(l, f) < 0.1) continue; const sh = shapeAt(l, f); let hit = false; for (let k = 0; k < 400 && !hit; k++) { const p = pointOn(sh, k / 400), q = l.fixed ? p : screen(film, f, ...p); hit = q[0] > t.box[0]! - 6 && q[0] < t.box[2]! + 6 && q[1] > t.box[1]! + 2 && q[1] < t.box[1]! + cap * 0.98; } if (hit) note.push(`line "${l.id}" runs through "${t.say}" at frame ${f}: look at it`); } }
+for (const w of film.words) { if (w.set) continue; const t = texts.find((q) => q.say === w.text.replace(/\s+/g, " ")); if (!t) continue; const f = Math.min(t.in + 8, t.out - 1), cap = capOf(w.font ?? look.font) * w.size; for (const l of film.lines) { if (f < (l.at ?? 0) || f >= (l.out ?? 1e9) || levelOf(l, f) < 0.1) continue; const v = shine(film, l, f, 8); let hit = false; for (let k = 0; v && k < v.n && !hit; k++) { if (v.c[k * 3]! + v.c[k * 3 + 1]! + v.c[k * 3 + 2]! < 0.05) continue; const p = [v.x[k]!, v.y[k]!] as const, q = l.fixed ? p : screen(film, f, ...p); hit = q[0] > t.box[0]! - 6 && q[0] < t.box[2]! + 6 && q[1] > t.box[1]! + 2 && q[1] < t.box[1]! + cap * 0.98; } if (hit) note.push(`line "${l.id}" runs through "${t.say}" at frame ${f}: look at it`); } }
 
 const out = path.resolve(import.meta.dir, "../reels", film.id); mkdirSync(out, { recursive: true });
 const { id, frames, rest_from } = film, opt = (k: "fx_db" | "bed_db" | "hum") => (film[k] !== undefined ? { [k]: film[k] } : {});

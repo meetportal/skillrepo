@@ -16,7 +16,7 @@ export const rounded = (pts: Pt[], r: number | number[], closed: boolean): Pt[] 
     const a = pts[(i + n - 1) % n]!, b = pts[(i + 1) % n]!, la = Math.hypot(a[0] - c[0], a[1] - c[1]), lb = Math.hypot(b[0] - c[0], b[1] - c[1]);
     const ua: Pt = [(a[0] - c[0]) / la, (a[1] - c[1]) / la], ub: Pt = [(b[0] - c[0]) / lb, (b[1] - c[1]) / lb], half = Math.acos(Math.max(-1, Math.min(1, ua[0] * ub[0] + ua[1] * ub[1]))) / 2;
     if (want < 0.5 || half > 1.5) { out.push(c); continue; }
-    const back = Math.min(want / Math.tan(half), la / 2, lb / 2), R = back * Math.tan(half), d = R / Math.sin(half), m: Pt = [ua[0] + ub[0], ua[1] + ub[1]], ml = Math.hypot(...m), o: Pt = [c[0] + (m[0] / ml) * d, c[1] + (m[1] / ml) * d];
+    const end = (k: number) => !closed && (k === 0 || k === n - 1), back = Math.min(want / Math.tan(half), end(i - 1) ? la : la / 2, end(i + 1) ? lb : lb / 2), R = back * Math.tan(half), d = R / Math.sin(half), m: Pt = [ua[0] + ub[0], ua[1] + ub[1]], ml = Math.hypot(...m), o: Pt = [c[0] + (m[0] / ml) * d, c[1] + (m[1] / ml) * d];
     const s: Pt = [c[0] + ua[0] * back, c[1] + ua[1] * back], e: Pt = [c[0] + ub[0] * back, c[1] + ub[1] * back], a0 = Math.atan2(s[1] - o[1], s[0] - o[0]); let a1 = Math.atan2(e[1] - o[1], e[0] - o[0]); while (a1 - a0 > Math.PI) a1 -= 2 * Math.PI; while (a1 - a0 < -Math.PI) a1 += 2 * Math.PI;
     out.push(...arcPts(o[0], o[1], R, R, a0, a1));
   }

@@ -115,10 +115,10 @@ export const shine = (film: Film, l: Line, f: number, step = 4): Lit | null => {
       const a = p.i < 0 ? 0 : starts[p.i]!, b = p.i < 0 ? n : starts[p.i + 1] ?? n;
       const when = new Float64Array(b - a).fill(-1e9), dl = (S[a + 1]! - S[a]!) || 1, nowU = U0[U0.length - 1]!;
       for (let k = 1; k < U0.length; k++) { const u0 = U0[k - 1]!, u1 = U0[k]!; if (u0 === u1) continue; const lo = Math.min(u0, u1), hi = Math.max(u0, u1), t0 = f0 + (k - 1) * stepT; for (let lap = p.loop ? Math.floor(lo) : 0; lap <= (p.loop ? Math.floor(hi) : 0); lap++) { for (let i = Math.max(0, Math.floor(((lo - lap) * p.len) / dl) - 2); i < b - a; i++) { const su = (S[a + i]! - p.from) / p.len + lap; if (su > hi) break; if (su < lo) continue; when[i] = t0 + stepT * ((su - u0) / (u1 - u0)); } } }
-      const head = (r.head ?? 30) / z, on = f <= (r.out ?? 1e9) ? 1 : Math.exp((-3 * (f - r.out!)) / 6), here = p.from + (p.loop ? ((nowU % 1) + 1) % 1 : clamp(nowU)) * p.len;
+      const still = U0.length < 2 || U0[U0.length - 2] === nowU, head = (r.head ?? 30) / z, on = f <= (r.out ?? 1e9) ? 1 : Math.exp((-3 * (f - r.out!)) / 6), here = p.from + (p.loop ? ((nowU % 1) + 1) % 1 : clamp(nowU)) * p.len;
       for (let i = a; i < b; i++) {
         let d = S[i]! - here; if (p.loop) { if (d > p.len / 2) d -= p.len; if (d < -p.len / 2) d += p.len; }
-        const back = U0.length > 1 && U0[U0.length - 2]! > nowU ? -d : d, h = on * Math.exp(-((d / (back > 0 ? head * 0.35 : head)) ** 2)), w = when[i - a]!, edge = clamp(-back / dl + 1) || (Math.abs(d) > dl * 2 ? 1 : 0), g = w > -1e8 ? (keep + (1 - keep) * 0.92 * Math.exp((-3 * Math.max(0, f - w)) / fade)) * edge : 0;
+        const back = U0.length > 1 && U0[U0.length - 2]! > nowU ? -d : d, h = on * Math.exp(-((d / (back > 0 ? head * 0.35 : head)) ** 2)), w = when[i - a]!, edge = still ? 1 : clamp(-back / dl + 1) || (Math.abs(d) > dl * 2 ? 1 : 0), g = w > -1e8 ? (keep + (1 - keep) * 0.92 * Math.exp((-3 * Math.max(0, f - w)) / fade)) * edge : 0;
         add(i, Math.max(h * 1.15, g), L, m);
       }
     }
