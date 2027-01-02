@@ -220,7 +220,7 @@ export const shadesOf = (film: Film, s: Scene, f: number): { tone: Float32Array;
       }
       sh = sh * sh * (3 - 2 * sh);
     }
-    let v: number, flip = false;
+    let v: number, flip = false, halo = false;
     if (hit?.rel) {
       const [X2, Y2, Z2] = hit.local(x, y, z), L = hit.turnIn(lx, ly, lz);
       if (Z2 < hit.g.fz + 3) {
@@ -238,14 +238,17 @@ export const shadesOf = (film: Film, s: Scene, f: number): { tone: Float32Array;
         v *= hit.alb;
         if (hit.g.front || hit.g.back) {
           const [X2, Y2, Z2] = hit.local(x, y, z);
-          if (hit.g.front && Z2 < hit.g.fz + 3) flip = hit.g.front(X2, Y2) < 0;
-          else if (hit.g.back && Z2 > -hit.g.fz - 3) flip = hit.g.back(-X2, Y2) < 0;
+          let near1 = 1e9;
+          if (hit.g.front && Z2 < hit.g.fz + 3) near1 = hit.g.front(X2, Y2);
+          else if (hit.g.back && Z2 > -hit.g.fz - 3) near1 = hit.g.back(-X2, Y2);
+          flip = near1 < 0; halo = near1 < cell * 1.2;
         }
       }
     }
     let c = shade ? 1 - v : v;
     c = c < 0.045 ? 0 : c > 0.955 ? 1 : c;
-    if (flip && power > 0.08) { c = c < 0.5 ? 1 : 0; mark[k] = 1; }
+    // a print stands in the other ink, with one point of calm round it
+    if (halo && power > 0.08) { c = c < 0.5 === flip ? 1 : 0; mark[k] = 1; }
     if (hit?.crisp) c = 0; // the letters themselves are drawn sharp, above
     tone[k] = c;
     if (hit) { id[k] = here.indexOf(hit); nx[k] = Nx; ny[k] = Ny; nz[k] = Nz; }

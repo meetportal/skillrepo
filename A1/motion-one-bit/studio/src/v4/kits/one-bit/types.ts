@@ -19,6 +19,8 @@ type Common = Partial<Pose> & {
   edge?: boolean;
   /** turn, lean and tip go round the foot (default) or round the middle. */
   pivot?: "foot" | "middle";
+  /** What it says may leave the safe area: a set piece. */
+  set?: boolean;
   /** false: throws no shadow. */
   shadow?: boolean;
 };
