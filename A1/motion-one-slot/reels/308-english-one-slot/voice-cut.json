@@ -1,0 +1,16 @@
+{"voice": "Brian", "lead": 0.45, "tempo": 1.07, "lines": [
+ ["137-english-choose-path", 8.55, 10.5, 0.4],
+ ["137-english-choose-path", 10.9, 13.1, 0.25],
+ ["137-english-choose-path", 13.5, 16.3, 0.35],
+ ["137-english-choose-path", 16.9, 17.85, 0.6],
+ ["137-english-choose-path", 18.55, 19.65, 0.25],
+ ["137-english-choose-path", 19.95, 22.42, 0.12],
+ ["137-english-choose-path", 22.42, 24.6, 0.12],
+ ["137-english-choose-path", 24.84, 26.2, 0.12],
+ ["137-english-choose-path", 26.5, 27.6, 0.2],
+ ["137-english-choose-path", 30.6, 31.5, 0.4],
+ ["137-english-choose-path", 31.95, 32.85, 0.4],
+ ["137-english-choose-path", 34.6, 37.2, 0.1],
+ ["137-english-choose-path", 37.4, 39.75, 0.12],
+ ["69-english-lock-screen", 42.47, 44.3, 0.92]
+]}

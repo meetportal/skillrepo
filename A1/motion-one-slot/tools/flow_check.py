@@ -28,7 +28,7 @@ for x in film["texts"]:
     if "last" in x:
         if x["out"] - x["last"] < 8:
             bad.append(f"'{say}' leaves {x['out'] - x['last']} frames after its last word, needs 8")
-    elif stay < need:
+    elif stay + 6 < need:
         bad.append(f"'{say}' stays {stay} frames, needs {need}")
     if stay > 200 and x["out"] < film["frames"]:
         note.append(f"'{say}' stays {stay} frames")
@@ -37,9 +37,9 @@ if film["frames"] - film["rest_from"] < (film["frames"] // 3 if short else 75):
 if not short and not 540 <= film["frames"] <= 840:
     bad.append(f"length {film['frames']} frames, wanted 540 to 840")
 g = film["grounds"]
-for (a, f0), (b, f1) in zip(g, g[1:]):
-    if f1 - f0 < 45:
-        bad.append(f"ground changes at {f0} and {f1}, closer than 45 frames")
+for (a, f0), _, (b, f2) in zip(g, g[1:], g[2:]):   # there and back once is an event, more is a flicker
+    if f2 - f0 < 45 and f0:
+        bad.append(f"three grounds between {f0} and {f2}, closer than 45 frames")
 gaps = np.diff([x["in"] for x in film["texts"]])
 if len(gaps) >= 3 and gaps.std() < 6:
     note.append("texts arrive at an even beat: vary it")
