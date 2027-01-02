@@ -25,9 +25,9 @@ const pieces = (b: Built, m: Made, f: number, g: Fold, deep: boolean, low: Piece
   if (g.c < g.hi) lift.push({ id, part: "flat", map: g, made: m, fills: put((p) => 0.9 - a(p), d), ...(g.lifted ? { shade: shade(cutTo(body, (p) => -a(p))), high: g.pose.lift } : {}) });
   const free = cutTo(body, a); if (!free.length) return;
   const far = Math.max(...free.flat().map(a)), hh = g.prof.at(Math.min(far, g.prof.half === Infinity ? far : g.prof.half * 2)).h + g.pose.lift, step = Math.max(5, Math.min(16, g.pose.r / 6));
-  up.push({ id, part: "front", map: g, made: m, fills: put((p) => a(p) + 0.5, step, flats.map((q) => ({ ...q, loops: g.prof.half === Infinity ? q.loops : cutTo(q.loops, (p) => g.prof.half + 0.6 - a(p)) }))), shade: shade(free), high: hh });
+  up.push({ id, part: "front", map: g, made: m, fills: put((p) => a(p) + 0.5, step, flats.map((q) => ({ ...q, loops: g.prof.half === Infinity ? q.loops : cutTo(q.loops, (p) => g.prof.half - a(p)) }))), shade: shade(free), high: hh });
   if (far > g.prof.half) {
-    const v = (p: Pt) => a(p) - g.prof.half, paper = m.s.back?.color ?? film.look.back ?? "#F6F1E8", bare: Fill[] = flats.filter((q) => q.edge).map((q) => ({ loops: to(cutTo(q.loops, v), step), color: m.s.clear !== undefined ? q.color : paper, alpha: q.alpha, edge: true })).filter((q) => q.loops.length);
+    const v = (p: Pt) => a(p) - g.prof.half + 0.8, paper = m.s.back?.color ?? film.look.back ?? "#F6F1E8", /* one piece of paper: seen from behind, a pile has no seams */ sheets: Flat[] = m.s.shape.of ? [{ loops: m.loops, color: paper, edge: true }] : m.s.shape.sheet ? flats.filter((q) => q.edge).slice(0, 1) : flats.filter((q) => q.edge), bare: Fill[] = sheets.map((q) => ({ loops: to(cutTo(q.loops, v), step), color: m.s.clear !== undefined ? q.color : paper, alpha: q.alpha, edge: true })).filter((q) => q.loops.length);
     const through = m.s.clear !== undefined ? put(v, step, flats.filter((q) => !q.edge)) : m.s.takes && f >= takenAt(m) ? put(v, step, flats.filter((q) => q.key?.startsWith("t"))) : [];
     up.push({ id, part: "back", map: g, made: m, fills: [...bare, ...through.map((q) => ({ ...q, key: undefined })), ...put(v, step, backOf(b, m))] });
   }

@@ -40,9 +40,24 @@ export const way = (m: Made, from: From = "tr"): Pt => {
 };
 const span = (m: Made, n: Pt) => { let a = Infinity, b = -Infinity; for (const l of m.loops) for (const p of l) { const u = p[0] * n[0] + p[1] * n[1]; a = Math.min(a, u); b = Math.max(b, u); } return [a, b] as const; };
 
+const KEYS = {
+  look: "ground ink back font track sheen shadow", sticker: "id shape color x y rot s word size ink font track wx wy print back on tear clear takes patch patchOut at out r read",
+  print: "say form size x y color font track align rot read", back: "color say size x y ink font rot stop from", text: "id say x y size color font track align rot at out on read",
+  film: "id frames look stickers texts moves grounds camera rest_from bed sounds notes contacts fx_db bed_db", move: "id at len to from curve hit db first last in high", tear: "at rough seed", ground: "at color", key: "at v len curve",
+};
+/** A misspelt name would otherwise be passed over without a word. */
+const known = (kind: keyof typeof KEYS, o: object, who: string) => { const ok = KEYS[kind].split(" "); for (const k of Object.keys(o)) if (!ok.includes(k)) throw new Error(`${who} has "${k}", which does not exist: ${kind} knows ${ok.join(", ")}`); };
+const colour = (c: unknown, who: string) => { if (c !== undefined && !/^#[0-9a-fA-F]{6}$/.test(String(c))) throw new Error(`${who}: colours are written "#1E38C8", not "${c}"`); };
+const verify = (film: Film) => {
+  known("film", film, "the film"); known("look", film.look, "look"); for (const k of ["ground", "ink"] as const) { if (!film.look[k]) throw new Error(`look needs ${k}`); colour(film.look[k], "look." + k); } colour(film.look.back, "look.back");
+  for (const s of film.stickers) { const w = `sticker "${s.id}"`; known("sticker", s, w); colour(s.color, w); colour(s.ink, w); if (s.tear) known("tear", s.tear, w + " tear"); if (s.back) { known("back", s.back, w + " back"); colour(s.back.color, w); colour(s.back.ink, w); } for (const p of s.print ?? []) { known("print", p, w + " print"); colour(p.color, w); if (!p.size) throw new Error(`${w}: print needs a size`); } }
+  for (const t of film.texts ?? []) { const w = `text "${t.say}"`; known("text", t, w); colour(t.color, w); for (const k of ["x", "y", "size"] as const) if (!Number.isFinite(t[k])) throw new Error(`${w} needs ${k}`); if (t.on && !film.stickers.some((s) => s.id === t.on)) throw new Error(`${w} is on "${t.on}", which does not exist`); }
+  for (const m of film.moves) known("move", m, `a move of "${m.id}"`); for (const g of film.grounds ?? []) { known("ground", g, "grounds"); colour(g.color, "grounds"); } for (const k of film.camera ?? []) known("key", k, "camera");
+};
 const memo = new WeakMap<Film, Built>();
 export const build = (film: Film): Built => {
   const had = memo.get(film); if (had) return had;
+  verify(film);
   const trouble: string[] = [], of = new Map<string, Made>(), { look } = film;
   if (!FONTS[look.font]) throw new Error(`look.font "${look.font}": known are ${Object.keys(FONTS).join(", ")}`);
   fallback.font = look.font; fallback.track = look.track ?? 0;
