@@ -1,0 +1,8 @@
+.venv/
+out/
+node_modules/
+studio/public/vo/*/vo.wav
+reels/starter-water-line/
+studio/public/vo/*
+!studio/public/vo/*-water-line/
+reels/gallery-water-line/
