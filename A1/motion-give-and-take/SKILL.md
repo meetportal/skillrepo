@@ -30,7 +30,8 @@ Examples: `reels/328-english-give-and-take` ("All in." takes the frame, an empty
 | Word in it | fills 0.8 of the circle by itself: 340 px for "All in.", 190 for two lines of seven letters |
 | Words in small circles | 44 px at least to be read: circle 190 px for five letters, 360 for eight |
 | Free lines | 90 to 250 px; under 70 only for the small line of the end |
-| Reading zone | x 70 to 1010, y 270 to 1300. The outer circle of an even row of three has its middle at x 900: a long word there leaves the zone. Give that circle more, or its word less `fill` |
+| Reading zone | x 70 to 1010, y 270 to 1300. The outer circle of an even row of three has its middle at x 900: a long word there leaves the zone. Give that circle more, or its word less `fill`. Even row of four: outer middles at x 135 and 945, a word there is 130 px wide at most (`size: 80` for three letters); five: 76 px, so leave the outer two empty and speak in the middle three |
+| Upright row | over the whole height the even middles of five stand at y 192, 576, 960, 1344, 1728: what must be read goes into the second and third, the others repeat it with `set: true`. Text beside it: row at x 232, text from x 490, no circle over 0.26 of 1920 |
 | Row, place | y 690 to 1060; not the same height in every picture. The full circle at y 785 goes from 245 to 1325 and fills the page alone |
 | Contrast | word on circle 4 to 1, circle against ground 1.5 to 1 is enough for a pale one |
 
@@ -43,7 +44,7 @@ Examples: `reels/328-english-give-and-take` ("All in." takes the frame, an empty
 - A rest over 50 frames needs a small act: one of the small ones tries (`try`) and goes back.
 - First frame: shares already uneven, settling (`at: 0` with a start `share` far from the goal). Last second: one more turn runs through the row, 9 frames from circle to circle.
 - Speed: over 210 px a frame the check speaks up. Fine for one hit in a film.
-- **Ten seconds** hold one rule broken and mended: even, one takes it all, one act, even again; the last information stands for a third of it.
+- **Ten seconds** hold one rule broken and mended: even, one takes it all, one act, even again; the last information stands for a third of it: `rest_from` 200 or earlier of 300 frames. Begin at the full trade by frame 50; the greedy one stays at full size 25 frames before anybody tries.
 
 ## From a line of copy to a picture
 
@@ -70,11 +71,14 @@ Use each once. The signature needs one of the first six.
 | All in | greed | 24 to 30 | `give: { a: 0.95 }, curve: "greedy"` |
 | The empty place | nobody has it, something took it | 16 to 18 | a circle with `tone: "ground"` and `give`; a word may stand in it |
 | Steps out | not in this game; room for others | 26 | `off: { a: -490 }` with a part of at most 0.5 |
-| Wants in | too big, squeezed | 24 to 36 | start `off: -700`, key `off: { a: 0 }`, then `give` |
+| Wants in | too big, squeezed | 24 to 36 | start `off: -700` and a `share` clearly above the others, so that it is the big one at once, its word already in it; key `off: { a: 0 }`, then `give` |
 | Dot is the full stop | less is left than you think | 14, then 9 | a part of 0.06 at the end of a right-set line, its base line half a dot under the row |
 | One letter a circle | shared out | 4 a letter | `letters: [{ row, say: "ALLIN", circles }]`, a small empty circle is the space |
 | Turns | everybody in time | 11 a turn | one `shares` key a word |
-| Wave | it goes through all | 18, step 5 | `wave: 5` in any key |
+| Wave | it goes through all | 18, step 5 | `wave: 5` in a key with sizes, `off` or `tone` |
+| More letters want in | the line shares its width too | 18 | a text with `add: { say: ".co", at, len }` |
+| Dealt | one for each | 12, one every 7 or 8 | a large empty circle at the end of the row pays: `give: { a: 2 / 11 }, from: ["void"]`, then b, c |
+| Tries to come back | no | 42 | a row of one circle at the foot with `curve: "try", y: 1850` |
 | An attempt | not you | 36 to 46 | `curve: "try"`, `give: { b: 0.3 }, from: ["a"]` |
 | Will not give | firm | 24 | `try` with `give` for the others only 0.02 to 0.04 more: it hardly moves |
 | Trade between two | a deal | 20 | `give: { a: 0.4 }, from: ["b"]` |
@@ -130,19 +134,19 @@ python3 -m venv .venv && .venv/bin/pip install -q numpy scipy pillow opencv-pyth
 export REMOTION_BROWSER=$(ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1)   # again in every new shell; empty: Remotion fetches its own
 
 (cd studio && SCALE=0.8 node stills.mjs src/v4/kits/give-and-take/gallery.ts GiveAndTakeGallery /tmp/g 24,50)      # every part at work
-# new film: a copy of the starter; <NN> is a number of two or three digits, the same everywhere
+# new film: a copy of the starter (`--from give-and-take`) or ten empty seconds with one trade (`--from bare`); <NN> is a number of two or three digits, the same everywhere
 .venv/bin/python tools/new_reel.py --from give-and-take --id <NN>-english-<slug> --comp <Comp>
 cd studio
-bun ../tools/row_check.ts src/v4/reel<NN>/film.ts            # names, values, sum, contact, who has what at each rest, when each word can be read; writes reels/<id>/film.json
+bun ../tools/row_check.ts src/v4/reel<NN>/film.ts            # first of two checks, flow_check is the other: names, values, sum, contact, who has what at each rest, when each word can be read; writes reels/<id>/film.json
 SCALE=0.5 node stills.mjs src/v4/reel<NN>/entry.ts <Comp> /tmp/s 0,30,60,90
 cd ..
 .venv/bin/python tools/flow_check.py reels/<id>/film.json [film.mp4] [--scene]      # reading time, digits, safe area, ending; --scene for ten seconds or less
 .venv/bin/python tools/flow_sound.py reels/<id>/film.json --out out/v4/<NN>_mix.wav [--voice studio/public/vo/<id>/vo.wav]
-tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft        # out/v4/<NN>_draft.mp4, half size, no sound
+tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name> draft        # out/v4/<NN>_draft.mp4, half size; with the mix, if there is one, also <NN>_draft-sound.mp4
 tools/flow_render.sh src/v4/reel<NN>/entry.ts <Comp> <frames> <NN> <file name>              # out/v4/final/, with sound, two copies; needs the mix
 # after a change of sound only: the same line with `encode` at the end
 .venv/bin/python tools/flashes.py out/v4/<NN>_draft.mp4
-.venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4
+.venv/bin/python tools/dropouts.py out/v4/<NN>_draft.mp4 out/v4/<NN>_final.mp4      # after the final, both from the same film.ts
 ffmpeg -i out/v4/<NN>_draft.mp4 -vf "fps=6,scale=170:-1,tile=12x14" -frames:v 1 /tmp/sheet.jpg
 ```
 Exit code 1 of a check means a line that starts with FAULT. Of the two finals the plain one is for keeping, `-drive` the smaller one for sending.
@@ -171,11 +175,12 @@ Frames and px everywhere; parts of the line from 0 to 1. Keys may overlap; a lat
 - **Key**: `at`, `len` (22), `curve` (`glide`), `wave` frames from circle to circle, and what changes:
   - `give: { a: 0.8 }` part of the whole line; the others share the rest as they did before. With `from: ["b"]` only b pays or receives.
   - `even: true` all the same; `even: ["a", "b"]` these divide evenly what they have together. `shares: { a: 3, b: 1 }` these divide anew, any numbers; who is not named keeps what it has.
-  - `off: { a: -490 }` px out of the line: level row minus is up, upright row minus is right. It keeps its size; the others close up in contact and fill the line. Free of the others when it is further than its own and their radius. `off: { a: 0 }` brings it in.
+  - `off: { a: -490 }` px out of the line: level row minus is up, upright row minus is right. It keeps its size; the others close up in contact and fill the line. Free of the others when it is further than its own and their radius. `off: { a: 0 }` brings it in. It turns with the row: what stood above a level row swings out to the right when the row stands up (`-1300` and more: out of the frame).
   - `tone: { a: "clay" }`, and for the row `x y length angle bend`.
-- **Word** (`words`): `in`, `say` (`\n` breaks), `at`, `out`, `how` and `outHow` `"rise" "drop" "swell" "cut"`, `len outLen`, `fill` 0.8, `size` the largest px, `min` 130 px of diameter under which there is no word, `as: "emails"` the size that word would have, so that several stand equally large, `cap: 0.46` height of a capital as a part of the circle, `tone`, `set: true` not checked. Two words in one circle: let the first go 2 to 4 frames before the next comes.
-- **Letters**: `row`, `say`, `circles`, `step` (2) and all of a word. **Text**: `say x y size` (base line of the first line), `align` "l" "c" "r", `lead`, `at` or `beats: [frame of each word]`, `out`, `how`, `with: "row.a"` measured from that circle, `behind: true` under the circles, `tone`, `last`, `set`. Where circles lie under a text it changes its ink at their edge.
+- **Word** (`words`): `in`, `say` (`\n` breaks), `at`, `out`, `how` and `outHow` `"rise" "drop" "swell" "cut"`, `len outLen`, `fill` 0.8, `size` the largest px (it also stops a word from growing on with its circle), `min` 130 px of diameter under which there is no word, `as: "emails"` the size that word would have, so that several stand equally large, `cap: 0.46` height of a capital as a part of the circle, `tone`, `set: true` not checked. Two words in one circle: let the first go 2 to 4 frames before the next comes.
+- **Letters**: `row`, `say`, `circles`, `step` (2) and all of a word. **Text**: `say x y size` (base line of the first line), `align` "l" "c" "r", `lead`, `at` or `beats: [frame of each word]`, `out`, `how`, `with: "row.a"` measured from that circle, `behind: true` under the circles, `tone`, `last`, `set`, `add` more letters that come into the same width. Where circles lie under a text it changes its ink at their edge.
 - **flood**: `{ at, len, of, back, tone }`. What began before it is covered; start new rows with `show` at its `at` or later. A word in that circle stays until its own `out`.
+- **sounds**: `{ f, s, db, note: "D4" or of: "row.a", len, to, pan }`, `to` the note a `draw` or `stretch` slides to; **bed**: `{ from, to, chord, db, bright, fade, fall }`, `fall` the frames it takes to end; **scale**: the notes `of` may take, default D E F# A B.
 - **view**: `{ at, len, x, y, zoom }` or `{ at, to: "row.a", fill: 1 }`.
 - **Curves**: `glide soft hand greedy snap even leave try cut`.
 
@@ -193,6 +198,8 @@ Others: `<Row film={film} f={f} />` draws all; `spotOf(film, "row.a", f)` gives 
 - **The one that stepped out stands in the way** when a small one swells: move the row down first, and `off` by as much more.
 - **Empty lower third**: an upright row, a circle at the foot (a row of one circle, `length: 1300`, `y: 1985`), a full circle. Never text.
 - **Nobody sees the empty circle**: it must push somebody who was large a moment ago, and a word must stand in it at once.
+- **A last wave that means nothing**: when the greedy one has gone, somebody must still pay. Let one small one get a turn, or let the big one try again.
+- **An edge through a line at rest** (NOTE of the check): let the text go before the circle comes.
 - Digits in a text are a FAULT: write words.
 
 ## Other subjects

@@ -34,7 +34,10 @@ done
 for p in "${pids[@]}"; do wait "$p" || exit 1; done
 ffmpeg -nostdin -v error -y -f concat -safe 0 -i "$out/${id}_$mode.txt" -c copy "$raw"
 fi
-[ "$mode" = draft ] && { echo "$raw"; exit; }
+if [ "$mode" = draft ]; then   # with the mix, if there is one already, a second file to listen to
+  [ -f "$out/${id}_mix.wav" ] && ffmpeg -nostdin -v error -y -i "$raw" -i "$out/${id}_mix.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 160k -shortest "$out/${id}_draft-sound.mp4"
+  echo "$raw"; exit
+fi
 col=(-pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart)
 # The renderer writes the older bt601 matrix without saying so. Convert, do not just relabel, or every green turns teal.
 vf="scale=in_color_matrix=bt601:out_color_matrix=bt709:in_range=tv:out_range=tv:flags=accurate_rnd+full_chroma_int:sws_dither=ed"

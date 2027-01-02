@@ -83,10 +83,11 @@ export const colour = (film: Film, t: string, f: number, ground?: string): strin
 export const toneOf = (film: Film, name: string, f: number): string => {
   const q = split(name), row = rowOf(film, q.row), c = row.circles.find((p) => p.id === q.id); if (!c) throw new Error(`no circle "${name}"`);
   let v = c.tone === "ground" ? "ground" : colour(film, c.tone, f);
-  for (const k of sorted(row.keys)) { const to = k.tone?.[q.id]; if (to && f >= k.at) v = mixHex(v === "ground" ? groundAt(film, f) : v, colour(film, to, f), CURVES[k.curve ?? "glide"](f, k.at, k.len ?? 22)); }
+  const i = row.circles.indexOf(c), late = (k: { wave?: number }) => { const w = k.wave ?? 0; return Math.abs(w) * (w < 0 ? row.circles.length - 1 - i : i); };
+  for (const k of sorted(row.keys)) { const to = k.tone?.[q.id], at = k.at + late(k); if (to && f >= at) v = mixHex(v === "ground" ? groundAt(film, f) : v, colour(film, to, f), CURVES[k.curve ?? "glide"](f, at, k.len ?? 22)); }
   return v === "ground" ? groundAt(film, f) : v;
 };
-const inkName = (film: Film, name: string, f: number) => { const q = split(name), row = rowOf(film, q.row); let t = row.circles.find((p) => p.id === q.id)!.tone; for (const k of sorted(row.keys)) if (k.tone?.[q.id] && f >= k.at + (k.len ?? 22) / 2) t = k.tone[q.id]!; return t; };
+const inkName = (film: Film, name: string, f: number) => { const q = split(name), row = rowOf(film, q.row); const i = row.circles.findIndex((p) => p.id === q.id); let t = row.circles[i]!.tone; for (const k of sorted(row.keys)) if (k.tone?.[q.id] && f >= k.at + Math.abs(k.wave ?? 0) * ((k.wave ?? 0) < 0 ? row.circles.length - 1 - i : i) + (k.len ?? 22) / 2) t = k.tone[q.id]!; return t; };
 /** Ink of words that lie in a circle. */
 export const inkOn = (film: Film, name: string, f: number) => { const t = inkName(film, name, f); return colour(film, film.look.on?.[t] ?? "ink", f); };
 
