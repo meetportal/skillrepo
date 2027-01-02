@@ -11,7 +11,7 @@ export const film: Film = {
       x: 78, y: TOP, width: 940, size: 97, leading: L / 97,
     },
     start: { text: "Start free at", x: 78, y: 470, width: 940, size: 150, hidden: true, fixed: true },
-    pay: { text: "Pay only when it works.", x: 78, y: 950, width: 960, size: 102, leading: 1.14, hidden: true, fixed: true },
+    pay: { text: "Pay only when it works.", x: 78, y: 950, width: 960, size: 100, leading: 1.14, hidden: true, fixed: true },
     joke: { text: "Nothing under here.", x: 78, y: 1180, width: 940, size: 58, leading: 1.14, hidden: true, fixed: true },
   },
   reads: {
@@ -23,7 +23,7 @@ export const film: Film = {
   },
   acts: [
     // the voice reads, the bars follow it
-    { do: "cover", at: 104, but: "truth", len: 6, step: 1.5, pace: [["this", 104], ["sent", 124], ["from", 139], ["your", 155], ["main", 163], ["domain(s)", 171], ["to", 204], ["the", 222], ["whole", 229], ["list.", 238], ["today,", 262], ["may", 307], ["cause", 317], ["spam.", 329]] },
+    { do: "cover", at: 84, but: "truth", len: 6, step: 1.5, pace: [["this", 84], ["sent", 124], ["from", 139], ["your", 155], ["main", 163], ["domain(s)", 171], ["to", 204], ["the", 222], ["whole", 229], ["list.", 238], ["today,", 262], ["may", 307], ["cause", 317], ["spam.", 329]] },
     { do: "gather", at: 348, read: "warn", lines: ["may", "cause", "spam."], x: 78, y: 575, size: [320, 320, 378], leading: 0.92, len: 20, step: 2 },
     { do: "join", at: 348, len: 25, swallow: true },
     { do: "cover", at: 380, words: "to the whole list today", by: "run", step: 1, len: 3 },
@@ -49,8 +49,8 @@ export const film: Film = {
   ],
   view: [
     { at: 0, v: [309, 470, 2] },
-    { at: 2, len: 46, v: [540, 960, 1] },
-    { at: 196, len: 70, v: [540, 1250, 1], curve: "hand" },
+    { at: 2, len: 58, v: [540, 960, 1] },
+    { at: 196, len: 70, v: [540, 1345, 1], curve: "hand" },
     { at: 384, v: [540, 1160, 1], curve: "cut" },
     { at: 412, len: 22, v: [597, 960, 1.5] },
     { at: 468, len: 20, v: [614, 1400, 1.3] },

@@ -16,6 +16,7 @@ for (const g of P.grounds) { const a = contrast(g.paper, g.ink), b = contrast(g.
 // what is on the screen, frame by frame
 type Seen = { say: string; from: number; to: number; size: number; box: number[]; kind: string; cells: number; order: Cell[] };
 const seen: Seen[] = [], live = new Map<string, Seen>(), luma: number[] = [], yOf = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i]!, 0);
+const inZone = new Map<Cell, { f: number; ok: boolean; n: number }>();
 const gatherOf = (c: Cell, f: number) => { let g: (typeof P.gathers)[number] | undefined; for (const q of P.gathers) if (q.at <= f && q.lines.some((l) => l.cells.includes(c))) g = q; return g; };
 for (let f = 0; f < N; f++) {
   const s = scene(film, f); let A = 0; for (const [x, y, w, h] of s.bars) A += Math.max(0, Math.min(1080, x + w) - Math.max(0, x)) * Math.max(0, Math.min(1920, y + h) - Math.max(0, y)); luma.push(yOf(s.paper) + (yOf(s.bar) - yOf(s.paper)) * Math.min(1, A / (1080 * 1920)));
@@ -26,6 +27,7 @@ for (let f = 0; f < N; f++) {
     const w = l.k * 2000, key = away ? `*${gatherOf(c, f)?.read}` : c.text, e = by.get(key) ?? { cells: [], size: w, box: [1e9, 1e9, -1e9, -1e9] }; if (!e.cells.includes(c)) e.cells.push(c);
     const q = c.signs.find((z) => z.d === l.d)!; e.box = [Math.min(e.box[0]!, l.x + q.x0 * w - q.x * w), Math.min(e.box[1]!, l.y - w * 0.72), Math.max(e.box[2]!, l.x + (q.x1 - q.x) * w), Math.max(e.box[3]!, l.y + w * 0.2)]; by.set(key, e);
   }
+  for (const l of s.letters) { const c = l.cell, t = stateOf(c, f); if (t.bar || c.moves.some((m) => m.at <= f && !(m.home && f >= m.at + m.len))) continue; const w = l.k * 2000, q = c.signs.find((z) => z.d === l.d)!, x0 = l.x + (q.x0 - q.x) * w, x1 = l.x + (q.x1 - q.x) * w; if (q === c.signs[0]) { const ok = x0 >= 69 && l.y - w * 0.55 >= 269 && l.y <= 1301; inZone.set(c, { f, ok, n: inZone.get(c)?.n ?? 0 }); } if (x1 > 1011) { const z = inZone.get(c); if (z) z.ok = false; } } for (const [, z] of inZone) if (z.f === f && z.ok) z.n++;
   const now = new Set<string>();
   for (const [k, e] of by) {
     const all = e.cells.length === P.texts[e.cells[0]!.text]!.cells.length, say = all && !k.startsWith("*") ? film.texts[k]!.text.replace(/\n/g, " ").replace(/~/g, " ") : e.cells.map((c, i) => { const p = e.cells[i - 1]; return (p && p.word !== c.word && !(k.startsWith("*") && glued(c)) ? " " : "") + c.say; }).join("");
@@ -44,7 +46,10 @@ for (const n of Object.keys(film.reads ?? {})) {
   // a sentence that the voice uncovers word by word is read on the way: it only has to stand 15 frames after its last word
   const paced = film.acts.some((a) => a.do === "cover" && (a.pace || a.beats) && a.but === n), steps = (rest.filter((s) => s.to <= (hit[0]?.from ?? 0) + 2 && s.from > hit[0]!.from - 200 && goal.startsWith(s.say.toLowerCase().replace(/\s+/g, ""))).length >= 2);
   if (paced || steps ? all < 15 : all < need) faults.push(`read "${n}" stands ${all} frames, ${words} words need ${need}`);
-  const big = hit.reduce((a, b) => (b.size > a.size ? b : a)); texts.push({ say: big.say, in: hit[0]!.from, out: Math.max(...hit.map((s) => s.to)), size: Math.round(big.size), box: big.box });
+  const big = hit.reduce((a, b) => (b.size > a.size ? b : a)); const zone = (v: number[]) => [Math.max(70, v[0]!), Math.max(270, v[1]!), Math.min(1010, v[2]!), Math.min(1300, v[3]!)];
+  // words of the page are read one after the other: each has to stand in the reading zone for 12 frames, not all at once
+  const out = big.kind === "gathered" ? [] : P.reads[n]!.cells.filter((c) => (inZone.get(c)?.n ?? 0) < 12); if (out.length) faults.push(`read "${n}": "${out.map((c) => c.say).join(" ")}" never stands 12 frames in the reading zone (x 70 to 1010, y 270 to 1300): move the view`);
+  texts.push({ say: big.say, in: hit[0]!.from, out: Math.max(...hit.map((s) => s.to)), size: Math.round(big.size), box: big.kind === "gathered" ? big.box : zone(big.box), ...(paced || steps ? { last: hit[0]!.from } : {}) });
   const px = P.reads[n]!.cells; for (let i = 1; i < px.length; i++) if (px[i]!.line - px[i - 1]!.line > 4) notes.push(`read "${n}": ${px[i]!.line - px[i - 1]!.line} lines between "${px[i - 1]!.say}" and "${px[i]!.say}": the eye may lose the way`);
 }
 for (const n of film.check ?? []) { const g = rest.filter((s) => s.kind === "whole text" && norm(s.say) === norm(film.texts[n]?.text ?? "")); if (!film.texts[n]) { faults.push(`check: there is no text "${n}"`); continue; } if (!g.length) { faults.push(`text "${n}" never stands whole`); continue; } const s = g[g.length - 1]!, need = s.need; if (s.to - s.from < need) faults.push(`text "${n}" stands ${s.to - s.from} frames, needs ${need}`); texts.push({ say: s.say, in: s.from, out: s.to, size: Math.round(s.size), box: s.box }); }
