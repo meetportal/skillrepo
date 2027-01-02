@@ -94,7 +94,9 @@ texts.sort((a, b) => (a.in as number) - (b.in as number));
 // sound out of the water itself
 const sounds = [...(film.sounds ?? [])], scale = film.notes ?? ["D3", "A3", "D4", "F4", "A4"], hdb = film.hits_db ?? 0, pan = (x: number, f: number) => r1(Math.max(-0.5, Math.min(0.5, (screenOf(film, f, x, 0)[0] - 540) / 1000)));
 const fdb = film.flow_db === undefined ? -25 : film.flow_db;
-const hitsAll = t.hits.filter((h) => h.f >= 0 && h.f < N);
+// what happens outside the picture is not heard
+const inPicture = (h: (typeof t.hits)[number]) => { const f = Math.round(h.f), i = (film.words ?? []).findIndex((w) => w.say === h.id), y = h.kind === "word" || h.kind === "floor" ? t.pieces[i]![f]![0]![1] : h.into ? t.water[h.into]![f]!.level : 800, p = screenOf(film, f, h.x, y); return p[0] > -100 && p[0] < 1180 && p[1] > -60 && p[1] < 2040; };
+const hitsAll = t.hits.filter((h) => h.f >= 0 && h.f < N && inPicture(h));
 hitsAll.forEach((h, i) => {
   const f = Math.round(h.f);
   if (h.kind === "drop") { const d = film.drops![+h.id.slice(4)]!; if (d.sound === false) return; sounds.push({ f, s: h.into ? "drip" : "tap", note: scale[Math.min(scale.length - 1, Math.max(0, scale.length - 1 - Math.floor((d.r ?? 14) / 12)))], db: -19 + hdb, pan: pan(h.x, f) }); }
@@ -110,7 +112,7 @@ if (fdb !== false) for (const v of film.vessels ?? []) {
     let e = f; while (e < N && (rate[e]! >= 60 || rate.slice(e, e + 6).some((q) => q >= 60))) e++;
     if (e - f > 5 && f < (v.out ?? 1e9)) {
       const sink = w[Math.min(N - 1, e - 1)]!.share < w[f]!.share, most = Math.max(...rate.slice(f, e)), vis = (q: number) => q < (v.out ?? 1e9) && q >= (v.in ?? 0);
-      sounds.push({ f, s: v.form === "frame" ? (sink ? "drain" : "flood") : sink ? "drain" : "pour", db: fdb + (v.form === "frame" ? 2 : 0) + Math.max(-7, Math.min(3, 4 * Math.log10(most / 4000))), pan: pan(w[f]!.x, f), pitch: w.slice(f, e).map((s) => r1((v.form === "frame" ? 40 : 52 + 8 * (1 - size)) + 17 * Math.min(1, s.share))), amp: rate.slice(f, e).map((q, i) => r1(vis(f + i) ? Math.sqrt(q / most) * 10 : 0) / 10) });
+      sounds.push({ f, s: v.form === "frame" ? (sink ? "drain" : "flood") : sink ? "drain" : "pour", db: fdb + (v.form === "frame" ? 2 : 0) + Math.max(-14, Math.min(3, 7 * Math.log10(most / 4000))), pan: pan(w[f]!.x, f), pitch: w.slice(f, e).map((s) => r1((v.form === "frame" ? 40 : 52 + 8 * (1 - size)) + 17 * Math.min(1, s.share))), amp: rate.slice(f, e).map((q, i) => r1(vis(f + i) ? Math.sqrt(q / most) * 10 : 0) / 10) });
     }
     f = e + 1;
   }
