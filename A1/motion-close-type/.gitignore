@@ -1,0 +1,7 @@
+.venv/
+out/
+node_modules/
+studio/public/vo/*
+!studio/public/vo/*-close-type/
+studio/public/vo/*/vo.wav
+reels/starter-close-type/
