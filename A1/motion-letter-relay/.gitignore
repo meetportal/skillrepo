@@ -1,0 +1,7 @@
+.venv/
+out/
+node_modules/
+reels/starter-letter-relay/
+studio/public/vo/*
+!studio/public/vo/*-letter-relay/
+studio/public/vo/*/vo.wav
