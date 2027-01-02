@@ -28,7 +28,7 @@ export type Drop = { into?: string; x: number; at: number; r?: number; y?: numbe
 export type Pipe = { a: string; b: string; at: number; len?: number; y?: number; w?: number; in?: number };
 export type Mark = { in: string; level: number; never?: boolean; color?: string; weight?: number; from?: number; to?: number; at?: number; len?: number; out?: number };
 export type Be = "still" | "float" | "ride" | "sink";
-export type WordAct = { at: number; len?: number; curve?: Curve; be?: Be; up?: number; weight?: number; x?: number; y?: number; tip?: number };
+export type WordAct = { at: number; len?: number; curve?: Curve; be?: Be; up?: number; weight?: number; x?: number; y?: number; tip?: number; /** world y it may sink to from now on */ floor?: number };
 export type Word = {
   id?: string; say: string; x: number; y: number; align?: "c" | "l" | "r";
   size?: number; width?: number; lead?: number; font?: Style["font"]; wght?: number; wdth?: number; track?: number; pairs?: Record<string, number>;
@@ -62,7 +62,7 @@ const KEYS: Record<string, string> = {
   words: "id say x y align size width lead font wght wdth track pairs color wet in out arrive leave len beats be water up weight tip deep floor bulk with over set acts sound",
   lens: "at v len curve", sounds: "f s note db len to pan pitch amp", bed: "from to chord db fade fall bright",
 };
-const ACT = { vessels: "at len curve level x y tilt slosh swell spill", words: "at len curve be up weight x y tip" };
+const ACT = { vessels: "at len curve level x y tilt slosh swell spill", words: "at len curve be up weight x y tip floor" };
 const TOP = "id frames look gravity vessels pours drops pipes marks words lens grounds bed sounds notes flow_db hits_db fx_db bed_db rest_from";
 const ONE: [string, string, string[]][] = [
   ["vessels", "form", ["frame", "glass", "bowl", "bottle", "flask"]], ["vessels", "arrive", ["cut", "draw"]], ["vessels", "over", ["both", "l", "r"]],

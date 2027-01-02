@@ -41,7 +41,7 @@ const there = (v: Vessel, f: number) => f >= (v.in ?? -1e9) && f < (v.out ?? 1e9
 const Spill: FC<{ film: Film; t: Tide; v: Vessel; f: number; side: "l" | "r" }> = ({ film, t, v, f, side }) => {
   const all = t.water[v.id]!, w = all[f]!, sg = side === "l" ? -1 : 1, line = v.line ?? film.look.line ?? 9, color = colorOf(film, v.color, film.look.water);
   const at = (g: number) => { const r = all[clamp(g, 0, all.length - 1)]!; return g < 0 ? 0 : side === "l" ? r.ql : r.qr; };
-  const q = (g: number) => { const i = Math.floor(g), u = g - i; let s = 0; for (let k = -2; k <= 2; k++) s += mix(at(i + k), at(i + k + 1), u); return s / 5; };
+  const q = (g: number) => { const i = Math.floor(g), u = g - i; let s = 0; let m = 0; for (let k = -5; k <= 5; k++) { const c = 6 - Math.abs(k); s += c * mix(at(i + k), at(i + k + 1), u); m += c; } return s / m; };
   const tilted = Math.abs(w.tilt) > 8, lip = side === "l" ? w.lipL : w.lipR, pro = profileOf(v), to = v.spill ? t.water[v.spill]?.[f] : undefined;
   const wall: P2[] = tilted ? [] : pro.slice().reverse().filter((p) => p[1] >= Math.min(v.r ?? 28, (v.h ?? 0) / 2) - 1).map((p): P2 => [w.x + sg * (p[0] + line), w.y - p[1]]);
   const g = film.gravity ?? 7, inner: P2[] = [], outer: P2[] = [];
@@ -50,7 +50,7 @@ const Spill: FC<{ film: Film; t: Tide; v: Vessel; f: number; side: "l" | "r" }> 
   for (let tau = 0; tau < 75; tau += 0.5) {
     const s = 5 * tau + (tilted ? g : g * 0.55) * 0.5 * tau * tau, y = (tilted ? lip[1] : top) + s, vel = 5 + (tilted ? g : g * 0.55) * tau, flow = q(f - tau);
     if (flow < 1.5) { if (inner.length > 2) break; continue; }
-    const wd = clamp((flow / vel) * 1.1, 5, 64);
+    const wd = 5 + 52 * (1 - Math.exp(-flow / vel / 52));
     if (wall.length) { while (i < wall.length - 1 && wall[i + 1]![1] < y) i++; const a = wall[i]!, b = wall[Math.min(i + 1, wall.length - 1)]!; x = b[1] > a[1] ? mix(a[0], b[0], clamp((y - a[1]) / (b[1] - a[1]))) : a[0]; } else x = lip[0] + sg * tau * 5;
     const end = to ? surfaceY(to, x) + 6 : 1e9;
     if (y > end) { inner.push([x, end]); outer.push([x + sg * (wd + 5), end]); break; }
@@ -73,7 +73,8 @@ const Stream: FC<{ film: Film; t: Tide; i: number; f: number; id: string }> = ({
   if (tail >= surf) return null;
   const hit = front >= surf, end = Math.min(front, surf), half = (y: number) => (W / 2) * (1 + 0.16 * (1 - clamp((y - q.y0) / Math.max(1, surf - q.y0)))) * (1 + 0.035 * Math.sin(y / 90 - f * 0.9)), pts = Array.from({ length: 25 }, (_, k) => mix(tail, hit ? end - Math.min(W * 0.8, (end - tail) * 0.5) : end, k / 24)), e = pts[24]!;
   const l = pts.map((y): P2 => [q.x - half(y), y]), r = pts.map((y): P2 => [q.x + half(y), y]).reverse(), grow = clamp((f - p.at) / 4) * clamp((surf - tail) / 200), fl = Math.max(0, Math.min(W * 0.55 * grow, q.x - W / 2 - w.x0, w.x1 - q.x - W / 2)), h = half(e);
-  const foot = hit ? `Q${n1(q.x - h)} ${n1(surf - 1)} ${n1(q.x - h - fl)} ${n1(surf + 2)}L${n1(q.x - h - fl)} ${n1(surf + 8)}L${n1(q.x + h + fl)} ${n1(surf + 8)}L${n1(q.x + h + fl)} ${n1(surf + 2)}Q${n1(q.x + h)} ${n1(surf - 1)} ${n1(q.x + h)} ${n1(e)}` : `C${n1(q.x - h)} ${n1(e + h * 1.3)} ${n1(q.x + h)} ${n1(e + h * 1.3)} ${n1(q.x + h)} ${n1(e)}`;
+  const xl = q.x - h - fl, xr = q.x + h + fl, yl = surfaceY(w, xl) + 2, yr = surfaceY(w, xr) + 2, low = Math.max(yl, yr, surf) + 8;
+  const foot = hit ? `Q${n1(q.x - h)} ${n1(yl - 3)} ${n1(xl)} ${n1(yl)}L${n1(q.x - h)} ${n1(low)}L${n1(q.x + h)} ${n1(low)}L${n1(xr)} ${n1(yr)}Q${n1(q.x + h)} ${n1(yr - 3)} ${n1(q.x + h)} ${n1(e)}` : `C${n1(q.x - h)} ${n1(e + h * 1.3)} ${n1(q.x + h)} ${n1(e + h * 1.3)} ${n1(q.x + h)} ${n1(e)}`;
   const t0 = half(tail), d = `M${n1(q.x + t0)} ${n1(tail)}${f > q.start + p.len ? `C${n1(q.x + t0)} ${n1(tail - t0 * 1.3)} ${n1(q.x - t0)} ${n1(tail - t0 * 1.3)} ${n1(q.x - t0)} ${n1(tail)}` : ""}L${join(l)}${foot}L${join(r)}Z`;
   const fill = colorOf(film, p.color ?? v.color, film.look.water);
   let text = null;
@@ -120,7 +121,7 @@ const Pipes: FC<{ film: Film; t: Tide; f: number }> = ({ film, t, f }) => <>{fil
 const Outline: FC<{ film: Film; v: Vessel; w: Water; f: number }> = ({ film, v, w, f }) => {
   const line = v.line ?? film.look.line ?? 9;
   if (v.form === "frame" || !line) return null;
-  const len = v.len ?? 18, u = v.arrive === "draw" ? CURVES.hand(f, v.in ?? 0, len) : 1, q = insideOf(v, line / 2), m = (q.length - 1) / 2;
+  const len = v.len ?? 18, u = v.arrive === "draw" ? CURVES.soft(f, v.in ?? 0, len) : 1, q = insideOf(v, line / 2), m = (q.length - 1) / 2;
   const rim = q.map((p, i): P2 => (i === 0 || i === q.length - 1 ? [p[0], p[1]] : p)), left = rim.slice(0, m + 1).reverse(), right = rim.slice(m);
   return <g transform={put([w.x, w.y, w.tilt])} fill="none" stroke={colorOf(film, v.outline, film.look.ink)} strokeWidth={line} strokeLinecap="round" strokeLinejoin="round">{[left, right].map((s, i) => <path key={i} d={"M" + join(s)} pathLength={1} strokeDasharray={u < 1 ? `${u} 2` : undefined} opacity={u <= 0 ? 0 : 1} />)}</g>;
 };

@@ -48,12 +48,19 @@ for (const m of film.marks ?? []) {
 if (t.hits.length) console.log("what happens when");
 for (const h of t.hits) console.log(`  ${String(r1(h.f)).padStart(6)}  ${{ drop: "drop lands", word: "word goes in", over: "goes over the rim", pour: "stream meets the surface", floor: "stands on the ground" }[h.kind]}  ${h.kind === "word" || h.kind === "floor" ? `"${h.id.replace("\n", " ")}"` : ""} ${h.into ?? h.id}`);
 
+// where a word stands while it is read: its longest time without a move of more than 3 px a frame
+const restOf = (q: number[][]) => {
+  let a = 0, run: [number, number] = [0, 0];
+  q.forEach((b, i) => { if (i && b.some((v, k) => Math.abs(v - q[i - 1]![k]!) > 3)) a = i; if (i - a > run[1] - run[0]) run = [a, i]; });
+  const r = q.slice(run[0], run[1] + 1), at = (k: number, big: boolean) => { const v = r.map((b) => b[k]!).sort((x, y) => x - y); return v[Math.floor(v.length * (big ? 0.9 : 0.1))]!; };
+  return [at(0, false), at(1, false), at(2, true), at(3, true)];
+};
 // what can be read when: dry and seen, or wet and seen
 const texts: Record<string, unknown>[] = [];
 console.log("what can be read when");
 (film.words ?? []).forEach((w, i) => {
   const s = shapeOf(film, w), dry = colorOf(film, w.color, L.ink), wet = colorOf(film, w.wet, L.wet), vs = (film.vessels ?? []).filter((v) => !w.water || v.id === w.water);
-  let best: [number, number] = [0, -1], from = -1, box = [1e9, 1e9, -1e9, -1e9], low = 1e9, bx = box;
+  let best: [number, number] = [0, -1], from = -1, box: number[][] = [], low = 1e9, bx: number[] = [0, 0, 0, 0];
   const last = Math.max(...(w.beats ?? [w.in ?? 0])), a = last + (last > 0 && (w.arrive ?? "fill") === "fill" ? Math.round((w.len ?? 10) * 0.6) : 0), z = Math.min(N, w.out ?? N);
   for (let f = Math.max(0, a); f <= z; f++) {
     let ok = false;
@@ -71,9 +78,9 @@ console.log("what can be read when");
       const xs = ps.length > 1 ? [ps[0]![0] - 20 + 0, ps[ps.length - 1]![0]] : [ps[0]![0] + s.x0, ps[0]![0] + s.x1], x0 = ps.length > 1 ? ps[0]![0] - (s.letters[0]!.x1 - s.letters[0]!.x0) / 2 : xs[0]!, x1 = ps.length > 1 ? ps[ps.length - 1]![0] + (s.letters[s.letters.length - 1]!.x1 - s.letters[s.letters.length - 1]!.x0) / 2 : xs[1]!;
       const ys = ps.map((q) => q[1]), A = screenOf(film, f, x0, Math.min(...ys) + s.top), B = screenOf(film, f, x1, Math.max(...ys) + s.bottom), on = A[0] > -20 && B[0] < 1100 && A[1] > -20 && B[1] < 1940, flat = ps.length > 1 || Math.abs(ps[0]![2]) < 16;
       ok = seen / n > 0.9 && on && flat;
-      if (ok) { if (from < 0) { from = f; box = [1e9, 1e9, -1e9, -1e9]; } box = [Math.min(box[0]!, A[0]), Math.min(box[1]!, A[1]), Math.max(box[2]!, B[0]), Math.max(box[3]!, B[1])]; low = Math.min(low, c); }
+      if (ok) { if (from < 0) { from = f; box = []; } box.push([A[0], A[1], B[0], B[1]]); low = Math.min(low, c); }
     }
-    if (!ok && from >= 0) { if (f - from > best[1] - best[0]) { best = [from, f]; bx = box; } from = -1; }
+    if (!ok && from >= 0) { if (f - from > best[1] - best[0]) { best = [from, f]; bx = restOf(box); } from = -1; }
   }
   const say = w.say.replace(/\n/g, " ");
   if (best[1] <= best[0]) { if (!w.set) bad.push(`"${say}" can never be read whole: it is under the liquid in its colour, off the picture, or too short`); else console.log(`  never whole  "${say}" (set)`); return; }

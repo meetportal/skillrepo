@@ -168,8 +168,8 @@ const run = (film: Film): Tide => {
         const foot = w.floor ?? (w.arrive === "drop" || w.arrive === "surface" ? (W ? W.y - 14 : w.y) : w.y);
         let sub = 0;
         q.bits.forEach((b, j) => {
-          const px = mx + b.x, ys = W ? surfaceY(W, px) : 1e9;
-          const sinks = w.acts?.some((c) => c.be === "sink" && tt >= c.at), ground = sinks || a.be === "sink" ? (w.floor ?? (W ? W.y - 14 : w.y)) : foot;
+          const px = mx + b.x, ys = W ? surfaceY(W, px) - Math.max(0, a.up - 0.9) * (a.be === "still" ? 0 : 0.45) * b.cap : 1e9;
+          const sinks = w.acts?.some((c) => c.be === "sink" && tt >= c.at), own = w.acts?.filter((c) => c.floor !== undefined && tt >= c.at).pop()?.floor, ground = own ?? (sinks || a.be === "sink" ? (w.floor ?? (W ? W.y - 14 : w.y)) : foot);
           if (!q.started) {
             if (w.arrive === "drop" && tt < inn) { const T = 15, tau = clamp(tt - (inn - T), 0, T), goal = w.be === "still" || !w.be ? w.y : Math.min(ys, ground); b.y = goal - (G / 2) * (T * T - tau * tau); b.vy = G * tau; b.r = a.tip * (1 - tau / T); return; }
             if (w.arrive === "surface" && tt < inn) { b.y = w.be === "still" || !w.be ? w.y : ys + (w.deep ?? 260) + b.cap; b.vy = 0; return; }
@@ -180,7 +180,7 @@ const run = (film: Film): Tide => {
           if (wet > 0 && !b.wet && tt > inn) { b.wet = true; if (b.vy > 6) { push(w.water!, px, b.w * 0.5, Math.min(70, b.vy) * 0.16 * Math.sqrt(Math.min(1, b.w / 300))); if (j === 0) hits.push({ f: tt, kind: "word", id: w.say, into: w.water, x: px, v: b.vy * Math.sqrt(s.size / 100) }); } }
           const float = a.be !== "sink", want = 1 - a.up, lift = float ? (wet / Math.max(0.015, want)) : wet / a.weight;
           b.vy += G * 0.8 * (1 - Math.min(lift, float ? 2.2 : 1 / a.weight)) * dt;
-          const drag = wet > 0 ? (a.be === "ride" ? 0.42 : 0.17) + 0.035 * Math.abs(b.vy) : 0.002;
+          const drag = wet > 0 ? a.be === "ride" ? 0.42 + 0.035 * Math.abs(b.vy) : float ? 0.17 + 0.035 * Math.abs(b.vy) : 0.05 + 0.01 * Math.abs(b.vy) : 0.002;
           // the liquid carries it: what slows it down is the difference to the surface round it
           const vs = W && float && wet > 0 && b.was !== undefined ? clamp((ys - b.was) / dt, -60, 60) : 0;
           b.was = W ? ys : undefined;
