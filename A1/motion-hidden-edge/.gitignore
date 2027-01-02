@@ -1,0 +1,8 @@
+.venv
+out/
+node_modules/
+reels/starter-hidden-edge/
+studio/public/vo/*
+!studio/public/vo/*-hidden-edge/
+studio/public/vo/*/vo.wav
+reels/gallery-hidden-edge/
