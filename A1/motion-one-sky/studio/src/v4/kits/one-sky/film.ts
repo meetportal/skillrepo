@@ -141,7 +141,7 @@ export const lightAt = (film: Film, f: number, h = hourAt(film, f)): Light => {
   // cloud: the same sky with its colour and its slope taken away
   if (cloud > 0) { const L = row.reduce((a, r) => a + r[0], 0) / 5; row = row.map((r) => [mix(r[0], L * 0.9 + r[0] * 0.06, cloud), r[1] * (1 - 0.8 * cloud), r[2] * (1 - 0.72 * cloud) - 0.006 * cloud] as RGB); }
   if (haze > 0) row = row.map((r, k) => r.map((v, c) => mix(v, row[0]![c]!, haze * (1 - k * 0.16))) as RGB);
-  const up = smooth(el, -1.5, 7), clear = Math.pow(1 - cloud, 1.6), sun = sunlight(t, el), at = seen(film, s.az, s.el);
+  const up = smooth(el, -1, 4.5), clear = Math.pow(1 - cloud, 1.6), sun = sunlight(t, el), at = seen(film, s.az, s.el);
   const mean = [0.05, 0.3, 0.6, 0.9].map((u) => skyAt(row, u)).reduce((a, c) => a.map((v, i) => v + c[i]! / 4) as RGB, [0, 0, 0]);
   const dark = smooth(-el, 5, 11), m = film.moon ? sunAt(film, h, { rise: 18, set: 30, from: -20, to: 24, top: 30, ...film.moon }) : null, mu = m ? smooth(m.el, 0, 5) * dark : 0;
   const mg = t.moon ? linear(t.moon) : sun, useMoon = mu > 0 && up <= 0;
@@ -150,7 +150,7 @@ export const lightAt = (film: Film, f: number, h = hourAt(film, f)): Light => {
   const disc = r && at.ahead && s.el > -4 ? { x: at.x, y: at.y, r, rgb: [1.02, mix(0.99, 0.72, Math.exp(-Math.max(0, el) / 7)), mix(0.93, 0.36, Math.exp(-Math.max(0, el) / 9))] as RGB, a: clear * (1 - 0.5 * haze) } : m && mp!.ahead && mu > 0 ? { x: mp!.x, y: mp!.y, r: film.moon!.r ?? r * 0.8, rgb: [0.88, 0.87, 0.78] as RGB, a: mu * clear } : null;
   const low = smooth(-el, 1, 10);
   return {
-    h, el, az: s.az, dir: useMoon ? dirOf(m!.az, Math.max(3, m!.el)) : dirOf(s.az, Math.max(1.2, s.el)), on, rgb: useMoon ? mg : sun, amb: mean.map((v) => v * 0.78 + 0.006) as RGB, row, disc,
+    h, el, az: s.az, dir: useMoon ? dirOf(m!.az, Math.max(3, m!.el)) : dirOf(s.az, Math.max(1.2, s.el)), on, rgb: useMoon ? mg : sun, amb: mean.map((v) => (v * 0.55 + grey(mean) * 0.45) * 0.78 + 0.006) as RGB, row, disc,
     glow: { x: at.x, y: Math.min(at.y, horizonOf(film) + 40), a: (at.ahead ? 1 : 0) * (1 - low) * clear * (0.55 + 0.9 * haze) * (1 - 0.45 * smooth(el, 8, 30)), wide: 1 + 1.3 * Math.exp(-Math.max(0, el) / 9), rgb: sun },
     haze, cloud, ground: linear(film.look.ground ?? "#A4978A"), ink: linear(t.ink), pale: linear(t.pale), star: dark * (1 - cloud),
   };
@@ -158,10 +158,10 @@ export const lightAt = (film: Film, f: number, h = hourAt(film, f)): Light => {
 /** Soft top end, so that a side in full sun does not burn out. */
 export const tone = (v: number) => (v < 0.62 ? v : 0.62 + 0.38 * (1 - Math.exp(-(v - 0.62) / 0.38)));
 /** Colour of a surface: `n` its normal, `vis` how much sun reaches it. */
-export const shade = (l: Light, tone0: RGB, n: RGB, vis: number): RGB => {
+export const shade = (l: Light, tone0: RGB, n: RGB, vis: number, /** how much sun lies on the ground before it */ near = 1): RGB => {
   const d = n[0] * l.dir[0] + n[1] * l.dir[1] + n[2] * l.dir[2], flat = n[1] > 0.9;
-  const sun = l.on * vis * (flat ? 0.32 + 0.8 * d : d > 0 ? 0.25 * smooth(d, 0, 0.12) + 0.85 * d : 0), sky = flat ? 1.05 : 0.74;
-  return tone0.map((c, i) => c * (l.amb[i]! * sky + l.rgb[i]! * sun)) as RGB;
+  const sun = l.on * vis * (flat ? 0.4 + 0.72 * d : d > 0 ? 0.25 * smooth(d, 0, 0.12) + 0.85 * d : 0), sky = flat ? 1.05 : 0.6, back = flat ? 0 : 0.42 * (1 - Math.max(0, n[1])); // what the ground throws back warms the shaded sides
+  return tone0.map((c, i) => c * (l.amb[i]! * sky + l.rgb[i]! * sun + back * l.ground[i]! * (l.amb[i]! + 0.85 * near * l.on * l.rgb[i]!))) as RGB;
 };
 
 // ---- forms in space: the eye is at height 1 over the ground, one unit is the distance of the horizon line from a foot, in px there
@@ -173,7 +173,7 @@ export const formAt = (film: Film, form: Form, f: number) => {
   const q = DEF[form.kind], w = form.w ?? q[0], b = { at: -1e9, x: form.x, y: form.y, w, h: form.h ?? q[1], d: form.d ?? (form.kind === "wall" ? Math.min(46, w * 0.1) : form.kind === "pole" ? w : q[2] || w), turn: form.turn ?? 0 };
   return keyed(f, [b, ...(form.moves ?? [])]) as typeof b;
 };
-export const solidsAt = (film: Film, f: number): Solid[] => (film.forms ?? []).filter((q) => f >= (q.at ?? -1e9) && f < (q.out ?? 1e9)).map((form) => {
+export const solidsAt = (film: Film, f: number): Solid[] => (film.forms ?? []).filter((q) => f >= (q.at ?? -1e9) && f < (q.out ?? 1e9) && formAt(film, q, f).h >= 1).map((form) => {
   const k = formAt(film, form, f), u = 1 / (k.y - horizonOf(film)), o = place(film, k.x, k.y), w = Math.max(0.5, k.w) * u, h = Math.max(0.01, k.h) * u, d = Math.max(0.5, k.d) * u;
   const a = k.turn * RAD, ux: RGB = [Math.cos(a), 0, Math.sin(a)], uz: RGB = [-Math.sin(a), 0, Math.cos(a)];
   const p = (x: number, y: number, z: number): RGB => [o[0] + ux[0] * x + uz[0] * z, y, o[2] + ux[2] * x + uz[2] * z];
@@ -219,6 +219,12 @@ export const blocked = (c: Caster, l: Light, x: number, y: number, z: number, px
 };
 /** Share of sun, 0 to 1, that a point of the ground gets from the forms' shadows. */
 export const sunOn = (film: Film, f: number, x: number, y: number, h?: number) => { const l = lightAt(film, f, h), p = place(film, x, y); return 1 - Math.max(0, ...castersAt(l, solidsAt(film, f)).map((c) => blocked(c, l, p[0], 0, p[2], p[2] / lensOf(film)))); };
+/** Sun on the ground round the foot of a form, 0 to 1: its own shadow does not count. */
+export const openAt = (film: Film, l: Light, s: Solid, casters: Caster[]) => {
+  const others = casters.filter((c) => c.id !== s.form.id); if (!others.length || l.on < 0.002) return 1; let n = 0, sum = 0;
+  for (const dx of [-0.6, -0.2, 0.2, 0.6]) for (const dz of [-0.35, -0.9]) { const x = s.c[0] + dx * s.w, z = s.c[2] + dz * s.w; n++; sum += 1 - Math.max(...others.map((c) => blocked(c, l, x, 0, z, z / lensOf(film)))); }
+  return sum / n;
+};
 /** Share of a form's front and sides that lies in the shadow of other forms, 0 to 1. */
 export const shadeOn = (film: Film, f: number, id: string) => {
   const l = lightAt(film, f), all = solidsAt(film, f), me = all.find((s) => s.form.id === id); if (!me) return 0;
@@ -248,15 +254,28 @@ export const lettersOf = (film: Film, w: Word, f = 1e9): Put[] => {
   return w.text.split("\n").flatMap((line, k) => { const l = layout(line, s), x = startX(l, p.x, w.align ?? "c"), y = p.y + k * (w.lead ?? 1.06) * w.size; let last = -2; return l.glyphs.map((g) => { if (g.i !== last + 1 || last < 0) word++; last = g.i; return { ch: g.ch, d: g.d, x: x + g.x, y, word, n: n++, x0: x + g.x0, x1: x + g.x1, y0: y + g.y0, y1: y + g.y1 }; }); });
 };
 export const boxOf = (l: Put[]) => [Math.min(...l.map((g) => g.x0)), Math.min(...l.map((g) => g.y0)), Math.max(...l.map((g) => g.x1)), Math.max(...l.map((g) => g.y1))] as [number, number, number, number];
+/** Middle and radius of a dot of a word: the dot of its n-th i or j, or with "." of its n-th full stop. Write the word with ı (or without the stop) and let the sun be it. */
+export const dotAt = (film: Film, w: Word, n = 0, of: "i" | "." = "i") => {
+  const all = lettersOf(film, { ...w, text: w.text.replaceAll("ı", "i") + (of === "." && !w.text.includes(".") ? "." : "") }), g = all.filter((l) => (of === "." ? l.ch === "." : "ij".includes(l.ch)))[n];
+  if (!g) throw new Error(`dotAt: "${w.text}" has no such ${of}`);
+  const c = g.d.split("Z").filter(Boolean).map((d) => { const v = d.match(/-?[\d.]+/g)!.map(Number), xs = v.filter((_, i) => i % 2 === 0), ys = v.filter((_, i) => i % 2); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; }).sort((a, b) => a[1]! - b[1]!)[0]!;
+  return { x: g.x + (c[0]! + c[2]!) / 2, y: g.y + (c[1]! + c[3]!) / 2, r: (c[2]! - c[0]!) / 2 };
+};
+/** The arc of the sun that stands at x, y of the screen at an hour: gives `from` and `top` for a `sun` with rise, set and `to`. */
+export const sunThrough = (film: { look: Film["look"] }, x: number, y: number, h: number, sun: { rise?: number; set?: number; to?: number }) => {
+  const rise = sun.rise ?? 6, set = sun.set ?? 18, to = sun.to ?? 34, t = (h - rise) / (set - rise), lens = film.look.lens ?? 1500, az = Math.atan((x - W / 2) / lens) / RAD, el = Math.atan((((film.look.horizon ?? 1290) - y) / lens) * Math.cos(az * RAD)) / RAD;
+  return { rise, set, to, from: (az - to * t) / (1 - t), top: el / Math.sin(Math.PI * t) };
+};
 const ENTER = { haze: 16, dawn: 12, rise: 26, cut: 1 };
 /** How a letter stands at a frame: a opacity, blur px, dy px. */
 export const showOf = (film: Film, w: Word, g: Put, f: number, total: number) => {
   const how = w.how ?? "haze", len = w.len ?? ENTER[how], from = (w.beats?.[g.word] ?? w.at) + (how === "dawn" ? Math.min(2.2, 26 / total) * (w.beats ? 0 : g.n) : 0);
+  const sink = w.stand ? w.size * 1.1 : horizonOf(film) - w.y + w.size * 1.05;
   const t = how === "cut" ? (f >= from ? 1 : 0) : how === "rise" ? curve("glide", f, from, len) : curve("soft", f, from, len);
-  let a = how === "rise" ? (f >= from ? 1 : 0) : t, blur = how === "haze" ? (1 - t) * w.size * 0.1 : 0, dy = how === "rise" ? (1 - t) * (horizonOf(film) - w.y + w.size * 1.05) : 0;
+  let a = how === "rise" ? (f >= from ? 1 : 0) : t, blur = how === "haze" ? (1 - t) * w.size * 0.1 : 0, dy = how === "rise" ? (1 - t) * sink : 0;
   if (w.out !== undefined && f >= w.out - (w.outLen ?? (w.outHow === "set" ? 16 : 9))) {
     const n = w.outLen ?? (w.outHow === "set" ? 16 : 9), q = clamp((f - (w.out - n)) / n), e = q * q;
-    if (w.outHow === "set") dy += e * (horizonOf(film) - w.y + w.size * 1.05); else if (w.outHow !== "cut") { a *= 1 - e; blur += e * w.size * 0.07; }
+    if (w.outHow === "set") dy += e * sink; else if (w.outHow !== "cut") { a *= 1 - e; blur += e * w.size * 0.07; }
   }
   return { a: w.out !== undefined && f >= w.out ? 0 : a, blur, dy };
 };

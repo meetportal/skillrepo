@@ -1,5 +1,5 @@
 import { clamp, linear, mix } from "./ease";
-import { blocked, boxOf, castersAt, Film, foldAt, H, horizonOf, inkOf, lensOf, lettersOf, Light, lightAt, place, shade, showOf, SOFT, Solid, solidsAt, stripsAt, tone, toScreen, W, Word, hull, edges } from "./film";
+import { blocked, boxOf, castersAt, Film, foldAt, H, horizonOf, inkOf, lensOf, lettersOf, Light, lightAt, openAt, place, shade, showOf, SOFT, Solid, solidsAt, stripsAt, tone, toScreen, W, Word, hull, edges } from "./film";
 import { RGB, skyAt } from "./sky";
 import { layout } from "./type";
 import { curve, keyed } from "./ease";
@@ -82,7 +82,7 @@ const strip = (film: Film, f: number, l: Light, X0: number, X1: number, count: n
   }
   // ---- ground, with the shadows of the forms and of standing words
   const cs = castersAt(l, solids), up: RGB = [0, 1, 0], lit = shade(l, l.ground, up, 1).map(tone) as RGB, dim = shade(l, l.ground, up, 0).map(tone) as RGB;
-  const upright = masks.filter((q) => q.w.stand).map((q) => { const ls = lettersOf(film, q.w, f), p = place(film, 540, ls[0]!.y), a = Math.max(...ls.map((v) => showOf(film, q.w, v, f, ls.length).a)); return { s: sumOf("s" + q.w.id + JSON.stringify(boxOf(ls)) + q.w.text, ls, boxOf(ls)), z: p[2], a }; });
+  const upright = masks.filter((q) => q.w.stand).map((q) => { const ls = lettersOf(film, q.w, f), p = place(film, 540, ls[0]!.y), a = Math.max(...ls.map((v) => showOf(film, q.w, v, f, ls.length).a)); return { s: sumOf("s" + q.w.id + JSON.stringify(boxOf(ls)) + q.w.text, ls, boxOf(ls)), z: p[2], a, foot: ls[0]!.y, dy: showOf(film, q.w, ls[0]!, f, ls.length).dy }; });
   const flat = masks.filter((q) => q.w.lie).map((q) => { const ls = lettersOf(film, q.w, f), y = ls[0]!.y, a = Math.max(...ls.map((v) => showOf(film, q.w, v, f, ls.length).a)); return { w: q.w, s: sumOf("l" + q.w.id + JSON.stringify(boxOf(ls)) + q.w.text, ls, boxOf(ls)), y, z: place(film, 540, y)[2], u: y - yh, a }; });
   for (let y = yh; y < H; y++) {
     const z = lens / (y + 0.5 - yh), p = z / lens, fog = 0.5 * Math.exp(-(y - yh) / 90) * (1 + l.haze), far = p * Math.max(1, Math.min(6, z * 0.5)) * 0.7;
@@ -90,7 +90,7 @@ const strip = (film: Film, f: number, l: Light, X0: number, X1: number, count: n
     for (let x = X0, o = (y * W + X0) * 3; x < X1; x++, o += 3) {
       const gx = (x + 0.5 - W / 2) * p; let s = 0;
       for (const c of near0) { const q = blocked(c, l, gx, 0, z, far); if (q > s) s = q; }
-      if (l.on > 0.002) for (const q of upright) { const t = (q.z - z) / l.dir[2]; if (t <= 0) continue; const hx = W / 2 + (lens * (gx + l.dir[0] * t)) / q.z, hy = yh + (lens * (1 - l.dir[1] * t)) / q.z, r = Math.max(0.6, (t * SOFT * lens) / q.z); const v = mean(q.s, hx, hy, r, r) * q.a; if (v > s) s = v; }
+      if (l.on > 0.002) for (const q of upright) { const t = (q.z - z) / l.dir[2]; if (t <= 0) continue; const hx = W / 2 + (lens * (gx + l.dir[0] * t)) / q.z, hy = yh + (lens * (1 - l.dir[1] * t)) / q.z, r = Math.max(0.6, (t * SOFT * lens) / q.z); const v = hy > q.foot ? 0 : mean(q.s, hx, hy - q.dy, r, r) * q.a; if (v > s) s = v; }
       const k = 1 - s; let c0 = dim[0] + (lit[0] - dim[0]) * k, c1 = dim[1] + (lit[1] - dim[1]) * k, c2 = dim[2] + (lit[2] - dim[2]) * k;
       for (const q of flat) {
         const v0 = q.y - ((z - q.z) * q.u) / STRETCH, hx = W / 2 + gx * q.u, r = Math.max(0.6, (p * q.u) / 2); let a = mean(q.s, hx, v0, r, Math.max(0.6, (z * p * q.u) / 2 / STRETCH)) * q.a;
@@ -102,16 +102,16 @@ const strip = (film: Film, f: number, l: Light, X0: number, X1: number, count: n
   }
   // ---- forms and standing words, the far ones first
   const list: { z: number; go: () => void }[] = solids.map((s) => ({ z: s.z, go: () => solid(film, f, l, s, solids, cs, upright, X0, X1, B, over) }));
-  for (const q of masks) if (q.w.stand) { const z = place(film, 540, lettersOf(film, q.w, f)[0]!.y)[2], c = q.w.tone && !["auto", "dark", "light"].includes(q.w.tone) ? linear(q.w.tone) : q.w.tone === "light" ? l.pale : shade(l, linear(film.look.forms ?? "#8E857B").map((v) => v * 0.42) as RGB, [0, 0, -1], 1).map(tone) as RGB; list.push({ z, go: () => type(q.w, q.m, c) }); }
+  for (const q of masks) if (q.w.stand) { const z = place(film, 540, lettersOf(film, q.w, f)[0]!.y)[2], c = q.w.tone && !["auto", "dark", "light"].includes(q.w.tone) ? linear(q.w.tone) : q.w.tone === "light" ? l.pale : shade(l, linear(film.look.forms ?? "#8E857B").map((v) => v * 0.42) as RGB, [0, 0, -1], 1).map(tone) as RGB; list.push({ z, go: () => type(q.w, q.m, c, q.w.how === "rise" || q.w.outHow === "set" ? Math.round(Math.max(...lettersOf(film, q.w, f).map((v) => v.y))) + 2 : H) }); }
   list.sort((a, b) => b.z - a.z).forEach((q) => q.go());
 };
 
-const solid = (film: Film, f: number, l: Light, s: Solid, all: Solid[], cs: ReturnType<typeof castersAt>, upright: { s: Sum; z: number; a: number }[], X0: number, X1: number, B: Float32Array, over: (o: number, c: RGB, a: number) => void) => {
+const solid = (film: Film, f: number, l: Light, s: Solid, all: Solid[], cs: ReturnType<typeof castersAt>, upright: { s: Sum; z: number; a: number; foot: number; dy: number }[], X0: number, X1: number, B: Float32Array, over: (o: number, c: RGB, a: number) => void) => {
   const yh = horizonOf(film), lens = lensOf(film), q = s.form, v = s.v.map((p) => toScreen(film, p)), base = linear(q.tone ?? film.look.forms ?? "#8E857B");
-  const out = edges(hull(v)), x0 = Math.max(X0, Math.floor(Math.min(...v.map((p) => p[0]))) - 1), x1 = Math.min(X1, Math.ceil(Math.max(...v.map((p) => p[0]))) + 1), y0 = Math.max(0, Math.floor(Math.min(...v.map((p) => p[1]))) - 1), y1 = Math.min(H, Math.ceil(Math.max(...v.map((p) => p[1]))) + 1);
+  const open = openAt(film, l, s, cs), out = edges(hull(v)), x0 = Math.max(X0, Math.floor(Math.min(...v.map((p) => p[0]))) - 1), x1 = Math.min(X1, Math.ceil(Math.max(...v.map((p) => p[0]))) + 1), y0 = Math.max(0, Math.floor(Math.min(...v.map((p) => p[1]))) - 1), y1 = Math.min(H, Math.ceil(Math.max(...v.map((p) => p[1]))) + 1);
   const faces = s.faces.filter((g) => { const p = s.v[g.i[0]!]!; return g.n[0] * p[0] + g.n[1] * (p[1] - 1) + g.n[2] * p[2] < 0; }).map((g) => {
     const p = s.v[g.i[0]!]!, d = g.n[0] * l.dir[0] + g.n[1] * l.dir[1] + g.n[2] * l.dir[2];
-    return { g, e: edges(hull(g.i.map((i) => v[i]!))), k: g.n[0] * p[0] + g.n[1] * (p[1] - 1) + g.n[2] * p[2], lit: shade(l, base, g.n, 1).map(tone) as RGB, dim: shade(l, base, g.n, 0).map(tone) as RGB, sun: d > 0 && l.on > 0.002 };
+    return { g, e: edges(hull(g.i.map((i) => v[i]!))), k: g.n[0] * p[0] + g.n[1] * (p[1] - 1) + g.n[2] * p[2], lit: shade(l, base, g.n, 1, open).map(tone) as RGB, dim: shade(l, base, g.n, 0, open).map(tone) as RGB, sun: d > 0 && l.on > 0.002 };
   });
   const others = cs.filter((c, i) => all[i] !== s), fade = l.on < 0.002 ? [] : others, keep = q.keep ? keyed(f, [{ at: -1e9, v: 0 }, ...q.keep]).v : 0, warm = linear(q.glow ?? "#FFC978"), pr = q.print;
   const show = pr ? clamp((f - (pr.at ?? -99)) / 12) * (f < (pr.out ?? 1e9) ? 1 : 0) : 0;
@@ -125,7 +125,7 @@ const solid = (film: Film, f: number, l: Light, s: Solid, all: Solid[], cs: Retu
       const rx = (X - W / 2) / lens, ry = -(Y - yh) / lens, n = q1.g.n, k = q1.k / (n[0] * rx + n[1] * ry + n[2]), px = rx * k, py = 1 + ry * k, pz = k; let sh = 0;
       if (q1.sun) {
         for (const o of fade) { if ((o.c[0] - px) * l.dir[0] + (o.c[2] - pz) * l.dir[2] <= 0) continue; const t = blocked(o, l, px, py, pz, pz / lens); if (t > sh) sh = t; }
-        for (const o of upright) { const t = (o.z - pz) / l.dir[2]; if (t <= 0) continue; const e = mean(o.s, W / 2 + (lens * (px + l.dir[0] * t)) / o.z, yh + (lens * (1 - py - l.dir[1] * t)) / o.z, 1, 1) * o.a; if (e > sh) sh = e; }
+        for (const o of upright) { const t = (o.z - pz) / l.dir[2]; if (t <= 0) continue; const e = mean(o.s, W / 2 + (lens * (px + l.dir[0] * t)) / o.z, yh + (lens * (1 - py - l.dir[1] * t)) / o.z - o.dy, 1, 1) * o.a; if (e > sh) sh = e; }
       }
       let c0 = q1.lit[0] + (q1.dim[0] - q1.lit[0]) * sh, c1 = q1.lit[1] + (q1.dim[1] - q1.lit[1]) * sh, c2 = q1.lit[2] + (q1.dim[2] - q1.lit[2]) * sh;
       if (q1.g.front) {

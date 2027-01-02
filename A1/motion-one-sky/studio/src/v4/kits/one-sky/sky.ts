@@ -13,9 +13,9 @@ const night: Row[] = [
   { el: -10, c: ["#3A4A6C", "#273860", "#18284E", "#101D3E", "#0B152F"] },
 ];
 const day: Row[] = [
-  { el: 14, c: ["#F1EAD4", "#DCE8E4", "#B0D3E5", "#7BB4DD", "#4F93CE"] },
-  { el: 30, c: ["#DCECF0", "#C0E0EF", "#92C8EA", "#64ABDF", "#428FD1"] },
-  { el: 60, c: ["#D5E9F1", "#B4DAEE", "#82BEE7", "#549FDA", "#3783C8"] },
+  { el: 14, c: ["#F6E9CC", "#E6E8DC", "#BAD3DC", "#83B2CF", "#588FB9"] },
+  { el: 30, c: ["#E6ECE8", "#CCE0E6", "#9DC6DD", "#6CA6CD", "#4787B8"] },
+  { el: 60, c: ["#DBE8EA", "#BCD8E4", "#8ABCDA", "#5A9BC8", "#397CB0"] },
 ];
 export const SKIES: Record<string, SkyTable> = {
   /** the plain sky of a fine day */
