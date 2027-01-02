@@ -101,8 +101,10 @@ export const SIGNS: Record<string, Sign> = {
   "dot": { a: disc(0, 0, 5) }, "disc": { a: disc(0, 0, 14) }, "ring": { a: ring(0, 0, 14) }, "frame": { a: frame(0, 0, 14, 14, LIGHT) },
   "question": { hook: bar([[-7.5, -5], [-7.5, -11, 5.5], [7.5, -11, 5.5], [7.5, 0.5, 5.5], [0, 0.5, 2], [0, 6]], 5.6), dot: block(-2.8, 8, 2.8, 14) },
   "alert": { stroke: solid([[-3.6, -14], [3.6, -14], [2.4, 5.5], [-2.4, 5.5]]), dot: block(-3, 8, 3, 14) },
-  "mark": { left: block(-13, -10, -7.5, 10), wedge: wedge(0, 3, "down", 6, 13), right: block(7.5, -10, 13, 10) },
+  "mark": { left: block(-13, -10, -7.5, 10), right: block(7.5, -10, 13, 10), wedge: wedge(0, 3, "down", 6, 13) },
 };
+/** The names of the start set, without what a film adds. */
+export const START_SET = new Set(Object.keys(SIGNS));
 /** A sign by name. "folder:open" is a state; */
 export const sign = (name: string): Sign => {
   const s = SIGNS[name];

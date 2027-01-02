@@ -41,7 +41,7 @@ const rigid = (a: Pt[], b: Pt[]): { deg: number; b: Pt[] } | null => {
 const cut = (p: Pt[], axis: 0 | 1, c: number, keepLow: boolean): Pt[] => {
   const out: Pt[] = [], inn = (q: Pt) => (keepLow ? q[axis] <= c + 1e-6 : q[axis] >= c - 1e-6);
   p.forEach((a, i) => { const b = p[(i + 1) % p.length]!; if (inn(a)) out.push(a); if (inn(a) !== inn(b)) { const t = (c - a[axis]) / (b[axis] - a[axis]); out.push([mix(a[0], b[0], t), mix(a[1], b[1], t), 0]); } });
-  return out;
+  return out.filter((q, i) => D(q, out[(i + 1) % out.length]!) > 1e-6);
 };
 /** One block for several: sliced where the others lie, so that the gaps open as cuts. */
 const slices = (one: Part, many: Part[]): Part[] => {

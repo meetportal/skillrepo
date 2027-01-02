@@ -35,10 +35,9 @@ const shiftOf = (d: Dir, t: number, w: number, h: number): [number, number] => (
 const WordView: FC<{ film: Film; w: Word; f: number; n: number }> = ({ film, w, f, n }) => {
   const at = w.at ?? 0, out = wordOut(w), len = w.len ?? SPAN.word, how = w.in ?? "up";
   if (f < at || (out && f >= out.at + (out.how === "cut" ? 0 : out.len))) return null;
-  const st = styleOf(film, w), q = wordAt(w, f), ink = inkAt(film, w, f, "ink"), { at: mul, face, cap } = faceOf(st);
+  const st = styleOf(film, w), q = wordAt(w, f), ink = inkAt(film, w, f, w.on ? groundAt(film, f) : "ink"), { cap } = faceOf(st);
   const up = cap * 1.32, down = 0.3, H = up + down, half = 0.05;
   const text = (say: string, o: [number, number], t: (i: number) => [number, number]) => { let i = 0; const x0 = leftOf(w, q.x, q.size, say, st) - q.x; return <g transform={`translate(${x0 + o[0] * q.size} ${o[1] * q.size})`}>{line(say, st).map((v, j) => { const s = t(i++); return <path key={j} d={v.d} transform={`translate(${(v.x + s[0]) * q.size} ${s[1] * q.size}) scale(${q.size / 1000})`} />; })}</g>; };
-  void mul; void face;
   const wide = Math.max(widthOf(q.say, 1, st), q.next ? widthOf(q.next.say, 1, st) : 0), L = leftOf({ ...w }, 0, 1, q.say, st), L2 = q.next ? leftOf(w, 0, 1, q.next.say, st) : L;
   const inT = (i: number) => (how === "cut" ? (f >= (w.beats?.[i] ?? at) ? 1 : 0) : ease("soft", f, w.beats?.[i] ?? at + (w.by === "word" ? i * (w.gap ?? 4) : 0), len));
   const outT = out && out.how !== "cut" ? ease("leave", f, out.at, out.len) : 0, od = out?.how && out.how !== "cut" ? out.how : how === "cut" ? "up" : how;

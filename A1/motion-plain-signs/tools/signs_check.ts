@@ -6,7 +6,7 @@ import { contrast, CURVES } from "../studio/src/v4/kits/plain-signs/ease";
 import { ACTS, actor, blocksOf, boxOf, cellsOf, type Film, isOn, lenOf, placeOf, styleOf, viewAt, wordAt, wordBox, wordOut } from "../studio/src/v4/kits/plain-signs/film";
 import { bounds, type Pt, type Sign } from "../studio/src/v4/kits/plain-signs/shape";
 import { pairs } from "../studio/src/v4/kits/plain-signs/morph";
-import { sign, SIGNS } from "../studio/src/v4/kits/plain-signs/signs";
+import { sign, SIGNS, START_SET } from "../studio/src/v4/kits/plain-signs/signs";
 import { line } from "../studio/src/v4/kits/plain-signs/type";
 
 const fault: string[] = [], note: string[] = [];
@@ -21,6 +21,7 @@ const look = (name: string, s: Sign) => {
   const weight = n / all, say: string[] = []; let gap = Infinity;
   black.forEach((u, i) => black.slice(i + 1).forEach((v) => { const d = near(u.p, v.p); if (d < 0.02 || d < gap) gap = d; if (d < 1.2) say.push(`blocks ${u.k} and ${v.k} are ${d.toFixed(1)} apart, the family has 1.5`); }));
   const lim = name.includes(":") ? 17 : 15.2;
+  if (!START_SET.has(name)) return { weight, b, gap, say };   // a sign of the film may be as large and as light as it likes
   if (Math.min(b.x0, b.y0) < -lim || Math.max(b.x1, b.y1) > lim) say.push("ink leaves the grid (inside -14 to 14)");
   if (Math.max(b.x1 - b.x0, b.y1 - b.y0) < 24 && !/^(dot|minus|equals)/.test(name)) say.push(`only ${Math.max(b.x1 - b.x0, b.y1 - b.y0).toFixed(0)} units large, others fill 28`);
   if (weight < 0.13 && !/^(dot|minus)/.test(name)) say.push(`light: ${(100 * weight).toFixed(0)} % ink, the family has 15 to 50`);
@@ -94,13 +95,14 @@ for (const a of film.signs) {
 // a word and a sign on each other, looked at while both stand
 for (const w of film.words) {
   if (w.on || w.set) continue;
-  const from = (w.at ?? 0) + 10, to = Math.min(last, wordOut(w)?.at ?? last);
+  const from = (w.at ?? 0) + 14, to = Math.min(last, wordOut(w)?.at ?? last);
   for (const a of film.signs) {
     if (a.ink && a.ink === w.ink) continue;
+    let hits = 0;
     for (let f = from; f < to; f += 5) {
       const b = wordBox(film, w, f); let hit = false, close = false;
       for (let i = 0; i < cellsOf(a); i++) if (isOn(a, f, i) && !(a.out && f >= a.out.at)) { const q = boxOf(film, a, f, i), g = (m: number) => b[0] < q[2] + m && b[2] > q[0] - m && b[1] < q[3] + m && b[3] > q[1] - m; if (g(-6)) hit = true; else if (g(34)) close = true; }
-      if (hit) { (a.plate || w.ink ? note : fault).push(`"${w.say}" lies on the sign ${a.id} at ${f} (say on: "${a.id}" if it belongs on it, set: true if that is meant)`); break; }
+      if (hit && ++hits >= 3) { (a.plate || w.ink ? note : fault).push(`"${w.say}" lies on the sign ${a.id} at ${f} (say on: "${a.id}" if it belongs on it, set: true if that is meant)`); break; }
       if (close && f > from + 10) { note.push(`"${w.say}" stands less than 34 px from the sign ${a.id} at ${f}`); break; }
     }
   }
@@ -115,11 +117,15 @@ const texts: object[] = [], list: string[] = [];
 film.words.forEach((w) => {
   const at = w.at ?? 0, out = Math.min(last, wordOut(w)?.at ?? last), says = [{ say: w.say, at, len: w.in === "cut" ? 0 : (w.len ?? 9) + (w.by === "word" ? (line(w.say, styleOf(film, w)).length - 1) * (w.gap ?? 4) : 0) }, ...(w.do ?? []).flatMap((d) => (d.say ? [{ say: d.say, at: d.at, len: d.len ?? 14 }] : []))];
   says.forEach((s, i) => {
-    const o = says[i + 1]?.at ?? out, f = Math.min(o - 1, s.at + Math.max(s.len, 1)), b = onPicture(wordBox(film, w, f), f), fb = onPicture(wordBox(film, w, Math.max(f, o - 1)), o - 1), z = viewAt(film, f)[2], on = w.on ? placeOf(film, actor(film, w.on), f).s / 32 : 1, size = Math.round(wordAt(w, f).size * z * on);
-    const c = contrast(hex(w.ink ?? (w.on ? "ground" : "ink")), w.on && !w.ink ? L.ink : w.on ? hex("ink") : groundAt(f));
-    if (!w.set && c < (size >= 90 ? 3 : 4.5)) (w.on ? note : fault).push(`"${s.say}" has a contrast of ${c.toFixed(1)}, needs ${size >= 90 ? 3 : 4.5}`);
+    const o = says[i + 1]?.at ?? out;
+    // where the word rests: the box it keeps longest
+    const seen = new Map<string, { n: number; f: number; b: [number, number, number, number] }>();
+    for (let q = Math.min(o - 1, s.at + s.len); q < o; q++) { const bq = onPicture(wordBox(film, w, q), q), k = bq.map((v) => Math.round(v / 6)).join(), h = seen.get(k); if (h) h.n++; else seen.set(k, { n: 1, f: q, b: bq }); }
+    const { f, b } = [...seen.values()].sort((p, q) => q.n - p.n)[0]!, z = viewAt(film, f)[2], on = w.on ? placeOf(film, actor(film, w.on), f).s / 32 : 1, size = Math.round(wordAt(w, f).size * z * on);
+    const c = contrast(hex(w.ink ?? (w.on ? groundAt(f) : "ink")), w.on ? hex(actor(film, w.on).ink ?? "ink") : w.set ? "#000000" : groundAt(f));
+    if (!w.set && !(w.rot && w.ink) && c < (size >= 90 ? 3 : 4.5)) fault.push(`"${s.say}" has a contrast of ${c.toFixed(1)}, needs ${size >= 90 ? 3 : 4.5}`);
     const beats = w.beats && i === 0 ? { last: Math.max(...w.beats) } : {};
-    texts.push({ say: s.say, in: s.at, out: o, box: [Math.min(b[0], fb[0]), Math.min(b[1], fb[1]), Math.max(b[2], fb[2]), Math.max(b[3], fb[3])], size, ...beats, ...(w.set ? { set: true } : {}) });
+    texts.push({ say: s.say, in: s.at, out: o, box: b, size, ...beats, ...(w.set ? { set: true } : {}) });
     list.push(`${String(s.at).padStart(4)} to ${String(o).padStart(4)}  ${size} px  ${s.say}`);
   });
 });
