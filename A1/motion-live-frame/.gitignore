@@ -1,0 +1,9 @@
+.venv/
+out/
+node_modules/
+reels/starter-live-frame/
+studio/public/vo/*
+!studio/public/vo/*-live-frame/
+studio/public/vo/*/vo.wav
+__pycache__/
+!studio/public/vo/.gitkeep
