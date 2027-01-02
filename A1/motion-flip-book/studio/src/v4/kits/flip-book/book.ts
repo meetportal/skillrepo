@@ -4,12 +4,12 @@ import { Item } from "./print";
 export type Leaf = { front?: Item[]; back?: Item[]; /** the print sits a little differently on each page (px) */ play?: number };
 export type Turn = {
   /** frame it starts */ at: number;
-  how: "open" | "turn" | "flick" | "peek" | "stick" | "pair" | "back" | "close";
+  how: "open" | "turn" | "flick" | "peek" | "stick" | "pair" | "back" | "close" | "lift";
   /** frames: of one leaf (turn, open, back), of the whole (flick, stick, close) */ len?: number;
   /** leaves */ n?: number;
   /** flick: frames one leaf is in the air; turn with n: frames from leaf to leaf */ air?: number; every?: number;
   /** flick: how it runs. "thumb" speeds up and brakes, "even", "rush" only speeds up, "brake" only slows down */ run?: "thumb" | "even" | "rush" | "brake";
-  /** peek: how far, 0 to 1 (0.3) */ to?: number; /** peek: frames it stays */ hold?: number; then?: "back" | "over";
+  /** peek, lift: how far, 0 to 1 (0.3; lift 0.12) */ to?: number; /** peek: frames it stays */ hold?: number; then?: "back" | "over";
 };
 export type Key = { at: number; v?: [number, number, number]; /** degrees from straight above, seen from the front; 0 to 40 */ tilt?: number; /** degrees the whole picture is turned */ rot?: number; len?: number; curve?: Curve };
 export type Sound = { f: number; s: string; db?: number; note?: string; len?: number; to?: string; pan?: number; room?: number };
@@ -55,8 +55,9 @@ export const plan = (film: Film): Plan => {
     else if (t.how === "stick") { const len = t.len ?? 42, a = len * 0.2, q = (x: number) => 1 - Math.pow(1 - x, 2); go(cur, at, a, 0, 0.13, "stick", { curve: q }); go(cur, at + a, len * 0.12, 0.13, 0.03, "stick", { curve: (u) => u * u }); go(cur, at + len * 0.36, len * 0.26, 0.03, 0.17, "stick", { curve: q }); go(cur, at + len * 0.7, len * 0.3, 0.17, 1, "stick", { curve: DROP }); cur++; }
     else if (t.how === "pair") { const len = t.len ?? 26; go(cur, at, len * 0.5, 0, 0.36, "pair"); go(cur + 1, at, len * 0.5, 0, 0.33, "pair"); go(cur, at + len * 0.5, len * 0.5, 0.36, 1, "pair", { curve: DROP }); go(cur + 1, at + len * 0.5, len * 0.45, 0.33, 0, "pair", { curve: (u) => Math.pow(u, 1.7) }); cur++; }
     else if (t.how === "back") { const m = Math.min(t.n ?? 1, cur), len = t.len ?? 13, ev = t.every ?? 4; for (let i = 0; i < m; i++) go(--cur, at + i * ev, len, 1, 0, "back"); }
+    else if (t.how === "lift") { const to = 1 - (t.to ?? 0.12), len = t.len ?? 12, hold = t.hold ?? 6; if (!cur) throw new Error(`lift at ${at}: nothing has been turned yet`); go(cur - 1, at, len, 1, to, "lift", { curve: (u) => 1 - Math.pow(1 - u, 2.2) }); go(cur - 1, at + len + hold, 7, to, 1, "lift", { curve: (u) => Math.pow(u, 1.8) }); }
     else if (t.how === "close") { const m = n - 1 - cur, len = t.len ?? 34, c = Math.min(18, len * 0.55); for (let i = 0; i < m; i++) go(cur++, at + (len - c - 9) * (m > 1 ? i / (m - 1) : 0), 9, 0, 1, "flick", { curve: DROP, bend: 0.8 }); go(cur++, at + len - c, c, 0, 1, "close"); }
-    else throw new Error(`turn at ${at}: how "${t.how}" does not exist. Use open, turn, flick, peek, stick, pair, back, close`);
+    else throw new Error(`turn at ${at}: how "${t.how}" does not exist. Use open, turn, flick, peek, stick, pair, back, lift, close`);
     steps.push([at, cur]);
   }
   const p = { n, segs, bows, landed: landed.sort((a, b) => a.f - b.f), cur: (f: number) => steps.filter(([a]) => a <= f).pop()![1] };

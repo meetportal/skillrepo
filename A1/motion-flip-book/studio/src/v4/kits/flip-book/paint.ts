@@ -1,10 +1,10 @@
-import { Bent, Film, project, Row, SAMPLES, scene } from "./book";
+import { Bent, Film, plan, project, Row, SAMPLES, scene } from "./book";
 import { chance, clamp, lin, mix, tint } from "./ease";
 import { flat, Item, poly, Pt } from "./print";
 
 const rgb = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
 /** A colour in the shade: darker and a little warmer, never grey. */
-const shade = (c: string, b: number) => { const d = clamp(1 - b), w = [0.5, 0.4, 0.38], l = Math.max(0, b - 1); return "rgb(" + rgb(c).map((v, i) => Math.round(clamp(mix(v, v * w[i]!, d * 1.55) + (255 - v) * l, 0, 255))).join(",") + ")"; };
+const shade = (c: string, b: number) => { const d = clamp(1 - b), w = [0.56, 0.44, 0.38], l = Math.max(0, b - 1); return "rgb(" + rgb(c).map((v, i) => Math.round(clamp(mix(v, v * w[i]!, d * 1.55) + (255 - v) * l, 0, 255))).join(",") + ")"; };
 export const colour = (film: Film, ink: string): string => { const l = film.look as Record<string, unknown>, c = ink.startsWith("#") ? ink : l[ink]; if (typeof c !== "string" || !/^#[0-9a-f]{6}$/i.test(c)) throw new Error(`colour "${ink}" does not exist. Use one of ink, second, pale, paper, cover, ground (and give it in look) or "#rrggbb"`); return c; };
 
 const rounded = (len: number, B: number, e: number, r: number): Float32Array => {
@@ -34,7 +34,7 @@ export const paint = (ctx: CanvasRenderingContext2D, film: Film, f: number, k: n
     for (const q of polys) { for (let i = 0; i < q.length; i += 2) { const v = q[i + 1]!, s = clamp(q[i]!, perRow(pc.lo, v), perRow(pc.hi, v)), [a, , z, th] = at(b, s, v), [x, y] = pro(a + down * Math.sin(th), v, z - down * Math.cos(th)); if (i) path.lineTo(x, y); else path.moveTo(x, y); } path.closePath(); }
     return path;
   };
-  const light = (th: number, back: boolean) => { const c = back ? 0.33 * Math.cos(Math.PI - Math.abs(Math.PI - th) - Math.PI / 2) * -1 + -Math.cos(th) : 0.33 * Math.sin(th) + Math.cos(th); return 1 - 0.2 * (1 - clamp(c, -0.2, 1.06)); };
+  const light = (th: number, back: boolean) => { const c = back ? 0.33 * Math.cos(Math.PI - Math.abs(Math.PI - th) - Math.PI / 2) * -1 + -Math.cos(th) : 0.33 * Math.sin(th) + Math.cos(th); return 1 - 0.15 * (1 - clamp(c, -0.2, 1.06)); };
   /** One colour as it looks along the leaf: a gradient across it, one stop a sample. */
   const wash = (c: string, b: Bent, pc: Piece, gutter: number) => {
     const m = Math.floor(b.rows.length / 2), lo = pc.lo[Math.min(m, pc.lo.length - 1)]!, hi = pc.hi[Math.min(m, pc.hi.length - 1)]!, v = b.rows.length > 1 ? (m / (b.rows.length - 1) - 0.5) * B : 0;
@@ -114,5 +114,5 @@ export const paint = (ctx: CanvasRenderingContext2D, film: Film, f: number, k: n
   });
   // 4. what is in the air, the lowest first; each throws its shadow on what lies under it
   const lastOn: Record<string, { path: Path2D | null; z: number }> = { "-1": { path: onLeft, z: zl }, "1": { path: onRight, z: zr } };
-  for (const o of fly) { const u = lastOn[o.pc.side]!; if (u.path) cast(o, u.z, u.path, isCover(o.i) ? 0.26 : 0.3); const path = face(o.i, o.b, o.pc, isCover(o.i) ? 0 : 0.08, o.outline); const first = fly.filter((q) => q.pc.side === o.pc.side && q.i !== o.i).length === 0; if (!first) u.path = path; }
+  for (const o of fly) { const u = lastOn[o.pc.side]!; if (u.path) cast(o, u.z, u.path, isCover(o.i) ? 0.24 : plan(film).segs[o.i]!.some((q) => q.kind === "flick") ? 0.15 : 0.24); const path = face(o.i, o.b, o.pc, isCover(o.i) ? 0 : 0.08, o.outline); const first = fly.filter((q) => q.pc.side === o.pc.side && q.i !== o.i).length === 0; if (!first) u.path = path; }
 };

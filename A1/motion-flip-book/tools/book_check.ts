@@ -20,11 +20,13 @@ for (const k of ["ground", "cover", "paper", "ink"] as const) if (!/^#[0-9a-f]{6
 if (!["left", "top"].includes(film.book?.bound)) fault.push(`book.bound "${film.book?.bound}" is "left" or "top"`);
 if (fault.length) stop();
 film.leaves.forEach((l, i) => known(l, "front back play", `leaf ${i + 1}`));
-const TURN_KEYS: Record<string, string> = { open: "len", turn: "len n every", flick: "len n air run", peek: "len to hold then", stick: "len", pair: "len", back: "len n every", close: "len" };
+const TURN_KEYS: Record<string, string> = { open: "len", turn: "len n every", flick: "len n air run", peek: "len to hold then", stick: "len", pair: "len", back: "len n every", close: "len", lift: "len to hold" };
 for (const t of film.turns) { if (!TURN_KEYS[t.how]) { fault.push(`turn at ${t.at}: how "${t.how}" does not exist. Use ${Object.keys(TURN_KEYS).join(", ")}`); continue; } known(t, `at how ${TURN_KEYS[t.how]}`, `turn at ${t.at} (${t.how})`); if (t.how === "peek" && t.to !== undefined && !(t.to > 0 && t.to < 1)) fault.push(`peek at ${t.at}: "to" lies between 0 and 1`); if (t.then && !["back", "over"].includes(t.then)) fault.push(`peek at ${t.at}: then is "back" or "over"`); }
 for (const k of film.camera) { known(k, "at v tilt rot len curve", `camera at ${k.at}`); if (k.v && (k.v.length !== 3 || k.v.some((v) => !Number.isFinite(v)))) fault.push(`camera at ${k.at}: v is [x, y, zoom]; take shot({ book }, "spread")`); if (k.v && k.v[2] > 6) note.push(`camera at ${k.at}: zoom ${k.v[2]}`); if (k.curve && !["even", "glide", "soft", "hand", "fall", "cut"].includes(k.curve)) fault.push(`camera at ${k.at}: curve "${k.curve}" does not exist. Use even, glide, soft, hand, fall, cut`); if ((k.tilt ?? 0) < 0 || (k.tilt ?? 0) > 40) fault.push(`camera at ${k.at}: tilt goes from 0 to 40`); }
 if (film.camera[0]?.at !== 0 || !film.camera[0]?.v) fault.push("the camera needs a first key at 0 with v");
 if (fault.length) stop();
+/** The same fault on every leaf of a run is said once. */
+const once = new Set<string>(), tell = (where: string, what: string) => { if (!once.has(what)) { once.add(what); fault.push(`${where}: ${what}`); } };
 let p!: ReturnType<typeof plan>; try { p = plan(film); } catch (e) { fault.push((e as Error).message); stop(); }
 
 // 2. print: colours, edges of the page
@@ -34,22 +36,22 @@ const lum = (c: string) => { const v = [1, 3, 5].map((i) => { const x = parseInt
 const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((q, r) => r - q); return (x! + 0.05) / (y! + 0.05); };
 for (let i = 0; i < p.n; i++) for (const back of [false, true]) { let on = i === 0 || i === p.n - 1 ? film.look.cover : film.look.paper;
   for (const x of flat(side(i, back))) { let c = ""; try { c = colour(film, x.ink); } catch (e) { fault.push(`${name(i, back)}: ${(e as Error).message}`); continue; } if (x.kind === "fill") { on = c; continue; }
-    if (x.say) { const [a, b, d, e] = x.box!; if (!x.set && (a < 14 || d > w - 14 || b < 14 || e > h - 14)) fault.push(`${name(i, back)}: "${x.say}" comes nearer than 14 px to the edge of the page (${[a, b, d, e].map(Math.round)}; the page is ${w} x ${h})`); if (!x.set && ratio(c, on) < 3) fault.push(`${name(i, back)}: "${x.say}" has a contrast of ${ratio(c, on).toFixed(1)} on its page, needs 3`); } } }
+    if (x.say) { const [a, b, d, e] = x.box!; if (!x.set && (a < 14 || d > w - 14 || b < 14 || e > h - 14)) tell(name(i, back), `"${x.say}" comes nearer than 14 px to the edge of the page (${[a, b, d, e].map(Math.round)}; the page is ${w} x ${h}). fit("${x.say}", ${w - 80}) gives a size that fits`); if (!x.set && ratio(c, on) < 3) tell(name(i, back), `"${x.say}" has a contrast of ${ratio(c, on).toFixed(1)} on its page, needs 3`); } } }
 
 // 3. when each text can be read: its side lies open and is not covered, and it stands on the screen
 type Text = { say: string; in: number; out: number; box: number[]; size: number; last?: number; set?: boolean };
-const texts: Text[] = [], seen = new Map<string, Text>(), ever = new Set<string>(), OPEN = 0.9;
+const texts: Text[] = [], seen = new Map<string, Text>(), ever = new Set<string>(), OPEN = 0.82;
 const state = (f: number) => Array.from({ length: p.n }, (_, i) => turnOf(p, i, f).t);
 for (let f = 0; f < film.frames; f++) {
   const t = state(f), cam = camera(film, f), pro = project(film, cam), now = new Set<string>();
-  const r = t.findIndex((v, i) => v < 0.16 && (i === 0 || t[i - 1]! > 0.5)), l = t.map((v, i) => (v > OPEN ? i : -1)).filter((i) => i >= 0).pop() ?? -1, blocked = l >= 0 && t.slice(l + 1).some((v) => v > 0.72);
+  const r = t.findIndex((v, i) => v < 0.16 && (i === 0 || t[i - 1]! > 0.5)), l = t.map((v, i) => (v > OPEN ? i : -1)).filter((i) => i >= 0).pop() ?? -1, blocked = l >= 0 && t.slice(l + 1).some((v) => v > 0.66);
   const open: [number, boolean][] = []; if (r >= 0) open.push([r, false]); if (l >= 0 && !blocked) open.push([l, true]);
   const sc = open.length ? scene(film, f) : null;
   for (const [i, back] of open) for (const x of flat(side(i, back))) { if (x.kind !== "print" || !x.say) continue;
     const q = x as Print, [a, b, c, d] = q.box!, Z = back ? sc!.HL : sc!.HR, pt = (X: number, Y: number) => (bound === "top" ? pro(back ? Y - h : Y, X - w / 2, Z * 0.9) : pro(back ? X - w : X, Y - h / 2, Z * 0.9)), c4 = [pt(a, b), pt(c, b), pt(c, d), pt(a, d)], box = [Math.min(...c4.map((v) => v[0])), Math.min(...c4.map((v) => v[1])), Math.max(...c4.map((v) => v[0])), Math.max(...c4.map((v) => v[1]))].map(Math.round);
     if (box[0]! < -2 || box[2]! > 1082 || box[1]! < 0 || box[3]! > 1920) continue;
     // the same words on the same spot of the next page go on
-    const near = [...seen.keys()].find((k) => { const o = seen.get(k)!; return o.say === q.say && o.out >= f - 9 && Math.abs(o.box[1]! - box[1]!) < 90 && Math.abs(o.box[0]! - box[0]!) < 90; }), key = near ?? `${i}${back}${q.say}${f}`, had = seen.get(key); now.add(key); ever.add(`${i}${back}${q.say}`);
+    const me = `${i}${back}${q.say}|`, near = [...seen.keys()].find((k) => k.startsWith(me) && seen.get(k)!.out === f) ?? [...seen.keys()].find((k) => { const o = seen.get(k)!; return o.say === q.say && o.out >= f - (film.turns.some((t) => t.how === "flick" && f >= t.at && f <= t.at + (t.len ?? 50) + 4) ? 26 : 9) && Math.abs(o.box[1]! - box[1]!) < 90 && Math.abs(o.box[0]! - box[0]!) < 90; }), key = near ?? `${me}${f}`, had = seen.get(key); now.add(key); ever.add(`${i}${back}${q.say}`);
     if (had) { had.out = f + 1; const free = (v: number[]) => Math.min(v[0]! - 70, 1010 - v[2]!, v[1]! - 270, 1300 - v[3]!); if (free(box) > free(had.box)) had.box = box; had.size = Math.max(had.size, Math.round(q.size! * cam.zoom)); }
     else { const n: Text = { say: q.say!, in: f, out: f + 1, box, size: Math.round(q.size! * cam.zoom), ...(q.set ? { set: true } : {}) }; seen.set(key, n); texts.push(n); } }
 }
