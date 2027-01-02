@@ -8,7 +8,9 @@ export type Ref = string | { x: number; y: number; w: number; h?: number };
 export type Ink = string;
 export type Shot = {
   /** What the camera looks at. Two things: both, and what lies between. */
-  see: Ref | [Ref, Ref];
+  see?: Ref | [Ref, Ref];
+  /** Or from another shot: its screen point `at` comes to stand at `on`, `zoom` times as large. */
+  of?: string; at?: Pt; zoom?: number;
   /** How many px wide it is on the screen. Or `high`: how many px high. */
   px?: number; high?: number;
   /** Where its middle stands on the screen; [540, 820]. */
@@ -130,6 +132,8 @@ export const scene = (film: Film) => {
   const shot = (id: string): Pose => once(`shot "${id}"`, shots, id, () => {
     const d = film.shots[id];
     if (!d) throw new CloseError(`there is no shot "${id}"; there are: ${names(Object.keys(film.shots))}`);
+    if (d.of) { const p = shot(d.of), q = d.at ?? [540, 820]; return { a: unproject(p, q[0], q[1]), s: d.on ?? q, z: p.z * (d.zoom ?? 1), turn: p.turn + (d.turn ?? 0) }; }
+    if (!d.see) throw new CloseError(`shot "${id}" needs see (a word or a place) or of (another shot)`);
     const two = Array.isArray(d.see), q = two ? (d.see as [Ref, Ref]).map(spotOf) : [spotOf(d.see as Ref)];
     const a = q[0]!.a, turn = d.turn ?? -a, loc = q.map((v) => ({ p: rot(v.x, v.y, -a), w: v.w / 2, h: v.h / 2 }));
     const l = Math.min(...loc.map((v) => v.p[0] - v.w)), r = Math.max(...loc.map((v) => v.p[0] + v.w)), t = Math.min(...loc.map((v) => v.p[1] - v.h)), b = Math.max(...loc.map((v) => v.p[1] + v.h));
@@ -295,16 +299,17 @@ export const scene = (film: Film) => {
     const o = d.ride ? { x: base[0]!.x, y: base[0]!.y } : p.box, t = rot(x * p.unit, y * p.unit, p.unitTurn);
     return base.map((l) => { const v = rot((l.x - o.x) * s, (l.y - o.y) * s, a); return { ...l, x: o.x + v[0] + t[0], y: o.y + v[1] + t[1], s: l.s * s, a: l.a + a }; });
   };
-  const items = (f: number): Item[] => {
-    const l = look(f), out: Item[] = [];
+  /** `known`: as if it were still that frame for everything that comes, goes or is recoloured at once. */
+  const items = (f: number, known = f): Item[] => {
+    const l = look(known), out: Item[] = [];
     for (const d of film.words) {
-      if (!seen(d, f)) continue;
+      if (!seen(d, known)) continue;
       let c = colour(l, d.ink ?? "ink");
       for (const m of d.move ?? []) if (m.ink) c = tint(c, colour(l, m.ink), lin(f, m.at, m.at + m.len));
       for (const q of lettersAt(d.id, f)) { if (q.s <= 0) continue; const own = d.inks?.[`#${q.i + 1}`] ?? d.inks?.[q.g.ch]; out.push({ g: q.g, x: q.x, y: q.y, s: q.s, a: q.a, ink: own ? colour(l, own) : c, word: d.id }); }
     }
     for (const q of film.queues ?? []) {
-      if (f < (q.from ?? -1e9) || f >= (q.until ?? 1e9)) continue;
+      if (known < (q.from ?? -1e9) || known >= (q.until ?? 1e9)) continue;
       const pts = lane(q.lane), total = pts[300]!.d, w = pts[150]!.w, size = (q.size ?? 0.5) * w, form = q.form ?? ".", face = q.face ?? film.look.face ?? "serif", tx = setText(form, face), one = form === ".", cap = one ? size / (tx.r - tx.l) : size, step = ((tx.r - tx.l) * cap) * (1 + (q.gap ?? 0.35)), v = (q.speed ?? 0.12) * step, c = colour(l, q.ink ?? "accent");
       for (let i = 0; i < q.n; i++) {
         const spread = step * (1 + (q.loose ?? 1)), stop = (q.stop ?? 9) * total - i * step, free = (t: number) => -i * spread + v * (t - (q.at ?? 0)) + total * (q.stop === undefined ? 0 : 0);
@@ -318,7 +323,7 @@ export const scene = (film: Film) => {
       }
     }
     for (const q of film.specks ?? []) {
-      if (f < (q.from ?? -1e9) || f >= (q.until ?? 1e9)) continue;
+      if (known < (q.from ?? -1e9) || known >= (q.until ?? 1e9)) continue;
       const z = pose(f).z, at = spotOf(q.see), k = q.least; let px = typeof k === "number" ? k : k[0]![1];
       if (typeof k !== "number") for (let i = 1; i < k.length; i++) px = mix(px, k[i]![1], CURVES.hand(f, k[i - 1]![0], k[i]![0] - k[i - 1]![0]));
       if (q.into) px *= 1 - lin(word(q.into).box.w * z, 30, 110);
@@ -329,8 +334,8 @@ export const scene = (film: Film) => {
     return out;
   };
   /** Colour at a point of the screen. */
-  const paint = (f: number, list = items(f), p = pose(f)) => {
-    const ground = colour(look(f), "ground"), on_ = list.map((i) => ({ i, m: project(p, i.x, i.y), k: p.z * i.s, a: -(i.a + p.turn) })).reverse();
+  const paint = (f: number, list = items(f), p = pose(f), known = f) => {
+    const ground = colour(look(known), "ground"), on_ = list.map((i) => ({ i, m: project(p, i.x, i.y), k: p.z * i.s, a: -(i.a + p.turn) })).reverse();
     return (x: number, y: number) => { for (const { i, m, k, a } of on_) { const q = rot((x - m[0]) / k, (y - m[1]) / k, a); if (inked(i.g, q[0], q[1])) return i.ink; } return ground; };
   };
   return { word, shot, lane, along, spotOf, pose, look, colour, items, lettersAt, paint, seen, lenOf, howOf };

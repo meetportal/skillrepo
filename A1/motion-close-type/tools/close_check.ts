@@ -18,7 +18,7 @@ const stop = (e: unknown): never => { if (e instanceof CloseError) { faults.push
 const KNOWN: Record<string, string[]> = {
   film: ["id", "frames", "look", "looks", "words", "shots", "camera", "lanes", "queues", "specks", "rest_from", "bed", "sounds", "fx_db", "bed_db"],
   word: "id text size wide shot x y align pin sit gap bend hang side slide ink inks face track turn from until come move ride set".split(" "),
-  shot: ["see", "px", "high", "on", "turn"], key: "at len to how curve drift slide along lean hold span ease lift".split(" "),
+  shot: ["see", "of", "at", "zoom", "px", "high", "on", "turn"], key: "at len to how curve drift slide along lean hold span ease lift".split(" "),
   lane: "of from to way mid off through smooth".split(" "), queue: "lane n form size gap ink at speed stop go delay from until up loose face".split(" "), speck: "see least ink into from until".split(" "),
 };
 const known = (kind: string, name: string, o: object) => { for (const k of Object.keys(o)) if (!KNOWN[kind]!.includes(k)) faults.push(`${name}: "${k}" is unknown; a ${kind} takes ${KNOWN[kind]!.join(", ")}`); };
@@ -95,11 +95,11 @@ if (zoomed.length > 1) faults.push(`zoom of more than 1.34 a frame at ${spans(zo
 let n0 = -1; for (let f = 0; f <= N; f++) { if (f < N && !anyAt[f]) { if (n0 < 0) n0 = f; } else if (n0 >= 0) { if (f - n0 > 45) faults.push(`lost from ${n0} to ${f}: ${f - n0} frames without a word or a whole letter in the picture, 45 at most`); else if (f - n0 > 30) notes.push(`lost from ${n0} to ${f}: about a second, good once in a film`); n0 = -1; } }
 
 // what is cut in or out must happen where nobody sees it
-const grid = (f: number, at = f) => { const p = sc.paint(f, sc.items(f), poses[at]), o: string[] = []; for (let y = 10; y < 1920; y += 20) for (let x = 10; x < 1080; x += 20) o.push(p(x, y)); return o; };
+const grid = (f: number, known = f) => { const p = sc.paint(f, sc.items(f, known), poses[f], known), o: string[] = []; for (let y = 10; y < 1920; y += 20) for (let x = 10; x < 1080; x += 20) o.push(p(x, y)); return o; };
 const cuts = new Set<number>(); for (const w of film.words) { if (w.from && w.from > 0) cuts.add(w.from); if (w.until && w.until < N) cuts.add(w.until); } for (const l of film.looks ?? []) if (l.at > 0) cuts.add(l.at); for (const q of film.queues ?? []) { if (q.from && q.from > 0) cuts.add(q.from); if (q.until && q.until < N) cuts.add(q.until); }
 for (const f of [...cuts].sort((a, b) => a - b)) {
   if (film.camera.some((k) => k.how === "cut" && k.at === f)) continue;
-  const a = grid(f - 1, f), b = grid(f), share = a.filter((c, i) => c !== b[i]).length / a.length;
+  const a = grid(f, f - 1), b = grid(f), share = a.filter((c, i) => c !== b[i]).length / a.length;
   if (share > 0.002) faults.push(`something is swapped at ${f} and ${(share * 100).toFixed(1)} percent of the picture jumps: move the frame to where it is outside the picture or under one colour, or let it come with \`come\``);
 }
 for (const w of film.words) if (w.move?.length) { const users = [...film.words.filter((q) => [q.sit, q.pin?.[1]].some((r) => typeof r === "string" && r.startsWith(w.id + ":"))).map((q) => q.id)]; if (users.length) notes.push(`"${w.id}" moves; ${users.join(", ")} stands where it was before`); }
