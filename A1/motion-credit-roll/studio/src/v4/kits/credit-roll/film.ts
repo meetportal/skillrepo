@@ -27,14 +27,20 @@ export type Act =
   | (Base & { act: "swap" })
   | (Omit<Base, "at"> & { act: "nod"; at: number | number[]; deep?: number })
   | (Base & { act: "grow"; s: number })
-  | (Base & { act: "show" })
-  | (Base & { act: "hide" })
+  | (Base & { act: "open"; to?: number })
+  | (Base & { act: "close" })
+  | (Base & { act: "show"; part?: "name" | "role" | "line" })
+  | (Base & { act: "hide"; part?: "name" | "role" | "line" })
   | (Base & { act: "tint"; color: string; part?: "name" | "role" | "line" });
 export type Line = {
   id?: string;
   text?: string; role?: string; name?: string; names?: string[]; cast?: [string, string][];
   crowd?: string[]; rows?: number; widen?: [number, number];
-  rule?: number; space?: number;
+  /** several short texts side by side, and the distance from middle to middle */
+  cols?: string[]; spread?: number;
+  /** a line of this width; `thick` px; `open` px stand open in its middle (acts "close" and "open") */
+  rule?: number; thick?: number; open?: number;
+  space?: number;
   ground?: string; ink?: string; accent?: string;
   /** width of the rule that stands where a name will come: needs an act "fill" */
   empty?: number;
@@ -42,6 +48,8 @@ export type Line = {
   hinge?: number; x?: number; gap?: number; inner?: number; lead?: number;
   size?: number; fit?: number; roleSize?: number; wght?: number; slope?: "roman" | "italic"; track?: number; pairs?: Record<string, number>;
   color?: string; roleColor?: string;
+  /** drawn pressed from the start: share of its height that is left */
+  flat?: number;
   /** not faded at the edges */
   free?: boolean;
   /** a picture, not a text to be read: the check leaves it alone */
@@ -92,7 +100,7 @@ const setRoll = (film: Film, roll: Roll): Set => {
     if (l.space !== undefined) { push(l, id, [], l.space); return; }
     if (l.ground !== undefined) { push(l, id, [], l.gap ?? 400, l.ground); ink = l.ink ?? ink; accent = l.accent ?? accent; dim = l.accent ?? dim; return; }
     const set = l.set ?? "centre", x = l.x ?? (set === "left" ? MARGIN : set === "right" ? 1080 - MARGIN : 540), al = set === "left" ? "l" : set === "right" ? "r" : "c", hinge = l.hinge ?? 450;
-    if (l.rule !== undefined) { const st = styleOf(l, size); push(l, id, [{ kind: "rule", text: "", signs: [], w: l.rule, x, align: al, dy: 0, style: st, cap: 3, color: color(l.color, accent) }], gap); return; }
+    if (l.rule !== undefined) { const st = styleOf(l, size); push(l, id, [{ kind: "rule", text: "", signs: [], w: l.rule, x, align: al, dy: 0, style: st, cap: l.thick ?? 3, color: color(l.color, accent) }], gap); return; }
     if (l.crowd) {
       const st = styleOf(l, l.size ?? 64), rows = l.rows ?? 12, [a, b] = l.widen ?? [500, 2200]; let k = 0;
       for (let r = 0; r < rows; r++) {
@@ -102,6 +110,7 @@ const setRoll = (film: Film, roll: Roll): Set => {
       }
       return;
     }
+    if (l.cols) { const st = styleOf(l, size), step = l.spread ?? 310; extras(push(l, id, l.cols.map((t, i) => mk("text", t, st, x + (i - (l.cols!.length - 1) / 2) * step, "c", 0, color(l.color, ink))), gap)); return; }
     const pairsOf: [string | undefined, string | undefined][] = l.cast ? l.cast : l.names ? l.names.map((m, i) => [i ? undefined : l.role, m]) : [[l.role, l.name]];
     if (l.text !== undefined) {
       const st0 = styleOf(l, 100), st = { ...st0, size: l.fit ? fit(l.text, l.fit, st0) : size };
@@ -110,7 +119,7 @@ const setRoll = (film: Film, roll: Roll): Set => {
     }
     pairsOf.forEach(([role, name], i) => {
       const rs = roleOf(l), ns0 = styleOf(l, size), ns = l.fit && name ? { ...ns0, size: fit(name, l.fit, ns0) } : ns0, parts: Part[] = [], h = set === "hinge";
-      if (role) parts.push(mk("role", roleText(role), rs, h ? hinge - 22 : x, h ? "r" : al, h || name === undefined && l.empty === undefined ? 0 : -(capOf(ns) + (l.inner ?? 30)), color(l.roleColor, accent)));
+      if (role) parts.push(mk("role", roleText(role), rs, h ? hinge - 22 : x, h ? "r" : al, h || name === undefined && l.empty === undefined ? 0 : -(capOf(ns) + (l.inner ?? Math.max(30, ns.size * 0.17))), color(l.roleColor, accent)));
       if (name) parts.push(mk("name", name, ns, h ? hinge + 22 : x, h ? "l" : al, 0, color(l.color, ink)));
       if (l.empty !== undefined) parts.push({ kind: "blank", text: "", signs: [], w: l.empty, x: h ? hinge + 22 : x, align: h ? "l" : al, dy: 0, style: ns, cap: capOf(ns), color: color(l.color, accent) });
       const it = push(l, i || (l.cast && !l.id) ? `${id}.${i}` : id, parts, i ? (role && !h ? gap * 0.6 : (l.lead ?? 1.3) * ns.size - capOf(ns)) : gap);
@@ -208,7 +217,7 @@ export const picture = (film: Film, f: number): Picture => {
       const map = (y: number) => squeeze.reduce((q, p) => squash(p, q), y);
       if (it.ground) { grounds.push([it.ground, map(base)]); continue; }
       if (!it.parts.length) continue;
-      if (base + it.top > 2400 || base + it.bottom < -700) if (!(it.line.do ?? []).some((a) => a.act === "leave" || a.act === "fill")) continue;
+      if (map(base + it.top) > 2400 || map(base + it.bottom) < -700) if (!(it.line.do ?? []).some((a) => a.act === "leave" || a.act === "fill")) continue;
       const acts = it.line.do ?? [];
       let gs = 1, dip = 0;
       for (const a of actsOf(it.line, "grow")) gs *= mix(1, a.s, ease("glide", f, a.at, a.len ?? 20));
@@ -216,7 +225,7 @@ export const picture = (film: Film, f: number): Picture => {
       it.parts.forEach((p, pi) => {
         let { x, align } = p; let y0 = base + p.dy, s = 1, rot = 0, color = p.color, clip: Drawn["clip"], w = p.w, on = true;
         if (gs !== 1) { s = gs; y0 = base + it.top + (p.dy - it.top) * gs; x = it.parts[0]!.x + (x - it.parts[0]!.x) * gs; }
-        const ya = map(y0), yt = map(y0 - p.cap * s), sy = squeeze.length ? Math.max(0.02, (ya - yt) / (p.cap * s)) : 1;
+        const ya = map(y0), yt = map(y0 - p.cap * s), sy = (squeeze.length && p.cap * s > 0 ? Math.max(0.02, (ya - yt) / (p.cap * s)) : 1) * (it.line.flat ?? 1);
         let y = ya + dip * p.style.size * s; const rules: Drawn["rules"] = [];
         const left = (px = x, al = align, pw = w, ps = s) => px - (al === "c" ? pw * ps * 0.5 : al === "r" ? pw * ps : 0);
         const win = (k: number): [number, number, number, number] => { const X = left(); return [X - 60, y - p.cap * s * 1.34, X + w * s + 60, y + p.style.size * s * 0.34 + k]; };
@@ -256,13 +265,18 @@ export const picture = (film: Film, f: number): Picture => {
           if (gone && p.kind !== "role") { const t = ease("soft", f, gone.at as number, gone.len ?? 14); clip = win(0); y -= p.cap * s * 1.5 * t; on = t < 1; }
         }
         for (const a of acts) {
+          if ((a.act === "show" || a.act === "hide") && a.part && a.part !== "line" && (a.part === "role") !== (p.kind === "role")) continue;
           if (a.act === "show" && f < a.at) on = false;
           if (a.act === "show" && f >= a.at && f < a.at + (a.len ?? 12)) { const t = ease("soft", f, a.at, a.len ?? 12); clip = win(0); y += p.cap * s * 1.5 * (1 - t); }
           if (a.act === "hide" && f >= a.at) { const t = ease("fall", f, a.at, a.len ?? 8); clip = clip ?? win(0); y -= p.cap * s * 1.5 * t; if (t >= 1) on = false; }
           if (a.act === "strike" && f >= a.at && p.kind === (a.part ?? "name") || (a.act === "strike" && f >= a.at && p.kind === "text" && !a.part)) { const t = ease("glide", f, a.at, a.len ?? 9), X = left(), e = p.style.size * s * 0.1, th = Math.max(4, p.style.size * s * 0.05), mid = p.text === p.text.toUpperCase() ? p.cap / 2 : xOf(p.style) * 0.52; rules.push([X - e, y - mid * s * sy - th / 2, (w * s + 2 * e) * t, th, (a as { color?: string }).color ?? film.look.accent]); }
         }
-        if (p.kind === "rule") rules.push([left(), y - 3, w * s, 3, color]);
-        if (p.kind === "blank") { const fl = acts.find((a) => a.act === "fill") as Extract<Act, { act: "fill" }> | undefined, e = fl ? fl.at + (fl.len ?? 30) : Infinity, t = 1 - ease("fall", f, e - 9, 9), W = w * t; if (W > 1) rules.push([left() + (w - W) / 2, y + 10, W, 4, color]); }
+        if (p.kind === "rule") {
+          const th = it.line.thick ?? 3; let gapW = it.line.open ?? 0;
+          for (const a of acts) { if (a.act === "close" && f >= a.at) gapW = mix(gapW, 0, ease("fall", f, a.at, a.len ?? 4)); if (a.act === "open" && f >= a.at) gapW = mix(gapW, a.to ?? w, ease("glide", f, a.at, a.len ?? 20)); }
+          const half = (w * s - gapW) / 2; if (half > 0.5) rules.push([left(), y - th, half, th, color], [left() + w * s - half, y - th, half, th, color]);
+        }
+        if (p.kind === "blank") { const fl = acts.find((a) => a.act === "fill") as Extract<Act, { act: "fill" }> | undefined, e = fl ? fl.at + (fl.len ?? 30) : Infinity, t = 1 - ease("fall", f, e - 16, 11), W = w * t; if (W > 1) rules.push([left() + (w - W) / 2, y + 10, W, 4, color]); }
         drawn.push({ key: `${it.id}/${pi}`, item: it, part: p, x: left(), y, s, sy, rot, color, w: w * s, signs: on ? out : [], whole, ...(clip ? { clip } : {}), rules: on ? rules : [], on, v: held > 0.01 || squeeze.length || rot ? 0 : v });
       });
     }

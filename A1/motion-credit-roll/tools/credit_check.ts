@@ -15,10 +15,10 @@ const isColor = (c: unknown) => typeof c === "string" && /^#[0-9a-f]{6}$/i.test(
 
 // 1. names, unknown keys, values of the wrong kind
 const KEY = { film: "id frames look rolls rest_from bed sounds ticks fx_db bed_db", look: "ground ink accent dim face wght roleWght size roleSize roleTrack track roleCase gap fade", roll: "id y lines keys fade", key: "at v len to y even give",
-  line: "id text role name names cast crowd rows widen rule space ground ink accent empty set hinge x gap inner lead size fit roleSize wght slope track pairs color roleColor free set_piece do" };
-const ACT: Record<string, string> = { stay: "y until", gate: "y until press", strike: "part color", late: "text side size color slope", drop: "part to", fill: "text from color", leave: "part x y rot s curve", aside: "x align s", swap: "", nod: "deep", grow: "s", show: "", hide: "", tint: "color part" };
+  line: "id text role name names cast crowd rows widen cols spread rule thick open flat space ground ink accent empty set hinge x gap inner lead size fit roleSize wght slope track pairs color roleColor free set_piece do" };
+const ACT: Record<string, string> = { stay: "y until", gate: "y until press", strike: "part color", late: "text side size color slope", drop: "part to", fill: "text from color", leave: "part x y rot s curve", aside: "x align s", swap: "", nod: "deep", grow: "s", open: "to", close: "", show: "part", hide: "part", tint: "color part" };
 const MUST: Record<string, string> = { late: "text", drop: "part", fill: "text", leave: "x y", aside: "x", grow: "s", tint: "color" };
-const WORD: Record<string, string[]> = { set: ["centre", "hinge", "left", "right"], slope: ["roman", "italic"], side: ["under", "over", "instead", "after"], to: ["down", "up"], from: ["top", "bottom", "left", "right"], align: ["l", "c", "r"], curve: ["glide", "hand", "soft", "fall", "land", "even", "cut"], roleCase: ["upper", "asis"] };
+const WORD: Record<string, string[]> = { set: ["centre", "hinge", "left", "right"], slope: ["roman", "italic"], side: ["under", "over", "instead", "after"], from: ["top", "bottom", "left", "right"], align: ["l", "c", "r"], curve: ["glide", "hand", "soft", "fall", "land", "even", "cut"], roleCase: ["upper", "asis"] };
 const keys = (o: object, allowed: string, label: string) => { for (const k of Object.keys(o)) if (!allowed.split(" ").includes(k)) fault.push(`${label}: "${k}" does not exist. There are: ${allowed}`); };
 const words = (o: Record<string, unknown>, names: string[], label: string) => { for (const n of names) if (o[n] !== undefined && !WORD[n]!.includes(o[n] as string)) fault.push(`${label}: ${n} "${o[n]}" does not exist. Use ${WORD[n]!.join(", ")}`); };
 const nums = (o: Record<string, unknown>, names: string, label: string) => { for (const n of names.split(" ")) if (o[n] !== undefined && (typeof o[n] !== "number" || !Number.isFinite(o[n]))) fault.push(`${label}: ${n} must be a number, it is ${JSON.stringify(o[n])}`); };
@@ -31,18 +31,21 @@ for (const [ri, r] of film.rolls.entries()) {
   const seen = new Map<string, number>();
   for (const [i, l] of (r.lines ?? []).entries()) {
     const q = l as Record<string, unknown>, ll = `${rl}, line ${l.id ? `"${l.id}"` : i} (${(l.text ?? l.name ?? l.role ?? Object.keys(l)[0] ?? "").toString().slice(0, 24)})`;
-    keys(l, KEY.line, ll); words(q, ["set", "slope"], ll); nums(q, "rows rule space empty hinge x gap inner lead size fit roleSize wght track", ll); colors(q, "color roleColor ground", ll);
+    keys(l, KEY.line, ll); words(q, ["set", "slope"], ll); nums(q, "rows spread rule thick open flat space empty hinge x gap inner lead size fit roleSize wght track", ll); colors(q, "color roleColor ground", ll);
     if (l.id) { if (seen.has(l.id)) fault.push(`${ll}: two lines are called "${l.id}"`); seen.set(l.id, i); }
     if (l.slope === "italic" && faceNames().includes(L.face) && !faceOf(L.face).italic) fault.push(`${ll}: the typeface "${L.face}" has no italic`);
     if (l.empty !== undefined && !(l.do ?? []).some((a) => a.act === "fill")) note.push(`${ll}: an empty place that is never filled; if it is meant, good`);
-    if (["text", "role", "name", "names", "cast", "crowd", "rule", "space", "ground", "empty"].every((k) => q[k] === undefined)) fault.push(`${ll}: has nothing to show. Give text, role and name, names, cast, crowd, rule, space or ground`);
+    if (["text", "role", "name", "names", "cast", "crowd", "cols", "rule", "space", "ground", "empty"].every((k) => q[k] === undefined)) fault.push(`${ll}: has nothing to show. Give text, role and name, names, cast, crowd, cols, rule, space or ground`);
     for (const a of l.do ?? []) {
       const al = `${ll}, act "${a.act}"`; if (!(a.act in ACT)) { fault.push(`${al} does not exist. There are: ${Object.keys(ACT).join(" ")}`); continue; }
-      keys(a, `act at len ${ACT[a.act]}`.trim(), al); words(a as never, ["side", "to", "from", "align", "curve", "slope"], al); colors(a as never, "color", al);
+      keys(a, `act at len ${ACT[a.act]}`.trim(), al); words(a as never, ["side", "from", "align", "curve", "slope"], al); colors(a as never, "color", al);
       if (a.at === undefined || [a.at].flat().some((n) => typeof n !== "number" || !Number.isFinite(n))) fault.push(`${al}: "at" (frame) is missing or not a number`);
       for (const m of (MUST[a.act] ?? "").split(" ").filter(Boolean)) if ((a as never as Record<string, unknown>)[m] === undefined) fault.push(`${al}: "${m}" is missing`);
       if (a.act === "drop" && !(l.name ?? l.text ?? "").includes(a.part)) fault.push(`${al}: "${a.part}" is not in "${l.name ?? l.text}"`);
       if (a.act === "gate" && !(a.press === undefined || (a.press > 0.05 && a.press < 0.9))) fault.push(`${al}: press is the height that is left, 0.05 to 0.9`);
+      if (a.act === "drop" && a.to && !["down", "up"].includes(a.to)) fault.push(`${al}: to "${a.to}" does not exist. Use down, up`);
+      if ((a.act === "open" || a.act === "close") && l.rule === undefined) fault.push(`${al}: only a rule can open and close`);
+      if (a.act === "close" && !l.open) fault.push(`${al}: give the rule "open": the px that stand open before`);
       if (a.act === "swap" && l.set !== "hinge") fault.push(`${al}: only a line with set: "hinge" has sides to change`);
       if (a.act === "fill" && l.empty === undefined) fault.push(`${al}: the line needs "empty": the width of the place that waits, in px`);
       const over = ((a as { until?: number }).until ?? 0); if (over > film.frames) note.push(`${al}: until ${over} is after the end`);
@@ -122,5 +125,5 @@ const sounds = [...(film.sounds ?? []), ...tickSounds(film)];
 for (const s of sounds) if (s.f < 0 || s.f >= film.frames) fault.push(`sound ${s.s} at ${s.f} lies outside the film`);
 const out = path.resolve(import.meta.dir, "../reels", film.id); mkdirSync(out, { recursive: true });
 const { id, frames, rest_from } = film;
-writeFileSync(path.join(out, "film.json"), JSON.stringify({ id, frames, rest_from, grounds: [[L.ground, 0]], texts: texts.filter((x) => !x.set && x.out - x.in >= Math.min(x.need, 12)).map(({ need: _n, fast: _f, ...x }) => x), bed: film.bed ?? [], sounds, ...(film.fx_db !== undefined ? { fx_db: film.fx_db } : {}), ...(film.bed_db !== undefined ? { bed_db: film.bed_db } : {}) }).replace(/"texts":|"bed":|"sounds":/g, "\n$&"));
+writeFileSync(path.join(out, "film.json"), JSON.stringify({ id, frames, rest_from, grounds: [[L.ground, 0]], texts: texts.filter((x) => !x.set && x === texts.filter((q) => q.say === x.say).sort((a, b) => b.out - b.in - a.out + a.in)[0]).map(({ need: _n, fast: _f, ...x }) => x), bed: film.bed ?? [], sounds, ...(film.fx_db !== undefined ? { fx_db: film.fx_db } : {}), ...(film.bed_db !== undefined ? { bed_db: film.bed_db } : {}) }).replace(/"texts":|"bed":|"sounds":/g, "\n$&"));
 stop();

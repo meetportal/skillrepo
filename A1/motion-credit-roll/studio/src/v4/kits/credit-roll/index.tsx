@@ -1,4 +1,4 @@
-import { FC, ReactNode, useMemo } from "react";
+import { FC, ReactNode, useId, useMemo } from "react";
 import { Film, picture } from "./film";
 
 export * from "./film";
@@ -9,17 +9,18 @@ export { addFace, capOf, faceNames } from "./type";
 export const CreditFilm: FC<{ film: Film; f: number; children?: ReactNode }> = ({ film, f, children }) => {
   const P = useMemo(() => picture(film, f), [film, f]), [top, low] = film.look.fade ?? [210, 250];
   const stops = (from: number, to: number) => Array.from({ length: 9 }, (_, i) => { const t = i / 8, e = t * t * (3 - 2 * t); return <stop key={`${from}${i}`} offset={(from + (to - from) * t) / 1920} stopColor="#fff" stopOpacity={from < to ? (from < 960 ? e : 1 - e) : e} />; });
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   let n = 0;
   return (
     <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{ position: "absolute", inset: 0, background: film.look.ground }}>
       <defs>
-        <linearGradient id="cr-fade" gradientUnits="userSpaceOnUse" x1={0} y1={0} x2={0} y2={1920}>{stops(0, top)}{stops(1920 - low, 1920)}</linearGradient>
-        <mask id="cr-mask" maskUnits="userSpaceOnUse" x={0} y={0} width={1080} height={1920} style={{ maskType: "alpha" }}><rect width={1080} height={1920} fill="url(#cr-fade)" /></mask>
+        <linearGradient id={`${uid}f`} gradientUnits="userSpaceOnUse" x1={0} y1={0} x2={0} y2={1920}>{stops(0, top)}{stops(1920 - low, 1920)}</linearGradient>
+        <mask id={`${uid}m`} maskUnits="userSpaceOnUse" x={0} y={0} width={1080} height={1920} style={{ maskType: "alpha" }}><rect width={1080} height={1920} fill={`url(#${uid}f)`} /></mask>
       </defs>
       {P.grounds.map(([c, y], i) => <rect key={i} x={0} width={1080} y={y} height={Math.max(0, 1930 - Math.min(y, 1930))} fill={c} />)}
       {P.rolls.map(({ set, drawn }, r) => {
         const draw = (free: boolean) => drawn.filter((d) => d.on && (!!d.item.line.free || set.roll.fade === false) === free).map((d) => {
-          const id = `cr-c${r}-${n++}`, blur = Math.abs(d.v) > 16 ? Math.abs(d.v) * 0.2 : 0;
+          const id = `${uid}c${r}-${n++}`, blur = Math.abs(d.v) > 16 ? Math.abs(d.v) * 0.2 : 0;
           const body = (
             <g filter={blur ? `url(#${id}b)` : undefined}>
               {d.signs.length > 0 && (
@@ -37,7 +38,7 @@ export const CreditFilm: FC<{ film: Film; f: number; children?: ReactNode }> = (
             </g>
           );
         });
-        return <g key={r}><g mask="url(#cr-mask)">{draw(false)}</g>{draw(true)}</g>;
+        return <g key={r}><g mask={`url(#${uid}m)`}>{draw(false)}</g>{draw(true)}</g>;
       })}
       {children}
     </svg>
